@@ -41,7 +41,7 @@ const WIDTHS = [320, 360, 390, 640, 768, 1024, 1280];
       const m = await p.evaluate(() => {
         const d = document.getElementById("tb-lang");
         if (!d) return null;
-        const data = JSON.parse(document.documentElement.dataset.langs || "[]");
+        const lj = document.getElementById("tb-langs"), data = JSON.parse((lj && lj.textContent) || "[]");
         return {
           tag: d.tagName, sum: d.querySelector("summary .lgc").textContent, sumLang: d.querySelector("summary .lgc").getAttribute("lang"),
           vh: d.querySelector("summary .vh").textContent, cur: d.querySelector("a[aria-current=page]").getAttribute("data-lang"),

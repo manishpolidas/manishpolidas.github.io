@@ -127,12 +127,14 @@ write down exactly what you need instead of editing it.
   language is built; English otherwise). tests/sitemaps.py reads them for the tests.
 - **llms.txt** has a Languages section: for each built language, its hub (`/<code>/`, when a page is there) and its
   published pages.
-- **The picker's list (for the header language picker).** Every page with versions has `data-langs` on `<html>`: a
-  JSON array (HTML-escaped in the attribute; `JSON.parse(document.documentElement.dataset.langs)`) of the published
-  versions in LANGS order, English first, each
+- **The picker's list (for the header language picker).** Every page with versions has
+  `<script type="application/json" id="tb-langs">` in `<head>` (after `<meta charset>`, which must stay in the first
+  1024 bytes, so the list is not an attribute of `<html>`): a JSON array
+  (`JSON.parse(document.getElementById("tb-langs").textContent)`) of the published versions in LANGS order, English
+  first, each
   `{"code": "hi", "tag": "hi", "native": "हिन्दी", "dir": "ltr", "url": "/taxbachat/hi/hra-calculator/"}` (url with
   `data-base`, so it works on any host). The current page is the entry whose `tag` equals `<html lang>`. A page
-  without `data-langs` is in English only; the picker can then offer `languages/` (the language guides) instead.
+  without `#tb-langs` is in English only; the picker can then offer `languages/` (the language pages) instead.
 - **Picker data.** The same list, as Python, is what `picker.html(versions, current)` renders: `versions` is
   `[{"code", "native", "url"}]` (`site.picker_versions()`, built from the cluster's members), `current` the page's
   code. build.py `page()` puts it last in the header bar of every page of the cluster and marks the bar
@@ -143,8 +145,13 @@ write down exactly what you need instead of editing it.
   `<span lang="<tag>">` (with `dir="rtl"` for rtl scripts) and the English name after it (`.lge`). site.js reads only
   that markup: it keeps the page's `?query` on the links, saves a click in localStorage `tb-lang` (and clears
   `tb-lang-off`), and on an English page whose list has the saved language shows a dismissible offer
-  (`#tb-lang-offer`; dismissing sets `tb-lang-off` to that code). Nothing redirects. A page that has `data-langs`
-  but no rendered picker (none today) gets one from `data-langs` in site.js, at the end of the bar.
+  (`#tb-lang-offer`; dismissing sets `tb-lang-off` to that code). Nothing redirects. A page that has `#tb-langs`
+  but no rendered picker (none today) gets one from `#tb-langs` in site.js, at the end of the bar.
+- **Language pages at `/<code>/`.** tools/languages.py builds one for every built language: its guide (the eight with
+  `tools/_lang_<code>.py`) or a home listing its calculators (names and blurbs from `PAGES`), unless the package
+  mirrors the English home (home.py). They are rendered in the language (`<html lang>`, dir, header and footer through
+  the table), form one hreflang cluster with `languages/`, and are level 2 of the breadcrumb of every page in the
+  language (calculators and mirrored pages such as Hindi's breaks).
 - **Tests.** tests/i18n_build.py builds the site into a temporary folder with two made-up languages (TB_I18N_TEST=1,
   packages in tests/i18n_fake/: `xx`, tag `qaa`, ltr; `xr`, tag `qab-Arab`, rtl) and checks all of the above.
 

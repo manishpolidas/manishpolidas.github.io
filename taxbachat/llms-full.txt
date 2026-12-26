@@ -511,18 +511,18 @@ The site in Indian languages. Each page is its English page with the words trans
 ### हिन्दी (Hindi, hi)
 
 - [हिन्दी में आयकर गाइड, कर वर्ष 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/): वेतनभोगियों के लिए आयकर की सरल गाइड हिन्दी में: पुरानी या नई व्यवस्था, 10 काम की छूटें, ज़रूरी तारीखें, रिटर्न भरने का तरीक़ा।
-- [पुरानी बनाम नई कर व्यवस्था कैलकुलेटर, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/old-vs-new/): वेतन डालें और देखें कि 2026-27 में पुरानी या नई कर व्यवस्था में कौन सी कितनी सस्ती है, और कितनी कटौती पर पुरानी जीतती है।
-- [आयकर कैलकुलेटर हिन्दी में, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/income-tax-calculator/): वेतन और दूसरी आय डालें: पुरानी और नई, दोनों व्यवस्थाओं में आपका कर, कौन सी सस्ती है और TDS के बाद कितना भरना बाकी है।
-- [HRA कैलकुलेटर हिन्दी में, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/hra-calculator/): मकान किराया भत्ते (HRA) का कर-मुक्त हिस्सा निकालें: तीन सीमाओं में जो सबसे कम हो, और पुरानी और नई व्यवस्था में उसका असर।
-- [इन-हैंड सैलरी कैलकुलेटर हिन्दी में, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/in-hand-salary-calculator/): सालाना CTC डालें और देखें कि PF, पेशेवर कर और आयकर कटने के बाद हर महीने बैंक खाते में कितना आएगा, दोनों कर व्यवस्थाओं में।
+- [पुरानी बनाम नई कर व्यवस्था कैलकुलेटर, वित्त वर्ष 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/old-vs-new/): वेतन डालें और देखें कि 2026-27 में पुरानी या नई कर व्यवस्था में कौन सी कितनी सस्ती है, और कितनी कटौती पर पुरानी जीतती है।
+- [आयकर (इनकम टैक्स) कैलकुलेटर हिन्दी में, वित्त वर्ष 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/income-tax-calculator/): वेतन और दूसरी आय डालें: पुरानी और नई, दोनों व्यवस्थाओं में आपका कर, कौन सी सस्ती है और TDS के बाद कितना भरना बाकी है।
+- [HRA कैलकुलेटर हिन्दी में, वित्त वर्ष 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/hra-calculator/): मकान किराया भत्ते (HRA) का कर-मुक्त हिस्सा निकालें: तीन सीमाओं में जो सबसे कम हो, और पुरानी और नई व्यवस्था में उसका असर।
+- [इन-हैंड सैलरी कैलकुलेटर हिन्दी में, वित्त वर्ष 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/in-hand-salary-calculator/): सालाना CTC डालें और देखें कि PF, पेशेवर कर और आयकर कटने के बाद हर महीने बैंक खाते में कितना आएगा, दोनों कर व्यवस्थाओं में।
 - [31 मार्च से पहले 80C और कर बचत, हिन्दी में | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/march-tax-saver/): देखें कि 80C, 80D और NPS में अभी कितनी गुंजाइश बची है, न भरने से कितना कर जाता है, और भरना पुरानी व्यवस्था में फ़ायदेमंद है या नहीं।
-- [अग्रिम कर कैलकुलेटर हिन्दी में, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/advance-tax-calculator/): साल का कर डालें और देखें कि अग्रिम कर (advance tax) की हर किस्त कब और कितनी भरनी है, और देर होने पर 234C का ब्याज कितना बनेगा।
+- [अग्रिम कर (एडवांस टैक्स) कैलकुलेटर, वित्त वर्ष 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/advance-tax-calculator/): साल का कर डालें और देखें कि अग्रिम कर (advance tax) की हर किस्त कब और कितनी भरनी है, और देर होने पर 234C का ब्याज कितना बनेगा।
 - [बाक़ी साल का TDS: जनवरी से मार्च की वेतन पर्ची, हिन्दी में | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/tds-rest-of-year-calculator/): साल का कर और अब तक कटा TDS डालें: मार्च तक बचे महीनों में हर महीने वेतन से कितना TDS कटेगा, और क्या आप पहले ही ज़्यादा भर चुके हैं।
 - [कौन सा साल? कर वर्ष, वित्त वर्ष और निर्धारण वर्ष (AY), हिन्दी में | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/tax-year-converter/): कोई तारीख़ या वित्त वर्ष डालें: वह आय किस साल की है, उसका पुराना निर्धारण वर्ष (AY) क्या है, और कौन सा आयकर अधिनियम लागू होता है।
 - [ग्रेच्युटी कैलकुलेटर हिन्दी में, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/gratuity-calculator/): नौकरी शुरू करने की तारीख़, आख़िरी कार्य-दिवस और वेतन डालें: आपकी ग्रेच्युटी कितनी बनती है, उसमें से कितनी कर-मुक्त है और बाक़ी पर कितना कर लगेगा।
 - [PPF और सुकन्या समृद्धि: 31 मार्च से पहले न्यूनतम जमा, हिन्दी में | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/ppf-ssy-keep-alive-checker/): PPF या सुकन्या समृद्धि खाता बंद न हो, इसके लिए 31 मार्च तक कम से कम कितना जमा करना है, और रुके हुए खाते को फिर चालू करने में कितना लगेगा।
 - [अनुमानित कर कैलकुलेटर: 44AD, 44ADA, 44AE, हिन्दी में, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/presumptive-tax-calculator/): छोटे कारोबार, पेशे या माल गाड़ियों की प्राप्तियाँ डालें: 44AD, 44ADA या 44AE में माना गया मुनाफ़ा, दोनों व्यवस्थाओं में कर और असली मुनाफ़े से तुलना।
-- [वरिष्ठ नागरिक कर कैलकुलेटर हिन्दी में, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/senior-citizen-tax-calculator/): 60 साल या ऊपर के लोगों के लिए: पेंशन, ब्याज, SCSS और किराये पर दोनों व्यवस्थाओं में कर, 80TTB, TDS, अग्रिम कर और 75 साल पर रिटर्न न भरने का नियम।
+- [वरिष्ठ नागरिक आयकर कैलकुलेटर हिन्दी में, वित्त वर्ष 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/senior-citizen-tax-calculator/): 60 साल या ऊपर के लोगों के लिए: पेंशन, ब्याज, SCSS और किराये पर दोनों व्यवस्थाओं में कर, 80TTB, TDS, अग्रिम कर और 75 साल पर रिटर्न न भरने का नियम।
 - [गृह ऋण कर कैलकुलेटर: ब्याज, मूलधन, 80EE, 80EEA, हिन्दी में, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/home-loan-tax-calculator/): ऋणदाता के प्रमाणपत्र से ब्याज और मूलधन डालें: गृह ऋण से दोनों व्यवस्थाओं में कितना कर बचता है, अपने या किराये के घर पर, अकेले या सह-मालिक के साथ।
 - [शेयर पूँजीगत लाभ कैलकुलेटर: STCG, LTCG, ₹1.25 लाख की छूट, हिन्दी में, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/share-capital-gains-calculator/): बेचे गए शेयर डालें: हर बिक्री पर लाभ या घाटा, अल्पकालिक या दीर्घकालिक, ₹1.25 लाख की कर-मुक्त सीमा, 2018 की लागत का नियम और आपकी दूसरी आय के ऊपर लगने वाला कर।
 - [क्रिप्टो कर कैलकुलेटर: 30% कर, 1% TDS, हिन्दी में, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/crypto-tax-calculator/): क्रिप्टो की बिक्री डालें: हर लाभ पर 30% कर, सिर्फ़ लागत घटती है, घाटे का कोई समायोजन नहीं, 1% TDS का क्रेडिट, और स्टेकिंग, माइनिंग, एयरड्रॉप और तोहफ़े।
@@ -982,6 +982,7 @@ The site in Indian languages. Each page is its English page with the words trans
 
 ### ଓଡ଼ିଆ (Odia, or)
 
+- [ଓଡ଼ିଆରେ କାଲକୁଲେଟର | TaxBachat](https://manishpolidas.github.io/taxbachat/or/): ଓଡ଼ିଆରେ କାଲକୁଲେଟର: ପୁରୁଣା ବନାମ ନୂଆ ବ୍ୟବସ୍ଥା, ଆୟକର କାଲକୁଲେଟର, HRA କାଲକୁଲେଟର, ହାତକୁ ଆସୁଥିବା ଦରମା — ଆପଣଙ୍କ ବ୍ରାଉଜରରେ ଚାଲେ।
 - [ପୁରୁଣା ବନାମ ନୂଆ ଟିକସ ବ୍ୟବସ୍ଥା କାଲକୁଲେଟର, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/or/old-vs-new/): ଦରମା ଲେଖନ୍ତୁ ଓ ଦେଖନ୍ତୁ 2026-27 ରେ ପୁରୁଣା ବା ନୂଆ ଟିକସ ବ୍ୟବସ୍ଥା ମଧ୍ୟରୁ କେଉଁଟି କେତେ ଶସ୍ତା, ଏବଂ କେତେ କଟାଣରେ ପୁରୁଣା ଜିତେ।
 - [ଆୟକର କାଲକୁଲେଟର ଓଡ଼ିଆରେ, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/or/income-tax-calculator/): ଦରମା ଓ ଅନ୍ୟ ଆୟ ଲେଖନ୍ତୁ: ପୁରୁଣା ଓ ନୂଆ, ଦୁଇ ବ୍ୟବସ୍ଥାରେ ଆପଣଙ୍କ ଟିକସ, କେଉଁଟି ଶସ୍ତା ଓ TDS ପରେ କେତେ ଦେବା ବାକି।
 - [HRA କାଲକୁଲେଟର ଓଡ଼ିଆରେ, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/or/hra-calculator/): ଘର ଭଡ଼ା ଭତ୍ତା (HRA)ର ଟିକସମୁକ୍ତ ଅଂଶ ବାହାର କରନ୍ତୁ: ତିନୋଟି ସୀମା ମଧ୍ୟରେ ଯାହା ସବୁଠାରୁ କମ୍, ଏବଂ ପୁରୁଣା ଓ ନୂଆ ବ୍ୟବସ୍ଥାରେ ତାହାର ପ୍ରଭାବ।
@@ -1024,6 +1025,7 @@ The site in Indian languages. Each page is its English page with the words trans
 
 ### ਪੰਜਾਬੀ (Punjabi, pa)
 
+- [ਪੰਜਾਬੀ ਵਿੱਚ ਕੈਲਕੁਲੇਟਰ | TaxBachat](https://manishpolidas.github.io/taxbachat/pa/): ਪੰਜਾਬੀ ਵਿੱਚ ਕੈਲਕੁਲੇਟਰ: ਪੁਰਾਣੀ ਬਨਾਮ ਨਵੀਂ ਪ੍ਰਣਾਲੀ, ਇਨਕਮ ਟੈਕਸ ਕੈਲਕੁਲੇਟਰ, HRA ਕੈਲਕੁਲੇਟਰ, ਹੱਥ ਆਉਣ ਵਾਲੀ ਤਨਖਾਹ — ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਚੱਲਦਾ ਹੈ।
 - [ਪੁਰਾਣੀ ਬਨਾਮ ਨਵੀਂ ਟੈਕਸ ਪ੍ਰਣਾਲੀ ਕੈਲਕੁਲੇਟਰ, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/pa/old-vs-new/): ਤਨਖਾਹ ਭਰੋ ਅਤੇ ਵੇਖੋ ਕਿ 2026-27 ਵਿੱਚ ਪੁਰਾਣੀ ਜਾਂ ਨਵੀਂ ਟੈਕਸ ਪ੍ਰਣਾਲੀ ਵਿੱਚੋਂ ਕਿਹੜੀ ਕਿੰਨੀ ਸਸਤੀ ਹੈ, ਅਤੇ ਕਿੰਨੀ ਕਟੌਤੀ 'ਤੇ ਪੁਰਾਣੀ ਜਿੱਤਦੀ ਹੈ।
 - [ਇਨਕਮ ਟੈਕਸ ਕੈਲਕੁਲੇਟਰ ਪੰਜਾਬੀ ਵਿੱਚ, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/pa/income-tax-calculator/): ਤਨਖਾਹ ਅਤੇ ਹੋਰ ਆਮਦਨ ਭਰੋ: ਪੁਰਾਣੀ ਅਤੇ ਨਵੀਂ, ਦੋਹਾਂ ਪ੍ਰਣਾਲੀਆਂ ਵਿੱਚ ਤੁਹਾਡਾ ਟੈਕਸ, ਕਿਹੜੀ ਸਸਤੀ ਹੈ ਅਤੇ TDS ਤੋਂ ਬਾਅਦ ਕਿੰਨਾ ਭਰਨਾ ਬਾਕੀ ਹੈ।
 - [HRA ਕੈਲਕੁਲੇਟਰ ਪੰਜਾਬੀ ਵਿੱਚ, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/pa/hra-calculator/): ਮਕਾਨ ਕਿਰਾਇਆ ਭੱਤੇ (HRA) ਦਾ ਟੈਕਸ-ਮੁਕਤ ਹਿੱਸਾ ਕੱਢੋ: ਤਿੰਨ ਹੱਦਾਂ ਵਿੱਚੋਂ ਜੋ ਸਭ ਤੋਂ ਘੱਟ ਹੋਵੇ, ਅਤੇ ਪੁਰਾਣੀ ਅਤੇ ਨਵੀਂ ਪ੍ਰਣਾਲੀ ਵਿੱਚ ਉਸ ਦਾ ਅਸਰ।
@@ -1066,6 +1068,7 @@ The site in Indian languages. Each page is its English page with the words trans
 
 ### অসমীয়া (Assamese, as)
 
+- [অসমীয়াত কেলকুলেটৰ | TaxBachat](https://manishpolidas.github.io/taxbachat/as/): অসমীয়াত কেলকুলেটৰ: পুৰণি বনাম নতুন ব্যৱস্থা, আয়কৰ কেলকুলেটৰ, HRA কেলকুলেটৰ, হাতত পোৱা দৰমহা — আপোনাৰ ব্ৰাউজাৰত চলে।
 - [পুৰণি বনাম নতুন কৰ ব্যৱস্থা কেলকুলেটৰ, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/as/old-vs-new/): দৰমহা দিয়ক আৰু চাওক 2026-27 ত পুৰণি বা নতুন কৰ ব্যৱস্থাৰ কোনটো কিমান সস্তা, আৰু কিমান কৰ্তনত পুৰণিটোৱে আগবাঢ়ে।
 - [অসমীয়াত আয়কৰ কেলকুলেটৰ, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/as/income-tax-calculator/): দৰমহা আৰু অন্য আয় দিয়ক: পুৰণি আৰু নতুন দুয়োটা ব্যৱস্থাত আপোনাৰ কৰ, কোনটো সস্তা আৰু TDS ৰ পিছত কিমান দিবলৈ বাকী।
 - [অসমীয়াত HRA কেলকুলেটৰ, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/as/hra-calculator/): ঘৰ ভাড়া ভাট্টা (HRA) ৰ কৰমুক্ত অংশ উলিয়াওক: তিনিটা সীমাৰ ভিতৰত যিটো আটাইতকৈ কম, আৰু পুৰণি আৰু নতুন ব্যৱস্থাত তাৰ প্ৰভাৱ।
@@ -1108,6 +1111,7 @@ The site in Indian languages. Each page is its English page with the words trans
 
 ### اردو (Urdu, ur, right to left)
 
+- [اردو میں کیلکولیٹر | TaxBachat](https://manishpolidas.github.io/taxbachat/ur/): اردو میں کیلکولیٹر: پرانا بمقابلہ نیا نظام، انکم ٹیکس کیلکولیٹر، HRA کیلکولیٹر، ہاتھ میں آنے والی تنخواہ — آپ کے براؤزر میں چلتا ہے۔
 - [پرانا بمقابلہ نیا ٹیکس نظام کیلکولیٹر، 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/ur/old-vs-new/): تنخواہ درج کریں اور دیکھیں کہ ‎2026-27 میں پرانے یا نئے ٹیکس نظام میں سے کون سا کتنا سستا ہے، اور کتنی کٹوتی پر پرانا جیتتا ہے۔
 - [انکم ٹیکس کیلکولیٹر اردو میں، 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/ur/income-tax-calculator/): تنخواہ اور دیگر آمدنی درج کریں: پرانے اور نئے، دونوں نظاموں میں آپ کا ٹیکس، کون سا سستا ہے اور TDS کے بعد کتنا ادا کرنا باقی ہے۔
 - [HRA کیلکولیٹر اردو میں، 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/ur/hra-calculator/): مکان کرایہ الاؤنس (HRA) کا ٹیکس سے مستثنیٰ حصہ نکالیں: تین حدوں میں جو سب سے کم ہو، اور پرانے اور نئے نظام میں اس کا اثر۔
@@ -1150,6 +1154,7 @@ The site in Indian languages. Each page is its English page with the words trans
 
 ### मैथिली (Maithili, mai)
 
+- [मैथिलीमे कैलकुलेटर | TaxBachat](https://manishpolidas.github.io/taxbachat/mai/): मैथिलीमे कैलकुलेटर: पुरान बनाम नव व्यवस्था, आयकर कैलकुलेटर, HRA कैलकुलेटर, हाथमे आबय बला दरमाहा — अहाँक ब्राउज़रमे चलैत अछि।
 - [पुरान बनाम नव कर व्यवस्था कैलकुलेटर, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/mai/old-vs-new/): दरमाहा भरू आ देखू जे 2026-27 मे पुरान वा नव कर व्यवस्थामे कोन कतेक सस्त अछि, आ कतेक कटौती पर पुरान जीतैत अछि।
 - [आयकर कैलकुलेटर मैथिलीमे, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/mai/income-tax-calculator/): दरमाहा आ आन आय भरू: पुरान आ नव, दुनू व्यवस्थामे अहाँक कर, कोन सस्त अछि आ TDS क बाद कतेक भरब बाँकी अछि।
 - [HRA कैलकुलेटर मैथिलीमे, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/mai/hra-calculator/): मकान भाड़ा भत्ता (HRA) क कर-मुक्त भाग निकालू: तीन सीमामे जे सबसँ कम हो, आ पुरान आ नव व्यवस्थामे ओकर असर।
@@ -1192,6 +1197,7 @@ The site in Indian languages. Each page is its English page with the words trans
 
 ### कोंकणी (Konkani, kok)
 
+- [कोंकणींत कॅल्क्युलेटर | TaxBachat](https://manishpolidas.github.io/taxbachat/kok/): कोंकणींत कॅल्क्युलेटर: पोरणी विरुद्ध नवी पद्दत, आयकर कॅल्क्युलेटर, HRA कॅल्क्युलेटर, हातांत येवपी पगार — तुमच्या ब्राउझरांत चलता.
 - [पोरणी विरुद्ध नवी कर पद्दत कॅल्क्युलेटर, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/kok/old-vs-new/): पगार घालात आनी 2026-27 त पोरणी वा नवी कर पद्दत, खंयची कितली स्वस्त, आनी कितल्या वजावटीचेर पोरणी जिखता तें पळयात.
 - [आयकर कॅल्क्युलेटर कोंकणींत, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/kok/income-tax-calculator/): पगार आनी हेर उत्पन्न घालात: पोरणी आनी नवी, दोनूय पद्दतींनी तुमचो कर, खंयची स्वस्त आनी TDS उपरांत कितलो भरपाचो उरला.
 - [HRA कॅल्क्युलेटर कोंकणींत, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/kok/hra-calculator/): घर भाडें भत्त्याचो (HRA) करमुक्त भाग काडात: तीन मर्यादांतली सगळ्यांत उणी, आनी पोरणे आनी नव्या पद्दतींत ताचो परिणाम.
@@ -1234,6 +1240,7 @@ The site in Indian languages. Each page is its English page with the words trans
 
 ### नेपाली (Nepali, ne)
 
+- [नेपालीमा क्याल्कुलेटर | TaxBachat](https://manishpolidas.github.io/taxbachat/ne/): नेपालीमा क्याल्कुलेटर: पुरानो बनाम नयाँ व्यवस्था, आयकर क्याल्कुलेटर, HRA क्याल्कुलेटर, हातमा आउने तलब — तपाईंको ब्राउजरमै चल्छ।
 - [पुरानो बनाम नयाँ कर व्यवस्था क्याल्कुलेटर, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/ne/old-vs-new/): तलब हाल्नुहोस् र हेर्नुहोस् कि 2026-27 मा पुरानो वा नयाँ कर व्यवस्थामध्ये कुन कति सस्तो छ, र कति कटौतीमा पुरानो जित्छ।
 - [आयकर क्याल्कुलेटर नेपालीमा, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/ne/income-tax-calculator/): तलब र अन्य आय हाल्नुहोस्: पुरानो र नयाँ, दुवै व्यवस्थामा तपाईंको कर, कुन सस्तो छ र TDS पछि कति तिर्न बाँकी छ।
 - [HRA क्याल्कुलेटर नेपालीमा, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/ne/hra-calculator/): घरभाडा भत्ता (HRA) को करमुक्त भाग निकाल्नुहोस्: तीन सीमामध्ये जुन सबैभन्दा कम हुन्छ, र पुरानो र नयाँ व्यवस्थामा त्यसको असर।
@@ -1276,6 +1283,7 @@ The site in Indian languages. Each page is its English page with the words trans
 
 ### डोगरी (Dogri, doi)
 
+- [डोगरी च कैलकुलेटर | TaxBachat](https://manishpolidas.github.io/taxbachat/doi/): डोगरी च कैलकुलेटर: परानी बनाम नमीं व्यवस्था, इन्कम टैक्स कैलकुलेटर, HRA कैलकुलेटर, हत्थ च औने आह्ली तनखाह — तुंदे ब्राउजर च चलदा ऐ।
 - [परानी बनाम नमीं टैक्स व्यवस्था कैलकुलेटर, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/doi/old-vs-new/): तनखाह पाओ ते दिक्खो जे 2026-27 च परानी जां नमीं टैक्स व्यवस्था च केह्ड़ी किन्नी सस्ती ऐ, ते किन्नी कटौती पर परानी जित्तदी ऐ।
 - [इन्कम टैक्स कैलकुलेटर डोगरी च, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/doi/income-tax-calculator/): तनखाह ते दूई आमदनी पाओ: परानी ते नमीं, दौनें व्यवस्थाएं च तुंदा टैक्स, केह्ड़ी सस्ती ऐ ते TDS दे बाद किन्ना भरना बाकी ऐ।
 - [HRA कैलकुलेटर डोगरी च, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/doi/hra-calculator/): मकान कराया भत्ते (HRA) दा टैक्स-मुक्त हिस्सा कड्ढो: त्रै सीमाएं च जेह्ड़ा सारें शा घट्ट होऐ, ते परानी ते नमीं व्यवस्था च उसदा असर।
@@ -1318,6 +1326,7 @@ The site in Indian languages. Each page is its English page with the words trans
 
 ### बड़ो (Bodo, brx)
 
+- [बड़ो रावआव कैलकुलेटरफोर | TaxBachat](https://manishpolidas.github.io/taxbachat/brx/): बड़ो रावआव कैलकुलेटरफोर: गोजाम आरो गोदान बेबस्था, आय खाजना कैलकुलेटर, HRA कैलकुलेटर, आखायाव मोननाय दरमाहा — नोंथांनि ब्राउजारआव हाबा मावो।
 - [गोजाम आरो गोदान खाजना बेबस्था कैलकुलेटर, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/brx/old-vs-new/): दरमाहा लिर आरो नाय 2026-27 आव गोजाम एबा गोदान खाजना बेबस्थानि गेजेराव माबेयाव बेसेबां खाजना खम, आरो बेसेबां डिडाकसनाव गोजामआ देरहायो।
 - [आय खाजना कैलकुलेटर बड़ो रावआव, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/brx/income-tax-calculator/): दरमाहा आरो गुबुन आय लिर: गोजाम आरो गोदान, मोननै बेबस्थायावबो नोंथांनि खाजना, माबेयाव खम आरो TDS नि उनाव बेसेबां होनो बाकि दं।
 - [HRA कैलकुलेटर बड़ो रावआव, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/brx/hra-calculator/): न भारा भातानि (HRA) खाजना-गैयि बाहागोखौ दिहुन: थाम सिमानि गेजेराव जेबे गासैनिख्रुइ खम, आरो गोजाम आरो गोदान बेबस्थायाव बेनि गोहो।
@@ -1360,6 +1369,7 @@ The site in Indian languages. Each page is its English page with the words trans
 
 ### संस्कृतम् (Sanskrit, sa)
 
+- [संस्कृते गणकानि | TaxBachat](https://manishpolidas.github.io/taxbachat/sa/): संस्कृते गणकानि: पुरातनव्यवस्था उत नूतनव्यवस्था, आयकरगणकम्, HRA गणकम्, हस्ते आगच्छत् वेतनम् — भवतः ब्राउजर-मध्ये चलति।
 - [पुरातन-नूतन-करव्यवस्था-तुलनागणकम्, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/sa/old-vs-new/): वेतनं लिखतु पश्यतु च 2026-27 वर्षे पुरातन-नूतनकरव्यवस्थयोः कतमा कियत् न्यूनव्यया, कियति कर्तने पुरातनी विजयते च।
 - [आयकरगणकं संस्कृते, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/sa/income-tax-calculator/): वेतनम् अन्यम् आयं च लिखतु: पुरातन-नूतनयोः उभयोः व्यवस्थयोः भवतः करः, कतमा न्यूनव्यया, TDS अनन्तरं कियत् देयम् अवशिष्टं च।
 - [HRA गणकं संस्कृते, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/sa/hra-calculator/): गृहभाटकभत्तस्य (HRA) करमुक्तं भागं गणयतु: तिसृषु सीमासु या न्यूनतमा, पुरातन-नूतनव्यवस्थयोः तस्य प्रभावः च।
@@ -1402,6 +1412,7 @@ The site in Indian languages. Each page is its English page with the words trans
 
 ### سنڌي (Sindhi, sd-Arab, right to left)
 
+- [سنڌي ۾ ڪيلڪيوليٽر | TaxBachat](https://manishpolidas.github.io/taxbachat/sd/): سنڌي ۾ ڪيلڪيوليٽر: پراڻو بمقابلي نئون نظام، انڪم ٽيڪس ڪيلڪيوليٽر، HRA ڪيلڪيوليٽر، هٿ ۾ ايندڙ پگهار — توهان جي برائوزر ۾ هلي ٿو.
 - [پراڻو بمقابلي نئون ٽيڪس نظام ڪيلڪيوليٽر، 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/sd/old-vs-new/): پگهار وجهو ۽ ڏسو ته ‎2026-27 ۾ پراڻي يا نئين ٽيڪس نظام مان ڪهڙو ڪيترو سستو آهي، ۽ ڪيتري ڪٽوتي تي پراڻو کٽي ٿو.
 - [انڪم ٽيڪس ڪيلڪيوليٽر سنڌي ۾، 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/sd/income-tax-calculator/): پگهار ۽ ٻي آمدني وجهو: پراڻي ۽ نئين، ٻنهي نظامن ۾ توهان جو ٽيڪس، ڪهڙو سستو آهي ۽ TDS کان پوءِ ڪيترو ڀرڻو باقي آهي.
 - [HRA ڪيلڪيوليٽر سنڌي ۾، 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/sd/hra-calculator/): گهر جي ڪرائي ڀتي (HRA) جو ٽيڪس کان آزاد حصو ڳڻيو: ٽن حدن مان جيڪا سڀ کان گهٽ هجي، ۽ پراڻي ۽ نئين نظام ۾ ان جو اثر.
@@ -1444,6 +1455,7 @@ The site in Indian languages. Each page is its English page with the words trans
 
 ### کٲشُر (Kashmiri, ks-Arab, right to left)
 
+- [کٲشرِس منٛز کیلکولیٹر | TaxBachat](https://manishpolidas.github.io/taxbachat/ks/): کٲشرِس منٛز کیلکولیٹر: پرون بمقابلہٕ نۆو نظام، انکم ٹیکس کیلکولیٹر، HRA کیلکولیٹر، اَتھس منٛز تنخواہ — یہِ چلان تُہٕنٛدِس براؤزرس منٛز۔
 - [پرون بمقابلہٕ نۆو ٹیکس نظام کیلکولیٹر، 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/ks/old-vs-new/): تنخواہ درج کٔرِو تہٕ ؤچھِو ‎2026-27 منٛز پرون یا نۆو ٹیکس نظام کُس کوٗتاہ سستہٕ چھُ، تہٕ کوٚتٕج کٹوتی پؠٹھ پرون جیٚنان چھُ۔
 - [انکم ٹیکس کیلکولیٹر کٲشرِس منٛز، 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/ks/income-tax-calculator/): تنخواہ تہٕ باقی آمدنی درج کٔرِو: پرون تہٕ نۆو، دۄشوٕنی نظامن منٛز تُہُنٛد ٹیکس، کُس سستہٕ چھُ تہٕ TDS پتہٕ کوٗتاہ بَرُن باقی چھُ۔
 - [HRA کیلکولیٹر کٲشرِس منٛز، 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/ks/hra-calculator/): مکان کرایہٕ بَتہٕ (HRA) ہُنٛد ٹیکس فری حصہٕ کڈِو: ترٛٮ۪ن حدن منٛزٕ یُس سارِوٕے کھوتہٕ کم آسہِ، تہٕ پرٲنِس تہٕ نٔوِس نظامس منٛز امیُک اثر۔
@@ -1486,6 +1498,7 @@ The site in Indian languages. Each page is its English page with the words trans
 
 ### ꯃꯤꯇꯩꯂꯣꯟ (Manipuri, mni-Mtei)
 
+- [ꯃꯤꯇꯩꯂꯣꯟꯗ ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔ | TaxBachat](https://manishpolidas.github.io/taxbachat/mni/): ꯃꯤꯇꯩꯂꯣꯟꯗ ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔ: ꯑꯔꯤꯕ ꯑꯃꯁꯨꯡ ꯑꯅꯧꯕ ꯔꯦꯖꯤꯝ, ꯏꯟꯀꯝ ꯇꯦꯛꯁ ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔ, HRA ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔ, ꯈꯨꯠꯇ ꯐꯡꯕ ꯁꯦꯂꯥꯔꯤ — ꯅꯍꯥꯛꯀꯤ ꯕ꯭ꯔꯥꯎꯁꯔꯗ ꯆꯠꯂꯤ꯫
 - [ꯑꯔꯤꯕ ꯑꯃꯁꯨꯡ ꯑꯅꯧꯕ ꯇꯦꯛꯁ ꯔꯦꯖꯤꯝ ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔ, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/mni/old-vs-new/): ꯁꯦꯂꯥꯔꯤ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ ꯑꯗꯨꯒ 2026-27ꯗ ꯑꯔꯤꯕ ꯅꯠꯇ꯭ꯔꯒ ꯑꯅꯧꯕ ꯇꯦꯛꯁ ꯔꯦꯖꯤꯝ ꯀꯅꯥꯒꯤ ꯀꯌꯥ ꯍꯟꯊꯕꯒꯦ, ꯑꯃꯁꯨꯡ ꯗꯤꯗꯦꯛꯁꯟ ꯀꯌꯥ ꯑꯣꯏꯔꯕꯗꯤ ꯑꯔꯤꯕ ꯑꯗꯨ ꯍꯦꯟꯅ ꯐꯩ ꯌꯦꯡꯕꯤꯌꯨ꯫
 - [ꯏꯟꯀꯝ ꯇꯦꯛꯁ ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔ ꯃꯤꯇꯩꯂꯣꯟꯗ, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/mni/income-tax-calculator/): ꯁꯦꯂꯥꯔꯤ ꯑꯃꯁꯨꯡ ꯑꯇꯣꯞꯄ ꯏꯟꯀꯝ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ: ꯑꯔꯤꯕ ꯑꯃꯁꯨꯡ ꯑꯅꯧꯕ ꯔꯦꯖꯤꯝ ꯑꯅꯤꯃꯛꯇ ꯅꯍꯥꯛꯀꯤ ꯇꯦꯛꯁ, ꯀꯅꯥꯒꯤ ꯇꯦꯛꯁ ꯍꯟꯊꯕꯒꯦ ꯑꯃꯁꯨꯡ TDSꯒꯤ ꯃꯇꯨꯡꯗ ꯀꯌꯥ ꯄꯤꯅꯕ ꯂꯦꯝꯂꯤꯕꯒꯦ꯫
 - [HRA ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔ ꯃꯤꯇꯩꯂꯣꯟꯗ, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/mni/hra-calculator/): ꯌꯨꯝ ꯚꯥꯔꯥ ꯑꯂꯥꯋꯦꯟꯁ (HRA)ꯒꯤ ꯇꯦꯛꯁ ꯂꯩꯇꯕ ꯁꯔꯨꯛ ꯍꯤꯁꯥꯕ ꯇꯧꯕꯤꯌꯨ: ꯉꯝꯈꯩ ꯑꯍꯨꯝꯒꯤ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯍꯟꯊꯕ, ꯑꯃꯁꯨꯡ ꯑꯔꯤꯕ ꯑꯃꯁꯨꯡ ꯑꯅꯧꯕ ꯔꯦꯖꯤꯝꯗ ꯃꯒꯤ ꯃꯍꯩ꯫
@@ -1528,6 +1541,7 @@ The site in Indian languages. Each page is its English page with the words trans
 
 ### ᱥᱟᱱᱛᱟᱲᱤ (Santali, sat-Olck)
 
+- [ᱥᱟᱱᱛᱟᱲᱤ ᱨᱮ ᱠᱮᱞᱠᱩᱞᱮᱴᱚᱨ | TaxBachat](https://manishpolidas.github.io/taxbachat/sat/): ᱥᱟᱱᱛᱟᱲᱤ ᱨᱮ ᱠᱮᱞᱠᱩᱞᱮᱴᱚᱨ: ᱢᱟᱨᱮ ᱥᱮ ᱱᱟᱣᱟ ᱨᱤᱡᱤᱢ, ᱟᱨᱡᱟᱣ ᱴᱮᱠᱥ ᱠᱮᱞᱠᱩᱞᱮᱴᱚᱨ, HRA ᱠᱮᱞᱠᱩᱞᱮᱴᱚᱨ, ᱛᱤ ᱨᱮ ᱧᱟᱢᱚᱜ ᱫᱚᱨᱢᱟᱦᱟ — ᱱᱚᱣᱟ ᱟᱢᱟᱜ ᱵᱨᱟᱩᱥᱟᱨ ᱨᱮ ᱪᱟᱞᱟᱜᱼᱟ᱾
 - [ᱢᱟᱨᱮ ᱥᱮ ᱱᱟᱣᱟ ᱴᱮᱠᱥ ᱨᱤᱡᱤᱢ ᱠᱮᱞᱠᱩᱞᱮᱴᱚᱨ, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/sat/old-vs-new/): ᱫᱚᱨᱢᱟᱦᱟ ᱚᱞ ᱢᱮ ᱟᱨ ᱧᱮᱞ ᱢᱮ 2026-27 ᱨᱮ ᱢᱟᱨᱮ ᱥᱮ ᱱᱟᱣᱟ ᱴᱮᱠᱥ ᱨᱤᱡᱤᱢ ᱨᱮ ᱚᱠᱟ ᱪᱮᱛᱟᱹᱠ ᱠᱟᱹᱢ, ᱟᱨ ᱪᱮᱛᱟᱹᱠ ᱠᱟᱴᱟᱣ ᱨᱮ ᱢᱟᱨᱮ ᱡᱤᱛᱚᱜᱼᱟ᱾
 - [ᱟᱨᱡᱟᱣ ᱴᱮᱠᱥ ᱠᱮᱞᱠᱩᱞᱮᱴᱚᱨ ᱥᱟᱱᱛᱟᱲᱤ ᱨᱮ, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/sat/income-tax-calculator/): ᱫᱚᱨᱢᱟᱦᱟ ᱟᱨ ᱮᱴᱟᱜ ᱟᱨᱡᱟᱣ ᱚᱞ ᱢᱮ: ᱢᱟᱨᱮ ᱟᱨ ᱱᱟᱣᱟ, ᱵᱟᱨᱮᱟ ᱨᱤᱡᱤᱢ ᱨᱮ ᱟᱢᱟᱜ ᱴᱮᱠᱥ, ᱚᱠᱟ ᱠᱟᱹᱢ ᱟᱨ TDS ᱛᱟᱭᱚᱢ ᱪᱮᱛᱟᱹᱠ ᱮᱢᱚᱜ ᱵᱟᱠᱤ᱾
 - [HRA ᱠᱮᱞᱠᱩᱞᱮᱴᱚᱨ ᱥᱟᱱᱛᱟᱲᱤ ᱨᱮ, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/sat/hra-calculator/): ᱚᱲᱟᱜ ᱵᱷᱟᱲᱟ ᱵᱷᱟᱴᱟ (HRA) ᱨᱮᱭᱟᱜ ᱴᱮᱠᱥ ᱵᱟᱹᱱᱩᱜ ᱦᱟᱹᱴᱤᱧ ᱞᱮᱠᱷᱟ ᱢᱮ: ᱯᱮ ᱥᱤᱢᱟ ᱨᱮ ᱡᱟᱦᱟᱱ ᱠᱟᱹᱢ, ᱟᱨ ᱢᱟᱨᱮ ᱟᱨ ᱱᱟᱣᱟ ᱨᱤᱡᱤᱢ ᱨᱮ ᱱᱚᱣᱟ ᱨᱮᱭᱟᱜ ᱟᱥᱟᱹᱨ᱾
@@ -1593,7 +1607,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [Tax guide for investors and traders, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/guides/investors-and-traders/): Investing and trading in 2026-27: capital gains rates, the ₹1.25 lakh exemption, holding periods, harvesting, F&O and intraday, and carrying losses forward.
 - [Tax guide for landlords, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/guides/landlords/): Rental income in 2026-27: the 30% deduction, municipal tax, loan interest, house property losses, co-owning, a third home and selling property.
 - [I just…: what to do about tax after a life event | TaxBachat](https://manishpolidas.github.io/taxbachat/i-just/): First job, new job, bonus, a sale of shares or a house, a move abroad, marriage, a baby or a tax notice: what to do about tax, step by step.
-- [Income tax guides in 8 Indian languages | TaxBachat](https://manishpolidas.github.io/taxbachat/languages/): Simple income tax guides for salaried people in eight Indian languages, for tax year 2026-27.
+- [Income tax calculators and guides in 22 Indian languages | TaxBachat](https://manishpolidas.github.io/taxbachat/languages/): Income tax calculators in 22 Indian languages and simple tax guides in 8, for tax year 2026-27: Hindi, Bengali, Tamil, Telugu, Urdu and more.
 - [Tax quiz 2026-27: test what you know | TaxBachat](https://manishpolidas.github.io/taxbachat/quiz/): Thirty questions in three rounds on tax year 2026-27: the basics, your salary, and investing and filing. Instant answers with the reason and a link to learn more.
 - [Tax myths and facts for 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/myths/): 70 common tax myths in India, with the facts, the reason and the page to read: salary, savings, filing, investing, property, business and GST, NRIs and family.
 - [Tax diary 2026-27: what to do each month | TaxBachat](https://manishpolidas.github.io/taxbachat/tips/): A month-by-month tax diary for April 2026 to March 2027 and the filing season: regime choice, advance tax, AIS, Form 130, proofs and the 31 March rush.

@@ -233,7 +233,7 @@
   // keeps the calculator's inputs (the ?query) and remembers the choice (localStorage "tb-lang"). Nothing redirects:
   // on an English page, a saved language that this page also has is offered in a small banner, which can be dismissed
   // (remembered in "tb-lang-off" until another language is picked). build.py renders the picker on every page that
-  // has versions; a page with only <html data-langs> (tools/i18n/README.md, "Picker data") gets one from that.
+  // has versions; a page with only the #tb-langs list (tools/i18n/README.md, "Picker data") gets one from that.
   // The query is read now, before a calculator takes it off the address (tools.js, calc.js); a calculator that can
   // write its current inputs as a query (TB.pageQuery, tools.js) gives that instead, so edits made since are kept.
   var q0 = location.search;
@@ -278,7 +278,9 @@
 
     function fromData() {
       var vs, cur = null;
-      try { vs = JSON.parse(root.getAttribute("data-langs") || "null"); } catch (e) { return null; }
+      // the list is <script type="application/json" id="tb-langs"> in <head> (data-langs on <html> on older pages)
+      var lj = document.getElementById("tb-langs");
+      try { vs = JSON.parse((lj && lj.textContent) || root.getAttribute("data-langs") || "null"); } catch (e) { return null; }
       var nav = document.querySelector("header .links");
       if (!vs || vs.length < 2 || !nav) return null;
       var d = document.createElement("details"), s = document.createElement("summary"), w = document.createElement("div"), ul = document.createElement("ul");

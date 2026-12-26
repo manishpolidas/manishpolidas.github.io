@@ -290,18 +290,49 @@ def _more(code, slug):
     return f'<section class="sp tnear"><h2>{p.CHROME["more"]}</h2><div class="tcards">{items}</div></section>'
 
 
-def _tail(code, slug, extra=""):
+# ---- BEGIN seo-multilingual L9
+# The link from a translated calculator to its English page: "<English page>: <the English page's name>", the first
+# part in the language (each package's CHROME["tail"] uses the same words for "the English page"; a package may set
+# EN_PAGE instead), the name marked as English. A language with neither keeps "English page", marked as English.
+EN_PAGE = {
+    "hi": "अंग्रेज़ी पन्ना", "bn": "ইংরেজি পাতা", "mr": "इंग्रजी पान", "te": "ఇంగ్లీష్ పేజీ", "ta": "ஆங்கிலப் பக்கம்",
+    "gu": "અંગ્રેજી પેજ", "kn": "ಇಂಗ್ಲಿಷ್ ಪುಟ", "ml": "ഇംഗ്ലീഷ് പേജ്", "or": "ଇଂରାଜୀ ପୃଷ୍ଠା", "pa": "ਅੰਗਰੇਜ਼ੀ ਪੰਨਾ",
+    "as": "ইংৰাজী পৃষ্ঠা", "ur": "انگریزی صفحہ", "mai": "अंग्रेजी पन्ना", "kok": "इंग्लीश पान", "ne": "अङ्ग्रेजी पेज",
+    "doi": "अंग्रेजी सफा", "brx": "इंराजि बिलाइ", "sa": "आङ्ग्लपृष्ठम्", "sd": "انگريزي صفحو", "ks": "انگریزی صفحہٕ",
+    "mni": "ꯏꯡꯂꯤꯁ ꯂꯃꯥꯏ", "sat": "ᱤᱝᱨᱮᱡᱤ ᱥᱟᱦᱴᱟ",
+}
+
+
+EN_NAME = "<!--tb-en-name-->"  # where the English name goes once the page is through the table (fill_en_name)
+
+
+def en_page_link(code, slug, name):
+    """The anchor to the English page at /<slug>/. The name (plain English text) goes in after the table has been
+    applied (fill_en_name), so the table cannot translate it: until then the anchor holds EN_NAME."""
+    word = getattr(pkg(code), "EN_PAGE", None) or EN_PAGE.get(code)
+    lead = html.escape(word) if word else '<span lang="en-IN">English page</span>'
+    return f'<a hreflang="en-IN" href="{C.BASE}{slug}/">{lead}: <span lang="en-IN">{EN_NAME}</span></a>'
+
+
+def fill_en_name(h, name):
+    return h.replace(EN_NAME, html.escape(name), 1)
+# ---- END seo-multilingual L9
+
+
+def _tail(code, slug, extra="", name=None):
     en = f"{C.BASE}{slug}/"
+    if name:  # seo-multilingual L9
+        return f'<p class="small">{pkg(code).CHROME["tail"]} {en_page_link(code, slug, name)}.</p>{extra}{_more(code, slug)}'
     return (f'<p class="small">{pkg(code).CHROME["tail"]} <a lang="en-IN" hreflang="en-IN" href="{en}">English page: full '
             f'explanation</a>.</p>{extra}{_more(code, slug)}')
 
 
 def _crumb(code, ui, name):
-    # the language's own page (its guide from tools/_lang_<code>.py, or its home) when one is built; else plain text
+    # the language's own page at level 2: its guide (tools/_lang_<code>.py), its mirrored home (home.py), or the home
+    # tools/languages.py builds for every other built language (seo-multilingual L3)
     import importlib.util
-    home = guide_rel(code) != f"{code}/"   # a home page at /<code>/ moves the guide to /<code>/guide/
-    rel = guide_rel(code) if importlib.util.find_spec(f"tools._lang_{code}") else f"{code}/" if home else None
-    return ui.crumb((ui.BASE + rel if rel else None, i18n.get(code)["native"]), (None, name))
+    rel = guide_rel(code) if importlib.util.find_spec(f"tools._lang_{code}") else f"{code}/"
+    return ui.crumb((ui.BASE + rel, i18n.get(code)["native"]), (None, name))
 
 
 def _tool_page(code, ui, t):
@@ -321,7 +352,10 @@ def _tool_page(code, ui, t):
             f'{_switch(code, slug)}<p class="lede">{p["lede"]}</p>'
             f'<p class="tfav"><button class="lnk" id="tfav" type="button" aria-pressed="false"><span>Add to favourites</span></button></p>'
             f'<div class="calc{lay}"{ui.rbar_attr(t.get("rbar"))}>{form}{links(code, out)}</div><div class="prose tprose">{secs}</div>'
-            f'{_tail(code, slug)}{srcs}</article>')
+            f'{_tail(code, slug, name=t["name"])}{srcs}</article>')
+
+
+OLD_VS_NEW_NAME = "Old vs new regime calculator"  # build.py's calculator page (the name its tools.json entry has)
 
 
 def _calc_page(code, ui):
@@ -331,7 +365,7 @@ def _calc_page(code, ui):
     b = re.sub(r'<nav class="crumb".*?</nav>', _crumb(code, ui, p["name"]), b, 1, re.S)
     b = b.replace('<article class="bp">', f'<article class="bp {code}-page" lang="{tag}">', 1)
     b = b.replace("<h1>Old regime or new?</h1>", "<h1>Old regime or new?</h1>" + _switch(code, "old-vs-new"), 1)
-    b = b.replace("</article>", _tail(code, "old-vs-new") + "</article>", 1)
+    b = b.replace("</article>", _tail(code, "old-vs-new", name=OLD_VS_NEW_NAME) + "</article>", 1)
     return b
 
 
@@ -358,15 +392,36 @@ def calc_page(code, ui, slug):
         body = _tool_page(code, ui, t)
         scripts = ui.rbar_scripts(t.get("rbar")) + ("tax.js", "tools.js") + tuple(t.get("scripts", ())) + (t["script"],)
         data, verified = t.get("data"), t["verified"]
-    return dict(rel=f"{code}/{slug}/", title=p["title"], desc=p["desc"], body=table(code).tr_html(label_en(body)),
+    en_name = OLD_VS_NEW_NAME if slug == "old-vs-new" else t["name"]  # seo-multilingual L9
+    return dict(rel=f"{code}/{slug}/", title=p["title"], desc=p["desc"], body=fill_en_name(table(code).tr_html(label_en(body)), en_name),
                 scripts=scripts + script(code, slug), data=data, lang=i18n.get(code)["tag"], modified=verified, kind="tool",
                 code=code, wrap=True)
 
 
 # ---- pages mirrored from the English page (home.py, hubs.py, guide.py, breaks/)
 
+# ---- BEGIN seo-multilingual L5
+_CRUMB = re.compile(r'(<nav class="crumb"[^>]*>)(.*?)</nav>', re.S)
+
+
+def own_crumb(code, body):
+    """A mirrored page's breadcrumb: TaxBachat / <the language's page at /<code>/> / <this page>, in place of the
+    English hubs between (a topic hub in English is not this language's level 2)."""
+    m = _CRUMB.search(body)
+    if not m or "<span>/</span>" not in m.group(2):
+        return body
+    first, last = m.group(2).split("<span>/</span>", 1)[0], m.group(2).rsplit("<span>/</span>", 1)[1]
+    import importlib.util
+    rel = guide_rel(code) if importlib.util.find_spec(f"tools._lang_{code}") else f"{code}/"
+    mid = f'<span>/</span><a href="{C.BASE}{rel}">{html.escape(i18n.get(code)["native"])}</a><span>/</span>'
+    return body[:m.start()] + m.group(1) + first + mid + last + "</nav>" + body[m.end():]
+# ---- END seo-multilingual L5
+
+
 def mirror_page(code, en_rel, en):
     T = table(code)
+    if en_rel:  # seo-multilingual L5 (the mirrored home, at /<code>/, keeps its own)
+        en = dict(en, body=own_crumb(code, en["body"]))
     return dict(rel=f"{code}/{en_rel}", title=T.tr(en["title"]), desc=T.tr(en["desc"]), body=T.tr_html(label_en(links(code, en["body"]))),
                 scripts=tuple(en["scripts"]) + script(code, chunk_key(code, en_rel)), lang=i18n.get(code)["tag"], head=en["head"], kind=en["kind"],
                 modified=en["modified"], code=code)
@@ -412,6 +467,15 @@ def cluster(members):
     data = [dict(code=c, tag=i18n.get(c)["tag"], native=i18n.get(c)["native"], dir=i18n.get(c)["dir"], url=C.BASE + r)
             for c, r in members]
     return links_, html.escape(json.dumps(data, ensure_ascii=False, separators=(",", ":")), quote=True)
+
+
+def langs_json(members):
+    """members as for cluster(): the picker's list as JSON for <script type="application/json" id="tb-langs"> (the
+    same rows cluster() gives; seo-multilingual L8: in <head> after the charset, not on <html>)."""
+    order = {x["code"]: i for i, x in enumerate(i18n.LANGS)}
+    data = [dict(code=c, tag=i18n.get(c)["tag"], native=i18n.get(c)["native"], dir=i18n.get(c)["dir"], url=C.BASE + r)
+            for c, r in sorted(members, key=lambda m: order[m[0]])]
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
 def picker_versions(members):

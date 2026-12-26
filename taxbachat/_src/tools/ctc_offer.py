@@ -96,7 +96,8 @@ def tools(ui):
         related=["restructure-your-ctc", "hra-exemption", "standard-deduction"],
         next=[("employer-nps-calculator", "Employer NPS in detail"),
               ("company-car-perquisite-calculator", "A company car or fuel? Its perk value"),
-              ("lta-block-tracker", "Track your LTA journeys"), ("payslip-xray", "Joined? X-ray your first payslip")],
+              ("lta-block-tracker", "Track your LTA journeys"), ("payslip-xray", "Joined? X-ray your first payslip"),
+              ("why-is-my-tax-different", "Compare this offer with your current pay: why the tax is different", "en")],  # round-67 why-is-my-tax-different
         assume="Information, not advice. Each part is moved out of the special allowance, so CTC and gross pay stay the "
                "same. Whether your employer offers a part is its policy. Meal cards and phone reimbursement are treated "
                "as tax-free in both regimes, this site's reading of rule 15; LTA and HRA count in the old regime only. "

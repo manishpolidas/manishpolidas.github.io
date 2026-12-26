@@ -158,6 +158,7 @@ def tools(ui):
               ("damaged-property-insurance-gain-calculator", "Insurance money for a destroyed asset"),  # round-65 damaged-property-insurance-gain-calculator
               ("tenancy-surrender-compensation-calculator", "Inherited a tenancy and giving it up? Tax on the money", "en"),  # round-65 tenancy-surrender-compensation-calculator
               ("huf-partition-checker", "Got it on an HUF partition? Is the partition recognised?", "en"),  # round-65 huf-partition-checker
+              ("future-sale-proof-file", "Bought an asset instead? Build its sale proof file", "en"),  # round-67 future-sale-proof-file
               ("family-emergency-tax-file", "Write down where each family member’s papers are", "en")],  # round-66 family-emergency-tax-file
         assume="Information, not advice. For an individual, HUF or trust selling an asset that came to it by one of the "
                "routes listed. The cost and dates come from your answers; nothing is checked against records. It works "

@@ -2430,6 +2430,24 @@ Q("overseas-property-sale", "nri", "I sold a house abroad after coming back to I
   kw="overseas foreign property house flat abroad sale capital gain rnor returning nri foreign tax credit form 44 form 67 dtaa 159 160 82 54",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 overseas-property-sale-calculator
+# ---- BEGIN round-65 company-loss-shareholding-checker (section 119, old 78 and 79; not changed by the Finance Act, 2026)
+Q("company-loss-shareholding", "biz", "Our private company's shares are being sold. Will its old losses lapse?",
+  "They can. Under section 119(3) of the Income-tax Act, 2025 (the old section 79), where the shareholding of a company in "
+  "which the public are not substantially interested changes during a tax year, a loss of an earlier year can be set off "
+  "only if, on the last day of the tax year, shares carrying at least 51% of the voting power are beneficially held by the "
+  "people who held at least 51% on the last day of the year the loss was made. An eligible start-up under section 140 keeps "
+  "a loss of its first ten years if every voting shareholder of the loss year still holds those shares. A change due to a "
+  "shareholder's death, a gift to a relative or an approved insolvency resolution plan is outside the test (section 119(4)). "
+  "For a firm or LLP, section 119(1) takes away a retired or deceased partner's share of the loss, beyond his share of the "
+  "year's profit.",
+  tl=["company-loss-shareholding-checker", "loss-carry-forward-register", "startup-tax-holiday-planner"],
+  alt=["section 79 change in shareholding", "51% voting power loss carry forward", "company loss lapse on share transfer",
+       "funding round losses carry forward", "startup loss carry forward shareholding change", "section 119 loss",
+       "partner retirement firm loss", "section 78 change in constitution loss", "acquired company losses set off",
+       "do losses survive change of control"],
+  kw="loss carry forward company shareholding change 51% voting power section 79 119 startup partner retired deceased firm llp constitution succession",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 company-loss-shareholding-checker
 
 
 def _curly(x):

@@ -68,6 +68,7 @@ def tools(ui):
         empty="Add a loss with its tax year and amount to see what can be set off.",
         out_title="Your losses this year",
         related=["carry-forward-losses", "set-off-fo-losses", "house-property-loss-against-salary", "tax-loss-harvesting"],
+        next=[("company-loss-shareholding-checker", "A company or firm: do losses survive a share sale or partner exit?", "en")],  # round-65 company-loss-shareholding-checker
         assume="This year's own losses are set off first, then brought-forward losses, oldest first. A loss can be used in the 8 tax years after "
                "the year it arose (speculation: 4, shown as unconfirmed). Losses from years before the 2025 Act keep their type and their original "
                "clock under its saving clause, as the e-filing portal's FAQ says. Unabsorbed depreciation and other special cases are not covered. "

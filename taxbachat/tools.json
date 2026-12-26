@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 225,
+ "count": 226,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -5949,6 +5949,41 @@
     "tp": "120000"
    },
    "empty": "Enter the date you received the order."
+  },
+  {
+   "slug": "compliance-penalty-finder",
+   "name": "Compliance penalty finder",
+   "group": "filing",
+   "blurb": "Missed a return, a TDS statement, a tax audit or a notice? The fee or penalty, and the most it can be.",
+   "url": "https://manishpolidas.github.io/taxbachat/compliance-penalty-finder/",
+   "keywords": [
+    "late fee",
+    "penalty",
+    "234e",
+    "234f",
+    "271b",
+    "271a",
+    "271fa",
+    "234h",
+    "272a",
+    "271c",
+    "271d",
+    "271e",
+    "section 427",
+    "section 428",
+    "section 454",
+    "audit fee",
+    "sft late fee",
+    "aadhaar pan fee",
+    "notice not replied",
+    "books of account penalty",
+    "income tax penalty list"
+   ],
+   "example": {
+    "w": "audit",
+    "days": "45"
+   },
+   "empty": "Pick what you missed."
   },
   {
    "slug": "tax-time-limits-checker",

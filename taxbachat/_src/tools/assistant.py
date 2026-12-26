@@ -2443,6 +2443,21 @@ Q("unsold-flats-notional-rent", "biz", "Is a builder taxed on notional rent for 
   kw="unsold flats builder developer stock-in-trade inventory notional rent annual value nil two years completion certificate 23(5) 21(5)",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 unsold-property-rent-value-calculator
+# ---- BEGIN round-65 damaged-property-insurance-gain-calculator (section 67(2) to (4) of the 2025 Act, old 45(1A))
+Q("insurance-claim-capital-gain", "invest", "Is the insurance money for a house or asset destroyed in a fire or flood taxed?",
+  "It can be. Under section 67(2) of the Income-tax Act, 2025 (old 45(1A)), money or assets received from an insurer for "
+  "damage to or destruction of a capital asset by a flood, cyclone, earthquake or other natural calamity, a riot or civil "
+  "disturbance, an accidental fire or explosion, or enemy action are a capital gain, taxed in the tax year the money is "
+  "received. The money is the sale price, less the cost and improvements. Theft, road accidents and money from someone "
+  "other than an insurer are outside it. Your own car, furniture or phone are personal effects, not capital assets, so a "
+  "claim on them is not a capital gain; jewellery and art are capital assets.",
+  br=["long-term-holding-periods"], tl=["damaged-property-insurance-gain-calculator", "personal-asset-sale-checker"],
+  alt=["insurance claim capital gain", "fire insurance claim taxable", "flood insurance money tax", "section 45(1a)",
+       "insurance money for destroyed house tax", "is insurance claim income", "earthquake damage insurance tax",
+       "riot damage insurance claim tax", "insurance compensation destroyed asset capital gains"],
+  kw="insurance claim insurer damage destruction destroyed fire flood cyclone earthquake riot explosion enemy capital gain 67(2) 45(1a) received",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 damaged-property-insurance-gain-calculator
 
 
 def _curly(x):

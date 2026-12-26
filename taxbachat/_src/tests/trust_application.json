@@ -1,0 +1,17 @@
+{
+ "page": "trust-income-application-calculator/",
+ "fn": "trust-income-application-calculator",
+ "cases": [
+  {"name": "The example: regular income 50L, spent 38L, set apart 3L for 5 years. 85% = 42.5L; 41L applied and accumulated; taxable 1.5L (336(b)); left 9L, capped at 15% = 7.5L deemed accumulated (343). Accumulated in 2026-27, 5 years: last year 2030-31 (by 31 March 2031) or 2031-32 (by 31 March 2032)", "in": {"ty": "2026-27", "reg": 5000000, "app": 3800000, "don": 0, "acc": 300000, "yrs": "5", "dap": 0}, "expect": {"n.need": 4250000, "n.total": 4100000, "n.taxable": 150000, "n.dacc": 750000, "n.short": 150000, "n.lastEarly": 2031, "n.lastLate": 2032, "verdict": "~₹1,50,000 short of 85%", "notes": "~31 March 2031"}},
+  {"name": "Same, with 1.5L deemed application (Form 108): application gap 42.5L - 38L = 4.5L, so 1.5L allowed; total 42.5L; nil taxable; deemed acc 50 - 38 - 1.5 - 3 = 7.5L; spend by 2027-28", "in": {"ty": "2026-27", "reg": 5000000, "app": 3800000, "acc": 300000, "yrs": "5", "dap": 150000, "why": "other"}, "expect": {"n.deemed": 150000, "n.taxable": 0, "n.dacc": 750000, "verdict": "~85% test met", "notes": "~tax year 2027-28"}},
+  {"name": "Spent 90% of 20L (18L): nil taxable; left 2L < 15% (3L), so deemed accumulated 2L", "in": {"reg": 2000000, "app": 1800000, "acc": 0, "dap": 0}, "expect": {"n.taxable": 0, "n.dacc": 200000, "n.lastEarly": 0}},
+  {"name": "Exactly 85%: 17L of 20L, nil (85% or more)", "in": {"reg": 2000000, "app": 1700000, "acc": 0, "dap": 0}, "expect": {"n.taxable": 0, "n.dacc": 300000}},
+  {"name": "Spent only 10L of 20L: 85% = 17L; taxable 7L; left 10L capped at 3L deemed accumulated", "in": {"reg": 2000000, "app": 1000000, "acc": 0, "dap": 0}, "expect": {"n.taxable": 700000, "n.dacc": 300000, "sub": "~deemed application"}},
+  {"name": "Donations to other charities: 10L spent + 8L donated (85% = 6.8L) = 16.8L of 17L needed: taxable 20,000; left 20L - 16.8L = 3.2L, capped at 3L", "in": {"reg": 2000000, "app": 1000000, "don": 800000, "acc": 0, "dap": 0}, "expect": {"n.applied": 1680000, "n.taxable": 20000, "n.dacc": 300000}},
+  {"name": "Deemed application above the application gap is capped: 10L spent of 20L, 5L set apart, 9L asked; gap in application 17L - 10L = 7L, so 7L; total 22L; nil; left 20 - 10 - 7 - 5 = -2 -> 0", "in": {"reg": 2000000, "app": 1000000, "acc": 500000, "yrs": "3", "dap": 900000, "why": "unrec"}, "expect": {"n.deemed": 700000, "n.taxable": 0, "n.dacc": 0, "notes": "~or the one after"}},
+  {"name": "Accumulation for 1 year in 2027-28: last year 2027-28 (by 31 March 2028) or 2028-29", "in": {"ty": "2027-28", "reg": 1000000, "app": 600000, "acc": 300000, "yrs": "1", "dap": 0}, "expect": {"n.taxable": 0, "n.dacc": 100000, "n.lastEarly": 2028, "n.lastLate": 2029, "notes": "~2028-29"}},
+  {"name": "Set apart more than the income: asks to check", "in": {"reg": 1000000, "acc": 1200000}, "expect": {"empty": true, "emptySub": "~can’t be more than the regular income"}},
+  {"name": "No income: asks for it", "in": {"reg": ""}, "expect": {"empty": true, "emptySub": "~regular income"}},
+  {"name": "Spent more than the income: excess can't be carried forward", "in": {"reg": 1000000, "app": 1200000, "acc": 0, "dap": 0}, "expect": {"n.taxable": 0, "n.dacc": 0, "notes": "~341(3)(b)"}}
+ ]
+}

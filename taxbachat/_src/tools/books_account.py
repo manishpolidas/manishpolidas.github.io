@@ -115,7 +115,8 @@ def tools(ui):
         example={"who": "ind", "kind": "biz", "inc1": "300000", "turn1": "1800000"},
         related=["when-you-need-books-of-account", "presumptive-tax-for-small-business",
                  "presumptive-tax-for-professionals", "tax-audit-limit-with-digital-payments"],
-        next=[("tax-audit-checker", "Do you need a tax audit?"), ("presumptive-tax-calculator", "Presumptive tax")],
+        next=[("tax-audit-checker", "Do you need a tax audit?"), ("presumptive-tax-calculator", "Presumptive tax"),
+              ("trust-income-application-calculator", "Charitable trust: the 85% application test", "en")],  # round-65 trust-income-application-calculator
         assume="Assumes you are resident and the figures are for the business or profession alone, before any "
                "other income.",
         sections=[

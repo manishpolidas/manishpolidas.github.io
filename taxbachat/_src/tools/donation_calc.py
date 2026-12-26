@@ -61,7 +61,8 @@ def tools(ui):
                "approved, or that the charity has reported your gift under your PAN; your deduction depends on both.",
         related=["donations-80g", "relief-funds-80g", "political-donations-80ggc", "research-and-rural-development-80gga"],
         next=[("old-vs-new", "Old regime or new?"), ("deduction-checker", "Deductions you may be missing"),
-              ("income-tax-calculator", "Your full tax")],
+              ("income-tax-calculator", "Your full tax"),
+              ("trust-income-application-calculator", "Run a charitable trust? The 85% test", "en")],  # round-65 trust-income-application-calculator
         sections=[
             ("How this is worked out", ui.steps([
                 ("Sort each donation", "Section 133 (the old 80G) gives the whole of a donation to the funds in its first list "

@@ -299,7 +299,8 @@ def tools(ui):
         + _person(ui))
     gold = dict(
         slug="gold-tax-calculator",
-        next=[("capital-gains-exemption-calculator", "Save the tax by buying a house (54F)"), ("advance-tax-calculator", "Advance tax on the gain")],
+        next=[("capital-gains-exemption-calculator", "Save the tax by buying a house (54F)"), ("advance-tax-calculator", "Advance tax on the gain"),
+              ("bond-debenture-tax-calculator", "Tax on selling a bond or debenture")],  # round-64 bond-debenture-tax-calculator
         group="invest", also=["money"], order=36,
         who=["inv", "home", "senior"],
         name="Gold tax calculator",

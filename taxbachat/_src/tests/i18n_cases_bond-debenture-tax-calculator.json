@@ -1,0 +1,18 @@
+{
+ "_about": "Input sets for bond-debenture-tax-calculator (tools/bond_debenture.py, static/t/bond-tax.js) in every language; add-only. Every set has both dates, so the result does not move with the clock.",
+ "bond-debenture-tax-calculator": [
+  "@example", "", "kind=listed&bdate=2025-01-10&sdate=2026-09-15&cost=-5&proceeds=100",
+  "kind=listed&bdate=2025-01-10&sdate=2025-01-09&cost=100000&proceeds=110000",
+  "kind=unlisted&bdate=2020-01-10&sdate=2024-07-22&cost=100000&proceeds=110000",
+  "kind=listed&bdate=2025-01-10&sdate=2027-04-01&cost=100000&proceeds=110000",
+  "kind=listed&bdate=2025-06-01&sdate=2026-06-01&cost=100000&proceeds=110000",
+  "kind=unlisted&bdate=2021-05-01&sdate=2026-05-01&cost=100000&proceeds=130000&salary=0",
+  "kind=mld&bdate=2023-06-01&sdate=2026-06-01&cost=1000000&proceeds=1250000&salary=1500000&intr=20000",
+  "kind=zcbu&bdate=2020-04-01&sdate=2026-04-01&cost=100000&proceeds=180000",
+  "kind=zcb&bdate=2024-01-01&sdate=2026-08-01&cost=700000&proceeds=1600000&salary=0",
+  "kind=listed&bdate=2025-01-01&sdate=2025-09-01&cost=100000&proceeds=90000&intr=5000",
+  "kind=listed&bdate=2024-01-01&sdate=2026-09-01&cost=100000&proceeds=90000",
+  "kind=listed&bdate=2025-01-01&sdate=2026-09-01&cost=100000&proceeds=100000&intr=10001",
+  "kind=unlisted&bdate=2024-01-01&sdate=2025-10-01&cost=100000&proceeds=120000&salary=1500000"
+ ]
+}

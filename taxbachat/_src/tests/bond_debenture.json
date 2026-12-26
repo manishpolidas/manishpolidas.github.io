@@ -1,0 +1,29 @@
+{
+ "page": "bond-debenture-tax-calculator/",
+ "fn": "bond-debenture-tax-calculator",
+ "tol": 0,
+ "today": "2026-12-26",
+ "cases": [
+  {"name": "Nothing typed: empty", "in": {}, "expect": {"empty": true, "n.gain": 0}},
+  {"name": "A negative amount: empty", "in": {"kind": "listed", "bdate": "2025-01-10", "sdate": "2026-09-15", "cost": -5, "proceeds": 100}, "expect": {"empty": true}},
+  {"name": "Sale before purchase: empty", "in": {"kind": "listed", "bdate": "2025-01-10", "sdate": "2025-01-09", "cost": 100000, "proceeds": 110000}, "expect": {"empty": true}},
+  {"name": "Sold on 22 July 2024, before the current rules: empty", "in": {"kind": "unlisted", "bdate": "2020-01-10", "sdate": "2024-07-22", "cost": 100000, "proceeds": 110000}, "expect": {"empty": true, "emptySub": "~23 July 2024"}},
+  {"name": "Sold on 1 April 2027, after the last tax year the site has rates for: empty", "in": {"kind": "listed", "bdate": "2025-01-10", "sdate": "2027-04-01", "cost": 100000, "proceeds": 110000}, "expect": {"empty": true, "emptySub": "~2026-27"}},
+  {"name": "Example: listed, 10 January 2025 to 15 September 2026, held over 12 months, long-term. Gain 5,60,000 - 5,00,000 = 60,000; interest 40,000; salary 15,00,000. New: 14,25,000 gives 93,750 + cess = 97,500; with 7,500 at 12.5%: 1,01,250 + cess = 1,05,300 (gain 7,800); with 40,000 interest: 99,750 + 7,500 = 1,07,250 + cess = 1,11,540 (interest 6,240). Old: 14,50,000 gives 2,47,500 + cess = 2,57,400; + 7,500 = 2,65,200 (gain 7,800); + 12,000 = 2,77,680 (interest 12,480). TDS 10% of 40,000 = 4,000",
+   "in": {"kind": "listed", "bdate": "2025-01-10", "cost": 500000, "sdate": "2026-09-15", "proceeds": 560000, "intr": 40000, "salary": 1500000},
+   "expect": {"n.gain": 60000, "n.lt": 1, "n.newGain": 7800, "n.oldGain": 7800, "n.newInt": 6240, "n.oldInt": 12480, "n.newTotal": 14040, "n.oldTotal": 20280, "n.tds": 4000, "verdict": "~Long-term gain: ₹60,000"}},
+  {"name": "Listed, held exactly 12 months (1 June 2025 to 1 June 2026): not more than 12 months, short-term", "in": {"kind": "listed", "bdate": "2025-06-01", "sdate": "2026-06-01", "cost": 100000, "proceeds": 110000}, "expect": {"n.lt": 0, "sub": "~12 months or less"}},
+  {"name": "Listed, a day longer (to 2 June 2026): long-term", "in": {"kind": "listed", "bdate": "2025-06-01", "sdate": "2026-06-02", "cost": 100000, "proceeds": 110000}, "expect": {"n.lt": 1}},
+  {"name": "Unlisted NCD bought 2021, redeemed 1 May 2026: section 76, short-term. Gain 30,000, no other income: no tax in either regime",
+   "in": {"kind": "unlisted", "bdate": "2021-05-01", "sdate": "2026-05-01", "cost": 100000, "proceeds": 130000, "salary": 0}, "expect": {"n.gain": 30000, "n.lt": 0, "n.newGain": 0, "n.oldGain": 0, "sub": "~section 76"}},
+  {"name": "Market-linked debenture held three years: short-term. Gain 2,50,000, salary 15,00,000. New: 16,75,000 gives 20,000 + 40,000 + 60,000 + 15,000 = 1,35,000 + cess = 1,40,400, less 97,500 = 42,900. Old: 17,00,000 gives 12,500 + 1,00,000 + 2,10,000 = 3,22,500 + cess = 3,35,400, less 2,57,400 = 78,000",
+   "in": {"kind": "mld", "bdate": "2023-06-01", "sdate": "2026-06-01", "cost": 1000000, "proceeds": 1250000, "salary": 1500000}, "expect": {"n.lt": 0, "n.newGain": 42900, "n.oldGain": 78000, "verdict": "~Short-term gain: ₹2,50,000"}},
+  {"name": "Unlisted zero-coupon bond held six years: section 76, short-term", "in": {"kind": "zcbu", "bdate": "2020-04-01", "sdate": "2026-04-01", "cost": 100000, "proceeds": 180000}, "expect": {"n.lt": 0, "n.gain": 80000}},
+  {"name": "Listed zero-coupon bond, long-term, gain 9,00,000, no other income, old regime: 9,00,000 - 2,50,000 basic = 6,50,000 at 12.5% = 81,250 + cess = 84,500",
+   "in": {"kind": "zcb", "bdate": "2024-01-01", "sdate": "2026-08-01", "cost": 700000, "proceeds": 1600000, "salary": 0}, "expect": {"n.lt": 1, "n.oldGain": 84500}},
+  {"name": "Short-term loss of 10,000: no tax on it", "in": {"kind": "listed", "bdate": "2025-01-01", "sdate": "2025-09-01", "cost": 100000, "proceeds": 90000}, "expect": {"n.gain": -10000, "n.newGain": 0, "n.oldGain": 0, "verdict": "~Short-term loss: ₹10,000"}},
+  {"name": "Interest of exactly 10,000: no TDS (not above the limit)", "in": {"kind": "listed", "bdate": "2025-01-01", "sdate": "2026-09-01", "cost": 100000, "proceeds": 100000, "intr": 10000}, "expect": {"n.tds": 0, "verdict": "~No gain and no loss"}},
+  {"name": "Interest of 10,001: TDS 1,000", "in": {"kind": "listed", "bdate": "2025-01-01", "sdate": "2026-09-01", "cost": 100000, "proceeds": 100000, "intr": 10001}, "expect": {"n.tds": 1000}},
+  {"name": "Sold in tax year 2025-26: worked at 2025-26 rates, 1961 Act note", "in": {"kind": "unlisted", "bdate": "2024-01-01", "sdate": "2025-10-01", "cost": 100000, "proceeds": 120000, "salary": 1500000}, "expect": {"n.gain": 20000, "n.newGain": 3120, "n.oldGain": 6240}}
+ ]
+}

@@ -113,6 +113,10 @@ P_ORDER.insert(0, "corporate-action-cost-calculator")
 SLUGS.append("bonus-dividend-stripping-checker")
 P_ORDER.insert(0, "bonus-dividend-stripping-checker")
 # ---- END round-64 bonus-dividend-stripping-checker
+# ---- BEGIN round-64 bond-debenture-tax-calculator
+SLUGS.append("bond-debenture-tax-calculator")
+P_ORDER.insert(0, "bond-debenture-tax-calculator")
+# ---- END round-64 bond-debenture-tax-calculator
 CALC = {s: load(s) for s in SLUGS}
 
 

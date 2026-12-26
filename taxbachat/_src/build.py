@@ -1542,6 +1542,11 @@ GUIDE_CALC.update({
     "startup-tax-holiday": ("amt-calculator", "alternate minimum tax on an LLP's tax holiday"),
 })
 # ---- END round-64 amt-calculator
+# ---- BEGIN round-64 bond-debenture-tax-calculator (sections 2(101), 76 and 197: tax on selling a bond or debenture)
+GUIDE_CALC.update({
+    "tax-free-bonds": ("bond-debenture-tax-calculator", "tax on selling the bonds"),
+})
+# ---- END round-64 bond-debenture-tax-calculator
 
 
 def guide_calc(b):

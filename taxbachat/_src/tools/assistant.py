@@ -2137,6 +2137,19 @@ Q("foreign-income-rate-date", "nri", "Which exchange rate converts foreign incom
   kw="tt buying rate sbi exchange rate conversion foreign income dividend salary interest rupees form 44 form 67 rule 206 rule 115 rule 76",
   s=["itd"], ck="2026-12-26")
 # ---- END round-64 foreign-income-rupee-converter
+# ---- BEGIN round-64 bond-debenture-tax-calculator (sections 2(101)(b), 76 and 197 of the 2025 Act; old 2(42A), 50AA, 112)
+Q("bond-debenture-tax", "invest", "How is the gain on selling a bond, debenture or market-linked debenture taxed?",
+  "It depends on the kind. A listed bond or debenture, or a notified zero-coupon bond, held more than 12 months is long-term "
+  "(section 2(101)(b) of the 2025 Act, old 2(42A)) and taxed at 12.5% with no indexation (section 197, old 112). Held 12 months "
+  "or less, the gain is added to your income at slab rates. A market-linked debenture, and an unlisted bond or debenture sold, "
+  "redeemed or matured from 23 July 2024, is always short-term, however long you held it (section 76, old 50AA). The interest is "
+  "taxed at your slab rates every year, and TDS on it counts towards your tax.",
+  br=["tax-free-bonds", "long-term-holding-periods"], tl=["bond-debenture-tax-calculator", "tds-rate-finder"],
+  alt=["tax on selling bonds", "debenture capital gains tax", "unlisted ncd tax", "market linked debenture tax", "mld taxation",
+       "zero coupon bond tax", "section 50aa unlisted bonds", "listed ncd long term 12 months", "bond redemption tax", "ncd interest tax"],
+  kw="bond debenture ncd listed unlisted market linked mld zero coupon 50aa 76 2(42a) 2(101) 112 197 indexation redemption maturity interest tds",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-64 bond-debenture-tax-calculator
 
 
 def _curly(x):

@@ -302,12 +302,12 @@ cross-check", "How to add a language", "Ask blocks", "VERIFY rows and the verifi
 
 - **A calculator**: `tools/<area>.py` dict and `static/t/<name>.js`; figures from `TB.tax`; official `sources` and
   `verified`; deadlines from `config.DEADLINES`; hand-worked `tests/<area>.json` cases; `GUIDE_CALC` in `build.py`
-  if it answers a break's figure; an Ask answer naming it in `tl`, inside your own Ask block. **Every new
-  calculator ships in every enabled language** (all 22 in `tools/i18n/__init__.py` `LANGS`): a
-  `tools/i18n/<code>/calc/<slug>.py` in each package, the slug added to that package's `SLUGS` and `P_ORDER` in a
-  marked block, input sets in `tests/i18n_cases_<slug>.json`, and `tests/i18n_parity.js --lang <code> <slug>` passing
-  for each code. A "What next" link from a translated page to a page that is still English only carries a third
-  value `"en"`, so it is marked `lang="en-IN"`.
+  if it answers a break's figure; an Ask answer naming it in `tl`, inside your own Ask block. New calculators
+  are built in English first (from 26 Dec 2026); a translation, when added, is a
+  `tools/i18n/<code>/calc/<slug>.py` in each package with the slug added to that package's `SLUGS` and `P_ORDER` in a
+  marked block, input sets in `tests/i18n_cases_<slug>.json`, and `tests/i18n_parity.js --lang <code> <slug>` passing.
+  A "What next" link from a translated page to a page that is English only carries a third value `"en"`, so it is
+  marked `lang="en-IN"`.
 - **A break**: a dict in a `B` list of `data/*.py` with every key `validate.py` requires, `old` and `new` section
   numbers, official `refs` and `checked`, figures built from `taxjs.F`, `ends` / `ended_text` if it ends.
 - **A cross-check**: `tests/<area>_crosscheck.js`, found by `tests/all.py` by name; expected figures worked from

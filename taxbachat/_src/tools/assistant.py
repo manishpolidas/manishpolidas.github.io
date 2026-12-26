@@ -2308,6 +2308,23 @@ Q("personal-effects-sale", "invest", "Do I pay tax on selling my old car, furnit
   kw="personal effects car furniture household jewellery ornaments painting sculpture art antique archaeological capital asset 2(22) 2(14) sale",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 personal-asset-sale-checker
+# ---- BEGIN round-65 co-owned-property-sale-splitter (sections 24, 82, 85 and 393(1) Table item 3(i) Note 1 of the 2025 Act; old 26, 54, 54EC, 194-IA)
+Q("co-owned-property-sale", "invest", "We own a house jointly and are selling it. How is the capital gain and the TDS split between us?",
+  "Each co-owner is taxed on their own share: their share of the price less their share of the cost, in their own return, "
+  "at their own rates (section 24 of the Income-tax Act, 2025 says co-owners with definite shares are taxed separately for "
+  "rent; the gain is split the same way, as we read it). Each owner can claim their own section 82 (old 54) exemption for a "
+  "house they buy, and their own section 85 (old 54EC) bonds. The buyer deducts 1% TDS on each resident owner’s share if the "
+  "whole price or stamp duty value is ₹50 lakh or more: Note 1 to section 393(1) Table item 3 (old 194-IA) counts what all "
+  "buyers pay all sellers together, so a share under ₹50 lakh still has TDS. A non-resident owner’s share has TDS at the "
+  "capital gains rate.",
+  br=["co-own-a-rental", "section-54-new-house", "section-54ec-bonds"],
+  tl=["co-owned-property-sale-splitter", "property-purchase-tds-calculator", "capital-gains-exemption-calculator"],
+  alt=["joint property sale capital gains", "sell jointly owned house tax", "husband wife joint property sale tax",
+       "tds 194ia two sellers", "each co-owner share below 50 lakh tds", "co-owner capital gain split",
+       "joint owner section 54 each", "joint property bechne par tax"],
+  kw="joint co-owner co-owned jointly owned property sale share capital gain split tds 194ia 393 50 lakh each owner 54 82 54ec",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 co-owned-property-sale-splitter
 
 
 def _curly(x):

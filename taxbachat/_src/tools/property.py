@@ -77,7 +77,8 @@ def tools(ui):
         next=[("capital-gains-exemption-calculator", "Save the tax under 54 or 54EC"), ("advance-tax-calculator", "Advance tax on the gain"), ("which-itr-form", "Which ITR form to file"),
                ("farmland-sale-checker", "Sold farmland? Check whether it is taxed at all", "en"),
                ("co-owned-property-sale-splitter", "Owned with someone? Split the gain and TDS by owner", "en"),  # round-65 co-owned-property-sale-splitter
-               ("inherited-gifted-asset-cost-finder", "Inherited or gifted? Find the previous owner’s cost and date", "en")],  # round-65 inherited-gifted-asset-cost-finder
+               ("inherited-gifted-asset-cost-finder", "Inherited or gifted? Find the previous owner’s cost and date", "en"),  # round-65 inherited-gifted-asset-cost-finder
+               ("overseas-property-sale-calculator", "Property abroad? Indian tax and foreign tax credit", "en")],  # round-65 overseas-property-sale-calculator
         group="invest", also=["money", "nri"], order=30,
         who=["home", "landlord", "inv", "nri"],
         name="Property capital gains calculator",

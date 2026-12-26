@@ -2414,6 +2414,22 @@ Q("inherited-asset-cost", "invest", "What is my cost and holding period for a ho
   kw="inherited gifted will inheritance previous owner cost acquisition holding period 49(1) 73 2001 fair market value huf partition trust",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 inherited-gifted-asset-cost-finder
+# ---- BEGIN round-65 overseas-property-sale-calculator (sections 5(1), 5(2), 82, 85, 86, 159, 160 and 197 of the 2025 Act; old 5, 54, 54EC, 54F, 90, 91, 112; rules 76 and 206 of the Rules, 2026)
+Q("overseas-property-sale", "nri", "I sold a house abroad after coming back to India. Is it taxed here, and do I get credit for the foreign tax?",
+  "If you were resident and ordinarily resident in the year of the sale, yes: India taxes the gain in rupees, long-term after "
+  "24 months, at 12.5%, or 20% with indexation if you acquired it before 23 July 2024 (section 197, old 112). Credit for the "
+  "tax paid abroad is the lower of that tax and the Indian tax on the gain (rule 76(7)(a) of the Income-tax Rules, 2026), "
+  "claimed with Form 44, which replaces Form 67 from tax year 2026-27 (rule 76(10)(a)). A new house counts for section 82 "
+  "(old 54) only if it is in India. In an RNOR year, a gain that arises abroad is not taxed in India unless the money is "
+  "received in India (section 5(1)(c)); the same holds in a non-resident year (section 5(2)).",
+  br=["dtaa-relief-and-foreign-tax-credit", "rnor-status-on-return", "section-54-new-house"],
+  tl=["overseas-property-sale-calculator", "foreign-tax-credit-calculator", "rnor-calculator"],
+  alt=["sold flat abroad tax in india", "foreign property sale capital gains india", "house abroad sale returning nri",
+       "rnor sold property abroad", "uk flat sale indian tax", "us house sale tax india credit", "section 54 house abroad",
+       "form 44 property sale abroad", "videsh mein ghar becha tax"],
+  kw="overseas foreign property house flat abroad sale capital gain rnor returning nri foreign tax credit form 44 form 67 dtaa 159 160 82 54",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 overseas-property-sale-calculator
 
 
 def _curly(x):

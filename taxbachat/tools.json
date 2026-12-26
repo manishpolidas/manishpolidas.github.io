@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 253,
+ "count": 261,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -4624,6 +4624,42 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "company-liquidation-shareholder-calculator",
+   "name": "Company wound up: dividend and capital gain",
+   "group": "invest",
+   "blurb": "A company you hold shares in is being wound up? Split what the liquidator pays you into dividend and capital gain, with the tax on each.",
+   "url": "https://manishpolidas.github.io/taxbachat/company-liquidation-shareholder-calculator/",
+   "keywords": [
+    "liquidation",
+    "winding up",
+    "company wound up",
+    "liquidator distribution",
+    "46(2)",
+    "2(22)(c)",
+    "2(40)(c)",
+    "section 68",
+    "liquidation dividend",
+    "distribution on liquidation",
+    "accumulated profits",
+    "voluntary liquidation",
+    "shareholder capital gain liquidation",
+    "company closure shareholder tax"
+   ],
+   "example": {
+    "cash": "1200000",
+    "dd": "2026-09-15",
+    "acc": "400000",
+    "lst": "unl",
+    "cost": "500000",
+    "pd": "2019-06-01",
+    "ld": "2026-04-10",
+    "salary": "1500000",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Enter what you got, the profits part, your cost and the dates."
+  },
+  {
    "slug": "defective-return-checker",
    "name": "Defective return checker",
    "group": "filing",
@@ -4702,6 +4738,58 @@
     "meal": "1"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "huf-partition-checker",
+   "name": "HUF partition checker",
+   "group": "family",
+   "blurb": "Splitting a Hindu undivided family? See whether the partition counts for income-tax, why no tax arises on the split, each member’s cost and who stays liable.",
+   "url": "https://manishpolidas.github.io/taxbachat/huf-partition-checker/",
+   "keywords": [
+    "huf partition",
+    "partition of huf",
+    "section 315",
+    "section 171",
+    "partial partition",
+    "total partition",
+    "severance of status",
+    "huf dissolution",
+    "ancestral property partition",
+    "partition deed tax",
+    "joint family partition capital gains",
+    "47(i)",
+    "70(1)(a)",
+    "huf joint and several liability"
+   ],
+   "example": {
+    "kind": "total",
+    "how": "phys",
+    "pdate": "2026-10-15",
+    "assessed": "yes",
+    "claim": "none",
+    "dues": "300000",
+    "at_1": "land",
+    "am_1": "A",
+    "as_1": "buy",
+    "ad_1": "2008-05-10",
+    "ac_1": "2500000",
+    "ai_1": "500000",
+    "av_1": "9000000",
+    "at_2": "gold",
+    "am_2": "B",
+    "as_2": "anc",
+    "ad_2": "1995-02-01",
+    "ac_2": "200000",
+    "av_2": "3000000",
+    "at_3": "list",
+    "am_3": "B",
+    "as_3": "buy",
+    "ad_3": "2025-12-01",
+    "ac_3": "1000000",
+    "av_3": "1200000",
+    "sdate": "2027-03-10"
+   },
+   "empty": "Say whether the partition is total or partial and what was done."
   },
   {
    "slug": "intimation-143-1-checker",
@@ -4786,6 +4874,41 @@
     "amt": "2500000"
    },
    "empty": "Choose a payment and enter the amount."
+  },
+  {
+   "slug": "tenancy-surrender-compensation-calculator",
+   "name": "Tax on money for giving up a tenancy (pagdi)",
+   "group": "invest",
+   "blurb": "Your landlord or a developer pays you to give up a rented flat or shop? See the cost allowed, short or long term, the gain and the tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/tenancy-surrender-compensation-calculator/",
+   "keywords": [
+    "tenancy surrender compensation",
+    "pagdi tax",
+    "pagdi flat sale tax",
+    "tenancy rights capital gain",
+    "surrender of tenancy rights",
+    "compensation for vacating flat tax",
+    "tenant compensation tax",
+    "redevelopment tenant compensation",
+    "55(2)(a)",
+    "section 90(3)",
+    "cost of tenancy rights nil",
+    "pagdi system capital gains"
+   ],
+   "example": {
+    "prem": "home",
+    "sdate": "2026-09-15",
+    "amt": "4000000",
+    "exp": "50000",
+    "acq": "buy",
+    "tdate": "1998-06-01",
+    "price": "500000",
+    "plan": "none",
+    "salary": "1500000",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Enter the date you give up the tenancy and the money you receive."
   },
   {
    "slug": "unpaid-dues-deduction-checker",
@@ -5361,6 +5484,41 @@
    "empty": "Fill in the names, the address and the rent to see your receipts."
   },
   {
+   "slug": "reverse-mortgage-calculator",
+   "name": "Reverse mortgage calculator",
+   "group": "money",
+   "blurb": "Income from your home without selling it: the monthly payout, the loan balance year by year, the equity left, and why the payouts are not taxed.",
+   "url": "https://manishpolidas.github.io/taxbachat/reverse-mortgage-calculator/",
+   "keywords": [
+    "reverse mortgage",
+    "reverse mortgage loan",
+    "reverse mortgage calculator",
+    "senior citizen home loan",
+    "income from house without selling",
+    "reverse mortgage tax",
+    "70(1)(zh)",
+    "47(xvi)",
+    "10(43)",
+    "schedule iii",
+    "monthly income from home",
+    "home equity release"
+   ],
+   "example": {
+    "val": "10000000",
+    "ltv": "60",
+    "rate": "9",
+    "yrs": "15",
+    "mode": "m",
+    "grow": "4",
+    "stay": "5",
+    "age": "70",
+    "pen": "600000",
+    "oth": "200000",
+    "regime": "new"
+   },
+   "empty": "Enter your home’s value and the lender’s share, rate and years."
+  },
+  {
    "slug": "tds-deductor-ledger",
    "name": "TDS ledger for payers",
    "group": "business",
@@ -5503,6 +5661,42 @@
    "empty": "Enter a year’s total to see whether it is reported."
   },
   {
+   "slug": "leaving-india-tax-clearance-checker",
+   "name": "Leaving India: tax clearance checker (section 420, old 230)",
+   "group": "nri",
+   "blurb": "Moving abroad or leaving after an assignment? See whether section 420 asks for a tax clearance certificate, an employer’s undertaking or only information, with the form and who to approach.",
+   "url": "https://manishpolidas.github.io/taxbachat/leaving-india-tax-clearance-checker/",
+   "keywords": [
+    "tax clearance certificate",
+    "tcc",
+    "leaving india",
+    "section 420",
+    "section 230",
+    "230(1a)",
+    "no objection certificate",
+    "noc for leaving india",
+    "emigration",
+    "moving abroad",
+    "foreign national leaving india",
+    "expat leaving india",
+    "form 154",
+    "form 155",
+    "form 156",
+    "form 157",
+    "form 158",
+    "form 159",
+    "domiciled in india",
+    "income tax clearance"
+   ],
+   "example": {
+    "dom": "no",
+    "why": "emp",
+    "inc": "yes",
+    "payer": "emp"
+   },
+   "empty": "Say whether you are domiciled in India."
+  },
+  {
    "slug": "old-to-new-form-finder",
    "name": "Old to new tax form numbers",
    "group": "filing",
@@ -5530,6 +5724,36 @@
     "q": "16"
    },
    "empty": "Enter a form number to see its old or new pair. The full list is below."
+  },
+  {
+   "slug": "partner-exit-capital-gain-calculator",
+   "name": "Partner exit: the firm’s capital gain",
+   "group": "business",
+   "blurb": "A partner retires or the firm is reconstituted and pays out money or an asset? Work out the firm’s gain under section 67(10) and its tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/partner-exit-capital-gain-calculator/",
+   "keywords": [
+    "45(4)",
+    "9B",
+    "67(10)",
+    "partner retirement",
+    "retiring partner",
+    "reconstitution of firm",
+    "partner exit",
+    "capital account",
+    "revaluation",
+    "goodwill",
+    "llp partner exit",
+    "firm capital gain",
+    "form 27"
+   ],
+   "example": {
+    "ent": "firm",
+    "ev": "retire",
+    "money": "4000000",
+    "cap": "2500000",
+    "reval": "500000"
+   },
+   "empty": "Enter what the partner got and their capital balance."
   },
   {
    "slug": "business-structure-tax-comparison",
@@ -6031,6 +6255,39 @@
     "ded": "6000000"
    },
    "empty": "Enter your total income and the deductions you claimed."
+  },
+  {
+   "slug": "trust-income-application-calculator",
+   "name": "Charitable trust: has it applied 85% of its income?",
+   "group": "business",
+   "blurb": "For a registered trust or NGO: the 85% application test, taxable regular income, and the year by which accumulated income must be used.",
+   "url": "https://manishpolidas.github.io/taxbachat/trust-income-application-calculator/",
+   "keywords": [
+    "charitable trust",
+    "85% application",
+    "section 11",
+    "accumulation",
+    "form 10",
+    "form 109",
+    "deemed application",
+    "ngo tax",
+    "trust income",
+    "registered non-profit organisation",
+    "section 336",
+    "section 342",
+    "15% accumulation",
+    "religious trust",
+    "section 12a"
+   ],
+   "example": {
+    "ty": "2026-27",
+    "reg": "5000000",
+    "app": "3800000",
+    "don": "0",
+    "acc": "300000",
+    "yrs": "5"
+   },
+   "empty": "Enter the trust’s regular income for the year."
   },
   {
    "slug": "deposit-return-calculator",
@@ -6656,6 +6913,43 @@
     "when": "2026-12-09"
    },
    "empty": "Enter the income you left out to see the cost."
+  },
+  {
+   "slug": "company-loss-shareholding-checker",
+   "name": "Company loss and shareholding checker",
+   "group": "business",
+   "blurb": "Selling shares in your company or a partner leaving your firm? See whether the old losses survive, and how much is lost.",
+   "url": "https://manishpolidas.github.io/taxbachat/company-loss-shareholding-checker/",
+   "keywords": [
+    "section 79",
+    "section 119",
+    "change in shareholding loss",
+    "51% voting power",
+    "carry forward loss company",
+    "loss lapse share sale",
+    "startup loss carry forward",
+    "partner retirement loss",
+    "section 78",
+    "change in constitution of firm",
+    "private company losses funding round",
+    "loss after acquisition"
+   ],
+   "example": {
+    "ent": "pvt",
+    "cy": "2026",
+    "chg": "yes",
+    "why": "sale",
+    "inc": "2022",
+    "yr_1": "2023",
+    "amt_1": "3000000",
+    "keep_1": "45",
+    "all_1": "yes",
+    "yr_2": "2025",
+    "amt_2": "2000000",
+    "keep_2": "45",
+    "all_2": "no"
+   },
+   "empty": "Add the company’s losses, or pick a firm and enter its loss."
   },
   {
    "slug": "return-routes-2026-27",

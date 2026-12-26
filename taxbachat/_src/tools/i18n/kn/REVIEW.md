@@ -112,3 +112,4 @@ and ITR numbers, section numbers, "e-filing", TRACES, WhatsApp, Excel.
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = ತಡವಾದ; revised = ಪರಿಷ್ಕೃತ; updated return = ನವೀಕರಿಸಿದ ರಿಟರ್ನ್ (ITR-U); condonation = ವಿಳಂಬ ಮನ್ನಾ; late fee = ತಡ ಶುಲ್ಕ. Check that the route names and the fee
       sentences read naturally.
+- [ ] `calc/property_buyer_checklist.py` (kn/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = ಸ್ಟ್ಯಾಂಪ್ ಡ್ಯೂಟಿ ಮೌಲ್ಯ (as in this package's property TDS page); seller = ಮಾರಾಟಗಾರ; non-resident = ಅನಿವಾಸಿ (NRI); income from other sources = ಇತರ ಮೂಲಗಳಿಂದ ಆದಾಯ. Check that the cash-limit and gap sentences read naturally.

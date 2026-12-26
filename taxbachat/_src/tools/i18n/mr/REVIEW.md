@@ -97,3 +97,4 @@ SIP, SWP, NAV, and the English legal quotes on the TDS page.
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = विलंबित; revised = सुधारित; updated return = अद्ययावत रिटर्न (ITR-U); condonation = विलंब माफी; late fee = लेट फी. Check that the route names and the fee
       sentences read naturally.
+- [ ] `calc/property_buyer_checklist.py` (mr/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = मुद्रांक शुल्क मूल्य (as in this package's property TDS page); seller = विक्रेता; non-resident = अनिवासी (NRI); income from other sources = इतर स्रोतांतून उत्पन्न. Check that the cash-limit and gap sentences read naturally.

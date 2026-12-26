@@ -108,3 +108,4 @@ statutory quotations on the TDS late-fee page ("every month or part of a month",
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = ବିଳମ୍ବିତ; revised = ସଂଶୋଧିତ; updated return = ଅଦ୍ୟତନ ରିଟର୍ନ (ITR-U); condonation = ବିଳମ୍ବ କ୍ଷମା; late fee = ବିଳମ୍ବ ଫି. Check that the route names and the fee
       sentences read naturally.
+- [ ] `calc/property_buyer_checklist.py` (or/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = ଷ୍ଟାମ୍ପ ଶୁଳ୍କ ମୂଲ୍ୟ (as in this package's property TDS page); seller = ବିକ୍ରେତା; non-resident = ଅଣ-ବାସିନ୍ଦା (NRI); income from other sources = ଅନ୍ୟ ଉତ୍ସରୁ ଆୟ. Check that the cash-limit and gap sentences read naturally.

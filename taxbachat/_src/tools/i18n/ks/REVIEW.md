@@ -78,3 +78,4 @@ portal, presumptive, annual value). Many everyday loanwords are written in Perso
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = دیرِ سان; revised = نظر ثانی; updated return = اَپڈیٹڈ رِٹَرن (ITR-U); condonation = دیرِ ہٕنٛز مٲفی; late fee = لیٹ فیس. Check that the route names and the fee
       sentences read naturally.
+- [ ] `calc/property_buyer_checklist.py` (ks/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = سٹامپ ڈیوٹی قیمت (as in this package's property TDS page); seller = کِننہٕ وول; buyer = ہیٚنہٕ وول; non-resident = غٲر رہائشی (NRI); income from other sources = بیٚیَن ذٔریعَن نِشہِ آمدنی. Machine-assisted draft: check that the cash-limit and gap sentences read naturally right to left.

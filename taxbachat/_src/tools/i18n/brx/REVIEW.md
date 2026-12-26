@@ -110,3 +110,4 @@ sentences in `runtime.py` (the block after "Bodo: lines of Copy result") as a re
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = देरि; revised = सुदेरनाय; updated return = गोदान खालामनाय रिटार्न (ITR-U); condonation = देरि निमाहा; late fee = देरि मासुल. Check that the route names and the fee
       sentences read naturally.
+- [ ] `calc/property_buyer_checklist.py` (brx/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = स्टाम्प फि दाम (as in this package's property TDS page); seller = फानग्रा; buyer = बायग्रा; non-resident = थाग्रा नङा (NRI); income from other sources = गुबुन फुंखानिफ्राय आय. Machine-assisted draft: check that the cash-limit and gap sentences read naturally.

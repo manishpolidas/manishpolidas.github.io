@@ -79,7 +79,8 @@ def tools(ui):
         related=["sell-within-10-percent-of-circle-rate", "gifts-from-relatives"],
         next=[("property-capital-gains-calculator", "Work out the seller’s capital gain"),
               ("capital-gains-exemption-calculator", "Save tax on the gain"),
-              ("gift-tax-calculator", "Gifts of money or property")],
+              ("gift-tax-calculator", "Gifts of money or property"),
+              ("property-buyer-checklist", "Buying? The buyer’s tax checklist")],  # round-64 property-buyer-checklist
         sections=[
             ("How the check works", steps([
                 ("Pick the stamp duty value that applies",

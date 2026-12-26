@@ -107,3 +107,4 @@ Transliterated: റീഫണ്ട്, റിട്ടേൺ, ഫയൽ ചെ�
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = വൈകിയ; revised = പുതുക്കിയ; updated return = അപ്ഡേറ്റഡ് റിട്ടേൺ (ITR-U); condonation = കാലതാമസ ഇളവ്; late fee = വൈകിയ ഫീസ്. Check that the route names and the fee
       sentences read naturally.
+- [ ] `calc/property_buyer_checklist.py` (ml/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = സ്റ്റാമ്പ് ഡ്യൂട്ടി മൂല്യം (as in this package's property TDS page); seller = വിൽപ്പനക്കാരൻ; non-resident = പ്രവാസി (NRI); income from other sources = മറ്റ് സ്രോതസ്സുകളിൽ നിന്നുള്ള വരുമാനം. Check that the cash-limit and gap sentences read naturally.

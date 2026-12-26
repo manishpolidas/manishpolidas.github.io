@@ -90,3 +90,4 @@ Loanwords kept in Bengali script on purpose: ক্যালকুলেটর, 
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = বিলম্বিত; revised = সংশোধিত; updated return = আপডেটেড রিটার্ন (ITR-U); condonation = দেরি মাফ; late fee = লেট ফি. Check that the route names and the fee
       sentences read naturally.
+- [ ] `calc/property_buyer_checklist.py` (bn/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = স্ট্যাম্প ডিউটি মূল্য (as in this package's property TDS page); seller = বিক্রেতা; non-resident = অনাবাসী (NRI); income from other sources = অন্যান্য উৎস থেকে আয়. Check that the cash-limit and gap sentences read naturally.

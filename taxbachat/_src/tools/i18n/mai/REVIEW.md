@@ -100,3 +100,4 @@ speakers say them; replace any that have a common Maithili word.
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = विलंबित; revised = संशोधित; updated return = अद्यतन रिटर्न (ITR-U); condonation = देरीक माफी; late fee = लेट फीस. Check that the route names and the fee
       sentences read naturally.
+- [ ] `calc/property_buyer_checklist.py` (mai/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = स्टांप शुल्क मूल्य (as in this package's property TDS page); seller = बेचनिहार; non-resident = अनिवासी (NRI); income from other sources = आन स्रोत सँ आय. Check that the cash-limit and gap sentences read naturally.

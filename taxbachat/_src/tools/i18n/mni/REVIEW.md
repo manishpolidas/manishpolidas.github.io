@@ -116,3 +116,4 @@ calculator, browser, device, profile, link, print, download. Kept in Latin: code
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = ꯊꯦꯡꯅ; revised = ꯍꯣꯡꯗꯣꯛꯄ; updated return = ꯑꯞꯗꯦꯠ ꯔꯤꯇꯔꯟ (ITR-U); condonation = ꯊꯦꯡꯅꯕꯒꯤ ꯊꯧꯖꯥꯜ; late fee = ꯂꯦꯠ ꯐꯤ. Check that the route names and the fee
       sentences read naturally.
+- [ ] `calc/property_buyer_checklist.py` (mni/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = ꯁ꯭ꯇꯥꯝꯞ ꯗ꯭ꯌꯨꯇꯤ ꯃꯃꯜ (as in this package's property TDS page); seller = ꯌꯣꯟꯕ ꯃꯤ; buyer = ꯂꯩꯕ ꯃꯤ; cash = ꯀ꯭ꯌꯥꯁ; non-resident = ꯅꯣꯟ-ꯔꯦꯁꯤꯗꯦꯟꯠ (NRI). Machine-assisted draft: check that the cash-limit and gap sentences read naturally in Meetei Mayek.

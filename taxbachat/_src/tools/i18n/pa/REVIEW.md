@@ -94,3 +94,4 @@ Form 16, section numbers, TaxBachat, WhatsApp.
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = ਦੇਰ ਵਾਲੀ; revised = ਸੋਧੀ; updated return = ਅੱਪਡੇਟ ਰਿਟਰਨ (ITR-U); condonation = ਦੇਰੀ ਦੀ ਮੁਆਫ਼ੀ; late fee = ਲੇਟ ਫ਼ੀਸ. Check that the route names and the fee
       sentences read naturally.
+- [ ] `calc/property_buyer_checklist.py` (pa/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = ਸਟੈਂਪ ਡਿਊਟੀ ਮੁੱਲ (as in this package's property TDS page); seller = ਵੇਚਣ ਵਾਲਾ; non-resident = ਗ਼ੈਰ-ਨਿਵਾਸੀ (NRI); income from other sources = ਹੋਰ ਸਰੋਤਾਂ ਤੋਂ ਆਮਦਨ. Check that the cash-limit and gap sentences read naturally.

@@ -115,3 +115,4 @@ in brackets after the Santali (cess, surcharge, presumptive tax, belated, revise
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = ᱰᱷᱮᱨ; revised = ᱥᱩᱫᱷᱨᱟᱳ; updated return = ᱱᱟᱣᱟ ᱟᱠᱟᱱ ᱨᱤᱴᱟᱨᱱ (ITR-U); condonation = ᱰᱷᱮᱨ ᱤᱢᱟᱹ; late fee = ᱞᱮᱴ ᱯᱷᱤ. Check that the route names and the fee
       sentences read naturally.
+- [ ] `calc/property_buyer_checklist.py` (sat/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = ᱤᱥᱴᱟᱢᱯ ᱰᱤᱩᱴᱤ ᱫᱟᱢ (as in this package's property TDS page); seller = ᱟᱠᱷᱨᱤᱧ ᱦᱚᱲ; buyer = ᱠᱤᱨᱤᱧ ᱦᱚᱲ; cash = ᱱᱟᱜᱟᱫ; income = ᱟᱨᱡᱟᱣ; non-resident = ᱱᱟᱱ-ᱨᱮᱡᱤᱰᱮᱱᱴ (NRI). Machine-assisted draft: check that the cash-limit and gap sentences read naturally in Ol Chiki.

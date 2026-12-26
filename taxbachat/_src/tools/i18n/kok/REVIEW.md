@@ -93,3 +93,4 @@ stay in Latin letters (TDS, HRA, PF, NPS, ITR-2, Form 16, Form 141, 80C).
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = उशिराचो; revised = सुदारिल्लो; updated return = अद्ययावत रिटर्न (ITR-U); condonation = उशिराची माफी; late fee = लेट फी. Check that the route names and the fee
       sentences read naturally.
+- [ ] `calc/property_buyer_checklist.py` (kok/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = मुद्रांक शुल्क मोल (as in this package's property TDS page); seller = विकपी; non-resident = अनिवासी (NRI); income from other sources = हेर स्रोतांतल्यान उत्पन्न. Check that the cash-limit and gap sentences read naturally.

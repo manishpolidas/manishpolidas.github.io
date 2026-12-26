@@ -79,3 +79,4 @@ below) only once every box is ticked.
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = دير سان; revised = نظرثاني ٿيل; updated return = تازو ڪيل ريٽرن (ITR-U); condonation = دير جي معافي; late fee = ليٽ في. Check that the route names and the fee
       sentences read naturally.
+- [ ] `calc/property_buyer_checklist.py` (sd/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = اسٽامپ ڊيوٽي قيمت (as in this package's property TDS page); seller = وڪڻندڙ; buyer = خريدار; non-resident = غير رهاڪو (NRI); income from other sources = ٻين ذريعن مان آمدني. Machine-assisted draft: check that the cash-limit and gap sentences read naturally right to left.

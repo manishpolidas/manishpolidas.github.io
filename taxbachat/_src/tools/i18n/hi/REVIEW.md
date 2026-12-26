@@ -53,3 +53,4 @@ Hindi-speaking reviewer. Set it to `"reviewed"` (with the date and reviewer belo
       section 428 fees and section 423 interest). Terms chosen: belated = विलंबित; revised = संशोधित; updated return = अद्यतन रिटर्न (ITR-U); condonation = देरी माफ़ी; late fee = लेट फ़ीस. Check that the route names and the fee
       sentences read naturally.
 - [ ] `calc/late_filing_fee_calculator.py`, `calc/return_routes_2025_26.py`: the "What next" label "Your 2026-27 routes and fees" (round-64 block at the end of each).
+- [ ] `calc/property_buyer_checklist.py` (hi/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = स्टांप शुल्क मूल्य (as in this package's property TDS page); seller = विक्रेता; non-resident = अनिवासी (NRI); income from other sources = अन्य स्रोतों से आय. Check the cash-limit and gap sentences read naturally.

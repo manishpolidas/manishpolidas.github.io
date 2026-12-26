@@ -108,3 +108,4 @@ Reviewed by: ________  Date: ________
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = विलम्बितम्; revised = संशोधितम्; updated return = अद्यतनविवरणपत्रम् (ITR-U); condonation = विलम्बक्षमा; late fee = विलम्बशुल्कम्. Check that the route names and the fee
       sentences read naturally.
+- [ ] `calc/property_buyer_checklist.py` (sa/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = मुद्राङ्कमूल्यम् (as in this package's property TDS page); seller = विक्रेता; buyer = क्रेता; non-resident = अनिवासी (NRI); income from other sources = अन्यस्रोतेभ्यः आयः. Machine-assisted draft: check that the cash-limit and gap sentences read naturally.

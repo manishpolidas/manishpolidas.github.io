@@ -97,3 +97,4 @@ NPS, CTC, PAN, UPI, AIS, ITR-1..4, Form 16/26AS/121/130/141, section numbers (80
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = পলমকৈ; revised = সংশোধিত; updated return = আপডেট কৰা ৰিটাৰ্ণ (ITR-U); condonation = পলম ক্ষমা; late fee = পলম মাচুল. Check that the route names and the fee
       sentences read naturally.
+- [ ] `calc/property_buyer_checklist.py` (as/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = ষ্টাম্প মাচুল মূল্য (as in this package's property TDS page); seller = বিক্ৰেতা; non-resident = অনাবাসী (NRI); income from other sources = অন্য উৎসৰ পৰা আয়. Check that the cash-limit and gap sentences read naturally.

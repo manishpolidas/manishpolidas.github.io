@@ -92,3 +92,4 @@ section numbers, form names (ITR-1, Form 16, Form 121), TDS, TCS, HRA, PF, NPS, 
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = தாமத; revised = திருத்திய; updated return = புதுப்பித்த ரிட்டர்ன் (ITR-U); condonation = தாமத மன்னிப்பு; late fee = தாமதக் கட்டணம். Check that the route names and the fee
       sentences read naturally.
+- [ ] `calc/property_buyer_checklist.py` (ta/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = முத்திரைக் கட்டண மதிப்பு (as in this package's property TDS page); seller = விற்பவர்; non-resident = வெளிநாட்டவர் (NRI); income from other sources = பிற மூலங்களிலிருந்து வருமானம். Check that the cash-limit and gap sentences read naturally.

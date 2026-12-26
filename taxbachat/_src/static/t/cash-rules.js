@@ -118,7 +118,9 @@
     if (m) m.hidden = party !== "pacs";
   }
 
-  TB.tool({
+  // Registered as TB.calc["cash-rules-checker"]; the form is wired only on its own page, so the property buyer
+  // checklist can load this script (with law and ex in its own page data) and use the same tests.
+  var cfg = {
     calc: function (v) {
       var kind = ["take", "recv", "repay"].indexOf(v.kind) >= 0 ? v.kind : "take";
       var party = NAME[v.party] ? v.party : "other";
@@ -130,5 +132,8 @@
     render: function (r, v, ctx) {
       show(ctx.form, ["take", "recv", "repay"].indexOf(v.kind) >= 0 ? v.kind : "take", v.party);
     }
-  });
+  };
+  TB.calc["cash-rules-checker"] = cfg.calc;
+  var f = document.getElementById("tf");
+  if (f && f.getAttribute("data-tool") === "cash-rules-checker") TB.tool(cfg);
 })();

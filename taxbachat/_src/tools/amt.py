@@ -106,7 +106,8 @@ def tools(ui):
         related=["startup-tax-holiday", "capital-spending-of-specified-businesses"],
         next=[("business-structure-tax-comparison", "Firm, company or sole proprietor: tax compared"),
               ("business-capex-tax-calculator", "Tax saved by the section 46 write-off"),
-              ("advance-tax-calculator", "Work out your advance tax")],
+              ("advance-tax-calculator", "Work out your advance tax"),
+              ("startup-tax-holiday-planner", "Startup tax holiday: pick your best three years", "en")],  # round-65 startup-tax-holiday-planner
         assume="Tax year 2026-27, a resident, all income taxed at normal rates (no capital gains at special rates), "
                "and no foreign tax credit. Regular tax and AMT both include surcharge, with marginal relief, and cess.",
         sections=[

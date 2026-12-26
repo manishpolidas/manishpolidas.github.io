@@ -2325,6 +2325,20 @@ Q("co-owned-property-sale", "invest", "We own a house jointly and are selling it
   kw="joint co-owner co-owned jointly owned property sale share capital gain split tds 194ia 393 50 lakh each owner 54 82 54ec",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 co-owned-property-sale-splitter
+# ---- BEGIN round-65 startup-tax-holiday-planner (section 140, old 80-IAC, as the Finance Act, 2026 section 46 changed it)
+Q("startup-holiday-years", "biz", "Which three years should my startup claim the 80-IAC (section 140) deduction for?",
+  "A company or LLP incorporated on or after 1 April 2016 and before 1 April 2030, holding the Inter-Ministerial Board "
+  "certificate, deducts all the profit of its eligible business for any three consecutive tax years out of the ten "
+  "beginning with the year it was incorporated (section 140, old 80-IAC). From 2026-27 the turnover limit is ₹300 crore "
+  "(Finance Act, 2026, section 46). Pick the three years with the most profit: a loss year inside the block wastes one of "
+  "them. A company still pays minimum alternate tax on book profit, and an LLP alternate minimum tax, so the saving is "
+  "smaller than the full tax. The planner compares every block.",
+  br=["startup-tax-holiday"], tl=["startup-tax-holiday-planner", "amt-calculator"],
+  alt=["80iac which years", "80-iac three years out of ten", "startup tax holiday which year", "section 140 startup deduction",
+       "80-iac turnover limit 300 crore", "startup tax exemption 3 years", "80-iac mat", "startup holiday kab claim kare"],
+  kw="80-iac 80iac section 140 startup holiday three consecutive years ten imb certificate turnover 300 crore mat amt",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 startup-tax-holiday-planner
 
 
 def _curly(x):

@@ -1076,7 +1076,8 @@ B = [
         steps=[
             ("Get DPIIT recognition", "Register on the Startup India portal as a private limited company or LLP working on innovation, and apply for recognition."),
             ("Apply for the tax certificate", "Apply to the Inter-Ministerial Board through the Startup India portal. Partnership firms and cooperative societies can be recognised as startups, but only companies and LLPs get this deduction."),
-            ("Pick your three years", "Any three consecutive years within ten years of incorporation, usually the first years with real profit, with turnover under ₹100 crore in those years."),
+            # round-65 startup-tax-holiday-planner: section 140(16)(b)(ii) as amended by the Finance Act, 2026, section 46 (one hundred -> three hundred crore)
+            ("Pick your three years", "Any three consecutive years within ten years of incorporation, usually the first years with real profit, with turnover of not more than ₹300 crore in each of those years."),
             ("Claim it with the audit report", "Claim the deduction in the company's or LLP's return, backed by the accountant's audit report."),
         ],
         need=[
@@ -1091,8 +1092,9 @@ B = [
             ("Startup India: apply for the 80-IAC tax exemption", "https://www.startupindia.gov.in/content/sih/en/form80iac.html"),
             ("Startup India: DPIIT recognition and tax exemption", "https://www.startupindia.gov.in/content/sih/en/startupgov/startup_recognition_page.html"),
             ("Income-tax Act, 2025, as amended by the Finance Act, 2026: section 140 (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Finance Act, 2026: section 46, the startup turnover limit raised to three hundred crore rupees", "https://egazette.gov.in/WriteReadData/2026/271439.pdf"),
         ],
-        checked="2026-12-08",
+        checked="2026-12-26",
     ),
     dict(
         slug="esop-tax-deferral-at-startups",

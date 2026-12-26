@@ -2594,6 +2594,32 @@ Q("reverse-mortgage-payout", "invest", "How much monthly income can I get from a
   kw="reverse mortgage payout monthly quarterly lump sum loan balance equity house home senior lender interest tenure 70(1)(zh) 47(xvi) 10(43)",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 reverse-mortgage-calculator
+# ---- BEGIN round-66 payslip-xray (section 392(1) and (5) of the 2025 Act, old 192; rule 205, Form 124)
+Q("payslip-tds-march-shock", "salary", "Will my TDS jump in March? Is my employer deducting the right tax from my payslip?",
+  "Your employer must deduct TDS at the average rate on your estimated salary for the year (section 392(1) of the "
+  "Income-tax Act, 2025, old 192) and may raise or lower it in the months left to fix a shortfall or excess (section "
+  "392(5)(c)). So a bonus, a late regime choice, or proofs not given (Form 124, rule 205) can make TDS jump in February "
+  "or March. Project one payslip to the full year to see the tax, the TDS still to come, and whether HRA or the regime "
+  "look wrong, then send payroll a polite email.",
+  tl=["payslip-xray", "tds-rest-of-year-calculator", "salary-tds-other-credits-form-122"],
+  alt=["march tds shock", "tds jump in march", "tds deducted wrong salary", "hra not considered in tds",
+       "employer deducting more tax", "payslip tax check full year", "email to hr about tds", "regime wrong in payroll"],
+  kw="payslip tds march shock projection hra regime mismatch proofs form 124 12bb 392 192 payroll email hr",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-66 payslip-xray
+# ---- BEGIN round-66 ctc-offer-optimiser (section 124(1)-(2), old 80CCD(2); rule 15; Schedule III Sl. No. 8 and 11)
+Q("ctc-offer-structure", "salary", "I got a job offer. How should I ask HR to structure my CTC to save tax?",
+  "Keep the CTC the same and ask for parts the law treats kindly, taken out of the special allowance: employer NPS (up "
+  "to 14% of basic in the new regime, 10% in the old for private employers, section 124 of the Income-tax Act, 2025, "
+  "old 80CCD(2)); a meal card and phone or internet reimbursement (rule 15 of the Income-tax Rules, 2026; this site "
+  "reads them as tax-free in both regimes); and, in the old regime only, LTA (Schedule III Sl. No. 8) and HRA if you pay "
+  "rent (Sl. No. 11). Employer NPS lowers tax but the money goes to NPS, not your bank. Whether HR agrees is company policy.",
+  br=["restructure-your-ctc"], tl=["ctc-offer-optimiser", "salary-structure-optimiser", "employer-nps-calculator"],
+  alt=["ctc structure for new job", "how to negotiate salary structure", "tax efficient ctc", "offer letter salary breakup tax",
+       "ask hr for nps meal card", "best salary structure to save tax", "email to hr salary restructure"],
+  kw="ctc offer structure negotiate hr employer nps 124 80ccd(2) meal card phone internet lta hra special allowance email",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-66 ctc-offer-optimiser
 
 
 def _curly(x):

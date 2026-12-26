@@ -101,7 +101,8 @@ def tools(ui):
         rbar=True,
         out_title="Your TDS to March",
         empty="Enter your salary to see the TDS to March.",
-        next=[("tds-rest-of-year-calculator", "TDS for the rest of the year"), ("two-employers-tax-calculator", "Two employers this year")],
+        next=[("tds-rest-of-year-calculator", "TDS for the rest of the year"), ("two-employers-tax-calculator", "Two employers this year"),
+              ("payslip-xray", "Payslip X-ray: full-year TDS check from one payslip", "en")],  # round-66 payslip-xray
         assume="A resident with salary from one employer, tax year " + ui.TAX_YEAR + ". Your employer is assumed to work out the "
                "year’s tax on your figures and spread what is left evenly over the months to March, rounded to the nearest rupee. "
                "Special-rate income, such as capital gains, is left out. Your employer’s payroll may differ.",

@@ -1,0 +1,12 @@
+{
+ "page": "ctc-offer-optimiser/",
+ "fn": "ctc-offer-optimiser",
+ "cases": [
+  {"name": "Nothing typed: no result", "in": {}, "expect": {"empty": true}},
+  {"name": "CTC 20L, basic 8L, HRA 4L, PF 96,000, bills 1,000 a month. Gross 19,04,000. New: 18,29,000; 1,20,000 + 45,800 = 1,65,800 + 4% = 1,72,432. NPS 14% of 8L = 1,12,000: 17,17,000 -> 1,49,136, saves 23,296. Meal 200 x 240 = 48,000: 17,81,000 -> 1,56,200 + 4% = 1,62,448, saves 9,984. Phone 12,000: 1,69,936, saves 2,496. All: 16,57,000 -> 1,36,656, saves 35,776. Old: 18,54,000 -> 3,68,700 + 4% = 3,83,448; NPS at 10% = 80,000 saves 24,960; meal 14,976; phone 3,744; all 17,14,000 -> 3,39,768, saves 43,680", "in": {"ctc": 2000000, "basic": 800000, "hra": 400000, "epf": 96000, "bills": 1000}, "expect": {"n.taxNew": 172432, "n.taxOld": 383448, "n.enps": 112000, "n.enpsNew": 23296, "n.enpsOld": 24960, "n.meal": 48000, "n.mealNew": 9984, "n.mealOld": 14976, "n.phone": 12000, "n.phoneNew": 2496, "n.phoneOld": 3744, "n.allNew": 35776, "n.allOld": 43680, "n.best": 35776, "html": "~Dear HR team"}},
+  {"name": "Government employer: 14% in the old regime too: 1,12,000 x 31.2% = 34,944", "in": {"ctc": 2000000, "basic": 800000, "hra": 400000, "epf": 96000, "bills": 1000, "employer": "gov"}, "expect": {"n.enpsOld": 34944}},
+  {"name": "Rent 40,000 in a big city, HRA 2L: exemption can reach the least of 4,80,000 - 80,000 and 50% of 8L = 4,00,000; 2,00,000 more saves 62,400 in the old regime, nil in the new", "in": {"ctc": 2000000, "basic": 800000, "hra": 200000, "epf": 96000, "rent": 40000}, "expect": {"n.hra": 200000, "n.hraOld": 62400, "n.hraNew": 0}},
+  {"name": "Meal days typed: 200 x 200 = 40,000", "in": {"ctc": 2000000, "basic": 800000, "hra": 400000, "epf": 96000, "days": 200}, "expect": {"n.meal": 40000}},
+  {"name": "Parts more than gross pay: asks to check", "in": {"ctc": 1000000, "basic": 800000, "hra": 400000}, "expect": {"empty": true, "emptySub": "~more than CTC"}}
+ ]
+}

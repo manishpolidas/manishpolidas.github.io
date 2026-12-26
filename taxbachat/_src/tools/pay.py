@@ -184,7 +184,9 @@ def tools(ui):
         example={"ctc": "1200000", "state": "KA", "regime": "new"},
         data=data,
         who=["salaried", "student"],
-        next=[("salary-structure-optimiser", "Get more in hand from the same CTC"), ("old-vs-new", "Old regime or new?"), ("hra-calculator", "Work out your HRA exemption")],
+        next=[("salary-structure-optimiser", "Get more in hand from the same CTC"), ("old-vs-new", "Old regime or new?"), ("hra-calculator", "Work out your HRA exemption"),
+              ("payslip-xray", "Payslip X-ray: will March bring a TDS shock?", "en"),  # round-66 payslip-xray
+              ("ctc-offer-optimiser", "New offer? Ask HR for a tax-smart CTC", "en")],  # round-66 ctc-offer-optimiser
         related=["standard-deduction", "employer-pf-contribution", "epf-and-vpf", "professional-tax-deduction", "hra-exemption",
                  "gratuity", "restructure-your-ctc", "choose-the-cheaper-regime", "rebate-87a-new-regime"],
         out_title="Your take-home, tax year 2026-27",

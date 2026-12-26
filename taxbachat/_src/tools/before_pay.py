@@ -128,6 +128,6 @@ def tools(ui):
               ("future-sale-proof-file", "Bought a flat, gold or shares? Keep a sale proof file", "en"),  # round-67 future-sale-proof-file
               ("cash-rules-checker", "Can you pay or receive it in cash?", "en"),
               ("high-value-transaction-report-checker", "Which transactions are reported", "en")],
-        sources=[ACT, FA26, pan_quoting.RULES, cash_rules.RULES, sft_report.RULES], verified=VERIFIED,
+        sources=[ACT, FA26, ("Income-tax Rules, 2026 (G.S.R. 198(E), 20 March 2026): rules 159 (PAN), 237 (reporting) and the cash rules cited on the cash rules checker (Income Tax Department)", pan_quoting.RULES[1])], verified=VERIFIED,
     )
     return [t]

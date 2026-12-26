@@ -127,6 +127,6 @@ def tools(ui):
         next=[("gift-tax-calculator", "Several gifts? The gift tax calculator"),
               ("family-loan-note-generator", "A loan? Make the loan note"),
               ("cash-rules-checker", "Check the cash rules")],
-        sources=[ACT, CASH_ACT], verified=VERIFIED,
+        sources=[(ACT[0] + " Also: " + CASH_ACT[0], ACT[1])], verified=VERIFIED,
     )
     return [t]

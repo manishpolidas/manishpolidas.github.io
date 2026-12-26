@@ -133,7 +133,8 @@ def _days(ui):
     )
     return dict(
         slug="india-days-tracker", group="nri", order=6, who=["nri"],
-        next=[("residential-status-calculator", "Check your residential status"), ("rnor-calculator", "Will you be RNOR?")],
+        next=[("residential-status-calculator", "Check your residential status"), ("rnor-calculator", "Will you be RNOR?"),
+              ("leaving-india-tax-clearance-checker", "Leaving India? Tax clearance certificate or only information", "en")],  # round-65 leaving-india-tax-clearance-checker
         name="India days tracker",
         blurb="Your trips to India turned into days for each tax year, with running totals against 182, 120 and 60 days and the days you have left.",
         keywords=["days in india", "182 days", "120 days", "60 days", "travel", "trips", "nri days", "passport stamps"],

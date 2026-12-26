@@ -501,7 +501,8 @@ def _rep(ui, fld, seg, sel, chk):
           "family maintenance and savings", "No"]])
     return dict(
         slug="repatriation-calculator",
-        next=[("nre-nro-calculator", "NRE, NRO or FCNR?"), ("nri-property-tds-calculator", "TDS when an NRI sells property")],
+        next=[("nre-nro-calculator", "NRE, NRO or FCNR?"), ("nri-property-tds-calculator", "TDS when an NRI sells property"),
+              ("leaving-india-tax-clearance-checker", "Leaving India? Check if you need a tax clearance certificate", "en")],  # round-65 leaving-india-tax-clearance-checker
         group="nri", also=["money"], order=45, who=["nri"],
         name="NRO repatriation calculator",
         blurb="How much you can send abroad from NRO this year under the US$1 million limit, which Form 145 part "

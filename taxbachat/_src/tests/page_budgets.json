@@ -5,16 +5,16 @@
    "gz": 68608
   },
   "ask/index.html": {
-   "raw": 248832,
-   "gz": 77824
+   "raw": 254976,
+   "gz": 79872
   },
   "tax-saving-plan/index.html": {
    "raw": 192512,
    "gz": 55296
   },
   "calculators/index.html": {
-   "raw": 182272,
-   "gz": 47104
+   "raw": 186368,
+   "gz": 48128
   },
   "hi/income-heads-finder/index.html": {
    "raw": 140288,
@@ -274,13 +274,13 @@
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 524288,
-   "gz": 168960,
+   "raw": 530432,
+   "gz": 171008,
    "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
   },
   "calculators/": {
-   "raw": 252928,
-   "gz": 70656,
+   "raw": 257024,
+   "gz": 71680,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/additional-depreciation-on-new-machinery/": {

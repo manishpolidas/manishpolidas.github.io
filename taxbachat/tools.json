@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 235,
+ "count": 236,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3677,6 +3677,43 @@
     "amt": "500000"
    },
    "empty": "Enter an amount to see the domestic rate, the treaty rate and the saving."
+  },
+  {
+   "slug": "nri-share-gain-currency-calculator",
+   "name": "NRI gain on Indian shares in foreign currency",
+   "group": "nri",
+   "blurb": "A non-resident’s gain on Indian shares or debentures bought with foreign currency: worked out in that currency and turned back into rupees (section 72(6), Rule 52), at the rates you type.",
+   "url": "https://manishpolidas.github.io/taxbachat/nri-share-gain-currency-calculator/",
+   "keywords": [
+    "nri capital gains foreign currency",
+    "section 72(6)",
+    "first proviso section 48",
+    "48 first proviso",
+    "rule 115a",
+    "rule 52",
+    "tt buying rate",
+    "tt selling rate",
+    "sbi tt rate",
+    "nri shares rupee fall",
+    "nri debentures",
+    "unlisted shares nri",
+    "197(4)",
+    "112(1)(c)(iii)",
+    "non-resident"
+   ],
+   "example": {
+    "kind": "lst",
+    "bdt": "2024-06-10",
+    "sdt": "2026-09-15",
+    "cost": "1000000",
+    "sale": "1100000",
+    "exp": "5000",
+    "b1": "83.0",
+    "s1": "84.0",
+    "b2": "86.0",
+    "s2": "87.0"
+   },
+   "empty": "Enter the dates, what you paid and what you sold them for."
   },
   {
    "slug": "scss-calculator",

@@ -437,3 +437,11 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - New: salary-tds-other-credits-form-122, rent-free-accommodation-perquisite-calculator, business-regime-switch-checker, tds-on-large-payments-by-individuals, presumptive-exit-five-year-check, farmland-sale-checker, tax-after-a-death, whose-income-is-it-clubbing-checker, books-of-account-checker, lta-block-tracker, forfeited-property-advance-tax, unexplained-cash-tax-calculator; advance-tax-calculator gains a "gain or dividend after 15 December" panel (section 425(4)).
 - Fixes: unexplained money is 30% from 2026-27 (Finance Act 2026) in two older pages; "What next" links to English-only pages carry lang="en-IN"; seo checks skip noindex pages for repeated titles/descriptions.
 - VERIFY row 58 (business regime: 1961-Act withdrawals, late returns, pre-2023-24 choices).
+
+### Round 64 (2026-12-26) — 24 new calculators, 5 agents at a time
+- Filing, business and disputes: reinvestment-deadline-tracker, business-limits-meter, penalty-and-waiver-calculator, tax-demand-interest-calculator, appeal-deadline-and-fee-calculator, return-routes-2026-27, business-asset-sale-calculator, tax-time-limits-checker, property-buyer-checklist, rent-arrears-calculator, defective-return-checker, compliance-penalty-finder, amt-calculator.
+- Investors, NRIs, families: lock-in-break-tax-checker, nri-share-fund-tax-calculator, corporate-action-cost-calculator, bond-debenture-tax-calculator, reit-invit-distribution-calculator, bonus-dividend-stripping-checker; English only from 26 Dec (owner): nri-special-regime-compare, foreign-income-rupee-converter (+ Form 44 confirmed under rule 76 on the foreign tax credit pages), senior-75-no-return-check, tax-free-gain-room, nri-share-gain-currency-calculator.
+- The first 19 ship in all 22 languages; from 26 Dec new calculators are English first (TOOLS.md).
+- Tests: per-language tests count tests/i18n_cases_<slug>.json and skip lang="en" text; lang_ur/ks check only their own pages; run.js skips i18n_cases files; "What next" links to English-only pages carry "en".
+- Shared engines: books and GST limits moved into books-rule.js and gstb-lib (TB.booksRule, TB.gstb.regLimit); TB.tax.AMT in tax.js.
+- VERIFY rows 59-60 plus round-64 notes.

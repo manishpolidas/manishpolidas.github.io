@@ -112,6 +112,9 @@ EXTRA = {
 # ---- BEGIN round-64 compliance-penalty-finder
 EXTRA["234H"] = ["430"]  # 430, "Fee for default relating to intimation of Aadhaar number", p. 449
 # ---- END round-64 compliance-penalty-finder
+# ---- BEGIN round-65 company-mat-calculator
+EXTRA["115JAA"] = ["206"]  # 206, "Special provision for minimum alternate tax and alternate minimum tax", p. 232; old credit in 206(3) as substituted by the Finance Act, 2026
+# ---- END round-65 company-mat-calculator
 # The 194 series (194A, 194-IA, 194J ...), 192A and the TCS sub-sections are read as their base section.
 SERIES = re.compile(r"^(194|206C)")
 

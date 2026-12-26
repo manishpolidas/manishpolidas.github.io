@@ -2355,6 +2355,20 @@ Q("company-loan-deemed-dividend", "biz", "I took a loan from my own private comp
   kw="deemed dividend loan advance shareholder director private company accumulated profits voting power substantial interest 2(22)(e) 2(40)(e) concern",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 company-loan-to-shareholder-checker
+# ---- BEGIN round-65 company-mat-calculator (section 206(1), old 115JB, and 206(3), old 115JAA credit, as amended by the Finance Act, 2026)
+Q("company-mat", "biz", "Does my company pay minimum alternate tax (MAT), and can it use old MAT credit?",
+  "A company on normal rates pays minimum alternate tax when tax on its total income is less than MAT on its book profit, "
+  "the profit in its accounts with the adjustments of section 206(1)(c) (old 115JB). The Finance Act, 2026 cut the MAT "
+  "rate and dropped the credit for MAT paid from 2026-27 on. A company that has opted for section 200 or 201 (old 115BAA "
+  "or 115BAB) pays no MAT, and can set off MAT credit carried forward from the 1961 Act (old 115JAA) up to a share of its "
+  "tax each year (section 206(3) as substituted). The MAT calculator shows the rate, the limit and the sums. An "
+  "accountant's report in Form No. 66 is needed.",
+  tl=["company-mat-calculator", "amt-calculator", "business-structure-tax-comparison"],
+  alt=["minimum alternate tax", "mat", "115jb", "mat credit", "115jaa", "book profit tax", "mat on company",
+       "mat credit set off 115baa", "section 206(1)", "mat rate 2026", "company mat kya hai"],
+  kw="minimum alternate tax mat 115jb 115jaa book profit credit company 206 section 200 201 115baa",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 company-mat-calculator
 
 
 def _curly(x):

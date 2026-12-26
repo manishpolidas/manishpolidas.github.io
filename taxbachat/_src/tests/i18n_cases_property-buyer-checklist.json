@@ -1,0 +1,23 @@
+{
+ "_about": "Input sets for the translated property-buyer-checklist pages (round 64), shared by every language: slug -> query strings. Read by tests/i18n_lib.js cases().",
+ "property-buyer-checklist": [
+  "@example",
+  "",
+  "price=8000000&pd=2026-02-30",
+  "price=8000000&pd=2026-03-31",
+  "price=4000000&pd=2026-08-20",
+  "price=4999999&sdv=5000000&pd=2026-06-05",
+  "price=6000000&nopan=1&pd=2026-05-15",
+  "price=7000000&pd=2027-03-10&sdv=9000000",
+  "sres=nri&price=15000000&pd=2026-11-10&term=lt",
+  "sres=nri&price=15000000&pd=2026-07-15&nopan=1",
+  "sres=nri&price=3000000&term=st",
+  "price=8000000&cash=19999",
+  "price=8000000&cash=20000&sdv=9200000&pd=2026-08-20",
+  "price=8000000&sdv=8600000&pd=2026-08-20",
+  "price=8000000&sdv=9200000&rel=1",
+  "price=8000000&sdv=9200000&early=1&bank=1&sdvagr=8600000",
+  "price=400000&sdv=460000&cash=500000",
+  "price=8000000&sdv=9200000&pd=2027-05-10&inc=500000&regime=old"
+ ]
+}

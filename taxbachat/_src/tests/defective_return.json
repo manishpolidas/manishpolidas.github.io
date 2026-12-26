@@ -1,0 +1,24 @@
+{
+ "page": "defective-return-checker/",
+ "fn": "defective-return-checker",
+ "cases": [
+  {"name": "Defaults: nothing applies", "in": {"when": "2026-12-25"}, "expect": {"n.conds": 0, "n.unsure": 0, "verdict": "~None of the four conditions", "rows": "~Not relevant"}},
+  {"name": "Bad date", "in": {"nd": "2026-02-30", "when": "2026-12-25"}, "expect": {"empty": true, "emptySub": "~Check the dates"}},
+  {"name": "Example: audit report after the return (166(1)(b)); notice 15 Dec 2026 + 15 days = 30 Dec 2026; on 25 Dec, 5 days left",
+   "in": {"rt": "orig", "bl": "no", "au": "yes", "ar": "no", "mc": "no", "nd": "2026-12-15", "when": "2026-12-25"},
+   "expect": {"n.conds": 1, "n.b": 1, "n.a": 0, "n.last": 20261230, "n.daysLeft": 5, "verdict": "~defective", "sub": "~Fix it by 30 December 2026", "html": "~Audit report not filed before the return"}},
+  {"name": "Audit report filed before: (b) does not apply", "in": {"au": "yes", "ar": "yes", "when": "2026-12-25"}, "expect": {"n.conds": 0, "n.b": 0}},
+  {"name": "ar=no ignored without an audit", "in": {"au": "no", "ar": "no", "when": "2026-12-25"}, "expect": {"n.conds": 0}},
+  {"name": "Blank parts (a), no notice", "in": {"bl": "yes", "when": "2026-12-25"}, "expect": {"n.conds": 1, "n.a": 1, "n.last": 0, "sub": "~revised return"}},
+  {"name": "Not sure about (a): check", "in": {"bl": "ns", "when": "2026-12-25"}, "expect": {"n.conds": 0, "n.unsure": 1, "verdict": "~not sure", "html": "~Not sure: go through"}},
+  {"name": "Updated return without tax details (c)", "in": {"rt": "upd", "tp": "no", "when": "2026-12-25"}, "expect": {"n.c": 1, "n.conds": 1, "html": "~section 267(1)"}},
+  {"name": "Original return: tp=no ignored", "in": {"rt": "orig", "tp": "no", "when": "2026-12-25"}, "expect": {"n.c": 0, "n.conds": 0}},
+  {"name": "MAT credit mismatch (d)", "in": {"mc": "yes", "mm": "no", "when": "2026-12-25"}, "expect": {"n.d": 1, "n.conds": 1}},
+  {"name": "MAT credit not sure", "in": {"mc": "yes", "mm": "ns", "when": "2026-12-25"}, "expect": {"n.d": 0, "n.unsure": 1}},
+  {"name": "All four: 4 counts; notice 1 Nov 2026, last 16 Nov 2026; on 25 Dec, 39 days late",
+   "in": {"rt": "upd", "bl": "yes", "au": "yes", "ar": "no", "tp": "no", "mc": "yes", "mm": "no", "nd": "2026-11-01", "when": "2026-12-25"},
+   "expect": {"n.conds": 4, "n.last": 20261116, "n.daysLeft": -39, "verdict": "~on 4 counts", "sub": "~ended on 16 November 2026", "rows": "~39 days"}},
+  {"name": "On the last day: 0 days left", "in": {"bl": "yes", "nd": "2026-12-20", "when": "2027-01-04"}, "expect": {"n.last": 20270104, "n.daysLeft": 0}},
+  {"name": "Notice but nothing applies: days still shown", "in": {"nd": "2027-02-20", "when": "2027-02-21"}, "expect": {"n.conds": 0, "n.last": 20270307, "n.daysLeft": 14}}
+ ]
+}

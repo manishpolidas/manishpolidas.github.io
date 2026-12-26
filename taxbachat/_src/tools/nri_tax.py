@@ -368,7 +368,8 @@ def _tds(ui, fld, seg, sel, chk):
          ["Above ₹5 crore", "14.95%", "39% (42.74% if the seller left the new regime)"]])
     return dict(
         slug="nri-property-tds-calculator",
-        next=[("property-capital-gains-calculator", "Capital gains on the property"), ("repatriation-calculator", "Send the money abroad")],
+        next=[("property-capital-gains-calculator", "Capital gains on the property"), ("repatriation-calculator", "Send the money abroad"),
+              ("property-buyer-checklist", "The buyer’s tax checklist")],  # round-64 property-buyer-checklist
         group="nri", also=["money", "invest"], order=40, who=["nri", "home"],
         name="TDS on property bought from an NRI",
         blurb="TDS when the seller is an NRI: 12.5% or 30% plus surcharge and cess on the price, what a lower "

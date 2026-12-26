@@ -13,7 +13,9 @@
     return Math.max(0, Math.round(a.total - b.total));
   }
 
-  TB.tool({
+  // Registered as TB.calc["property-deal-value-gap-checker"]; the form is wired only on its own page, so the property
+  // buyer checklist can load this script and use the same tests.
+  var cfg = {
     calc: function (v) {
       var D = T.data() || {}, PCT = D.margin_pct, FLOOR = D.floor, BPCT = D.pct_buyer;
       var price = v.price > 0 ? v.price : 0, reg = v.sdvreg > 0 ? v.sdvreg : 0, agr = v.sdvagr > 0 ? v.sdvagr : 0;
@@ -95,5 +97,8 @@
       notes.push("The extra tax is an estimate at slab rates for someone under 60, from the other income you entered.");
       return out;
     }
-  });
+  };
+  TB.calc["property-deal-value-gap-checker"] = cfg.calc;
+  var f = document.getElementById("tf");
+  if (f && f.getAttribute("data-tool") === "property-deal-value-gap-checker") TB.tool(cfg);
 })();

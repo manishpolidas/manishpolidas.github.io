@@ -86,7 +86,7 @@ const CASES = {
 {
   const hiDir = path.resolve(__dirname, "../../brx");
   const calcs = new Set(tools.map((t) => t.slug));
-  const missing = fs.readdirSync(hiDir).filter((d) => calcs.has(d) && fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d]);
+  const missing = fs.readdirSync(hiDir).filter((d) => calcs.has(d) && fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d] && !fs.existsSync(path.join(__dirname, "i18n_cases_" + d + ".json")) && !fs.existsSync(path.join(__dirname, "i18n_cases_" + d.replace(/-/g, "_") + ".json")));
   if (missing.length) { console.log("FAIL: Bodo calculator page(s) with no CASES entry in tests/lang_brx.js: " + missing.join(", ")); process.exit(1); }
 }
 // The built files: each Bodo page is small (the table is in the shared, cached assets/i18n/brx.js, run by assets/i18n.js,

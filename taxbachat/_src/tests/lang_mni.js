@@ -91,7 +91,7 @@ const ONLY = process.argv.slice(2);
 {
   const dir = path.resolve(__dirname, "../..", L);
   if (!fs.existsSync(dir)) { console.log("FAIL: " + L + "/ not built (enable " + L + " in LANGS and run build.py)"); process.exit(1); }
-  const missing = fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, "index.html")) && !CASES[d]);
+  const missing = fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, "index.html")) && !CASES[d] && !fs.existsSync(path.join(__dirname, "i18n_cases_" + d + ".json")) && !fs.existsSync(path.join(__dirname, "i18n_cases_" + d.replace(/-/g, "_") + ".json")));
   if (missing.length) { console.log("FAIL: " + NAME + " page(s) with no CASES entry: " + missing.join(", ")); process.exit(1); }
   const absent = Object.keys(CASES).filter((d) => !fs.existsSync(path.join(dir, d, "index.html")));
   if (absent.length) { console.log("FAIL: " + NAME + " page(s) not published: " + absent.join(", ")); process.exit(1); }

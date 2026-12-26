@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 217,
+ "count": 223,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2861,6 +2861,42 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "property-buyer-checklist",
+   "name": "Property buyer tax checklist",
+   "group": "invest",
+   "blurb": "Buying a home or plot: the TDS to deduct and when to deposit it, the stamp duty value gap, the cash limit and the NRI seller rule.",
+   "url": "https://manishpolidas.github.io/taxbachat/property-buyer-checklist/",
+   "keywords": [
+    "buying a house",
+    "buy flat",
+    "property purchase",
+    "buyer checklist",
+    "tds on property",
+    "194ia",
+    "form 141",
+    "form 26qb",
+    "form 132",
+    "16b",
+    "stamp duty value",
+    "circle rate",
+    "56(2)(x)",
+    "cash for property",
+    "269ss",
+    "nri seller",
+    "section 393",
+    "section 185"
+   ],
+   "example": {
+    "sres": "res",
+    "price": "8000000",
+    "sdv": "9200000",
+    "pd": "2026-08-20",
+    "inc": "1200000",
+    "regime": "new"
+   },
+   "empty": "Enter the price you pay to see your checklist."
+  },
+  {
    "slug": "property-capital-gains-calculator",
    "name": "Property capital gains calculator",
    "group": "invest",
@@ -3264,6 +3300,33 @@
     "ti": "600000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "rent-arrears-calculator",
+   "name": "Rent arrears tax calculator",
+   "group": "money",
+   "blurb": "Got old rent arrears or unpaid rent back? See the part that is taxed after the flat 30% and the extra tax in each regime.",
+   "url": "https://manishpolidas.github.io/taxbachat/rent-arrears-calculator/",
+   "keywords": [
+    "rent arrears",
+    "arrears of rent",
+    "unrealised rent",
+    "unpaid rent recovered",
+    "back rent",
+    "old rent received",
+    "25a",
+    "section 23",
+    "rent received late",
+    "landlord arrears",
+    "kiraya baqaya"
+   ],
+   "example": {
+    "arr": "120000",
+    "unr": "60000",
+    "year": "2026-27",
+    "salary": "1500000"
+   },
+   "empty": "Enter the arrears or the unpaid rent you got to see the tax."
   },
   {
    "slug": "schedule-fa-helper",
@@ -4038,6 +4101,37 @@
     "regime": "new"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "defective-return-checker",
+   "name": "Defective return checker",
+   "group": "filing",
+   "blurb": "Got a defective return notice? See which of the four conditions applies, how to fix it, and the date to fix it by.",
+   "url": "https://manishpolidas.github.io/taxbachat/defective-return-checker/",
+   "keywords": [
+    "defective return",
+    "defective return notice",
+    "139(9)",
+    "section 263(7)",
+    "rule 166",
+    "invalid return",
+    "defect notice",
+    "itr defective",
+    "audit report before return",
+    "mat credit mismatch",
+    "updated return defective",
+    "15 days defective return"
+   ],
+   "example": {
+    "rt": "orig",
+    "bl": "no",
+    "au": "yes",
+    "ar": "no",
+    "mc": "no",
+    "nd": "2026-12-15",
+    "when": "2026-12-25"
+   },
+   "empty": "Answer the questions to see the result."
   },
   {
    "slug": "education-cost-planner",
@@ -4870,6 +4964,43 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "business-asset-sale-calculator",
+   "name": "Business asset sale and depreciation calculator",
+   "group": "business",
+   "blurb": "The year’s depreciation on a block of assets, its closing value, and the short-term gain when you sell machinery, a car or a computer used in business.",
+   "url": "https://manishpolidas.github.io/taxbachat/business-asset-sale-calculator/",
+   "keywords": [
+    "depreciation",
+    "sale of business asset",
+    "sale of machinery",
+    "sale of car used in business",
+    "block of assets",
+    "written down value",
+    "wdv",
+    "short-term capital gain",
+    "depreciable asset",
+    "section 50",
+    "section 74",
+    "section 41",
+    "section 33",
+    "180 days",
+    "half rate",
+    "block ceases"
+   ],
+   "example": {
+    "block": "pm15",
+    "open": "800000",
+    "a1": "200000",
+    "d1": "2026-06-15",
+    "a2": "100000",
+    "d2": "2027-01-10",
+    "sale": "150000",
+    "exp": "10000",
+    "left": "some"
+   },
+   "empty": "Enter the block’s value, an asset you bought or a sale."
+  },
+  {
    "slug": "fd-rd-calculator",
    "name": "FD and RD calculator with tax",
    "group": "money",
@@ -5597,6 +5728,37 @@
    "empty": "Enter the income you left out to see the cost."
   },
   {
+   "slug": "return-routes-2026-27",
+   "name": "2026-27 return: your routes and fees",
+   "group": "filing",
+   "blurb": "Missed the due date or found a mistake in your 2026-27 return? The routes open on a date, from April 2027: belated, revised or updated return, the fee and the interest.",
+   "url": "https://manishpolidas.github.io/taxbachat/return-routes-2026-27/",
+   "keywords": [
+    "belated return 2026-27",
+    "revised return 2026-27",
+    "updated return",
+    "itr-u",
+    "late fee",
+    "section 428",
+    "section 263",
+    "section 423",
+    "missed itr deadline",
+    "2026-27",
+    "234f",
+    "139(4)",
+    "139(5)"
+   ],
+   "example": {
+    "kind": "sal",
+    "filed": "no",
+    "fix": "no",
+    "inc": "900000",
+    "unpaid": "40000",
+    "when": "2027-09-15"
+   },
+   "empty": "Choose whether you filed your 2026-27 return."
+  },
+  {
    "slug": "return-routes-2025-26",
    "name": "2025-26 return: your options today",
    "group": "filing",
@@ -5759,6 +5921,40 @@
     "tp": "120000"
    },
    "empty": "Enter the date you received the order."
+  },
+  {
+   "slug": "tax-time-limits-checker",
+   "name": "Tax time limits checker",
+   "group": "filing",
+   "blurb": "Is the notice in time? The last date for an intimation, a scrutiny notice, a reassessment notice and a rectification.",
+   "url": "https://manishpolidas.github.io/taxbachat/tax-time-limits-checker/",
+   "keywords": [
+    "time limit for notice",
+    "notice time barred",
+    "reassessment time limit",
+    "section 148 time limit",
+    "section 148a",
+    "section 143(2) time limit",
+    "scrutiny notice last date",
+    "143(1) intimation time limit",
+    "section 282",
+    "section 280",
+    "section 281",
+    "section 270",
+    "section 287",
+    "rectification time limit",
+    "50 lakh reassessment",
+    "escaped income",
+    "limitation"
+   ],
+   "example": {
+    "ty": "2026",
+    "fd": "2027-07-31",
+    "nt": "reo",
+    "nd": "2031-08-10",
+    "ei": "6000000"
+   },
+   "empty": "Pick the tax year to see the time limits."
   },
   {
    "slug": "cash-rules-checker",

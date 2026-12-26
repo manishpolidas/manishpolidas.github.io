@@ -343,6 +343,12 @@ E.update({"Deadline": "आख़िरी तारीख़", "Means": "मत�
 E.update({"Penalty order? See the waiver route": "पेनल्टी का आदेश? माफ़ी का रास्ता देखें",
           "Last date and fee to appeal": "अपील की आख़िरी तारीख़ और फ़ीस"})
 # ---- END round-64 notice-explainer links
+# ---- BEGIN round-64 tax-time-limits-checker (the "What next" label to the tax time limits checker)
+E.update({"Is the notice in time?": 'क्या नोटिस समय पर आया?'})
+# ---- END round-64 tax-time-limits-checker
+# ---- BEGIN round-64 defective-return-checker
+E.update({"Defective return notice? Check the cause": "रिटर्न में कमी का नोटिस? वजह जाँचें"})
+# ---- END round-64 defective-return-checker
 P += [
     (r"^" + _NM + r" \(section ([^\n<]+)\)$", "$1 (धारा $2)"),
     (r"^([0-9][^ ]*(?:, [0-9][^ ]*)?) \(1961 Act\), now ([0-9][^ ]*(?:, [0-9][^ ]*)?) \(2025 Act\)$", "$1 (1961 का अधिनियम), अब $2 (2025 का अधिनियम)"),

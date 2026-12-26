@@ -1397,6 +1397,11 @@ GUIDE_CALC.update({
     "depreciation-and-the-180-day-rule": ("business-asset-sale-calculator", "depreciation on your block and the gain on a sale"),
 })
 # ---- END round-64 business-asset-sale-calculator
+# ---- BEGIN round-64 nri-share-fund-tax-calculator (GUIDE_CALC addition: the refund an NRI files a return for)
+GUIDE_CALC.update({
+    "nri-no-return-if-only-investment-income": ("nri-share-fund-tax-calculator", "NRI tax on shares and funds, and the TDS refund"),
+})
+# ---- END round-64 nri-share-fund-tax-calculator
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.
 GUIDE_CALC_SKIP = {

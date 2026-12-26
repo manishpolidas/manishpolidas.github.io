@@ -1,0 +1,15 @@
+{
+ "_about": "Input sets for the translated nri-share-fund-tax-calculator pages (round 64), shared by every language: slug -> query strings. Read by tests/i18n_lib.js cases().",
+ "nri-share-fund-tax-calculator": [
+  "@example",
+  "",
+  "regime=new&lt=225000",
+  "regime=new&st=100000&oth=1000000&tds=60000",
+  "regime=old&st=100000&oth=200000&tds=20800",
+  "regime=new&st=-50000&lt=300000&bf_lt=25000",
+  "regime=new&st=-200000&lt=100000",
+  "regime=new&sts=500000&tds=156000",
+  "regime=new&lt=15000000&tds=2000000&adv=100000",
+  "regime=old&lto=6000000&bf_st=100000"
+ ]
+}

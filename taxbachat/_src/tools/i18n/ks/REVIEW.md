@@ -88,3 +88,6 @@ portal, presumptive, annual value). Many everyday loanwords are written in Perso
 
 <!-- round-64 compliance-penalty-finder -->
 - [ ] `calc/compliance_penalty_finder.py` (ks/compliance-penalty-finder/: fees and penalties for missed filings, sections 427 to 430, 439 to 471 as the Finance Act, 2026 changed them): PAGE, form, result, notes and patterns. Terms chosen: fee = “فیس”; penalty = “جُرمانہٕ”; most it can be = “زیادٕ کھوتہٕ زیادٕ”. Machine-drafted: check that the fee/penalty distinction reads naturally, and that section numbers (427, 428(c), 454, 465(1)(d)) and old numbers (234E, 271B, 271FA) are as in English.
+
+<!-- round-64 nri-share-fund-tax-calculator -->
+- [ ] `calc/nri_share_fund_tax_calculator.py` (nri-share-fund-tax-calculator: NRI tax on Indian shares and mutual funds, sections 196, 197, 198 and 156, TDS refund or balance): PAGE, E and P. Terms chosen: non-resident = نان ریزیڈنٹ (غٲر مُقیم); resident = ریزیڈنٹ (مُقیم); basic exemption = بُنیٲدی چھوٗٹ حد; rebate = ریبیٹ; short-term / long-term gains = شارٹ ٹرم / لانٛگ ٹرم گین; listed = لِسٹڈ; surcharge = سرچارج; cess = سیس; refund = ریفنڈ. Machine-drafted: check that the rule that the unused basic exemption and the rebate are for residents only reads clearly, and that the quoted words of the Act read naturally.

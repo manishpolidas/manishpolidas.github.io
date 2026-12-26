@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 230,
+ "count": 231,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2784,7 +2784,7 @@
    "slug": "foreign-tax-credit-calculator",
    "name": "Foreign tax credit calculator",
    "group": "nri",
-   "blurb": "Credit for tax paid abroad on salary, dividends and interest, income by income and country by country, with Form 67 (Form 44 reported; unconfirmed).",
+   "blurb": "Credit for tax paid abroad on salary, dividends and interest, income by income and country by country, with Form 44 (Form 67 for 2025-26 and earlier).",
    "url": "https://manishpolidas.github.io/taxbachat/foreign-tax-credit-calculator/",
    "keywords": [
     "form 67",
@@ -3123,6 +3123,38 @@
     "d80s": "30000"
    },
    "empty": "Enter your salary and what you plan to claim."
+  },
+  {
+   "slug": "foreign-income-rupee-converter",
+   "name": "Foreign income in rupees: exchange rate date and Form 44",
+   "group": "nri",
+   "blurb": "Which day’s SBI TT buying rate converts foreign salary, dividends, interest or a sale into rupees (Rule 206), the rupees and foreign tax at the rate you type, and the Form 44 deadline.",
+   "url": "https://manishpolidas.github.io/taxbachat/foreign-income-rupee-converter/",
+   "keywords": [
+    "tt buying rate",
+    "sbi tt rate",
+    "rule 206",
+    "rule 115",
+    "exchange rate foreign income",
+    "convert foreign income to rupees",
+    "foreign dividend rupees",
+    "rsu dividend conversion",
+    "foreign salary rupees",
+    "form 44",
+    "form 44 due date",
+    "rule 76",
+    "form 67",
+    "schedule fsi",
+    "foreign tax credit exchange rate"
+   ],
+   "example": {
+    "kind": "div",
+    "dt": "2026-06-15",
+    "amt": "1000",
+    "fx": "85",
+    "ftax": "250"
+   },
+   "empty": "Pick the kind of income and enter its date to see which day’s rate to use."
   },
   {
    "slug": "multiple-properties-tax-calculator",

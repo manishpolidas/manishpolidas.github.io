@@ -2035,8 +2035,8 @@ Q("lock-in-break-tax", "invest", "I sold my house within five years of getting p
 # ---- BEGIN round-64 amt-calculator (alternate minimum tax, section 206(2) of the 2025 Act; old 115JC to 115JF)
 Q("amt", "biz", "What is alternate minimum tax (AMT), and does it apply to my firm or LLP?",
   "Alternate minimum tax applies to a person other than a company (a firm, an LLP, a co-operative society, or an individual "
-  "or HUF in the old regime) that claims a profit deduction under sections 138 to 152 other than 149 (old 80-IA to 80RRB, "
-  "not 80P) or the section 46 write-off (old 35AD). Its adjusted total income adds those deductions back; if regular tax is "
+  "or HUF in the old regime) that claims a profit deduction under sections 138 to 152 (old 80-IA to 80RRB), other than "
+  "section 149 (old 80P), or the section 46 write-off (old 35AD). Its adjusted total income adds those deductions back; if regular tax is "
   "less than AMT on it, AMT is paid, and the excess is a credit set off in later years when regular tax is higher "
   "(section 206(2), old 115JC and 115JD). It doesn't apply in the new regime, or to an individual or HUF with a small "
   "adjusted total income, and the AMT calculator shows the rates and limits. An accountant's report in Form No. 67 is needed.",

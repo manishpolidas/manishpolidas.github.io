@@ -5,15 +5,15 @@
    "gz": 68608
   },
   "ask/index.html": {
-   "raw": 245760,
-   "gz": 76800
+   "raw": 247808,
+   "gz": 77824
   },
   "tax-saving-plan/index.html": {
    "raw": 192512,
    "gz": 55296
   },
   "calculators/index.html": {
-   "raw": 179200,
+   "raw": 181248,
    "gz": 46080
   },
   "hi/income-heads-finder/index.html": {
@@ -274,12 +274,12 @@
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 521216,
+   "raw": 522240,
    "gz": 167936,
    "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
   },
   "calculators/": {
-   "raw": 249856,
+   "raw": 251904,
    "gz": 69632,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -490,7 +490,7 @@
   },
   "hi/foreign-tax-credit-on-rsus/": {
    "raw": 777216,
-   "gz": 176128,
+   "gz": 177152,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/form-16-reader/": {

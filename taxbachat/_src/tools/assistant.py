@@ -2275,6 +2275,21 @@ Q("lower-tds-worth-it", "biz", "My TDS will be more than my tax this year. Is a 
   kw="lower nil tds certificate form 128 form 13 395 197 rule 213 excess tds refund rent fees commission interest rate",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 lower-tds-certificate-calculator
+# ---- BEGIN round-65 personal-asset-sale-checker (personal effects: section 2(22)(ii) and Explanation (B), old 2(14); 2(101), old 2(42A))
+Q("personal-effects-sale", "invest", "Do I pay tax on selling my old car, furniture, phone, jewellery or a painting?",
+  "Only if the item is a capital asset. Under section 2(22) of the Income-tax Act, 2025 (old 2(14)) a capital asset does not "
+  "include personal effects: movable things, including clothes and furniture, held for personal use by you or a family member "
+  "who depends on you. So selling your own car, furniture or phone is not taxed, and a loss on it can't be set off. Jewellery "
+  "(ornaments of gold, silver or platinum, and precious stones), archaeological collections, drawings, paintings, sculptures and "
+  "any work of art are never personal effects: the gain on them is taxed, long-term if held more than 24 months (section 2(101), "
+  "old 2(42A)). Inherited or gifted items keep the previous owner's cost and holding period.",
+  br=["long-term-holding-periods"], tl=["personal-asset-sale-checker", "gold-tax-calculator", "capital-gain-type-finder"],
+  alt=["tax on selling old car", "is car a capital asset", "sale of personal effects tax", "tax on selling jewellery",
+       "tax on selling painting", "sale of household goods tax", "selling used phone income tax", "old jewellery exchange tax",
+       "personal effects capital asset", "antique sale capital gain"],
+  kw="personal effects car furniture household jewellery ornaments painting sculpture art antique archaeological capital asset 2(22) 2(14) sale",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 personal-asset-sale-checker
 
 
 def _curly(x):

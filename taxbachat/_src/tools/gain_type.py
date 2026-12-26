@@ -35,7 +35,8 @@ def tools(ui):
         slug="capital-gain-type-finder",
         group="invest", also=["filing"], order=37,
         next=[("corporate-action-cost-calculator", "Bonus, rights or demerger shares? Cost and date of each lot"),  # round-64 corporate-action-cost-calculator
-              ("reit-invit-distribution-calculator", "Tax on REIT and InvIT payouts")],  # round-64 reit-invit-distribution-calculator
+              ("reit-invit-distribution-calculator", "Tax on REIT and InvIT payouts"),  # round-64 reit-invit-distribution-calculator
+              ("personal-asset-sale-checker", "Sold a car, jewellery or art? Is it a capital asset?", "en")],  # round-65 personal-asset-sale-checker
         who=["inv", "home"],
         name="Is my gain short-term or long-term?",
         blurb="Enter what you sold and the two dates. See the holding period, whether the gain is short-term or long-term, and the calculator to use.",

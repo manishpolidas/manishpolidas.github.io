@@ -1583,6 +1583,13 @@ GUIDE_CALC.update({
     "startup-tax-holiday": ("startup-tax-holiday-planner", "best three tax-free years"),
 })
 # ---- END round-65 startup-tax-holiday-planner
+# ---- BEGIN round-65 preliminary-expenses-writeoff-calculator (section 44, old 35D: the calculator works out the break's five-year write-off)
+GUIDE_CALC_SKIP.pop("preliminary-expenses-over-five-years", None)
+GUIDE_RELATED.pop("preliminary-expenses-over-five-years", None)
+GUIDE_CALC.update({
+    "preliminary-expenses-over-five-years": ("preliminary-expenses-writeoff-calculator", "five-year write-off of set-up costs"),
+})
+# ---- END round-65 preliminary-expenses-writeoff-calculator
 
 
 def guide_calc(b):

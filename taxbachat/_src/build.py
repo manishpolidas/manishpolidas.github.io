@@ -1858,6 +1858,12 @@ GUIDE_CALC.update({
     "transfers-that-are-not-taxed": ("inherited-gifted-asset-cost-finder", "the cost and holding date you carry over"),
 })
 # ---- END round-65 inherited-gifted-asset-cost-finder
+# ---- BEGIN seo-fix rent guides (the rental income calculator works out the 30% and the municipal tax deduction)
+GUIDE_CALC.update({
+    "30-percent-deduction-on-rent": ("rental-income-tax-calculator", "your rent after the 30% deduction"),
+    "municipal-taxes-on-a-rented-home": ("rental-income-tax-calculator", "your rent after municipal taxes and the 30%"),
+})
+# ---- END seo-fix rent guides
 
 
 def guide_calc(b):

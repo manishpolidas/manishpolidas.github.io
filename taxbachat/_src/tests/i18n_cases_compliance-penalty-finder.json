@@ -1,0 +1,27 @@
+{
+ "_about": "Input sets for the translated compliance-penalty-finder pages (round 64), shared by every language: slug -> query strings. Read by tests/i18n_lib.js cases().",
+ "compliance-penalty-finder": [
+  "@example",
+  "",
+  "w=audit&days=-3",
+  "w=audit",
+  "w=audit&days=30",
+  "w=audit&days=0",
+  "w=tp&days=10",
+  "w=tp&days=90",
+  "w=sft&days=600",
+  "w=sftn&days=20",
+  "w=itr",
+  "w=rev&amt=500001",
+  "w=rev",
+  "w=tds&days=40",
+  "w=tdsnd&amt=40000",
+  "w=tdsnd",
+  "w=aadhaar",
+  "w=books",
+  "w=notice",
+  "w=cash&amt=300000",
+  "w=cash",
+  "w=under"
+ ]
+}

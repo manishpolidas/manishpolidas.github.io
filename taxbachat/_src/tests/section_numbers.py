@@ -109,6 +109,9 @@ EXTRA = {
     "206CC": ["397"],
     "206C": ["394"],        # 394, "Collection of tax at source", p. 417
 }
+# ---- BEGIN round-64 compliance-penalty-finder
+EXTRA["234H"] = ["430"]  # 430, "Fee for default relating to intimation of Aadhaar number", p. 449
+# ---- END round-64 compliance-penalty-finder
 # The 194 series (194A, 194-IA, 194J ...), 192A and the TCS sub-sections are read as their base section.
 SERIES = re.compile(r"^(194|206C)")
 

@@ -237,6 +237,8 @@ def tools(ui):
         form=a_form,
         next=[("books-of-account-checker", "Do you need books of account?"),
               ("defective-return-checker", "Audit report after the return? Defective return checker")],  # round-63 books-of-account-checker; round-64 defective-return-checker
+        next=[("books-of-account-checker", "Do you need books of account?"),  # round-63 books-of-account-checker
+              ("compliance-penalty-finder", "Fee or penalty for a late audit report")],  # round-64 compliance-penalty-finder
         script="t/biz-audit.js",
         scripts=("t/biz-common.js", "t/audit-rule.js"),
         css=hide_css,

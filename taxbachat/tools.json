@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 378,
+ "count": 388,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3089,6 +3089,40 @@
    "empty": "Enter the transfer date and what the asset earned to see who is taxed."
   },
   {
+   "slug": "family-trust-or-take-back-transfer-checker",
+   "name": "Family trust or take-back transfer checker",
+   "group": "family",
+   "blurb": "Moved money to a trust or relative but can take it back? See if the income is still taxed as yours, and from when.",
+   "url": "https://manishpolidas.github.io/taxbachat/family-trust-or-take-back-transfer-checker/",
+   "keywords": [
+    "revocable transfer",
+    "revocable trust",
+    "family trust tax",
+    "section 97",
+    "section 96",
+    "section 61",
+    "section 60",
+    "transfer of income without asset",
+    "private trust",
+    "take back gift"
+   ],
+   "example": {
+    "kind": "trust",
+    "gave": "asset",
+    "rec": "other",
+    "tdate": "2024-06-10",
+    "c_asset": "no",
+    "c_inc": "no",
+    "c_pow": "yes",
+    "life": "any",
+    "ben": "no",
+    "inc": "300000",
+    "g_inc": "2000000",
+    "g_reg": "new"
+   },
+   "empty": "Choose what the deed says, or enter the income it earned."
+  },
+  {
    "slug": "payroll-investment-declaration",
    "name": "Payroll investment declaration helper",
    "group": "salary",
@@ -4186,6 +4220,44 @@
     "ti": "600000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "loan-interest-double-claim-checker",
+   "name": "Loan interest double-claim checker",
+   "group": "invest",
+   "blurb": "Selling a flat bought on a loan? Take out the interest you already claimed, and see what is left to argue for.",
+   "url": "https://manishpolidas.github.io/taxbachat/loan-interest-double-claim-checker/",
+   "keywords": [
+    "home loan interest cost of acquisition",
+    "add interest to cost of flat",
+    "section 72(3)",
+    "section 48 interest",
+    "double deduction home loan interest",
+    "24(b)",
+    "interest capital gains",
+    "stt capital gains cost",
+    "unclaimed interest"
+   ],
+   "example": {
+    "iyy_1": "2023",
+    "iyp_1": "320000",
+    "iyc_1": "200000",
+    "iyr_1": "old",
+    "iyu_1": "self",
+    "iyy_2": "2024",
+    "iyp_2": "300000",
+    "iyc_2": "0",
+    "iyr_2": "new",
+    "iyu_2": "self",
+    "iyy_3": "2025",
+    "iyp_3": "280000",
+    "iyc_3": "280000",
+    "iyr_3": "new",
+    "iyu_3": "let",
+    "pcost": "6900000",
+    "inc": "900000"
+   },
+   "empty": "Enter the interest for at least one year."
   },
   {
    "slug": "rent-arrears-calculator",
@@ -5353,6 +5425,35 @@
    "empty": "Enter your salary and the value of the perk."
   },
   {
+   "slug": "nri-sportsperson-entertainer-tax",
+   "name": "Foreign artist or athlete: tax in India",
+   "group": "nri",
+   "blurb": "A foreign artist, athlete or team paid for an event in India: the flat tax on the full fee, the TDS, and if a return is needed.",
+   "url": "https://manishpolidas.github.io/taxbachat/nri-sportsperson-entertainer-tax/",
+   "keywords": [
+    "non resident sportsman",
+    "foreign artist tax india",
+    "entertainer tds",
+    "section 115bba",
+    "section 194e",
+    "section 211",
+    "foreign player fee tax",
+    "international artist concert india tax",
+    "cricketer ipl foreign player tax"
+   ],
+   "example": {
+    "who": "sport",
+    "nres": "no",
+    "cit": "no",
+    "pyk_1": "play",
+    "pya_1": "4000000",
+    "cut": "yes",
+    "ptds": "832000",
+    "pexp": "500000"
+   },
+   "empty": "Enter at least one payment from India."
+  },
+  {
    "slug": "daughter-in-law-and-reinvested-gift-checker",
    "name": "Gift to daughter-in-law or spouse put into a business",
    "group": "family",
@@ -5382,6 +5483,37 @@
     "sprg": "new"
    },
    "empty": "Enter the gift, the total capital on 1 April and the income to see the share that is yours."
+  },
+  {
+   "slug": "gold-egr-conversion-cost",
+   "name": "Gold to EGR: cost and date",
+   "group": "invest",
+   "blurb": "Turned gold into an electronic gold receipt or back? The cost and date you carry forward, and the tax if you sell later.",
+   "url": "https://manishpolidas.github.io/taxbachat/gold-egr-conversion-cost/",
+   "keywords": [
+    "electronic gold receipt",
+    "egr",
+    "egr tax",
+    "gold to egr",
+    "vault manager",
+    "convert gold to demat",
+    "section 47(viid)",
+    "egr cost of acquisition",
+    "egr holding period"
+   ],
+   "example": {
+    "dir": "g2e",
+    "cdate": "2026-06-01",
+    "ltd_1": "2025-01-10",
+    "ltc_1": "400000",
+    "ltg_1": "50",
+    "sdate": "2026-09-01",
+    "sprice": "600000",
+    "salary": "1500000",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Enter the conversion date, and the date and cost of what you held."
   },
   {
    "slug": "capital-gain-type-finder",
@@ -5440,6 +5572,41 @@
     "nwc_1": "3000000"
    },
    "empty": "Enter the net sale price and the gain."
+  },
+  {
+   "slug": "sovereign-gold-bond-exit-route",
+   "name": "Sovereign Gold Bond exit route",
+   "group": "invest",
+   "blurb": "Redeem your gold bond with the RBI or sell it on the exchange? Compare the money left after tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/sovereign-gold-bond-exit-route/",
+   "keywords": [
+    "sgb redeem or sell",
+    "sovereign gold bond redemption tax",
+    "sgb premature redemption",
+    "sell sgb on nse",
+    "sgb maturity tax",
+    "sgb secondary market tax",
+    "gold bond early redemption",
+    "70(1)(x)",
+    "47(viic)"
+   ],
+   "example": {
+    "how": "orig",
+    "bdate": "2019-02-12",
+    "units": "100",
+    "ucost": "3300",
+    "rkind": "mat",
+    "rdate": "2027-02-12",
+    "rprice": "12000",
+    "intr": "0",
+    "mdate": "2027-01-15",
+    "mprice": "11800",
+    "mcost": "1000",
+    "salary": "1500000",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Enter your bond, its cost and the price from each exit."
   },
   {
    "slug": "transfer-double-accommodation-perk-calculator",
@@ -6846,6 +7013,39 @@
    "empty": "Enter your wedding costs to see the budget and the monthly saving."
   },
   {
+   "slug": "property-into-huf-clubbing-checker",
+   "name": "Property into your HUF: who is taxed",
+   "group": "family",
+   "blurb": "Putting your own flat or money into the HUF pot? See what is still taxed as yours, now and after a partition.",
+   "url": "https://manishpolidas.github.io/taxbachat/property-into-huf-clubbing-checker/",
+   "keywords": [
+    "huf clubbing",
+    "property into huf",
+    "transfer flat to huf",
+    "common hotchpot",
+    "throw into common stock",
+    "blending huf",
+    "section 99(3)",
+    "64(2)",
+    "huf partition spouse share",
+    "convert property to huf"
+   ],
+   "example": {
+    "src": "own",
+    "how": "declare",
+    "cdate": "2024-05-20",
+    "val": "8000000",
+    "inc": "210000",
+    "part": "total",
+    "pdate": "2026-10-01",
+    "h_sp": "105000",
+    "h_oth": "105000",
+    "g_inc": "2000000",
+    "g_reg": "new"
+   },
+   "empty": "Enter what the property earned this year."
+  },
+  {
    "slug": "tax-demand-interest-calculator",
    "name": "Tax demand interest calculator",
    "group": "filing",
@@ -7033,6 +7233,38 @@
     "st": "n"
    },
    "empty": "Pick an answer to each question above."
+  },
+  {
+   "slug": "unquoted-share-sale-value-floor",
+   "name": "Private shares sold below value",
+   "group": "invest",
+   "blurb": "Selling private company shares cheaply to family or a partner? See the price you are taxed on and the buyer’s tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/unquoted-share-sale-value-floor/",
+   "keywords": [
+    "section 50CA",
+    "section 79",
+    "unlisted shares sold below fair value",
+    "private company share transfer to family",
+    "56(2)(x) buyer",
+    "deemed consideration shares",
+    "unquoted shares sale price",
+    "share transfer between partners"
+   ],
+   "example": {
+    "shares": "10000",
+    "fvps": "250",
+    "price": "1000000",
+    "sdate": "2026-08-01",
+    "bdate": "2021-06-10",
+    "cost": "500000",
+    "buyer": "oth",
+    "bsal": "1500000",
+    "breg": "new",
+    "salary": "1500000",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Enter the number of shares, their value, the price and your cost."
   },
   {
    "slug": "refund-adjusted-against-demand",
@@ -8402,6 +8634,35 @@
    "empty": "Enter what the filed return shows."
   },
   {
+   "slug": "securities-capital-to-firm-or-llp",
+   "name": "Asset put into a firm as capital",
+   "group": "business",
+   "blurb": "Bringing property or shares into a firm or LLP as your capital? See the gain on the value in its books, and your tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/securities-capital-to-firm-or-llp/",
+   "keywords": [
+    "section 45(3)",
+    "section 67(9)",
+    "capital contribution to partnership firm",
+    "property introduced in firm",
+    "shares transferred to LLP",
+    "asset as capital in llp",
+    "partner brings land into firm",
+    "capital gains capital contribution"
+   ],
+   "example": {
+    "kind": "un",
+    "pdate": "2020-05-10",
+    "pcost": "800000",
+    "sdate": "2026-07-15",
+    "book": "3000000",
+    "mkt": "4000000",
+    "salary": "1500000",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Enter the asset’s cost, the dates and the value in the firm’s books."
+  },
+  {
    "slug": "bank-statement-tax-sifter",
    "name": "Bank statement tax sifter",
    "group": "filing",
@@ -8577,6 +8838,49 @@
     "regime": "new"
    },
    "empty": "Choose the company type and enter the loan amount."
+  },
+  {
+   "slug": "tds-not-deducted-expense-disallowance",
+   "name": "Missed TDS on a cost: what is disallowed",
+   "group": "business",
+   "blurb": "Paid rent, fees or a contractor without cutting TDS? See how much of the cost is disallowed, the added tax and when it comes back.",
+   "url": "https://manishpolidas.github.io/taxbachat/tds-not-deducted-expense-disallowance/",
+   "keywords": [
+    "40(a)(ia)",
+    "40(a)(i)",
+    "section 35(b)",
+    "tds not deducted expense disallowed",
+    "30% disallowance",
+    "tds disallowance",
+    "rent without tds",
+    "contractor without tds",
+    "professional fees no tds",
+    "foreign payment without tds"
+   ],
+   "example": {
+    "kind_1": "rent",
+    "amt_1": "600000",
+    "res_1": "r",
+    "tds_1": "60000",
+    "due_1": "2026-08-10",
+    "kind_2": "prof",
+    "amt_2": "200000",
+    "res_2": "r",
+    "tds_2": "20000",
+    "due_2": "2026-12-15",
+    "ded_2": "2027-02-10",
+    "paid_2": "2027-05-20",
+    "kind_3": "contr",
+    "amt_3": "400000",
+    "res_3": "r",
+    "tds_3": "8000",
+    "due_3": "2026-09-30",
+    "payee_3": "2027-07-25",
+    "rdue": "oct",
+    "ent": "firm",
+    "inc": "2000000"
+   },
+   "empty": "Add a cost: the amount and the date its TDS was due."
   },
   {
    "slug": "new-employee-deduction-calculator",
@@ -9055,6 +9359,37 @@
     "evParPrem": "50000"
    },
    "empty": "Enter your pay and tick an event to see your plan."
+  },
+  {
+   "slug": "tds-default-relief-payee-filed",
+   "name": "Missed TDS relief: payee already paid the tax",
+   "group": "business",
+   "blurb": "Missed TDS but the payee already paid the tax? Check the three conditions and the interest you save.",
+   "url": "https://manishpolidas.github.io/taxbachat/tds-default-relief-payee-filed/",
+   "keywords": [
+    "201(1) proviso",
+    "section 398(2)",
+    "form 149",
+    "form 26a",
+    "assessee in default",
+    "tds not deducted payee paid tax",
+    "ca certificate tds default",
+    "tds default relief",
+    "interest till payee return date"
+   ],
+   "example": {
+    "amt": "50000",
+    "due_on": "2026-08-28",
+    "st": "none",
+    "pret": "yes",
+    "payee": "2027-07-25",
+    "pcnt": "yes",
+    "ptax": "yes",
+    "cert": "can",
+    "comp": "2027-12-15",
+    "mc": "cal"
+   },
+   "empty": "Enter the TDS you missed and the date it was due."
   },
   {
    "slug": "missing-tds-chaser",

@@ -85,7 +85,7 @@ def tools(ui):
              + "<p>The interest must be paid before you file the TDS statement. A penalty for not deducting is a separate matter (section 448, old "
              "271C). The tax officer looks at whether you had a good reason.</p>"),
             ("A worked example", "<p>You missed ₹50,000 of TDS on 28 August 2026. The payee filed on 25 July 2027 and paid the tax. You would "
-             "otherwise deposit the TDS on 15 December 2027.</p>" + ui.table(["", "Months", "Interest"], [
+             "otherwise have paid it late, on 15 December 2027.</p>" + ui.table(["", "Months", "Interest"], [
                  ["To the payee’s return, 25 July 2027", "12", "₹6,000"], ["To your deposit, 15 December 2027", "17", "₹8,500"],
                  ["Interest saved", "", "₹2,500"]])
              + "<p>You also do not pay the ₹50,000. Counted from the start date instead of by calendar month, interest to the payee’s "

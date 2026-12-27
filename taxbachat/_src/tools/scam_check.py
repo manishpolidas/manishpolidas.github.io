@@ -149,6 +149,7 @@ def tools(ui):
         next=[("notice-explainer", "Got a real notice? What it means"),
               ("failed-transaction-compensation-calculator", "A payment failed but money was cut? When it must come back", "en"),  # round-85 failed-transaction-compensation-calculator
               ("notice-served-date-and-reply-clock", "A real notice? When it counts as served, and the reply date", "en"),  # round-80 notice-served-date-and-reply-clock
+              ("online-fraud-money-back-checker", "Money already taken? What the bank may return", "en"),  # round-85 online-fraud-money-back-checker
               ("tax-notice-risk-checker", "How likely is a tax notice?"),
               ("pan-aadhaar-link-guide", "Is your PAN linked to Aadhaar?")],
         sources=SRC, verified=VERIFIED,

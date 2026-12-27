@@ -1,0 +1,498 @@
+{
+ "page": "online-fraud-money-back-checker/",
+ "fn": "online-fraud-money-back-checker",
+ "today": "2027-01-06",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date"
+   }
+  },
+  {
+   "name": "No amount",
+   "in": {
+    "td": "2027-01-04"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the amount"
+   }
+  },
+  {
+   "name": "RBI illustration 1: 40,000 lost, 15,000 back, 85% of 25,000 = 21,250; 5 Jan + 45 = 19 Feb; + 90 = 20 May",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 40000,
+    "how": "cred",
+    "rd": "2027-01-05",
+    "cd": "2027-01-05",
+    "rec": 15000
+   },
+   "expect": {
+    "n.rule": "new",
+    "n.state": "yours",
+    "n.comp": 21250,
+    "n.back": 21250,
+    "n.yours": 3750,
+    "n.reply": "2027-02-19",
+    "n.omb": "2027-05-20",
+    "n.win": "2027-01-09"
+   }
+  },
+  {
+   "name": "RBI illustration 2: 85% of 40,000 = 34,000, so the 25,000 limit",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 40000,
+    "how": "cred",
+    "rd": "2027-01-05",
+    "cd": "2027-01-05"
+   },
+   "expect": {
+    "n.comp": 25000,
+    "n.yours": 15000
+   }
+  },
+  {
+   "name": "29,411 x 85% = 24,999",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 29411,
+    "how": "cred",
+    "rd": "2027-01-05",
+    "cd": "2027-01-05"
+   },
+   "expect": {
+    "n.comp": 24999
+   }
+  },
+  {
+   "name": "29,412 x 85% = 25,000",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 29412,
+    "how": "cred",
+    "rd": "2027-01-05",
+    "cd": "2027-01-05"
+   },
+   "expect": {
+    "n.comp": 25000
+   }
+  },
+  {
+   "name": "Loss of exactly 50,000 is in",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 50000,
+    "how": "cred",
+    "rd": "2027-01-05",
+    "cd": "2027-01-05"
+   },
+   "expect": {
+    "n.comp": 25000
+   }
+  },
+  {
+   "name": "50,001 is out",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 50001,
+    "how": "cred",
+    "rd": "2027-01-05",
+    "cd": "2027-01-05"
+   },
+   "expect": {
+    "n.comp": null,
+    "n.back": 0,
+    "notes": "~up to ₹50,000"
+   }
+  },
+  {
+   "name": "Both reports on day 5 (9 Jan)",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 40000,
+    "how": "cred",
+    "rd": "2027-01-09",
+    "cd": "2027-01-09"
+   },
+   "expect": {
+    "n.comp": 25000
+   }
+  },
+  {
+   "name": "Portal on day 6: no payment",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 40000,
+    "how": "cred",
+    "rd": "2027-01-05",
+    "cd": "2027-01-10"
+   },
+   "expect": {
+    "n.comp": null,
+    "notes": "~had to be made by 9 Jan 2027"
+   }
+  },
+  {
+   "name": "Had it before",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 40000,
+    "how": "cred",
+    "rd": "2027-01-05",
+    "cd": "2027-01-05",
+    "prev": "yes"
+   },
+   "expect": {
+    "n.comp": null
+   }
+  },
+  {
+   "name": "Company money",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 40000,
+    "how": "cred",
+    "rd": "2027-01-05",
+    "cd": "2027-01-05",
+    "who": "co"
+   },
+   "expect": {
+    "n.comp": null
+   }
+  },
+  {
+   "name": "Not reported yet, today 6 Jan: open until 9 Jan",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 40000,
+    "how": "cred",
+    "rd": "",
+    "cd": ""
+   },
+   "expect": {
+    "n.comp": 25000,
+    "hint": "~by 9 Jan 2027",
+    "n.reply": "",
+    "n.events": 1
+   }
+  },
+  {
+   "name": "Fraud on 31 Dec 2027 is in",
+   "in": {
+    "td": "2027-12-31",
+    "amt": 40000,
+    "how": "cred",
+    "rd": "2027-12-31",
+    "cd": "2027-12-31"
+   },
+   "expect": {
+    "n.comp": 25000
+   }
+  },
+  {
+   "name": "Fraud on 1 Jan 2028 is out",
+   "in": {
+    "td": "2028-01-01",
+    "amt": 40000,
+    "how": "cred",
+    "rd": "2028-01-01",
+    "cd": "2028-01-01"
+   },
+   "expect": {
+    "n.comp": null
+   }
+  },
+  {
+   "name": "5,000 more after telling the bank is the bank's: 25,000 + 5,000",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 40000,
+    "how": "cred",
+    "rd": "2027-01-05",
+    "cd": "2027-01-05",
+    "aft": 5000
+   },
+   "expect": {
+    "n.back": 30000,
+    "n.yours": 15000
+   }
+  },
+  {
+   "name": "New rule, no fault, told on day 5",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 200000,
+    "how": "none",
+    "rd": "2027-01-09",
+    "cd": "2027-01-05"
+   },
+   "expect": {
+    "n.state": "zero",
+    "n.back": 200000
+   }
+  },
+  {
+   "name": "New rule, no fault, told on day 6",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 40000,
+    "how": "none",
+    "rd": "2027-01-10",
+    "cd": "2027-01-05"
+   },
+   "expect": {
+    "n.state": "policy",
+    "n.back": null
+   }
+  },
+  {
+   "name": "Bank at fault, told late: still zero",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 40000,
+    "how": "bank",
+    "rd": "2027-03-01",
+    "cd": "2027-01-05"
+   },
+   "expect": {
+    "n.state": "zero",
+    "n.back": 40000
+   }
+  },
+  {
+   "name": "Money went abroad: 5 Jan + 60 = 6 Mar",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 40000,
+    "how": "cred",
+    "rd": "2027-01-05",
+    "cd": "2027-01-05",
+    "abroad": "yes"
+   },
+   "expect": {
+    "n.reply": "2027-03-06"
+   }
+  },
+  {
+   "name": "I paid it myself",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 40000,
+    "how": "paid",
+    "rd": "2027-01-05",
+    "cd": "2027-01-05"
+   },
+   "expect": {
+    "n.state": "unclear",
+    "n.back": null,
+    "verdict": "~Not clear"
+   }
+  },
+  {
+   "name": "Under pressure, new rule",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 40000,
+    "how": "duress",
+    "rd": "2027-01-05",
+    "cd": "2027-01-05"
+   },
+   "expect": {
+    "n.state": "yours",
+    "n.comp": 25000
+   }
+  },
+  {
+   "name": "Old rule, Mon 21 to Thu 24 Dec: 3 working days",
+   "in": {
+    "td": "2026-12-21",
+    "ad": "2026-12-21",
+    "amt": 40000,
+    "how": "none",
+    "cd": "2026-12-24",
+    "rd": "2026-12-24"
+   },
+   "expect": {
+    "n.rule": "old",
+    "n.used": 3,
+    "n.state": "zero",
+    "n.back": 40000,
+    "n.win": "2026-12-24",
+    "n.reply": "2027-03-24"
+   }
+  },
+  {
+   "name": "Fri 25 Dec: 4 working days, capped at 10,000",
+   "in": {
+    "td": "2026-12-21",
+    "ad": "2026-12-21",
+    "amt": 40000,
+    "how": "none",
+    "cd": "2026-12-24",
+    "rd": "2026-12-25"
+   },
+   "expect": {
+    "n.used": 4,
+    "n.state": "capped",
+    "n.yours": 10000,
+    "n.back": 30000
+   }
+  },
+  {
+   "name": "Fri 25 Dec with that day a bank holiday: 3",
+   "in": {
+    "td": "2026-12-21",
+    "ad": "2026-12-21",
+    "amt": 40000,
+    "how": "none",
+    "cd": "2026-12-24",
+    "rd": "2026-12-25",
+    "hol": 1
+   },
+   "expect": {
+    "n.used": 3,
+    "n.state": "zero"
+   }
+  },
+  {
+   "name": "Wed 30 Dec: 26 is a fourth Saturday, 27 a Sunday, so 7",
+   "in": {
+    "td": "2026-12-21",
+    "ad": "2026-12-21",
+    "amt": 40000,
+    "how": "none",
+    "cd": "2026-12-24",
+    "rd": "2026-12-30",
+    "acct": "bsbd"
+   },
+   "expect": {
+    "n.used": 7,
+    "n.state": "capped",
+    "n.yours": 5000
+   }
+  },
+  {
+   "name": "Thu 31 Dec: 8, the bank's policy",
+   "in": {
+    "td": "2026-12-21",
+    "ad": "2026-12-21",
+    "amt": 40000,
+    "how": "none",
+    "cd": "2026-12-24",
+    "rd": "2026-12-31"
+   },
+   "expect": {
+    "n.used": 8,
+    "n.state": "policy"
+   }
+  },
+  {
+   "name": "Cap above the loss: all 8,000 stays",
+   "in": {
+    "td": "2026-12-21",
+    "ad": "2026-12-21",
+    "amt": 8000,
+    "how": "none",
+    "cd": "2026-12-24",
+    "rd": "2026-12-28"
+   },
+   "expect": {
+    "n.used": 5,
+    "n.yours": 8000,
+    "n.back": 0
+   }
+  },
+  {
+   "name": "Large card: 25,000",
+   "in": {
+    "td": "2026-12-21",
+    "ad": "2026-12-21",
+    "amt": 40000,
+    "how": "none",
+    "cd": "2026-12-24",
+    "rd": "2026-12-28",
+    "acct": "c2"
+   },
+   "expect": {
+    "n.yours": 25000
+   }
+  },
+  {
+   "name": "Old rule, shared a code: no small-loss payment",
+   "in": {
+    "td": "2026-12-21",
+    "ad": "2026-12-21",
+    "amt": 40000,
+    "how": "cred",
+    "cd": "2026-12-24",
+    "rd": "2026-12-22"
+   },
+   "expect": {
+    "n.state": "yours",
+    "n.comp": null,
+    "n.back": 0,
+    "n.yours": 40000
+   }
+  },
+  {
+   "name": "31 Dec 2026 is old, whatever the report date",
+   "in": {
+    "td": "2026-12-31",
+    "amt": 40000,
+    "how": "cred",
+    "rd": "2027-01-05",
+    "cd": "2027-01-05"
+   },
+   "expect": {
+    "n.rule": "old"
+   }
+  },
+  {
+   "name": "1 Jan 2027 is new",
+   "in": {
+    "td": "2027-01-01",
+    "amt": 40000,
+    "how": "cred",
+    "rd": "2027-01-05",
+    "cd": "2027-01-05"
+   },
+   "expect": {
+    "n.rule": "new",
+    "n.win": "2027-01-06"
+   }
+  },
+  {
+   "name": "Told before it happened",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 40000,
+    "how": "cred",
+    "rd": "2027-01-03",
+    "cd": "2027-01-05"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~can’t come before"
+   }
+  },
+  {
+   "name": "More back than taken",
+   "in": {
+    "td": "2027-01-04",
+    "amt": 40000,
+    "how": "cred",
+    "rd": "2027-01-05",
+    "cd": "2027-01-05",
+    "rec": 50000
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

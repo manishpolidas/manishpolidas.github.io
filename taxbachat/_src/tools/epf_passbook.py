@@ -106,7 +106,8 @@ def tools(ui):
         ],
         next=[("epf-calculator", "Project your EPF at retirement"),
               ("salary-credit-reconciler", "Match your salary credits with payslips", "en"),
-              ("payslip-checker", "Check a payslip line by line")],
+              ("payslip-checker", "Check a payslip line by line"),
+              ("pf-taxable-interest-calculator", "Large VPF? Taxable PF interest year by year", "en")],  # round-74
         sources=SRC, verified=VERIFIED,
     )
     return [t]

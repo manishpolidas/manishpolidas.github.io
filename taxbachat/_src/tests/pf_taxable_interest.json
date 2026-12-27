@@ -1,0 +1,17 @@
+{
+ "page": "pf-taxable-interest-calculator/",
+ "fn": "pf-taxable-interest-calculator",
+ "cases": [
+  {"name": "Nothing entered", "in": {"rt": "8.25"}, "expect": {"empty": true, "emptySub": "~Enter your own PF"}},
+  {"name": "Example at 8.25%. 2024-25: 25,000 a month, over the limit by 25,000 for one month: 172, account 50,172. 2025-26: 4,139.19 + 1,50,000 x 8.25%/12 (1,031.25) = 5,170, account 1,65,342. 2026-27: 13,640.72 + 1,031.25 = 14,672, account 2,90,014; x 25% x 1.04 = 3,815",
+   "in": {"noer": "no", "rt": "8.25", "c24": "300000", "c25": "360000", "c26": "360000", "ti": "2000000", "rg": "new", "age": "35"},
+   "expect": {"n.first": "2024-25", "n.cur": 14672, "n.total": 20014, "n.close": 290014, "n.extra": 3815}},
+  {"name": "Within 2.5 lakh: nothing", "in": {"rt": "8.25", "c26": "250000"}, "expect": {"n.cur": 0, "n.close": 0, "verdict": "~No taxable interest"}},
+  {"name": "No employer share: the limit is 5 lakh, 3,60,000 is within it", "in": {"noer": "yes", "rt": "8.25", "c25": "360000", "c26": "360000"}, "expect": {"n.thr": 500000, "n.total": 0, "n.close": 0}},
+  {"name": "Contributions stop: 3,60,000 in 2025-26 (1,031; account 1,11,031), nothing after: 1,11,031 x 8.25% = 9,160",
+   "in": {"rt": "8.25", "c25": "360000"}, "expect": {"n.cur": 9160, "n.close": 120191}},
+  {"name": "Opening balance 1,00,000 on 1 April 2026 at the year's own 8%: 8,000, then 50,000 taken out; 2024-25 contribution left out",
+   "in": {"rt": "8.25", "r26": "8", "c24": "900000", "op": "100000", "oy": "2026-27", "wd": "50000", "wy": "2026-27"}, "expect": {"n.cur": 8000, "n.total": 8000, "n.close": 58000}},
+  {"name": "A year with no rate: asked for", "in": {"c26": "360000"}, "expect": {"empty": true, "emptySub": "~Enter an interest rate for 2026-27"}}
+ ]
+}

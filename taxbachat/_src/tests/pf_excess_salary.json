@@ -1,0 +1,19 @@
+{
+ "page": "recognised-pf-excess-salary-checker/",
+ "fn": "recognised-pf-excess-salary-checker",
+ "cases": [
+  {"name": "Nothing entered", "in": {"er": "", "int": ""}, "expect": {"empty": true, "emptySub": "~Enter your employer's PF"}},
+  {"name": "Example, 2026-27: 1,80,000 is 36,000 above 12% of 12,00,000 but not taxed; interest 2,00,000 x (10 - 9) / 10 = 20,000; 20,000 x 15% x 1.04 = 3,120",
+   "in": {"yr": "2026-27", "sal": "1200000", "er": "180000", "int": "200000", "rc": "10", "rn": "9", "ti": "1500000", "rg": "new", "age": "35"},
+   "expect": {"n.c12": 36000, "n.taxC": 0, "n.taxI": 20000, "n.total": 20000, "n.extra": 3120}},
+  {"name": "The same in 2025-26: both limits, 36,000 + 20,000 = 56,000; x 15% x 1.04 = 8,736",
+   "in": {"yr": "2025-26", "sal": "1200000", "er": "180000", "int": "200000", "rc": "10", "rn": "9", "ti": "1500000", "rg": "new", "age": "35"},
+   "expect": {"n.c12": 36000, "n.taxC": 36000, "n.taxI": 20000, "n.total": 56000, "n.extra": 8736}},
+  {"name": "2026-27, only a contribution above 12%: nothing taxed", "in": {"yr": "2026-27", "sal": "1000000", "er": "150000"},
+   "expect": {"n.c12": 30000, "n.total": 0, "verdict": "~Nothing taxed"}},
+  {"name": "Exactly 12% in 2025-26, credited rate below the notified one: nothing", "in": {"yr": "2025-26", "sal": "1000000", "er": "120000", "int": "100000", "rc": "8.25", "rn": "9"},
+   "expect": {"n.c12": 0, "n.taxI": 0, "n.total": 0}},
+  {"name": "Interest without the notified rate: asked for", "in": {"int": "100000", "rc": "9"}, "expect": {"empty": true, "emptySub": "~notified rate"}},
+  {"name": "Contribution without salary: asked for", "in": {"er": "100000"}, "expect": {"empty": true, "emptySub": "~basic pay"}}
+ ]
+}

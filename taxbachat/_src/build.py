@@ -2108,6 +2108,11 @@ GUIDE_CALC.update({
     "superannuation-fund-payouts": ("superannuation-payout-checker", "whether your superannuation payout is taxed"),
 })
 # ---- END round-73 commuted-pension-calculator, superannuation-payout-checker
+# ---- BEGIN round-74 pf-taxable-interest-calculator (rule 277)
+GUIDE_CALC.update({
+    "general-provident-fund-gpf": ("pf-taxable-interest-calculator", "taxable interest on GPF above the yearly limit"),
+})
+# ---- END round-74 pf-taxable-interest-calculator
 
 
 def guide_calc(b):

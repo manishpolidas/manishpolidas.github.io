@@ -3672,6 +3672,22 @@ Q("no-will-heir-shares", "misc", "Father died without a will. Who gets how much?
   alt=["who are legal heirs after father death", "daughter share in father property without will", "class 1 legal heirs share", "pita ki property me beti ka hissa", "mother share in son property after death"],
   kw="legal heir heirs share intestate succession hindu will class property divide widow daughter son mother", s=["indiacode"], ck="2026-12-27")
 # ---- END round-86 scholarship-and-stipend-tax-checker, legal-heir-share-calculator
+# ---- BEGIN round-86 builder-delay-interest-calculator, rent-agreement-draft-maker (India Code: RERA 2016 s.18; Registration Act 1908 s.17)
+Q("builder-delay-interest", "misc", "My builder has not given the flat on time. How much interest can I get?",
+  "You have a choice under section 18 of the Real Estate (Regulation and Development) Act, 2016. Keep the flat and get interest for every month of delay until you "
+  "get possession, or leave and get back all you paid, with interest from the day the builder received each payment. Your state’s rules set the rate. Enter it with "
+  "your payments and the promised date to see both figures and a letter to copy.",
+  tl=["builder-delay-interest-calculator", "home-loan-2-lakh-eligibility"],
+  alt=["builder has not given flat how much interest", "rera interest for late possession", "builder ne flat nahi diya", "flat possession delay refund", "rera section 18 interest calculator"],
+  kw="builder delay late flat possession rera interest refund promoter handover complaint", s=["indiacode"], ck="2026-12-27")
+Q("rent-agreement-draft", "misc", "How do I write a rent agreement, and must it be registered?",
+  "Write down the home, the rent, the deposit, the length, the notice and any increase, and have a lawyer check it. Section 17 of the Registration Act, 1908 says a lease "
+  "for more than one year must be registered, and so must one that runs year to year or has a yearly rent. For a shorter one your state may still ask for "
+  "registration, and it sets the stamp duty. The draft maker gives you a plain draft to print. Names stay on your page.",
+  tl=["rent-agreement-draft-maker", "rent-receipt-generator"],
+  alt=["rent agreement format", "11 month rent agreement", "kiraya nama kaise banaye", "is rent agreement registration compulsory", "house rental agreement draft"],
+  kw="rent agreement rental lease draft format tenant owner landlord deposit notice registration stamp 11 months", s=["indiacode"], ck="2026-12-27")
+# ---- END round-86 builder-delay-interest-calculator, rent-agreement-draft-maker
 
 def _curly(x):
     if isinstance(x, str):

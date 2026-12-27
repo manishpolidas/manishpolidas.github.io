@@ -51,7 +51,8 @@ def tools(ui):
               ("rent-receipt-generator", "Make rent receipts for your share"),
               ("flat-area-price-comparer", "Buying instead? Compare flats by carpet area"),
               ("rent-vs-buy-calculator", "Rent or buy?"),
-              ("electricity-bill-calculator", "Whose AC is it? Cost of each appliance", "en")],  # round-86 electricity-bill-calculator
+              ("electricity-bill-calculator", "Whose AC is it? Cost of each appliance", "en"),  # round-86 electricity-bill-calculator
+              ("rent-agreement-draft-maker", "No written agreement yet? Make a draft", "en")],  # round-86 rent-agreement-draft-maker
         assume="It treats room size and days stayed as the only things that matter, unless you choose equal parts.",
         small="A fair starting point, not a rule: your rent agreement and what you agreed together come first.",
         sections=[

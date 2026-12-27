@@ -1,0 +1,273 @@
+{
+ "page": "rent-agreement-draft-maker/",
+ "fn": "rent-agreement-draft-maker",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Worked example: 36 months, 5% yearly: 20,000 / 21,000 / 22,050; 2,40,000 + 2,52,000 + 2,64,600 = 7,56,600",
+   "in": {
+    "rent": 20000,
+    "dep": 40000,
+    "start": "2027-04-01",
+    "months": 36,
+    "day": 5,
+    "inc": 5,
+    "every": 12,
+    "notice": 1,
+    "lock": 0,
+    "back": 30,
+    "maint": "o"
+   },
+   "expect": {
+    "n.steps": [
+     20000,
+     21000,
+     22050
+    ],
+    "n.total": 756600,
+    "n.end": "2030-03-31",
+    "n.reg": 1,
+    "hint": "~has to be registered"
+   }
+  },
+  {
+   "name": "11 months from 1 April 2027 ends 29 Feb 2028 (leap year); 2,20,000; no registration under section 17; 60,000 at the start",
+   "in": {
+    "rent": 20000,
+    "dep": 40000,
+    "start": "2027-04-01",
+    "months": 11,
+    "day": 5,
+    "inc": 0,
+    "every": 12,
+    "notice": 1,
+    "lock": 0,
+    "back": 30,
+    "maint": "o"
+   },
+   "expect": {
+    "n.end": "2028-02-29",
+    "n.total": 220000,
+    "n.reg": 0,
+    "n.start": 60000,
+    "hint": "~state"
+   }
+  },
+  {
+   "name": "Exactly 12 months is not more than one year",
+   "in": {
+    "rent": 20000,
+    "dep": 40000,
+    "start": "2027-04-01",
+    "months": 12,
+    "day": 5,
+    "inc": 0,
+    "every": 12,
+    "notice": 1,
+    "lock": 0,
+    "back": 30,
+    "maint": "o"
+   },
+   "expect": {
+    "n.reg": 0,
+    "n.end": "2028-03-31"
+   }
+  },
+  {
+   "name": "13 months is more than one year",
+   "in": {
+    "rent": 20000,
+    "dep": 40000,
+    "start": "2027-04-01",
+    "months": 13,
+    "day": 5,
+    "inc": 0,
+    "every": 12,
+    "notice": 1,
+    "lock": 0,
+    "back": 30,
+    "maint": "o"
+   },
+   "expect": {
+    "n.reg": 1
+   }
+  },
+  {
+   "name": "11 months with 5% after 12: no rise inside, next rent 21,000",
+   "in": {
+    "rent": 20000,
+    "dep": 40000,
+    "start": "2027-04-01",
+    "months": 11,
+    "day": 5,
+    "inc": 5,
+    "every": 12,
+    "notice": 1,
+    "lock": 0,
+    "back": 30,
+    "maint": "o"
+   },
+   "expect": {
+    "n.steps": [
+     20000
+    ],
+    "n.next": 21000,
+    "n.draft": "~about ₹21,000 a month"
+   }
+  },
+  {
+   "name": "18 months, 10% after 12: 12 x 20,000 + 6 x 22,000 = 3,72,000",
+   "in": {
+    "rent": 20000,
+    "dep": 40000,
+    "start": "2027-04-01",
+    "months": 18,
+    "day": 5,
+    "inc": 10,
+    "every": 12,
+    "notice": 1,
+    "lock": 0,
+    "back": 30,
+    "maint": "o"
+   },
+   "expect": {
+    "n.steps": [
+     20000,
+     22000
+    ],
+    "n.total": 372000
+   }
+  },
+  {
+   "name": "Rounding: 15,555 up 7% = 16,643.85, so 16,644",
+   "in": {
+    "rent": 15555,
+    "dep": 40000,
+    "start": "2027-04-01",
+    "months": 24,
+    "day": 5,
+    "inc": 7,
+    "every": 12,
+    "notice": 1,
+    "lock": 0,
+    "back": 30,
+    "maint": "o"
+   },
+   "expect": {
+    "n.steps": [
+     15555,
+     16644
+    ]
+   }
+  },
+  {
+   "name": "Start on 31 August for 6 months ends 27 Feb 2027 (28 Feb less a day)",
+   "in": {
+    "rent": 20000,
+    "dep": 40000,
+    "start": "2026-08-31",
+    "months": 6,
+    "day": 5,
+    "inc": 0,
+    "every": 12,
+    "notice": 1,
+    "lock": 0,
+    "back": 30,
+    "maint": "o"
+   },
+   "expect": {
+    "n.end": "2027-02-27"
+   }
+  },
+  {
+   "name": "No deposit, no notice, tenant pays maintenance",
+   "in": {
+    "rent": 20000,
+    "dep": 0,
+    "start": "2027-04-01",
+    "months": 11,
+    "day": 5,
+    "inc": 0,
+    "every": 12,
+    "notice": 0,
+    "lock": 0,
+    "back": 30,
+    "maint": "t"
+   },
+   "expect": {
+    "n.start": 20000,
+    "n.draft": "~There is no deposit"
+   }
+  },
+  {
+   "name": "Lock-in longer than the agreement",
+   "in": {
+    "rent": 20000,
+    "dep": 40000,
+    "start": "2027-04-01",
+    "months": 11,
+    "day": 5,
+    "inc": 0,
+    "every": 12,
+    "notice": 1,
+    "lock": 12,
+    "back": 30,
+    "maint": "o"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~no longer than the agreement"
+   }
+  },
+  {
+   "name": "Rent day 31",
+   "in": {
+    "rent": 20000,
+    "dep": 40000,
+    "start": "2027-04-01",
+    "months": 11,
+    "day": 31,
+    "inc": 0,
+    "every": 12,
+    "notice": 1,
+    "lock": 0,
+    "back": 30,
+    "maint": "o"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~1 to 28"
+   }
+  },
+  {
+   "name": "No start date",
+   "in": {
+    "rent": 20000,
+    "dep": 40000,
+    "start": "",
+    "months": 11,
+    "day": 5,
+    "inc": 0,
+    "every": 12,
+    "notice": 1,
+    "lock": 0,
+    "back": 30,
+    "maint": "o"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Nothing typed",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Names and addresses show on the draft as plain text, and never reach links, saved figures or copied results",
+   "eval": "(async function(){var ids=[\"owner\",\"oaddr\",\"tenant\",\"taddr\",\"prem\",\"extra\"],f=document.getElementById(\"tf\");var set=function(id,x){var e=document.getElementById(id);e.value=x;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}));};set(\"rent\",\"20000\");set(\"dep\",\"40000\");set(\"start\",\"2027-04-01\");ids.forEach(function(i){set(i,\"Zq\"+i+\" <b>&{{owner}}\");});await new Promise(function(r){setTimeout(r,900);});var copied=\"\";Object.defineProperty(navigator,\"clipboard\",{configurable:true,value:{writeText:function(t){copied+=t;return Promise.resolve();}}});var sheet=document.querySelector(\".ra-note\");for(var i=0;i<ids.length;i++)if(sheet.textContent.indexOf(\"Zq\"+ids[i]+\" <b>&{{owner}}\")<0)return ids[i]+\" not on the draft\";if(sheet.querySelector(\".ra-f b\"))return \"typed markup became HTML\";document.getElementById(\"ra-copy\").click();if(copied.indexOf(\"12. Also agreed. Zqextra <b>&{{owner}}\")<0||copied.indexOf(\"Owner: Zqowner <b>&{{owner}}, of Zqoaddr\")<0)return \"copied draft: \"+copied;copied=\"\";[\"tcopy\",\"tlink\"].forEach(function(b){var e=document.getElementById(b);if(e)e.click();});await new Promise(function(r){setTimeout(r,300);});if(!copied)return \"nothing was copied by Copy result and Copy link\";var all=copied+location.href+JSON.stringify(Object.assign({},localStorage))+JSON.stringify(Object.assign({},sessionStorage))+Array.from(document.querySelectorAll(\"a[href]\")).map(function(a){return a.href;}).join(\" \");if(JSON.stringify(localStorage).indexOf(\"20000\")<0)return \"figures were not saved, so the check proves nothing\";return /Zq/.test(all)?\"a name leaked: \"+all.slice(Math.max(0,all.indexOf(\"Zq\")-80),all.indexOf(\"Zq\")+40):true;})()"
+  }
+ ]
+}

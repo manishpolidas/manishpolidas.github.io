@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 451,
+ "count": 459,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -11812,6 +11812,34 @@
    "empty": "Enter the income you left out to see the cost."
   },
   {
+   "slug": "bank-complaint-escalation",
+   "name": "Bank complaint: when can I go to the RBI Ombudsman?",
+   "group": "money",
+   "blurb": "Bank ignoring your complaint, or said no? See if the RBI Ombudsman can take it, from which day, the last date, and a summary to copy.",
+   "url": "https://manishpolidas.github.io/taxbachat/bank-complaint-escalation/",
+   "keywords": [
+    "bank not solving my complaint",
+    "rbi ombudsman",
+    "banking ombudsman complaint",
+    "bank complaint no reply",
+    "cms rbi complaint",
+    "14448",
+    "complaint against bank",
+    "ombudsman time limit",
+    "bank ki shikayat kaha kare",
+    "rbi complaint kaise kare",
+    "nbfc complaint"
+   ],
+   "example": {
+    "co": "bank",
+    "st": "none",
+    "cd": "2026-11-10",
+    "about": "chg",
+    "loss": "10000"
+   },
+   "empty": "Enter the date they got your complaint."
+  },
+  {
    "slug": "builder-delay-interest-calculator",
    "name": "Builder delay interest calculator",
    "group": "money",
@@ -11875,6 +11903,31 @@
     "all_2": "no"
    },
    "empty": "Add the company’s losses, or pick a firm and enter its loss."
+  },
+  {
+   "slug": "loan-closure-document-delay",
+   "name": "Loan closed but property papers not returned: compensation calculator",
+   "group": "money",
+   "blurb": "Loan paid off and the papers still not back? See the last day, the ₹5,000 a day due after it, and a letter to send.",
+   "url": "https://manishpolidas.github.io/taxbachat/loan-closure-document-delay/",
+   "keywords": [
+    "loan closed property papers not returned",
+    "original documents after home loan closure",
+    "5000 per day compensation bank",
+    "title deed not returned",
+    "bank lost property papers",
+    "loan khatam kagaz nahi mile",
+    "noc after loan closure",
+    "charge removal cersai",
+    "sale deed bank delay"
+   ],
+   "example": {
+    "paid": "2026-10-01",
+    "back": "2026-11-10",
+    "len": "bank",
+    "use": "own"
+   },
+   "empty": "Enter the date the loan was fully paid."
   },
   {
    "slug": "payslip-xray",
@@ -11968,6 +12021,88 @@
    "empty": "Enter the CTC from your offer letter."
   },
   {
+   "slug": "credit-card-closure-compensation",
+   "name": "Credit card not closed: compensation calculator",
+   "group": "money",
+   "blurb": "Asked to close your credit card and it is still open? See the last day they had, the ₹500 a day due after it, and a letter to send.",
+   "url": "https://manishpolidas.github.io/taxbachat/credit-card-closure-compensation/",
+   "keywords": [
+    "credit card not closed",
+    "bank not closing my credit card",
+    "credit card closure request",
+    "500 per day credit card closure",
+    "cancel credit card",
+    "credit card band kaise kare",
+    "close credit card rbi rule",
+    "credit card closure penalty",
+    "7 working days credit card"
+   ],
+   "example": {
+    "rq": "2026-12-01",
+    "du": "no",
+    "cl": "2026-12-19"
+   },
+   "empty": "Enter the date you asked to close the card."
+  },
+  {
+   "slug": "credit-report-error-compensation",
+   "name": "Credit report error: correction date and compensation calculator",
+   "group": "money",
+   "blurb": "A wrong loan or late payment in your credit report? See when it must be fixed, the ₹100 a day after that, and a complaint to send.",
+   "url": "https://manishpolidas.github.io/taxbachat/credit-report-error-compensation/",
+   "keywords": [
+    "cibil",
+    "wrong loan in credit report",
+    "credit report correction",
+    "credit score error",
+    "closed loan showing open",
+    "100 rupees per day credit report",
+    "loan i did not take",
+    "cibil galat loan",
+    "credit report dispute",
+    "wrong late payment"
+   ],
+   "example": {
+    "kind": "open",
+    "cd": "2026-10-01",
+    "to": "bureau",
+    "out": "fixed",
+    "fix": "2026-11-20"
+   },
+   "empty": "Enter the date you first complained."
+  },
+  {
+   "slug": "loan-prepayment-charge-checker",
+   "name": "Loan foreclosure charge checker",
+   "group": "money",
+   "blurb": "Lender asking for a charge to close your loan early? See if RBI’s rules allow it, with a letter you can send.",
+   "url": "https://manishpolidas.github.io/taxbachat/loan-prepayment-charge-checker/",
+   "keywords": [
+    "foreclosure charge",
+    "prepayment charge",
+    "prepayment penalty",
+    "loan closing charge",
+    "preclosure charges",
+    "personal loan foreclosure charges",
+    "home loan foreclosure charges",
+    "car loan preclosure",
+    "rbi prepayment rule",
+    "loan jaldi band karne ka charge",
+    "foreclosure charges on business loan"
+   ],
+   "example": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "flo",
+    "sd": "2026-03-10",
+    "chg": "10000",
+    "amt": "500000",
+    "disc": "yes"
+   },
+   "empty": "Enter the date the loan was approved and the charge asked for."
+  },
+  {
    "slug": "rent-agreement-draft-maker",
    "name": "Rent agreement draft maker",
    "group": "money",
@@ -12059,6 +12194,39 @@
     "when": "2027-09-15"
    },
    "empty": "Choose whether you filed your 2026-27 return."
+  },
+  {
+   "slug": "loan-penal-charge-checker",
+   "name": "Late EMI penalty checker",
+   "group": "money",
+   "blurb": "Paid an EMI late and got charged? See which parts look allowed under RBI’s rules, which don’t, and a letter to send.",
+   "url": "https://manishpolidas.github.io/taxbachat/loan-penal-charge-checker/",
+   "keywords": [
+    "penal interest",
+    "penal charges",
+    "late emi charges",
+    "emi bounce penalty",
+    "interest on penalty",
+    "overdue emi interest",
+    "late payment charges loan",
+    "rbi penal charges rule",
+    "emi late hone par charge",
+    "loan penalty complaint"
+   ],
+   "example": {
+    "lender": "cb",
+    "due": "20000",
+    "days": "30",
+    "rate": "12",
+    "cd": "2026-12-05",
+    "pen": "400",
+    "how": "rate",
+    "base": "due",
+    "disc": "yes",
+    "nint": "197",
+    "iop": "8"
+   },
+   "empty": "Enter the late amount, the days late, the rate, the date and the penalty."
   },
   {
    "slug": "return-routes-2025-26",
@@ -13521,6 +13689,35 @@
    "empty": "Enter a gift, swap or sale and its value in rupees to see the tax."
   },
   {
+   "slug": "bank-claim-after-death",
+   "name": "Claim a bank account after a death",
+   "group": "family",
+   "blurb": "Someone has died and left money in a bank. See which papers the bank can ask for, when it must pay, and a letter to give it.",
+   "url": "https://manishpolidas.github.io/taxbachat/bank-claim-after-death/",
+   "keywords": [
+    "father died bank account",
+    "bank claim after death",
+    "deceased account claim",
+    "nominee claim bank",
+    "death claim bank documents",
+    "no nominee bank account",
+    "succession certificate bank",
+    "locker after death",
+    "legal heir bank money",
+    "papa ke bank account se paise",
+    "15 days bank death claim"
+   ],
+   "example": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_bal": "800000",
+    "bc_gd": "2026-12-07",
+    "bc_sd": "2027-01-01"
+   },
+   "empty": "Choose who is named on the account."
+  },
+  {
    "slug": "crypto-platform-reporting-preview",
    "name": "Crypto platform reporting preview",
    "group": "invest",
@@ -13908,6 +14105,42 @@
     "will_1": "n"
    },
    "empty": "Choose an answer to at least one question."
+  },
+  {
+   "slug": "nomination-planner",
+   "name": "Nominee check for all your accounts",
+   "group": "family",
+   "blurb": "List your accounts and who is named on each. See which have no nominee, which shares do not add up, and print one sheet.",
+   "url": "https://manishpolidas.github.io/taxbachat/nomination-planner/",
+   "keywords": [
+    "nominee",
+    "how many nominees",
+    "bank nominee rules",
+    "4 nominees bank account",
+    "add nominee",
+    "nominee vs legal heir",
+    "nominee share percentage",
+    "demat nominee",
+    "mutual fund nominee",
+    "locker nominee",
+    "nomination form",
+    "nominee kaise jode"
+   ],
+   "example": {
+    "npk_0": "bank",
+    "npl_0": "Savings, main branch",
+    "nps_0": "yes",
+    "npn_0": "Asha 60, Ravi 30",
+    "npo_0": "tog",
+    "npk_1": "lock",
+    "npl_1": "Locker",
+    "nps_1": "no",
+    "npk_2": "mf",
+    "npl_2": "Mutual funds",
+    "nps_2": "yes",
+    "npn_2": "Asha"
+   },
+   "empty": "Choose if a nominee is registered, and enter the names."
   },
   {
    "slug": "rsu-tax-calculator",

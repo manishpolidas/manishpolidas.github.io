@@ -1,12 +1,12 @@
 {
  "files": {
   "ask/index.html": {
-   "raw": 464896,
-   "gz": 144384
+   "raw": 472064,
+   "gz": 146432
   },
   "calculators/index.html": {
-   "raw": 387072,
-   "gz": 109568
+   "raw": 392192,
+   "gz": 111616
   },
   "index.html": {
    "raw": 365568,
@@ -17,8 +17,8 @@
    "gz": 56320
   },
   "whats-new/index.html": {
-   "raw": 153600,
-   "gz": 45056
+   "raw": 155648,
+   "gz": 46080
   },
   "hi/income-heads-finder/index.html": {
    "raw": 142336,
@@ -302,13 +302,13 @@
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 741376,
-   "gz": 236544,
+   "raw": 747520,
+   "gz": 238592,
    "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
   },
   "calculators/": {
-   "raw": 449536,
-   "gz": 131072,
+   "raw": 454656,
+   "gz": 133120,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
   "hi/additional-depreciation-on-new-machinery/": {
@@ -317,8 +317,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/advance-tax-calculator/": {
-   "raw": 915456,
-   "gz": 219136,
+   "raw": 918528,
+   "gz": 220160,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/agricultural-extension-project/": {
@@ -642,8 +642,8 @@
    "why": "round-64 lock-in-break-tax-checker: a Hindi calculator page like hi/rent-arrears-calculator/; the weight is the shared Hindi runtime and menu, not this page"
   },
   "hi/march-tax-saver/": {
-   "raw": 887808,
-   "gz": 211968,
+   "raw": 896000,
+   "gz": 214016,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/must-i-file-itr-checker/": {
@@ -1157,7 +1157,7 @@
    "why": "every break with an amount (tb-data b, about 65 KB) and the search list (about 53 KB); the plan is worked out in the browser"
   },
   "whats-new/": {
-   "raw": 209920,
+   "raw": 211968,
    "gz": 64512,
    "why": "set by --update: say why this page is heavier than its class"
   }

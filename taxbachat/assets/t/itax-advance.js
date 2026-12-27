@@ -111,6 +111,9 @@
         if (!tax) return { empty: true, emptySub: "Enter your tax for the year, or switch to working it out from your income." };
       }
       var tds = g("tds"), net = Math.max(0, tax - tds), paid = [g("p1"), g("p2"), g("p3"), g("p4"), g("p5")], have = X.sum(paid);
+      // Round 89: one total ("paid") stands in while the dated boxes are blank. With no dates it counts as paid on time.
+      var lump = !have && g("paid") > 0;
+      if (lump) { have = g("paid"); paid = [have, 0, 0, 0, 0]; }
       var business = v.bt === "yes" || v.bt === "pres" || (inc && g("biz") > 0), single = v.bt === "pres";
       var today = X.ok(v.asof) ? v.asof : X.today(), pl = X.plan(YEAR, single);
       var head = [["Your tax for the year", inc ? "Worked out from your income in the " + (v.regime === "old" ? "old" : "new") + " regime" : "As you entered it", tax],
@@ -195,6 +198,8 @@
         notes.unshift("You paid less than was due by " + shortAt.map(function (x) { return X.words(x.iso); }).join(", ").replace(/, ([^,]*)$/, " and $1") +
           ". <a href=\"" + link + "\">Work out the interest in detail</a> on the interest calculator, with your figures filled in.");
       }
+      if (lump && today > pl.all[0].iso && !single) notes.unshift('<span lang="en-IN">You gave one total with no dates, so it is counted as paid on time. ' +
+        "If some of it was paid after a due date, the interest is higher: open the second “Advance tax you’ve paid” section and put each payment by its date.</span>");
       if (single) notes.unshift("With presumptive income under 44AD or 44ADA (now section 58), all of the year’s advance tax is due in one go by 15 March.");
       if (eng && eng.lines) work = eng.lines.map(function (l) { return [l[0], "", l[1]]; }).concat(work.slice(1));
       // The last step is the headline figure: what to pay next, or what is left.
@@ -204,8 +209,15 @@
       base.n.skip = skip;
       base.n.due = left;
       if (ics.length) base.n.events = ics.length;
+      // Round 89: the payment steps with the answer, in English on every language version.
+      var steps = "";
+      if (base.n.payNext) {
+        var self = today > pl.last;
+        steps = '<div lang="en-IN"><h3>How to pay ' + money(base.n.payNext) + '</h3><ol class="itax-pay"><li>Open e-Pay Tax on the income tax e-filing portal.</li><li>Choose challan ITNS 280N, tax year ' + YEAR +
+          " and minor head " + (self ? "300, self-assessment tax" : "100, advance tax") + ".</li><li>Pay, then keep the challan: you enter it in your return.</li></ol></div>";
+      }
       return Object.assign(base, {
-        verdict: verdict, sub: sub, hint: hint, notes: notes, work: work, i234url: link,
+        next: steps, verdict: verdict, sub: sub, hint: hint, notes: notes, work: work, i234url: link,
         table: { head: ["Due date", "Due by then", "Paid by then", "Still to pay", "Interest, 234C"], rows: rows },
         rows: [["Advance tax for the year", net], ["Paid so far", have], left > 0 ? ["Left to pay", left] : null, fixed ? ["Interest already due", fixed] : null],
         html: ics.length ? '<p class="itax-cal"><button class="btn ghost" type="button" data-itax-ics>Add the due dates to my calendar</button>' +

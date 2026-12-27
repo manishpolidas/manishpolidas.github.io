@@ -158,5 +158,12 @@
   }
 
   TB.tdsLate = { months: months, addMonths: addMonths, depositDue: depositDue, statementDue: statementDue };
-  TB.tool({ calc: calc });
+  // ---- BEGIN round-79 tds-not-deducted-expense-disallowance, tds-default-relief-payee-filed: both pages load this script (with
+  // tools/tds_late.py RATES as page data r) and take their interest from calc, so all three agree.
+  TB.tdsLate.valid = ok;
+  TB.tdsLate.words = words;
+  TB.calc["tds-late-interest-fee-calculator"] = calc;
+  var tf = document.getElementById("tf");
+  if (!tf || tf.getAttribute("data-tool") === "tds-late-interest-fee-calculator") TB.tool({ calc: calc });
+  // ---- END round-79 tds-not-deducted-expense-disallowance, tds-default-relief-payee-filed
 })();

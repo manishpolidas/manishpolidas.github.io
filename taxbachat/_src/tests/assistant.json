@@ -1730,6 +1730,8 @@
   {"name": "Round-79 unquoted-share-sale-value-floor: Reach", "eval": "TLR(\"selling private company shares below value\",\"private-shares-sold-cheap\",\"unquoted-share-sale-value-floor\")"},
   {"name": "Round-79 securities-capital-to-firm-or-llp: Reach", "eval": "TLR(\"bringing land into partnership as capital\",\"asset-into-firm-capital\",\"securities-capital-to-firm-or-llp\")"},
   {"name": "Round-79 family-trust-or-take-back-transfer-checker: Reach", "eval": "TLR(\"revocable trust tax\",\"take-back-transfer\",\"family-trust-or-take-back-transfer-checker\")"},
-  {"name": "Round-79 property-into-huf-clubbing-checker: Reach", "eval": "TLR(\"put own flat into huf\",\"property-into-huf\",\"property-into-huf-clubbing-checker\")"}
+  {"name": "Round-79 property-into-huf-clubbing-checker: Reach", "eval": "TLR(\"put own flat into huf\",\"property-into-huf\",\"property-into-huf-clubbing-checker\")"},
+  {"name": "Round-79 tds-not-deducted-expense-disallowance: Reach", "eval": "TLR(\"paid rent without deducting tds expense disallowed\",\"tds-disallowance\",\"tds-not-deducted-expense-disallowance\")"},
+  {"name": "Round-79 tds-default-relief-payee-filed: Reach", "eval": "TLR(\"tds not deducted but payee has paid tax form 149\",\"tds-default-relief\",\"tds-default-relief-payee-filed\")"}
  ]
 }

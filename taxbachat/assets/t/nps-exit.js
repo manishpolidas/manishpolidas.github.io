@@ -64,6 +64,7 @@
 
     notes.unshift(why);
     if (pen) notes.push("The annuity pension is taxed each year as income, for a nominee too; the insurer may deduct TDS.");
+    if (ev === "partial" && lump) notes.push("Section 124(6) does not mention partial withdrawals. This page counts the part above the exempt share as income; the Act does not say so outright, so ask your adviser.");
     if (ev !== "partial" && ev !== "nominee" && ev !== "minor") notes.push("Section 124(6) taxes amounts for which a deduction was allowed; if part of your corpus never got a deduction, ask your adviser.");
     notes.push("Information, not advice. Not the Income Tax Department or PFRDA.");
 

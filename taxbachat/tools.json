@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 341,
+ "count": 351,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1674,6 +1674,33 @@
     "fdr": "7"
    },
    "empty": "Enter the amount, the dates and the monthly withdrawal to see the tax."
+  },
+  {
+   "slug": "senior-advance-tax-exemption-checker",
+   "name": "Senior advance tax exemption checker",
+   "group": "tax",
+   "blurb": "Aged 60 or more with interest, rent or gains? See whether advance tax applies, why, and what to pay with the return.",
+   "url": "https://manishpolidas.github.io/taxbachat/senior-advance-tax-exemption-checker/",
+   "keywords": [
+    "senior citizen advance tax",
+    "advance tax exemption 60 years",
+    "207(2)",
+    "section 403(3)",
+    "advance tax on fd interest",
+    "advance tax on pension",
+    "self assessment tax senior citizen",
+    "234b senior citizen",
+    "advance tax capital gains senior"
+   ],
+   "example": {
+    "age": "68",
+    "res": "res",
+    "biz": "no",
+    "how": "tax",
+    "tax": "60000",
+    "tds": "10000"
+   },
+   "empty": "Enter the age and the expected tax to see whether advance tax applies."
   },
   {
    "slug": "tax-loss-harvesting-calculator",
@@ -4046,6 +4073,40 @@
    "empty": "Pick what you let."
   },
   {
+   "slug": "life-premium-80c-cap-checker",
+   "name": "Life insurance premium 80C checker",
+   "group": "family",
+   "blurb": "How much of each life insurance premium counts: the 20%, 10% or 15% cap by issue date and health, and the part you lose.",
+   "url": "https://manishpolidas.github.io/taxbachat/life-premium-80c-cap-checker/",
+   "keywords": [
+    "80c life insurance",
+    "10% of sum assured",
+    "15% sum assured disability",
+    "20% sum assured",
+    "schedule xv",
+    "section 123",
+    "lic premium deduction",
+    "premium for child",
+    "single premium 80c"
+   ],
+   "example": {
+    "who_1": "me",
+    "date_1": "2019-06-10",
+    "sum_1": "500000",
+    "prem_1": "60000",
+    "health_1": "no",
+    "who_2": "ch",
+    "date_2": "2021-08-01",
+    "sum_2": "200000",
+    "prem_2": "28000",
+    "health_2": "dis",
+    "other": "60000",
+    "inc": "1200000",
+    "age": "42"
+   },
+   "empty": "Enter each policy’s issue date, sum assured and premium."
+  },
+  {
    "slug": "medical-bill-from-employer-checker",
    "name": "Medical bill from employer checker",
    "group": "salary",
@@ -4277,6 +4338,45 @@
    "empty": "Enter the purchase, the sale and your status to see the Indian tax."
   },
   {
+   "slug": "school-fees-80c-checker",
+   "name": "School fees 80C checker",
+   "group": "family",
+   "blurb": "Separate tuition from donations and development fees, apply the two-child limit for each parent, and see who should pay what.",
+   "url": "https://manishpolidas.github.io/taxbachat/school-fees-80c-checker/",
+   "keywords": [
+    "school fees 80c",
+    "tuition fees deduction",
+    "development fee 80c",
+    "two children 80c",
+    "school donation tax",
+    "both parents claim tuition",
+    "schedule xv",
+    "section 123",
+    "college fees tax"
+   ],
+   "example": {
+    "kind_1": "full",
+    "ta_1": "90000",
+    "tb_1": "0",
+    "dev_1": "25000",
+    "oth_1": "18000",
+    "kind_2": "full",
+    "ta_2": "70000",
+    "tb_2": "0",
+    "dev_2": "20000",
+    "oth_2": "12000",
+    "a_reg": "old",
+    "a_oth": "80000",
+    "a_inc": "1500000",
+    "a_age": "42",
+    "b_reg": "old",
+    "b_oth": "40000",
+    "b_inc": "800000",
+    "b_age": "40"
+   },
+   "empty": "Enter the fees each parent pays for each child."
+  },
+  {
    "slug": "dtaa-benefit-checker",
    "name": "DTAA benefit checker",
    "group": "nri",
@@ -4336,6 +4436,40 @@
     "expiry": "2027-06-09"
    },
    "empty": "Enter the date your certificate was issued and the date it is valid until."
+  },
+  {
+   "slug": "holiday-and-tour-perk-calculator",
+   "name": "Holiday and tour perk calculator",
+   "group": "salary",
+   "blurb": "Employer paid for a holiday, your family on an official tour, or extra days after it? See the taxable perk for each trip and the extra tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/holiday-and-tour-perk-calculator/",
+   "keywords": [
+    "employer paid holiday tax",
+    "holiday perquisite",
+    "spouse on official tour",
+    "tour extended vacation",
+    "company holiday home",
+    "offsite with family",
+    "incentive trip tax",
+    "rule 15 table iv",
+    "travelling touring accommodation perquisite"
+   ],
+   "example": {
+    "regime": "new",
+    "salary": "1800000",
+    "kind_1": "fam",
+    "trav_1": "40000",
+    "stay_1": "10000",
+    "oth_1": "6000",
+    "pay_1": "6000",
+    "kind_2": "hol",
+    "trav_2": "30000",
+    "stay_2": "8000",
+    "fac_2": "own",
+    "pub_2": "24000",
+    "pay_2": "4000"
+   },
+   "empty": "Enter what your employer paid for a trip."
   },
   {
    "slug": "nri-share-gain-currency-calculator",
@@ -4631,6 +4765,36 @@
    "empty": "Enter the holdings, your spouse’s pay and both incomes to see whose income it is."
   },
   {
+   "slug": "transport-employer-free-travel-perk",
+   "name": "Transport employer free travel perk",
+   "group": "salary",
+   "blurb": "Work for a bus, shipping or transport business and your family travels free? See the taxable perk at the public fare and the extra tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/transport-employer-free-travel-perk/",
+   "keywords": [
+    "free travel perquisite",
+    "bus company staff free travel",
+    "shipping staff free ticket",
+    "concessional fare employee",
+    "airline staff free ticket tax",
+    "railway pass taxable",
+    "staff fare",
+    "transport employee perk",
+    "rule 15 table iii"
+   ],
+   "example": {
+    "regime": "new",
+    "salary": "1500000",
+    "biz": "bus",
+    "fare_1": "1200",
+    "num_1": "8",
+    "paid_1": "200",
+    "fare_2": "2500",
+    "num_2": "4",
+    "paid_2": "0"
+   },
+   "empty": "Enter the public fare for a journey you or your family took."
+  },
+  {
    "slug": "bond-debenture-tax-calculator",
    "name": "Bond and debenture tax calculator",
    "group": "invest",
@@ -4662,6 +4826,71 @@
    "empty": "Pick what you held and enter the dates and the amounts."
   },
   {
+   "slug": "death-benefits-to-family-tax-sorter",
+   "name": "Death benefits to family: tax sorter",
+   "group": "family",
+   "blurb": "An employee died and the family is being paid. See which of gratuity, superannuation, pension and leave pay is tax-free, taxed or needs checking, and whose return it goes in.",
+   "url": "https://manishpolidas.github.io/taxbachat/death-benefits-to-family-tax-sorter/",
+   "keywords": [
+    "death gratuity tax",
+    "gratuity received by widow",
+    "employee death benefits",
+    "family pension",
+    "leave encashment on death",
+    "death in service tax",
+    "superannuation on death",
+    "schedule iii 38",
+    "nominee gratuity taxable"
+   ],
+   "example": {
+    "who": "wid",
+    "emp": "pvt",
+    "rg": "new",
+    "grat": "1800000",
+    "cov": "1",
+    "pay": "60000",
+    "yrs": "20",
+    "sup": "500000",
+    "appr": "1",
+    "pen": "300000",
+    "leave": "200000",
+    "sal": "50000",
+    "misc": "0"
+   },
+   "empty": "Enter at least one amount the family received."
+  },
+  {
+   "slug": "daughter-in-law-and-reinvested-gift-checker",
+   "name": "Gift to daughter-in-law or spouse put into a business",
+   "group": "family",
+   "blurb": "Gave money to your son’s wife or your spouse, and it went into a business or firm? Work out the share of the income taxed as yours.",
+   "url": "https://manishpolidas.github.io/taxbachat/daughter-in-law-and-reinvested-gift-checker/",
+   "keywords": [
+    "gift to daughter in law",
+    "clubbing daughter in law",
+    "son's wife gift business",
+    "section 99(2)",
+    "64(1)(vi)",
+    "gift invested in partnership firm",
+    "clubbing capital proportion",
+    "wife business from husband's money",
+    "first day of previous year capital"
+   ],
+   "example": {
+    "to": "dil",
+    "cons": "gift",
+    "gift": "1000000",
+    "kind": "own",
+    "tot": "2500000",
+    "prof": "500000",
+    "me": "2000000",
+    "merg": "new",
+    "sp": "1000000",
+    "sprg": "new"
+   },
+   "empty": "Enter the gift, the total capital on 1 April and the income to see the share that is yours."
+  },
+  {
    "slug": "capital-gain-type-finder",
    "name": "Is my gain short-term or long-term?",
    "group": "invest",
@@ -4687,6 +4916,40 @@
     "pd": ""
    },
    "empty": "Enter the date you bought it and the date you sold it to see the holding period."
+  },
+  {
+   "slug": "defence-gallantry-and-operational-pension-checker",
+   "name": "Defence gallantry and operational pension checker",
+   "group": "family",
+   "blurb": "A gallantry award, a death on operational duty or a service disability can make a pension fully tax-free. Check yours and get the list of proof to keep.",
+   "url": "https://manishpolidas.github.io/taxbachat/defence-gallantry-and-operational-pension-checker/",
+   "keywords": [
+    "gallantry award pension tax",
+    "10(18)",
+    "10(19)",
+    "war widow pension tax",
+    "param vir chakra",
+    "vir chakra pension",
+    "operational duty family pension",
+    "rule 281",
+    "disability pension",
+    "liberalised family pension tax",
+    "veer nari"
+   ],
+   "example": {
+    "side": "fam",
+    "svc": "mil",
+    "award": "none",
+    "pen": "480000",
+    "rel": "wid",
+    "how": "e",
+    "cert": "1",
+    "left": "ret",
+    "inc": "1000000",
+    "rg": "new",
+    "age": "45"
+   },
+   "empty": "Enter the pension for the year."
   },
   {
    "slug": "inflation-calculator",
@@ -9355,6 +9618,38 @@
    "empty": "Pick the tax year to see the time limits."
   },
   {
+   "slug": "ups-retirement-payout-checker",
+   "name": "UPS retirement payout checker",
+   "group": "schemes",
+   "blurb": "Retiring under the Unified Pension Scheme: your lump sum from pay and service, how much corpus is tax-free, and what a withdrawal does to the monthly payout.",
+   "url": "https://manishpolidas.github.io/taxbachat/ups-retirement-payout-checker/",
+   "keywords": [
+    "unified pension scheme",
+    "ups retirement",
+    "ups lump sum calculator",
+    "ups 60 percent withdrawal",
+    "individual corpus",
+    "pool corpus",
+    "central government pension",
+    "assured payout tax",
+    "ups vrs",
+    "section 124"
+   ],
+   "example": {
+    "how": "sup",
+    "emol": "100000",
+    "yrs": "30",
+    "mon": "0",
+    "corp": "6000000",
+    "wd": "2000000",
+    "pay": "50000",
+    "ti": "1000000",
+    "rg": "new",
+    "age": "60"
+   },
+   "empty": "Enter your last pay and service, or your individual corpus, to see what is tax-free."
+  },
+  {
    "slug": "agniveer-tax-calculator",
    "name": "Agniveer tax calculator",
    "group": "salary",
@@ -9500,6 +9795,39 @@
     "salary": "1500000"
    },
    "empty": "Enter your trades to see the tax."
+  },
+  {
+   "slug": "nps-partial-withdrawal-tax-checker",
+   "name": "NPS partial withdrawal tax checker",
+   "group": "schemes",
+   "blurb": "Taking NPS money out for illness, education or a home: the 25% tax-free limit, less what earlier withdrawals used, for your own or a minor’s account.",
+   "url": "https://manishpolidas.github.io/taxbachat/nps-partial-withdrawal-tax-checker/",
+   "keywords": [
+    "nps partial withdrawal",
+    "nps 25 percent withdrawal",
+    "nps withdrawal for education",
+    "nps withdrawal for illness",
+    "nps withdrawal for house",
+    "nps vatsalya withdrawal",
+    "nps second withdrawal",
+    "10(12b)",
+    "10(12ba)",
+    "schedule iii"
+   ],
+   "example": {
+    "who": "emp",
+    "why": "edu",
+    "old3": "yes",
+    "own": "800000",
+    "wd": "150000",
+    "pc_1": "400000",
+    "pw_1": "80000",
+    "py_1": "old",
+    "ti": "1300000",
+    "rg": "new",
+    "age": "40"
+   },
+   "empty": "Enter your own contributions so far to see how much can come out tax-free."
   },
   {
    "slug": "parents-tax-planner",

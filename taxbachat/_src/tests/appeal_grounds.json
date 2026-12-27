@@ -1,0 +1,20 @@
+{
+ "page": "appeal-grounds-organiser/",
+ "fn": "appeal-grounds-organiser",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "No year", "in": {}, "expect": {"empty": true, "emptySub": "~Choose the tax year"}},
+  {"name": "No change entered", "in": {"ty": "2024-25", "ass": 1500000}, "expect": {"empty": true, "emptySub": "~at least one change"}},
+  {"name": "2024-25 new regime, 15,00,000 less 3,00,000. Slabs 3/7/10/12/15: tax on 15 lakh = 20,000+30,000+30,000+60,000 = 1,40,000; on 12 lakh = 80,000; difference 60,000 and 4% cess = 62,400. Served 10 Dec 2026, so 9 Jan 2027", "in": {"ty": "2024-25", "ot": "asmt", "od": "2026-12-05", "sd": "2026-12-10", "ret": 1200000, "ass": 1500000, "regime": "new", "hd_0": "int", "am_0": 300000, "rs_0": "twice"}, "expect": {"n.tax": 62400, "n.grounds": 1, "n.disp": 300000, "n.last": "2027-01-09", "n.fee": 1000, "n.diff": 0, "n.papers": 6, "letter": "~MY NOTES FOR A FIRST APPEAL (my own words, not an official form)"}},
+  {"name": "Old regime, age 40: 12,00,000 less 2,00,000. 30% of 2 lakh = 60,000 and 4% = 62,400", "in": {"ty": "2024-25", "ass": 1200000, "ret": 1000000, "regime": "old", "age": 40, "hd_0": "ded", "am_0": 200000}, "expect": {"n.tax": 62400, "n.last": "", "n.fee": 0}},
+  {"name": "Part disputed, one accepted: 1 lakh of 3 lakh. Tax on 15 lakh less 14 lakh = 20,000 and 4% = 20,800", "in": {"ty": "2024-25", "ass": 1500000, "ret": 1000000, "regime": "new", "am_0": 300000, "dq_0": 100000, "am_1": 200000, "dq_1": 0}, "expect": {"n.tax": 20800, "n.grounds": 1, "n.disp": 100000, "letter": "~(I accept this)"}},
+  {"name": "Special-rate amount left out: base 13 lakh less 1 lakh = 20,000 and 4% = 20,800", "in": {"ty": "2024-25", "ass": 1500000, "ret": 1200000, "regime": "new", "hd_0": "cash", "am_0": 200000, "sp_0": true, "nw_0": true, "am_1": 100000}, "expect": {"n.tax": 20800, "n.special": 200000, "n.grounds": 2, "notes": "~four permitted reasons", "letter": "~The officer has not seen all of these"}},
+  {"name": "Year with no rates", "in": {"ty": "before", "ass": 1500000, "am_0": 300000}, "expect": {"n.tax": 0, "verdict": "~You dispute ₹3,00,000", "notes": "~no tax rates for that year"}},
+  {"name": "Changes do not explain the gap", "in": {"ty": "2024-25", "ass": 1500000, "ret": 1000000, "am_0": 300000}, "expect": {"n.diff": 200000, "notes": "~Check whether a change is missing"}},
+  {"name": "Disputed more than added", "in": {"ty": "2024-25", "ass": 1500000, "am_0": 100000, "dq_0": 200000}, "expect": {"empty": true}},
+  {"name": "Changes above the income in the order", "in": {"ty": "2024-25", "ass": 100000, "am_0": 200000}, "expect": {"empty": true}},
+  {"name": "Order dated after it arrived", "in": {"ty": "2024-25", "od": "2026-12-10", "sd": "2026-12-05", "ass": 1500000, "am_0": 100000}, "expect": {"empty": true}},
+  {"name": "Late: served 1 October 2026, last date 31 October", "in": {"ty": "2024-25", "sd": "2026-10-01", "ass": 1500000, "am_0": 100000}, "expect": {"n.last": "2026-10-31", "notes": "~usual last date has passed"}},
+  {"name": "Three papers and other points: order, demand, return, proof, notices, then 3", "in": {"ty": "2026-27", "ass": 1500000, "ret": 1400000, "am_0": 100000, "pp_0": "Sale letter; bank statement; PAN of buyer;", "g_hear": true, "g_int": true}, "expect": {"n.papers": 8, "n.grounds": 3, "letter": "~Papers: E6, E7, E8"}}
+ ]
+}

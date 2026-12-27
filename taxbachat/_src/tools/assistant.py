@@ -3045,6 +3045,22 @@ Q("who-signs-return", "filing", "Who can sign an income tax return if the owner 
   alt=["who can verify the return", "sign tax return for someone abroad", "power of attorney to sign itr", "managing partner cannot sign return"],
   kw="sign verify return karta partner director guardian power of attorney abroad ill 140 265", s=["itd"], ck="2026-12-27")
 # ---- END round-81 authorised-representative-chooser, who-signs-the-return
+# ---- BEGIN round-81 appeal-additional-evidence-checker, appeal-grounds-organiser (rules 167 and 192 of the Rules, 2026; section 359 of the 2025 Act)
+Q("appeal-new-evidence", "filing", "Can I give new evidence in my income tax appeal?",
+  "Only in four situations (rule 192 of the Income-tax Rules, 2026, as first notified): the officer wrongly refused the paper, a good reason "
+  "stopped you when it was asked for, a good reason stopped you from giving a paper that matters to your appeal, or you got no fair chance. "
+  "Say which one applies and attach proof. The Assessing Officer then gets a chance to answer it.",
+  tl=["appeal-additional-evidence-checker", "appeal-grounds-organiser"],
+  alt=["additional evidence before cit appeals", "rule 46a additional evidence", "new document in tax appeal", "paper not given to assessing officer"],
+  kw="additional new fresh evidence appeal rule 46a 192 document not given assessing officer sufficient cause", s=["itd"], ck="2026-12-27")
+Q("appeal-grounds", "filing", "How do I write the grounds for a first income tax appeal?",
+  "Write one numbered ground for each change you dispute: the amount, why it is wrong, and what you want done. Keep the story in a separate "
+  "statement of facts, and number your papers. Put in every point now: a ground you leave out may be allowed later only if leaving it out was "
+  "not wilful or unreasonable (section 359 of the Income-tax Act, 2025, old 250).",
+  tl=["appeal-grounds-organiser", "appeal-deadline-and-fee-calculator", "appeal-additional-evidence-checker"],
+  alt=["grounds of appeal income tax", "statement of facts for appeal", "draft income tax appeal", "documents for income tax appeal"],
+  kw="grounds appeal statement of facts draft enclosures cit appeals form 99 form 35 write", s=["itd"], ck="2026-12-27")
+# ---- END round-81 appeal-additional-evidence-checker, appeal-grounds-organiser
 
 def _curly(x):
     if isinstance(x, str):

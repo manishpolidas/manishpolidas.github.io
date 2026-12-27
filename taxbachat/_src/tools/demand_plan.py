@@ -82,7 +82,8 @@ def tools(ui):
               ("wrong-order-remedy-chooser", "Is the demand wrong? Pick the remedy"),
               ("tribunal-appeal-readiness", "Going to the Tribunal? Dates, fee and stay", "en"),  # round-81 tribunal-appeal-readiness
               ("dispute-resolution-committee-checker", "Small dispute? Try the Committee instead of an appeal"),
-              ("refund-adjusted-against-demand", "Refund cut for this demand? Your reply")],
+              ("refund-adjusted-against-demand", "Refund cut for this demand? Your reply"),
+              ("appeal-grounds-organiser", "Appealing? Set out your grounds and papers")],  # round-81
         sections=[
             ("Three ways to get time", ui.table(["Way", "When you can ask", "What it covers"], [
                 ["Instalments or more time, section 411(5)", "Before the last date to pay is over", "Any demand, on the officer’s conditions"],

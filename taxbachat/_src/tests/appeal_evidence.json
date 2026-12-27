@@ -1,0 +1,21 @@
+{
+ "page": "appeal-additional-evidence-checker/",
+ "fn": "appeal-additional-evidence-checker",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "No year", "in": {}, "expect": {"empty": true, "emptySub": "~Choose the tax year"}},
+  {"name": "No reason chosen", "in": {"ty": "new", "gv": "no", "ask": "yes", "rel": "yes", "ch": "yes"}, "expect": {"empty": true, "emptySub": "~Choose what stopped you"}},
+  {"name": "Asked for, bank gave it late, proof: (b) and (c)", "in": {"ty": "new", "gv": "no", "ask": "yes", "rel": "yes", "cz": "third", "ch": "yes", "pf": true}, "expect": {"n.state": "fits", "n.fits": "bc", "n.may": "", "letter": "~my own words, not an official form"}},
+  {"name": "Not asked for: only (c)", "in": {"ty": "new", "gv": "no", "ask": "no", "rel": "yes", "cz": "ill", "ch": "yes", "pf": true}, "expect": {"n.fits": "c", "letter": "~did not ask me for this paper"}},
+  {"name": "Asked for, not linked to a ground: only (b)", "in": {"ty": "new", "gv": "no", "ask": "yes", "rel": "no", "cz": "ill", "ch": "yes", "pf": true}, "expect": {"n.fits": "b", "notes": "~Link the paper"}},
+  {"name": "Strong reason, no proof yet", "in": {"ty": "new", "gv": "no", "ask": "yes", "rel": "yes", "cz": "ill", "ch": "yes"}, "expect": {"n.state": "may", "n.may": "bc"}},
+  {"name": "Adviser's lapse is never more than may", "in": {"ty": "new", "gv": "no", "ask": "yes", "rel": "yes", "cz": "adv", "ch": "yes", "pf": true}, "expect": {"n.state": "may", "n.fits": ""}},
+  {"name": "Forgot: nothing fits, no outline", "in": {"ty": "new", "gv": "no", "ask": "yes", "rel": "yes", "cz": "none", "ch": "yes", "pf": true}, "expect": {"n.state": "no", "letter": ""}},
+  {"name": "Forgot, but also no fair chance: (d)", "in": {"ty": "new", "gv": "no", "ask": "yes", "rel": "yes", "cz": "none", "ch": "no", "pf": true}, "expect": {"n.fits": "d"}},
+  {"name": "Offered and refused: (a) only", "in": {"ty": "new", "gv": "ref", "ask": "yes", "rel": "yes", "cz": "ill", "ch": "yes", "pf": true}, "expect": {"n.fits": "a", "n.may": ""}},
+  {"name": "Already on record", "in": {"ty": "new", "gv": "rec", "ask": "yes", "rel": "yes", "ch": "no"}, "expect": {"n.state": "rec", "letter": ""}},
+  {"name": "Older year names the older rule", "in": {"ty": "old", "gv": "ref", "ask": "yes", "rel": "yes", "ch": "yes"}, "expect": {"n.may": "a", "notes": "~old rule 46A"}},
+  {"name": "Ten days to reply", "in": {"ty": "old", "gv": "no", "ask": "yes", "rel": "yes", "cz": "third", "ch": "yes", "pf": true, "nd": "2026-09-10", "rd": "2026-09-20"}, "expect": {"rows.2.1": "10"}},
+  {"name": "Dates out of order", "in": {"ty": "old", "gv": "no", "cz": "third", "nd": "2026-09-10", "rd": "2026-09-01"}, "expect": {"empty": true}}
+ ]
+}

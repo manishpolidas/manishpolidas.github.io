@@ -148,6 +148,8 @@ def tools(ui):
               ("inherited-gifted-asset-cost-finder", "Inherited shares or a house? Find its cost and holding date", "en"),
               ("family-emergency-tax-file", "Write down where everything is for the rest of the family", "en"),
               ("legal-heir-share-calculator", "No will? Who gets how much", "en"),  # round-86 legal-heir-share-calculator
+              ("share-transmission-after-death", "Found shares or funds of someone who has died? Move them", "en"),  # round-93
+              ("physical-share-transfer-window", "Found paper shares in a seller’s name? See if they can still be moved", "en"),  # round-93
               ("bank-claim-after-death", "Found an account? The papers the bank needs", "en")],  # round-89 bank-claim-after-death
         sources=[ACT, AIS, RBIQ, DEAF, RBC, YMYR, RECL, EPFREE], verified=VERIFIED,
     )

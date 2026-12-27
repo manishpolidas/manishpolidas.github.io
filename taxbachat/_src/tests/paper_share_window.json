@@ -1,0 +1,258 @@
+{
+ "page": "physical-share-transfer-window/",
+ "fn": "physical-share-transfer-window",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Nothing chosen",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose whose name"
+   }
+  },
+  {
+   "name": "No deed date",
+   "in": {
+    "pw_who": "sel",
+    "pw_cert": "yes",
+    "pw_deed": "yes",
+    "pw_dd": "",
+    "pw_prev": "no"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date the deed"
+   }
+  },
+  {
+   "name": "Fits: 27 Dec to 4 Feb = 4 + 31 + 4 = 39 days left",
+   "in": {
+    "pw_who": "sel",
+    "pw_cert": "yes",
+    "pw_deed": "yes",
+    "pw_dd": "2009-06-15",
+    "pw_prev": "no"
+   },
+   "expect": {
+    "n.st": "yes",
+    "n.left": 39,
+    "n.papers": 6,
+    "n.due": ""
+   }
+  },
+  {
+   "name": "Deed on 31 March 2019: last day that fits",
+   "in": {
+    "pw_who": "sel",
+    "pw_cert": "yes",
+    "pw_deed": "yes",
+    "pw_dd": "2019-03-31",
+    "pw_prev": "no"
+   },
+   "expect": {
+    "n.st": "yes"
+   }
+  },
+  {
+   "name": "Deed on 1 April 2019: too late",
+   "in": {
+    "pw_who": "sel",
+    "pw_cert": "yes",
+    "pw_deed": "yes",
+    "pw_dd": "2019-04-01",
+    "pw_prev": "no"
+   },
+   "expect": {
+    "n.st": "late-deed"
+   }
+  },
+  {
+   "name": "Example: sent back, 11 Jan + 70 = 22 March 2027",
+   "in": {
+    "pw_who": "sel",
+    "pw_cert": "yes",
+    "pw_deed": "yes",
+    "pw_dd": "2009-06-15",
+    "pw_prev": "rej",
+    "pw_gd": "2027-01-11"
+   },
+   "expect": {
+    "n.st": "yes",
+    "n.due": "2027-03-22",
+    "n.left": null
+   }
+  },
+  {
+   "name": "Papers on the last day",
+   "in": {
+    "pw_who": "sel",
+    "pw_cert": "yes",
+    "pw_deed": "yes",
+    "pw_dd": "2009-06-15",
+    "pw_prev": "no",
+    "pw_gd": "2027-02-04"
+   },
+   "expect": {
+    "n.st": "yes",
+    "n.due": "2027-04-15"
+   }
+  },
+  {
+   "name": "Papers a day after",
+   "in": {
+    "pw_who": "sel",
+    "pw_cert": "yes",
+    "pw_deed": "yes",
+    "pw_dd": "2009-06-15",
+    "pw_prev": "no",
+    "pw_gd": "2027-02-05"
+   },
+   "expect": {
+    "n.st": "shut"
+   }
+  },
+  {
+   "name": "Papers before the window opened",
+   "in": {
+    "pw_who": "sel",
+    "pw_cert": "yes",
+    "pw_deed": "yes",
+    "pw_dd": "2009-06-15",
+    "pw_prev": "no",
+    "pw_gd": "2026-02-04"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~window opened"
+   }
+  },
+  {
+   "name": "Papers on the first day: 5 Feb + 70 = 16 April 2026",
+   "in": {
+    "pw_who": "sel",
+    "pw_cert": "yes",
+    "pw_deed": "yes",
+    "pw_dd": "2009-06-15",
+    "pw_prev": "no",
+    "pw_gd": "2026-02-05"
+   },
+   "expect": {
+    "n.st": "yes",
+    "n.due": "2026-04-16"
+   }
+  },
+  {
+   "name": "No original, sent earlier",
+   "in": {
+    "pw_who": "sel",
+    "pw_cert": "no",
+    "pw_deed": "yes",
+    "pw_dd": "2009-06-15",
+    "pw_prev": "rej"
+   },
+   "expect": {
+    "n.st": "cert"
+   }
+  },
+  {
+   "name": "No deed",
+   "in": {
+    "pw_who": "sel",
+    "pw_cert": "yes",
+    "pw_deed": "no",
+    "pw_dd": "",
+    "pw_prev": "no"
+   },
+   "expect": {
+    "n.st": "deed"
+   }
+  },
+  {
+   "name": "Dispute",
+   "in": {
+    "pw_who": "sel",
+    "pw_cert": "yes",
+    "pw_deed": "yes",
+    "pw_dd": "2009-06-15",
+    "pw_prev": "no",
+    "pw_disp": true
+   },
+   "expect": {
+    "n.st": "disp"
+   }
+  },
+  {
+   "name": "Moved to the fund",
+   "in": {
+    "pw_who": "sel",
+    "pw_cert": "yes",
+    "pw_deed": "yes",
+    "pw_dd": "2009-06-15",
+    "pw_prev": "no",
+    "pw_iepf": true
+   },
+   "expect": {
+    "n.st": "iepf"
+   }
+  },
+  {
+   "name": "Already own name",
+   "in": {
+    "pw_who": "own",
+    "pw_cert": "yes",
+    "pw_deed": "yes",
+    "pw_dd": "2009-06-15",
+    "pw_prev": "no"
+   },
+   "expect": {
+    "n.st": "own"
+   }
+  },
+  {
+   "name": "Relative's name",
+   "in": {
+    "pw_who": "dead",
+    "pw_cert": "yes",
+    "pw_deed": "yes",
+    "pw_dd": "2009-06-15",
+    "pw_prev": "no"
+   },
+   "expect": {
+    "n.st": "dead"
+   }
+  },
+  {
+   "name": "Name differs and buyer dead: 8 papers",
+   "in": {
+    "pw_who": "sel",
+    "pw_cert": "yes",
+    "pw_deed": "yes",
+    "pw_dd": "2009-06-15",
+    "pw_prev": "no",
+    "pw_nm": true,
+    "pw_bd": true
+   },
+   "expect": {
+    "n.papers": 8
+   }
+  },
+  {
+   "name": "Registered 10 May 2026: locked to 10 May 2027",
+   "in": {
+    "pw_who": "sel",
+    "pw_cert": "yes",
+    "pw_deed": "yes",
+    "pw_dd": "2009-06-15",
+    "pw_prev": "no",
+    "pw_gd": "2026-03-02",
+    "pw_rd": "2026-05-10"
+   },
+   "expect": {
+    "n.st": "done",
+    "n.lock": "2027-05-10",
+    "n.due": ""
+   }
+  }
+ ]
+}

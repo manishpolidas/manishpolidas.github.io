@@ -123,6 +123,8 @@ def tools(ui):
         next=[("loss-carry-forward-register", "Business losses brought forward: your register"),
               ("current-year-loss-setoff-planner", "A loss this year? What it can reduce", "en"),  # round-76 current-year-loss-setoff-planner
               ("tax-after-a-death", "Filing for someone who has died"),
+              ("closing-a-firm-tax-checklist", "Closing the business? Notice, returns and who stays liable", "en"),  # round-82 closing-a-firm-tax-checklist
+              ("dead-proprietor-business-tax-duties", "Looking after a family member’s business after a death", "en"),  # round-82 dead-proprietor-business-tax-duties
               ("advance-tax-calculator", "Advance tax on the extra income")],
         sources=[ACT], verified=VERIFIED,
     )

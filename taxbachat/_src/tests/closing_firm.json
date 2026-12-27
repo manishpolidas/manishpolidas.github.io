@@ -1,0 +1,17 @@
+{
+ "page": "closing-a-firm-tax-checklist/",
+ "fn": "closing-a-firm-tax-checklist",
+ "cases": [
+  {"name": "Nothing chosen", "in": {}, "expect": {"empty": true, "emptySub": "~Choose who ran"}},
+  {"name": "No date", "in": {"ent": "firm", "why": "diss", "cdate": ""}, "expect": {"empty": true, "emptySub": "~Enter the date"}},
+  {"name": "Firm dissolved 30 Nov 2026: 15 days on is 15 Dec 2026", "in": {"ent": "firm", "why": "diss", "cdate": "2026-11-30", "aud": "no", "tds": "yes"}, "expect": {"n.notice": "2026-12-15", "n.y": 2026, "n.rows": 4, "sub": "~jointly and severally"}},
+  {"name": "Across a leap February: 20 Feb 2028 + 15 = 6 March", "in": {"ent": "prop", "why": "stop", "cdate": "2028-02-20"}, "expect": {"n.notice": "2028-03-06", "n.y": 2027}},
+  {"name": "Liquidator appointed 1 June 2026: 30 days on is 1 July", "in": {"ent": "co", "why": "wind", "cdate": "2026-05-31", "ldate": "2026-06-01"}, "expect": {"n.liq": "2026-07-01", "n.notice": "2026-06-15", "verdict": "~15 June 2026"}},
+  {"name": "Liquidator first: 1 April + 30 = 1 May, before 15 June", "in": {"ent": "co", "why": "wind", "cdate": "2026-05-31", "ldate": "2026-04-01"}, "expect": {"n.liq": "2026-05-01", "verdict": "~1 May 2026"}},
+  {"name": "Taken over: no closure notice", "in": {"ent": "prop", "why": "hand", "cdate": "2026-10-01"}, "expect": {"n.notice": "", "verdict": "~splits"}},
+  {"name": "Partner change: carries on", "in": {"ent": "firm", "why": "part", "cdate": "2026-10-01"}, "expect": {"n.notice": "", "verdict": "~carries on"}},
+  {"name": "One owner cannot dissolve", "in": {"ent": "prop", "why": "diss", "cdate": "2026-10-01"}, "expect": {"empty": true, "emptySub": "~does not fit"}},
+  {"name": "Closed 31 March 2026: tax year 2025-26, 1961 Act note", "in": {"ent": "firm", "why": "stop", "cdate": "2026-03-31"}, "expect": {"n.y": 2025, "n.notice": "2026-04-15"}},
+  {"name": "Company: audit date, 31 October 2027", "eval": "(function(){var s=JSON.stringify(TB.calc['closing-a-firm-tax-checklist']({ent:'co',why:'stop',cdate:'2026-12-31',aud:'no',tds:'yes'}).csv);return /31 October 2027/.test(s)&&/31 January 2027/.test(s)&&!/31 August/.test(s)})()", "expect": true}
+ ]
+}

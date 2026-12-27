@@ -60,6 +60,8 @@ def tools(ui):
         out_title="Who may sign",
         next=[("authorised-representative-chooser", "Who can attend a tax hearing for you?", "en"),
               ("tax-after-a-death", "Filing for someone who has died"),
+              ("dead-proprietor-business-tax-duties", "Looking after a family member’s business after a death", "en"),  # round-82 dead-proprietor-business-tax-duties
+              ("closing-a-firm-tax-checklist", "Closing a firm or business: the tax checklist", "en"),  # round-82 closing-a-firm-tax-checklist
               ("which-itr-form", "Which return form to use"),
               ("family-return-tracker", "Track each family member’s return")],
         assume="Covers returns for tax year 2026-27 onwards. The papers listed are practical help, not a list from the Act.",

@@ -204,6 +204,10 @@
   {"name": "Round 94: income ₹13,00,000: tax ₹78,000, so no", "in": {"inc": 1300000, "nm_1": "A", "am_1": 60000, "ty_1": "bank"}, "expect": {"n.ok": 0, "n.tax": 78000}},
   {"name": "Round 94: non-resident with a bank listed: no", "in": {"inc": 300000, "res": "nr", "nm_1": "A", "am_1": 60000, "ty_1": "bank"}, "expect": {"n.ok": 0}},
   {"name": "Round 94: a payer listed but no income: asks for it", "in": {"nm_1": "A", "am_1": 60000, "ty_1": "bank"}, "expect": {"empty": true, "emptySub": "~Enter your estimated taxable income"}},
-  {"name": "Round 94: a payer's name is shown as text, never as markup", "in": {"inc": 300000, "nm_1": "<i>x", "am_1": 60000, "ty_1": "bank"}, "expect": {"n.give": 1, "verdict": "~&lt;i"}}
+  {"name": "Round 94: a payer's name is shown as text, never as markup", "in": {"inc": 300000, "nm_1": "<i>x", "am_1": 60000, "ty_1": "bank"}, "expect": {"n.give": 1, "verdict": "~&lt;i"}},
+  {"name": "One-payer link, under 60: 4,00,001 is over the 4,00,000 limit in the Note to 393(6): no, though tax is nil", "in": {"inc": 600000, "pamt": 400001}, "expect": {"n.ok": 0, "n.tax": 0}},
+  {"name": "One-payer link, under 60: exactly 4,00,000 is allowed", "in": {"inc": 600000, "pamt": 400000}, "expect": {"n.ok": 1}},
+  {"name": "One-payer link, 60 or over: 5,00,000 is allowed", "in": {"inc": 800000, "age": "s60", "pamt": 500000}, "expect": {"n.ok": 1}},
+  {"name": "One-payer link, HUF: no age exception", "in": {"inc": 600000, "who": "huf", "age": "s60", "pamt": 450000}, "expect": {"n.ok": 0}}
  ]
 }

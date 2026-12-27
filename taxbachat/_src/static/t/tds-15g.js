@@ -93,7 +93,11 @@
       if (ok && !nil) { ok = false; reasons.push("Your estimated tax is " + T.money(t.total) + ", not nil. Form 121 is only for people whose tax for the year will be nil."); }
       if (ok && cg > 0) cautions.push("Part of your income is taxed at special rates, and the rebate doesn’t cover that. Check your tax with a chartered accountant before you sign.");
       var exempt = TB.tax.slabsFor(regime, v.age === "s80" ? 80 : senior ? 60 : 0, true, t.year)[0].to;
-      if (ok && !senior && v.pamt > exempt) cautions.push("The old Form 15G also required income covered by the form to be within the basic exemption limit (" + T.money(exempt) + " here). Check the current form before you sign.");
+      // Section 393(6), Note (Gazette page 416): only a resident individual of 60 or more may go over the basic exemption limit.
+      if (ok && !(senior && v.who !== "huf") && v.pamt > exempt) {
+        ok = false;
+        reasons.push("The payment is " + T.money(v.pamt) + ", over your basic exemption limit of " + T.money(exempt) + ". " + (v.who === "huf" ? "An HUF" : "Under 60, you") + " can’t give the form then, even with nil tax.");
+      }
       var needs = !!v.pamt && (k[3] ? v.pamt >= limit : v.pamt > limit);
       if (ok && v.pamt && !needs && limit) {
         cautions.push("This payer deducts no TDS below " + T.money(limit) + " a year, so you may not need the form for this payer at all.");

@@ -363,8 +363,8 @@ def tools(ui):
               + '<div id="f121old" hidden>' + fs("Your earlier entry: one payer",
                    sel("kind", "Payment", payers, pick="bank")
                    + fld("pamt", "Expected in the year from this one payer", "Interest or payment from this bank or payer", "60,000"),
-                   "This older entry does not test the total against your basic exemption limit. Under 60, or for an HUF, list every payer above "
-                   "instead: over that limit you can’t give the form.") + "</div>"),
+                   "This older entry covers one payer only. Under 60, or for an HUF, all your payers together must stay within your basic "
+                   "exemption limit, so list every payer above instead.") + "</div>"),
         script="t/tds-15g.js", rbar=True,
         example={"age": "u60", "inc": "400000", "nm_1": "Bank A", "am_1": "60000", "ty_1": "bank", "nm_2": "Bank B", "am_2": "30000", "ty_2": "bank"},
         empty="Enter your estimated income for the year.",

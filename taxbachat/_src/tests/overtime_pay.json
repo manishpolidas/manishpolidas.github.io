@@ -1,0 +1,24 @@
+{
+ "page": "overtime-and-per-day-salary-calculator/",
+ "fn": "overtime-and-per-day-salary-calculator",
+ "tol": 0.005,
+ "cases": [
+  {"name": "Nothing typed", "in": {}, "expect": {"empty": true, "emptySub": "~monthly pay"}},
+  {"name": "No hours", "in": {"pay": 26000, "basis": "26", "normal": 8}, "expect": {"empty": true, "emptySub": "~extra hours"}},
+  {"name": "Page example: 26,000 ÷ 26 ÷ 8 = 125; × 2 × 10 = 2,500", "in": {"what": "ot", "pay": 26000, "basis": "26", "normal": 8, "hrs": 10}, "expect": {"n.day": 1000, "n.hour": 125, "n.rate": 250, "n.amt": 2500, "n.gap": 0}},
+  {"name": "Divide by 30: 18,000 ÷ 30 ÷ 8 = 75; × 2 × 1.5 = 225", "in": {"what": "ot", "pay": 18000, "basis": "30", "normal": 8, "hrs": 1.5}, "expect": {"n.hour": 75, "n.amt": 225}},
+  {"name": "Paid at the single rate: 2,500 − 1,250 short", "in": {"what": "ot", "pay": 26000, "basis": "26", "normal": 8, "hrs": 10, "got": 1250}, "expect": {"n.gap": 1250, "sub": "~short by"}},
+  {"name": "Own divisor 22 and 9 hours: 19,800 ÷ 22 ÷ 9 = 100; × 2 × 5 = 1,000", "in": {"what": "ot", "pay": 19800, "basis": "own", "own": 22, "normal": 9, "hrs": 5}, "expect": {"n.amt": 1000, "hint": "~more than 8 hours"}},
+  {"name": "Leave cut on 30: 26,000 ÷ 30 × 2 = 1,733.33; limit 26,000 × 2 ÷ 26 = 2,000", "in": {"what": "cut", "pay": 26000, "basis": "30", "away": 2, "due": 26}, "expect": {"n.cut": 1733.33, "n.left": 24266.67, "n.max": 2000, "n.over": -266.67, "sub": "~within the legal limit"}},
+  {"name": "Edge: cut equal to the limit is not over", "in": {"what": "cut", "pay": 26000, "basis": "26", "away": 2, "due": 26}, "expect": {"n.cut": 2000, "n.max": 2000, "n.over": 0, "sub": "~within the legal limit"}},
+  {"name": "÷ 26 when 27 days were due: 1,000 against 962.96", "in": {"what": "cut", "pay": 26000, "basis": "26", "away": 1, "due": 27}, "expect": {"n.max": 962.96, "n.over": 37.04, "sub": "~more than the law"}},
+  {"name": "Employer cut 3,000 for 2 of 26 days: 1,000 over", "in": {"what": "cut", "pay": 26000, "basis": "26", "away": 2, "due": 26, "got": 3000}, "expect": {"n.over": 1000}},
+  {"name": "27 days away at ÷ 26 can’t pass the month’s pay", "in": {"what": "cut", "pay": 26000, "basis": "26", "away": 27}, "expect": {"n.cut": 26000, "n.left": 0}},
+  {"name": "Away more than due", "in": {"what": "cut", "pay": 26000, "basis": "26", "away": 5, "due": 4}, "expect": {"empty": true, "emptySub": "~fewer unpaid days"}},
+  {"name": "Half day on 30: 15,000 ÷ 30 × 0.5 = 250", "in": {"what": "cut", "pay": 15000, "basis": "30", "away": 0.5}, "expect": {"n.cut": 250, "n.max": 0}},
+  {"name": "Part month: 31,000 ÷ 31 × 12 = 12,000", "in": {"what": "part", "pay": 31000, "basis": "own", "own": 31, "worked": 12}, "expect": {"n.day": 1000, "n.part": 12000}},
+  {"name": "Edge: all the days is the whole month", "in": {"what": "part", "pay": 25000, "basis": "30", "worked": 30}, "expect": {"n.part": 25000}},
+  {"name": "More days than the divisor", "in": {"what": "part", "pay": 25000, "basis": "26", "worked": 27}, "expect": {"empty": true, "emptySub": "~26 or fewer days"}},
+  {"name": "Divisor over 31", "in": {"what": "part", "pay": 25000, "basis": "own", "own": 32, "worked": 5}, "expect": {"empty": true, "emptySub": "~31 days or fewer"}}
+ ]
+}

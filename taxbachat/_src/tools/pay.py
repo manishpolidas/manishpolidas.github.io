@@ -297,7 +297,8 @@ def tools(ui):
         form=bonus_form, script="t/pay-bonus.js", scripts=("t/pay-core.js",),
         example={"salary": "1500000", "bonus": "200000", "regime": "new"},
         who=["salaried", "highearner"],
-        next=[("employer-nps-calculator", "Take part of the bonus as employer NPS"), ("tax-saving-plan", "Plan your tax saving"), ("in-hand-salary-calculator", "Your monthly in-hand salary")],
+        next=[("employer-nps-calculator", "Take part of the bonus as employer NPS"), ("tax-saving-plan", "Plan your tax saving"), ("in-hand-salary-calculator", "Your monthly in-hand salary"),
+              ("statutory-bonus-calculator", "The yearly bonus the wages law gives you", "en")],  # round-85 statutory-bonus-calculator
         related=["employer-nps-contribution", "marginal-relief-12-lakh", "rebate-87a-new-regime", "choose-the-cheaper-regime", "restructure-your-ctc",
                  "standard-deduction"],
         out_title="Tax on your bonus, 2026-27",

@@ -3550,6 +3550,22 @@ Q("fd-break-or-loan", "misc", "Should I break my FD or take a loan against it?",
   alt=["break fd or loan", "premature withdrawal of fd penalty", "loan against fd or break fd", "fd todna chahiye ya loan", "overdraft against fixed deposit"],
   kw="fd fixed deposit break premature penalty loan against overdraft ppf loan policy loan", s=["rbi"], ck="2026-12-27")
 # ---- END round-84 household-budget-planner, fd-break-or-loan-calculator
+# ---- BEGIN round-85 overtime-and-per-day-salary-calculator, statutory-bonus-calculator
+Q("overtime-pay", "salary", "How much overtime should I get, and how much is cut for unpaid leave?",
+  "Divide your monthly pay by the days your employer uses (often 26 or 30), then by your normal hours. Overtime is at least twice that hourly "
+  "pay under section 14 of the Code on Wages, 2019. For unpaid leave, the cut can’t be a bigger share of your pay than the share of working time you "
+  "missed (section 20). State rules and who is covered differ, so check yours.",
+  tl=["overtime-and-per-day-salary-calculator", "in-hand-salary-calculator"],
+  alt=["overtime kitna banta hai", "one day salary calculation", "loss of pay calculation", "salary cut for leave", "26 days or 30 days salary", "double overtime rate"],
+  kw="overtime extra hours per day salary hourly lop loss of pay leave cut half day part month", s=["indiacode"], ck="2026-12-27")
+Q("statutory-bonus", "salary", "How much Diwali or yearly bonus must my employer give me?",
+  "If the bonus law covers you, at least 8.33% of your wages for the year and at most 20%. It covers places with 20 or more people, if you "
+  "worked at least 30 days in the year and your wages are within a limit the government fixes. We have not confirmed today’s limit, so "
+  "ask HR. The bonus is due within eight months of the year’s end: 30 November (Code on Wages, 2019, sections 26, 39 and 41).",
+  tl=["statutory-bonus-calculator", "bonus-tax-calculator"],
+  alt=["diwali bonus kitna milega", "minimum bonus 8.33", "payment of bonus act eligibility", "employer not paying bonus", "last date for bonus payment"],
+  kw="statutory bonus diwali puja yearly annual minimum 8.33 20 percent eligibility wages code", s=["indiacode"], ck="2026-12-27")
+# ---- END round-85 overtime-and-per-day-salary-calculator, statutory-bonus-calculator
 
 def _curly(x):
     if isinstance(x, str):

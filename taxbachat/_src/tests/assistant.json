@@ -1822,6 +1822,8 @@
   {"name": "Round-85 pf-withdrawal-eligibility-checker: Reach", "eval": "TLR(\"how much pf can i withdraw for marriage\",\"pf-withdraw-how-much\",\"pf-withdrawal-eligibility-checker\")"},
   {"name": "Round-85 retiree-monthly-income-planner: Reach", "eval": "TLR(\"invest 30 lakh monthly income after retirement\",\"retiree-monthly-income\",\"retiree-monthly-income-planner\")"},
   {"name": "Round-85 eps-pension-calculator: Reach", "eval": "TLR(\"eps pension kitni milegi\",\"eps-pension\",\"eps-pension-calculator\")"},
-  {"name": "Round-85 edli-death-insurance-calculator: Reach", "eval": "TLR(\"pf member died how much insurance\",\"edli-insurance\",\"edli-death-insurance-calculator\")"}
+  {"name": "Round-85 edli-death-insurance-calculator: Reach", "eval": "TLR(\"pf member died how much insurance\",\"edli-insurance\",\"edli-death-insurance-calculator\")"},
+  {"name": "Round-85 gold-loan-calculator: Reach", "eval": "TLR(\"sone par kitna loan milega\",\"gold-loan\",\"gold-loan-calculator\")"},
+  {"name": "Round-85 failed-transaction-compensation-calculator: Reach", "eval": "TLR(\"atm cash not dispensed but debited\",\"failed-payment\",\"failed-transaction-compensation-calculator\")"}
  ]
 }

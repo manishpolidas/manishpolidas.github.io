@@ -83,7 +83,8 @@ def tools(ui):
         small="Information, not advice. The figures are yours; nothing is uploaded.",
         next=[("emergency-fund-calculator", "How big an emergency fund you need"),
               ("goal-savings-calculator", "What to save each month for a goal"),
-              ("emi-calculator", "Check an EMI before you take it")],
+              ("emi-calculator", "Check an EMI before you take it"),
+              ("failed-transaction-compensation-calculator", "Payment failed but money cut? What is due to you", "en")],  # round-85 failed-transaction-compensation-calculator
         assume="Every month is taken to be the same. Once-a-year bills are spread over 12 months.",
         sections=[
             ("How it works", ui.steps([

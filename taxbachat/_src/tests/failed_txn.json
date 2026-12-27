@@ -1,0 +1,251 @@
+{
+ "page": "failed-transaction-compensation-calculator/",
+ "fn": "failed-transaction-compensation-calculator",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Worked example: UPI to a shop 10 Dec, due 15 Dec, back 20 Dec: 5 days, 500",
+   "in": {
+    "kind": "upim",
+    "paid": "2026-12-10",
+    "back": "2026-12-20",
+    "amt": 2000
+   },
+   "expect": {
+    "n.due": "2026-12-15",
+    "n.late": 5,
+    "n.comp": 500,
+    "html": "~20 September 2019"
+   }
+  },
+  {
+   "name": "UPI transfer: back on the next day, in time",
+   "in": {
+    "kind": "upi",
+    "paid": "2026-12-10",
+    "back": "2026-12-11"
+   },
+   "expect": {
+    "n.due": "2026-12-11",
+    "n.late": 0,
+    "n.comp": 0,
+    "verdict": "~No compensation",
+    "n.events": 0
+   }
+  },
+  {
+   "name": "UPI transfer: back a day after the last day: 100",
+   "in": {
+    "kind": "upi",
+    "paid": "2026-12-10",
+    "back": "2026-12-12"
+   },
+   "expect": {
+    "n.late": 1,
+    "n.comp": 100,
+    "notes": "~whose account"
+   }
+  },
+  {
+   "name": "ATM: back on the 5th day, in time",
+   "in": {
+    "kind": "atm",
+    "paid": "2026-12-10",
+    "back": "2026-12-15"
+   },
+   "expect": {
+    "n.due": "2026-12-15",
+    "n.comp": 0
+   }
+  },
+  {
+   "name": "ATM: back on the 6th day: 100",
+   "in": {
+    "kind": "atm",
+    "paid": "2026-12-10",
+    "back": "2026-12-16"
+   },
+   "expect": {
+    "n.comp": 100
+   }
+  },
+  {
+   "name": "ATM on 20 Dec, not back by 27 Dec: due 25, 2 days, 200 so far",
+   "in": {
+    "kind": "atm",
+    "paid": "2026-12-20",
+    "back": ""
+   },
+   "expect": {
+    "n.late": 2,
+    "n.comp": 200,
+    "verdict": "~so far",
+    "html": "~return the money now"
+   }
+  },
+  {
+   "name": "ATM on 25 Dec, today 27 Dec: due 30 Dec, still in time, one calendar event",
+   "in": {
+    "kind": "atm",
+    "paid": "2026-12-25",
+    "back": ""
+   },
+   "expect": {
+    "n.due": "2026-12-30",
+    "n.late": 0,
+    "n.events": 1,
+    "verdict": "~30 Dec"
+   }
+  },
+  {
+   "name": "Last day is today: not late yet",
+   "in": {
+    "kind": "atm",
+    "paid": "2026-12-22",
+    "back": ""
+   },
+   "expect": {
+    "n.due": "2026-12-27",
+    "n.late": 0,
+    "n.events": 1
+   }
+  },
+  {
+   "name": "Paid on 24 Dec under the new Directions: letter names them, not the circular",
+   "in": {
+    "kind": "imps",
+    "paid": "2026-12-24",
+    "back": "2026-12-26"
+   },
+   "expect": {
+    "n.due": "2026-12-25",
+    "n.comp": 100,
+    "n.letter": "~Under paragraph 4 of the RBI Digital"
+   }
+  },
+  {
+   "name": "Month and leap year end: 28 Feb 2024 + 5 = 4 March",
+   "in": {
+    "kind": "pos",
+    "paid": "2024-02-28",
+    "back": "2024-03-05"
+   },
+   "expect": {
+    "n.due": "2024-03-04",
+    "n.comp": 100
+   }
+  },
+  {
+   "name": "Compensation part paid: 500 less 200",
+   "in": {
+    "kind": "ecom",
+    "paid": "2026-12-10",
+    "back": "2026-12-20",
+    "got": 200
+   },
+   "expect": {
+    "n.bal": 300
+   }
+  },
+  {
+   "name": "All paid: nothing to ask",
+   "in": {
+    "kind": "ecom",
+    "paid": "2026-12-10",
+    "back": "2026-12-20",
+    "got": 500
+   },
+   "expect": {
+    "n.bal": 0,
+    "verdict": "~all the compensation"
+   }
+  },
+  {
+   "name": "Complained 20 Nov: Ombudsman after 20 Dec, by 20 March (120 days)",
+   "in": {
+    "kind": "mand",
+    "paid": "2026-11-10",
+    "back": "",
+    "cd": "2026-11-20"
+   },
+   "expect": {
+    "n.due": "2026-11-11",
+    "n.late": 46,
+    "n.comp": 4600,
+    "n.from": "2026-12-20",
+    "n.till": "2027-03-20",
+    "n.events": 1
+   }
+  },
+  {
+   "name": "NEFT: outside the table",
+   "in": {
+    "kind": "neft",
+    "paid": "2026-12-10",
+    "back": ""
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~not in this RBI table"
+   }
+  },
+  {
+   "name": "Back before it was paid",
+   "in": {
+    "kind": "upi",
+    "paid": "2026-12-10",
+    "back": "2026-12-09"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~on or after the payment date"
+   }
+  },
+  {
+   "name": "Before the rule began",
+   "in": {
+    "kind": "upi",
+    "paid": "2019-10-14",
+    "back": ""
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~15 Oct"
+   }
+  },
+  {
+   "name": "Future payment",
+   "in": {
+    "kind": "upi",
+    "paid": "2026-12-28",
+    "back": ""
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~not in the future"
+   }
+  },
+  {
+   "name": "Typed names are escaped in the page",
+   "in": {
+    "kind": "atm",
+    "paid": "2026-12-10",
+    "back": "2026-12-20",
+    "bank": "<b>x</b>"
+   },
+   "expect": {
+    "html": "~&lt;b&gt;"
+   }
+  },
+  {
+   "name": "Nothing entered",
+   "in": {
+    "kind": "upi"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date"
+   }
+  }
+ ]
+}

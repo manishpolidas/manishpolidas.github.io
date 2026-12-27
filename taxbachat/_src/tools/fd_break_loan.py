@@ -69,7 +69,8 @@ def tools(ui):
         small="Information, not advice. Not connected with any bank or insurer. Every rate and fee is the one you typed.",
         next=[("fd-rd-calculator", "FD maturity, TDS and tax on the interest"),
               ("emergency-fund-calculator", "Build an emergency fund, so an FD can stay put"),
-              ("household-budget-planner", "Find room in your monthly budget to repay")],
+              ("household-budget-planner", "Find room in your monthly budget to repay"),
+              ("gold-loan-calculator", "Have gold at home? A loan on it", "en")],  # round-85 gold-loan-calculator
         assume="The money is put back, or the loan repaid, in one go at the end of the months you enter. Loan interest is paid as it falls "
                "due. Tax on the FD interest is left out.",
         sections=[

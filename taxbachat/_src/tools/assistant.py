@@ -3580,6 +3580,22 @@ Q("edli-insurance", "family", "A PF member died. How much insurance can the fami
   alt=["edli insurance amount", "pf member died how much insurance", "pf death claim nominee", "pf death insurance 7 lakh", "pf account holder death insurance"],
   kw="edli insurance death pf member nominee family claim lump sum", s=["epfo"], ck="2026-12-27")
 # ---- END round-85 eps-pension-calculator, edli-death-insurance-calculator
+# ---- BEGIN round-85 gold-loan-calculator, failed-transaction-compensation-calculator
+Q("gold-loan", "misc", "How much loan can I get on my gold?",
+  "It depends on the value of the gold itself, without stones. For personal use, RBI lets a lender give up to 85% of that value when your gold loans come "
+  "to ₹2.5 lakh or less, 80% up to ₹5 lakh and 75% above that. If you repay everything at the end, the interest counts inside the limit too. Lenders may "
+  "give less. Enter the weight, purity and the lender’s price in the calculator to see your figure and what you repay.",
+  tl=["gold-loan-calculator", "personal-loan-true-cost-calculator"],
+  alt=["gold loan per gram", "sone par kitna loan milega", "gold loan ltv limit", "sona girvi rakh kar loan", "what if gold price falls on my gold loan"],
+  kw="gold loan jewellery ornaments ltv pledge bullet emi auction girvi", s=["rbi"], ck="2026-12-27")
+Q("failed-payment", "misc", "Money was debited but my UPI or ATM payment failed. When will it come back?",
+  "For a UPI or IMPS transfer to a person, by the next day. For an ATM, a shop or an online card payment, within 5 days. After that RBI’s rule makes ₹100 due for "
+  "each day of delay, and the bank should pay it without being asked. For a transfer it may go to the person who should have got the money. The calculator gives you "
+  "the date, the amount and a complaint to copy.",
+  tl=["failed-transaction-compensation-calculator"],
+  alt=["upi failed money debited", "atm cash not dispensed but debited", "paisa kat gaya payment fail", "100 rupees per day compensation bank", "imps money not credited"],
+  kw="failed transaction upi atm imps card debited not credited refund compensation reversal complaint ombudsman", s=["rbi"], ck="2026-12-27")
+# ---- END round-85 gold-loan-calculator, failed-transaction-compensation-calculator
 
 def _curly(x):
     if isinstance(x, str):

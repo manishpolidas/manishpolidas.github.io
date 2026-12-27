@@ -1,0 +1,33 @@
+{
+ "page": "unclaimed-money-checklist/",
+ "fn": "unclaimed-money-checklist",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Nothing ticked -> empty",
+   "in": {"who": "parent", "alive": "yes"},
+   "expect": {"empty": true}
+  },
+  {
+   "name": "Parent died, no nominee, no will; deposits, shares and insurance; some papers -> 3 routes, legal heirs claim, inheritance and insurance lines",
+   "in": {"who": "parent", "alive": "dead", "nom": "none", "will": "no", "a_dep": "1", "a_sh": "1", "a_ins": "1", "pap": "some"},
+   "expect": {"n.routes": 3, "n.dead": true, "verdict": "~claimed by the legal heirs", "html": "~section 92(3)(c)",
+              "next": "~succession or legal heir certificate"}
+  },
+  {
+   "name": "Parent died, I am the nominee, PF only -> nominee claims, no heir certificate step",
+   "in": {"who": "parent", "alive": "dead", "nom": "me", "a_pf": "1", "pap": "all"},
+   "expect": {"n.routes": 1, "verdict": "~you as nominee", "html": "~section 92(3)(c)"}
+  },
+  {
+   "name": "Parent alive but needs help, no papers -> find accounts first, theirs not a gift",
+   "in": {"who": "parent", "alive": "help", "a_dep": "1", "pap": "none"},
+   "expect": {"n.dead": false, "sub": "~Find the accounts first", "html": "~power of attorney", "next": "~AIS"}
+  },
+  {
+   "name": "My own old money: the who choice overrides alive=dead",
+   "in": {"who": "me", "alive": "dead", "a_sh": "1"},
+   "expect": {"n.dead": false, "html": "~stays yours"}
+  }
+ ]
+}

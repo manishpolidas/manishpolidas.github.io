@@ -1,0 +1,49 @@
+{
+ "page": "wrong-tax-payment-fixer/",
+ "fn": "wrong-tax-payment-fixer",
+ "today": "2026-12-27",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "No date -> empty",
+   "in": {},
+   "expect": {"empty": true}
+  },
+  {
+   "name": "Advance tax paid as self-assessment (300 instead of 100), 11 days ago, not used -> portal, no window typed",
+   "in": {"dt": "2026-12-16", "p_yr": "2026-27", "m_yr": "2026-27", "p_mh": "300", "m_mh": "100", "amt": "25000", "bsr": "0510308", "csn": "12345"},
+   "expect": {"n.portal": true, "n.head": true, "n.yr": false, "n.days": 11, "verdict": "~correct it yourself on the portal",
+              "html": "~check the current correction window", "next": "~incometax.gov.in"}
+  },
+  {
+   "name": "Wrong year, already corrected once -> Assessing Officer, note names both years",
+   "in": {"dt": "2026-07-10", "p_yr": "2025-26", "m_yr": "2026-27", "p_mh": "300", "m_mh": "300", "used": "1"},
+   "expect": {"n.portal": false, "n.yr": true, "verdict": "~Assessing Officer", "html": "~Tax year 2025-26"}
+  },
+  {
+   "name": "Fee head 500 -> not on the portal list",
+   "in": {"dt": "2026-11-01", "p_yr": "2026-27", "m_yr": "2026-27", "p_mh": "500", "m_mh": "300"},
+   "expect": {"n.portal": false, "html": "~minor head 100, 300 or 400 only"}
+  },
+  {
+   "name": "Wrong PAN only -> Assessing Officer, not on portal list",
+   "in": {"dt": "2026-12-01", "p_yr": "2026-27", "m_yr": "2026-27", "p_mh": "100", "m_mh": "100", "pan": "1"},
+   "expect": {"n.pan": true, "n.portal": false, "sub": "~not on the portal", "html": "~Form 26AS"}
+  },
+  {
+   "name": "Paid twice only -> claim both, sections 431 and 433",
+   "in": {"dt": "2026-12-01", "p_yr": "2026-27", "m_yr": "2026-27", "p_mh": "100", "m_mh": "100", "twice": "1"},
+   "expect": {"n.twice": true, "verdict": "~claim both in your return", "html": "~section 433"}
+  },
+  {
+   "name": "Nothing wrong ticked -> nothing to correct",
+   "in": {"dt": "2026-12-01", "p_yr": "2026-27", "m_yr": "2026-27", "p_mh": "100", "m_mh": "100"},
+   "expect": {"verdict": "~Nothing to correct"}
+  },
+  {
+   "name": "Typed text with markup is cleaned in the note",
+   "in": {"dt": "2026-12-01", "p_mh": "300", "m_mh": "100", "bsr": "<b>05</b>"},
+   "expect": {"html": "~BSR code b05b"}
+  }
+ ]
+}

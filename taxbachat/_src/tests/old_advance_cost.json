@@ -1,0 +1,17 @@
+{
+ "page": "old-advance-kept-cost-adjuster/",
+ "fn": "old-advance-kept-cost-adjuster",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the advance"}},
+  {"name": "Example: 40L - 5L = 35L (3L taxed stays). x 384/200: gain 1cr - 67.2L = 32.8L x 20.8% = 6,82,240; before 23.2L x 20.8% = 4,82,560; extra 1,99,680", "in": {"ava_1": 500000, "avd_1": "2013-08-01", "avk_1": "nt", "ava_2": 300000, "avd_2": "2019-02-10", "avk_2": "tx", "pdate": "2012-05-15", "pcost": 4000000, "sdate": "2026-08-20", "sprice": 10000000, "salary": 1500000}, "expect": {"n.off": 500000, "n.cost": 3500000, "n.gain": 3280000, "n.tax": 682240, "n.tax0": 482560, "n.extra": 199680, "hint": ""}},
+  {"name": "Taxed already: nothing comes off", "in": {"ava_1": 300000, "avd_1": "2019-02-10", "avk_1": "tx", "pdate": "2012-05-15", "pcost": 4000000, "sdate": "2026-08-20", "sprice": 10000000}, "expect": {"n.off": 0, "n.extra": 0, "verdict": "~stays at"}},
+  {"name": "Not taxed though kept in 2019: comes off, with a warning", "in": {"ava_1": 300000, "avd_1": "2019-02-10", "avk_1": "nt", "pdate": "2012-05-15", "pcost": 4000000, "sdate": "2026-08-20", "sprice": 10000000}, "expect": {"n.cost": 3700000, "hint": "~Check the earlier year"}},
+  {"name": "Bought 1995, 2001 value 10L held to stamp value 8L: 2L off gives 6L, x 3.84 = 23,04,000; gain 1cr - that = 76,96,000 with indexation", "in": {"ava_1": 200000, "avd_1": "2008-02-10", "avk_1": "nt", "pdate": "1995-05-15", "pcost": 100000, "fmv01": 1000000, "stamp01": 800000, "sdate": "2026-08-20", "sprice": 10000000}, "expect": {"n.cost0": 800000, "n.cost": 600000, "notes": "~1 April 2001"}},
+  {"name": "Advances above the cost: nil cost, 1L over; resident, bought after 23 July 2024: gain 50L", "in": {"ava_1": 600000, "avk_1": "ns", "pdate": "2024-08-01", "pcost": 500000, "sdate": "2026-09-20", "sprice": 5000000}, "expect": {"n.off": 500000, "n.over": 100000, "n.cost": 0, "n.gain": 5000000, "hint": "~bigger than the cost"}},
+  {"name": "Returned, or kept by a previous owner: not counted", "in": {"ava_1": 600000, "avk_1": "back", "ava_2": 100000, "avk_2": "prev", "avd_2": "2005-01-01", "pdate": "2012-05-15", "pcost": 4000000, "sdate": "2026-08-20", "sprice": 10000000}, "expect": {"n.off": 0, "sub": "~None of this money"}},
+  {"name": "Advance dated before the purchase", "in": {"ava_1": 600000, "avd_1": "2005-01-01", "avk_1": "nt", "pdate": "2012-05-15", "pcost": 4000000, "sdate": "2026-08-20", "sprice": 10000000}, "expect": {"empty": true, "emptySub": "~before you bought"}},
+  {"name": "Sale details missing: says what to enter", "in": {"ava_1": 600000}, "expect": {"empty": true, "emptySub": "~Enter the date you bought it"}},
+  {"name": "Still a loss: no extra tax", "in": {"ava_1": 100000, "avk_1": "nt", "pdate": "2024-08-01", "pcost": 5000000, "sdate": "2026-09-20", "sprice": 4000000}, "expect": {"n.extra": 0, "n.gain": -900000, "sub": "~no tax"}}
+ ]
+}

@@ -1749,6 +1749,28 @@ Q("forfeited-advance", "invest", "I kept the buyer’s advance when a property d
   kw="forfeited forfeit advance earnest token bayana money deal cancelled property sale income other sources", s=["itd"])
 # ---- END round-63 forfeited-property-advance-tax
 
+# ---- BEGIN round-78 stamp-value-dispute-helper, old-advance-kept-cost-adjuster (sections 78(2) and 81 of the 2025 Act)
+Q("stamp-value-dispute", "invest", "The circle rate is higher than my property’s market value. Can I dispute it?",
+  "You can ask. If the stamp duty value is over the 110% margin, it counts as your sale price. You can claim that it is above "
+  "the market value on the date of the sale, and the Assessing Officer may refer it to a Valuation Officer (section 78(2) of "
+  "the Income-tax Act, 2025, old 50C(2)). The value must not already be in dispute elsewhere. If the officer’s figure is "
+  "higher, the stamp duty value still applies.",
+  br=["sell-within-10-percent-of-circle-rate"],
+  tl=["stamp-value-dispute-helper", "property-deal-value-gap-checker"],
+  alt=["dispute circle rate valuation officer", "refer property to valuation officer", "dvo reference property sale",
+       "circle rate too high dispute", "challenge stamp duty value income tax", "50c(2)"],
+  kw="dispute challenge valuation officer dvo circle rate too high market value 50c(2) 78(2) reference", s=["itd"])
+Q("old-advance-cost", "invest", "I kept a buyer’s advance years ago. Does it reduce my cost when I sell the property now?",
+  "Yes, if it was never taxed. An advance you kept from an earlier failed deal comes off the cost of the property, or its "
+  "1 April 2001 value (section 81 of the Income-tax Act, 2025, old section 51), so the gain is bigger. If it was included in "
+  "your income for an earlier year, the cost stays whole.",
+  br=["property-bought-before-2001"],
+  tl=["old-advance-kept-cost-adjuster", "forfeited-property-advance-tax"],
+  alt=["old advance reduce cost of acquisition", "advance kept years ago selling property now", "section 51 advance forfeited cost",
+       "earlier buyer advance deducted from cost"],
+  kw="old earlier years ago advance kept reduce cost acquisition section 51 81 selling now", s=["itd"])
+# ---- END round-78 stamp-value-dispute-helper, old-advance-kept-cost-adjuster
+
 # ---- BEGIN round-63 unexplained-cash (sections 102 to 106 and 195 of the 2025 Act; Finance Act, 2026 sections 55, 98, 99, 100)
 Q("unexplained-cash", "filing", "How is unexplained cash or a deposit I can’t show a source for taxed?",
   "If you can’t explain the source of a credit, an investment, an asset such as cash or jewellery, or spending, the amount is treated "

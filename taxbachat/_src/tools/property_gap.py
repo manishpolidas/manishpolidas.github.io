@@ -78,6 +78,7 @@ def tools(ui):
                "under 60 with no other special-rate income.",
         related=["sell-within-10-percent-of-circle-rate", "gifts-from-relatives"],
         next=[("property-capital-gains-calculator", "Work out the seller’s capital gain"),
+              ("stamp-value-dispute-helper", "Circle rate too high? The seller’s dispute route and tax", "en"),  # round-78 stamp-value-dispute-helper
               ("capital-gains-exemption-calculator", "Save tax on the gain"),
               ("gift-tax-calculator", "Gifts of money or property"),
               ("property-buyer-checklist", "Buying? The buyer’s tax checklist")],  # round-64 property-buyer-checklist

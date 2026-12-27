@@ -1,0 +1,139 @@
+{
+ "page": "marriage-path/",
+ "fn": "marriage-path",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date"
+   }
+  },
+  {
+   "name": "Example: 60,000 is over 50,000 so all is taxed; 14 Feb 2027 less 7 = 7 Feb, +14 = 28 Feb, +60 = 15 Apr; -60 and -180 have passed",
+   "in": {
+    "wed": "2027-02-14",
+    "cost": 600000,
+    "gw": 300000,
+    "go": 60000,
+    "inc": 900000,
+    "inc2": 600000,
+    "gold": true
+   },
+   "expect": {
+    "n.free": 300000,
+    "n.taxed": 60000,
+    "n.ids": "budget,cash,bills,list,reg,gold,health,gifts,nominee,month,couple,club,life,file,ret",
+    "n.dates": "~list:2027-02-07,reg:2027-02-21,gold:2027-02-28,health:2027-02-28,gifts:2027-03-07",
+    "verdict": "~₹60,000"
+   }
+  },
+  {
+   "name": "Exactly 50,000 from friends: not taxed",
+   "in": {
+    "wed": "2027-02-14",
+    "go": 50000
+   },
+   "expect": {
+    "n.taxed": 0,
+    "n.free": 50000,
+    "n.ret": ""
+   }
+  },
+  {
+   "name": "50,001: all of it",
+   "in": {
+    "wed": "2027-02-14",
+    "go": 50001
+   },
+   "expect": {
+    "n.taxed": 50001,
+    "n.free": 0
+   }
+  },
+  {
+   "name": "1 crore at the wedding: tax-free",
+   "in": {
+    "wed": "2027-02-14",
+    "gw": 10000000
+   },
+   "expect": {
+    "n.taxed": 0,
+    "n.free": 10000000
+   }
+  },
+  {
+   "name": "Wedding today: no steps before it",
+   "in": {
+    "wed": "2026-12-28"
+   },
+   "expect": {
+    "n.ids": "list,reg,health,gifts,nominee,month,couple,club,life,file",
+    "n.monthly": 0
+   }
+  },
+  {
+   "name": "Tomorrow: the steps before it are shown, with no calendar date",
+   "in": {
+    "wed": "2026-12-29",
+    "name": true
+   },
+   "expect": {
+    "n.ids": "budget,cash,list,reg,health,gifts,names,nominee,month,couple,club,life,file",
+    "n.dates": "~budget:,cash:,list:,reg:2027-01-05"
+   }
+  },
+  {
+   "name": "A year away: 1.00 years x 6% = 6,36,000",
+   "in": {
+    "wed": "2027-12-28",
+    "cost": 600000
+   },
+   "expect": {
+    "n.future": 636000,
+    "verdict": "~a month"
+   }
+  },
+  {
+   "name": "Ten days away: cost is needed now",
+   "in": {
+    "wed": "2027-01-07",
+    "cost": 100000
+   },
+   "expect": {
+    "n.monthly": 0,
+    "verdict": "~Keep about"
+   }
+  },
+  {
+   "name": "Two years ago to the day: too old",
+   "in": {
+    "wed": "2024-12-28"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Check the date"
+   }
+  },
+  {
+   "name": "One day less than two years: shown",
+   "in": {
+    "wed": "2024-12-29"
+   },
+   "expect": {
+    "n.ids": "list,reg,health,gifts,nominee,month,couple,club,life,file"
+   }
+  },
+  {
+   "name": "More than five years ahead",
+   "in": {
+    "wed": "2032-03-01"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

@@ -88,6 +88,7 @@ def tools(ui):
         example={"amt": "500000", "rep": "no"},
         empty="Enter the amount to see the tax.",
         next=[("penalty-and-waiver-calculator", "The penalty and the waiver route"),
+              ("gold-at-home-checker", "How much gold can I keep at home? Papers to keep", "en"),  # round-91
               ("appeal-deadline-and-fee-calculator", "Last date and fee to appeal")],
         out_title="Tax on this amount, tax year 2026-27",
         assume="The whole amount is treated as unexplained income of tax year 2026-27 or later. Tax at 30% with a 25% surcharge and 4% cess. "

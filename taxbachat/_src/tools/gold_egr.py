@@ -60,6 +60,7 @@ def tools(ui):
         assume="For gold held as an investment by an individual, not a jeweller’s stock. Tax is the extra tax the sale adds to your other "
                "income, with cess. Other gains and losses of the year are left out.",
         next=[("gold-tax-calculator", "Sold gold, a gold fund or a gold bond? The tax"),
+              ("gold-at-home-checker", "How much gold can I keep at home? Papers to keep", "en"),  # round-91
               ("inherited-gifted-asset-cost-finder", "Inherited the gold? Find its cost and date", "en"),
               ("capital-gain-advance-tax-catchup", "Sold this year? Advance tax on the gain", "en")],
         sections=[

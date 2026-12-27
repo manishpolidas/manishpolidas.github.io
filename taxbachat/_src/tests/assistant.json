@@ -1922,6 +1922,8 @@
   {"name": "Round-90 home-purchase-path: Reach", "eval": "TLR(\"how much cash needed to buy a house\",\"home-cash-needed\",\"home-purchase-path\")"},
   {"name": "Round-90 retirement-path: Reach", "eval": "TLR(\"retiring next year what to do\",\"retiring-soon\",\"retirement-path\")"},
   {"name": "Round-90 first-job-path: Reach", "eval": "TLR(\"got first job what to do\",\"first-job-steps\",\"first-job-path\")"},
-  {"name": "Round-90 new-baby-path: Reach", "eval": "TLR(\"had a baby what money things to do\",\"new-baby-steps\",\"new-baby-path\")"}
+  {"name": "Round-90 new-baby-path: Reach", "eval": "TLR(\"had a baby what money things to do\",\"new-baby-steps\",\"new-baby-path\")"},
+  {"name": "Round-91 gold-at-home-checker: Reach", "eval": "TLR(\"how much gold can i keep at home\",\"gold-at-home\",\"gold-at-home-checker\")"},
+  {"name": "Round-91 marriage-path: Reach", "eval": "TLR(\"getting married what to do money\",\"getting-married-steps\",\"marriage-path\")"}
  ]
 }

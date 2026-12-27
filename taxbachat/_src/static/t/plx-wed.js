@@ -48,5 +48,7 @@
   };
   var calc0 = cfg.calc;
   cfg.calc = function (v) { return addCsv(calc0(v)); };
-  TB.tool(cfg);
+  // Round 91: a life-path page borrows this sum, so away from its own page the script only registers it.
+  if (document.getElementById("tf") && !document.querySelector('#tf[data-tool="marriage-expense-planner"]')) TB.calc["marriage-expense-planner"] = cfg.calc;
+  else TB.tool(cfg);
 })();

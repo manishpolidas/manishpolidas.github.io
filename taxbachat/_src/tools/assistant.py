@@ -2896,6 +2896,22 @@ Q("foreign-performer", "nri", "How is a foreign artist or athlete taxed on a fee
   alt=["foreign artist tax india", "non resident sportsman tax", "foreign player fee tds", "international singer concert india tax", "115bba"],
   kw="foreign artist athlete sportsman entertainer performer singer player concert match event fee 115bba 194e", s=["itd"], ck="2026-12-27")
 # ---- END round-79 gold-egr-conversion-cost, nri-sportsperson-entertainer-tax
+# ---- BEGIN round-80 no-pan-higher-tds-rate, foreign-remittance-paperwork-checker (section 397 of the 2025 Act; rule 220)
+Q("no-pan-higher-rate", "money", "A vendor or buyer gave me no PAN. What TDS or TCS rate do I use?",
+  "The higher one. TDS is at least 20%, or 5% for goods bought and e-commerce sales. TCS is twice the normal rate or 5%, whichever is higher, up to 20% "
+  "(section 397(2) of the Income-tax Act, 2025, old 206AA and 206CC). An inoperative PAN counts as no PAN. If the payment is within the TDS limit, "
+  "no tax is usually due.",
+  br=[], tl=["no-pan-higher-tds-rate", "tds-rate-finder"],
+  alt=["vendor has no pan tds rate", "206aa higher tds", "tds without pan 20 percent", "206cc tcs without pan", "payee pan inoperative tds"],
+  kw="vendor payee buyer supplier no pan missing inoperative higher rate tds tcs 20% 206aa 206cc 397", s=["itd"], ck="2026-12-27")
+Q("pay-foreign-vendor-forms", "biz", "I am paying a foreign vendor or freelancer. Which forms does the bank need?",
+  "Usually Form 145 (old 15CA), filed before the money goes. If the payment is taxable in India and the year’s payments pass ₹5 lakh, you also need an "
+  "accountant’s Form 146 (old 15CB), or an order from the Assessing Officer. If it is not taxable in India, some payments need no form at all, such as "
+  "imports and many payments by individuals (rule 220 of the Income-tax Rules, 2026).",
+  br=[], tl=["foreign-remittance-paperwork-checker", "dtaa-benefit-checker"],
+  alt=["bank asking 15ca 15cb for foreign payment", "pay foreign freelancer forms", "form 145 part c", "is form 146 needed", "remittance to foreign vendor"],
+  kw="foreign vendor freelancer supplier abroad payment remittance bank form 145 146 15ca 15cb part", s=["itd"], ck="2026-12-27")
+# ---- END round-80 no-pan-higher-tds-rate, foreign-remittance-paperwork-checker
 
 def _curly(x):
     if isinstance(x, str):

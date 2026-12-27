@@ -1,0 +1,26 @@
+{
+ "page": "no-pan-higher-tds-rate/",
+ "fn": "no-pan-higher-tds-rate",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the amount"}},
+  {"name": "Fees 3L, no PAN: 20% = 60,000, 30,000 more", "in": {"hpay": "t:prof", "hamt": 300000, "hpan": "no"}, "expect": {"n.tax": 60000, "n.normal": 30000, "n.extra": 30000, "n.net": 240000}},
+  {"name": "Same, inoperative PAN", "in": {"hpay": "t:prof", "hamt": 300000, "hpan": "inop"}, "expect": {"n.tax": 60000}},
+  {"name": "Same, working PAN", "in": {"hpay": "t:prof", "hamt": 300000, "hpan": "ok"}, "expect": {"n.tax": 30000, "n.high": 60000}},
+  {"name": "Net of tax: 3L / 0.8 = 3,75,000", "in": {"hpay": "t:prof", "hamt": 300000, "hpan": "no", "hnet": "payer"}, "expect": {"n.gross": 375000, "n.tax": 75000, "n.net": 300000}},
+  {"name": "Within the 50,000 limit", "in": {"hpay": "t:prof", "hamt": 50000, "hpan": "no"}, "expect": {"n.tax": 0, "verdict": "~No TDS"}},
+  {"name": "Crossing the limit: 40,000 + 20,000 = 60,000 x 20%", "in": {"hpay": "t:prof", "hamt": 20000, "hprior": 40000, "hpan": "no"}, "expect": {"n.tax": 12000, "n.base": 60000}},
+  {"name": "Shortfall: 60,000 due, 30,000 cut", "in": {"hpay": "t:prof", "hamt": 300000, "hpan": "no", "hcut": 30000}, "expect": {"n.short": 30000, "hint": "~short"}},
+  {"name": "Goods 60L: 10L above the limit x 5% = 50,000, not 1,000", "in": {"hpay": "t:goods", "hamt": 6000000, "hpan": "no"}, "expect": {"n.tax": 50000, "n.normal": 1000}},
+  {"name": "E-commerce 2L, no PAN: no limit, 5% = 10,000", "in": {"hpay": "t:ecom", "hamt": 200000, "hpan": "no"}, "expect": {"n.tax": 10000, "n.normal": 0}},
+  {"name": "Lottery 30% is not raised", "in": {"hpay": "t:lottery", "hamt": 100000, "hpan": "no"}, "expect": {"n.tax": 30000, "n.extra": 0, "sub": "~does not raise"}},
+  {"name": "Property at exactly 50L: 20% = 10L", "in": {"hpay": "t:property", "hamt": 5000000, "hpan": "no"}, "expect": {"n.tax": 1000000, "n.normal": 50000}},
+  {"name": "House rent 60,000 x 12: 20% is 1,44,000, held to 60,000", "in": {"hpay": "t:rent-ind", "hamt": 720000, "hlast": 60000, "hpan": "no"}, "expect": {"n.tax": 60000, "n.normal": 14400, "sub": "~last month"}},
+  {"name": "Non-resident, treaty 10%, no papers: 20%", "in": {"hpay": "t:nr", "hamt": 500000, "hnr": 10, "hpan": "no"}, "expect": {"n.tax": 100000, "n.normal": 50000}},
+  {"name": "Non-resident with rule 217 papers: 10%", "in": {"hpay": "t:nr", "hamt": 500000, "hnr": 10, "hpan": "no", "hdet": true}, "expect": {"n.tax": 50000, "sub": "~rule 217"}},
+  {"name": "Non-resident, no rate", "in": {"hpay": "t:nr", "hamt": 500000, "hpan": "no"}, "expect": {"empty": true}},
+  {"name": "TCS scrap 1L: 2% x 2 = 4%, floor 5% = 5,000", "in": {"hpay": "c:min", "hamt": 100000, "hpan": "no"}, "expect": {"n.tax": 5000, "n.normal": 2000, "n.net": 105000}},
+  {"name": "TCS other LRS 15L: 5L x 20%, not 40%", "in": {"hpay": "c:oth", "hamt": 1500000, "hpan": "no"}, "expect": {"n.tax": 100000, "n.extra": 0}},
+  {"name": "TCS scrap, non-resident buyer without PE: 2%", "in": {"hpay": "c:min", "hamt": 100000, "hpan": "no", "hpe": true}, "expect": {"n.tax": 2000}}
+ ]
+}

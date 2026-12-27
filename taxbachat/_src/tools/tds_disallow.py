@@ -88,6 +88,7 @@ def tools(ui):
         related=["business-expenses"],
         next=[("tds-default-relief-payee-filed", "Payee already paid the tax? Check the relief", "en"),
               ("tds-late-interest-fee-calculator", "Interest and late fee, step by step"),
+              ("foreign-remittance-paperwork-checker", "Paying someone abroad? The forms your bank wants", "en"),  # round-80 foreign-remittance-paperwork-checker
               ("tds-rate-finder", "Was TDS due at all? Check the limit and rate"),
               ("unpaid-dues-deduction-checker", "Other costs that count only when paid", "en")],
         sections=[

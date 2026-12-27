@@ -1,0 +1,21 @@
+{
+ "page": "foreign-remittance-paperwork-checker/",
+ "fn": "foreign-remittance-paperwork-checker",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the amount"}},
+  {"name": "Example: 4L + 3L = 7L, taxable: Part C; TDS 3L x 20% x 1.04 = 62,400", "in": {"rwho": "biz", "rnat": "fts", "ramt": 300000, "rprior": 400000, "rtax": "yes"}, "expect": {"n.part": "C", "n.ca": 1, "n.year": 700000, "n.tds": 62400, "hint": "~crosses"}},
+  {"name": "Exactly 5L: Part A", "in": {"rnat": "fts", "ramt": 500000, "rtax": "yes"}, "expect": {"n.part": "A", "n.ca": 0}},
+  {"name": "5,00,001: Part C", "in": {"rnat": "fts", "ramt": 500001, "rtax": "yes"}, "expect": {"n.part": "C"}},
+  {"name": "Above 5L with an order: Part B", "in": {"rnat": "roy", "ramt": 900000, "rtax": "yes", "rheld": "ao"}, "expect": {"n.part": "B", "n.ca": 0}},
+  {"name": "Business, service, not taxable: Part D", "in": {"rwho": "biz", "rnat": "ads", "ramt": 900000, "rtax": "no"}, "expect": {"n.part": "D", "n.ca": 0, "n.tds": null}},
+  {"name": "Individual, not taxable: no form", "in": {"rwho": "ind", "rnat": "fts", "ramt": 900000, "rtax": "no"}, "expect": {"n.part": "0"}},
+  {"name": "Individual needing RBI approval: Part D", "in": {"rwho": "ind", "rnat": "fts", "ramt": 900000, "rtax": "no", "rrbi": "yes"}, "expect": {"n.part": "D"}},
+  {"name": "Import of goods, not taxable: no form", "in": {"rwho": "biz", "rnat": "goods", "ramt": 9000000, "rtax": "no"}, "expect": {"n.part": "0", "sub": "~list"}},
+  {"name": "Import, but taxable: the list does not help", "in": {"rwho": "biz", "rnat": "goods", "ramt": 900000, "rtax": "yes"}, "expect": {"n.part": "C", "hint": "~not when it is taxable"}},
+  {"name": "Not sure", "in": {"rwho": "biz", "rnat": "fts", "ramt": 900000}, "expect": {"n.part": "?", "sub": "~Part C"}},
+  {"name": "Treaty rate 10% on 3L", "in": {"rnat": "fts", "ramt": 300000, "rtax": "yes", "rrate": 10}, "expect": {"n.tds": 30000, "n.part": "A"}},
+  {"name": "Part taxable: 1L of 6L at 20.8%", "in": {"rnat": "fts", "ramt": 600000, "rtax": "part", "rpart": 100000}, "expect": {"n.tds": 20800, "n.part": "C", "hint": "~Form 129"}},
+  {"name": "Resident payee", "in": {"rres": "yes", "ramt": 600000}, "expect": {"n.part": "R", "verdict": "~resident in India"}}
+ ]
+}

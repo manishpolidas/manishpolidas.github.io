@@ -1828,6 +1828,8 @@
   {"name": "Round-85 overtime-and-per-day-salary-calculator: Reach", "eval": "TLR(\"overtime kitna banta hai\",\"overtime-pay\",\"overtime-and-per-day-salary-calculator\")"},
   {"name": "Round-85 statutory-bonus-calculator: Reach", "eval": "TLR(\"diwali bonus kitna milega\",\"statutory-bonus\",\"statutory-bonus-calculator\")"},
   {"name": "Round-85 online-fraud-money-back-checker: Reach", "eval": "TLR(\"upi fraud money back\",\"fraud-money-back\",\"online-fraud-money-back-checker\")"},
-  {"name": "Round-85 cheque-bounce-timeline: Reach", "eval": "TLR(\"cheque bounce notice time limit\",\"cheque-bounce-dates\",\"cheque-bounce-timeline\")"}
+  {"name": "Round-85 cheque-bounce-timeline: Reach", "eval": "TLR(\"cheque bounce notice time limit\",\"cheque-bounce-dates\",\"cheque-bounce-timeline\")"},
+  {"name": "Round-86 8th-pay-commission-salary-estimator: Reach", "eval": "TLR(\"8th pay commission salary\",\"pay-commission-8\",\"8th-pay-commission-salary-estimator\")"},
+  {"name": "Round-86 central-pension-da-calculator: Reach", "eval": "TLR(\"dearness relief rate july 2026\",\"central-pension-dr\",\"central-pension-da-calculator\")"}
  ]
 }

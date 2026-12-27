@@ -1,0 +1,23 @@
+{
+ "page": "8th-pay-commission-salary-estimator/",
+ "fn": "8th-pay-commission-salary-estimator",
+ "tol": 0.5,
+ "cases": [
+  {"name": "Nothing typed", "in": {}, "expect": {"empty": true, "emptySub": "~basic pay"}},
+  {"name": "No factor is ever filled in for the visitor", "in": {"basic": 50000, "da": 63, "city": "x", "nda": 0}, "expect": {"empty": true, "emptySub": "~No official figure"}},
+  {"name": "No new DA is ever filled in", "in": {"basic": 50000, "da": 63, "city": "x", "fit": 2}, "expect": {"empty": true, "emptySub": "~Type 0"}},
+  {"name": "Page example: 50,000 + 31,500 + 15,000 = 96,500; 1,00,000 + 0 + 30,000; arrears 12,00,000 - (80,000 x 3 + 81,500 x 9) = 2,26,500; tax 41,132, no relief", "in": {"basic": 50000, "da": 63, "city": "x", "fit": 2, "nda": 0, "start": "2026-04-01", "paid": "2027-04-01", "rg": "new"}, "expect": {"n.now": 96500, "n.neu": 130000, "n.up": 33500, "n.upNet": 24595, "n.months": 12, "n.arr": 226500, "n.tax": 41132, "n.rel": 0, "sub": "~What-if only"}},
+  {"name": "Relief: 4,53,000 arrears add 1,41,336 now, 1,32,600 in 2026-27", "in": {"basic": 100000, "da": 63, "city": "x", "fit": 2, "nda": 0, "start": "2026-04-01", "paid": "2027-04-01", "rg": "new"}, "expect": {"n.arr": 453000, "n.tax": 141336, "n.rel": 8736}},
+  {"name": "Factor equal to today's basic plus DA gives back the same", "in": {"basic": 50000, "da": 63, "city": "none", "fit": 1.63, "nda": 0}, "expect": {"n.now": 81500, "n.neu": 81500, "n.up": 0, "hint": "~does not go up"}},
+  {"name": "Edge: factor 1 with DA folded in is a fall of 31,500", "in": {"basic": 50000, "da": 63, "city": "none", "fit": 1, "nda": 0}, "expect": {"n.up": -31500, "sub": "~less"}},
+  {"name": "January 2026 uses 60%, one month: 1,00,000 - 80,000", "in": {"basic": 50000, "da": 63, "city": "none", "fit": 2, "nda": 0, "start": "2026-01-01", "paid": "2026-02-01"}, "expect": {"n.months": 1, "n.arr": 20000}},
+  {"name": "June to July 2026 crosses the rate change: 20,000 + 18,500", "in": {"basic": 50000, "da": 63, "city": "none", "fit": 2, "nda": 0, "start": "2026-06-01", "paid": "2026-08-01"}, "expect": {"n.months": 2, "n.arr": 38500}},
+  {"name": "From January 2027 the typed DA is used: 1,00,000 - 50,000 x 1.65", "in": {"basic": 50000, "da": 65, "city": "none", "fit": 2, "nda": 0, "start": "2027-01-01", "paid": "2027-02-01"}, "expect": {"n.arr": 17500}},
+  {"name": "HRA in the arrears: 20,000 + (30,000 - 15,000)", "in": {"basic": 50000, "da": 63, "city": "x", "fit": 2, "nda": 0, "start": "2026-01-01", "paid": "2026-02-01", "hraarr": true}, "expect": {"n.arr": 35000}},
+  {"name": "Guessed HRA of 24%, Y city today 20%, DA 5%, 2,000 other", "in": {"basic": 50000, "da": 63, "city": "y", "fit": 2, "nda": 5, "nhra": 24, "oth": 2000}, "expect": {"n.now": 93500, "n.neu": 131000}},
+  {"name": "Edge: start and pay in the same month", "in": {"basic": 50000, "da": 63, "city": "none", "fit": 2, "nda": 0, "start": "2027-01-01", "paid": "2027-01-31"}, "expect": {"n.arr": 0, "hint": "~same month"}},
+  {"name": "Paid before it starts", "in": {"basic": 50000, "da": 63, "city": "none", "fit": 2, "nda": 0, "start": "2027-02-01", "paid": "2027-01-31"}, "expect": {"empty": true, "emptySub": "~first payday"}},
+  {"name": "Start before 2026", "in": {"basic": 50000, "da": 63, "city": "none", "fit": 2, "nda": 0, "start": "2025-12-31", "paid": "2027-01-31"}, "expect": {"empty": true, "emptySub": "~1 January 2026"}},
+  {"name": "Factor 20 is refused", "in": {"basic": 50000, "da": 63, "fit": 20, "nda": 0}, "expect": {"empty": true, "emptySub": "~between 1 and 5"}}
+ ]
+}

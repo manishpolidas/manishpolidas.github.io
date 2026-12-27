@@ -70,6 +70,7 @@ def tools(ui):
         assume="For tax deducted or collected from 1 April 2026. One certificate is counted for each person, form and period, and days late "
                "start the day after the due date. If a last date falls on a holiday, do not count on extra time. What you type is not saved.",
         next=[("tds-statement-correction-window", "Wrong PAN or amount in a filed statement? Last date to fix it", "en"),
+              ("tcs-seller-ledger", "Work out the TCS on each sale", "en"),  # round-81 tcs-seller-ledger
               ("tds-deductor-ledger", "Work out the TDS on each payment"),
               ("tds-late-interest-fee-calculator", "Deposit or statement late? Interest and fee")],
         sections=[

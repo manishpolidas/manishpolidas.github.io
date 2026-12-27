@@ -46,7 +46,8 @@ def tools(ui):
         empty="Enter the payout, the issue date and the premium to see if it is taxable.",
         out_title="Your payout",
         related=["ulip-maturity", "life-insurance-maturity", "life-insurance-premium"],
-        next=[("keyman-policy-receipt-tax-checker", "A keyman policy from an employer or business? Head and tax", "en")],  # round-71 keyman-policy-receipt-tax-checker
+        next=[("keyman-policy-receipt-tax-checker", "A keyman policy from an employer or business? Head and tax", "en"),  # round-71 keyman-policy-receipt-tax-checker
+              ("policy-exemption-before-you-buy", "Buying a new policy? Check it before you pay", "en")],  # round-76 policy-exemption-before-you-buy
         assume="A payout to the policyholder from a policy issued in India. Premium limits as on the checked date: 10% of the sum assured (15% for disability or "
                "specified illness, policies from 1 April 2013), ₹5 lakh a year for traditional policies from 1 April 2023, ₹2.5 lakh for ULIPs from 1 February 2021. "
                "Your policy document and your insurer's statement decide the real figures.",

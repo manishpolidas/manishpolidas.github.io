@@ -1736,6 +1736,8 @@
   {"name": "Round-79 loan-interest-double-claim-checker: Reach", "eval": "TLR(\"add home loan interest to cost of flat\",\"loan-interest-in-cost\",\"loan-interest-double-claim-checker\")"},
   {"name": "Round-79 sovereign-gold-bond-exit-route: Reach", "eval": "TLR(\"redeem sgb or sell on exchange\",\"sgb-exit-route\",\"sovereign-gold-bond-exit-route\")"},
   {"name": "Round-79 gold-egr-conversion-cost: Reach", "eval": "TLR(\"convert gold to egr\",\"gold-egr\",\"gold-egr-conversion-cost\")"},
-  {"name": "Round-79 nri-sportsperson-entertainer-tax: Reach", "eval": "TLR(\"foreign artist tax india\",\"foreign-performer\",\"nri-sportsperson-entertainer-tax\")"}
+  {"name": "Round-79 nri-sportsperson-entertainer-tax: Reach", "eval": "TLR(\"foreign artist tax india\",\"foreign-performer\",\"nri-sportsperson-entertainer-tax\")"},
+  {"name": "Round-80 dispute-resolution-committee-checker: Reach", "eval": "TLR(\"dispute resolution committee eligibility\",\"dispute-committee\",\"dispute-resolution-committee-checker\")"},
+  {"name": "Round-80 pay-demand-or-stay-planner: Reach", "eval": "TLR(\"pay tax demand in instalments\",\"demand-stay\",\"pay-demand-or-stay-planner\")"}
  ]
 }

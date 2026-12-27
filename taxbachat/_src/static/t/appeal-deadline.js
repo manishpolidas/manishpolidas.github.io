@@ -27,7 +27,7 @@
     return { fee: F.top, how: "Total income over " + M(F.slabs[F.slabs.length - 1][0]) };
   }
 
-  TB.tool({
+  var cfg = {
     calc: function (v) {
       var D = (T.data() || {}).fees || {};
       var fo = v.fo === "itat" ? "itat" : "cit", ot = v.ot || "asmt", cit = fo === "cit";
@@ -117,5 +117,10 @@
         csv: [["Item", "Value"]].concat(rows.map(function (r) { return [r[0], r[1]]; }))
       };
     }
-  });
+  };
+  // round-80 dispute-resolution-committee-checker and pay-demand-or-stay-planner load this file for the appeal date and fee:
+  // only start the tool on its own page.
+  TB.calc["appeal-deadline-and-fee-calculator"] = cfg.calc;
+  var f = document.getElementById("tf");
+  if (f && f.getAttribute("data-tool") === "appeal-deadline-and-fee-calculator") TB.tool(cfg);
 })();

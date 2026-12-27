@@ -2897,6 +2897,25 @@ Q("foreign-performer", "nri", "How is a foreign artist or athlete taxed on a fee
   kw="foreign artist athlete sportsman entertainer performer singer player concert match event fee 115bba 194e", s=["itd"], ck="2026-12-27")
 # ---- END round-79 gold-egr-conversion-cost, nri-sportsperson-entertainer-tax
 
+# ---- BEGIN round-80 dispute-resolution-committee-checker, pay-demand-or-stay-planner (sections 379 and 411 of the 2025 Act)
+Q("dispute-committee", "filing", "Can the Dispute Resolution Committee settle my small tax dispute?",
+  "It may, if the changes in the order add up to ₹10 lakh or less and the income in your return is ₹50 lakh or less (section 379 of "
+  "the Income-tax Act, 2025, old 245MA). The order must not come from a search, a survey or information from another country. You "
+  "apply in Form 119 with a fee of ₹1,000. Once it accepts your case, the portal says you can’t go back to the appeal.",
+  tl=["dispute-resolution-committee-checker", "wrong-order-remedy-chooser"],
+  alt=["dispute resolution committee eligibility", "form 119 dispute", "form 34bc", "e-dispute resolution scheme", "alternative to income tax appeal",
+       "small taxpayer dispute committee"],
+  kw="dispute resolution committee drc edrs form 119 34bc 245ma 379 small dispute alternative appeal", s=["itd"])
+Q("demand-stay", "filing", "I can’t pay a tax demand now. Can I get instalments or a stay?",
+  "You can ask. For instalments or more time, write to the Assessing Officer before the last date to pay, usually 30 days from the "
+  "notice (section 411(5) of the Income-tax Act, 2025, old 220(3)). If you have filed an appeal, the officer may treat you as not in "
+  "default on the amount in dispute (section 411(12), old 220(6)). Both are the officer’s choice, and interest can keep running.",
+  tl=["pay-demand-or-stay-planner", "tax-demand-interest-calculator"],
+  alt=["stay of demand", "pay tax demand in instalments", "stay petition income tax", "cannot pay income tax demand",
+       "demand while appeal is pending", "extension of time to pay tax demand"],
+  kw="stay demand instalments emi cannot pay tax demand appeal pending recovery default 411 220(6)", s=["itd"])
+# ---- END round-80 dispute-resolution-committee-checker, pay-demand-or-stay-planner
+
 def _curly(x):
     if isinstance(x, str):
         return re.sub(r"(?<=\w)'|'(?=\w)", "’", x)

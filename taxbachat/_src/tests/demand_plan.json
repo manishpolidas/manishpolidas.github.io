@@ -1,0 +1,25 @@
+{
+ "page": "pay-demand-or-stay-planner/",
+ "fn": "pay-demand-or-stay-planner",
+ "tol": 0,
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the amount"}},
+  {"name": "Example: due 10 Dec + 30 = 9 Jan 2027. 60,000 now, 4 x 60,000 on 31 Jan, 28 Feb, 31 Mar, 30 Apr: 1+2+3+4 months at 1% = 6,000", "in": {"amt": 300000, "served": "2026-12-10", "ask": "inst", "now": 60000, "n": 4, "first": "2027-01-31"}, "expect": {"n.due": 20270109, "n.late": 0, "n.bal": 300000, "n.int": 6000, "n.count": 5, "n.lastPay": 20270430, "n.letter": 1, "letter": "~411(5)"}},
+  {"name": "Uneven split: 1,00,000 in 3 = 33,333 + 33,333 + 33,334, first on the last date 9 Jan: months 0, 1, 2 on 33,300 = 0 + 333 + 666", "in": {"amt": 100000, "served": "2026-12-10", "ask": "inst", "n": 3}, "expect": {"n.int": 999, "n.count": 3, "n.lastPay": 20270309, "letter": "~₹33,334"}},
+  {"name": "More time: pay the rest on 9 March, 2 months on 1,00,000 = 2,000", "in": {"amt": 100000, "served": "2026-12-10", "ask": "time", "first": "2027-03-09"}, "expect": {"n.int": 2000, "n.count": 1, "letter": "~more time"}},
+  {"name": "Stay without an appeal: no letter", "in": {"amt": 100000, "served": "2026-12-10", "ask": "stay"}, "expect": {"n.letter": 0, "verdict": "~File an appeal first"}},
+  {"name": "Stay, appeal filed, 2,00,000 of 3,00,000 in dispute: pay 1,00,000 by the last date, no interest on it; 12 months on 2,00,000 = 24,000", "in": {"amt": 300000, "served": "2026-12-10", "ap": "filed", "disp": 200000, "ask": "stay"}, "expect": {"n.disp": 200000, "n.und": 100000, "n.int": 0, "n.wait12": 24000, "letter": "~411(12)"}},
+  {"name": "Stay, appeal planned: last date to appeal 9 Jan", "in": {"amt": 300000, "served": "2026-12-10", "ap": "plan", "ask": "stay"}, "expect": {"n.appeal": 20270109, "n.und": 0, "sub": "~File the appeal first", "letter": "~Send only after filing"}},
+  {"name": "Penalty under 439, appeal filed: no interest", "in": {"amt": 100000, "served": "2026-10-10", "kind": "pen", "ap": "filed", "ask": "stay"}, "expect": {"n.late": 1, "n.today": 0, "n.wait12": 0, "hint": "~No interest runs"}},
+  {"name": "Penalty, no appeal: interest shown. Due 9 Nov; to 27 Dec = 2 months = 2,000", "in": {"amt": 100000, "served": "2026-10-10", "kind": "pen", "ask": "pay"}, "expect": {"n.today": 2000, "n.int": 2000, "verdict": "~1,02,000"}},
+  {"name": "Late instalment request: rule missed, letter says so", "in": {"amt": 100000, "served": "2026-10-10", "ask": "inst", "n": 2}, "expect": {"n.late": 1, "verdict": "~has passed", "letter": "~after the last date"}},
+  {"name": "Last day itself is not late: served 27 Nov, due 27 Dec", "in": {"amt": 100000, "served": "2026-11-27", "ask": "pay"}, "expect": {"n.late": 0, "n.today": 0, "hint": "~Today is the last day"}},
+  {"name": "Shorter period of 15 days: due 25 Dec, late", "in": {"amt": 100000, "served": "2026-12-10", "days": 15, "ask": "pay"}, "expect": {"n.due": 20261225, "n.late": 1, "n.today": 1000}},
+  {"name": "Part paid", "in": {"amt": 100000, "served": "2026-12-10", "paid": 40000, "ask": "pay"}, "expect": {"n.bal": 60000, "verdict": "~60,000"}},
+  {"name": "All paid", "in": {"amt": 100000, "served": "2026-12-10", "paid": 100000}, "expect": {"empty": true}},
+  {"name": "Dispute above the balance", "in": {"amt": 100000, "served": "2026-12-10", "ap": "filed", "disp": 100001}, "expect": {"empty": true}},
+  {"name": "Too many instalments", "in": {"amt": 100000, "served": "2026-12-10", "n": 25}, "expect": {"empty": true}},
+  {"name": "Served before 1 April 2026", "in": {"amt": 100000, "served": "2026-03-10"}, "expect": {"empty": true}}
+ ]
+}

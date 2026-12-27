@@ -62,6 +62,7 @@ def tools(ui):
         next=[("scrutiny-notice-first-response", "Scrutiny or inquiry notice? Papers and a draft reply", "en"),
               ("notice-explainer", "What the notice means"),
               ("tax-message-scam-checker", "Not sure it is genuine? Check the message", "en"),
+              ("survey-at-business-premises-guide", "Officers at your shop or office? What the Act says", "en"),  # round-81 survey-at-business-premises-guide
               ("tax-time-limits-checker", "Was the notice itself in time?")],
         assume="Leaves out the first day and counts every day after it, weekends and holidays included.",
         small="Information, not advice. The Act does not name the exact day of service, so treat the result as a working date. Not the Income Tax Department.",

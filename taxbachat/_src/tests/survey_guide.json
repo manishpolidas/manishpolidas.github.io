@@ -1,0 +1,23 @@
+{
+ "page": "survey-at-business-premises-guide/",
+ "fn": "survey-at-business-premises-guide",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "No time chosen", "in": {}, "expect": {"empty": true, "emptySub": "~Choose when"}},
+  {"name": "Shop, open, daylight: fits; stock can't be taken", "in": {"why": "gen", "pl": "biz", "wh": "od", "a_take": true}, "expect": {"n.state": "fit", "n.asked": 1, "n.bar": 1, "n.first": "~Not allowed"}},
+  {"name": "Shop open after dark: still open hours, 253(3)", "in": {"why": "gen", "pl": "biz", "wh": "on"}, "expect": {"n.state": "fit", "n.bar": 1}},
+  {"name": "Shop closed", "in": {"why": "gen", "pl": "biz", "wh": "cd"}, "expect": {"n.state": "time", "notes": "~do not block anyone"}},
+  {"name": "Stated other place, shut but daylight", "in": {"why": "gen", "pl": "kept", "wh": "cd"}, "expect": {"n.state": "fit"}},
+  {"name": "Stated other place after dark", "in": {"why": "gen", "pl": "kept", "wh": "on"}, "expect": {"n.state": "time"}},
+  {"name": "Home, nothing stated", "in": {"why": "gen", "pl": "oth", "wh": "od"}, "expect": {"n.state": "place"}},
+  {"name": "TDS check while open but dark, 253(4)", "in": {"why": "tds", "pl": "biz", "wh": "on"}, "expect": {"n.state": "time"}},
+  {"name": "TDS check: no keeping, stock count or taking, 253(6), (7)", "in": {"why": "tds", "pl": "biz", "wh": "od"}, "expect": {"n.state": "fit", "n.bar": 3}},
+  {"name": "Keeping books: 15 days and reasons", "in": {"why": "gen", "pl": "biz", "wh": "od", "a_keep": true}, "expect": {"n.bar": 0, "n.first": "~Up to 15 days"}},
+  {"name": "Inspector alone, statement on oath, 253(11)", "in": {"why": "gen", "pl": "biz", "wh": "od", "off": "insp", "a_oath": true}, "expect": {"n.first": "~Not listed for an Inspector"}},
+  {"name": "Inspector alone may copy", "in": {"why": "gen", "pl": "biz", "wh": "od", "off": "insp", "a_copy": true}, "expect": {"n.first": "~Allowed"}},
+  {"name": "Information visit, 254: books and stock stay", "in": {"why": "info", "pl": "biz", "wh": "od"}, "expect": {"n.state": "fit", "n.bar": 2}},
+  {"name": "Event", "in": {"why": "event", "pl": "oth", "wh": "od"}, "expect": {"n.state": "event"}},
+  {"name": "Search", "in": {"why": "srch", "pl": "biz", "wh": "cn"}, "expect": {"n.state": "search", "hint": "~Call your chartered accountant"}},
+  {"name": "Typed markup is escaped in the sheet", "in": {"wh": "od", "on": "<b>A</b>", "dt": "2026-12-14"}, "expect": {"html": "~&lt;b&gt;A&lt;/b&gt;", "sheet": "~Date: 14 Dec 2026"}}
+ ]
+}

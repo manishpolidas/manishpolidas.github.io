@@ -2983,6 +2983,22 @@ Q("scrutiny-first-reply", "filing", "I got a scrutiny notice. How do I reply?",
   kw="scrutiny inquiry notice reply draft documents papers 143(2) 142(1) 270(8) 268(1)", s=["itd"], ck="2026-12-27")
 # ---- END round-80 notice-served-date-and-reply-clock, scrutiny-notice-first-response
 
+# ---- BEGIN round-81 survey-at-business-premises-guide, wrongly-borne-tds-refund (sections 253, 254 and 434 of the 2025 Act)
+Q("tax-survey", "business", "Tax officers have come to my shop for a survey. What can they do?",
+  "Cooperate, and call your chartered accountant or lawyer. In a survey (section 253 of the Income-tax Act, 2025, old 133A) officers may enter a place "
+  "of business while it is open, inspect and copy records, check cash and stock, and record statements. They may keep books only after recording "
+  "reasons. They can’t take away cash or stock.",
+  tl=["survey-at-business-premises-guide", "books-of-account-checker", "tax-message-scam-checker"],
+  alt=["income tax survey at shop", "tax officers at my office", "survey rights and duties", "can officers take my stock"],
+  kw="survey 133a 253 officers shop office premises visit impound books stock statement oath", s=["itd"], ck="2026-12-27")
+Q("tds-own-pocket", "business", "I paid TDS from my own pocket but none was due. Can I get it back?",
+  "Perhaps, if a written agreement made you bear the tax and no tax had to be deducted at all. Apply to the Assessing Officer in Form No. 160 within "
+  "30 days from the date you deposited it (section 434 of the Income-tax Act, 2025, old 239A). The usual interest to a non-resident is left out.",
+  tl=["wrongly-borne-tds-refund", "foreign-remittance-paperwork-checker", "tds-statement-correction-window"],
+  alt=["refund of tds borne by payer", "tds paid from own pocket refund", "form 160 refund", "net of tax contract tds refund"],
+  kw="refund tds borne payer own pocket 434 239a form 160 29d not required deduct", s=["itd"], ck="2026-12-27")
+# ---- END round-81 survey-at-business-premises-guide, wrongly-borne-tds-refund
+
 def _curly(x):
     if isinstance(x, str):
         return re.sub(r"(?<=\w)'|'(?=\w)", "’", x)

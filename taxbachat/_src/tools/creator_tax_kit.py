@@ -127,7 +127,8 @@ def tools(ui):
         next=[("freelancer-tax-set-aside", "Keep a set-aside ledger for each payment", "en"),
               ("foreign-tax-credit-calculator", "Foreign tax credit calculator"),
               ("gst-registration-checker", "Do you need GST registration?"),
-              ("which-itr-form", "Which ITR form?")],
+              ("which-itr-form", "Which ITR form?"),
+              ("freelancer-invoice-maker", "Make an invoice with GST and TDS", "en")],  # round-68 freelancer-invoice-maker
         assume="Information, not advice. Ad revenue and brand fees are taken as business income, at the rupee amounts "
                "credited. Free products are counted at the value you type. Depreciation is on one kind of equipment at "
                "its Appendix I rate. The foreign tax credit is an estimate. The regime that costs less is shown.",

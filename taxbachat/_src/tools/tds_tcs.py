@@ -275,6 +275,7 @@ def tools(ui):
         empty="Choose a payment and enter the amount.",
         out_title="TCS, tax year 2026-27",
         related=["tcs-on-foreign-remittances", "check-ais-and-form-26as", "claim-a-tds-refund"],
+        next=[("lrs-tcs-tracker", "Track several remittances across banks", "en")],  # round-68 lrs-tcs-tracker
         css=css,
         sections=[
             ("The rates for tax year 2026-27", ui.table(

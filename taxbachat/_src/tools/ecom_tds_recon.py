@@ -107,7 +107,8 @@ def tools(ui):
         next=[("ais-matcher", "Match the rest of your AIS"),
               ("missing-tds-chaser", "TDS cut but missing from the AIS? Chase it", "en"),
               ("tds-rate-finder", "TDS rates on other payments"),
-              ("tds-certificate-tracker", "Track your Form No. 131 certificates", "en")],  # round-72 tds-certificate-tracker
+              ("tds-certificate-tracker", "Track your Form No. 131 certificates", "en"),  # round-72 tds-certificate-tracker
+              ("shop-price-margin-calculator", "Set a price that leaves a profit after fees", "en")],  # round-84 shop-price-margin-calculator
         sources=[ACT, PORTAL], verified=VERIFIED,
     )
     return [t]

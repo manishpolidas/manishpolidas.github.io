@@ -125,6 +125,7 @@ def tools(ui):
         ],
         next=[("parents-tax-concierge", "Parents’ tax concierge: their tax and forms"),
               ("family-emergency-tax-file", "Family emergency tax file"),
+              ("nomination-planner", "Which accounts have no nominee?", "en"),  # round-89 nomination-planner
               ("money-arrived-note", "Large sum received? Is it taxed")],
         sources=[("Income Tax Department e-filing portal (PAN–Aadhaar link, returns, notices)",
                   "https://www.incometax.gov.in/iec/foportal/")],

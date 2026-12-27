@@ -1,0 +1,260 @@
+{
+ "page": "nomination-planner/",
+ "fn": "nomination-planner",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose if a nominee"
+   }
+  },
+  {
+   "name": "Example: 60 + 30 = 90; locker has none; one fund nominee fine",
+   "in": {
+    "npk_0": "bank",
+    "nps_0": "yes",
+    "npn_0": "Asha 60, Ravi 30",
+    "npo_0": "tog",
+    "npl_0": "A",
+    "npk_1": "lock",
+    "nps_1": "no",
+    "npn_1": "",
+    "npo_1": "tog",
+    "npl_1": "A",
+    "npk_2": "mf",
+    "nps_2": "yes",
+    "npn_2": "Asha",
+    "npo_2": "tog",
+    "npl_2": "A"
+   },
+   "expect": {
+    "n.total": 3,
+    "n.gaps": 1,
+    "n.fix": 1,
+    "n.look": 0,
+    "table": "~add to 90, not 100"
+   }
+  },
+  {
+   "name": "60 + 40 = 100",
+   "in": {
+    "npk_0": "bank",
+    "nps_0": "yes",
+    "npn_0": "Asha 60%, Ravi (40%)",
+    "npo_0": "tog",
+    "npl_0": "A"
+   },
+   "expect": {
+    "n.fix": 0,
+    "n.look": 0,
+    "n.people": 2,
+    "verdict": "~looks complete",
+    "table": "~Ravi: 40%"
+   }
+  },
+  {
+   "name": "33.33 x 3 = 99.99",
+   "in": {
+    "npk_0": "bank",
+    "nps_0": "yes",
+    "npn_0": "A 33.33, B 33.33, C 33.33",
+    "npo_0": "tog",
+    "npl_0": "A"
+   },
+   "expect": {
+    "n.fix": 1,
+    "table": "~99.99"
+   }
+  },
+  {
+   "name": "33.33 + 33.33 + 33.34 = 100",
+   "in": {
+    "npk_0": "bank",
+    "nps_0": "yes",
+    "npn_0": "A 33.33, B 33.33, C 33.34",
+    "npo_0": "tog",
+    "npl_0": "A"
+   },
+   "expect": {
+    "n.fix": 0
+   }
+  },
+  {
+   "name": "Four in a bank: fine",
+   "in": {
+    "npk_0": "bank",
+    "nps_0": "yes",
+    "npn_0": "A 25, B 25, C 25, D 25",
+    "npo_0": "tog",
+    "npl_0": "A"
+   },
+   "expect": {
+    "n.fix": 0,
+    "n.people": 4
+   }
+  },
+  {
+   "name": "Five in a bank: one too many",
+   "in": {
+    "npk_0": "bank",
+    "nps_0": "yes",
+    "npn_0": "A 20, B 20, C 20, D 20, E 20",
+    "npo_0": "tog",
+    "npl_0": "A"
+   },
+   "expect": {
+    "n.fix": 1,
+    "table": "~most allowed is 4"
+   }
+  },
+  {
+   "name": "Bank, together, no shares: not valid",
+   "in": {
+    "npk_0": "bank",
+    "nps_0": "yes",
+    "npn_0": "Asha, Ravi",
+    "npo_0": "tog",
+    "npl_0": "A"
+   },
+   "expect": {
+    "n.fix": 1
+   }
+  },
+  {
+   "name": "Bank, one after another, no shares: fine",
+   "in": {
+    "npk_0": "bank",
+    "nps_0": "yes",
+    "npn_0": "Asha, Ravi",
+    "npo_0": "ord",
+    "npl_0": "A"
+   },
+   "expect": {
+    "n.fix": 0,
+    "n.look": 0,
+    "table": "~2. Ravi"
+   }
+  },
+  {
+   "name": "One share missing",
+   "in": {
+    "npk_0": "bank",
+    "nps_0": "yes",
+    "npn_0": "Asha 50, Ravi",
+    "npo_0": "tog",
+    "npl_0": "A"
+   },
+   "expect": {
+    "n.fix": 1,
+    "table": "~Give a share for each"
+   }
+  },
+  {
+   "name": "Locker with shares: do not apply",
+   "in": {
+    "npk_0": "lock",
+    "nps_0": "yes",
+    "npn_0": "Asha 50, Ravi 50",
+    "npo_0": "tog",
+    "npl_0": "A"
+   },
+   "expect": {
+    "n.fix": 0,
+    "n.look": 1
+   }
+  },
+  {
+   "name": "Fund: 3 fine, equal split",
+   "in": {
+    "npk_0": "mf",
+    "nps_0": "yes",
+    "npn_0": "A, B, C",
+    "npo_0": "tog",
+    "npl_0": "A"
+   },
+   "expect": {
+    "n.fix": 0,
+    "n.look": 1,
+    "table": "~split equally"
+   }
+  },
+  {
+   "name": "Fund: 4 is too many",
+   "in": {
+    "npk_0": "mf",
+    "nps_0": "yes",
+    "npn_0": "A 25, B 25, C 25, D 25",
+    "npo_0": "tog",
+    "npl_0": "A"
+   },
+   "expect": {
+    "n.fix": 1,
+    "table": "~most allowed is 3"
+   }
+  },
+  {
+   "name": "Insurance: no limit used",
+   "in": {
+    "npk_0": "life",
+    "nps_0": "yes",
+    "npn_0": "A 20, B 20, C 20, D 20, E 20",
+    "npo_0": "tog",
+    "npl_0": "A"
+   },
+   "expect": {
+    "n.fix": 0
+   }
+  },
+  {
+   "name": "Government savings: owner or trustee",
+   "in": {
+    "npk_0": "gov",
+    "nps_0": "yes",
+    "npn_0": "Asha",
+    "npo_0": "tog",
+    "npl_0": "A"
+   },
+   "expect": {
+    "n.look": 1,
+    "table": "~owner or as trustee"
+   }
+  },
+  {
+   "name": "Not sure, and family changed",
+   "in": {
+    "npk_0": "bank",
+    "nps_0": "ns",
+    "npn_0": "",
+    "npo_0": "tog",
+    "npl_0": "A",
+    "npk_1": "bank",
+    "nps_1": "yes",
+    "npn_1": "Asha",
+    "npo_1": "tog",
+    "npl_1": "B",
+    "npc_1": true
+   },
+   "expect": {
+    "n.look": 2,
+    "verdict": "~check 2 accounts"
+   }
+  },
+  {
+   "name": "Names are escaped and left out of the copied text",
+   "in": {
+    "npk_0": "bank",
+    "nps_0": "yes",
+    "npn_0": "<img src=x> 100",
+    "npo_0": "tog",
+    "npl_0": "<b>x"
+   },
+   "expect": {
+    "n.fix": 0,
+    "table": "~&lt;img src=x&gt;",
+    "text": "~Account 1 (Bank account or deposit)"
+   }
+  }
+ ]
+}

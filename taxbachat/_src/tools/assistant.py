@@ -4008,6 +4008,20 @@ Q("late-emi-penalty", "misc", "The bank added penal interest on my late EMI. Is 
   alt=["penal interest on late emi", "bank charged penalty for late emi", "interest on penal charges", "emi late hone par kitna charge", "emi overdue charges too high"],
   kw="penal interest charges penalty late emi overdue bounce delay loan", s=["rbi"], ck="2026-12-27")
 # ---- END round-89 loan-prepayment-charge-checker, loan-penal-charge-checker
+# ---- BEGIN round-89 bank-claim-after-death, nomination-planner (RBI directions; Banking Regulation Act; SEBI circular of 29 May 2026)
+Q("bank-claim-death", "misc", "A parent has died. How do we get the money from the bank?",
+  "We are sorry for your loss. If you are the nominee or the survivor on a joint account, the bank needs a claim form, the death certificate and your ID, whatever the amount. With nobody named, "
+  "the papers depend on the total, a will and any dispute. The bank should pay within 15 days of getting every paper.",
+  tl=["bank-claim-after-death", "legal-heir-share-calculator"],
+  alt=["father died how to claim bank money", "bank account after death without nominee", "bank death claim documents", "papa ke bank account se paise kaise nikale", "locker after death of owner"],
+  kw="bank account death died deceased claim nominee survivor locker succession certificate", s=["rbi"], ck="2026-12-27")
+Q("how-many-nominees", "misc", "How many nominees can I add, and does a nominee own the money?",
+  "A bank account or locker can have up to four, and a demat account or mutual fund up to three. The Reserve Bank’s rules say a bank pays the nominee as a trustee for the legal heirs, so being named "
+  "does not settle who owns the money. Other accounts can differ.",
+  tl=["nomination-planner", "legal-heir-share-calculator"],
+  alt=["how many nominees in bank account", "nominee vs legal heir", "is nominee the owner of money", "nominee kaise jode", "nominee share percentage"],
+  kw="nominee nominees nomination bank locker demat mutual fund share owner heir", s=["rbi"], ck="2026-12-27")
+# ---- END round-89 bank-claim-after-death, nomination-planner
 
 def _curly(x):
     if isinstance(x, str):

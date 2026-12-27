@@ -1912,6 +1912,8 @@
   {"name": "Round-89 bank-complaint-escalation: Reach", "eval": "TLR(\"bank not solving my complaint\",\"bank-complaint\",\"bank-complaint-escalation\")"},
   {"name": "Round-89 credit-card-closure-compensation: Reach", "eval": "TLR(\"bank not closing my credit card\",\"card-not-closed\",\"credit-card-closure-compensation\")"},
   {"name": "Round-89 loan-prepayment-charge-checker: reach", "eval": "A(\"bank asking foreclosure charges to close my loan\",{\"qa\":\"loan-closing-charge\"})"},
-  {"name": "Round-89 loan-penal-charge-checker: reach", "eval": "A(\"bank added penal interest on late emi\",{\"qa\":\"late-emi-penalty\"})"}
+  {"name": "Round-89 loan-penal-charge-checker: reach", "eval": "A(\"bank added penal interest on late emi\",{\"qa\":\"late-emi-penalty\"})"},
+  {"name": "Round-89 bank-claim-after-death: Reach", "eval": "TLR(\"bank account after death without nominee\",\"bank-claim-death\",\"bank-claim-after-death\")"},
+  {"name": "Round-89 nomination-planner: Reach", "eval": "TLR(\"how many nominees in bank account\",\"how-many-nominees\",\"nomination-planner\")"}
  ]
 }

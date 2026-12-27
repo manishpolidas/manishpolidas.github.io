@@ -1,0 +1,293 @@
+{
+ "page": "nri-treaty-paper-pack/",
+ "fn": "nri-treaty-paper-pack",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "No country",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose the country"
+   }
+  },
+  {
+   "name": "Resident in India",
+   "in": {
+    "ctry": "SG",
+    "typ": "int",
+    "pd": "2027-01-15",
+    "trc": "yes",
+    "cf": "2026-04-01",
+    "ct": "2027-03-31",
+    "s_nm": true,
+    "s_st": true,
+    "s_tn": true,
+    "s_ad": true,
+    "s_pr": true,
+    "f41": "yes",
+    "fd": "2026-12-10",
+    "nr": "no"
+   },
+   "expect": {
+    "n.ready": -1,
+    "verdict": "~non-residents"
+   }
+  },
+  {
+   "name": "All in hand: certificate, dates, details, form, PAN ready; only the letter to check",
+   "in": {
+    "ctry": "SG",
+    "typ": "int",
+    "pd": "2027-01-15",
+    "trc": "yes",
+    "cf": "2026-04-01",
+    "ct": "2027-03-31",
+    "s_nm": true,
+    "s_st": true,
+    "s_tn": true,
+    "s_ad": true,
+    "s_pr": true,
+    "f41": "yes",
+    "fd": "2026-12-10"
+   },
+   "expect": {
+    "n.ready": 5,
+    "n.missing": 0,
+    "n.check": 1,
+    "n.covers": 1
+   }
+  },
+  {
+   "name": "Calendar-year certificate, January payment: not covered",
+   "in": {
+    "ctry": "SG",
+    "typ": "int",
+    "pd": "2027-01-15",
+    "trc": "yes",
+    "cf": "2026-01-01",
+    "ct": "2026-12-31",
+    "s_nm": true,
+    "s_st": true,
+    "s_tn": true,
+    "s_ad": true,
+    "s_pr": true,
+    "f41": "yes",
+    "fd": "2026-12-10"
+   },
+   "expect": {
+    "n.covers": 0,
+    "n.missing": 1,
+    "verdict": "~1 paper"
+   }
+  },
+  {
+   "name": "Payment on the last day is covered",
+   "in": {
+    "ctry": "SG",
+    "typ": "int",
+    "pd": "2027-03-31",
+    "trc": "yes",
+    "cf": "2026-04-01",
+    "ct": "2027-03-31",
+    "s_nm": true,
+    "s_st": true,
+    "s_tn": true,
+    "s_ad": true,
+    "s_pr": true,
+    "f41": "yes",
+    "fd": "2026-12-10"
+   },
+   "expect": {
+    "n.covers": 1
+   }
+  },
+  {
+   "name": "No certificate, no form",
+   "in": {
+    "ctry": "US"
+   },
+   "expect": {
+    "n.missing": 2,
+    "sub": "~tax office"
+   }
+  },
+  {
+   "name": "Certificate from a bank",
+   "in": {
+    "ctry": "SG",
+    "typ": "int",
+    "pd": "2027-01-15",
+    "trc": "yes",
+    "cf": "2026-04-01",
+    "ct": "2027-03-31",
+    "s_nm": true,
+    "s_st": true,
+    "s_tn": true,
+    "s_ad": true,
+    "s_pr": true,
+    "f41": "yes",
+    "fd": "2026-12-10",
+    "by": "prv"
+   },
+   "expect": {
+    "n.missing": 1,
+    "sub": "~government"
+   }
+  },
+  {
+   "name": "Form filed on 3 December 2026: check with the payer",
+   "in": {
+    "ctry": "SG",
+    "typ": "int",
+    "pd": "2027-01-15",
+    "trc": "yes",
+    "cf": "2026-04-01",
+    "ct": "2027-03-31",
+    "s_nm": true,
+    "s_st": true,
+    "s_tn": true,
+    "s_ad": true,
+    "s_pr": true,
+    "f41": "yes",
+    "fd": "2026-12-03"
+   },
+   "expect": {
+    "n.missing": 0,
+    "n.check": 2
+   }
+  },
+  {
+   "name": "Filed on the day of the change",
+   "in": {
+    "ctry": "SG",
+    "typ": "int",
+    "pd": "2027-01-15",
+    "trc": "yes",
+    "cf": "2026-04-01",
+    "ct": "2027-03-31",
+    "s_nm": true,
+    "s_st": true,
+    "s_tn": true,
+    "s_ad": true,
+    "s_pr": true,
+    "f41": "yes",
+    "fd": "2026-12-04"
+   },
+   "expect": {
+    "n.check": 1
+   }
+  },
+  {
+   "name": "Older investment: Form 41A",
+   "in": {
+    "ctry": "SG",
+    "typ": "old",
+    "pd": "2027-01-15",
+    "trc": "yes",
+    "cf": "2026-04-01",
+    "ct": "2027-03-31",
+    "s_nm": true,
+    "s_st": true,
+    "s_tn": true,
+    "s_ad": true,
+    "s_pr": true,
+    "f41": "no",
+    "fd": "2026-12-10"
+   },
+   "expect": {
+    "n.missing": 1,
+    "sub": "~Form 41A"
+   }
+  },
+  {
+   "name": "Later investment: extra papers",
+   "in": {
+    "ctry": "SG",
+    "typ": "new",
+    "pd": "2027-01-15",
+    "trc": "yes",
+    "cf": "2026-04-01",
+    "ct": "2027-03-31",
+    "s_nm": true,
+    "s_st": true,
+    "s_tn": true,
+    "s_ad": true,
+    "s_pr": true,
+    "f41": "yes",
+    "fd": "2026-12-10"
+   },
+   "expect": {
+    "n.check": 2
+   }
+  },
+  {
+   "name": "No PAN",
+   "in": {
+    "ctry": "SG",
+    "typ": "int",
+    "pd": "2027-01-15",
+    "trc": "yes",
+    "cf": "2026-04-01",
+    "ct": "2027-03-31",
+    "s_nm": true,
+    "s_st": true,
+    "s_tn": true,
+    "s_ad": true,
+    "s_pr": true,
+    "f41": "yes",
+    "fd": "2026-12-10",
+    "pan": "no"
+   },
+   "expect": {
+    "n.ready": 4,
+    "n.check": 2
+   }
+  },
+  {
+   "name": "Dates reversed",
+   "in": {
+    "ctry": "SG",
+    "typ": "int",
+    "pd": "2027-01-15",
+    "trc": "yes",
+    "cf": "2027-03-31",
+    "ct": "2026-04-01",
+    "s_nm": true,
+    "s_st": true,
+    "s_tn": true,
+    "s_ad": true,
+    "s_pr": true,
+    "f41": "yes",
+    "fd": "2026-12-10"
+   },
+   "expect": {
+    "n.covers": -1,
+    "n.check": 2,
+    "n.missing": 0
+   }
+  },
+  {
+   "name": "Name is escaped in the summary",
+   "in": {
+    "ctry": "SG",
+    "typ": "int",
+    "pd": "2027-01-15",
+    "trc": "yes",
+    "cf": "2026-04-01",
+    "ct": "2027-03-31",
+    "s_nm": true,
+    "s_st": true,
+    "s_tn": true,
+    "s_ad": true,
+    "s_pr": true,
+    "f41": "yes",
+    "fd": "2026-12-10",
+    "nm": "<i>x</i>"
+   },
+   "expect": {
+    "html": "~&lt;i&gt;x"
+   }
+  }
+ ]
+}

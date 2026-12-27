@@ -112,7 +112,8 @@ def tools(ui):
             ])),
         ],
         related=["nri-no-return-if-only-investment-income", "nri-special-20-percent-regime", "claim-a-tds-refund"],
-        next=[("nri-income-tax-calculator", "All your Indian income: NRI tax for the year", "en"),
+        next=[("nri-treaty-paper-pack", "Payer wants treaty papers? Check what is missing", "en"),  # round-78 nri-treaty-paper-pack
+              ("nri-income-tax-calculator", "All your Indian income: NRI tax for the year", "en"),
               ("nri-special-regime-compare", "Compare the NRI special regime", "en"),
               ("must-i-file-itr-checker", "Other reasons you may have to file")],
         sources=[ACT, FA, RULES], verified=VERIFIED,

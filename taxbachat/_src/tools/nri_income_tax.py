@@ -102,6 +102,7 @@ def tools(ui):
         related=["nri-no-return-if-only-investment-income", "nri-special-20-percent-regime", "dtaa-relief-and-foreign-tax-credit"],
         next=[("residential-status-calculator", "Check your residential status"),
               ("nri-special-regime-compare", "Investment income only? Compare the NRI special regime"),
+              ("nri-treaty-paper-pack", "Payer wants treaty papers? Check what is missing", "en"),  # round-78 nri-treaty-paper-pack
               ("nri-need-i-file-on-investments", "Only interest, dividends or gains? See if you must file", "en"),  # round-77 nri-need-i-file-on-investments
               ("nri-share-fund-tax-calculator", "NRI tax on shares and mutual funds"),
               ("nri-exempt-securities-checker", "Sold bonds or GDRs abroad or in GIFT City? Check if exempt", "en")], # round-78 nri-exempt-securities-checker

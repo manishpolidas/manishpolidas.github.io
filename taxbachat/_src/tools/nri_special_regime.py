@@ -225,7 +225,8 @@ def tools(ui):
         out_title="Special rules vs normal rules",
         related=["nri-special-20-percent-regime", "nri-no-return-if-only-investment-income",
                  "ltcg-exemption-on-shares", "dtaa-relief-and-foreign-tax-credit"],
-        next=[("nri-reinvest-within-six-months", "Reinvested the sale price? Each investment’s dates and lock", "en"),  # round-77 nri-reinvest-within-six-months
+        next=[("returning-nri-continue-concession", "Moving back? See if the NRI rate can continue", "en"),  # round-78 returning-nri-continue-concession
+              ("nri-reinvest-within-six-months", "Reinvested the sale price? Each investment’s dates and lock", "en"),  # round-77 nri-reinvest-within-six-months
               ("nri-share-fund-tax-calculator", "NRI tax on shares and mutual funds"),
               ("residential-status-calculator", "Check your residential status"),
               ("nre-nro-calculator", "NRE or NRO account"),

@@ -1,0 +1,178 @@
+{
+ "page": "returning-nri-continue-concession/",
+ "fn": "returning-nri-continue-concession",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the year"
+   }
+  },
+  {
+   "name": "Example: 3,00,000 at 20% not 30%: 3,00,000 x 10% x 1.04 = 31,200 saved",
+   "in": {
+    "ai_1": "300000",
+    "oth": "3000000"
+   },
+   "expect": {
+    "n.can": 1,
+    "n.inc": 300000,
+    "n.save": 31200,
+    "n.draft": 1,
+    "html": "~217(1)"
+   }
+  },
+  {
+   "name": "No other income: 3,00,000 x 20% x 1.04 = 62,400, no basic exemption, against nil at slab rates",
+   "in": {
+    "ai_1": "300000"
+   },
+   "expect": {
+    "n.plain": 0,
+    "n.kept": 62400,
+    "n.save": -62400,
+    "verdict": "~slab rates cost less"
+   }
+  },
+  {
+   "name": "Other income 10,00,000: slabs on 13,00,000 are 78,000; 40,000 + 60,000 with cess is 1,04,000",
+   "in": {
+    "ai_1": "300000",
+    "oth": "1000000"
+   },
+   "expect": {
+    "n.plain": 78000,
+    "n.kept": 104000,
+    "n.save": -26000
+   }
+  },
+  {
+   "name": "Indian shares are left out",
+   "in": {
+    "ai_1": "300000",
+    "ak_1": "sh",
+    "oth": "3000000"
+   },
+   "expect": {
+    "n.can": 0,
+    "n.inc": 0,
+    "n.draft": 0,
+    "verdict": "~None of this"
+   }
+  },
+  {
+   "name": "Rupee money: no",
+   "in": {
+    "ai_1": "300000",
+    "af_1": "no"
+   },
+   "expect": {
+    "n.can": 0
+   }
+  },
+  {
+   "name": "Bought after return: unclear, left at slab",
+   "in": {
+    "ai_1": "300000",
+    "aw_1": "res"
+   },
+   "expect": {
+    "n.can": 0,
+    "verdict": "~not clear"
+   }
+  },
+  {
+   "name": "Cashed the day before the first resident year: no",
+   "in": {
+    "ai_1": "300000",
+    "ax_1": "2026-03-31"
+   },
+   "expect": {
+    "n.can": 0
+   }
+  },
+  {
+   "name": "Cashed in that year: until then",
+   "in": {
+    "ai_1": "300000",
+    "ax_1": "2026-04-01"
+   },
+   "expect": {
+    "n.can": 1,
+    "notes": "~up to the date"
+   }
+  },
+  {
+   "name": "Two assets, one qualifies",
+   "in": {
+    "ai_1": "300000",
+    "ak_2": "sh",
+    "ai_2": "200000",
+    "oth": "3000000"
+   },
+   "expect": {
+    "n.inc": 300000,
+    "n.rest": 200000,
+    "n.save": 31200
+   }
+  },
+  {
+   "name": "Never a non-resident Indian",
+   "in": {
+    "ai_1": "300000",
+    "was": "no"
+   },
+   "expect": {
+    "n.can": 0,
+    "n.draft": 0
+   }
+  },
+  {
+   "name": "Return filed without it: no draft",
+   "in": {
+    "ai_1": "300000",
+    "dec": "miss"
+   },
+   "expect": {
+    "n.draft": 0,
+    "verdict": "~may be lost"
+   }
+  },
+  {
+   "name": "Already declared: no draft",
+   "in": {
+    "ai_1": "300000",
+    "dec": "done",
+    "oth": "3000000"
+   },
+   "expect": {
+    "n.draft": 0,
+    "n.save": 31200
+   }
+  },
+  {
+   "name": "First resident year under the old Act",
+   "in": {
+    "ai_1": "300000",
+    "yr": "2025"
+   },
+   "expect": {
+    "n.draft": 0,
+    "notes": "~115H"
+   }
+  },
+  {
+   "name": "Asset name is escaped in the draft",
+   "in": {
+    "ai_1": "300000",
+    "an_1": "<b>x</b>"
+   },
+   "expect": {
+    "html": "~&lt;b&gt;x"
+   }
+  }
+ ]
+}

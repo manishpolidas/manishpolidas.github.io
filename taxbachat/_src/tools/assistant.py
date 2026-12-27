@@ -2744,6 +2744,29 @@ Q("debentures-to-shares-cost", "invest", "My debentures or preference shares wer
   kw="convertible debenture bond preference share ccd ccps ocd conversion converted equity cost holding period 47(x) 47(xb) 70(1)(z) 49(2a) 8aa",
   s=["itd"], ck="2026-12-27")
 # ---- END round-78 mutual-fund-merger-cost-calculator, convertible-to-shares-cost-calculator
+# ---- BEGIN round-78 returning-nri-continue-concession (section 217(1) of the 2025 Act, old 115H; Finance Act, 2026 section 60)
+Q("nri-rate-after-return", "nri", "I became resident in India. Can the 20% NRI rate continue on my deposits and bonds?",
+  "For some assets, if you ask. Section 217(1) (old 115H) lets a former non-resident Indian keep the special rate on income from "
+  "company deposits (not private companies), their debentures and central government securities bought with foreign currency. Shares in "
+  "an Indian company are left out. You give the Assessing Officer a written declaration along with your return for the first year you are "
+  "resident, and it runs until you sell or cash the asset. Compare first: 20% from the first rupee can cost more than your slab rate.",
+  br=["nri-special-20-percent-regime"], tl=["returning-nri-continue-concession", "nri-special-regime-compare"],
+  alt=["115h declaration", "section 115h", "nri rate after becoming resident", "continue 115e after return to india",
+       "section 217 declaration resident"],
+  kw="115h 217(1) declaration became resident continue nri concession foreign exchange asset deposits debentures",
+  s=["itd"], ck="2026-12-27")
+# ---- END round-78 returning-nri-continue-concession
+# ---- BEGIN round-78 nri-treaty-paper-pack (section 159(8) of the 2025 Act; rule 75, Forms 41 and 41A)
+Q("nri-treaty-papers", "nri", "The bank wants treaty documents before it deducts less TDS. Which papers do I need?",
+  "A tax residence certificate from the government of the country you live in, covering the payment date, and Form 41 (it replaced Form "
+  "10F) filed on the e-filing portal: section 159(8) and rule 75. Payers often also ask for a letter that you have no fixed place of business in India. "
+  "The rule and form are reported to have changed on 4 December 2026, with a new Form 41A for gains on investments made before "
+  "April 2017, so go by what the portal shows you.",
+  br=["dtaa-relief-and-foreign-tax-credit"], tl=["nri-treaty-paper-pack", "dtaa-benefit-checker"],
+  alt=["trc and form 41 checklist", "form 41a", "treaty documents for payer", "no pe declaration", "papers for lower tds nri"],
+  kw="treaty documents payer trc residence certificate form 41 41a checklist no pe letter",
+  s=["itd"], ck="2026-12-27")
+# ---- END round-78 nri-treaty-paper-pack
 
 def _curly(x):
     if isinstance(x, str):

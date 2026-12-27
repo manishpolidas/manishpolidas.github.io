@@ -4078,6 +4078,20 @@ Q("new-baby-steps", "family", "We had a baby. What money things should we do, an
   alt=["had a baby what money things to do", "new baby financial checklist", "newborn baby savings plan", "bachcha hua paise ka kya kare", "baby on the way money planning"],
   kw="new baby newborn born birth child checklist steps savings insurance leave", s=["pib"], ck="2026-12-27")
 # ---- END round-90 first-job-path, new-baby-path
+# ---- BEGIN round-91 gold-at-home-checker, marriage-path (PIB release of 1 December 2016, relid 154754; section 92 of the 2025 Act)
+Q("gold-at-home", "money", "How much gold can I keep at home?",
+  "As much as you can explain: there is no legal limit. The 500, 250 and 100 gram figures are only what officers do not seize in a search, from a 2016 release. "
+  "They are not a limit and not proof of source. Keep bills, wills and gift lists.",
+  tl=["gold-at-home-checker", "unexplained-cash-tax-calculator"],
+  alt=["gold limit at home", "how much gold without bill", "500 gram gold rule married woman", "ghar me kitna sona rakh sakte hai", "gold in locker limit"],
+  kw="gold jewellery home locker limit grams bill seize search keep sona", s=["pib"], ck="2026-12-27")
+Q("getting-married-steps", "family", "We are getting married. What money things should we do, and in what order?",
+  "Set a budget, keep a gift list and bills for gold, then update health cover, nominees and any changed name. Gifts at your own wedding are tax-free. "
+  "Enter the date to get one list and see which gifts are taxed.",
+  tl=["marriage-path", "marriage-expense-planner"],
+  alt=["getting married what to do money", "marriage financial checklist", "newly married money steps", "shaadi ke baad paise ka kya kare", "nominee and name change after marriage"],
+  kw="getting married marriage wedding checklist steps newly couple nominee name gifts order", s=["itd"], ck="2026-12-27")
+# ---- END round-91 gold-at-home-checker, marriage-path
 
 def _curly(x):
     if isinstance(x, str):

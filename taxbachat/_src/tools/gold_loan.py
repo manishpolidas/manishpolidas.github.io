@@ -78,6 +78,7 @@ def tools(ui):
         out_title="Your gold loan",
         small="Information, not advice. Not connected with the RBI or any lender. The gold price and interest rate are the ones you typed.",
         next=[("personal-loan-true-cost-calculator", "Compare a personal loan, with all its fees"),
+              ("gold-at-home-checker", "How much gold can I keep at home? Papers to keep", "en"),  # round-91
               ("fd-break-or-loan-calculator", "Have an FD too? Break it or borrow on it"),
               ("debt-payoff-planner", "Several loans? See which to clear first"),
               ("gold-tax-calculator", "Selling the gold instead? The tax on it"),

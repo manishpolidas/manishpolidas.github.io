@@ -1,0 +1,167 @@
+{
+ "page": "gold-at-home-checker/",
+ "fn": "gold-at-home-checker",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the weight"
+   }
+  },
+  {
+   "name": "Example: 200 + 250 + 100 = 550 with papers, 150 left; 650 of jewellery against 500 + 250 + 100 = 850",
+   "in": {
+    "tot": 700,
+    "bar": 50,
+    "bill": 200,
+    "inh": 250,
+    "gift": 100,
+    "mw": 1,
+    "uw": 1,
+    "men": 1
+   },
+   "expect": {
+    "n.need": 150,
+    "n.docs": 550,
+    "n.qty": 850,
+    "n.jewel": 650,
+    "n.over": 0,
+    "verdict": "~150 grams",
+    "sub": "~no limit",
+    "hint": "~does not prove"
+   }
+  },
+  {
+   "name": "Exactly 500 for one married woman: within",
+   "in": {
+    "tot": 500,
+    "mw": 1
+   },
+   "expect": {
+    "n.over": 0,
+    "n.need": 500,
+    "hint": "~is within"
+   }
+  },
+  {
+   "name": "500.5: half a gram above, and no limit is broken",
+   "in": {
+    "tot": 500.5,
+    "mw": 1
+   },
+   "expect": {
+    "n.over": 0.5,
+    "hint": "~breaks no limit"
+   }
+  },
+  {
+   "name": "Unmarried woman 250.01: 0.01 above",
+   "in": {
+    "tot": 250.01,
+    "uw": 1
+   },
+   "expect": {
+    "n.qty": 250,
+    "n.over": 0.01
+   }
+  },
+  {
+   "name": "Man, exactly 100",
+   "in": {
+    "tot": 100,
+    "men": 1
+   },
+   "expect": {
+    "n.qty": 100,
+    "n.over": 0
+   }
+  },
+  {
+   "name": "Two men and two married women: 1,200; 1,500 is 300 above",
+   "in": {
+    "tot": 1500,
+    "bill": 1500,
+    "mw": 2,
+    "men": 2
+   },
+   "expect": {
+    "n.qty": 1200,
+    "n.over": 300,
+    "n.need": 0,
+    "verdict": "~All"
+   }
+  },
+  {
+   "name": "Coins only: nothing to compare",
+   "in": {
+    "tot": 80,
+    "bar": 80,
+    "men": 1
+   },
+   "expect": {
+    "n.jewel": 0,
+    "n.over": 0,
+    "n.need": 80,
+    "hint": ""
+   }
+  },
+  {
+   "name": "Nobody entered: no comparison",
+   "in": {
+    "tot": 900
+   },
+   "expect": {
+    "n.qty": 0,
+    "n.over": 0,
+    "hint": ""
+   }
+  },
+  {
+   "name": "Papers for more than the total",
+   "in": {
+    "tot": 100,
+    "bill": 60,
+    "inh": 41
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~more than the total"
+   }
+  },
+  {
+   "name": "Papers for exactly the total",
+   "in": {
+    "tot": 100,
+    "bill": 60,
+    "inh": 40
+   },
+   "expect": {
+    "n.need": 0
+   }
+  },
+  {
+   "name": "Coins heavier than the total",
+   "in": {
+    "tot": 100,
+    "bar": 101
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~coins and bars"
+   }
+  },
+  {
+   "name": "Decimals add up cleanly: 0.1 + 0.2 of 0.3",
+   "in": {
+    "tot": 0.3,
+    "bill": 0.1,
+    "inh": 0.2
+   },
+   "expect": {
+    "n.need": 0
+   }
+  }
+ ]
+}

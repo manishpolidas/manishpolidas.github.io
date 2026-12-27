@@ -188,6 +188,7 @@ def tools(ui):
         keywords=["wedding", "marriage", "wedding budget", "wedding gifts", "shaadi", "gift list", "jewellery"],
         h1="Marriage expense planner",
         lede="List the costs at today’s prices and the date. See the budget at that date, the monthly saving, and what the tax rules say about the gifts.",
+        next=[("marriage-path", "Getting married? The money steps, in order", "en"), ("gold-at-home-checker", "Gold at home: what to record", "en")],  # round-91
         form=wform, script="t/plx-wed.js", scripts=["t/plx-common.js"], css=CSS,
         example={"venue": "500000", "food": "400000", "clothes": "200000", "jewel": "300000", "travel": "100000", "other": "100000", "years": "2"},
         empty="Enter your wedding costs to see the budget and the monthly saving.",

@@ -3517,6 +3517,21 @@ Q("monthly-interest-meaning", "misc", "What does 2 rupees per month interest mea
   alt=["2 rupees interest per month", "2 rupees per hundred per month", "convert monthly interest to yearly", "daily interest rate to yearly"],
   kw="rupees per hundred month interest yearly rate daily paise simple compound byaj", s=["rbi"], ck="2026-12-27")
 # ---- END round-84 debt-payoff-planner, monthly-interest-rate-converter
+# ---- BEGIN round-84 flat-area-price-comparer, rent-split-and-shared-expense-calculator (everyday money, no tax rule)
+Q("flat-carpet-price", "money", "Carpet area or super built-up area: which flat is cheaper?",
+  "Compare them on carpet area, the space inside the flat that you can use. For each flat add the price, any GST, parking and other charges, "
+  "stamp duty and registration, then divide by the carpet area. The lower figure gives you more space for the money. A low rate quoted on super "
+  "built-up area can turn out dearer.",
+  tl=["flat-area-price-comparer", "rent-vs-buy-calculator"],
+  alt=["carpet area vs super built up area", "which flat is cheaper", "price per sq ft carpet area", "compare two flats", "loading on carpet area"],
+  kw="flat apartment carpet super built-up area loading price sq ft square foot compare cheaper", s=["itd"], ck="2026-12-27")
+Q("split-rent-flatmates", "money", "How do we split rent and bills between flatmates?",
+  "A common way is rent by room size, electricity and food by the days each person stayed, and Wi-Fi equally. Take what each person has paid "
+  "from their fair share: whoever has paid less pays whoever has paid more. What you agreed together comes first.",
+  tl=["rent-split-and-shared-expense-calculator", "hra-calculator"],
+  alt=["split rent with roommates", "split bills with flatmates", "who owes whom flat expenses", "divide rent by room size", "settle up shared expenses"],
+  kw="split divide share rent bills flatmates roommates room size days settle owe expenses", s=["itd"], ck="2026-12-27")
+# ---- END round-84 flat-area-price-comparer, rent-split-and-shared-expense-calculator
 
 def _curly(x):
     if isinstance(x, str):

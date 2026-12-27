@@ -1,0 +1,216 @@
+{
+ "page": "flat-area-price-comparer/",
+ "fn": "flat-area-price-comparer",
+ "tol": 0.5,
+ "cases": [
+  {
+   "name": "Page example: 72L + 3.6L + 4L + 0.4L + 4L = 84L / 800 = 10,500; 66L + 2L + 4L = 72L / 750 = 9,600; Flat 1 extra 84L - 9,600 x 800 = 7.2L",
+   "in": {
+    "a_pm": "sqft",
+    "a_price": 6000,
+    "a_area": 1200,
+    "a_cpt": 800,
+    "a_gst": 5,
+    "a_chg": 400000,
+    "a_cgst": 10,
+    "a_reg": 400000,
+    "b_price": 6600000,
+    "b_bas": "cpt",
+    "b_area": 750,
+    "b_chg": 200000,
+    "b_reg": 400000
+   },
+   "expect": {
+    "n.count": 2,
+    "n.best": 2,
+    "n.low": 2,
+    "n.rate": [
+     10500,
+     9600
+    ],
+    "n.total": [
+     8400000,
+     7200000
+    ],
+    "n.extra": [
+     720000,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Three flats: Flat 3 1,000 with 25% loading is 800 carpet; 80L + 4L + 4L = 88L / 800 = 11,000",
+   "in": {
+    "a_pm": "sqft",
+    "a_price": 6000,
+    "a_area": 1200,
+    "a_cpt": 800,
+    "a_gst": 5,
+    "a_chg": 400000,
+    "a_cgst": 10,
+    "a_reg": 400000,
+    "b_price": 6600000,
+    "b_bas": "cpt",
+    "b_area": 750,
+    "b_chg": 200000,
+    "b_reg": 400000,
+    "c_pm": "sqft",
+    "c_price": 8000,
+    "c_area": 1000,
+    "c_load": 25,
+    "c_gst": 5,
+    "c_reg": 400000
+   },
+   "expect": {
+    "n.count": 3,
+    "n.best": 2,
+    "n.rate": [
+     10500,
+     9600,
+     11000
+    ],
+    "n.cpt": [
+     800,
+     750,
+     800
+    ],
+    "n.extra": [
+     720000,
+     0,
+     1120000
+    ]
+   }
+  },
+  {
+   "name": "No GST and no charges (all zero): 50L / 500 = 10,000 against 60L / 750 = 8,000; Flat 1 has the lowest total, Flat 2 the lowest rate",
+   "in": {
+    "a_price": 5000000,
+    "a_cpt": 500,
+    "b_price": 6000000,
+    "b_cpt": 750
+   },
+   "expect": {
+    "n.best": 2,
+    "n.low": 1,
+    "n.rate": [
+     10000,
+     8000
+    ],
+    "n.extra": [
+     1000000,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Same real price: 40L / 500 and 48L / 600 are both 8,000",
+   "in": {
+    "a_price": 4000000,
+    "a_cpt": 500,
+    "b_price": 4800000,
+    "b_cpt": 600
+   },
+   "expect": {
+    "n.tie": 1,
+    "n.rate": [
+     8000,
+     8000
+    ]
+   }
+  },
+  {
+   "name": "One flat only: its own real price, 84L / 800",
+   "in": {
+    "a_pm": "sqft",
+    "a_price": 6000,
+    "a_area": 1200,
+    "a_cpt": 800,
+    "a_gst": 5,
+    "a_chg": 400000,
+    "a_cgst": 10,
+    "a_reg": 400000
+   },
+   "expect": {
+    "n.count": 1,
+    "n.rate": [
+     10500
+    ]
+   }
+  },
+  {
+   "name": "A half-filled second flat is left out",
+   "in": {
+    "a_pm": "sqft",
+    "a_price": 6000,
+    "a_area": 1200,
+    "a_cpt": 800,
+    "a_gst": 5,
+    "a_chg": 400000,
+    "a_cgst": 10,
+    "a_reg": 400000,
+    "b_price": 5000000
+   },
+   "expect": {
+    "n.count": 1,
+    "n.best": 1
+   }
+  },
+  {
+   "name": "Zero loading: carpet equals the quoted area, 30L / 600 = 5,000",
+   "in": {
+    "a_price": 3000000,
+    "a_area": 600,
+    "a_load": 0
+   },
+   "expect": {
+    "n.cpt": [
+     600
+    ],
+    "n.rate": [
+     5000
+    ]
+   }
+  },
+  {
+   "name": "Impossible: carpet area above super built-up",
+   "in": {
+    "a_price": 5000000,
+    "a_area": 800,
+    "a_cpt": 900
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Impossible: GST typed in rupees",
+   "in": {
+    "a_price": 5000000,
+    "a_cpt": 500,
+    "a_gst": 250000
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Impossible: quoted area marked carpet but a different carpet area given",
+   "in": {
+    "a_price": 5000000,
+    "a_bas": "cpt",
+    "a_area": 900,
+    "a_cpt": 700
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Nothing typed",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

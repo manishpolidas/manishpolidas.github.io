@@ -60,7 +60,9 @@ def tools(ui):
         next=[("home-loan-tax-calculator", "Tax benefit on the home loan"), ("emi-calculator", "The EMI and the schedule"),
               ("rent-vs-buy-calculator", "Rent or buy?"),
               ("income-proof-pack", "Income proof pack for the lender", "en"),  # round-67 income-proof-pack
-              ("debt-payoff-planner", "Other loans too? See which to close first", "en")],  # round-84 debt-payoff-planner
+              ("debt-payoff-planner", "Other loans too? See which to close first", "en"),  # round-84 debt-payoff-planner
+              ("flat-area-price-comparer", "Compare flats by their real price", "en"),  # round-84 flat-area-price-comparer
+              ("income-proof-pack", "Income proof pack for the lender", "en")],  # round-67 income-proof-pack
         assume="Interest is worked monthly on the reducing balance. This is an estimate, not a sanction: lenders also look at "
                "credit history, job, age and the property, and set their own EMI-to-income limit.",
         sections=[

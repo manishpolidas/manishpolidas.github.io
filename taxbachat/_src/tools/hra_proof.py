@@ -154,6 +154,7 @@ def tools(ui):
         next=[("hra-calculator", "Work out your tax-free HRA"),
               ("rent-receipt-generator", "Make rent receipts for the missing months"),
               ("rent-tds-calculator", "Check TDS on rent above ₹50,000 a month"),
+              ("rent-split-and-shared-expense-calculator", "Share the flat? Split the rent and bills", "en"),  # round-84 rent-split-and-shared-expense-calculator
               ("bank-statement-tax-sifter", "Sift the rest of your bank statement")],
         sources=[RULES, ACT], verified=VERIFIED, who=["salaried", "tenant"],
     )

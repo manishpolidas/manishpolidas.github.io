@@ -1,0 +1,16 @@
+{
+ "page": "tonnage-tax-calculator/",
+ "fn": "tonnage-tax-calculator",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the net tonnage"}},
+  {"name": "Example: 12,345 tons rounds to 12,300: 5,470 + 42 x 23 = 6,436 a day x 365 = 23,49,140; 30,000 tons: 11,770 + 29 x 50 = 13,220 x 200 days = 26,44,000; total 49,93,140; tax 25% x 1.04 = 12,98,216. Normal: 4,00,00,000 x 25% x 1.07 x 1.04 = 1,11,28,000",
+   "in": {"nt_1": "12345", "nt_2": "30000", "days_2": "200", "rt": "s", "prof": "40000000"},
+   "expect": {"n.ti": 4993140, "n.tax": 1298216, "n.normal": 11128000, "n.saving": 9829784, "n.reserve": 8000000, "verdict": "~₹49,93,140"}},
+  {"name": "800 tons, 100 days, 50% share: 70 x 8 = 560 x 100 x 50% = 28,000", "in": {"nt_1": "800", "days_1": "100", "pct_1": "50"}, "expect": {"n.ti": 28000, "sub": "~Enter the shipping profit"}},
+  {"name": "1,050 tons rounds up to 1,100: 700 + 53 = 753 x 10 days = 7,530", "in": {"nt_1": "1050", "days_1": "10"}, "expect": {"n.ti": 7530}},
+  {"name": "1,049.9 tons: kilograms ignored, 1,049 rounds down to 1,000: 700 x 10 = 7,000", "in": {"nt_1": "1049.9", "days_1": "10"}, "expect": {"n.ti": 7000}},
+  {"name": "10 tons: not a qualifying ship", "in": {"nt_1": "10"}, "expect": {"n.ti": 0, "notes": "~not a qualifying ship"}},
+  {"name": "Incidental 4,00,000 over 0.25% of 10,00,00,000 = 2,50,000: 1,50,000 taxed normally", "in": {"nt_1": "1000", "days_1": "10", "turn": "100000000", "inc": "400000"}, "expect": {"n.ti": 7000, "n.excess": 150000}},
+  {"name": "Larger company at 30%: tonnage income 7,000 x 30% x 1.04 = 2,184", "in": {"nt_1": "1000", "days_1": "10", "rt": "b"}, "expect": {"n.tax": 2184}}
+ ]
+}

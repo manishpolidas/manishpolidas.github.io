@@ -1,0 +1,19 @@
+{
+ "page": "tds-not-deducted-expense-disallowance/",
+ "fn": "tds-not-deducted-expense-disallowance",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Add a cost"}},
+  {"name": "Example: 30% of 6L + 30% of 4L = 3L; x 31.2% = 93,600. Interest: fees 3 x 1% x 20,000 = 600 plus Feb-May 4 x 1.5% = 1,200; contractor Sep-Jul 11 x 1% x 8,000 = 880", "in": {"kind_1": "rent", "amt_1": 600000, "res_1": "r", "tds_1": 60000, "due_1": "2026-08-10", "kind_2": "prof", "amt_2": 200000, "res_2": "r", "tds_2": 20000, "due_2": "2026-12-15", "ded_2": "2027-02-10", "paid_2": "2027-05-20", "kind_3": "contr", "amt_3": 400000, "res_3": "r", "tds_3": 8000, "due_3": "2026-09-30", "payee_3": "2027-07-25", "rdue": "oct", "ent": "firm", "inc": 2000000}, "expect": {"n.dis": 300000, "n.tax": 93600, "n.open": 180000, "n.back": 120000, "n.alt": 120000, "n.interest": 2680}},
+  {"name": "Non-resident, deducted June 2027, paid July: all of it, back in 2027-28, other reading shown", "in": {"rdue": "oct", "amt_1": 300000, "res_1": "n", "due_1": "2026-11-05", "ded_1": "2027-06-10", "paid_1": "2027-07-05"}, "expect": {"n.dis": 300000, "n.back": 300000, "n.alt": 300000, "n.tax": -1, "hint": "~another reading", "notes": "~taxable income"}},
+  {"name": "Deducted in the year, paid on the due date: nothing lost", "in": {"rdue": "oct", "amt_1": 100000, "due_1": "2027-03-10", "ded_1": "2027-03-10", "paid_1": "2027-10-31"}, "expect": {"n.dis": 0, "verdict": "~Nothing"}},
+  {"name": "Paid a day after the due date: 30%, no other reading", "in": {"rdue": "oct", "amt_1": 100000, "due_1": "2027-03-10", "ded_1": "2027-03-10", "paid_1": "2027-11-01"}, "expect": {"n.dis": 30000, "n.back": 30000, "n.alt": 0}},
+  {"name": "August due date: the same October deposit is late", "in": {"rdue": "aug", "amt_1": 100000, "due_1": "2027-03-10", "ded_1": "2027-03-10", "paid_1": "2027-10-31"}, "expect": {"n.dis": 30000}},
+  {"name": "Deposited without deducting, in the year: treated as deducted then", "in": {"rdue": "oct", "amt_1": 100000, "due_1": "2026-06-10", "paid_1": "2027-03-31"}, "expect": {"n.dis": 0, "notes": "~never deducted"}},
+  {"name": "Same dates as the relief page example: 6,000", "in": {"rdue": "oct", "amt_1": 500000, "tds_1": 50000, "due_1": "2026-08-28", "payee_1": "2027-07-25"}, "expect": {"n.interest": 6000, "n.dis": 150000}},
+  {"name": "Payee date inside the tax year", "in": {"rdue": "oct", "amt_1": 500000, "due_1": "2026-08-28", "payee_1": "2027-02-25"}, "expect": {"empty": true, "emptySub": "~filed only after 31 March 2027"}},
+  {"name": "A cost of another year", "in": {"rdue": "oct", "amt_1": 500000, "due_1": "2027-04-28"}, "expect": {"empty": true, "emptySub": "~only costs of 2026-27"}},
+  {"name": "Deposit before deduction", "in": {"rdue": "oct", "amt_1": 500000, "due_1": "2026-04-28", "ded_1": "2026-06-01", "paid_1": "2026-05-01"}, "expect": {"empty": true, "emptySub": "~on or after"}},
+  {"name": "Interest agrees with the TDS late interest calculator and its months", "eval": "(function(){var r=TB.calc['tds-late-interest-fee-calculator']({amt:50000,_given:{amt:true},due_on:'2026-08-28',st:'none',payee:'2027-07-25',paid_on:'2027-12-15',form:'140',mc:'cal'});return r.n.intA===6000||String(r.n&&r.n.intA)})()"}
+ ]
+}

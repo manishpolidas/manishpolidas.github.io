@@ -1771,6 +1771,25 @@ Q("old-advance-cost", "invest", "I kept a buyer’s advance years ago. Does it r
   kw="old earlier years ago advance kept reduce cost acquisition section 51 81 selling now", s=["itd"])
 # ---- END round-78 stamp-value-dispute-helper, old-advance-kept-cost-adjuster
 
+# ---- BEGIN round-79 tds-not-deducted-expense-disallowance, tds-default-relief-payee-filed (sections 35(b) and 398(2), (3) of the 2025 Act)
+Q("tds-disallowance", "biz", "I paid rent or fees without deducting TDS. Is the expense disallowed?",
+  "Partly, for now. If the TDS was not deducted in the tax year, or not paid by your return’s due date, 30% of a payment to a "
+  "resident is not deductible that year (section 35(b)(i) of the Income-tax Act, 2025, old 40(a)(ia)). For a taxable payment to a "
+  "non-resident it is the whole amount. It comes back in the year the TDS is paid.",
+  tl=["tds-not-deducted-expense-disallowance", "tds-default-relief-payee-filed"],
+  alt=["paid rent without deducting tds expense disallowed", "40(a)(ia) disallowance", "contractor paid without tds expense",
+       "30% disallowance tds", "expense disallowed for tds"],
+  kw="expense disallowed disallowance 30% tds not deducted rent fees contractor 40(a)(ia) 35(b)", s=["itd"])
+Q("tds-default-relief", "biz", "I missed TDS but the payee already paid the tax. Do I still have to pay it?",
+  "Not the TDS itself, if the payee filed a return, counted the amount and paid the tax, and you furnish an accountant’s certificate "
+  "in Form 149 (section 398(2) of the Income-tax Act, 2025, old 201(1)). Interest of 1% a month is still due, up to the date the "
+  "payee filed.",
+  tl=["tds-default-relief-payee-filed", "tds-late-interest-fee-calculator"],
+  alt=["tds not deducted but payee has paid tax form 149", "form 26a certificate tds", "assessee in default payee filed return",
+       "missed tds payee paid tax"],
+  kw="missed tds payee already paid tax form 149 26a certificate assessee in default relief 398(2) 201(1)", s=["itd"])
+# ---- END round-79 tds-not-deducted-expense-disallowance, tds-default-relief-payee-filed
+
 # ---- BEGIN round-63 unexplained-cash (sections 102 to 106 and 195 of the 2025 Act; Finance Act, 2026 sections 55, 98, 99, 100)
 Q("unexplained-cash", "filing", "How is unexplained cash or a deposit I can’t show a source for taxed?",
   "If you can’t explain the source of a credit, an investment, an asset such as cash or jewellery, or spending, the amount is treated "

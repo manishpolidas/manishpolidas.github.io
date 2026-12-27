@@ -122,6 +122,7 @@ def tools(ui):
                  "business-expenses"],
         next=[("msme-payment-tracker", "Check each micro and small supplier bill"),
               ("business-expense-calculator", "Business expense calculator"),
+              ("tds-not-deducted-expense-disallowance", "Paid a cost without cutting TDS? See how much is disallowed", "en"),  # round-79 tds-not-deducted-expense-disallowance
               ("tax-audit-checker", "Do you need a tax audit?")],
         assume="For a business or profession that keeps books (not presumptive tax) and claims these costs as expenses. "
                "A blank date incurred is taken as a cost of 2026-27; a blank date paid as unpaid today.",

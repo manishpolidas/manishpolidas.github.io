@@ -210,6 +210,7 @@ def tools(ui):
               ("presumptive-tax-calculator", "Compare presumptive tax"),
               ("advance-tax-calculator", "Work out your advance tax"),
               ("unpaid-dues-deduction-checker", "Unpaid taxes, PF, bonus or bank interest? Which count this year", "en"),  # round-65 unpaid-dues-deduction-checker
+              ("tds-not-deducted-expense-disallowance", "Missed TDS on a cost? What is disallowed and when it comes back", "en"),  # round-79 tds-not-deducted-expense-disallowance
               ("preliminary-expenses-writeoff-calculator", "Preliminary expenses: write off set-up costs over five years", "en")],  # round-65 preliminary-expenses-writeoff-calculator
         sources=[ACT, RULES], verified=VERIFIED,
     )

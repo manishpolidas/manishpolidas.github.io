@@ -1,0 +1,17 @@
+{
+ "page": "tds-default-relief-payee-filed/",
+ "fn": "tds-default-relief-payee-filed",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the TDS"}},
+  {"name": "Aug 2026 to Jul 2027 is 12 months, 6,000; to Dec 2027 17 months, 8,500; saved 2,500", "in": {"amt": 50000, "due_on": "2026-08-28", "st": "none", "pret": "yes", "payee": "2027-07-25", "pcnt": "yes", "ptax": "yes", "cert": "yes", "comp": "2027-12-15", "mc": "cal"}, "expect": {"n.ok": 1, "n.rel": 6000, "n.full": 8500, "n.saved": 2500, "verdict": "~not treated as in default", "notes": "~5,500"}},
+  {"name": "Certificate still to come: open", "in": {"amt": 50000, "due_on": "2026-08-28", "st": "none", "pret": "yes", "payee": "2027-07-25", "pcnt": "yes", "ptax": "yes", "cert": "can", "comp": "2027-12-15", "mc": "cal"}, "expect": {"n.ok": 0, "n.saved": 2500, "verdict": "~may qualify"}},
+  {"name": "From the start date: 11 months, 5,500; to 15 December 16 months, 8,000", "in": {"amt": 50000, "due_on": "2026-08-28", "st": "none", "pret": "yes", "payee": "2027-07-25", "pcnt": "yes", "ptax": "yes", "cert": "yes", "comp": "2027-12-15", "mc": "date"}, "expect": {"n.rel": 5500, "n.full": 8000, "n.saved": 2500}},
+  {"name": "Income not counted: no relief", "in": {"amt": 50000, "due_on": "2026-08-28", "st": "none", "pret": "yes", "payee": "2027-07-25", "pcnt": "no", "ptax": "yes", "cert": "yes", "comp": "2027-12-15", "mc": "cal"}, "expect": {"n.ok": -1, "n.full": 8500, "n.saved": -1, "hint": "~counted this amount"}},
+  {"name": "Payee has not filed", "in": {"amt": 50000, "due_on": "2026-08-28", "st": "none", "pret": "no", "payee": "", "pcnt": "yes", "ptax": "yes", "cert": "yes", "comp": "2027-12-15", "mc": "cal"}, "expect": {"n.ok": -1, "n.full": 8500}},
+  {"name": "Deposit before the payee files: nothing saved", "in": {"amt": 50000, "due_on": "2026-08-28", "st": "none", "pret": "yes", "payee": "2027-07-25", "pcnt": "yes", "ptax": "yes", "cert": "yes", "comp": "2027-02-10", "mc": "cal"}, "expect": {"n.full": 3500, "n.saved": 0, "hint": "~No interest is saved"}},
+  {"name": "Deducted but kept: not covered", "in": {"amt": 50000, "due_on": "2026-08-28", "st": "ded", "pret": "yes", "payee": "2027-07-25", "pcnt": "yes", "ptax": "yes", "cert": "yes", "comp": "2027-12-15", "mc": "cal"}, "expect": {"n.ok": -1, "verdict": "~does not cover"}},
+  {"name": "Filed inside the tax year: wrong return", "in": {"amt": 50000, "due_on": "2026-08-28", "st": "none", "pret": "yes", "payee": "2027-01-10", "pcnt": "yes", "ptax": "yes", "cert": "yes", "comp": "2027-12-15", "mc": "cal"}, "expect": {"empty": true, "emptySub": "~only after 31 March 2027"}},
+  {"name": "Old Act", "in": {"amt": 50000, "due_on": "2026-03-28", "st": "none", "pret": "yes", "payee": "2027-07-25", "pcnt": "yes", "ptax": "yes", "cert": "yes", "comp": "2027-12-15", "mc": "cal"}, "expect": {"empty": true, "emptySub": "~1961 Act"}}
+ ]
+}

@@ -70,7 +70,8 @@ def tools(ui):
         empty="Add a remittance: the date, the bank and the amount sent.",
         out_title=f"Your LRS remittances and TCS, tax year {ui.TAX_YEAR}",
         next=[("tcs-calculator", "Work out the TCS on one payment"),
-              ("before-you-pay-checker", "Before you pay: TCS, PAN, cash and reporting", "en")],
+              ("before-you-pay-checker", "Before you pay: TCS, PAN, cash and reporting", "en"),
+              ("travel-cash-limit-checker", "Carrying cash on a trip? Check the limits", "en")],  # round-93
         assume="Information, not advice. The ₹10 lakh limit is counted for you across all your banks and purposes in the "
                "tax year, in date order, as the TCS calculator does; remittances paid from an education loan are left "
                "out of it. Rates are the TCS calculator's for tax year 2026-27.",

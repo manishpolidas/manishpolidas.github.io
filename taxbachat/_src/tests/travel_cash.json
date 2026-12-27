@@ -1,0 +1,325 @@
+{
+ "page": "travel-cash-limit-checker/",
+ "fn": "travel-cash-limit-checker",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the rupees"
+   }
+  },
+  {
+   "name": "Rupees exactly 25,000 out",
+   "in": {
+    "dir": "out",
+    "inr": 25000
+   },
+   "expect": {
+    "n.rupOver": 0,
+    "verdict": "~Within the limits"
+   }
+  },
+  {
+   "name": "Rupees 25,001 out: 1 over",
+   "in": {
+    "dir": "out",
+    "inr": 25001
+   },
+   "expect": {
+    "n.rupOver": 1,
+    "verdict": "~do not carry"
+   }
+  },
+  {
+   "name": "Rupees 40,000 in: 15,000 over, red channel",
+   "in": {
+    "dir": "in",
+    "inr": 40000
+   },
+   "expect": {
+    "n.rupOver": 15000,
+    "n.form": 0,
+    "verdict": "~red channel",
+    "sub": "~permission"
+   }
+  },
+  {
+   "name": "Notes exactly US$5,000 in: no form, 3,000 to sell",
+   "in": {
+    "dir": "in",
+    "fx": 5000
+   },
+   "expect": {
+    "n.form": 0,
+    "n.sell": 3000,
+    "n.last": "",
+    "verdict": "~no currency form"
+   }
+  },
+  {
+   "name": "Notes US$5,001 in: form",
+   "in": {
+    "dir": "in",
+    "fx": 5001
+   },
+   "expect": {
+    "n.form": 1,
+    "verdict": "~red channel",
+    "sub": "~above US$5,000"
+   }
+  },
+  {
+   "name": "Notes 4,000 and cheques 6,000: exactly 10,000, no form",
+   "in": {
+    "dir": "in",
+    "fx": 4000,
+    "tc": 6000,
+    "per": "vis"
+   },
+   "expect": {
+    "n.form": 0,
+    "n.sell": 0
+   }
+  },
+  {
+   "name": "Notes 4,000 and cheques 6,001: form",
+   "in": {
+    "dir": "in",
+    "fx": 4000,
+    "tc": 6001,
+    "per": "vis"
+   },
+   "expect": {
+    "n.form": 1,
+    "sub": "~above US$10,000 in all"
+   }
+  },
+  {
+   "name": "Example: 20 December 2026 + 180 = 18 June 2027 (11+31+28+31+30+31+18)",
+   "in": {
+    "dir": "in",
+    "per": "res",
+    "inr": 20000,
+    "fx": 6000,
+    "ret": "2026-12-20"
+   },
+   "expect": {
+    "n.form": 1,
+    "n.sell": 4000,
+    "n.last": "2027-06-18",
+    "n.rupOver": 0
+   }
+  },
+  {
+   "name": "Kept exactly US$2,000: nothing to sell",
+   "in": {
+    "dir": "in",
+    "fx": 2000,
+    "ret": "2026-12-20"
+   },
+   "expect": {
+    "n.sell": 0,
+    "n.last": ""
+   }
+  },
+  {
+   "name": "180 days over: 1 March 2026 + 180 = 28 August 2026",
+   "in": {
+    "dir": "in",
+    "fx": 2500,
+    "ret": "2026-03-01"
+   },
+   "expect": {
+    "n.sell": 500,
+    "n.last": "2026-08-28"
+   }
+  },
+  {
+   "name": "Out, US$3,000 bought: within",
+   "in": {
+    "dir": "out",
+    "fx": 3000
+   },
+   "expect": {
+    "n.fxOver": 0,
+    "verdict": "~Within"
+   }
+  },
+  {
+   "name": "Out, US$3,001 bought: 1 over",
+   "in": {
+    "dir": "out",
+    "fx": 3001
+   },
+   "expect": {
+    "n.fxOver": 1,
+    "verdict": "~do not carry"
+   }
+  },
+  {
+   "name": "Out, 5,000 with 2,000 kept from before: within",
+   "in": {
+    "dir": "out",
+    "fx": 5000,
+    "kept": 2000
+   },
+   "expect": {
+    "n.fxOver": 0
+   }
+  },
+  {
+   "name": "Out, 2,500 all kept from before: 500 over",
+   "in": {
+    "dir": "out",
+    "fx": 2500,
+    "kept": 2500
+   },
+   "expect": {
+    "n.fxOver": 500,
+    "sub": "~what you may keep"
+   }
+  },
+  {
+   "name": "Iraq, 5,000 within",
+   "in": {
+    "dir": "out",
+    "place": "iq",
+    "fx": 5000
+   },
+   "expect": {
+    "n.fxOver": 0
+   }
+  },
+  {
+   "name": "Iraq, 5,500: 500 over",
+   "in": {
+    "dir": "out",
+    "place": "iq",
+    "fx": 5500
+   },
+   "expect": {
+    "n.fxOver": 500
+   }
+  },
+  {
+   "name": "Russia, 20,000 within the yearly limit",
+   "in": {
+    "dir": "out",
+    "place": "cis",
+    "fx": 20000
+   },
+   "expect": {
+    "n.fxOver": 0
+   }
+  },
+  {
+   "name": "Nepal, 40,000 with 15,000 in small notes: 25,000 counted, within",
+   "in": {
+    "dir": "out",
+    "place": "np",
+    "inr": 40000,
+    "small": 15000
+   },
+   "expect": {
+    "n.rupOver": 0
+   }
+  },
+  {
+   "name": "Nepal, 40,000 all in 500 notes: 15,000 over",
+   "in": {
+    "dir": "out",
+    "place": "np",
+    "inr": 40000
+   },
+   "expect": {
+    "n.rupOver": 15000
+   }
+  },
+  {
+   "name": "Nepal, dollars from a dealer: not allowed",
+   "in": {
+    "dir": "out",
+    "place": "np",
+    "fx": 100
+   },
+   "expect": {
+    "n.fxOver": 100,
+    "sub": "~Nepal or Bhutan"
+   }
+  },
+  {
+   "name": "Visitor to Bangladesh with rupees",
+   "in": {
+    "dir": "out",
+    "place": "pb",
+    "per": "vis",
+    "inr": 5000
+   },
+   "expect": {
+    "n.rupOver": 5000,
+    "verdict": "~do not carry"
+   }
+  },
+  {
+   "name": "Resident to Bangladesh, 5,000: within",
+   "in": {
+    "dir": "out",
+    "place": "pb",
+    "per": "res",
+    "inr": 5000
+   },
+   "expect": {
+    "n.rupOver": 0
+   }
+  },
+  {
+   "name": "Citizen of Pakistan visiting, 1,000",
+   "in": {
+    "dir": "in",
+    "per": "pk",
+    "inr": 1000
+   },
+   "expect": {
+    "n.rupOver": 1000,
+    "verdict": "~red channel"
+   }
+  },
+  {
+   "name": "Visitor leaving with 8,000: no dealer limit",
+   "in": {
+    "dir": "out",
+    "per": "vis",
+    "fx": 8000
+   },
+   "expect": {
+    "n.fxOver": 0
+   }
+  },
+  {
+   "name": "Small notes above the total",
+   "in": {
+    "dir": "out",
+    "place": "np",
+    "inr": 100,
+    "small": 200
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~small notes"
+   }
+  },
+  {
+   "name": "Kept above the total",
+   "in": {
+    "dir": "out",
+    "fx": 100,
+    "kept": 200
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

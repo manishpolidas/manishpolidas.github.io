@@ -2942,7 +2942,7 @@ Q("tcs-seller", "biz", "I sell scrap, timber or vehicles. How much TCS do I coll
   "2025, old 206C). Deposit it by the 7th of the next month, or 30 April for March, and file Form 143 each quarter. No TCS if a resident buyer gives you Form 127 "
   "because the goods will be used to make something. A small individual seller may not have to collect.",
   br=[], tl=["tcs-seller-ledger", "tcs-calculator"],
-  alt=["tcs on scrap sale", "form 127 buyer declaration", "form 27c declaration", "tcs due date for seller", "form 143 tcs return", "tcs on car sale by dealer"],
+  alt=["tcs ledger for sellers", "tcs on scrap sale", "form 127 buyer declaration", "form 27c declaration", "tcs due date for seller", "form 143 tcs return", "tcs on car sale by dealer"],
   kw="tcs seller collect scrap timber liquor coal vehicle dealer form 127 143 133 27c 27eq 206c deposit", s=["itd"], ck="2026-12-27")
 # ---- END round-81 lower-or-nil-tds-on-business-receipts, tcs-seller-ledger
 

@@ -2014,6 +2014,9 @@ GUIDE_CALC.update({
     "transfers-that-are-not-taxed": ("inherited-gifted-asset-cost-finder", "the cost and holding date you carry over"),
 })
 # ---- END round-65 inherited-gifted-asset-cost-finder
+# ---- BEGIN round-71 employer-asset-perquisite-calculator (GUIDE_RELATED addition)
+GUIDE_RELATED["laptop-from-your-employer"] = GUIDE_RELATED["laptop-from-your-employer"] + ["employer-asset-perquisite-calculator"]
+# ---- END round-71 employer-asset-perquisite-calculator
 # ---- BEGIN round-70 compulsory-acquisition-compensation-calculator (section 67(12), old 45(5): award, enhanced compensation and interest by tax year)
 GUIDE_CALC.update({
     "compulsory-acquisition-of-farmland": ("compulsory-acquisition-compensation-calculator", "your compensation by tax year"),

@@ -1,0 +1,17 @@
+{
+ "page": "household-perks-perquisite-calculator/",
+ "fn": "household-perks-perquisite-calculator",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter what your employer pays"}},
+  {"name": "Example: salary 24,00,000; staff 1,80,000 less 24,000 = 1,56,000; utilities 60,000; club 90,000 less 25,000 fee and 20,000 business = 45,000; card 1,20,000 less 70,000 official = 50,000; total 3,11,000. New regime: tax on 23,25,000 = 2,81,250; on 26,36,000 = 3,70,800; extra 89,550 x 1.04 = 93,132",
+   "in": {"regime": "new", "salary": "2400000", "staff": "180000", "staffr": "24000", "staffw": "emp", "util": "60000", "utilw": "emp", "club": "90000", "clubfee": "25000", "clubbiz": "20000", "card": "120000", "cardbiz": "70000"},
+   "expect": {"n.staff": 156000, "n.util": 60000, "n.club": 45000, "n.card": 50000, "n.total": 311000, "n.extra": 93132}},
+  {"name": "Salary 3,50,000, gardener 50,000 in employer's name, not a director: nil", "in": {"salary": "350000", "staff": "50000", "staffw": "emp"}, "expect": {"n.staff": 0, "n.spec": false}},
+  {"name": "Salary exactly 4,00,000: not over the rule 17 amount, nil", "in": {"salary": "400000", "staff": "10000", "staffw": "emp"}, "expect": {"n.staff": 0}},
+  {"name": "Salary 3,50,000 but a director: 50,000 taxed", "in": {"salary": "350000", "staff": "50000", "staffw": "emp", "dir": true}, "expect": {"n.staff": 50000}},
+  {"name": "Salary 3,50,000, electricity in own name paid by employer: 17(1)(f), 20,000 taxed", "in": {"salary": "350000", "util": "20000", "utilw": "me"}, "expect": {"n.util": 20000}},
+  {"name": "Health club for all employees: nil", "in": {"salary": "1000000", "club": "30000", "hclub": true}, "expect": {"n.club": 0, "notes": "~all employees alike"}},
+  {"name": "Card all official with records: nil", "in": {"salary": "1000000", "card": "30000", "cardbiz": "30000"}, "expect": {"n.card": 0, "n.total": 0}},
+  {"name": "No salary entered: staff counted as taxed, with a prompt", "in": {"staff": "40000"}, "expect": {"n.staff": 40000, "notes": "~Enter your salary in money"}}
+ ]
+}

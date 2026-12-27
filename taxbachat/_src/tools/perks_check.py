@@ -64,6 +64,8 @@ def tools(ui):
                  "bench": "10", "meals": "22", "mealv": "250", "edu": "72000", "kids": "3", "host": "216000", "hkids": "2", "phone": "24000"},
         empty="Enter the perks you receive to see what is taxable.",
         out_title="Your perks",
+        next=[("employer-asset-perquisite-calculator", "Bought a laptop, car or furniture from your employer? The perquisite", "en"),
+              ("household-perks-perquisite-calculator", "Staff, utilities, club or credit card your employer pays: the perquisite", "en")],
         related=["gifts-from-your-employer",
                  "interest-free-loans-from-your-employer", "meal-vouchers", "laptop-from-your-employer",
                  "employer-paid-hospital-treatment", "free-education-for-employees-children"],

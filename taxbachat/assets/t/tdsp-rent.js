@@ -29,7 +29,7 @@
       });
       var base = { n: { rent_total: total, months: months, tds: 0, applies: 0, rate: 0, net: 0, shortfall: 0, cap: 0 } };
       if (v.payer === "biz")
-        return Object.assign(base, { verdict: "This tool covers individuals and HUFs only", sub: "A company, firm or person under tax audit follows the business rule: 10% once the rent crosses the limit (the official wording is ₹50,000 for a month or part of a month; the TDS rate finder checks the yearly total of ₹6 lakh, so check before relying on it), with a TAN and quarterly statements. See the " + a("tds-rate-finder", "TDS rate finder") + ".", notes: ["Information, not advice."] });
+        return Object.assign(base, { verdict: "This tool covers individuals and HUFs only", sub: "A company, firm or person under tax audit follows the business rule: 10% once the rent crosses the limit (₹50,000 for a month or part of a month; the TDS rate finder checks only the yearly total of ₹6 lakh, so check each month’s rent too), with a TAN and quarterly statements. See the " + a("tds-rate-finder", "TDS rate finder") + ".", notes: ["Information, not advice."] });
       if (v.res === "nri")
         return Object.assign(base, { verdict: "An NRI landlord is a different rule", sub: "Rent to a non-resident is under the non-resident rules, at higher rates, with a TAN. See the " + a("nri-property-tds-calculator", "NRI property TDS calculator") + " and the " + a("tds-rate-finder", "TDS rate finder") + ".", notes: ["Information, not advice."] });
       var applies = h.applies;
@@ -45,31 +45,29 @@
       var tds = h.tds, tds2 = h.tds2;
       var cap = Math.min(tds, lastRent), net = Math.max(0, lastRent - tds), short = Math.max(0, tds - lastRent);
       var due = P.due(calYear(last), calMon(last));
-      // No PAN and 20% of the year's rent is more than the last month's rent: the old 194-IB capped the deduction at that
-      // month's rent. Whether the 2025 Act carries the cap over is not confirmed, so both figures are shown, not one.
+      // No PAN and 20% of the year's rent is more than the last month's rent: section 397(2)(e) limits the deduction to that rent.
       var capQ = h.capQ;
       var work = [["Rent for the year", months + " month" + (months > 1 ? "s" : "") + " in this tax year", total], ["Why TDS applies", why, ""],
-        ["Rate", noPan ? "No PAN or inoperative PAN, section 397" : "Section 393(1) item 2(i)", T.pct(rate, 0)], ["TDS", "", tds],
-        ["Month of deduction", months + start < 12 ? "The last month of the tenancy" : "March, the last month of the tax year", MN[last]]];
+        ["Rate", noPan ? "No PAN or inoperative PAN, section 397" : "Section 393(1) item 2(i)", T.pct(rate, 0)], [capQ ? "20% of the rent" : "TDS", "", h.full], capQ ? ["TDS, limited to the last month’s rent", "Section 397(2)(e)", tds] : null,
+        ["Month of deduction", months + start < 12 ? "The last month of the tenancy" : "March, the last month of the tax year", MN[last]]].filter(Boolean);
       var r = {
-        verdict: capQ ? "Deduct <em>" + M(lastRent) + " to " + M(tds) + "</em> in " + MN[last] : "Deduct <em>" + M(tds) + "</em> in " + MN[last],
-        sub: capQ ? "20% of the rent: " + M(tds) + ". Under the old law (194-IB) this was capped at the last month’s rent, " + M(lastRent) +
-          "; the 2025 Act’s wording on the cap is not confirmed here, so check before you deduct. Deposit the TDS by " + P.fmt(due) + "."
+        verdict: "Deduct <em>" + M(tds) + "</em> in " + MN[last],
+        sub: capQ ? "20% of the rent is " + M(h.full) + ", but with no PAN the deduction cannot be more than the last month’s rent. Keep all of the " + MN[last] + " rent and deposit it by " + P.fmt(due) + "."
           : "Pay the landlord " + M(net) + " for " + MN[last] + " and deposit " + M(tds) + " by " + P.fmt(due) + ".",
-        rows: [["Rent for the year", total], ["TDS at " + T.pct(rate, 0), tds], capQ ? ["Old-law cap: " + MN[last] + "’s rent (not confirmed for the 2025 Act)", lastRent] : null, ["Rent for " + MN[last] + "", lastRent], ["Net rent to pay in " + MN[last], net],
+        rows: [["Rent for the year", total], [capQ ? "20% of the rent" : "TDS at " + T.pct(rate, 0), h.full], capQ ? ["TDS, limited to " + MN[last] + "’s rent", tds] : null, ["Rent for " + MN[last] + "", lastRent], ["Net rent to pay in " + MN[last], net],
           ["Form 141 due date", P.fmt(due)]],
         work: work, table: { head: ["Month", "Rent", ""], rows: tbl },
-        hint: "<b>What to do.</b><ol><li>Ask the landlord for a valid PAN" + (noPan ? " (20% is deducted without it)" : "") + ".</li>" + (capQ ? "<li>Check whether the cap at the last month’s rent still applies: it decides whether you keep " + M(lastRent) + " or " + M(tds) + " as TDS in " + MN[last] + ".</li>" : "<li>In " + MN[last] + ", pay " + M(net) + " and keep " + M(tds) + " as TDS.</li>") +
+        hint: "<b>What to do.</b><ol><li>Ask the landlord for a valid PAN" + (noPan ? " (20% is deducted without it)" : "") + ".</li>" + (capQ ? "<li>In " + MN[last] + ", keep the whole rent of " + M(tds) + " as TDS.</li>" : "<li>In " + MN[last] + ", pay " + M(net) + " and keep " + M(tds) + " as TDS.</li>") +
           "<li>Pay the TDS through the Form 141 challan-cum-statement on the e-filing portal by " + P.fmt(due) + ". No TAN is needed.</li><li>Give the landlord the certificate from the portal.</li></ol>",
         notes: [
-          short ? (capQ ? "If the cap does not apply, the" : "The") + " TDS is more than " + MN[last] + "’s rent by " + M(short) + ": you would pay that part from your own pocket or deduct earlier. Check the rule." : "",
-          capQ ? "With a valid PAN it would be 2%: " + M(tds2) + "." : noPan ? "The 20% figure is not more than " + MN[last] + "’s rent, so the old cap at the last month’s rent would not change it. With a valid PAN it would be 2%: " + M(tds2) + "." : "",
+          short ? "The TDS is more than " + MN[last] + "’s rent by " + M(short) + ": you would pay that part from your own pocket or deduct earlier. Check the rule." : "",
+          capQ ? "With a valid PAN it would be 2%: " + M(tds2) + "." : noPan ? "The 20% figure is not more than " + MN[last] + "’s rent, so the limit at the last month’s rent does not change it. With a valid PAN it would be 2%: " + M(tds2) + "." : "",
           !h.yearApplies ? h.notes[0] : "",
           owners > 1 ? "Rent is shared by " + owners + " landlords, " + M(tds / owners) + " of TDS each at an equal split. Whether each share is tested separately is not confirmed: check." : "",
           capped ? "More months than remain before 31 March were entered: only the months to March are counted." : "",
           "Section 393(1) item 2(i) of the Income-tax Act, 2025 (old 194IB), for tax year 2026-27. Late-deduction and late-deposit interest and fee are not worked out here. Information, not advice."].filter(Boolean),
         n: { rent_total: total, months: months, tds: tds, applies: 1, rate: rate, net: net, shortfall: short, cap: cap, tds2: tds2, last: last, due_m: due.getUTCMonth() + 1, due_d: due.getUTCDate(), due_y: due.getUTCFullYear(), share: share, capq: capQ ? 1 : 0 },
-        text: capQ ? "Rent TDS without PAN: 20% is " + M(tds) + "; under the old law capped at the last month’s rent, " + M(lastRent) + " (not confirmed for the 2025 Act). Deposit by " + P.fmt(due) + "." : "Rent TDS: " + M(tds) + " on " + M(total) + " of rent, deduct in " + MN[last] + ", deposit by " + P.fmt(due) + "."
+        text: capQ ? "Rent TDS without PAN: 20% is " + M(h.full) + ", limited to the last month’s rent, " + M(tds) + ". Deposit by " + P.fmt(due) + "." : "Rent TDS: " + M(tds) + " on " + M(total) + " of rent, deduct in " + MN[last] + ", deposit by " + P.fmt(due) + "."
       };
       return P.csv(r);
     }

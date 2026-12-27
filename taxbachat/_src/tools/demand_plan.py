@@ -104,7 +104,7 @@ def tools(ui):
                 ("The facts", "A demand of ₹3,00,000 is served on 10 December 2026. You can pay ₹60,000 now and the rest in four monthly "
                               "instalments from 31 January 2027."),
                 ("Last date", "30 days on: 9 January 2027. The request must go in before that day is over."),
-                ("The instalments", "₹60,000 each on 31 January, 28 February, 31 March and 30 April 2027."),
+                ("The four payments", "₹60,000 each on 31 January, 28 February, 31 March and 30 April 2027."),
                 ("The interest", "1, 2, 3 and 4 months at 1% on ₹60,000: ₹600 + ₹1,200 + ₹1,800 + ₹2,400 = ₹6,000."),
             ])),
             ("Before you send the letter", ui.bullets([

@@ -5,12 +5,12 @@
    "gz": 70656
   },
   "calculators/index.html": {
-   "raw": 333824,
-   "gz": 94208
+   "raw": 344064,
+   "gz": 97280
   },
   "ask/index.html": {
-   "raw": 326656,
-   "gz": 101376
+   "raw": 334848,
+   "gz": 103424
   },
   "tax-saving-plan/index.html": {
    "raw": 195584,
@@ -21,8 +21,8 @@
    "gz": 35840
   },
   "whats-new/index.html": {
-   "raw": 137216,
-   "gz": 39936
+   "raw": 140288,
+   "gz": 40960
   },
   "my/index.html": {
    "raw": 137216,
@@ -302,13 +302,13 @@
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 602112,
-   "gz": 192512,
+   "raw": 611328,
+   "gz": 195584,
    "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
   },
   "calculators/": {
-   "raw": 397312,
-   "gz": 115712,
+   "raw": 407552,
+   "gz": 118784,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
   "hi/additional-depreciation-on-new-machinery/": {
@@ -337,7 +337,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/appeal-deadline-and-fee-calculator/": {
-   "raw": 901120,
+   "raw": 902144,
    "gz": 214016,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -872,7 +872,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/property-purchase-tds-calculator/": {
-   "raw": 911360,
+   "raw": 910336,
    "gz": 215040,
    "why": "set by --update: say why this page is heavier than its class"
   },

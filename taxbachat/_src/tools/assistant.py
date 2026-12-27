@@ -2072,7 +2072,7 @@ Q("return-routes-2026-27", "filing", "What are the last dates for a late or revi
   "Tax year 2026-27 is the first under the Income-tax Act, 2025, and its return can be filed from April 2027. It is due by 31 July "
   "2027 (31 August 2027 with business income and no audit, 31 October 2027 with an audit; section 263(1), old 139(1)). A belated "
   "return is open until 31 December 2027 (section 263(4), old 139(4)), with a late fee of ₹1,000 if total income is up to ₹5 lakh "
-  "and ₹5,000 above (section 428(a), old 234F), plus 1% a month on unpaid tax (section 423, old 234A). A filed return can be "
+  "and ₹5,000 above (section 428(a), old 234F; no fee if you were not required to file), plus 1% a month on unpaid tax (section 423, old 234A). A filed return can be "
   "revised until 31 March 2028 (section 263(5) as changed by the Finance Act, 2026), with the same fee for a revision after 31 "
   "December 2027 (section 428(b)). An updated return is open until 31 March 2032, at 25% to 70% extra tax (section 263(6), old "
   "139(8A)). These are our reading of the Act: check them on the e-filing portal before you file.",

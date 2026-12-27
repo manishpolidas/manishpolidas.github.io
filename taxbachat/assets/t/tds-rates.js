@@ -44,11 +44,11 @@
     out.n.tdsLow = h.low; out.n.yearTds = h.yearTds; out.n.capq = h.capQ ? 1 : 0;
     var why = h.applies ? "the rent (" + mo + " a month over " + months + " month" + (months > 1 ? "s" : "") + ") is above ₹50,000 a month"
       : "the rent (" + mo + " a month over " + months + " month" + (months > 1 ? "s" : "") + ") is not above ₹50,000 a month";
-    out.verdict = !h.tds ? "No TDS on this rent" : h.capQ ? "TDS to deduct: <em>" + T.money(h.low) + " to " + T.money(h.tds) + "</em>" : "TDS to deduct: <em>" + T.money(h.tds) + "</em>";
+    out.verdict = !h.tds ? "No TDS on this rent" : "TDS to deduct: <em>" + T.money(h.tds) + "</em>";
     out.sub = h.tds ? "At " + pc + (noPan ? " because there is no valid PAN" : "") + " on the year’s rent of " + T.money(total) + ", deducted once, from the last month’s rent." : "Because " + why + ".";
     out.work = [["Rent for the year", months + " month" + (months > 1 ? "s" : "") + (prior ? ", including " + T.money(prior) + " paid earlier" : ""), total],
-      ["Is TDS due?", why, ""], ["Amount TDS is worked on", "", out.n.base], ["Rate", noPan ? "Higher rate, no valid PAN" : "Normal rate", pc], ["TDS", "", h.tds]];
-    if (h.capQ) out.work.push(["Old-law cap: the last month’s rent (not confirmed for the 2025 Act)", "", h.low]);
+      ["Is TDS due?", why, ""], ["Amount TDS is worked on", "", out.n.base], ["Rate", noPan ? "Higher rate, no valid PAN" : "Normal rate", pc], [h.capQ ? "20% of the rent" : "TDS", "", h.full]];
+    if (h.capQ) out.work.push(["TDS, limited to the last month’s rent", "Section 397(2)(e)", h.tds]);
     out.notes = out.notes.concat(h.notes);
     if (!v.months) out.notes.push("This spreads the rent evenly over 12 months. Enter the months, or use the rent TDS calculator if the rent changed during the year: a month above ₹50,000 may need TDS even if the average is lower.");
     if (!noPan && h.tds) out.hint = "Without a valid PAN this would be 20%, or " + T.money(Math.round(total * TB.tdsp.RENT.NOPAN)) + ". See the <a href=\"../rent-tds-calculator/\">rent TDS calculator</a> for the month to deduct in and the deposit date.";

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 388,
+ "count": 398,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -7013,6 +7013,30 @@
    "empty": "Enter your wedding costs to see the budget and the monthly saving."
   },
   {
+   "slug": "no-pan-higher-tds-rate",
+   "name": "No PAN: the higher TDS or TCS rate",
+   "group": "money",
+   "blurb": "The payee or buyer gave no PAN, or it is inoperative: the higher TDS or TCS rate, the extra cash, and the exceptions.",
+   "url": "https://manishpolidas.github.io/taxbachat/no-pan-higher-tds-rate/",
+   "keywords": [
+    "no pan tds",
+    "206aa",
+    "206cc",
+    "397(2)",
+    "20% tds",
+    "inoperative pan tds",
+    "pan not furnished",
+    "higher tds rate",
+    "vendor without pan"
+   ],
+   "example": {
+    "hpay": "t:prof",
+    "hamt": "300000",
+    "hpan": "no"
+   },
+   "empty": "Enter the amount being paid."
+  },
+  {
    "slug": "property-into-huf-clubbing-checker",
    "name": "Property into your HUF: who is taxed",
    "group": "family",
@@ -7116,6 +7140,35 @@
     "regime": "new"
    },
    "empty": "Enter the shares, the paid-up values and the balance sheet totals to see the fair market value."
+  },
+  {
+   "slug": "foreign-remittance-paperwork-checker",
+   "name": "Foreign payment forms checker",
+   "group": "business",
+   "blurb": "Paying a foreign vendor or freelancer: which part of Form 145 to file, whether an accountant’s Form 146 is needed, and the bank checklist.",
+   "url": "https://manishpolidas.github.io/taxbachat/foreign-remittance-paperwork-checker/",
+   "keywords": [
+    "15ca",
+    "15cb",
+    "form 145",
+    "form 146",
+    "foreign vendor payment",
+    "pay foreign freelancer",
+    "remittance form",
+    "form 129",
+    "bank asks for 15ca"
+   ],
+   "example": {
+    "rwho": "biz",
+    "rres": "no",
+    "rnat": "fts",
+    "ramt": "300000",
+    "rprior": "400000",
+    "rtax": "yes",
+    "rheld": "none",
+    "rpan": "no"
+   },
+   "empty": "Enter the amount you are sending now, in rupees."
   },
   {
    "slug": "job-exit-tax-desk",
@@ -7235,6 +7288,40 @@
    "empty": "Pick an answer to each question above."
   },
   {
+   "slug": "pay-demand-or-stay-planner",
+   "name": "Pay a tax demand or ask for time",
+   "group": "filing",
+   "blurb": "Can’t pay a tax demand now, or appealing it? Plan instalments or a stay, see the interest, and draft your letter.",
+   "url": "https://manishpolidas.github.io/taxbachat/pay-demand-or-stay-planner/",
+   "keywords": [
+    "stay of demand",
+    "stay petition",
+    "demand instalments",
+    "pay demand in instalments",
+    "220(6)",
+    "411(12)",
+    "220(3)",
+    "assessee in default",
+    "recovery of tax demand",
+    "bank attachment income tax",
+    "demand while appeal pending",
+    "extension to pay tax demand"
+   ],
+   "example": {
+    "amt": "300000",
+    "served": "2026-12-10",
+    "kind": "tax",
+    "ap": "no",
+    "ask": "inst",
+    "now": "60000",
+    "n": "4",
+    "first": "2027-01-31",
+    "why": "cash",
+    "when": "2026-12-27"
+   },
+   "empty": "Enter the amount in the notice and the date it was served."
+  },
+  {
    "slug": "unquoted-share-sale-value-floor",
    "name": "Private shares sold below value",
    "group": "invest",
@@ -7317,6 +7404,48 @@
     "rg_1": "new"
    },
    "empty": "Enter your salary and the arrears for each earlier year."
+  },
+  {
+   "slug": "first-time-tds-deductor-setup",
+   "name": "First-time TDS deductor setup",
+   "group": "business",
+   "blurb": "Deducting TDS for the first time? See whether you need a TAN or your PAN will do, which forms to file and the dates.",
+   "url": "https://manishpolidas.github.io/taxbachat/first-time-tds-deductor-setup/",
+   "keywords": [
+    "do i need a tan",
+    "tan required for tds",
+    "tds without tan",
+    "first time tds deductor",
+    "new business tds",
+    "form 135 tan application",
+    "form 49b",
+    "form 141 pan challan",
+    "tds deposit due date",
+    "form 138",
+    "form 140",
+    "form 144",
+    "tds setup small business",
+    "section 397"
+   ],
+   "example": {
+    "who": "ind",
+    "act": "biz",
+    "to": "14000000",
+    "res": "yes",
+    "tan": "no",
+    "pk_1": "prof",
+    "pa_1": "120000",
+    "pd_1": "2026-10-12",
+    "pk_2": "rent",
+    "pa_2": "360000",
+    "po_2": "30000",
+    "pd_2": "2026-11-05",
+    "pk_3": "contr",
+    "pa_3": "180000",
+    "po_3": "60000",
+    "pd_3": "2027-03-10"
+   },
+   "empty": "Enter a payment you are about to make, with its amount and date."
   },
   {
    "slug": "freelancer-tax-set-aside",
@@ -7863,6 +7992,39 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "notice-served-date-and-reply-clock",
+   "name": "Notice served date and reply date",
+   "group": "filing",
+   "blurb": "Got a notice by e-mail, portal or post? See the date it likely counts as served, and the last date to reply.",
+   "url": "https://manishpolidas.github.io/taxbachat/notice-served-date-and-reply-clock/",
+   "keywords": [
+    "notice served date",
+    "is email notice valid",
+    "portal notice not seen",
+    "deemed service",
+    "service of notice",
+    "reply date",
+    "section 501",
+    "section 282",
+    "rule 127",
+    "rule 232",
+    "notice sent to old address",
+    "15 days from receipt",
+    "notice not received"
+   ],
+   "example": {
+    "mode": "email",
+    "nd": "2027-08-02",
+    "sd": "2027-08-03",
+    "rd": "2027-08-12",
+    "adr": "yes",
+    "pk": "days",
+    "per": "15",
+    "frm": "svc"
+   },
+   "empty": "Enter the date the notice was sent or reached you."
+  },
+  {
    "slug": "partner-remuneration-calculator",
    "name": "Partner salary and interest a firm can deduct",
    "group": "business",
@@ -7950,6 +8112,35 @@
     "regime": "new"
    },
    "empty": "Enter your home’s value and the lender’s share, rate and years."
+  },
+  {
+   "slug": "scrutiny-notice-first-response",
+   "name": "Scrutiny notice: first response",
+   "group": "filing",
+   "blurb": "Got a scrutiny or inquiry notice? See what it can ask, whether it came in time, the papers to gather and a draft reply.",
+   "url": "https://manishpolidas.github.io/taxbachat/scrutiny-notice-first-response/",
+   "keywords": [
+    "scrutiny notice reply",
+    "143(2) reply",
+    "142(1) reply",
+    "section 270(8)",
+    "section 268(1)",
+    "scrutiny documents list",
+    "faceless assessment reply",
+    "scrutiny notice time limit",
+    "reply to income tax notice format",
+    "inquiry notice"
+   ],
+   "example": {
+    "kind": "scr",
+    "ty": "2026",
+    "fd": "2027-07-20",
+    "sv": "2028-06-10",
+    "rb": "2028-06-25",
+    "q_cg": true,
+    "q_ded": true
+   },
+   "empty": "Choose the tax year in the notice."
   },
   {
    "slug": "tds-deductor-ledger",
@@ -8466,6 +8657,43 @@
     "yt3": "65000"
    },
    "empty": "Choose the event and enter the employer’s part of the payment to see whether it is taxed."
+  },
+  {
+   "slug": "tds-certificate-issue-planner",
+   "name": "TDS certificates to give out",
+   "group": "business",
+   "blurb": "Deducted TDS or collected TCS? Which certificate each person gets, by what date, and the penalty if you are late.",
+   "url": "https://manishpolidas.github.io/taxbachat/tds-certificate-issue-planner/",
+   "keywords": [
+    "issue tds certificate",
+    "form 131 due date",
+    "form 130 due date for employer",
+    "form 132",
+    "form 133",
+    "form 16a issue date",
+    "form 16 issue last date",
+    "late tds certificate penalty",
+    "section 395(4)",
+    "rule 215",
+    "deductor certificate"
+   ],
+   "example": {
+    "nm_1": "R. Traders",
+    "kd_1": "oth",
+    "dd_1": "2026-05-12",
+    "tx_1": "20000",
+    "gv_1": "2026-08-25",
+    "nm_2": "R. Traders",
+    "kd_2": "oth",
+    "dd_2": "2026-08-20",
+    "tx_2": "15000",
+    "nm_3": "A. Mehta",
+    "kd_3": "sal",
+    "dd_3": "2026-11-30",
+    "tx_3": "60000",
+    "asof": "2026-12-27"
+   },
+   "empty": "Enter the date you deducted or collected the tax."
   },
   {
    "slug": "tds-late-interest-fee-calculator",
@@ -9039,6 +9267,35 @@
     "yvrs": "2026"
    },
    "empty": "Enter the costs, and the project cost for the 5% cap."
+  },
+  {
+   "slug": "tds-statement-correction-window",
+   "name": "TDS statement correction dates",
+   "group": "business",
+   "blurb": "Wrong PAN or amount in a filed TDS statement? The last date to correct it, and until when the department can act.",
+   "url": "https://manishpolidas.github.io/taxbachat/tds-statement-correction-window/",
+   "keywords": [
+    "tds return correction",
+    "tds correction statement last date",
+    "wrong pan in tds return",
+    "revise tds return",
+    "tds return correction time limit",
+    "section 397(3)(f)",
+    "section 399",
+    "tds processing intimation",
+    "assessee in default time limit",
+    "form 140 correction",
+    "26q correction"
+   ],
+   "example": {
+    "ty": "2026",
+    "sk": "tds",
+    "qt": "1",
+    "fd": "2026-07-28",
+    "er": "pan",
+    "cd": "2027-01-10"
+   },
+   "empty": "Enter the date you filed the statement."
   },
   {
    "slug": "pro-investment-plan",
@@ -9821,6 +10078,42 @@
     "dname": "State Bank of India"
    },
    "empty": "Enter the TDS cut on your PAN to see the split and the declaration."
+  },
+  {
+   "slug": "tds-credit-year-mismatch-helper",
+   "name": "TDS credit year mismatch helper",
+   "group": "filing",
+   "blurb": "TDS shows in one year but the income is taxed in another? Split the credit by year and by owner, with a note for your return.",
+   "url": "https://manishpolidas.github.io/taxbachat/tds-credit-year-mismatch-helper/",
+   "keywords": [
+    "tds in different year",
+    "tds credit next year",
+    "tds carried forward",
+    "unclaimed tds brought forward",
+    "26as year mismatch",
+    "rule 203",
+    "rule 37ba",
+    "form 102",
+    "form 71",
+    "tds on advance",
+    "tds on accrual",
+    "tds deducted in march income in april",
+    "joint owners tds credit"
+   ],
+   "example": {
+    "kind": "inc",
+    "tds": "30000",
+    "dd": "2027-03-20",
+    "basis": "acc",
+    "ia_1": "100000",
+    "ie_1": "2027-03-15",
+    "ir_1": "2027-03-20",
+    "ia_2": "200000",
+    "ie_2": "2027-06-30",
+    "ir_2": "2027-03-20",
+    "myshare": "100"
+   },
+   "empty": "Enter the tax that was cut, its date and the income."
   },
   {
    "slug": "pro-plan-tracker",
@@ -10703,6 +10996,38 @@
     "days": "45"
    },
    "empty": "Pick what you missed."
+  },
+  {
+   "slug": "dispute-resolution-committee-checker",
+   "name": "Dispute Resolution Committee checker",
+   "group": "filing",
+   "blurb": "Small dispute over a tax order? See if it can go to the Dispute Resolution Committee instead of an appeal.",
+   "url": "https://manishpolidas.github.io/taxbachat/dispute-resolution-committee-checker/",
+   "keywords": [
+    "dispute resolution committee",
+    "drc",
+    "e-drs",
+    "e-dispute resolution scheme",
+    "form 119",
+    "form 34bc",
+    "245ma",
+    "section 379",
+    "small taxpayer dispute",
+    "alternative to appeal",
+    "waive penalty immunity"
+   ],
+   "example": {
+    "ot": "asmt",
+    "var": "450000",
+    "sd": "2026-12-10",
+    "filed": "yes",
+    "ri": "1100000",
+    "paid": "yes",
+    "ap": "no",
+    "ai": "1550000",
+    "when": "2026-12-27"
+   },
+   "empty": "Enter the total changes in the order and the income in your return."
   },
   {
    "slug": "tax-time-limits-checker",

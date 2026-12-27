@@ -1,0 +1,645 @@
+{
+ "page": "legal-heir-share-calculator/",
+ "fn": "legal-heir-share-calculator",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose an answer"
+   }
+  },
+  {
+   "name": "Wife, mother, son, daughter, dead son (wife + 2): 5 parts of 12,00,000; branch 1/15 = 4,00,000",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new",
+    "wif": "1",
+    "mot": "1",
+    "son": 1,
+    "dau": 1,
+    "amt": 6000000,
+    "bt_1": "son",
+    "bw_1": "1",
+    "bk_1": 2,
+    "bg_1": "no"
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.parts": 5,
+    "n.part": 1200000,
+    "n.sum": 1,
+    "n.lines": 6,
+    "n.fam.0": 15,
+    "verdict": "~5 equal parts",
+    "table.rows.4.1": "1/15",
+    "table.rows.4.3": "₹4,00,000"
+   }
+  },
+  {
+   "name": "Wife only: all",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new",
+    "wif": "1",
+    "mot": "0"
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.parts": 1,
+    "n.sum": 1,
+    "verdict": "~his wife",
+    "table.rows.0.1": "All"
+   }
+  },
+  {
+   "name": "Wife, 2 sons, 1 daughter: 4 parts of 25,000",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new",
+    "wif": "1",
+    "mot": "0",
+    "son": 2,
+    "dau": 1,
+    "amt": 100000
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.parts": 4,
+    "n.part": 25000,
+    "n.sum": 1,
+    "n.lines": 3,
+    "table.rows.1.1": "1/4"
+   }
+  },
+  {
+   "name": "Mother and 2 daughters: thirds, 1,00,000 / 3 = 33,333",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new",
+    "wif": "0",
+    "mot": "1",
+    "dau": 2,
+    "amt": 100000
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.parts": 3,
+    "n.sum": 1,
+    "table.rows.0.2": "33.33%",
+    "table.rows.0.3": "₹33,333"
+   }
+  },
+  {
+   "name": "Dead daughter with 3 children, one living son: 1/2 and 1/6 each; husband out",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new",
+    "wif": "0",
+    "mot": "0",
+    "son": 1,
+    "bt_1": "dau",
+    "bw_1": "",
+    "bk_1": 3,
+    "bg_1": "no"
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.parts": 2,
+    "n.sum": 1,
+    "n.fam.0": 6,
+    "notes.0": "~husband is not on the list"
+   }
+  },
+  {
+   "name": "Only a dead son's wife: she takes all",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new",
+    "wif": "0",
+    "mot": "0",
+    "bt_1": "son",
+    "bw_1": "1",
+    "bk_1": 0,
+    "bg_1": "no"
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.parts": 1,
+    "n.sum": 1,
+    "n.fam.0": 1
+   }
+  },
+  {
+   "name": "Dead son with no wife or child adds no part: wife and son 1/2 each",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new",
+    "wif": "1",
+    "mot": "0",
+    "son": 1,
+    "bt_1": "son",
+    "bw_1": "0",
+    "bk_1": 0,
+    "bg_1": "no"
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.parts": 2,
+    "n.sum": 1,
+    "n.lines": 2,
+    "notes.0": "~does not add a part"
+   }
+  },
+  {
+   "name": "Two families: wife + dead son (wife, 1) + dead daughter (4): 3 parts, 1/6 and 1/12",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new",
+    "wif": "1",
+    "mot": "0",
+    "bt_1": "son",
+    "bw_1": "1",
+    "bk_1": 1,
+    "bg_1": "no",
+    "bt_2": "dau",
+    "bw_2": "",
+    "bk_2": 4,
+    "bg_2": "no"
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.parts": 3,
+    "n.sum": 1,
+    "n.lines": 4,
+    "n.fam.0": 6,
+    "n.fam.1": 12
+   }
+  },
+  {
+   "name": "Dead daughter: the wife question does not matter",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new",
+    "wif": "0",
+    "mot": "1",
+    "bt_1": "dau",
+    "bw_1": "1",
+    "bk_1": 1,
+    "bg_1": "no"
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.parts": 2,
+    "n.sum": 1,
+    "n.lines": 2,
+    "n.fam.0": 2
+   }
+  },
+  {
+   "name": "Stop: A woman",
+   "in": {
+    "who": "woman",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new"
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "woman",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "Stop: Other religion",
+   "in": {
+    "who": "man",
+    "law": "oth",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new"
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "law",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "Stop: Scheduled Tribe",
+   "in": {
+    "who": "man",
+    "law": "st",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new"
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "st",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "Stop: Law not known",
+   "in": {
+    "who": "man",
+    "law": "ns",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new"
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "lawns",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "Stop: Special Marriage Act",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "yes",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new"
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "sma",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "Stop: A will",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "yes",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new"
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "will",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "Stop: Will not known",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "ns",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new"
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "willns",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "Stop: Ancestral",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "anc",
+    "plc": "none",
+    "whn": "new"
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "anc",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "Stop: Property not known",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "ns",
+    "plc": "none",
+    "whn": "new"
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "ancns",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "Stop: State code",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "ucc",
+    "whn": "new"
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "ucc",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "Stop: Goa",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "goa",
+    "whn": "new"
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "goa",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "Stop: Sikkim",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "sik",
+    "whn": "new"
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "sik",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "Stop: J&K before 31 Oct 2019",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "jk",
+    "whn": "new"
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "jk",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "Stop: Before 9 Sep 2005",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "old"
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "old",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "Stop: Two wives",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new",
+    "wif": "2"
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "wives",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "Stop: Remarried",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new",
+    "wif": "1",
+    "mot": "0",
+    "bt_1": "son",
+    "bw_1": "re",
+    "bk_1": 1,
+    "bg_1": "no"
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "remar",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "Stop: Dead grandchild with a family",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new",
+    "wif": "1",
+    "mot": "0",
+    "bt_1": "son",
+    "bw_1": "1",
+    "bk_1": 1,
+    "bg_1": "yes"
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "deep",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "Stop: Nobody in class I",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new",
+    "wif": "0",
+    "mot": "0",
+    "son": 0,
+    "dau": 0
+   },
+   "expect": {
+    "n.status": "stop",
+    "n.why": "none",
+    "verdict": "~stops here"
+   }
+  },
+  {
+   "name": "One fit question missing",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "",
+    "whn": "new",
+    "wif": "1",
+    "mot": "1"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Wife not answered",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new",
+    "mot": "1",
+    "son": 1
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~wife was living"
+   }
+  },
+  {
+   "name": "Dead son's wife not answered",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new",
+    "wif": "1",
+    "mot": "1",
+    "bt_1": "son",
+    "bw_1": "",
+    "bk_1": 1,
+    "bg_1": "no"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "31 sons: over the limit",
+   "in": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new",
+    "wif": "1",
+    "mot": "1",
+    "son": 31
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~whole numbers"
+   }
+  }
+ ]
+}

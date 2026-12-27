@@ -1832,6 +1832,8 @@
   {"name": "Round-86 8th-pay-commission-salary-estimator: Reach", "eval": "TLR(\"8th pay commission salary\",\"pay-commission-8\",\"8th-pay-commission-salary-estimator\")"},
   {"name": "Round-86 central-pension-da-calculator: Reach", "eval": "TLR(\"dearness relief rate july 2026\",\"central-pension-dr\",\"central-pension-da-calculator\")"},
   {"name": "Round-86 rooftop-solar-payback-calculator: Reach", "eval": "TLR(\"solar lagane ka kharcha aur subsidy\",\"rooftop-solar\",\"rooftop-solar-payback-calculator\")"},
-  {"name": "Round-86 electricity-bill-calculator: Reach", "eval": "TLR(\"which appliance is raising my bill\",\"electricity-bill\",\"electricity-bill-calculator\")"}
+  {"name": "Round-86 electricity-bill-calculator: Reach", "eval": "TLR(\"which appliance is raising my bill\",\"electricity-bill\",\"electricity-bill-calculator\")"},
+  {"name": "Round-86 scholarship-and-stipend-tax-checker: Reach", "eval": "TLR(\"is phd stipend taxable\",\"stipend-taxable\",\"scholarship-and-stipend-tax-checker\")"},
+  {"name": "Round-86 legal-heir-share-calculator: Reach", "eval": "TLR(\"daughter share in father property without will\",\"no-will-heir-shares\",\"legal-heir-share-calculator\")"}
  ]
 }

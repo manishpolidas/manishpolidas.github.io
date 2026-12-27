@@ -224,7 +224,8 @@ def tools(ui):
         ],
         next=[("money-arrived-note", "A large sum arrived: is it taxed, and a note"),
               ("income-heads-finder", "Which head is each of your incomes under?"),
-              ("agniveer-tax-calculator", "Agniveer pay and the Corpus Fund: the tax")],
+              ("agniveer-tax-calculator", "Agniveer pay and the Corpus Fund: the tax"),
+              ("scholarship-and-stipend-tax-checker", "A stipend or fellowship? Is it taxable", "en")],  # round-86 scholarship-and-stipend-tax-checker
         sources=[ACT, FA], verified=VERIFIED,
     )
     return [t]

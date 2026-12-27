@@ -3658,6 +3658,20 @@ Q("electricity-bill", "misc", "Which appliance is raising my electricity bill?",
   alt=["bijli ka bill zyada kyu", "ac electricity cost per month", "how many units does ac use", "light bill calculator", "reduce electricity bill"],
   kw="electricity bijli light bill units watts appliance ac geyser fridge slab tariff", s=["pib"], ck="2026-12-27")
 # ---- END round-86 rooftop-solar-payback-calculator, electricity-bill-calculator
+# ---- BEGIN round-86 scholarship-and-stipend-tax-checker, legal-heir-share-calculator (Act Schedule II; Hindu Succession Act, 1956)
+Q("stipend-taxable", "misc", "Is my PhD or internship stipend taxable?",
+  "It depends on the facts, not the name. A scholarship given to meet the cost of education is tax-free, with no money limit (Schedule II, Sl. No. 9 of the 2025 Act, old section 10(16)). "
+  "Money paid for work, such as most internships, is taxable as salary, a fee or other income. If you must also teach or work for the payer, it is less clear. If TDS was cut, a return can bring it back.",
+  br=["scholarships"], tl=["scholarship-and-stipend-tax-checker", "refund-estimator"],
+  alt=["is phd stipend taxable", "internship stipend taxable or not", "is fellowship taxable", "stipend par tax lagega", "tds cut on stipend refund"],
+  kw="stipend phd fellowship jrf srf internship apprentice trainee residency house job scholarship research", s=["itd"], ck="2026-12-27")
+Q("no-will-heir-shares", "misc", "Father died without a will. Who gets how much?",
+  "For a Hindu, Buddhist, Jain or Sikh man, his own property is divided equally between his wife, his mother and each son and daughter, married or not. The family of a child who died before him shares one part "
+  "(sections 8 to 10 of the Hindu Succession Act, 1956). A will, ancestral property, another religion or a State’s own law changes this. See a lawyer before you divide anything.",
+  tl=["legal-heir-share-calculator", "tax-after-a-death"],
+  alt=["who are legal heirs after father death", "daughter share in father property without will", "class 1 legal heirs share", "pita ki property me beti ka hissa", "mother share in son property after death"],
+  kw="legal heir heirs share intestate succession hindu will class property divide widow daughter son mother", s=["indiacode"], ck="2026-12-27")
+# ---- END round-86 scholarship-and-stipend-tax-checker, legal-heir-share-calculator
 
 def _curly(x):
     if isinstance(x, str):

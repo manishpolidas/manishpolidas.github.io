@@ -135,7 +135,8 @@ def tools(ui):
               (DEFENCE, "Defence family pension: is it exempt?", "en"),
               ("family-pension-tax-calculator", "The tax on a family pension"),
               ("superannuation-payout-checker", "More on superannuation fund payouts", "en"),
-              ("edli-death-insurance-calculator", "PF member died? The insurance the family can claim", "en")],  # round-85 edli-death-insurance-calculator
+              ("edli-death-insurance-calculator", "PF member died? The insurance the family can claim", "en"),  # round-85 edli-death-insurance-calculator
+              ("legal-heir-share-calculator", "No will? Who gets how much", "en")],  # round-86 legal-heir-share-calculator
         related=["family-pension-deduction", "gratuity", "superannuation-fund-payouts"],
         assume=f"Tax year {C.TAX_YEAR}, one receiver, and no tax-free gratuity used earlier in the employee's career. It sorts the amounts; "
                "it does not work out the total tax.",

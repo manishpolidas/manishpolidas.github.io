@@ -59,7 +59,8 @@ def tools(ui):
         next=[("exempt-receipt-finder", "Got a prize or award too? Is it tax-free", "en"),
               ("must-i-file-itr-checker", "Other reasons you may have to file"),
               ("first-job-tax-calculator", "Starting a job this year? Your first-year tax"),
-              ("income-tax-calculator", "All your income: tax in the old and new regime")],
+              ("income-tax-calculator", "All your income: tax in the old and new regime"),
+              ("ews-obc-creamy-layer-checker", "Applying under EWS or OBC? Check the tests", "en")],  # round-87 ews-obc-creamy-layer-checker
         assume="Assumes you are resident in India and use the new tax regime. Other income is taxed at the usual slab rates.",
         small="Information, not advice. The Act does not define “stipend” or “scholarship”, so a tax officer looks at your facts. For a large sum, ask a chartered accountant.",
         sections=[

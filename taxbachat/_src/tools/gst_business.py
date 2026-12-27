@@ -64,7 +64,8 @@ def tools(ui):
               fld("oi", "IGST", "Balance in your electronic credit ledger", "0") + fld("oc", "CGST", "", "0") + fld("os", "SGST", "", "0")))
     itc = dict(
         slug="gst-itc-calculator", group="business", order=40,
-        next=[("gst-due-dates", "When to file and pay"), ("e-invoice-e-way-bill-checker", "E-invoice and e-way bill")],
+        next=[("gst-due-dates", "When to file and pay"), ("e-invoice-e-way-bill-checker", "E-invoice and e-way bill"),
+              ("gst-late-fee-interest-calculator", "Return filed late? The fee and interest", "en")],  # round-87 gst-late-fee-interest-calculator
         name="GST input tax credit and cash to pay calculator",
         blurb="For one month: output tax, credit from GSTR-2B, blocked credit, reversals, the set-off order and the cash left to pay under each head.",
         desc="GST input tax credit and cash to pay calculator for a month: output tax, GSTR-2B credit, blocked "
@@ -129,7 +130,8 @@ def tools(ui):
          ["Tax paid late", "Interest at 18% a year", "", "24% a year on credit wrongly claimed and used"]])
     due = dict(
         slug="gst-due-dates", group="business", order=45,
-        next=[("gst-itc-calculator", "Work out input tax credit"), ("advance-tax-calculator", "Advance tax on your income")],
+        next=[("gst-itc-calculator", "Work out input tax credit"), ("advance-tax-calculator", "Advance tax on your income"),
+              ("gst-late-fee-interest-calculator", "Filed late? The fee and interest", "en")],  # round-87 gst-late-fee-interest-calculator
         name="GST due dates 2026-27",
         blurb="Your GST return calendar for tax year 2026-27 by taxpayer type and state, the next due date, late fees and a calendar file.",
         keywords=["gstr-1", "gstr-3b", "qrmp", "iff", "cmp-08", "gstr-4", "gstr-9", "gstr-9c", "itc-04", "gstr-7", "gstr-8", "late fee", "due date"],

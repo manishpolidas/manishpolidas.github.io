@@ -93,7 +93,8 @@ def tools(ui):
         ],
         next=[("documents-checklist", "Documents checklist for filing"),
               ("tax-year-converter", "Which year is it? Tax year and AY"),
-              ("ais-matcher", "Match your AIS with your return")],
+              ("ais-matcher", "Match your AIS with your return"),
+              ("ews-obc-creamy-layer-checker", "For an EWS or OBC certificate? Check the tests", "en")],  # round-87 ews-obc-creamy-layer-checker
         sources=[ACT, year_labels.SRC_SCOPE, EFILE], verified=VERIFIED,
     )
     return [t]

@@ -1,0 +1,473 @@
+{
+ "page": "ews-obc-creamy-layer-checker/",
+ "fn": "ews-obc-creamy-layer-checker",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Worked example: 6 lakh, 2 acres, 850 sq ft",
+   "in": {
+    "mode": "ews",
+    "ecat": "no",
+    "esal": 450000,
+    "efarm": 100000,
+    "eoth": 50000,
+    "acres": 2,
+    "flat": 850
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.fails": "",
+    "n.asks": "",
+    "verdict": "~likely yes"
+   }
+  },
+  {
+   "name": "7,99,999: below 8 lakh",
+   "in": {
+    "mode": "ews",
+    "ecat": "no",
+    "esal": 799999
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.fails": "",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "Exactly 8 lakh is not below",
+   "in": {
+    "mode": "ews",
+    "ecat": "no",
+    "esal": 800000
+   },
+   "expect": {
+    "n.status": "no",
+    "n.fails": "inc",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "4.99 acres passes",
+   "in": {
+    "mode": "ews",
+    "ecat": "no",
+    "esal": 0,
+    "acres": 4.99
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.fails": "",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "5 acres fails, even with no income",
+   "in": {
+    "mode": "ews",
+    "ecat": "no",
+    "esal": 0,
+    "acres": 5
+   },
+   "expect": {
+    "n.status": "no",
+    "n.fails": "acres",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "999 sq ft passes",
+   "in": {
+    "mode": "ews",
+    "ecat": "no",
+    "esal": 100000,
+    "flat": 999
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.fails": "",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "1,000 sq ft fails",
+   "in": {
+    "mode": "ews",
+    "ecat": "no",
+    "esal": 100000,
+    "flat": 1000
+   },
+   "expect": {
+    "n.status": "no",
+    "n.fails": "flat",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "100 sq yards in a notified town fails",
+   "in": {
+    "mode": "ews",
+    "ecat": "no",
+    "esal": 100000,
+    "plin": 100
+   },
+   "expect": {
+    "n.status": "no",
+    "n.fails": "plin",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "100 sq yards elsewhere passes",
+   "in": {
+    "mode": "ews",
+    "ecat": "no",
+    "esal": 100000,
+    "plout": 100
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.fails": "",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "200 sq yards elsewhere fails",
+   "in": {
+    "mode": "ews",
+    "ecat": "no",
+    "esal": 100000,
+    "plout": 200
+   },
+   "expect": {
+    "n.status": "no",
+    "n.fails": "plout",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "60 + 60 of both kinds: ask",
+   "in": {
+    "mode": "ews",
+    "ecat": "no",
+    "esal": 100000,
+    "plin": 60,
+    "plout": 60
+   },
+   "expect": {
+    "n.status": "ask",
+    "n.fails": "",
+    "n.asks": "mix"
+   }
+  },
+  {
+   "name": "40 + 50 of both kinds: 90, passes",
+   "in": {
+    "mode": "ews",
+    "ecat": "no",
+    "esal": 100000,
+    "plin": 40,
+    "plout": 50
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.fails": "",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "On an existing quota list",
+   "in": {
+    "mode": "ews",
+    "ecat": "yes",
+    "esal": 100000
+   },
+   "expect": {
+    "n.status": "no",
+    "n.fails": "cat",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "Two fails",
+   "in": {
+    "mode": "ews",
+    "ecat": "no",
+    "esal": 900000,
+    "acres": 6
+   },
+   "expect": {
+    "n.status": "no",
+    "n.fails": "inc,acres",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "No income typed: asks for it",
+   "in": {
+    "mode": "ews",
+    "ecat": "no",
+    "acres": 2
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Worked example: Group C on 9 lakh, rent 1 lakh",
+   "in": {
+    "mode": "obc",
+    "olist": "yes",
+    "dad": "gc",
+    "mum": "no",
+    "land": "no",
+    "os1": 900000,
+    "oo1": 100000
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.fails": "",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "Group A direct: fails at any income",
+   "in": {
+    "mode": "obc",
+    "olist": "yes",
+    "dad": "ga",
+    "mum": "no",
+    "land": "no",
+    "os1": 100000
+   },
+   "expect": {
+    "n.status": "no",
+    "n.fails": "dad",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "Mother a Colonel",
+   "in": {
+    "mode": "obc",
+    "olist": "yes",
+    "dad": "no",
+    "mum": "col",
+    "land": "no",
+    "os1": 100000
+   },
+   "expect": {
+    "n.status": "no",
+    "n.fails": "mum",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "Bank officer",
+   "in": {
+    "mode": "obc",
+    "olist": "yes",
+    "dad": "bo",
+    "mum": "no",
+    "land": "no",
+    "os1": 700000
+   },
+   "expect": {
+    "n.status": "no",
+    "n.fails": "dad",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "Bank clerk on 9 lakh: turns on salary, ask",
+   "in": {
+    "mode": "obc",
+    "olist": "yes",
+    "dad": "bc",
+    "mum": "no",
+    "land": "no",
+    "os1": 900000
+   },
+   "expect": {
+    "n.status": "ask",
+    "n.fails": "",
+    "n.asks": "inc"
+   }
+  },
+  {
+   "name": "Private job 7 lakh",
+   "in": {
+    "mode": "obc",
+    "olist": "yes",
+    "dad": "pvt",
+    "mum": "no",
+    "land": "no",
+    "os1": 700000
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.fails": "",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "Private job 9 lakh: ask",
+   "in": {
+    "mode": "obc",
+    "olist": "yes",
+    "dad": "pvt",
+    "mum": "no",
+    "land": "no",
+    "os1": 900000
+   },
+   "expect": {
+    "n.status": "ask",
+    "n.fails": "",
+    "n.asks": "inc"
+   }
+  },
+  {
+   "name": "Business income 8 lakh all three years",
+   "in": {
+    "mode": "obc",
+    "olist": "yes",
+    "dad": "biz",
+    "mum": "no",
+    "land": "no",
+    "oo1": 800000
+   },
+   "expect": {
+    "n.status": "no",
+    "n.fails": "inc",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "Business 7,99,999",
+   "in": {
+    "mode": "obc",
+    "olist": "yes",
+    "dad": "biz",
+    "mum": "no",
+    "land": "no",
+    "oo1": 799999
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.fails": "",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "Business over the limit in two years, under in the third",
+   "in": {
+    "mode": "obc",
+    "olist": "yes",
+    "dad": "biz",
+    "mum": "no",
+    "land": "no",
+    "oo1": 900000,
+    "oo2": 900000,
+    "oo3": 700000
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.fails": "",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "Public company executive on 7 lakh: the exception",
+   "in": {
+    "mode": "obc",
+    "olist": "yes",
+    "dad": "exe",
+    "mum": "no",
+    "land": "no",
+    "os1": 700000
+   },
+   "expect": {
+    "n.status": "ok",
+    "n.fails": "",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "Public company executive on 8 lakh",
+   "in": {
+    "mode": "obc",
+    "olist": "yes",
+    "dad": "exe",
+    "mum": "no",
+    "land": "no",
+    "os1": 800000
+   },
+   "expect": {
+    "n.status": "no",
+    "n.fails": "dad",
+    "n.asks": "inc"
+   }
+  },
+  {
+   "name": "Group B: ask",
+   "in": {
+    "mode": "obc",
+    "olist": "yes",
+    "dad": "gb",
+    "mum": "no",
+    "land": "no",
+    "os1": 600000
+   },
+   "expect": {
+    "n.status": "ask",
+    "n.fails": "",
+    "n.asks": "dad"
+   }
+  },
+  {
+   "name": "Big farm, 20 lakh farm income",
+   "in": {
+    "mode": "obc",
+    "olist": "yes",
+    "dad": "farm",
+    "mum": "no",
+    "land": "farm",
+    "of1": 2000000
+   },
+   "expect": {
+    "n.status": "ask",
+    "n.fails": "",
+    "n.asks": "inc,land"
+   }
+  },
+  {
+   "name": "Not on the Central list",
+   "in": {
+    "mode": "obc",
+    "olist": "no",
+    "dad": "gc",
+    "mum": "no",
+    "land": "no",
+    "os1": 300000
+   },
+   "expect": {
+    "n.status": "no",
+    "n.fails": "list",
+    "n.asks": ""
+   }
+  },
+  {
+   "name": "No income typed",
+   "in": {
+    "mode": "obc",
+    "olist": "yes",
+    "dad": "gc",
+    "mum": "no",
+    "land": "no"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

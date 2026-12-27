@@ -4134,6 +4134,20 @@ Q("torn-note", "misc", "Where can I change a torn or damaged note?",
   alt=["torn 500 note exchange", "phata hua note kaha badle", "burnt note exchange rbi", "bank refusing torn note", "damaged note half value"],
   kw="torn damaged burnt soiled mutilated note currency exchange change bank rbi phata", s=["rbi"], ck="2026-12-27")
 # ---- END round-91 kyc-update-due-checker, torn-note-exchange-checker
+# ---- BEGIN round-92 restaurant-bill-gst-checker, fastag-annual-pass-calculator (PIB and CBIC pages read 27 December 2026)
+Q("restaurant-bill-check", "misc", "Can a restaurant charge 18% GST and a service charge?",
+  "Most restaurants must charge 5% GST. Only a hotel’s restaurant can charge 18%, if a room cost above ₹7,500 a day last year or the hotel chose that rate. "
+  "A service charge is your choice: the consumer authority says it must not be added on its own. Type your bill to see the right total.",
+  tl=["restaurant-bill-gst-checker", "gst-calculator"],
+  alt=["hotel charged 18% gst and service charge", "is service charge compulsory in restaurant", "restaurant gst 5 or 18", "service charge dena zaroori hai", "restaurant bill wrong gst"],
+  kw="restaurant hotel food bill gst service charge cafe tip complaint 1915", s=["pib"], ck="2026-12-27")
+Q("fastag-annual-pass", "misc", "Is the FASTag annual pass worth it?",
+  "It costs ₹3,075 in 2026-27 and covers 200 crossings or one year, whichever ends first, on National Highways and National Expressways. At a ₹100 toll it pays for itself in 31 crossings. "
+  "It is only for private cars, jeeps and vans, and not for state roads.",
+  tl=["fastag-annual-pass-calculator", "vehicle-total-cost-of-ownership"],
+  alt=["fastag annual pass worth it", "fastag yearly pass price", "fastag 200 trips pass", "fastag pass lena chahiye", "toll annual pass for car"],
+  kw="fastag annual yearly pass toll highway plaza crossings car", s=["pib"], ck="2026-12-27")
+# ---- END round-92 restaurant-bill-gst-checker, fastag-annual-pass-calculator
 
 def _curly(x):
     if isinstance(x, str):

@@ -1,0 +1,23 @@
+{"page": "restaurant-bill-gst-checker/", "fn": "restaurant-bill-gst-checker",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the food total"}},
+  {"name": "Page example: 5% of 2,200 = 110 charged, 100 due; back 200 + 10 = 210; total 2,100", "in": {"food": 2000, "svc": 200, "gst": 110, "place": "own", "asked": 2310}, "expect": {"n.state": "high", "n.taxed": true, "n.due": 100, "n.over": 10, "n.back": 210, "n.right": 2100, "n.other": 0, "n.draft": "~₹210"}},
+  {"name": "Right bill: 5% of 1,000", "in": {"food": 1000, "gst": 50, "place": "own"}, "expect": {"n.state": "ok", "n.back": 0, "n.right": 1050, "n.draft": "", "verdict": "~looks right"}},
+  {"name": "18% outside a hotel: 180 charged, 50 due, back 130", "in": {"food": 1000, "gst": 180, "place": "own"}, "expect": {"n.state": "high", "n.due": 50, "n.over": 130, "n.right": 1050}},
+  {"name": "Hotel, room 7,500 exactly (not above): 18% may be chosen", "in": {"food": 1000, "gst": 180, "place": "hotel", "room": 7500}, "expect": {"n.state": "ok", "n.maybe": true, "n.back": 0, "n.dueHigh": 180, "verdict": "~may be right"}},
+  {"name": "Hotel, room 7,501: 18% is right", "in": {"food": 1000, "gst": 180, "place": "hotel", "room": 7501}, "expect": {"n.state": "ok", "n.maybe": false, "n.rate": 18, "n.back": 0, "n.right": 1180}},
+  {"name": "Costly hotel charged only 5%: nothing to ask back, typed GST kept", "in": {"food": 1000, "gst": 50, "place": "hotel", "room": 9000}, "expect": {"n.state": "low", "n.back": 0, "n.right": 1050}},
+  {"name": "Hotel, room not known, 5%", "in": {"food": 1000, "gst": 50, "place": "hotel"}, "expect": {"n.state": "ok", "n.rate": 5, "n.maybe": false}},
+  {"name": "Hotel, 18% on food + service: 198 = 18% of 1,100; due 180; back 118", "in": {"food": 1000, "svc": 100, "gst": 198, "place": "hotel", "room": 8000}, "expect": {"n.taxed": true, "n.due": 180, "n.over": 18, "n.back": 118, "n.right": 1180}},
+  {"name": "Hotel between the two rates: 100 on 1,000 is over 5%", "in": {"food": 1000, "gst": 100, "place": "hotel"}, "expect": {"n.state": "high", "n.due": 50, "n.over": 50}},
+  {"name": "Room price ignored outside a hotel", "in": {"food": 1000, "gst": 180, "place": "own", "room": 9000}, "expect": {"n.over": 130}},
+  {"name": "No GST number: all tax comes back", "in": {"food": 1000, "gst": 50, "place": "own", "reg": "none"}, "expect": {"n.state": "bar", "n.due": 0, "n.over": 50, "n.right": 1000}},
+  {"name": "Composition dealer, no GST added", "in": {"food": 1000, "place": "own", "reg": "comp"}, "expect": {"n.state": "ok", "n.right": 1000, "n.back": 0}},
+  {"name": "Service charge agreed, GST on food only", "in": {"food": 1000, "svc": 100, "gst": 50, "place": "own", "agree": "yes"}, "expect": {"n.state": "ok", "n.back": 0, "n.right": 1150}},
+  {"name": "Service charge agreed, but taxed: 5 back", "in": {"food": 1000, "svc": 100, "gst": 55, "place": "own", "agree": "yes"}, "expect": {"n.taxed": true, "n.back": 5, "n.right": 1150}},
+  {"name": "GST left blank: 5% added", "in": {"food": 1000, "place": "own"}, "expect": {"n.state": "blank", "n.due": 50, "n.right": 1050, "n.back": 0}},
+  {"name": "Discount and alcohol: (1,200 - 200) x 5% = 50, + 600 = 1,650; asked 1,700 leaves 50", "in": {"food": 1200, "disc": 200, "liq": 600, "gst": 50, "place": "own", "asked": 1700}, "expect": {"n.state": "ok", "n.right": 1650, "n.other": 50}},
+  {"name": "Rounding: 5% of 999 = 49.95, charged 50", "in": {"food": 999, "gst": 50, "place": "own"}, "expect": {"n.state": "ok", "n.right": 1049}},
+  {"name": "Discount above food", "in": {"food": 100, "disc": 200}, "expect": {"empty": true, "emptySub": "~discount"}}
+ ]
+}

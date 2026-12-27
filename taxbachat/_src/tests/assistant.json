@@ -1930,6 +1930,8 @@
   {"name": "Round-91 deposit-insurance-cover-checker: Reach", "eval": "TLR(\"bank fails is my fd safe\",\"fd-safe-if-bank-fails\",\"deposit-insurance-cover-checker\")"},
   {"name": "Round-91 bank-locker-loss-compensation: Reach", "eval": "TLR(\"bank locker theft compensation\",\"bank-locker-loss\",\"bank-locker-loss-compensation\")"},
   {"name": "Round-91 kyc-update-due-checker: Reach", "eval": "TLR(\"account frozen for kyc\",\"kyc-update-due\",\"kyc-update-due-checker\")"},
-  {"name": "Round-91 torn-note-exchange-checker: Reach", "eval": "TLR(\"torn 500 note exchange\",\"torn-note\",\"torn-note-exchange-checker\")"}
+  {"name": "Round-91 torn-note-exchange-checker: Reach", "eval": "TLR(\"torn 500 note exchange\",\"torn-note\",\"torn-note-exchange-checker\")"},
+  {"name": "Round-92 restaurant-bill-gst-checker: Reach", "eval": "TLR(\"hotel charged 18% gst and service charge\",\"restaurant-bill-check\",\"restaurant-bill-gst-checker\")"},
+  {"name": "Round-92 fastag-annual-pass-calculator: Reach", "eval": "TLR(\"fastag annual pass worth it\",\"fastag-annual-pass\",\"fastag-annual-pass-calculator\")"}
  ]
 }

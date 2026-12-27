@@ -250,6 +250,7 @@ def _ev(ui):
                  "p_maint": "15000", "p_ins": "35000", "p_res": "50"},
         css=CSS,
         who=["salaried", "biz"],
+        next=[("fastag-annual-pass-calculator", "Pay highway tolls? See if the FASTag annual pass saves money", "en")],  # round-92
         related=["electric-vehicle-loan-interest-80eeb", "depreciation-and-the-180-day-rule", "gst-input-tax-credit",
                  "car-from-your-employer"],
         assume="Total cost is the fall in value plus loan interest plus running costs. Every price, efficiency and resale "
@@ -370,6 +371,7 @@ def _tco(ui):
                  "fuel": "100", "fuelup": "3", "maint": "15000", "maintup": "5", "tyre": "24000", "life": "40000", "park": "2000"},
         css=CSS,
         who=["salaried", "biz"],
+        next=[("fastag-annual-pass-calculator", "Pay highway tolls? See if the FASTag annual pass saves money", "en")],  # round-92
         related=["depreciation-and-the-180-day-rule", "gst-input-tax-credit", "car-from-your-employer",
                  "electric-vehicle-loan-interest-80eeb"],
         assume="Total cost is the fall in value plus interest and fee plus running costs. Depreciation rates, tax rates, "

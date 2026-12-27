@@ -80,9 +80,17 @@
       var fy = hasSale ? P.fy(v.sdate) : 2026;
       var year = P.yearName(Math.min(2026, Math.max(2023, fy)));
       var house = asset === "house", land = asset === "land", agri = asset === "agri", other = asset === "other";
-      var invHouse = (v.newhouse || 0) + (v.cgas || 0);
-      var invAgri = (v.newagri || 0) + (v.cgas || 0);
       var rows = [], work = [], notes = [], left = G, total = 0;
+      // Farmland: one Capital Gains Account deposit counts once. It goes to farmland first (54B saves rupee for rupee, 54F
+      // only a share), up to the gain that the house and farmland already bought leave open; the rest goes to the house.
+      var dep = v.cgas || 0, depAgri = 0;
+      if (agri && dep) {
+        var got54f = (v.owned || "0") !== "2" && N > 0 ? G * Math.min(v.newhouse || 0, CAP54, N) / N : 0;
+        depAgri = Math.min(dep, Math.max(0, Math.ceil(G - got54f - (v.newagri || 0))));
+        notes.push("Your Capital Gains Account deposit is counted once: " + M(depAgri) + " for farmland" + (dep > depAgri ? " and " + M(dep - depAgri) + " for a house" : "") + ". It must be spent on what you deposited it for.");
+      }
+      var invHouse = (v.newhouse || 0) + dep - depAgri;
+      var invAgri = (v.newagri || 0) + depAgri;
       var tbl = [];
 
       // Section 54: a house sold, another house bought or built.

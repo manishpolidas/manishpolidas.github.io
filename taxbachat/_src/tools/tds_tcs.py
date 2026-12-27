@@ -8,18 +8,19 @@ SEC397 = ("Income-tax Act, 2025: section 397 (higher rate when no PAN), FAQs fro
 SRC_TDS = [
     ("Income-tax Act, 2025: section 393 (TDS on payments other than salary), on the Income Tax Department site",
      "https://www.incometaxindia.gov.in/w/section-393-6"),
-    ("TaxGuru: TDS rates, thresholds and compliance for tax year 2026-27 under the Income-tax Act, 2025 (section and item numbers)",
-     "https://taxguru.in/income-tax/income-tax-act-2025-tds-rates-thresholds-compliance-ty-2026-27.html"),
+    # settled-tds (27 Dec 2026): every row of _rows() read against these tables, as amended by sections 84 and 85 of the Finance Act, 2026
+    ("Income-tax Act, 2025 (Gazette of India, 21 August 2025): section 393 Tables (Gazette pages 398 to 415), rates, limits and no-deduction cases",
+     "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
     SEC397,
     ("Income Tax Department: TDS rate charts", "https://www.incometaxindia.gov.in/w/tds-rates-1"),
 ]
 SRC_TCS = [
     ("Income-tax Act, 2025: section 394 (tax collected at source), on the Income Tax Department site",
      "https://www.incometaxindia.gov.in/w/section-394-6"),
-    ("TaxGuru: TCS rate chart for tax year 2026-27 under the Income-tax Act, 2025",
-     "https://taxguru.in/income-tax/tcs-rate-chart-tax-year-2026-27-income-tax-act-2025.html"),
-    ("Finance Bill 2026 (section 394(1) changes: TCS on education, medical and tour packages)",
-     "https://incometaxindia.gov.in/Budgets%20and%20Bills/2026/Finance_Bill-2026.pdf"),
+    ("Income-tax Act, 2025 (Gazette of India, 21 August 2025): section 394(1) Table (Gazette pages 417 to 418)",
+     "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+    ("Finance Act, 2026, section 85: new rates in the section 394(1) Table (Gazette)",
+     "https://egazette.gov.in/WriteReadData/2026/271439.pdf"),
     ("Income Tax Department: Form 124, the statement of claims given to an employer (replaces Form 12BB)",
      "https://www.incometaxindia.gov.in/documents/d/guest/fn-124"),
     ("e-Filing portal: Link Aadhaar FAQ (₹1,000 fee, exemptions, inoperative PAN, mismatch and biometric route)",
@@ -65,27 +66,31 @@ def _rows():
       "TDS applies when the payment is ₹50,000 or more (section 392(7)), so at exactly ₹50,000 too.", 0.20)
     a("int-bank-senior", "Interest from a bank or post office, senior citizen (60 or over)", "fd interest bank deposit senior 194a post office",
       "393(1) item 5(ii)", "194A", 0.10, 100000, "all", "10%", "Interest above ₹1 lakh a year from each bank", S,
-      "The limit is per bank (all its branches together), not across your banks. This site counts savings account interest towards the limit; "
-      "many banks do not deduct TDS on it, and we have not confirmed the rule, so check with your bank.", 0.20)
+      "The limit is per bank (all its branches together), not across your banks. Fixed and recurring deposit interest counts. Savings account interest at a banking company does not: no TDS is cut on it (section 393(4), Table Sl. 7(c)(iii)). "
+      "A co-operative bank cuts TDS on savings interest only if its turnover last year was above ₹50 crore and your interest there is above the limit. "
+      "The Act does not settle post office savings accounts by name, so ask the post office.", 0.20)
     a("int-bank", "Interest from a bank, co-operative bank or post office, under 60", "fd interest bank deposit rd 194a post office savings",
       "393(1) item 5(ii)", "194A", 0.10, 50000, "all", "10%", "Interest above ₹50,000 a year from each bank", S,
-      "This site counts savings account interest towards the limit; many banks do not deduct TDS on it, and we have not confirmed the rule, "
-      "so check with your bank. Use Form 121 if your tax for the year is nil.", 0.20)
+      "Fixed and recurring deposit interest counts. Savings account interest at a banking company does not: no TDS is cut on it (section 393(4), Table Sl. 7(c)(iii)). "
+      "A co-operative bank cuts TDS on savings interest only if its turnover last year was above ₹50 crore and your interest there is above the limit. "
+      "The Act does not settle post office savings accounts by name, so ask the post office. Use Form 121 if your tax for the year is nil.", 0.20)
     a("int-other", "Interest from a company, firm or an individual (not a bank)", "interest company deposit nbfc 194a loan",
       "393(1) item 5(iii)", "194A", 0.10, 10000, "all", "10%", "Interest above ₹10,000 a year", S,
-      "Interest paid by an individual or HUF who isn’t subject to audit needs no TDS.", 0.20)
+      "An individual or HUF deducts only if their business turnover last year was above ₹1 crore, or professional receipts above ₹50 lakh.", 0.20)
     a("int-sec", "Interest on securities (listed debentures, bonds)", "debenture bond securities 193 interest", "393(1) item 5(i)",
       "193", 0.10, 10000, "all", "10%", "Interest above ₹10,000 a year", S, "", 0.20)
     a("dividend", "Dividend from a company", "dividend 194 company shares", "393(1) item 7", "194", 0.10, 10000, "all", "10%",
-      "Dividend above ₹10,000 a year to a resident individual", S,
+      "Dividend above ₹10,000 in the year from one company, for an individual paid other than in cash. Otherwise from the first rupee", S,
       "Mutual fund income is in its own row. Dividends are taxed in your return whether or not TDS is cut. "
-      "The ₹10,000 limit is not yet confirmed from an official text (one summary we cite says there is no limit), so check with the company.", 0.20)
+      "The ₹10,000 limit is only for an individual shareholder paid by a mode other than cash (section 393(4), Table Sl. 10(f)). "
+      "An HUF, a firm or a company, or anyone paid in cash, has TDS from the first rupee.", 0.20)
     a("mf", "Income from mutual fund units", "mutual fund units 194k dividend", "393(1) item 4(i)", "194K", 0.10, 10000, "all", "10%",
       "Income above ₹10,000 a year", S, "Capital gains on a resident’s redemption are not covered.", 0.20)
-    RENT_TT = ("Rent above ₹50,000 for a month or part of a month. This tool checks only the yearly total (₹6 lakh): a month above ₹50,000 needs TDS even if the year is below ₹6 lakh. Check each month’s rent.")
+    # settled-tds: the limit is monthly (393(1) Table Sl. 2(ii), page 399). thr stays the 12-month figure; the scripts scale it to the months.
+    RENT_TT = "Rent above ₹50,000 for a month or part of a month, even if the year is below ₹6 lakh. Check each month’s rent"
     a("rent-bld", "Rent of land, building or furniture paid by a business or professional", "rent office shop landlord 194i",
       "393(1) item 2(ii)", "194I(b)", 0.10, 600000, "all", "10%", RENT_TT, S,
-      "Applies to the whole rent once the limit is crossed. Paid by a company, a firm, or a person subject to audit.", 0.20)
+      "Applies to the whole of the rent for a month above the limit. Paid by a company, a firm, or a person subject to audit.", 0.20)
     a("rent-mach", "Rent of plant, machinery or equipment", "rent machinery equipment 194i", "393(1) item 2(ii)", "194I(a)", 0.02, 600000,
       "all", "2%", RENT_TT, S, "", 0.20)
     a("rent-ind", "Rent paid by an individual or HUF who isn’t under audit (house rent)", "rent house tenant landlord 194ib flat",
@@ -93,13 +98,15 @@ def _rows():
       "Rent above ₹50,000 for a month or part of a month. This tool spreads the year’s rent over the months you enter. "
       "Check each month’s rent if it changed in the year.", I,
       "A tenant deducts once, in the last month of the tenancy or in March, on the whole year’s rent: enter the year’s rent. No TAN needed.", 0.20)
-    a("prof", "Professional fees (doctor, lawyer, CA, consultant, freelancer)", "professional fees consultant freelancer 194j doctor lawyer",
+    a("prof", "Professional fees (doctor, lawyer, CA, consultant, freelancer)", "professional fees consultant freelancer 194j doctor lawyer royalty",
       "393(1) item 6(iii)", "194J(b)", 0.10, 50000, "all", "10%", "Fees above ₹50,000 a year from one client", S,
-      "A freelancer with a nil-tax year can apply for a lower deduction certificate. Director’s fee: see the next row.", 0.20)
+      "A freelancer with a nil-tax year can apply for a lower deduction certificate. Director’s fee: see the next row. "
+      "Royalty is also 10% above ₹50,000, except royalty for selling, distributing or showing films, which is 2%.", 0.20)
     a("dir", "Director’s fee (not salary)", "director fee sitting fee board 194j", "393(1) item 6(iii)", "194J(b)", 0.10, 0, "all", "10%",
       "No threshold: from the first rupee", S, "Check with your company or a professional whether a payment is a fee or salary.", 0.20)
-    a("tech", "Technical services, call-centre work and royalty", "technical fees royalty call centre 194j", "393(1) item 6(iii)",
-      "194J(a)", 0.02, 50000, "all", "2%", "Payment above ₹50,000 a year", S, "", 0.20)
+    a("tech", "Technical services, call-centre work and film royalty", "technical fees film royalty call centre 194j", "393(1) item 6(iii)",
+      "194J(a)", 0.02, 50000, "all", "2%", "Payment above ₹50,000 a year", S,
+      "The 2% rate covers royalty only for the sale, distribution or exhibition of films. Any other royalty is 10%: use the professional fees row.", 0.20)
     a("contr-i", "Contractors: payee is an individual or HUF", "contractor works contract labour 194c", "393(1) item 6(i)", "194C", 0.01,
       100000, "cont", "1%", "A single payment above ₹30,000, or ₹1 lakh in the year", S,
       "Includes advertising, catering, transport and manpower supply by contract.", 0.20)
@@ -111,7 +118,7 @@ def _rows():
       "Commission above ₹20,000 a year", S, "", 0.20)
     a("ins-comm", "Insurance commission (agent)", "insurance agent commission 194d", "393(1) item 1(i)", "194D", 0.02, 20000, "all",
       "2% (individual agent)", "Commission above ₹20,000 a year", S, "Paid to a company the rate is 10%.", 0.20)
-    a("lottery-comm", "Commission on lottery tickets", "lottery ticket commission 194g", "393(1) item 1(iii)", "194G", 0.02, 20000,
+    a("lottery-comm", "Commission on lottery tickets", "lottery ticket commission 194g", "393(3) item 4", "194G", 0.02, 20000,
       "all", "2%", "Above ₹20,000 a year", S, "", 0.20)
     a("property", "Buying a house or land from a resident (not farmland)", "property purchase flat plot buyer 194ia sale deed",
       "393(1) item 3(i)", "194IA", 0.01, 5000000, "all", "1%", "Price or stamp duty value of ₹50 lakh or more", I,
@@ -123,7 +130,8 @@ def _rows():
       500000, "all", "10%", "Compensation above ₹5 lakh", S, "Farmland in a rural area is not covered.", 0.20)
     a("lic", "Life insurance payout that isn’t exempt", "life insurance maturity 194da ulip", "393(1) item 8(i)", "194DA", 0.02,
       100000, "all", "2% of the taxable part", "Payout above ₹1 lakh a year", S,
-      "TDS is on the income part: the payout minus the premiums paid. Enter that part.", 0.20)
+      "TDS is on the income part: the payout minus the premiums paid. Enter that part. The ₹1 lakh limit is tested on the whole payout, so a payout above it "
+      "has 2% TDS on its income part even when that part is smaller.", 0.20)
     a("lottery", "Lottery, crossword puzzle or card game winnings", "lottery winnings prize crossword 194b", "393(3) item 1", "194B", 0.30,
       10000, "single", "30%", "A single winning above ₹10,000", S, "", _N)
     a("online-game", "Online game winnings", "online gaming winnings fantasy rummy 194ba", "393(3) item 2", "194BA", 0.30, 0, "none",
@@ -143,7 +151,7 @@ def _rows():
       "393(3) item 7", "194T", 0.10, 20000, "all", "10%", "Above ₹20,000 a year", S, "", 0.20)
     a("cash", "Cash withdrawal from a bank (above the limit)", "cash withdrawal 194n bank", "393(3) item 5", "194N", 0.02, 10000000,
       "excess", "2% on the amount above ₹1 crore", "Above ₹1 crore a year (₹3 crore for co-operative societies)", S,
-      "Higher rates apply if you haven’t filed returns for three years.", _N)
+      "The table in the 2025 Act gives one rate, 2%. It does not repeat the 1961 Act’s lower limit and higher rate for people who had not filed returns.", _N)
     a("nr", "Payment to a non-resident (fees, royalty, interest, other income)", "non resident nri payment 195 remit foreign",
       "393(2) item 17", "195", _N, 0, "none", "The rate in the Act or the tax treaty", "No limit", "NR",
       "Interest on an NRO account is 30% plus surcharge and cess. Treaty rates are lower. A lower deduction certificate (Form 128) can cut it.")
@@ -190,7 +198,7 @@ def tools(ui):
                    fld("amt", "This payment", "What is being paid or credited now", "50,000")
                    + fld("prior", "Already paid to this person this year", "Earlier payments of the same kind in tax year 2026-27", "0")
                    + fld("pbase", "TDS already deducted on", "Of the earlier payments, the amount TDS was cut from. Blank: worked out for you", "")
-                   + fld("months", "Months of rent (house rent only)", "Months the rent above covers in the tax year; blank is 12", "12", dec=True)
+                   + fld("months", "Months of rent (rent only)", "Months the rent above covers in the tax year; blank is 12", "12", dec=True)
                    + seg("pan", "Has the person given a valid PAN?", [("y", "Yes"), ("n", "No or inoperative")]))),
         script="t/tds-rates.js", scripts=("t/tdsp-common.js",), data=data,
         example={"pay": "prof", "amt": "300000"},
@@ -217,6 +225,7 @@ def tools(ui):
              "tax for the year is nil, a lower deduction certificate stops it.</p>"),
             ("Common mistakes", ui.bullets([
                 "Thinking TDS is only for the rich. A bank deducts on ₹60,000 of fixed deposit interest if you are under 60.",
+                "Counting savings account interest towards a bank’s limit. A banking company cuts no TDS on it, though it is still taxable.",
                 "Forgetting that the limit is per bank, not across your banks.",
                 "Not checking Form 26AS: if the payer deducted but didn’t deposit or report, you won’t get credit. Ask them to correct their statement.",
                 "Giving a PAN that isn’t linked to Aadhaar: see the " + ui.tool("pan-aadhaar-link-guide", "PAN-Aadhaar link guide") + ".",
@@ -235,7 +244,7 @@ def tools(ui):
                 ("Where do I see my TDS?", "In Form 26AS and the AIS on the e-filing portal, and in the certificate the payer gives you."),
             ])),
             ("What this page leaves out", "<p>Surcharge and cess on payments to non-residents, special rules for a few sectors, and lower deduction "
-             "certificates. Section and item numbers come from the Act as summarised in secondary sources: check the Act before quoting one in a notice. "
+             "certificates. Section and item numbers, rates and limits were read in the tables of section 393 in the Gazette text of the Act, with the Finance Act, 2026 changes. "
              "The deposit and certificate rules for individuals buying property or paying rent are described in general terms. "
              "Ask a chartered accountant about anything unusual.</p>"),
         ],
@@ -244,7 +253,7 @@ def tools(ui):
               ("rent-to-nri-landlord-tds-calculator", "Paying rent to an NRI landlord?", "en"),  # round-71 rent-to-nri-landlord-tds-calculator
               ("ecommerce-seller-tds-reconciler", "Marketplace seller? Check the 0.1% TDS", "en")],  # round-71 ecommerce-seller-tds-reconciler
         assume="Rates and limits for tax year 2026-27 (1 April 2026 to 31 March 2027), for payments to residents unless stated. Earlier payments are assumed to have been under the limit.",
-        sources=SRC_TDS, verified=VERIFIED,
+        sources=SRC_TDS, verified="2026-12-27",
     )
 
     # ------------------------------------------------------------------ TCS
@@ -253,7 +262,7 @@ def tools(ui):
              ("tour", "Overseas tour package bought in India"),
              ("oth", "Money sent abroad for other purposes (investment, gifts, travel, family support)"),
              ("car", "Motor vehicle bought for more than ₹10 lakh"),
-             ("lux", "Luxury goods (watch, art, yacht and similar) of ₹10 lakh or more"),
+             ("lux", "Luxury goods (watch, art, yacht and similar) bought for more than ₹10 lakh"),
              ("min", "Liquor, scrap, timber, tendu leaves, minerals bought for trade; parking, toll, mining contracts")]
     tcs = dict(
         slug="tcs-calculator",
@@ -287,6 +296,7 @@ def tools(ui):
                  ["Other LRS purposes", "20%", "On the amount above ₹10 lakh in the year"],
                  ["Overseas tour package", "2%", "No limit: from the first rupee"],
                  ["Motor vehicle", "1%", "On vehicles over ₹10 lakh"],
+                 ["Notified luxury goods", "1%", "On goods over ₹10 lakh; exactly ₹10 lakh has none"],
                  ["Liquor, scrap, timber, tendu leaves, minerals, parking, toll", "2%", "No limit"]])
              + "<p>The Finance Act, 2026 cut education and medical remittances from 5% to 2% and made overseas tour packages a flat 2%, "
                "with no ₹10 lakh limit. TCS is in section 394 of the Income-tax Act, 2025 (old section 206C). With no valid PAN, the rate is the higher of twice the "
@@ -309,16 +319,15 @@ def tools(ui):
             ("Questions", ui.faq([
                 ("Is TCS an extra tax?", "No. It is an advance against your income tax, like TDS. You claim it in your return."),
                 ("Does the ₹10 lakh limit reset every year?", "Yes, each financial year (1 April to 31 March)."),
-                ("What about the luxury goods list?", "The government notifies the list and the limits. Check the current list before relying on this page. "
-                 "This page charges TCS on luxury goods from exactly ₹10 lakh; the law may say goods of a value exceeding ₹10 lakh, which would make "
-                 "exactly ₹10 lakh nil. We have not confirmed the wording."),
+                ("What about the luxury goods list?", "The Act covers a “sale consideration exceeding ten lakh rupees” for goods the government notifies (section 394(1), Table Sl. 6). So a price of "
+                 "exactly ₹10 lakh has no TCS, and a price above it has 1% on the whole price. Check the current notified list before relying on this page."),
             ])),
-            ("What this page leaves out", "<p>Rates for goods such as liquor and scrap (taken from a secondary summary of section 394), the exact list of luxury goods, "
-             "and TCS on the sale of other items. The ₹10 lakh limit is taken as one limit across education, medical and other LRS purposes; the luxury goods limit "
-             "and list should be checked in the Act. See a chartered accountant for large amounts.</p>"),
+            ("What this page leaves out", "<p>The exact list of notified luxury goods, "
+             "and TCS on the sale of other items. The ₹10 lakh limit is taken as one limit across education, medical and other LRS purposes. "
+             "See a chartered accountant for large amounts.</p>"),
         ],
         assume="TCS is taken on the amount above ₹10 lakh of LRS remittances in the financial year, added up for the person. Rates for tax year 2026-27.",
-        sources=SRC_TCS, verified=VERIFIED,
+        sources=SRC_TCS, verified="2026-12-27",
     )
 
     # ------------------------------------------------------------------ Form 121

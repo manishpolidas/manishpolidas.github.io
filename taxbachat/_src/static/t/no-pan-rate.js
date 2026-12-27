@@ -12,7 +12,7 @@
     if (row.mode === "none" || !thr || (row.id === "ecom" && noPan)) return g;
     if (row.mode === "single") return g > thr ? g : 0;
     if (row.mode === "excess") return Math.max(0, tot - thr) - Math.max(0, prior - thr);
-    if (row.id === "rent-ind") return (last || tot / 12) > D.rentMonth ? tot - (done ? prior : 0) : 0;
+    if (/^rent-(ind|bld|mach)$/.test(row.id)) return (last || tot / 12) > D.rentMonth ? tot - (done ? prior : 0) : 0;
     var over = row.id === "property" || row.id === "epf" ? tot >= thr : tot > thr;
     if (over) return prior > thr || done ? g : tot;
     return row.mode === "cont" && g > ONE ? g : 0;
@@ -96,6 +96,7 @@
     if (row && key !== "nr") notes.push("The limit for this payment: " + row.tt + ".");
     if (row && prior && !v.hdone && use.base > use.gross) notes.push("Your earlier payments are included, because the year’s total has now crossed the limit.");
     if (row && key === "rent-ind" && !o.last) notes.push("Enter the last month’s rent. The ₹50,000 test is monthly, and with no PAN the TDS cannot be more than that month’s rent. Until then, the rent is spread over 12 months.");
+    if (row && (key === "rent-bld" || key === "rent-mach") && !o.last) notes.push("Enter the last month’s rent if this is not a full year’s rent. The ₹50,000 test is monthly; until then, the rent is spread over 12 months.");
     if (row && key === "ecom") notes.push("The ₹5 lakh limit is only for an individual or HUF seller who has given a PAN or Aadhaar. For any other seller TDS starts from the first rupee.");
     if (key === "nr") notes.push("The higher rate is shown without surcharge and cess. Tax rates in the Finance Act have both added, so use the total rate you would deduct.");
     if (tcs && D.lrs.indexOf(key) >= 0) notes.push("The LRS limit is counted across all of the buyer’s remittances in the year. A bank usually needs a PAN before it sends money under the LRS at all.");

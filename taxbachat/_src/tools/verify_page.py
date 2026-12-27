@@ -79,14 +79,14 @@ ITEMS = [
          plain="The last date for Form 67 (foreign tax credit). The e-filing portal says file it by the return due date, and the site now says to file it with your return. An amended rule is reported to allow a later date, up to the end of the assessment year; that is not confirmed.",
          links=["foreign-tax-credit-calculator"]),
     dict(id="form-121-depository", topic="TDS and TCS", status="open",
-         plain="Giving Form 121 once to your depository (NSDL or CDSL) from 1 April 2027 for listed securities in demat. This is reported from the Finance Act, 2026, but is not on the e-filing portal's help page on Form 121, so the pages mark it as reported.",
+         plain="Giving Form 121 once to your depository (NSDL or CDSL) from 1 April 2027 for listed securities in demat. The Finance Act, 2026 (section 84) allows it from that date; the procedure is still to be prescribed and is not on the e-filing portal's help page on Form 121, so check with your depository then.",
          links=["form-15g-15h"]),
     # ---- open: filing and tax authorities' practice
     dict(id="rent-tds-no-pan-cap", topic="TDS and TCS", status="resolved",
          plain="Rent TDS when the landlord has no PAN: the 20% deduction cannot be more than the last month’s rent. The old law (194-IB) had this limit, and section 397(2)(e) of the Income-tax Act, 2025 keeps it. The calculators now show the limited figure.",
          links=["rent-tds-calculator"]),
     dict(id="rent-tds-month", topic="TDS and TCS", status="resolved",
-         plain="Rent TDS threshold: the limit is ₹50,000 for a month or part of a month (section 393(1) of the Income-tax Act, 2025, Table item 2). For rent paid by a business, the TDS rate finder and TDS ledger check only the yearly total (₹6 lakh), and say so: a month above ₹50,000 needs TDS even if the year is below ₹6 lakh.",
+         plain="Rent TDS threshold: the limit is ₹50,000 for a month or part of a month (section 393(1) of the Income-tax Act, 2025, Table item 2). For rent paid by a business, the TDS rate finder now tests the months you enter and the TDS ledger tests each month.",
          links=["tds-rate-finder"]),
     # ---- BEGIN round-60 tds-late (VERIFY.md #48 and #49)
     dict(id="tds-late-months", topic="TDS and TCS", status="open",
@@ -111,18 +111,18 @@ ITEMS = [
                "on unpaid tax. We read that as interest also counting from 21 November; the return utility's own figure is the one to pay.",
          links=["late-filing-fee-calculator", "interest-234-calculator", "calendar"]),
     # ---- END round-60 filing-crosscheck
-    dict(id="lux-tcs-boundary", topic="TDS and TCS", status="open",
-         plain="TCS on luxury goods at exactly ₹10 lakh: the TCS calculator charges 1% from ₹10 lakh, but the law may say goods of a value exceeding ₹10 lakh, which would make exactly ₹10 lakh nil. The official wording could not be read here.",
+    dict(id="lux-tcs-boundary", topic="TDS and TCS", status="resolved",  # settled-tds, VERIFY.md
+         plain="TCS on luxury goods: section 394(1) of the Income-tax Act, 2025 (Table Sl. 6) says “exceeding ten lakh rupees”, so a price of exactly ₹10 lakh has no TCS. The TCS calculator now follows this.",
          links=["tcs-calculator"]),
-    dict(id="dividend-tds-limit", topic="TDS and TCS", status="open",
-         plain="The ₹10,000 limit below which no TDS is cut on dividends. It is widely reported from the 2025 Budget, but one summary we cite says there is no limit, and we have not read it in an official text.",
+    dict(id="dividend-tds-limit", topic="TDS and TCS", status="resolved",  # settled-tds, VERIFY.md
+         plain="The ₹10,000 dividend TDS limit is in section 393(4) of the Income-tax Act, 2025 (Table Sl. 10(f)): for an individual shareholder, paid other than in cash, up to ₹10,000 in the year from that company. It does not cover cash payment or other shareholders.",
          links=["tds-rate-finder", "dividend-tax-calculator"]),
-    dict(id="savings-interest-tds", topic="TDS and TCS", status="open",
-         plain="Whether savings account interest counts towards a bank's TDS limit. Our interest planner counts it, but many banks do not deduct TDS on savings interest, and we have not confirmed the rule. Check with your bank.",
+    dict(id="savings-interest-tds", topic="TDS and TCS", status="resolved",  # settled-tds, VERIFY.md
+         plain="No TDS is cut on savings account interest at a banking company (section 393(4) of the Income-tax Act, 2025, Table Sl. 7(c)(iii)). A co-operative bank deducts on it only if its turnover last year was above ₹50 crore and the limit is passed. For post office savings accounts the Act is not clear, and the pages say so.",
          links=["deposit-interest-tax-calculator", "tds-rate-finder"]),
-    dict(id="tds-sections", topic="TDS and TCS", status="open",
-         plain="Section and item numbers on the TDS rate finder follow the Act as summarised in secondary sources. Check the Act before quoting one in a reply to a notice.",
-         links=["tds-rate-finder"]),
+    dict(id="tds-sections", topic="TDS and TCS", status="resolved",  # settled-tds, VERIFY.md
+         plain="Section and item numbers, rates and limits on the TDS rate finder were read in the tables of sections 393 and 394 of the Income-tax Act, 2025 (Gazette), with the Finance Act, 2026 changes.",
+         links=["tds-rate-finder", "tcs-calculator"]),
     dict(id="calendar-dates", topic="Dates", status="open",
          plain="Some dates on the tax calendar are marked “usual”: they have stayed the same for years or were reported only by secondary sources. The portal publishes the 2026-27 dates later.",
          links=["calendar"]),

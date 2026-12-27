@@ -33,9 +33,9 @@
       var needs = !!v.pamt && (k[3] ? v.pamt >= limit : v.pamt > limit);
       if (ok && v.pamt && !needs && limit) {
         cautions.push("This payer deducts no TDS below " + T.money(limit) + " a year, so you may not need the form for this payer at all.");
-        // Hedged as on the TDS rate finder (VERIFY row 41; rent: row 38, settled).
+        // settled-tds: VERIFY rows 38 (rent) and 41 (dividend).
         if (v.kind === "rent") cautions.push("For rent the limit is ₹50,000 for a month or part of a month: a month above ₹50,000 needs TDS even if the year is below " + T.money(limit) + ". Check your monthly rent with the payer.");
-        if (v.kind === "div") cautions.push("For dividends from a company, the " + T.money(limit) + " limit is not yet confirmed from an official text (one summary says there is no limit), so check with the company.");
+        if (v.kind === "div") cautions.push("For dividends from a company, the " + T.money(limit) + " limit is only for an individual paid by a mode other than cash. An HUF, or anyone paid in cash, has TDS from the first rupee.");
       }
       var verdict = ok ? "Yes, you can give Form 121" : "No, you can’t give Form 121";
       var work = [["Estimated taxable income", "", v.inc || 0], ["Tax on it, " + (regime === "new" ? "new" : "old") + " regime, after rebate", "Rebate makes tax nil in the new regime up to " + T.lakh(TB.tax.rebateFor(t.year).upto), t.total],

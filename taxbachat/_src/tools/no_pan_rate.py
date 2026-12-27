@@ -46,7 +46,7 @@ def tools(ui):
                  + chk("hdone", "TDS was already cut on those earlier payments")
                  + fld("hcut", "Tax already cut on this payment", "To see if you are short"), "Optional")
         + ui.opt("House rent, or a non-resident",
-                 fld("hlast", "Last month’s rent", "House rent only: March, or the last month of the tenancy", "60,000")
+                 fld("hlast", "Last month’s rent", "Rent only: March, or the last month of the tenancy", "60,000")
                  + fld("hnr", "Rate if the non-resident had a PAN, %", "Non-resident payments only: the treaty or normal rate", "10", dec=True)
                  + chk("hdet", "The non-resident gave tax residency papers and a foreign tax number", "For interest, royalty, technical fees, dividend or a capital asset")
                  + chk("hpe", "The buyer is a non-resident with no fixed place of business in India", "For TCS only"), "If it applies"))

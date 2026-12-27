@@ -25,7 +25,7 @@ SLUG = "freelancer-invoice-maker"
 
 TDS_IDS = ["prof", "tech", "contr-i", "194m"]
 TDS_LABEL = {"prof": "Professional fees (section 393(1) item 6(iii))",
-             "tech": "Technical services or royalty (section 393(1) item 6(iii))",
+             "tech": "Technical services or film royalty (section 393(1) item 6(iii))",
              "contr-i": "Contract work, you are an individual (section 393(1) item 6(i))",
              "194m": "Paid by an individual or HUF not under audit (section 393(1) item 6(ii))"}
 ACT = ("Income-tax Act, 2025: section 37(2)(g), Gazette page 64; section 393(1) Table items 6(i) to 6(iii) as on the "

@@ -176,7 +176,7 @@
    }
   },
   {
-   "name": "Dividend 10,000 from one company: no TDS, and the ₹10,000 limit is said to be not yet confirmed (VERIFY row 41)",
+   "name": "Dividend 10,000 from one company: no TDS, and the ₹10,000 limit is said to be for an individual paid other than in cash (VERIFY row 41)",
    "in": {
     "inc": 300000,
     "kind": "div",
@@ -186,7 +186,7 @@
     "n.ok": 1,
     "n.needs": 0,
     "n.limit": 10000,
-    "hint": "~limit is not yet confirmed from an official text"
+    "hint": "~only for an individual paid by a mode other than cash"
    }
   }
  ]

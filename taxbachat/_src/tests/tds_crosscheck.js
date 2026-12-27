@@ -10,14 +10,14 @@
 //   crypto-tax-calculator            row crypto: sales at and ₹1 over the ₹10,000 limit (and the ₹50,000 one)
 //   epf-withdrawal-tax-calculator    row epf: the page's data is the finder's row; at the limit, ₹1 over, no PAN
 //   form-15g-15h-checker             its per-payer limits (bank, epf, oint, div, rent, ins) against the finder's
-//   tcs-calculator                   luxury goods at ₹10 lakh (VERIFY row 40)
+//   tcs-calculator                   luxury goods: nil at exactly ₹10 lakh, 1% above it (VERIFY row 40, settled)
 //   freelancer-tax-calculator        professional fees at 10% and technical fees at 2%, as the finder's prof and tech
 //   tds-deductor-ledger              every row it offers (it leaves out cash, e-commerce, salary, NR and "I" rows): the
 //                                    same data as the finder's row, one payment at the limit and ₹1 over, with and
 //                                    without PAN; contractors over a year (a single payment over ₹30,000 first)
 //   income-tax-on-*-salary           the monthly TDS in the static table = tds-rest-of-year-calculator from April
 //                                    (salary TDS itself is cross-checked in tests/tds_salary_crosscheck.js)
-// Hedged thresholds (VERIFY.md rows 37, 38, 40, 41, 42): each page that uses the figure says it is not confirmed.
+// Rows 37, 38, 40, 41 and 42 of VERIFY.md are settled from the Act: each page must follow the Act and no longer say "not confirmed".
 // Known disagreements are reported as SKIP with a FIXME and don't fail the run (pattern of tests/regime_crosscheck.js);
 // once fixed, the test says so and the FIXME entry should be removed.
 //   node taxbachat/_src/tests/tds_crosscheck.js [-v]      (build first)
@@ -112,7 +112,7 @@ const pageText = (rel) => {
     check("hedge 38 rent limit|rent-tds-calculator/", /check the wording/i.test(at.text), "rent page at exactly " + inr(mLim) + " a month says nothing about the wording of the limit");
     const biz = (await runCalc(p, "rent-tds-calculator", [{ payer: "biz", res: "res", start: "0", rent: mLim, months: 12 }]))[0];
     check("hedge 38 rent limit|rent-tds-calculator/ business", /part of a month/.test(biz.text) && /check/i.test(biz.text), "rent page, business payer: no note on the monthly wording");
-    for (const id of ["rent-ind", "rent-bld", "rent-mach"]) check("hedge 38 rent limit|tds-rate-finder/ " + id, R[id] && /part of a month/.test(R[id].tt) && /Check/.test(R[id].tt), "finder row " + id + " does not hedge the yearly limit: " + (R[id] && R[id].tt));
+    for (const id of ["rent-ind", "rent-bld", "rent-mach"]) check("38 rent limit|tds-rate-finder/ " + id, R[id] && /part of a month/.test(R[id].tt) && /Check/.test(R[id].tt), "finder row " + id + " does not give the monthly limit: " + (R[id] && R[id].tt));
     await p.close();
   }
 
@@ -154,11 +154,12 @@ const pageText = (rel) => {
         const [lab, am, pan] = cases[i], f = await F(id, am, { pan });
         same("interest|deposit-interest-tax-calculator/ " + id, lab + " (" + inr(am) + ") TDS", got[i].n.tds, f.n.tds || 0, "deposit page", "finder");
       }
-      // row 42: savings interest counts towards the limit, and the page says that is not confirmed
+      // row 42 (section 393(4) Table Sl. 7(c)(iii)): savings interest at a banking company has no TDS and does not push time deposits over the limit
       const sav = (await runCalc(p, "deposit-interest-tax-calculator", [{ age, res: "res", regime: "new", pan: "y", inc: 0, nm_1: "SBI", ty_1: "sav", am_1: r.thr + 1 }]))[0];
-      same("interest|deposit-interest-tax-calculator/ " + id, "savings ₹1 over (" + inr(r.thr + 1) + ") TDS", sav.n.tds, (await F(id, r.thr + 1)).n.tds, "deposit page", "finder");
-      check("hedge 42 savings interest|deposit-interest-tax-calculator/ " + id, /not confirmed/.test(sav.text), "deposit page counts " + inr(r.thr + 1) + " of savings interest for TDS without saying the rule is not confirmed");
-      check("hedge 42 savings interest|tds-rate-finder/ " + id, /savings/i.test(r.note || "") && /confirm/i.test(r.note || ""), "finder row " + id + " note: “" + r.note + "”");
+      check("42 savings interest|deposit-interest-tax-calculator/ " + id, sav.n.tds === 0 && !/not confirmed/.test(sav.text), "deposit page: " + inr(r.thr + 1) + " of savings interest gives TDS " + inr(sav.n.tds) + ", not nil");
+      const mix = (await runCalc(p, "deposit-interest-tax-calculator", [{ age, res: "res", regime: "new", pan: "y", inc: 0, nm_1: "SBI", ty_1: "sav", am_1: r.thr, nm_2: "SBI", ty_2: "fd", am_2: r.thr + 1 }]))[0];
+      same("42 savings interest|deposit-interest-tax-calculator/ " + id, "savings and FD at one bank, TDS on the FD part", mix.n.tds, (await F(id, r.thr + 1)).n.tds, "deposit page", "finder");
+      check("42 savings interest|tds-rate-finder/ " + id, /no TDS is cut on it/.test(r.note || "") && /co-operative bank/.test(r.note || "") && !/confirmed/.test(r.note || ""), "finder row " + id + " note: “" + r.note + "”");
     }
     await p.close();
     const senior = pageText("tds-on-interest-for-seniors-above-1-lakh/");
@@ -179,8 +180,10 @@ const pageText = (rel) => {
       const note = got[2].text;
       check("dividend|dividend-tax-calculator/ " + id + "|no-PAN rate", note.includes(pct(npOf(r)) + " if you have not given your PAN"), "dividend page does not give the finder's no-PAN rate " + pct(npOf(r)));
     }
-    check("hedge 41 dividend limit|dividend-tax-calculator/", /not yet confirmed the ₹10,000/.test(pageText("dividend-tax-calculator/")), "the dividend page does not say the ₹10,000 limit is not confirmed");
-    check("hedge 41 dividend limit|tds-rate-finder/", /not yet confirmed/.test(R.dividend.note || ""), "finder row dividend: “" + R.dividend.note + "”");
+    // row 41 (section 393(4) Table Sl. 10(f)): an individual shareholder, paid other than in cash
+    const dp = pageText("dividend-tax-calculator/");
+    check("41 dividend limit|dividend-tax-calculator/", /individual shareholder paid by a mode other than cash/.test(dp) && !/not yet confirmed the ₹10,000/.test(dp), "the dividend page does not limit the ₹10,000 relief to individuals paid other than in cash");
+    check("41 dividend limit|tds-rate-finder/", /individual shareholder paid by a mode other than cash/.test(R.dividend.note || "") && !/confirmed/.test(R.dividend.note || ""), "finder row dividend: “" + R.dividend.note + "”");
     await p.close();
   }
 
@@ -245,17 +248,20 @@ const pageText = (rel) => {
       const f0 = (await F(id, r.thr)).n.tds || 0, f1 = (await F(id, r.thr + 1)).n.tds || 0;
       same("15g|form-15g-15h-checker/ " + kind + " " + age, "TDS due at the limit / ₹1 over", got[0].n.needs + "/" + got[1].n.needs, (f0 > 0 ? 1 : 0) + "/" + (f1 > 0 ? 1 : 0), "Form 121 checker", "finder " + id);
       if (id === "rent-bld") check("hedge 38 rent limit|form-15g-15h-checker/", /month/.test(got[0].text) && /confirm|check/i.test(got[0].text), "Form 121 checker, rent, " + inr(r.thr) + ": “" + (/This payer[^.]*/.exec(got[0].text) || [""])[0] + "”, no note on the monthly wording");
-      if (id === "dividend") check("hedge 41 dividend limit|form-15g-15h-checker/", /confirm/i.test(got[0].text), "Form 121 checker, dividend, " + inr(r.thr) + ": “" + (/This payer[^.]*/.exec(got[0].text) || [""])[0] + "”, not hedged");
+      if (id === "dividend") check("41 dividend limit|form-15g-15h-checker/", /individual paid by a mode other than cash/.test(got[0].text), "Form 121 checker, dividend, " + inr(r.thr) + ": “" + (/This payer[^.]*/.exec(got[0].text) || [""])[0] + "”, does not say who the limit is for");
     }
     await p.close();
   }
 
-  // ---- 9. TCS on luxury goods (VERIFY row 40): charged from exactly ₹10 lakh, and the page says the law may say "exceeding"
+  // ---- 9. TCS on luxury goods (VERIFY row 40, settled): "exceeding ten lakh rupees" (394(1) Table Sl. 6), so exactly ₹10 lakh is nil, as for a car
   {
     const p = await open("tcs-calculator/");
-    const got = await runCalc(p, "tcs-calculator", [{ kind: "lux", amt: 999999, prior: 0, pan: "y" }, { kind: "lux", amt: 1000000, prior: 0, pan: "y" }]);
-    check("hedge 40 luxury TCS|tcs-calculator/", got[0].n.tcs === 0 && got[1].n.tcs === 10000 && /exceeding ₹10 lakh/.test(got[1].text) && /exceeding/.test(pageText("tcs-calculator/")),
-      "luxury goods: TCS " + inr(got[0].n.tcs) + " at ₹9,99,999, " + inr(got[1].n.tcs) + " at ₹10,00,000" + (/exceeding ₹10 lakh/.test(got[1].text) ? "" : ", result not hedged"));
+    for (const kind of ["lux", "car"]) {
+      const got = await runCalc(p, "tcs-calculator", [999999, 1000000, 1000001, 1500000].map((amt) => ({ kind, amt, prior: 0, pan: "y" })));
+      check("40 TCS above ₹10 lakh|tcs-calculator/ " + kind, got.map((x) => x.n.tcs).join() === "0,0,10000,15000" && !/not confirmed/.test(got[1].text),
+        kind + ": TCS at ₹9,99,999, ₹10,00,000, ₹10,00,001 and ₹15,00,000 is " + got.map((x) => inr(x.n.tcs)).join(", "));
+    }
+    check("40 TCS above ₹10 lakh|tcs-calculator/ page", /exceeding ten lakh rupees/.test(pageText("tcs-calculator/")), "the TCS page does not give the Act's wording");
     await p.close();
   }
 
@@ -278,10 +284,13 @@ const pageText = (rel) => {
       if (!r) { check("ledger row|" + lr.id, false, "the ledger has a row " + lr.id + " that the finder does not"); continue; }
       check("ledger row|" + lr.id, ["rate", "thr", "mode", "np"].every((k) => lr[k] === r[k]), "ledger row " + lr.id + " differs from the finder's: " + JSON.stringify([lr.rate, lr.thr, lr.mode, lr.np]) + " vs " + JSON.stringify([r.rate, r.thr, r.mode, r.np]));
       if (r.rate === null) continue;
-      const amts = r.thr ? [r.thr, r.thr + 1, r.thr + 1000] : [1000];
+      // Business rent is tested month by month (row 38): the ledger on the payment's month, the finder on one month of rent.
+      const mon = lr.id === "rent-bld" || lr.id === "rent-mach", lim = mon ? r.thr / 12 : r.thr;
+      const amts = lim ? [lim, lim + 1, lim + 1000] : [1000];
       for (const amt of amts) for (const pan of ["y", "n"]) {
         const led = await p.evaluate(([id, amt, pan]) => TB.ledger.compute([{ dt: "2026-06-10", nm: "A", nat: id, amt, pan }], 2026, "2026-12-22").items[0], [lr.id, amt, pan]);
-        const f = await F(lr.id, amt, { pan });
+        const f = await F(lr.id, amt, mon ? { pan, months: 1 } : { pan });
+        if (mon) check("38 rent limit|tds-deductor-ledger/ " + lr.id + " " + amt, led.tds > 0 === amt > lim, "one month's rent of " + inr(amt) + ": TDS " + inr(led.tds));
         const key = pan === "n" ? "no-PAN rate|tds-deductor-ledger/ " + lr.id : "ledger|tds-deductor-ledger/ " + lr.id;
         same(key, inr(amt) + (pan === "n" ? " no PAN" : "") + " TDS", led.tds, f.n.tds || 0, "ledger", "finder");
       }
@@ -292,7 +301,7 @@ const pageText = (rel) => {
     const f1 = await F("contr-i", a1), f2 = await F("contr-i", a2, { prior: a1 });
     same("ledger|tds-deductor-ledger/ contr-i", "first payment " + inr(a1) + " TDS", items[0], f1.n.tds, "ledger", "finder");
     check("contractor year|tds-deductor-ledger/", items[1] === f2.n.tds, "second payment " + inr(a2) + " after " + inr(a1) + " (" + pct(c.rate) + "): ledger " + inr(items[1]) + ", finder " + inr(f2.n.tds) + " (year " + inr(items[0] + items[1]) + " vs " + inr(f1.n.tds + f2.n.tds) + ")");
-    check("hedge 38 rent limit|tds-deductor-ledger/", LROWS.some((x) => x.id === "rent-bld" && /part of a month/.test(x.tt)), "the ledger's rent rows do not carry the finder's note on the monthly wording");
+    check("38 rent limit|tds-deductor-ledger/", LROWS.some((x) => x.id === "rent-bld" && /part of a month/.test(x.tt)), "the ledger's rent rows do not carry the finder's note on the monthly wording");
     await p.close();
   }
 

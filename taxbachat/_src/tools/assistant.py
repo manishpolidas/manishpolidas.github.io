@@ -2703,6 +2703,28 @@ Q("vrs-exempt-part-figure", "salary", "How much of my VRS or retrenchment compen
   kw="vrs voluntary retirement separation retrenchment layoff closure compensation 10(10b) 10(10c) 25f exempt taxable",
   s=["itd"], ck="2026-12-27")
 # ---- END round-73 vrs-exemption-calculator, retrenchment-compensation-calculator
+# ---- BEGIN round-78 mutual-fund-merger-cost-calculator, convertible-to-shares-cost-calculator (sections 70(1)(z), (zb), (zj), (zk), 73(1) Table Sl. No. 3, 8, 9, 10 and 2(101) of the 2025 Act; old 47(x), (xb), (xviii), (xix), 49(2A), (2AD), (2AE), (2AF))
+Q("mutual-fund-merger-cost", "invest", "My mutual fund scheme was merged into another. Is it taxed, and what is my cost?",
+  "Usually not taxed. Section 70(1)(zj) of the Income-tax Act, 2025 (old 47(xviii)) leaves out a merger of two equity-oriented schemes, or of two "
+  "schemes that are both not equity-oriented; section 70(1)(zk) (old 47(xix)) leaves out a merger of plans within one scheme. The new units keep what "
+  "you paid for the old ones (section 73(1), Table Sl. No. 8 and 10), and the time you held the old units counts. An equity scheme merged with one that "
+  "is not is taxed. A switch you asked for is a sale. The calculator gives the cost and date of each lot.",
+  br=["long-term-holding-periods"], tl=["mutual-fund-merger-cost-calculator", "mutual-fund-tax-calculator"],
+  alt=["mutual fund merger tax", "scheme merger capital gains", "cost of units after fund merger", "holding period after scheme merger", "fund house merged my scheme",
+       "plan merger mutual fund tax", "mutual fund merge hone par tax"],
+  kw="mutual fund scheme plan merger merged consolidation consolidated units swap ratio cost holding period 47(xviii) 70(1)(zj) 49(2ad)",
+  s=["itd"], ck="2026-12-27")
+Q("debentures-to-shares-cost", "invest", "My debentures or preference shares were converted into equity shares. Is it taxed, and what is my cost?",
+  "Not when the shares are of the same company: section 70(1)(z) of the Income-tax Act, 2025 (old 47(x)) covers bonds and debentures, and 70(1)(zb) (old "
+  "47(xb)) covers preference shares turned into equity. The new shares cost the part of the old cost they replaced (section 73(1), Table Sl. No. 3 and 9), "
+  "not the market price. The time you held the preference shares counts by section 2(101)(c), and for debentures by rule 6(2) of the Income-tax Rules, "
+  "2026. Interest due up to the conversion is income of its own. The calculator gives the cost of each share and its long-term date.",
+  br=["long-term-holding-periods"], tl=["convertible-to-shares-cost-calculator", "share-capital-gains-calculator"],
+  alt=["conversion of debentures into shares tax", "ccd conversion tax", "ccps conversion to equity tax", "cost of converted shares", "holding period of converted shares",
+       "convertible bonds into shares capital gains", "debenture share me badle to tax"],
+  kw="convertible debenture bond preference share ccd ccps ocd conversion converted equity cost holding period 47(x) 47(xb) 70(1)(z) 49(2a) 8aa",
+  s=["itd"], ck="2026-12-27")
+# ---- END round-78 mutual-fund-merger-cost-calculator, convertible-to-shares-cost-calculator
 
 def _curly(x):
     if isinstance(x, str):

@@ -1,0 +1,20 @@
+{
+ "page": "mutual-fund-merger-cost-calculator/",
+ "fn": "mutual-fund-merger-cost-calculator",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Example: 60/24 = 2.5; 1,250 units at 16 and 500 at 24; at 26: 1,250 x 10 = 12,500 long, 500 x 2 = 1,000 short", "in": {"mt": "scheme", "ot": "eq", "nt": "eq", "md": "2026-09-15", "how": "nav", "ov": 60, "nn": 24, "bd_1": "2024-01-10", "un_1": 500, "am_1": 20000, "bd_2": "2026-03-05", "un_2": 200, "am_2": 12000, "nv": 26, "sd": "2026-12-28"}, "expect": {"n.st": 1, "n.ratio": 2.5, "n.units": 1750, "n.cost": 32000, "n.pu": 16, "n.plt": 12500, "n.pst": 1000, "n.first": "2025-01-11", "verdict": "~not taxed"}},
+  {"name": "Units received 1,750 over 700 old: the same 2.5", "in": {"md": "2026-09-15", "how": "units", "tu": 1750, "bd_1": "2024-01-10", "un_1": 500, "am_1": 20000, "bd_2": "2026-03-05", "un_2": 200, "am_2": 12000}, "expect": {"n.ratio": 2.5, "n.cost": 32000}},
+  {"name": "On the anniversary of the old date: short; 100 x 5 = 500", "in": {"md": "2026-09-15", "how": "ratio", "rr": 1, "bd_1": "2025-12-28", "un_1": 100, "am_1": 1000, "nv": 15, "sd": "2026-12-28"}, "expect": {"n.pst": 500, "n.plt": 0}},
+  {"name": "The day after: long", "in": {"md": "2026-09-15", "how": "ratio", "rr": 1, "bd_1": "2025-12-28", "un_1": 100, "am_1": 1000, "nv": 15, "sd": "2026-12-29"}, "expect": {"n.pst": 0, "n.plt": 500}},
+  {"name": "Equity into gold: taxed. 500 x 60 = 30,000 - 20,000 = 10,000 long; new cost 30,000, 24 months from the merger", "in": {"mt": "scheme", "ot": "eq", "nt": "other", "md": "2026-09-15", "how": "nav", "ov": 60, "nn": 24, "bd_1": "2024-01-10", "un_1": 500, "am_1": 20000}, "expect": {"n.st": 0, "n.gain": 10000, "n.glt": 10000, "n.cost": 30000, "n.first": "2028-09-16", "verdict": "~taxed"}},
+  {"name": "Taxed merger by ratio needs the new NAV", "in": {"ot": "debt", "nt": "eq", "md": "2026-09-15", "how": "ratio", "rr": 2, "bd_1": "2024-01-10", "un_1": 10, "am_1": 100}, "expect": {"empty": true, "emptySub": "~NAV of the new scheme"}},
+  {"name": "Plan merger ignores the new kind", "in": {"mt": "plan", "ot": "eq", "nt": "debt", "md": "2026-09-15", "how": "ratio", "rr": 1, "bd_1": "2024-01-10", "un_1": 10, "am_1": 100}, "expect": {"n.st": 1, "n.first": "2025-01-11"}},
+  {"name": "Gold and debt are both not equity: not taxed; new debt units bought after March 2023 never long", "in": {"ot": "other", "nt": "debt", "md": "2026-09-15", "how": "ratio", "rr": 1, "bd_1": "2023-04-01", "un_1": 10, "am_1": 100}, "expect": {"n.st": 1, "n.first": "", "n.open": 0}},
+  {"name": "Debt lot of 31 March 2023 merged later: not settled, 10 x 5 = 50", "in": {"ot": "debt", "nt": "debt", "md": "2026-09-15", "how": "ratio", "rr": 1, "bd_1": "2023-03-31", "un_1": 10, "am_1": 100, "nv": 15, "sd": "2026-12-28"}, "expect": {"n.open": 1, "n.pun": 50, "n.plt": 0, "n.pst": 0}},
+  {"name": "Debt lot merged before April 2023: 24 months from the old date", "in": {"ot": "debt", "nt": "debt", "md": "2022-06-01", "how": "ratio", "rr": 1, "bd_1": "2020-01-01", "un_1": 10, "am_1": 100}, "expect": {"n.open": 0, "n.first": "2022-01-02"}},
+  {"name": "Lot bought after the merger is left out", "in": {"md": "2026-09-15", "how": "ratio", "rr": 2, "bd_1": "2024-01-10", "un_1": 10, "am_1": 100, "bd_2": "2026-09-16", "un_2": 10, "am_2": 100}, "expect": {"n.units": 20, "n.cost": 100}},
+  {"name": "Sale before the merger", "in": {"md": "2026-09-15", "how": "ratio", "rr": 2, "bd_1": "2024-01-10", "un_1": 10, "am_1": 100, "nv": 5, "sd": "2026-09-14"}, "expect": {"empty": true}},
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true}}
+ ]
+}

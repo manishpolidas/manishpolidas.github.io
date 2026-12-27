@@ -111,7 +111,9 @@ def tools(ui):
         example={"tt": "swap", "asset": "land", "co": "2500000", "im": "500000", "bd": "2015-06-10", "td": "2027-01-15", "got": "7000000", "val": "8000000"},
         empty="Choose what you are doing with the asset.",
         out_title="Is it taxed?",
-        next=[("inherited-gifted-asset-cost-finder", "Passed through several owners? Find the cost and holding date", "en"),
+        next=[("mutual-fund-merger-cost-calculator", "Fund scheme merged? Cost and date of each lot", "en"),  # round-78 mutual-fund-merger-cost-calculator
+              ("convertible-to-shares-cost-calculator", "Debentures turned into shares? Cost of each share", "en"),  # round-78 convertible-to-shares-cost-calculator
+              ("inherited-gifted-asset-cost-finder", "Passed through several owners? Find the cost and holding date", "en"),
               ("gift-tax-calculator", "Does the person who gets a gift pay tax?"),
               ("demat-fifo-lot-picker", "Selling shares from a demat account? See which lots go", "en"),
               ("whose-income-is-it-clubbing-checker", "Gave it to your spouse or child? Whose income it earns")],

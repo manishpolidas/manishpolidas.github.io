@@ -33,8 +33,8 @@
       var needs = !!v.pamt && (k[3] ? v.pamt >= limit : v.pamt > limit);
       if (ok && v.pamt && !needs && limit) {
         cautions.push("This payer deducts no TDS below " + T.money(limit) + " a year, so you may not need the form for this payer at all.");
-        // Hedged as on the TDS rate finder (VERIFY rows 38 and 41).
-        if (v.kind === "rent") cautions.push("The official limit is worded as ₹50,000 for a month or part of a month: a month above ₹50,000 may need TDS even if the year is below " + T.money(limit) + ". This is not confirmed, so check with the payer.");
+        // Hedged as on the TDS rate finder (VERIFY row 41; rent: row 38, settled).
+        if (v.kind === "rent") cautions.push("For rent the limit is ₹50,000 for a month or part of a month: a month above ₹50,000 needs TDS even if the year is below " + T.money(limit) + ". Check your monthly rent with the payer.");
         if (v.kind === "div") cautions.push("For dividends from a company, the " + T.money(limit) + " limit is not yet confirmed from an official text (one summary says there is no limit), so check with the company.");
       }
       var verdict = ok ? "Yes, you can give Form 121" : "No, you can’t give Form 121";

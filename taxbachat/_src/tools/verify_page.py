@@ -82,11 +82,11 @@ ITEMS = [
          plain="Giving Form 121 once to your depository (NSDL or CDSL) from 1 April 2027 for listed securities in demat. This is reported from the Finance Act, 2026, but is not on the e-filing portal's help page on Form 121, so the pages mark it as reported.",
          links=["form-15g-15h"]),
     # ---- open: filing and tax authorities' practice
-    dict(id="rent-tds-no-pan-cap", topic="TDS and TCS", status="open",
-         plain="Rent TDS when the landlord has no PAN: the old law (194-IB) capped the 20% deduction at the last month’s rent. Whether the 2025 Act keeps that cap is not confirmed, so the rent TDS calculator shows both figures and asks you to check before you deduct.",
+    dict(id="rent-tds-no-pan-cap", topic="TDS and TCS", status="resolved",
+         plain="Rent TDS when the landlord has no PAN: the 20% deduction cannot be more than the last month’s rent. The old law (194-IB) had this limit, and section 397(2)(e) of the Income-tax Act, 2025 keeps it. The calculators now show the limited figure.",
          links=["rent-tds-calculator"]),
-    dict(id="rent-tds-month", topic="TDS and TCS", status="open",
-         plain="Rent TDS threshold: the official threshold is reported to be worded as ₹50,000 for a month or part of a month, but the TDS rate finder and TDS ledger check the yearly total (₹6 lakh). A month above ₹50,000 may need TDS even if the year is below ₹6 lakh. The official text could not be opened here, so check before relying on it.",
+    dict(id="rent-tds-month", topic="TDS and TCS", status="resolved",
+         plain="Rent TDS threshold: the limit is ₹50,000 for a month or part of a month (section 393(1) of the Income-tax Act, 2025, Table item 2). For rent paid by a business, the TDS rate finder and TDS ledger check only the yearly total (₹6 lakh), and say so: a month above ₹50,000 needs TDS even if the year is below ₹6 lakh.",
          links=["tds-rate-finder"]),
     # ---- BEGIN round-60 tds-late (VERIFY.md #48 and #49)
     dict(id="tds-late-months", topic="TDS and TCS", status="open",

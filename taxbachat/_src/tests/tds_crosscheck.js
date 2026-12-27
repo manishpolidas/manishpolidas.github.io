@@ -100,14 +100,14 @@ const pageText = (rel) => {
     // part year: each month over the monthly limit, the year under the yearly one (VERIFY row 38)
     const pm = mLim + 10000, half = (await runCalc(p, "rent-tds-calculator", [{ payer: "ind", res: "res", start: "0", rent: pm, months: 6, owners: 1, pan: "y" }]))[0];
     const fh = await F("rent-ind", pm * 6, { months: 6 });
-    check("rent part-year|rent-tds-calculator/", half.n.tds === (fh.n.tds || 0) && [half.text, fh.text].every((t) => /₹6 lakh for the year/.test(t) && /not confirmed/.test(t)),
-      inr(pm) + " × 6 months: rent page TDS " + inr(half.n.tds) + ", finder " + inr(fh.n.tds || 0) + "; both must say a yearly ₹6 lakh reading would give no TDS and that it is not confirmed");
+    check("rent part-year|rent-tds-calculator/", half.n.tds === (fh.n.tds || 0) && [half.text, fh.text].every((t) => /TDS still applies/.test(t)),
+      inr(pm) + " × 6 months: rent page TDS " + inr(half.n.tds) + ", finder " + inr(fh.n.tds || 0) + "; both must say TDS applies although the year is under ₹6 lakh");
     // hedges: row 37 (no-PAN cap at the last month's rent) and row 38 (monthly or yearly limit)
     const np = (await runCalc(p, "rent-tds-calculator", [{ payer: "ind", res: "res", start: "0", rent: mLim + 10000, months: 12, owners: 1, pan: "n" }]))[0];
     const fnp = await F("rent-ind", (mLim + 10000) * 12, { pan: "n" });
-    check("hedge 37 no-PAN rent cap|rent-tds-calculator/", np.n.capq === 1 && /not confirmed/.test(np.text), "no PAN, 20% above the last month's rent: the rent page " + (np.n.capq ? "shows the cap" : "does not show the cap") + (/not confirmed/.test(np.text) ? "" : " and does not say it is not confirmed"));
-    check("hedge 37 no-PAN rent cap|tds-rate-finder/", /cap|last month/i.test(fnp.text) && /confirm/i.test(fnp.text) && fnp.n.capq === 1 && fnp.n.tdsLow === np.n.cap, "finder, rent-ind, no PAN, " + inr((mLim + 10000) * 12) + ": TDS " + inr(fnp.n.tds) + ", no mention of the old cap at the last month's rent");
-    same("rent|rent-tds-calculator/", "no PAN, 20% figure", np.n.tds, fnp.n.tds, "rent page", "finder");
+    check("hedge 37 no-PAN rent cap|rent-tds-calculator/", np.n.capq === 1 && np.n.tds === mLim + 10000 && /last month/.test(np.text), "no PAN, 20% above the last month's rent: the rent page gives " + inr(np.n.tds) + ", not the last month's rent");
+    check("hedge 37 no-PAN rent cap|tds-rate-finder/", /last month/i.test(fnp.text) && fnp.n.capq === 1 && fnp.n.tdsLow === np.n.cap, "finder, rent-ind, no PAN, " + inr((mLim + 10000) * 12) + ": TDS " + inr(fnp.n.tds) + ", no mention of the old cap at the last month's rent");
+    same("rent|rent-tds-calculator/", "no PAN, limited figure", np.n.tds, fnp.n.tds, "rent page", "finder");
     const at = got[0];
     check("hedge 38 rent limit|rent-tds-calculator/", /check the wording/i.test(at.text), "rent page at exactly " + inr(mLim) + " a month says nothing about the wording of the limit");
     const biz = (await runCalc(p, "rent-tds-calculator", [{ payer: "biz", res: "res", start: "0", rent: mLim, months: 12 }]))[0];

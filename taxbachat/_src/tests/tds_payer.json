@@ -54,20 +54,21 @@
    }
   },
   {
-   "name": "no PAN 20% of 7,20,000 = 1,44,000 is above March rent 60,000: shown as 60,000 (old 194-IB cap) to 1,44,000, cap not confirmed; shortfall 84,000",
+   "name": "no PAN 20% of 7,20,000 = 1,44,000 is above March rent 60,000: limited to 60,000 (section 397(2)(e)); nothing left to pay the landlord, no shortfall",
    "in": {
     "rent": 60000,
     "months": 12,
     "pan": "n"
    },
    "expect": {
-    "n.tds": 144000,
-    "n.shortfall": 84000,
+    "n.tds": 60000,
+    "n.net": 0,
+    "n.shortfall": 0,
     "n.cap": 60000,
     "n.tds2": 14400,
     "n.capq": 1,
-    "verdict": "~₹60,000 to ₹1,44,000",
-    "sub": "~20% of the rent: ₹1,44,000. Under the old law (194-IB) this was capped at the last month"
+    "verdict": "~Deduct ₹60,000",
+    "sub": "~20% of the rent is ₹1,44,000, but with no PAN the deduction cannot be more than the last month"
    }
   },
   {
@@ -183,7 +184,7 @@
     {"name": "months huge (1e10): counted as the 12 months to March, no RangeError; 60,000 x 12 x 2% = 14,400, with the note on extra months", "in": {"rent": 60000, "months": 9999999999}, "expect": {"n.months": 12, "n.rent_total": 720000, "n.tds": 14400, "notes": "~More months than remain"}},
     {"name": "months 13 from April: still the 'more months' note, 12 months counted", "in": {"rent": 60000, "months": 13}, "expect": {"n.months": 12, "n.tds": 14400, "notes": "~More months than remain"}},
     {"name": "rows with huge months (1e10 each): plan stops at 12 months of the first row; 12 x 60,000 x 2% = 14,400", "in": {"pm_1": 9999999999, "pr_1": 60000, "pm_2": 9999999999, "pr_2": 70000}, "expect": {"n.months": 12, "n.rent_total": 720000, "n.tds": 14400}},
-    {"name": "6 months at 60,000 (3,60,000, under ₹6 lakh for the year): 2% = 7,200 on the monthly test, with the note that a yearly ₹6 lakh reading would give no TDS and is not confirmed (VERIFY row 38; same figure as the TDS rate finder with 6 months)", "in": {"rent": 60000, "months": 6, "pan": "y"}, "expect": {"n.tds": 7200, "notes": "~if it is read as ₹6 lakh for the year, there would be no TDS"}},
+    {"name": "6 months at 60,000 (3,60,000, under ₹6 lakh for the year): 2% = 7,200 on the monthly test, with the note that TDS applies although the year is under ₹6 lakh (VERIFY row 38; same figure as the TDS rate finder with 6 months)", "in": {"rent": 60000, "months": 6, "pan": "y"}, "expect": {"n.tds": 7200, "notes": "~TDS still applies"}},
     {"name": "12 months at 60,000 (7,20,000, over ₹6 lakh): both readings give TDS, no monthly/yearly note", "in": {"rent": 60000, "months": 12, "pan": "y"}, "expect": {"n.tds": 14400, "n.applies": 1}}
   ]
 }

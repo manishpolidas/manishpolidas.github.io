@@ -57,25 +57,23 @@ def _rent(ui):
             ("How this is worked out", ui.steps([
                 ("Test the rent", "TDS applies when the rent is above ₹50,000 a month. The rule is section 393(1), table item 2(i) of the Income-tax Act, 2025 (old section 194IB), "
                  "for an individual or HUF who is not under tax audit."),
-                ("Work out the amount", "2% of the rent for the year, or 20% if the landlord gave no PAN or the PAN is inoperative (section 397)."),
+                ("Work out the amount", "2% of the rent for the year, or 20% if the landlord gave no PAN or the PAN is inoperative, but never more than the last month’s rent (section 397)."),
                 ("Pick the month", "One deduction a year: in the last month of the tenancy, or in March if the tenancy runs on. It comes out of that month’s rent. "
                  "This is how the TDS rate finder describes it; check the current rule before relying on it."),
                 ("Deposit", "Within 30 days from the end of the month of deduction, by the Form 141 challan-cum-statement on the e-filing portal. No TAN is needed. "
                  "The landlord can download the TDS certificate from the TRACES portal (Form 141 FAQs 11 and 22)."),
             ])),
             ("Worked example", "<p>Rent ₹60,000 a month for all 12 months is ₹7,20,000 for the year. At 2%, the TDS is ₹14,400, deducted from March’s rent: "
-             "the tenant pays the landlord ₹45,600 for March and deposits ₹14,400 by 30 April. With no PAN, 20% would be ₹1,44,000.</p>"),
+             "the tenant pays the landlord ₹45,600 for March and deposits ₹14,400 by 30 April. With no PAN, 20% would be ₹1,44,000, but the deduction is limited to March’s rent, ₹60,000.</p>"),
             ("Edge cases", ui.bullets([
                 "<b>Rent of exactly ₹50,000 a month</b> is not above the limit, so this tool shows no TDS. Check the wording in the current Act if you are on the line.",
-                "<b>Rent changes in the year.</b> The table above takes each stretch. This tool tests whether any month is above ₹50,000; the rate finder states the same limit as ₹6 lakh a year. "
-                "If your months straddle ₹50,000, check.",
+                "<b>Rent changes in the year.</b> The table above takes each stretch. TDS applies if the rent for any month, or part of a month, is above ₹50,000, even when the year’s total is below ₹6 lakh.",
                 "<b>Tenancy ends mid-year.</b> The deduction is made in the last month of the tenancy, on the rent for the months so far.",
                 "<b>Co-owners.</b> This tool tests each landlord’s share separately. Whether that is the right reading is not confirmed here: check before you rely on it.",
                 "<b>NRI landlord.</b> Different rule, usually at higher rates: see the " + ui.tool("nri-property-tds-calculator", "NRI property TDS calculator") + " and the " + ui.tool("tds-rate-finder", "TDS rate finder") + ".",
-                "<b>Company, firm or a person under tax audit.</b> The business rule is 10% once the rent is above ₹6 lakh a year, with a TAN, quarterly statements and a certificate. See the " + ui.tool("tds-rate-finder", "TDS rate finder") + ".",
+                "<b>Company, firm or a person under tax audit.</b> The business rule is 10% once the rent is above ₹50,000 for a month or part of a month, with a TAN, quarterly statements and a certificate. See the " + ui.tool("tds-rate-finder", "TDS rate finder") + ".",
             ])),
             ("Not confirmed on this page", ui.bullets([
-                "Under the old law the 20% no-PAN deduction was limited to the last month’s rent. The tool shows that figure beside the 20% one; check the current rule.",
                 "Interest for late deduction and late deposit, and any late fee for the statement. The old rates were 1% and 1.5% a month: check the current rules.",
                 "Whether the deduction can be made earlier than the last month. Check the rules.",
             ])),

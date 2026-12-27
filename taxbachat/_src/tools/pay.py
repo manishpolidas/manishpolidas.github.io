@@ -201,6 +201,7 @@ def tools(ui):
         who=["salaried", "student"],
         next=[("salary-structure-optimiser", "Get more in hand from the same CTC"), ("old-vs-new", "Old regime or new?"), ("hra-calculator", "Work out your HRA exemption"),
               ("payslip-xray", "Payslip X-ray: will March bring a TDS shock?", "en"),  # round-66 payslip-xray
+              ("tds-rest-of-year-calculator", "Pay dropped in January to March? See the tax left to cut", "en"),  # round-92 in-hand-salary-calculator
               ("ctc-offer-optimiser", "New offer? Ask HR for a tax-smart CTC", "en")],  # round-66 ctc-offer-optimiser
         related=["standard-deduction", "employer-pf-contribution", "epf-and-vpf", "professional-tax-deduction", "hra-exemption",
                  "gratuity", "restructure-your-ctc", "choose-the-cheaper-regime", "rebate-87a-new-regime"],
@@ -221,7 +222,19 @@ def tools(ui):
                  "your employer works out for the whole year and cuts in twelve equal parts."),
                 ("Keep variable pay apart", "Variable pay is taxed when it is paid, so the monthly figure leaves it out. The extra "
                  "tax on it is shown separately."),
-            ])),
+            ])
+             # ---- BEGIN round-92 in-hand-salary-calculator: why one month is lower
+             + '<div lang="en-IN"><p><b>Why is my March salary so much less?</b> Put your last two payslips side by side.</p>'
+             + ui.bullets([
+                 "<b>Pay before cuts is the same, but income tax is higher.</b> Your employer is probably catching up on tax for the whole year, often after a "
+                 "bonus or missing proofs. The " + tool("tds-rest-of-year-calculator", "TDS for the rest of the year calculator")
+                 + " shows the tax left and the cut each month to March. The " + tool("payslip-xray", "Payslip X-ray")
+                 + " estimates the year’s tax from one payslip and lists what to ask payroll.",
+                 "<b>Pay before cuts is lower.</b> Look for unpaid leave, or a bonus or arrears that came only in the earlier month.",
+                 "<b>Another cut is higher.</b> Look at PF, professional tax, and any loan or advance being recovered."])
+             + "<p>A catch-up for this tax year ends with March. From April the cut is worked out afresh on the new year’s pay.</p></div>"
+             # ---- END round-92 in-hand-salary-calculator
+             ),
             ("A worked example", f"<p>CTC ₹12,00,000, basic pay 50% (₹6,00,000), PF on full basic pay, no variable pay, living in "
              f"Karnataka. Your employer’s PF is 12% of ₹6,00,000, which is ₹72,000. Gratuity is 4.81% of ₹6,00,000, which is "
              f"₹28,860. Fixed pay is ₹12,00,000 − ₹72,000 − ₹28,860 = {money(ex_gross)}.</p>"

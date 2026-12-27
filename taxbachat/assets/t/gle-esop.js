@@ -5,6 +5,14 @@
   var T = TB.T, G = TB.gle, M = G.M, pos = G.pos;
 
   TB.tool({
+    // ---- BEGIN round-71 K7: calendar file for the deferred startup ESOP tax date (section 289(3), old 156(2))
+    init: function (ctx) {
+      document.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest("[data-gle-ics]");
+        if (b && ctx.last && ctx.last.ics && ctx.last.ics.length) G.ics(ctx.last.ics, "esop-deferred-tax-due.ics");
+      });
+    },
+    // ---- END round-71 K7
     calc: function (v) {
       var n = pos(v.shares), ex = pos(v.exp), fmv = pos(v.fmv);
       if (!n || !fmv) return { empty: true, emptySub: "Enter how many options you exercised and the fair market value of a share on the day you exercised." };
@@ -88,8 +96,14 @@
       if (!/^(2023-24|2024-25|2025-26|2026-27)$/.test(fyEx)) notes.push("Tax years other than 2023-24 to 2026-27 are worked at 2026-27 rates. Check the rates for " + fyEx + ", and your other income is taken to be the same every year.");
       if (defer) notes.push("Deferral applies only if your employer is an eligible startup holding the Inter-Ministerial Board certificate. The period is 60 months from the end of the tax year of exercise (section 289(3) of the 2025 Act); ask payroll for your exact date.");
       if (dm) notes.push("Shares " + kindName + " become long-term after " + months + " months: a sale on or after " + dm + " is taxed at the lower long-term rate.");
+      // ---- BEGIN round-71 K7: offer the due date as a calendar file
+      var ics = dueIso && tEx ? [{ iso: dueIso, slug: "esop-tax-calculator", name: "Pay the deferred ESOP tax of about " + M(tEx),
+        line: "Deferred tax on the ESOP perquisite from an eligible startup: due within 14 days of " + dueWhy + " (section 289(3) of the Income-tax Act, 2025). Check the exact amount and date with your employer." }] : [];
+      var calHtml = ics.length ? '<p class="gle-cal"><button class="btn ghost" type="button" data-gle-ics>Add the due date to my calendar</button><small>A calendar file for ' + G.words(dueIso) +
+        ', with a reminder a week and a day before. It is made in this browser.</small></p>' : "";
+      // ---- END round-71 K7
       return {
-        verdict: verdict, sub: sub, cmp: cmp, hint: hintSale,
+        verdict: verdict, sub: sub, cmp: cmp, hint: hintSale, html: calHtml, ics: ics,
         rows: [["Perquisite at exercise", perq], ["Tax at exercise", tEx], sp ? ["Capital gain at sale", gain] : null, sp ? ["Tax at sale", taxSale] : null, ["Total tax", total]],
         work: work.concat(saleLines, [["Total tax across both steps", "", total]]),
         notes: notes, n: Object.assign(res.n, { mr: Math.round(mr * 1000) / 1000, deferred: defer && perq ? 1 : 0, due: dueIso ? +dueIso.replace(/-/g, "") : 0 }),

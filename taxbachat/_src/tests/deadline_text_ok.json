@@ -229,5 +229,12 @@
   "date": "15 June",
   "context": "By 15 June after the",
   "reason": "round-67 job-exit-tax-desk: rule 215(1) Table Sl. 1, the employer gives the salary TDS certificate (Form No. 130) by 15 June after the tax year; not the taxpayer's year-end date"
+ },
+ {
+  "check": "date",
+  "deadline": "TDS return",
+  "date": "30 April",
+  "context": "(30 April for March)",
+  "reason": "round-71 rent-to-nri-landlord-tds-calculator: rule 218, TDS deducted in March is deposited by 30 April; this is the deposit date, not the quarterly statement date"
  }
 ]

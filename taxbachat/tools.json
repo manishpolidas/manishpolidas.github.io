@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 303,
+ "count": 311,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3431,6 +3431,40 @@
    "empty": "Enter your salary and what you plan to claim."
   },
   {
+   "slug": "employer-asset-perquisite-calculator",
+   "name": "Employer asset perquisite calculator",
+   "group": "salary",
+   "blurb": "Bought your office laptop, car or furniture from your employer, or use its asset at home? See the taxable perquisite under rule 15 and the extra tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/employer-asset-perquisite-calculator/",
+   "keywords": [
+    "buy laptop from employer",
+    "employer asset transfer",
+    "perquisite on sale of asset",
+    "company car bought from employer",
+    "furniture from employer",
+    "wear and tear",
+    "rule 15",
+    "table iv",
+    "section 17(1)(e)",
+    "movable asset perquisite"
+   ],
+   "example": {
+    "regime": "new",
+    "salary": "1500000",
+    "kd_1": "elec",
+    "how_1": "buy",
+    "cost_1": "120000",
+    "yrs_1": "2",
+    "paid_1": "10000",
+    "kd_2": "car",
+    "how_2": "buy",
+    "cost_2": "1000000",
+    "yrs_2": "3",
+    "paid_2": "300000"
+   },
+   "empty": "Enter the asset’s cost to your employer to see the perquisite."
+  },
+  {
    "slug": "foreign-income-rupee-converter",
    "name": "Foreign income in rupees: exchange rate date and Form 44",
    "group": "nri",
@@ -3640,6 +3674,42 @@
     "have": "200000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "household-perks-perquisite-calculator",
+   "name": "Household perks perquisite calculator",
+   "group": "salary",
+   "blurb": "Employer pays your gardener, electricity, club or credit card bills? See the taxable perquisite of each under rule 15 and the extra tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/household-perks-perquisite-calculator/",
+   "keywords": [
+    "gardener perquisite",
+    "servant perquisite",
+    "electricity perquisite",
+    "gas water perquisite",
+    "club membership perquisite",
+    "credit card perquisite",
+    "rule 15",
+    "table iii",
+    "table iv",
+    "section 17(1)(c)",
+    "specified employee",
+    "household perks"
+   ],
+   "example": {
+    "regime": "new",
+    "salary": "2400000",
+    "staff": "180000",
+    "staffr": "24000",
+    "staffw": "emp",
+    "util": "60000",
+    "utilw": "emp",
+    "club": "90000",
+    "clubfee": "25000",
+    "clubbiz": "20000",
+    "card": "120000",
+    "cardbiz": "70000"
+   },
+   "empty": "Enter what your employer pays for staff, utilities, a club or a card."
   },
   {
    "slug": "presumptive-exit-five-year-check",
@@ -5182,6 +5252,31 @@
    "empty": "Choose a payment and enter the amount."
   },
   {
+   "slug": "rent-to-nri-landlord-tds-calculator",
+   "name": "TDS on rent paid to an NRI landlord",
+   "group": "nri",
+   "blurb": "Paying rent to an NRI? See the TDS on each payment at the non-resident rate, the rent in hand, the year’s total and your TAN and deposit dates.",
+   "url": "https://manishpolidas.github.io/taxbachat/rent-to-nri-landlord-tds-calculator/",
+   "keywords": [
+    "tds on rent to nri",
+    "nri landlord tds",
+    "section 195 rent",
+    "393(2) rent",
+    "rent paid to nri",
+    "nri landlord 31.2%",
+    "form 27q rent",
+    "form 144",
+    "tan for rent to nri",
+    "form 128 nri landlord",
+    "lower tds certificate landlord"
+   ],
+   "example": {
+    "rent": "50000",
+    "freq": "m"
+   },
+   "empty": "Enter the rent for each payment to see the TDS."
+  },
+  {
    "slug": "tenancy-surrender-compensation-calculator",
    "name": "Tax on money for giving up a tenancy (pagdi)",
    "group": "invest",
@@ -5381,6 +5476,45 @@
     "d2": "2026-10-20"
    },
    "empty": "Enter the amount in the notice and the date it was served to see the interest."
+  },
+  {
+   "slug": "unlisted-share-fmv-calculator",
+   "name": "Unlisted share fair value calculator",
+   "group": "invest",
+   "blurb": "Got unlisted shares as a gift or below their value? Work out the fair market value a share from the balance sheet, the gap and the tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/unlisted-share-fmv-calculator/",
+   "keywords": [
+    "fair market value of unlisted shares",
+    "unquoted equity shares valuation",
+    "rule 11UA",
+    "rule 57",
+    "56(2)(x)",
+    "section 92(2)(m)",
+    "shares received below fair value",
+    "book value per share",
+    "gift of shares"
+   ],
+   "example": {
+    "rdate": "2026-08-01",
+    "shares": "20000",
+    "pvps": "10",
+    "price": "400000",
+    "src": "other",
+    "ta": "50000000",
+    "ipbv": "10000000",
+    "shbv": "2000000",
+    "itp": "500000",
+    "dexp": "200000",
+    "sdv": "25000000",
+    "shfmv": "3000000",
+    "puec": "10000000",
+    "rsv": "25000000",
+    "salary": "1500000",
+    "other": "0",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Enter the shares, the paid-up values and the balance sheet totals to see the fair market value."
   },
   {
    "slug": "job-exit-tax-desk",
@@ -7475,6 +7609,35 @@
    "empty": "Enter your pay to see your scenarios."
   },
   {
+   "slug": "keyman-policy-receipt-tax-checker",
+   "name": "Keyman policy receipt tax checker",
+   "group": "money",
+   "blurb": "Got money from a keyman policy, as the business, an employee or an assignee? See the head of income, why it is not exempt, the TDS and the extra tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/keyman-policy-receipt-tax-checker/",
+   "keywords": [
+    "keyman insurance policy",
+    "keyman policy taxable",
+    "keyman policy assigned to employee",
+    "10(10D) keyman",
+    "28(vi)",
+    "17(3)(iii)",
+    "56(2)(iv)",
+    "profits in lieu of salary",
+    "director insurance policy",
+    "194DA"
+   ],
+   "example": {
+    "taker": "biz",
+    "who": "emp",
+    "event": "mat",
+    "pay": "2500000",
+    "paid": "1500000",
+    "regime": "new",
+    "inc": "1800000"
+   },
+   "empty": "Enter who took the policy, who received the money and the amount to see the head and the tax."
+  },
+  {
    "slug": "company-mat-calculator",
    "name": "Minimum alternate tax (MAT) calculator for companies",
    "group": "business",
@@ -7589,6 +7752,36 @@
     "w_more": "1"
    },
    "empty": "Enter the amount the AIS shows, or paste the AIS line."
+  },
+  {
+   "slug": "tds-credit-in-other-name-helper",
+   "name": "TDS credit in another name helper",
+   "group": "filing",
+   "blurb": "TDS cut on your PAN for a joint FD, clubbed income, an HUF deposit or a deceased person’s interest? See the credit split and the declaration to give the deductor.",
+   "url": "https://manishpolidas.github.io/taxbachat/tds-credit-in-other-name-helper/",
+   "keywords": [
+    "tds credit in another name",
+    "rule 203",
+    "old rule 37BA",
+    "joint fd tds credit second holder",
+    "clubbed income tds credit",
+    "tds credit to husband",
+    "huf fd tds in karta pan",
+    "tds credit split",
+    "declaration to bank for tds credit",
+    "section 390"
+   ],
+   "example": {
+    "sit": "club",
+    "pct": "",
+    "inc": 100000,
+    "tds": 10000,
+    "filed": "no",
+    "you": "Priya Sharma",
+    "oname": "Ravi Sharma",
+    "dname": "State Bank of India"
+   },
+   "empty": "Enter the TDS cut on your PAN to see the split and the declaration."
   },
   {
    "slug": "pro-plan-tracker",
@@ -8317,6 +8510,38 @@
    "empty": "Enter the date you received the order."
   },
   {
+   "slug": "ecommerce-seller-tds-reconciler",
+   "name": "E-commerce seller TDS reconciler",
+   "group": "business",
+   "blurb": "Sell on a marketplace? Match the 0.1% TDS it should deduct on your sales against what your AIS shows, month by month, and download the mismatches.",
+   "url": "https://manishpolidas.github.io/taxbachat/ecommerce-seller-tds-reconciler/",
+   "keywords": [
+    "194o tds",
+    "194-o reconciliation",
+    "e-commerce tds",
+    "amazon seller tds",
+    "flipkart seller tds",
+    "meesho tds",
+    "marketplace tds mismatch",
+    "393(1) 8(v)",
+    "0.1% tds e-commerce",
+    "26as seller tds"
+   ],
+   "example": {
+    "who": "ind",
+    "pan": "y",
+    "mon_1": "April 2026",
+    "gs_1": "300000",
+    "rt_1": "20000",
+    "td_1": "280",
+    "mon_2": "May 2026",
+    "gs_2": "350000",
+    "rt_2": "0",
+    "td_2": "200"
+   },
+   "empty": "Enter each month’s gross sales and the TDS shown to see the match."
+  },
+  {
    "slug": "compliance-penalty-finder",
    "name": "Compliance penalty finder",
    "group": "filing",
@@ -8720,6 +8945,39 @@
     "regime": "old"
    },
    "empty": "Enter your other income and your farm income to see the tax."
+  },
+  {
+   "slug": "closed-business-receipts-tax-calculator",
+   "name": "Closed business receipts tax calculator",
+   "group": "business",
+   "blurb": "Business or practice closed, but money still comes in? See if it is taxed, in which year, under which rule, and the extra tax in each regime.",
+   "url": "https://manishpolidas.github.io/taxbachat/closed-business-receipts-tax-calculator/",
+   "keywords": [
+    "income after closure of business",
+    "176(3A)",
+    "section 320",
+    "receipts after discontinuance",
+    "bad debt recovered after closure",
+    "41(4)",
+    "section 38",
+    "liability written off after closure",
+    "fees received after retirement",
+    "income received by legal heir of professional"
+   ],
+   "example": {
+    "kind": "prof",
+    "recv": "me",
+    "cdate": "2026-03-31",
+    "rdate": "2026-08-10",
+    "what": "fees",
+    "amt": "200000",
+    "costs": "10000",
+    "salary": "0",
+    "other": "600000",
+    "age": "62",
+    "res": "res"
+   },
+   "empty": "Enter what came in, the amount and the dates to see if it is taxed."
   },
   {
    "slug": "ppf-ssy-keep-alive-checker",

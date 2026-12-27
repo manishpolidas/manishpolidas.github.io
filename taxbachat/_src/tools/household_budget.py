@@ -81,7 +81,8 @@ def tools(ui):
         empty="Enter the money that comes home in a month and what you spend.",
         out_title="Your month",
         small="Information, not advice. The figures are yours; nothing is uploaded.",
-        next=[("job-loss-path", "Lost your job? How long your money will last", "en"),  # round-90
+        next=[("first-job-path", "Your first job? What to do, month by month", "en"),  # round-90
+              ("job-loss-path", "Lost your job? How long your money will last", "en"),  # round-90
               ("emergency-fund-calculator", "How big an emergency fund you need"),
               ("goal-savings-calculator", "What to save each month for a goal"),
               ("emi-calculator", "Check an EMI before you take it"),

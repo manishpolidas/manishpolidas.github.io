@@ -573,6 +573,7 @@ def _vatsalya(ui):
     )
     return dict(
         slug="nps-vatsalya-calculator",
+        next=[("new-baby-path", "New baby? The money things to do, in order", "en"), ("education-cost-planner", "What school or college will cost")],  # round-90
         group="schemes",
         layout="stack",
         also=["family"],

@@ -1,0 +1,162 @@
+{
+ "page": "first-job-path/",
+ "fn": "first-job-path",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the day you start"
+   }
+  },
+  {
+   "name": "Example: fixed pay 5,49,570; (5,49,570 - 36,000 - 2,500)/12 = 42,589.17; 3 months earn 1,37,393, no tax; left 42,589 - 12,000 = 30,589; 4 Jan -10 = 25 Dec (passed), -7 = 28 Dec (today), +7 11 Jan, +10 14 Jan, +30 3 Feb, +35 8 Feb, +40 13 Feb, +45 18 Feb, +90 4 Apr",
+   "in": {
+    "start": "2027-01-04",
+    "ctc": 600000,
+    "state": "KA",
+    "city": "metro",
+    "rent": 12000,
+    "loan": true
+   },
+   "expect": {
+    "n.home": 42589,
+    "n.tax": 0,
+    "n.months": 3,
+    "n.left": 30589,
+    "n.ids": "offer,pan,copies,uan,regime,decl,hra,proof,receipts,nominee,slip,budget,fund,health,loan,goal,cert,ret",
+    "n.dates": "offer:,pan:2026-12-28,copies:2027-01-04,uan:2027-01-11,regime:2027-01-11,decl:2027-01-14,hra:2027-01-14,proof:2027-01-15,receipts:2027-02-03,nominee:2027-02-03,slip:2027-02-08,budget:2027-02-08,fund:2027-02-13,health:2027-02-18,loan:2027-02-18,goal:2027-04-04,cert:2027-06-15,ret:2027-07-31",
+    "n.ret": "2027-07-31",
+    "verdict": "~₹42,589"
+   }
+  },
+  {
+   "name": "No CTC: the list, no sum; living at home, so no rent steps",
+   "in": {
+    "start": "2027-01-04"
+   },
+   "expect": {
+    "n.home": 0,
+    "n.tax": null,
+    "n.ids": "offer,pan,copies,uan,regime,decl,proof,nominee,slip,budget,fund,health,goal,cert,ret",
+    "verdict": "~steps",
+    "sub": "~Add your yearly CTC"
+   }
+  },
+  {
+   "name": "April start, 12 months, CTC 30L, Delhi: tax 3,97,129; pay 27,47,850 - PF 1,80,000 = 25,67,850; less tax = 21,70,721 / 12 = 1,80,893",
+   "in": {
+    "start": "2026-04-01",
+    "ctc": 3000000,
+    "state": "DL"
+   },
+   "expect": {
+    "n.months": 12,
+    "n.tax": 397129,
+    "n.home": 180893
+   }
+  },
+  {
+   "name": "Last day of the tax year: 1 month, no proof step",
+   "in": {
+    "start": "2027-03-31",
+    "ctc": 1200000,
+    "state": "DL"
+   },
+   "expect": {
+    "n.months": 1,
+    "n.tax": 0,
+    "n.ret": "2027-07-31",
+    "n.ids": "offer,pan,copies,uan,regime,decl,nominee,slip,budget,fund,health,cert,goal,ret"
+   }
+  },
+  {
+   "name": "1 April 2027: next tax year, so a list and no sum, and no return date yet",
+   "in": {
+    "start": "2027-04-01",
+    "ctc": 1200000,
+    "state": "DL"
+   },
+   "expect": {
+    "n.tax": null,
+    "n.home": 0,
+    "n.ret": "",
+    "sub": "~2027-28",
+    "n.ids": "offer,pan,copies,uan,regime,decl,nominee,slip,budget,fund,health,goal"
+   }
+  },
+  {
+   "name": "Proof date edge: starting on 15 Jan leaves it out",
+   "in": {
+    "start": "2027-01-15"
+   },
+   "expect": {
+    "n.ids": "offer,pan,copies,uan,regime,decl,nominee,slip,budget,fund,health,goal,cert,ret"
+   }
+  },
+  {
+   "name": "Starting on 14 Jan keeps it",
+   "in": {
+    "start": "2027-01-14"
+   },
+   "expect": {
+    "n.ids": "offer,pan,copies,proof,uan,regime,decl,nominee,slip,budget,fund,health,goal,cert,ret"
+   }
+  },
+  {
+   "name": "Bonus and someone to support add their steps; bonus 1L on 6L is still under the rebate",
+   "in": {
+    "start": "2027-01-04",
+    "ctc": 600000,
+    "state": "DL",
+    "jb": 100000,
+    "dep": true
+   },
+   "expect": {
+    "n.tax": 0,
+    "n.home": 42798,
+    "n.ids": "offer,pan,bonus,copies,uan,regime,decl,proof,nominee,slip,budget,fund,health,life,goal,cert,ret"
+   }
+  },
+  {
+   "name": "Rent above take-home",
+   "in": {
+    "start": "2027-01-04",
+    "ctc": 600000,
+    "state": "KA",
+    "rent": 50000
+   },
+   "expect": {
+    "n.left": -7411,
+    "hint": "~more than your take-home"
+   }
+  },
+  {
+   "name": "No state: asks for it",
+   "in": {
+    "start": "2027-01-04",
+    "ctc": 600000
+   },
+   "expect": {
+    "hint": "~Choose your state"
+   }
+  },
+  {
+   "name": "367 days ahead",
+   "in": {
+    "start": "2027-12-30",
+    "ctc": 600000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~within a year"
+   }
+  },
+  {
+   "name": "Same sum as the first job tax calculator, and links carry rent a year, rent a month, the city and take-home",
+   "eval": "(function(){var r=TB.calc['first-job-path']({start:'2027-01-04',ctc:900000,state:'KA',city:'metro',rent:12000,jb:0}),o=TB.calc['first-job-tax-calculator']({ctc:900000,month:'9',state:'KA',regime:'new',_given:{}});if(Math.round(o.n.inhandMonth)!==r.n.home)return 'home '+r.n.home;var w=['declaration/?rent=144000&amp;city=metro','hra-calculator/?rent=144000&amp;city=metro','generator/?rent=12000','planner/?b_inc='+r.n.home+'&amp;b_rent=12000','payslip-checker/?state=KA&amp;city=metro'].filter(function(x){return r.html.indexOf(x)<0});return w.length?'missing '+w.join(' '):true})()"
+  }
+ ]
+}

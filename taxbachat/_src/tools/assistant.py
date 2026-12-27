@@ -4064,6 +4064,20 @@ Q("retiring-soon", "salary", "I am retiring next year. What will I get, and what
   alt=["retiring next year what to do", "what money will i get on retirement", "retirement checklist before last day", "retire hone par kya kya milta hai", "things to do before retirement"],
   kw="retiring retire retirement soon lump sum gratuity leave pf pension checklist", s=["itd"], ck="2026-12-27")
 # ---- END round-90 home-purchase-path, retirement-path
+# ---- BEGIN round-90 first-job-path, new-baby-path (tools/life_path.py; PIB 2330727 for maternity benefit)
+Q("first-job-steps", "salary", "I got my first job. What should I do, and in what order?",
+  "Read the offer letter, check your PAN, get your PF number, choose a tax regime, tell payroll, then plan the month and start an emergency fund. "
+  "Enter your start date and CTC to see about how much reaches your bank and a dated list.",
+  tl=["first-job-path", "first-job-tax-calculator"],
+  alt=["got first job what to do", "first job checklist", "what to do with first salary", "pehli naukri kya kare", "fresher joining what to do first"],
+  kw="first job fresher joining checklist steps offer letter salary start", s=["efile"], ck="2026-12-27")
+Q("new-baby-steps", "family", "We had a baby. What money things should we do, and when?",
+  "First the birth certificate, paid leave and health cover. Then life cover, nominees and an emergency fund. Savings accounts for the baby can wait about two months. "
+  "Enter the date to get one list, and what to save each month for school or college.",
+  tl=["new-baby-path", "education-cost-planner"],
+  alt=["had a baby what money things to do", "new baby financial checklist", "newborn baby savings plan", "bachcha hua paise ka kya kare", "baby on the way money planning"],
+  kw="new baby newborn born birth child checklist steps savings insurance leave", s=["pib"], ck="2026-12-27")
+# ---- END round-90 first-job-path, new-baby-path
 
 def _curly(x):
     if isinstance(x, str):

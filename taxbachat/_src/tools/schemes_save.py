@@ -87,6 +87,7 @@ def tools(ui):
     ])
     ssy = dict(
         slug="sukanya-samriddhi-calculator", rates=True, group="schemes", also=["family"], order=30,
+        next=[("new-baby-path", "New baby? The money things to do, in order", "en"), ("education-cost-planner", "What school or college will cost")],  # round-90
         name="Sukanya Samriddhi calculator",
         blurb="What your daughter gets at 21 from yearly deposits, year by year, with the 80C tax saving and a withdrawal at 18.",
         keywords=["ssy", "sukanya", "sukanya samriddhi yojana", "girl child", "daughter", "80c", "10(11a)", "post office"],

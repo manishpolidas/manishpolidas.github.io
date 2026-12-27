@@ -116,6 +116,7 @@ def tools(ui):
              + fld("ret", "Return on your savings a year, %", "An assumption, before tax", "8", dec=True, val="8")))
     edu = dict(
         slug="education-cost-planner", group="money", also=["family"], order=41,
+        next=[("new-baby-path", "New baby? The money things to do, in order", "en"), ("goal-savings-calculator", "What to save each month for any goal")],  # round-90
         name="Education cost planner",
         blurb="What your child’s school, degree or study abroad will cost, and the monthly saving that gets you there.",
         keywords=["education", "child education", "college fees", "study abroad", "sukanya", "education goal", "school fees"],

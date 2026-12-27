@@ -4179,6 +4179,21 @@ Q("odd-bank-debit", "misc", "Why was ₹436 or ₹20 deducted from my bank accou
   kw="436 342 228 114 20 deducted debit bank account pmjjby pmsby apy unknown reason why", s=["pib"], ck="2026-12-27")
 # ---- END round-92 bank-debit-decoder
 
+# ---- BEGIN round-93 physical-share-transfer-window, share-transmission-after-death (SEBI circulars of 30 January and 23 July 2026)
+Q("old-paper-shares", "misc", "I have old paper shares in the seller’s name. Can I still transfer them?",
+  "Often, yes. SEBI’s special window is open until 4 February 2027. You need the original certificate and a transfer deed signed before 1 April 2019. It also takes requests that were sent back earlier. "
+  "The shares come to a demat account and are locked for one year.",
+  tl=["physical-share-transfer-window", "unclaimed-money-checklist"],
+  alt=["old paper shares transfer last date", "physical share certificate transfer", "purane share certificate transfer", "share transfer deed rejected", "sebi special window physical shares"],
+  kw="physical paper share certificate transfer deed window demat seller lock", s=["sebi"], ck="2026-12-27")
+Q("shares-after-death", "misc", "How do I move my father’s shares to my name after his death?",
+  "If he named a nominee, the nominee needs only a few papers. If not, up to ₹30 lakh in demat, or ₹10 lakh per company on paper, normally needs no court paper unless someone disputes it. "
+  "It should take 21 days from your last paper.",
+  tl=["share-transmission-after-death", "death-in-family-path", "legal-heir-share-calculator"],
+  alt=["father's shares transfer to my name", "transmission of shares after death", "demat account after death no nominee", "mutual fund claim after death", "papa ke share mere naam kaise kare"],
+  kw="shares demat mutual fund death died father nominee transmission heir move", s=["sebi"], ck="2026-12-27")
+# ---- END round-93 physical-share-transfer-window, share-transmission-after-death
+
 def _curly(x):
     if isinstance(x, str):
         return re.sub(r"(?<=\w)'|'(?=\w)", "’", x)

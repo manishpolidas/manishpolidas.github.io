@@ -39,7 +39,9 @@ STEPS = [
     step("will", "Keep the will safe, and show it to a lawyer", "Ask what the bank, the housing society and others will need to act on it.", when={"will": "yes"}, days=45),
     step("bills", "Move or close bills in their name", "Phone, electricity, gas, club fees and anything that renews by itself.", days=45),
     step("reg", "Register as their legal heir on the income tax e-filing portal", "You need this before you can file a return for them. It has to be approved, so start early.", days=60),
-    step("inv", "Ask how to move shares, funds, PPF and NPS", "Each place has its own form. Note what they paid and when: you will need it if you sell.",
+    step("shares", "Move their shares and mutual funds to the family", "The papers depend on the value and on whether a nominee is named.",
+         ("share-transmission-after-death", "Which papers and form"), q={"st_will": "$bw"}, when={"inv": True}, days=50),  # round-93
+    step("inv", "Ask how to move PPF and NPS, and note what everything cost", "Each place has its own form. For shares and funds too, note what they paid and when: you will need it if you sell.",
          ("inherited-gifted-asset-cost-finder", "The cost to use when you sell"), when={"inv": True}, days=60),
     step("home", "Move the home or land into the heirs’ names", "Ask the local land office and the housing society for their list of papers.",
          ("inherited-property", "Inherited property and tax"), when={"prop": True}, days=75),

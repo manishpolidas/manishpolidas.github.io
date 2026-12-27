@@ -86,6 +86,7 @@ def tools(ui):
               ("unclaimed-money-checklist", "Find old deposits, PF and shares he left", "en"),
               ("death-benefits-to-family-tax-sorter", "Gratuity, PF and insurance paid to the family", "en"),
               ("bank-claim-after-death", "Claim the bank account: papers and dates", "en"),  # round-89 bank-claim-after-death
+              ("share-transmission-after-death", "Shares or funds too? Move them to the family", "en"),  # round-93
               ("nomination-planner", "Check the nominees on your own accounts", "en")],  # round-89 nomination-planner
         assume="Covers a man’s own property only, and only his closest family (called class I in the Act). It takes every relative you enter as legally able to inherit.",
         small="Information, not advice, and not a legal heir certificate. A mistake about family or property changes every share. See a lawyer before you act on this.",

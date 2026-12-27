@@ -1,0 +1,452 @@
+{
+ "page": "share-transmission-after-death/",
+ "fn": "share-transmission-after-death",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Nothing chosen",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose whose names"
+   }
+  },
+  {
+   "name": "No nominee, no value",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 0
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter what it is worth"
+   }
+  },
+  {
+   "name": "Small, no relation",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 20000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose how you are related"
+   }
+  },
+  {
+   "name": "Demat 30,000: quick",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 30000
+   },
+   "expect": {
+    "n.route": "quick",
+    "n.form": 2,
+    "n.papers": 4
+   }
+  },
+  {
+   "name": "Demat 30,001: simple",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 30001
+   },
+   "expect": {
+    "n.route": "simple",
+    "n.form": 3,
+    "n.papers": 5
+   }
+  },
+  {
+   "name": "Demat 20,000, not close family: simple",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "oth",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 20000
+   },
+   "expect": {
+    "n.route": "simple"
+   }
+  },
+  {
+   "name": "Paper 10,000: quick",
+   "in": {
+    "st_kind": "paper",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 10000
+   },
+   "expect": {
+    "n.route": "quick",
+    "n.papers": 5
+   }
+  },
+  {
+   "name": "Paper 10,001: simple",
+   "in": {
+    "st_kind": "paper",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 10001
+   },
+   "expect": {
+    "n.route": "simple",
+    "n.papers": 6
+   }
+  },
+  {
+   "name": "Paper 10 lakh: simple",
+   "in": {
+    "st_kind": "paper",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 1000000
+   },
+   "expect": {
+    "n.route": "simple"
+   }
+  },
+  {
+   "name": "Paper 10,00,001: above",
+   "in": {
+    "st_kind": "paper",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 1000001
+   },
+   "expect": {
+    "n.route": "above",
+    "html": "~legal heirship certificate"
+   }
+  },
+  {
+   "name": "Demat 30 lakh: simple",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 3000000
+   },
+   "expect": {
+    "n.route": "simple"
+   }
+  },
+  {
+   "name": "Demat 30,00,001 with a will",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "yes",
+    "st_ct": "no",
+    "st_val": 3000001
+   },
+   "expect": {
+    "n.route": "above",
+    "n.papers": 5,
+    "html": "~A copy of the will, with"
+   }
+  },
+  {
+   "name": "Fund on a statement 10,00,001: above",
+   "in": {
+    "st_kind": "mf",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 1000001
+   },
+   "expect": {
+    "n.route": "above"
+   }
+  },
+  {
+   "name": "Above with a succession certificate: no no-objection paper",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "suc",
+    "st_val": 5000000
+   },
+   "expect": {
+    "n.papers": 4,
+    "html": "~is not needed"
+   }
+  },
+  {
+   "name": "Above with probate",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "pro",
+    "st_val": 5000000
+   },
+   "expect": {
+    "n.papers": 6
+   }
+  },
+  {
+   "name": "Simple with a court paper: no bond",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "suc",
+    "st_val": 400000
+   },
+   "expect": {
+    "n.route": "simple",
+    "n.papers": 4
+   }
+  },
+  {
+   "name": "Nominee, 1 crore, no value needed",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "yes",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no"
+   },
+   "expect": {
+    "n.route": "nominee",
+    "n.form": 3,
+    "n.papers": 3
+   }
+  },
+  {
+   "name": "Living joint holder comes before the nominee",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "live",
+    "st_nom": "yes",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no"
+   },
+   "expect": {
+    "n.route": "joint",
+    "n.form": null,
+    "n.papers": 1
+   }
+  },
+  {
+   "name": "All joint holders have died",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "all",
+    "st_nom": "yes",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no"
+   },
+   "expect": {
+    "n.route": "nominee"
+   }
+  },
+  {
+   "name": "Dispute beats a nominee",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "yes",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_disp": true
+   },
+   "expect": {
+    "n.route": "dispute"
+   }
+  },
+  {
+   "name": "Claimant under 18: 2 more papers",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 400000,
+    "st_min": true
+   },
+   "expect": {
+    "n.papers": 7
+   }
+  },
+  {
+   "name": "Example: 4 Jan + 21 = 25 Jan 2027",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 400000,
+    "st_gd": "2027-01-04"
+   },
+   "expect": {
+    "n.route": "simple",
+    "n.due": "2027-01-25",
+    "n.late": 0
+   }
+  },
+  {
+   "name": "Day 21: not late",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 400000,
+    "st_gd": "2026-10-01",
+    "st_sd": "2026-10-22"
+   },
+   "expect": {
+    "n.due": "2026-10-22",
+    "n.late": 0
+   }
+  },
+  {
+   "name": "Day 22: one day late",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 400000,
+    "st_gd": "2026-10-01",
+    "st_sd": "2026-10-23"
+   },
+   "expect": {
+    "n.late": 1
+   }
+  },
+  {
+   "name": "Still waiting: 1 Dec + 21 = 22 Dec, 5 days late",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 400000,
+    "st_gd": "2026-12-01"
+   },
+   "expect": {
+    "n.late": 5
+   }
+  },
+  {
+   "name": "First day of the rules",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 400000,
+    "st_gd": "2026-08-22",
+    "st_sd": "2026-09-01"
+   },
+   "expect": {
+    "n.due": "2026-09-12"
+   }
+  },
+  {
+   "name": "Day before the rules",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 400000,
+    "st_gd": "2026-08-21",
+    "st_sd": "2026-09-30"
+   },
+   "expect": {
+    "n.due": "",
+    "n.late": null
+   }
+  },
+  {
+   "name": "Came before the papers",
+   "in": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_val": 400000,
+    "st_gd": "2026-10-02",
+    "st_sd": "2026-10-01"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Check the dates"
+   }
+  }
+ ]
+}

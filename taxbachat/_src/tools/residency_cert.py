@@ -3,10 +3,12 @@ what is missing, and the visitor's own notes to copy from. It never produces a f
 Script: static/t/residency-cert.js. Tests: tests/residency_cert.json. CSS prefix: rq-.
 
 Read on 27 December 2026:
-  - Income-tax Rules, 2026, rule 75(3): "An assessee, being a resident in India, for obtaining a certificate of residence for the
+  - Income-tax Rules, 2026, as first notified, rule 75(3): "An assessee, being a resident in India, for obtaining a certificate of residence for the
     purposes of an agreement referred to in section 159(1) and (2) shall make an application in Form No. 42 to the Assessing
     Officer." Rule 75(4): "on receipt of the application and on being satisfied in this behalf, shall issue a certificate of
     residence in Form No. 43."
+  - Rule 75 was replaced on 4 December 2026 (Notification No. 161/2026, Eleventh Amendment). The portal confirms the number and date; the
+    official PDF could not be opened. As reproduced by a tax publisher, the same two provisions are now rule 75(7) and (8), Forms 42 and 43.
   - Income-tax Act, 2025 (egazette 265620): section 159(8) (page 188), the mirror rule for non-residents, who need a certificate from
     their own country; section 160(1) (page 189), credit where there is no agreement.
 Not settled or not found, hedged on the page: (a) the fields and attachments of Form 42 (the local copy of the Rules has no form
@@ -16,7 +18,7 @@ numbers, Forms 10FA and 10FB, are from general knowledge."""
 SLUG = "resident-tax-residency-certificate-prep"
 VERIFIED = "2026-12-27"
 
-RULES = ("Income-tax Rules, 2026: rule 75(3) and (4), the application in Form 42 and the certificate in Form 43",
+RULES = ("Income-tax Rules, 2026 as first notified: rule 75(3) and (4), the application in Form 42 and the certificate in Form 43",
          "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf")
 ACT = ("Income-tax Act, 2025: section 159, tax agreements with other countries (Gazette page 188); section 160, countries with no "
        "agreement (page 189)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf")
@@ -77,7 +79,7 @@ def tools(ui):
                 ("Apply in Form 42", "The application goes to your Assessing Officer, the tax officer who handles your PAN. It was long known as Form 10FA."),
                 ("The officer decides", "Once satisfied, the officer issues the certificate in Form 43, long known as Form 10FB."),
                 ("Send it to the payer", "Along with any form of its own. The payer or its tax office decides whether to use the treaty rate."),
-            ]) + "<p>This is rule 75 of the Income-tax Rules, 2026.</p>"),
+            ]) + "<p>This is rule 75 of the Income-tax Rules, 2026. The rule was rewritten on 4 December 2026. As republished, it keeps Forms 42 and 43, but we could not open the official copy, so check the form on the portal.</p>"),
             ("Good to know", ui.bullets([
                 "<b>Years do not match.</b> A calendar year abroad touches two Indian tax years, so you may need both.",
                 "<b>A year still running.</b> Residence depends on your days across the whole tax year. The officer may want to wait or ask for more.",

@@ -10,9 +10,10 @@ Read on 27 December 2026:
     gives (name, e-mail, contact number, address, certificate, tax identification number).
   - e-Filing portal, Form 41 User Manual: online only; needs the foreign tax number and a copy of the certificate; "Non-Residents not
     holding PAN" use a separate login; parts: the applicant, residential information, declaration and verification.
-Not read, from published summaries only, hedged on the page: Notification No. 161/2026 of 4 December 2026 (Income-tax (Eleventh Amendment)
-Rules, 2026) replaced rule 75 and Form 41 and added Form 41A for gains on investments made before 1 April 2017; extra papers for gains on
-later investments; nothing found on a Form 41 filed before that date. Also hedged: what the certificate must show, and the
+Read as reproduced by a tax publisher, not from the official PDF (it could not be opened; the portal confirms number and date): Notification No. 161/2026 of 4 December 2026 (Income-tax (Eleventh Amendment)
+Rules, 2026) replaced rule 75. 75(2) and (3): Form 41A for gains on investments made before 1 April 2017, after which the officer accepts
+treaty residence for that year; 75(4) and (5): Form 41 for later investments and other income; 75(6): further examination needs recorded
+reasons and senior approval. Extra papers for gains on later investments: summaries only. Nothing found on a Form 41 filed before that date. Also hedged: what the certificate must show, and the
 no-permanent-establishment letter (payers' practice, not in the text read)."""
 
 from tools.biz_dtaa import COUNTRIES
@@ -94,9 +95,10 @@ def tools(ui):
                 ("The online form", "Form 41, which replaced Form 10F, filed on the e-filing portal. It asks for your tax number abroad and a copy of the certificate."),
                 ("Papers behind it", "Keep whatever supports the details you gave. The tax office can ask for them."),
             ])),
-            ("Changed on 4 December 2026", "<p>Published summaries say that Notification No. 161/2026 replaced rule 75 and Form 41 from that date. "
-             "They say a new Form 41A is for gains on investments made before 1 April 2017, and that gains on later investments need more "
-             "papers with Form 41. We have not been able to read the notification itself, so check the portal for the form it offers you, "
+            ("Changed on 4 December 2026", "<p>Notification No. 161/2026 replaced rule 75 from that date. As republished by a tax publisher, the new rule uses Form 41A "
+             "for gains on investments made before 1 April 2017, and Form 41 for gains on later investments and for other income such as "
+             "interest and dividends. Published summaries add that gains on later investments need more papers. We could not open the "
+             "official copy, so check the portal for the form it offers you, "
              "and ask the payer if a form filed earlier is still accepted.</p>"),
             ("What the payer may add", ui.bullets([
                 "A letter that you have no fixed place of business in India (a “no PE” letter). This is common practice; the payer often has its own wording.",

@@ -289,7 +289,7 @@ def tools(ui):
                 f"for NRE and NRO accounts, {tool('nre-nro-calculator', 'NRE and NRO calculator')}.",
             ])),
             ("Questions", ui.faq([
-                ("Is Form 10F now Form 41?", "Yes. Rule 75 of the Income-tax Rules, 2026 asks for Form 41 to claim treaty relief."),
+                ("Is Form 10F now Form 41?", "Yes, for most income. Rule 75 of the Income-tax Rules, 2026 asks for Form 41 to claim treaty relief. Since 4 December 2026, Form 41A is reported to apply to gains on investments made before 1 April 2017."),
                 ("What if the treaty rate is higher than India’s?", "Then India’s lower domestic rate applies. A treaty only reduces."),
                 ("Do I need a certificate every year?", "Payers usually ask for a fresh tax residency certificate for each "
                  "tax year. Check with the payer."),

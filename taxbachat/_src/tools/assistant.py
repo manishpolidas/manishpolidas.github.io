@@ -2725,7 +2725,7 @@ Q("vrs-exempt-part-figure", "salary", "How much of my VRS or retrenchment compen
   kw="vrs voluntary retirement separation retrenchment layoff closure compensation 10(10b) 10(10c) 25f exempt taxable",
   s=["itd"], ck="2026-12-27")
 # ---- END round-73 vrs-exemption-calculator, retrenchment-compensation-calculator
-# ---- BEGIN round-78 resident-tax-residency-certificate-prep, nri-exempt-securities-checker (rule 75(3) and (4) of the Rules, 2026; sections 70(1)(p) to (s) and 72(7) of the 2025 Act, old 47 and 48)
+# ---- BEGIN round-78 resident-tax-residency-certificate-prep, nri-exempt-securities-checker (rule 75 of the Rules, 2026; sections 70(1)(p) to (s) and 72(7) of the 2025 Act, old 47 and 48)
 Q("indian-tax-residency-certificate", "nri", "A foreign bank asks me for an Indian tax residency certificate. How do I get one?",
   "If you are resident in India, you apply to your Assessing Officer in Form 42 (long known as Form 10FA). Once satisfied, the "
   "officer issues the certificate in Form 43 (rule 75 of the Income-tax Rules, 2026). Ask for every Indian tax year the bank's "

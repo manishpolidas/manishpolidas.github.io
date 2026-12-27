@@ -1,4 +1,4 @@
-/* Indian tax residency certificate prep (tools/residency_cert.py): Income-tax Rules, 2026, rule 75(3) and (4). Turns the period a
+/* Indian tax residency certificate prep (tools/residency_cert.py): Income-tax Rules, 2026, rule 75. Turns the period a
    foreign payer asks for into Indian tax years, lists what is missing, and writes the visitor's own notes (never a form).
    n.st: 1 ready to apply, 2 things to sort out first, 0 this certificate does not fit. */
 (function () {
@@ -37,7 +37,7 @@
     var st = no ? 0 : fix.length || miss.length ? 2 : 1, verdict, sub;
     if (no === "res") {
       verdict = "An Indian certificate <em>does not fit</em> your case";
-      sub = "Rule 75(3) lets a person resident in India apply. You said you were not resident for the period.";
+      sub = "Rule 75 lets a person resident in India apply. You said you were not resident for the period.";
       todo.push("Ask the tax office of the country you live in for its certificate.", "Tell the payer that you are not tax resident in India.");
     } else if (no === "dta") {
       verdict = "This certificate <em>may not help</em> with " + c;

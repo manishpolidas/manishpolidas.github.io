@@ -34,7 +34,7 @@
     }
     if (v.f41 !== "yes") add(form, "Missing", "File it on the e-filing portal after you have the certificate. It is online only.");
     else if (!fd) add(form, "Check", "Fill in the date you filed it, and keep the acknowledgement.");
-    else if (Q.before(fd, NEWRULE)) add(form, "Check", "You filed before 4 December 2026, when the rule and form are reported to have changed. Ask the payer if it still accepts it.");
+    else if (Q.before(fd, NEWRULE)) add(form, "Check", "You filed before 4 December 2026, when the rule was replaced. Ask the payer if it still accepts it.");
     else add(form, "Ready", "Send the payer the acknowledgement.");
     if (v.pan === "no") add("Details in place of a PAN", "Check", typ === "oth" ? "Rule 217 does not name this kind of income. Ask the payer if you need a PAN to avoid a higher rate."
       : "Give the payer your name, e-mail, phone number, address abroad, certificate and tax number, or a higher rate can apply.");
@@ -49,7 +49,7 @@
     var verdict = miss ? "<em>" + miss + (miss === 1 ? " paper" : " papers") + "</em> still missing" : check ? "Nothing missing, <em>" + check + (check === 1 ? " point" : " points") + "</em> to check" : "Your papers look <em>ready</em>";
     var sub = miss ? "Start with this: " + first[0].charAt(0).toLowerCase() + first[0].slice(1) + ". " + first[2] : "Send them before the payment, so the payer can act on them.";
     if (first && /^(Form|PAN)/.test(first[0])) sub = "Start with this: " + first[0] + ". " + first[2];
-    notes.push("The rule and form for treaty relief are reported to have changed on 4 December 2026. We have not read that notification, so go by what the portal shows you.");
+    notes.push("The rule for treaty relief was replaced on 4 December 2026. We could not open the official copy, so go by the form the portal shows you.");
     notes.push("Having every paper does not settle that the treaty applies. The payer and the tax office can still ask questions.");
 
     var tx = function (k) { return String(v[k] || "").trim() || "____________________"; };

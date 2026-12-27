@@ -119,7 +119,8 @@ def tools(ui):
         related=["rectification-request", "claim-a-tds-refund"],
         next=[("tax-demand-interest-calculator", "Interest on the demand left to pay"),
               ("intimation-143-1-checker", "Check the intimation for the year of the refund"),
-              ("appeal-deadline-and-fee-calculator", "Appeal deadline and fee")],
+              ("appeal-deadline-and-fee-calculator", "Appeal deadline and fee"),
+              ("wrong-order-remedy-chooser", "Old demand wrong? Rectify, appeal or revise", "en")],  # round-70 wrong-order-remedy-chooser
         sources=[ACT, FA, FAQ], verified=VERIFIED,
     )
     return [t]

@@ -1,0 +1,17 @@
+{
+ "page": "advance-salary-relief-calculator/",
+ "fn": "advance-salary-relief-calculator",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing typed: no result", "in": {"sal": 0}, "expect": {"empty": true}},
+  {"name": "Salary 18L new regime, advance 6L for 2027-28 when income is 6L. 2026-27: 17.25L after the 75,000 standard deduction, tax 20,000+40,000+60,000+25,000 = 1,45,000; with the advance 23.25L, 20,000+40,000+60,000+80,000+81,250 = 2,81,250; A = 1,36,250. 2027-28 (2026-27 slabs): 6L and 12L both nil after the rebate, B = 0. Relief 1,36,250, with cess 1,41,700",
+   "in": {"sal": 1800000, "regime": "new", "age": 35, "adv2": 600000, "inc2": 600000, "rg2": "new"},
+   "expect": {"n.A": 136250, "n.B": 0, "n.relief": 136250, "n.saving": 141700, "verdict": "~1,36,250", "html": "~Form 39"}},
+  {"name": "Same salary, advance 3L for each of 2027-28 (income 15L) and 2028-29 (income 6L). 2027-28: G on 15L = 1,05,000, F on 18L = 1,60,000, E = 55,000. 2028-29: 6L and 9L nil after the rebate. B = 55,000. Relief 1,36,250 - 55,000 = 81,250, with cess 84,500",
+   "in": {"sal": 1800000, "regime": "new", "age": 35, "adv2": 300000, "inc2": 1500000, "rg2": "new", "adv3": 300000, "inc3": 600000, "rg3": "new"},
+   "expect": {"n.A": 136250, "n.B": 55000, "n.relief": 81250, "n.saving": 84500}},
+  {"name": "Advance 6L for 2027-28 when income then is 12L: G nil after the rebate, F on 18L = 1,60,000 = B, more than A 1,36,250: no relief",
+   "in": {"sal": 1800000, "regime": "new", "age": 35, "adv2": 600000, "inc2": 1200000, "rg2": "new"},
+   "expect": {"n.B": 160000, "n.relief": 0, "verdict": "~nil"}}
+ ]
+}

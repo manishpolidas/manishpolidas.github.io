@@ -115,7 +115,8 @@ def tools(ui):
         ],
         next=[("life-insurance-maturity-tax-calculator", "Your own life insurance payout: is it exempt?"),
               ("income-heads-finder", "Which head is each of your incomes under?"),
-              ("tds-rate-finder", "TDS rates and limits")],
+              ("tds-rate-finder", "TDS rates and limits"),
+              ("joining-and-exit-payment-head-checker", "Joining bonus, non-compete or exit payment: is it salary?", "en")],  # round-73 joining-and-exit-payment-head-checker
         sources=[ACT], verified=VERIFIED,
     )
     return [t]

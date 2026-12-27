@@ -1,0 +1,30 @@
+{
+ "page": "joining-and-exit-payment-head-checker/",
+ "fn": "joining-and-exit-payment-head-checker",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing chosen: no result", "in": {"kind": ""}, "expect": {"empty": true}},
+  {"name": "Fund payment with no fund chosen: no result", "in": {"kind": "fund", "fund": ""}, "expect": {"empty": true}},
+  {"name": "Joining bonus 5L from the new employer before joining: section 18(1)(b)(i), salary. New regime, other income 15L: tax 20,000+40,000+45,000 = 1,05,000 + 4% = 1,09,200; at 20L 2,00,000 + 4% = 2,08,000; extra 98,800",
+   "in": {"kind": "join", "payer": "emp", "when": "before", "amt": 500000, "inc": 1500000, "regime": "new", "age": 35},
+   "expect": {"n.salary": 1, "n.lieu": 1, "n.t0": 109200, "n.t1": 208000, "n.tax": 98800, "sub": "~18(1)(b)(i)", "verdict": "~salary"}},
+  {"name": "Non-compete 5L from a former employer after leaving: section 18(1)(b)(ii)",
+   "in": {"kind": "noncomp", "payer": "emp", "when": "after", "amt": 500000, "inc": 1500000, "regime": "new", "age": 35},
+   "expect": {"n.salary": 1, "n.tax": 98800, "sub": "~18(1)(b)(ii)"}},
+  {"name": "Non-compete 5L from a buyer you never worked for: section 26(2)(h)(i), not salary; same slab estimate",
+   "in": {"kind": "noncomp", "payer": "other", "when": "after", "amt": 500000, "inc": 1500000, "regime": "new", "age": 35},
+   "expect": {"n.salary": 0, "n.lieu": 0, "n.tax": 98800, "sub": "~26(2)(h)(i)", "verdict": "~Not salary"}},
+  {"name": "Compensation when the job ends: section 18(1)(a)(i), salary",
+   "in": {"kind": "term", "payer": "emp", "when": "after", "amt": 500000, "inc": 1500000, "regime": "new", "age": 35},
+   "expect": {"n.salary": 1, "sub": "~18(1)(a)(i)"}},
+  {"name": "Change in the terms of the job, paid while working: section 18(1)(a)(ii)",
+   "in": {"kind": "modif", "payer": "emp", "when": "during", "amt": 100000, "inc": 1500000, "regime": "new", "age": 35},
+   "expect": {"n.salary": 1, "sub": "~18(1)(a)(ii)"}},
+  {"name": "Recognised provident fund balance: left out by section 18(2)(b), no estimate",
+   "in": {"kind": "fund", "fund": "rpf", "amt": 500000, "inc": 1500000, "regime": "new", "age": 35},
+   "expect": {"n.lieu": 0, "n.salary": 0, "n.tax": 0, "sub": "~18(2)(b)"}},
+  {"name": "Joining bonus from someone you never worked for: not under section 18",
+   "in": {"kind": "join", "payer": "other", "when": "before", "amt": 500000, "inc": 1500000, "regime": "new", "age": 35},
+   "expect": {"n.lieu": 0, "n.salary": 0, "n.tax": 0}}
+ ]
+}

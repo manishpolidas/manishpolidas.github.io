@@ -124,6 +124,7 @@ def tools(ui):
         ],
         next=[("missing-tds-chaser", "TDS cut but not in Form 26AS? Chase it", "en"),
               ("tds-reconciliation", "Match all your TDS with Form 26AS"),
+              ("crypto-tds-credit-reconciler", "Crypto sales? Match the 1% TDS on them", "en"),  # round-77 crypto-tds-credit-reconciler
               ("ais-matcher", "Match the AIS with what you will declare")],
         sources=[ACT, RULES], verified=VERIFIED,
     )

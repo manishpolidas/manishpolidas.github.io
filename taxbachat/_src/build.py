@@ -2161,6 +2161,10 @@ GUIDE_NEXT["section-54ec-bonds"] = (
 # ---- BEGIN round-76 current-year-loss-setoff-planner (GUIDE_CALC addition: sections 108 to 113 of the 2025 Act)
 GUIDE_CALC.update({"set-off-fo-losses": ("current-year-loss-setoff-planner", "what an F&O loss can reduce this year")})
 # ---- END round-76 current-year-loss-setoff-planner
+# ---- BEGIN round-77 nri-need-i-file-on-investments (GUIDE_NEXT addition: sections 216 and 207(8) of the 2025 Act)
+GUIDE_NEXT["nri-no-return-if-only-investment-income"] = (
+    "nri-need-i-file-on-investments/", "Check your own income and TDS against the no-return rule")
+# ---- END round-77 nri-need-i-file-on-investments
 
 
 def guide_calc(b):

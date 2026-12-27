@@ -228,6 +228,7 @@ def tools(ui):
         next=[("nri-share-fund-tax-calculator", "NRI tax on shares and mutual funds"),
               ("residential-status-calculator", "Check your residential status"),
               ("nre-nro-calculator", "NRE or NRO account"),
+              ("nri-need-i-file-on-investments", "Only investment income? See if you must file", "en"),  # round-77 nri-need-i-file-on-investments
               ("nri-income-tax-calculator", "All your Indian income: NRI tax for the year", "en")],  # round-72 nri-income-tax-calculator
         assume=f"Tax year {C.TAX_YEAR}, an individual who is a non-resident Indian for the year, gains already in "
                "rupees, and no treaty relief. Cess included; no rebate for a non-resident. Information, not advice.",

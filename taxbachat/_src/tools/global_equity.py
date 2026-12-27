@@ -67,7 +67,8 @@ def tools(ui):
         + _you(ui))
     crypto = dict(
         slug="crypto-tax-calculator",
-        next=[("advance-tax-calculator", "Advance tax on the gain"), ("which-itr-form", "Which ITR form to file")],
+        next=[("advance-tax-calculator", "Advance tax on the gain"), ("crypto-tds-credit-reconciler", "Does the 1% TDS credit match your trades?", "en"),  # round-77 crypto-tds-credit-reconciler
+              ("which-itr-form", "Which ITR form to file")],
         group="invest", order=70, who=["inv"],
         name="Crypto tax calculator",
         blurb="30% on every crypto gain with no deduction but the cost, no set-off of losses, the 1% TDS as a credit, and staking and gifts.",

@@ -1836,6 +1836,8 @@
   {"name": "Round-86 scholarship-and-stipend-tax-checker: Reach", "eval": "TLR(\"is phd stipend taxable\",\"stipend-taxable\",\"scholarship-and-stipend-tax-checker\")"},
   {"name": "Round-86 legal-heir-share-calculator: Reach", "eval": "TLR(\"daughter share in father property without will\",\"no-will-heir-shares\",\"legal-heir-share-calculator\")"},
   {"name": "Round-86 builder-delay-interest-calculator: Reach", "eval": "TLR(\"builder has not given flat how much interest\",\"builder-delay-interest\",\"builder-delay-interest-calculator\")"},
-  {"name": "Round-86 rent-agreement-draft-maker: Reach", "eval": "TLR(\"rent agreement format\",\"rent-agreement-draft\",\"rent-agreement-draft-maker\")"}
+  {"name": "Round-86 rent-agreement-draft-maker: Reach", "eval": "TLR(\"rent agreement format\",\"rent-agreement-draft\",\"rent-agreement-draft-maker\")"},
+  {"name": "Round-86 health-claim-shortfall-calculator: Reach", "eval": "TLR(\"insurance paid less than bill\",\"health-claim-cut\",\"health-claim-shortfall-calculator\")"},
+  {"name": "Round-86 insurance-surrender-or-continue-calculator: Reach", "eval": "TLR(\"lic policy band kare ya nahi\",\"stop-life-policy\",\"insurance-surrender-or-continue-calculator\")"}
  ]
 }

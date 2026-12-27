@@ -1,0 +1,23 @@
+{
+ "page": "insurance-surrender-or-continue-calculator/",
+ "fn": "insurance-surrender-or-continue-calculator",
+ "tol": 0.01,
+ "cases": [
+  {"name": "Nothing typed", "in": {}, "expect": {"empty": true, "emptySub": "~premium"}},
+  {"name": "No surrender value", "in": {"ps_prem": 50000, "ps_paid": 5, "ps_left": 10, "ps_years": 10, "ps_cover": 750000, "ps_sv": "", "ps_mat": 1000000, "ps_pu": 350000, "ps_rate": 7, "ps_term": 5000}, "expect": {"empty": true, "emptySub": "~surrender value today"}},
+  {"name": "Fewer years than premiums", "in": {"ps_prem": 50000, "ps_paid": 5, "ps_left": 10, "ps_years": 8, "ps_cover": 750000, "ps_sv": 150000, "ps_mat": 1000000, "ps_pu": 350000, "ps_rate": 7, "ps_term": 5000}, "expect": {"empty": true, "emptySub": "~not fewer"}},
+  {"name": "Page example: 1,50,000 x 1.07^10 = 2,95,072.70; 50,000 a year 7,39,179.97; term 73,918.00. Returns checked by a separate Python bisection", "in": {"ps_prem": 50000, "ps_paid": 5, "ps_left": 10, "ps_years": 10, "ps_cover": 750000, "ps_sv": 150000, "ps_mat": 1000000, "ps_pu": 350000, "ps_rate": 7, "ps_term": 5000}, "expect": {"n.keep": 1000000, "n.stop": 960334.67, "n.paidup": 1089179.97, "n.diff": -39665.33, "n.rKeep": 6.4978, "n.rStop": 5.8934, "n.rPu": 7.7705, "n.rWhole": 3.5174, "n.rPast": -16.5677, "sub": "~you also lose ₹7,50,000 of life cover"}},
+  {"name": "No term plan: 10,34,252.67, and the return is the 7% itself", "in": {"ps_prem": 50000, "ps_paid": 5, "ps_left": 10, "ps_years": 10, "ps_cover": 750000, "ps_sv": 150000, "ps_mat": 1000000, "ps_pu": 350000, "ps_rate": 7, "ps_term": 0}, "expect": {"n.stop": 1034252.67, "n.diff": 34252.67, "n.rStop": 7, "sub": "~₹34,253 more"}},
+  {"name": "0% elsewhere: 1,50,000 + 5,00,000 - 50,000", "in": {"ps_prem": 50000, "ps_paid": 5, "ps_left": 10, "ps_years": 10, "ps_cover": 750000, "ps_sv": 150000, "ps_mat": 1000000, "ps_pu": 350000, "ps_rate": 0, "ps_term": 5000}, "expect": {"n.stop": 600000, "n.paidup": 850000}},
+  {"name": "All premiums paid, one year left: 1,00,000 against 1,10,000 is 10%; at 5% 1,05,000", "in": {"ps_prem": 10000, "ps_paid": 10, "ps_left": 0, "ps_years": 1, "ps_sv": 100000, "ps_mat": 110000, "ps_rate": 5}, "expect": {"n.stop": 105000, "n.rKeep": 10, "n.rStop": 5, "n.diff": -5000}},
+  {"name": "Two years, no premiums left: 1,00,000 to 1,21,000 is 10%", "in": {"ps_prem": 10000, "ps_paid": 10, "ps_left": 0, "ps_years": 2, "ps_sv": 100000, "ps_mat": 121000, "ps_rate": 10}, "expect": {"n.rKeep": 10, "n.diff": 0, "sub": "~The two come to the same"}},
+  {"name": "One paid, one left: whole policy 100 at 0 and 100 at 1, 231 at 2 is 10%: 100 x 1.21 + 100 x 1.1 = 231; from today 100 to 231 is 131%", "in": {"ps_prem": 100, "ps_paid": 1, "ps_left": 1, "ps_sv": 0, "ps_mat": 231, "ps_rate": 10}, "expect": {"n.years": 1, "n.rWhole": 10, "n.rKeep": 131, "n.stop": 110, "n.rPast": -100, "hint": "~Fewer than two years"}},
+  {"name": "Edge: two premiums paid, no two-year note; surrender 210 on 100 + 100: (1+r)^2 + (1+r) = 2.1, r = 3.2971%", "in": {"ps_prem": 100, "ps_paid": 2, "ps_left": 1, "ps_sv": 210, "ps_mat": 400, "ps_rate": 0}, "expect": {"n.rPast": 3.2971, "n.stop": 310}},
+  {"name": "Tax of 10,000 on the surrender: 1,40,000 x 1.05", "in": {"ps_prem": 10000, "ps_paid": 10, "ps_left": 0, "ps_years": 1, "ps_sv": 150000, "ps_tax": 10000, "ps_mat": 160000, "ps_rate": 5}, "expect": {"n.stop": 147000}},
+  {"name": "Guaranteed amount only 8,00,000", "in": {"ps_prem": 50000, "ps_paid": 5, "ps_left": 10, "ps_years": 10, "ps_cover": 750000, "ps_sv": 150000, "ps_mat": 1000000, "ps_pu": 350000, "ps_rate": 7, "ps_term": 5000, "ps_gmat": 800000}, "expect": {"n.rLow": 3.152, "hint": "~If only the guaranteed amount comes"}},
+  {"name": "No cover typed still warns", "in": {"ps_prem": 50000, "ps_paid": 5, "ps_left": 10, "ps_years": 10, "ps_cover": "", "ps_sv": 150000, "ps_mat": 1000000, "ps_pu": 350000, "ps_rate": 7, "ps_term": 5000}, "expect": {"sub": "~lose your life cover"}},
+  {"name": "Nothing left to pay and no surrender value: no return to show", "in": {"ps_prem": 10000, "ps_paid": 10, "ps_left": 0, "ps_years": 5, "ps_sv": 0, "ps_mat": 50000, "ps_rate": 5}, "expect": {"n.stop": 0, "n.rKeep": null}},
+  {"name": "Term plan dearer than the money: below zero", "in": {"ps_prem": 1000, "ps_paid": 3, "ps_left": 1, "ps_years": 2, "ps_sv": 0, "ps_mat": 5000, "ps_rate": 0, "ps_term": 2000}, "expect": {"n.stop": -3000, "hint": "~add money of your own"}},
+  {"name": "No premiums paid", "in": {"ps_prem": 50000, "ps_paid": 0, "ps_left": 10, "ps_years": 10, "ps_cover": 750000, "ps_sv": 150000, "ps_mat": 1000000, "ps_pu": 350000, "ps_rate": 7, "ps_term": 5000}, "expect": {"empty": true, "emptySub": "~1 or more"}}
+ ]
+}

@@ -82,6 +82,7 @@ def tools(ui):
               ("health-insurance-80d-calculator", "Just the totals: health insurance 80D calculator"),
               ("old-vs-new", "Old regime or new?"),
               ("medical-bill-from-employer-checker", "Did your employer pay the bill?", "en"),
+              ("health-claim-shortfall-calculator", "Insurance paid less than the bill? See why", "en"),  # round-86 health-claim-shortfall-calculator
               ("life-premium-80c-cap-checker", "Life insurance too? How much of the premium counts", "en")],  # round-75 life-premium-80c-cap-checker,
         related=["health-insurance-80d", "parents-health-insurance-80d", "preventive-health-check-up",
                  "medical-bills-of-an-uninsured-senior"],

@@ -71,6 +71,7 @@ def tools(ui):
         empty="Enter the yearly premium and sum assured from the quote.",
         out_title="The quote, tested",
         next=[("life-premium-80c-cap-checker", "How much of the premium can I deduct?", "en"),
+              ("insurance-surrender-or-continue-calculator", "Thinking of stopping a policy? Compare the choices", "en"),  # round-86 insurance-surrender-or-continue-calculator
               ("life-insurance-cover-calculator", "How much cover does my family need?"),
               ("life-insurance-maturity-tax-calculator", "Already got a payout? Check its tax")],
         related=["life-insurance-maturity", "ulip-maturity"],

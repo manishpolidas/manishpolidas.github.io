@@ -47,6 +47,7 @@ def tools(ui):
         out_title="Your payout",
         related=["ulip-maturity", "life-insurance-maturity", "life-insurance-premium"],
         next=[("keyman-policy-receipt-tax-checker", "A keyman policy from an employer or business? Head and tax", "en"),  # round-71 keyman-policy-receipt-tax-checker
+              ("insurance-surrender-or-continue-calculator", "Thinking of stopping a policy? Compare the choices", "en"),  # round-86 insurance-surrender-or-continue-calculator
               ("policy-exemption-before-you-buy", "Buying a new policy? Check it before you pay", "en")],  # round-76 policy-exemption-before-you-buy
         assume="A payout to the policyholder from a policy issued in India. Premium limits as on the checked date: 10% of the sum assured (15% for disability or "
                "specified illness, policies from 1 April 2013), ₹5 lakh a year for traditional policies from 1 April 2023, ₹2.5 lakh for ULIPs from 1 February 2021. "

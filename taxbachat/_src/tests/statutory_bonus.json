@@ -1,0 +1,26 @@
+{
+ "page": "statutory-bonus-calculator/",
+ "fn": "statutory-bonus-calculator",
+ "tol": 0.5,
+ "cases": [
+  {"name": "Nothing typed", "in": {}, "expect": {"empty": true, "emptySub": "~basic pay"}},
+  {"name": "Page example: 1,44,000; one-twelfth 12,000; 20% 28,800; 10% 14,400", "in": {"place": "firm", "year": "2025-26", "basic": 12000, "total": 20000, "days": 300, "full": 300, "rate": 10}, "expect": {"n.earned": 144000, "n.min": 12000, "n.max": 28800, "n.bonus": 14400, "hint": "~monthly limit"}},
+  {"name": "Half the year halves it", "in": {"place": "firm", "basic": 12000, "days": 150, "full": 300}, "expect": {"n.min": 6000, "n.max": 14400, "n.bonus": 6000}},
+  {"name": "Basic under half of pay: wages 30,000 ÷ 2 = 15,000", "in": {"place": "firm", "basic": 12000, "total": 30000, "days": 300, "full": 300}, "expect": {"n.wage": 15000, "n.min": 15000}},
+  {"name": "Worked on 7,000 (example limit): 84,000 → 7,000 to 16,800", "in": {"place": "firm", "basic": 18000, "days": 300, "full": 300, "lim": 21000, "cap": 7000}, "expect": {"n.base": 7000, "n.min": 7000, "n.max": 16800, "hint": "~Add the minimum wage"}},
+  {"name": "Minimum wage 14,000 is higher: 1,68,000 → 14,000 to 33,600", "in": {"place": "firm", "basic": 18000, "days": 300, "full": 300, "lim": 21000, "cap": 7000, "minw": 14000}, "expect": {"n.base": 14000, "n.min": 14000, "n.max": 33600}},
+  {"name": "Edge: wages exactly at the limit are covered", "in": {"place": "firm", "basic": 21000, "days": 300, "full": 300, "lim": 21000}, "expect": {"n.ok": 1, "n.min": 21000}},
+  {"name": "Edge: one rupee over is not", "in": {"place": "firm", "basic": 21001, "days": 300, "full": 300, "lim": 21000}, "expect": {"n.ok": 0}},
+  {"name": "Edge: 30 days: 12,000 × 12 × 30 ÷ 300 = 14,400 → 1,200", "in": {"place": "firm", "basic": 12000, "days": 30, "full": 300}, "expect": {"n.ok": 1, "n.min": 1200}},
+  {"name": "Edge: 29 days", "in": {"place": "firm", "basic": 12000, "days": 29, "full": 300}, "expect": {"n.ok": 0, "sub": "~fewer than 30 days"}},
+  {"name": "₹100 floor: 50 a month is 600 a year, 8.33% is 50", "in": {"place": "firm", "basic": 50, "days": 300, "full": 300}, "expect": {"n.min": 100, "n.max": 120}},
+  {"name": "₹100 floor is cut for days not worked: 100 × half = 50 against 25", "in": {"place": "firm", "basic": 50, "days": 150, "full": 300}, "expect": {"n.min": 50, "n.max": 60}},
+  {"name": "Declared 25% stops at 20%", "in": {"place": "firm", "basic": 12000, "days": 300, "full": 300, "rate": 25}, "expect": {"n.bonus": 28800, "hint": "~stops at 20%"}},
+  {"name": "Declared 5% is raised to the least", "in": {"place": "firm", "basic": 12000, "days": 300, "full": 300, "rate": 5}, "expect": {"n.bonus": 12000, "hint": "~below the legal least"}},
+  {"name": "Diwali bonus of 5,000 already paid", "in": {"place": "firm", "basic": 12000, "days": 300, "full": 300, "had": 5000}, "expect": {"n.bonus": 12000, "n.left": 7000}},
+  {"name": "Year 2026-27: due 30 November 2027", "in": {"place": "firm", "year": "2026-27", "basic": 12000, "days": 300, "full": 300}, "expect": {"sub": "~30 November 2027"}},
+  {"name": "Fewer than 20 people", "in": {"place": "small", "basic": 12000, "days": 300, "full": 300}, "expect": {"n.ok": 0}},
+  {"name": "Dismissed for theft", "in": {"place": "firm", "basic": 12000, "days": 300, "full": 300, "fired": true}, "expect": {"n.ok": 0}},
+  {"name": "More days than the year has", "in": {"place": "firm", "basic": 12000, "days": 301, "full": 300}, "expect": {"empty": true, "emptySub": "~fewer days"}}
+ ]
+}

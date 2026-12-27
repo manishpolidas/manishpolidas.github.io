@@ -84,7 +84,8 @@ def tools(ui):
         next=[("emergency-fund-calculator", "How big an emergency fund you need"),
               ("goal-savings-calculator", "What to save each month for a goal"),
               ("emi-calculator", "Check an EMI before you take it"),
-              ("failed-transaction-compensation-calculator", "Payment failed but money cut? What is due to you", "en")],  # round-85 failed-transaction-compensation-calculator
+              ("failed-transaction-compensation-calculator", "Payment failed but money cut? What is due to you", "en"),  # round-85 failed-transaction-compensation-calculator
+              ("overtime-and-per-day-salary-calculator", "Work out overtime or a pay cut for leave", "en")],
         assume="Every month is taken to be the same. Once-a-year bills are spread over 12 months.",
         sections=[
             ("How it works", ui.steps([

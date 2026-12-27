@@ -4194,6 +4194,20 @@ Q("shares-after-death", "misc", "How do I move my father’s shares to my name a
   alt=["father's shares transfer to my name", "transmission of shares after death", "demat account after death no nominee", "mutual fund claim after death", "papa ke share mere naam kaise kare"],
   kw="shares demat mutual fund death died father nominee transmission heir move", s=["sebi"], ck="2026-12-27")
 # ---- END round-93 physical-share-transfer-window, share-transmission-after-death
+# ---- BEGIN round-93 april-new-tax-year-checklist, inoperative-account-reactivation (Income-tax Rules, 2026; RBI directions, 2025)
+Q("new-tax-year-april", "filing", "What should I do on 1 April when the new tax year starts?",
+  "Tell your employer your tax regime and give Form 124. Give each bank Form 121 if your tax will be nil. Exporters file a new LUT. Check your first payslip. "
+  "The rates for 2027-28 were not known when we wrote this, so pick a regime after the February Budget.",
+  tl=["april-new-tax-year-checklist", "year-end-31-march-planner"],
+  alt=["what to do on 1 april 2027", "new financial year checklist", "start of financial year tax steps", "naya financial year kya kare"],
+  kw="1 april new financial tax year start checklist 2027-28 regime declaration form 121 124 lut", s=["efile"], ck="2026-12-27")
+Q("inactive-bank-account", "misc", "My bank account is inactive because I did not use it. How do I restart it?",
+  "Give your KYC papers at any branch. The bank must restart it within 3 working days of a complete request, free. It becomes inactive after 2 years without use. "
+  "After 10 years the money moves to an RBI fund, but you can still claim it from the bank.",
+  tl=["inoperative-account-reactivation", "kyc-update-due-checker", "unclaimed-money-checklist"],
+  alt=["bank account frozen not used", "dormant account reactivation", "inoperative account charges", "band khata kaise chalu kare", "bank account not used for 2 years"],
+  kw="inactive inoperative dormant bank account not used restart reactivate charges unclaimed", s=["rbi"], ck="2026-12-27")
+# ---- END round-93 april-new-tax-year-checklist, inoperative-account-reactivation
 
 def _curly(x):
     if isinstance(x, str):

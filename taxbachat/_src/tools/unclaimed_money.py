@@ -146,6 +146,7 @@ def tools(ui):
         ],
         next=[("tax-after-a-death", "Tax after a death: the final return"),
               ("inherited-gifted-asset-cost-finder", "Inherited shares or a house? Find its cost and holding date", "en"),
+              ("inoperative-account-reactivation", "Your own old account? Restart it free", "en"),  # round-93
               ("family-emergency-tax-file", "Write down where everything is for the rest of the family", "en"),
               ("legal-heir-share-calculator", "No will? Who gets how much", "en"),  # round-86 legal-heir-share-calculator
               ("share-transmission-after-death", "Found shares or funds of someone who has died? Move them", "en"),  # round-93

@@ -111,6 +111,7 @@ def pages(ui):
             f'{ui.tool("deadlines/15-march", "15 March")} and {ui.tool("deadlines/31-march", "31 March")}.',
             "Your choice stays in the page address, so you can bookmark it or send it. Nothing is saved or sent. "
             "Information, not advice.",
+            f'The new year has its own list: {ui.tool("april-new-tax-year-checklist", "what to do on 1 April")}.',  # round-93
         ]) + "</section></article>"
     )
     css = (".ye-who{border:0;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}"

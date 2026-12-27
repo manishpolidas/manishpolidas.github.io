@@ -1,0 +1,17 @@
+{
+ "page": "transport-employer-free-travel-perk/",
+ "fn": "transport-employer-free-travel-perk",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the public fare"}},
+  {"name": "Example: (1,200 - 200) x 8 = 8,000; 2,500 x 4 = 10,000; 18,000. Tax on 14,25,000 = 93,750 x 1.04 = 97,500; on 14,43,000 = 96,450 x 1.04 = 1,00,308; extra 2,808 (this engine total is not rounded to 10)",
+   "in": {"regime": "new", "salary": "1500000", "biz": "bus", "fare_1": "1200", "num_1": "8", "paid_1": "200", "fare_2": "2500", "num_2": "4", "paid_2": "0"},
+   "expect": {"n.j1": 8000, "n.j2": 10000, "n.total": 18000, "n.extra": 2808}},
+  {"name": "Airline: outside the rule", "in": {"salary": "1500000", "biz": "air", "fare_1": "9000", "num_1": "2"}, "expect": {"n.total": 0, "n.value": 18000, "n.covered": false, "sub": "~Airline and railway staff"}},
+  {"name": "Railways: outside the rule", "in": {"salary": "1500000", "biz": "rail", "fare_1": "900"}, "expect": {"n.total": 0, "n.covered": false}},
+  {"name": "Not a transport business", "in": {"salary": "1500000", "biz": "none", "fare_1": "900"}, "expect": {"n.total": 0, "n.covered": false, "sub": "~does not carry"}},
+  {"name": "Shipping, one cabin, number blank counts as 1", "in": {"salary": "1500000", "biz": "ship", "fare_1": "40000", "paid_1": "10000"}, "expect": {"n.total": 30000}},
+  {"name": "Salary exactly 4,00,000, not a director: nil", "in": {"salary": "400000", "biz": "bus", "fare_1": "1000", "num_1": "5"}, "expect": {"n.total": 0, "n.spec": false}},
+  {"name": "Salary 3,50,000, a director: 5,000", "in": {"salary": "350000", "dir": true, "biz": "goods", "fare_1": "1000", "num_1": "5"}, "expect": {"n.total": 5000}},
+  {"name": "Staff fare above the public fare: nil", "in": {"salary": "1500000", "biz": "bus", "fare_1": "500", "num_1": "2", "paid_1": "600"}, "expect": {"n.total": 0}}
+ ]
+}

@@ -104,7 +104,9 @@ def tools(ui):
         out_title="Your household perks",
         next=[("employer-asset-perquisite-calculator", "Bought a laptop, car or furniture from your employer", "en"),
               ("employer-perks-tax-checker", "Gifts, loans, meals and phone bills from your employer"),
-              ("rent-free-accommodation-perquisite-calculator", "A house from your employer? Its value", "en")],
+              ("rent-free-accommodation-perquisite-calculator", "A house from your employer? Its value", "en"),
+              ("holiday-and-tour-perk-calculator", "Employer paid for a holiday or family on tour", "en"),  # round-75
+              ("transport-employer-free-travel-perk", "Free family travel from a transport employer", "en")],  # round-75
         assume=f"Tax year {ui.TAX_YEAR}, a resident employee, amounts for one year. The extra tax is your tax with and "
                "without the perks, from the site's tax engine, with the standard deduction and cess. Your employer's "
                "payroll values the perks on Form 16.",

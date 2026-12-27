@@ -81,7 +81,8 @@ def tools(ui):
         related=["laptop-from-your-employer", "car-from-your-employer"],
         next=[("household-perks-perquisite-calculator", "Staff, utilities, club or credit card paid by your employer", "en"),
               ("employer-perks-tax-checker", "Gifts, loans, meals and phone bills from your employer"),
-              ("company-car-perquisite-calculator", "Use a company car? Its monthly perquisite")],
+              ("company-car-perquisite-calculator", "Use a company car? Its monthly perquisite"),
+              ("holiday-and-tour-perk-calculator", "Employer paid for a holiday or family on tour", "en")],  # round-75
         assume=f"Tax year {ui.TAX_YEAR}, a resident employee. Each asset's cost is what your employer paid for it. The "
                "extra tax is your tax with and without the perquisite, from the site's tax engine, with the "
                "standard deduction and cess; your employer's payroll values the perk on Form 16.",

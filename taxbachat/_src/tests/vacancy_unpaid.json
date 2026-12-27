@@ -1,0 +1,20 @@
+{
+ "page": "vacancy-and-unpaid-rent-checker/",
+ "fn": "vacancy-and-unpaid-rent-checker",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing typed", "in": {}, "expect": {"empty": true}},
+  {"name": "Rent but no expected rent: asked for", "in": {"rent": 30000}, "expect": {"empty": true, "emptySub": "~could fetch"}},
+  {"name": "Unpaid more than due", "in": {"rent": 30000, "exp": 30000, "vac": 10, "unp": 90000}, "expect": {"empty": true}},
+  {"name": "Example: could fetch 3,36,000; due 9 x 32,000 = 2,88,000; less 32,000 = 2,56,000. Less tax 12,000 = 2,44,000 less 73,200 = 1,70,800. A full year would give 3,52,000, above 3,36,000: vacancy is the reason. Recovered 20,000: 14,000 taxed", "in": {"rent": 32000, "exp": 28000, "vac": 3, "unp": 32000, "qbona": "yes", "qleft": "left", "qoth": "no", "qlegal": "steps", "qlost": "yes", "mtax": 12000, "rec": 20000}, "expect": {"n.av": 256000, "n.avHi": 256000, "n.inc": 170800, "n.met": 1, "n.strict": 0, "n.later": 14000, "n.avIn": 288000}},
+  {"name": "One condition fails: the unpaid rent is counted", "in": {"rent": 32000, "exp": 28000, "vac": 3, "unp": 32000, "qbona": "yes", "qleft": "no", "qoth": "no", "qlegal": "steps", "qlost": "yes", "rec": 20000}, "expect": {"n.av": 288000, "n.met": 0, "n.ok": 4, "n.later": 0, "hint": "~32,000"}},
+  {"name": "Not answered is not met", "in": {"rent": 32000, "exp": 28000, "vac": 3, "unp": 32000, "qbona": "yes"}, "expect": {"n.met": 0, "n.ok": 1, "sub": "~4 not answered"}},
+  {"name": "No empty months, market rent: leaving 90,000 out changes nothing (floor 3,60,000)", "in": {"rent": 30000, "exp": 30000, "unp": 90000, "qbona": "yes", "qleft": "steps", "qoth": "no", "qlegal": "futile", "qlost": "yes", "rec": 90000}, "expect": {"n.av": 360000, "n.met": 1, "n.later": 63000, "hint": "~changes nothing"}},
+  {"name": "Rent above the market, no empty months: 5,40,000 - 90,000 = 4,50,000, above the 3,60,000 floor", "in": {"rent": 45000, "exp": 30000, "unp": 90000, "qbona": "yes", "qleft": "left", "qoth": "no", "qlegal": "steps", "qlost": "yes"}, "expect": {"n.av": 450000, "n.avIn": 540000}},
+  {"name": "Vacancy only, market rent: 10 x 30,000", "in": {"rent": 30000, "exp": 30000, "vac": 2}, "expect": {"n.av": 300000, "n.relief": 1, "n.strict": 0, "n.inc": 210000}},
+  {"name": "Rent below market and vacancy: 3,00,000 or 4,80,000", "in": {"rent": 30000, "exp": 40000, "vac": 2}, "expect": {"n.av": 300000, "n.avHi": 480000, "n.strict": 1, "n.incHi": 336000, "verdict": "~stricter"}},
+  {"name": "High rent with vacancy still above the floor: no relief needed", "in": {"rent": 45000, "exp": 30000, "vac": 2}, "expect": {"n.av": 450000, "n.relief": 0}},
+  {"name": "Empty all year after a letting: nil, argued", "in": {"exp": 30000, "vac": 12, "vlet": "yes", "int": 100000}, "expect": {"n.av": 0, "n.inc": -100000, "hint": "~can be argued"}},
+  {"name": "Empty all year, never let: what it could fetch", "in": {"exp": 30000, "vac": 12, "vlet": "no"}, "expect": {"n.av": 360000, "n.relief": 0, "hint": "~self-occupied"}}
+ ]
+}

@@ -122,7 +122,9 @@ def tools(ui):
         next=[("rental-income-tax-calculator", "Rental income tax calculator"),
               ("income-heads-finder", "Income heads finder"),
               ("multiple-properties-tax-calculator", "Tax on more than one house"),
-              ("business-expense-calculator", "Business expenses and depreciation")],
+              ("business-expense-calculator", "Business expenses and depreciation"),
+              ("let-out-coowner-rent-splitter", "Own it jointly? What each owner reports", "en"),  # round-77 rent pages
+              ("vacancy-and-unpaid-rent-checker", "Empty months or unpaid rent? The annual value", "en")],  # round-77 rent pages
         assume="Information, not advice. For tax year 2026-27 under the Income-tax Act, 2025. Whether letting is a "
                "business and whether a building can be let without its furniture or machinery are questions of fact "
                "that this page takes from your answers. The figures show the income under each head, not the tax; "

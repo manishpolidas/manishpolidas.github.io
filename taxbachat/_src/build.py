@@ -2165,6 +2165,9 @@ GUIDE_CALC.update({"set-off-fo-losses": ("current-year-loss-setoff-planner", "wh
 GUIDE_NEXT["nri-no-return-if-only-investment-income"] = (
     "nri-need-i-file-on-investments/", "Check your own income and TDS against the no-return rule")
 # ---- END round-77 nri-need-i-file-on-investments
+# ---- BEGIN round-77 let-out-coowner-rent-splitter, vacancy-and-unpaid-rent-checker (section 24 of the 2025 Act, old 26)
+GUIDE_CALC.update({"co-own-a-rental": ("let-out-coowner-rent-splitter", "what each owner reports")})
+# ---- END round-77 let-out-coowner-rent-splitter, vacancy-and-unpaid-rent-checker
 
 
 def guide_calc(b):

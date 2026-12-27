@@ -122,7 +122,8 @@ def tools(ui):
               ("property-purchase-tds-calculator", "For the buyer: TDS on each payment, every seller"),
               ("capital-gains-exemption-calculator", "Plan one owner’s house or bonds in detail"),
               ("property-capital-gains-calculator", "Property capital gains, step by step, for one owner"),
-              ("nri-property-tds-calculator", "A non-resident co-owner: TDS and a lower certificate")],
+              ("nri-property-tds-calculator", "A non-resident co-owner: TDS and a lower certificate"),
+              ("joint-development-agreement-calculator", "Land given to a builder for flats: the joint development agreement", "en")],  # round-70 joint-development-agreement-calculator
         sections=[
             ("How the sale is split", steps([
                 ("Each owner’s share", "The price, the stamp duty value, the cost, the improvements and the selling costs are "

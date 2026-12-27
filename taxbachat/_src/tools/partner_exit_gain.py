@@ -133,7 +133,8 @@ def tools(ui):
         next=[("partner-remuneration-calculator", "Partner salary and interest a firm can deduct"),
               ("business-asset-sale-calculator", "Selling a business asset: depreciation and gain"),
               ("capital-gain-type-finder", "Is a gain short-term or long-term?"),
-              ("business-structure-tax-comparison", "Firm, LLP or company: which costs less tax?")],
+              ("business-structure-tax-comparison", "Firm, LLP or company: which costs less tax?"),
+              ("slump-sale-calculator", "Selling the whole business as a slump sale", "en")],  # round-70 slump-sale-calculator
         assume="Information, not advice. For a firm or LLP taxed as a firm, for money or an asset received in tax year "
                "2026-27 (1 April 2026 to 31 March 2027). The capital balance, the revaluation and goodwill credits, "
                "and the long-term share come from your answers. Tax is the extra tax the gain adds to the firm’s other "

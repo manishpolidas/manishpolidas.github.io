@@ -1,0 +1,30 @@
+{
+ "page": "joint-development-agreement-calculator/",
+ "fn": "joint-development-agreement-calculator",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing typed", "in": {"pdate": "", "pcost": "", "adate": "", "sdv": "", "cash": ""}, "expect": {"empty": true}},
+  {"name": "Land bought 1 August 2024 for 50 lakh, certificate 1 December 2026, share worth 80 lakh, no cash, no other income: long-term gain 30 lakh (no indexation, bought after 23 July 2024); new regime: (30,00,000 - 4,00,000 left-over basic exemption) x 12.5% = 3,25,000, cess 4% = 3,38,000",
+   "in": {"who": "ind", "pdate": "2024-08-01", "pcost": 5000000, "adate": "2024-09-01", "early": "no", "cdate": "2026-12-01", "sdv": 8000000, "cash": 0, "regime": "new", "salary": 0, "other": 0},
+   "expect": {"n.full": 8000000, "n.gain": 3000000, "n.lt": 1, "n.tax": 338000, "n.tds": 0, "n.flatCost": 8000000, "n.year": "2026-27", "n.est": 0, "verdict": "~Tax for 2026-27"}},
+  {"name": "Short-term (held 18 months to the certificate): share 20 lakh + cash 5 lakh - cost 20 lakh = 5 lakh at slab rates, rebated to nil; TDS 10% of 5 lakh = 50,000 comes back as a refund",
+   "in": {"who": "ind", "pdate": "2025-06-01", "pcost": 2000000, "adate": "2025-07-01", "cdate": "2026-12-01", "sdv": 2000000, "cash": 500000, "regime": "new"},
+   "expect": {"n.full": 2500000, "n.gain": 500000, "n.lt": 0, "n.tax": 0, "n.tds": 50000, "n.due": -50000}},
+  {"name": "Share sold before the certificate: section 67(16), rule not applied",
+   "in": {"who": "ind", "early": "yes", "pdate": "2015-01-01", "pcost": 1000000, "adate": "2022-01-01", "sdv": 5000000, "cash": 200000},
+   "expect": {"n.rule": 0, "verdict": "~Sold before the certificate", "next": "~property capital gains calculator"}},
+  {"name": "A company owns the land: section 67(14) is only for individuals and HUFs; TDS 10% of 3 lakh = 30,000",
+   "in": {"who": "other", "cash": 300000},
+   "expect": {"n.rule": 0, "n.tds": 30000, "verdict": "~only for individuals and HUFs"}},
+  {"name": "No certificate yet: an estimate at this year's rates, year 2026-27",
+   "in": {"who": "ind", "pdate": "2010-01-01", "pcost": 2000000, "adate": "2023-01-01", "cdate": "", "sdv": 9000000, "cash": 1000000},
+   "expect": {"n.est": 1, "n.full": 10000000, "n.tds": 100000, "verdict": "~Estimated tax", "sub": "~Nothing is taxed until"}},
+  {"name": "Certificate after 31 March 2027: estimate, flagged",
+   "in": {"who": "ind", "pdate": "2010-01-01", "pcost": 2000000, "adate": "2023-01-01", "cdate": "2028-05-01", "sdv": 9000000},
+   "expect": {"n.est": 1, "sub": "~certificate falls after tax year"}},
+  {"name": "Held 17 months at the agreement but long-term at the certificate: holding period warning",
+   "in": {"who": "ind", "pdate": "2021-01-01", "pcost": 3000000, "adate": "2022-06-01", "cdate": "2026-06-01", "sdv": 6000000},
+   "expect": {"n.lt": 1, "notes": "~Check the holding period"}},
+  {"name": "Certificate before the agreement", "in": {"who": "ind", "pdate": "2010-01-01", "pcost": 100000, "adate": "2023-01-01", "cdate": "2022-01-01", "sdv": 900000}, "expect": {"empty": true}}
+ ]
+}

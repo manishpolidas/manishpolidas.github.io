@@ -1,0 +1,27 @@
+{
+ "page": "slump-sale-calculator/",
+ "fn": "slump-sale-calculator",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing typed", "in": {"bdate": "", "sdate": "", "price": "", "wdv": "", "book": "", "liab": ""}, "expect": {"empty": true}},
+  {"name": "Proprietor, held since 2018: net worth 40L + 60L - 30L = 70L; gain 1.5 cr - 70L = 80L long-term. New regime, no other income: (80L - 4L basic) x 12.5% = 9,50,000, surcharge 10% (income over 50L) = 10,45,000, cess = 10,86,800. Firm: 80L x 12.5% x 1.04 = 10,40,000; company the same",
+   "in": {"ent": "ind", "bdate": "2018-04-01", "sdate": "2026-10-15", "price": 15000000, "wdv": 4000000, "book": 6000000, "liab": 3000000, "regime": "new", "salary": 0, "other": 0},
+   "expect": {"n.networth": 7000000, "n.full": 15000000, "n.gain": 8000000, "n.lt": 1, "n.tax": 1086800, "n.taxFirm": 1040000, "n.taxCo": 1040000, "verdict": "~Tax on the slump sale"}},
+  {"name": "Firm, held 30 months: short-term. Net worth 10L + 20L - 5L = 25L; gain 25L at 30% x 1.04 = 7,80,000; company 25% x 1.04 = 6,50,000",
+   "in": {"ent": "firm", "bdate": "2024-06-01", "sdate": "2026-12-01", "price": 5000000, "wdv": 1000000, "book": 2000000, "liab": 500000},
+   "expect": {"n.lt": 0, "n.gain": 2500000, "n.tax": 780000, "n.taxCo": 650000}},
+  {"name": "Rule 53 value higher: FMV1 = 50L + 80L - 20L = 1.1 cr > price 1 cr; net worth 30L + 60L - 20L = 70L; gain 40L; company 12.5% x 1.04 = 5,20,000; section 200: x 1.10 surcharge = 5,72,000",
+   "in": {"ent": "co", "bdate": "2015-01-01", "sdate": "2026-09-01", "price": 10000000, "wdv": 3000000, "book": 6000000, "liab": 2000000, "fa": 5000000, "fd": 8000000},
+   "expect": {"n.fmv1": 11000000, "n.full": 11000000, "n.gain": 4000000, "n.tax": 520000, "notes": "~rule 53 value is higher"}},
+  {"name": "Section 200 company: 40L x 12.5% x 1.10 x 1.04 = 5,72,000",
+   "in": {"ent": "co", "corate": "s200", "bdate": "2015-01-01", "sdate": "2026-09-01", "price": 10000000, "wdv": 3000000, "book": 6000000, "liab": 2000000, "fa": 5000000, "fd": 8000000},
+   "expect": {"n.tax": 572000}},
+  {"name": "Negative net worth: 10L - 30L = -20L, cost nil, gain = price 20L",
+   "in": {"ent": "firm", "bdate": "2015-01-01", "sdate": "2026-09-01", "price": 2000000, "wdv": 0, "book": 1000000, "liab": 3000000},
+   "expect": {"n.networth": -2000000, "n.cost": 0, "n.gain": 2000000, "notes": "~Negative net worth"}},
+  {"name": "Exactly 36 months is short-term (section 77(2)): proprietor gain 10L at slab rates, rebated to nil",
+   "in": {"ent": "ind", "bdate": "2023-10-15", "sdate": "2026-10-15", "price": 2000000, "wdv": 0, "book": 1000000, "liab": 0, "regime": "new", "salary": 0, "other": 0},
+   "expect": {"n.lt": 0, "n.gain": 1000000, "n.tax": 0}},
+  {"name": "Sale outside tax year 2026-27", "in": {"bdate": "2015-01-01", "sdate": "2025-12-01", "price": 2000000}, "expect": {"empty": true}}
+ ]
+}

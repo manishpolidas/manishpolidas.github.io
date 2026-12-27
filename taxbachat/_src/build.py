@@ -2013,6 +2013,16 @@ GUIDE_CALC.update({
     "rectification-request": ("refund-adjusted-against-demand", "your reply when a refund is set off against an old demand"),
 })
 # ---- END round-69 refund-adjusted-against-demand
+# ---- BEGIN round-70 joint-development-agreement-calculator
+GUIDE_CALC.update({
+    "joint-development-agreement": ("joint-development-agreement-calculator", "the tax in the completion certificate year"),
+})
+# ---- END round-70 joint-development-agreement-calculator
+# ---- BEGIN round-70 slump-sale-calculator
+GUIDE_CALC.update({
+    "sell-your-business-as-a-going-concern": ("slump-sale-calculator", "the net worth, gain and tax on your slump sale"),
+})
+# ---- END round-70 slump-sale-calculator
 # ---- BEGIN seo-fix rent guides (the rental income calculator works out the 30% and the municipal tax deduction)
 GUIDE_CALC.update({
     "30-percent-deduction-on-rent": ("rental-income-tax-calculator", "your rent after the 30% deduction"),

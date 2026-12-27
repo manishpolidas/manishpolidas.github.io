@@ -4154,7 +4154,7 @@ Q("fastag-annual-pass", "misc", "Is the FASTag annual pass worth it?",
 # ---- BEGIN round-91 gst-year-end-checklist, shop-start-path (CGST Act as on 1 November 2026, India Code)
 Q("gst-before-april", "gst", "What must I do in GST before 1 April?",
   "Exporters file a new LUT. To join the composition scheme, file Form CMP-02 before 1 April. Pay suppliers within 180 days of the bill, or give back the credit. "
-  "Start new bill numbers. You can switch between monthly and quarterly returns up to 30 April. The page gives your dates.",
+  "Start new bill numbers. You have until 30 April to choose monthly or quarterly GST filing. The page gives your dates.",
   tl=["gst-year-end-checklist", "gst-due-dates"],
   alt=["gst year end checklist", "lut renewal date", "composition scheme last date to opt", "new invoice series from april", "march me gst me kya karna hai"],
   kw="gst year end april march lut renewal composition opt invoice series", s=["cbic"], ck="2026-12-27")

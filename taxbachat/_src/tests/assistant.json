@@ -1762,6 +1762,8 @@
   {"name": "Round-82 crypto-platform-reporting-preview: Reach", "eval": "TLR(\"form 167 crypto\",\"crypto-platform-reports\",\"crypto-platform-reporting-preview\")"},
   {"name": "Round-82 advance-ruling-eligibility-checker: Reach", "eval": "TLR(\"board for advance rulings\",\"advance-ruling-who\",\"advance-ruling-eligibility-checker\")"},
   {"name": "Round-82 family-business-after-a-death: Reach", "eval": "TLR(\"legal heir liable for business tax\",\"business-after-death\",\"family-business-after-a-death\")"},
-  {"name": "Round-82 closing-a-firm-tax-checklist: Reach", "eval": "TLR(\"notice of discontinuance of business\",\"closing-business\",\"closing-a-firm-tax-checklist\")"}
+  {"name": "Round-82 closing-a-firm-tax-checklist: Reach", "eval": "TLR(\"notice of discontinuance of business\",\"closing-business\",\"closing-a-firm-tax-checklist\")"},
+  {"name": "Round-84 flat-area-price-comparer: Reach", "eval": "TLR(\"carpet area vs super built up area\",\"flat-carpet-price\",\"flat-area-price-comparer\")"},
+  {"name": "Round-84 rent-split-and-shared-expense-calculator: Reach", "eval": "TLR(\"split rent with roommates\",\"split-rent-flatmates\",\"rent-split-and-shared-expense-calculator\")"}
  ]
 }

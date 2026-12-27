@@ -59,6 +59,7 @@ def tools(ui):
         who=["home", "salaried"],
         next=[("home-loan-tax-calculator", "Tax benefit on the home loan"), ("emi-calculator", "The EMI and the schedule"),
               ("rent-vs-buy-calculator", "Rent or buy?"),
+              ("flat-area-price-comparer", "Compare flats by their real price", "en"),  # round-84 flat-area-price-comparer
               ("income-proof-pack", "Income proof pack for the lender", "en")],  # round-67 income-proof-pack
         assume="Interest is worked monthly on the reducing balance. This is an estimate, not a sanction: lenders also look at "
                "credit history, job, age and the property, and set their own EMI-to-income limit.",

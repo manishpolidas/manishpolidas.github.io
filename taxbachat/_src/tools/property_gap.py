@@ -81,6 +81,7 @@ def tools(ui):
               ("stamp-value-dispute-helper", "Circle rate too high? The seller’s dispute route and tax", "en"),  # round-78 stamp-value-dispute-helper
               ("capital-gains-exemption-calculator", "Save tax on the gain"),
               ("gift-tax-calculator", "Gifts of money or property"),
+              ("flat-area-price-comparer", "Choosing a flat? Compare the real prices", "en"),  # round-84 flat-area-price-comparer
               ("property-buyer-checklist", "Buying? The buyer’s tax checklist")],  # round-64 property-buyer-checklist
         sections=[
             ("How the check works", steps([

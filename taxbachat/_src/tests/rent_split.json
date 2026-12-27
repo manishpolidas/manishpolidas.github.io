@@ -1,0 +1,228 @@
+{
+ "page": "rent-split-and-shared-expense-calculator/",
+ "fn": "rent-split-and-shared-expense-calculator",
+ "tol": 0.5,
+ "cases": [
+  {
+   "name": "Page example: rent 15,000/10,000/5,000; by days 1,500/1,000/500; equal 500 each; shares 17,000/11,500/6,000; 2 pays 1 7,000 and 3 pays 1 6,000",
+   "in": {
+    "rent": 30000,
+    "use": 3000,
+    "fix": 1500,
+    "size_1": 150,
+    "days_1": 30,
+    "paid_1": 30000,
+    "size_2": 100,
+    "days_2": 20,
+    "paid_2": 4500,
+    "size_3": 50,
+    "days_3": 10,
+    "paid_3": 0
+   },
+   "expect": {
+    "n.people": 3,
+    "n.total": 34500,
+    "n.share": [
+     17000,
+     11500,
+     6000
+    ],
+    "n.bal": [
+     13000,
+     -7000,
+     -6000
+    ],
+    "n.from": [
+     2,
+     3
+    ],
+    "n.to": [
+     1,
+     1
+    ],
+    "n.amt": [
+     7000,
+     6000
+    ]
+   }
+  },
+  {
+   "name": "Equal thirds of 1,000: 334 + 333 + 333, nothing paid yet so each owes the bills",
+   "in": {
+    "fix": 1000,
+    "size_1": 1,
+    "size_2": 1,
+    "size_3": 1
+   },
+   "expect": {
+    "n.share": [
+     334,
+     333,
+     333
+    ],
+    "n.due": 1000,
+    "n.to": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Room size and days: 100 x 30 and 100 x 15 of 4,500: rent 9,000 is 6,000 and 3,000",
+   "in": {
+    "rent": 9000,
+    "how": "both",
+    "size_1": 100,
+    "size_2": 100,
+    "days_2": 15,
+    "paid_1": 9000
+   },
+   "expect": {
+    "n.share": [
+     6000,
+     3000
+    ],
+    "n.from": [
+     2
+    ],
+    "n.amt": [
+     3000
+    ]
+   }
+  },
+  {
+   "name": "Shared rooms 40% of 20,000: 8,000 equally, 12,000 by 200:100; 12,000 and 8,000",
+   "in": {
+    "rent": 20000,
+    "common": 40,
+    "size_1": 200,
+    "size_2": 100,
+    "paid_2": 20000
+   },
+   "expect": {
+    "n.share": [
+     12000,
+     8000
+    ],
+    "n.from": [
+     1
+    ],
+    "n.to": [
+     2
+    ],
+    "n.amt": [
+     12000
+    ]
+   }
+  },
+  {
+   "name": "Part paid: rent 10,000 equal, Person 1 paid 6,000: Person 2 owes 5,000, 4,000 to the landlord and 1,000 to Person 1",
+   "in": {
+    "rent": 10000,
+    "how": "eq",
+    "size_1": 1,
+    "size_2": 1,
+    "paid_1": 6000
+   },
+   "expect": {
+    "n.due": 4000,
+    "n.from": [
+     2,
+     2
+    ],
+    "n.to": [
+     0,
+     1
+    ],
+    "n.amt": [
+     4000,
+     1000
+    ]
+   }
+  },
+  {
+   "name": "All settled: 5,000 each paid",
+   "in": {
+    "rent": 10000,
+    "how": "eq",
+    "paid_1": 5000,
+    "paid_2": 5000
+   },
+   "expect": {
+    "n.count": 0,
+    "n.bal": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Zero days: a person away all month pays none of the bills by days",
+   "in": {
+    "use": 2000,
+    "days_1": 30,
+    "days_2": 0,
+    "paid_1": 2000
+   },
+   "expect": {
+    "n.share": [
+     2000,
+     0
+    ],
+    "n.count": 0
+   }
+  },
+  {
+   "name": "Impossible: more paid than the rent",
+   "in": {
+    "rent": 10000,
+    "how": "eq",
+    "paid_1": 8000,
+    "paid_2": 5000
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Impossible: 35 days in a 30-day month",
+   "in": {
+    "use": 1000,
+    "days_1": 35,
+    "days_2": 10
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Room size missing when rent goes by size",
+   "in": {
+    "rent": 10000,
+    "size_1": 100
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Nobody stayed",
+   "in": {
+    "use": 1000,
+    "days_1": 0,
+    "days_2": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Nothing typed",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

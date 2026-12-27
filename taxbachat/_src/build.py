@@ -1823,6 +1823,12 @@ GUIDE_CALC.update({
     "agniveer-corpus-fund": ("agniveer-tax-calculator", "your tax as an Agniveer in both regimes"),
 })
 # ---- END round-72 exempt-receipt-finder, agniveer-tax-calculator
+# ---- BEGIN round-73 vrs-exemption-calculator, retrenchment-compensation-calculator (GUIDE_CALC additions: section 19(1) Table Sl. No. 10 to 12)
+GUIDE_CALC.update({
+    "voluntary-retirement-compensation": ("vrs-exemption-calculator", "the exempt part of your VRS pay and the tax on the rest"),
+    "retrenchment-compensation": ("retrenchment-compensation-calculator", "the exempt part of your retrenchment compensation and the tax"),
+})
+# ---- END round-73 vrs-exemption-calculator, retrenchment-compensation-calculator
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.
 GUIDE_CALC_SKIP = {

@@ -114,7 +114,9 @@ def tools(ui):
         next=[("salary-arrears-relief-calculator", "Salary arrears relief calculator"),
               ("gratuity-calculator", "Gratuity calculator: the tax-free part"),
               ("full-and-final-settlement-calculator", "Full and final settlement calculator"),
-              ("leave-encashment-calculator", "Leave encashment calculator")],
+              ("leave-encashment-calculator", "Leave encashment calculator"),
+              ("vrs-exemption-calculator", "VRS exemption calculator: voluntary retirement pay", "en"),  # round-73 vrs-exemption-calculator
+              ("retrenchment-compensation-calculator", "Retrenchment compensation calculator: the exempt part", "en")],  # round-73 retrenchment-compensation-calculator
         related=["relief-for-salary-arrears", "gratuity", "retrenchment-compensation", "commuted-pension"],
         assume="Information, not advice. The method is rule 73 of the Income-tax Rules, 2026 (Table, Sl. No. 2 to 5) under "
                "section 157 of the Income-tax Act, 2025. Average rates use tax before the 4% cess, from this site's slab "

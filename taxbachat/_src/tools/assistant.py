@@ -2689,6 +2689,20 @@ Q("unlisted-shares-below-value", "invest", "I got unlisted shares free or below 
   kw="unlisted unquoted shares fair market value fmv rule 57 11ua 56(2)(x) 92(2)(m) gift below value balance sheet book value",
   s=["itd"], ck="2026-12-27")
 # ---- END round-71 unlisted-share-fmv-calculator
+# ---- BEGIN round-73 vrs-exemption-calculator, retrenchment-compensation-calculator (section 19(1) Table Sl. No. 10 to 12 of the 2025 Act, old 10(10B) and 10(10C); section 157(2))
+Q("vrs-exempt-part-figure", "salary", "How much of my VRS or retrenchment compensation is taxable?",
+  "Voluntary retirement compensation is tax-free up to ₹5 lakh, once in a lifetime, if the employer and the scheme qualify "
+  "(section 19(1) Table Sl. No. 12 of the Income-tax Act, 2025, old 10(10C)); claiming it rules out relief under section 157 "
+  "(old 89) on that payment. Retrenchment compensation is tax-free up to the least of what you got, 15 days' average pay for "
+  "each year of service and the notified limit (Sl. No. 10, old 10(10B)). The rest is taxed as salary, in both regimes. "
+  "The calculators work out both parts and the tax.",
+  br=["voluntary-retirement-compensation", "retrenchment-compensation"],
+  tl=["vrs-exemption-calculator", "retrenchment-compensation-calculator"],
+  alt=["vrs exemption calculator", "taxable part of vrs", "retrenchment compensation calculator", "10(10c) calculation",
+       "10(10b) exemption calculation", "layoff compensation exempt part", "voluntary separation scheme tax"],
+  kw="vrs voluntary retirement separation retrenchment layoff closure compensation 10(10b) 10(10c) 25f exempt taxable",
+  s=["itd"], ck="2026-12-27")
+# ---- END round-73 vrs-exemption-calculator, retrenchment-compensation-calculator
 
 def _curly(x):
     if isinstance(x, str):

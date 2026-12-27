@@ -1,0 +1,16 @@
+{
+ "page": "agniveer-tax-calculator/",
+ "fn": "agniveer-tax-calculator",
+ "cases": [
+  {"name": "Nothing typed", "in": {"pkg": ""}, "expect": {"empty": true}},
+  {"name": "40,000 a month, full year, no other income: own 30% = 12,000 x 12 = 1,44,000; Government the same; salary 4,80,000 + 1,44,000 = 6,24,000; new: 6,24,000 - 75,000 - 1,44,000 = 4,05,000, under the rebate limit; old: 6,24,000 - 50,000 - 2,88,000 = 2,86,000, rebate; nil both ways",
+   "in": {"pkg": 40000, "months": 12, "pct": 30, "regime": "new", "other": 0},
+   "expect": {"n.salary": 624000, "n.own": 144000, "n.gov": 144000, "n.taxNew": 0, "n.taxOld": 0}},
+  {"name": "Same pay with 15 lakh other income: new 4,05,000 + 15,00,000 = 19,05,000: 20,000 + 40,000 + 60,000 + 20% of 3,05,000 (61,000) = 1,81,000 x 1.04 = 1,88,240; old 2,86,000 + 15,00,000 = 17,86,000: 12,500 + 1,00,000 + 30% of 7,86,000 (2,35,800) = 3,48,300 x 1.04 = 3,62,232",
+   "in": {"pkg": 40000, "months": 12, "pct": 30, "regime": "new", "other": 1500000},
+   "expect": {"n.taxNew": 188240, "n.taxOld": 362232, "n.tax": 188240, "notes": "~not less"}},
+  {"name": "Six months of 30,000, Government 9,000 a month, old regime, other 12 lakh, other deductions 1.5 lakh, Seva Nidhi 10 lakh: salary 1,80,000 + 54,000 = 2,34,000; new 2,34,000 - 75,000 - 54,000 + 12,00,000 = 13,05,000: 20,000 + 40,000 + 15,750 = 75,750 x 1.04 = 78,780; old 2,34,000 - 50,000 - 2,58,000 + 12,00,000 = 11,26,000: 12,500 + 1,00,000 + 37,800 = 1,50,300 x 1.04 = 1,56,312",
+   "in": {"pkg": 30000, "months": 6, "pct": 30, "gov": 9000, "regime": "old", "other": 1200000, "ded": 150000, "exit": 1000000},
+   "expect": {"n.salary": 234000, "n.gov": 54000, "n.own": 54000, "n.taxNew": 78780, "n.taxOld": 156312, "n.tax": 156312, "n.exempt": 1000000, "notes": "~Schedule II, Sl. No. 7"}}
+ ]
+}

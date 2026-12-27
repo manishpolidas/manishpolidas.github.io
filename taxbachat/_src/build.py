@@ -1814,6 +1814,13 @@ GUIDE_CALC.update({
     "patent-royalty": ("royalty-deduction-calculator", "the deduction on your patent royalty and the tax it saves"),
 })
 # ---- END round-70 royalty-deduction-calculator
+# ---- BEGIN round-72 exempt-receipt-finder, agniveer-tax-calculator (GUIDE_CALC additions)
+GUIDE_CALC.update({
+    "scholarships": ("exempt-receipt-finder", "whether a scholarship or other sum you received is exempt"),
+    "disaster-compensation": ("exempt-receipt-finder", "whether a compensation or other sum you received is exempt"),
+    "agniveer-corpus-fund": ("agniveer-tax-calculator", "your tax as an Agniveer in both regimes"),
+})
+# ---- END round-72 exempt-receipt-finder, agniveer-tax-calculator
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.
 GUIDE_CALC_SKIP = {

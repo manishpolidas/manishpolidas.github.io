@@ -4092,6 +4092,20 @@ Q("getting-married-steps", "family", "We are getting married. What money things 
   alt=["getting married what to do money", "marriage financial checklist", "newly married money steps", "shaadi ke baad paise ka kya kare", "nominee and name change after marriage"],
   kw="getting married marriage wedding checklist steps newly couple nominee name gifts order", s=["itd"], ck="2026-12-27")
 # ---- END round-91 gold-at-home-checker, marriage-path
+# ---- BEGIN round-91 autopay-mandate-checker, atm-and-balance-charge-checker (RBI pages read 27 December 2026)
+Q("autopay-no-otp", "misc", "Money was auto-debited without an OTP. Is that allowed?",
+  "Often, yes. RBI allows autopay on cards, UPI and wallets without an OTP up to ₹15,000 a payment, or ₹1 lakh for insurance, mutual funds and card bills. "
+  "But you should be warned 24 hours before, and can cancel at any time. The checker shows what looks wrong and gives a letter.",
+  tl=["autopay-mandate-checker", "online-fraud-money-back-checker"],
+  alt=["money auto deducted without otp", "how to cancel upi autopay", "auto debit without permission", "autopay kaise band kare", "subscription money cut from card"],
+  kw="autopay auto debit mandate emandate recurring subscription otp nach standing instruction cancel", s=["rbi"], ck="2026-12-27")
+Q("atm-low-balance-charge", "misc", "How many ATM withdrawals are free, and can the bank cut money for a low balance?",
+  "A savings account gets at least 5 free uses a month at its own bank’s ATMs, and 3 in metros or 5 elsewhere at other banks’. After that, up to ₹23 each plus tax. "
+  "For a low balance the bank must warn you a month before it charges. The checker shows what to question.",
+  tl=["atm-and-balance-charge-checker", "failed-transaction-compensation-calculator"],
+  alt=["bank cut minimum balance charges", "free atm transactions per month", "atm charges after free limit", "minimum balance penalty kyu kata", "low balance charge refund"],
+  kw="atm charge free withdrawal minimum balance penalty non-maintenance bsbd zero balance", s=["rbi"], ck="2026-12-27")
+# ---- END round-91 autopay-mandate-checker, atm-and-balance-charge-checker
 
 def _curly(x):
     if isinstance(x, str):

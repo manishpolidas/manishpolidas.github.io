@@ -1,0 +1,385 @@
+{
+ "page": "atm-and-balance-charge-checker/",
+ "fn": "atm-and-balance-charge-checker",
+ "today": "2026-12-27",
+ "tol": 0.001,
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter how often"
+   }
+  },
+  {
+   "name": "Charge without uses",
+   "in": {
+    "acct": "sb",
+    "atmc": 23
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~how many times"
+   }
+  },
+  {
+   "name": "5 own + 3 metro: all free",
+   "in": {
+    "acct": "sb",
+    "own": 5,
+    "met": 3
+   },
+   "expect": {
+    "n.state": "most",
+    "n.over": 0,
+    "n.atmMost": 0
+   }
+  },
+  {
+   "name": "6 own + 4 metro: 2 x 23 = 46",
+   "in": {
+    "acct": "sb",
+    "own": 6,
+    "met": 4
+   },
+   "expect": {
+    "n.over": 2,
+    "n.atmMost": 46
+   }
+  },
+  {
+   "name": "3 metro + 2 elsewhere: 5 free",
+   "in": {
+    "acct": "sb",
+    "met": 3,
+    "non": 2
+   },
+   "expect": {
+    "n.over": 0
+   }
+  },
+  {
+   "name": "3 metro + 3 elsewhere: capped at 5",
+   "in": {
+    "acct": "sb",
+    "met": 3,
+    "non": 3
+   },
+   "expect": {
+    "n.over": 1,
+    "n.atmMost": 23
+   }
+  },
+  {
+   "name": "4 metro + 1 elsewhere: 3 + 1 free",
+   "in": {
+    "acct": "sb",
+    "met": 4,
+    "non": 1
+   },
+   "expect": {
+    "n.free": 4,
+    "n.over": 1
+   }
+  },
+  {
+   "name": "6 elsewhere: 5 free",
+   "in": {
+    "acct": "sb",
+    "non": 6
+   },
+   "expect": {
+    "n.over": 1
+   }
+  },
+  {
+   "name": "New rule: 4 cash + 3 checks at own ATM = 2 over",
+   "in": {
+    "acct": "sb",
+    "own": 4,
+    "ownq": 3
+   },
+   "expect": {
+    "n.over": 2
+   }
+  },
+  {
+   "name": "Before 27 November 2026: checks at own ATM free",
+   "in": {
+    "acct": "sb",
+    "own": 4,
+    "ownq": 3,
+    "when": "old"
+   },
+   "expect": {
+    "n.over": 0
+   }
+  },
+  {
+   "name": "Example: 115 - 46 = 69, and 300 without warning = 369",
+   "in": {
+    "acct": "sb",
+    "own": 4,
+    "met": 5,
+    "atmc": 115,
+    "minc": 300,
+    "need": 5000,
+    "had": 3000,
+    "warn": "none"
+   },
+   "expect": {
+    "n.atmExtra": 69,
+    "n.minExtra": 300,
+    "n.total": 369,
+    "n.letter": "~return ₹369"
+   }
+  },
+  {
+   "name": "23 + 18% = 27.14 typed with GST fits",
+   "in": {
+    "acct": "sb",
+    "met": 4,
+    "atmc": 27.14,
+    "gst": 18
+   },
+   "expect": {
+    "n.state": "fits",
+    "n.atmMost": 27.14
+   }
+  },
+  {
+   "name": "27.14 without a GST rate: 4.14 over, with a hint",
+   "in": {
+    "acct": "sb",
+    "met": 4,
+    "atmc": 27.14
+   },
+   "expect": {
+    "n.total": 4.14,
+    "hint": "~GST"
+   }
+  },
+  {
+   "name": "Rate 5% of 2,000 = 100; 300 cut: 200 over",
+   "in": {
+    "acct": "sb",
+    "minc": 300,
+    "need": 5000,
+    "had": 3000,
+    "warn": "ok",
+    "pct": 5
+   },
+   "expect": {
+    "n.minMost": 100,
+    "n.minExtra": 200
+   }
+  },
+  {
+   "name": "Rate 15% of 2,000 = 300 fits",
+   "in": {
+    "acct": "sb",
+    "minc": 300,
+    "need": 5000,
+    "had": 3000,
+    "warn": "ok",
+    "pct": 15
+   },
+   "expect": {
+    "n.state": "fits"
+   }
+  },
+  {
+   "name": "No rate: asks for it",
+   "in": {
+    "acct": "sb",
+    "minc": 300,
+    "need": 5000,
+    "had": 3000,
+    "warn": "ok"
+   },
+   "expect": {
+    "n.state": "fits",
+    "notes": "~fixed percent"
+   }
+  },
+  {
+   "name": "Warned less than a month before",
+   "in": {
+    "acct": "sb",
+    "minc": 300,
+    "need": 5000,
+    "had": 3000,
+    "warn": "late"
+   },
+   "expect": {
+    "n.minExtra": 300
+   }
+  },
+  {
+   "name": "Topped up in time",
+   "in": {
+    "acct": "sb",
+    "minc": 300,
+    "need": 5000,
+    "had": 3000,
+    "warn": "ok",
+    "fixed": "yes"
+   },
+   "expect": {
+    "n.minExtra": 300,
+    "n.why.0": "fixed"
+   }
+  },
+  {
+   "name": "Kept exactly the balance",
+   "in": {
+    "acct": "sb",
+    "minc": 300,
+    "need": 5000,
+    "had": 5000,
+    "warn": "ok"
+   },
+   "expect": {
+    "n.minExtra": 300,
+    "n.why.0": "noshort"
+   }
+  },
+  {
+   "name": "Kept nothing: short by 5,000, 5% = 250",
+   "in": {
+    "acct": "sb",
+    "minc": 300,
+    "need": 5000,
+    "had": 0,
+    "warn": "ok",
+    "pct": 5
+   },
+   "expect": {
+    "n.minMost": 250,
+    "n.minExtra": 50
+   }
+  },
+  {
+   "name": "100 left, 300 cut: 200 below zero",
+   "in": {
+    "acct": "sb",
+    "minc": 300,
+    "need": 5000,
+    "had": 3000,
+    "warn": "ok",
+    "left": 100
+   },
+   "expect": {
+    "n.minExtra": 200,
+    "n.why.0": "below"
+   }
+  },
+  {
+   "name": "300 left, 300 cut: zero is fine",
+   "in": {
+    "acct": "sb",
+    "minc": 300,
+    "need": 5000,
+    "had": 3000,
+    "warn": "ok",
+    "left": 300
+   },
+   "expect": {
+    "n.minExtra": 0
+   }
+  },
+  {
+   "name": "Inoperative",
+   "in": {
+    "acct": "sb",
+    "minc": 300,
+    "need": 5000,
+    "had": 3000,
+    "warn": "ok",
+    "spec": "inop"
+   },
+   "expect": {
+    "n.minExtra": 300
+   }
+  },
+  {
+   "name": "Scholarship",
+   "in": {
+    "acct": "sb",
+    "minc": 300,
+    "need": 5000,
+    "had": 3000,
+    "warn": "ok",
+    "spec": "schol"
+   },
+   "expect": {
+    "n.minExtra": 300
+   }
+  },
+  {
+   "name": "Basic account: no low balance charge",
+   "in": {
+    "acct": "bsbd",
+    "minc": 300,
+    "need": 5000,
+    "had": 3000,
+    "warn": "ok"
+   },
+   "expect": {
+    "n.minExtra": 300,
+    "n.why.0": "basic"
+   }
+  },
+  {
+   "name": "Basic: 4 withdrawals free",
+   "in": {
+    "acct": "bsbd",
+    "own": 2,
+    "met": 2
+   },
+   "expect": {
+    "n.over": 0
+   }
+  },
+  {
+   "name": "Basic: 3 ATM + 2 branch = 1 over",
+   "in": {
+    "acct": "bsbd",
+    "own": 3,
+    "other": 2
+   },
+   "expect": {
+    "n.over": 1,
+    "n.atmMost": 23
+   }
+  },
+  {
+   "name": "Basic: 1 ATM + 9 branch: only the ATM one",
+   "in": {
+    "acct": "bsbd",
+    "own": 1,
+    "other": 9
+   },
+   "expect": {
+    "n.over": 1
+   }
+  },
+  {
+   "name": "Current account",
+   "in": {
+    "acct": "oth",
+    "minc": 300,
+    "need": 5000,
+    "had": 3000,
+    "warn": "ok",
+    "own": 9,
+    "atmc": 50
+   },
+   "expect": {
+    "n.state": "out",
+    "n.total": 0
+   }
+  }
+ ]
+}

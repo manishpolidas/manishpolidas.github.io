@@ -76,7 +76,8 @@ def tools(ui):
         next=[("household-budget-planner", "Money stuck this month? Rework your budget"),
               ("tax-message-scam-checker", "Got a message offering a refund? Check it first"),
               ("unclaimed-money-checklist", "Look for other money lying unclaimed"),
-              ("bank-complaint-escalation", "Bank not replying? When to go to the RBI Ombudsman", "en")],  # round-89 bank-complaint-escalation
+              ("bank-complaint-escalation", "Bank not replying? When to go to the RBI Ombudsman", "en"),  # round-89 bank-complaint-escalation
+              ("loan-penal-charge-checker", "EMI got late and a penalty was added? Check it", "en")],  # round-89 loan-penal-charge-checker
         assume="Every day of the calendar is counted, holidays included, because RBI counts from the calendar date of the payment. Both sides are in "
                "India. The payment failed through no fault of yours.",
         sections=[

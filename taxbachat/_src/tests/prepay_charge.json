@@ -1,0 +1,675 @@
+{
+ "page": "loan-prepayment-charge-checker/",
+ "fn": "loan-prepayment-charge-checker",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Worked example: person's floating loan, bank, 2026: not allowed though disclosed",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "flo",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "n.state": "bad",
+    "n.bar": "yes",
+    "n.letter": "~paragraphs 352, 353 and 400",
+    "verdict": "~Looks not allowed"
+   }
+  },
+  {
+   "name": "Same loan at a fixed rate, disclosed: allowed",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "fix",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "n.state": "ok",
+    "n.letter": ""
+   }
+  },
+  {
+   "name": "Fixed, not in the papers, 2026: not allowed",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "fix",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "no"
+   },
+   "expect": {
+    "n.state": "bad",
+    "n.bar": "no",
+    "n.letter": "~I do not find it stated"
+   }
+  },
+  {
+   "name": "Fixed, papers not checked: not clear",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "fix",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "dk"
+   },
+   "expect": {
+    "n.state": "dk"
+   }
+  },
+  {
+   "name": "Rate not known: not clear",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "dk",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "n.state": "dk"
+   }
+  },
+  {
+   "name": "Rate not known but not in the papers, 2026: not allowed either way",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "dk",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "no"
+   },
+   "expect": {
+    "n.state": "bad"
+   }
+  },
+  {
+   "name": "Approved 1 Jan 2026: new rule",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "flo",
+    "sd": "2026-01-01",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "n.state": "bad",
+    "n.rule": "new"
+   }
+  },
+  {
+   "name": "Approved 31 Dec 2025, bank: older rule, still barred",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "flo",
+    "sd": "2025-12-31",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "n.state": "bad",
+    "n.rule": "old"
+   }
+  },
+  {
+   "name": "Approved 31 Dec 2025, urban co-op: in neither text, not clear",
+   "in": {
+    "lender": "ucb",
+    "who": "ind",
+    "use": "per",
+    "rate": "flo",
+    "sd": "2025-12-31",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "n.state": "dk"
+   }
+  },
+  {
+   "name": "Approved 30 Dec 2025, urban co-op: barred",
+   "in": {
+    "lender": "ucb",
+    "who": "ind",
+    "use": "per",
+    "rate": "flo",
+    "sd": "2025-12-30",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "n.state": "bad"
+   }
+  },
+  {
+   "name": "Business, bank, 2026, 2 crore: barred at any size",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "biz",
+    "rate": "flo",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes",
+    "lim": 20000000
+   },
+   "expect": {
+    "n.state": "bad"
+   }
+  },
+  {
+   "name": "Business, small finance bank, exactly 50 lakh: barred",
+   "in": {
+    "lender": "sfb",
+    "who": "ind",
+    "use": "biz",
+    "rate": "flo",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes",
+    "lim": 5000000
+   },
+   "expect": {
+    "n.state": "bad",
+    "sub": "~up to ₹50 lakh"
+   }
+  },
+  {
+   "name": "Business, small finance bank, 50 lakh and 1 rupee: policy, disclosed, allowed",
+   "in": {
+    "lender": "sfb",
+    "who": "ind",
+    "use": "biz",
+    "rate": "flo",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes",
+    "lim": 5000001
+   },
+   "expect": {
+    "n.state": "ok",
+    "sub": "~₹50 lakh"
+   }
+  },
+  {
+   "name": "Business, small finance bank, amount blank: not clear",
+   "in": {
+    "lender": "sfb",
+    "who": "ind",
+    "use": "biz",
+    "rate": "flo",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "n.state": "dk"
+   }
+  },
+  {
+   "name": "Business, NBFC Upper Layer, 1 crore: barred",
+   "in": {
+    "lender": "nbfc",
+    "who": "ind",
+    "use": "biz",
+    "rate": "flo",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes",
+    "size": "top",
+    "lim": 10000000
+   },
+   "expect": {
+    "n.state": "bad"
+   }
+  },
+  {
+   "name": "Business, NBFC Middle Layer, 1 crore: allowed",
+   "in": {
+    "lender": "nbfc",
+    "who": "ind",
+    "use": "biz",
+    "rate": "flo",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes",
+    "size": "mid",
+    "lim": 10000000
+   },
+   "expect": {
+    "n.state": "ok"
+   }
+  },
+  {
+   "name": "Business, NBFC lower layer, 10 lakh: allowed",
+   "in": {
+    "lender": "nbfc",
+    "who": "ind",
+    "use": "biz",
+    "rate": "flo",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes",
+    "size": "low",
+    "lim": 1000000
+   },
+   "expect": {
+    "n.state": "ok"
+   }
+  },
+  {
+   "name": "Business, NBFC, class not known: not clear",
+   "in": {
+    "lender": "nbfc",
+    "who": "ind",
+    "use": "biz",
+    "rate": "flo",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes",
+    "size": "dk",
+    "lim": 1000000
+   },
+   "expect": {
+    "n.state": "dk"
+   }
+  },
+  {
+   "name": "Small business firm, Tier 3 co-op, 50 lakh: barred",
+   "in": {
+    "lender": "ucb",
+    "who": "mse",
+    "use": "per",
+    "rate": "flo",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes",
+    "size": "mid",
+    "lim": 5000000
+   },
+   "expect": {
+    "n.state": "bad"
+   }
+  },
+  {
+   "name": "Business, local area bank: policy, allowed",
+   "in": {
+    "lender": "lab",
+    "who": "ind",
+    "use": "biz",
+    "rate": "flo",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "n.state": "ok"
+   }
+  },
+  {
+   "name": "Large company, floating: outside the bar",
+   "in": {
+    "lender": "cb",
+    "who": "oth",
+    "use": "per",
+    "rate": "flo",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "n.state": "ok"
+   }
+  },
+  {
+   "name": "Older business loan, bank: no bar found, allowed if agreed",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "biz",
+    "rate": "flo",
+    "sd": "2024-05-01",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "n.state": "ok",
+    "n.rule": "old"
+   }
+  },
+  {
+   "name": "Older business loan to a person, regional rural bank: barred for any use",
+   "in": {
+    "lender": "rrb",
+    "who": "ind",
+    "use": "biz",
+    "rate": "flo",
+    "sd": "2024-05-01",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "n.state": "bad"
+   }
+  },
+  {
+   "name": "Older personal loan, local area bank: letter names the 2019 circular",
+   "in": {
+    "lender": "lab",
+    "who": "ind",
+    "use": "per",
+    "rate": "flo",
+    "sd": "2024-05-01",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "n.state": "bad",
+    "n.letter": "~2 August 2019"
+   }
+  },
+  {
+   "name": "Older loan from a national body: not clear",
+   "in": {
+    "lender": "aifi",
+    "who": "ind",
+    "use": "per",
+    "rate": "flo",
+    "sd": "2024-05-01",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "n.state": "dk"
+   }
+  },
+  {
+   "name": "Older overdraft: not clear",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "flo",
+    "sd": "2024-05-01",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes",
+    "kind": "od"
+   },
+   "expect": {
+    "n.state": "dk"
+   }
+  },
+  {
+   "name": "Older fixed loan, not in papers: not clear, KFS note",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "fix",
+    "sd": "2024-10-01",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "no"
+   },
+   "expect": {
+    "n.state": "dk",
+    "notes": "~Key Facts Statement"
+   }
+  },
+  {
+   "name": "Fixed, 2% of 5 lakh is 10,000: allowed in full",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "fix",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes",
+    "pct": 2
+   },
+   "expect": {
+    "n.state": "ok",
+    "n.most": 10000,
+    "n.over": 0
+   }
+  },
+  {
+   "name": "Fixed, 2% agreed but 16,000 asked: 6,000 too much",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "fix",
+    "sd": "2026-03-10",
+    "chg": 16000,
+    "amt": 500000,
+    "disc": "yes",
+    "pct": 2
+   },
+   "expect": {
+    "n.state": "bad",
+    "n.most": 10000,
+    "n.over": 6000,
+    "n.letter": "~the other ₹6,000"
+   }
+  },
+  {
+   "name": "Overdraft, fixed: 2% of the 10 lakh limit is 20,000",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "fix",
+    "sd": "2026-03-10",
+    "chg": 20000,
+    "amt": 500000,
+    "disc": "yes",
+    "kind": "od",
+    "lim": 1000000,
+    "pct": 2
+   },
+   "expect": {
+    "n.state": "ok",
+    "n.most": 20000
+   }
+  },
+  {
+   "name": "Overdraft not renewed, told in time: no charge",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "fix",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes",
+    "kind": "od",
+    "ren": "yes"
+   },
+   "expect": {
+    "n.state": "bad"
+   }
+  },
+  {
+   "name": "Lender asked to close, fixed rate: no charge",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "fix",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes",
+    "ask": "yes"
+   },
+   "expect": {
+    "n.state": "bad",
+    "n.letter": "~You asked me to close"
+   }
+  },
+  {
+   "name": "Waived before, fixed rate: no charge",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "fix",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes",
+    "wav": "yes"
+   },
+   "expect": {
+    "n.state": "bad"
+   }
+  },
+  {
+   "name": "Microfinance, fixed, older: no charge",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "fix",
+    "sd": "2023-01-01",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes",
+    "mic": "yes"
+   },
+   "expect": {
+    "n.state": "bad"
+   }
+  },
+  {
+   "name": "Lender not known: not clear",
+   "in": {
+    "lender": "oth",
+    "who": "ind",
+    "use": "per",
+    "rate": "flo",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "n.state": "dk"
+   }
+  },
+  {
+   "name": "Lender not known and not disclosed: still not clear",
+   "in": {
+    "lender": "oth",
+    "who": "ind",
+    "use": "per",
+    "rate": "flo",
+    "sd": "2026-03-10",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "no"
+   },
+   "expect": {
+    "n.state": "dk"
+   }
+  },
+  {
+   "name": "No date",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "flo",
+    "sd": "",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Future date",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "flo",
+    "sd": "2027-01-01",
+    "chg": 10000,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "No charge typed",
+   "in": {
+    "lender": "cb",
+    "who": "ind",
+    "use": "per",
+    "rate": "flo",
+    "sd": "2026-03-10",
+    "chg": 0,
+    "amt": 500000,
+    "disc": "yes"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

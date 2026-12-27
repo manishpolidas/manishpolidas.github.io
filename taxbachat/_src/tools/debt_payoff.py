@@ -54,7 +54,9 @@ def tools(ui):
               ("home-loan-prepayment-calculator", "Prepay a home loan: how much it saves"),
               ("emi-calculator", "One loan: the EMI and the schedule"),
               ("emergency-fund-calculator", "How much to keep aside for emergencies"),
-              ("family-loan-note-generator", "Borrowing from family to clear a loan? Write a note", "en")],
+              ("family-loan-note-generator", "Borrowing from family to clear a loan? Write a note", "en"),
+              ("loan-prepayment-charge-checker", "Asked to pay for closing a loan early? Check it", "en"),  # round-89 loan-prepayment-charge-checker
+              ("loan-penal-charge-checker", "Charged a penalty for a late EMI? Check it", "en")],  # round-89 loan-penal-charge-checker
         assume="Interest is worked each month on what is left to pay. Rates and EMIs stay the same, you borrow nothing new, and "
                "charges for closing early, late fees and taxes on interest are left out.",
         small="Information, not advice. Every rate here is one you typed; the figures shown before that are only examples. Your "

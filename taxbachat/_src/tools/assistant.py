@@ -3994,6 +3994,20 @@ Q("card-not-closed", "misc", "My bank is not closing my credit card. Is any mone
   alt=["bank not closing my credit card", "credit card band nahi kar rahe", "500 per day credit card closure", "credit card closure request pending", "how many days to close credit card"],
   kw="credit card close closure cancel surrender delay penalty 500 day working days compensation", s=["rbi"], ck="2026-12-27")
 # ---- END round-89 bank-complaint-escalation, credit-card-closure-compensation
+# ---- BEGIN round-89 loan-prepayment-charge-checker, loan-penal-charge-checker
+Q("loan-closing-charge", "misc", "Can the bank charge me for closing my loan early?",
+  "Often not. RBI allows no charge on a floating-rate loan to a person that is not for business. Many floating-rate business loans approved from 1 January 2026 are "
+  "covered too. For fixed-rate loans the lender’s policy decides, and the charge must be in your papers. The checker also gives you a letter.",
+  tl=["loan-prepayment-charge-checker", "debt-payoff-planner"],
+  alt=["foreclosure charge allowed or not", "bank asking foreclosure charges", "loan preclosure penalty rbi rule", "loan jaldi band karne par charge", "personal loan closing charges"],
+  kw="foreclosure preclosure prepayment charge penalty close loan early floating fixed", s=["rbi"], ck="2026-12-27")
+Q("late-emi-penalty", "misc", "The bank added penal interest on my late EMI. Is that allowed?",
+  "RBI lets a lender charge a separate, reasonable penalty on the late amount if your agreement states it. It can’t add the penalty as extra interest, or charge interest "
+  "on it. Normal interest on the late EMI goes on. Credit cards have other rules. The checker sorts each charge and gives you a letter.",
+  tl=["loan-penal-charge-checker", "loan-prepayment-charge-checker"],
+  alt=["penal interest on late emi", "bank charged penalty for late emi", "interest on penal charges", "emi late hone par kitna charge", "emi overdue charges too high"],
+  kw="penal interest charges penalty late emi overdue bounce delay loan", s=["rbi"], ck="2026-12-27")
+# ---- END round-89 loan-prepayment-charge-checker, loan-penal-charge-checker
 
 def _curly(x):
     if isinstance(x, str):

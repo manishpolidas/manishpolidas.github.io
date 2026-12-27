@@ -1,0 +1,450 @@
+{
+ "page": "loan-penal-charge-checker/",
+ "fn": "loan-penal-charge-checker",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Worked example: penal interest 400 and 8 of interest on it: question 408",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2026-12-05",
+    "pen": 400,
+    "how": "rate",
+    "base": "due",
+    "disc": "yes",
+    "nint": 197,
+    "iop": 8
+   },
+   "expect": {
+    "n.state": "bad",
+    "n.q": 408,
+    "n.normal": 197,
+    "n.all": 605,
+    "n.letter": "~paragraph 351"
+   }
+  },
+  {
+   "name": "Separate, on the late amount, in the agreement: allowed",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2026-12-05",
+    "pen": 400,
+    "how": "sep",
+    "base": "due",
+    "disc": "yes",
+    "nint": 197,
+    "iop": 0
+   },
+   "expect": {
+    "n.state": "ok",
+    "n.q": 0,
+    "n.letter": ""
+   }
+  },
+  {
+   "name": "Separate but on the whole loan: not allowed",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2026-12-05",
+    "pen": 400,
+    "how": "sep",
+    "base": "all",
+    "disc": "yes",
+    "nint": 197,
+    "iop": 0
+   },
+   "expect": {
+    "n.state": "bad",
+    "n.q": 400
+   }
+  },
+  {
+   "name": "Separate, not in the agreement: not clear",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2026-12-05",
+    "pen": 400,
+    "how": "sep",
+    "base": "due",
+    "disc": "no",
+    "nint": 197,
+    "iop": 0
+   },
+   "expect": {
+    "n.state": "dk"
+   }
+  },
+  {
+   "name": "How shown not known: not clear",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2026-12-05",
+    "pen": 400,
+    "how": "dk",
+    "base": "due",
+    "disc": "yes",
+    "nint": 197,
+    "iop": 0
+   },
+   "expect": {
+    "n.state": "dk"
+   }
+  },
+  {
+   "name": "Only interest on the penalty is wrong: question 8",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2026-12-05",
+    "pen": 400,
+    "how": "sep",
+    "base": "due",
+    "disc": "yes",
+    "nint": 197,
+    "iop": 8
+   },
+   "expect": {
+    "n.state": "bad",
+    "n.q": 8
+   }
+  },
+  {
+   "name": "Fresh penalty on an old one: question 100",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2026-12-05",
+    "pen": 400,
+    "how": "sep",
+    "base": "due",
+    "disc": "yes",
+    "nint": 197,
+    "iop": 0,
+    "pop": 100
+   },
+   "expect": {
+    "n.state": "bad",
+    "n.q": 100
+   }
+  },
+  {
+   "name": "Interest within a rupee of daily compounding (198.21): allowed",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2026-12-05",
+    "pen": 400,
+    "how": "sep",
+    "base": "due",
+    "disc": "yes",
+    "nint": 199,
+    "iop": 0
+   },
+   "expect": {
+    "n.state": "ok"
+   }
+  },
+  {
+   "name": "Interest just over that: question 200 - 197 = 3",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2026-12-05",
+    "pen": 400,
+    "how": "sep",
+    "base": "due",
+    "disc": "yes",
+    "nint": 200,
+    "iop": 0
+   },
+   "expect": {
+    "n.state": "bad",
+    "n.q": 3
+   }
+  },
+  {
+   "name": "Interest at 36% instead of 12%: 592 charged, question 395",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2026-12-05",
+    "pen": 0,
+    "how": "sep",
+    "base": "due",
+    "disc": "yes",
+    "nint": 592,
+    "iop": 0
+   },
+   "expect": {
+    "n.state": "bad",
+    "n.q": 395
+   }
+  },
+  {
+   "name": "Charged on 30 June 2024, loan date blank: rule applies",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2024-06-30",
+    "pen": 400,
+    "how": "rate",
+    "base": "due",
+    "disc": "yes",
+    "nint": 197,
+    "iop": 8
+   },
+   "expect": {
+    "n.state": "bad",
+    "n.gate": 0
+   }
+  },
+  {
+   "name": "Charged on 29 June 2024, loan date blank: not clear",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2024-06-29",
+    "pen": 400,
+    "how": "rate",
+    "base": "due",
+    "disc": "yes",
+    "nint": 197,
+    "iop": 8
+   },
+   "expect": {
+    "n.state": "dk",
+    "n.gate": 1,
+    "n.q": 0
+   }
+  },
+  {
+   "name": "Charged in May 2024 on a loan of 1 April 2024: rule applies",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2024-05-20",
+    "pen": 400,
+    "how": "rate",
+    "base": "due",
+    "disc": "yes",
+    "nint": 197,
+    "iop": 8,
+    "ld": "2024-04-01"
+   },
+   "expect": {
+    "n.state": "bad",
+    "n.gate": 0
+   }
+  },
+  {
+   "name": "Charged in May 2024 on a loan of 31 March 2024: not clear",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2024-05-20",
+    "pen": 400,
+    "how": "rate",
+    "base": "due",
+    "disc": "yes",
+    "nint": 197,
+    "iop": 8,
+    "ld": "2024-03-31"
+   },
+   "expect": {
+    "n.state": "dk",
+    "n.gate": 1
+   }
+  },
+  {
+   "name": "State or central co-operative bank: rule not found, not clear",
+   "in": {
+    "lender": "rcb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2026-12-05",
+    "pen": 400,
+    "how": "rate",
+    "base": "due",
+    "disc": "yes",
+    "nint": 197,
+    "iop": 8
+   },
+   "expect": {
+    "n.state": "dk",
+    "n.gate": 1
+   }
+  },
+  {
+   "name": "Finance company: letter names paragraph 30",
+   "in": {
+    "lender": "nbfc",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2026-12-05",
+    "pen": 400,
+    "how": "rate",
+    "base": "due",
+    "disc": "yes",
+    "nint": 197,
+    "iop": 8
+   },
+   "expect": {
+    "n.state": "bad",
+    "n.letter": "~paragraph 30)"
+   }
+  },
+  {
+   "name": "One day late: 20,000 x 12% / 365 = 7",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 1,
+    "rate": 12,
+    "cd": "2026-12-05",
+    "pen": 400,
+    "how": "sep",
+    "base": "due",
+    "disc": "yes",
+    "nint": 7,
+    "iop": 0
+   },
+   "expect": {
+    "n.normal": 7,
+    "n.state": "ok"
+   }
+  },
+  {
+   "name": "Credit card: not covered",
+   "in": {
+    "lender": "cb",
+    "lt": "card",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2026-12-05",
+    "pen": 400,
+    "how": "rate",
+    "base": "due",
+    "disc": "yes",
+    "nint": 197,
+    "iop": 8
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "No days",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 0,
+    "rate": 12,
+    "cd": "2026-12-05",
+    "pen": 400,
+    "how": "rate",
+    "base": "due",
+    "disc": "yes",
+    "nint": 197,
+    "iop": 8
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Future penalty date",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2027-01-05",
+    "pen": 400,
+    "how": "rate",
+    "base": "due",
+    "disc": "yes",
+    "nint": 197,
+    "iop": 8
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Loan date after the penalty",
+   "in": {
+    "lender": "cb",
+    "lt": "loan",
+    "due": 20000,
+    "days": 30,
+    "rate": 12,
+    "cd": "2026-12-05",
+    "pen": 400,
+    "how": "rate",
+    "base": "due",
+    "disc": "yes",
+    "nint": 197,
+    "iop": 8,
+    "ld": "2026-12-20"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

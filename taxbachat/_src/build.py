@@ -3434,6 +3434,7 @@ def ended_note(b, tag="p"):
 # Dated wording the build can't check: (what, where, the last day it is right). stale_lint() warns 14 days ahead and
 # after; break fields "ends" and state rows' "ends" are added to it. Update or remove an entry once its text is updated.
 STALE_TEXT = [
+    ("salary-hike-calculator", "tools/pay.py and static/t/pay-hike.js: 'rates for 2027-28 are not known until the February 2027 Budget'", "2027-01-31"),  # round-94 F23
     ("itr-filing-guide", "tools/itr_guide.py FORMS_CHECKED: 'return forms for tax year 2026-27 are not out yet': look at the portal again", "2027-03-31"),  # round-92 E22
     ("small-savings-rates", f"config.RATE_QTR, {C.RATE_QTR['label']}", C.RATE_QTR["end"]),
     ("rooftop-solar-payback-calculator", "tools/rooftop_solar.py STATUS: scheme due to end; check the portal for new slots", "2027-03-31"),  # round-86

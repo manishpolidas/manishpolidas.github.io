@@ -3,7 +3,32 @@
 (function () {
   var T = TB.T, P = TB.pay, M = T.money;
 
+  // ---- BEGIN round-94 F23: new in-hand pay, its real rise, and TDS a month for a hike from April 2027. It reads the two
+  // runs calc already made (tax from the shared engine), so no figure changes. Rates for 2027-28 come with the February
+  // 2027 Budget: after it, change this wording (build.py STALE_TEXT has a row).
+  function april(A, B, yr) {
+    var d = A.monthly > 0 ? B.monthly / A.monthly - 1 : null, was = Math.round(A.taxAll / 12), now = Math.round(B.taxAll / 12);
+    var tax = function (x) { return x ? M(x) : "nil"; };
+    return [
+      ["New in-hand pay: " + M(B.monthly) + " a month. ", "Now it is " + M(A.monthly) + (d === null ? "." : ", so that is " + T.pct(Math.abs(d), 1) + (d < 0 ? " less." : " more."))],
+      ["TDS from April 2027: " + (now ? "about " + M(now) + " a month. " : "nil. "), now === was ? "That is the same as at your current pay." : "At your current pay it is " + tax(was) + ", so TDS goes " + (now > was ? "up" : "down") + " by about " + M(Math.abs(now - was)) + " a month."],
+      ["Worked on " + yr + " rates. ", "The rates for 2027-28 are not known until the February 2027 Budget, so this TDS can change."]
+    ];
+  }
+  function paint(r, v) {
+    // Only the hike box in use is shown; the other one keeps what was typed and was never counted.
+    [["pct", v.mode !== "ctc"], ["newCtc", v.mode === "ctc"]].forEach(function (x) { var e = document.getElementById(x[0]); if (e) e.closest(".fld").hidden = !x[1]; });
+    var s = document.getElementById("tsub");
+    if (!s || r.empty || !r.april) return;
+    var box = document.createElement("span");
+    box.className = "hk27"; box.lang = "en-IN";
+    r.april.forEach(function (l) { var p = document.createElement("span"), b = document.createElement("b"); b.textContent = l[0]; p.appendChild(b); p.appendChild(document.createTextNode(l[1])); box.appendChild(p); });
+    s.appendChild(box);
+  }
+  // ---- END round-94 F23
+
   TB.tool({
+    render: paint,   // round-94 F23
     calc: function (v) {
       if (!v.ctc) return { empty: true, emptySub: "Enter your current yearly CTC." };
       var byCtc = v.mode === "ctc";
@@ -65,6 +90,7 @@
         verdict: (up ? "You take home <em>" + M(dMonth) + "</em> more a month" : "You take home <em>" + M(-dMonth) + "</em> less a month"),
         sub: "A " + T.pct(Math.abs(hikePct), 1) + (up ? " hike" : " cut") + " from " + T.lakh(v.ctc) + " to " + T.lakh(newC) + " CTC leaves you " + M(Math.abs(dYear)) + " " + (up ? "better" : "worse") + " off a year in the " + nm +
           ": about ₹" + Math.round(keep * 100) + " of every ₹100 of " + (up ? "hike" : "cut") + " in CTC reaches your bank account.",
+        april: april(A, B, TB.year()),   // round-94 F23
         cmp: cmp,
         table: { head: ["A year", "Now", "After", "Change"], rows: rows },
         rows: [["Tax on the " + word + " pay", dTax], ["Tax as a share of the " + word + " pay", T.pct(eff, 1)], ["Taken by PF and professional tax", dPf + dPt]],

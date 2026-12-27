@@ -2102,6 +2102,12 @@ GUIDE_CALC.update({
     "free-education-for-employees-children": ("employer-school-perk-calculator", "child's school perk and the tax on it"),
 })
 # ---- END round-73 medical-bill-from-employer-checker, employer-school-perk-calculator
+# ---- BEGIN round-74 disability-certificate-tracker, disabled-dependant-policy-checker (GUIDE_NEXT additions)
+GUIDE_NEXT["own-disability-80u"] = (
+    "disability-certificate-tracker/", "Certificate about to expire? The last tax year it covers")
+GUIDE_NEXT["disabled-dependant-80dd"] = (
+    "disabled-dependant-policy-checker/", "A policy for a disabled dependant? Check it qualifies")
+# ---- END round-74 disability-certificate-tracker, disabled-dependant-policy-checker
 # ---- BEGIN round-73 commuted-pension-calculator, superannuation-payout-checker (section 19(1) Table Sl. No. 7 to 9, old 10(10A); Schedule II Sl. No. 8, old 10(13))
 GUIDE_CALC.update({
     "commuted-pension": ("commuted-pension-calculator", "the tax-free part of your commuted pension"),

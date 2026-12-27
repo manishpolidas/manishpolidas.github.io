@@ -1,0 +1,23 @@
+{
+ "page": "disability-certificate-tracker/",
+ "fn": "disability-certificate-tracker",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the date the certificate was issued"}},
+  {"name": "Example: issued 10 Jun 2024 (2024-25), valid to 9 Jun 2027 (2027-28): 4 years, new one by 31 Mar 2029 for 2028-29",
+   "in": {"who": "self", "type": "other", "pct": "45", "kind": "temp", "issue": "2024-06-10", "expiry": "2027-06-09"},
+   "expect": {"n.state": "ok", "n.first": "2024-25", "n.last": "2027-28", "n.years": 4, "n.newBy": "2029-03-31", "n.cap": 75000, "n.events": 2}},
+  {"name": "Expires 31 Mar 2027: last year is 2026-27 (now); 80% dependant 1.25 lakh; Form No. 30 for autism",
+   "in": {"who": "dep", "type": "ntrust", "pct": "80", "kind": "temp", "issue": "2026-04-01", "expiry": "2027-03-31"},
+   "expect": {"n.state": "last", "n.first": "2026-27", "n.last": "2026-27", "n.years": 1, "n.newBy": "2028-03-31", "n.cap": 125000, "rows.4.1": "Form No. 30"}},
+  {"name": "Expires 1 Apr 2027: one day later covers 2027-28",
+   "in": {"pct": "45", "kind": "temp", "issue": "2026-04-01", "expiry": "2027-04-01"}, "expect": {"n.last": "2027-28", "n.years": 2}},
+  {"name": "Expired 5 May 2026: still covers all of 2026-27; only the 31 Mar 2028 event is left",
+   "in": {"pct": "45", "kind": "temp", "issue": "2023-05-06", "expiry": "2026-05-05"}, "expect": {"n.state": "last", "n.last": "2026-27", "n.events": 1, "sub": "~still covers the whole of 2026-27"}},
+  {"name": "Expired Feb 2025 (2024-25): 2025-26 is a gap; new one by 31 Mar 2027 for 2026-27",
+   "in": {"pct": "45", "kind": "temp", "issue": "2022-02-01", "expiry": "2025-02-01"}, "expect": {"n.state": "lapsed", "n.last": "2024-25", "n.gap": 1, "n.newBy": "2027-03-31"}},
+  {"name": "Permanent: no last year, no events", "in": {"pct": "60", "kind": "perm", "issue": "2015-08-01"}, "expect": {"n.state": "perm", "n.first": "2015-16", "n.last": "", "n.events": 0}},
+  {"name": "39%: no deduction", "in": {"pct": "39", "kind": "perm", "issue": "2015-08-01"}, "expect": {"n.state": "low", "n.cap": 0}},
+  {"name": "Expiry before issue", "in": {"pct": "45", "kind": "temp", "issue": "2026-05-01", "expiry": "2026-04-01"}, "expect": {"empty": true}}
+ ]
+}

@@ -80,7 +80,8 @@ def tools(ui):
         empty="Choose an answer to each question in the first group.",
         out_title="Who gets what",
         related=["inherited-property"],
-        next=[("tax-after-a-death", "His last tax return, step by step"),
+        next=[("death-in-family-path", "The whole list: what to do after a death, in order", "en"),  # round-90
+              ("tax-after-a-death", "His last tax return, step by step"),
               ("inherited-gifted-asset-cost-finder", "Selling what you inherited? Its cost and date", "en"),
               ("unclaimed-money-checklist", "Find old deposits, PF and shares he left", "en"),
               ("death-benefits-to-family-tax-sorter", "Gratuity, PF and insurance paid to the family", "en"),

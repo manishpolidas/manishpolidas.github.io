@@ -114,7 +114,8 @@ def tools(ui):
         empty="Enter the date of death and the income up to that date.",
         out_title="The final return, tax year 2026-27",
         related=["gratuity", "family-pension-deduction", "inherited-property", "nps-paid-to-nominee-on-death"],
-        next=[("family-pension-tax-calculator", "Tax on a family pension"), ("which-itr-form", "Which ITR form?"),
+        next=[("death-in-family-path", "The whole list: what to do after a death, in order", "en"),  # round-90
+              ("family-pension-tax-calculator", "Tax on a family pension"), ("which-itr-form", "Which ITR form?"),
               ("family-return-tracker", "Track each family member’s return"),
               ("inherited-gifted-asset-cost-finder", "Inherited a house, gold or shares? Its cost and holding date", "en"),  # round-65 inherited-gifted-asset-cost-finder
               ("family-emergency-tax-file", "A where-everything-is file for the rest of the family", "en"),  # round-66 family-emergency-tax-file

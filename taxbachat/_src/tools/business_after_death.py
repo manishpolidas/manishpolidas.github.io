@@ -67,7 +67,8 @@ def tools(ui):
         example={"dod": "2026-09-15", "bz": "me", "prev": "yes", "aud": "no", "tds": "yes", "est": "1500000", "owe": "240000", "sold": "0"},
         empty="Enter the date they passed away. The rest can wait.",
         out_title="What needs doing, and the limit",
-        next=[("tax-after-a-death", "Work out the final return"),
+        next=[("death-in-family-path", "The whole list: what to do after a death, in order", "en"),  # round-90
+              ("tax-after-a-death", "Work out the final return"),
               ("closed-business-receipts-tax-calculator", "Money that comes in after the business has stopped", "en"),
               ("closing-a-firm-tax-checklist", "If the business is closing: the tax steps", "en"),
               ("who-signs-the-return", "Who can sign the return", "en")],

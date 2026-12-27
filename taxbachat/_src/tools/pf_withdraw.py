@@ -57,6 +57,7 @@ def tools(ui):
         out_title="What you can take out",
         small="Information, not advice. Not connected with EPFO or the government. EPFO decides each claim.",
         next=[("epf-withdrawal-tax-calculator", "Is the withdrawal taxed? TDS and tax"),
+              ("job-loss-path", "Lost your job? How long your money will last", "en"),  # round-90
               ("epf-passbook-reconciler", "Check your passbook balance", "en"),
               ("fd-break-or-loan-calculator", "Break an FD or take a loan instead", "en")],
         assume="Uses the rule as the Press Information Bureau described it on 31 October 2026: 12 months of membership, up to 75% out, 25% "

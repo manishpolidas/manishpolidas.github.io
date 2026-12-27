@@ -110,7 +110,8 @@ def tools(ui):
                  "No. 130 and confirm with a tax professional."),
             ])),
         ],
-        next=[("full-and-final-settlement-calculator", "Work out your full and final settlement"),
+        next=[("job-loss-path", "Lost your job? How long your money will last", "en"),  # round-90
+              ("full-and-final-settlement-calculator", "Work out your full and final settlement"),
               ("gratuity-calculator", "Gratuity and its tax-free part"),
               ("leave-encashment-calculator", "Leave encashment and its tax-free part"),
               ("two-employers-tax-calculator", "Tax with two employers this year"),

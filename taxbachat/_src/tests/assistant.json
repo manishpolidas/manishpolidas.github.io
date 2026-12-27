@@ -1916,6 +1916,8 @@
   {"name": "Round-89 bank-claim-after-death: Reach", "eval": "TLR(\"bank account after death without nominee\",\"bank-claim-death\",\"bank-claim-after-death\")"},
   {"name": "Round-89 nomination-planner: Reach", "eval": "TLR(\"how many nominees in bank account\",\"how-many-nominees\",\"nomination-planner\")"},
   {"name": "Round-89 loan-closure-document-delay: Reach", "eval": "TLR(\"loan paid bank not returning property papers\",\"loan-papers-late\",\"loan-closure-document-delay\")"},
-  {"name": "Round-89 credit-report-error-compensation: Reach", "eval": "TLR(\"wrong loan showing in my cibil\",\"credit-report-error\",\"credit-report-error-compensation\")"}
+  {"name": "Round-89 credit-report-error-compensation: Reach", "eval": "TLR(\"wrong loan showing in my cibil\",\"credit-report-error\",\"credit-report-error-compensation\")"},
+  {"name": "Round-90 death-in-family-path: Reach", "eval": "TLR(\"father died what to do now\",\"death-first-steps\",\"death-in-family-path\")"},
+  {"name": "Round-90 job-loss-path: Reach", "eval": "TLR(\"i was laid off what to do\",\"lost-job-runway\",\"job-loss-path\")"}
  ]
 }

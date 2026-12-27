@@ -4036,6 +4036,20 @@ Q("credit-report-error", "misc", "There is a wrong loan in my credit report. How
   alt=["wrong loan showing in my cibil", "cibil correction kaise kare", "closed loan still showing in credit report", "credit report wrong late payment", "100 per day credit report compensation"],
   kw="credit report score cibil error dispute correction wrong loan closed bureau", s=["rbi"], ck="2026-12-27")
 # ---- END round-89 loan-closure-document-delay, credit-report-error-compensation
+# ---- BEGIN round-90 death-in-family-path, job-loss-path (tools/life_path.py; PIB 2289944 for the ESI allowance)
+Q("death-first-steps", "family", "Someone in my family has died. What should I do, and in what order?",
+  "We are sorry for your loss. Nothing about money has to be done in the first days, except urgent papers such as the doctor’s or hospital’s paper about the death. After that come the death certificate, "
+  "insurance, bank, PF, the legal heirs and the last tax return. Answer what you can and get one short list with dates.",
+  tl=["death-in-family-path", "bank-claim-after-death"],
+  alt=["father died what to do now", "what to do after death of a family member", "checklist after death in family", "papa ki death ke baad kya kare", "husband died what should i do first"],
+  kw="death died passed away family checklist steps first order what to do", s=["pib"], ck="2026-12-27")
+Q("lost-job-runway", "salary", "I lost my job. How long will my money last, and what should I do first?",
+  "Add your savings and the final dues still to come, and divide by what your home must spend in a month. Then save your papers, ask about health cover, get the settlement in writing and speak to lenders "
+  "before an EMI is missed. The page works out the months and gives a 30-day list.",
+  tl=["job-loss-path", "full-and-final-settlement-calculator"],
+  alt=["laid off what to do", "how long will my savings last without a job", "job loss checklist", "naukri chali gayi kya kare", "got fired what next money"],
+  kw="lost job laid off layoff fired retrenched unemployed savings months runway emi", s=["pib"], ck="2026-12-27")
+# ---- END round-90 death-in-family-path, job-loss-path
 
 def _curly(x):
     if isinstance(x, str):

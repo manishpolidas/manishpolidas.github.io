@@ -1,0 +1,20 @@
+{
+ "page": "health-deduction-proof-checker/",
+ "fn": "health-deduction-proof-checker",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter each premium"}},
+  {"name": "Example: 60,000 for 3 years from after 1 April is 4 tax years, 15,000 each; check-up 6,000 cash, 5,000 allowed; father's bills 40,000; mother's 15,000 in cash fails. 15,000 + 5,000 + 40,000 = 60,000. Not in cash, parents reach 50,000: 10,000 more. Income 10,00,000, 20% x 1.04 on 60,000 = 12,480",
+   "in": {"kind_1": "prem", "who_1": "fam", "amt_1": "60000", "mode_1": "bank", "age_1": "38", "yrs_1": "3", "start_1": "mid", "kind_2": "chk", "who_2": "me", "amt_2": "6000", "mode_2": "cash", "age_2": "38", "kind_3": "med", "who_3": "fa", "amt_3": "40000", "mode_3": "bank", "age_3": "70", "kind_4": "med", "who_4": "mo", "amt_4": "15000", "mode_4": "cash", "age_4": "66", "inc": "1000000", "age": "38"},
+   "expect": {"n.a1": 15000, "n.a2": 5000, "n.a3": 40000, "n.a4": 0, "n.total": 60000, "n.later": 45000, "n.lost": 16000, "n.cashGain": 10000, "n.y3": 15000, "n.saved": 12480}},
+  {"name": "Three years from 1 April: three parts of 20,000", "in": {"kind_1": "prem", "who_1": "me", "amt_1": "60000", "age_1": "38", "yrs_1": "3", "start_1": "apr"}, "expect": {"n.total": 20000, "n.y2": 20000, "n.lost": 0}},
+  {"name": "Later years use the higher limit once the person turns 60: 3 x 40,000 from 1 April, aged 58 (25,000, 25,000, 40,000)", "in": {"kind_1": "prem", "who_1": "fa", "amt_1": "120000", "age_1": "58", "yrs_1": "3", "start_1": "apr"}, "expect": {"n.total": 25000, "n.y1": 25000, "n.y2": 40000}},
+  {"name": "Premium in cash: nothing", "in": {"kind_1": "prem", "who_1": "me", "amt_1": "20000", "mode_1": "cash", "age_1": "38"}, "expect": {"n.total": 0, "n.cashGain": 20000, "verdict": "~Nothing counts"}},
+  {"name": "Check-up limit shared: 4,000 self and 4,000 mother, 5,000 in all", "in": {"kind_1": "chk", "who_1": "me", "amt_1": "4000", "mode_1": "cash", "age_1": "38", "kind_2": "chk", "who_2": "mo", "amt_2": "4000", "age_2": "66"}, "expect": {"n.a1": 4000, "n.a2": 1000, "n.total": 5000}},
+  {"name": "Check-up has no room once the premium fills 25,000", "in": {"kind_1": "prem", "who_1": "me", "amt_1": "25000", "age_1": "38", "kind_2": "chk", "who_2": "me", "amt_2": "3000", "age_2": "38"}, "expect": {"n.total": 25000, "n.a2": 0}},
+  {"name": "Mother is on both parents' policy, so her bills fail; the premium counts", "in": {"kind_1": "prem", "who_1": "par", "amt_1": "30000", "age_1": "70", "kind_2": "med", "who_2": "mo", "amt_2": "15000", "age_2": "66"}, "expect": {"n.a1": 30000, "n.a2": 0, "n.total": 30000}},
+  {"name": "Father insured, mother not: 30,000 premium + 30,000 bills, held to 50,000 (126(4))", "in": {"kind_1": "prem", "who_1": "fa", "amt_1": "30000", "age_1": "70", "kind_2": "med", "who_2": "mo", "amt_2": "30000", "age_2": "66"}, "expect": {"n.a1": 30000, "n.a2": 20000, "n.total": 50000}},
+  {"name": "Young self premium 40,000 (limit 25,000) and uninsured senior spouse's bills 20,000: 45,000", "in": {"kind_1": "prem", "who_1": "me", "amt_1": "40000", "age_1": "55", "kind_2": "med", "who_2": "sp", "amt_2": "20000", "age_2": "61"}, "expect": {"n.a1": 25000, "n.a2": 20000, "n.total": 45000}},
+  {"name": "Bills under 60, for a policy holder by tick, and a parent-in-law's premium: all fail", "in": {"kind_1": "med", "who_1": "fa", "amt_1": "10000", "age_1": "59", "kind_2": "med", "who_2": "mo", "amt_2": "10000", "age_2": "70", "ins_2": true, "kind_3": "prem", "who_3": "oth", "amt_3": "10000", "age_3": "70"}, "expect": {"n.total": 0, "n.lost": 30000}},
+  {"name": "CGHS for a parent fails; for a senior self it stays at 25,000", "in": {"kind_1": "cghs", "who_1": "mo", "amt_1": "9000", "age_1": "70", "kind_2": "cghs", "who_2": "me", "amt_2": "30000", "age_2": "62"}, "expect": {"n.a1": 0, "n.a2": 25000}}
+ ]
+}

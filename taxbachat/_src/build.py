@@ -2108,6 +2108,12 @@ GUIDE_CALC.update({
     "superannuation-fund-payouts": ("superannuation-payout-checker", "whether your superannuation payout is taxed"),
 })
 # ---- END round-73 commuted-pension-calculator, superannuation-payout-checker
+# ---- BEGIN round-74 health-deduction-proof-checker (GUIDE_CALC additions: section 126 of the 2025 Act, old 80D)
+GUIDE_CALC.update({
+    "preventive-health-check-up": ("health-deduction-proof-checker", "whether your check-up and other health payments count"),
+    "medical-bills-of-an-uninsured-senior": ("health-deduction-proof-checker", "whether a senior's medical bills count"),
+})
+# ---- END round-74 health-deduction-proof-checker
 
 
 def guide_calc(b):

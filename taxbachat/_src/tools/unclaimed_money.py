@@ -109,7 +109,7 @@ def tools(ui):
             ("Nobody needs to pay an agent to search", ui.bullets([  # round-92 E25
                 "You can search on the official sites yourself.",
                 "The government says there is no charge to file a claim with the IEPF Authority, no fee to claim insurance money, and "
-                "no fee for provident fund services. A bank may not charge you to restart an inactive account.",
+                "no fee for provident fund services. Commercial banks may not charge you to restart an inactive account.",
                 "Some papers can still cost money, such as stamp paper or a court certificate.",
                 "Never give anyone an OTP, a password or a share of the money to “release” it. If a stranger calls about "
                 "forgotten money, end the call and search the official site yourself.",

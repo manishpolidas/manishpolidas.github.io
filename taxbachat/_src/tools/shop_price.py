@@ -62,7 +62,8 @@ def tools(ui):
         rbar=True,
         next=[("gst-calculator", "Add GST to a price or take it out"), ("gst-composition-calculator", "Composition scheme or regular GST?"),
               ("ecommerce-seller-tds-reconciler", "Sell online? Match the tax the platform cut", "en"),
-              ("gig-worker-earnings-calculator", "Deliver or drive too? Your real hourly pay", "en")],
+              ("gig-worker-earnings-calculator", "Deliver or drive too? Your real hourly pay", "en"),
+              ("shop-start-path", "Opening a shop? What to register for, and when", "en")],   # round-91
         assume="Assumes every unit sells at this price and none comes back. Margin is worked on the price before GST. If you claim back "
                "GST, enter costs and fees without it; if you can’t, enter them with it.",
         small="Information, not advice. Not connected with any platform. Every cost, fee and GST rate here is the one you typed.",

@@ -66,7 +66,8 @@ def tools(ui):
         out_title="Your class",
         next=[("msme-payment-tracker", "Buying from small suppliers? Track each bill"),
               ("business-limits-meter", "Your tax audit, books and GST limits"),
-              ("freelancer-invoice-maker", "Make an invoice", "en")],
+              ("freelancer-invoice-maker", "Make an invoice", "en"),
+              ("shop-start-path", "Opening a shop? What to register for, and when", "en")],   # round-91
         assume="Uses the limits in force since 1 April 2025. Exports are left out of turnover. Your Udyam certificate decides, not this page.",
         small="Information, not advice. Benefits have their own conditions. Check before you count on one.",
         sections=[

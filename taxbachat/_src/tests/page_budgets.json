@@ -1,15 +1,15 @@
 {
  "files": {
   "ask/index.html": {
-   "raw": 472064,
-   "gz": 146432
+   "raw": 476160,
+   "gz": 148480
   },
   "calculators/index.html": {
-   "raw": 392192,
-   "gz": 111616
+   "raw": 398336,
+   "gz": 113664
   },
   "index.html": {
-   "raw": 365568,
+   "raw": 366592,
    "gz": 71680
   },
   "tax-saving-plan/index.html": {
@@ -17,7 +17,7 @@
    "gz": 56320
   },
   "whats-new/index.html": {
-   "raw": 155648,
+   "raw": 157696,
    "gz": 46080
   },
   "hi/income-heads-finder/index.html": {
@@ -297,18 +297,18 @@
  },
  "pages": {
   "./": {
-   "raw": 472064,
+   "raw": 473088,
    "gz": 107520,
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 747520,
-   "gz": 238592,
+   "raw": 752640,
+   "gz": 239616,
    "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
   },
   "calculators/": {
-   "raw": 454656,
-   "gz": 133120,
+   "raw": 460800,
+   "gz": 135168,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
   "hi/additional-depreciation-on-new-machinery/": {
@@ -582,8 +582,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/hra-calculator/": {
-   "raw": 891904,
-   "gz": 211968,
+   "raw": 896000,
+   "gz": 212992,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/in-hand-salary-calculator/": {
@@ -602,8 +602,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/income-tax-calculator/": {
-   "raw": 951296,
-   "gz": 226304,
+   "raw": 953344,
+   "gz": 227328,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/intimation-143-1-checker/": {
@@ -757,8 +757,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/payroll-investment-declaration/": {
-   "raw": 914432,
-   "gz": 217088,
+   "raw": 929792,
+   "gz": 222208,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/payslip-checker/": {
@@ -1157,8 +1157,8 @@
    "why": "every break with an amount (tb-data b, about 65 KB) and the search list (about 53 KB); the plan is worked out in the browser"
   },
   "whats-new/": {
-   "raw": 211968,
-   "gz": 64512,
+   "raw": 214016,
+   "gz": 65536,
    "why": "set by --update: say why this page is heavier than its class"
   }
  },

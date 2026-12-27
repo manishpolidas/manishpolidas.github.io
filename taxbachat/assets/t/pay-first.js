@@ -5,7 +5,9 @@
   var gone = function (iso) { return !!(TB.daysLeft && TB.daysLeft(iso) < 0); };
   var LATE = "a late return is possible until 31 December 2027, with a fee of ₹1,000, or ₹5,000 if your income is over ₹5 lakh";
 
-  TB.tool({
+  // Round 90: a life-path page borrows this sum, so away from its own page the script only registers it.
+  var own = document.querySelector('#tf[data-tool="first-job-tax-calculator"]');
+  (own || !document.getElementById("tf") ? TB.tool : function (c) { TB.calc["first-job-tax-calculator"] = c.calc; })({
     calc: function (v) {
       if (!v.ctc) return { empty: true, emptySub: "Enter your yearly CTC from the offer letter." };
       var o = P.opts(v);

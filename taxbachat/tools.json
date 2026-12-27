@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 459,
+ "count": 465,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2328,6 +2328,35 @@
    "empty": "Choose your statement CSV, paste it, or try the example."
   },
   {
+   "slug": "home-purchase-path",
+   "name": "Buying a home: cash you need and steps in order",
+   "group": "money",
+   "blurb": "The full cost of a home with stamp duty and GST, how much must come from your own pocket, and what to do in order.",
+   "url": "https://manishpolidas.github.io/taxbachat/home-purchase-path/",
+   "keywords": [
+    "buying a flat",
+    "buying a house checklist",
+    "total cost of buying a flat",
+    "home buying steps",
+    "down payment needed",
+    "first home buyer india",
+    "flat kharidne ka kharcha",
+    "ghar kharidna",
+    "hidden cost of buying a house",
+    "cash needed to buy a house"
+   ],
+   "example": {
+    "sign": "2027-01-15",
+    "price": "8000000",
+    "state": "7",
+    "gst": "5",
+    "sav": "2500000",
+    "loan": "6000000",
+    "bld": "true"
+   },
+   "empty": "Enter the date you plan to book or sign."
+  },
+  {
    "slug": "debt-payoff-planner",
    "name": "Debt payoff planner: which loan to close first",
    "group": "money",
@@ -2516,7 +2545,10 @@
     "196(2)",
     "book gains",
     "march",
-    "rebate"
+    "rebate",
+    "sell shares before 31 march to save tax",
+    "how many units to sell",
+    "last trading day"
    ],
    "example": {
     "inc": "250000",
@@ -2527,6 +2559,7 @@
     "kd_1": "lt112a",
     "ug_1": "500000",
     "vl_1": "1100000",
+    "un_1": "1000",
     "cp": "0.25"
    },
    "empty": "Enter your other income to see your tax-free room."
@@ -2966,6 +2999,34 @@
     "regime": "new"
    },
    "empty": "Enter your CTC and the month you joined."
+  },
+  {
+   "slug": "first-job-path",
+   "name": "First job: what to do, month by month",
+   "group": "salary",
+   "blurb": "Got your first job? See about how much will reach your bank each month, and a short dated list: offer letter, PF, tax, rent, savings and your first return.",
+   "url": "https://manishpolidas.github.io/taxbachat/first-job-path/",
+   "keywords": [
+    "got first job what to do",
+    "first job checklist",
+    "first salary what to do",
+    "fresher joining checklist",
+    "new job money tips",
+    "what to do with first salary",
+    "pehli naukri kya kare",
+    "first job pf uan tax",
+    "offer letter take home fresher",
+    "moving to a new city for job"
+   ],
+   "example": {
+    "start": "2027-01-04",
+    "ctc": "600000",
+    "state": "KA",
+    "city": "metro",
+    "rent": "12000",
+    "loan": "true"
+   },
+   "empty": "Enter the day you start."
   },
   {
    "slug": "minimum-wage-checker",
@@ -3462,7 +3523,9 @@
     "employer declaration",
     "january proofs",
     "hra proof",
-    "lta"
+    "lta",
+    "form 124",
+    "proof submission"
    ],
    "example": {
     "salary": "1800000",
@@ -3806,6 +3869,35 @@
     "regime": "new"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "new-baby-path",
+   "name": "New baby: money things to do, and when",
+   "group": "family",
+   "blurb": "New baby, or one on the way? A short dated list: leave, birth certificate, health cover, nominees, savings accounts, and what to put aside each month.",
+   "url": "https://manishpolidas.github.io/taxbachat/new-baby-path/",
+   "keywords": [
+    "had a baby what to do money",
+    "new baby financial checklist",
+    "newborn investment plan india",
+    "baby born what documents",
+    "add newborn to health insurance",
+    "savings for new born baby",
+    "bachcha hua kya kare paise",
+    "child plan from birth",
+    "maternity leave pay",
+    "best account for baby girl"
+   ],
+   "example": {
+    "born": "2026-12-20",
+    "who": "girl",
+    "kind": "ug",
+    "goal": "1000000",
+    "inc": "80000",
+    "job": "true",
+    "hc": "true"
+   },
+   "empty": "Enter the date of birth, or the due date."
   },
   {
    "slug": "property-buyer-checklist",
@@ -7295,6 +7387,37 @@
    "empty": "Enter your average salary and your leave to see the result."
   },
   {
+   "slug": "job-loss-path",
+   "name": "Lost your job: how long will your money last?",
+   "group": "salary",
+   "blurb": "See how many months your savings and final dues will last, and what to do in the next 30 days: dues, health cover, EMIs and PF.",
+   "url": "https://manishpolidas.github.io/taxbachat/job-loss-path/",
+   "keywords": [
+    "lost my job what to do",
+    "laid off india",
+    "how long will my savings last",
+    "job loss checklist",
+    "layoff money plan",
+    "runway calculator",
+    "fired from job what next",
+    "naukri chali gayi kya kare",
+    "unemployment allowance esic",
+    "emi after job loss",
+    "savings runway months"
+   ],
+   "example": {
+    "last": "2026-12-31",
+    "how": "laid",
+    "sav": "300000",
+    "dues": "150000",
+    "spend": "60000",
+    "hc": "true",
+    "pf": "true",
+    "loan": "true"
+   },
+   "empty": "Enter your last working day."
+  },
+  {
    "slug": "tcs-calculator",
    "name": "TCS calculator",
    "group": "money",
@@ -7594,6 +7717,36 @@
     "g_reg": "new"
    },
    "empty": "Enter what the property earned this year."
+  },
+  {
+   "slug": "retirement-path",
+   "name": "Retiring soon: what you will get and what to do",
+   "group": "salary",
+   "blurb": "Gratuity, leave pay and PF after tax, what that means a month, and a dated list from six months before you retire.",
+   "url": "https://manishpolidas.github.io/taxbachat/retirement-path/",
+   "keywords": [
+    "retiring next year",
+    "retirement checklist",
+    "what will i get when i retire",
+    "retirement benefits india",
+    "gratuity leave encashment pf on retirement",
+    "retirement planning steps",
+    "retirement money after tax",
+    "retire hone par kitna paisa milega",
+    "before retirement what to do",
+    "superannuation benefits"
+   ],
+   "example": {
+    "last": "2027-03-31",
+    "basic": "52000",
+    "yrs": "25",
+    "leave": "240",
+    "pf": "3000000",
+    "pen": "8000",
+    "hc": "true",
+    "s60": "true"
+   },
+   "empty": "Enter your last working day."
   },
   {
    "slug": "tax-demand-interest-calculator",
@@ -13506,6 +13659,34 @@
     "cost": "20000000"
    },
    "empty": "Choose the work you do for the group."
+  },
+  {
+   "slug": "death-in-family-path",
+   "name": "After a death in the family: what to do",
+   "group": "family",
+   "blurb": "Someone in the family has died. A short, gentle list of what to do and when: bank, PF, insurance, heirs, business and the last tax return.",
+   "url": "https://manishpolidas.github.io/taxbachat/death-in-family-path/",
+   "keywords": [
+    "father died what to do",
+    "someone died what do i do now",
+    "after death checklist india",
+    "documents after death",
+    "death in family money",
+    "husband died what to claim",
+    "papa ki death ke baad kya kare",
+    "things to do when someone dies",
+    "death claim checklist",
+    "legal heir steps"
+   ],
+   "example": {
+    "dod": "2026-12-05",
+    "rel": "child",
+    "will": "no",
+    "bank": "true",
+    "job": "true",
+    "ins": "true"
+   },
+   "empty": "Enter the date they passed away. The rest can wait."
   },
   {
    "slug": "crypto-tax-calculator",

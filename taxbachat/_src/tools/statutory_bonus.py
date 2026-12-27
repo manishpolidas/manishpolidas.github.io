@@ -56,6 +56,7 @@ def tools(ui):
         rbar=True,
         next=[("bonus-tax-calculator", "See the tax on your bonus"),
               ("overtime-and-per-day-salary-calculator", "Work out overtime or a leave cut", "en"),
+              ("minimum-wage-checker", "Check if you are paid below the minimum wage", "en"),  # round-87 minimum-wage-checker
               ("household-budget-planner", "Plan where the bonus goes", "en")],
         assume="Wages for the year are your monthly wages × 12, cut for the days you did not work. The least bonus is one-twelfth (8.33%) of "
                "that and the most is 20%. Whether your employer’s profits call for more than the least can’t be worked out here.",

@@ -1,0 +1,23 @@
+{
+ "page": "minimum-wage-checker/",
+ "fn": "minimum-wage-checker",
+ "tol": 0.005,
+ "cases": [
+  {"name": "Nothing typed", "in": {}, "expect": {"empty": true, "emptySub": "~minimum wage"}},
+  {"name": "No pay typed", "in": {"rate": 500, "days": 26}, "expect": {"empty": true, "emptySub": "~own pay"}},
+  {"name": "Page example: 500 × 26 = 13,000; less 10,000 = 3,000; × 6 = 18,000", "in": {"rate": 500, "rper": "d", "wage": 10000, "wper": "m", "days": 26, "months": 6}, "expect": {"n.min": 13000, "n.got": 10000, "n.gap": 3000, "n.total": 18000, "n.state": "short", "n.letter": "~₹18,000"}},
+  {"name": "Edge: exactly the minimum is not below", "in": {"rate": 500, "rper": "d", "wage": 13000, "wper": "m", "days": 26}, "expect": {"n.gap": 0, "n.state": "ok", "n.letter": "", "sub": "~exactly"}},
+  {"name": "Edge: one rupee below", "in": {"rate": 500, "rper": "d", "wage": 12999, "wper": "m", "days": 26}, "expect": {"n.gap": 1, "n.total": 1, "n.state": "short"}},
+  {"name": "PIB 2024 pair: 783 × 26 = 20,358", "in": {"rate": 783, "rper": "d", "wage": 20358, "wper": "m", "days": 26}, "expect": {"n.min": 20358, "n.gap": 0}},
+  {"name": "Hourly pay: 50 × 8 × 26 = 10,400 against 450 × 26 = 11,700", "in": {"rate": 450, "rper": "d", "wage": 50, "wper": "h", "days": 26, "hours": 8}, "expect": {"n.min": 11700, "n.got": 10400, "n.gap": 1300}},
+  {"name": "Monthly rate, daily pay on 30 days: 400 × 30 = 12,000 against 11,500", "in": {"rate": 11500, "rper": "m", "wage": 400, "wper": "d", "days": 30}, "expect": {"n.got": 12000, "n.gap": -500, "n.state": "ok"}},
+  {"name": "Allowances decide: basic 10,000, allowances 4,000; minimum 13,000", "in": {"rate": 13000, "rper": "m", "wage": 10000, "wper": "m", "allow": 4000, "days": 26}, "expect": {"n.back": 0, "n.gap": 3000, "n.all": 14000, "n.total": 0, "n.state": "depends", "n.letter": ""}},
+  {"name": "Allowances above half: 12,000 − 9,000 = 3,000 added back; 6,000 + 3,000 = 9,000 meets 9,000", "in": {"rate": 9000, "rper": "m", "wage": 6000, "wper": "m", "allow": 12000, "days": 26}, "expect": {"n.back": 3000, "n.got": 9000, "n.state": "ok"}},
+  {"name": "Edge: allowances exactly half add nothing", "in": {"rate": 9000, "rper": "m", "wage": 6000, "wper": "m", "allow": 6000, "days": 26}, "expect": {"n.back": 0, "n.got": 6000, "n.state": "depends"}},
+  {"name": "Short even with allowances: 13,000 − 12,000 = 1,000 at least, 3,000 at most", "in": {"rate": 13000, "rper": "m", "wage": 10000, "wper": "m", "allow": 2000, "days": 26, "months": 2}, "expect": {"n.gap": 3000, "n.least": 2000, "n.total": 6000, "n.state": "short", "sub": "~Even with all"}},
+  {"name": "36 months: no late note", "in": {"rate": 500, "rper": "d", "wage": 10000, "wper": "m", "days": 26, "months": 36}, "expect": {"n.total": 108000, "notes.length": 1}},
+  {"name": "37 months: three-year note", "in": {"rate": 500, "rper": "d", "wage": 10000, "wper": "m", "days": 26, "months": 37}, "expect": {"n.total": 111000, "notes.length": 2}},
+  {"name": "Letter names the central list, kind and zone", "in": {"rate": 500, "rper": "d", "wage": 10000, "wper": "m", "days": 26, "who": "c", "cat": "Skilled", "area": "2"}, "expect": {"n.letter": "~(skilled, zone 2) is ₹500 a day, as per the Central"}},
+  {"name": "Too many days", "in": {"rate": 500, "wage": 10000, "days": 32}, "expect": {"empty": true, "emptySub": "~1 to 31"}}
+ ]
+}

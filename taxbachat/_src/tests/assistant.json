@@ -1840,6 +1840,7 @@
   {"name": "Round-86 health-claim-shortfall-calculator: Reach", "eval": "TLR(\"insurance paid less than bill\",\"health-claim-cut\",\"health-claim-shortfall-calculator\")"},
   {"name": "Round-86 insurance-surrender-or-continue-calculator: Reach", "eval": "TLR(\"lic policy band kare ya nahi\",\"stop-life-policy\",\"insurance-surrender-or-continue-calculator\")"},
   {"name": "Round-87 stamp-duty-registration-calculator: Reach", "eval": "TLR(\"registry charges for my flat\",\"registry-charges\",\"stamp-duty-registration-calculator\")"},
-  {"name": "Round-87 udyam-msme-category-checker: Reach", "eval": "TLR(\"am i micro or small enterprise\",\"msme-class\",\"udyam-msme-category-checker\")"}
+  {"name": "Round-87 udyam-msme-category-checker: Reach", "eval": "TLR(\"am i micro or small enterprise\",\"msme-class\",\"udyam-msme-category-checker\")"},
+  {"name": "Round-87 minimum-wage-checker: Reach", "eval": "TLR(\"paid less than minimum wage\",\"below-minimum-wage\",\"minimum-wage-checker\")"}
  ]
 }

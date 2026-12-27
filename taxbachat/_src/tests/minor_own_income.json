@@ -1,0 +1,29 @@
+{
+ "page": "minor-disabled-or-talent-income-checker/",
+ "fn": "minor-disabled-or-talent-income-checker",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing entered", "in": {"c_int": ""}, "expect": {"empty": true, "emptySub": "~Enter at least one"}},
+  {"name": "Example: acting 3,00,000 is the child's (nil tax); interest 20,000 + 50,000 to Parent 1 at 20,00,000, new regime: 70,000 x 25% x 1.04 = 18,200",
+   "in": {"age": "minor", "dis": "no", "c_skill": "300000", "c_ownint": "20000", "c_int": "50000", "par": "together", "p1inc": "2000000", "p1reg": "new", "p2inc": "800000", "p2reg": "new"},
+   "expect": {"n.clubbed": 70000, "n.exempt": 0, "n.parent": "p1", "n.extra": 18200, "n.own": 300000, "n.childTax": 0}},
+  {"name": "Same child with a section 154 disability: nothing clubbed", "in": {"dis": "cert", "c_skill": "300000", "c_int": "70000", "par": "together", "p1inc": "2000000"},
+   "expect": {"n.clubbed": 0, "n.extra": 0, "n.own": 370000, "n.parent": "none"}},
+  {"name": "Disability not certified: exception not applied", "in": {"dis": "uncert", "c_int": "70000", "par": "together", "p1inc": "2000000", "p1reg": "new"}, "expect": {"n.clubbed": 70000, "n.extra": 18200}},
+  {"name": "Divorced, the lower earner maintains the child, old regime at 12,00,000: 10,000 - 1,500 = 8,500 x 30% x 1.04 = 2,652",
+   "in": {"c_int": "10000", "par": "divorced", "keep": "p2", "p1inc": "3000000", "p2inc": "1200000", "p2reg": "old"},
+   "expect": {"n.parent": "p2", "n.exempt": 1500, "n.clubbed": 8500, "n.extra": 2652}},
+  {"name": "Separated but not divorced: the marriage subsists, so the higher earner, whoever maintains the child",
+   "in": {"c_int": "70000", "par": "apart", "keep": "p2", "p1inc": "2000000", "p1reg": "new", "p2inc": "1200000"}, "expect": {"n.parent": "p1", "n.extra": 18200}},
+  {"name": "Clubbed with Parent 2 in an earlier year: stays there", "in": {"c_int": "70000", "par": "together", "prev": "p2", "p1inc": "3000000", "p2inc": "2000000", "p2reg": "new"},
+   "expect": {"n.parent": "p2", "n.extra": 18200}},
+  {"name": "House given by Parent 2: rent 70,000 is Parent 2's under 25(a), even with a disability", "in": {"dis": "cert", "c_rent": "70000", "rentby": "p2", "par": "together", "p1inc": "3000000", "p2inc": "2000000", "p2reg": "new"},
+   "expect": {"n.deemed": 70000, "n.clubbed": 0, "n.extra": 18200, "n.own": 0}},
+  {"name": "Same house, married minor daughter: outside 25(a), so 99(1)(c), higher earner Parent 1 at 30%: 70,000 x 30% x 1.04 = 21,840",
+   "in": {"wed": true, "c_rent": "70000", "rentby": "p2", "par": "together", "p1inc": "3000000", "p1reg": "new", "p2inc": "2000000"},
+   "expect": {"n.deemed": 0, "n.clubbed": 70000, "n.parent": "p1", "n.extra": 21840}},
+  {"name": "Old regime, 1,000 of interest: covered by the exclusion", "in": {"c_int": "1000", "par": "one", "p1inc": "1200000", "p1reg": "old"}, "expect": {"n.exempt": 1000, "n.clubbed": 0, "n.extra": 0, "verdict": "~exclusion covers it"}},
+  {"name": "18 or older", "in": {"age": "adult", "c_int": "70000", "par": "together", "p1inc": "2000000"}, "expect": {"n.clubbed": 0, "n.own": 70000}},
+  {"name": "No parent living", "in": {"c_int": "70000", "par": "none"}, "expect": {"n.clubbed": 0, "n.own": 70000}}
+ ]
+}

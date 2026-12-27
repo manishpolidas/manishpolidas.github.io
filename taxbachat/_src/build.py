@@ -2108,6 +2108,11 @@ GUIDE_CALC.update({
     "superannuation-fund-payouts": ("superannuation-payout-checker", "whether your superannuation payout is taxed"),
 })
 # ---- END round-73 commuted-pension-calculator, superannuation-payout-checker
+# ---- BEGIN round-74 minor-disabled-or-talent-income-checker (GUIDE_CALC addition, section 99(1)(c)(iii), old 64(1A))
+GUIDE_CALC_SKIP.pop("minor-child-with-disability", None)
+GUIDE_RELATED.pop("minor-child-with-disability", None)
+GUIDE_CALC.update({"minor-child-with-disability": ("minor-disabled-or-talent-income-checker", "whose income it is, and the tax")})
+# ---- END round-74 minor-disabled-or-talent-income-checker
 
 
 def guide_calc(b):

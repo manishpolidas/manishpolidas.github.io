@@ -1,0 +1,21 @@
+{
+ "page": "divorce-separation-asset-income-checker/",
+ "fn": "divorce-separation-asset-income-checker",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing entered", "in": {"inc": ""}, "expect": {"empty": true, "emptySub": "~Enter what the asset earned"}},
+  {"name": "Divorced, no divorce date", "in": {"inc": "70000", "tdate": "2020-05-01", "st": "divorced", "ddate": ""}, "expect": {"empty": true, "emptySub": "~date of the divorce"}},
+  {"name": "Living apart, no agreement: still clubbed. 20,00,000 new regime, 70,000 x 25% x 1.04 = 18,200",
+   "in": {"asset": "other", "why": "gift", "inc": "70000", "tdate": "2020-05-01", "st": "apart", "g_inc": "2000000", "g_reg": "new", "r_inc": "0"}, "expect": {"n.giver": 70000, "n.receiver": 0, "n.gTax": 18200}},
+  {"name": "Under an agreement to live apart: the receiver's", "in": {"why": "agree", "inc": "70000", "tdate": "2025-05-01", "st": "apart", "g_inc": "2000000"}, "expect": {"n.giver": 0, "n.receiver": 70000, "n.gTax": 0}},
+  {"name": "Full value paid: the receiver's; at 20,00,000 it costs them 18,200", "in": {"why": "full", "inc": "70000", "tdate": "2025-05-01", "st": "married", "r_inc": "2000000", "r_reg": "new"}, "expect": {"n.giver": 0, "n.rTax": 18200}},
+  {"name": "Example: divorce on 1 Oct 2026, 183 of 365 days: 3,65,000 splits 1,83,000 and 1,82,000; 1,83,000 x 25% x 1.04 = 47,580",
+   "in": {"asset": "other", "why": "gift", "inc": "365000", "tdate": "2022-06-15", "st": "divorced", "ddate": "2026-10-01", "g_inc": "2000000", "g_reg": "new", "r_inc": "0", "r_reg": "new"},
+   "expect": {"n.preDays": 183, "n.days": 365, "n.giver": 183000, "n.receiver": 182000, "n.gTax": 47580, "n.rTax": 0}},
+  {"name": "Transfer on 1 Jul 2026, divorce on 1 Oct 2026: 92 of 274 days; 92,000 x 25% x 1.04 = 23,920",
+   "in": {"why": "gift", "inc": "274000", "tdate": "2026-07-01", "st": "divorced", "ddate": "2026-10-01", "g_inc": "2000000", "g_reg": "new"}, "expect": {"n.days": 274, "n.preDays": 92, "n.giver": 92000, "n.gTax": 23920}},
+  {"name": "Exact amount before the divorce typed", "in": {"why": "part", "inc": "100000", "exact": true, "preinc": "70000", "tdate": "2022-06-15", "st": "divorced", "ddate": "2026-10-01", "g_inc": "2000000", "g_reg": "new"}, "expect": {"n.giver": 70000, "n.receiver": 30000, "n.gTax": 18200}},
+  {"name": "Divorced in an earlier year", "in": {"why": "gift", "inc": "70000", "tdate": "2020-05-01", "st": "divorced", "ddate": "2024-01-10", "g_inc": "2000000"}, "expect": {"n.giver": 0, "n.receiver": 70000}},
+  {"name": "House transferred after the divorce", "in": {"asset": "house", "why": "gift", "inc": "70000", "tdate": "2026-11-01", "st": "divorced", "ddate": "2026-10-01", "g_inc": "2000000"}, "expect": {"n.giver": 0, "n.receiver": 70000, "sub": "~on or after the divorce"}}
+ ]
+}

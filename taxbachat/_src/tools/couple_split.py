@@ -107,7 +107,8 @@ def tools(ui):
         next=[("whose-income-is-it-clubbing-checker", "Whose income is it? The clubbing checker", "en"),
               ("couple-tax-planner", "Couple tax planner: move whole items"),
               ("rent-to-parents-calculator", "Rent to parents: HRA and their tax"),
-              ("home-loan-tax-calculator", "Home loan tax benefit")],
+              ("home-loan-tax-calculator", "Home loan tax benefit"),
+              ("divorce-separation-asset-income-checker", "Separated or divorced: whose income?", "en")],  # round-74 divorce-separation-asset-income-checker
         assume="Information, not advice. Both spouses are taken as residents. The home is one you live in, bought with a "
                "loan you are both on. Splits are tried in steps of 10%. Tax comes from this site’s tax tables for tax "
                "year 2026-27, with only the items on this page; each of you is put in the regime you chose, or the cheaper "

@@ -132,7 +132,8 @@ def tools(ui):
         ],
         next=[("whose-income-is-it-clubbing-checker", "Is it really their income? Clubbing checker"),
               ("missing-tds-chaser", "TDS cut but missing from Form 26AS? Chase it"),
-              ("tax-after-a-death", "Filing for someone who has died")],
+              ("tax-after-a-death", "Filing for someone who has died"),
+              ("minor-disabled-or-talent-income-checker", "A minor child’s income: the child’s or a parent’s?", "en")],  # round-74 minor-disabled-or-talent-income-checker
         sources=[ACT, RULES], verified=VERIFIED,
     )
     return [t]

@@ -1,0 +1,205 @@
+{
+ "page": "scholarship-and-stipend-tax-checker/",
+ "fn": "scholarship-and-stipend-tax-checker",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~three questions"
+   }
+  },
+  {
+   "name": "No amount",
+   "in": {
+    "use": "study",
+    "duty": "own",
+    "paper": "award"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the scholarship"
+   }
+  },
+  {
+   "name": "Scholarship 5,00,000, TDS 50,000: tax-free, refund 50,000",
+   "in": {
+    "use": "study",
+    "duty": "own",
+    "paper": "award",
+    "amt": 500000,
+    "tds": 50000
+   },
+   "expect": {
+    "n.status": "free",
+    "n.tax0": 0,
+    "n.file": "refund",
+    "n.back": 50000
+   }
+  },
+  {
+   "name": "Same with no paper: still looks tax-free, ask for a letter",
+   "in": {
+    "use": "study",
+    "duty": "own",
+    "paper": "none",
+    "amt": 500000
+   },
+   "expect": {
+    "n.status": "free",
+    "n.file": "maybe",
+    "next": "~letter"
+   }
+  },
+  {
+   "name": "Internship 3,00,000, like staff, TDS 30,000: taxed as salary, nil tax, refund 30,000",
+   "in": {
+    "use": "work",
+    "duty": "staff",
+    "paper": "none",
+    "amt": 300000,
+    "tds": 30000
+   },
+   "expect": {
+    "n.status": "taxed",
+    "n.head": "salary",
+    "n.tax1": 0,
+    "n.file": "refund",
+    "n.back": 30000,
+    "n.ti1": 225000
+   }
+  },
+  {
+   "name": "Salary 4,75,000 - 75,000 = 4,00,000: not above the exemption",
+   "in": {
+    "use": "work",
+    "duty": "staff",
+    "paper": "job",
+    "amt": 475000
+   },
+   "expect": {
+    "n.ti1": 400000,
+    "n.file": "maybe"
+   }
+  },
+  {
+   "name": "Salary 4,75,010: 4,00,010 is above it",
+   "in": {
+    "use": "work",
+    "duty": "staff",
+    "paper": "job",
+    "amt": 475010
+   },
+   "expect": {
+    "n.ti1": 400010,
+    "n.file": "must"
+   }
+  },
+  {
+   "name": "Salary 13,75,000 - 75,000 = 13,00,000: 20,000 + 40,000 + 15,000 = 75,000 x 1.04 = 78,000; TDS 1,00,000, back 22,000",
+   "in": {
+    "use": "work",
+    "duty": "staff",
+    "paper": "job",
+    "amt": 1375000,
+    "tds": 100000
+   },
+   "expect": {
+    "n.tax1": 78000,
+    "n.back": 22000,
+    "n.file": "must"
+   }
+  },
+  {
+   "name": "Fee 15,00,000 less costs 2,00,000 = 13,00,000: 78,000; nothing cut, 78,000 to pay",
+   "in": {
+    "use": "work",
+    "duty": "staff",
+    "paper": "fee",
+    "amt": 1500000,
+    "cost": 200000
+   },
+   "expect": {
+    "n.head": "fee",
+    "n.tax1": 78000,
+    "n.back": -78000,
+    "next": "~advance"
+   }
+  },
+  {
+   "name": "Work, part-time, no paper: other income, no standard deduction",
+   "in": {
+    "use": "work",
+    "duty": "part",
+    "paper": "none",
+    "amt": 500000
+   },
+   "expect": {
+    "n.status": "taxed",
+    "n.head": "other",
+    "n.ti1": 500000,
+    "n.file": "must"
+   }
+  },
+  {
+   "name": "PhD with teaching, award letter: not clear; if taxed 4,44,000 is other income",
+   "in": {
+    "use": "study",
+    "duty": "part",
+    "paper": "award",
+    "amt": 444000,
+    "kind": "phd"
+   },
+   "expect": {
+    "n.status": "unclear",
+    "n.ti1": 444000,
+    "hint": "~If it is taxable, you must file"
+   }
+  },
+  {
+   "name": "Studies but a job letter and staff work: not clear",
+   "in": {
+    "use": "study",
+    "duty": "staff",
+    "paper": "job",
+    "amt": 900000
+   },
+   "expect": {
+    "n.status": "unclear",
+    "n.head": "salary"
+   }
+  },
+  {
+   "name": "Both, own research, award: not clear",
+   "in": {
+    "use": "mix",
+    "duty": "own",
+    "paper": "award",
+    "amt": 300000
+   },
+   "expect": {
+    "n.status": "unclear"
+   }
+  },
+  {
+   "name": "Tax-free scholarship beside a salary of 13,75,000: tax 78,000 without it; with 1,00,000 more, 14,00,000: 20,000 + 40,000 + 30,000 = 90,000 x 1.04 = 93,600",
+   "in": {
+    "use": "study",
+    "duty": "own",
+    "paper": "award",
+    "amt": 100000,
+    "sal": 1375000,
+    "tdso": 78000
+   },
+   "expect": {
+    "n.status": "free",
+    "n.tax0": 78000,
+    "n.tax1": 93600,
+    "n.back": 0,
+    "n.file": "must"
+   }
+  }
+ ]
+}

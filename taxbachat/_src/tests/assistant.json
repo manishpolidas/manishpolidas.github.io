@@ -1847,6 +1847,8 @@
   {"name": "Round-87 short month: Reach", "eval": "TLR(\"salary this month with unpaid leave\",\"short-month-net-pay\",\"in-hand-salary-calculator\")"},
   {"name": "Round-87 offer costs: Reach", "eval": "TLR(\"bengaluru 18 lpa vs indore 14 lpa\",\"offer-money-left\",\"compare-job-offers\")"},
   {"name": "Round-88 current policies: Reach", "eval": "TLR(\"compare term plan with my endowment policy\",\"policies-against-term\",\"life-insurance-cover-calculator\")"},
-  {"name": "Round-88 SIP pause: Reach", "eval": "TLR(\"what if i stop my sip for a year\",\"sip-pause\",\"sip-calculator\")"}
+  {"name": "Round-88 SIP pause: Reach", "eval": "TLR(\"what if i stop my sip for a year\",\"sip-pause\",\"sip-calculator\")"},
+  {"name": "Round-88 fixed-term gratuity: Reach", "eval": "TLR(\"fixed term contract gratuity\",\"fixed-term-gratuity\",\"gratuity-calculator\")"},
+  {"name": "Round-88 PF ceiling: Reach", "eval": "TLR(\"why is my pf deduction higher\",\"pf-ceiling-change\",\"epf-calculator\")"}
  ]
 }

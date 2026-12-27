@@ -249,6 +249,17 @@
    "expect": {
     "n.tint1": 0
    }
-  }
+  },
+  {"name": "Round-88 ceiling: not asked: nothing added", "in": {"basic": 360000, "age": 30, "ret": 31, "grow": 0}, "expect": {"n.cCut": 0, "html": ""}},
+  {"name": "Round-88 ceiling: 30,000, capped: own 1,800 to 3,000; EPS 1,250 to 2,083; EPF 550 to 917, so PF +1,567; pension up to 10,000/70 = 143", "in": {"basic": 360000, "age": 30, "ret": 31, "grow": 0, "cwas": "cap"}, "expect": {"n.cCut": 1200, "n.cPf": 1567, "n.cEps": 833, "n.cPenLo": 0, "n.cPenHi": 143}},
+  {"name": "Round-88 ceiling: the same with employer PF inside CTC: 2,400 less", "in": {"basic": 360000, "age": 30, "ret": 31, "grow": 0, "cwas": "cap", "cctc": true}, "expect": {"n.cCut": 2400, "n.cPf": 1567}},
+  {"name": "Round-88 ceiling: 20,000, capped: PF now on 20,000: +600; EPS 1,666 - 1,250 = 416; PF 600 + 184 = 784; pension 5,000/70 = 71", "in": {"basic": 240000, "age": 30, "ret": 31, "grow": 0, "cwas": "cap"}, "expect": {"n.cCut": 600, "n.cEps": 416, "n.cPf": 784, "n.cPenHi": 71}},
+  {"name": "Round-88 ceiling: exactly 15,000: no change", "in": {"basic": 180000, "age": 30, "ret": 31, "grow": 0, "cwas": "cap"}, "expect": {"n.cCut": 0, "n.cPf": 0, "n.cEps": 0, "html": "~changes nothing"}},
+  {"name": "Round-88 ceiling: 50,000 on full basic: same pay, 833 moves from PF to EPS", "in": {"basic": 600000, "age": 30, "ret": 31, "grow": 0, "cwas": "full"}, "expect": {"n.cCut": 0, "n.cPf": -833, "n.cEps": 833, "html": "~same pay in hand"}},
+  {"name": "Round-88 ceiling: 50,000 on full basic, not in EPS: no change", "in": {"basic": 600000, "age": 30, "ret": 31, "grow": 0, "cwas": "full", "eps": "no"}, "expect": {"n.cPf": 0, "n.cEps": 0, "html": "~changes nothing"}},
+  {"name": "Round-88 ceiling: 20,000, not in PF before: 2,400 own, 734 + 1,666 employer; pension 214 to 286", "in": {"basic": 240000, "age": 30, "ret": 31, "grow": 0, "cwas": "none"}, "expect": {"n.cCut": 2400, "n.cPf": 3134, "n.cEps": 1666, "n.cPenLo": 214, "n.cPenHi": 286}},
+  {"name": "Round-88 ceiling: exactly 25,000, not in PF before: brought in, 3,000 own", "in": {"basic": 300000, "age": 30, "ret": 31, "grow": 0, "cwas": "none"}, "expect": {"n.cCut": 3000, "n.cEps": 2083}},
+  {"name": "Round-88 ceiling: 25,001, not in PF before: not brought in", "in": {"basic": 300012, "age": 30, "ret": 31, "grow": 0, "cwas": "none"}, "expect": {"n.cCut": 0, "html": "~does not bring you into PF"}},
+  {"name": "Round-88 ceiling: aged 58: no EPS, all to PF: +2,400", "in": {"basic": 360000, "age": 58, "ret": 60, "grow": 0, "cwas": "cap"}, "expect": {"n.cEps": 0, "n.cPf": 2400, "n.cPenHi": 0}}
  ]
 }

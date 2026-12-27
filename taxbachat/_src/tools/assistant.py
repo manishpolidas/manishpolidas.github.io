@@ -3773,6 +3773,21 @@ Q("sip-pause", "invest", "What happens if I stop or skip my SIP for a year?",
   alt=["pause sip for a year", "stop sip for some months", "skip sip instalment loss", "sip band karne se kya hoga", "sip rok du to kitna nuksan"],
   kw="sip pause stop skip miss instalment year months loss difference", s=["itd"], ck="2026-12-27")
 # ---- END round-88 life-insurance-cover-calculator (current policies), sip-calculator (pause)
+# ---- BEGIN round-88 gratuity-calculator (fixed term), epf-calculator (ceiling before and after)
+from tools.schemes_retire import EPF  # noqa: E402
+Q("fixed-term-gratuity", "salary", "Do I get gratuity on a fixed-term contract of one year?",
+  "Yes, when a contract of a year or more runs to its end: the five-year wait does not apply, and part years count in proportion. For a contract under one "
+  "year it is not settled: the Code on Social Security names no one-year minimum, but government press notes say one year. The gratuity calculator shows both.",
+  tl=["gratuity-calculator", "full-and-final-settlement-calculator"],
+  alt=["fixed term contract gratuity", "contract employee 1 year gratuity", "gratuity after one year labour code", "gratuity less than 5 years contract"],
+  kw="gratuity fixed term contract one year pro rata labour code", s=["indiacode", "pib"], ck="2026-12-27")
+Q("pf-ceiling-change", "salary", f"How much more PF is cut after the new {EPF['ceil']:,} wage ceiling?",
+  f"If your PF was paid on ₹{EPF['old_ceil']:,} only and your basic is ₹{EPF['ceil']:,} or more, your own cut goes from ₹1,800 to ₹3,000 a month from {EPF['ceil_from']}. If PF was "
+  "already on your full basic, your pay in hand stays the same. How it changes the pension is not confirmed. The EPF calculator shows before and after.",
+  tl=["epf-calculator", "eps-pension-calculator"],
+  alt=[f"pf wage ceiling {EPF['ceil']} take home", f"pf limit {EPF['old_ceil']} to {EPF['ceil']} effect on salary", "why is my pf deduction higher", "new pf ceiling in hand salary"],
+  kw=f"pf epf wage ceiling {EPF['ceil']} {EPF['old_ceil']} deduction increase take home", s=["pib"], ck="2026-12-27")
+# ---- END round-88 gratuity-calculator, epf-calculator
 
 def _curly(x):
     if isinstance(x, str):

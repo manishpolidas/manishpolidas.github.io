@@ -9,6 +9,55 @@
   var yrs = function (n) { return n === 1 ? "1 year" : (Math.round(n * 10) / 10) + " years"; };
   var ageTxt = function (a) { return String(Math.round(a * 10) / 10); };
 
+  // ---- BEGIN round-88 epf-calculator (the ceiling, before and after)
+  // One month's PF at a basic of w: was "cap" (PF held to the old ceiling), "full" (PF on full basic) or "none" (not in PF).
+  // PIB 2314111: capped members move to "₹25,000 per month or the actual salary/wages, whichever is lower"; people left out
+  // only for earning above ₹15,000 are to be enrolled up to ₹25,000; the most to EPS becomes "8.33% of ₹25,000".
+  function ceilPart(w, lim, was, pens) {
+    var pfw = was === "full" ? w : Math.min(w, lim), ee = Math.round(pfw * 0.12), eps = pens ? Math.round(Math.min(w, lim) * EPS) : 0;
+    return { ee: ee, eps: eps, er: Math.max(0, ee - eps) };
+  }
+  function ceilDiff(w, was, pens, ctc) {
+    var zero = { ee: 0, eps: 0, er: 0 }, a, b;
+    if (was === "none") { a = zero; b = w > OLD && w <= CEIL ? ceilPart(w, CEIL, "cap", pens) : zero; }
+    else { a = ceilPart(w, OLD, was, pens); b = ceilPart(w, CEIL, was, pens); }
+    var d = { a: a, b: b, ee: b.ee - a.ee, eps: b.eps - a.eps, er: b.er - a.er };
+    d.cut = d.ee + (ctc ? d.er + d.eps : 0);                 // fall in monthly pay, before tax
+    d.pf = d.ee + d.er;                                      // extra into the EPF balance
+    // Pension a month for each later year of service: from nothing extra to the new ceiling's figure (not confirmed which).
+    d.penHi = pens && d.eps ? Math.round((Math.min(w, CEIL) - (was === "none" ? 0 : Math.min(w, OLD))) / 70) : 0;
+    d.penLo = pens && was === "none" && d.eps ? Math.round(Math.min(w, OLD) / 70) : 0;
+    return d;
+  }
+  function ceilHtml(d, w, was, pens, ctc) {
+    var M = T.money, h, p = [], from = D.ceil_from || "17 September 2026";
+    var way = function (n) { return n < 0 ? "−" + M(-n) : M(n); };
+    if (!d.ee && !d.eps) {
+      h = "The ₹25,000 ceiling changes nothing for you";
+      p.push(w <= OLD ? "Your basic and DA of " + M(w) + " a month is within the old " + M(OLD) + " ceiling." :
+        was === "none" ? "Your basic and DA of " + M(w) + " a month is above " + M(CEIL) + ", so the new ceiling does not bring you into PF by itself." :
+        "You are not in the pension scheme and PF is already paid on your full basic.");
+      return '<div lang="en-IN"><h3>' + h + "</h3><p>" + p[0] + "</p></div>";
+    }
+    h = d.cut ? "The new ceiling: " + M(d.cut) + " a month less in hand, " + M(d.ee + d.er + d.eps) + " more into PF and pension" :
+      "The new ceiling: the same pay in hand, but " + M(d.eps) + " a month moves from PF to pension";
+    var t = T.table({ head: ["Each month", "Before", "From " + from, "Change"], rows: [
+      ["Your PF, cut from pay", d.a.ee, d.b.ee, way(d.ee)],
+      ["Employer’s money to your PF", d.a.er, d.b.er, way(d.er)],
+      ["Employer’s money to the pension scheme", d.a.eps, d.b.eps, way(d.eps)],
+      { cls: "hi", cells: ["Total for your retirement", d.a.ee + d.a.er + d.a.eps, d.b.ee + d.b.er + d.b.eps, way(d.ee + d.er + d.eps)] }] });
+    if (d.cut) p.push(ctc ? "Your employer’s share is inside your CTC, so its rise is counted as coming out of your pay too." :
+      "This assumes your employer pays its bigger share on top. If the employer’s PF is inside your CTC, tick the box to see the bigger cut.");
+    if (d.cut) p.push("The fall in pay is before tax. Your tax may fall a little too.");
+    if (d.penHi) p.push("<b>Pension: not confirmed.</b> Each later year of service could add " + (d.penLo ? M(d.penLo) + " to " + M(d.penHi) : "up to " + M(d.penHi) + ", or nothing,") +
+      (was === "none" ? " a month to your pension from 58" : " extra a month to your pension from 58") +
+      ". It depends on whether the 2026 scheme values those years at " + M(CEIL) + " or " + M(OLD) + ". We could not read that rule, and the ÷ 70 formula is from the 1995 scheme. You also need ten years of service. Ask EPFO.");
+    if (was === "full" && pens) p.push("This assumes you were already in the pension scheme before " + from + ".");
+    if (was === "none") p.push("This applies if you were left out only because you earned more than " + M(OLD) + ", and you meet EPFO’s other conditions.");
+    return '<div lang="en-IN"><h3>' + h + "</h3>" + t + '<ul class="bullets">' + p.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>";
+  }
+  // ---- END round-88 epf-calculator
+
   TB.tool({
     calc: function (v) {
       if (!v.basic) return { empty: true, emptySub: "Enter your basic pay and DA for the year." };
@@ -88,6 +137,10 @@
         (range ? ". If your " + yrs(past) + " before " + (D.ceil_from || "17 September 2026") + " count at ₹15,000: " + T.money(low) : ""), pension]);
       else if (member) work.push(["EPS pension", "Less than 10 years in EPS (" + yrs(svc) + "): a lump sum withdrawal benefit instead", ""]);
 
+      // round-88: only when the visitor says how PF was paid before the ceiling rose
+      var was = v.cwas === "cap" || v.cwas === "full" || v.cwas === "none" ? v.cwas : "", inP = member && v.age < EPS_AGE;
+      var cd = was ? ceilDiff(W0, was, inP, !!v.cctc) : null;
+
       var head = ["Age", "Basic and DA a month", "You put in", "Employer to EPF", "To EPS", "Interest", "Balance"].concat(anyTax ? ["Taxable interest"] : []);
       var big = function (x) { return x >= 1e7 ? T.short(x) : T.money(x); };
       return {
@@ -105,15 +158,17 @@
           ["Employer’s retirement money this year", empYear],
           capEx ? ["Taxed as a perk (above ₹7.5 lakh)", capEx] : null
         ],
+        html: cd ? ceilHtml(cd, W0, was, inP, !!v.cctc) : "",
         table: { head: head, rows: rows },
         hint: hint,
         work: work,
         notes: ["EPFO declares the rate after each year: " + D.rate + "% for " + D.rate_for + ". This assumes " + T.pct(r, 2) + " every year.",
           "The wage ceiling is ₹" + CEIL.toLocaleString("en-IN") + " a month from " + (D.ceil_from || "17 September 2026") + "; this assumes it stays there.",
           "Withdraw before five years of continuous service and the payout is taxed, with TDS of 10% if it is ₹50,000 or more.",
-          member && v.age + n < EPS_AGE ? "You retire before 58: the EPS pension can start at 58, or from 50 at 4% less for each year short of 58." : ""].filter(Boolean),
+          member && v.age + n < EPS_AGE ? "You retire before 58: the EPS pension can start at 58, or from 50 at 4% less for each year short of 58. The 4% is the 1995 scheme’s figure; we could not confirm it for the 2026 scheme." : ""].filter(Boolean),
         n: { corpus: Math.round(b), own: ownT, er: erT, int: intT, eps: epsT, int1: y1.int, tot1: y1.tot, ee1: y1.ee, er1: y1.er, eps1: y1.eps,
-          pension: pension, pensionLow: low, service: svc, bonus: bonus, ps: Math.round(ps), tint: tintT, tint1: y1.tint, capEx: capEx, emp1: empYear, years: n },
+          pension: pension, pensionLow: low, service: svc, bonus: bonus, ps: Math.round(ps), tint: tintT, tint1: y1.tint, capEx: capEx, emp1: empYear, years: n,
+          cCut: cd ? cd.cut : 0, cPf: cd ? cd.pf : 0, cEps: cd ? cd.eps : 0, cPenLo: cd ? cd.penLo : 0, cPenHi: cd ? cd.penHi : 0 },
         share: "My EPF at " + ageTxt(ret) + ": about " + big(Math.round(b)) + (pension ? ", plus an EPS pension of about " + pTxt + " a month." : "."),
         csv: [head].concat(rows)
       };

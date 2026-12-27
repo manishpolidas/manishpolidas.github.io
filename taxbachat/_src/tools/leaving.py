@@ -6,7 +6,7 @@ LIB = ("t/leave-lib.js",)
 SRC_ACT = ("Income-tax Act, 2025, section 19: deductions from salaries (gratuity, leave encashment, retrenchment, VRS)",
            "https://www.incometaxindia.gov.in/w/section-19-206")
 SRC_CSS = ("Code on Social Security, 2020, chapter V: gratuity (sections 53 to 58), on India Code",
-           "https://www.indiacode.nic.in/")
+           "https://indiacode.gov.in/handle/123456789/496700")  # round-88: section 53 alone is handle 123456789/539659
 SRC_PIB = ("PIB: the four labour codes in force from 21 November 2025, including gratuity for fixed-term staff after one year",
            "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251122702601.pdf")
 SRC_WAGES = ("Code on Wages, 2019, section 17: time limit for payment of wages, on India Code",
@@ -106,7 +106,18 @@ def tools(ui):
                 "<b>No minimum for death or disablement.</b> The gratuity is paid to you or your nominee whatever your service.",
                 "Gratuity can be cut or withheld if you are dismissed for serious misconduct, or for damage you caused your employer. "
                 "That is a legal question; see a lawyer.",
-            ])),
+            ])
+             # ---- BEGIN round-88 gratuity-calculator (English on every language page)
+             + '<div lang="en-IN"><h3>Fixed-term contracts: what the law itself says</h3>' + ui.bullets([
+                 "<b>No five-year wait.</b> Section 53(1) of the Code on Social Security, 2020 says five years “shall not be necessary” when the job "
+                 "ends by “expiration of fixed term employment”.",
+                 "<b>Is one year needed?</b> Section 53 does not name a one-year minimum. Government press notes do: they say gratuity comes after one "
+                 "year of continuous service. So a contract shorter than a year is not settled.",
+                 "<b>Part years count.</b> Section 53(2) says fixed-term staff, and the family of an employee who died, are paid “on pro rata basis”.",
+                 "<b>Example.</b> Wages of ₹26,000 a month and a contract of 1 year 6 months: 26,000 × 15 ÷ 26 × 1.5 = <b>₹22,500</b>. Choose “A fixed-term "
+                 "contract ends” above to see yours."]) + "</div>"
+             # ---- END round-88 gratuity-calculator
+             ),
             ("How it is taxed", kv(ui,
                 
                 [["Government employee", "All of it"],

@@ -239,6 +239,16 @@ def _epf(ui):
                       dec=True, val=str(r)))
         + ui.opt("EPS pension",
                  fld("epsy", "Years in EPS so far", "Your service in the pension scheme, across jobs", "0", dec=True))
+        # ---- BEGIN round-88 epf-calculator: before and after the ceiling (static/t/sret-epf.js ceilDiff)
+        + '<div lang="en-IN">' + ui.opt(
+            f"What did the ₹{e['ceil']:,} ceiling change for you?",
+            ui.sel("cwas", f"Your PF before {e['ceil_from']}",
+                   [("", "Choose"), ("cap", f"Paid on ₹{e['old_ceil']:,} only"), ("full", "Paid on my full basic"),
+                    ("none", f"I was not in PF, because I earned over ₹{e['old_ceil']:,}")],
+                   f"Look at a payslip from August 2026. PF of ₹{round(e['old_ceil'] * e['ee']):,} means it was paid on ₹{e['old_ceil']:,}")
+            + ui.chk("cctc", "My employer’s PF is inside my CTC", "Then a bigger employer share also comes out of your pay"),
+            "Optional: before and after") + "</div>"
+        # ---- END round-88 epf-calculator
         + ui.opt("Tax",
                  ui.chk("noer", "My employer puts nothing into this fund", "Then the interest stays tax-free up to ₹5 lakh a year of your own contributions, not ₹2.5 lakh. Check with your payroll team")
                  + seg("regime", "Your regime", [("new", "New"), ("old", "Old")], p="regime")
@@ -296,6 +306,10 @@ def _epf(ui):
                 f"People earning up to ₹{e['ceil']:,} a month who weren’t in EPS have been brought into it. If you "
                 "joined PF after 1 September 2014 earning more than ₹15,000 and now earn more than "
                 f"₹{e['ceil']:,}, you stay out of EPS, and your employer’s whole 12% goes to EPF.",
+                # round-88
+                f"<b>Example: basic of ₹30,000, PF paid on ₹{e['old_ceil']:,} until now.</b> Your own PF goes from ₹1,800 to ₹3,000 a month, so ₹1,200 "
+                "less reaches your bank before tax. With your employer’s share, ₹2,400 more a month is saved: ₹1,567 to PF and ₹833 to the pension scheme. "
+                "Open “What did the ceiling change for you?” above for your own figures.",
             ])),
             ("Your EPS pension", ui.bullets([
                 "<b>The formula:</b> pensionable salary × years of service ÷ 70, as a monthly pension (as last notified under the 1995 scheme; check the current formula with EPFO). Pensionable "
@@ -369,6 +383,7 @@ def _epf(ui):
             ("PIB: CBT recommends 8.25% EPF interest for 2025-26 (239th meeting)", GOV + "2234502"),
             ("PIB: Cabinet approves EPFO wage ceiling of ₹25,000 a month", GOV + "2310811"),
             ("PIB: Statutory wage ceiling under EPF raised to ₹25,000 a month", GOV + "2313790"),
+            ("PIB: what the new ceiling changes for contributions, enrolment and EPS", GOV + "2314111"),  # round-88
             ("EPFO: Handbook on the Employees’ Pension Scheme",
              "https://www.epfindia.gov.in/site_docs/PDFs/EPFO_Rules-Regulations_PDFs/Handbook_EPS1995.pdf"),
             ("EPFO: frequently asked questions on pension", "https://www.epfindia.gov.in/site_en/FAQ.php"),

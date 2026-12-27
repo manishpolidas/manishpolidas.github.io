@@ -171,6 +171,7 @@ def tools(ui):
                  "cess": "7891", "net": "205170", "tds": "205170"},
         related=["claim-what-your-employer-missed", "choose-the-cheaper-regime", "check-ais-and-form-26as", "claim-a-tds-refund",
                  "hra-exemption", "section-80c", "health-insurance-80d", "nps-extra-50000"],
+        next=[("two-employers-tax-calculator", "Two forms this year? Add both and see if you must pay more", "en")],  # round-92 form-16-reader
         layout="stack",
         out_title="Your Form 16 report",
         empty="Choose your Form 16 or Form 130 PDF, or type the figures from it.",
@@ -209,7 +210,17 @@ def tools(ui):
                 "<b>We have not checked the printed layout of Form 130 against the notified form.</b> The reader looks for the words next to each figure, "
                 "so it should work on it, but check every figure it reads from a Form 130.",
                 "Section numbers have changed with the new Act (80C is now 123, 80D is 126), and the reader knows both. Other new numbers may not match: "
-                "type those figures in yourself."])),
+                "type those figures in yourself."])
+             # ---- BEGIN round-92 form-16-reader: two forms in one year (rule 215(2), Income-tax Rules, 2026, as first notified; read 2026-12-27)
+             + '<div lang="en-IN"><p><b>Changed jobs and have two forms?</b> This page reads one form at a time, so the result for one form is not your tax '
+               "for the year. Open each form here in turn. From each, note the gross salary (the three salary boxes added up) and the tax deducted. "
+               "Then type both into the " + T("two-employers-tax-calculator", "two employers tax calculator")
+             + ". It is set to tax year 2026-27. It counts the standard deduction and the lower tax slabs once, and shows whether you have more to pay.</p>"
+               "<p>Watch for double counting. Each employer gives Parts A and B for its own months, but Part C, with the salary sums, can come from each "
+               "employer or only the last one, as you choose (rule 215(2) of the Income-tax Rules, 2026, as first notified). If the second form already "
+               "includes the first employer’s pay, count that pay only once.</p></div>"
+             # ---- END round-92 form-16-reader
+             ),
             ("What this report assumes", ui.bullets([
                 "It treats house rent allowance and leave travel allowance as the exemptions the new regime takes away, and keeps other exempt "
                 "allowances in both regimes. Check yours against the break-up on the form.",

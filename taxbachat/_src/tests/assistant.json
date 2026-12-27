@@ -1940,6 +1940,8 @@
   {"name": "Round-93 physical-share-transfer-window: Reach", "eval": "TLR(\"old paper shares transfer last date\",\"old-paper-shares\",\"physical-share-transfer-window\")"},
   {"name": "Round-93 share-transmission-after-death: Reach", "eval": "TLR(\"father's shares transfer to my name\",\"shares-after-death\",\"share-transmission-after-death\")"},
   {"name": "Round-93 loan-recovery-agent-checker: Reach", "eval": "TLR(\"recovery agent calling at night\",\"recovery-agent-night\",\"loan-recovery-agent-checker\")"},
-  {"name": "Round-93 bank-mis-selling-refund: Reach", "eval": "TLR(\"bank forced insurance with loan\",\"bank-forced-insurance\",\"bank-mis-selling-refund\")"}
+  {"name": "Round-93 bank-mis-selling-refund: Reach", "eval": "TLR(\"bank forced insurance with loan\",\"bank-forced-insurance\",\"bank-mis-selling-refund\")"},
+  {"name": "Round-92 two Form 16s: Reach", "eval": "TLR(\"two form 16s, will I have to pay more\",\"two-employers\",\"two-employers-tax-calculator\")"},
+  {"name": "Round-92 low March salary: Reach", "eval": "TLR(\"why is my march salary so less\",\"tds-rest\",\"tds-rest-of-year-calculator\")"}
  ]
 }

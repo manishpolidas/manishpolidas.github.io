@@ -1,0 +1,17 @@
+{
+ "page": "let-out-coowner-rent-splitter/",
+ "fn": "let-out-coowner-rent-splitter",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing typed", "in": {}, "expect": {"empty": true}},
+  {"name": "Shares that do not add up", "in": {"rent": 40000, "rsh_1": 60, "rsh_2": 30}, "expect": {"empty": true, "emptySub": "~90%"}},
+  {"name": "An owner with figures but no share", "in": {"rent": 40000, "rsh_1": 60, "rsh_2": 40, "rint_3": 5000}, "expect": {"empty": true, "emptySub": "~every owner"}},
+  {"name": "Example: 4,80,000 less tax 20,000 = 4,60,000. 60%: 2,76,000 less 82,800 less interest 2,40,000 = loss 46,800. 40%: 1,84,000 less 55,200 = 1,28,800. Owner 1 holds 4,80,000 - 20,000 - 2,76,000 = 1,84,000 too much", "in": {"rent": 40000, "months": 12, "rsh_1": 60, "rint_1": 240000, "rmt_1": 20000, "rgot_1": 480000, "rreg_1": "old", "rsh_2": 40, "rreg_2": "new"}, "expect": {"n.av": 480000, "n.nav": 460000, "n.o1": -46800, "n.o1use": 46800, "n.o2": 128800, "n.o1extra": 184000, "n.o2extra": -184000, "n.total": 82000, "hint": "~holds"}},
+  {"name": "Equal shares, joint loan 1,50,000: each 2,40,000 - 72,000 - 75,000 = 93,000", "in": {"rent": 40000, "jint": 150000, "rsh_1": "", "rsh_2": ""}, "expect": {"n.owners": 2, "n.o1": 93000, "n.o2": 93000, "sub": "~equal shares"}},
+  {"name": "Three siblings, 33.33% each: total still the whole. 3,60,000 x 70% = 2,52,000", "in": {"rent": 30000, "rsh_1": 33.33, "rsh_2": 33.33, "rsh_3": 33.33}, "expect": {"n.o1": 84000, "n.o3": 84000, "n.total": 252000}},
+  {"name": "Old regime loss above the yearly limit: 50% of 2,40,000 = 1,20,000 - 36,000 - 4,00,000 = -3,16,000; 2,00,000 usable", "in": {"rent": 20000, "rsh_1": 50, "rint_1": 400000, "rreg_1": "old", "rsh_2": 50}, "expect": {"n.o1": -316000, "n.o1use": 200000, "n.o2": 84000, "hint": "~1,16,000 carries forward"}},
+  {"name": "New regime loss: none usable", "in": {"rent": 20000, "rsh_1": 50, "rint_1": 400000, "rreg_1": "new", "rsh_2": 50}, "expect": {"n.o1use": 0, "hint": "~new regime"}},
+  {"name": "Received amounts that do not match the rent: no settling", "in": {"rent": 40000, "rsh_1": 50, "rsh_2": 50, "rgot_1": 100000}, "expect": {"n.settle": 0, "hint": "~doesn’t add up"}},
+  {"name": "Shares not stated: warned", "in": {"rent": 40000, "deed": "no", "rsh_1": 50, "rsh_2": 50}, "expect": {"n.o1": 168000, "hint": "~association of persons"}}
+ ]
+}

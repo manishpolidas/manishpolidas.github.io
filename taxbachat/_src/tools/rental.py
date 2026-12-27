@@ -191,6 +191,7 @@ def _multi(ui):
                "A home you tick as let out cannot be self-occupied, even if it was let for a short time.",
         next=[("rent-arrears-calculator", "Tax on rent arrears received late"),  # round-64 rent-arrears-calculator
               ("letting-income-head-checker", "Is the rent house property, business or other income?", "en"),  # round-65 letting-income-head-checker
+              ("vacancy-and-unpaid-rent-checker", "A home empty or the rent unpaid? The annual value", "en"),  # round-77 rent pages
               ("unsold-property-rent-value-calculator", "Builder or dealer? Unsold flats held as stock", "en")],  # round-65 unsold-property-rent-value-calculator
         sources=[ACT, ACT_GAZ, FINACT, EFILE],
         verified=VERIFIED,

@@ -2161,6 +2161,9 @@ GUIDE_NEXT["section-54ec-bonds"] = (
 # ---- BEGIN round-76 current-year-loss-setoff-planner (GUIDE_CALC addition: sections 108 to 113 of the 2025 Act)
 GUIDE_CALC.update({"set-off-fo-losses": ("current-year-loss-setoff-planner", "what an F&O loss can reduce this year")})
 # ---- END round-76 current-year-loss-setoff-planner
+# ---- BEGIN round-77 let-out-coowner-rent-splitter, vacancy-and-unpaid-rent-checker (section 24 of the 2025 Act, old 26)
+GUIDE_CALC.update({"co-own-a-rental": ("let-out-coowner-rent-splitter", "what each owner reports")})
+# ---- END round-77 let-out-coowner-rent-splitter, vacancy-and-unpaid-rent-checker
 
 
 def guide_calc(b):

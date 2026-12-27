@@ -5,7 +5,7 @@
   var T = TB.T, R = Math.round, M = T.money, TL = TB.tax.L;
   var LIMIT = 50000;
 
-  TB.tool({
+  var cfg = {
     calc: function (v) {
       var gv = function (k) { return v._given[k]; };
       var s = gv("share") ? v.share / 100 : 1;
@@ -113,5 +113,9 @@
           ["Income or loss from house property", inc], ["Old regime tax", oW.total], ["New regime tax", nW.total]]
       };
     }
-  });
+  };
+  // Other pages load this script for TB.calc only (coowner-rent.js, vacancy-unpaid.js); the form is run on its own page.
+  var SLUG = "rental-income-tax-calculator", f = document.getElementById("tf");
+  TB.calc[SLUG] = cfg.calc;
+  if (f && f.getAttribute("data-tool") === SLUG) TB.tool(cfg);
 })();

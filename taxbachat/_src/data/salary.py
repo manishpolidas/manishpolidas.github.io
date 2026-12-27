@@ -702,7 +702,7 @@ B = [
         need=["The termination or settlement letter"],
         watch=[
             "Notice pay, bonus and leave encashment paid with it are taxed under their own rules.",
-            "The relief for arrears (Section 89, now 157), claimed in Form 39, can spread the taxed part over earlier years.",
+            "The relief for arrears (Section 89, now 157), claimed in Form 39 (Form 10E for years up to 2025-26), can spread the taxed part over earlier years.",
         ],
         refs=[
             ("Income-tax Act, 2025, section 19: deductions from salaries", "https://wm.incometaxindia.gov.in/w/section-19-206"),
@@ -737,7 +737,7 @@ B = [
         slug="relief-for-salary-arrears",
         name="Relief for salary arrears (Section 89)",
         short="Arrears relief",
-        line="When salary or family pension arrives late in one lump, Section 89 relief (now section 157) taxes it as if paid in the years it was earned, so it doesn't push you into a higher slab. File Form 39, which replaced Form 10E, first.",
+        line="When salary or family pension arrives late in one lump, Section 89 relief (now section 157) taxes it as if paid in the years it was earned, so it doesn't push you into a higher slab. File Form 10E first for years up to 2025-26, or Form 39 from tax year 2026-27.",
         meta="When salary or family pension arrives late in one lump, Section 89 relief (now section 157) taxes it as if paid in the years it was earned.",
         topic="salary", kind="Rebate", by="Y", regime="both",
         upto=0, basis="", rate=None,
@@ -745,12 +745,12 @@ B = [
         old="89", new="157", src="efile",
         steps=[
             ("Get the arrears split by year", "Ask your employer how much of the payment belongs to each earlier year."),
-            ("Fill Form 39 on the e-filing portal", "Form 39 replaced Form 10E from tax year 2026-27. It works out the tax with and without the arrears for each year involved."),
-            ("File Form 39 before your return", "It is due by your return's due date, and the return claims the relief that Form 39 supports."),
+            ("Fill Form 10E or Form 39 on the e-filing portal", "For money received up to 31 March 2026 it is Form 10E; from tax year 2026-27 it is Form 39. The form works out the tax with and without the arrears for each year involved."),
+            ("File the form before your return", "Form 39 is due by your return's due date. The return then claims the relief that the form supports."),
         ],
         need=["The arrears statement by year from your employer", "Your income for the years the arrears relate to"],
         watch=[
-            "No Form 39, no relief: the department sends notices when it is missing.",
+            "No Form 10E or Form 39, no relief: the department sends notices when it is missing.",
             "It only helps if the earlier years were taxed at a lower rate than this one.",
         ],
         refs=[

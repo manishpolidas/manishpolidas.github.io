@@ -3067,7 +3067,6 @@ Q("appeal-grounds", "filing", "How do I write the grounds for a first income tax
 Q("tp-applies", "business", "I bill my foreign parent company. Do transfer pricing rules apply to me?",
   "Usually yes. If one of you is non-resident and you are linked in a way the law lists, such as 26% of the votes, you need an accountant’s report in "
   "Form 48 (section 172 of the Income-tax Act, 2025, old 92E). It has no minimum value. The full price records start when the year’s dealings are above "
-  "₹1 crore. A late report costs ₹50,000 or ₹1,00,000.",
   "₹1 crore. A late section 172 report costs a fee of ₹50,000 or ₹1,00,000.",
   tl=["transfer-pricing-applicability-checker", "safe-harbour-it-services-checker"],
   alt=["transfer pricing applicability", "form 3ceb required", "form 48 accountant report", "invoice to foreign parent company tax", "associated enterprise test"],

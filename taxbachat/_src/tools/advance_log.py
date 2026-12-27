@@ -36,7 +36,8 @@ def tools(ui):
                  "dt_2": "2026-09-16", "amt_2": "30000", "ref_2": "", "dt_3": "2026-12-10", "amt_3": "30000", "ref_3": ""},
         empty="Enter your estimate of the year's tax and a payment to see how it lines up with the dates.",
         out_title="Your payments against the dates",
-        next=[("wrong-tax-payment-fixer", "Paid under the wrong year, head or PAN? Wrong tax payment fixer", "en")],  # round-69 wrong-tax-payment-fixer
+        next=[("wrong-tax-payment-fixer", "Paid under the wrong year, head or PAN? Wrong tax payment fixer", "en"),  # round-69 wrong-tax-payment-fixer
+              ("senior-advance-tax-exemption-checker", "60 or more? Check whether advance tax applies", "en")],  # round-75 senior-advance-tax-exemption-checker
         related=["advance-tax", "advance-tax-by-15-march", "one-advance-tax-payment-for-presumptive-tax", "no-advance-tax-for-seniors",
                  "pay-self-assessment-tax-before-filing"],
         assume="Assumes your estimate of the year's tax after TDS is right. A payment counts for the first date on or after the day it was paid. "

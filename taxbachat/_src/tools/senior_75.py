@@ -101,7 +101,8 @@ def tools(ui):
         out_title="No return at 75?",
         next=[("must-i-file-itr-checker", "Must I file an ITR?"), ("senior-citizen-tax-calculator", "Senior citizen tax calculator"),
               ("form-15g-15h-checker", "Form 121 (old 15H) checker"),
-              ("parents-tax-concierge", "Handling a parent’s taxes? Parents’ tax concierge", "en")],  # round-66 parents-tax-concierge
+              ("parents-tax-concierge", "Handling a parent’s taxes? Parents’ tax concierge", "en"),  # round-66 parents-tax-concierge
+              ("senior-advance-tax-exemption-checker", "60 or more? Check whether advance tax applies", "en")],  # round-75 senior-advance-tax-exemption-checker
         assume="Information, not advice. The conditions are those of section 402(39) of the Income-tax Act, 2025 and rule 208 "
                "of the Income-tax Rules, 2026. Which banks are notified as specified banks is not checked here: ask the bank. "
                "The tax shown is an estimate from this site's slab data; the bank works out the actual figure.",

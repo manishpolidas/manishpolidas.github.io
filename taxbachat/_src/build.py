@@ -2138,6 +2138,9 @@ GUIDE_CALC.update({
     "family-pension-for-armed-forces-killed-on-duty": ("defence-gallantry-and-operational-pension-checker", "whether the family pension is tax-free"),
 })
 # ---- END round-75 defence-gallantry-and-operational-pension-checker
+# ---- BEGIN round-75 senior-advance-tax-exemption-checker (GUIDE_CALC addition: section 403(3) of the 2025 Act, old 207(2))
+GUIDE_CALC.update({"no-advance-tax-for-seniors": ("senior-advance-tax-exemption-checker", "whether advance tax applies to you")})
+# ---- END round-75 senior-advance-tax-exemption-checker
 
 
 def guide_calc(b):

@@ -1,0 +1,24 @@
+{
+ "page": "daughter-in-law-and-reinvested-gift-checker/",
+ "fn": "daughter-in-law-and-reinvested-gift-checker",
+ "cases": [
+  {"name": "No gift", "in": {"tot": "2500000", "prof": "500000"}, "expect": {"empty": true, "emptySub": "~Enter the gift"}},
+  {"name": "No total capital", "in": {"gift": "1000000", "prof": "500000"}, "expect": {"empty": true, "emptySub": "~total capital"}},
+  {"name": "No profit", "in": {"gift": "1000000", "tot": "2500000"}, "expect": {"empty": true, "emptySub": "~Enter the profit"}},
+  {"name": "Example: 5,00,000 x 10 / 25 = 2,00,000. Mine 20,00,000 -> 2,08,000, 22,00,000 -> 2,60,000: +52,000. Hers 15,00,000 -> 1,09,200, 13,00,000 -> 78,000: -31,200. Both +20,800",
+   "in": {"gift": "1000000", "tot": "2500000", "prof": "500000", "me": "2000000", "sp": "1000000"},
+   "expect": {"n.mine": 200000, "n.pct": 40, "n.extra": 52000, "n.both": 20800, "n.theirs": 300000}},
+  {"name": "Firm: 5 of 20 lakh = 25%: interest 1,20,000 -> 30,000 at 25% + cess = 7,800; profit share 3,00,000 -> 75,000 exempt",
+   "in": {"to": "sp", "kind": "firm", "gift": "500000", "tot": "2000000", "fint": "120000", "fshare": "300000", "me": "2000000"},
+   "expect": {"n.pct": 25, "n.mine": 30000, "n.exempt": 75000, "n.extra": 7800}},
+  {"name": "Only a tax-free profit share: no tax", "in": {"kind": "firm", "gift": "500000", "tot": "2000000", "fshare": "300000", "me": "2000000"}, "expect": {"n.mine": 0, "n.exempt": 75000, "n.extra": 0, "verdict": "~tax-free"}},
+  {"name": "4 of 10 lakh put in after 1 April: 6 / 15 = 40% of 5,00,000", "in": {"gift": "1000000", "late": "400000", "tot": "1500000", "prof": "500000", "me": "2000000"}, "expect": {"n.pct": 40, "n.mine": 200000}},
+  {"name": "All put in after 1 April: nil", "in": {"gift": "1000000", "late": "1000000", "prof": "500000", "me": "2000000"}, "expect": {"n.pct": 0, "n.mine": 0, "verdict": "~Nothing"}},
+  {"name": "Loss of 2,00,000, half the capital: 1,00,000 of loss", "in": {"gift": "1000000", "tot": "2000000", "prof": "-200000", "me": "2000000"}, "expect": {"n.mine": -100000, "n.extra": 0, "verdict": "~loss"}},
+  {"name": "Full value paid: nil", "in": {"cons": "full", "gift": "1000000", "tot": "2500000", "prof": "500000", "fd": "70000", "me": "2000000"}, "expect": {"n.mine": 0, "n.extra": 0}},
+  {"name": "Spouse, live-apart agreement: nil", "in": {"to": "sp", "cons": "apart", "gift": "1000000", "tot": "2500000", "prof": "500000", "me": "2000000"}, "expect": {"n.mine": 0}},
+  {"name": "Son's wife, live-apart: still clubbed", "in": {"to": "dil", "cons": "apart", "gift": "1000000", "tot": "2500000", "prof": "500000", "me": "2000000"}, "expect": {"n.mine": 200000}},
+  {"name": "Total below the gift: capped at 100%", "in": {"gift": "1000000", "tot": "800000", "prof": "500000", "me": "2000000"}, "expect": {"n.pct": 100, "n.mine": 500000}},
+  {"name": "Gift money outside earns 70,000, all mine: 2,70,000 in all; 20,00,000 -> 22,70,000: 67,500 x 1.04 = 70,200", "in": {"gift": "1000000", "tot": "2500000", "prof": "500000", "fd": "70000", "me": "2000000"}, "expect": {"n.mine": 270000, "n.extra": 70200}}
+ ]
+}

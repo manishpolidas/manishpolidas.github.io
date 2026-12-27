@@ -2150,6 +2150,9 @@ GUIDE_CALC.update({
     "nps-partial-withdrawal": ("nps-partial-withdrawal-tax-checker", "how much of the 25% limit is left"),
 })
 # ---- END round-75 ups-retirement-payout-checker, nps-partial-withdrawal-tax-checker
+# ---- BEGIN round-76 employer-paid-perk-tax-checker (GUIDE_CALC addition: Schedule III Sl. No. 10, old 10(10CC))
+GUIDE_CALC.update({"tax-on-perks-paid-by-your-employer": ("employer-paid-perk-tax-checker", "how much of the tax your employer pays is exempt")})
+# ---- END round-76 employer-paid-perk-tax-checker
 
 
 def guide_calc(b):

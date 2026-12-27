@@ -106,7 +106,8 @@ def tools(ui):
               ("employer-perks-tax-checker", "Gifts, loans, meals and phone bills from your employer"),
               ("rent-free-accommodation-perquisite-calculator", "A house from your employer? Its value", "en"),
               ("holiday-and-tour-perk-calculator", "Employer paid for a holiday or family on tour", "en"),  # round-75
-              ("transport-employer-free-travel-perk", "Free family travel from a transport employer", "en")],  # round-75
+              ("transport-employer-free-travel-perk", "Free family travel from a transport employer", "en"),  # round-75
+              ("employer-paid-perk-tax-checker", "Employer pays the tax on a perk? What is exempt", "en")],  # round-76
         assume=f"Tax year {ui.TAX_YEAR}, a resident employee, amounts for one year. The extra tax is your tax with and "
                "without the perks, from the site's tax engine, with the standard deduction and cess. Your employer's "
                "payroll values the perks on Form 16.",
@@ -141,6 +142,10 @@ def tools(ui):
                 ("Is a health club for all staff taxed?", "The rule leaves out a health club, sports or similar "
                  "facility given to all employees alike. Its wording joins this with the business-use test; this page "
                  "takes it as nil. Check with payroll."),
+                # round-76: section 17(2)(e), Gazette page 39
+                ("Is an office cab or bus taxed?", "What your employer spends on a vehicle for your trips between home "
+                 "and work is not a perk (section 17(2)(e)). A cash transport allowance is different: it is usually "
+                 "taxed as salary."),
                 ("Is anything I type saved?", "Only in this browser, so the page remembers your figures; Start again "
                  "clears them."),
             ])),

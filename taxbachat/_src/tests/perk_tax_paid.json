@@ -1,0 +1,26 @@
+{
+ "page": "employer-paid-perk-tax-checker/",
+ "fn": "employer-paid-perk-tax-checker",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter your gross salary"}},
+  {"name": "Salary only", "in": {"salary": "2400000"}, "expect": {"empty": true, "emptySub": "~Enter the taxable value"}},
+  {"name": "Example: 24,00,000 + 3,00,000 in kind, new. Income 26,25,000; tax (3,00,000 + 67,500) x 1.04 = 3,82,200 = 14.56%; on the perk 43,680, exempt. Own 3,38,520. Cash: 43,680 / (1 - 0.312) = 63,488.4, so 63,489",
+   "in": {"regime": "new", "salary": "2400000", "perk": "300000", "kind": "kind"},
+   "expect": {"n.due": 43680, "n.exempt": 43680, "n.taxed": 0, "n.added": 300000, "n.total": 382200, "n.own": 338520, "n.cash": 63489, "n.base": 292500}},
+  {"name": "Same in money: 43,680 added; tax on it 31.2% = 13,628.16; cash equals the tax paid",
+   "in": {"regime": "new", "salary": "2400000", "perk": "300000", "kind": "cash"},
+   "expect": {"n.exempt": 0, "n.taxed": 43680, "n.added": 343680, "n.total": 395828, "n.taxOnTax": 13628, "n.cash": 43680}},
+  {"name": "Own bill paid directly: taxed, with the other figure in a note",
+   "in": {"regime": "new", "salary": "2400000", "perk": "300000", "kind": "bill"}, "expect": {"n.exempt": 0, "n.taxed": 43680, "notes": "~does not say whether your own bill"}},
+  {"name": "Employer pays part: 20,000 exempt", "in": {"salary": "2400000", "perk": "300000", "kind": "kind", "paid": "20000"},
+   "expect": {"n.exempt": 20000, "n.taxed": 0, "n.own": 362200, "notes": "~part of the tax"}},
+  {"name": "Exactly the average-rate tax: nothing taxed", "in": {"salary": "2400000", "perk": "300000", "kind": "kind", "paid": "43680"}, "expect": {"n.exempt": 43680, "n.taxed": 0}},
+  {"name": "One rupee above: 1 taxed", "in": {"salary": "2400000", "perk": "300000", "kind": "kind", "paid": "43681"}, "expect": {"n.exempt": 43680, "n.taxed": 1}},
+  {"name": "Employer pays 89,700 (the whole extra tax): 46,020 above the average-rate tax is taxed at 31.2% = 14,358.24",
+   "in": {"salary": "2400000", "perk": "300000", "kind": "kind", "paid": "89700"}, "expect": {"n.exempt": 43680, "n.taxed": 46020, "n.taxOnTax": 14358}},
+  {"name": "Employer pays nothing", "in": {"salary": "2400000", "perk": "300000", "kind": "kind", "paid": "0"}, "expect": {"n.paid": 0, "n.exempt": 0, "n.own": 382200}},
+  {"name": "Under the rebate: 9,00,000 + 1,00,000, no tax to pay", "in": {"salary": "900000", "perk": "100000", "kind": "kind"}, "expect": {"n.due": 0, "n.exempt": 0, "n.total": 0, "notes": "~nothing for your employer to pay"}},
+  {"name": "Old regime, 13,50,000 + 2,00,000, deductions 2,00,000: income 13,00,000; tax (1,12,500 + 90,000) x 1.04 = 2,10,600 = 16.2%; on the perk 32,400",
+   "in": {"regime": "old", "salary": "1350000", "perk": "200000", "ded": "200000", "kind": "kind"}, "expect": {"n.total": 210600, "n.due": 32400, "n.exempt": 32400}}
+ ]
+}

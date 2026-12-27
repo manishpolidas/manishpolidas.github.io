@@ -1762,6 +1762,8 @@
   {"name": "Round-82 crypto-platform-reporting-preview: Reach", "eval": "TLR(\"form 167 crypto\",\"crypto-platform-reports\",\"crypto-platform-reporting-preview\")"},
   {"name": "Round-82 advance-ruling-eligibility-checker: Reach", "eval": "TLR(\"board for advance rulings\",\"advance-ruling-who\",\"advance-ruling-eligibility-checker\")"},
   {"name": "Round-82 family-business-after-a-death: Reach", "eval": "TLR(\"legal heir liable for business tax\",\"business-after-death\",\"family-business-after-a-death\")"},
-  {"name": "Round-82 closing-a-firm-tax-checklist: Reach", "eval": "TLR(\"notice of discontinuance of business\",\"closing-business\",\"closing-a-firm-tax-checklist\")"}
+  {"name": "Round-82 closing-a-firm-tax-checklist: Reach", "eval": "TLR(\"notice of discontinuance of business\",\"closing-business\",\"closing-a-firm-tax-checklist\")"},
+  {"name": "Round-84 debt-payoff-planner: Reach", "eval": "TLR(\"which loan should i close first\",\"which-loan-first\",\"debt-payoff-planner\")"},
+  {"name": "Round-84 monthly-interest-rate-converter: Reach", "eval": "TLR(\"2 rupees interest per month\",\"monthly-interest-meaning\",\"monthly-interest-rate-converter\")"}
  ]
 }

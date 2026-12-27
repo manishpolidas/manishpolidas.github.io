@@ -125,7 +125,8 @@ def tools(ui):
         css=CSS,
         next=[("high-value-transaction-report-checker", "Will your card issuer report this year’s card bills?"),
               ("pan-quoting-checker", "When you must quote your PAN"),
-              ("tcs-calculator", "Spending abroad? The TCS calculator")],
+              ("tcs-calculator", "Spending abroad? The TCS calculator"),
+              ("debt-payoff-planner", "Card dues and other loans: which to clear first", "en")],  # round-84 debt-payoff-planner
         assume="Rewards are worked on full spend blocks (₹250 at 2 points per ₹100 earns 4 points), as most cards do; "
                "check yours. Interest is a rough figure: your rate times the months, with no compounding, GST or late fee.",
         small="Information, not advice. Not affiliated with any bank or card network. Every rate here is the one you typed.",

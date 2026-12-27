@@ -1,0 +1,238 @@
+{
+ "page": "debt-payoff-planner/",
+ "fn": "debt-payoff-planner",
+ "cases": [
+  {
+   "name": "Nothing typed: no result",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Example, checked with a separate month-by-month sum: card first, 21 months, interest 40,570; smallest first 45,643; EMIs only 43 months, 79,057",
+   "in": {
+    "bal_1": 50000,
+    "rate_1": 36,
+    "emi_1": 3000,
+    "bal_2": 200000,
+    "rate_2": 14,
+    "emi_2": 6000,
+    "bal_3": 40000,
+    "rate_3": 10,
+    "emi_3": 2000,
+    "kind_1": "cc",
+    "kind_2": "pl",
+    "kind_3": "two",
+    "spare": 5000
+   },
+   "expect": {
+    "verdict": "~Close the credit card first",
+    "n.first": 1,
+    "n.firstSmall": 3,
+    "n.monthsRate": 21,
+    "n.intRate": 40570,
+    "n.intSmall": 45643,
+    "n.monthsEmi": 43,
+    "n.intEmi": 79057,
+    "n.saved": 38487
+   }
+  },
+  {
+   "name": "Zero interest: 18,000 owed, 2,000 of EMIs + 1,000 spare = 6 months; EMIs only 12; nothing to save",
+   "in": {
+    "bal_1": 12000,
+    "rate_1": 0,
+    "emi_1": 1000,
+    "bal_2": 6000,
+    "rate_2": 0,
+    "emi_2": 1000,
+    "spare": 1000
+   },
+   "expect": {
+    "n.first": 2,
+    "n.monthsRate": 6,
+    "n.monthsEmi": 12,
+    "n.intRate": 0,
+    "n.saved": 0
+   }
+  },
+  {
+   "name": "One loan, one month: 10,000 at 12% is 100 of interest, so 10,100 clears it",
+   "in": {
+    "bal_1": 10000,
+    "rate_1": 12,
+    "emi_1": 10100
+   },
+   "expect": {
+    "n.monthsRate": 1,
+    "n.intRate": 100,
+    "verdict": "~Debt-free in 1 month"
+   }
+  },
+  {
+   "name": "Two months by hand: interest 100 + 200, then 5,100 at 1% = 51 and 4,200 at 2% = 84; total 435",
+   "in": {
+    "bal_1": 10000,
+    "rate_1": 12,
+    "emi_1": 5000,
+    "bal_2": 10000,
+    "rate_2": 24,
+    "emi_2": 5000,
+    "spare": 1000
+   },
+   "expect": {
+    "n.first": 2,
+    "n.monthsRate": 2,
+    "n.intRate": 435,
+    "n.monthsEmi": 3
+   }
+  },
+  {
+   "name": "Impossible: 1,00,000 at 24% is 2,000 of interest a month and only 2,000 is paid",
+   "in": {
+    "bal_1": 100000,
+    "rate_1": 24,
+    "emi_1": 2000
+   },
+   "expect": {
+    "verdict": "~will not clear",
+    "n.monthsRate": null,
+    "n.saved": null
+   }
+  },
+  {
+   "name": "Same loan with 1,000 spare clears in 56 months; the EMI alone never does",
+   "in": {
+    "bal_1": 100000,
+    "rate_1": 24,
+    "emi_1": 2000,
+    "spare": 1000
+   },
+   "expect": {
+    "n.monthsRate": 56,
+    "n.intRate": 66442,
+    "n.monthsEmi": null,
+    "sub": "~would never clear"
+   }
+  },
+  {
+   "name": "50,000 today closes the card; the personal loan is next, 26 months",
+   "in": {
+    "bal_1": 50000,
+    "rate_1": 36,
+    "emi_1": 3000,
+    "bal_2": 200000,
+    "rate_2": 14,
+    "emi_2": 6000,
+    "kind_1": "cc",
+    "kind_2": "pl",
+    "lump": 50000
+   },
+   "expect": {
+    "verdict": "~Close the personal loan first",
+    "n.monthsRate": 26,
+    "n.intRate": 32863
+   }
+  },
+  {
+   "name": "Money today covers it all",
+   "in": {
+    "bal_1": 5000,
+    "rate_1": 36,
+    "emi_1": 3000,
+    "lump": 5000
+   },
+   "expect": {
+    "verdict": "~clear everything today",
+    "n.monthsRate": 0,
+    "n.intRate": 0
+   }
+  },
+  {
+   "name": "A family loan with no fixed EMI: 1,000 a month moves to it after the other ends; 41 months, interest 590",
+   "in": {
+    "bal_1": 30000,
+    "rate_1": 0,
+    "emi_1": 0,
+    "bal_2": 10000,
+    "rate_2": 12,
+    "emi_2": 1000,
+    "kind_1": "fam",
+    "kind_2": "pl"
+   },
+   "expect": {
+    "n.first": 2,
+    "n.monthsRate": 41,
+    "n.intRate": 590,
+    "n.monthsEmi": null
+   }
+  },
+  {
+   "name": "Two loans of one kind are numbered",
+   "in": {
+    "bal_1": 10000,
+    "rate_1": 12,
+    "emi_1": 1000,
+    "bal_2": 20000,
+    "rate_2": 18,
+    "emi_2": 1000,
+    "kind_1": "pl",
+    "kind_2": "pl"
+   },
+   "expect": {
+    "verdict": "~personal loan 2"
+   }
+  },
+  {
+   "name": "Same rate: start with the smaller",
+   "in": {
+    "bal_1": 30000,
+    "rate_1": 12,
+    "emi_1": 2000,
+    "bal_2": 10000,
+    "rate_2": 12,
+    "emi_2": 2000
+   },
+   "expect": {
+    "n.first": 2,
+    "sub": "~same rate"
+   }
+  },
+  {
+   "name": "Rate missing: asks for it",
+   "in": {
+    "bal_1": 1000,
+    "emi_1": 100
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the yearly interest rate on loan 1"
+   }
+  },
+  {
+   "name": "Balance missing on the second loan",
+   "in": {
+    "bal_1": 1000,
+    "rate_1": 10,
+    "emi_1": 100,
+    "rate_2": 10
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~loan 2"
+   }
+  },
+  {
+   "name": "Rate above 100: asks again",
+   "in": {
+    "bal_1": 1000,
+    "rate_1": 120,
+    "emi_1": 100
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

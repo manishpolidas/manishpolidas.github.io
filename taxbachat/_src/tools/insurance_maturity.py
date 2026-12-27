@@ -7,6 +7,10 @@ ACT = ("Income-tax Act, 2025, Schedule II (Sl. No. 2) and Note 1, sums under a l
        "and section 393(1), Sl. No. 8(i), 2% TDS on the income in a policy payout",
        "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf")
 
+# round-88: read in the local copy of the Rules as first notified on 20 March 2026
+RULES = ("Income-tax Rules, 2026: rule 49, gains on a ULIP that is not exempt, and rule 59, income from other policies (e-filing portal)",
+         "https://www.incometax.gov.in/")
+
 
 def tools(ui):
     fld, seg, sel, chk, fs, datef = ui.fld, ui.seg, ui.sel, ui.chk, ui.fs, ui.date
@@ -15,7 +19,9 @@ def tools(ui):
            sel("pay_kind", "What you received", [("mat", "Maturity payout"), ("sur", "Surrender payout (before maturity)"),
                                                  ("dth", "Death benefit")], pick="mat")
            + fld("pay", "Payout amount", "₹ received from the insurer", "8,50,000")
-           + fld("paid", "Total premiums paid on this policy", "₹ over the years, excluding GST", "7,00,000"))
+           + fld("paid", "Total premiums paid on this policy", "₹ over the years, excluding GST", "7,00,000")
+           + fld("used", "Premiums that no longer count", "Already counted against a payout in an earlier tax year. For a traditional policy, also any claimed "
+                 "as a deduction (section 123, old 80C). Count each rupee once. Blank if none", "0"))
         + fs("The policy",
              seg("ptype", "Type of policy", [("trad", "Traditional (endowment, money-back)"), ("ulip", "ULIP")])
              + datef("issue", "Date the policy was issued", "From the policy schedule")
@@ -28,7 +34,7 @@ def tools(ui):
              seg("regime", "Tax regime", [("new", "New"), ("old", "Old")], p="regime")
              + fld("inc", "Your other taxable income this year", "Salary, rent, interest and so on, after deductions. Used for the slab tax estimate.", "12,00,000"))
     )
-    srcs = [ACT]
+    srcs = [ACT, RULES]
     return [dict(
         slug="life-insurance-maturity-tax-calculator",
         group="money", also=["filing"], order=48,
@@ -60,9 +66,13 @@ def tools(ui):
                  "person with a disability or specified illness on policies from 1 April 2013. Policies issued from 1 April 2003 to 31 March 2012 have a 20% "
                  "limit, and those issued before 1 April 2003 have no premium test (Schedule II, Sl. No. 2)."),
                 ("The yearly premium cap", "Traditional policies issued from 1 April 2023: exempt only if the yearly premiums across such policies total ₹5 lakh or less. "
-                 "ULIPs issued from 1 February 2021: ₹2.5 lakh in total, and the excess is taxed as capital gains."),
-                ("The income part", "Payout minus the premiums paid, not below zero. This is the part a taxable traditional policy adds to your income, and the part "
+                 "ULIPs issued from 1 February 2021: ₹2.5 lakh in total, and above that the gain is taxed as capital gains."),
+                ("The income part", "Payout minus the premiums that still count, not below zero. This is the part a taxable traditional policy adds to your income, and the part "
                  "the insurer's 2% TDS is worked out on (section 393(1), Sl. No. 8(i)), when the payout is above ₹1 lakh a year."),
+                ("A part payout, then a later one", "The first payout is set against every premium paid up to that date. A payout in a later tax year is set "
+                 "only against premiums not already counted (rule 49 for a ULIP, rule 59 for other policies). Example, a taxable ULIP: ₹10 lakh paid in, then a part "
+                 "payout of ₹4 lakh leaves no gain but uses up the whole ₹10 lakh. You pay ₹3 lakh more and later get ₹12 lakh: the gain is ₹12 lakh less "
+                 "₹3 lakh, ₹9 lakh. For two payouts in one tax year, add them together here; for a ULIP the rule does not spell that case out."),
                 ("Tax at your slab", "The page works out your tax with and without the income part, for the tax year in the header, including the rebate and 4% cess."),
             ])),
             ("What to check", ui.bullets([

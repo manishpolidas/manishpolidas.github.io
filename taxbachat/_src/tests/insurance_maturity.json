@@ -250,6 +250,14 @@
     "inc": 1200000
    },
    "eval": "(TB.calc['life-insurance-maturity-tax-calculator'](Object.assign({},{pay_kind:'mat',ptype:'trad',issue:'2015-04-01',prem:120000,sa:1000000,dis:false,oth:0,paid:500000,pay:650000,regime:'new',inc:1200000})).n.extra>0)||'no extra tax'"
-  }
+  },
+  {"name": "Round 88: ULIP later payout, rule 49(1) Sl. 2: 12 lakh less (13 lakh paid less 10 lakh counted) = 9 lakh", "in": {"pay_kind": "mat", "ptype": "ulip", "issue": "2021-03-10", "prem": 300000, "sa": 5000000, "dis": false, "oth": 0, "regime": "new", "inc": 1200000, "pay": 1200000, "paid": 1300000, "used": 1000000}, "expect": {"n.income": 900000, "n.capGains": 1, "n.tds": 0}},
+  {"name": "Round 88: ULIP first payout, Sl. 1: 4 lakh against 10 lakh paid, gain 0", "in": {"pay_kind": "mat", "ptype": "ulip", "issue": "2021-03-10", "prem": 300000, "sa": 5000000, "dis": false, "oth": 0, "regime": "new", "inc": 1200000, "pay": 400000, "paid": 1000000}, "expect": {"n.income": 0}},
+  {"name": "Round 88: ULIP, all premiums already counted: the whole later payout is gain", "in": {"pay_kind": "mat", "ptype": "ulip", "issue": "2021-03-10", "prem": 300000, "sa": 5000000, "dis": false, "oth": 0, "regime": "new", "inc": 1200000, "pay": 500000, "paid": 1000000, "used": 1000000}, "expect": {"n.income": 500000}},
+  {"name": "Round 88: ULIP, more counted than paid is held at the premiums paid", "in": {"pay_kind": "mat", "ptype": "ulip", "issue": "2021-03-10", "prem": 300000, "sa": 5000000, "dis": false, "oth": 0, "regime": "new", "inc": 1200000, "pay": 500000, "paid": 1000000, "used": 2000000}, "expect": {"n.income": 500000}},
+  {"name": "Round 88: ULIP, later payout equal to the premiums still to be counted: gain 0", "in": {"pay_kind": "mat", "ptype": "ulip", "issue": "2021-03-10", "prem": 300000, "sa": 5000000, "dis": false, "oth": 0, "regime": "new", "inc": 1200000, "pay": 300000, "paid": 1300000, "used": 1000000}, "expect": {"n.income": 0}},
+  {"name": "Round 88: box blank: gain as before, 8 lakh less 5 lakh", "in": {"pay_kind": "mat", "ptype": "ulip", "issue": "2021-03-10", "prem": 300000, "sa": 5000000, "dis": false, "oth": 0, "regime": "new", "inc": 1200000, "pay": 800000, "paid": 500000}, "expect": {"n.income": 300000}},
+  {"name": "Round 88: traditional, rule 59: 6.5 lakh less (5 lakh less 2 lakh claimed) = 3.5 lakh, TDS 2% 7,000", "in": {"pay_kind": "mat", "ptype": "trad", "issue": "2015-04-01", "prem": 120000, "sa": 1000000, "dis": false, "oth": 0, "regime": "new", "inc": 1200000, "pay": 650000, "paid": 500000, "used": 200000}, "expect": {"n.income": 350000, "n.tds": 7000}},
+  {"name": "Round 88: exempt ULIP stays exempt whatever is in the box", "in": {"pay_kind": "mat", "ptype": "ulip", "issue": "2021-03-10", "prem": 200000, "sa": 5000000, "dis": false, "oth": 0, "regime": "new", "inc": 1200000, "pay": 1200000, "paid": 1300000, "used": 1000000}, "expect": {"n.exempt": 1, "n.tds": 0}}
  ]
 }

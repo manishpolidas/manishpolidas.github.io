@@ -32,7 +32,10 @@ def tools(ui):
            + fld("nm_{i}", "Paid to", "A name or initials. No PAN or Aadhaar number", "", kind="text")
            + sel("nat_{i}", "What for", opts, pick="prof")
            + fld("amt_{i}", "Amount", "₹ paid or credited, before TDS", "50,000")
-           + sel("pan_{i}", "PAN given?", [("y", "Yes, valid PAN"), ("n", "No, or inoperative")], pick="y"))
+           + sel("pan_{i}", "PAN given?", [("y", "Yes, valid PAN"), ("n", "No, or inoperative")], pick="y")
+           # round-88: rent rows only (the css below hides these two for every other kind of payment)
+           + fld("mon_{i}", "Months of rent this payment covers", "Whole months. Blank: one month", "1")
+           + datef("rfrom_{i}", "First month it covers", "Any date in that month. Blank: the month of the payment"))
     keep = ('<p class="lk-keep"><button type="button" class="lnk" id="tl-exp">Download my ledger (JSON)</button> '
             '<label class="lnk lk-imp">Load a ledger <input type="file" id="tl-file" accept=".json,application/json" hidden></label></p>'
             '<p id="tl-msg" class="lk-msg" role="status" aria-live="polite"></p>')
@@ -70,7 +73,7 @@ def tools(ui):
             ("How each payment is worked out", ui.table(["Limit type", "What the ledger does"], [
                 ["One payment", "Each payment is tested alone. TDS only if that payment is above its limit (winnings above ₹10,000, for example)."],
                 ["Year's total", "Payments to one person add up through the year. When the total crosses the limit, TDS applies to the whole of it, so the crossing payment carries the TDS on the earlier ones too (the catch-up)."],
-                ["Rent for the month", "Rent for property or machinery is tested month by month: TDS on all of a month's rent to one person once it is above ₹50,000. Enter each month's rent on its own date."],
+                ["Rent for the month", "Rent for property or machinery is tested month by month: TDS on all of a month's rent to one person once it is above ₹50,000. If one payment covers several months, enter how many: it is split equally and each month is tested."],
                 ["Only the excess", "TDS only on the part above the limit (goods bought above ₹50 lakh, 194Q)."],
                 ["Contractors", "TDS on a payment above ₹30,000, and on all of it once the year's total to that person passes ₹1 lakh. TDS already worked out is not counted twice."],
                 ["No limit", "TDS on every payment from the first rupee."],
@@ -102,5 +105,6 @@ def tools(ui):
         ],
         sources=tds.SRC_TDS, verified=VERIFIED,
         css=".tl-t td:nth-child(3),.tl-t td:nth-child(4){text-align:right}.lk-keep{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}"
-            ".lk-imp{cursor:pointer}.lk-msg{margin:6px 0 0;font-size:14px}.tl-sum li{margin:3px 0}",
+            ".lk-imp{cursor:pointer}.lk-msg{margin:6px 0 0;font-size:14px}.tl-sum li{margin:3px 0}"
+            ".reprow:not(:has([id^=nat_] option[value^=rent-]:checked)) .fld:has([id^=mon_],[id^=rfrom_]){display:none}",
     )]

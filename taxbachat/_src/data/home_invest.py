@@ -629,6 +629,7 @@ B = [
             ("Add up your ULIP premiums", "The total yearly premium across all ULIPs issued from 1 February 2021."),
             ("Keep it at ₹2.5 lakh or less", "And each policy's premium within 10% of its sum assured."),
             ("Know what happens above the line", "Maturity of a ULIP over the limit is a capital gain, taxed like an equity fund if it invests mainly in shares."),
+            ("Taking money out in parts?", "For a taxable ULIP, the first payout is set against all premiums paid so far. A payout in a later year is set only against premiums not already counted (rule 49 of the Income-tax Rules, 2026)."),
         ],
         need=["Policy documents showing premium and sum assured"],
         watch=[

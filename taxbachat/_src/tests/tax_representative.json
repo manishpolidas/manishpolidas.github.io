@@ -1,0 +1,25 @@
+{
+ "page": "authorised-representative-chooser/",
+ "fn": "authorised-representative-chooser",
+ "today": "2028-06-15",
+ "cases": [
+  {"name": "No person", "in": {}, "expect": {"empty": true, "emptySub": "~Choose the person"}},
+  {"name": "Relative: yes, with a draft", "in": {"cap": "self", "kind": "rel"}, "expect": {"n.state": "yes", "n.draft": true, "sheet": "~MY DRAFT AUTHORISATION (my own letter, not an official form)"}},
+  {"name": "Oath: attend yourself, no draft", "in": {"kind": "ca", "oath": "yes"}, "expect": {"n.state": "self", "n.draft": false}},
+  {"name": "Court: outside section 515", "in": {"forum": "court"}, "expect": {"n.state": "court", "n.draft": false}},
+  {"name": "Friend", "in": {"kind": "none"}, "expect": {"n.state": "no", "n.draft": false}},
+  {"name": "Dismissed from Government service", "in": {"kind": "law", "b_gov": true}, "expect": {"n.state": "barred", "sub": "~for good"}},
+  {"name": "Insolvent and barred by the professional body: two bars", "in": {"kind": "ca", "b_ins": true, "b_disc": true}, "expect": {"n.state": "barred", "n.bars": 2}},
+  {"name": "Fraud on 20 June 2018, hearing 19 June 2028: one day inside ten years", "in": {"kind": "ca", "b_fraud": true, "fd": "2018-06-20", "hd": "2028-06-19"}, "expect": {"n.state": "barred", "n.free": "2028-06-20"}},
+  {"name": "Fraud on 20 June 2018, hearing 20 June 2028: ten years over", "in": {"kind": "ca", "b_fraud": true, "fd": "2018-06-20", "hd": "2028-06-20"}, "expect": {"n.state": "yes", "n.free": "2028-06-20"}},
+  {"name": "Fraud with no date", "in": {"kind": "ca", "b_fraud": true}, "expect": {"n.state": "barred", "n.free": ""}},
+  {"name": "Fraud date left behind after unticking is ignored", "in": {"kind": "ca", "fd": "2027-01-01"}, "expect": {"n.state": "yes", "n.free": ""}},
+  {"name": "Fraud date in the future", "in": {"kind": "ca", "b_fraud": true, "fd": "2029-01-01"}, "expect": {"empty": true, "emptySub": "~Check the conviction date"}},
+  {"name": "Tax penalty: check the order", "in": {"kind": "law", "b_tax": true}, "expect": {"n.state": "check", "n.draft": true}},
+  {"name": "Accountant without a certificate of practice", "in": {"kind": "canp"}, "expect": {"n.state": "check"}},
+  {"name": "Not sure about the oath", "in": {"kind": "rel", "oath": "ns"}, "expect": {"n.state": "check"}},
+  {"name": "Insolvency professional for a person", "in": {"cap": "self", "kind": "ip"}, "expect": {"n.state": "no"}},
+  {"name": "Insolvency professional for a company", "in": {"cap": "co", "kind": "ip"}, "expect": {"n.state": "yes", "sheet": "~signing for the taxpayer as"}},
+  {"name": "Markup typed in a name is escaped", "in": {"kind": "rel", "rn": "<b>A</b>"}, "expect": {"html": "~authorise &lt;b&gt;A&lt;/b&gt;"}}
+ ]
+}

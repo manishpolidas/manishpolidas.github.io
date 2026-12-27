@@ -1,0 +1,25 @@
+{
+ "page": "who-signs-the-return/",
+ "fn": "who-signs-the-return",
+ "today": "2028-06-15",
+ "cases": [
+  {"name": "No type", "in": {}, "expect": {"empty": true, "emptySub": "~Choose whose return"}},
+  {"name": "Person signs", "in": {"tp": "ind", "st": "ok"}, "expect": {"n.state": "ok", "n.sl": "1(i)", "n.papers": 2}},
+  {"name": "Person, other reason: power of attorney", "in": {"tp": "ind", "st": "other"}, "expect": {"n.sl": "1(iii)", "n.papers": 4, "verdict": "~power of attorney"}},
+  {"name": "Person mentally unable: guardian", "in": {"tp": "ind", "st": "mind"}, "expect": {"n.sl": "1(ii)", "verdict": "~guardian"}},
+  {"name": "Minor: not in the table", "in": {"tp": "ind", "st": "minor"}, "expect": {"n.state": "check", "n.sl": ""}},
+  {"name": "Died: legal heir", "in": {"tp": "ind", "st": "dead"}, "expect": {"n.state": "check", "verdict": "~legal heir"}},
+  {"name": "Karta abroad: another adult member", "in": {"tp": "huf", "st": "abroad"}, "expect": {"n.state": "ok", "n.sl": "2(ii)", "verdict": "~adult member"}},
+  {"name": "Karta, a reason the table does not name", "in": {"tp": "huf", "st": "other"}, "expect": {"n.state": "check", "verdict": "~karta"}},
+  {"name": "Firm without a managing partner", "in": {"tp": "firm", "st": "vacant"}, "expect": {"n.sl": "8(ii)", "verdict": "~not a minor"}},
+  {"name": "Partnership in insolvency: rule 168", "in": {"tp": "llp", "st": "ibc"}, "expect": {"n.sl": "9(ii)", "notes": "~Rule 168"}},
+  {"name": "No managing director: any director", "in": {"tp": "co", "st": "vacant"}, "expect": {"n.sl": "3(ii)", "verdict": "~Any director"}},
+  {"name": "Company not resident", "in": {"tp": "co", "st": "nr"}, "expect": {"n.sl": "4", "verdict": "~power of attorney"}},
+  {"name": "Winding up", "in": {"tp": "co", "st": "wind"}, "expect": {"n.sl": "5", "verdict": "~liquidator"}},
+  {"name": "Taken over by the Government", "in": {"tp": "co", "st": "govt"}, "expect": {"n.sl": "6"}},
+  {"name": "Company in insolvency", "in": {"tp": "co", "st": "ibc"}, "expect": {"n.sl": "7"}},
+  {"name": "Trust: hedged", "in": {"tp": "trust", "st": "ok"}, "expect": {"n.state": "check"}},
+  {"name": "Local authority", "in": {"tp": "local", "st": "ok"}, "expect": {"n.sl": "10"}},
+  {"name": "A firm cannot be a minor", "in": {"tp": "firm", "st": "minor"}, "expect": {"empty": true, "emptySub": "~Choose a situation that fits"}}
+ ]
+}

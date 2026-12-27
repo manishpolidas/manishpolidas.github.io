@@ -91,6 +91,7 @@ def tools(ui):
         layout="stack",
         next=[("tax-after-a-death", "Tax after a death: the final return"),
               ("family-return-tracker", "Track each family member’s return"),
+              ("who-signs-the-return", "Who can sign a return for someone who is ill or abroad", "en"),  # round-81 who-signs-the-return
               ("ca-handoff-pack", "CA hand-off pack"),
               ("family-money-talk-sheet", "The questions to ask your family, one at a time", "en"),  # round-67 family-money-talk-sheet
               ("document-redactor", "Black out a document photo before you share it", "en"),  # round-67 document-redactor

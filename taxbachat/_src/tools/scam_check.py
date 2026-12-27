@@ -147,6 +147,7 @@ def tools(ui):
             ])),
         ],
         next=[("notice-explainer", "Got a real notice? What it means"),
+              ("notice-served-date-and-reply-clock", "A real notice? When it counts as served, and the reply date", "en"),  # round-80 notice-served-date-and-reply-clock
               ("tax-notice-risk-checker", "How likely is a tax notice?"),
               ("pan-aadhaar-link-guide", "Is your PAN linked to Aadhaar?")],
         sources=SRC, verified=VERIFIED,

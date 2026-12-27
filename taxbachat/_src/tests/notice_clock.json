@@ -1,0 +1,21 @@
+{
+ "page": "notice-served-date-and-reply-clock/",
+ "fn": "notice-served-date-and-reply-clock",
+ "today": "2027-08-14",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the date"}},
+  {"name": "E-mail sent 3 Aug, opened 12 Aug: served 3 Aug; 15 days = 18 Aug; from the notice date 2 Aug = 17 Aug; 4 days left", "in": {"mode": "email", "nd": "2027-08-02", "sd": "2027-08-03", "rd": "2027-08-12", "adr": "yes", "pk": "days", "per": 15, "frm": "svc"}, "expect": {"n.svc": "2027-08-03", "n.last": "2027-08-18", "n.safe": "2027-08-17", "n.left": 4, "n.events": 2, "hint": "~17 Aug 2027"}},
+  {"name": "Post: delivery counts, 30 days from 10 Aug = 9 Sep; from posting 4 Aug = 3 Sep", "in": {"mode": "post", "sd": "2027-08-04", "rd": "2027-08-10", "adr": "yes", "pk": "days", "per": 30, "frm": "svc"}, "expect": {"n.svc": "2027-08-10", "n.last": "2027-09-09", "n.safe": "2027-09-03", "n.doubt": 0}},
+  {"name": "Post with no delivery date counts from posting", "in": {"mode": "post", "sd": "2027-08-04", "adr": "yes", "pk": "days", "per": 30, "frm": "svc"}, "expect": {"n.svc": "2027-08-04", "n.last": "2027-09-03", "n.doubt": 1}},
+  {"name": "Period from the date on the notice", "in": {"mode": "portal", "nd": "2027-08-02", "sd": "2027-08-05", "adr": "yes", "pk": "days", "per": 30, "frm": "nd"}, "expect": {"n.svc": "2027-08-05", "n.last": "2027-09-01", "n.safe": "2027-09-01", "n.events": 1}},
+  {"name": "Wrong e-mail: first seen 12 Aug, safer date from 3 Aug", "in": {"mode": "email", "sd": "2027-08-03", "rd": "2027-08-12", "adr": "no", "pk": "days", "per": 15, "frm": "svc"}, "expect": {"n.svc": "2027-08-12", "n.last": "2027-08-27", "n.safe": "2027-08-18", "n.doubt": 1, "notes": "~wrong or old address"}},
+  {"name": "One month from 31 August is 30 September", "in": {"mode": "hand", "rd": "2027-08-31", "adr": "yes", "pk": "months", "per": 1, "frm": "svc"}, "expect": {"n.last": "2027-09-30"}},
+  {"name": "Fixed date, a Sunday (22 August 2027)", "in": {"mode": "portal", "sd": "2027-08-05", "adr": "yes", "pk": "date", "ld": "2027-08-22"}, "expect": {"n.last": "2027-08-22", "n.left": 8, "notes": "~falls on a Sunday"}},
+  {"name": "Fixed date had passed on delivery", "in": {"mode": "post", "sd": "2027-08-01", "rd": "2027-08-12", "adr": "yes", "pk": "date", "ld": "2027-08-10"}, "expect": {"n.left": -4, "n.events": 0, "verdict": "~The reply date was", "notes": "~already passed when it reached you"}},
+  {"name": "Last day is today", "in": {"mode": "hand", "rd": "2027-08-04", "adr": "yes", "pk": "days", "per": 10, "frm": "svc"}, "expect": {"n.last": "2027-08-14", "n.left": 0, "n.events": 1}},
+  {"name": "No period in the notice", "in": {"mode": "app", "sd": "2027-08-04", "adr": "yes", "pk": "none"}, "expect": {"n.svc": "2027-08-04", "n.last": "", "n.events": 0}},
+  {"name": "Reached before it was sent", "in": {"mode": "post", "sd": "2027-08-04", "rd": "2027-08-03", "pk": "days", "per": 15}, "expect": {"empty": true, "emptySub": "~Check the dates"}},
+  {"name": "Period missing", "in": {"mode": "portal", "sd": "2027-08-04", "pk": "days"}, "expect": {"empty": true, "emptySub": "~Enter how many days"}},
+  {"name": "Period from the notice date, but no date given", "in": {"mode": "portal", "sd": "2027-08-04", "pk": "days", "per": 15, "frm": "nd"}, "expect": {"empty": true, "emptySub": "~Enter the date printed"}}
+ ]
+}

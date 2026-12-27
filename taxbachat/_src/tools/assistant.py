@@ -2897,6 +2897,23 @@ Q("foreign-performer", "nri", "How is a foreign artist or athlete taxed on a fee
   kw="foreign artist athlete sportsman entertainer performer singer player concert match event fee 115bba 194e", s=["itd"], ck="2026-12-27")
 # ---- END round-79 gold-egr-conversion-cost, nri-sportsperson-entertainer-tax
 
+# ---- BEGIN round-80 notice-served-date-and-reply-clock, scrutiny-notice-first-response (sections 268, 270, 501 and 523 of the 2025 Act)
+Q("notice-served", "filing", "Does a tax notice sent by e-mail or on the portal count as served?",
+  "Yes, electronic service is allowed (section 501 of the Income-tax Act, 2025, old 282). The Act names no exact day, but it likely counts "
+  "from the day it was sent or appeared, not the day you opened it. By post, count from delivery. If it went to a wrong address, say so in "
+  "writing early, and still reply by the date.",
+  tl=["notice-served-date-and-reply-clock", "notice-explainer", "tax-message-scam-checker"],
+  alt=["is email notice valid", "notice served date", "did not see the notice on the portal", "notice sent to old address"],
+  kw="served service email portal post delivered received reply date clock", s=["itd"], ck="2026-12-27")
+Q("scrutiny-first-reply", "filing", "I got a scrutiny notice. How do I reply?",
+  "Check that it is on the portal, note the reply date, and gather papers for each point it names. It must be served within three months from the "
+  "end of the financial year in which you filed (section 270(9) of the Income-tax Act, 2025, old 143(2)). Reply on the portal, or ask for "
+  "more time before the date. If you ignore it, the officer can decide your income without you.",
+  tl=["scrutiny-notice-first-response", "notice-explainer", "ca-handoff-pack"],
+  alt=["scrutiny notice reply", "reply to scrutiny notice", "documents for scrutiny", "inquiry notice reply draft"],
+  kw="scrutiny inquiry notice reply draft documents papers 143(2) 142(1) 270(8) 268(1)", s=["itd"], ck="2026-12-27")
+# ---- END round-80 notice-served-date-and-reply-clock, scrutiny-notice-first-response
+
 def _curly(x):
     if isinstance(x, str):
         return re.sub(r"(?<=\w)'|'(?=\w)", "’", x)

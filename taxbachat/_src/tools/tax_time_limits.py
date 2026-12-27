@@ -97,6 +97,8 @@ def tools(ui):
         empty="Pick the tax year to see the time limits.",
         out_title="Time limits",
         next=[("notice-explainer", "Notice explainer"),
+              ("notice-served-date-and-reply-clock", "When was it served, and when is the reply due?", "en"),  # round-80 notice-served-date-and-reply-clock
+              ("scrutiny-notice-first-response", "Scrutiny or inquiry notice? Papers and a draft reply", "en"),  # round-80 scrutiny-notice-first-response
               ("appeal-deadline-and-fee-calculator", "Appeal deadline and fee calculator"),
               ("intimation-143-1-checker", "Intimation checker"),
               ("trust-income-application-calculator", "Trust income: the 85% test and accumulation years", "en")],  # round-65 trust-income-application-calculator

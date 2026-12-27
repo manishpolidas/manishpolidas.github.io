@@ -3627,6 +3627,24 @@ Q("cheque-bounce-dates", "misc", "My cheque bounced. What do I do, and by when?"
   alt=["cheque bounce notice time limit", "cheque bounce ho gaya kya kare", "section 138 notice days", "cheque returned insufficient funds", "last date for cheque bounce case"],
   kw="cheque check bounce bounced dishonour return memo notice 138 15 days 30 days complaint court", s=["rbi"], ck="2026-12-27")
 # ---- END round-85 online-fraud-money-back-checker, cheque-bounce-timeline
+# ---- BEGIN round-86 health-claim-shortfall-calculator, insurance-surrender-or-continue-calculator
+SRC["pib"] = ("Press Information Bureau", "https://www.pib.gov.in/")
+Q("health-claim-cut", "misc", "Why did my health insurance pay less than the hospital bill?",
+  "Common reasons are a room rent limit, a proportionate cut in doctor and surgery charges because the room cost more than that limit, a co-pay, a "
+  "deductible, a limit for the treatment, and items the policy does not cover. Your policy’s wording decides. The calculator shows each cut in "
+  "rupees. If one looks wrong, ask the insurer for the policy clause in writing.",
+  tl=["health-claim-shortfall-calculator", "health-insurance-cover-calculator"],
+  alt=["insurance paid less than bill", "mediclaim ka paisa kam mila", "room rent proportionate deduction", "co-pay in health insurance", "health claim partly settled", "non payable items in claim"],
+  kw="health insurance mediclaim claim cut short deduction room rent copay sub-limit deductible hospital bill", s=["pib"], ck="2026-12-27")
+Q("stop-life-policy", "misc", "Should I stop my LIC endowment policy or keep paying?",
+  "Only you can decide, but you can compare the numbers. Ask your insurer for the surrender value, the paid-up amount and the maturity amount. Then "
+  "set the maturity amount against what the surrender value and the premiums left could grow to elsewhere. If you surrender, your life "
+  "cover ends, so count the cost of new cover. A policy that is not market-linked and has a surrender value stays in force for a smaller paid-up amount if you "
+  "stop paying (section 113 of the Insurance Act, 1938).",
+  tl=["insurance-surrender-or-continue-calculator", "life-insurance-cover-calculator"],
+  alt=["lic policy band kare ya nahi", "surrender lic policy or continue", "paid up or surrender policy", "is endowment policy worth it", "surrender value loss"],
+  kw="surrender stop close lic endowment money back policy paid-up maturity premium return", s=["indiacode"], ck="2026-12-27")
+# ---- END round-86 health-claim-shortfall-calculator, insurance-surrender-or-continue-calculator
 
 def _curly(x):
     if isinstance(x, str):

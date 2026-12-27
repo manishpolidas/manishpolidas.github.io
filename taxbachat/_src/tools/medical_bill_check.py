@@ -109,6 +109,7 @@ def tools(ui):
               ("household-perks-perquisite-calculator", "Staff, utilities, club or card your employer pays", "en"),
               ("employer-perks-tax-checker", "Gifts, loans, meals and phone bills from your employer"),
               # ---- BEGIN round-74 health-deduction-proof-checker, serious-illness-prescription-checker
+              ("health-claim-shortfall-calculator", "Insurance paid less than the bill? See why", "en"),  # round-86 health-claim-shortfall-calculator
               ("health-deduction-proof-checker", "Health costs you paid yourself: does each one count?", "en"),
               ("serious-illness-prescription-checker", "Listed serious illness? Which specialist must prescribe", "en")],
               # ---- END round-74 health-deduction-proof-checker, serious-illness-prescription-checker

@@ -70,6 +70,7 @@ def tools(ui):
         next=[("school-fees-80c-checker", "Children's tuition fees: what each parent can claim", "en"),
               ("life-insurance-maturity-tax-calculator", "Will the payout be taxed?"),
               ("policy-exemption-before-you-buy", "Buying a new policy? Check it before you pay", "en"),  # round-76 policy-exemption-before-you-buy
+              ("insurance-surrender-or-continue-calculator", "Thinking of stopping a policy? Compare the choices", "en"),  # round-86 insurance-surrender-or-continue-calculator
               ("disabled-dependant-policy-checker", "A policy for a disabled dependant's future care", "en"),
               ("old-vs-new", "Old regime or new?")],
         related=["life-insurance-premium", "section-80c", "life-insurance-maturity", "choose-the-cheaper-regime"],

@@ -2150,6 +2150,11 @@ GUIDE_CALC.update({
     "nps-partial-withdrawal": ("nps-partial-withdrawal-tax-checker", "how much of the 25% limit is left"),
 })
 # ---- END round-75 ups-retirement-payout-checker, nps-partial-withdrawal-tax-checker
+# ---- BEGIN round-76 cgas-unused-balance-tax, reinvestment-clawback-checker (sections 82 to 86 of the 2025 Act, old 54, 54B, 54EC, 54F)
+GUIDE_CALC.update({"capital-gains-account-scheme": ("cgas-unused-balance-tax", "the tax if the deposit is not all used")})
+GUIDE_NEXT["section-54ec-bonds"] = (
+    "reinvestment-clawback-checker/", "Selling or pledging the bonds within five years? What comes back into tax")
+# ---- END round-76 cgas-unused-balance-tax, reinvestment-clawback-checker
 
 
 def guide_calc(b):

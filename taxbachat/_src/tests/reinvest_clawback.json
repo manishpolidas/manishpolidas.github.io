@@ -1,0 +1,25 @@
+{
+ "page": "reinvestment-clawback-checker/",
+ "fn": "reinvestment-clawback-checker",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the gain you kept out"}},
+  {"name": "House, sold in 24 months: cost 60L - 40L = 20L, gain 55L short-term on 20L income. New regime: 75L slab tax 18,30,000 + 10% surcharge + cess = 20,93,520, less 2,08,000 on 20L = 18,85,520; waiting: 15L x 12.5% x 1.04 = 1,95,000", "in": {"kind": "house", "ex": "4000000", "adate": "2025-06-01", "ev": "sell", "edate": "2027-01-15", "cost": "6000000", "price": "7500000", "ti": "2000000", "rg": "new"},
+   "expect": {"n.back": 4000000, "n.cost": 2000000, "n.gain": 5500000, "short": true, "n.taxed": 5500000, "n.tax": 1885520, "n.wait": 195000, "safe": "2028-06-01"}},
+  {"name": "Held over 24 months, inside three years: long-term 25L x 12.5% x 1.04 = 3,25,000", "in": {"kind": "house", "ex": "1000000", "adate": "2024-06-01", "ev": "sell", "edate": "2026-06-02", "cost": "6000000", "price": "7500000", "ti": "2000000", "rg": "new"},
+   "expect": {"short": false, "n.gain": 2500000, "n.tax": 325000, "n.wait": 195000, "n.saved": 130000}},
+  {"name": "Exactly 24 months is still short-term", "in": {"kind": "house", "ex": "1000000", "adate": "2024-06-01", "ev": "sell", "edate": "2026-06-01", "cost": "6000000", "price": "7500000"}, "expect": {"short": true}},
+  {"name": "The day before three years end: still inside", "in": {"kind": "house", "ex": "1000000", "adate": "2023-12-28", "ev": "sell", "edate": "2026-12-27", "cost": "6000000", "price": "6000000", "ti": "2000000"}, "expect": {"n.back": 1000000, "n.tax": 130000}},
+  {"name": "Three years over: full cost, nothing back", "in": {"kind": "house", "ex": "1000000", "adate": "2023-12-26", "ev": "sell", "edate": "2026-12-27", "cost": "6000000", "price": "6000000", "ti": "2000000"}, "expect": {"n.back": 0, "n.tax": 0}},
+  {"name": "Untaxed gain above the cost: cost nil", "in": {"kind": "farm", "ex": "5000000", "adate": "2024-06-01", "ev": "sell", "edate": "2026-12-01", "cost": "4000000", "price": "4500000", "ti": "2000000"}, "expect": {"n.cost": 0, "n.gain": 4500000, "n.back": 4000000}},
+  {"name": "Shares into a house, sold: old gain 20L plus own gain 5L, both long-term: 25L x 13% = 3,25,000", "in": {"kind": "other", "ex": "2000000", "adate": "2024-06-01", "ev": "sell", "edate": "2026-12-01", "cost": "6000000", "price": "6500000", "ti": "2000000", "rg": "new"},
+   "expect": {"n.back": 2000000, "n.cost": 6000000, "n.gain": 500000, "n.taxed": 2500000, "n.tax": 325000, "n.wait": 65000}},
+  {"name": "Loan on bonds in year four: all 30L back, 3,90,000", "in": {"kind": "bonds", "ex": "3000000", "adate": "2023-01-10", "ev": "loan", "edate": "2026-12-01", "ti": "1800000", "rg": "new"}, "expect": {"n.back": 3000000, "n.tax": 390000, "safe": "2028-01-10"}},
+  {"name": "Bonds repaid on the fifth anniversary: nothing back", "in": {"kind": "bonds", "ex": "3000000", "adate": "2021-12-10", "ev": "sell", "edate": "2026-12-10"}, "expect": {"n.back": 0, "n.tax": 0}},
+  {"name": "Another house bought 18 months after selling shares", "in": {"kind": "other", "ex": "2000000", "sdate": "2025-06-01", "ev": "buy2", "edate": "2026-12-01", "ti": "2000000", "rg": "new"}, "expect": {"n.back": 2000000, "n.tax": 260000, "n.wait": 0, "safe": "2027-06-01"}},
+  {"name": "Built within three years, bought after two: only building brings it back", "in": {"kind": "other", "ex": "2000000", "sdate": "2024-06-01", "ev": "build2", "edate": "2026-12-01"}, "expect": {"n.back": 2000000}},
+  {"name": "The same dates, bought", "in": {"kind": "other", "ex": "2000000", "sdate": "2024-06-01", "ev": "buy2", "edate": "2026-12-01"}, "expect": {"n.back": 0}},
+  {"name": "Another house after a house sale: section 82 has no such bar", "in": {"kind": "house", "ex": "2000000", "sdate": "2025-06-01", "ev": "buy2", "edate": "2026-12-01"}, "expect": {"n.back": 0, "n.tax": 0}},
+  {"name": "Loan on the new house: not an event", "in": {"kind": "house", "ex": "2000000", "adate": "2025-06-01", "ev": "loan", "edate": "2026-12-01"}, "expect": {"n.back": 0}}
+ ]
+}

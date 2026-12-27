@@ -1,0 +1,20 @@
+{
+ "page": "cgas-unused-balance-tax/",
+ "fn": "cgas-unused-balance-tax",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the date of the sale"}},
+  {"name": "Example: 10L + 30L covers 40L; 28L really spent, 12L taxed; 12.5% and 4% cess on 12L = 1,56,000; new-regime rebate on 10L stops as income passes 12L, so 40,000 slab tax + cess = 41,600 more", "in": {"kind": "house", "sdate": "2024-06-10", "gain": "4000000", "spent": "1000000", "dep": "3000000", "used": "1800000", "ti": "1000000", "rg": "new"},
+   "expect": {"n.unused": 1200000, "n.before": 4000000, "n.after": 2800000, "n.taxed": 1200000, "n.tax": 197600, "year": "2027-28", "end": "2027-06-10"}},
+  {"name": "20L other income: 12L x 12.5% x 1.04 = 1,56,000 only", "in": {"sdate": "2024-06-10", "gain": "4000000", "spent": "1000000", "dep": "3000000", "used": "1800000", "ti": "2000000", "rg": "new"}, "expect": {"n.tax": 156000}},
+  {"name": "Shares: X = 50L x 80/100 = 40L, Y = 50L x 50/100 = 25L, taxed 15L though 30L is unused", "in": {"kind": "other", "sdate": "2023-05-01", "gain": "5000000", "nsp": "10000000", "spent": "2000000", "dep": "6000000", "used": "3000000", "ti": "2000000", "rg": "new"},
+   "expect": {"n.unused": 3000000, "n.before": 4000000, "n.after": 2500000, "n.taxed": 1500000, "n.tax": 195000, "year": "2026-27"}},
+  {"name": "Shares without the net sale price: asks for it", "in": {"kind": "other", "sdate": "2023-05-01", "gain": "5000000", "dep": "6000000"}, "expect": {"empty": true, "emptySub": "~Enter the net sale price"}},
+  {"name": "Farmland: two years, not three", "in": {"kind": "farm", "sdate": "2025-03-31", "gain": "1000000", "dep": "1000000", "used": "0", "ti": "2000000"}, "expect": {"n.taxed": 1000000, "year": "2026-27", "end": "2027-03-31"}},
+  {"name": "House sold 31 March 2024: three years end 31 March 2027, tax year 2026-27", "in": {"sdate": "2024-03-31", "gain": "1000000", "dep": "1000000"}, "expect": {"year": "2026-27"}},
+  {"name": "House sold 1 April 2024: tax year 2027-28", "in": {"sdate": "2024-04-01", "gain": "1000000", "dep": "1000000"}, "expect": {"year": "2027-28"}},
+  {"name": "Deposit 50L for a 40L gain, 45L used: nothing taxed", "in": {"sdate": "2024-06-10", "gain": "4000000", "dep": "5000000", "used": "4500000"}, "expect": {"n.unused": 500000, "n.taxed": 0, "n.tax": 0}},
+  {"name": "12 crore gain and deposit, 9 crore used: only 10 crore counted, 1 crore taxed", "in": {"sdate": "2024-06-10", "gain": "120000000", "dep": "120000000", "used": "90000000"}, "expect": {"n.before": 100000000, "n.taxed": 10000000}},
+  {"name": "Used in full", "in": {"sdate": "2024-06-10", "gain": "4000000", "dep": "4000000", "used": "4000000"}, "expect": {"n.taxed": 0, "verdict": "~Nothing comes back"}}
+ ]
+}

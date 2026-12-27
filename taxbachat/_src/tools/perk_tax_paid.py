@@ -77,7 +77,7 @@ def tools(ui):
               ("medical-bill-from-employer-checker", "Medical bills and health insurance from your employer", "en"),
               ("company-car-perquisite-calculator", "Use a company car? Its monthly perquisite")],
         assume=f"Tax year {ui.TAX_YEAR}, a resident employee under 60 with no other income, amounts for one year. Tax is from "
-               "the site's tax engine, with the standard deduction and cess. Your employer's payroll decides the figure it "
+               "the site's tax engine, with the standard deduction and cess. We count cess and any surcharge in the average rate, which is our reading. Your employer's payroll decides the figure it "
                "pays and reports.",
         sections=[
             ("How it works", ui.steps([

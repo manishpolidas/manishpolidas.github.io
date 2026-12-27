@@ -45,7 +45,8 @@ def tools(ui):
                  "b_price": "6600000", "b_bas": "cpt", "b_area": "750", "b_chg": "200000", "b_reg": "400000"},
         empty="Enter the price and area of two flats to compare them.",
         out_title="Your flats compared",
-        next=[("rent-vs-buy-calculator", "Rent or buy?"), ("home-loan-eligibility-calculator", "How big a home loan you can get"),
+        next=[("home-purchase-path", "Buying a home: the cash you need and the steps in order", "en"),  # round-90
+              ("rent-vs-buy-calculator", "Rent or buy?"), ("home-loan-eligibility-calculator", "How big a home loan you can get"),
               ("property-buyer-checklist", "Tax checks before you buy"), ("emi-calculator", "Work out the EMI"),
               ("rent-split-and-shared-expense-calculator", "Still sharing a rented flat? Split the rent and bills"),
               ("builder-delay-interest-calculator", "Builder late with the flat? The interest due", "en"),  # round-86 builder-delay-interest-calculator

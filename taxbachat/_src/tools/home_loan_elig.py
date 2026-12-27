@@ -57,7 +57,8 @@ def tools(ui):
         form=form, script="t/home-loan-elig.js", scripts=("t/loan-lib.js",),
         example={"inc": "100000", "emis": "10000", "foir": "50", "rate": "8.5", "ten": "20", "dp": "1500000", "ltv": "80"},
         who=["home", "salaried"],
-        next=[("home-loan-tax-calculator", "Tax benefit on the home loan"), ("emi-calculator", "The EMI and the schedule"),
+        next=[("home-purchase-path", "Buying a home: the cash you need and the steps in order", "en"),  # round-90
+              ("home-loan-tax-calculator", "Tax benefit on the home loan"), ("emi-calculator", "The EMI and the schedule"),
               ("rent-vs-buy-calculator", "Rent or buy?"),
               ("income-proof-pack", "Income proof pack for the lender", "en"),  # round-67 income-proof-pack
               ("debt-payoff-planner", "Other loans too? See which to close first", "en"),  # round-84 debt-payoff-planner

@@ -61,7 +61,8 @@ def tools(ui):
         example={"price": "8000000", "sdv": "7500000", "who": "m", "duty": "6", "dutyw": "4", "regp": "1", "regcap": "50000", "oth": "20000", "loan": "6000000"},
         empty="Enter the price and your state’s rates.",
         out_title="What you pay",
-        next=[("property-purchase-tds-calculator", "The TDS on each payment, and when to deposit it"),
+        next=[("home-purchase-path", "Buying a home: the cash you need and the steps in order", "en"),  # round-90
+              ("property-purchase-tds-calculator", "The TDS on each payment, and when to deposit it"),
               ("property-buyer-checklist", "The buyer’s full tax checklist"),
               ("flat-area-price-comparer", "Compare two flats at their full cost", "en"),
               ("emi-calculator", "The EMI on your loan")],

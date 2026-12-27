@@ -74,7 +74,8 @@ def tools(ui):
         empty="Enter your money, your age and how you would split it.",
         out_title="Your monthly income",
         small="Information, not advice. We do not suggest a split or a product. Not connected with any bank, the post office or the RBI.",
-        next=[("scss-calculator", "SCSS in detail, with early closing"),
+        next=[("retirement-path", "Retiring soon: what you will get and what to do", "en"),  # round-90
+              ("scss-calculator", "SCSS in detail, with early closing"),
               ("post-office-mis-calculator", "Post office monthly scheme in detail", "en"),
               ("rbi-floating-rate-bonds-calculator", "RBI bonds in detail"),
               ("form-15g-15h-checker", "Stop TDS if your tax is nil"),

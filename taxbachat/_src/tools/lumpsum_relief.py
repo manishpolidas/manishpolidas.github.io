@@ -111,7 +111,8 @@ def tools(ui):
                  "inc2": "1000000", "rg2": "new", "inc3": "1000000", "rg3": "new", "inc4": "1000000", "rg4": "new"},
         empty="Enter the taxable lump sum and your incomes to see the relief.",
         out_title="Your relief",
-        next=[("salary-arrears-relief-calculator", "Salary arrears relief calculator"),
+        next=[("retirement-path", "Retiring soon: what you will get and what to do", "en"),  # round-90
+              ("salary-arrears-relief-calculator", "Salary arrears relief calculator"),
               ("gratuity-calculator", "Gratuity calculator: the tax-free part"),
               ("full-and-final-settlement-calculator", "Full and final settlement calculator"),
               ("leave-encashment-calculator", "Leave encashment calculator"),

@@ -88,7 +88,8 @@ def tools(ui):
         example={"who": "other", "grat": "yes", "lump": "1200000", "pct": "40", "inc": "900000", "rg": "new", "age": "60"},
         empty="Enter the lump sum and the share of pension you commuted to see the tax-free part.",
         out_title="Your commuted pension",
-        next=[("retirement-lumpsum-relief-calculator", "Taxable part? Relief on commuted pension under section 157", "en"),
+        next=[("retirement-path", "Retiring soon: what you will get and what to do", "en"),  # round-90
+              ("retirement-lumpsum-relief-calculator", "Taxable part? Relief on commuted pension under section 157", "en"),
               ("superannuation-payout-checker", "Superannuation fund payout: tax-free or taxed?", "en"),
               ("gratuity-calculator", "Gratuity calculator: the tax-free part"),
               ("central-pension-da-calculator", "Your monthly pension with the current DR", "en"),  # round-86 central-pension-da-calculator

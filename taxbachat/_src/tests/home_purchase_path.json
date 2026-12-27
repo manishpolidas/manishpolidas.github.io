@@ -1,0 +1,198 @@
+{
+ "page": "home-purchase-path/",
+ "fn": "home-purchase-path",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date"
+   }
+  },
+  {
+   "name": "No price",
+   "in": {
+    "sign": "2027-01-15"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~price of the home"
+   }
+  },
+  {
+   "name": "Example: 80,00,000 + 7% 5,60,000 + 5% 4,00,000 = 89,60,000; less 60,00,000 = 29,60,000; short 4,60,000; TDS 1% 80,000",
+   "in": {
+    "sign": "2027-01-15",
+    "price": 8000000,
+    "state": 7,
+    "gst": 5,
+    "sav": 2500000,
+    "loan": 6000000,
+    "bld": true
+   },
+   "expect": {
+    "n.total": 8960000,
+    "n.chg": 560000,
+    "n.gst": 400000,
+    "n.part": 2000000,
+    "n.own": 2960000,
+    "n.gap": 460000,
+    "n.tds": 80000,
+    "verdict": "~29,60,000",
+    "hint": "~4,60,000 short",
+    "n.ids": "elig,compare,rera,lawyer,rates,value,own,tds,emi,gst,reg,tax,proof,loantax,save",
+    "n.dates": "elig:,compare:,rera:,lawyer:2027-01-01,rates:2027-01-01,value:2027-01-08,own:2027-01-15,tds:,emi:2027-01-22,gst:,reg:2027-03-01,tax:2027-03-01,proof:2027-03-16,loantax:2027-03-16,save:2027-04-15"
+   }
+  },
+  {
+   "name": "TDS edge: 50,00,000 has 1% = 50,000",
+   "in": {
+    "sign": "2027-01-15",
+    "price": 5000000,
+    "state": 7,
+    "gst": 5,
+    "sav": 2500000,
+    "bld": true
+   },
+   "expect": {
+    "n.tds": 50000,
+    "n.own": 5600000
+   }
+  },
+  {
+   "name": "TDS edge: 49,99,999 has none, and no TDS step; duty 7% = 3,50,000 rounded",
+   "in": {
+    "sign": "2027-01-15",
+    "price": 4999999,
+    "state": 7,
+    "sav": 2500000
+   },
+   "expect": {
+    "n.tds": 0,
+    "n.chg": 350000,
+    "n.own": 5349999,
+    "n.ids": "compare,lawyer,rates,value,own,reg,tax,proof,save"
+   }
+  },
+  {
+   "name": "NRI seller: no TDS figure, its own step",
+   "in": {
+    "sign": "2027-01-15",
+    "price": 8000000,
+    "state": 7,
+    "gst": 5,
+    "sav": 2500000,
+    "loan": 6000000,
+    "bld": true,
+    "nri": true
+   },
+   "expect": {
+    "n.tds": 0,
+    "n.own": 2960000,
+    "n.ids": "elig,compare,rera,lawyer,rates,value,own,tdsnri,emi,gst,reg,tax,proof,loantax,save"
+   }
+  },
+  {
+   "name": "Loan equal to the price: only charges are your own",
+   "in": {
+    "sign": "2027-01-15",
+    "price": 8000000,
+    "state": 7,
+    "sav": 2500000,
+    "loan": 8000000
+   },
+   "expect": {
+    "n.own": 560000,
+    "n.part": 0,
+    "n.gap": -1940000,
+    "n.ids": "elig,compare,lawyer,rates,value,tds,emi,reg,tax,proof,loantax,save",
+    "hint": ""
+   }
+  },
+  {
+   "name": "Loan above the price",
+   "in": {
+    "sign": "2027-01-15",
+    "price": 8000000,
+    "state": 7,
+    "gst": 5,
+    "sav": 2500000,
+    "loan": 8000001,
+    "bld": true
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~more than the price"
+   }
+  },
+  {
+   "name": "Savings exactly enough",
+   "in": {
+    "sign": "2027-01-15",
+    "price": 8000000,
+    "state": 7,
+    "gst": 5,
+    "sav": 2960000,
+    "loan": 6000000,
+    "bld": true
+   },
+   "expect": {
+    "n.gap": 0,
+    "sub": "~nothing left",
+    "hint": ""
+   }
+  },
+  {
+   "name": "No rates typed: said so, nothing assumed",
+   "in": {
+    "sign": "2027-01-15",
+    "price": 8000000,
+    "sav": 2500000,
+    "loan": 6000000,
+    "bld": true
+   },
+   "expect": {
+    "n.total": 8000000,
+    "n.own": 2000000,
+    "hint": "~not counted yet"
+   }
+  },
+  {
+   "name": "Rate over 100",
+   "in": {
+    "sign": "2027-01-15",
+    "price": 8000000,
+    "state": 101,
+    "gst": 5,
+    "sav": 2500000,
+    "loan": 6000000,
+    "bld": true
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~percentage"
+   }
+  },
+  {
+   "name": "Decimal rate: 6.5% of 75,00,000 = 4,87,500",
+   "in": {
+    "sign": "2027-01-15",
+    "price": 7500000,
+    "state": 6.5,
+    "sav": 2500000,
+    "loan": 6000000,
+    "bld": true
+   },
+   "expect": {
+    "n.chg": 487500,
+    "n.own": 1987500
+   }
+  },
+  {
+   "name": "Links carry the figures",
+   "eval": "(function(){var h=TB.calc['home-purchase-path']({'sign': '2027-01-15', 'price': 8000000, 'state': 7, 'gst': 5, 'sav': 2500000, 'loan': 6000000, 'bld': true}).html;var w=['emi-calculator/?amt=6000000', 'property-purchase-tds-calculator/?price=8000000', 'gap-checker/?side=buyer&amp;price=8000000', 'registration-calculator/?price=8000000&amp;loan=6000000', 'property-buyer-checklist/?price=8000000&amp;sres=res'].filter(function(x){return h.indexOf(x)<0});return w.length?'missing '+w.join(' '):true})()"
+  }
+ ]
+}

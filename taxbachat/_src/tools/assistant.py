@@ -4050,6 +4050,20 @@ Q("lost-job-runway", "salary", "I lost my job. How long will my money last, and 
   alt=["laid off what to do", "how long will my savings last without a job", "job loss checklist", "naukri chali gayi kya kare", "got fired what next money"],
   kw="lost job laid off layoff fired retrenched unemployed savings months runway emi", s=["pib"], ck="2026-12-27")
 # ---- END round-90 death-in-family-path, job-loss-path
+# ---- BEGIN round-90 home-purchase-path, retirement-path (tools/life_path.py)
+Q("home-cash-needed", "money", "I am buying a flat. How much money of my own do I need, and what do I do first?",
+  "Add stamp duty, registration and any GST to the price, then take away the loan. The rest must come from you. Check your loan first, have a lawyer read the papers, and hold back the TDS from the "
+  "seller’s payment if it applies. The page adds it up with your state’s rates and gives a dated list.",
+  tl=["home-purchase-path", "stamp-duty-registration-calculator"],
+  alt=["total cost of buying a flat", "how much cash needed to buy a house", "steps to buy a flat", "ghar kharidne me kitna kharcha", "first home what to do in order"],
+  kw="buy buying flat house home own money cash needed total cost steps down payment", s=["itd"], ck="2026-12-27")
+Q("retiring-soon", "salary", "I am retiring next year. What will I get, and what should I do?",
+  "Most people get gratuity, pay for unused leave and their PF, and some get a monthly pension. Much of it can be tax-free. Before you leave, check your PF record, nominees and health cover. "
+  "The page adds up the lump sums after tax and gives a dated list.",
+  tl=["retirement-path", "retiree-monthly-income-planner"],
+  alt=["retiring next year what to do", "what money will i get on retirement", "retirement checklist before last day", "retire hone par kya kya milta hai", "things to do before retirement"],
+  kw="retiring retire retirement soon lump sum gratuity leave pf pension checklist", s=["itd"], ck="2026-12-27")
+# ---- END round-90 home-purchase-path, retirement-path
 
 def _curly(x):
     if isinstance(x, str):

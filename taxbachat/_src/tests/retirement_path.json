@@ -1,0 +1,227 @@
+{
+ "page": "retirement-path/",
+ "fn": "retirement-path",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~last working day"
+   }
+  },
+  {
+   "name": "Date only",
+   "in": {
+    "last": "2027-03-31"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~basic pay or your PF"
+   }
+  },
+  {
+   "name": "No years",
+   "in": {
+    "last": "2027-03-31",
+    "basic": 52000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~years with"
+   }
+  },
+  {
+   "name": "Example: 52,000*15/26*25 = 7,50,000; 52,000*240/30 = 4,16,000; + 30,00,000 = 41,66,000; /240 = 17,358 + 8,000",
+   "in": {
+    "last": "2027-03-31",
+    "basic": 52000,
+    "yrs": 25,
+    "leave": 240,
+    "pf": 3000000,
+    "pen": 8000,
+    "hc": true,
+    "s60": true
+   },
+   "expect": {
+    "n.grat": 750000,
+    "n.leave": 416000,
+    "n.taxed": 0,
+    "n.tax": 0,
+    "n.net": 4166000,
+    "n.month": 25358,
+    "n.ret": "2027-07-31",
+    "n.ids": "pfrec,nominee,grat,leave,health,dues,pf,eps,place,budget,form,adv,senior,ret",
+    "n.dates": "pfrec:,nominee:,grat:2026-12-31,leave:2027-01-30,health:2027-02-14,dues:2027-03-31,pf:2027-04-15,eps:2027-04-15,place:2027-04-30,budget:2027-05-15,form:2027-05-30,adv:2027-05-30,senior:2027-05-30,ret:2027-07-31"
+   }
+  },
+  {
+   "name": "Five years exactly: 26,000*15/26*5 = 75,000",
+   "in": {
+    "last": "2027-03-31",
+    "basic": 26000,
+    "yrs": 5
+   },
+   "expect": {
+    "n.grat": 75000,
+    "n.net": 75000,
+    "n.month": 312
+   }
+  },
+  {
+   "name": "4.9 years: no gratuity",
+   "in": {
+    "last": "2027-03-31",
+    "basic": 26000,
+    "yrs": 4.9,
+    "pf": 100000
+   },
+   "expect": {
+    "n.grat": 0,
+    "n.net": 100000,
+    "hint": "~five years"
+   }
+  },
+  {
+   "name": "Part year: 5.5 counts 5 (75,000)",
+   "in": {
+    "last": "2027-03-31",
+    "basic": 26000,
+    "yrs": 5.5
+   },
+   "expect": {
+    "n.grat": 75000
+   }
+  },
+  {
+   "name": "Part year: 5.6 counts 6 (90,000)",
+   "in": {
+    "last": "2027-03-31",
+    "basic": 26000,
+    "yrs": 5.6
+   },
+   "expect": {
+    "n.grat": 90000
+   }
+  },
+  {
+   "name": "Gratuity held at 20 lakh: 2,60,000*15/26*30 = 45,00,000",
+   "in": {
+    "last": "2027-03-31",
+    "basic": 260000,
+    "yrs": 30
+   },
+   "expect": {
+    "n.grat": 2000000
+   }
+  },
+  {
+   "name": "Leave at 10 months exactly: 300 days, all free",
+   "in": {
+    "last": "2027-03-31",
+    "basic": 100000,
+    "yrs": 20,
+    "leave": 300
+   },
+   "expect": {
+    "n.leave": 1000000,
+    "n.taxed": 0,
+    "n.tax": 0
+   }
+  },
+  {
+   "name": "360 days: 12,00,000, 10,00,000 free, 2,00,000 taxed. New regime: pay 12,00,000-75,000 = 11,25,000 is nil after rebate; 13,25,000 taxed 60,000 + 15% of 1,25,000 = 78,750, + 4% = 81,900",
+   "in": {
+    "last": "2027-03-31",
+    "basic": 100000,
+    "yrs": 20,
+    "leave": 360
+   },
+   "expect": {
+    "n.free": 1000000,
+    "n.taxed": 200000,
+    "n.tax": 81900,
+    "n.net": 2271946,
+    "hint": "~taxed"
+   }
+  },
+  {
+   "name": "Last day 30 June: 3 months of pay, so 3,00,000 + 2,00,000 is under the rebate line, no tax",
+   "in": {
+    "last": "2027-06-30",
+    "basic": 100000,
+    "yrs": 20,
+    "leave": 360
+   },
+   "expect": {
+    "n.taxed": 200000,
+    "n.tax": 0,
+    "n.ret": ""
+   }
+  },
+  {
+   "name": "30 days a year limit: 5 years = 150 days free of 200; 1,00,000/30*200 = 6,66,667, free 5,00,000",
+   "in": {
+    "last": "2027-03-31",
+    "basic": 100000,
+    "yrs": 5,
+    "leave": 200
+   },
+   "expect": {
+    "n.leave": 666667,
+    "n.free": 500000,
+    "n.taxed": 166667
+   }
+  },
+  {
+   "name": "Government: leave all free, gratuity left out, no PF steps",
+   "in": {
+    "last": "2027-03-31",
+    "basic": 100000,
+    "yrs": 30,
+    "leave": 360,
+    "gov": true,
+    "com": true,
+    "nps": true
+   },
+   "expect": {
+    "n.grat": 0,
+    "n.leave": 1200000,
+    "n.tax": 0,
+    "n.net": 1200000,
+    "hint": "~not counted",
+    "n.ids": "nominee,grat,leave,com,nps,place,budget,form,ret"
+   }
+  },
+  {
+   "name": "Government, no leave or PF",
+   "in": {
+    "last": "2027-03-31",
+    "basic": 100000,
+    "yrs": 30,
+    "gov": true
+   },
+   "expect": {
+    "n.net": 0,
+    "verdict": "~service rules"
+   }
+  },
+  {
+   "name": "Private with a commuted pension: the relief step shows",
+   "in": {
+    "last": "2027-03-31",
+    "basic": 26000,
+    "yrs": 5,
+    "com": true
+   },
+   "expect": {
+    "n.ids": "nominee,grat,leave,com,dues,relief,place,budget,form,ret"
+   }
+  },
+  {
+   "name": "Links carry the figures",
+   "eval": "(function(){var h=TB.calc['retirement-path']({'last': '2027-03-31', 'basic': 52000, 'yrs': 25, 'leave': 240, 'pf': 3000000, 'pen': 8000, 'hc': true, 's60': true}).html;var w=['gratuity-calculator/?left=2027-03-31&amp;basic=52000&amp;sector=cov', 'leave-encashment-calculator/?avg=52000&amp;years=25&amp;credit=240&amp;sector=pvt', 'income-planner/?ri_corpus=4166000&amp;ri_pen=96000', 'checker/?pf_why=ret', 'eps-pension-calculator/?wage=52000'].filter(function(x){return h.indexOf(x)<0});return w.length?'missing '+w.join(' '):true})()"
+  }
+ ]
+}

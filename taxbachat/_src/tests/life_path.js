@@ -32,7 +32,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log("FAIL " + m); }
     // the date today, every box ticked
     await p.fill("#" + D.base, TODAY);
     await p.evaluate(() => { document.querySelectorAll("#tf input[type=checkbox]").forEach((c) => { if (!c.checked) c.click(); }); });
-    for (const id of await p.$$eval("#tf .fld:not(.ck) input[type=text]", (a) => a.map((x) => x.id))) await p.fill("#" + id, "100000");
+    for (const id of await p.$$eval("#tf .fld:not(.ck) input[type=text]", (a) => a.map((x) => x.id))) await p.fill("#" + id, /%/.test(await p.locator(`label[for="${id}"]`).innerText()) ? "5" : "100000");
     await p.waitForFunction(() => document.querySelectorAll("#tx li[data-lp]").length > 3);
     const n = await p.locator("#tx li[data-lp]").count(), dated = p.locator("#tx li[data-lp]", { has: p.locator(".lp-d", { hasText: /^Around/ }) }).first(), id0 = await dated.getAttribute("data-lp");
     const events = async () => p.evaluate(() => { const t = TB.lifePath.ics(); return { t: t.replace(/\r\n /g, ""), n: (t.match(/BEGIN:VEVENT/g) || []).length }; });

@@ -51,6 +51,12 @@ RELATED = [   # (slug, name, blurb): the hub lists the calculator first, then th
     ("cash-rules-checker", "Cash rules checker", "Limits on paying and receiving cash, and the safer ways to pay."),
     ("ais-matcher", "AIS matcher", "Check what your Annual Information Statement shows against your own records."),
     ("emi-calculator", "EMI calculator", "The monthly instalment and total interest on a loan, before you convert a purchase to EMI."),
+    # ---- BEGIN round-84 credit-card-minimum-due-calculator, personal-loan-true-cost-calculator
+    ("credit-card-minimum-due-calculator", "Credit card minimum due calculator", "How long the debt lasts if you pay only the "
+     "minimum, and the payment that ends it sooner."),
+    ("personal-loan-true-cost-calculator", "Personal loan true cost calculator", "The real yearly rate on a loan or a no-cost "
+     "EMI, once fees and the lost discount are counted."),
+    # ---- END round-84 credit-card-minimum-due-calculator, personal-loan-true-cost-calculator
 ]
 
 
@@ -125,7 +131,9 @@ def tools(ui):
         css=CSS,
         next=[("high-value-transaction-report-checker", "Will your card issuer report this year’s card bills?"),
               ("pan-quoting-checker", "When you must quote your PAN"),
-              ("tcs-calculator", "Spending abroad? The TCS calculator")],
+              ("tcs-calculator", "Spending abroad? The TCS calculator"),
+              ("credit-card-minimum-due-calculator", "Paying only the minimum due? See when it ends", "en"),  # round-84 credit-card-minimum-due-calculator
+              ("personal-loan-true-cost-calculator", "Is a no-cost EMI really free?", "en")],  # round-84 personal-loan-true-cost-calculator
         assume="Rewards are worked on full spend blocks (₹250 at 2 points per ₹100 earns 4 points), as most cards do; "
                "check yours. Interest is a rough figure: your rate times the months, with no compounding, GST or late fee.",
         small="Information, not advice. Not affiliated with any bank or card network. Every rate here is the one you typed.",

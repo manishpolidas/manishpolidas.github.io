@@ -65,7 +65,8 @@ def _emi(ui):
          ["Interest", "₹52,06,939 − ₹25,00,000", "₹27,06,939"]])
     return dict(
         slug="emi-calculator",
-        next=[("home-loan-eligibility-calculator", "How big a home loan you can get"), ("home-loan-tax-calculator", "Tax benefit on the home loan")],
+        next=[("home-loan-eligibility-calculator", "How big a home loan you can get"), ("home-loan-tax-calculator", "Tax benefit on the home loan"),
+              ("personal-loan-true-cost-calculator", "The true cost of a loan app or no-cost EMI", "en")],  # round-84 personal-loan-true-cost-calculator
         group="money",
         also=["vehicle"],
         order=12,

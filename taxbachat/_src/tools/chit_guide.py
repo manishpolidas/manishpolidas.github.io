@@ -9,6 +9,10 @@ SRC_AMEND = ("Chit Funds (Amendment) Act, 2019 (Act 41 of 2019, assent 5 Decembe
 SRC_ACT = ("Chit Funds Act, 1982 on India Code", "https://www.indiacode.nic.in/")
 SRC_GST = ("CBIC: Notification 11/2017-Central Tax (Rate), entry 15 under heading 9971 (foreman of a chit fund)",
            "https://cbic-gst.gov.in/hindi/pdf/central-tax-rate/Notification11-CGST.pdf")
+SRC_GST22 = ("CBIC: Notification 03/2022-Central Tax (Rate), 13 July 2022", "https://cbic-gst.gov.in/pdf/central-tax-rate/03_2022-ctr-eng.pdf")
+SRC_GST47 = ("PIB, 29 June 2022: 47th GST Council meeting, foreman of a chit fund from 12% to 18% from 18 July 2022", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1838020")
+SRC_S21 = ("Chit Funds Act, 1982, section 21 on India Code: commission up to seven per cent, from 1 January 2020", "https://indiacode.gov.in/handle/123456789/526348")
+SRC_S13 = ("Chit Funds Act, 1982, section 13 on India Code: limits of ₹3 lakh and ₹18 lakh", "https://indiacode.gov.in/handle/123456789/526340")
 SRC_SAHIB = ("CIT v. Sahib Chits (Delhi) (P.) Ltd., Delhi High Court, summary on TaxGuru",
              "https://taxguru.in/income-tax/amount-disbursed-by-chit-fund-company-to-its-members-from-their-contribution-cannot-be-treated-as-interest.html")
 SRC_SIVANI = ("Sri Sivani Educational Society v. ITO, ITAT Visakhapatnam, order on TaxGuru",
@@ -83,7 +87,7 @@ def _try(ui):
 {fld("cg-pot", "Chit value", "The amount the winner is paid before discount", "1,00,000", val="1,00,000")}
 {fld("cg-n", "Members and months", "One instalment a month, one member wins each month", "20", val="20")}
 {fld("cg-disc", "Average monthly discount", "What the winner gives up each month", "20,000", val="20,000")}
-{fld("cg-comm", "Foreman’s commission, per cent", "The cap is 7% of the chit value as last notified; check with the Registrar", "5", dec=True, val="5")}
+{fld("cg-comm", "Foreman’s commission, per cent", "The legal cap is 7% of the chit value (section 21(1)(b))", "5", dec=True, val="5")}
 {fld("cg-inc", "Your other taxable income a year", "Slab income, new regime, tax year 2026-27", "15,00,000", val="15,00,000")}
 <div class="cg-out" id="cg-out" aria-live="polite">Enter the chit to see the last taker’s gain and the tax on it.</div></div>"""
 
@@ -128,8 +132,7 @@ Treated a trust’s chit contributions as governed by mutuality and so not an in
 If you run a business and the chit is part of it, the discount may be an allowed business cost; ask a chartered accountant.</p>"""),
         ("gst", "GST on the foreman’s commission", f"""
 <p>Services of a foreman of a chit fund in relation to a chit are listed under heading 9971 in <a href="{E(SRC_GST[1])}" rel="noopener">Notification 11/2017-Central Tax (Rate), entry 15</a>. GST is on the foreman’s commission or fee, not on your instalments or the prize.
-As notified in 2017, the entry gives a central tax rate of 6%, so 12% in all (6% central plus 6% state or UT), on the condition that the foreman has not taken credit of input tax on goods used for the service. No amendment up to January 2025 changes entry 15. Many online guides now say 18%. The rate changes of 22 September 2025 rearranged the 12% rate, and we could not open the amending notification, so the current rate is <b>not confirmed</b>: it is 12% or 18%. Check the GST line on the foreman’s invoice. (Read 10 December 2026.)
-The 2017 text we could read shows a lower rate, which later notifications may have changed.</p>
+As notified in 2017, the rate was 12% (6% central plus 6% state or UT). From 18 July 2022 the rate is <b>18%</b>: the GST Council’s 47th meeting moved “Services supplied by foreman to chit fund” from 12% to 18% (<a href="{E(SRC_GST47[1])}" rel="noopener">PIB, 29 June 2022</a>), and <a href="{E(SRC_GST22[1])}" rel="noopener">Notification 03/2022-Central Tax (Rate)</a> removed the lower-rate entry from that day. The Council’s list of service rate changes of September 2025 does not mention chit funds. (Read 27 December 2026.)</p>
 <p>As an individual you pay the GST only as part of what the foreman charges. You file nothing for it.</p>"""),
         ("cash", "Cash limits and your AIS", """
 <ul>
@@ -149,7 +152,7 @@ The 2017 text we could read shows a lower rate, which later notifications may ha
             ("Does the foreman deduct TDS?", "Not normally; the Delhi High Court held dividends are not interest."),
             ("Is a chit a safe investment?", "It is a savings and credit arrangement, not an investment with a return. See the checklist for how to check the foreman."),
         ])),
-        ("sources", "Sources", _src_list(ui, [SRC_ACT, SRC_GST, SRC_SAHIB, SRC_SIVANI]) +
+        ("sources", "Sources", _src_list(ui, [SRC_ACT, SRC_S21, SRC_GST, SRC_GST22, SRC_GST47, SRC_SAHIB, SRC_SIVANI]) +
          "<p>Checked on 10 December 2026. Court summaries come from TaxGuru and law-site snippets, not the judgments themselves. Information, not advice.</p>"),
     ]
     toc = "".join(f'<a href="#{i}">{h}</a>' for i, h, _ in sections)
@@ -165,8 +168,8 @@ The 2017 text we could read shows a lower rate, which later notifications may ha
 CHECKS = [
     ("reg", "The chit is registered with the state Registrar of Chits", "Ask for the registration number and look it up with the state’s Registrar of Chits (in the state government’s registration or co-operation department). Do not take the foreman’s word for it."),
     ("regno", "The registration number is on the chit agreement", "The agreement should carry the foreman’s and the chit’s registration details, the chit value, term and instalment."),
-    ("comm", "The foreman’s commission is within the legal cap", "The Chit Funds (Amendment) Act, 2019 raised the cap from 5% to 7% of the chit value (section 21(1)(b)), as last notified; check the current cap with the Registrar of Chits. Anything above it is a warning."),
-    ("limit", "The chit value is within the legal limits", "The 2019 Act raised the section 13 limits: ₹1 lakh to ₹3 lakh and ₹6 lakh to ₹18 lakh, as last notified; check the current figures with the Registrar. Which limit applies to your foreman depends on the Act and your state’s rules. Ask the Registrar."),
+    ("comm", "The foreman’s commission is within the legal cap", "The Chit Funds (Amendment) Act, 2019 raised the cap from 5% to 7% of the chit value (section 21(1)(b)) from 1 January 2020. Anything above it is a warning."),
+    ("limit", "The chit value is within the legal limits", "The 2019 Act raised the section 13 limits: ₹1 lakh to ₹3 lakh for one person, and ₹6 lakh to ₹18 lakh for a firm with four or more partners. Which limit applies to your foreman depends on the Act and your state’s rules. Ask the Registrar."),
     ("sec", "The foreman has lodged the security required", "Ask the Registrar whether the foreman’s security or deposit has been furnished for this chit."),
     ("min", "Auction minutes are written, signed and shared", "Each auction is minuted. Since the 2019 Act, a subscriber may attend by recorded video call, and the foreman must get the minutes signed within two days."),
     ("rec", "You get a receipt for every instalment, in your name", "Prefer bank transfers to a chit account. Keep every receipt and the passbook."),
@@ -194,7 +197,7 @@ def check_page(ui):
         "<b>The police</b> for a prize chit or money circulation scheme, which is banned under the 1978 Act.",
     ])
     law = ui.bullets([
-        "The Chit Funds (Amendment) Act, 2019 (Act 41 of 2019, assent 5 December 2019) raised the foreman’s commission cap from five to seven per cent (section 21(1)(b)) and the section 13 limits to ₹3 lakh and ₹18 lakh, as last notified; check the current figures with the Registrar. It comes into force on a date the Central Government notifies; we could not confirm that date, so ask the Registrar what applies in your state.",
+        "The Chit Funds (Amendment) Act, 2019 (Act 41 of 2019, assent 5 December 2019) raised the foreman’s commission cap from five to seven per cent (section 21(1)(b)) and the section 13 limits to ₹3 lakh and ₹18 lakh. India Code marks these changes as in force from 1 January 2020 (one footnote to section 13 prints 1 October 2020 for the ₹3 lakh figure).",
         "The Banning of Unregulated Deposit Schemes Act, 2019 and the Prize Chits and Money Circulation Schemes (Banning) Act, 1978 are on India Code.",
     ])
     body = f"""<article class="bp guide">{ui.crumb((None, "Chit fund safety checklist"))}
@@ -211,7 +214,7 @@ def check_page(ui):
 {law}
 {_calc_links(ui)}
 <p>Tax on chit gains is in the {ui.tool("chit-fund-tax-guide", "chit fund tax guide")}.</p>
-<h2>Sources</h2>{_src_list(ui, [SRC_AMEND, SRC_PRS, SRC_ACT, SRC_EGAZ])}
+<h2>Sources</h2>{_src_list(ui, [SRC_S21, SRC_S13, SRC_AMEND, SRC_PRS, SRC_ACT, SRC_EGAZ])}
 <p>Checked on 10 December 2026. Information, not advice.</p></article>"""
     return dict(rel="chit-fund-safety-checklist/", title=f"Chit fund safety checklist | {ui.C.SITE_NAME}",
                 desc="Check a chit fund before you join: registration, commission cap, chit value limits, security, minutes, receipts and red flags. Where to complain.",

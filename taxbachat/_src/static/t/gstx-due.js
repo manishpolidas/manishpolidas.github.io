@@ -40,7 +40,7 @@
         if (big || mo === 9 || mo === 3) add(n[0], n[1], 25, "ITC-04", "Goods sent for job work and received back" + (big ? "" : ", half-yearly"), big ? qp : (mo === 9 ? "April to September " + y : "October " + (y - 1 + (mo === 3 ? 0 : 0)) + " to March " + y), "itc04");
       }
     }
-    if (k === "comp") add(2026, 4, 30, "GSTR-4", "Annual return of a composition taxpayer for 2025-26", "Year 2025-26"), add(2027, 4, 30, "GSTR-4", "Annual return of a composition taxpayer for 2026-27", "Year 2026-27");
+    if (k === "comp") add(2026, 6, 30, "GSTR-4", "Annual return of a composition taxpayer for 2025-26", "Year 2025-26"), add(2027, 6, 30, "GSTR-4", "Annual return of a composition taxpayer for 2026-27", "Year 2026-27");
     if (k === "reg" || k === "qrmp") {
       add(2026, 12, 31, "GSTR-9", "Annual return for 2025-26 (optional up to ₹2 crore turnover)", "Year 2025-26");
       if (big) add(2026, 12, 31, "GSTR-9C", "Reconciliation statement for 2025-26 (turnover above ₹5 crore)", "Year 2025-26");

@@ -2,15 +2,14 @@
 The same list, with file and line references, is in _src/VERIFY.md. Keep the two in step: ITEMS is the source for the page."""
 import config as C  # noqa: E402
 
-CHECKED_WORDS = "22 December 2026"
+CHECKED_WORDS = "27 December 2026"
 
 # Each item: id, topic, plain (what we show visitors, one or two sentences), links (slugs of pages it affects), status.
 # Only items with status "open" go on the page. Resolved items are kept here so the counts match VERIFY.md (NPS #15 is resolved: Schedule III item 6 gives the 60%; tax on the rest is our reading, stated on the page).
 ITEMS = [
     # ---- open: tax figures that affect many people
     dict(id="agri-integration-order", topic="Income tax", status="open",  # VERIFY.md #45
-         plain="With farm income above ₹5,000, the tax on your other income is worked out by partial integration (Finance Act, 2026, section 3(2)). "
-               "The order in which the rebate, then surcharge with marginal relief, then cess follow that sum is our reading; the Act does not spell it out.",
+         plain="With farm income above ₹5,000, the Act and the Finance Act, 2026 settle the rebate, surcharge and cess that follow partial integration. Not spelt out: whether the farm income is counted again when marginal relief is worked out just above a surcharge limit (other income above ₹50 lakh).",
          links=["agricultural-income-tax-calculator"]),
     # ---- BEGIN round-62 insurance-crosscheck (VERIFY.md #57)
     dict(id="bills-under-60", topic="Income tax", status="open",  # VERIFY.md #57
@@ -26,9 +25,8 @@ ITEMS = [
     dict(id="eps-pension", topic="Retirement savings", status="open",
          plain="The EPS pension estimate (pensionable salary times years of service, divided by 70) and the ₹1,000 minimum pension are still being checked against EPFO. The ₹25,000 wage ceiling from 17 September 2026 is confirmed by the Ministry of Labour.",
          links=["epf-calculator"]),
-    dict(id="ups-lump-sums", topic="Retirement savings", status="open",
-         plain="How the Unified Pension Scheme lump sum is worked out (a tenth of last basic pay and DA for each six months of service) and the 60% corpus "
-               "withdrawal come from the pension regulator's January 2025 draft regulations; the final regulations are still being checked. The tax exemption itself is in the Act.",
+    dict(id="ups-lump-sums", topic="Retirement savings", status="resolved",
+         plain="The UPS lump sum (a tenth of basic pay and DA for each six months of service) and the 60% withdrawal are stated in PIB releases of 30 May and 16 September 2025, after the final rules.",
          links=["unified-pension-scheme-lump-sums"]),
     dict(id="nps-nominee-regime", topic="Retirement savings", status="open",  # VERIFY.md #46
          plain="NPS money paid to a nominee when the subscriber dies is not the nominee's income under section 124(7) of the Act. We show this for both regimes, "
@@ -46,8 +44,7 @@ ITEMS = [
          plain="The 8.05% coupon on the RBI Floating Rate Savings Bonds for 1 July to 31 December 2026. The rule (the NSC rate plus 0.35%, reset each 1 January and 1 July) is confirmed by RBI; the figure itself is still being checked.",
          links=["rbi-floating-rate-bonds-calculator"]),
     dict(id="professional-tax", topic="State taxes", status="open",
-         plain="State professional tax amounts (Maharashtra, Karnataka, Gujarat, Telangana, Andhra Pradesh and others) come from published guides, not from each state’s Act. "
-               "Whether Goa charges it at all is unclear. Claim only what your payslips show.",
+         plain="State professional tax: the top-band amounts for Karnataka, Gujarat, Telangana and Andhra Pradesh match the state Acts on India Code (read 27 December 2026). Maharashtra’s come from published guides, and whether Goa charges it at all is unclear. Claim only what your payslips show.",
          links=["payslip-checker"]),
     dict(id="relocation", topic="Salary", status="resolved",
          plain="How a lump-sum relocation or settling-in allowance, and a move for a new job rather than a transfer, are taxed. The page tells you to confirm these with a chartered accountant.",
@@ -59,11 +56,11 @@ ITEMS = [
     dict(id="gst-state-threshold", topic="GST", status="resolved",
          plain="The lower GST registration limits in some states (₹10 lakh in several north-eastern and hill states) are listed as a guide. Check your own state’s limit.",
          links=["gst-registration-checker"]),
-    dict(id="chit-gst", topic="Chit funds", status="open",
-         plain="The GST rate on a chit-fund foreman’s commission: 12% as notified in 2017, unchanged up to January 2025; many guides say 18% after the September 2025 changes, which we could not read. Check the foreman’s invoice.",
+    dict(id="chit-gst", topic="Chit funds", status="resolved",
+         plain="GST on a chit-fund foreman’s commission is 18% from 18 July 2022: 47th GST Council (PIB, 29 June 2022) and Notification 03/2022-Central Tax (Rate).",
          links=["chit-fund-tax-guide", "chit-fund-return-calculator"]),
-    dict(id="chit-act", topic="Chit funds", status="open",
-         plain="The date the Chit Funds (Amendment) Act, 2019 came into force in each state, and the 7% commission cap and the new limits (₹3 lakh and ₹18 lakh) under it.",
+    dict(id="chit-act", topic="Chit funds", status="resolved",
+         plain="The Chit Funds (Amendment) Act, 2019 has been in force from 1 January 2020 (India Code notes to sections 13 and 21): commission up to 7%, limits ₹3 lakh and ₹18 lakh.",
          links=["chit-fund-tax-guide", "chit-fund-safety-checklist"]),
     dict(id="chit-case", topic="Chit funds", status="open",
          plain="The year of one tribunal decision quoted in the chit-fund tax guide is not confirmed.",
@@ -78,8 +75,8 @@ ITEMS = [
     dict(id="form-67", topic="NRIs and treaties", status="open",
          plain="The last date for Form 67 (foreign tax credit). The e-filing portal says file it by the return due date, and the site now says to file it with your return. An amended rule is reported to allow a later date, up to the end of the assessment year; that is not confirmed.",
          links=["foreign-tax-credit-calculator"]),
-    dict(id="form-121-depository", topic="TDS and TCS", status="open",
-         plain="Giving Form 121 once to your depository (NSDL or CDSL) from 1 April 2027 for listed securities in demat. The Finance Act, 2026 (section 84) allows it from that date; the procedure is still to be prescribed and is not on the e-filing portal's help page on Form 121, so check with your depository then.",
+    dict(id="form-121-depository", topic="TDS and TCS", status="resolved",
+         plain="From 1 April 2027 Form 121 can also be given to a depository, for listed units and securities held with it: section 393(6)(b), added by section 84 of the Finance Act, 2026. The procedure is to be prescribed.",
          links=["form-15g-15h"]),
     # ---- open: filing and tax authorities' practice
     dict(id="rent-tds-no-pan-cap", topic="TDS and TCS", status="resolved",
@@ -124,7 +121,7 @@ ITEMS = [
          plain="Section and item numbers, rates and limits on the TDS rate finder were read in the tables of sections 393 and 394 of the Income-tax Act, 2025 (Gazette), with the Finance Act, 2026 changes.",
          links=["tds-rate-finder", "tcs-calculator"]),
     dict(id="calendar-dates", topic="Dates", status="open",
-         plain="Some dates on the tax calendar are marked “usual”: they have stayed the same for years or were reported only by secondary sources. The portal publishes the 2026-27 dates later.",
+         plain="Income-tax and TDS dates for 2026-27 on the calendar are now read from the Act, the Finance Act, 2026 and the Rules. GST dates (CMP-08, GSTR-9) are still marked “usual”: we read them in a 2021 copy of the GST rules, and the government sometimes extends them.",
          links=["calendar"]),
     dict(id="risk-rules", topic="Notice risk", status="open",
          plain="The cut-offs in the notice-risk checker (a gap with your AIS above ₹1,000 and 1%, a TDS claim above Form 26AS, a refund above ₹50,000) are this site’s own rules of thumb, not tax-department rules.",

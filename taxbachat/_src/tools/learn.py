@@ -5,6 +5,8 @@ tax calendar's sources (checked 2026-12-09)."""
 import datetime as _dt
 import re
 
+from tools.tax_calendar import FA26, FA66, GSTR4, TDSR  # the same sources as the calendar
+
 CHECKED = "2026-12-09"
 
 # ---- sources (name, url) used by the diary ----
@@ -500,9 +502,9 @@ DIARY = [
      b("section-80c", "Section 80C (now 123)"), ACT),
     ("2026-04-30", "usual", ["biz"], "Deposit TDS for March",
      "TDS deducted in March is deposited by 30 April, not the 7th.", None, TDSFAQ),
-    ("2026-04-30", "usual", ["gst"], "Composition scheme annual return (GSTR-4) for 2025-26",
+    ("2026-06-30", "usual", ["gst"], "Composition scheme annual return (GSTR-4) for 2025-26",
      "Composition taxpayers file the annual return for the year just ended.",
-     b("gst-composition-scheme", "GST composition scheme"), GSTHOME),
+     b("gst-composition-scheme", "GST composition scheme"), GSTR4),
 
     # ---- May 2026 ----
     ("2026-05-08", "todo", ["sal"], "Check your first payslips against your declaration",
@@ -532,8 +534,8 @@ DIARY = [
     ("2026-07-31", "due", ["sal", "inv", "senior", "nri"], "Last day to file the return for 2025-26 (ITR-1 and ITR-2)",
      "For income earned in 2025-26. With no business income, file by 31 July to keep the choice of the old regime. Pay any tax due before you file, and e-verify the return on the portal.",
      b("file-on-time-to-keep-old-regime", "File on time to keep the old regime"), FAQ),
-    ("2026-07-31", "usual", ["biz"], "Quarterly TDS return for April to June",
-     "Due for employers and others who deducted TDS.", None, TDSFAQ),
+    ("2026-07-31", "due", ["biz"], "Quarterly TDS return for April to June",
+     "Due for employers and others who deducted TDS.", None, TDSR),
     ("2026-07-31", "usual", ["sal", "inv", "nri"], "Foreign tax credit and arrears relief forms: file before your return",
      "If you claim credit for tax paid abroad or relief for salary arrears in your 2025-26 return (Form 67 and Form 10E; from tax year 2026-27, Form 44 and Form 39), file the form on the portal before you submit your return.",
      b("relief-for-salary-arrears", "Relief for salary arrears"), RET),
@@ -542,9 +544,9 @@ DIARY = [
     ("2026-08-16", "due", ["sal", "inv", "nri"], "FAST-DS 2026 opens for foreign assets you did not report",
      "A one-time window for small taxpayers who did not report foreign income or assets. Its last day is 31 December 2026. Read the FAQs for who can use it and what it costs.",
      p("changes", "What changed in the law"), FASTDS),
-    ("2026-08-31", "usual", ["biz"], "Last day to file for 2025-26 (business or profession, no audit)",
+    ("2026-08-31", "due", ["biz"], "Last day to file for 2025-26 (business or profession, no audit)",
      "The Finance Act, 2026 made 31 August the date for ITR-3 and ITR-4 filers who need no audit, and for partners in such firms.",
-     b("presumptive-tax-for-small-business", "Presumptive tax for a small business"), FAQ),
+     b("presumptive-tax-for-small-business", "Presumptive tax for a small business"), FA26),
     ("2026-08-20", "todo", ["inv"], "Know your gains halfway through the year",
      "Check what you have sold so far and what is long-term or short-term. The first ₹1.25 lakh of long-term gains on shares in the year is tax-free.",
      b("ltcg-exemption-on-shares", "₹1.25 lakh tax-free gains"), ACT),
@@ -567,8 +569,8 @@ DIARY = [
     ("2026-10-21", "due", ["biz"], "Tax audit report for 2025-26 (extended from 30 September)",
      "CBDT moved the audit report date to 21 October 2026 for audit cases. The return for audit cases moved to 21 November.",
      t("tax-audit-checker", "Tax audit checker"), CIRC7),
-    ("2026-10-31", "usual", ["biz"], "Quarterly TDS return for July to September",
-     "Due for employers and others who deducted TDS.", None, TDSFAQ),
+    ("2026-10-31", "due", ["biz"], "Quarterly TDS return for July to September",
+     "Due for employers and others who deducted TDS.", None, TDSR),
 
     # ---- November 2026 ----
     ("2026-11-10", "todo", ["sal"], "Festive gifts and bonuses: know what is taxed",
@@ -606,8 +608,8 @@ DIARY = [
      b("home-loan-interest-24b", "Home loan interest on your home"), ACT),
     ("2027-01-18", "usual", ["gst"], "Composition scheme payment statement (CMP-08), October to December",
      "Taxpayers in the composition scheme pay and file CMP-08 for the quarter.", b("gst-composition-scheme", "GST composition scheme"), GSTHOME),
-    ("2027-01-31", "usual", ["biz"], "Quarterly TDS return for October to December",
-     "Due for employers and others who deducted TDS.", None, TDSFAQ),
+    ("2027-01-31", "due", ["biz"], "Quarterly TDS return for October to December",
+     "Due for employers and others who deducted TDS.", None, TDSR),
 
     # ---- February 2027 ----
     ("2027-02-01", "todo", ["all"], "Union Budget: note what changes from 1 April",
@@ -644,23 +646,23 @@ DIARY = [
     ("2027-04-01", "yours", ["sal", "senior", "inv"], "New tax year 2027-28: refresh Form 121 and tell HR your regime",
      "Banks and companies need a new Form 121 each year if your tax will be nil. Tell your employer your regime and rent in Form 124 at the start of the year.",
      b("form-15g-15h", "Stop TDS with Form 121"), F121),
-    ("2027-04-30", "usual", ["biz"], "TDS for March: deposit by 30 April",
-     "TDS deducted in March is deposited by 30 April, not the 7th.", None, TDSFAQ),
-    ("2027-04-30", "usual", ["gst"], "Composition scheme annual return (GSTR-4) for 2026-27",
-     "Taxpayers in the composition scheme file the annual return for 2026-27.", b("gst-composition-scheme", "GST composition scheme"), GSTHOME),
-    ("2027-05-31", "usual", ["biz"], "Quarterly TDS return for January to March",
-     "Due for employers and others who deducted TDS.", None, TDSFAQ),
-    ("2027-06-15", "usual", ["sal", "senior"], "Employers issue Form 130 for 2026-27",
-     "Your employer gives you Form 130 for tax year 2026-27 by mid-June. Check it against your AIS.",
-     b("check-ais-and-form-26as", "Check your AIS and Form 26AS"), F130),
+    ("2027-04-30", "due", ["biz"], "TDS for March: deposit by 30 April",
+     "TDS deducted in March is deposited by 30 April, not the 7th.", None, TDSR),
+    ("2027-06-30", "usual", ["gst"], "Composition scheme annual return (GSTR-4) for 2026-27",
+     "Taxpayers in the composition scheme file the annual return for 2026-27.", b("gst-composition-scheme", "GST composition scheme"), GSTR4),
+    ("2027-05-31", "due", ["biz"], "Quarterly TDS return for January to March",
+     "Due for employers and others who deducted TDS.", None, TDSR),
+    ("2027-06-15", "due", ["sal", "senior"], "Employers issue Form 130 for 2026-27",
+     "Your employer gives you Form 130 for tax year 2026-27 by 15 June. Check it against your AIS.",
+     b("check-ais-and-form-26as", "Check your AIS and Form 26AS"), TDSR),
     ("2027-06-15", "due", ["inv", "biz", "nri", "sal"], "First advance tax instalment for 2027-28, 15%",
      "The new tax year’s first instalment.", b("advance-tax", "How advance tax works"), ADV),
     ("2027-07-31", "due", ["sal", "inv", "senior", "nri"], "File your return for tax year 2026-27 (salary, investments, no business)",
      "The first returns under the Income-tax Act, 2025. The date for ITR-1 and ITR-2 filers stays 31 July. Pay any tax due before you file, and check your AIS first.",
      t("pre-filing-checklist", "Pre-filing checklist"), FAQ),
-    ("2027-08-31", "usual", ["biz"], "File your return for 2026-27 (business or profession, no audit)",
+    ("2027-08-31", "due", ["biz"], "File your return for 2026-27 (business or profession, no audit)",
      "Due for ITR-3 and ITR-4 filers who need no audit, and for partners in such firms.",
-     b("presumptive-tax-for-small-business", "Presumptive tax for a small business"), FAQ),
+     b("presumptive-tax-for-small-business", "Presumptive tax for a small business"), FA66),
 ]
 
 KIND_NOTE = {"due": "Set by law or notice", "usual": "Usual date: confirm", "yours": "Set by your employer or bank",

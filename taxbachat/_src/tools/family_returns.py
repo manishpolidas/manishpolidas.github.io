@@ -7,8 +7,8 @@ import tools.tax_calendar as cal
 VERIFIED = "2026-12-17"
 
 # Each date the script uses must still be the calendar's date and status; the build stops if the calendar moves.
-_NEED = {"itr12-ty2627": ("2027-07-31", "set"), "itr34-ty2627": ("2027-08-31", "usual"), "itr-audit-ty2627": ("2027-10-31", "usual"),
-         "itr-tp-ty2627": ("2027-11-30", "usual"), "belated-ty2627": ("2027-12-31", "set"), "revised-ty2627": ("2028-03-31", "set")}
+_NEED = {"itr12-ty2627": ("2027-07-31", "set"), "itr34-ty2627": ("2027-08-31", "set"), "itr-audit-ty2627": ("2027-10-31", "set"),
+         "itr-tp-ty2627": ("2027-11-30", "set"), "belated-ty2627": ("2027-12-31", "set"), "revised-ty2627": ("2028-03-31", "set")}
 _have = {x["id"]: (x["iso"], x["status"]) for x in cal.items()}
 for _k, _v in _NEED.items():
     assert _have.get(_k) == _v, "tax_calendar changed for " + _k + ": update DUES in static/t/fam-returns.js"
@@ -60,9 +60,9 @@ def tools(ui):
         sections=[
             ("Where each date comes from", ui.table(["Who", "Date", "How sure"], [
                 ["Salary, pension or investments, no business", "31 July 2027", cal.STATUS["set"]],
-                ["Business or profession, no audit, and partners of such firms", "31 August 2027", cal.STATUS["usual"] + " (shown as: confirm on the portal)"],
-                ["Accounts need a tax audit", "31 October 2027", cal.STATUS["usual"] + " (shown as: confirm on the portal)"],
-                ["Transfer pricing report needed", "30 November 2027", cal.STATUS["usual"] + " (shown as: confirm on the portal)"],
+                ["Business or profession, no audit, and partners of such firms", "31 August 2027", cal.STATUS["set"]],
+                ["Accounts need a tax audit", "31 October 2027", cal.STATUS["set"]],
+                ["Transfer pricing report needed", "30 November 2027", cal.STATUS["set"]],
                 ["Late return, any filer", "31 December 2027", cal.STATUS["set"]],
             ]) + "<p>See the " + ui.tool("calendar", "tax calendar") + " for the source of each date.</p>"),
             ("How the e-verify date is counted", ui.bullets([

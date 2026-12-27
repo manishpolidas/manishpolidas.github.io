@@ -545,7 +545,7 @@ Q("property-gains", "invest", "How is tax on selling a house or land worked out?
   "the stamp duty value is usually accepted as your price.",
   br=["indexation-choice-on-property", "indexation-on-property-bought-from-july-2024", "long-term-holding-periods",
       "property-bought-before-2001", "sell-within-10-percent-of-circle-rate"],
-  tl=["property-capital-gains-calculator", "inflation-calculator"], alt=["cost inflation index", "cii table", "indexation table", "capital gains on property", "tax on selling flat", "capital gain on land", "property sale tax",
+  tl=["property-capital-gains-calculator", "inflation-calculator"], alt=["cost inflation index", "cii table", "indexation table", "capital gains on property", "tax on selling flat", "tax on capital gain on land", "property sale tax",
   "ghar bechne par tax", "plot sale capital gains", "sell house tax", "property bought before 2001", "fair market value 2001",
   "circle rate sale", "sold below stamp duty value"], kw="property house land flat plot sale capital gains cii cost inflation index", s=["itd"])
 Q("save-property-gains", "invest", "How can I save tax on property sale gains?",
@@ -556,7 +556,7 @@ Q("save-property-gains", "invest", "How can I save tax on property sale gains?",
   "government acquires can be tax-free too.",
   br=["section-54-new-house", "section-54ec-bonds", "section-54f-house-from-any-asset", "capital-gains-account-scheme",
       "section-54b-agricultural-land", "compulsory-acquisition-of-farmland"],
-  tl=["capital-gains-exemption-calculator"], alt=["section 54", "sell a house and put the gain into another", "54ec bonds", "reinvest capital gains", "capital gains exemption",
+  tl=["capital-gains-exemption-calculator", "property-capital-gains-calculator"], alt=["section 54", "sell a house and put the gain into another", "54ec bonds", "reinvest capital gains", "capital gains exemption",
   "avoid capital gains tax on house", "54b agricultural land", "farmland sale tax",
   "land acquisition compensation tax"], kw="54 54ec 54f 54b farmland exemption reinvest", s=["itd"])
 Q("crypto", "invest", "How is crypto taxed in India?",

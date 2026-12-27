@@ -118,7 +118,9 @@ def tools(ui):
               ("family-return-tracker", "Track each family member’s return"),
               ("inherited-gifted-asset-cost-finder", "Inherited a house, gold or shares? Its cost and holding date", "en"),  # round-65 inherited-gifted-asset-cost-finder
               ("family-emergency-tax-file", "A where-everything-is file for the rest of the family", "en"),  # round-66 family-emergency-tax-file
-              ("unclaimed-money-checklist", "Old deposits, PF, shares or insurance nobody claimed? Unclaimed money checklist", "en")],  # round-69 unclaimed-money-checklist
+              ("unclaimed-money-checklist", "Old deposits, PF, shares or insurance nobody claimed? Unclaimed money checklist", "en"),  # round-69 unclaimed-money-checklist
+              ("tds-credit-in-other-name-helper", "TDS on the heir’s PAN for interest up to the death? Move the credit", "en"),  # round-71 tds-credit-in-other-name-helper
+              ("closed-business-receipts-tax-calculator", "Fees or dues of their business paid after the death? Is it taxed", "en")],  # round-71 closed-business-receipts-tax-calculator
         assume="Assumes the person was resident in India, had no business income and no capital gains, and that the rent is "
                "for a let-out property with no home-loan interest. The full-year slabs, rebate and standard deduction are "
                "applied: the Act gives no rule for cutting them down for a part year. Nothing here is linked to the income tax portal.",

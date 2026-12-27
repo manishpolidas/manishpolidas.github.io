@@ -127,7 +127,8 @@ def tools(ui):
               ("ais-matcher", "Match the AIS with what you will declare"),
               ("after-filing-second-look", "Return filed by someone else? Give it a second look", "en"),
               ("strange-entry-on-my-pan", "An AIS entry on your PAN that isn’t yours? Sort it", "en"),  # round-68 strange-entry-on-my-pan
-              ("wrong-tax-payment-fixer", "Tax paid under the wrong year, head or PAN? Wrong tax payment fixer", "en")],  # round-69 wrong-tax-payment-fixer
+              ("wrong-tax-payment-fixer", "Tax paid under the wrong year, head or PAN? Wrong tax payment fixer", "en"),  # round-69 wrong-tax-payment-fixer
+              ("tds-credit-in-other-name-helper", "TDS on your PAN but the income is someone else’s? Move the credit", "en")],  # round-71 tds-credit-in-other-name-helper
         sources=[ACT, RULES], verified=VERIFIED,
     )
     return [t]

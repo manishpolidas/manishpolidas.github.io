@@ -1740,6 +1740,8 @@
   {"name": "Round-80 tds-certificate-issue-planner: Reach", "eval": "TLR(\"last date to issue tds certificate\",\"tds-cert-issue\",\"tds-certificate-issue-planner\")"},
   {"name": "Round-80 tds-statement-correction-window: Reach", "eval": "TLR(\"wrong pan in tds return\",\"tds-correction\",\"tds-statement-correction-window\")"},
   {"name": "Round-80 no-pan-higher-tds-rate: Reach", "eval": "TLR(\"vendor has no pan tds rate\",\"no-pan-higher-rate\",\"no-pan-higher-tds-rate\")"},
-  {"name": "Round-80 foreign-remittance-paperwork-checker: Reach", "eval": "TLR(\"pay foreign freelancer forms\",\"pay-foreign-vendor-forms\",\"foreign-remittance-paperwork-checker\")"}
+  {"name": "Round-80 foreign-remittance-paperwork-checker: Reach", "eval": "TLR(\"pay foreign freelancer forms\",\"pay-foreign-vendor-forms\",\"foreign-remittance-paperwork-checker\")"},
+  {"name": "Round-80 first-time-tds-deductor-setup: Reach", "eval": "TLR(\"do i need a tan\",\"first-tds-tan\",\"first-time-tds-deductor-setup\")"},
+  {"name": "Round-80 tds-credit-year-mismatch-helper: Reach", "eval": "TLR(\"tds in different year from income\",\"tds-other-year\",\"tds-credit-year-mismatch-helper\")"}
  ]
 }

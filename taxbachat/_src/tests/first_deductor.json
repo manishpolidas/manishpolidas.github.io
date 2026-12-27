@@ -1,0 +1,26 @@
+{
+ "page": "first-time-tds-deductor-setup/",
+ "fn": "first-time-tds-deductor-setup",
+ "tol": 0,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter a payment"}},
+  {"name": "Example: 1.4 cr sales last year, fees 1.2L due, rent 30,000 a month not due, contractor due; Oct + 7 days = 7 Nov, Q3 = 31 Jan, +15 = 15 Feb; TAN late date 31 Oct + 30 = 30 Nov", "in": {"who": "ind", "act": "biz", "to": 14000000, "pk_1": "prof", "pa_1": 120000, "pd_1": "2026-10-12", "pk_2": "rent", "pa_2": 360000, "po_2": 30000, "pd_2": "2026-11-05", "pk_3": "contr", "pa_3": 180000, "po_3": 60000, "pd_3": "2027-03-10"}, "expect": {"verdict": "~you need a TAN", "n.due": 2, "n.tan": 2, "n.pan": 0, "n.dep": 20261107, "n.st": 20270131, "n.cert": 20270215, "n.form": 140, "n.last": 20261130}},
+  {"name": "New sole proprietor: fees of 5L need no TDS", "in": {"who": "ind", "act": "none", "pk_1": "prof", "pa_1": 500000, "pd_1": "2026-10-12"}, "expect": {"verdict": "~No TDS", "n.due": 0, "n.big": 0}},
+  {"name": "Turnover exactly 1 crore is not above the line; profession above 50L is", "in": {"who": "ind", "act": "biz", "to": 10000000, "pk_1": "prof", "pa_1": 500000, "pd_1": "2026-10-12"}, "expect": {"n.big": 0, "n.due": 0}},
+  {"name": "Profession 50,00,001", "in": {"who": "ind", "act": "pro", "to": 5000001, "pk_1": "prof", "pa_1": 500000, "pd_1": "2026-10-12"}, "expect": {"n.big": 1, "n.tan": 1}},
+  {"name": "New company: fees 50,001 need a TAN; March: 30 April, 31 May, 15 June", "in": {"who": "ent", "pk_1": "prof", "pa_1": 50001, "pd_1": "2027-03-31"}, "expect": {"n.tan": 1, "n.dep": 20270430, "n.st": 20270531, "n.cert": 20270615}},
+  {"name": "New company: exactly 50,000 is not above the limit", "in": {"who": "ent", "pk_1": "prof", "pa_1": 50000, "pd_1": "2026-06-01"}, "expect": {"n.due": 0}},
+  {"name": "Tenant at 60,000 a month, March: PAN, Form 141 by 30 April, Form 132 by 15 May", "in": {"who": "ind", "act": "none", "pk_1": "rent", "pa_1": 720000, "po_1": 60000, "pd_1": "2027-03-31"}, "expect": {"verdict": "~No TAN needed", "n.pan": 1, "n.tan": 0, "n.dep": 20270430, "n.st": 20270430, "n.cert": 20270515, "n.form": 141}},
+  {"name": "Family pays a builder 60L: PAN, December + 30 days = 30 January", "in": {"who": "ind", "act": "none", "pk_1": "contr", "pa_1": 6000000, "po_1": 1000000, "pd_1": "2026-12-20"}, "expect": {"n.pan": 1, "n.dep": 20270130}},
+  {"name": "Company buying a flat for exactly 50L: PAN route for any buyer", "in": {"who": "ent", "pk_1": "prop", "pa_1": 5000000, "pd_1": "2026-08-10"}, "expect": {"n.pan": 1, "n.dep": 20260930}},
+  {"name": "NRI seller, resident buyer on 1 October 2026: PAN", "in": {"who": "ind", "act": "none", "res": "yes", "pk_1": "nriprop", "pa_1": 3000000, "pd_1": "2026-10-01"}, "expect": {"n.pan": 1, "n.form": 141}},
+  {"name": "NRI seller on 30 September 2026: TAN, 7 October, Form 144 by 31 October", "in": {"who": "ind", "act": "none", "res": "yes", "pk_1": "nriprop", "pa_1": 3000000, "pd_1": "2026-09-30"}, "expect": {"n.tan": 1, "n.form": 144, "n.dep": 20261007, "n.st": 20261031}},
+  {"name": "NRI seller, non-resident buyer: TAN even after 1 October", "in": {"who": "ind", "act": "none", "res": "no", "pk_1": "nriprop", "pa_1": 3000000, "pd_1": "2026-11-01"}, "expect": {"n.tan": 1}},
+  {"name": "Household pays a driver 3L: no tax, no TDS", "in": {"who": "ind", "act": "none", "pk_1": "salary", "pa_1": 300000, "pd_1": "2026-06-30"}, "expect": {"n.due": 0}},
+  {"name": "New business pays an employee 20L: TAN and Form 138; certificate 15 June 2027", "in": {"who": "ind", "act": "none", "pk_1": "salary", "pa_1": 2000000, "pd_1": "2026-06-30"}, "expect": {"n.tan": 1, "n.form": 138, "n.dep": 20260707, "n.st": 20260731, "n.cert": 20270615}},
+  {"name": "Contractor: one bill of 40,000 in a 40,000 year is above 30,000", "in": {"who": "ent", "pk_1": "contr", "pa_1": 40000, "po_1": 40000, "pd_1": "2026-06-30"}, "expect": {"n.tan": 1}},
+  {"name": "Large business owner, own home repair of 5L: personal, no TDS", "in": {"who": "ind", "act": "biz", "to": 30000000, "pk_1": "contr", "pa_1": 500000, "po_1": 500000, "pd_1": "2026-06-30", "pp_1": "yes"}, "expect": {"n.due": 0}},
+  {"name": "Crypto 40,000: a person with no business is under 50,000; a company is over 10,000", "in": {"who": "ent", "pk_1": "vda", "pa_1": 40000, "pd_1": "2026-06-30"}, "expect": {"n.tan": 1, "n.form": 141, "n.dep": 20260730}},
+  {"name": "Date outside the year", "in": {"who": "ent", "pk_1": "prof", "pa_1": 90000, "pd_1": "2026-03-31"}, "expect": {"empty": true, "emptySub": "~2026-27"}}
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "page": "business-trust-unit-cost-tracker/",
+ "fn": "business-trust-unit-cost-tracker",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the issue price"}},
+  {"name": "No payout", "in": {"iss": 100, "qty": 1000, "cpu": 110}, "expect": {"empty": true, "emptySub": "~at least one payout"}},
+  {"name": "Example: 90 before, then 6, 3, 4. Total 103, so 3 taxed; 10 off the cost: 110 to 100. Gain 1000 x 20 = 20,000 long, inside the free amount. 3,000 taxed at 15% + cess = 468", "in": {"iss": 100, "qty": 1000, "cpu": 110, "bd": "2024-06-10", "prev": 90, "pd_1": "2025-02-10", "pr_1": 6, "pi_1": 5, "pd_2": "2026-02-10", "pr_2": 3, "pi_2": 5, "px_2": 1, "pd_3": "2026-08-10", "pr_3": 4, "pi_3": 2, "sp": 120, "sd": "2026-12-15", "inc": 1500000}, "expect": {"n.cut": 10000, "n.spec": 3000, "n.specYr": 3000, "n.taxS": 468, "n.costSale": 100, "n.gain": 20000, "n.long": 1, "n.taxG": 0, "n.inc": 12000, "n.ex": 1000, "n.left": 0}},
+  {"name": "Total exactly at the issue price: nothing taxed", "in": {"iss": 100, "qty": 10, "cpu": 150, "bd": "2025-06-10", "prev": 96, "pd_1": "2026-08-10", "pr_1": 4}, "expect": {"n.spec": 0, "n.cost": 146, "n.left": 0, "hint": "~reached the issue price"}},
+  {"name": "One rupee more: 10 x 1 taxed, cost still falls by 4", "in": {"iss": 100, "qty": 10, "cpu": 150, "bd": "2025-06-10", "prev": 96, "pd_1": "2026-08-10", "pr_1": 5}, "expect": {"n.spec": 10, "n.cost": 146}},
+  {"name": "Already past the issue price before purchase: the whole repayment is taxed, cost unchanged", "in": {"iss": 100, "qty": 10, "cpu": 50, "bd": "2025-06-10", "prev": 120, "pd_1": "2026-08-10", "pr_1": 5}, "expect": {"n.spec": 50, "n.cut": 0, "n.cost": 50, "notes": "~already above the issue price"}},
+  {"name": "Paise and rows out of order: 100 - 1.25 - 1.10 = 97.65", "in": {"iss": 100, "qty": 200, "cpu": 100, "bd": "2025-06-10", "pd_1": "2026-08-10", "pr_1": 1.1, "pd_2": "2025-08-10", "pr_2": 1.25}, "expect": {"n.cost": 97.65, "n.cut": 470, "n.left": 97.65}},
+  {"name": "On the anniversary: short, 1,00,000 x 20.8% = 20,800", "in": {"iss": 100, "qty": 1000, "cpu": 110, "bd": "2025-12-15", "pd_1": "2026-08-10", "pr_1": 10, "sp": 200, "sd": "2026-12-15", "inc": 2000000}, "expect": {"n.gain": 100000, "n.long": 0, "n.taxG": 20800}},
+  {"name": "Next day, 2,00,000 long: 75,000 x 13% = 9,750", "in": {"iss": 100, "qty": 2000, "cpu": 110, "bd": "2025-12-15", "pd_1": "2026-08-10", "pr_1": 10, "sp": 200, "sd": "2026-12-16", "inc": 2000000}, "expect": {"n.gain": 200000, "n.long": 1, "n.taxG": 9750}},
+  {"name": "The free amount already used elsewhere: 2,00,000 x 13% = 26,000", "in": {"iss": 100, "qty": 2000, "cpu": 110, "bd": "2025-12-15", "pd_1": "2026-08-10", "pr_1": 10, "sp": 200, "sd": "2026-12-16", "inc": 2000000, "og": 125000}, "expect": {"n.taxG": 26000}},
+  {"name": "No STT, long: 2,00,000 x 13% with nothing free", "in": {"iss": 100, "qty": 2000, "cpu": 110, "bd": "2025-12-15", "pd_1": "2026-08-10", "pr_1": 10, "sp": 200, "sd": "2026-12-16", "inc": 2000000, "stt": "no"}, "expect": {"n.taxG": 26000}},
+  {"name": "Part sale: 400 sold at cost 100 less 5; later 5 is on 600 left, whose cost is 90. 400 x (120 - 95) - 100 = 9,900; cut 5,000 + 3,000", "in": {"iss": 100, "qty": 1000, "cpu": 100, "bd": "2025-01-15", "pd_1": "2026-05-10", "pr_1": 5, "pd_2": "2026-11-10", "pr_2": 5, "sp": 120, "sq": 400, "sc": 100, "sd": "2026-08-15", "inc": 1000000}, "expect": {"n.gain": 9900, "n.costSale": 95, "n.cost": 90, "n.cut": 8000}},
+  {"name": "Repaid more than the holder paid: cost nil, 5 left over", "in": {"iss": 100, "qty": 100, "cpu": 20, "bd": "2024-01-15", "pd_1": "2026-05-10", "pr_1": 25, "sp": 30, "sd": "2026-08-15"}, "expect": {"n.costSale": 0, "n.over": 5, "n.gain": 3000, "notes": "~The Act does not say"}},
+  {"name": "Payouts before purchase and after a full sale are left out", "in": {"iss": 100, "qty": 100, "cpu": 100, "bd": "2025-01-15", "pd_1": "2024-12-10", "pr_1": 5, "pd_2": "2026-05-10", "pr_2": 5, "pd_3": "2026-11-10", "pr_3": 5, "sp": 90, "sd": "2026-08-15"}, "expect": {"n.used": 1, "n.costSale": 95, "n.gain": -500, "n.tax": 0}},
+  {"name": "Before April 2023 above the issue price: not taxed, comes off the cost", "in": {"iss": 100, "qty": 100, "cpu": 100, "bd": "2022-01-15", "prev": 98, "pd_1": "2023-03-31", "pr_1": 5, "pd_2": "2023-04-01", "pr_2": 5}, "expect": {"n.spec": 500, "n.specYr": 0, "n.cost": 95, "notes": "~before April 2023"}},
+  {"name": "More sold than bought", "in": {"iss": 100, "qty": 100, "cpu": 100, "pd_1": "2026-05-10", "pr_1": 5, "sp": 90, "sq": 101}, "expect": {"empty": true, "emptySub": "~no more units"}}
+ ]
+}

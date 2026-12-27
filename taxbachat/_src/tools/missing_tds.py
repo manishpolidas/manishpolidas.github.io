@@ -125,7 +125,8 @@ def tools(ui):
         ],
         next=[("tds-reconciliation", "Match all your TDS with Form 26AS"),
               ("ais-matcher", "Match the AIS with what you will declare"),
-              ("after-filing-second-look", "Return filed by someone else? Give it a second look", "en")],
+              ("after-filing-second-look", "Return filed by someone else? Give it a second look", "en"),
+              ("strange-entry-on-my-pan", "An AIS entry on your PAN that isn’t yours? Sort it", "en")],  # round-68 strange-entry-on-my-pan
         sources=[ACT, RULES], verified=VERIFIED,
     )
     return [t]

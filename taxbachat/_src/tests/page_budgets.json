@@ -1,28 +1,28 @@
 {
  "files": {
   "index.html": {
-   "raw": 363520,
-   "gz": 70656
+   "raw": 364544,
+   "gz": 71680
   },
   "calculators/index.html": {
-   "raw": 344064,
-   "gz": 97280
+   "raw": 353280,
+   "gz": 99328
   },
   "ask/index.html": {
-   "raw": 334848,
-   "gz": 103424
+   "raw": 344064,
+   "gz": 106496
   },
   "tax-saving-plan/index.html": {
    "raw": 195584,
    "gz": 56320
   },
+  "whats-new/index.html": {
+   "raw": 142336,
+   "gz": 41984
+  },
   "hi/income-heads-finder/index.html": {
    "raw": 142336,
    "gz": 35840
-  },
-  "whats-new/index.html": {
-   "raw": 140288,
-   "gz": 40960
   },
   "my/index.html": {
    "raw": 137216,
@@ -297,18 +297,18 @@
  },
  "pages": {
   "./": {
-   "raw": 470016,
-   "gz": 106496,
+   "raw": 471040,
+   "gz": 107520,
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 611328,
-   "gz": 195584,
+   "raw": 620544,
+   "gz": 198656,
    "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
   },
   "calculators/": {
-   "raw": 407552,
-   "gz": 118784,
+   "raw": 415744,
+   "gz": 120832,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
   "hi/additional-depreciation-on-new-machinery/": {
@@ -1058,7 +1058,7 @@
   },
   "hi/tax-time-limits-checker/": {
    "raw": 891904,
-   "gz": 209920,
+   "gz": 210944,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/tax-year-converter/": {

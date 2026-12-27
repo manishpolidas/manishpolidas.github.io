@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 398,
+ "count": 408,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -7480,6 +7480,37 @@
    "empty": "Add a fee you received to see what to set aside."
   },
   {
+   "slug": "lower-or-nil-tds-on-business-receipts",
+   "name": "Lower or nil TDS: which certificate",
+   "group": "business",
+   "blurb": "Want less TDS or TCS on a payment? Who must apply, which form, what to gather, and how long the certificate lasts.",
+   "url": "https://manishpolidas.github.io/taxbachat/lower-or-nil-tds-on-business-receipts/",
+   "keywords": [
+    "lower tds certificate",
+    "nil tds certificate",
+    "section 395",
+    "section 197",
+    "section 195(2)",
+    "form 128",
+    "form 129",
+    "form 126",
+    "form 13",
+    "form 15e",
+    "payer application non resident",
+    "lower tcs certificate"
+   ],
+   "example": {
+    "who": "payer",
+    "nres": "yes",
+    "kind": "fee",
+    "part": "part",
+    "amt": "2000000",
+    "rate": "20",
+    "share": "40"
+   },
+   "empty": "Choose who you are and what the payment is for."
+  },
+  {
    "slug": "name-mismatch-checker",
    "name": "Name mismatch checker",
    "group": "money",
@@ -8143,6 +8174,48 @@
    "empty": "Choose the tax year in the notice."
   },
   {
+   "slug": "tcs-seller-ledger",
+   "name": "TCS ledger for sellers",
+   "group": "business",
+   "blurb": "List your sales of scrap, liquor, timber, minerals, vehicles or tours: the TCS on each, buyer declarations, and the dates.",
+   "url": "https://manishpolidas.github.io/taxbachat/tcs-seller-ledger/",
+   "keywords": [
+    "tcs seller",
+    "tcs on scrap",
+    "tcs ledger",
+    "tcs register",
+    "form 127",
+    "form 27c",
+    "form 143",
+    "form 27eq",
+    "206c",
+    "section 394",
+    "tcs on car sale",
+    "tcs deposit due date",
+    "tcs return due date"
+   ],
+   "example": {
+    "styp": "yes",
+    "dt_1": "2026-11-10",
+    "nm_1": "R. Traders",
+    "kind_1": "scrap",
+    "amt_1": "500000",
+    "use_1": "trade",
+    "dt_2": "2026-12-05",
+    "nm_2": "S. Steel",
+    "kind_2": "scrap",
+    "amt_2": "800000",
+    "use_2": "make",
+    "decl_2": "2026-12-01",
+    "dt_3": "2026-12-20",
+    "nm_3": "K. Rao",
+    "kind_3": "car",
+    "amt_3": "1500000",
+    "use_3": "oth"
+   },
+   "empty": "Add a sale, with its date and amount."
+  },
+  {
    "slug": "tds-deductor-ledger",
    "name": "TDS ledger for payers",
    "group": "business",
@@ -8216,6 +8289,33 @@
     "age": "52"
    },
    "empty": "Enter the compensation you received to see the exempt part and the tax."
+  },
+  {
+   "slug": "authorised-representative-chooser",
+   "name": "Who can attend a tax hearing for you",
+   "group": "filing",
+   "blurb": "Cannot attend a tax hearing yourself? See who may appear for you, who is barred, and get a draft authorisation.",
+   "url": "https://manishpolidas.github.io/taxbachat/authorised-representative-chooser/",
+   "keywords": [
+    "authorised representative income tax",
+    "who can represent me",
+    "section 515",
+    "section 288",
+    "authorisation letter for income tax hearing",
+    "power of attorney tax hearing",
+    "can a relative attend tax hearing",
+    "income tax practitioner",
+    "CA authorisation letter",
+    "vakalatnama income tax"
+   ],
+   "example": {
+    "cap": "self",
+    "forum": "ao",
+    "oath": "no",
+    "hd": "2028-06-25",
+    "kind": "rel"
+   },
+   "empty": "Choose the person you want to send."
   },
   {
    "slug": "ca-handoff-pack",
@@ -8567,6 +8667,39 @@
    "empty": "Enter what the partner got and their capital balance."
   },
   {
+   "slug": "reopening-show-cause-reply",
+   "name": "Reopening show-cause: check and reply",
+   "group": "filing",
+   "blurb": "Got a show-cause before a past year is reopened? Check the notice and its time limit, and build a draft reply.",
+   "url": "https://manishpolidas.github.io/taxbachat/reopening-show-cause-reply/",
+   "keywords": [
+    "show cause notice before reassessment",
+    "148a reply",
+    "148a(1) notice reply",
+    "section 281 notice",
+    "reply to 148a notice",
+    "reopening of assessment",
+    "income escaped assessment",
+    "reassessment notice reply format",
+    "section 148a time limit",
+    "50 lakh escaped income"
+   ],
+   "example": {
+    "ty": "2026",
+    "nd": "2029-06-10",
+    "sv": "2029-06-10",
+    "rb": "2029-06-25",
+    "who": "ao",
+    "info": "part",
+    "basis": "rms",
+    "ei": "1800000",
+    "ex": "1500000",
+    "a_ret": true,
+    "a_cost": true
+   },
+   "empty": "Choose the tax year in the notice."
+  },
+  {
    "slug": "retrenchment-compensation-calculator",
    "name": "Retrenchment compensation calculator",
    "group": "salary",
@@ -8821,6 +8954,30 @@
     "profit": "2000000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "who-signs-the-return",
+   "name": "Who signs the tax return",
+   "group": "filing",
+   "blurb": "Owner abroad, ill, or a firm or company? See who may sign the tax return, and which papers to keep.",
+   "url": "https://manishpolidas.github.io/taxbachat/who-signs-the-return/",
+   "keywords": [
+    "who can sign income tax return",
+    "who can verify ITR",
+    "section 265",
+    "section 140",
+    "power of attorney for ITR",
+    "karta abroad return",
+    "managing partner cannot sign",
+    "director sign company return",
+    "guardian verify return",
+    "sign return for parent"
+   ],
+   "example": {
+    "tp": "huf",
+    "st": "abroad"
+   },
+   "empty": "Choose whose return it is."
   },
   {
    "slug": "after-filing-second-look",
@@ -9684,6 +9841,34 @@
    "empty": "Enter the TDS they cut."
   },
   {
+   "slug": "wrongly-borne-tds-refund",
+   "name": "Refund of TDS you bore yourself",
+   "group": "business",
+   "blurb": "Bore the TDS yourself and later found none was due? Check if you can claim it back, the 30-day last date and a claim outline.",
+   "url": "https://manishpolidas.github.io/taxbachat/wrongly-borne-tds-refund/",
+   "keywords": [
+    "tds borne by payer refund",
+    "section 434 refund",
+    "section 239a",
+    "form 160",
+    "form 29d",
+    "net of tax contract refund",
+    "tds paid by mistake non resident",
+    "refund of tds to deductor",
+    "grossed up tds refund",
+    "deny liability to deduct tax"
+   ],
+   "example": {
+    "kind": "fee",
+    "bor": "me",
+    "agr": "yes",
+    "due": "none",
+    "pd": "2026-12-10",
+    "amt": 100000
+   },
+   "empty": "Enter the date you deposited the TDS."
+  },
+  {
    "slug": "pro-retirement-plan",
    "name": "Retirement and long-term tax plan",
    "group": "salary",
@@ -10114,6 +10299,39 @@
     "myshare": "100"
    },
    "empty": "Enter the tax that was cut, its date and the income."
+  },
+  {
+   "slug": "survey-at-business-premises-guide",
+   "name": "Tax survey at your shop or office",
+   "group": "business",
+   "blurb": "Tax officers at your shop or office? What the Act lets them do by place and time, your duties, and a record sheet to print.",
+   "url": "https://manishpolidas.github.io/taxbachat/survey-at-business-premises-guide/",
+   "keywords": [
+    "income tax survey",
+    "survey 133a",
+    "section 253 survey",
+    "tax officers at shop",
+    "income tax raid at shop",
+    "survey rights and duties",
+    "can officer take stock in survey",
+    "impound books survey",
+    "tds survey",
+    "statement on oath survey",
+    "survey timing"
+   ],
+   "example": {
+    "why": "gen",
+    "pl": "biz",
+    "wh": "od",
+    "off": "off",
+    "a_look": true,
+    "a_keep": true,
+    "a_take": true,
+    "a_oath": true,
+    "dt": "2026-12-14",
+    "ti": "11:20 am"
+   },
+   "empty": "Choose when the officers came in."
   },
   {
    "slug": "pro-plan-tracker",
@@ -10963,6 +11181,42 @@
    "empty": "Choose what is happening and enter the amount payable on closure to see what is taxed."
   },
   {
+   "slug": "appeal-grounds-organiser",
+   "name": "Appeal grounds organiser",
+   "group": "filing",
+   "blurb": "Preparing a first appeal? Turn each change in the order into a numbered ground, with your facts, papers and the tax at stake.",
+   "url": "https://manishpolidas.github.io/taxbachat/appeal-grounds-organiser/",
+   "keywords": [
+    "grounds of appeal",
+    "statement of facts",
+    "cit appeals grounds",
+    "form 99",
+    "form 35",
+    "first appeal draft",
+    "appeal enclosures",
+    "tax in dispute"
+   ],
+   "example": {
+    "ty": "2024-25",
+    "ot": "asmt",
+    "od": "2026-12-05",
+    "sd": "2026-12-10",
+    "ret": "1200000",
+    "ass": "1500000",
+    "regime": "new",
+    "hd_0": "cash",
+    "am_0": "200000",
+    "rs_0": "fact",
+    "sp_0": true,
+    "nw_0": true,
+    "hd_1": "int",
+    "am_1": "100000",
+    "rs_1": "twice",
+    "g_int": true
+   },
+   "empty": "Choose the tax year of the order."
+  },
+  {
    "slug": "compliance-penalty-finder",
    "name": "Compliance penalty finder",
    "group": "filing",
@@ -11030,6 +11284,36 @@
    "empty": "Enter the total changes in the order and the income in your return."
   },
   {
+   "slug": "appeal-additional-evidence-checker",
+   "name": "New evidence in an appeal: checker",
+   "group": "filing",
+   "blurb": "Have a paper the Assessing Officer never saw? See which ground for new evidence your facts fit, and outline your request.",
+   "url": "https://manishpolidas.github.io/taxbachat/appeal-additional-evidence-checker/",
+   "keywords": [
+    "additional evidence",
+    "rule 46a",
+    "rule 192",
+    "new evidence appeal",
+    "cit appeals additional evidence",
+    "fresh evidence",
+    "document not given to assessing officer",
+    "sufficient cause"
+   ],
+   "example": {
+    "ty": "old",
+    "gv": "no",
+    "ask": "yes",
+    "rel": "yes",
+    "cz": "third",
+    "ch": "yes",
+    "pf": true,
+    "nd": "2026-09-10",
+    "rd": "2026-09-20",
+    "od": "2026-11-05"
+   },
+   "empty": "Choose the tax year of the order."
+  },
+  {
    "slug": "tax-time-limits-checker",
    "name": "Tax time limits checker",
    "group": "filing",
@@ -11062,6 +11346,43 @@
     "ei": "6000000"
    },
    "empty": "Pick the tax year to see the time limits."
+  },
+  {
+   "slug": "tribunal-appeal-readiness",
+   "name": "Tribunal appeal readiness",
+   "group": "filing",
+   "blurb": "Lost your first tax appeal? See if the order can go to the Tribunal, the last date, the fee and the cross-objection window.",
+   "url": "https://manishpolidas.github.io/taxbachat/tribunal-appeal-readiness/",
+   "keywords": [
+    "itat appeal",
+    "appeal to income tax tribunal",
+    "itat appeal time limit",
+    "itat fee",
+    "cross objection itat",
+    "form 115",
+    "form 116",
+    "form 36",
+    "form 36a",
+    "cit appeals order against me",
+    "section 253",
+    "section 362",
+    "stay of demand itat",
+    "department appeal itat"
+   ],
+   "example": {
+    "side": "me",
+    "ty": "old",
+    "ot": "cita",
+    "od": "2026-12-10",
+    "when": "2026-12-27",
+    "rel": "yes",
+    "inc": "850000",
+    "stay": "yes",
+    "dem": "240000",
+    "k_ord": true,
+    "k_first": true
+   },
+   "empty": "Enter the date the order reached you."
   },
   {
    "slug": "ups-retirement-payout-checker",

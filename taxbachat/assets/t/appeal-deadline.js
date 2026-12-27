@@ -1,8 +1,8 @@
 /* Appeal deadline and fee calculator. First appeal (Commissioner (Appeals) or Joint Commissioner (Appeals)): thirty days
    from service of the notice of demand or of the order (Income-tax Act, 2025, section 358(3)), the days of a rejected
    section 440 waiver application left out (358(4)), fee from 358(2), tax on the returned income paid first (358(6)),
-   Form 99 (rule 167). Appellate Tribunal: two months from the end of the month the order was received (362(3)), fee
-   from 362(6), Form 115 (rule 193). Rectification (287(8)): four years from the end of the financial year of the order.
+   Form 35 / 99 (rule 167). Appellate Tribunal: two months from the end of the month the order was received (362(3)), fee
+   from 362(6), Form 36 / 115 (rule 193). Rectification (287(8)): four years from the end of the financial year of the order.
    Fee slabs come from the page data (tools/appeal_deadline.py). Days are counted from the day after service. */
 (function () {
   var T = TB.T, M = T.money, DAY = 864e5, DAYS = 30;
@@ -55,7 +55,7 @@
         last = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 3, 0);
       }
       var gap = Math.round((last - now) / DAY);
-      var form = cit ? "Form 99" : "Form 115", forum = cit ? "Commissioner (Appeals)" : "Appellate Tribunal";
+      var form = cit ? "Form 35 / 99" : "Form 36 / 115", forum = cit ? "Commissioner (Appeals)" : "Appellate Tribunal";
       var F = fee(D[fo], fo, v.ai, v._given && v._given.ai);
 
       var verdict, sub;
@@ -64,7 +64,7 @@
         sub = "If it is rejected, the days left start again the day after the rejection reaches you (section 358(4)).";
       } else if (gap >= 0) {
         verdict = "Last date to appeal: <em>" + words(last) + "</em>";
-        sub = cit ? "File Form 99 with the Commissioner (Appeals) on the e-filing portal." : "File Form 115 with the Appellate Tribunal.";
+        sub = cit ? "File Form 35 / 99 with the Commissioner (Appeals) on the e-filing portal." : "File Form 36 / 115 with the Appellate Tribunal.";
       } else {
         verdict = "The time to appeal ended on <em>" + words(last) + "</em>";
         sub = cit ? "You can still file, with a request to admit the delay. It is admitted only for sufficient cause (section 358(5))."
@@ -101,11 +101,12 @@
       if (cit && v.rf === "no") notes.push("You filed no return, so pay an amount equal to the advance tax you owed for that year before you appeal, or ask the Commissioner (Appeals) to excuse it (section 358(7)).");
       if (!cit) notes.push("A stay of demand asked of the Tribunal costs ₹500 more (section 362(8)). Section 358(6) asks for the tax on your own return to be paid before an appeal: you met it at the first appeal.");
       notes.push("Rectification is for a mistake apparent from the record, and the four years run from the end of the financial year in which the order was passed: the date above takes it as the year you received it.");
+      notes.push((cit ? "Which form: Form 35 for years up to 2025-26, Form 99 from tax year 2026-27." : "Which form: Form 36 for years up to 2025-26, Form 115 from tax year 2026-27.") + " Appeals for the earlier years follow the 1961 Act (section 536(2)(c)), whose time limits and fees we understand to be the same.");
       notes.push("The thirty days or two months are counted from the day after the order reached you. If the last day is a Sunday or holiday, file before it.");
 
       var ck = "<h3>Before you file</h3><ol class=\"ad-ck\">"
         + "<li>Keep the order, the notice of demand and the date each reached you.</li>"
-        + (cit ? "<li>Pay the tax on your own return first, and keep the challan.</li>" : "<li>Keep the order of the Commissioner (Appeals) and your Form 99 appeal.</li>")
+        + (cit ? "<li>Pay the tax on your own return first, and keep the challan.</li>" : "<li>Keep the order of the Commissioner (Appeals) and your Form 35 / 99 appeal.</li>")
         + "<li>Write the grounds of appeal: each point you disagree with, one per line.</li>"
         + "<li>Pay the fee of " + M(F.fee) + " and file " + form + (cit ? " on the e-filing portal." : " with the Tribunal.") + "</li>"
         + "</ol>";

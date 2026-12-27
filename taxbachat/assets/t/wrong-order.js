@@ -60,7 +60,7 @@
     if (et === "under") put("appeal", "na", "Not for this: an appeal is to cut a demand, not to add income.", fsec);
     else if (appealed) put("appeal", "filed", "Already filed: follow it up and keep its acknowledgement.", fsec);
     else {
-      var aw = (cita ? "Form 115 to the Appellate Tribunal" : "Form 99 on the e-filing portal") + (fee ? ", fee " + fee + " by total income" : "") + ".";
+      var aw = (cita ? "Form 36 / 115 to the Appellate Tribunal" : "Form 35 / 99 on the e-filing portal") + (fee ? ", fee " + fee + " by total income" : "") + ".";
       if (ot === "rect") aw += " Only if the rectification order raised the tax or refused a claim.";
       if (!cita && v.paid === "none") aw += " Pay the tax on your own return first (section 358(6)).";
       put("appeal", timed("appeal"), (appealOpen ? "" : "Late: it can still be filed with a request to admit the delay for sufficient cause. ") + aw, fsec);

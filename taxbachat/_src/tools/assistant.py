@@ -3023,7 +3023,7 @@ Q("reopen-show-cause", "filing", "I got a show-cause notice before a past year i
   kw="show cause reopening reassessment reply draft 148a 281 escaped income information attached", s=["itd"], ck="2026-12-27")
 Q("tribunal-ready", "filing", "I lost my first tax appeal. Can I go to the Tribunal (ITAT)?",
   "Yes. An order of the Commissioner (Appeals) can go to the Appellate Tribunal within two months from the end of the month it reached you "
-  "(section 362 of the Income-tax Act, 2025, old 253). The fee is ₹500 to ₹10,000. If the department appeals instead, you can file "
+  "(section 362 of the Income-tax Act, 2025, old 253). The appeal fee is ₹500 to ₹10,000. If the department appeals instead, you can file "
   "cross-objections within 30 days of getting notice of it, with no fee.",
   tl=["tribunal-appeal-readiness", "appeal-deadline-and-fee-calculator", "pay-demand-or-stay-planner"],
   alt=["lost first appeal", "cross objection itat", "department appealed to itat", "appeal against cit appeals order"],

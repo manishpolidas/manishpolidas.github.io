@@ -1,6 +1,6 @@
 /* TaxBachat service worker. Scope: /taxbachat/ only. Keeps pages and files on this device so they open without a network.
    Nothing here sends anything anywhere: it only reads from this site and the copies already in this browser. */
-var CACHE = "tb-236138d13c";
+var CACHE = "tb-880b82d2ef";
 var BASE = "/taxbachat/";
 var SHELL = [
  "/taxbachat/",
@@ -68,15 +68,15 @@ var LANG_TABLES = {
  "or": "/taxbachat/assets/i18n/or.js?v=13e6ddf1",
  "pa": "/taxbachat/assets/i18n/pa.js?v=b6feb545",
  "as": "/taxbachat/assets/i18n/as.js?v=d182f680",
- "ur": "/taxbachat/assets/i18n/ur.js?v=53821bc7",
+ "ur": "/taxbachat/assets/i18n/ur.js?v=8e788311",
  "mai": "/taxbachat/assets/i18n/mai.js?v=6753cbba",
  "kok": "/taxbachat/assets/i18n/kok.js?v=2b9936a4",
  "ne": "/taxbachat/assets/i18n/ne.js?v=ae9dab8a",
  "doi": "/taxbachat/assets/i18n/doi.js?v=895e1813",
  "brx": "/taxbachat/assets/i18n/brx.js?v=0db0d483",
  "sa": "/taxbachat/assets/i18n/sa.js?v=15a2dc94",
- "sd": "/taxbachat/assets/i18n/sd.js?v=83f40545",
- "ks": "/taxbachat/assets/i18n/ks.js?v=916e8a1d",
+ "sd": "/taxbachat/assets/i18n/sd.js?v=637e10cc",
+ "ks": "/taxbachat/assets/i18n/ks.js?v=7dc56523",
  "mni": "/taxbachat/assets/i18n/mni.js?v=9291f74b",
  "sat": "/taxbachat/assets/i18n/sat.js?v=9a0dacb9"
 };

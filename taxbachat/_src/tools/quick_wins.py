@@ -87,19 +87,25 @@ def tools(ui):
              "what each gap costs you in tax, and whether filling them even makes the old regime worth it.",
         form=(ui.fs("Your income",
                     fld("sal", "Gross salary for the year", "Before any deduction", "15,00,000", p="salary")
-                    + seg("regime", "Regime you plan to use", [("new", "New"), ("old", "Old")], p="regime", small="The page compares both anyway")
-                    + fld("age", "Your age on 31 March 2027", "60 or more lifts your 80D (now section 126) limit to ₹50,000", "30", p="age"))
+                    # round 89: what you can put in now. In English on every language version (lang="en-IN").
+                    + '<div lang="en-IN">' + fld("cash", "Money you can put in before 31 March", "Optional. Gives you one amount, the tax it saves "
+                          "and dates to pay by") + "</div>")
               + ui.fs("Already invested for 2026-27",
                       fld("basic", "Basic pay for the year", "Your EPF is taken as 12% of this unless you type it below", "6,00,000", p="basic")
-                      + fld("epf", "Your EPF for the year", "Your own share, from the payslip", "0", p="epf")
-                      + fld("c80", "Other 80C: PPF, ELSS, life insurance, tax-saver FD, tuition fees", "Paid so far this year", "0")
+                      + fld("c80", "Other 80C: PPF, ELSS, life insurance, tax-saver FD, tuition fees", "Paid so far this year", "0"))
+              # round 89: folded; tools.js opens it when it holds a saved, shared or profile figure
+              + ui.opt("Other deductions",
+                      fld("epf", "Your EPF for the year", "Your own share, from the payslip", "0", p="epf")
                       + fld("d80s", "80D premium paid for you and family", "Paid so far, not in cash", "0")
                       + fld("d80p", "80D premium paid for your parents", "Paid so far", "0")
                       + chk("par", "I can pay a health premium for my parents", "Counts the parents’ limit as room")
                       + chk("psen", "A parent is 60 or older", "Lifts their limit to ₹50,000")
                       + fld("nps", "NPS you paid yourself, 80CCD(1B)", "Tier I, over and above 80C; above ₹50,000 it counts under 80CCD(1), within the 80C limit (now sections 124 and 123)", "0")
                       + fld("home", "Home-loan interest paid", "Self-occupied house, up to ₹2 lakh counts", "0", p="home")
-                      + fld("other", "Other old-regime deductions you already have", "HRA exemption, employer NPS, education loan interest", "0"))),
+                      + fld("other", "Other old-regime deductions you already have", "HRA exemption, employer NPS, education loan interest", "0")
+                      + seg("regime", "Regime you plan to use", [("new", "New"), ("old", "Old")], p="regime", small="The page compares both anyway")
+                      + fld("age", "Your age on 31 March 2027", "60 or more lifts your 80D (now section 126) limit to ₹50,000", "30", p="age"),
+                      '<span lang="en-IN">HRA, home loan, health premium, NPS, age. Any of these can change the answer</span>')),
         script="t/qw-march.js", scripts=["t/qw-common.js"],
         next=[("tds-rest-of-year-calculator", "TDS on your January to March payslips"),
               ("year-end-31-march-planner", "Year-end planner: your dated tax actions before 31 March", "en")],  # round-69 year-end-31-march-planner   # "en": that page is English only

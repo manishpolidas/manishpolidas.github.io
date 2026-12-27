@@ -18,6 +18,41 @@
     nps: ["NPS 80CCD(1B)", "Pay into your NPS Tier I account by 31 March. The money stays locked until 60, so put in only what you can leave alone."]
   };
 
+  // ---- BEGIN round-89: with the cash you can put in, the least money that saves the most tax against your cheapest
+  // regime today, and when to pay it. The pay-by dates are this site's suggestion; only 31 March is the law's.
+  var EN = '<span lang="en-IN">';
+  function plan(cash, rooms, oldT, best) {
+    var fillable = rooms.reduce(function (s, r) { return s + r[1]; }, 0), most = Math.min(cash, fillable);
+    // The least x in (0, hi] for which ok(x) holds, to the next ₹100; ok must hold at hi.
+    var least = function (hi, ok) {
+      var lo = 0, top = hi;
+      while (hi - lo > 1) { var m = Math.floor((lo + hi) / 2); if (ok(m)) hi = m; else lo = m; }
+      return Math.min(top, Math.ceil(hi / 100) * 100);
+    };
+    var low = oldT(most), put = most, save = best - low, P = { most: most, need: 0, put: 0, save: 0, tax: low, rows: [], more: cash - most };
+    if (save <= 0) {
+      if (oldT(fillable) < best) P.need = least(fillable, function (x) { return oldT(x) < best; });
+      return P;
+    }
+    put = least(most, function (x) { return oldT(x) <= low; });
+    P.put = put; P.save = save; P.more = cash - put;
+    rooms.forEach(function (r) { var a = Math.min(put, r[1]); if (a > 0) { P.rows.push([r[0], a]); put -= a; } });
+    return P;
+  }
+  function planHtml(P, sameTax) {
+    var left = function (iso) { return TB.daysLeft(iso, window.TB_NOW ? new Date(window.TB_NOW).getTime() : undefined); };
+    var by = left("2027-03-25") >= 0 ? "25 March 2027" : left(END.slice(0, 10)) === 0 ? "Today" : "Today if you can; 31 March 2027 at the latest";
+    var h = '<div lang="en-IN"><h3 class="qw-h">What to pay, and by when</h3>' +
+      T.table({ head: ["Pay by", "Where", "Amount"], rows: P.rows.map(function (r) { return [by, r[0], r[1]]; }) }) + '<ul class="bullets">';
+    if (left("2027-03-15") >= 0) h += "<li><b>By 15 March:</b> anything paid by cheque, and any new account or policy, as these take days to go through.</li>";
+    if (left("2027-03-25") >= 0) h += "<li><b>By 25 March:</b> online payments. Friday 26 March is Good Friday and a weekend follows, so your bank may be shut or slow.</li>";
+    h += "<li><b>31 March:</b> the last day that counts. Banks, funds and NPS each stop taking same-day payments at their own hour: check theirs, and keep the receipt.</li></ul>" +
+      "<p>25 March and 15 March are our suggestions, not legal dates. The split is ours too: each rupee cuts your taxable income the same way in any row, so move it to what you would want anyway. Pay a health premium only on a policy you need.</p>";
+    if (P.more > 0) h += "<p>Keep the other " + T.money(P.more) + ": " + (sameTax ? "putting it in saves no more tax." : "your limits are full.") + "</p>";
+    return h + "</div>";
+  }
+  // ---- END round-89
+
   TB.tool({
     calc: function (v) {
       if (!v.sal) return { empty: true, emptySub: "Enter your gross salary for the year to see what you can still save." };
@@ -60,6 +95,18 @@
         verdict = "Leaving the gaps unfilled costs you <em>" + T.money(total) + "</em> in tax";
         sub = "Filled up, the old regime costs " + T.money(full) + " against " + T.money(newT) + " in the new regime, " + T.money(gap) + " less." + (v.regime === "new" ? " You said the new regime: switch your choice when you file or tell your employer." : "");
       }
+      // ---- BEGIN round-89: only when an amount is typed
+      var P = v.cash > 0 && !closed && fillable ? plan(v.cash, [["80C: PPF, ELSS or tax-saver FD", room80], ["NPS, 80CCD(1B)", roomN],
+        ["Health premium for you, 80D", roomS], ["Health premium for parents, 80D", roomP]], oldT, Math.min(cur, newT)) : null;
+      if (P && P.put) {
+        verdict = EN + "Put in <em>" + T.money(P.put) + "</em> and save <em>" + T.money(P.save) + "</em> in tax</span>";
+        sub = EN + "The old regime then costs " + T.money(P.tax) + ". Without it, your cheapest is the " + (newT <= cur ? "new" : "old") + " regime at " + T.money(Math.min(cur, newT)) + "." +
+          (v.regime === "new" ? " Choose the old regime when you file, or this saves nothing." : "") + "</span>";
+      } else if (P && oldWins) {
+        verdict = EN + "That is <em>not enough</em> to save tax</span>";
+        sub = EN + "With " + T.money(P.most) + " more put in, the old regime costs " + T.money(P.tax) + ", and the new regime " + T.money(newT) + ". You would need about " + T.money(P.need) + " before it saves anything.</span>";
+      }
+      // ---- END round-89
       var count = closed
         ? "<p class=\"qw-cd\"><b>31 March 2027 has passed.</b> Money paid or invested by 31 March counts even if you tell your employer late: claim it in your return (" + (TB.daysLeft && TB.daysLeft("2027-07-31") < 0 ? "due 31 July 2027; a late return is possible until 31 December 2027, with a fee" : "usually due 31 July 2027") + "), with the receipts. Nothing paid in April or later counts for 2026-27. Start the next year’s plan in April.</p>"
         : "<p class=\"qw-cd\"><b>" + (days === 0 ? "Last day today" : days + " day" + (days === 1 ? "" : "s") + " left") + "</b> until 31 March 2027, the last day for tax year 2026-27.</p>";
@@ -68,8 +115,9 @@
       }).join("");
       var ex = "";
       if (ways && !closed) ex = '<h3 class="qw-h">Fastest legitimate ways to fill each gap</h3><ul class="bullets">' + ways + "</ul>";
-      var html = count + ex + '<p class="qw-btns"><button type="button" class="btn" id="qw-ics">Add 15 and 31 March reminders (.ics)</button> <button type="button" class="btn ghost" id="qw-card" hidden>Make a share card</button></p>';
-      return {
+      if (P && !P.put) ex = "";
+      var html = (P && P.put ? planHtml(P, P.put < P.most) : "") + count + ex + '<p class="qw-btns"><button type="button" class="btn" id="qw-ics">Add 15 and 31 March reminders (.ics)</button> <button type="button" class="btn ghost" id="qw-card" hidden>Make a share card</button></p>';
+      var res = {
         verdict: verdict, sub: sub,
         table: { head: ["Limit", "Used", "Room left", "Tax you lose if unused"], rows: [
           [sp.ccd1In ? "80C (EPF and your NPS over ₹50,000 counted)" : "80C (EPF counted)", c80in, room80, rows[0].lose],
@@ -90,6 +138,17 @@
         card: oldWins && total ? { title: "Before 31 March I can still save", big: T.money(total), sub: "in tax by filling my deduction limits", regime: "old" } : null,
         csv: [["Limit", "Used", "Room left", "Tax you lose if unused"]].concat(rows.map(function (r, i) { return [r.name, [c80in, dS, dP, nps][i], r.room, r.lose]; }))
       };
+      // ---- BEGIN round-89
+      if (P) {
+        res.n.put = P.put; res.n.save = P.save; res.n.need = P.need;
+        if (P.most < fillable) res.cmp[1] = { label: EN + "Old regime, with this money put in</span>", value: P.tax, win: P.save > 0 };
+        res.cmp[2].win = !P.save && newT <= cur;
+        if (!P.put) res.hint = "<b>Do not invest only for the tax.</b> A 5-year lock-in or a policy you do not need costs more than the tax it saves.";
+        res.share = P.save ? "I can still save " + T.money(P.save) + " in tax before 31 March with the old regime. Check yours:" : "I checked my last-minute tax saving before 31 March. Check yours:";
+        res.card = P.save ? { title: "Before 31 March I can still save", big: T.money(P.save), sub: "in tax by filling my deduction limits", regime: "old" } : null;
+      }
+      return res;
+      // ---- END round-89
     },
     init: function () {
       document.addEventListener("click", function (e) {

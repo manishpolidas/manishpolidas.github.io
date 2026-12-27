@@ -1,0 +1,301 @@
+{
+ "page": "rooftop-solar-payback-calculator/",
+ "fn": "rooftop-solar-payback-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Page example, no subsidy: 1,80,000 / (2,100 - 100) = 90 months; 25 years 6,00,000 - 1,80,000 = 4,20,000",
+   "in": {
+    "s_kw": 3,
+    "s_cost": 60000,
+    "s_gen": 100,
+    "s_use": 300,
+    "s_rate": 7,
+    "s_up": 1200
+   },
+   "expect": {
+    "n.net": 180000,
+    "n.first": 2000,
+    "n.pay": 90,
+    "n.gain": 420000,
+    "n.due": 78000,
+    "verdict": "~7 years 6 months",
+    "hint": "~paused as of 18 December 2026",
+    "table": "~4 years 3 months"
+   }
+  },
+  {
+   "name": "With 78,000: 1,02,000 / 2,000 = 51 months",
+   "in": {
+    "s_kw": 3,
+    "s_cost": 60000,
+    "s_gen": 100,
+    "s_use": 300,
+    "s_rate": 7,
+    "s_up": 1200,
+    "s_sub": "yes"
+   },
+   "expect": {
+    "n.cen": 78000,
+    "n.net": 102000,
+    "n.pay": 51,
+    "hint": "~not certain"
+   }
+  },
+  {
+   "name": "1 kW: 30,000",
+   "in": {
+    "s_kw": 1,
+    "s_cost": 60000,
+    "s_gen": 100,
+    "s_use": 300,
+    "s_rate": 7,
+    "s_up": 1200,
+    "s_sub": "yes"
+   },
+   "expect": {
+    "n.cen": 30000,
+    "n.net": 30000
+   }
+  },
+  {
+   "name": "2 kW, edge of the first rate: 60,000",
+   "in": {
+    "s_kw": 2,
+    "s_cost": 60000,
+    "s_gen": 100,
+    "s_use": 300,
+    "s_rate": 7,
+    "s_up": 1200,
+    "s_sub": "yes"
+   },
+   "expect": {
+    "n.cen": 60000
+   }
+  },
+  {
+   "name": "2.5 kW in proportion: 60,000 + 9,000",
+   "in": {
+    "s_kw": 2.5,
+    "s_cost": 60000,
+    "s_gen": 100,
+    "s_use": 300,
+    "s_rate": 7,
+    "s_up": 1200,
+    "s_sub": "yes"
+   },
+   "expect": {
+    "n.cen": 69000
+   }
+  },
+  {
+   "name": "5 kW: capped at 78,000; 200 extra units worth nothing",
+   "in": {
+    "s_kw": 5,
+    "s_cost": 60000,
+    "s_gen": 100,
+    "s_use": 300,
+    "s_rate": 7,
+    "s_up": 1200,
+    "s_sub": "yes"
+   },
+   "expect": {
+    "n.cen": 78000,
+    "n.extra": 200,
+    "n.first": 2000,
+    "hint": "~200 units a month more"
+   }
+  },
+  {
+   "name": "5 kW with 2 rupees for extra: 2,100 + 400 - 100 = 2,400",
+   "in": {
+    "s_kw": 5,
+    "s_cost": 60000,
+    "s_gen": 100,
+    "s_use": 300,
+    "s_rate": 7,
+    "s_up": 1200,
+    "s_exp": 2
+   },
+   "expect": {
+    "n.first": 2400
+   }
+  },
+  {
+   "name": "Special category 3 kW: 66,000 + 19,800 = 85,800",
+   "in": {
+    "s_kw": 3,
+    "s_cost": 60000,
+    "s_gen": 100,
+    "s_use": 300,
+    "s_rate": 7,
+    "s_up": 1200,
+    "s_sub": "yes",
+    "s_hill": true
+   },
+   "expect": {
+    "n.cen": 85800
+   }
+  },
+  {
+   "name": "Own figure 50,000 and state 30,000: pay 1,00,000, 50 months",
+   "in": {
+    "s_kw": 3,
+    "s_cost": 60000,
+    "s_gen": 100,
+    "s_use": 300,
+    "s_rate": 7,
+    "s_up": 1200,
+    "s_sub": "own",
+    "s_own": 50000,
+    "s_state": 30000
+   },
+   "expect": {
+    "n.net": 100000,
+    "n.pay": 50
+   }
+  },
+  {
+   "name": "Subsidy never more than the price: 1 kW at 20,000",
+   "in": {
+    "s_kw": 1,
+    "s_cost": 20000,
+    "s_gen": 100,
+    "s_use": 300,
+    "s_rate": 7,
+    "s_up": 0,
+    "s_sub": "yes"
+   },
+   "expect": {
+    "n.cen": 20000,
+    "n.net": 0,
+    "n.pay": 0,
+    "verdict": "~covers the whole price"
+   }
+  },
+  {
+   "name": "Loan 1,20,000 at 0% for 5 years: EMI 2,000, no interest",
+   "in": {
+    "s_kw": 3,
+    "s_cost": 60000,
+    "s_gen": 100,
+    "s_use": 300,
+    "s_rate": 7,
+    "s_up": 1200,
+    "s_loan": 120000,
+    "s_lrate": 0,
+    "s_lyrs": 5
+   },
+   "expect": {
+    "n.emi": 2000,
+    "n.int": 0,
+    "n.pay": 90
+   }
+  },
+  {
+   "name": "Loan 1,00,000 at 12% for 1 year: EMI 8,885, interest 6,619; 1,86,619 / 2,000 = 94 months",
+   "in": {
+    "s_kw": 3,
+    "s_cost": 60000,
+    "s_gen": 100,
+    "s_use": 300,
+    "s_rate": 7,
+    "s_up": 1200,
+    "s_loan": 100000,
+    "s_lrate": 12,
+    "s_lyrs": 1
+   },
+   "expect": {
+    "n.emi": 8885,
+    "n.int": 6619,
+    "n.pay": 94,
+    "hint": "~EMI is"
+   }
+  },
+  {
+   "name": "Tariff up 10% a year: 24,000 + 26,520 + 29,292 + 32,341.2 + 35,695.3 = 1,47,848.5 in 5 years; year 6 is 3,282.1 a month, 9.8 more months: 70",
+   "in": {
+    "s_kw": 3,
+    "s_cost": 60000,
+    "s_gen": 100,
+    "s_use": 300,
+    "s_rate": 7,
+    "s_up": 1200,
+    "s_rise": 10
+   },
+   "expect": {
+    "n.pay": 70
+   }
+  },
+  {
+   "name": "Output falls 10% a year: year 2 makes 270 units; 25 years do not break even at 4,00,000",
+   "in": {
+    "s_kw": 3,
+    "s_cost": 133334,
+    "s_gen": 100,
+    "s_use": 300,
+    "s_rate": 7,
+    "s_up": 1200,
+    "s_fall": 10
+   },
+   "expect": {
+    "n.pay": null,
+    "verdict": "~not get your money back"
+   }
+  },
+  {
+   "name": "Upkeep eats the saving",
+   "in": {
+    "s_kw": 3,
+    "s_cost": 60000,
+    "s_gen": 100,
+    "s_use": 300,
+    "s_rate": 7,
+    "s_up": 30000
+   },
+   "expect": {
+    "verdict": "~saves nothing",
+    "table": "~Never"
+   }
+  },
+  {
+   "name": "Nothing typed",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Size typed in watts",
+   "in": {
+    "s_kw": 3000,
+    "s_cost": 60000,
+    "s_gen": 100,
+    "s_use": 300,
+    "s_rate": 7,
+    "s_up": 1200
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~not in watts"
+   }
+  },
+  {
+   "name": "Loan over the price",
+   "in": {
+    "s_kw": 3,
+    "s_cost": 60000,
+    "s_gen": 100,
+    "s_use": 300,
+    "s_rate": 7,
+    "s_up": 1200,
+    "s_loan": 200000,
+    "s_lrate": 8,
+    "s_lyrs": 5
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

@@ -3642,6 +3642,22 @@ Q("central-pension-dr", "salary", "What is the DR on a central government pensio
   alt=["dearness relief rate july 2026", "pension da arrears", "central government pension calculator", "pension kitni milegi da ke saath", "additional pension after 80 years"],
   kw="dearness relief dr da pension pensioner central government arrears 63 percent 80 years additional family pension", s=["pib"], ck="2026-12-27")
 # ---- END round-86 8th-pay-commission-salary-estimator, central-pension-da-calculator
+# ---- BEGIN round-86 rooftop-solar-payback-calculator, electricity-bill-calculator (subsidy from PIB releases; no tariff shipped)
+SRC.setdefault("pib", ("Press Information Bureau", "https://www.pib.gov.in/"))
+Q("rooftop-solar", "misc", "Is rooftop solar worth it, and is the subsidy still open?",
+  "Divide what you pay by what you save on your bill. The central subsidy (PM Surya Ghar) stopped taking new applications by 18 December 2026, "
+  "as the target was reached. New slots are to be announced only on the national portal, so check there first, and see if solar is worth it to "
+  "you without the subsidy. The calculator shows both.",
+  tl=["rooftop-solar-payback-calculator", "electricity-bill-calculator"],
+  alt=["solar lagane ka kharcha aur subsidy", "pm surya ghar subsidy", "solar panel payback period", "rooftop solar subsidy closed", "muft bijli yojana"],
+  kw="solar rooftop panel subsidy surya ghar muft bijli payback net metering kw", s=["pib"], ck="2026-12-27")
+Q("electricity-bill", "misc", "Which appliance is raising my electricity bill?",
+  "Units are watts × hours ÷ 1,000. Usually the thing that heats or cools for hours costs most: an AC, a geyser, a cooler. List what you run and copy "
+  "the slab rates from your bill, and the calculator shows the cost of each and what you save by using it less or replacing it.",
+  tl=["electricity-bill-calculator", "rooftop-solar-payback-calculator"],
+  alt=["bijli ka bill zyada kyu", "ac electricity cost per month", "how many units does ac use", "light bill calculator", "reduce electricity bill"],
+  kw="electricity bijli light bill units watts appliance ac geyser fridge slab tariff", s=["pib"], ck="2026-12-27")
+# ---- END round-86 rooftop-solar-payback-calculator, electricity-bill-calculator
 
 def _curly(x):
     if isinstance(x, str):

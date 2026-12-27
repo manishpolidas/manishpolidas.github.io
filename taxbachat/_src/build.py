@@ -3435,6 +3435,7 @@ def ended_note(b, tag="p"):
 # after; break fields "ends" and state rows' "ends" are added to it. Update or remove an entry once its text is updated.
 STALE_TEXT = [
     ("small-savings-rates", f"config.RATE_QTR, {C.RATE_QTR['label']}", C.RATE_QTR["end"]),
+    ("rooftop-solar-payback-calculator", "tools/rooftop_solar.py STATUS: scheme due to end; check the portal for new slots", "2027-03-31"),  # round-86
     ("rbi-floating-rate-bonds-calculator", "tools/schemes_more.py RFRB coupon for 1 July to 31 December 2026", "2026-12-31"),
     ("ppf-calculator", "tools/schemes_retire.py PPF next: rate for January to March 2027 due by 31 December 2026", "2026-12-31"),
     ("home", "build.py: home lede and button, menu item, salary simulator list (MAR31_UNTIL / MAR31_FROM)", "2027-03-31"),

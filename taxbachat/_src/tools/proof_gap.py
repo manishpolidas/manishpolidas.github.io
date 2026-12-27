@@ -107,7 +107,8 @@ def tools(ui):
         related=["section-80c", "choose-the-cheaper-regime"],
         next=[("tds-rest-of-year-calculator", "TDS for the rest of the year, from your tax and TDS so far"),
               ("payroll-investment-declaration", "Check your declaration and proofs"),
-              ("march-tax-saver", "Cut the tax before 31 March")],
+              ("march-tax-saver", "Cut the tax before 31 March"),
+              ("year-end-31-march-planner", "Your dated tax actions before 31 March")],  # round-69 year-end-31-march-planner
         sources=[FAQ, EFILE], verified=VERIFIED,
     )
     return [t]

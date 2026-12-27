@@ -2008,6 +2008,11 @@ GUIDE_CALC.update({
     "transfers-that-are-not-taxed": ("inherited-gifted-asset-cost-finder", "the cost and holding date you carry over"),
 })
 # ---- END round-65 inherited-gifted-asset-cost-finder
+# ---- BEGIN round-69 refund-adjusted-against-demand (section 438, old 245: a refund set off against an old demand, often fixed by rectification)
+GUIDE_CALC.update({
+    "rectification-request": ("refund-adjusted-against-demand", "your reply when a refund is set off against an old demand"),
+})
+# ---- END round-69 refund-adjusted-against-demand
 # ---- BEGIN seo-fix rent guides (the rental income calculator works out the 30% and the municipal tax deduction)
 GUIDE_CALC.update({
     "30-percent-deduction-on-rent": ("rental-income-tax-calculator", "your rent after the 30% deduction"),

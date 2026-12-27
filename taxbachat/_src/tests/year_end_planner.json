@@ -1,0 +1,30 @@
+{
+ "page": "year-end-31-march-planner/",
+ "fn": "year-end-31-march-planner",
+ "today": "2027-01-10",
+ "cases": [
+  {"name": "Nothing ticked", "in": {}, "expect": {"empty": true}},
+  {"name": "Old regime, salary, shares and interest, nothing done: proofs (usual date), advance tax 15 March, 31 March investments and gains, new-year forms 1 April",
+   "in": {"regime": "old", "sal": true, "cg": true, "oth": true},
+   "expect": {"n.open": 5, "n.passed": 0, "n.ids": "proofs-2027,adv4-2027,mar31-80c,mar31-harvest,apr1-forms", "verdict": "~5", "html": "~15 March 2027"}},
+  {"name": "Same with the employer's date 31 January: the proofs row takes that date",
+   "in": {"regime": "old", "sal": true, "cg": true, "oth": true, "cutoff": "2027-01-31"},
+   "expect": {"n.open": 5, "html": "~31 January 2027", "sub": "~31 January 2027"}},
+  {"name": "New regime, salary only: no proofs, no investments; only the new-year row",
+   "in": {"regime": "new", "sal": true},
+   "expect": {"n.open": 1, "n.ids": "apr1-forms"}},
+  {"name": "Everything done, investor in the old regime: nothing dated left",
+   "in": {"regime": "old", "cg": true, "advdone": true, "invdone": true, "gaindone": true},
+   "expect": {"n.open": 0, "verdict": "~No dated action"}},
+  {"name": "Business on the presumptive scheme, 2025-26 return to correct: advance tax (all of it), MSME, revised return",
+   "in": {"regime": "new", "biz": true, "pres": true, "lastfix": true},
+   "expect": {"n.ids": "adv4-2027,mar31-msme,revised-ay2627", "html": "~all of the year’s advance tax"}},
+  {"name": "Late return for 2025-26 not filed, in January 2027: the 31 December 2026 row has passed; updated return in next steps",
+   "in": {"regime": "new", "lastnot": true},
+   "expect": {"n.open": 0, "n.passed": 1, "verdict": "~have passed", "next": "~an updated return may still be open"}},
+  {"name": "After 15 March: advance tax listed as passed, 31 March still open",
+   "today": "2027-03-20",
+   "in": {"regime": "old", "oth": true},
+   "expect": {"n.open": 1, "n.passed": 1, "n.ids": "mar31-80c"}}
+ ]
+}

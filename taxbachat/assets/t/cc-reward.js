@@ -28,10 +28,10 @@
       work.push(["Net gain", "Rewards less what paying by card costs", r2(net)]);
       var pct = reward / amt * 100, npct = net / amt * 100;
 
-      var rows = [["Reward value", r2(reward)], ["Effective back", T.pct(pct, 2)]];
+      var rows = [["Reward value", r2(reward)], ["Effective back", T.pct(pct / 100, 2)]];
       if (fee) rows.push(["Surcharge or fee", -r2(fee)]);
       if (fx) rows.push(["Forex markup", -r2(fx)]);
-      rows.push(["Net gain after costs", r2(net)], ["Net % back", T.pct(npct, 2)]);
+      rows.push(["Net gain after costs", r2(net)], ["Net % back", T.pct(npct / 100, 2)]);
 
       var left = 0, waiverMsg = "";
       if (v.tgt > 0) {
@@ -55,7 +55,7 @@
       if (cat === "fx") warn.push("Spending abroad: see whether tax is collected at source with the " + link("tcs-calculator", "TCS calculator") + ".");
 
       var verdict = net < 0 ? "Paying by card <em>costs you " + T.money(-net) + "</em> here"
-                            : "You get back <em>" + T.money(net) + "</em> (" + T.pct(npct, 2) + ")";
+                            : "You get back <em>" + T.money(net) + "</em> (" + T.pct(npct / 100, 2) + ")";
       return {
         verdict: verdict,
         sub: "Rewards " + T.money(reward) + (fee || fx ? ", less " + T.money(fee + fx) + " in fees and markup" : "") + ". " + waiverMsg,

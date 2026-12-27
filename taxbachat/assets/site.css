@@ -360,6 +360,7 @@ footer{border-top:1px solid var(--rule);padding:26px 0 60px;font-size:14px;color
 
 /* Old vs new calculator */
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:30px;align-items:start}
+.calc>#tlinknote{grid-column:1/-1}
 .calc form{padding:6px 20px 20px}
 .fs{border:0;padding:0;margin:0}
 .fs legend{font-weight:700;font-size:18px;padding:16px 0 6px;letter-spacing:-.01em;width:100%;border-bottom:2px solid var(--ink);margin-bottom:4px}

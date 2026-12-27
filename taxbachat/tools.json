@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 408,
+ "count": 416,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -8318,6 +8318,38 @@
    "empty": "Choose the person you want to send."
   },
   {
+   "slug": "advance-ruling-eligibility-checker",
+   "name": "Advance ruling eligibility checker",
+   "group": "business",
+   "blurb": "Unsure how a large or cross-border deal will be taxed? See if you can ask the Board for Advance Rulings, and what to prepare.",
+   "url": "https://manishpolidas.github.io/taxbachat/advance-ruling-eligibility-checker/",
+   "keywords": [
+    "advance ruling",
+    "board for advance rulings",
+    "bar income tax",
+    "authority for advance rulings",
+    "245n",
+    "245q",
+    "form 120",
+    "form 34c",
+    "certainty on tax",
+    "cross border transaction tax ruling",
+    "gaar ruling"
+   ],
+   "example": {
+    "ar": "nr",
+    "aq": "own",
+    "ag": "pl",
+    "av": "1500000000",
+    "ay": "new",
+    "ap": "no",
+    "af": "no",
+    "ad": "no",
+    "aa": "2027-01-15"
+   },
+   "empty": "Choose whether you are resident, and what you want to know."
+  },
+  {
    "slug": "ca-handoff-pack",
    "name": "CA hand-off pack",
    "group": "filing",
@@ -10402,6 +10434,40 @@
    "empty": "Choose your case and the year or date it needs."
   },
   {
+   "slug": "accumulate-unspent-ngo-income",
+   "name": "Unspent NGO income planner",
+   "group": "business",
+   "blurb": "Your trust or NGO could not spend 85% this year? Plan the gap with Form 108 or Form 109, and see the last dates.",
+   "url": "https://manishpolidas.github.io/taxbachat/accumulate-unspent-ngo-income/",
+   "keywords": [
+    "form 108",
+    "form 109",
+    "form 110",
+    "form 9a",
+    "form 10",
+    "deemed application",
+    "accumulation of income",
+    "unspent income trust",
+    "85% not spent",
+    "change of purpose accumulation",
+    "section 342",
+    "section 341",
+    "section 11(2)"
+   ],
+   "example": {
+    "ty": "2026-27",
+    "reg": "5000000",
+    "app": "3000000",
+    "unr": "250000",
+    "ry": "2027-28",
+    "nxt": "500000",
+    "how": "mix",
+    "yrs": "5",
+    "ret": "aud"
+   },
+   "empty": "Enter your income for the year."
+  },
+  {
    "slug": "co-operative-society-tax-calculator",
    "name": "Co-operative society tax calculator",
    "group": "business",
@@ -10459,6 +10525,34 @@
     "k": "600000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "donation-statement-and-certificate-desk",
+   "name": "Donation statement and certificate desk",
+   "group": "business",
+   "blurb": "For an NGO that gives tax receipts: find mistakes in your donor list, see the two due dates, and the late fee.",
+   "url": "https://manishpolidas.github.io/taxbachat/donation-statement-and-certificate-desk/",
+   "keywords": [
+    "form 113",
+    "form 114",
+    "form 10bd",
+    "form 10be",
+    "80g certificate",
+    "donation statement",
+    "donor list",
+    "ngo donation return",
+    "234g",
+    "section 354",
+    "section 429",
+    "donation certificate"
+   ],
+   "example": {
+    "csv": "Name,ID type,ID number,Address,Date,Amount,Mode,Nature\nSample Donor One,PAN,ABCPD1234F,12 Lake Road Pune,10/06/2026,25000,Bank,Other\nSample Donor One,PAN,ABCPD1234F,12 Lake Road Pune,12/12/2026,15000,UPI,Other\nSample Donor Two,PAN,ABCD1234F,4 Hill Street Nashik,02/08/2026,50000,Cheque,Corpus\nSample Donor Three,PAN,AAAPS5678K,,15/09/2026,5000,Cash,Other\nSample Donor Four,,,9 Park Lane Thane,05/04/2027,10000,Bank,Other",
+    "fy": "2026-27",
+    "sd": "2027-06-10",
+    "cd": "2027-06-10"
+   },
+   "empty": "Add your donor list, or type your total donations."
   },
   {
    "slug": "e-invoice-e-way-bill-checker",
@@ -11955,6 +12049,34 @@
    "empty": "Enter a saving, or pick a regime or a habit, to make a card."
   },
   {
+   "slug": "closing-a-firm-tax-checklist",
+   "name": "Closing a business: tax checklist",
+   "group": "business",
+   "blurb": "Shutting a business, dissolving a firm or handing it over? See the notice day, the returns due and who stays liable for the tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/closing-a-firm-tax-checklist/",
+   "keywords": [
+    "closure of business income tax",
+    "dissolution of firm tax",
+    "section 320",
+    "section 176",
+    "notice of discontinuance",
+    "partner liability after dissolution",
+    "section 189",
+    "winding up liquidator notice",
+    "succession of business",
+    "close partnership firm"
+   ],
+   "example": {
+    "ent": "firm",
+    "why": "diss",
+    "cdate": "2026-11-30",
+    "aud": "no",
+    "tds": "yes",
+    "op": "no"
+   },
+   "empty": "Choose who ran the business and enter the date."
+  },
+  {
    "slug": "property-purchase-tds-calculator",
    "name": "Property purchase TDS calculator for buyers",
    "group": "money",
@@ -12114,6 +12236,64 @@
     "prof": "40000000"
    },
    "empty": "Enter the net tonnage of a ship to see its tonnage income."
+  },
+  {
+   "slug": "transfer-pricing-applicability-checker",
+   "name": "Transfer pricing applicability checker",
+   "group": "business",
+   "blurb": "Billing a foreign parent or related firm? See if you need the accountant’s report and price records, by when, and the penalties.",
+   "url": "https://manishpolidas.github.io/taxbachat/transfer-pricing-applicability-checker/",
+   "keywords": [
+    "transfer pricing applicability",
+    "associated enterprise",
+    "form 48",
+    "form 3ceb",
+    "section 172",
+    "92e",
+    "international transaction",
+    "arm’s length price",
+    "invoice foreign parent company",
+    "transfer pricing penalty",
+    "specified domestic transaction",
+    "transfer pricing 1 crore limit"
+   ],
+   "example": {
+    "rel": "p26",
+    "pl": "yes",
+    "kind": "svc",
+    "amt": "18000000"
+   },
+   "empty": "Choose how you are linked to the other business."
+  },
+  {
+   "slug": "safe-harbour-it-services-checker",
+   "name": "Safe harbour margin checker for software and back-office exports",
+   "group": "business",
+   "blurb": "Billing a group company abroad for software or back-office work? Check the 15.5% safe harbour margin, the shortfall and the tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/safe-harbour-it-services-checker/",
+   "keywords": [
+    "safe harbour rules",
+    "safe harbour margin",
+    "15.5% margin",
+    "form 49",
+    "form 3cefa",
+    "it services transfer pricing",
+    "bpo transfer pricing",
+    "captive unit margin",
+    "cost plus 15.5",
+    "section 167",
+    "92cb",
+    "global capability centre tax"
+   ],
+   "example": {
+    "svc": "soft",
+    "cl": "yes",
+    "low": "no",
+    "risk": "yes",
+    "rev": "22000000",
+    "cost": "20000000"
+   },
+   "empty": "Choose the work you do for the group."
   },
   {
    "slug": "crypto-tax-calculator",
@@ -12295,6 +12475,54 @@
     "reg": "new"
    },
    "empty": "Enter a gift, swap or sale and its value in rupees to see the tax."
+  },
+  {
+   "slug": "crypto-platform-reporting-preview",
+   "name": "Crypto platform reporting preview",
+   "group": "invest",
+   "blurb": "See which crypto trades a platform reports, build your own matching record from a CSV, and find what does not match.",
+   "url": "https://manishpolidas.github.io/taxbachat/crypto-platform-reporting-preview/",
+   "keywords": [
+    "crypto reporting",
+    "form 167",
+    "section 509",
+    "crypto exchange reports income tax",
+    "carf india",
+    "crypto ais mismatch",
+    "crypto self certification",
+    "crypto trade record",
+    "vda reporting",
+    "crypto wallet transfer reporting"
+   ],
+   "example": {
+    "rs": "both",
+    "pl": "in",
+    "cy": "2026",
+    "tk_1": "buy",
+    "tc_1": "BTC",
+    "tv_1": "200000",
+    "tf_1": "400",
+    "td_1": "2026-02-10",
+    "tk_2": "sell",
+    "tc_2": "BTC",
+    "tv_2": "300000",
+    "tf_2": "600",
+    "tx_2": "200000",
+    "td_2": "2026-06-15",
+    "tk_3": "swap",
+    "tc_3": "SOL",
+    "to_3": "ETH",
+    "tv_3": "50000",
+    "tx_3": "40000",
+    "td_3": "2026-08-01",
+    "mc_1": "BTC",
+    "mk_1": "buy",
+    "mv_1": "200000",
+    "mc_2": "BTC",
+    "mk_2": "sell",
+    "mv_2": "250000"
+   },
+   "empty": "Choose where you are tax resident and add your trades to see what is reported."
   },
   {
    "slug": "epf-withdrawal-tax-calculator",
@@ -12486,6 +12714,35 @@
     "ir2": "2000"
    },
    "empty": "Enter your years of service and each year’s income and PF figures to see the extra tax."
+  },
+  {
+   "slug": "family-business-after-a-death",
+   "name": "Family business after a death",
+   "group": "family",
+   "blurb": "Looking after the business of someone who has died? See who files which return, the dates, and the limit on what you can be asked to pay.",
+   "url": "https://manishpolidas.github.io/taxbachat/family-business-after-a-death/",
+   "keywords": [
+    "legal heir business tax",
+    "proprietor death income tax",
+    "legal representative liability",
+    "section 302",
+    "section 159",
+    "father died business income tax",
+    "tax demand after death",
+    "heir liable for tax",
+    "sole proprietor death"
+   ],
+   "example": {
+    "dod": "2026-09-15",
+    "bz": "me",
+    "prev": "yes",
+    "aud": "no",
+    "tds": "yes",
+    "est": "1500000",
+    "owe": "240000",
+    "sold": "0"
+   },
+   "empty": "Enter the date they passed away. The rest can wait."
   },
   {
    "slug": "family-emergency-tax-file",

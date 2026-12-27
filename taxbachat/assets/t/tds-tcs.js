@@ -12,7 +12,7 @@
     tour: [0.02, "an overseas tour package", "all"],
     oth: [0.20, "other purposes under the LRS", "lrs"],
     car: [0.01, "a motor vehicle over ₹10 lakh", "car"],
-    lux: [0.01, "luxury goods of ₹10 lakh or more", "lux"],
+    lux: [0.01, "luxury goods over ₹10 lakh", "lux"],
     min: [0.02, "liquor, scrap, timber, tendu leaves, minerals, parking, toll or mining", "all"]
   };
 
@@ -38,8 +38,8 @@
         why = base ? "only the part of this year’s LRS payments above ₹10 lakh is taxed" : "your LRS payments this year are within ₹10 lakh";
       } else if (k[2] === "car") {
         if (amt > LRS_LIMIT) { base = amt; why = "the price is above ₹10 lakh, so TCS is on the whole price"; } else why = "the price is ₹10 lakh or less";
-      } else if (k[2] === "lux") {
-        if (amt >= LRS_LIMIT) { base = amt; why = "the price is ₹10 lakh or more, so TCS is on the whole price"; } else why = "the price is under ₹10 lakh";
+      } else if (k[2] === "lux") { // settled-tds: "exceeding ten lakh rupees" (394(1) Table Sl. 6, Gazette page 417), so exactly 10 lakh is nil
+        if (amt > LRS_LIMIT) { base = amt; why = "the price is above ₹10 lakh, so TCS is on the whole price"; } else why = "the price is ₹10 lakh or less";
       } else { base = amt; why = "no limit: TCS from the first rupee"; }
       var noPan = v.pan === "n", eff = rate;
       if (noPan && rate > 0) eff = Math.min(0.2, Math.max(2 * rate, 0.05));
@@ -65,7 +65,7 @@
         hint: "<b>Getting it back.</b> " + how,
         notes: ["TCS is under section 394 of the Income-tax Act, 2025 (old section 206C), rates for tax year 2026-27.",
           noPan ? "With no valid PAN, or an inoperative one, the higher rate applies: see the PAN-Aadhaar link guide." : "",
-          k[2] === "lux" ? "Luxury goods: this page charges TCS from exactly ₹10 lakh. The law may say goods of a value exceeding ₹10 lakh, which would make exactly ₹10 lakh nil; we have not confirmed the wording, so check with the seller." : ""].filter(Boolean),
+          k[2] === "lux" ? "TCS applies to notified luxury goods priced above ₹10 lakh; at exactly ₹10 lakh there is none. Check with the seller that the item is on the notified list." : ""].filter(Boolean),
         n: n,
         text: "TCS on " + k[1] + ": " + T.money(tcs) + " on " + T.money(amt) + "."
       };

@@ -24,14 +24,17 @@
         if (ELIG_TTB[ty]) ttb += amt;
         if (ty === "oth") { other += amt; return; }
         var b = idx[key];
-        if (!b) { b = idx[key] = { name: nm || "Account " + (banks.length + 1), amt: 0, types: {} }; banks.push(b); }
+        if (!b) { b = idx[key] = { name: nm || "Account " + (banks.length + 1), amt: 0, cnt: 0, types: {} }; banks.push(b); }
         b.amt += amt; b.types[ty] = 1;
+        // settled-tds: no TDS on deposits other than time deposits with a banking company (393(4) Table Sl. 7(c)(iii), Gazette page 413)
+        if (ty !== "sav") b.cnt += amt;
       });
       if (total <= 0) return { empty: true, emptySub: "Add the interest you earn to see the TDS and the tax.", n: { total: 0, tds: 0, banks: 0, deduction: 0, taxable: 0 } };
 
-      var limit = senior ? 100000 : 50000, rate = noPan ? 0.20 : 0.10, tds = 0, nTds = 0;
+      var limit = senior ? 100000 : 50000, rate = noPan ? 0.20 : 0.10, tds = 0, nTds = 0, altTds = 0;
       banks.forEach(function (b) {
-        b.tds = b.amt > limit ? tdsOf(b.amt, rate) : 0;
+        b.tds = b.cnt > limit ? tdsOf(b.cnt, rate) : 0;
+        altTds += b.amt > limit ? tdsOf(b.amt, rate) : 0; // if savings interest did count: a large co-operative bank, perhaps the post office
         tds += b.tds; if (b.tds) nTds++;
       });
 
@@ -54,15 +57,16 @@
         : extra > 0 ? "Extra tax on the interest is " + M(extra) + ", covered by the TDS."
         : "The interest adds no tax at your income, so nothing is due on it.");
 
-      var tbl = { head: ["Bank or post office", "Interest", "Limit", "TDS expected"],
+      var tbl = { head: ["Bank or post office", "Interest", "Counted for TDS", "Limit", "TDS expected"],
         rows: banks.map(function (b) {
-          return { cls: b.tds ? "hi" : "", cells: [TB.esc(b.name), b.amt, limit, b.tds ? b.tds : "None"] };
-        }), foot: ["Total", total - other, "", tds] };
+          return { cls: b.tds ? "hi" : "", cells: [TB.esc(b.name), b.amt, b.cnt, limit, b.tds ? b.tds : "None"] };
+        }), foot: ["Total", total - other, total - other - sav, "", tds] };
       var notes = [];
       if (other > 0) notes.push("Other interest of " + M(other) + " is counted as income, but its TDS rules differ from a bank's, so no TDS is worked out for it. Use the " + a("tds-rate-finder", "TDS rate finder") + ".");
       if (!old && total > 0) notes.push("The new regime has no 80TTA or 80TTB deduction, so all the interest is taxed.");
       if (old && !senior && sav < total) notes.push("Fixed and recurring deposit interest does not count for 80TTA; only the " + M(sav) + " from savings accounts does.");
-      if (tds > 0 && sav > 0) notes.push("Savings account interest is counted towards each bank's TDS limit here. Many banks do not deduct TDS on savings interest, and we have not confirmed the rule, so the TDS may be lower: check with your bank.");
+      if (sav > 0) notes.push("Savings account interest is taxed, but it is left out of the TDS: a banking company deducts none on it (section 393(4) of the Income-tax Act, 2025)." +
+        (altTds > tds ? " If the savings account is with a co-operative bank whose turnover last year was above ₹50 crore, it does count, and the TDS here could be " + M(altTds) + ". For a post office savings account the Act is not clear, so ask the post office." : ""));
       if (tds > 0) notes.push("If your tax for the year will be nil, a Form 121 (the old 15G and 15H) to each bank may stop this TDS. Check with the " + a("form-15g-15h-checker", "Form 121 checker") +
         (withI.total === 0 ? ". Your estimated tax with this interest is nil, so it is worth checking." : "."));
       notes.push("The interest shows in your AIS. Match it with your passbooks: " + a("ais-matcher", "AIS matcher") + ". Banks decide the TDS from their own records, so it may differ from this estimate.");
@@ -80,15 +84,15 @@
           ["Tax without the interest", "Your other income, " + yr, without.total],
           ["Tax with the interest", "Other income plus the taxable interest", withI.total],
           ["Extra tax", "The difference", extra],
-          ["TDS expected", (noPan ? "20% (no PAN)" : "10%") + " on each bank above " + M(limit), tds],
+          ["TDS expected", (noPan ? "20% (no PAN)" : "10%") + " where fixed, recurring and time deposit interest at a bank is above " + M(limit), tds],
           [bal >= 0 ? "Still to pay" : "Refund", "Extra tax less TDS", Math.abs(bal)]],
         notes: notes,
         hint: "Information, not advice. Check each figure against your bank's TDS certificate and your AIS.",
         n: { total: total, tds: tds, banks: banks.length, nTds: nTds, deduction: ded, taxable: taxable, extra: extra, balance: bal, taxWith: withI.total, taxWithout: without.total, eff: eff },
         text: "Interest " + M(total) + "; TDS expected " + M(tds) + "; " + (ded ? dname + " " + M(ded) + "; " : "") + "taxable interest " + M(taxable) + "; extra tax " + M(extra) + ".",
-        csv: [["Bank or post office", "Types", "Interest", "TDS limit", "TDS expected"]].concat(banks.map(function (b) {
-          return [b.name, Object.keys(b.types).map(function (k) { return NAME[k]; }).join(" + "), b.amt, limit, b.tds];
-        })).concat([["Total", "", total - other, "", tds], [], ["Deduction", dname, ded], ["Taxable interest", "", taxable], ["Extra tax", "", extra],
+        csv: [["Bank or post office", "Types", "Interest", "Counted for TDS", "TDS limit", "TDS expected"]].concat(banks.map(function (b) {
+          return [b.name, Object.keys(b.types).map(function (k) { return NAME[k]; }).join(" + "), b.amt, b.cnt, limit, b.tds];
+        })).concat([["Total", "", total - other, total - other - sav, "", tds], [], ["Deduction", dname, ded], ["Taxable interest", "", taxable], ["Extra tax", "", extra],
           ["Balance after TDS", bal >= 0 ? "to pay" : "refund", Math.abs(bal)]])
       };
     }

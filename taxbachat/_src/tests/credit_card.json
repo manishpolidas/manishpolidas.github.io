@@ -6,7 +6,7 @@
   {"name": "Points: 50,000 at 2 per 100, 0.25 a point", "in": {"amt": 50000, "cat": "std", "mode": "pts", "pts": 2, "per": 100, "pval": 0.25}, "expect": {"n.points": 1000, "n.reward": 250, "n.net": 250, "n.pct": 0.5}},
   {"name": "Only full blocks count", "in": {"amt": 250, "mode": "pts", "pts": 2, "per": 100, "pval": 1}, "expect": {"n.points": 4, "n.reward": 4}},
   {"name": "Tax by card: 1% cashback, 1.2% fee is a loss", "in": {"amt": 100000, "cat": "tax", "mode": "cb", "cb": 1, "fee": 1.2}, "expect": {"n.reward": 1000, "n.fee": 1200, "n.net": -200}},
-  {"name": "Percent back is shown as a percent: ₹500 on ₹1,00,000 is 0.5%, not 50%", "in": {"amt": 100000, "cat": "std", "mode": "cb", "cb": 0.5}, "expect": {"n.reward": 500, "verdict": "~(0.5%)"}},
+  {"name": "Percent back is shown as a percent: ₹500 on ₹1,00,000 is 0.50%, not 50%", "in": {"amt": 100000, "cat": "std", "mode": "cb", "cb": 0.5}, "expect": {"n.reward": 500, "verdict": "~(0.50%)"}},
   {"name": "Excluded category earns nothing", "in": {"amt": 30000, "cat": "rent", "mode": "cb", "cb": 1, "excl": true, "fee": 1}, "expect": {"n.reward": 0, "n.net": -300}},
   {"name": "Cap limits the reward", "in": {"amt": 100000, "mode": "cb", "cb": 5, "cap": 1500}, "expect": {"n.reward": 1500}},
   {"name": "Forex markup only on foreign spends", "in": {"amt": 10000, "cat": "fx", "mode": "cb", "cb": 2, "fx": 3.5}, "expect": {"n.reward": 200, "n.fx": 350, "n.net": -150}},

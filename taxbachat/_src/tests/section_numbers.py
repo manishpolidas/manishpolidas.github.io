@@ -118,6 +118,15 @@ EXTRA["234H"] = ["430"]  # 430, "Fee for default relating to intimation of Aadha
 # ---- BEGIN round-65 company-mat-calculator
 EXTRA["115JAA"] = ["206"]  # 206, "Special provision for minimum alternate tax and alternate minimum tax", p. 232; old credit in 206(3) as substituted by the Finance Act, 2026
 # ---- END round-65 company-mat-calculator
+# ---- BEGIN round-92 ask-page-size: numbers in the Ask answers, now read here because they are in the page's HTML
+EXTRA["10(23FD)"] = ["Sch. V"]  # Schedule V, Sl. No. 5, "Any distributed income referred to in section 223", p. 520
+EXTRA["115BAB"] = ["201"]  # 201, "Tax on income of new manufacturing domestic companies", p. 225
+EXTRA["115JB"] = EXTRA["115JC"] = EXTRA["115JD"] = ["206"]  # 206, as for 115JAA above, p. 232
+EXTRA["115UA"] = ["223"]  # 223, income of a business trust's unit holders, p. 254
+EXTRA["234G"] = ["429"]  # 429, "Fee for default relating to statement or certificate", p. 449
+# 80PA (producer companies) has no counterpart in the 2025 Act, and the Ask answer that names it says so.
+NO_NEW = {"80PA"}
+# ---- END round-92 ask-page-size
 # The 194 series (194A, 194-IA, 194J ...), 192A and the TCS sub-sections are read as their base section.
 SERIES = re.compile(r"^(194|206C)")
 
@@ -294,6 +303,8 @@ def scan(m):
             for old, a, b in olds_in(own):
                 news = lookup(m, old)
                 ctx = own[max(0, a - 70):b + 50].strip()
+                if old in NO_NEW:
+                    continue
                 if news is None:
                     unmapped[old].add(path)
                     continue

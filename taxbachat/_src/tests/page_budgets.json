@@ -1,8 +1,8 @@
 {
  "files": {
   "ask/index.html": {
-   "raw": 485376,
-   "gz": 151552
+   "raw": 282624,
+   "gz": 92160
   },
   "calculators/index.html": {
    "raw": 406528,
@@ -229,8 +229,8 @@
    "gz": 20480
   },
   "assets/t/ask-index.js": {
-   "raw": 110592,
-   "gz": 34816
+   "raw": 304128,
+   "gz": 91136
   },
   "assets/t/my-core.js": {
    "raw": 57344,
@@ -302,9 +302,9 @@
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 761856,
-   "gz": 242688,
-   "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
+   "raw": 752640,
+   "gz": 239616,
+   "why": "Ask TaxBachat: every question and answer once as readable HTML in the page, the rest of the search data (break index, other wordings, links) in ask-index.js, cached; the answers are the page"
   },
   "calculators/": {
    "raw": 470016,

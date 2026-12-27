@@ -11,7 +11,7 @@
 //   family-return-tracker        TB.fam.compute: due date and belated date for 2026-27
 //   calendar                     each return date (data-iso) and its sentence
 //   breaks                       belated-return-2025-26, revised-return-2025-26, updated-return
-//   Ask                          the curated answers (#tb-data qa) that state a fee, a date, a rate or a band
+//   Ask                          the curated answers (TB.ask.data.qa) that state a fee, a date, a rate or a band
 //   static/t/adv-core.js, struct-two.js   the dated sentences and the due date written into their code
 // Checks:
 //   1. fee      the late calculator's fee is probed: the income line where ₹LOW turns into ₹HIGH is found by
@@ -188,7 +188,7 @@ const sentences = (t) => String(t || "").split(/\n+/).flatMap((l) => l.replace(/
   for (const b of ["belated-return-2025-26/", "revised-return-2025-26/", "updated-return/"]) addFee("break " + b.slice(0, -1), await bodyText(b));
   Object.keys(cal).filter((id) => /^(belated|revised|itr)/.test(id)).forEach((id) => addFee("calendar " + id, cal[id].text));
   const ask = await open("ask/");
-  const QA = await ask.evaluate(() => JSON.parse(document.getElementById("tb-data").textContent).qa.map((q) => ({ id: q.id, a: q.a })));
+  const QA = await ask.evaluate(() => TB.ask.data.qa.map((q) => ({ id: q.id, a: q.a })));
   QA.forEach((q) => addFee("Ask " + q.id, q.a));
   const srcText = async (f) => (await open("late-filing-fee-calculator/")).evaluate(async (f) => (await fetch(TB.base + "assets/" + f)).text(), f);
   const advSrc = await srcText("t/adv-core.js");

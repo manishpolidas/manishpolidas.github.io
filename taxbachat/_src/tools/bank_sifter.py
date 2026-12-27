@@ -141,7 +141,8 @@ def tools(ui):
               ("ais-matcher", "Match your AIS against what you will report"),
               ("high-value-transaction-report-checker", "Which cash deposits get reported"),
               ("hra-proof-reconciler", "Match your rent paid to your HRA proof"),  # round-68 hra-proof-reconciler
-              ("salary-credit-reconciler", "Match salary credits with payslips and Form 16", "en")],  # round-68 salary-credit-reconciler
+              ("salary-credit-reconciler", "Match salary credits with payslips and Form 16", "en"),  # round-68 salary-credit-reconciler
+              ("upi-turnover-checker", "Tag UPI credits and check your business turnover", "en")],  # round-69 upi-turnover-checker
         sources=SRC, verified=VERIFIED,
     )
     return [t]

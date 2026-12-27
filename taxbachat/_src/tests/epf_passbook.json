@@ -1,0 +1,64 @@
+{
+ "page": "epf-passbook-reconciler/",
+ "fn": "epf-passbook-reconciler",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Nothing typed",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Example: April to November 2026 checked (December not over). July missing (7,200 cut, nothing credited); September credited 2 November, after 15 October (late); October 6,000 matches the payslip's 6,000 but employer 1,950 + pension 1,250 = 3,200 is 250 short of 3,450. 3 months need a look. Payslips 6 x 7,200 + 7,200 (Jul) + 6,000 = 56,400; passbook own share 6 x 7,200 + 6,000 = 49,200",
+   "in": {
+    "pb": "Wage Month,Date of credit,Employee Share,Employer Share,Pension Share\nAPR-2026,15/05/2026,7200,2200,1250\nMAY-2026,14/06/2026,7200,2200,1250\nJUN-2026,15/07/2026,7200,2200,1250\nAUG-2026,12/09/2026,7200,2200,1250\nSEP-2026,02/11/2026,7200,2200,1250\nOCT-2026,14/11/2026,6000,1950,1250\nNOV-2026,15/12/2026,7200,2200,1250",
+    "pf": "7200",
+    "pfx": "Oct 6,000",
+    "er": "3450",
+    "due": "15",
+    "emp": "Acme Tech Pvt Ltd"
+   },
+   "expect": {
+    "n.months": 8,
+    "n.missing": 1,
+    "n.short": 0,
+    "n.late": 1,
+    "n.erShort": 1,
+    "n.bad": 3,
+    "n.pay": 56400,
+    "n.ee": 49200,
+    "verdict": "~3 months need a look",
+    "html": "~Letter 2"
+   }
+  },
+  {
+   "name": "Typed lines, no header, all months: April 5,000 against a 5,400 cut is short by 400; no due day, so no late check",
+   "in": {
+    "pb": "Apr-2026, 15/05/2026, 5000\nMay-2026, 15/06/2026, 5400",
+    "yr": "all",
+    "pf": "5400"
+   },
+   "expect": {
+    "n.months": 2,
+    "n.short": 1,
+    "n.late": 0,
+    "n.ee": 10400,
+    "n.pay": 10800
+   }
+  },
+  {
+   "name": "EPFO style due-month: 'Cont. For Due-Month 052026' is wage month April 2026; no payslip figure",
+   "in": {
+    "pb": "Wage Month,Date,Particulars,Employee Share\n,15-05-2026,Cont. For Due-Month 052026,1800",
+    "c_wm": "2",
+    "yr": "all"
+   },
+   "expect": {
+    "n.ee": 1800,
+    "verdict": "~PF in your passbook"
+   }
+  }
+ ]
+}

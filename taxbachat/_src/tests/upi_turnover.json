@@ -1,0 +1,52 @@
+{
+ "page": "upi-turnover-checker/",
+ "fn": "upi-turnover-checker",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Nothing typed",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Example: five Razorpay settlements 1,85,000 + 2,10,000 + 6,40,000 + 7,20,000 + 6,90,000 = 24,45,000 of sales; family 50,000, refund 3,200, own transfer 1,00,000, loan 3,00,000; two untagged UPI credits 4,500 + 75,000 = 79,500. Goods in Maharashtra: GST limit 40 lakh, within",
+   "in": {
+    "csv": "Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance\n05/04/2026,UPI/RAZORPAY SETTLEMENT/APR W1,R1,,185000.00,\n12/04/2026,UPI/PRIYA SHARMA/ORDER 112,R2,,4500.00,\n20/04/2026,UPI/RAZORPAY SETTLEMENT/APR W3,R3,,210000.00,\n02/05/2026,NEFT/RAMESH KUMAR/FAMILY,R4,,50000.00,\n15/05/2026,UPI/RAZORPAY SETTLEMENT/MAY,R5,,640000.00,\n18/05/2026,UPI/AMIT TRADERS/REFUND ORDER 98,R6,,3200.00,\n01/06/2026,IMPS/SELF/FROM HDFC SB,R7,,100000.00,\n10/06/2026,UPI/RAZORPAY SETTLEMENT/JUN,R8,,720000.00,\n22/06/2026,NEFT/XYZ FINANCE/LOAN DISB,R9,,300000.00,\n05/07/2026,UPI/RAZORPAY SETTLEMENT/JUL,R10,,690000.00,\n19/07/2026,UPI/NEHA GUPTA/PAYMENT,R11,,75000.00,\n30/07/2026,UPI/GROCERY MART,R12,2400.00,,",
+    "me": "SELF",
+    "kind": "goods",
+    "state": "MH"
+   },
+   "expect": {
+    "n.credits": 11,
+    "n.sale": 2445000,
+    "n.turnover": 2445000,
+    "n.family": 50000,
+    "n.refund": 3200,
+    "n.own": 100000,
+    "n.loan": 300000,
+    "n.untagged": 79500,
+    "n.untaggedN": 2,
+    "n.ifAll": 2524500,
+    "n.over": 0,
+    "n.gst": 4000000
+   }
+  },
+  {
+   "name": "Services in Manipur with 8,00,000 cash sales added: 24,45,000 + 8,00,000 = 32,45,000 is over the GST services limit there",
+   "in": {
+    "csv": "Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance\n05/04/2026,UPI/RAZORPAY SETTLEMENT/APR W1,R1,,185000.00,\n12/04/2026,UPI/PRIYA SHARMA/ORDER 112,R2,,4500.00,\n20/04/2026,UPI/RAZORPAY SETTLEMENT/APR W3,R3,,210000.00,\n02/05/2026,NEFT/RAMESH KUMAR/FAMILY,R4,,50000.00,\n15/05/2026,UPI/RAZORPAY SETTLEMENT/MAY,R5,,640000.00,\n18/05/2026,UPI/AMIT TRADERS/REFUND ORDER 98,R6,,3200.00,\n01/06/2026,IMPS/SELF/FROM HDFC SB,R7,,100000.00,\n10/06/2026,UPI/RAZORPAY SETTLEMENT/JUN,R8,,720000.00,\n22/06/2026,NEFT/XYZ FINANCE/LOAN DISB,R9,,300000.00,\n05/07/2026,UPI/RAZORPAY SETTLEMENT/JUL,R10,,690000.00,\n19/07/2026,UPI/NEHA GUPTA/PAYMENT,R11,,75000.00,\n30/07/2026,UPI/GROCERY MART,R12,2400.00,,",
+    "me": "SELF",
+    "kind": "svc",
+    "state": "MN",
+    "cash": "800000"
+   },
+   "expect": {
+    "n.turnover": 3245000,
+    "n.over": 1,
+    "verdict": "~over 1 limit"
+   }
+  }
+ ]
+}

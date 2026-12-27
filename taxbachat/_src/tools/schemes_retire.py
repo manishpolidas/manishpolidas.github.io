@@ -248,7 +248,8 @@ def _epf(ui):
     )
     return dict(
         slug="epf-calculator",
-        next=[("epf-withdrawal-tax-calculator", "Tax on an EPF withdrawal"), ("tax-saving-plan", "Plan your tax saving")],
+        next=[("epf-withdrawal-tax-calculator", "Tax on an EPF withdrawal"), ("tax-saving-plan", "Plan your tax saving"),
+              ("epf-passbook-reconciler", "Is your PF reaching the passbook? Reconcile it", "en")],  # round-69 epf-passbook-reconciler
         group="schemes",
         layout="stack",
         also=["salary"],

@@ -117,7 +117,8 @@ def tools(ui):
         ],
         next=[("payslip-checker", "Check a payslip line by line"),
               ("form-16-reader", "Read your Form 16 and match the TDS"),
-              ("bank-statement-tax-sifter", "Sift the rest of your statement for interest and dividends")],
+              ("bank-statement-tax-sifter", "Sift the rest of your statement for interest and dividends"),
+              ("epf-passbook-reconciler", "Match the PF cut on your payslips with the EPF passbook", "en")],  # round-69 epf-passbook-reconciler
         sources=SRC, verified=VERIFIED,
     )
     return [t]

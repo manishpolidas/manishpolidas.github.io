@@ -136,7 +136,8 @@ def tools(ui):
     )
     r = dict(
         slug="gst-registration-checker", group="business", order=11,
-        next=[("gst-composition-calculator", "Composition scheme or regular?"), ("gst-due-dates", "GST due dates")],
+        next=[("gst-composition-calculator", "Composition scheme or regular?"), ("gst-due-dates", "GST due dates"),
+              ("upi-turnover-checker", "Work out your turnover from UPI and bank credits", "en")],  # round-69 upi-turnover-checker
         name="GST registration checker",
         blurb="Must you register for GST? Your turnover, state, kind of sales and the compulsory cases, with what registration changes.",
         keywords=["gst registration", "threshold", "40 lakh", "20 lakh", "e-commerce", "voluntary", "gstin", "reverse charge", "casual"],

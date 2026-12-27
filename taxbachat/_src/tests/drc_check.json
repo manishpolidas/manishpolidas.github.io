@@ -1,0 +1,28 @@
+{
+ "page": "dispute-resolution-committee-checker/",
+ "fn": "dispute-resolution-committee-checker",
+ "tol": 0,
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the total"}},
+  {"name": "Return filed but income blank", "in": {"var": 450000}, "expect": {"empty": true, "emptySub": "~Enter the total income"}},
+  {"name": "Example: 4.5L of changes, 11L returned, received 10 Dec: eligible; one month 10 Jan, 30 days 9 Jan; appeal fee 1,000 above 2L", "in": {"ot": "asmt", "var": 450000, "ri": 1100000, "sd": "2026-12-10", "ai": 1550000}, "expect": {"n.ok": 1, "n.last": 20270110, "n.appeal": 20270109, "n.fee": 1000, "verdict": "~look eligible"}},
+  {"name": "Both limits exactly met", "in": {"ot": "asmt", "var": 1000000, "ri": 5000000}, "expect": {"n.ok": 1}},
+  {"name": "One rupee over ten lakh", "in": {"ot": "asmt", "var": 1000001, "ri": 5000000}, "expect": {"n.res": "no", "n.bad": 1}},
+  {"name": "One rupee over fifty lakh", "in": {"ot": "asmt", "var": 1000000, "ri": 5000001}, "expect": {"n.res": "no", "n.bad": 1}},
+  {"name": "A returned loss is within the limit", "in": {"ot": "asmt", "var": 100000, "ri": -200000}, "expect": {"n.ok": 1}},
+  {"name": "Search or survey", "in": {"var": 100000, "ri": 500000, "srch": true}, "expect": {"n.res": "no", "sub": "~search, survey"}},
+  {"name": "Prosecution started", "in": {"var": 100000, "ri": 500000, "pros": true}, "expect": {"n.res": "no"}},
+  {"name": "Other bar: unclear", "in": {"var": 100000, "ri": 500000, "det": true}, "expect": {"n.res": "ask", "n.ask": 1}},
+  {"name": "After Dispute Resolution Panel directions: not listed", "in": {"ot": "drp", "var": 100000, "ri": 500000}, "expect": {"n.res": "no"}},
+  {"name": "Penalty order only: not listed", "in": {"ot": "pen", "var": 100000, "ri": 500000}, "expect": {"n.res": "no"}},
+  {"name": "No return, assessment: Act and portal differ", "in": {"ot": "asmt", "var": 100000, "filed": "no"}, "expect": {"n.res": "ask"}},
+  {"name": "No return, TDS default order: rule 199(a)(v)(B) needs one", "in": {"ot": "tds", "var": 100000, "filed": "no"}, "expect": {"n.res": "no"}},
+  {"name": "Received 31 Oct: one month ends 30 Nov, so late on 27 Dec; appeal 30 Nov too", "in": {"var": 100000, "ri": 500000, "sd": "2026-10-31"}, "expect": {"n.res": "ask", "n.fee": 0, "n.last": 20261130, "n.appeal": 20261130, "hint": "~time to appeal ended"}},
+  {"name": "Draft order: no first appeal yet, 30-day clock named", "in": {"ot": "draft", "var": 100000, "ri": 500000, "sd": "2026-12-20"}, "expect": {"n.ok": 1, "n.appeal": 0, "hint": "~275(2)"}},
+  {"name": "Appeal pending: unclear", "in": {"var": 100000, "ri": 500000, "ap": "pend"}, "expect": {"n.res": "ask"}},
+  {"name": "Appeal decided: no", "in": {"var": 100000, "ri": 500000, "ap": "done"}, "expect": {"n.res": "no"}},
+  {"name": "Tax on the return unpaid: still eligible, relief needs it", "in": {"var": 100000, "ri": 500000, "paid": "no"}, "expect": {"n.ok": 1, "notes": "~198(1)"}},
+  {"name": "Received after the check date", "in": {"var": 100000, "ri": 500000, "sd": "2026-12-28"}, "expect": {"empty": true}}
+ ]
+}

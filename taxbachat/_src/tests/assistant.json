@@ -1742,6 +1742,8 @@
   {"name": "Round-80 no-pan-higher-tds-rate: Reach", "eval": "TLR(\"vendor has no pan tds rate\",\"no-pan-higher-rate\",\"no-pan-higher-tds-rate\")"},
   {"name": "Round-80 foreign-remittance-paperwork-checker: Reach", "eval": "TLR(\"pay foreign freelancer forms\",\"pay-foreign-vendor-forms\",\"foreign-remittance-paperwork-checker\")"},
   {"name": "Round-80 first-time-tds-deductor-setup: Reach", "eval": "TLR(\"do i need a tan\",\"first-tds-tan\",\"first-time-tds-deductor-setup\")"},
-  {"name": "Round-80 tds-credit-year-mismatch-helper: Reach", "eval": "TLR(\"tds in different year from income\",\"tds-other-year\",\"tds-credit-year-mismatch-helper\")"}
+  {"name": "Round-80 tds-credit-year-mismatch-helper: Reach", "eval": "TLR(\"tds in different year from income\",\"tds-other-year\",\"tds-credit-year-mismatch-helper\")"},
+  {"name": "Round-80 dispute-resolution-committee-checker: Reach", "eval": "TLR(\"dispute resolution committee eligibility\",\"dispute-committee\",\"dispute-resolution-committee-checker\")"},
+  {"name": "Round-80 pay-demand-or-stay-planner: Reach", "eval": "TLR(\"pay tax demand in instalments\",\"demand-stay\",\"pay-demand-or-stay-planner\")"}
  ]
 }

@@ -119,5 +119,8 @@
   }
 
   TB.demandInterest = { months: months };
-  TB.tool({ calc: calc });
+  // round-80 pay-demand-or-stay-planner loads this file as its interest engine: only start the tool on its own page.
+  TB.calc["tax-demand-interest-calculator"] = calc;
+  var f = document.getElementById("tf");
+  if (f && f.getAttribute("data-tool") === "tax-demand-interest-calculator") TB.tool({ calc: calc });
 })();

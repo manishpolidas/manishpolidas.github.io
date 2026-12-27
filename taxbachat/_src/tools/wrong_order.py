@@ -144,7 +144,8 @@ def tools(ui):
         related=["rectification-request", "updated-return"],
         next=[("appeal-deadline-and-fee-calculator", "Appeal deadline and fee in detail"),
               ("tax-time-limits-checker", "Was the order itself made in time?"),
-              ("refund-adjusted-against-demand", "Refund cut against this demand? Your reply", "en")],
+              ("refund-adjusted-against-demand", "Refund cut against this demand? Your reply", "en"),
+              ("dispute-resolution-committee-checker", "Small dispute? See if the Committee can take it", "en")],  # round-80 dispute-resolution-committee-checker
         sources=[ACT, RULES, PORTAL], verified=VERIFIED,
     )
     return [t]

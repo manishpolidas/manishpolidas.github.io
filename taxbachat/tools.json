@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 359,
+ "count": 369,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -972,6 +972,42 @@
    "empty": "Enter both spouses’ incomes."
   },
   {
+   "slug": "demat-fifo-lot-picker",
+   "name": "Demat FIFO lot picker",
+   "group": "invest",
+   "blurb": "Selling some of your shares? See which lots go first in, first out, what is long-term and short-term, the tax, and when the next lot turns long-term.",
+   "url": "https://manishpolidas.github.io/taxbachat/demat-fifo-lot-picker/",
+   "keywords": [
+    "fifo shares",
+    "first in first out demat",
+    "which shares are sold first",
+    "fifo capital gains",
+    "section 45(2A)",
+    "partial sale of shares tax",
+    "share lots",
+    "bonus shares fifo",
+    "multiple demat accounts tax",
+    "when do my shares become long term"
+   ],
+   "example": {
+    "bd_1": "2025-01-10",
+    "qt_1": "30",
+    "bp_1": "900",
+    "bd_2": "2026-03-05",
+    "qt_2": "40",
+    "bp_2": "1100",
+    "bd_3": "2026-09-01",
+    "qt_3": "30",
+    "bp_3": "1000",
+    "sq": "50",
+    "sp": "1500",
+    "sd": "2026-12-28",
+    "inc": "2000000",
+    "regime": "new"
+   },
+   "empty": "Enter your lots, how many shares you want to sell and the price."
+  },
+  {
    "slug": "freelancer-rate-calculator",
    "name": "Freelancer rate calculator",
    "group": "business",
@@ -1061,6 +1097,37 @@
     "regime": "new"
    },
    "empty": "Add a redemption to see the gain and the tax."
+  },
+  {
+   "slug": "nri-need-i-file-on-investments",
+   "name": "NRI with only investments: need I file?",
+   "group": "nri",
+   "blurb": "An NRI with only Indian interest, dividends and gains may not need to file. Check the rule against your income and TDS, and see if filing would bring a refund.",
+   "url": "https://manishpolidas.github.io/taxbachat/nri-need-i-file-on-investments/",
+   "keywords": [
+    "nri itr filing",
+    "should nri file return",
+    "nri no return",
+    "115g",
+    "115a(5)",
+    "nri dividend tds refund",
+    "nro interest itr",
+    "nri tds refund",
+    "nri only capital gains itr",
+    "section 216",
+    "section 207(8)"
+   ],
+   "example": {
+    "who": "nri",
+    "reg": "new",
+    "kd_1": "fdiv",
+    "am_1": "200000",
+    "td_1": "41600",
+    "kd_2": "fint",
+    "am_2": "150000",
+    "td_2": "31200"
+   },
+   "empty": "Add each kind of Indian income and the TDS cut from it to see if you need to file."
   },
   {
    "slug": "pro-salary-restructuring",
@@ -3697,6 +3764,46 @@
    "empty": "Pick the kind of income and enter its date to see which day’s rate to use."
   },
   {
+   "slug": "gift-year-meter",
+   "name": "Gift year meter",
+   "group": "family",
+   "blurb": "Friends and relatives sent money through the year? Log each gift and see how much room is left before it is taxed.",
+   "url": "https://manishpolidas.github.io/taxbachat/gift-year-meter/",
+   "keywords": [
+    "gift limit 50000",
+    "gift from friend taxable",
+    "gift tracker",
+    "money from friends tax",
+    "gift from cousin",
+    "birthday gift tax",
+    "56(2)(x)",
+    "section 92",
+    "aggregate gifts",
+    "upi from friends"
+   ],
+   "example": {
+    "gd_1": "2026-05-10",
+    "gk_1": "money",
+    "gw_1": "fr",
+    "gv_1": "30000",
+    "gd_2": "2026-08-15",
+    "gk_2": "money",
+    "gw_2": "par",
+    "gv_2": "200000",
+    "gd_3": "2026-11-09",
+    "gk_3": "money",
+    "gw_3": "cou",
+    "gv_3": "25000",
+    "gd_4": "2026-12-01",
+    "gk_4": "prop",
+    "gw_4": "fr",
+    "gv_4": "40000",
+    "inc": "1500000",
+    "reg": "new"
+   },
+   "empty": "Enter each gift you received this year to see what counts and the room left."
+  },
+  {
    "slug": "health-deduction-proof-checker",
    "name": "Health deduction proof checker",
    "group": "family",
@@ -4071,6 +4178,39 @@
     "amt_2": "50000"
    },
    "empty": "Enter your salary, then add the tax breaks you plan to use."
+  },
+  {
+   "slug": "let-out-coowner-rent-splitter",
+   "name": "Co-owned rental splitter",
+   "group": "money",
+   "blurb": "Own a rented flat jointly? Each owner’s share of the rent, property tax, 30% deduction and interest, and what each one reports.",
+   "url": "https://manishpolidas.github.io/taxbachat/let-out-coowner-rent-splitter/",
+   "keywords": [
+    "joint owner rent",
+    "co-owner rent",
+    "jointly owned flat rent",
+    "split rent husband wife",
+    "rent share in itr",
+    "two owners rental income",
+    "who reports rent",
+    "inherited flat rent siblings",
+    "section 24",
+    "co-owner house property"
+   ],
+   "example": {
+    "rent": "40000",
+    "months": "12",
+    "jint": "0",
+    "deed": "yes",
+    "rsh_1": "60",
+    "rint_1": "240000",
+    "rmt_1": "20000",
+    "rgot_1": "480000",
+    "rreg_1": "old",
+    "rsh_2": "40",
+    "rreg_2": "new"
+   },
+   "empty": "Enter the rent and each owner’s share to see what each one reports."
   },
   {
    "slug": "letting-income-head-checker",
@@ -4477,6 +4617,41 @@
    "empty": "Enter the fees each parent pays for each child."
   },
   {
+   "slug": "vacancy-and-unpaid-rent-checker",
+   "name": "Vacancy and unpaid rent checker",
+   "group": "money",
+   "blurb": "Flat empty for months, or a tenant who didn’t pay? See the annual value you are taxed on and which conditions for unpaid rent you meet.",
+   "url": "https://manishpolidas.github.io/taxbachat/vacancy-and-unpaid-rent-checker/",
+   "keywords": [
+    "vacant flat tax",
+    "vacancy allowance",
+    "empty house tax",
+    "unpaid rent",
+    "unrealised rent",
+    "tenant not paying rent",
+    "tenant default tax",
+    "annual value",
+    "rule 21",
+    "rent not received taxable",
+    "notional rent"
+   ],
+   "example": {
+    "rent": "32000",
+    "exp": "28000",
+    "vac": "3",
+    "vlet": "yes",
+    "unp": "32000",
+    "qbona": "yes",
+    "qleft": "left",
+    "qoth": "no",
+    "qlegal": "steps",
+    "qlost": "yes",
+    "mtax": "12000",
+    "rec": "20000"
+   },
+   "empty": "Enter the rent the property could fetch and the empty months or unpaid rent."
+  },
+  {
    "slug": "dtaa-benefit-checker",
    "name": "DTAA benefit checker",
    "group": "nri",
@@ -4808,6 +4983,36 @@
    "empty": "Enter your gold’s purchase and sale details to see the tax."
   },
   {
+   "slug": "home-loan-2-lakh-eligibility",
+   "name": "Home loan interest: ₹2 lakh or ₹30,000 limit?",
+   "group": "money",
+   "blurb": "Which limit your home loan interest gets, why, and the date the home must be finished by to keep the higher one.",
+   "url": "https://manishpolidas.github.io/taxbachat/home-loan-2-lakh-eligibility/",
+   "keywords": [
+    "2 lakh interest limit",
+    "30000 limit home loan",
+    "section 24b five years",
+    "home loan completion 5 years",
+    "home renovation loan interest",
+    "two self occupied houses interest",
+    "home loan interest certificate",
+    "under construction delay tax",
+    "balance transfer home loan tax"
+   ],
+   "example": {
+    "regime": "old",
+    "lnh_1": "a",
+    "lnp_1": "build",
+    "lnb_1": "2021-06-10",
+    "lnc_1": "2026-12-15",
+    "lnq_1": "yes",
+    "lnr_1": "no",
+    "lni_1": "180000",
+    "lnx_1": "500000"
+   },
+   "empty": "Enter what you borrowed for, the date and this year’s interest."
+  },
+  {
    "slug": "life-insurance-cover-calculator",
    "name": "Life insurance cover calculator",
    "group": "money",
@@ -5075,6 +5280,37 @@
     "pd": ""
    },
    "empty": "Enter the date you bought it and the date you sold it to see the holding period."
+  },
+  {
+   "slug": "nri-reinvest-within-six-months",
+   "name": "NRI reinvestment within six months",
+   "group": "nri",
+   "blurb": "NRI who sold an asset bought in foreign currency? The gain that escapes tax if you reinvest, the last day, and how long to hold.",
+   "url": "https://manishpolidas.github.io/taxbachat/nri-reinvest-within-six-months/",
+   "keywords": [
+    "section 115f",
+    "nri capital gains exemption",
+    "nri reinvest six months",
+    "foreign exchange asset",
+    "specified asset nri",
+    "nri three year lock in",
+    "section 215",
+    "nri shares sale exemption"
+   ],
+   "example": {
+    "who": "yes",
+    "orig": "sh",
+    "fx": "yes",
+    "term": "long",
+    "route": "special",
+    "sold": "2026-08-20",
+    "net": "4000000",
+    "gain": "1000000",
+    "nwk_1": "dep",
+    "nwd_1": "2026-11-10",
+    "nwc_1": "3000000"
+   },
+   "empty": "Enter the net sale price and the gain."
   },
   {
    "slug": "transfer-double-accommodation-perk-calculator",
@@ -5442,6 +5678,40 @@
     "regime": "new"
    },
    "empty": "Pick the item and how you held it."
+  },
+  {
+   "slug": "is-this-transfer-taxable",
+   "name": "Is this transfer taxable?",
+   "group": "invest",
+   "blurb": "Gifting, partitioning, swapping or converting an asset? See whether capital gains tax applies, the conditions, and the cost the new owner takes.",
+   "url": "https://manishpolidas.github.io/taxbachat/is-this-transfer-taxable/",
+   "keywords": [
+    "is gift of property taxable for giver",
+    "capital gains on gift",
+    "section 47",
+    "section 70 transfer",
+    "transactions not regarded as transfer",
+    "exchange of property capital gains",
+    "swap flat tax",
+    "huf partition capital gains",
+    "merger shares capital gain",
+    "demerger cost",
+    "convert proprietorship to company tax",
+    "conversion of debentures to shares",
+    "sovereign gold bond redemption tax",
+    "family settlement capital gains"
+   ],
+   "example": {
+    "tt": "swap",
+    "asset": "land",
+    "co": "2500000",
+    "im": "500000",
+    "bd": "2015-06-10",
+    "td": "2027-01-15",
+    "got": "7000000",
+    "val": "8000000"
+   },
+   "empty": "Choose what you are doing with the asset."
   },
   {
    "slug": "current-year-loss-setoff-planner",
@@ -10674,6 +10944,73 @@
     "age": "30"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "crypto-tds-credit-reconciler",
+   "name": "Crypto TDS credit reconciler",
+   "group": "invest",
+   "blurb": "The exchange cut TDS on your crypto. Match your trades against Form 26AS or the AIS, payer by payer, and find what is missing.",
+   "url": "https://manishpolidas.github.io/taxbachat/crypto-tds-credit-reconciler/",
+   "keywords": [
+    "crypto tds",
+    "194s",
+    "1% tds crypto",
+    "crypto tds not in 26as",
+    "crypto tds refund",
+    "vda tds",
+    "exchange tds mismatch",
+    "crypto to crypto tds",
+    "p2p crypto tds",
+    "393(1) 8(vi)"
+   ],
+   "example": {
+    "sn_1": "Exchange A",
+    "sk_1": "ex",
+    "sv_1": "300000",
+    "sd_1": "2026-05-12",
+    "sn_2": "Exchange A",
+    "sk_2": "sw",
+    "sv_2": "200000",
+    "sd_2": "2026-08-20",
+    "cn_1": "Exchange A",
+    "cv_1": "3000",
+    "cd_1": "2026-05-12"
+   },
+   "empty": "Add your crypto sales and swaps, or paste a trade CSV, to see the TDS expected."
+  },
+  {
+   "slug": "crypto-gift-and-swap-checker",
+   "name": "Crypto gift and swap checker",
+   "group": "invest",
+   "blurb": "Received crypto as a gift, or swapped one coin for another? See which part is gift income, which is a crypto gain, and the tax on each.",
+   "url": "https://manishpolidas.github.io/taxbachat/crypto-gift-and-swap-checker/",
+   "keywords": [
+    "crypto gift tax",
+    "gift of bitcoin",
+    "crypto to crypto swap tax",
+    "swap usdt",
+    "coin swap tax india",
+    "vda gift",
+    "nft gift",
+    "115bbh",
+    "194s swap",
+    "crypto from relative",
+    "cost of gifted crypto"
+   ],
+   "example": {
+    "et_1": "gift",
+    "ev_1": "80000",
+    "ew_1": "fr",
+    "et_2": "swap",
+    "ev_2": "110000",
+    "ec_2": "80000",
+    "et_3": "swap",
+    "ev_3": "40000",
+    "ec_3": "60000",
+    "inc": "1500000",
+    "reg": "new"
+   },
+   "empty": "Enter a gift, swap or sale and its value in rupees to see the tax."
   },
   {
    "slug": "epf-withdrawal-tax-calculator",

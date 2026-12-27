@@ -1,0 +1,21 @@
+{
+ "page": "central-pension-da-calculator/",
+ "fn": "central-pension-da-calculator",
+ "tol": 0.5,
+ "cases": [
+  {"name": "Nothing typed", "in": {}, "expect": {"empty": true, "emptySub": "~basic pension"}},
+  {"name": "Page example: 30,000 + 18,900; 900 x 4 = 3,600", "in": {"who": "own", "basic": 30000, "age": 70, "dr": 63, "old": 60, "start": "2026-07-01", "paid": "2026-11-01"}, "expect": {"n.month": 48900, "n.relief": 18900, "n.rise": 900, "n.months": 4, "n.arr": 3600, "n.tax": 0}},
+  {"name": "Page example at 82 with 20% extra: 36,000 + 22,680", "in": {"who": "own", "basic": 30000, "age": 82, "extra": 20, "dr": 63, "old": 60}, "expect": {"n.base": 36000, "n.relief": 22680, "n.month": 58680}},
+  {"name": "Edge: exactly 80 may have the extra", "in": {"who": "own", "basic": 30000, "age": 80, "extra": 20, "dr": 63}, "expect": {"n.base": 36000}},
+  {"name": "Edge: 79 may not", "in": {"who": "own", "basic": 30000, "age": 79, "extra": 20, "dr": 63}, "expect": {"empty": true, "emptySub": "~80 or more"}},
+  {"name": "80 without a rate: not guessed, only a hint", "in": {"who": "own", "basic": 30000, "age": 80, "dr": 63}, "expect": {"n.base": 30000, "hint": "~at least 20%"}},
+  {"name": "Edge: 100% extra doubles", "in": {"who": "own", "basic": 30000, "age": 100, "extra": 100, "dr": 63}, "expect": {"n.month": 97800}},
+  {"name": "Extra of 10% is outside the range", "in": {"who": "own", "basic": 30000, "age": 85, "extra": 10, "dr": 63}, "expect": {"empty": true, "emptySub": "~between 20% and 100%"}},
+  {"name": "Lump-sum cut of 12,000: DR still on 30,000", "in": {"who": "own", "basic": 30000, "cut": 12000, "age": 65, "dr": 63, "old": 60}, "expect": {"n.relief": 18900, "n.month": 36900}},
+  {"name": "Cut as big as the pension", "in": {"who": "own", "basic": 30000, "cut": 30000, "dr": 63}, "expect": {"empty": true, "emptySub": "~smaller"}},
+  {"name": "Edge: paid from the first month", "in": {"who": "own", "basic": 30000, "age": 70, "dr": 63, "old": 60, "start": "2026-07-01", "paid": "2026-07-31"}, "expect": {"n.months": 0, "n.arr": 0, "hint": "~no arrears"}},
+  {"name": "Paid before it starts", "in": {"who": "own", "basic": 30000, "age": 70, "dr": 63, "old": 60, "start": "2026-07-01", "paid": "2026-06-30"}, "expect": {"empty": true, "emptySub": "~not before"}},
+  {"name": "Tax: 1,00,000 basic, 19,56,000 a year less 75,000 = 18,81,000; 1,20,000 + 56,200, with 4%", "in": {"who": "own", "basic": 100000, "age": 70, "dr": 63, "old": 60, "rg": "new"}, "expect": {"n.tax": 183248}},
+  {"name": "Family pension: same DR, tax left to the other page", "in": {"who": "family", "basic": 18000, "age": 70, "dr": 63, "old": 60}, "expect": {"n.month": 29340, "n.tax": -1}}
+ ]
+}

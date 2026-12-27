@@ -3627,6 +3627,21 @@ Q("cheque-bounce-dates", "misc", "My cheque bounced. What do I do, and by when?"
   alt=["cheque bounce notice time limit", "cheque bounce ho gaya kya kare", "section 138 notice days", "cheque returned insufficient funds", "last date for cheque bounce case"],
   kw="cheque check bounce bounced dishonour return memo notice 138 15 days 30 days complaint court", s=["rbi"], ck="2026-12-27")
 # ---- END round-85 online-fraud-money-back-checker, cheque-bounce-timeline
+# ---- BEGIN round-86 8th-pay-commission-salary-estimator, central-pension-da-calculator (PIB releases read 27 December 2026)
+SRC["pib"] = ("Press Information Bureau", "https://www.pib.gov.in/")
+Q("pay-commission-8", "salary", "How much will my salary be after the 8th Pay Commission?",
+  "Nobody can say yet. The Commission has been set up and its terms approved, but as of 27 December 2026 we found no official fitment factor, start date or "
+  "report on the Press Information Bureau site. The calculator is a what-if: you type your own guess of the factor and DA, and it shows the pay, arrears and tax.",
+  tl=["8th-pay-commission-salary-estimator", "salary-arrears-relief-calculator"],
+  alt=["8th pay commission salary", "8th cpc fitment factor", "8th pay commission kab lagega", "8th pay commission arrears", "new basic pay after pay commission"],
+  kw="8th eighth pay commission cpc fitment factor central government employee salary basic arrears da merger", s=["pib"], ck="2026-12-27")
+Q("central-pension-dr", "salary", "What is the DR on a central government pension now?",
+  "63% of your basic pension from 1 July 2026, up from 60% (Cabinet decision of 28 October 2026). After 80 there is an extra pension of 20% to 100%, and DR is paid on that "
+  "too. The calculator shows your monthly pension, any DR arrears and the tax.",
+  tl=["central-pension-da-calculator", "commuted-pension-calculator"],
+  alt=["dearness relief rate july 2026", "pension da arrears", "central government pension calculator", "pension kitni milegi da ke saath", "additional pension after 80 years"],
+  kw="dearness relief dr da pension pensioner central government arrears 63 percent 80 years additional family pension", s=["pib"], ck="2026-12-27")
+# ---- END round-86 8th-pay-commission-salary-estimator, central-pension-da-calculator
 
 def _curly(x):
     if isinstance(x, str):

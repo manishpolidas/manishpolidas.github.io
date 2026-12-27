@@ -85,7 +85,8 @@ def tools(ui):
         out_title="Your relief",
         next=[("joining-and-exit-payment-head-checker", "Joining bonus, non-compete or exit payment: is it salary?", "en"),
               ("salary-arrears-relief-calculator", "Salary paid late: arrears relief calculator"),
-              ("retirement-lumpsum-relief-calculator", "Relief on gratuity, compensation or commuted pension", "en")],
+              ("retirement-lumpsum-relief-calculator", "Relief on gratuity, compensation or commuted pension", "en"),
+              ("8th-pay-commission-salary-estimator", "8th Pay Commission: a what-if on pay and arrears", "en")],  # round-86 8th-pay-commission-salary-estimator
         related=["relief-for-salary-arrears"],
         assume="Information, not advice. The method is rule 73 of the Income-tax Rules, 2026 (Table, Sl. No. 1) under section "
                f"157 of the Income-tax Act, 2025. Tax is compared before the 4% cess. The slabs for years after {Y} are not "

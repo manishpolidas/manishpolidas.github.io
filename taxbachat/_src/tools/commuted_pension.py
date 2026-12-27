@@ -91,6 +91,7 @@ def tools(ui):
         next=[("retirement-lumpsum-relief-calculator", "Taxable part? Relief on commuted pension under section 157", "en"),
               ("superannuation-payout-checker", "Superannuation fund payout: tax-free or taxed?", "en"),
               ("gratuity-calculator", "Gratuity calculator: the tax-free part"),
+              ("central-pension-da-calculator", "Your monthly pension with the current DR", "en"),  # round-86 central-pension-da-calculator
               # ---- BEGIN round-75 death-benefits-to-family-tax-sorter
               ("death-benefits-to-family-tax-sorter", "Paid to the family after a death? Sort what is taxed", "en")],
               # ---- END round-75 death-benefits-to-family-tax-sorter

@@ -166,7 +166,8 @@ def tools(ui):
         example={"when": "now", "job": "in", "svc": "yes", "wage": "12000", "bal": "200000", "pf": "300000"},
         empty="Choose when the death happened and add the pay or PF balance.",
         out_title="What the family can claim", rbar=True,
-        next=[("death-benefits-to-family-tax-sorter", "Which of the money is taxed, and in whose return", "en"),
+        next=[("death-in-family-path", "The whole list: what to do after a death, in order", "en"),  # round-90
+              ("death-benefits-to-family-tax-sorter", "Which of the money is taxed, and in whose return", "en"),
               (EPS, "How the PF pension is worked out", "en"),
               ("tax-after-a-death", "The person’s last tax return, step by step")],
         assume="The limits come from government releases. The estimate between them uses a working we could not confirm, and we could not open the "

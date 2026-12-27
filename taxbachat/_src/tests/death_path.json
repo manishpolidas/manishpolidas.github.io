@@ -1,0 +1,133 @@
+{
+ "page": "death-in-family-path/",
+ "fn": "death-in-family-path",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date"
+   }
+  },
+  {
+   "name": "A date still to come",
+   "in": {
+    "dod": "2026-12-29"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~still to come"
+   }
+  },
+  {
+   "name": "Date only, 5 Dec 2026: will not sure, so heirs; prev return 2025-26 open to 31 Dec 2026; last return 31 Jul 2027. +0 5 Dec, +7 12 Dec, +14 19 Dec, +21 26 Dec all passed; +45 19 Jan, +60 3 Feb, +90 5 Mar",
+   "in": {
+    "dod": "2026-12-05"
+   },
+   "expect": {
+    "n.y": 2026,
+    "n.ids": "rest,report,cert,list,prev,heirs,bills,reg,own,ret",
+    "n.dates": "rest:,report:,cert:,list:,prev:2026-12-31,heirs:2027-01-19,bills:2027-01-19,reg:2027-02-03,own:2027-03-05,ret:2027-07-31",
+    "html": "~By 31 July 2027, a fixed date",
+    "sub": "~first days"
+   }
+  },
+  {
+   "name": "Page example: job, bank, insurance, no will. +25 30 Dec, +30 4 Jan (bank, work), +35 9 Jan",
+   "in": {
+    "dod": "2026-12-05",
+    "rel": "child",
+    "will": "no",
+    "bank": true,
+    "job": true,
+    "ins": true
+   },
+   "expect": {
+    "n.ids": "rest,report,cert,list,life,prev,bank,work,pf,heirs,bills,reg,own,ret",
+    "n.steps": 14
+   }
+  },
+  {
+   "name": "Business: return 31 Aug 2027, and a will takes the place of the heirs step",
+   "in": {
+    "dod": "2026-12-05",
+    "will": "yes",
+    "biz": true
+   },
+   "expect": {
+    "n.ret": "2027-08-31",
+    "n.ids": "rest,report,cert,biz,list,prev,will,bills,reg,own,ret"
+   }
+  },
+  {
+   "name": "After 31 Dec 2026 the 2025-26 return is closed: no prev step",
+   "today": "2027-01-01",
+   "in": {
+    "dod": "2026-12-05"
+   },
+   "expect": {
+    "n.prev": "",
+    "n.ids": "rest,report,cert,list,heirs,bills,reg,own,ret"
+   }
+  },
+  {
+   "name": "31 Dec 2026 itself: still open",
+   "today": "2026-12-31",
+   "in": {
+    "dod": "2026-12-05"
+   },
+   "expect": {
+    "n.prev": "2026-12-31"
+   }
+  },
+  {
+   "name": "Death on 31 March 2026 is tax year 2025-26: usual date passed, late date 31 Dec 2026; 2024-25 is not in the calendar",
+   "in": {
+    "dod": "2026-03-31"
+   },
+   "expect": {
+    "n.y": 2025,
+    "n.ret": "2026-12-31",
+    "n.prev": "",
+    "html": "~last date for a late return"
+   }
+  },
+  {
+   "name": "Death on 1 April 2026 is 2026-27",
+   "in": {
+    "dod": "2026-04-01"
+   },
+   "expect": {
+    "n.y": 2026,
+    "n.ret": "2027-07-31"
+   }
+  },
+  {
+   "name": "Death in 2023: ask a chartered accountant",
+   "in": {
+    "dod": "2023-05-10"
+   },
+   "expect": {
+    "n.y": 2023,
+    "n.ret": "",
+    "html": "~older year may be closed"
+   }
+  },
+  {
+   "name": "The day after 31 July 2027: late date 31 Dec 2027",
+   "today": "2027-08-01",
+   "in": {
+    "dod": "2026-12-05"
+   },
+   "expect": {
+    "n.ret": "2027-12-31"
+   }
+  },
+  {
+   "name": "Links carry the date, the will and who died; nothing blank",
+   "eval": "(function(){var h=TB.calc['death-in-family-path']({dod:'2026-12-05',rel:'wife',will:'no',bank:true,job:true,biz:true}).html;var w=['tax-after-a-death/?dod=2026-12-05','legal-heir-share-calculator/?who=man&amp;wil=no','family-business-after-a-death/?dod=2026-12-05','death-benefits-to-family-tax-sorter/?who=wid','bank-claim-after-death/\"','edli-death-insurance-calculator/?job=in'].filter(function(x){return h.indexOf(x)<0});return w.length?'missing '+w.join(' '):true})()"
+  }
+ ]
+}

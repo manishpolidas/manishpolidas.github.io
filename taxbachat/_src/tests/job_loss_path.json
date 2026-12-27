@@ -1,0 +1,173 @@
+{
+ "page": "job-loss-path/",
+ "fn": "job-loss-path",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter your last working day"
+   }
+  },
+  {
+   "name": "No spending",
+   "in": {
+    "last": "2026-12-31",
+    "sav": 100000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~must spend"
+   }
+  },
+  {
+   "name": "Example: 4,50,000/60,000 = 7.5; savings alone 5; at 48,000 9.375 -> 9.3; 31 Dec + 7 months = 31 Jul, + 15 days = 15 Aug 2027; +2 2 Jan, +3 3 Jan, +5 5 Jan, +7 7 Jan, +14 14 Jan, +30 30 Jan",
+   "in": {
+    "last": "2026-12-31",
+    "how": "laid",
+    "sav": 300000,
+    "dues": 150000,
+    "spend": 60000,
+    "hc": true,
+    "pf": true,
+    "loan": true
+   },
+   "expect": {
+    "n.months": 7.5,
+    "n.alone": 5,
+    "n.less": 9.3,
+    "n.end": "2027-08-15",
+    "n.ids": "papers,health,dues,spend,comp,grat,leave,emi,use,pf,pftax,again,join,ret",
+    "n.ret": "2027-07-31",
+    "verdict": "~7.5 months",
+    "n.dates": "papers:2026-12-31,health:2026-12-31,dues:2027-01-02,spend:2027-01-03,comp:2027-01-05,grat:2027-01-07,leave:2027-01-07,emi:2027-01-07,use:2027-01-14,pf:2027-01-30,pftax:2027-01-30,again:2027-01-30,join:,ret:2027-07-31"
+   }
+  },
+  {
+   "name": "Exactly 3 months: no short-money hint; 1,80,000/60,000",
+   "in": {
+    "last": "2026-12-01",
+    "how": "res",
+    "sav": 180000,
+    "spend": 60000
+   },
+   "expect": {
+    "n.months": 3,
+    "hint": "",
+    "n.end": "2027-03-28",
+    "n.ids": "papers,dues,spend,grat,leave,use,again,join,ret"
+   }
+  },
+  {
+   "name": "Just under 3: 1,79,999/60,000 = 2.99 -> 2.9, never rounded up",
+   "in": {
+    "last": "2026-12-01",
+    "how": "res",
+    "sav": 179999,
+    "spend": 60000
+   },
+   "expect": {
+    "n.months": 2.9,
+    "hint": "~Under three months"
+   }
+  },
+  {
+   "name": "Less than a month: 30,000/60,000 = 0.5, 15 days from today",
+   "in": {
+    "last": "2026-12-01",
+    "sav": 30000,
+    "spend": 60000
+   },
+   "expect": {
+    "n.months": 0.5,
+    "verdict": "~less than a month",
+    "n.end": "2027-01-12"
+   }
+  },
+  {
+   "name": "No savings, no dues",
+   "in": {
+    "last": "2026-12-01",
+    "spend": 60000
+   },
+   "expect": {
+    "n.months": 0,
+    "verdict": "~no savings"
+   }
+  },
+  {
+   "name": "Over 10 years: 1,21,00,000/1,00,000 = 121",
+   "in": {
+    "last": "2026-12-01",
+    "sav": 12100000,
+    "spend": 100000
+   },
+   "expect": {
+    "n.months": 121,
+    "verdict": "~more than 10 years",
+    "n.end": ""
+   }
+  },
+  {
+   "name": "ESI: last day 30 June 2027 is in",
+   "in": {
+    "last": "2027-06-30",
+    "how": "laid",
+    "sav": 300000,
+    "dues": 150000,
+    "spend": 60000,
+    "esi": true
+   },
+   "expect": {
+    "n.ids": "papers,dues,spend,comp,grat,leave,esi,use,again,join"
+   }
+  },
+  {
+   "name": "ESI: 1 July 2027 is out",
+   "in": {
+    "last": "2027-07-01",
+    "how": "laid",
+    "sav": 300000,
+    "dues": 150000,
+    "spend": 60000,
+    "esi": true
+   },
+   "expect": {
+    "n.ids": "papers,dues,spend,comp,grat,leave,use,again,join"
+   }
+  },
+  {
+   "name": "VRS: its own step, no retrenchment step",
+   "in": {
+    "last": "2026-12-31",
+    "how": "vrs",
+    "sav": 300000,
+    "dues": 150000,
+    "spend": 60000
+   },
+   "expect": {
+    "n.ids": "papers,dues,spend,vrs,grat,leave,use,again,join,ret"
+   }
+  },
+  {
+   "name": "Month end: 1 month from 31 Jan 2027 is 28 Feb",
+   "in": {
+    "last": "2027-01-31",
+    "how": "end",
+    "sav": 60000,
+    "spend": 60000
+   },
+   "expect": {
+    "n.months": 1,
+    "n.end": "2027-02-28",
+    "verdict": "~1 month"
+   }
+  },
+  {
+   "name": "Links carry the last day, the kind of exit and the savings",
+   "eval": "(function(){var h=TB.calc['job-loss-path']({last:'2026-12-31',how:'laid',sav:300000,dues:0,spend:60000,pf:true}).html;var w=['job-exit-tax-desk/?exit=2026-12-31','settlement-calculator/?lastday=2026-12-31&amp;sep=retr','checker/?pf_why=cut','emergency-fund-calculator/?have=300000','gratuity-calculator/?left=2026-12-31'].filter(function(x){return h.indexOf(x)<0});return w.length?'missing '+w.join(' '):true})()"
+  }
+ ]
+}

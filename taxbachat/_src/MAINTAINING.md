@@ -170,6 +170,32 @@ TOOLS.md has the dict, the form helpers and the script; this is the checklist of
    Do not add Hindi strings to `tools/_hi_ui.py`; it is a shim.
 9. Anything not confirmed is hedged on the page and gets a VERIFY.md row (below).
 
+## How to add a path page
+
+A path page ("someone died", "I lost my job") is a few easy questions and one dated checklist, in order, with only the
+steps that apply. The layout is `tools/life_path.py` and the script `static/t/life-path.js`: do not copy or edit them for
+one page. Copy `tools/death_path.py` (a list only) or `tools/job_loss_path.py` (a list and a sum).
+
+1. A module `tools/<name>_path.py` with `STEPS = [step(...), ...]` and `tools(ui)` returning `[path(ui, slug=..., steps=STEPS, ...)]`.
+   At most 6 questions, one of them a date: `base` is its field id, and every `days=` counts from it.
+2. A step is `step(id, title, one plain sentence, (slug, link text), when=..., days=...)`. Never repeat a rule or figure
+   the linked page holds. Ids are what the ticks are saved under: do not rename or reuse one.
+   - `when={"job": True}` shows it only for that answer; `["a", "b"]` any of these, `"!a"` not this, `"given"` filled in;
+     a list of dicts means any of them.
+   - Date: `days=30` (add `frm="field"` to count from another date), `val="retIso"` (a hook value) or `iso=`. It is shown
+     as our suggestion unless `law=True`, which is only for a legal last date. `say="When you join"` replaces the date;
+     `gone=` is shown for that step once its suggested date has passed.
+   - `q={"exit": "$last"}` carries an answer to a field of the linked page. Only fields that page has, never a name.
+3. A sum or a derived answer goes in a hook, `static/t/<name>-path.js`, passed as `hook=`: `TB.path["slug"] = function (v, U, D,
+   today) {...}` returns `vals` (usable in `when`, `val`, `q` and as `{name}` in a step's words) and, if there is a main
+   answer, `verdict`, `sub`, `rows`, `hint`, `notes`, `n`. `U` has the date helpers; `U.returnBy(year, business, today)`
+   gives the return date from the tax calendar (`RETURNS` in `tools/life_path.py`: add the new tax year there).
+4. `bands` are the headings by days from the base date; the last one is `(None, "Later")`. `now` is shown in place of a
+   suggested date that has passed.
+5. The rest is as for any calculator: `tests/<name>_path.json` (check `n.ids`, `n.dates` and each edge), two links in, an
+   Ask answer, a VERIFY.md row. `tests/life_path.js` checks every path page by itself: linked pages exist, carried fields exist
+   there, ticks are kept and cleared, and the calendar file.
+
 ## How to add a break
 
 A break is a dict in one of the `B` lists of `data/*.py` (the modules in `BREAK_MODULES`, `validate.py`).

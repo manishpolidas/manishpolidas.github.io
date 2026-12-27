@@ -29,6 +29,13 @@ CSS = (
 
 from tools import _veh_nav
 
+# round-87: ₹30 lakh at 8.5%, 18 years left, EMI kept; each row is a case in tests/loans.json.
+PREPAY_WORKED = [
+    ["One extra EMI every year", "2 years 9 months", "₹4,96,498"],
+    ["₹2,000 extra every month", "2 years 7 months", "₹4,78,133"],
+    ["₹2,000 extra every month, raised 10% each year", "4 years", "₹6,57,291"],
+]
+
 
 def _link(ui, slug, text):
     return ui.tool(slug, text)
@@ -54,6 +61,14 @@ def _emi(ui):
               + fld("prey", "Paid after year", "3 means just after your 36th EMI; leave blank for year 1", "3")
               + fld("pyr", "Extra every year", "Paid after each year's 12th EMI", "50,000")
               + seg("pmode", "Use it to", [("ten", "Cut the tenure"), ("emi", "Cut the EMI")]))
+        # ---- BEGIN round-87 emi-calculator (a loan already running)
+        + opt("Already have a loan? See the rate you really pay",
+              fld("rbal", "What you still owe", "The outstanding principal on your latest statement", "20,00,000")
+              + fld("remi", "Your EMI now", "", "20,000")
+              + fld("rleft", "EMIs left", "The number of months still to pay, on the same statement", "150")
+              + fld("rnew", "New rate, % a year", "Only if the bank is changing your rate: see both ways to take it", "9.5", dec=True),
+              "On its own: leave the boxes above blank")
+        # ---- END round-87 emi-calculator
     )
     worked = ui.table(
         ["Step", "Sum", "Result"],
@@ -73,7 +88,7 @@ def _emi(ui):
         name="EMI calculator",
         blurb="The EMI on any loan, the interest you pay year by year, and what a rate rise or a prepayment changes.",
         keywords=["emi", "loan", "home loan emi", "car loan emi", "personal loan", "amortisation", "amortization",
-                  "schedule", "interest", "tenure", "floating rate", "prepayment"],
+                  "schedule", "interest", "tenure", "floating rate", "prepayment", "what rate am i paying", "bank raised rate"],
         h1="EMI calculator",
         lede="Type the loan, the rate and the tenure to see your EMI, the interest you pay over the loan and a year-by-year "
              "table you can download. Open the extra sections to see what a new rate or a prepayment does.",
@@ -108,6 +123,25 @@ def _emi(ui):
                 "<b>A longer tenure costs more.</b> Keeping the EMI after a rise adds months at the end, and each extra "
                 "month is mostly interest. Use the section above to compare.",
             ])),
+            # ---- BEGIN round-87 emi-calculator
+            ("What rate am I really paying?",
+             "<p>Your statement shows three things: what you owe, your EMI and how many EMIs are left. Together they fix the rate. "
+             "Open <b>Already have a loan?</b> in the form and type them in.</p>"
+             "<p><b>Example.</b> You owe ₹20 lakh, pay ₹20,000 a month and have 150 EMIs left. That is about 6.96% a year. "
+             "Now the bank moves you to 8.5%:</p>"
+             + ui.table(["", "EMI", "EMIs left", "Interest still to pay"],
+                        [["Same EMI", "₹20,000", "175", "₹14,91,318"],
+                         ["Same end date", "₹21,691", "150", "₹12,53,651"]])
+             + "<p>Paying ₹1,691 more a month saves about ₹2.38 lakh and ends the loan 25 months sooner.</p>"
+             + ui.bullets([
+                 "<b>You have a choice.</b> When a floating rate is reset on an EMI loan to an individual, the Reserve Bank's rules for "
+                 "banks say you must be given the choice of a higher EMI, more EMIs or a mix, and the choice to prepay.",
+                 "<b>You should get a statement every quarter.</b> Under the same rules it must show at least the principal and interest "
+                 "paid so far, the EMI, the number of EMIs left and the yearly rate.",
+                 "<b>Not a bank?</b> We read the rules for commercial banks. For a loan from a finance company, ask it which options "
+                 "it gives you.",
+             ])),
+            # ---- END round-87 emi-calculator
             ("Prepaying", ui.bullets([
                 "<b>No charge on most loans to individuals.</b> Lenders can't charge a prepayment penalty on a floating-rate "
                 "loan to an individual for a purpose other than business. Fixed-rate loans can carry a charge: check your "
@@ -147,6 +181,9 @@ def _emi(ui):
         sources=[
             ("RBI: reset of floating interest rate on EMI-based personal loans, 18 August 2023",
              "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12529"),
+            # round-87: read 27 December 2026 (VERIFY.md)
+            ("RBI: Commercial Banks – Responsible Business Conduct Directions, 2025, paragraph 349 (updated 1 October 2026)",
+             "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140"),
             ("RBI: Pre-payment Charges on Loans Directions, 2025",
              "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12878"),
             ("Income Tax Department: deductions in each regime (24(b), 80C and 80EEB; in the Income-tax Act, 2025, sections 22(1)(b), 123 and 132)",
@@ -170,6 +207,13 @@ def _prepay(ui):
                    "Lenders cut the tenure unless you ask")
              + fld("fee", "Prepayment charge, %", "Nil on a floating-rate home loan to an individual; a fixed-rate loan can "
                    "carry one", "0", dec=True))
+        # ---- BEGIN round-87 home-loan-prepayment-calculator (regular extras)
+        + ui.opt("Pay a little extra regularly",
+                 ui.chk("xemi", "One extra EMI every year", "Paid with every 12th EMI, at today’s EMI")
+                 + fld("xmon", "Extra every month", "On top of each EMI", "2,000")
+                 + fld("xup", "Raise the extras each year by, %", "10 turns ₹2,000 a month into ₹2,200 in the second year. It also raises "
+                       "“Extra every year” and the extra EMI, not “Prepay now”", "10", dec=True))
+        # ---- END round-87 home-loan-prepayment-calculator
         + fs("Tax and investing",
              seg("regime", "Your tax regime", [("new", "New"), ("old", "Old")], p="regime")
              + fld("salary", "Your salary a year", "Needed for the old regime: gross, before the standard deduction",
@@ -187,7 +231,7 @@ def _prepay(ui):
         blurb="What prepaying your home loan saves in interest and EMIs, the tax deduction it costs, and whether investing "
               "would do better.",
         keywords=["prepay", "prepayment", "part payment", "foreclose", "foreclosure", "home loan", "reduce emi",
-                  "reduce tenure", "invest or prepay", "24b"],
+                  "reduce tenure", "invest or prepay", "24b", "one extra emi every year", "step up"],
         h1="Home loan prepayment calculator",
         lede="Type what you owe and what you could prepay to see the interest and months you save. In the old regime it "
              "also works out the tax deduction you give up, and it compares prepaying with investing the same money.",
@@ -213,6 +257,14 @@ def _prepay(ui):
                 ("Prepay or invest", "We follow the same money both ways until the loan would have ended: prepay and invest "
                  "the EMIs you no longer pay, or invest it straight away at the return you expect."),
             ])),
+            # ---- BEGIN round-87 home-loan-prepayment-calculator
+            ("One extra EMI every year",
+             "<p>You don't need a big sum to finish early. Small extras, paid again and again, do a lot. Open <b>Pay a little extra "
+             "regularly</b> in the form.</p><p><b>Example.</b> You owe ₹30 lakh at 8.5% with 18 years left. Your EMI is ₹27,164. "
+             "You keep the EMI and add:</p>"
+             + ui.table(["What you add", "Loan ends sooner by", "Interest saved"], PREPAY_WORKED)
+             + "<p>This is before tax: in the old regime a smaller interest deduction can take back part of the saving.</p>"),
+            # ---- END round-87 home-loan-prepayment-calculator
             ("Which wins", ui.bullets([
                 "<b>Prepaying earns the loan's rate, for sure.</b> Every rupee prepaid stops interest at your loan's rate, "
                 "after tax. On an 8.5% loan that is like a fixed deposit at about 8.8% a year (monthly interest compounds), "

@@ -124,7 +124,18 @@
       // taken as one payment that had TDS then (as the ledger would deduct it); for other rows no TDS is due before the limit.
       var doneGiven = v._given && v._given.pbase, guess = !doneGiven && row.mode === "cont" && prior > 30000 && prior <= row.thr;
       var done = Math.min(prior, Math.max(0, doneGiven ? v.pbase || 0 : guess ? prior : 0));
-      var w = work(row, amt, prior, done);
+      // settled-tds: business rent has a monthly limit (393(1) Table Sl. 2(ii)): the year's limit scaled to the months given, 12 if blank.
+      var rentM = row.id === "rent-bld" || row.id === "rent-mach" ? Math.max(1, Math.min(12, Math.round(v.months || 12))) : 0;
+      var wrow = rentM ? Object.assign({}, row, { thr: row.thr / 12 * rentM }) : row;
+      var w = work(wrow, amt, prior, done);
+      if (rentM && amt) {
+        var mrent = T.money(Math.round((amt + prior) / rentM)) + " a month over " + rentM + " month" + (rentM > 1 ? "s" : "");
+        if (w.base) { if (prior <= wrow.thr) w.why = "the rent (" + mrent + ") is above " + T.money(row.thr / 12) + " a month"; }
+        else {
+          w.why = "the rent (" + mrent + ") is not above " + T.money(row.thr / 12) + " a month";
+          out.notes.push("This spreads the rent evenly over " + rentM + " month" + (rentM > 1 ? "s" : "") + ". Enter the months the rent covers: a single month above the limit needs TDS.");
+        }
+      }
       var tds = Math.round(w.base * rate * 100) / 100;
       tds = Math.round(tds);
       out.n.tds = tds; out.n.base = w.base; out.n.useRate = rate; out.n.noPanRate = np;
@@ -136,13 +147,14 @@
         out.work = [["Payment now", "", amt]];
         if (prior) out.work.push(["Paid earlier this year", "", prior]);
         if (done) out.work.push(["TDS already deducted on", guess ? "Taken as one earlier payment above ₹30,000" : "As you entered", done]);
-        var alt = guess ? work(row, amt, prior, 0).base : w.base;
+        var alt = guess ? work(wrow, amt, prior, 0).base : w.base;
         if (alt !== w.base) out.notes.push("This takes the " + T.money(prior) + " paid earlier as one payment above ₹30,000, so TDS was deducted on it then. If it was several payments of ₹30,000 or less, enter 0 in “TDS already deducted on”: TDS now would be " + T.money(Math.round(alt * rate)) + ".");
         out.work.push(["Is TDS due?", w.why, ""]);
         out.work.push(["Amount TDS is worked on", "", w.base]);
         out.work.push(["Rate", noPan ? "Higher rate, no valid PAN" : "Normal rate", pc]);
         out.work.push(["TDS", "", tds]);
         if (!noPan && row.rate && np !== row.rate) out.hint = "Without a valid PAN this would be " + T.pct(np, 2).replace(/\.00%/, "%").replace(/(\.\d)0%/, "$1%") + ", or " + T.money(Math.round(w.base * np)) + ".";
+        if (row.id === "lic" && !tds) out.hint = "If the whole payout is above " + T.money(row.thr) + ", TDS is still due on this income part: " + T.money(Math.round((amt + prior) * rate)) + " at " + pc + ". The limit is tested on the payout, not on the income in it.";
       } else {
         out.verdict = row.name + ": <em>" + row.rt + "</em>";
         out.sub = "Enter an amount above to work out the TDS.";

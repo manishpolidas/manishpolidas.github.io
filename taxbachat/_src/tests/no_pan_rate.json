@@ -21,6 +21,7 @@
   {"name": "Non-resident, no rate", "in": {"hpay": "t:nr", "hamt": 500000, "hpan": "no"}, "expect": {"empty": true}},
   {"name": "TCS scrap 1L: 2% x 2 = 4%, floor 5% = 5,000", "in": {"hpay": "c:min", "hamt": 100000, "hpan": "no"}, "expect": {"n.tax": 5000, "n.normal": 2000, "n.net": 105000}},
   {"name": "TCS other LRS 15L: 5L x 20%, not 40%", "in": {"hpay": "c:oth", "hamt": 1500000, "hpan": "no"}, "expect": {"n.tax": 100000, "n.extra": 0}},
-  {"name": "TCS scrap, non-resident buyer without PE: 2%", "in": {"hpay": "c:min", "hamt": 100000, "hpan": "no", "hpe": true}, "expect": {"n.tax": 2000}}
+  {"name": "TCS scrap, non-resident buyer without PE: 2%", "in": {"hpay": "c:min", "hamt": 100000, "hpan": "no", "hpe": true}, "expect": {"n.tax": 2000}},
+  {"name": "Office rent 60,000 for one month: above the monthly limit, 20% = 12,000 against 6,000", "in": {"hpay": "t:rent-bld", "hamt": 60000, "hlast": 60000, "hpan": "no"}, "expect": {"n.tax": 12000, "n.normal": 6000}}
  ]
 }

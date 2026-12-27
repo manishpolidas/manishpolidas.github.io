@@ -1,11 +1,13 @@
 """Interest income tax and TDS planner: bank and post office interest, the 80TTA/80TTB deduction and TDS, bank by bank.
 Script: static/t/dep-int.js. See _src/TOOLS.md."""
 
-VERIFIED = "2026-12-09"
+VERIFIED = "2026-12-27"
 
 ACT = ("Income-tax Act, 2025, section 153: deduction for interest on deposits",
        "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf")
-S393 = ("Income-tax Act, 2025: section 393(1), serial 5(ii): the ₹1,00,000 TDS threshold for a senior citizen's bank interest",
+# settled-tds: 393(4) Table Sl. 7(c)(iii), page 413: no TDS "in respect of deposits (other than time deposits made on or after the 1st July, 1995)
+# with a banking company"; Sl. 7(b)(iv), page 412: the same for a co-operative bank, except where its turnover last year is above 50 crore and the limit is passed.
+S393 = ("Income-tax Act, 2025: section 393(1), serial 5(ii), the TDS limits on bank interest (Gazette page 400), and section 393(4), Table Sl. 7, no TDS on savings deposits with a bank (pages 412 to 413)",
         "https://egazette.gov.in/WriteReadData/2025/265620.pdf")
 S393A = ("Income-tax Act, 2025, section 393 (TDS on payments other than salary), on the Income Tax Department site",
          "https://www.incometaxindia.gov.in/w/section-393-6")
@@ -67,9 +69,10 @@ def tools(ui):
             ("How this is worked out", ui.steps([
                 ("Group the interest by bank", "Rows with the same bank name are added together, because the limit is per bank across all its branches. "
                  "A row with no name counts as a bank of its own."),
-                ("Check the TDS limit", "TDS at 10% is expected once one bank's interest passes ₹50,000 a year (₹1 lakh if you are 60 or over). "
-                 "Savings account interest is counted here; many banks do not deduct TDS on savings interest, and we have not confirmed the rule, "
-                 "so check with your bank. Without a valid PAN the rate is 20%. The tax is worked out on the whole interest from that bank, and rounded to the rupee."),
+                ("Check the TDS limit", "TDS at 10% is expected once one bank's fixed, recurring and other time deposit interest passes ₹50,000 a year (₹1 lakh if you are 60 or over). "
+                 "Savings account interest is left out, because a banking company deducts no TDS on it. A co-operative bank deducts on savings interest only if its turnover "
+                 "last year was above ₹50 crore and your interest there passes the limit; for post office savings accounts the Act is not clear, so ask. "
+                 "Without a valid PAN the rate is 20%. The tax is worked out on the whole of the interest that counts, and rounded to the rupee."),
                 ("Take the deduction (old regime only)", "Under 60: up to ₹10,000 of savings interest (80TTA, section 153 of the 2025 Act). "
                  "60 or over: up to ₹50,000 of savings, fixed and recurring deposit and post office deposit interest (80TTB). "
                  "Fixed and recurring deposit interest does not count for 80TTA. There is no such deduction in the new regime."),
@@ -89,7 +92,8 @@ def tools(ui):
                 f"{ui.tool('scss-calculator', 'SCSS calculator')}, {ui.tool('tds-rate-finder', 'TDS rate finder')}.",
             ])),
             ("Questions", ui.faq([
-                ("Is the TDS limit per account?", "No. It is per bank, all its branches together, so two banks with ₹40,000 each cut no TDS, and one bank with ₹60,000 does."),
+                ("Is the TDS limit per account?", "No. It is per bank, all its branches together, so two banks with ₹40,000 each cut no TDS, and one bank with ₹60,000 of fixed deposit interest does."),
+                ("Is TDS cut on savings account interest?", "Not by a banking company, whatever the amount. It is still taxable: report it in your return, and in the old regime claim 80TTA or 80TTB."),
                 ("Does no TDS mean no tax?", "No. The interest is still part of your income, and tax on it is due even if the bank cut nothing."),
                 ("What does this page not cover?",
                  "Whether a particular co-operative society or small finance bank counts, how joint accounts are split, how a bank treats interest that has "

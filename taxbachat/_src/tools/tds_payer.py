@@ -159,7 +159,7 @@ def _prop(ui):
             ])),
         ],
         assume="Tax year 2026-27, buying house, flat or non-agricultural land from a resident seller.",
-        sources=SRC_TDS + [ACT_393, FA26_84, F141_FAQ, F141_UM], verified="2026-12-23")
+        sources=[s for s in SRC_TDS if s[1] != ACT_393[1]] + [ACT_393, FA26_84, F141_FAQ, F141_UM], verified="2026-12-23")
 
 
 def tools(ui):

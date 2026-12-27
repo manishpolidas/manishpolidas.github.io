@@ -117,7 +117,7 @@
    }
   },
   {
-   "name": "Savings and FD at one bank are added: 30,000 + 30,000 = 60,000, TDS 6,000 (name case ignored)",
+   "name": "Savings 30,000 and FD 30,000 at one bank (name case ignored): savings interest has no TDS (393(4) Table Sl. 7(c)(iii)), FD is within 50,000, TDS nil; the note gives 6,000 for a large co-operative bank",
    "in": {
     "age": "u60",
     "res": "res",
@@ -132,8 +132,9 @@
     "am_2": 30000
    },
    "expect": {
-    "n.tds": 6000,
-    "n.banks": 1
+    "n.tds": 0,
+    "n.banks": 1,
+    "notes": "~could be ₹6,000"
    }
   },
   {

@@ -623,12 +623,12 @@ def tools(ui):
             ])),
             ("TDS on dividends at a glance", ui.table(
                 ["Who receives it", "Rate", "Threshold", "Section"],
-                [["Resident, from an Indian company", "10%", "None deducted if the dividend is paid other than in cash and is ₹10,000 or less in the year", "393(1) Sl. 7 and 393(4) Sl. 10"],
+                [["Resident, from an Indian company", "10%", "For an individual: none deducted if the dividend is paid other than in cash and is ₹10,000 or less in the year from that company. An HUF, or a dividend paid in cash: from the first rupee", "393(1) Sl. 7 and 393(4) Sl. 10"],
                  ["Resident, IDCW from a mutual fund", "10%", "Above ₹10,000 in the year, for each fund house", "393(1) Sl. 4(i)"],
-                 ["Resident who has not given a PAN", "20%", "Whatever the amount", "397(2)"],
+                 ["Resident who has not given a PAN", "20%", "The same limits", "397(2)"],
                  ["Non-resident", "20% plus cess", "None; the treaty rate can be lower", "207, 393(2)"],
                  ["Resident, foreign company", "None in India", "", "Taxed in your return"]])
-             + "<p>The ₹10,000 limit was ₹5,000 until 2024-25. We have not yet confirmed the ₹10,000 figure from an official text, so check with the company or fund house.</p>"),
+             + "<p>The ₹10,000 limit was ₹5,000 until 2024-25. For company dividends the 2025 Act sets no general limit; the ₹10,000 relief is for an individual shareholder paid by a mode other than cash. The calculator assumes that is you.</p>"),
             ("A worked example", "<p>Your other income is ₹20 lakh in the new regime. Company A paid you ₹50,000 in dividend and Company B paid ₹8,000.</p>"
              + ui.table(["Step", "Sum", "Amount"],
                         [["Dividends", "₹50,000 + ₹8,000", "₹58,000"],
@@ -646,7 +646,7 @@ def tools(ui):
                 "Form 121 replaced Forms 15G and 15H from 1 April 2026 (rule 211 of the Income-tax Rules, 2026). It is for residents whose tax for the year will be nil.",
                 "Under 60, the dividend, interest and similar income it covers must also be within the basic exemption limit. At 60 or over, no such cap.",
                 "Give it at the start of the year to each payer, with your PAN. A declaration without a PAN is invalid.",
-                "From 1 April 2027, investors holding listed securities in demat can give one declaration to the depository, which passes it on (reported; not on the e-filing help page). Not yet for 2026-27.",
+                "From 1 April 2027, investors holding listed securities in demat can give one declaration to the depository, which passes it on (section 84 of the Finance Act, 2026). Not yet for 2026-27.",
                 f"See {ui.brk('form-15g-15h')}."])),
             ("Non-residents", ui.bullets([
                 "Dividends from Indian companies are taxed at 20% plus cess (section 207), whatever your other income, with no deduction allowed against them.",

@@ -64,12 +64,13 @@ def tools(ui):
               ("tds-default-relief-payee-filed", "Missed TDS but the payee paid the tax? Check the relief", "en"),  # round-79 tds-default-relief-payee-filed
               ("tds-on-large-payments-by-individuals", "A family paying one contractor or professional a large sum?", "en")],
         assume="Rates, limits and sections are the ones in the TDS rate finder for tax year 2026-27. The limit is counted for each person and each "
-               "kind of payment from 1 April. The date you enter is taken as the date TDS falls due to be deducted. This page is not linked to TRACES "
+               "kind of payment from 1 April; for rent, for each month. The date you enter is taken as the date TDS falls due to be deducted. This page is not linked to TRACES "
                "or the income tax portal, and your ledger is kept only in this browser.",
         sections=[
             ("How each payment is worked out", ui.table(["Limit type", "What the ledger does"], [
                 ["One payment", "Each payment is tested alone. TDS only if that payment is above its limit (winnings above ₹10,000, for example)."],
                 ["Year's total", "Payments to one person add up through the year. When the total crosses the limit, TDS applies to the whole of it, so the crossing payment carries the TDS on the earlier ones too (the catch-up)."],
+                ["Rent for the month", "Rent for property or machinery is tested month by month: TDS on all of a month's rent to one person once it is above ₹50,000. Enter each month's rent on its own date."],
                 ["Only the excess", "TDS only on the part above the limit (goods bought above ₹50 lakh, 194Q)."],
                 ["Contractors", "TDS on a payment above ₹30,000, and on all of it once the year's total to that person passes ₹1 lakh. TDS already worked out is not counted twice."],
                 ["No limit", "TDS on every payment from the first rupee."],

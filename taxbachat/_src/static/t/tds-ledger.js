@@ -32,10 +32,17 @@
       { ret: (ys + 1) + "-05-31", cert: (ys + 1) + "-06-15", label: "January to March " + (ys + 1) }][q];
   }
 
+  function monthly(row) { return row.id === "rent-bld" || row.id === "rent-mach"; }
   // The TDS on one payment. g = {total, dbase} before this payment: the year's payments to this person for this kind, and the amount
   // TDS has already been worked on. Returns {base, why, catchup}.
   function work(row, amt, g) {
     var prior = g.total, total = prior + amt, base = 0, why = "", thr = row.thr;
+    if (monthly(row)) { // settled-tds: "₹ 50,000 for a month or part of a month" (393(1) Table Sl. 2(ii)); g holds this month's rent only
+      thr = thr / 12;
+      if (total > thr) { base = total - g.dbase; why = "The month's rent to this person, " + T.money(total) + ", is above " + T.money(thr) + ", so TDS is on all of it. If a payment covers several months, test each month's rent"; }
+      else why = "Below the limit: the month's rent " + T.money(total) + " is within " + T.money(thr);
+      return { base: base, why: why, catchup: Math.max(0, base - amt) };
+    }
     if (row.mode === "none" || (row.mode === "all" && thr === 0)) { base = amt; why = "No limit: TDS from the first rupee"; }
     else if (row.mode === "single") {
       if (amt > thr) { base = amt; why = "This payment is above the " + T.money(thr) + " limit for one payment"; }
@@ -72,7 +79,7 @@
     items.sort(function (a, b) { return a.dt < b.dt ? -1 : a.dt > b.dt ? 1 : a.i - b.i; });
     var grp = {};
     items.forEach(function (x) {
-      var k = x.nat + "|" + x.nm.toLowerCase(), g = grp[k] || (grp[k] = { total: 0, dbase: 0 });
+      var k = x.nat + "|" + x.nm.toLowerCase() + (monthly(x.row) ? "|" + x.dt.slice(0, 7) : ""), g = grp[k] || (grp[k] = { total: 0, dbase: 0 });
       var w = work(x.row, x.amt, g);
       var rate = x.row.rate === null ? 0 : (x.pan ? x.row.rate : (x.row.np === null ? x.row.rate : Math.max(x.row.np, x.row.rate)));
       x.rate = rate; x.base = w.base; x.why = w.why; x.catchup = w.catchup; x.tds = Math.round(w.base * rate);

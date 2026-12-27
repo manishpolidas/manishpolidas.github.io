@@ -89,6 +89,10 @@
   {
    "name": "Empty ledger gives the empty state",
    "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var v={_given:{}};var r=TB.calc['tds-deductor-ledger']({});return ok(r&&r.empty===true,JSON.stringify(r));})()"
+  },
+  {
+   "name": "Office rent is tested month by month (393(1) Table Sl. 2(ii)): April 40,000 + 20,000 = 60,000, TDS 6,000 on the second; May 50,000 nil; June 60,000, TDS 6,000",
+   "eval": "(function(){var R=TB.ledger.compute([{dt:'2026-04-05',nm:'L',nat:'rent-bld',amt:40000,pan:'y'},{dt:'2026-04-25',nm:'L',nat:'rent-bld',amt:20000,pan:'y'},{dt:'2026-05-05',nm:'L',nat:'rent-bld',amt:50000,pan:'y'},{dt:'2026-06-05',nm:'L',nat:'rent-bld',amt:60000,pan:'y'}],2026,'2026-12-15');var g=R.items.map(function(x){return x.tds}).join();return g==='0,6000,0,6000'?true:g})()"
   }
  ]
 }

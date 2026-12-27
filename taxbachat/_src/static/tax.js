@@ -362,5 +362,22 @@
   TB.tax.MAT = { rate: 0.14, ifsc: 0.09, setoff: 0.25, carryYears: 15 };
   TB.tax.STARTUP.mat = TB.tax.MAT.rate;  // one MAT rate for the startup planner and the MAT calculator
   // END round-65 company-mat-calculator
+  // BEGIN round-72 aop-boi-member-tax-calculator, co-operative-society-tax-calculator: tax year 2026-27.
+  // AOP / BOI: Finance Act, 2026, First Schedule, Part I-B, Paragraph A (individual, HUF, AOP, BOI: the slab rates of
+  // TB.tax.slabsFor) and Paragraph F, Table 1: Sl. No. 1 (AOP other than one of only companies, BOI) 10% over ₹50 lakh,
+  // 15% over ₹1 crore, 25% over ₹2 crore, 37% over ₹5 crore (= TB.tax.AMT.indSur); Sl. No. 2 "Association of persons
+  // consisting of only companies as its members" 10% over ₹50 lakh, 15% over ₹1 crore (coSur). Section 3(4)(b) Table
+  // Sl. Nos. 10 and 11 (income under section 202): the same, but 25% at most (TB.tax.NR_TDS.cap202).
+  // Co-operative society: Paragraph B slabs and Paragraph F Table 1 Sl. No. 3 surcharge = TB.tax.AMT.coopSlabs/coopSur.
+  // Income-tax Act, 2025, section 203(1) (Gazette p. 228) "at the rate of 22%, at the option of a person being a
+  // co-operative society resident in India" (opt203); section 204(1) Table (p. 229) "(a) 15% on the total income" of
+  // a new manufacturing co-operative society (opt204); Finance Act, 2026, section 3(4)(b) Table Sl. No. 12 ("203 or
+  // 204", "Every co-operative society resident in India", "10%") (optSur). Section 149(2)(c) (p. 181) other
+  // activities "(i) ₹ 100000, if the society is a consumers' co-operative society; and (ii) ₹ 50000, in any other case"
+  // (c149Cons, c149Oth); section 149(2)(f) (p. 182) "where the gross total income does not exceed ₹ 20000" (f149Gti).
+  // Read by static/t/aop-boi.js and static/t/coop-tax.js.
+  TB.tax.AOP = { sur: TB.tax.AMT.indSur, coSur: [[5e6, 0.10], [1e7, 0.15]], cap202: TB.tax.NR_TDS.cap202 };
+  TB.tax.COOP = { opt203: 0.22, opt204: 0.15, optSur: 0.10, c149Cons: 1e5, c149Oth: 5e4, f149Gti: 2e4 };
+  // END round-72 aop-boi-member-tax-calculator, co-operative-society-tax-calculator
   TB.totalTax = total;
 })();

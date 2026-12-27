@@ -108,6 +108,7 @@ def tools(ui):
               ("home-loan-prepayment-calculator", "See what paying early saves on a home loan"),
               (SLUG_PEN, "Charged a penalty for a late EMI? Check it", "en"),
               ("education-loan-emi-calculator", "Education loan? See the EMI after the course", "en"),  # round-92
+              ("bank-mis-selling-refund", "Insurance forced on you with a loan? Check for a refund", "en"),  # round-93
               ("debt-payoff-planner", "Several loans? See which to clear first", "en")],
         assume="You are paying the loan off now, and the answers match your loan papers. The page reads RBI’s rules only. It has not seen your agreement.",
         small=SMALL,
@@ -176,6 +177,7 @@ def tools(ui):
         next=[("bank-complaint-escalation", "The bank will not fix it? Your next step", "en"),
               ("emi-calculator", "Check the EMI and the interest in it"),
               (SLUG_PRE, "Asked to pay for closing a loan early? Check it", "en"),
+              ("loan-recovery-agent-checker", "Recovery agent calling at night or using threats? Check the rule", "en"),  # round-93
               ("debt-payoff-planner", "Falling behind on several loans? Plan which to clear first", "en"),
               ("household-budget-planner", "Fit the next EMI in your household budget")],
         assume="Interest on the late EMI is worked out for the days late on a 365-day year. A small gap because your lender counts days or adds interest in another way is ignored.",

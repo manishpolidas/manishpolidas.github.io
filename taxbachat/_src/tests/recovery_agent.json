@@ -1,0 +1,290 @@
+{
+ "page": "loan-recovery-agent-checker/",
+ "fn": "loan-recovery-agent-checker",
+ "today": "2027-01-06",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date"
+   }
+  },
+  {
+   "name": "Date only",
+   "in": {
+    "ed": "2027-01-05"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose the time"
+   }
+  },
+  {
+   "name": "ID card tick needs a visit",
+   "in": {
+    "ed": "2027-01-05",
+    "kind": "call",
+    "co": "bank",
+    "own": "yes",
+    "noid": true
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~in person"
+   }
+  },
+  {
+   "name": "New rule, after 7 pm call: breach; recording kept to 5 July",
+   "in": {
+    "ed": "2027-01-05",
+    "kind": "call",
+    "co": "bank",
+    "own": "yes",
+    "slot": "a7"
+   },
+   "expect": {
+    "n.rule": "new",
+    "n.time": "yes",
+    "n.state": "yes",
+    "n.yes": 1,
+    "n.keep": "2027-07-05",
+    "sub": "~still owed"
+   }
+  },
+  {
+   "name": "First day of the new rule, visit after 7 pm",
+   "in": {
+    "ed": "2027-01-01",
+    "kind": "visit",
+    "co": "bank",
+    "own": "yes",
+    "slot": "a7"
+   },
+   "expect": {
+    "n.rule": "new",
+    "n.time": "yes",
+    "n.keep": ""
+   }
+  },
+  {
+   "name": "Last day of the old rule, call after 7 pm: 8 to 7 already applied",
+   "in": {
+    "ed": "2026-12-31",
+    "kind": "call",
+    "co": "bank",
+    "own": "yes",
+    "slot": "a7"
+   },
+   "expect": {
+    "n.rule": "old",
+    "n.time": "yes",
+    "n.keep": ""
+   }
+  },
+  {
+   "name": "Old rule, bank visit after 7 pm: text names calls only",
+   "in": {
+    "ed": "2026-12-31",
+    "kind": "visit",
+    "co": "bank",
+    "own": "yes",
+    "slot": "a7"
+   },
+   "expect": {
+    "n.time": "may",
+    "n.state": "may"
+   }
+  },
+  {
+   "name": "Old rule, housing finance visit after 7 pm: 'contact' covers it",
+   "in": {
+    "ed": "2026-12-31",
+    "kind": "visit",
+    "co": "hfc",
+    "own": "yes",
+    "slot": "a7"
+   },
+   "expect": {
+    "n.time": "yes"
+   }
+  },
+  {
+   "name": "New rule, up to 7 pm is allowed",
+   "in": {
+    "ed": "2027-01-05",
+    "kind": "call",
+    "co": "bank",
+    "own": "yes",
+    "slot": "a6"
+   },
+   "expect": {
+    "n.time": "ok",
+    "n.state": "ok",
+    "n.letter": ""
+   }
+  },
+  {
+   "name": "New rule, 8 to 9 am is allowed",
+   "in": {
+    "ed": "2027-01-05",
+    "kind": "call",
+    "co": "bank",
+    "own": "yes",
+    "slot": "b9"
+   },
+   "expect": {
+    "n.time": "ok"
+   }
+  },
+  {
+   "name": "New rule, before 8 am",
+   "in": {
+    "ed": "2027-01-05",
+    "kind": "call",
+    "co": "bank",
+    "own": "yes",
+    "slot": "b8"
+   },
+   "expect": {
+    "n.time": "yes"
+   }
+  },
+  {
+   "name": "Old microfinance hours 9 to 6: 6 to 7 pm is a breach",
+   "in": {
+    "ed": "2026-12-31",
+    "kind": "call",
+    "co": "nbfc",
+    "own": "yes",
+    "slot": "a6",
+    "mic": "yes"
+   },
+   "expect": {
+    "n.time": "yes"
+   }
+  },
+  {
+   "name": "Old microfinance: 8 to 9 am is a breach",
+   "in": {
+    "ed": "2026-12-31",
+    "kind": "call",
+    "co": "bank",
+    "own": "yes",
+    "slot": "b9",
+    "mic": "yes"
+   },
+   "expect": {
+    "n.time": "yes"
+   }
+  },
+  {
+   "name": "New rule, microfinance: 6 to 7 pm allowed",
+   "in": {
+    "ed": "2027-01-05",
+    "kind": "call",
+    "co": "bank",
+    "own": "yes",
+    "slot": "a6",
+    "mic": "yes"
+   },
+   "expect": {
+    "n.time": "ok"
+   }
+  },
+  {
+   "name": "Asked for a late call",
+   "in": {
+    "ed": "2027-01-05",
+    "kind": "call",
+    "co": "bank",
+    "own": "yes",
+    "slot": "a7",
+    "ask": "yes"
+   },
+   "expect": {
+    "n.time": "asked",
+    "n.state": "ok"
+   }
+  },
+  {
+   "name": "Not my loan: hours only a may; no 'still owed'",
+   "in": {
+    "ed": "2027-01-05",
+    "kind": "call",
+    "co": "bank",
+    "own": "no",
+    "slot": "a7"
+   },
+   "expect": {
+    "n.time": "may",
+    "sub": "~You can complain.",
+    "n.letter": "~I do not owe this loan"
+   }
+  },
+  {
+   "name": "Harm: 112 first, whatever the lender",
+   "in": {
+    "ed": "2027-01-05",
+    "kind": "call",
+    "co": "oth",
+    "own": "yes",
+    "harm": true
+   },
+   "expect": {
+    "n.state": "other",
+    "hint": "~112"
+   }
+  },
+  {
+   "name": "Three breaches, 5 January 2027",
+   "in": {
+    "ed": "2027-01-05",
+    "kind": "call",
+    "co": "nbfc",
+    "own": "yes",
+    "slot": "a7",
+    "abuse": true,
+    "many": true
+   },
+   "expect": {
+    "n.yes": 3,
+    "n.letter": "~not refusing to pay"
+   }
+  },
+  {
+   "name": "Old bank rule: no receipt and wedding are not named",
+   "in": {
+    "ed": "2026-12-31",
+    "kind": "visit",
+    "co": "bank",
+    "own": "yes",
+    "slot": "day",
+    "norec": true,
+    "bad": true
+   },
+   "expect": {
+    "n.yes": 0,
+    "n.may": 2,
+    "n.state": "may"
+   }
+  },
+  {
+   "name": "New rule names both",
+   "in": {
+    "ed": "2027-01-05",
+    "kind": "visit",
+    "co": "bank",
+    "own": "yes",
+    "slot": "day",
+    "norec": true,
+    "bad": true,
+    "noid": true
+   },
+   "expect": {
+    "n.yes": 3
+   }
+  }
+ ]
+}

@@ -1936,6 +1936,8 @@
   {"name": "Round-91 gst-year-end-checklist: Reach", "eval": "TLR(\"what to do in gst before 1 april\",\"gst-before-april\",\"gst-year-end-checklist\")"},
   {"name": "Round-91 shop-start-path: Reach", "eval": "TLR(\"opening a kirana shop what registrations\",\"open-shop-steps\",\"shop-start-path\")"},
   {"name": "Round-92 education-loan-emi-calculator: Reach", "eval": "TLR(\"education loan emi after course\",\"education-loan-emi-after-course\",\"education-loan-emi-calculator\")"},
-  {"name": "Round-92 bank-debit-decoder: Reach", "eval": "TLR(\"rs 436 deducted from account\",\"odd-bank-debit\",\"bank-debit-decoder\")"}
+  {"name": "Round-92 bank-debit-decoder: Reach", "eval": "TLR(\"rs 436 deducted from account\",\"odd-bank-debit\",\"bank-debit-decoder\")"},
+  {"name": "Round-93 loan-recovery-agent-checker: Reach", "eval": "TLR(\"recovery agent calling at night\",\"recovery-agent-night\",\"loan-recovery-agent-checker\")"},
+  {"name": "Round-93 bank-mis-selling-refund: Reach", "eval": "TLR(\"bank forced insurance with loan\",\"bank-forced-insurance\",\"bank-mis-selling-refund\")"}
  ]
 }

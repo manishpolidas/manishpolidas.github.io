@@ -202,7 +202,11 @@ def tools(ui):
         slug="capital-gains-exemption-calculator",
         next=[("property-capital-gains-calculator", "Work out the gain on a property"), ("gold-tax-calculator", "Work out the gain on gold"), ("advance-tax-calculator", "Advance tax on what stays taxable"),
               ("co-owned-property-sale-splitter", "Sold with co-owners? Each owner’s own exemption", "en"),  # round-65 co-owned-property-sale-splitter
-              ("tenancy-surrender-compensation-calculator", "Paid to give up a tenancy (pagdi)? The gain first", "en")],  # round-65 tenancy-surrender-compensation-calculator
+              ("tenancy-surrender-compensation-calculator", "Paid to give up a tenancy (pagdi)? The gain first", "en"),  # round-65 tenancy-surrender-compensation-calculator
+              # ---- BEGIN round-76 cgas-unused-balance-tax, reinvestment-clawback-checker
+              ("cgas-unused-balance-tax", "Capital Gains Account money left unused? The tax on it", "en"),
+              ("reinvestment-clawback-checker", "Selling the new house or bonds early? What comes back", "en")],
+              # ---- END round-76 cgas-unused-balance-tax, reinvestment-clawback-checker
         group="invest", also=["money", "family"], order=32,
         who=["home", "landlord", "inv", "farmer", "nri"],
         name="Capital gains exemption calculator",

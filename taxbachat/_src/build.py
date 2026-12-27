@@ -2153,6 +2153,11 @@ GUIDE_CALC.update({
 # ---- BEGIN round-76 employer-paid-perk-tax-checker (GUIDE_CALC addition: Schedule III Sl. No. 10, old 10(10CC))
 GUIDE_CALC.update({"tax-on-perks-paid-by-your-employer": ("employer-paid-perk-tax-checker", "how much of the tax your employer pays is exempt")})
 # ---- END round-76 employer-paid-perk-tax-checker
+# ---- BEGIN round-76 cgas-unused-balance-tax, reinvestment-clawback-checker (sections 82 to 86 of the 2025 Act, old 54, 54B, 54EC, 54F)
+GUIDE_CALC.update({"capital-gains-account-scheme": ("cgas-unused-balance-tax", "the tax if the deposit is not all used")})
+GUIDE_NEXT["section-54ec-bonds"] = (
+    "reinvestment-clawback-checker/", "Selling or pledging the bonds within five years? What comes back into tax")
+# ---- END round-76 cgas-unused-balance-tax, reinvestment-clawback-checker
 
 
 def guide_calc(b):

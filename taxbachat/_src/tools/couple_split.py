@@ -109,7 +109,8 @@ def tools(ui):
               ("rent-to-parents-calculator", "Rent to parents: HRA and their tax"),
               ("home-loan-tax-calculator", "Home loan tax benefit"),
               ("divorce-separation-asset-income-checker", "Separated or divorced: whose income?", "en"),  # round-74 divorce-separation-asset-income-checker
-              ("spouse-salary-from-family-business-checker", "Business pays your spouse? Whose income is that salary", "en")],  # round-74 spouse-salary-from-family-business-checker
+              ("spouse-salary-from-family-business-checker", "Business pays your spouse? Whose income is that salary", "en"),  # round-74 spouse-salary-from-family-business-checker
+              ("school-fees-80c-checker", "School fees: which parent should claim which child", "en")],  # round-75 school-fees-80c-checker
         assume="Information, not advice. Both spouses are taken as residents. The home is one you live in, bought with a "
                "loan you are both on. Splits are tried in steps of 10%. Tax comes from this site’s tax tables for tax "
                "year 2026-27, with only the items on this page; each of you is put in the regime you chose, or the cheaper "

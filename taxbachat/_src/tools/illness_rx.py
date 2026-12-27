@@ -108,7 +108,8 @@ def tools(ui):
         next=[("health-deduction-proof-checker", "Premiums, check-ups and a senior's other bills: does each count?", "en"),
               ("disability-deduction-calculator", "A certified disability too? Disability deduction calculator"),
               ("old-vs-new", "Old regime or new?"),
-              ("medical-bill-from-employer-checker", "Your employer paid the hospital? Is it taxed?", "en")],
+              ("medical-bill-from-employer-checker", "Your employer paid the hospital? Is it taxed?", "en"),
+              ("life-premium-80c-cap-checker", "Life cover for someone with a listed illness: the 15% cap", "en")],  # round-75 life-premium-80c-cap-checker,
         related=["specified-diseases-80ddb", "disabled-dependant-80dd", "medical-bills-of-an-uninsured-senior"],
         assume=f"Tax year {ui.TAX_YEAR}, old regime, one patient and an individual claiming. HUFs are left out. It goes by the degree "
                "you pick; it does not check a doctor's registration or a diagnosis.",

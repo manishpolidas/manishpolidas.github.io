@@ -2019,6 +2019,9 @@ GUIDE_CALC.update({
     "municipal-taxes-on-a-rented-home": ("rental-income-tax-calculator", "your rent after municipal taxes and the 30%"),
 })
 # ---- END seo-fix rent guides
+# ---- BEGIN seo-fix advance tax guide (the calculator works out what to pay by 15 March)
+GUIDE_CALC.update({"advance-tax-by-15-march": ("advance-tax-calculator", "what to pay by 15 March")})
+# ---- END seo-fix advance tax guide
 
 
 def guide_calc(b):

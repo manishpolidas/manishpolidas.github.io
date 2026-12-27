@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 290,
+ "count": 296,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1499,6 +1499,35 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "epf-passbook-reconciler",
+   "name": "EPF passbook reconciler",
+   "group": "schemes",
+   "blurb": "Match the PF cut on your payslips with the EPF passbook, month by month: missing, short and late deposits, an evidence sheet and polite letters to chase them.",
+   "url": "https://manishpolidas.github.io/taxbachat/epf-passbook-reconciler/",
+   "keywords": [
+    "epf passbook",
+    "pf not credited",
+    "pf missing",
+    "pf deducted not deposited",
+    "employee share",
+    "employer share",
+    "uan",
+    "epfigms",
+    "pf grievance",
+    "payslip pf",
+    "reconcile pf"
+   ],
+   "example": {
+    "pb": "Wage Month,Date of credit,Employee Share,Employer Share,Pension Share\nAPR-2026,15/05/2026,7200,2200,1250\nMAY-2026,14/06/2026,7200,2200,1250\nJUN-2026,15/07/2026,7200,2200,1250\nAUG-2026,12/09/2026,7200,2200,1250\nSEP-2026,02/11/2026,7200,2200,1250\nOCT-2026,14/11/2026,6000,1950,1250\nNOV-2026,15/12/2026,7200,2200,1250",
+    "pf": "7200",
+    "pfx": "Oct 6,000",
+    "er": "3450",
+    "due": "15",
+    "emp": "Acme Tech Pvt Ltd"
+   },
+   "empty": "Enter your passbook lines, choose a CSV, or try the example."
+  },
+  {
    "slug": "home-loan-eligibility-calculator",
    "name": "Home loan eligibility calculator",
    "group": "money",
@@ -1657,6 +1686,38 @@
     "enps": "0"
    },
    "empty": "Pick an answer to every question to see your verdict."
+  },
+  {
+   "slug": "wrong-tax-payment-fixer",
+   "name": "Wrong tax payment fixer",
+   "group": "tax",
+   "blurb": "Tax paid under the wrong year, type or PAN, or paid twice? See what can usually be corrected, by whom, and a request note to adapt.",
+   "url": "https://manishpolidas.github.io/taxbachat/wrong-tax-payment-fixer/",
+   "keywords": [
+    "challan correction",
+    "wrong assessment year challan",
+    "wrong minor head",
+    "wrong major head",
+    "tax paid twice",
+    "wrong pan in challan",
+    "self assessment tax wrong head",
+    "advance tax wrong year",
+    "challan mistake",
+    "refund of tax paid twice",
+    "jurisdictional assessing officer",
+    "itns 280"
+   ],
+   "example": {
+    "dt": "2026-12-16",
+    "p_yr": "2026-27",
+    "p_mh": "300",
+    "amt": "25000",
+    "bsr": "0510308",
+    "csn": "12345",
+    "m_yr": "2026-27",
+    "m_mh": "100"
+   },
+   "empty": "Enter the date paid, then pick what the challan shows and what you meant."
   },
   {
    "slug": "bonus-tax-calculator",
@@ -1936,6 +1997,35 @@
     "adv": "noother"
    },
    "empty": "Pick an answer to every question to see your score."
+  },
+  {
+   "slug": "upi-turnover-checker",
+   "name": "UPI turnover checker",
+   "group": "business",
+   "blurb": "Tag the money in your bank or UPI statement as sales, family, loans, own transfers or refunds, and see your business turnover against the GST and presumptive limits.",
+   "url": "https://manishpolidas.github.io/taxbachat/upi-turnover-checker/",
+   "keywords": [
+    "upi turnover",
+    "upi payments",
+    "business turnover",
+    "gst limit",
+    "gst registration",
+    "bank credits",
+    "presumptive",
+    "tax audit",
+    "small business",
+    "shop",
+    "freelancer",
+    "own transfer",
+    "csv"
+   ],
+   "example": {
+    "csv": "Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance\n05/04/2026,UPI/RAZORPAY SETTLEMENT/APR W1,R1,,185000.00,\n12/04/2026,UPI/PRIYA SHARMA/ORDER 112,R2,,4500.00,\n20/04/2026,UPI/RAZORPAY SETTLEMENT/APR W3,R3,,210000.00,\n02/05/2026,NEFT/RAMESH KUMAR/FAMILY,R4,,50000.00,\n15/05/2026,UPI/RAZORPAY SETTLEMENT/MAY,R5,,640000.00,\n18/05/2026,UPI/AMIT TRADERS/REFUND ORDER 98,R6,,3200.00,\n01/06/2026,IMPS/SELF/FROM HDFC SB,R7,,100000.00,\n10/06/2026,UPI/RAZORPAY SETTLEMENT/JUN,R8,,720000.00,\n22/06/2026,NEFT/XYZ FINANCE/LOAN DISB,R9,,300000.00,\n05/07/2026,UPI/RAZORPAY SETTLEMENT/JUL,R10,,690000.00,\n19/07/2026,UPI/NEHA GUPTA/PAYMENT,R11,,75000.00,\n30/07/2026,UPI/GROCERY MART,R12,2400.00,,",
+    "me": "SELF",
+    "kind": "goods",
+    "state": "MH"
+   },
+   "empty": "Choose your statement CSV, paste it, or try the example."
   },
   {
    "slug": "business-cash-flow-planner",
@@ -5309,6 +5399,31 @@
     "st": "n"
    },
    "empty": "Pick an answer to each question above."
+  },
+  {
+   "slug": "refund-adjusted-against-demand",
+   "name": "Refund adjusted against an old demand",
+   "group": "filing",
+   "blurb": "Refund cut for an old demand? See whether to agree or disagree, what is left, the evidence to gather and a reply draft.",
+   "url": "https://manishpolidas.github.io/taxbachat/refund-adjusted-against-demand/",
+   "keywords": [
+    "refund adjusted against demand",
+    "section 245 intimation",
+    "section 438",
+    "refund set off",
+    "outstanding demand",
+    "refund less than expected",
+    "response to outstanding demand",
+    "disagree with demand"
+   ],
+   "example": {
+    "stage": "proposed",
+    "refund": "25000",
+    "demand": "18000",
+    "demyear": "2021-22",
+    "status": "paid"
+   },
+   "empty": "Enter the refund and the old demand, then pick what you know about it."
   },
   {
    "slug": "salary-arrears-relief-calculator",
@@ -8783,6 +8898,30 @@
    "empty": "Enter the date of death and the income up to that date."
   },
   {
+   "slug": "year-end-31-march-planner",
+   "name": "Year-end planner, 31 March",
+   "group": "tax",
+   "blurb": "January to March: pick your regime, your income and what is done. Get only the dated actions that apply to you, as a list to print and a calendar file.",
+   "url": "https://manishpolidas.github.io/taxbachat/year-end-31-march-planner/",
+   "keywords": [
+    "31 march tax planner",
+    "year end tax checklist",
+    "before 31 march",
+    "advance tax 15 march",
+    "investment proof deadline",
+    "revised return deadline",
+    "tax deadlines january to march",
+    "tax calendar ics"
+   ],
+   "example": {
+    "regime": "old",
+    "sal": "true",
+    "cg": "true",
+    "oth": "true"
+   },
+   "empty": "Choose your regime and tick your income to see your dated actions."
+  },
+  {
    "slug": "family-emergency-tax-file",
    "name": "Family emergency tax file",
    "group": "family",
@@ -8865,6 +9004,38 @@
     "salary": "3000000"
    },
    "empty": "Add your vests to see the tax."
+  },
+  {
+   "slug": "unclaimed-money-checklist",
+   "name": "Unclaimed money checklist",
+   "group": "family",
+   "blurb": "A parent’s forgotten deposits, PF, shares, dividends or insurance: where to start, the papers to gather and the tax when the money comes.",
+   "url": "https://manishpolidas.github.io/taxbachat/unclaimed-money-checklist/",
+   "keywords": [
+    "unclaimed deposits",
+    "unclaimed money",
+    "parent old bank account",
+    "unclaimed dividend",
+    "unclaimed shares",
+    "iepf claim",
+    "unclaimed pf",
+    "unclaimed insurance",
+    "legal heir claim",
+    "deceased parent money",
+    "inheritance tax india",
+    "nominee claim"
+   ],
+   "example": {
+    "who": "parent",
+    "alive": "dead",
+    "nom": "none",
+    "will": "no",
+    "a_dep": "1",
+    "a_sh": "1",
+    "a_ins": "1",
+    "pap": "some"
+   },
+   "empty": "Choose at least one kind of money you think is there."
   },
   {
    "slug": "foreign-shares-tax-calculator",

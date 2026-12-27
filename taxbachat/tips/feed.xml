@@ -5,8 +5,17 @@
 <link rel="self" type="application/atom+xml" href="https://manishpolidas.github.io/taxbachat/tips/feed.xml"/>
 <link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/"/>
 <id>https://manishpolidas.github.io/taxbachat/tips/</id>
-<updated>2026-12-21T00:00:00+05:30</updated>
+<updated>2026-12-28T00:00:00+05:30</updated>
 <author><name>TaxBachat</name></author>
+<entry>
+<title>Savings account interest: ₹10,000 off</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/#tip-savings-80tta"/>
+<link rel="related" type="text/html" href="https://manishpolidas.github.io/taxbachat/savings-interest-80tta/"/>
+<id>https://manishpolidas.github.io/taxbachat/tips/week-2026-12-28</id>
+<updated>2026-12-28T00:00:00+05:30</updated>
+<published>2026-12-28T00:00:00+05:30</published>
+<summary type="text">In the old regime, up to ₹10,000 of savings account interest comes off income, unless you are a resident aged 60 or more. Fixed deposit interest does not count. Information, not advice.</summary>
+</entry>
 <entry>
 <title>Education loan interest has no cap</title>
 <link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/#tip-education-loan"/>
@@ -69,14 +78,5 @@
 <updated>2026-11-09T00:00:00+05:30</updated>
 <published>2026-11-09T00:00:00+05:30</published>
 <summary type="text">Pay a fair rent that really moves to them, and they report it as their income. Then you can claim HRA. Information, not advice.</summary>
-</entry>
-<entry>
-<title>Pay rent? Part of your HRA may be tax-free</title>
-<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/#tip-hra-rent"/>
-<link rel="related" type="text/html" href="https://manishpolidas.github.io/taxbachat/hra-exemption/"/>
-<id>https://manishpolidas.github.io/taxbachat/tips/week-2026-11-02</id>
-<updated>2026-11-02T00:00:00+05:30</updated>
-<published>2026-11-02T00:00:00+05:30</published>
-<summary type="text">In the old regime, the least of your HRA, rent minus 10% of salary, and 50% (eight big cities) or 40% of salary is exempt. Keep rent receipts. Information, not advice.</summary>
 </entry>
 </feed>

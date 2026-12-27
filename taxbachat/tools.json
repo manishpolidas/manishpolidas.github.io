@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 426,
+ "count": 436,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2075,6 +2075,31 @@
    "empty": "Add a payer and the dividend to see the tax."
   },
   {
+   "slug": "eps-pension-calculator",
+   "name": "EPS pension calculator",
+   "group": "schemes",
+   "blurb": "How much monthly pension your PF job will give you, what you lose by starting early, and what happens with less than 10 years.",
+   "url": "https://manishpolidas.github.io/taxbachat/eps-pension-calculator/",
+   "keywords": [
+    "eps pension",
+    "pf pension",
+    "employees pension scheme",
+    "eps 95",
+    "eps 2026",
+    "early pension at 50",
+    "pension after 10 years",
+    "pensionable salary",
+    "eps withdrawal",
+    "pension kitni milegi"
+   ],
+   "example": {
+    "yrs": "20",
+    "wage": "15000",
+    "start": "58"
+   },
+   "empty": "Enter your years in the pension scheme and your average basic pay."
+  },
+  {
    "slug": "march-tax-saver",
    "name": "Last-minute tax saver before 31 March",
    "group": "salary",
@@ -2720,6 +2745,37 @@
    "empty": "Enter your CTC and the hike to see what you keep."
   },
   {
+   "slug": "statutory-bonus-calculator",
+   "name": "Statutory bonus calculator",
+   "group": "salary",
+   "blurb": "The least and most yearly bonus the wages law gives you, from your pay and days worked, and the date it must be paid by.",
+   "url": "https://manishpolidas.github.io/taxbachat/statutory-bonus-calculator/",
+   "keywords": [
+    "statutory bonus",
+    "diwali bonus",
+    "bonus calculator",
+    "8.33 bonus",
+    "minimum bonus",
+    "payment of bonus act",
+    "yearly bonus",
+    "annual bonus",
+    "puja bonus",
+    "bonus eligibility",
+    "bonus kitna milega",
+    "code on wages bonus"
+   ],
+   "example": {
+    "place": "firm",
+    "year": "2025-26",
+    "basic": "12000",
+    "total": "20000",
+    "days": "300",
+    "full": "300",
+    "rate": "10"
+   },
+   "empty": "Enter your basic pay and DA for one month."
+  },
+  {
    "slug": "compare-job-offers",
    "name": "Compare job offers",
    "group": "salary",
@@ -2747,6 +2803,36 @@
     "regime": "new"
    },
    "empty": "Enter the fixed pay of two offers to compare them."
+  },
+  {
+   "slug": "overtime-and-per-day-salary-calculator",
+   "name": "Overtime and per-day salary calculator",
+   "group": "salary",
+   "blurb": "Overtime at twice your hourly pay, the cut for unpaid leave, and pay for part of a month, with the working.",
+   "url": "https://manishpolidas.github.io/taxbachat/overtime-and-per-day-salary-calculator/",
+   "keywords": [
+    "overtime",
+    "overtime pay",
+    "per day salary",
+    "one day salary",
+    "loss of pay",
+    "lop",
+    "leave deduction",
+    "salary cut",
+    "half day salary",
+    "part month salary",
+    "26 days or 30 days",
+    "overtime kitna banta hai",
+    "hourly pay"
+   ],
+   "example": {
+    "what": "ot",
+    "pay": "26000",
+    "basis": "26",
+    "normal": "8",
+    "hrs": "10"
+   },
+   "empty": "Enter your monthly pay."
   },
   {
    "slug": "rent-split-and-shared-expense-calculator",
@@ -5868,6 +5954,34 @@
     "age": "45"
    },
    "empty": "Enter the pension for the year."
+  },
+  {
+   "slug": "edli-death-insurance-calculator",
+   "name": "EDLI death insurance calculator",
+   "group": "family",
+   "blurb": "A PF member has died: how much insurance the family can claim, what else is due from PF, and the papers to collect.",
+   "url": "https://manishpolidas.github.io/taxbachat/edli-death-insurance-calculator/",
+   "keywords": [
+    "edli",
+    "pf death claim",
+    "pf insurance amount",
+    "employees deposit linked insurance",
+    "7 lakh insurance pf",
+    "pf member died",
+    "nominee pf claim",
+    "edli 2026",
+    "pf death insurance",
+    "form 20 pf"
+   ],
+   "example": {
+    "when": "now",
+    "job": "in",
+    "svc": "yes",
+    "wage": "12000",
+    "bal": "200000",
+    "pf": "300000"
+   },
+   "empty": "Choose when the death happened and add the pay or PF balance."
   },
   {
    "slug": "form-123-perquisite-statement-checker",
@@ -10200,6 +10314,37 @@
    "empty": "Enter the TDS they cut."
   },
   {
+   "slug": "online-fraud-money-back-checker",
+   "name": "Online fraud: will the bank pay me back?",
+   "group": "money",
+   "blurb": "Money taken by fraud? See what to do first, what the bank may have to return, the dates that matter and a draft complaint.",
+   "url": "https://manishpolidas.github.io/taxbachat/online-fraud-money-back-checker/",
+   "keywords": [
+    "online fraud refund",
+    "upi fraud money back",
+    "money cut by fraud",
+    "bank fraud complaint",
+    "1930",
+    "cyber crime complaint",
+    "otp fraud refund",
+    "unauthorised transaction",
+    "zero liability",
+    "rbi fraud compensation 25000",
+    "digital arrest",
+    "account se paise kat gaye"
+   ],
+   "example": {
+    "td": "2027-01-04",
+    "amt": "40000",
+    "how": "cred",
+    "ch": "upi",
+    "rd": "2027-01-05",
+    "cd": "2027-01-05",
+    "rec": "15000"
+   },
+   "empty": "Enter the date the money was taken, and how much."
+  },
+  {
    "slug": "wrongly-borne-tds-refund",
    "name": "Refund of TDS you bore yourself",
    "group": "business",
@@ -10372,6 +10517,36 @@
    "empty": "Enter the total income of the AOP or BOI to see its tax and each member’s share."
   },
   {
+   "slug": "cheque-bounce-timeline",
+   "name": "Cheque bounce: what to do by when",
+   "group": "money",
+   "blurb": "Cheque bounced? See the last date for the notice, the days allowed to pay and the last date for a complaint.",
+   "url": "https://manishpolidas.github.io/taxbachat/cheque-bounce-timeline/",
+   "keywords": [
+    "cheque bounce",
+    "check bounce",
+    "cheque bounce notice time limit",
+    "section 138",
+    "138 notice",
+    "dishonoured cheque",
+    "15 days notice",
+    "cheque return memo",
+    "cheque bounce case last date",
+    "cheque bounce ho gaya",
+    "insufficient funds cheque"
+   ],
+   "example": {
+    "side": "got",
+    "md": "2027-06-10",
+    "cd": "2027-06-01",
+    "why": "ins",
+    "ns": "2027-06-15",
+    "nr": "2027-06-18",
+    "del": "ok"
+   },
+   "empty": "Enter the date the bank told you the cheque was returned."
+  },
+  {
    "slug": "pro-scenario-compare",
    "name": "Compare your tax plan scenarios",
    "group": "salary",
@@ -10412,6 +10587,39 @@
     "sc2d80self": "25000"
    },
    "empty": "Enter your pay to see your scenarios."
+  },
+  {
+   "slug": "gold-loan-calculator",
+   "name": "Gold loan calculator",
+   "group": "money",
+   "blurb": "How much loan you can get on your gold, what you will repay, and how far the gold price can fall before there is trouble.",
+   "url": "https://manishpolidas.github.io/taxbachat/gold-loan-calculator/",
+   "keywords": [
+    "gold loan",
+    "loan on gold",
+    "gold loan per gram",
+    "gold loan ltv",
+    "gold loan interest",
+    "gold loan emi",
+    "bullet repayment gold loan",
+    "gold auction",
+    "sone par loan",
+    "sona girvi"
+   ],
+   "example": {
+    "kind": "jewel",
+    "grams": "20",
+    "carat": "22",
+    "price": "10000",
+    "basis": "same",
+    "way": "bullet",
+    "rate": "12",
+    "mon": "12",
+    "want": "125000",
+    "use": "home",
+    "comp": "s"
+   },
+   "empty": "Enter the weight of your gold, its price and the loan terms."
   },
   {
    "slug": "keyman-policy-receipt-tax-checker",
@@ -10493,6 +10701,34 @@
    ],
    "example": {},
    "empty": "Start by using any calculator: nothing is saved in this browser yet."
+  },
+  {
+   "slug": "pf-withdrawal-eligibility-checker",
+   "name": "PF withdrawal checker",
+   "group": "money",
+   "blurb": "How much PF you can take out now for illness, marriage, a house or job loss, and how much has to stay.",
+   "url": "https://manishpolidas.github.io/taxbachat/pf-withdrawal-eligibility-checker/",
+   "keywords": [
+    "pf withdrawal",
+    "epf withdrawal",
+    "pf advance",
+    "pf for marriage",
+    "pf for house",
+    "pf after leaving job",
+    "minimum balance",
+    "pf kaise nikale",
+    "pf kitna nikal sakte hain",
+    "epfo",
+    "partial withdrawal"
+   ],
+   "example": {
+    "pf_why": "wed",
+    "pf_svc": "36",
+    "pf_ee": "200000",
+    "pf_er": "100000",
+    "pf_need": "150000"
+   },
+   "empty": "Enter your months as a member and your PF balance."
   },
   {
    "slug": "startup-tax-holiday-planner",
@@ -10935,6 +11171,32 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "failed-transaction-compensation-calculator",
+   "name": "Failed UPI or ATM payment compensation calculator",
+   "group": "money",
+   "blurb": "Money debited but the payment failed? See when it must come back and the ₹100 a day due after that, with a letter to send.",
+   "url": "https://manishpolidas.github.io/taxbachat/failed-transaction-compensation-calculator/",
+   "keywords": [
+    "failed transaction",
+    "upi failed money debited",
+    "atm cash not dispensed",
+    "money debited not credited",
+    "100 rupees per day compensation",
+    "tat rbi",
+    "imps failed",
+    "upi refund kab aayega",
+    "atm se paisa nahi nikla",
+    "paisa kat gaya"
+   ],
+   "example": {
+    "kind": "upim",
+    "paid": "2026-12-10",
+    "back": "2026-12-20",
+    "amt": "2000"
+   },
+   "empty": "Enter the date of the payment that failed."
+  },
+  {
    "slug": "family-pension-tax-calculator",
    "name": "Family pension tax calculator",
    "group": "family",
@@ -11100,6 +11362,35 @@
     "rent": "60000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "retiree-monthly-income-planner",
+   "name": "Retiree monthly income planner",
+   "group": "money",
+   "blurb": "Split your retirement money your own way across SCSS, the post office, RBI bonds and FDs, and see each month’s income after tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/retiree-monthly-income-planner/",
+   "keywords": [
+    "monthly income after retirement",
+    "retirement income",
+    "invest 30 lakh monthly income",
+    "senior citizen monthly income",
+    "scss",
+    "pomis",
+    "post office monthly income",
+    "rbi bonds",
+    "pension from savings",
+    "retirement ke baad har mahine paisa"
+   ],
+   "example": {
+    "ri_corpus": "3000000",
+    "ri_age": "65",
+    "ri_scss": "1500000",
+    "ri_mis": "900000",
+    "ri_fd": "600000",
+    "ri_fdr": "7",
+    "ri_pen": "300000"
+   },
+   "empty": "Enter your money, your age and how you would split it."
   },
   {
    "slug": "tax-saver-fd-calculator",

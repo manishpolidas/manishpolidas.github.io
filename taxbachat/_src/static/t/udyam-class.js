@@ -34,7 +34,7 @@
       until = from;
       hint.push("You are now under both limits of the lower class. It counts from " + Q.words(from) + ", the 1 April after the change" + (chg ? "." : ", taking the change as this year."));
     }
-    if (!reg) hint.push("Not on Udyam yet? Registration is free, online, and needs no papers uploaded.");
+    if (!reg) hint.push("Not on Udyam yet? Registration is online. The 2020 rules charge no fee and need no papers uploaded.");
     else hint.push("Update your Udyam record with your latest income tax and GST returns each year.");
 
     var mse = eff <= 1, ask = "Ask first", yes = "Yes", nope = "No", need = "After you register";

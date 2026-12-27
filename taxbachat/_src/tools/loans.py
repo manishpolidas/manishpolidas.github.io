@@ -117,8 +117,8 @@ def _emi(ui):
             ("When the rate changes", ui.bullets([
                 "<b>Floating rates move.</b> Most home loans are linked to a benchmark such as the repo rate, so the rate "
                 "changes when the benchmark does.",
-                "<b>You choose how to absorb it.</b> Under the Reserve Bank's 2023 rules on floating-rate EMI loans, your "
-                "lender must let you choose a higher EMI, a longer tenure or a mix of both, and must not stretch the tenure "
+                "<b>You choose how to absorb it.</b> Under the Reserve Bank's rules on floating-rate EMI loans (made in 2023; we read the current "
+                "version for commercial banks only), your bank must let you choose a higher EMI, a longer tenure or a mix of both, and must not stretch the tenure "
                 "so far that the EMI stops covering the interest.",
                 "<b>A longer tenure costs more.</b> Keeping the EMI after a rise adds months at the end, and each extra "
                 "month is mostly interest. Use the section above to compare.",

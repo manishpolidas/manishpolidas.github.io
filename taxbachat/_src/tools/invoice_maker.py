@@ -143,7 +143,7 @@ def tools(ui):
              f"Income-tax Act, 2025). The {tool('msme-payment-tracker', 'MSME payment tracker')} has the details.</p>"),
             ("Questions", ui.faq([
                 ("Is anything I type sent anywhere?", "No. It is saved in this browser only. “Clear everything saved on "
-                 "this page” or “Start again” deletes it. Print or save the invoice as PDF to keep a copy."),
+                 "this page” or “Start again” deletes it. A version you saved by name stays in My TaxBachat until you delete it there. Print or save the invoice as PDF to keep a copy."),
                 ("Is this an official format?", "No. It is a plain invoice from what you enter. The Income Tax Department "
                  "and the GST portal do not issue this page."),
             ])),

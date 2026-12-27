@@ -81,18 +81,18 @@ def tools(ui):
                 "<b>Loans without security (micro and small).</b> Banks are told not to ask for security on loans up to ₹20 lakh sanctioned or renewed from 1 April 2026. The bank still "
                 "decides whether to lend.",
                 "<b>Priority sector lending (all three).</b> Your loan counts towards the bank’s target. It does not promise a loan or a lower rate.",
-                "<b>Government buying (micro and small).</b> Central ministries and public companies have a yearly target of 25% from micro and small units, with 3% within it from units owned by women.",
+                "<b>Government buying (micro and small).</b> Under a 2018 notification, central ministries and public companies have a yearly target of 25% from micro and small units, with 3% within it from units owned by women.",
                 "<b>Bills paid through TReDS (all three).</b> A 2026 law makes central public companies settle MSME bills on this platform. We could not find the date it starts."])),
             ("Moving up or down", ui.bullets([
                 "<b>Up:</b> crossing either limit moves you up. You keep the non-tax benefits of your old class for three years from the change.",
                 "<b>Down:</b> you must be under both limits. The lower class counts from the next 1 April.",
-                "Update your Udyam record every year. If you do not, your status can be suspended."])),
+                "Update your Udyam record every year. Under the 2020 Udyam rules, your status can be suspended if you do not. Check the portal for anything newer."])),
             ("Questions", ui.faq([
                 ("Which machines count?", "All your tangible business assets except land, buildings, furniture and fittings, as in your income tax return. The cost of pollution control, research "
                  "and safety equipment is left out. A new business with no return yet uses the bill price without GST."),
                 ("I have two businesses on one PAN.", "They count as one. Add the investment and turnover of both."),
                 ("I run a shop. Am I an MSME?", "Shops and wholesale traders can register, but only to count for priority sector lending. The payment rule and other benefits may not cover you."),
-                ("Does Udyam registration cost money?", "No. It is free on the government’s Udyam portal. Be careful of websites that ask for a fee."),
+                ("Does Udyam registration cost money?", "No. The 2020 Udyam rules set no fee on the government’s Udyam portal, and we found no later change. Be careful of websites that ask for a fee."),
                 ("Could these limits change?", "Yes. The law was amended in August 2026, but the limits are still set by a separate government notice. We found no newer one by 27 December 2026. "
                  "We read the limits on the Reserve Bank and Press Information Bureau sites, not in the 2025 Gazette notice itself."),
             ])),

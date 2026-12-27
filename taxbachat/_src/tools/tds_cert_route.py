@@ -71,6 +71,7 @@ def tools(ui):
         next=[("lower-tds-certificate-calculator", "You are paid? See if it is worth it, and what rate", "en"),
               ("foreign-remittance-paperwork-checker", "Paying someone abroad? The bank’s forms", "en"),
               ("dtaa-benefit-checker", "Does a tax treaty lower the TDS?"),
+              ("advance-ruling-eligibility-checker", "Tax itself unclear? Ask for an advance ruling", "en"),  # round-82 advance-ruling-eligibility-checker
               ("tcs-seller-ledger", "You are the seller? List your TCS", "en")],
         assume="The rate and the taxable share are your own figures. TDS is the amount times your rate, so include any surcharge and cess in the rate.",
         sections=[

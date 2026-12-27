@@ -1,0 +1,24 @@
+{
+ "page": "crypto-platform-reporting-preview/",
+ "fn": "crypto-platform-reporting-preview",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing entered", "in": {"rs": "in", "pl": "in", "cy": "2026"}, "expect": {"empty": true, "emptySub": "~Add your trades"}},
+  {"name": "No residence", "in": {"rs": "", "pl": "in", "cy": "2026", "tk_1": "buy", "tc_1": "BTC", "tv_1": 1000}, "expect": {"empty": true, "emptySub": "~Choose where"}},
+  {"name": "Resident, Indian platform: not named, still reports in full", "in": {"rs": "in", "pl": "in", "cy": "2026", "tk_1": "sell", "tc_1": "btc", "tv_1": 100000, "tf_1": 1000, "td_1": "2026-05-01"}, "expect": {"n.state": "no", "sub": "~You report every sale", "n.sig": "BTC:Sold for money:1:99000", "n.after": 100000}},
+  {"name": "Dual resident, Indian platform: reported, due 31 May 2027", "in": {"rs": "both", "pl": "in", "cy": "2026", "tk_1": "buy", "tc_1": "BTC", "tv_1": 100000, "tf_1": 1000}, "expect": {"n.state": "yes", "sub": "~31 May 2027", "n.sig": "BTC:Bought with money:1:100000", "html": "~no date"}},
+  {"name": "Abroad, foreign platform: may", "in": {"rs": "ab", "pl": "fo", "cy": "2026", "tk_1": "buy", "tc_1": "BTC", "tv_1": 1000}, "expect": {"n.state": "maybe"}},
+  {"name": "Resident, foreign platform", "in": {"rs": "in", "pl": "fo", "cy": "2026", "tk_1": "buy", "tc_1": "BTC", "tv_1": 1000}, "expect": {"n.state": "abroad", "next": "~foreign assets"}},
+  {"name": "Own wallet", "in": {"rs": "in", "pl": "no", "cy": "2026", "tk_1": "sell", "tc_1": "BTC", "tv_1": 1000}, "expect": {"n.state": "none"}},
+  {"name": "CSV: swap on both sides, private wallet twice, one bad line, rupee line and 2027 sale left out; tax-year gain 1,00,000 + 20,000, SOL loss of 10,000 not set off; 30% + 4% cess = 37,440", "in": {"rs": "in", "pl": "in", "cy": "2026", "csv": "Date,Type,Coin,Units,Value,Fee,Other coin,Cost\n10/02/2026,Buy,BTC,0.1,\"2,00,000\",400,,\n15/06/2026,Sell,BTC,0.05,300000,600,,200000\n01/08/2026,Swap,SOL,5,50000,,ETH,60000\n02/09/2026,Withdraw to private wallet,BTC,0.02,90000,,,\n03/09/2026,Foo,BTC,1,100,,,\n04/09/2026,Deposit,INR,,5000,,,\n05/01/2027,Sell,ETH,1,70000,,,50000"}, "expect": {"n.used": 4, "n.out": 1, "n.unread": 1, "n.gain": 120000, "n.tax": 37440, "n.after": 350000, "n.before": 0, "html": "~CSV line 6", "n.sig": "BTC:Bought with money:1:200000; BTC:Sold for money:1:299400; BTC:Transfers out:1:90000; BTC:Sent to private wallets:1:90000; ETH:Coins got in swaps:1:50000; SOL:Coins given in swaps:1:50000"}},
+  {"name": "Pair with a stablecoin is a swap; with INR a sale", "in": {"rs": "in", "pl": "in", "cy": "2026", "csv": "Date,Side,Pair,Qty,Total\n2026-05-01,sell,BTC/USDT,1,1000\n2026-05-02,buy,ETHINR,1,500"}, "expect": {"n.sig": "BTC:Coins given in swaps:1:1000; ETH:Bought with money:1:500; USDT:Coins got in swaps:1:1000", "notes": "~stablecoin"}},
+  {"name": "Dollar values are refused", "in": {"rs": "in", "pl": "in", "cy": "2026", "csv": "Date,Type,Coin,Value USD\n2026-05-01,Sell,BTC,1000"}, "expect": {"empty": true, "emptySub": "~rupees"}},
+  {"name": "No heading line", "in": {"rs": "in", "pl": "in", "cy": "2026", "csv": "2026-05-01,Sell,BTC,1000"}, "expect": {"empty": true, "emptySub": "~heading line"}},
+  {"name": "Statement within the fee matches; 10,000 lower does not", "in": {"rs": "in", "pl": "in", "cy": "2026", "tk_1": "sell", "tc_1": "BTC", "tv_1": 100000, "tf_1": 1000, "mc_1": "btc", "mk_1": "sell", "mv_1": 100000, "tk_2": "buy", "tc_2": "BTC", "tv_2": 50000, "mc_2": "BTC", "mk_2": "buy", "mv_2": 40000}, "expect": {"n.diffs": 1, "html": "~Amounts differ"}},
+  {"name": "One line on each side only", "in": {"rs": "in", "pl": "in", "cy": "2026", "tk_1": "sell", "tc_1": "BTC", "tv_1": 100000, "mc_1": "ETH", "mk_1": "sell", "mv_1": 100}, "expect": {"n.mine": 1, "n.theirs": 1, "n.diffs": 2}},
+  {"name": "January sale belongs to the earlier tax year", "in": {"rs": "in", "pl": "in", "cy": "2026", "tk_1": "sell", "tc_1": "BTC", "tv_1": 100000, "tx_1": 50000, "td_1": "2026-01-15"}, "expect": {"n.before": 100000, "n.after": 0, "n.gain": 0}},
+  {"name": "Same trade twice", "in": {"rs": "in", "pl": "in", "cy": "2026", "csv": "Date,Type,Coin,Value\n2026-05-01,Sell,BTC,1000\n2026-05-01,Sell,BTC,1000"}, "expect": {"n.dup": 1, "html": "~entered twice"}},
+  {"name": "A large payment has its own group, a small one is a transfer", "in": {"rs": "in", "pl": "in", "cy": "2026", "tk_1": "pay", "tc_1": "BTC", "tv_1": 6000000, "tk_2": "pays", "tc_2": "BTC", "tv_2": 1000}, "expect": {"n.sig": "BTC:Transfers out:1:1000; BTC:Large payments for goods:1:6000000"}},
+  {"name": "Coin name is escaped", "in": {"rs": "in", "pl": "in", "cy": "2026", "tk_1": "buy", "tc_1": "<b>x", "tv_1": 1000}, "expect": {"table.rows.0.cells.0": "&lt;B&gt;X"}}
+ ]
+}

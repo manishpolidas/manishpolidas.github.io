@@ -1,0 +1,28 @@
+{
+ "page": "advance-ruling-eligibility-checker/",
+ "fn": "advance-ruling-eligibility-checker",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "No residence", "in": {"ar": "", "aq": "own", "ag": "pl", "av": 1500000000, "ay": "new", "ap": "no", "af": "no", "ad": "no"}, "expect": {"empty": true}},
+  {"name": "No question", "in": {"ar": "nr", "aq": "", "ag": "pl", "av": 1500000000, "ay": "new", "ap": "no", "af": "no", "ad": "no"}, "expect": {"empty": true}},
+  {"name": "Status not sure", "in": {"ar": "ns", "aq": "own", "ag": "pl", "av": 1500000000, "ay": "new", "ap": "no", "af": "no", "ad": "no"}, "expect": {"n.state": "status"}},
+  {"name": "Non-resident, 150 crore: yes, 5 lakh; dates", "in": {"ar": "nr", "aq": "own", "ag": "pl", "av": 1500000000, "ay": "new", "ap": "no", "af": "no", "ad": "no", "aa": "2027-01-15"}, "expect": {"n.state": "yes", "n.route": "i", "n.fee": 500000, "rows.2.1": "14 Feb 2027", "rows.3.1": "15 Jul 2027"}},
+  {"name": "Resident on a non-resident's tax, under 100 crore: 2 lakh", "in": {"ar": "re", "aq": "oth", "ag": "pl", "av": 999999999, "ay": "new", "ap": "no", "af": "no", "ad": "no"}, "expect": {"n.state": "yes", "n.route": "ii", "n.fee": 200000}},
+  {"name": "Exactly 300 crore: 5 lakh", "in": {"ar": "nr", "aq": "own", "ag": "pl", "av": 3000000000, "ay": "new", "ap": "no", "af": "no", "ad": "no"}, "expect": {"n.fee": 500000}},
+  {"name": "Over 300 crore: 10 lakh", "in": {"ar": "nr", "aq": "own", "ag": "pl", "av": 3000000001, "ay": "new", "ap": "no", "af": "no", "ad": "no"}, "expect": {"n.fee": 1000000}},
+  {"name": "Resident's own tax, 100 crore: ask first", "in": {"ar": "re", "aq": "own", "ag": "pl", "av": 1000000000, "ay": "new", "ap": "no", "af": "no", "ad": "no"}, "expect": {"n.state": "ask", "n.route": "iii", "n.fee": 500000}},
+  {"name": "Resident's own tax, 50 crore: no", "in": {"ar": "re", "aq": "own", "ag": "pl", "av": 500000000, "ay": "new", "ap": "no", "af": "no", "ad": "no"}, "expect": {"n.state": "no", "n.fee": 0}},
+  {"name": "Resident's own tax, no value", "in": {"ar": "re", "aq": "own", "ag": "pl", "av": 0, "ay": "new", "ap": "no", "af": "no", "ad": "no"}, "expect": {"empty": true}},
+  {"name": "Non-resident, pending with officer: stops", "in": {"ar": "nr", "aq": "own", "ag": "pl", "av": 1500000000, "ay": "new", "ap": "tax", "af": "no", "ad": "no"}, "expect": {"n.state": "no", "n.stop": 1}},
+  {"name": "Resident's own tax, pending with officer: excepted", "in": {"ar": "re", "aq": "own", "ag": "pl", "av": 1500000000, "ay": "new", "ap": "tax", "af": "no", "ad": "no"}, "expect": {"n.state": "ask"}},
+  {"name": "Resident's own tax, pending in court: stops", "in": {"ar": "re", "aq": "own", "ag": "pl", "av": 1500000000, "ay": "new", "ap": "ct", "af": "no", "ad": "no"}, "expect": {"n.state": "no"}},
+  {"name": "Pending issue route: ask first, 10,000", "in": {"ar": "re", "aq": "iss", "ag": "pl", "av": 1500000000, "ay": "new", "ap": "tax", "af": "no", "ad": "no"}, "expect": {"n.state": "ask", "n.route": "iv", "n.fee": 10000}},
+  {"name": "Non-resident cannot use the pending issue route", "in": {"ar": "nr", "aq": "iss", "ag": "pl", "av": 1500000000, "ay": "new", "ap": "no", "af": "no", "ad": "no"}, "expect": {"n.state": "no", "n.route": ""}},
+  {"name": "GAAR, planned", "in": {"ar": "nr", "aq": "gar", "ag": "pl", "av": 1500000000, "ay": "new", "ap": "no", "af": "no", "ad": "no"}, "expect": {"n.state": "yes", "n.route": "v", "n.fee": 10000}},
+  {"name": "GAAR, done", "in": {"ar": "nr", "aq": "gar", "ag": "dn", "av": 1500000000, "ay": "new", "ap": "no", "af": "no", "ad": "no"}, "expect": {"n.state": "no"}},
+  {"name": "GAAR, may look like avoidance: ask first", "in": {"ar": "nr", "aq": "gar", "ag": "pl", "av": 1500000000, "ay": "new", "ap": "no", "af": "no", "ad": "yes"}, "expect": {"n.state": "ask"}},
+  {"name": "Market value and avoidance", "in": {"ar": "nr", "aq": "own", "ag": "pl", "av": 1500000000, "ay": "new", "ap": "no", "af": "yes", "ad": "yes"}, "expect": {"n.state": "no", "n.stop": 2}},
+  {"name": "Appeal, 60 days, older year", "in": {"ar": "nr", "aq": "own", "ag": "pl", "av": 1500000000, "ay": "old", "ap": "no", "af": "no", "ad": "no", "au": "2027-03-01"}, "expect": {"rows.2.1": "30 Apr 2027", "notes": "~1961 Act"}},
+  {"name": "Dates out of order", "in": {"ar": "nr", "aq": "own", "ag": "pl", "av": 1500000000, "ay": "new", "ap": "no", "af": "no", "ad": "no", "aa": "2027-03-01", "au": "2027-02-01"}, "expect": {"empty": true}}
+ ]
+}

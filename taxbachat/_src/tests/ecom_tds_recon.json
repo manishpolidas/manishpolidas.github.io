@@ -1,0 +1,22 @@
+{
+ "page": "ecommerce-seller-tds-reconciler/",
+ "fn": "ecommerce-seller-tds-reconciler",
+ "cases": [
+  {"name": "Nothing typed", "in": {"gs_1": 0, "td_1": 0, "gs_2": 0, "td_2": 0, "mon_1": "", "mon_2": "", "rt_1": 0, "rt_2": 0}, "expect": {"empty": true}},
+  {"name": "Individual with PAN, ₹3 lakh + ₹3.5 lakh = ₹6.5 lakh over ₹5 lakh: April expected ₹300 gross, ₹280 after returns; shown ₹280 matches. May ₹350 expected, shown ₹200: short ₹150",
+   "in": {"who": "ind", "pan": "y", "mon_1": "April 2026", "gs_1": 300000, "rt_1": 20000, "td_1": 280, "mon_2": "May 2026", "gs_2": 350000, "rt_2": 0, "td_2": 200},
+   "expect": {"n.expGross": 650, "n.expNet": 630, "n.shown": 480, "n.short": 150, "n.bad": 1, "n.exempt": 0, "verdict": "~₹150 short", "next": "~missing TDS chaser"}},
+  {"name": "Individual with PAN, ₹4 lakh in the year: exempt, nothing shown, matches",
+   "in": {"who": "ind", "pan": "y", "mon_1": "April 2026", "gs_1": 400000, "rt_1": 0, "td_1": 0, "mon_2": "", "gs_2": 0, "rt_2": 0, "td_2": 0},
+   "expect": {"n.exempt": 1, "n.bad": 0, "verdict": "~No TDS was due"}},
+  {"name": "Individual with PAN under ₹5 lakh but ₹400 deducted: flagged",
+   "in": {"who": "ind", "pan": "y", "mon_1": "April 2026", "gs_1": 400000, "rt_1": 0, "td_1": 400, "mon_2": "", "gs_2": 0, "rt_2": 0, "td_2": 0},
+   "expect": {"n.extra": 400, "n.bad": 1, "csv": "~Deducted though not due"}},
+  {"name": "Company: no threshold, ₹2 lakh = ₹200",
+   "in": {"who": "oth", "pan": "y", "mon_1": "April 2026", "gs_1": 200000, "rt_1": 0, "td_1": 200, "mon_2": "", "gs_2": 0, "rt_2": 0, "td_2": 0},
+   "expect": {"n.expGross": 200, "n.bad": 0, "verdict": "~matches"}},
+  {"name": "No PAN: 5% of ₹1 lakh = ₹5,000, no threshold; shown ₹100: short ₹4,900",
+   "in": {"who": "ind", "pan": "n", "mon_1": "April 2026", "gs_1": 100000, "rt_1": 0, "td_1": 100, "mon_2": "", "gs_2": 0, "rt_2": 0, "td_2": 0},
+   "expect": {"n.expGross": 5000, "n.short": 4900, "sub": "~no-PAN rate"}}
+ ]
+}

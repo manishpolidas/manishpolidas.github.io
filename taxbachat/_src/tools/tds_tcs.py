@@ -240,7 +240,9 @@ def tools(ui):
              "Ask a chartered accountant about anything unusual.</p>"),
         ],
         next=[("tds-late-interest-fee-calculator", "Interest and fee if TDS is deducted, deposited or reported late"), ("tds-deductor-ledger", "Keep a TDS ledger for the year"),
-              ("lower-tds-certificate-calculator", "Is a lower TDS certificate worth it?", "en")],  # round-65 lower-tds-certificate-calculator
+              ("lower-tds-certificate-calculator", "Is a lower TDS certificate worth it?", "en"),  # round-65 lower-tds-certificate-calculator
+              ("rent-to-nri-landlord-tds-calculator", "Paying rent to an NRI landlord?", "en"),  # round-71 rent-to-nri-landlord-tds-calculator
+              ("ecommerce-seller-tds-reconciler", "Marketplace seller? Check the 0.1% TDS", "en")],  # round-71 ecommerce-seller-tds-reconciler
         assume="Rates and limits for tax year 2026-27 (1 April 2026 to 31 March 2027), for payments to residents unless stated. Earlier payments are assumed to have been under the limit.",
         sources=SRC_TDS, verified=VERIFIED,
     )

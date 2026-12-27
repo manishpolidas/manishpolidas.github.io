@@ -325,6 +325,19 @@
     coopSlabs: [[1e4, 0.10], [2e4, 0.20], [Infinity, 0.30]]
   };
   // END round-64 amt-calculator
+  // BEGIN round-71 rent-to-nri-landlord-tds-calculator: TDS on a sum paid to a non-resident individual, tax year 2026-27.
+  // Income-tax Act, 2025, section 393(2) Table Sl. No. 17 (Gazette p. 407): "any other sum chargeable under the
+  // provisions of this Act, not being income chargeable under the head "Salaries"", paid to a non-resident, at "Rates
+  // in force". Finance Act, 2026, First Schedule, Part II, item 1(b)(i)(O), non-resident Indian, "on the whole of the
+  // other income 30%" (item 1(b)(ii)(N), any other non-resident person other than a company, also 30%); its surcharge
+  // Table: Sl. No. 1 (individual, HUF, not under section 202) 10% over ₹50 lakh, 15% over ₹1 crore, 25% over ₹2 crore,
+  // 37% over ₹5 crore, on the income paid or likely to be paid (= TB.tax.AMT.indSur); Sl. No. 2 (income taxed under
+  // section 202, the new regime) the same but "exceeds ₹ 20000000, at the rate of 25%" (cap202). Section 397(2)(b)(i)
+  // (Gazette p. 420): without a PAN, the higher of the rate in force or "20% in any other case" (noPan). Section
+  // 22(1)(a) (Gazette p. 47): "30% of the annual value" off house property income (hpStd, for the landlord's estimate).
+  // Cess: TB.tax.L.cess. Read by static/t/rent-nri-tds.js.
+  TB.tax.NR_TDS = { other: 0.30, sur: TB.tax.AMT.indSur, cap202: 0.25, noPan: 0.20, hpStd: 0.30 };
+  // END round-71 rent-to-nri-landlord-tds-calculator
   // BEGIN round-65 startup-tax-holiday-planner: the startup deduction, section 140 of the Income-tax Act, 2025 (old
   // 80-IAC). Section 140(1)-(2) (Gazette p. 172): 100% of the profit "for any three consecutive tax years out of ten
   // years beginning from the year in which the eligible start-up is incorporated"; section 140(16)(b) (pp. 174-175):

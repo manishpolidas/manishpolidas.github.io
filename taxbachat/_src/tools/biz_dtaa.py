@@ -253,6 +253,7 @@ def tools(ui):
         empty="Enter an amount to see the domestic rate, the treaty rate and the saving.",
         assume="Rates are before surcharge and cess, for the general case. A lower rate for companies, banks or large "
                "shareholdings is shown in the notes. Treaty rates are only as good as the treaty text: check it before relying on a row.",
+        next=[("nri-treaty-paper-pack", "Payer wants treaty papers? Check what is missing", "en")],  # round-78 nri-treaty-paper-pack
         related=["dtaa-relief-and-foreign-tax-credit", "nre-and-fcnr-interest", "foreign-tax-credit-on-rsus"],
         sections=[
             ("How a treaty lowers your tax", ui.steps([

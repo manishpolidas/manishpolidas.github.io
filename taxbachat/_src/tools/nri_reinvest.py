@@ -74,7 +74,8 @@ def tools(ui):
                  "gain": "1000000", "nwk_1": "dep", "nwd_1": f"{y0}-11-10", "nwc_1": "3000000"},
         empty="Enter the net sale price and the gain.",
         out_title="Your gain, exempt and taxable",
-        next=[("nri-special-regime-compare", "Special NRI rules or normal rules for the year?", "en"),
+        next=[("returning-nri-continue-concession", "Moving back? See if the NRI rate can continue", "en"),  # round-78 returning-nri-continue-concession
+              ("nri-special-regime-compare", "Special NRI rules or normal rules for the year?", "en"),
               ("nri-share-gain-currency-calculator", "Work out the gain in foreign currency first", "en"),
               ("reinvestment-deadline-tracker", "Selling a house or land instead? Those dates")],
         related=["nri-special-20-percent-regime"],

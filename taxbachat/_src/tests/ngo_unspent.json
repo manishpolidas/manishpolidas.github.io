@@ -1,0 +1,406 @@
+{
+ "page": "accumulate-unspent-ngo-income/",
+ "fn": "accumulate-unspent-ngo-income",
+ "today": "2026-12-27",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Nothing typed",
+   "in": {
+    "ty": "2026-27",
+    "reg": 0,
+    "app": 0,
+    "unr": 0,
+    "ry": "2027-28",
+    "nxt": 0,
+    "how": "mix",
+    "yrs": "5",
+    "ret": "aud",
+    "fd": "",
+    "old": 0,
+    "osp": 0,
+    "oend": "",
+    "chg": "same"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "The example: 85% of 50L = 42.5L, gap 12.5L; 2.5L not received + 5L next year = 7.5L Form 108; 5L Form 109; by 31 Oct 2027",
+   "in": {
+    "ty": "2026-27",
+    "reg": 5000000,
+    "app": 3000000,
+    "unr": 250000,
+    "ry": "2027-28",
+    "nxt": 500000,
+    "how": "mix",
+    "yrs": "5",
+    "ret": "aud",
+    "fd": "",
+    "old": 0,
+    "osp": 0,
+    "oend": "",
+    "chg": "same"
+   },
+   "expect": {
+    "n.need": 4250000,
+    "n.gap": 1250000,
+    "n.f108": 750000,
+    "n.f109": 500000,
+    "n.taxMissed": 375000,
+    "sub": "~31 October 2027",
+    "table": "~31 March 2029"
+   }
+  },
+  {
+   "name": "Audit report a month before 31 October: 30 September; safe date for five years 31 March 2031",
+   "in": {
+    "ty": "2026-27",
+    "reg": 5000000,
+    "app": 3000000,
+    "unr": 0,
+    "ry": "2027-28",
+    "nxt": 0,
+    "how": "mix",
+    "yrs": "5",
+    "ret": "aud",
+    "fd": "",
+    "old": 0,
+    "osp": 0,
+    "oend": "",
+    "chg": "same"
+   },
+   "expect": {
+    "n.f109": 1250000,
+    "table": "~30 September 2027",
+    "notes": "~31 March 2032"
+   }
+  },
+  {
+   "name": "Exactly 85% spent: no form",
+   "in": {
+    "ty": "2026-27",
+    "reg": 5000000,
+    "app": 4250000,
+    "unr": 0,
+    "ry": "2027-28",
+    "nxt": 0,
+    "how": "mix",
+    "yrs": "5",
+    "ret": "aud",
+    "fd": "",
+    "old": 0,
+    "osp": 0,
+    "oend": "",
+    "chg": "same"
+   },
+   "expect": {
+    "n.gap": 0,
+    "verdict": "~No form needed"
+   }
+  },
+  {
+   "name": "One rupee short: a gap of 1",
+   "in": {
+    "ty": "2026-27",
+    "reg": 5000000,
+    "app": 4249999,
+    "unr": 0,
+    "ry": "2027-28",
+    "nxt": 0,
+    "how": "mix",
+    "yrs": "5",
+    "ret": "aud",
+    "fd": "",
+    "old": 0,
+    "osp": 0,
+    "oend": "",
+    "chg": "same"
+   },
+   "expect": {
+    "n.gap": 1,
+    "n.f109": 1
+   }
+  },
+  {
+   "name": "All in Form 108, only 5L sure: 7.5L at risk, 30% = 2,25,000",
+   "in": {
+    "ty": "2026-27",
+    "reg": 5000000,
+    "app": 3000000,
+    "unr": 0,
+    "ry": "2027-28",
+    "nxt": 500000,
+    "how": "f108",
+    "yrs": "5",
+    "ret": "aud",
+    "fd": "",
+    "old": 0,
+    "osp": 0,
+    "oend": "",
+    "chg": "same"
+   },
+   "expect": {
+    "n.f108": 1250000,
+    "n.f109": 0,
+    "n.risk": 750000,
+    "hint": "~₹2,25,000"
+   }
+  },
+  {
+   "name": "All in Form 109",
+   "in": {
+    "ty": "2026-27",
+    "reg": 5000000,
+    "app": 3000000,
+    "unr": 250000,
+    "ry": "2027-28",
+    "nxt": 500000,
+    "how": "f109",
+    "yrs": "5",
+    "ret": "aud",
+    "fd": "",
+    "old": 0,
+    "osp": 0,
+    "oend": "",
+    "chg": "same"
+   },
+   "expect": {
+    "n.f108": 0,
+    "n.f109": 1250000,
+    "n.risk": 0
+   }
+  },
+  {
+   "name": "Can spend more than the gap: capped",
+   "in": {
+    "ty": "2026-27",
+    "reg": 5000000,
+    "app": 3000000,
+    "unr": 0,
+    "ry": "2027-28",
+    "nxt": 9000000,
+    "how": "mix",
+    "yrs": "5",
+    "ret": "aud",
+    "fd": "",
+    "old": 0,
+    "osp": 0,
+    "oend": "",
+    "chg": "same"
+   },
+   "expect": {
+    "n.f108": 1250000,
+    "n.f109": 0,
+    "notes": "~Only the gap"
+   }
+  },
+  {
+   "name": "Filed on the due date: in time",
+   "in": {
+    "ty": "2026-27",
+    "reg": 5000000,
+    "app": 3000000,
+    "unr": 0,
+    "ry": "2027-28",
+    "nxt": 0,
+    "how": "mix",
+    "yrs": "5",
+    "ret": "aud",
+    "fd": "2027-10-31",
+    "old": 0,
+    "osp": 0,
+    "oend": "",
+    "chg": "same"
+   },
+   "expect": {
+    "n.late": 0
+   }
+  },
+  {
+   "name": "Filed a day after: late",
+   "in": {
+    "ty": "2026-27",
+    "reg": 5000000,
+    "app": 3000000,
+    "unr": 0,
+    "ry": "2027-28",
+    "nxt": 0,
+    "how": "mix",
+    "yrs": "5",
+    "ret": "aud",
+    "fd": "2027-11-01",
+    "old": 0,
+    "osp": 0,
+    "oend": "",
+    "chg": "same"
+   },
+   "expect": {
+    "n.late": 1,
+    "verdict": "~Too late"
+   }
+  },
+  {
+   "name": "No audit, no business: 31 July; no audit report row",
+   "in": {
+    "ty": "2026-27",
+    "reg": 5000000,
+    "app": 3000000,
+    "unr": 0,
+    "ry": "2027-28",
+    "nxt": 0,
+    "how": "mix",
+    "yrs": "5",
+    "ret": "oth",
+    "fd": "2027-08-01",
+    "old": 0,
+    "osp": 0,
+    "oend": "",
+    "chg": "same"
+   },
+   "expect": {
+    "n.late": 1,
+    "sub": "~31 July 2027"
+   }
+  },
+  {
+   "name": "No audit, business: 31 August (Finance Act 2026)",
+   "in": {
+    "ty": "2026-27",
+    "reg": 5000000,
+    "app": 3000000,
+    "unr": 0,
+    "ry": "2027-28",
+    "nxt": 0,
+    "how": "mix",
+    "yrs": "5",
+    "ret": "biz",
+    "fd": "",
+    "old": 0,
+    "osp": 0,
+    "oend": "",
+    "chg": "same"
+   },
+   "expect": {
+    "sub": "~31 August 2027"
+   }
+  },
+  {
+   "name": "Transfer pricing: 30 November, audit report 31 October",
+   "in": {
+    "ty": "2026-27",
+    "reg": 5000000,
+    "app": 3000000,
+    "unr": 0,
+    "ry": "2027-28",
+    "nxt": 0,
+    "how": "mix",
+    "yrs": "5",
+    "ret": "tp",
+    "fd": "",
+    "old": 0,
+    "osp": 0,
+    "oend": "",
+    "chg": "same"
+   },
+   "expect": {
+    "sub": "~30 November 2027",
+    "table": "~31 October 2027"
+   }
+  },
+  {
+   "name": "Earlier money only, 10L less 4L = 6L, 30% = 1.8L, new purpose: Form 110",
+   "in": {
+    "ty": "2026-27",
+    "reg": 0,
+    "app": 0,
+    "unr": 0,
+    "ry": "2027-28",
+    "nxt": 0,
+    "how": "mix",
+    "yrs": "5",
+    "ret": "aud",
+    "fd": "",
+    "old": 1000000,
+    "osp": 400000,
+    "oend": "2029-03-31",
+    "chg": "new"
+   },
+   "expect": {
+    "n.oldLeft": 600000,
+    "n.oldTax": 180000,
+    "sub": "~Form 110"
+   }
+  },
+  {
+   "name": "Earlier money, period over yesterday",
+   "in": {
+    "ty": "2026-27",
+    "reg": 0,
+    "app": 0,
+    "unr": 0,
+    "ry": "2027-28",
+    "nxt": 0,
+    "how": "mix",
+    "yrs": "5",
+    "ret": "aud",
+    "fd": "",
+    "old": 1000000,
+    "osp": 400000,
+    "oend": "2026-12-26",
+    "chg": "same"
+   },
+   "expect": {
+    "verdict": "~not spent in time"
+   }
+  },
+  {
+   "name": "Earlier money, period ends today: still open",
+   "in": {
+    "ty": "2026-27",
+    "reg": 0,
+    "app": 0,
+    "unr": 0,
+    "ry": "2027-28",
+    "nxt": 0,
+    "how": "mix",
+    "yrs": "5",
+    "ret": "aud",
+    "fd": "",
+    "old": 1000000,
+    "osp": 0,
+    "oend": "2026-12-27",
+    "chg": "same"
+   },
+   "expect": {
+    "verdict": "~still to be spent"
+   }
+  },
+  {
+   "name": "Earlier money all spent",
+   "in": {
+    "ty": "2026-27",
+    "reg": 0,
+    "app": 0,
+    "unr": 0,
+    "ry": "2027-28",
+    "nxt": 0,
+    "how": "mix",
+    "yrs": "5",
+    "ret": "aud",
+    "fd": "",
+    "old": 1000000,
+    "osp": 1000000,
+    "oend": "",
+    "chg": "same"
+   },
+   "expect": {
+    "n.oldLeft": 0,
+    "n.oldTax": 0,
+    "verdict": "~Nothing left"
+   }
+  }
+ ]
+}

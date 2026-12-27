@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 281,
+ "count": 290,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2810,6 +2810,40 @@
    "empty": "Enter your yearly salary to see the 12 months."
   },
   {
+   "slug": "proof-gap-rescue",
+   "name": "Proof-gap rescue",
+   "group": "salary",
+   "blurb": "Declared more than you invested? See the extra TDS on each payslip left, your take-home, and what you can still buy before 31 March.",
+   "url": "https://manishpolidas.github.io/taxbachat/proof-gap-rescue/",
+   "keywords": [
+    "investment proof",
+    "proof submission",
+    "declared vs actual",
+    "tds jump january",
+    "form 12bb proof",
+    "missed proof deadline",
+    "80c gap",
+    "rent receipts",
+    "claim in return",
+    "take-home march"
+   ],
+   "example": {
+    "salary": "1800000",
+    "age": "32",
+    "epf": "86400",
+    "d_c80": "63600",
+    "p_c80": "20000",
+    "d_nps": "50000",
+    "d_d80": "25000",
+    "p_d80": "25000",
+    "d_hra": "180000",
+    "tds": "150000",
+    "months": "3",
+    "net": "110000"
+   },
+   "empty": "Enter your gross salary and what you declared to see the gap."
+  },
+  {
    "slug": "salary-tds-other-credits-form-122",
    "name": "Salary TDS with Form 122: other income, loss and TCS",
    "group": "salary",
@@ -5336,6 +5370,38 @@
    "empty": "Add a fee you received to see what to set aside."
   },
   {
+   "slug": "name-mismatch-checker",
+   "name": "Name mismatch checker",
+   "group": "money",
+   "blurb": "Compare your name, date of birth and father’s name on PAN, Aadhaar, bank, EPF and Form 16 letter by letter, and see which to correct first.",
+   "url": "https://manishpolidas.github.io/taxbachat/name-mismatch-checker/",
+   "keywords": [
+    "name mismatch pan aadhaar",
+    "pan aadhaar name different",
+    "dob mismatch",
+    "name mismatch epf",
+    "name mismatch bank pan",
+    "form 16 name wrong",
+    "spelling mistake pan",
+    "initials in pan",
+    "pan aadhaar link failed name",
+    "father name mismatch"
+   ],
+   "example": {
+    "pan_n": "RAJESH K SHARMA",
+    "pan_d": "05/08/1990",
+    "pan_f": "SURESH SHARMA",
+    "aad_n": "Rajesh Kumar Sharma",
+    "aad_d": "05-08-1990",
+    "bank_n": "RAJESH KUMAR SHARMA",
+    "bank_d": "05/08/1990",
+    "epf_n": "RAJESH KUMAR SHARMA",
+    "epf_d": "08/05/1990",
+    "f16_n": "Rajesh Kumar Sarma"
+   },
+   "empty": "Fill the name or date of birth from at least two documents."
+  },
+  {
    "slug": "pan-quoting-checker",
    "name": "PAN quoting checker: PAN, Form 97 or a PAN application",
    "group": "money",
@@ -5601,6 +5667,40 @@
     "months": "24"
    },
    "empty": "Enter the amount lent to see the note."
+  },
+  {
+   "slug": "freelancer-invoice-maker",
+   "name": "Freelancer invoice maker",
+   "group": "business",
+   "blurb": "Make a printable invoice with the GST split into CGST and SGST or IGST, the TDS your client will cut, and a tracker of invoices still unpaid.",
+   "url": "https://manishpolidas.github.io/taxbachat/freelancer-invoice-maker/",
+   "keywords": [
+    "freelancer invoice",
+    "invoice maker",
+    "gst invoice format",
+    "cgst sgst igst invoice",
+    "invoice with tds",
+    "consultant invoice",
+    "export invoice lut",
+    "unpaid invoices",
+    "invoice generator india",
+    "bill of supply"
+   ],
+   "example": {
+    "me": "Asha Rao Design",
+    "reg": "y",
+    "mys": "KA",
+    "cl": "Acme Pvt Ltd",
+    "pos": "WB",
+    "tds": "prof",
+    "no": "INV-008",
+    "idt": "2026-06-01",
+    "due": "15",
+    "ds_1": "Website design",
+    "am_1": "60000",
+    "rt_1": "18"
+   },
+   "empty": "Enter an item and its amount to make the invoice."
   },
   {
    "slug": "gst-due-dates",
@@ -5901,6 +6001,33 @@
    "empty": "Enter your pay to see your plan."
   },
   {
+   "slug": "hra-proof-reconciler",
+   "name": "HRA proof reconciler",
+   "group": "salary",
+   "blurb": "Match your rent to your bank statement month by month: missing debits, cash months, receipts and landlord PAN, with a proof checklist.",
+   "url": "https://manishpolidas.github.io/taxbachat/hra-proof-reconciler/",
+   "keywords": [
+    "hra proof",
+    "rent proof",
+    "rent receipts",
+    "bank statement",
+    "landlord pan",
+    "hra claim",
+    "form 124",
+    "rent paid in cash",
+    "hra documents",
+    "employer proof submission"
+   ],
+   "example": {
+    "rent": "24000",
+    "kw": "RAVI KUMAR",
+    "pay": "mix",
+    "rcpt": "pick",
+    "csv": "Txn Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance\n02/04/2026,NEFT-ACME TECH PVT LTD-SALARY APR,N123,,96412.00,118402.00\n05/04/2026,UPI-RAVI KUMAR-RENT APR,U01,24000.00,,94402.00\n04/05/2026,UPI-RAVI KUMAR-RENT MAY,U02,24000.00,,70402.00\n12/05/2026,ATM WDL MG ROAD,A11,8000.00,,62402.00\n06/06/2026,UPI-RAVI KUMAR-RENT JUN,U03,24000.00,,38402.00\n05/08/2026,UPI-RAVI KUMAR-RENT AUG,U05,12000.00,,26402.00\n03/09/2026,UPI-RAVI KUMAR-RENT SEP,U06,24000.00,,2402.00"
+   },
+   "empty": "Enter your monthly rent, then choose your bank statement CSV or paste it, or try the example."
+  },
+  {
    "slug": "high-value-transaction-report-checker",
    "name": "High-value transaction report checker",
    "group": "filing",
@@ -5967,6 +6094,44 @@
     "tax_3": "62400"
    },
    "empty": "Add the income from at least one return."
+  },
+  {
+   "slug": "lrs-tcs-tracker",
+   "name": "LRS TCS tracker",
+   "group": "money",
+   "blurb": "List each foreign remittance across your banks: the running total against the LRS limit, the TCS expected, what each bank charged, and the TCS to claim in your return.",
+   "url": "https://manishpolidas.github.io/taxbachat/lrs-tcs-tracker/",
+   "keywords": [
+    "lrs tracker",
+    "tcs on foreign remittance",
+    "liberalised remittance scheme tcs",
+    "10 lakh lrs limit",
+    "tcs multiple banks",
+    "tcs charged wrong",
+    "claim tcs in itr",
+    "foreign remittance tracker",
+    "section 394",
+    "206c(1g)"
+   ],
+   "example": {
+    "pan": "y",
+    "dt_1": "2026-05-10",
+    "pu_1": "edu",
+    "bk_1": "Bank A",
+    "amt_1": "800000",
+    "tcs_1": "0",
+    "dt_2": "2026-08-20",
+    "pu_2": "edu",
+    "bk_2": "Bank A",
+    "amt_2": "600000",
+    "tcs_2": "8000",
+    "dt_3": "2026-11-02",
+    "pu_3": "fam",
+    "bk_3": "Bank B",
+    "amt_3": "300000",
+    "tcs_3": "0"
+   },
+   "empty": "Add a remittance: the date, the bank and the amount sent."
   },
   {
    "slug": "leaving-india-tax-clearance-checker",
@@ -6951,6 +7116,37 @@
    "empty": "Enter your age and retirement age to see your plan."
   },
   {
+   "slug": "salary-credit-reconciler",
+   "name": "Salary credit reconciler",
+   "group": "filing",
+   "blurb": "Match the salary credits in your bank statement CSV with your payslips and Form 16, month by month, with the likely reason for each gap.",
+   "url": "https://manishpolidas.github.io/taxbachat/salary-credit-reconciler/",
+   "keywords": [
+    "salary credit",
+    "bank statement",
+    "payslip",
+    "net pay",
+    "form 16",
+    "form 130",
+    "reconcile salary",
+    "arrears",
+    "reimbursement",
+    "two employers",
+    "salary mismatch",
+    "csv"
+   ],
+   "example": {
+    "csv": "Txn Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance\n30/04/2026,NEFT-ACME TECH PVT LTD-SALARY APR,R1,,96412.00,\n30/05/2026,NEFT-ACME TECH PVT LTD-SALARY MAY,R2,,96412.00,\n30/06/2026,NEFT-ACME TECH PVT LTD-SALARY JUN,R3,,96412.00,\n31/07/2026,NEFT-ACME TECH PVT LTD-SALARY JUL,R4,,96412.00,\n31/08/2026,NEFT-ACME TECH PVT LTD-SALARY AUG,R5,,96412.00,\n30/09/2026,SB INT.PD 01-07-2026 TO 30-09-2026,R6,,1840.00,\n02/10/2026,NEFT-ACME TECH PVT LTD-SALARY SEP,R7,,96412.00,\n31/10/2026,NEFT-ACME TECH PVT LTD-SALARY OCT,R8,,96412.00,\n30/11/2026,NEFT-ACME TECH PVT LTD-SALARY NOV,R9,,96412.00,\n30/11/2026,NEFT-ACME TECH PVT LTD-ARREARS,R10,,25000.00,\n31/12/2026,NEFT-ACME TECH PVT LTD-SALARY DEC,R11,,96412.00,\n31/12/2026,NEFT-ACME TECH PVT LTD-REIMB TRAVEL,R12,,8000.00,\n31/01/2027,NEFT-ACME TECH PVT LTD-SALARY JAN,R13,,96412.00,\n28/02/2027,NEFT-ACME TECH PVT LTD-SALARY FEB,R14,,91412.00,\n31/03/2027,NEFT-ACME TECH PVT LTD-SALARY MAR,R15,,96412.00,",
+    "emp": "ACME",
+    "net": "96412",
+    "netx": "Feb 91,412",
+    "f16g": "1500000",
+    "f16t": "200000",
+    "f16d": "148056"
+   },
+   "empty": "Choose your statement CSV, paste it, or try the example."
+  },
+  {
    "slug": "pro-scenario-compare",
    "name": "Compare your tax plan scenarios",
    "group": "salary",
@@ -7022,6 +7218,29 @@
    "empty": "Enter the company’s total income and the net profit in its accounts."
   },
   {
+   "slug": "my-saved-data",
+   "name": "My saved data",
+   "group": "filing",
+   "blurb": "See everything TaxBachat keeps in this browser, how big each item is and what it is. Export, import or erase it.",
+   "url": "https://manishpolidas.github.io/taxbachat/my-saved-data/",
+   "keywords": [
+    "saved data",
+    "local storage",
+    "localstorage",
+    "privacy",
+    "erase",
+    "delete my data",
+    "export",
+    "backup",
+    "import",
+    "restore",
+    "clear data",
+    "what do you store"
+   ],
+   "example": {},
+   "empty": "Start by using any calculator: nothing is saved in this browser yet."
+  },
+  {
    "slug": "startup-tax-holiday-planner",
    "name": "Startup tax holiday planner",
    "group": "business",
@@ -7053,6 +7272,37 @@
     "p2031": "50000000"
    },
    "empty": "Enter the expected profit for each tax year."
+  },
+  {
+   "slug": "strange-entry-on-my-pan",
+   "name": "Strange entry on my PAN",
+   "group": "filing",
+   "blurb": "An AIS entry that isn’t yours? See if it is a duplicate, a wrong year, a joint holder’s, a wrong value or possible PAN misuse, with the proof to gather and feedback wording.",
+   "url": "https://manishpolidas.github.io/taxbachat/strange-entry-on-my-pan/",
+   "keywords": [
+    "ais entry not mine",
+    "wrong entry in ais",
+    "ais feedback",
+    "unknown transaction in ais",
+    "pan misuse",
+    "someone using my pan",
+    "duplicate entry in ais",
+    "ais wrong year",
+    "joint account ais",
+    "ais value wrong",
+    "sft entry wrong",
+    "form 26as wrong entry"
+   ],
+   "example": {
+    "line": "Interest from deposit | XYZ Bank | MUMX01234C | 84,500",
+    "kind": "int",
+    "src": "XYZ Bank",
+    "rel": "no",
+    "yr": "same",
+    "joint": "no",
+    "w_more": "1"
+   },
+   "empty": "Enter the amount the AIS shows, or paste the AIS line."
   },
   {
    "slug": "pro-plan-tracker",
@@ -7259,6 +7509,30 @@
     "state": "MH"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "proof-file-shrinker",
+   "name": "Proof file shrinker",
+   "group": "filing",
+   "blurb": "Shrink photos of rent receipts and investment proofs and join them into one small PDF for your employer or the portal. Nothing is uploaded.",
+   "url": "https://manishpolidas.github.io/taxbachat/proof-file-shrinker/",
+   "keywords": [
+    "compress",
+    "reduce size",
+    "kb",
+    "pdf",
+    "jpg to pdf",
+    "image to pdf",
+    "proof",
+    "rent receipt",
+    "investment proof",
+    "upload limit",
+    "file too large",
+    "resize photo",
+    "combine images"
+   ],
+   "example": {},
+   "empty": "Add photos or scans of your proofs, or try the made-up receipts."
   },
   {
    "slug": "rent-to-parents-calculator",

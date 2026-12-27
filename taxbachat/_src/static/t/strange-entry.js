@@ -86,8 +86,8 @@
     if (L.tan) o.rows.push(["TAN in the pasted line", esc(L.tan)]);
     o.html = "<p><b>Proof to gather</b></p>" + ul(ev) +
       "<p><b>Feedback wording to adapt</b> (fill the brackets, keep it short)</p><textarea id=\"se-fb\" class=\"se-m\" readonly>" + esc(fb) + "</textarea>" +
-      '<p class="se-k"><button type="button" class="btn ghost small" data-copy-from="se-fb">Copy</button></p>' +
-      "<p><b>Next steps</b></p>" + ul(steps);
+      '<p class="se-k"><button type="button" class="btn ghost small" data-copy-from="se-fb">Copy</button></p>';
+    o.next = '<div class="nx"><p><b>Next steps</b></p>' + ul(steps) + "</div>";
     o.notes = ["On the portal pick the feedback option closest to “" + NAME[c] + "”; the portal’s names may differ."];
     if (L.pan) o.notes.push("Your pasted line had a PAN in it. It was not shown or kept.");
     o.share = "AIS entry: most likely " + NAME[c];

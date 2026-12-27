@@ -9,8 +9,8 @@
    "gz": 94208
   },
   "calculators/index.html": {
-   "raw": 235520,
-   "gz": 61440
+   "raw": 242688,
+   "gz": 64512
   },
   "tax-saving-plan/index.html": {
    "raw": 195584,
@@ -37,8 +37,8 @@
    "gz": 28672
   },
   "whats-new/index.html": {
-   "raw": 107520,
-   "gz": 31744
+   "raw": 110592,
+   "gz": 32768
   },
   "hi/form-16-reader/index.html": {
    "raw": 106496,
@@ -307,8 +307,8 @@
    "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
   },
   "calculators/": {
-   "raw": 297984,
-   "gz": 82944,
+   "raw": 305152,
+   "gz": 86016,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
   "hi/additional-depreciation-on-new-machinery/": {
@@ -1073,11 +1073,11 @@
   },
   "hi/tds-reconciliation/": {
    "raw": 924672,
-   "gz": 222208,
+   "gz": 223232,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/tds-rest-of-year-calculator/": {
-   "raw": 880640,
+   "raw": 881664,
    "gz": 206848,
    "why": "set by --update: say why this page is heavier than its class"
   },

@@ -27,7 +27,7 @@ TDS_MONTH = 50000       # section 393(1) Table item 2(i): rent for a month above
 RULES = ("Income-tax Rules, 2026, rule 205(2), Table Sl. No. 1 (landlord’s name, address and PAN where rent paid in the "
          "tax year exceeds ₹1 lakh), on the e-filing portal", "https://www.incometax.gov.in/iec/foportal/")
 ACT = ("Income-tax Act, 2025 (Gazette of India, 21 August 2025), section 393(1) Table item 2(i), page 399: rent "
-       "threshold ₹50,000 for a month or part of a month", "https://www.incometax.gov.in/iec/foportal/")
+       "threshold ₹50,000 for a month or part of a month", "https://egazette.gov.in/WriteReadData/2025/265620.pdf")
 
 CSS = (".hp-t{width:100%;border-collapse:collapse;font-size:.92em}.hp-t td,.hp-t th{padding:4px 6px;border-bottom:1px solid "
        "var(--line,#ddd);text-align:start;vertical-align:top}.hp-t td.n{text-align:end;white-space:nowrap}"

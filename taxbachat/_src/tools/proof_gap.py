@@ -24,7 +24,7 @@ EFILE = ("e-Filing portal: salaried individuals, deductions you can claim in you
 # key, label, what counts as proof
 ITEMS = [
     ("c80", "80C: PPF, ELSS, life insurance, tuition fees, home-loan principal", "Not your PF, which payroll already counts"),
-    ("nps", "Your own NPS, 80CCD(1B)", "Over and above 80C"),
+    ("nps", "Your own NPS, 80CCD(1B) (now section 124)", "Over and above 80C"),
     ("d80", "Health insurance for you, spouse, children (80D)", ""),
     ("d80p", "Health insurance for your parents (80D)", ""),
     ("hra", "HRA exemption payroll is giving you a year", "From your payslip or payroll portal; rent receipts are the proof"),
@@ -49,7 +49,7 @@ def tools(ui):
               fld("salary", "Gross salary a year", "Before any deduction", "18,00,000", p="salary")
               + fld("age", "Your age on 31 March", "", "30", p="age")
               + ui.seg("regime", "Regime you told your employer", [("old", "Old"), ("new", "New")])
-              + ui.chk("srp", "A parent is 60 or older", "Raises the 80D limit for their health insurance")
+              + ui.chk("srp", "A parent is 60 or older", "Raises the 80D (now section 126) limit for their health insurance")
               + fld("epf", "Your PF (EPF and VPF) a year", "Counts in 80C; payroll already has it", "86,400"))
         + ui.fs("Declared against proven", pairs)
         + ui.fs("Your payslips",
@@ -95,12 +95,12 @@ def tools(ui):
                                          "LTA is usually allowed only through your employer.")])),
             ("Questions", ui.faq([
                 ("Can I claim in my return what payroll refused?", "Usually yes for deductions such as 80C (now section 123), "
-                 "80D and your own NPS, and for HRA on rent you actually paid, if you have the documents. Keep them: the "
+                 "80D (now section 126) and your own NPS, and for HRA on rent you actually paid, if you have the documents. Keep them: the "
                  "department may ask."),
                 ("Is it worth investing in March just to save tax?", "Only if the product suits you anyway. Lock-ins and "
                  "charges matter more than a few months’ tax. See the "
                  + ui.tool("march-tax-saver", "March tax saver") + "."),
-                ("Does this matter in the new regime?", "Very little. The new regime does not allow 80C, 80D, HRA or "
+                ("Does this matter in the new regime?", "Very little. The new regime does not allow 80C, 80D (now section 126), HRA or "
                  "home-loan interest on a home you live in, so these proofs don’t change your TDS."),
             ])),
         ],

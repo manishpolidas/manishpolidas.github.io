@@ -6,7 +6,7 @@
   var T = TB.T, M = T.money, R = Math.round, L = TB.tax.L, esc = TB.esc;
   var ITEMS = [
     ["c80", "80C items", "buy", "invest or pay"],
-    ["nps", "Your own NPS, 80CCD(1B)", "buy", "put into NPS"],
+    ["nps", "Your own NPS, 80CCD(1B) (now section 124)", "buy", "put into NPS"],
     ["d80", "80D: you and your family", "buy", "pay the premium of"],
     ["d80p", "80D: your parents", "buy", "pay the premium of"],
     ["hra", "HRA", "proof", "rent receipts (and the landlord’s PAN if the rent is over ₹1 lakh a year)"],
@@ -84,7 +84,7 @@
     var o = { n: { tD: tD, tP: tP, extra: extra, left: left, planned: planned, after: after, extraM: extraM, gap: gapAll } };
     if (!old) {
       o.verdict = "In the new regime, these proofs don’t change your TDS";
-      o.sub = "The new regime doesn’t allow 80C, 80D, HRA, LTA or home-loan interest on a home you live in. Check the old regime only if you told payroll you chose it.";
+      o.sub = "The new regime doesn’t allow 80C (now section 123), 80D (now section 126), HRA, LTA or home-loan interest on a home you live in. Check the old regime only if you told payroll you chose it.";
     } else if (!gapAll) {
       o.verdict = "Your proofs cover what you declared";
       o.sub = "Nothing more to buy or prove on these figures. Send the proofs to payroll by its date.";

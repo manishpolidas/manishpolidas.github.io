@@ -90,7 +90,10 @@ def tools(ui):
         out_title="Your commuted pension",
         next=[("retirement-lumpsum-relief-calculator", "Taxable part? Relief on commuted pension under section 157", "en"),
               ("superannuation-payout-checker", "Superannuation fund payout: tax-free or taxed?", "en"),
-              ("gratuity-calculator", "Gratuity calculator: the tax-free part")],
+              ("gratuity-calculator", "Gratuity calculator: the tax-free part"),
+              # ---- BEGIN round-75 death-benefits-to-family-tax-sorter
+              ("death-benefits-to-family-tax-sorter", "Paid to the family after a death? Sort what is taxed", "en")],
+              # ---- END round-75 death-benefits-to-family-tax-sorter
         related=["commuted-pension", "gratuity", "standard-deduction"],
         assume=f"Information, not advice. Tax year {C.TAX_YEAR}. The tax-free part follows section 19(1) Table Sl. No. 7 "
                "to 9 of the Income-tax Act, 2025, in both regimes. For any other employer, the commuted value of the full "

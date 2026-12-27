@@ -131,6 +131,7 @@ def tools(ui):
         ],
         related=["lower-tds-when-an-nri-sells-property"],
         next=[("tds-rate-finder", "TDS rates on other payments"),
+              ("nri-sportsperson-entertainer-tax", "Foreign artist or athlete paid in India? The tax", "en"),  # round-79 nri-sportsperson-entertainer-tax
               ("nri-property-tds-calculator", "Buying the house from the NRI instead?"),
               ("lower-tds-certificate-calculator", "Is a lower TDS certificate worth it?", "en")],
         sources=[ACT, FA, RULES], verified=VERIFIED,

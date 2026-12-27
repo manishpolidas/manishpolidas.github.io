@@ -77,7 +77,9 @@
     ["ltcg112", 0.125, true, true, true, "Other long-term gains, 12.5%"],
     ["ltcg112a", 0.125, true, true, false, "Long-term gains on listed shares and equity funds, 12.5% over ₹1.25 lakh"],
     ["vda", 0.3, false, false, true, "Crypto and other virtual digital assets, 30%"],
-    ["lottery", 0.3, false, false, true, "Lottery, game-show and online-game winnings, 30%"]
+    ["lottery", 0.3, false, false, true, "Lottery, game-show and online-game winnings, 30%"],
+    // round-79 nri-sportsperson-entertainer-tax: section 211 of the 2025 Act, foreign sportspersons and entertainers (see TB.tax.nr211)
+    ["nr211", 0.2, false, false, false, "Foreign sportsperson’s or entertainer’s income, 20%"]
   ];
   var EX112A = 125000;
   // Limits for tax year 2026-27 that many tools share (exported as TB.tax.L). Check a tool's own sources before
@@ -123,7 +125,7 @@
     var r = sRate(ti, rg);
     var divPart = normal > 0 ? slabA * Math.min(1, pos(o.div) / normal) : 0;
     var capped = tx.ltcg112idx + tx.stcg111a + tx.ltcg112 + tx.ltcg112a + divPart;
-    var full = slabA - divPart + tx.vda + tx.lottery;
+    var full = slabA - divPart + tx.vda + tx.lottery + tx.nr211;
     var sur = r ? full * r + capped * Math.min(r, 0.15) : 0;
     return { ti: ti, basic: basic, slabT: slabT, specT: specT, tx: tx, base: base, used: used, rebate: rebate,
       after: pre - rebate, rate: r, sur: sur };
@@ -338,6 +340,29 @@
   // Cess: TB.tax.L.cess. Read by static/t/rent-nri-tds.js.
   TB.tax.NR_TDS = { other: 0.30, sur: TB.tax.AMT.indSur, cap202: 0.25, noPan: 0.20, hpStd: 0.30 };
   // END round-71 rent-to-nri-landlord-tds-calculator
+  // BEGIN round-79 nri-sportsperson-entertainer-tax: section 211 of the Income-tax Act, 2025 (old 115BBA, Gazette pp. 247-248), 20% on the
+  // gross; TDS section 393(2) Table Sl. No. 1 (p. 405), 20%. A person's own tax: TB.tax.compute({nr211: amount, resident: false}).
+  // Finance Act, 2026, section 3(4)(b) Table and section 3(7) Table: individuals and associations as TB.tax.AMT.indSur (section 202: no
+  // more than 25%); "Every company, other than a domestic company" 2% over ₹1 crore, 5% over ₹10 crore. Marginal relief is for the
+  // final tax, not for TDS. Read by static/t/nri-performer.js.
+  TB.tax.nr211 = (function () {
+    var RATE = SPECIAL.filter(function (s) { return s[0] === "nr211"; })[0][1], CO = [[1e7, 0.02], [1e8, 0.05]];
+    function sur(a, list) { var s = 0; list.forEach(function (r) { if (a > r[0]) s = r[1]; }); return s; }
+    return {
+      rate: RATE,
+      tds: function (a, who, reg) {
+        var s = who === "co" ? sur(a, CO) : sur(a, TB.tax.AMT.indSur);
+        if (who !== "co" && reg !== "old") s = Math.min(s, TB.tax.NR_TDS.cap202);
+        return a * RATE * (1 + s) * (1 + LIM.cess);
+      },
+      company: function (a) {
+        var x = a * RATE * (1 + sur(a, CO));
+        CO.forEach(function (r) { if (a > r[0]) x = Math.min(x, r[0] * RATE * (1 + sur(r[0], CO)) + (a - r[0])); });
+        return Math.round(x * (1 + LIM.cess));
+      }
+    };
+  })();
+  // END round-79 nri-sportsperson-entertainer-tax
   // BEGIN round-65 startup-tax-holiday-planner: the startup deduction, section 140 of the Income-tax Act, 2025 (old
   // 80-IAC). Section 140(1)-(2) (Gazette p. 172): 100% of the profit "for any three consecutive tax years out of ten
   // years beginning from the year in which the eligible start-up is incorporated"; section 140(16)(b) (pp. 174-175):

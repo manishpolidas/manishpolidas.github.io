@@ -127,6 +127,7 @@ def tools(ui):
         out_title="Taxed or not, tax year 2026-27",
         related=["long-term-holding-periods", "carry-forward-losses", "gifts-from-relatives"],
         next=[("gold-tax-calculator", "Gold, gold ETFs and Sovereign Gold Bonds"),
+              ("gold-egr-conversion-cost", "Turned gold into an electronic receipt? Cost and date", "en"),  # round-79 gold-egr-conversion-cost
               ("capital-gain-type-finder", "Is my gain short-term or long-term?"),
               ("crypto-tax-calculator", "Crypto, NFTs and other virtual digital assets"),
               ("capital-gains-exemption-calculator", "Save the tax on a long-term gain by buying a house"),

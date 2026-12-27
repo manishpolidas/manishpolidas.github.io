@@ -1,0 +1,23 @@
+{
+ "page": "nri-sportsperson-entertainer-tax/",
+ "fn": "nri-sportsperson-entertainer-tax",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter at least one"}},
+  {"name": "Example: 40L x 20% x 1.04 = 8,32,000; expenses ignored; full TDS, no return", "in": {"who": "sport", "nres": "no", "cit": "no", "pyk_1": "play", "pya_1": 4000000, "cut": "yes", "ptds": 832000, "pexp": 500000}, "expect": {"n.tax": 832000, "n.bal": 0, "n.ret": 0, "verdict": "~no return is needed"}},
+  {"name": "Same, no TDS: return needed", "in": {"who": "sport", "pyk_1": "play", "pya_1": 4000000, "cut": "no"}, "expect": {"n.tax": 832000, "n.bal": 832000, "n.ret": 1, "hint": "~No TDS was cut"}},
+  {"name": "TDS without cess is short by 32,000", "in": {"who": "sport", "pyk_1": "play", "pya_1": 4000000, "cut": "yes", "ptds": 800000}, "expect": {"n.ret": 1, "n.bal": 32000, "hint": "~looks short"}},
+  {"name": "Small fee of 1L: still 20%, no basic exemption, 20,800", "in": {"who": "ent", "pyk_1": "play", "pya_1": 100000, "cut": "ns"}, "expect": {"n.tax": 20800, "n.ret": 2}},
+  {"name": "60L: 12L x 1.10 x 1.04 = 13,72,800", "in": {"who": "sport", "pyk_1": "ad", "pya_1": 6000000}, "expect": {"n.tax": 1372800, "n.due": 1372800}},
+  {"name": "51L: marginal relief, 10L + 1L = 11L x 1.04 = 11,44,000; TDS 10.2L x 1.1 x 1.04 = 11,66,880, refund 22,880", "in": {"who": "sport", "pyk_1": "play", "pya_1": 5100000, "cut": "yes"}, "expect": {"n.tax": 1144000, "n.due": 1166880, "n.bal": -22880, "n.ret": 0, "hint": "~more than the tax"}},
+  {"name": "3 crore: surcharge 25%, not held to 15%: 60L x 1.25 x 1.04 = 78L", "in": {"who": "sport", "pyk_1": "play", "pya_1": 30000000}, "expect": {"n.tax": 7800000, "n.due": 7800000}},
+  {"name": "6 crore, old regime 37%: 1.2cr x 1.37 x 1.04 = 1,70,97,600", "in": {"who": "sport", "pyk_1": "play", "pya_1": 60000000, "reg": "old"}, "expect": {"n.tax": 17097600, "n.due": 17097600}},
+  {"name": "Entertainer’s advertisement is not covered: 40L flat 8,32,000; 10L ad at slabs with the income: 4L x 5% + 2L x 10% = 40,000 x 1.04 = 41,600", "in": {"who": "ent", "pyk_1": "play", "pya_1": 4000000, "pyk_2": "ad", "pya_2": 1000000, "cut": "yes", "ptds": 832000}, "expect": {"n.cover": 4000000, "n.rest": 1000000, "n.tax": 873600, "n.flat": 832000, "n.ret": 1}},
+  {"name": "Indian citizen abroad: 40L - 10L expenses = 30L at slabs = 4.8L x 1.04 = 4,99,200", "in": {"who": "ent", "cit": "yes", "pyk_1": "play", "pya_1": 4000000, "pexp": 1000000, "cut": "no"}, "expect": {"n.cover": 0, "n.tax": 499200, "n.ret": 1, "sub": "~not for an Indian citizen"}},
+  {"name": "Winnings: 1L x 30% on top: 8,32,000 + 31,200", "in": {"who": "sport", "pyk_1": "play", "pya_1": 4000000, "pyk_2": "win", "pya_2": 100000}, "expect": {"n.tax": 863200, "n.ret": 1}},
+  {"name": "Team, not a company: 1 crore guaranteed: 20L x 1.10 x 1.04 = 22,88,000", "in": {"who": "assoc", "pyk_1": "gua", "pya_1": 10000000}, "expect": {"n.tax": 2288000, "n.ret": 2}},
+  {"name": "Foreign company team, 2 crore: 40L x 1.02 x 1.04 = 42,43,200", "in": {"who": "co", "pyk_1": "gua", "pya_1": 20000000}, "expect": {"n.tax": 4243200, "n.due": 4243200}},
+  {"name": "Foreign company, 1.001 crore: relief: 20,02,000 x 1.02 = 20,42,040, limit 20L + 10,000 not reached before = 20,10,000 x 1.04 = 20,90,400", "in": {"who": "co", "pyk_1": "gua", "pya_1": 10010000}, "expect": {"n.tax": 2090400}},
+  {"name": "Team, no guaranteed amount", "in": {"who": "assoc", "pyk_1": "oth", "pya_1": 10000000}, "expect": {"n.tax": null, "verdict": "~does not cover"}}
+ ]
+}

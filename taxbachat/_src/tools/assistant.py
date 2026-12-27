@@ -2790,6 +2790,23 @@ Q("nri-treaty-papers", "nri", "The bank wants treaty documents before it deducts
   s=["itd"], ck="2026-12-27")
 # ---- END round-78 nri-treaty-paper-pack
 
+# ---- BEGIN round-79 gold-egr-conversion-cost, nri-sportsperson-entertainer-tax (sections 70(1)(y), 73(1) and 211 of the 2025 Act)
+Q("gold-egr", "invest", "I turned gold into an electronic gold receipt (EGR), or back. Is that taxed?",
+  "No. Converting gold into an electronic gold receipt from a vault manager, or the receipt into gold, is not taxed as a sale "
+  "(section 70(1)(y) of the Income-tax Act, 2025, old 47(viid)). Your original cost carries over (section 73(1)), and the time you "
+  "held it before the switch counts. The gain is taxed when you sell.",
+  br=["long-term-holding-periods"], tl=["gold-egr-conversion-cost", "gold-tax-calculator"],
+  alt=["electronic gold receipt tax", "egr conversion tax", "convert gold to egr", "convert egr to physical gold"],
+  kw="electronic gold receipt egr vault manager convert conversion", s=["itd"], ck="2026-12-27")
+Q("foreign-performer", "nri", "How is a foreign artist or athlete taxed on a fee for an event in India?",
+  "At a flat 20% of the full fee, plus cess and any surcharge, if they are non-resident and not an Indian citizen (section 211 of the "
+  "Income-tax Act, 2025, old 115BBA). No expenses are allowed. The payer deducts it as TDS (section 393(2), old 194E). If that is their only income "
+  "in India and the full TDS was deducted, no return is needed. A tax treaty may change this.",
+  br=["dtaa-relief-and-foreign-tax-credit"], tl=["nri-sportsperson-entertainer-tax", "dtaa-benefit-checker"],
+  alt=["foreign artist tax india", "non resident sportsman tax", "foreign player fee tds", "international singer concert india tax", "115bba"],
+  kw="foreign artist athlete sportsman entertainer performer singer player concert match event fee 115bba 194e", s=["itd"], ck="2026-12-27")
+# ---- END round-79 gold-egr-conversion-cost, nri-sportsperson-entertainer-tax
+
 def _curly(x):
     if isinstance(x, str):
         return re.sub(r"(?<=\w)'|'(?=\w)", "’", x)

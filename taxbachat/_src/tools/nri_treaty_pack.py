@@ -86,6 +86,7 @@ def tools(ui):
         out_title="Your treaty papers",
         next=[("dtaa-benefit-checker", "What the treaty rate is, and what it saves"),
               ("nri-need-i-file-on-investments", "Too much TDS cut? See if you must file", "en"),
+              ("nri-sportsperson-entertainer-tax", "Foreign artist or athlete paid in India? The tax", "en"),  # round-79 nri-sportsperson-entertainer-tax
               ("nre-nro-calculator", "TDS on NRE and NRO interest")],
         related=["dtaa-relief-and-foreign-tax-credit"],
         assume="Checks papers only. It does not decide whether the treaty applies to you or what the rate is.",

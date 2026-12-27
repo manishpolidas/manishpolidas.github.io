@@ -47,6 +47,9 @@ LANG_DIRS = {x["code"] for x in i18n.LANGS if x["code"] != "en"}
 # Income-tax Act, 2025 (Gazette of India Extraordinary, Part II Section 1, No. 35 of 2025, 21 August 2025): the
 # section's heading (shortened) and the Gazette page it starts on.
 EXTRA = {
+    # ---- BEGIN round-79 nri-sportsperson-entertainer-tax
+    "115BBA": ["211"],      # 211, "Tax on non-resident sportsmen or sports associations", p. 247
+    # ---- END round-79 nri-sportsperson-entertainer-tax
     # Chapter VIII deductions
     "80CCD": ["124"],       # 124, "Deduction in respect of employer and assessee contribution to pension scheme", p. 160
     "80CCD(1)": ["124"],

@@ -309,6 +309,7 @@ def tools(ui):
     gold = dict(
         slug="gold-tax-calculator",
         next=[("capital-gains-exemption-calculator", "Save the tax by buying a house (54F)"), ("advance-tax-calculator", "Advance tax on the gain"),
+              ("gold-egr-conversion-cost", "Turned gold into an electronic receipt? Cost and date", "en"),  # round-79 gold-egr-conversion-cost
               ("bond-debenture-tax-calculator", "Tax on selling a bond or debenture"),  # round-64 bond-debenture-tax-calculator
               ("personal-asset-sale-checker", "Selling a car, art or household goods? Is it taxed?", "en")],  # round-65 personal-asset-sale-checker
         group="invest", also=["money"], order=36,

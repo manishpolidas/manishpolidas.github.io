@@ -152,6 +152,7 @@ def tools(ui):
         related=["inherited-property", "long-term-holding-periods", "gifts-from-relatives"],
         next=[("property-capital-gains-calculator", "Work out the gain and tax on a property"),
               ("is-this-transfer-taxable", "Passing it on? Check if the transfer is taxed", "en"),  # round-77 is-this-transfer-taxable
+              ("gold-egr-conversion-cost", "Turned gold into an electronic receipt? Cost and date", "en"),  # round-79 gold-egr-conversion-cost
               ("gift-tax-calculator", "Was the gift itself taxed?"),
               ("tax-after-a-death", "The final return of someone who died"),
               ("capital-gain-type-finder", "Is my gain short-term or long-term?"),

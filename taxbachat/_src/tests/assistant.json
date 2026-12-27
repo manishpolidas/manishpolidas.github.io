@@ -1726,6 +1726,8 @@
   {"name": "Round-63 forfeited-property-advance-tax: Reach: the calculator from “earnest money forfeited tax”", "eval": "TLR(\"earnest money forfeited tax\",\"forfeited-advance\",\"forfeited-property-advance-tax\")"},
   {"name": "Round-63 forfeited-property-advance-tax: Reach: “buyer backed out, I kept the token money, is it taxable”", "eval": "TLR(\"buyer backed out i kept the token money is it taxable\",\"forfeited-advance\",\"forfeited-property-advance-tax\")"},
   {"name": "Round-78 stamp-value-dispute-helper: Reach", "eval": "TLR(\"dispute circle rate valuation officer\",\"stamp-value-dispute\",\"stamp-value-dispute-helper\")"},
-  {"name": "Round-78 old-advance-kept-cost-adjuster: Reach", "eval": "TLR(\"advance kept years ago selling property now\",\"old-advance-cost\",\"old-advance-kept-cost-adjuster\")"}
+  {"name": "Round-78 old-advance-kept-cost-adjuster: Reach", "eval": "TLR(\"advance kept years ago selling property now\",\"old-advance-cost\",\"old-advance-kept-cost-adjuster\")"},
+  {"name": "Round-79 gold-egr-conversion-cost: Reach", "eval": "TLR(\"convert gold to egr\",\"gold-egr\",\"gold-egr-conversion-cost\")"},
+  {"name": "Round-79 nri-sportsperson-entertainer-tax: Reach", "eval": "TLR(\"foreign artist tax india\",\"foreign-performer\",\"nri-sportsperson-entertainer-tax\")"}
  ]
 }

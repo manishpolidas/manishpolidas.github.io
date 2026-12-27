@@ -149,6 +149,7 @@ def tools(ui):
         related=["harvest-long-term-gains", "ltcg-exemption-on-shares", "higher-basic-exemption-for-seniors",
                  "tax-loss-harvesting", "rebate-87a-new-regime"],
         next=[("tax-loss-harvesting-calculator", "Have losses too? Book them to cut tax"),
+              ("demat-fifo-lot-picker", "Selling part of a holding? See which demat lots go", "en"),  # round-77 demat-fifo-lot-picker
               ("current-year-loss-setoff-planner", "A house, business or F&O loss this year? What it can reduce", "en"),  # round-76 current-year-loss-setoff-planner
               ("senior-citizen-tax-calculator", "Your full tax as a senior citizen")],
         sections=[

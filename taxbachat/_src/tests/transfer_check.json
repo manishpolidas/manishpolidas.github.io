@@ -1,0 +1,27 @@
+{
+ "page": "is-this-transfer-taxable/",
+ "fn": "is-this-transfer-taxable",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Example. Swap: stamp value 80L > 110% of 70L (77L), so 80L - 25L - 5L = 50L", "in": {"tt": "swap", "asset": "land", "co": 2500000, "im": 500000, "bd": "2015-06-10", "td": "2027-01-15", "got": 7000000, "val": 8000000}, "expect": {"n.st": 0, "n.price": 8000000, "n.gain": 5000000, "n.long": 1, "verdict": "~Taxed"}},
+  {"name": "Swap at exactly 110%: 77L stamp on 70L, the price stands: 70L - 30L = 40L", "in": {"tt": "swap", "asset": "land", "co": 3000000, "got": 7000000, "val": 7700000}, "expect": {"n.price": 7000000, "n.gain": 4000000}},
+  {"name": "Same plot gifted to a sister: cost 30L carries", "in": {"tt": "gift", "asset": "land", "co": 2500000, "im": 500000, "bd": "2015-06-10", "td": "2027-01-15", "val": 8000000, "rcv": "rel"}, "expect": {"n.st": 1, "n.newCost": 3000000, "n.taxedGift": 0, "n.gain": 0}},
+  {"name": "Gift to a friend: value taxed as income and becomes the cost", "in": {"tt": "gift", "asset": "gold", "co": 20000, "val": 50001, "rcv": "non"}, "expect": {"n.st": 1, "n.taxedGift": 50001, "n.newCost": 50001}},
+  {"name": "Gift to a friend of exactly 50,000: not taxed, old cost carries", "in": {"tt": "gift", "asset": "gold", "co": 20000, "val": 50000, "rcv": "non"}, "expect": {"n.taxedGift": 0, "n.newCost": 20000}},
+  {"name": "Gift by a company is outside 70(1)(b)", "in": {"tt": "gift", "asset": "land", "by": "co", "co": 100000}, "expect": {"n.st": 0, "sub": "~a person or an HUF"}},
+  {"name": "HUF partition", "in": {"tt": "part", "asset": "land", "co": 100000}, "expect": {"n.st": 1, "n.newCost": 100000, "sub": "~70(1)(a)"}},
+  {"name": "Revocable trust is not named", "in": {"tt": "rtrust", "asset": "land"}, "expect": {"n.st": 3}},
+  {"name": "Family settlement is not named", "in": {"tt": "fsett", "asset": "land"}, "expect": {"n.st": 3}},
+  {"name": "Into a firm at book value 12L, cost 5L: 7L", "in": {"tt": "firm", "asset": "land", "co": 500000, "got": 1200000}, "expect": {"n.st": 0, "n.gain": 700000}},
+  {"name": "Into stock: taxed later, 9L - 4L = 5L", "in": {"tt": "stock", "asset": "land", "co": 400000, "val": 900000}, "expect": {"n.st": 5, "n.gain": 500000}},
+  {"name": "Merger, conditions not answered", "in": {"tt": "amalg", "co": 100000}, "expect": {"n.st": 2, "sub": "~2 questions"}},
+  {"name": "Merger, conditions met", "in": {"tt": "amalg", "co": 100000, "q_ind": "yes", "q_sh": "yes"}, "expect": {"n.st": 1, "n.newCost": 100000}},
+  {"name": "Merger with cash: 1,50,000 - 1,00,000", "in": {"tt": "amalg", "co": 100000, "got": 150000, "q_ind": "yes", "q_sh": "no"}, "expect": {"n.st": 0, "n.gain": 50000}},
+  {"name": "Demerger: 20% of 1,00,000 moves", "in": {"tt": "demerg", "co": 100000, "dm": 20, "q_dem": "yes"}, "expect": {"n.st": 1, "n.newCost": 20000, "n.oldCost": 80000}},
+  {"name": "Gold bond held from issue to maturity", "in": {"tt": "sgb", "co": 50000, "got": 120000, "q_iss": "yes"}, "expect": {"n.st": 1, "n.free": 70000}},
+  {"name": "Gold bond bought on the exchange", "in": {"tt": "sgb", "co": 50000, "got": 120000, "q_iss": "no"}, "expect": {"n.st": 0, "n.gain": 70000}},
+  {"name": "Rural farmland swapped: not a capital asset", "in": {"tt": "swap", "asset": "farm"}, "expect": {"n.st": 4}},
+  {"name": "Crypto gift: not settled", "in": {"tt": "gift", "asset": "vda", "co": 1000}, "expect": {"n.st": 3}},
+  {"name": "Dates the wrong way round", "in": {"tt": "swap", "bd": "2026-01-02", "td": "2026-01-01"}, "expect": {"empty": true}}
+ ]
+}

@@ -144,7 +144,7 @@
   "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
   "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
  },
- "OR: No road tax on electric vehicles, for now": {
+ "OR: Road-tax waiver on electric vehicles": {
   "source": "No source cited; needs the state's EV policy or transport department notification.",
   "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
  },
@@ -186,7 +186,7 @@
   "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
   "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
  },
- "TG: No road tax on electric vehicles, for now": {
+ "TG: Road-tax waiver on electric vehicles": {
   "source": "No source cited; needs the state's EV policy or transport department notification.",
   "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
  },

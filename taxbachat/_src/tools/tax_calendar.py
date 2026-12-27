@@ -52,7 +52,7 @@ def items():
            "Employers and anyone who deducted TDS file the return for the quarter by this date.",
            ["biz"], TDSFAQ, None, "usual", kind="tds"),
         _i("2026-07-31", "itr12-ay2627", "Return for 2025-26 (ITR-1 and ITR-2) was due",
-           "The date for most salaried people and investors for income earned in 2025-26. If you missed it, you can still file late until 31 December 2026.",
+           "The date for most salaried people and investors for income earned in 2025-26. If you missed it, the last day to file late is 31 December 2026.",
            ["sal", "inv", "senior", "nri"], FAQ, ("break", "belated-return-2025-26", "File a late return"), "set", kind="return"),
         _i("2026-08-31", "itr34-ay2627", "Return for 2025-26 (non-audit business or profession) was due",
            "The Finance Act, 2026 made 31 August the date for ITR-3 and ITR-4 filers who need no audit, and for partners in such firms.",

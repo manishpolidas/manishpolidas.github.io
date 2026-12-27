@@ -131,8 +131,8 @@ B = [
         slug="belated-return-2025-26",
         name="Belated return for 2025-26",
         short="Belated return 2025-26",
-        line="Missed the 2025-26 deadline? You can file a belated return in a window that closes on 31 December 2026, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 above that (none if you weren’t required to file), plus interest on unpaid tax.",
-        meta="Missed the 2025-26 deadline? File a belated return by 31 December 2026, with a late fee of ₹1,000 up to ₹5 lakh of income and ₹5,000 above that.",
+        line="Missed the 2025-26 deadline? The last day for a belated return is 31 December 2026, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 above that (none if you weren’t required to file), plus interest on unpaid tax.",
+        meta="The last day for a belated 2025-26 return is 31 December 2026. Late fee: ₹1,000 up to ₹5 lakh of income, ₹5,000 above that.",
         ends="2026-12-31", ended_text="This window has closed;", ended_link=("see your options", "return-routes-2025-26/"),
         topic="basics", kind="No penalty", by="Y", regime="both",
         upto=0, basis="",
@@ -148,7 +148,7 @@ B = [
         watch=[
             "Business and capital losses from a late return can't be carried forward.",
             "With no business income, a late return is taxed in the new regime.",
-            "After 31 December only an updated return is possible, at a cost of extra tax.",
+            "After 31 December 2026 only an updated return is possible, at a cost of extra tax.",
             "Missed even the belated deadline? See filing after condonation, on the return filing guide, and every route still open on the 2025-26 return options page.",
         ],
         refs=[

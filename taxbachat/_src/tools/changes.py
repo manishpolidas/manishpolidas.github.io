@@ -44,7 +44,7 @@ def changes():
            "Businesses and professionals whose accounts need an audit", "force", ["filing"], S_CIRC7, [], ["calendar"]),
         _c("2026-08-16", "fast-ds-2026", "FAST-DS 2026: one-time window to disclose foreign assets",
            "A scheme in the Finance Act, 2026 for small taxpayers who did not report foreign income or assets. The rules were notified on 14 August 2026 "
-           "(Notification 114/2026) and the window runs from 16 August to 31 December 2026. Read the FAQs for who can use it and what it costs before you apply.",
+           "(Notification 114/2026) for a window from 16 August to 31 December 2026. Read the FAQs for who can use it and what it costs before you apply.",
            "Residents, returning NRIs and people with shares or accounts abroad that were never reported", "force", ["nri", "filing"], S_FAST,
            ["foreign-tax-credit-on-rsus"], ["schedule-fa-helper", "calendar"]),
         _c("2026-04-01", "ty-2026-27-first-return", "Returns for tax year 2026-27 are the first under the new Act",

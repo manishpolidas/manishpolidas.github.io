@@ -84,7 +84,7 @@ def tools(ui):
         assume="The gold price stays where it is except in the “if gold falls” table. Payments are made on time. The lender’s own weighing, "
                "purity test and policy decide the real offer.",
         sections=[
-            ("The RBI limits", lim + "<p>These are the most a bank or finance company may lend for personal use. It can always offer less. For "
+            ("The RBI limits", lim + "<p>These are the most a bank or finance company may lend for personal use. It can always offer less. We read the rules for commercial banks and finance companies, not the separate ones for co-operative and small finance banks, so ask those lenders for their limit. For "
              "business or farm loans this table does not apply, and the lender sets its own limit.</p>" + ui.bullets([
                  "<b>Repaying everything at the end?</b> The limit covers the loan <b>and</b> its interest, so you get less in hand. Such a loan "
                  "for personal use can run for at most 12 months.",

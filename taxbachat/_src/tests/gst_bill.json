@@ -1,0 +1,18 @@
+{
+ "page": "gst-calculator/",
+ "fn": "gst-calculator",
+ "tol": 0.001,
+ "cases": [
+  {"name": "Page example: 999.50 × 2 = 1,999 at 18% = 359.82 (179.91 each); 150 at 5% = 7.50 (3.75 each); 2,516.32 rounds to 2,516", "in": {"mode": "add", "supply": "intra", "amt_1": 999.5, "qty_1": 2, "rate_1": "18", "amt_2": 150, "rate_2": "5", "rnd": true, "bill": true}, "expect": {"n.base": 2149, "n.cgst": 183.66, "n.sgst": 183.66, "n.total": 2516.32, "n.off": -0.32, "n.pay": 2516, "html": "~GST bill"}},
+  {"name": "Edge: exactly 50 paise goes up", "in": {"mode": "add", "supply": "intra", "amt_1": 100.5, "rate_1": "0", "rnd": true}, "expect": {"n.total": 100.5, "n.pay": 101, "n.off": 0.5}},
+  {"name": "Edge: 49 paise is dropped", "in": {"mode": "add", "supply": "intra", "amt_1": 100.49, "rate_1": "0", "rnd": true}, "expect": {"n.pay": 100, "n.off": -0.49}},
+  {"name": "Whole rupees: no round-off", "in": {"mode": "add", "supply": "intra", "amt_1": 1000, "rate_1": "18", "rnd": true}, "expect": {"n.pay": 1180, "n.off": 0}},
+  {"name": "Round-off not ticked: total stays in paise", "in": {"mode": "add", "supply": "intra", "amt_1": 101, "rate_1": "5"}, "expect": {"n.total": 106.05, "n.pay": 106.05, "n.off": 0}},
+  {"name": "Quantity 3 between states: 3 × 200 = 600 at 18% = 108 IGST", "in": {"mode": "add", "supply": "inter", "amt_1": 200, "qty_1": 3, "rate_1": "18", "bill": true}, "expect": {"n.igst": 108, "n.cgst": 0, "n.total": 708}},
+  {"name": "Take GST out of 2 × 590: 1,180 ÷ 1.18 = 1,000", "in": {"mode": "out", "supply": "intra", "amt_1": 590, "qty_1": 2, "rate_1": "18"}, "expect": {"n.base": 1000, "n.tax": 180, "n.total": 1180}},
+  {"name": "Part quantity: 1.5 kg × 80 = 120 at 5% = 6", "in": {"mode": "add", "supply": "intra", "amt_1": 80, "qty_1": 1.5, "rate_1": "5"}, "expect": {"n.base": 120, "n.tax": 6, "n.total": 126}},
+  {"name": "Zero quantity counts as one", "in": {"mode": "add", "supply": "intra", "amt_1": 100, "qty_1": 0, "rate_1": "18"}, "expect": {"n.total": 118}},
+  {"name": "Names never reach the result object, share text or CSV", "in": {"mode": "add", "supply": "intra", "amt_1": 100, "rate_1": "18", "bill": true, "bseller": "Zyx Seller", "bbuyer": "Zyx Buyer", "bbaddr": "Zyx Road"}, "expect": {"n.total": 118, "text": "GST on 1 item(s): before GST ₹100, GST ₹18 (CGST ₹9 + SGST ₹9), total ₹118.", "share": "GST: ₹100 before GST, ₹18 GST, ₹118 with GST."}},
+  {"name": "Names stay out of the link and the scenario, but are on the bill", "eval": "(function(){var set=function(id,x){var e=document.getElementById(id);if(e.type==='checkbox')e.checked=x;else e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))};set('amt_1','100');set('bill',true);['bseller','bsaddr','bsgst','bbuyer','bbaddr','bbgst','bno'].forEach(function(i){set(i,'Zyxwv')});set('bdate','2026-12-27');return new Promise(function(ok){setTimeout(function(){var bad=[],all=Object.keys(localStorage).map(function(k){return localStorage.getItem(k)}).join(' ');if(/Zyxwv|bdate|2026-12-27/.test(TB.T.link()))bad.push('link');if(/Zyxwv/.test(all))bad.push('saved');var c=TB.T.ctx||{form:document.getElementById('tf'),last:null};if(/Zyxwv/.test(JSON.stringify(TB.T.scenarioData(c))))bad.push('scenario');if(!/Zyxwv/.test(document.querySelector('#tx .gb-doc').textContent))bad.push('not on the bill');ok(bad.length?bad.join(', '):true)},900)})})()"}
+ ]
+}

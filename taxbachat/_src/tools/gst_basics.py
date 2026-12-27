@@ -38,6 +38,30 @@ RATES = [("18", "18% (most goods and services)"), ("5", "5%"), ("40", "40% (sin 
 # Sub-headings inside a result sit under its h2 ("Your GST"), so they are h3 (no skipped level), at the h4 size they had.
 GSTB_CSS = ".gstb-h{font-size:1em;margin:1.2em 0 .4em}"
 
+# ---- BEGIN round-87 gst-calculator bill (D45): quantity, round-off and a bill to print. Names, addresses, GSTINs, the bill number and date
+# are data-nosave and data-noshare and the calculator never reads them: gstb-calc.js writes them into the bill with textContent.
+S_CGST = ("Central Goods and Services Tax Act, 2017, as on 1 November 2026 (India Code): sections 31, 32 and 170",
+          "https://indiacode.gov.in/items/1f98f6d0-ec9d-42f0-bd50-dc34d25998e1")
+BILL_PRIVATE = ("bseller", "bsaddr", "bsgst", "bbuyer", "bbaddr", "bbgst", "bno", "bdate")
+BILL_CSS = (".gb-doc{border:1px solid var(--rule);padding:14px;margin:12px 0}.gb-doc h3{margin:0 0 8px}.gb-pp{display:flex;gap:16px;flex-wrap:wrap}"
+            ".gb-pp>div{flex:1 1 200px}.gb-pp p,.gb-top p{margin:2px 0;overflow-wrap:anywhere}#gb-print{display:none}"
+            "@media print{body.gb-one>*{display:none!important}body.gb-one>#gb-print{display:block!important}.gb-doc tr{break-inside:avoid}}")
+
+
+def _bill(ui):
+    fld = ui.fld
+    h = (ui.chk("rnd", "Round the bill to the nearest rupee", "50 paise or more goes up")
+         + ui.chk("bill", "Show a bill I can print")
+         + fld("bseller", "Seller’s name", "These details are only for the bill. They are never saved or put in a link", "", kind="text")
+         + fld("bsaddr", "Seller’s address", "", "", kind="text") + fld("bsgst", "Seller’s GSTIN", "", "", kind="text")
+         + fld("bbuyer", "Buyer’s name", "", "", kind="text") + fld("bbaddr", "Buyer’s address", "", "", kind="text")
+         + fld("bbgst", "Buyer’s GSTIN", "If the buyer has one", "", kind="text")
+         + fld("bno", "Bill number", "", "", kind="text") + ui.date("bdate", "Bill date"))
+    for i in BILL_PRIVATE:
+        h = h.replace(f'id="{i}"', f'id="{i}" data-nosave' + (" data-noshare" if i == "bdate" else ""), 1)
+    return ui.opt("Round off, or make a bill to print", h)
+# ---- END round-87 gst-calculator bill
+
 
 def tools(ui):
     E, fld, seg, sel, chk, fs, opt = ui.E, ui.fld, ui.seg, ui.sel, ui.chk, ui.fs, ui.opt
@@ -49,6 +73,7 @@ def tools(ui):
     # ------------------------------------------------------------------ GST calculator
     row = (fld("name_{i}", "Item", "Optional label", "Laptop", kind="text")
            + fld("amt_{i}", "Amount", "Before GST, or including GST, as chosen above", "10,000", dec=True)
+           + fld("qty_{i}", "Quantity", "Blank counts one. With a quantity, the amount is for one piece", "1", dec=True)
            + sel("rate_{i}", "GST rate", RATES, pick="18"))
     c_form = (
         fs("What to work out",
@@ -57,6 +82,7 @@ def tools(ui):
                  "Within a state GST is split into CGST and SGST; between states it is all IGST"))
         + ui.rep("items", "Items", row, label="Item", add="Add another item", least=1, most=30,
                  note="Each item has its own rate. Amounts are the price of one line on the bill.")
+        + _bill(ui)
     )
     rates_table = ui.bullets([
         "<b>0%</b>: fresh produce, milk, many essentials, and some services.",
@@ -67,14 +93,15 @@ def tools(ui):
         "<b>1.5% and 0.25%</b>: cut and polished diamonds, and rough diamonds."])
     c = dict(
         slug="gst-calculator", group="business", order=10,
-        next=[("gst-registration-checker", "Do you need GST registration?"), ("gst-composition-calculator", "Composition scheme or regular?")],
+        next=[("gst-registration-checker", "Do you need GST registration?"), ("gst-composition-calculator", "Composition scheme or regular?"),
+              ("freelancer-invoice-maker", "Bill for services, with the TDS your client cuts", "en")],
         name="GST calculator",
         blurb="Add GST to a price or take it out of a GST-inclusive price, split into CGST, SGST or IGST, with several items at their own rates.",
-        keywords=["gst", "cgst", "sgst", "igst", "reverse gst", "inclusive", "exclusive", "tax invoice", "18%", "5%"],
+        keywords=["gst", "cgst", "sgst", "igst", "reverse gst", "gst bill", "bill maker", "round off", "inclusive", "exclusive", "tax invoice", "18%", "5%"],
         h1="GST calculator",
         lede="Work out the GST on a bill, or find the price before GST from a price that already includes it. "
              "Rates are those in force since 22 September 2025. " + notgst,
-        form=c_form, script="t/gstb-calc.js", scripts=("t/gstb-lib.js",), css=GSTB_CSS,
+        form=c_form, script="t/gstb-calc.js", scripts=("t/gstb-lib.js",), css=GSTB_CSS + BILL_CSS,
         example={"mode": "add", "supply": "intra", "name_1": "Laptop", "amt_1": "50000", "rate_1": "18",
                  "name_2": "Packaged snacks", "amt_2": "2000", "rate_2": "5"},
         data=data, layout="stack", out_title="Your GST",
@@ -93,6 +120,13 @@ def tools(ui):
             ("A worked example", "<p>A laptop at ₹50,000 (18%) and packaged snacks at ₹2,000 (5%), sold within a state. "
              "GST on the laptop is ₹9,000 and on the snacks ₹100, so ₹9,100 in all: CGST ₹4,550 plus SGST ₹4,550. "
              "The bill totals ₹61,100.</p>"),
+            ("A bill with several items", "<p>Open “Round off, or make a bill to print”. Add a line for each item, with its quantity and rate. "
+             "Two chairs at ₹999.50 each (18%) and one plant at ₹150 (5%), sold within a state: before GST ₹2,149, CGST ₹183.66, SGST ₹183.66, so "
+             "₹2,516.32. Rounded off, the bill is ₹2,516.</p>" + ui.bullets([
+                 "Section 170 of the CGST Act rounds tax to the nearest rupee: 50 paise or more goes up, less is dropped. The bill total here is rounded the same way.",
+                 "Section 31 asks a registered seller for a tax invoice showing the description, quantity, value and tax. The rules ask for more, such as an "
+                 "item code (HSN). We have not read that list for this page, so check it before you use the bill as your tax invoice.",
+                 "Not registered? Then you must not collect GST (section 32)."])),
             ("GST rates in 2026-27", f"<p>The GST rate changes that took effect on <b>22 September 2025</b> left three main rates: "
              f"5%, 18% and 40%. The old 12% and 28% slabs went, and the compensation cess ended for most goods. Tobacco and "
              f"similar products are charged under separate levies not covered here.</p>{rates_table}"
@@ -112,7 +146,7 @@ def tools(ui):
                  "includes GST. Use the ‘take GST out’ option for those."),
             ])),
         ],
-        sources=[S_RATES, ("CGST Act, 2017 (CBIC)", "https://www.cbic.gov.in/"), S_PORTAL],
+        sources=[S_RATES, ("CGST Act, 2017 (CBIC)", "https://www.cbic.gov.in/"), S_CGST, S_PORTAL],
         verified=VERIFIED)
 
     # ------------------------------------------------------------------ registration checker

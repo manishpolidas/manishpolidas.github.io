@@ -3705,6 +3705,15 @@ Q("stop-life-policy", "misc", "Should I stop my LIC endowment policy or keep pay
   alt=["lic policy band kare ya nahi", "surrender lic policy or continue", "paid up or surrender policy", "is endowment policy worth it", "surrender value loss"],
   kw="surrender stop close lic endowment money back policy paid-up maturity premium return", s=["indiacode"], ck="2026-12-27")
 # ---- END round-86 health-claim-shortfall-calculator, insurance-surrender-or-continue-calculator
+# ---- BEGIN round-87 minimum-wage-checker, gst-calculator bill
+Q("below-minimum-wage", "salary", "Am I paid below the minimum wage, and what can I do?",
+  "No employer may pay less than the minimum wage fixed for your work (section 5, Code on Wages, 2019). Your state sets the rate for most jobs. Find the latest "
+  "list from your labour department, then compare it with your basic pay and DA. If you are short, ask your employer in writing, then go to the labour office. "
+  "A claim is normally filed within three years.",
+  tl=["minimum-wage-checker", "overtime-and-per-day-salary-calculator"],
+  alt=["paid less than minimum wage", "minimum wage se kam salary", "nyuntam vetan kitna hai", "employer not paying minimum wage", "minimum wage complaint letter"],
+  kw="minimum wage wages floor unskilled skilled underpaid low pay labour office shortfall", s=["indiacode"], ck="2026-12-27")
+# ---- END round-87 minimum-wage-checker, gst-calculator bill
 
 def _curly(x):
     if isinstance(x, str):

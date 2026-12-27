@@ -4078,6 +4078,20 @@ Q("new-baby-steps", "family", "We had a baby. What money things should we do, an
   alt=["had a baby what money things to do", "new baby financial checklist", "newborn baby savings plan", "bachcha hua paise ka kya kare", "baby on the way money planning"],
   kw="new baby newborn born birth child checklist steps savings insurance leave", s=["pib"], ck="2026-12-27")
 # ---- END round-90 first-job-path, new-baby-path
+# ---- BEGIN round-91 deposit-insurance-cover-checker, bank-locker-loss-compensation (DICGC Act, 1961; RBI directions, 2025)
+Q("fd-safe-if-bank-fails", "misc", "If my bank fails, is my FD safe?",
+  "Up to ₹5 lakh is insured for each person in each bank, interest included. All your own-name accounts in one bank are added together. A joint account, or money in another "
+  "bank, has its own limit. Money above the limit is not covered. Add your deposits to see your total.",
+  tl=["deposit-insurance-cover-checker", "fd-rd-calculator"],
+  alt=["bank fails is my fd safe", "deposit insurance limit 5 lakh", "bank doob gaya to paisa milega", "is joint account insured separately", "dicgc cover"],
+  kw="deposit insurance dicgc bank fail collapse closed safe fd savings insured", s=["rbi"], ck="2026-12-27")
+Q("bank-locker-loss", "misc", "My bank locker was robbed. What will the bank pay?",
+  "For theft, fire, a building collapse or staff fraud, the Reserve Bank’s rule sets the bank’s liability at 100 times the yearly locker rent, whatever was inside. "
+  "It does not cover floods, earthquakes or your own mistake. The calculator gives the amount and a draft letter.",
+  tl=["bank-locker-loss-compensation", "bank-complaint-escalation"],
+  alt=["bank locker theft compensation", "100 times locker rent", "locker se gold chori", "fire in bank locker who pays", "is bank locker insured"],
+  kw="bank locker theft stolen robbery fire jewellery gold missing compensation rent liability", s=["rbi"], ck="2026-12-27")
+# ---- END round-91 deposit-insurance-cover-checker, bank-locker-loss-compensation
 
 def _curly(x):
     if isinstance(x, str):

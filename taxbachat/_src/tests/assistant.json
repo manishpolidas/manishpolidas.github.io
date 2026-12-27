@@ -1922,6 +1922,8 @@
   {"name": "Round-90 home-purchase-path: Reach", "eval": "TLR(\"how much cash needed to buy a house\",\"home-cash-needed\",\"home-purchase-path\")"},
   {"name": "Round-90 retirement-path: Reach", "eval": "TLR(\"retiring next year what to do\",\"retiring-soon\",\"retirement-path\")"},
   {"name": "Round-90 first-job-path: Reach", "eval": "TLR(\"got first job what to do\",\"first-job-steps\",\"first-job-path\")"},
-  {"name": "Round-90 new-baby-path: Reach", "eval": "TLR(\"had a baby what money things to do\",\"new-baby-steps\",\"new-baby-path\")"}
+  {"name": "Round-90 new-baby-path: Reach", "eval": "TLR(\"had a baby what money things to do\",\"new-baby-steps\",\"new-baby-path\")"},
+  {"name": "Round-91 deposit-insurance-cover-checker: Reach", "eval": "TLR(\"bank fails is my fd safe\",\"fd-safe-if-bank-fails\",\"deposit-insurance-cover-checker\")"},
+  {"name": "Round-91 bank-locker-loss-compensation: Reach", "eval": "TLR(\"bank locker theft compensation\",\"bank-locker-loss\",\"bank-locker-loss-compensation\")"}
  ]
 }

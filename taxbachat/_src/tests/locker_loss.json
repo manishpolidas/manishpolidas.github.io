@@ -1,0 +1,19 @@
+{"page": "bank-locker-loss-compensation/", "fn": "bank-locker-loss-compensation", "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the yearly rent"}},
+  {"name": "Page example: 100 x 3,000 = 3,00,000; 5,00,000 lost leaves 2,00,000", "in": {"rent": 3000, "why": "theft", "val": 500000, "dt": "2026-12-10", "pol": "yes"}, "expect": {"n.state": "pay", "n.amt": 300000, "n.gap": 200000, "n.draft": "~₹3,00,000"}},
+  {"name": "Loss smaller than the amount", "in": {"rent": 3000, "why": "fire", "val": 100000}, "expect": {"n.state": "pay", "n.amt": 300000, "n.gap": 0}},
+  {"name": "Building collapse, no value typed", "in": {"rent": 1500, "why": "fall"}, "expect": {"n.state": "pay", "n.amt": 150000, "n.gap": null}},
+  {"name": "Staff fraud", "in": {"rent": 12000, "why": "staff"}, "expect": {"n.state": "pay", "n.amt": 1200000}},
+  {"name": "Cause not known: amount only if shown", "in": {"rent": 3000, "why": "unk"}, "expect": {"n.state": "unk", "n.amt": 300000, "verdict": "~could be"}},
+  {"name": "Leak: the bank's policy", "in": {"rent": 3000, "why": "leak"}, "expect": {"n.state": "policy", "n.amt": null}},
+  {"name": "Flood: not liable", "in": {"rent": 3000, "why": "nat"}, "expect": {"n.state": "none", "n.amt": null, "n.draft": "~what care the bank took"}},
+  {"name": "Own fault: not liable, no letter", "in": {"rent": 3000, "why": "me"}, "expect": {"n.state": "none", "n.draft": ""}},
+  {"name": "First day of the rule", "in": {"rent": 3000, "why": "theft", "dt": "2022-01-01"}, "expect": {"n.state": "pay"}},
+  {"name": "Day before the rule", "in": {"rent": 3000, "why": "theft", "dt": "2021-12-31"}, "expect": {"n.state": "old", "n.amt": null}},
+  {"name": "Today is allowed", "in": {"rent": 3000, "dt": "2026-12-27"}, "expect": {"n.state": "pay"}},
+  {"name": "Future date", "in": {"rent": 3000, "dt": "2026-12-28"}, "expect": {"empty": true, "emptySub": "~in the future"}},
+  {"name": "Private vault", "in": {"rent": 3000, "run": "pvt"}, "expect": {"n.state": "pvt", "n.amt": null}},
+  {"name": "Nil rent", "in": {"rent": 0}, "expect": {"empty": true, "emptySub": "~yearly rent"}}
+ ]
+}

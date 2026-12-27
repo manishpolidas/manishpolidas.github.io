@@ -325,7 +325,8 @@ def scan():
         else:
             pg = Page()
             with open(os.path.join(SITE, path), encoding="utf-8") as fh:
-                pg.feed(fh.read())
+                # a card's "Added <date>" (build.py) is a publish date, never a deadline
+                pg.feed(re.sub(r"<i>Added <time [^>]*>[^<]*</time></i>", "", fh.read()))
             cl = pg.clauses()
         for clause, f, u, h in cl:
             for d in dates_in(clause):

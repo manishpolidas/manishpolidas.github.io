@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 351,
+ "count": 359,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1878,6 +1878,40 @@
     "yrs": "3"
    },
    "empty": "Enter a start and end value, or paste your cash flows, to see the return."
+  },
+  {
+   "slug": "capital-gain-advance-tax-catchup",
+   "name": "Capital gain advance tax catch-up",
+   "group": "tax",
+   "blurb": "Sold shares or a flat, or got a dividend, after an advance tax date? See the extra tax, the date to pay it by and any interest already fixed.",
+   "url": "https://manishpolidas.github.io/taxbachat/capital-gain-advance-tax-catchup/",
+   "keywords": [
+    "advance tax on capital gains",
+    "capital gain after september",
+    "missed advance tax capital gain",
+    "234c capital gains",
+    "section 425(4)",
+    "advance tax on property sale",
+    "advance tax on shares sold",
+    "31 march advance tax",
+    "ltcg advance tax",
+    "advance tax on dividend"
+   ],
+   "example": {
+    "gk_1": "elt",
+    "gd_1": "2026-11-10",
+    "ga_1": "625000",
+    "gk_2": "est",
+    "gd_2": "2027-01-20",
+    "ga_2": "100000",
+    "oth": "2000000",
+    "tds": "108000",
+    "p1": "15000",
+    "p2": "30000",
+    "age": "40",
+    "asof": "2026-12-27"
+   },
+   "empty": "Enter each gain or dividend with its date, and your other income for the year."
   },
   {
    "slug": "dividend-tax-calculator",
@@ -4178,6 +4212,37 @@
    "empty": "Enter the date of the sale to see your last dates."
   },
   {
+   "slug": "cgas-unused-balance-tax",
+   "name": "Capital Gains Account unused balance tax",
+   "group": "invest",
+   "blurb": "Money left in a Capital Gains Account? See how much is taxed, in which tax year, and until when you can still spend it.",
+   "url": "https://manishpolidas.github.io/taxbachat/cgas-unused-balance-tax/",
+   "keywords": [
+    "cgas unused amount",
+    "capital gains account scheme unutilised",
+    "cgas withdrawal tax",
+    "cgas after 3 years",
+    "54 unutilised deposit",
+    "54f unutilised deposit",
+    "close capital gains account",
+    "capital gains account tax",
+    "82",
+    "86"
+   ],
+   "example": {
+    "kind": "house",
+    "sdate": "2024-06-10",
+    "gain": "4000000",
+    "spent": "1000000",
+    "dep": "3000000",
+    "used": "1800000",
+    "ti": "1000000",
+    "rg": "new",
+    "res": "res"
+   },
+   "empty": "Enter the sale date, the gain and the deposit to see the tax on what is left."
+  },
+  {
    "slug": "disability-deduction-calculator",
    "name": "Disability and serious illness deduction calculator",
    "group": "family",
@@ -4265,6 +4330,41 @@
     "mo_2": "12"
    },
    "empty": "Enter the fee a similar school charges for each child."
+  },
+  {
+   "slug": "policy-exemption-before-you-buy",
+   "name": "Life insurance tax check before you buy",
+   "group": "family",
+   "blurb": "Offered an endowment, guaranteed plan or ULIP? Check the quote: the cover it needs and the premium that keeps maturity tax-free.",
+   "url": "https://manishpolidas.github.io/taxbachat/policy-exemption-before-you-buy/",
+   "keywords": [
+    "10(10d) check before buying",
+    "guaranteed plan tax free",
+    "5 lakh premium limit",
+    "ulip 2.5 lakh limit",
+    "endowment maturity tax",
+    "10 times sum assured",
+    "single premium policy tax",
+    "gift city insurance",
+    "high premium policy"
+   ],
+   "example": {
+    "kind": "trad",
+    "prem": "300000",
+    "sum": "2500000",
+    "health": "no",
+    "exk_1": "trad",
+    "exd_1": "2024-06-10",
+    "exp_1": "250000",
+    "exs_1": "3000000",
+    "exh_1": "no",
+    "mat": "5000000",
+    "yrs": "10",
+    "claimed": "0",
+    "inc": "1500000",
+    "age": "40"
+   },
+   "empty": "Enter the yearly premium and sum assured from the quote."
   },
   {
    "slug": "nri-share-fund-tax-calculator",
@@ -4507,6 +4607,39 @@
     "s2": "87.0"
    },
    "empty": "Enter the dates, what you paid and what you sold them for."
+  },
+  {
+   "slug": "reinvestment-clawback-checker",
+   "name": "Reinvestment clawback checker",
+   "group": "invest",
+   "blurb": "Saved capital gains tax with a new house or bonds? See what comes back into tax if you sell, pledge or buy another house too soon, and the safe date.",
+   "url": "https://manishpolidas.github.io/taxbachat/reinvestment-clawback-checker/",
+   "keywords": [
+    "sell new house within 3 years",
+    "54 exemption reversed",
+    "54f exemption withdrawn",
+    "54ec bonds loan",
+    "54ec bonds sold before 5 years",
+    "54f second house",
+    "capital gain exemption withdrawn",
+    "clawback",
+    "82",
+    "85",
+    "86"
+   ],
+   "example": {
+    "kind": "house",
+    "ex": "4000000",
+    "adate": "2025-06-01",
+    "ev": "sell",
+    "edate": "2027-01-15",
+    "cost": "6000000",
+    "price": "7500000",
+    "ti": "1000000",
+    "rg": "new",
+    "res": "res"
+   },
+   "empty": "Enter the gain you kept out of tax and the dates to see whether it comes back."
   },
   {
    "slug": "scss-calculator",
@@ -4860,6 +4993,32 @@
    "empty": "Enter at least one amount the family received."
   },
   {
+   "slug": "employer-paid-perk-tax-checker",
+   "name": "Employer-paid perk tax checker",
+   "group": "salary",
+   "blurb": "Employer pays the income tax on your flat, car or other perk? See how much of that tax is exempt, what is taxed, and the cash it is worth.",
+   "url": "https://manishpolidas.github.io/taxbachat/employer-paid-perk-tax-checker/",
+   "keywords": [
+    "employer paid tax on perquisites",
+    "10(10CC)",
+    "tax on tax",
+    "gross up salary",
+    "tax borne by employer",
+    "non-monetary perquisite",
+    "section 392(2)",
+    "192(1A)",
+    "perquisite tax paid by employer",
+    "net of tax salary"
+   ],
+   "example": {
+    "regime": "new",
+    "salary": "2400000",
+    "perk": "300000",
+    "kind": "kind"
+   },
+   "empty": "Enter your salary and the value of the perk."
+  },
+  {
    "slug": "daughter-in-law-and-reinvested-gift-checker",
    "name": "Gift to daughter-in-law or spouse put into a business",
    "group": "family",
@@ -4918,6 +5077,36 @@
    "empty": "Enter the date you bought it and the date you sold it to see the holding period."
   },
   {
+   "slug": "transfer-double-accommodation-perk-calculator",
+   "name": "Two company homes after a transfer: perk calculator",
+   "group": "salary",
+   "blurb": "Transferred and holding two employer homes or a hotel room? The lower one counts for 90 days, then both. See it month by month.",
+   "url": "https://manishpolidas.github.io/taxbachat/transfer-double-accommodation-perk-calculator/",
+   "keywords": [
+    "two company accommodation",
+    "transfer accommodation 90 days",
+    "retain quarter on transfer",
+    "double accommodation perquisite",
+    "hotel 15 days transfer",
+    "rule 15(2)(c)",
+    "company quarter transfer",
+    "rent free accommodation two houses"
+   ],
+   "example": {
+    "why": "transfer",
+    "emp": "other",
+    "salary": "2400000",
+    "regime": "new",
+    "okind": "own",
+    "opop": "15",
+    "oto": "2026-11-30",
+    "wfrom": "2026-07-01",
+    "wkind": "own",
+    "wpop": "40"
+   },
+   "empty": "Enter your salary, the day you got the new home and each home’s details."
+  },
+  {
    "slug": "defence-gallantry-and-operational-pension-checker",
    "name": "Defence gallantry and operational pension checker",
    "group": "family",
@@ -4950,6 +5139,39 @@
     "age": "45"
    },
    "empty": "Enter the pension for the year."
+  },
+  {
+   "slug": "form-123-perquisite-statement-checker",
+   "name": "Form 123 perquisite statement checker",
+   "group": "salary",
+   "blurb": "Check the perk statement your employer gives you: the right form for your salary, the sums, and the match with your payslips. With a letter to payroll.",
+   "url": "https://manishpolidas.github.io/taxbachat/form-123-perquisite-statement-checker/",
+   "keywords": [
+    "form 123",
+    "form 12ba",
+    "statement of perquisites",
+    "perquisite statement",
+    "form 130 perquisites",
+    "perks mismatch payslip",
+    "rule 204",
+    "section 392(5)",
+    "letter to payroll"
+   ],
+   "example": {
+    "salary": "1500000",
+    "form": "f123",
+    "regime": "new",
+    "kind_1": "house",
+    "val_1": "180000",
+    "rec_1": "60000",
+    "tax_1": "120000",
+    "pay_1": "120000",
+    "kind_2": "car",
+    "val_2": "60000",
+    "tax_2": "60000",
+    "pay_2": "36000"
+   },
+   "empty": "Enter your salary and at least one line from the statement."
   },
   {
    "slug": "inflation-calculator",
@@ -5220,6 +5442,39 @@
     "regime": "new"
    },
    "empty": "Pick the item and how you held it."
+  },
+  {
+   "slug": "current-year-loss-setoff-planner",
+   "name": "This year’s loss set-off planner",
+   "group": "invest",
+   "blurb": "Made a loss on a house, business, F&O or shares this year? See what it can reduce, the tax it saves in each regime and what carries forward.",
+   "url": "https://manishpolidas.github.io/taxbachat/current-year-loss-setoff-planner/",
+   "keywords": [
+    "loss set off",
+    "set off loss this year",
+    "intra head set off",
+    "inter head set off",
+    "business loss against capital gains",
+    "f&o loss against interest",
+    "house property loss 2 lakh",
+    "short term loss against long term gain",
+    "section 109"
+   ],
+   "example": {
+    "sal": "1500000",
+    "hp": "-100000",
+    "biz": "-300000",
+    "spec": "-40000",
+    "oth": "80000",
+    "st": "-50000",
+    "lt": "400000",
+    "view": "best",
+    "ded": "150000",
+    "age": "40",
+    "res": "res",
+    "ontime": "yes"
+   },
+   "empty": "Enter this year’s income and at least one loss to see the tax it saves."
   },
   {
    "slug": "bulk-tax-calculator",

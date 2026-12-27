@@ -68,6 +68,7 @@ def tools(ui):
         example={"yrs": "3", "ee": "60000", "er": "25000", "int": "15000", "pan": "y", "f15": "n"},
         empty="Enter your years of service and the amount to see the result.",
         out_title="Tax on your EPF withdrawal",
+        next=[("pf-early-withdrawal-recompute", "Out before five years? The tax, year by year", "en")],  # round-74 pf-early-withdrawal-recompute
         related=["epf-withdrawal-after-five-years", "epf-and-vpf", "employer-pf-contribution"],
         assume=f"TDS at {row['rate']:.0%} when the payout is ₹{row['thr']:,} or more ({row['np']:.0%} without PAN; section 392(7) of the Income-tax Act, 2025), as in the "
                "TDS rate finder. The split of the taxable part is as usually applied; check with a CA. Tax is a rough estimate "

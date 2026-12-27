@@ -80,7 +80,8 @@ def tools(ui):
               ("employer-nps-calculator", "Employer NPS: the deduction and your take-home"),
               ("pension-scheme-exit-tax-checker", "Leaving NPS? Tax on the exit, early exit or a nominee's claim", "en"),
               ("epf-withdrawal-tax-calculator", "Taking out your EPF? Tax on the withdrawal"),
-              ("recognised-pf-excess-salary-checker", "Employer PF above 12%, or PF trust interest above the notified rate", "en")],  # round-74
+              ("recognised-pf-excess-salary-checker", "Employer PF above 12%, or PF trust interest above the notified rate", "en"),  # round-74
+              ("pf-early-withdrawal-recompute", "Out before five years? The tax, year by year", "en")],  # round-74 pf-early-withdrawal-recompute
         assume=f"Tax year {ui.TAX_YEAR}, a resident employee. Contributions are the employer's share only. The extra "
                "tax is at your own slab with surcharge and cess, worked out with the site's tax engine.",
         sections=[

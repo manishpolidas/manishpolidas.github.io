@@ -1,0 +1,24 @@
+{
+ "page": "pf-early-withdrawal-recompute/",
+ "fn": "pf-early-withdrawal-recompute",
+ "cases": [
+  {"name": "No service typed", "in": {"er0": "60000"}, "expect": {"empty": true, "emptySub": "~Enter your years"}},
+  {"name": "No PF figures", "in": {"yrs": "3", "inc0": "1400000"}, "expect": {"empty": true, "emptySub": "~Enter each year"}},
+  {"name": "Example. 2026-27: 14,00,000 -> 93,600, 14,70,000 -> 1,04,520 (+10,920). 2025-26: 13,00,000 -> 78,000, 13,68,000 -> 88,608 (+10,608). 2024-25 old: 9,00,000 -> 96,200, 10,24,000 -> 1,24,488 (+28,288). Total 49,816. Reading 2: 15,96,000 -> 1,24,176 (+30,576), 13,04,000 -> 78,624 (+624), 9,62,000 -> 1,09,096 (+12,896): 44,096",
+   "in": {"yrs": "3", "age": "30", "inc0": "1400000", "er0": "60000", "ie0": "5000", "ir0": "5000", "inc1": "1300000", "er1": "60000", "ie1": "4000", "ir1": "4000", "inc2": "900000", "rg2": "old", "ded2": "60000", "er2": "60000", "ie2": "2000", "ir2": "2000"},
+   "expect": {"n.y0": 10920, "n.y1": 10608, "n.y2": 28288, "n.extra": 49816, "n.alt": 44096, "n.years": 3, "n.free": 0}},
+  {"name": "Same, 1,00,000 paid for 2024-25 against 96,200 worked out: 3,800 less",
+   "in": {"yrs": "3", "age": "30", "inc0": "1400000", "er0": "60000", "ie0": "5000", "ir0": "5000", "inc1": "1300000", "er1": "60000", "ie1": "4000", "ir1": "4000", "inc2": "900000", "rg2": "old", "ded2": "60000", "er2": "60000", "ie2": "2000", "ir2": "2000", "tax2": "100000"},
+   "expect": {"n.extra": 46016, "n.alt": 40296}},
+  {"name": "2022-23 old regime, 50,000 deduction taken back: 6,00,000 -> 33,800, 6,50,000 -> 44,200: 10,400", "in": {"yrs": "4.5", "age": "30", "inc4": "600000", "rg4": "old", "ded4": "50000"},
+   "expect": {"n.y4": 10400, "n.extra": 10400, "n.alt": 10400}},
+  {"name": "2022-23 new regime is left out: at least", "in": {"yrs": "4.5", "age": "30", "inc0": "1400000", "er0": "70000", "inc4": "1600000", "rg4": "new", "er4": "60000"},
+   "expect": {"n.skipped": 1, "n.extra": 10920, "verdict": "~at least"}},
+  {"name": "Under the rebate limit all through: nil", "in": {"yrs": "2", "age": "30", "inc0": "800000", "er0": "60000", "inc1": "700000", "er1": "50000"}, "expect": {"n.extra": 0, "n.alt": 0}},
+  {"name": "Exactly five years: tax-free", "in": {"yrs": "5", "er0": "60000"}, "expect": {"n.free": 1, "n.ex": "five", "n.extra": 0}},
+  {"name": "Ill-health", "in": {"yrs": "2", "why": "health", "er0": "60000"}, "expect": {"n.ex": "health", "n.free": 1}},
+  {"name": "Closure", "in": {"yrs": "2", "why": "close"}, "expect": {"n.ex": "close"}},
+  {"name": "Moved to a new employer's PF", "in": {"yrs": "2", "move": "pf"}, "expect": {"n.ex": "pf", "sub": "~8(1)(c)"}},
+  {"name": "Moved to a notified pension scheme", "in": {"yrs": "2", "move": "nps"}, "expect": {"n.ex": "nps", "sub": "~8(1)(d)"}}
+ ]
+}

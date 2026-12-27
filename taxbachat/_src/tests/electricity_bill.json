@@ -1,0 +1,472 @@
+{
+ "page": "electricity-bill-calculator/",
+ "fn": "electricity-bill-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Page example: 360 + 90 + 30 + 20 = 500 units; 300 + 1,000 + 1,600 + 100 = 3,000; AC 72% = 2,088; without it 2,900 - 500 = 2,400",
+   "in": {
+    "k_1": "ac",
+    "w_1": 1500,
+    "h_1": 8,
+    "k_2": "fan",
+    "w_2": 75,
+    "q_2": 4,
+    "h_2": 10,
+    "k_3": "fridge",
+    "y_3": 360,
+    "k_4": "geyser",
+    "w_4": 2000,
+    "h_4": 0.5,
+    "d_4": 20,
+    "up_1": 100,
+    "rt_1": 3,
+    "up_2": 300,
+    "rt_2": 5,
+    "rt_3": 8,
+    "e_fix": 100
+   },
+   "expect": {
+    "n.units": 500,
+    "n.bill": 3000,
+    "n.top": 1,
+    "n.topc": 2088,
+    "n.topstop": 2400,
+    "verdict": "~₹2,088"
+   }
+  },
+  {
+   "name": "New AC 1,000 watts: 120 units x 8 = 960 a month, 4,800 in 5 months, 36,000 back in 90 months",
+   "in": {
+    "k_1": "ac",
+    "w_1": 1500,
+    "h_1": 8,
+    "k_2": "fan",
+    "w_2": 75,
+    "q_2": 4,
+    "h_2": 10,
+    "k_3": "fridge",
+    "y_3": 360,
+    "k_4": "geyser",
+    "w_4": 2000,
+    "h_4": 0.5,
+    "d_4": 20,
+    "up_1": 100,
+    "rt_1": 3,
+    "up_2": 300,
+    "rt_2": 5,
+    "rt_3": 8,
+    "e_fix": 100,
+    "x_row": "1",
+    "x_w": 1000,
+    "x_p": 36000,
+    "x_m": 5
+   },
+   "expect": {
+    "n.less": 120,
+    "n.m": 960,
+    "n.y": 4800,
+    "n.pay": 90,
+    "hint": "~7 years 6 months"
+   }
+  },
+  {
+   "name": "Exactly 100 units: 300",
+   "in": {
+    "k_1": "ac",
+    "w_1": 1000,
+    "h_1": 1,
+    "d_1": 1,
+    "q_1": 100,
+    "up_1": 100,
+    "rt_1": 3,
+    "up_2": 300,
+    "rt_2": 5,
+    "rt_3": 8
+   },
+   "expect": {
+    "n.bill": 300
+   }
+  },
+  {
+   "name": "101 units: 305",
+   "in": {
+    "k_1": "ac",
+    "w_1": 1000,
+    "h_1": 1,
+    "d_1": 1,
+    "q_1": 101,
+    "up_1": 100,
+    "rt_1": 3,
+    "up_2": 300,
+    "rt_2": 5,
+    "rt_3": 8
+   },
+   "expect": {
+    "n.bill": 305
+   }
+  },
+  {
+   "name": "Exactly 300 units: 1,300",
+   "in": {
+    "k_1": "ac",
+    "w_1": 1000,
+    "h_1": 1,
+    "d_1": 1,
+    "q_1": 300,
+    "up_1": 100,
+    "rt_1": 3,
+    "up_2": 300,
+    "rt_2": 5,
+    "rt_3": 8
+   },
+   "expect": {
+    "n.bill": 1300
+   }
+  },
+  {
+   "name": "301 units: 1,308",
+   "in": {
+    "k_1": "ac",
+    "w_1": 1000,
+    "h_1": 1,
+    "d_1": 1,
+    "q_1": 301,
+    "up_1": 100,
+    "rt_1": 3,
+    "up_2": 300,
+    "rt_2": 5,
+    "rt_3": 8
+   },
+   "expect": {
+    "n.bill": 1308
+   }
+  },
+  {
+   "name": "Whole use at the slab reached, 300: 1,500",
+   "in": {
+    "k_1": "ac",
+    "w_1": 1000,
+    "h_1": 1,
+    "d_1": 1,
+    "q_1": 300,
+    "up_1": 100,
+    "rt_1": 3,
+    "up_2": 300,
+    "rt_2": 5,
+    "rt_3": 8,
+    "e_how": "all"
+   },
+   "expect": {
+    "n.bill": 1500
+   }
+  },
+  {
+   "name": "Whole use, 301: 2,408",
+   "in": {
+    "k_1": "ac",
+    "w_1": 1000,
+    "h_1": 1,
+    "d_1": 1,
+    "q_1": 301,
+    "up_1": 100,
+    "rt_1": 3,
+    "up_2": 300,
+    "rt_2": 5,
+    "rt_3": 8,
+    "e_how": "all"
+   },
+   "expect": {
+    "n.bill": 2408
+   }
+  },
+  {
+   "name": "Extra 1 a unit and 10% duty on units only: (300 + 100) x 1.1 + 100 = 540",
+   "in": {
+    "k_1": "ac",
+    "w_1": 1000,
+    "h_1": 1,
+    "d_1": 1,
+    "q_1": 100,
+    "up_1": 100,
+    "rt_1": 3,
+    "up_2": 300,
+    "rt_2": 5,
+    "rt_3": 8,
+    "e_fix": 100,
+    "e_oth": 1,
+    "e_duty": 10
+   },
+   "expect": {
+    "n.bill": 540
+   }
+  },
+  {
+   "name": "Replacement crosses a slab: 400 to 200 units saves 800 + 500 = 1,300",
+   "in": {
+    "k_1": "ac",
+    "w_1": 2000,
+    "h_1": 10,
+    "d_1": 20,
+    "up_1": 100,
+    "rt_1": 3,
+    "up_2": 300,
+    "rt_2": 5,
+    "rt_3": 8,
+    "x_row": "1",
+    "x_w": 1000
+   },
+   "expect": {
+    "n.m": 1300,
+    "n.less": 200
+   }
+  },
+  {
+   "name": "Old fridge 600 units a year, new 240: 30 a month",
+   "in": {
+    "k_1": "fridge",
+    "y_1": 600,
+    "up_1": 100,
+    "rt_1": 3,
+    "up_2": 300,
+    "rt_2": 5,
+    "rt_3": 8,
+    "x_row": "1",
+    "x_y": 240,
+    "x_p": 10800,
+    "x_m": 5
+   },
+   "expect": {
+    "n.less": 30,
+    "n.m": 90,
+    "n.y": 1080,
+    "n.pay": 120
+   }
+  },
+  {
+   "name": "New one uses more",
+   "in": {
+    "k_1": "ac",
+    "w_1": 1500,
+    "h_1": 8,
+    "k_2": "fan",
+    "w_2": 75,
+    "q_2": 4,
+    "h_2": 10,
+    "k_3": "fridge",
+    "y_3": 360,
+    "k_4": "geyser",
+    "w_4": 2000,
+    "h_4": 0.5,
+    "d_4": 20,
+    "up_1": 100,
+    "rt_1": 3,
+    "up_2": 300,
+    "rt_2": 5,
+    "rt_3": 8,
+    "x_row": "1",
+    "x_w": 2000,
+    "x_p": 1000
+   },
+   "expect": {
+    "hint": "~would not use less",
+    "n.pay": null
+   }
+  },
+  {
+   "name": "Label for new, watts for old: asks for the same basis",
+   "in": {
+    "k_1": "ac",
+    "w_1": 1500,
+    "h_1": 8,
+    "k_2": "fan",
+    "w_2": 75,
+    "q_2": 4,
+    "h_2": 10,
+    "k_3": "fridge",
+    "y_3": 360,
+    "k_4": "geyser",
+    "w_4": 2000,
+    "h_4": 0.5,
+    "d_4": 20,
+    "up_1": 100,
+    "rt_1": 3,
+    "up_2": 300,
+    "rt_2": 5,
+    "rt_3": 8,
+    "x_row": "1",
+    "x_y": 500
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~not its units a year"
+   }
+  },
+  {
+   "name": "Meter 400 against 500 listed",
+   "in": {
+    "k_1": "ac",
+    "w_1": 1500,
+    "h_1": 8,
+    "k_2": "fan",
+    "w_2": 75,
+    "q_2": 4,
+    "h_2": 10,
+    "k_3": "fridge",
+    "y_3": 360,
+    "k_4": "geyser",
+    "w_4": 2000,
+    "h_4": 0.5,
+    "d_4": 20,
+    "up_1": 100,
+    "rt_1": 3,
+    "up_2": 300,
+    "rt_2": 5,
+    "rt_3": 8,
+    "e_mtr": 400
+   },
+   "expect": {
+    "hint": "~100 units above"
+   }
+  },
+  {
+   "name": "Meter 500: close",
+   "in": {
+    "k_1": "ac",
+    "w_1": 1500,
+    "h_1": 8,
+    "k_2": "fan",
+    "w_2": 75,
+    "q_2": 4,
+    "h_2": 10,
+    "k_3": "fridge",
+    "y_3": 360,
+    "k_4": "geyser",
+    "w_4": 2000,
+    "h_4": 0.5,
+    "d_4": 20,
+    "up_1": 100,
+    "rt_1": 3,
+    "up_2": 300,
+    "rt_2": 5,
+    "rt_3": 8,
+    "e_mtr": 500
+   },
+   "expect": {
+    "hint": "~close to the meter"
+   }
+  },
+  {
+   "name": "No rates: units only",
+   "in": {
+    "k_1": "ac",
+    "w_1": 1500,
+    "h_1": 8,
+    "k_2": "fan",
+    "w_2": 75,
+    "q_2": 4,
+    "h_2": 10,
+    "k_3": "fridge",
+    "y_3": 360,
+    "k_4": "geyser",
+    "w_4": 2000,
+    "h_4": 0.5,
+    "d_4": 20
+   },
+   "expect": {
+    "n.units": 500,
+    "verdict": "~360 units"
+   }
+  },
+  {
+   "name": "One flat rate: 500 x 6 = 3,000",
+   "in": {
+    "k_1": "ac",
+    "w_1": 1500,
+    "h_1": 8,
+    "k_2": "fan",
+    "w_2": 75,
+    "q_2": 4,
+    "h_2": 10,
+    "k_3": "fridge",
+    "y_3": 360,
+    "k_4": "geyser",
+    "w_4": 2000,
+    "h_4": 0.5,
+    "d_4": 20,
+    "rt_1": 6
+   },
+   "expect": {
+    "n.bill": 3000
+   }
+  },
+  {
+   "name": "Above the last limit",
+   "in": {
+    "k_1": "ac",
+    "w_1": 1500,
+    "h_1": 8,
+    "k_2": "fan",
+    "w_2": 75,
+    "q_2": 4,
+    "h_2": 10,
+    "k_3": "fridge",
+    "y_3": 360,
+    "k_4": "geyser",
+    "w_4": 2000,
+    "h_4": 0.5,
+    "d_4": 20,
+    "up_1": 100,
+    "rt_1": 3
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~one more slab"
+   }
+  },
+  {
+   "name": "Slabs out of order",
+   "in": {
+    "k_1": "ac",
+    "w_1": 1500,
+    "h_1": 8,
+    "k_2": "fan",
+    "w_2": 75,
+    "q_2": 4,
+    "h_2": 10,
+    "k_3": "fridge",
+    "y_3": 360,
+    "k_4": "geyser",
+    "w_4": 2000,
+    "h_4": 0.5,
+    "d_4": 20,
+    "up_1": 300,
+    "rt_1": 3,
+    "up_2": 100,
+    "rt_2": 5,
+    "rt_3": 8
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Check slab 2"
+   }
+  },
+  {
+   "name": "25 hours a day",
+   "in": {
+    "w_1": 100,
+    "h_1": 25
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Nothing typed",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

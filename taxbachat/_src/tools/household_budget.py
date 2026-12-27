@@ -85,7 +85,9 @@ def tools(ui):
               ("goal-savings-calculator", "What to save each month for a goal"),
               ("emi-calculator", "Check an EMI before you take it"),
               ("failed-transaction-compensation-calculator", "Payment failed but money cut? What is due to you", "en"),  # round-85 failed-transaction-compensation-calculator
-              ("overtime-and-per-day-salary-calculator", "Work out overtime or a pay cut for leave", "en")],
+              ("overtime-and-per-day-salary-calculator", "Work out overtime or a pay cut for leave", "en"),
+              ("electricity-bill-calculator", "Find what is raising your electricity bill", "en"),  # round-86 electricity-bill-calculator
+              ("rooftop-solar-payback-calculator", "Would rooftop solar pay for itself?", "en")],  # round-86 rooftop-solar-payback-calculator
         assume="Every month is taken to be the same. Once-a-year bills are spread over 12 months.",
         sections=[
             ("How it works", ui.steps([

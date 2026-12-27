@@ -1,6 +1,6 @@
 {
- "page": "dead-proprietor-business-tax-duties/",
- "fn": "dead-proprietor-business-tax-duties",
+ "page": "family-business-after-a-death/",
+ "fn": "family-business-after-a-death",
  "cases": [
   {"name": "No date", "in": {"dod": ""}, "expect": {"empty": true, "emptySub": "~The rest can wait"}},
   {"name": "Date only: the limit is what they left", "in": {"dod": "2026-09-15"}, "expect": {"n.y": 2026, "n.own": 0, "verdict": "~what they left"}},
@@ -12,7 +12,7 @@
   {"name": "31 March 2026 is tax year 2025-26", "in": {"dod": "2026-03-31"}, "expect": {"n.y": 2025}},
   {"name": "1 April 2026 is tax year 2026-27", "in": {"dod": "2026-04-01"}, "expect": {"n.y": 2026}},
   {"name": "Not a real date", "in": {"dod": "2026-02-31"}, "expect": {"empty": true, "emptySub": "~Check the date"}},
-  {"name": "Dates: no audit 31 August 2027, second-quarter TDS statement 31 October 2026", "eval": "(function(){var r=TB.calc['dead-proprietor-business-tax-duties']({dod:'2026-09-15',prev:'yes',aud:'no',tds:'yes',bz:'me'});var s=JSON.stringify(r.csv);return /31 August 2027/.test(s)&&/31 October 2026/.test(s)&&!/31 October 2027/.test(s)})()", "expect": true},
-  {"name": "Business stopped: closure step appears", "eval": "/fifteen days/.test(TB.calc['dead-proprietor-business-tax-duties']({dod:'2026-09-15',bz:'stop'}).html)", "expect": true}
+  {"name": "Dates: no audit 31 August 2027, second-quarter TDS statement 31 October 2026", "eval": "(function(){var r=TB.calc['family-business-after-a-death']({dod:'2026-09-15',prev:'yes',aud:'no',tds:'yes',bz:'me'});var s=JSON.stringify(r.csv);return /31 August 2027/.test(s)&&/31 October 2026/.test(s)&&!/31 October 2027/.test(s)})()", "expect": true},
+  {"name": "Business stopped: closure step appears", "eval": "/fifteen days/.test(TB.calc['family-business-after-a-death']({dod:'2026-09-15',bz:'stop'}).html)", "expect": true}
  ]
 }

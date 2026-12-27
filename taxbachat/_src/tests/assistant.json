@@ -1761,7 +1761,7 @@
   {"name": "Round-82 safe-harbour-it-services-checker: Reach", "eval": "TLR(\"safe harbour rules it services\",\"safe-harbour-it\",\"safe-harbour-it-services-checker\")"},
   {"name": "Round-82 crypto-platform-reporting-preview: Reach", "eval": "TLR(\"form 167 crypto\",\"crypto-platform-reports\",\"crypto-platform-reporting-preview\")"},
   {"name": "Round-82 advance-ruling-eligibility-checker: Reach", "eval": "TLR(\"board for advance rulings\",\"advance-ruling-who\",\"advance-ruling-eligibility-checker\")"},
-  {"name": "Round-82 dead-proprietor-business-tax-duties: Reach", "eval": "TLR(\"legal heir liable for business tax\",\"business-after-death\",\"dead-proprietor-business-tax-duties\")"},
+  {"name": "Round-82 family-business-after-a-death: Reach", "eval": "TLR(\"legal heir liable for business tax\",\"business-after-death\",\"family-business-after-a-death\")"},
   {"name": "Round-82 closing-a-firm-tax-checklist: Reach", "eval": "TLR(\"notice of discontinuance of business\",\"closing-business\",\"closing-a-firm-tax-checklist\")"}
  ]
 }

@@ -18,7 +18,7 @@ Not confirmed, hedged on the page: how the limit is shared among several heirs; 
 heir using the person's old business losses; GST, licences and TAN after a death (GST sites not reachable)."""
 import tools.tax_calendar as cal
 
-SLUG = "dead-proprietor-business-tax-duties"
+SLUG = "family-business-after-a-death"
 VERIFIED = "2026-12-27"
 
 _D = {x["id"]: x["iso"] for x in cal.items()}

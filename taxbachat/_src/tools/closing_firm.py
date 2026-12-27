@@ -64,7 +64,7 @@ def tools(ui):
         out_title="Your closing checklist",
         next=[("closed-business-receipts-tax-calculator", "Money still coming in? See if it is taxed", "en"),
               ("business-asset-sale-calculator", "Selling machinery or other business assets"),
-              ("dead-proprietor-business-tax-duties", "The owner has died? The steps for the family", "en"),
+              ("family-business-after-a-death", "The owner has died? The steps for the family", "en"),
               ("who-signs-the-return", "Who signs the last return", "en")],
         assume="Income tax only. Covers the notice, returns and liability, not the tax on assets sold or shared out among partners.",
         small="Information, not advice. Not the Income Tax Department.",

@@ -2,7 +2,7 @@
    up to what the estate can meet (4), and personally only up to the value of assets parted with while tax is unpaid (5), (6). Section 312: an
    executor. Return and TDS dates come from the page data (tools/tax_calendar.py). Every sentence is fixed text; only amounts and dates vary. */
 (function () {
-  var T = TB.T, SLUG = "dead-proprietor-business-tax-duties";
+  var T = TB.T, SLUG = "family-business-after-a-death";
   var M = function (n) { return T.money(Math.round(n)); };
   var MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var ok = function (s) {

@@ -1,0 +1,21 @@
+{
+ "page": "tds-credit-in-other-name-helper/",
+ "fn": "tds-credit-in-other-name-helper",
+ "tol": 0,
+ "cases": [
+  {"name": "Nothing typed", "in": {"tds": "", "inc": ""}, "expect": {"empty": true}},
+  {"name": "Clubbed, share blank -> all 10,000 of TDS and 1 lakh of income to them",
+   "in": {"sit": "club", "pct": "", "inc": 100000, "tds": 10000, "filed": "no"},
+   "expect": {"n.pct": 100, "n.otherTds": 10000, "n.yourTds": 0, "n.otherInc": 100000, "n.yourInc": 0, "verdict": "~10,000"}},
+  {"name": "Joint FD, share blank -> 50%: 2,40,000 income and 24,000 TDS split 1,20,000 / 12,000 each",
+   "in": {"sit": "joint", "pct": "", "inc": 240000, "tds": 24000, "filed": "yes"},
+   "expect": {"n.pct": 50, "n.otherTds": 12000, "n.yourTds": 12000, "n.otherInc": 120000, "n.filed": "yes", "notes": "~50% assumed"}},
+  {"name": "Joint FD, other holder put in 30%: TDS 7,500 x 30% = 2,250 to them, 5,250 to you",
+   "in": {"sit": "joint", "pct": 30, "inc": 75000, "tds": 7500, "filed": "no"},
+   "expect": {"n.otherTds": 2250, "n.yourTds": 5250, "n.otherInc": 22500, "n.yourInc": 52500}},
+  {"name": "Heir with no share entered -> asks for the share", "in": {"sit": "heir", "pct": "", "inc": 50000, "tds": 5000}, "expect": {"empty": true}},
+  {"name": "Heir, 40% before death: 5,000 TDS -> 2,000 to the deceased",
+   "in": {"sit": "heir", "pct": 40, "inc": 50000, "tds": 5000, "filed": "ns"}, "expect": {"n.otherTds": 2000, "n.yourTds": 3000}},
+  {"name": "TDS larger than the income", "in": {"sit": "huf", "inc": 1000, "tds": 5000}, "expect": {"empty": true}}
+ ]
+}

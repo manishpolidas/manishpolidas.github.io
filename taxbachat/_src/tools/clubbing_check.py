@@ -88,7 +88,8 @@ def tools(ui):
         next=[("child-income-clubbing-calculator", "Money in a minor child’s name"), ("gift-tax-calculator", "Is the gift itself taxed?"),
               ("huf-tax-calculator", "The HUF’s own tax"),
               ("huf-partition-checker", "HUF partition: is it recognised, and who is liable?", "en"),  # round-65 huf-partition-checker
-              ("couple-tax-split-optimiser", "Couple tax split optimiser: who should claim what", "en")],  # round-66 couple-tax-split-optimiser
+              ("couple-tax-split-optimiser", "Couple tax split optimiser: who should claim what", "en"),  # round-66 couple-tax-split-optimiser
+              ("tds-credit-in-other-name-helper", "TDS cut on the receiver’s PAN? Move the credit to the person taxed", "en")],  # round-71 tds-credit-in-other-name-helper
         empty="Enter what the money or property earned to see whose return it goes in.",
         assume="It takes one gift at a time, treats each line of income as earned all year on that gift alone, and works out your extra tax "
                "as a resident under 60 with no other capital gains. A business loss is shown but not taxed.",

@@ -1,0 +1,26 @@
+{
+ "page": "closed-business-receipts-tax-calculator/",
+ "fn": "closed-business-receipts-tax-calculator",
+ "tol": 0,
+ "cases": [
+  {"name": "Nothing typed", "in": {"cdate": "", "rdate": "", "amt": ""}, "expect": {"empty": true}},
+  {"name": "Example: profession fees 2,00,000 less 10,000 costs = 1,90,000 in 2026-27; new regime: 6 lakh and 7.9 lakh both under the rebate, 0; old regime at 62 (3 lakh exempt): 6 lakh -> 30,000 x 1.04 = 31,200, 7.9 lakh -> 10,000 + 58,000 = 68,000 x 1.04 = 70,720; extra 39,520",
+   "in": {"kind": "prof", "recv": "me", "cdate": "2026-03-31", "rdate": "2026-08-10", "what": "fees", "amt": 200000, "costs": 10000, "salary": 0, "other": 600000, "ded": 0, "age": 62, "res": "res", "lossc": ""},
+   "expect": {"n.taxable": 190000, "n.year": "2026-27", "n.sec": "Section 320(5)", "n.cost": 10000, "n.nw": 0, "n.od": 39520}},
+  {"name": "Business fees 5 lakh on 15 lakh other income, age 40: new 15 lakh -> 1,05,000 x 1.04 = 1,09,200, 20 lakh -> 2,00,000 x 1.04 = 2,08,000, extra 98,800; old 15 lakh -> 2,62,500 x 1.04 = 2,73,000, 20 lakh -> 4,12,500 x 1.04 = 4,29,000, extra 1,56,000",
+   "in": {"kind": "biz", "cdate": "2025-12-31", "rdate": "2026-05-01", "what": "fees", "amt": 500000, "costs": "", "salary": 0, "other": 1500000, "ded": 0, "age": 40, "res": "res"},
+   "expect": {"n.taxable": 500000, "n.sec": "Section 320(4)", "n.nw": 98800, "n.od": 156000}},
+  {"name": "Bad debt 3 lakh, 2 lakh deducted, 1.5 lakh recovered: 1,50,000 - 1,00,000 = 50,000; closing-year loss 20,000 set off -> 30,000",
+   "in": {"kind": "biz", "cdate": "2025-06-30", "rdate": "2026-07-01", "what": "baddebt", "amt": 150000, "debt": 300000, "allowed": 200000, "lossc": 20000, "salary": 0, "other": 0, "age": 40},
+   "expect": {"n.taxable": 30000, "n.setoff": 20000, "n.sec": "Section 38(1)(d)", "n.nw": 0, "n.od": 0}},
+  {"name": "Dues already taxed on billing -> not taxed", "in": {"cdate": "2026-01-31", "rdate": "2026-06-01", "what": "taxed", "amt": 100000},
+   "expect": {"n.taxable": 0, "verdict": "~Not taxed"}},
+  {"name": "Waived liability never deducted -> not taxed", "in": {"cdate": "2026-01-31", "rdate": "2026-06-01", "what": "liab", "amt": 100000, "wasded": "no", "lossc": 5000},
+   "expect": {"n.taxable": 0, "n.setoff": 0}},
+  {"name": "Waived liability deducted earlier: 80,000 less closing-year loss 30,000 = 50,000", "in": {"cdate": "2026-01-31", "rdate": "2026-06-01", "what": "liab", "amt": 80000, "wasded": "yes", "lossc": 30000},
+   "expect": {"n.taxable": 50000, "n.setoff": 30000, "n.sec": "Section 38(1)(a)"}},
+  {"name": "Received in 2024-25 -> taxable, tax not worked out", "in": {"cdate": "2024-01-01", "rdate": "2024-06-01", "what": "fees", "amt": 50000},
+   "expect": {"n.taxable": 50000, "n.nw": -1, "notes": "~not worked out"}},
+  {"name": "Received before the closure", "in": {"cdate": "2026-06-01", "rdate": "2026-05-01", "what": "fees", "amt": 50000}, "expect": {"empty": true}}
+ ]
+}

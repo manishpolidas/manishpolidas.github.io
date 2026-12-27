@@ -501,6 +501,15 @@ def _life(ui):
               + fld("share", "Share of household spending that continues, %", "", "80", dec=True, val="80")
               + fld("sup", "Years your family would need support", "Blank uses 20", "20", dec=True),
               "Optional: change the assumptions")
+        # round 88: current policies against a term quote (blank = no change to the result)
+        + opt("Compare my current policies with a term plan",
+              fld("p1c", "Policy 1: life cover, ₹", "The sum assured, before bonuses", "7,50,000")
+              + fld("p1p", "Policy 1: premium for a year, ₹", "If you pay monthly, multiply by 12", "50,000")
+              + fld("p2c", "Policy 2: life cover, ₹", "Have more? Add the rest up here", "5,00,000")
+              + fld("p2p", "Policy 2: premium for a year, ₹", "", "30,000")
+              + fld("tqc", "Term plan quote: life cover, ₹", "From a quote at your age today", "1,00,00,000")
+              + fld("tqp", "Term plan quote: premium for a year, ₹", "Include any tax shown on the quote", "12,000"),
+              "Optional: cover and cost per ₹1 lakh")
         + opt("Is one policy's payout tax-free?",
               sel("pol", "Kind of policy",
                   [("trad", "Endowment, money-back or other non-ULIP"), ("ulip", "Unit-linked (ULIP)")], pick="trad")
@@ -534,6 +543,17 @@ def _life(ui):
             "plus ₹20 lakh of loans; plus the goals, ₹20 lakh × (1.06 ÷ 1.07)<sup>10</sup> = ₹18.2 lakh. In all, <b>₹1.26 crore</b>.",
             "The higher is ₹1.57 crore, rounded up to the next ₹5 lakh: about <b>₹1.6 crore</b> of term cover.",
         ]))
+    policies = (
+        "<p>Say Ravi already has two endowment policies, and a quote of ₹12,000 a year for a ₹1 crore term plan. These are made-up "
+        "figures: use your own.</p>"
+        + ui.table(["Policy", "Life cover", "Premium a year", "Per ₹1 lakh of cover"],
+                   [["Policy 1", "₹7,50,000", "₹50,000", "₹6,667"],
+                    ["Policy 2", "₹5,00,000", "₹30,000", "₹6,000"],
+                    ["Term plan quote", "₹1,00,00,000", "₹12,000", "₹120"]])
+        + "<p>The policies cover ₹12,50,000 of the ₹1.57 crore his family would need, so he still needs about ₹1.45 crore. At the "
+        "quoted price that costs about ₹17,400 a year. The endowment premium also buys savings that come back at maturity, so "
+        "this is not a like-for-like price. To weigh up stopping one, use the "
+        f"{ui.tool('insurance-surrender-or-continue-calculator', 'stop or keep a policy calculator')}.</p>")
     taxrules = ui.bullets([
         f"<b>A payout on death is tax-free</b> in both regimes, whatever the premium. {ui.brk('life-insurance-premium', 'Life insurance premiums')}.",
         "<b>Premiums count for 80C</b> (now section 123), in the old regime only, within the shared ₹1.5 lakh limit. For "
@@ -587,7 +607,8 @@ def _life(ui):
         name="Life insurance cover calculator",
         blurb="How much term cover your family needs by two methods, less what you already have, and when a policy's "
               "payout is tax-free.",
-        keywords=["life insurance", "term", "cover", "sum assured", "ulip", "10(10d)", "maturity", "premium", "80c"],
+        keywords=["life insurance", "term", "cover", "sum assured", "ulip", "10(10d)", "maturity", "premium", "80c",
+                  "endowment vs term", "premium per lakh"],
         h1="Life insurance cover calculator",
         lede="Work out the term cover your family needs by replacing your income and by adding up their needs, after "
              "what you already have. Then test whether the maturity money from a policy is tax-free.",
@@ -601,6 +622,7 @@ def _life(ui):
         sections=[
             ("How it works", how),
             ("A worked example", example),
+            ("Your current policies against a term plan", policies),
             ("When a policy is tax-free, and the Budget 2025 rules for ULIPs", taxrules),
             ("Common mistakes", mistakes),
             ("Questions", faq),

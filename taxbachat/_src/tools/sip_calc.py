@@ -19,6 +19,10 @@ VERIFIED = "2026-12-23"
 
 def tools(ui):
     fld, sel, date = ui.fld, ui.sel, ui.date
+
+    def count(*a):   # a count, so no "₹36" readout under it
+        return ui.fld(*a).replace('<input type="text"', '<input type="text" data-nowords', 1)
+
     form = (
         ui.fs("Your SIP",
               fld("amt", "Monthly SIP", "What you put in each month, in rupees", "10,000")
@@ -34,6 +38,12 @@ def tools(ui):
                      "Shows what the money at the end would buy in today’s prices", "6", dec=True)
                  + date("sd", "First instalment on", "Blank: the 1st of next month. Sets the redemption date and its tax year."),
                  "Optional")
+        # round 88: skip or stop the SIP (blank = no change to the result)
+        + ui.opt("What if I skip or stop the SIP?",
+                 count("pz_n", "Months you would skip", "12 for a year. Blank: no pause", "12")
+                 + count("pz_at", "Instalments paid before that", "36 for three years. Blank or 0: you start that much later", "36")
+                 + ui.chk("pz_stop", "I would stop for good", "No more instalments; what you have already put in stays invested"),
+                 "Optional")
     )
     return [dict(
         slug="sip-calculator",
@@ -46,7 +56,8 @@ def tools(ui):
         desc="SIP calculator with step-up and tax: what a monthly SIP could grow to at a return you assume, year by "
              "year, and what is left after tax if you redeem it all.",
         keywords=["sip", "sip calculator", "step up sip", "step-up sip", "systematic investment plan", "mutual fund sip",
-                  "sip returns", "sip maturity", "sip after tax", "inflation", "monthly investment", "corpus"],
+                  "sip returns", "sip maturity", "sip after tax", "inflation", "monthly investment", "corpus",
+                  "pause sip", "stop sip", "skip sip"],
         h1="SIP calculator with step-up and tax",
         lede="Enter a monthly SIP, how much it rises each year and a return you assume. See what it could grow to, year "
              "by year, and what you would keep after tax if you redeemed it all at the end.",
@@ -100,6 +111,16 @@ def tools(ui):
                   ["Tax", "20% of ₹7,665, plus 12.5% of ₹9,07,694 (above ₹1.25 lakh), plus 4% cess", "₹1,19,595"],
                   ["After tax", "", "₹21,20,764"]])
              + "<p>At 6% a year price rise, ₹22,40,359 in ten years buys what about ₹12,51,005 buys today.</p>"),
+            ("If you skip a year, or stop", "<p>Take the same SIP. You pay for three years, skip 12 months, then carry on to the end "
+             "of year 10.</p>" + ui.table(
+                 ["What changes", "Amount"],
+                 [["Instalments you did not pay", "₹1,20,000"],
+                  ["What they would have become by the end", "₹2,51,988"],
+                  ["Growth missed", "₹1,31,988"],
+                  ["Value at the end, with the pause", "₹19,88,371"]])
+             + "<p>The units you already hold stay invested and keep rising or falling. If you use a step-up, the SIP restarts at the "
+             "amount your plan would have reached. Before you pause, check with your fund house or platform how many months it allows "
+             "and how to restart.</p>"),
             ("Ways to pay less tax on a SIP", ui.bullets([
                 "<b>Redeem over several tax years.</b> The ₹1.25 lakh tax-free limit on long-term gains from equity "
                 "funds and listed shares is a year’s. Taking money out over a few years, or through an "

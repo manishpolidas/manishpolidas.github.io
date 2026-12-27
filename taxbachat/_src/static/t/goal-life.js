@@ -60,14 +60,64 @@
         "Any other policy that fails the test has its gain, the maturity money less the premiums you paid, added to your income and taxed at your slab rate; the insurer deducts 2% TDS on it.") + "</p>") + "</div>";
   }
 
+  // The policies you hold now against a term plan quote (round 88): cover, premium, and premium for each ₹1 lakh of cover.
+  // null when none of these fields is filled, so the rest of the page is unchanged.
+  function policies(v) {
+    var P = { list: [], cover: 0, prem: 0, notes: [], quote: 0 };
+    [1, 2].forEach(function (k) {
+      var c = G.amt(v, "p" + k + "c"), p = G.amt(v, "p" + k + "p");
+      if (!c && !p) return;
+      if (!c) { P.notes.push("Add the life cover of policy " + k + ": it is left out until you do."); return; }
+      if (!p) P.notes.push("Add the yearly premium of policy " + k + " to see its cost for each ₹1 lakh of cover.");
+      P.list.push({ k: k, c: c, p: p, per: p / c * 1e5 });
+      P.cover += c; P.prem += p;
+    });
+    var qc = G.amt(v, "tqc"), qp = G.amt(v, "tqp");
+    if (qc && qp) P.quote = qp / qc * 1e5;
+    else if (qc || qp) P.notes.push("Enter both the cover and the premium of the term plan quote to compare it.");
+    return P.list.length || P.quote || P.notes.length ? P : null;
+  }
+  // Result rows for them. gap is the cover still needed, or null when it is not worked out.
+  function polRows(P, gap) {
+    var rows = [];
+    if (P.list.length) rows.push(["Life cover from your current policies", P.cover]);
+    if (P.prem) rows.push(["Yearly premium on them", P.prem]);
+    P.list.forEach(function (x) { if (x.p) rows.push(["Policy " + x.k + ": yearly premium per ₹1 lakh of cover", x.per]); });
+    if (P.quote) {
+      rows.push(["Term plan quote: yearly premium per ₹1 lakh of cover", P.quote]);
+      if (P.cover) rows.push(["The same cover as your policies, at the term quote", P.cover / 1e5 * P.quote]);
+      if (gap) rows.push(["Yearly cost of the cover you still need, at the term quote", gap / 1e5 * P.quote]);
+    }
+    return rows;
+  }
+  function polHint(P) {
+    var h = [];
+    if (P.list.length) h.push("<b>The two prices do not buy the same thing.</b> An endowment or money-back premium also pays for savings that come back at maturity. A term plan pays only on death. Do not stop a policy on this figure alone: " +
+      '<a href="../insurance-surrender-or-continue-calculator/">compare stopping with keeping it</a>, and have any new cover in place first.');
+    if (P.quote) h.push("The term price is your quote scaled up or down. The real price for a different amount can differ, so ask for a quote for the exact cover.");
+    return h.concat(P.notes).join("<br>");
+  }
+  function polN(P) {
+    return { polCover: P.cover, polPrem: P.prem, per1: P.list[0] ? P.list[0].per : 0, per2: P.list[1] ? P.list[1].per : 0, perTerm: P.quote,
+      sameCost: P.quote * P.cover / 1e5 };
+  }
+  function add(n, more) { Object.keys(more).forEach(function (k) { n[k] = more[k]; }); return n; }
+
   function calc(v) {
     var age = G.amt(v, "age"), inc = G.amt(v, "inc"), sp = G.amt(v, "spend");
-    var pay = payout(v);
+    var pay = payout(v), pol = policies(v);
     if (!age || !inc) {
       if (pay && !pay.incomplete) {
-        return { verdict: pay.ok ? "This policy’s maturity money looks <em>tax-free</em>" : "This policy’s maturity money may be <em>taxable</em>",
+        var only = { verdict: pay.ok ? "This policy’s maturity money looks <em>tax-free</em>" : "This policy’s maturity money may be <em>taxable</em>",
           sub: "Enter your age and income above to also work out the cover you need.", html: payHtml(pay, v),
           n: { payOk: pay.ok ? 1 : 0, payLimit: Math.round(pay.limit || 0), payCap: pay.cap || 0 } };
+        if (pol) { only.rows = polRows(pol, null); only.hint = polHint(pol); add(only.n, polN(pol)); }
+        return only;
+      }
+      if (pol && pol.cover) {
+        return { verdict: "Your current policies give <em>" + big(pol.cover) + "</em> of life cover",
+          sub: "Enter your age and income above to see how far that is from what your family would need.",
+          rows: polRows(pol, null), hint: polHint(pol), n: polN(pol) };
       }
       if (!age && !inc && !sp) return { empty: true, emptySub: "Enter your age, your income and what your household spends each month." };
       if (!age) return { empty: true, emptySub: "Enter your age." };
@@ -79,7 +129,8 @@
     var i = G.pct(v, "infl", 0.06), r = G.pct(v, "ret", 0.07);
     var rep = G.pct(v, "rep", 0.7), share = G.pct(v, "share", 0.8);
     var N = retire - age, sup = Math.round(G.pick(v, "sup", 20)), gy = G.pick(v, "gy", 10);
-    var have = G.amt(v, "cover") + G.amt(v, "sav");
+    // The policies listed below may already be inside "existing life cover": the larger figure counts, never both.
+    var typed = G.amt(v, "cover"), held = pol ? Math.max(typed, pol.cover) : typed, have = held + G.amt(v, "sav");
     var loans = G.amt(v, "loans"), goal = G.amt(v, "goal");
 
     var fa = G.payFactor(r, i, N), needA = inc * rep * fa;
@@ -107,7 +158,7 @@
     if (loans) work.push(["Loans to clear", "Home, car and personal loans outstanding", loans]);
     if (goal) work.push(["Goals, in today’s money", money(goal) + " × ((1 + " + G.p(i) + ") ÷ (1 + " + G.p(r) + "))^" + gy, goalPV]);
     work.push(["Method 2, family’s needs", "Living costs + loans + goals", needB]);
-    if (have) work.push(["Cover and savings you already have", "Existing cover " + money(G.amt(v, "cover")) + " + savings " + money(G.amt(v, "sav")), have]);
+    if (have) work.push(["Cover and savings you already have", "Existing cover " + money(held) + " + savings " + money(G.amt(v, "sav")), have]);
     work.push(["Cover still needed", "The higher of the two methods, less what you have: " + money(top) + ", rounded up to the next ₹5 lakh", cover]);
 
     var html = payHtml(pay, v);
@@ -117,7 +168,7 @@
       "Cover from an employer’s group policy usually ends when you leave the job, so count only what you will keep.",
       "Leave loan EMIs out of the monthly spending you enter: the loans are counted on their own, so clearing them is part of the cover."
     ];
-    return {
+    var out = {
       verdict: verdict, sub: sub,
       cmp: [{ label: "Income replacement", value: big(needA) }, { label: "Family’s needs", value: big(needB) },
         { label: "You have", value: big(have), win: cover === 0 }],
@@ -131,6 +182,14 @@
       share: "My family would need about " + big(cover) + " of term cover on these numbers.",
       csv: [["Step", "How", "Amount"]].concat(work.map(function (w) { return [T.strip(w[0]), T.strip(w[1]), typeof w[2] === "number" ? Math.round(w[2]) : w[2]]; }))
     };
+    if (pol) {
+      if (typed && pol.cover) pol.notes.push(pol.cover > typed ? "Your policies add up to more than the existing life cover you typed, so " + money(pol.cover) + " is counted. If you typed other cover there, add these policies to it." :
+        "These policies are taken as part of the " + money(typed) + " of existing life cover you typed, so they are not counted twice.");
+      out.rows = out.rows.concat(polRows(pol, cover));
+      out.hint = polHint(pol) + "<br>" + hint;
+      add(out.n, polN(pol)); out.n.gapCost = pol.quote * cover / 1e5;
+    }
+    return out;
   }
 
   G.reg("life-insurance-cover-calculator", calc, {});

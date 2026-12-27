@@ -803,5 +803,19 @@
   "figure": "₹500",
   "count": 1,
   "reason": "worked example: the cost per share of that lot, not a tax limit"
+ },
+ {
+  "page": "stock-conversion-gain-calculator/",
+  "topic": "long-term gains",
+  "figure": "₹30 lakh",
+  "count": 1,
+  "reason": "round-70 stock-conversion-gain-calculator: worked example, the capital gain on a converted plot, not a tax limit"
+ },
+ {
+  "page": "stock-conversion-gain-calculator/",
+  "topic": "long-term gains",
+  "figure": "₹14 lakh",
+  "count": 1,
+  "reason": "round-70 stock-conversion-gain-calculator: worked example, the business income after conversion, not a tax limit"
  }
 ]

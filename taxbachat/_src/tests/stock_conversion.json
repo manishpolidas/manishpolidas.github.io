@@ -1,0 +1,17 @@
+{
+ "page": "stock-conversion-gain-calculator/",
+ "fn": "stock-conversion-gain-calculator",
+ "cases": [
+  {"name": "Nothing typed", "in": {"pdate": "", "pcost": "", "cdate": "", "fmv": "", "sdate": "", "sprice": ""}, "expect": {"empty": true}},
+  {"name": "Example: capital gain 50 lakh - 20 lakh = 30 lakh; indexed 50 lakh - 20 lakh x 348/254 = 22,59,843; business income 65 - 50 - 1 = 14 lakh; flat 12.5% (3.75 lakh) beats 20% indexed (4.52 lakh)",
+   "in": {"atype": "land", "pdate": "2015-06-01", "pcost": 2000000, "cdate": "2023-04-10", "fmv": 5000000, "sdate": "2026-09-15", "sprice": 6500000, "scost": 100000, "pct": "", "salary": 0, "other": 800000, "res": "res", "regime": "new"},
+   "expect": {"n.cg": 3000000, "n.cgIdx": 2259843, "n.biz": 1400000, "n.lt": 1, "n.year": "2026-27", "n.idx": 0}},
+  {"name": "Half sold: gain 50% x (50 - 20 lakh) = 15 lakh; business 65 - 25 - 1 = 39 lakh",
+   "in": {"atype": "land", "pdate": "2015-06-01", "pcost": 2000000, "cdate": "2023-04-10", "fmv": 5000000, "sdate": "2026-09-15", "sprice": 6500000, "scost": 100000, "pct": 50, "salary": 0, "other": 0, "res": "res", "regime": "new"},
+   "expect": {"n.cg": 1500000, "n.biz": 3900000, "notes": "~Only 50%"}},
+  {"name": "Short-term (12 months to conversion): gain 1 lakh and business 50,000 at slab rates on 12 lakh other income: tax on 13.5 lakh = 20,000 + 40,000 + 22,500 = 82,500 (no rebate above 12 lakh), on 12 lakh nil after rebate; 82,500 x 1.04 = 85,800",
+   "in": {"atype": "other", "pdate": "2025-01-01", "pcost": 100000, "cdate": "2026-01-01", "fmv": 200000, "sdate": "2026-06-01", "sprice": 250000, "scost": "", "pct": "", "salary": 0, "other": 1200000, "res": "res", "regime": "new"},
+   "expect": {"n.cg": 100000, "n.biz": 50000, "n.lt": 0, "n.tax": 85800}},
+  {"name": "Sale before conversion", "in": {"pdate": "2015-01-01", "pcost": 100000, "cdate": "2020-01-01", "fmv": 200000, "sdate": "2019-01-01", "sprice": 300000}, "expect": {"empty": true}}
+ ]
+}

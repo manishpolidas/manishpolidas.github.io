@@ -1,0 +1,23 @@
+{
+ "page": "compulsory-acquisition-compensation-calculator/",
+ "fn": "compulsory-acquisition-compensation-calculator",
+ "cases": [
+  {"name": "Nothing typed", "in": {"pdate": "", "pcost": "", "tdate": "", "award": "", "arec": "", "enha_1": "", "enhd_1": "", "inta_1": "", "intd_1": ""}, "expect": {"empty": true}},
+  {"name": "Example: award 60 lakh less cost 12 lakh = 48 lakh, plus increase 15 lakh at nil cost = 63 lakh of gains, all 2026-27; interest 4 lakh, half taxable = 2 lakh; flat 12.5% (63 lakh x 12.5% = 7.875 lakh) beats 20% on 37.44 lakh indexed gain (60 lakh - 12 lakh x 376/200) plus 12.5% on 15 lakh (9.363 lakh)",
+   "in": {"farm": "no", "law": "other", "pdate": "2012-05-10", "pcost": 1200000, "tdate": "2025-11-15", "award": 6000000, "arec": "2026-05-20", "enha_1": 1500000, "enhd_1": "2026-12-01", "inta_1": 400000, "intd_1": "2026-12-01", "salary": 1200000, "res": "res", "regime": "new"},
+   "expect": {"n.gain": 4800000, "n.gainIdx": 3744000, "n.gainTaxable": 6300000, "n.intTaxable": 200000, "n.years": 1, "n.firstYear": "2026-27", "n.idx": 0, "n.lt": 1, "next": "~Track the dates to reinvest", "hint": "~20 November 2026"}},
+  {"name": "Non-resident, no other income: long-term gain 14 lakh - 10 lakh = 4 lakh at 12.5% = 50,000, cess 4% = 52,000",
+   "in": {"farm": "no", "law": "other", "pdate": "2020-04-01", "pcost": 1000000, "tdate": "2026-05-01", "award": 1400000, "arec": "2026-06-01", "enha_1": "", "enhd_1": "", "inta_1": "", "intd_1": "", "salary": 0, "other": 0, "res": "nr", "regime": "new"},
+   "expect": {"n.gain": 400000, "n.gainTaxable": 400000, "n.tax": 52000, "n.idx": 0}},
+  {"name": "Urban farmland farmed 2 years: gain 8 lakh exempt (Schedule III Sl. No. 18); interest 1 lakh, 50,000 taxable",
+   "in": {"farm": "urban", "law": "other", "pdate": "2010-04-01", "pcost": 200000, "tdate": "2026-04-15", "award": 1000000, "arec": "2026-05-01", "enha_1": "", "enhd_1": "", "inta_1": 100000, "intd_1": "2026-07-01", "salary": 0, "other": 0, "res": "res", "regime": "new"},
+   "expect": {"n.gainTaxable": 0, "n.exempt": 800000, "n.intTaxable": 50000, "n.tax": 0}},
+  {"name": "Increase paid under an interim order on 1 December 2025, final order 1 August 2026: taxed in 2026-27; first award received 1 June 2024 (2024-25), tax not worked out",
+   "in": {"farm": "no", "law": "other", "pdate": "2015-04-01", "pcost": 500000, "tdate": "2023-06-01", "award": 1500000, "arec": "2024-06-01", "enha_1": 300000, "enhd_1": "2025-12-01", "enhf_1": "2026-08-01", "inta_1": "", "intd_1": "", "salary": 0, "res": "res", "regime": "new"},
+   "expect": {"n.years": 2, "n.firstYear": "2024-25", "n.gainTaxable": 1300000, "notes": "~not worked out"}},
+  {"name": "Award under the 2013 law received in 2026-27: the gain is exempt (serial 38C), with the hedge note",
+   "in": {"farm": "no", "law": "2013", "pdate": "2015-04-01", "pcost": 500000, "tdate": "2026-04-10", "award": 2500000, "arec": "2026-06-01", "enha_1": "", "enhd_1": "", "inta_1": "", "intd_1": "", "salary": 0, "res": "res", "regime": "new"},
+   "expect": {"n.gainTaxable": 0, "n.exempt": 2000000, "verdict": "~Nothing taxable", "notes": "~not confirmed here"}},
+  {"name": "Transfer before purchase", "in": {"pdate": "2020-01-01", "pcost": 100000, "tdate": "2019-01-01", "award": 200000, "arec": "2020-02-01"}, "expect": {"empty": true}}
+ ]
+}

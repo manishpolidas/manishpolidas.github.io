@@ -26,12 +26,12 @@
   },
   {
    "name": "Yours but 41,000 against 32,800 -> value mismatch of 8,200",
-   "in": {"val": "41000", "mine": "32800", "rel": "yes", "yr": "same", "joint": "no"},
+   "in": {"val": "41000", "realamt": "32800", "rel": "yes", "yr": "same", "joint": "no"},
    "expect": {"n.cls": "value", "n.diff": 8200}
   },
   {
    "name": "Yours and the same amount -> correct",
-   "in": {"val": "41000", "mine": "41000", "rel": "yes", "yr": "same", "joint": "no"},
+   "in": {"val": "41000", "realamt": "41000", "rel": "yes", "yr": "same", "joint": "no"},
    "expect": {"n.cls": "ok"}
   },
   {

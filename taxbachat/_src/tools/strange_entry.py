@@ -48,7 +48,7 @@ def tools(ui):
              sel("rel", "Do you deal with this reporter at all?", [
                  ("yes", "Yes: I have an account, holding or deal with them"),
                  ("no", "No: I have never dealt with them"), ("ns", "Not sure")], pick="yes")
-             + fld("mine", "What you really had from it (optional)", "From your passbook, statement or contract. Blank "
+             + fld("realamt", "What you really had from it (optional)", "From your passbook, statement or contract. Blank "
                    "if you do not know")
              + sel("yr", "When did it really happen?", [("same", "In the tax year the AIS shows"),
                                                          ("other", "In an earlier or later tax year"),

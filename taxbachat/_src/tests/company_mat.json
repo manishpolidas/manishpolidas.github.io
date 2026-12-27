@@ -25,7 +25,7 @@
   {"name": "Section 201 company without its normal tax: asks for it",
    "in": {"rg": "s201", "ti": 5000000, "np": 5000000}, "expect": {"empty": true, "emptySub": "~section 201"}},
   {"name": "Section 201 company, normal tax 5,00,000 entered, credit 3,00,000: cap 1,25,000; pays 3,75,000; carries 1,75,000",
-   "in": {"rg": "s201", "ti": 5000000, "tx": 500000, "cr": 300000}, "expect": {"n.norm": 500000, "n.used": 125000, "n.pay": 375000, "n.left": 175000}},
+   "in": {"rg": "s201", "ti": 5000000, "ntax": 500000, "cr": 300000}, "expect": {"n.norm": 500000, "n.used": 125000, "n.pay": 375000, "n.left": 175000}},
   {"name": "IFSC unit: 9% of 50,00,000 = 4,50,000 x 1.04 = 4,68,000",
    "in": {"rg": "reg", "ifsc": "yes", "np": 5000000}, "expect": {"n.mat": 468000, "n.rate": 0.09, "notes": "~International Financial Services Centre"}},
   {"name": "Adjustments: 40,00,000 + depreciation 10,00,000 + other 3,00,000 - (10,00,000 - revaluation 2,00,000) - loss 5,00,000 - other 1,00,000 = 39,00,000; MAT 5,46,000 x 1.04 = 5,67,840; normal 15,00,000 x 25% x 1.04 = 3,90,000",
@@ -34,6 +34,6 @@
   {"name": "Accounts show a loss of 20,00,000: book profit negative, MAT nil; normal 10,00,000 x 25% x 1.04 = 2,60,000",
    "in": {"rg": "reg", "ti": 1000000, "np": -2000000}, "expect": {"n.bp": -2000000, "n.mat": 0, "n.pay": 260000, "notes": "~is a loss"}},
   {"name": "Normal tax entered 30,00,000 on normal rates: MAT on 1,00,00,000 = 14,56,000; normal tax paid; no section 200 comparison",
-   "in": {"rg": "reg", "tx": 3000000, "np": 10000000}, "expect": {"n.norm": 3000000, "n.pay": 3000000, "n.payMat": 0}}
+   "in": {"rg": "reg", "ntax": 3000000, "np": 10000000}, "expect": {"n.norm": 3000000, "n.pay": 3000000, "n.payMat": 0}}
  ]
 }

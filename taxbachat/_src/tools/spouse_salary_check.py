@@ -46,7 +46,7 @@ def tools(ui):
             + fs("The business",
                  seg("kind", "What kind of business is it?", [("co", "A company"),
                                                              ("firm", "A firm, LLP, proprietorship or other concern")])
-                 + fld("mine", "Your own share, %", "Company: voting power of shares you own beneficially, not fixed-dividend "
+                 + fld("myshare", "Your own share, %", "Company: voting power of shares you own beneficially, not fixed-dividend "
                        "shares. Otherwise: your share of profits. Use the highest in the year", "40", dec=True)
                  + fld("rel", "Your relatives’ share, %", "Your spouse, brothers, sisters, parents, grandparents, children and "
                        "grandchildren, added up", "20", dec=True))
@@ -87,7 +87,7 @@ def tools(ui):
         script="t/spouse-salary-check.js",
         css=CSS,
         layout="stack",
-        example={"kind": "co", "mine": "40", "rel": "20", "pay": "600000", "ptype": "sal", "skill": "no", "me": "2000000",
+        example={"kind": "co", "myshare": "40", "rel": "20", "pay": "600000", "ptype": "sal", "skill": "no", "me": "2000000",
                  "merg": "new", "sp": "100000", "sprg": "new", "prev": "none"},
         empty="Enter the holdings, your spouse’s pay and both incomes to see whose income it is.",
         out_title="Whose income is the pay?",

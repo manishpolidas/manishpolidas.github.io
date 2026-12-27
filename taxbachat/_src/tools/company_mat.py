@@ -103,7 +103,7 @@ def tools(ui):
            + seg("ifsc", "A unit in an IFSC, earning only in convertible foreign exchange?", [("no", "No"), ("yes", "Yes")]))
         + fs("Normal tax, tax year 2026-27",
              fld("ti", "Total income", "Worked out under the Act’s normal provisions, after deductions")
-             + fld("tx", "Normal tax, if you have it", "With surcharge and cess. Needed for a section 201 company "
+             + fld("ntax", "Normal tax, if you have it", "With surcharge and cess. Needed for a section 201 company "
                    "or income at special rates; leave blank and it is worked out from total income", ph=""))
         + fs("Book profit (section 206(1)(c))",
              fld("np", "Net profit in the statement of profit and loss", "A loss as a minus figure", neg=True)

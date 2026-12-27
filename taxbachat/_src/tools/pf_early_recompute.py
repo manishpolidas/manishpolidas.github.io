@@ -114,7 +114,7 @@ def tools(ui):
         next=[("epf-withdrawal-tax-calculator", "TDS on the withdrawal, and how to avoid it"),
               ("epf-passbook-reconciler", "Check the contributions and interest in your passbook", "en"),
               ("tax-by-year-comparison", "The same income under each year’s rates")],
-        related=["epf-withdrawal-after-five-years", "transfer-epf-when-changing-jobs", "epf-and-vpf"],
+        related=["epf-withdrawal-after-five-years", "epf-and-vpf"],
         assume=f"Information, not advice. A resident who took the PF out in {C.TAX_YEAR}, with income taxed at slab rates "
                "only. Tax includes surcharge and cess, from this site’s rates for each year. The Act does not spell out how "
                "each year’s income is rebuilt, so the page shows two readings; the assessing officer’s figure can differ.",

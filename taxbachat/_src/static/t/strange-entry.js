@@ -21,7 +21,7 @@
   var calc = function (v) {
     var L = readLine(v.line), val = num(v.val) || L.amt;
     if (!val) return { empty: true, emptySub: "Enter the amount the AIS shows, or paste the AIS line." };
-    var mine = num(v.mine), kind = D.kind[v.kind] || "Entry", src = String(v.src || "").trim();
+    var mine = num(v.realamt), kind = D.kind[v.kind] || "Entry", src = String(v.src || "").trim();
     var warn = ["w_more", "w_otp", "w_copy"].filter(function (k) { return v[k] === "1" || v[k] === true; }).length;
     var dup = v.dup === "1" || v.dup === true;
     var n = { val: val, warn: warn, tan: L.tan };

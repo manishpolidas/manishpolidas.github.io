@@ -15,6 +15,11 @@ for f in sorted(SITE.rglob("*.html")):
     pages += 1
     s = f.read_text(encoding="utf-8")
     ids = set(re.findall(r'\sid="([^"]+)"', s))
+    seen = set()  # a field that shares an id with the menu or the result panel reads and writes the wrong element
+    for i in re.findall(r'<[a-z][^>]*?\sid="([^"]+)"', re.sub(r"<script.*?</script>", "", s, flags=re.S)):
+        if i in seen:
+            bad.append((f.relative_to(ROOT).as_posix(), "duplicate id " + i))
+        seen.add(i)
     for m in re.finditer(r'\s(?:href|src)="([^"]+)"', s):
         u = html.unescape(m.group(1))
         links += 1

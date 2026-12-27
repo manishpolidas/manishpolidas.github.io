@@ -25,8 +25,8 @@
       var rg = ({ s200: 1, s201: 1 })[v.rg] ? v.rg : "reg";
       var big = v.big === "yes", ifsc = v.ifsc === "yes";
       var ti = amt(v.ti), np = Math.round(+v.np || 0);
-      var txGiven = v._given && ("tx" in v._given) ? !!v._given.tx : (v.tx != null && v.tx !== "");
-      var tx = amt(v.tx);
+      var txGiven = v._given && ("ntax" in v._given) ? !!v._given.ntax : (v.ntax != null && v.ntax !== "");
+      var tx = amt(v.ntax);
       var aTax = amt(v.a_tax), aDep = amt(v.a_dep), rv = Math.min(amt(v.rv), aDep), aOth = amt(v.a_oth);
       var lLoss = amt(v.l_loss), lOth = amt(v.l_oth), cr = amt(v.cr);
 

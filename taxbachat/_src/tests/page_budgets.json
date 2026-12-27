@@ -9,8 +9,8 @@
    "gz": 95232
   },
   "calculators/index.html": {
-   "raw": 276480,
-   "gz": 74752
+   "raw": 285696,
+   "gz": 77824
   },
   "tax-saving-plan/index.html": {
    "raw": 195584,
@@ -25,8 +25,8 @@
    "gz": 39936
   },
   "whats-new/index.html": {
-   "raw": 121856,
-   "gz": 35840
+   "raw": 124928,
+   "gz": 36864
   },
   "hi/pro-scenario-compare/index.html": {
    "raw": 114688,
@@ -307,8 +307,8 @@
    "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
   },
   "calculators/": {
-   "raw": 338944,
-   "gz": 96256,
+   "raw": 349184,
+   "gz": 99328,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
   "hi/additional-depreciation-on-new-machinery/": {

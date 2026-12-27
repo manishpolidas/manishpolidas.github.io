@@ -12,8 +12,8 @@
   function calc(v) {
     var g = v._given || {}, pay = pos(v.pay), none = { clubbed: 0, amt: 0, extra: 0 };
     if (!pay) return { empty: true, emptySub: "Enter your spouse’s pay from the business.", n: none };
-    if (!g.mine && !g.rel) return { empty: true, emptySub: "Enter your share of the business, and your relatives’ share.", n: none };
-    var co = v.kind !== "firm", mine = Math.min(100, pos(v.mine)), rel = Math.min(100, pos(v.rel));
+    if (!g.myshare && !g.rel) return { empty: true, emptySub: "Enter your share of the business, and your relatives’ share.", n: none };
+    var co = v.kind !== "firm", mine = Math.min(100, pos(v.myshare)), rel = Math.min(100, pos(v.rel));
     var over = mine + rel > 100.001, joint = r2(Math.min(100, mine + rel));
     var subst = mine > 0 && joint >= LINE;
     var skill = v.skill === "yes" || v.skill === "part" || v.skill === "exp" ? v.skill : "no";

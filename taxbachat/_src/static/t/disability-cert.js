@@ -30,7 +30,7 @@
     var bad = !valid(v.issue) ? "Enter the date the certificate was issued."
       : v.issue > today ? "Enter an issue date that is not in the future."
         : !perm && !valid(v.expiry) ? "Enter the date it is valid until, or choose Permanent."
-          : !perm && v.expiry < v.issue ? "Enter a valid-until date after the issue date."
+          : !perm && v.expiry < v.issue ? "Choose an end date that is after the issue date."
             : !pct || pct > 100 ? "Enter the disability percentage, from 1 to 100." : "";
     if (bad) return { empty: true, emptySub: bad };
 

@@ -1,0 +1,17 @@
+{
+ "page": "loan-interest-double-claim-checker/",
+ "fn": "loan-interest-double-claim-checker",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the interest"}},
+  {"name": "Example: claimed 2L+2.8L=4.8L barred; 1.2L above the limit + 3L new regime = 4.2L no deduction; 69L-9L=60L; at least 9L-4.2L=4.8L out", "in": {"iyy_1": "2023", "iyp_1": 320000, "iyc_1": 200000, "iyr_1": "old", "iyu_1": "self", "iyy_2": "2024", "iyp_2": 300000, "iyc_2": 0, "iyr_2": "new", "iyu_2": "self", "iyy_3": "2025", "iyp_3": 280000, "iyc_3": 280000, "iyr_3": "new", "iyu_3": "let", "pcost": 6900000, "inc": 900000}, "expect": {"n.paid": 900000, "n.claimed": 480000, "n.none": 420000, "n.could": 0, "n.safe": 6000000, "n.high": 6420000, "n.must": 480000, "hint": "~at least"}},
+  {"name": "Old regime, 2.6L paid, 1.5L claimed: 50,000 within the 2L limit, 60,000 above", "in": {"iyy_1": "2022", "iyp_1": 260000, "iyc_1": 150000, "iyr_1": "old", "iyu_1": "self"}, "expect": {"n.could": 50000, "n.none": 60000}},
+  {"name": "Two loans in one year share the limit: 1.5L claimed on one leaves 50,000 for the other", "in": {"iyy_1": "2022", "iyp_1": 150000, "iyc_1": 150000, "iyr_1": "old", "iyu_1": "self", "iyy_2": "2022", "iyp_2": 120000, "iyc_2": 0, "iyr_2": "old", "iyu_2": "self"}, "expect": {"n.could": 50000, "n.none": 70000}},
+  {"name": "Let out and unclaimed: could have been claimed", "in": {"iyy_1": "2025", "iyp_1": 280000, "iyc_1": 0, "iyr_1": "new", "iyu_1": "let"}, "expect": {"n.claimed": 0, "n.could": 280000, "n.none": 0, "verdict": "~may still not count"}},
+  {"name": "Before ready 5L, one instalment of 1L claimed on top of 1L: 4L still claimable", "in": {"iyy_1": "2023", "iyp_1": 500000, "iyc_1": 0, "iyr_1": "old", "iyu_1": "uc", "iyy_2": "2024", "iyp_2": 100000, "iyc_2": 200000, "iyr_2": "old", "iyu_2": "self"}, "expect": {"n.claimed": 200000, "n.could": 400000, "n.none": 0}},
+  {"name": "Claimed more than listed", "in": {"iyy_1": "2024", "iyp_1": 100000, "iyc_1": 200000, "iyr_1": "old", "iyu_1": "self"}, "expect": {"empty": true, "emptySub": "~before the home was ready"}},
+  {"name": "New regime did not exist in 2018-19", "in": {"iyy_1": "2018", "iyp_1": 100000, "iyc_1": 0, "iyr_1": "new", "iyu_1": "self"}, "expect": {"empty": true, "emptySub": "~old regime for 2018-19"}},
+  {"name": "STT comes out: 10L - 5,000", "in": {"iyy_1": "2025", "iyp_1": 100000, "iyc_1": 100000, "iyr_1": "old", "iyu_1": "let", "pcost": 1000000, "stt": 5000}, "expect": {"n.safe": 995000, "n.must": 5000, "hint": "~securities transaction tax"}},
+  {"name": "More interest in the cost than listed", "in": {"iyy_1": "2025", "iyp_1": 100000, "iyc_1": 0, "iyr_1": "new", "iyu_1": "self", "pcost": 1000000, "inc": 200000}, "expect": {"empty": true, "emptySub": "~every year"}}
+ ]
+}

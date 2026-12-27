@@ -1726,6 +1726,8 @@
   {"name": "Round-63 forfeited-property-advance-tax: Reach: the calculator from “earnest money forfeited tax”", "eval": "TLR(\"earnest money forfeited tax\",\"forfeited-advance\",\"forfeited-property-advance-tax\")"},
   {"name": "Round-63 forfeited-property-advance-tax: Reach: “buyer backed out, I kept the token money, is it taxable”", "eval": "TLR(\"buyer backed out i kept the token money is it taxable\",\"forfeited-advance\",\"forfeited-property-advance-tax\")"},
   {"name": "Round-78 stamp-value-dispute-helper: Reach", "eval": "TLR(\"dispute circle rate valuation officer\",\"stamp-value-dispute\",\"stamp-value-dispute-helper\")"},
-  {"name": "Round-78 old-advance-kept-cost-adjuster: Reach", "eval": "TLR(\"advance kept years ago selling property now\",\"old-advance-cost\",\"old-advance-kept-cost-adjuster\")"}
+  {"name": "Round-78 old-advance-kept-cost-adjuster: Reach", "eval": "TLR(\"advance kept years ago selling property now\",\"old-advance-cost\",\"old-advance-kept-cost-adjuster\")"},
+  {"name": "Round-79 loan-interest-double-claim-checker: Reach", "eval": "TLR(\"add home loan interest to cost of flat\",\"loan-interest-in-cost\",\"loan-interest-double-claim-checker\")"},
+  {"name": "Round-79 sovereign-gold-bond-exit-route: Reach", "eval": "TLR(\"redeem sgb or sell on exchange\",\"sgb-exit-route\",\"sovereign-gold-bond-exit-route\")"}
  ]
 }

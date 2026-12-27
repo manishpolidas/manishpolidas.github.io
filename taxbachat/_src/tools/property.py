@@ -310,7 +310,8 @@ def tools(ui):
         slug="gold-tax-calculator",
         next=[("capital-gains-exemption-calculator", "Save the tax by buying a house (54F)"), ("advance-tax-calculator", "Advance tax on the gain"),
               ("bond-debenture-tax-calculator", "Tax on selling a bond or debenture"),  # round-64 bond-debenture-tax-calculator
-              ("personal-asset-sale-checker", "Selling a car, art or household goods? Is it taxed?", "en")],  # round-65 personal-asset-sale-checker
+              ("personal-asset-sale-checker", "Selling a car, art or household goods? Is it taxed?", "en"),  # round-65 personal-asset-sale-checker
+              ("sovereign-gold-bond-exit-route", "Gold bond: redeem with the RBI or sell on the exchange?", "en")],  # round-79 sovereign-gold-bond-exit-route
         group="invest", also=["money"], order=36,
         who=["inv", "home", "senior"],
         name="Gold tax calculator",

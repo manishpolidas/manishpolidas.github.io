@@ -129,6 +129,7 @@ def tools(ui):
         related=["long-term-holding-periods", "sell-within-10-percent-of-circle-rate", "home-loan-principal-and-stamp-duty"],
         next=[("property-capital-gains-calculator", "When you sell: the gain and tax on a property"),
               ("inherited-gifted-asset-cost-finder", "Got it by gift or inheritance instead? Find its cost", "en"),
+              ("loan-interest-double-claim-checker", "Loan interest in the cost? What you already claimed can’t go in", "en"),  # round-79 loan-interest-double-claim-checker
               ("property-buyer-checklist", "Buying a property: TDS and other checks"),
               ("capital-gain-type-finder", "Is my gain short-term or long-term?")],
         assume="Information, not advice. The cost adds the price and the buying costs you enter (section 72(1)(b) of "

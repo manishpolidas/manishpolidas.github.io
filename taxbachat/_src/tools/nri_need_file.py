@@ -83,7 +83,7 @@ def tools(ui):
                  "kd_2": "fint", "am_2": "150000", "td_2": "31200"},
         empty="Add each kind of Indian income and the TDS cut from it to see if you need to file.",
         out_title="File or not?",
-        assume=f"Tax year {C.TAX_YEAR}, an individual. The refund is an estimate with no deductions and no treaty relief.",
+        assume=f"Tax year {C.TAX_YEAR}, an individual. The refund is an estimate with no deductions and no treaty relief. Overseas bonds and depositary receipts (section 209(4)), which have a no-return rule of their own, are not covered.",
         sections=[
             ("When an NRI can skip the return", ui.steps([
                 ("Only foreign-exchange assets", "Section 216 (old 115G): all your income is from Indian shares, public "

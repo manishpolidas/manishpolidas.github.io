@@ -161,7 +161,7 @@ const FIXME = {};
         document.querySelectorAll("main input").forEach((e) => { if (!/checkbox|radio|hidden/.test(e.type) && e.value) set(e.id, ""); });
         set("gross", c.S); set("home", c.X || "");
         await new Promise((ok) => setTimeout(ok, 30));
-        out.push({ ded: row(["Home loan interest", "गृह ऋण का ब्याज"]), old: rs(document.getElementById("oldTax").textContent), nw: rs(document.getElementById("newTax").textContent) });
+        out.push({ ded: row(["Home loan interest", "गृह ऋण का ब्याज", "होम लोन का ब्याज"]), old: rs(document.getElementById("oldTax").textContent), nw: rs(document.getElementById("newTax").textContent) });
       }
       return out;
     }, SO);

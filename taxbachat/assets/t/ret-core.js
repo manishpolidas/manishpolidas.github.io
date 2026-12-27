@@ -83,7 +83,7 @@
       r.verdict = "No refund and no tax to pay";
       r.sub = "What you have paid, " + money(paid) + ", matches your tax of " + money(tax) + ".";
     }
-    r.rows = [["Tax for the year, with cess", tax], tds ? ["TDS (Form 130, Form 26AS)", tds] : null, v.tcs ? ["TCS", v.tcs] : null,
+    r.rows = [["Tax for the year, with cess", tax], tds ? ["TDS (Form 16 / 130, Form 26AS)", tds] : null, v.tcs ? ["TCS", v.tcs] : null,
       v.adv ? ["Advance tax", v.adv] : null, v.sat ? ["Self-assessment tax", v.sat] : null, ["Total already paid", paid],
       refund > 0 ? ["Refund before interest", refund] : null, due > 0 ? ["Tax still to pay", due] : null,
       interest ? ["Interest on the refund", interest] : null, interest ? ["Refund with interest", refund + interest] : null];
@@ -327,7 +327,7 @@
         key = "rectify"; head = "Ask for rectification: the intimation differs from your return";
         sub = "If the department made the mistake (for example it ignored a TDS credit or a deduction you claimed correctly), ask for rectification of the intimation, section 154 and now 287. If your return was wrong, " + (reviseOpen ? "revise it before " + R.words(revised) + " instead." : "the revised window for " + yrName + " has closed.");
       }
-      steps = key === "rectify" ? [["Compare the intimation with your return", "Look at the figures the department changed and its reasons"], ["Choose Disagree or request rectification", "On the portal under Pending Actions, e-Proceedings (Disagree) or Services, Rectification"], ["Attach proof", "Form 130, Form 26AS or AIS, challans, certificates"]] : null;
+      steps = key === "rectify" ? [["Compare the intimation with your return", "Look at the figures the department changed and its reasons"], ["Choose Disagree or request rectification", "On the portal under Pending Actions, e-Proceedings (Disagree) or Services, Rectification"], ["Attach proof", "Form 16 / 130, Form 26AS or AIS, challans, certificates"]] : null;
     } else if (st === "none") {
       key = belatedOpen ? "belated" : "update";
       head = belatedOpen ? "File a belated return <em>by " + R.words(belated) + "</em>" : "File an updated return: <em>no belated return is possible</em>";

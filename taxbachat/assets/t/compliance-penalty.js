@@ -88,6 +88,10 @@
         notes.push("A waiver route is open if you pay the tax, interest and additional income-tax and do not appeal (section 440).");
       }
 
+      // round-83: section 536(2)(d), years beginning before 1 April 2026 stay under the 1961 Act's penalties
+      if (w === "audit") notes.unshift("<span lang=\"en-IN\"><b>Audit for 2025-26 or an earlier year?</b> This fee is not for you. The 1961 Act’s penalty (section 271B) still applies (section 536(2)(d)): 0.5% of turnover, at most ₹1,50,000.</span>");
+      else if (/^(tp|sft|sftn|tdsnd|books|notice|cash)$/.test(w)) notes.unshift("<span lang=\"en-IN\"><b>For 2025-26 or an earlier year,</b> the 1961 Act’s penalty applies instead (section 536(2)(d)): section " + it.old + ". Its amount can differ, and this page has not checked it.</span>");
+
       var label = it.fee ? "Fee" : "Penalty that can be imposed";
       if (linkOnly) sub = "The calculator linked below works out the full sum, with interest where it applies.";
       else if (it.fee) sub = "A fee is due by law once you are late, and is paid before you file.";

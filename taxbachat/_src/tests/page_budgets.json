@@ -1,24 +1,24 @@
 {
  "files": {
   "ask/index.html": {
-   "raw": 397312,
-   "gz": 122880
+   "raw": 406528,
+   "gz": 125952
+  },
+  "calculators/index.html": {
+   "raw": 366592,
+   "gz": 104448
   },
   "index.html": {
    "raw": 364544,
    "gz": 71680
-  },
-  "calculators/index.html": {
-   "raw": 360448,
-   "gz": 102400
   },
   "tax-saving-plan/index.html": {
    "raw": 195584,
    "gz": 56320
   },
   "whats-new/index.html": {
-   "raw": 144384,
-   "gz": 41984
+   "raw": 147456,
+   "gz": 43008
   },
   "hi/income-heads-finder/index.html": {
    "raw": 142336,
@@ -77,15 +77,15 @@
    "gz": 20480
   },
   "assets/i18n/hi/form-16-reader.js": {
-   "raw": 128000,
+   "raw": 129024,
    "gz": 31744
   },
   "assets/i18n/hi/income-heads-finder.js": {
-   "raw": 174080,
+   "raw": 175104,
    "gz": 38912
   },
   "assets/i18n/hi/itr-filing-guide.js": {
-   "raw": 108544,
+   "raw": 109568,
    "gz": 26624
   },
   "assets/i18n/hi/late-filing-fee-calculator.js": {
@@ -133,7 +133,7 @@
    "gz": 15360
   },
   "assets/i18n/hi/tax-year-converter.js": {
-   "raw": 116736,
+   "raw": 115712,
    "gz": 25600
   },
   "assets/i18n/hi/updated-return-calculator.js": {
@@ -302,13 +302,13 @@
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 673792,
-   "gz": 214016,
+   "raw": 683008,
+   "gz": 217088,
    "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
   },
   "calculators/": {
-   "raw": 422912,
-   "gz": 123904,
+   "raw": 430080,
+   "gz": 125952,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
   "hi/additional-depreciation-on-new-machinery/": {
@@ -427,7 +427,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/compliance-penalty-finder/": {
-   "raw": 884736,
+   "raw": 885760,
    "gz": 208896,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -442,7 +442,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/defective-return-checker/": {
-   "raw": 894976,
+   "raw": 896000,
    "gz": 211968,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -527,7 +527,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/form-16-reader/": {
-   "raw": 1101824,
+   "raw": 1102848,
    "gz": 269312,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -598,7 +598,7 @@
   },
   "hi/income-heads-finder/": {
    "raw": 1124352,
-   "gz": 266240,
+   "gz": 267264,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/income-tax-calculator/": {
@@ -617,8 +617,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/itr-filing-guide/": {
-   "raw": 1046528,
-   "gz": 252928,
+   "raw": 1047552,
+   "gz": 253952,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/late-filing-fee-calculator/": {
@@ -647,7 +647,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/must-i-file-itr-checker/": {
-   "raw": 890880,
+   "raw": 889856,
    "gz": 209920,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -787,7 +787,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/pre-filing-checklist/": {
-   "raw": 974848,
+   "raw": 975872,
    "gz": 233472,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -877,7 +877,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/refund-estimator/": {
-   "raw": 994304,
+   "raw": 995328,
    "gz": 235520,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -1062,7 +1062,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/tax-year-converter/": {
-   "raw": 1025024,
+   "raw": 1024000,
    "gz": 241664,
    "why": "set by --update: say why this page is heavier than its class"
   },

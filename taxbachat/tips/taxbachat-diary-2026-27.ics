@@ -239,12 +239,12 @@ UID:d20260710-13@taxbachat
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260710
 DTEND;VALUE=DATE:20260711
-SUMMARY:TaxBachat: Pre-filing check: AIS\, Form 130 and capital gains state
- ments
-DESCRIPTION:Match your Form 130 to Form 26AS and the AIS\, and get your mut
- ual fund and broker capital gains statements. Raise any mismatch before yo
- u file. Suggested timing. Details: https://manishpolidas.github.io/taxbach
- at/tips/#d20260710-13
+SUMMARY:TaxBachat: Pre-filing check: AIS\, Form 16 and capital gains statem
+ ents
+DESCRIPTION:Match your Form 16 to Form 26AS and the AIS\, and get your mutu
+ al fund and broker capital gains statements. Raise any mismatch before you
+  file. Suggested timing. Details: https://manishpolidas.github.io/taxbacha
+ t/tips/#d20260710-13
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -282,9 +282,10 @@ DTEND;VALUE=DATE:20260801
 SUMMARY:TaxBachat: Foreign tax credit and arrears relief forms: file before
   your return
 DESCRIPTION:If you claim credit for tax paid abroad or relief for salary ar
- rears (Form 10E under the old rules\, now Form 39)\, file the form on the 
- portal before you submit your return. Usual date: confirm. Details: https:
- //manishpolidas.github.io/taxbachat/tips/#d20260731-15
+ rears in your 2025-26 return (Form 67 and Form 10E\; from tax year 2026-27
+ \, Form 44 and Form 39)\, file the form on the portal before you submit yo
+ ur return. Usual date: confirm. Details: https://manishpolidas.github.io/t
+ axbachat/tips/#d20260731-15
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

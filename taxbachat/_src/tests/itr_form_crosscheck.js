@@ -181,6 +181,7 @@ const TEXT = [
   { id: "ask-itr1-residents", pages: ["ask:which-itr"], quote: "ITR-1 is for residents", when: (f) => noBiz(f) && f.rs === "nr", forms: () => [2, 3] },
   { id: "ask-itr2", pages: ["ask:which-itr"], quote: "ITR-2 covers capital gains beyond the simple case, foreign assets and larger incomes",
     when: (f) => noBiz(f) && (f.fa || f.big || f.st || f.oth || f.lt === "b"), forms: () => [2] },
+  { id: "ask-nri-shares", pages: ["ask:nri-share-fund-tax"], quote: "file your return (ITR-2) to get the rest back", when: (f) => f.rs === "nr" && noBiz(f), forms: () => [2] },
   { id: "ask-itr34", pages: ["ask:which-itr"], quote: "ITR-3 is for business or profession with books, ITR-4 for presumptive tax",
     when: (f, p) => f.biz === "books" || p === "pres", forms: (f) => (f.biz === "books" ? [3] : [4]) }
 ];

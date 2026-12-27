@@ -148,6 +148,7 @@
     if (R.upd && R.upd.st === "open") nx.push("Read the <a href=\"" + TB.base + "updated-return/\">updated return guide</a> before you file.");
     o.next = nx.length ? "<div class=\"nx\"><p><b>Next steps</b></p><ul class=\"wo-n\">" + nx.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>" : "";
     o.notes = ["Information, not advice. Sections 287, 357, 358, 362, 378 and 263(6) of the Income-tax Act, 2025.",
+      "An order about 2025-26 or an earlier year stays with the 1961 Act’s procedure (section 536(2)(c)): quote the old section shown in brackets, and use Form 35 or 36, not 99 or 115. We understand the time limits and fees to be the same.",
       "Rectification’s four years run from the end of the financial year the order was passed; this page counts from the year it reached you.",
       "Days are counted from the day after the order reached you. If a last day is a Sunday or holiday, file before it."];
     o.share = "My tax order was wrong: I checked which routes are still open and their last dates.";

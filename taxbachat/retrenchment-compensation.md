@@ -24,6 +24,6 @@ Compensation when you are laid off is tax-free up to the lower of ₹5 lakh and 
 ## Watch out for
 
 - Notice pay, bonus and leave encashment paid with it are taxed under their own rules.
-- The relief for arrears (Section 89, now 157), claimed in Form 39, can spread the taxed part over earlier years.
+- The relief for arrears (Section 89, now 157), claimed in Form 39 (Form 10E for years up to 2025-26), can spread the taxed part over earlier years.
 
 Page: https://manishpolidas.github.io/taxbachat/retrenchment-compensation/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

@@ -14,7 +14,7 @@ Before processing your return with an adjustment, the Centralised Processing Cen
 ## How to do it
 
 1. **Open the notice on the portal**: Log in to the e-filing portal and go to Pending Actions, then e-Proceedings, to see each proposed change.
-2. **Check each item against your records**: It is often a deduction above its limit, or a figure that differs from your Form 130 or Form 26AS. Compare with AIS too, and work out whether the department or your return is right.
+2. **Check each item against your records**: It is often a deduction above its limit, or a figure that differs from your TDS certificate (Form 16 up to 2025-26, Form 130 from tax year 2026-27) or Form 26AS. Compare with AIS too, and work out whether the department or your return is right.
 3. **Agree or disagree, with reasons**: For each item, accept it or disagree and explain, attaching proof such as a corrected TDS entry, a certificate or a bank statement.
 4. **Submit within 30 days**: The 30 days run from the date the notice was issued. You can’t change a response once it is submitted.
 

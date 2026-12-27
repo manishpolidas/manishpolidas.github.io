@@ -554,7 +554,7 @@
    ],
    "watch_out": [
     "Notice pay, bonus and leave encashment paid with it are taxed under their own rules.",
-    "The relief for arrears (Section 89, now 157), claimed in Form 39, can spread the taxed part over earlier years."
+    "The relief for arrears (Section 89, now 157), claimed in Form 39 (Form 10E for years up to 2025-26), can spread the taxed part over earlier years."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/retrenchment-compensation/",
    "markdown": "https://manishpolidas.github.io/taxbachat/retrenchment-compensation.md"
@@ -5383,8 +5383,8 @@
   {
    "slug": "relief-for-salary-arrears",
    "name": "Relief for salary arrears (Section 89)",
-   "summary": "When salary or family pension arrives late in one lump, Section 89 relief (now section 157) taxes it as if paid in the years it was earned, so it doesn’t push you into a higher slab. File Form 39, which replaced Form 10E, first.",
-   "intro": "When salary or family pension arrives late in one lump, Section 89 relief (now section 157) taxes it as if paid in the years it was earned, so it doesn’t push you into a higher slab. File Form 39, which replaced Form 10E, first.",
+   "summary": "When salary or family pension arrives late in one lump, Section 89 relief (now section 157) taxes it as if paid in the years it was earned, so it doesn’t push you into a higher slab. File Form 10E first for years up to 2025-26, or Form 39 from tax year 2026-27.",
+   "intro": "When salary or family pension arrives late in one lump, Section 89 relief (now section 157) taxes it as if paid in the years it was earned, so it doesn’t push you into a higher slab. File Form 10E first for years up to 2025-26, or Form 39 from tax year 2026-27.",
    "topic": "Your salary",
    "kind": "Rebate or relief",
    "done_by": "You",
@@ -5430,12 +5430,12 @@
      "detail": "Ask your employer how much of the payment belongs to each earlier year."
     },
     {
-     "title": "Fill Form 39 on the e-filing portal",
-     "detail": "Form 39 replaced Form 10E from tax year 2026-27. It works out the tax with and without the arrears for each year involved."
+     "title": "Fill Form 10E or Form 39 on the e-filing portal",
+     "detail": "For money received up to 31 March 2026 it is Form 10E; from tax year 2026-27 it is Form 39. The form works out the tax with and without the arrears for each year involved."
     },
     {
-     "title": "File Form 39 before your return",
-     "detail": "It is due by your return’s due date, and the return claims the relief that Form 39 supports."
+     "title": "File the form before your return",
+     "detail": "Form 39 is due by your return’s due date. The return then claims the relief that the form supports."
     }
    ],
    "need": [
@@ -5443,7 +5443,7 @@
     "Your income for the years the arrears relate to"
    ],
    "watch_out": [
-    "No Form 39, no relief: the department sends notices when it is missing.",
+    "No Form 10E or Form 39, no relief: the department sends notices when it is missing.",
     "It only helps if the earlier years were taxed at a lower rate than this one."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/relief-for-salary-arrears/",
@@ -13675,7 +13675,7 @@
   {
    "slug": "reply-to-a-mismatch-notice",
    "name": "Reply within 30 days when the department proposes an adjustment",
-   "summary": "If the department writes that it plans to adjust your return, say for a claim above its limit or a figure that doesn’t match your Form 130 or Form 26AS, you have 30 days to reply online. A good reply can stop the extra tax before it is charged.",
+   "summary": "If the department writes that it plans to adjust your return, say for a claim above its limit or a figure that doesn’t match your TDS certificate or Form 26AS, you have 30 days to reply online. A good reply can stop the extra tax before it is charged.",
    "intro": "Before processing your return with an adjustment, the Centralised Processing Centre must tell you what it plans to change and why. If you don’t respond within 30 days, the change is made and any extra tax and interest becomes a demand. Reply in time, agreeing or explaining, and a wrong adjustment can be dropped.",
    "topic": "Every year",
    "kind": "Saves interest or a penalty",
@@ -13725,7 +13725,7 @@
     },
     {
      "title": "Check each item against your records",
-     "detail": "It is often a deduction above its limit, or a figure that differs from your Form 130 or Form 26AS. Compare with AIS too, and work out whether the department or your return is right."
+     "detail": "It is often a deduction above its limit, or a figure that differs from your TDS certificate (Form 16 up to 2025-26, Form 130 from tax year 2026-27) or Form 26AS. Compare with AIS too, and work out whether the department or your return is right."
     },
     {
      "title": "Agree or disagree, with reasons",

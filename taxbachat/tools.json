@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 416,
+ "count": 426,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1736,6 +1736,38 @@
    "empty": "Enter the age to see the answer."
   },
   {
+   "slug": "personal-loan-true-cost-calculator",
+   "name": "Personal loan true cost calculator",
+   "group": "money",
+   "blurb": "The real yearly interest on a loan app, personal loan or no-cost EMI, once fees, insurance and the lost cash discount are counted.",
+   "url": "https://manishpolidas.github.io/taxbachat/personal-loan-true-cost-calculator/",
+   "keywords": [
+    "loan app interest rate",
+    "real interest rate on loan",
+    "true apr calculator",
+    "apr",
+    "no-cost emi",
+    "no cost emi real interest",
+    "7 day loan app interest",
+    "short term loan app",
+    "processing fee",
+    "personal loan",
+    "hidden charges in loan",
+    "instant loan"
+   ],
+   "example": {
+    "kind": "loan",
+    "amt": "100000",
+    "quo": "18",
+    "emi": "9168",
+    "mon": "12",
+    "fee": "3000",
+    "gst": "18",
+    "ins": "2000"
+   },
+   "empty": "Enter the loan amount, the monthly instalment and the number of instalments."
+  },
+  {
    "slug": "swp-tax-calculator",
    "name": "SWP tax calculator",
    "group": "invest",
@@ -2263,6 +2295,41 @@
    "empty": "Choose your statement CSV, paste it, or try the example."
   },
   {
+   "slug": "debt-payoff-planner",
+   "name": "Debt payoff planner: which loan to close first",
+   "group": "money",
+   "blurb": "Enter your loans and your spare money. See which loan to close first, when you will be debt-free and the interest saved.",
+   "url": "https://manishpolidas.github.io/taxbachat/debt-payoff-planner/",
+   "keywords": [
+    "which loan should i close first",
+    "debt payoff",
+    "debt free",
+    "debt snowball",
+    "debt avalanche",
+    "close loan early",
+    "credit card debt",
+    "multiple loans",
+    "clear loans faster",
+    "karz kaise chukaye"
+   ],
+   "example": {
+    "kind_1": "cc",
+    "bal_1": "50000",
+    "rate_1": "36",
+    "emi_1": "3000",
+    "kind_2": "pl",
+    "bal_2": "200000",
+    "rate_2": "14",
+    "emi_2": "6000",
+    "kind_3": "two",
+    "bal_3": "40000",
+    "rate_3": "10",
+    "emi_3": "2000",
+    "spare": "5000"
+   },
+   "empty": "Enter each loan: what is left to pay, the yearly rate and what you pay each month."
+  },
+  {
    "slug": "business-cash-flow-planner",
    "name": "Freelancer and small business tax set-aside planner",
    "group": "business",
@@ -2491,6 +2558,40 @@
    "empty": "Enter the date you bought, the record date and the date you sold."
   },
   {
+   "slug": "flat-area-price-comparer",
+   "name": "Flat price comparer by carpet area",
+   "group": "money",
+   "blurb": "Two or three flats side by side: the real price per carpet square foot, with GST, charges and stamp duty counted.",
+   "url": "https://manishpolidas.github.io/taxbachat/flat-area-price-comparer/",
+   "keywords": [
+    "carpet area",
+    "super built-up area",
+    "built-up area",
+    "loading",
+    "price per sq ft",
+    "compare flats",
+    "which flat is cheaper",
+    "apartment price",
+    "flat cost sheet"
+   ],
+   "example": {
+    "a_pm": "sqft",
+    "a_price": "6000",
+    "a_area": "1200",
+    "a_cpt": "800",
+    "a_gst": "5",
+    "a_chg": "400000",
+    "a_cgst": "10",
+    "a_reg": "400000",
+    "b_price": "6600000",
+    "b_bas": "cpt",
+    "b_area": "750",
+    "b_chg": "200000",
+    "b_reg": "400000"
+   },
+   "empty": "Enter the price and area of two flats to compare them."
+  },
+  {
    "slug": "home-loan-prepayment-calculator",
    "name": "Home loan prepayment calculator",
    "group": "money",
@@ -2542,6 +2643,34 @@
     "y2029": "0"
    },
    "empty": "Choose your regime and the journeys you have claimed."
+  },
+  {
+   "slug": "monthly-interest-rate-converter",
+   "name": "Monthly interest rate converter",
+   "group": "money",
+   "blurb": "Turn “2 rupees a month on every 100”, a daily rate or a flat rate into a yearly rate, and see the total you would owe.",
+   "url": "https://manishpolidas.github.io/taxbachat/monthly-interest-rate-converter/",
+   "keywords": [
+    "2 rupees interest per month",
+    "2 rupee interest means",
+    "monthly interest to yearly",
+    "interest per hundred per month",
+    "daily interest rate",
+    "flat rate",
+    "simple interest",
+    "compound interest",
+    "do rupaye sainkda byaj",
+    "byaj calculator"
+   ],
+   "example": {
+    "how": "pm",
+    "rate": "2",
+    "amt": "50000",
+    "per": "12",
+    "unit": "m",
+    "kind": "simp"
+   },
+   "empty": "Enter the rate you were told, such as 2 for “2 rupees a month on every ₹100”."
   },
   {
    "slug": "nps-vatsalya-calculator",
@@ -2618,6 +2747,40 @@
     "regime": "new"
    },
    "empty": "Enter the fixed pay of two offers to compare them."
+  },
+  {
+   "slug": "rent-split-and-shared-expense-calculator",
+   "name": "Rent split and shared expense calculator",
+   "group": "money",
+   "blurb": "Split rent and bills with flatmates by room size and days stayed, then see who pays whom to settle up.",
+   "url": "https://manishpolidas.github.io/taxbachat/rent-split-and-shared-expense-calculator/",
+   "keywords": [
+    "split rent",
+    "flatmates",
+    "roommates",
+    "shared expenses",
+    "split bills",
+    "settle up",
+    "who owes whom",
+    "room size",
+    "pg",
+    "bachelor flat"
+   ],
+   "example": {
+    "rent": "30000",
+    "use": "3000",
+    "fix": "1500",
+    "size_1": "150",
+    "days_1": "30",
+    "paid_1": "30000",
+    "size_2": "100",
+    "days_2": "20",
+    "paid_2": "4500",
+    "size_3": "50",
+    "days_3": "10",
+    "paid_3": "0"
+   },
+   "empty": "Enter the rent and a row for each person to see who pays whom."
   },
   {
    "slug": "car-loan-tax-calculator",
@@ -4376,6 +4539,40 @@
     "rreg_2": "new"
    },
    "empty": "Enter the rent and each owner’s share to see what each one reports."
+  },
+  {
+   "slug": "household-budget-planner",
+   "name": "Household budget planner",
+   "group": "money",
+   "blurb": "Where your pay goes in a month: needs, wants and saving, what is left or short, and a plan to print.",
+   "url": "https://manishpolidas.github.io/taxbachat/household-budget-planner/",
+   "keywords": [
+    "budget",
+    "monthly budget",
+    "household budget",
+    "family budget",
+    "home budget",
+    "50 30 20",
+    "needs and wants",
+    "expense planner",
+    "salary khatam",
+    "ghar ka budget",
+    "kharcha",
+    "where does my salary go"
+   ],
+   "example": {
+    "b_inc": "50000",
+    "b_rent": "15000",
+    "b_emi": "4000",
+    "b_food": "9000",
+    "b_util": "3000",
+    "b_trav": "2000",
+    "b_eat": "4000",
+    "b_shop": "3000",
+    "b_fun": "2000",
+    "b_sip": "3000"
+   },
+   "empty": "Enter the money that comes home in a month and what you spend."
   },
   {
    "slug": "letting-income-head-checker",
@@ -8374,6 +8571,34 @@
    "empty": "Fill in the steps above to see your pack."
   },
   {
+   "slug": "credit-card-minimum-due-calculator",
+   "name": "Credit card minimum due calculator",
+   "group": "money",
+   "blurb": "How long your card debt lasts if you pay only the minimum due, what it costs, and the monthly payment that ends it sooner.",
+   "url": "https://manishpolidas.github.io/taxbachat/credit-card-minimum-due-calculator/",
+   "keywords": [
+    "credit card minimum due",
+    "minimum amount due",
+    "paying only minimum due",
+    "credit card interest calculator",
+    "credit card payoff calculator",
+    "credit card debt",
+    "finance charges",
+    "clear credit card bill",
+    "how long to pay off credit card"
+   ],
+   "example": {
+    "bal": "50000",
+    "mr": "3.5",
+    "gst": "18",
+    "how": "all",
+    "mp": "5",
+    "low": "200",
+    "goal": "12"
+   },
+   "empty": "Enter what you owe, the monthly interest rate and the minimum due share."
+  },
+  {
    "slug": "pro-family-multi-year-plan",
    "name": "Family and 3-year tax plan",
    "group": "salary",
@@ -8414,6 +8639,41 @@
     "payRise": "8"
    },
    "empty": "Enter your pay to see your plan."
+  },
+  {
+   "slug": "gig-worker-earnings-calculator",
+   "name": "Gig worker earnings calculator",
+   "group": "business",
+   "blurb": "For delivery riders and cab drivers: what you really earn an hour after fuel, repairs, EMI and fees, and what to set aside for tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/gig-worker-earnings-calculator/",
+   "keywords": [
+    "gig worker",
+    "delivery boy earning",
+    "delivery partner income",
+    "cab driver earning",
+    "real earning after petrol",
+    "rider income per hour",
+    "food delivery earnings",
+    "bike taxi",
+    "app driver",
+    "platform worker",
+    "earning per hour"
+   ],
+   "example": {
+    "pay": "32000",
+    "tips": "1000",
+    "hrs": "240",
+    "ord": "800",
+    "fuelm": "km",
+    "km": "2500",
+    "kmpl": "50",
+    "lp": "100",
+    "rep": "1200",
+    "emi": "3000",
+    "fees": "300",
+    "oth": "500"
+   },
+   "empty": "Enter what the apps paid you in a normal month."
   },
   {
    "slug": "hra-proof-reconciler",
@@ -9458,6 +9718,41 @@
    "empty": "Enter the costs, and the project cost for the 5% cap."
   },
   {
+   "slug": "shop-price-margin-calculator",
+   "name": "Shop price and margin calculator",
+   "group": "business",
+   "blurb": "The price to sell your product at after its cost, platform fees and GST, the profit on each one, and how many to sell to break even.",
+   "url": "https://manishpolidas.github.io/taxbachat/shop-price-margin-calculator/",
+   "keywords": [
+    "selling price",
+    "profit margin",
+    "margin vs markup",
+    "markup",
+    "break even",
+    "break-even units",
+    "shop profit",
+    "product pricing",
+    "online seller price",
+    "marketplace commission",
+    "price with gst",
+    "dukan profit"
+   ],
+   "example": {
+    "buy": "200",
+    "pack": "10",
+    "how": "margin",
+    "mg": "25",
+    "fee": "10",
+    "base": "inc",
+    "flat": "20",
+    "gst": "5",
+    "oh": "15000",
+    "exp": "300",
+    "round": "1"
+   },
+   "empty": "Enter what one unit costs you to buy or make."
+  },
+  {
    "slug": "tds-statement-correction-window",
    "name": "TDS statement correction dates",
    "group": "business",
@@ -9551,6 +9846,38 @@
     "ded": "6000000"
    },
    "empty": "Enter your total income and the deductions you claimed."
+  },
+  {
+   "slug": "fd-break-or-loan-calculator",
+   "name": "Break FD or take a loan calculator",
+   "group": "money",
+   "blurb": "Need money and have an FD? See if breaking it or borrowing against it costs less, on your own bank’s terms.",
+   "url": "https://manishpolidas.github.io/taxbachat/fd-break-or-loan-calculator/",
+   "keywords": [
+    "break fd",
+    "premature fd withdrawal",
+    "fd penalty",
+    "loan against fd",
+    "overdraft against fd",
+    "ppf loan",
+    "loan against policy",
+    "fd todna",
+    "fd close early",
+    "fd todu ya loan lu"
+   ],
+   "example": {
+    "fd_amt": "100000",
+    "fd_rate": "8",
+    "fd_len": "24",
+    "fd_run": "12",
+    "fd_need": "50000",
+    "fd_mon": "6",
+    "fd_pen": "1",
+    "l_rate": "10",
+    "l_share": "90",
+    "fd_cmp": "s"
+   },
+   "empty": "Enter your FD, how much you need and for how long."
   },
   {
    "slug": "trust-income-application-calculator",

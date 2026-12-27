@@ -2080,6 +2080,15 @@ GUIDE_CALC.update({
     "tea-coffee-and-rubber-development-account": ("development-deposit-deduction-calculator", "your deposit deduction and the tax it saves"),
 })
 # ---- END round-72 development-deposit-deduction-calculator
+# ---- BEGIN round-73 medical-bill-from-employer-checker, employer-school-perk-calculator (GUIDE_CALC additions)
+for _g in ("employer-paid-hospital-treatment", "free-education-for-employees-children"):
+    GUIDE_CALC_SKIP.pop(_g, None)
+    GUIDE_RELATED.pop(_g, None)
+GUIDE_CALC.update({
+    "employer-paid-hospital-treatment": ("medical-bill-from-employer-checker", "medical bills from your employer: exempt or taxed"),
+    "free-education-for-employees-children": ("employer-school-perk-calculator", "child's school perk and the tax on it"),
+})
+# ---- END round-73 medical-bill-from-employer-checker, employer-school-perk-calculator
 
 
 def guide_calc(b):

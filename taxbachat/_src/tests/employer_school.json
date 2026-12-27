@@ -1,0 +1,15 @@
+{
+ "page": "employer-school-perk-calculator/",
+ "fn": "employer-school-perk-calculator",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the fee a similar school"}},
+  {"name": "Example: employer's school, salary 15,00,000 new regime. Child 1: 6,000 less 1,000 = 5,000 a month, over 3,000: 60,000. Child 2: 4,000 less 1,500 = 2,500, within: nil. Tax on 14,25,000 = 93,750 x 1.04 = 97,500; on 14,85,000 = 1,02,750 x 1.04 = 1,06,860; extra 9,360. Excess-only reading: 2,000 x 12 = 24,000",
+   "in": {"regime": "new", "salary": "1500000", "how": "own", "cost_1": "6000", "pay_1": "1000", "mo_1": "12", "cost_2": "4000", "pay_2": "1500", "mo_2": "12"},
+   "expect": {"n.c1": 60000, "n.c2": 0, "n.total": 60000, "n.alt": 24000, "n.extra": 9360, "n.kids": 2}},
+  {"name": "Exactly 3,000 a month: not over, nil", "in": {"salary": "1500000", "how": "tie", "cost_1": "3000", "mo_1": "12"}, "expect": {"n.total": 0}},
+  {"name": "Salary 3,50,000, not a director: nil under section 17(1)(c)", "in": {"salary": "350000", "how": "own", "cost_1": "8000"}, "expect": {"n.total": 0, "n.spec": false}},
+  {"name": "Salary 3,50,000, a director: 8,000 x 12 = 96,000", "in": {"salary": "350000", "dir": true, "how": "own", "cost_1": "8000"}, "expect": {"n.total": 96000}},
+  {"name": "Employer pays fees 2,500 a month for 10 months: no monthly amount left out, 25,000", "in": {"salary": "350000", "how": "pays", "cost_1": "2500", "mo_1": "10"}, "expect": {"n.total": 25000, "n.alt": 25000}},
+  {"name": "Three children each 4,000 free at another school: 48,000 each, 1,44,000", "in": {"salary": "1200000", "how": "tie", "cost_1": "4000", "cost_2": "4000", "cost_3": "4000"}, "expect": {"n.total": 144000, "n.kids": 3}}
+ ]
+}

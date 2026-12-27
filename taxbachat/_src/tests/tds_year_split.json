@@ -1,0 +1,18 @@
+{
+ "page": "tds-credit-year-mismatch-helper/",
+ "fn": "tds-credit-year-mismatch-helper",
+ "tol": 0,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the tax"}},
+  {"name": "Example: 30,000 on 1L earned in March and 2L in June: 10,000 and 20,000", "in": {"tds": 30000, "dd": "2027-03-20", "basis": "acc", "ia_1": 100000, "ie_1": "2027-03-15", "ir_1": "2027-03-20", "ia_2": 200000, "ie_2": "2027-06-30", "ir_2": "2027-03-20", "myshare": 100}, "expect": {"n.shown": 2026, "n.now": 10000, "n.later": 20000, "n.earlier": 0, "n.mine": 30000, "verdict": "~2 periods"}},
+  {"name": "Same payment on cash accounts: all in 2026-27", "in": {"tds": 30000, "dd": "2027-03-20", "basis": "cash", "ia_1": 100000, "ie_1": "2027-03-15", "ir_1": "2027-03-20", "ia_2": 200000, "ie_2": "2027-06-30", "ir_2": "2027-03-20"}, "expect": {"n.now": 30000, "n.later": 0, "verdict": "~2026-27", "sub": "~they match"}},
+  {"name": "Booked March 2027, TDS in May 2027: earlier year; Form 102 by 31 March 2030", "in": {"tds": 10000, "dd": "2027-05-10", "basis": "acc", "ia_1": 100000, "ie_1": "2027-03-31"}, "expect": {"n.earlier": 10000, "n.now": 0, "n.by": 20300331, "hint": "~Form 102 by 31 March 2030"}},
+  {"name": "Cash accounts, money not in yet: wait", "in": {"tds": 10000, "dd": "2027-03-31", "basis": "cash", "ia_1": 100000, "ie_1": "2027-03-31"}, "expect": {"n.later": 10000, "verdict": "~Do not claim it yet"}},
+  {"name": "Rounding: 10,000 over three equal years is 3,333 + 3,334 + 3,333", "in": {"tds": 10000, "dd": "2027-03-31", "basis": "acc", "ia_1": 50000, "ie_1": "2027-03-31", "ia_2": 50000, "ie_2": "2028-03-31", "ia_3": 50000, "ie_3": "2029-03-31"}, "expect": {"n.now": 3333, "n.later": 6667}},
+  {"name": "Two owners, 60%: 6,000 mine and 4,000 the other's", "in": {"tds": 10000, "dd": "2026-12-31", "basis": "acc", "ia_1": 100000, "ie_1": "2026-12-31", "myshare": 60, "others": "1", "decl": "no"}, "expect": {"n.mine": 6000, "n.others": 4000, "hint": "~Tell the deductor"}},
+  {"name": "Salary due March, paid April: taxed when due", "in": {"tds": 5000, "dd": "2027-04-05", "basis": "sal", "ia_1": 100000, "ie_1": "2027-03-31", "ir_1": "2027-04-05"}, "expect": {"n.earlier": 5000}},
+  {"name": "Income before April 2026: no Form 102 promise", "in": {"tds": 5000, "dd": "2026-04-20", "basis": "acc", "ia_1": 50000, "ie_1": "2026-03-31"}, "expect": {"n.earlier": 5000, "hint": "~1961 Act"}},
+  {"name": "Cash withdrawal TDS: the year it was cut", "in": {"kind": "cash", "tds": 40000, "dd": "2026-09-10"}, "expect": {"n.now": 40000, "verdict": "~2026-27"}},
+  {"name": "TDS more than income", "in": {"tds": 50000, "dd": "2026-09-10", "basis": "acc", "ia_1": 40000, "ie_1": "2026-09-10"}, "expect": {"empty": true, "emptySub": "~before TDS"}}
+ ]
+}

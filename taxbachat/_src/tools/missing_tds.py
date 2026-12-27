@@ -125,6 +125,7 @@ def tools(ui):
         ],
         next=[("tds-reconciliation", "Match all your TDS with Form 26AS"),
               ("ais-matcher", "Match the AIS with what you will declare"),
+              ("tds-credit-year-mismatch-helper", "TDS shows in a different year? Which return takes it", "en"),  # round-80 tds-credit-year-mismatch-helper
               ("crypto-tds-credit-reconciler", "Crypto sales? Match the 1% TDS on them", "en"),  # round-77 crypto-tds-credit-reconciler
               ("after-filing-second-look", "Return filed by someone else? Give it a second look", "en"),
               ("strange-entry-on-my-pan", "An AIS entry on your PAN that isn’t yours? Sort it", "en"),  # round-68 strange-entry-on-my-pan

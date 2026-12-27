@@ -60,6 +60,7 @@ def tools(ui):
         out_title="What to deduct, deposit and file",
         related=["lower-tds-certificate"],
         next=[("tds-late-interest-fee-calculator", "Interest and fee if TDS or the statement is late"),
+              ("first-time-tds-deductor-setup", "First time deducting? TAN or PAN, and the routine", "en"),  # round-80 first-time-tds-deductor-setup
               ("tds-default-relief-payee-filed", "Missed TDS but the payee paid the tax? Check the relief", "en"),  # round-79 tds-default-relief-payee-filed
               ("tds-on-large-payments-by-individuals", "A family paying one contractor or professional a large sum?", "en")],
         assume="Rates, limits and sections are the ones in the TDS rate finder for tax year 2026-27. The limit is counted for each person and each "

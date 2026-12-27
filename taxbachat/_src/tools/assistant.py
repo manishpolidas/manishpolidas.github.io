@@ -2897,6 +2897,24 @@ Q("foreign-performer", "nri", "How is a foreign artist or athlete taxed on a fee
   kw="foreign artist athlete sportsman entertainer performer singer player concert match event fee 115bba 194e", s=["itd"], ck="2026-12-27")
 # ---- END round-79 gold-egr-conversion-cost, nri-sportsperson-entertainer-tax
 
+# ---- BEGIN round-80 first-time-tds-deductor-setup, tds-credit-year-mismatch-helper (section 397(1) of the 2025 Act; rule 203 of the 2026 Rules)
+Q("first-tds-tan", "business", "Do I need a TAN to deduct TDS for the first time?",
+  "Usually yes: anyone who deducts tax applies for a TAN in Form 135 (section 397(1) of the Income-tax Act, 2025). Your PAN is enough for some "
+  "payments that go through Form 141, such as buying property from a resident, or an individual below the turnover line paying high rent or one large "
+  "contractor bill. Enter who you are and what you will pay to see the account, the forms and the dates.",
+  br=["lower-tds-certificate"], tl=["first-time-tds-deductor-setup", "tds-deductor-ledger"],
+  alt=["do i need a tan", "is tan required to deduct tds", "first time tds deductor", "new business tds setup", "deduct tds without tan", "apply for tan form 135"],
+  kw="tan need required first time deductor new business setup form 135 49b pan challan", s=["itd"], ck="2026-12-27")
+Q("tds-other-year", "filing", "TDS shows in one year but the income is in another. When do I claim it?",
+  "Claim the TDS in the tax year in which the income is taxed, not always the year it was cut. If the income spans several years, the credit is "
+  "spread in the same proportion (rule 203(5) and (6) of the Income-tax Rules, 2026). TDS on a cash withdrawal is claimed in the year it was cut. "
+  "Enter the dates to see the credit for each year and each owner.",
+  br=["check-ais-and-form-26as"], tl=["tds-credit-year-mismatch-helper", "tds-credit-in-other-name-helper"],
+  alt=["tds in different year from income", "tds deducted in march income in april", "carry forward tds to next year", "tds on advance which year to claim",
+       "tds year mismatch 26as"],
+  kw="tds different year mismatch carry forward brought forward next year advance accrual credit", s=["itd"], ck="2026-12-27")
+# ---- END round-80 first-time-tds-deductor-setup, tds-credit-year-mismatch-helper
+
 def _curly(x):
     if isinstance(x, str):
         return re.sub(r"(?<=\w)'|'(?=\w)", "’", x)

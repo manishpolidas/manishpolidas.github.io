@@ -107,6 +107,7 @@ def tools(ui):
               ("vehicle-loan-prepayment-calculator", "See what paying early saves on a vehicle loan"),
               ("home-loan-prepayment-calculator", "See what paying early saves on a home loan"),
               (SLUG_PEN, "Charged a penalty for a late EMI? Check it", "en"),
+              ("education-loan-emi-calculator", "Education loan? See the EMI after the course", "en"),  # round-92
               ("debt-payoff-planner", "Several loans? See which to clear first", "en")],
         assume="You are paying the loan off now, and the answers match your loan papers. The page reads RBI’s rules only. It has not seen your agreement.",
         small=SMALL,

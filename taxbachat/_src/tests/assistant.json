@@ -1934,6 +1934,7 @@
   {"name": "Round-92 restaurant-bill-gst-checker: Reach", "eval": "TLR(\"hotel charged 18% gst and service charge\",\"restaurant-bill-check\",\"restaurant-bill-gst-checker\")"},
   {"name": "Round-92 fastag-annual-pass-calculator: Reach", "eval": "TLR(\"fastag annual pass worth it\",\"fastag-annual-pass\",\"fastag-annual-pass-calculator\")"},
   {"name": "Round-91 gst-year-end-checklist: Reach", "eval": "TLR(\"what to do in gst before 1 april\",\"gst-before-april\",\"gst-year-end-checklist\")"},
-  {"name": "Round-91 shop-start-path: Reach", "eval": "TLR(\"opening a kirana shop what registrations\",\"open-shop-steps\",\"shop-start-path\")"}
+  {"name": "Round-91 shop-start-path: Reach", "eval": "TLR(\"opening a kirana shop what registrations\",\"open-shop-steps\",\"shop-start-path\")"},
+  {"name": "Round-92 education-loan-emi-calculator: Reach", "eval": "TLR(\"education loan emi after course\",\"education-loan-emi-after-course\",\"education-loan-emi-calculator\")"}
  ]
 }

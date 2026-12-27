@@ -4162,6 +4162,14 @@ Q("open-shop-steps", "biz", "I am opening a small shop. What registrations and t
   alt=["opening a kirana shop", "what registration for small shop", "taxes for new shop", "dukan kholne ke liye kya chahiye", "start a shop checklist"],
   kw="open opening shop kirana store dukan registration licence start eatery salon", s=["gst"], ck="2026-12-27")
 # ---- END round-91 gst-year-end-checklist, shop-start-path
+# ---- BEGIN round-92 education-loan-emi-calculator (PIB 1 July 2019; RBI model scheme 2001; the visitor's own terms)
+Q("education-loan-emi-after-course", "misc", "What will my education loan EMI be after the course?",
+  "Interest builds up while you study and joins the loan when EMIs begin, so you repay more than you borrowed. Some lenders count simple interest; some may add it more often. Enter your loan terms to see "
+  "the EMI, and what you save by paying the interest early.",
+  tl=["education-loan-emi-calculator", "education-loan-80e-calculator"],
+  alt=["education loan emi after course", "student loan moratorium interest", "padhai ka loan emi kitna", "pay education loan interest during course", "study loan balance after course"],
+  kw="education student study loan emi course moratorium interest repayment", s=["rbi"], ck="2026-12-27")
+# ---- END round-92 education-loan-emi-calculator
 
 def _curly(x):
     if isinstance(x, str):

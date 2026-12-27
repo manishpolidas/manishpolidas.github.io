@@ -16,8 +16,16 @@ Read in the Gazette text of the Income-tax Act, 2025 (egazette 265620) on 27 Dec
 Not sourced, so hedged on the page and named as plain text only (no links): the routes outside the Income Tax
 Department (a bank's unclaimed-deposit desk and the RBI's search portal, the IEPF Authority for shares and dividends,
 EPFO for EPF, the insurer's unclaimed-amounts search), their forms and the papers each asks for. Every route says
-"check the official site". The AIS tip (interest and dividends reported on the PAN point to old accounts) is ordinary
-use of the AIS, read on the e-filing portal's AIS help. No figure of the law is used."""
+"check the official site". Round 92 (E25) added the "Search step by step" list from the pages below. The AIS tip (interest and dividends reported on the PAN point to old accounts) is ordinary
+use of the AIS, read on the e-filing portal's AIS help. No figure of the law is used.
+
+Round 92 (E25): search steps for each kind of money, read on 27 December 2026; quotes in VERIFY.md:
+  - RBI questions on the UDGAM portal (FAQDisplay.aspx?Id=166: what to type, 30 banks as on 4 March 2024, "can be claimed only from the respective bank"),
+    on the DEA Fund (commonman FAQs.aspx?Id=3578: 10 years, legal heirs, "no specific time limit"), and the Responsible Business Conduct
+    Directions, 2025, commercial banks (id=13140), paragraphs 207, 210 and 211.
+  - PIB press note 156739, 26 December 2025 (insurance, mutual funds, IEPF: search sites, no fee, time limits); PRID 2244475, 24 March 2026
+    (opened: UDGAM, Bima Bharosa and MITRA named); PRID 2136592, 16 June 2025 (EPFO services are free, warning on agents).
+Not read (blocked): udgam.rbi.org.in, iepf.gov.in, bimabharosa.irdai.gov.in, epfindia.gov.in. Post-office claims and PPF: not sourced, hedged."""
 import re
 
 VERIFIED = "2026-12-27"
@@ -27,10 +35,23 @@ ACT = ("Income-tax Act, 2025: section 92(2)(m) and 92(3)(c), money or property r
 AIS = ("e-filing portal: AIS (Annual Information Statement) help",
        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/ais-annual-information-statement")
 
+# ---- BEGIN round-92 E25
+RBIQ = ("Reserve Bank of India: questions on the UDGAM portal for unclaimed deposits", "https://www.rbi.org.in/Scripts/FAQDisplay.aspx?Id=166")
+DEAF = ("Reserve Bank of India: questions on the Depositor Education and Awareness Fund", "https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3578")
+RBC = ("Reserve Bank of India: Commercial Banks – Responsible Business Conduct Directions, 2025, as updated, paragraphs 207 to 211",
+       "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140")
+YMYR = ("Press Information Bureau: Your Money, Your Right, 26 December 2025", "https://www.pib.gov.in/PressNoteDetails.aspx?id=156739&NoteId=156739&ModuleId=3&reg=3&lang=1")
+RECL = ("Press Information Bureau: measures to help citizens reclaim unclaimed deposits, 24 March 2026", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2244475")
+EPFREE = ("Press Information Bureau: EPFO services are free, avoid agents, 16 June 2025", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2136592")
+# Years and days in the search steps, each from the page named: dea (DEAF), act (RBC 207), iepf, scwf and scwfClaim (YMYR).
+UM = dict(dea=10, act=3, iepf=7, scwf=10, scwfClaim=25)
+# ---- END round-92 E25
+
 WHO = [("parent", "My parent"), ("grand", "My grandparent"), ("spouse", "My spouse"), ("rel", "Another relative"),
        ("me", "Me: my own old money")]
 ASSETS = [("dep", "Bank or post-office deposits"), ("pf", "Provident fund (EPF or PPF)"),
-          ("sh", "Shares or dividends"), ("ins", "Life insurance")]
+          ("sh", "Shares or dividends"), ("ins", "Life insurance"),
+          ("mf", "Mutual funds")]  # mf: round-92
 
 CSS = (".um-w .seg button{white-space:normal;height:auto;min-height:40px;padding:6px 8px;line-height:1.25}"
        ".um-l{margin:6px 0 0;padding-inline-start:20px}.um-l li{margin:5px 0}")
@@ -63,27 +84,40 @@ def tools(ui):
         title="Unclaimed money checklist: a parent’s old deposits, PF and shares",
         blurb="A parent’s forgotten deposits, PF, shares, dividends or insurance: where to start, the papers to gather "
               "and the tax when the money comes.",
-        keywords=["unclaimed deposits", "unclaimed money", "parent old bank account", "unclaimed dividend",
+        keywords=["find old bank account of grandfather", "udgam portal", "old mutual fund search", "unclaimed deposits", "unclaimed money", "parent old bank account", "unclaimed dividend",
                   "unclaimed shares", "iepf claim", "unclaimed pf", "unclaimed insurance", "legal heir claim",
                   "deceased parent money", "inheritance tax india", "nominee claim"],
         h1="Unclaimed money checklist: a parent’s old deposits, PF, shares and insurance",
         lede="Old deposits, a provident fund, shares with dividends piling up, a life policy nobody claimed. Say whose "
              "money it is, whether they are alive and what papers you hold. You see where to start for each, the "
-             "papers to gather, and what it means for tax when the money comes. Nothing leaves your browser.",
+             "papers to gather, and what it means for tax when the money comes. You do not need to pay an agent to "
+             "search. Nothing leaves your browser.",
         desc="Unclaimed money checklist for a parent’s old deposits, PF, shares or insurance: where to claim, the "
              "papers and the tax, " + ui.C.FY_LABEL + ".",
         form=form, script="t/unclaimed-money.js", css=CSS, layout="stack",
-        data=dict(assets=dict(ASSETS), who=dict(WHO)),
+        data=dict(assets=dict(ASSETS), who=dict(WHO), um=UM),
         example={"who": "parent", "alive": "dead", "nom": "none", "will": "no", "a_dep": "1", "a_sh": "1",
                  "a_ins": "1", "pap": "some"},
         empty="Choose at least one kind of money you think is there.",
         out_title="Where to start, and the tax",
-        assume="The routes are the usual ones as we understand them, named as plain text: each body sets its own forms "
-               "and papers, and they change. Check the official site before you apply. The tax lines follow the "
+        assume="The search steps come from Reserve Bank and government pages read on 27 December 2026. Post-office and PPF "
+               "claims, and the papers each body asks for, are the usual ones as we understand them. They can change. Check the official site before you apply. The tax lines follow the "
                "Income-tax Act, 2025.",
         small="Information, not advice. For a large estate or a dispute between heirs, ask a lawyer or chartered "
               "accountant.",
         sections=[
+            ("Nobody needs to pay an agent to search", ui.bullets([  # round-92 E25
+                "You can search on the official sites yourself.",
+                "The government says there is no charge to file a claim with the IEPF Authority, no fee to claim insurance money, and "
+                "no fee for provident fund services. A bank may not charge you to restart an inactive account.",
+                "Some papers can still cost money, such as stamp paper or a court certificate.",
+                "Never give anyone an OTP, a password or a share of the money to “release” it. If a stranger calls about "
+                "forgotten money, end the call and search the official site yourself.",
+            ])),
+            ("A worked example: a grandfather’s bank account", "<p>Ravi’s grandfather has died. The family remembers a bank’s name but has no "  # round-92 E25
+             "passbook. Ravi’s mother signs up on the UDGAM site with her name and mobile number. She types her father’s name, picks the bank and "
+             "adds his date of birth. A match shows a reference number. She takes that number to the bank with the death certificate, her ID and "
+             "papers that show she is his daughter. The bank pays, not the site.</p>"),
             ("Finding old accounts when you have no papers", ui.bullets([
                 "Old bank statements, cheque books, diaries and email: look for a bank name, a branch or a folio number.",
                 "The person’s Annual Information Statement (AIS) on the e-filing portal lists interest and dividends "
@@ -115,6 +149,6 @@ def tools(ui):
               ("family-emergency-tax-file", "Write down where everything is for the rest of the family", "en"),
               ("legal-heir-share-calculator", "No will? Who gets how much", "en"),  # round-86 legal-heir-share-calculator
               ("bank-claim-after-death", "Found an account? The papers the bank needs", "en")],  # round-89 bank-claim-after-death
-        sources=[ACT, AIS], verified=VERIFIED,
+        sources=[ACT, AIS, RBIQ, DEAF, RBC, YMYR, RECL, EPFREE], verified=VERIFIED,
     )
     return [t]

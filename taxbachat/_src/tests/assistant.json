@@ -1944,6 +1944,8 @@
   {"name": "Round-92 two Form 16s: Reach", "eval": "TLR(\"two form 16s, will I have to pay more\",\"two-employers\",\"two-employers-tax-calculator\")"},
   {"name": "Round-92 low March salary: Reach", "eval": "TLR(\"why is my march salary so less\",\"tds-rest\",\"tds-rest-of-year-calculator\")"},
   {"name": "Round-93 april-new-tax-year-checklist: Reach", "eval": "TLR(\"what to do on 1 april 2027\",\"new-tax-year-april\",\"april-new-tax-year-checklist\")"},
-  {"name": "Round-93 inoperative-account-reactivation: Reach", "eval": "TLR(\"bank account frozen not used\",\"inactive-bank-account\",\"inoperative-account-reactivation\")"}
+  {"name": "Round-93 inoperative-account-reactivation: Reach", "eval": "TLR(\"bank account frozen not used\",\"inactive-bank-account\",\"inoperative-account-reactivation\")"},
+  {"name": "Round-93 loan-rate-reset-checker: Reach", "eval": "TLR(\"repo rate cut but emi same\",\"rate-changed-emi-same\",\"loan-rate-reset-checker\")"},
+  {"name": "Round-93 digital-loan-app-checker: Reach", "eval": "TLR(\"loan app cancel loan\",\"cancel-app-loan\",\"digital-loan-app-checker\")"}
  ]
 }

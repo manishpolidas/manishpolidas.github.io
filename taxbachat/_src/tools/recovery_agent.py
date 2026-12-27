@@ -103,6 +103,7 @@ def tools(ui):
         out_title="What the rule says",
         next=[("bank-complaint-escalation", "No answer to your complaint? When to go to the RBI Ombudsman", "en"),
               ("debt-payoff-planner", "Several loans? See which to clear first", "en"),
+              ("digital-loan-app-checker", "Loan from an app? Cancel it in the cooling-off time, or check it", "en"),  # round-93
               ("loan-penal-charge-checker", "Penalty on a late EMI? Check it", "en"),
               ("credit-report-error-compensation", "Not your loan, or already paid? Fix the credit report", "en"),
               ("bank-mis-selling-refund", "Insurance forced on you with the loan? Check it", "en"),

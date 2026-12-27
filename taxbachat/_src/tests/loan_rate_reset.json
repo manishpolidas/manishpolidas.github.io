@@ -1,0 +1,424 @@
+{
+ "page": "loan-rate-reset-checker/",
+ "fn": "loan-rate-reset-checker",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter what you still owe"
+   }
+  },
+  {
+   "name": "Same rates",
+   "in": {
+    "bal": "2500000",
+    "r0": "8.5",
+    "r1": "8.5",
+    "mon": "180",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "yes"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~different"
+   }
+  },
+  {
+   "name": "601 months is too many",
+   "in": {
+    "bal": "2500000",
+    "r0": "8.5",
+    "r1": "9",
+    "mon": "601",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "yes"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~up to 600"
+   }
+  },
+  {
+   "name": "Rise 8.5 to 9 on 25 lakh, 180 months: month-by-month run gives 192 EMIs, or EMI 25,357",
+   "in": {
+    "bal": "2500000",
+    "r0": "8.5",
+    "r1": "9",
+    "mon": "180",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "yes"
+   },
+   "expect": {
+    "n.state": "up",
+    "n.emi": 24618,
+    "n.nA": 192,
+    "n.diff": 12,
+    "n.emiB": 25357,
+    "n.dE": 739,
+    "n.iB": 2064200,
+    "n.iA": 2224365,
+    "n.lump": 72779,
+    "n.rule": 1,
+    "verdict": "~12 months later"
+   }
+  },
+  {
+   "name": "Cut 8.5 to 8: 171 EMIs, or EMI 23,891",
+   "in": {
+    "bal": "2500000",
+    "r0": "8.5",
+    "r1": "8",
+    "mon": "180",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "yes"
+   },
+   "expect": {
+    "n.state": "down",
+    "n.nA": 171,
+    "n.diff": -9,
+    "n.emiB": 23891,
+    "n.iB": 1800434,
+    "n.iA": 1687092,
+    "n.lump": 0,
+    "verdict": "~9 months sooner",
+    "n.letter": "~quarter"
+   }
+  },
+  {
+   "name": "9 to 12 on 10 lakh, 240 months: EMI 8,997 is under one month's interest of 10,000",
+   "in": {
+    "bal": "1000000",
+    "r0": "9",
+    "r1": "12",
+    "mon": "240",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "yes"
+   },
+   "expect": {
+    "n.state": "never",
+    "n.nA": -1,
+    "n.emi": 8997,
+    "n.int1": 10000,
+    "n.short": 1003,
+    "n.emiB": 11011,
+    "n.letter": "~negative amortisation",
+    "verdict": "~does not cover the interest"
+   }
+  },
+  {
+   "name": "EMI exactly equal to the interest: debt never falls",
+   "in": {
+    "bal": "1000000",
+    "r0": "9",
+    "r1": "12",
+    "mon": "240",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "yes",
+    "emi": "10000"
+   },
+   "expect": {
+    "n.state": "never",
+    "n.short": 0,
+    "sub": "~would never fall"
+   }
+  },
+  {
+   "name": "One rupee over the interest: ends, after 926 months (ln 10001 / ln 1.01 = 925.6)",
+   "in": {
+    "bal": "1000000",
+    "r0": "9",
+    "r1": "12",
+    "mon": "240",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "yes",
+    "emi": "10001"
+   },
+   "expect": {
+    "n.state": "up",
+    "n.nA": 926
+   }
+  },
+  {
+   "name": "9 to 8.25 on 30 lakh, 240 months",
+   "in": {
+    "bal": "3000000",
+    "r0": "9",
+    "r1": "8.25",
+    "mon": "240",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "yes"
+   },
+   "expect": {
+    "n.nA": 211,
+    "n.emiB": 25562,
+    "n.diff": -29
+   }
+  },
+  {
+   "name": "Short loan, 12 EMIs: rise adds under 5% of an EMI, so still 12",
+   "in": {
+    "bal": "500000",
+    "r0": "10",
+    "r1": "10.5",
+    "mon": "12",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "yes"
+   },
+   "expect": {
+    "n.nA": 12,
+    "n.diff": 0,
+    "verdict": "~about the same"
+   }
+  },
+  {
+   "name": "Last EMI: 1 month left",
+   "in": {
+    "bal": "10000",
+    "r0": "8.5",
+    "r1": "9",
+    "mon": "1",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "yes"
+   },
+   "expect": {
+    "n.nA": 1,
+    "n.emiB": 10075
+   }
+  },
+  {
+   "name": "EMI typed in whole rupees fits, no warning",
+   "in": {
+    "bal": "2500000",
+    "r0": "8.5",
+    "r1": "9",
+    "mon": "180",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "yes",
+    "emi": "24618"
+   },
+   "expect": {
+    "n.odd": 0,
+    "n.nA": 192
+   }
+  },
+  {
+   "name": "EMI typed does not fit the old rate and months",
+   "in": {
+    "bal": "2500000",
+    "r0": "8.5",
+    "r1": "9",
+    "mon": "180",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "yes",
+    "emi": "30000"
+   },
+   "expect": {
+    "n.odd": 1
+   }
+  },
+  {
+   "name": "Lender's figures fit: 24,618 for 192",
+   "in": {
+    "bal": "2500000",
+    "r0": "8.5",
+    "r1": "9",
+    "mon": "180",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "yes",
+    "temi": "24618",
+    "tmon": "192"
+   },
+   "expect": {
+    "n.told": "ok"
+   }
+  },
+  {
+   "name": "Lender's figures do not fit",
+   "in": {
+    "bal": "2500000",
+    "r0": "8.5",
+    "r1": "9",
+    "mon": "180",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "yes",
+    "temi": "24618",
+    "tmon": "240"
+   },
+   "expect": {
+    "n.told": "diff"
+   }
+  },
+  {
+   "name": "Lender's new EMI under the interest of 18,750",
+   "in": {
+    "bal": "2500000",
+    "r0": "8.5",
+    "r1": "9",
+    "mon": "180",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "yes",
+    "temi": "18700"
+   },
+   "expect": {
+    "n.told": "low"
+   }
+  },
+  {
+   "name": "Repo-linked, last change 26 Sep 2026: due 26 Dec, passed on the 27th",
+   "in": {
+    "bal": "2500000",
+    "r0": "8.5",
+    "r1": "9",
+    "mon": "180",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "no",
+    "ld": "2026-09-26"
+   },
+   "expect": {
+    "n.due": "2026-12-26",
+    "n.late": 1,
+    "sub": "~once the new rate reaches"
+   }
+  },
+  {
+   "name": "Last change 27 Sep 2026: due today, not late",
+   "in": {
+    "bal": "2500000",
+    "r0": "8.5",
+    "r1": "9",
+    "mon": "180",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "no",
+    "ld": "2026-09-27"
+   },
+   "expect": {
+    "n.due": "2026-12-27",
+    "n.late": 0
+   }
+  },
+  {
+   "name": "MCLR: within 12 months",
+   "in": {
+    "bal": "2500000",
+    "r0": "8.5",
+    "r1": "9",
+    "mon": "180",
+    "co": "cb",
+    "use": "home",
+    "ty": "mclr",
+    "chg": "no",
+    "ld": "2026-01-10"
+   },
+   "expect": {
+    "n.due": "2027-01-10",
+    "n.late": 0
+   }
+  },
+  {
+   "name": "Finance company: no fixed reset gap, but the choice rule applies",
+   "in": {
+    "bal": "2500000",
+    "r0": "8.5",
+    "r1": "9",
+    "mon": "180",
+    "co": "nbfc",
+    "use": "home",
+    "ty": "ext",
+    "chg": "no",
+    "ld": "2026-01-10"
+   },
+   "expect": {
+    "n.due": "",
+    "n.rule": 1,
+    "n.letter": "~paragraph 31"
+   }
+  },
+  {
+   "name": "Business loan, fixed rate, local area bank: rule not claimed (business)",
+   "in": {
+    "bal": "2500000",
+    "r0": "8.5",
+    "r1": "9",
+    "mon": "180",
+    "co": "cb",
+    "use": "biz",
+    "ty": "ext",
+    "chg": "yes"
+   },
+   "expect": {
+    "n.rule": 0
+   }
+  },
+  {
+   "name": "Fixed rate: rule not claimed",
+   "in": {
+    "bal": "2500000",
+    "r0": "8.5",
+    "r1": "9",
+    "mon": "180",
+    "co": "cb",
+    "use": "home",
+    "ty": "fix",
+    "chg": "yes"
+   },
+   "expect": {
+    "n.rule": 0
+   }
+  },
+  {
+   "name": "Local area bank: rule not claimed, 3-month gap is",
+   "in": {
+    "bal": "2500000",
+    "r0": "8.5",
+    "r1": "9",
+    "mon": "180",
+    "co": "lab",
+    "use": "home",
+    "ty": "ext",
+    "chg": "yes",
+    "ld": "2026-10-01"
+   },
+   "expect": {
+    "n.rule": 0,
+    "n.due": "2027-01-01"
+   }
+  }
+ ]
+}

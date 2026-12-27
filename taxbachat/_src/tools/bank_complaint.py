@@ -92,6 +92,8 @@ def tools(ui):
               ("tax-message-scam-checker", "Got a message offering to help? Check it first", "en"),
               ("kyc-update-due-checker", "Account stopped for KYC? See when it is due", "en"),  # round-91
               ("loan-recovery-agent-checker", "Recovery agent calling at night or using threats? Check the rule", "en"),  # round-93
+              ("loan-rate-reset-checker", "Rate changed but the EMI is the same? Check the months left", "en"),  # round-93
+              ("digital-loan-app-checker", "Loan from an app? Cancel it in the cooling-off time, or check it", "en"),  # round-93
               ("bank-mis-selling-refund", "Insurance forced on you with a loan? Check for a refund", "en"),  # round-93
               ("torn-note-exchange-checker", "Bank refused a torn note? See the rule", "en")],  # round-91
         assume="Counts leave out the first day and include every day after it, holidays too. RBI’s questions page does not say how a day is counted, so do not wait for the last day.",

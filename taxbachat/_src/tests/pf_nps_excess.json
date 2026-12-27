@@ -1,0 +1,18 @@
+{
+ "page": "employer-pf-nps-excess-calculator/",
+ "fn": "employer-pf-nps-excess-calculator",
+ "cases": [
+  {"name": "Nothing entered", "in": {"epf": ""}, "expect": {"empty": true, "emptySub": "~Enter your employer's PF"}},
+  {"name": "Example: 2,16,000 + 5,04,000 + 1,50,000 = 8,70,000, 1,20,000 above the limit; R = 3,60,000 / ((40L + 50L) / 2) = 8%; TP = 60,000 x 8% + (2,00,000 + 20,000) x 8% = 4,800 + 17,600 = 22,400; perk 1,42,400; new regime at 20L: 1,42,400 x 25% x 1.04 = 37,024",
+   "in": {"epf": "216000", "nps": "504000", "saf": "150000", "pc1": "200000", "tp1": "20000", "opn": "4000000", "cls": "5000000", "inc": "360000", "ti": "2000000", "rg": "new"},
+   "expect": {"n.pc": 120000, "n.tp": 22400, "n.perk": 142400, "n.R": 0.08, "n.extra": 37024, "verdict": "~₹1,42,400"}},
+  {"name": "Within the limit this year, earlier excess 1,00,000 and 10,000: R = 88,000 / 11L = 8%; TP = 1,10,000 x 8% = 8,800",
+   "in": {"epf": "200000", "nps": "300000", "pc1": "100000", "tp1": "10000", "opn": "1000000", "cls": "1200000", "inc": "88000"},
+   "expect": {"n.pc": 0, "n.tp": 8800, "n.perk": 8800}},
+  {"name": "Rule 16(2)(b): earlier 5,00,000 + 1,00,000 above the 4,00,000 opening balance, only 4,00,000 used; return 10% entered: TP = 40,000",
+   "in": {"epf": "100000", "pc1": "500000", "tp1": "100000", "opn": "400000", "ret": "10"},
+   "expect": {"n.pc": 0, "n.tp": 40000, "n.R": 0.1}},
+  {"name": "No income or return given: R nil, only the excess is taxed",
+   "in": {"epf": "300000", "nps": "600000"}, "expect": {"n.pc": 150000, "n.tp": 0, "n.perk": 150000}}
+ ]
+}

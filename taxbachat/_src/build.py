@@ -2086,6 +2086,13 @@ GUIDE_CALC.update({
     "tea-coffee-and-rubber-development-account": ("development-deposit-deduction-calculator", "your deposit deduction and the tax it saves"),
 })
 # ---- END round-72 development-deposit-deduction-calculator
+# ---- BEGIN round-73 pension-scheme-exit-tax-checker (section 124(6) to (12) and Schedule II Sl. No. 6: the checker works out the tax-free and taxed parts)
+GUIDE_CALC.update({
+    "nps-lump-sum-at-60": ("pension-scheme-exit-tax-checker", "the tax-free and taxed parts of your NPS exit"),
+    "nps-paid-to-nominee-on-death": ("pension-scheme-exit-tax-checker", "what a nominee's NPS claim means for tax"),
+    "nps-partial-withdrawal": ("pension-scheme-exit-tax-checker", "the tax-free part of your partial withdrawal"),
+})
+# ---- END round-73 pension-scheme-exit-tax-checker
 
 
 def guide_calc(b):

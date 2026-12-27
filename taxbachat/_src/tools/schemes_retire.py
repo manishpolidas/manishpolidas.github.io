@@ -415,7 +415,8 @@ def _nps(ui):
     )
     return dict(
         slug="nps-calculator", rbar=True,
-        next=[("tax-saving-plan", "Plan your tax saving"), ("deduction-checker", "Check which deductions you can claim")],
+        next=[("tax-saving-plan", "Plan your tax saving"), ("deduction-checker", "Check which deductions you can claim"),
+              ("pension-scheme-exit-tax-checker", "Leaving NPS? Tax on the exit, early exit or a nominee's claim", "en")],  # round-73 pension-scheme-exit-tax-checker
         group="schemes",
         layout="stack",
         also=["salary"],

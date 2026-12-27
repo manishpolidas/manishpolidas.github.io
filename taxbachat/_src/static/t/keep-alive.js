@@ -17,10 +17,12 @@
   function compute(v, today) {
     if (!v.ppf && !v.ssy) return { empty: true, emptySub: "Choose PPF or Sukanya Samriddhi to start." };
     var end = mar31(today), ey = +end.slice(0, 4), ty = (ey - 1) + "-" + String(ey).slice(2), r = { end: end, ty: ty, left: daysTo(today, end) };
+    // round-94 F35: paid so far this tax year. Blank: nothing changes. due is what is left of this year's minimum.
+    var g = v._given || {}, due = function (min, id) { return g[id] ? Math.max(0, min - (v[id] || 0)) : min; };
     if (v.ppf) {
       var n = v.ppf_miss || 0;
       if (!whole(n) || n > P.most) return { empty: true, bad: "ppf", emptySub: "PPF: enter the tax years missed as a whole number from 0 to " + P.most + "." };
-      r.ppf = { n: n, min: P.min, arrears: n * P.min, fee: n ? P.fee : 0, revive: n ? (P.feeSure ? n * P.min + P.fee : null) : 0 };
+      r.ppf = { n: n, min: P.min, paid: g.ppf_paid ? v.ppf_paid || 0 : null, due: due(P.min, "ppf_paid"), arrears: n * P.min, fee: n ? P.fee : 0, revive: n ? (P.feeSure ? n * P.min + P.fee : null) : 0 };
     }
     if (v.ssy) {
       var m = v.ssy_miss || 0, age = v.ssy_yrs || 0, given = v._given && v._given.ssy_yrs;
@@ -31,16 +33,19 @@
       var open = age < S.payYears;
       r.ssy = { n: m, open: open, ok: open || m === 0, min: open ? S.min : 0,
         arrears: open ? m * S.min : 0, penalty: open ? m * S.penalty : 0, revive: open ? m * (S.min + S.penalty) : (m ? null : 0) };
-      r.ssy.total = open ? r.ssy.revive + S.min : 0;
+      r.ssy.paid = open && g.ssy_paid ? v.ssy_paid || 0 : null;
+      r.ssy.due = open ? due(S.min, "ssy_paid") : 0;
+      r.ssy.total = open ? r.ssy.revive + r.ssy.due : 0;
     }
     return r;
   }
 
   function view(r) {
     var by = words(r.end), rows = [], work = [], notes = [], parts = [], ics = [], hint = "";
-    var pp = r.ppf, ss = r.ssy;
+    var pp = r.ppf, ss = r.ssy, eng = false, en = function (s) { return '<span lang="en-IN">' + s + "</span>"; };
     if (pp) {
       rows.push(["PPF: minimum for " + r.ty, pp.min]);
+      if (pp.paid != null) rows.push([en("PPF: paid in so far"), pp.paid], [en("PPF: still due"), pp.due]);
       if (pp.n) {
         rows.push(["PPF: missed deposits, " + pp.n + " × " + money(P.min), pp.arrears]);
         rows.push(["PPF: revival fee", money(P.fee) + (P.feeSure ? "" : ", once or for each year missed: check with your post office or bank")]);
@@ -48,13 +53,17 @@
         work.push(["PPF missed deposits", pp.n + " × " + money(P.min), pp.arrears]);
         if (!P.feeSure) hint = "PPF: the scheme says revival costs “a fee of fifty rupees along with arrears of minimum deposit of five hundred rupees for each year of default”. "
           + "It doesn’t say plainly whether the " + money(P.fee) + " is once or for each year, so no PPF total is shown here. Check with your post office or bank, and revive it before the account matures.";
-        parts.push("PPF: <em>" + money(pp.min) + "</em> for this year, plus " + money(pp.arrears) + " of missed deposits and the fee to revive it");
-      } else parts.push("PPF: at least <em>" + money(pp.min) + "</em>");
-      ics.push("at least " + money(pp.min) + " into PPF");
+        if (!pp.due) { eng = true; parts.push("PPF: <em>" + money(pp.arrears) + "</em> of missed deposits and the fee to revive it"); }
+        else parts.push("PPF: <em>" + money(pp.due) + "</em> for this year, plus " + money(pp.arrears) + " of missed deposits and the fee to revive it");
+      } else if (!pp.due) { eng = true; parts.push("PPF: <em>nothing more to pay</em>"); }
+      else parts.push("PPF: at least <em>" + money(pp.due) + "</em>");
+      if (pp.due) ics.push("at least " + money(pp.due) + " into PPF");
+      else if (pp.n) ics.push(money(pp.arrears) + " of missed deposits and the revival fee into PPF");
     }
     if (ss) {
       if (ss.open) {
         rows.push(["Sukanya: minimum for " + r.ty, ss.min]);
+        if (ss.paid != null) rows.push([en("Sukanya: paid in so far"), ss.paid], [en("Sukanya: still due"), ss.due]);
         if (ss.n) {
           rows.push(["Sukanya: missed deposits, " + ss.n + " × " + money(S.min), ss.arrears]);
           rows.push(["Sukanya: penalty, " + ss.n + " × " + money(S.penalty), ss.penalty]);
@@ -63,12 +72,13 @@
           work.push(["Sukanya missed deposits", ss.n + " × " + money(S.min), ss.arrears],
             ["Sukanya penalty", ss.n + " × " + money(S.penalty), ss.penalty],
             ["To regularise", "Missed deposits + penalty", ss.revive],
-            ["Total by " + by, "To regularise + " + money(S.min) + " for " + r.ty, ss.total]);
+            ["Total by " + by, "To regularise + " + money(ss.due) + " for " + r.ty, ss.total]);
           parts.push("Sukanya: <em>" + money(ss.total) + "</em>, which regularises " + yrs(ss.n) + " missed");
-          ics.push(money(ss.total) + " into Sukanya Samriddhi (" + money(ss.min) + " for this year and " + money(ss.revive) + " to regularise)");
-        } else {
-          parts.push("Sukanya: at least <em>" + money(ss.min) + "</em>");
-          ics.push("at least " + money(ss.min) + " into Sukanya Samriddhi");
+          ics.push(money(ss.total) + " into Sukanya Samriddhi (" + money(ss.due) + " for this year and " + money(ss.revive) + " to regularise)");
+        } else if (!ss.due) { eng = true; parts.push("Sukanya: <em>nothing more to pay</em>"); }
+        else {
+          parts.push("Sukanya: at least <em>" + money(ss.due) + "</em>");
+          ics.push("at least " + money(ss.due) + " into Sukanya Samriddhi");
         }
         notes.push("Sukanya deposits are taken for " + S.payYears + " years from opening; a missed year can be regularised only within those " + S.payYears + " years.");
       } else {
@@ -81,9 +91,12 @@
       }
     }
     var nothing = (!pp || !pp.n) && (!ss || !ss.n);
-    var verdict = "By " + by + ": " + parts.join("; ");
+    var verdict = "By " + by + ": " + parts.join("; "), done = [pp, ss].every(function (x) { return !x || (x.paid != null && !x.due && !x.n); });
+    if (done) verdict = "<em>Nothing more to pay</em> by " + by;
+    if (eng || done) verdict = en(verdict);
     var sub = (nothing ? "Nothing to revive. " : "") + (r.left === 0 ? "That is today." : r.left === 1 ? "That is tomorrow." : "That is " + r.left + " days away.")
       + " Pay a few days early: a deposit made after 31 March counts for the next tax year.";
+    if (done) sub = en("This year’s minimum is in, and no missed years to put right. After 31 March a new tax year starts, with its own minimum.");
     notes.push("Each tax year’s total, the deposits for missed years included, stays within " + money(P.max) + " for each scheme.",
       "Your post office or bank works out the exact sum when you apply; ask them before you pay.");
     var ev = ics.length ? { iso: r.end, slug: "ppf-ssy-keep-alive-checker", name: "PPF and Sukanya minimum deposits for " + r.ty,
@@ -93,19 +106,23 @@
     return {
       verdict: verdict, sub: sub, rows: rows, work: work.length ? work : null, hint: hint, html: html, notes: notes,
       n: {
-        days: r.left,
+        days: r.left, ppf_due: pp ? pp.due : 0, ssy_due: ss ? ss.due : 0,
         ppf_min: pp ? pp.min : 0, ppf_arrears: pp ? pp.arrears : 0, ppf_fee: pp ? pp.fee : 0, ppf_revive: pp ? pp.revive : 0,
         ssy_min: ss ? ss.min : 0, ssy_arrears: ss ? ss.arrears : 0, ssy_penalty: ss ? ss.penalty : 0,
         ssy_revive: ss ? ss.revive : 0, ssy_total: ss ? ss.total : 0, ssy_ok: ss ? (ss.ok ? 1 : 0) : 1
       },
       ics: ev ? [ev] : [],
-      csv: [["Item", "Amount"]].concat(rows.map(function (x) { return [x[0], typeof x[1] === "number" ? money(x[1]) : x[1]]; })),
+      csv: [["Item", "Amount"]].concat(rows.map(function (x) { return [T.strip(x[0]), typeof x[1] === "number" ? money(x[1]) : x[1]]; })),
       share: T.strip(verdict) + "."
     };
   }
 
   TB.keepAlive = { compute: compute, view: view, mar31: mar31 };
   TB.tool({
+    // round-94 F35: ask about an account only once it is ticked.
+    render: function (r, v) {
+      ["ppf", "ssy"].forEach(function (k) { var e = document.getElementById(k + "more"); if (e) e.hidden = !v[k]; });
+    },
     calc: function (v) {
       var r = compute(v, TB.todayIST());
       return r.empty ? r : view(r);

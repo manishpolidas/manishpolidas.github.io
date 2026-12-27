@@ -334,6 +334,14 @@ def tools(ui):
     payers = [("bank", "Interest from a bank or post office"), ("epf", "EPF withdrawal"), ("oint", "Interest from a company or other"),
               ("div", "Dividend or mutual fund income"), ("rent", "Rent paid by a business"), ("ins", "Insurance commission or maturity"),
               ("other", "Something else")]
+    # round-94 F15: age, income and each payer first; the rest is folded. The old one-payer boxes (kind, pamt) stay for
+    # saved figures and old links: tds-15g.js shows #f121old only when they hold an amount and no payer is listed.
+    f121_payers = [("bank", "Bank interest"), ("oint", "Other interest, such as a company’s"), ("epf", "EPF withdrawal"),
+                   ("div", "Dividend or mutual fund income"), ("rent", "Rent paid by a business"), ("ins", "Insurance commission"),
+                   ("life", "Life insurance payout that is taxable")]
+    f121_row = (fld("nm_{i}", "Name of the bank or payer", "Any name you will know it by", "Bank A", kind="text")
+                + fld("am_{i}", "Expected this year", "For a bank, add up all its branches. Leave out savings account interest", "60,000")
+                + sel("ty_{i}", "What it pays you", f121_payers, "Bank interest covers post office deposits too", pick="bank"))
     f121 = dict(
         slug="form-15g-15h-checker",
         group="money", also=["filing"], order=42,
@@ -341,21 +349,24 @@ def tools(ui):
         blurb="Can you give Form 15G or 15H, now Form 121, so your bank doesn’t cut TDS on interest?",
         keywords=["15g", "15h", "form 121", "nil tds", "no tds", "bank interest", "declaration", "393(6)", "senior citizen"],
         h1="Can you give Form 15G or 15H (now Form 121)?",
-        lede="Forms 15G and 15H are now one form, Form 121. Answer a few questions to see whether you can give it so your bank or payer deducts no TDS, "
-             "and what to watch out for.",
+        lede="Forms 15G and 15H are now one form, Form 121. See whether you can give it, and which banks to give it to.",
         form=(fs("You",
-                 seg("res", "Where do you live for tax?", [("res", "Resident"), ("nr", "Non-resident")])
-                 + seg("who", "You are", [("ind", "An individual"), ("huf", "An HUF"), ("oth", "A company, firm or other")])
-                 + sel("age", "Your age on 31 March 2027", [("u60", "Under 60 (old Form 15G)"), ("s60", "60 to 79 (old Form 15H)"), ("s80", "80 or over (old Form 15H)")], pick="u60")
-                 + seg("regime", "Tax regime", [("new", "New"), ("old", "Old")], p="regime"))
-              + fs("Your income this year",
-                   fld("inc", "Estimated total taxable income", "After the standard deduction and any deductions you will claim, before tax", "4,00,000")
+                 sel("age", "Your age on 31 March 2027", [("u60", "Under 60 (old Form 15G)"), ("s60", "60 to 79 (old Form 15H)"), ("s80", "80 or over (old Form 15H)")], pick="u60")
+                 + fld("inc", "Estimated total taxable income", "Interest included, after the standard deduction and any others, before tax", "4,00,000"))
+              + ui.rep("b", "Who pays you", f121_row, label="Payer", add="Add another bank or payer", most=20,
+                       note="Under 60, the total here must also stay within your basic exemption limit.")
+              + ui.opt("Old regime, HUF or non-resident",
+                   seg("regime", "Tax regime", [("new", "New"), ("old", "Old")], p="regime")
+                   + seg("who", "You are", [("ind", "An individual"), ("huf", "An HUF"), ("oth", "A company, firm or other")])
+                   + seg("res", "Where do you live for tax?", [("res", "Resident"), ("nr", "Non-resident")])
                    + fld("cg", "Of which taxed at special rates", "Long-term capital gains on shares and similar. Leave 0 if none", "0"))
-              + fs("The payment",
+              + '<div id="f121old" hidden>' + fs("Your earlier entry: one payer",
                    sel("kind", "Payment", payers, pick="bank")
-                   + fld("pamt", "Expected in the year from this one payer", "Interest or payment from this bank or payer", "60,000"))),
-        script="t/tds-15g.js",
-        example={"inc": "400000", "kind": "bank", "pamt": "60000"},
+                   + fld("pamt", "Expected in the year from this one payer", "Interest or payment from this bank or payer", "60,000"),
+                   "This older entry does not test the total against your basic exemption limit. Under 60, or for an HUF, list every payer above "
+                   "instead: over that limit you can’t give the form.") + "</div>"),
+        script="t/tds-15g.js", rbar=True,
+        example={"age": "u60", "inc": "400000", "nm_1": "Bank A", "am_1": "60000", "ty_1": "bank", "nm_2": "Bank B", "am_2": "30000", "ty_2": "bank"},
         empty="Enter your estimated income for the year.",
         out_title="Form 121, tax year 2026-27",
         related=["form-15g-15h", "tds-on-interest-for-seniors-above-1-lakh", "deposit-interest-for-seniors-80ttb", "savings-interest-80tta"],
@@ -372,8 +383,10 @@ def tools(ui):
             ("Who can give it", ui.bullets([
                 "Residents only: individuals (any age) and HUFs. Companies, firms and non-residents can’t.",
                 "Your estimated tax for the whole year, on all your income, must be nil, after the rebate. In the new regime that means taxable income up to ₹12 lakh "
-                "for a resident, if none of it is taxed at special rates. Eligibility is unchanged (section 393(6)): the e-filing portal says the criteria “continue to be same”. "
-                "15G was for under-60s and 15H for 60 and over, and under 60 the income covered by the form must also stay within the basic exemption limit.",
+                "for a resident, if none of it is taxed at special rates.",
+                "Under 60, or an HUF of any age, there is a second test. The Note to section 393(6) shuts out anyone whose payments of these kinds add up to more than "
+                "“the maximum amount not chargeable to tax”, the basic exemption limit. All your banks and payers count together. A resident individual of 60 or over is free of this test.",
+                "An HUF can’t give it for company dividends: the Table in section 393(6) allows that only for a resident individual.",
                 "It covers interest, EPF withdrawals, dividends, rent, insurance commission and a few more. Salary isn’t covered: for that you give your employer Form 124.",
             ])),
             ("A worked example", "<p>Mrs Rao, 66, has a pension of ₹4,50,000 and ₹1,40,000 of FD interest at one bank. Her taxable income is "
@@ -391,8 +404,8 @@ def tools(ui):
                  "advance tax was short."),
                 ("Does the ₹12 lakh rebate count?", "The test is that your tax is nil. The rebate makes tax nil up to ₹12 lakh of taxable income in the new regime, for income at slab rates."),
             ])),
-            ("What this page leaves out", "<p>The exact eligibility text of Rule 211 and Form 121 and the penalty section for a false declaration weren’t confirmed from the "
-             "official text; check the form and the Department’s FAQs before you sign it. Special cases, such as the income of a minor or clubbed income, need a chartered accountant.</p>"),
+            ("What this page leaves out", "<p>The Act and rule 211 were read, but not the printed Form 121 itself or the penalty section for a false declaration; "
+             "read the form before you sign it. Special cases, such as the income of a minor or clubbed income, need a chartered accountant.</p>"),
         ],
         assume="Estimated total income and tax for tax year 2026-27. You are responsible for your declaration.",
         sources=SRC_121, verified=VERIFIED,

@@ -31,13 +31,16 @@ def tools(ui):
     fld, chk, fs = ui.fld, ui.chk, ui.fs
     inr = ui.inr
     p, s = KA["ppf"], KA["ssy"]
+    # round-94 F35: two ticks first; keep-alive.js shows #ppfmore and #ssymore once their account is ticked. "Paid so far"
+    # is in English on every language version, and blank leaves the result as it was.
+    paid = lambda fid, who: ('<div lang="en-IN">' + fld(fid, f"{who}: paid in since 1 April", "Optional. Gives you what is still due") + "</div>")
     form = (
-        fs("PPF", chk("ppf", "I have a PPF account")
+        fs("PPF", chk("ppf", "I have a PPF account") + '<div id="ppfmore" hidden>' + paid("ppf_paid", "PPF")
            + fld("ppf_miss", "PPF: tax years with no deposit", f"Past years (April to March) in which less than {inr(p['min'])} went in. "
-                 "0 if none. Don’t count this year", "0", dec=True))
-        + fs("Sukanya Samriddhi", chk("ssy", "I have a Sukanya Samriddhi account")
+                 "0 if none. Don’t count this year", "0", dec=True) + "</div>")
+        + fs("Sukanya Samriddhi", chk("ssy", "I have a Sukanya Samriddhi account") + '<div id="ssymore" hidden>' + paid("ssy_paid", "Sukanya")
              + fld("ssy_miss", "Sukanya: tax years with no deposit", f"Past years in which less than {inr(s['min'])} went in. 0 if none", "0", dec=True)
-             + fld("ssy_yrs", "Full years since the account was opened", "From the passbook. Needed if you missed a year", "0", dec=True))
+             + fld("ssy_yrs", "Full years since the account was opened", "From the passbook. Needed if you missed a year", "0", dec=True) + "</div>")
     )
     return [dict(
         slug="ppf-ssy-keep-alive-checker",
@@ -48,10 +51,9 @@ def tools(ui):
                   "sukanya default", "ssy penalty", "ssy revive", "inactive ppf", "31 march deposit reminder"],
         h1="Keep your PPF and Sukanya Samriddhi alive before 31 March",
         lede=f"A PPF account needs at least {inr(p['min'])} and a Sukanya Samriddhi account at least {inr(s['min'])} in every tax year, "
-             "or it lapses. Tick your accounts and enter the years you missed: you see this year’s minimum, what reviving costs, "
-             "and a calendar reminder for 31 March.",
+             "or it lapses. Tick your accounts to see what is still due and by when.",
         form=form,
-        script="t/keep-alive.js",
+        script="t/keep-alive.js", rbar=True,
         data=KA,
         example={"ppf": True, "ppf_miss": "0", "ssy": True, "ssy_miss": "2", "ssy_yrs": "6"},
         empty="Choose PPF or Sukanya Samriddhi to start.",

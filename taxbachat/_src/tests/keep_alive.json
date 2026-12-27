@@ -241,6 +241,14 @@
     "rows": "~minimum for 2027-28"
    },
    "today": "2027-04-02"
-  }
+  },
+  {"name": "Round 94: PPF, ₹200 paid: 500 − 200 = ₹300 still due", "in": {"ppf": true, "ppf_paid": 200}, "expect": {"n.ppf_due": 300, "verdict": "~₹300", "n.ppf_min": 500}},
+  {"name": "Round 94: PPF, ₹500 paid: nothing more, no reminder", "in": {"ppf": true, "ppf_paid": 500}, "expect": {"n.ppf_due": 0, "verdict": "~Nothing more to pay", "sub": "~minimum is in"}},
+  {"name": "Round 94: PPF, ₹499 paid: ₹1 due", "in": {"ppf": true, "ppf_paid": 499}, "expect": {"n.ppf_due": 1}},
+  {"name": "Round 94: both, PPF paid in full, Sukanya ₹100 paid: 250 − 100 = ₹150", "in": {"ppf": true, "ppf_paid": 1000, "ssy": true, "ssy_paid": 100, "ssy_yrs": 3}, "expect": {"n.ppf_due": 0, "n.ssy_due": 150, "verdict": "~PPF: nothing more to pay; Sukanya: at least ₹150", "ics.0.line": "~Put at least ₹150 into Sukanya"}},
+  {"name": "Round 94: Sukanya, 2 missed and this year's ₹250 paid: 2 × 300 = ₹600 to regularise, nothing else", "in": {"ssy": true, "ssy_paid": 250, "ssy_miss": 2, "ssy_yrs": 6}, "expect": {"n.ssy_due": 0, "n.ssy_total": 600, "n.ssy_revive": 600}},
+  {"name": "Round 94: PPF, 1 missed and this year's minimum paid: only the ₹500 missed and the fee", "in": {"ppf": true, "ppf_paid": 500, "ppf_miss": 1}, "expect": {"n.ppf_due": 0, "n.ppf_arrears": 500, "verdict": "~₹500 of missed deposits and the fee", "ics.0.line": "~₹500 of missed deposits"}},
+  {"name": "Round 94: zero typed as paid is the same as nothing paid", "in": {"ppf": true, "ppf_paid": 0}, "expect": {"n.ppf_due": 500, "verdict": "~at least ₹500"}},
+  {"name": "Round 94: Sukanya past 15 years ignores the paid box", "in": {"ssy": true, "ssy_paid": 100, "ssy_yrs": 16}, "expect": {"n.ssy_due": 0, "verdict": "~nothing due"}}
  ]
 }

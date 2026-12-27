@@ -2010,11 +2010,11 @@ Q("demand-interest-411", "filing", "I got a notice of demand. By when must I pay
 # ---- END round-64 tax-demand-interest-calculator
 # ---- BEGIN round-64 appeal-deadline-and-fee-calculator (sections 358 and 362 of the 2025 Act, old 249 and 253; rules 167 and 193)
 Q("appeal-deadline-fee", "filing", "What is the last date and the fee to appeal against an income tax order?",
-  "A first appeal goes to the Commissioner (Appeals) or Joint Commissioner (Appeals) on Form 99, within 30 days of the date the "
+  "A first appeal goes to the Commissioner (Appeals) or Joint Commissioner (Appeals) on Form 35 for years up to 2025-26, or Form 99 from tax year 2026-27, within 30 days of the date the "
   "notice of demand (for an assessment or penalty) or the order reached you (section 358(3), old 249). The fee is ₹250, ₹500 or "
   "₹1,000 by the total income the officer worked out (up to ₹1 lakh, up to ₹2 lakh, above), and ₹250 when the appeal is not about "
   "total income. Pay the tax due on the income in your own return before you file (section 358(6)). An appeal to the Appellate "
-  "Tribunal is on Form 115, within two months from the end of the month the order reached you (section 362(3), old 253); its fee "
+  "Tribunal is on Form 36 (Form 115 from tax year 2026-27), within two months from the end of the month the order reached you (section 362(3), old 253); its fee "
   "is ₹500, ₹1,500, or 1% of the assessed income up to ₹10,000. A late appeal is admitted only for sufficient cause. For a plain "
   "mistake on the record, rectification (section 287, old 154) may be simpler.",
   tl=["appeal-deadline-and-fee-calculator", "notice-explainer", "intimation-143-1-checker"],

@@ -87,7 +87,7 @@
 
     var td = function (a) { return "<tr>" + a.map(function (x) { return "<td>" + x + "</td>"; }).join("") + "</tr>"; };
     var cmp = [
-      ["Form", "Form 119", "Form 99"],
+      ["Form", "Form 119", "Form 35 / 99"],
       ["Fee", M(L.fee), A && (v._given.ai || isTds) ? M(A.fee) : "Depends on total income"],
       ["Last date", last ? words(last) : "One month from receiving the order", A ? words(A.last) : K[2] ? "30 days, once you add the date" : "None yet on this order"],
       ["Who decides", "Three members: two retired tax officers and one serving Commissioner", "Commissioner (Appeals) or Joint Commissioner (Appeals)"],

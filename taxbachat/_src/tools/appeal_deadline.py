@@ -107,7 +107,7 @@ def tools(ui):
                   "section 246a", "appeal time limit", "condonation of delay", "jcit appeals", "rectification or appeal"],
         h1="Appeal deadline and fee calculator",
         title="Income tax appeal deadline and fee: Commissioner (Appeals) and Tribunal",
-        desc="Last date to appeal against an income tax order, the fee, the form (Form 99 or Form 115) and the tax to pay "
+        desc="Last date to appeal against an income tax order, the fee, the form (Form 35 / 99 or Form 36 / 115) and the tax to pay "
              "first, under sections 358 and 362.",
         lede="Got an assessment, penalty or other order you think is wrong? Enter the date it reached you. You see the "
              "last date to appeal, the fee, the form, the tax to pay before a first appeal, and whether rectification "
@@ -134,7 +134,7 @@ def tools(ui):
                 ["Fee, over ₹1,00,000 up to ₹2,00,000", "₹500", "₹1,500"],
                 ["Fee, over ₹2,00,000", "₹1,000", "1% of the assessed income, at most ₹10,000"],
                 ["Fee, appeal not about total income", "₹250", "₹500"],
-                ["Form", "Form 99 (rule 167), online with a digital signature or EVC", "Form 115 (rule 193)"],
+                ["Form", "Form 35 for years up to 2025-26; Form 99 (rule 167) from 2026-27. Online, with a digital signature or EVC", "Form 36 for years up to 2025-26; Form 115 (rule 193) from 2026-27"],
                 ["Late appeal", "Admitted only for sufficient cause, section 358(5)", "Admitted only for sufficient cause, section 362(5)"],
             ]) + "<p>Fees are in sections 358(2) and 362(6) of the Income-tax Act, 2025. A stay of demand asked of the "
                  "Tribunal costs ₹500 more (section 362(8)). Cross-objections to the Tribunal, filed when the other side "
@@ -171,13 +171,13 @@ def tools(ui):
                  "an order that never reached you. File as soon as you can and explain each day of delay."),
                 ("Which officer hears a first appeal?", "The Joint Commissioner (Appeals) hears some appeals against orders "
                  "of officers below the rank of Joint Commissioner (section 356); the rest go to the Commissioner "
-                 "(Appeals) (section 357). Both use Form 99, with the same time limit and fee, and the portal sends the "
+                 "(Appeals) (section 357). Both use the same form, with the same time limit and fee, and the portal sends the "
                  "appeal to the right one."),
                 ("Can I go straight to the Tribunal?", "Only for some orders: an assessment made after directions of the "
                  "Dispute Resolution Panel, and certain orders of a Principal Commissioner or Commissioner (section 362(1)). "
                  "Most assessments go to the Commissioner (Appeals) first."),
-                ("The old Act called them Form 35 and Form 36. Are these the same?", "They do the same job. Under the 2025 Act "
-                 "and the Income-tax Rules, 2026 the first appeal is on Form 99 and the Tribunal appeal on Form 115. The "
+                ("The old Act called them Form 35 and Form 36. Are these the same?", "They do the same job, but the year decides which you use. For years up to 2025-26 the 1961 Act’s procedure still applies "
+                 "(section 536(2)(c)), so use Form 35 and Form 36. From tax year 2026-27 use Form 99 and Form 115. The "
                  "old section numbers in brackets on this page are for reference."),
             ])),
         ],

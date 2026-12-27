@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 436,
+ "count": 446,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -5026,6 +5026,34 @@
    "empty": "Enter the purchase, the sale and your status to see the Indian tax."
   },
   {
+   "slug": "rooftop-solar-payback-calculator",
+   "name": "Rooftop solar payback calculator",
+   "group": "money",
+   "blurb": "What rooftop solar costs after any subsidy, what it cuts from your bill, and how long to get your money back.",
+   "url": "https://manishpolidas.github.io/taxbachat/rooftop-solar-payback-calculator/",
+   "keywords": [
+    "solar",
+    "rooftop solar",
+    "solar panel",
+    "solar subsidy",
+    "pm surya ghar",
+    "muft bijli yojana",
+    "solar payback",
+    "solar lagane ka kharcha",
+    "solar loan",
+    "net metering"
+   ],
+   "example": {
+    "s_kw": "3",
+    "s_cost": "60000",
+    "s_gen": "100",
+    "s_use": "300",
+    "s_rate": "7",
+    "s_up": "1200"
+   },
+   "empty": "Enter the size, the price and your electricity rate."
+  },
+  {
    "slug": "school-fees-80c-checker",
    "name": "School fees 80C checker",
    "group": "family",
@@ -5159,6 +5187,52 @@
     "expiry": "2027-06-09"
    },
    "empty": "Enter the date your certificate was issued and the date it is valid until."
+  },
+  {
+   "slug": "electricity-bill-calculator",
+   "name": "Electricity bill calculator by appliance",
+   "group": "money",
+   "blurb": "Find which appliance is raising your electricity bill, what each one costs, and if a new AC would pay for itself.",
+   "url": "https://manishpolidas.github.io/taxbachat/electricity-bill-calculator/",
+   "keywords": [
+    "electricity bill",
+    "bijli ka bill",
+    "light bill",
+    "ac electricity cost",
+    "units calculator",
+    "appliance power use",
+    "watts to units",
+    "slab rate",
+    "high electricity bill",
+    "inverter ac saving",
+    "geyser cost"
+   ],
+   "example": {
+    "k_1": "ac",
+    "w_1": "1500",
+    "h_1": "8",
+    "k_2": "fan",
+    "w_2": "75",
+    "q_2": "4",
+    "h_2": "10",
+    "k_3": "fridge",
+    "y_3": "360",
+    "k_4": "geyser",
+    "w_4": "2000",
+    "h_4": "0.5",
+    "d_4": "20",
+    "up_1": "100",
+    "rt_1": "3",
+    "up_2": "300",
+    "rt_2": "5",
+    "rt_3": "8",
+    "e_fix": "100",
+    "x_row": "1",
+    "x_w": "1000",
+    "x_p": "36000",
+    "x_m": "5"
+   },
+   "empty": "Add an appliance with its watts and hours, then the rates from your bill."
   },
   {
    "slug": "holiday-and-tour-perk-calculator",
@@ -7019,6 +7093,40 @@
    "empty": "Choose whether the partition is total or partial and what was done."
   },
   {
+   "slug": "health-claim-shortfall-calculator",
+   "name": "Health claim shortfall calculator",
+   "group": "money",
+   "blurb": "Why insurance paid less than the hospital bill: the room rent limit, co-pay and other cuts, each in rupees.",
+   "url": "https://manishpolidas.github.io/taxbachat/health-claim-shortfall-calculator/",
+   "keywords": [
+    "health claim deduction",
+    "insurance paid less than bill",
+    "room rent limit",
+    "proportionate deduction",
+    "co-pay",
+    "sub limit",
+    "mediclaim kam mila",
+    "claim partly settled",
+    "deductible",
+    "non payable items",
+    "cashless claim short"
+   ],
+   "example": {
+    "hc_room": "8000",
+    "hc_days": "5",
+    "hc_linked": "120000",
+    "hc_meds": "80000",
+    "hc_non": "10000",
+    "hc_si": "500000",
+    "hc_kind": "rs",
+    "hc_lim": "5000",
+    "hc_cut": "linked",
+    "hc_co": "10",
+    "hc_ded": "0"
+   },
+   "empty": "Enter the amounts from the hospital bill."
+  },
+  {
    "slug": "intimation-143-1-checker",
    "name": "Intimation 143(1) checker",
    "group": "filing",
@@ -8685,6 +8793,38 @@
    "empty": "Fill in the steps above to see your pack."
   },
   {
+   "slug": "central-pension-da-calculator",
+   "name": "Central pension DR calculator",
+   "group": "salary",
+   "blurb": "Your central government pension with dearness relief at 63%, the extra pension after 80, DR arrears and the tax for the year.",
+   "url": "https://manishpolidas.github.io/taxbachat/central-pension-da-calculator/",
+   "keywords": [
+    "dearness relief",
+    "pension da calculator",
+    "dr arrears",
+    "central government pension",
+    "pension calculator",
+    "dr rate july 2026",
+    "additional pension 80 years",
+    "family pension dr",
+    "pension kitni milegi",
+    "da arrears pensioners",
+    "63 percent dr"
+   ],
+   "example": {
+    "who": "own",
+    "basic": "30000",
+    "cut": "0",
+    "age": "70",
+    "dr": "63",
+    "old": "60",
+    "start": "2026-07-01",
+    "paid": "2026-11-01",
+    "rg": "new"
+   },
+   "empty": "Enter your basic pension for one month."
+  },
+  {
    "slug": "credit-card-minimum-due-calculator",
    "name": "Credit card minimum due calculator",
    "group": "money",
@@ -9629,6 +9769,35 @@
     "regime": "new"
    },
    "empty": "Choose the company type and enter the loan amount."
+  },
+  {
+   "slug": "scholarship-and-stipend-tax-checker",
+   "name": "Is my scholarship or stipend taxable?",
+   "group": "tax",
+   "blurb": "PhD fellowship, internship stipend or scholarship: see if it looks tax-free, the tax if it is not, and if filing gets TDS back.",
+   "url": "https://manishpolidas.github.io/taxbachat/scholarship-and-stipend-tax-checker/",
+   "keywords": [
+    "is stipend taxable",
+    "phd stipend tax",
+    "internship stipend taxable",
+    "scholarship taxable",
+    "fellowship income tax",
+    "jrf srf tax",
+    "apprentice stipend tax",
+    "residency stipend tax",
+    "tds on stipend",
+    "10(16)",
+    "stipend par tax"
+   ],
+   "example": {
+    "kind": "int",
+    "use": "work",
+    "duty": "staff",
+    "paper": "none",
+    "amt": "300000",
+    "tds": "30000"
+   },
+   "empty": "Choose an answer to each of the three questions about the money."
   },
   {
    "slug": "tds-not-deducted-expense-disallowance",
@@ -10764,6 +10933,38 @@
    "empty": "Enter the expected profit for each tax year."
   },
   {
+   "slug": "insurance-surrender-or-continue-calculator",
+   "name": "Stop or keep a life insurance policy calculator",
+   "group": "money",
+   "blurb": "LIC or other endowment policy: what you get if you keep it, surrender and invest, or make it paid-up, with the cover you lose.",
+   "url": "https://manishpolidas.github.io/taxbachat/insurance-surrender-or-continue-calculator/",
+   "keywords": [
+    "surrender lic policy",
+    "stop endowment policy",
+    "surrender value calculator",
+    "paid up policy",
+    "lic policy band kare ya nahi",
+    "money back policy",
+    "surrender or continue",
+    "endowment return",
+    "lic irr",
+    "policy return calculator"
+   ],
+   "example": {
+    "ps_prem": "50000",
+    "ps_paid": "5",
+    "ps_left": "10",
+    "ps_years": "10",
+    "ps_cover": "750000",
+    "ps_sv": "150000",
+    "ps_mat": "1000000",
+    "ps_pu": "350000",
+    "ps_rate": "7",
+    "ps_term": "5000"
+   },
+   "empty": "Enter the premium you pay in a year."
+  },
+  {
    "slug": "strange-entry-on-my-pan",
    "name": "Strange entry on my PAN",
    "group": "filing",
@@ -11476,6 +11677,34 @@
    "empty": "Enter the income you left out to see the cost."
   },
   {
+   "slug": "builder-delay-interest-calculator",
+   "name": "Builder delay interest calculator",
+   "group": "money",
+   "blurb": "Flat not handed over on time? See the interest due for the delay, or the refund with interest if you want out.",
+   "url": "https://manishpolidas.github.io/taxbachat/builder-delay-interest-calculator/",
+   "keywords": [
+    "builder delay",
+    "delay in possession",
+    "rera interest",
+    "rera section 18",
+    "rera refund",
+    "late possession compensation",
+    "flat possession delay",
+    "builder ne flat nahi diya",
+    "delayed possession charges",
+    "home delay interest"
+   ],
+   "example": {
+    "due": "2025-06-30",
+    "want": "stay",
+    "rate": "10",
+    "amt_1": "3000000",
+    "on_1": "2023-07-01",
+    "upto": "2026-06-30"
+   },
+   "empty": "Enter the possession date, your state’s rate and what you paid."
+  },
+  {
    "slug": "company-loss-shareholding-checker",
    "name": "Company loss and shareholding checker",
    "group": "business",
@@ -11544,6 +11773,37 @@
    "empty": "Enter your basic pay and this month’s TDS to see the year ahead."
   },
   {
+   "slug": "8th-pay-commission-salary-estimator",
+   "name": "8th Pay Commission what-if calculator",
+   "group": "salary",
+   "blurb": "A what-if, not an announcement: type your own guess of the fitment factor and DA to see the pay, arrears and tax it would mean.",
+   "url": "https://manishpolidas.github.io/taxbachat/8th-pay-commission-salary-estimator/",
+   "keywords": [
+    "8th pay commission",
+    "8th cpc",
+    "8th pay commission salary calculator",
+    "fitment factor",
+    "8th pay commission arrears",
+    "central government salary",
+    "new basic pay",
+    "8th pay commission kab lagega",
+    "8th cpc salary",
+    "pay revision",
+    "da merger"
+   ],
+   "example": {
+    "basic": "50000",
+    "da": "63",
+    "city": "x",
+    "fit": "2",
+    "nda": "0",
+    "start": "2026-04-01",
+    "paid": "2027-04-01",
+    "rg": "new"
+   },
+   "empty": "Enter your basic pay and your own guesses."
+  },
+  {
    "slug": "ctc-offer-optimiser",
    "name": "CTC offer optimiser",
    "group": "salary",
@@ -11571,6 +11831,37 @@
     "bills": "1000"
    },
    "empty": "Enter the CTC from your offer letter."
+  },
+  {
+   "slug": "rent-agreement-draft-maker",
+   "name": "Rent agreement draft maker",
+   "group": "money",
+   "blurb": "Fill in the rent, deposit, notice and increase to get a plain rent agreement draft to print, with a rent table.",
+   "url": "https://manishpolidas.github.io/taxbachat/rent-agreement-draft-maker/",
+   "keywords": [
+    "rent agreement",
+    "rent agreement format",
+    "rental agreement",
+    "11 month rent agreement",
+    "house rent agreement",
+    "lease agreement format",
+    "kiraya nama",
+    "rent agreement registration",
+    "rent increase",
+    "security deposit"
+   ],
+   "example": {
+    "rent": "20000",
+    "dep": "40000",
+    "start": "2027-04-01",
+    "months": "36",
+    "day": "5",
+    "inc": "5",
+    "every": "12",
+    "notice": "1",
+    "lock": "6"
+   },
+   "empty": "Enter the monthly rent and the start date to see the draft."
   },
   {
    "slug": "why-is-my-tax-different",
@@ -13387,6 +13678,46 @@
     "m1_ca": "Mehta and Co"
    },
    "empty": "Enter at least the first family member’s name."
+  },
+  {
+   "slug": "legal-heir-share-calculator",
+   "name": "Legal heir share calculator: no will",
+   "group": "family",
+   "blurb": "A Hindu, Buddhist, Jain or Sikh man died without a will? See which close relatives inherit and each one’s share.",
+   "url": "https://manishpolidas.github.io/taxbachat/legal-heir-share-calculator/",
+   "keywords": [
+    "legal heir",
+    "father died without will",
+    "who gets property after father's death",
+    "hindu succession act",
+    "class 1 heirs",
+    "class i legal heirs",
+    "daughter share in father's property",
+    "intestate",
+    "inheritance share calculator",
+    "mother share in son's property",
+    "pita ki sampatti me hissa",
+    "widow share"
+   ],
+   "example": {
+    "who": "man",
+    "law": "hindu",
+    "sma": "no",
+    "wil": "no",
+    "prop": "own",
+    "plc": "none",
+    "whn": "new",
+    "wif": "1",
+    "mot": "1",
+    "son": "1",
+    "dau": "1",
+    "bt_1": "son",
+    "bw_1": "1",
+    "bk_1": "2",
+    "bg_1": "no",
+    "amt": "6000000"
+   },
+   "empty": "Choose an answer to each question in the first group."
   },
   {
    "slug": "family-money-talk-sheet",

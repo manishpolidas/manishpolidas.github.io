@@ -2106,6 +2106,18 @@ Q("reit-invit-payout-tax", "invest", "Is the payout from a REIT or InvIT taxable
   kw="reit invit business trust unit holder distribution interest dividend rent repayment debt capital specified sum 92(2)(k) 223 115ua 10(23fd) cost",
   s=["itd"], ck="2026-12-26")
 # ---- END round-64 reit-invit-distribution-calculator
+# ---- BEGIN round-78 business-trust-unit-cost-tracker (sections 72(4) and 92(2)(k) of the 2025 Act; old 48, 56(2)(xii))
+Q("reit-invit-unit-cost-after-repayment", "invest", "What is my cost when I sell REIT or InvIT units after capital repayments?",
+  "What you paid, less the repayments of debt or capital that were not taxed (section 72(4) of the 2025 Act, old 48). So the gain is "
+  "bigger than sale price less purchase price. Repayments on a unit are taxed only once their total since issue, including what earlier "
+  "holders got, passes its issue price; that part is income from other sources (section 92(2)(k), old 56(2)(xii)) and does not cut your "
+  "cost. Interest, rent and dividend do not change the cost. Listed units are long-term after more than 12 months.",
+  tl=["business-trust-unit-cost-tracker", "reit-invit-distribution-calculator"],
+  alt=["reit adjusted cost of acquisition", "sell invit units capital gain", "reit units sold cost after return of capital",
+       "invit unit cost reduced by repayment"],
+  kw="reit invit unit cost adjusted reduced repayment capital sell sale gain issue price 72(4)",
+  s=["itd"], ck="2026-12-27")
+# ---- END round-78 business-trust-unit-cost-tracker
 
 # ---- BEGIN round-64 bonus-dividend-stripping-checker (section 175(8) to (10) of the 2025 Act; old 94(7), 94(8))
 Q("bonus-dividend-stripping", "invest", "I bought units just before the bonus record date and sold the old ones at a loss. Can I set off that loss?",

@@ -97,7 +97,8 @@ def tools(ui):
         out_title="Your payout, part by part",
         related=["expenses-against-interest-and-dividend-income", "long-term-holding-periods", "check-ais-and-form-26as"],
         next=[("dividend-tax-calculator", "Tax on dividends from companies"),
-              ("capital-gain-type-finder", "Short-term or long-term gain when you sell")],
+              ("capital-gain-type-finder", "Short-term or long-term gain when you sell"),
+              ("business-trust-unit-cost-tracker", "Several years of repayments? Track your cost and the sale gain", "en")],  # round-78 business-trust-unit-cost-tracker
         assume="Each part keeps the nature it had in the trust (section 223(1) of the Income-tax Act, 2025). The taxable "
                "parts are income from other sources, taxed at your slab rate; the extra tax is your tax for the year with "
                "and without them, cess included. Worked for a resident, at 2026-27 rates.",

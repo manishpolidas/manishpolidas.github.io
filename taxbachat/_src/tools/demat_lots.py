@@ -58,7 +58,8 @@ def tools(ui):
         next=[("share-capital-gains-calculator", "Sold several companies’ shares? Add up the year"),
               ("capital-gain-advance-tax-catchup", "The advance tax to pay on the gain", "en"),
               ("tax-free-gain-room", "How much more gain fits tax-free this year", "en"),
-              ("is-this-transfer-taxable", "Gifting shares or swapping them in a merger? Is it taxed?", "en")],
+              ("is-this-transfer-taxable", "Gifting shares or swapping them in a merger? Is it taxed?", "en"),
+              ("business-trust-unit-cost-tracker", "REIT or InvIT units? Take repayments off the cost first", "en")],  # round-78 business-trust-unit-cost-tracker
         related=["long-term-holding-periods", "tax-loss-harvesting"],
         assume="One company’s shares, held as an investment in your own name, with STT paid on listed shares. "
                "Set-off and rates are the share capital gains calculator’s.",

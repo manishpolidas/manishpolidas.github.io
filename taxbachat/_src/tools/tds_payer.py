@@ -80,7 +80,8 @@ def _rent(ui):
                 "Whether the deduction can be made earlier than the last month. Check the rules.",
             ])),
             ("Related calculators", ui.bullets([ui.tool("tds-rate-finder", "TDS rate finder"), ui.tool("rent-to-parents-calculator", "Rent to parents calculator"),
-                ui.tool("nri-property-tds-calculator", "NRI property TDS calculator"), ui.tool("property-purchase-tds-calculator", "Property purchase TDS calculator")])),
+                ui.tool("nri-property-tds-calculator", "NRI property TDS calculator"), ui.tool("property-purchase-tds-calculator", "Property purchase TDS calculator"),
+                ui.tool("hra-proof-reconciler", "HRA proof reconciler")])),  # round-68 hra-proof-reconciler
             ("Questions", ui.faq([
                 ("Do I need a TAN?", "No. An individual or HUF paying rent uses the Form 141 challan-cum-statement on the e-filing portal with their PAN."),
                 ("Is TDS an extra cost for the landlord?", "No. It is the landlord’s tax paid in advance. It shows in their Form 26AS and AIS and they claim it in their return."),

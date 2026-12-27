@@ -139,7 +139,8 @@ def tools(ui):
         related=["savings-interest-80tta", "deposit-interest-for-seniors-80ttb", "health-insurance-80d", "section-80c"],
         next=[("deposit-interest-tax-calculator", "Work out the tax on your interest"),
               ("ais-matcher", "Match your AIS against what you will report"),
-              ("high-value-transaction-report-checker", "Which cash deposits get reported")],
+              ("high-value-transaction-report-checker", "Which cash deposits get reported"),
+              ("hra-proof-reconciler", "Match your rent paid to your HRA proof")],  # round-68 hra-proof-reconciler
         sources=SRC, verified=VERIFIED,
     )
     return [t]

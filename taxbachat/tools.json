@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 321,
+ "count": 331,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3910,6 +3910,42 @@
    "empty": "Pick what you let."
   },
   {
+   "slug": "medical-bill-from-employer-checker",
+   "name": "Medical bill from employer checker",
+   "group": "salary",
+   "blurb": "Employer paid or repaid your hospital bill, medicines or health insurance? See bill by bill what is left out of salary and the tax on the rest.",
+   "url": "https://manishpolidas.github.io/taxbachat/medical-bill-from-employer-checker/",
+   "keywords": [
+    "medical reimbursement taxable",
+    "employer paid hospital bill",
+    "medical perquisite",
+    "section 17(2)",
+    "treatment abroad perquisite",
+    "group health insurance perquisite",
+    "rule 18 diseases",
+    "approved hospital",
+    "medical allowance taxable",
+    "medical bill employer"
+   ],
+   "example": {
+    "regime": "new",
+    "salary": "1800000",
+    "kind_1": "lhosp",
+    "who_1": "fam",
+    "amt_1": "250000",
+    "kind_2": "other",
+    "who_2": "me",
+    "amt_2": "30000",
+    "kind_3": "prem",
+    "who_3": "me",
+    "amt_3": "12000",
+    "kind_4": "prem2",
+    "who_4": "oth",
+    "amt_4": "20000"
+   },
+   "empty": "Enter each medical bill your employer paid or repaid."
+  },
+  {
    "slug": "reinvestment-deadline-tracker",
    "name": "Reinvestment deadline tracker",
    "group": "invest",
@@ -4003,6 +4039,35 @@
     "have": "150000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "employer-school-perk-calculator",
+   "name": "Employer school perk calculator",
+   "group": "salary",
+   "blurb": "Your child studies free or cheaply at your employer’s school? See the taxable perk per child after the monthly limit and what you pay.",
+   "url": "https://manishpolidas.github.io/taxbachat/employer-school-perk-calculator/",
+   "keywords": [
+    "free education perquisite",
+    "employer school perquisite",
+    "children education perk",
+    "school fee concession employee",
+    "rule 15 table iii",
+    "educational facilities perquisite",
+    "company school fees taxable",
+    "employee child school"
+   ],
+   "example": {
+    "regime": "new",
+    "salary": "1500000",
+    "how": "own",
+    "cost_1": "6000",
+    "pay_1": "1000",
+    "mo_1": "12",
+    "cost_2": "4000",
+    "pay_2": "1500",
+    "mo_2": "12"
+   },
+   "empty": "Enter the fee a similar school charges for each child."
   },
   {
    "slug": "nri-share-fund-tax-calculator",
@@ -5905,6 +5970,33 @@
    "empty": "Enter the date the order reached you, then pick the order and the problem."
   },
   {
+   "slug": "advance-salary-relief-calculator",
+   "name": "Advance salary relief calculator",
+   "group": "salary",
+   "blurb": "Salary paid before it falls due is taxed in the year you get it. Work out the section 157 relief by rule 73 and the Form 39 numbers.",
+   "url": "https://manishpolidas.github.io/taxbachat/advance-salary-relief-calculator/",
+   "keywords": [
+    "advance salary",
+    "salary in advance",
+    "section 157",
+    "section 89 advance salary",
+    "rule 73",
+    "form 39",
+    "advance salary tax",
+    "relief on advance salary",
+    "form 10e advance"
+   ],
+   "example": {
+    "sal": "1800000",
+    "regime": "new",
+    "age": "35",
+    "adv2": "600000",
+    "inc2": "600000",
+    "rg2": "new"
+   },
+   "empty": "Enter your salary this year and the advance for each later year to see the relief."
+  },
+  {
    "slug": "before-you-pay-checker",
    "name": "Before-you-pay checker",
    "group": "money",
@@ -5972,6 +6064,32 @@
     "half_1": "on"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "commuted-pension-calculator",
+   "name": "Commuted pension calculator",
+   "group": "salary",
+   "blurb": "The tax-free part of a commuted pension under section 19 (old 10(10A)), for government, other employers or an insurer’s fund, the taxable rest and the tax on it.",
+   "url": "https://manishpolidas.github.io/taxbachat/commuted-pension-calculator/",
+   "keywords": [
+    "commuted pension",
+    "commutation of pension tax",
+    "10(10a)",
+    "section 19 commuted pension",
+    "pension commutation exemption",
+    "one third pension commutation",
+    "commuted pension taxable"
+   ],
+   "example": {
+    "who": "other",
+    "grat": "yes",
+    "lump": "1200000",
+    "pct": "40",
+    "inc": "900000",
+    "rg": "new",
+    "age": "60"
+   },
+   "empty": "Enter the lump sum and the share of pension you commuted to see the tax-free part."
   },
   {
    "slug": "creator-tax-kit",
@@ -6331,6 +6449,38 @@
    "empty": "Add a payment, with its date and what it was for, to see the TDS."
   },
   {
+   "slug": "vrs-exemption-calculator",
+   "name": "VRS exemption calculator",
+   "group": "salary",
+   "blurb": "Voluntary retirement compensation: the part exempt up to ₹5 lakh, the taxable rest, the tax in both regimes and the section 157 trade-off.",
+   "url": "https://manishpolidas.github.io/taxbachat/vrs-exemption-calculator/",
+   "keywords": [
+    "vrs exemption",
+    "voluntary retirement compensation tax",
+    "10(10C)",
+    "section 10(10c) calculator",
+    "voluntary separation scheme tax",
+    "rule 2BA",
+    "rule 20 vrs",
+    "vrs 5 lakh exemption",
+    "vrs tax calculator"
+   ],
+   "example": {
+    "amt": "800000",
+    "emp": "co",
+    "cond": true,
+    "yrs": "22",
+    "rage": "52",
+    "pay": "60000",
+    "mleft": "96",
+    "sal": "1200000",
+    "oth": "0",
+    "ded": "0",
+    "age": "52"
+   },
+   "empty": "Enter the compensation you received to see the exempt part and the tax."
+  },
+  {
    "slug": "ca-handoff-pack",
    "name": "CA hand-off pack",
    "group": "filing",
@@ -6492,6 +6642,35 @@
    "empty": "Add the income from at least one return."
   },
   {
+   "slug": "joining-and-exit-payment-head-checker",
+   "name": "Joining and exit payment head checker",
+   "group": "salary",
+   "blurb": "Joining bonus, non-compete or payment on leaving: is it \"profits in lieu of salary\" under section 18, what is left out, a tax estimate and the relief page.",
+   "url": "https://manishpolidas.github.io/taxbachat/joining-and-exit-payment-head-checker/",
+   "keywords": [
+    "joining bonus tax",
+    "sign on bonus tax",
+    "non compete payment tax",
+    "profits in lieu of salary",
+    "section 18",
+    "termination compensation tax",
+    "ex gratia after resignation",
+    "severance pay tax",
+    "notice pay received",
+    "golden handshake tax"
+   ],
+   "example": {
+    "kind": "join",
+    "payer": "emp",
+    "when": "before",
+    "amt": "500000",
+    "inc": "1500000",
+    "regime": "new",
+    "age": "35"
+   },
+   "empty": "Choose the payment, who pays it and when to see how it is taxed."
+  },
+  {
    "slug": "lrs-tcs-tracker",
    "name": "LRS TCS tracker",
    "group": "money",
@@ -6651,6 +6830,37 @@
    "empty": "Enter what the partner got and their capital balance."
   },
   {
+   "slug": "retrenchment-compensation-calculator",
+   "name": "Retrenchment compensation calculator",
+   "group": "salary",
+   "blurb": "Laid off, or the unit closed or was transferred? The exempt and taxable parts of retrenchment compensation, and the tax in both regimes.",
+   "url": "https://manishpolidas.github.io/taxbachat/retrenchment-compensation-calculator/",
+   "keywords": [
+    "retrenchment compensation tax",
+    "10(10B)",
+    "section 10(10b) calculator",
+    "layoff compensation tax",
+    "25F(b) compensation",
+    "closure compensation tax",
+    "retrenchment exemption",
+    "severance pay tax india"
+   ],
+   "example": {
+    "why": "retr",
+    "wk": true,
+    "amt": "600000",
+    "pay": "45000",
+    "yrs": "12",
+    "lim": "500000",
+    "unex": "0",
+    "sal": "1200000",
+    "oth": "0",
+    "ded": "0",
+    "age": "45"
+   },
+   "empty": "Enter the compensation you received to see the exempt part and the tax."
+  },
+  {
    "slug": "business-structure-tax-comparison",
    "name": "Sole proprietor, firm or company: tax compared",
    "group": "business",
@@ -6677,6 +6887,39 @@
     "own": "2"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "superannuation-payout-checker",
+   "name": "Superannuation payout checker",
+   "group": "salary",
+   "blurb": "Is money from your employer’s approved superannuation fund tax-free or taxed, by the event, with the trustees’ TDS at your three-year average rate.",
+   "url": "https://manishpolidas.github.io/taxbachat/superannuation-payout-checker/",
+   "keywords": [
+    "superannuation fund withdrawal tax",
+    "superannuation refund on resignation",
+    "10(13)",
+    "schedule ii superannuation",
+    "superannuation tds average rate",
+    "superannuation commutation",
+    "superannuation transfer to nps",
+    "superannuation on job change"
+   ],
+   "example": {
+    "ev": "leave",
+    "emp": "800000",
+    "own": "0",
+    "pre": "600000",
+    "inc": "1500000",
+    "rg": "new",
+    "age": "45",
+    "yi1": "1400000",
+    "yt1": "109200",
+    "yi2": "1300000",
+    "yt2": "104000",
+    "yi3": "1150000",
+    "yt3": "65000"
+   },
+   "empty": "Choose the event and enter the employer’s part of the payment to see whether it is taxed."
   },
   {
    "slug": "tds-late-interest-fee-calculator",
@@ -8746,6 +8989,38 @@
    "empty": "Enter each month’s gross sales and the TDS shown to see the match."
   },
   {
+   "slug": "pension-scheme-exit-tax-checker",
+   "name": "Pension scheme exit tax checker",
+   "group": "schemes",
+   "blurb": "NPS at retirement, an early exit, a nominee’s claim or a Unified Pension Scheme exit: what is tax-free, what is taxed and the annuity.",
+   "url": "https://manishpolidas.github.io/taxbachat/pension-scheme-exit-tax-checker/",
+   "keywords": [
+    "nps exit tax",
+    "nps withdrawal tax",
+    "nps early exit",
+    "nps nominee tax",
+    "nps closure",
+    "unified pension scheme tax",
+    "ups lump sum",
+    "nps partial withdrawal",
+    "annuity purchase nps",
+    "section 124",
+    "80ccd(5)",
+    "10(12a)",
+    "10(12b)"
+   ],
+   "example": {
+    "ev": "exit",
+    "corp": "5000000",
+    "lump": "3000000",
+    "pen": "240000",
+    "ti": "600000",
+    "rg": "new",
+    "age": "60"
+   },
+   "empty": "Choose what is happening and enter the amount payable on closure to see what is taxed."
+  },
+  {
    "slug": "compliance-penalty-finder",
    "name": "Compliance penalty finder",
    "group": "filing",
@@ -9854,6 +10129,39 @@
     "purpose": "inv"
    },
    "empty": "Enter the shares you sold, your dividends or money you sent abroad."
+  },
+  {
+   "slug": "employer-pf-nps-excess-calculator",
+   "name": "Employer PF and NPS excess calculator",
+   "group": "salary",
+   "blurb": "Employer PF, NPS and superannuation above ₹7.5 lakh a year: the taxable excess and the yearly return on it under rule 16.",
+   "url": "https://manishpolidas.github.io/taxbachat/employer-pf-nps-excess-calculator/",
+   "keywords": [
+    "employer pf nps excess",
+    "17(1)(h)",
+    "17(1)(i)",
+    "rule 16",
+    "annual accretion",
+    "employer contribution limit",
+    "epf nps superannuation perquisite",
+    "17(2)(vii)",
+    "17(2)(viia)",
+    "7.5 lakh employer contribution",
+    "taxable perquisite pf interest"
+   ],
+   "example": {
+    "epf": "216000",
+    "nps": "504000",
+    "saf": "150000",
+    "pc1": "200000",
+    "tp1": "20000",
+    "opn": "4000000",
+    "cls": "5000000",
+    "inc": "360000",
+    "ti": "2000000",
+    "rg": "new"
+   },
+   "empty": "Enter your employer’s PF, NPS and superannuation contributions to see the taxable excess."
   },
   {
    "slug": "atal-pension-yojana-calculator",

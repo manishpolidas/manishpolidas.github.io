@@ -1,0 +1,45 @@
+{
+ "page": "trust-registration-deadline-checker/",
+ "fn": "trust-registration-deadline-checker",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Renewal (case 5), registration to 2027-28, applied 10 Jul 2027: by 30 Sep 2027; five years 2028-29 to 2032-33; order by 31 Mar 2028",
+   "in": {"cs": "5", "ly": "2027-28", "ad": "2027-07-10"},
+   "expect": {"n.deadline": "2027-09-30", "n.late": false, "n.years": 5, "n.from": "2028-29", "n.to": "2032-33",
+              "n.order": "2028-03-31", "n.form": "105"}
+  },
+  {
+   "name": "Renewal applied late on 5 Oct 2027, small organisation -> late, ten years",
+   "in": {"cs": "5", "ly": "2027-28", "ad": "2027-10-05", "small": "1"},
+   "expect": {"n.late": true, "n.years": 10, "n.from": "2028-29", "n.to": "2037-38", "verdict": "~Late"}
+  },
+  {
+   "name": "Provisional (case 1) applied 27 Dec 2026 for 2026-27: three years, order by 31 Jan 2027, Form 104",
+   "in": {"cs": "1", "ty": "2026-27", "ad": "2026-12-27"},
+   "expect": {"n.deadline": "2027-03-31", "n.late": false, "n.years": 3, "n.from": "2026-27", "n.to": "2028-29",
+              "n.order": "2027-01-31", "n.form": "104"}
+  },
+  {
+   "name": "Activities started 31 Aug 2026 (case 3): six months to 28 Feb 2027; order six months after the March quarter",
+   "in": {"cs": "3", "ev": "2026-08-31"},
+   "expect": {"n.deadline": "2027-02-28", "n.applied": "2027-02-28", "n.from": "2026-27", "n.to": "2030-31",
+              "n.order": "2027-09-30", "n.late": false}
+  },
+  {
+   "name": "Objects changed 10 Dec 2026 (case 7), applied 20 Jan 2027 -> past the thirty days",
+   "in": {"cs": "7", "ev": "2026-12-10", "ad": "2027-01-20"},
+   "expect": {"n.deadline": "2027-01-09", "n.late": true, "n.years": 5, "n.from": "2026-27"}
+  },
+  {
+   "name": "Case 2 for 2026-27 but applied 5 Apr 2027 -> counts from 2027-28",
+   "in": {"cs": "2", "ty": "2026-27", "ad": "2027-04-05"},
+   "expect": {"n.late": true, "n.from": "2027-28", "n.to": "2031-32", "verdict": "~2027-28"}
+  },
+  {
+   "name": "No case -> empty",
+   "in": {"cs": ""},
+   "expect": {"empty": true}
+  }
+ ]
+}

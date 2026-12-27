@@ -106,7 +106,8 @@ def tools(ui):
         related=["check-ais-and-form-26as", "claim-a-tds-refund"],
         next=[("ais-matcher", "Match the rest of your AIS"),
               ("missing-tds-chaser", "TDS cut but missing from the AIS? Chase it", "en"),
-              ("tds-rate-finder", "TDS rates on other payments")],
+              ("tds-rate-finder", "TDS rates on other payments"),
+              ("tds-certificate-tracker", "Track your Form No. 131 certificates", "en")],  # round-72 tds-certificate-tracker
         sources=[ACT, PORTAL], verified=VERIFIED,
     )
     return [t]

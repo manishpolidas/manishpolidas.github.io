@@ -128,7 +128,8 @@ def tools(ui):
               ("after-filing-second-look", "Return filed by someone else? Give it a second look", "en"),
               ("strange-entry-on-my-pan", "An AIS entry on your PAN that isn’t yours? Sort it", "en"),  # round-68 strange-entry-on-my-pan
               ("wrong-tax-payment-fixer", "Tax paid under the wrong year, head or PAN? Wrong tax payment fixer", "en"),  # round-69 wrong-tax-payment-fixer
-              ("tds-credit-in-other-name-helper", "TDS on your PAN but the income is someone else’s? Move the credit", "en")],  # round-71 tds-credit-in-other-name-helper
+              ("tds-credit-in-other-name-helper", "TDS on your PAN but the income is someone else’s? Move the credit", "en"),  # round-71 tds-credit-in-other-name-helper
+              ("tds-certificate-tracker", "Which TDS certificates are due or late?", "en")],  # round-72 tds-certificate-tracker
         sources=[ACT, RULES], verified=VERIFIED,
     )
     return [t]

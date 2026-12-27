@@ -85,6 +85,8 @@ def _house(ui):
         assume="Assumes one house for the whole period, a resident, and that the salary you enter is the salary rule 15 "
                "counts for the months you lived there.",
         related=["housing-from-your-employer"],
+        next=[("transfer-double-accommodation-perk-calculator", "Transferred and holding two company homes?", "en"),  # round-76
+              ("form-123-perquisite-statement-checker", "Check the perquisite statement from your employer (Form 123)", "en")],  # round-76
         who=["salaried", "govt"],
         sections=[
             ("The values for 2026-27", table + "<p>From Table I in rule 15(2) of the Income-tax Rules, 2026. The city "

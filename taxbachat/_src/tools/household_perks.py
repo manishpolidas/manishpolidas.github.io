@@ -106,7 +106,9 @@ def tools(ui):
               ("employer-perks-tax-checker", "Gifts, loans, meals and phone bills from your employer"),
               ("rent-free-accommodation-perquisite-calculator", "A house from your employer? Its value", "en"),
               ("holiday-and-tour-perk-calculator", "Employer paid for a holiday or family on tour", "en"),  # round-75
-              ("transport-employer-free-travel-perk", "Free family travel from a transport employer", "en")],  # round-75
+              ("transport-employer-free-travel-perk", "Free family travel from a transport employer", "en"),  # round-75
+              ("transfer-double-accommodation-perk-calculator", "Transferred and holding two company homes?", "en"),  # round-76
+              ("form-123-perquisite-statement-checker", "Check the perquisite statement from your employer (Form 123)", "en")],  # round-76
         assume=f"Tax year {ui.TAX_YEAR}, a resident employee, amounts for one year. The extra tax is your tax with and "
                "without the perks, from the site's tax engine, with the standard deduction and cess. Your employer's "
                "payroll values the perks on Form 16.",

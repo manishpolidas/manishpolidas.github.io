@@ -3980,6 +3980,20 @@ for _q in _QA:
     _q["tl"] += [s for s in _TL88.pop(_q["id"], []) if s not in _q["tl"]]
 assert not _TL88, f"assistant: no such answers {sorted(_TL88)}"
 # ---- END round-88 Ask coverage (F1) and gold-tax-calculator (D48)
+# ---- BEGIN round-89 loan-closure-document-delay, credit-report-error-compensation (RBI Directions, 2025; same figures as tools/bank_delay.py)
+Q("loan-papers-late", "misc", "My loan is paid but the bank has not returned my property papers. What can I do?",
+  "For a personal loan, such as a home loan, RBI gives the lender 30 days after full payment to return the original papers and remove its charge. If the delay is the lender’s, "
+  "it owes you ₹5,000 for each day after that. Lost papers get 60 days. Write to the lender, then go to the RBI Ombudsman.",
+  tl=["loan-closure-document-delay"],
+  alt=["original documents after home loan closure", "bank lost my property papers", "5000 per day bank property documents", "loan khatam kagaz nahi mile", "sale deed not returned by bank"],
+  kw="loan closed papers documents title deed return delay compensation charge", s=["rbi"], ck="2026-12-27")
+Q("credit-report-error", "misc", "There is a wrong loan in my credit report. How do I get it fixed?",
+  "Complain in writing to the lender or the credit report company. Together they get 30 days to settle it. After that RBI’s rule makes ₹100 due to you for each day of delay. "
+  "A score that only looks low is not covered. If you never took the loan, report it as fraud too.",
+  tl=["credit-report-error-compensation"],
+  alt=["wrong loan showing in my cibil", "cibil correction kaise kare", "closed loan still showing in credit report", "credit report wrong late payment", "100 per day credit report compensation"],
+  kw="credit report score cibil error dispute correction wrong loan closed bureau", s=["rbi"], ck="2026-12-27")
+# ---- END round-89 loan-closure-document-delay, credit-report-error-compensation
 
 def _curly(x):
     if isinstance(x, str):

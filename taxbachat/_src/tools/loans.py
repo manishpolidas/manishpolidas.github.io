@@ -241,6 +241,7 @@ def _prepay(ui):
         example={"out": "3000000", "rate": "8.5", "left": "18", "once": "500000"},
         css=CSS,
         who=["home", "salaried"],
+        next=[("loan-closure-document-delay", "Loan fully paid? When your papers must come back", "en")],  # round-89
         related=["home-loan-interest-24b", "home-loan-principal-and-stamp-duty", "joint-home-loan",
                  "house-property-loss-against-salary", "choose-the-cheaper-regime"],
         assume="It assumes the rate stays as it is, treats each 12 EMIs from now as a tax year, and keeps your salary "

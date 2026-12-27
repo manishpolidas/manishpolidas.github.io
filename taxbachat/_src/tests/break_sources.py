@@ -59,7 +59,6 @@ OFFICIAL = {
     # State and city governments (professional tax, state GST, property tax)
     "mahagst.gov.in", "ctax.kar.nic.in", "wbcomtax.gov.in", "commercialtax.gujarat.gov.in",
     "chennaicorporation.gov.in",
-    "indiacode.gov.in",  # round-85: India Code moved here; indiacode.nic.in redirects to it (seen 27 Dec 2026)
 }
 
 ISO = re.compile(r"\d{4}-\d{2}-\d{2}")

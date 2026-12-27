@@ -304,7 +304,16 @@ def tools(ui):
                 date("sdate", "Date you sold or redeemed it", "")
                 + fld("proceeds", "What you got", "The sale price or redemption amount", "8,00,000")
                 + fld("scost", "Costs of selling", "Brokerage, exit load or charges")
-                + fld("intr", "Interest on the bond this year", "Sovereign Gold Bonds only: 2.5% a year on the issue price"))
+                + fld("intr", "Interest on the bond this year", "Sovereign Gold Bonds only: 2.5% a year on the issue price")
+                # ---- BEGIN round-88 gold-tax-calculator (D48: what a jeweller may pay for old gold; every figure is the visitor's)
+                + ui.opt("What will a jeweller pay for old gold?",
+                         fld("jgram", "Weight of the gold, grams", "Leave out stones, beads and thread", "24", dec=True)
+                         + sel("jcar", "Purity", [(c, c + " carat") for c in ("24", "23", "22", "21", "20", "18", "14")], "Look for the hallmark", pick="22")
+                         + fld("jpur", "Purity test result, %", "If the jeweller tested it. Used instead of the carat", "91.6", dec=True)
+                         + fld("jrate", "Price of 1 gram of pure gold today", "The 24 carat rate, not the 22 carat one", "10,000")
+                         + fld("jded", "Jeweller’s deduction, %", "For melting, wastage or buying back. Ask the jeweller", "5", dec=True),
+                         "Physical gold only"))
+                # ---- END round-88 gold-tax-calculator
         + _person(ui))
     gold = dict(
         slug="gold-tax-calculator",
@@ -312,13 +321,14 @@ def tools(ui):
               ("gold-egr-conversion-cost", "Turned gold into an electronic receipt? Cost and date", "en"),  # round-79 gold-egr-conversion-cost
               ("bond-debenture-tax-calculator", "Tax on selling a bond or debenture"),  # round-64 bond-debenture-tax-calculator
               ("personal-asset-sale-checker", "Selling a car, art or household goods? Is it taxed?", "en"),  # round-65 personal-asset-sale-checker
-              ("sovereign-gold-bond-exit-route", "Gold bond: redeem with the RBI or sell on the exchange?", "en")],  # round-79 sovereign-gold-bond-exit-route
+              ("sovereign-gold-bond-exit-route", "Gold bond: redeem with the RBI or sell on the exchange?", "en"),  # round-79 sovereign-gold-bond-exit-route
+              ("gold-loan-calculator", "Need cash but want to keep the gold? See a gold loan", "en")],  # round-88 gold-tax-calculator
         group="invest", also=["money"], order=36,
         who=["inv", "home", "senior"],
         name="Gold tax calculator",
         blurb="Tax on selling gold, jewellery, gold ETFs and funds, digital gold and Sovereign Gold Bonds, with the new bond rule.",
         keywords=["gold", "jewellery", "sgb", "sovereign gold bond", "etf", "gold fund", "digital gold", "gold tax",
-                  "24 months", "12.5%", "gst", "gold loan", "grandfathering"],
+                  "24 months", "12.5%", "gst", "gold loan", "grandfathering", "old gold", "jeweller", "gold exchange"],
         h1="Gold tax calculator",
         lede="Pick how you hold gold, enter what you paid, when, and what you got. You see whether the gain is long-term or "
              "short-term, the tax, and whether a Sovereign Gold Bond’s gain is tax-free under the rule that changed from "
@@ -361,6 +371,18 @@ def tools(ui):
                  ["Gain: 30,00,000 − 20,60,000", "₹9,40,000"],
                  ["Held 43 months, over 24, so long-term at 12.5%", ""],
                  ["Tax: 12.5% of 9,40,000 less the ₹4,00,000 basic exemption, plus 4% cess", "₹70,200"]])),
+            # ---- BEGIN round-88 gold-tax-calculator
+            ("What a jeweller may pay for old gold", "<p>A jeweller usually pays for the gold inside the piece, less a deduction. Three things decide it: "
+             "the weight without stones, how pure it is, and the day’s price for pure gold.</p>"
+             "<p>Say a chain weighs 24 grams and is 22 carat. The pure gold price is ₹10,000 a gram, and the jeweller takes off 5%.</p>"
+             + table(["Step", "Amount"], [
+                 ["Worth: 24 × 10,000 × 22 ÷ 24", "₹2,20,000"],
+                 ["Deduction: 5% of 2,20,000", "₹11,000"],
+                 ["The jeweller may pay", "₹2,09,000"]])
+             + "<p>These are made-up figures. We have not confirmed any official rate for the deduction, so ask more than one jeweller. Swapping the piece for a new one is also a "
+             "sale, so the value credited counts for tax. Taking a large sum in cash can break the law: see the "
+             + tool("cash-rules-checker", "cash rules checker") + ".</p>"),
+            # ---- END round-88 gold-tax-calculator
             ("Common mistakes", bullets([
                 "Treating a gold ETF like physical gold: it turns long-term after 12 months, not 24.",
                 "Leaving the GST out of the cost.",

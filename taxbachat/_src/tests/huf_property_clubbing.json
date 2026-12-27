@@ -1,0 +1,22 @@
+{
+ "page": "property-into-huf-clubbing-checker/",
+ "fn": "property-into-huf-clubbing-checker",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter what the property earned"}},
+  {"name": "Held by the HUF: 4.2L on 20L. 4L x 25% + 20,000 x 30% = 1,06,000, + 4% = 1,10,240", "in": {"src": "own", "val": 8000000, "inc": 420000, "g_inc": 2000000}, "expect": {"n.code": "club", "n.mine": 420000, "n.extra": 110240, "n.huf": 0}},
+  {"name": "Example: total partition. 2.1L + spouse 1.05L = 3.15L x 25% x 1.04 = 81,900; son 1.05L his own", "in": {"src": "own", "cdate": "2024-05-20", "val": 8000000, "inc": 210000, "part": "total", "pdate": "2026-10-01", "h_sp": 105000, "h_oth": 105000, "g_inc": 2000000}, "expect": {"n.mine": 315000, "n.extra": 81900, "n.others": 105000}},
+  {"name": "Partial partition: other shares counted, flagged. 4.2L", "in": {"src": "own", "inc": 210000, "part": "partial", "h_sp": 105000, "h_oth": 105000, "g_inc": 2000000}, "expect": {"n.mine": 420000, "n.unset": 105000, "n.extra": 110240, "hint": "~not settled"}},
+  {"name": "Partial partition on 31 December 1978: shares follow the partition", "in": {"src": "own", "cdate": "1972-01-01", "part": "partial", "pdate": "1978-12-31", "h_sp": 100000, "h_oth": 50000}, "expect": {"n.mine": 100000, "n.others": 50000, "n.unset": 0}},
+  {"name": "Minor child’s share: shown apart", "in": {"src": "own", "part": "total", "h_sp": 100000, "h_min": 40000, "h_me": 10000}, "expect": {"n.mine": 110000, "n.minor": 40000, "notes": "~minor child"}},
+  {"name": "Full value paid", "in": {"src": "own", "val": 8000000, "paid": 8000000, "inc": 420000}, "expect": {"n.code": "paid", "n.mine": 0, "n.huf": 420000}},
+  {"name": "Part paid: all counted", "in": {"src": "own", "val": 8000000, "paid": 7999999, "inc": 420000}, "expect": {"n.code": "club", "n.mine": 420000, "notes": "~not settled"}},
+  {"name": "Put in on 31 December 1969: outside", "in": {"src": "own", "cdate": "1969-12-31", "inc": 420000}, "expect": {"n.code": "pre69", "n.mine": 0}},
+  {"name": "Put in on 1 January 1970: inside", "in": {"src": "own", "cdate": "1970-01-01", "inc": 420000}, "expect": {"n.code": "club", "n.mine": 420000}},
+  {"name": "Always family property", "in": {"src": "huf", "inc": 420000}, "expect": {"n.code": "family", "n.huf": 420000}},
+  {"name": "Sold: long-term gain 10L on a plot, 20L other. 10L x 12.5% x 1.04 = 1,30,000", "in": {"src": "own", "lt2": 1000000, "g_inc": 2000000}, "expect": {"n.mine": 1000000, "n.extra": 130000}},
+  {"name": "Loss comes to you, no tax figure", "in": {"src": "own", "inc": -150000, "g_inc": 2000000}, "expect": {"n.mine": -150000, "n.extra": 0, "verdict": "~A loss of"}},
+  {"name": "Shares given but no partition: ignored", "in": {"src": "own", "inc": 100000, "h_sp": 50000}, "expect": {"n.mine": 100000, "notes": "~not been divided"}},
+  {"name": "Partition before the property went in", "in": {"src": "own", "cdate": "2024-05-20", "part": "total", "pdate": "2023-01-01", "inc": 1}, "expect": {"empty": true}}
+ ]
+}

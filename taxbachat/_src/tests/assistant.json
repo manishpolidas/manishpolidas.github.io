@@ -1728,6 +1728,8 @@
   {"name": "Round-78 stamp-value-dispute-helper: Reach", "eval": "TLR(\"dispute circle rate valuation officer\",\"stamp-value-dispute\",\"stamp-value-dispute-helper\")"},
   {"name": "Round-78 old-advance-kept-cost-adjuster: Reach", "eval": "TLR(\"advance kept years ago selling property now\",\"old-advance-cost\",\"old-advance-kept-cost-adjuster\")"},
   {"name": "Round-79 unquoted-share-sale-value-floor: Reach", "eval": "TLR(\"selling private company shares below value\",\"private-shares-sold-cheap\",\"unquoted-share-sale-value-floor\")"},
-  {"name": "Round-79 securities-capital-to-firm-or-llp: Reach", "eval": "TLR(\"bringing land into partnership as capital\",\"asset-into-firm-capital\",\"securities-capital-to-firm-or-llp\")"}
+  {"name": "Round-79 securities-capital-to-firm-or-llp: Reach", "eval": "TLR(\"bringing land into partnership as capital\",\"asset-into-firm-capital\",\"securities-capital-to-firm-or-llp\")"},
+  {"name": "Round-79 family-trust-or-take-back-transfer-checker: Reach", "eval": "TLR(\"revocable trust tax\",\"take-back-transfer\",\"family-trust-or-take-back-transfer-checker\")"},
+  {"name": "Round-79 property-into-huf-clubbing-checker: Reach", "eval": "TLR(\"put own flat into huf\",\"property-into-huf\",\"property-into-huf-clubbing-checker\")"}
  ]
 }

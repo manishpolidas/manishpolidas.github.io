@@ -168,6 +168,7 @@ def tools(ui):
               ("is-this-transfer-taxable", "Gifting or swapping an asset instead? Is it taxed?", "en"),  # round-77 is-this-transfer-taxable
               ("huf-tax-calculator", "The HUF’s own tax for the year of the partition"),
               ("whose-income-is-it-clubbing-checker", "Property you put into the HUF: whose income after the partition?"),
+              ("property-into-huf-clubbing-checker", "Your own property went in? Tax on each share", "en"),  # round-79 property-into-huf-clubbing-checker
               ("gift-tax-calculator", "Is a gift to or from the HUF taxed?"),
               ("capital-gain-type-finder", "Is a later sale short-term or long-term?")],
         assume="Information, not advice. For a Hindu undivided family and its members. It reads section 315 and the "

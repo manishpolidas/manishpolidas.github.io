@@ -28,7 +28,7 @@
     enps: "Payslip or NPS statement showing your employer’s contribution. Nothing else is usually asked.",
     d80: "Premium receipt or insurer’s certificate. Not cash, except a small preventive check-up.",
     d80p: "Premium receipt or insurer’s certificate in your name as payer, with your parent’s age proof if they are 60 or older.",
-    home: "Interest certificate from the lender. Some employers also ask for the lender’s name and PAN.",
+    home: "Interest certificate from the lender. The rules also ask for the lender’s name, address and PAN.",
     lta: "Tickets or boarding passes and the travel bills for the trip.",
     std: "None: it is given automatically."
   };

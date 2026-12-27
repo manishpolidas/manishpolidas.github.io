@@ -102,7 +102,7 @@ E = {
     "Premium receipt or insurer’s certificate. Not cash, except a small preventive check-up.": "प्रीमियम की रसीद या बीमा कंपनी का प्रमाणपत्र। नक़द भुगतान नहीं चलता, सिवाय छोटे प्रिवेंटिव चेक-अप के।",
     "Premium receipt or insurer’s certificate in your name as payer, with your parent’s age proof if they are 60 or older.":
         "भुगतान करने वाले के रूप में आपके नाम से प्रीमियम की रसीद या बीमा कंपनी का प्रमाणपत्र, और माता-पिता 60 या ज़्यादा के हों तो उनकी उम्र का सबूत।",
-    "Interest certificate from the lender. Some employers also ask for the lender’s name and PAN.": "लोन देने वाले का ब्याज प्रमाणपत्र। कुछ नियोक्ता उसका नाम और PAN भी माँगते हैं।",
+    "Interest certificate from the lender. The rules also ask for the lender’s name, address and PAN.": "लोन देने वाले का ब्याज प्रमाणपत्र। नियमों में उसका नाम, पता और PAN भी माँगा गया है।",
     "Tickets or boarding passes and the travel bills for the trip.": "यात्रा के टिकट या बोर्डिंग पास और बिल।",
     "None: it is given automatically.": "कुछ नहीं: यह अपने-आप मिलती है।",
     "Old regime only": "सिर्फ़ पुरानी व्यवस्था",

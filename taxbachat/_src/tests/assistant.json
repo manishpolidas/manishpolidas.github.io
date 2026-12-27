@@ -1843,6 +1843,8 @@
   {"name": "Round-87 udyam-msme-category-checker: Reach", "eval": "TLR(\"am i micro or small enterprise\",\"msme-class\",\"udyam-msme-category-checker\")"},
   {"name": "Round-87 minimum-wage-checker: Reach", "eval": "TLR(\"paid less than minimum wage\",\"below-minimum-wage\",\"minimum-wage-checker\")"},
   {"name": "Round-87 gst-late-fee-interest-calculator: Reach", "eval": "TLR(\"gst return late penalty\",\"gst-late-fee\",\"gst-late-fee-interest-calculator\")"},
-  {"name": "Round-87 ews-obc-creamy-layer-checker: Reach", "eval": "TLR(\"am i in creamy layer\",\"ews-obc-ncl\",\"ews-obc-creamy-layer-checker\")"}
+  {"name": "Round-87 ews-obc-creamy-layer-checker: Reach", "eval": "TLR(\"am i in creamy layer\",\"ews-obc-ncl\",\"ews-obc-creamy-layer-checker\")"},
+  {"name": "Round-87 short month: Reach", "eval": "TLR(\"salary this month with unpaid leave\",\"short-month-net-pay\",\"in-hand-salary-calculator\")"},
+  {"name": "Round-87 offer costs: Reach", "eval": "TLR(\"bengaluru 18 lpa vs indore 14 lpa\",\"offer-money-left\",\"compare-job-offers\")"}
  ]
 }

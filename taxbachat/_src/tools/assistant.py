@@ -3743,6 +3743,20 @@ Q("ews-obc-ncl", "misc", "Am I eligible for EWS or OBC non-creamy layer?",
   alt=["ews eligibility check", "obc creamy layer or non creamy layer", "ews certificate income limit", "am i in creamy layer", "ews ke liye kaun eligible hai", "ncl certificate eligibility"],
   kw="ews obc creamy layer non ncl certificate reservation quota 8 lakh family income land flat plot", s=["pib"], ck="2026-12-27")
 # ---- END round-87 gst-late-fee-interest-calculator, ews-obc-creamy-layer-checker
+# ---- BEGIN round-87 in-hand-salary-calculator (short month), compare-job-offers (money left)
+Q("short-month-net-pay", "salary", "How much salary will I get this month after unpaid leave, or if I joined mid-month?",
+  "Your fixed pay falls by the days not paid, divided by the days your employer counts in a month. PF falls with it, and tax is worked out again for the "
+  "whole year. Enter your CTC in the in-hand salary calculator, then open ‘This month: unpaid leave, or you just joined’.",
+  tl=["in-hand-salary-calculator", "overtime-and-per-day-salary-calculator"],
+  alt=["salary this month with unpaid leave", "in hand salary after loss of pay", "first month salary joined mid month", "is mahine kitni salary aayegi"],
+  kw="this month net bank salary unpaid leave lop joined joining first month prorated", s=["itd"], ck="2026-12-27")
+Q("offer-money-left", "salary", "Which job offer leaves more money after rent and travel?",
+  "Take each offer’s monthly cash after tax and subtract the rent and travel in that city. A smaller salary in a cheaper city can leave more. The job offer "
+  "calculator also counts a notice buyout and a joining bonus you may have to pay back. How tax treats money you pay back is not clear in the Act, so ask first.",
+  tl=["compare-job-offers", "joining-and-exit-payment-head-checker"],
+  alt=["bengaluru 18 lpa vs indore 14 lpa", "notice period buyout new employer", "joining bonus clawback", "salary compare after rent"],
+  kw="offer city rent commute travel notice buyout clawback joining bonus pay back money left", s=["itd"], ck="2026-12-27")
+# ---- END round-87 in-hand-salary-calculator, compare-job-offers
 
 def _curly(x):
     if isinstance(x, str):

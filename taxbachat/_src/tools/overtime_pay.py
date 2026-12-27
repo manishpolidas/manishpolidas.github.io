@@ -60,7 +60,7 @@ def tools(ui):
         next=[("minimum-wage-checker", "Check if you are paid below the minimum wage", "en"),  # round-87 minimum-wage-checker
               ("statutory-bonus-calculator", "Check the yearly bonus the law gives you", "en"),
               ("full-and-final-settlement-calculator", "Leaving? Work out your final settlement"),
-              ("in-hand-salary-calculator", "Your monthly in-hand salary")],
+              ("in-hand-salary-calculator", "In-hand salary after unpaid leave, PF and tax")],
         assume="One day is your monthly pay divided by the number you pick, and one hour is one day divided by your normal hours. Overtime is "
                "worked at exactly twice that, the least the law allows. PF, ESI, tax and other cuts are not worked out here.",
         small="Information, not advice. Labour rules differ by state, and many states make their own under the same law. Check the rule for "

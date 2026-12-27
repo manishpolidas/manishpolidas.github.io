@@ -1,0 +1,23 @@
+{
+ "page": "pension-scheme-exit-tax-checker/",
+ "fn": "pension-scheme-exit-tax-checker",
+ "cases": [
+  {"name": "Nothing entered", "in": {"ev": "exit"}, "expect": {"empty": true, "emptySub": "~Enter the total amount payable"}},
+  {"name": "Example: 50L at 60, 30L cash = 60%, all exempt; 20L buys an annuity; 2,40,000 pension on 6L other income, new regime: nil after the rebate",
+   "in": {"ev": "exit", "corp": "5000000", "lump": "3000000", "pen": "240000", "ti": "600000", "rg": "new", "age": "60"},
+   "expect": {"n.exempt": 3000000, "n.taxable": 0, "n.annuity": 2000000, "n.penTax": 0, "verdict": "~Not taxed"}},
+  {"name": "Early exit 10L, 8L cash: 6L exempt, 2L taxed; 20L other income, new regime: 2L x 25% x 1.04 = 52,000",
+   "in": {"ev": "early", "corp": "1000000", "lump": "800000", "ti": "2000000", "rg": "new"},
+   "expect": {"n.exempt": 600000, "n.taxable": 200000, "n.annuity": 200000, "n.extra": 52000}},
+  {"name": "Nominee on death, 40L: all not income (section 124(7))",
+   "in": {"ev": "nominee", "corp": "4000000"}, "expect": {"n.exempt": 4000000, "n.taxable": 0}},
+  {"name": "Unified Pension Scheme: individual corpus 20L, 15L cash: 12L exempt + 3L lump sum amount exempt; 3L taxed; 5L annuity",
+   "in": {"ev": "ups", "corp": "2000000", "lump": "1500000", "upsl": "300000"},
+   "expect": {"n.exempt": 1500000, "n.taxable": 300000, "n.annuity": 500000}},
+  {"name": "Partial withdrawal 3L, own contributions 10L: 2,50,000 exempt, 50,000 taxed",
+   "in": {"ev": "partial", "lump": "300000", "own": "1000000"}, "expect": {"n.exempt": 250000, "n.taxable": 50000}},
+  {"name": "Partial withdrawal without own contributions: asks for them", "in": {"ev": "partial", "lump": "300000"}, "expect": {"empty": true, "emptySub": "~Enter your own contributions"}},
+  {"name": "Annuity bought in a later year: 10L, 6L cash exempt, 4L counted as received and taxed",
+   "in": {"ev": "exit", "corp": "1000000", "lump": "600000", "later": true}, "expect": {"n.exempt": 600000, "n.taxable": 400000}}
+ ]
+}

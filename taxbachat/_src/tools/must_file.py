@@ -1,11 +1,16 @@
 """Must I file an ITR checker: whether a person has to file a return even with income below the basic exemption, and
 when filing is still worth it. The basic exemption comes from tax.js (TB.tax.slabsFor), not from this file. The money
 triggers (savings and current account deposits, electricity, foreign travel, TDS and TCS, business turnover, professional
-receipts) are the 1961 Act's section 139(1) seventh proviso and Rule 12AB as widely reported; they could not be opened on an
-official page on 2026-12-17, nor their place in the Income-tax Act, 2025 (section 263) and the Rules, 2026, so the page labels
-each "reported threshold, check the e-filing portal". VERIFY.md row 35. Script: static/t/must-file.js."""
+receipts) are rule 163(1)(a) to (g) of the Income-tax Rules, 2026 as first notified (20 March 2026), the conditions for
+section 263(1)(a)(x), read 2026-12-27: "(a) ... exceeding one crore rupees in one or more current accounts", "(b) ...
+exceeding ₹ 200000 ... for travel to a foreign country", "(c) ... exceeding ₹ 100000 towards consumption of electricity", "(d)
+... in the business exceeds sixty lakh rupees", "(e) ... in profession exceeds ten lakh rupees", "(f) if the
+aggregate of tax deducted at source and tax collected at source ... in the case of individual resident of the age of sixty
+years or more, the amount shall be taken as ₹ 50000 or more", "(g) ... savings bank account, in
+aggregate, fifty lakh rupees or more"; (2) leaves out neighbouring countries and notified pilgrimages. Foreign assets: section
+263(1)(a)(ix), Gazette page 291. For 2025-26 the 1961 Act's Rule 12AB applies, as widely reported, not read. VERIFY.md row 35. Script: static/t/must-file.js."""
 
-VERIFIED = "2026-12-17"
+VERIFIED = "2026-12-27"
 
 
 def tools(ui):
@@ -34,22 +39,24 @@ def tools(ui):
              + chk("loss", "I have a loss I want to carry forward"))
     )
     srcs = [
+        ("Income-tax Rules, 2026, rule 163 (when a return is compulsory), as first notified on 20 March 2026 (PDF, e-filing portal)",
+         "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"),
         ("Returns and forms applicable to individuals, and the slabs (e-filing portal)",
          "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
         ("Income Tax Department: e-filing portal", "https://www.incometax.gov.in/iec/foportal/"),
         ("Income-tax Act, 2025 as amended (Income Tax Department, PDF)",
          "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
     ]
-    rules = ui.table(["Trigger", "Level", "Status"], [
+    rules = ui.table(["Trigger", "Level", "Where it is"], [
         ["Total income before deductions above the basic exemption", "The exemption for your regime, age and residence, from this site's slab data", "Slabs checked on the e-filing portal"],
-        ["Deposits in savings accounts", "₹50 lakh or more in the year", "Reported threshold, check the e-filing portal"],
-        ["Deposits in current accounts", "More than ₹1 crore in the year", "Reported threshold, check the e-filing portal"],
-        ["Electricity bills", "More than ₹1 lakh in the year", "Reported threshold, check the e-filing portal"],
-        ["Foreign travel", "More than ₹2 lakh, for yourself or another person", "Reported threshold, check the e-filing portal"],
-        ["TDS and TCS together", "₹25,000 or more (₹50,000 for a resident aged 60 or more)", "Reported threshold, check the e-filing portal"],
-        ["Business turnover", "More than ₹60 lakh", "Reported threshold, check the e-filing portal"],
-        ["Professional gross receipts", "More than ₹10 lakh", "Reported threshold, check the e-filing portal"],
-        ["Foreign asset or signing authority (residents)", "Any amount", "Reported, check the e-filing portal"],
+        ["Deposits in savings accounts", "₹50 lakh or more in the year", "Rule 163(1)(g)"],
+        ["Deposits in current accounts", "More than ₹1 crore in the year", "Rule 163(1)(a)"],
+        ["Electricity bills", "More than ₹1 lakh in the year", "Rule 163(1)(c)"],
+        ["Foreign travel", "More than ₹2 lakh, for yourself or another person. Neighbouring countries and pilgrimages the Board names are left out", "Rule 163(1)(b) and (2)"],
+        ["TDS and TCS together", "₹25,000 or more (₹50,000 for a resident aged 60 or more)", "Rule 163(1)(f)"],
+        ["Business turnover", "More than ₹60 lakh", "Rule 163(1)(d)"],
+        ["Professional gross receipts", "More than ₹10 lakh", "Rule 163(1)(e)"],
+        ["Foreign asset or signing authority (residents)", "Any amount; not for a person who is not ordinarily resident", "Section 263(1)(a)(ix)"],
     ])
     return [dict(
         slug="must-i-file-itr-checker",
@@ -72,15 +79,15 @@ def tools(ui):
         next=[("senior-75-no-return-check", "75 or older with only pension? No return at 75 checker", "en")],  # round-64 senior-75-no-return-check
         related=["no-return-at-75-with-pension-and-interest", "claim-a-tds-refund", "belated-return-2025-26"],
         assume="Information, not advice. The basic exemption is taken from this site's slab data for the tax year picked at the top. "
-               "The other levels are the ones widely reported under the 1961 Act (section 139(1), seventh proviso, and Rule 12AB); "
-               "their place in the Income-tax Act, 2025 and the Rules, 2026 is not confirmed here. Check the e-filing portal or a chartered accountant.",
+               "The money levels are in rule 163(1) of the Income-tax Rules, 2026, for tax year 2026-27 onward. A 2025-26 return is under the "
+               "1961 Act (section 139(1), now 263, and its Rule 12AB), reported to have the same levels: check the e-filing portal.",
         sections=[
             ("The triggers this page checks", rules),
             ("Before you rely on it", ui.bullets([
                 "Income is counted before deductions such as 80C and 80D. A rebate that makes your tax nil does not remove the duty to file.",
-                "The deposit, electricity, travel, TDS, turnover and receipts levels come from the old Act's seventh proviso to section 139(1) "
-                "and Rule 12AB. The 2025 Act moved filing to section 263; this page has not confirmed where these levels now sit, so each is "
-                "labelled \"reported threshold, check the e-filing portal\".",
+                "The deposit, electricity, travel, TDS, turnover and receipts levels are the conditions in rule 163(1) of the "
+                "Income-tax Rules, 2026, set under section 263(1)(a)(x). They took over from the seventh proviso to section 139(1) and Rule 12AB, "
+                "which still govern a return for 2025-26.",
                 "Being a director or holding unlisted shares is shown as something to check, not as a duty to file. What is confirmed, by the "
                 "e-filing portal's ITR applicability page (read 17 December 2026): a director, a holder of unlisted equity shares, and anyone "
                 "with an asset or signing authority outside India cannot use ITR-1.",

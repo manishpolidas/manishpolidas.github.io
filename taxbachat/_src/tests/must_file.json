@@ -3,7 +3,7 @@
  "fn": "must-i-file-itr-checker",
  "cases": [
   {"name": "Nothing typed: no result", "in": {}, "expect": {"empty": true}},
-  {"name": "₹3L income (below ₹4L new-regime exemption) + ₹60L savings deposits: must file on deposits", "in": {"inc": 300000, "dsav": 6000000}, "expect": {"n.status": "must", "n.t_dsav": 1, "n.t_inc": 0, "html": "~reported threshold"}},
+  {"name": "₹3L income (below ₹4L new-regime exemption) + ₹60L savings deposits: must file on deposits", "in": {"inc": 300000, "dsav": 6000000}, "expect": {"n.status": "must", "n.t_dsav": 1, "n.t_inc": 0, "html": "~rule 163(1)"}},
   {"name": "Savings deposits exactly ₹50L: ₹50 lakh or more, so must", "in": {"dsav": 5000000}, "expect": {"n.t_dsav": 1}},
   {"name": "₹1.2Cr current account deposits: must", "in": {"inc": 200000, "dcur": 12000000}, "expect": {"n.status": "must", "n.t_dcur": 1}},
   {"name": "Current account exactly ₹1Cr: not above, no trigger", "in": {"dcur": 10000000}, "expect": {"n.t_dcur": 0, "n.status": "none"}},

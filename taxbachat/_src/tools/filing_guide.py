@@ -119,7 +119,7 @@ add("salaryabroad", "sal", "Salary for work done abroad", "foreign employer over
     "Taxed at slab rates if you are a resident",
     "A resident pays tax in India on salary from anywhere in the world, with credit for tax paid abroad. A "
     "non-resident pays tax here only on salary for work done in India or received in India.",
-    "Schedule Salary, with Schedule FSI and Schedule TR for the foreign tax credit. File Form 67 before the return "
+    "Schedule Salary, with Schedule FSI and Schedule TR for the foreign tax credit. File Form 67 / 44 before the return "
     "to claim the credit.", NOT14, "2", "foreign salary",
     [("b", "dtaa-relief-and-foreign-tax-credit"), ("t", "foreign-tax-credit-calculator")])
 
@@ -369,7 +369,7 @@ add("foreignint", "fgn", "Interest or dividends from abroad (if you are a reside
     ["os"], "t", "Taxed at slab rates, with credit for foreign tax",
     "A resident pays tax in India on income from anywhere in the world. Tax already paid abroad can be set off "
     "through the foreign tax credit.",
-    "Schedule Other Sources, with Schedule Foreign Source Income and Schedule Tax Relief. File Form 67 before the "
+    "Schedule Other Sources, with Schedule Foreign Source Income and Schedule Tax Relief. File Form 67 / 44 before the "
     "return.", NOT14, "2", "foreign income",
     [("b", "dtaa-relief-and-foreign-tax-credit"), ("b", "foreign-tax-credit-on-rsus"),
      ("t", "foreign-tax-credit-calculator")])

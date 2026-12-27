@@ -97,7 +97,7 @@ def tools(ui):
                 ["You", "No prosecution, conviction or other listed bar", "Rule 199(b)"],
             ])),
             ("How it goes", ui.steps([
-                ("Apply", "File Form 119 with a fee of ₹1,000 (rule 197). The portal’s FAQ on the earlier form gives one month from the "
+                ("Apply", "File Form 34BC for a year up to 2025-26, or Form 119 from tax year 2026-27, with a fee of ₹1,000 (rule 197). The portal’s FAQ on the earlier form gives one month from the "
                           "day you received the order."),
                 ("Wait for admission", "The Committee can accept the application, ask you to fix it, or ask why it should not be "
                                        "rejected. If it is accepted, you withdraw any pending appeal."),
@@ -123,7 +123,7 @@ def tools(ui):
                 ("I did not file a return that year. Am I out?", "It is not clear. The Act’s income limit applies where a return was "
                  "filed, but the portal’s FAQ lists a filed return as a condition. Ask before you pay the fee."),
                 ("Is Form 34BC still used?", "It was the form under the 1961 Act’s section 245MA (now section 379). The Income-tax "
-                 "Rules, 2026 name Form 119. For an order under the old Act, check on the portal which form is open."),
+                 "Rules, 2026 name Form 119. For a year up to 2025-26 the old procedure continues (section 536(2)(c)), so use Form 34BC. If the portal shows only Form 119, follow the portal."),
             ])),
         ],
         sources=[ACT, FA, RULES, FAQ], verified=VERIFIED,

@@ -104,7 +104,7 @@ def tools(ui):
                 ("Your answer", "Agree, or disagree in full or in part with a reason. If you don’t answer, the portal "
                                 "says the demand is confirmed and adjusted against your refund."),
                 ("If it is wrong", "Disagree with the proof, and fix the old demand itself, usually by a "
-                                   "rectification request under section 287 (old 154).")])),
+                                   "rectification request: section 154 for a year up to 2025-26, section 287 after that.")])),
             ("Questions", ui.faq([
                 ("The refund is already cut. Is it too late?", "No. You can still respond to the outstanding demand "
                  "and ask for rectification of the old year; if the demand goes, the amount set off is due back to "

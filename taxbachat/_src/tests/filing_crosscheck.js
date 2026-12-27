@@ -177,7 +177,7 @@ const sentences = (t) => String(t || "").split(/\n+/).flatMap((l) => l.replace(/
   };
   // A fee sentence: says "fee", gives a ₹ amount, and it or the sentence before it is about filing late or revising.
   const CTX = /late|belated|revis|234F|428|due date|after (the )?\d|filing|last day/i;
-  const isFeeSentence = (s, prev) => /\bfee\b/i.test(s) && /₹\s?[\d,]+/.test(s) && (CTX.test(s) || CTX.test(prev || "")) && !/audit|per day|a day|\bappeal\b/i.test(s); // an appeal fee is not the late-filing fee
+  const isFeeSentence = (s, prev) => /\bfee\b/i.test(s) && /₹\s?[\d,]+/.test(s) && (CTX.test(s) || CTX.test(prev || "")) && !/audit|section 172 report|per day|a day|\bappeal\b/i.test(s); // an appeal fee, or the fee for a late section 172 report, is not the late-filing fee
   const feeSources = {};
   const addFee = (src, text) => { const l = sentences(text); feeSources[src] = (feeSources[src] || []).concat(l.filter((x, i) => isFeeSentence(x, l[i - 1]))); };
   addFee("late-filing-fee-calculator", lateBody);

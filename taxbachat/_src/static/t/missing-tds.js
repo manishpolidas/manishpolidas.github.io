@@ -38,7 +38,7 @@
       var ev = [], have = 0;
       D.evid.forEach(function (e) { var on = v[e[0]] === "1" || v[e[0]] === true; if (on) have++; ev.push((on ? "Have: " : "Get: ") + e[1]); });
       n.evidence = have;
-      var cert = D.cert[who] || D.cert.other;
+      var old = v.yr === "2025-26", certs = old ? D.certOld : D.cert, cert = certs[who] || certs.other;
 
       var dn = String(v.dname || "").trim() || "Sir / Madam", me = String(v.you || "").trim() || "[your name]";
       var tan = String(v.tan || "").trim();
@@ -47,7 +47,7 @@
       var showLine = shown ? "Form 26AS and the AIS show only " + R(shown) + " of it." : "It does not appear in my Form 26AS or AIS.";
       var L1 = "Dear " + dn + ",\n\nSubject: " + ref + "\n\n" + showLine + " Could you please check that it has been paid to the government and included in your TDS statement for that quarter under my PAN, and send me " + cert + "?\n\nThank you,\n" + me;
       var L2 = "Dear " + dn + ",\n\nSubject: Reminder: " + ref + "\n\nI wrote on this earlier. " + showLine + " Until your statement is filed or corrected I cannot get credit for this tax in my return. I attach proof that the tax was deducted. Please file or correct the statement under my PAN and confirm the date.\n\nThank you,\n" + me;
-      var L3 = "Dear " + dn + ",\n\nSubject: Final request: " + ref + "\n\nI have written twice without a fix. Tax deducted and paid to the government is tax paid on my behalf (section 390(5) of the Income-tax Act, 2025), and section 401 bars a demand on me for tax deducted from my income. If the statement is not filed or corrected within 15 days, I will raise the matter with the Income Tax Department through the e-filing portal, with my proof that you deducted the tax.\n\nRegards,\n" + me;
+      var L3 = "Dear " + dn + ",\n\nSubject: Final request: " + ref + "\n\nI have written twice without a fix. Tax deducted and paid to the government is tax paid on my behalf (" + (old ? "section 199 of the Income-tax Act, 1961), and section 205" : "section 390(5) of the Income-tax Act, 2025), and section 401") + " bars a demand on me for tax deducted from my income. If the statement is not filed or corrected within 15 days, I will raise the matter with the Income Tax Department through the e-filing portal, with my proof that you deducted the tax.\n\nRegards,\n" + me;
 
       var start = /^\d{4}-\d{2}-\d{2}$/.test(v.start || "") ? v.start : TB.todayIST();
       var d2 = addDays(start, 15), d3 = addDays(start, 30);

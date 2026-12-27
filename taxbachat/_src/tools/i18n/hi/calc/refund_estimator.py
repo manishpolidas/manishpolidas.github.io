@@ -83,7 +83,7 @@ E = {
         "साल का अपना कर डालें, या आय डालें ताकि कर निकाला जा सके, और फिर जो पहले से भरा जा चुका है।",
     "The refund date comes before the date you filed. Check the two dates.": "रिफंड की तारीख़ रिटर्न भरने की तारीख़ से पहले है। दोनों तारीख़ें जाँचें।",
     "No refund and no tax to pay": "न रिफंड, न भरने को कर",
-    "Tax for the year, with cess": "साल का कर, सेस के साथ", "TDS (Form 130, Form 26AS)": "TDS (Form 130, Form 26AS में दिखा)",
+    "Tax for the year, with cess": "साल का कर, सेस के साथ", "TDS (Form 16 / 130, Form 26AS)": "TDS (Form 16 / 130, Form 26AS में दिखा)",
     "Advance tax": "अग्रिम कर", "Total already paid": "अब तक कुल भरा", "Refund before interest": "ब्याज से पहले रिफंड",
     "Tax still to pay": "अभी भरने को कर", "Interest on the refund": "रिफंड पर ब्याज", "Refund with interest": "ब्याज के साथ रिफंड",
     "Add the dates to see the interest.": "ब्याज देखने के लिए तारीख़ें डालें।", "Add the date you filed.": "रिटर्न भरने की तारीख़ डालें।",

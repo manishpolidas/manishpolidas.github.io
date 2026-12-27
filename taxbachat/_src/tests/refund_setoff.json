@@ -7,7 +7,7 @@
   {"name": "No status picked", "in": {"refund": 25000, "demand": 18000, "status": "pick"}, "expect": {"verdict": "~Pick what you know"}},
   {"name": "Demand already paid: set-off 18,000 (smaller of the two), 7,000 refund left, 18,000 due back if the demand goes",
    "in": {"stage": "proposed", "refund": 25000, "demand": 18000, "status": "paid", "demyear": "2021-22"},
-   "expect": {"n.setoff": 18000, "n.left": 7000, "n.owe": 0, "n.back": 18000, "verdict": "~already paid", "html": "~challan", "next": "~rectification request under section 287 (old 154)"}},
+   "expect": {"n.setoff": 18000, "n.left": 7000, "n.owe": 0, "n.back": 18000, "verdict": "~already paid", "html": "~challan", "next": "~rectification request under section 154 of the 1961 Act"}},
   {"name": "Right demand larger than the refund: 12,000 set off, nothing left, 8,000 still owed; interest link",
    "in": {"stage": "done", "refund": 12000, "demand": 20000, "status": "right"},
    "expect": {"n.setoff": 12000, "n.left": 0, "n.owe": 8000, "n.back": 0, "verdict": "~Agree", "next": "~demand interest calculator"}},

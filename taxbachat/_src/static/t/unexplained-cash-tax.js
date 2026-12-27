@@ -40,7 +40,7 @@
         work.push(["Section 440 route", pc(R.imm) + " of the tax as additional income-tax, in place of the penalty, if the conditions are met", imm]);
       }
 
-      var notes = [];
+      var notes = ["<span lang=\"en-IN\"><b>Is the money from 2025-26 or an earlier year?</b> These figures are not for it. Those years stay under the 1961 Act (section 536(2)), where section 115BBE taxed it at 60%, not 30%, before surcharge and cess, and the penalty rules differ too.</span>"];
       if (rep) notes.push("Income you reported yourself is under section 195(1)(a). Section 443, which had a 10% penalty on this income, was removed by the Finance Act, 2026. Interest for paying tax late can still apply.");
       else {
         notes.push("Since the Finance Act, 2026, income under section 195(1)(b) (not in your return, added in an assessment) is a case of misreporting: section 439(11)(g). The penalty is 200% of the tax payable on it.");

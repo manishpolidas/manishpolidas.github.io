@@ -5,7 +5,7 @@
 (function () {
   var T = TB.T, Q = TB.eq, SLUG = "scrutiny-notice-first-response";
   var TOPIC = {
-    q_sal: ["Salary", ["Form 130 (old Form 16) from each employer", "Salary slips and the bank statement showing the credits"]],
+    q_sal: ["Salary", ["Form 16 (Form 130 from tax year 2026-27) from each employer", "Salary slips and the bank statement showing the credits"]],
     q_hp: ["House property or rent", ["Rent agreement and rent receipts", "Home loan interest certificate and municipal tax receipts"]],
     q_cg: ["Sale of shares, funds or property", ["Broker or fund capital gains statement, or the sale deed", "Proof of the purchase date, cost and expenses"]],
     q_biz: ["Business or profession", ["Books, profit and loss account and balance sheet", "Sales and expense bills, GST returns and any audit report"]],

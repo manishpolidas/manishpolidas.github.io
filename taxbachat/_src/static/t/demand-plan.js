@@ -117,10 +117,10 @@
       L.push("I received a notice of demand for " + M(v.amt) + " on " + words(v.served) + ", for tax year [year], reference [number on the notice]." + (paid ? " I have paid " + M(paid) + " of it. " + M(bal) + " is unpaid." : ""), "");
       if (ask === "stay") {
         L.push((ap === "filed" ? "I have filed an appeal against the order" : "[Send only after filing] I have filed an appeal against the order") + ", acknowledgement number [number], dated [date]. The amount in dispute in the appeal is " + M(disp) + ".", "");
-        L.push("I request you to treat me as not in default on " + M(disp) + " until the appeal is decided, under section 411(12) of the Income-tax Act, 2025." + (und ? " I " + (late ? "am paying" : "will pay") + " the remaining " + M(und) + ", which I do not dispute, " + (late ? "now" : "by " + words(due)) + "." : ""), "");
+        L.push("I request you to treat me as not in default on " + M(disp) + " until the appeal is decided, under section 411(12) of the Income-tax Act, 2025 (section 220(6) of the 1961 Act for years up to 2025-26)." + (und ? " I " + (late ? "am paying" : "will pay") + " the remaining " + M(und) + ", which I do not dispute, " + (late ? "now" : "by " + words(due)) + "." : ""), "");
         L.push("My main grounds are: [one or two lines on why the demand is wrong].", "", "Why paying now would be hard: " + why);
       } else {
-        L.push(ask === "inst" ? "I request you to allow me to pay in instalments, under section 411(5) of the Income-tax Act, 2025, as follows:" : "I request more time to pay, under section 411(5) of the Income-tax Act, 2025, as follows:");
+        L.push(ask === "inst" ? "I request you to allow me to pay in instalments, under section 411(5) of the Income-tax Act, 2025 (section 220(3) of the 1961 Act for years up to 2025-26), as follows:" : "I request more time to pay, under section 411(5) of the Income-tax Act, 2025 (section 220(3) of the 1961 Act for years up to 2025-26), as follows:");
         pays.forEach(function (p) { L.push("- " + M(p.amt) + (p.what === "Now" ? " with this request, on " : " on ") + words(p.on)); });
         if (late) L.push("", "I know this request comes after the last date of " + words(due) + ". The reason for the delay is: [your reason].");
         L.push("", "My reason: " + why, "", "I understand that interest may run on the unpaid amount" + (ask === "inst" ? ", and that missing one instalment puts the whole balance in default." : "."));

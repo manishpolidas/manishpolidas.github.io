@@ -111,6 +111,9 @@ def tools(ui):
             ("Questions", ui.faq([
                 ("What is the rate on unexplained money now?", "30% under section 195 of the Income-tax Act, 2025, plus a 25% surcharge and "
                  "4% cess: about 39% of the amount. The Finance Act, 2026 cut the rate from 60% from tax year 2026-27."),
+                ("The notice is about 2025-26 or an earlier year. Do these figures apply?", "No. Those years stay under the 1961 Act, even if the "
+                 "notice comes now (section 536(2)). Its section 115BBE (now 195) taxed this income at 60% before surcharge and cess, so the "
+                 "tax is much higher than shown here. Get advice before you reply."),
                 ("Is the penalty different if I reported it myself?", "Yes. Income you reported in your return falls under section 195(1)(a): "
                  "the tax still applies, but the misreporting penalty is for income the officer adds (section 195(1)(b)). Section 443, "
                  "which had a 10% penalty on this income, was removed by the Finance Act, 2026."),

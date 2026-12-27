@@ -70,7 +70,7 @@
       "An undertaking to the bank that the money is from your NRO balances, not from borrowing or another NRO account."];
     if (part === "A" || part === "C") docs.push("Form 145 acknowledgement from the e-filing portal" + (ca ? ", and the CA’s Form 146." : "."));
     if (part === "D") docs.push("Form 145 Part D acknowledgement, if your bank asks for it.");
-    if (prop) docs.push("For a property sale: the sale deed and purchase deed, the buyer’s TDS certificate (Form 131 or 132) and " +
+    if (prop) docs.push("For a property sale: the sale deed and purchase deed, the buyer’s TDS certificate (Form 131 or 132; an older form for a sale before 1 April 2026) and " +
       "proof of the tax on the gain.");
     if (allInh) docs.push("For an inheritance or gift: the will, succession certificate or gift deed, and proof that it’s now in your NRO account.");
     if (taxPaid && nro) docs.push("Proof of tax: your return acknowledgement and challans, or the lower deduction certificate if you had one.");

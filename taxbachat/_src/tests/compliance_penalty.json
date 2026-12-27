@@ -31,6 +31,7 @@
   {"name": "Notice not answered 10,000 each (465(1)(d))", "in": {"w": "notice"}, "expect": {"n.amount": 10000}},
   {"name": "Cash 3,00,000: penalty up to 3,00,000 (450, 451, 453)", "in": {"w": "cash", "amt": 300000}, "expect": {"n.amount": 300000, "next": "~Cash rules checker"}},
   {"name": "Under-reporting: links to the penalty and waiver calculator, 470 does not cover it", "in": {"w": "under"},
-   "expect": {"n.link": 1, "sub": "~does not cover it", "next": "~Penalty and waiver calculator"}}
+   "expect": {"n.link": 1, "sub": "~does not cover it", "next": "~Penalty and waiver calculator"}},
+  {"name": "Round 83: a missed audit of 2025-26 is the old penalty", "in": {"w": "audit", "days": 45}, "expect": {"notes": "~271B"}}
  ]
 }

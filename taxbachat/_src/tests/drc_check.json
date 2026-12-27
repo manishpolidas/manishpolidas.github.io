@@ -23,6 +23,7 @@
   {"name": "Appeal pending: unclear", "in": {"var": 100000, "ri": 500000, "ap": "pend"}, "expect": {"n.res": "ask"}},
   {"name": "Appeal decided: no", "in": {"var": 100000, "ri": 500000, "ap": "done"}, "expect": {"n.res": "no"}},
   {"name": "Tax on the return unpaid: still eligible, relief needs it", "in": {"var": 100000, "ri": 500000, "paid": "no"}, "expect": {"n.ok": 1, "notes": "~198(1)"}},
-  {"name": "Received after the check date", "in": {"var": 100000, "ri": 500000, "sd": "2026-12-28"}, "expect": {"empty": true}}
+  {"name": "Received after the check date", "in": {"var": 100000, "ri": 500000, "sd": "2026-12-28"}, "expect": {"empty": true}},
+  {"name": "Round 83: both forms named", "in": {"var": 100000, "ri": 500000, "sd": "2026-12-20"}, "expect": {"sub": "~Form 34BC / 119", "notes": "~536(2)(c)"}}
  ]
 }

@@ -1,10 +1,10 @@
 /* Must I file an ITR checker. Lists every filing trigger that applies. The basic exemption comes from TB.tax.slabsFor
-   (the site's slab data). The money levels are the 1961 Act's seventh proviso to section 139(1) and Rule 12AB as reported;
-   not confirmed for the 2025 Act (section 263) and Rules, 2026, so each is labelled. See tools/must_file.py, VERIFY.md row 35. */
+   (the site's slab data). The money levels are rule 163(1) of the Income-tax Rules, 2026 (section 263(1)(a)(x)), for tax year 2026-27
+   onward; for 2025-26 the 1961 Act's Rule 12AB, as reported. See tools/must_file.py, VERIFY.md row 35. */
 (function () {
   var T = TB.T, M = T.money;
   var a = function (s, t) { return "<a href=\"../" + s + "/\">" + t + "</a>"; };
-  var REP = "<small>(reported threshold, check the e-filing portal)</small>";
+  var REP = "<small>(rule 163(1), Income-tax Rules, 2026)</small>";
   var AGE = { u60: 30, "60": 65, "80": 85 };
 
   TB.tool({
@@ -33,7 +33,7 @@
       if (v.turn > 6e6) add("turn", "must", "Business turnover above ₹60 lakh", "Your turnover was " + M(v.turn) + ". Level: more than ₹60 lakh " + REP + ".");
       if (v.prof > 1e6) add("prof", "must", "Professional receipts above ₹10 lakh", "Your gross receipts were " + M(v.prof) + ". Level: more than ₹10 lakh " + REP + ".");
       if (v.fa && res) add("fa", "must", "Foreign asset or signing authority", "A resident with an asset outside India, or signing authority for a foreign account, must file and fill Schedule FA, whatever the income " +
-        "<small>(reported, check the e-filing portal; not ordinarily residents may be outside this)</small>. " + a("schedule-fa-helper", "Schedule FA helper") + ".");
+        "<small>(section 263(1)(a)(ix); not for a person who is not ordinarily resident)</small>. " + a("schedule-fa-helper", "Schedule FA helper") + ".");
       // ITR-1 bars confirmed on the e-filing portal's ITR applicability page (17 Dec 2026); the duty to file is not.
       var itr1 = " <b>You cannot use ITR-1 (the simplest form)</b>; see " + a("which-itr-form", "which ITR form") + " <small>(confirmed: e-filing portal, ITR applicability page)</small>.";
       if (v.fa && res) F[F.length - 1].why += itr1;
@@ -62,7 +62,7 @@
         rows: [["Basic exemption used", M(ex)], ["Income before deductions", M(v.inc)], ["Compulsory triggers", String(must.length)]],
         html: html,
         next: next,
-        hint: "Information, not advice. Levels marked \"reported threshold\" are not confirmed for the Income-tax Act, 2025; check the e-filing portal. Nothing you enter leaves this browser.",
+        hint: "Information, not advice. Money levels are in rule 163(1) of the Income-tax Rules, 2026, for tax year 2026-27 onward; for 2025-26 check the e-filing portal. Nothing you enter leaves this browser.",
         n: n
       };
     }

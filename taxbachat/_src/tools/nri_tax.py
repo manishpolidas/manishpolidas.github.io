@@ -548,7 +548,7 @@ def _rep(ui, fld, seg, sel, chk):
                 "Form 145 acknowledgement from the e-filing portal, and the CA’s Form 146 above ₹5 lakh.",
                 "The bank’s own remittance request form, with your passport and visa or OCI card.",
                 "Proof of where the money came from: sale and purchase deeds for property, the TDS certificate "
-                "(Form 131 or 132), a will, succession certificate or gift deed for an inheritance or gift.",
+                "(Form 131 or 132; an older form for a sale before 1 April 2026), a will, succession certificate or gift deed for an inheritance or gift.",
                 "Proof of tax: your return acknowledgement and challans, or the lower deduction certificate if you "
                 "had one.",
             ])),

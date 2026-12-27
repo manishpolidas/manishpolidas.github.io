@@ -1,0 +1,17 @@
+{
+ "page": "ups-retirement-payout-checker/",
+ "fn": "ups-retirement-payout-checker",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter your individual corpus"}},
+  {"name": "Example: 1L x 10% x 60 = 6L lump sum; 20L of 60L within 36L; payout 50,000 cut by a third = 33,333; 40L to the pool", "in": {"how": "sup", "emol": "100000", "yrs": "30", "corp": "6000000", "wd": "2000000", "pay": "50000", "ti": "1000000", "rg": "new", "age": "60"},
+   "expect": {"n.lump": 600000, "n.exempt": 2600000, "n.taxable": 0, "n.tax": 0, "n.pool": 4000000, "n.payout": 33333, "verdict": "~tax-free"}},
+  {"name": "Service 30 years 11 months: 61 completed half-years, 6,10,000", "in": {"emol": "100000", "yrs": "30", "mon": "11"}, "expect": {"n.halves": 61, "n.lump": 610000, "n.exempt": 610000}},
+  {"name": "Corpus 20L, 12L withdrawn + 3L paid back: 3L above 60%; 20L other income, new regime: 25% and 4% cess = 78,000; a quarter never deducted: 2,25,000", "in": {"how": "vol", "corp": "2000000", "wd": "1200000", "back": "300000", "nd": "500000", "ti": "2000000", "rg": "new"},
+   "expect": {"n.exempt": 1200000, "n.taxable": 300000, "n.tax": 78000, "n.low": 225000, "n.pool": 500000}},
+  {"name": "Exactly 60%: nothing taxed", "in": {"how": "fr", "corp": "2000000", "wd": "1200000"}, "expect": {"n.exempt": 1200000, "n.taxable": 0}},
+  {"name": "Removal: not one of the three retirements, all 10L counted; as an NPS closure 10L is within 60% of 20L; no lump sum worked out", "in": {"how": "oth", "corp": "2000000", "wd": "1000000", "emol": "100000", "yrs": "20"},
+   "expect": {"n.exempt": 0, "n.taxable": 1000000, "n.low": 0, "n.lump": 0}},
+  {"name": "Lump sum typed from the order wins over the working", "in": {"emol": "100000", "yrs": "30", "upsl": "550000"}, "expect": {"n.lump": 550000}},
+  {"name": "Withdrawal without the corpus: asks for it", "in": {"wd": "500000"}, "expect": {"empty": true, "emptySub": "~Enter your individual corpus: the"}}
+ ]
+}

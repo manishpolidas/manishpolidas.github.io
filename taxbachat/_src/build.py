@@ -2141,6 +2141,12 @@ GUIDE_CALC.update({
 # ---- BEGIN round-75 senior-advance-tax-exemption-checker (GUIDE_CALC addition: section 403(3) of the 2025 Act, old 207(2))
 GUIDE_CALC.update({"no-advance-tax-for-seniors": ("senior-advance-tax-exemption-checker", "whether advance tax applies to you")})
 # ---- END round-75 senior-advance-tax-exemption-checker
+# ---- BEGIN round-75 ups-retirement-payout-checker, nps-partial-withdrawal-tax-checker (Schedule II Sl. Nos. 15, 16; Schedule III Sl. No. 4, old 10(12B))
+GUIDE_CALC.update({
+    "unified-pension-scheme-lump-sums": ("ups-retirement-payout-checker", "your UPS lump sum, tax-free corpus and payout"),
+    "nps-partial-withdrawal": ("nps-partial-withdrawal-tax-checker", "how much of the 25% limit is left"),
+})
+# ---- END round-75 ups-retirement-payout-checker, nps-partial-withdrawal-tax-checker
 
 
 def guide_calc(b):

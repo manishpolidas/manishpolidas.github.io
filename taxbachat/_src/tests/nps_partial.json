@@ -1,0 +1,18 @@
+{
+ "page": "nps-partial-withdrawal-tax-checker/",
+ "fn": "nps-partial-withdrawal-tax-checker",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter your own contributions"}},
+  {"name": "Example: 25% of 8L = 2L less 80,000 used = 1,20,000; 1,50,000 out: 30,000 outside; 13L in the new regime: 15% and cess = 4,680; 1,20,000 more contributions needed; alone 1,50,000", "in": {"who": "emp", "why": "edu", "own": "800000", "wd": "150000", "pc_1": "400000", "pw_1": "80000", "py_1": "old", "ti": "1300000", "rg": "new"},
+   "expect": {"n.used": 80000, "n.left": 120000, "n.exempt": 120000, "n.taxable": 30000, "n.tax": 4680, "n.need": 120000, "n.apart": 150000, "n.after": 0}},
+  {"name": "First withdrawal within the limit", "in": {"own": "1000000", "wd": "200000"}, "expect": {"n.exempt": 200000, "n.taxable": 0, "n.after": 50000, "verdict": "~tax-free"}},
+  {"name": "Earlier one this year was over its limit at the time: 25% of 2L = 50,000 of 70,000; 20,000 also counted this year", "in": {"own": "1000000", "wd": "200000", "pc_1": "200000", "pw_1": "70000", "py_1": "now"},
+   "expect": {"n.used": 50000, "n.exempt": 200000, "n.taxable": 20000}},
+  {"name": "Two earlier: 1L of 4L, then 1L when 6L was in (room 50,000): used 1,50,000; 10L now leaves 1L", "in": {"own": "1000000", "pc_1": "400000", "pw_1": "100000", "pc_2": "600000", "pw_2": "100000"},
+   "expect": {"n.used": 150000, "n.left": 100000, "verdict": "~Up to"}},
+  {"name": "Self-employed: not named, whole amount shown as open; 1L if applied", "in": {"who": "self", "own": "1000000", "wd": "100000"}, "expect": {"n.exempt": 0, "n.taxable": 100000, "n.would": 100000, "verdict": "~Not certain"}},
+  {"name": "Minor's account, education: within 25%", "in": {"who": "minor", "why": "edu", "own": "200000", "wd": "50000"}, "expect": {"n.exempt": 50000, "n.taxable": 0}},
+  {"name": "Minor's account, a home: not on PFRDA's list", "in": {"who": "minor", "why": "home", "own": "200000", "wd": "50000"}, "expect": {"n.exempt": 0, "n.taxable": 50000}},
+  {"name": "Under three years in NPS: not on PFRDA's terms", "in": {"old3": "no", "own": "200000", "wd": "50000"}, "expect": {"n.exempt": 0, "n.taxable": 50000}}
+ ]
+}

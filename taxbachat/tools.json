@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 369,
+ "count": 378,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -563,6 +563,34 @@
     "tds": "156000"
    },
    "empty": "Enter your income in India to see the tax for the year."
+  },
+  {
+   "slug": "returning-nri-continue-concession",
+   "name": "Returned to India: keep the NRI rate?",
+   "group": "nri",
+   "blurb": "Became resident again? See which deposits and bonds can keep the special NRI rate, if it saves tax, and a draft declaration.",
+   "url": "https://manishpolidas.github.io/taxbachat/returning-nri-continue-concession/",
+   "keywords": [
+    "section 115h",
+    "section 217",
+    "returning nri 20 percent",
+    "nri became resident",
+    "nri concession continue",
+    "115h declaration",
+    "foreign exchange asset resident",
+    "chapter xii-a after return"
+   ],
+   "example": {
+    "was": "yes",
+    "yr": "2026",
+    "dec": "todo",
+    "ak_1": "dep",
+    "af_1": "yes",
+    "aw_1": "nr",
+    "ai_1": "300000",
+    "oth": "3000000"
+   },
+   "empty": "Enter the year’s income from at least one asset."
   },
   {
    "slug": "tds-reconciliation",
@@ -3885,6 +3913,39 @@
    "empty": "Add your homes and what each could fetch in rent."
   },
   {
+   "slug": "old-advance-kept-cost-adjuster",
+   "name": "Old advance kept: cost adjuster",
+   "group": "invest",
+   "blurb": "Kept a buyer’s advance years ago and selling now? See if it comes off your cost, and how much more tax that means.",
+   "url": "https://manishpolidas.github.io/taxbachat/old-advance-kept-cost-adjuster/",
+   "keywords": [
+    "advance forfeited cost of acquisition",
+    "section 51",
+    "section 81",
+    "old earnest money kept",
+    "reduce cost by advance",
+    "forfeited advance capital gains",
+    "bayana kept property sale",
+    "previous deal cancelled advance"
+   ],
+   "example": {
+    "ava_1": "500000",
+    "avd_1": "2013-08-01",
+    "avk_1": "nt",
+    "ava_2": "300000",
+    "avd_2": "2019-02-10",
+    "avk_2": "tx",
+    "pdate": "2012-05-15",
+    "pcost": "4000000",
+    "sdate": "2026-08-20",
+    "sprice": "10000000",
+    "salary": "1500000",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Enter the advance you kept, what the property cost and the sale."
+  },
+  {
    "slug": "property-deal-value-gap-checker",
    "name": "Property deal value gap checker",
    "group": "invest",
@@ -3913,6 +3974,38 @@
     "regime": "new"
    },
    "empty": "Enter the agreed price and the stamp duty value to see the result."
+  },
+  {
+   "slug": "stamp-value-dispute-helper",
+   "name": "Stamp duty value dispute helper",
+   "group": "invest",
+   "blurb": "Circle rate above what your property fetched? See if you can ask for a Valuation Officer, and the tax a lower value saves.",
+   "url": "https://manishpolidas.github.io/taxbachat/stamp-value-dispute-helper/",
+   "keywords": [
+    "circle rate dispute",
+    "valuation officer",
+    "dvo reference",
+    "50c(2)",
+    "section 78(2)",
+    "stamp duty value too high",
+    "circle rate higher than market value",
+    "ready reckoner dispute",
+    "departmental valuation",
+    "sold below circle rate"
+   ],
+   "example": {
+    "price": "8000000",
+    "sdate": "2026-08-20",
+    "sdvreg": "9600000",
+    "own": "8400000",
+    "disp": "no",
+    "pdate": "2016-06-10",
+    "pcost": "4500000",
+    "salary": "1500000",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Enter the sale price and the stamp duty value."
   },
   {
    "slug": "forfeited-property-advance-tax",
@@ -5072,6 +5165,42 @@
    "empty": "Enter your income from foreign-exchange assets to compare the two routes."
   },
   {
+   "slug": "nri-treaty-paper-pack",
+   "name": "NRI treaty papers checklist",
+   "group": "nri",
+   "blurb": "The payer wants papers before it cuts less TDS? Check your residence certificate and form, see what is missing, and make a summary.",
+   "url": "https://manishpolidas.github.io/taxbachat/nri-treaty-paper-pack/",
+   "keywords": [
+    "trc",
+    "tax residency certificate",
+    "form 41",
+    "form 41a",
+    "form 10f",
+    "dtaa documents",
+    "treaty rate papers",
+    "rule 75",
+    "no pe declaration",
+    "nri lower tds documents"
+   ],
+   "example": {
+    "nr": "yes",
+    "ctry": "SG",
+    "typ": "int",
+    "pd": "2027-01-15",
+    "trc": "yes",
+    "by": "gov",
+    "cf": "2026-01-01",
+    "ct": "2026-12-31",
+    "s_nm": true,
+    "s_ad": true,
+    "s_pr": true,
+    "f41": "no",
+    "pan": "yes",
+    "pe": "no"
+   },
+   "empty": "Choose the country you are tax resident in."
+  },
+  {
    "slug": "spouse-salary-from-family-business-checker",
    "name": "Spouse’s salary from a family business: clubbing checker",
    "group": "family",
@@ -6060,6 +6189,44 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "mutual-fund-merger-cost-calculator",
+   "name": "Mutual fund merger cost calculator",
+   "group": "invest",
+   "blurb": "Did your fund house merge your scheme or plan? See whether it is taxed, and the cost and buying date each lot carries into the new units.",
+   "url": "https://manishpolidas.github.io/taxbachat/mutual-fund-merger-cost-calculator/",
+   "keywords": [
+    "mutual fund merger tax",
+    "scheme merger capital gains",
+    "consolidation of schemes",
+    "merged mutual fund cost of acquisition",
+    "holding period after fund merger",
+    "section 47(xviii)",
+    "section 70(1)(zj)",
+    "49(2AD)",
+    "plan merger mutual fund",
+    "swap ratio units",
+    "sip after merger"
+   ],
+   "example": {
+    "mt": "scheme",
+    "ot": "eq",
+    "nt": "eq",
+    "md": "2026-09-15",
+    "how": "nav",
+    "ov": "60",
+    "nn": "24",
+    "bd_1": "2024-01-10",
+    "un_1": "500",
+    "am_1": "20000",
+    "bd_2": "2026-03-05",
+    "un_2": "200",
+    "am_2": "12000",
+    "nv": "26",
+    "sd": "2026-12-28"
+   },
+   "empty": "Enter the merger date, how units were swapped and at least one lot."
+  },
+  {
    "slug": "stock-conversion-gain-calculator",
    "name": "Stock conversion gain calculator",
    "group": "invest",
@@ -6203,6 +6370,43 @@
     "regime": "new"
    },
    "empty": "Enter what you got, the profits part, your cost and the dates."
+  },
+  {
+   "slug": "convertible-to-shares-cost-calculator",
+   "name": "Convertible to shares cost calculator",
+   "group": "invest",
+   "blurb": "Did your debentures, bonds or preference shares turn into shares? See whether it is taxed, the cost of each new share and when it turns long-term.",
+   "url": "https://manishpolidas.github.io/taxbachat/convertible-to-shares-cost-calculator/",
+   "keywords": [
+    "conversion of debentures into shares tax",
+    "ccd conversion capital gains",
+    "ccps conversion tax",
+    "convertible preference shares to equity",
+    "cost of acquisition after conversion",
+    "holding period of converted shares",
+    "section 47(x)",
+    "section 47(xb)",
+    "49(2A)",
+    "rule 8AA",
+    "section 70(1)(z)",
+    "partly convertible debentures",
+    "optionally convertible debentures"
+   ],
+   "example": {
+    "inst": "deb",
+    "got": "eq",
+    "same": "yes",
+    "ad": "2026-08-20",
+    "sh": "500",
+    "pct": "100",
+    "lst": "yes",
+    "bd_1": "2024-06-10",
+    "qn_1": "100",
+    "am_1": "100000",
+    "sp": "290",
+    "sd": "2026-12-28"
+   },
+   "empty": "Enter the conversion date, the shares you got and what you held before."
   },
   {
    "slug": "defective-return-checker",
@@ -6588,6 +6792,34 @@
    "empty": "Enter your pay and last month’s days to see your settlement."
   },
   {
+   "slug": "resident-tax-residency-certificate-prep",
+   "name": "Indian tax residency certificate prep",
+   "group": "nri",
+   "blurb": "A foreign bank or client wants proof you are tax resident in India? See which tax years to ask for, what is missing and the steps.",
+   "url": "https://manishpolidas.github.io/taxbachat/resident-tax-residency-certificate-prep/",
+   "keywords": [
+    "tax residency certificate",
+    "trc india",
+    "form 42",
+    "form 43",
+    "form 10fa",
+    "form 10fb",
+    "certificate of residence",
+    "foreign bank asks tax residency",
+    "rule 75",
+    "dtaa resident"
+   ],
+   "example": {
+    "ctry_rq": "Germany",
+    "rq_inc": "div",
+    "rq_from": "2026-01-01",
+    "rq_to": "2026-12-31",
+    "rq_ask": "yes",
+    "rq_itr": "yes"
+   },
+   "empty": "Enter the period the foreign payer asked for."
+  },
+  {
    "slug": "marriage-expense-planner",
    "name": "Marriage expense planner",
    "group": "money",
@@ -6750,6 +6982,35 @@
     "from": "4"
    },
    "empty": "Enter a receipt to see the TDS against your tax."
+  },
+  {
+   "slug": "nri-exempt-securities-checker",
+   "name": "NRI exempt securities checker",
+   "group": "nri",
+   "blurb": "Non-resident who sold a bond, depository receipt or derivative abroad or in GIFT City? See if the sale is exempt, and the clause.",
+   "url": "https://manishpolidas.github.io/taxbachat/nri-exempt-securities-checker/",
+   "keywords": [
+    "ifsc capital gains exemption",
+    "gift city nri tax",
+    "masala bond tax",
+    "rupee denominated bond",
+    "section 47(viiab)",
+    "gdr sale non-resident",
+    "offshore bond sale",
+    "section 70",
+    "rupee appreciation",
+    "fccb"
+   ],
+   "example": {
+    "xs_who": "yes",
+    "xs_what": "rbo",
+    "xs_how": "red",
+    "xs_cost": "10000000",
+    "xs_got": "10200000",
+    "xs_r1": "90",
+    "xs_r2": "85"
+   },
+   "empty": "Choose what you sold and where it was sold."
   },
   {
    "slug": "pan-aadhaar-link-guide",
@@ -10739,6 +11000,48 @@
     "dt_3": "2027-04-10"
    },
    "empty": "Enter the price to see the TDS."
+  },
+  {
+   "slug": "business-trust-unit-cost-tracker",
+   "name": "REIT and InvIT unit cost tracker",
+   "group": "invest",
+   "blurb": "Your REIT or InvIT repaid capital? Track your cost per unit payout by payout, the part taxed above the issue price, and the gain when you sell.",
+   "url": "https://manishpolidas.github.io/taxbachat/business-trust-unit-cost-tracker/",
+   "keywords": [
+    "reit cost of acquisition",
+    "invit return of capital",
+    "repayment of capital reit",
+    "reit adjusted cost",
+    "invit capital gains",
+    "sell reit units tax",
+    "section 72(4)",
+    "specified sum",
+    "56(2)(xii)",
+    "business trust unit cost"
+   ],
+   "example": {
+    "iss": "100",
+    "qty": "1000",
+    "cpu": "110",
+    "bd": "2024-06-10",
+    "prev": "90",
+    "pd_1": "2025-02-10",
+    "pr_1": "6",
+    "pi_1": "5",
+    "pd_2": "2026-02-10",
+    "pr_2": "3",
+    "pi_2": "5",
+    "px_2": "1",
+    "pd_3": "2026-08-10",
+    "pr_3": "4",
+    "pi_3": "2",
+    "sp": "120",
+    "sd": "2026-12-15",
+    "stt": "yes",
+    "inc": "1500000",
+    "regime": "new"
+   },
+   "empty": "Enter the issue price, your units, what you paid and at least one repayment."
   },
   {
    "slug": "tds-on-large-payments-by-individuals",

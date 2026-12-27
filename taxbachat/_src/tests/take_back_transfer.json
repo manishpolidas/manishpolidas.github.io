@@ -1,0 +1,22 @@
+{
+ "page": "family-trust-or-take-back-transfer-checker/",
+ "fn": "family-trust-or-take-back-transfer-checker",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Choose what the deed says"}},
+  {"name": "Example: power to cancel at any time. 3L at 25% = 75,000, + 4% cess = 78,000", "in": {"kind": "trust", "gave": "asset", "c_asset": "no", "c_inc": "no", "c_pow": "yes", "life": "any", "ben": "no", "inc": 300000, "g_inc": 2000000}, "expect": {"n.code": "rev", "n.mine": 300000, "n.extra": 78000}},
+  {"name": "Income only, asset kept: section 96 whatever the clauses", "in": {"gave": "income", "c_asset": "no", "c_inc": "no", "c_pow": "no", "inc": 300000, "g_inc": 2000000}, "expect": {"n.code": "s96", "n.extra": 78000}},
+  {"name": "Only after death and no benefit: not yours for now", "in": {"gave": "asset", "c_asset": "yes", "c_inc": "no", "c_pow": "no", "life": "death", "ben": "no", "inc": 300000, "g_inc": 2000000}, "expect": {"n.code": "wait", "n.mine": 0, "n.extra": 0, "verdict": "~for now"}},
+  {"name": "Only after death but you benefit: yours", "in": {"gave": "asset", "c_asset": "yes", "life": "death", "ben": "yes", "inc": 300000, "g_inc": 2000000}, "expect": {"n.code": "rev", "n.mine": 300000}},
+  {"name": "Only after death, benefit not sure: yours, with a hint", "in": {"gave": "asset", "c_asset": "yes", "life": "death", "ben": "unsure", "inc": 300000}, "expect": {"n.code": "rev", "hint": "~any benefit"}},
+  {"name": "Power arose 1 Oct 2026: 1L from then. 1L x 25% x 1.04 = 26,000", "in": {"gave": "asset", "c_asset": "yes", "life": "death", "ben": "no", "pdate": "2026-10-01", "inc": 300000, "aft": 100000, "g_inc": 2000000}, "expect": {"n.code": "arose", "n.mine": 100000, "n.extra": 26000}},
+  {"name": "Power arose in the year, split not given: whole year and a hint", "in": {"gave": "asset", "c_asset": "yes", "life": "death", "ben": "no", "pdate": "2026-10-01", "inc": 300000}, "expect": {"n.mine": 300000, "hint": "~Enter the income from 1 October 2026"}},
+  {"name": "Power arose in an earlier year: whole year", "in": {"gave": "asset", "c_asset": "yes", "life": "death", "ben": "no", "pdate": "2025-10-01", "inc": 300000, "aft": 1000}, "expect": {"n.mine": 300000, "hint": ""}},
+  {"name": "Power arises after the year: not yet", "in": {"gave": "asset", "c_asset": "yes", "life": "death", "ben": "no", "pdate": "2027-04-01", "inc": 300000}, "expect": {"n.code": "wait"}},
+  {"name": "One answer unsure: undecided, 78,000 at risk", "in": {"gave": "asset", "c_asset": "no", "c_inc": "no", "c_pow": "unsure", "inc": 300000, "g_inc": 2000000}, "expect": {"n.code": "open", "n.mine": 0, "n.risk": 78000}},
+  {"name": "Nothing can come back", "in": {"gave": "asset", "c_asset": "no", "c_inc": "no", "c_pow": "no", "inc": 300000}, "expect": {"n.code": "none", "n.club": 0, "verdict": "~not yours"}},
+  {"name": "Nothing can come back, for a spouse: another rule", "in": {"gave": "asset", "rec": "spouse", "c_asset": "no", "c_inc": "no", "c_pow": "no", "inc": 300000}, "expect": {"n.club": 1, "hint": "~Another rule"}},
+  {"name": "Power dated before the handover", "in": {"gave": "asset", "c_asset": "yes", "tdate": "2024-01-01", "pdate": "2023-01-01", "inc": 1}, "expect": {"empty": true}},
+  {"name": "Handover after the year", "in": {"gave": "asset", "c_asset": "yes", "tdate": "2027-04-01", "inc": 1}, "expect": {"empty": true}}
+ ]
+}

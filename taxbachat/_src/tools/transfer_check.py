@@ -116,7 +116,8 @@ def tools(ui):
               ("inherited-gifted-asset-cost-finder", "Passed through several owners? Find the cost and holding date", "en"),
               ("gift-tax-calculator", "Does the person who gets a gift pay tax?"),
               ("demat-fifo-lot-picker", "Selling shares from a demat account? See which lots go", "en"),
-              ("whose-income-is-it-clubbing-checker", "Gave it to your spouse or child? Whose income it earns")],
+              ("whose-income-is-it-clubbing-checker", "Gave it to your spouse or child? Whose income it earns"),
+              ("family-trust-or-take-back-transfer-checker", "Can you take it back? Who is taxed on the income", "en")],  # round-79 family-trust-or-take-back-transfer-checker
         related=["transfers-that-are-not-taxed", "gifts-from-relatives", "inherited-property"],
         assume="For an asset held as an investment, on which no depreciation was claimed. The special rules for banks, "
                "foreign companies, offshore funds, business trusts and bonds traded between non-residents are not covered.",

@@ -1749,6 +1749,28 @@ Q("forfeited-advance", "invest", "I kept the buyer’s advance when a property d
   kw="forfeited forfeit advance earnest token bayana money deal cancelled property sale income other sources", s=["itd"])
 # ---- END round-63 forfeited-property-advance-tax
 
+# ---- BEGIN round-79 family-trust-or-take-back-transfer-checker, property-into-huf-clubbing-checker (sections 96 to 98 and 99(3) of the 2025 Act)
+Q("take-back-transfer", "family", "I moved money to a trust or relative but can take it back. Who is taxed?",
+  "Usually you. If the deed or arrangement lets the asset, its income or control of either come back to you, the transfer is "
+  "revocable and its income is taxed as yours (sections 97 and 98 of the Income-tax Act, 2025). It is not yours for now if it can’t "
+  "be taken back while the person who benefits is alive and you get no benefit from the income. If you gave away only "
+  "the income and kept the asset, the income stays yours (section 96).",
+  br=["transfers-that-are-not-taxed"],
+  tl=["family-trust-or-take-back-transfer-checker", "whose-income-is-it-clubbing-checker"],
+  alt=["revocable trust tax", "revocable transfer who is taxed", "family trust can take back money", "transfer of income without transfer of asset",
+       "revocable gift income tax"],
+  kw="revocable revoke trust settlement take back transfer income without asset 96 97 98", s=["itd"])
+Q("property-into-huf", "family", "I am putting my own flat into my HUF. Who pays tax on the rent?",
+  "You do, unless the HUF pays you adequate consideration for it. Income from your own property turned into family property "
+  "is taxed as yours and left out of the HUF’s income (section 99(3) of the Income-tax Act, 2025, old 64(2)). After a full "
+  "partition, income from your spouse’s share is still yours, while an adult child’s share is normally the child’s own.",
+  br=["huf-as-a-separate-taxpayer"],
+  tl=["property-into-huf-clubbing-checker", "huf-partition-checker"],
+  alt=["put own flat into huf", "transfer own property to huf rent tax", "throw property into huf common hotchpot", "convert self acquired property to huf",
+       "huf blending clubbing"],
+  kw="own flat property put into huf pot hotchpot common stock blending convert 99(3) 64(2) rent", s=["itd"])
+# ---- END round-79 family-trust-or-take-back-transfer-checker, property-into-huf-clubbing-checker
+
 # ---- BEGIN round-78 stamp-value-dispute-helper, old-advance-kept-cost-adjuster (sections 78(2) and 81 of the 2025 Act)
 Q("stamp-value-dispute", "invest", "The circle rate is higher than my property’s market value. Can I dispute it?",
   "You can ask. If the stamp duty value is over the 110% margin, it counts as your sale price. You can claim that it is above "

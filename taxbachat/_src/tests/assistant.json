@@ -1914,6 +1914,8 @@
   {"name": "Round-89 loan-prepayment-charge-checker: reach", "eval": "A(\"bank asking foreclosure charges to close my loan\",{\"qa\":\"loan-closing-charge\"})"},
   {"name": "Round-89 loan-penal-charge-checker: reach", "eval": "A(\"bank added penal interest on late emi\",{\"qa\":\"late-emi-penalty\"})"},
   {"name": "Round-89 bank-claim-after-death: Reach", "eval": "TLR(\"bank account after death without nominee\",\"bank-claim-death\",\"bank-claim-after-death\")"},
-  {"name": "Round-89 nomination-planner: Reach", "eval": "TLR(\"how many nominees in bank account\",\"how-many-nominees\",\"nomination-planner\")"}
+  {"name": "Round-89 nomination-planner: Reach", "eval": "TLR(\"how many nominees in bank account\",\"how-many-nominees\",\"nomination-planner\")"},
+  {"name": "Round-89 loan-closure-document-delay: Reach", "eval": "TLR(\"loan paid bank not returning property papers\",\"loan-papers-late\",\"loan-closure-document-delay\")"},
+  {"name": "Round-89 credit-report-error-compensation: Reach", "eval": "TLR(\"wrong loan showing in my cibil\",\"credit-report-error\",\"credit-report-error-compensation\")"}
  ]
 }

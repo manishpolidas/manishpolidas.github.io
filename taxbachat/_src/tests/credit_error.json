@@ -1,0 +1,240 @@
+{
+ "page": "credit-report-error-compensation/",
+ "fn": "credit-report-error-compensation",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Worked example: 1 Oct, last day 31 Oct, corrected 20 Nov: 20 days, 2,000",
+   "in": {
+    "kind": "open",
+    "to": "bureau",
+    "out": "fixed",
+    "cd": "2026-10-01",
+    "fix": "2026-11-20"
+   },
+   "expect": {
+    "n.due": "2026-10-31",
+    "n.late": 20,
+    "n.comp": 2000,
+    "notes": "~5 working days"
+   }
+  },
+  {
+   "name": "RBI's own case: filed 1 Jan, corrected 3 Feb: 3 days, 300",
+   "in": {
+    "kind": "open",
+    "to": "bureau",
+    "out": "fixed",
+    "cd": "2026-01-01",
+    "fix": "2026-02-03"
+   },
+   "expect": {
+    "n.due": "2026-01-31",
+    "n.late": 3,
+    "n.comp": 300
+   }
+  },
+  {
+   "name": "Corrected on the 30th day: nothing",
+   "in": {
+    "kind": "open",
+    "to": "bureau",
+    "out": "fixed",
+    "cd": "2026-10-01",
+    "fix": "2026-10-31"
+   },
+   "expect": {
+    "n.comp": 0,
+    "verdict": "~No compensation",
+    "n.letter": "",
+    "n.till": ""
+   }
+  },
+  {
+   "name": "Corrected on the 31st day: 100",
+   "in": {
+    "kind": "open",
+    "to": "bureau",
+    "out": "fixed",
+    "cd": "2026-10-01",
+    "fix": "2026-11-01"
+   },
+   "expect": {
+    "n.comp": 100
+   }
+  },
+  {
+   "name": "Complaining today: last day 26 Jan, first complaint text, two dates",
+   "in": {
+    "kind": "open",
+    "to": "bureau",
+    "out": "wait",
+    "cd": "2026-12-27"
+   },
+   "expect": {
+    "n.due": "2027-01-26",
+    "n.late": 0,
+    "n.from": "2027-01-26",
+    "n.till": "2027-04-26",
+    "n.events": 2,
+    "html": "~Please correct it"
+   }
+  },
+  {
+   "name": "Waiting since 26 Nov: 1 day, 100 so far",
+   "in": {
+    "kind": "open",
+    "to": "bureau",
+    "out": "wait",
+    "cd": "2026-11-26"
+   },
+   "expect": {
+    "n.late": 1,
+    "n.comp": 100,
+    "verdict": "~so far",
+    "html": "~still not settled"
+   }
+  },
+  {
+   "name": "Waiting since 27 Nov: today is the last day",
+   "in": {
+    "kind": "open",
+    "to": "bureau",
+    "out": "wait",
+    "cd": "2026-11-27"
+   },
+   "expect": {
+    "n.late": 0,
+    "verdict": "~must be settled by"
+   }
+  },
+  {
+   "name": "Rejected on 10 Nov: no amount, Ombudsman by 8 Feb",
+   "in": {
+    "kind": "open",
+    "to": "bureau",
+    "out": "no",
+    "cd": "2026-10-01",
+    "fix": "2026-11-10"
+   },
+   "expect": {
+    "n.late": 10,
+    "n.comp": 0,
+    "n.till": "2027-02-08",
+    "verdict": "~rejected",
+    "html": "~reason in writing"
+   }
+  },
+  {
+   "name": "Part paid",
+   "in": {
+    "kind": "open",
+    "to": "bureau",
+    "out": "fixed",
+    "cd": "2026-10-01",
+    "fix": "2026-11-20",
+    "got": 500
+   },
+   "expect": {
+    "n.bal": 1500
+   }
+  },
+  {
+   "name": "All paid",
+   "in": {
+    "kind": "open",
+    "to": "bureau",
+    "out": "fixed",
+    "cd": "2026-10-01",
+    "fix": "2026-11-20",
+    "got": 2000
+   },
+   "expect": {
+    "n.bal": 0,
+    "n.letter": "",
+    "verdict": "~all the compensation"
+   }
+  },
+  {
+   "name": "First day of the rule; the circular is cited",
+   "in": {
+    "kind": "open",
+    "to": "bureau",
+    "out": "fixed",
+    "cd": "2024-04-26",
+    "fix": "2024-05-27"
+   },
+   "expect": {
+    "n.due": "2024-05-26",
+    "n.comp": 100,
+    "html": "~26 October 2023"
+   }
+  },
+  {
+   "name": "A day before the rule",
+   "in": {
+    "kind": "open",
+    "to": "bureau",
+    "out": "wait",
+    "cd": "2024-04-25"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~began"
+   }
+  },
+  {
+   "name": "Only the score",
+   "in": {
+    "kind": "score",
+    "to": "bureau",
+    "out": "wait",
+    "cd": "2026-10-01"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~score"
+   }
+  },
+  {
+   "name": "Corrected without a date",
+   "in": {
+    "kind": "open",
+    "to": "bureau",
+    "out": "fixed",
+    "cd": "2026-10-01"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date"
+   }
+  },
+  {
+   "name": "Waiting with a date",
+   "in": {
+    "kind": "open",
+    "to": "bureau",
+    "out": "wait",
+    "cd": "2026-10-01",
+    "fix": "2026-11-01"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose"
+   }
+  },
+  {
+   "name": "Loan not mine: fraud note",
+   "in": {
+    "kind": "notmine",
+    "to": "lender",
+    "out": "wait",
+    "cd": "2026-12-20"
+   },
+   "expect": {
+    "n.due": "2027-01-19",
+    "notes": "~1930"
+   }
+  }
+ ]
+}

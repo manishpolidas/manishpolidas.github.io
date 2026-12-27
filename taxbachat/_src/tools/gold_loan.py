@@ -81,7 +81,8 @@ def tools(ui):
               ("fd-break-or-loan-calculator", "Have an FD too? Break it or borrow on it"),
               ("debt-payoff-planner", "Several loans? See which to clear first"),
               ("gold-tax-calculator", "Selling the gold instead? The tax on it"),
-              ("loan-prepayment-charge-checker", "Asked to pay for closing the loan early? Check it", "en")],  # round-89 loan-prepayment-charge-checker
+              ("loan-prepayment-charge-checker", "Asked to pay for closing the loan early? Check it", "en"),  # round-89 loan-prepayment-charge-checker
+              ("credit-report-error-compensation", "Wrong entry in your credit report? Get it fixed")],  # round-89
         assume="The gold price stays where it is except in the “if gold falls” table. Payments are made on time. The lender’s own weighing, "
                "purity test and policy decide the real offer.",
         sections=[

@@ -13,6 +13,35 @@
 
   function add(g, key, amt) { var o = Object.assign({}, g); o[key] += amt; return o; }
 
+  // ---- BEGIN round-90: units to sell, and the check on the sale date
+  // How many of the units held fit in a gain of a: rounded down, to whole units if the holding is in whole units, else
+  // to 3 decimals as fund units are. Every unit is taken to carry the same gain.
+  function fit(p, a) {
+    if (a >= p.ug) return p.un;
+    var k = p.un % 1 ? 1000 : 1;
+    return Math.floor(p.un * a / p.ug * k + 1e-6) / k;
+  }
+  function qty(n) { return n.toLocaleString("en-IN", { maximumFractionDigits: 3 }); }
+  function unit(n) { return n === 1 ? " unit" : " units"; }
+
+  // The dates are the visitor's own: no trading day or holiday is worked out here.
+  function dateCheck(v) {
+    var ok = function (d) { return Q.valid(d) ? d : ""; }, s = ok(v.sdt), l = ok(v.ltd), t = ok(v.stl);
+    if (!s && !l && !t) return null;
+    var from = YEAR.slice(0, 4) + "-04-01", end = (+YEAR.slice(0, 4) + 1) + "-03-31";
+    var out = function (d) { return Q.before(d, from) || Q.before(end, d); };
+    if (l && out(l)) return { k: "check", t: "<b>Check the last trading day.</b> " + Q.words(l) + " is not in tax year " + YEAR + ", which ends on " + Q.words(end) + "." };
+    if (s && out(s)) return { k: Q.before(end, s) ? "late" : "check", t: "<b>" + (Q.before(end, s) ? "Too late for this year." : "Check the sale date.") + "</b> " + Q.words(s) + " is not in tax year " + YEAR + ", so a sale then does not use this year’s room." };
+    if (s && l && Q.before(l, s)) return { k: "late", t: "<b>Too late for this year.</b> You plan to sell on " + Q.words(s) + ", after the last trading day you typed, " + Q.words(l) + "." };
+    if (s && t && Q.before(t, s)) return { k: "check", t: "<b>Check the settlement date.</b> " + Q.words(t) + " is before the sale on " + Q.words(s) + "." };
+    if (t && Q.before(end, t)) return { k: "risk", t: "<b>Cutting it close.</b> This sale settles on " + Q.words(t) + ", after the tax year ends on " + Q.words(end) + ". Which year it counts in could be questioned, so an earlier sale is safer." };
+    if (s && l && s === l) return { k: "risk", t: "<b>Cutting it close.</b> " + Q.words(s) + " is the last trading day you typed. If the order fails, there is no second try this year, and it may settle after the year ends." };
+    if (s && l) return { k: "ok", t: "<b>Your date is in time.</b> " + Q.words(s) + " is before the last trading day you typed, " + Q.words(l) + "." + (t ? "" : " Check when it settles too.") };
+    if (s) return { k: "ask", t: "<b>Look up the last trading day.</b> Your date, " + Q.words(s) + ", is in tax year " + YEAR + ", but the market may be shut then. Type the last trading day from your exchange’s holiday list." };
+    return { k: "ask", t: "<b>Add the day you plan to sell</b> to check it" + (l ? " against " + Q.words(l) : "") + "." };
+  }
+  // ---- END round-90
+
   TB.tool({
     calc: function (v) {
       var rest = { g: { st111a: v.g_st || 0, stSlab: v.g_sto || 0, lt112a: v.g_lt || 0, lt112: v.g_lto || 0 }, bf: { stl: v.bf_st || 0, ltl: v.bf_lt || 0 } };
@@ -21,7 +50,7 @@
         if (!v._given["ug_" + r._i] || !r.ug) return;
         if (r.ug < 0) { losers++; return; }
         var kd = ORDER.indexOf(r.kd) >= 0 ? r.kd : "lt112a";
-        pos.push({ n: k + 1, name: (r.nm || "").trim() || "Holding " + (k + 1), b: kd, ug: r.ug, vl: r.vl || 0 });
+        pos.push({ n: k + 1, name: (r.nm || "").trim() || "Holding " + (k + 1), b: kd, ug: r.ug, vl: r.vl || 0, un: r.un > 0 ? +r.un : 0 });
       });
       var any = rest.g.st111a || rest.g.stSlab || rest.g.lt112a || rest.g.lt112 || rest.bf.stl || rest.bf.ltl;
       if (!v._given.inc && !any && !pos.length && !losers) return { empty: true };
@@ -69,10 +98,16 @@
         pos.filter(function (p) { return p.b === k; }).sort(function (x, y) { return y.ug - x.ug; }).forEach(function (p) {
           var a = room(cur, p.b, p.ug);
           if (a < 1) { left.push(p); return; }
+          var n = 0;   // round 90: with the units held typed, the gain is that of the units that fit
+          if (p.un) {
+            n = fit(p, a);
+            if (!n) { p.small = true; left.push(p); return; }
+            a = p.ug * n / p.un;
+          }
           var frac = a / p.ug, cost = p.vl * frac * pct;
           var later = p.b === "lt112a" || p.b === "lt112" ? a * Q.SP.ltcg112a * (1 + L.cess) : 0;
           cur = add(cur, p.b, a);
-          plan.push({ p: p, a: a, frac: frac, cost: cost, later: later });
+          plan.push({ p: p, a: a, frac: frac, cost: cost, later: later, n: n });
         });
       });
       var tax1 = taxOf(cur);
@@ -117,13 +152,15 @@
       if (plan.length || left.length) {
         var pr = [];
         plan.forEach(function (x) {
-          pr.push([TB.esc(x.p.name), "Sell to book " + T.money(x.a) + (x.frac < 0.995 ? " (about " + Math.round(x.frac * 100) + "% of the holding)" : " (all of it)"), x.a, x.cost]);
+          pr.push([TB.esc(x.p.name), (x.n ? "Sell " + qty(x.n) + " of " + qty(x.p.un) + unit(x.p.un) + " to book " : "Sell to book ") + T.money(x.a) + (x.frac < 0.995 ? " (about " + Math.round(x.frac * 100) + "% of the holding)" : " (all of it)"), x.a, x.cost]);
         });
-        left.forEach(function (p) { pr.push({ cls: "mu", cells: [TB.esc(p.name), "Leave: no tax-free room left for " + WHAT[p.b], 0, 0] }); });
+        left.forEach(function (p) { pr.push({ cls: "mu", cells: [TB.esc(p.name), p.small ? "Leave: the gain on one unit is more than the room left" : "Leave: no tax-free room left for " + WHAT[p.b], 0, 0] }); });
         ptable = { head: ["Holding", "What to do", "Gain booked tax-free", "Trading cost"], rows: pr };
       }
 
-      var hint = [];
+      var hint = [], dc = dateCheck(v), units = plan.some(function (x) { return x.n; });
+      if (dc && (dc.k === "late" || dc.k === "risk")) sub.push(dc.t);   // round 90: a warning goes under the headline
+      else if (dc) hint.push(dc.t);
       if (!res) hint.push("<b>Non-resident.</b> Sections 196(2), 197(2) and 198(3) let only a resident individual or HUF use the unused basic exemption against these gains, so your room is the free limit at most.");
       hint.push("<b>The kinds share one room.</b> The table shows each kind on its own; the basic exemption goes once, against the gains taxed at the highest rate first.");
       if (losers) hint.push("<b>Holdings with a loss are left out here.</b> Booking a loss is set off against your gains; the <a href=\"../tax-loss-harvesting-calculator/\">tax-loss harvesting calculator</a> works out which to book.");
@@ -135,17 +172,17 @@
         ["Free limit left", T.money(Q.EXEMPT) + " less long-term gains on listed shares and equity funds booked so far (section 198(2))", exLeft],
         ["Room found by TB.tax", "The largest long-term gain on shares and equity funds that adds no tax, with the rebate, surcharge and cess", R]
       ];
-      plan.forEach(function (x) { work.push(["Book " + TB.esc(x.p.name), "Up to the room left for " + WHAT[x.p.b], x.a]); });
+      plan.forEach(function (x) { work.push(["Book " + TB.esc(x.p.name), "Up to the room left for " + WHAT[x.p.b] + (x.n ? ": " + qty(x.n) + " of " + qty(x.p.un) + unit(x.p.un) + ", rounded down" : ""), x.a]); });
       work.push(["Extra tax after the plan", "", tax1 - tax0]);
 
       var csv = [["Holding", "What to do", "Gain booked tax-free", "Trading cost"]].concat(plan.map(function (x) {
-        return [x.p.name, "Sell " + Math.round(x.frac * 100) + "%", Math.round(x.a), Math.round(x.cost)]; }));
+        return [x.p.name, "Sell " + (x.n ? qty(x.n) + unit(x.n) : Math.round(x.frac * 100) + "%"), Math.round(x.a), Math.round(x.cost)]; }));
 
       return {
         verdict: verdict, sub: sub.join(" "), rows: rows, table: ptable || table, hint: hint.join("<br>"), work: work, csv: csv,
-        notes: ["Tax year " + YEAR + ". " + (ptable ? "Tax-free room by kind of gain: " + krows.map(function (r) { return r[0].toLowerCase() + " " + T.money(r[1]); }).join("; ") + ". " : "") + "Assumes your other income stays as entered."],
+        notes: ["Tax year " + YEAR + ". " + (ptable ? "Tax-free room by kind of gain: " + krows.map(function (r) { return r[0].toLowerCase() + " " + T.money(r[1]); }).join("; ") + ". " : "") + "Assumes your other income stays as entered."].concat(units ? ["The number to sell takes every unit to carry the same gain. A demat account or fund sells the oldest units first, and their gain can be larger: check it in the <a href=\"../demat-fifo-lot-picker/\">demat lot picker</a> before you sell."] : []),
         n: { room: R, exLeft: exLeft, shortLeft: shortLeft, basicGap: basicGap, roomSt: rooms.st111a, roomLto: rooms.lt112, roomSlab: rooms.stSlab,
-          booked: booked, cost: cost, later: later, after: after, plans: plan.length, left: left.length, losers: losers,
+          booked: booked, cost: cost, later: later, after: after, plans: plan.length, left: left.length, losers: losers, units: plan.length ? plan[0].n : 0, date: dc ? dc.k : "",
           tax0: tax0 - zero, tax1: tax1 - zero, extra: tax1 - tax0, why: why },
         share: "I can book " + T.money(booked || R) + " of gains tax-free this year."
       };

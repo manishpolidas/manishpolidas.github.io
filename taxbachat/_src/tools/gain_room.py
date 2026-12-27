@@ -82,6 +82,7 @@ def tools(ui):
     e_room = ex + e_short
     e_later = round(e_room * sp["ltcg112a"] * (1 + cess))
     e_frac = round(e_room / e_ug * 100, 2)
+    e_un = 1000                    # units she holds
     # The other end: other income near the rebate limit leaves no basic exemption, and the gains count towards it.
     r_inc = reb - 50000
     r_room = min(ex, reb - r_inc)
@@ -91,6 +92,8 @@ def tools(ui):
         + sel("kd_{i}", "What it is", KINDS, pick="lt112a")
         + fld("ug_{i}", "Gain on it now", "₹, what you would gain if you sold all of it today", "5,00,000")
         + fld("vl_{i}", "Its value now", "₹. Optional: used for the share to sell and the trading cost", "11,00,000")
+        # round 90: units to sell
+        + fld("un_{i}", "Units or shares you hold", "Optional: shows how many to sell", "1,000", dec=True)
     )
     form = (
         person(ui)
@@ -105,9 +108,16 @@ def tools(ui):
                 "Your broker’s or fund house’s capital gains statement shows these for the year so far.")
         + ui.rep("p", "Holdings with a gain you could sell", row, label="Holding", add="Add another holding", most=20,
                  note="Optional. Without them you see the room; with them, how much of each to sell.")
-        + ui.fs("Cost of trading", fld("cp", "Cost of selling and buying back, as a % of the value",
+        + ui.opt("Cost of trading", fld("cp", "Cost of selling and buying back, as a % of the value",
                                        "About 0.25% for shares at a discount broker. Mutual funds cost less.",
-                                       "0.25", dec=True, val="0.25"))
+                                       "0.25", dec=True, val="0.25"), "0.25% of the value unless you change it")
+        # round 90: dates the visitor reads off the exchange, broker or fund house; the page names no trading day itself
+        + ui.opt("Check your sale date",
+                 ui.date("sdt", "The day you plan to sell")
+                 + ui.date("ltd", f"Last trading day on or before {mar31}",
+                           "From your stock exchange’s holiday list. We don’t give this date: look it up.")
+                 + ui.date("stl", "Settlement date for that sale", "From your broker or fund house"),
+                 "Is there still time before the year ends?")
     )
 
     example = ui.table(
@@ -117,7 +127,7 @@ def tools(ui):
          ["Unused basic exemption", "Taken off the gains first (section 198(3))", _money(e_short)],
          ["Free limit on long-term gains", "Section 198(2)(a)", _money(ex)],
          ["Tax-free room", f"{_money(e_short)} + {_money(ex)}", _money(e_room)],
-         ["Sell", f"{_money(e_room)} of a {_money(e_ug)} gain", f"about {e_frac:g}% of the holding"],
+         ["Sell", f"{_money(e_room)} of a {_money(e_ug)} gain", f"about {e_frac:g}% of the holding: {e_un * e_room // e_ug:,} of her {e_un:,} units"],
          ["Saving later", f"{_money(e_room)} × {lt} plus cess, if the gain would have been taxed on a later sale",
           "up to " + _money(e_later)]])
 
@@ -132,7 +142,8 @@ def tools(ui):
               "tax-free before 31 March, often more than the yearly free limit.",
         keywords=["tax free gains", "gain harvesting", "ltcg harvesting", "basic exemption", "unused exemption",
                   "retiree", "senior citizen", "housewife", "low income", "1.25 lakh", "112a", "198", "196(2)",
-                  "book gains", "march", "rebate"],
+                  "book gains", "march", "rebate", "sell shares before 31 march to save tax", "how many units to sell",
+                  "last trading day"],
         h1="Tax-free gain room: how much gain you can book before 31 March",
         lede="If your other income is low, as it often is after retiring or for a family member at home, you can book "
              f"more than {exw} of gains in a year and still pay no tax. Enter your income and what you have booked so "
@@ -141,7 +152,7 @@ def tools(ui):
         script="t/gain-room.js", scripts=("t/eq-common.js",),
         rbar=True,
         example={"inc": str(e_inc), "regime": "new", "age": "67", "res": "res", "nm_1": "Index fund",
-                 "kd_1": "lt112a", "ug_1": str(e_ug), "vl_1": str(e_vl), "cp": "0.25"},
+                 "kd_1": "lt112a", "ug_1": str(e_ug), "vl_1": str(e_vl), "un_1": str(e_un), "cp": "0.25"},
         empty="Enter your other income to see your tax-free room.",
         assume=f"Tax year {C.TAX_YEAR}. Assumes your other income stays as entered, the holdings are investments and "
                "not stock-in-trade, and gains on listed shares and equity funds had securities transaction tax paid. "
@@ -189,6 +200,9 @@ def tools(ui):
             ("Before you sell", ui.bullets([
                 "<b>Sell a few trading days before 31 March.</b> Shares settle the next trading day, and a market "
                 "holiday can push the sale into the next tax year.",
+                "<b>Look up the last trading day.</b> 31 March can itself be a holiday. Your stock exchange’s holiday "
+                "list and your broker have the date; type it under “Check your sale date” and the page tells you if "
+                "your plan is too late.",
                 "<b>Buy back the next trading day, not the same day.</b> A sale and purchase of the same shares on "
                 "the same day can be netted as an intraday trade, which is not a capital gain.",
                 "<b>Count everything.</b> The free limit is for all long-term gains on listed shares and equity funds "

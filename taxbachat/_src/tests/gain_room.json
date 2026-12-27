@@ -40,6 +40,23 @@
      "expect": {"n.room": 0, "n.tax0": 9750, "n.why": "none", "verdict": "~No tax-free room left"}},
     {"name": "Slab-rate gains, new regime, other income 5,00,000: up to the 12,00,000 rebate limit, 7,00,000",
      "in": {"inc": 500000, "regime": "new"},
-     "expect": {"n.roomSlab": 700000, "n.room": 125000}}
+     "expect": {"n.roomSlab": 700000, "n.room": 125000}},
+  {"name": "Round 90: units: 2,75,000 of a 5,00,000 gain on 1,000 units = 550 units; the same figures as without units", "in": {"inc": 250000, "regime": "new", "age": 67, "kd_1": "lt112a", "ug_1": 500000, "vl_1": 1100000, "cp": 0.25, "un_1": 1000}, "expect": {"n.units": 550, "n.booked": 275000, "n.cost": 1512.5, "n.after": 0, "n.extra": 0, "table": "~Sell 550 of 1,000 units to book ₹2,75,000"}},
+  {"name": "Round 90: units round down: 777 x 55% = 427.35, so 427 units, gain 5,00,000 x 427 / 777 = 2,74,774.77; 225.23 of room left", "in": {"inc": 250000, "regime": "new", "age": 67, "kd_1": "lt112a", "ug_1": 500000, "vl_1": 1100000, "cp": 0.25, "un_1": 777}, "expect": {"n.units": 427, "n.booked": 274774.77, "n.after": 225.23, "n.extra": 0, "notes": "~oldest units first"}},
+  {"name": "Round 90: fund units with decimals round down at three places: 100.5 x 55% = 55.275", "in": {"inc": 250000, "regime": "new", "age": 67, "kd_1": "lt112a", "ug_1": 500000, "vl_1": 1100000, "cp": 0.25, "un_1": 100.5}, "expect": {"n.units": 55.275, "n.booked": 275000}},
+  {"name": "Round 90: the whole holding fits: gain 1,00,000, 40 units, all sold", "in": {"inc": 250000, "regime": "new", "kd_1": "lt112a", "ug_1": 100000, "un_1": 40}, "expect": {"n.units": 40, "n.booked": 100000, "n.after": 175000, "table": "~all of it"}},
+  {"name": "Round 90: one unit's gain (5,00,000) is over the room of 2,75,000: leave it", "in": {"inc": 250000, "regime": "new", "kd_1": "lt112a", "ug_1": 500000, "un_1": 1}, "expect": {"n.booked": 0, "n.left": 1, "table": "~the gain on one unit is more than the room left"}},
+  {"name": "Round 90: one unit exactly fills the room: 2 units with a gain of 5,50,000", "in": {"inc": 250000, "regime": "new", "kd_1": "lt112a", "ug_1": 550000, "un_1": 2}, "expect": {"n.units": 1, "n.booked": 275000, "n.after": 0}},
+  {"name": "Round 90: units blank or 0: no unit text, no date check", "in": {"inc": 250000, "regime": "new", "age": 67, "kd_1": "lt112a", "ug_1": 500000, "vl_1": 1100000, "cp": 0.25, "un_1": 0}, "expect": {"n.units": 0, "n.booked": 275000, "n.date": "", "table": "~Sell to book ₹2,75,000 (about 55% of the holding)"}},
+  {"name": "Round 90: no date typed but a last trading day: asks for the sale date", "in": {"inc": 250000, "regime": "new", "ltd": "2027-03-30"}, "expect": {"n.date": "ask"}},
+  {"name": "Round 90: sale the day before the last trading day typed: in time", "in": {"inc": 250000, "regime": "new", "sdt": "2027-03-29", "ltd": "2027-03-30"}, "expect": {"n.date": "ok", "hint": "~Your date is in time"}},
+  {"name": "Round 90: sale on the last trading day typed: close", "in": {"inc": 250000, "regime": "new", "sdt": "2027-03-30", "ltd": "2027-03-30"}, "expect": {"n.date": "risk", "sub": "~Cutting it close"}},
+  {"name": "Round 90: sale the day after the last trading day typed: too late", "in": {"inc": 250000, "regime": "new", "sdt": "2027-03-31", "ltd": "2027-03-30"}, "expect": {"n.date": "late", "sub": "~Too late for this year"}},
+  {"name": "Round 90: sale on 1 April 2027: the next tax year", "in": {"inc": 250000, "regime": "new", "sdt": "2027-04-01"}, "expect": {"n.date": "late", "sub": "~does not use this year’s room"}},
+  {"name": "Round 90: settles on 31 March: in time; on 1 April: close", "in": {"inc": 250000, "regime": "new", "sdt": "2027-03-29", "ltd": "2027-03-31", "stl": "2027-03-31"}, "expect": {"n.date": "ok"}},
+  {"name": "Round 90: settles on 1 April 2027: close", "in": {"inc": 250000, "regime": "new", "sdt": "2027-03-29", "ltd": "2027-03-31", "stl": "2027-04-01"}, "expect": {"n.date": "risk", "sub": "~settles on 1 Apr 2027"}},
+  {"name": "Round 90: settlement before the sale: check it", "in": {"inc": 250000, "regime": "new", "sdt": "2027-03-29", "stl": "2027-03-26"}, "expect": {"n.date": "check", "hint": "~Check the settlement date"}},
+  {"name": "Round 90: a last trading day in another year: check it", "in": {"inc": 250000, "regime": "new", "sdt": "2027-03-29", "ltd": "2026-03-30"}, "expect": {"n.date": "check"}},
+  {"name": "Round 90: sale date alone: asks for the last trading day, names none", "in": {"inc": 250000, "regime": "new", "sdt": "2027-03-29"}, "expect": {"n.date": "ask", "hint": "~Type the last trading day"}}
   ]
 }

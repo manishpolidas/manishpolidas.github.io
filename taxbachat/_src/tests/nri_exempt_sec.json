@@ -1,0 +1,29 @@
+{
+ "page": "nri-exempt-securities-checker/",
+ "fn": "nri-exempt-securities-checker",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing chosen", "in": {}, "expect": {"empty": true, "emptySub": "~Choose what you sold"}},
+  {"name": "Security only", "in": {"xs_what": "gdr"}, "expect": {"empty": true, "emptySub": "~Choose where"}},
+  {"name": "GDR offshore, non-resident to non-resident: (p)", "in": {"xs_what": "gdr", "xs_how": "out", "xs_cost": "100", "xs_got": "150"}, "expect": {"n.st": 1, "n.gain": 50, "sub": "~70(1)(p)"}},
+  {"name": "Rupee bond issued abroad, offshore: (q)", "in": {"xs_what": "rbo", "xs_how": "out"}, "expect": {"n.st": 1, "sub": "~70(1)(q)"}},
+  {"name": "Rupee bond issued in India, offshore: not (q)", "in": {"xs_what": "rbi", "xs_how": "out"}, "expect": {"n.st": 0, "sub": "~issued outside India"}},
+  {"name": "The same bond on an IFSC exchange: (r)(ii)", "in": {"xs_what": "rbi", "xs_how": "ifsc"}, "expect": {"n.st": 1, "sub": "~70(1)(r)"}},
+  {"name": "IFSC: the buyer's residence does not matter", "in": {"xs_what": "der", "xs_how": "ifsc", "xs_buy": "no"}, "expect": {"n.st": 1}},
+  {"name": "IFSC paid in rupees", "in": {"xs_what": "der", "xs_how": "ifsc", "xs_cur": "no"}, "expect": {"n.st": 0, "sub": "~foreign currency"}},
+  {"name": "IFSC, other security: depends on the notified list", "in": {"xs_what": "oth", "xs_how": "ifsc"}, "expect": {"n.st": 2, "n.ask": 1, "hint": "~notified list"}},
+  {"name": "IFSC, other security paid in rupees fails anyway", "in": {"xs_what": "oth", "xs_how": "ifsc", "xs_cur": "no"}, "expect": {"n.st": 0}},
+  {"name": "Government security on IFSC: only if notified", "in": {"xs_what": "gs", "xs_how": "ifsc"}, "expect": {"n.st": 2}},
+  {"name": "Government security offshore through an intermediary: (s)", "in": {"xs_what": "gs", "xs_how": "out"}, "expect": {"n.st": 1, "sub": "~70(1)(s)"}},
+  {"name": "Without the intermediary", "in": {"xs_what": "gs", "xs_how": "out", "xs_via": "no"}, "expect": {"n.st": 0, "n.fail": 1}},
+  {"name": "Buyer resident", "in": {"xs_what": "fcb", "xs_how": "out", "xs_buy": "no"}, "expect": {"n.st": 0}},
+  {"name": "Buyer not known", "in": {"xs_what": "fcb", "xs_how": "out", "xs_buy": "ns"}, "expect": {"n.st": 2, "next": "~buyer is a non-resident"}},
+  {"name": "Derivative offshore, not listed", "in": {"xs_what": "der", "xs_how": "out"}, "expect": {"n.st": 0}},
+  {"name": "Resident seller", "in": {"xs_who": "no", "xs_what": "gdr", "xs_how": "out"}, "expect": {"n.st": 0, "sub": "~resident of India"}},
+  {"name": "Sold in India", "in": {"xs_what": "rbo", "xs_how": "ind"}, "expect": {"n.st": 0, "notes": "~section 76"}},
+  {"name": "Redeemed rupee bond: 1,00,00,000 x (1 - 85/90) = 5,55,556 ignored; 2,00,000 counts", "in": {"xs_what": "rbo", "xs_how": "red", "xs_cost": "10000000", "xs_got": "10200000", "xs_r1": "90", "xs_r2": "85"}, "expect": {"n.st": 3, "n.fx": 555556, "n.gain": 200000, "sub": "~72(7)"}},
+  {"name": "Rupee fell: nothing to ignore", "in": {"xs_what": "rbi", "xs_how": "red", "xs_cost": "10000000", "xs_got": "10000000", "xs_r1": "85", "xs_r2": "90"}, "expect": {"n.st": 3, "n.fx": 0, "notes": "~did not rise"}},
+  {"name": "Redeemed foreign-currency bond: no help", "in": {"xs_what": "fcb", "xs_how": "red"}, "expect": {"n.st": 0}},
+  {"name": "Redeemed rupee bond, resident", "in": {"xs_who": "no", "xs_what": "rbo", "xs_how": "red"}, "expect": {"n.st": 0, "n.fx": 0}}
+ ]
+}

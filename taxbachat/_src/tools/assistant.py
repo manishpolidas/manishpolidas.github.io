@@ -2703,6 +2703,25 @@ Q("vrs-exempt-part-figure", "salary", "How much of my VRS or retrenchment compen
   kw="vrs voluntary retirement separation retrenchment layoff closure compensation 10(10b) 10(10c) 25f exempt taxable",
   s=["itd"], ck="2026-12-27")
 # ---- END round-73 vrs-exemption-calculator, retrenchment-compensation-calculator
+# ---- BEGIN round-78 resident-tax-residency-certificate-prep, nri-exempt-securities-checker (rule 75(3) and (4) of the Rules, 2026; sections 70(1)(p) to (s) and 72(7) of the 2025 Act, old 47 and 48)
+Q("indian-tax-residency-certificate", "nri", "A foreign bank asks me for an Indian tax residency certificate. How do I get one?",
+  "If you are resident in India, you apply to your Assessing Officer in Form 42 (long known as Form 10FA). Once satisfied, the "
+  "officer issues the certificate in Form 43 (rule 75 of the Income-tax Rules, 2026). Ask for every Indian tax year the bank's "
+  "period touches: a calendar year abroad touches two. The prep page works out the years and lists what to gather.",
+  tl=["resident-tax-residency-certificate-prep", "residential-status-calculator"],
+  alt=["indian tax residency certificate", "form 42 tax residency", "form 10fa", "form 10fb", "certificate of residence for resident indian",
+       "foreign bank wants proof of indian tax residence", "form 43 certificate of residence"],
+  kw="indian tax residency certificate resident form 42 43 10fa 10fb foreign bank broker proof", s=["itd"], ck="2026-12-27")
+Q("nri-ifsc-offshore-exempt-sale", "nri", "Is my IFSC or offshore bond sale taxable in India?",
+  "Often not, if you are a non-resident. Section 70(1) of the Income-tax Act, 2025 (old section 47) leaves out sales outside India to "
+  "another non-resident of foreign-currency bonds, depository receipts, rupee bonds issued abroad and, through a settlement "
+  "intermediary, government securities. It also leaves out listed kinds of security sold on an IFSC exchange for foreign "
+  "currency. When a rupee bond is redeemed, a gain from a stronger rupee is ignored (section 72(7)).",
+  tl=["nri-exempt-securities-checker", "nri-share-gain-currency-calculator"],
+  alt=["gift city capital gains nri", "ifsc exchange sale exempt", "masala bond capital gains", "gdr sale outside india tax",
+       "offshore bond sale tax india", "rupee denominated bond redemption gain", "47(viiab)"],
+  kw="ifsc gift city offshore bond gdr masala rupee denominated derivative non-resident exempt transfer 70 72", s=["itd"], ck="2026-12-27")
+# ---- END round-78 resident-tax-residency-certificate-prep, nri-exempt-securities-checker
 
 def _curly(x):
     if isinstance(x, str):

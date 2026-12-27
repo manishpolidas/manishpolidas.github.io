@@ -1,0 +1,19 @@
+{
+ "page": "resident-tax-residency-certificate-prep/",
+ "fn": "resident-tax-residency-certificate-prep",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the period"}},
+  {"name": "End before start", "in": {"rq_from": "2026-12-31", "rq_to": "2026-01-01"}, "expect": {"empty": true, "emptySub": "~on or after the start"}},
+  {"name": "Too long", "in": {"rq_from": "2006-04-01", "rq_to": "2026-04-01"}, "expect": {"empty": true, "emptySub": "~shorter period"}},
+  {"name": "Calendar 2026 touches 2025-26 and 2026-27; four papers missing", "in": {"rq_from": "2026-01-01", "rq_to": "2026-12-31"}, "expect": {"n.st": 2, "n.years": 2, "n.old": 1, "n.open": 1, "n.miss": 4, "verdict": "~2025-26 and 2026-27"}},
+  {"name": "31 March and 1 April are different tax years", "in": {"rq_from": "2026-03-31", "rq_to": "2026-04-01"}, "expect": {"n.years": 2}},
+  {"name": "One full tax year, all ready", "in": {"rq_from": "2026-04-01", "rq_to": "2027-03-31", "rq_ask": "yes", "rq_days": "yes", "rq_itr": "yes", "rq_adr": "yes"}, "expect": {"n.st": 1, "n.years": 1, "n.old": 0, "n.miss": 0, "sub": "~ready to apply"}},
+  {"name": "Company: no day count", "in": {"rq_typ": "co", "rq_from": "2026-04-01", "rq_to": "2027-03-31"}, "expect": {"n.miss": 3}},
+  {"name": "No PAN, status and treaty not sure: three more", "in": {"rq_pan": "no", "rq_res": "ns", "rq_dta": "ns", "rq_from": "2026-04-01", "rq_to": "2027-03-31"}, "expect": {"n.st": 2, "n.miss": 7, "next": "~Get a PAN"}},
+  {"name": "Not resident", "in": {"rq_res": "no", "rq_from": "2026-04-01", "rq_to": "2027-03-31"}, "expect": {"n.st": 0, "next": "~country you live in", "html": ""}},
+  {"name": "No treaty", "in": {"rq_dta": "no", "ctry_rq": "Examplia", "rq_from": "2026-04-01", "rq_to": "2027-03-31"}, "expect": {"n.st": 0, "verdict": "~Examplia"}},
+  {"name": "Country is escaped, sheet says it is not a form", "in": {"ctry_rq": "<img src=x>", "rq_from": "2026-04-01", "rq_to": "2027-03-31"}, "expect": {"n.st": 2, "html": "~&lt;img"}},
+  {"name": "Sheet heading", "in": {"rq_from": "2026-04-01", "rq_to": "2027-03-31"}, "expect": {"html": "~NOT A FORM, NOT A CERTIFICATE"}}
+ ]
+}

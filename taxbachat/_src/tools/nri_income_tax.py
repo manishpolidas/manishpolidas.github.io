@@ -103,7 +103,8 @@ def tools(ui):
         next=[("residential-status-calculator", "Check your residential status"),
               ("nri-special-regime-compare", "Investment income only? Compare the NRI special regime"),
               ("nri-need-i-file-on-investments", "Only interest, dividends or gains? See if you must file", "en"),  # round-77 nri-need-i-file-on-investments
-              ("nri-share-fund-tax-calculator", "NRI tax on shares and mutual funds")],
+              ("nri-share-fund-tax-calculator", "NRI tax on shares and mutual funds"),
+              ("nri-exempt-securities-checker", "Sold bonds or GDRs abroad or in GIFT City? Check if exempt", "en")], # round-78 nri-exempt-securities-checker
         sources=[ACT, FA, RULES], verified=VERIFIED,
     )
     return [t]

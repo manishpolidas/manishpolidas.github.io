@@ -164,7 +164,8 @@ def tools(ui):
         related=["nri-no-return-if-only-investment-income", "dtaa-relief-and-foreign-tax-credit", "carry-forward-losses"],
         next=[("nri-reinvest-within-six-months", "Reinvesting the sale price? The gain that escapes tax", "en"),  # round-77 nri-reinvest-within-six-months
               ("nri-share-fund-tax-calculator", "Work out the tax on your gains and the TDS refund"),
-              ("foreign-income-rupee-converter", "Which day’s TT rate for other foreign income")],
+              ("foreign-income-rupee-converter", "Which day’s TT rate for other foreign income"),
+              ("nri-exempt-securities-checker", "Sold abroad or in GIFT City? See if it is exempt", "en")], # round-78 nri-exempt-securities-checker
         sections=[
             ("When the gain is worked out in foreign currency", "<p>Section 72(6) of the Income-tax Act, 2025 (old "
              "section 48, first proviso) applies to a non-resident who sells shares in, or debentures of, an Indian "

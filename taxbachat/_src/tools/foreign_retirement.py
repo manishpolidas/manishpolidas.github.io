@@ -93,7 +93,8 @@ def tools(ui):
         related=["foreign-retirement-accounts-89a", "rnor-status-on-return", "dtaa-relief-and-foreign-tax-credit"],
         next=[("returning-nri-planner", "Plan your first three years back"),
               ("rnor-calculator", "How long will you be RNOR?"),
-              ("foreign-tax-credit-calculator", "Foreign tax credit when you withdraw")],
+              ("foreign-tax-credit-calculator", "Foreign tax credit when you withdraw"),
+              ("resident-tax-residency-certificate-prep", "Payer abroad wants proof you are tax resident here?", "en")], # round-78 resident-tax-residency-certificate-prep
         sources=[ACT, RULES], verified=VERIFIED,
     )
     return [t]

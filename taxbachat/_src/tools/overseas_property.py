@@ -148,7 +148,8 @@ def tools(ui):
               ("rnor-calculator", "Check whether you are RNOR this year"),
               ("schedule-fa-helper", "Report the property in Schedule FA"),
               ("foreign-income-rupee-converter", "Which exchange rate, and when Form 44 is due"),
-              ("capital-gains-exemption-calculator", "Plan the new house or bonds in detail")],
+              ("capital-gains-exemption-calculator", "Plan the new house or bonds in detail"),
+              ("resident-tax-residency-certificate-prep", "Tax office abroad wants proof you are tax resident here?", "en")], # round-78 resident-tax-residency-certificate-prep
         sections=[
             ("How it is worked out", steps([
                 ("Is it taxed in India at all?", "A resident and ordinarily resident person is taxed on income from "

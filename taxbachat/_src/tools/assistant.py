@@ -3757,6 +3757,198 @@ Q("offer-money-left", "salary", "Which job offer leaves more money after rent an
   alt=["bengaluru 18 lpa vs indore 14 lpa", "notice period buyout new employer", "joining bonus clawback", "salary compare after rent"],
   kw="offer city rent commute travel notice buyout clawback joining bonus pay back money left", s=["itd"], ck="2026-12-27")
 # ---- END round-87 in-hand-salary-calculator, compare-job-offers
+# ---- BEGIN round-88 Ask coverage (F1) and gold-tax-calculator (D48). Every fact is from the calculator's own page and its VERIFY.md row.
+_D88 = "2026-12-27"
+Q("jeweller-old-gold", "invest", "What will a jeweller pay me for old gold?",
+  "Usually the value of the gold inside the piece, less a deduction. Multiply the grams of gold, without stones, by the day’s price for pure gold and by the purity (22 carat is 22 parts in 24), "
+  "then take off the jeweller’s deduction. Each jeweller sets its own price. Selling or swapping old jewellery is a sale, so any gain is taxable.",
+  tl=["gold-tax-calculator", "gold-loan-calculator"], alt=["old gold exchange value", "purana sona bechne par kitna milega", "how much for my old jewellery", "jeweller deduction on old gold"],
+  kw="jeweller jewellery old gold exchange swap purity carat gram melting deduction", s=["itd"], ck=_D88)
+Q("crypto-tds-missing", "invest", "Is all the 1% TDS on my crypto sales in my tax statement?",
+  "Compare the exchange’s TDS report with Form 26AS, date by date, and check the PAN it holds for you. The payer deducts 1% of the sale value, even if you sold at a loss, and swaps "
+  "count too. No TDS is due while one payer’s total for the year is within ₹10,000 (₹50,000 for some individual payers). It is a credit: any excess comes back when you file.",
+  tl=["crypto-tds-credit-reconciler", "crypto-tax-calculator"], alt=["crypto tds not showing in 26as", "match crypto tds with 26as", "crypto exchange tds credit missing", "194s tds credit"],
+  kw="crypto 1 percent tds credit 26as exchange report match missing", s=["itd"], ck=_D88)
+Q("nri-tax-on-indian-income", "nri", "How much tax does an NRI pay on income in India?",
+  "Slab rates on Indian income, but without some benefits residents get: no section 156 rebate (old 87A), no higher exemption at 60 or 80, and no unused basic exemption against gains taxed at special rates. "
+  "TDS is often more than the real tax, so file a return to get the difference back. NRE interest is not taxed while you are a non-resident.",
+  tl=["nri-income-tax-calculator", "residential-status-calculator"], alt=["nri tax bill", "nri tax calculation on indian income", "nri refund of tds"],
+  kw="nri non-resident indian income tax work out refund slab", s=["itd"], ck=_D88)
+Q("pf-not-deposited", "salary", "My PF was cut from salary but is missing in my EPF passbook. What can I do?",
+  "Match each payslip with the passbook, month by month. A month with nothing followed by two credits usually means a late deposit. A month missing for good may not have been deposited, or went to "
+  "another member ID. Ask payroll for the challan details of that month. The page makes an evidence sheet and letters you can send.",
+  tl=["epf-passbook-reconciler", "salary-credit-reconciler"], alt=["employer not depositing pf", "pf deducted but not deposited", "epf passbook month missing", "company pf jama nahi kar rahi"],
+  kw="epf pf passbook employer deposit missing late short month payslip uan", s=["epfo"], ck=_D88)
+Q("tax-challan-mistake", "filing", "I paid income tax under the wrong year or head. How do I correct the challan?",
+  "The e-filing portal lets you correct the assessment year, the tax head and the type of payment, once for each challan, if the challan is not yet used. Check the current time limit on the portal. "
+  "The PAN is not on its list, so ask your Assessing Officer about that. If you paid twice, claim every challan in your return and the excess is refunded.",
+  tl=["wrong-tax-payment-fixer", "advance-tax-payment-log"], alt=["challan correction", "tax paid in wrong assessment year", "paid tax twice", "tax paid on wrong pan", "galat challan bhar diya"],
+  kw="challan correction wrong assessment year head minor pan paid twice double payment", s=["efile"], ck=_D88)
+Q("upi-credits-turnover", "biz", "Do all my UPI credits count as business turnover?",
+  "No. Customer payments and payment gateway settlements count, at the full amount billed. Family money, gifts, loans, refunds and transfers between your own accounts do not, but keep a note of who sent them and why. "
+  "Then compare your total sales with the GST registration and presumptive scheme limits.",
+  tl=["upi-turnover-checker", "gst-registration-checker"], alt=["is upi money counted as turnover", "upi transactions gst notice", "upi se aaya paisa turnover hai kya", "google pay business income limit"],
+  kw="upi credits turnover sales gst shop bank statement tag", s=["itd", "gst"], ck=_D88)
+Q("buy-office-laptop", "salary", "I am buying my office laptop from my employer. Is it taxed?",
+  "It can be. The taxable perk is what your employer paid, less wear and tear for each completed year of use, less what you pay. Wear and tear is 50% a year for computers and electronics and 20% for a car, both on the "
+  "reducing balance, and 10% of cost for other things (rule 15 of the Income-tax Rules, 2026). It is taxed as salary in both regimes.",
+  tl=["employer-asset-perquisite-calculator", "company-car-perquisite-calculator"], alt=["buy company laptop when leaving job", "employer sold asset to employee tax", "employer furniture at home perquisite", "purchase of old office laptop tax"],
+  kw="employer asset laptop furniture sold transfer employee perquisite wear and tear", s=["itd"], ck=_D88)
+Q("employer-pays-home-bills", "salary", "My employer pays my gardener, club or credit card bills. Is that taxed?",
+  "Usually yes, as salary: what your employer pays, less what you pay back. Club and card spending wholly for work is left out if details are kept and your employer certifies it. If the staff or the utility "
+  "connection is your employer’s, this site reads the rules as taxing you only if you are a director, hold 20% or more of the votes, or have a money salary over ₹4 lakh.",
+  tl=["household-perks-perquisite-calculator"], alt=["domestic servant perquisite", "club membership perquisite", "company credit card perquisite tax", "employer pays electricity gas water"],
+  kw="gardener watchman sweeper servant club credit card gas water employer pays perquisite", s=["itd"], ck=_D88)
+Q("keep-purchase-proof", "invest", "I just bought a flat, land or gold. Which papers should I keep for when I sell?",
+  "Keep proof of the price, the buying costs and every payment. The tax on a sale depends on your cost, and a cost you cannot prove may not be allowed. Note the stamp duty value too: buying well below it can be "
+  "taxed in the year you buy. Record it all now, while the papers are easy to get.",
+  tl=["future-sale-proof-file", "property-capital-gains-calculator"], alt=["documents to keep after buying property", "proof of cost for future sale", "bought a flat which bills to keep"],
+  kw="proof papers bills receipts keep bought flat land gold unlisted cost record future sale", s=["itd"], ck=_D88)
+Q("asset-into-stock", "biz", "I turned my land into stock of my business. When is it taxed?",
+  "In the year you sell the stock, not the year you convert it (section 67(6), old 45(2)). The gain up to the conversion date is a capital gain, on the market value that day less your cost. The rest is business income at your slab rates.",
+  tl=["stock-conversion-gain-calculator"], alt=["conversion of capital asset into stock in trade", "capital asset to stock-in-trade", "45(2) conversion", "plot converted to business stock"],
+  kw="convert conversion capital asset stock-in-trade investment inventory fair market value", s=["itd"], ck=_D88)
+Q("tds-rent-nri-owner", "nri", "My landlord is an NRI. How much TDS do I deduct on the rent?",
+  "In most cases 31.2% of every payment, with no minimum limit (section 393(2) of the Income-tax Act, 2025, old 195). The 2% rate for resident landlords does not apply. You need a TAN. Deposit it by the 7th of the next month (30 April for March) "
+  "and file Form 144 each quarter. The landlord can apply in Form 128 for a lower rate.",
+  tl=["rent-to-nri-landlord-tds-calculator"], alt=["tds on rent paid to nri", "nri landlord tds rate", "rent to nri owner tan required", "nri makaan malik ko rent tds"],
+  kw="nri landlord owner rent tds tenant 195 tan form 144 non-resident", s=["itd"], ck=_D88)
+Q("leaving-job-papers", "salary", "I am leaving my job. Which papers and tax steps should I take care of?",
+  "Before your last day, save your payslips, leave balance and exit letter, as the HR portal may close. Check the final settlement statement and that your PF account shows the exit date. If you join another company in the same tax "
+  "year, give it Form No. 122 with your old salary and TDS, so it deducts the right tax. Form No. 130 comes by 15 June after the year ends.",
+  tl=["job-exit-tax-desk", "full-and-final-settlement-calculator", "two-employers-tax-calculator"], alt=["resignation checklist documents", "job chodne se pehle kya karna hai", "what to collect before last working day", "form 122 after joining"],
+  kw="leaving resign quit exit last day papers checklist", s=["itd"], ck=_D88)
+Q("refund-kept-for-demand", "filing", "My refund was adjusted against an old tax demand. What can I do?",
+  "The department can set off a refund against a demand you still owe, after telling you in writing (section 438, old 245). Reply under Pending Actions on the e-filing portal within the time your intimation gives. If you don’t answer, the portal says the demand is "
+  "confirmed. If it is wrong, disagree with proof and ask for rectification of the old year. You can still do this after the refund is cut.",
+  tl=["refund-adjusted-against-demand"], alt=["refund adjusted with outstanding demand", "section 245 intimation", "outstanding demand response", "refund purane demand me kat gaya"],
+  kw="refund adjusted set off outstanding demand old year agree disagree 245 438", s=["itd", "efile"], ck=_D88)
+Q("fee-tax-aside", "biz", "How much of each freelance fee should I keep for tax and GST?",
+  "Work out the extra tax your fees add for the year, divide it by the year’s fees, and keep that share of each fee, less any TDS the client cut. If you are registered for GST, keep all the GST you charged. A flat 30% is often too much for people on the "
+  "50% scheme. The page does this fee by fee.",
+  tl=["freelancer-tax-set-aside", "freelancer-tax-calculator"], alt=["keep aside money for tax from each payment", "save for tax from client payment"],
+  kw="freelancer set aside keep share fee gst", s=["itd"], ck=_D88)
+Q("name-differs-pan-aadhaar", "filing", "My name is different on PAN and Aadhaar. Which one do I fix?",
+  "Either: the e-filing portal says to correct your details in PAN or Aadhaar so that both match. We suggest fixing the one that differs from most of your other records. PAN is corrected through Protean or UTIITSL, and Aadhaar through UIDAI. "
+  "Then match your bank, EPF and Form 16.",
+  tl=["name-mismatch-checker", "pan-aadhaar-link-guide"], alt=["pan aadhaar name mismatch", "name spelling different in pan", "date of birth mismatch pan aadhaar", "pan me naam galat hai"],
+  kw="name spelling date of birth mismatch pan aadhaar epf bank correct", s=["efile"], ck=_D88)
+Q("before-big-purchase", "filing", "What should I check before a big purchase like a car, gold or a foreign trip?",
+  "Four things: TCS added to the bill, whether you must give your PAN, whether you can pay in cash, and whether the deal is reported to the department. A car, a foreign tour and money sent abroad can carry TCS; gold and a house do not. "
+  "TCS is not an extra tax: you claim it back in your return.",
+  tl=["before-you-pay-checker", "tcs-calculator"], alt=["pan needed for big purchase", "tax rules before buying a car or gold", "is my purchase reported to income tax"],
+  kw="big purchase buy car gold trip house tcs pan cash reported", s=["itd"], ck=_D88)
+Q("creator-tax", "biz", "How is YouTube or Instagram income taxed?",
+  "Ad revenue, brand fees and affiliate income are taken as business income, even when paid from abroad. The value of free products and trips counts too. You can deduct running costs and depreciation on gear, and claim credit for tax withheld abroad with Form No. 44. "
+  "Content creation is not on the list of professions for the 50% scheme.",
+  tl=["creator-tax-kit", "freelancer-tax-calculator"], alt=["youtube income tax", "youtuber tax", "instagram influencer tax", "adsense income tax", "tax on brand deals free products", "youtube ki kamai par tax"],
+  kw="youtube youtuber instagram influencer creator blogger streamer adsense brand affiliate free products", s=["itd"], ck=_D88)
+Q("make-freelance-invoice", "biz", "How do I make an invoice for my freelance work?",
+  "Show your name, address and PAN, the client’s details, a number, the date, each item and the total. If you are registered for GST, add your GSTIN and the tax: CGST and SGST when the place of supply is your own state, else IGST. If you are not registered, you "
+  "cannot charge GST. Check the format with your accountant before you rely on it for GST.",
+  tl=["freelancer-invoice-maker", "gst-calculator"], alt=["freelancer invoice format", "invoice maker", "bill kaise banaye freelancer", "invoice without gst number"],
+  kw="invoice bill make format freelancer client gstin cgst sgst igst unpaid", s=["gst"], ck=_D88)
+Q("prove-rent-hra", "salary", "What proof do I need for the rent behind my HRA claim?",
+  "A rent agreement, bank or UPI payments to the landlord, and signed rent receipts, above all for months paid in cash. You also give the landlord’s PAN once the year’s rent is over ₹1 lakh. Match the rent with your bank statement month by month, so you find gaps before "
+  "your employer asks. Your employer decides what it accepts.",
+  tl=["hra-proof-reconciler", "rent-receipt-generator"], alt=["hra proof documents", "rent paid in cash hra proof", "hra bank statement proof", "hra ke liye kya proof chahiye"],
+  kw="hra rent proof documents bank statement cash receipts agreement gaps", s=["itd"], ck=_D88)
+Q("remit-many-banks", "filing", "I sent money abroad through two banks. How is TCS counted?",
+  "TCS applies to the part above ₹10 lakh in the tax year. The Act does not say clearly whether that limit is per bank or across all your banks, and we have not confirmed it. The tracker counts it across all banks and also shows each bank alone. What was collected "
+  "is yours to claim in your return.",
+  tl=["lrs-tcs-tracker", "tcs-calculator"], alt=["tcs limit per bank or total", "bank charged wrong tcs", "track foreign remittances tcs"],
+  kw="two banks several remittances running total tcs abroad per bank wrong", s=["itd"], ck=_D88)
+Q("large-credit-note", "family", "A large sum came into my account. Is it taxed, and what should I record?",
+  "It depends on what it is. Money from a relative, at your own marriage, or under a will is not taxed. Gifts from others are taxed in full once they total more than ₹50,000 in the year. A loan is not a gift. Note who sent it, when and why, and keep the bank statement, "
+  "as you may be asked years later.",
+  tl=["money-arrived-note", "gift-tax-calculator"], alt=["large amount credited in bank account tax", "big money received from family what to record", "account me bada paisa aaya tax"],
+  kw="large sum credited received account record note source family will loan claim", s=["itd"], ck=_D88)
+Q("sort-bank-statement", "filing", "How do I find the tax entries in my bank statement?",
+  "Download the statement for 1 April to 31 March as a CSV and look for interest, dividends, rent, tax refunds, large cash deposits and insurance premiums. The sifter tags these lines for you to check. The file is read in your browser and never uploaded. "
+  "Then match the totals with your AIS and Form 26AS.",
+  tl=["bank-statement-tax-sifter", "ais-matcher"], alt=["bank statement csv for itr", "read bank statement for tax", "find interest in bank statement"],
+  kw="bank statement csv sort tag lines entries", s=["efile"], ck=_D88)
+Q("asset-block-depreciation", "biz", "How do I work out depreciation on my business assets?",
+  "Group assets of one kind into a block. Take its opening value, add purchases, subtract sales and apply the block’s rate. An asset bought in the year and used under 180 days gets half the rate. If a block is sold out, there is no depreciation: the difference is a short-term gain or loss.",
+  tl=["depreciation-block-calculator"], alt=["block of assets depreciation", "written down value calculation", "depreciation chart"],
+  kw="depreciation block assets written down value wdv register rate opening closing", s=["itd"], ck=_D88)
+Q("hide-details-id-proof", "misc", "How do I share my PAN card or payslip safely?",
+  "Hide what the other side does not need, and stamp the copy with who it is for and the date. For a rental or loan, they rarely need your bank account, PF or UAN numbers. Often the last four digits are enough. The page works on a photo in your browser and uploads nothing. "
+  "A watermark makes misuse harder, not impossible.",
+  tl=["document-redactor", "pan-quoting-checker"], alt=["mask pan card photo", "watermark on pan card copy", "hide account number on payslip", "redact form 16"],
+  kw="hide mask black out redact watermark photo copy share safely pan card payslip", s=["itd"], ck=_D88)
+Q("salary-credit-differs", "salary", "Why is my bank salary different from my payslip or Form 16?",
+  "Often it is timing: pay arrived a day or two early or late, or March pay came in April. More in the bank can be arrears, a bonus or a reimbursement. Less can be a loan or advance recovered. Form 16 can also be higher because of perks taxed but not paid in cash. "
+  "If a gap stays, ask payroll for that month’s working.",
+  tl=["salary-credit-reconciler", "payslip-xray"], alt=["salary credited less than payslip", "bank salary not matching form 16", "salary slip aur bank me farak"],
+  kw="salary credited bank payslip different gap match less more", s=["itd"], ck=_D88)
+Q("aop-tax", "biz", "How is a joint venture or association of persons (AOP) taxed?",
+  "It pays tax itself. If the members’ shares are not fixed, it pays the maximum marginal rate on all its income. If they are fixed, it pays that rate when any member’s own income is above the amount not taxed for them; otherwise it pays slab rates. "
+  "A member pays no tax on the share, unless the AOP owed none (sections 309 to 311).",
+  tl=["aop-boi-member-tax-calculator"], alt=["aop tax rate", "body of individuals tax", "boi tax", "joint venture tax india", "member share from aop taxable"],
+  kw="aop boi association of persons body of individuals joint venture member share maximum marginal rate", s=["itd"], ck=_D88)
+Q("keyman-policy-money", "biz", "Is money from a keyman insurance policy taxable?",
+  "Yes. It is never exempt as life insurance money, even after the policy is assigned to someone else. For the business it is business income, for the employee or director it is salary, and for anyone else it is income from other sources. The insurer may cut 2% TDS on the income part when the payout is above ₹1 lakh.",
+  tl=["keyman-policy-receipt-tax-checker"], alt=["keyman insurance maturity tax", "keyman policy assigned to director", "key man insurance taxable"],
+  kw="keyman key man policy insurance director assigned maturity business", s=["itd"], ck=_D88)
+Q("erase-saved-figures", "misc", "What does TaxBachat save about me, and how do I erase it?",
+  "Some calculators keep your figures in this browser so you don’t type them again. There is no account and no server copy. The page lists every item and lets you export it, move it to another device, or erase one or all. Keep an exported file private: it can hold your salary and names.",
+  tl=["my-saved-data"], alt=["delete my data taxbachat", "is my data stored", "clear saved figures", "does this site store my salary"],
+  kw="saved data privacy erase delete clear export browser storage taxbachat", s=["itd"], ck=_D88)
+Q("ais-entry-not-mine", "filing", "My AIS shows an entry that is not mine. What should I do?",
+  "Open the AIS on the e-filing portal, click Optional beside that entry, pick the feedback that fits and keep the receipt. It may be a duplicate, another year, a joint holder’s entry or a wrong value. If you never dealt with the reporter, write to ask what papers "
+  "they hold: it may be a wrongly typed PAN, or someone misusing yours.",
+  tl=["strange-entry-on-my-pan", "ais-matcher"], alt=["unknown transaction in ais", "wrong entry in ais", "someone used my pan", "pan misuse", "ais feedback kaise de"],
+  kw="ais wrong unknown entry feedback pan misuse duplicate joint holder not mine", s=["efile"], ck=_D88)
+Q("tds-paper-due", "filing", "When should I get my TDS certificates, and what if one is late?",
+  "Form No. 130 for salary (it replaces Form 16) is due by 15 June after the tax year. Form No. 131 for other TDS and Form No. 133 for TCS come each quarter: by 15 August, 15 November, 15 February and 15 June. If one is late, ask the deductor. You can still file with the TDS shown in Form 26AS.",
+  tl=["tds-certificate-tracker", "missing-tds-chaser"], alt=["bank not giving tds certificate", "form 130 kab milega", "tds certificate not received"],
+  kw="certificate receive overdue late form 131 133 tcs quarter bank employer request", s=["itd"], ck=_D88)
+Q("shrink-proof-files", "misc", "My proof file is too large to upload. How do I make it smaller?",
+  "Add photos of your receipts to the page, pick how small, and download one PDF with a page for each photo. It works in your browser and uploads nothing. It cannot shrink a PDF you already have. Check that every amount, date and signature is still readable before you upload.",
+  tl=["proof-file-shrinker", "document-redactor"], alt=["reduce pdf size for upload", "file too large investment proof portal", "compress rent receipts", "photo to pdf small size"],
+  kw="shrink compress reduce file size pdf photo upload large", s=["itd"], ck=_D88)
+Q("tax-differs-colleague", "regime", "Why do I pay more tax than a colleague on the same salary?",
+  "Common reasons: one of you is in the old regime with large deductions, one employer pays into NPS and the other does not, or interest, rent or gains push one past a rebate or surcharge line. Age matters only in the old regime. Different TDS is not always different tax. Enter both sets of figures to see what explains the gap.",
+  tl=["why-is-my-tax-different", "payslip-xray"], alt=["why is my tax higher than my friend", "same salary different tax", "why did my tax go up this year", "mera tax zyada kyon hai"],
+  kw="different more colleague friend same salary compare gap", s=["itd"], ck=_D88)
+Q("marketplace-seller-tds", "biz", "How much TDS does an online marketplace cut from my sales?",
+  "0.1% of your gross sales through it (section 393(1), old 194-O). An individual or HUF who has given a PAN or Aadhaar has none if the year’s gross sales through that marketplace stay within ₹5 lakh. Without a PAN or Aadhaar it is 5%. Match it with your AIS each month "
+  "and claim what is shown.",
+  tl=["ecommerce-seller-tds-reconciler"], alt=["amazon flipkart seller tds", "194o tds", "e-commerce seller tds mismatch", "online sales tds in ais"],
+  kw="marketplace online seller ecommerce amazon flipkart meesho tds gross sales operator", s=["itd"], ck=_D88)
+Q("tds-paying-contractor", "filing", "I am paying a contractor over ₹50 lakh to build my house. Do I deduct TDS?",
+  "Yes, 2% on the whole amount once your payments to one contractor, professional or broker pass ₹50 lakh in a tax year (section 393(1), old 194M). It covers personal payments too, unless your business already falls under the usual TDS rules. No TAN is needed: "
+  "use Form 141 within 30 days from the end of the month in which you deduct.",
+  tl=["tds-on-large-payments-by-individuals"], alt=["194m tds", "tds on house construction contractor", "tds on interior designer payment by individual", "ghar banwane par contractor ka tds"],
+  kw="contractor builder architect interior designer broker individual huf 50 lakh construction 194m form 141", s=["itd"], ck=_D88)
+Q("tonnage-tax", "biz", "What is tonnage tax for a shipping company?",
+  "An Indian shipping company can choose to be taxed on a notional income, worked out from each ship’s net tonnage and the days it ran, instead of its actual shipping profit. A qualifying ship is 15 net tonnage or more with a valid certificate. The option lasts 10 years once approved, "
+  "so take a chartered accountant’s advice first.",
+  tl=["tonnage-tax-calculator"], alt=["tonnage tax scheme", "shipping company tax", "tonnage income calculation"],
+  kw="tonnage ship shipping vessel company net tonnage qualifying", s=["itd"], ck=_D88)
+Q("family-tax-papers", "family", "What should my family know about my tax papers and accounts?",
+  "Where your PAN card and papers are kept, who knows where the e-filing login is, your banks, insurers and nominees, and who your CA is. Write down places and names only, never passwords, PINs or full account numbers. After a death, a legal heir needs these to file the last return "
+  "and claim refunds. Print one page for each person.",
+  tl=["family-emergency-tax-file", "family-money-talk-sheet"], alt=["emergency file for family", "list of accounts for family after death", "talk to parents about money", "parivar ko kya batana chahiye paisa"],
+  kw="family emergency file papers where kept nominee login talk parents conversation list", s=["efile"], ck=_D88)
+Q("find-forgotten-money", "family", "How do I find a parent’s forgotten deposits, PF or shares?",
+  "Look through old bank statements, cheque books and tax returns. The AIS and Form 26AS list who paid interest or dividends on that PAN. Ask old employers for the PF account or UAN. Then ask each bank, company, insurer or fund what papers it needs. What you inherit is not your income, but "
+  "interest earned after the death is taxable.",
+  tl=["unclaimed-money-checklist", "inherited-gifted-asset-cost-finder"], alt=["unclaimed deposits of father", "unclaimed shares dividend iepf", "find old bank account of deceased parent", "purana bank account kaise dhunde"],
+  kw="unclaimed forgotten old deposit pf shares dividend insurance deceased find lost", s=["itd"], ck=_D88)
+# Calculators whose question an answer above already covers: linked from that answer, not given a second one.
+_TL88 = {
+    "foreign-retirement-89a": ["foreign-retirement-account-relief"], "cooperative-society-80p": ["co-operative-society-tax-calculator"],
+    "plantations": ["development-deposit-deduction-calculator"], "royalty": ["royalty-deduction-calculator"], "slump-sale": ["slump-sale-calculator"],
+    "joint-development": ["joint-development-agreement-calculator"], "compensation-interest": ["compulsory-acquisition-compensation-calculator"],
+    "acquisition-reinvest-time": ["compulsory-acquisition-compensation-calculator"], "tax-free-receipts": ["exempt-receipt-finder", "agniveer-tax-calculator"],
+    "before-march": ["year-end-31-march-planner"], "investment-proofs": ["proof-gap-rescue"],
+}
+for _q in _QA:
+    _q["tl"] += [s for s in _TL88.pop(_q["id"], []) if s not in _q["tl"]]
+assert not _TL88, f"assistant: no such answers {sorted(_TL88)}"
+# ---- END round-88 Ask coverage (F1) and gold-tax-calculator (D48)
 
 def _curly(x):
     if isinstance(x, str):

@@ -1,24 +1,24 @@
 {
  "files": {
-  "ask/index.html": {
-   "raw": 282624,
-   "gz": 92160
-  },
   "calculators/index.html": {
-   "raw": 406528,
-   "gz": 115712
+   "raw": 414720,
+   "gz": 117760
   },
   "index.html": {
    "raw": 366592,
    "gz": 71680
+  },
+  "ask/index.html": {
+   "raw": 287744,
+   "gz": 93184
   },
   "tax-saving-plan/index.html": {
    "raw": 195584,
    "gz": 56320
   },
   "whats-new/index.html": {
-   "raw": 160768,
-   "gz": 47104
+   "raw": 162816,
+   "gz": 48128
   },
   "hi/income-heads-finder/index.html": {
    "raw": 142336,
@@ -225,12 +225,12 @@
    "gz": 28672
   },
   "assets/t/ask-core.js": {
-   "raw": 57344,
+   "raw": 58368,
    "gz": 20480
   },
   "assets/t/ask-index.js": {
-   "raw": 304128,
-   "gz": 91136
+   "raw": 309248,
+   "gz": 92160
   },
   "assets/t/my-core.js": {
    "raw": 57344,
@@ -302,13 +302,13 @@
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 752640,
-   "gz": 239616,
+   "raw": 762880,
+   "gz": 243712,
    "why": "Ask TaxBachat: every question and answer once as readable HTML in the page, the rest of the search data (break index, other wordings, links) in ask-index.js, cached; the answers are the page"
   },
   "calculators/": {
-   "raw": 470016,
-   "gz": 137216,
+   "raw": 478208,
+   "gz": 139264,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
   "hi/additional-depreciation-on-new-machinery/": {
@@ -617,7 +617,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/itr-filing-guide/": {
-   "raw": 1047552,
+   "raw": 1049600,
    "gz": 253952,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -878,7 +878,7 @@
   },
   "hi/refund-estimator/": {
    "raw": 995328,
-   "gz": 235520,
+   "gz": 236544,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/regime-breakeven-finder/": {
@@ -1157,7 +1157,7 @@
    "why": "every break with an amount (tb-data b, about 65 KB) and the search list (about 53 KB); the plan is worked out in the browser"
   },
   "whats-new/": {
-   "raw": 217088,
+   "raw": 219136,
    "gz": 66560,
    "why": "set by --update: say why this page is heavier than its class"
   }

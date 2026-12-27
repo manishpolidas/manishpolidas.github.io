@@ -4,7 +4,74 @@
   var T = TB.T, P = TB.prop, M = P.M;
   var CAP54 = 1e8, CAP54EC = 5e6, TWO = 2e7;
 
+  // ---- BEGIN round-92 E32: the ways open for what was sold and when, with last dates, shown above the money fields.
+  // exemptWays(v, today) is pure and separate from calc, so no result changes. Sections 82(1), (2), (7); 83(1), (2);
+  // 85(1), (2); 86(1), (2), (5), (8), (10), Gazette pages 126 to 131. v.asset, v.sdate, v.owned, v.gain, v.net.
+  P.exemptWays = function (v, today) {
+    if (!P.valid(v.sdate)) return null;
+    var s = v.sdate, a = v.asset, G = P.pos(v.gain), N = P.pos(v.net), neu = s >= "2026-04-01", ways = [];
+    var sec = function (o, n) { return neu ? "section " + n + ", old " + o : "section " + o + ", now " + n; };
+    var closed = a !== "house" && v.owned === "2";
+    if (a !== "other") ways.push({ k: "bonds", name: "Bonds such as REC", sec: sec("54EC", "85"), last: P.addMonths(s, 6), cover: G && G <= CAP54EC ? G : 0,
+      need: G > CAP54EC ? "At most " + M(CAP54EC) + " counts, so the rest of the gain needs another way" : "To cover the whole gain, put in all of it. At most " + M(CAP54EC) + " counts" });
+    if (a === "agri") ways.push({ k: "farm", name: "More farmland", sec: sec("54B", "83"), last: P.addMonths(s, 24), cover: G,
+      need: "To cover the whole gain, put in all of it. Only if you or a parent farmed the land you sold for the 2 years before the sale" });
+    if (!closed) ways.push({ k: "house", name: "A house in India", sec: a === "house" ? sec("54", "82") : sec("54F", "86"),
+      from: P.addMonths(s, -12), last: P.addMonths(s, 24), build: P.addMonths(s, 36),
+      cover: a === "house" ? (G <= CAP54 ? G : 0) : (G && N && N <= CAP54 ? N : 0),
+      need: "To cover the whole gain, put in " + (a === "house" ? "all of it" : "the whole net sale price, not only the gain") + ". At most " + M(CAP54) + " counts" });
+    ways.forEach(function (w) { w.open = today <= (w.build || w.last); w.buyOpen = today <= w.last; });
+    ways.sort(function (x, y) { return x.last < y.last ? -1 : x.last > y.last ? 1 : 0; });
+    var cgas = ways.some(function (w) { return w.k !== "bonds"; }) ? { last: (P.fy(s) + 1) + "-07-31" } : null;
+    if (cgas) cgas.open = today <= cgas.last;
+    var open = ways.filter(function (w) { return w.open; }), fit = open.filter(function (w) { return w.cover; }), least = null;
+    if (fit.length) {
+      var m = Math.min.apply(null, fit.map(function (w) { return w.cover; }));
+      // A house under 54F needs the net sale price, never less than the gain, so leaving it out while N is blank is safe.
+      least = { amount: m, ways: fit.filter(function (w) { return w.cover === m; }) };
+    }
+    return { ways: ways, open: open, cgas: cgas, least: least, closed: closed, a: a };
+  };
+  // The panel's lines: [bold part, the rest].
+  P.exemptLines = function (v, today) {
+    var R = P.exemptWays(v, today);
+    if (!R) return { head: "Enter the sale date to see which ways are open to you, with last dates.", items: [], foot: "" };
+    var items = R.ways.map(function (w) {
+      var d;
+      if (w.k === "house") {
+        d = w.buyOpen ? "buy by " + P.day(w.last) + ", or finish building by " + P.day(w.build) + ". One bought on or after " + P.day(w.from) + " counts too"
+          : w.open ? "the last date to buy, " + P.day(w.last) + ", has passed. Finish building one by " + P.day(w.build)
+            : "last dates passed: " + P.day(w.last) + " to buy, " + P.day(w.build) + " to build";
+      } else d = w.open ? "buy by " + P.day(w.last) : "last date passed: " + P.day(w.last);
+      return [w.name + " (" + w.sec + ")", d + "." + (w.open ? " " + w.need + "." : "")];
+    });
+    if (R.cgas) items.push(["Capital Gains Account, for money not yet spent on " + (R.a === "agri" ? (R.closed ? "farmland" : "a house or farmland") : "a house"),
+      R.cgas.open ? "deposit it before you file your return, and by the return’s due date: " + P.day(R.cgas.last) + " for most people, later for some businesses."
+        : "the usual last date, " + P.day(R.cgas.last) + ", has passed. It is later only if your own return’s due date was later."]);
+    if (R.closed) items.push(["A house is not open to you", "you own two or more other houses (" + (v.sdate >= "2026-04-01" ? "section 86, old 54F" : "section 54F, now 86") + ")."]);
+    var next = R.open.map(function (w) { return { d: w.buyOpen ? w.last : w.build, w: w }; }).sort(function (x, y) { return x.d < y.d ? -1 : x.d > y.d ? 1 : 0; })[0];
+    var head = !next ? "No way is still open for money you have not yet put in." : "First last date still ahead: " + P.day(next.d) + ", for " + ({ bonds: "bonds", farm: "farmland", house: "a house" })[next.w.k] + ".";
+    var foot = R.least ? "Least money that covers the whole gain: " + M(R.least.amount) + ", in " + R.least.ways.map(function (w) { return ({ bonds: "bonds", farm: "farmland", house: "a house" })[w.k]; }).join(" or ") + "." : "";
+    return { head: head, items: items, foot: foot };
+  };
+  // Show only the fields that matter for what was sold. A bonds figure from an old link stays in view, as the result mentions it.
+  var FOR = { newagri: function (v) { return v.asset === "agri"; }, two: function (v) { return v.asset === "house"; },
+    owned: function (v) { return v.asset !== "house"; }, net: function (v) { return v.asset !== "house"; },
+    bonds: function (v) { return v.asset !== "other" || v.bonds > 0; } };
+  function paint(v) {
+    Object.keys(FOR).forEach(function (k) { var e = document.getElementById(k); if (e) e.closest(".fld").hidden = !FOR[k](v); });
+    var box = document.getElementById("exways"); if (!box) return;
+    var L = P.exemptLines(v, TB.todayIST()), add = function (tag, text, to) { var e = document.createElement(tag); e.textContent = text; to.appendChild(e); return e; };
+    var key = JSON.stringify(L); if (box.getAttribute("data-k") === key) return;   // unchanged: do not read it out again
+    box.setAttribute("data-k", key); box.textContent = "";
+    add("b", L.head, add("p", "", box));
+    if (L.items.length) { var ul = add("ul", "", box); ul.className = "bullets"; L.items.forEach(function (x) { var li = add("li", "", ul); add("b", x[0] + ": ", li); li.appendChild(document.createTextNode(x[1])); }); }
+    if (L.foot) add("p", L.foot, box);
+  }
+  // ---- END round-92 E32
+
   P.add("capital-gains-exemption-calculator", {
+    render: function (r, v) { paint(v); },   // round-92 E32
     calc: function (v) {
       var G = v.gain || 0;
       if (G <= 0) return { empty: true, emptySub: "Enter your long-term capital gain to plan how to save the tax on it." };
@@ -13,9 +80,17 @@
       var fy = hasSale ? P.fy(v.sdate) : 2026;
       var year = P.yearName(Math.min(2026, Math.max(2023, fy)));
       var house = asset === "house", land = asset === "land", agri = asset === "agri", other = asset === "other";
-      var invHouse = (v.newhouse || 0) + (v.cgas || 0);
-      var invAgri = (v.newagri || 0) + (v.cgas || 0);
       var rows = [], work = [], notes = [], left = G, total = 0;
+      // Farmland: one Capital Gains Account deposit counts once. It goes to farmland first (54B saves rupee for rupee, 54F
+      // only a share), up to the gain that the house and farmland already bought leave open; the rest goes to the house.
+      var dep = v.cgas || 0, depAgri = 0;
+      if (agri && dep) {
+        var got54f = (v.owned || "0") !== "2" && N > 0 ? G * Math.min(v.newhouse || 0, CAP54, N) / N : 0;
+        depAgri = Math.min(dep, Math.max(0, Math.ceil(G - got54f - (v.newagri || 0))));
+        notes.push("Your Capital Gains Account deposit is counted once: " + M(depAgri) + " for farmland" + (dep > depAgri ? " and " + M(dep - depAgri) + " for a house" : "") + ". It must be spent on what you deposited it for.");
+      }
+      var invHouse = (v.newhouse || 0) + dep - depAgri;
+      var invAgri = (v.newagri || 0) + depAgri;
       var tbl = [];
 
       // Section 54: a house sold, another house bought or built.

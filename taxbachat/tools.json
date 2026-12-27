@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 477,
+ "count": 485,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -4849,6 +4849,37 @@
    "empty": "Enter the rent and each owner’s share to see what each one reports."
   },
   {
+   "slug": "education-loan-emi-calculator",
+   "name": "Education loan EMI after the course",
+   "group": "money",
+   "blurb": "See what you will owe when your course ends and EMIs begin, the EMI, and what you save by paying the interest while you study.",
+   "url": "https://manishpolidas.github.io/taxbachat/education-loan-emi-calculator/",
+   "keywords": [
+    "education loan emi",
+    "student loan emi",
+    "education loan emi after course",
+    "moratorium interest",
+    "study loan interest",
+    "education loan calculator",
+    "simple interest education loan",
+    "pay interest during course",
+    "padhai ka loan emi",
+    "repayment holiday"
+   ],
+   "example": {
+    "elA_1": "200000",
+    "elD_1": "2025-07-01",
+    "elA_2": "200000",
+    "elD_2": "2026-07-01",
+    "el_rate": "10",
+    "el_end": "2027-07-01",
+    "el_wait": "12",
+    "el_yrs": "7",
+    "el_mode": "simple"
+   },
+   "empty": "Enter each amount the lender paid out, with its date."
+  },
+  {
    "slug": "household-budget-planner",
    "name": "Household budget planner",
    "group": "money",
@@ -8277,6 +8308,33 @@
     "f16_n": "Rajesh Kumar Sarma"
    },
    "empty": "Fill the name or date of birth from at least two documents."
+  },
+  {
+   "slug": "april-new-tax-year-checklist",
+   "name": "New tax year checklist for 1 April",
+   "group": "tax",
+   "blurb": "A short dated list for the new tax year: regime, Forms 121, 122 and 124, LUT, PPF, your first payslip and advance tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/april-new-tax-year-checklist/",
+   "keywords": [
+    "what to do on 1 april",
+    "new financial year checklist",
+    "1 april 2027",
+    "new tax year 2027-28",
+    "form 124 to employer",
+    "form 121 april",
+    "tax regime declaration to employer",
+    "april tax planning",
+    "start of financial year checklist",
+    "naya financial year kya kare",
+    "form 122"
+   ],
+   "example": {
+    "start": "2026-12-27",
+    "work": "sal",
+    "age": "u60",
+    "claim": "true"
+   },
+   "empty": "Enter the day you are planning from."
   },
   {
    "slug": "pan-quoting-checker",
@@ -12680,6 +12738,33 @@
    "empty": "Enter the late amount, the days late, the rate, the date and the penalty."
   },
   {
+   "slug": "bank-debit-decoder",
+   "name": "Why was money deducted from my bank account?",
+   "group": "money",
+   "blurb": "₹436, ₹20 or another odd amount cut from your account? See what it probably was, what you get for it, and how to stop it.",
+   "url": "https://manishpolidas.github.io/taxbachat/bank-debit-decoder/",
+   "keywords": [
+    "rs 436 deducted from account",
+    "436 rupees debit",
+    "rs 20 deducted from bank",
+    "pmjjby debit",
+    "pmsby debit",
+    "apy debit",
+    "nach debit meaning",
+    "unknown debit in bank account",
+    "bank charges meaning",
+    "342 deducted",
+    "paise kyu kate bank se",
+    "stop pmjjby"
+   ],
+   "example": {
+    "amt": "436",
+    "mon": "6",
+    "know": "ns"
+   },
+   "empty": "Enter the amount taken from your account."
+  },
+  {
    "slug": "return-routes-2025-26",
    "name": "2025-26 return: your options today",
    "group": "filing",
@@ -12756,6 +12841,36 @@
     "rate": "18"
    },
    "empty": "Choose the tests that apply to you."
+  },
+  {
+   "slug": "inoperative-account-reactivation",
+   "name": "Inactive bank account: how to restart it",
+   "group": "money",
+   "blurb": "Old account blocked because you did not use it? See if it is inactive or unclaimed, the date the bank must restart it by, and charges to ask back.",
+   "url": "https://manishpolidas.github.io/taxbachat/inoperative-account-reactivation/",
+   "keywords": [
+    "inoperative account",
+    "dormant account",
+    "inactive bank account",
+    "reactivate bank account",
+    "bank account frozen not used",
+    "account dormant charges",
+    "band khata chalu kaise kare",
+    "khata band ho gaya",
+    "account reactivation charges",
+    "minimum balance penalty dormant account",
+    "bank account not used for 2 years",
+    "unclaimed deposit"
+   ],
+   "example": {
+    "last": "2023-06-10",
+    "typ": "sav",
+    "said": "inop",
+    "asked": "2026-12-21",
+    "pen": "500",
+    "fee": "100"
+   },
+   "empty": "Enter the date you last used the account."
   },
   {
    "slug": "kvp-calculator",
@@ -13659,6 +13774,36 @@
    "empty": "Enter what came in, the amount and the dates to see if it is taxed."
   },
   {
+   "slug": "loan-recovery-agent-checker",
+   "name": "Loan recovery call or visit: is this allowed?",
+   "group": "money",
+   "blurb": "Recovery agent calling late, shouting or troubling your family? See what RBI’s rule says about it, and copy a complaint letter.",
+   "url": "https://manishpolidas.github.io/taxbachat/loan-recovery-agent-checker/",
+   "keywords": [
+    "recovery agent calling at night",
+    "loan recovery agent harassment",
+    "recovery agent rules rbi",
+    "recovery agent came home",
+    "loan app harassment",
+    "recovery agent calling family",
+    "recovery call time 8 to 7",
+    "bank recovery agent complaint",
+    "recovery agent ki shikayat",
+    "emi not paid agent threat"
+   ],
+   "example": {
+    "ed": "2027-01-05",
+    "kind": "call",
+    "slot": "a7",
+    "ask": "no",
+    "co": "nbfc",
+    "own": "yes",
+    "abuse": true,
+    "many": true
+   },
+   "empty": "Enter the date, and choose the time or tick what happened."
+  },
+  {
    "slug": "ppf-ssy-keep-alive-checker",
    "name": "PPF and Sukanya keep-alive checker",
    "group": "schemes",
@@ -13767,6 +13912,38 @@
     "ais": "1"
    },
    "empty": "Enter a saving, or pick a regime or a habit, to make a card."
+  },
+  {
+   "slug": "bank-mis-selling-refund",
+   "name": "Bank forced insurance on you? Refund check",
+   "group": "money",
+   "blurb": "Insurance or a fund pushed on you with a loan or locker? See if it fits RBI’s meaning of mis-selling, the date to complain by, and a refund letter.",
+   "url": "https://manishpolidas.github.io/taxbachat/bank-mis-selling-refund/",
+   "keywords": [
+    "bank forced insurance with loan",
+    "mis-selling by bank",
+    "bank mis selling refund",
+    "insurance added to loan without consent",
+    "loan insurance compulsory",
+    "bank locker insurance forced",
+    "cancel insurance sold by bank",
+    "ulip sold as fd",
+    "bank ne zabardasti insurance",
+    "refund insurance premium from bank"
+   ],
+   "example": {
+    "co": "bank",
+    "prod": "ins",
+    "paid": "25000",
+    "sd": "2027-01-08",
+    "rd": "2027-01-12",
+    "con": "yes",
+    "tie": "must",
+    "info": "no",
+    "fit": "ok",
+    "loan": "no"
+   },
+   "empty": "Enter what you paid and the date it was sold."
   },
   {
    "slug": "closing-a-firm-tax-checklist",
@@ -14588,6 +14765,38 @@
    "empty": "Choose an answer to each question in the first group."
   },
   {
+   "slug": "share-transmission-after-death",
+   "name": "Move shares after a death",
+   "group": "family",
+   "blurb": "Someone has died and left shares or mutual funds. See which papers and form move them to the family, and how long it should take.",
+   "url": "https://manishpolidas.github.io/taxbachat/share-transmission-after-death/",
+   "keywords": [
+    "transfer shares after death",
+    "father shares transfer to my name",
+    "transmission of shares",
+    "demat account after death",
+    "mutual fund after death",
+    "nominee shares claim",
+    "no nominee demat",
+    "deceased shareholder shares",
+    "legal heir shares",
+    "papa ke share mere naam",
+    "transmission request form",
+    "succession certificate shares"
+   ],
+   "example": {
+    "st_kind": "demat",
+    "st_how": "sole",
+    "st_nom": "no",
+    "st_val": "400000",
+    "st_rel": "ch",
+    "st_will": "no",
+    "st_ct": "no",
+    "st_gd": "2027-01-04"
+   },
+   "empty": "Choose whose names are on it."
+  },
+  {
    "slug": "ews-obc-creamy-layer-checker",
    "name": "EWS and OBC creamy layer checker",
    "group": "family",
@@ -14719,6 +14928,9 @@
    "blurb": "A parent’s forgotten deposits, PF, shares, dividends or insurance: where to start, the papers to gather and the tax when the money comes.",
    "url": "https://manishpolidas.github.io/taxbachat/unclaimed-money-checklist/",
    "keywords": [
+    "find old bank account of grandfather",
+    "udgam portal",
+    "old mutual fund search",
     "unclaimed deposits",
     "unclaimed money",
     "parent old bank account",
@@ -14743,6 +14955,34 @@
     "pap": "some"
    },
    "empty": "Choose at least one kind of money you think is there."
+  },
+  {
+   "slug": "physical-share-transfer-window",
+   "name": "Old paper shares: transfer window",
+   "group": "family",
+   "blurb": "Bought paper shares years ago and never moved them to your name? See if SEBI’s special window takes them, by when, and the papers to send.",
+   "url": "https://manishpolidas.github.io/taxbachat/physical-share-transfer-window/",
+   "keywords": [
+    "physical shares transfer last date",
+    "old paper shares",
+    "share certificate transfer",
+    "transfer deed before april 2019",
+    "sebi special window physical shares",
+    "physical share to demat",
+    "rejected share transfer",
+    "purane share certificate",
+    "old share certificate in sellers name",
+    "lock in physical shares"
+   ],
+   "example": {
+    "pw_who": "sel",
+    "pw_cert": "yes",
+    "pw_deed": "yes",
+    "pw_dd": "2009-06-15",
+    "pw_prev": "rej",
+    "pw_gd": "2027-01-11"
+   },
+   "empty": "Choose whose name is on the certificate."
   },
   {
    "slug": "foreign-shares-tax-calculator",

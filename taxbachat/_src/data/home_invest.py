@@ -590,12 +590,12 @@ B = [
         slug="form-15g-15h",
         name="Stop TDS on interest with Form 121, the old 15G and 15H",
         short="Form 121 (15G, 15H)",
-        line="If your tax for the year will be nil, one declaration stops TDS on your interest, dividends and similar income. Since April 2026 it is Form 121, which replaced Forms 15G and 15H. A single declaration to your depository may work from 1 April 2027 (reported; not on the e-filing help page).",
+        line="If your tax for the year will be nil, one declaration stops TDS on your interest, dividends and similar income. Since April 2026 it is Form 121, which replaced Forms 15G and 15H. From 1 April 2027 the law also allows one declaration to your depository for listed units and securities held in demat.",
         topic="basics", kind="Timing", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["senior", "student", "inv"],
         old="197A", new="393(6)", src="efile",
-        newflag=True, changed="Forms 15G and 15H became one Form 121 from 1 April 2026. From 1 April 2027 a single declaration to your depository is reported to cover units, interest on securities and dividends on listed securities in demat (reported; not on the e-filing help page).",
+        newflag=True, changed="Forms 15G and 15H became one Form 121 from 1 April 2026. From 1 April 2027 the declaration can also be given electronically to your depository, for income from listed units, bonds and shares you hold with it (section 393(6)(b), added by section 84 of the Finance Act, 2026).",
         refs=[("Income-tax Act, 2025, section 393(6): declaration for no deduction of tax", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
               ("Income-tax Rules, 2026, rule 211 and Form No. 121", "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
               ("Income Tax Forms FAQs 11 to 14: Form 121, eligibility unchanged (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms"),
@@ -604,7 +604,7 @@ B = [
         steps=[
             ("Check your tax will be nil", "After deductions and the rebate your tax must be zero; if you are under 60, the income it covers must also be no more than the amount not chargeable to tax."),
             ("Give it at the start of the year", "To each bank, online or at the branch, before the first interest is credited."),
-            ("Use your depository from April 2027", "From 1 April 2027, for units, interest on securities and dividends on listed securities in your demat account, you can give one declaration to your depository, NSDL or CDSL. This is reported; not on the e-filing help page, so check with your depository. Until then, give Form 121 to each payer."),
+            ("Use your depository from April 2027", "From 1 April 2027 you can give the declaration electronically to your depository, NSDL or CDSL. It covers dividends, interest on securities and income from units, only for units and securities that are listed and held with that depository (section 393(6)(b)). The law leaves the procedure to be prescribed, so ask your depository how. Until then, and for bank deposits, give Form 121 to each payer."),
         ],
         need=["Your PAN", "An estimate of your income for the year"],
         watch=[

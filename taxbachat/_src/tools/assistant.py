@@ -654,17 +654,17 @@ Q("second-house", "invest", "What if I own more than one house?",
 # ---- filing, notices, deadlines
 Q("itr-due", "filing", "What is the last date to file my ITR?",
   "Tax year 2026-27 is 1 April 2026 to 31 March 2027, and its return is filed in 2027, due 31 July 2027 for most salaried people "
-  "(31 August with business income). The 2025-26 return was due on 31 July 2026; you can still file it late until 31 December 2026.",
+  "(31 August with business income). The 2025-26 return was due on 31 July 2026; the last day to file it late is 31 December 2026.",
   br=["belated-return-2025-26", "file-on-time-to-keep-old-regime"], pg=["deadlines/", "calendar/"], tl=["family-return-tracker"], alt=["track family itr", "family itr deadlines", "parents itr due date tracker", "itr due date", "income tax return last date",
   "itr filing deadline", "last date itr", "return kab tak bharna hai", "itr kab bharna hai"], kw="itr due date deadline last date 31 july family tracker", s=["itd"])
 Q("belated", "filing", "I missed the deadline. Can I still file my 2025-26 return?",
-  "Yes, a belated return can be filed until 31 December 2026, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 above that "
+  "The last day for a belated 2025-26 return is 31 December 2026, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 above that "
   "(none if you weren’t required to file), plus interest on unpaid tax. With no business income it is taxed in the new regime, and business and capital losses can’t be carried "
-  "forward. After 31 December only an updated return is possible.",
+  "forward. After 31 December 2026 only an updated return is possible.",
   br=["belated-return-2025-26", "updated-return"], tl=["late-filing-fee-calculator"], alt=["belated return", "late itr filing", "missed itr deadline",
   "itr late kaise bharein", "itr not filed 2025-26", "section 234f late fee", "last date belated return"], kw="belated late missed 234f fee", s=["itd"])
 Q("belated-missed", "filing", "I missed the 31 December deadline for a belated 2025-26 return. What now?",
-  "A belated 2025-26 return can be filed until 31 December 2026. After that, a return never filed can only go in as an updated return "
+  "The last day for a belated 2025-26 return is 31 December 2026. After that, a return never filed can only go in as an updated return "
   "(ITR-U), open until 31 March 2031, or after condonation. An updated return must add tax, costs 25% to 70% extra on the tax and "
   "interest, and can’t raise a refund or add a loss. For a refund or loss, on genuine hardship, ask for condonation of the delay.",
   br=["updated-return", "belated-return-2025-26"], tl=["return-routes-2025-26", "updated-return-calculator"],

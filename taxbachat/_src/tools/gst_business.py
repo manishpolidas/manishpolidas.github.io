@@ -148,7 +148,7 @@ def tools(ui):
                  ["GSTR-3B", "Monthly filers", "20th of the next month"],
                  ["GSTR-3B", "QRMP, group 1 states", "22nd of the month after the quarter"], ["GSTR-3B", "QRMP, group 2 states", "24th of the month after the quarter"],
                  ["PMT-06", "QRMP, first two months of a quarter", "25th of the next month"], ["CMP-08", "Composition", "18th after each quarter"],
-                 ["GSTR-4", "Composition", "30 April after the year"], ["GSTR-7, GSTR-8", "Tax deducted or collected at source", "10th of the next month"],
+                 ["GSTR-4", "Composition", "30 June after the year (30 April up to 2023-24)"], ["GSTR-7, GSTR-8", "Tax deducted or collected at source", "10th of the next month"],
                  ["GSTR-9, GSTR-9C", "Regular taxpayers", "31 December after the year; 9C needs turnover above ₹5 crore"],
                  ["ITC-04", "Job work", "25th after the quarter or half-year"]])
              + "<p>Group 1 states and union territories for QRMP: Chhattisgarh, Madhya Pradesh, Gujarat, Maharashtra, Karnataka, Goa, Kerala, Tamil Nadu, Telangana, Andhra Pradesh, Dadra and Nagar Haveli and Daman and Diu, Puducherry, Andaman and Nicobar Islands and Lakshadweep. Every other state is group 2.</p>"),

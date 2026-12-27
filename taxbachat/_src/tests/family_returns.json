@@ -7,12 +7,12 @@
    "eval": "(function(){var R=TB.fam.compute([{\"nm\": \"Me\", \"cat\": \"sal\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}],'2026-12-15');var x=R.items;return (x[0].dl==='2027-07-31'&&x[0].left===228&&x[0].action==='File by 31 July 2027'&&x[0].dueLabel==='set by law or notice') ? true : JSON.stringify(R.items);})()"
   },
   {
-   "name": "Business no audit: 31 August 2027 with the usual-date label",
-   "eval": "(function(){var R=TB.fam.compute([{\"nm\": \"Uncle\", \"cat\": \"biz\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}],'2026-12-15');var x=R.items;return (x[0].dl==='2027-08-31'&&x[0].dueStatus==='usual'&&x[0].dueLabel.indexOf('confirm on the portal')>0) ? true : JSON.stringify(R.items);})()"
+   "name": "Business no audit: 31 August 2027 with the set-by-law label",
+   "eval": "(function(){var R=TB.fam.compute([{\"nm\": \"Uncle\", \"cat\": \"biz\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}],'2026-12-15');var x=R.items;return (x[0].dl==='2027-08-31'&&x[0].dueStatus==='set'&&x[0].dueLabel.indexOf('set by law')===0) ? true : JSON.stringify(R.items);})()"
   },
   {
-   "name": "Audit case 31 Oct and transfer pricing 30 Nov 2027, both usual",
-   "eval": "(function(){var R=TB.fam.compute([{\"nm\": \"A\", \"cat\": \"aud\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}, {\"nm\": \"B\", \"cat\": \"tp\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}],'2026-12-15');var x=R.items;return (x[0].dl==='2027-10-31'&&x[1].dl==='2027-11-30'&&x[0].dueStatus==='usual'&&x[1].dueStatus==='usual') ? true : JSON.stringify(R.items);})()"
+   "name": "Audit case 31 Oct and transfer pricing 30 Nov 2027, both set by law",
+   "eval": "(function(){var R=TB.fam.compute([{\"nm\": \"A\", \"cat\": \"aud\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}, {\"nm\": \"B\", \"cat\": \"tp\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}],'2026-12-15');var x=R.items;return (x[0].dl==='2027-10-31'&&x[1].dl==='2027-11-30'&&x[0].dueStatus==='set'&&x[1].dueStatus==='set') ? true : JSON.stringify(R.items);})()"
   },
   {
    "name": "Filed 1 July 2027, not e-verified: e-verify by 31 July 2027 (filing day is day 0)",

@@ -1,6 +1,8 @@
 """Chit fund calculators: the effective rate of a chit for each month you take the pot, and a take-now-or-wait check."""
 
 SOURCES = [
+    ("Chit Funds Act, 1982, section 21 on India Code: commission up to seven per cent of the gross chit amount, from 1 January 2020",
+     "https://indiacode.gov.in/handle/123456789/526348"),
     ("Chit Funds Act, 1982 on India Code", "https://www.indiacode.nic.in/"),
     ("The Chit Funds (Amendment) Bill, 2019: PRS Legislative Research (passed 2019; foreman’s commission cap raised from 5% to 7%)",
      "https://prsindia.org/billtrack/the-chit-funds-amendment-bill-2019"),
@@ -10,7 +12,7 @@ SOURCES = [
 VERIFIED = "2026-12-10"
 LAW = ("Chit funds are run by a foreman under the Chit Funds Act, 1982 and are registered with the state’s Registrar of Chits; "
        "the RBI does not regulate them. The Chit Funds (Amendment) Act, 2019 raised the foreman’s commission cap from 5% to 7% "
-       "of the chit value, as last notified; check the current cap with the Registrar. Whether and from when your state applies the new cap is worth checking with the Registrar.")
+       "of the chit value, from 1 January 2020 (section 21(1)(b)).")
 
 
 def tools(ui):
@@ -22,7 +24,7 @@ def tools(ui):
         fs("The chit",
            fld("chit", "Chit value", "The pot, before any discount", "10,00,000", val="10,00,000")
            + fld("members", "Members", "Also the number of months", "40", val="40")
-           + fld("comm", "Foreman’s commission, % of chit value", "The Act caps it at 7% as last notified (5% before 2019); check with the Registrar and your agreement", "5", dec=True, val="5")
+           + fld("comm", "Foreman’s commission, % of chit value", "The Act caps it at 7% (5% before 2020); check your agreement", "5", dec=True, val="5")
            + fld("take", "Month you take the pot", "Change this to see every month’s rate", "10", val="10"))
         + fs("What people bid",
              seg("pat", "Monthly discount pattern", [("flat", "Same every month"), ("fall", "Falling"), ("list", "My own list")], pick=1)

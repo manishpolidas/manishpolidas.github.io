@@ -7,9 +7,9 @@
   var T = TB.T, esc = TB.esc;
   var DUES = {
     sal: { iso: "2027-07-31", st: "set", who: "salary, pension or investments, no business" },
-    biz: { iso: "2027-08-31", st: "usual", who: "business or profession, no audit" },
-    aud: { iso: "2027-10-31", st: "usual", who: "audit case" },
-    tp: { iso: "2027-11-30", st: "usual", who: "transfer pricing case" }
+    biz: { iso: "2027-08-31", st: "set", who: "business or profession, no audit" },
+    aud: { iso: "2027-10-31", st: "set", who: "audit case" },
+    tp: { iso: "2027-11-30", st: "set", who: "transfer pricing case" }
   };
   var BELATED = "2027-12-31", REVISED = "2028-03-31", VDAYS = 30;
   var LABEL = { set: "set by law or notice", usual: "usual date: confirm on the portal" };

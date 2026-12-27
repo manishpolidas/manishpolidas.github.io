@@ -97,8 +97,8 @@ def tools(ui):
                  "taxed, so with no other income there is nothing to tax."),
                 ("Does the rebate still make me tax-free up to ₹12 lakh?", "The rebate is on the tax worked out after integration and is "
                  "capped at ₹60,000 in the new regime (₹12,500 in the old, up to ₹5 lakh). With large farm income the tax can be more "
-                 "than that, so some tax is left. Have a chartered accountant check this case, as the order of these steps is our "
-                 "reading of the Act."),
+                 "than that, so some tax is left. Section 156 takes the rebate off the tax worked out this way, before surcharge and "
+                 "cess. Above ₹50 lakh of other income, have a chartered accountant check the marginal relief."),
                 ("Which return form do I use?", "Up to ₹5,000 of agricultural income can go in ITR-1 or ITR-4; above that, ITR-2 or ITR-3. "
                  "Check the forms for the year on the e-filing portal."),
                 ("Is my data sent anywhere?", "No. The sums run in your browser; nothing is uploaded."),

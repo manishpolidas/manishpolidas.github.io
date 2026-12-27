@@ -262,8 +262,8 @@ S = {
                "scheduled-tribe-exemption": "Covers Scheduled Tribe members living anywhere in Nagaland.",
                "hra-exemption": _hra40("Nagaland")}),
     "OR": dict(
-        summary="No professional tax since April 2026, lower stamp duty for women, and an EV road-tax waiver due to "
-                "end on 31 December 2026.",
+        summary="No professional tax since April 2026, lower stamp duty for women, and an EV road-tax waiver "
+                "with an end date of 31 December 2026.",
         rows=[dict(name="No professional tax",
                    line="Odisha abolished professional tax from 1 April 2026, so nothing is taken from your salary "
                         "for it.",
@@ -271,9 +271,9 @@ S = {
               dict(name="Lower stamp duty for women",
                    line="Women buying property pay 4% stamp duty, against 5% for men; this covers flats too. " + IGR,
                    kind="Stamp duty", dl=""),
-              dict(name="No road tax on electric vehicles, for now",
-                   line="Odisha's road-tax and registration-fee waiver on electric vehicles is due to end on 31 "
-                        "December 2026; it covers new EVs registered by then.",
+              dict(name="Road-tax waiver on electric vehicles",
+                   line="The end date of Odisha's road-tax and registration-fee waiver on electric vehicles is "
+                        "31 December 2026, for new EVs registered by that day; confirm with the RTO before you buy.",
                    kind="Road tax", dl="dec31", ends="2026-12-31",
                    # Round 61: shown from 1 January 2027 in place of the default "check whether it was extended".
                    ended_text="The waiver was due to end on 31 December 2026; check with the Odisha transport "
@@ -338,15 +338,15 @@ S = {
         notes={"professional-tax-deduction": "Up to ₹1,250 a half-year here, ₹2,500 a year; claim it in the old regime.",
                "hra-exemption": "Chennai is a 50% HRA city; elsewhere in Tamil Nadu the limit is 40%."}),
     "TG": dict(
-        summary="Professional tax of up to ₹200 a month, an EV road-tax waiver due to end on 31 December 2026, and "
+        summary="Professional tax of up to ₹200 a month, an EV road-tax waiver with an end date of 31 December 2026, and "
                 "Hyderabad is a 50% HRA city from April 2026.",
         rows=[dict(name="Professional tax",
                    line="Telangana charges professional tax of up to ₹200 a month on salaries, deducted by your "
                         "employer; lower salaries pay less or nothing.",
                    kind="Professional tax", dl=""),
-              dict(name="No road tax on electric vehicles, for now",
-                   line="Telangana's road-tax waiver on electric vehicles is due to end on 31 December 2026; it covers "
-                        "new EVs registered by then.",
+              dict(name="Road-tax waiver on electric vehicles",
+                   line="The end date of Telangana's road-tax waiver on electric vehicles is 31 December 2026, for new "
+                        "EVs registered by that day; confirm with the RTO before you buy.",
                    kind="Road tax", dl="dec31", ends="2026-12-31",
                    # Round 61: shown from 1 January 2027 in place of the default "check whether it was extended".
                    ended_text="The waiver was due to end on 31 December 2026; check with the Telangana transport "

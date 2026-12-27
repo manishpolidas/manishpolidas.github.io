@@ -62,7 +62,7 @@
         if (!g("date")) probs.push("No date"); else if (!iso) probs.push("Date can’t be read. Use a form like 10/06/2026");
         else if (iso < y + "-04-01" || iso > (y + 1) + "-03-31") probs.push("Date is outside the year chosen");
       }
-      if (amt == null || !(amt > 0)) { probs.push(g("amt") ? "Amount is not a number above zero" : "No amount"); amt = 0; }
+      if (amt == null || !(amt > 0)) { probs.push(g("amt") ? "Amount must be above zero" : "No amount"); amt = 0; }
       if (m.mode != null) { if (!mode) probs.push("No mode of payment"); else if (mode === "?") look.push("Mode is not cash, kind or a bank mode"); }
       o.total += amt;
       if (mode === "cash") { o.cash += amt; if (amt > D.cash) look.push("Cash over " + M(D.cash) + ": the donor gets no deduction"); }

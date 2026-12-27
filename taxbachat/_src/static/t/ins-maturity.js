@@ -7,12 +7,12 @@
   TB.tool({
     calc: function (v) {
       var kind = v.pay_kind || "mat", pay = v.pay || 0, paid = v.paid || 0, ulip = v.ptype === "ulip";
-      var prem = v.prem || 0, sa = v.sa || 0, oth = v.oth || 0, issue = v.issue || "";
+      var prem = v.prem || 0, used = Math.min(paid, v.used || 0), sa = v.sa || 0, oth = v.oth || 0, issue = v.issue || "";
       if (pay <= 0) return { empty: true, n: { exempt: 0, income: 0, tds: 0, extra: 0 } };
       if (kind !== "dth" && !/^\d{4}-\d{2}-\d{2}$/.test(issue))
         return { empty: true, emptySub: "Add the date the policy was issued (it is on the policy schedule).", n: { exempt: 0, income: 0, tds: 0, extra: 0 } };
 
-      var income = Math.max(0, pay - paid);
+      var income = Math.max(0, pay - (paid - used));
       var status = "exempt", reason = "", unknown = false, capGains = false, tested = [];
       if (kind === "dth") {
         reason = "A payout on the death of the insured person is exempt whatever the premium. The one exception is a keyman policy, which a business takes on the life of an employee or someone connected with it.";
@@ -65,7 +65,12 @@
       if (unknown) notes.push("The income part would be " + M(income) + " if it turns out to be taxable.");
       if (kind === "sur") notes.push("This is a surrender before maturity. The same tests are shown as a guide, but the rules for a surrender are not confirmed here. Check with your insurer.");
       if (taxable && capGains) notes.push("A taxable ULIP payout is taxed as capital gains. The split between equity and debt and the holding period are not worked out here. See the " +
-        a("mutual-fund-tax-calculator", "mutual fund tax calculator") + ". The gain is about " + M(income) + " (payout less premiums paid).");
+        a("mutual-fund-tax-calculator", "mutual fund tax calculator") + ". The gain is about " + M(income) + " (payout less premiums " + (used ? "still to be counted" : "paid") + ").");
+      // round-88: rule 49(1) Sl. 2 and 49(2) (ULIP); section 92(2)(l) and rule 59(1)(ii) (other policies)
+      if (taxable && capGains) notes.push("Rule 49 of the Income-tax Rules, 2026 treats this gain as one on a unit of an equity-oriented fund. The section with the lower long-term rate (198) also asks that the fund keep at least 65% in listed Indian shares through the policy term (or meet its 90% fund-of-funds test), so ask your insurer about that.");
+      if (taxable && capGains && !used) notes.push("Had an earlier payout from this ULIP, such as a part withdrawal? Premiums counted against it in an earlier tax year cannot be counted again. Enter them in the box for premiums that no longer count.");
+      if (taxable && capGains && pay < paid - used) notes.push("The payout is less than the premiums counted, so the sum comes to a minus figure. Whether that can be used as a loss is not confirmed here. All the premiums paid up to this date are still used up for a later payout.");
+      if (taxable && !ulip && !used) notes.push("Premiums you claimed as a deduction (section 123, old 80C), or counted against an earlier payout, do not reduce the income part (section 92(2)(l) and rule 59). Enter them in the box for premiums that no longer count, or the income part here is too low.");
       if (taxable && !ulip) {
         notes.push("Where premiums on several policies cross " + M(TRAD_CAP) + ", which of them is taxed is not confirmed here. This shows the result as if this policy is taxed.");
         if (tds > 0) notes.push("The insurer may cut 2% TDS on the income part, " + M(tds) + ", because the payout is above ₹1 lakh. See the " + a("tds-rate-finder", "TDS rate finder") + ".");
@@ -75,11 +80,12 @@
       if (!taxable && !unknown) notes.push("Exempt money is still worth showing in your return where the form asks for exempt income. Compare with your AIS.");
       notes.push("See also the " + a("life-insurance-cover-calculator", "life insurance cover calculator") + ".");
 
-      var rowsOut = [["Payout", pay], ["Premiums paid", paid], ["Income part", income]];
+      var rowsOut = [["Payout", pay], ["Premiums paid", paid]].concat(used ? [["Premiums that no longer count", used]] : [], [["Income part", income]]);
       if (taxable && !ulip) rowsOut.push(["Extra tax at your slab, with cess", extra], ["TDS the insurer may cut", tds]);
       var work = [["Payout", "Amount received", pay],
         ["Premiums paid", "Total over the years", -paid],
         ["Income part", "Payout less premiums, not below 0", income]];
+      if (used) work.splice(2, 0, ["Premiums that no longer count", "Already counted or claimed, so added back", used]);
       if (withI) work.push(["Tax without the income part", "Your other income, " + yr, without.total],
         ["Tax with the income part", "Other income plus the income part", withI.total], ["Extra tax", "The difference", extra]);
       work.push(["TDS", taxable && !ulip ? "2% of the income part, payout above ₹1 lakh" : "Not expected on these facts", tds]);

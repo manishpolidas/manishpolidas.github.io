@@ -109,7 +109,10 @@ def tools(ui):
         out_title="Your superannuation payout",
         next=[("commuted-pension-calculator", "Commuted pension from your employer: the tax-free part", "en"),
               ("full-and-final-settlement-calculator", "Leaving a job? Your full and final settlement"),
-              ("retirement-lumpsum-relief-calculator", "Relief on a taxed retirement lump sum", "en")],
+              ("retirement-lumpsum-relief-calculator", "Relief on a taxed retirement lump sum", "en"),
+              # ---- BEGIN round-75 death-benefits-to-family-tax-sorter
+              ("death-benefits-to-family-tax-sorter", "Paid to the family after a death? Sort what is taxed", "en")],
+              # ---- END round-75 death-benefits-to-family-tax-sorter
         related=["superannuation-fund-payouts", "employer-pf-contribution"],
         assume=f"Information, not advice. Tax year {C.TAX_YEAR}. Schedule II Sl. No. 8 of the Income-tax Act, 2025 read as "
                "written; the fund is taken to be approved. The trustees' rate is total tax over total income for the "

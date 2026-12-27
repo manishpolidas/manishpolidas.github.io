@@ -2130,6 +2130,14 @@ GUIDE_CALC.update({
     "medical-bills-of-an-uninsured-senior": ("health-deduction-proof-checker", "whether a senior's medical bills count"),
 })
 # ---- END round-74 health-deduction-proof-checker
+# ---- BEGIN round-75 defence-gallantry-and-operational-pension-checker (Schedule III Sl. Nos. 14 to 16 and 38A, old 10(18) and 10(19); rule 281)
+GUIDE_CALC_SKIP.pop("family-pension-for-armed-forces-killed-on-duty", None)
+GUIDE_RELATED.pop("family-pension-for-armed-forces-killed-on-duty", None)
+GUIDE_CALC.update({
+    "gallantry-and-disability-pensions": ("defence-gallantry-and-operational-pension-checker", "whether your pension is tax-free"),
+    "family-pension-for-armed-forces-killed-on-duty": ("defence-gallantry-and-operational-pension-checker", "whether the family pension is tax-free"),
+})
+# ---- END round-75 defence-gallantry-and-operational-pension-checker
 
 
 def guide_calc(b):

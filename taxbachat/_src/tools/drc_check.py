@@ -84,6 +84,7 @@ def tools(ui):
                "so the Committee has the last word. Information, not advice.",
         next=[("wrong-order-remedy-chooser", "Compare rectification, appeal and revision"),
               ("appeal-deadline-and-fee-calculator", "Appeal deadline and fee in detail"),
+              ("tribunal-appeal-readiness", "Lost the first appeal? Get ready for the Tribunal", "en"),  # round-81 tribunal-appeal-readiness
               ("pay-demand-or-stay-planner", "Is there a demand to pay meanwhile?")],
         sections=[
             ("Who can use it", ui.table(["Condition", "Limit", "Where"], [

@@ -2998,6 +2998,22 @@ Q("tds-own-pocket", "business", "I paid TDS from my own pocket but none was due.
   alt=["refund of tds borne by payer", "tds paid from own pocket refund", "form 160 refund", "net of tax contract tds refund"],
   kw="refund tds borne payer own pocket 434 239a form 160 29d not required deduct", s=["itd"], ck="2026-12-27")
 # ---- END round-81 survey-at-business-premises-guide, wrongly-borne-tds-refund
+# ---- BEGIN round-81 reopening-show-cause-reply, tribunal-appeal-readiness (sections 281, 282 and 362 of the 2025 Act)
+Q("reopen-show-cause", "filing", "I got a show-cause notice before a past year is reopened. What do I do?",
+  "Reply by the date in it, with papers: the officer must weigh your reply before deciding to reopen (section 281 of the Income-tax Act, 2025, old "
+  "148A). Check that the information is attached and that it came in time: four years from the end of the tax year, or six where the escaped "
+  "income is ₹50 lakh or more (section 282, old 149). Years up to 2025-26 stay under the 1961 Act, with other limits.",
+  tl=["reopening-show-cause-reply", "tax-time-limits-checker", "ca-handoff-pack"],
+  alt=["reply to 148a notice", "show cause before reassessment", "148a reply draft", "reopening notice reply"],
+  kw="show cause reopening reassessment reply draft 148a 281 escaped income information attached", s=["itd"], ck="2026-12-27")
+Q("tribunal-ready", "filing", "I lost my first tax appeal. Can I go to the Tribunal (ITAT)?",
+  "Yes. An order of the Commissioner (Appeals) can go to the Appellate Tribunal within two months from the end of the month it reached you "
+  "(section 362 of the Income-tax Act, 2025, old 253). The fee is ₹500 to ₹10,000. If the department appeals instead, you can file "
+  "cross-objections within 30 days of getting notice of it, with no fee.",
+  tl=["tribunal-appeal-readiness", "appeal-deadline-and-fee-calculator", "pay-demand-or-stay-planner"],
+  alt=["lost first appeal", "cross objection itat", "department appealed to itat", "appeal against cit appeals order"],
+  kw="tribunal itat second appeal cross objections form 115 116 36 36a 362 253 lost first appeal", s=["itd"], ck="2026-12-27")
+# ---- END round-81 reopening-show-cause-reply, tribunal-appeal-readiness
 
 def _curly(x):
     if isinstance(x, str):

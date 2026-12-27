@@ -74,6 +74,7 @@ def tools(ui):
         empty="Choose the tax year in the notice.",
         out_title="Your first response",
         next=[("notice-served-date-and-reply-clock", "Not sure when it was served? Work out the dates", "en"),
+              ("reopening-show-cause-reply", "Show-cause before reopening? Check it and draft a reply", "en"),  # round-81 reopening-show-cause-reply
               ("ca-handoff-pack", "Pack your papers for a chartered accountant"),
               ("compliance-penalty-finder", "The penalty for not replying"),
               ("tax-time-limits-checker", "Time limits for other notices")],

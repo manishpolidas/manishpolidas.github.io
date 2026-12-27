@@ -80,6 +80,7 @@ def tools(ui):
                "after the last date to pay. The letter is your own draft, not an official form. Information, not advice.",
         next=[("tax-demand-interest-calculator", "Interest with payments already made late"),
               ("wrong-order-remedy-chooser", "Is the demand wrong? Pick the remedy"),
+              ("tribunal-appeal-readiness", "Going to the Tribunal? Dates, fee and stay", "en"),  # round-81 tribunal-appeal-readiness
               ("dispute-resolution-committee-checker", "Small dispute? Try the Committee instead of an appeal"),
               ("refund-adjusted-against-demand", "Refund cut for this demand? Your reply")],
         sections=[

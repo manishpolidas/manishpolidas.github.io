@@ -1748,6 +1748,8 @@
   {"name": "Round-80 notice-served-date-and-reply-clock: Reach", "eval": "TLR(\"is email notice valid\",\"notice-served\",\"notice-served-date-and-reply-clock\")"},
   {"name": "Round-80 scrutiny-notice-first-response: Reach", "eval": "TLR(\"scrutiny notice reply\",\"scrutiny-first-reply\",\"scrutiny-notice-first-response\")"},
   {"name": "Round-81 survey-at-business-premises-guide: Reach", "eval": "TLR(\"income tax survey at shop\",\"tax-survey\",\"survey-at-business-premises-guide\")"},
-  {"name": "Round-81 wrongly-borne-tds-refund: Reach", "eval": "TLR(\"refund of tds borne by payer\",\"tds-own-pocket\",\"wrongly-borne-tds-refund\")"}
+  {"name": "Round-81 wrongly-borne-tds-refund: Reach", "eval": "TLR(\"refund of tds borne by payer\",\"tds-own-pocket\",\"wrongly-borne-tds-refund\")"},
+  {"name": "Round-81 reopening-show-cause-reply: Reach", "eval": "TLR(\"reply to 148a notice\",\"reopen-show-cause\",\"reopening-show-cause-reply\")"},
+  {"name": "Round-81 tribunal-appeal-readiness: Reach", "eval": "TLR(\"cross objection itat\",\"tribunal-ready\",\"tribunal-appeal-readiness\")"}
  ]
 }

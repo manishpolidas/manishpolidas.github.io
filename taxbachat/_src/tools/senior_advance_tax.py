@@ -80,7 +80,7 @@ def tools(ui):
         next=[("advance-tax-calculator", "Advance tax by date, if it applies"),
               ("senior-75-no-return-check", "75 or older? Check if you can skip the return", "en"),
               ("senior-citizen-tax-calculator", "Senior citizen tax in both regimes")],
-        related=["no-advance-tax-for-seniors", "advance-tax", "pay-self-assessment-tax-before-filing"],
+        related=["no-advance-tax-for-seniors", "advance-tax"],
         assume=f"Information, not advice. Tax year {C.TAX_YEAR}. The interest shown for skipped instalments assumes no advance tax "
                f"at all, and full payment on the return’s due date: {itr}, or {biz} with a business and no audit.",
         sections=[

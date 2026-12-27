@@ -2130,6 +2130,9 @@ GUIDE_CALC.update({
     "medical-bills-of-an-uninsured-senior": ("health-deduction-proof-checker", "whether a senior's medical bills count"),
 })
 # ---- END round-74 health-deduction-proof-checker
+# ---- BEGIN round-75 school-fees-80c-checker (GUIDE_CALC addition, Schedule XV para 1(q), old 80C)
+GUIDE_CALC.update({"childrens-tuition-fees": ("school-fees-80c-checker", "which fees count and which parent should claim")})
+# ---- END round-75 school-fees-80c-checker
 # ---- BEGIN round-75 defence-gallantry-and-operational-pension-checker (Schedule III Sl. Nos. 14 to 16 and 38A, old 10(18) and 10(19); rule 281)
 GUIDE_CALC_SKIP.pop("family-pension-for-armed-forces-killed-on-duty", None)
 GUIDE_RELATED.pop("family-pension-for-armed-forces-killed-on-duty", None)

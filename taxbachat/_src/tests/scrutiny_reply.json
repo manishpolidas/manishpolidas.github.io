@@ -1,0 +1,21 @@
+{
+ "page": "scrutiny-notice-first-response/",
+ "fn": "scrutiny-notice-first-response",
+ "today": "2028-06-15",
+ "cases": [
+  {"name": "No year", "in": {}, "expect": {"empty": true, "emptySub": "~Choose the tax year"}},
+  {"name": "Filed July 2027 (year ends 31 March 2028), so 30 June 2028; order 31 March 2029; 3 base papers + 2 + 1", "in": {"kind": "scr", "ty": "2026", "fd": "2027-07-20", "sv": "2028-06-10", "rb": "2028-06-25", "q_cg": true, "q_ded": true}, "expect": {"n.state": "in", "n.lim": "2028-06-30", "n.order": "2029-03-31", "n.papers": 6, "n.left": 10, "sheet": "~MY DRAFT REPLY (my own letter, not an official form)"}},
+  {"name": "Served on the last day", "in": {"kind": "scr", "ty": "2026", "fd": "2027-07-20", "sv": "2028-06-30"}, "expect": {"n.state": "in"}},
+  {"name": "Served a day late: the draft objects", "in": {"kind": "scr", "ty": "2026", "fd": "2027-07-20", "sv": "2028-07-01"}, "expect": {"n.state": "late", "sheet": "~I object that it was not served in time"}},
+  {"name": "Filed in April 2028: the next year's limit", "in": {"kind": "scr", "ty": "2026", "fd": "2028-04-01", "sv": "2029-06-30"}, "expect": {"n.state": "in", "n.lim": "2029-06-30"}},
+  {"name": "Filed on 31 March 2028", "in": {"kind": "scr", "ty": "2026", "fd": "2028-03-31", "sv": "2028-07-01"}, "expect": {"n.state": "late", "n.lim": "2028-06-30"}},
+  {"name": "Old Act year: filed July 2026, 30 June 2027", "in": {"kind": "scr", "ty": "old", "fd": "2026-07-20", "sv": "2027-06-10"}, "expect": {"n.state": "in", "n.lim": "2027-06-30", "n.order": "", "notes": "~1961 Act"}},
+  {"name": "Old return filed before April 2021: not worked out", "in": {"kind": "scr", "ty": "old", "fd": "2020-12-20", "sv": "2021-06-10"}, "expect": {"n.state": "need", "n.lim": ""}},
+  {"name": "Inquiry for documents: accounts from 1 April 2023", "in": {"kind": "doc", "ty": "2026", "fd": "2027-07-20", "sv": "2028-06-10", "q_cash": true}, "expect": {"n.state": "nolimit", "n.papers": 5, "html": "~before 1 April 2023"}},
+  {"name": "Inquiry to file a return, none filed", "in": {"kind": "ret", "ty": "2026", "sv": "2028-06-10"}, "expect": {"n.state": "nolimit", "n.papers": 3, "sheet": "~will file the return"}},
+  {"name": "Markup typed in the name is escaped", "in": {"kind": "scr", "ty": "2026", "nm": "<b>A</b>"}, "expect": {"n.state": "need", "html": "~From: &lt;b&gt;A&lt;/b&gt;"}},
+  {"name": "Reply date passed", "in": {"kind": "info", "ty": "2026", "sv": "2028-06-01", "rb": "2028-06-10"}, "expect": {"n.left": -5, "notes": "~has passed"}},
+  {"name": "Filed before the tax year ended", "in": {"kind": "scr", "ty": "2026", "fd": "2027-03-31"}, "expect": {"empty": true, "emptySub": "~Check the filing date"}},
+  {"name": "Notice before the return", "in": {"kind": "scr", "ty": "2026", "fd": "2027-07-20", "sv": "2027-07-01"}, "expect": {"empty": true, "emptySub": "~comes after the return"}}
+ ]
+}

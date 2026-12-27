@@ -188,6 +188,22 @@
     "n.limit": 10000,
     "hint": "~only for an individual paid by a mode other than cash"
    }
-  }
+  },
+  {"name": "Round 94: two banks, ₹60,000 over the ₹50,000 limit and ₹30,000 within it: one form", "in": {"inc": 400000, "nm_1": "Bank A", "am_1": 60000, "ty_1": "bank", "nm_2": "Bank B", "am_2": 30000, "ty_2": "bank"}, "expect": {"n.ok": 1, "n.give": 1, "n.total": 90000, "verdict": "~Give Form 121 to Bank A", "html": "~1 April"}},
+  {"name": "Round 94: same bank twice, 30,000 + 25,000 = 55,000: one payer, over ₹50,000", "in": {"inc": 400000, "nm_1": "Bank A", "am_1": 30000, "ty_1": "bank", "nm_2": "bank a", "am_2": 25000, "ty_2": "bank"}, "expect": {"n.payers": 1, "n.give": 1}},
+  {"name": "Round 94: under 60, new regime, payments of exactly ₹4,00,000: not over the basic exemption limit", "in": {"inc": 600000, "nm_1": "A", "am_1": 200000, "ty_1": "bank", "nm_2": "B", "am_2": 200000, "ty_2": "bank"}, "expect": {"n.ok": 1, "n.exempt": 400000, "n.give": 2}},
+  {"name": "Round 94: under 60, ₹4,00,001 across two banks: over the limit in the Note to 393(6), so no, though tax is nil", "in": {"inc": 600000, "nm_1": "A", "am_1": 200000, "ty_1": "bank", "nm_2": "B", "am_2": 200001, "ty_2": "bank"}, "expect": {"n.ok": 0, "n.tax": 0, "n.give": 0, "sub": "~over your basic exemption limit of ₹4,00,000"}},
+  {"name": "Round 94: 60 or over, ₹5,00,000 of interest: the Note does not apply", "in": {"inc": 800000, "age": "s60", "nm_1": "A", "am_1": 500000, "ty_1": "bank"}, "expect": {"n.ok": 1, "n.give": 1}},
+  {"name": "Round 94: old regime under 60: 2,50,001 is over 2,50,000; tax on 3 lakh is nil", "in": {"inc": 300000, "regime": "old", "nm_1": "A", "am_1": 250001, "ty_1": "bank"}, "expect": {"n.ok": 0, "n.tax": 0, "n.exempt": 250000}},
+  {"name": "Round 94: an HUF gets no age exception: 4,50,000 is over 4,00,000", "in": {"inc": 600000, "who": "huf", "age": "s60", "nm_1": "A", "am_1": 450000, "ty_1": "bank"}, "expect": {"n.ok": 0}},
+  {"name": "Round 94: an HUF with company dividends only: no", "in": {"inc": 300000, "who": "huf", "nm_1": "Co", "am_1": 20000, "ty_1": "div"}, "expect": {"n.ok": 0, "sub": "~company dividends"}},
+  {"name": "Round 94: 60 or over: ₹1,00,000 is within the limit, nothing to give", "in": {"inc": 300000, "age": "s60", "nm_1": "A", "am_1": 100000, "ty_1": "bank"}, "expect": {"n.ok": 1, "n.give": 0, "verdict": "~you don’t need to"}},
+  {"name": "Round 94: 60 or over: ₹1,00,001 is over it", "in": {"inc": 300000, "age": "s60", "nm_1": "A", "am_1": 100001, "ty_1": "bank"}, "expect": {"n.give": 1}},
+  {"name": "Round 94: EPF: TDS starts at ₹50,000, not above it", "in": {"inc": 300000, "nm_1": "EPFO", "am_1": 50000, "ty_1": "epf"}, "expect": {"n.give": 1}},
+  {"name": "Round 94: rent of ₹50,000 in the year can't pass ₹50,000 in a month; ₹50,001 can", "in": {"inc": 300000, "nm_1": "X", "am_1": 50000, "ty_1": "rent", "nm_2": "Y", "am_2": 50001, "ty_2": "rent"}, "expect": {"n.give": 1, "verdict": "~to Y"}},
+  {"name": "Round 94: income ₹13,00,000: tax ₹78,000, so no", "in": {"inc": 1300000, "nm_1": "A", "am_1": 60000, "ty_1": "bank"}, "expect": {"n.ok": 0, "n.tax": 78000}},
+  {"name": "Round 94: non-resident with a bank listed: no", "in": {"inc": 300000, "res": "nr", "nm_1": "A", "am_1": 60000, "ty_1": "bank"}, "expect": {"n.ok": 0}},
+  {"name": "Round 94: a payer listed but no income: asks for it", "in": {"nm_1": "A", "am_1": 60000, "ty_1": "bank"}, "expect": {"empty": true, "emptySub": "~Enter your estimated taxable income"}},
+  {"name": "Round 94: a payer's name is shown as text, never as markup", "in": {"inc": 300000, "nm_1": "<i>x", "am_1": 60000, "ty_1": "bank"}, "expect": {"n.give": 1, "verdict": "~&lt;i"}}
  ]
 }

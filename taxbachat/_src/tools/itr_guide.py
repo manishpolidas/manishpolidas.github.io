@@ -16,9 +16,69 @@ CSS = """
 .itrg-t{flex:1 1 280px}
 .itrg-a{font-weight:700;font-variant-numeric:tabular-nums}
 .itrg-n{margin:2px 0 0 32px;font-size:13.5px;color:var(--muted)}
+.y26-c{display:flex;width:100%;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.y26-c input{width:20px;height:20px;flex:none}
+.y26-l{padding-inline-start:24px}
+.y26-l li{margin:0 0 10px}
 .itrg-l input:checked~.itrg-b{opacity:.55}
 @media print{#tf,.lede,.tprose,.tsrc,.trel,.tnear,.crumb,.tfav,.tb-priv{display:none!important}.itrg-h .lnk{display:none}.itrg-l li{break-inside:avoid}}
 """
+
+
+# ---- BEGIN round-92 E22: tax year 2026-27, the first return under the 2025 Act. English only.
+# FORMS_OUT: read on incometax.gov.in on FORMS_CHECKED: the download page's newest choice is AY 2026-27 (income of
+# 2025-26), and Latest News (January to December 2026) announces no return form for tax year 2026-27. When the forms come
+# out, rewrite _notice() and the first step (STALE_TEXT in build.py has the reminder).
+FORMS_CHECKED = "27 December 2026"
+
+
+def _notice(ui):
+    return (f'<p class="hint" lang="en-IN"><b>The return forms for tax year 2026-27 are not out yet.</b> On {FORMS_CHECKED} the '
+            "e-filing portal had none. See "
+            # index.html: the steps are on the English page only, and the Hindi build would turn the plain link into its own page's.
+            f'<a hreflang="en-IN" href="{ui.BASE}itr-filing-guide/index.html#first-return">what you can do now, step by step</a>.</p>')
+
+
+def _first_return(ui):
+    from config import DEADLINES as D
+    A = ui.tool
+    kinds = [("sal", "Salary or pension"), ("os", "Interest or dividends"), ("house", "Rent from a house"),
+             ("cg", "Sold shares, funds, property or gold"), ("biz", "Business or freelance work"),
+             ("abroad", "Assets or income abroad")]
+    pick = "".join(f'<label class="y26-c"><input type="checkbox" data-y="{k}"> {t}</label>' for k, t in kinds)
+    li = lambda b, t, f="": f'<li{f" data-for={chr(34)}{f}{chr(34)}" if f else ""}><b>{b}.</b> {t}</li>'
+    steps = "".join([
+        li("Pay any advance tax still due", ui.until(D["mar15"]["iso"], f"The last instalment for this year is due by {D['mar15']['long']}. ",
+                                                          f"The last instalment was due by {D['mar15']['long']}. Pay what is left before you file. ") +
+           f"The {A('advance-tax-calculator', 'advance tax calculator')} works it out."),
+        li("Get Form 130 from each employer", "It replaces Form 16. Each employer you worked for in the year gives one, by 15 June 2027 (rule 215).", "sal"),
+        li("Collect your interest and dividend papers", "Bank interest certificates, and Form 131 (it replaces Form 16A) where tax was cut.", "os"),
+        li("Add up the rent", "You need the rent received, the municipal tax you paid and the loan’s interest certificate. "
+           f"Use the {A('rental-income-tax-calculator', 'rental income calculator')}.", "house"),
+        li("Work out your gains", "Get the broker’s or fund’s statement, or the sale and purchase deeds. "
+           f"Use the {A('capital-gains-statement-analyser', 'statement analyser')} or the {A('property-capital-gains-calculator', 'property gains calculator')}.", "cg"),
+        li("Close your books for the year", f"Check whether you need an audit with the {A('tax-audit-checker', 'tax audit checker')}.", "biz"),
+        li("List what you hold abroad", "Accounts, shares and other assets outside India, and income from them. Rule 164 does not let you use ITR-1 or ITR-4 with these.", "abroad"),
+        li("Match everything with Form 168", "It is the yearly statement on the e-filing portal of the tax cut and paid in your name (rule 245). "
+           "Compare each payer, amount and tax with your own papers. If one is wrong or missing, ask the payer to correct it before you file. "
+           f"The {A('tds-reconciliation', 'TDS matching tool')} compares the lists."),
+        li("Check that the forms are out", f"On {FORMS_CHECKED} the portal’s download page went up to “Assessment Year 2026-27”. That is for income of 2025-26: "
+           "<b>do not use it for tax year 2026-27</b>. We found no date for the new forms."),
+        li("Pick your form", "Rule 164 of the Income-tax Rules, 2026, as first notified, already says who uses which form this year: ITR-1 to ITR-4 for individuals. "
+           f"What the forms ask is not known yet. The {A('which-itr-form', 'ITR form finder')} helps you choose; check it against the form when it is out."),
+        li("Check before you submit", f"Go through the {A('pre-filing-checklist', 'pre-filing checklist')} and pay any tax still due."),
+        li("File on time", f"The last date is {D['itr']['long']} for most people (section 263(1)). The date for filing to open is not announced.", "!biz"),
+        li("File on time", f"With business or professional income and no audit, the last date is {D['itrbiz']['long']} (section 263(1), as changed by the "
+           "Finance Act, 2026). It is later if your accounts must be audited.", "biz"),
+        li("Verify the return", "An unverified return does not count as filed. The portal now allows 30 days after filing; check that this still holds in 2027."),
+    ])
+    return (f'<div id="y26"><p><b>The return forms for tax year 2026-27 (1 April 2026 to 31 March 2027) were not on the e-filing portal on {FORMS_CHECKED}.</b> '
+            "You file in 2027. Most of the work can be done before the forms come out.</p>"
+            f'<fieldset class="fs" id="y26-pick" hidden><legend>What did you have in the year?</legend>{pick}'
+            '<p class="small" id="y26-n" role="status"></p></fieldset>'
+            f'<ol class="y26-l">{steps}</ol>'
+            "<p class=\"small\">Returns for 2025-26 and earlier years stay on the old forms (rule 164(14)). Your ticks here are not saved.</p></div>")
+# ---- END round-92 E22
 
 
 def tools(ui):
@@ -26,7 +86,8 @@ def tools(ui):
     A = ui.tool
     years = [("2026-27", "2026-27"), ("2025-26", "2025-26"), ("2024-25", "2024-25"), ("2023-24", "2023-24")]
     form = (
-        '<p class="small" id="itrg-fill" role="status" hidden></p>'
+        _notice(ui)  # round-92 E22
+        + '<p class="small" id="itrg-fill" role="status" hidden></p>'
         + fs("You and the year",
              sel("year", "Tax year", years, "1 April to 31 March. Tax year 2026-27 is filed in 2027.", pick="2026-27")
              + fld("age", "Your age on 31 March", "60 and 80 change the old regime", "35", p="age")
@@ -99,14 +160,16 @@ def tools(ui):
              "figure came from and what to check it against. It is a checklist to help you fill the return yourself, not the return.",
         form=form,
         script="t/itrg-page.js",
-        scripts=("t/fguide-lib.js", "t/allow-common.js", "t/itrg-core.js"),
+        scripts=("t/fguide-lib.js", "t/allow-common.js", "t/itrg-core.js", "t/itr-path-2627.js"),
         example={"year": "2025-26", "age": "34", "res": "res", "regime": "old", "hp": "1", "salary": "1800000", "hraex": "120000",
                  "pt": "2500", "home": "200000", "fd": "40000", "ltcg112a": "90000", "c80": "150000", "d80": "25000", "tds": "140000"},
         layout="stack",
         out_title="Your checklist",
         empty="Enter your salary and other income to see your checklist.",
         css=CSS,
+        ids={"Your first return under the new Act: tax year 2026-27": "first-return"},  # round-92 E22
         sections=[
+            ("Your first return under the new Act: tax year 2026-27", _first_return(ui)),  # round-92 E22
             ("How to use it", ui.steps([
                 ("Fill the page", f"Your {A('income-tax-calculator', 'income tax calculator')}, {A('hra-calculator', 'HRA')} and "
                  f"{A('home-loan-tax-calculator', 'home-loan')} figures, and a Form 16 kept on the {A('form-16-reader', 'Form 16 reader')}, "
@@ -140,12 +203,13 @@ def tools(ui):
                 ("Where are my ticks kept?", "Only in this browser, on this device. Clear them with the link above the list."),
             ])),
         ],
-        sources=[("Income Tax Department: e-filing portal, return forms and utilities", "https://www.incometax.gov.in/iec/foportal/"),
+        sources=[("Income Tax Department: return form downloads (newest choice on 27 December 2026: AY 2026-27)", "https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns"),  # round-92 E22
+                 ("Income Tax Department: e-filing portal, return forms and utilities", "https://www.incometax.gov.in/iec/foportal/"),
                  ("Income Tax Department: ITR-1 (Sahaj) FAQs (who can use it, up to two house properties)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/ITR1-FAQ"),
                  ("Income Tax Department: ITR-4 (Sugam) FAQs (who can use it, 44AD, 44ADA and 44AE)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr%204-faqs"),
                  ("Income Tax Department: e-verify your return FAQs (30 days to verify)", "https://www.incometax.gov.in/iec/foportal/help/e-filing-e-verify-your-return-faq"),
                  ("Income Tax Department: user manual on filing a return after condonation of delay (119(2)(b), 139(9A))", "https://www.incometax.gov.in/iec/foportal/help/raise-e-filing-service-requests-um"),
                  ("Income-tax Act, 2025 on India Code", "https://www.indiacode.nic.in/")],
-        verified="2026-12-18",
+        verified="2026-12-27",
         assume="Information, not advice. A checklist to help you fill your return yourself, built only from what you enter. Field labels, schedule names and section numbers on the portal may differ; verify each line on the form you open.",
     )]

@@ -3472,6 +3472,23 @@ Q("unpaid-rent-vacancy", "invest", "My tenant did not pay rent, or the flat was 
   alt=["tenant will not pay rent", "tenant not paying rent tax", "vacant flat tax", "tenant left without paying rent"],
   kw="unpaid tenant default vacant vacancy empty flat months annual value rule 21 23", s=["itd"], ck="2026-12-27")
 # ---- END round-83 ask-batch
+# ---- BEGIN round-84 gig-worker-earnings-calculator, shop-price-margin-calculator (everyday money; the visitor's own figures)
+Q("gig-real-earning", "business", "How much do I really earn from delivery or cab-app work after petrol?",
+  "Take one month. Add what the apps paid you and your tips, then take off petrol, repairs, vehicle rent or EMI, app fees and your phone. Divide by all "
+  "the hours you were out, waiting included. The calculator does this with your figures and shows what to set aside for income tax, if any.",
+  tl=["gig-worker-earnings-calculator", "vehicle-total-cost-of-ownership"],
+  alt=["delivery boy real earning after petrol", "delivery partner earning per hour", "cab driver real income after fuel", "gig worker earning calculator",
+       "rider petrol kharcha ke baad kamai", "is food delivery work worth it"],
+  kw="gig worker delivery rider cab driver bike taxi app earning hour petrol fuel emi platform", s=["itd"], ck="2026-12-27")
+Q("shop-selling-price", "business", "What price should I sell my product at to make a profit?",
+  "Start with what one unit costs you, then leave room for the platform fee, any flat fee and the margin you want, and add GST if you charge it. Margin is "
+  "profit as a share of the price; markup is profit as a share of the cost, so the same profit gives two different figures. The calculator finds the price and "
+  "how many you must sell to cover your monthly costs.",
+  tl=["shop-price-margin-calculator", "gst-calculator"],
+  alt=["selling price for my product", "margin vs markup", "break even units calculator", "price after marketplace commission", "profit margin calculator shop",
+       "dukan me kitne ka bechu"],
+  kw="shop selling price margin markup break-even units product commission profit seller", s=["gst"], ck="2026-12-27")
+# ---- END round-84 gig-worker-earnings-calculator, shop-price-margin-calculator
 
 def _curly(x):
     if isinstance(x, str):

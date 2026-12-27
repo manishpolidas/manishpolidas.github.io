@@ -1,0 +1,21 @@
+{
+ "page": "gig-worker-earnings-calculator/",
+ "fn": "gig-worker-earnings-calculator",
+ "tol": 0.01,
+ "cases": [
+  {"name": "Nothing typed", "in": {}, "expect": {"empty": true, "emptySub": "~Enter what the apps paid"}},
+  {"name": "Page example: 2,500 ÷ 50 × 100 = 5,000 fuel; 33,000 − 10,000 = 23,000; ÷ 240 = 95.83; ÷ 800 = 28.75; profit (33,000 − 7,000) × 12 = 3,12,000, no tax", "in": {"pay": 32000, "tips": 1000, "hrs": 240, "ord": 800, "fuelm": "km", "km": 2500, "kmpl": 50, "lp": 100, "rep": 1200, "emi": 3000, "fees": 300, "oth": 500}, "expect": {"n.fuel": 5000, "n.costs": 10000, "n.left": 23000, "n.profit": 312000, "n.aside": 0, "n.keep": 23000, "n.hour": 95.83, "n.per": 28.75, "n.gross": 137.5}},
+  {"name": "Taxed: profit 1,30,000 × 12 = 15,60,000; tax (20,000 + 40,000 + 54,000) × 1.04 = 1,18,560; 9,880 a month; (1,30,000 − 9,880) ÷ 200 = 600.6", "in": {"pay": 150000, "fuelm": "bill", "fuel": 20000, "hrs": 200}, "expect": {"n.profit": 1560000, "n.extra": 118560, "n.aside": 9880, "n.keep": 120120, "n.hour": 600.6}},
+  {"name": "An EMI of 10,000 lowers what is kept, not the tax", "in": {"pay": 150000, "fuelm": "bill", "fuel": 20000, "hrs": 200, "emi": 10000}, "expect": {"n.extra": 118560, "n.keep": 110120}},
+  {"name": "Vehicle rent of 10,000 lowers both: profit 14,40,000, tax (60,000 + 36,000) × 1.04 = 99,840, 8,320 a month", "in": {"pay": 150000, "fuelm": "bill", "fuel": 20000, "hrs": 200, "rent": 10000}, "expect": {"n.profit": 1440000, "n.extra": 99840, "n.keep": 111680}},
+  {"name": "On top of a salary of 12,75,000 (no tax alone): 13,20,000 taxed (60,000 + 18,000) × 1.04 = 81,120; 6,760 a month", "in": {"pay": 10000, "fuelm": "bill", "sal": 1275000}, "expect": {"n.extra": 81120, "n.aside": 6760, "n.keep": 3240}},
+  {"name": "Same with 500 a month already cut: profit 1,26,000, tax 78,900 × 1.04 = 82,056, 6,838 − 500 = 6,338", "in": {"pay": 10000, "fuelm": "bill", "sal": 1275000, "tds": 500}, "expect": {"n.profit": 126000, "n.extra": 82056, "n.aside": 6338, "n.keep": 3662}},
+  {"name": "Tax cut but none due: 200 a month comes back", "in": {"pay": 20000, "fuelm": "bill", "tds": 200}, "expect": {"n.aside": 0, "n.back": 200, "n.keep": 20000, "hint": "~filing a return"}},
+  {"name": "One month only: profit 1,30,000, no tax", "in": {"pay": 150000, "fuelm": "bill", "fuel": 20000, "hrs": 200, "mon": 1}, "expect": {"n.profit": 130000, "n.aside": 0, "n.keep": 130000}},
+  {"name": "Costs above pay: 5,000 − 8,000 = −3,000, −15 an hour", "in": {"pay": 5000, "fuelm": "bill", "fuel": 8000, "hrs": 200}, "expect": {"n.keep": -3000, "n.hour": -15, "n.profit": 0, "verdict": "~more than the work pays"}},
+  {"name": "No hours: a month's figure", "in": {"pay": 20000, "fuelm": "bill", "fuel": 5000}, "expect": {"n.keep": 15000, "n.hour": 0, "verdict": "~a month"}},
+  {"name": "Too many hours", "in": {"pay": 20000, "hrs": 800}, "expect": {"empty": true, "emptySub": "~744"}},
+  {"name": "Km with no mileage", "in": {"pay": 20000, "fuelm": "km", "km": 1000, "lp": 100}, "expect": {"empty": true, "emptySub": "~one litre"}},
+  {"name": "Km with no fuel price", "in": {"pay": 20000, "fuelm": "km", "km": 1000, "kmpl": 50}, "expect": {"empty": true, "emptySub": "~price you pay"}}
+ ]
+}

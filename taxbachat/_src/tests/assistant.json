@@ -1807,6 +1807,8 @@
   {"name": "Round-83 transfer-double-accommodation-perk-calculator: Reach", "eval": "TLR(\"two accommodations on transfer 90 days\",\"two-company-homes-transfer\",\"transfer-double-accommodation-perk-calculator\")"},
   {"name": "Round-83 transport-employer-free-travel-perk: Reach", "eval": "TLR(\"airline staff free ticket tax\",\"transport-staff-free-travel\",\"transport-employer-free-travel-perk\")"},
   {"name": "Round-83 ups-retirement-payout-checker: Reach", "eval": "TLR(\"ups lump sum calculation\",\"ups-payout-amount\",\"ups-retirement-payout-checker\")"},
-  {"name": "Round-83 vacancy-and-unpaid-rent-checker: Reach", "eval": "TLR(\"tenant not paying rent tax\",\"unpaid-rent-vacancy\",\"vacancy-and-unpaid-rent-checker\")"}
+  {"name": "Round-83 vacancy-and-unpaid-rent-checker: Reach", "eval": "TLR(\"tenant not paying rent tax\",\"unpaid-rent-vacancy\",\"vacancy-and-unpaid-rent-checker\")"},
+  {"name": "Round-84 gig-worker-earnings-calculator: Reach", "eval": "TLR(\"delivery boy real earning after petrol\",\"gig-real-earning\",\"gig-worker-earnings-calculator\")"},
+  {"name": "Round-84 shop-price-margin-calculator: Reach", "eval": "TLR(\"margin vs markup\",\"shop-selling-price\",\"shop-price-margin-calculator\")"}
  ]
 }

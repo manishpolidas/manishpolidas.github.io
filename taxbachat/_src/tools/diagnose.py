@@ -157,6 +157,7 @@ def tools(ui):
     )
     quiz = dict(
         slug="which-regime-quiz", group="tax", order=13,
+        next=[("first-job-path", "Your first job? What to do, month by month", "en"), ("old-vs-new", "Check both regimes with your own numbers")],  # round-90
         name="Which regime quiz",
         blurb="Eight questions, one answer: Old, New, or close enough that you should check with your own numbers.",
         keywords=["old or new regime", "which regime should i choose", "quiz", "regime choice", "old vs new quiz"],

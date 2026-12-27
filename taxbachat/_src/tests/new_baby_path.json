@@ -1,0 +1,163 @@
+{
+ "page": "new-baby-path/",
+ "fn": "new-baby-path",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date of birth"
+   }
+  },
+  {
+   "name": "Example: cost x 1.08^18 = 39,96,019 needed at 18; 216 months at 1.08^(1/12)-1 = 8,582 a month; 8,582/80,000 = 10.7%; 20 Dec +5 25 Dec (passed), +7 27 Dec (passed), +10 30 Dec, +21 10 Jan, +30 19 Jan, +45 3 Feb, +60 18 Feb, +75 5 Mar, +90 20 Mar",
+   "in": {
+    "born": "2026-12-20",
+    "who": "girl",
+    "kind": "ug",
+    "goal": 1000000,
+    "inc": 80000,
+    "job": true,
+    "hc": true
+   },
+   "expect": {
+    "n.age": 0,
+    "n.monthly": 8582,
+    "n.future": 4501628,
+    "n.share": 10.7,
+    "n.ids": "birth,leave,cover,budget,fund,life,ids,nominee,gifts,ssy,ppf,nps,edu,tax,file,fees",
+    "n.dates": "birth:,leave:,cover:2026-12-30,budget:2027-01-10,fund:2027-01-19,life:2027-01-19,ids:2027-02-03,nominee:2027-02-03,gifts:2027-02-03,ssy:2027-02-18,ppf:2027-02-18,nps:2027-03-05,edu:2027-03-05,tax:2027-03-20,file:2027-03-20,fees:",
+    "verdict": "~₹8,582"
+   }
+  },
+  {
+   "name": "Due 1 March 2027: hospital 45 days before = 15 Jan, leave 30 days before = 30 Jan",
+   "in": {
+    "born": "2027-03-01",
+    "who": "ns",
+    "job": true
+   },
+   "expect": {
+    "n.ids": "hosp,leave,birth,newcover,budget,fund,life,ids,nominee,gifts,ssy,ppf,nps,edu,tax,file,fees",
+    "n.monthly": 0,
+    "verdict": "~steps",
+    "n.dates": "~hosp:2027-01-15,leave:2027-01-30,birth:2027-03-06"
+   }
+  },
+  {
+   "name": "Born today: no hospital step; a boy: no Sukanya step",
+   "in": {
+    "born": "2026-12-28",
+    "who": "boy",
+    "hc": true
+   },
+   "expect": {
+    "n.ids": "birth,cover,budget,fund,life,ids,nominee,gifts,ppf,nps,edu,tax,file,fees"
+   }
+  },
+  {
+   "name": "Due tomorrow: the hospital step is still there",
+   "in": {
+    "born": "2026-12-29",
+    "who": "boy",
+    "hc": true
+   },
+   "expect": {
+    "n.ids": "hosp,birth,cover,budget,fund,life,ids,nominee,gifts,ppf,nps,edu,tax,file,fees"
+   }
+  },
+  {
+   "name": "School: 60 months, cost x 1.08^5 = 14,69,328 needed at 5; 20,143 a month",
+   "in": {
+    "born": "2026-12-20",
+    "kind": "school",
+    "goal": 1000000
+   },
+   "expect": {
+    "n.monthly": 20143,
+    "n.future": 2323635,
+    "n.share": null
+   }
+  },
+  {
+   "name": "Second birthday today: age 2, 192 months, 9,086",
+   "in": {
+    "born": "2024-12-28",
+    "kind": "ug",
+    "goal": 1000000
+   },
+   "expect": {
+    "n.age": 2,
+    "n.monthly": 9086
+   }
+  },
+  {
+   "name": "Second birthday tomorrow: age 1",
+   "in": {
+    "born": "2024-12-29",
+    "kind": "ug",
+    "goal": 1000000
+   },
+   "expect": {
+    "n.age": 1
+   }
+  },
+  {
+   "name": "Third birthday today: not a new baby",
+   "in": {
+    "born": "2023-12-28"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~under three"
+   }
+  },
+  {
+   "name": "Day before the third birthday",
+   "in": {
+    "born": "2023-12-29"
+   },
+   "expect": {
+    "n.age": 2
+   }
+  },
+  {
+   "name": "301 days ahead",
+   "in": {
+    "born": "2027-10-25"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~ten months"
+   }
+  },
+  {
+   "name": "300 days ahead",
+   "in": {
+    "born": "2027-10-24"
+   },
+   "expect": {
+    "n.age": 0
+   }
+  },
+  {
+   "name": "More than the family earns",
+   "in": {
+    "born": "2026-12-20",
+    "kind": "ug",
+    "goal": 10000000,
+    "inc": 80000
+   },
+   "expect": {
+    "n.monthly": 85816,
+    "hint": "~more than your take-home"
+   }
+  },
+  {
+   "name": "Same sum as the education cost planner, and links carry age 0, the course, the cost and the income",
+   "eval": "(function(){var r=TB.calc['new-baby-path']({born:'2026-12-20',who:'girl',kind:'ug',goal:1500000,inc:80000}),o=TB.calc['education-cost-planner']({age:0,course:'ug',cost:1500000,save:0,_given:{age:true,cost:true}});if(o.n.monthly!==r.n.monthly)return 'monthly '+r.n.monthly;var w=['education-cost-planner/?age=0&amp;course=ug&amp;cost=1500000','sukanya-samriddhi-calculator/?gage=0','nps-vatsalya-calculator/?cage=0','household-budget-planner/?b_inc=80000'].filter(function(x){return r.html.indexOf(x)<0});return w.length?'missing '+w.join(' '):true})()"
+  }
+ ]
+}

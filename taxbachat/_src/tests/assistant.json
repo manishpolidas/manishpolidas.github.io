@@ -1918,6 +1918,8 @@
   {"name": "Round-89 loan-closure-document-delay: Reach", "eval": "TLR(\"loan paid bank not returning property papers\",\"loan-papers-late\",\"loan-closure-document-delay\")"},
   {"name": "Round-89 credit-report-error-compensation: Reach", "eval": "TLR(\"wrong loan showing in my cibil\",\"credit-report-error\",\"credit-report-error-compensation\")"},
   {"name": "Round-90 death-in-family-path: Reach", "eval": "TLR(\"father died what to do now\",\"death-first-steps\",\"death-in-family-path\")"},
-  {"name": "Round-90 job-loss-path: Reach", "eval": "TLR(\"i was laid off what to do\",\"lost-job-runway\",\"job-loss-path\")"}
+  {"name": "Round-90 job-loss-path: Reach", "eval": "TLR(\"i was laid off what to do\",\"lost-job-runway\",\"job-loss-path\")"},
+  {"name": "Round-90 first-job-path: Reach", "eval": "TLR(\"got first job what to do\",\"first-job-steps\",\"first-job-path\")"},
+  {"name": "Round-90 new-baby-path: Reach", "eval": "TLR(\"had a baby what money things to do\",\"new-baby-steps\",\"new-baby-path\")"}
  ]
 }

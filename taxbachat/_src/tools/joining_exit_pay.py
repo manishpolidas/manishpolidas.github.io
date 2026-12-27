@@ -106,7 +106,8 @@ def tools(ui):
         example={"kind": "join", "payer": "emp", "when": "before", "amt": "500000", "inc": "1500000", "regime": "new", "age": "35"},
         empty="Choose the payment, who pays it and when to see how it is taxed.",
         out_title="How it is taxed",
-        next=[("advance-salary-relief-calculator", "Salary paid in advance: relief calculator", "en"),
+        next=[("first-job-path", "Your first job? What to do, month by month", "en"),  # round-90
+              ("advance-salary-relief-calculator", "Salary paid in advance: relief calculator", "en"),
               ("retirement-lumpsum-relief-calculator", "Relief on compensation, gratuity or commuted pension", "en"),
               ("income-heads-finder", "Which head is each of your incomes under?")],
         related=["relief-for-salary-arrears"],

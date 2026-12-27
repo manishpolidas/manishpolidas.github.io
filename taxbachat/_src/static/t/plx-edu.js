@@ -9,7 +9,9 @@
     abroad: { n: "Postgraduate degree abroad", start: 22, dur: 2, cost: 5000000 }
   };
 
-  TB.tool({
+  // Round 90: a life-path page borrows this sum, so away from its own page the script only registers it.
+  var own = document.querySelector('#tf[data-tool="education-cost-planner"]');
+  (own || !document.getElementById("tf") ? TB.tool : function (c) { TB.calc["education-cost-planner"] = c.calc; })({
     calc: function (v) {
       var c = C[v.course] || C.ug;
       if (!v._given || !v._given.age) return { empty: true, emptySub: "Enter your child’s age, in years. For a baby, type 0." };

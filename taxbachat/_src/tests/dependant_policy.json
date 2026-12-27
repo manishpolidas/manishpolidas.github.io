@@ -1,0 +1,25 @@
+{
+ "page": "disabled-dependant-policy-checker/",
+ "fn": "disabled-dependant-policy-checker",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the disability percentage"}},
+  {"name": "Qualifies: 45%, premium 80,000, old regime, income 12,00,000: 75,000 at 30% x 1.04 = 23,400",
+   "in": {"pct": "45", "prem": "80000", "paid": "80000", "inc": "1200000", "age": "45"}, "expect": {"n.pol": "yes", "n.ded": 75000, "n.spent": 75000, "n.saved": 23400, "n.taxable": 0}},
+  {"name": "Example: severe, premium 60,000 (deduction up to 1,25,000), dependant dies first, 6,00,000 back: extra tax. Old: 10,75,000 = 1,12,500 + 22,500 = 1,35,000; 16,75,000 = 1,12,500 + 2,02,500 = 3,15,000; diff 1,80,000 x 1.04 = 1,87,200",
+   "in": {"pct": "80", "trig": "both", "nom": "for", "prem": "60000", "paid": "600000", "ev": "first", "recd": "600000", "inc": "1200000", "age": "45"},
+   "expect": {"n.pol": "yes", "n.ded": 125000, "n.spent": 60000, "n.taxable": 600000, "n.extra": 187200}},
+  {"name": "Not paid back yet: the premiums, 6,00,000", "in": {"pct": "80", "paid": "600000", "ev": "first"}, "expect": {"n.taxable": 600000, "sub": "~Enter your income"}},
+  {"name": "4,00,000 back on 6,00,000 paid: 4,00,000", "in": {"pct": "80", "paid": "600000", "ev": "first", "recd": "400000"}, "expect": {"n.taxable": 400000}},
+  {"name": "9,00,000 back on 6,00,000 paid: 6,00,000", "in": {"pct": "80", "paid": "600000", "ev": "first", "recd": "900000"}, "expect": {"n.taxable": 600000}},
+  {"name": "New regime: no deduction, still taxed. 12,00,000 to 14,00,000: nil (rebate) to 80,000... 60,000 + 2,00,000 x 15% = 90,000 x 1.04 = 93,600",
+   "in": {"pct": "80", "prem": "0", "paid": "200000", "ev": "first", "recd": "200000", "regime": "new", "inc": "1200000", "age": "45"}, "expect": {"n.ded": 0, "n.taxable": 200000, "n.extra": 93600}},
+  {"name": "Policyholder dies: nothing under 127(4)", "in": {"pct": "80", "prem": "60000", "ev": "me"}, "expect": {"n.taxable": 0}},
+  {"name": "Pays on a fixed date: fails", "in": {"pct": "45", "prem": "60000", "trig": "date"}, "expect": {"n.pol": "no", "n.ded": 0}},
+  {"name": "From 60 with premiums still paid: fails", "in": {"pct": "45", "prem": "60000", "trig": "sixtyon"}, "expect": {"n.pol": "no"}},
+  {"name": "Nominee for themselves: fails, but care spending of 30,000 still earns up to 75,000", "in": {"pct": "45", "prem": "60000", "nom": "else", "care": "30000"}, "expect": {"n.pol": "no", "n.ded": 75000, "n.spent": 30000}},
+  {"name": "Approval not known", "in": {"pct": "45", "prem": "60000", "appr": "ask"}, "expect": {"n.pol": "ask", "n.ded": 75000}},
+  {"name": "Dependant claims their own deduction: none for you", "in": {"pct": "45", "prem": "60000", "own": true}, "expect": {"n.pol": "yes", "n.ded": 0}},
+  {"name": "39%: none", "in": {"pct": "39", "prem": "60000"}, "expect": {"n.ded": 0}}
+ ]
+}

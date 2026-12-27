@@ -66,6 +66,10 @@ def _calc(ui):
         assume="Assumes the rules as the site's guides state them: old regime only, and you are resident in India. It does not "
                "decide whether a disease is on the list or a certificate is valid; that rests on the papers you hold.",
         related=["own-disability-80u", "disabled-dependant-80dd", "specified-diseases-80ddb"],
+        # ---- BEGIN round-74 disability-certificate-tracker, disabled-dependant-policy-checker
+        next=[("disability-certificate-tracker", "How long your disability certificate lasts", "en"),
+              ("disabled-dependant-policy-checker", "A maintenance policy for a disabled dependant", "en")],
+        # ---- END round-74 disability-certificate-tracker, disabled-dependant-policy-checker
         sections=[
             ("How this is worked out", ui.steps([
                 ("Your own disability (80U, section 154)", "Resident, with a disability certified at 40% or more: a flat ₹75,000, "

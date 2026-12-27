@@ -99,7 +99,8 @@ def tools(ui):
         related=["30-percent-deduction-on-rent", "municipal-taxes-on-a-rented-home"],
         next=[("rental-income-tax-calculator", "Units let out: tax on the rent"),
               ("multiple-properties-tax-calculator", "Homes held as an investment: tax on each"),
-              ("property-deal-value-gap-checker", "Selling below the circle rate?")],
+              ("property-deal-value-gap-checker", "Selling below the circle rate?"),
+              ("stock-conversion-gain-calculator", "Land turned into business stock? Gain and business income", "en")],  # round-70 stock-conversion-gain-calculator
         assume="Assumes the units are finished and held for sale in your business, each could fetch the same rent "
                "all year, units let stay let at that rent, and the tax is the extra tax on this income added to your "
                "other income at the 2026-27 rates (a company with turnover within the limit for the lower rate, "

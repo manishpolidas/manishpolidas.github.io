@@ -2008,6 +2008,13 @@ GUIDE_CALC.update({
     "transfers-that-are-not-taxed": ("inherited-gifted-asset-cost-finder", "the cost and holding date you carry over"),
 })
 # ---- END round-65 inherited-gifted-asset-cost-finder
+# ---- BEGIN round-70 compulsory-acquisition-compensation-calculator (section 67(12), old 45(5): award, enhanced compensation and interest by tax year)
+GUIDE_CALC.update({
+    "compulsory-acquisition-of-farmland": ("compulsory-acquisition-compensation-calculator", "your compensation by tax year"),
+    "interest-on-enhanced-compensation": ("compulsory-acquisition-compensation-calculator", "the interest and gain on your compensation"),
+    "reinvest-after-compulsory-acquisition": ("compulsory-acquisition-compensation-calculator", "the gain on your award and when to reinvest"),
+})
+# ---- END round-70 compulsory-acquisition-compensation-calculator
 # ---- BEGIN round-69 refund-adjusted-against-demand (section 438, old 245: a refund set off against an old demand, often fixed by rectification)
 GUIDE_CALC.update({
     "rectification-request": ("refund-adjusted-against-demand", "your reply when a refund is set off against an old demand"),

@@ -1,0 +1,27 @@
+{
+ "page": "pf-withdrawal-eligibility-checker/",
+ "fn": "pf-withdrawal-eligibility-checker",
+ "tol": 1,
+ "cases": [
+  {"name": "Worked example: 3,00,000 x 25% = 75,000 stays, 2,25,000 out; at 10%, 2,70,000", "in": {"pf_ee": 200000, "pf_er": 100000, "pf_why": "wed", "pf_svc": 36, "pf_need": 150000}, "expect": {"next": "~part.Check that", "n.now": 225000, "n.stay": 75000, "n.alt": 270000, "hint": "~could not confirm it is in force"}},
+  {"name": "11 months: nothing, 1 month more", "in": {"pf_ee": 200000, "pf_er": 100000, "pf_why": "ill", "pf_svc": 11}, "expect": {"n.now": 0, "n.state": "service", "verdict": "~1 month"}},
+  {"name": "Exactly 12 months: 2,25,000", "in": {"pf_ee": 200000, "pf_er": 100000, "pf_why": "ill", "pf_svc": 12}, "expect": {"n.now": 225000}},
+  {"name": "Job loss, 0 months: 75% at once", "in": {"pf_ee": 200000, "pf_er": 100000, "pf_why": "job", "pf_svc": 24, "pf_idle": 0}, "expect": {"n.now": 225000, "n.alt": 270000, "hint": "~12 months from now"}},
+  {"name": "Job loss, 1 month: 10% rule still keeps 10%", "in": {"pf_ee": 200000, "pf_er": 100000, "pf_why": "job", "pf_svc": 24, "pf_idle": 1}, "expect": {"n.now": 225000, "n.alt": 270000}},
+  {"name": "Job loss, 2 months: full under the approved rule only", "in": {"pf_ee": 200000, "pf_er": 100000, "pf_why": "job", "pf_svc": 24, "pf_idle": 2}, "expect": {"n.now": 225000, "n.alt": 300000}},
+  {"name": "Job loss, 11 months: 25% still stays", "in": {"pf_ee": 200000, "pf_er": 100000, "pf_why": "job", "pf_svc": 24, "pf_idle": 11}, "expect": {"n.now": 225000, "hint": "~1 month from now"}},
+  {"name": "Job loss, 12 months: all of it", "in": {"pf_ee": 200000, "pf_er": 100000, "pf_why": "job", "pf_svc": 24, "pf_idle": 12}, "expect": {"n.now": 300000, "n.stay": 0, "n.state": "wait"}},
+  {"name": "Job loss with 6 months' membership: not settled by the sources", "in": {"pf_ee": 200000, "pf_er": 100000, "pf_why": "job", "pf_svc": 6, "pf_idle": 1}, "expect": {"n.state": "ask", "verdict": "~ask EPFO"}},
+  {"name": "Job loss with 6 months' membership, 12 without a job: all", "in": {"pf_ee": 200000, "pf_er": 100000, "pf_why": "job", "pf_svc": 6, "pf_idle": 12}, "expect": {"n.now": 300000}},
+  {"name": "Education, 9 used: the 10th is open", "in": {"pf_ee": 200000, "pf_er": 100000, "pf_why": "edu", "pf_svc": 60, "pf_used": 9}, "expect": {"n.now": 225000, "hint": "~number 10 of 10"}},
+  {"name": "Education, 10 used: closed", "in": {"pf_ee": 200000, "pf_er": 100000, "pf_why": "edu", "pf_svc": 60, "pf_used": 10}, "expect": {"n.now": 0, "n.state": "count"}},
+  {"name": "Marriage, 4 used: open", "in": {"pf_ee": 200000, "pf_er": 100000, "pf_why": "wed", "pf_svc": 60, "pf_used": 4}, "expect": {"n.now": 225000}},
+  {"name": "Marriage, 5 used: closed", "in": {"pf_ee": 200000, "pf_er": 100000, "pf_why": "wed", "pf_svc": 60, "pf_used": 5}, "expect": {"n.now": 0, "n.state": "count"}},
+  {"name": "Retiring: all, no service test", "in": {"pf_ee": 200000, "pf_er": 100000, "pf_why": "ret", "pf_svc": 6}, "expect": {"n.now": 300000, "n.alt": 300000}},
+  {"name": "Need more than the limit: 2,50,000 - 2,25,000 = 25,000 short", "in": {"pf_ee": 200000, "pf_er": 100000, "pf_why": "home", "pf_svc": 36, "pf_need": 250000}, "expect": {"hint": "~₹25,000 more than you can take now"}},
+  {"name": "Own share only, 1,001 x 75% = 750.75, rounded down", "in": {"pf_why": "any", "pf_svc": 20, "pf_ee": 1001}, "expect": {"n.now": 750, "n.stay": 251}},
+  {"name": "No balance", "in": {"pf_svc": 20}, "expect": {"empty": true}},
+  {"name": "No service typed", "in": {"pf_ee": 200000, "pf_er": 100000}, "expect": {"empty": true}},
+  {"name": "Job loss, months without a job blank", "in": {"pf_ee": 200000, "pf_er": 100000, "pf_why": "job", "pf_svc": 24}, "expect": {"empty": true}}
+ ]
+}

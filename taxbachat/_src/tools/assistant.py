@@ -3550,6 +3550,21 @@ Q("fd-break-or-loan", "misc", "Should I break my FD or take a loan against it?",
   alt=["break fd or loan", "premature withdrawal of fd penalty", "loan against fd or break fd", "fd todna chahiye ya loan", "overdraft against fixed deposit"],
   kw="fd fixed deposit break premature penalty loan against overdraft ppf loan policy loan", s=["rbi"], ck="2026-12-27")
 # ---- END round-84 household-budget-planner, fd-break-or-loan-calculator
+# ---- BEGIN round-85 pf-withdrawal-eligibility-checker, retiree-monthly-income-planner
+Q("pf-withdraw-how-much", "misc", "How much PF can I withdraw for marriage, a house, illness or job loss?",
+  "After 12 months as a member you can ask for up to 75% of the balance, counting your share, your employer’s and the interest; 25% stays. If you lose "
+  "your job, the rest can come out after 12 months. On 19 November 2026 the EPF board approved keeping back only 10% and a wait of 2 months. We could "
+  "not confirm that is in force yet, so check on EPFO’s member site.",
+  tl=["pf-withdrawal-eligibility-checker", "epf-withdrawal-tax-calculator"],
+  alt=["how much pf can i withdraw for marriage", "pf kitna nikal sakte hain", "pf withdrawal after leaving job", "pf advance for house", "pf minimum balance 25 or 10 percent"],
+  kw="pf epf withdraw advance marriage house illness education job loss minimum balance nikalna", s=["epfo"], ck="2026-12-27")
+Q("retiree-monthly-income", "misc", "How much monthly income will my retirement money give?",
+  "It depends on how you split it. SCSS pays every three months, the post office monthly scheme pays every month, RBI bonds pay twice a year and an FD pays as you "
+  "arrange. Each has its own limit, and the interest is taxed. Enter your own split in the planner to see each month’s income after tax.",
+  tl=["retiree-monthly-income-planner", "scss-calculator"],
+  alt=["invest 30 lakh monthly income after retirement", "monthly income from retirement money", "retirement ke baad monthly income", "senior citizen monthly income plan"],
+  kw="retire retirement monthly income senior invest lakh scss pomis post office bonds fd split", s=["nsi"], ck="2026-12-27")
+# ---- END round-85 pf-withdrawal-eligibility-checker, retiree-monthly-income-planner
 
 def _curly(x):
     if isinstance(x, str):

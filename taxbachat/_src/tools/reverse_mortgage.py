@@ -88,7 +88,8 @@ def tools(ui):
         next=[("senior-citizen-tax-calculator", "Your tax on pension and interest"),
               ("retirement-corpus-calculator", "How much you need for retirement"),
               ("home-sale-net-proceeds-calculator", "Selling the house instead: what you keep"),
-              ("scss-calculator", "Senior Citizens Savings Scheme")],
+              ("scss-calculator", "Senior Citizens Savings Scheme"),
+              ("retiree-monthly-income-planner", "Monthly income from your savings", "en")],  # round-85
         assume="Information, not advice. The lender’s share, rate and years are what you enter; this page has no "
                "official figures for them. It takes the lender to size the payments so that, with interest added every "
                "month at a twelfth of the yearly rate, the loan reaches the lender’s share of today’s value when the "

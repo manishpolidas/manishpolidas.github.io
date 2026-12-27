@@ -1,0 +1,27 @@
+{
+ "page": "retiree-monthly-income-planner/",
+ "fn": "retiree-monthly-income-planner",
+ "tol": 1,
+ "cases": [
+  {"name": "Worked example: 30,750 x 4 + (5,550 + 3,500) x 12 = 2,31,600; 19,300 a month", "in": {"ri_corpus": 3000000, "ri_age": 65, "ri_scss": 1500000, "ri_mis": 900000, "ri_fd": 600000, "ri_fdr": 7, "ri_pen": 300000}, "expect": {"next": "~quarter.Keep a few", "n.year": 231600, "n.month": 19300, "n.tax": 0, "n.net": 19300, "n.low": 9050, "n.high": 39800}},
+  {"name": "SCSS 40 lakh typed: 30 lakh used, 61,500 x 4 (as the SCSS page); 10 lakh not placed", "in": {"ri_corpus": 4000000, "ri_age": 65, "ri_scss": 4000000}, "expect": {"n.scss": 246000, "n.rest": 1000000, "hint": "~is not counted"}},
+  {"name": "Monthly scheme alone: 9 lakh cap, 5,550 x 12 (as the POMIS page)", "in": {"ri_corpus": 2000000, "ri_age": 65, "ri_mis": 1500000}, "expect": {"n.mis": 66600, "n.rest": 1100000}},
+  {"name": "Couple: joint cap 15 lakh, 9,250 x 12", "in": {"ri_corpus": 2000000, "ri_age": 65, "ri_age2": 62, "ri_mis": 1500000}, "expect": {"n.mis": 111000, "n.rest": 500000}},
+  {"name": "Bonds: 10,00,000 x 8.05% / 2 = 40,250, July and January only", "in": {"ri_corpus": 1000000, "ri_age": 45, "ri_bond": 1000000}, "expect": {"n.bond": 80500, "n.low": 0, "n.high": 40250}},
+  {"name": "SCSS at 54: not open", "in": {"ri_corpus": 1000000, "ri_age": 54, "ri_scss": 1000000}, "expect": {"empty": true}},
+  {"name": "SCSS at 55: counted, with the retirement condition", "in": {"ri_corpus": 1000000, "ri_age": 55, "ri_scss": 1000000}, "expect": {"n.scss": 82000, "hint": "~only if you have retired"}},
+  {"name": "SCSS at 60: no condition shown, 10 lakh fully placed", "in": {"ri_corpus": 1000000, "ri_age": 60, "ri_scss": 1000000}, "expect": {"n.scss": 82000, "n.rest": 0}},
+  {"name": "New regime, pension 15 lakh: 14.25 to 16.71 lakh taxable = (1,34,200 - 93,750) x 1.04 = 42,068", "in": {"ri_corpus": 3000000, "ri_age": 65, "ri_scss": 3000000, "ri_pen": 1500000}, "expect": {"n.tax": 42068, "n.net": 16994}},
+  {"name": "Old regime, pension 6 lakh, 80TTB 50,000: 61,568 - 20,800 = 40,768 (the SCSS page's example)", "in": {"ri_corpus": 3000000, "ri_age": 65, "ri_scss": 3000000, "ri_pen": 600000, "regime": "old"}, "expect": {"n.tax": 40768, "n.net": 17103}},
+  {"name": "Old regime, bonds get no 80TTB: 80,500 x 20% x 1.04 = 16,744", "in": {"ri_corpus": 1000000, "ri_age": 65, "ri_bond": 1000000, "ri_pen": 600000, "regime": "old"}, "expect": {"n.tax": 16744}},
+  {"name": "Couple, own money: 42,068 yours, nil theirs", "in": {"ri_corpus": 6000000, "ri_age": 65, "ri_age2": 62, "ri_scss": 3000000, "ri_scss2": 3000000, "ri_pen": 1500000, "ri_own": "each"}, "expect": {"n.year": 492000, "n.tax1": 42068, "n.tax2": 0}},
+  {"name": "Couple, all your money: 14.25 to 19.17 lakh = (1,83,400 - 93,750) x 1.04 = 93,236", "in": {"ri_corpus": 6000000, "ri_age": 65, "ri_age2": 62, "ri_scss": 3000000, "ri_scss2": 3000000, "ri_pen": 1500000, "ri_own": "mine"}, "expect": {"n.tax": 93236}},
+  {"name": "FD paid yearly: 5,00,000 x 6% = 30,000 in March; at the insurance limit, no warning", "in": {"ri_corpus": 500000, "ri_age": 65, "ri_fd": 500000, "ri_fdr": 6, "ri_fdp": "y"}, "expect": {"n.fd": 30000, "n.low": 0, "n.high": 30000}},
+  {"name": "FD paid quarterly: 7,500 x 4", "in": {"ri_corpus": 500000, "ri_age": 65, "ri_fd": 500000, "ri_fdr": 6, "ri_fdp": "q"}, "expect": {"n.fd": 30000, "n.high": 7500}},
+  {"name": "Need 25,000 against 19,300: 5,700 short", "in": {"ri_corpus": 3000000, "ri_age": 65, "ri_scss": 1500000, "ri_mis": 900000, "ri_fd": 600000, "ri_fdr": 7, "ri_need": 25000}, "expect": {"hint": "~₹5,700 short"}},
+  {"name": "Typed SCSS rate 8%: 30,000 x 4", "in": {"ri_corpus": 1500000, "ri_age": 65, "ri_scss": 1500000, "ri_rs": 8}, "expect": {"n.scss": 120000}},
+  {"name": "Split above the money", "in": {"ri_corpus": 1000000, "ri_age": 65, "ri_scss": 1500000}, "expect": {"empty": true}},
+  {"name": "FD with no rate", "in": {"ri_corpus": 1000000, "ri_age": 65, "ri_fd": 500000}, "expect": {"empty": true}},
+  {"name": "No split typed", "in": {"ri_corpus": 1000000, "ri_age": 65}, "expect": {"empty": true}}
+ ]
+}

@@ -3689,7 +3689,6 @@ Q("rent-agreement-draft", "misc", "How do I write a rent agreement, and must it 
   kw="rent agreement rental lease draft format tenant owner landlord deposit notice registration stamp 11 months", s=["indiacode"], ck="2026-12-27")
 # ---- END round-86 builder-delay-interest-calculator, rent-agreement-draft-maker
 # ---- BEGIN round-86 health-claim-shortfall-calculator, insurance-surrender-or-continue-calculator
-SRC["pib"] = ("Press Information Bureau", "https://www.pib.gov.in/")
 Q("health-claim-cut", "misc", "Why did my health insurance pay less than the hospital bill?",
   "Common reasons are a room rent limit, a proportionate cut in doctor and surgery charges because the room cost more than that limit, a co-pay, a "
   "deductible, a limit for the treatment, and items the policy does not cover. Your policy’s wording decides. The calculator shows each cut in "

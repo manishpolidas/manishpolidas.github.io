@@ -1,0 +1,34 @@
+{
+ "page": "name-mismatch-checker/",
+ "fn": "name-mismatch-checker",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "PAN uses an initial, Form 16 misspells, EPF swaps day and month -> 3 differences, fix PAN first",
+   "in": {"pan_n": "RAJESH K SHARMA", "pan_d": "05/08/1990", "aad_n": "Rajesh Kumar Sharma", "aad_d": "05-08-1990",
+          "bank_n": "RAJESH KUMAR SHARMA", "bank_d": "1990-08-05", "epf_n": "RAJESH KUMAR SHARMA", "epf_d": "08/05/1990",
+          "f16_n": "Rajesh Kumar Sarma", "f16_d": ""},
+   "expect": {"n.bad": 3, "n.first": "pan", "n.kinds.initials": 1, "n.kinds.spelling": 1, "n.kinds.date": 1, "verdict": "~3 differences found"}
+  },
+  {
+   "name": "Dots, capitals and spaces only -> match",
+   "in": {"pan_n": "R.K. SHARMA", "aad_n": "r k sharma", "pan_d": "5 Aug 1990", "aad_d": "05/08/1990"},
+   "expect": {"n.bad": 0, "verdict": "~match"}
+  },
+  {
+   "name": "Words swapped on the bank record -> order, fix bank first",
+   "in": {"pan_n": "PRIYA NAIR", "aad_n": "PRIYA NAIR", "bank_n": "NAIR PRIYA"},
+   "expect": {"n.bad": 1, "n.kinds.order": 1, "n.first": "bank"}
+  },
+  {
+   "name": "Aadhaar shows only a year of birth that agrees -> year only",
+   "in": {"pan_n": "", "pan_d": "1985-01-20", "aad_d": "1985"},
+   "expect": {"n.bad": 1, "n.kinds.year": 1, "n.first": "aad"}
+  },
+  {
+   "name": "One document only -> empty",
+   "in": {"pan_n": "RAJESH SHARMA"},
+   "expect": {"empty": true}
+  }
+ ]
+}

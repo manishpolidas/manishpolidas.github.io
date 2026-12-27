@@ -1,0 +1,48 @@
+{
+ "page": "strange-entry-on-my-pan/",
+ "fn": "strange-entry-on-my-pan",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Pasted line, reporter never dealt with, one warning sign -> possible misuse; amount and TAN read from the line, PAN masked",
+   "in": {"line": "Interest from deposit | XYZ Bank | ABCDE1234F | MUMX01234C | 12/03/2027 | 84,500", "val": "", "kind": "int",
+          "src": "XYZ Bank", "rel": "no", "yr": "same", "joint": "no", "w_more": "1"},
+   "expect": {"n.val": 84500, "n.cls": "misuse", "n.warn": 1, "n.tan": "MUMX01234C", "verdict": "~possible misuse of your PAN"}
+  },
+  {
+   "name": "Ticked duplicate -> duplicate even if other answers differ",
+   "in": {"val": "50000", "rel": "yes", "yr": "other", "dup": "1"},
+   "expect": {"n.cls": "dup"}
+  },
+  {
+   "name": "Other tax year -> wrong year",
+   "in": {"val": "200000", "rel": "yes", "yr": "other", "joint": "no"},
+   "expect": {"n.cls": "year"}
+  },
+  {
+   "name": "Joint, someone else first holder -> joint holder",
+   "in": {"val": "30000", "rel": "yes", "yr": "same", "joint": "second"},
+   "expect": {"n.cls": "joint"}
+  },
+  {
+   "name": "Yours but 41,000 against 32,800 -> value mismatch of 8,200",
+   "in": {"val": "41000", "mine": "32800", "rel": "yes", "yr": "same", "joint": "no"},
+   "expect": {"n.cls": "value", "n.diff": 8200}
+  },
+  {
+   "name": "Yours and the same amount -> correct",
+   "in": {"val": "41000", "mine": "41000", "rel": "yes", "yr": "same", "joint": "no"},
+   "expect": {"n.cls": "ok"}
+  },
+  {
+   "name": "Not sure, no warning signs -> check first",
+   "in": {"val": "9000", "rel": "ns", "yr": "same", "joint": "no"},
+   "expect": {"n.cls": "check"}
+  },
+  {
+   "name": "Nothing typed -> empty",
+   "in": {"val": "", "line": ""},
+   "expect": {"empty": true}
+  }
+ ]
+}

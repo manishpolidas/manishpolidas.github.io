@@ -1908,6 +1908,8 @@
   {"name": "Round-88 new answers do not take over: landlord pan for hra", "eval": "A(\"landlord pan for hra\",{\"qa\":\"hra-pan\"})"},
   {"name": "Round-88 new answers do not take over: tcs on foreign remittance", "eval": "A(\"tcs on foreign remittance\",{\"qa\":\"tcs\"})"},
   {"name": "Round-88 calculator name finds its own answer: TCS ledger for sellers", "eval": "A(\"TCS ledger for sellers\",{\"qa\":\"tcs-seller\"})"},
-  {"name": "Round-88 every calculator in tools.json is linked from a curated answer", "eval": "fetch('../tools.json').then(function(r){return r.json()}).then(function(j){var h={};JSON.parse(document.getElementById('tb-data').textContent).qa.forEach(function(q){(q.tl||[]).forEach(function(s){h[s]=1})});var m=j.tools.map(function(t){return t.slug}).filter(function(s){return !h[s]});return m.length?m.join(' '):true})"}
+  {"name": "Round-88 every calculator in tools.json is linked from a curated answer", "eval": "fetch('../tools.json').then(function(r){return r.json()}).then(function(j){var h={};JSON.parse(document.getElementById('tb-data').textContent).qa.forEach(function(q){(q.tl||[]).forEach(function(s){h[s]=1})});var m=j.tools.map(function(t){return t.slug}).filter(function(s){return !h[s]});return m.length?m.join(' '):true})"},
+  {"name": "Round-89 bank-complaint-escalation: Reach", "eval": "TLR(\"bank not solving my complaint\",\"bank-complaint\",\"bank-complaint-escalation\")"},
+  {"name": "Round-89 credit-card-closure-compensation: Reach", "eval": "TLR(\"bank not closing my credit card\",\"card-not-closed\",\"credit-card-closure-compensation\")"}
  ]
 }

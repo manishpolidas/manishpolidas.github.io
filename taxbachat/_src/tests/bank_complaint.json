@@ -1,0 +1,304 @@
+{
+ "page": "bank-complaint-escalation/",
+ "fn": "bank-complaint-escalation",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date they got"
+   },
+   "tol": 0
+  },
+  {
+   "name": "10 Nov + 30 = 10 Dec; from 11 Dec; + 90 = 10 Mar 2027",
+   "in": {
+    "cd": "2026-11-10",
+    "about": "chg",
+    "loss": 10000
+   },
+   "expect": {
+    "n.state": "open",
+    "n.limit": "2026-12-10",
+    "n.from": "2026-12-11",
+    "n.last": "2027-03-10",
+    "n.safe": "2027-03-10",
+    "n.events": 1,
+    "verdict": "~now"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Day 30 is today (27 Nov + 30 = 27 Dec): wait one more day",
+   "in": {
+    "cd": "2026-11-27"
+   },
+   "expect": {
+    "n.state": "wait",
+    "n.from": "2026-12-28",
+    "n.events": 2
+   },
+   "tol": 0
+  },
+  {
+   "name": "Day 31 is today (26 Nov): open",
+   "in": {
+    "cd": "2026-11-26"
+   },
+   "expect": {
+    "n.state": "open",
+    "n.from": "2026-12-27",
+    "n.last": "2027-03-26"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Refused on day 10 (20 Nov): open at once; later date from 10 Dec = 10 Mar, safer from 20 Nov = 18 Feb",
+   "in": {
+    "cd": "2026-11-10",
+    "st": "rep",
+    "rd": "2026-11-20"
+   },
+   "expect": {
+    "n.state": "open",
+    "n.from": "2026-11-20",
+    "n.last": "2027-03-10",
+    "n.safe": "2027-02-18",
+    "notes": "~safer date"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Reply after the 30 days moves the last day: 20 Dec + 90 = 20 Mar",
+   "in": {
+    "cd": "2026-11-10",
+    "st": "rep",
+    "rd": "2026-12-20"
+   },
+   "expect": {
+    "n.last": "2027-03-20",
+    "n.safe": "2027-03-20"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Last day is today: 28 Aug + 30 = 27 Sep; + 90 = 26 Dec, one day late",
+   "in": {
+    "cd": "2026-08-28"
+   },
+   "expect": {
+    "n.state": "late",
+    "n.last": "2026-12-26"
+   },
+   "tol": 0
+  },
+  {
+   "name": "29 Aug + 30 = 28 Sep; + 90 = 27 Dec, today",
+   "in": {
+    "cd": "2026-08-29"
+   },
+   "expect": {
+    "n.state": "open",
+    "n.last": "2026-12-27",
+    "sub": "~That is today"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Only looking into it, day 5: still wait",
+   "in": {
+    "cd": "2026-12-10",
+    "st": "ack",
+    "rd": "2026-12-15"
+   },
+   "expect": {
+    "n.state": "wait",
+    "n.from": "2027-01-10",
+    "n.last": "2027-04-09",
+    "notes": "~not an answer"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Looking into it on 20 Dec, after day 30: last 20 Mar, safer 10 Mar",
+   "in": {
+    "cd": "2026-11-10",
+    "st": "ack",
+    "rd": "2026-12-20"
+   },
+   "expect": {
+    "n.state": "open",
+    "n.last": "2027-03-20",
+    "n.safe": "2027-03-10"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Fraud before 2027: 90 days, 10 Nov + 90 = 8 Feb",
+   "in": {
+    "cd": "2026-11-10",
+    "about": "fold"
+   },
+   "expect": {
+    "n.state": "wait",
+    "n.limit": "2027-02-08",
+    "n.last": "2027-05-09",
+    "n.wait": 90
+   },
+   "tol": 0
+  },
+  {
+   "name": "Longer time typed: 45 days, 10 Nov + 45 = 25 Dec",
+   "in": {
+    "cd": "2026-11-10",
+    "days": 45
+   },
+   "expect": {
+    "n.limit": "2026-12-25",
+    "n.from": "2026-12-26",
+    "n.last": "2027-03-25",
+    "n.state": "open"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Shorter time typed is not used",
+   "in": {
+    "cd": "2026-11-10",
+    "days": 10
+   },
+   "expect": {
+    "n.wait": 30
+   },
+   "tol": 0
+  },
+  {
+   "name": "Not complained yet",
+   "in": {
+    "st": "not",
+    "loss": 5000
+   },
+   "expect": {
+    "n.state": "first",
+    "n.draft": "~return ₹5,000"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Housing finance company",
+   "in": {
+    "co": "hfc",
+    "cd": "2026-11-10"
+   },
+   "expect": {
+    "n.state": "out"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Court has it",
+   "in": {
+    "cd": "2026-11-10",
+    "bar": "court"
+   },
+   "expect": {
+    "n.state": "barred"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Lawyer files: a warning only",
+   "in": {
+    "cd": "2026-11-10",
+    "bar": "adv"
+   },
+   "expect": {
+    "n.state": "open",
+    "notes": "~A lawyer can’t file"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Other loss of exactly 30 lakh: no warning; summary has it",
+   "in": {
+    "cd": "2026-11-10",
+    "con": 3000000,
+    "dis": 300000
+   },
+   "expect": {
+    "n.state": "open",
+    "n.draft": "~₹30,00,000"
+   },
+   "tol": 0
+  },
+  {
+   "name": "One rupee more: warning",
+   "in": {
+    "cd": "2026-11-10",
+    "con": 3000001
+   },
+   "expect": {
+    "notes": "~turned away"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Distress above 3 lakh",
+   "in": {
+    "cd": "2026-11-10",
+    "dis": 300001
+   },
+   "expect": {
+    "notes": "~The most for time"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Reply before complaint",
+   "in": {
+    "cd": "2026-11-10",
+    "st": "rep",
+    "rd": "2026-11-09"
+   },
+   "expect": {
+    "empty": true
+   },
+   "tol": 0
+  },
+  {
+   "name": "Reply chosen without a date",
+   "in": {
+    "cd": "2026-11-10",
+    "st": "rep"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~date of their reply"
+   },
+   "tol": 0
+  },
+  {
+   "name": "No reply chosen but dated",
+   "in": {
+    "cd": "2026-11-10",
+    "rd": "2026-11-12"
+   },
+   "expect": {
+    "empty": true
+   },
+   "tol": 0
+  },
+  {
+   "name": "Future complaint",
+   "in": {
+    "cd": "2026-12-28"
+   },
+   "expect": {
+    "empty": true
+   },
+   "tol": 0
+  }
+ ]
+}

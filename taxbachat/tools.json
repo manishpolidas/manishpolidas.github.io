@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 331,
+ "count": 341,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1714,6 +1714,34 @@
    "empty": "Enter your gains so far and the holdings you could sell."
   },
   {
+   "slug": "pf-taxable-interest-calculator",
+   "name": "Taxable PF interest calculator",
+   "group": "schemes",
+   "blurb": "VPF or PF of your own above ₹2.5 lakh a year (₹5 lakh with no employer share): the taxable interest, year by year.",
+   "url": "https://manishpolidas.github.io/taxbachat/pf-taxable-interest-calculator/",
+   "keywords": [
+    "vpf taxable interest",
+    "pf interest above 2.5 lakh",
+    "taxable contribution account",
+    "rule 9d",
+    "rule 277",
+    "gpf interest above 5 lakh",
+    "epf taxable interest calculator",
+    "vpf tax"
+   ],
+   "example": {
+    "noer": "no",
+    "rt": "8.25",
+    "c24": "300000",
+    "c25": "360000",
+    "c26": "360000",
+    "ti": "2000000",
+    "rg": "new",
+    "age": "35"
+   },
+   "empty": "Enter your own PF and VPF contributions for at least one year."
+  },
+  {
    "slug": "which-regime-quiz",
    "name": "Which regime quiz",
    "group": "tax",
@@ -2680,6 +2708,36 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "minor-disabled-or-talent-income-checker",
+   "name": "Minor’s talent or disability income checker",
+   "group": "family",
+   "blurb": "A child who acts, plays or has a disability: which income is the child’s own, which goes to a parent, and to which one.",
+   "url": "https://manishpolidas.github.io/taxbachat/minor-disabled-or-talent-income-checker/",
+   "keywords": [
+    "minor child own income",
+    "child actor tax",
+    "child artist income tax",
+    "minor disability clubbing",
+    "64(1A)",
+    "section 99(1)(c)",
+    "clubbing after divorce",
+    "child youtube income tax"
+   ],
+   "example": {
+    "age": "minor",
+    "dis": "no",
+    "c_skill": "300000",
+    "c_ownint": "20000",
+    "c_int": "50000",
+    "par": "together",
+    "p1inc": "2000000",
+    "p1reg": "new",
+    "p2inc": "800000",
+    "p2reg": "new"
+   },
+   "empty": "Enter the child’s income to see whose return it goes in."
+  },
+  {
    "slug": "relocation-allowance-calculator",
    "name": "Relocation allowance calculator",
    "group": "salary",
@@ -2843,6 +2901,36 @@
     "g_reg": "new"
    },
    "empty": "Enter what the money or property earned to see whose return it goes in."
+  },
+  {
+   "slug": "divorce-separation-asset-income-checker",
+   "name": "Divorce and separation asset income checker",
+   "group": "family",
+   "blurb": "Moved money or a house to your spouse before or during a separation? See whose income it earns now, split at the divorce date.",
+   "url": "https://manishpolidas.github.io/taxbachat/divorce-separation-asset-income-checker/",
+   "keywords": [
+    "divorce clubbing of income",
+    "agreement to live apart",
+    "separation asset transfer tax",
+    "64(1)(iv)",
+    "section 99",
+    "ex wife income tax",
+    "judicial separation tax",
+    "27(i)"
+   ],
+   "example": {
+    "asset": "other",
+    "why": "gift",
+    "tdate": "2022-06-15",
+    "inc": "365000",
+    "st": "divorced",
+    "ddate": "2026-10-01",
+    "g_inc": "2000000",
+    "g_reg": "new",
+    "r_inc": "0",
+    "r_reg": "new"
+   },
+   "empty": "Enter the transfer date and what the asset earned to see who is taxed."
   },
   {
    "slug": "payroll-investment-declaration",
@@ -3548,6 +3636,54 @@
    "empty": "Pick the kind of income and enter its date to see which day’s rate to use."
   },
   {
+   "slug": "health-deduction-proof-checker",
+   "name": "Health deduction proof checker",
+   "group": "family",
+   "blurb": "Test each premium, medical bill and check-up: payment mode, age, insurance and years covered. See what counts and why the rest does not.",
+   "url": "https://manishpolidas.github.io/taxbachat/health-deduction-proof-checker/",
+   "keywords": [
+    "80d proof",
+    "80d cash payment",
+    "multi year premium 80d",
+    "section 126",
+    "preventive check-up cash",
+    "senior citizen medical bills 80d",
+    "health insurance receipt",
+    "mediclaim",
+    "cghs deduction"
+   ],
+   "example": {
+    "kind_1": "prem",
+    "who_1": "fam",
+    "amt_1": "60000",
+    "mode_1": "bank",
+    "age_1": "38",
+    "yrs_1": "3",
+    "start_1": "mid",
+    "kind_2": "chk",
+    "who_2": "me",
+    "amt_2": "6000",
+    "mode_2": "cash",
+    "age_2": "38",
+    "yrs_2": "1",
+    "kind_3": "med",
+    "who_3": "fa",
+    "amt_3": "40000",
+    "mode_3": "bank",
+    "age_3": "70",
+    "yrs_3": "1",
+    "kind_4": "med",
+    "who_4": "mo",
+    "amt_4": "15000",
+    "mode_4": "cash",
+    "age_4": "66",
+    "yrs_4": "1",
+    "inc": "1000000",
+    "age": "38"
+   },
+   "empty": "Enter each premium, medical bill or check-up."
+  },
+  {
    "slug": "multiple-properties-tax-calculator",
    "name": "Multiple properties tax calculator",
    "group": "money",
@@ -4174,6 +4310,34 @@
    "empty": "Enter an amount to see the domestic rate, the treaty rate and the saving."
   },
   {
+   "slug": "disability-certificate-tracker",
+   "name": "Disability certificate tracker",
+   "group": "family",
+   "blurb": "Is your disability certificate about to expire? See the last tax year it covers, when to renew it and which form goes with the return.",
+   "url": "https://manishpolidas.github.io/taxbachat/disability-certificate-tracker/",
+   "keywords": [
+    "disability certificate expiry",
+    "disability certificate validity",
+    "form 30 disability",
+    "form 10-ia",
+    "80u certificate renewal",
+    "80dd certificate",
+    "temporary disability certificate",
+    "udid renewal tax",
+    "rule 61",
+    "section 154 certificate"
+   ],
+   "example": {
+    "who": "self",
+    "type": "other",
+    "pct": "45",
+    "kind": "temp",
+    "issue": "2024-06-10",
+    "expiry": "2027-06-09"
+   },
+   "empty": "Enter the date your certificate was issued and the date it is valid until."
+  },
+  {
    "slug": "nri-share-gain-currency-calculator",
    "name": "NRI gain on Indian shares in foreign currency",
    "group": "nri",
@@ -4233,6 +4397,76 @@
     "salary": "600000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "serious-illness-prescription-checker",
+   "name": "Serious illness prescription checker",
+   "group": "family",
+   "blurb": "Cancer, kidney failure, dementia or another listed illness? See which specialist must prescribe, what the paper must show and the deduction left after insurance.",
+   "url": "https://manishpolidas.github.io/taxbachat/serious-illness-prescription-checker/",
+   "keywords": [
+    "80ddb",
+    "80ddb certificate",
+    "section 128",
+    "rule 62",
+    "80ddb prescription format",
+    "specialist prescription",
+    "cancer treatment tax",
+    "dialysis tax deduction",
+    "parkinson",
+    "old form 10-I"
+   ],
+   "example": {
+    "ill": "canc",
+    "rel": "pa",
+    "dep": "1",
+    "page": "68",
+    "hosp": "pvt",
+    "deg": "onc",
+    "spend": "150000",
+    "ins": "50000",
+    "emp": "0",
+    "res": "1",
+    "inc": "1500000",
+    "age": "40"
+   },
+   "empty": "Choose the illness."
+  },
+  {
+   "slug": "disabled-dependant-policy-checker",
+   "name": "Disabled dependant policy checker",
+   "group": "family",
+   "blurb": "Buying or holding a maintenance policy for a disabled child or relative? Check the conditions, the deduction and the tax if they die before you.",
+   "url": "https://manishpolidas.github.io/taxbachat/disabled-dependant-policy-checker/",
+   "keywords": [
+    "policy for disabled child",
+    "jeevan aadhar tax",
+    "80dd insurance policy",
+    "disabled dependant policy",
+    "section 127 policy",
+    "maintenance policy disabled dependent",
+    "80dd dependant dies first",
+    "special child insurance tax",
+    "80dd lic policy conditions"
+   ],
+   "example": {
+    "rel": "child",
+    "dep": true,
+    "pct": "80",
+    "cert": true,
+    "appr": "yes",
+    "trig": "both",
+    "nom": "for",
+    "prem": "60000",
+    "paid": "600000",
+    "ev": "first",
+    "recd": "600000",
+    "regime": "old",
+    "res": true,
+    "inc": "1200000",
+    "age": "45"
+   },
+   "empty": "Enter the disability percentage and the premium you pay."
   },
   {
    "slug": "donation-deduction-calculator",
@@ -4364,6 +4598,37 @@
     "tds": "yes"
    },
    "empty": "Enter your income from foreign-exchange assets to compare the two routes."
+  },
+  {
+   "slug": "spouse-salary-from-family-business-checker",
+   "name": "Spouse’s salary from a family business: clubbing checker",
+   "group": "family",
+   "blurb": "You or your family hold 20% or more of a business that pays your spouse? See whether the pay is clubbed, in whose income, and what it does to the tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/spouse-salary-from-family-business-checker/",
+   "keywords": [
+    "salary to spouse",
+    "salary to wife from own company",
+    "clubbing of spouse salary",
+    "substantial interest 20%",
+    "section 99(1)(a)(i)",
+    "64(1)(ii)",
+    "wife salary family business tax",
+    "remuneration to spouse"
+   ],
+   "example": {
+    "kind": "co",
+    "myshare": "40",
+    "rel": "20",
+    "pay": "600000",
+    "ptype": "sal",
+    "skill": "no",
+    "me": "2000000",
+    "merg": "new",
+    "sp": "100000",
+    "sprg": "new",
+    "prev": "none"
+   },
+   "empty": "Enter the holdings, your spouse’s pay and both incomes to see whose income it is."
   },
   {
    "slug": "bond-debenture-tax-calculator",
@@ -9979,6 +10244,46 @@
    "empty": "Choose your regime and tick your income to see your dated actions."
   },
   {
+   "slug": "pf-early-withdrawal-recompute",
+   "name": "Early PF withdrawal: year-wise tax",
+   "group": "salary",
+   "blurb": "Took out your PF before five years? Work out each year’s tax again as if the fund had never been recognised, or see which exception keeps it tax-free.",
+   "url": "https://manishpolidas.github.io/taxbachat/pf-early-withdrawal-recompute/",
+   "keywords": [
+    "pf withdrawal before 5 years",
+    "early pf withdrawal tax",
+    "epf unrecognised fund",
+    "80c reversal pf",
+    "schedule xi paragraph 9",
+    "section 191",
+    "pf withdrawal recompute tax",
+    "epf premature withdrawal"
+   ],
+   "example": {
+    "yrs": "3",
+    "why": "job",
+    "move": "out",
+    "age": "30",
+    "inc0": "1400000",
+    "rg0": "new",
+    "er0": "60000",
+    "ie0": "5000",
+    "ir0": "5000",
+    "inc1": "1300000",
+    "rg1": "new",
+    "er1": "60000",
+    "ie1": "4000",
+    "ir1": "4000",
+    "inc2": "900000",
+    "rg2": "old",
+    "ded2": "60000",
+    "er2": "60000",
+    "ie2": "2000",
+    "ir2": "2000"
+   },
+   "empty": "Enter your years of service and each year’s income and PF figures to see the extra tax."
+  },
+  {
    "slug": "family-emergency-tax-file",
    "name": "Family emergency tax file",
    "group": "family",
@@ -10162,6 +10467,36 @@
     "rg": "new"
    },
    "empty": "Enter your employer’s PF, NPS and superannuation contributions to see the taxable excess."
+  },
+  {
+   "slug": "recognised-pf-excess-salary-checker",
+   "name": "Recognised PF excess checker",
+   "group": "salary",
+   "blurb": "Employer PF above 12% of salary, or interest above the notified rate: the part taxed as salary, before and after the 2026 change.",
+   "url": "https://manishpolidas.github.io/taxbachat/recognised-pf-excess-salary-checker/",
+   "keywords": [
+    "employer pf above 12%",
+    "recognised provident fund",
+    "pf trust interest rate",
+    "notified rate pf interest",
+    "annual accretion",
+    "exempted pf trust",
+    "fourth schedule rule 6",
+    "schedule xi paragraph 6",
+    "excess pf contribution taxable salary"
+   ],
+   "example": {
+    "yr": "2026-27",
+    "sal": "1200000",
+    "er": "180000",
+    "int": "200000",
+    "rc": "10",
+    "rn": "9",
+    "ti": "1500000",
+    "rg": "new",
+    "age": "35"
+   },
+   "empty": "Enter your employer’s PF contribution or the interest credited for the year."
   },
   {
    "slug": "atal-pension-yojana-calculator",

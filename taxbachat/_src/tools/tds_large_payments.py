@@ -93,6 +93,7 @@ def tools(ui):
         related=["lower-tds-certificate"],
         next=[("tds-deductor-ledger", "Several payees, or payments for a business: the TDS ledger"),
               ("tds-certificate-issue-planner", "Certificates you must give out, and by when", "en"),  # round-80 tds-certificate-issue-planner
+              ("no-pan-higher-tds-rate", "Payee gave no PAN? The higher rate and the extra cash", "en"),  # round-80 no-pan-higher-tds-rate
               ("tds-late-interest-fee-calculator", "Interest and fee if the TDS is late")],
         sections=[
             ("How this is worked out", ui.steps([

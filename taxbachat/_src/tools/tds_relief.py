@@ -71,6 +71,7 @@ def tools(ui):
         next=[("tds-not-deducted-expense-disallowance", "Was it a business cost? See what is disallowed", "en"),
               ("tds-statement-correction-window", "Mistake in a filed TDS statement? Last date to correct it", "en"),  # round-80 tds-statement-correction-window
               ("tds-late-interest-fee-calculator", "Interest and late fee, step by step"),
+              ("no-pan-higher-tds-rate", "Short because there was no PAN? The higher rate", "en"),  # round-80 no-pan-higher-tds-rate
               ("tds-deductor-ledger", "Keep a TDS ledger for the year")],
         sections=[
             ("The conditions", ui.steps([

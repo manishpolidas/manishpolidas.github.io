@@ -695,6 +695,7 @@ def menu_links():
                          T("in-hand-salary-calculator", "In-hand salary"), T("hra-calculator", "HRA exemption"),
                          # ---- BEGIN seo-links L1: the salary hub (English only: lang="en-IN" on language pages)
                          (B + "income-tax-on-salary/", "Income tax by salary", ' lang="en-IN"') if "income-tax-on-salary/" in EXTRA_RELS else None,
+                         (B + "credit-card/", "Credit card: rewards and tax", ' lang="en-IN"') if "credit-card/" in EXTRA_RELS else None,  # credit card hub in the menu
                          # ---- END
                          T("capital-gains-statement-analyser", "Capital gains from a broker’s file")]),
         ("Plan and file", [P("calendar/", "Tax calendar"), (B + "deadlines/31-march/", "Before 31 March", MAR31_UNTIL),
@@ -787,7 +788,8 @@ def footer():
     # ---- BEGIN seo-links L1/L7: the salary hub, the deadline widget and the verification list, which no menu or
     # footer linked. English words, so lang="en-IN" (a language page keeps them as English on purpose).
     calc += "".join(f'<a lang="en-IN" href="{C.BASE}{h}">{E(t)}</a>' for h, t in (
-        ("income-tax-on-salary/", "Income tax by salary"), ("deadline-widget/", "Deadline widget for your website"))
+        ("income-tax-on-salary/", "Income tax by salary"), ("credit-card/", "Credit card: rewards and tax"),
+        ("deadline-widget/", "Deadline widget for your website"))
         if h in EXTRA_RELS)
     ev += "".join(f'<a lang="en-IN" href="{C.BASE}{h}">{E(t)}</a>' for h, t in (
         ("verification-status/", "What we are still checking"),) if h in EXTRA_RELS)

@@ -64,7 +64,8 @@ def tools(ui):
         empty="Enter the amount you kept and the date to see the tax.",
         out_title="Tax on the forfeited advance",
         related=["advance-tax"],
-        next=[("advance-tax-calculator", "Plan your advance tax"), ("property-capital-gains-calculator", "Capital gains when you do sell")],
+        next=[("advance-tax-calculator", "Plan your advance tax"), ("property-capital-gains-calculator", "Capital gains when you do sell"),
+              ("old-advance-kept-cost-adjuster", "Kept an advance years ago, selling now? Adjust the cost", "en")],  # round-78 old-advance-kept-cost-adjuster
         assume="The forfeited sum is added to your other income at slab rates (section 92(2)(h)), and the extra tax is the "
                "difference with and without it, surcharge, rebate and cess included. Advance tax is a guide for this sum alone; "
                "your full year decides the instalments.",

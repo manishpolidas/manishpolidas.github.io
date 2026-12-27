@@ -1,0 +1,19 @@
+{
+ "page": "stamp-value-dispute-helper/",
+ "fn": "stamp-value-dispute-helper",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the sale price"}},
+  {"name": "Example: 96L > 88L. Indexed cost 45L x 384/264 = 65,45,455; tax (96L - that) x 20.8% = 6,35,345; at 84L 3,85,745; saved 12L x 20.8% = 2,49,600; at 80L 3,02,545, stake 3,32,800", "in": {"price": 8000000, "sdate": "2026-08-20", "sdvreg": 9600000, "own": 8400000, "pdate": "2016-06-10", "pcost": 4500000, "salary": 1500000}, "expect": {"n.deemed": 1, "n.open": 1, "n.full": 9600000, "n.target": 8400000, "n.tax": 635345, "n.save": 249600, "n.stake": 332800, "verdict": "~2,49,600"}},
+  {"name": "Exactly 110%: price counts", "in": {"price": 8000000, "sdvreg": 8800000, "own": 8000000}, "expect": {"n.deemed": 0, "n.full": 8000000, "n.open": 0, "verdict": "~Nothing to dispute"}},
+  {"name": "One rupee over", "in": {"price": 8000000, "sdvreg": 8800001}, "expect": {"n.deemed": 1, "n.full": 8800001, "n.open": 0, "hint": "~market value"}},
+  {"name": "Agreement-date value used, within the margin", "in": {"price": 8000000, "sdate": "2026-08-20", "sdvreg": 9600000, "adate": "2026-01-10", "sdvagr": 8700000, "pay": "bank"}, "expect": {"n.agr": 1, "n.sdv": 8700000, "n.deemed": 0}},
+  {"name": "Cash only at the agreement: registration date", "in": {"price": 8000000, "sdate": "2026-08-20", "sdvreg": 9600000, "adate": "2026-01-10", "sdvagr": 8700000, "pay": "none"}, "expect": {"n.agr": 0, "n.deemed": 1, "notes": "~no part of the price"}},
+  {"name": "Same-day agreement: registration date", "in": {"price": 8000000, "sdate": "2026-08-20", "sdvreg": 9600000, "adate": "2026-08-20", "sdvagr": 8700000, "pay": "bank"}, "expect": {"n.agr": 0, "notes": "~same day"}},
+  {"name": "Agreement after registration", "in": {"price": 8000000, "sdate": "2026-08-20", "sdvreg": 9600000, "adate": "2026-08-21"}, "expect": {"empty": true}},
+  {"name": "Own valuation not below the stamp duty value", "in": {"price": 8000000, "sdvreg": 9600000, "own": 9600000}, "expect": {"n.open": 0, "verdict": "~does not support"}},
+  {"name": "Disputed elsewhere", "in": {"price": 8000000, "sdvreg": 9600000, "own": 8400000, "disp": "yes"}, "expect": {"n.open": 0, "verdict": "~may be closed"}},
+  {"name": "Own valuation below the price: price is the floor", "in": {"price": 8000000, "sdvreg": 9600000, "own": 7000000}, "expect": {"n.open": 1, "n.target": 8000000}},
+  {"name": "Sale in 2025-26: 50C named", "in": {"price": 8000000, "sdate": "2026-02-20", "sdvreg": 9600000, "own": 8400000}, "expect": {"notes": "~50C"}}
+ ]
+}

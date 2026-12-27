@@ -1,0 +1,25 @@
+{
+ "page": "spouse-salary-from-family-business-checker/",
+ "fn": "spouse-salary-from-family-business-checker",
+ "cases": [
+  {"name": "No pay", "in": {"mine": "40"}, "expect": {"empty": true, "emptySub": "~Enter your spouse"}},
+  {"name": "No holdings", "in": {"pay": "600000"}, "expect": {"empty": true, "emptySub": "~Enter your share"}},
+  {"name": "Example: 60% joint, no qualification. 6,00,000 - 75,000 = 5,25,000 in yours: 20,00,000 -> 2,08,000, 25,25,000 -> 3,51,000; spouse nil both ways: +1,43,000",
+   "in": {"mine": "40", "rel": "20", "pay": "600000", "me": "2000000", "sp": "100000"},
+   "expect": {"n.subst": 1, "n.clubbed": 1, "n.hand": "me", "n.amt": 525000, "n.meTax": 351000, "n.spTax": 0, "n.extra": 143000}},
+  {"name": "Exactly 20% jointly in a firm, fees: whole 6,00,000 clubbed; 26,00,000 -> 3,60,000 x 1.04 = 3,74,400",
+   "in": {"kind": "firm", "mine": "15", "rel": "5", "pay": "600000", "ptype": "fee", "me": "2000000", "sp": "100000"},
+   "expect": {"n.subst": 1, "n.amt": 600000, "n.meTax": 374400, "n.extra": 166400}},
+  {"name": "19.9% jointly: not clubbed", "in": {"mine": "10", "rel": "9.9", "pay": "600000", "me": "2000000", "sp": "100000"}, "expect": {"n.subst": 0, "n.clubbed": 0, "n.extra": 0}},
+  {"name": "Own share nil, relatives 50%: not clubbed, warned", "in": {"mine": "0", "rel": "50", "pay": "600000", "me": "2000000"}, "expect": {"n.subst": 0, "n.clubbed": 0}},
+  {"name": "Qualified work: not clubbed", "in": {"mine": "40", "rel": "20", "pay": "600000", "skill": "yes", "me": "2000000", "sp": "100000"}, "expect": {"n.subst": 1, "n.clubbed": 0, "n.extra": 0}},
+  {"name": "Experience only: clubbed", "in": {"mine": "40", "rel": "20", "pay": "600000", "skill": "exp", "me": "2000000", "sp": "100000"}, "expect": {"n.clubbed": 1, "n.extra": 143000}},
+  {"name": "4,00,000 of 6,00,000 for qualified work: a third of 5,25,000 = 1,75,000 clubbed; 21,75,000 -> 2,53,500: +45,500",
+   "in": {"mine": "40", "rel": "20", "pay": "600000", "skill": "part", "skamt": "400000", "me": "2000000", "sp": "100000"},
+   "expect": {"n.amt": 175000, "n.meTax": 253500, "n.extra": 45500}},
+  {"name": "Spouse earns more: stays with the spouse, no change", "in": {"mine": "40", "rel": "20", "pay": "600000", "me": "500000", "sp": "1200000"}, "expect": {"n.clubbed": 1, "n.hand": "sp", "n.extra": 0}},
+  {"name": "Clubbed in mine earlier, spouse now earns more: stays mine. Spouse 17,25,000 -> 1,50,800 falls to 12,00,000 -> nil; mine 10,25,000 nil: -1,50,800",
+   "in": {"mine": "40", "rel": "20", "pay": "600000", "me": "500000", "sp": "1200000", "prev": "me"},
+   "expect": {"n.hand": "me", "n.extra": -150800, "verdict": "~your"}}
+ ]
+}

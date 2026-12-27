@@ -79,7 +79,8 @@ def tools(ui):
         next=[("bulk-tax-calculator", "Payroll or HR? Bulk tax calculator for many employees"),  # round-73 second link in
               ("employer-nps-calculator", "Employer NPS: the deduction and your take-home"),
               ("pension-scheme-exit-tax-checker", "Leaving NPS? Tax on the exit, early exit or a nominee's claim", "en"),
-              ("epf-withdrawal-tax-calculator", "Taking out your EPF? Tax on the withdrawal")],
+              ("epf-withdrawal-tax-calculator", "Taking out your EPF? Tax on the withdrawal"),
+              ("pf-early-withdrawal-recompute", "Out before five years? The tax, year by year", "en")],  # round-74 pf-early-withdrawal-recompute
         assume=f"Tax year {ui.TAX_YEAR}, a resident employee. Contributions are the employer's share only. The extra "
                "tax is at your own slab with surcharge and cess, worked out with the site's tax engine.",
         sections=[

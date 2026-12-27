@@ -1,0 +1,15 @@
+{
+ "page": "exempt-receipt-finder/",
+ "fn": "exempt-receipt-finder",
+ "cases": [
+  {"name": "Nothing typed", "in": {"q": "", "kind": ""}, "expect": {"empty": true}},
+  {"name": "Search with several matches lists them", "in": {"q": "pension", "kind": ""}, "expect": {"n.matches": 5}},
+  {"name": "Search with one match picks it: Sukanya, no conditions", "in": {"q": "sukanya", "kind": "", "amt": 500000}, "expect": {"n.kind": "sukanya", "n.status": "exempt", "n.exempt": 500000, "n.taxable": 0}},
+  {"name": "Scholarship, conditions hold", "in": {"kind": "scholarship", "amt": 120000, "ok": "yes"}, "expect": {"n.status": "exempt", "n.exempt": 120000}},
+  {"name": "Scholarship, not for education: taxable", "in": {"kind": "scholarship", "amt": 120000, "ok": "no"}, "expect": {"n.status": "taxable", "n.taxable": 120000}},
+  {"name": "Award, not sure: unclear", "in": {"kind": "award", "amt": 50000, "ok": "unk"}, "expect": {"n.status": "unclear", "n.exempt": 0}},
+  {"name": "NPS closure 20 lakh of 30 lakh payable: 60% = 18 lakh exempt, 2 lakh income", "in": {"kind": "npsclose", "amt": 2000000, "base": 3000000, "ok": "yes"}, "expect": {"n.status": "exempt", "n.exempt": 1800000, "n.taxable": 200000}},
+  {"name": "NPS partial withdrawal with no contributions entered: unclear", "in": {"kind": "npspart", "amt": 100000, "ok": "yes"}, "expect": {"n.status": "unclear"}},
+  {"name": "Gratuity: worked out on the gratuity calculator", "in": {"kind": "gratuity", "amt": 500000, "ok": "yes"}, "expect": {"n.status": "depends"}}
+ ]
+}

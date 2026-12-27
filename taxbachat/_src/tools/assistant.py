@@ -4148,6 +4148,20 @@ Q("fastag-annual-pass", "misc", "Is the FASTag annual pass worth it?",
   alt=["fastag annual pass worth it", "fastag yearly pass price", "fastag 200 trips pass", "fastag pass lena chahiye", "toll annual pass for car"],
   kw="fastag annual yearly pass toll highway plaza crossings car", s=["pib"], ck="2026-12-27")
 # ---- END round-92 restaurant-bill-gst-checker, fastag-annual-pass-calculator
+# ---- BEGIN round-91 gst-year-end-checklist, shop-start-path (CGST Act as on 1 November 2026, India Code)
+Q("gst-before-april", "gst", "What must I do in GST before 1 April?",
+  "Exporters file a new LUT. To join the composition scheme, file Form CMP-02 before 1 April. Pay suppliers within 180 days of the bill, or give back the credit. "
+  "Start new bill numbers. You can switch between monthly and quarterly returns up to 30 April. The page gives your dates.",
+  tl=["gst-year-end-checklist", "gst-due-dates"],
+  alt=["gst year end checklist", "lut renewal date", "composition scheme last date to opt", "new invoice series from april", "march me gst me kya karna hai"],
+  kw="gst year end april march lut renewal composition opt invoice series", s=["cbic"], ck="2026-12-27")
+Q("open-shop-steps", "biz", "I am opening a small shop. What registrations and taxes do I need?",
+  "You may not need GST on day one: it depends on your sales, your state and what you sell. Udyam registration is free. Income tax is on profit, and many shops can use a fixed share of sales. "
+  "Ask your local office about licences. The page gives a dated first-year list.",
+  tl=["shop-start-path", "gst-registration-checker"],
+  alt=["opening a kirana shop", "what registration for small shop", "taxes for new shop", "dukan kholne ke liye kya chahiye", "start a shop checklist"],
+  kw="open opening shop kirana store dukan registration licence start eatery salon", s=["gst"], ck="2026-12-27")
+# ---- END round-91 gst-year-end-checklist, shop-start-path
 
 def _curly(x):
     if isinstance(x, str):

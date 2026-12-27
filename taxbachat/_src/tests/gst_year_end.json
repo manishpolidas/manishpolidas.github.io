@@ -1,0 +1,226 @@
+{
+ "page": "gst-year-end-checklist/",
+ "fn": "gst-year-end-checklist",
+ "today": "2027-01-10",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~planning from"
+   }
+  },
+  {
+   "name": "No sales",
+   "in": {
+    "start": "2027-01-10",
+    "scheme": "monthly"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~sales for this"
+   }
+  },
+  {
+   "name": "Example: 15 Sep + 180 = 14 Mar 2027 (15+31+30+31+31+28 = 166 to 28 Feb, +14); LUT",
+   "in": {
+    "start": "2027-01-10",
+    "scheme": "monthly",
+    "turn": 9000000,
+    "bdate": "2026-09-15",
+    "bcr": 18000,
+    "exp": true
+   },
+   "expect": {
+    "verdict": "~2 things to do by 31 March 2027",
+    "n.last": "2027-03-14",
+    "n.ids": "sum,bill,lut,series,einv,due,freq,claim",
+    "n.dates": "sum:2027-01-17,bill:2027-03-14,lut:2027-03-31,series:2027-04-01,einv:2027-04-01,due:,freq:2027-04-30,claim:2027-11-30",
+    "html": "~27-28/001"
+   }
+  },
+  {
+   "name": "Monthly filer, nothing special",
+   "in": {
+    "start": "2027-01-10",
+    "scheme": "monthly",
+    "turn": 9000000
+   },
+   "expect": {
+    "n.todo": 0,
+    "verdict": "~Nothing extra",
+    "n.ids": "sum,series,einv,due,freq,claim"
+   }
+  },
+  {
+   "name": "Exactly 1.5 crore may opt; ITC-03 on 30 May (30 days of April + 30)",
+   "in": {
+    "start": "2027-01-10",
+    "scheme": "monthly",
+    "turn": 15000000,
+    "want": true
+   },
+   "expect": {
+    "n.todo": 1,
+    "n.ids": "sum,opt,series,einv,due,itc03,claim",
+    "n.dates": "sum:2027-01-17,opt:2027-03-31,series:2027-04-01,einv:2027-04-01,due:,itc03:2027-05-30,claim:2027-11-30",
+    "hint": ""
+   }
+  },
+  {
+   "name": "One rupee over 1.5 crore may not",
+   "in": {
+    "start": "2027-01-10",
+    "scheme": "monthly",
+    "turn": 15000001,
+    "want": true
+   },
+   "expect": {
+    "n.todo": 0,
+    "hint": "~Too high for composition",
+    "n.ids": "sum,series,einv,due,freq,claim"
+   }
+  },
+  {
+   "name": "Quarterly at exactly 5 crore stays",
+   "in": {
+    "start": "2027-01-10",
+    "scheme": "quarterly",
+    "turn": 50000000
+   },
+   "expect": {
+    "n.ids": "sum,series,einv,due,freq,claim"
+   }
+  },
+  {
+   "name": "Quarterly over 5 crore moves to monthly",
+   "in": {
+    "start": "2027-01-10",
+    "scheme": "quarterly",
+    "turn": 50000001
+   },
+   "expect": {
+    "n.ids": "sum,month,series,einv,due,claim"
+   }
+  },
+  {
+   "name": "In composition at the limit: no fresh form, no credit steps, bill ignored",
+   "in": {
+    "start": "2027-01-10",
+    "scheme": "comp",
+    "turn": 15000000,
+    "bdate": "2026-09-15"
+   },
+   "expect": {
+    "n.todo": 0,
+    "n.ids": "sum,stay,series,due",
+    "n.last": ""
+   }
+  },
+  {
+   "name": "Composition over the limit: leave",
+   "in": {
+    "start": "2027-01-10",
+    "scheme": "comp",
+    "turn": 15000001
+   },
+   "expect": {
+    "n.todo": 1,
+    "verdict": "~1 thing",
+    "sub": "~Leave the composition scheme",
+    "n.ids": "leave,sum,series,due"
+   }
+  },
+  {
+   "name": "180 days ended the day before: overdue (14 Jul 2026 + 180 = 10 Jan; 13 Jul = 9 Jan)",
+   "in": {
+    "start": "2027-01-10",
+    "scheme": "monthly",
+    "turn": 9000000,
+    "bdate": "2026-07-13"
+   },
+   "expect": {
+    "n.last": "2027-01-09",
+    "sub": "~Give back the credit",
+    "html": "~This date has passed"
+   }
+  },
+  {
+   "name": "180 days end today: still time",
+   "in": {
+    "start": "2027-01-10",
+    "scheme": "monthly",
+    "turn": 9000000,
+    "bdate": "2026-07-14"
+   },
+   "expect": {
+    "n.last": "2027-01-10",
+    "sub": "~Pay the old supplier bill"
+   }
+  },
+  {
+   "name": "180 days end on 31 March (2 Oct) counts, 1 April (3 Oct) does not",
+   "in": {
+    "start": "2027-01-10",
+    "scheme": "monthly",
+    "turn": 9000000,
+    "bdate": "2026-10-02"
+   },
+   "expect": {
+    "n.last": "2027-03-31",
+    "n.todo": 1
+   }
+  },
+  {
+   "name": "3 Oct: after the year end",
+   "in": {
+    "start": "2027-01-10",
+    "scheme": "monthly",
+    "turn": 9000000,
+    "bdate": "2026-10-03"
+   },
+   "expect": {
+    "n.last": "2027-04-01",
+    "n.todo": 0
+   }
+  },
+  {
+   "name": "Bill after the plan date",
+   "in": {
+    "start": "2027-01-10",
+    "scheme": "monthly",
+    "turn": 9000000,
+    "bdate": "2027-01-11"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Plan from 1 April 2027: next year end, leap February",
+   "in": {
+    "start": "2027-04-01",
+    "scheme": "monthly",
+    "turn": 9000000
+   },
+   "expect": {
+    "n.ye": "2028-03-31",
+    "html": "~1 February 2028"
+   }
+  },
+  {
+   "name": "Composition and exports",
+   "in": {
+    "start": "2027-01-10",
+    "scheme": "comp",
+    "turn": 5000000,
+    "exp": true
+   },
+   "expect": {
+    "hint": "~may not mix",
+    "n.todo": 0
+   }
+  }
+ ]
+}

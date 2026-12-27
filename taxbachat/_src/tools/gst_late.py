@@ -67,7 +67,8 @@ def tools(ui):
         out_title="What the delay costs",
         next=[("gst-due-dates", "Every GST due date this year"),
               ("gst-itc-calculator", "How much credit you can use, and the cash left to pay"),
-              ("business-cash-flow-planner", "Plan the cash for your next GST payment", "en")],
+              ("business-cash-flow-planner", "Plan the cash for your next GST payment", "en"),
+              ("gst-year-end-checklist", "GST jobs before 1 April", "en")],   # round-91
         assume="One return at a time. The day after the due date is day one, and the day you file is counted. Interest is simple, on a year of 365 days.",
         small="Information, not advice. Not connected with the GST department. The GST portal works out the final amount.",
         sections=[

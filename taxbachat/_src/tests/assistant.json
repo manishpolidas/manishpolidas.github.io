@@ -1932,6 +1932,8 @@
   {"name": "Round-91 kyc-update-due-checker: Reach", "eval": "TLR(\"account frozen for kyc\",\"kyc-update-due\",\"kyc-update-due-checker\")"},
   {"name": "Round-91 torn-note-exchange-checker: Reach", "eval": "TLR(\"torn 500 note exchange\",\"torn-note\",\"torn-note-exchange-checker\")"},
   {"name": "Round-92 restaurant-bill-gst-checker: Reach", "eval": "TLR(\"hotel charged 18% gst and service charge\",\"restaurant-bill-check\",\"restaurant-bill-gst-checker\")"},
-  {"name": "Round-92 fastag-annual-pass-calculator: Reach", "eval": "TLR(\"fastag annual pass worth it\",\"fastag-annual-pass\",\"fastag-annual-pass-calculator\")"}
+  {"name": "Round-92 fastag-annual-pass-calculator: Reach", "eval": "TLR(\"fastag annual pass worth it\",\"fastag-annual-pass\",\"fastag-annual-pass-calculator\")"},
+  {"name": "Round-91 gst-year-end-checklist: Reach", "eval": "TLR(\"what to do in gst before 1 april\",\"gst-before-april\",\"gst-year-end-checklist\")"},
+  {"name": "Round-91 shop-start-path: Reach", "eval": "TLR(\"opening a kirana shop what registrations\",\"open-shop-steps\",\"shop-start-path\")"}
  ]
 }

@@ -1,0 +1,256 @@
+{
+ "page": "shop-start-path/",
+ "fn": "shop-start-path",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~day you open"
+   }
+  },
+  {
+   "name": "No sales",
+   "in": {
+    "open": "2027-01-15",
+    "state": "MH"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~sales you expect"
+   }
+  },
+  {
+   "name": "Example: 3 x 4 lakh = 12 lakh; 40 lakh crossed in month 11 from April; 6% of 7.2 lakh + 8% of 4.8 lakh = 81,600",
+   "in": {
+    "open": "2027-01-15",
+    "act": "goods",
+    "state": "MH",
+    "mo": 400000,
+    "cashp": 40,
+    "rent": true
+   },
+   "expect": {
+    "n.lim": 4000000,
+    "n.first": 1200000,
+    "n.full": 4800000,
+    "n.gst": "2028-02-01",
+    "n.deemed": 81600,
+    "n.ret": "2027-08-31",
+    "verdict": "~February 2028",
+    "n.ids": "lic,cash,rent,udyam,price,pay,book,tds,watch,pres,adv,stock,ret,gst,comp"
+   }
+  },
+  {
+   "name": "Exactly 40 lakh a year (3,33,333 x 12 = 39,99,996): no GST",
+   "in": {
+    "open": "2027-01-15",
+    "act": "goods",
+    "state": "MH",
+    "mo": 333333,
+    "cashp": 40
+   },
+   "expect": {
+    "n.gst": "",
+    "verdict": "~No GST needed yet"
+   }
+  },
+  {
+   "name": "3,33,334 x 12 = 40,00,008: crossed in the 12th month",
+   "in": {
+    "open": "2027-01-15",
+    "act": "goods",
+    "state": "MH",
+    "mo": 333334,
+    "cashp": 40
+   },
+   "expect": {
+    "n.gst": "2028-03-01"
+   }
+  },
+  {
+   "name": "5 lakh x 4 from December = 20 lakh, not above; services limit 20 lakh; crosses in the 5th month from April",
+   "in": {
+    "open": "2026-12-01",
+    "act": "svc",
+    "state": "MH",
+    "mo": 500000,
+    "cashp": 40
+   },
+   "expect": {
+    "n.lim": 2000000,
+    "n.first": 2000000,
+    "n.gst": "2027-08-01"
+   }
+  },
+  {
+   "name": "Food at 6 lakh from December: month 4 is March 2027; year-end GST jobs shown",
+   "in": {
+    "open": "2026-12-01",
+    "act": "food",
+    "state": "MH",
+    "mo": 600000,
+    "cashp": 40
+   },
+   "expect": {
+    "n.gst": "2027-03-01",
+    "html": "~Do the GST year-end jobs"
+   }
+  },
+  {
+   "name": "Manipur services: 10 lakh",
+   "in": {
+    "open": "2027-01-15",
+    "act": "svc",
+    "state": "MN",
+    "mo": 100000,
+    "cashp": 40
+   },
+   "expect": {
+    "n.lim": 1000000,
+    "n.gst": "2028-02-01"
+   }
+  },
+  {
+   "name": "Telangana goods: 20 lakh",
+   "in": {
+    "open": "2027-01-15",
+    "act": "goods",
+    "state": "TG",
+    "mo": 100000,
+    "cashp": 40
+   },
+   "expect": {
+    "n.lim": 2000000,
+    "n.gst": ""
+   }
+  },
+  {
+   "name": "Very high sales: crossed in the opening month, dated the opening day",
+   "in": {
+    "open": "2027-01-15",
+    "act": "goods",
+    "state": "MH",
+    "mo": 5000000,
+    "cashp": 40
+   },
+   "expect": {
+    "n.gst": "2027-01-15"
+   }
+  },
+  {
+   "name": "Goods to other states",
+   "in": {
+    "open": "2027-01-15",
+    "act": "goods",
+    "state": "MH",
+    "mo": 50000,
+    "cashp": 40,
+    "inter": true
+   },
+   "expect": {
+    "verdict": "~before you sell to another state",
+    "html": "~Get your GST number before",
+    "n.gst": "2027-01-15"
+   }
+  },
+  {
+   "name": "Services to other states: the limit still applies",
+   "in": {
+    "open": "2027-01-15",
+    "act": "svc",
+    "state": "MH",
+    "mo": 50000,
+    "cashp": 40,
+    "inter": true
+   },
+   "expect": {
+    "verdict": "~No GST needed yet"
+   }
+  },
+  {
+   "name": "On an app",
+   "in": {
+    "open": "2027-01-15",
+    "act": "goods",
+    "state": "MH",
+    "mo": 50000,
+    "cashp": 40,
+    "app": true
+   },
+   "expect": {
+    "verdict": "~may need GST"
+   }
+  },
+  {
+   "name": "Opens in March: one month",
+   "in": {
+    "open": "2027-03-20",
+    "act": "goods",
+    "state": "MH",
+    "mo": 400000,
+    "cashp": 40
+   },
+   "expect": {
+    "n.first": 400000,
+    "n.ids": "lic,cash,udyam,price,pay,book,stock,tds,watch,ret,gst,comp"
+   }
+  },
+  {
+   "name": "Opens 1 April 2027: 12 months, next tax year",
+   "in": {
+    "open": "2027-04-01",
+    "act": "goods",
+    "state": "MH",
+    "mo": 100000,
+    "cashp": 40
+   },
+   "expect": {
+    "n.first": 1200000,
+    "n.full": 1200000,
+    "n.ret": ""
+   }
+  },
+  {
+   "name": "Opens in December: 4 months",
+   "in": {
+    "open": "2026-12-31",
+    "act": "goods",
+    "state": "MH",
+    "mo": 100000,
+    "cashp": 40
+   },
+   "expect": {
+    "n.first": 400000,
+    "n.deemed": 27200
+   }
+  },
+  {
+   "name": "Cash share over 100",
+   "in": {
+    "open": "2027-01-15",
+    "act": "goods",
+    "state": "MH",
+    "mo": 400000,
+    "cashp": 101
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "No state",
+   "in": {
+    "open": "2027-01-15",
+    "act": "goods",
+    "mo": 100000
+   },
+   "expect": {
+    "n.lim": 4000000,
+    "hint": "~Choose your state"
+   }
+  }
+ ]
+}

@@ -65,7 +65,8 @@ def tools(ui):
               ("partner-exit-capital-gain-calculator", "Partner leaving? The firm’s capital gain", "en"),  # round-65 partner-exit-capital-gain-calculator
               ("company-loss-shareholding-checker", "A partner leaving: how much of the firm’s loss is lost", "en"),  # round-65 company-loss-shareholding-checker
               ("aop-boi-member-tax-calculator", "A joint venture or group, not a firm? AOP and BOI tax and members' shares", "en"),  # round-72 aop-boi-member-tax-calculator
-              ("spouse-salary-from-family-business-checker", "Business pays your spouse? Whose income is that salary", "en")],  # round-74 spouse-salary-from-family-business-checker
+              ("spouse-salary-from-family-business-checker", "Business pays your spouse? Whose income is that salary", "en"),  # round-74 spouse-salary-from-family-business-checker
+              ("daughter-in-law-and-reinvested-gift-checker", "Gift put into a business or firm? The share that is yours", "en")],  # round-75 daughter-in-law-and-reinvested-gift-checker
         assume="Assumes the firm is assessed as a firm, the capital stayed the same all year, every working partner is "
                "an individual, and no other expense of the firm is added back. Treats the tick for the deed as covering "
                "both the pay and the interest.",

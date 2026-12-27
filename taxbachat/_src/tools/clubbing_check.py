@@ -90,7 +90,8 @@ def tools(ui):
               ("huf-partition-checker", "HUF partition: is it recognised, and who is liable?", "en"),  # round-65 huf-partition-checker
               ("couple-tax-split-optimiser", "Couple tax split optimiser: who should claim what", "en"),  # round-66 couple-tax-split-optimiser
               ("tds-credit-in-other-name-helper", "TDS cut on the receiver’s PAN? Move the credit to the person taxed", "en"),  # round-71 tds-credit-in-other-name-helper
-              ("spouse-salary-from-family-business-checker", "Business pays your spouse? Whose income is that salary", "en")],  # round-74 spouse-salary-from-family-business-checker
+              ("spouse-salary-from-family-business-checker", "Business pays your spouse? Whose income is that salary", "en"),  # round-74 spouse-salary-from-family-business-checker
+              ("daughter-in-law-and-reinvested-gift-checker", "Gift put into a business or firm? The share that is yours", "en")],  # round-75 daughter-in-law-and-reinvested-gift-checker
         empty="Enter what the money or property earned to see whose return it goes in.",
         assume="It takes one gift at a time, treats each line of income as earned all year on that gift alone, and works out your extra tax "
                "as a resident under 60 with no other capital gains. A business loss is shown but not taxed.",

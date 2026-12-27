@@ -2130,6 +2130,9 @@ GUIDE_CALC.update({
     "medical-bills-of-an-uninsured-senior": ("health-deduction-proof-checker", "whether a senior's medical bills count"),
 })
 # ---- END round-74 health-deduction-proof-checker
+# ---- BEGIN round-75 senior-advance-tax-exemption-checker (GUIDE_CALC addition: section 403(3) of the 2025 Act, old 207(2))
+GUIDE_CALC.update({"no-advance-tax-for-seniors": ("senior-advance-tax-exemption-checker", "whether advance tax applies to you")})
+# ---- END round-75 senior-advance-tax-exemption-checker
 
 
 def guide_calc(b):

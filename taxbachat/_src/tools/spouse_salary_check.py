@@ -93,7 +93,8 @@ def tools(ui):
         out_title="Whose income is the pay?",
         next=[("whose-income-is-it-clubbing-checker", "Gave your spouse money or shares? Clubbing checker", "en"),
               ("couple-tax-split-optimiser", "Couple tax split optimiser: who should claim what", "en"),
-              ("partner-remuneration-calculator", "Partners’ pay a firm can deduct", "en")],
+              ("partner-remuneration-calculator", "Partners’ pay a firm can deduct", "en"),
+              ("daughter-in-law-and-reinvested-gift-checker", "Gift put into a business or firm? The share that is yours", "en")],  # round-75 daughter-in-law-and-reinvested-gift-checker
         related=["avoid-clubbing-with-your-spouse", "partner-salary-and-interest-from-a-firm"],
         assume=f"Information, not advice. Tax year {C.TAX_YEAR}, both of you resident, incomes taxed at slab rates. Salary is "
                "clubbed after the standard deduction in your spouse’s regime; if another salary has already used it, pick "

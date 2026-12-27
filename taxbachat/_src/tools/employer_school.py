@@ -84,7 +84,8 @@ def tools(ui):
         out_title="Your school perk",
         next=[("medical-bill-from-employer-checker", "Medical bills your employer paid: exempt or taxed", "en"),
               ("salary-allowances-tax-free-calculator", "A children's education allowance in cash: the tax-free part"),
-              ("household-perks-perquisite-calculator", "Staff, utilities, club or card your employer pays", "en")],
+              ("household-perks-perquisite-calculator", "Staff, utilities, club or card your employer pays", "en"),
+              ("school-fees-80c-checker", "You pay the fees yourself? What counts for 80C", "en")],  # round-75 school-fees-80c-checker,
         assume=f"Tax year {ui.TAX_YEAR}, a resident employee, amounts for one year. The extra tax is your tax with and "
                "without the perk, from the site's tax engine, with the standard deduction and cess. Your employer's "
                "payroll values the perk on Form 16.",

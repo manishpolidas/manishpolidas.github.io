@@ -1,0 +1,14 @@
+{
+ "page": "school-fees-80c-checker/",
+ "fn": "school-fees-80c-checker",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the fees"}},
+  {"name": "Example: 1,60,000 tuition, first parent's room 70,000 at 31.2% = 21,840; second parent takes 90,000 at 20.8% = 18,720 more", "in": {"kind_1": "full", "ta_1": "90000", "tb_1": "0", "dev_1": "25000", "oth_1": "18000", "kind_2": "full", "ta_2": "70000", "tb_2": "0", "dev_2": "20000", "oth_2": "12000", "a_oth": "80000", "b_oth": "40000", "a_inc": "1500000", "a_age": "42", "b_inc": "800000", "b_age": "40"}, "expect": {"n.a": 70000, "n.b": 0, "n.dev": 45000, "n.oth": 30000, "n.saved": 21840, "n.more": 18720, "n.ba": 70000, "n.bb": 90000}},
+  {"name": "Three children: best two for the first parent, 90,000 (28,080); the second takes the third, 30,000 at 20.8% = 6,240", "in": {"kind_1": "full", "ta_1": "50000", "tb_1": "0", "dev_1": "0", "oth_1": "0", "kind_2": "full", "ta_2": "30000", "tb_2": "0", "dev_2": "0", "oth_2": "0", "kind_3": "full", "ta_3": "40000", "tb_3": "0", "dev_3": "0", "oth_3": "0", "a_inc": "1500000", "a_age": "42", "b_inc": "800000", "b_age": "40"}, "expect": {"n.a": 90000, "n.a2": 0, "n.saved": 28080, "n.more": 6240, "n.ba": 90000, "n.bb": 30000}},
+  {"name": "Both parents pay for the same child, 80,000 and 50,000", "in": {"kind_1": "full", "ta_1": "80000", "tb_1": "50000", "dev_1": "0", "oth_1": "0"}, "expect": {"n.a": 80000, "n.b": 50000, "n.total": 130000, "n.saved": 0}},
+  {"name": "School abroad and coaching: nothing", "in": {"kind_1": "abroad", "ta_1": "80000", "tb_1": "0", "dev_1": "0", "oth_1": "0", "kind_2": "coach", "ta_2": "20000", "tb_2": "0", "dev_2": "0", "oth_2": "0"}, "expect": {"n.total": 0, "n.bad": 100000}},
+  {"name": "First parent in the new regime: nothing now, the second could claim 60,000 at 20.8% = 12,480", "in": {"kind_1": "full", "ta_1": "60000", "tb_1": "0", "dev_1": "0", "oth_1": "0", "a_inc": "1500000", "a_age": "42", "b_inc": "800000", "b_age": "40", "a_reg": "new"}, "expect": {"n.a": 0, "n.saved": 0, "n.more": 12480, "n.bb": 60000, "hint": "~new regime"}},
+  {"name": "Rebate: 5,20,000 less 20,000 is 5,00,000, no tax; 17,160 saved", "in": {"kind_1": "full", "ta_1": "0", "tb_1": "20000", "dev_1": "0", "oth_1": "0", "b_inc": "520000", "b_age": "40"}, "expect": {"n.b": 20000, "n.sb": 17160}},
+  {"name": "Moving 40,000 from the 20.8% parent to the 31.2% parent: 1,40,000 all with the first, 4,160 more", "in": {"kind_1": "full", "ta_1": "100000", "tb_1": "40000", "dev_1": "0", "oth_1": "0", "a_inc": "1500000", "a_age": "42", "b_inc": "800000", "b_age": "40"}, "expect": {"n.a": 100000, "n.more": 4160}}
+ ]
+}

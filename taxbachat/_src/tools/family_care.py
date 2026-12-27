@@ -355,7 +355,8 @@ def _parents(ui):
         + ui.fs("Ways to support them",
                 fld("pprem", "Health insurance premium you pay for them", "80D; not cash", "50,000")
                 + fld("pbills", "Medical bills if they have no insurance", "For a senior only; bank, card or UPI")
-                + fld("ddb", "Treatment of a specified disease", "80DDB: net of insurance payouts", "60,000")
+                + fld("ddb", "Treatment of a specified disease", "80DDB: the full amount you paid", "60,000")
+                + fld("ddbr", "Paid back by an insurer or employer for that treatment", "Comes off the 80DDB deduction, after the limit")
                 + _wide(sel("dis", "A parent who depends on you has a disability", [("", "No"), ("40", "40% to 79%"), ("80", "80% or more")], "80DD", pick=""))
                 + fld("gift", "Money to invest in your parent’s name", "A gift to a parent is not clubbed with your income", "10,00,000")
                 + fld("rate", "Interest rate, %", "", "7", dec=True))
@@ -382,7 +383,8 @@ def _parents(ui):
         sections=[
             ("How it works", ui.steps([
                 ("80D", "Premiums you pay for your parents, ₹25,000 or ₹50,000 if one is 60 or older, plus bills for an uninsured senior parent."),
-                ("80DDB", "Treatment of specified diseases for a dependent parent, up to ₹40,000, or ₹1 lakh for a senior."),
+                ("80DDB", "Treatment of specified diseases for a dependent parent, up to ₹40,000, or ₹1 lakh for a senior. "
+                 "Anything an insurer or employer paid back then comes off that amount (section 128(3))."),
                 ("80DD", "Up to ₹75,000, or ₹1.25 lakh for severe disability, for a parent who depends on you and has a disability."),
                 ("Investing in their name", "A gift to a parent is tax-free and not clubbed. Interest is taxed in their hands, at their slab, "
                  "with 80TTB (now section 153) of ₹50,000 for deposit interest in the old regime when they are 60 or more."),
@@ -392,7 +394,7 @@ def _parents(ui):
                 "Claiming deductions in the new regime, where they do not exist.",
                 "Giving money to a parent and still reporting the interest yourself: it is their income once it is really theirs.",
                 "Claiming 80DD (now section 127) for a parent who is not dependent on you.",
-                "Forgetting insurance payouts, which reduce 80DDB (now section 128).",
+                "Forgetting insurance payouts, which reduce the 80DDB deduction itself, not just the bill.",
             ])),
             ("Questions", ui.faq([
                 ("Is a gift to my parents clubbed?", "No. Clubbing applies to a spouse and minor children, not to parents."),

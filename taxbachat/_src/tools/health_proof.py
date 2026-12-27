@@ -81,7 +81,8 @@ def tools(ui):
         next=[("serious-illness-prescription-checker", "Cancer, kidney failure or another listed illness? Check the prescription", "en"),
               ("health-insurance-80d-calculator", "Just the totals: health insurance 80D calculator"),
               ("old-vs-new", "Old regime or new?"),
-              ("medical-bill-from-employer-checker", "Did your employer pay the bill?", "en")],
+              ("medical-bill-from-employer-checker", "Did your employer pay the bill?", "en"),
+              ("life-premium-80c-cap-checker", "Life insurance too? How much of the premium counts", "en")],  # round-75 life-premium-80c-cap-checker,
         related=["health-insurance-80d", "parents-health-insurance-80d", "preventive-health-check-up",
                  "medical-bills-of-an-uninsured-senior"],
         assume=f"Tax year {ui.TAX_YEAR}, old regime, an individual paying from their own income. HUFs are left out. The policy "

@@ -6,8 +6,82 @@
   var lk = function (n) { return n >= 1e5 ? T.lakh(n) : T.money(n); };
   var link = function (slug, text) { return '<a href="' + TB.base + slug + '/">' + text + "</a>"; };
 
+  // ---- BEGIN round-87 emi-calculator: a loan already running (blank section: nothing below runs)
+  var stop = function (s) { return { empty: true, emptySub: s }; };
+  // The yearly rate at which n EMIs of e exactly repay B (0 when they add up to B or a rounding under it).
+  function rateOf(B, e, n) {
+    if (e * n <= B) return 0;
+    var lo = 0, hi = 101;
+    for (var k = 0; k < 60; k++) { var mid = (lo + hi) / 2; if (L.emi(B, mid, n) < e) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+  function running(v) {
+    var B = v.rbal, e = v.remi, n = Math.round(v.rleft), M = T.money;
+    if (!(B > 0)) return stop("Enter what you still owe on the running loan. To work out a new loan instead, clear the running-loan section.");
+    if (B < 1000) return stop("Enter a balance of at least ₹1,000 for the running loan.");
+    if (!(e > 0)) return stop("Enter the EMI you pay now on the running loan.");
+    if (!(n >= 1)) return stop("Enter how many EMIs are left on the running loan.");
+    if (n > 600) return stop("Enter 600 EMIs or fewer for the running loan (50 years).");
+    // Lenders round the EMI, so allow ₹1 an EMI before calling the figures wrong.
+    if (e * n < B - n) return stop("Enter the three running-loan figures again: " + n + " EMIs of " + M(e) + " come to " + M(e * n) + ", less than the " + M(B) + " you owe.");
+    if (v._given.rnew && v.rnew > 50) return stop("Enter the new rate as a yearly rate in per cent, such as 9.25.");
+    var pct = rateOf(B, e, n), int = Math.max(0, e * n - B);
+    if (pct > 100) return stop("Enter the three running-loan figures again: they work out to more than 100% a year, so one of them may be wrong.");
+    var r = {
+      verdict: "You are paying about <em>" + rt(pct) + "</em> a year",
+      sub: "That is the rate at which " + n + (n === 1 ? " EMI" : " EMIs") + " of " + M(e) + " clear the " + M(B) + " you owe.",
+      rows: [["You still owe", B], ["EMI now", e], ["EMIs left", n + " (" + L.span(n) + ")"], ["Interest still to pay at today’s rate", int]],
+      hint: "Compare this with the yearly rate on your latest loan statement. A small gap can come from rounding or from the days since your last EMI. If the gap is large, ask your lender to explain it in writing.",
+      work: [["All the EMIs left", M(e) + " × " + n, e * n], ["Interest still to pay", "All the EMIs left − what you owe", int],
+        ["The rate", "We try rates until the EMI on " + M(B) + " over " + n + " months comes to " + M(e), rt(pct)]],
+      notes: ["This answer uses only the running-loan section. Clear that section to go back to the EMI on a new loan.",
+        "All three figures should be from the same day. If an EMI is overdue, or charges were added to your loan, the rate shown here will be off."],
+      n: { rate: Math.round(pct * 100) / 100, left: n, leftInt: Math.round(int) },
+      share: "My running loan works out to about " + rt(pct) + " a year."
+    };
+    if (!v._given.rnew) return r;
+    var to = v.rnew;
+    if (Math.abs(to - pct) < 0.02) {
+      r.sub += " The new rate you typed is the same, so nothing changes.";
+      return r;
+    }
+    var up = to > pct, long = L.nper(B, to, e), can = long <= 1200;
+    var run = function (keep) { return L.schedule({ P: B, pct: pct, n: n, change: { at: 1, pct: to, keep: keep } }); };
+    var b = run("ten"), eb = L.emi(B, to, n), a = can ? run("emi") : null, de = Math.abs(eb - e);
+    r.verdict = "At " + rt(to) + ": pay <em>" + M(eb) + "</em> a month to finish on time";
+    r.sub = "You are paying about " + rt(pct) + " a year now. ";
+    r.rows.unshift(["Rate you pay now", "about " + rt(pct) + " a year"]);
+    r.work.push(["Same end date", "EMI on " + M(B) + " at " + rt(to) + " over " + n + " months", eb]);
+    r.n.emiB = Math.round(eb); r.n.intB = Math.round(b.interest);
+    if (can) {
+      var dm = a.months - n, di = Math.abs(a.interest - b.interest);
+      r.sub += "Or keep paying " + M(e) + (dm ? " and finish " + L.span(Math.abs(dm)) + (dm > 0 ? " later." : " sooner.") : ", with the same number of EMIs.");
+      r.cmp = [
+        { label: "Interest if the EMI stays the same", value: a.interest, win: a.interest < b.interest - 0.5,
+          rows: [["EMI", e], ["EMIs left", String(a.months)], ["Repaid in", L.span(a.months)]] },
+        { label: "Interest if the end date stays the same", value: b.interest, win: b.interest < a.interest - 0.5,
+          rows: [["EMI", eb], ["EMIs left", String(n)], ["Repaid in", L.span(n)]] }
+      ];
+      r.hint = up ? "Paying " + M(de) + " more a month keeps your end date and costs " + M(di) + " less interest than keeping the EMI." :
+        "Keeping the EMI costs " + M(di) + " less interest. Taking the lower EMI leaves you " + M(de) + " more each month.";
+      r.work.push(["Same EMI", "Months to clear " + M(B) + " at " + rt(to) + " paying " + M(e), a.months + " EMIs"],
+        ["Interest, same EMI", "Added up month by month", a.interest]);
+      r.n.monthsA = a.months; r.n.intA = Math.round(a.interest);
+    } else {
+      r.sub += "The same EMI would not clear the loan.";
+      r.hint = "One month’s interest at " + rt(to) + " is " + M(B * to / 1200) + ". Your EMI of " + M(e) + " is too small to clear the loan in any sensible time, so the EMI has to go up, or you prepay part of the loan.";
+      r.n.monthsA = 0;
+    }
+    r.work.push(["Interest, same end date", "Added up month by month", b.interest]);
+    r.notes.push("You can also mix the two: a slightly higher EMI and a few more months. Your lender may not allow the loan to run past a certain age or number of years.");
+    r.share = "My loan at " + rt(to) + ": " + M(eb) + " a month to finish on time.";
+    return r;
+  }
+  // ---- END round-87 emi-calculator
+
   TB.tool({
     calc: function (v) {
+      if (v._given.rbal || v._given.remi || v._given.rleft || v._given.rnew) return running(v); // round-87
       if (!v.amt) return { empty: true, emptySub: "Enter the loan amount, the interest rate and the tenure." };
       if (v.amt < 1000) return { empty: true, emptySub: "Enter a loan amount of at least ₹1,000." };
       if (!v.ten) return { empty: true, emptySub: "Enter the tenure: how many years (or months) you have to repay." };

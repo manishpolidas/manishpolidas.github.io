@@ -302,9 +302,10 @@ def _epf(ui):
                 f"salary is your average wage over the last 60 months, capped at the ceiling.",
                 "<b>Ten years</b> of EPS service is the least for a pension. With less, you get a lump sum "
                 "(the withdrawal benefit) when you leave.",
-                "<b>Two years are added</b> to your service once it reaches 20 years.",
+                "<b>Two years are added</b> to your service once it reaches 20 years. This was the old scheme’s rule; we could not confirm it for the 2026 scheme.",
                 "<b>At 58.</b> EPS membership ends at 58. You can take a reduced pension from 50 (4% less for each "
-                "year short of 58), or put it off to 60 (4% more a year).",
+                "year short of 58), or put it off to 60 (4% more a year). These are also the old scheme’s figures, so check them with EPFO. The "
+                + ui.tool("eps-pension-calculator", "EPS pension calculator") + " lets you change the cut.",
                 f"<b>At least ₹{e['min_pension']:,} a month</b> as last notified (check the current figure with EPFO), and it isn’t raised with inflation.",
                 "<b>New scheme, open question.</b> The Employees’ Pension Scheme, 2026 replaced the 1995 scheme in June "
                 f"2026, and the ceiling rose in September. When it last rose, in 2014, service before the change was "

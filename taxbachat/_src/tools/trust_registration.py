@@ -133,7 +133,9 @@ def tools(ui):
         ],
         next=[("trust-income-application-calculator", "Has the trust applied 85% of its income?", "en"),
               ("donation-deduction-calculator", "Tax relief for your donors"),
-              ("tax-time-limits-checker", "Time limits for assessment and notices")],
+              ("tax-time-limits-checker", "Time limits for assessment and notices"),
+              ("donation-statement-and-certificate-desk", "Donor statement and certificates", "en"),  # round-82
+              ("accumulate-unspent-ngo-income", "Could not spend 85%? Your options", "en")],  # round-82
         sources=[ACT, RULES, FA], verified=VERIFIED,
     )
     return [t]

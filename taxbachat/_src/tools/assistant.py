@@ -3061,6 +3061,22 @@ Q("appeal-grounds", "filing", "How do I write the grounds for a first income tax
   alt=["grounds of appeal income tax", "statement of facts for appeal", "draft income tax appeal", "documents for income tax appeal"],
   kw="grounds appeal statement of facts draft enclosures cit appeals form 99 form 35 write", s=["itd"], ck="2026-12-27")
 # ---- END round-81 appeal-additional-evidence-checker, appeal-grounds-organiser
+# ---- BEGIN round-82 donation-statement-and-certificate-desk, accumulate-unspent-ngo-income (sections 341, 342, 354 and 429 of the 2025 Act)
+Q("ngo-donation-statement", "filing", "When must an NGO file its donation statement and give donor certificates?",
+  "By 31 May after the year ends, for both the statement (Form 113, old Form 10BD) and the donor certificate (Form 114, old Form 10BE). Being late "
+  "costs ₹200 a day, up to the amount of the donations (section 429 of the Income-tax Act, 2025, old 234G). Check the donor list for a wrong PAN, "
+  "a missing address or a repeat before you file.",
+  tl=["donation-statement-and-certificate-desk", "trust-registration-deadline-checker"],
+  alt=["form 10bd due date", "form 113 last date", "late fee for donation statement", "how to give certificates to donors", "form 10be certificate late"],
+  kw="ngo trust donation statement certificate donor list form 113 114 10bd 10be 234g 429 354 late fee", s=["itd"], ck="2026-12-27")
+Q("ngo-unspent-income", "filing", "Our trust could not spend 85% of its income this year. What can we do?",
+  "Use one or both of two forms by the due date of your return. Form 108 treats the gap as spent, and you must spend it in the next tax year. "
+  "Form 109 sets money apart for a stated purpose for up to five years (sections 341 and 342 of the Income-tax Act, 2025, old section 11). Money not "
+  "spent in time is taxed at 30%.",
+  tl=["accumulate-unspent-ngo-income", "trust-income-application-calculator"],
+  alt=["trust accumulation of income form 10", "form 109 accumulation", "form 9a deemed application", "ngo unspent income", "change purpose of accumulated income trust"],
+  kw="trust ngo charity unspent accumulate 85% deemed application form 108 109 110 9a 10 341 342 set apart", s=["itd"], ck="2026-12-27")
+# ---- END round-82 donation-statement-and-certificate-desk, accumulate-unspent-ngo-income
 
 def _curly(x):
     if isinstance(x, str):

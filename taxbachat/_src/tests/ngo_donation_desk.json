@@ -1,0 +1,258 @@
+{
+ "page": "donation-statement-and-certificate-desk/",
+ "fn": "donation-statement-and-certificate-desk",
+ "today": "2026-12-27",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Nothing given",
+   "in": {
+    "fy": "2026-27",
+    "sd": "2027-05-31",
+    "cd": "2027-05-31",
+    "tot": 0,
+    "csv": ""
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "One clean row, both on 31 May 2027: in time, no fee",
+   "in": {
+    "fy": "2026-27",
+    "sd": "2027-05-31",
+    "cd": "2027-05-31",
+    "tot": 0,
+    "csv": "Name,ID type,ID number,Address,Date,Amount,Mode,Nature\nDonor A,PAN,ABCPD1234F,1 Lake Road,10/06/2026,25000,Bank,Other\n"
+   },
+   "expect": {
+    "n.rows": 1,
+    "n.badRows": 0,
+    "n.look": 0,
+    "n.total": 25000,
+    "n.high": 0,
+    "verdict": "~No mistakes found",
+    "sub": "~31 May 2027"
+   }
+  },
+  {
+   "name": "1 June 2027: 1 day, 200 for one, 400 for both",
+   "in": {
+    "fy": "2026-27",
+    "sd": "2027-06-01",
+    "cd": "2027-06-01",
+    "tot": 0,
+    "csv": "Name,ID type,ID number,Address,Date,Amount,Mode,Nature\nDonor A,PAN,ABCPD1234F,1 Lake Road,10/06/2026,25000,Bank,Other\n"
+   },
+   "expect": {
+    "n.daysS": 1,
+    "n.feeS": 200,
+    "n.low": 200,
+    "n.high": 400
+   }
+  },
+  {
+   "name": "Total only, 10 June: 10 days x 200 = 2,000; certificates in time",
+   "in": {
+    "fy": "2026-27",
+    "sd": "2027-06-10",
+    "cd": "2027-05-31",
+    "tot": 500000,
+    "csv": ""
+   },
+   "expect": {
+    "n.feeS": 2000,
+    "n.feeC": 0,
+    "n.low": 2000,
+    "n.high": 2000,
+    "verdict": "~₹2,000"
+   }
+  },
+  {
+   "name": "Capped at the donations: 30 June = 30 days x 200 = 6,000, donations 1,500",
+   "in": {
+    "fy": "2026-27",
+    "sd": "2027-06-30",
+    "cd": "2027-05-31",
+    "tot": 1500,
+    "csv": ""
+   },
+   "expect": {
+    "n.feeS": 1500,
+    "n.feeC": 0
+   }
+  },
+  {
+   "name": "PAN one letter short (ABCD1234F), no address, date in the next year, no amount: one bad row",
+   "in": {
+    "fy": "2026-27",
+    "sd": "2027-05-31",
+    "cd": "2027-05-31",
+    "tot": 0,
+    "csv": "Name,ID type,ID number,Address,Date,Amount,Mode,Nature\nDonor B,PAN,ABCD1234F,,01/04/2027,,Bank,Other\n"
+   },
+   "expect": {
+    "n.badRows": 1,
+    "n.total": 0,
+    "table": "~PAN is not 5 letters",
+    "csv": "~No address"
+   }
+  },
+  {
+   "name": "31 March 2027 is in the year; 1 April 2026 too",
+   "in": {
+    "fy": "2026-27",
+    "sd": "2027-05-31",
+    "cd": "2027-05-31",
+    "tot": 0,
+    "csv": "Name,ID type,ID number,Address,Date,Amount,Mode,Nature\nDonor A,PAN,ABCPD1234F,1 Lake Road,31/03/2027,25000,Bank,Other\nDonor A,PAN,ABCPD1234F,1 Lake Road,01/04/2026,25000,Bank,Other\n"
+   },
+   "expect": {
+    "n.badRows": 0
+   }
+  },
+  {
+   "name": "31 March 2026 is outside 2026-27",
+   "in": {
+    "fy": "2026-27",
+    "sd": "2027-05-31",
+    "cd": "2027-05-31",
+    "tot": 0,
+    "csv": "Name,ID type,ID number,Address,Date,Amount,Mode,Nature\nDonor A,PAN,ABCPD1234F,1 Lake Road,31/03/2026,25000,Bank,Other\n"
+   },
+   "expect": {
+    "n.badRows": 1,
+    "table": "~outside the year"
+   }
+  },
+  {
+   "name": "Cash of exactly 2,000 is fine; 2,001 is flagged to check (section 133(5))",
+   "in": {
+    "fy": "2026-27",
+    "sd": "2027-05-31",
+    "cd": "2027-05-31",
+    "tot": 0,
+    "csv": "Name,ID type,ID number,Address,Date,Amount,Mode,Nature\nDonor A,PAN,ABCPD1234F,1 Lake Road,10/06/2026,2000,Cash,Other\nDonor A,PAN,ABCPD1234F,1 Lake Road,10/06/2026,2001,Cash,Other\n"
+   },
+   "expect": {
+    "n.badRows": 0,
+    "n.look": 1,
+    "n.cash": 4001
+   }
+  },
+  {
+   "name": "Repeat of the same gift, and the same ID with another name",
+   "in": {
+    "fy": "2026-27",
+    "sd": "2027-05-31",
+    "cd": "2027-05-31",
+    "tot": 0,
+    "csv": "Name,ID type,ID number,Address,Date,Amount,Mode,Nature\nDonor A,PAN,ABCPD1234F,1 Lake Road,10/06/2026,25000,Bank,Other\nDonor A,PAN,ABCPD1234F,1 Lake Road,10/06/2026,25000,Bank,Other\nDonor Z,PAN,ABCPD1234F,1 Lake Road,10/06/2026,100,Bank,Other\n"
+   },
+   "expect": {
+    "n.badRows": 0,
+    "n.look": 2,
+    "table": "~another name"
+   }
+  },
+  {
+   "name": "Same donor, other kind of gift and two of one kind: 2 lines (rule 190(3)(a))",
+   "in": {
+    "fy": "2026-27",
+    "sd": "2027-05-31",
+    "cd": "2027-05-31",
+    "tot": 0,
+    "csv": "Name,ID type,ID number,Address,Date,Amount,Mode,Nature\nDonor A,PAN,ABCPD1234F,1 Lake Road,10/06/2026,25000,Bank,Other\nDonor A,PAN,ABCPD1234F,1 Lake Road,10/06/2026,5000,Bank,Other\nDonor A,PAN,ABCPD1234F,1 Lake Road,10/06/2026,25000,Bank,Corpus\n"
+   },
+   "expect": {
+    "n.donors": 2,
+    "html": "~₹30,000"
+   }
+  },
+  {
+   "name": "Aadhaar: 12 digits with spaces is fine, shortened by a spreadsheet is not",
+   "in": {
+    "fy": "2026-27",
+    "sd": "2027-05-31",
+    "cd": "2027-05-31",
+    "tot": 0,
+    "csv": "Name,ID type,ID number,Address,Date,Amount,Mode,Nature\nDonor C,Aadhaar,2345 6789 0123,1 Road,10/06/2026,100,UPI,Other\nDonor D,Aadhaar,2.34568E+11,1 Road,10/06/2026,100,UPI,Other\n"
+   },
+   "expect": {
+    "n.badRows": 1,
+    "table": "~Format the column as text"
+   }
+  },
+  {
+   "name": "The name is escaped, only the last four of the ID show",
+   "in": {
+    "fy": "2026-27",
+    "sd": "2027-05-31",
+    "cd": "2027-05-31",
+    "tot": 0,
+    "csv": "Name,ID type,ID number,Address,Date,Amount,Mode,Nature\n<img src=x>,PAN,ABCPD1234F,1 Lake Road,10/06/2026,25000,Bank,Other\n"
+   },
+   "expect": {
+    "html": "~&lt;img"
+   }
+  },
+  {
+   "name": "Copied text has no donor data",
+   "in": {
+    "fy": "2026-27",
+    "sd": "2027-05-31",
+    "cd": "2027-05-31",
+    "tot": 0,
+    "csv": "Name,ID type,ID number,Address,Date,Amount,Mode,Nature\nDonor A,PAN,ABCPD1234F,1 Lake Road,10/06/2026,25000,Bank,Other\n"
+   },
+   "expect": {
+    "text": "No mistakes found in 1 row. No late fee on these dates. Both Form 113 and Form 114 are due by 31 May 2027."
+   }
+  },
+  {
+   "name": "No column names",
+   "in": {
+    "fy": "2026-27",
+    "sd": "2027-05-31",
+    "cd": "2027-05-31",
+    "tot": 0,
+    "csv": "Donor A,ABCPD1234F,25000\n"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~column names"
+   }
+  },
+  {
+   "name": "Only name and amount columns: checks skipped and said so; total line ignored",
+   "in": {
+    "fy": "2026-27",
+    "sd": "2027-05-31",
+    "cd": "2027-05-31",
+    "tot": 0,
+    "csv": "Donor,Amount\nA,\"1,00,000\"\nTotal,\"1,00,000\"\n"
+   },
+   "expect": {
+    "n.rows": 1,
+    "n.total": 100000,
+    "notes": "~no column for"
+   }
+  },
+  {
+   "name": "2025-26: Form 10BD, due 31 May 2026; filed 10 June 2026 is 10 days",
+   "in": {
+    "fy": "2025-26",
+    "sd": "2026-06-10",
+    "cd": "2026-05-31",
+    "tot": 0,
+    "csv": "Name,ID type,ID number,Address,Date,Amount,Mode,Nature\nDonor A,PAN,ABCPD1234F,1 Lake Road,10/06/2025,25000,Bank,Other\n"
+   },
+   "expect": {
+    "n.badRows": 0,
+    "n.feeS": 2000,
+    "sub": "~Form 10BD"
+   }
+  }
+ ]
+}

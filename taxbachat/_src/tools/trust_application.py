@@ -126,7 +126,9 @@ def tools(ui):
         next=[("donation-deduction-calculator", "Tax relief for your donors"),
               ("tax-time-limits-checker", "Time limits for assessment and notices"),
               ("books-of-account-checker", "Books of account to keep"),
-              ("trust-registration-deadline-checker", "When to renew the trust’s registration", "en")],  # round-72 trust-registration-deadline-checker
+              ("trust-registration-deadline-checker", "When to renew the trust’s registration", "en"),
+              ("accumulate-unspent-ngo-income", "Plan the gap: Form 108 or Form 109", "en"),  # round-82
+              ("donation-statement-and-certificate-desk", "Donor statement and certificates", "en")],  # round-72 trust-registration-deadline-checker
         assume="Information, not advice. For a registered non-profit organisation (a trust, society or section 8 company "
                "registered under the Income-tax Act, 2025) whose registration is in force. The figures are yours; the "
                "page applies sections 336, 341, 342 and 343 to them and does not check what counts as regular income or "

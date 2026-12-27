@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 311,
+ "count": 321,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -540,6 +540,31 @@
    "empty": "Enter a date or a financial year."
   },
   {
+   "slug": "nri-income-tax-calculator",
+   "name": "NRI income tax calculator",
+   "group": "nri",
+   "blurb": "Your Indian income by head, the tax on it at the rates for a non-resident, and the refund or the tax still to pay after TDS.",
+   "url": "https://manishpolidas.github.io/taxbachat/nri-income-tax-calculator/",
+   "keywords": [
+    "nri income tax calculator",
+    "nri tax calculator",
+    "tax for nri in india",
+    "nri refund",
+    "nro interest tax",
+    "nri tds refund",
+    "rnor tax",
+    "87a nri",
+    "156 nri",
+    "nri itr"
+   ],
+   "example": {
+    "st": "nr",
+    "int": "500000",
+    "tds": "156000"
+   },
+   "empty": "Enter your income in India to see the tax for the year."
+  },
+  {
    "slug": "tds-reconciliation",
    "name": "TDS reconciliation",
    "group": "filing",
@@ -688,6 +713,32 @@
     "hl": "1"
    },
    "empty": "Choose what applies to you to get your list."
+  },
+  {
+   "slug": "foreign-retirement-account-relief",
+   "name": "Foreign retirement account relief",
+   "group": "nri",
+   "blurb": "Back in India with a 401(k), IRA or pension abroad? See the Indian tax on its yearly growth and whether you can defer it to the year you withdraw.",
+   "url": "https://manishpolidas.github.io/taxbachat/foreign-retirement-account-relief/",
+   "keywords": [
+    "401k india tax",
+    "ira india tax",
+    "89a",
+    "section 158",
+    "form 10-ee",
+    "form 40",
+    "foreign pension india",
+    "returning nri 401k",
+    "rrsp india tax",
+    "uk pension india"
+   ],
+   "example": {
+    "ctry": "us",
+    "acc": "300000",
+    "st": "ror",
+    "oinc": "2000000"
+   },
+   "empty": "Enter the growth in the account this year to see the tax."
   },
   {
    "slug": "freelancer-tax-calculator",
@@ -7294,6 +7345,32 @@
    "empty": "Choose a photo or screenshot of the document, or try the made-up payslip."
   },
   {
+   "slug": "exempt-receipt-finder",
+   "name": "Exempt receipt finder",
+   "group": "money",
+   "blurb": "Search or pick a sum you received, like a scholarship, award, disaster compensation or Seva Nidhi, and see if it is exempt, the conditions and the entry.",
+   "url": "https://manishpolidas.github.io/taxbachat/exempt-receipt-finder/",
+   "keywords": [
+    "exempt income",
+    "tax free income list",
+    "schedule II",
+    "schedule III",
+    "is scholarship taxable",
+    "award tax free",
+    "disaster compensation",
+    "10(16)",
+    "10(17A)",
+    "10(10BC)",
+    "section 11 exempt income"
+   ],
+   "example": {
+    "kind": "scholarship",
+    "amt": "120000",
+    "ok": "yes"
+   },
+   "empty": "Enter a word to search, or choose what you received, to see if it is exempt."
+  },
+  {
    "slug": "deposit-return-calculator",
    "name": "FD, RD and Post Office deposit return after tax",
    "group": "money",
@@ -7567,6 +7644,41 @@
    "empty": "Choose your statement CSV, paste it, or try the example."
   },
   {
+   "slug": "aop-boi-member-tax-calculator",
+   "name": "AOP / BOI member tax calculator",
+   "group": "business",
+   "blurb": "A joint venture, group or other association of persons: the rate it pays, its tax, each member’s share and whether the share is taxed again.",
+   "url": "https://manishpolidas.github.io/taxbachat/aop-boi-member-tax-calculator/",
+   "keywords": [
+    "aop tax",
+    "association of persons",
+    "body of individuals",
+    "boi",
+    "joint venture tax",
+    "maximum marginal rate",
+    "member share aop",
+    "section 311",
+    "section 310",
+    "section 309",
+    "consortium tax"
+   ],
+   "example": {
+    "ti": "2000000",
+    "sh": "known",
+    "rg": "new",
+    "nm_1": "Member A",
+    "pct_1": "50",
+    "pay_1": "200000",
+    "kd_1": "new",
+    "oth_1": "300000",
+    "nm_2": "Member B",
+    "pct_2": "50",
+    "kd_2": "new",
+    "oth_2": "1000000"
+   },
+   "empty": "Enter the total income of the AOP or BOI to see its tax and each member’s share."
+  },
+  {
    "slug": "pro-scenario-compare",
    "name": "Compare your tax plan scenarios",
    "group": "salary",
@@ -7754,6 +7866,41 @@
    "empty": "Enter the amount the AIS shows, or paste the AIS line."
   },
   {
+   "slug": "tds-certificate-tracker",
+   "name": "TDS certificate tracker",
+   "group": "filing",
+   "blurb": "Which TDS and TCS certificates (Form No. 130, 131, 133) you should have by now, which are overdue, a request note and reminders.",
+   "url": "https://manishpolidas.github.io/taxbachat/tds-certificate-tracker/",
+   "keywords": [
+    "tds certificate",
+    "form 130",
+    "form 131",
+    "form 133",
+    "form 16 due date",
+    "form 16a due date",
+    "tds certificate due date",
+    "tcs certificate",
+    "form 16 not received",
+    "tds certificate not issued",
+    "section 395",
+    "rule 215"
+   ],
+   "example": {
+    "ty": "2026-27",
+    "asof": "2026-12-27",
+    "k1": "sal",
+    "n1": "My employer",
+    "g1": "0",
+    "k2": "tds",
+    "n2": "ABC Bank",
+    "g2": "1",
+    "k3": "tcs",
+    "n3": "Car dealer",
+    "g3": "0"
+   },
+   "empty": "Add a deductor: pick who they are and the certificate they send."
+  },
+  {
    "slug": "tds-credit-in-other-name-helper",
    "name": "TDS credit in another name helper",
    "group": "filing",
@@ -7823,6 +7970,63 @@
     "trkProofRent": true
    },
    "empty": "Enter your pay to see where you stand."
+  },
+  {
+   "slug": "trust-registration-deadline-checker",
+   "name": "Trust registration deadline checker",
+   "group": "business",
+   "blurb": "For a trust, society or NGO: when to apply for registration or renewal, the form, how long it lasts, and what a late application costs.",
+   "url": "https://manishpolidas.github.io/taxbachat/trust-registration-deadline-checker/",
+   "keywords": [
+    "trust registration",
+    "12ab renewal",
+    "12a registration",
+    "provisional registration",
+    "form 104",
+    "form 105",
+    "ngo registration renewal",
+    "section 332",
+    "registration expiry",
+    "accreted income",
+    "charitable trust renewal",
+    "form 10ab"
+   ],
+   "example": {
+    "cs": "5",
+    "ly": "2027-28",
+    "ad": "2027-07-10"
+   },
+   "empty": "Choose your case and the year or date it needs."
+  },
+  {
+   "slug": "co-operative-society-tax-calculator",
+   "name": "Co-operative society tax calculator",
+   "group": "business",
+   "blurb": "A co-operative society’s section 149 deduction by activity, its tax at normal rates with AMT, and the 22% option compared.",
+   "url": "https://manishpolidas.github.io/taxbachat/co-operative-society-tax-calculator/",
+   "keywords": [
+    "co-operative society tax",
+    "cooperative society income tax",
+    "80p deduction",
+    "section 149",
+    "115bad",
+    "section 203",
+    "115bae",
+    "section 204",
+    "credit society tax",
+    "dairy society tax",
+    "co-operative amt",
+    "consumers co-operative"
+   ],
+   "example": {
+    "kd": "gen",
+    "gti": "1200000",
+    "a": "700000",
+    "c": "300000",
+    "di": "100000",
+    "e": "100000"
+   },
+   "empty": "Enter the society’s gross total income to see the deduction and the tax each way."
   },
   {
    "slug": "company-car-perquisite-calculator",
@@ -8611,6 +8815,32 @@
    "empty": "Pick the tax year to see the time limits."
   },
   {
+   "slug": "agniveer-tax-calculator",
+   "name": "Agniveer tax calculator",
+   "group": "salary",
+   "blurb": "Agniveer? Enter your package and the Corpus Fund shares to see your salary, the section 125 deductions and the tax in both regimes.",
+   "url": "https://manishpolidas.github.io/taxbachat/agniveer-tax-calculator/",
+   "keywords": [
+    "agniveer tax",
+    "agniveer income tax",
+    "agniveer corpus fund",
+    "seva nidhi tax free",
+    "80CCH",
+    "agnipath scheme tax",
+    "section 125",
+    "agniveer salary tax",
+    "10(12C)"
+   ],
+   "example": {
+    "pkg": "40000",
+    "months": "12",
+    "pct": "30",
+    "regime": "new",
+    "other": "0"
+   },
+   "empty": "Enter your monthly package to see your salary, the deductions and the tax."
+  },
+  {
    "slug": "cash-rules-checker",
    "name": "Cash rules checker: loans, receipts and repayments",
    "group": "money",
@@ -9147,6 +9377,66 @@
     "amt_3": "1500000"
    },
    "empty": "Enter each payment to the payee, with its date, to see whether you must deduct TDS."
+  },
+  {
+   "slug": "development-deposit-deduction-calculator",
+   "name": "Tea, coffee, rubber and site restoration deposit deduction calculator",
+   "group": "business",
+   "blurb": "Grow tea, coffee or rubber, or produce oil and gas? See the deduction for your NABARD or Board deposit and the tax on a withdrawal.",
+   "url": "https://manishpolidas.github.io/taxbachat/development-deposit-deduction-calculator/",
+   "keywords": [
+    "tea development account",
+    "coffee development account",
+    "rubber development account",
+    "33ab",
+    "section 48",
+    "schedule ix",
+    "nabard deposit",
+    "site restoration fund",
+    "section 49",
+    "schedule x",
+    "tea board deposit scheme",
+    "40% of profit deduction",
+    "plantation deduction calculator"
+   ],
+   "example": {
+    "sch": "ix",
+    "ent": "ind",
+    "profit": "2000000",
+    "dep": "1000000",
+    "intime": "yes",
+    "audit": "yes"
+   },
+   "empty": "Enter the business profit and the amount you deposited to see the deduction."
+  },
+  {
+   "slug": "tonnage-tax-calculator",
+   "name": "Tonnage tax calculator for shipping companies",
+   "group": "business",
+   "blurb": "For a shipping company: tonnage income from each ship’s net tonnage and days, and tonnage tax against normal company tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/tonnage-tax-calculator/",
+   "keywords": [
+    "tonnage tax",
+    "tonnage tax scheme",
+    "tonnage income",
+    "daily tonnage income",
+    "net tonnage",
+    "shipping company tax",
+    "section 227",
+    "section 225",
+    "qualifying ship",
+    "tonnage tax reserve",
+    "inland vessel tonnage tax",
+    "shipping tax india"
+   ],
+   "example": {
+    "nt_1": "12345",
+    "nt_2": "30000",
+    "days_2": "200",
+    "rt": "s",
+    "prof": "40000000"
+   },
+   "empty": "Enter the net tonnage of a ship to see its tonnage income."
   },
   {
    "slug": "crypto-tax-calculator",

@@ -1,0 +1,18 @@
+{
+ "page": "medical-bill-from-employer-checker/",
+ "fn": "medical-bill-from-employer-checker",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter each medical bill"}},
+  {"name": "Example: listed illness for family 2,50,000 left out; private clinic 30,000 taxed; group premium for self 12,000 left out; premium repaid for a non-dependent parent 20,000 taxed. Taxable 50,000. New regime, salary 18,00,000: tax on 17,25,000 = 1,45,000 x 1.04 = 1,50,800; on 17,75,000 = 1,55,000 x 1.04 = 1,61,200; extra 10,400",
+   "in": {"regime": "new", "salary": "1800000", "kind_1": "lhosp", "who_1": "fam", "amt_1": "250000", "kind_2": "other", "who_2": "me", "amt_2": "30000", "kind_3": "prem", "who_3": "me", "amt_3": "12000", "kind_4": "prem2", "who_4": "oth", "amt_4": "20000"},
+   "expect": {"n.b1": 0, "n.b2": 30000, "n.b3": 0, "n.b4": 20000, "n.total": 50000, "n.exempt": 262000, "n.extra": 10400}},
+  {"name": "Employer's own hospital and a government hospital: both left out", "in": {"salary": "1000000", "kind_1": "ehosp", "who_1": "me", "amt_1": "80000", "kind_2": "ghosp", "who_2": "fam", "amt_2": "40000"}, "expect": {"n.total": 0, "n.exempt": 120000, "n.extra": 0}},
+  {"name": "Fixed medical allowance: taxed", "in": {"salary": "1000000", "kind_1": "allow", "who_1": "me", "amt_1": "15000"}, "expect": {"n.total": 15000}},
+  {"name": "Employer's group premium for the family: shown as taxable with a note", "in": {"salary": "1000000", "kind_1": "prem", "who_1": "fam", "amt_1": "18000"}, "expect": {"n.total": 18000, "notes": "~own health"}},
+  {"name": "Treatment abroad 3,00,000 with 50,000 above the RBI limit: 50,000 taxed", "in": {"salary": "2000000", "kind_1": "abt", "who_1": "me", "amt_1": "300000", "rbi": "50000"}, "expect": {"n.b1": 50000, "n.exempt": 250000}},
+  {"name": "Travel abroad for treatment, gross total income 7,00,000: left out (rule 19)", "in": {"salary": "750000", "gti": "700000", "kind_1": "abtr", "who_1": "fam", "amt_1": "100000"}, "expect": {"n.total": 0}},
+  {"name": "Travel abroad for treatment, gross total income 8,00,000 exactly: left out (does not exceed)", "in": {"gti": "800000", "kind_1": "abtr", "who_1": "me", "amt_1": "100000"}, "expect": {"n.total": 0}},
+  {"name": "Travel abroad for treatment, gross total income 9,00,000: taxed", "in": {"salary": "1000000", "gti": "900000", "kind_1": "abtr", "who_1": "me", "amt_1": "100000"}, "expect": {"n.total": 100000}},
+  {"name": "Travel abroad, no income entered: counted as taxed, with a prompt", "in": {"kind_1": "abtr", "who_1": "me", "amt_1": "100000"}, "expect": {"n.total": 100000, "notes": "~Enter your gross total income"}}
+ ]
+}

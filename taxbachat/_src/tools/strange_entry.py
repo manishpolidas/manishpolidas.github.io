@@ -130,7 +130,8 @@ def tools(ui):
         ],
         next=[("ais-matcher", "Match the whole AIS with what you will declare"),
               ("missing-tds-chaser", "TDS cut but missing from Form 26AS? Chase it", "en"),
-              ("name-mismatch-checker", "Name or date of birth differs across documents? Check it", "en")],
+              ("name-mismatch-checker", "Name or date of birth differs across documents? Check it", "en"),
+              ("online-fraud-money-back-checker", "Money taken from your bank too? What it may return", "en")],  # round-85 online-fraud-money-back-checker
         sources=SRC, verified=VERIFIED,
     )
     return [t]

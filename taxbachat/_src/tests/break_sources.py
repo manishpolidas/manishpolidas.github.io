@@ -48,7 +48,7 @@ MAX_PAGE = 999
 # Official hosts: the host itself or any subdomain of it (www., wm., taxinformation., tutorial. ...).
 OFFICIAL = {
     # Income tax: the department, the e-filing portal, the Gazette and the statute book
-    "incometax.gov.in", "incometaxindia.gov.in", "egazette.gov.in", "indiacode.nic.in",
+    "incometax.gov.in", "incometaxindia.gov.in", "egazette.gov.in", "indiacode.nic.in", "indiacode.gov.in",
     # Finance ministry, Budget documents and press releases
     "indiabudget.gov.in", "dea.gov.in", "finmin.gov.in", "pib.gov.in",
     # Regulators and scheme operators

@@ -1,0 +1,292 @@
+{
+ "page": "cheque-bounce-timeline/",
+ "fn": "cheque-bounce-timeline",
+ "today": "2027-06-20",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date"
+   }
+  },
+  {
+   "name": "10 Jun + 30 = 10 Jul; 18 Jun + 15 = 3 Jul; from 4 Jul; one month = 4 Aug",
+   "in": {
+    "side": "got",
+    "md": "2027-06-10",
+    "cd": "2027-06-01",
+    "ns": "2027-06-15",
+    "nr": "2027-06-18"
+   },
+   "expect": {
+    "n.stage": "pay",
+    "n.notice": "2027-07-10",
+    "n.pay": "2027-07-03",
+    "n.cause": "2027-07-04",
+    "n.file": "2027-08-04",
+    "n.events": 3,
+    "n.valid": "2027-09-01"
+   }
+  },
+  {
+   "name": "No notice yet, today 20 Jun: 20 days left",
+   "in": {
+    "side": "got",
+    "md": "2027-06-10",
+    "cd": "2027-06-01",
+    "ns": "",
+    "nr": ""
+   },
+   "expect": {
+    "n.stage": "notice",
+    "sub": "~20 days left",
+    "hint": "~9 Jul 2027"
+   }
+  },
+  {
+   "name": "Notice on day 30",
+   "in": {
+    "side": "got",
+    "md": "2027-06-10",
+    "cd": "2027-06-01",
+    "ns": "2027-07-10",
+    "nr": "2027-07-12"
+   },
+   "expect": {
+    "n.stage": "pay",
+    "n.pay": "2027-07-27"
+   }
+  },
+  {
+   "name": "Notice on day 31",
+   "in": {
+    "side": "got",
+    "md": "2027-06-10",
+    "cd": "2027-06-01",
+    "ns": "2027-07-11",
+    "nr": ""
+   },
+   "expect": {
+    "n.stage": "late"
+   }
+  },
+  {
+   "name": "Notice days gone: 10 May + 30 = 9 Jun",
+   "in": {
+    "side": "got",
+    "md": "2027-05-10",
+    "cd": "2027-05-01",
+    "ns": "",
+    "nr": ""
+   },
+   "expect": {
+    "n.stage": "missed",
+    "n.notice": "2027-06-09"
+   }
+  },
+  {
+   "name": "Last day for the notice is today: 21 May + 30 = 20 Jun",
+   "in": {
+    "side": "got",
+    "md": "2027-05-21",
+    "cd": "2027-05-01",
+    "ns": "",
+    "nr": ""
+   },
+   "expect": {
+    "n.stage": "notice",
+    "sub": "~today only"
+   }
+  },
+  {
+   "name": "Sent, delivery not known",
+   "in": {
+    "side": "got",
+    "md": "2027-06-10",
+    "cd": "2027-06-01",
+    "ns": "2027-06-15",
+    "nr": ""
+   },
+   "expect": {
+    "n.stage": "wait",
+    "n.file": ""
+   }
+  },
+  {
+   "name": "Last day to pay is today: 5 Jun + 15 = 20 Jun",
+   "in": {
+    "side": "give",
+    "md": "2027-06-01",
+    "cd": "2027-06-01",
+    "ns": "2027-06-02",
+    "nr": "2027-06-05"
+   },
+   "expect": {
+    "n.stage": "pay",
+    "n.pay": "2027-06-20",
+    "verdict": "~Pay by 20 Jun 2027"
+   }
+  },
+  {
+   "name": "Next day: a complaint can be made, 20 Jun to 20 Jul",
+   "in": {
+    "side": "got",
+    "md": "2027-06-01",
+    "cd": "2027-06-01",
+    "ns": "2027-06-02",
+    "nr": "2027-06-04"
+   },
+   "expect": {
+    "n.stage": "file",
+    "n.cause": "2027-06-20",
+    "n.file": "2027-07-20"
+   }
+  },
+  {
+   "name": "Received 4 May: pay 19 May, from 20 May, last day 20 Jun is today",
+   "in": {
+    "side": "got",
+    "md": "2027-05-01",
+    "cd": "2027-04-01",
+    "ns": "2027-05-02",
+    "nr": "2027-05-04"
+   },
+   "expect": {
+    "n.stage": "file",
+    "n.file": "2027-06-20",
+    "sub": "~Today is the last day",
+    "hint": "~lawyer today"
+   }
+  },
+  {
+   "name": "One day earlier: over",
+   "in": {
+    "side": "got",
+    "md": "2027-05-01",
+    "cd": "2027-04-01",
+    "ns": "2027-05-02",
+    "nr": "2027-05-03"
+   },
+   "expect": {
+    "n.stage": "over",
+    "n.file": "2027-06-19",
+    "n.events": 0
+   }
+  },
+  {
+   "name": "Month end: right starts 31 Jan, so 28 Feb",
+   "in": {
+    "side": "got",
+    "md": "2027-01-10",
+    "cd": "2026-12-20",
+    "ns": "2027-01-12",
+    "nr": "2027-01-15"
+   },
+   "expect": {
+    "n.cause": "2027-01-31",
+    "n.file": "2027-02-28"
+   }
+  },
+  {
+   "name": "Paid on the last day",
+   "in": {
+    "side": "got",
+    "md": "2027-06-10",
+    "cd": "2027-06-01",
+    "ns": "2027-06-15",
+    "nr": "2027-06-18",
+    "fp": "2027-07-03"
+   },
+   "expect": {
+    "n.stage": "paid"
+   }
+  },
+  {
+   "name": "Paid a day late",
+   "in": {
+    "side": "got",
+    "md": "2027-06-10",
+    "cd": "2027-06-01",
+    "ns": "2027-06-15",
+    "nr": "2027-06-18",
+    "fp": "2027-07-04"
+   },
+   "expect": {
+    "n.stage": "pay",
+    "notes": "~came after the last date"
+   }
+  },
+  {
+   "name": "Given to the bank on the last valid day: 1 Mar + 3 months = 1 Jun",
+   "in": {
+    "side": "got",
+    "md": "2027-06-10",
+    "cd": "2027-03-01",
+    "ns": "2027-06-15",
+    "nr": "2027-06-18",
+    "pd": "2027-06-01"
+   },
+   "expect": {
+    "n.valid": "2027-06-01"
+   }
+  },
+  {
+   "name": "A day after it",
+   "in": {
+    "side": "got",
+    "md": "2027-06-10",
+    "cd": "2027-03-01",
+    "ns": "2027-06-15",
+    "nr": "2027-06-18",
+    "pd": "2027-06-02"
+   },
+   "expect": {
+    "notes": "~older than 3 months"
+   }
+  },
+  {
+   "name": "Gift cheque, refused notice, other reason",
+   "in": {
+    "side": "got",
+    "md": "2027-06-10",
+    "cd": "2027-06-01",
+    "ns": "2027-06-15",
+    "nr": "2027-06-18",
+    "debt": "no",
+    "del": "ret",
+    "why": "oth"
+   },
+   "expect": {
+    "notes": "~gift or donation"
+   }
+  },
+  {
+   "name": "Notice before the bounce",
+   "in": {
+    "side": "got",
+    "md": "2027-06-10",
+    "cd": "2027-06-01",
+    "ns": "2027-06-09",
+    "nr": "2027-06-18"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Received before sent",
+   "in": {
+    "side": "got",
+    "md": "2027-06-10",
+    "cd": "2027-06-01",
+    "ns": "2027-06-15",
+    "nr": "2027-06-14"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

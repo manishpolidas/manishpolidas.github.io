@@ -3550,6 +3550,21 @@ Q("fd-break-or-loan", "misc", "Should I break my FD or take a loan against it?",
   alt=["break fd or loan", "premature withdrawal of fd penalty", "loan against fd or break fd", "fd todna chahiye ya loan", "overdraft against fixed deposit"],
   kw="fd fixed deposit break premature penalty loan against overdraft ppf loan policy loan", s=["rbi"], ck="2026-12-27")
 # ---- END round-84 household-budget-planner, fd-break-or-loan-calculator
+# ---- BEGIN round-85 online-fraud-money-back-checker, cheque-bounce-timeline (RBI directions; Negotiable Instruments Act, 1881)
+Q("fraud-money-back", "misc", "Money was taken from my account by fraud. Will the bank return it?",
+  "First call your bank, then the cybercrime helpline 1930, and report it at cybercrime.gov.in. Under the Reserve Bank’s rules the bank bears the loss if it was at "
+  "fault, or if nobody on either side was and you told it in time: five calendar days for payments from 1 January 2027, three working days before that. If you shared a "
+  "code, the loss is yours until you tell the bank, but a small loss from 2027 may get a one-time payment. Never share an OTP or PIN with anyone who offers help.",
+  tl=["online-fraud-money-back-checker", "tax-message-scam-checker"],
+  alt=["money cut by fraud will bank refund", "upi fraud money back", "online fraud ka paisa wapas", "otp fraud refund from bank", "digital arrest money back"],
+  kw="fraud scam cyber 1930 bank refund upi otp unauthorised transaction stolen money compensation liability", s=["rbi"], ck="2026-12-27")
+Q("cheque-bounce-dates", "misc", "My cheque bounced. What do I do, and by when?",
+  "Give the person who wrote it a written notice within 30 days of the bank telling you. They then have 15 days from getting the notice to pay in full. If they do not, "
+  "a written complaint is due within one month, counted from the day after those 15 days (sections 138 and 142 of the Negotiable Instruments Act, 1881). See a lawyer early.",
+  tl=["cheque-bounce-timeline", "family-loan-note-generator"],
+  alt=["cheque bounce notice time limit", "cheque bounce ho gaya kya kare", "section 138 notice days", "cheque returned insufficient funds", "last date for cheque bounce case"],
+  kw="cheque check bounce bounced dishonour return memo notice 138 15 days 30 days complaint court", s=["rbi"], ck="2026-12-27")
+# ---- END round-85 online-fraud-money-back-checker, cheque-bounce-timeline
 
 def _curly(x):
     if isinstance(x, str):

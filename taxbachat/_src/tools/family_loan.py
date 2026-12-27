@@ -169,7 +169,8 @@ def tools(ui):
         next=[("cash-rules-checker", "Check the cash rules"), ("gift-tax-calculator", "Is a gift taxable?"),
               ("company-loan-to-shareholder-checker", "Borrowing from your own company instead?", "en"),  # round-65 company-loan-to-shareholder-checker
               ("money-arrived-note", "A gift, not a loan? Is it taxed, and a gift note", "en"),  # round-67 money-arrived-note
-              ("monthly-interest-rate-converter", "“2 rupees a month”: what is that a year?", "en")],  # round-84 monthly-interest-rate-converter
+              ("monthly-interest-rate-converter", "“2 rupees a month”: what is that a year?", "en"),  # round-84 monthly-interest-rate-converter
+              ("cheque-bounce-timeline", "Repaid by a cheque that bounced? The dates to keep", "en")],  # round-85 cheque-bounce-timeline
         sources=[ACT, ACT25, STAMP], verified=VERIFIED,
         who=["salaried", "parent", "home"],
     )

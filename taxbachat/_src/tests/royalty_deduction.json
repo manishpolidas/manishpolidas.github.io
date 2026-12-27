@@ -1,0 +1,21 @@
+{
+ "page": "royalty-deduction-calculator/",
+ "fn": "royalty-deduction-calculator",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the royalty"}},
+  {"name": "Example: book, 4,00,000 India + 1,00,000 abroad brought in, expenses 50,000, copies sold 30,00,000: 15% = 4,50,000 counts; expenses 50,000 x 4.5/5 = 45,000; 4,05,000 counts; deduction capped 3,00,000. Other 9,00,000: old tax on 13,50,000 = (12,500 + 1,00,000 + 1,05,000) x 1.04 = 2,26,200; on 10,50,000 = 1,27,500 x 1.04 = 1,32,600; saved 93,600. New on 13,50,000 = 82,500 x 1.04 = 85,800",
+   "in": {"kind": "book", "res": "res", "rin": "400000", "rfx": "100000", "fxin": "100000", "exp": "50000", "lump": "roy", "sales": "3000000", "oth": "900000"},
+   "expect": {"n.counts": 405000, "n.ded": 300000, "n.lim": 450000, "n.saved": 93600, "n.oldTax": 132600, "n.newTax": 85800, "n.best": "new", "verdict": "~section 151: ₹3,00,000", "next": "~Form No. 36"}},
+  {"name": "Book sold outright (lump sum for all rights) 2,50,000, no sales figure needed: deduction 2,50,000",
+   "in": {"kind": "book", "rin": "250000", "lump": "all"}, "expect": {"n.ded": 250000}},
+  {"name": "Royalty on copies sold with no sales value: asks for it", "in": {"kind": "book", "rin": "100000", "lump": "roy"}, "expect": {"empty": true, "emptySub": "~Enter the value of copies sold"}},
+  {"name": "School text-book: no deduction", "in": {"kind": "book", "rin": "200000", "lump": "all", "excl": true}, "expect": {"n.ded": 0, "verdict": "~No deduction under section 151"}},
+  {"name": "Non-resident inventor: no deduction", "in": {"kind": "patent", "res": "nr", "rin": "200000"}, "expect": {"n.ded": 0, "verdict": "~No deduction under section 152"}},
+  {"name": "Patent before 1 April 2003: no deduction", "in": {"kind": "patent", "rin": "200000", "p03": false}, "expect": {"n.ded": 0}},
+  {"name": "Compulsory licence: 2,50,000 received, Controller's terms 1,00,000: deduction 1,00,000",
+   "in": {"kind": "patent", "rin": "250000", "comp": true, "ctrl": "100000"}, "expect": {"n.counts": 100000, "n.ded": 100000, "next": "~Form No. 37"}},
+  {"name": "Foreign patent royalty 4,00,000, 1,50,000 brought in: deduction 1,50,000; Form 38 named",
+   "in": {"kind": "patent", "rfx": "400000", "fxin": "150000"}, "expect": {"n.counts": 150000, "n.ded": 150000, "next": "~Form No. 38"}},
+  {"name": "Low income: deduction but nothing saved (old tax on 2,00,000 is nil)", "in": {"kind": "book", "rin": "200000", "lump": "all"}, "expect": {"n.ded": 200000, "n.saved": 0, "sub": "~No tax saved"}}
+ ]
+}

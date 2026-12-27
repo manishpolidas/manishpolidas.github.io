@@ -1808,6 +1808,12 @@ GUIDE_CALC.update({
     "nri-special-20-percent-regime": ("nri-special-regime-compare", "NRI special regime against the normal rules"),
 })
 # ---- END round-64 nri-special-regime-compare
+# ---- BEGIN round-70 royalty-deduction-calculator (GUIDE_CALC addition)
+GUIDE_CALC.update({
+    "royalty-for-authors": ("royalty-deduction-calculator", "the deduction on your book royalty and the tax it saves"),
+    "patent-royalty": ("royalty-deduction-calculator", "the deduction on your patent royalty and the tax it saves"),
+})
+# ---- END round-70 royalty-deduction-calculator
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.
 GUIDE_CALC_SKIP = {

@@ -1,0 +1,322 @@
+{
+ "page": "bank-mis-selling-refund/",
+ "fn": "bank-mis-selling-refund",
+ "today": "2027-02-14",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter how much"
+   }
+  },
+  {
+   "name": "No sale date",
+   "in": {
+    "paid": 1
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~date it was sold"
+   }
+  },
+  {
+   "name": "Copy before sale",
+   "in": {
+    "co": "bank",
+    "prod": "ins",
+    "paid": 25000,
+    "sd": "2027-01-08",
+    "rd": "2027-01-07",
+    "con": "yes",
+    "tie": "no",
+    "info": "no",
+    "fit": "ok",
+    "loan": "no"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~signed copy"
+   }
+  },
+  {
+   "name": "Forced: refund 25,000; 12 Jan + 30 = 11 Feb",
+   "in": {
+    "co": "bank",
+    "prod": "ins",
+    "paid": 25000,
+    "sd": "2027-01-08",
+    "rd": "2027-01-12",
+    "con": "yes",
+    "tie": "must",
+    "info": "no",
+    "fit": "ok",
+    "loan": "no",
+    "cd": "2027-01-20"
+   },
+   "expect": {
+    "n.rule": "new",
+    "n.state": "fits",
+    "n.grounds": 1,
+    "n.refund": 25000,
+    "n.last": "2027-02-11",
+    "n.late": false,
+    "n.events": 0
+   }
+  },
+  {
+   "name": "First day of the rule",
+   "in": {
+    "co": "bank",
+    "prod": "ins",
+    "paid": 25000,
+    "sd": "2027-01-01",
+    "rd": "2027-01-01",
+    "con": "yes",
+    "tie": "must",
+    "info": "no",
+    "fit": "ok",
+    "loan": "no"
+   },
+   "expect": {
+    "n.rule": "new",
+    "n.last": "2027-01-31"
+   }
+  },
+  {
+   "name": "Day before: no refund promised, older insurance bar noted",
+   "in": {
+    "co": "bank",
+    "prod": "ins",
+    "paid": 25000,
+    "sd": "2026-12-31",
+    "rd": "2027-01-12",
+    "con": "yes",
+    "tie": "must",
+    "info": "no",
+    "fit": "ok",
+    "loan": "no"
+   },
+   "expect": {
+    "n.rule": "old",
+    "n.state": "old",
+    "n.oldBar": true,
+    "n.refund": null,
+    "n.last": ""
+   }
+  },
+  {
+   "name": "Before 2027, a mutual fund: no older bar",
+   "in": {
+    "co": "bank",
+    "prod": "mf",
+    "paid": 25000,
+    "sd": "2026-12-31",
+    "rd": "2027-01-12",
+    "con": "yes",
+    "tie": "must",
+    "info": "no",
+    "fit": "ok",
+    "loan": "no"
+   },
+   "expect": {
+    "n.state": "old",
+    "n.oldBar": false
+   }
+  },
+  {
+   "name": "Free to choose the insurer: not bundling",
+   "in": {
+    "co": "bank",
+    "prod": "ins",
+    "paid": 25000,
+    "sd": "2027-01-08",
+    "rd": "2027-01-12",
+    "con": "yes",
+    "tie": "pick",
+    "info": "no",
+    "fit": "ok",
+    "loan": "no"
+   },
+   "expect": {
+    "n.state": "none",
+    "n.grounds": 0,
+    "n.letter": ""
+   }
+  },
+  {
+   "name": "Free extra",
+   "in": {
+    "co": "bank",
+    "prod": "ins",
+    "paid": 25000,
+    "sd": "2027-01-08",
+    "rd": "2027-01-12",
+    "con": "yes",
+    "tie": "free",
+    "info": "no",
+    "fit": "ok",
+    "loan": "no"
+   },
+   "expect": {
+    "n.state": "none"
+   }
+  },
+  {
+   "name": "Agreed but unsuitable still counts",
+   "in": {
+    "co": "bank",
+    "prod": "ins",
+    "paid": 25000,
+    "sd": "2027-01-08",
+    "rd": "2027-01-12",
+    "con": "yes",
+    "tie": "no",
+    "info": "no",
+    "fit": "no",
+    "loan": "no"
+   },
+   "expect": {
+    "n.state": "fits",
+    "n.grounds": 1
+   }
+  },
+  {
+   "name": "All five answers wrong",
+   "in": {
+    "co": "bank",
+    "prod": "ins",
+    "paid": 25000,
+    "sd": "2027-01-08",
+    "rd": "2027-01-12",
+    "con": "hid",
+    "tie": "must",
+    "info": "yes",
+    "fit": "no",
+    "loan": "yes"
+   },
+   "expect": {
+    "n.grounds": 5,
+    "n.letter": "~off my loan"
+   }
+  },
+  {
+   "name": "Today is the last day: not late",
+   "in": {
+    "co": "bank",
+    "prod": "ins",
+    "paid": 25000,
+    "sd": "2027-01-01",
+    "rd": "2027-01-15",
+    "con": "no",
+    "tie": "no",
+    "info": "no",
+    "fit": "ok",
+    "loan": "no"
+   },
+   "expect": {
+    "n.last": "2027-02-14",
+    "n.late": false
+   }
+  },
+  {
+   "name": "One day late",
+   "in": {
+    "co": "bank",
+    "prod": "ins",
+    "paid": 25000,
+    "sd": "2027-01-01",
+    "rd": "2027-01-14",
+    "con": "no",
+    "tie": "no",
+    "info": "no",
+    "fit": "ok",
+    "loan": "no"
+   },
+   "expect": {
+    "n.last": "2027-02-13",
+    "n.late": true,
+    "n.events": 0
+   }
+  },
+  {
+   "name": "Complained in time, looking later",
+   "in": {
+    "co": "bank",
+    "prod": "ins",
+    "paid": 25000,
+    "sd": "2027-01-01",
+    "rd": "2027-01-10",
+    "con": "no",
+    "tie": "no",
+    "info": "no",
+    "fit": "ok",
+    "loan": "no",
+    "cd": "2027-02-09"
+   },
+   "expect": {
+    "n.last": "2027-02-09",
+    "n.late": false
+   }
+  },
+  {
+   "name": "Papers say 15 days",
+   "in": {
+    "co": "bank",
+    "prod": "ins",
+    "paid": 25000,
+    "sd": "2027-01-08",
+    "rd": "2027-01-12",
+    "con": "no",
+    "tie": "no",
+    "info": "no",
+    "fit": "ok",
+    "loan": "no",
+    "reg": 15
+   },
+   "expect": {
+    "n.last": "2027-01-27",
+    "n.late": true
+   }
+  },
+  {
+   "name": "No signed copy",
+   "in": {
+    "co": "bank",
+    "prod": "ins",
+    "paid": 25000,
+    "sd": "2027-01-08",
+    "rd": "",
+    "con": "no",
+    "tie": "no",
+    "info": "no",
+    "fit": "ok",
+    "loan": "no"
+   },
+   "expect": {
+    "n.last": "",
+    "n.state": "fits",
+    "n.letter": "~my signed copy"
+   }
+  },
+  {
+   "name": "Direct agent",
+   "in": {
+    "co": "dir",
+    "prod": "ins",
+    "paid": 25000,
+    "sd": "2027-01-08",
+    "rd": "2027-01-12",
+    "con": "yes",
+    "tie": "must",
+    "info": "no",
+    "fit": "ok",
+    "loan": "no"
+   },
+   "expect": {
+    "n.state": "dir"
+   }
+  }
+ ]
+}

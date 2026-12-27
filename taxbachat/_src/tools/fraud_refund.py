@@ -108,6 +108,7 @@ def tools(ui):
               ("cheque-bounce-timeline", "Given a cheque that bounced? The dates", "en"),
               ("autopay-mandate-checker", "Autopay took money without an OTP? Check it", "en"),  # round-91
               ("atm-and-balance-charge-checker", "Bank cut ATM or low balance charges? Check them", "en"),  # round-91
+              ("bank-mis-selling-refund", "Insurance forced on you with a loan? Check for a refund", "en"),  # round-93
               ("bank-complaint-escalation", "Bank said no, or no reply? When to go to the RBI Ombudsman", "en"),  # round-89 bank-complaint-escalation
               ("credit-report-error-compensation", "A loan you never took in your credit report? Get it fixed", "en"),  # round-89
               ("kyc-update-due-checker", "A message about KYC? See if yours is really due", "en")],  # round-91 kyc-update-due-checker

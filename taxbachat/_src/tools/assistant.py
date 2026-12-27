@@ -4179,6 +4179,20 @@ Q("odd-bank-debit", "misc", "Why was ₹436 or ₹20 deducted from my bank accou
   alt=["rs 436 deducted from account", "20 rupees deducted from bank", "unknown debit in bank account", "436 rupaye kyu kate", "stop pmjjby auto debit"],
   kw="436 342 228 114 20 deducted debit bank account pmjjby pmsby apy unknown reason why", s=["pib"], ck="2026-12-27")
 # ---- END round-92 bank-debit-decoder
+# ---- BEGIN round-93 loan-recovery-agent-checker, bank-mis-selling-refund (RBI directions read 27 December 2026)
+Q("recovery-agent-night", "misc", "Can a loan recovery agent call me at night?",
+  "No. RBI’s rule allows recovery calls only from 8 am to 7 pm, unless you asked for another time. Threats, shaming and troubling your family are barred too. "
+  "If you are in danger, call 112 first. The loan is still owed. The checker gives you a complaint letter.",
+  tl=["loan-recovery-agent-checker", "bank-complaint-escalation"],
+  alt=["recovery agent calling at night", "recovery agent threatening me", "recovery agent calling my family", "loan agent ghar aa gaya", "recovery agent complaint"],
+  kw="loan recovery agent collection harassment threat night call visit emi overdue abuse", s=["rbi"], ck="2026-12-27")
+Q("bank-forced-insurance", "misc", "The bank forced me to buy insurance with my loan. Can I get a refund?",
+  "For sales from 1 January 2027, making you buy one product to get another can be mis-selling. If it is proved, the bank must refund all you paid. "
+  "Complain fast: 30 days from your signed copy, unless the product’s regulator sets another time.",
+  tl=["bank-mis-selling-refund", "bank-complaint-escalation"],
+  alt=["bank forced insurance with loan", "insurance added to loan without asking", "mis-selling by bank refund", "bank ne zabardasti insurance diya", "is loan insurance compulsory"],
+  kw="bank forced insurance loan misselling mis-selling refund bundled policy premium consent locker", s=["rbi"], ck="2026-12-27")
+# ---- END round-93 loan-recovery-agent-checker, bank-mis-selling-refund
 
 # ---- BEGIN round-93 physical-share-transfer-window, share-transmission-after-death (SEBI circulars of 30 January and 23 July 2026)
 Q("old-paper-shares", "misc", "I have old paper shares in the seller’s name. Can I still transfer them?",

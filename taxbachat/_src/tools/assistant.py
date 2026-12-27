@@ -4078,6 +4078,20 @@ Q("new-baby-steps", "family", "We had a baby. What money things should we do, an
   alt=["had a baby what money things to do", "new baby financial checklist", "newborn baby savings plan", "bachcha hua paise ka kya kare", "baby on the way money planning"],
   kw="new baby newborn born birth child checklist steps savings insurance leave", s=["pib"], ck="2026-12-27")
 # ---- END round-90 first-job-path, new-baby-path
+# ---- BEGIN round-91 kyc-update-due-checker, torn-note-exchange-checker (RBI directions read 27 December 2026)
+Q("kyc-update-due", "misc", "When is my bank KYC update due?",
+  "Count from your last KYC: at least every 2 years if the bank rates you high risk, 8 if medium, 10 if low. A low-risk person gets one more year. "
+  "Your bank can ask sooner. A real bank never asks for an OTP or PIN, or for KYC by a link in a message.",
+  tl=["kyc-update-due-checker", "tax-message-scam-checker"],
+  alt=["account frozen for kyc", "re-kyc due date", "bank kyc kab karna hai", "kyc update sms is it real", "bank account blocked for kyc"],
+  kw="kyc rekyc re-kyc update periodic bank account frozen blocked due risk", s=["rbi"], ck="2026-12-27")
+Q("torn-note", "misc", "Where can I change a torn or damaged note?",
+  "At any bank branch, even without an account there. For ₹50 and above, you may get full value if one piece is more than 80% of the note, and half from 40% to 80%. "
+  "Burnt or stuck notes go to an RBI Issue Office. It is not a right: the officer decides.",
+  tl=["torn-note-exchange-checker", "bank-complaint-escalation"],
+  alt=["torn 500 note exchange", "phata hua note kaha badle", "burnt note exchange rbi", "bank refusing torn note", "damaged note half value"],
+  kw="torn damaged burnt soiled mutilated note currency exchange change bank rbi phata", s=["rbi"], ck="2026-12-27")
+# ---- END round-91 kyc-update-due-checker, torn-note-exchange-checker
 
 def _curly(x):
     if isinstance(x, str):

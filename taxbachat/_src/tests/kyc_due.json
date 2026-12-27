@@ -1,0 +1,226 @@
+{
+ "page": "kyc-update-due-checker/",
+ "fn": "kyc-update-due-checker",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date"
+   }
+  },
+  {
+   "name": "Date after today",
+   "in": {
+    "kd": "2026-12-28"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~after today"
+   }
+  },
+  {
+   "name": "Worked example: low, 15 Sep 2016 + 10 = 15 Sep 2026, + 1 year",
+   "in": {
+    "kd": "2016-09-15",
+    "risk": "low"
+   },
+   "expect": {
+    "n.state": "extra",
+    "n.low": "2026-09-15",
+    "n.extra": "2027-09-15",
+    "n.events": 1
+   }
+  },
+  {
+   "name": "Low, due today is not late",
+   "in": {
+    "kd": "2016-12-27",
+    "risk": "low"
+   },
+   "expect": {
+    "n.state": "none",
+    "n.low": "2026-12-27",
+    "n.events": 1
+   }
+  },
+  {
+   "name": "Low, due yesterday: extra time",
+   "in": {
+    "kd": "2016-12-26",
+    "risk": "low"
+   },
+   "expect": {
+    "n.state": "extra",
+    "n.extra": "2027-12-26"
+   }
+  },
+  {
+   "name": "Low, extra time ends today",
+   "in": {
+    "kd": "2015-12-27",
+    "risk": "low"
+   },
+   "expect": {
+    "n.state": "extra",
+    "n.extra": "2026-12-27"
+   }
+  },
+  {
+   "name": "Low, extra time ended yesterday",
+   "in": {
+    "kd": "2015-12-26",
+    "risk": "low"
+   },
+   "expect": {
+    "n.state": "due",
+    "n.extra": "2026-12-26",
+    "n.events": 0
+   }
+  },
+  {
+   "name": "Low, due 2020: 30 June 2026 is later than one year, and has passed",
+   "in": {
+    "kd": "2010-03-01",
+    "risk": "low"
+   },
+   "expect": {
+    "n.state": "due",
+    "n.extra": "2026-06-30"
+   }
+  },
+  {
+   "name": "Low, due 30 June 2025: both limits are the same day",
+   "in": {
+    "kd": "2015-06-30",
+    "risk": "low"
+   },
+   "expect": {
+    "n.extra": "2026-06-30"
+   }
+  },
+  {
+   "name": "Low, due 1 July 2025: one year is later",
+   "in": {
+    "kd": "2015-07-01",
+    "risk": "low"
+   },
+   "expect": {
+    "n.extra": "2026-07-01"
+   }
+  },
+  {
+   "name": "Low, a company gets no extra time",
+   "in": {
+    "kd": "2016-09-15",
+    "risk": "low",
+    "who": "biz"
+   },
+   "expect": {
+    "n.state": "due",
+    "n.extra": ""
+   }
+  },
+  {
+   "name": "High, 2 years, due today",
+   "in": {
+    "kd": "2024-12-27",
+    "risk": "high"
+   },
+   "expect": {
+    "n.state": "none",
+    "n.high": "2026-12-27"
+   }
+  },
+  {
+   "name": "High, one day late, no extra time",
+   "in": {
+    "kd": "2024-12-26",
+    "risk": "high"
+   },
+   "expect": {
+    "n.state": "due",
+    "verdict": "~26 Dec 2026"
+   }
+  },
+  {
+   "name": "Medium, 8 years",
+   "in": {
+    "kd": "2020-05-10",
+    "risk": "med"
+   },
+   "expect": {
+    "n.state": "none",
+    "n.med": "2028-05-10"
+   }
+  },
+  {
+   "name": "29 February + 10 years = 28 February",
+   "in": {
+    "kd": "2016-02-29",
+    "risk": "low"
+   },
+   "expect": {
+    "n.low": "2026-02-28",
+    "n.extra": "2027-02-28"
+   }
+  },
+  {
+   "name": "Not known, done last year: not due in any group",
+   "in": {
+    "kd": "2025-06-01"
+   },
+   "expect": {
+    "n.state": "none",
+    "n.high": "2027-06-01",
+    "verdict": "~Not due before"
+   }
+  },
+  {
+   "name": "Not known, 5 years ago: may be due",
+   "in": {
+    "kd": "2021-06-01"
+   },
+   "expect": {
+    "n.state": "maybe",
+    "n.high": "2023-06-01",
+    "n.low": "2031-06-01"
+   }
+  },
+  {
+   "name": "Not known, over 10 years: due in every group",
+   "in": {
+    "kd": "2016-06-01"
+   },
+   "expect": {
+    "n.state": "due",
+    "n.extra": "2027-06-01",
+    "n.events": 1
+   }
+  },
+  {
+   "name": "Account stopped in the extra time",
+   "in": {
+    "kd": "2016-09-15",
+    "risk": "low",
+    "lim": "yes"
+   },
+   "expect": {
+    "hint": "~should not stop the account"
+   }
+  },
+  {
+   "name": "Account stopped, high risk",
+   "in": {
+    "kd": "2020-09-15",
+    "risk": "high",
+    "lim": "yes"
+   },
+   "expect": {
+    "hint": "~reason in writing"
+   }
+  }
+ ]
+}

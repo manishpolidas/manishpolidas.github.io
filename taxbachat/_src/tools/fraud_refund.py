@@ -106,7 +106,8 @@ def tools(ui):
               ("strange-entry-on-my-pan", "Someone used your PAN? What to do", "en"),
               ("cheque-bounce-timeline", "Given a cheque that bounced? The dates", "en"),
               ("bank-complaint-escalation", "Bank said no, or no reply? When to go to the RBI Ombudsman", "en"),  # round-89 bank-complaint-escalation
-              ("credit-report-error-compensation", "A loan you never took in your credit report? Get it fixed", "en")],  # round-89
+              ("credit-report-error-compensation", "A loan you never took in your credit report? Get it fixed", "en"),  # round-89
+              ("kyc-update-due-checker", "A message about KYC? See if yours is really due", "en")],  # round-91 kyc-update-due-checker
         assume="Counts leave out the first day. The bank decides which kind of case yours is, so treat the amount as what the rule points to, not a promise.",
         small="Information, not advice. Not the Reserve Bank, a bank or the police. For a large loss, see a lawyer as well.",
         sections=[

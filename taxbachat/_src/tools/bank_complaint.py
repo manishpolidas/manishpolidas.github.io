@@ -84,7 +84,9 @@ def tools(ui):
               ("credit-report-error-compensation", "Mistake in your credit report not fixed?", "en"),
               ("loan-prepayment-charge-checker", "Charged for closing a loan early? Check it", "en"),
               ("loan-penal-charge-checker", "Penalty on a late EMI? Check it", "en"),
-              ("tax-message-scam-checker", "Got a message offering to help? Check it first", "en")],
+              ("tax-message-scam-checker", "Got a message offering to help? Check it first", "en"),
+              ("kyc-update-due-checker", "Account stopped for KYC? See when it is due", "en"),  # round-91
+              ("torn-note-exchange-checker", "Bank refused a torn note? See the rule", "en")],  # round-91
         assume="Counts leave out the first day and include every day after it, holidays too. RBI’s questions page does not say how a day is counted, so do not wait for the last day.",
         small="Information, not advice. Not connected with the RBI or any bank. The Ombudsman decides what it will take up.",
         sections=[

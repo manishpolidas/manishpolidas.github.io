@@ -1,0 +1,19 @@
+{
+ "page": "convertible-to-shares-cost-calculator/",
+ "fn": "convertible-to-shares-cost-calculator",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Example: 1,00,000 / 500 = 200; (290 - 200) x 500 = 45,000 long from 11 June 2025", "in": {"inst": "deb", "got": "eq", "same": "yes", "ad": "2026-08-20", "sh": 500, "pct": 100, "lst": "yes", "bd_1": "2024-06-10", "qn_1": 100, "am_1": 100000, "sp": 290, "sd": "2026-12-28"}, "expect": {"n.st": 1, "n.per": 200, "n.cost": 100000, "n.plt": 45000, "n.pst": 0, "n.first": "2025-06-11", "verdict": "~not taxed"}},
+  {"name": "Preference shares, unlisted equity, 24 months to the day: short", "in": {"inst": "pref", "ad": "2026-08-20", "sh": 100, "lst": "no", "bd_1": "2024-12-28", "qn_1": 100, "am_1": 10000, "sp": 150, "sd": "2026-12-28"}, "expect": {"n.pst": 5000, "n.plt": 0, "n.first": "2026-12-29"}},
+  {"name": "The day after: long", "in": {"inst": "pref", "ad": "2026-08-20", "sh": 100, "lst": "no", "bd_1": "2024-12-28", "qn_1": 100, "am_1": 10000, "sp": 150, "sd": "2026-12-29"}, "expect": {"n.pst": 0, "n.plt": 5000}},
+  {"name": "60% converted: 60,000 moves, 40,000 stays; 60,000 / 300 = 200", "in": {"ad": "2026-08-20", "sh": 300, "pct": 60, "bd_1": "2024-06-10", "qn_1": 100, "am_1": 100000}, "expect": {"n.cost": 60000, "n.kept": 40000, "n.per": 200}},
+  {"name": "Two lots 100 and 300 held, 800 shares: 200 at 100, 600 at 150; at 160: 200 x 60 = 12,000 long, 600 x 10 = 6,000 short", "in": {"ad": "2026-08-20", "sh": 800, "bd_1": "2026-02-01", "qn_1": 300, "am_1": 90000, "bd_2": "2024-06-10", "qn_2": 100, "am_2": 20000, "sp": 160, "sd": "2026-12-28"}, "expect": {"n.cost": 110000, "n.plt": 12000, "n.pst": 6000}},
+  {"name": "Another company: taxed. 500 x 250 = 1,25,000 - 1,00,000 = 25,000 long (listed); cost 1,25,000 from the conversion", "in": {"same": "no", "fv": 250, "ols": "yes", "ad": "2026-08-20", "sh": 500, "bd_1": "2024-06-10", "qn_1": 100, "am_1": 100000}, "expect": {"n.st": 0, "n.gain": 25000, "n.glt": 25000, "n.cost": 125000, "n.first": "2027-08-21"}},
+  {"name": "The same with unlisted debentures: always short-term", "in": {"same": "no", "fv": 250, "ols": "no", "ad": "2026-08-20", "sh": 500, "bd_1": "2020-06-10", "qn_1": 100, "am_1": 100000}, "expect": {"n.gst": 25000, "n.glt": 0}},
+  {"name": "Unlisted preference shares over 24 months, taxed: long", "in": {"inst": "pref", "same": "no", "fv": 250, "ols": "no", "ad": "2026-08-20", "sh": 500, "bd_1": "2020-06-10", "qn_1": 100, "am_1": 100000}, "expect": {"n.glt": 25000}},
+  {"name": "Into unlisted debentures: never long-term", "in": {"got": "db", "lst": "no", "ad": "2026-08-20", "sh": 10, "bd_1": "2020-06-10", "qn_1": 10, "am_1": 1000, "sp": 150, "sd": "2026-12-28"}, "expect": {"n.first": "", "n.pst": 500}},
+  {"name": "Another company with no value", "in": {"same": "no", "ad": "2026-08-20", "sh": 500, "bd_1": "2024-06-10", "qn_1": 100, "am_1": 100000}, "expect": {"empty": true, "emptySub": "~value of one new share"}},
+  {"name": "Over 100%", "in": {"pct": 101, "ad": "2026-08-20", "sh": 500, "bd_1": "2024-06-10", "qn_1": 100, "am_1": 100000}, "expect": {"empty": true}},
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true}}
+ ]
+}

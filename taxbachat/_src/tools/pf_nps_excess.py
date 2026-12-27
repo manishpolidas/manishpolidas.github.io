@@ -76,7 +76,8 @@ def tools(ui):
         empty="Enter your employer's PF, NPS and superannuation contributions to see the taxable excess.",
         out_title="The taxable excess and its accretion",
         related=["employer-pf-contribution", "employer-nps-contribution", "restructure-your-ctc"],
-        next=[("employer-nps-calculator", "Employer NPS: the deduction and your take-home"),
+        next=[("bulk-tax-calculator", "Payroll or HR? Bulk tax calculator for many employees"),  # round-73 second link in
+              ("employer-nps-calculator", "Employer NPS: the deduction and your take-home"),
               ("pension-scheme-exit-tax-checker", "Leaving NPS? Tax on the exit, early exit or a nominee's claim", "en"),
               ("epf-withdrawal-tax-calculator", "Taking out your EPF? Tax on the withdrawal")],
         assume=f"Tax year {ui.TAX_YEAR}, a resident employee. Contributions are the employer's share only. The extra "

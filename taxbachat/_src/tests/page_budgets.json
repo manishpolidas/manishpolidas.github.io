@@ -1,16 +1,16 @@
 {
  "files": {
   "index.html": {
-   "raw": 360448,
-   "gz": 69632
+   "raw": 361472,
+   "gz": 70656
   },
   "ask/index.html": {
-   "raw": 305152,
+   "raw": 307200,
    "gz": 95232
   },
   "calculators/index.html": {
-   "raw": 271360,
-   "gz": 72704
+   "raw": 276480,
+   "gz": 74752
   },
   "tax-saving-plan/index.html": {
    "raw": 195584,
@@ -25,8 +25,8 @@
    "gz": 39936
   },
   "whats-new/index.html": {
-   "raw": 118784,
-   "gz": 34816
+   "raw": 121856,
+   "gz": 35840
   },
   "hi/pro-scenario-compare/index.html": {
    "raw": 114688,
@@ -297,18 +297,18 @@
  },
  "pages": {
   "./": {
-   "raw": 466944,
+   "raw": 467968,
    "gz": 106496,
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 579584,
+   "raw": 580608,
    "gz": 186368,
    "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
   },
   "calculators/": {
-   "raw": 333824,
-   "gz": 94208,
+   "raw": 338944,
+   "gz": 96256,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
   "hi/additional-depreciation-on-new-machinery/": {
@@ -678,7 +678,7 @@
   },
   "hi/nps-paid-to-nominee-on-death/": {
    "raw": 759808,
-   "gz": 172032,
+   "gz": 173056,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/nps-partial-withdrawal/": {
@@ -1027,7 +1027,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/superannuation-fund-payouts/": {
-   "raw": 761856,
+   "raw": 762880,
    "gz": 173056,
    "why": "set by --update: say why this page is heavier than its class"
   },

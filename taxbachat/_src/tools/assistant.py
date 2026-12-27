@@ -1811,6 +1811,26 @@ Q("tds-default-relief", "biz", "I missed TDS but the payee already paid the tax.
        "missed tds payee paid tax"],
   kw="missed tds payee already paid tax form 149 26a certificate assessee in default relief 398(2) 201(1)", s=["itd"])
 # ---- END round-79 tds-not-deducted-expense-disallowance, tds-default-relief-payee-filed
+# ---- BEGIN round-79 loan-interest-double-claim-checker, sovereign-gold-bond-exit-route (sections 72(3) and 70(1)(x) of the 2025 Act)
+Q("loan-interest-in-cost", "invest", "Can I add home loan interest to my flat’s cost when selling?",
+  "Not the interest you claimed as a deduction: section 72(3) of the Income-tax Act, 2025 keeps it out of the gain calculation. "
+  "Interest you never claimed is an open question, because the Act does not say that it is part of the cost. List each year’s "
+  "interest and claim to see how much falls in each group, and ask a chartered accountant before adding any.",
+  br=["home-loan-interest-24b"],
+  tl=["loan-interest-double-claim-checker", "property-capital-gains-calculator"],
+  alt=["add home loan interest to cost of flat", "home loan interest cost of acquisition", "interest already claimed capital gains",
+       "double claim home loan interest sale", "unclaimed home loan interest when selling"],
+  kw="add home loan interest cost acquisition flat selling double claim 72(3) unclaimed", s=["itd"])
+Q("sgb-exit-route", "invest", "Should I redeem my SGB with the RBI or sell it on the exchange?",
+  "Compare the money left after tax. From 1 April 2026, redemption is tax-free only for an individual who held the bond from its "
+  "original issue till maturity (section 70(1)(x) of the Income-tax Act, 2025). Early redemption, a bond bought on the exchange, "
+  "and any sale on the exchange are taxed as capital gains, so the RBI price and the exchange price are not like for like.",
+  br=["sovereign-gold-bonds-at-maturity"],
+  tl=["sovereign-gold-bond-exit-route", "gold-tax-calculator"],
+  alt=["redeem sgb or sell on exchange", "sgb redemption or market sale", "sell sovereign gold bond on nse or redeem with rbi",
+       "sgb premature redemption or sell", "best way to exit sgb"],
+  kw="redeem sell exchange rbi exit route sgb premature early redemption compare", s=["itd"])
+# ---- END round-79 loan-interest-double-claim-checker, sovereign-gold-bond-exit-route
 
 # ---- BEGIN round-63 unexplained-cash (sections 102 to 106 and 195 of the 2025 Act; Finance Act, 2026 sections 55, 98, 99, 100)
 Q("unexplained-cash", "filing", "How is unexplained cash or a deposit I can’t show a source for taxed?",

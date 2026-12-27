@@ -69,6 +69,7 @@ def tools(ui):
         out_title="Your interest limit, tax year " + ui.TAX_YEAR,
         next=[("home-loan-tax-calculator", "What the loan saves you in tax"),
               ("multiple-properties-tax-calculator", "Tax on more than one home"),
+              ("loan-interest-double-claim-checker", "Selling the home? Which interest can’t go into its cost", "en"),  # round-79 loan-interest-double-claim-checker
               ("old-vs-new", "Old regime or new?")],
         related=["two-self-occupied-homes"],
         assume=f"Tax year {ui.TAX_YEAR}. Each person has their own limit, so enter only your share of a joint loan. You own "

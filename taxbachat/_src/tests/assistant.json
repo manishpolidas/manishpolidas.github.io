@@ -1732,6 +1732,8 @@
   {"name": "Round-79 family-trust-or-take-back-transfer-checker: Reach", "eval": "TLR(\"revocable trust tax\",\"take-back-transfer\",\"family-trust-or-take-back-transfer-checker\")"},
   {"name": "Round-79 property-into-huf-clubbing-checker: Reach", "eval": "TLR(\"put own flat into huf\",\"property-into-huf\",\"property-into-huf-clubbing-checker\")"},
   {"name": "Round-79 tds-not-deducted-expense-disallowance: Reach", "eval": "TLR(\"paid rent without deducting tds expense disallowed\",\"tds-disallowance\",\"tds-not-deducted-expense-disallowance\")"},
-  {"name": "Round-79 tds-default-relief-payee-filed: Reach", "eval": "TLR(\"tds not deducted but payee has paid tax form 149\",\"tds-default-relief\",\"tds-default-relief-payee-filed\")"}
+  {"name": "Round-79 tds-default-relief-payee-filed: Reach", "eval": "TLR(\"tds not deducted but payee has paid tax form 149\",\"tds-default-relief\",\"tds-default-relief-payee-filed\")"},
+  {"name": "Round-79 loan-interest-double-claim-checker: Reach", "eval": "TLR(\"add home loan interest to cost of flat\",\"loan-interest-in-cost\",\"loan-interest-double-claim-checker\")"},
+  {"name": "Round-79 sovereign-gold-bond-exit-route: Reach", "eval": "TLR(\"redeem sgb or sell on exchange\",\"sgb-exit-route\",\"sovereign-gold-bond-exit-route\")"}
  ]
 }

@@ -77,6 +77,7 @@ def tools(ui):
         related=["property-bought-before-2001"],
         next=[("forfeited-property-advance-tax", "Kept an advance this year? The tax on it now"),
               ("property-capital-gains-calculator", "Every step of the capital gain"),
+              ("loan-interest-double-claim-checker", "Adding home loan interest to the cost? Check it first", "en"),  # round-79 loan-interest-double-claim-checker
               ("stamp-value-dispute-helper", "Circle rate above your price? See if you can dispute it", "en"),
               ("capital-gains-exemption-calculator", "Cut the gain with a house or bonds")],
         sections=[

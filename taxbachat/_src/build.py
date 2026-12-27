@@ -2068,6 +2068,9 @@ GUIDE_CALC.update({
     "unabsorbed-depreciation-carries-forward": ("depreciation-block-calculator", "your depreciation block by block"),
 })
 # ---- END seo-fix round-70 guide buttons
+# ---- BEGIN seo-fix round-72 guide button
+GUIDE_CALC.update({"foreign-retirement-accounts-89a": ("foreign-retirement-account-relief", "whether you can defer tax on the account")})
+# ---- END seo-fix round-72 guide button
 # ---- BEGIN round-72 development-deposit-deduction-calculator (section 48 and Schedule IX, old 33AB: the calculator works out the deposit deduction)
 GUIDE_CALC_SKIP.pop("tea-coffee-and-rubber-development-account", None)
 GUIDE_RELATED.pop("tea-coffee-and-rubber-development-account", None)

@@ -831,5 +831,26 @@
   "figure": "₹25,000",
   "count": 1,
   "reason": "round-77 nri-need-i-file-on-investments: rule 163(1)(f), the TDS and TCS total that calls for a return, not a TDS threshold"
+ },
+ {
+  "page": "retiree-monthly-income-planner/",
+  "topic": "SCSS",
+  "figure": "₹15 lakh",
+  "count": 1,
+  "reason": "round-85 retiree-monthly-income-planner: worked example, how one person splits ₹30 lakh, not the SCSS limit"
+ },
+ {
+  "page": "pf-withdrawal-eligibility-checker/",
+  "topic": "EPF",
+  "figure": "10%",
+  "count": 1,
+  "reason": "round-85 pf-withdrawal-eligibility-checker: share of the balance that stays in the PF, not an interest or contribution rate"
+ },
+ {
+  "page": "pf-withdrawal-eligibility-checker/",
+  "topic": "EPF",
+  "figure": "25%",
+  "count": 3,
+  "reason": "round-85 pf-withdrawal-eligibility-checker: share of the balance that stays in the PF, not an interest or contribution rate"
  }
 ]

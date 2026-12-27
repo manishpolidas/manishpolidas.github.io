@@ -113,6 +113,7 @@ def tools(ui):
         out_title="Extra tax on the withdrawal",
         next=[("epf-withdrawal-tax-calculator", "TDS on the withdrawal, and how to avoid it"),
               ("epf-passbook-reconciler", "Check the contributions and interest in your passbook", "en"),
+              ("pf-withdrawal-eligibility-checker", "How much PF you can take out now", "en"),  # round-85
               ("tax-by-year-comparison", "The same income under each year’s rates")],
         related=["epf-withdrawal-after-five-years", "epf-and-vpf"],
         assume=f"Information, not advice. A resident who took the PF out in {C.TAX_YEAR}, with income taxed at slab rates "

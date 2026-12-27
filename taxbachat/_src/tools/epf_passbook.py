@@ -107,6 +107,7 @@ def tools(ui):
         next=[("epf-calculator", "Project your EPF at retirement"),
               ("salary-credit-reconciler", "Match your salary credits with payslips", "en"),
               ("payslip-checker", "Check a payslip line by line"),
+              ("pf-withdrawal-eligibility-checker", "How much PF you can take out now", "en"),  # round-85
               ("pf-taxable-interest-calculator", "Large VPF? Taxable PF interest year by year", "en"),  # round-74
               ("pf-early-withdrawal-recompute", "Out before five years? The tax, year by year", "en")],  # round-74 pf-early-withdrawal-recompute
         sources=SRC, verified=VERIFIED,

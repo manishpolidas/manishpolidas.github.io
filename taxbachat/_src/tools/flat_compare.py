@@ -48,7 +48,8 @@ def tools(ui):
         next=[("rent-vs-buy-calculator", "Rent or buy?"), ("home-loan-eligibility-calculator", "How big a home loan you can get"),
               ("property-buyer-checklist", "Tax checks before you buy"), ("emi-calculator", "Work out the EMI"),
               ("rent-split-and-shared-expense-calculator", "Still sharing a rented flat? Split the rent and bills"),
-              ("builder-delay-interest-calculator", "Builder late with the flat? The interest due", "en")],  # round-86 builder-delay-interest-calculator
+              ("builder-delay-interest-calculator", "Builder late with the flat? The interest due", "en"),  # round-86 builder-delay-interest-calculator
+              ("stamp-duty-registration-calculator", "Registry charges and the total cash you need", "en")],  # round-87 stamp-duty-registration-calculator
         assume="It counts only the costs you enter and treats every carpet square foot as equal.",
         small="Information, not advice. Check areas and charges in the agreement before you pay.",
         sections=[

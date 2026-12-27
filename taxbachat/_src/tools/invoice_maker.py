@@ -111,6 +111,7 @@ def tools(ui):
         out_title="Your invoice",
         next=[("freelancer-tax-set-aside", "Log the fee and see what to set aside", "en"),
               ("msme-payment-tracker", "MSME payment tracker"),
+              ("udyam-msme-category-checker", "Are you a micro or small enterprise?", "en"),  # round-87 udyam-msme-category-checker
               ("tds-rate-finder", "TDS rate finder"),
               ("gst-calculator", "GST calculator")],
         assume="Information, not advice. GST is at the rate you pick, split into CGST and SGST when your state and the "

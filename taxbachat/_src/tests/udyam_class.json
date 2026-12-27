@@ -1,0 +1,22 @@
+{"page": "udyam-msme-category-checker/", "fn": "udyam-msme-category-checker", "today": "2026-12-27", "cases": [
+  {"name": "Nothing typed", "in": {}, "expect": {"empty": true, "emptySub": "~Enter your investment"}},
+  {"name": "Page example: 12 crore less 3 crore exports = 9 crore: micro", "in": {"inv": 4000000, "to": 120000000, "exp": 30000000, "kind": "make", "now": "micro"}, "expect": {"n.cls": 0, "n.net": 90000000, "n.roomTo": 10000000, "n.roomInv": 21000000, "n.pay": "Yes", "n.move": ""}},
+  {"name": "Edge: exactly 2.5 crore and 10 crore: micro", "in": {"inv": 25000000, "to": 100000000, "exp": 0, "kind": "make", "now": "micro"}, "expect": {"n.cls": 0, "n.roomInv": 0, "n.roomTo": 0}},
+  {"name": "Edge: a rupee over 10 crore turnover: small, moving up", "in": {"inv": 25000000, "to": 100000001, "exp": 0, "kind": "make", "now": "micro"}, "expect": {"n.cls": 1, "n.to": 1, "n.inv": 0, "n.move": "up"}},
+  {"name": "Edge: a rupee over 2.5 crore investment: small", "in": {"inv": 25000001, "to": 1000000, "exp": 0, "kind": "make", "now": ""}, "expect": {"n.cls": 1, "n.inv": 1}},
+  {"name": "Edge: exactly 25 crore and 100 crore: small", "in": {"inv": 250000000, "to": 1000000000, "exp": 0, "kind": "make", "now": "small"}, "expect": {"n.cls": 1, "n.pay": "Yes"}},
+  {"name": "Edge: a rupee over 100 crore: medium, no payment rule", "in": {"inv": 250000000, "to": 1000000001, "exp": 0, "kind": "make", "now": "medium"}, "expect": {"n.cls": 2, "n.pay": "No", "n.gov": "No"}},
+  {"name": "Edge: exactly 125 crore and 500 crore: medium", "in": {"inv": 1250000000, "to": 5000000000, "exp": 0, "kind": "make", "now": "medium"}, "expect": {"n.cls": 2}},
+  {"name": "Over 500 crore", "in": {"inv": 0, "to": 5000000001, "exp": 0, "kind": "make", "now": ""}, "expect": {"n.cls": 3, "verdict": "~above the MSME limits", "n.gov": "No"}},
+  {"name": "Not registered: benefits after registering", "in": {"inv": 4000000, "to": 120000000, "exp": 30000000, "kind": "make", "now": ""}, "expect": {"n.pay": "After you register", "n.gov": "After you register"}},
+  {"name": "Trader: ask first", "in": {"inv": 4000000, "to": 120000000, "exp": 30000000, "kind": "trade", "now": "micro"}, "expect": {"n.pay": "Ask first", "notes": "~Shops and traders"}},
+  {"name": "Small to medium on 10 Jun 2026: buying share kept, payment rule not settled", "in": {"inv": 300000000, "to": 200000000, "exp": 0, "kind": "make", "now": "small", "chg": "2026-06-10"}, "expect": {"n.cls": 2, "n.move": "up", "n.until": "2029-06-10", "n.gov": "Yes", "n.pay": "Ask first"}},
+  {"name": "Edge: last day of the three years, 27 Dec 2026", "in": {"inv": 300000000, "to": 120000000, "exp": 30000000, "kind": "make", "now": "small", "chg": "2023-12-27"}, "expect": {"n.until": "2026-12-27", "n.gov": "Yes"}},
+  {"name": "Edge: a day after the three years", "in": {"inv": 300000000, "to": 120000000, "exp": 30000000, "kind": "make", "now": "small", "chg": "2023-12-26"}, "expect": {"n.until": "", "n.gov": "No", "hint": "~look to be over"}},
+  {"name": "Micro to small: covered by the payment rule either way", "in": {"inv": 4000000, "to": 200000000, "exp": 0, "kind": "make", "now": "micro", "chg": "2026-06-10"}, "expect": {"n.cls": 1, "n.move": "up", "n.pay": "Yes"}},
+  {"name": "Down from medium to micro in Dec 2026: from 1 Apr 2027", "in": {"inv": 4000000, "to": 120000000, "exp": 30000000, "kind": "make", "now": "medium", "chg": "2026-12-01"}, "expect": {"n.move": "down", "n.until": "2027-04-01", "n.gov": "No"}},
+  {"name": "Edge: down on 31 Mar 2026: from 1 Apr 2026, already in force", "in": {"inv": 4000000, "to": 120000000, "exp": 30000000, "kind": "make", "now": "medium", "chg": "2026-03-31"}, "expect": {"n.until": "2026-04-01", "n.gov": "Yes"}},
+  {"name": "Exports above turnover", "in": {"inv": 4000000, "to": 120000000, "exp": 130000000, "kind": "make", "now": "micro"}, "expect": {"empty": true, "emptySub": "~Check the exports"}},
+  {"name": "Date in the future", "in": {"inv": 4000000, "to": 120000000, "exp": 30000000, "kind": "make", "now": "micro", "chg": "2027-06-01"}, "expect": {"empty": true, "emptySub": "~in the future"}},
+  {"name": "Udyam Assist", "in": {"inv": 4000000, "to": 120000000, "exp": 30000000, "kind": "make", "now": "uap"}, "expect": {"n.cls": 0, "n.pay": "Ask first"}}
+]}

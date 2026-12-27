@@ -121,6 +121,7 @@ def tools(ui):
         related=["pay-taxes-bonus-and-loan-interest-before-filing", "pay-msme-suppliers-within-45-days",
                  "business-expenses"],
         next=[("msme-payment-tracker", "Check each micro and small supplier bill"),
+              ("udyam-msme-category-checker", "Are you micro or small yourself? Check your class", "en"),  # round-87 udyam-msme-category-checker
               ("business-expense-calculator", "Business expense calculator"),
               ("tds-not-deducted-expense-disallowance", "Paid a cost without cutting TDS? See how much is disallowed", "en"),  # round-79 tds-not-deducted-expense-disallowance
               ("tax-audit-checker", "Do you need a tax audit?")],

@@ -113,7 +113,8 @@ def tools(ui):
         next=[("tax-after-a-death", "Tax after a death: the final return"),
               ("inherited-gifted-asset-cost-finder", "Inherited shares or a house? Find its cost and holding date", "en"),
               ("family-emergency-tax-file", "Write down where everything is for the rest of the family", "en"),
-              ("legal-heir-share-calculator", "No will? Who gets how much", "en")],  # round-86 legal-heir-share-calculator
+              ("legal-heir-share-calculator", "No will? Who gets how much", "en"),  # round-86 legal-heir-share-calculator
+              ("bank-claim-after-death", "Found an account? The papers the bank needs", "en")],  # round-89 bank-claim-after-death
         sources=[ACT, AIS], verified=VERIFIED,
     )
     return [t]

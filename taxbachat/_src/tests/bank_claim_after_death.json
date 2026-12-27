@@ -1,0 +1,410 @@
+{
+ "page": "bank-claim-after-death/",
+ "fn": "bank-claim-after-death",
+ "today": "2027-01-10",
+ "cases": [
+  {
+   "name": "Nothing chosen",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose who is named"
+   }
+  },
+  {
+   "name": "Nobody named, no total",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the total"
+   }
+  },
+  {
+   "name": "Paid before the papers",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no",
+    "bc_bal": 100000,
+    "bc_gd": "2026-12-07",
+    "bc_sd": "2026-12-01"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Check the dates"
+   }
+  },
+  {
+   "name": "Example: 7 Dec + 15 = 22 Dec; paid 1 Jan = 10 days late; 8,00,000 x 10.25% x 10/365 = 2,246.58",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no",
+    "bc_bal": 800000,
+    "bc_gd": "2026-12-07",
+    "bc_sd": "2027-01-01"
+   },
+   "expect": {
+    "n.route": "simple",
+    "n.due": "2026-12-22",
+    "n.late": 10,
+    "n.pay": 2247,
+    "n.papers": 6,
+    "html": "~bond of indemnity"
+   }
+  },
+  {
+   "name": "Paid on day 15: not late",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no",
+    "bc_bal": 800000,
+    "bc_gd": "2026-12-07",
+    "bc_sd": "2026-12-22"
+   },
+   "expect": {
+    "n.late": 0,
+    "n.pay": null
+   }
+  },
+  {
+   "name": "Paid on day 16: 1 day, 8,00,000 x 10.25% / 365 = 224.66",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no",
+    "bc_bal": 800000,
+    "bc_gd": "2026-12-07",
+    "bc_sd": "2026-12-23"
+   },
+   "expect": {
+    "n.late": 1,
+    "n.pay": 225
+   }
+  },
+  {
+   "name": "Not paid yet: counted to today, 10 Jan 2027 = 19 days; 4,268.49",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no",
+    "bc_bal": 800000,
+    "bc_gd": "2026-12-07"
+   },
+   "expect": {
+    "n.late": 19,
+    "n.pay": 4268,
+    "rows": "~Late so far"
+   }
+  },
+  {
+   "name": "Exactly 15 lakh: simple, with a note",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no",
+    "bc_bal": 1500000
+   },
+   "expect": {
+    "n.route": "simple",
+    "notes": "~exactly at the limit"
+   }
+  },
+  {
+   "name": "One rupee more: two ways, 4 papers or 7",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no",
+    "bc_bal": 1500001
+   },
+   "expect": {
+    "n.route": "above",
+    "n.papers": 4,
+    "n.alt": 7
+   }
+  },
+  {
+   "name": "Co-operative bank: 5 lakh",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "coop",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no",
+    "bc_bal": 500000
+   },
+   "expect": {
+    "n.route": "simple",
+    "n.lim": 500000
+   }
+  },
+  {
+   "name": "Co-operative bank: above 5 lakh",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "coop",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no",
+    "bc_bal": 500001
+   },
+   "expect": {
+    "n.route": "above"
+   }
+  },
+  {
+   "name": "Bank's own higher limit of 25 lakh",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no",
+    "bc_bal": 2000000,
+    "bc_lim": 2500000
+   },
+   "expect": {
+    "n.route": "simple",
+    "n.lim": 2500000
+   }
+  },
+  {
+   "name": "A lower figure cannot cut the RBI limit",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no",
+    "bc_bal": 1200000,
+    "bc_lim": 1000000
+   },
+   "expect": {
+    "n.route": "simple",
+    "n.lim": 1500000
+   }
+  },
+  {
+   "name": "Nominee, 50 lakh, will and dispute: still 3 papers",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "nom",
+    "bc_bank": "com",
+    "bc_will": "yes",
+    "bc_disp": "yes",
+    "bc_ord": "no",
+    "bc_bal": 5000000
+   },
+   "expect": {
+    "n.route": "named",
+    "n.papers": 3,
+    "notes": "~trustee for the legal heirs",
+    "html": "~should not ask for a succession certificate"
+   }
+  },
+  {
+   "name": "Survivor, no total given",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "sur",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no"
+   },
+   "expect": {
+    "n.route": "named",
+    "n.papers": 3
+   }
+  },
+  {
+   "name": "Joint with no survivor clause: treated as nobody named",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "jnt",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no",
+    "bc_bal": 300000
+   },
+   "expect": {
+    "n.route": "simple",
+    "notes": "~all the holders have died"
+   }
+  },
+  {
+   "name": "Will, no dispute",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_will": "yes",
+    "bc_disp": "no",
+    "bc_ord": "no"
+   },
+   "expect": {
+    "n.route": "will",
+    "n.papers": 4,
+    "n.alt": 6
+   }
+  },
+  {
+   "name": "Dispute comes before the will",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_will": "yes",
+    "bc_disp": "yes",
+    "bc_ord": "no"
+   },
+   "expect": {
+    "n.route": "dispute"
+   }
+  },
+  {
+   "name": "Court order stops even a nominee",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "nom",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "yes",
+    "bc_gd": "2026-12-07"
+   },
+   "expect": {
+    "n.route": "hold",
+    "n.due": ""
+   }
+  },
+  {
+   "name": "Locker, nobody named: 5,000 x 3 days",
+   "in": {
+    "bc_kind": "lock",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no",
+    "bc_gd": "2026-12-01",
+    "bc_sd": "2026-12-19"
+   },
+   "expect": {
+    "n.route": "simple",
+    "n.papers": 5,
+    "n.late": 3,
+    "n.pay": 15000
+   }
+  },
+  {
+   "name": "Papers before 4 Dec 2026: asks for the Bank Rate",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no",
+    "bc_bal": 800000,
+    "bc_gd": "2026-12-03",
+    "bc_sd": "2026-12-28"
+   },
+   "expect": {
+    "n.late": 10,
+    "n.pay": null,
+    "notes": "~enter the RBI Bank Rate"
+   }
+  },
+  {
+   "name": "Same, 5.75 typed: 9.75% x 8,00,000 x 10/365 = 2,136.99",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no",
+    "bc_bal": 800000,
+    "bc_gd": "2026-12-03",
+    "bc_sd": "2026-12-28",
+    "bc_br": 5.75
+   },
+   "expect": {
+    "n.pay": 2137
+   }
+  },
+  {
+   "name": "Papers before 1 April 2026: no payment worked out",
+   "in": {
+    "bc_kind": "dep",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no",
+    "bc_bal": 800000,
+    "bc_gd": "2026-03-31",
+    "bc_sd": "2026-04-30",
+    "bc_br": 5
+   },
+   "expect": {
+    "n.late": 15,
+    "n.pay": null,
+    "notes": "~31 March 2026",
+    "html": "~what your policy pays",
+    "rows": "~15 days from then"
+   }
+  },
+  {
+   "name": "Government scheme: its own rules",
+   "in": {
+    "bc_kind": "gov",
+    "bc_how": "none",
+    "bc_bank": "com",
+    "bc_will": "no",
+    "bc_disp": "no",
+    "bc_ord": "no"
+   },
+   "expect": {
+    "n.route": "gov",
+    "verdict": "~its own rules"
+   }
+  }
+ ]
+}

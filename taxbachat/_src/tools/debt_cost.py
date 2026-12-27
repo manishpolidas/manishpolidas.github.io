@@ -30,15 +30,19 @@ def _loan(ui):
     fld, fs, t = ui.fld, ui.fs, ui.tool
     form = (
         fs("What are you checking?",
-           ui.seg("kind", "Type of borrowing", [("loan", "A loan paid to me"), ("shop", "Buying on EMI")],
-                  "Choose “Buying on EMI” for a no-cost EMI offer"))
+           ui.seg("kind", "Type of borrowing", [("loan", "A loan paid to me"), ("shop", "Buying on EMI"), ("days", "A loan for a few days")],
+                  "“Buying on EMI” is for a no-cost EMI offer; “a few days” is for a loan app you repay in one go"))
         + '<div id="lt-loan">' + fs("Your loan",
             fld("amt", "Loan amount", "If you only know what reached your bank, type that and leave the fees blank", "1,00,000")
             + fld("quo", "Yearly rate you were told, %", "Optional: we compare it with the true rate", "18", dec=True))
         + '</div><div id="lt-shop" hidden>' + fs("Your purchase",
             fld("cash", "Price if you pay in full today", "After any discount you lose by choosing EMI", "28,500")
             + fld("down", "Down payment", "Paid in the shop on day one. Leave blank if none", "0"))
-        + "</div>"
+        + '</div><div id="lt-days" hidden>' + fs("Your short loan",
+            fld("dgot", "Amount that reached your bank", "After anything the app kept back", "8,000")
+            + fld("dback", "Amount to repay", "The full amount on the due date, with every charge", "10,000")
+            + fld("ddays", "Number of days", "From the day you get the money to the day you repay", "14"))
+        + '</div><div id="lt-emi">'
         + fs("Your instalments",
              fld("emi", "Monthly instalment (EMI)", "The full amount you pay each month, with any tax added to it", "9,168")
              + fld("mon", "Number of instalments", "One a month", "12"))
@@ -46,6 +50,7 @@ def _loan(ui):
              fld("fee", "Processing and other fees, ₹", "Before GST. Cut from the loan or paid on day one", "3,000")
              + fld("gst", "GST on those fees, %", "From your loan papers. Leave blank if the fee includes it", "18", dec=True)
              + fld("ins", "Insurance or add-ons, ₹", "Anything sold with the loan and paid at the start", "2,000"))
+        + "</div>"
     )
     worked = ui.table(["Step", "Sum", "Result"], [
         ["Fee with GST", "₹3,000 + 18% of it", "₹3,540"],
@@ -61,18 +66,18 @@ def _loan(ui):
         desc="Personal loan true cost calculator: find the real yearly interest on a loan app or no-cost EMI after fees, "
              "GST, insurance and a lost discount.",
         keywords=["loan app interest rate", "real interest rate on loan", "true apr calculator", "apr", "no-cost emi",
-                  "no cost emi real interest", "processing fee", "personal loan", "hidden charges in loan", "instant loan"],
+                  "no cost emi real interest", "7 day loan app interest", "short term loan app", "processing fee", "personal loan", "hidden charges in loan", "instant loan"],
         h1="Personal loan true cost calculator",
         lede="A loan can cost far more than the rate you were told. Type what you get and what you pay back, and see the "
-             "true yearly rate. It works for loan apps, personal loans and “no-cost” EMI.",
+             "true yearly rate. It works for personal loans, “no-cost” EMI, and loan apps that lend for a few days.",
         form=form, script="t/loan-true-cost.js", scripts=("t/loan-lib.js", "t/veh-b-lib.js"),
         example={"kind": "loan", "amt": "100000", "quo": "18", "emi": "9168", "mon": "12", "fee": "3000", "gst": "18", "ins": "2000"},
         empty="Enter the loan amount, the monthly instalment and the number of instalments.",
         out_title="What it really costs",
         next=[(CARD, "Paying only the minimum on a card? See when it ends"), ("emi-calculator", "The EMI on any loan"),
               ("flat-vs-reducing-rate-calculator", "Turn a flat rate into the real rate")],
-        assume="Assumes equal instalments, the first one a month after you get the money, all paid on time. A loan of a few "
-               "days or weeks, late fees and early closing charges are not covered.",
+        assume="Assumes equal instalments, the first one a month after you get the money, all paid on time. A loan for a "
+               "few days is repaid once, on the due date, and a year is 365 days. Late fees and early closing charges are not covered.",
         small="Information, not advice. Not linked to any lender. Every number here is the one you typed.",
         sections=[
             ("How it works", ui.steps([
@@ -84,6 +89,13 @@ def _loan(ui):
             ("A worked example", "<p>Made-up round figures. You are told 18% a year on ₹1,00,000 for 12 months:</p>" + worked
              + "<p>The 18% is right for the full ₹1,00,000. But you never got the full amount, so the money you did get cost "
              "you about 29% a year.</p>"),
+            ("A loan for a few days", "<p>Made-up round figures. A loan app sends you ₹8,000 and wants ₹10,000 back in 14 days.</p>"
+             + ui.table(["Step", "Sum", "Result"], [
+                 ["Extra you pay", "₹10,000 − ₹8,000", "₹2,000"],
+                 ["Cost per ₹100 per day", "₹2,000 ÷ ₹8,000 × 100 ÷ 14", "₹1.79"],
+                 ["Simple yearly rate", "₹2,000 ÷ ₹8,000 × 365 ÷ 14", "651.79%"]])
+             + "<p>You don’t pay 651% in two weeks: you pay a quarter of what you got. The yearly rate lets you compare it with "
+             "other loans. If you keep taking a new loan to repay the old one, the cost really does add up like that.</p>"),
             ("Is a no-cost EMI really free?", "<p>Often there is a catch: you give up a discount, or pay a fee. Say a phone is "
              "₹2,500 a month for 12 months, ₹30,000 in all. If you could have it for ₹28,500 by paying today, the EMI costs "
              "₹1,500 more. That is a true rate of about 9.6% a year.</p><p>If the cash price is also ₹30,000 and there are no "
@@ -98,8 +110,8 @@ def _loan(ui):
             ("Questions", ui.faq([
                 ("Why is the true rate so much higher than the fee?", "A 3% fee is paid at once, but you repay the loan bit by "
                  "bit, so you hold the full amount only for the first month. On a short loan, a small fee is a big yearly rate."),
-                ("My loan is for a few days. Can I use this?", "Not exactly: the shortest period here is one month. The true "
-                 "yearly rate on a shorter loan with the same charges would be higher."),
+                ("My loan is for a few days. Can I use this?", "Yes. Choose <b>A loan for a few days</b>, then type what "
+                 "reached your bank, what you must repay and the number of days."),
                 ("Do I save tax on this interest?", "Usually not on personal spending. Interest on money borrowed for your "
                  "business or profession can be deducted from its income (section 32(b), old 36(1)(iii)). For a home, see the "
                  + t("home-loan-tax-calculator", "home loan tax calculator") + "."),
@@ -159,7 +171,8 @@ def _card(ui):
             ("A worked example", "<p>Made-up round figures: you owe ₹50,000 at 3.5% a month, with 18% GST on the interest. The "
              "minimum is 5% of the bill, and never under ₹200.</p>" + worked),
             ("If you can’t pay the full bill", ui.bullets([
-                "Stop using this card until it is clear. New spending usually starts earning interest at once while you owe money.",
+                "Stop using this card until it is clear. New spending may be charged interest at once while a bill "
+                "is unpaid, so check your card’s terms.",
                 "Pay at least the minimum on time, to avoid a late fee and a mark on your credit record.",
                 "Pay any extra as soon as you have it. You don’t need to wait for the due date.",
                 "Ask your bank if it can turn the debt into a cheaper loan. Check the offer’s real cost with the "

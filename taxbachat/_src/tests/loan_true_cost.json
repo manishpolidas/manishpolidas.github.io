@@ -17,6 +17,16 @@
   {"name": "EMI cheaper than cash: 2,400 x 12 = 28,800, 1,200 less", "in": {"kind": "shop", "cash": 30000, "emi": 2400, "mon": 12}, "expect": {"n.extra": -1200, "verdict": "~cheaper than paying today"}},
   {"name": "Impossible: pays back less than the loan", "in": {"amt": 100000, "emi": 5000, "mon": 12}, "expect": {"empty": true, "emptySub": "~less than"}},
   {"name": "Impossible: fees as large as the loan", "in": {"amt": 5000, "fee": 5000, "emi": 1000, "mon": 6}, "expect": {"empty": true, "emptySub": "~smaller fees"}},
-  {"name": "Impossible: no instalments", "in": {"amt": 5000, "emi": 1000, "mon": 0}, "expect": {"empty": true}}
+  {"name": "Impossible: no instalments", "in": {"amt": 5000, "emi": 1000, "mon": 0}, "expect": {"empty": true}},
+  {"name": "Days: 8,000 to 10,000 in 14: 25% x 365/14 = 651.79%; 25/14 = 1.7857 per 100 a day; compounded over 1,000%, not shown", "in": {"kind": "days", "dgot": 8000, "dback": 10000, "ddays": 14}, "expect": {"n.extra": 2000, "n.rate": 651.79, "n.day": 1.7857, "n.comp": -1, "verdict": "~651.79%"}},
+  {"name": "Days: 5,000 to 5,350 in 7: 7% x 365/7 = 365%, 1 rupee per 100 a day", "in": {"kind": "days", "dgot": 5000, "dback": 5350, "ddays": 7}, "expect": {"n.rate": 365, "n.day": 1, "n.comp": -1}},
+  {"name": "Days: 10,000 to 10,500 in 30: 5% x 365/30 = 60.83%; 1.05^12.1667 = 1.8105", "in": {"kind": "days", "dgot": 10000, "dback": 10500, "ddays": 30}, "expect": {"n.rate": 60.83, "n.comp": 81.05}},
+  {"name": "Days: 10,000 to 10,100 in 90: 1% x 365/90 = 4.06%; 1.01^4.0556 = 1.0412", "in": {"kind": "days", "dgot": 10000, "dback": 10100, "ddays": 90}, "expect": {"n.rate": 4.06, "n.comp": 4.12}},
+  {"name": "Days: one day, 1,000 to 1,001: 36.5%; 1.001^365 = 1.4403", "in": {"kind": "days", "dgot": 1000, "dback": 1001, "ddays": 1}, "expect": {"n.rate": 36.5, "n.comp": 44.03}},
+  {"name": "Days: a full year, 1,000 to 1,200: both 20%", "in": {"kind": "days", "dgot": 1000, "dback": 1200, "ddays": 365}, "expect": {"n.rate": 20, "n.comp": 20}},
+  {"name": "Days: repay what you got, free", "in": {"kind": "days", "dgot": 5000, "dback": 5000, "ddays": 10}, "expect": {"n.rate": 0, "n.extra": 0, "verdict": "~nothing extra"}},
+  {"name": "Days: repay less than you got", "in": {"kind": "days", "dgot": 5000, "dback": 4000, "ddays": 10}, "expect": {"empty": true, "emptySub": "~less than"}},
+  {"name": "Days: 0 days", "in": {"kind": "days", "dgot": 5000, "dback": 6000, "ddays": 0}, "expect": {"empty": true, "emptySub": "~number of days"}},
+  {"name": "Days: over a year", "in": {"kind": "days", "dgot": 5000, "dback": 6000, "ddays": 366}, "expect": {"empty": true, "emptySub": "~365 days or fewer"}}
  ]
 }

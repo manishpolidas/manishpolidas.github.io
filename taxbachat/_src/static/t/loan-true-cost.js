@@ -1,17 +1,49 @@
 /* Personal loan true cost calculator (tools/debt_cost.py): the yearly rate at which the instalments repay the money really
-   received (loan less fees, GST on them and insurance), or the cash price given up in a no-cost EMI. TB.vehb.solveRate. */
+   received (loan less fees, GST on them and insurance), or the cash price given up in a no-cost EMI (TB.vehb.solveRate). A loan
+   for a few days, repaid once: extra / received x 365 / days. */
 (function () {
   var T = TB.T, V = TB.vehb, M = T.money, R = Math.round, TOP = 999;
   var stop = function (s) { return { empty: true, emptySub: s }; };
   var link = function (slug, text) { return '<a href="' + TB.base + slug + '/">' + text + "</a>"; };
 
+  // A loan for a few days, repaid in one go.
+  function short(v) {
+    var got = v.dgot, back = v.dback, d = R(v.ddays);
+    if (!(got > 0)) return stop("Enter the amount that reached your bank.");
+    if (!(back > 0)) return stop("Enter the amount you must repay.");
+    if (!(d >= 1)) return stop("Enter the number of days, 1 or more.");
+    if (d > 365) return stop("Enter 365 days or fewer. For a longer loan paid monthly, choose “A loan paid to me”.");
+    if (back < got) return stop("Enter the two amounts again. You repay " + M(back) + ", less than the " + M(got) + " you got.");
+    var extra = back - got, rate = extra / got * 365 / d * 100, day = extra / got * 100 / d, free = extra === 0;
+    var comp = (Math.pow(back / got, 365 / d) - 1) * 100, show = !free && comp <= 1000;
+    var pc = function (x) { return x.toLocaleString("en-IN", { maximumFractionDigits: 2 }) + "%"; };
+    var days = d + (d === 1 ? " day" : " days"), per = day > 0 && day < 0.005 ? "Under ₹0.01" : "₹" + day.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    var rows = [["Simple yearly rate", pc(rate)]];
+    if (show) rows.push(["Yearly rate with interest on interest", pc(comp)]);
+    rows.push(["Extra you pay", extra], ["Cost per ₹100 per day", per], ["Money you really get", got], ["Amount to repay", back]);
+    var work = [["Extra you pay", M(back) + " − " + M(got), extra], ["Cost per ₹100 per day", M(extra) + " ÷ " + M(got) + " × 100 ÷ " + d, per],
+      ["Simple yearly rate", M(extra) + " ÷ " + M(got) + " × 365 ÷ " + d, pc(rate)]];
+    if (show) work.push(["With interest on interest", "If you borrowed again on the same terms all year, adding the cost each time", pc(comp)]);
+    var verdict = free ? "This costs you <em>nothing extra</em>" : "Your loan really costs <em>" + pc(rate) + " a year</em>";
+    var todo = free ? ["Check for a fee that is not in the amount to repay.", "Repay on time, so it stays free."]
+      : ["Ask the app for its APR and every charge in writing.", "Compare this with a bank loan, or an advance from your employer.", "Try not to take a new loan to repay this one."];
+    return {
+      verdict: verdict, sub: free ? "You repay just what you got." : "You get " + M(got) + " and repay " + M(back) + " in " + days + ": " + M(extra) + " extra.",
+      rows: rows, work: work, html: free ? "" : T.bars([["Money you really get", got, got / back], ["Extra you pay", extra, extra / back, "acc"]]),
+      notes: ["This assumes you repay on the due date. Late charges would make it cost more."],
+      next: "<p><b>What to do</b></p><ul><li>" + todo.join("</li><li>") + "</li></ul>",
+      n: { rate: +rate.toFixed(2), comp: show ? +comp.toFixed(2) : -1, day: +day.toFixed(4), extra: R(extra) },
+      share: T.strip(verdict) + "."
+    };
+  }
+
   TB.tool({
     render: function (r, v) {
-      var shop = v.kind === "shop", a = document.getElementById("lt-loan"), b = document.getElementById("lt-shop");
-      if (a) a.hidden = shop;
-      if (b) b.hidden = !shop;
+      var k = v.kind || "loan", on = { "lt-loan": k === "loan", "lt-shop": k === "shop", "lt-days": k === "days", "lt-emi": k !== "days" };
+      Object.keys(on).forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = !on[id]; });
     },
     calc: function (v) {
+      if (v.kind === "days") return short(v);
       var shop = v.kind === "shop", start = shop ? v.cash : v.amt, n = R(v.mon), emi = v.emi;
       if (!(start > 0)) return stop(shop ? "Enter the price if you pay in full today." : "Enter the loan amount.");
       if (!(emi > 0)) return stop("Enter the monthly instalment.");

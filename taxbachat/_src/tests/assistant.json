@@ -1764,6 +1764,7 @@
   {"name": "Round-82 family-business-after-a-death: Reach", "eval": "TLR(\"legal heir liable for business tax\",\"business-after-death\",\"family-business-after-a-death\")"},
   {"name": "Round-82 closing-a-firm-tax-checklist: Reach", "eval": "TLR(\"notice of discontinuance of business\",\"closing-business\",\"closing-a-firm-tax-checklist\")"},
   {"name": "Round-84 personal-loan-true-cost-calculator: Reach", "eval": "TLR(\"is no cost emi really free\",\"loan-true-cost\",\"personal-loan-true-cost-calculator\")"},
-  {"name": "Round-84 credit-card-minimum-due-calculator: Reach", "eval": "TLR(\"paying only minimum amount due\",\"card-minimum-due\",\"credit-card-minimum-due-calculator\")"}
+  {"name": "Round-84 credit-card-minimum-due-calculator: Reach", "eval": "TLR(\"paying only minimum amount due\",\"card-minimum-due\",\"credit-card-minimum-due-calculator\")"},
+  {"name": "Round-84 personal-loan-true-cost-calculator: Reach, a loan for days", "eval": "TLR(\"7 day loan app interest\",\"loan-true-cost\",\"personal-loan-true-cost-calculator\")"}
  ]
 }

@@ -3129,7 +3129,7 @@ Q("loan-true-cost", "misc", "What is the real interest rate on my loan app or no
   "Compare what you really get with what you pay back. Take the fees, GST on them and insurance off the loan first, then find the yearly rate that "
   "fits your instalments. On a no-cost EMI, a cash discount you give up is interest too. Type your own numbers into the calculator to see the true rate.",
   tl=["personal-loan-true-cost-calculator", "flat-vs-reducing-rate-calculator", "emi-calculator"],
-  alt=["loan app real interest", "is no cost emi really free", "no cost emi hidden charges", "true apr of personal loan", "processing fee effect on interest rate"],
+  alt=["loan app real interest", "7 day loan app interest", "is no cost emi really free", "no cost emi hidden charges", "true apr of personal loan", "processing fee effect on interest rate"],
   kw="loan app personal instant no-cost emi true real apr interest rate processing fee hidden charges discount", s=["rbi"], ck="2026-12-27")
 Q("card-minimum-due", "misc", "I pay only the minimum due on my credit card. When will it end?",
   "It can take many years, because most of the minimum goes on interest and the minimum shrinks as the debt falls. Paying the same amount every month "

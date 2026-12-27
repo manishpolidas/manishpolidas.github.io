@@ -122,7 +122,8 @@ def tools(ui):
                  f"tax on their gains is on the {tool('foreign-shares-tax-calculator', 'foreign shares tax calculator')}."),
             ])),
         ],
-        next=[("tcs-calculator", "Work out the TCS and the refund in detail"), ("credit-card-reward-calculator", "Paying by card? Rewards against fees", "en"),  # round-66 credit card link
+        next=[("tcs-calculator", "Work out the TCS and the refund in detail"), ("lrs-tcs-tracker", "Track several remittances across banks", "en"),  # round-68 lrs-tcs-tracker
+              ("credit-card-reward-calculator", "Paying by card? Rewards against fees", "en"),  # round-66 credit card link
              
               ("pan-quoting-checker", "Every transaction that needs your PAN", "en"),
               ("future-sale-proof-file", "Bought a flat, gold or shares? Keep a sale proof file", "en"),  # round-67 future-sale-proof-file

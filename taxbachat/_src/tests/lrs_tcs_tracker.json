@@ -1,0 +1,32 @@
+{
+ "page": "lrs-tcs-tracker/",
+ "fn": "lrs-tcs-tracker",
+ "tol": 0,
+ "cases": [
+  {"name": "Nothing typed: empty", "in": {}, "expect": {"empty": true, "n.total": 0}},
+  {"name": "Bank A 8 lakh + 6 lakh education, Bank B 3 lakh gift: 2% of 4 lakh = 8,000 plus 20% of 3 lakh = 60,000 across banks; per bank only 8,000; charged 8,000",
+   "in": {"pan": "y", "dt_1": "2026-05-10", "pu_1": "edu", "bk_1": "Bank A", "amt_1": 800000, "tcs_1": 0,
+          "dt_2": "2026-08-20", "pu_2": "edu", "bk_2": "Bank A", "amt_2": 600000, "tcs_2": 8000,
+          "dt_3": "2026-11-02", "pu_3": "fam", "bk_3": "Bank B", "amt_3": 300000, "tcs_3": 0},
+   "expect": {"n.count": 3, "n.total": 1700000, "n.lrs": 1700000, "n.left": 0, "n.expected": 68000, "n.expectedPerBank": 8000,
+              "n.charged": 8000, "n.diff": -60000, "n.banks": 2, "n.unknown": 0}},
+  {"name": "Same rows typed out of date order give the same result",
+   "in": {"pan": "y", "dt_1": "2026-11-02", "pu_1": "fam", "bk_1": "Bank B", "amt_1": 300000, "tcs_1": 0,
+          "dt_2": "2026-08-20", "pu_2": "edu", "bk_2": "bank a", "amt_2": 600000, "tcs_2": 8000,
+          "dt_3": "2026-05-10", "pu_3": "edu", "bk_3": "Bank A", "amt_3": 800000, "tcs_3": 0},
+   "expect": {"n.expected": 68000, "n.expectedPerBank": 8000, "n.banks": 2}},
+  {"name": "Education loan 20 lakh is nil and not counted; 5 lakh own-money education is within the limit",
+   "in": {"pan": "y", "dt_1": "2026-07-01", "pu_1": "loan", "bk_1": "Bank A", "amt_1": 2000000,
+          "dt_2": "2026-07-15", "pu_2": "edu", "bk_2": "Bank A", "amt_2": 500000},
+   "expect": {"n.total": 2500000, "n.lrs": 500000, "n.left": 500000, "n.expected": 0, "n.charged": 0, "n.unknown": 2}},
+  {"name": "No PAN, 12 lakh education: 5% (twice 2%, at least 5%) of 2 lakh = 10,000",
+   "in": {"pan": "n", "dt_1": "2026-09-01", "pu_1": "edu", "bk_1": "Bank A", "amt_1": 1200000, "tcs_1": 10000},
+   "expect": {"n.expected": 10000, "n.charged": 10000, "n.diff": 0}},
+  {"name": "Remittance dated before the tax year is not counted",
+   "in": {"pan": "y", "dt_1": "2026-03-10", "pu_1": "oth", "bk_1": "Bank A", "amt_1": 1500000},
+   "expect": {"empty": true}},
+  {"name": "Gift of 15 lakh in one go: 20% of 5 lakh = 1,00,000",
+   "in": {"pan": "y", "dt_1": "2027-03-31", "pu_1": "inv", "bk_1": "Bank C", "amt_1": 1500000, "tcs_1": 100000},
+   "expect": {"n.expected": 100000, "n.charged": 100000, "n.lrs": 1500000}}
+ ]
+}

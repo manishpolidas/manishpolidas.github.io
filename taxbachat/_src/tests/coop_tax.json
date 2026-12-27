@@ -1,0 +1,20 @@
+{
+ "page": "co-operative-society-tax-calculator/",
+ "fn": "co-operative-society-tax-calculator",
+ "cases": [
+  {"name": "Nothing entered", "in": {"gti": ""}, "expect": {"empty": true, "emptySub": "~Enter the society"}},
+  {"name": "Example: 12,00,000; 149: 7,00,000 + 50,000 of 3,00,000 + 1,00,000 + 1,00,000 = 9,50,000; total income 2,50,000: 1,000 + 2,000 + 69,000 = 72,000 x 1.04 = 74,880. Section 203: 12,00,000 x 22% x 1.10 x 1.04 = 3,02,016",
+   "in": {"kd": "gen", "gti": "1200000", "a": "700000", "c": "300000", "di": "100000", "e": "100000"},
+   "expect": {"n.ded149": 950000, "n.ti": 250000, "n.normal": 74880, "n.t203": 302016, "n.best": 74880, "verdict": "~₹74,880"}},
+  {"name": "No deduction, 2 crore: 3,000 + 30% of 1,99,80,000 = 59,97,000 x 1.07 x 1.04 = 66,73,462; section 203: 2 crore x 22% x 1.10 x 1.04 = 50,33,600, lower",
+   "in": {"gti": "20000000"}, "expect": {"n.normal": 6673462, "n.t203": 5033600, "n.best": 5033600}},
+  {"name": "AMT: 50,00,000 with 40,00,000 other VIII-C: total income 10,00,000 = 2,97,000 x 1.04 = 3,08,880; AMT 50,00,000 x 15% x 1.04 = 7,80,000; credit 4,71,120",
+   "in": {"gti": "5000000", "oth": "4000000"}, "expect": {"n.reg": 308880, "n.amt": 780000, "n.normal": 780000, "n.credit": 471120}},
+  {"name": "Co-operative bank (not a PACS): no section 149; 10,00,000 = 3,08,880", "in": {"kd": "bank", "gti": "1000000", "a": "1000000"}, "expect": {"n.ded149": 0, "n.normal": 308880}},
+  {"name": "Consumers' society: other activities 2,00,000, up to 1,00,000", "in": {"kd": "cons", "gti": "500000", "c": "200000"}, "expect": {"n.ded149": 100000}},
+  {"name": "Section 204: 1 crore x 15% x 1.10 x 1.04 = 17,16,000; normal 29,97,000 x 1.04 = 31,16,880; 203 25,16,800",
+   "in": {"gti": "10000000", "m204": true}, "expect": {"n.t204": 1716000, "n.normal": 3116880, "n.t203": 2516800, "n.best": 1716000}},
+  {"name": "Small society, gross total income 18,000 of interest on securities: clause (f), all deducted", "in": {"gti": "18000", "f": "18000"}, "expect": {"n.ded149": 18000, "n.normal": 0}},
+  {"name": "Section 203: dividends 3,00,000 from co-operatives, 2,00,000 passed on: 20,00,000 − 2,00,000 = 18,00,000", "in": {"gti": "2000000", "dv": "300000", "divpaid": "200000"}, "expect": {"n.ti203": 1800000}}
+ ]
+}

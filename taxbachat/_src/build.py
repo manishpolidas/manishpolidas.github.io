@@ -2046,6 +2046,13 @@ GUIDE_CALC.update({
     "sell-your-business-as-a-going-concern": ("slump-sale-calculator", "the net worth, gain and tax on your slump sale"),
 })
 # ---- END round-70 slump-sale-calculator
+# ---- BEGIN round-72 co-operative-society-tax-calculator (section 149, old 80P: the calculator works out the break's deduction)
+GUIDE_CALC_SKIP.pop("co-operative-society-deduction", None)
+GUIDE_RELATED.pop("co-operative-society-deduction", None)
+GUIDE_CALC.update({
+    "co-operative-society-deduction": ("co-operative-society-tax-calculator", "your society's deduction and tax"),
+})
+# ---- END round-72 co-operative-society-tax-calculator
 # ---- BEGIN seo-fix rent guides (the rental income calculator works out the 30% and the municipal tax deduction)
 GUIDE_CALC.update({
     "30-percent-deduction-on-rent": ("rental-income-tax-calculator", "your rent after the 30% deduction"),

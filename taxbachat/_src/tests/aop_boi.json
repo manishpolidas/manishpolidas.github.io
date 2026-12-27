@@ -1,0 +1,20 @@
+{
+ "page": "aop-boi-member-tax-calculator/",
+ "fn": "aop-boi-member-tax-calculator",
+ "cases": [
+  {"name": "Nothing entered", "in": {"ti": ""}, "expect": {"empty": true, "emptySub": "~Enter the total income"}},
+  {"name": "Example: 20,00,000, new regime; B's own 10,00,000 is above the ₹4 lakh not taxed: maximum marginal rate 30% = 6,00,000 x 1.04 = 6,24,000. Balance 18,00,000 split 50:50; A 9,00,000 + 2,00,000 paid = 11,00,000, B 9,00,000; both left out",
+   "in": {"ti": "2000000", "sh": "known", "rg": "new", "nm_1": "A", "pct_1": "50", "pay_1": "200000", "kd_1": "new", "oth_1": "300000", "nm_2": "B", "pct_2": "50", "kd_2": "new", "oth_2": "1000000"},
+   "expect": {"n.tax": 624000, "n.mmr": 1, "n.share.0": 1100000, "n.share.1": 900000, "n.extra.0": 0, "verdict": "~₹6,24,000"}},
+  {"name": "Slab rates: 20,00,000 new regime, members' own 3,00,000 and 2,00,000: 20,000 + 40,000 + 60,000 + 80,000 = 2,00,000 x 1.04 = 2,08,000. A: share 10,00,000 counted with 3,00,000: tax on 13,00,000 = 75,000 x 1.04 = 78,000, less 78,000 x 10/13 = 60,000 (section 190): 18,000 extra; B: 12,00,000 nil after rebate",
+   "in": {"ti": "2000000", "sh": "known", "rg": "new", "pct_1": "50", "kd_1": "new", "oth_1": "300000", "pct_2": "50", "kd_2": "new", "oth_2": "200000"},
+   "expect": {"n.tax": 208000, "n.mmr": 0, "n.share.0": 1000000, "n.extra.0": 18000, "n.extra.1": 0}},
+  {"name": "Shares unknown, old regime, 10,00,000: 30% = 3,00,000 x 1.04 = 3,12,000", "in": {"ti": "1000000", "sh": "unk", "rg": "old"}, "expect": {"n.tax": 312000, "n.mmr": 1}},
+  {"name": "Shares unknown, new regime, 1.5 crore: 45,00,000 x 1.15 = 51,75,000 x 1.04 = 53,82,000", "in": {"ti": "15000000", "sh": "unk", "rg": "new"}, "expect": {"n.tax": 5382000}},
+  {"name": "Old regime, 3 crore, shares unknown: 90,00,000 x 1.25 x 1.04 = 1,17,00,000; every member a company, capped at 15%: x 1.15 x 1.04 = 1,07,64,000",
+   "in": {"ti": "30000000", "sh": "unk", "rg": "old", "cos": true}, "expect": {"n.tax": 10764000}},
+  {"name": "Nil-tax AOP: 3,00,000 new regime, members with own 1,00,000: no tax, shares 1,50,000 taxed as the members' income (section 310(2))",
+   "in": {"ti": "300000", "sh": "known", "rg": "new", "pct_1": "50", "kd_1": "new", "oth_1": "100000", "pct_2": "50", "kd_2": "old", "oth_2": "100000"},
+   "expect": {"n.tax": 0, "n.share.0": 150000, "n.extra.0": 0}}
+ ]
+}

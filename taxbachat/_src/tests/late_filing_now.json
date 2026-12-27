@@ -1,0 +1,17 @@
+{
+ "page": "late-filing-fee-calculator/",
+ "fn": "late-filing-fee-calculator",
+ "tol": 0,
+ "cases": [
+  {"name": "Salary, 12,00,000, 40,000 unpaid, filing 27 Dec 2026: fee 5,000 + 5 months × 400 = 2,000; with the tax 47,000", "in": {"yr": "2025-26", "kind": "sal", "inc": 1200000, "unpaid": 40000, "fdate": "2026-12-27"}, "expect": {"n.total": 7000, "n.owed": 47000}},
+  {"name": "31 July, the due date: on time, no amount panel", "in": {"yr": "2025-26", "kind": "sal", "inc": 1200000, "unpaid": 40000, "fdate": "2026-07-31"}, "expect": {"n.total": 0, "n.status": "ontime"}},
+  {"name": "1 August, one day late: 5,000 + 400 + 40,000 = 45,400", "in": {"yr": "2025-26", "kind": "sal", "inc": 1200000, "unpaid": 40000, "fdate": "2026-08-01"}, "expect": {"n.owed": 45400}},
+  {"name": "Income exactly 5,00,000, no tax left: fee 1,000 only", "in": {"yr": "2025-26", "kind": "sal", "inc": 500000, "unpaid": 0, "fdate": "2026-12-01"}, "expect": {"n.owed": 1000}},
+  {"name": "Income 5,00,001: fee 5,000", "in": {"yr": "2025-26", "kind": "sal", "inc": 500001, "unpaid": 0, "fdate": "2026-12-01"}, "expect": {"n.owed": 5000}},
+  {"name": "Under the exemption, nothing left: nothing to pay", "in": {"yr": "2025-26", "kind": "sal", "inc": 300000, "unpaid": 0, "fdate": "2026-12-01"}, "expect": {"n.owed": 0}},
+  {"name": "30,000 of the 40,000 paid on 10 Aug, filing 20 Oct: month 1 on 40,000 = 400, then 2 × 100 = 200; 10,000 + 600 + 5,000 = 15,600", "in": {"yr": "2025-26", "kind": "sal", "inc": 1200000, "unpaid": 40000, "pay": 30000, "payon": "2026-08-10", "fdate": "2026-10-20"}, "expect": {"n.interest": 600, "n.owed": 15600}},
+  {"name": "Business without audit, due 31 August, filing 1 September 2026: one month, 400", "in": {"yr": "2025-26", "kind": "biz", "inc": 1200000, "unpaid": 40000, "fdate": "2026-09-01"}, "expect": {"n.owed": 45400}},
+  {"name": "1 January 2027: closed for 2025-26, so no amount to pay is shown", "in": {"yr": "2025-26", "kind": "sal", "inc": 1200000, "unpaid": 40000, "fdate": "2027-01-01"}, "expect": {"n.status": "closed"}},
+  {"name": "The panel is painted under the headline, in an English wrapper, and goes when the income is cleared", "eval": "(function(){var f=document.getElementById('tf'),s=function(k,x){var e=f.querySelector('[name='+k+'],#'+k);e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))};s('unpaid','40000');s('fdate','2026-12-27');s('inc','1200000');return new Promise(function(d){setTimeout(function(){var b=document.getElementById('ret-now'),t=b&&!b.hidden&&b.lang==='en-IN'&&b.textContent.indexOf('To pay before you file: ₹47,000')===0;s('inc','');setTimeout(function(){d(t&&b.hidden?true:'panel: '+(b?b.hidden+' '+b.textContent:'none'))},400)},400)})})()"}
+ ]
+}

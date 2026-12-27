@@ -82,6 +82,59 @@
   }
   // ---- end round 63
 
+  // ---- BEGIN round-94 F25: "I missed 15 March, what do I pay now". Only after 15 March with tax left: the tax and the
+  // interest in one amount, for paying by the end of this month, the end of the next, or the due date of the return.
+  // All interest is TB.itax (234C, 234B, 234A; now 425, 424, 423). Section 266(1) and (3), Gazette p. 297: tax "together
+  // with interest and fee" is paid before the return, and a short payment goes to the fee, then interest, then tax.
+  // English on every language version (lang="en-IN"). The headline and every figure above stay as they were.
+  function monthEnd(iso) { return new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7), 0)).toISOString().slice(0, 10); }
+  function payNow(o) {
+    var pl = o.pl, lastReturn = pl.last.slice(0, 4) + "-12-31", days = [];
+    if (o.today > lastReturn) return null;
+    var first = monthEnd(o.today);
+    [first, monthEnd(X.next(first)), o.due].forEach(function (d) {
+      if (d >= first && d <= lastReturn && days.indexOf(d) < 0) days.push(d);
+    });
+    var rows = days.sort().map(function (d) {
+      var inYear = d <= pl.last;
+      var b = X.i234b({ year: YEAR, assessed: o.net, adv: o.have + (inYear ? o.owe : 0), sat: inYear ? 0 : o.owe, satDate: inYear ? "" : d, end: d }).total;
+      var a = X.i234a({ tax: o.owe, due: o.due, filed: d }).total, i = Math.round(o.c + b + a);
+      return { iso: d, b: b, a: a, interest: i, all: o.owe + i };
+    });
+    return { owe: o.owe, inYear: o.today <= pl.last, c: o.c, rows: rows, lateReturn: o.today > o.due };
+  }
+  function paintNow(P) {
+    var box = document.getElementById("itax-now"), sub = document.getElementById("tsub");
+    if (!box) {
+      if (!P || !sub) return;
+      box = el("div", null, "lgout"); box.id = "itax-now"; box.lang = "en-IN";
+      sub.parentNode.insertBefore(box, sub.nextSibling);
+    }
+    box.textContent = "";
+    box.hidden = !P;
+    if (!P) return;
+    var f = P.rows[0], p = el("p");
+    p.appendChild(el("b", P.inYear ? "Missed 15 March? Pay the tax by " + X.words(f.iso) : "With interest: " + money(f.all) + " if you pay by " + X.words(f.iso)));
+    box.appendChild(p);
+    box.appendChild(el("p", P.inYear ?
+      "Pay " + money(P.owe) + " of tax now" + (f.interest ? ". The " + money(f.interest) + " of interest for the missed dates is already fixed: pay it before you file your return." : ". No interest has built up.") :
+      money(P.owe) + " of tax and " + money(f.interest) + " of interest. Pay both before you file: if you pay less, the money counts towards any fee and the interest first, and some tax stays unpaid."));
+    var dl = el("dl");
+    P.rows.forEach(function (r) {
+      dl.appendChild(el("dt", "Tax and interest, all paid by " + X.words(r.iso)));
+      dl.appendChild(el("dd", money(r.all) + (r.interest ? " (interest " + money(r.interest) + ")" : "")));
+    });
+    box.appendChild(dl);
+    if (!P.rows.some(function (r) { return r.b; })) box.appendChild(el("p", "You have paid at least 90%, so waiting past 31 March adds no monthly interest for short advance tax.", "small"));
+    if (P.lateReturn || P.rows.some(function (r) { return r.a; })) {
+      var q = el("p", "After the due date of your return this includes 1% a month for filing late, taking it that you file the day you pay. A late fee is extra: ", "small"), a = el("a", "late filing fee calculator");
+      a.href = TB.base + "late-filing-fee-calculator/";
+      q.appendChild(a); q.appendChild(document.createTextNode("."));
+      box.appendChild(q);
+    }
+  }
+  // ---- END round-94 F25
+
   TB.tool({
     init: function (ctx) {
       show(T.read(ctx.form));
@@ -90,7 +143,7 @@
         if (b && ctx.last && ctx.last.ics && ctx.last.ics.length) TB.ics(ctx.last.ics, "advance-tax-" + YEAR + ".ics");
       });
     },
-    render: function (r, v) { show(v); paintLate(r.late); },
+    render: function (r, v) { show(v); paintLate(r.late); paintNow(r.empty ? null : r.payNow); },
     calc: function (v) {
       var g = function (k) { return Math.max(0, +v[k] || 0); };
       var inc = v.how === "inc", age = Math.round(g("age")), res = v.res !== "nr", tax, eng = null;
@@ -209,15 +262,19 @@
       base.n.skip = skip;
       base.n.due = left;
       if (ics.length) base.n.events = ics.length;
+      // round-94 F25
+      var pn = !next && left > 0 ? payNow({ net: net, have: have, owe: left, c: c.total, today: today, pl: pl, due: business ? pl.dueBiz : pl.due }) : null;
+      if (pn) { base.n.nowAll = pn.rows[0].all; base.n.nowInterest = pn.rows[0].interest; pn.rows.forEach(function (x, i) { base.n["now" + (i + 1)] = x.all; }); }
       // Round 89: the payment steps with the answer, in English on every language version.
       var steps = "";
       if (base.n.payNext) {
         var self = today > pl.last;
         steps = '<div lang="en-IN"><h3>How to pay ' + money(base.n.payNext) + '</h3><ol class="itax-pay"><li>Open e-Pay Tax on the income tax e-filing portal.</li><li>Choose challan ITNS 280N, tax year ' + YEAR +
-          " and minor head " + (self ? "300, self-assessment tax" : "100, advance tax") + ".</li><li>Pay, then keep the challan: you enter it in your return.</li></ol></div>";
+          " and minor head " + (self ? "300, self-assessment tax" : "100, advance tax") + "." +
+          (self && pn && pn.rows[0].interest ? " Add the interest, " + money(pn.rows[0].interest) + ": " + money(pn.rows[0].all) + " in all." : "") + "</li><li>Pay, then keep the challan: you enter it in your return.</li></ol></div>";
       }
       return Object.assign(base, {
-        next: steps, verdict: verdict, sub: sub, hint: hint, notes: notes, work: work, i234url: link,
+        next: steps, payNow: pn, verdict: verdict, sub: sub, hint: hint, notes: notes, work: work, i234url: link,
         table: { head: ["Due date", "Due by then", "Paid by then", "Still to pay", "Interest, 234C"], rows: rows },
         rows: [["Advance tax for the year", net], ["Paid so far", have], left > 0 ? ["Left to pay", left] : null, fixed ? ["Interest already due", fixed] : null],
         html: ics.length ? '<p class="itax-cal"><button class="btn ghost" type="button" data-itax-ics>Add the due dates to my calendar</button>' +

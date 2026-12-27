@@ -223,6 +223,15 @@
   {"name": "Round 89, quick mode: presumptive, 60,000 less 20,000 = 40,000 by 15 March, no interest", "in": {"tax": 60000, "paid": 20000, "bt": "pres", "asof": "2026-12-27"}, "expect": {"n.payNext": 40000, "n.fixed": 0}},
   {"name": "Round 89, quick mode: on 15 March itself it is still due that day", "in": {"tax": 100000, "paid": 75000, "asof": "2027-03-15"}, "expect": {"n.payNext": 25000, "n.fixed": 0, "verdict": "~by 15 March 2027"}},
   {"name": "Round 89, quick mode: 16 March: by 31 March", "in": {"tax": 100000, "paid": 75000, "asof": "2027-03-16"}, "expect": {"n.payNext": 25000, "verdict": "~by 31 March 2027"}},
-  {"name": "Round 89, quick mode: after the year: self-assessment tax, minor head 300", "in": {"tax": 100000, "paid": 75000, "asof": "2027-04-10"}, "expect": {"n.payNext": 25000, "next": "~minor head 300"}}
+  {"name": "Round 89, quick mode: after the year: self-assessment tax, minor head 300", "in": {"tax": 100000, "paid": 75000, "asof": "2027-04-10"}, "expect": {"n.payNext": 25000, "next": "~minor head 300"}},
+  {"name": "Round 94, missed 15 March: 20 March, March missed: 25,000 × 1% = 250 fixed; by 31 March 25,250; by 30 April the same, as 75% paid is under 90%: + 25,000 × 1% × 1 = 25,500; by 31 July 4 months: 26,250", "in": {"tax": 100000, "p1": 15000, "p2": 30000, "p3": 30000, "asof": "2027-03-20"}, "tol": 0, "expect": {"n.payNext": 25000, "n.fixed": 250, "n.now1": 25250, "n.now2": 25500, "n.now3": 26250}},
+  {"name": "Round 94, missed 15 March: 16 March, the first day after: same amounts", "in": {"tax": 100000, "paid": 75000, "asof": "2027-03-16"}, "tol": 0, "expect": {"n.nowAll": 25250}},
+  {"name": "Round 94, missed 15 March: 31 March, the last day", "in": {"tax": 100000, "paid": 75000, "asof": "2027-03-31"}, "tol": 0, "expect": {"n.nowAll": 25250, "n.now2": 25500}},
+  {"name": "Round 94, missed 15 March: 1 April: the first month of 234B counts, 250 + 250", "in": {"tax": 100000, "paid": 75000, "asof": "2027-04-01"}, "tol": 0, "expect": {"n.payNext": 25000, "n.nowAll": 25500, "n.now2": 25750, "n.now3": 26250, "next": "~Add the interest, ₹500: ₹25,500 in all"}},
+  {"name": "Round 94, missed 15 March: Exactly 90% paid: no 234B in April; only 10,000 × 1% = 100", "in": {"tax": 100000, "paid": 90000, "asof": "2027-04-10"}, "tol": 0, "expect": {"n.nowAll": 10100, "n.now3": 10100}},
+  {"name": "Round 94, missed 15 March: One rupee under 90%: 10,001 → 10,000 × 1% = 100 of 234C + 100 of 234B", "in": {"tax": 100000, "paid": 89999, "asof": "2027-04-10"}, "tol": 0, "expect": {"n.nowAll": 10201}},
+  {"name": "Round 94, missed 15 March: Nothing paid, 10 May: 5,050 + 1,00,000 × 1% × 2 = 7,050", "in": {"tax": 100000, "asof": "2027-05-10"}, "tol": 0, "expect": {"n.nowAll": 107050, "n.now2": 108050, "n.now3": 109050}},
+  {"name": "Round 94, missed 15 March: Presumptive, 20 March: only March counts, 60,000 × 1% = 600; by 31 August + 5 months × 600 = 3,000", "in": {"tax": 60000, "bt": "pres", "asof": "2027-03-20"}, "tol": 0, "expect": {"n.nowAll": 60600, "n.now3": 63600}},
+  {"name": "Round 94, missed 15 March: 5 August, after the due date: 5,050 + 5 months of 234B 5,000 + 1 month of 234A 1,000 = 11,050", "in": {"tax": 100000, "asof": "2027-08-05"}, "tol": 0, "expect": {"n.nowAll": 111050}}
  ]
 }

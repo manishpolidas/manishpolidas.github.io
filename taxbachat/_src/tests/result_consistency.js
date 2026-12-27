@@ -49,6 +49,10 @@ const ALLOW = {
   "appeal-additional-evidence-checker": { custom: "the button that copies the outline, outside the result HTML so a repaint can't replace it mid-click" },
   "appeal-grounds-organiser": { custom: "the buttons that copy and download the notes, outside the result HTML so a repaint can't replace them mid-click" },
   // ---- END round-81 appeal-additional-evidence-checker, appeal-grounds-organiser
+  // ---- BEGIN round-94 late-filing-fee-calculator, advance-tax-calculator
+  "late-filing-fee-calculator": { custom: "the amount to pay in all (.retnow) is the key figure, so it sits right under the headline" },
+  "advance-tax-calculator": { custom: "after 15 March, the tax with interest (.lgout) is the key figure, so it sits right under the headline" },
+  // ---- END round-94 late-filing-fee-calculator, advance-tax-calculator
   "it-employee-tax-planner": { next: "the plan's steps, biggest saving first, are the result itself, not links onward" },
   "tax-notice-risk-checker": { next: "each finding carries its own next step (\"Next: …\"); they are the result, not links onward" },
   "income-tax-on-15-lakh-salary": { buttons: "a salary page's small calculator: the full comparison, with Copy result, WhatsApp and Copy link, is one click away on old-vs-new (the page links to it with the salary filled in); Print is here" },

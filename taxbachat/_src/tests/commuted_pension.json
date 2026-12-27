@@ -1,0 +1,21 @@
+{
+ "page": "commuted-pension-calculator/",
+ "fn": "commuted-pension-calculator",
+ "cases": [
+  {"name": "Nothing entered", "in": {"lump": ""}, "expect": {"empty": true, "emptySub": "~Enter the lump sum"}},
+  {"name": "Other employer, no share typed", "in": {"who": "other", "lump": "1200000"}, "expect": {"empty": true, "emptySub": "~Enter the share"}},
+  {"name": "Example: other employer with gratuity, 12,00,000 for 40%: full value 30,00,000, a third 10,00,000 tax-free, 2,00,000 taxable; 9,00,000 + 2,00,000 = 11,00,000 nil after the rebate",
+   "in": {"who": "other", "grat": "yes", "lump": "1200000", "pct": "40", "inc": "900000", "rg": "new", "age": "60"},
+   "expect": {"n.full": 3000000, "n.cap": 1000000, "n.exempt": 1000000, "n.taxable": 200000, "n.tax": 0, "verdict": "~2,00,000"}},
+  {"name": "Same at 15,00,000 other income, new regime: 1,05,000 x 1.04 = 1,09,200; at 17,00,000: 1,40,000 x 1.04 = 1,45,600; adds 36,400",
+   "in": {"who": "other", "grat": "yes", "lump": "1200000", "pct": "40", "inc": "1500000", "rg": "new", "age": "60"},
+   "expect": {"n.taxable": 200000, "n.tax": 36400}},
+  {"name": "Government pensioner: entire 12,00,000 tax-free (Sl. No. 7)", "in": {"who": "govt", "lump": "1200000", "pct": "40", "inc": "1500000"},
+   "expect": {"n.exempt": 1200000, "n.taxable": 0, "n.tax": 0, "verdict": "~tax-free"}},
+  {"name": "Insurer's fund: entire amount tax-free (Sl. No. 9)", "in": {"who": "fund", "lump": "500000", "inc": "1500000"}, "expect": {"n.exempt": 500000, "n.taxable": 0}},
+  {"name": "Other employer, no gratuity, 40% for 12,00,000: half of 30,00,000 = 15,00,000 cap, all tax-free", "in": {"who": "other", "grat": "no", "lump": "1200000", "pct": "40"},
+   "expect": {"n.cap": 1500000, "n.exempt": 1200000, "n.taxable": 0}},
+  {"name": "Other employer, no gratuity, 60% for 18,00,000: cap 15,00,000, taxable 3,00,000", "in": {"who": "other", "grat": "no", "lump": "1800000", "pct": "60"},
+   "expect": {"n.cap": 1500000, "n.exempt": 1500000, "n.taxable": 300000}}
+ ]
+}

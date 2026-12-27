@@ -1,0 +1,15 @@
+{
+ "page": "superannuation-payout-checker/",
+ "fn": "superannuation-payout-checker",
+ "cases": [
+  {"name": "Nothing entered", "in": {"emp": ""}, "expect": {"empty": true, "emptySub": "~Enter the employer"}},
+  {"name": "Retirement, lump sum in place of the annuity: all 8,00,000 tax-free (Schedule II Sl. No. 8(b))", "in": {"ev": "retire", "emp": "800000", "inc": "1500000"},
+   "expect": {"n.free": 1, "n.exempt": 800000, "n.taxable": 0, "n.tax": 0, "verdict": "~Tax-free"}},
+  {"name": "Transfer to NPS: tax-free (e)", "in": {"ev": "nps", "emp": "500000", "own": "100000"}, "expect": {"n.exempt": 600000, "n.taxable": 0}},
+  {"name": "Example: leaving, 8,00,000 employer's part, 6,00,000 before 1 April 2026: 2,00,000 taxable. Rate 2,78,200 / 38,50,000 = 7.226%: TDS 14,452. 15,00,000 + 2,00,000 adds 36,400; if all 8,00,000 is taxed, 23,00,000: 2,75,000 x 1.04 = 2,86,000 less 1,09,200 = 1,76,800",
+   "in": {"ev": "leave", "emp": "800000", "own": "0", "pre": "600000", "inc": "1500000", "rg": "new", "age": "45", "yi1": "1400000", "yt1": "109200", "yi2": "1300000", "yt2": "104000", "yi3": "1150000", "yt3": "65000"},
+   "expect": {"n.taxable": 200000, "n.exempt": 600000, "n.tds": 14452, "n.tax": 36400, "n.taxAll": 176800, "verdict": "~2,00,000"}},
+  {"name": "Other payment in service, 5,00,000 employer's and 1,00,000 own; no earlier years: TDS nil; 5,00,000 alone nil after the rebate",
+   "in": {"ev": "other", "emp": "500000", "own": "100000", "inc": "0"}, "expect": {"n.taxable": 500000, "n.exempt": 100000, "n.tds": 0, "n.tax": 0}}
+ ]
+}

@@ -2102,6 +2102,12 @@ GUIDE_CALC.update({
     "free-education-for-employees-children": ("employer-school-perk-calculator", "child's school perk and the tax on it"),
 })
 # ---- END round-73 medical-bill-from-employer-checker, employer-school-perk-calculator
+# ---- BEGIN round-73 commuted-pension-calculator, superannuation-payout-checker (section 19(1) Table Sl. No. 7 to 9, old 10(10A); Schedule II Sl. No. 8, old 10(13))
+GUIDE_CALC.update({
+    "commuted-pension": ("commuted-pension-calculator", "the tax-free part of your commuted pension"),
+    "superannuation-fund-payouts": ("superannuation-payout-checker", "whether your superannuation payout is taxed"),
+})
+# ---- END round-73 commuted-pension-calculator, superannuation-payout-checker
 
 
 def guide_calc(b):

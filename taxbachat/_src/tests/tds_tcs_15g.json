@@ -154,7 +154,7 @@
    "name": "Rent paid by a business, 6,00,000 from one payer: no TDS on the yearly test, but the note says the limit is ₹50,000 a month (VERIFY row 38)",
    "in": {
     "inc": 300000,
-    "kind": "rent",
+    "age": "s60", "kind": "rent",
     "pamt": 600000
    },
    "expect": {
@@ -168,7 +168,7 @@
    "name": "Rent paid by a business, 6,00,000: the note says to check the monthly rent",
    "in": {
     "inc": 300000,
-    "kind": "rent",
+    "age": "s60", "kind": "rent",
     "pamt": 600000
    },
    "expect": {

@@ -140,9 +140,9 @@ const SCSS_PAGES = ["scss-calculator/", "senior-citizen-tax-calculator (SCSS)"];
   const p0 = await open("senior-citizen-tax-calculator/");
   const F = await p0.evaluate(() => {
     const ex = {}; [0, 59, 60, 65, 79, 80, 85].forEach((a) => { ex[a] = { res: TB.tax.slabsFor("old", a, true)[0].to, nr: TB.tax.slabsFor("old", a, false)[0].to }; });
-    return { L: TB.tax.L, ex };
+    return { L: TB.tax.L, ex, nb: TB.tax.slabsFor("new", 0, true)[0].to };
   });
-  const L = F.L, EX = F.ex;
+  const L = F.L, EX = F.ex, TX = { old: EX[59].res, new: F.nb }; // Form 121 under 60: interest within the basic exemption (393(6), Note)
   // deposit interest: under and over the 80TTB cap, interest-only incomes just over the basic exemption at 60 and at 80
   // (old regime, after 80TTB), and just over the old-regime rebate line, where 60-79 and 80+ part
   const BS = [...new Set([L.ttb - 10000, L.ttb, L.ttb + 10000, EX[60].res + L.ttb + 1000, EX[80].res + L.ttb + 1000, L.rebateOld + L.ttb + 10000, 200000])].sort((a, b) => a - b);
@@ -249,7 +249,7 @@ const SCSS_PAGES = ["scss-calculator/", "senior-citizen-tax-calculator (SCSS)"];
   // ---- 5. Form 121 (15H): allowed exactly when the tax worked out is nil; the senior calculator offers it then too
   SC.forEach((s, i) => {
     const g = got["form-15g-15h-checker/"][i], sen = got["senior-citizen-tax-calculator/"][i];
-    if (g.ok != null) check("Form 121 iff nil tax|form-15g-15h-checker/|" + s.rg, !!g.ok === (refs[i].tax === 0), desc(s) + ": checker says " + (g.ok ? "yes" : "no") + ", tax " + inr(refs[i].tax));
+    if (g.ok != null) check("Form 121 iff nil tax|form-15g-15h-checker/|" + s.rg, !!g.ok === (refs[i].tax === 0 && (s.age >= 60 || s.B <= TX[s.rg])), desc(s) + ": checker says " + (g.ok ? "yes" : "no") + ", tax " + inr(refs[i].tax));
     if (!sen.empty && s.res && s.rg === "old") {
       const nilLow = Math.min(refs[i].tax, refs[SC.findIndex((t) => t.age === s.age && t.P === s.P && t.B === s.B && t.res && t.rg === "new")].tax) === 0;
       check("Form 121 iff nil tax|senior-citizen-tax-calculator/", sen.f121 === nilLow, desc(s) + ": " + (sen.f121 ? "offers" : "doesn't offer") + " Form 121, cheaper-regime tax " + (nilLow ? "nil" : "not nil"));

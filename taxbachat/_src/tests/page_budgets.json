@@ -1,23 +1,23 @@
 {
  "files": {
   "calculators/index.html": {
-   "raw": 414720,
-   "gz": 117760
+   "raw": 419840,
+   "gz": 119808
   },
   "index.html": {
    "raw": 366592,
    "gz": 71680
   },
   "ask/index.html": {
-   "raw": 287744,
-   "gz": 93184
+   "raw": 289792,
+   "gz": 94208
   },
   "tax-saving-plan/index.html": {
    "raw": 195584,
    "gz": 56320
   },
   "whats-new/index.html": {
-   "raw": 162816,
+   "raw": 163840,
    "gz": 48128
   },
   "hi/income-heads-finder/index.html": {
@@ -229,8 +229,8 @@
    "gz": 20480
   },
   "assets/t/ask-index.js": {
-   "raw": 309248,
-   "gz": 92160
+   "raw": 312320,
+   "gz": 93184
   },
   "assets/t/my-core.js": {
    "raw": 57344,
@@ -302,13 +302,13 @@
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 762880,
-   "gz": 243712,
+   "raw": 768000,
+   "gz": 245760,
    "why": "Ask TaxBachat: every question and answer once as readable HTML in the page, the rest of the search data (break index, other wordings, links) in ask-index.js, cached; the answers are the page"
   },
   "calculators/": {
-   "raw": 478208,
-   "gz": 139264,
+   "raw": 483328,
+   "gz": 141312,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
   "hi/additional-depreciation-on-new-machinery/": {
@@ -317,8 +317,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/advance-tax-calculator/": {
-   "raw": 918528,
-   "gz": 220160,
+   "raw": 924672,
+   "gz": 221184,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/agricultural-extension-project/": {
@@ -622,8 +622,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/late-filing-fee-calculator/": {
-   "raw": 994304,
-   "gz": 235520,
+   "raw": 1002496,
+   "gz": 238592,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/leave-encashment-calculator/": {
@@ -777,8 +777,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/ppf-ssy-keep-alive-checker/": {
-   "raw": 881664,
-   "gz": 207872,
+   "raw": 889856,
+   "gz": 210944,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/ppf/": {
@@ -957,8 +957,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/salary-hike-calculator/": {
-   "raw": 916480,
-   "gz": 219136,
+   "raw": 918528,
+   "gz": 220160,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/salary-simulator/": {
@@ -1157,8 +1157,8 @@
    "why": "every break with an amount (tb-data b, about 65 KB) and the search list (about 53 KB); the plan is worked out in the browser"
   },
   "whats-new/": {
-   "raw": 219136,
-   "gz": 66560,
+   "raw": 221184,
+   "gz": 67584,
    "why": "set by --update: say why this page is heavier than its class"
   }
  },

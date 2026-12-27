@@ -243,7 +243,7 @@ const pageText = (rel) => {
     const kinds = [["bank", "u60", "int-bank"], ["bank", "s60", "int-bank-senior"], ["epf", "u60", "epf"], ["oint", "u60", "int-other"], ["div", "u60", "dividend"], ["div", "u60", "mf"], ["rent", "u60", "rent-bld"], ["ins", "u60", "ins-comm"]];
     for (const [kind, age, id] of kinds) {
       const r = R[id];
-      const got = await runCalc(p, "form-15g-15h-checker", [{ inc: 300000, age, kind, pamt: r.thr, res: "res", who: "ind", regime: "new" }, { inc: 300000, age, kind, pamt: r.thr + 1, res: "res", who: "ind", regime: "new" }]);
+      const got = await runCalc(p, "form-15g-15h-checker", [{ inc: 300000, age: kind === "rent" ? "s60" : age, kind, pamt: r.thr, res: "res", who: "ind", regime: "new" }, { inc: 300000, age: kind === "rent" ? "s60" : age, kind, pamt: r.thr + 1, res: "res", who: "ind", regime: "new" }]);
       same("15g|form-15g-15h-checker/ " + kind + " " + age, "limit", got[0].n.limit, r.thr, "Form 121 checker", "finder " + id);
       const f0 = (await F(id, r.thr)).n.tds || 0, f1 = (await F(id, r.thr + 1)).n.tds || 0;
       same("15g|form-15g-15h-checker/ " + kind + " " + age, "TDS due at the limit / ₹1 over", got[0].n.needs + "/" + got[1].n.needs, (f0 > 0 ? 1 : 0) + "/" + (f1 > 0 ? 1 : 0), "Form 121 checker", "finder " + id);

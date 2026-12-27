@@ -1,0 +1,379 @@
+{
+ "page": "torn-note-exchange-checker/",
+ "fn": "torn-note-exchange-checker",
+ "cases": [
+  {
+   "name": "Nothing chosen",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose what is wrong"
+   }
+  },
+  {
+   "name": "Part missing, no size",
+   "in": {
+    "val": "500",
+    "dmg": "part"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter how much"
+   }
+  },
+  {
+   "name": "Worked example: two 500 notes, 70%: half of 1,000",
+   "in": {
+    "val": "500",
+    "dmg": "part",
+    "pct": 70,
+    "cnt": 2
+   },
+   "expect": {
+    "n.state": "half",
+    "n.pay": 500,
+    "n.place": "bank",
+    "n.how": "counter"
+   }
+  },
+  {
+   "name": "500, 85%: full",
+   "in": {
+    "val": "500",
+    "dmg": "part",
+    "pct": 85,
+    "cnt": 2
+   },
+   "expect": {
+    "n.state": "full",
+    "n.pay": 1000
+   }
+  },
+  {
+   "name": "500, exactly 80%: half",
+   "in": {
+    "val": "500",
+    "dmg": "part",
+    "pct": 80
+   },
+   "expect": {
+    "n.state": "half",
+    "n.pay": 250
+   }
+  },
+  {
+   "name": "500, 81%: full",
+   "in": {
+    "val": "500",
+    "dmg": "part",
+    "pct": 81
+   },
+   "expect": {
+    "n.state": "full",
+    "n.pay": 500
+   }
+  },
+  {
+   "name": "500, exactly 40%: half",
+   "in": {
+    "val": "500",
+    "dmg": "part",
+    "pct": 40
+   },
+   "expect": {
+    "n.state": "half",
+    "n.pay": 250
+   }
+  },
+  {
+   "name": "500, 39%: nothing",
+   "in": {
+    "val": "500",
+    "dmg": "part",
+    "pct": 39
+   },
+   "expect": {
+    "n.state": "none",
+    "n.pay": 0
+   }
+  },
+  {
+   "name": "20, exactly 50%: nothing",
+   "in": {
+    "val": "20",
+    "dmg": "part",
+    "pct": 50
+   },
+   "expect": {
+    "n.state": "none",
+    "n.pay": 0
+   }
+  },
+  {
+   "name": "20, 51%: full",
+   "in": {
+    "val": "20n",
+    "dmg": "part",
+    "pct": 51
+   },
+   "expect": {
+    "n.state": "full",
+    "n.pay": 20
+   }
+  },
+  {
+   "name": "Two pieces of 45% each: full",
+   "in": {
+    "val": "500",
+    "dmg": "part",
+    "pct": 45,
+    "pct2": 45
+   },
+   "expect": {
+    "n.state": "full",
+    "n.pay": 500
+   }
+  },
+  {
+   "name": "Second piece 39%: half",
+   "in": {
+    "val": "500",
+    "dmg": "part",
+    "pct": 45,
+    "pct2": 39
+   },
+   "expect": {
+    "n.state": "half",
+    "n.pay": 250
+   }
+  },
+  {
+   "name": "Two pieces over 100%",
+   "in": {
+    "val": "500",
+    "dmg": "part",
+    "pct": 70,
+    "pct2": 40
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Many pieces: second piece not counted",
+   "in": {
+    "val": "200",
+    "dmg": "many",
+    "pct": 45,
+    "pct2": 45
+   },
+   "expect": {
+    "n.state": "half",
+    "n.pay": 100
+   }
+  },
+  {
+   "name": "500 measured 12.2 x 6.6 = 80.52, needs 80: full",
+   "in": {
+    "val": "500",
+    "dmg": "part",
+    "len": 12.2,
+    "wid": 6.6
+   },
+   "expect": {
+    "n.state": "full",
+    "n.area": 80.52
+   }
+  },
+  {
+   "name": "500 measured 12.1 x 6.6 = 79.86: half",
+   "in": {
+    "val": "500",
+    "dmg": "part",
+    "len": 12.1,
+    "wid": 6.6
+   },
+   "expect": {
+    "n.state": "half",
+    "n.area": 79.86
+   }
+  },
+  {
+   "name": "500 measured 6.0 x 6.6 = 39.6, needs 40: nothing",
+   "in": {
+    "val": "500",
+    "dmg": "part",
+    "len": 6,
+    "wid": 6.6
+   },
+   "expect": {
+    "n.state": "none",
+    "n.area": 39.6
+   }
+  },
+  {
+   "name": "Measured bigger than the note",
+   "in": {
+    "val": "500",
+    "dmg": "part",
+    "len": 20,
+    "wid": 6.6
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Torn in two, both halves: full",
+   "in": {
+    "val": "500",
+    "dmg": "two"
+   },
+   "expect": {
+    "n.state": "full",
+    "n.pay": 500,
+    "n.how": "counter"
+   }
+  },
+  {
+   "name": "Dirty, 10 x 500 = 5,000: counter",
+   "in": {
+    "val": "500",
+    "dmg": "dirty",
+    "cnt": 10
+   },
+   "expect": {
+    "n.pay": 5000,
+    "n.how": "counter"
+   }
+  },
+  {
+   "name": "Dirty, 11 x 500: receipt",
+   "in": {
+    "val": "500",
+    "dmg": "dirty",
+    "cnt": 11
+   },
+   "expect": {
+    "n.pay": 5500,
+    "n.how": "receipt"
+   }
+  },
+  {
+   "name": "Dirty, 20 x 10: counter",
+   "in": {
+    "val": "10",
+    "dmg": "dirty",
+    "cnt": 20
+   },
+   "expect": {
+    "n.how": "counter"
+   }
+  },
+  {
+   "name": "Dirty, 21 x 10: receipt",
+   "in": {
+    "val": "10",
+    "dmg": "dirty",
+    "cnt": 21
+   },
+   "expect": {
+    "n.how": "receipt"
+   }
+  },
+  {
+   "name": "Torn, 10 x 100: counter",
+   "in": {
+    "val": "100n",
+    "dmg": "part",
+    "pct": 90,
+    "cnt": 10
+   },
+   "expect": {
+    "n.pay": 1000,
+    "n.how": "counter"
+   }
+  },
+  {
+   "name": "Torn, 11 x 100: receipt",
+   "in": {
+    "val": "100n",
+    "dmg": "part",
+    "pct": 90,
+    "cnt": 11
+   },
+   "expect": {
+    "n.pay": 1100,
+    "n.how": "receipt"
+   }
+  },
+  {
+   "name": "Washed, whole",
+   "in": {
+    "val": "200",
+    "dmg": "wash"
+   },
+   "expect": {
+    "n.state": "full",
+    "n.pay": 200
+   }
+  },
+  {
+   "name": "Burnt: RBI office, no amount",
+   "in": {
+    "val": "500",
+    "dmg": "burnt"
+   },
+   "expect": {
+    "n.state": "rbi",
+    "n.pay": null,
+    "n.place": "rbi"
+   }
+  },
+  {
+   "name": "Political message",
+   "in": {
+    "val": "100",
+    "dmg": "msg"
+   },
+   "expect": {
+    "n.state": "none",
+    "n.pay": 0
+   }
+  },
+  {
+   "name": "Old 500",
+   "in": {
+    "val": "old"
+   },
+   "expect": {
+    "n.state": "dead",
+    "n.pay": 0
+   }
+  },
+  {
+   "name": "2000: RBI office only",
+   "in": {
+    "val": "2000",
+    "dmg": "dirty"
+   },
+   "expect": {
+    "n.state": "full",
+    "n.pay": 2000,
+    "n.place": "rbi",
+    "n.how": ""
+   }
+  },
+  {
+   "name": "Half a note count",
+   "in": {
+    "val": "500",
+    "dmg": "dirty",
+    "cnt": 1.5
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

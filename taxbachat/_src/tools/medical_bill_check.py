@@ -107,7 +107,11 @@ def tools(ui):
         out_title="Your medical bills",
         next=[("employer-school-perk-calculator", "Your child at your employer's school? The perk", "en"),
               ("household-perks-perquisite-calculator", "Staff, utilities, club or card your employer pays", "en"),
-              ("employer-perks-tax-checker", "Gifts, loans, meals and phone bills from your employer")],
+              ("employer-perks-tax-checker", "Gifts, loans, meals and phone bills from your employer"),
+              # ---- BEGIN round-74 health-deduction-proof-checker, serious-illness-prescription-checker
+              ("health-deduction-proof-checker", "Health costs you paid yourself: does each one count?", "en"),
+              ("serious-illness-prescription-checker", "Listed serious illness? Which specialist must prescribe", "en")],
+              # ---- END round-74 health-deduction-proof-checker, serious-illness-prescription-checker
         assume=f"Tax year {ui.TAX_YEAR}, a resident employee, amounts for one year. The extra tax is your tax with and "
                "without the taxable bills, from the site's tax engine, with the standard deduction and cess. Your "
                "employer's payroll decides how each bill is reported on Form 16.",

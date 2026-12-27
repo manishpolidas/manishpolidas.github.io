@@ -1,0 +1,22 @@
+{
+ "page": "serious-illness-prescription-checker/",
+ "fn": "serious-illness-prescription-checker",
+ "cases": [
+  {"name": "Nothing chosen", "in": {}, "expect": {"empty": true, "emptySub": "~Choose the illness"}},
+  {"name": "Example: parent 68, cancer, D.M. oncologist, 1,50,000 paid, 50,000 back: lower of paid and 1,00,000, less 50,000 = 50,000 (bills first would be 1,00,000). 30% x 1.04 x 50,000 = 15,600",
+   "in": {"ill": "canc", "rel": "pa", "dep": "1", "page": "68", "hosp": "pvt", "deg": "onc", "spend": "150000", "ins": "50000", "res": "1", "inc": "1500000", "age": "40"},
+   "expect": {"n.valid": 1, "n.ded": 50000, "n.other": 100000, "n.saved": 15600, "notes": "~after the limit"}},
+  {"name": "Under 60, kidney failure, M.Ch. urologist, 30,000 paid, nothing back", "in": {"ill": "ckd", "rel": "me", "page": "45", "deg": "uro", "spend": "30000"}, "expect": {"n.valid": 1, "n.lim": 40000, "n.ded": 30000}},
+  {"name": "Insurance and employer together pass the limit: nothing left", "in": {"ill": "thal", "rel": "ch", "page": "9", "deg": "hae", "spend": "200000", "ins": "30000", "emp": "20000"}, "expect": {"n.valid": 1, "n.ded": 0}},
+  {"name": "Dementia certified at 35%: fails; at 40%: passes", "in": {"ill": "dem", "rel": "pa", "page": "72", "deg": "neu", "pct": "35", "spend": "50000"}, "expect": {"n.valid": 0, "n.ded": 0, "verdict": "~Not allowed"}},
+  {"name": "Dementia certified at exactly 40%", "in": {"ill": "dem", "rel": "pa", "page": "72", "deg": "neu", "pct": "40", "spend": "50000"}, "expect": {"n.valid": 1, "n.ded": 50000}},
+  {"name": "Medicine specialist, private hospital, cancer: not on the list", "in": {"ill": "canc", "rel": "me", "page": "50", "hosp": "pvt", "deg": "med", "spend": "60000"}, "expect": {"n.valid": 0, "n.ded": 0, "n.could": 40000, "verdict": "~an oncologist"}},
+  {"name": "Medicine specialist at a government hospital, not full-time: fails", "in": {"ill": "canc", "rel": "me", "page": "50", "hosp": "govt", "deg": "med", "spend": "60000"}, "expect": {"n.valid": 0}},
+  {"name": "Full-time medicine specialist at a government hospital: rule 62(3)", "in": {"ill": "canc", "rel": "me", "page": "50", "hosp": "govt", "deg": "med", "full": true, "spend": "60000"}, "expect": {"n.valid": 1, "n.ded": 40000}},
+  {"name": "AIDS: medicine specialist at any hospital", "in": {"ill": "aids", "rel": "me", "page": "50", "deg": "med", "spend": "10000"}, "expect": {"n.valid": 1, "n.ded": 10000}},
+  {"name": "Equal degree passes, with a step to confirm it", "in": {"ill": "park", "rel": "me", "page": "61", "pct": "60", "deg": "eq", "spend": "90000"}, "expect": {"n.valid": 1, "n.ded": 90000, "next": "~recognised as equal"}},
+  {"name": "No prescription yet: who to see", "in": {"ill": "ckd", "rel": "me", "page": "50", "deg": "none", "spend": "60000"}, "expect": {"n.valid": 0, "n.could": 40000, "verdict": "~nephrologist"}},
+  {"name": "Non-resident, and a relative who does not depend on you", "in": {"ill": "canc", "rel": "pa", "dep": "0", "res": "0", "page": "70", "deg": "onc", "spend": "60000"}, "expect": {"n.valid": 0, "n.ded": 0, "sub": "~resident"}},
+  {"name": "Illness not on the list", "in": {"ill": "other", "spend": "60000"}, "expect": {"n.listed": 0, "n.ded": 0, "verdict": "~Not a listed illness"}}
+ ]
+}

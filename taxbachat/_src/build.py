@@ -2124,6 +2124,12 @@ GUIDE_CALC_SKIP.pop("minor-child-with-disability", None)
 GUIDE_RELATED.pop("minor-child-with-disability", None)
 GUIDE_CALC.update({"minor-child-with-disability": ("minor-disabled-or-talent-income-checker", "whose income it is, and the tax")})
 # ---- END round-74 minor-disabled-or-talent-income-checker
+# ---- BEGIN round-74 health-deduction-proof-checker (GUIDE_CALC additions: section 126 of the 2025 Act, old 80D)
+GUIDE_CALC.update({
+    "preventive-health-check-up": ("health-deduction-proof-checker", "whether your check-up and other health payments count"),
+    "medical-bills-of-an-uninsured-senior": ("health-deduction-proof-checker", "whether a senior's medical bills count"),
+})
+# ---- END round-74 health-deduction-proof-checker
 
 
 def guide_calc(b):

@@ -1,0 +1,19 @@
+{
+ "page": "securities-capital-to-firm-or-llp/",
+ "fn": "securities-capital-to-firm-or-llp",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the date"}},
+  {"name": "Example: 30L - 8L = 22L x 13% = 2,86,000; at market 32L = 4,16,000", "in": {"kind": "un", "pdate": "2020-05-10", "pcost": 800000, "sdate": "2026-07-15", "book": 3000000, "mkt": 4000000, "salary": 1500000, "res": "res", "regime": "new"}, "expect": {"n.gain": 2200000, "n.tax": 286000, "n.taxMkt": 416000, "n.how": "flat", "hint": "~below market value"}},
+  {"name": "Recorded at cost: no gain", "in": {"kind": "un", "pdate": "2020-05-10", "pcost": 800000, "sdate": "2026-07-15", "book": 800000, "mkt": 4000000, "salary": 1500000, "res": "res", "regime": "new"}, "expect": {"n.gain": 0, "n.tax": 0, "verdict": "~No tax"}},
+  {"name": "Unlisted, 24 months to the day: short-term, slab", "in": {"kind": "un", "pdate": "2024-07-15", "pcost": 800000, "sdate": "2026-07-15", "book": 3000000, "mkt": 4000000, "salary": 1500000, "res": "res", "regime": "new"}, "expect": {"n.lt": 0, "n.how": "slab"}},
+  {"name": "Listed, over 12 months: 12.5% on all of it, no yearly tax-free amount", "in": {"kind": "ls", "pdate": "2025-07-14", "pcost": 800000, "sdate": "2026-07-15", "book": 3000000, "mkt": 4000000, "salary": 1500000, "res": "res", "regime": "new"}, "expect": {"n.lt": 1, "n.tax": 286000, "notes": "~off the exchange"}},
+  {"name": "Land bought 2012-13 for 40L, book 1 crore: indexed 76.8L, gain 23.2L x 20.8% = 4,82,560", "in": {"kind": "prop", "pdate": "2012-05-15", "pcost": 4000000, "sdate": "2026-07-15", "book": 10000000, "mkt": "", "salary": 1500000, "res": "res", "regime": "new"}, "expect": {"n.gain": 2320000, "n.tax": 482560, "n.how": "idx", "notes": "~Indexation"}},
+  {"name": "Land bought after 23 July 2024: short-term under 24 months", "in": {"kind": "prop", "pdate": "2024-08-01", "pcost": 800000, "sdate": "2026-07-15", "book": 3000000, "mkt": 4000000, "salary": 1500000, "res": "res", "regime": "new"}, "expect": {"n.how": "slab", "n.gain": 2200000}},
+  {"name": "Land with a 2001 value of 10L held to the stamp value 8L", "in": {"kind": "prop", "pdate": "1995-05-15", "pcost": 100000, "sdate": "2026-07-15", "book": 3000000, "mkt": 4000000, "salary": 1500000, "res": "res", "regime": "new", "fmv01": 1000000, "stamp01": 800000}, "expect": {"n.cost": 800000, "notes": "~1 April 2001"}},
+  {"name": "Gold from 1995, 2001 value 5L: 30L - 5L", "in": {"kind": "oth", "pdate": "1995-05-15", "pcost": 100000, "sdate": "2026-07-15", "book": 3000000, "mkt": 4000000, "salary": 1500000, "res": "res", "regime": "new", "fmv01": 500000}, "expect": {"n.cost": 500000, "n.gain": 2500000, "n.tax": 325000}},
+  {"name": "Loss", "in": {"kind": "un", "pdate": "2020-05-10", "pcost": 800000, "sdate": "2026-07-15", "book": 500000, "mkt": 4000000, "salary": 1500000, "res": "res", "regime": "new"}, "expect": {"n.gain": -300000, "n.tax": 0, "notes": "~profits or gains"}},
+  {"name": "Recorded above market", "in": {"kind": "un", "pdate": "2020-05-10", "pcost": 800000, "sdate": "2026-07-15", "book": 4500000, "mkt": 4000000, "salary": 1500000, "res": "res", "regime": "new"}, "expect": {"hint": "~above market value"}},
+  {"name": "Dates the wrong way round", "in": {"kind": "un", "pdate": "2026-08-01", "pcost": 800000, "sdate": "2026-07-15", "book": 3000000, "mkt": 4000000, "salary": 1500000, "res": "res", "regime": "new"}, "expect": {"empty": true, "emptySub": "~after the date"}}
+ ]
+}

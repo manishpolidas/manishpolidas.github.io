@@ -131,7 +131,8 @@ def tools(ui):
                 ("Is my data sent anywhere?", "No. What you type stays in your browser; nothing is uploaded."),
             ])),
         ],
-        next=[("gift-tax-calculator", "Other gifts: money, jewellery, property"),
+        next=[("unquoted-share-sale-value-floor", "Selling them below this value? The seller’s and buyer’s tax", "en"),  # round-79 unquoted-share-sale-value-floor
+              ("gift-tax-calculator", "Other gifts: money, jewellery, property"),
               ("share-capital-gains-calculator", "Tax when you later sell shares"),
               ("income-heads-finder", "Which head of income is it?")],
         sources=[ACT, RULES], verified=VERIFIED,

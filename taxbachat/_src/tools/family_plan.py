@@ -125,7 +125,7 @@ def _child(ui):
               + seg("p2reg", "Parent 2’s regime", [("new", "New"), ("old", "Old")])
               + sel("whose", "Whose return takes it", [("auto", "The parent with the higher income"), ("p1", "Parent 1, who maintains the child"),
                                                          ("p2", "Parent 2, who maintains the child")],
-                    "Choose a parent only if the parents are divorced or separated", pick="auto"))
+                    "Choose a parent only if the marriage has ended. Married but living apart: keep the higher income", pick="auto"))
         + ui.fs("The child’s income this year",
                 fld("kids", "Children with such income", "The exemption is per child", "1", val="1")
                 + fld("c_int", "Interest", "Bank, post office and company deposits in the child’s name", "0")

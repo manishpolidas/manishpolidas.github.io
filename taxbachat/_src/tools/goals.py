@@ -336,7 +336,8 @@ def _goal(ui):
         out_title="Your goal",
         next=[("emergency-fund-calculator", "Build an emergency fund first"),
               ("retirement-corpus-calculator", "Retirement corpus you need"),
-              ("atal-pension-yojana-calculator", "Atal Pension Yojana: contribution for a fixed pension")],  # seo-fix orphan
+              ("atal-pension-yojana-calculator", "Atal Pension Yojana: contribution for a fixed pension"),  # seo-fix orphan
+              ("household-budget-planner", "Find the money in your monthly budget", "en")],  # round-84 household-budget-planner
         who=["parent", "salaried", "inv"],
     )
 
@@ -472,6 +473,9 @@ def _emergency(ui):
         sources=[SRC_ACT, SRC_TDS, SRC_AMFI, SRC_DICGC, SRC_ITD],
         verified=VERIFIED,
         out_title="Your emergency fund",
+        next=[("household-budget-planner", "Plan the monthly budget: find what you can set aside", "en"),  # round-84 household-budget-planner
+              ("fd-break-or-loan-calculator", "Money stuck in an FD? Break it or take a loan", "en"),  # round-84 fd-break-or-loan-calculator
+              ("goal-savings-calculator", "What to save each month for a goal")],
         who=["salaried", "biz", "parent"],
     )
 

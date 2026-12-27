@@ -3534,6 +3534,22 @@ Q("split-rent-flatmates", "money", "How do we split rent and bills between flatm
   alt=["split rent with roommates", "split bills with flatmates", "who owes whom flat expenses", "divide rent by room size", "settle up shared expenses"],
   kw="split divide share rent bills flatmates roommates room size days settle owe expenses", s=["itd"], ck="2026-12-27")
 # ---- END round-84 flat-area-price-comparer, rent-split-and-shared-expense-calculator
+# ---- BEGIN round-84 household-budget-planner, fd-break-or-loan-calculator
+Q("household-budget", "misc", "My salary finishes before the month ends. How do I make a household budget?",
+  "Write down what comes home, then sort what goes out into needs (rent, EMIs, food, fees), wants (eating out, shopping) and saving. What is left, or "
+  "short, tells you how much to change. The planner does the sum, warns you if fixed costs pass a mark you set, and gives you a plan to print. Your "
+  "figures stay in your browser.",
+  tl=["household-budget-planner", "emergency-fund-calculator"],
+  alt=["salary khatam ho jaata hai", "monthly budget planner", "ghar ka budget kaise banaye", "50 30 20 budget", "where does my salary go"],
+  kw="budget household monthly expenses needs wants kharcha surplus shortfall plan", s=["rbi"], ck="2026-12-27")
+Q("fd-break-or-loan", "misc", "Should I break my FD or take a loan against it?",
+  "Compare two costs up to the day you can put the money back. Breaking costs the penalty and the interest you give up. A loan costs its interest and "
+  "any fee, while the FD carries on. A loan often costs less for a short need, and breaking for a longer one. Ask your bank for its penalty and loan "
+  "rate, and enter them in the calculator.",
+  tl=["fd-break-or-loan-calculator", "fd-rd-calculator"],
+  alt=["break fd or loan", "premature withdrawal of fd penalty", "loan against fd or break fd", "fd todna chahiye ya loan", "overdraft against fixed deposit"],
+  kw="fd fixed deposit break premature penalty loan against overdraft ppf loan policy loan", s=["rbi"], ck="2026-12-27")
+# ---- END round-84 household-budget-planner, fd-break-or-loan-calculator
 
 def _curly(x):
     if isinstance(x, str):

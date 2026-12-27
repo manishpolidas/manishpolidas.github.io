@@ -1816,6 +1816,8 @@
   {"name": "Round-84 debt-payoff-planner: Reach", "eval": "TLR(\"which loan should i close first\",\"which-loan-first\",\"debt-payoff-planner\")"},
   {"name": "Round-84 monthly-interest-rate-converter: Reach", "eval": "TLR(\"2 rupees interest per month\",\"monthly-interest-meaning\",\"monthly-interest-rate-converter\")"},
   {"name": "Round-84 flat-area-price-comparer: Reach", "eval": "TLR(\"carpet area vs super built up area\",\"flat-carpet-price\",\"flat-area-price-comparer\")"},
-  {"name": "Round-84 rent-split-and-shared-expense-calculator: Reach", "eval": "TLR(\"split rent with roommates\",\"split-rent-flatmates\",\"rent-split-and-shared-expense-calculator\")"}
+  {"name": "Round-84 rent-split-and-shared-expense-calculator: Reach", "eval": "TLR(\"split rent with roommates\",\"split-rent-flatmates\",\"rent-split-and-shared-expense-calculator\")"},
+  {"name": "Round-84 household-budget-planner: Reach", "eval": "TLR(\"salary khatam ho jaata hai\",\"household-budget\",\"household-budget-planner\")"},
+  {"name": "Round-84 fd-break-or-loan-calculator: Reach", "eval": "TLR(\"loan against fd or break fd\",\"fd-break-or-loan\",\"fd-break-or-loan-calculator\")"}
  ]
 }

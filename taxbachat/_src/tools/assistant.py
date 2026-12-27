@@ -3061,6 +3061,21 @@ Q("appeal-grounds", "filing", "How do I write the grounds for a first income tax
   alt=["grounds of appeal income tax", "statement of facts for appeal", "draft income tax appeal", "documents for income tax appeal"],
   kw="grounds appeal statement of facts draft enclosures cit appeals form 99 form 35 write", s=["itd"], ck="2026-12-27")
 # ---- END round-81 appeal-additional-evidence-checker, appeal-grounds-organiser
+# ---- BEGIN round-82 transfer-pricing-applicability-checker, safe-harbour-it-services-checker (sections 162 to 172 of the 2025 Act; rules 84 to 91)
+Q("tp-applies", "business", "I bill my foreign parent company. Do transfer pricing rules apply to me?",
+  "Usually yes. If one of you is non-resident and you are linked in a way the law lists, such as 26% of the votes, you need an accountant’s report in "
+  "Form 48 (section 172 of the Income-tax Act, 2025, old 92E). It has no minimum value. The full price records start when the year’s dealings are above "
+  "₹1 crore. A late report costs a fee of ₹50,000 or ₹1,00,000.",
+  tl=["transfer-pricing-applicability-checker", "safe-harbour-it-services-checker"],
+  alt=["transfer pricing applicability", "form 3ceb required", "form 48 accountant report", "invoice to foreign parent company tax", "associated enterprise test"],
+  kw="transfer pricing associated enterprise foreign parent related party form 48 3ceb 92e 172 arm length report", s=["itd"], ck="2026-12-27")
+Q("safe-harbour-it", "business", "What margin does the safe harbour need for software or BPO work?",
+  "At least 15.5% of cost, for software, back-office and similar work done for your own group abroad at low risk (rule 89 of the Income-tax Rules, 2026, as "
+  "first notified). You opt in with Form 49 by the return date, and it runs for five tax years. The accountant’s report and records are still needed.",
+  tl=["safe-harbour-it-services-checker", "transfer-pricing-applicability-checker"],
+  alt=["safe harbour margin", "safe harbour rules it services", "15.5 percent safe harbour", "form 49 safe harbour", "cost plus margin captive unit"],
+  kw="safe harbour margin 15.5 software bpo ites kpo captive group foreign cost plus form 49 3cefa", s=["itd"], ck="2026-12-27")
+# ---- END round-82 transfer-pricing-applicability-checker, safe-harbour-it-services-checker
 
 def _curly(x):
     if isinstance(x, str):

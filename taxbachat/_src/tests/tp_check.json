@@ -1,0 +1,24 @@
+{
+ "page": "transfer-pricing-applicability-checker/",
+ "fn": "transfer-pricing-applicability-checker",
+ "today": "2027-01-15",
+ "cases": [
+  {"name": "Nothing chosen", "in": {}, "expect": {"empty": true, "emptySub": "~Choose how you are linked"}},
+  {"name": "No value", "in": {"rel": "p26", "pl": "yes", "kind": "svc"}, "expect": {"empty": true, "emptySub": "~Enter the total value"}},
+  {"name": "No link", "in": {"rel": "none"}, "expect": {"n.state": "no", "n.report": 0}},
+  {"name": "Under the lines: check", "in": {"rel": "low"}, "expect": {"n.state": "check"}},
+  {"name": "Foreign parent, ₹1.8 crore: report and records, 2% is ₹3.6 lakh", "in": {"rel": "p26", "pl": "yes", "kind": "svc", "amt": 18000000}, "expect": {"n.state": "yes", "n.report": 1, "n.records": 1, "n.pen": 360000, "n.file": "A"}},
+  {"name": "Exactly ₹1 crore: report only", "in": {"rel": "p26", "pl": "yes", "kind": "svc", "amt": 10000000}, "expect": {"n.report": 1, "n.records": 0, "n.pen": 200000}},
+  {"name": "One rupee over: records too", "in": {"rel": "p26", "pl": "yes", "kind": "svc", "amt": 10000001}, "expect": {"n.records": 1}},
+  {"name": "A small deal still needs the report", "in": {"rel": "p26", "pl": "yes", "kind": "svc", "amt": 50000}, "expect": {"n.report": 1, "n.records": 0, "n.pen": 1000}},
+  {"name": "Large group, above ₹50 crore: full group file", "in": {"rel": "p26", "pl": "yes", "kind": "svc", "amt": 600000000, "grp": "b"}, "expect": {"n.file": "AB"}},
+  {"name": "Large group, exactly ₹50 crore: Part A", "in": {"rel": "p26", "pl": "yes", "kind": "svc", "amt": 500000000, "grp": "b"}, "expect": {"n.file": "A"}},
+  {"name": "Large group, know-how above ₹10 crore", "in": {"rel": "p26", "pl": "yes", "kind": "ip", "amt": 150000000, "grp": "b"}, "expect": {"n.file": "AB"}},
+  {"name": "Know-how above the total", "in": {"rel": "p26", "pl": "yes", "kind": "svc", "amt": 1000000, "ip": 2000000}, "expect": {"empty": true}},
+  {"name": "Outside client, terms settled with the group", "in": {"rel": "deem", "pl": "yes", "kind": "svc", "amt": 4000000}, "expect": {"n.state": "yes", "n.report": 1}},
+  {"name": "Outside client, all resident", "in": {"rel": "deem", "pl": "no"}, "expect": {"n.state": "no"}},
+  {"name": "Two residents, ordinary dealings", "in": {"rel": "s26", "pl": "no", "dk": "none"}, "expect": {"n.state": "no", "notes": "~Section 36"}},
+  {"name": "Tax holiday, exactly ₹20 crore: outside", "in": {"rel": "s26", "pl": "no", "dk": "hol", "amt": 200000000}, "expect": {"n.state": "no"}},
+  {"name": "Tax holiday, above ₹20 crore: report and records", "in": {"rel": "s26", "pl": "no", "dk": "hol", "amt": 210000000}, "expect": {"n.state": "yes", "n.records": 1, "n.pen": 4200000, "n.file": ""}}
+ ]
+}

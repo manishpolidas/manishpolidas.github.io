@@ -69,6 +69,7 @@ def tools(ui):
               ("nri-treaty-paper-pack", "Papers the payee needs for treaty relief", "en"),
               ("tds-not-deducted-expense-disallowance", "Skipped the TDS? What you lose as a deduction", "en"),
               ("wrongly-borne-tds-refund", "Bore the TDS yourself and none was due? Claim it back", "en"),  # round-81 wrongly-borne-tds-refund
+              ("transfer-pricing-applicability-checker", "Is the payee a group company? Check the transfer pricing report", "en"),  # round-82 transfer-pricing-applicability-checker
               ("repatriation-calculator", "Sending your own NRO money? Use this instead")],
         assume=f"For tax year {ui.TAX_YEAR}. You say whether the payment is taxable in India. This page does not decide it.",
         sections=[

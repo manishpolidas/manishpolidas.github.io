@@ -1,0 +1,24 @@
+{
+ "page": "safe-harbour-it-services-checker/",
+ "fn": "safe-harbour-it-services-checker",
+ "today": "2027-01-15",
+ "cases": [
+  {"name": "Nothing chosen", "in": {}, "expect": {"empty": true, "emptySub": "~Choose the work"}},
+  {"name": "No cost", "in": {"svc": "soft", "cl": "yes", "low": "no", "risk": "yes", "rev": 22000000}, "expect": {"empty": true, "emptySub": "~Enter the cost"}},
+  {"name": "10% margin: need 2.31 crore, short 11 lakh, tax 11 lakh x 25% x 1.04", "in": {"svc": "soft", "cl": "yes", "low": "no", "risk": "yes", "rev": 22000000, "cost": 20000000}, "expect": {"n.state": "short", "n.need": 23100000, "n.short": 1100000, "n.tax": 286000, "n.profit": 2000000}},
+  {"name": "Section 200 company: 11 lakh x 22% x 1.10 x 1.04", "in": {"svc": "soft", "cl": "yes", "low": "no", "risk": "yes", "rev": 22000000, "cost": 20000000, "ent": "co200"}, "expect": {"n.tax": 276848}},
+  {"name": "Firm: 11 lakh x 30% x 1.04", "in": {"svc": "soft", "cl": "yes", "low": "no", "risk": "yes", "rev": 22000000, "cost": 20000000, "ent": "firm"}, "expect": {"n.tax": 343200}},
+  {"name": "Crosses ₹1 crore: 1.10 crore x 25% x 1.07 x 1.04 less 99 lakh x 25% x 1.04", "in": {"svc": "soft", "cl": "yes", "low": "no", "risk": "yes", "rev": 22000000, "cost": 20000000, "ti": 9900000}, "expect": {"n.tax": 486200}},
+  {"name": "Exactly 15.5%", "in": {"svc": "soft", "cl": "yes", "low": "no", "risk": "yes", "rev": 11550000, "cost": 10000000}, "expect": {"n.state": "ok", "n.short": 0, "n.tax": 0}},
+  {"name": "One rupee under", "in": {"svc": "soft", "cl": "yes", "low": "no", "risk": "yes", "rev": 11549999, "cost": 10000000}, "expect": {"n.state": "short", "n.short": 1, "verdict": "~short"}},
+  {"name": "Interest of 10 lakh left out of cost: need 2,19,45,000", "in": {"svc": "soft", "cl": "yes", "low": "no", "risk": "yes", "rev": 22000000, "cost": 20000000, "xc": 1000000}, "expect": {"n.state": "ok", "n.need": 21945000}},
+  {"name": "Currency gain of 1 lakh left out of revenue", "in": {"svc": "soft", "cl": "yes", "low": "no", "risk": "yes", "rev": 22000000, "cost": 20000000, "xr": 100000}, "expect": {"n.short": 1200000, "n.profit": 1900000}},
+  {"name": "A loss of 10 lakh: tax on 41 lakh less 10 lakh", "in": {"svc": "soft", "cl": "yes", "low": "no", "risk": "yes", "rev": 19000000, "cost": 20000000}, "expect": {"n.short": 4100000, "n.profit": -1000000, "n.tax": 806000}},
+  {"name": "Shortfall of ₹1 crore or more: money must come in", "in": {"svc": "soft", "cl": "yes", "low": "no", "risk": "yes", "rev": 220000000, "cost": 200000000}, "expect": {"n.short": 11000000, "notes": "~section 170"}},
+  {"name": "Low-tax country", "in": {"svc": "soft", "cl": "yes", "low": "yes", "risk": "yes", "rev": 22000000, "cost": 20000000}, "expect": {"n.state": "no"}},
+  {"name": "Client in India", "in": {"svc": "soft", "cl": "no", "low": "no", "risk": "yes", "rev": 22000000, "cost": 20000000}, "expect": {"n.state": "no"}},
+  {"name": "Bears its own risk", "in": {"svc": "soft", "cl": "yes", "low": "no", "risk": "no", "rev": 22000000, "cost": 20000000}, "expect": {"n.state": "no"}},
+  {"name": "Other work", "in": {"svc": "oth", "cl": "yes", "low": "no", "risk": "yes", "rev": 22000000, "cost": 20000000}, "expect": {"n.state": "no"}},
+  {"name": "Clears, risk not sure", "in": {"svc": "soft", "cl": "yes", "low": "no", "risk": "un", "rev": 24000000, "cost": 20000000}, "expect": {"n.state": "check", "notes": "~bears the risk"}}
+ ]
+}

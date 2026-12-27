@@ -34,7 +34,8 @@ def tools(ui):
     return [dict(
         slug="capital-gain-type-finder",
         group="invest", also=["filing"], order=37,
-        next=[("corporate-action-cost-calculator", "Bonus, rights or demerger shares? Cost and date of each lot"),  # round-64 corporate-action-cost-calculator
+        next=[("capital-gain-advance-tax-catchup", "Sold this year? The advance tax to pay on the gain", "en"),  # round-76 capital-gain-advance-tax-catchup
+              ("corporate-action-cost-calculator", "Bonus, rights or demerger shares? Cost and date of each lot"),  # round-64 corporate-action-cost-calculator
               ("reit-invit-distribution-calculator", "Tax on REIT and InvIT payouts"),  # round-64 reit-invit-distribution-calculator
               ("personal-asset-sale-checker", "Sold a car, jewellery or art? Is it a capital asset?", "en"),  # round-65 personal-asset-sale-checker
               ("tenancy-surrender-compensation-calculator", "Paid to give up a tenancy (pagdi)? Tax on it", "en"),  # round-65 tenancy-surrender-compensation-calculator

@@ -78,6 +78,7 @@ def tools(ui):
         empty="Enter the age and the expected tax to see whether advance tax applies.",
         out_title="Does advance tax apply?",
         next=[("advance-tax-calculator", "Advance tax by date, if it applies"),
+              ("capital-gain-advance-tax-catchup", "Made a capital gain this year? What to pay now", "en"),  # round-76 capital-gain-advance-tax-catchup
               ("senior-75-no-return-check", "75 or older? Check if you can skip the return", "en"),
               ("senior-citizen-tax-calculator", "Senior citizen tax in both regimes")],
         related=["no-advance-tax-for-seniors", "advance-tax"],

@@ -1,0 +1,20 @@
+{
+ "page": "policy-exemption-before-you-buy/",
+ "fn": "policy-exemption-before-you-buy",
+ "cases": [
+  {"name": "Each held policy by its date: 2010 at 18% passes 20%; 2015 at 12% fails 10%; 2015 special at 12% passes 15%; 2002 has no test; no cover entered", "in": {"kind": "trad", "prem": "100000", "sum": "1000000", "exk_1": "trad", "exd_1": "2010-05-01", "exp_1": "18000", "exs_1": "100000", "exk_2": "trad", "exd_2": "2015-05-01", "exp_2": "12000", "exs_2": "100000", "exk_3": "trad", "exd_3": "2015-05-01", "exp_3": "12000", "exs_3": "100000", "exh_3": "yes", "exk_4": "trad", "exd_4": "2002-05-01", "exp_4": "50000", "exs_4": "100000", "exk_5": "trad", "exd_5": "2015-05-01", "exp_5": "12000"}, "expect": {"n.free": 1, "n.used": 0, "n.h1": 1, "n.h2": 0, "n.h3": 1, "n.h4": 1, "n.h5": -1}},
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the yearly premium"}},
+  {"name": "Example: 12% of cover and 5,50,000 in all: both fail. Cover needed 30,00,000; largest premium is the lower of 2,50,000 and 2,50,000", "in": {"kind": "trad", "prem": "300000", "sum": "2500000", "exk_1": "trad", "exd_1": "2024-06-10", "exp_1": "250000", "exs_1": "3000000"}, "expect": {"n.free": 0, "n.h1": 2, "n.minsum": 3000000, "n.maxprem": 250000, "n.room": 250000, "n.total": 550000, "hint": "~already hold"}},
+  {"name": "Exactly 10% and exactly 5,00,000: passes", "in": {"kind": "trad", "prem": "500000", "sum": "5000000"}, "expect": {"n.free": 1, "verdict": "~tax-free"}},
+  {"name": "One rupee over the total", "in": {"kind": "trad", "prem": "500001", "sum": "9000000"}, "expect": {"n.free": 0}},
+  {"name": "Policy issued 31 March 2023 does not use the limit", "in": {"kind": "trad", "prem": "400000", "sum": "4000000", "exk_1": "trad", "exd_1": "2023-03-31", "exp_1": "300000"}, "expect": {"n.free": 1, "n.used": 0}},
+  {"name": "Policy issued 1 April 2023 does", "in": {"kind": "trad", "prem": "400000", "sum": "4000000", "exk_1": "trad", "exd_1": "2023-04-01", "exp_1": "300000"}, "expect": {"n.free": 0, "n.used": 300000}},
+  {"name": "ULIP: 2.5 lakh limit, one from 2021 counts, the traditional policy does not", "in": {"kind": "ulip", "prem": "150000", "sum": "1500000", "exk_1": "ulip", "exd_1": "2021-02-01", "exp_1": "100000", "exk_2": "trad", "exd_2": "2024-01-01", "exp_2": "400000"}, "expect": {"n.free": 1, "n.used": 100000, "n.room": 150000}},
+  {"name": "Disability: 15%", "in": {"kind": "trad", "prem": "150000", "sum": "1000000", "health": "yes"}, "expect": {"n.free": 1, "n.minsum": 1000000}},
+  {"name": "GIFT City: no total limit, the 10% test stays", "in": {"kind": "trad", "prem": "900000", "sum": "9000000", "ifsc": true}, "expect": {"n.free": 1}},
+  {"name": "GIFT City with thin cover", "in": {"kind": "trad", "prem": "900000", "sum": "8000000", "ifsc": true}, "expect": {"n.free": 0, "n.minsum": 9000000}},
+  {"name": "No sum assured yet", "in": {"kind": "trad", "prem": "100000"}, "expect": {"n.free": -1, "n.minsum": 1000000}},
+  {"name": "Tax if it fails: 80 lakh - 60 lakh = 20 lakh on top of 10 lakh, new regime: 30 lakh gives 4,80,000 + 4% = 4,99,200, 10 lakh gives nil", "in": {"kind": "trad", "prem": "600000", "sum": "6000000", "mat": "8000000", "yrs": "10", "inc": "1000000", "age": "40", "reg": "new"}, "expect": {"n.free": 0, "n.gain": 2000000, "n.extra": 499200}},
+  {"name": "Premiums claimed as a deduction are not taken off: 15 lakh more", "in": {"kind": "trad", "prem": "600000", "sum": "6000000", "mat": "8000000", "yrs": "10", "claimed": "1500000", "inc": "1000000", "age": "40"}, "expect": {"n.gain": 3500000}}
+ ]
+}

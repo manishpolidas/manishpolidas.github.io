@@ -3757,6 +3757,22 @@ Q("offer-money-left", "salary", "Which job offer leaves more money after rent an
   alt=["bengaluru 18 lpa vs indore 14 lpa", "notice period buyout new employer", "joining bonus clawback", "salary compare after rent"],
   kw="offer city rent commute travel notice buyout clawback joining bonus pay back money left", s=["itd"], ck="2026-12-27")
 # ---- END round-87 in-hand-salary-calculator, compare-job-offers
+# ---- BEGIN round-88 life-insurance-cover-calculator (current policies), sip-calculator (pause)
+Q("policies-against-term", "misc", "Is the life cover in my endowment policies enough, or do I need a term plan?",
+  "Add up the sum assured on your policies and set it against what your family would need. The calculator shows the cover still missing, and the yearly "
+  "premium for each ₹1 lakh of cover on each policy next to a term plan quote you enter. An endowment premium also pays for savings that come back at "
+  "maturity, so the two prices do not buy the same thing.",
+  tl=["life-insurance-cover-calculator", "insurance-surrender-or-continue-calculator"],
+  alt=["compare term plan with my endowment policy", "term plan vs endowment policy", "premium per lakh of cover", "is my lic cover enough", "lic ka cover kaafi hai kya"],
+  kw="compare term endowment lic policies cover gap premium per lakh sum assured enough", s=["itd"], ck="2026-12-27")
+Q("sip-pause", "invest", "What happens if I stop or skip my SIP for a year?",
+  "The units you already hold stay invested. You lose the instalments you skip and the growth they would have earned by the end, so an early pause costs "
+  "more than a late one. The calculator shows the difference at a return you assume, before and after tax and in today’s money. Ask your fund house or "
+  "platform how long a pause it allows.",
+  tl=["sip-calculator", "household-budget-planner"],
+  alt=["pause sip for a year", "stop sip for some months", "skip sip instalment loss", "sip band karne se kya hoga", "sip rok du to kitna nuksan"],
+  kw="sip pause stop skip miss instalment year months loss difference", s=["itd"], ck="2026-12-27")
+# ---- END round-88 life-insurance-cover-calculator (current policies), sip-calculator (pause)
 
 def _curly(x):
     if isinstance(x, str):

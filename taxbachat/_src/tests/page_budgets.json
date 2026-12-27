@@ -1,12 +1,12 @@
 {
  "files": {
   "ask/index.html": {
-   "raw": 476160,
-   "gz": 148480
+   "raw": 485376,
+   "gz": 151552
   },
   "calculators/index.html": {
-   "raw": 398336,
-   "gz": 113664
+   "raw": 406528,
+   "gz": 115712
   },
   "index.html": {
    "raw": 366592,
@@ -17,8 +17,8 @@
    "gz": 56320
   },
   "whats-new/index.html": {
-   "raw": 157696,
-   "gz": 46080
+   "raw": 160768,
+   "gz": 47104
   },
   "hi/income-heads-finder/index.html": {
    "raw": 142336,
@@ -302,13 +302,13 @@
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 752640,
-   "gz": 239616,
+   "raw": 761856,
+   "gz": 242688,
    "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
   },
   "calculators/": {
-   "raw": 460800,
-   "gz": 135168,
+   "raw": 470016,
+   "gz": 137216,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
   "hi/additional-depreciation-on-new-machinery/": {
@@ -1157,8 +1157,8 @@
    "why": "every break with an amount (tb-data b, about 65 KB) and the search list (about 53 KB); the plan is worked out in the browser"
   },
   "whats-new/": {
-   "raw": 214016,
-   "gz": 65536,
+   "raw": 217088,
+   "gz": 66560,
    "why": "set by --update: say why this page is heavier than its class"
   }
  },

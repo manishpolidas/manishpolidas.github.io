@@ -1,0 +1,165 @@
+{
+ "page": "hra-proof-reconciler/",
+ "fn": "hra-proof-reconciler",
+ "tol": 0.01,
+ "cases": [
+  {
+   "name": "Example: Apr, May, Jun, Sep debited in full by name; Aug half (12000); 7 months unmatched; rent counted 11 x 24000 + 12000 = 276000 > 1 lakh so PAN needed",
+   "in": {
+    "rent": 24000,
+    "from": "2026-04",
+    "to": "2027-03",
+    "kw": "RAVI KUMAR",
+    "pay": "mix",
+    "pan": "have",
+    "rcpt": "pick",
+    "csv": "Txn Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance\n02/04/2026,NEFT-ACME TECH PVT LTD-SALARY APR,N123,,96412.00,118402.00\n05/04/2026,UPI-RAVI KUMAR-RENT APR,U01,24000.00,,94402.00\n04/05/2026,UPI-RAVI KUMAR-RENT MAY,U02,24000.00,,70402.00\n12/05/2026,ATM WDL MG ROAD,A11,8000.00,,62402.00\n06/06/2026,UPI-RAVI KUMAR-RENT JUN,U03,24000.00,,38402.00\n05/08/2026,UPI-RAVI KUMAR-RENT AUG,U05,12000.00,,26402.00\n03/09/2026,UPI-RAVI KUMAR-RENT SEP,U06,24000.00,,2402.00",
+    "mo": "",
+    "rm": ""
+   },
+   "expect": {
+    "n.months": 12,
+    "n.bank": 4,
+    "n.short": 1,
+    "n.nomatch": 7,
+    "n.paidBank": 108000,
+    "n.rentYear": 276000,
+    "n.needPan": 1,
+    "n.rcpt": 0,
+    "n.norcpt": 12,
+    "n.tds": 0,
+    "verdict": "~4 of 12"
+   }
+  },
+  {
+   "name": "Reader marks Jul cash, Oct not paid, Aug rest paid in cash; receipts for Apr and Jul",
+   "in": {
+    "rent": 24000,
+    "from": "2026-04",
+    "to": "2027-03",
+    "kw": "RAVI KUMAR",
+    "pay": "mix",
+    "pan": "have",
+    "rcpt": "pick",
+    "csv": "Txn Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance\n02/04/2026,NEFT-ACME TECH PVT LTD-SALARY APR,N123,,96412.00,118402.00\n05/04/2026,UPI-RAVI KUMAR-RENT APR,U01,24000.00,,94402.00\n04/05/2026,UPI-RAVI KUMAR-RENT MAY,U02,24000.00,,70402.00\n12/05/2026,ATM WDL MG ROAD,A11,8000.00,,62402.00\n06/06/2026,UPI-RAVI KUMAR-RENT JUN,U03,24000.00,,38402.00\n05/08/2026,UPI-RAVI KUMAR-RENT AUG,U05,12000.00,,26402.00\n03/09/2026,UPI-RAVI KUMAR-RENT SEP,U06,24000.00,,2402.00",
+    "mo": "2026-07:cash,2026-10:none,2026-08:cash",
+    "rm": "2026-04:1,2026-07:1"
+   },
+   "expect": {
+    "n.bank": 4,
+    "n.short": 1,
+    "n.cash": 1,
+    "n.notpaid": 1,
+    "n.nomatch": 5,
+    "n.rentYear": 264000,
+    "n.rcpt": 2,
+    "n.norcpt": 9,
+    "verdict": "~4 of 11"
+   }
+  },
+  {
+   "name": "Amount only, no name: the 12000 part payment is not matched; Apr to Jun only rented",
+   "in": {
+    "rent": 24000,
+    "from": "2026-04",
+    "to": "2026-06",
+    "kw": "",
+    "pay": "mix",
+    "pan": "have",
+    "rcpt": "all",
+    "csv": "Txn Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance\n02/04/2026,NEFT-ACME TECH PVT LTD-SALARY APR,N123,,96412.00,118402.00\n05/04/2026,UPI-RAVI KUMAR-RENT APR,U01,24000.00,,94402.00\n04/05/2026,UPI-RAVI KUMAR-RENT MAY,U02,24000.00,,70402.00\n12/05/2026,ATM WDL MG ROAD,A11,8000.00,,62402.00\n06/06/2026,UPI-RAVI KUMAR-RENT JUN,U03,24000.00,,38402.00\n05/08/2026,UPI-RAVI KUMAR-RENT AUG,U05,12000.00,,26402.00\n03/09/2026,UPI-RAVI KUMAR-RENT SEP,U06,24000.00,,2402.00",
+    "mo": "",
+    "rm": ""
+   },
+   "expect": {
+    "n.months": 3,
+    "n.bank": 3,
+    "n.nomatch": 0,
+    "n.rentYear": 72000,
+    "n.needPan": 0,
+    "n.rcpt": 3
+   }
+  },
+  {
+   "name": "Rent paid in advance on the 28th: each month matched in pass 1 or 2",
+   "in": {
+    "rent": 30000,
+    "from": "2026-04",
+    "to": "2026-06",
+    "kw": "",
+    "pay": "mix",
+    "pan": "have",
+    "rcpt": "all",
+    "csv": "Date,Narration,Debit,Credit\n28/03/2026,RENT,30000,\n28/04/2026,RENT,30000,\n28/05/2026,RENT,30000,",
+    "mo": "",
+    "rm": ""
+   },
+   "expect": {
+    "n.bank": 3,
+    "n.nomatch": 0,
+    "n.paidBank": 90000
+   }
+  },
+  {
+   "name": "No statement, all cash, rent 60000 a month: TDS pointer, PAN not asked",
+   "in": {
+    "rent": 60000,
+    "from": "2026-04",
+    "to": "2027-03",
+    "kw": "RAVI KUMAR",
+    "pay": "cash",
+    "pan": "ask",
+    "rcpt": "none",
+    "csv": "",
+    "mo": "",
+    "rm": ""
+   },
+   "expect": {
+    "n.cash": 12,
+    "n.bank": 0,
+    "n.tds": 1,
+    "n.needPan": 1,
+    "n.norcpt": 12,
+    "n.rentYear": 720000,
+    "verdict": "~No statement given"
+   }
+  },
+  {
+   "name": "One signed amount column with Dr/Cr type",
+   "in": {
+    "rent": 24000,
+    "from": "2026-04",
+    "to": "2026-06",
+    "kw": "",
+    "pay": "mix",
+    "pan": "have",
+    "rcpt": "pick",
+    "csv": "Date,Description,Amount,Dr/Cr\n05-04-2026,UPI RENT,24000,DR\n06-04-2026,REFUND,24000,CR\n05-05-2026,UPI RENT,24000,DR",
+    "mo": "",
+    "rm": ""
+   },
+   "expect": {
+    "n.bank": 2,
+    "n.nomatch": 1
+   }
+  },
+  {
+   "name": "No rent: empty",
+   "in": {
+    "rent": 0,
+    "from": "2026-04",
+    "to": "2027-03",
+    "kw": "RAVI KUMAR",
+    "pay": "mix",
+    "pan": "have",
+    "rcpt": "pick",
+    "csv": "Txn Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance\n02/04/2026,NEFT-ACME TECH PVT LTD-SALARY APR,N123,,96412.00,118402.00\n05/04/2026,UPI-RAVI KUMAR-RENT APR,U01,24000.00,,94402.00\n04/05/2026,UPI-RAVI KUMAR-RENT MAY,U02,24000.00,,70402.00\n12/05/2026,ATM WDL MG ROAD,A11,8000.00,,62402.00\n06/06/2026,UPI-RAVI KUMAR-RENT JUN,U03,24000.00,,38402.00\n05/08/2026,UPI-RAVI KUMAR-RENT AUG,U05,12000.00,,26402.00\n03/09/2026,UPI-RAVI KUMAR-RENT SEP,U06,24000.00,,2402.00",
+    "mo": "",
+    "rm": ""
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

@@ -301,23 +301,29 @@ def _advance(ui):
               + fld("salary", "Gross salary", "For the year", p="salary")
               + fld("biz", "Profit from business or profession", "After expenses, or your presumptive profit")
               + fld("other", "Interest, rent and other income", "Rent after its 30% deduction")
-              + fld("div", "Dividends")
+              + fld("ded", "Deductions", "Old regime: 80C, 80D, home-loan interest and the rest (now sections 22 and "
+                    "123 to 154). Either regime: your employer’s NPS.")
+              # round 89: the rarer kinds of income are folded away (tools.js opens a fold that holds a saved or shared figure)
+              + ui.opt("Capital gains, crypto and winnings", fld("div", "Dividends")
               + fld("stcg111a", "Short-term gains on shares and equity funds", "20%")
               + fld("ltcg112a", "Long-term gains on shares and equity funds", "12.5% over ₹1.25 lakh")
               + fld("ltcg112", "Other long-term gains", "12.5%")
               + fld("ltcg112idx", "Long-term gain on land or a building, taxed at 20% with indexation",
                     "Bought before 23 July 2024, if 20% on the indexed gain is less (residents only). Enter that gain "
                     "here, not in the 12.5% box.")
-              + fld("vda", "Crypto gains and winnings", "30%")
-              + fld("ded", "Deductions", "Old regime: 80C, 80D, home-loan interest and the rest (now sections 22 and "
-                    "123 to 154). Either regime: your employer’s NPS.")
+              + fld("vda", "Crypto gains and winnings", "30%"))
               + "</div>")
-        + ui.fs("You", _you(ui))
         + ui.fs("TDS and TCS",
                 fld("tds", "TDS and TCS for the whole year", "What your employer, bank and others deduct or collect. "
                     "It comes off before advance tax."))
+        # round 89: one total is enough for the next payment; the dated boxes, folded, win over it when filled.
         + ui.fs("Advance tax you’ve paid",
-                fld("p1", "By 15 June 2026") + fld("p2", "16 June to 15 September 2026")
+                fld("paid", "Paid so far", '<span lang="en-IN">All your advance tax payments for 2026-27, added up. '
+                    "Blank: none</span>"))
+        + ui.opt("You", _you(ui), "Residents 60 or older with no business income pay no advance tax")
+        + ui.opt("Advance tax you’ve paid", '<p class="small" lang="en-IN">Optional: gives the exact interest for a late '
+                 "payment. If you fill any box here, these are used in place of the total above.</p>"
+                + fld("p1", "By 15 June 2026") + fld("p2", "16 June to 15 September 2026")
                 + fld("p3", "16 September to 15 December 2026") + fld("p4", "16 December 2026 to 15 March 2027")
                 + fld("p5", "16 to 31 March 2027"),
                 "Put each payment in the window you made it in. Leave the rest blank.")

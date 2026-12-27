@@ -1930,6 +1930,7 @@
   {"name": "Round-91 deposit-insurance-cover-checker: Reach", "eval": "TLR(\"bank fails is my fd safe\",\"fd-safe-if-bank-fails\",\"deposit-insurance-cover-checker\")"},
   {"name": "Round-91 bank-locker-loss-compensation: Reach", "eval": "TLR(\"bank locker theft compensation\",\"bank-locker-loss\",\"bank-locker-loss-compensation\")"},
   {"name": "Round-91 kyc-update-due-checker: Reach", "eval": "TLR(\"account frozen for kyc\",\"kyc-update-due\",\"kyc-update-due-checker\")"},
-  {"name": "Round-91 torn-note-exchange-checker: Reach", "eval": "TLR(\"torn 500 note exchange\",\"torn-note\",\"torn-note-exchange-checker\")"}
+  {"name": "Round-91 torn-note-exchange-checker: Reach", "eval": "TLR(\"torn 500 note exchange\",\"torn-note\",\"torn-note-exchange-checker\")"},
+  {"name": "Round-92 education-loan-emi-calculator: Reach", "eval": "TLR(\"education loan emi after course\",\"education-loan-emi-after-course\",\"education-loan-emi-calculator\")"}
  ]
 }

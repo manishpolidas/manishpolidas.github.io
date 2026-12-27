@@ -136,7 +136,8 @@ def _edu(ui):
     )
     return dict(
         slug="education-loan-80e-calculator",
-        next=[("old-vs-new", "Old regime or new?"), ("deduction-checker", "Check which deductions you can claim")],
+        next=[("old-vs-new", "Old regime or new?"), ("deduction-checker", "Check which deductions you can claim"),
+              ("education-loan-emi-calculator", "Still studying? See what you will owe and the EMI after the course", "en")],  # round-92
         group="family",
         also=["money"],
         order=40,

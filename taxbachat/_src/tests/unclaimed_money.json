@@ -28,6 +28,14 @@
    "name": "My own old money: the who choice overrides alive=dead",
    "in": {"who": "me", "alive": "dead", "a_sh": "1"},
    "expect": {"n.dead": false, "html": "~stays yours"}
-  }
+  },
+  {"name": "Round 92: grandparent died, bank deposit -> UDGAM steps, link to the bank claim page, family papers", "in": {"who": "grand", "alive": "dead", "nom": "none", "a_dep": "1", "pap": "none"}, "expect": {"n.routes": 1, "html": "~udgam.rbi.org.in", "next": "~Get the bank’s list of papers", "hint": "~Nobody needs to pay an agent"}},
+  {"name": "Round 92: grandparent, who claims first", "in": {"who": "grand", "alive": "dead", "nom": "none", "a_dep": "1"}, "expect": {"html": "~each link in the family", "next": "~children often come before grandchildren"}},
+  {"name": "Round 92: holder alive -> restart free, 3 working days", "in": {"who": "parent", "alive": "yes", "a_dep": "1"}, "expect": {"html": "~within 3 working days"}},
+  {"name": "Round 92: shares -> 7 years, IEPF", "in": {"who": "parent", "alive": "dead", "a_sh": "1"}, "expect": {"html": "~After 7 years unclaimed"}},
+  {"name": "Round 92: insurance -> 10 and 25 years", "in": {"who": "spouse", "alive": "dead", "a_ins": "1"}, "expect": {"html": "~for up to 25 years"}},
+  {"name": "Round 92: spouse died -> marriage certificate", "in": {"who": "spouse", "alive": "dead", "a_pf": "1"}, "expect": {"html": "~marriage certificate"}},
+  {"name": "Round 92: mutual funds only", "in": {"who": "me", "a_mf": "1"}, "expect": {"n.routes": 1, "n.dead": false, "html": "~MITRA", "next": "~the fund house"}},
+  {"name": "Round 92: all five", "in": {"who": "rel", "alive": "dead", "a_dep": "1", "a_pf": "1", "a_sh": "1", "a_ins": "1", "a_mf": "1"}, "expect": {"n.routes": 5, "html": "~All EPFO services are free"}}
  ]
 }

@@ -1,0 +1,413 @@
+{
+ "page": "education-loan-emi-calculator/",
+ "fn": "education-loan-emi-calculator",
+ "today": "2026-12-27",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter each amount"
+   }
+  },
+  {
+   "name": "Worked example, simple: 2 lakh for 1,096 days + 2 lakh for 731 days at 10%",
+   "in": {
+    "elA_1": 200000,
+    "elD_1": "2025-07-01",
+    "elA_2": 200000,
+    "elD_2": "2026-07-01",
+    "el_rate": 10,
+    "el_end": "2027-07-01",
+    "el_wait": 12,
+    "el_yrs": 7,
+    "el_mode": "simple"
+   },
+   "expect": {
+    "n.owe": 500110,
+    "n.emi": 8303,
+    "n.count": 84,
+    "n.last": 8233,
+    "n.total": 697382,
+    "n.paidEarly": 100110,
+    "n.oweEarly": 400000,
+    "n.emiEarly": 6641,
+    "n.totalEarly": 657890,
+    "n.save": 39492,
+    "n.sums": true,
+    "n.start": "2028-07-01",
+    "n.add": 100110,
+    "n.oweOther": 513854,
+    "verdict": "~8,303"
+   }
+  },
+  {
+   "name": "Same, added every month",
+   "in": {
+    "elA_1": 200000,
+    "elD_1": "2025-07-01",
+    "elA_2": 200000,
+    "elD_2": "2026-07-01",
+    "el_rate": 10,
+    "el_end": "2027-07-01",
+    "el_wait": 12,
+    "el_yrs": 7,
+    "el_mode": "month"
+   },
+   "expect": {
+    "n.owe": 513854,
+    "n.emi": 8531,
+    "n.count": 84,
+    "n.last": 8481,
+    "n.total": 716554,
+    "n.paidEarly": 100110,
+    "n.oweEarly": 400000,
+    "n.emiEarly": 6641,
+    "n.totalEarly": 657890,
+    "n.save": 58664,
+    "n.sums": true
+   }
+  },
+  {
+   "name": "Same, added every 3 months",
+   "in": {
+    "elA_1": 200000,
+    "elD_1": "2025-07-01",
+    "elA_2": 200000,
+    "elD_2": "2026-07-01",
+    "el_rate": 10,
+    "el_end": "2027-07-01",
+    "el_wait": 12,
+    "el_yrs": 7,
+    "el_mode": "quarter"
+   },
+   "expect": {
+    "n.owe": 512795,
+    "n.emi": 8514,
+    "n.count": 84,
+    "n.last": 8394,
+    "n.total": 715056,
+    "n.paidEarly": 100110,
+    "n.oweEarly": 400000,
+    "n.emiEarly": 6641,
+    "n.totalEarly": 657890,
+    "n.save": 57166,
+    "n.sums": true
+   }
+  },
+  {
+   "name": "Not sure: the costlier way, with the simple figure in the notes",
+   "in": {
+    "elA_1": 200000,
+    "elD_1": "2025-07-01",
+    "elA_2": 200000,
+    "elD_2": "2026-07-01",
+    "el_rate": 10,
+    "el_end": "2027-07-01",
+    "el_wait": 12,
+    "el_yrs": 7,
+    "el_mode": "ns"
+   },
+   "expect": {
+    "n.owe": 513854,
+    "n.oweOther": 500110,
+    "n.emiOther": 8303
+   }
+  },
+  {
+   "name": "Pays 2,000 a month, simple",
+   "in": {
+    "elA_1": 200000,
+    "elD_1": "2025-07-01",
+    "elA_2": 200000,
+    "elD_2": "2026-07-01",
+    "el_rate": 10,
+    "el_end": "2027-07-01",
+    "el_wait": 12,
+    "el_yrs": 7,
+    "el_pay": 2000,
+    "el_mode": "simple"
+   },
+   "expect": {
+    "n.owe": 500110,
+    "n.emi": 8303,
+    "n.count": 84,
+    "n.last": 8233,
+    "n.total": 697382,
+    "n.paidEarly": 68000,
+    "n.oweEarly": 432110,
+    "n.emiEarly": 7174,
+    "n.totalEarly": 670560,
+    "n.save": 26822,
+    "n.sums": true
+   }
+  },
+  {
+   "name": "Pays 2,000 a month, added monthly",
+   "in": {
+    "elA_1": 200000,
+    "elD_1": "2025-07-01",
+    "elA_2": 200000,
+    "elD_2": "2026-07-01",
+    "el_rate": 10,
+    "el_end": "2027-07-01",
+    "el_wait": 12,
+    "el_yrs": 7,
+    "el_pay": 2000,
+    "el_mode": "month"
+   },
+   "expect": {
+    "n.owe": 513854,
+    "n.emi": 8531,
+    "n.count": 84,
+    "n.last": 8481,
+    "n.total": 716554,
+    "n.paidEarly": 68000,
+    "n.oweEarly": 435394,
+    "n.emiEarly": 7229,
+    "n.totalEarly": 675122,
+    "n.save": 41432,
+    "n.sums": true
+   }
+  },
+  {
+   "name": "Pays more than the interest: only the interest counts, same as paying it all",
+   "in": {
+    "elA_1": 200000,
+    "elD_1": "2025-07-01",
+    "elA_2": 200000,
+    "elD_2": "2026-07-01",
+    "el_rate": 10,
+    "el_end": "2027-07-01",
+    "el_wait": 12,
+    "el_yrs": 7,
+    "el_pay": 50000,
+    "el_mode": "simple"
+   },
+   "expect": {
+    "n.paidEarly": 100110,
+    "n.oweEarly": 400000
+   }
+  },
+  {
+   "name": "365 days at 12% on 1 lakh: 12,000",
+   "in": {
+    "elA_1": 100000,
+    "elD_1": "2025-04-01",
+    "el_rate": 12,
+    "el_end": "2026-04-01",
+    "el_wait": 0,
+    "el_yrs": 1,
+    "el_mode": "simple"
+   },
+   "expect": {
+    "n.owe": 112000,
+    "n.emi": 9952,
+    "n.count": 12,
+    "n.last": 9940,
+    "n.total": 119412,
+    "n.paidEarly": 12000,
+    "n.oweEarly": 100000,
+    "n.emiEarly": 8885,
+    "n.totalEarly": 118618,
+    "n.save": 794,
+    "n.sums": true
+   }
+  },
+  {
+   "name": "Same, added monthly",
+   "in": {
+    "elA_1": 100000,
+    "elD_1": "2025-04-01",
+    "el_rate": 12,
+    "el_end": "2026-04-01",
+    "el_wait": 0,
+    "el_yrs": 1,
+    "el_mode": "month"
+   },
+   "expect": {
+    "n.owe": 112682,
+    "n.emi": 10012,
+    "n.count": 12,
+    "n.last": 10008,
+    "n.total": 120140,
+    "n.paidEarly": 12000,
+    "n.oweEarly": 100000,
+    "n.emiEarly": 8885,
+    "n.totalEarly": 118618,
+    "n.save": 1522,
+    "n.sums": true
+   }
+  },
+  {
+   "name": "Month-end dates, 9.5%, 10 years",
+   "in": {
+    "elA_1": 500000,
+    "elD_1": "2024-08-31",
+    "el_rate": 9.5,
+    "el_end": "2027-02-28",
+    "el_wait": 0,
+    "el_yrs": 10,
+    "el_mode": "month"
+   },
+   "expect": {
+    "n.owe": 633199,
+    "n.emi": 8194,
+    "n.count": 120,
+    "n.last": 8083,
+    "n.total": 983169,
+    "n.paidEarly": 118555,
+    "n.oweEarly": 500000,
+    "n.emiEarly": 6470,
+    "n.totalEarly": 894931,
+    "n.save": 88238,
+    "n.sums": true
+   }
+  },
+  {
+   "name": "No interest",
+   "in": {
+    "elA_1": 120000,
+    "elD_1": "2025-04-01",
+    "el_rate": 0,
+    "el_end": "2026-04-01",
+    "el_wait": 0,
+    "el_yrs": 1,
+    "el_mode": "simple"
+   },
+   "expect": {
+    "n.owe": 120000,
+    "n.emi": 10000,
+    "n.last": 10000,
+    "n.total": 120000,
+    "n.save": 0,
+    "n.sums": true
+   }
+  },
+  {
+   "name": "Paid on the day EMIs begin, one month to repay",
+   "in": {
+    "elA_1": 100000,
+    "elD_1": "2026-04-01",
+    "el_rate": 12,
+    "el_end": "2026-04-01",
+    "el_wait": 0,
+    "el_yrs": 0.0833,
+    "el_mode": "simple"
+   },
+   "expect": {
+    "n.add": 0,
+    "n.emi": 101000,
+    "n.count": 1,
+    "n.total": 101000,
+    "n.sums": true
+   }
+  },
+  {
+   "name": "Small loan, top rate, 30 years: never pays past the balance",
+   "in": {
+    "elA_1": 10000,
+    "elD_1": "2025-04-01",
+    "el_rate": 30,
+    "el_end": "2026-04-01",
+    "el_wait": 0,
+    "el_yrs": 30,
+    "el_mode": "simple"
+   },
+   "expect": {
+    "n.owe": 13000,
+    "n.emi": 326,
+    "n.count": 235,
+    "n.last": 123,
+    "n.total": 76407,
+    "n.sums": true
+   }
+  },
+  {
+   "name": "Paid after EMIs begin",
+   "in": {
+    "elA_1": 100000,
+    "elD_1": "2026-04-02",
+    "el_rate": 12,
+    "el_end": "2026-04-01",
+    "el_wait": 0,
+    "el_yrs": 1
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Check the dates: the lender"
+   }
+  },
+  {
+   "name": "Amount without a date",
+   "in": {
+    "elA_1": 100000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date for each"
+   }
+  },
+  {
+   "name": "Under 10,000",
+   "in": {
+    "elA_1": 9999,
+    "elD_1": "2025-04-01",
+    "el_rate": 12,
+    "el_end": "2026-04-01",
+    "el_wait": 0,
+    "el_yrs": 1
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter payments"
+   }
+  },
+  {
+   "name": "No wait typed",
+   "in": {
+    "elA_1": 100000,
+    "elD_1": "2025-04-01",
+    "el_rate": 12,
+    "el_end": "2026-04-01",
+    "el_yrs": 1
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter how many months"
+   }
+  },
+  {
+   "name": "Wait of 61 months",
+   "in": {
+    "elA_1": 100000,
+    "elD_1": "2025-04-01",
+    "el_rate": 12,
+    "el_end": "2026-04-01",
+    "el_wait": 61,
+    "el_yrs": 1
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the wait"
+   }
+  },
+  {
+   "name": "Rate over 30",
+   "in": {
+    "elA_1": 100000,
+    "elD_1": "2025-04-01",
+    "el_rate": 30.1,
+    "el_end": "2026-04-01",
+    "el_wait": 0,
+    "el_yrs": 1
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Check the rate"
+   }
+  }
+ ]
+}

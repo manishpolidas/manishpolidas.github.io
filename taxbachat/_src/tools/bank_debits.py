@@ -116,6 +116,7 @@ def tools(ui):
         example={"dt": "2026-12-10", "amt": "18000", "via": "card", "kind": "ord", "set": "yes", "note": "none"},
         empty="Enter the date and the amount taken.", out_title="What the rules say",
         next=[(ATM, "Bank cut ATM or low balance charges? Check them", "en"),
+              ("bank-debit-decoder", "Not sure what a debit was for? Find the likely reason", "en"),  # round-92
               ("online-fraud-money-back-checker", "Never agreed to it? What the bank must return", "en"),
               ("failed-transaction-compensation-calculator", "Payment failed but money was cut? What you are owed", "en"),
               ("bank-complaint-escalation", "Bank not replying? When to go to the RBI Ombudsman", "en"),
@@ -167,6 +168,7 @@ def tools(ui):
         example={"acct": "sb", "own": "4", "ownq": "0", "met": "5", "non": "0", "atmc": "115", "minc": "300", "need": "5000", "had": "3000", "warn": "none"},
         empty="Enter how often you used ATMs, or the low balance charge.", out_title="What to question",
         next=[(AUTO, "Autopay took money without an OTP? Check it", "en"),
+              ("bank-debit-decoder", "Some other odd debit? Find the likely reason", "en"),  # round-92
               ("failed-transaction-compensation-calculator", "ATM gave no cash but money was cut? What you are owed", "en"),
               ("bank-complaint-escalation", "Bank not replying? When to go to the RBI Ombudsman", "en"),
               ("online-fraud-money-back-checker", "Money taken by fraud? What the bank must return", "en"),

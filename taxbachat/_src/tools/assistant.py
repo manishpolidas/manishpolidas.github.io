@@ -4134,6 +4134,14 @@ Q("torn-note", "misc", "Where can I change a torn or damaged note?",
   alt=["torn 500 note exchange", "phata hua note kaha badle", "burnt note exchange rbi", "bank refusing torn note", "damaged note half value"],
   kw="torn damaged burnt soiled mutilated note currency exchange change bank rbi phata", s=["rbi"], ck="2026-12-27")
 # ---- END round-91 kyc-update-due-checker, torn-note-exchange-checker
+# ---- BEGIN round-92 bank-debit-decoder (PIB and PFRDA pages read 27 December 2026)
+Q("odd-bank-debit", "misc", "Why was ₹436 or ₹20 deducted from my bank account?",
+  "₹436 is the yearly premium of PMJJBY, a government life cover, and ₹20 of PMSBY, an accident cover. So those are likely, but not certain: ask your bank. "
+  "Both need your consent, and you can ask the bank to stop them. If you never agreed, report it to the bank today.",
+  tl=["bank-debit-decoder", "autopay-mandate-checker", "online-fraud-money-back-checker"],
+  alt=["rs 436 deducted from account", "20 rupees deducted from bank", "unknown debit in bank account", "436 rupaye kyu kate", "stop pmjjby auto debit"],
+  kw="436 342 228 114 20 deducted debit bank account pmjjby pmsby apy unknown reason why", s=["pib"], ck="2026-12-27")
+# ---- END round-92 bank-debit-decoder
 
 def _curly(x):
     if isinstance(x, str):

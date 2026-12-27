@@ -1,0 +1,407 @@
+{
+ "page": "bank-debit-decoder/",
+ "fn": "bank-debit-decoder",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the amount"
+   }
+  },
+  {
+   "name": "436 in June: PMJJBY full premium; APY joined at 37 for 2,000 also 436",
+   "in": {
+    "amt": 436,
+    "mon": "6"
+   },
+   "expect": {
+    "n.state": "likely",
+    "n.ids": "pmjjby,apy",
+    "n.level": 2,
+    "n.combos": 1,
+    "sub": "~only a likely match"
+   }
+  },
+  {
+   "name": "436 in August, last full month",
+   "in": {
+    "amt": 436,
+    "mon": "8"
+   },
+   "expect": {
+    "n.state": "likely",
+    "n.ids": "pmjjby,apy",
+    "n.level": 2
+   }
+  },
+  {
+   "name": "436 in September: month no longer fits",
+   "in": {
+    "amt": 436,
+    "mon": "9"
+   },
+   "expect": {
+    "n.state": "maybe",
+    "n.ids": "pmjjby,apy",
+    "n.level": 1
+   }
+  },
+  {
+   "name": "436 in May: renewal",
+   "in": {
+    "amt": 436,
+    "mon": "5"
+   },
+   "expect": {
+    "n.state": "likely",
+    "n.ids": "pmjjby,apy",
+    "n.level": 2
+   }
+  },
+  {
+   "name": "436 in April: no fit",
+   "in": {
+    "amt": 436,
+    "mon": "4"
+   },
+   "expect": {
+    "n.state": "maybe",
+    "n.ids": "pmjjby,apy",
+    "n.level": 1
+   }
+  },
+  {
+   "name": "436, no month",
+   "in": {
+    "amt": 436
+   },
+   "expect": {
+    "n.state": "maybe",
+    "n.ids": "pmjjby,apy",
+    "n.level": 1
+   }
+  },
+  {
+   "name": "342 in September",
+   "in": {
+    "amt": 342,
+    "mon": "9"
+   },
+   "expect": {
+    "n.state": "likely",
+    "n.ids": "pmjjby",
+    "n.level": 2
+   }
+  },
+  {
+   "name": "342 in December",
+   "in": {
+    "amt": 342,
+    "mon": "12"
+   },
+   "expect": {
+    "n.state": "maybe",
+    "n.ids": "pmjjby",
+    "n.level": 1
+   }
+  },
+  {
+   "name": "228 in January; APY at 19 for 5,000 also 228",
+   "in": {
+    "amt": 228,
+    "mon": "1"
+   },
+   "expect": {
+    "n.state": "likely",
+    "n.ids": "pmjjby,apy",
+    "n.level": 2,
+    "n.combos": 1
+   }
+  },
+  {
+   "name": "228 in March",
+   "in": {
+    "amt": 228,
+    "mon": "3"
+   },
+   "expect": {
+    "n.state": "maybe",
+    "n.ids": "pmjjby,apy",
+    "n.level": 1
+   }
+  },
+  {
+   "name": "114 in May",
+   "in": {
+    "amt": 114,
+    "mon": "5"
+   },
+   "expect": {
+    "n.state": "likely",
+    "n.ids": "pmjjby",
+    "n.level": 2
+   }
+  },
+  {
+   "name": "20 in June",
+   "in": {
+    "amt": 20,
+    "mon": "6"
+   },
+   "expect": {
+    "n.state": "likely",
+    "n.ids": "pmsby",
+    "n.level": 2
+   }
+  },
+  {
+   "name": "20 in October",
+   "in": {
+    "amt": 20,
+    "mon": "10"
+   },
+   "expect": {
+    "n.state": "maybe",
+    "n.ids": "pmsby",
+    "n.level": 1
+   }
+  },
+  {
+   "name": "20.50 is not 20",
+   "in": {
+    "amt": 20.5,
+    "mon": "6"
+   },
+   "expect": {
+    "n.state": "none",
+    "n.ids": "",
+    "n.level": 0
+   }
+  },
+  {
+   "name": "577: APY at 30 for 5,000",
+   "in": {
+    "amt": 577,
+    "mon": "7"
+   },
+   "expect": {
+    "n.state": "maybe",
+    "n.ids": "apy",
+    "n.level": 1,
+    "n.combos": 1
+   }
+  },
+  {
+   "name": "126: two rows of the chart (18 for 3,000; 31 for 1,000)",
+   "in": {
+    "amt": 126,
+    "mon": "7"
+   },
+   "expect": {
+    "n.state": "maybe",
+    "n.ids": "apy",
+    "n.level": 1,
+    "n.combos": 2
+   }
+  },
+  {
+   "name": "1454: last chart cell",
+   "in": {
+    "amt": 1454,
+    "mon": "7"
+   },
+   "expect": {
+    "n.state": "maybe",
+    "n.ids": "apy",
+    "n.level": 1
+   }
+  },
+  {
+   "name": "1455: past the chart",
+   "in": {
+    "amt": 1455,
+    "mon": "7"
+   },
+   "expect": {
+    "n.state": "none",
+    "n.ids": "",
+    "n.level": 0
+   }
+  },
+  {
+   "name": "23: ATM cap",
+   "in": {
+    "amt": 23,
+    "mon": "7"
+   },
+   "expect": {
+    "n.state": "maybe",
+    "n.ids": "atm",
+    "n.level": 1
+   }
+  },
+  {
+   "name": "Words and amount: PMJJBY only",
+   "in": {
+    "amt": 436,
+    "mon": "6",
+    "nar": "By transfer PMJJBY-renewal"
+   },
+   "expect": {
+    "n.state": "strong",
+    "n.ids": "pmjjby",
+    "n.level": 4
+   }
+  },
+  {
+   "name": "Words name APY, amount is also PMJJBY",
+   "in": {
+    "amt": 436,
+    "mon": "6",
+    "nar": "APY_CONTRIBUTION"
+   },
+   "expect": {
+    "n.state": "strong",
+    "n.ids": "apy",
+    "n.level": 4
+   }
+  },
+  {
+   "name": "Words name PMSBY, odd amount",
+   "in": {
+    "amt": 12,
+    "mon": "6",
+    "nar": "PM Suraksha Bima"
+   },
+   "expect": {
+    "n.state": "words",
+    "n.ids": "pmsby",
+    "n.level": 3
+   }
+  },
+  {
+   "name": "APY quarter amount not in chart",
+   "in": {
+    "amt": 1731,
+    "mon": "7",
+    "nar": "ACH/ATAL PENSION"
+   },
+   "expect": {
+    "n.state": "words",
+    "n.ids": "apy",
+    "n.level": 3
+   }
+  },
+  {
+   "name": "ECS return charge",
+   "in": {
+    "amt": 590,
+    "mon": "7",
+    "nar": "ECS RTN CHGS"
+   },
+   "expect": {
+    "n.state": "words",
+    "n.ids": "ret",
+    "n.level": 3
+   }
+  },
+  {
+   "name": "Low balance",
+   "in": {
+    "amt": 300,
+    "mon": "7",
+    "nar": "AMB CHRG INCL GST"
+   },
+   "expect": {
+    "n.state": "words",
+    "n.ids": "min,gst",
+    "n.level": 3
+   }
+  },
+  {
+   "name": "Card yearly fee, not ATM",
+   "in": {
+    "amt": 236,
+    "mon": "7",
+    "nar": "ATM CARD ANNUAL FEE"
+   },
+   "expect": {
+    "n.state": "words",
+    "n.ids": "card",
+    "n.level": 3
+   }
+  },
+  {
+   "name": "UPI autopay",
+   "in": {
+    "amt": 199,
+    "mon": "7",
+    "nar": "UPI-MANDATE"
+   },
+   "expect": {
+    "n.state": "words",
+    "n.ids": "auto",
+    "n.level": 3
+   }
+  },
+  {
+   "name": "Words not known",
+   "in": {
+    "amt": 436,
+    "mon": "6",
+    "nar": "XYZ LTD",
+    "know": "no"
+   },
+   "expect": {
+    "n.state": "likely",
+    "n.ids": "pmjjby,apy",
+    "n.level": 2,
+    "hint": "~need your consent",
+    "next": "~the bank must return"
+   }
+  },
+  {
+   "name": "Nothing fits, never agreed",
+   "in": {
+    "amt": 999,
+    "mon": "7",
+    "know": "no"
+   },
+   "expect": {
+    "n.state": "none",
+    "n.ids": "",
+    "n.level": 0,
+    "next": "~if it was an autopay"
+   }
+  },
+  {
+   "name": "SI inside a word is not autopay",
+   "in": {
+    "amt": 45,
+    "mon": "7",
+    "nar": "SIMLA PHYSIO"
+   },
+   "expect": {
+    "n.state": "none",
+    "n.ids": "",
+    "n.level": 0
+   }
+  },
+  {
+   "name": "ACH alone",
+   "in": {
+    "amt": 5000,
+    "mon": "7",
+    "nar": "ACH D- SOME FUND"
+   },
+   "expect": {
+    "n.state": "words",
+    "n.ids": "nach",
+    "n.level": 3
+   }
+  }
+ ]
+}

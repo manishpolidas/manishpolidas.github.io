@@ -33,6 +33,35 @@ YEARS_NOW = [("2025-26", "2025-26"), ("2026-27", "2026-27")]
 PORTAL = '<a href="https://www.incometax.gov.in/iec/foportal/" rel="noopener">e-filing portal</a>'
 
 
+
+# ---- BEGIN round-92 refund-estimator: what the status says, and the next step (English on every language version).
+# Read on 27 December 2026: Refund Status User Manual (SRC_STATUS): "starts only after the return is e-verified"; "Usually, it takes 4-5
+# weeks"; the four statuses; the reasons a refund fails. Nine months: section 270(4), Gazette p. 305 (old 143(1), second proviso).
+SRC_STATUS = ("Income Tax Department: Refund Status user manual (4 to 5 weeks, the statuses, why a refund fails)",
+              "https://www.incometax.gov.in/iec/foportal/help/refund_status_user_manual")
+
+
+def refund_status(ui):
+    t = ui.tool
+    items = [
+        ("Not processed yet", "The portal says a refund usually takes 4 to 5 weeks after you e-verify. Past that, look for an email or a notice in your account. "
+         "The law lets the department take up to nine months from the end of the financial year in which you filed (section 270(4) from tax year 2026-27, 143(1) of the 1961 Act before). "
+         f"See {t('tax-time-limits-checker', 'the last date')}."),
+        ("Processed, but less than I claimed", f"Open the intimation and compare it line by line with your return. {t('intimation-143-1-checker', 'Find the line that differs')}. "
+         f"If the department missed something, ask for a {ui.brk('rectification-request', 'correction')}."),
+        ("Adjusted, in full or in part", f"It went towards an old tax demand. {t('refund-adjusted-against-demand', 'Check the demand and draft a reply')}. "
+         "You can still object if the demand is wrong."),
+        ("Failed", "The usual reasons: the bank account is not validated, its name does not match your PAN, the IFSC is wrong, the account is closed, or your PAN is "
+         "inoperative. Fix that first, then <a href=\"#reissue\">ask for the refund again</a>."),
+        ("Issued, but not in my bank", "Check the account you gave in the return, not only the one you use. If the status later turns to failed, "
+         "<a href=\"#reissue\">ask for it again</a>. If not, raise a grievance on the portal."),
+    ]
+    return ('<div lang="en-IN" id="rstatus"><p><b>What does your refund status say?</b> Pick one.</p>'
+            + "".join(f"<details><summary>{a}</summary><p>{b}</p></details>" for a, b in items)
+            + "<p>Waiting? The calculator below adds the interest due to you, if you give the dates.</p></div>")
+# ---- END round-92 refund-estimator
+
+
 def tools(ui):
     E, fld, seg, sel, chk, date = ui.E, ui.fld, ui.seg, ui.sel, ui.chk, ui.date
     tool, faq, steps, bullets, table = ui.tool, ui.faq, ui.steps, ui.bullets, ui.table
@@ -94,7 +123,7 @@ def tools(ui):
             f"writing to you. Reply on the portal if you disagree; the {tool('notice-explainer', 'notice explainer')} "
             "covers it.",
             "<b>Refund failed?</b> Ask for it again through Refund Reissue. "
-            "<a href=\"#reissue\">Refund Reissue steps</a>."]) + "</section>"),
+            "<a href=\"#reissue\">Refund Reissue steps</a>."]) + refund_status(ui) + "</section>"),
         ids={"Check your refund status": "status", "Refund failed? Steps": "reissue"},
         form=refund_form,
         script="t/ret-refund.js", scripts=["t/itax-lib.js", "t/ret-core.js"],
@@ -159,7 +188,7 @@ def tools(ui):
                 ("Can I get a refund of TDS if my income is below the taxable limit?", "Yes, but only by filing a return. "
                  f"Without one the TDS stays with the department. See {ui.brk('claim-a-tds-refund')}.")])),
         ],
-        sources=[SRC_437, SRC_NAV, SRC_PORTAL,
+        sources=[SRC_437, SRC_NAV, SRC_PORTAL, SRC_STATUS,
                  ("e-Filing portal: Refund Reissue user manual (Services, Refund Reissue, Create Refund Reissue Request)",
                   "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/refund-reissue-UM"),
                  ("Income Tax Department: section 244A of the 1961 Act, interest on refunds",

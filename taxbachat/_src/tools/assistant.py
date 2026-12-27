@@ -3980,6 +3980,20 @@ for _q in _QA:
     _q["tl"] += [s for s in _TL88.pop(_q["id"], []) if s not in _q["tl"]]
 assert not _TL88, f"assistant: no such answers {sorted(_TL88)}"
 # ---- END round-88 Ask coverage (F1) and gold-tax-calculator (D48)
+# ---- BEGIN round-89 bank-complaint-escalation, credit-card-closure-compensation (RBI pages read 27 December 2026)
+Q("bank-complaint", "misc", "My bank is not solving my complaint. What can I do?",
+  "Complain to the bank in writing first. If it does not reply in 30 days, or its answer does not solve it, you can go to the RBI Ombudsman free at "
+  "cms.rbi.org.in. File within 90 days after that. Some matters, such as online fraud, have a longer reply time. The calculator gives your dates and a summary.",
+  tl=["bank-complaint-escalation", "online-fraud-money-back-checker", "failed-transaction-compensation-calculator"],
+  alt=["bank not solving my complaint", "rbi ombudsman complaint time limit", "bank ki shikayat kaha kare", "bank not replying to complaint", "complaint against bank to rbi"],
+  kw="bank complaint ombudsman rbi escalate grievance no reply rejected nbfc wallet cms 14448", s=["rbi"], ck="2026-12-27")
+Q("card-not-closed", "misc", "My bank is not closing my credit card. Is any money due to me?",
+  "Yes, if you owe nothing on it. RBI gives the card company seven working days from your request. After that ₹500 is due to you for each calendar day of delay. The days "
+  "you take to pay your dues are not counted. The calculator shows the amount and a letter to send.",
+  tl=["credit-card-closure-compensation", "bank-complaint-escalation", "credit-card-minimum-due-calculator"],
+  alt=["bank not closing my credit card", "credit card band nahi kar rahe", "500 per day credit card closure", "credit card closure request pending", "how many days to close credit card"],
+  kw="credit card close closure cancel surrender delay penalty 500 day working days compensation", s=["rbi"], ck="2026-12-27")
+# ---- END round-89 bank-complaint-escalation, credit-card-closure-compensation
 
 def _curly(x):
     if isinstance(x, str):

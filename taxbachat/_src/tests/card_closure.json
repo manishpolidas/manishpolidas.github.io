@@ -1,0 +1,272 @@
+{
+ "page": "credit-card-closure-compensation/",
+ "fn": "credit-card-closure-compensation",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true
+   },
+   "tol": 0
+  },
+  {
+   "name": "1 Dec 2026 (Tue): 2,3,4,5,7,8,9 Dec; closed 19 Dec: 10 days, 5,000",
+   "in": {
+    "rq": "2026-12-01",
+    "cl": "2026-12-19"
+   },
+   "expect": {
+    "n.due": "2026-12-09",
+    "n.late": 10,
+    "n.comp": 5000,
+    "n.state": "late",
+    "n.letter": "~paragraph 19"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Closed on the last day",
+   "in": {
+    "rq": "2026-12-01",
+    "cl": "2026-12-09"
+   },
+   "expect": {
+    "n.late": 0,
+    "n.state": "ok"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Closed one day later",
+   "in": {
+    "rq": "2026-12-01",
+    "cl": "2026-12-10"
+   },
+   "expect": {
+    "n.late": 1,
+    "n.comp": 500
+   },
+   "tol": 0
+  },
+  {
+   "name": "Second Saturday (12 Dec) and Sundays left out: 4 Dec gives 5,7,8,9,10,11,14",
+   "in": {
+    "rq": "2026-12-04",
+    "cl": "2026-12-15"
+   },
+   "expect": {
+    "n.due": "2026-12-14",
+    "n.late": 1
+   },
+   "tol": 0
+  },
+  {
+   "name": "One holiday: due 10 Dec",
+   "in": {
+    "rq": "2026-12-01",
+    "cl": "2026-12-10",
+    "hol": 1
+   },
+   "expect": {
+    "n.due": "2026-12-10",
+    "n.late": 0
+   },
+   "tol": 0
+  },
+  {
+   "name": "Still open on 27 Dec: 18 days",
+   "in": {
+    "rq": "2026-12-01"
+   },
+   "expect": {
+    "n.late": 18,
+    "n.comp": 9000,
+    "verdict": "~so far"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Asked 21 Dec, still in time: 22,23,24,25,28,29,30",
+   "in": {
+    "rq": "2026-12-21"
+   },
+   "expect": {
+    "n.state": "wait",
+    "n.due": "2026-12-30",
+    "n.events": 1
+   },
+   "tol": 0
+  },
+  {
+   "name": "Dues paid 10 Dec, never told when: clock from 10 Dec: 11,14,15,16,17,18,19",
+   "in": {
+    "rq": "2026-12-01",
+    "du": "yes",
+    "pd": "2026-12-10",
+    "cl": "2026-12-24"
+   },
+   "expect": {
+    "n.due": "2026-12-19",
+    "n.late": 5,
+    "n.comp": 2500
+   },
+   "tol": 0
+  },
+  {
+   "name": "Told on 4 Dec (3 days used: 2,3,4), paid 10 Dec, then 11,14,15,16",
+   "in": {
+    "rq": "2026-12-01",
+    "du": "yes",
+    "told": "2026-12-04",
+    "pd": "2026-12-10",
+    "cl": "2026-12-24"
+   },
+   "expect": {
+    "n.due": "2026-12-16",
+    "n.late": 8,
+    "n.comp": 4000
+   },
+   "tol": 0
+  },
+  {
+   "name": "Told only on 15 Dec, after 9 Dec: delay counts from payment on 17 Dec",
+   "in": {
+    "rq": "2026-12-01",
+    "du": "yes",
+    "told": "2026-12-15",
+    "pd": "2026-12-17",
+    "cl": "2026-12-20"
+   },
+   "expect": {
+    "n.due": "2026-12-09",
+    "n.late": 3,
+    "n.comp": 1500,
+    "notes": "~still owed"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Dues unpaid",
+   "in": {
+    "rq": "2026-12-01",
+    "du": "yes"
+   },
+   "expect": {
+    "n.state": "dues",
+    "verdict": "~Nothing is due to you yet"
+   },
+   "tol": 0
+  },
+  {
+   "name": "No dues: stray paid date ignored",
+   "in": {
+    "rq": "2026-12-01",
+    "du": "no",
+    "pd": "2026-12-10",
+    "cl": "2026-12-19"
+   },
+   "expect": {
+    "n.late": 10
+   },
+   "tol": 0
+  },
+  {
+   "name": "Part paid already",
+   "in": {
+    "rq": "2026-12-01",
+    "cl": "2026-12-19",
+    "got": 2000
+   },
+   "expect": {
+    "n.bal": 3000,
+    "n.letter": "~₹3,000"
+   },
+   "tol": 0
+  },
+  {
+   "name": "All paid already",
+   "in": {
+    "rq": "2026-12-01",
+    "cl": "2026-12-19",
+    "got": 5000
+   },
+   "expect": {
+    "n.state": "paid",
+    "n.bal": 0
+   },
+   "tol": 0
+  },
+  {
+   "name": "Complaint 20 Dec: from 20 Jan, last 19 Apr",
+   "in": {
+    "rq": "2026-12-01",
+    "cp": "2026-12-20"
+   },
+   "expect": {
+    "n.from": "2027-01-20",
+    "n.till": "2027-04-19"
+   },
+   "tol": 0
+  },
+  {
+   "name": "27 Nov 2025: the 2022 direction",
+   "in": {
+    "rq": "2025-11-27",
+    "cl": "2025-12-20"
+   },
+   "expect": {
+    "n.letter": "~paragraph 8 of"
+   },
+   "tol": 0
+  },
+  {
+   "name": "28 Nov 2025 (Fri): 29 (5th Sat), 1,2,3,4,5,6 Dec: new directions",
+   "in": {
+    "rq": "2025-11-28",
+    "cl": "2025-12-20"
+   },
+   "expect": {
+    "n.due": "2025-12-06",
+    "n.late": 14,
+    "n.letter": "~Under paragraph 19 of"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Before the rule began",
+   "in": {
+    "rq": "2022-06-30"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~1 Jul 2022"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Closed before asked",
+   "in": {
+    "rq": "2026-12-01",
+    "cl": "2026-11-30"
+   },
+   "expect": {
+    "empty": true
+   },
+   "tol": 0
+  },
+  {
+   "name": "Closed but dues date missing",
+   "in": {
+    "rq": "2026-12-01",
+    "du": "yes",
+    "cl": "2026-12-19"
+   },
+   "expect": {
+    "empty": true
+   },
+   "tol": 0
+  }
+ ]
+}

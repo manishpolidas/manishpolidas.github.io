@@ -160,7 +160,8 @@ def _card(ui):
         example={"bal": "50000", "mr": "3.5", "gst": "18", "how": "all", "mp": "5", "low": "200", "goal": "12"},
         empty="Enter what you owe, the monthly interest rate and the minimum due share.",
         out_title="When your card debt ends",
-        next=[(LOAN, "Thinking of a loan to clear it? Find its true cost"), ("emi-calculator", "The EMI on any loan"),
+        next=[("credit-card-closure-compensation", "Asked to close the card and it is still open? Money due", "en"),  # round-89 credit-card-closure-compensation
+              (LOAN, "Thinking of a loan to clear it? Find its true cost"), ("emi-calculator", "The EMI on any loan"),
               ("emergency-fund-calculator", "Build a cushion so it doesn’t happen again")],
         assume="Assumes no new spending on the card, every payment on time, and a full month’s interest before each payment. "
                "Real cards count interest by the day, so your statement will differ a little. Late fees are left out.",

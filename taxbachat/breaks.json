@@ -4600,6 +4600,10 @@
     {
      "title": "Know what happens above the line",
      "detail": "Maturity of a ULIP over the limit is a capital gain, taxed like an equity fund if it invests mainly in shares."
+    },
+    {
+     "title": "Taking money out in parts?",
+     "detail": "For a taxable ULIP, the first payout is set against all premiums paid so far. A payout in a later year is set only against premiums not already counted (rule 49 of the Income-tax Rules, 2026)."
     }
    ],
    "need": [
@@ -12942,8 +12946,8 @@
   {
    "slug": "belated-return-2025-26",
    "name": "Belated return for 2025-26",
-   "summary": "Missed the 2025-26 deadline? You can file a belated return in a window that closes on 31 December 2026, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 above that (none if you weren’t required to file), plus interest on unpaid tax.",
-   "intro": "Missed the 2025-26 deadline? You can file a belated return in a window that closes on 31 December 2026, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 above that (none if you weren’t required to file), plus interest on unpaid tax.",
+   "summary": "Missed the 2025-26 deadline? The last day for a belated return is 31 December 2026, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 above that (none if you weren’t required to file), plus interest on unpaid tax.",
+   "intro": "Missed the 2025-26 deadline? The last day for a belated return is 31 December 2026, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 above that (none if you weren’t required to file), plus interest on unpaid tax.",
    "topic": "Every year",
    "kind": "Saves interest or a penalty",
    "done_by": "You",
@@ -13017,7 +13021,7 @@
    "watch_out": [
     "Business and capital losses from a late return can’t be carried forward.",
     "With no business income, a late return is taxed in the new regime.",
-    "After 31 December only an updated return is possible, at a cost of extra tax.",
+    "After 31 December 2026 only an updated return is possible, at a cost of extra tax.",
     "Missed even the belated deadline? See filing after condonation, on the return filing guide, and every route still open on the 2025-26 return options page."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/belated-return-2025-26/",
@@ -13515,8 +13519,8 @@
   {
    "slug": "form-15g-15h",
    "name": "Stop TDS on interest with Form 121, the old 15G and 15H",
-   "summary": "If your tax for the year will be nil, one declaration stops TDS on your interest, dividends and similar income. Since April 2026 it is Form 121, which replaced Forms 15G and 15H. A single declaration to your depository may work from 1 April 2027 (reported; not on the e-filing help page).",
-   "intro": "If your tax for the year will be nil, one declaration stops TDS on your interest, dividends and similar income. Since April 2026 it is Form 121, which replaced Forms 15G and 15H. A single declaration to your depository may work from 1 April 2027 (reported; not on the e-filing help page).",
+   "summary": "If your tax for the year will be nil, one declaration stops TDS on your interest, dividends and similar income. Since April 2026 it is Form 121, which replaced Forms 15G and 15H. From 1 April 2027 the law also allows one declaration to your depository for listed units and securities held in demat.",
+   "intro": "If your tax for the year will be nil, one declaration stops TDS on your interest, dividends and similar income. Since April 2026 it is Form 121, which replaced Forms 15G and 15H. From 1 April 2027 the law also allows one declaration to your depository for listed units and securities held in demat.",
    "topic": "Every year",
    "kind": "Timing",
    "done_by": "You",
@@ -13559,7 +13563,7 @@
     }
    ],
    "checked": "2026-12-08",
-   "changed_for_2026_27": "Forms 15G and 15H became one Form 121 from 1 April 2026. From 1 April 2027 a single declaration to your depository is reported to cover units, interest on securities and dividends on listed securities in demat (reported; not on the e-filing help page).",
+   "changed_for_2026_27": "Forms 15G and 15H became one Form 121 from 1 April 2026. From 1 April 2027 the declaration can also be given electronically to your depository, for income from listed units, bonds and shares you hold with it (section 393(6)(b), added by section 84 of the Finance Act, 2026).",
    "status": "open",
    "steps": [
     {
@@ -13572,7 +13576,7 @@
     },
     {
      "title": "Use your depository from April 2027",
-     "detail": "From 1 April 2027, for units, interest on securities and dividends on listed securities in your demat account, you can give one declaration to your depository, NSDL or CDSL. This is reported; not on the e-filing help page, so check with your depository. Until then, give Form 121 to each payer."
+     "detail": "From 1 April 2027 you can give the declaration electronically to your depository, NSDL or CDSL. It covers dividends, interest on securities and income from units, only for units and securities that are listed and held with that depository (section 393(6)(b)). The law leaves the procedure to be prescribed, so ask your depository how. Until then, and for bank deposits, give Form 121 to each payer."
     }
    ],
    "need": [

@@ -875,7 +875,7 @@
    "name": "Odisha",
    "union_territory": false,
    "url": "https://manishpolidas.github.io/taxbachat/states/odisha/",
-   "summary": "No professional tax since April 2026, lower stamp duty for women, and an EV road-tax waiver due to end on 31 December 2026.",
+   "summary": "No professional tax since April 2026, lower stamp duty for women, and an EV road-tax waiver with an end date of 31 December 2026.",
    "items": [
     {
      "name": "No professional tax",
@@ -890,8 +890,8 @@
      "dl": ""
     },
     {
-     "name": "No road tax on electric vehicles, for now",
-     "line": "Odisha’s road-tax and registration-fee waiver on electric vehicles is due to end on 31 December 2026; it covers new EVs registered by then.",
+     "name": "Road-tax waiver on electric vehicles",
+     "line": "The end date of Odisha’s road-tax and registration-fee waiver on electric vehicles is 31 December 2026, for new EVs registered by that day; confirm with the RTO before you buy.",
      "kind": "Road tax",
      "dl": "dec31",
      "ends": "2026-12-31",
@@ -1101,7 +1101,7 @@
    "name": "Telangana",
    "union_territory": false,
    "url": "https://manishpolidas.github.io/taxbachat/states/telangana/",
-   "summary": "Professional tax of up to ₹200 a month, an EV road-tax waiver due to end on 31 December 2026, and Hyderabad is a 50% HRA city from April 2026.",
+   "summary": "Professional tax of up to ₹200 a month, an EV road-tax waiver with an end date of 31 December 2026, and Hyderabad is a 50% HRA city from April 2026.",
    "items": [
     {
      "name": "Professional tax",
@@ -1110,8 +1110,8 @@
      "dl": ""
     },
     {
-     "name": "No road tax on electric vehicles, for now",
-     "line": "Telangana’s road-tax waiver on electric vehicles is due to end on 31 December 2026; it covers new EVs registered by then.",
+     "name": "Road-tax waiver on electric vehicles",
+     "line": "The end date of Telangana’s road-tax waiver on electric vehicles is 31 December 2026, for new EVs registered by that day; confirm with the RTO before you buy.",
      "kind": "Road tax",
      "dl": "dec31",
      "ends": "2026-12-31",

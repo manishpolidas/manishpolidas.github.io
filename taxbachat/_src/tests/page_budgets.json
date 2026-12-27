@@ -1,8 +1,8 @@
 {
  "files": {
   "ask/index.html": {
-   "raw": 432128,
-   "gz": 134144
+   "raw": 464896,
+   "gz": 144384
   },
   "calculators/index.html": {
    "raw": 387072,
@@ -230,7 +230,7 @@
   },
   "assets/t/ask-index.js": {
    "raw": 110592,
-   "gz": 33792
+   "gz": 34816
   },
   "assets/t/my-core.js": {
    "raw": 57344,
@@ -302,8 +302,8 @@
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 707584,
-   "gz": 225280,
+   "raw": 741376,
+   "gz": 236544,
    "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
   },
   "calculators/": {
@@ -462,7 +462,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/employee-tax-briefing-pack/": {
-   "raw": 891904,
+   "raw": 892928,
    "gz": 212992,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -542,8 +542,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/gratuity-calculator/": {
-   "raw": 911360,
-   "gz": 215040,
+   "raw": 914432,
+   "gz": 216064,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/gst-composition-scheme/": {
@@ -1152,7 +1152,7 @@
    "why": "My TaxBachat: every break's facts inline (tb-data breaks, about 80 KB) for the personal plan; slimming it means a shared cached index like ask-index.js"
   },
   "tax-saving-plan/": {
-   "raw": 431104,
+   "raw": 432128,
    "gz": 134144,
    "why": "every break with an amount (tb-data b, about 65 KB) and the search list (about 53 KB); the plan is worked out in the browser"
   },

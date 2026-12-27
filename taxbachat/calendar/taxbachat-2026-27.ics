@@ -596,27 +596,6 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:gstr4-2027-20270430@taxbachat
-DTSTAMP:20261209T000000Z
-DTSTART;VALUE=DATE:20270430
-DTEND;VALUE=DATE:20270501
-SUMMARY:TaxBachat: Composition scheme annual return (GSTR-4)
-DESCRIPTION:Taxpayers in the composition scheme file the annual return for 
- 2026-27. Details: https://manishpolidas.github.io/taxbachat/calendar/
-URL:https://manishpolidas.github.io/taxbachat/calendar/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Composition scheme annual return (GSTR-4) is due in a week
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Composition scheme annual return (GSTR-4) is due tomorrow
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:tds-march-2027-20270430@taxbachat
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270430
@@ -795,8 +774,8 @@ DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
 SUMMARY:TaxBachat: Employers issue Form 130 for 2026-27
-DESCRIPTION:Your employer gives you Form 130 for tax year 2026-27 by mid-Ju
- ne. Details: https://manishpolidas.github.io/taxbachat/calendar/
+DESCRIPTION:Your employer gives you Form 130 for tax year 2026-27 by 15 Jun
+ e. Details: https://manishpolidas.github.io/taxbachat/calendar/
 URL:https://manishpolidas.github.io/taxbachat/calendar/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -828,6 +807,28 @@ END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:GSTR-3B for May (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr4-2027-20270630@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:TaxBachat: Composition scheme annual return (GSTR-4)
+DESCRIPTION:Taxpayers in the composition scheme file the annual return for 
+ 2026-27. The date moved from 30 April to 30 June from the 2024-25 return o
+ n. Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Composition scheme annual return (GSTR-4) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Composition scheme annual return (GSTR-4) is due tomorrow
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

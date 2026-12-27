@@ -86,34 +86,10 @@ UID:d20260430-5@taxbachat
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260430
 DTEND;VALUE=DATE:20260501
-SUMMARY:TaxBachat: Composition scheme annual return (GSTR-4) for 2025-26
-DESCRIPTION:Composition taxpayers file the annual return for the year just 
- ended. Usual date: confirm. Details: https://manishpolidas.github.io/taxba
- chat/tips/#d20260430-5
-URL:https://manishpolidas.github.io/taxbachat/tips/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Composition scheme annual return (GSTR-4) for 2025-26 is due in
-  a week
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Composition scheme annual return (GSTR-4) for 2025-26 is due to
- morrow
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:d20260430-6@taxbachat
-DTSTAMP:20261209T000000Z
-DTSTART;VALUE=DATE:20260430
-DTEND;VALUE=DATE:20260501
 SUMMARY:TaxBachat: Deposit TDS for March
 DESCRIPTION:TDS deducted in March is deposited by 30 April\, not the 7th. U
  sual date: confirm. Details: https://manishpolidas.github.io/taxbachat/tip
- s/#d20260430-6
+ s/#d20260430-5
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -128,7 +104,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:d20260508-7@taxbachat
+UID:d20260508-6@taxbachat
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260508
 DTEND;VALUE=DATE:20260509
@@ -136,12 +112,12 @@ SUMMARY:TaxBachat: Check your first payslips against your declaration
 DESCRIPTION:Check that your employer cut TDS in the regime you chose\, and 
  counted your HRA\, NPS and other parts. A wrong guess is easy to fix now. 
  Suggested timing. Details: https://manishpolidas.github.io/taxbachat/tips/
- #d20260508-7
+ #d20260508-6
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:d20260515-8@taxbachat
+UID:d20260515-7@taxbachat
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260515
 DTEND;VALUE=DATE:20260516
@@ -149,19 +125,19 @@ SUMMARY:TaxBachat: Estimate this year’s income to plan advance tax
 DESCRIPTION:Add up what you expect to earn from business\, interest\, rent 
  and gains\, and see if you will owe ₹10\,000 or more after TDS. Suggeste
  d timing. Details: https://manishpolidas.github.io/taxbachat/tips/#d202605
- 15-8
+ 15-7
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:d20260531-9@taxbachat
+UID:d20260531-8@taxbachat
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260531
 DTEND;VALUE=DATE:20260601
 SUMMARY:TaxBachat: Quarterly TDS return for January to March
 DESCRIPTION:Employers and anyone who deducted TDS file the return for the q
  uarter. Usual date: confirm. Details: https://manishpolidas.github.io/taxb
- achat/tips/#d20260531-9
+ achat/tips/#d20260531-8
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -176,7 +152,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:d20260615-10@taxbachat
+UID:d20260615-9@taxbachat
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260615
 DTEND;VALUE=DATE:20260616
@@ -185,7 +161,7 @@ DESCRIPTION:Pay 15% of your tax for 2026-27 if it will be ₹10\,000 or mor
  e after TDS. A salaried person with no other income usually owes nothing h
  ere. Resident seniors with no business income need not pay advance tax. Se
  t by law or notice. Details: https://manishpolidas.github.io/taxbachat/tip
- s/#d20260615-10
+ s/#d20260615-9
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -200,7 +176,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:d20260615-11@taxbachat
+UID:d20260615-10@taxbachat
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260615
 DTEND;VALUE=DATE:20260616
@@ -208,7 +184,7 @@ SUMMARY:TaxBachat: Employers issue Form 16 for 2025-26
 DESCRIPTION:Your employer gives you Form 16 for 2025-26 by mid-June (the ce
  rtificate is called Form 130 from tax year 2026-27). Compare it with your 
  payslips\, Form 26AS and the AIS before you file. Usual date: confirm. Det
- ails: https://manishpolidas.github.io/taxbachat/tips/#d20260615-11
+ ails: https://manishpolidas.github.io/taxbachat/tips/#d20260615-10
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -223,16 +199,40 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:d20260620-12@taxbachat
+UID:d20260620-11@taxbachat
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260620
 DTEND;VALUE=DATE:20260621
 SUMMARY:TaxBachat: Freelancers: apply for a lower TDS certificate
 DESCRIPTION:If clients deduct 10% but your tax will be lower\, apply in For
  m 128. Approval takes time\, so early is better. Suggested timing. Details
- : https://manishpolidas.github.io/taxbachat/tips/#d20260620-12
+ : https://manishpolidas.github.io/taxbachat/tips/#d20260620-11
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:d20260630-12@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260630
+DTEND;VALUE=DATE:20260701
+SUMMARY:TaxBachat: Composition scheme annual return (GSTR-4) for 2025-26
+DESCRIPTION:Composition taxpayers file the annual return for the year just 
+ ended. Usual date: confirm. Details: https://manishpolidas.github.io/taxba
+ chat/tips/#d20260630-12
+URL:https://manishpolidas.github.io/taxbachat/tips/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Composition scheme annual return (GSTR-4) for 2025-26 is due in
+  a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Composition scheme annual return (GSTR-4) for 2025-26 is due to
+ morrow
+TRIGGER:-P1D
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d20260710-13@taxbachat
@@ -279,13 +279,35 @@ UID:d20260731-15@taxbachat
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260731
 DTEND;VALUE=DATE:20260801
+SUMMARY:TaxBachat: Quarterly TDS return for April to June
+DESCRIPTION:Due for employers and others who deducted TDS. Set by law or no
+ tice. Details: https://manishpolidas.github.io/taxbachat/tips/#d20260731-1
+ 5
+URL:https://manishpolidas.github.io/taxbachat/tips/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Quarterly TDS return for April to June is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Quarterly TDS return for April to June is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d20260731-16@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260731
+DTEND;VALUE=DATE:20260801
 SUMMARY:TaxBachat: Foreign tax credit and arrears relief forms: file before
   your return
 DESCRIPTION:If you claim credit for tax paid abroad or relief for salary ar
  rears in your 2025-26 return (Form 67 and Form 10E\; from tax year 2026-27
  \, Form 44 and Form 39)\, file the form on the portal before you submit yo
  ur return. Usual date: confirm. Details: https://manishpolidas.github.io/t
- axbachat/tips/#d20260731-15
+ axbachat/tips/#d20260731-16
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -302,36 +324,15 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:d20260731-16@taxbachat
-DTSTAMP:20261209T000000Z
-DTSTART;VALUE=DATE:20260731
-DTEND;VALUE=DATE:20260801
-SUMMARY:TaxBachat: Quarterly TDS return for April to June
-DESCRIPTION:Due for employers and others who deducted TDS. Usual date: conf
- irm. Details: https://manishpolidas.github.io/taxbachat/tips/#d20260731-16
-URL:https://manishpolidas.github.io/taxbachat/tips/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Quarterly TDS return for April to June is due in a week
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Quarterly TDS return for April to June is due tomorrow
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:d20260816-17@taxbachat
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260816
 DTEND;VALUE=DATE:20260817
 SUMMARY:TaxBachat: FAST-DS 2026 opens for foreign assets you did not report
 DESCRIPTION:A one-time window for small taxpayers who did not report foreig
- n income or assets. It runs until 31 December 2026. Read the FAQs for who 
- can use it and what it costs. Set by law or notice. Details: https://manis
- hpolidas.github.io/taxbachat/tips/#d20260816-17
+ n income or assets. Its last day is 31 December 2026. Read the FAQs for wh
+ o can use it and what it costs. Set by law or notice. Details: https://man
+ ishpolidas.github.io/taxbachat/tips/#d20260816-17
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -368,9 +369,9 @@ DTEND;VALUE=DATE:20260901
 SUMMARY:TaxBachat: Last day to file for 2025-26 (business or profession\, n
  o audit)
 DESCRIPTION:The Finance Act\, 2026 made 31 August the date for ITR-3 and IT
- R-4 filers who need no audit\, and for partners in such firms. Usual date:
-  confirm. Details: https://manishpolidas.github.io/taxbachat/tips/#d202608
- 31-19
+ R-4 filers who need no audit\, and for partners in such firms. Set by law 
+ or notice. Details: https://manishpolidas.github.io/taxbachat/tips/#d20260
+ 831-19
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -478,8 +479,9 @@ DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261031
 DTEND;VALUE=DATE:20261101
 SUMMARY:TaxBachat: Quarterly TDS return for July to September
-DESCRIPTION:Due for employers and others who deducted TDS. Usual date: conf
- irm. Details: https://manishpolidas.github.io/taxbachat/tips/#d20261031-25
+DESCRIPTION:Due for employers and others who deducted TDS. Set by law or no
+ tice. Details: https://manishpolidas.github.io/taxbachat/tips/#d20261031-2
+ 5
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -704,8 +706,9 @@ DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:TaxBachat: Quarterly TDS return for October to December
-DESCRIPTION:Due for employers and others who deducted TDS. Usual date: conf
- irm. Details: https://manishpolidas.github.io/taxbachat/tips/#d20270131-37
+DESCRIPTION:Due for employers and others who deducted TDS. Set by law or no
+ tice. Details: https://manishpolidas.github.io/taxbachat/tips/#d20270131-3
+ 7
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -913,34 +916,10 @@ UID:d20270430-48@taxbachat
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
-SUMMARY:TaxBachat: Composition scheme annual return (GSTR-4) for 2026-27
-DESCRIPTION:Taxpayers in the composition scheme file the annual return for 
- 2026-27. Usual date: confirm. Details: https://manishpolidas.github.io/tax
- bachat/tips/#d20270430-48
-URL:https://manishpolidas.github.io/taxbachat/tips/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Composition scheme annual return (GSTR-4) for 2026-27 is due in
-  a week
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Composition scheme annual return (GSTR-4) for 2026-27 is due to
- morrow
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:d20270430-49@taxbachat
-DTSTAMP:20261209T000000Z
-DTSTART;VALUE=DATE:20270430
-DTEND;VALUE=DATE:20270501
 SUMMARY:TaxBachat: TDS for March: deposit by 30 April
-DESCRIPTION:TDS deducted in March is deposited by 30 April\, not the 7th. U
- sual date: confirm. Details: https://manishpolidas.github.io/taxbachat/tip
- s/#d20270430-49
+DESCRIPTION:TDS deducted in March is deposited by 30 April\, not the 7th. S
+ et by law or notice. Details: https://manishpolidas.github.io/taxbachat/ti
+ ps/#d20270430-48
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -955,13 +934,14 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:d20270531-50@taxbachat
+UID:d20270531-49@taxbachat
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270531
 DTEND;VALUE=DATE:20270601
 SUMMARY:TaxBachat: Quarterly TDS return for January to March
-DESCRIPTION:Due for employers and others who deducted TDS. Usual date: conf
- irm. Details: https://manishpolidas.github.io/taxbachat/tips/#d20270531-50
+DESCRIPTION:Due for employers and others who deducted TDS. Set by law or no
+ tice. Details: https://manishpolidas.github.io/taxbachat/tips/#d20270531-4
+ 9
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -972,6 +952,28 @@ END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Quarterly TDS return for January to March is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d20270615-50@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:TaxBachat: Employers issue Form 130 for 2026-27
+DESCRIPTION:Your employer gives you Form 130 for tax year 2026-27 by 15 Jun
+ e. Check it against your AIS. Set by law or notice. Details: https://manis
+ hpolidas.github.io/taxbachat/tips/#d20270615-50
+URL:https://manishpolidas.github.io/taxbachat/tips/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Employers issue Form 130 for 2026-27 is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Employers issue Form 130 for 2026-27 is due tomorrow
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
@@ -997,24 +999,26 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:d20270615-52@taxbachat
+UID:d20270630-52@taxbachat
 DTSTAMP:20261209T000000Z
-DTSTART;VALUE=DATE:20270615
-DTEND;VALUE=DATE:20270616
-SUMMARY:TaxBachat: Employers issue Form 130 for 2026-27
-DESCRIPTION:Your employer gives you Form 130 for tax year 2026-27 by mid-Ju
- ne. Check it against your AIS. Usual date: confirm. Details: https://manis
- hpolidas.github.io/taxbachat/tips/#d20270615-52
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:TaxBachat: Composition scheme annual return (GSTR-4) for 2026-27
+DESCRIPTION:Taxpayers in the composition scheme file the annual return for 
+ 2026-27. Usual date: confirm. Details: https://manishpolidas.github.io/tax
+ bachat/tips/#d20270630-52
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Employers issue Form 130 for 2026-27 is due in a week
+DESCRIPTION:Composition scheme annual return (GSTR-4) for 2026-27 is due in
+  a week
 TRIGGER:-P7D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Employers issue Form 130 for 2026-27 is due tomorrow
+DESCRIPTION:Composition scheme annual return (GSTR-4) for 2026-27 is due to
+ morrow
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
@@ -1052,8 +1056,8 @@ DTEND;VALUE=DATE:20270901
 SUMMARY:TaxBachat: File your return for 2026-27 (business or profession\, n
  o audit)
 DESCRIPTION:Due for ITR-3 and ITR-4 filers who need no audit\, and for part
- ners in such firms. Usual date: confirm. Details: https://manishpolidas.gi
- thub.io/taxbachat/tips/#d20270831-54
+ ners in such firms. Set by law or notice. Details: https://manishpolidas.g
+ ithub.io/taxbachat/tips/#d20270831-54
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

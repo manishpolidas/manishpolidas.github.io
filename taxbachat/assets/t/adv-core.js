@@ -455,7 +455,8 @@
   }
   function alsoList(F, best, day) {
     var a = [], add = function (slug, text) { a.push(link(slug) + ": " + (text || info(slug).line)); };
-    if (F.filed === "no") add("belated-return-2025-26");
+    if (F.filed === "no" && iso(day) <= "2026-12-31") add("belated-return-2025-26");
+    else if (F.filed === "no") a.push(link("return-routes-2025-26", "Your 2025-26 options today") + ": the last day for a belated 2025-26 return was 31 December 2026.");
     else if (iso(day) <= "2027-03-31") add("revised-return-2025-26", "missed a deduction in last year’s return? A revised return for 2025-26 can be filed until 31 March 2027.");
     else a.push(link("return-routes-2025-26", "Your 2025-26 options today") + ": the revised return window for 2025-26 closed on 31 March 2027.");
     if (F.S && best === "old") add("claim-what-your-employer-missed");

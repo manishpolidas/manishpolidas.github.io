@@ -10,6 +10,25 @@
   var NAME = { eq: "equity-oriented fund", debt: "debt fund", other: "hybrid fund" };
   var ZERO = function () { return { st111a: 0, stSlab: 0, lt112a: 0, lt112: 0 }; };
 
+  // A pause (round 88): the SIP is paid for `at` months, then L months are missed (to the end when stopped for good).
+  // Units already bought stay invested, and later instalments are the amounts the plan would have reached anyway.
+  // The result is the plan's own lots less the missed ones. null when nothing was asked for.
+  function pause(v, lots, N, rd, year, base, disc) {
+    var ask = Math.max(0, Math.round(v.pz_n || 0)), at = Math.max(0, Math.round(v.pz_at || 0)), forGood = !!v.pz_stop;
+    if (!ask && !forGood) return at ? { note: "Enter how many months you would skip, or tick that you would stop for good, to see what the pause costs." } : null;
+    if (at >= N) return { note: "The SIP has only " + N + " instalments, so a pause after " + at + " of them changes nothing." };
+    var L = forGood ? N - at : Math.min(ask, N - at), cash = 0, lost = 0, g = ZERO();
+    lots.forEach(function (x, j) {
+      if (j >= at && j < at + L) { cash += x.a; lost += x.v; }
+      else g[x.b] += x.v - x.a;
+    });
+    var tax = Math.max(0, Q.delta(v, { g: ZERO(), bf: { stl: 0, ltl: 0 } }, { g: g, bf: { stl: 0, ltl: 0 } }, year).extra);
+    var value = Math.max(0, base.value - lost), after = value - tax;
+    return { L: L, at: at, toEnd: at + L >= N, cash: cash, lost: lost, growth: lost - cash, value: value, after: after,
+      lostAfter: base.after - after, lostReal: lost / disc,
+      note: !forGood && ask > L ? "Only " + L + " instalments were left to skip, so " + L + " are counted." : "" };
+  }
+
   function stop(msg) { return { empty: true, emptySub: msg }; }
   function firstOfNextMonth() {
     var a = Q.today().split("-");
@@ -46,7 +65,7 @@
         var a = amt * Math.pow(1 + su, y), Y = { n: y + 1, a: a, put: 0 };
         for (var k = 0; k < 12; k++) {
           var m = y * 12 + k, dt = Q.addMonths(sd, m), worth = a * Math.pow(1 + i, N - m), fd = Q.fund(ty, dt, rd);
-          lots.push({ d: dt, a: a, v: worth });
+          lots.push({ d: dt, a: a, v: worth, b: fd.bucket });
           g[fd.bucket] += worth - a;
           if (fd.long) lt += worth - a; else { st += worth - a; stLots++; }
           Y.put += a; inv += a; value += worth;
@@ -65,15 +84,26 @@
       var tax = Math.max(0, d.extra), after = value - tax, free = Math.min(d.n1.b.lt112a, Q.EXEMPT);
       var disc = f ? Math.pow(1 + f, yrs) : 1, real = value / disc, realAfter = after / disc;
 
+      var pz = pause(v, lots, N, rd, year, { value: value, after: after }, disc);
+      if (pz && pz.note) notes.push(pz.note);
+      if (pz && !pz.L) pz = null;
+
       // ---- the result
       var sub = ["You put in " + M(inv) + " over " + yrs + (yrs === 1 ? " year" : " years") + "; the gain is " + M(gain) + "."];
       sub.push("Redeemed in full on " + Q.words(rd) + ", the tax would be " + M(tax) + ", leaving " + M(after) + ".");
       if (f) sub.push("At " + T.pct(f, 1) + " a year price rise, " + M(after) + " then buys what " + M(realAfter) + " buys today.");
 
+      if (pz) sub.push((pz.toEnd ? "If you stop after " + pz.at + (pz.at === 1 ? " instalment" : " instalments") + " and leave the money invested" :
+        "If you skip " + pz.L + (pz.L === 1 ? " month" : " months") + (pz.at ? " after " + pz.at + (pz.at === 1 ? " instalment" : " instalments") : " at the start")) +
+        ", you end with " + M(pz.value) + " before tax: " + M(pz.lost) + " less.");
+
       var lines = [["Total invested", inv], ["Gain", gain], ["Value at the end", value],
         st ? ["Short-term part of the gain", st] : null, lt ? ["Long-term part of the gain", lt] : null,
         ["Tax if you redeem it all at the end", tax], ["Value after that tax", after],
         f ? ["Value at the end, in today’s money", real] : null, f ? ["After tax, in today’s money", realAfter] : null];
+      if (pz) lines.push(["With the pause: value at the end", pz.value], ["With the pause: how much less", pz.lost],
+        ["Of that, instalments you did not pay", pz.cash], ["Of that, growth missed", pz.growth],
+        ["With the pause: value after tax", pz.after], f ? ["How much less, in today’s money", pz.lostReal] : null);
 
       var head = ["Year", "Monthly SIP", "Put in that year", "Total invested", "Value at year end", "Gain"];
       if (f) head.push("Value in today’s money");
@@ -91,6 +121,8 @@
       if (ty === "eq" && d.n1.b.lt112a > Q.EXEMPT) hint.push("Redeeming everything at once uses only one year’s " + Q.exL() + " tax-free limit. Spreading the redemptions over several tax years, or an " +
         '<a href="../swp-tax-calculator/">SWP</a>, uses the limit each year. Long-term gains on shares and other equity funds sold in the same year share it.');
       if (r === 0) hint.push("With a 0% return there is no gain, so no tax: the value is what you put in.");
+      if (pz) hint.push(r === 0 ? "At a 0% return the pause costs only the " + M(pz.cash) + " you did not put in." :
+        "<b>The pause costs more than the money you kept.</b> You kept " + M(pz.cash) + " in hand, and missed " + M(pz.growth) + " of growth at your assumed return. The earlier the pause, the more growth is missed.");
       notes.forEach(function (x) { hint.push(x); });
 
       var work = [
@@ -103,6 +135,9 @@
       if (st) work.push(["Short-term gains", ty === "eq" ? "Instalments held 12 months or less on " + Q.words(rd) : ty === "other" ? "Instalments held 24 months or less" : "Debt fund: every instalment, whatever the holding", st]);
       if (lt) work.push(["Long-term gains", "Instalments held more than " + longM + " months (section 2(101) of the Income-tax Act, 2025)", lt]);
       work = work.concat(Q.workTail(d));
+      if (pz) work.push(["Pause: instalments missed", pz.L + (pz.L === 1 ? " instalment" : " instalments") + ", from number " + (pz.at + 1) + " to number " + (pz.at + pz.L), pz.cash],
+        ["Pause: what they would have become", "Each missed instalment grown to " + Q.words(rd) + ", added up", pz.lost],
+        ["Pause: value at the end", M(value) + " − " + M(pz.lost), pz.value]);
 
       var csv = [head].concat(rows.map(function (rw) { return rw.map(function (x) { return typeof x === "number" ? Math.round(x) : x; }); }));
 
@@ -114,7 +149,9 @@
           "The tax uses the " + year + " slabs and rates" + (Q.taxYear(rd) !== year ? " (the redemption falls in " + Q.taxYear(rd) + ", whose rates are not known yet)" : "") +
           ", your other income as entered, and no other gains that year. Exit loads and stamp duty are left out."],
         n: { invested: inv, value: value, gain: gain, tax: tax, after: after, real: real, realAfter: realAfter, st: st, lt: lt,
-          stLots: stLots, months: N, free: free, years: yrs, y1val: years[0].val, lastA: years[years.length - 1].a },
+          stLots: stLots, months: N, free: free, years: yrs, y1val: years[0].val, lastA: years[years.length - 1].a,
+          pzMonths: pz ? pz.L : 0, pzCash: pz ? pz.cash : 0, pzLost: pz ? pz.lost : 0, pzGrowth: pz ? pz.growth : 0, pzValue: pz ? pz.value : value,
+          pzAfter: pz ? pz.after : after, pzReal: pz ? pz.lostReal : 0 },
         share: "My SIP of " + M(amt) + " a month for " + yrs + (yrs === 1 ? " year" : " years") + " at an assumed " + T.pct(r, 1) + ": " + M(value) + ", " + M(after) + " after tax."
       };
     }

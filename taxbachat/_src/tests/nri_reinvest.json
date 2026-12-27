@@ -1,0 +1,21 @@
+{
+ "page": "nri-reinvest-within-six-months/",
+ "fn": "nri-reinvest-within-six-months",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the net sale price"}},
+  {"name": "Gain above the net price", "in": {"net": "100", "gain": "200"}, "expect": {"empty": true, "emptySub": "~Check the two figures"}},
+  {"name": "Example: 10,00,000 x 30/40 = 7,50,000 exempt; 2,50,000 x 12.5% x 1.04 = 32,500; without 1,30,000. Hold from 10 Nov 2026: free on 11 Nov 2029", "in": {"sold": "2026-08-20", "net": "4000000", "gain": "1000000", "nwk_1": "dep", "nwd_1": "2026-11-10", "nwc_1": "3000000"}, "expect": {"n.ok": 1, "n.spared": 750000, "n.taxed": 250000, "n.tax": 32500, "n.full": 130000, "n.save": 97500, "n.back": 0, "hint": "~20 Feb 2027", "next": "~11 Nov 2029"}},
+  {"name": "Whole price reinvested, and more: only the gain is spared", "in": {"sold": "2026-08-20", "net": "4000000", "gain": "1000000", "nwd_1": "2026-11-10", "nwc_1": "5000000"}, "expect": {"n.spared": 1000000, "n.taxed": 0, "n.tax": 0}},
+  {"name": "Sold 31 Aug 2025: last day 28 Feb 2026, on it counts", "in": {"sold": "2025-08-31", "net": "4000000", "gain": "1000000", "nwd_1": "2026-02-28", "nwc_1": "4000000"}, "expect": {"n.spared": 1000000, "notes": "~115F"}},
+  {"name": "A day later does not", "in": {"sold": "2025-08-31", "net": "4000000", "gain": "1000000", "nwd_1": "2026-03-01", "nwc_1": "4000000"}, "expect": {"n.spared": 0, "n.taxed": 1000000, "sub": "~28 Feb 2026"}},
+  {"name": "Bought before the sale, or property: neither counts", "in": {"sold": "2026-08-20", "net": "4000000", "gain": "1000000", "nwd_1": "2026-08-19", "nwc_1": "1000000", "nwk_2": "no", "nwd_2": "2026-09-19", "nwc_2": "1000000"}, "expect": {"n.counted": 0, "n.spared": 0}},
+  {"name": "Planned, still in time", "in": {"sold": "2026-08-20", "net": "4000000", "gain": "1000000", "nwc_1": "2000000"}, "expect": {"n.spared": 500000, "verdict": "~as planned"}},
+  {"name": "Planned, but the last day has passed", "in": {"sold": "2026-05-20", "net": "4000000", "gain": "1000000", "nwc_1": "2000000"}, "expect": {"n.spared": 0, "sub": "~20 Nov 2026"}},
+  {"name": "Two investments, one cashed on the third anniversary: its 2,50,000 comes back, 32,500 tax", "in": {"sold": "2026-08-20", "net": "4000000", "gain": "1000000", "nwd_1": "2026-11-10", "nwc_1": "3000000", "nwd_2": "2026-12-10", "nwc_2": "1000000", "nws_2": "2029-12-10"}, "expect": {"n.spared": 1000000, "n.back": 250000, "n.taxBack": 32500, "hint": "~2029-30"}},
+  {"name": "Sold the day after the third anniversary: nothing comes back", "in": {"sold": "2026-08-20", "net": "4000000", "gain": "1000000", "nwd_1": "2026-11-10", "nwc_1": "4000000", "nws_1": "2029-11-11"}, "expect": {"n.back": 0}},
+  {"name": "Short-term gain: no relief", "in": {"term": "short", "net": "4000000", "gain": "1000000", "nwc_1": "4000000"}, "expect": {"n.ok": 0, "n.spared": 0, "sub": "~only long-term"}},
+  {"name": "Normal rules chosen: no relief", "in": {"route": "normal", "net": "4000000", "gain": "1000000", "nwc_1": "4000000"}, "expect": {"n.ok": 0, "n.spared": 0}},
+  {"name": "Not bought in foreign currency", "in": {"fx": "no", "net": "4000000", "gain": "1000000"}, "expect": {"n.ok": 0, "sub": "~foreign currency"}}
+ ]
+}

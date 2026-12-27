@@ -225,7 +225,8 @@ def tools(ui):
         out_title="Special rules vs normal rules",
         related=["nri-special-20-percent-regime", "nri-no-return-if-only-investment-income",
                  "ltcg-exemption-on-shares", "dtaa-relief-and-foreign-tax-credit"],
-        next=[("nri-share-fund-tax-calculator", "NRI tax on shares and mutual funds"),
+        next=[("nri-reinvest-within-six-months", "Reinvested the sale price? Each investment’s dates and lock", "en"),  # round-77 nri-reinvest-within-six-months
+              ("nri-share-fund-tax-calculator", "NRI tax on shares and mutual funds"),
               ("residential-status-calculator", "Check your residential status"),
               ("nre-nro-calculator", "NRE or NRO account"),
               ("nri-income-tax-calculator", "All your Indian income: NRI tax for the year", "en")],  # round-72 nri-income-tax-calculator

@@ -2161,6 +2161,9 @@ GUIDE_NEXT["section-54ec-bonds"] = (
 # ---- BEGIN round-76 current-year-loss-setoff-planner (GUIDE_CALC addition: sections 108 to 113 of the 2025 Act)
 GUIDE_CALC.update({"set-off-fo-losses": ("current-year-loss-setoff-planner", "what an F&O loss can reduce this year")})
 # ---- END round-76 current-year-loss-setoff-planner
+# ---- BEGIN round-77 home-loan-2-lakh-eligibility (GUIDE_CALC addition: sections 21(7) and 22(2) of the 2025 Act)
+GUIDE_CALC.update({"two-self-occupied-homes": ("home-loan-2-lakh-eligibility", "the interest limit for both homes together")})
+# ---- END round-77 home-loan-2-lakh-eligibility
 
 
 def guide_calc(b):

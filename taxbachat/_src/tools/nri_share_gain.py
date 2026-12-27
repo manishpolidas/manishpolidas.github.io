@@ -162,7 +162,8 @@ def tools(ui):
                "currency. This page does not know SBI’s rates: you type them. The example’s rates are an illustration "
                "only, not SBI’s for any day. It works out the gain, not the tax on it. Information, not advice.",
         related=["nri-no-return-if-only-investment-income", "dtaa-relief-and-foreign-tax-credit", "carry-forward-losses"],
-        next=[("nri-share-fund-tax-calculator", "Work out the tax on your gains and the TDS refund"),
+        next=[("nri-reinvest-within-six-months", "Reinvesting the sale price? The gain that escapes tax", "en"),  # round-77 nri-reinvest-within-six-months
+              ("nri-share-fund-tax-calculator", "Work out the tax on your gains and the TDS refund"),
               ("foreign-income-rupee-converter", "Which day’s TT rate for other foreign income")],
         sections=[
             ("When the gain is worked out in foreign currency", "<p>Section 72(6) of the Income-tax Act, 2025 (old "

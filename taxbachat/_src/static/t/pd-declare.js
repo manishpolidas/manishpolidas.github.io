@@ -37,6 +37,90 @@
     return TB.tax.compute(Object.assign({ year: TB.year(), regime: regime }, base, extra)).total;
   }
 
+  // ---- round-90 E3: the reader's own proof worksheet, in the order of the table in rule 205(2) of the Income-tax Rules,
+  // 2026: 1 rent ("Name, address and Permanent Account Number of the landlord or landlords, where the aggregate rent paid
+  // during the tax year exceeds ₹ 100000 and relationship with the landlord, if any"), 2 leave travel ("Evidence of
+  // expenditure"), 3 house-property interest ("Name, address and Permanent Account Number of the lender"), 4 Chapter VIII
+  // ("Evidence of investment or expenditure"). The html holds blanks (.pd-w); render() fills them with textContent, so
+  // typed names and PANs are never in the result, a link, saved data, copied text or the CSV.
+  var BLANK = "____________", PAN_RENT = 100000, WIDS = ["w_ln", "w_la", "w_lp", "w_lr", "w_bn", "w_ba", "w_bp"];
+  function said(v, k) { return String(v[k] == null ? "" : v[k]).replace(/\s+/g, " ").trim(); }
+  function pan(s) { return s.replace(/\s/g, "").toUpperCase(); }
+  function panOk(s) { return /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan(s)); }
+  // c: { old, left, paid, afterAnn, afterWith, items: plist, ticks }
+  function sheet(v, c) {
+    var by = {}, miss = [], drop = {}, any = 0, out = [];
+    c.items.forEach(function (x) { by[x.k] = x; });
+    function gap(id) { return "<span class=\"pd-w\" lang=\"en-IN\" data-w=\"" + id + "\">" + BLANK + "</span>"; }
+    function dl(a) { return "<dl>" + a.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>"; }
+    function need(k, what) { miss.push(what); drop[k] = 1; }
+    function panNeed(k, id, who, ticked) {
+      var s = said(v, id);
+      if (s ? !panOk(s) : !ticked) need(k, who + "’s PAN" + (s ? ": check it. A PAN is 5 letters, 4 digits and 1 letter" : ""));
+    }
+    function st(k) { return by[k].ok ? "Ready (ticked above)" : "Not ticked yet"; }
+    if (by.hra) {
+      any = 1;
+      var over = v.rent > PAN_RENT, rows = [["Rent for the year", M(v.rent)], ["Landlord’s name", gap("w_ln")], ["Address", gap("w_la")],
+        ["PAN", gap("w_lp")], ["Relationship", gap("w_lr")], ["Rent receipts or agreement", st("hra")]];
+      if (over) {
+        if (!said(v, "w_ln")) need("hra", "Landlord’s name");
+        if (!said(v, "w_la")) need("hra", "Landlord’s address");
+        panNeed("hra", "w_lp", "Landlord", c.ticks.pan);
+        if (!said(v, "w_lr")) need("hra", "Whether the landlord is related to you");
+      }
+      if (!by.hra.ok) need("hra", "Rent receipts or the rent agreement");
+      out.push("<b>House rent allowance</b>" + dl(rows) + (over ? "" : "<p class=\"small\">Rent is not over " + M(PAN_RENT) + " for the year, so the rule does not ask for the landlord’s PAN. Your employer may still ask for these details.</p>"));
+    } else out.push("<b>House rent allowance</b><p class=\"small\">No claim entered. It needs both HRA and rent.</p>");
+    if (by.lta) {
+      any = 1; if (!by.lta.ok) need("lta", "Leave travel tickets and bills");
+      out.push("<b>Leave travel</b>" + dl([["Amount claimed", M(v.lta)], ["Tickets and bills", st("lta")]]));
+    } else out.push("<b>Leave travel</b><p class=\"small\">No claim entered.</p>");
+    if (by.home) {
+      any = 1;
+      if (!said(v, "w_bn")) need("home", "Lender’s name");
+      if (!said(v, "w_ba")) need("home", "Lender’s address");
+      panNeed("home", "w_bp", "Lender", false);
+      if (!by.home.ok) need("home", "Interest certificate from the lender");
+      out.push("<b>Home-loan interest</b>" + dl([["Interest for the year", M(v.home)], ["Lender’s name", gap("w_bn")], ["Address", gap("w_ba")], ["PAN", gap("w_bp")], ["Interest certificate", st("home")]]));
+    } else out.push("<b>Home-loan interest</b><p class=\"small\">No claim entered.</p>");
+    var DED = [["prin", "Home-loan principal", v.prin, "Principal certificate from the lender"], ["c80x", "Other 80C items (now section 123)", v.c80x, "Receipts or statements for your 80C items"],
+      ["nps", "Your own NPS", v.nps, "NPS receipt or statement"], ["d80", "Health insurance, self and family", v.d80, "Health insurance receipt, self and family"],
+      ["d80p", "Health insurance, parents", v.d80p, "Health insurance receipt, parents"]].filter(function (x) { return by[x[0]]; });
+    var own = [["epf", "Your PF", v.epf], ["enps", "Employer’s NPS", v.enps]].filter(function (x) { return by[x[0]]; });
+    DED.forEach(function (x) { any = 1; if (!by[x[0]].ok) need(x[0], x[3]); });
+    if (own.length) any = 1;
+    out.push("<b>Deductions (Chapter VIII)</b>" + (DED.length || own.length ? dl(DED.map(function (x) { return [x[1], M(x[2]) + ". Receipt: " + st(x[0]).toLowerCase()]; })
+      .concat(own.map(function (x) { return [x[1], M(x[2]) + ". Payroll usually has this already"]; }))) : "<p class=\"small\">No claim entered.</p>"));
+
+    // Tax at risk: the page's own working with every claim that still misses something left out together.
+    var gone = Object.keys(drop).length, risk = gone ? Math.max(0, c.afterWith(drop) - c.afterAnn) : 0, w = c.afterAnn + risk;
+    var riskM = c.left ? R((Math.max(0, w - c.paid) - Math.max(0, c.afterAnn - c.paid)) / c.left) : 0, line;
+    if (!any) line = "Enter a claim above, such as rent or 80C, to fill this worksheet.";
+    else if (!gone) line = "<b>Nothing is missing</b> from this list. Your employer may still ask for more.";
+    else if (!risk) line = c.old ? "On these figures the missing items do not change your tax for the year." : "In the new regime these claims do not lower your tax, so no extra TDS is at risk. They matter only if you use the old regime.";
+    else line = "<b>At risk: about " + M(risk) + " more tax for the year</b> if payroll drops every claim with something missing." +
+      (!c.left ? " No months are left, so claim what you are due in your return." : riskM ? " That is about " + M(riskM) + " more TDS a month over " + c.left + " month" + (c.left > 1 ? "s" : "") + "." : " The TDS already cut covers it, so your monthly TDS may not rise, but your refund would be smaller.");
+    return { n: { missing: miss.length, risk: risk, riskM: riskM }, miss: miss, html: "<div lang=\"en-IN\"><div class=\"pd-ws\"><h3>My proof worksheet</h3><p class=\"small\"><b>My own notes, not Form 124.</b> Do not hand this in as the form. Copy the details into the form or portal your employer gives you.</p>" +
+      "<ol>" + out.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol>" +
+      (miss.length ? "<p><b>Still missing</b></p><ul class=\"bullets\">" + miss.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" : "") + "<p>" + line + "</p></div>" +
+      (gone && risk ? "<p class=\"small\">Can’t get a proof in time? See <a href=\"" + TB.base + "proof-gap-rescue/\">what you can still fix or claim later</a>.</p>" : "") + "</div>" };
+  }
+  function fillSheet(v) {
+    document.querySelectorAll("#tx .pd-w").forEach(function (el) {
+      var k = el.getAttribute("data-w"), s = said(v, k);
+      if (s) el.textContent = /p$/.test(k) ? pan(s) : s;
+    });
+  }
+  function printSheet() {
+    var doc = document.querySelector("#tx .pd-ws"), box = document.createElement("div"); if (!doc) return;
+    var end = function () { document.body.classList.remove("pd-one"); box.remove(); window.removeEventListener("afterprint", end); };
+    box.id = "pd-print"; box.appendChild(doc.cloneNode(true)); document.body.appendChild(box); document.body.classList.add("pd-one");
+    window.addEventListener("afterprint", end); window.print();
+  }
+  if (typeof document !== "undefined") document.addEventListener("click", function (e) { if (e.target && e.target.id === "pd-go") printSheet(); });
+  // ---- end round-90 E3
+
   function calc(v) {
     var salary = v.salary;
     if (!salary) return { empty: true, emptySub: "Enter your gross salary to see the sheet." };
@@ -145,6 +229,9 @@
       (pOpen && old ? "<p class=\"small\">Not yet ready: about " + M(pOpen) + " more tax for the year if none of these is proven (each figure above is on its own).</p>" : "") +
       "<p class=\"small mu\">Your employer sets the date and which proofs it accepts. An estimate, not your payslip.</p>";
 
+    // round-90 E3: only when asked for, or once one of its fields is filled.
+    var ws = v.ws || WIDS.some(function (k) { return said(v, k); }) ? sheet(v, { old: old, left: left, paid: paid, afterAnn: afterAnn, afterWith: afterWith, items: plist, ticks: pt }) : null;
+
     var verdict, sub;
     if (!left) { verdict = "The tax year is over"; sub = "No months are left to spread TDS. Claim what you are due in your income tax return."; }
     else {
@@ -187,8 +274,8 @@
       rows: [["Tax for the year, no declaration", beforeAnn], ["Tax for the year, after declaring", afterAnn], ["Old regime, after declaring", afterOld], ["New regime", afterNew],
         ["TDS assumed paid so far", paid]],
       hint: hint,
-      html: "<p class=\"small\">Months left in the tax year: <b>" + left + "</b>.</p>" + phtml + html,
-      proofs: { text: pText, date: pDate },
+      html: "<p class=\"small\">Months left in the tax year: <b>" + left + "</b>.</p>" + (ws ? ws.html : "") + phtml + html,
+      proofs: { text: pText, date: pDate }, ws: ws,
       work: [
         ["HRA exemption", old ? "Least of HRA " + M(v.hra) + ", rent less 10% of basic " + M(R(Math.max(0, v.rent - 0.1 * basic))) + ", " + (v.city === "other" ? "40%" : "50%") + " of basic " + M(R(basic * (v.city === "other" ? 0.4 : 0.5))) : "Not in the new regime", old ? hraEx : 0],
         ["Old regime deductions", "80C " + M(c80d) + " + NPS " + M(nps) + " + 80D " + M(d80 + d80p) + " + employer NPS " + M(enpsFor("old")), c80d + nps + d80 + d80p + enpsFor("old")],
@@ -230,6 +317,9 @@
   // Ticks and the date are saved as they change; the page's Reset clears them.
   function render(r, v, ctx) {
     var box = document.getElementById("tx");
+    // round-90 E3. The print button sits in the form: leaving a field redraws the result, which would lose a click on a button there.
+    var go = document.getElementById("pd-go"); if (go) go.hidden = !r.ws;
+    if (r.ws) fillSheet(v);
     if (!box || r.empty) return;
     box.querySelectorAll("input[data-pf]").forEach(function (cb) {
       cb.addEventListener("change", function () {

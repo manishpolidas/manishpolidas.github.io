@@ -76,7 +76,8 @@ def tools(ui):
         next=[("notice-served-date-and-reply-clock", "Not sure when it was served? Work out the dates", "en"),
               ("ca-handoff-pack", "Pack your papers for a chartered accountant"),
               ("compliance-penalty-finder", "The penalty for not replying"),
-              ("tax-time-limits-checker", "Time limits for other notices")],
+              ("tax-time-limits-checker", "Time limits for other notices"),
+              ("appeal-additional-evidence-checker", "Order already made? Giving a paper you missed")],  # round-81
         assume="Checks the time limit of a scrutiny notice only. The list of papers is practical help, not a list from the Act.",
         small="Information, not advice. The draft is your own letter to edit, not an official form. Not the Income Tax Department.",
         sections=[

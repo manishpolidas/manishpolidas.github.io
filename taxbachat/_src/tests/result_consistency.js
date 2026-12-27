@@ -38,6 +38,10 @@ const ALLOW = {
   // ---- BEGIN round-80 scrutiny-notice-first-response
   "scrutiny-notice-first-response": { custom: "the button that copies the draft, outside the result HTML so a repaint can't replace it mid-click" },
   // ---- END round-80 scrutiny-notice-first-response
+  // ---- BEGIN round-81 appeal-additional-evidence-checker, appeal-grounds-organiser
+  "appeal-additional-evidence-checker": { custom: "the button that copies the outline, outside the result HTML so a repaint can't replace it mid-click" },
+  "appeal-grounds-organiser": { custom: "the buttons that copy and download the notes, outside the result HTML so a repaint can't replace them mid-click" },
+  // ---- END round-81 appeal-additional-evidence-checker, appeal-grounds-organiser
   "it-employee-tax-planner": { next: "the plan's steps, biggest saving first, are the result itself, not links onward" },
   "tax-notice-risk-checker": { next: "each finding carries its own next step (\"Next: …\"); they are the result, not links onward" },
   "income-tax-on-15-lakh-salary": { buttons: "a salary page's small calculator: the full comparison, with Copy result, WhatsApp and Copy link, is one click away on old-vs-new (the page links to it with the salary filled in); Print is here" },

@@ -1,0 +1,19 @@
+{
+ "page": "tds-statement-correction-window/",
+ "fn": "tds-statement-correction-window",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the date"}},
+  {"name": "Q1 2026-27: due July 2026, year ends March 2027, + 2 = 31 March 2029; processing + 1 = 2028; default + 6 = 2033", "in": {"ty": "2026", "sk": "tds", "qt": "1", "fd": "2026-07-28", "er": "pan"}, "expect": {"n.last": 20290331, "n.proc": 20280331, "n.procC": 0, "n.def": 20330331, "n.open": 1, "verdict": "~Correct it by"}},
+  {"name": "Planned correction in April 2027 (year ends March 2028): processed by March 2029", "in": {"ty": "2026", "sk": "tds", "qt": "1", "fd": "2026-07-28", "cd": "2027-04-10"}, "expect": {"n.procC": 20290331, "n.def": 20330331}},
+  {"name": "Already corrected", "in": {"ty": "2026", "sk": "tds", "qt": "1", "fd": "2026-07-28", "cd": "2026-12-01"}, "expect": {"n.procC": 20280331, "verdict": "~Corrected in time", "next": "~fresh certificate"}},
+  {"name": "Planned after the last date", "in": {"ty": "2026", "sk": "tds", "qt": "1", "fd": "2026-07-28", "cd": "2029-04-01"}, "expect": {"n.procC": 0, "sub": "~too late"}},
+  {"name": "Q4 2026-27: due May 2027, so 31 March 2030; filed June 2027, processed by March 2029", "in": {"ty": "2026", "sk": "tds", "qt": "4", "fd": "2027-06-01", "_today": "2027-07-01"}, "expect": {"n.last": 20300331, "n.proc": 20290331, "n.def": 20330331}},
+  {"name": "Q3 2023-24: due January 2024, closed 31 March 2026", "in": {"ty": "2023", "sk": "tds", "qt": "3", "fd": "2024-01-30"}, "expect": {"n.last": 20260331, "n.open": 0, "n.def": 0, "verdict": "~was"}},
+  {"name": "Q4 2023-24: due May 2024, open to 31 March 2027; 94 days from 27 December", "in": {"ty": "2023", "sk": "tds", "qt": "4", "fd": "2024-05-30"}, "expect": {"n.last": 20270331, "n.left": 94, "n.open": 1}},
+  {"name": "Form 141 for March 2027: due 30 April 2027, so 2030", "in": {"ty": "2026", "sk": "f141", "qt": "6", "fd": "2027-04-20", "_today": "2027-07-01"}, "expect": {"n.last": 20300331}},
+  {"name": "Form 141 with a quarter picked", "in": {"ty": "2026", "sk": "f141", "qt": "1", "fd": "2026-07-20"}, "expect": {"empty": true, "emptySub": "~Form 141 month"}},
+  {"name": "Filed before the quarter ended", "in": {"ty": "2026", "sk": "tds", "qt": "2", "fd": "2026-07-28"}, "expect": {"empty": true, "emptySub": "~had not ended"}},
+  {"name": "Filed after today", "in": {"ty": "2026", "sk": "tds", "qt": "1", "fd": "2027-07-28"}, "expect": {"empty": true, "emptySub": "~not after today"}}
+ ]
+}

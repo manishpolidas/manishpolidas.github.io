@@ -92,6 +92,7 @@ def tools(ui):
         out_title="TDS on payments to one payee, tax year 2026-27", css=CSS, small=SMALL,
         related=["lower-tds-certificate"],
         next=[("tds-deductor-ledger", "Several payees, or payments for a business: the TDS ledger"),
+              ("tds-certificate-issue-planner", "Certificates you must give out, and by when", "en"),  # round-80 tds-certificate-issue-planner
               ("tds-late-interest-fee-calculator", "Interest and fee if the TDS is late")],
         sections=[
             ("How this is worked out", ui.steps([

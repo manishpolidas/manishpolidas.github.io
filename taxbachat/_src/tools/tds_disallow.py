@@ -87,6 +87,7 @@ def tools(ui):
                "that all of it was missed or late. Added tax is at this year’s rates, before any minimum tax. Information, not advice.",
         related=["business-expenses"],
         next=[("tds-default-relief-payee-filed", "Payee already paid the tax? Check the relief", "en"),
+              ("tds-statement-correction-window", "Mistake in a filed TDS statement? Last date to correct it", "en"),  # round-80 tds-statement-correction-window
               ("tds-late-interest-fee-calculator", "Interest and late fee, step by step"),
               ("tds-rate-finder", "Was TDS due at all? Check the limit and rate"),
               ("unpaid-dues-deduction-checker", "Other costs that count only when paid", "en")],

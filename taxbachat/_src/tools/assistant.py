@@ -1811,6 +1811,22 @@ Q("tds-default-relief", "biz", "I missed TDS but the payee already paid the tax.
        "missed tds payee paid tax"],
   kw="missed tds payee already paid tax form 149 26a certificate assessee in default relief 398(2) 201(1)", s=["itd"])
 # ---- END round-79 tds-not-deducted-expense-disallowance, tds-default-relief-payee-filed
+
+# ---- BEGIN round-80 tds-certificate-issue-planner, tds-statement-correction-window (sections 395(4), 397(3)(f), 398(5), 399 and 465 of the 2025 Act)
+Q("tds-cert-issue", "biz", "I deducted TDS. By when must I give the certificate?",
+  "Salary: Form 130 by 15 June after the tax year. Most other TDS: Form 131, within 15 days of the quarterly statement’s due date, so 15 August, "
+  "15 November, 15 February and 15 June. If you are late, a penalty of ₹500 a day is possible, up to the tax itself (sections 395(4) and 465 of the "
+  "Income-tax Act, 2025).",
+  br=[], tl=["tds-certificate-issue-planner", "tds-deductor-ledger"],
+  alt=["last date to issue tds certificate", "penalty for late tds certificate", "when should employer issue form 16", "issue form 131 to vendor"],
+  kw="issue give certificate deductor form 130 131 132 133 late penalty", s=["itd"], ck="2026-12-27")
+Q("tds-correction", "biz", "I put a wrong PAN or amount in a filed TDS statement. Can I still correct it?",
+  "Yes, for two years from the end of the tax year in which the statement was due (section 397(3)(f) of the Income-tax Act, 2025). For April to June "
+  "2026 that is 31 March 2029. For January to March 2027, due in May 2027, it is 31 March 2030.",
+  br=[], tl=["tds-statement-correction-window", "tds-late-interest-fee-calculator"],
+  alt=["tds return correction last date", "wrong pan in tds return", "revise tds return", "correct filed tds statement"],
+  kw="correction statement tds return revise wrong pan amount challan filed", s=["itd"], ck="2026-12-27")
+# ---- END round-80 tds-certificate-issue-planner, tds-statement-correction-window
 # ---- BEGIN round-79 loan-interest-double-claim-checker, sovereign-gold-bond-exit-route (sections 72(3) and 70(1)(x) of the 2025 Act)
 Q("loan-interest-in-cost", "invest", "Can I add home loan interest to my flat’s cost when selling?",
   "Not the interest you claimed as a deduction: section 72(3) of the Income-tax Act, 2025 keeps it out of the gain calculation. "

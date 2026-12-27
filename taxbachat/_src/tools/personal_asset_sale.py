@@ -128,6 +128,7 @@ def tools(ui):
         related=["long-term-holding-periods", "carry-forward-losses", "gifts-from-relatives"],
         next=[("gold-tax-calculator", "Gold, gold ETFs and Sovereign Gold Bonds"),
               ("sovereign-gold-bond-exit-route", "Gold bond: redeem with the RBI or sell on the exchange?", "en"),  # round-79 sovereign-gold-bond-exit-route
+              ("gold-egr-conversion-cost", "Turned gold into an electronic receipt? Cost and date", "en"),  # round-79 gold-egr-conversion-cost
               ("capital-gain-type-finder", "Is my gain short-term or long-term?"),
               ("crypto-tax-calculator", "Crypto, NFTs and other virtual digital assets"),
               ("capital-gains-exemption-calculator", "Save the tax on a long-term gain by buying a house"),

@@ -1,0 +1,19 @@
+{
+ "page": "gold-egr-conversion-cost/",
+ "fn": "gold-egr-conversion-cost",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the conversion date"}},
+  {"name": "Conversion only: cost and date carry", "in": {"dir": "g2e", "cdate": "2026-06-01", "ltd_1": "2025-01-10", "ltc_1": 400000}, "expect": {"n.cost": 400000, "n.tax": null, "verdict": "~No tax on the conversion", "sub": "~10 January 2025"}},
+  {"name": "Example: 6L - 4L = 2L. 12 months: x 12.5% x 1.04 = 26,000. 24 months: slab, 14.25L to 16.25L = (1.75L x 15% + 25,000 x 20%) x 1.04 = 32,500", "in": {"dir": "g2e", "cdate": "2026-06-01", "ltd_1": "2025-01-10", "ltc_1": 400000, "ltg_1": 50, "sdate": "2026-09-01", "sprice": 600000, "salary": 1500000}, "expect": {"n.gain": 200000, "n.tax": 26000, "n.tax24": 32500, "hint": "~12 or 24"}},
+  {"name": "Receipt into gold: 24 months, so the same dates are short-term", "in": {"dir": "e2g", "cdate": "2026-06-01", "ltd_1": "2025-01-10", "ltc_1": 400000, "sdate": "2026-09-01", "sprice": 600000, "salary": 1500000}, "expect": {"n.tax": 32500, "n.tax24": null, "hint": ""}},
+  {"name": "Exactly 24 months is short-term, a day later long-term", "in": {"dir": "e2g", "cdate": "2026-06-01", "ltd_1": "2024-09-01", "ltc_1": 400000, "sdate": "2026-09-02", "sprice": 600000, "salary": 1500000}, "expect": {"n.tax": 26000}},
+  {"name": "Two lots by weight, receipt: 3L each; long 3L-2L = 1L x 12.5% = 12,500; short 3L-2.6L = 40,000 x 15% = 6,000; x 1.04 = 19,240", "in": {"dir": "g2e", "cdate": "2026-06-01", "ltd_1": "2023-01-10", "ltc_1": 200000, "ltg_1": 25, "ltd_2": "2026-04-10", "ltc_2": 260000, "ltg_2": 25, "sdate": "2026-09-01", "sprice": 600000, "salary": 1500000}, "expect": {"n.cost": 460000, "n.gain": 140000, "n.tax": 19240}},
+  {"name": "Short-term loss of 40,000 comes off the 1L long-term gain: 60,000 x 12.5% x 1.04 = 7,800", "in": {"dir": "g2e", "cdate": "2026-06-01", "ltd_1": "2023-01-10", "ltc_1": 200000, "ltg_1": 25, "ltd_2": "2026-04-10", "ltc_2": 340000, "ltg_2": 25, "sdate": "2026-09-01", "sprice": 600000, "salary": 1500000}, "expect": {"n.gain": 60000, "n.tax": 7800}},
+  {"name": "Two lots, no grams, with a sale", "in": {"dir": "g2e", "cdate": "2026-06-01", "ltd_1": "2023-01-10", "ltc_1": 200000, "ltd_2": "2026-04-10", "ltc_2": 260000, "sdate": "2026-09-01", "sprice": 600000}, "expect": {"empty": true, "emptySub": "~grams"}},
+  {"name": "Loss", "in": {"dir": "g2e", "cdate": "2026-06-01", "ltd_1": "2025-01-10", "ltc_1": 700000, "sdate": "2026-09-01", "sprice": 600000, "salary": 1500000}, "expect": {"n.gain": -100000, "n.tax": 0}},
+  {"name": "Lot after the conversion", "in": {"dir": "g2e", "cdate": "2026-06-01", "ltd_1": "2026-07-10", "ltc_1": 700000}, "expect": {"empty": true, "emptySub": "~after the conversion"}},
+  {"name": "Sale before the conversion", "in": {"dir": "g2e", "cdate": "2026-06-01", "ltd_1": "2025-07-10", "ltc_1": 700000, "sdate": "2026-05-01", "sprice": 600000}, "expect": {"empty": true, "emptySub": "~before the conversion"}},
+  {"name": "Converted in December 2022: not confirmed", "in": {"dir": "g2e", "cdate": "2022-12-01", "ltd_1": "2021-07-10", "ltc_1": 700000, "sdate": "2026-05-01", "sprice": 800000}, "expect": {"n.old": 1, "n.tax": null, "verdict": "~may be too early"}}
+ ]
+}

@@ -2045,6 +2045,12 @@ GUIDE_CALC.update({
 # ---- BEGIN seo-fix advance tax guide (the calculator works out what to pay by 15 March)
 GUIDE_CALC.update({"advance-tax-by-15-march": ("advance-tax-calculator", "what to pay by 15 March")})
 # ---- END seo-fix advance tax guide
+# ---- BEGIN seo-fix round-70 guide buttons
+GUIDE_CALC.update({
+    "patent-royalty-taxed-at-10-percent": ("royalty-deduction-calculator", "the patent royalty deduction and tax saved"),
+    "unabsorbed-depreciation-carries-forward": ("depreciation-block-calculator", "your depreciation block by block"),
+})
+# ---- END seo-fix round-70 guide buttons
 
 
 def guide_calc(b):

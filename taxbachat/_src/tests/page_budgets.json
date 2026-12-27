@@ -9,8 +9,8 @@
    "gz": 94208
   },
   "calculators/index.html": {
-   "raw": 248832,
-   "gz": 66560
+   "raw": 256000,
+   "gz": 68608
   },
   "tax-saving-plan/index.html": {
    "raw": 195584,
@@ -28,13 +28,13 @@
    "raw": 113664,
    "gz": 23552
   },
+  "whats-new/index.html": {
+   "raw": 113664,
+   "gz": 33792
+  },
   "hi/pro-life-events-plan/index.html": {
    "raw": 112640,
    "gz": 25600
-  },
-  "whats-new/index.html": {
-   "raw": 111616,
-   "gz": 32768
   },
   "hi/notice-explainer/index.html": {
    "raw": 111616,
@@ -297,7 +297,7 @@
  },
  "pages": {
   "./": {
-   "raw": 465920,
+   "raw": 466944,
    "gz": 105472,
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
@@ -307,8 +307,8 @@
    "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
   },
   "calculators/": {
-   "raw": 312320,
-   "gz": 88064,
+   "raw": 318464,
+   "gz": 90112,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
   "hi/additional-depreciation-on-new-machinery/": {
@@ -737,7 +737,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/patent-royalty/": {
-   "raw": 756736,
+   "raw": 757760,
    "gz": 172032,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -988,7 +988,7 @@
   },
   "hi/sell-your-business-as-a-going-concern/": {
    "raw": 763904,
-   "gz": 173056,
+   "gz": 174080,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/senior-citizen-tax-calculator/": {

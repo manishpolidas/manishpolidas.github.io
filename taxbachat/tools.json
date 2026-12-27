@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 296,
+ "count": 303,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -4395,6 +4395,44 @@
    "empty": "Enter your shares and the company’s terms to see each lot."
   },
   {
+   "slug": "compulsory-acquisition-compensation-calculator",
+   "name": "Compulsory acquisition compensation calculator",
+   "group": "invest",
+   "blurb": "Land or a house taken by the government? See the gain on the award, the enhanced compensation and the interest, by the year each is taxed.",
+   "url": "https://manishpolidas.github.io/taxbachat/compulsory-acquisition-compensation-calculator/",
+   "keywords": [
+    "compulsory acquisition",
+    "land acquisition compensation tax",
+    "enhanced compensation",
+    "interest on compensation",
+    "45(5)",
+    "section 67(12)",
+    "54H",
+    "10(37)",
+    "land acquired by government",
+    "highway land compensation",
+    "award under land acquisition act",
+    "zameen adhigrahan muavza"
+   ],
+   "example": {
+    "farm": "no",
+    "law": "other",
+    "pdate": "2012-05-10",
+    "pcost": "1200000",
+    "tdate": "2025-11-15",
+    "award": "6000000",
+    "arec": "2026-05-20",
+    "enha_1": "1500000",
+    "enhd_1": "2026-12-01",
+    "inta_1": "400000",
+    "intd_1": "2026-12-01",
+    "salary": "1200000",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Enter the purchase, the transfer date and the award to see the gain by tax year."
+  },
+  {
    "slug": "future-sale-proof-file",
    "name": "Future sale proof file",
    "group": "invest",
@@ -4781,6 +4819,38 @@
     "days_1": "30"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "stock-conversion-gain-calculator",
+   "name": "Stock conversion gain calculator",
+   "group": "invest",
+   "blurb": "Turned a plot or an investment into business stock? See the capital gain to the date of conversion, the business profit after it, and the tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/stock-conversion-gain-calculator/",
+   "keywords": [
+    "conversion of capital asset into stock in trade",
+    "45(2)",
+    "section 67(6)",
+    "plot converted to stock",
+    "land developer conversion",
+    "fair market value on conversion",
+    "stock-in-trade",
+    "capital gain and business income"
+   ],
+   "example": {
+    "atype": "land",
+    "pdate": "2015-06-01",
+    "pcost": "2000000",
+    "cdate": "2023-04-10",
+    "fmv": "5000000",
+    "sdate": "2026-09-15",
+    "sprice": "6500000",
+    "scost": "100000",
+    "salary": "0",
+    "other": "800000",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Enter the cost, the value on conversion and the sale to see each head and the tax."
   },
   {
    "slug": "nri-property-tds-calculator",
@@ -5622,6 +5692,32 @@
     "refund": "70000"
    },
    "empty": "Enter your numbers to see the triggers."
+  },
+  {
+   "slug": "wrong-order-remedy-chooser",
+   "name": "Wrong order or intimation: which remedy",
+   "group": "filing",
+   "blurb": "Tax order or intimation wrong? See which routes are still open (rectification, appeal, revision, updated return) and the last date of each.",
+   "url": "https://manishpolidas.github.io/taxbachat/wrong-order-remedy-chooser/",
+   "keywords": [
+    "wrong intimation",
+    "wrong assessment order",
+    "rectification or appeal",
+    "section 154 or appeal",
+    "section 264 revision",
+    "section 378 revision",
+    "appeal or rectification which is better",
+    "updated return after intimation",
+    "order wrong what to do"
+   ],
+   "example": {
+    "ot": "int",
+    "sd": "2026-12-10",
+    "et": "mistake",
+    "paid": "own",
+    "ty": "2025-26"
+   },
+   "empty": "Enter the date the order reached you, then pick the order and the problem."
   },
   {
    "slug": "before-you-pay-checker",
@@ -6998,6 +7094,46 @@
    "empty": "Enter the trust’s regular income for the year."
   },
   {
+   "slug": "depreciation-block-calculator",
+   "name": "Depreciation block calculator",
+   "group": "business",
+   "blurb": "Every block of assets in one register: the year’s depreciation, additional depreciation, closing values and any gain or loss on a block sold out.",
+   "url": "https://manishpolidas.github.io/taxbachat/depreciation-block-calculator/",
+   "keywords": [
+    "depreciation calculator",
+    "block of assets",
+    "wdv",
+    "written down value",
+    "depreciation register",
+    "block-wise depreciation",
+    "180 days half rate",
+    "additional depreciation",
+    "section 33",
+    "section 41",
+    "section 74",
+    "short-term capital gain depreciable asset",
+    "appendix i rates"
+   ],
+   "example": {
+    "reg": "old",
+    "blk_1": "pm15",
+    "open_1": "800000",
+    "a1_1": "200000",
+    "d1_1": "2026-06-15",
+    "new_1": true,
+    "blk_2": "comp40",
+    "open_2": "120000",
+    "a1_2": "90000",
+    "d1_2": "2027-01-10",
+    "blk_3": "car15",
+    "open_3": "300000",
+    "sale_3": "450000",
+    "exp_3": "20000",
+    "end_3": true
+   },
+   "empty": "Enter a block’s value, an asset you bought or a sale."
+  },
+  {
    "slug": "document-redactor",
    "name": "Document redactor",
    "group": "filing",
@@ -7229,6 +7365,41 @@
     "regime": "best"
    },
    "empty": "Enter your age and retirement age to see your plan."
+  },
+  {
+   "slug": "royalty-deduction-calculator",
+   "name": "Royalty deduction calculator",
+   "group": "business",
+   "blurb": "For authors and inventors: how much book or patent royalty you can deduct, up to ₹3 lakh, and the tax it saves in the old regime.",
+   "url": "https://manishpolidas.github.io/taxbachat/royalty-deduction-calculator/",
+   "keywords": [
+    "royalty deduction",
+    "author royalty tax",
+    "book royalty deduction",
+    "patent royalty deduction",
+    "80qqb",
+    "80rrb",
+    "section 151",
+    "section 152",
+    "form 36",
+    "form 37",
+    "form 38",
+    "royalty from abroad",
+    "writer tax india",
+    "inventor tax india"
+   ],
+   "example": {
+    "kind": "book",
+    "res": "res",
+    "rin": "400000",
+    "rfx": "100000",
+    "fxin": "100000",
+    "exp": "50000",
+    "lump": "roy",
+    "sales": "3000000",
+    "oth": "900000"
+   },
+   "empty": "Enter the royalty you received for the year."
   },
   {
    "slug": "salary-credit-reconciler",
@@ -8050,6 +8221,36 @@
    "empty": "Choose your tax year and what happened."
   },
   {
+   "slug": "slump-sale-calculator",
+   "name": "Slump sale calculator",
+   "group": "business",
+   "blurb": "Selling your whole business for a lump sum: net worth, the deemed price, the short or long-term gain, tax for a proprietor, firm or company, and Form 28.",
+   "url": "https://manishpolidas.github.io/taxbachat/slump-sale-calculator/",
+   "keywords": [
+    "slump sale",
+    "50b",
+    "section 77",
+    "sell business going concern",
+    "sale of undertaking",
+    "net worth slump sale",
+    "form 3cea",
+    "form 28",
+    "business transfer agreement",
+    "sell proprietorship"
+   ],
+   "example": {
+    "ent": "ind",
+    "bdate": "2018-04-01",
+    "sdate": "2026-10-15",
+    "price": "15000000",
+    "wdv": "4000000",
+    "book": "6000000",
+    "liab": "3000000",
+    "regime": "new"
+   },
+   "empty": "Enter the dates, the price and the net worth to see the gain."
+  },
+  {
    "slug": "post-office-mis-calculator",
    "name": "Post Office Monthly Income Scheme calculator",
    "group": "schemes",
@@ -8862,6 +9063,39 @@
     "sd": "2027-08-01"
    },
    "empty": "Enter your exercise to see the tax."
+  },
+  {
+   "slug": "joint-development-agreement-calculator",
+   "name": "Joint development agreement calculator",
+   "group": "invest",
+   "blurb": "Land given to a builder for flats: the year the gain is taxed, the deemed sale price, your tax, the builder’s TDS on the cash and your flats’ cost.",
+   "url": "https://manishpolidas.github.io/taxbachat/joint-development-agreement-calculator/",
+   "keywords": [
+    "joint development agreement",
+    "jda",
+    "45(5a)",
+    "67(14)",
+    "land to builder for flats",
+    "collaboration agreement tax",
+    "development agreement capital gains",
+    "194ic",
+    "completion certificate",
+    "builder flats in exchange for land"
+   ],
+   "example": {
+    "who": "ind",
+    "pdate": "2008-06-10",
+    "pcost": "4000000",
+    "adate": "2022-05-20",
+    "early": "no",
+    "cdate": "2026-11-30",
+    "sdv": "12000000",
+    "cash": "1000000",
+    "res": "res",
+    "regime": "new",
+    "salary": "1500000"
+   },
+   "empty": "Enter the land’s cost, the agreement date and the value of your share to see the tax."
   },
   {
    "slug": "tax-after-a-death",

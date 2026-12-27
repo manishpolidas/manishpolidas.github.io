@@ -1,0 +1,19 @@
+{
+ "page": "tds-certificate-issue-planner/",
+ "fn": "tds-certificate-issue-planner",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the date"}},
+  {"name": "Before April 2026", "in": {"dd_1": "2026-03-31", "tx_1": 100}, "expect": {"empty": true, "emptySub": "~1961 Act"}},
+  {"name": "Q1, due 15 August, given 25 August: 10 days x 500 = 5,000", "in": {"kd_1": "oth", "dd_1": "2026-05-12", "tx_1": 20000, "gv_1": "2026-08-25"}, "expect": {"n.given": 1, "n.late": 0, "n.pen": 5000, "verdict": "~given"}},
+  {"name": "Q2 not given: due 15 November, 42 days to 27 December = 21,000, capped at the 15,000 tax", "in": {"kd_1": "oth", "dd_1": "2026-09-30", "tx_1": 15000}, "expect": {"n.late": 1, "n.pen": 15000, "verdict": "~overdue"}},
+  {"name": "Given on the last date", "in": {"kd_1": "tcs", "dd_1": "2026-06-30", "tx_1": 20000, "gv_1": "2026-08-15"}, "expect": {"n.pen": 0, "n.given": 1}},
+  {"name": "Q3: 31 January + 15 = 15 February", "in": {"kd_1": "nr", "dd_1": "2026-10-01", "tx_1": 20000}, "expect": {"n.next": 20270215, "n.ahead": 1}},
+  {"name": "Q4: 31 May + 15 = 15 June", "in": {"kd_1": "oth", "dd_1": "2027-01-05", "tx_1": 20000, "asof": "2027-04-01"}, "expect": {"n.next": 20270615}},
+  {"name": "Salary: 15 June after the year; months join", "in": {"nm_1": "A", "kd_1": "sal", "dd_1": "2026-04-30", "tx_1": 5000, "nm_2": "a", "kd_2": "sal", "dd_2": "2026-11-30", "tx_2": 5000}, "expect": {"n.certs": 1, "n.next": 20270615}},
+  {"name": "Form 132: November end + 30 = 30 December, + 15 = 14 January", "in": {"kd_1": "prop", "dd_1": "2026-11-02", "tx_1": 60000}, "expect": {"n.next": 20270114}},
+  {"name": "Form 132, January: 31 January + 30 = 2 March, + 15 = 17 March", "in": {"kd_1": "rent", "dd_1": "2027-01-31", "tx_1": 6000, "asof": "2027-02-01"}, "expect": {"n.next": 20270317}},
+  {"name": "Same name, two quarters: two certificates", "in": {"nm_1": "R", "dd_1": "2026-05-12", "tx_1": 100, "gv_1": "2026-08-01", "nm_2": "R", "dd_2": "2026-10-12", "tx_2": 100}, "expect": {"n.certs": 2, "n.given": 1, "n.ahead": 1}},
+  {"name": "No tax entered: penalty not worked out", "in": {"dd_1": "2026-05-12"}, "expect": {"n.late": 1, "n.pen": 0}}
+ ]
+}

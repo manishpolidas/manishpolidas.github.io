@@ -117,7 +117,8 @@ def tools(ui):
                  "presumptive-tax-for-professionals", "tax-audit-limit-with-digital-payments"],
         next=[("tax-audit-checker", "Do you need a tax audit?"), ("presumptive-tax-calculator", "Presumptive tax"),
               ("trust-income-application-calculator", "Charitable trust: the 85% application test", "en"),  # round-65 trust-income-application-calculator
-              ("depreciation-block-calculator", "Keep a block-wise depreciation register", "en")],  # round-70 depreciation-block-calculator
+              ("depreciation-block-calculator", "Keep a block-wise depreciation register", "en"),  # round-70 depreciation-block-calculator
+              ("survey-at-business-premises-guide", "Tax officers at your shop? What the Act says", "en")],  # round-81 survey-at-business-premises-guide
         assume="Assumes you are resident and the figures are for the business or profession alone, before any "
                "other income.",
         sections=[

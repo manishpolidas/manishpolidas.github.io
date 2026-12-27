@@ -59,7 +59,8 @@ def tools(ui):
                "the department’s dates. If a last date falls on a holiday, do not count on extra time.",
         next=[("tds-certificate-issue-planner", "Certificates to give out, and by when", "en"),
               ("tds-late-interest-fee-calculator", "Short or late TDS? Interest and fee"),
-              ("tds-default-relief-payee-filed", "Payee already paid the tax? Check the relief", "en")],
+              ("tds-default-relief-payee-filed", "Payee already paid the tax? Check the relief", "en"),
+              ("wrongly-borne-tds-refund", "Bore the TDS yourself and none was due? Claim it back", "en")],  # round-81 wrongly-borne-tds-refund
         sections=[
             ("The three dates", ui.table(["What", "Last date"], [
                 ["You correct the statement", "Two years from the end of the tax year in which it was due"],

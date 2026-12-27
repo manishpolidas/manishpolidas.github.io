@@ -1,0 +1,23 @@
+{
+ "page": "wrongly-borne-tds-refund/",
+ "fn": "wrongly-borne-tds-refund",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "No date", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the date"}},
+  {"name": "Deposited 10 Dec 2026: 21 left in December + 9 = 9 Jan 2027", "in": {"kind": "fee", "bor": "me", "agr": "yes", "due": "none", "pd": "2026-12-10", "amt": 100000}, "expect": {"n.state": "fit", "n.last": "2027-01-09", "n.left": 13, "sheet": "~₹1,00,000"}},
+  {"name": "Last day is today", "in": {"agr": "yes", "due": "none", "pd": "2026-11-27"}, "expect": {"n.state": "fit", "n.last": "2026-12-27", "n.left": 0}},
+  {"name": "One day late", "in": {"agr": "yes", "due": "none", "pd": "2026-11-26"}, "expect": {"n.state": "late", "n.last": "2026-12-26", "sheet": ""}},
+  {"name": "Applied in time in August: order by the end of February", "in": {"agr": "yes", "due": "none", "pd": "2026-08-05", "ad": "2026-08-31"}, "expect": {"n.state": "fit", "n.last": "2026-09-04", "n.order": "2027-02-28"}},
+  {"name": "Applied 27 Dec: order by 30 June 2027", "in": {"agr": "yes", "due": "none", "pd": "2026-12-10", "ad": "2026-12-27"}, "expect": {"n.order": "2027-06-30"}},
+  {"name": "Applied late", "in": {"agr": "yes", "due": "none", "pd": "2026-08-05", "ad": "2026-09-05"}, "expect": {"n.state": "late"}},
+  {"name": "No written agreement", "in": {"agr": "no", "due": "none", "pd": "2026-12-10"}, "expect": {"n.state": "no", "n.fail": 1}},
+  {"name": "Payee bore it", "in": {"bor": "pay", "agr": "yes", "due": "none", "pd": "2026-12-10"}, "expect": {"n.state": "no"}},
+  {"name": "Only part was extra: Form 139", "in": {"agr": "yes", "due": "part", "pd": "2026-12-10"}, "expect": {"n.state": "no", "notes": "~Form No. 139"}},
+  {"name": "Interest to a non-resident", "in": {"kind": "int", "agr": "yes", "due": "none", "pd": "2026-12-10"}, "expect": {"n.state": "no"}},
+  {"name": "Resident payee: unsettled", "in": {"kind": "res", "agr": "yes", "due": "none", "pd": "2026-12-10"}, "expect": {"n.state": "unsure", "n.ask": 1}},
+  {"name": "Deposited under the old Act", "in": {"agr": "yes", "due": "none", "pd": "2026-03-31"}, "expect": {"n.state": "old", "n.last": ""}},
+  {"name": "Future deposit", "in": {"pd": "2026-12-28"}, "expect": {"empty": true, "emptySub": "~in the future"}},
+  {"name": "Applied before the deposit", "in": {"pd": "2026-12-10", "ad": "2026-12-01"}, "expect": {"empty": true}},
+  {"name": "Typed markup is escaped", "in": {"agr": "yes", "due": "none", "pd": "2026-12-10", "me": "<i>x</i>"}, "expect": {"html": "~&lt;i&gt;x&lt;/i&gt;"}}
+ ]
+}

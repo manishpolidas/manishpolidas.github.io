@@ -1746,6 +1746,8 @@
   {"name": "Round-80 dispute-resolution-committee-checker: Reach", "eval": "TLR(\"dispute resolution committee eligibility\",\"dispute-committee\",\"dispute-resolution-committee-checker\")"},
   {"name": "Round-80 pay-demand-or-stay-planner: Reach", "eval": "TLR(\"pay tax demand in instalments\",\"demand-stay\",\"pay-demand-or-stay-planner\")"},
   {"name": "Round-80 notice-served-date-and-reply-clock: Reach", "eval": "TLR(\"is email notice valid\",\"notice-served\",\"notice-served-date-and-reply-clock\")"},
-  {"name": "Round-80 scrutiny-notice-first-response: Reach", "eval": "TLR(\"scrutiny notice reply\",\"scrutiny-first-reply\",\"scrutiny-notice-first-response\")"}
+  {"name": "Round-80 scrutiny-notice-first-response: Reach", "eval": "TLR(\"scrutiny notice reply\",\"scrutiny-first-reply\",\"scrutiny-notice-first-response\")"},
+  {"name": "Round-81 survey-at-business-premises-guide: Reach", "eval": "TLR(\"income tax survey at shop\",\"tax-survey\",\"survey-at-business-premises-guide\")"},
+  {"name": "Round-81 wrongly-borne-tds-refund: Reach", "eval": "TLR(\"refund of tds borne by payer\",\"tds-own-pocket\",\"wrongly-borne-tds-refund\")"}
  ]
 }

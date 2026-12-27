@@ -50,6 +50,7 @@ def _status(ui):
     )
     return dict(
         slug="residential-status-calculator", group="nri", order=5, who=["nri"],
+        next=[("nri-income-tax-calculator", "Non-resident? Work out your tax for the year", "en")],  # round-72 nri-income-tax-calculator
         name="Residential status calculator",
         blurb="Resident, resident but not ordinarily resident, non-resident or deemed resident: each test shown, and what income India taxes.",
         keywords=["nri", "rnor", "182 days", "60 days", "120 days", "deemed resident", "15 lakh", "section 6", "non resident", "residence"],
@@ -184,7 +185,8 @@ def _rnor(ui):
     return dict(
         slug="rnor-calculator", group="nri", order=7, who=["nri"],
         next=[("returning-nri-planner", "Plan your return to India"), ("nre-nro-calculator", "NRE, NRO or FCNR?"), ("foreign-shares-tax-calculator", "Tax on foreign shares"),
-              ("overseas-property-sale-calculator", "Selling a house abroad in an RNOR year?", "en")],  # round-65 overseas-property-sale-calculator
+              ("overseas-property-sale-calculator", "Selling a house abroad in an RNOR year?", "en"),  # round-65 overseas-property-sale-calculator
+              ("foreign-retirement-account-relief", "401(k) or pension abroad? Tax on its growth", "en")],  # round-72 foreign-retirement-account-relief
         name="RNOR calculator",
         blurb="Coming back to India: how many years you will be RNOR, when you become ordinarily resident, and what stays untaxed meanwhile.",
         keywords=["rnor", "returning nri", "moving back", "resident but not ordinarily resident", "foreign income", "fcnr", "rfc"],

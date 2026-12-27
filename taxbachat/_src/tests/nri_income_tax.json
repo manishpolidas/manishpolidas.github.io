@@ -1,0 +1,28 @@
+{
+ "page": "nri-income-tax-calculator/",
+ "fn": "nri-income-tax-calculator",
+ "cases": [
+  {"name": "Nothing typed", "in": {"int": 0}, "expect": {"empty": true}},
+  {"name": "NRI, new regime, NRO interest ₹5 lakh: 5% on ₹1 lakh = ₹5,000, no rebate (section 156 is for residents), cess = ₹5,200; TDS ₹1,56,000: refund ₹1,50,800",
+   "in": {"st": "nr", "reg": "new", "int": 500000, "tds": 156000},
+   "expect": {"n.total": 5200, "n.rebate": 0, "n.refund": 150800, "n.cost": 5200, "verdict": "~₹1,50,800"}},
+  {"name": "Same as RNOR: resident, so the rebate takes the tax to nil; refund is all the TDS",
+   "in": {"st": "rnor", "reg": "new", "int": 500000, "tds": 156000},
+   "expect": {"n.total": 0, "n.refund": 156000, "n.cost": 0}},
+  {"name": "NRI salary ₹15 lakh, new regime: ₹14.25 lakh after standard deduction; 20,000 + 40,000 + 33,750 = 93,750, cess 97,500",
+   "in": {"st": "nr", "reg": "new", "sal": 1500000},
+   "expect": {"n.total": 97500, "n.due": 97500}},
+  {"name": "NRI, only short-term gains on listed shares ₹3 lakh: no basic exemption against gains (section 196(2), residents): 20% = 60,000, cess 62,400",
+   "in": {"st": "nr", "reg": "new", "stcg": 300000},
+   "expect": {"n.total": 62400}},
+  {"name": "RNOR, same gains: basic exemption ₹4 lakh absorbs them: nil",
+   "in": {"st": "rnor", "reg": "new", "stcg": 300000},
+   "expect": {"n.total": 0}},
+  {"name": "NRI rent ₹6 lakh, no municipal tax: 70% = ₹4.2 lakh; 5% of ₹20,000 = 1,000, cess 1,040",
+   "in": {"st": "nr", "reg": "new", "rent": 600000},
+   "expect": {"n.hp": 420000, "n.total": 1040}},
+  {"name": "Resident picked: sent to the income tax calculator",
+   "in": {"st": "res", "int": 500000},
+   "expect": {"verdict": "~income tax calculator"}}
+ ]
+}

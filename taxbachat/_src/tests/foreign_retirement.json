@@ -1,0 +1,19 @@
+{
+ "page": "foreign-retirement-account-relief/",
+ "fn": "foreign-retirement-account-relief",
+ "cases": [
+  {"name": "Nothing typed", "in": {"acc": 0}, "expect": {"empty": true}},
+  {"name": "Ordinary resident, new regime, other income ₹20 lakh, US 401(k) grows ₹3 lakh: tax ₹2,00,000 x 1.04 = 2,08,000 becomes (2,00,000 + 25% of 3 lakh) x 1.04 = 2,86,000; extra ₹78,000, deferrable",
+   "in": {"ctry": "us", "opened": true, "wtax": true, "st": "ror", "reg": "new", "acc": 300000, "oinc": 2000000},
+   "expect": {"n.extra": 78000, "n.ok": 1, "n.rate": 26, "verdict": "~₹78,000", "html": "~Form 40"}},
+  {"name": "RNOR: foreign growth not taxed in India this year",
+   "in": {"ctry": "us", "opened": true, "wtax": true, "st": "rnor", "acc": 300000, "oinc": 2000000},
+   "expect": {"n.extra": 0, "verdict": "~No Indian tax"}},
+  {"name": "Account opened after returning: no relief, tax still shown",
+   "in": {"ctry": "uk", "opened": false, "wtax": true, "st": "ror", "reg": "new", "acc": 300000, "oinc": 2000000},
+   "expect": {"n.ok": 0, "n.extra": 78000, "sub": "~opened while you were non-resident"}},
+  {"name": "Another country: relief only if notified, hedged",
+   "in": {"ctry": "other", "opened": true, "wtax": true, "st": "ror", "acc": 300000, "oinc": 2000000},
+   "expect": {"n.ok": 0, "sub": "~notified"}}
+ ]
+}

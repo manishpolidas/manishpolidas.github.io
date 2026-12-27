@@ -37,6 +37,7 @@ def tools(ui):
     )
     return [dict(
         slug="returning-nri-planner", group="nri", order=8, who=["nri"],
+        next=[("foreign-retirement-account-relief", "401(k), IRA or pension abroad? Section 158 relief", "en")],  # round-72 foreign-retirement-account-relief
         name="Moving back to India: tax planner",
         blurb="Your status each year after you return, what changes for your NRE, FCNR and foreign holdings, and a dated checklist.",
         keywords=["returning nri", "moving back to india", "return to india", "rnor", "nre", "fcnr", "schedule fa", "residential status", "plan"],

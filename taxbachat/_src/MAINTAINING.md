@@ -190,6 +190,8 @@ one page. Copy `tools/death_path.py` (a list only) or `tools/job_loss_path.py` (
    today) {...}` returns `vals` (usable in `when`, `val`, `q` and as `{name}` in a step's words) and, if there is a main
    answer, `verdict`, `sub`, `rows`, `hint`, `notes`, `n`. `U` has the date helpers; `U.returnBy(year, business, today)`
    gives the return date from the tax calendar (`RETURNS` in `tools/life_path.py`: add the new tax year there).
+   A library the hook needs is prepended to the returned tool's `scripts` (see `tools/home_purchase_path.py`). Never give a
+   hook value the same name as the `base` field: it breaks the page.
 4. `bands` are the headings by days from the base date; the last one is `(None, "Later")`. `now` is shown in place of a
    suggested date that has passed.
 5. The rest is as for any calculator: `tests/<name>_path.json` (check `n.ids`, `n.dates` and each edge), two links in, an

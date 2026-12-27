@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 446,
+ "count": 451,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -812,6 +812,9 @@
     "sgst",
     "igst",
     "reverse gst",
+    "gst bill",
+    "bill maker",
+    "round off",
     "inclusive",
     "exclusive",
     "tax invoice",
@@ -1329,7 +1332,9 @@
     "interest",
     "tenure",
     "floating rate",
-    "prepayment"
+    "prepayment",
+    "what rate am i paying",
+    "bank raised rate"
    ],
    "example": {
     "amt": "2500000",
@@ -2632,7 +2637,9 @@
     "reduce emi",
     "reduce tenure",
     "invest or prepay",
-    "24b"
+    "24b",
+    "one extra emi every year",
+    "step up"
    ],
    "example": {
     "out": "3000000",
@@ -2869,6 +2876,39 @@
    "empty": "Enter the rent and a row for each person to see who pays whom."
   },
   {
+   "slug": "stamp-duty-registration-calculator",
+   "name": "Stamp duty and registration calculator",
+   "group": "money",
+   "blurb": "Registry charges for a flat, house or plot at your state’s rates, the TDS to hold back, and the total cash you need.",
+   "url": "https://manishpolidas.github.io/taxbachat/stamp-duty-registration-calculator/",
+   "keywords": [
+    "stamp duty",
+    "stamp duty calculator",
+    "registration charges",
+    "registry charges",
+    "registry charges for flat",
+    "flat registration cost",
+    "circle rate",
+    "ready reckoner",
+    "stamp duty for women",
+    "registry ka kharcha",
+    "sale deed charges",
+    "house registration fees"
+   ],
+   "example": {
+    "price": "8000000",
+    "sdv": "7500000",
+    "who": "m",
+    "duty": "6",
+    "dutyw": "4",
+    "regp": "1",
+    "regcap": "50000",
+    "oth": "20000",
+    "loan": "6000000"
+   },
+   "empty": "Enter the price and your state’s rates."
+  },
+  {
    "slug": "car-loan-tax-calculator",
    "name": "Car loan tax calculator",
    "group": "money",
@@ -2923,6 +2963,36 @@
     "regime": "new"
    },
    "empty": "Enter your CTC and the month you joined."
+  },
+  {
+   "slug": "minimum-wage-checker",
+   "name": "Minimum wage checker",
+   "group": "salary",
+   "blurb": "Paid less than the minimum wage? Compare your pay with the rate for your work, see the shortfall and get a letter to send.",
+   "url": "https://manishpolidas.github.io/taxbachat/minimum-wage-checker/",
+   "keywords": [
+    "minimum wage",
+    "minimum wages",
+    "paid less than minimum wage",
+    "nyuntam vetan",
+    "minimum wage shortfall",
+    "low salary complaint",
+    "labour office complaint",
+    "unskilled wage",
+    "skilled wage",
+    "daily wage",
+    "code on wages section 5",
+    "kam salary"
+   ],
+   "example": {
+    "rate": "500",
+    "rper": "d",
+    "wage": "10000",
+    "wper": "m",
+    "days": "26",
+    "months": "6"
+   },
+   "empty": "Enter the minimum wage for your work."
   },
   {
    "slug": "car-buy-lease-or-cash-calculator",
@@ -4763,6 +4833,35 @@
     "amt_4": "20000"
    },
    "empty": "Enter each medical bill your employer paid or repaid."
+  },
+  {
+   "slug": "udyam-msme-category-checker",
+   "name": "Micro, small or medium? MSME class checker",
+   "group": "business",
+   "blurb": "Is your business micro, small or medium? Check it by investment and turnover, and see which benefits go with it.",
+   "url": "https://manishpolidas.github.io/taxbachat/udyam-msme-category-checker/",
+   "keywords": [
+    "udyam",
+    "udyam registration",
+    "msme category",
+    "micro small medium",
+    "msme limit",
+    "msme definition",
+    "msme turnover limit",
+    "am i msme",
+    "msme benefits",
+    "msme classification 2025",
+    "udyam certificate category",
+    "laghu udyog"
+   ],
+   "example": {
+    "inv": "4000000",
+    "to": "120000000",
+    "exp": "30000000",
+    "kind": "make",
+    "now": "micro"
+   },
+   "empty": "Enter your investment and yearly turnover."
   },
   {
    "slug": "reinvestment-deadline-tracker",
@@ -8893,6 +8992,34 @@
     "payRise": "8"
    },
    "empty": "Enter your pay to see your plan."
+  },
+  {
+   "slug": "gst-late-fee-interest-calculator",
+   "name": "GST late fee and interest calculator",
+   "group": "business",
+   "blurb": "Filed GSTR-3B, GSTR-1 or GSTR-4 late? See the late fee with its upper limit, and the interest on tax paid late.",
+   "url": "https://manishpolidas.github.io/taxbachat/gst-late-fee-interest-calculator/",
+   "keywords": [
+    "gst late fee",
+    "gstr-3b late fee",
+    "gstr 3b penalty",
+    "gst interest calculator",
+    "gstr-1 late fee",
+    "gstr-4 late fee",
+    "nil return late fee",
+    "gst return late filing",
+    "18% interest gst",
+    "gst late fee kitni lagegi"
+   ],
+   "example": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "s",
+    "due": "2026-07-20",
+    "filed": "2026-08-19",
+    "tax": "100000"
+   },
+   "empty": "Enter the due date of the late return."
   },
   {
    "slug": "gig-worker-earnings-calculator",
@@ -13718,6 +13845,37 @@
     "amt": "6000000"
    },
    "empty": "Choose an answer to each question in the first group."
+  },
+  {
+   "slug": "ews-obc-creamy-layer-checker",
+   "name": "EWS and OBC creamy layer checker",
+   "group": "family",
+   "blurb": "Applying for a central job or college seat? See if you are likely to pass the EWS or OBC non-creamy layer test, and which part fails.",
+   "url": "https://manishpolidas.github.io/taxbachat/ews-obc-creamy-layer-checker/",
+   "keywords": [
+    "ews eligibility",
+    "ews certificate",
+    "ews income limit",
+    "obc creamy layer",
+    "non creamy layer",
+    "ncl certificate",
+    "obc ncl eligibility",
+    "8 lakh income limit",
+    "ews land limit",
+    "creamy layer kya hai",
+    "economically weaker section",
+    "income and asset certificate"
+   ],
+   "example": {
+    "mode": "ews",
+    "ecat": "no",
+    "esal": "450000",
+    "efarm": "100000",
+    "eoth": "50000",
+    "acres": "2",
+    "flat": "850"
+   },
+   "empty": "Enter the family’s income for the year."
   },
   {
    "slug": "family-money-talk-sheet",

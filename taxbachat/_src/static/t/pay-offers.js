@@ -3,6 +3,40 @@
 (function () {
   var T = TB.T, P = TB.pay, M = T.money;
 
+  // ---- BEGIN round-87: money left after rent and travel, notice buyout, and the joining bonus paid back
+  // (English on every language page). The refund of a buyout is taxed as salary by the shared engine: section 17(1)(f)
+  // counts "any sum paid by the employer in respect of any obligation which, but for such payment, would have been payable
+  // by the assessee", and 18(1)(b)(i) an amount received from a person before joining (Gazette pages 38 and 40). Notice pay
+  // the visitor bears and a bonus paid back get no tax relief here: section 19 lists no deduction for either (pages 41 to 44).
+  var r2 = function (x) { return Math.round(x * 100) / 100; };
+  function costsHtml(res, rg) {
+    var L = res.slice().sort(function (a, b) { return b.left - a.left; }), top = L[0], nx = L[1], gap = top.left - nx.left;
+    var F = res.slice().sort(function (a, b) { return b.first - a.first; })[0], has = function (k) { return res.some(function (x) { return x[k] > 0; }); };
+    var line = function (t, k, sg) { return [t].concat(res.map(function (x) { return x[k] ? (sg || 1) * x[k] : "none"; })); };
+    var h = "<h3>" + (gap < 1 ? "After rent and travel, the top offers leave about the same" : "After rent and travel, " + top.name + " leaves " + M(gap) + " a month more than " + nx.name) + "</h3>";
+    var rows = [["Cash in hand a month, with variable pay"].concat(res.map(function (x) { return x.cashMonth; })), line("Less rent a month", "rm", -1), line("Less travel to work a month", "cm", -1),
+      { cls: "hi", cells: ["Money left a month"].concat(res.map(function (x) { return x.left; })) }];
+    if (has("bo") || has("br")) rows.push(line("Notice buyout you pay, once", "bo", -1), line("Buyout refunded by the new employer, after tax", "brNet"));
+    rows.push({ cls: "hi", cells: ["Money left in the first year, with the joining bonus"].concat(res.map(function (x) { return x.first; })) });
+    if (has("back")) rows.push(line("If you leave too early: you pay back", "back", -1));
+    h += T.table({ head: [""].concat(res.map(function (x) { return x.name; })), rows: rows });
+    var p = [];
+    if (F !== top && F.first - top.first > 1) p.push("In the first year " + F.name + " is ahead by " + M(F.first - top.first) + ", once one-time money is counted.");
+    res.forEach(function (x) {
+      if (x.left < 0) p.push("<b>" + x.name + "</b> doesn’t cover its rent and travel: you would be short by " + M(-x.left) + " a month.");
+      if (!x.rm) p.push("No rent is typed for " + x.name + ", so none is taken off.");
+      if (x.br) p.push(x.name + " refunds " + M(x.br) + " of the buyout. It is taxed as salary: about " + M(x.br - x.brNet) + " of tax.");
+      if (x.back) p.push("Leave " + x.name + (x.claw ? " within " + x.claw + " months" : " too early") + " and you pay back " + M(x.back) + ". After tax, " + (x.back > x.join ? "your one-time money" : "that money") + " was worth " + M(x.kept) + " to you"
+        + (x.back - x.kept > 1 ? ", so you could lose " + M(x.back - x.kept) + " of your own." : "."));
+    });
+    if (has("bo") || has("back")) p.push("<b>Tax on money you pay back is not clear.</b> The Income-tax Act, 2025 has no rule we could find for notice pay you bear or a bonus you return, and section 19’s list of salary deductions names neither. "
+      + "So no tax is taken off for them here. Ask the employer whether it will ask for the amount before or after tax, and check with a tax adviser.");
+    if (rg === "old" && res.some(function (x) { return x.rm && !(x.r.rent > 0); })) p.push("For the HRA exemption in the old regime, also type the yearly rent under ‘City, state and rent’.");
+    p.push("Stock and benefits are left out here because they are not cash each month. The winner named above still goes by total value, before rent and travel.");
+    return h + '<ul class="bullets">' + p.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>";
+  }
+  // ---- END round-87
+
   TB.tool({
     calc: function (v) {
       var rg = v.regime === "old" ? "old" : "new", incl = v.incl !== false;
@@ -28,7 +62,7 @@
         var shaky = (later.varPaid ? later.varPaid * 1 : 0) + (r.stock || 0);
         res.push({ i: k, name: r.name ? TB.esc(r.name) : "Offer " + (k + 1), r: r, run: later, cash: cash, cashMonth: cash / 12, fixedMonth: L.monthly, stockNet: stockNet,
           joinNet: joinNet, joinTax: joinTax, ben: r.ben || 0, value: value, year1: year1, tax: L.taxAll - L.taxExtra, claw: r.claw || 0, join: r.join || 0,
-          varPaid: later.varPaid, shaky: shaky, taxFixed: L.taxFixed });
+          varPaid: later.varPaid, shaky: shaky, taxFixed: L.taxFixed, o: o, taxJ: J.taxAll });
       });
       if (err) return { empty: true, emptySub: err };
 
@@ -96,6 +130,26 @@
         share: "Comparing job offers: " + win.name + " is worth " + M(d) + " a year more after tax.",
         csv: [[""].concat(res.map(function (x) { return T.strip(x.name); }))].concat(tab.map(function (r) { var c = r.cells || r; return c.map(function (x) { return typeof x === "number" ? Math.round(x) : x; }); }))
       };
+      // ---- BEGIN round-87: only when one of the new cost fields is typed
+      var typed = res.some(function (x) { return ["rm", "cm", "bo", "br", "cb"].some(function (k) { return x.r[k] > 0; }); });
+      if (typed) {
+        res.forEach(function (x, k) {
+          var r = x.r;
+          x.rm = r.rm > 0 ? r.rm : (r.rent || 0) / 12; x.cm = r.cm || 0; x.bo = r.bo || 0; x.br = r.br || 0;
+          x.back = r.cb > 0 ? r.cb : x.claw ? x.join : 0;
+          x.brNet = x.br ? x.br - (P.run(Object.assign({}, x.o, { extra: (r.stock || 0) + x.join + x.br })).rg[rg].taxAll - x.taxJ) : 0;
+          x.oneNet = x.joinNet + x.brNet;
+          x.kept = x.back > 0 && x.back <= x.join ? x.joinNet * x.back / x.join : x.oneNet;   // what the paid-back part left after tax
+          x.left = x.cashMonth - x.rm - x.cm;
+          x.first = x.left * 12 + x.oneNet - x.bo;
+          out.n["left_" + (k + 1)] = r2(x.left); out.n["first_" + (k + 1)] = Math.round(x.first); out.n["brNet_" + (k + 1)] = Math.round(x.brNet); out.n["back_" + (k + 1)] = x.back; out.n["kept_" + (k + 1)] = Math.round(x.kept);
+        });
+        out.html = '<div lang="en-IN">' + costsHtml(res, rg) + "</div>" + out.html;
+        out.csv = out.csv.concat([["Rent a month"].concat(res.map(function (x) { return Math.round(x.rm); })), ["Travel to work a month"].concat(res.map(function (x) { return Math.round(x.cm); })),
+          ["Money left a month"].concat(res.map(function (x) { return Math.round(x.left); })), ["Money left in the first year"].concat(res.map(function (x) { return Math.round(x.first); }))]);
+        out.next = '<span lang="en-IN">Being paid before you join? <a href="' + TB.base + 'joining-and-exit-payment-head-checker/">See how joining and exit payments are taxed</a>.</span>';
+      }
+      // ---- END round-87
       res.forEach(function (x, k) {
         var s = "_" + (k + 1);
         out.n["cash" + s] = Math.round(x.cash); out.n["fixedM" + s] = Math.round(x.fixedMonth * 100) / 100; out.n["value" + s] = Math.round(x.value);

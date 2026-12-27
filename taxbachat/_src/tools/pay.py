@@ -167,6 +167,21 @@ def tools(ui):
               + fld("other80c", "Other 80C savings a year", "PPF, ELSS, life cover. Your own PF already counts. Old regime only. 80C is now section 123")
               + fld("dedOther", "Other old-regime deductions a year", "80D health insurance, home-loan interest, NPS 80CCD(1B); now sections 126, 22 and 124"),
               "Optional")
+        # ---- BEGIN round-87: one short month (English on every language page; static/t/pay-inhand.js shortMonth)
+        + '<div lang="en-IN">' + opt(
+            "This month: unpaid leave, or you just joined",
+            seg("lopK", "What happened", [("leave", "Unpaid leave"), ("join", "I joined this month")])
+            + sel("lopM", "Which month", [("", "Choose")] + [(str(i), f"{n} {2026 if i < 9 else 2027}") for i, n in enumerate(
+                ["April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February", "March"])],
+                "The tax depends on how many months are left")
+            + fld("lopD", "Days not paid", "Days of unpaid leave, or days in the month before you started. A half day is 0.5. Type 0 if you joined on the first", "2", dec=True)
+            + seg("lopB", "Divide the month’s pay by", [("cal", "Days in the month"), ("30", "30"), ("26", "26")],
+                  "Your appointment letter may say. With 26, leave weekly offs out of the days not paid")
+            + '<p class="small">Two unpaid days in a 30-day month cut your fixed pay by 2 ÷ 30. PF falls with it. Tax for the whole year is worked out again and '
+              "spread over the months left: section 392(5) of the Income-tax Act, 2025 lets your employer raise or lower a month’s cut “for adjusting any excess or "
+              "deficiency” in earlier months (Gazette page 397).</p>",
+            "Optional: see one short month") + "</div>"
+        # ---- END round-87
     )
 
     ex_gross = 1099140
@@ -218,7 +233,12 @@ def tools(ui):
              "₹2,500 of professional tax, taxable income is ₹9,74,640. Tax is ₹12,500 on ₹2.5 lakh to ₹5 lakh plus 20% of "
              "₹4,74,640, ₹94,928, so ₹1,07,428, and ₹4,297 of cess: ₹1,11,725 in all. Take-home is "
              "(₹10,99,140 − ₹72,000 − ₹2,500 − ₹1,11,725) ÷ 12 = <b>₹76,076</b> a month. Paying rent and claiming HRA would "
-             "narrow the gap.</p>"),
+             "narrow the gap.</p>"
+             # ---- BEGIN round-87
+             '<div lang="en-IN"><p><b>The same pay with two unpaid days in June.</b> Fixed pay is ₹91,595 a month. June has 30 days, so 28 ÷ 30 of it is '
+             "₹85,489. PF is ₹5,600 and professional tax ₹208. No tax is due, so <b>₹79,680</b> reaches the bank, ₹5,706 less than usual.</p></div>"
+             # ---- END round-87
+             ),
             ("The wage ceiling and your PF", ui.bullets([
                 "<b>The ceiling is now ₹25,000 a month.</b> The Ministry of Labour set it on 17 September 2026 (notification "
                 "S.O. 5109(E)), up from ₹15,000. If your employer pays PF only on the ceiling, its 12% share can now be up to "
@@ -469,6 +489,16 @@ def tools(ui):
               + seg("city_{i}", "City", [("metro", "Big 8 city"), ("other", "Elsewhere")], "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad", pick=1)
               + fld("rent_{i}", "Rent you would pay a year", "Matters only in the old regime", "0"),
               "Optional")
+        # ---- BEGIN round-87: money left after costs (English on every language page; static/t/pay-offers.js costsHtml)
+        + '<div lang="en-IN">' + opt(
+            "Rent, travel, notice buyout and payback",
+            fld("rm_{i}", "Rent you would pay a month", "With society charges. Blank: the yearly rent above, if typed", "25,000")
+            + fld("cm_{i}", "Travel to work a month", "Fuel, cab, metro or bus", "4,000")
+            + fld("bo_{i}", "Notice buyout you would pay", "To leave your present job early. Paid once", "0")
+            + fld("br_{i}", "Buyout the new employer refunds", "The amount before tax. It is taxed as salary", "0")
+            + fld("cb_{i}", "Amount to pay back if you leave early", "From the offer letter. Blank: the whole joining bonus, if you typed months to stay", "0"),
+            "Optional: money left each month") + "</div>"
+        # ---- END round-87
     )
     offers_form = (
         ui.rep("offers", "Your offers", offer_row, label="Offer", add="Add a third offer", least=2, most=3,
@@ -522,7 +552,13 @@ def tools(ui):
              "₹10,24,140 is under ₹12 lakh), cash is ₹10,27,140 a year, ₹85,595 a month. B: basic ₹5,00,000, PF ₹60,000, gratuity ₹24,050, fixed pay received "
              "₹9,15,950 plus ₹1,00,000 of expected variable pay. After your PF of ₹60,000, cash is ₹9,55,950 and no tax is due, so the ₹1,00,000 of stock is kept in full. "
              "B’s total is ₹9,55,950 + ₹1,00,000 + ₹50,000 = ₹11,05,950, which beats A’s ₹10,27,140 by ₹78,810 a year. But A pays ₹85,595 every month, B’s fixed pay "
-             "in hand is ₹71,329, and B’s lead rests on variable pay and stock.</p>"),
+             "in hand is ₹71,329, and B’s lead rests on variable pay and stock.</p>"
+             # ---- BEGIN round-87
+             '<div lang="en-IN"><p><b>A bigger salary in a dearer city.</b> Bengaluru offers a fixed ₹18,00,000 and Indore ₹14,00,000. Cash in hand is ₹1,18,126 and '
+             "₹99,017 a month in the new regime. Say rent and travel are ₹40,000 a month in Bengaluru and ₹14,000 in Indore. Bengaluru leaves ₹78,126 and "
+             "Indore ₹85,017, so the smaller salary leaves ₹6,891 a month more. The rents here are made up: type your own.</p></div>"
+             # ---- END round-87
+             ),
             ("Common mistakes", ui.bullets([
                 "Comparing CTC figures when one includes employer PF and gratuity and the other does not.",
                 "Counting variable pay at 100% when the company has paid out less in past years.",

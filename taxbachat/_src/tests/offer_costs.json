@@ -1,0 +1,208 @@
+{
+ "page": "compare-job-offers/",
+ "fn": "compare-job-offers",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Bengaluru 18L against Indore 14L: cash 14,17,511 and 11,88,207; less 40,000 and 14,000 a month",
+   "in": {
+    "regime": "new",
+    "fixed_1": 1800000,
+    "state_1": "KA",
+    "rm_1": 35000,
+    "cm_1": 5000,
+    "fixed_2": 1400000,
+    "state_2": "MP",
+    "rm_2": 12000,
+    "cm_2": 2000
+   },
+   "tol": 1,
+   "expect": {
+    "n.left_1": 78125.92,
+    "n.first_1": 937511,
+    "n.brNet_1": 0,
+    "n.left_2": 85017.25,
+    "n.first_2": 1020207,
+    "n.brNet_2": 0,
+    "n.win": 1,
+    "html": "~Offer 2 leaves"
+   }
+  },
+  {
+   "name": "Buyout 1.5L paid and refunded, 2L joining bonus: refund taxed 20.8%, 1,18,800 left; blank payback = the bonus",
+   "in": {
+    "regime": "new",
+    "fixed_1": 1800000,
+    "state_1": "KA",
+    "rm_1": 35000,
+    "cm_1": 5000,
+    "bo_1": 150000,
+    "br_1": 150000,
+    "join_1": 200000,
+    "claw_1": 12,
+    "fixed_2": 1400000,
+    "state_2": "MP",
+    "rm_2": 12000,
+    "cm_2": 2000
+   },
+   "tol": 1,
+   "expect": {
+    "n.left_1": 78125.92,
+    "n.first_1": 1066078,
+    "n.brNet_1": 118800,
+    "n.left_2": 85017.25,
+    "n.first_2": 1020207,
+    "n.brNet_2": 0,
+    "n.back_1": 200000,
+    "n.back_2": 0,
+    "n.kept_1": 159767,
+    "html": "~could lose"
+   }
+  },
+  {
+   "name": "30L: refund of 1L taxed 31.2%, 68,800 left; rent above pay on a 12L offer: short by 9,405 a month",
+   "in": {
+    "regime": "new",
+    "fixed_1": 3000000,
+    "state_1": "DL",
+    "rm_1": 60000,
+    "cm_1": 10000,
+    "bo_1": 100000,
+    "br_1": 100000,
+    "fixed_2": 1200000,
+    "state_2": "DL",
+    "rm_2": 90000,
+    "cm_2": 5000
+   },
+   "tol": 1,
+   "expect": {
+    "n.left_1": 110893.42,
+    "n.first_1": 1299521,
+    "n.brNet_1": 68800,
+    "n.left_2": -9405.0,
+    "n.first_2": -112860,
+    "n.brNet_2": 0,
+    "html": "~short by"
+   }
+  },
+  {
+   "name": "10L: a 3L refund stays under the nil line, no tax; 14L: 50,000 in the marginal relief band is taxed 52,000",
+   "in": {
+    "regime": "new",
+    "fixed_1": 1000000,
+    "state_1": "DL",
+    "rm_1": 10000,
+    "br_1": 300000,
+    "fixed_2": 1400000,
+    "state_2": "MP",
+    "rm_2": 20000,
+    "br_2": 50000
+   },
+   "tol": 1,
+   "expect": {
+    "n.left_1": 61329.17,
+    "n.first_1": 1035950,
+    "n.brNet_1": 300000,
+    "n.left_2": 79017.25,
+    "n.first_2": 946207,
+    "n.brNet_2": -2000
+   }
+  },
+  {
+   "name": "Payback amount typed over the bonus; no months typed",
+   "in": {
+    "regime": "new",
+    "fixed_1": 1800000,
+    "state_1": "KA",
+    "rm_1": 35000,
+    "cm_1": 5000,
+    "join_1": 200000,
+    "cb_1": 120000,
+    "fixed_2": 1400000,
+    "state_2": "MP",
+    "rm_2": 12000,
+    "cm_2": 2000
+   },
+   "tol": 1,
+   "expect": {
+    "n.left_1": 78125.92,
+    "n.first_1": 1097278,
+    "n.brNet_1": 0,
+    "n.left_2": 85017.25,
+    "n.first_2": 1020207,
+    "n.brNet_2": 0,
+    "n.back_1": 120000,
+    "html": "~pay back",
+    "n.kept_1": 95860
+   }
+  },
+  {
+   "name": "Yearly rent is used when monthly rent is blank: 1,44,000 ÷ 12 = 12,000",
+   "in": {
+    "regime": "new",
+    "fixed_1": 1800000,
+    "state_1": "KA",
+    "rm_1": 35000,
+    "cm_1": 5000,
+    "fixed_2": 1400000,
+    "state_2": "MP",
+    "rent_2": 144000,
+    "cm_2": 2000
+   },
+   "tol": 1,
+   "expect": {
+    "n.left_1": 78125.92,
+    "n.first_1": 937511,
+    "n.brNet_1": 0,
+    "n.left_2": 85017.25,
+    "n.first_2": 1020207,
+    "n.brNet_2": 0
+   }
+  },
+  {
+   "name": "Only travel typed: rent counts as nil and the page says so",
+   "in": {
+    "regime": "new",
+    "fixed_1": 1800000,
+    "state_1": "KA",
+    "cm_1": 5000,
+    "fixed_2": 1400000,
+    "state_2": "MP"
+   },
+   "tol": 1,
+   "expect": {
+    "n.left_1": 113125.92,
+    "n.first_1": 1357511,
+    "n.brNet_1": 0,
+    "n.left_2": 99017.25,
+    "n.first_2": 1188207,
+    "n.brNet_2": 0,
+    "html": "~No rent is typed"
+   }
+  },
+  {
+   "name": "Same offers: a tie",
+   "in": {
+    "regime": "new",
+    "fixed_1": 1400000,
+    "state_1": "MP",
+    "rm_1": 12000,
+    "cm_1": 2000,
+    "fixed_2": 1400000,
+    "state_2": "MP",
+    "rm_2": 12000,
+    "cm_2": 2000
+   },
+   "tol": 1,
+   "expect": {
+    "n.left_1": 85017.25,
+    "n.first_1": 1020207,
+    "n.brNet_1": 0,
+    "n.left_2": 85017.25,
+    "n.first_2": 1020207,
+    "n.brNet_2": 0,
+    "html": "~about the same"
+   }
+  }
+ ]
+}

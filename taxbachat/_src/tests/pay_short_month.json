@@ -1,0 +1,263 @@
+{
+ "page": "in-hand-salary-calculator/",
+ "fn": "in-hand-salary-calculator",
+ "tol": 0.1,
+ "cases": [
+  {
+   "name": "2 unpaid days in June, ÷ 30, 12L Karnataka: 91,595 × 28/30 = 85,488.67; PF 5,600; professional tax 208.33; no tax; 79,680.33",
+   "in": {
+    "ctc": 1200000,
+    "state": "KA",
+    "lopM": "2",
+    "lopD": 2,
+    "regime": "new"
+   },
+   "tol": 0.1,
+   "expect": {
+    "n.lopGross": 85488.67,
+    "n.lopPf": 5600.0,
+    "n.lopPt": 208.33,
+    "n.lopTds": 0,
+    "n.lopTax": 0,
+    "n.lopNet": 79680.33
+   }
+  },
+  {
+   "name": "Same leave ÷ 26: 91,595 × 24/26 = 84,549.23",
+   "in": {
+    "ctc": 1200000,
+    "state": "KA",
+    "lopM": "2",
+    "lopD": 2,
+    "lopB": "26",
+    "regime": "new"
+   },
+   "tol": 0.1,
+   "expect": {
+    "n.lopGross": 84549.23,
+    "n.lopPf": 5538.46,
+    "n.lopPt": 208.33,
+    "n.lopTds": 0,
+    "n.lopTax": 0,
+    "n.lopNet": 78802.44
+   }
+  },
+  {
+   "name": "Half a day in May, ÷ 31: × 30.5/31",
+   "in": {
+    "ctc": 1200000,
+    "state": "KA",
+    "lopM": "1",
+    "lopD": 0.5,
+    "regime": "new"
+   },
+   "tol": 0.1,
+   "expect": {
+    "n.lopGross": 90117.66,
+    "n.lopPf": 5903.23,
+    "n.lopPt": 208.33,
+    "n.lopTds": 0,
+    "n.lopTax": 0,
+    "n.lopNet": 84006.1
+   }
+  },
+  {
+   "name": "30L Delhi, 3 days in April: pay for the year 27,24,951.25, tax 3,89,985, a twelfth is 32,498.75",
+   "in": {
+    "ctc": 3000000,
+    "state": "DL",
+    "lopM": "0",
+    "lopD": 3,
+    "regime": "new"
+   },
+   "tol": 0.1,
+   "expect": {
+    "n.lopGross": 206088.75,
+    "n.lopPf": 13500.0,
+    "n.lopPt": 0,
+    "n.lopTds": 32498.75,
+    "n.lopTax": 389985,
+    "n.lopNet": 160090.0
+   }
+  },
+  {
+   "name": "Whole of March unpaid: nothing paid, no TDS; 11 months took 3,64,035 against 3,25,685",
+   "in": {
+    "ctc": 3000000,
+    "state": "DL",
+    "lopM": "11",
+    "lopD": 31,
+    "regime": "new"
+   },
+   "tol": 0.1,
+   "expect": {
+    "n.lopGross": 0.0,
+    "n.lopPf": 0.0,
+    "n.lopPt": 0,
+    "n.lopTds": 0,
+    "n.lopTax": 325685,
+    "n.lopNet": 0.0
+   }
+  },
+  {
+   "name": "Joined 16 January: pay for 2 months and 16/31, under the nil line, no tax",
+   "in": {
+    "ctc": 3000000,
+    "state": "DL",
+    "lopM": "9",
+    "lopD": 15,
+    "lopK": "join",
+    "regime": "new"
+   },
+   "tol": 0.1,
+   "expect": {
+    "n.lopGross": 118187.1,
+    "n.lopPf": 7741.94,
+    "n.lopPt": 0,
+    "n.lopTds": 0,
+    "n.lopTax": 0,
+    "n.lopNet": 110445.16
+   }
+  },
+  {
+   "name": "PF on the ceiling: basic after the cut is still above 25,000, so PF stays 3,000",
+   "in": {
+    "ctc": 3000000,
+    "state": "DL",
+    "lopM": "5",
+    "lopD": 3,
+    "lopB": "30",
+    "pf": "cap",
+    "regime": "new"
+   },
+   "tol": 0.1,
+   "expect": {
+    "n.lopGross": 216888.75,
+    "n.lopPf": 3000.0,
+    "n.lopPt": 0,
+    "n.lopTds": 35763.94,
+    "n.lopTax": 434538,
+    "n.lopNet": 178124.81
+   }
+  },
+  {
+   "name": "Low pay in Karnataka: 25,951.92 falls to 23,356.73, under the 25,000 line, so no professional tax this month",
+   "in": {
+    "ctc": 340000,
+    "state": "KA",
+    "lopM": "2",
+    "lopD": 3,
+    "regime": "new"
+   },
+   "tol": 0.1,
+   "expect": {
+    "n.lopGross": 23356.73,
+    "n.lopPf": 1530.0,
+    "n.lopPt": 0,
+    "n.lopTds": 0,
+    "n.lopTax": 0,
+    "n.lopNet": 21826.73
+   }
+  },
+  {
+   "name": "Joined 11 October: 5 months and 21/31, tax 26,060 over 6 months",
+   "in": {
+    "ctc": 3000000,
+    "state": "DL",
+    "lopM": "6",
+    "lopD": 10,
+    "lopK": "join",
+    "regime": "new"
+   },
+   "tol": 0.1,
+   "expect": {
+    "n.lopGross": 155120.56,
+    "n.lopPf": 10161.29,
+    "n.lopPt": 0,
+    "n.lopTds": 4343.33,
+    "n.lopTax": 26060,
+    "n.lopNet": 140615.94
+   }
+  },
+  {
+   "name": "Joined on 1 July: 0 days unpaid, 9 full months, tax 2,05,065 over 9 months",
+   "in": {
+    "ctc": 3000000,
+    "state": "DL",
+    "lopM": "3",
+    "lopD": 0,
+    "lopK": "join",
+    "regime": "new"
+   },
+   "tol": 0.1,
+   "expect": {
+    "n.lopGross": 228987.5,
+    "n.lopPf": 15000.0,
+    "n.lopPt": 0,
+    "n.lopTds": 22785.0,
+    "n.lopTax": 205065,
+    "n.lopNet": 191202.5
+   }
+  },
+  {
+   "name": "Old regime, rent 3L in a big city, 3 of 30 days in June: HRA exemption 2,40,500 + part; tax 61,805 falls to 59,921; TDS (59,921 - 10,300.83) ÷ 10",
+   "tol": 0.1,
+   "in": {
+    "ctc": 1200000,
+    "state": "KA",
+    "regime": "old",
+    "rent": 300000,
+    "city": "metro",
+    "lopM": "2",
+    "lopD": 3
+   },
+   "expect": {
+    "n.lopTax": 59921,
+    "n.lopTds": 4962.02,
+    "n.lopNet": 71865.15,
+    "n.taxOld": 61805
+   }
+  },
+  {
+   "name": "No month picked: asks, usual figure stays",
+   "in": {
+    "ctc": 1200000,
+    "state": "KA",
+    "regime": "new",
+    "lopD": 2
+   },
+   "expect": {
+    "html": "~Choose the month",
+    "n.inhand": 85387
+   }
+  },
+  {
+   "name": "More days than the month: asks",
+   "in": {
+    "ctc": 1200000,
+    "state": "KA",
+    "regime": "new",
+    "lopD": 29,
+    "lopM": "10"
+   },
+   "expect": {
+    "html": "~Enter 28 days or fewer",
+    "n.inhand": 85387
+   }
+  },
+  {
+   "name": "Joined, no paid day: asks",
+   "in": {
+    "ctc": 1200000,
+    "state": "KA",
+    "regime": "new",
+    "lopD": 30,
+    "lopM": "0",
+    "lopK": "join"
+   },
+   "expect": {
+    "html": "~Enter fewer days"
+   }
+  }
+ ]
+}

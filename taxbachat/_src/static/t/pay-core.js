@@ -46,6 +46,8 @@
     return TB.tax.compute({ regime: rg, salary: Math.max(0, salary + excess - (rg === "old" ? hraEx : 0)), dedOld: ded, age: o.age || 0 });
   }
 
+  P.taxOf = taxOf;   // round 87: pay-inhand.js works out a year with a short month in it
+
   /* One person's year.
      o: ctc, varT (variable pay in the CTC), varPct (share of it paid, default 100), basic (a year; else basicPct of ctc),
         basicPct, hraPct (blank = 50 metro / 40 other), pfCapped, ceil (a month), pfIn (employer PF is inside CTC),

@@ -94,7 +94,7 @@ def tools(ui):
               ("employer-perks-tax-checker", "Gifts, loans, meals and phone bills from your employer"),
               ("transfer-double-accommodation-perk-calculator", "Two company homes after a transfer", "en")],
         assume=f"Tax year {ui.TAX_YEAR}, a resident employee. The tax on a gap comes from the site's tax engine with the salary "
-               "you enter, the standard deduction and cess; other income and deductions are left out.",
+               "you enter, the standard deduction and cess; other income and deductions are left out. We have not seen the layout of Form 123, so its columns may be named differently from the boxes here.",
         sections=[
             ("What is checked", ui.steps([
                 ("The form", f"Salary over {line} for the tax year: Form 123. {line} or less: the columns of Form 130 "

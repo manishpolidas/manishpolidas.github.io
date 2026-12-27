@@ -25,6 +25,12 @@
      "in": {"ctc": 300000, "mode": "ctc", "newCtc": 360000, "state": "KA", "regime": "new"}, "tol": 0.01,
      "expect": {"n.dMonth": 4071.42, "n.dTax": 0, "hint": "~Professional tax also moves"}},
     {"name": "Both regimes are compared: for 12L to 13.2L with no deductions the new regime keeps more (old regime taxes more)",
-     "in": {"ctc": 1200000, "pct": 10, "state": "DL"}, "eval": "var r=TB.calc['salary-hike-calculator'](Object.assign(TB.T.read(document.getElementById('tf')),{ctc:1200000,pct:10,state:'DL'}));  r.n.dMonthNew > r.n.dMonthOld || JSON.stringify(r.n)"}
-  ]
+     "in": {"ctc": 1200000, "pct": 10, "state": "DL"}, "eval": "var r=TB.calc['salary-hike-calculator'](Object.assign(TB.T.read(document.getElementById('tf')),{ctc:1200000,pct:10,state:'DL'}));  r.n.dMonthNew > r.n.dMonthOld || JSON.stringify(r.n)"},
+  {"name": "F23: 13L to 14L: new in hand 99,226, was 92,728: 99,225.58/92,727.92 = 7.0% more", "in": {"state": "DL", "regime": "new", "ctc": 1300000, "mode": "ctc", "newCtc": 1400000}, "expect": {"april.0.0": "~₹99,226 a month", "april.0.1": "~₹92,728, so that is 7% more"}},
+  {"name": "F23: same: TDS 7,623/12 = 635 a month, from nil", "in": {"state": "DL", "regime": "new", "ctc": 1300000, "mode": "ctc", "newCtc": 1400000}, "expect": {"april.1.0": "~about ₹635 a month", "april.1.1": "~it is nil, so TDS goes up by about ₹635"}},
+  {"name": "F23: the year of the rates is named, and 2027-28 is said to be unknown", "in": {"state": "DL", "regime": "new", "ctc": 1300000, "mode": "ctc", "newCtc": 1400000}, "expect": {"april.2.0": "Worked on 2026-27 rates. ", "april.2.1": "~not known until the February 2027 Budget"}},
+  {"name": "F23: 12L plus 10%: nil TDS before and after; 94,154.50/85,595 = 10% more", "in": {"state": "DL", "regime": "new", "ctc": 1200000, "pct": 10}, "expect": {"april.0.1": "~10% more", "april.1.0": "~nil", "april.1.1": "~the same"}},
+  {"name": "F23: a cut, 13L to 12L: 85,595/92,727.92 = 7.7% less", "in": {"state": "DL", "regime": "new", "ctc": 1300000, "mode": "ctc", "newCtc": 1200000}, "expect": {"april.0.0": "~₹85,595", "april.0.1": "~7.7% less"}},
+  {"name": "F23: PF on the ceiling, 12L to 14L: TDS 57,543/12 = 4,795; 1,03,065.58/91,595 = 12.5% more", "in": {"state": "DL", "regime": "new", "ctc": 1200000, "mode": "ctc", "newCtc": 1400000, "pf": "cap"}, "expect": {"april.0.1": "~12.5% more", "april.1.0": "~₹4,795"}}
+ ]
 }

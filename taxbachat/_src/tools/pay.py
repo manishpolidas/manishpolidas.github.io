@@ -117,8 +117,8 @@ def tools(ui):
         return table(["State or union territory", "What it takes", "Most a year", "Status"], rows)
 
     # ------------------------------------------------------------------ shared form parts
-    def where_fields(rent_label="Rent you pay a year"):
-        return (sel("state", "Your state", state_opts, "For professional tax. Profile: state", p="state")
+    def where_fields(rent_label="Rent you pay a year", state=True):
+        return ((sel("state", "Your state", state_opts, "For professional tax. Profile: state", p="state") if state else "")
                 + seg("city", "Where you live", [("metro", "Big 8 city"), ("other", "Elsewhere")],
                       "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad", p="city", pick=1)
                 + fld("rent", rent_label, "Monthly rent × 12. Matters only in the old regime", "0", p="rent"))
@@ -396,20 +396,22 @@ def tools(ui):
     )
 
     # ================================================================== 3. Salary hike
+    # round-94 F23: four boxes first; the rest, unchanged in name and default, is under "More detail" (tools.js opens it
+    # when a link, saved inputs or the profile fill any of it). pay-hike.js hides the hike box that is not in use.
     hike_form = (
         fs("Your pay and the hike",
            fld("ctc", "Current yearly CTC", "The total your employer spends on you in a year", "12,00,000", p="salary")
            + seg("mode", "The hike is given as", [("pct", "A percentage"), ("ctc", "A new CTC")])
            + fld("pct", "Hike, in per cent", "For example 10 for 10%. A minus sign is not needed for a cut: use the new CTC", "10", dec=True)
-           + fld("newCtc", "New yearly CTC", "Used when you choose ‘A new CTC’", "13,20,000"))
-        + fs("How your CTC is split",
-             fld("basicPct", "Basic pay as a share of CTC", "A percentage. Blank means 50%", "50", dec=True)
-             + seg("pf", "Your PF is worked on", [("full", "Full basic pay"), ("cap", "Wage ceiling only")],
-                   "The ceiling is ₹25,000 a month since 17 September 2026"))
-        + fs("Where you live", where_fields() + seg("regime", "Regime used for the headline",
-                                                     [("new", "New"), ("old", "Old")], "Both are shown below", p="regime"))
+           + fld("newCtc", "New yearly CTC", "Used when you choose ‘A new CTC’", "13,20,000")
+           + sel("state", "Your state", state_opts, "For professional tax. Profile: state", p="state"))
         + opt("More detail",
-              fld("hraPct", "HRA as a share of basic pay", "Blank means 50% in the big 8 cities and 40% elsewhere", "auto", dec=True)
+              fld("basicPct", "Basic pay as a share of CTC", "A percentage. Blank means 50%", "50", dec=True)
+              + seg("pf", "Your PF is worked on", [("full", "Full basic pay"), ("cap", "Wage ceiling only")],
+                    "The ceiling is ₹25,000 a month since 17 September 2026")
+              + where_fields(state=False)
+              + seg("regime", "Regime used for the headline", [("new", "New"), ("old", "Old")], "Both are shown below", p="regime")
+              + fld("hraPct", "HRA as a share of basic pay", "Blank means 50% in the big 8 cities and 40% elsewhere", "auto", dec=True)
               + fld("ptx", "Professional tax a year, from your payslip", "Overrides the table", "0")
               + chk("woman", "I am a woman", "Maharashtra charges women nothing up to ₹25,000 a month")
               + fld("other80c", "Other 80C savings a year", "Your own PF already counts. Old regime only. 80C is now section 123")
@@ -420,11 +422,11 @@ def tools(ui):
         slug="salary-hike-calculator", rbar=True, group="salary", order=16,
         name="Salary hike calculator",
         blurb="What a raise really adds to your monthly take-home after PF, professional tax and income tax, and whether it crosses the ₹12 lakh line.",
-        keywords=["hike", "raise", "increment", "appraisal", "salary increase", "pay rise", "ctc hike", "revised ctc", "new ctc"],
+        keywords=["hike", "raise", "increment", "appraisal", "april appraisal", "salary increase", "pay rise", "ctc hike", "revised ctc", "new ctc"],
         h1="Salary hike calculator",
-        lede="Type your CTC and the hike, as a percentage or a new CTC. You will see how much more reaches your bank account each month, "
-             "the tax on the extra pay, and whether the hike takes you over the ₹12 lakh line where the rebate fades out.",
-        form=hike_form, script="t/pay-hike.js", scripts=("t/pay-core.js",),
+        lede="Type your CTC and the hike, as a percentage or a new CTC. You will see your new monthly in-hand pay, how much it really rises, "
+             "the TDS each month for an April 2027 hike, and whether you cross the ₹12 lakh line where the rebate fades out.",
+        form=hike_form, css=".hk27,.hk27>span{display:block}.hk27>span{margin-block-start:.45rem}", script="t/pay-hike.js", scripts=("t/pay-core.js",),
         example={"ctc": "1300000", "mode": "ctc", "newCtc": "1400000", "state": "DL", "regime": "new"},
         data=data,
         who=["salaried"],
@@ -473,6 +475,8 @@ def tools(ui):
                  "The tax rate shown is the average on the extra pay."),
                 ("Will my employer cut more TDS after the hike?", "Yes. Your employer re-estimates your year’s income and spreads the extra tax "
                  "over the months left. If the hike starts mid-year, only part of the year’s extra pay is taxed this tax year."),
+                ("My hike starts in April 2027. Which tax rates apply?", "The rates for tax year 2027-28. They are not known until the February 2027 "
+                 "Budget, so this page uses the rates of the tax year shown with the result and says so. Check your TDS again after the Budget."),
                 ("Does the same hike help more in the old regime?", "Only if you have deductions and exemptions to claim. The result shows both so you can see."),
             ])),
             ("Related calculators", ui.bullets([

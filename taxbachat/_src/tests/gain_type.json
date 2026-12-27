@@ -275,6 +275,18 @@
    "expect": {
     "empty": true
    }
-  }
+  },
+  {"name": "F11 carry: listed shares", "eval": "(function(){var v={\"kind\": \"list\", \"bd\": \"2024-09-01\", \"sd\": \"2026-05-01\", \"inh\": false, \"pd\": \"\"},q=TB.gainCarry(v,TB.gainType(v));return q===\"ty_1=listed&bd_1=2024-09-01&sd_1=2026-05-01\"||q;})()"},
+  {"name": "F11 carry: inherited unlisted shares: previous owner's date", "eval": "(function(){var v={\"kind\": \"unl\", \"bd\": \"2024-09-01\", \"sd\": \"2026-05-01\", \"inh\": true, \"pd\": \"2020-01-05\"},q=TB.gainCarry(v,TB.gainType(v));return q===\"how=inherited&ty_1=unlisted&bd_1=2020-01-05&sd_1=2026-05-01\"||q;})()"},
+  {"name": "F11 carry: equity fund", "eval": "(function(){var v={\"kind\": \"eqf\", \"bd\": \"2024-09-01\", \"sd\": \"2026-05-01\", \"inh\": false, \"pd\": \"\"},q=TB.gainCarry(v,TB.gainType(v));return q===\"ty_1=eq&bd_1=2024-09-01&sd_1=2026-05-01\"||q;})()"},
+  {"name": "F11 carry: inherited debt fund also carries the date you got it", "eval": "(function(){var v={\"kind\": \"debt\", \"bd\": \"2024-09-01\", \"sd\": \"2026-05-01\", \"inh\": true, \"pd\": \"2020-01-05\"},q=TB.gainCarry(v,TB.gainType(v));return q===\"how=inherited&ty_1=debt&bd_1=2020-01-05&sd_1=2026-05-01&rd_1=2024-09-01\"||q;})()"},
+  {"name": "F11 carry: foreign shares: dates only", "eval": "(function(){var v={\"kind\": \"frn\", \"bd\": \"2024-09-01\", \"sd\": \"2026-05-01\", \"inh\": false, \"pd\": \"\"},q=TB.gainCarry(v,TB.gainType(v));return q===\"bd=2024-09-01&sd=2026-05-01\"||q;})()"},
+  {"name": "F11 carry: property", "eval": "(function(){var v={\"kind\": \"prop\", \"bd\": \"2024-09-01\", \"sd\": \"2026-05-01\", \"inh\": false, \"pd\": \"\"},q=TB.gainCarry(v,TB.gainType(v));return q===\"pdate=2024-09-01&sdate=2026-05-01\"||q;})()"},
+  {"name": "F11 carry: inherited property: both dates", "eval": "(function(){var v={\"kind\": \"prop\", \"bd\": \"2024-09-01\", \"sd\": \"2026-05-01\", \"inh\": true, \"pd\": \"2020-01-05\"},q=TB.gainCarry(v,TB.gainType(v));return q===\"acq=inh&idate=2024-09-01&pdate=2020-01-05&sdate=2026-05-01\"||q;})()"},
+  {"name": "F11 carry: inherited jewellery", "eval": "(function(){var v={\"kind\": \"gold\", \"bd\": \"2024-09-01\", \"sd\": \"2026-05-01\", \"inh\": true, \"pd\": \"2020-01-05\"},q=TB.gainCarry(v,TB.gainType(v));return q===\"kind=phys&bdate=2020-01-05&sdate=2026-05-01&inh=1\"||q;})()"},
+  {"name": "F11 carry: gold ETF", "eval": "(function(){var v={\"kind\": \"getf\", \"bd\": \"2024-09-01\", \"sd\": \"2026-05-01\", \"inh\": false, \"pd\": \"\"},q=TB.gainCarry(v,TB.gainType(v));return q===\"kind=etf&bdate=2024-09-01&sdate=2026-05-01\"||q;})()"},
+  {"name": "F11 carry: gold fund", "eval": "(function(){var v={\"kind\": \"gmf\", \"bd\": \"2024-09-01\", \"sd\": \"2026-05-01\", \"inh\": false, \"pd\": \"\"},q=TB.gainCarry(v,TB.gainType(v));return q===\"kind=mf&bdate=2024-09-01&sdate=2026-05-01\"||q;})()"},
+  {"name": "F11 carry: crypto: nothing, that page has no dates", "eval": "(function(){var v={\"kind\": \"vda\", \"bd\": \"2024-09-01\", \"sd\": \"2026-05-01\", \"inh\": false, \"pd\": \"\"},q=TB.gainCarry(v,TB.gainType(v));return q===\"\"||q;})()"},
+  {"name": "F11 carry: another asset: nothing", "eval": "(function(){var v={\"kind\": \"oth\", \"bd\": \"2024-09-01\", \"sd\": \"2026-05-01\", \"inh\": false, \"pd\": \"\"},q=TB.gainCarry(v,TB.gainType(v));return q===\"\"||q;})()"}
  ]
 }

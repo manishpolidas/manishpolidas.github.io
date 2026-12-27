@@ -114,7 +114,8 @@ def tools(ui):
         out_title="Interest on this demand",
         rbar=True,
         related=["reply-to-a-mismatch-notice"],
-        next=[("notice-explainer", "Understand the notice"), ("intimation-143-1-checker", "Check a 143(1) intimation")],
+        next=[("notice-explainer", "Understand the notice"), ("intimation-143-1-checker", "Check a 143(1) intimation"),
+              ("refund-adjusted-against-demand", "Refund adjusted against an old demand? Agree or disagree", "en")],  # round-69 refund-adjusted-against-demand   # "en": that page is English only
         assume="A notice of demand served from 1 April 2026, under the Income-tax Act, 2025. Each payment is set against the amount in "
                "the notice, oldest first. This is a worksheet: the demand shown on the e-filing portal is the figure to pay.",
         sections=[

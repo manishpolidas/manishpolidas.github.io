@@ -1,0 +1,25 @@
+{
+ "page": "refund-adjusted-against-demand/",
+ "fn": "refund-adjusted-against-demand",
+ "today": "2027-01-10",
+ "cases": [
+  {"name": "Nothing typed", "in": {}, "expect": {"empty": true}},
+  {"name": "No status picked", "in": {"refund": 25000, "demand": 18000, "status": "pick"}, "expect": {"verdict": "~Pick what you know"}},
+  {"name": "Demand already paid: set-off 18,000 (smaller of the two), 7,000 refund left, 18,000 due back if the demand goes",
+   "in": {"stage": "proposed", "refund": 25000, "demand": 18000, "status": "paid", "demyear": "2021-22"},
+   "expect": {"n.setoff": 18000, "n.left": 7000, "n.owe": 0, "n.back": 18000, "verdict": "~already paid", "html": "~challan", "next": "~rectification request under section 287 (old 154)"}},
+  {"name": "Right demand larger than the refund: 12,000 set off, nothing left, 8,000 still owed; interest link",
+   "in": {"stage": "done", "refund": 12000, "demand": 20000, "status": "right"},
+   "expect": {"n.setoff": 12000, "n.left": 0, "n.owe": 8000, "n.back": 0, "verdict": "~Agree", "next": "~demand interest calculator"}},
+  {"name": "Reply period from the intimation: 1 January 2027 + 30 days = 31 January 2027, 21 days left on 10 January",
+   "in": {"refund": 25000, "demand": 18000, "status": "wrong", "intim": "2027-01-01", "days": 30},
+   "expect": {"n.due": "2027-01-31", "n.days": 21, "html": "~Reply by 31 January 2027"}},
+  {"name": "No days given: no date assumed",
+   "in": {"refund": 25000, "demand": 18000, "status": "unknown", "intim": "2027-01-01"},
+   "expect": {"n.due": "", "html": "~read it on the intimation"}},
+  {"name": "In appeal, part set off 10,000: refund left 15,000, demand left 8,000; appeal link",
+   "in": {"refund": 25000, "demand": 18000, "setoff": 10000, "status": "appeal"},
+   "expect": {"n.setoff": 10000, "n.left": 15000, "n.owe": 8000, "verdict": "~in appeal", "next": "~appeal deadline calculator"}},
+  {"name": "Set off more than the refund", "in": {"refund": 5000, "demand": 18000, "setoff": 9000, "status": "right"}, "expect": {"verdict": "~Check the amount"}}
+ ]
+}

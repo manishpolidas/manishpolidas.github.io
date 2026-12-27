@@ -1,0 +1,422 @@
+{
+ "page": "autopay-mandate-checker/",
+ "fn": "autopay-mandate-checker",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date"
+   }
+  },
+  {
+   "name": "Warning not chosen",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 15000,
+    "via": "card",
+    "kind": "ord",
+    "set": "yes",
+    "note": ""
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose whether"
+   }
+  },
+  {
+   "name": "Future date",
+   "in": {
+    "dt": "2026-12-28",
+    "amt": 15000,
+    "via": "card",
+    "kind": "ord",
+    "set": "yes",
+    "note": "ok"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Before 16 June 2022",
+   "in": {
+    "dt": "2022-06-15",
+    "amt": 15000,
+    "via": "card",
+    "kind": "ord",
+    "set": "yes",
+    "note": "ok"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~16 Jun 2022"
+   }
+  },
+  {
+   "name": "Exactly 15,000 with a day's warning fits",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 15000,
+    "via": "card",
+    "kind": "ord",
+    "set": "yes",
+    "note": "ok"
+   },
+   "expect": {
+    "n.state": "fits",
+    "n.points.length": 0,
+    "n.limit": 15000
+   }
+  },
+  {
+   "name": "15,001 without OTP is over",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 15001,
+    "via": "card",
+    "kind": "ord",
+    "set": "yes",
+    "note": "ok"
+   },
+   "expect": {
+    "n.state": "breach",
+    "n.points.0": "limit",
+    "n.points.length": 1
+   }
+  },
+  {
+   "name": "15,001 with OTP fits",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 15001,
+    "via": "card",
+    "kind": "ord",
+    "set": "yes",
+    "note": "ok",
+    "otp": "yes"
+   },
+   "expect": {
+    "n.state": "fits"
+   }
+  },
+  {
+   "name": "Example: 18,000, no warning, no OTP: two points",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 18000,
+    "via": "card",
+    "kind": "ord",
+    "set": "yes",
+    "note": "none"
+   },
+   "expect": {
+    "n.points.length": 2,
+    "n.points.0": "limit",
+    "n.points.1": "notice",
+    "n.letter": "~at least 24 hours before"
+   }
+  },
+  {
+   "name": "Insurance at 1,00,000 fits",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 100000,
+    "via": "card",
+    "kind": "ins",
+    "set": "yes",
+    "note": "ok"
+   },
+   "expect": {
+    "n.state": "fits",
+    "n.limit": 100000
+   }
+  },
+  {
+   "name": "SIP at 1,00,001 is over",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 100001,
+    "via": "card",
+    "kind": "mf",
+    "set": "yes",
+    "note": "ok"
+   },
+   "expect": {
+    "n.points.0": "limit"
+   }
+  },
+  {
+   "name": "Insurance the day before the higher limit began: 15,000",
+   "in": {
+    "dt": "2023-12-11",
+    "amt": 20000,
+    "via": "card",
+    "kind": "ins",
+    "set": "yes",
+    "note": "ok"
+   },
+   "expect": {
+    "n.limit": 15000,
+    "n.points.0": "limit"
+   }
+  },
+  {
+   "name": "Card bill on the day it began: 1 lakh",
+   "in": {
+    "dt": "2023-12-12",
+    "amt": 20000,
+    "via": "card",
+    "kind": "cc",
+    "set": "yes",
+    "note": "ok"
+   },
+   "expect": {
+    "n.limit": 100000,
+    "n.state": "fits"
+   }
+  },
+  {
+   "name": "FASTag needs no warning",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 500,
+    "via": "card",
+    "kind": "tag",
+    "set": "yes",
+    "note": ""
+   },
+   "expect": {
+    "n.state": "fits"
+   }
+  },
+  {
+   "name": "FASTag before 22 August 2024 did",
+   "in": {
+    "dt": "2024-08-21",
+    "amt": 500,
+    "via": "card",
+    "kind": "tag",
+    "set": "yes",
+    "note": "none"
+   },
+   "expect": {
+    "n.points.0": "notice"
+   }
+  },
+  {
+   "name": "Late warning",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 15000,
+    "via": "card",
+    "kind": "ord",
+    "set": "yes",
+    "note": "late"
+   },
+   "expect": {
+    "n.points.0": "notice",
+    "n.points.length": 1
+   }
+  },
+  {
+   "name": "Not sure is not a breach",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 15000,
+    "via": "card",
+    "kind": "ord",
+    "set": "yes",
+    "note": "ns"
+   },
+   "expect": {
+    "n.state": "fits",
+    "notes": "~day before"
+   }
+  },
+  {
+   "name": "Cancelled first",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 500,
+    "via": "card",
+    "kind": "ord",
+    "set": "bank",
+    "note": "ok"
+   },
+   "expect": {
+    "n.points.0": "cancelled"
+   }
+  },
+  {
+   "name": "Old rule: cancelled after the warning went",
+   "in": {
+    "dt": "2026-04-20",
+    "amt": 500,
+    "via": "card",
+    "kind": "ord",
+    "set": "bank",
+    "note": "ok"
+   },
+   "expect": {
+    "n.points.length": 0,
+    "notes": "~which came first"
+   }
+  },
+  {
+   "name": "New rule from 21 April 2026",
+   "in": {
+    "dt": "2026-04-21",
+    "amt": 500,
+    "via": "card",
+    "kind": "ord",
+    "set": "bank",
+    "note": "ok"
+   },
+   "expect": {
+    "n.points.0": "cancelled"
+   }
+  },
+  {
+   "name": "Opted out of one",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 500,
+    "via": "card",
+    "kind": "ord",
+    "set": "skip",
+    "note": "ok"
+   },
+   "expect": {
+    "n.points.0": "skipped"
+   }
+  },
+  {
+   "name": "Told only the company",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 500,
+    "via": "card",
+    "kind": "ord",
+    "set": "co",
+    "note": "ok"
+   },
+   "expect": {
+    "n.state": "fits",
+    "hint": "~only the company"
+   }
+  },
+  {
+   "name": "First payment without approval",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 500,
+    "via": "card",
+    "kind": "ord",
+    "set": "yes",
+    "note": "ok",
+    "first": "yes"
+   },
+   "expect": {
+    "n.points.0": "first"
+   }
+  },
+  {
+   "name": "Ends that day: fine",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 15000,
+    "via": "card",
+    "kind": "ord",
+    "set": "yes",
+    "note": "ok",
+    "end": "2026-12-10"
+   },
+   "expect": {
+    "n.state": "fits"
+   }
+  },
+  {
+   "name": "Ended the day before",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 15000,
+    "via": "card",
+    "kind": "ord",
+    "set": "yes",
+    "note": "ok",
+    "end": "2026-12-09"
+   },
+   "expect": {
+    "n.points.0": "ended"
+   }
+  },
+  {
+   "name": "Over own maximum by 200; notice said 1,000; fee 10",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 1200,
+    "via": "card",
+    "kind": "ord",
+    "set": "yes",
+    "note": "ok",
+    "max": 1000,
+    "said": 1000,
+    "fee": 10
+   },
+   "expect": {
+    "n.points.0": "max",
+    "n.points.1": "amount",
+    "n.points.2": "fee",
+    "n.letter": "~₹200 more"
+   }
+  },
+  {
+   "name": "Never set up",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 15000,
+    "via": "card",
+    "kind": "ord",
+    "set": "no",
+    "note": "ok"
+   },
+   "expect": {
+    "n.state": "fraud",
+    "n.points.0": "never"
+   }
+  },
+  {
+   "name": "NACH cancelled with the bank: next day",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 15000,
+    "via": "nach",
+    "kind": "ord",
+    "set": "bank",
+    "note": ""
+   },
+   "expect": {
+    "n.state": "breach",
+    "sub": "~₹100"
+   }
+  },
+  {
+   "name": "NACH running, 50,000: rule does not cover",
+   "in": {
+    "dt": "2026-12-10",
+    "amt": 50000,
+    "via": "nach",
+    "kind": "ord",
+    "set": "yes",
+    "note": ""
+   },
+   "expect": {
+    "n.state": "ask",
+    "n.points.length": 0
+   }
+  }
+ ]
+}

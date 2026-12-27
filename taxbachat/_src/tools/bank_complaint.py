@@ -79,6 +79,8 @@ def tools(ui):
         out_title="Your next step",
         next=[("failed-transaction-compensation-calculator", "Payment failed but money was cut? What you are owed", "en"),
               ("online-fraud-money-back-checker", "Lost money to online fraud? What the bank must return", "en"),
+              ("autopay-mandate-checker", "Autopay took money without an OTP? Check it", "en"),  # round-91
+              ("atm-and-balance-charge-checker", "Bank cut ATM or low balance charges? Check them", "en"),  # round-91
               ("credit-card-closure-compensation", "Credit card not closed? The money due for delay", "en"),
               ("loan-closure-document-delay", "Loan paid but papers not returned? The money due", "en"),
               ("credit-report-error-compensation", "Mistake in your credit report not fixed?", "en"),

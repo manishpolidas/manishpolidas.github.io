@@ -76,6 +76,8 @@ def tools(ui):
         next=[("household-budget-planner", "Money stuck this month? Rework your budget"),
               ("tax-message-scam-checker", "Got a message offering a refund? Check it first"),
               ("unclaimed-money-checklist", "Look for other money lying unclaimed"),
+              ("autopay-mandate-checker", "Autopay took money without an OTP? Check it", "en"),  # round-91
+              ("atm-and-balance-charge-checker", "Bank cut ATM or low balance charges? Check them", "en"),  # round-91
               ("bank-complaint-escalation", "Bank not replying? When to go to the RBI Ombudsman", "en"),  # round-89 bank-complaint-escalation
               ("loan-penal-charge-checker", "EMI got late and a penalty was added? Check it", "en"),  # round-89 loan-penal-charge-checker
               ("loan-closure-document-delay", "Loan paid but papers not returned? What is due"),  # round-89

@@ -105,6 +105,8 @@ def tools(ui):
               ("tax-message-scam-checker", "Got a suspicious message? Check it", "en"),
               ("strange-entry-on-my-pan", "Someone used your PAN? What to do", "en"),
               ("cheque-bounce-timeline", "Given a cheque that bounced? The dates", "en"),
+              ("autopay-mandate-checker", "Autopay took money without an OTP? Check it", "en"),  # round-91
+              ("atm-and-balance-charge-checker", "Bank cut ATM or low balance charges? Check them", "en"),  # round-91
               ("bank-complaint-escalation", "Bank said no, or no reply? When to go to the RBI Ombudsman", "en"),  # round-89 bank-complaint-escalation
               ("credit-report-error-compensation", "A loan you never took in your credit report? Get it fixed", "en")],  # round-89
         assume="Counts leave out the first day. The bank decides which kind of case yours is, so treat the amount as what the rule points to, not a promise.",

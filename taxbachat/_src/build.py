@@ -2150,6 +2150,9 @@ GUIDE_CALC.update({
     "nps-partial-withdrawal": ("nps-partial-withdrawal-tax-checker", "how much of the 25% limit is left"),
 })
 # ---- END round-75 ups-retirement-payout-checker, nps-partial-withdrawal-tax-checker
+# ---- BEGIN round-76 current-year-loss-setoff-planner (GUIDE_CALC addition: sections 108 to 113 of the 2025 Act)
+GUIDE_CALC.update({"set-off-fo-losses": ("current-year-loss-setoff-planner", "what an F&O loss can reduce this year")})
+# ---- END round-76 current-year-loss-setoff-planner
 
 
 def guide_calc(b):

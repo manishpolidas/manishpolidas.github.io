@@ -96,7 +96,8 @@ def tools(ui):
         next=[("april-new-tax-year-checklist", "Income tax: what to do on 1 April", "en"),  # round-93
               ("gst-late-fee-interest-calculator", "Already late? See the late fee and interest", "en"),
               ("year-end-31-march-planner", "Income tax: plan before 31 March"),
-              ("shop-start-path", "Opening another shop? Start here", "en")],
+              ("shop-start-path", "Opening another shop? Start here", "en"),
+              ("shop-rent-gst-checker", "GST on shop or office rent: who pays", "en")],  # round-94 shop-rent-gst-checker
         sections=[
             ("A worked example", "<p>Ravi makes bags and exports some. He pays normal GST and files each month. On 10 January 2027 he has one unpaid supplier bill, dated 15 September 2026, with ₹18,000 of credit taken.</p>" + ui.bullets([
                 "15 September 2026 + 180 days = <b>14 March 2027</b>. If he has not paid by then, he gives back ₹18,000 with interest in the next GSTR-3B.",

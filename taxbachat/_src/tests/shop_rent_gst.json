@@ -1,0 +1,25 @@
+{"page": "shop-rent-gst-checker/", "fn": "shop-rent-gst-checker",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the monthly rent"}},
+  {"name": "Page example: tenant pays 18% of 50,000 = 9,000", "in": {"rent": 50000, "use": "shop", "land": "no", "ten": "reg", "turn": 1200000}, "expect": {"n.payer": "tenant", "n.gst": 9000, "n.toLandlord": 50000, "n.over": false}},
+  {"name": "Both registered: landlord adds 9,000", "in": {"rent": 50000, "use": "shop", "land": "reg", "ten": "reg", "gst": 9000}, "expect": {"n.payer": "landlord", "n.gst": 9000, "n.toLandlord": 59000, "n.bad": 0}},
+  {"name": "Registered landlord, tenant not registered", "in": {"rent": 50000, "use": "shop", "land": "reg", "ten": "no", "gst": 10000}, "expect": {"n.payer": "landlord", "n.bad": 1000}},
+  {"name": "Neither registered, GST added anyway", "in": {"rent": 50000, "use": "shop", "land": "no", "ten": "no", "gst": 9000}, "expect": {"n.payer": "none", "n.why": "noreg", "n.gst": 0, "n.bad": 9000}},
+  {"name": "Composition tenant: none since 16 January 2025", "in": {"rent": 50000, "use": "shop", "land": "no", "ten": "comp"}, "expect": {"n.payer": "none", "n.why": "tcomp"}},
+  {"name": "Composition landlord cannot add", "in": {"rent": 50000, "use": "shop", "land": "comp", "ten": "reg"}, "expect": {"n.payer": "none", "n.why": "comp"}},
+  {"name": "Landlord at exactly 20 lakh: no need to register", "in": {"rent": 50000, "use": "shop", "land": "no", "ten": "no", "turn": 2000000}, "expect": {"n.why": "noreg", "n.over": false}},
+  {"name": "Landlord at 20,00,001: must register", "in": {"rent": 50000, "use": "shop", "land": "no", "ten": "no", "turn": 2000001}, "expect": {"n.why": "mustreg", "n.gst": 0}},
+  {"name": "Rent alone 2,00,000 x 12 = 24 lakh", "in": {"rent": 200000, "use": "shop", "land": "no", "ten": "no"}, "expect": {"n.why": "mustreg", "n.over": true}},
+  {"name": "Nagaland: 12 lakh is above 10 lakh", "in": {"rent": 50000, "use": "shop", "land": "no", "ten": "no", "turn": 1200000, "state": "NL"}, "expect": {"n.why": "mustreg", "n.limit": 1000000}},
+  {"name": "Over the limit, registered tenant: tenant pays for now", "in": {"rent": 50000, "use": "shop", "land": "no", "ten": "reg", "turn": 3000000}, "expect": {"n.payer": "tenant", "n.over": true}},
+  {"name": "Home, tenant not registered, landlord registered", "in": {"rent": 30000, "use": "live", "land": "reg", "ten": "no"}, "expect": {"n.payer": "none", "n.why": "home"}},
+  {"name": "Home, registered owner living there", "in": {"rent": 30000, "use": "live", "land": "no", "ten": "reg", "self": "me"}, "expect": {"n.payer": "none", "n.why": "own"}},
+  {"name": "Staff home: tenant pays 5,400 even if the landlord is registered", "in": {"rent": 30000, "use": "live", "land": "reg", "ten": "reg", "self": "biz"}, "expect": {"n.payer": "tenant", "n.gst": 5400, "n.toLandlord": 30000}},
+  {"name": "Staff home, composition tenant: any registered person", "in": {"rent": 30000, "use": "live", "land": "no", "ten": "comp", "self": "biz"}, "expect": {"n.payer": "tenant", "n.gst": 5400}},
+  {"name": "House as office, landlord not registered, tenant registered: both rules agree", "in": {"rent": 30000, "use": "mix", "land": "no", "ten": "reg"}, "expect": {"n.payer": "tenant", "n.gst": 5400}},
+  {"name": "House as office, both registered: not settled", "in": {"rent": 30000, "use": "mix", "land": "reg", "ten": "reg"}, "expect": {"n.payer": "ask", "n.gst": null}},
+  {"name": "House as office, tenant not registered", "in": {"rent": 30000, "use": "mix", "land": "reg", "ten": "no"}, "expect": {"n.payer": "landlord", "n.gst": 5400}},
+  {"name": "Temple shop at 9,999", "in": {"rent": 9999, "use": "shrine", "land": "reg", "ten": "reg"}, "expect": {"n.payer": "none", "n.why": "shrine"}},
+  {"name": "Temple shop at exactly 10,000: usual rules", "in": {"rent": 10000, "use": "shrine", "land": "reg", "ten": "no"}, "expect": {"n.payer": "landlord", "n.gst": 1800}}
+ ]
+}

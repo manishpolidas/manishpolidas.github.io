@@ -103,7 +103,8 @@ def tools(ui):
         assume="Sales are the same every month, and the month you open counts in full. GST sales are added up from April to March. The profit shown is the least the presumptive scheme counts, for a shop owned by one person.",
         small="Information, not advice. State, city and food licences are not covered.",
         next=[("business-structure-tax-comparison", "On your own, partnership or company?"),
-              ("gig-worker-earnings-calculator", "Deliver or drive as well? Your real hourly pay", "en")],
+              ("gig-worker-earnings-calculator", "Deliver or drive as well? Your real hourly pay", "en"),
+              ("shop-rent-gst-checker", "GST on the shop rent: who pays", "en")],  # round-94 shop-rent-gst-checker
         sections=[
             ("A worked example", "<p>Salma opens a kirana shop in Maharashtra on 15 January 2027. She expects sales of ₹4,00,000 a month, 40% of it in cash.</p>" + ui.bullets([
                 "January to March is 3 months: 3 × ₹4,00,000 = ₹12,00,000. That is under the ₹40 lakh limit for goods, so no GST yet.",

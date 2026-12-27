@@ -4454,6 +4454,20 @@ Q("gold-from-abroad", "nri", "How much gold can I bring from Dubai or another co
   alt=["gold limit from dubai to india", "gold duty free limit at airport", "customs duty on gold jewellery from abroad", "can i bring a gold bar to india", "dubai se kitna gold la sakte hai"],
   kw="gold bring dubai abroad customs duty airport jewellery bar coin red channel", s=["pib"], ck="2026-12-27")
 # ---- END round-93 travel-cash-limit-checker, gold-from-abroad-duty-checker
+# ---- BEGIN round-94 society-maintenance-gst-checker, shop-rent-gst-checker (CBIC circulars 109/28/2019 and 245/02/2025 read 27 December 2026)
+Q("society-maintenance-gst", "misc", "Do I pay GST on society maintenance?",
+  "No, if it is ₹7,500 a month or less for each flat, or the society’s yearly turnover is not above ₹20 lakh. Above both, the tax department’s circular says 18% on the whole amount, "
+  "not only the extra. That reading is disputed.",
+  tl=["society-maintenance-gst-checker", "gst-calculator"],
+  alt=["society charging gst on maintenance", "gst on maintenance above 7500", "rwa gst limit", "maintenance par gst lagta hai kya", "two flats maintenance gst"],
+  kw="society maintenance gst flat apartment rwa association 7500 committee", s=["gst"], ck="2026-12-27")
+Q("shop-rent-gst", "business", "Do I pay GST on shop rent?",
+  "GST on business rent is 18%. A registered landlord adds it to the bill. If the landlord is not registered but you are, you pay it to the government yourself. "
+  "If neither is registered, or you are in the composition scheme and the landlord is not registered, there is none.",
+  tl=["shop-rent-gst-checker", "gst-registration-checker"],
+  alt=["gst on shop rent who pays", "reverse charge on office rent", "landlord not registered gst rent", "dukan ke kiraye par gst", "composition dealer gst on rent"],
+  kw="shop office godown commercial rent gst landlord tenant reverse charge rcm", s=["gst"], ck="2026-12-27")
+# ---- END round-94 society-maintenance-gst-checker, shop-rent-gst-checker
 
 def pages(ui):
     E = ui.E

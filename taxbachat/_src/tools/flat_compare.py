@@ -50,7 +50,8 @@ def tools(ui):
               ("property-buyer-checklist", "Tax checks before you buy"), ("emi-calculator", "Work out the EMI"),
               ("rent-split-and-shared-expense-calculator", "Still sharing a rented flat? Split the rent and bills"),
               ("builder-delay-interest-calculator", "Builder late with the flat? The interest due", "en"),  # round-86 builder-delay-interest-calculator
-              ("stamp-duty-registration-calculator", "Registry charges and the total cash you need", "en")],  # round-87 stamp-duty-registration-calculator
+              ("stamp-duty-registration-calculator", "Registry charges and the total cash you need", "en"),  # round-87 stamp-duty-registration-calculator
+              ("society-maintenance-gst-checker", "Is GST due on the society maintenance?", "en")],  # round-94 society-maintenance-gst-checker
         assume="It counts only the costs you enter and treats every carpet square foot as equal.",
         small="Information, not advice. Check areas and charges in the agreement before you pay.",
         sections=[

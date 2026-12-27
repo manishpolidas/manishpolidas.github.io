@@ -1,0 +1,24 @@
+{"page": "society-maintenance-gst-checker/", "fn": "society-maintenance-gst-checker",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the monthly maintenance"}},
+  {"name": "Circular example: 9,000, 18% of the whole = 1,620; on the extra 1,500 = 270", "in": {"charge": 9000, "flats": 1, "gst": 1620, "turn": 5000000, "reg": "yes"}, "expect": {"n.state": "due", "n.due": 1620, "n.extra": 270, "n.over": 0, "n.draft": ""}},
+  {"name": "Exactly 7,500: none; 1,350 charged comes back, 12 months = 16,200", "in": {"charge": 7500, "gst": 1350, "turn": 5000000, "reg": "yes", "months": 12}, "expect": {"n.state": "free", "n.due": 0, "n.over": 1350, "n.back": 16200, "n.draft": "~₹16,200"}},
+  {"name": "7,501: 18% of 7,501 = 1,350.18", "in": {"charge": 7501, "turn": 5000000}, "expect": {"n.state": "due", "n.due": 1350.18}},
+  {"name": "Two flats at 7,500 = 15,000: none (circular item 4)", "in": {"charge": 7500, "flats": 2, "turn": 5000000}, "expect": {"n.state": "free", "n.due": 0}},
+  {"name": "Two flats at 9,000: 3,240", "in": {"charge": 9000, "flats": 2, "gst": 3240, "turn": 5000000, "reg": "yes"}, "expect": {"n.due": 3240, "n.over": 0}},
+  {"name": "Turnover exactly 20 lakh: none", "in": {"charge": 9000, "turn": 2000000}, "expect": {"n.state": "small", "n.due": 0}},
+  {"name": "Turnover 20,00,001: due", "in": {"charge": 9000, "turn": 2000001}, "expect": {"n.state": "due", "n.due": 1620}},
+  {"name": "Manipur, 15 lakh: above the 10 lakh limit", "in": {"charge": 9000, "turn": 1500000, "state": "MN"}, "expect": {"n.state": "due", "n.limit": 1000000}},
+  {"name": "Turnover not known", "in": {"charge": 9000}, "expect": {"n.state": "ask", "n.due": null, "n.dueIf": 1620, "n.draft": "~turnover"}},
+  {"name": "Guess: 9,000 x 100 x 12 = 1.08 crore", "in": {"charge": 9000, "all": 100}, "expect": {"n.state": "due", "n.turn": 10800000, "n.est": true}},
+  {"name": "Guess: 8,000 x 20 x 12 = 19.2 lakh, not above", "in": {"charge": 8000, "all": 20}, "expect": {"n.state": "small", "n.turn": 1920000}},
+  {"name": "Not registered, GST added: all of it back", "in": {"charge": 9000, "gst": 1620, "turn": 5000000, "reg": "no"}, "expect": {"n.state": "mustreg", "n.due": 0, "n.back": 1620}},
+  {"name": "Not registered, turnover not known", "in": {"charge": 9000, "gst": 1620, "reg": "no"}, "expect": {"n.state": "noreg", "n.back": 1620}},
+  {"name": "Small but registered: ask, no refund claimed", "in": {"charge": 9000, "gst": 1620, "turn": 1500000, "reg": "yes"}, "expect": {"n.state": "chose", "n.due": null, "n.back": 0}},
+  {"name": "GST on the extra only: 270", "in": {"charge": 9000, "gst": 270, "turn": 5000000, "reg": "yes"}, "expect": {"n.state": "due", "n.onExtra": true, "n.back": 0, "n.draft": "~only the part above"}},
+  {"name": "Charged 1,800, due 1,620: 180 back", "in": {"charge": 9000, "gst": 1800, "turn": 5000000, "reg": "yes"}, "expect": {"n.over": 180}},
+  {"name": "Builder's bill", "in": {"charge": 5000, "gst": 900, "who": "firm"}, "expect": {"n.state": "firm", "n.due": null, "n.back": 0, "n.draft": "~[name of company]"}},
+  {"name": "Half a flat", "in": {"charge": 9000, "flats": 1.5}, "expect": {"empty": true, "emptySub": "~whole number"}},
+  {"name": "Fewer flats in all than owned", "in": {"charge": 9000, "flats": 3, "all": 2}, "expect": {"empty": true, "emptySub": "~Check the total flats"}}
+ ]
+}

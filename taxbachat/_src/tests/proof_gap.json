@@ -1,0 +1,125 @@
+{
+ "page": "proof-gap-rescue/",
+ "fn": "proof-gap-rescue",
+ "today": "2027-01-10",
+ "cases": [
+  {
+   "name": "Nothing typed",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Old regime, 18,00,000. Declared: 80C 86,400 PF + 63,600 = 1,50,000, NPS 50,000, 80D 25,000, HRA 1,80,000: taxable 18,00,000 − 1,80,000 − 50,000 std − 1,50,000 − 50,000 − 25,000 = 13,45,000; tax 12,500 + 1,00,000 + 30% × 3,45,000 = 2,16,000, with 4% cess 2,24,640. Proven: 80C 86,400 + 20,000 = 1,06,400, 80D 25,000, no NPS, no HRA: taxable 16,18,600; tax 1,12,500 + 30% × 6,18,600 = 2,98,080, with cess 3,10,003. Extra 85,363. TDS 1,50,000 so far, 3 payslips: (2,24,640 − 1,50,000) ÷ 3 = 24,880 planned; (3,10,003 − 1,50,000) ÷ 3 = 53,334; 28,454 more a payslip; take-home 1,10,000 − 28,454 = 81,546. Employer date 31 January not passed",
+   "in": {
+    "salary": 1800000,
+    "age": 32,
+    "epf": 86400,
+    "d_c80": 63600,
+    "p_c80": 20000,
+    "d_nps": 50000,
+    "d_d80": 25000,
+    "p_d80": 25000,
+    "d_hra": 180000,
+    "tds": 150000,
+    "months": 3,
+    "net": 110000,
+    "cutoff": "2027-01-31"
+   },
+   "tol": 1,
+   "expect": {
+    "n.tD": 224640,
+    "n.tP": 310003,
+    "n.extra": 85363,
+    "n.planned": 24880,
+    "n.after": 53334,
+    "n.extraM": 28454,
+    "n.netAfter": 81546,
+    "n.gap": 273600,
+    "verdict": "~₹28,454 more TDS a payslip",
+    "html": "~give payroll the proof by 31 January 2027"
+   }
+  },
+  {
+   "name": "Same, the employer's date (5 January) has passed: invest by 31 March and claim in the return; HRA only claimed in the return",
+   "in": {
+    "salary": 1800000,
+    "age": 32,
+    "epf": 86400,
+    "d_c80": 63600,
+    "p_c80": 20000,
+    "d_nps": 50000,
+    "d_d80": 25000,
+    "p_d80": 25000,
+    "d_hra": 180000,
+    "tds": 150000,
+    "months": 3,
+    "net": 110000,
+    "cutoff": "2027-01-05"
+   },
+   "tol": 1,
+   "expect": {
+    "n.extra": 85363,
+    "html": "~claim the deduction in your return and it comes back as a refund"
+   }
+  },
+  {
+   "name": "Everything declared is proven: no gap",
+   "in": {
+    "salary": 1800000,
+    "age": 32,
+    "epf": 86400,
+    "d_c80": 63600,
+    "p_c80": 63600,
+    "d_d80": 25000,
+    "p_d80": 25000
+   },
+   "tol": 0,
+   "expect": {
+    "n.extra": 0,
+    "n.gap": 0,
+    "verdict": "~Your proofs cover what you declared"
+   }
+  },
+  {
+   "name": "80C gap inside a limit already full from PF 1,50,000: gap 50,000 but no extra tax",
+   "in": {
+    "salary": 1800000,
+    "age": 32,
+    "epf": 150000,
+    "d_c80": 50000,
+    "p_c80": 0
+   },
+   "tol": 0,
+   "expect": {
+    "n.extra": 0,
+    "n.gap": 50000,
+    "verdict": "~but no extra tax"
+   }
+  },
+  {
+   "name": "New regime: proofs don't change TDS",
+   "in": {
+    "salary": 1800000,
+    "age": 32,
+    "epf": 86400,
+    "d_c80": 63600,
+    "p_c80": 20000,
+    "d_nps": 50000,
+    "d_d80": 25000,
+    "p_d80": 25000,
+    "d_hra": 180000,
+    "tds": 150000,
+    "months": 3,
+    "net": 110000,
+    "regime": "new"
+   },
+   "tol": 0,
+   "expect": {
+    "n.extra": 0,
+    "verdict": "~In the new regime"
+   }
+  }
+ ]
+}

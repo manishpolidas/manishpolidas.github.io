@@ -222,7 +222,7 @@ def tools(ui):
          ["2026-27", "31 July 2027 (31 August 2027 for business without audit; 31 October 2027 with audit)", "31 December 2027", "31 March 2028"],
          ["2024-25 and earlier", "Passed", "Passed", "Passed"]])
     late = dict(
-        slug="late-filing-fee-calculator",
+        slug="late-filing-fee-calculator", rbar=True,  # round-94 F18
         group="filing", order=45, who=["salaried", "biz", "senior", "inv"],
         name="Late filing fee and interest calculator",
         blurb="Filed after the due date? The late fee, the 1% a month interest, the last date for a belated return, and what "
@@ -234,7 +234,7 @@ def tools(ui):
              "See what it costs on your date, what waiting longer adds, and what else a late return gives up.",
         form=late_form,
         script="t/ret-late.js", scripts=["t/itax-lib.js", "t/ret-core.js"],
-        css=css,
+        css=css + ".retnow{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px}.retnow p{margin:6px 0}",  # round-94 F18
         empty="Enter your total income to see the cost of filing late.",
         example={"yr": "2025-26", "kind": "sal", "inc": "1200000", "unpaid": "40000", "fdate": "2026-12-20"},
         assume="Interest is on the tax left after TDS and advance tax, rounded down to ₹100, for each month or part of a "

@@ -1,0 +1,21 @@
+{
+ "page": "edli-death-insurance-calculator/",
+ "fn": "edli-death-insurance-calculator",
+ "tol": 0.5,
+ "cases": [
+  {"name": "Nothing typed", "in": {}, "expect": {"empty": true, "emptySub": "~Add the member"}},
+  {"name": "Page example: 35 × 12,000 + 1,00,000 = 5,20,000", "in": {"when": "now", "job": "in", "svc": "yes", "wage": 12000, "bal": 200000, "pf": 300000}, "expect": {"n.min": 250000, "n.max": 700000, "n.lo": 520000, "n.hi": 520000}},
+  {"name": "Small pay is raised to the lower limit: 35 × 5,000 + 10,000 = 1,85,000", "in": {"when": "mid", "wage": 5000, "bal": 20000}, "expect": {"n.lo": 250000}},
+  {"name": "At the old pay limit with the full balance part: 5,25,000 + 1,75,000 = 7,00,000 exactly", "in": {"when": "mid", "wage": 15000, "bal": 350000}, "expect": {"n.lo": 700000, "n.hi": 700000}},
+  {"name": "Balance over 3,50,000 adds no more: 4,20,000 + 1,75,000", "in": {"when": "now", "wage": 12000, "bal": 900000}, "expect": {"n.lo": 595000}},
+  {"name": "Pay of 18,000 after 17 Sep 2026, two readings: 5,25,000 or 6,30,000, plus 50,000", "in": {"when": "now", "wage": 18000, "bal": 100000}, "expect": {"n.lo": 575000, "n.hi": 680000}},
+  {"name": "Same pay before that date: only 15,000 counts", "in": {"when": "mid", "wage": 18000, "bal": 100000}, "expect": {"n.lo": 575000, "n.hi": 575000}},
+  {"name": "2020-21: at most 6 lakh, no estimate", "in": {"when": "y20", "wage": 15000, "bal": 350000}, "expect": {"n.min": 250000, "n.max": 600000, "n.est": 0}},
+  {"name": "Before February 2020: not confirmed", "in": {"when": "old", "wage": 15000}, "expect": {"n.min": 0, "verdict": "~amount is not clear"}},
+  {"name": "Under 12 months, recent: at least 50,000", "in": {"when": "now", "svc": "no", "wage": 15000}, "expect": {"n.min": 50000, "n.max": 0}},
+  {"name": "Under 12 months in 2022: no confirmed lowest amount", "in": {"when": "y21", "svc": "no", "wage": 15000}, "expect": {"n.min": 0}},
+  {"name": "PF stopped six months before: still covered", "in": {"when": "now", "job": "gap", "stop": 6, "wage": 12000, "bal": 200000}, "expect": {"n.min": 250000, "n.lo": 520000}},
+  {"name": "PF stopped seven months before", "in": {"when": "now", "job": "gap", "stop": 7, "wage": 12000}, "expect": {"n.min": 0, "verdict": "~may not be payable"}},
+  {"name": "Had left the job", "in": {"when": "now", "job": "left", "wage": 12000, "pf": 300000}, "expect": {"n.min": 0, "sub": "~PF balance is still due"}}
+ ]
+}

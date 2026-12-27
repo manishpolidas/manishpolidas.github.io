@@ -75,7 +75,8 @@ def tools(ui):
         related=["epf-and-vpf", "general-provident-fund-gpf"],
         next=[("recognised-pf-excess-salary-checker", "Employer PF above 12%, or PF trust interest above the notified rate", "en"),
               ("epf-passbook-reconciler", "Is your PF reaching the passbook? Reconcile it", "en"),
-              ("epf-calculator", "Project your EPF to retirement")],
+              ("epf-calculator", "Project your EPF to retirement"),
+              ("eps-pension-calculator", "Your monthly PF pension", "en")],  # round-85 eps-pension-calculator
         assume="Information, not advice. Contributions are taken as equal monthly amounts, each earning from the next month; "
                "your fund uses the actual months, so its figure can differ a little. A withdrawal is taken off at the year "
                "end. The extra tax is at your slab, with surcharge and cess.",

@@ -113,7 +113,8 @@ def tools(ui):
         out_title="Extra tax on the withdrawal",
         next=[("epf-withdrawal-tax-calculator", "TDS on the withdrawal, and how to avoid it"),
               ("epf-passbook-reconciler", "Check the contributions and interest in your passbook", "en"),
-              ("tax-by-year-comparison", "The same income under each year’s rates")],
+              ("tax-by-year-comparison", "The same income under each year’s rates"),
+              ("eps-pension-calculator", "The pension part of your PF: monthly or lump sum", "en")],  # round-85 eps-pension-calculator
         related=["epf-withdrawal-after-five-years", "epf-and-vpf"],
         assume=f"Information, not advice. A resident who took the PF out in {C.TAX_YEAR}, with income taxed at slab rates "
                "only. Tax includes surcharge and cess, from this site’s rates for each year. The Act does not spell out how "

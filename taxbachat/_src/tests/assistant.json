@@ -1926,6 +1926,8 @@
   {"name": "Round-91 gold-at-home-checker: Reach", "eval": "TLR(\"how much gold can i keep at home\",\"gold-at-home\",\"gold-at-home-checker\")"},
   {"name": "Round-91 marriage-path: Reach", "eval": "TLR(\"getting married what to do money\",\"getting-married-steps\",\"marriage-path\")"},
   {"name": "Round-91 autopay-mandate-checker: Reach", "eval": "TLR(\"money auto deducted without otp\",\"autopay-no-otp\",\"autopay-mandate-checker\")"},
-  {"name": "Round-91 atm-and-balance-charge-checker: Reach", "eval": "TLR(\"bank cut minimum balance charges\",\"atm-low-balance-charge\",\"atm-and-balance-charge-checker\")"}
+  {"name": "Round-91 atm-and-balance-charge-checker: Reach", "eval": "TLR(\"bank cut minimum balance charges\",\"atm-low-balance-charge\",\"atm-and-balance-charge-checker\")"},
+  {"name": "Round-91 deposit-insurance-cover-checker: Reach", "eval": "TLR(\"bank fails is my fd safe\",\"fd-safe-if-bank-fails\",\"deposit-insurance-cover-checker\")"},
+  {"name": "Round-91 bank-locker-loss-compensation: Reach", "eval": "TLR(\"bank locker theft compensation\",\"bank-locker-loss\",\"bank-locker-loss-compensation\")"}
  ]
 }

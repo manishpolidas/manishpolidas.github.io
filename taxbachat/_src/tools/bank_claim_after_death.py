@@ -83,6 +83,7 @@ def tools(ui):
               ("death-benefits-to-family-tax-sorter", "Gratuity, PF and insurance paid to the family", "en"),
               ("unclaimed-money-checklist", "Find old deposits, PF and shares they left", "en"),
               ("nomination-planner", "Check the nominees on your own accounts", "en"),
+              ("bank-locker-loss-compensation", "Things missing from the bank locker? What the bank pays", "en"),  # round-91
               ("death-in-family-path", "The whole list: what to do after a death, in order", "en")],  # round-90
         assume="Uses the Reserve Bank’s rules for banks, in force from 1 April 2026. The bank decides if your papers are in order. Interest is counted on actual days over 365, "
                "which the rule does not spell out.",

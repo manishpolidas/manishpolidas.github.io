@@ -79,7 +79,8 @@ def tools(ui):
               ("post-office-mis-calculator", "Post office monthly scheme in detail", "en"),
               ("rbi-floating-rate-bonds-calculator", "RBI bonds in detail"),
               ("form-15g-15h-checker", "Stop TDS if your tax is nil"),
-              ("central-pension-da-calculator", "Central government pension with the current DR", "en")],  # round-86 central-pension-da-calculator
+              ("central-pension-da-calculator", "Central government pension with the current DR", "en"),
+              ("deposit-insurance-cover-checker", "Large FDs? See how much is insured", "en")],  # round-91  # round-86 central-pension-da-calculator
         assume=f"Rates for {QUARTER}, kept the same all year. Only the interest is spent; the money you put in comes back at the end of each term.",
         sections=[
             ("How it works", ui.steps([

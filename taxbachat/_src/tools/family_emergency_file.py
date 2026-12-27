@@ -95,6 +95,7 @@ def tools(ui):
               ("ca-handoff-pack", "CA hand-off pack"),
               ("family-money-talk-sheet", "The questions to ask your family, one at a time", "en"),  # round-67 family-money-talk-sheet
               ("document-redactor", "Black out a document photo before you share it", "en"),  # round-67 document-redactor
+              ("edli-death-insurance-calculator", "The free life insurance in a PF account", "en"),  # round-85 edli-death-insurance-calculator
               ("unclaimed-money-checklist", "A parent’s old deposits, PF, shares or insurance? Unclaimed money checklist", "en")],  # round-69 unclaimed-money-checklist
         assume="A practical checklist, not a legal requirement: the Act does not say what a family must record. Nothing here "
                "is sent anywhere or linked to the income tax portal.",

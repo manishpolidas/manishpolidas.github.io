@@ -3565,6 +3565,21 @@ Q("retiree-monthly-income", "misc", "How much monthly income will my retirement 
   alt=["invest 30 lakh monthly income after retirement", "monthly income from retirement money", "retirement ke baad monthly income", "senior citizen monthly income plan"],
   kw="retire retirement monthly income senior invest lakh scss pomis post office bonds fd split", s=["nsi"], ck="2026-12-27")
 # ---- END round-85 pf-withdrawal-eligibility-checker, retiree-monthly-income-planner
+# ---- BEGIN round-85 eps-pension-calculator, edli-death-insurance-calculator (from PIB releases; the 2026 scheme texts not read)
+Q("eps-pension", "salary", "How much PF pension will I get each month?",
+  "The published formula is your average basic pay over the last 60 months × your years in the pension scheme ÷ 70. You need at least 10 years, and the "
+  "pension normally starts at 58. With fewer years you get a lump sum instead. Pay counts only up to a limit, and we could not confirm how the 2026 scheme "
+  "values years after 17 September 2026, so the calculator shows both figures.",
+  tl=["eps-pension-calculator", "epf-calculator"],
+  alt=["eps pension kitni milegi", "pf pension calculator", "eps 95 pension formula", "early pf pension at 50", "pension after 10 years of pf", "eps withdrawal under 10 years"],
+  kw="eps pension employees pension scheme pf pensionable salary service early 58 50 lump sum", s=["epfo"], ck="2026-12-27")
+Q("edli-insurance", "family", "A PF member died. How much insurance can the family claim?",
+  "A PF account comes with life insurance called EDLI. For a member who died in service after 12 months of unbroken PF service, government releases put it "
+  "between ₹2.5 lakh and ₹7 lakh for deaths from 28 April 2021. The family also claims the PF balance and a monthly pension. EPFO decides the exact amount.",
+  tl=["edli-death-insurance-calculator", "death-benefits-to-family-tax-sorter"],
+  alt=["edli insurance amount", "pf member died how much insurance", "pf death claim nominee", "pf death insurance 7 lakh", "pf account holder death insurance"],
+  kw="edli insurance death pf member nominee family claim lump sum", s=["epfo"], ck="2026-12-27")
+# ---- END round-85 eps-pension-calculator, edli-death-insurance-calculator
 
 def _curly(x):
     if isinstance(x, str):

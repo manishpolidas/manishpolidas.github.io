@@ -1820,6 +1820,8 @@
   {"name": "Round-84 household-budget-planner: Reach", "eval": "TLR(\"salary khatam ho jaata hai\",\"household-budget\",\"household-budget-planner\")"},
   {"name": "Round-84 fd-break-or-loan-calculator: Reach", "eval": "TLR(\"loan against fd or break fd\",\"fd-break-or-loan\",\"fd-break-or-loan-calculator\")"},
   {"name": "Round-85 pf-withdrawal-eligibility-checker: Reach", "eval": "TLR(\"how much pf can i withdraw for marriage\",\"pf-withdraw-how-much\",\"pf-withdrawal-eligibility-checker\")"},
-  {"name": "Round-85 retiree-monthly-income-planner: Reach", "eval": "TLR(\"invest 30 lakh monthly income after retirement\",\"retiree-monthly-income\",\"retiree-monthly-income-planner\")"}
+  {"name": "Round-85 retiree-monthly-income-planner: Reach", "eval": "TLR(\"invest 30 lakh monthly income after retirement\",\"retiree-monthly-income\",\"retiree-monthly-income-planner\")"},
+  {"name": "Round-85 eps-pension-calculator: Reach", "eval": "TLR(\"eps pension kitni milegi\",\"eps-pension\",\"eps-pension-calculator\")"},
+  {"name": "Round-85 edli-death-insurance-calculator: Reach", "eval": "TLR(\"pf member died how much insurance\",\"edli-insurance\",\"edli-death-insurance-calculator\")"}
  ]
 }

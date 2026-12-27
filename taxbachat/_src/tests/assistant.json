@@ -1828,6 +1828,8 @@
   {"name": "Round-85 overtime-and-per-day-salary-calculator: Reach", "eval": "TLR(\"overtime kitna banta hai\",\"overtime-pay\",\"overtime-and-per-day-salary-calculator\")"},
   {"name": "Round-85 statutory-bonus-calculator: Reach", "eval": "TLR(\"diwali bonus kitna milega\",\"statutory-bonus\",\"statutory-bonus-calculator\")"},
   {"name": "Round-85 online-fraud-money-back-checker: Reach", "eval": "TLR(\"upi fraud money back\",\"fraud-money-back\",\"online-fraud-money-back-checker\")"},
-  {"name": "Round-85 cheque-bounce-timeline: Reach", "eval": "TLR(\"cheque bounce notice time limit\",\"cheque-bounce-dates\",\"cheque-bounce-timeline\")"}
+  {"name": "Round-85 cheque-bounce-timeline: Reach", "eval": "TLR(\"cheque bounce notice time limit\",\"cheque-bounce-dates\",\"cheque-bounce-timeline\")"},
+  {"name": "Round-86 builder-delay-interest-calculator: Reach", "eval": "TLR(\"builder has not given flat how much interest\",\"builder-delay-interest\",\"builder-delay-interest-calculator\")"},
+  {"name": "Round-86 rent-agreement-draft-maker: Reach", "eval": "TLR(\"rent agreement format\",\"rent-agreement-draft\",\"rent-agreement-draft-maker\")"}
  ]
 }

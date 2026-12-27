@@ -50,7 +50,8 @@ def tools(ui):
         next=[("hra-calculator", "Get HRA? Work out the tax-free part"),
               ("rent-receipt-generator", "Make rent receipts for your share"),
               ("flat-area-price-comparer", "Buying instead? Compare flats by carpet area"),
-              ("rent-vs-buy-calculator", "Rent or buy?")],
+              ("rent-vs-buy-calculator", "Rent or buy?"),
+              ("rent-agreement-draft-maker", "No written agreement yet? Make a draft", "en")],  # round-86 rent-agreement-draft-maker
         assume="It treats room size and days stayed as the only things that matter, unless you choose equal parts.",
         small="A fair starting point, not a rule: your rent agreement and what you agreed together come first.",
         sections=[

@@ -1,0 +1,242 @@
+{
+ "page": "builder-delay-interest-calculator/",
+ "fn": "builder-delay-interest-calculator",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Worked example: 30 lakh at 10%, 365 days late = 3,00,000; refund 1,095 days = 9,00,000; a month 30 lakh x 10% / 12 = 25,000",
+   "in": {
+    "due": "2025-06-30",
+    "want": "stay",
+    "rate": 10,
+    "upto": "2026-06-30",
+    "amt_1": 3000000,
+    "on_1": "2023-07-01"
+   },
+   "expect": {
+    "n.late": 365,
+    "n.stay": 300000,
+    "n.quit": 900000,
+    "n.back": 3900000,
+    "n.month": 25000,
+    "n.claim": 300000,
+    "verdict": "~₹3,00,000"
+   }
+  },
+  {
+   "name": "Same, wants the money back: 39 lakh",
+   "in": {
+    "due": "2025-06-30",
+    "want": "quit",
+    "rate": 10,
+    "upto": "2026-06-30",
+    "amt_1": 3000000,
+    "on_1": "2023-07-01"
+   },
+   "expect": {
+    "n.claim": 3900000,
+    "verdict": "~₹39,00,000",
+    "n.letter": "~I want to leave"
+   }
+  },
+  {
+   "name": "On the promised day itself: not late",
+   "in": {
+    "due": "2025-06-30",
+    "want": "stay",
+    "rate": 10,
+    "upto": "2025-06-30",
+    "amt_1": 3000000,
+    "on_1": "2023-07-01"
+   },
+   "expect": {
+    "n.late": 0,
+    "n.stay": 0,
+    "verdict": "~not late yet"
+   }
+  },
+  {
+   "name": "One day late: 30 lakh x 10% / 365 = 821.92, so 822",
+   "in": {
+    "due": "2025-06-30",
+    "want": "stay",
+    "rate": 10,
+    "upto": "2025-07-01",
+    "amt_1": 3000000,
+    "on_1": "2023-07-01"
+   },
+   "expect": {
+    "n.late": 1,
+    "n.stay": 822
+   }
+  },
+  {
+   "name": "Later payment of 7.3 lakh on 1 May 2026: 60 days x 200 = 12,000 on top of 3,00,000, both ways",
+   "in": {
+    "due": "2025-06-30",
+    "want": "stay",
+    "rate": 10,
+    "upto": "2026-06-30",
+    "amt_1": 3000000,
+    "on_1": "2023-07-01",
+    "amt_2": 730000,
+    "on_2": "2026-05-01"
+   },
+   "expect": {
+    "n.stay": 312000,
+    "n.quit": 912000,
+    "n.paid": 3730000
+   }
+  },
+  {
+   "name": "Keys came 73 days late: 30 lakh x 10% x 73/365 = 60,000; upto ignored, no refund figure",
+   "in": {
+    "due": "2025-06-30",
+    "want": "quit",
+    "rate": 10,
+    "upto": "2026-06-30",
+    "amt_1": 3000000,
+    "on_1": "2023-07-01",
+    "got": "2025-09-11"
+   },
+   "expect": {
+    "n.late": 73,
+    "n.stay": 60000,
+    "n.quit": 0,
+    "n.back": 0,
+    "verdict": "~₹60,000"
+   }
+  },
+  {
+   "name": "Keys came on the promised day",
+   "in": {
+    "due": "2025-06-30",
+    "want": "stay",
+    "rate": 10,
+    "upto": "2026-06-30",
+    "amt_1": 3000000,
+    "on_1": "2023-07-01",
+    "got": "2025-06-30"
+   },
+   "expect": {
+    "n.stay": 0,
+    "verdict": "~on time"
+   }
+  },
+  {
+   "name": "State pays a stayer 8% and a leaver 10%: 2,40,000 and 9,00,000",
+   "in": {
+    "due": "2025-06-30",
+    "want": "stay",
+    "rate": 10,
+    "upto": "2026-06-30",
+    "amt_1": 3000000,
+    "on_1": "2023-07-01",
+    "rate2": 8
+   },
+   "expect": {
+    "n.stay": 240000,
+    "n.quit": 900000,
+    "n.month": 20000
+   }
+  },
+  {
+   "name": "Builder already paid 1 lakh: 2 lakh left",
+   "in": {
+    "due": "2025-06-30",
+    "want": "stay",
+    "rate": 10,
+    "upto": "2026-06-30",
+    "amt_1": 3000000,
+    "on_1": "2023-07-01",
+    "had": 100000
+   },
+   "expect": {
+    "n.claim": 200000
+   }
+  },
+  {
+   "name": "Builder already paid more than is due: nothing left",
+   "in": {
+    "due": "2025-06-30",
+    "want": "stay",
+    "rate": 10,
+    "upto": "2026-06-30",
+    "amt_1": 3000000,
+    "on_1": "2023-07-01",
+    "had": 400000
+   },
+   "expect": {
+    "n.claim": 0,
+    "verdict": "~already had"
+   }
+  },
+  {
+   "name": "Today used when no end date: 1 July 2025 to 27 Dec 2026 is 545 days, 4,47,945",
+   "in": {
+    "due": "2025-06-30",
+    "want": "stay",
+    "rate": 10,
+    "upto": "",
+    "amt_1": 3000000,
+    "on_1": "2023-07-01"
+   },
+   "expect": {
+    "n.late": 545,
+    "n.stay": 447945
+   }
+  },
+  {
+   "name": "Payment after the end date",
+   "in": {
+    "due": "2025-06-30",
+    "want": "stay",
+    "rate": 10,
+    "upto": "2026-06-30",
+    "amt_1": 100000,
+    "on_1": "2026-08-01"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~dated 1 Aug 2026"
+   }
+  },
+  {
+   "name": "Rate missing",
+   "in": {
+    "due": "2025-06-30",
+    "want": "stay",
+    "rate": 0,
+    "upto": "2026-06-30",
+    "amt_1": 3000000,
+    "on_1": "2023-07-01"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~state’s rules"
+   }
+  },
+  {
+   "name": "Amount without a date",
+   "in": {
+    "due": "2025-06-30",
+    "want": "stay",
+    "rate": 10,
+    "upto": "2026-06-30",
+    "amt_1": 100000,
+    "on_1": ""
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~both the amount and the date"
+   }
+  },
+  {
+   "name": "Nothing typed",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

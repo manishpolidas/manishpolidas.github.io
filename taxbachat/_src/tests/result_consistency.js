@@ -30,6 +30,7 @@ const BADNOTE = "Not understood: type a number like 12,00,000 or 12 lakh";
 
 const ALLOW = {
   "tax-health-card": { custom: "the share-card builder (.eg-host) is the result itself, so it sits under the headline" },
+  "rent-agreement-draft-maker": { custom: "the draft to copy (.ra-copy) is the result, shown with the figures" },   // round-86
   "family-loan-note-generator": { custom: "the note to copy (.fl-copy) is the result, shown with the figures" },
   // ---- BEGIN round-78 returning-nri-continue-concession, nri-treaty-paper-pack
   "returning-nri-continue-concession": { custom: "the button that copies the draft, outside the result HTML so a repaint can't replace it mid-click" },

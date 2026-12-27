@@ -1,0 +1,17 @@
+{
+ "page": "keyman-policy-receipt-tax-checker/",
+ "fn": "keyman-policy-receipt-tax-checker",
+ "cases": [
+  {"name": "Nothing typed", "in": {"taker": "biz", "who": "emp", "pay": "", "paid": "", "inc": ""}, "expect": {"empty": true}},
+  {"name": "Own policy: not a keyman policy", "in": {"taker": "self", "pay": 500000}, "expect": {"n.keyman": 0, "n.taxable": 0}},
+  {"name": "Example, director after assignment: 25 lakh taxable as salary; TDS 2% of (25 - 15 lakh) = 20,000; new regime tax on 18 lakh = 20,000 + 40,000 + 60,000 + 40,000 = 1,60,000 x 1.04 = 1,66,400; on 43 lakh = 20,000 + 40,000 + 60,000 + 80,000 + 1,00,000 + 30% of 19 lakh (5,70,000) = 8,70,000 x 1.04 = 9,04,800; extra 7,38,400",
+   "in": {"taker": "biz", "who": "emp", "event": "mat", "pay": 2500000, "paid": 1500000, "regime": "new", "inc": 1800000},
+   "expect": {"n.keyman": 1, "n.taxable": 2500000, "n.head": "emp", "n.part": 1000000, "n.tds": 20000, "n.taxWithout": 166400, "n.taxWith": 904800, "n.extra": 738400}},
+  {"name": "Assignee, payout 90,000 (not above 1 lakh): no TDS; other sources",
+   "in": {"taker": "biz", "who": "oth", "event": "sur", "pay": 90000, "paid": 50000, "regime": "new", "inc": 0},
+   "expect": {"n.head": "oth", "n.tds": 0, "n.extra": 0, "notes": "~not above ₹1 lakh"}},
+  {"name": "Business on death of key person, premiums above payout: no TDS, whole sum still taxable",
+   "in": {"taker": "biz", "who": "biz", "event": "dth", "pay": 1000000, "paid": 1200000, "regime": "new", "inc": 2400000},
+   "expect": {"n.head": "biz", "n.taxable": 1000000, "n.part": 0, "n.tds": 0, "n.extra": 312000}}
+ ]
+}

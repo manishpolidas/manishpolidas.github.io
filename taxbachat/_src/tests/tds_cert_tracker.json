@@ -1,0 +1,33 @@
+{
+ "page": "tds-certificate-tracker/",
+ "fn": "tds-certificate-tracker",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Salary + bank (Q1 in hand) + TCS seller on 27 Dec 2026: bank Q2 and TCS Q1, Q2 overdue; next 15 Feb 2027",
+   "in": {"ty": "2026-27", "asof": "2026-12-27", "k1": "sal", "g1": "0", "k2": "tds", "n2": "ABC Bank", "g2": "1",
+          "k3": "tcs", "g3": "0"},
+   "expect": {"n.items": 9, "n.have": 1, "n.overdue": 3, "n.upcoming": 5, "n.next": "2027-02-15", "verdict": "~overdue"}
+  },
+  {
+   "name": "Form 130 for 2027-28 in hand on 16 June 2028 -> nothing overdue, nothing left",
+   "in": {"ty": "2027-28", "asof": "2028-06-16", "k1": "sal", "g1": "4", "k2": ""},
+   "expect": {"n.items": 1, "n.have": 1, "n.overdue": 0, "n.upcoming": 0, "n.next": "", "verdict": "Nothing overdue"}
+  },
+  {
+   "name": "On the Q1 due date itself (15 Aug 2026) the Form 131 is not yet overdue",
+   "in": {"ty": "2026-27", "asof": "2026-08-15", "k1": "", "k2": "tds", "g2": "0"},
+   "expect": {"n.items": 4, "n.overdue": 0, "n.upcoming": 4, "n.next": "2026-08-15"}
+  },
+  {
+   "name": "Q4 certificate due 15 June after the year (31 May statement + 15 days); overdue on 16 June 2027",
+   "in": {"ty": "2026-27", "asof": "2027-06-16", "k1": "tds", "g1": "3", "k2": ""},
+   "expect": {"n.overdue": 1, "n.have": 3, "n.upcoming": 0}
+  },
+  {
+   "name": "No deductor picked -> empty",
+   "in": {"k1": "", "k2": ""},
+   "expect": {"empty": true}
+  }
+ ]
+}

@@ -63,7 +63,8 @@ def tools(ui):
         related=["donations-80g", "relief-funds-80g", "political-donations-80ggc", "research-and-rural-development-80gga"],
         next=[("old-vs-new", "Old regime or new?"), ("deduction-checker", "Deductions you may be missing"),
               ("income-tax-calculator", "Your full tax"),
-              ("trust-income-application-calculator", "Run a charitable trust? The 85% test", "en")],  # round-65 trust-income-application-calculator
+              ("trust-income-application-calculator", "Run a charitable trust? The 85% test", "en"),  # round-65 trust-income-application-calculator
+              ("trust-registration-deadline-checker", "Trust registration and renewal deadlines", "en")],  # round-72 trust-registration-deadline-checker
         sections=[
             ("How this is worked out", ui.steps([
                 ("Sort each donation", "Section 133 (the old 80G) gives the whole of a donation to the funds in its first list "

@@ -3489,6 +3489,20 @@ Q("shop-selling-price", "business", "What price should I sell my product at to m
        "dukan me kitne ka bechu"],
   kw="shop selling price margin markup break-even units product commission profit seller", s=["gst"], ck="2026-12-27")
 # ---- END round-84 gig-worker-earnings-calculator, shop-price-margin-calculator
+# ---- BEGIN round-84 personal-loan-true-cost-calculator, credit-card-minimum-due-calculator (everyday money: no tax rule)
+Q("loan-true-cost", "misc", "What is the real interest rate on my loan app or no-cost EMI?",
+  "Compare what you really get with what you pay back. Take the fees, GST on them and insurance off the loan first, then find the yearly rate that "
+  "fits your instalments. On a no-cost EMI, a cash discount you give up is interest too. Type your own numbers into the calculator to see the true rate.",
+  tl=["personal-loan-true-cost-calculator", "flat-vs-reducing-rate-calculator", "emi-calculator"],
+  alt=["loan app real interest", "7 day loan app interest", "is no cost emi really free", "no cost emi hidden charges", "true apr of personal loan", "processing fee effect on interest rate"],
+  kw="loan app personal instant no-cost emi true real apr interest rate processing fee hidden charges discount", s=["rbi"], ck="2026-12-27")
+Q("card-minimum-due", "misc", "I pay only the minimum due on my credit card. When will it end?",
+  "It can take many years, because most of the minimum goes on interest and the minimum shrinks as the debt falls. Paying the same amount every month "
+  "ends it much sooner. Enter your balance, monthly rate and minimum from your statement to see how long it takes and what it costs.",
+  tl=["credit-card-minimum-due-calculator", "personal-loan-true-cost-calculator", "credit-card-reward-calculator"],
+  alt=["credit card minimum due", "paying only minimum amount due", "how long to clear credit card debt", "credit card payoff calculator", "credit card interest per month"],
+  kw="credit card minimum amount due balance debt payoff interest finance charges clear months", s=["rbi"], ck="2026-12-27")
+# ---- END round-84 personal-loan-true-cost-calculator, credit-card-minimum-due-calculator
 
 def _curly(x):
     if isinstance(x, str):

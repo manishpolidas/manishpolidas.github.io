@@ -1809,6 +1809,9 @@
   {"name": "Round-83 ups-retirement-payout-checker: Reach", "eval": "TLR(\"ups lump sum calculation\",\"ups-payout-amount\",\"ups-retirement-payout-checker\")"},
   {"name": "Round-83 vacancy-and-unpaid-rent-checker: Reach", "eval": "TLR(\"tenant not paying rent tax\",\"unpaid-rent-vacancy\",\"vacancy-and-unpaid-rent-checker\")"},
   {"name": "Round-84 gig-worker-earnings-calculator: Reach", "eval": "TLR(\"delivery boy real earning after petrol\",\"gig-real-earning\",\"gig-worker-earnings-calculator\")"},
-  {"name": "Round-84 shop-price-margin-calculator: Reach", "eval": "TLR(\"margin vs markup\",\"shop-selling-price\",\"shop-price-margin-calculator\")"}
+  {"name": "Round-84 shop-price-margin-calculator: Reach", "eval": "TLR(\"margin vs markup\",\"shop-selling-price\",\"shop-price-margin-calculator\")"},
+  {"name": "Round-84 personal-loan-true-cost-calculator: Reach", "eval": "TLR(\"is no cost emi really free\",\"loan-true-cost\",\"personal-loan-true-cost-calculator\")"},
+  {"name": "Round-84 credit-card-minimum-due-calculator: Reach", "eval": "TLR(\"paying only minimum amount due\",\"card-minimum-due\",\"credit-card-minimum-due-calculator\")"},
+  {"name": "Round-84 personal-loan-true-cost-calculator: Reach, a loan for days", "eval": "TLR(\"7 day loan app interest\",\"loan-true-cost\",\"personal-loan-true-cost-calculator\")"}
  ]
 }

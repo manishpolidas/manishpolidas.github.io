@@ -1,0 +1,20 @@
+{
+ "page": "credit-card-minimum-due-calculator/",
+ "fn": "credit-card-minimum-due-calculator",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter what you owe"}},
+  {"name": "Example: 50,000 x 3.5% x 1.18 = 2,065; 5% of 52,065 = 2,603; 277 months (separate loop); 12-month EMI at 4.13% a month = 5,368", "in": {"bal": 50000, "mr": 3.5, "gst": 18, "how": "all", "mp": 5, "low": 200, "goal": 12}, "expect": {"n.charge": 2065, "n.first": 2603, "n.min": 277, "n.minCost": 181036, "n.amt": 2604, "n.fix": 39, "n.need": 5368, "n.needCost": 14414}},
+  {"name": "All interest plus 5% of the rest: 2,065 + 2,500 = 4,565; 76 months (separate loop)", "in": {"bal": 50000, "mr": 3.5, "gst": 18, "how": "plus", "mp": 5, "low": 200}, "expect": {"n.first": 4565, "n.min": 76, "n.minCost": 40276}},
+  {"name": "Zero interest: 1,000 at 50%, floor 100: 500, 250, 125, 100, 25 = 5 months; goal 10 = 100", "in": {"bal": 1000, "mr": 0, "mp": 50, "goal": 10}, "expect": {"n.min": 5, "n.minCost": 0, "n.fix": 2, "n.need": 100}},
+  {"name": "One month: minimum is the whole bill, 1,000 + 3% = 1,030", "in": {"bal": 1000, "mr": 3, "mp": 100, "goal": 1}, "expect": {"n.min": 1, "n.first": 1030, "n.minCost": 30, "n.need": 1030, "n.needCost": 30}},
+  {"name": "Two equal payments at 10%: 1,000 x 0.1 x 1.21 / 0.21 = 576.19", "in": {"bal": 1000, "mr": 10, "mp": 100, "goal": 2}, "expect": {"n.need": 576, "n.needCost": 152}},
+  {"name": "Minimum below the interest: 2% of 10,400 = 208 against 400, never ends", "in": {"bal": 10000, "mr": 4, "mp": 2}, "expect": {"n.min": -1, "n.fix": -1, "verdict": "~never ends"}},
+  {"name": "Fixed payment equal to the interest never clears it", "in": {"bal": 10000, "mr": 3, "mp": 5, "fix": 300}, "expect": {"n.fix": -1, "hint": "~not enough"}},
+  {"name": "Fixed 600 on 1,000 at 10%: 1,100 - 600 = 500; 550: 2 months, 150 interest", "in": {"bal": 1000, "mr": 10, "mp": 100, "fix": 600}, "expect": {"n.fix": 2, "n.fixCost": 150, "hint": "~less than your first minimum"}},
+  {"name": "Debt under the lowest minimum clears at once", "in": {"bal": 80, "mr": 3, "mp": 5}, "expect": {"n.min": 1, "n.first": 82}},
+  {"name": "A yearly rate typed as monthly", "in": {"bal": 1000, "mr": 42, "mp": 5}, "expect": {"empty": true, "emptySub": "~divide it by 12"}},
+  {"name": "No minimum share", "in": {"bal": 1000, "mr": 3}, "expect": {"empty": true}},
+  {"name": "A goal of 0 months", "in": {"bal": 1000, "mr": 3, "mp": 5, "goal": 0}, "expect": {"empty": true}}
+ ]
+}

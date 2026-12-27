@@ -92,7 +92,7 @@
    }
   },
   {
-   "name": "Illness age 65, spent 1,50,000, reimbursed 80,000: 70,000",
+   "name": "Illness age 65, spent 1,50,000, reimbursed 80,000: limit 1,00,000 less 80,000 = 20,000 (128(3))",
    "in": {
     "ill0": true,
     "age0": 65,
@@ -100,7 +100,7 @@
     "re0": 80000
    },
    "expect": {
-    "n.d80ddb": 70000
+    "n.d80ddb": 20000
    }
   },
   {
@@ -153,7 +153,7 @@
    }
   },
   {
-   "name": "Combined: self 80% (1,25,000) + parent illness age 68 spent 1,20,000 reimbursed 20,000 (1,00,000) = 2,25,000",
+   "name": "Combined: self 80% (1,25,000) + parent illness age 68 spent 1,20,000 reimbursed 20,000 (1,00,000 less 20,000) = 2,05,000",
    "in": {
     "dis0": true,
     "pct0": 80,
@@ -166,8 +166,8 @@
    },
    "expect": {
     "n.d80u": 125000,
-    "n.d80ddb": 100000,
-    "n.total": 225000
+    "n.d80ddb": 80000,
+    "n.total": 205000
    }
   },
   {

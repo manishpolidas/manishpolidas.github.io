@@ -79,7 +79,7 @@ def _calc(ui):
                  "amount, as under the old 80DD; see Things to check. It is not allowed "
                  "if the dependant claims 80U (now section 154) for their own disability."),
                 ("Serious disease treatment (80DDB, section 128)", "What you spend, up to ₹40,000, or ₹1 lakh for a patient 60 or "
-                 "older, after taking off anything an insurer or employer reimbursed. Only the listed diseases count."),
+                 "older. Anything an insurer or employer reimbursed then comes off that amount. Only the listed diseases count."),
                 ("Add them up and test the tax", "The calculator adds the amounts and works out your tax in the old regime with and "
                  "without them. The new regime gives none of them."),
             ])),

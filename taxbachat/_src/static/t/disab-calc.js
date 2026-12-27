@@ -32,10 +32,10 @@
           if (flat && p.i > 0 && !p.u) work.push([p.label + ": 80DD", (p.pct >= 80 ? "At 80% or more" : "At 40% or more, under 80%") + ", up to this amount (section 127(1)): keep the bills", b]);
         }
         if (p.ill) {
-          var lim = p.age >= 60 ? 100000 : 40000, net = Math.max(0, p.sp - p.re);
-          c = Math.min(lim, net);
-          work.push([p.label + ": 80DDB", "Spent " + M(p.sp) + (p.re ? " less " + M(p.re) + " reimbursed" : "") + ", limit " + M(lim) + (p.age >= 60 ? " (60 or older)" : ""), c]);
-          if (p.re > p.sp) why.push("reimbursement is more than the spend, so nothing counts under 80DDB");
+          var lim = p.age >= 60 ? 100000 : 40000, most = Math.min(lim, p.sp);
+          c = Math.max(0, most - p.re); // 128(3): the deduction itself is reduced by what was reimbursed
+          work.push([p.label + ": 80DDB", "Spent " + M(p.sp) + ", limit " + M(lim) + (p.age >= 60 ? " (60 or older)" : "") + (p.re ? ", less " + M(p.re) + " reimbursed" : ""), c]);
+          if (p.re && p.re >= most) why.push("the reimbursement is as much as the deduction or more, so nothing is left under 80DDB");
         }
         if (!resident) { a = b = c = 0; }
         d80u += a; d80dd += b; d80ddb += c;

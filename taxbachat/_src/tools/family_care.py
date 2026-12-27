@@ -55,7 +55,8 @@ def _health(ui):
     )
     return dict(
         slug="health-insurance-80d-calculator",
-        next=[("parents-tax-planner", "Plan tax for your parents"), ("old-vs-new", "Old regime or new?")],
+        next=[("parents-tax-planner", "Plan tax for your parents"), ("old-vs-new", "Old regime or new?"),
+              ("health-deduction-proof-checker", "Paid for several years at once? Split the premium by tax year", "en")],  # round-74
         group="family",
         also=["tax"],
         order=30,

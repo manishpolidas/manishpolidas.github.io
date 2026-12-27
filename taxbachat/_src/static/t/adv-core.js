@@ -650,10 +650,10 @@
     row("own-disability-80u", "Your own disability (80U)", u80in, u80, 0);
     row("disabled-dependant-80dd", "A dependant’s disability (80DD)", dd80in, dd80, 0);
     if (dd80) good("80DD can’t be claimed for a dependant who claims 80U for themselves.");
-    var ddbIn = r.n("ddb"), ddbNet = Math.max(0, ddbIn - r.n("ddbins")), ddbCap = r.b("ddbsr") ? LIM.ddbSr : LIM.ddb, ddb = res ? Math.min(ddbNet, ddbCap) : 0;
+    var ddbIn = r.n("ddb"), ddbCap = r.b("ddbsr") ? LIM.ddbSr : LIM.ddb, ddb = res ? Math.max(0, Math.min(ddbIn, ddbCap) - r.n("ddbins")) : 0; // 128(3): insurance comes off the deduction
     row("specified-diseases-80ddb", "Treatment of a specified disease (80DDB)", ddbIn, ddb, 0);
     if (!res && (u80in || dd80in || ddbIn)) bad("80U, 80DD and 80DDB (sections 154, 127 and 128) are " + RES_ONLY + ": a non-resident gets none of them.");
-    else if (ddbNet > ddbCap) bad("80DDB is capped at " + M(ddbCap) + (r.b("ddbsr") ? "" : " (₹1,00,000 for a patient 60 or older)") + ".");
+    else if (ddbIn > ddbCap) bad("80DDB is capped at " + M(ddbCap) + (r.b("ddbsr") ? "" : " (₹1,00,000 for a patient 60 or older)") + ".");
     if (r.n("ddbins") && res) good("insurance paid for the treatment (" + M(r.n("ddbins")) + ") comes off what you can claim.");
 
     // 80GG and 80G need income after the other deductions

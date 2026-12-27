@@ -175,7 +175,7 @@ const A = {
 function cases(L) {
   const S = 1500000, G = S - L.stdOld;            // ₹15 lakh salary: ₹14.5 lakh gross total income, in the 30% slab
   const dis = (k) => (k === "80" ? ACT["80U"].severe : k ? ACT["80U"].flat : 0);
-  const ddbOf = (c) => (c.nr ? 0 : Math.min(Math.max(0, (c.ddb || 0) - (c.ddbins || 0)), c.ddbsr ? ACT["80DDB"].senior : ACT["80DDB"].cap));
+  const ddbOf = (c) => (c.nr ? 0 : Math.max(0, Math.min(c.ddb || 0, c.ddbsr ? ACT["80DDB"].senior : ACT["80DDB"].cap) - (c.ddbins || 0)) /* 128(3): insurance comes off the deduction */);
   const ttOf = (c) => (!c.nr && c.age >= 60 ? Math.min((c.sav || 0) + (c.fd || 0), L.ttb) : Math.min(c.sav || 0, L.tta));
   const ggOf = (c) => { const ti = c.S - L.stdOld + (c.O || 0); return Math.round(Math.max(0, Math.min(12 * ACT["80GG"].month, ACT["80GG"].share * ti, c.rent - ACT["80GG"].over * ti))); };
   // 133(2): the 50% gifts count up to 10% of adjusted gross total income, which is less the deductions under other

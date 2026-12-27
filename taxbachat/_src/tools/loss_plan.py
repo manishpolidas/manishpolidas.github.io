@@ -76,7 +76,8 @@ def tools(ui):
         related=["carry-forward-losses", "house-property-loss-against-salary", "tax-loss-harvesting", "set-off-fo-losses"],
         next=[("loss-carry-forward-register", "Losses from earlier years too? Keep a register", "en"),
               ("tax-loss-harvesting-calculator", "Which share losses to book before 31 March"),
-              ("fo-tax-calculator", "F&O profit or loss: turnover and audit test")],
+              ("fo-tax-calculator", "F&O profit or loss: turnover and audit test"),
+              ("crypto-gift-and-swap-checker", "Swapped a coin at a loss? How crypto is taxed", "en")],  # round-77 crypto-gift-and-swap-checker
         assume=f"Information, not advice. Tax year {ui.TAX_YEAR}, an individual, losses of this year only. Losses are "
                "taken in the order that gives the least tax. Losses from earlier years, unabsorbed depreciation, "
                "specified businesses, race horses, crypto and winnings are not covered.",

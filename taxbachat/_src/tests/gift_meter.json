@@ -1,0 +1,20 @@
+{
+ "page": "gift-year-meter/",
+ "fn": "gift-year-meter",
+ "cases": [
+  {"name": "Nothing typed", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the value"}},
+  {"name": "Dated in another tax year", "in": {"gd_1": "2026-03-31", "gv_1": 60000}, "expect": {"empty": true, "emptySub": "~Enter a date"}},
+  {"name": "Exactly 50,000 of money: not over the line", "in": {"gv_1": 50000, "inc": 1500000}, "expect": {"n.taxable": 0, "n.roomMoney": 0, "verdict": "~Nothing taxable"}},
+  {"name": "One rupee more: all 50,001 taxed, 15% x 1.04 = 7,800", "in": {"gv_1": 50001, "inc": 1500000}, "expect": {"n.taxable": 50001, "n.extra": 7800}},
+  {"name": "Example: friend 30,000 + cousin 25,000 = 55,000 taxed, parents 2,00,000 exempt, gold 40,000 has 10,000 of room. 55,000 x 15% x 1.04 = 8,580", "in": {"gd_1": "2026-05-10", "gw_1": "fr", "gv_1": 30000, "gd_2": "2026-08-15", "gw_2": "par", "gv_2": 200000, "gd_3": "2026-11-09", "gw_3": "cou", "gv_3": 25000, "gd_4": "2026-12-01", "gk_4": "prop", "gv_4": 40000, "inc": 1500000}, "expect": {"n.taxable": 55000, "n.exempt": 200000, "n.roomProp": 10000, "n.extra": 8580, "sub": "~9 Nov 2026"}},
+  {"name": "Money 45,000 and gold 45,000: separate lines, nothing taxed", "in": {"gv_1": 45000, "gk_2": "prop", "gv_2": 45000, "inc": 1500000}, "expect": {"n.taxable": 0, "n.roomMoney": 5000, "n.roomProp": 5000}},
+  {"name": "Own wedding: exempt from anyone", "in": {"go_1": "wed", "gv_1": 500000, "inc": 1500000}, "expect": {"n.taxable": 0, "n.exempt": 500000}},
+  {"name": "HUF: a wedding gift from a friend counts; no rebate. 10,00,000 = 40,000; 10,60,000 = 46,000; 6,000 x 1.04", "in": {"me": "huf", "go_1": "wed", "gv_1": 60000, "inc": 1000000}, "expect": {"n.taxable": 60000, "n.extra": 6240}},
+  {"name": "HUF: a member's gift is exempt", "in": {"me": "huf", "gw_1": "mem", "gv_1": 600000, "inc": 1000000}, "expect": {"n.taxable": 0, "n.exempt": 600000}},
+  {"name": "House worth 56 lakh bought for 50: 6 lakh is over 5 lakh. 21,00,000 = 2,25,000 less 1,05,000, x 1.04 = 1,24,800", "in": {"gk_1": "land", "gv_1": 5600000, "gp_1": 5000000, "inc": 1500000}, "expect": {"n.land": 600000, "n.taxable": 600000, "n.extra": 124800}},
+  {"name": "House worth 55 lakh bought for 50: exactly 10%, not taxed", "in": {"gk_1": "land", "gv_1": 5500000, "gp_1": 5000000, "inc": 1500000}, "expect": {"n.taxable": 0}},
+  {"name": "Two plots of 40,000 each, free: each on its own", "in": {"gk_1": "land", "gv_1": 40000, "gk_2": "land", "gv_2": 40000, "inc": 1500000}, "expect": {"n.taxable": 0}},
+  {"name": "Shares worth 1,00,000 bought for 40,000: shortfall 60,000", "in": {"gk_1": "prop", "gv_1": 100000, "gp_1": 40000, "inc": 1500000}, "expect": {"n.taxable": 60000, "n.buy": 60000, "n.prop": 0}},
+  {"name": "A car is not on the list of property", "in": {"gk_1": "out", "gv_1": 900000, "inc": 1500000}, "expect": {"n.taxable": 0, "n.outside": 900000, "n.exempt": 0}}
+ ]
+}

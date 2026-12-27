@@ -1,0 +1,17 @@
+{
+ "page": "crypto-gift-and-swap-checker/",
+ "fn": "crypto-gift-and-swap-checker",
+ "cases": [
+  {"name": "Nothing typed", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the value"}},
+  {"name": "Swap with a cost but no value", "in": {"et_1": "swap", "ec_1": 50000}, "expect": {"empty": true, "emptySub": "~swap or sale"}},
+  {"name": "Example: gift 80,000 x 15% x 1.04 = 12,480; swap gain 30,000 x 31.2% = 9,360; loss of 20,000 dropped; TDS 1% of 1,50,000", "in": {"et_1": "gift", "ev_1": 80000, "ew_1": "fr", "et_2": "swap", "ev_2": 110000, "ec_2": 80000, "et_3": "swap", "ev_3": 40000, "ec_3": 60000, "inc": 1500000}, "expect": {"n.giftTaxed": 80000, "n.gains": 30000, "n.losses": 20000, "n.tGift": 12480, "n.tVda": 9360, "n.total": 21840, "n.tds": 1500, "n.net": 20340}},
+  {"name": "Gift of 50,000: not over the line", "in": {"ev_1": 50000, "inc": 1500000}, "expect": {"n.giftTaxed": 0, "n.total": 0, "verdict": "~No tax"}},
+  {"name": "Gift of 30,000 with 25,000 of gold from friends: 55,000 taxed, 8,580", "in": {"ev_1": 30000, "oth": 25000, "inc": 1500000}, "expect": {"n.giftTaxed": 30000, "n.othTaxed": 25000, "n.tGift": 8580}},
+  {"name": "From a relative: exempt; swapped later at the giver's cost of 1,00,000: 4,00,000 x 31.2%", "in": {"ev_1": 500000, "ew_1": "rel", "et_2": "swap", "ev_2": 500000, "ec_2": 100000, "inc": 1500000}, "expect": {"n.exempt": 500000, "n.giftTaxed": 0, "n.gains": 400000, "n.total": 124800}},
+  {"name": "Loss only: no tax, no relief", "in": {"et_1": "swap", "ev_1": 40000, "ec_1": 90000, "inc": 1500000}, "expect": {"n.total": 0, "n.losses": 50000, "hint": "~does not carry forward"}},
+  {"name": "No other income: the flat rate still applies, no rebate. 1,00,000 x 31.2%", "in": {"et_1": "swap", "ev_1": 100000}, "expect": {"n.total": 31200, "hint": "~No cost entered"}},
+  {"name": "Gain lifts income past the rebate limit: 59,000 + 15,000, held to 40,000 over 12 lakh, x 1.04", "in": {"et_1": "swap", "ev_1": 90000, "ec_1": 40000, "inc": 1190000}, "expect": {"n.gains": 50000, "n.tVda": 41600}},
+  {"name": "TDS limits: 40,000 of sales. Exchange 400, a small payer nil", "in": {"et_1": "sell", "ev_1": 40000, "ec_1": 10000, "inc": 1500000, "thr": "ind"}, "expect": {"n.tds": 0, "n.total": 9360}},
+  {"name": "TDS typed in", "in": {"et_1": "sell", "ev_1": 40000, "ec_1": 10000, "inc": 1500000, "tds": 700}, "expect": {"n.tds": 700, "n.net": 8660}}
+ ]
+}

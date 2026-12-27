@@ -127,7 +127,8 @@ def tools(ui):
         next=[("gift-tax-calculator", "Several gifts? The gift tax calculator"),
               ("family-loan-note-generator", "A loan? Make the loan note"),
               ("cash-rules-checker", "Check the cash rules"),
-              ("exempt-receipt-finder", "A scholarship, award or compensation? Is it exempt")],  # round-72 exempt-receipt-finder
+              ("exempt-receipt-finder", "A scholarship, award or compensation? Is it exempt"),  # round-72 exempt-receipt-finder
+              ("gift-year-meter", "More gifts this year? Track the ₹50,000 line", "en")],  # round-77 gift-year-meter
         sources=[(ACT[0] + " Also: " + CASH_ACT[0], ACT[1])], verified=VERIFIED,
     )
     return [t]

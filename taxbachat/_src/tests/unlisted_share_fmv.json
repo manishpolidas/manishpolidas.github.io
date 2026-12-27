@@ -1,0 +1,22 @@
+{
+ "page": "unlisted-share-fmv-calculator/",
+ "fn": "unlisted-share-fmv-calculator",
+ "cases": [
+  {"name": "Nothing typed", "in": {}, "expect": {"empty": true}},
+  {"name": "Example: A = 5 cr - 1 cr - 20 L - 5 L - 2 L = 3.73 cr; L = 5 cr - 1 cr - 2.5 cr = 1.5 cr; net 3.73 cr + 30 L + 2.5 cr - 1.5 cr = 5.03 cr; a Rs 10 share 5.03 cr / 1 cr x 10 = 50.30; 20,000 shares = 10,06,000; gap over 4 L paid = 6,06,000 taxed. Tax new regime 2026-27 on 15 L salary: 14.25 L taxable = 20k + 40k + 33,750 = 93,750 x 1.04 = 97,500; with 6.06 L: 20.31 L = 20k + 40k + 60k + 80k + 7,750 = 2,07,750 x 1.04 = 2,16,060; extra 1,18,560",
+   "in": {"rdate": "2026-08-01", "shares": 20000, "pvps": 10, "price": 400000, "src": "other", "og": "", "ta": 50000000, "ipbv": 10000000, "shbv": 2000000, "jwbv": "", "itp": 500000, "dexp": 200000, "sdv": 25000000, "shfmv": 3000000, "jw": "", "tl": "", "puec": 10000000, "rsv": 25000000, "lx": "", "salary": 1500000, "other": 0, "res": "res", "regime": "new"},
+   "expect": {"n.A": 37300000, "n.L": 15000000, "n.per": 50.3, "n.fmv": 1006000, "n.gap": 606000, "n.taxable": 606000, "n.cost": 1006000, "n.tax": 118560, "n.year": "2026-27"}},
+  {"name": "From a relative: value 10,06,000 but nothing taxed; cost stays what was paid",
+   "in": {"rdate": "2026-08-01", "shares": 20000, "pvps": 10, "price": 400000, "src": "rel", "ta": 50000000, "ipbv": 10000000, "shbv": 2000000, "itp": 500000, "dexp": 200000, "sdv": 25000000, "shfmv": 3000000, "puec": 10000000, "rsv": 25000000, "salary": 1500000, "res": "res", "regime": "new"},
+   "expect": {"n.fmv": 1006000, "n.taxable": 0, "n.cost": 400000, "notes": "~section 92(3)"}},
+  {"name": "Gap 40,000 is not over 50,000: book-value company, assets 1 cr, liabilities side 1 cr, equity 50 L, reserves 10 L: L = 40 L, net 60 L, Rs 10 share = 12; 10,000 shares = 1,20,000, paid 80,000",
+   "in": {"rdate": "2026-05-01", "shares": 10000, "pvps": 10, "price": 80000, "ta": 10000000, "tl": 10000000, "puec": 5000000, "rsv": 1000000, "salary": 0, "res": "res", "regime": "new"},
+   "expect": {"n.per": 12, "n.fmv": 120000, "n.gap": 40000, "n.taxable": 0}},
+  {"name": "Same, but 20,000 of other gaps this year: total 60,000 is over 50,000, all of it taxed",
+   "in": {"rdate": "2026-05-01", "shares": 10000, "pvps": 10, "price": 80000, "og": 20000, "ta": 10000000, "tl": 10000000, "puec": 5000000, "rsv": 1000000, "salary": 0, "res": "res", "regime": "new"},
+   "expect": {"n.gap": 40000, "n.taxable": 60000}},
+  {"name": "Accumulated loss: reserves -30 L lift L: L = 1 cr - 50 L + 30 L = 80 L, net 20 L, share = 4",
+   "in": {"rdate": "2026-05-01", "shares": 10000, "pvps": 10, "price": 0, "ta": 10000000, "puec": 5000000, "rsv": -3000000, "salary": 0, "res": "res", "regime": "new"},
+   "expect": {"n.L": 8000000, "n.per": 4, "n.fmv": 40000, "n.taxable": 0}}
+ ]
+}

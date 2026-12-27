@@ -136,7 +136,8 @@ def tools(ui):
         related=["sell-your-business-as-a-going-concern"],
         next=[("business-structure-tax-comparison", "Proprietor, firm or company: tax on the running profit"),
               ("business-asset-sale-calculator", "Selling assets one by one: depreciation and gain"),
-              ("advance-tax-calculator", "Advance tax on the gain")],
+              ("advance-tax-calculator", "Advance tax on the gain"),
+              ("unlisted-share-fmv-calculator", "Unlisted shares the business holds: fair market value by rule 57", "en")],  # round-71 unlisted-share-fmv-calculator
         sources=[ACT, RULES, FA], verified=VERIFIED,
     )
     return [t]

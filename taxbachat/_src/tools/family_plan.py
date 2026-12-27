@@ -224,6 +224,7 @@ def _gift(ui):
         example={"inc": "1500000", "regime": "new", "m_rel": "500000", "m_oth": "60000", "i_cons": "5000000", "i_sdv": "5600000", "g_sp": "1000000", "g_sprate": "7"},
         who=["salaried", "parent", "nri"],
         related=["gifts-from-relatives", "gifts-to-adult-children", "avoid-clubbing-with-your-spouse", "invest-in-your-parents-names"],
+        next=[("unlisted-share-fmv-calculator", "Got unlisted shares free or cheap? Their fair market value", "en")],  # round-71 unlisted-share-fmv-calculator
         empty="Enter a gift you received to see what is taxable.",
         assume="It treats each kind of gift as one lot and each house or plot as one property, and taxes the gift as income from other sources at slab rates.",
         sections=[

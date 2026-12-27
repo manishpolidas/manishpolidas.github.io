@@ -2676,6 +2676,19 @@ Q("tds-cut-not-in-26as", "filing", "TDS was deducted but it is not showing in my
   kw="tds missing not reflecting 26as ais deducted not deposited deductor letter pan wrong section 401 205 390 199 certificate form 130 131",
   s=["itd"], ck="2026-12-26")
 # ---- END round-67 missing-tds-chaser
+# ---- BEGIN round-71 unlisted-share-fmv-calculator (section 92(2)(m) of the 2025 Act, old 56(2)(x); rule 57 of the Rules, 2026, old rule 11UA)
+Q("unlisted-shares-below-value", "invest", "I got unlisted shares free or below their value. Is the gap taxed?",
+  "Yes, if they came from someone who is not a relative and the gap between their fair market value and what you paid, "
+  "with other such property that year, is more than ₹50,000: then the whole gap is income from other sources "
+  "(section 92(2)(m) of the Income-tax Act, 2025, old 56(2)(x)). For unquoted equity shares the value comes from the "
+  "company's balance sheet by the formula in rule 57 of the Income-tax Rules, 2026: (A + B + C + D − L) × PV ÷ PE. "
+  "Gifts from relatives, on your marriage or by will are not taxed this way.",
+  br=["gifts-from-relatives"], tl=["unlisted-share-fmv-calculator", "gift-tax-calculator"],
+  alt=["fair market value of unlisted shares", "rule 11ua valuation", "shares received below fair value", "gift of unlisted shares tax",
+       "book value per share for 56(2)(x)", "unquoted shares fmv formula"],
+  kw="unlisted unquoted shares fair market value fmv rule 57 11ua 56(2)(x) 92(2)(m) gift below value balance sheet book value",
+  s=["itd"], ck="2026-12-27")
+# ---- END round-71 unlisted-share-fmv-calculator
 
 def _curly(x):
     if isinstance(x, str):

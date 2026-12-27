@@ -139,7 +139,8 @@
     "leave": "2028-01-10"
    },
    "expect": {
-    "n.due": 20280124
+    "n.due": 20280124,
+    "html": "~Add the due date to my calendar"
    }
   },
   {

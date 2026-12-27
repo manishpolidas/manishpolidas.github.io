@@ -4440,6 +4440,20 @@ CSS = """
 def tools(ui):
     return []
 
+# ---- BEGIN round-93 travel-cash-limit-checker, gold-from-abroad-duty-checker (RBI and customs texts read 27 December 2026)
+Q("travel-cash-limit", "nri", "How much cash can I carry abroad, or bring back to India?",
+  "Up to ₹25,000 in Indian notes, each way. For most trips a dealer can sell you up to US$3,000 in foreign notes. Coming in, there is no limit, but declare "
+  "foreign notes above US$5,000, or US$10,000 with travellers’ cheques. Not sure? Use the red channel.",
+  tl=["travel-cash-limit-checker", "lrs-tcs-tracker"],
+  alt=["cash limit on international flight", "how much indian currency can i take abroad", "how many dollars can i bring to india", "leftover foreign currency what to do", "videsh kitna cash le ja sakte hai"],
+  kw="cash carry abroad travel foreign currency notes dollars airport customs declare forex", s=["rbi"], ck="2026-12-27")
+Q("gold-from-abroad", "nri", "How much gold can I bring from Dubai or another country?",
+  "If you lived abroad for more than a year: 40 grams of jewellery for a female passenger, 20 grams for anyone else, free of duty. Coins and bars are never free. "
+  "You may bring more, but declare it at the red channel and pay the duty.",
+  tl=["gold-from-abroad-duty-checker", "gold-at-home-checker"],
+  alt=["gold limit from dubai to india", "gold duty free limit at airport", "customs duty on gold jewellery from abroad", "can i bring a gold bar to india", "dubai se kitna gold la sakte hai"],
+  kw="gold bring dubai abroad customs duty airport jewellery bar coin red channel", s=["pib"], ck="2026-12-27")
+# ---- END round-93 travel-cash-limit-checker, gold-from-abroad-duty-checker
 
 def pages(ui):
     E = ui.E

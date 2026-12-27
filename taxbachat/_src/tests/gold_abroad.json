@@ -1,0 +1,245 @@
+{
+ "page": "gold-from-abroad-duty-checker/",
+ "fn": "gold-from-abroad-duty-checker",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~in grams"
+   }
+  },
+  {
+   "name": "Female, exactly 40: free",
+   "in": {
+    "per": "res",
+    "stay": "y",
+    "fem": "f",
+    "via": "a",
+    "jew": 40
+   },
+   "expect": {
+    "n.free": 40,
+    "n.dec": 0,
+    "n.red": 0,
+    "verdict": "~within the free weight"
+   }
+  },
+  {
+   "name": "Female, 40.01: 0.01 to declare",
+   "in": {
+    "per": "res",
+    "stay": "y",
+    "fem": "f",
+    "via": "a",
+    "jew": 40.01
+   },
+   "expect": {
+    "n.dec": 0.01,
+    "n.red": 1,
+    "verdict": "~red channel"
+   }
+  },
+  {
+   "name": "Other, exactly 20",
+   "in": {
+    "per": "res",
+    "stay": "y",
+    "fem": "o",
+    "via": "a",
+    "jew": 20
+   },
+   "expect": {
+    "n.free": 20,
+    "n.dec": 0
+   }
+  },
+  {
+   "name": "Other, 25: 5 to declare",
+   "in": {
+    "per": "res",
+    "stay": "y",
+    "fem": "o",
+    "via": "a",
+    "jew": 25
+   },
+   "expect": {
+    "n.free": 20,
+    "n.dec": 5
+   }
+  },
+  {
+   "name": "Example: 60 - 40 + 10 = 30 grams, 30 x 10,000 x 10% = 30,000",
+   "in": {
+    "per": "res",
+    "stay": "y",
+    "fem": "f",
+    "via": "a",
+    "jew": 60,
+    "bar": 10,
+    "oth": 60000,
+    "price": 10000,
+    "rate": 10
+   },
+   "expect": {
+    "n.free": 40,
+    "n.dec": 30,
+    "n.over": 0,
+    "n.duty": 30000
+   }
+  },
+  {
+   "name": "Not a year abroad: no free weight",
+   "in": {
+    "per": "res",
+    "stay": "n",
+    "fem": "f",
+    "via": "a",
+    "jew": 10
+   },
+   "expect": {
+    "n.free": 0,
+    "n.dec": 10,
+    "sub": "~more than one year"
+   }
+  },
+  {
+   "name": "Bars only, one gram",
+   "in": {
+    "per": "res",
+    "stay": "y",
+    "fem": "f",
+    "via": "a",
+    "bar": 1
+   },
+   "expect": {
+    "n.dec": 1,
+    "n.red": 1,
+    "sub": "~never free"
+   }
+  },
+  {
+   "name": "By land",
+   "in": {
+    "per": "res",
+    "stay": "y",
+    "fem": "f",
+    "via": "l",
+    "jew": 10,
+    "oth": 100
+   },
+   "expect": {
+    "n.free": 0,
+    "n.dec": 10,
+    "n.over": 100
+   }
+  },
+  {
+   "name": "Tourist of Indian origin gets it",
+   "in": {
+    "per": "toi",
+    "stay": "y",
+    "fem": "f",
+    "via": "a",
+    "jew": 40
+   },
+   "expect": {
+    "n.free": 40,
+    "n.dec": 0
+   }
+  },
+  {
+   "name": "Foreigner on a work visa does not",
+   "in": {
+    "per": "fv",
+    "stay": "y",
+    "fem": "f",
+    "via": "a",
+    "jew": 10,
+    "oth": 75000
+   },
+   "expect": {
+    "n.free": 0,
+    "n.dec": 10,
+    "n.over": 0
+   }
+  },
+  {
+   "name": "Foreign tourist: other things 25,001 is 1 over",
+   "in": {
+    "per": "ft",
+    "stay": "y",
+    "fem": "f",
+    "via": "a",
+    "jew": 1,
+    "oth": 25001
+   },
+   "expect": {
+    "n.over": 1
+   }
+  },
+  {
+   "name": "Gold free, other things exactly 75,000",
+   "in": {
+    "per": "res",
+    "stay": "y",
+    "fem": "f",
+    "via": "a",
+    "jew": 10,
+    "oth": 75000
+   },
+   "expect": {
+    "n.over": 0,
+    "n.red": 0
+   }
+  },
+  {
+   "name": "Gold free, other things 80,000: 5,000 over",
+   "in": {
+    "per": "res",
+    "stay": "y",
+    "fem": "f",
+    "via": "a",
+    "jew": 10,
+    "oth": 80000
+   },
+   "expect": {
+    "n.over": 5000,
+    "n.dec": 0,
+    "n.red": 1,
+    "verdict": "~other things are not"
+   }
+  },
+  {
+   "name": "Ticked a TV",
+   "in": {
+    "per": "res",
+    "stay": "y",
+    "fem": "f",
+    "via": "a",
+    "jew": 10,
+    "spec": true
+   },
+   "expect": {
+    "n.red": 1,
+    "n.dec": 0
+   }
+  },
+  {
+   "name": "Rate over 100",
+   "in": {
+    "per": "res",
+    "stay": "y",
+    "fem": "f",
+    "via": "a",
+    "jew": 50,
+    "price": 10000,
+    "rate": 600
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

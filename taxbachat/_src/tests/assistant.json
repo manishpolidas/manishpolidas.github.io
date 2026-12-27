@@ -1946,6 +1946,8 @@
   {"name": "Round-93 april-new-tax-year-checklist: Reach", "eval": "TLR(\"what to do on 1 april 2027\",\"new-tax-year-april\",\"april-new-tax-year-checklist\")"},
   {"name": "Round-93 inoperative-account-reactivation: Reach", "eval": "TLR(\"bank account frozen not used\",\"inactive-bank-account\",\"inoperative-account-reactivation\")"},
   {"name": "Round-93 loan-rate-reset-checker: Reach", "eval": "TLR(\"repo rate cut but emi same\",\"rate-changed-emi-same\",\"loan-rate-reset-checker\")"},
-  {"name": "Round-93 digital-loan-app-checker: Reach", "eval": "TLR(\"loan app cancel loan\",\"cancel-app-loan\",\"digital-loan-app-checker\")"}
+  {"name": "Round-93 digital-loan-app-checker: Reach", "eval": "TLR(\"loan app cancel loan\",\"cancel-app-loan\",\"digital-loan-app-checker\")"},
+  {"name": "Round-93 travel-cash-limit-checker: Reach", "eval": "TLR(\"how much cash can i carry abroad\",\"travel-cash-limit\",\"travel-cash-limit-checker\")"},
+  {"name": "Round-93 gold-from-abroad-duty-checker: Reach", "eval": "TLR(\"how much gold can i bring from dubai\",\"gold-from-abroad\",\"gold-from-abroad-duty-checker\")"}
  ]
 }

@@ -64,7 +64,8 @@ def tools(ui):
         assume="Weights are the ones you type. We add up the release’s figure for each person you enter. The release does not say how officers count a family’s gold together.",
         small="Information, not advice. If you have had a notice or a search, speak to a chartered accountant or tax lawyer before you answer.",
         next=[("gold-tax-calculator", "Selling some gold? The tax on it"),
-              ("inherited-gifted-asset-cost-finder", "Inherited or given? Its cost when you sell", "en")],
+              ("inherited-gifted-asset-cost-finder", "Inherited or given? Its cost when you sell", "en"),
+              ("gold-from-abroad-duty-checker", "Bringing gold from abroad? What is free of duty", "en")],  # round-93
         sections=[
             ("What the grams mean", qty + ui.bullets([
                 "<b>Not a limit.</b> The same release says there is no limit on jewellery bought from income you can explain, or inherited.",

@@ -1,0 +1,22 @@
+{
+ "page": "crypto-tds-credit-reconciler/",
+ "fn": "crypto-tds-credit-reconciler",
+ "cases": [
+  {"name": "Nothing entered", "in": {"sv_1": 0, "cv_1": 0}, "expect": {"empty": true}},
+  {"name": "₹3 lakh in May and a ₹2 lakh swap in August: 1% = ₹5,000; ₹3,000 credited in May: short ₹2,000, July to September gap",
+   "in": {"sn_1": "Exchange A", "sk_1": "ex", "sv_1": 300000, "sd_1": "2026-05-12", "sn_2": "exchange a", "sk_2": "sw", "sv_2": 200000, "sd_2": "2026-08-20", "cn_1": "Exchange A", "cv_1": 3000, "cd_1": "2026-05-12"},
+   "expect": {"n.expected": 5000, "n.short": 2000, "n.swaps": 1, "n.bad": 1, "html": "~July to September", "next": "~missing TDS chaser"}},
+  {"name": "Exactly ₹10,000 from an exchange: within the limit, none due", "in": {"sn_1": "A", "sk_1": "ex", "sv_1": 10000, "cv_1": 0}, "expect": {"n.expected": 0, "n.bad": 0, "verdict": "~No TDS was due"}},
+  {"name": "₹8,000 but ₹80 deducted: claimable, not a mismatch", "in": {"sn_1": "A", "sk_1": "ex", "sv_1": 8000, "cn_1": "A", "cv_1": 80}, "expect": {"n.under": 80, "n.bad": 0, "verdict": "~₹80"}},
+  {"name": "Individual buyer, ₹50,000: within ₹50,000", "in": {"sn_1": "Ravi", "sk_1": "p2p", "sv_1": 50000, "cv_1": 0}, "expect": {"n.expected": 0, "n.bad": 0}},
+  {"name": "Individual buyer, ₹60,000: 1% of all = ₹600, none credited", "in": {"sn_1": "Ravi", "sk_1": "p2p", "sv_1": 60000, "cv_1": 0}, "expect": {"n.expected": 600, "n.short": 600}},
+  {"name": "₹9,000 then ₹40,000: ₹490 on all, ₹400 from the trade that crossed: ₹400 accepted as a match",
+   "in": {"sn_1": "A", "sk_1": "ex", "sv_1": 9000, "sd_1": "2026-04-10", "sn_2": "A", "sk_2": "ex", "sv_2": 40000, "sd_2": "2026-06-10", "cn_1": "A", "cv_1": 400},
+   "expect": {"n.expected": 490, "n.bad": 0, "n.short": 0, "html": "~crossed the yearly limit"}},
+  {"name": "TDS under a name with no sale", "in": {"sn_1": "A", "sk_1": "ex", "sv_1": 100000, "cn_1": "A Legal Pvt Ltd", "cv_1": 1000}, "expect": {"n.unmatched": 1, "n.short": 1000, "n.bad": 2}},
+  {"name": "CSV with quoted Indian amounts, a buy left out, one from last year left out, one unreadable",
+   "in": {"csv": "Date,Exchange,Type,Value\n12/05/2026,Exchange A,Sell,\"1,50,000\"\n13/05/2026,Exchange A,Buy,90000\n01/02/2026,Exchange A,Sell,70000\n14/05/2026,Exchange A,Sell,n/a\n20/08/2026,Exchange A,Swap,50000", "sv_1": 0, "cn_1": "Exchange A", "cv_1": 2000},
+   "expect": {"n.sales": 200000, "n.expected": 2000, "n.bad": 0, "n.buys": 1, "n.out": 1, "n.unread": 1, "n.swaps": 1, "verdict": "~matches"}},
+  {"name": "₹1,000 more than 1% of ₹1 lakh", "in": {"sn_1": "A", "sk_1": "ex", "sv_1": 100000, "cn_1": "A", "cv_1": 2000}, "expect": {"n.extra": 1000, "html": "~20%"}}
+ ]
+}

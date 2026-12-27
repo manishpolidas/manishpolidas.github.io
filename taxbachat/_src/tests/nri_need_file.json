@@ -1,0 +1,19 @@
+{
+ "page": "nri-need-i-file-on-investments/",
+ "fn": "nri-need-i-file-on-investments",
+ "cases": [
+  {"name": "Nothing entered", "in": {"am_1": 0}, "expect": {"empty": true}},
+  {"name": "Foreign-exchange dividends ₹2 lakh (TDS 41,600) and interest ₹1.5 lakh (31,200): section 216. Normal rules: interest nil in slab, dividends 40,000 + 4% = 41,600; special 72,800; refund 31,200 by opting out",
+   "in": {"who": "nri", "reg": "new", "kd_1": "fdiv", "am_1": 200000, "td_1": 41600, "kd_2": "fint", "am_2": 150000, "td_2": 31200},
+   "expect": {"n.route": 216, "n.must": 0, "n.normal": 41600, "n.special": 72800, "n.refund": 31200, "n.optOut": 1, "verdict": "~need not file"}},
+  {"name": "Foreign citizen, dividends ₹5 lakh, TDS ₹1,04,000: section 207(8), no refund", "in": {"who": "for", "kd_1": "div", "am_1": 500000, "td_1": 104000}, "expect": {"n.route": 207, "n.refund": 0, "n.due": 0, "verdict": "~need not file"}},
+  {"name": "Same at a 15% treaty rate: 207(8) not met, over ₹4 lakh: file", "in": {"who": "for", "kd_1": "div", "am_1": 500000, "td_1": 75000, "trt": true}, "expect": {"n.route": 0, "n.must": 1, "html": "~treaty rate does not meet"}},
+  {"name": "Citizen, forex dividends at a 15% treaty rate: section 216 taken as met, with a caution", "in": {"who": "nri", "kd_1": "fdiv", "am_1": 500000, "td_1": 75000, "trt": true}, "expect": {"n.route": 216, "html": "~confirm it"}},
+  {"name": "NRO interest ₹3 lakh, TDS 93,600: below ₹4 lakh, but TDS over ₹25,000: file; tax nil, all back", "in": {"who": "nri", "kd_1": "int", "am_1": 300000, "td_1": 93600}, "expect": {"n.route": 0, "n.over": 0, "n.big": 1, "n.must": 1, "n.refund": 93600}},
+  {"name": "NRO interest ₹50,000, TDS 15,600: no duty, refund 15,600", "in": {"who": "nri", "kd_1": "int", "am_1": 50000, "td_1": 15600}, "expect": {"n.must": 0, "n.refund": 15600, "verdict": "~Nothing here makes you file"}},
+  {"name": "Forex dividends plus a short-term gain: rule broken, ₹5 lakh over ₹4 lakh", "in": {"who": "nri", "kd_1": "fdiv", "am_1": 400000, "td_1": 83200, "kd_2": "stl", "am_2": 100000, "td_2": 20800}, "expect": {"n.route": 0, "n.must": 1, "n.refund": 0, "html": "~One kind of income outside"}},
+  {"name": "Forex interest and rupee-share dividends: mix of the two rules", "in": {"who": "nri", "kd_1": "fint", "am_1": 300000, "td_1": 62400, "kd_2": "div", "am_2": 200000, "td_2": 41600}, "expect": {"n.route": 0, "n.must": 1, "html": "~mix of the two"}},
+  {"name": "Section 216 met but a loss to carry", "in": {"who": "nri", "kd_1": "fdiv", "am_1": 100000, "td_1": 20800, "loss": true}, "expect": {"n.route": 216, "verdict": "~File by the due date"}},
+  {"name": "Resident sent elsewhere", "in": {"who": "res", "kd_1": "int", "am_1": 100000}, "expect": {"verdict": "~non-residents"}}
+ ]
+}

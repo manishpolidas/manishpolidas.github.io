@@ -817,5 +817,19 @@
   "figure": "₹14 lakh",
   "count": 1,
   "reason": "round-70 stock-conversion-gain-calculator: worked example, the business income after conversion, not a tax limit"
+ },
+ {
+  "page": "crypto-tds-credit-reconciler/",
+  "topic": "crypto",
+  "figure": "1%",
+  "count": 1,
+  "reason": "round-77 crypto-tds-credit-reconciler: TDS on crypto transfers (1%), not the 30% tax rate"
+ },
+ {
+  "page": "nri-need-i-file-on-investments/",
+  "topic": "TDS",
+  "figure": "₹25,000",
+  "count": 1,
+  "reason": "round-77 nri-need-i-file-on-investments: rule 163(1)(f), the TDS and TCS total that calls for a return, not a TDS threshold"
  }
 ]

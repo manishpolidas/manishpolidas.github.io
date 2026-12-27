@@ -1,0 +1,22 @@
+{
+ "page": "current-year-loss-setoff-planner/",
+ "fn": "current-year-loss-setoff-planner",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing typed: no result", "in": {}, "expect": {"empty": true}},
+  {"name": "Income but no loss: asks for a loss", "in": {"sal": 1500000}, "expect": {"empty": true, "emptySub": "~at least one loss"}},
+  {"name": "Business loss 3,00,000 against interest 20,00,000, new: 2,00,000 x 1.04 = 2,08,000; on 17,00,000 it is 1,40,000 x 1.04 = 1,45,600", "in": {"oth": 2000000, "biz": -300000, "view": "new", "age": 40}, "expect": {"n.tax0": 208000, "n.tax": 145600, "n.saved": 62400, "n.bizUsed": 300000, "n.cf": 0}},
+  {"name": "Business loss skips salary and meets long-term gains: 15,00,000 slab income 1,05,000; gains 4,00,000 less 1.25 lakh at 12.5% = 34,375; after the loss gains of 1,00,000 are free", "in": {"sal": 1575000, "biz": -300000, "lt": 400000, "view": "new", "age": 40}, "expect": {"n.tax0": 144950, "n.tax": 109200, "n.saved": 35750, "n.worst": 109200}},
+  {"name": "Order matters: the loss saves 20% on short-term share gains, less on slab income. 1,20,000 + 60,000; best 1,20,000 + 20,000; dearest 90,000 + 60,000", "in": {"oth": 1600000, "biz": -200000, "st": 300000, "view": "new", "age": 40}, "expect": {"n.tax0": 187200, "n.tax": 145600, "n.worst": 156000}},
+  {"name": "Slab income 5,00,000 under the rebate, short-term gain 3,00,000: best leaves 1,00,000 at 20%; dearest wastes 1,00,000 on the nil slab side, leaving 2,00,000 at 20% after the unused exemption", "in": {"oth": 500000, "biz": -200000, "st": 300000, "view": "new", "age": 40}, "expect": {"n.tax0": 62400, "n.tax": 20800, "n.worst": 41600}},
+  {"name": "House loss 3,00,000, old regime: 2,00,000 against salary, 1,00,000 carried. 15,00,000 = 2,62,500; 13,00,000 = 2,02,500", "in": {"sal": 1550000, "hp": -300000, "view": "old", "age": 40}, "expect": {"n.tax0": 273000, "n.tax": 210600, "n.hpUsed": 200000, "n.hpCf": 100000, "n.lost": 0}},
+  {"name": "The same loss in the new regime: no set-off, all lost. 14,75,000 = 1,01,250 x 1.04", "in": {"sal": 1550000, "hp": -300000, "view": "new", "age": 40}, "expect": {"n.tax": 105300, "n.saved": 0, "n.hpCf": 0, "n.lost": 300000}},
+  {"name": "Own-home interest 2,00,000 is an old-regime loss only", "in": {"sal": 1550000, "hps": 250000, "view": "old", "age": 40}, "expect": {"n.tax": 210600, "n.taxNew": 105300, "n.hpUsed": 200000, "n.cf": 0}},
+  {"name": "Long-term loss cannot meet a short-term gain", "in": {"oth": 1600000, "st": 200000, "lt": -100000, "view": "new", "age": 40}, "expect": {"n.saved": 0, "n.ltCf": 100000, "n.cf": 100000}},
+  {"name": "Short-term loss 2,00,000 meets a long-term gain 3,00,000: 1,75,000 x 12.5% x 1.04 saved", "in": {"oth": 1600000, "st": -200000, "lt": 300000, "view": "new", "age": 40}, "expect": {"n.saved": 22750, "n.stCf": 0, "work": "~1. Short-term capital loss"}},
+  {"name": "Speculation loss does not meet business profit", "in": {"oth": 1600000, "biz": 100000, "spec": -40000, "view": "new", "age": 40}, "expect": {"n.saved": 0, "n.specCf": 40000, "work": "~2030-31"}},
+  {"name": "Business loss meets speculation profit, then carries: salary untouched", "in": {"sal": 1575000, "biz": -300000, "spec": 100000, "view": "new", "age": 40}, "expect": {"n.bizUsed": 100000, "n.bizCf": 200000, "n.saved": 15600, "work": "~2034-35"}},
+  {"name": "Late return: the leftover business loss is lost, the old-regime house loss is carried", "in": {"sal": 1550000, "biz": -100000, "hp": -300000, "view": "old", "ontime": "no", "age": 40}, "expect": {"n.lost": 100000, "n.hpCf": 100000, "n.bizCf": 0, "hint": "~Filing late"}},
+  {"name": "Steps: short-term loss 3,00,000 meets short-term gain 1,00,000 first (20%), then long-term gains", "in": {"oth": 1600000, "st": 100000, "sto": -300000, "lt": 500000, "view": "new", "age": 40}, "expect": {"n.stCf": 0, "n.saved": 46800, "work": "~2. Short-term capital loss"}}
+ ]
+}

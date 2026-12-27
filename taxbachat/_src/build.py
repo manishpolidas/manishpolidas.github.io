@@ -2158,6 +2158,9 @@ GUIDE_CALC.update({"capital-gains-account-scheme": ("cgas-unused-balance-tax", "
 GUIDE_NEXT["section-54ec-bonds"] = (
     "reinvestment-clawback-checker/", "Selling or pledging the bonds within five years? What comes back into tax")
 # ---- END round-76 cgas-unused-balance-tax, reinvestment-clawback-checker
+# ---- BEGIN round-76 current-year-loss-setoff-planner (GUIDE_CALC addition: sections 108 to 113 of the 2025 Act)
+GUIDE_CALC.update({"set-off-fo-losses": ("current-year-loss-setoff-planner", "what an F&O loss can reduce this year")})
+# ---- END round-76 current-year-loss-setoff-planner
 
 
 def guide_calc(b):

@@ -82,7 +82,8 @@ def tools(ui):
         out_title="Maturity and tax",
         related=["deposit-interest-for-seniors-80ttb", "tds-on-interest-for-seniors-above-1-lakh", "form-15g-15h"],
         next=[("deposit-interest-tax-calculator", "All your interest across banks"), ("fd-vs-debt-fund-calculator", "FD or debt fund"),
-              ("form-15g-15h-checker", "Form 121 checker")],
+              ("form-15g-15h-checker", "Form 121 checker"),
+              ("fd-break-or-loan-calculator", "Need the money early? Break the FD or take a loan", "en")],  # round-84 fd-break-or-loan-calculator
         assume="Resident individual; this is your only deposit at that bank. The rate is the one you enter: nothing here is a current rate. "
                "The same other income every year; tax for a year the site has no slabs for uses the latest year’s slabs. "
                "Your bank’s certificate, your AIS and your return decide the real figures.",
@@ -126,7 +127,8 @@ def tools(ui):
                 f"Post office deposits and the Monthly Income Scheme: {ui.tool('deposit-return-calculator', 'deposit return calculator')}. "
                 f"A five-year tax-saver FD with the 80C deduction (now section 123): {ui.tool('tax-saver-fd-calculator', 'tax-saver FD calculator')}.",
                 f"Against a debt or arbitrage fund: {ui.tool('fd-vs-debt-fund-calculator', 'FD or debt fund calculator')}.",
-                "Breaking an FD early usually costs a penalty on the rate; that is not worked out here.",
+                "Breaking an FD early usually costs a penalty on the rate. Compare it with a loan: "
+                + ui.tool("fd-break-or-loan-calculator", "break FD or take a loan calculator") + ".",  # round-84
             ])),
             ("Questions", ui.faq([
                 ("Is FD interest taxed only when the FD matures?", "Usually no. The interest that builds up each tax year is taxed in that "

@@ -147,7 +147,8 @@ def tools(ui):
         next=[("amt-calculator", "Alternate minimum tax for a firm, LLP or co-operative"),
               ("business-structure-tax-comparison", "Firm, company or sole proprietor: tax compared"),
               ("advance-tax-calculator", "Work out your advance tax"),
-              ("tonnage-tax-calculator", "A shipping company? Tonnage tax against normal tax", "en")],  # round-72 tonnage-tax-calculator
+              ("tonnage-tax-calculator", "A shipping company? Tonnage tax against normal tax", "en"),  # round-72 tonnage-tax-calculator
+              ("safe-harbour-it-services-checker", "Billing your group abroad for software? The safe harbour margin", "en")],  # round-82 safe-harbour-it-services-checker
         assume="Tax year 2026-27, a domestic company, not a life insurance company, with no foreign tax credit. "
                "Normal tax and MAT both include surcharge, with marginal relief, and cess. Book profit is what you "
                "enter: the calculator only adds it up.",

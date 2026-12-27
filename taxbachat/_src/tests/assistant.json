@@ -1756,6 +1756,8 @@
   {"name": "Round-81 authorised-representative-chooser: Reach", "eval": "TLR(\"cannot attend tax hearing\",\"tax-hearing-representative\",\"authorised-representative-chooser\")"},
   {"name": "Round-81 who-signs-the-return: Reach", "eval": "TLR(\"managing partner cannot sign return\",\"who-signs-return\",\"who-signs-the-return\")"},
   {"name": "Round-81 appeal-additional-evidence-checker: Reach", "eval": "TLR(\"rule 46a additional evidence\",\"appeal-new-evidence\",\"appeal-additional-evidence-checker\")"},
-  {"name": "Round-81 appeal-grounds-organiser: Reach", "eval": "TLR(\"grounds of appeal income tax\",\"appeal-grounds\",\"appeal-grounds-organiser\")"}
+  {"name": "Round-81 appeal-grounds-organiser: Reach", "eval": "TLR(\"grounds of appeal income tax\",\"appeal-grounds\",\"appeal-grounds-organiser\")"},
+  {"name": "Round-82 transfer-pricing-applicability-checker: Reach", "eval": "TLR(\"form 3ceb required\",\"tp-applies\",\"transfer-pricing-applicability-checker\")"},
+  {"name": "Round-82 safe-harbour-it-services-checker: Reach", "eval": "TLR(\"safe harbour rules it services\",\"safe-harbour-it\",\"safe-harbour-it-services-checker\")"}
  ]
 }

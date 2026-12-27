@@ -1,0 +1,23 @@
+{
+ "page": "home-loan-2-lakh-eligibility/",
+ "fn": "home-loan-2-lakh-eligibility",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter what you borrowed for"}},
+  {"name": "Interest but no loan date", "in": {"lnp_1": "buy", "lni_1": "100000"}, "expect": {"empty": true, "emptySub": "~Enter the date you borrowed"}},
+  {"name": "Example: borrowed 10 Jun 2021 (year ends 31 Mar 2022), last day 31 Mar 2027, built 15 Dec 2026. 1,80,000 + 5,00,000/5 = 2,80,000, capped at 2,00,000, 80,000 over", "in": {"regime": "old", "lnh_1": "a", "lnp_1": "build", "lnb_1": "2021-06-10", "lnc_1": "2026-12-15", "lni_1": "180000", "lnx_1": "500000"}, "expect": {"n.limit": 2, "n.high": 280000, "n.old": 200000, "n.lost": 80000}},
+  {"name": "Borrowed 31 Mar 2021: year ends that day, last day 31 Mar 2026, built 1 Apr 2026 is a day late", "in": {"regime": "old", "lnp_1": "build", "lnb_1": "2021-03-31", "lnc_1": "2026-04-01", "lni_1": "150000"}, "expect": {"n.limit": 0, "n.old": 30000, "n.lost": 120000, "sub": "~after the last day"}},
+  {"name": "Same loan built 31 Mar 2026: in time", "in": {"regime": "old", "lnp_1": "build", "lnb_1": "2021-03-31", "lnc_1": "2026-03-31", "lni_1": "150000"}, "expect": {"n.limit": 2, "n.old": 150000, "n.lost": 0}},
+  {"name": "Borrowed 1 Apr 2021, not finished: open till 31 Mar 2027, nothing to deduct yet", "in": {"regime": "old", "lnp_1": "build", "lnb_1": "2021-04-01", "lni_1": "150000"}, "expect": {"n.limit": 1, "n.old": 0, "verdict": "~31 March 2027", "hint": "~Nothing to deduct yet"}},
+  {"name": "Borrowed in 2019, still not finished: last day 31 Mar 2025 passed", "in": {"regime": "old", "lnp_1": "build", "lnb_1": "2019-06-01", "lni_1": "150000"}, "expect": {"n.limit": 0, "n.old": 0, "sub": "~The last day has passed"}},
+  {"name": "Repairs: 30,000", "in": {"regime": "old", "lnp_1": "fix", "lni_1": "90000"}, "expect": {"n.limit": 0, "n.old": 30000, "n.lost": 60000}},
+  {"name": "No certificate: 30,000 now, fixable", "in": {"regime": "old", "lnp_1": "buy", "lnb_1": "2024-05-01", "lnc_1": "2024-05-10", "lnq_1": "no", "lni_1": "190000"}, "expect": {"n.limit": 0, "n.old": 30000, "hint": "~can still get"}},
+  {"name": "Two homes at the higher limit share 2,00,000", "in": {"regime": "old", "lnh_1": "a", "lnp_1": "buy", "lnb_1": "2022-05-01", "lnc_1": "2022-05-10", "lni_1": "150000", "lnh_2": "b", "lnp_2": "buy", "lnb_2": "2023-05-01", "lnc_2": "2023-05-10", "lni_2": "120000"}, "expect": {"n.limit": 2, "n.old": 200000, "n.lost": 70000}},
+  {"name": "Purchase loan 1,50,000 and repairs 50,000: 1,50,000 + 30,000 = 1,80,000", "in": {"regime": "old", "lnp_1": "buy", "lnb_1": "2022-05-01", "lnc_1": "2022-05-10", "lni_1": "150000", "lnp_2": "fix", "lni_2": "50000"}, "expect": {"n.limit": 2, "n.old": 180000, "n.lost": 20000}},
+  {"name": "Two repair loans share one 30,000", "in": {"regime": "old", "lnp_1": "fix", "lni_1": "25000", "lnh_2": "b", "lnp_2": "fix", "lni_2": "25000"}, "expect": {"n.old": 30000, "n.lost": 20000}},
+  {"name": "Fifth part ends after five years: completed 2021-22, 2025-26 was the fifth", "in": {"regime": "old", "lnp_1": "build", "lnb_1": "2019-05-01", "lnc_1": "2022-03-31", "lni_1": "100000", "lnx_1": "200000"}, "expect": {"n.old": 100000}},
+  {"name": "Completed 2022-23: 2026-27 is the fifth part, 40,000", "in": {"regime": "old", "lnp_1": "build", "lnb_1": "2019-05-01", "lnc_1": "2022-04-01", "lni_1": "100000", "lnx_1": "200000"}, "expect": {"n.old": 140000}},
+  {"name": "Let out: outside this limit", "in": {"regime": "old", "lnh_1": "let", "lnp_1": "buy", "lnb_1": "2022-05-01", "lni_1": "400000"}, "expect": {"n.limit": 3, "n.old": 0, "verdict": "~does not apply"}},
+  {"name": "New regime: nothing for a home not let out", "in": {"regime": "new", "lnp_1": "buy", "lnb_1": "2022-05-01", "lnc_1": "2022-05-10", "lni_1": "150000"}, "expect": {"n.limit": 2, "n.ded": 0, "n.old": 150000, "sub": "~In the new regime"}},
+  {"name": "Refinanced: counted from the first loan", "in": {"regime": "old", "lnp_1": "buy", "lnb_1": "2022-05-01", "lnc_1": "2022-05-10", "lnr_1": "yes", "lni_1": "150000"}, "expect": {"n.limit": 2, "next": "~interest on the new loan"}}
+ ]
+}

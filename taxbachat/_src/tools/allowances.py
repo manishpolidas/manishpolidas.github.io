@@ -304,7 +304,8 @@ def _home(ui):
     ])
     return dict(
         slug="home-loan-tax-calculator", rbar=True,
-        next=[("home-loan-prepayment-calculator", "Prepay the loan or not?"), ("old-vs-new", "Old regime or new?")],
+        next=[("home-loan-prepayment-calculator", "Prepay the loan or not?"), ("old-vs-new", "Old regime or new?"),
+              ("home-loan-2-lakh-eligibility", "₹2,00,000 or ₹30,000? Check which limit you get", "en")],  # round-77 home-loan-2-lakh-eligibility
         group="money",
         also=["salary"],
         name="Home loan tax calculator",

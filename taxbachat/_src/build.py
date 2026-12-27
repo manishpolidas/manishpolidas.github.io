@@ -2168,6 +2168,9 @@ GUIDE_NEXT["nri-no-return-if-only-investment-income"] = (
 # ---- BEGIN round-77 let-out-coowner-rent-splitter, vacancy-and-unpaid-rent-checker (section 24 of the 2025 Act, old 26)
 GUIDE_CALC.update({"co-own-a-rental": ("let-out-coowner-rent-splitter", "what each owner reports")})
 # ---- END round-77 let-out-coowner-rent-splitter, vacancy-and-unpaid-rent-checker
+# ---- BEGIN round-77 home-loan-2-lakh-eligibility (GUIDE_CALC addition: sections 21(7) and 22(2) of the 2025 Act)
+GUIDE_CALC.update({"two-self-occupied-homes": ("home-loan-2-lakh-eligibility", "the interest limit for both homes together")})
+# ---- END round-77 home-loan-2-lakh-eligibility
 
 
 def guide_calc(b):

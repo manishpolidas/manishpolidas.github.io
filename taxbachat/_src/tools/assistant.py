@@ -2723,6 +2723,23 @@ Q("unlisted-shares-below-value", "invest", "I got unlisted shares free or below 
   kw="unlisted unquoted shares fair market value fmv rule 57 11ua 56(2)(x) 92(2)(m) gift below value balance sheet book value",
   s=["itd"], ck="2026-12-27")
 # ---- END round-71 unlisted-share-fmv-calculator
+# ---- BEGIN round-79 unquoted-share-sale-value-floor, securities-capital-to-firm-or-llp (sections 79 and 67(9) of the 2025 Act)
+Q("private-shares-sold-cheap", "invest", "I am selling private company shares below their value to family or a partner. Who pays tax?",
+  "You are taxed as if you got the fair market value, even if the buyer is a relative (section 79 of the Income-tax Act, 2025, "
+  "old 50CA). The buyer is also taxed on the gap if the year’s gaps are more than ₹50,000, unless the buyer is a relative "
+  "(section 92(2)(m), old 56(2)(x)). A business partner is not a relative.",
+  br=["gifts-from-relatives"], tl=["unquoted-share-sale-value-floor", "unlisted-share-fmv-calculator"],
+  alt=["selling private company shares below value", "section 50ca unquoted shares", "sell unlisted shares to brother at low price",
+       "transfer private limited shares to partner below fair value"],
+  kw="selling sell private limited company unquoted shares below value cheap family partner seller 50ca 79 deemed", s=["itd"], ck="2026-12-27")
+Q("asset-into-firm-capital", "biz", "I am bringing my property or shares into a firm as capital. Is it taxed?",
+  "Yes, if there is a gain. It counts as a transfer in that year, and the value recorded in the firm’s books is taken as your price "
+  "(section 67(9) of the Income-tax Act, 2025, old 45(3)). You pay the tax in your own return, though you get no money.",
+  br=[], tl=["securities-capital-to-firm-or-llp", "partner-exit-capital-gain-calculator"],
+  alt=["capital contribution of property to firm", "bringing land into partnership as capital", "transfer shares to llp as capital",
+       "section 45(3) capital contribution"],
+  kw="bring bringing property land shares into firm llp partnership capital contribution introduced 45(3) 67(9)", s=["itd"], ck="2026-12-27")
+# ---- END round-79 unquoted-share-sale-value-floor, securities-capital-to-firm-or-llp
 # ---- BEGIN round-73 vrs-exemption-calculator, retrenchment-compensation-calculator (section 19(1) Table Sl. No. 10 to 12 of the 2025 Act, old 10(10B) and 10(10C); section 157(2))
 Q("vrs-exempt-part-figure", "salary", "How much of my VRS or retrenchment compensation is taxable?",
   "Voluntary retirement compensation is tax-free up to ₹5 lakh, once in a lifetime, if the employer and the scheme qualify "

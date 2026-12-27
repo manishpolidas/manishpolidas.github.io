@@ -113,6 +113,8 @@ def tools(ui):
         out_title="Is it taxed?",
         next=[("mutual-fund-merger-cost-calculator", "Fund scheme merged? Cost and date of each lot", "en"),  # round-78 mutual-fund-merger-cost-calculator
               ("convertible-to-shares-cost-calculator", "Debentures turned into shares? Cost of each share", "en"),  # round-78 convertible-to-shares-cost-calculator
+              ("securities-capital-to-firm-or-llp", "Putting an asset into a firm? Your gain and tax", "en"),  # round-79 securities-capital-to-firm-or-llp
+              ("unquoted-share-sale-value-floor", "Selling private shares below value? Both taxes", "en"),  # round-79 unquoted-share-sale-value-floor
               ("inherited-gifted-asset-cost-finder", "Passed through several owners? Find the cost and holding date", "en"),
               ("gift-tax-calculator", "Does the person who gets a gift pay tax?"),
               ("demat-fifo-lot-picker", "Selling shares from a demat account? See which lots go", "en"),

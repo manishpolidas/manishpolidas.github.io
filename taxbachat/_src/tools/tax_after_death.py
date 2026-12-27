@@ -120,7 +120,8 @@ def tools(ui):
               ("family-emergency-tax-file", "A where-everything-is file for the rest of the family", "en"),  # round-66 family-emergency-tax-file
               ("unclaimed-money-checklist", "Old deposits, PF, shares or insurance nobody claimed? Unclaimed money checklist", "en"),  # round-69 unclaimed-money-checklist
               ("tds-credit-in-other-name-helper", "TDS on the heir’s PAN for interest up to the death? Move the credit", "en"),  # round-71 tds-credit-in-other-name-helper
-              ("closed-business-receipts-tax-calculator", "Fees or dues of their business paid after the death? Is it taxed", "en")],  # round-71 closed-business-receipts-tax-calculator
+              ("closed-business-receipts-tax-calculator", "Fees or dues of their business paid after the death? Is it taxed", "en"),  # round-71 closed-business-receipts-tax-calculator
+              ("dead-proprietor-business-tax-duties", "Did they run a business? What to file, and the limit on what you pay", "en")],  # round-82 dead-proprietor-business-tax-duties
         assume="Assumes the person was resident in India, had no business income and no capital gains, and that the rent is "
                "for a let-out property with no home-loan interest. The full-year slabs, rebate and standard deduction are "
                "applied: the Act gives no rule for cutting them down for a part year. Nothing here is linked to the income tax portal.",

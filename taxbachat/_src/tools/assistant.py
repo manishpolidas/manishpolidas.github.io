@@ -3108,6 +3108,22 @@ Q("ngo-unspent-income", "filing", "Our trust could not spend 85% of its income t
   alt=["trust accumulation of income form 10", "form 109 accumulation", "form 9a deemed application", "ngo unspent income", "change purpose of accumulated income trust"],
   kw="trust ngo charity unspent accumulate 85% deemed application form 108 109 110 9a 10 341 342 set apart", s=["itd"], ck="2026-12-27")
 # ---- END round-82 donation-statement-and-certificate-desk, accumulate-unspent-ngo-income
+# ---- BEGIN round-82 dead-proprietor-business-tax-duties, closing-a-firm-tax-checklist (sections 302, 320 and 330 of the 2025 Act)
+Q("business-after-death", "business", "Someone in my family who ran a business has died. Do I have to pay their tax?",
+  "We are sorry for your loss. Their tax is paid from what they left, and you are not asked to cover more than that (section 302 of the Income-tax "
+  "Act, 2025, old 159). If you sell or give away something they left while tax is unpaid, you can be asked for tax up to its value. The legal heir "
+  "files their final return. Income you earn from the business afterwards usually goes in your own return.",
+  tl=["dead-proprietor-business-tax-duties", "tax-after-a-death", "who-signs-the-return"],
+  alt=["father died running a business tax", "legal heir liable for business tax", "taking over business after death", "proprietor died what to file"],
+  kw="proprietor died business legal heir liability estate limit takeover 159 302", s=["itd"], ck="2026-12-27")
+Q("closing-business", "business", "I am closing my business or firm. What do I tell the tax department?",
+  "Tell the Assessing Officer within fifteen days of stopping (section 320 of the Income-tax Act, 2025, old 176), and file the return for that year "
+  "as usual. When a firm closes, every partner stays liable for its unpaid tax, and any one of them can be asked for the whole amount (section "
+  "330, old 189).",
+  tl=["closing-a-firm-tax-checklist", "closed-business-receipts-tax-calculator", "business-asset-sale-calculator"],
+  alt=["notice of discontinuance of business", "dissolve partnership firm tax", "partner liability after firm closed", "shut down business income tax"],
+  kw="close closing shut business firm dissolve dissolution discontinue notice partners liable 176 189 320 330", s=["itd"], ck="2026-12-27")
+# ---- END round-82 dead-proprietor-business-tax-duties, closing-a-firm-tax-checklist
 
 def _curly(x):
     if isinstance(x, str):

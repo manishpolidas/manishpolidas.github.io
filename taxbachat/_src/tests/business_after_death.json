@@ -1,0 +1,18 @@
+{
+ "page": "dead-proprietor-business-tax-duties/",
+ "fn": "dead-proprietor-business-tax-duties",
+ "cases": [
+  {"name": "No date", "in": {"dod": ""}, "expect": {"empty": true, "emptySub": "~The rest can wait"}},
+  {"name": "Date only: the limit is what they left", "in": {"dod": "2026-09-15"}, "expect": {"n.y": 2026, "n.own": 0, "verdict": "~what they left"}},
+  {"name": "Owes 2.4 lakh, left 15 lakh: covered", "in": {"dod": "2026-09-15", "bz": "me", "prev": "yes", "aud": "no", "tds": "yes", "est": 1500000, "owe": 240000, "sold": 0}, "expect": {"n.cap": 240000, "n.short": 0, "n.own": 0, "n.rows": 3}},
+  {"name": "Owes 5 lakh, left 3 lakh: capped at 3 lakh, 2 lakh not asked of the heir", "in": {"dod": "2026-09-15", "est": 300000, "owe": 500000, "sold": 0}, "expect": {"n.cap": 300000, "n.short": 200000, "n.own": 0, "sub": "~does not ask you to cover it"}},
+  {"name": "Parted with 4 lakh, owes 2.4 lakh: personal limit is the tax", "in": {"dod": "2026-09-15", "est": 1500000, "owe": 240000, "sold": 400000}, "expect": {"n.own": 240000}},
+  {"name": "Parted with 1 lakh, owes 2.4 lakh: personal limit is the asset", "in": {"dod": "2026-09-15", "est": 1500000, "owe": 240000, "sold": 100000}, "expect": {"n.own": 100000, "sub": "~could be asked of you personally"}},
+  {"name": "Parted with more than was left", "in": {"dod": "2026-09-15", "est": 100000, "owe": 240000, "sold": 200000}, "expect": {"empty": true, "emptySub": "~Enter a value"}},
+  {"name": "31 March 2026 is tax year 2025-26", "in": {"dod": "2026-03-31"}, "expect": {"n.y": 2025}},
+  {"name": "1 April 2026 is tax year 2026-27", "in": {"dod": "2026-04-01"}, "expect": {"n.y": 2026}},
+  {"name": "Not a real date", "in": {"dod": "2026-02-31"}, "expect": {"empty": true, "emptySub": "~Check the date"}},
+  {"name": "Dates: no audit 31 August 2027, second-quarter TDS statement 31 October 2026", "eval": "(function(){var r=TB.calc['dead-proprietor-business-tax-duties']({dod:'2026-09-15',prev:'yes',aud:'no',tds:'yes',bz:'me'});var s=JSON.stringify(r.csv);return /31 August 2027/.test(s)&&/31 October 2026/.test(s)&&!/31 October 2027/.test(s)})()", "expect": true},
+  {"name": "Business stopped: closure step appears", "eval": "/fifteen days/.test(TB.calc['dead-proprietor-business-tax-duties']({dod:'2026-09-15',bz:'stop'}).html)", "expect": true}
+ ]
+}

@@ -80,7 +80,8 @@ def tools(ui):
         next=[("personal-loan-true-cost-calculator", "Compare a personal loan, with all its fees"),
               ("fd-break-or-loan-calculator", "Have an FD too? Break it or borrow on it"),
               ("debt-payoff-planner", "Several loans? See which to clear first"),
-              ("gold-tax-calculator", "Selling the gold instead? The tax on it")],
+              ("gold-tax-calculator", "Selling the gold instead? The tax on it"),
+              ("loan-prepayment-charge-checker", "Asked to pay for closing the loan early? Check it", "en")],  # round-89 loan-prepayment-charge-checker
         assume="The gold price stays where it is except in the “if gold falls” table. Payments are made on time. The lender’s own weighing, "
                "purity test and policy decide the real offer.",
         sections=[

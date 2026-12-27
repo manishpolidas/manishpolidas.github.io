@@ -104,6 +104,7 @@ def tools(ui):
         next=[("failed-transaction-compensation-calculator", "Payment failed but money was cut? What you are owed", "en"),
               ("tax-message-scam-checker", "Got a suspicious message? Check it", "en"),
               ("strange-entry-on-my-pan", "Someone used your PAN? What to do", "en"),
+              ("bank-debit-decoder", "A debit you can’t place? Find the likely reason", "en"),  # round-92
               ("cheque-bounce-timeline", "Given a cheque that bounced? The dates", "en"),
               ("autopay-mandate-checker", "Autopay took money without an OTP? Check it", "en"),  # round-91
               ("atm-and-balance-charge-checker", "Bank cut ATM or low balance charges? Check them", "en"),  # round-91

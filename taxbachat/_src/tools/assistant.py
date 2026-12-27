@@ -4170,6 +4170,14 @@ Q("education-loan-emi-after-course", "misc", "What will my education loan EMI be
   alt=["education loan emi after course", "student loan moratorium interest", "padhai ka loan emi kitna", "pay education loan interest during course", "study loan balance after course"],
   kw="education student study loan emi course moratorium interest repayment", s=["rbi"], ck="2026-12-27")
 # ---- END round-92 education-loan-emi-calculator
+# ---- BEGIN round-92 bank-debit-decoder (PIB and PFRDA pages read 27 December 2026)
+Q("odd-bank-debit", "misc", "Why was ₹436 or ₹20 deducted from my bank account?",
+  "₹436 is the yearly premium of PMJJBY, a government life cover, and ₹20 of PMSBY, an accident cover. So those are likely, but not certain: ask your bank. "
+  "Both need your consent, and you can ask the bank to stop them. If you never agreed, report it to the bank today.",
+  tl=["bank-debit-decoder", "autopay-mandate-checker", "online-fraud-money-back-checker"],
+  alt=["rs 436 deducted from account", "20 rupees deducted from bank", "unknown debit in bank account", "436 rupaye kyu kate", "stop pmjjby auto debit"],
+  kw="436 342 228 114 20 deducted debit bank account pmjjby pmsby apy unknown reason why", s=["pib"], ck="2026-12-27")
+# ---- END round-92 bank-debit-decoder
 
 def _curly(x):
     if isinstance(x, str):

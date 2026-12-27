@@ -174,33 +174,38 @@ def tools(ui):
     )
 
     # ------------------------------------------------------------------ exemption planner
+    # round-92 E32: what was sold and when come first; prop-exempt.js then lists the ways open, with last dates, in
+    # #exways and hides the fields that don't apply. Field names, defaults and results are as before.
     ex_form = (
-        ui.fs("Your gain",
+        ui.fs("What you sold, and when",
+              sel("asset", "What you sold", [
+                  ("house", "A residential house or flat"),
+                  ("land", "A plot, shop, office or other land or building"),
+                  ("agri", "Agricultural land"),
+                  ("other", "Shares, gold, a business asset or anything else")], pick="house")
+              + date("sdate", "Date you sold it", "Sets your deadlines")
+              + sel("owned", "Houses you own besides the new one", [("0", "None"), ("1", "One"), ("2", "Two or more")],
+                    "Section 54F (now 86) is closed if you own more than one house on the day of the sale", pick="0")
+              + '<div class="hint" id="exways" role="status"><p><b>Enter the sale date to see which ways are open to you, with last dates.</b></p></div>')
+        + ui.fs("Your gain",
               fld("gain", "Long-term capital gain", "From the sale. Use the property calculator or your own working", "50,00,000")
               + sel("rate", "How the gain is taxed", [
                   ("flat", "12.5%: property, gold, unlisted shares"),
                   ("idx", "20% with indexation: property bought before 23 July 2024"),
                   ("a", "12.5% over ₹1.25 lakh: listed shares and equity funds")], pick="flat")
-              + sel("asset", "What you sold", [
-                  ("house", "A residential house or flat"),
-                  ("land", "Land or a building that is not your home"),
-                  ("agri", "Agricultural land"),
-                  ("other", "Shares, gold, a business asset or anything else")], pick="house")
-              + date("sdate", "Date you sold it", "Sets your deadlines")
               + fld("net", "Net sale price", "The price less the cost of selling. Section 54F works on this, not on the gain"))
         + ui.fs("What you plan to put in",
                 fld("newhouse", "A house you bought or will buy or build", "Its full cost. Sections 54 and 54F", "30,00,000")
                 + fld("cgas", "Deposit in a Capital Gains Account", "Money you haven’t spent by the return’s due date. Counts for the house or farmland, not bonds")
                 + fld("bonds", "54EC bonds", "Bought within 6 months. Land and buildings only. Up to ₹50 lakh")
-                + fld("newagri", "Farmland you bought or will buy", "Section 54B"))
-        + ui.fs("Conditions",
-                sel("owned", "Houses you own besides the new one", [("0", "None"), ("1", "One"), ("2", "Two or more")],
-                    "Section 54F is closed if you own more than one house on the day of the sale", pick="0")
+                + fld("newagri", "Farmland you bought or will buy", "Section 54B")
                 + chk("two", "I will buy two houses, and my gain is ₹2 crore or less", "Section 54 allows it once in a lifetime"))
         + _person(ui))
     ex = dict(
         slug="capital-gains-exemption-calculator",
-        next=[("property-capital-gains-calculator", "Work out the gain on a property"), ("gold-tax-calculator", "Work out the gain on gold"), ("advance-tax-calculator", "Advance tax on what stays taxable"),
+        next=[("property-capital-gains-calculator", "Work out the gain on a property"),
+              ("reinvestment-deadline-tracker", "Put your last dates in a calendar"),  # round-92 E32
+              ("gold-tax-calculator", "Work out the gain on gold"), ("advance-tax-calculator", "Advance tax on what stays taxable"),
               ("co-owned-property-sale-splitter", "Sold with co-owners? Each owner’s own exemption", "en"),  # round-65 co-owned-property-sale-splitter
               ("tenancy-surrender-compensation-calculator", "Paid to give up a tenancy (pagdi)? The gain first", "en"),  # round-65 tenancy-surrender-compensation-calculator
               # ---- BEGIN round-76 cgas-unused-balance-tax, reinvestment-clawback-checker
@@ -215,8 +220,8 @@ def tools(ui):
                   "rec bonds", "pfc", "sale of property", "82", "85", "86"],
         h1="Capital gains exemption calculator",
         lede="Put a long-term gain into a house, bonds or farmland within the time allowed and some or all of it escapes tax. "
-             "Enter the gain and what you plan to invest: you see how much is exempt, the tax left, how much it takes to "
-             "exempt it all, and your deadlines.",
+             "Say what you sold and when to see the ways open to you, with last dates. Then enter the gain and what you plan to "
+             "invest: you see how much is exempt, the tax left, and how much it takes to exempt it all.",
         form=ex_form,
         script="t/prop-exempt.js",
         scripts=["t/cii.js", "t/prop-lib.js"],

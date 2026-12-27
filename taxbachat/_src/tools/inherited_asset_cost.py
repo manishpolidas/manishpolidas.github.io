@@ -151,6 +151,7 @@ def tools(ui):
         out_title="Your cost and holding period",
         related=["inherited-property", "long-term-holding-periods", "gifts-from-relatives"],
         next=[("property-capital-gains-calculator", "Work out the gain and tax on a property"),
+              ("is-this-transfer-taxable", "Passing it on? Check if the transfer is taxed", "en"),  # round-77 is-this-transfer-taxable
               ("gift-tax-calculator", "Was the gift itself taxed?"),
               ("tax-after-a-death", "The final return of someone who died"),
               ("capital-gain-type-finder", "Is my gain short-term or long-term?"),

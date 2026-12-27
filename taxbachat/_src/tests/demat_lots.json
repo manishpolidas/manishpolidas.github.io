@@ -1,0 +1,22 @@
+{
+ "page": "demat-fifo-lot-picker/",
+ "fn": "demat-fifo-lot-picker",
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Example: 30 x 600 = 18,000 long (free), 20 x 400 = 8,000 short x 20.8% = 1,664; all long from 6 March 2027", "in": {"bd_1": "2025-01-10", "qt_1": 30, "bp_1": 900, "bd_2": "2026-03-05", "qt_2": 40, "bp_2": 1100, "bd_3": "2026-09-01", "qt_3": 30, "bp_3": 1000, "sq": 50, "sp": 1500, "sd": "2026-12-28", "inc": 2000000},
+   "expect": {"n.lt": 18000, "n.st": 8000, "n.tax": 1664, "n.lq": 30, "n.sq": 20, "n.wait": 0, "n.free": 30, "n.next": "2027-03-06"}},
+  {"name": "Same lots typed in another order, 500 of charges shared 300 and 200: 17,700 and 7,800 x 20.8% = 1,622", "in": {"bd_1": "2026-09-01", "qt_1": 30, "bp_1": 1000, "bd_2": "2026-03-05", "qt_2": 40, "bp_2": 1100, "bd_3": "2025-01-10", "qt_3": 30, "bp_3": 900, "sq": 50, "sp": 1500, "sc": 500, "sd": "2026-12-28", "inc": 2000000},
+   "expect": {"n.lt": 17700, "n.st": 7800, "n.tax": 1622}},
+  {"name": "On the anniversary: still short, 1,00,000 x 20.8%", "in": {"bd_1": "2025-12-28", "qt_1": 100, "bp_1": 1000, "sq": 100, "sp": 2000, "sd": "2026-12-28", "inc": 2000000}, "expect": {"n.st": 100000, "n.tax": 20800, "n.free": 0, "n.wait": 0}},
+  {"name": "The day after: long, inside the free amount", "in": {"bd_1": "2025-12-28", "qt_1": 100, "bp_1": 1000, "sq": 100, "sp": 2000, "sd": "2026-12-29", "inc": 2000000}, "expect": {"n.lt": 100000, "n.tax": 0, "n.wait": -1}},
+  {"name": "Long gain 2,00,000: 75,000 x 13% = 9,750", "in": {"bd_1": "2024-01-01", "qt_1": 1000, "bp_1": 100, "sq": 1000, "sp": 300, "sd": "2026-12-28", "inc": 2000000}, "expect": {"n.lt": 200000, "n.tax": 9750}},
+  {"name": "Unlisted, 24 months to the day: slab 25% + cess = 26,000; long 12.5% + cess = 13,000 from the next day", "in": {"ty": "unlisted", "bd_1": "2024-12-28", "qt_1": 100, "bp_1": 1000, "sq": 100, "sp": 2000, "sd": "2026-12-28", "inc": 2000000}, "expect": {"n.tax": 26000, "n.wait": 13000}},
+  {"name": "Bought 2017 at 100, 250 on 31 January 2018, sold at 600: 100 x 350", "in": {"bd_1": "2017-05-01", "qt_1": 100, "bp_1": 100, "fm_1": 250, "sq": 100, "sp": 600, "sd": "2026-12-28", "inc": 2000000}, "expect": {"n.lt": 35000}},
+  {"name": "Demat B: same sale from A is short, 50 x 1,000 x 20.8% = 10,400; from B long and free", "in": {"bd_1": "2026-06-01", "qt_1": 50, "bp_1": 1000, "bd_2": "2020-01-01", "qt_2": 50, "bp_2": 1000, "ac_2": "B", "sq": 50, "sp": 2000, "sd": "2026-12-28", "inc": 2000000}, "expect": {"n.tax": 10400, "n.taxB": 0, "n.lots": 1}},
+  {"name": "Bonus shares at no cost, long", "in": {"bd_1": "2025-02-01", "qt_1": 10, "bp_1": 0, "sq": 10, "sp": 500, "sd": "2026-12-28", "inc": 2000000}, "expect": {"n.lt": 5000, "n.tax": 0}},
+  {"name": "A loss adds no tax", "in": {"bd_1": "2026-06-01", "qt_1": 10, "bp_1": 500, "sq": 10, "sp": 300, "sd": "2026-12-28", "inc": 2000000}, "expect": {"n.gain": -2000, "n.tax": 0}},
+  {"name": "Turns long-term in the next tax year: no waiting figure", "in": {"bd_1": "2026-06-01", "qt_1": 10, "bp_1": 500, "sq": 10, "sp": 900, "sd": "2026-12-28", "inc": 2000000}, "expect": {"n.wait": -1}},
+  {"name": "More than held", "in": {"bd_1": "2026-06-01", "qt_1": 10, "bp_1": 500, "sq": 11, "sp": 900, "sd": "2026-12-28"}, "expect": {"empty": true, "emptySub": "~10 shares"}},
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true}}
+ ]
+}

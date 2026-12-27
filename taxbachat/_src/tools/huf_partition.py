@@ -165,6 +165,7 @@ def tools(ui):
         out_title="Your partition",
         related=["transfers-that-are-not-taxed", "huf-as-a-separate-taxpayer", "inherited-property"],
         next=[("inherited-gifted-asset-cost-finder", "Walk an inherited HUF asset back to the last owner who bought it"),
+              ("is-this-transfer-taxable", "Gifting or swapping an asset instead? Is it taxed?", "en"),  # round-77 is-this-transfer-taxable
               ("huf-tax-calculator", "The HUF’s own tax for the year of the partition"),
               ("whose-income-is-it-clubbing-checker", "Property you put into the HUF: whose income after the partition?"),
               ("gift-tax-calculator", "Is a gift to or from the HUF taxed?"),

@@ -3029,6 +3029,22 @@ Q("tribunal-ready", "filing", "I lost my first tax appeal. Can I go to the Tribu
   alt=["lost first appeal", "cross objection itat", "department appealed to itat", "appeal against cit appeals order"],
   kw="tribunal itat second appeal cross objections form 115 116 36 36a 362 253 lost first appeal", s=["itd"], ck="2026-12-27")
 # ---- END round-81 reopening-show-cause-reply, tribunal-appeal-readiness
+# ---- BEGIN round-81 authorised-representative-chooser, who-signs-the-return (sections 265 and 515 of the 2025 Act; rule 168)
+Q("tax-hearing-representative", "filing", "Can someone else attend my income tax hearing for me?",
+  "Usually yes. You can authorise, in writing, a relative, a regular employee, a lawyer, a chartered accountant in practice or a few others "
+  "(section 515 of the Income-tax Act, 2025, old 288). You must go yourself if you are called to be examined on oath. Some people are barred, "
+  "such as someone convicted of fraud in the last ten years.",
+  tl=["authorised-representative-chooser", "scrutiny-notice-first-response", "notice-served-date-and-reply-clock"],
+  alt=["who can represent me before income tax officer", "authorisation letter for tax hearing", "authorised representative income tax", "cannot attend tax hearing"],
+  kw="authorised representative hearing attend appear lawyer relative authorisation letter 288 515", s=["itd"], ck="2026-12-27")
+Q("who-signs-return", "filing", "Who can sign an income tax return if the owner cannot?",
+  "For a person, a guardian signs if they are mentally unable, or someone with a valid power of attorney if they cannot sign for another reason. "
+  "For a Hindu undivided family it is the karta, for a firm the managing partner, and for a company the managing director, each with a "
+  "stand-in named in the law (section 265 of the Income-tax Act, 2025, old 140).",
+  tl=["who-signs-the-return", "tax-after-a-death", "which-itr-form"],
+  alt=["who can verify the return", "sign tax return for someone abroad", "power of attorney to sign itr", "managing partner cannot sign return"],
+  kw="sign verify return karta partner director guardian power of attorney abroad ill 140 265", s=["itd"], ck="2026-12-27")
+# ---- END round-81 authorised-representative-chooser, who-signs-the-return
 
 def _curly(x):
     if isinstance(x, str):

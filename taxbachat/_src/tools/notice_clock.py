@@ -61,6 +61,7 @@ def tools(ui):
         out_title="Your reply clock",
         next=[("scrutiny-notice-first-response", "Scrutiny or inquiry notice? Papers and a draft reply", "en"),
               ("reopening-show-cause-reply", "Show-cause before reopening a year? Check it and draft a reply", "en"),  # round-81 reopening-show-cause-reply
+              ("authorised-representative-chooser", "Cannot attend? Who may go for you", "en"),  # round-81 authorised-representative-chooser
               ("notice-explainer", "What the notice means"),
               ("tax-message-scam-checker", "Not sure it is genuine? Check the message", "en"),
               ("survey-at-business-premises-guide", "Officers at your shop or office? What the Act says", "en"),  # round-81 survey-at-business-premises-guide

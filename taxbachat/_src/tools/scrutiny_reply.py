@@ -75,6 +75,7 @@ def tools(ui):
         out_title="Your first response",
         next=[("notice-served-date-and-reply-clock", "Not sure when it was served? Work out the dates", "en"),
               ("reopening-show-cause-reply", "Show-cause before reopening? Check it and draft a reply", "en"),  # round-81 reopening-show-cause-reply
+              ("authorised-representative-chooser", "Cannot attend? Who may go for you, with a draft authorisation", "en"),  # round-81 authorised-representative-chooser
               ("ca-handoff-pack", "Pack your papers for a chartered accountant"),
               ("compliance-penalty-finder", "The penalty for not replying"),
               ("tax-time-limits-checker", "Time limits for other notices")],

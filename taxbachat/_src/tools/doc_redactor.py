@@ -93,7 +93,9 @@ def tools(ui):
         ],
         next=[("family-emergency-tax-file", "Family emergency tax file: where everything is kept"),
               ("documents-checklist", "Documents checklist for filing your return"),
-              ("tax-message-scam-checker", "Got a message asking for your documents? Check it")],
+              ("tax-message-scam-checker", "Got a message asking for your documents? Check it"),
+              ("proof-file-shrinker", "Shrink proof photos into one small PDF"),  # round-68 proof-file-shrinker
+              ("my-saved-data", "My saved data: see and erase what this browser keeps")],  # round-68 my-saved-data
         sources=SRC, verified=VERIFIED,
     )
     return [t]

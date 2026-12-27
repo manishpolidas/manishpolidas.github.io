@@ -1,0 +1,20 @@
+{
+ "page": "proof-file-shrinker/",
+ "fn": "proof-file-shrinker",
+ "tol": 0,
+ "cases": [
+  {"name": "No photos -> empty", "in": {"sizes": "", "pdfb": "0", "onepdf": true}, "expect": {"empty": true}},
+  {"name": "Two photos into one PDF under a 500 KB limit",
+   "in": {"sizes": "2048000:204800;1024000:102400", "pdfb": "308224", "onepdf": true, "target": 500},
+   "expect": {"n.pages": 2, "n.orig": 3072000, "n.out": 308224, "n.cut": 90, "n.fits": 1}},
+  {"name": "Same PDF over a 300 KB limit",
+   "in": {"sizes": "2048000:204800;1024000:102400", "pdfb": "308224", "onepdf": true, "target": 300},
+   "expect": {"n.fits": 0}},
+  {"name": "Exactly at the limit fits",
+   "in": {"sizes": "1048576:307200", "pdfb": "307200", "onepdf": true, "target": 300},
+   "expect": {"n.fits": 1, "n.pages": 1}},
+  {"name": "Separate JPEGs: total of the pages, no limit",
+   "in": {"sizes": "400000:100000;400000:100000;200000:50000", "pdfb": "0", "onepdf": false, "target": 0},
+   "expect": {"n.pages": 3, "n.out": 250000, "n.cut": 75, "n.fits": -1}}
+ ]
+}

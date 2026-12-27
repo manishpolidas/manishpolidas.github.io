@@ -1,0 +1,12 @@
+{
+ "page": "my-saved-data/",
+ "fn": "my-saved-data",
+ "tol": 0,
+ "cases": [
+  {"name": "Nothing saved -> empty", "in": {"snap": "[]"}, "expect": {"empty": true}},
+  {"name": "Other sites' keys are not counted", "in": {"snap": "[[\"theme\",10],[\"xtb-a\",5]]"}, "expect": {"empty": true}},
+  {"name": "Three items, one calculator, sizes added",
+   "in": {"snap": "[[\"tb-profile\",300],[\"tb-t-hra-calculator\",200],[\"tb-t-index\",40],[\"other\",999]]"},
+   "expect": {"n.items": 3, "n.calcs": 1, "n.chars": 540}}
+ ]
+}

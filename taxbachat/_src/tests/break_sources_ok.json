@@ -9,9 +9,6 @@
  "tool:elss-calculator": {
   "dup": "Two titles both link the Income Tax Department home page; each needs a deep link (the capital gains page and the Finance Act page)."
  },
- "tool:full-and-final-settlement-calculator": {
-  "dup": "Code on Wages and Code on Social Security both link the India Code home page; each needs its own India Code act link."
- },
  "tool:gst-itc-calculator": {
   "dup": "CGST rules 42-43 and rule 88A both link the CBIC home page; each needs its taxinformation.cbic.gov.in rule page."
  },

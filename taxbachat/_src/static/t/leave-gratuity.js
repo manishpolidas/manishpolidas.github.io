@@ -2,6 +2,23 @@
 (function () {
   var T = TB.T, LV = TB.leave, CEIL = LV.CAP.gratuity;
 
+  // ---- BEGIN round-88 gratuity-calculator (pro rata)
+  // Code on Social Security, 2020, section 53: no five-year wait when a fixed term expires or on death (1), and "the employer
+  // shall pay gratuity on pro rata basis" (2). How to count part years is this site's reading: years, months and days served.
+  // English on every language page. o: how, s (service), wages (after the 50% rule), shown (the page's own amount).
+  function proRata(o) {
+    var yrs = LV.decimal(o.s), full = o.wages * 15 / 26 * yrs, amt = Math.round(Math.min(full, CEIL)), fixed = o.how === "fixed", under = o.s.y < 1;
+    var p = [(fixed ? "The Code on Social Security, 2020 says gratuity for a fixed-term contract is paid “on pro rata basis”: in step with the time you worked." :
+      "If the employee died, the Code on Social Security, 2020 says gratuity is paid “on pro rata basis”: in step with the time worked. For disablement it does not say this.") +
+      " Counting " + LV.words(o.s) + " exactly: " + T.money(o.wages) + " × 15 ÷ 26 × " + yrs.toFixed(2) + " years = " + T.money(full) + (full > CEIL ? ", held to the " + T.money(CEIL) + " ceiling" : "") + "."];
+    if (Math.abs(amt - o.shown) > 1) p.push("The main result on this page shows " + T.money(o.shown) + ", because it counts whole years only.");
+    if (fixed && under) p.push("<b>Less than one year is not settled.</b> Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.");
+    if (fixed) p.push("This is for a written contract that ran to its end date. If you resigned early, the five-year wait may still apply.");
+    p.push("The Code does not spell out how to count part of a year, so treat this as an estimate. The tax shown on this page is on the main result, not on this figure.");
+    return { amt: amt, html: '<div lang="en-IN"><h3>By exact time served: about ' + T.money(amt) + "</h3><ul class=\"bullets\">" + p.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>" };
+  }
+  // ---- END round-88 gratuity-calculator
+
   TB.tool({
     calc: function (v) {
       if (v.how === "working") {
@@ -98,14 +115,15 @@
         ". The tax-free part still counts basic and DA only (" + T.money(basicDa) + "), so " + T.money(Math.max(0, legal - taxFormula)) + " of the gratuity is taxable.";
       else if (sector === "cov" && legal > CEIL) hint = "<b>Ceiling.</b> The formula gives " + T.money(legal) + ", but gratuity under the law is limited to ₹20 lakh. Anything your employer pays above that is by choice, and taxed.";
       else if (how === "fixed" && eligible) hint = "<b>Fixed-term contract.</b> Under the Code on Social Security gratuity is due after one year, in proportion to your service.";
+      var pr = sector === "cov" && (how === "fixed" || how === "death") ? proRata({ how: how, s: s, wages: wages, shown: Math.round(due) }) : null; // round-88
       return {
-        verdict: verdict, sub: sub,
+        verdict: verdict, sub: sub, html: pr ? pr.html : "",
         rows: [["Gratuity paid", recv], ["Tax-free", exempt], ["Taxable", taxable], ["Extra tax this year", tx.tax],
           ["You keep", recv - tx.tax]],
         hint: hint, work: work,
         notes: ["The tax is the difference in your 2026-27 tax with and without the taxable part, at " + (v.regime === "old" ? "old" : "new") + " regime rates. Your employer may deduct TDS differently."],
         n: { gratuity: Math.round(recv), legal: Math.round(capped), exempt: Math.round(exempt), taxable: Math.round(taxable), tax: tx.tax,
-          years: yrsC, yearsRounded: yrsR, wages: Math.round(wages), eligible: eligible ? 1 : 0, taxFormula: Math.round(taxFormula) },
+          years: yrsC, yearsRounded: yrsR, wages: Math.round(wages), eligible: eligible ? 1 : 0, taxFormula: Math.round(taxFormula), proRata: pr ? pr.amt : 0 },
         share: "My gratuity works out at " + T.money(recv) + ", of which " + T.money(exempt) + " is tax-free."
       };
     }

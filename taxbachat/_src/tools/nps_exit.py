@@ -88,7 +88,11 @@ def tools(ui):
         related=["nps-lump-sum-at-60", "nps-paid-to-nominee-on-death", "nps-partial-withdrawal"],
         next=[("nps-calculator", "Still saving? NPS deduction and your pot"),
               ("employer-pf-nps-excess-calculator", "Employer PF and NPS above the yearly limit: the taxed excess", "en"),
-              ("senior-citizen-tax-calculator", "Retired? Tax on your pension and interest")],
+              ("senior-citizen-tax-calculator", "Retired? Tax on your pension and interest"),
+              # ---- BEGIN round-75 ups-retirement-payout-checker, nps-partial-withdrawal-tax-checker
+              ("ups-retirement-payout-checker", "Retiring under the Unified Pension Scheme? The full working", "en"),
+              ("nps-partial-withdrawal-tax-checker", "More than one partial withdrawal? Track the 25% limit", "en")],
+              # ---- END round-75 ups-retirement-payout-checker, nps-partial-withdrawal-tax-checker
         assume=f"Tax year {ui.TAX_YEAR}, a resident individual. The cash and annuity split is what you enter; PFRDA's "
                "rules decide what you may take. The tax is at your own slab with surcharge and cess, worked out with "
                "the site's tax engine.",

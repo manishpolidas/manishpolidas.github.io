@@ -2130,6 +2130,12 @@ GUIDE_CALC.update({
     "medical-bills-of-an-uninsured-senior": ("health-deduction-proof-checker", "whether a senior's medical bills count"),
 })
 # ---- END round-74 health-deduction-proof-checker
+# ---- BEGIN round-75 ups-retirement-payout-checker, nps-partial-withdrawal-tax-checker (Schedule II Sl. Nos. 15, 16; Schedule III Sl. No. 4, old 10(12B))
+GUIDE_CALC.update({
+    "unified-pension-scheme-lump-sums": ("ups-retirement-payout-checker", "your UPS lump sum, tax-free corpus and payout"),
+    "nps-partial-withdrawal": ("nps-partial-withdrawal-tax-checker", "how much of the 25% limit is left"),
+})
+# ---- END round-75 ups-retirement-payout-checker, nps-partial-withdrawal-tax-checker
 
 
 def guide_calc(b):

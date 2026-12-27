@@ -104,7 +104,8 @@ def tools(ui):
                 ("Is my data sent anywhere?", "No. The sums run in your browser; nothing is uploaded."),
             ])),
         ],
-        next=[("income-tax-calculator", "Income tax calculator"), ("advance-tax-calculator", "Advance tax calculator")],
+        next=[("income-tax-calculator", "Income tax calculator"), ("advance-tax-calculator", "Advance tax calculator"),
+              ("development-deposit-deduction-calculator", "Tea, coffee or rubber deposit with NABARD: the deduction", "en")],  # round-72 development-deposit-deduction-calculator
         sources=[FA26, ACT, ITD],
         verified=VERIFIED,
     )]

@@ -1,0 +1,26 @@
+{
+ "page": "development-deposit-deduction-calculator/",
+ "fn": "development-deposit-deduction-calculator",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the business profit"}},
+  {"name": "Example: tea, profit 20,00,000, deposit 10,00,000; cap 40% = 8,00,000. Old regime: tax on 12,00,000 = (12,500 + 1,00,000 + 60,000) x 1.04 = 1,79,400; on 20,00,000 = 4,12,500 x 1.04 = 4,29,000; saved 2,49,600",
+   "in": {"sch": "ix", "ent": "ind", "profit": "2000000", "dep": "1000000", "intime": "yes", "audit": "yes"},
+   "expect": {"n.ded": 800000, "n.limit": 800000, "n.biz": 1200000, "n.taxWith": 179400, "n.taxWithout": 429000, "n.saved": 249600, "notes": "~more than the cap"}},
+  {"name": "Deposit 5,00,000 under the cap: all of it", "in": {"sch": "ix", "ent": "ind", "profit": "2000000", "dep": "500000"}, "expect": {"n.ded": 500000}},
+  {"name": "New regime: no deduction", "in": {"sch": "ix", "ent": "new", "profit": "2000000", "dep": "500000"}, "expect": {"n.ded": 0, "notes": "~section 202(2)(a)"}},
+  {"name": "Section 200 company: no deduction", "in": {"sch": "ix", "ent": "co200", "profit": "2000000", "dep": "500000"}, "expect": {"n.ded": 0, "notes": "~section 205(1)"}},
+  {"name": "Not audited: no deduction", "in": {"sch": "ix", "ent": "ind", "profit": "2000000", "dep": "500000", "audit": "no"}, "expect": {"n.ded": 0, "notes": "~audited"}},
+  {"name": "Deposited late: no deduction", "in": {"sch": "ix", "ent": "ind", "profit": "2000000", "dep": "500000", "intime": "no"}, "expect": {"n.ded": 0, "notes": "~six months"}},
+  {"name": "Site restoration, firm: profit 1,00,00,000, deposit 15,00,000 + interest 1,00,000 = 16,00,000 under the 20% cap of 20,00,000. Tax on 84,00,000 = 25,20,000 x 1.04 = 26,20,800; on 1,00,00,000 = 31,20,000; saved 4,99,200",
+   "in": {"sch": "x", "ent": "firm", "profit": "10000000", "dep": "1500000", "intr": "100000"},
+   "expect": {"n.ded": 1600000, "n.limit": 2000000, "n.taxWith": 2620800, "n.taxWithout": 3120000, "n.saved": 499200}},
+  {"name": "Company: profit 50,00,000, deposit 30,00,000, cap 20,00,000; tax 7,80,000 against 13,00,000",
+   "in": {"sch": "ix", "ent": "co", "profit": "5000000", "dep": "3000000"}, "expect": {"n.ded": 2000000, "n.taxWith": 780000, "n.saved": 520000, "notes": "~MAT calculator"}},
+  {"name": "Tea: closed the business, 3,00,000 withdrawn, no profit: taxed in full", "in": {"sch": "ix", "ent": "ind", "wclose": "300000"}, "expect": {"n.ded": 0, "n.deemed": 300000, "n.biz": 300000}},
+  {"name": "Site restoration closure: 10,00,000 less 4,00,000 production share = 6,00,000", "in": {"sch": "x", "ent": "co", "wclose": "1000000", "share": "400000"}, "expect": {"n.deemed": 600000}},
+  {"name": "Released and not used 2,00,000 plus barred items 1,00,000", "in": {"sch": "ix", "ent": "ind", "wart": "100000", "wunused": "200000"}, "expect": {"n.deemed": 300000}},
+  {"name": "Asset sold within 8 years: 2,00,000 back; to the Government: nil",
+   "in": {"sch": "ix", "ent": "ind", "asset": "200000"}, "expect": {"n.deemed": 200000}},
+  {"name": "Asset sold to the Government: nil", "in": {"sch": "ix", "ent": "ind", "asset": "200000", "toGov": "yes"}, "expect": {"n.deemed": 0}}
+ ]
+}

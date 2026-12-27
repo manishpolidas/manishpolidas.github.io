@@ -2061,6 +2061,13 @@ GUIDE_CALC.update({
     "unabsorbed-depreciation-carries-forward": ("depreciation-block-calculator", "your depreciation block by block"),
 })
 # ---- END seo-fix round-70 guide buttons
+# ---- BEGIN round-72 development-deposit-deduction-calculator (section 48 and Schedule IX, old 33AB: the calculator works out the deposit deduction)
+GUIDE_CALC_SKIP.pop("tea-coffee-and-rubber-development-account", None)
+GUIDE_RELATED.pop("tea-coffee-and-rubber-development-account", None)
+GUIDE_CALC.update({
+    "tea-coffee-and-rubber-development-account": ("development-deposit-deduction-calculator", "your deposit deduction and the tax it saves"),
+})
+# ---- END round-72 development-deposit-deduction-calculator
 
 
 def guide_calc(b):

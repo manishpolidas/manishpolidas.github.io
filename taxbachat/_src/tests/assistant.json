@@ -1942,6 +1942,8 @@
   {"name": "Round-93 loan-recovery-agent-checker: Reach", "eval": "TLR(\"recovery agent calling at night\",\"recovery-agent-night\",\"loan-recovery-agent-checker\")"},
   {"name": "Round-93 bank-mis-selling-refund: Reach", "eval": "TLR(\"bank forced insurance with loan\",\"bank-forced-insurance\",\"bank-mis-selling-refund\")"},
   {"name": "Round-92 two Form 16s: Reach", "eval": "TLR(\"two form 16s, will I have to pay more\",\"two-employers\",\"two-employers-tax-calculator\")"},
-  {"name": "Round-92 low March salary: Reach", "eval": "TLR(\"why is my march salary so less\",\"tds-rest\",\"tds-rest-of-year-calculator\")"}
+  {"name": "Round-92 low March salary: Reach", "eval": "TLR(\"why is my march salary so less\",\"tds-rest\",\"tds-rest-of-year-calculator\")"},
+  {"name": "Round-93 april-new-tax-year-checklist: Reach", "eval": "TLR(\"what to do on 1 april 2027\",\"new-tax-year-april\",\"april-new-tax-year-checklist\")"},
+  {"name": "Round-93 inoperative-account-reactivation: Reach", "eval": "TLR(\"bank account frozen not used\",\"inactive-bank-account\",\"inoperative-account-reactivation\")"}
  ]
 }

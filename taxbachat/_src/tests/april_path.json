@@ -1,0 +1,207 @@
+{
+ "page": "april-new-tax-year-checklist/",
+ "fn": "april-new-tax-year-checklist",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~planning from"
+   }
+  },
+  {
+   "name": "Before July 2026: old-form year, not covered",
+   "in": {
+    "start": "2026-06-30",
+    "work": "sal"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~1 July 2026"
+   }
+  },
+  {
+   "name": "1 July 2026 plans for 1 April 2027",
+   "in": {
+    "start": "2026-07-01",
+    "work": "sal",
+    "age": "u60"
+   },
+   "expect": {
+    "n.ny": "2027-04-01"
+   }
+  },
+  {
+   "name": "Example: salaried with claims, before the Budget",
+   "in": {
+    "start": "2026-12-27",
+    "work": "sal",
+    "age": "u60",
+    "claim": true
+   },
+   "expect": {
+    "n.ny": "2027-04-01",
+    "n.ids": "budget,old,regime,f124,f122,ppf,slip,adv,f130,ret",
+    "n.ret": "2027-07-31",
+    "sub": "~not known until the Budget",
+    "hint": "",
+    "n.dates": "budget:,old:2027-03-31,regime:2027-04-01,f124:2027-04-01,f122:2027-04-01,ppf:2027-04-05,slip:2027-04-30,adv:2027-06-15,f130:,ret:2027-07-31"
+   }
+  },
+  {
+   "name": "Pensioner of 75, nil tax: Forms 121 and 125, no advance tax step, no Form 124",
+   "in": {
+    "start": "2026-12-27",
+    "work": "pen",
+    "age": "75",
+    "nil": true,
+    "claim": true
+   },
+   "expect": {
+    "n.ids": "budget,old,regime,f122,f121,f125,ppf,slip,f130,ret",
+    "html": "~your pension bank"
+   }
+  },
+  {
+   "name": "Pensioner of 60 to 74: no Form 125",
+   "in": {
+    "start": "2026-12-27",
+    "work": "pen",
+    "age": "60"
+   },
+   "expect": {
+    "n.ids": "budget,old,regime,f122,ppf,slip,f130,ret"
+   }
+  },
+  {
+   "name": "Business with exports: LUT, GST list, return by 31 August",
+   "in": {
+    "start": "2026-12-27",
+    "work": "biz",
+    "age": "60",
+    "exp": true
+   },
+   "expect": {
+    "n.ids": "budget,old,gst,bizreg,lut,ppf,adv,ret",
+    "n.ret": "2027-08-31"
+   }
+  },
+  {
+   "name": "Salary and business",
+   "in": {
+    "start": "2026-12-27",
+    "work": "both",
+    "age": "u60"
+   },
+   "expect": {
+    "n.ids": "budget,old,gst,regime,f122,bizreg,ppf,slip,adv,f130,ret",
+    "n.ret": "2027-08-31"
+   }
+  },
+  {
+   "name": "Interest only, senior, nil",
+   "in": {
+    "start": "2026-12-27",
+    "work": "oth",
+    "age": "60",
+    "nil": true
+   },
+   "expect": {
+    "n.ids": "budget,old,f121,ppf,ret"
+   }
+  },
+  {
+   "name": "31 January: before the Budget",
+   "in": {
+    "start": "2027-01-31",
+    "work": "sal",
+    "age": "u60"
+   },
+   "expect": {
+    "sub": "~not known until"
+   }
+  },
+  {
+   "name": "1 February: check the Budget",
+   "in": {
+    "start": "2027-02-01",
+    "work": "sal",
+    "age": "u60"
+   },
+   "expect": {
+    "sub": "~Check what the February Budget changed"
+   }
+  },
+  {
+   "name": "31 March still shows the old year list",
+   "in": {
+    "start": "2027-03-31",
+    "work": "sal",
+    "age": "u60"
+   },
+   "expect": {
+    "n.ids": "budget,old,regime,f122,ppf,slip,adv,f130,ret"
+   }
+  },
+  {
+   "name": "1 April: started, old list gone",
+   "in": {
+    "start": "2027-04-01",
+    "work": "sal",
+    "age": "u60"
+   },
+   "expect": {
+    "verdict": "~has started",
+    "n.ids": "budget,regime,f122,ppf,slip,adv,f130,ret"
+   }
+  },
+  {
+   "name": "30 June 2027 still means April 2027",
+   "in": {
+    "start": "2027-06-30",
+    "work": "sal",
+    "age": "u60"
+   },
+   "expect": {
+    "n.ny": "2027-04-01"
+   }
+  },
+  {
+   "name": "1 July 2027 moves on to April 2028; that return date is not in the calendar",
+   "in": {
+    "start": "2027-07-01",
+    "work": "sal",
+    "age": "u60"
+   },
+   "expect": {
+    "n.ny": "2028-04-01",
+    "n.ret": "",
+    "hint": "~far ahead"
+   }
+  },
+  {
+   "name": "Seen on 2 August 2027: the late-return date",
+   "in": {
+    "start": "2027-06-30",
+    "work": "sal",
+    "age": "u60"
+   },
+   "expect": {
+    "html": "~late return"
+   },
+   "today": "2027-08-02"
+  },
+  {
+   "name": "Too far ahead",
+   "in": {
+    "start": "2050-01-01",
+    "work": "sal"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

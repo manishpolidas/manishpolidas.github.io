@@ -1,0 +1,225 @@
+{
+ "page": "inoperative-account-reactivation/",
+ "fn": "inoperative-account-reactivation",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date"
+   }
+  },
+  {
+   "name": "After today",
+   "in": {
+    "last": "2026-12-28"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~after today"
+   }
+  },
+  {
+   "name": "Example: 10 Jun 2023 + 2y; Mon 21 Dec + 3 working days = Thu 24; 500 + 100",
+   "in": {
+    "last": "2023-06-10",
+    "typ": "sav",
+    "said": "inop",
+    "asked": "2026-12-21",
+    "pen": 500,
+    "fee": 100
+   },
+   "expect": {
+    "n.state": "inactive",
+    "n.off": "2025-06-10",
+    "n.unc": "2033-06-10",
+    "n.due": "2026-12-24",
+    "n.late": 1,
+    "n.back": 600,
+    "verdict": "~11 Jun 2025"
+   }
+  },
+  {
+   "name": "Exactly two years today: not over two years",
+   "in": {
+    "last": "2024-12-27"
+   },
+   "expect": {
+    "n.state": "active",
+    "n.off": "2026-12-27",
+    "n.events": 1
+   }
+  },
+  {
+   "name": "One day over two years",
+   "in": {
+    "last": "2024-12-26"
+   },
+   "expect": {
+    "n.state": "inactive"
+   }
+  },
+  {
+   "name": "29 February 2024 + 2 years = 28 February 2026",
+   "in": {
+    "last": "2024-02-29"
+   },
+   "expect": {
+    "n.state": "inactive",
+    "n.off": "2026-02-28"
+   }
+  },
+  {
+   "name": "Exactly ten years today: ten years or more",
+   "in": {
+    "last": "2016-12-27"
+   },
+   "expect": {
+    "n.state": "unclaimed",
+    "html": "~RBI’s fund"
+   }
+  },
+  {
+   "name": "One day short of ten years",
+   "in": {
+    "last": "2016-12-28"
+   },
+   "expect": {
+    "n.state": "inactive"
+   }
+  },
+  {
+   "name": "Scheme account, 5 years unused",
+   "in": {
+    "last": "2021-01-01",
+    "typ": "sch"
+   },
+   "expect": {
+    "n.state": "scheme",
+    "html": "~scholarship"
+   }
+  },
+  {
+   "name": "Scheme account, 11 years unused",
+   "in": {
+    "last": "2015-01-01",
+    "typ": "sch"
+   },
+   "expect": {
+    "n.state": "unclaimed"
+   }
+  },
+  {
+   "name": "Matured deposit, 5 years; charges do not apply",
+   "in": {
+    "last": "2021-01-01",
+    "typ": "fd",
+    "pen": 500
+   },
+   "expect": {
+    "n.state": "fd",
+    "n.back": 0,
+    "html": "~matured on 1 Jan 2021"
+   }
+  },
+  {
+   "name": "Matured deposit, 10 years",
+   "in": {
+    "last": "2016-12-27",
+    "typ": "fd"
+   },
+   "expect": {
+    "n.state": "unclaimed"
+   }
+  },
+  {
+   "name": "Active: typed charges are not claimed",
+   "in": {
+    "last": "2026-01-01",
+    "pen": 500
+   },
+   "expect": {
+    "n.state": "active",
+    "n.back": 0
+   }
+  },
+  {
+   "name": "Bank says inactive, dates say active",
+   "in": {
+    "last": "2025-06-01",
+    "said": "inop",
+    "pen": 500
+   },
+   "expect": {
+    "n.state": "active",
+    "n.back": 500,
+    "hint": "~do not match"
+   }
+  },
+  {
+   "name": "Papers Thu 24 Dec: Fri 25, then 26 is the 4th Saturday, Sun 27; Mon 28, Tue 29",
+   "in": {
+    "last": "2023-06-10",
+    "asked": "2026-12-24"
+   },
+   "expect": {
+    "n.due": "2026-12-29",
+    "n.late": 0
+   }
+  },
+  {
+   "name": "Same with 25 December as a holiday: Wed 30",
+   "in": {
+    "last": "2023-06-10",
+    "asked": "2026-12-24",
+    "hol": 1
+   },
+   "expect": {
+    "n.due": "2026-12-30"
+   }
+  },
+  {
+   "name": "Fri 18 Dec: Sat 19 (third) works, Mon 21, Tue 22",
+   "in": {
+    "last": "2023-06-10",
+    "asked": "2026-12-18"
+   },
+   "expect": {
+    "n.due": "2026-12-22",
+    "n.late": 1
+   }
+  },
+  {
+   "name": "Fri 11 Dec: 12 is the 2nd Saturday; Mon 14, Tue 15, Wed 16",
+   "in": {
+    "last": "2023-06-10",
+    "asked": "2026-12-11"
+   },
+   "expect": {
+    "n.due": "2026-12-16"
+   }
+  },
+  {
+   "name": "Papers before last use",
+   "in": {
+    "last": "2023-06-10",
+    "asked": "2023-06-09"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Papers after today",
+   "in": {
+    "last": "2023-06-10",
+    "asked": "2026-12-28"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

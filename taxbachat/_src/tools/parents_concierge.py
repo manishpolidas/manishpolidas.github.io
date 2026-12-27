@@ -117,7 +117,8 @@ def tools(ui):
         related=["higher-basic-exemption-for-seniors", "deposit-interest-for-seniors-80ttb", "form-15g-15h",
                  "parents-health-insurance-80d", "medical-bills-of-an-uninsured-senior",
                  "no-return-at-75-with-pension-and-interest", "no-advance-tax-for-seniors"],
-        next=[("senior-75-no-return-check", "75 or older? The no-return check in detail", "en"),
+        next=[("april-new-tax-year-checklist", "The new tax year: what to do in April", "en"),  # round-93
+              ("senior-75-no-return-check", "75 or older? The no-return check in detail", "en"),
               ("senior-citizen-tax-calculator", "One senior’s tax, with rent and SCSS"),
               ("form-15g-15h-checker", "Form 121 (old 15H) checker"),
               ("family-return-tracker", "Track every family member’s return"),

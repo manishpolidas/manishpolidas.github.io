@@ -64,6 +64,11 @@ def _hra(ui):
                       + fld("months", "Months you paid rent", "If you rented only part of the year", "12", dec=True)
                       + _wide(city)))
         + _if("how=rows", per)
+        # round-90 E17: English on every language version (lang="en-IN"); blank leaves the result as it was.
+        + '<div lang="en-IN">' + ui.sel("rel", "Who is your landlord?",
+                                        [("", "Choose to see your proof list"), ("none", "Not related to me"), ("parent", "My mother or father"),
+                                         ("spouse", "My husband or wife"), ("other", "Another relative")],
+                                        "Optional. Lists what to give your employer") + "</div>"
         + ui.opt("Other income and old-regime deductions",
                  fld("ded", "Other deductions in the old regime", "80C, 80D, NPS (now sections 123 to 126), home-loan interest and the like")
                  + fld("other", "Other income a year", "Interest and other income taxed at slab rates")

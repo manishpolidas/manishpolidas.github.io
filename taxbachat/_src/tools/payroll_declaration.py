@@ -19,6 +19,33 @@ CSS = (".pd-chk{list-style:none;padding:0;margin:.4em 0}.pd-chk li{margin:.45em 
        ".pd-chk input{margin-top:.3em}.pd-dl{margin:.4em 0;padding-left:1.2em}.pd-dl li{margin:.35em 0}")
 
 
+# ---- round-90 E3: the reader's own proof worksheet, in the order of rule 205(2)'s table. English on every language version.
+CSS += (".pd-ws{border:1px solid var(--rule);padding:12px;margin:14px 0}.pd-ws h3{margin-block-start:0}.pd-ws ol{padding-inline-start:1.3em}.pd-ws ol>li{margin:.8em 0}"
+        ".pd-ws dl{margin:.3em 0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:3px 10px}.pd-ws dd{margin:0;overflow-wrap:anywhere}"
+        "#pd-print{display:none}@media print{body.pd-one>*{display:none!important}body.pd-one>#pd-print{display:block!important}.pd-ws li{break-inside:avoid}}")
+
+
+def _sheet(ui):
+    """Names, addresses and PANs: not saved, not in links, scenarios, copied text or the CSV (static/t/pd-declare.js never
+    puts them in its result; render() writes them with textContent)."""
+    fld, note = ui.fld, "Copy it from the lender’s certificate"
+    h = ('<p class="small">For proof time, January to March. It lists what rule 205 asks for with Form 124, and what you still miss. '
+         "Names, addresses and PANs you type stay on this page: they are not saved, sent or put in links.</p>"
+         + ui.chk("ws", "Show my proof worksheet")
+         + fld("w_ln", "Landlord’s name", "More than one landlord? Print one worksheet for each", "", kind="text")
+         + fld("w_la", "Landlord’s address", "", "", kind="text")
+         + fld("w_lp", "Landlord’s PAN", "Needed when rent for the year is over ₹1 lakh", "", kind="text")
+         + ui.sel("w_lr", "Is the landlord related to you?", [("", "Not chosen yet"), ("Not related", "Not related"), ("Parent", "Parent"),
+                                                            ("Husband or wife", "Husband or wife"), ("Another relative", "Another relative")])
+         + fld("w_bn", "Home-loan lender’s name", "", "", kind="text")
+         + fld("w_ba", "Lender’s address", note, "", kind="text")
+         + fld("w_bp", "Lender’s PAN", note, "", kind="text")
+         + '<p><button type="button" class="btn ghost" id="pd-go" hidden>Print only the worksheet</button></p>')
+    h = h.replace(" data-noshare", "").replace("<input ", "<input data-nosave data-noshare ").replace("<select ", "<select data-nosave data-noshare ")
+    return '<div lang="en-IN">' + ui.opt("Proof worksheet for Form 124", h) + "</div>"
+# ---- end round-90 E3
+
+
 def tools(ui):
     fld, seg, chk = ui.fld, ui.seg, ui.chk
     form = (
@@ -47,13 +74,14 @@ def tools(ui):
         + ui.fs("For the monthly estimate",
                 fld("months", "Months of the tax year left", "Blank counts from today’s date in India, this month included", "", dec=True)
                 + fld("paid", "TDS deducted from you so far this year", "Blank assumes it was spread evenly at the no-declaration rate", ""))
+        + _sheet(ui)
     )
     plan = dict(
         slug="payroll-investment-declaration", group="salary", also=["invest"], order=26,
         name="Payroll investment declaration helper",
         blurb="Work out what to declare to your employer, the proofs to keep, and how your monthly TDS changes once you declare.",
         keywords=["investment declaration", "form 12bb", "payroll", "tax proofs", "rent receipts", "landlord pan", "tds estimate", "80c proof",
-                  "employer declaration", "january proofs", "hra proof", "lta"],
+                  "employer declaration", "january proofs", "hra proof", "lta", "form 124", "proof submission"],
         h1="Payroll investment declaration helper",
         lede="Tell your employer your planned investments early in the year, then send proofs in January and February. Enter your plan to get a declaration sheet, "
              "the proofs usually asked for, and your monthly TDS before and after declaring.",

@@ -1,0 +1,14 @@
+{
+  "page": "hra-calculator/",
+  "fn": "hra-calculator",
+  "cases": [
+    {"name": "Round 90 E17: landlord not chosen: no proof list, same result", "eval": "(function(){var v=TB.T.read(document.getElementById('tf'));v.basic=600000;v.hra=300000;v.rent=360000;v._given.hra=v._given.rent=true;var r=TB.calc['hra-calculator'](v);return r.n.ex===300000&&!r.html&&!('panNeeded' in r.n)||JSON.stringify(r)})()"},
+    {"name": "Round 90 E17: rent 3,60,000 to a parent: exemption unchanged at 3,00,000; PAN needed; rent can count", "in": {"basic": 600000, "hra": 300000, "rent": 360000, "city": "metro", "rel": "parent"}, "expect": {"n.ex": 300000, "n.panNeeded": 1, "html": "~Rent to a parent can count"}},
+    {"name": "Round 90 E17: rent exactly 1,00,000: 1,00,000 − 60,000 = 40,000 exempt, PAN not asked for", "in": {"basic": 600000, "hra": 300000, "rent": 100000, "city": "metro", "rel": "none"}, "expect": {"n.ex": 40000, "n.panNeeded": 0, "html": "~not asked for by the rule"}},
+    {"name": "Round 90 E17: rent 1,00,001: PAN needed", "in": {"basic": 600000, "hra": 300000, "rent": 100001, "city": "metro", "rel": "none"}, "expect": {"n.ex": 40001, "n.panNeeded": 1, "html": "~Landlord’s name, address and PAN"}},
+    {"name": "Round 90 E17: rent 60,000 is 10% of salary: nothing exempt, no proof needed", "in": {"basic": 600000, "hra": 300000, "rent": 60000, "city": "metro", "rel": "parent"}, "expect": {"n.ex": 0, "n.panNeeded": 0, "html": "~Nothing to claim"}},
+    {"name": "Round 90 E17: no HRA: 80GG, so the HRA landlord rule is not used", "in": {"basic": 600000, "rent": 360000, "salary": 1200000, "rel": "other"}, "expect": {"n.panNeeded": 0, "html": "~rent under 80GG"}},
+    {"name": "Round 90 E17: husband or wife: warned", "in": {"basic": 600000, "hra": 300000, "rent": 360000, "city": "metro", "rel": "spouse"}, "expect": {"n.ex": 300000, "html": "~often refused"}},
+    {"name": "Round 90 E17: two periods: 6 × 10,000 + 6 × 10,000 = 1,20,000 a year is over 1,00,000, so PAN needed; exempt 2 × (60,000 − 30,000) = 60,000", "in": {"basic": 600000, "hra": 300000, "how": "rows", "pm_1": 6, "pr_1": 10000, "pc_1": "metro", "pm_2": 6, "pr_2": 10000, "pc_2": "other", "rel": "other"}, "expect": {"n.ex": 60000, "n.panNeeded": 1}}
+  ]
+}

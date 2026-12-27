@@ -1812,6 +1812,8 @@
   {"name": "Round-84 shop-price-margin-calculator: Reach", "eval": "TLR(\"margin vs markup\",\"shop-selling-price\",\"shop-price-margin-calculator\")"},
   {"name": "Round-84 personal-loan-true-cost-calculator: Reach", "eval": "TLR(\"is no cost emi really free\",\"loan-true-cost\",\"personal-loan-true-cost-calculator\")"},
   {"name": "Round-84 credit-card-minimum-due-calculator: Reach", "eval": "TLR(\"paying only minimum amount due\",\"card-minimum-due\",\"credit-card-minimum-due-calculator\")"},
-  {"name": "Round-84 personal-loan-true-cost-calculator: Reach, a loan for days", "eval": "TLR(\"7 day loan app interest\",\"loan-true-cost\",\"personal-loan-true-cost-calculator\")"}
+  {"name": "Round-84 personal-loan-true-cost-calculator: Reach, a loan for days", "eval": "TLR(\"7 day loan app interest\",\"loan-true-cost\",\"personal-loan-true-cost-calculator\")"},
+  {"name": "Round-84 debt-payoff-planner: Reach", "eval": "TLR(\"which loan should i close first\",\"which-loan-first\",\"debt-payoff-planner\")"},
+  {"name": "Round-84 monthly-interest-rate-converter: Reach", "eval": "TLR(\"2 rupees interest per month\",\"monthly-interest-meaning\",\"monthly-interest-rate-converter\")"}
  ]
 }

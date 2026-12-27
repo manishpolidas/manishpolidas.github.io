@@ -1,0 +1,237 @@
+{
+ "page": "monthly-interest-rate-converter/",
+ "fn": "monthly-interest-rate-converter",
+ "tol": 0.5,
+ "cases": [
+  {
+   "name": "Nothing typed: no result",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "2 a month = 24% a year; 1.02^12 - 1 = 26.82%",
+   "in": {
+    "how": "pm",
+    "rate": 2,
+    "unit": "m",
+    "kind": "simp"
+   },
+   "expect": {
+    "n.year": 24,
+    "n.eff": 26.82,
+    "n.due": null
+   }
+  },
+  {
+   "name": "50,000 at 2 a month for 12 months: 12,000 simple, 62,000 owed; 13,412 compound",
+   "in": {
+    "how": "pm",
+    "rate": 2,
+    "amt": 50000,
+    "per": 12,
+    "unit": "m",
+    "kind": "simp"
+   },
+   "expect": {
+    "n.simple": 12000,
+    "n.compound": 13412,
+    "n.due": 62000
+   }
+  },
+  {
+   "name": "The same with interest on interest: 63,412",
+   "in": {
+    "how": "pm",
+    "rate": 2,
+    "amt": 50000,
+    "per": 12,
+    "unit": "m",
+    "kind": "comp"
+   },
+   "expect": {
+    "n.due": 63412
+   }
+  },
+  {
+   "name": "Half a year typed in years: 6 months, 6,000 simple, 6,308 compound",
+   "in": {
+    "how": "pm",
+    "rate": 2,
+    "amt": 50000,
+    "per": 0.5,
+    "unit": "y",
+    "kind": "simp"
+   },
+   "expect": {
+    "n.simple": 6000,
+    "n.compound": 6308
+   }
+  },
+  {
+   "name": "0.1 a day = 36.5% a year, 44.03% compounded; 10,000 for 30 days: 300 or 304",
+   "in": {
+    "how": "pd",
+    "rate": 0.1,
+    "amt": 10000,
+    "per": 30,
+    "unit": "d",
+    "kind": "simp"
+   },
+   "expect": {
+    "n.year": 36.5,
+    "n.eff": 44.03,
+    "n.simple": 300,
+    "n.compound": 304
+   }
+  },
+  {
+   "name": "Zero interest: only the amount comes back",
+   "in": {
+    "how": "pm",
+    "rate": 0,
+    "amt": 50000,
+    "per": 12,
+    "unit": "m",
+    "kind": "simp"
+   },
+   "expect": {
+    "n.year": 0,
+    "n.eff": 0,
+    "n.due": 50000
+   }
+  },
+  {
+   "name": "One month: simple and compound agree, 1,000",
+   "in": {
+    "how": "pm",
+    "rate": 2,
+    "amt": 50000,
+    "per": 1,
+    "unit": "m",
+    "kind": "simp"
+   },
+   "expect": {
+    "n.simple": 1000,
+    "n.compound": 1000
+   }
+  },
+  {
+   "name": "Flat 12% a year for 12 months on 1,00,000: 12,000 interest, 9,333 a month, really 21.46%",
+   "in": {
+    "how": "fy",
+    "rate": 12,
+    "amt": 100000,
+    "per": 12,
+    "unit": "m",
+    "kind": "simp"
+   },
+   "expect": {
+    "n.real": 21.46,
+    "n.interest": 12000,
+    "n.emi": 9333,
+    "n.due": 112000
+   }
+  },
+  {
+   "name": "Flat 1.5% a month on 50,000 for a year = 18% flat: 9,000 interest, really 31.72%",
+   "in": {
+    "how": "fm",
+    "rate": 1.5,
+    "amt": 50000,
+    "per": 1,
+    "unit": "y",
+    "kind": "simp"
+   },
+   "expect": {
+    "n.year": 18,
+    "n.real": 31.72,
+    "n.interest": 9000
+   }
+  },
+  {
+   "name": "Flat for one month: nothing repaid early, so 12% stays 12%",
+   "in": {
+    "how": "fy",
+    "rate": 12,
+    "amt": 100000,
+    "per": 1,
+    "unit": "m",
+    "kind": "simp"
+   },
+   "expect": {
+    "n.real": 12
+   }
+  },
+  {
+   "name": "Flat at zero: 0",
+   "in": {
+    "how": "fy",
+    "rate": 0,
+    "amt": 12000,
+    "per": 12,
+    "unit": "m",
+    "kind": "simp"
+   },
+   "expect": {
+    "n.real": 0,
+    "n.emi": 1000
+   }
+  },
+  {
+   "name": "Flat with no amount still gives the rate",
+   "in": {
+    "how": "fy",
+    "rate": 12,
+    "per": 12,
+    "unit": "m",
+    "kind": "simp"
+   },
+   "expect": {
+    "n.real": 21.46,
+    "n.due": null
+   }
+  },
+  {
+   "name": "Flat with no period: asks for it",
+   "in": {
+    "how": "fy",
+    "rate": 12,
+    "amt": 100000,
+    "unit": "m",
+    "kind": "simp"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~whole months or years"
+   }
+  },
+  {
+   "name": "Too high for a month: asks again",
+   "in": {
+    "how": "pm",
+    "rate": 60,
+    "unit": "m",
+    "kind": "simp"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Too long: asks again",
+   "in": {
+    "how": "pm",
+    "rate": 2,
+    "amt": 1000,
+    "per": 41,
+    "unit": "y",
+    "kind": "simp"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

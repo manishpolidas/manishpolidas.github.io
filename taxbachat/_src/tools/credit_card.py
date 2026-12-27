@@ -133,7 +133,8 @@ def tools(ui):
               ("pan-quoting-checker", "When you must quote your PAN"),
               ("tcs-calculator", "Spending abroad? The TCS calculator"),
               ("credit-card-minimum-due-calculator", "Paying only the minimum due? See when it ends", "en"),  # round-84 credit-card-minimum-due-calculator
-              ("personal-loan-true-cost-calculator", "Is a no-cost EMI really free?", "en")],  # round-84 personal-loan-true-cost-calculator
+              ("personal-loan-true-cost-calculator", "Is a no-cost EMI really free?", "en"),  # round-84 personal-loan-true-cost-calculator
+              ("debt-payoff-planner", "Card dues and other loans: which to clear first", "en")],  # round-84 debt-payoff-planner
         assume="Rewards are worked on full spend blocks (₹250 at 2 points per ₹100 earns 4 points), as most cards do; "
                "check yours. Interest is a rough figure: your rate times the months, with no compounding, GST or late fee.",
         small="Information, not advice. Not affiliated with any bank or card network. Every rate here is the one you typed.",

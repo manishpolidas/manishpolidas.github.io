@@ -3503,6 +3503,20 @@ Q("card-minimum-due", "misc", "I pay only the minimum due on my credit card. Whe
   alt=["credit card minimum due", "paying only minimum amount due", "how long to clear credit card debt", "credit card payoff calculator", "credit card interest per month"],
   kw="credit card minimum amount due balance debt payoff interest finance charges clear months", s=["rbi"], ck="2026-12-27")
 # ---- END round-84 personal-loan-true-cost-calculator, credit-card-minimum-due-calculator
+# ---- BEGIN round-84 debt-payoff-planner, monthly-interest-rate-converter (sums only, no rates or rules)
+Q("which-loan-first", "misc", "I have more than one loan. Which loan should I close first?",
+  "Closing the loan with the highest rate first saves the most interest. Keep paying every EMI, and put all your spare money on that loan. When it "
+  "ends, move its EMI to the next one. Starting with the smallest loan can cost more, but you may finish one sooner. Ask about any charge for closing early.",
+  tl=["debt-payoff-planner", "home-loan-prepayment-calculator", "emi-calculator"],
+  alt=["which loan should i close first", "debt snowball or avalanche", "how to become debt free", "clear multiple loans faster"],
+  kw="debt payoff loans close first order snowball avalanche spare money debt-free", s=["rbi"], ck="2026-12-27")
+Q("monthly-interest-meaning", "misc", "What does 2 rupees per month interest mean in a year?",
+  "It usually means ₹2 a month on every ₹100 you borrow: 2% a month, or 24% a year. If unpaid interest is added to the loan each month, it works out "
+  "to 26.82% a year. A flat rate also costs more than it sounds, because interest is charged on the full loan even after you repay part of it.",
+  tl=["monthly-interest-rate-converter", "flat-vs-reducing-rate-calculator", "debt-payoff-planner"],
+  alt=["2 rupees interest per month", "2 rupees per hundred per month", "convert monthly interest to yearly", "daily interest rate to yearly"],
+  kw="rupees per hundred month interest yearly rate daily paise simple compound byaj", s=["rbi"], ck="2026-12-27")
+# ---- END round-84 debt-payoff-planner, monthly-interest-rate-converter
 
 def _curly(x):
     if isinstance(x, str):

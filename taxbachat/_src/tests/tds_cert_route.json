@@ -1,0 +1,22 @@
+{
+ "page": "lower-or-nil-tds-on-business-receipts/",
+ "fn": "lower-or-nil-tds-on-business-receipts",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing chosen", "in": {}, "expect": {"empty": true, "emptySub": "~Choose"}},
+  {"name": "Resident payee: Form 128; 20L at 10% v 2%", "in": {"_today": "2026-12-27", "who": "payee", "nres": "no", "kind": "fee", "amt": 2000000, "rate": 10, "want": 2}, "expect": {"n.form": 128, "n.self": 1, "n.full": 200000, "n.low": 40000, "n.freed": 160000}},
+  {"name": "Payer to a resident can't apply", "in": {"_today": "2026-12-27", "who": "payer", "nres": "no", "kind": "fee"}, "expect": {"n.form": 128, "n.self": 0, "verdict": "~can’t apply"}},
+  {"name": "Payer to a non-resident, 40% taxable: 4L v 1.6L", "in": {"_today": "2026-12-27", "who": "payer", "nres": "yes", "kind": "fee", "part": "part", "amt": 2000000, "rate": 20, "share": 40}, "expect": {"n.form": 129, "n.self": 1, "n.full": 400000, "n.low": 160000, "n.freed": 240000}},
+  {"name": "Payer, all taxable: payee applies", "in": {"_today": "2026-12-27", "who": "payer", "nres": "yes", "kind": "roy", "part": "all"}, "expect": {"n.form": 128, "n.self": 0}},
+  {"name": "Payer, none taxable", "in": {"_today": "2026-12-27", "who": "payer", "nres": "yes", "kind": "fee", "part": "none"}, "expect": {"n.form": 0, "verdict": "~No certificate"}},
+  {"name": "Payer, salary to a non-resident", "in": {"_today": "2026-12-27", "who": "payer", "nres": "yes", "kind": "sal", "part": "part"}, "expect": {"n.form": 128, "n.self": 0}},
+  {"name": "Foreign bank branch, interest: Form 126", "in": {"_today": "2026-12-27", "who": "payee", "nres": "yes", "kind": "int", "br": "bank", "brok": true, "amt": 1000000, "rate": 20}, "expect": {"n.form": 126, "n.low": 0, "n.freed": 200000}},
+  {"name": "Other branch, interest: not covered", "in": {"_today": "2026-12-27", "who": "payee", "nres": "yes", "kind": "int", "br": "oth", "brok": true}, "expect": {"n.form": 128}},
+  {"name": "Buyer: Form 128, no saving at nil", "in": {"_today": "2026-12-27", "who": "buyer", "nres": "no", "amt": 5000000, "rate": 2, "want": 0}, "expect": {"n.form": 128, "n.full": 100000}},
+  {"name": "Buyer who makes goods: Form 127", "in": {"_today": "2026-12-27", "who": "buyer", "nres": "no", "make": true}, "expect": {"n.form": 127}},
+  {"name": "Non-resident buyer who makes goods: Form 128", "in": {"_today": "2026-12-27", "who": "buyer", "nres": "yes", "make": true}, "expect": {"n.form": 128}},
+  {"name": "No PAN", "in": {"_today": "2026-12-27", "who": "payee", "nres": "no", "nopan": true}, "expect": {"n.nopan": 1, "hint": "~valid PAN"}},
+  {"name": "Payment already made", "in": {"_today": "2026-12-27", "who": "payee", "nres": "no", "pdate": "2026-12-01"}, "expect": {"n.late": 1}},
+  {"name": "Form 129 ends 31 May: again from 28 Feb", "in": {"_today": "2026-12-27", "who": "payer", "nres": "yes", "kind": "fee", "part": "part", "cend": "2027-05-31"}, "expect": {"n.open": 20270228}}
+ ]
+}

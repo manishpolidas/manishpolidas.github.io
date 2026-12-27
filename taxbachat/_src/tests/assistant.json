@@ -1750,6 +1750,8 @@
   {"name": "Round-81 survey-at-business-premises-guide: Reach", "eval": "TLR(\"income tax survey at shop\",\"tax-survey\",\"survey-at-business-premises-guide\")"},
   {"name": "Round-81 wrongly-borne-tds-refund: Reach", "eval": "TLR(\"refund of tds borne by payer\",\"tds-own-pocket\",\"wrongly-borne-tds-refund\")"},
   {"name": "Round-81 reopening-show-cause-reply: Reach", "eval": "TLR(\"reply to 148a notice\",\"reopen-show-cause\",\"reopening-show-cause-reply\")"},
-  {"name": "Round-81 tribunal-appeal-readiness: Reach", "eval": "TLR(\"cross objection itat\",\"tribunal-ready\",\"tribunal-appeal-readiness\")"}
+  {"name": "Round-81 tribunal-appeal-readiness: Reach", "eval": "TLR(\"cross objection itat\",\"tribunal-ready\",\"tribunal-appeal-readiness\")"},
+  {"name": "Round-81 lower-or-nil-tds-on-business-receipts: Reach", "eval": "TLR(\"form 129 payer application\",\"tds-cert-route\",\"lower-or-nil-tds-on-business-receipts\")"},
+  {"name": "Round-81 tcs-seller-ledger: Reach", "eval": "TLR(\"form 127 buyer declaration\",\"tcs-seller\",\"tcs-seller-ledger\")"}
  ]
 }

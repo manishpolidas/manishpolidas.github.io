@@ -161,6 +161,11 @@
   }
 
   TB.ledger = { compute: compute, ics: ics, depositDue: depositDue, panLike: panLike, work: work };
+  // ---- BEGIN round-81 tcs-seller-ledger: share the dates; run the form only on the TDS ledger page
+  TB.ledger.quarterOf = quarterOf; TB.ledger.quarterDates = quarterDates; TB.ledger.idLike = function (s) { return panLike(s) || aadhaarLike(s); };
+  var f81 = document.getElementById("tf");
+  if (f81 && f81.getAttribute("data-tool") && f81.getAttribute("data-tool") !== "tds-deductor-ledger") return;
+  // ---- END round-81 tcs-seller-ledger
 
   TB.tool({
     calc: calc,

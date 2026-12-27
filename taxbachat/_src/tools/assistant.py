@@ -2928,6 +2928,21 @@ Q("pay-foreign-vendor-forms", "biz", "I am paying a foreign vendor or freelancer
   alt=["bank asking 15ca 15cb for foreign payment", "pay foreign freelancer forms", "form 145 part c", "is form 146 needed", "remittance to foreign vendor"],
   kw="foreign vendor freelancer supplier abroad payment remittance bank form 145 146 15ca 15cb part", s=["itd"], ck="2026-12-27")
 # ---- END round-80 no-pan-higher-tds-rate, foreign-remittance-paperwork-checker
+# ---- BEGIN round-81 lower-or-nil-tds-on-business-receipts, tcs-seller-ledger (sections 394 and 395 of the 2025 Act)
+Q("tds-cert-route", "biz", "Can the payer apply for a lower TDS certificate, or only the person paid?",
+  "Usually only the person paid, in Form 128 (section 395(1) of the Income-tax Act, 2025, old 197). The payer can apply only for a payment to a "
+  "non-resident, in Form 129, when they think just part of it is taxable in India (section 395(2), old 195(2)). Neither helps with tax already deducted.",
+  br=["lower-tds-certificate"], tl=["lower-or-nil-tds-on-business-receipts", "lower-tds-certificate-calculator"],
+  alt=["form 129 payer application", "195(2) application", "can payer apply for nil tds certificate", "which form for nil tds non resident", "form 128 or form 129"],
+  kw="payer payee apply certificate form 128 129 126 non-resident 195(2) 197 395 proportion taxable", s=["itd"], ck="2026-12-27")
+Q("tcs-seller", "biz", "I sell scrap, timber or vehicles. How much TCS do I collect, and by when do I pay it?",
+  "2% on scrap, liquor, timber, tendu leaves, coal, lignite and iron ore, and 1% on a motor vehicle above ₹10 lakh (section 394 of the Income-tax Act, "
+  "2025, old 206C). Deposit it by the 7th of the next month, or 30 April for March, and file Form 143 each quarter. No TCS if a resident buyer gives you Form 127 "
+  "because the goods will be used to make something. A small individual seller may not have to collect.",
+  br=[], tl=["tcs-seller-ledger", "tcs-calculator"],
+  alt=["tcs on scrap sale", "form 127 buyer declaration", "form 27c declaration", "tcs due date for seller", "form 143 tcs return", "tcs on car sale by dealer"],
+  kw="tcs seller collect scrap timber liquor coal vehicle dealer form 127 143 133 27c 27eq 206c deposit", s=["itd"], ck="2026-12-27")
+# ---- END round-81 lower-or-nil-tds-on-business-receipts, tcs-seller-ledger
 
 # ---- BEGIN round-80 first-time-tds-deductor-setup, tds-credit-year-mismatch-helper (section 397(1) of the 2025 Act; rule 203 of the 2026 Rules)
 Q("first-tds-tan", "business", "Do I need a TAN to deduct TDS for the first time?",

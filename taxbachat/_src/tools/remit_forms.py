@@ -64,6 +64,7 @@ def tools(ui):
         empty="Enter the amount you are sending now, in rupees.",
         out_title="The form and the papers",
         next=[("dtaa-benefit-checker", "Does a tax treaty lower the TDS?"),
+              ("lower-or-nil-tds-on-business-receipts", "Only part of it taxable? Ask for a certificate", "en"),  # round-81 lower-or-nil-tds-on-business-receipts
               ("no-pan-higher-tds-rate", "Payee has no PAN? The higher rate", "en"),
               ("nri-treaty-paper-pack", "Papers the payee needs for treaty relief", "en"),
               ("tds-not-deducted-expense-disallowance", "Skipped the TDS? What you lose as a deduction", "en"),

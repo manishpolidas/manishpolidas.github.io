@@ -138,6 +138,7 @@ def tools(ui):
         out_title="Lower TDS certificate, tax year 2026-27",
         related=["lower-tds-certificate", "claim-a-tds-refund", "form-15g-15h", "lower-tds-when-an-nri-sells-property"],
         next=[("tds-rate-finder", "TDS rate finder"), ("refund-estimator", "Refund estimator"),
+              ("lower-or-nil-tds-on-business-receipts", "Which form, and who applies", "en"),  # round-81 lower-or-nil-tds-on-business-receipts
               ("tds-reconciliation", "Match your TDS with Form 26AS"),
               ("nri-property-tds-calculator", "Selling property as an NRI? TDS on the sale")],
         assume="Information, not advice. Receipts are taken as spread evenly over the year; a receipt at or below its "

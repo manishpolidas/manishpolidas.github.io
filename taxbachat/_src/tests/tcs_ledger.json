@@ -1,0 +1,23 @@
+{
+ "page": "tcs-seller-ledger/",
+ "fn": "tcs-seller-ledger",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Add a sale"}},
+  {"name": "Scrap 5L to a trader: 2% = 10,000, deposit 7 Dec, Form 143 by 31 Jan", "in": {"_today": "2026-12-27", "dt_1": "2026-11-10", "kind_1": "scrap", "amt_1": 500000, "use_1": "trade"}, "expect": {"n.tcs": 10000, "n.past": 1, "n.next": 20270131}},
+  {"name": "Maker with Form 127 before the sale: nil; copy due 7 Jan", "in": {"_today": "2026-12-27", "dt_1": "2026-12-05", "kind_1": "scrap", "amt_1": 800000, "use_1": "make", "decl_1": "2026-12-01"}, "expect": {"n.tcs": 0, "n.saved": 16000, "n.decl": 1, "n.next": 20270107}},
+  {"name": "Form 127 got in March: copy by 7 April, not 30 April", "in": {"_today": "2027-03-20", "dt_1": "2027-03-15", "kind_1": "coal", "amt_1": 100000, "use_1": "make", "decl_1": "2027-03-10"}, "expect": {"n.tcs": 0, "n.next": 20270407}},
+  {"name": "Maker, no form: 2% of 8L = 16,000", "in": {"_today": "2026-12-27", "dt_1": "2026-12-05", "kind_1": "scrap", "amt_1": 800000, "use_1": "make"}, "expect": {"n.tcs": 16000, "n.ask": 16000, "hint": "~no Form 127"}},
+  {"name": "Form after the sale does not count", "in": {"_today": "2026-12-27", "dt_1": "2026-12-05", "kind_1": "scrap", "amt_1": 800000, "use_1": "make", "decl_1": "2026-12-10"}, "expect": {"n.tcs": 16000, "n.decl": 0}},
+  {"name": "Non-resident maker can't declare", "in": {"_today": "2026-12-27", "dt_1": "2026-12-05", "kind_1": "scrap", "amt_1": 800000, "use_1": "make", "decl_1": "2026-12-01", "res_1": "pe"}, "expect": {"n.tcs": 16000, "n.ask": 0}},
+  {"name": "No PAN: twice 2% is 4%, floor 5% = 25,000", "in": {"_today": "2026-12-27", "dt_1": "2026-12-05", "kind_1": "scrap", "amt_1": 500000, "use_1": "trade", "pan_1": "n"}, "expect": {"n.tcs": 25000}},
+  {"name": "No PAN, non-resident with no base: 2%", "in": {"_today": "2026-12-27", "dt_1": "2026-12-05", "kind_1": "scrap", "amt_1": 500000, "use_1": "trade", "pan_1": "n", "res_1": "nope"}, "expect": {"n.tcs": 10000}},
+  {"name": "Car 15L: 1% of all = 15,000; Form 127 does not matter", "in": {"_today": "2026-12-27", "dt_1": "2026-12-05", "kind_1": "car", "amt_1": 1500000, "use_1": "make", "decl_1": "2026-12-01"}, "expect": {"n.tcs": 15000, "n.decl": 0}},
+  {"name": "Car at exactly 10L: nil", "in": {"_today": "2026-12-27", "dt_1": "2026-12-05", "kind_1": "car", "amt_1": 1000000, "use_1": "oth"}, "expect": {"n.tcs": 0}},
+  {"name": "Luxury at exactly 10L: nil; 10,00,100 gives 10,001", "in": {"_today": "2026-12-27", "dt_1": "2026-12-05", "kind_1": "lux", "amt_1": 1000000, "use_1": "oth", "dt_2": "2026-12-06", "kind_2": "lux", "amt_2": 1000100, "use_2": "oth"}, "expect": {"n.tcs": 10001, "n.taxed": 1}},
+  {"name": "Small individual: scrap nil, toll 2% = 2,000", "in": {"_today": "2026-12-27", "styp": "small", "dt_1": "2026-12-05", "kind_1": "scrap", "amt_1": 500000, "use_1": "trade", "dt_2": "2026-12-05", "kind_2": "park", "amt_2": 100000, "use_2": "oth"}, "expect": {"n.tcs": 2000, "n.taxed": 1}},
+  {"name": "Buyers left out: club for scrap, local authority for a car; a club still pays on a car", "in": {"_today": "2026-12-27", "dt_1": "2026-12-05", "kind_1": "scrap", "amt_1": 500000, "use_1": "club", "dt_2": "2026-12-05", "kind_2": "car", "amt_2": 2000000, "use_2": "loc", "dt_3": "2026-12-05", "kind_3": "car", "amt_3": 2000000, "use_3": "club"}, "expect": {"n.tcs": 20000, "n.taxed": 1}},
+  {"name": "March sale: deposit by 30 April", "in": {"_today": "2027-04-10", "dt_1": "2027-03-12", "kind_1": "tour", "amt_1": 300000, "use_1": "oth"}, "expect": {"n.tcs": 6000, "n.next": 20270430}},
+  {"name": "Outside the year", "in": {"_today": "2026-12-27", "dt_1": "2027-04-02", "kind_1": "scrap", "amt_1": 500000, "use_1": "trade"}, "expect": {"empty": true, "emptySub": "~Enter a date"}}
+ ]
+}

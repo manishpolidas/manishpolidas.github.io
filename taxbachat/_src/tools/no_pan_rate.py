@@ -67,6 +67,7 @@ def tools(ui):
         out_title="The rate and the cash",
         next=[("tds-late-interest-fee-calculator", "Cut too little? Interest on the short amount"),
               ("pan-aadhaar-link-guide", "PAN inoperative? How to get it working"),
+              ("tcs-seller-ledger", "Selling scrap, cars or minerals? List the TCS", "en"),  # round-81 tcs-seller-ledger
               ("foreign-remittance-paperwork-checker", "Paying someone abroad? The forms your bank wants", "en"),
               ("tds-deductor-ledger", "Keep a TDS ledger for the year")],
         assume=f"Rates and limits are those of the TDS rate finder and TCS calculator for tax year {ui.TAX_YEAR}. Salary and cash withdrawals are left out.",

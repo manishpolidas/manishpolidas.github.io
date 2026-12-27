@@ -140,7 +140,8 @@ def tools(ui):
         next=[("deposit-interest-tax-calculator", "Work out the tax on your interest"),
               ("ais-matcher", "Match your AIS against what you will report"),
               ("high-value-transaction-report-checker", "Which cash deposits get reported"),
-              ("hra-proof-reconciler", "Match your rent paid to your HRA proof")],  # round-68 hra-proof-reconciler
+              ("hra-proof-reconciler", "Match your rent paid to your HRA proof"),  # round-68 hra-proof-reconciler
+              ("salary-credit-reconciler", "Match salary credits with payslips and Form 16", "en")],  # round-68 salary-credit-reconciler
         sources=SRC, verified=VERIFIED,
     )
     return [t]

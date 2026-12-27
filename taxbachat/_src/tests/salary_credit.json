@@ -1,0 +1,51 @@
+{
+ "page": "salary-credit-reconciler/",
+ "fn": "salary-credit-reconciler",
+ "today": "2027-04-10",
+ "cases": [
+  {
+   "name": "Nothing typed",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Example: 12 ACME salary credits, 11 × 96,412 + 91,412 (February) = 11,51,944, plus arrears 25,000 and a travel reimbursement 8,000 = 11,84,944. September's pay reached the bank on 2 October (timing both months), November has arrears, December a reimbursement: 4 months differ. Form 16: 15,00,000 − 2,00,000 − 1,48,056 = 11,51,944; bank 33,000 above",
+   "in": {
+    "csv": "Txn Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance\n30/04/2026,NEFT-ACME TECH PVT LTD-SALARY APR,R1,,96412.00,\n30/05/2026,NEFT-ACME TECH PVT LTD-SALARY MAY,R2,,96412.00,\n30/06/2026,NEFT-ACME TECH PVT LTD-SALARY JUN,R3,,96412.00,\n31/07/2026,NEFT-ACME TECH PVT LTD-SALARY JUL,R4,,96412.00,\n31/08/2026,NEFT-ACME TECH PVT LTD-SALARY AUG,R5,,96412.00,\n30/09/2026,SB INT.PD 01-07-2026 TO 30-09-2026,R6,,1840.00,\n02/10/2026,NEFT-ACME TECH PVT LTD-SALARY SEP,R7,,96412.00,\n31/10/2026,NEFT-ACME TECH PVT LTD-SALARY OCT,R8,,96412.00,\n30/11/2026,NEFT-ACME TECH PVT LTD-SALARY NOV,R9,,96412.00,\n30/11/2026,NEFT-ACME TECH PVT LTD-ARREARS,R10,,25000.00,\n31/12/2026,NEFT-ACME TECH PVT LTD-SALARY DEC,R11,,96412.00,\n31/12/2026,NEFT-ACME TECH PVT LTD-REIMB TRAVEL,R12,,8000.00,\n31/01/2027,NEFT-ACME TECH PVT LTD-SALARY JAN,R13,,96412.00,\n28/02/2027,NEFT-ACME TECH PVT LTD-SALARY FEB,R14,,91412.00,\n31/03/2027,NEFT-ACME TECH PVT LTD-SALARY MAR,R15,,96412.00,",
+    "yr": "2026-27",
+    "emp": "ACME",
+    "net": 96412,
+    "netx": "Feb 91,412",
+    "f16g": 1500000,
+    "f16t": 200000,
+    "f16d": 148056
+   },
+   "tol": 0,
+   "expect": {
+    "n.lines": 14,
+    "n.bank": 1184944,
+    "n.pay": 1151944,
+    "n.off": 4,
+    "n.f16net": 1151944,
+    "n.gap16": 33000,
+    "verdict": "~4 months differ",
+    "html": "~Bank above Form 16 by ₹33,000"
+   }
+  },
+  {
+   "name": "No employer name and no payslip figure: only lines with the word salary count (12 lines, 11,51,944)",
+   "in": {
+    "csv": "Txn Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance\n30/04/2026,NEFT-ACME TECH PVT LTD-SALARY APR,R1,,96412.00,\n30/05/2026,NEFT-ACME TECH PVT LTD-SALARY MAY,R2,,96412.00,\n30/06/2026,NEFT-ACME TECH PVT LTD-SALARY JUN,R3,,96412.00,\n31/07/2026,NEFT-ACME TECH PVT LTD-SALARY JUL,R4,,96412.00,\n31/08/2026,NEFT-ACME TECH PVT LTD-SALARY AUG,R5,,96412.00,\n30/09/2026,SB INT.PD 01-07-2026 TO 30-09-2026,R6,,1840.00,\n02/10/2026,NEFT-ACME TECH PVT LTD-SALARY SEP,R7,,96412.00,\n31/10/2026,NEFT-ACME TECH PVT LTD-SALARY OCT,R8,,96412.00,\n30/11/2026,NEFT-ACME TECH PVT LTD-SALARY NOV,R9,,96412.00,\n30/11/2026,NEFT-ACME TECH PVT LTD-ARREARS,R10,,25000.00,\n31/12/2026,NEFT-ACME TECH PVT LTD-SALARY DEC,R11,,96412.00,\n31/12/2026,NEFT-ACME TECH PVT LTD-REIMB TRAVEL,R12,,8000.00,\n31/01/2027,NEFT-ACME TECH PVT LTD-SALARY JAN,R13,,96412.00,\n28/02/2027,NEFT-ACME TECH PVT LTD-SALARY FEB,R14,,91412.00,\n31/03/2027,NEFT-ACME TECH PVT LTD-SALARY MAR,R15,,96412.00,",
+    "yr": "2026-27"
+   },
+   "tol": 0,
+   "expect": {
+    "n.lines": 12,
+    "n.bank": 1151944,
+    "verdict": "~Salary credits for the year"
+   }
+  }
+ ]
+}

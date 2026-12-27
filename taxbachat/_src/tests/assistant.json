@@ -1746,6 +1746,8 @@
   {"name": "Round-80 dispute-resolution-committee-checker: Reach", "eval": "TLR(\"dispute resolution committee eligibility\",\"dispute-committee\",\"dispute-resolution-committee-checker\")"},
   {"name": "Round-80 pay-demand-or-stay-planner: Reach", "eval": "TLR(\"pay tax demand in instalments\",\"demand-stay\",\"pay-demand-or-stay-planner\")"},
   {"name": "Round-80 notice-served-date-and-reply-clock: Reach", "eval": "TLR(\"is email notice valid\",\"notice-served\",\"notice-served-date-and-reply-clock\")"},
-  {"name": "Round-80 scrutiny-notice-first-response: Reach", "eval": "TLR(\"scrutiny notice reply\",\"scrutiny-first-reply\",\"scrutiny-notice-first-response\")"}
+  {"name": "Round-80 scrutiny-notice-first-response: Reach", "eval": "TLR(\"scrutiny notice reply\",\"scrutiny-first-reply\",\"scrutiny-notice-first-response\")"},
+  {"name": "Round-81 reopening-show-cause-reply: Reach", "eval": "TLR(\"reply to 148a notice\",\"reopen-show-cause\",\"reopening-show-cause-reply\")"},
+  {"name": "Round-81 tribunal-appeal-readiness: Reach", "eval": "TLR(\"cross objection itat\",\"tribunal-ready\",\"tribunal-appeal-readiness\")"}
  ]
 }

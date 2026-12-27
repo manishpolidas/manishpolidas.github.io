@@ -27,7 +27,7 @@
     rect: "Section 287(8): no rectification after four years from the end of the financial year in which the order or intimation being corrected was passed."
   };
 
-  TB.tool({
+  var cfg = {
     calc: function (v) {
       var D = T.data() || {}, big = D.big || 0;
       var nt = v.nt || "none";
@@ -112,5 +112,9 @@
         csv: [["Item", "Value"]].concat(rows.map(function (r) { return [r[0], r[1]]; }))
       };
     }
-  });
+  };
+  // round-81 reopening-show-cause-reply loads this file for the time limits: only start the tool on its own page.
+  TB.calc["tax-time-limits-checker"] = cfg.calc;
+  var f = document.getElementById("tf");
+  if (f && f.getAttribute("data-tool") === "tax-time-limits-checker") TB.tool(cfg);
 })();

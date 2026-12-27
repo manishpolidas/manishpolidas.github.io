@@ -1,0 +1,28 @@
+{
+ "page": "tribunal-appeal-readiness/",
+ "fn": "tribunal-appeal-readiness",
+ "tol": 0,
+ "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the date the order"}},
+  {"name": "Received 10 December: two months from 31 December = 28 February 2027, 63 days; 1% of 8.5 lakh = 8,500; five items to do", "in": {"side": "me", "ty": "new", "ot": "cita", "od": "2026-12-10", "when": "2026-12-27", "rel": "yes", "inc": 850000}, "expect": {"n.can": "yes", "n.last": 20270228, "n.left": 63, "n.fee": 8500, "n.total": 8500, "n.todo": 5, "rows": "~Form 115"}},
+  {"name": "Stay: 500 more; 20% of 2,40,000 = 48,000; two ready, stay paper added", "in": {"side": "me", "ty": "new", "ot": "cita", "od": "2026-12-10", "when": "2026-12-27", "rel": "yes", "inc": 850000, "stay": "yes", "dem": 240000, "k_ord": true, "k_first": true}, "expect": {"n.total": 9000, "n.deposit": 48000, "n.todo": 4}},
+  {"name": "Fee at 1,00,000", "in": {"side": "me", "ty": "new", "ot": "cita", "od": "2026-12-10", "when": "2026-12-27", "rel": "yes", "inc": 100000}, "expect": {"n.fee": 500}},
+  {"name": "Fee at 1,00,001", "in": {"side": "me", "ty": "new", "ot": "cita", "od": "2026-12-10", "when": "2026-12-27", "rel": "yes", "inc": 100001}, "expect": {"n.fee": 1500}},
+  {"name": "Fee at 2,00,000", "in": {"side": "me", "ty": "new", "ot": "cita", "od": "2026-12-10", "when": "2026-12-27", "rel": "yes", "inc": 200000}, "expect": {"n.fee": 1500}},
+  {"name": "Fee above 2,00,000: 1%", "in": {"side": "me", "ty": "new", "ot": "cita", "od": "2026-12-10", "when": "2026-12-27", "rel": "yes", "inc": 200001}, "expect": {"n.fee": 2001}},
+  {"name": "Fee cap at 10 lakh and above", "in": {"side": "me", "ty": "new", "ot": "cita", "od": "2026-12-10", "when": "2026-12-27", "rel": "yes", "inc": 5000000}, "expect": {"n.fee": 10000}},
+  {"name": "Assessed loss: lowest fee", "in": {"side": "me", "ty": "new", "ot": "cita", "od": "2026-12-10", "when": "2026-12-27", "rel": "yes", "inc": -50000}, "expect": {"n.fee": 500}},
+  {"name": "Not about total income", "in": {"side": "me", "ty": "new", "ot": "cita", "od": "2026-12-10", "when": "2026-12-27", "rel": "no", "inc": 850000}, "expect": {"n.fee": 500}},
+  {"name": "Income not given", "in": {"side": "me", "ty": "new", "ot": "cita", "od": "2026-12-10", "rel": "yes"}, "expect": {"n.fee": 0, "rows": "~Add the total income"}},
+  {"name": "Ordinary assessment: first appeal", "in": {"side": "me", "ty": "new", "ot": "ao", "od": "2026-12-10", "when": "2026-12-27", "rel": "yes", "inc": 850000}, "expect": {"n.can": "no", "n.last": 0, "n.todo": 0, "verdict": "~can’t go straight", "rows": "~Form 99"}},
+  {"name": "Not sure", "in": {"side": "me", "ty": "new", "ot": "ns", "od": "2026-12-10", "when": "2026-12-27", "rel": "yes", "inc": 850000}, "expect": {"n.can": "ask", "n.last": 20270228}},
+  {"name": "Last day", "in": {"side": "me", "ty": "new", "ot": "cita", "od": "2026-12-10", "when": "2027-02-28", "rel": "yes", "inc": 850000}, "expect": {"n.left": 0, "verdict": "~Appeal to the Tribunal by"}},
+  {"name": "A day late: delay request added", "in": {"side": "me", "ty": "new", "ot": "cita", "od": "2026-12-10", "when": "2027-03-01", "rel": "yes", "inc": 850000}, "expect": {"n.left": -1, "n.todo": 6, "verdict": "~was due by"}},
+  {"name": "Department appealed, notice 20 April 2027: 30 days = 20 May 2027; no fee; own date passed", "in": {"side": "dep", "ty": "new", "ot": "ao", "od": "2026-12-10", "when": "2027-05-20", "rel": "yes", "inc": 850000, "xd": "2027-04-20"}, "expect": {"n.xlast": 20270520, "n.xleft": 0, "n.fee": 0, "n.last": 20270228, "n.can": "yes", "rows": "~Form 116"}},
+  {"name": "Cross-objections a day late", "in": {"side": "dep", "ty": "new", "xd": "2027-04-20", "when": "2027-05-21"}, "expect": {"n.xleft": -1, "verdict": "~were due by"}},
+  {"name": "Department appealed, no notice date", "in": {"side": "dep", "ty": "new", "ot": "cita", "od": "2026-12-10", "when": "2026-12-27", "rel": "yes", "inc": 850000}, "expect": {"empty": true, "emptySub": "~date you got notice"}},
+  {"name": "Older year: Form 36, hedged", "in": {"side": "me", "ty": "old", "ot": "cita", "od": "2026-12-10", "when": "2026-12-27", "rel": "yes", "inc": 850000}, "expect": {"rows": "~Form 36", "notes": "~1961 Act"}},
+  {"name": "Check date before the order", "in": {"side": "me", "ty": "new", "ot": "cita", "od": "2026-12-10", "when": "2026-12-09", "rel": "yes", "inc": 850000}, "expect": {"empty": true, "emptySub": "~check date"}}
+ ]
+}

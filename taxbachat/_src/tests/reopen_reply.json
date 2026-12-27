@@ -1,0 +1,25 @@
+{
+ "page": "reopening-show-cause-reply/",
+ "fn": "reopening-show-cause-reply",
+ "tol": 0,
+ "today": "2029-06-15",
+ "cases": [
+  {"name": "No year", "in": {}, "expect": {"empty": true, "emptySub": "~Choose the tax year"}},
+  {"name": "All in order: 4 years from 31 March 2027 = 31 March 2031; section 280 notice by 30 June 2031; 10 days left; 3 lakh unexplained", "in": {"ty": "2026", "nd": "2029-06-10", "sv": "2029-06-10", "rb": "2029-06-25", "who": "ao", "info": "yes", "basis": "rms", "ei": 1800000, "ex": 1500000, "a_ret": true}, "expect": {"n.state": "in", "n.lim": 20310331, "n.raise": 0, "n.ask": 0, "n.left": 10, "n.rest": 300000, "rows": "~Jun 2031", "sheet": "~MY DRAFT REPLY (my own letter, not an official form)"}},
+  {"name": "On the last day of four years", "in": {"ty": "2026", "nd": "2031-03-31", "sv": "", "rb": "", "who": "ao", "info": "yes", "basis": "rms", "ei": 1800000, "ex": 1500000}, "expect": {"n.state": "in", "n.raise": 0, "n.ask": 1}},
+  {"name": "A day later, below 50 lakh: late, and the draft objects", "in": {"ty": "2026", "nd": "2031-04-01", "sv": "", "rb": "", "who": "ao", "info": "yes", "basis": "rms", "ei": 1800000, "ex": 1500000}, "expect": {"n.state": "late", "n.raise": 1, "sheet": "~I object to it on this ground"}},
+  {"name": "A day later, exactly 50 lakh: six years, 31 March 2033, nothing explained", "in": {"ty": "2026", "nd": "2031-04-01", "sv": "", "rb": "", "who": "ao", "info": "yes", "basis": "rms", "ei": 5000000, "ex": 0}, "expect": {"n.state": "in", "n.lim": 20330331, "n.raise": 0}},
+  {"name": "Six-year case where the explanation leaves 49 lakh: raised", "in": {"ty": "2026", "nd": "2031-04-01", "sv": "", "rb": "", "who": "ao", "info": "yes", "basis": "rms", "ei": 5000000, "ex": 100000}, "expect": {"n.state": "in", "n.raise": 1, "n.rest": 4900000, "sheet": "~whether the longer time limit applies"}},
+  {"name": "After six years, whatever the amount", "in": {"ty": "2026", "nd": "2033-04-01", "sv": "", "rb": "", "who": "ao", "info": "yes", "basis": "rms", "ei": 9000000, "ex": 0}, "expect": {"n.state": "late", "n.lim": 20330331}},
+  {"name": "After four years with no amount: depends", "in": {"ty": "2026", "nd": "2031-05-01", "who": "ao", "info": "yes", "basis": "rms"}, "expect": {"n.state": "cond", "n.raise": 1, "verdict": "~only if"}},
+  {"name": "Within one year of the year's end: too early, not before 1 April 2028", "in": {"ty": "2026", "nd": "2028-03-31", "sv": "", "rb": "", "who": "ao", "info": "yes", "basis": "rms", "ei": 1800000, "ex": 1500000}, "expect": {"n.state": "early", "n.lim": 20280401, "n.raise": 1}},
+  {"name": "Late but follows a court order: check, not raise (section 283)", "in": {"ty": "2026", "nd": "2033-04-01", "sv": "", "rb": "", "who": "ao", "info": "yes", "basis": "order", "ei": 1800000, "ex": 1500000}, "expect": {"n.state": "late", "n.raise": 0, "n.ask": 3}},
+  {"name": "Every other defect: no information, faceless centre, no source, 6 days", "in": {"ty": "2026", "nd": "2029-06-10", "sv": "2029-06-10", "rb": "2029-06-16", "who": "nfac", "info": "no", "basis": "ns", "ei": 1800000, "ex": 1500000}, "expect": {"n.raise": 4, "n.left": 1, "sheet": "~confirm the name and office"}},
+  {"name": "Seven days is not flagged", "in": {"ty": "2026", "nd": "2029-06-10", "sv": "2029-06-10", "rb": "2029-06-17", "who": "ao", "info": "yes", "basis": "rms", "ei": 1800000, "ex": 1500000}, "expect": {"n.raise": 0}},
+  {"name": "Old year: 1961 Act, no limit worked out", "in": {"ty": "old", "nd": "2029-06-10", "sv": "2029-06-10", "rb": "2029-06-25", "who": "ao", "info": "yes", "basis": "rms", "ei": 1800000, "ex": 1500000}, "expect": {"n.state": "old", "n.lim": 0, "n.ask": 1, "verdict": "~1961 Act", "sheet": "~148A of the Income-tax Act, 1961"}},
+  {"name": "Left-out income: updated return note", "in": {"ty": "2026", "nd": "2029-06-10", "sv": "2029-06-10", "rb": "2029-06-25", "who": "ao", "info": "yes", "basis": "rms", "ei": 1800000, "ex": 1500000, "a_miss": true}, "expect": {"notes": "~updated return", "sheet": "~was left out"}},
+  {"name": "Explained more than alleged", "in": {"ty": "2026", "nd": "2029-06-10", "sv": "2029-06-10", "rb": "2029-06-25", "who": "ao", "info": "yes", "basis": "rms", "ei": 1800000, "ex": 1800001}, "expect": {"empty": true, "emptySub": "~not more than"}},
+  {"name": "Reply date before it arrived", "in": {"ty": "2026", "nd": "2029-06-10", "sv": "2029-06-10", "rb": "2029-06-09", "who": "ao", "info": "yes", "basis": "rms", "ei": 1800000, "ex": 1500000}, "expect": {"empty": true, "emptySub": "~reply date is before"}},
+  {"name": "Reply date passed", "in": {"ty": "2026", "nd": "2029-06-01", "sv": "2029-06-01", "rb": "2029-06-14", "who": "ao", "info": "yes", "basis": "rms", "ei": 1800000, "ex": 1500000}, "expect": {"n.left": -1, "notes": "~has passed"}}
+ ]
+}

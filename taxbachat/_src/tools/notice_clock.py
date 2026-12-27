@@ -60,6 +60,7 @@ def tools(ui):
         empty="Enter the date the notice was sent or reached you.",
         out_title="Your reply clock",
         next=[("scrutiny-notice-first-response", "Scrutiny or inquiry notice? Papers and a draft reply", "en"),
+              ("reopening-show-cause-reply", "Show-cause before reopening a year? Check it and draft a reply", "en"),  # round-81 reopening-show-cause-reply
               ("notice-explainer", "What the notice means"),
               ("tax-message-scam-checker", "Not sure it is genuine? Check the message", "en"),
               ("tax-time-limits-checker", "Was the notice itself in time?")],

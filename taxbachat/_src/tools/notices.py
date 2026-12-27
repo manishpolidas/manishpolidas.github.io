@@ -253,12 +253,17 @@ def tools(ui):
     E, fld, seg, sel = ui.E, ui.fld, ui.seg, ui.sel
     A, B = ui.tool, ui.brk
 
-    opts = [("", "Not sure: use the words above")] + [(n["id"], n["name"]) for n in NOTICES]
+    opts = [("", "Not sure: use the words below")] + [(n["id"], n["name"]) for n in NOTICES]
     form1 = (ui.fs("Which notice?",
-                   fld("q", "What does it say?", "Words or a section number from the notice, such as 143(2), demand, scrutiny, AIS",
-                       "e.g. 139(9), demand, scrutiny", kind="text")
-                   + sel("n", "Or pick one", opts, "Choosing one overrides the words", pick="")
-                   + seg("act", "Section numbers", [("both", "Both Acts"), ("old", "1961 Act only")], pick=0)))
+                   # round-94 F12: the pick comes first, then the date (English on every language version; blank leaves the
+                   # result as it was). The word search and the Act switch are folded; a link that uses them opens the fold.
+                   # On the English page notice-explain.js puts the choices in plain words; the values stay the same.
+                   sel("n", "Pick the notice", opts, pick="")
+                   + '<div lang="en-IN">' + ui.date("nd", "Date on the message", "Gives your last date to reply") + "</div>"
+                   + ui.opt('<span lang="en-IN">Search by words or section number</span>',
+                            fld("q", "What does it say?", "Words or a section number from the notice, such as 143(2), demand, scrutiny, AIS",
+                                "e.g. 139(9), demand, scrutiny", kind="text")
+                            + seg("act", "Section numbers", [("both", "Both Acts"), ("old", "1961 Act only")], pick=0))))
 
     fake_html = ui.steps(FAKE)
     num_table = ui.table(["Notice", "1961 Act", "2025 Act"],
@@ -271,8 +276,8 @@ def tools(ui):
         keywords=["notice", "143(1)", "143(2)", "139(9)", "142(1)", "148", "148a", "156", "245", "270a", "133(6)", "scrutiny",
                   "demand", "defective return", "reassessment", "fake notice", "ais mismatch", "e-campaign", "intimation"],
         h1="Income tax notice explainer",
-        lede="Search by what the notice says or the section on it. You get what it means, how serious it is, the date to reply, "
-             "the steps on the e-filing portal and when to get a chartered accountant. Most notices can be handled calmly.",
+        lede="Got a tax message? Pick what it says and add its date. You get the last date to reply and one next step. "
+             "Most notices can be handled calmly.",
         form=form1,
         script="t/notice-explain.js",
         example={"n": "adj-143-1-a"},

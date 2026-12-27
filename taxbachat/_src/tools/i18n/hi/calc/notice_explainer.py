@@ -297,8 +297,8 @@ E.update({
     "Words or a section number from the notice, such as 143(2), demand, scrutiny, AIS":
         "नोटिस के शब्द या धारा का नंबर, जैसे 143(2), demand, scrutiny, AIS (शब्द अंग्रेज़ी में खोजे जाते हैं)",
     "e.g. 139(9), demand, scrutiny": "जैसे 139(9), demand, scrutiny",
-    "Or pick one": "या एक चुनें", "Choosing one overrides the words": "चुनने पर ऊपर के शब्द नहीं गिने जाते",
-    "Not sure: use the words above": "पक्का नहीं: ऊपर के शब्दों से खोजें",
+    "Pick the notice": "नोटिस चुनें",
+    "Not sure: use the words below": "पक्का नहीं: नीचे के शब्दों से खोजें",
     "Section numbers": "धाराओं के नंबर", "Both Acts": "दोनों अधिनियम", "1961 Act only": "सिर्फ़ 1961 का अधिनियम",
     "Pick a notice or type a few words.": "कोई नोटिस चुनें या कुछ शब्द लिखें।",
     # results (static/t/notice-explain.js)

@@ -563,7 +563,7 @@ Q("crypto", "invest", "How is crypto taxed in India?",
   "Gains from crypto and other virtual digital assets are taxed at a flat 30% (plus cess), with no deduction except what you paid for "
   "the asset, and a loss can’t be set off against other income. Transfers also carry 1% TDS. Report them in your return.",
   tl=["crypto-tax-calculator"], alt=["bitcoin tax", "crypto tax 30 percent", "cryptocurrency tax india", "vda tax", "crypto loss set off",
-  "crypto gains tax", "nft tax"], kw="crypto bitcoin vda virtual digital asset ethereum", s=["vda"])
+  "crypto gains tax", "crypto profit tax", "nft tax"], kw="crypto bitcoin vda virtual digital asset ethereum", s=["vda"])
 Q("fo-intraday", "invest", "How are F&O and intraday trades taxed?",
   "They are business income, not capital gains; intraday share trading is speculative. F&O losses offset any income except salary "
   "and carry forward 8 years if your return is filed on time; speculative losses carry forward 4 years and offset only speculative "
@@ -3065,7 +3065,7 @@ Q("appeal-grounds", "filing", "How do I write the grounds for a first income tax
 Q("tp-applies", "business", "I bill my foreign parent company. Do transfer pricing rules apply to me?",
   "Usually yes. If one of you is non-resident and you are linked in a way the law lists, such as 26% of the votes, you need an accountant’s report in "
   "Form 48 (section 172 of the Income-tax Act, 2025, old 92E). It has no minimum value. The full price records start when the year’s dealings are above "
-  "₹1 crore. A late report costs a fee of ₹50,000 or ₹1,00,000.",
+  "₹1 crore. A late report costs ₹50,000 or ₹1,00,000.",
   tl=["transfer-pricing-applicability-checker", "safe-harbour-it-services-checker"],
   alt=["transfer pricing applicability", "form 3ceb required", "form 48 accountant report", "invoice to foreign parent company tax", "associated enterprise test"],
   kw="transfer pricing associated enterprise foreign parent related party form 48 3ceb 92e 172 arm length report", s=["itd"], ck="2026-12-27")
@@ -3124,6 +3124,354 @@ Q("closing-business", "business", "I am closing my business or firm. What do I t
   alt=["notice of discontinuance of business", "dissolve partnership firm tax", "partner liability after firm closed", "shut down business income tax"],
   kw="close closing shut business firm dissolve dissolution discontinue notice partners liable 176 189 320 330", s=["itd"], ck="2026-12-27")
 # ---- END round-82 family-business-after-a-death, closing-a-firm-tax-checklist
+# ---- BEGIN round-83 ask-batch (answers for 45 calculators that had none)
+Q("advance-salary", "salary", "My employer paid me salary in advance. In which year is it taxed?",
+  "In the year you receive it, and not again when it falls due (section 15 of the Income-tax Act, 2025). If the advance pushes this year into a "
+  "higher slab, relief under section 157 (old 89) compares the extra tax now with the extra tax the same pay would cause in the years it "
+  "belongs to. You claim it with Form 39, which replaced Form 10E. The slabs for later years are not known yet, so any relief worked out now is "
+  "an estimate.",
+  tl=["advance-salary-relief-calculator", "salary-arrears-relief-calculator"],
+  alt=["advance salary tax", "salary received in advance relief", "got next year's salary early tax", "advance salary form 39"],
+  kw="advance salary early paid before due relief 157 89 form 39 10e rule 73", s=["itd"], ck="2026-12-27")
+Q("gain-advance-tax-catchup", "filing", "I made a capital gain late in the year. When do I pay advance tax on it?",
+  "The whole tax on the gain goes into the next advance tax instalment after the sale. After the March instalment, or if you missed a date, "
+  "paying that tax in full by 31 March still meets the relief from interest in section 425(4) of the Income-tax Act, 2025 (old 234C). The "
+  "relief covers only a gain or dividend: a shortfall on your regular income still costs interest. If you sold before a date you missed, the "
+  "Act’s words can be read two ways, and the calculator shows both figures.",
+  tl=["capital-gain-advance-tax-catchup", "advance-tax-calculator"],
+  alt=["advance tax on capital gains", "sold shares in november advance tax", "capital gain after december instalment", "234c relief for capital gains"],
+  kw="capital gain dividend late sale instalment catch up shortfall 234c 425 march", s=["itd"], ck="2026-12-27")
+Q("cgas-unused", "invest", "What happens to money left unused in my Capital Gains Account?",
+  "It is taxed as a long-term gain in the tax year the period ends, even if you never withdraw it. For a house or another long-term asset that "
+  "is when three years from the sale end; for farmland, two years (sections 82, 83 and 86 of the Income-tax Act, 2025, old 54, 54B and 54F). If "
+  "you sold a house, the unused money is taxed up to the gain it kept out of tax; for another asset such as shares, only a share of the gain "
+  "is. Ask your bank early how to close the account, as it may need forms and your tax officer’s approval.",
+  tl=["cgas-unused-balance-tax", "reinvestment-deadline-tracker"],
+  alt=["unused capital gains account money", "cgas unutilised amount tax", "capital gain account scheme three years over", "cgas balance not used for house"],
+  kw="cgas capital gains account scheme unused unutilised balance leftover three years 54 54f 54b 82 86", s=["itd"], ck="2026-12-27")
+Q("commuted-pension-split", "salary", "How much of my commuted pension lump sum is tax-free if I worked for a private company?",
+  "If you also received gratuity, the commuted value of one third of your full pension is tax-free; without gratuity, one half (section 19(1) "
+  "of the Income-tax Act, 2025, old 10(10A)). The rest is taxed as salary in the year you receive it. For government staff, the defence "
+  "services and local authorities the whole lump sum is tax-free. This holds in both regimes.",
+  tl=["commuted-pension-calculator", "retirement-lumpsum-relief-calculator", "gratuity-calculator"],
+  alt=["one third or half commuted value", "commutation lump sum private company", "commuted value of pension private employee"],
+  kw="commuted commutation one third half private employer 10(10a) 19", s=["itd"], ck="2026-12-27")
+Q("crypto-gift-swap", "invest", "A friend gave me crypto, or I swapped one coin for another. Is it taxed?",
+  "A gift of crypto from someone who is not a relative is your income at slab rates, on its whole value, once the year’s gifts of such property "
+  "pass ₹50,000. A swap is a sale of the coin you give up: the gain is taxed at a flat 30% before cess, even if no money reached your bank. A "
+  "loss on a swap cannot be set off or carried forward. The Rules do not say how to value a gifted coin, so the calculator takes the market "
+  "price on the day you got it.",
+  tl=["crypto-gift-and-swap-checker", "crypto-tax-calculator", "gift-year-meter"],
+  alt=["gift of bitcoin from friend", "swap bitcoin for ethereum tax", "crypto to crypto swap", "friend sent me a coin"],
+  kw="coin gift gifted swap swapped exchange friend token", s=["itd"], ck="2026-12-27")
+Q("same-year-loss-setoff", "invest", "Which income can I set this year’s loss against: salary, interest or gains?",
+  "It depends on the loss (sections 108 to 113 of the Income-tax Act, 2025). An F&O or business loss can reduce any income except salary; an "
+  "intraday loss only speculation profit; a short-term capital loss can reduce any capital gain, a long-term one only long-term gains. A house "
+  "property loss can reduce up to ₹2 lakh of other income, in the old regime only. You cannot hold a loss back for a better year if there is "
+  "income it can meet this year.",
+  tl=["current-year-loss-setoff-planner", "loss-carry-forward-register"],
+  alt=["set off f&o loss against salary", "can share loss reduce interest income", "set off loss this year", "intraday loss set off against capital gain"],
+  kw="set off setoff loss losses same year salary interest heads order 108 109 110 111 112 113", s=["itd"], ck="2026-12-27")
+Q("gift-daughter-in-law-business", "family", "I gave money to my son’s wife and she put it in her business. Is her profit taxed as mine?",
+  "Only a share of it: the income × your gift money in the business ÷ her total capital, both on 1 April (section 99(2) of the Income-tax Act, "
+  "2025, old 64(1)), worked out afresh each year. The same formula applies to a gift to your wife or husband that goes into a business or firm. "
+  "Gift money she keeps outside the business is not under this formula: all its income is yours. For money put in after 1 April the reading is "
+  "not settled.",
+  tl=["daughter-in-law-and-reinvested-gift-checker", "whose-income-is-it-clubbing-checker"],
+  alt=["gift to daughter in law clubbing", "money gifted to daughter in law", "son's wife income added to mine", "gift to wife invested in her business"],
+  kw="daughter in law son's wife gift capital business firm clubbing 64 99 proportion", s=["itd"], ck="2026-12-27")
+Q("death-benefits-family", "family", "My husband died while in service. Which payments from his employer are taxed?",
+  "We are sorry for your loss. Gratuity paid to the widow, children or dependants is tax-free up to the gratuity limits, and money from an "
+  "approved superannuation fund is tax-free. Family pension is taxed as your other income, after a deduction; unpaid salary up to the date of "
+  "death is taxed as the employee’s salary, in the final return the legal heir files. How leave pay and ex gratia money are treated is not "
+  "clear from the Act, so ask the employer and a tax adviser.",
+  tl=["death-benefits-to-family-tax-sorter", "family-pension-tax-calculator", "tax-after-a-death"],
+  alt=["employer dues paid after death of employee", "death in service benefits tax", "employer paid widow after death", "ex gratia on death of employee"],
+  kw="died death in service widow employer ex gratia unpaid dues", s=["itd"], ck="2026-12-27")
+Q("gallantry-disability-pension", "misc", "Is a gallantry award pension or an armed forces disability pension tax-free?",
+  "It can be, in both regimes. Your own pension is tax-free after a Param Vir, Maha Vir or Vir Chakra or another notified award from government "
+  "service, and so is the family pension of an awardee (Schedule III of the Income-tax Act, 2025, old 10(18)). A disability pension is tax-free "
+  "for members invalided out for a disability caused or made worse by service, an entry the Finance Act, 2026 added. If the bank deducted TDS "
+  "on an exempt pension, give the pension office the proof and claim the TDS back in your return.",
+  tl=["defence-gallantry-and-operational-pension-checker", "family-pension-tax-calculator"],
+  alt=["disability pension army tax", "vir chakra award", "invalided out of service", "gallantry award pension exempt"],
+  kw="gallantry award vir chakra disability pension invalided army armed forces paramilitary operational", s=["itd"], ck="2026-12-27")
+Q("demat-fifo", "invest", "I am selling some of my shares. Can I choose which lot is sold first?",
+  "No. For shares in demat the oldest go first: the cost and the holding period follow first in, first out (section 67(7) of the Income-tax "
+  "Act, 2025, old 45(2A)). So one sale can be part long-term and part short-term, and your average price is not used. The Act does not say "
+  "whether the order runs across all your demat accounts; brokers usually keep it separately for each account.",
+  tl=["demat-fifo-lot-picker", "share-capital-gains-calculator"],
+  alt=["fifo shares demat", "which shares are sold first", "first in first out shares tax", "average price or fifo for shares"],
+  kw="fifo first in first out lot lots demat average price oldest newest 67(7) 45(2a)", s=["itd"], ck="2026-12-27")
+Q("disability-certificate-expiry", "deductions", "My disability certificate expired during the year. Do I lose the deduction?",
+  "Not for that year. A temporary certificate counts up to the end of the tax year in which it expires; after that you need a new one, given "
+  "with that year’s return (sections 127 and 154 of the Income-tax Act, 2025, old 80DD and 80U, and rule 61). The deduction is for the old "
+  "regime and residents of India only. For a certificate under the 2016 law or a UDID card, check what to attach, as rule 61 still names the "
+  "older forms.",
+  tl=["disability-certificate-tracker", "disability-deduction-calculator"],
+  alt=["disability certificate expired", "disability certificate renewal 80u", "udid card for 80dd", "temporary disability certificate validity"],
+  kw="disability certificate expired expiry renew renewal reassessment temporary permanent udid form 30 form 10ia", s=["itd"], ck="2026-12-27")
+Q("disabled-dependant-policy", "deductions", "Can I deduct a policy that will support my disabled child after I die?",
+  "Yes, in the old regime, for a resident in India, if the scheme is approved for a dependant with a disability (section 127 of the Income-tax "
+  "Act, 2025, old 80DD). It must pay your dependant, or someone who receives it for their benefit, when you die or once you are 60 or older and "
+  "have stopped paying in. If your dependant dies first, what you paid in counts as your income in the year you get it back. Whether the "
+  "deduction is capped at what you spent is not confirmed.",
+  tl=["disabled-dependant-policy-checker", "disability-deduction-calculator"],
+  alt=["jeevan aadhar policy 80dd", "insurance policy for disabled child", "policy for handicapped dependant", "disabled dependant dies first policy refund"],
+  kw="policy insurance annuity disabled dependant child support lic scheme 80dd 127 nominee", s=["itd"], ck="2026-12-27")
+Q("divorce-asset-income", "family", "We are separated or divorced. Who is taxed on income from assets I gave my spouse?",
+  "While you are still married, income from an asset you gave for nothing is normally yours, even if you live apart (section 99 of the "
+  "Income-tax Act, 2025, old 64). It is the receiver’s if the asset was transferred for its full worth, or in connection with an agreement to "
+  "live apart. After a divorce the calculator treats the income as the receiver’s; that is our reading, as the Act does not say it in words. "
+  "Whether alimony or a settlement is itself taxed is a separate question it does not answer.",
+  tl=["divorce-separation-asset-income-checker", "whose-income-is-it-clubbing-checker"],
+  alt=["clubbing after divorce", "agreement to live apart", "separated from wife rent income tax", "asset transferred in divorce settlement"],
+  kw="divorce divorced separation separated live apart agreement alimony settlement asset spouse clubbing", s=["itd"], ck="2026-12-27")
+Q("employer-pays-perk-tax", "salary", "My company bears the tax on my perks. Is that tax added to my income?",
+  "Not for a perk in kind: the tax your employer chooses to pay on it is left out of your income, in both regimes (Schedule III of the "
+  "Income-tax Act, 2025, old 10(10CC)). The perk itself is still taxed. Tax your employer pays on cash is your own bill paid for you, so it is "
+  "added to your salary. You get credit for the tax paid on your behalf: check that it shows in Form 168 before you file.",
+  tl=["employer-paid-perk-tax-checker", "form-123-perquisite-statement-checker"],
+  alt=["employer bears tax on perquisites", "company pays my income tax", "grossed up perk tax", "tax on tax paid by employer"],
+  kw="employer bears pays tax on perk perquisite gross up grossed 10(10cc) non monetary kind", s=["itd"], ck="2026-12-27")
+Q("employer-pf-nps-7-5-lakh", "salary", "My employer’s PF and NPS contributions cross ₹7.5 lakh. What is taxed?",
+  "The part above ₹7.5 lakh in a tax year is taxed as a perk in your salary, and so is what that excess earns in every later year (section "
+  "17(1)(h) and (i) of the Income-tax Act, 2025). The employer’s PF, NPS and approved superannuation contributions count together; your own PF "
+  "or VPF does not. Form 130 (old Form 16) should show both amounts as perquisites. If it doesn’t, add them in your return.",
+  tl=["employer-pf-nps-excess-calculator", "employer-nps-calculator"],
+  alt=["7.5 lakh limit employer contribution", "employer pf nps superannuation excess taxable", "annual accretion perquisite", "employer contribution above 7.5 lakh"],
+  kw="employer contribution pf nps superannuation 7.5 lakh excess perquisite accretion rule 16", s=["itd"], ck="2026-12-27")
+Q("employer-school-perk", "salary", "My child studies free at my employer’s school. Is it taxed?",
+  "Nothing is taxed for a child while the value is within the monthly amount in rule 15(4). Above it, the benefit is a perk taxed as salary in "
+  "both regimes; payroll may tax only the excess, so the calculator shows both readings. The value is the fee a similar school nearby charges, "
+  "less what you pay. The calculator counts it only if you are a director, hold 20% or more of the votes, or your salary in money is over ₹4 "
+  "lakh.",
+  tl=["employer-school-perk-calculator", "employer-perks-tax-checker"],
+  alt=["free education employer school perquisite", "company school concession tax", "employer pays my child's school fees", "concessional schooling perk"],
+  kw="free school schooling education employer's own school perk perquisite child fee concession", s=["itd"], ck="2026-12-27")
+Q("form-123-perks", "salary", "What is Form 123, and what if the perks shown in it are wrong?",
+  "It is your employer’s statement of your perks and their value, and it does the job of Form 12BA from tax year 2026-27. You get it if your "
+  "salary is over ₹1,50,000; at or below that, the perks go in the columns of Form 130 (rule 204(2)). Check each line, value less what was "
+  "recovered from you, against your payslips, and write to payroll about a gap. If it isn’t corrected before you file, report your correct "
+  "salary in your return and keep your payslips and letters.",
+  tl=["form-123-perquisite-statement-checker", "employer-paid-perk-tax-checker"],
+  alt=["form 12ba", "form 123 perquisites", "perquisite statement wrong", "employer did not give perquisite statement"],
+  kw="form 123 12ba perquisite perks statement value employer particulars 392", s=["itd"], ck="2026-12-27")
+Q("gift-running-total", "family", "Several friends gave me small gifts this year. Do they add up for the ₹50,000 limit?",
+  "Yes. It is one yearly total from all non-relatives together, not a limit for each person: ten friends sending ₹6,000 each make ₹60,000, and "
+  "once the total is more than ₹50,000 all of it is taxed. Money is one total; shares, gold, jewellery, art and crypto together are another; "
+  "land and buildings are tested one property at a time (section 92 of the Income-tax Act, 2025). The count restarts on 1 April.",
+  tl=["gift-year-meter", "gift-tax-calculator"],
+  alt=["gift limit per person or total", "50000 gift limit per friend", "gifts from many friends total", "track gifts received this year"],
+  kw="gifts friends several many total add up aggregate per person running count yearly", s=["itd"], ck="2026-12-27")
+Q("health-premium-proof", "deductions", "Can I claim 80D if I paid the premium in cash or for three years at once?",
+  "Cash works only for a preventive check-up; premiums and medical bills need another mode such as card, UPI or cheque (section 126 of the "
+  "Income-tax Act, 2025, old 80D). A premium for several years is divided equally over the tax years in which the cover runs, and you claim one "
+  "part each year. A three-year policy that starts in the middle of a year can run in four tax years; that is our reading, so compare it with "
+  "your insurer’s certificate. The deduction is in the old regime only.",
+  tl=["health-deduction-proof-checker", "health-insurance-80d-calculator"],
+  alt=["80d cash payment", "multi year health insurance premium 80d", "three year health policy deduction", "paid mediclaim premium in cash"],
+  kw="80d 126 cash premium multi year three years lump sum proof preventive check up mediclaim", s=["itd"], ck="2026-12-27")
+Q("employer-paid-holiday", "salary", "My employer paid for my family’s holiday. Is it taxed?",
+  "Yes. What your employer spends on a holiday for you or your household is taxed as salary at any salary level (section 17(1)(e) of the "
+  "Income-tax Act, 2025 and rule 15(5)). So are your family’s costs on your official tour, and the extra days when a tour turns into a "
+  "vacation. The rule does not define when a team offsite is a holiday, so ask payroll.",
+  tl=["holiday-and-tour-perk-calculator", "employer-perks-tax-checker"],
+  alt=["company sponsored vacation tax", "wife came on official tour tax", "official tour extended to vacation", "company offsite trip taxable"],
+  kw="holiday vacation trip tour official extended family employer paid sponsored offsite perk", s=["itd"], ck="2026-12-27")
+Q("home-loan-30000-limit", "deductions", "Why is my home loan interest limited to ₹30,000 and not ₹2 lakh?",
+  "For a home you don’t let out, the ₹2 lakh limit needs three things: a loan to buy or build, a home finished within five years from the end "
+  "of the tax year you borrowed in, and an interest certificate from the lender. Miss any one and the limit is ₹30,000 (section 22(2) of the "
+  "Income-tax Act, 2025, old 24(b)). A loan for repairs gets ₹30,000. The Act makes no exception for a builder’s delay.",
+  tl=["home-loan-2-lakh-eligibility", "home-loan-tax-calculator"],
+  alt=["30000 home loan interest limit", "construction not completed in 5 years home loan", "home loan interest repair renovation limit", "builder delay home loan interest deduction"],
+  kw="home loan interest 30000 limit five years completion builder delay repair renovation certificate 24b 22", s=["itd"], ck="2026-12-27")
+Q("swap-or-transfer-taxable", "invest", "I am exchanging my plot for a flat. Is a swap taxed when no money changes hands?",
+  "Yes: an exchange is a transfer, so each person works out a gain on what they gave up. If the stamp duty value of your land is more than 110% "
+  "of what you get, that value counts as the price (section 78(1) of the Income-tax Act, 2025). A gift, a will or an HUF partition is usually "
+  "not taxed when it happens (section 70, old 47): the new owner takes over the old cost. A family settlement is not named in section 70, so "
+  "the calculator marks it as unclear.",
+  tl=["is-this-transfer-taxable", "property-capital-gains-calculator"],
+  alt=["exchange of property tax", "swap flats with brother", "family settlement capital gains", "property exchange deed capital gain"],
+  kw="exchange swap barter plot flat brothers family settlement transfer no money", s=["itd"], ck="2026-12-27")
+Q("joining-bonus-non-compete", "salary", "Is a joining bonus or a non-compete payment from my employer taxed as salary?",
+  "Usually yes. Money from an employer before you join, when the job ends or after you leave counts as profits in lieu of salary (section 18 of "
+  "the Income-tax Act, 2025). A non-compete sum from someone you never worked for is not under section 18; for a business or profession it is "
+  "business income, unless it is for transferring the right to carry on the business. Section 18 does not deal with a joining bonus you pay "
+  "back, so ask your employer how it shows in Form 16.",
+  tl=["joining-and-exit-payment-head-checker", "advance-salary-relief-calculator"],
+  alt=["joining bonus tax", "non compete fee taxable", "sign on bonus tax", "severance ex gratia from employer tax", "joining bonus returned to employer"],
+  kw="joining sign on bonus non compete severance ex gratia exit payment profits in lieu", s=["itd"], ck="2026-12-27")
+Q("coowner-rent-split", "invest", "My brother and I own a rented flat, but he gets all the rent. Who pays the tax?",
+  "Each of you, on your own share, whoever’s bank account the rent goes to. Co-owners with definite shares are taxed separately (section 24(1) "
+  "of the Income-tax Act, 2025, old 26). The shares come from the deed, will or settlement; you cannot pick a split each year to suit your "
+  "slabs. Each owner takes 30% off their part and deducts interest only on their own borrowing for the property.",
+  tl=["let-out-coowner-rent-splitter", "rental-income-tax-calculator"],
+  alt=["joint property rent tax split", "co owner rental income", "rent received by one co owner", "jointly owned flat rent in one name"],
+  kw="co owner coowner joint jointly owned rent rental split share brother one account", s=["itd"], ck="2026-12-27")
+Q("life-premium-cap", "deductions", "Is my whole life insurance premium deductible under 80C?",
+  "Only up to a share of the sum assured: 10% for a policy issued from 1 April 2012, 20% for an older one, and 15% for a person with a "
+  "disability or listed illness if issued from 1 April 2013 (section 123 of the Income-tax Act, 2025, old 80C, and Schedule XV). The part over "
+  "the cap is lost. It covers you, your spouse and any child, not your parents, and shares the ₹1.5 lakh limit. The deduction is in the old "
+  "regime only.",
+  tl=["life-premium-80c-cap-checker", "deduction-checker"],
+  alt=["life insurance premium 80c limit 10 percent of sum assured", "lic premium for parents 80c", "single premium policy 80c", "lic premium more than 10 percent of sum assured"],
+  kw="life insurance lic premium sum assured 10 percent 20 percent cap single premium married daughter 80c 123", s=["itd"], ck="2026-12-27")
+Q("employer-medical-bill", "salary", "My employer reimbursed my medical bills. Is it taxable?",
+  "Ordinary bills from a private clinic or chemist, and a fixed medical allowance, are taxed as salary in both regimes. Left out are treatment "
+  "in a hospital your employer runs, in a government or approved hospital, or for a listed serious illness in a hospital the Chief Commissioner "
+  "approved (section 17(2) of the Income-tax Act, 2025). So are health insurance premiums under an approved scheme. Family here means your "
+  "spouse and children, and parents, brothers and sisters who mainly depend on you.",
+  tl=["medical-bill-from-employer-checker", "form-123-perquisite-statement-checker"],
+  alt=["medical reimbursement taxable", "medical allowance tax", "company paid hospital bill", "medical bills from employer exempt"],
+  kw="medical bill bills reimbursement reimbursed hospital clinic chemist employer allowance perk", s=["itd"], ck="2026-12-27")
+Q("child-actor-income", "family", "My minor child earns from acting or sport. Is it added to my income?",
+  "No: what a child earns from their own work, skill or talent is the child’s own income, and so is any income of a child with a disability "
+  "specified in section 154 (section 99(1)(c) of the Income-tax Act, 2025, old 64(1A)). Interest, dividends and other income go to the parent "
+  "with the higher income. The interest later earned on the child’s fees is added to the parent in the calculator, the cautious reading. If the "
+  "child’s own income is above the tax-free limit, a parent or guardian files a return for the child.",
+  tl=["minor-disabled-or-talent-income-checker", "child-income-clubbing-calculator"],
+  alt=["child artist income tax", "minor child actor income", "child youtube income tax", "prize won by my child", "disabled minor child income clubbing"],
+  kw="minor child actor artist sport player talent skill prize contest disability own income clubbing", s=["itd"], ck="2026-12-27")
+Q("nps-partial-withdrawal", "deductions", "Can I take part of my NPS money out before retirement tax-free?",
+  "Yes, up to 25% of what you yourself put in; your employer’s money and the growth are left out (Schedule III of the Income-tax Act, 2025). "
+  "The withdrawal must follow PFRDA’s rules: normally three years in NPS, a reason on its list and a limited number of withdrawals. The Act "
+  "does not say if the 25% is one limit for life, so the calculator uses that more careful reading. The rule names employees and a minor’s "
+  "parent or guardian, not the self-employed.",
+  tl=["nps-partial-withdrawal-tax-checker", "pension-scheme-exit-tax-checker"],
+  alt=["nps partial withdrawal", "nps 25 percent withdrawal", "withdraw nps for child education", "nps vatsalya partial withdrawal"],
+  kw="nps partial withdrawal 25 percent own contributions tier i before retirement vatsalya", s=["itd"], ck="2026-12-27")
+Q("nri-skip-return-investments", "nri", "I am an NRI with dividends and some NRO interest. Can I skip the Indian return?",
+  "NRO interest breaks the no-return rules, however small, and so do rent, short-term gains and gains on fund units. You can skip only if all "
+  "your income is dividends or similar income (section 207(8) of the Income-tax Act, 2025, old 115A(5)) or from foreign-exchange assets "
+  "(section 216, old 115G), with the TDS due already cut. Otherwise file if income before deductions is above the basic exemption, or TDS and "
+  "TCS reach ₹25,000. Filing anyway can get back TDS that is more than your tax.",
+  tl=["nri-need-i-file-on-investments", "nri-share-fund-tax-calculator"],
+  alt=["nri nro interest file return", "nri only dividend income return", "nri skip itr", "nri claim tds back by filing"],
+  kw="nri skip return dividends nro interest investments 115a 115g 207 216 tds refund", s=["itd"], ck="2026-12-27")
+Q("nri-115f-reinvest", "nri", "I am an NRI who sold Indian shares bought with foreign currency. Can I reinvest to save the tax?",
+  "Yes, for a long-term gain: put the whole net sale price, not just the gain, into listed kinds of Indian assets within six months and none of "
+  "the gain is taxed; put in part and the same part is spared (section 215 of the Income-tax Act, 2025, old 115F). Shares in an Indian company, "
+  "debentures of or deposits with one that is not private, and central government securities count. Property and fund units do not. Sell or "
+  "cash the new asset within three years and the spared gain is taxed.",
+  tl=["nri-reinvest-within-six-months", "nri-share-fund-tax-calculator"],
+  alt=["section 115f", "nri reinvest within six months", "nri capital gain exemption reinvest shares", "nri foreign exchange asset reinvestment"],
+  kw="nri reinvest reinvestment six months 115f 215 foreign exchange asset net consideration", s=["itd"], ck="2026-12-27")
+Q("nps-early-exit", "deductions", "If I exit NPS early or close the account, how much is taxed?",
+  "Cash up to 60% of the total payable is exempt, at retirement or before it (Schedule II of the Income-tax Act, 2025). Cash above that is "
+  "taxed at your slab. Money used to buy an annuity in the same tax year is not counted, but the pension it pays is taxed each year. PFRDA’s "
+  "rules decide how much you may take in cash; they changed recently and differ for early exits, so check them first.",
+  tl=["pension-scheme-exit-tax-checker", "nps-partial-withdrawal-tax-checker"],
+  alt=["nps premature exit tax", "close nps account before 60", "nps exit 60 percent annuity", "opt out of nps tax"],
+  kw="nps early premature exit close account opt out annuity 60 percent cash", s=["itd"], ck="2026-12-27")
+Q("pf-before-five-years-recompute", "deductions", "I took my PF out before five years. Why is my past years’ tax worked out again?",
+  "Unless an exception applies, such as ill-health or your employer’s business closing, the Act treats the fund as if it had never been "
+  "recognised (Schedule XI of the Income-tax Act, 2025). Each past year is worked out again: the deduction you claimed on your own "
+  "contributions is taken back, and the employer’s contributions and interest are added. The extra tax is payable for the year of withdrawal, "
+  "and TDS on the payout is only a credit against it. The Act does not spell out every step, so the officer’s figure can differ.",
+  tl=["pf-early-withdrawal-recompute", "epf-withdrawal-tax-calculator"],
+  alt=["pf withdrawn before 5 years past tax recalculated", "epf early withdrawal extra tax each year", "pf withdrawal before five years 80c reversed", "unrecognised pf recompute"],
+  kw="pf epf withdrawal before five years recompute past years 80c reversed taken back unrecognised schedule xi", s=["itd"], ck="2026-12-27")
+Q("pf-interest-above-2-5-lakh", "deductions", "I put more than ₹2.5 lakh a year in PF and VPF. What interest is taxed?",
+  "Only the interest on your own contributions above ₹2.5 lakh a year, or ₹5 lakh in a fund your employer puts nothing into, such as GPF. The "
+  "extra goes into a taxable account, and its interest is taxed every year until you withdraw it, even if you later drop under the limit (rule "
+  "277 of the Income-tax Rules, 2026, old rule 9D). The contribution itself is not taxed again. The limit is the same in both regimes.",
+  tl=["pf-taxable-interest-calculator", "employer-pf-nps-excess-calculator"],
+  alt=["vpf interest taxable", "pf contribution above 2.5 lakh", "taxable pf account", "epf interest tax on excess contribution", "is vpf worth it after tax"],
+  kw="vpf pf epf gpf own contribution above 2.5 lakh 5 lakh taxable interest rule 9d 277", s=["itd"], ck="2026-12-27")
+Q("new-policy-tax-free-maturity", "deductions", "I am about to buy a life policy or ULIP. Will the maturity money be tax-free?",
+  "Two tests must hold in every year of the policy (Schedule II of the Income-tax Act, 2025, old 10(10D)): the yearly premium must be within "
+  "10% of the sum assured, or 15% for a disability or listed illness, and your premiums on all such policies together must stay within ₹5 lakh, "
+  "or ₹2.5 lakh for ULIPs. Buying two smaller policies does not help with the total. A payout on death is tax-free without these tests.",
+  tl=["policy-exemption-before-you-buy", "life-insurance-maturity-tax-calculator"],
+  alt=["ulip 2.5 lakh limit", "5 lakh premium limit life insurance", "tax free returns insurance plan before buying", "should i buy two smaller policies"],
+  kw="buy new policy ulip quote premium 5 lakh 2.5 lakh sum assured ten times maturity 10(10d)", s=["itd"], ck="2026-12-27")
+Q("employer-pf-above-12", "salary", "My employer puts more than 12% of salary in my PF. Is the extra taxed?",
+  "From 1 April 2026 the 12% limit is gone, so the extra is not taxed by this rule; for tax year 2025-26 it was added to salary. Interest "
+  "credited above the rate the government notifies is still added to your salary (Schedule XI of the Income-tax Act, 2025, as changed by the "
+  "Finance Act, 2026). Employer PF, NPS and superannuation above ₹7.5 lakh in all is still a taxable perk. We could not confirm the notified "
+  "rate in force, so ask your PF trust or payroll.",
+  tl=["recognised-pf-excess-salary-checker", "employer-pf-nps-excess-calculator"],
+  alt=["employer pf above 12 percent", "pf trust interest above notified rate", "12 percent employer pf limit removed", "company pf trust higher interest taxable"],
+  kw="employer pf contribution above 12 percent salary recognised provident fund trust interest notified rate", s=["itd"], ck="2026-12-27")
+Q("reinvestment-clawback", "invest", "I saved tax by buying a new house or 54EC bonds. What if I sell them early?",
+  "The gain you kept out of tax can come back. The new house must be kept for three years and the bonds for five (sections 82, 85 and 86 of the "
+  "Income-tax Act, 2025, old 54, 54EC and 54F). A loan against the bonds in that time counts as cashing them. If you claimed relief on another "
+  "asset such as shares, buying another house within two years of that sale, or building one within three, also brings the gain back.",
+  tl=["reinvestment-clawback-checker", "reinvestment-deadline-tracker"],
+  alt=["sell new house within 3 years after 54", "loan against 54ec bonds", "54f second house bought", "54ec bonds sold before 5 years"],
+  kw="sell early new house bonds 54 54ec 54f withdrawn clawback comes back loan pledge second house three years five years", s=["itd"], ck="2026-12-27")
+Q("school-fee-parts-80c", "deductions", "Which part of my child’s school fee bill counts for 80C?",
+  "In the old regime, only the tuition fee, for full-time education at a school, college or university in India (section 123 of the Income-tax "
+  "Act, 2025, old 80C, and Schedule XV). Development fees, donations, transport, hostel, meals, books and uniform do not count. Each parent can "
+  "claim for any two children, for the part they pay, within their own ₹1.5 lakh limit. The Act does not say how exam, library or laboratory "
+  "fees are treated, so the calculator leaves them out.",
+  tl=["school-fees-80c-checker", "deduction-checker"],
+  alt=["development fee 80c", "school bus fee 80c", "tuition fee split between parents", "three children tuition fee 80c", "coaching class fees 80c"],
+  kw="school fee bill parts development transport bus hostel books uniform tuition 80c both parents split three children", s=["itd"], ck="2026-12-27")
+Q("senior-no-advance-tax", "filing", "Do senior citizens have to pay advance tax?",
+  "Not if you are a resident, 60 or more at any time in the tax year, with no business or professional income (section 403(3) of the Income-tax "
+  "Act, 2025, old 207(2)). The tax is still due: pay the balance in one go before you give the return. Capital gains do not end the exemption, "
+  "but a consulting fee, F&O trading or a partner’s interest from a firm does. It does not cover a non-resident parent or an HUF.",
+  tl=["senior-advance-tax-exemption-checker", "advance-tax-calculator"],
+  alt=["senior citizen advance tax exemption", "advance tax for retired person", "advance tax above 60 years", "senior citizen consulting income advance tax"],
+  kw="senior citizen advance tax exempt 60 resident no business income 207 403", s=["itd"], ck="2026-12-27")
+Q("serious-illness-prescription", "deductions", "Which doctor’s prescription do I need for the 80DDB deduction?",
+  "In the old regime, one from the specialist the rule names for the illness: for cancer an oncologist with a D.M. in Oncology, for kidney "
+  "failure a nephrologist or urologist (section 128 of the Income-tax Act, 2025, old 80DDB, and rule 62). A full-time specialist in general or "
+  "internal medicine at a government hospital can also write it. The limit is ₹40,000, or ₹1 lakh if the patient is a senior citizen, less what "
+  "an insurer or employer paid back.",
+  tl=["serious-illness-prescription-checker", "disability-deduction-calculator"],
+  alt=["80ddb certificate", "80ddb prescription cancer", "deduction for cancer treatment", "kidney dialysis tax deduction", "80ddb after insurance claim"],
+  kw="80ddb 128 serious illness disease prescription certificate specialist doctor cancer kidney dialysis parkinson thalassaemia", s=["itd"], ck="2026-12-27")
+Q("spouse-salary-clubbing", "family", "My wife draws a salary from my company. Will it be added to my income?",
+  "It can be, if you alone or with your relatives hold at least 20% of the votes in the company, or 20% of the profits in another concern, at "
+  "any time in the year (section 99 of the Income-tax Act, 2025). The pay goes to whichever of you has the higher income before adding it. It "
+  "is left out only if it comes solely from her own technical or professional knowledge, experience and qualification. Keep proof of the work "
+  "and that the pay is fair.",
+  tl=["spouse-salary-from-family-business-checker", "whose-income-is-it-clubbing-checker"],
+  alt=["salary to wife from own company", "spouse salary clubbing substantial interest", "husband paid by my firm clubbing", "wife director salary clubbed"],
+  kw="wife husband spouse salary remuneration own company firm substantial interest 20 percent clubbing qualification", s=["itd"], ck="2026-12-27")
+Q("superannuation-leaving-early", "salary", "I am leaving my job. Is my superannuation fund money taxed?",
+  "A payout on retirement, incapacity or death is tax-free, and so is a move to your NPS account (Schedule II of the Income-tax Act, 2025, old "
+  "10(13)). If you take a refund on leaving early, only contributions made before the Act began, with interest, are tax-free as we read it; the "
+  "rest of the employer’s part is taxed. The trustees deduct tax at your average rate of the previous three years. Whether that date is meant "
+  "this way is not confirmed, so ask the trustees.",
+  tl=["superannuation-payout-checker", "pension-scheme-exit-tax-checker"],
+  alt=["superannuation fund withdrawal on resignation", "superannuation fund transfer to nps", "superannuation withdrawal job change", "tds on superannuation withdrawal"],
+  kw="superannuation fund withdrawal refund resign leaving early trustees average rate transfer nps", s=["itd"], ck="2026-12-27")
+Q("two-company-homes-transfer", "salary", "I was transferred and have two company houses for a while. Are both taxed?",
+  "Not for up to 90 days: only the home with the lower value counts while you hold both. From day 91 both are taxed as perks (rule 15(2) of the "
+  "Income-tax Rules, 2026). A hotel or guest house for 15 days or less in all on a transfer is not valued. Only homes your employer gives you "
+  "count, not a flat you rent yourself.",
+  tl=["transfer-double-accommodation-perk-calculator", "rent-free-accommodation-perquisite-calculator"],
+  alt=["two accommodations on transfer 90 days", "company house at old and new place", "hotel stay on transfer perquisite", "kept old company flat after transfer"],
+  kw="transfer transferred two homes houses company accommodation 90 days old new place hotel 15 days", s=["itd"], ck="2026-12-27")
+Q("transport-staff-free-travel", "salary", "I work for a bus or transport company and travel free. Is that taxed?",
+  "Private journeys by you or your household can be taxed as salary, at the fare the public pays less what you pay (rule 15(4) of the "
+  "Income-tax Rules, 2026). Airline and railway staff are left out of this rule, though it does not say in words that their travel is tax-free. "
+  "Travel between home and work in your employer’s vehicle is not a perk. The calculator counts the benefit only if you are a director, hold "
+  "20% or more of the votes, or your salary in money is over ₹4 lakh.",
+  tl=["transport-employer-free-travel-perk", "holiday-and-tour-perk-calculator"],
+  alt=["free bus pass for employees perquisite", "airline staff free ticket tax", "railway employee free pass tax", "staff fare travel perk"],
+  kw="free travel ticket pass bus transport airline railway staff employee fare journey perk", s=["itd"], ck="2026-12-27")
+Q("ups-payout-amount", "salary", "How is the lump sum worked out under the Unified Pension Scheme, and what is taxed?",
+  "The lump sum is a tenth of your last monthly basic pay and dearness allowance for each completed six months of service, and it is tax-free "
+  "in full. Cash from your individual corpus is tax-free up to 60% of it (section 124 and Schedule II of the Income-tax Act, 2025). The monthly "
+  "payout is taxed each year as pension. Taking corpus out cuts the monthly payout for life in the same proportion, so compare both before you "
+  "choose.",
+  tl=["ups-retirement-payout-checker", "pension-scheme-exit-tax-checker"],
+  alt=["ups lump sum calculation", "ups corpus withdrawal 60 percent", "ups pension reduced if i withdraw"],
+  kw="one tenth six months corpus withdrawal monthly payout", s=["itd"], ck="2026-12-27")
+Q("unpaid-rent-vacancy", "invest", "My tenant did not pay rent, or the flat was empty. Do I still pay tax?",
+  "If the flat was let but empty for part of the year and the rent is lower for that reason, only the rent received or owed counts (section 21 "
+  "of the Income-tax Act, 2025, old 23). Unpaid rent is left out only if every condition in rule 21 is met: a genuine tenancy, the tenant gone "
+  "or being made to leave, no other property of yours let to them, reasonable steps to sue unless that would be futile, and the rent shown to "
+  "be lost. A tenant who is only late is not enough. Rent recovered later is taxed in the year you get it, less 30%.",
+  tl=["vacancy-and-unpaid-rent-checker", "rental-income-tax-calculator"],
+  alt=["tenant will not pay rent", "tenant not paying rent tax", "vacant flat tax", "tenant left without paying rent"],
+  kw="unpaid tenant default vacant vacancy empty flat months annual value rule 21 23", s=["itd"], ck="2026-12-27")
+# ---- END round-83 ask-batch
 
 def _curly(x):
     if isinstance(x, str):

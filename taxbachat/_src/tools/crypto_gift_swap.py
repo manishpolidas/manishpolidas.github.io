@@ -57,6 +57,7 @@ def tools(ui):
         out_title="Tax on your crypto gifts and swaps",
         next=[("gift-year-meter", "Other gifts this year? Keep a running total", "en"),
               ("crypto-tax-calculator", "Many trades, staking or mining? Crypto tax calculator"),
+              ("crypto-platform-reporting-preview", "What a crypto platform reports about you", "en"),  # round-82 crypto-platform-reporting-preview
               ("which-itr-form", "Which return form to file")],
         related=["gifts-from-relatives", "carry-forward-losses"],
         assume=f"Tax year {ui.TAX_YEAR}, a resident under 60 who holds crypto as an investment. Tax includes surcharge and cess. "

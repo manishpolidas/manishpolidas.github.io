@@ -107,6 +107,7 @@ def tools(ui):
         ],
         related=["check-ais-and-form-26as", "claim-a-tds-refund"],
         next=[("crypto-tax-calculator", "Tax on your crypto gains"),
+              ("crypto-platform-reporting-preview", "What a crypto platform reports about you", "en"),  # round-82 crypto-platform-reporting-preview
               ("missing-tds-chaser", "TDS cut but missing from the AIS? Chase it", "en"),
               ("tds-certificate-tracker", "Track your TDS certificates", "en")],
         sources=[ACT, PORTAL], verified=VERIFIED,

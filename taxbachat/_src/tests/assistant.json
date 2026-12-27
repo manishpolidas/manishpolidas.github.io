@@ -1758,6 +1758,8 @@
   {"name": "Round-81 appeal-additional-evidence-checker: Reach", "eval": "TLR(\"rule 46a additional evidence\",\"appeal-new-evidence\",\"appeal-additional-evidence-checker\")"},
   {"name": "Round-81 appeal-grounds-organiser: Reach", "eval": "TLR(\"grounds of appeal income tax\",\"appeal-grounds\",\"appeal-grounds-organiser\")"},
   {"name": "Round-82 transfer-pricing-applicability-checker: Reach", "eval": "TLR(\"form 3ceb required\",\"tp-applies\",\"transfer-pricing-applicability-checker\")"},
-  {"name": "Round-82 safe-harbour-it-services-checker: Reach", "eval": "TLR(\"safe harbour rules it services\",\"safe-harbour-it\",\"safe-harbour-it-services-checker\")"}
+  {"name": "Round-82 safe-harbour-it-services-checker: Reach", "eval": "TLR(\"safe harbour rules it services\",\"safe-harbour-it\",\"safe-harbour-it-services-checker\")"},
+  {"name": "Round-82 crypto-platform-reporting-preview: Reach", "eval": "TLR(\"form 167 crypto\",\"crypto-platform-reports\",\"crypto-platform-reporting-preview\")"},
+  {"name": "Round-82 advance-ruling-eligibility-checker: Reach", "eval": "TLR(\"board for advance rulings\",\"advance-ruling-who\",\"advance-ruling-eligibility-checker\")"}
  ]
 }

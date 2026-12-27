@@ -65,6 +65,7 @@ def tools(ui):
         out_title="The form and the papers",
         next=[("dtaa-benefit-checker", "Does a tax treaty lower the TDS?"),
               ("lower-or-nil-tds-on-business-receipts", "Only part of it taxable? Ask for a certificate", "en"),  # round-81 lower-or-nil-tds-on-business-receipts
+              ("advance-ruling-eligibility-checker", "Large deal, unclear tax? Ask for an advance ruling", "en"),  # round-82 advance-ruling-eligibility-checker
               ("no-pan-higher-tds-rate", "Payee has no PAN? The higher rate", "en"),
               ("nri-treaty-paper-pack", "Papers the payee needs for treaty relief", "en"),
               ("tds-not-deducted-expense-disallowance", "Skipped the TDS? What you lose as a deduction", "en"),

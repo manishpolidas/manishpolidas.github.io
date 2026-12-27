@@ -3076,6 +3076,22 @@ Q("safe-harbour-it", "business", "What margin does the safe harbour need for sof
   alt=["safe harbour margin", "safe harbour rules it services", "15.5 percent safe harbour", "form 49 safe harbour", "cost plus margin captive unit"],
   kw="safe harbour margin 15.5 software bpo ites kpo captive group foreign cost plus form 49 3cefa", s=["itd"], ck="2026-12-27")
 # ---- END round-82 transfer-pricing-applicability-checker, safe-harbour-it-services-checker
+# ---- BEGIN round-82 crypto-platform-reporting-preview, advance-ruling-eligibility-checker (sections 380 to 389 and 509 of the 2025 Act; rules 200 and 243)
+Q("crypto-platform-reports", "invest", "What does my crypto exchange report to the tax department?",
+  "From 2026, platforms send a yearly statement (Form 167) with totals for each coin: buys, sales, swaps and transfers. It names users who are "
+  "tax resident outside India (section 509 of the Income-tax Act, 2025 and rule 243, as first notified). For residents of India, TDS statements "
+  "still show sales and swaps. Report every sale and swap in your return, whoever else reports it.",
+  tl=["crypto-platform-reporting-preview", "crypto-tds-credit-reconciler", "crypto-tax-calculator"],
+  alt=["crypto exchange reporting income tax", "form 167 crypto", "does crypto platform share data with tax department", "crypto self certification tax residence"],
+  kw="crypto exchange platform report reporting form 167 509 carf statement wallet transfer self certification", s=["itd"], ck="2026-12-27")
+Q("advance-ruling-who", "business", "Who can apply for an income tax advance ruling?",
+  "A non-resident can ask about their own transaction, and a resident about the tax of a non-resident they deal with. A resident can ask about their "
+  "own tax only in a class the government has notified. The Board rejects questions already pending, about a property’s market value, or on deals "
+  "that look designed to avoid tax, with a few exceptions (sections 380 to 384 of the Income-tax Act, 2025, old 245N to 245R).",
+  tl=["advance-ruling-eligibility-checker", "residential-status-calculator", "lower-or-nil-tds-on-business-receipts"],
+  alt=["board for advance rulings", "advance ruling income tax fee", "form 120 advance ruling", "tax certainty before cross border deal"],
+  kw="advance ruling board authority bar aar form 120 34c 245n 245q 380 383 fee cross border transaction certainty", s=["itd"], ck="2026-12-27")
+# ---- END round-82 crypto-platform-reporting-preview, advance-ruling-eligibility-checker
 
 def _curly(x):
     if isinstance(x, str):

@@ -88,6 +88,7 @@ def tools(ui):
               ("nri-need-i-file-on-investments", "Too much TDS cut? See if you must file", "en"),
               ("nri-sportsperson-entertainer-tax", "Foreign artist or athlete paid in India? The tax", "en"),  # round-79 nri-sportsperson-entertainer-tax
               ("foreign-remittance-paperwork-checker", "Are you the payer? The forms your bank wants", "en"),  # round-80 foreign-remittance-paperwork-checker
+              ("advance-ruling-eligibility-checker", "Large deal, unclear tax? Ask for an advance ruling", "en"),  # round-82 advance-ruling-eligibility-checker
               ("nre-nro-calculator", "TDS on NRE and NRO interest")],
         related=["dtaa-relief-and-foreign-tax-credit"],
         assume="Checks papers only. It does not decide whether the treaty applies to you or what the rate is.",

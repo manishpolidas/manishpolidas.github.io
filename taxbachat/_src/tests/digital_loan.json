@@ -1,0 +1,406 @@
+{
+ "page": "digital-loan-app-checker/",
+ "fn": "digital-loan-app-checker",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the loan amount"
+   }
+  },
+  {
+   "name": "Pay-back before the loan",
+   "in": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-26",
+    "xd": "2026-12-25",
+    "cool": "3",
+    "fee": "400",
+    "cut": "yes",
+    "fk": "yes",
+    "name": "yes",
+    "list": "dk",
+    "got": "me",
+    "pay": "len"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~on or after"
+   }
+  },
+  {
+   "name": "Money day in the future",
+   "in": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-28",
+    "xd": "2026-12-28",
+    "cool": "3",
+    "fee": "400",
+    "cut": "yes",
+    "fk": "yes",
+    "name": "yes",
+    "list": "dk",
+    "got": "me",
+    "pay": "len"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~not in the future"
+   }
+  },
+  {
+   "name": "Fee as large as the loan",
+   "in": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-26",
+    "xd": "2026-12-28",
+    "cool": "3",
+    "fee": "20000",
+    "cut": "yes",
+    "fk": "yes",
+    "name": "yes",
+    "list": "dk",
+    "got": "me",
+    "pay": "len"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~less than the loan"
+   }
+  },
+  {
+   "name": "20,000 at 36% for 2 days = 39.45; fee already cut",
+   "in": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-26",
+    "xd": "2026-12-28",
+    "cool": "3",
+    "fee": "400",
+    "cut": "yes",
+    "fk": "yes",
+    "name": "yes",
+    "list": "dk",
+    "got": "me",
+    "pay": "len"
+   },
+   "expect": {
+    "n.state": "open",
+    "n.days": 2,
+    "n.part": 39,
+    "n.pay": 20039,
+    "n.cost": 439,
+    "n.flags": 0,
+    "n.day1": 20
+   }
+  },
+  {
+   "name": "Fee not cut yet: added to the payment",
+   "in": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-26",
+    "xd": "2026-12-28",
+    "cool": "3",
+    "fee": "400",
+    "cut": "no",
+    "fk": "yes",
+    "name": "yes",
+    "list": "dk",
+    "got": "me",
+    "pay": "len"
+   },
+   "expect": {
+    "n.pay": 20439,
+    "n.cost": 439
+   }
+  },
+  {
+   "name": "Fee not in the papers: left out, one sign",
+   "in": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-26",
+    "xd": "2026-12-28",
+    "cool": "3",
+    "fee": "400",
+    "cut": "no",
+    "fk": "no",
+    "name": "yes",
+    "list": "dk",
+    "got": "me",
+    "pay": "len"
+   },
+   "expect": {
+    "n.pay": 20039,
+    "n.cost": 39,
+    "n.flags": 1,
+    "n.letter": "~do not charge it"
+   }
+  },
+  {
+   "name": "Third of three days: last day",
+   "in": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-26",
+    "xd": "2026-12-29",
+    "cool": "3",
+    "fee": "400",
+    "cut": "yes",
+    "fk": "yes",
+    "name": "yes",
+    "list": "dk",
+    "got": "me",
+    "pay": "len"
+   },
+   "expect": {
+    "n.state": "last",
+    "n.pay": 20059
+   }
+  },
+  {
+   "name": "Day four: over",
+   "in": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-26",
+    "xd": "2026-12-30",
+    "cool": "3",
+    "fee": "400",
+    "cut": "yes",
+    "fk": "yes",
+    "name": "yes",
+    "list": "dk",
+    "got": "me",
+    "pay": "len"
+   },
+   "expect": {
+    "n.state": "over",
+    "verdict": "~looks over",
+    "n.letter": "~closing amount"
+   }
+  },
+  {
+   "name": "Period not known, next day: RBI's one-day minimum, last day",
+   "in": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-26",
+    "xd": "2026-12-27",
+    "cool": "",
+    "fee": "400",
+    "cut": "yes",
+    "fk": "yes",
+    "name": "yes",
+    "list": "dk",
+    "got": "me",
+    "pay": "len"
+   },
+   "expect": {
+    "n.state": "last",
+    "sub": "~one day"
+   }
+  },
+  {
+   "name": "Period not known, two days: can't tell",
+   "in": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-26",
+    "xd": "2026-12-28",
+    "cool": "",
+    "fee": "400",
+    "cut": "yes",
+    "fk": "yes",
+    "name": "yes",
+    "list": "dk",
+    "got": "me",
+    "pay": "len"
+   },
+   "expect": {
+    "n.state": "dk",
+    "sub": "~can’t tell"
+   }
+  },
+  {
+   "name": "Same day",
+   "in": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-26",
+    "xd": "2026-12-26",
+    "cool": "",
+    "fee": "400",
+    "cut": "yes",
+    "fk": "yes",
+    "name": "yes",
+    "list": "dk",
+    "got": "me",
+    "pay": "len"
+   },
+   "expect": {
+    "n.state": "open",
+    "n.days": 0,
+    "n.pay": 20000
+   }
+  },
+  {
+   "name": "Pay-back day blank means today, 27 December",
+   "in": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-26",
+    "xd": "",
+    "cool": "3",
+    "fee": "400",
+    "cut": "yes",
+    "fk": "yes",
+    "name": "yes",
+    "list": "dk",
+    "got": "me",
+    "pay": "len"
+   },
+   "expect": {
+    "n.days": 1,
+    "n.pay": 20020
+   }
+  },
+  {
+   "name": "Papers say 0 days: a sign, and the one-day minimum is used",
+   "in": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-26",
+    "xd": "2026-12-27",
+    "cool": "0",
+    "fee": "400",
+    "cut": "yes",
+    "fk": "yes",
+    "name": "yes",
+    "list": "dk",
+    "got": "me",
+    "pay": "len"
+   },
+   "expect": {
+    "n.state": "last",
+    "n.flags": 1
+   }
+  },
+  {
+   "name": "Money not come: nothing to give back",
+   "in": {
+    "amt": "20000",
+    "apr": "",
+    "dd": "",
+    "xd": "2026-12-28",
+    "cool": "3",
+    "fee": "400",
+    "cut": "yes",
+    "fk": "yes",
+    "name": "yes",
+    "list": "dk",
+    "got": "none",
+    "pay": "len"
+   },
+   "expect": {
+    "n.state": "none",
+    "n.pay": 0,
+    "n.letter": "~Please cancel it"
+   }
+  },
+  {
+   "name": "Money to a shop is allowed",
+   "in": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-26",
+    "xd": "2026-12-28",
+    "cool": "3",
+    "fee": "400",
+    "cut": "yes",
+    "fk": "yes",
+    "name": "yes",
+    "list": "dk",
+    "got": "shop",
+    "pay": "len"
+   },
+   "expect": {
+    "n.flags": 0
+   }
+  },
+  {
+   "name": "All the signs: 9, and no Key Facts Statement covers the fee sign",
+   "in": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-26",
+    "xd": "2026-12-28",
+    "cool": "3",
+    "fee": "400",
+    "cut": "yes",
+    "fk": "no",
+    "name": "no",
+    "list": "no",
+    "got": "oth",
+    "pay": "oth",
+    "ph": true,
+    "sep": true,
+    "kfs": true,
+    "lim": true,
+    "off": true
+   },
+   "expect": {
+    "n.flags": 9,
+    "n.cost": 39
+   }
+  },
+  {
+   "name": "App not on the list: a sign to ask about",
+   "in": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-26",
+    "xd": "2026-12-28",
+    "cool": "3",
+    "fee": "400",
+    "cut": "yes",
+    "fk": "yes",
+    "name": "yes",
+    "list": "no",
+    "got": "me",
+    "pay": "len"
+   },
+   "expect": {
+    "n.flags": 1
+   }
+  },
+  {
+   "name": "Money went to another account: ask before paying",
+   "in": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-26",
+    "xd": "2026-12-28",
+    "cool": "3",
+    "fee": "400",
+    "cut": "yes",
+    "fk": "yes",
+    "name": "yes",
+    "list": "dk",
+    "got": "oth",
+    "pay": "len"
+   },
+   "expect": {
+    "n.flags": 1,
+    "sub": "~did not reach you"
+   }
+  }
+ ]
+}

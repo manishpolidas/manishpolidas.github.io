@@ -75,6 +75,7 @@ def _loan(ui):
         empty="Enter the loan amount, the monthly instalment and the number of instalments.",
         out_title="What it really costs",
         next=[(CARD, "Paying only the minimum on a card? See when it ends"), ("emi-calculator", "The EMI on any loan"),
+              ("digital-loan-app-checker", "Loan from an app? Cancel it in the cooling-off time, or check it", "en"),  # round-93
               ("flat-vs-reducing-rate-calculator", "Turn a flat rate into the real rate"),
               ("gold-loan-calculator", "Have gold? See what a loan on it costs", "en")],  # round-85 gold-loan-calculator
         assume="Assumes equal instalments, the first one a month after you get the money, all paid on time. A loan for a "

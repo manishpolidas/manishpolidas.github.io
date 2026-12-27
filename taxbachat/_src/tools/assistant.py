@@ -4193,6 +4193,20 @@ Q("bank-forced-insurance", "misc", "The bank forced me to buy insurance with my 
   alt=["bank forced insurance with loan", "insurance added to loan without asking", "mis-selling by bank refund", "bank ne zabardasti insurance diya", "is loan insurance compulsory"],
   kw="bank forced insurance loan misselling mis-selling refund bundled policy premium consent locker", s=["rbi"], ck="2026-12-27")
 # ---- END round-93 loan-recovery-agent-checker, bank-mis-selling-refund
+# ---- BEGIN round-93 loan-rate-reset-checker, digital-loan-app-checker (RBI directions read 27 December 2026)
+Q("rate-changed-emi-same", "misc", "The repo rate changed but my EMI is the same. Is that right?",
+  "It can be. Lenders often keep the EMI and change the number of months instead. Check “EMIs left” in your quarterly statement. "
+  "When rates rise, RBI’s rule gives you a choice: a higher EMI, more months, or both. The checker works out each one and gives you a letter.",
+  tl=["loan-rate-reset-checker", "home-loan-prepayment-calculator"],
+  alt=["repo rate cut but emi same", "emi not reduced after rate cut", "loan tenure increased without asking", "emi does not cover interest", "rate kam hua emi kam nahi hui"],
+  kw="repo rate cut hike floating reset emi same tenure months home loan statement negative amortisation", s=["rbi"], ck="2026-12-27")
+Q("cancel-app-loan", "misc", "Can I cancel a loan I took on an app?",
+  "Yes, in the cooling-off period. The lender sets it, but RBI says at least one day. You pay back the loan and its cost for those days, with no penalty. "
+  "A processing fee shown in the Key Facts Statement can be kept. The checker shows the amount and warning signs.",
+  tl=["digital-loan-app-checker", "loan-recovery-agent-checker"],
+  alt=["loan app cancel loan", "loan cooling off period", "how to check if loan app is real", "loan app asking for contacts", "loan app se loan cancel"],
+  kw="loan app digital instant cancel return cooling off period key facts statement rbi list fake", s=["rbi"], ck="2026-12-27")
+# ---- END round-93 loan-rate-reset-checker, digital-loan-app-checker
 
 # ---- BEGIN round-93 physical-share-transfer-window, share-transmission-after-death (SEBI circulars of 30 January and 23 July 2026)
 Q("old-paper-shares", "misc", "I have old paper shares in the seller’s name. Can I still transfer them?",

@@ -82,6 +82,7 @@ def tools(ui):
               ("capital-gains-exemption-calculator", "Save tax on the gain"),
               ("gift-tax-calculator", "Gifts of money or property"),
               ("flat-area-price-comparer", "Choosing a flat? Compare the real prices", "en"),  # round-84 flat-area-price-comparer
+              ("stamp-duty-registration-calculator", "Buying? The registry charges and total cash", "en"),  # round-87 stamp-duty-registration-calculator
               ("property-buyer-checklist", "Buying? The buyer’s tax checklist")],  # round-64 property-buyer-checklist
         sections=[
             ("How the check works", steps([

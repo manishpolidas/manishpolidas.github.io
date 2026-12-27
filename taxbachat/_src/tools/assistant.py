@@ -3705,6 +3705,20 @@ Q("stop-life-policy", "misc", "Should I stop my LIC endowment policy or keep pay
   alt=["lic policy band kare ya nahi", "surrender lic policy or continue", "paid up or surrender policy", "is endowment policy worth it", "surrender value loss"],
   kw="surrender stop close lic endowment money back policy paid-up maturity premium return", s=["indiacode"], ck="2026-12-27")
 # ---- END round-86 health-claim-shortfall-calculator, insurance-surrender-or-continue-calculator
+# ---- BEGIN round-87 stamp-duty-registration-calculator, udyam-msme-category-checker (no state rates; limits read on RBI and PIB)
+Q("registry-charges", "misc", "How much will the registry of my flat cost?",
+  "Stamp duty and a registration fee, at your state’s rates, on the price or the circle value, often the higher. Many states also have a lower rate for women or an upper limit "
+  "on the fee. Copy the rates from your state’s registration department website into the calculator to see the charges and the total cash you need. Any TDS comes out of the price, not on top.",
+  tl=["stamp-duty-registration-calculator", "property-purchase-tds-calculator"],
+  alt=["stamp duty and registration charges", "registry charges for my flat", "registry ka kharcha kitna", "stamp duty calculator", "total cash needed to buy flat"],
+  kw="stamp duty registration registry charges fee sale deed flat house plot circle rate woman buyer", s=["indiacode"], ck="2026-12-27")
+Q("msme-class", "misc", "Is my business micro, small or medium?",
+  "Micro: investment in machinery and equipment up to ₹2.5 crore and turnover up to ₹10 crore. Small: up to ₹25 crore and ₹100 crore. Medium: up to ₹125 crore and ₹500 crore. "
+  "You must be within both limits, and exports are left out of turnover. These limits apply from 1 April 2025. Your Udyam certificate shows your official class.",
+  tl=["udyam-msme-category-checker", "msme-payment-tracker"],
+  alt=["am i micro or small enterprise", "msme limit 2025", "msme turnover limit", "udyam category check", "benefits of udyam registration"],
+  kw="msme udyam micro small medium enterprise class category investment turnover limit benefit", s=["rbi", "pib"], ck="2026-12-27")
+# ---- END round-87 stamp-duty-registration-calculator, udyam-msme-category-checker
 
 def _curly(x):
     if isinstance(x, str):

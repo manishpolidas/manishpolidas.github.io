@@ -128,7 +128,8 @@ def tools(ui):
               ("foreign-tax-credit-calculator", "Foreign tax credit calculator"),
               ("gst-registration-checker", "Do you need GST registration?"),
               ("which-itr-form", "Which ITR form?"),
-              ("freelancer-invoice-maker", "Make an invoice with GST and TDS", "en")],  # round-68 freelancer-invoice-maker
+              ("freelancer-invoice-maker", "Make an invoice with GST and TDS", "en"),  # round-68 freelancer-invoice-maker
+              ("royalty-deduction-calculator", "Book or patent royalty? The deduction up to ₹3 lakh", "en")],  # round-70 royalty-deduction-calculator
         assume="Information, not advice. Ad revenue and brand fees are taken as business income, at the rupee amounts "
                "credited. Free products are counted at the value you type. Depreciation is on one kind of equipment at "
                "its Appendix I rate. The foreign tax credit is an estimate. The regime that costs less is shown.",

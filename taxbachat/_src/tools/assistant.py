@@ -3728,6 +3728,21 @@ Q("below-minimum-wage", "salary", "Am I paid below the minimum wage, and what ca
   alt=["paid less than minimum wage", "minimum wage se kam salary", "nyuntam vetan kitna hai", "employer not paying minimum wage", "minimum wage complaint letter"],
   kw="minimum wage wages floor unskilled skilled underpaid low pay labour office shortfall", s=["indiacode"], ck="2026-12-27")
 # ---- END round-87 minimum-wage-checker, gst-calculator bill
+# ---- BEGIN round-87 gst-late-fee-interest-calculator, ews-obc-creamy-layer-checker
+Q("gst-late-fee", "business", "I filed GSTR-3B late. How much late fee and interest do I pay?",
+  "The late fee is ₹50 a day, or ₹20 a day for a nil return. It stops at ₹2,000 if your turnover was up to ₹1.5 crore, ₹5,000 up to ₹5 crore and ₹10,000 above that, or ₹500 for a nil "
+  "return. Interest is 18% a year on the tax you paid in cash (sections 47 and 50 of the CGST Act and their notifications). The GST Council has recommended a waiver for small "
+  "businesses that file within the same month, so check the GST portal.",
+  tl=["gst-late-fee-interest-calculator", "gst-due-dates"],
+  alt=["gstr-3b late fee", "gst return late penalty", "gst late fee kitni lagegi", "gst interest on late payment", "nil gst return late fee", "gstr-1 late fee"],
+  kw="gst late fee interest penalty gstr-3b gstr-1 gstr-4 nil return delay days 18 percent", s=["gst"], ck="2026-12-27")
+Q("ews-obc-ncl", "misc", "Am I eligible for EWS or OBC non-creamy layer?",
+  "For central jobs and colleges, EWS needs family income below ₹8 lakh, no cover under the SC, ST or OBC quota, and property under set limits, such as 5 acres of farm land or a 1,000 sq ft flat. "
+  "For OBC, your parents’ posts, income and land decide. The checker shows a likely answer test by test. The officer who issues the certificate decides, and state lists differ.",
+  tl=["ews-obc-creamy-layer-checker", "income-proof-pack"],
+  alt=["ews eligibility check", "obc creamy layer or non creamy layer", "ews certificate income limit", "am i in creamy layer", "ews ke liye kaun eligible hai", "ncl certificate eligibility"],
+  kw="ews obc creamy layer non ncl certificate reservation quota 8 lakh family income land flat plot", s=["pib"], ck="2026-12-27")
+# ---- END round-87 gst-late-fee-interest-calculator, ews-obc-creamy-layer-checker
 
 def _curly(x):
     if isinstance(x, str):

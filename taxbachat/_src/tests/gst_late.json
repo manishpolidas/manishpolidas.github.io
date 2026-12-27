@@ -1,0 +1,350 @@
+{
+ "page": "gst-late-fee-interest-calculator/",
+ "fn": "gst-late-fee-interest-calculator",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Worked example: 30 days x 50 = 1,500; 1,00,000 x 18% x 30/365 = 1,479.45",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "s",
+    "due": "2026-07-20",
+    "filed": "2026-08-19",
+    "tax": 100000
+   },
+   "expect": {
+    "n.days": 30,
+    "n.fee": 1500,
+    "n.interest": 1479,
+    "n.total": 2979,
+    "verdict": "~₹2,979"
+   }
+  },
+  {
+   "name": "Filed on the due date: nothing",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "s",
+    "due": "2026-07-20",
+    "filed": "2026-07-20",
+    "tax": 100000
+   },
+   "expect": {
+    "n.total": 0,
+    "verdict": "~on time"
+   }
+  },
+  {
+   "name": "One day late: 50 fee, 1,00,000 x 18% / 365 = 49.32",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "s",
+    "due": "2026-07-20",
+    "filed": "2026-07-21",
+    "tax": 100000
+   },
+   "expect": {
+    "n.fee": 50,
+    "n.interest": 49,
+    "n.maybe": 0
+   }
+  },
+  {
+   "name": "39 days: 1,950, below the 2,000 limit",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "s",
+    "due": "2026-07-20",
+    "filed": "2026-08-28"
+   },
+   "expect": {
+    "n.fee": 1950
+   }
+  },
+  {
+   "name": "40 days: 2,000, the limit",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "s",
+    "due": "2026-07-20",
+    "filed": "2026-08-29"
+   },
+   "expect": {
+    "n.fee": 2000,
+    "n.full": 40
+   }
+  },
+  {
+   "name": "41 days: still 2,000",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "s",
+    "due": "2026-07-20",
+    "filed": "2026-08-30"
+   },
+   "expect": {
+    "n.fee": 2000
+   }
+  },
+  {
+   "name": "Middle band, 184 days to 20 Jan: 9,200 held at 5,000; 2,00,000 x 18% x 184/365 = 18,147.95",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "m",
+    "due": "2026-07-20",
+    "filed": "2027-01-20",
+    "tax": 200000
+   },
+   "expect": {
+    "n.days": 184,
+    "n.fee": 5000,
+    "n.interest": 18148
+   }
+  },
+  {
+   "name": "Above 5 crore, 200 days exactly reaches 10,000",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "b",
+    "due": "2026-01-20",
+    "filed": "2026-08-08"
+   },
+   "expect": {
+    "n.days": 200,
+    "n.fee": 10000
+   }
+  },
+  {
+   "name": "Above 5 crore, 199 days: 9,950",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "b",
+    "due": "2026-01-20",
+    "filed": "2026-08-07"
+   },
+   "expect": {
+    "n.fee": 9950
+   }
+  },
+  {
+   "name": "Nil, 24 days x 20 = 480",
+   "in": {
+    "ret": "3b",
+    "nil": "yes",
+    "band": "b",
+    "due": "2026-07-20",
+    "filed": "2026-08-13"
+   },
+   "expect": {
+    "n.fee": 480,
+    "n.interest": 0
+   }
+  },
+  {
+   "name": "Nil, 26 days: held at 500",
+   "in": {
+    "ret": "3b",
+    "nil": "yes",
+    "band": "b",
+    "due": "2026-07-20",
+    "filed": "2026-08-15"
+   },
+   "expect": {
+    "n.fee": 500
+   }
+  },
+  {
+   "name": "GSTR-1 has no tax, so a typed amount is left out",
+   "in": {
+    "ret": "1",
+    "nil": "no",
+    "band": "s",
+    "due": "2026-07-11",
+    "filed": "2026-07-21",
+    "tax": 100000
+   },
+   "expect": {
+    "n.fee": 500,
+    "n.interest": 0
+   }
+  },
+  {
+   "name": "GSTR-4 with big turnover: limit still 2,000",
+   "in": {
+    "ret": "4",
+    "nil": "no",
+    "band": "b",
+    "due": "2026-04-30",
+    "filed": "2026-12-27"
+   },
+   "expect": {
+    "n.fee": 2000
+   }
+  },
+  {
+   "name": "Ledger money left out: (1,00,000 - 40,000) x 18% x 30/365 = 887.67",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "s",
+    "due": "2026-07-20",
+    "filed": "2026-08-19",
+    "tax": 100000,
+    "led": 40000
+   },
+   "expect": {
+    "n.interest": 888
+   }
+  },
+  {
+   "name": "Case already started: 1,00,000 cash + 50,000 credit, 30 days = 2,219.18",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "s",
+    "due": "2026-07-20",
+    "filed": "2026-08-19",
+    "tax": 100000,
+    "itc": 50000,
+    "proc": true
+   },
+   "expect": {
+    "n.interest": 2219
+   }
+  },
+  {
+   "name": "Credit without a case: no interest on it",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "s",
+    "due": "2026-07-20",
+    "filed": "2026-08-19",
+    "tax": 0,
+    "itc": 50000
+   },
+   "expect": {
+    "n.interest": 0,
+    "n.fee": 1500
+   }
+  },
+  {
+   "name": "Waived: interest only",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "s",
+    "due": "2026-07-20",
+    "filed": "2026-08-19",
+    "tax": 100000,
+    "waived": true
+   },
+   "expect": {
+    "n.fee": 0,
+    "n.total": 1479
+   }
+  },
+  {
+   "name": "Same month after the October 2026 recommendation: fee kept, waiver flagged",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "s",
+    "due": "2026-12-20",
+    "filed": "2026-12-31"
+   },
+   "expect": {
+    "n.fee": 550,
+    "n.maybe": 1
+   }
+  },
+  {
+   "name": "Next month: no waiver flag",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "s",
+    "due": "2026-12-20",
+    "filed": "2027-01-01"
+   },
+   "expect": {
+    "n.fee": 600,
+    "n.maybe": 0
+   }
+  },
+  {
+   "name": "Same month, above 5 crore: no waiver flag",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "b",
+    "due": "2026-12-20",
+    "filed": "2026-12-31"
+   },
+   "expect": {
+    "n.maybe": 0
+   }
+  },
+  {
+   "name": "Not filed: counted to today, 27 December, 7 days",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "s",
+    "due": "2026-12-20"
+   },
+   "expect": {
+    "n.days": 7,
+    "n.fee": 350
+   }
+  },
+  {
+   "name": "Due in future",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "s",
+    "due": "2027-01-20"
+   },
+   "expect": {
+    "verdict": "~Not late yet"
+   }
+  },
+  {
+   "name": "Before the 2021 limits",
+   "in": {
+    "ret": "3b",
+    "nil": "no",
+    "band": "s",
+    "due": "2021-06-20",
+    "filed": "2021-08-01"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Nil with tax typed: asks",
+   "in": {
+    "ret": "3b",
+    "nil": "yes",
+    "band": "s",
+    "due": "2026-07-20",
+    "filed": "2026-08-01",
+    "tax": 5000
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

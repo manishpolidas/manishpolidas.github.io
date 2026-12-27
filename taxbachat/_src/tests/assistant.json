@@ -1841,6 +1841,8 @@
   {"name": "Round-86 insurance-surrender-or-continue-calculator: Reach", "eval": "TLR(\"lic policy band kare ya nahi\",\"stop-life-policy\",\"insurance-surrender-or-continue-calculator\")"},
   {"name": "Round-87 stamp-duty-registration-calculator: Reach", "eval": "TLR(\"registry charges for my flat\",\"registry-charges\",\"stamp-duty-registration-calculator\")"},
   {"name": "Round-87 udyam-msme-category-checker: Reach", "eval": "TLR(\"am i micro or small enterprise\",\"msme-class\",\"udyam-msme-category-checker\")"},
-  {"name": "Round-87 minimum-wage-checker: Reach", "eval": "TLR(\"paid less than minimum wage\",\"below-minimum-wage\",\"minimum-wage-checker\")"}
+  {"name": "Round-87 minimum-wage-checker: Reach", "eval": "TLR(\"paid less than minimum wage\",\"below-minimum-wage\",\"minimum-wage-checker\")"},
+  {"name": "Round-87 gst-late-fee-interest-calculator: Reach", "eval": "TLR(\"gst return late penalty\",\"gst-late-fee\",\"gst-late-fee-interest-calculator\")"},
+  {"name": "Round-87 ews-obc-creamy-layer-checker: Reach", "eval": "TLR(\"am i in creamy layer\",\"ews-obc-ncl\",\"ews-obc-creamy-layer-checker\")"}
  ]
 }

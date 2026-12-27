@@ -43,7 +43,7 @@ const objLit = (s, re, what) => {
   return Function("return (" + m[1] + ")")();
 };
 const CODE = {
-  regLIM: objLit(src("gstb-reg.js"), /var LIM = (\{[^}]*\})/, "LIM in gstb-reg.js"),
+  regLIM: objLit(src("gstb-lib.js"), /G\.LIM = (\{[^}]*\})/, "the registration limits in gstb-lib.js"),
   flowLIM: objLit(src("biz-cashflow.js"), /var LIM = (\{[^}]*\})/, "LIM in biz-cashflow.js"),
   compRATE: objLit(src("gstb-comp.js"), /var RATE = (\{[^}]*\})/, "RATE in gstb-comp.js"),
   lowGST: objLit(src("biz-freelancer.js"), /var LOW_GST = (\{[^}]*\})/, "LOW_GST in biz-freelancer.js"),
@@ -143,8 +143,8 @@ const BADTXT = /NaN|undefined|Infinity|−₹0(?![\d.,])|-₹0(?![\d.,])/;
   const STATES = Object.keys(D.states).sort();
   const groupOf = (s) => Object.keys(D.groups).find((g) => D.groups[g].includes(s)) || "normal";
   check("registration: cash-flow planner limits = registration checker limits (code)", JSON.stringify(CODE.flowLIM) === JSON.stringify(CODE.regLIM),
-    "biz-cashflow.js LIM " + JSON.stringify(CODE.flowLIM) + ", gstb-reg.js LIM " + JSON.stringify(CODE.regLIM));
-  for (const g of Object.keys(D.groups)) check("registration: state group " + g + " has limits in the code", CODE.regLIM[g], "gstb-reg.js LIM has no " + g);
+    "biz-cashflow.js LIM " + JSON.stringify(CODE.flowLIM) + ", gstb-lib.js limits " + JSON.stringify(CODE.regLIM));
+  for (const g of Object.keys(D.groups)) check("registration: state group " + g + " has limits in the code", CODE.regLIM[g], "gstb-lib.js has no limits for " + g);
   const KINDS = ["goods", "services", "both"];
   const want = (s, kind) => (CODE.regLIM[groupOf(s)] || CODE.regLIM.normal)[kind === "goods" ? 0 : 1] * 1e5;
   const LIMIT = {};   // state -> kind -> limit, as the checker gives it

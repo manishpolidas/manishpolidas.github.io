@@ -1,12 +1,12 @@
 {
  "files": {
   "ask/index.html": {
-   "raw": 424960,
-   "gz": 132096
+   "raw": 432128,
+   "gz": 134144
   },
   "calculators/index.html": {
-   "raw": 384000,
-   "gz": 108544
+   "raw": 387072,
+   "gz": 109568
   },
   "index.html": {
    "raw": 365568,
@@ -17,7 +17,7 @@
    "gz": 56320
   },
   "whats-new/index.html": {
-   "raw": 152576,
+   "raw": 153600,
    "gz": 45056
   },
   "hi/income-heads-finder/index.html": {
@@ -302,13 +302,13 @@
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 701440,
-   "gz": 223232,
+   "raw": 707584,
+   "gz": 225280,
    "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
   },
   "calculators/": {
-   "raw": 446464,
-   "gz": 130048,
+   "raw": 449536,
+   "gz": 131072,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
   "hi/additional-depreciation-on-new-machinery/": {
@@ -422,8 +422,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/compare-job-offers/": {
-   "raw": 914432,
-   "gz": 219136,
+   "raw": 922624,
+   "gz": 222208,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/compliance-penalty-finder/": {
@@ -587,8 +587,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/in-hand-salary-calculator/": {
-   "raw": 908288,
-   "gz": 217088,
+   "raw": 918528,
+   "gz": 221184,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/in-house-scientific-research/": {
@@ -1157,8 +1157,8 @@
    "why": "every break with an amount (tb-data b, about 65 KB) and the search list (about 53 KB); the plan is worked out in the browser"
   },
   "whats-new/": {
-   "raw": 208896,
-   "gz": 63488,
+   "raw": 209920,
+   "gz": 64512,
    "why": "set by --update: say why this page is heavier than its class"
   }
  },

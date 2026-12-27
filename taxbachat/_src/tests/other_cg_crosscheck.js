@@ -171,7 +171,7 @@ const PAGES = {
   {
     const T = {};
     let p = await open("ask/");
-    T.ask = await p.evaluate(() => { const o = {}; (JSON.parse(document.getElementById("tb-data").textContent).qa || []).forEach((q) => { o[q.id] = q.a; }); return o; });
+    T.ask = await p.evaluate(() => { const o = {}; TB.ask.data.qa.forEach((q) => { o[q.id] = q.a; }); return o; });
     await p.close();
     p = await open("income-heads-finder/");
     T.heads = await p.evaluate(() => { return TB.fguide.items(); });

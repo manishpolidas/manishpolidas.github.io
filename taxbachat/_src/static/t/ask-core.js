@@ -9,7 +9,7 @@
        tax:    null or the sum worked out with TB.tax in both regimes (see taxFor)
    TB.ask.normalise(text), TB.ask.terms(text), TB.ask.extract(text), TB.ask.prompt(text, result)
 
-   Reads its content from the page's JSON data and the break index in ask-index.js (both built by tools/assistant.py). The only network request is for the site's own tools.json. */
+   Reads the questions and answers from the page's HTML, a few settings from its JSON data and the rest from ask-index.js (all built by tools/assistant.py). The only network request is for the site's own tools.json. */
 (function () {
   var TB = window.TB;
   if (!TB) return;
@@ -192,7 +192,7 @@
   // The break index comes from static/t/ask-index.js (window.TB_ASK_INDEX), loaded just before this file.
   var IX = window.TB_ASK_INDEX || {};
   DATA.breaks = DATA.breaks || IX.breaks || [];
-  var BR = DATA.breaks, TL = DATA.tools || [], QA = DATA.qa || [], LK = IX.lk || DATA.lk || { t: [], d: [], h: [] };
+  var BR = DATA.breaks, TL = DATA.tools || [], QA = IX.qa || [], LK = IX.lk || DATA.lk || { t: [], d: [], h: [] };
   // ask-index.js gives each break's topic (t), deadline (d) and who-for (h) as indices into DATA.lk, and
   // leaves out regime (r) when it is "both"; put them back.
   BR.forEach(function (b) {
@@ -201,10 +201,18 @@
     b.d = b.d == null ? "" : typeof b.d === "number" ? LK.d[b.d] || "" : b.d;
     if (Array.isArray(b.h)) b.h = b.h.map(function (i) { return LK.h[i]; }).filter(Boolean).join(" ");
   });
-  // To keep the page small, tools/assistant.py leaves out empty br, tl and pg lists and gives sources as indices into DATA.src.
-  QA.forEach(function (q) {
-    q.br = q.br || []; q.tl = q.tl || []; q.pg = q.pg || [];
-    q.s = (q.s || []).map(function (i) { return (DATA.src || [])[i]; }).filter(Boolean);
+  // The questions: each one's text and answer are in the page's HTML (<dt id="a-<id>"> and its <dd>), the rest in ask-index.js,
+  // where empty br, tl and pg lists are left out and links and sources are indices into breaks, tls and src. One that is not
+  // in the page (a saved page with a newer script) is dropped.
+  QA = DATA.qa = QA.filter(function (q) {
+    var dt = document.getElementById("a-" + q.id);
+    if (!dt) return false;
+    q.q = dt.textContent; q.a = dt.nextElementSibling.textContent;
+    q.br = (q.br || []).map(function (i) { return BR[i].s; });
+    q.tl = (q.tl || []).map(function (i) { return IX.tls[i]; });
+    q.pg = q.pg || [];
+    q.s = (q.s || []).map(function (i) { return IX.src[i]; });
+    return true;
   });
   // Calculators: tools.json, fetched once (same site; the service worker keeps it for offline use). Until it arrives, answers
   // come from the breaks and questions only, and a "tb-ask-tools" event on document says when calculators can be linked.

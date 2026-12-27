@@ -1,7 +1,8 @@
 """Ask TaxBachat: the page at ask/. Answers tax questions from the site's own content, with no AI model and no server.
 
-What goes to the browser (as the page's JSON data): a compact index of every break and calculator, a curated set of
-common questions with short answers, and the hand-off text. static/t/ask-core.js matches and ranks, ask-ui.js draws.
+What goes to the browser: every curated question and its answer once, as plain HTML in the page (_answers(), readable with
+no JavaScript); the rest of the search data (the break index and each question's other wordings, keywords, links and
+sources) in static/t/ask-index.js. static/t/ask-core.js joins the two, matches and ranks; ask-ui.js draws.
 
 Every answer here either repeats a figure that is in data/*.py, or says in `src` where else it was checked.
 """
@@ -4147,6 +4148,12 @@ def _curly(x):
 
 INDEX_JSON = None  # set by _data(); build.py puts it into static/t/ask-index.js
 
+# The headings the questions are listed under on the page: a question's c -> heading. One not listed here goes under the last.
+ANSWER_GROUPS = (
+    (("regime",), "Old or new regime, and how much tax"), (("salary",), "Salary and job"), (("deductions",), "Deductions"),
+    (("invest",), "Investments, property and gains"), (("family",), "Family"), (("biz", "business"), "Business and freelance work"),
+    (("gst",), "GST"), (("nri",), "NRIs and foreign income"), (("filing",), "Returns, TDS and notices"), (("misc", "money"), "Everything else"))
+
 ASK_COVERAGE_SKIP_TOPICS = set()  # topics whose guides need no curated answer; keep short and explicit
 
 CHIPS = ["tax-free-12-lakh", "regime-choose", "hra-how", "80c", "shares-tax", "belated", "gratuity", "crypto", "advance-tax", "nri-status"]
@@ -4217,7 +4224,10 @@ def _data(ui):
     have_t = {t["s"] for t in tools}
     ids = set()
     qa = []
-    srcs = {}  # (name, url) -> index in the page's src list; each question's s holds indices, resolved in ask-core.js
+    srcs = {}  # (name, url) -> index in the src list; each question's s holds indices, resolved in ask-core.js
+    b_ix = {b["s"]: i for i, b in enumerate(breaks)}  # br and tl go in as indices too: into breaks and into tls
+    tls = {}
+    text = []  # [id, c, question, answer], for _answers()
     for q in _QA:
         assert q["id"] not in ids, f"assistant: two questions with id {q['id']}"
         ids.add(q["id"])
@@ -4234,9 +4244,11 @@ def _data(ui):
             name, url = ui.C.SOURCES[ui.BYSLUG[s]["src"]]
             if [name, url] not in src:
                 src.append([name, url])
+        text.append([q["id"], q["c"], q["q"], q["a"].replace("{nb}", str(len(breaks)))])
         # Empty br, tl and pg lists are left out; ask-core.js puts them back as empty lists. ck (checked) only when it is not
-        # the page's ck (CHECKED), to keep the page small; ask-ui.js falls back to the page's.
-        qa.append(_lean(dict(id=q["id"], c=q["c"], q=q["q"], a=q["a"].replace("{nb}", str(len(breaks))), br=q["br"], tl=q["tl"], pg=q["pg"], alt=q["alt"], kw=q["kw"],
+        # the page's ck (CHECKED); ask-ui.js falls back to the page's. The question and the answer are not here: ask-core.js
+        # reads them from the page's HTML.
+        qa.append(_lean(dict(id=q["id"], c=q["c"], br=[b_ix[s] for s in q["br"]], tl=[tls.setdefault(s, len(tls)) for s in q["tl"]], pg=q["pg"], alt=q["alt"], kw=q["kw"],
                              s=[srcs.setdefault(tuple(x), len(srcs)) for x in src[:3]],
                              ck=_day_words(q["ck"]) if q["ck"] != CHECKED else ""), ("br", "tl", "pg", "ck")))
     assert len(qa) >= 80, f"assistant: only {len(qa)} curated questions"
@@ -4247,15 +4259,28 @@ def _data(ui):
     print(f"Ask coverage: {len(gaps)} guides without an answer" + (": " + ", ".join(gaps) if gaps else ""))
     for c in CHIPS:
         assert c in ids, c
-    # The break index (breaks and the lk labels) goes in static/t/ask-index.js, filled in by build.py from INDEX_JSON,
-    # not in the page: ask-core.js reads it from window.TB_ASK_INDEX. The page keeps the questions and answers.
+    # The search data (breaks, the lk labels, and the questions without their text) goes in static/t/ask-index.js, filled in
+    # by build.py from INDEX_JSON, not in the page: ask-core.js reads it from window.TB_ASK_INDEX.
     global INDEX_JSON
-    INDEX_JSON = json.dumps(_curly(dict(breaks=breaks, lk=lk)), ensure_ascii=False, separators=(",", ":"))
-    return _curly(dict(
+    INDEX_JSON = json.dumps(_curly(dict(breaks=breaks, lk=lk, qa=qa, tls=list(tls), src=[list(k) for k in srcs])), ensure_ascii=False, separators=(",", ":"))
+    return _curly(text), _curly(dict(
         # Calculators come from tools.json (fetched by ask-core.js, saved offline by sw.js); only ones missing from it go in the page.
         year=ui.TAX_YEAR, updated=ui.C.UPDATED_WORDS, ck=_day_words(CHECKED), tools=[t for t in tools if t["s"] not in ui.HUB_SLUGS],
-        tj=ui.C.BASE + "tools.json", qa=qa, src=[list(k) for k in srcs], chips=CHIPS,
+        tj=ui.C.BASE + "tools.json", chips=CHIPS,
         pages={k: v for k, v in PAGES.items()}, nb=len(breaks)))
+
+
+def _answers(ui, text):
+    """Every question and answer as plain HTML: the only copy, read by visitors, search engines and ask-core.js (by id)."""
+    known = {c for cs, _ in ANSWER_GROUPS for c in cs}
+    out = []
+    for i, (cs, title) in enumerate(ANSWER_GROUPS):
+        rows = [t for t in text if t[1] in cs or (i == len(ANSWER_GROUPS) - 1 and t[1] not in known)]
+        if rows:
+            out.append(f'<details><summary>{title} ({len(rows)})</summary><dl>'
+                       + "".join(f'<dt id="a-{id}">{ui.E(q)}</dt><dd>{ui.E(a)}</dd>' for id, _, q, a in rows) + '</dl></details>')
+    return (f'<section class="ask-all" id="ask-all"><h2>All {len(text)} questions and answers</h2>'
+            f'<p class="small">The same answers the search uses, by subject.</p>' + "".join(out) + '</section>')
 
 
 CSS = """
@@ -4296,7 +4321,12 @@ CSS = """
 .ask-src{font-size:13.5px;color:var(--muted)}
 .ask-src a{color:var(--muted)}
 .ask-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.ask-how{margin-top:40px}
+.ask-how,.ask-all{margin-top:40px}
+.ask-all details{border-bottom:1px solid var(--rule)}
+.ask-all summary{cursor:pointer;font-weight:600;padding:14px 0}
+.ask-all dl{margin:0 0 16px;max-width:68ch}
+.ask-all dt{font-weight:600;margin-top:14px}
+.ask-all dd{margin:4px 0 0}
 .ask-how h2{margin:0 0 8px}
 @media (min-width:521px){.ask-chips{min-height:480px}}
 @media (min-width:761px){.ask-chips{min-height:0}}
@@ -4312,13 +4342,14 @@ def pages(ui):
     E = ui.E
     n_calc = len(_tools(ui))
     n_open = sum(1 for b in ui.BR if not b["ended"])
+    text, data = _data(ui)
     body = (
         f'<article class="bp ask">{ui.crumb((None, "Ask TaxBachat"))}'
         f'<h1>Ask TaxBachat</h1>'
         f'<p class="lede">Type a tax question in your own words, in English or Hinglish. You get a short answer and the pages that '
         f'cover it, and if it is about how much tax you pay, the sum worked out in both regimes.</p>'
         f'<p class="ask-note"><b>This is a search, not a chatbot.</b> It matches your words against TaxBachat’s own pages: '
-        f'{n_open} tax breaks, {n_calc} calculators and about a hundred common questions. There is no AI model and no server, '
+        f'{n_open} tax breaks, {n_calc} calculators and {len(text)} common questions. There is no AI model and no server, '
         f'and it can be wrong or miss your case. When it has no answer it says so and offers to hand your question to Claude or '
         f'ChatGPT, with this site as context. Information, not advice.</p>'
         f'<form class="plate ask-form" id="ask-form" autocomplete="off" role="search">'
@@ -4345,7 +4376,7 @@ def pages(ui):
         f'<ul class="ask-chips" id="ask-chips" aria-labelledby="ask-chips-l"></ul></div>'
         f'<div class="ask-log" id="ask-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Answers"></div>'
         f'<p class="small" style="margin-top:18px"><button class="lnk" type="button" id="ask-clear" hidden>Clear this conversation</button></p>'
-        f'<noscript><p class="hint">This page needs JavaScript to search. Without it, browse <a href="{ui.BASE}all/">every tax break</a> '
+        f'<noscript><p class="hint">This page needs JavaScript to search. Without it, open <a href="#ask-all">all the questions and answers</a> below, or browse <a href="{ui.BASE}all/">every tax break</a> '
         f'or the <a href="{ui.BASE}calculators/">calculators</a>.</p></noscript>'
         f'<section class="ask-how prose"><h2>How it works, and what it can’t do</h2>'
         + ui.bullets([
@@ -4359,10 +4390,10 @@ def pages(ui):
             "<b>Hand-off.</b> “Ask Claude” and “Ask ChatGPT” open those sites with your question and a link to TaxBachat’s "
             f'<a href="{ui.SITE}/breaks.md">breaks.md</a> already in the prompt. They are separate services with their own privacy terms.',
             "<b>Microphone, optional.</b> Off until you press Speak and agree to the note above; hidden where your browser has no speech "
-            "recognition."]) + '</section></article>')
+            "recognition."]) + '</section>' + _answers(ui, text) + '</article>')
     return [dict(
         rel="ask/",
         title=f"Ask TaxBachat: tax questions answered from this site | {ui.C.SITE_NAME}",
         desc="Ask a tax question in English or Hinglish and get a short answer, the matching tax breaks and calculators, and your "
              "income tax worked out in both regimes. A search over TaxBachat’s own pages, not a chatbot.",
-        body=body, css=CSS, scripts=("tax.js", "t/leave-lib.js", "t/ask-index.js", "t/ask-core.js", "t/ask-ui.js"), data=_data(ui))]
+        body=body, css=CSS, scripts=("tax.js", "t/leave-lib.js", "t/ask-index.js", "t/ask-core.js", "t/ask-ui.js"), data=data)]

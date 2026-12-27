@@ -13,7 +13,11 @@ const BEFORE = {"gratuity": ["in-hand-salary-calculator", "gratuity-calculator",
   const hub = fs.readFileSync(path.join(SITE, "calculators/index.html"), "utf8"), ask = fs.readFileSync(path.join(SITE, "ask/index.html"), "utf8");
   const hubB = Buffer.byteLength(hub), askB = Buffer.byteLength(ask);
   ok(hubB < 140000, "calculators/index.html is " + hubB + " bytes, budget 140000");
-  ok(askB < 200000, "ask/index.html is " + askB + " bytes, budget 200000");
+  ok(askB < 290000, "ask/index.html is " + askB + " bytes, budget 290000");
+  // Every answer is in the page's HTML once (readable with no JavaScript); the rest of the search data is in ask-index.js.
+  const ix = new Function("window", fs.readFileSync(path.join(SITE, "assets/t/ask-index.js"), "utf8") + ";return window.TB_ASK_INDEX;")({});
+  const shown = new Set([...ask.matchAll(/<dt id="a-([a-z0-9-]+)">[^<]+<\/dt><dd>[^<]+<\/dd>/g)].map((m) => m[1]));
+  ok(ix.qa.length >= 80 && shown.size === ix.qa.length && ix.qa.every((q) => shown.has(q.id) && !q.a), "answers in the Ask page's HTML: " + shown.size + ", in ask-index.js: " + ix.qa.length);
   ok(!hub.includes('id="tb-hub"'), "calculators page still has the tb-hub JSON");
   const { srv, base } = await serve();
   const browser = await chromium.launch();

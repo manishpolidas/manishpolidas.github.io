@@ -852,5 +852,96 @@
   "figure": "25%",
   "count": 3,
   "reason": "round-85 pf-withdrawal-eligibility-checker: share of the balance that stays in the PF, not an interest or contribution rate"
+ },
+ {
+  "page": "ask/",
+  "topic": "80TTA",
+  "figure": "₹50,000",
+  "count": 1,
+  "reason": "round-92 Ask answers: the section 153 limit for residents of 60 and over, beside the ₹10,000 one"
+ },
+ {
+  "page": "ask/",
+  "topic": "80TTB",
+  "figure": "₹5 lakh",
+  "count": 1,
+  "reason": "round-92 Ask answers: the old regime's tax-free limit at 80, in the same sentence"
+ },
+ {
+  "page": "ask/",
+  "topic": "EPF",
+  "figure": "10%",
+  "count": 1,
+  "reason": "round-92 Ask answers: share of the balance to keep in the PF, not an interest or contribution rate"
+ },
+ {
+  "page": "ask/",
+  "topic": "NSC",
+  "figure": "0.35%",
+  "count": 1,
+  "reason": "round-92 Ask answers: the RBI floating rate bond's margin over the NSC rate"
+ },
+ {
+  "page": "ask/",
+  "topic": "PPF",
+  "figure": "60%",
+  "count": 1,
+  "reason": "round-92 Ask answers: the tax-free share of an NPS lump sum, in the same sentence"
+ },
+ {
+  "page": "ask/",
+  "topic": "PPF",
+  "figure": "₹250",
+  "count": 1,
+  "reason": "round-92 Ask answers: Sukanya's yearly minimum, beside PPF's ₹500"
+ },
+ {
+  "page": "ask/",
+  "topic": "Sukanya",
+  "figure": "₹50",
+  "count": 2,
+  "reason": "round-92 Ask answers: the fee for each missed year, not a deposit limit"
+ },
+ {
+  "page": "ask/",
+  "topic": "TDS",
+  "figure": "₹200",
+  "count": 1,
+  "reason": "round-92 Ask answers: the late fee a day for a TDS statement, not a TDS threshold"
+ },
+ {
+  "page": "ask/",
+  "topic": "TDS",
+  "figure": "₹25,000",
+  "count": 1,
+  "reason": "round-92 Ask answers: rule 163(1)(f), the TDS and TCS total that calls for a return, not a TDS threshold"
+ },
+ {
+  "page": "ask/",
+  "topic": "gifts",
+  "figure": "₹15,000",
+  "count": 3,
+  "reason": "round-92 Ask answers: the tax-free limit on an employer's gifts, not gifts from others"
+ },
+ {
+  "page": "ask/",
+  "topic": "home-loan interest",
+  "figure": "₹1.5 lakh",
+  "count": 1,
+  "reason": "round-92 Ask answers: the extra interest deduction on 2019-22 first-home loans (old 80EEA)"
+ },
+ {
+  "page": "ask/",
+  "topic": "home-loan interest",
+  "figure": "₹45 lakh",
+  "count": 1,
+  "reason": "round-92 Ask answers: the stamp duty value cap for that deduction (old 80EEA)"
+ },
+ {
+  "page": "ask/",
+  "topic": "long-term gains",
+  "figure": "₹2.75 lakh",
+  "count": 1,
+  "reason": "round-92 Ask answers: worked example: unused nil band plus the ₹1.25 lakh"
  }
 ]

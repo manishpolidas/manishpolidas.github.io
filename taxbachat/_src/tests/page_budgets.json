@@ -1,8 +1,8 @@
 {
  "files": {
   "ask/index.html": {
-   "raw": 476160,
-   "gz": 148480
+   "raw": 282624,
+   "gz": 92160
   },
   "calculators/index.html": {
    "raw": 398336,
@@ -229,8 +229,8 @@
    "gz": 20480
   },
   "assets/t/ask-index.js": {
-   "raw": 110592,
-   "gz": 34816
+   "raw": 304128,
+   "gz": 91136
   },
   "assets/t/my-core.js": {
    "raw": 57344,
@@ -304,7 +304,7 @@
   "ask/": {
    "raw": 752640,
    "gz": 239616,
-   "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
+   "why": "Ask TaxBachat: every question and answer once as readable HTML in the page, the rest of the search data (break index, other wordings, links) in ask-index.js, cached; the answers are the page"
   },
   "calculators/": {
    "raw": 460800,

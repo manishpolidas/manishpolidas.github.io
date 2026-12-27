@@ -114,7 +114,7 @@ const FIXME = {};
   // Ask answers and break summaries
   const ask = await open("ask/");
   const AD = await ask.evaluate(() => {
-    const d = JSON.parse(document.getElementById("tb-data").textContent), qa = {}, br = {};
+    const d = TB.ask.data, qa = {}, br = {};
     d.qa.forEach((q) => { qa[q.id] = q.a; });
     TB.ask.data.breaks.forEach((b) => { br[b.s] = { l: b.l, r: b.r }; });  // the break index is in ask-index.js; ask-core.js restores r
     const route = (q) => { const a = TB.ask.answer(q); return a && a.qa ? a.qa.id : null; };

@@ -34,6 +34,7 @@
    "name": "No amount -> empty",
    "in": {"amt": 0},
    "expect": {"empty": true}
-  }
+  },
+  {"name": "Round 83: TDS of 2025-26 asks for Form 16A", "in": {"who": "client", "amt": 12000, "yr": "2025-26"}, "expect": {"rows": "~Form 16A", "html": "~section 199 of the Income-tax Act, 1961"}}
  ]
 }

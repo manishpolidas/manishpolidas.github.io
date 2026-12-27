@@ -19,6 +19,7 @@
    "in": {"rt": "upd", "bl": "yes", "au": "yes", "ar": "no", "tp": "no", "mc": "yes", "mm": "no", "nd": "2026-11-01", "when": "2026-12-25"},
    "expect": {"n.conds": 4, "n.last": 20261116, "n.daysLeft": -39, "verdict": "~on 4 counts", "sub": "~ended on 16 November 2026", "rows": "~39 days"}},
   {"name": "On the last day: 0 days left", "in": {"bl": "yes", "nd": "2026-12-20", "when": "2027-01-04"}, "expect": {"n.last": 20270104, "n.daysLeft": 0}},
-  {"name": "Notice but nothing applies: days still shown", "in": {"nd": "2027-02-20", "when": "2027-02-21"}, "expect": {"n.conds": 0, "n.last": 20270307, "n.daysLeft": 14}}
+  {"name": "Notice but nothing applies: days still shown", "in": {"nd": "2027-02-20", "when": "2027-02-21"}, "expect": {"n.conds": 0, "n.last": 20270307, "n.daysLeft": 14}},
+  {"name": "Round 83: old returns fall under 139(9)", "in": {"bl": "yes"}, "expect": {"notes": "~section 139(9) of the 1961 Act"}}
  ]
 }

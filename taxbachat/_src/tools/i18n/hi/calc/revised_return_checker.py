@@ -122,7 +122,7 @@ E = {
     "Compare the intimation with your return": "सूचना को अपने रिटर्न से मिलाएँ", "Look at the figures the department changed and its reasons": "विभाग ने जो आँकड़े बदले और उनकी वजहें देखें",
     "Choose Disagree or request rectification": "Disagree चुनें या सुधार माँगें",
     "On the portal under Pending Actions, e-Proceedings (Disagree) or Services, Rectification": "पोर्टल पर Pending Actions, e-Proceedings (Disagree) या Services, Rectification में",
-    "Attach proof": "सबूत लगाएँ", "Form 130, Form 26AS or AIS, challans, certificates": "Form 130, Form 26AS या AIS, चालान, प्रमाणपत्र",
+    "Attach proof": "सबूत लगाएँ", "Form 16 / 130, Form 26AS or AIS, challans, certificates": "Form 16 / 130, Form 26AS या AIS, चालान, प्रमाणपत्र",
     "Find the mistake": "ग़लती ढूँढें", "Compare your return with the AIS and Form 26AS": "अपने रिटर्न को AIS और Form 26AS से मिलाएँ",
     "Choose Revised return": "Revised return चुनें",
     "On the portal: e-File, Income Tax Returns, File Income Tax Return; give the acknowledgement number and date of the original":

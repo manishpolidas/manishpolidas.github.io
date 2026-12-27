@@ -29,6 +29,7 @@
    "expect": {"verdict": "~Follow your appeal", "n.rev": 0, "html": "~378(5)(c)"}},
   {"name": "Tax on own return not paid: appeal needs it first",
    "in": {"sd": "2026-12-20", "ot": "pen", "et": "dispute", "paid": "none"},
-   "expect": {"html": "~Pay the tax on your own return first (section 358(6))"}}
+   "expect": {"html": "~Pay the tax on your own return first (section 358(6))"}},
+  {"name": "Round 83: which Act for an old year", "in": {"sd": "2026-12-20", "ot": "asmt", "et": "dispute"}, "expect": {"notes": "~536(2)(c)"}}
  ]
 }

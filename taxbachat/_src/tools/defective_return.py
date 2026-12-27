@@ -124,6 +124,10 @@ def tools(ui):
                  "return, as allowed to you", "Claim only the credit carried forward as allowed, and correct the figure"],
             ]) + "<p>The Central Board of Direct Taxes can notify classes of people for whom a condition does not apply "
                  "or applies with changes (rule 166(2)). This page does not check such notifications.</p>"),
+            ("Is the return for 2025-26 or earlier?", "<p>Rule 166 is for returns of tax year 2026-27 onward. A defect notice about a "
+             "2025-26 or earlier return is under section 139(9) of the 1961 Act (now section 263(7)), because section 536(2)(c) keeps "
+             "that Act’s procedure for those years. Its own list of defects applies, and this page has not checked it. Fix the defect "
+             "your notice names. The portal’s 15 days are the same.</p>"),
             ("What section 263(7) says", ui.bullets([
                 "A return that does not meet the conditions is defective. The Assessing Officer may tell you the defect "
                 "and give you <b>fifteen days from the date of the notice</b> to fix it, or more time if you apply for "

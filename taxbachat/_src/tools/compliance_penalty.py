@@ -158,6 +158,9 @@ def tools(ui):
                 "illness or a portal failure, with proof.",
                 "The Finance Act, 2026 turned the old penalties for a missed tax audit, a missed section 172 report and "
                 "a late SFT into fixed fees, from tax year 2026-27.",
+                "<b>Which year?</b> The amounts here are for tax year 2026-27 onward. A default for 2025-26 or an earlier year "
+                "stays under the 1961 Act’s penalties, even if the order comes now (section 536(2)(d)). For a missed tax audit "
+                "that was 0.5% of turnover, at most ₹1,50,000 (old 271B, now section 428(c)), not the fixed fee.",
             ])),
             ("Questions", ui.faq([
                 ("How is “one month” counted for the audit fee?", "Section 428(c) charges the lower fee “for a delay up to "

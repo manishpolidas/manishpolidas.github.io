@@ -96,7 +96,7 @@ def tools(ui):
             ("Things to check", ui.bullets([
                 "Old regime only: section 202(2) leaves all of Chapter VIII out of the new regime except a few, and these are not among them. "
                 "Compare the two in the " + ui.tool("old-vs-new", "old vs new regime calculator") + ".",
-                "A charity’s donation counts only if the charity reports it under your PAN (Form 113, with a Form 114 certificate to you). "
+                "A charity’s donation counts only if the charity reports it under your PAN (Form 113, with a Form 114 certificate to you; for gifts of 2025-26 and earlier, Forms 10BD and 10BE). "
                 "Research donations work the same way (Forms 15 and 16). Ask for the certificate by 31 May.",
                 "Where 100% and 50% donations both fall under the 10% limit and it binds, the Act does not say which uses the limit first. "
                 "This calculator lets the 100% (family planning) gifts use it first, as the return forms under the old law did; check before relying on it.",

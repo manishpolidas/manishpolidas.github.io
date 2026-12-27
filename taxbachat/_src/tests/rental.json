@@ -243,6 +243,7 @@
     "n.newAdd": 0,
     "sub": "~It doesn’t lower your tax in the old regime"
    }
-  }
+  },
+  {"name": "Round 83: rent 20,000 for 9 months, market rent 25,000: other reading named (3,00,000), annual value still 1,80,000", "in": {"rent": 20000, "months": 9, "exp": 25000, "salary": 1500000}, "expect": {"notes": "~use ₹3,00,000 as the annual value", "rows.0.1": 180000}}
  ]
 }

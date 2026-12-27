@@ -30,6 +30,10 @@ CERT = dict(emp="Form No. 130 (old Form 16)", bank="Form No. 131 (old Form 16A)"
             tenant="Form No. 132 if they paid it with a challan-cum-statement in Form No. 141, otherwise Form No. 131",
             buyer="Form No. 132 if they paid it with a challan-cum-statement in Form No. 141, otherwise Form No. 131",
             other="the TDS certificate (Form No. 131, or 130 for salary)")
+# round-83: TDS of 2025-26 and earlier stays with the 1961 Act's certificates (section 536(2)(c))
+_16A = "the TDS certificate (Form 16A, or the one that goes with their challan-cum-statement)"
+CERT_OLD = dict(emp="Form 16", bank="Form 16A", client="Form 16A", tenant=_16A, buyer=_16A,
+                other="the TDS certificate (Form 16A, or 16 for salary)")
 EVID = [("e_cert", "TDS certificate from them"), ("e_slip", "Payslip, interest statement or invoice showing the TDS"),
         ("e_bank", "Bank statement showing the net amount received"), ("e_deal", "Contract, rent or sale agreement"),
         ("e_mail", "An email or letter from them about the TDS")]
@@ -79,7 +83,7 @@ def tools(ui):
         desc="TDS cut but missing from Form 26AS or AIS? See the likely cause, get polite letters that step up, an "
              "evidence list and follow-up reminders.",
         form=form, script="t/missing-tds.js", css=CSS, layout="stack",
-        data=dict(who=dict(WHO), cert=CERT, evid=[[k, lab] for k, lab in EVID]),
+        data=dict(who=dict(WHO), cert=CERT, certOld=CERT_OLD, evid=[[k, lab] for k, lab in EVID]),
         example={"who": "client", "dname": "ABC Pvt Ltd", "amt": 18000, "shown": 0, "q": "q2", "yr": "2026-27",
                  "pan": "yes", "age": "gt2", "e_slip": "1", "e_bank": "1"},
         empty="Enter the TDS they cut.",
@@ -105,6 +109,7 @@ def tools(ui):
                 "Interest, fees, commission and most other TDS: Form No. 131 (it replaces Form 16A).",
                 "TDS paid through a challan-cum-statement in Form No. 141 (some payments by individuals, such as some "
                 "property purchases and rent): Form No. 132.",
+                "TDS cut in 2025-26 or earlier: Form 16 for salary and Form 16A for most other TDS, the 1961 Act’s certificates.",
                 "Lost it? The deductor may issue a duplicate on request (rule 215(3)).",
             ]) + "<p>Form numbers from rule 215 of the Income-tax Rules, 2026. Which payments use Form No. 141 is in "
                  "rule 218(5); we have not mapped each one here.</p>"),

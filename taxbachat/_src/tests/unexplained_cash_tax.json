@@ -31,6 +31,7 @@
    "name": "2 crore not reported: 60,00,000 + 15,00,000 + 3,00,000 = 78,00,000 (surcharge is 25% at any income); penalty 1,56,00,000",
    "in": { "amt": 20000000, "rep": "no", "kind": "inv" },
    "expect": { "n.total": 7800000, "n.penalty": 15600000, "n.imm": 9360000 }
-  }
+  },
+  {"name": "Round 83: earlier years at 60%", "in": {"amt": 500000, "rep": "no"}, "expect": {"notes": "~at 60%, not 30%"}}
  ]
 }

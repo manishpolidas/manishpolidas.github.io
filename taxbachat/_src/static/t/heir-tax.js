@@ -75,7 +75,7 @@
 
       var ck = '<h3>Your steps, one at a time</h3><ol class="hd-ck">'
         + "<li>Register as the legal heir on the e-filing portal: Authorised Partners, Register as representative assessee, Deceased (legal heir). Keep the PAN card, death certificate and proof of being the legal heir ready.</li>"
-        + "<li>Collect the person’s Form 26AS and AIS, and Form 130 from the employer if there was a salary.</li>"
+        + "<li>Collect the person’s Form 26AS and AIS, and Form 16 (Form 130 from tax year 2026-27) from the employer if there was a salary.</li>"
         + (pay ? "<li>Pay the " + M(pay) + " from the estate’s money before filing.</li>" : "")
         + "<li>File the final return for tax year 2026-27 by " + TB.esc(D.dueText || "") + ", and e-verify it within 30 days.</li>"
         + (after ? "<li>For the interest and rent after " + day + ": " + (exe === "yes" ? "the executor registers the estate (Estate of Deceased on the portal) and files its return."

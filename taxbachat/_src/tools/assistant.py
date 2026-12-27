@@ -304,7 +304,7 @@ Q("bonus-tax", "salary", "Is my bonus taxed, and how much?",
   br=["gifts-from-your-employer", "relief-for-salary-arrears"], tl=["bonus-tax-calculator"],
   alt=["tax on bonus", "bonus income tax", "bonus pe kitna tax lagta hai", "diwali bonus tax", "variable pay tax"], kw="bonus variable pay incentive", s=["itd"])
 Q("form-16", "salary", "What is Form 16 (Form 130) and what do I do with it?",
-  "Form 130 is the new name for Form 16: your employer’s certificate of the salary paid and tax deducted. Compare it with your AIS "
+  "It is your employer’s certificate of the salary paid and tax deducted. For 2025-26 and earlier it is Form 16; from tax year 2026-27 it is Form 130. Compare it with your AIS "
   "and Form 26AS before you file, and use it for your salary figures and TDS credit.",
   br=["check-ais-and-form-26as", "claim-what-your-employer-missed"], tl=["form-16-reader"], alt=["form 130", "form 16 kya hai",
   "what is form 16", "form 16 not received", "form 16 part a part b"], kw="form 16 form 130 certificate employer tds", s=["efile"])
@@ -320,7 +320,7 @@ Q("professional-tax", "salary", "Is professional tax deductible?",
   br=["professional-tax-deduction"], alt=["professional tax deduction", "professional tax the state takes from salary", "pt deduction salary"], kw="professional tax", s=["itd"])
 Q("salary-arrears", "salary", "How is salary arrears taxed?",
   "Arrears paid in one lump are taxed in the year you get them, but Section 89 relief (now 157) taxes them as if paid in the years "
-  "they were earned. File Form 39, which replaced Form 10E, first; without it there is no relief.",
+  "they were earned. File the form first: Form 10E for arrears received in 2025-26 or earlier, Form 39 from tax year 2026-27. Without it there is no relief.",
   br=["relief-for-salary-arrears"], tl=["salary-arrears-relief-calculator"], alt=["arrears tax relief", "section 89 relief", "form 10e"],
   kw="arrears section 89 relief", s=["itd"])
 Q("company-car", "salary", "How is a company car taxed?",
@@ -611,7 +611,7 @@ Q("esop-rsu", "invest", "How are ESOPs and RSUs taxed?",
 Q("foreign-shares", "invest", "Do I report foreign shares and accounts?",
   "If you are resident and ordinarily resident in India, your foreign shares and accounts go in Schedule FA, and leaving them "
   "out can bring a penalty under the Black Money Act. NRIs and RNORs (resident but not ordinarily resident) don’t fill Schedule FA. If tax "
-  "was withheld abroad, claim credit with the foreign tax credit form (long known as Form 67).",
+  "was withheld abroad, claim credit with the foreign tax credit form (Form 67 for 2025-26 and earlier, Form 44 from tax year 2026-27).",
   br=["foreign-tax-credit-on-rsus", "dtaa-relief-and-foreign-tax-credit"], tl=["schedule-fa-helper", "foreign-tax-credit-calculator", "foreign-shares-tax-calculator"],
   alt=["tax on us shares", "us stocks capital gains tax", "lrs shares tax", "us etf tax", "schedule fa", "foreign assets itr", "form 67", "us stocks tax india", "do nris fill schedule fa"], kw="foreign schedule fa form 67 us stocks lrs etf", s=["itd"])
 Q("gold", "invest", "How is gold taxed?",
@@ -1816,7 +1816,7 @@ Q("tds-default-relief", "biz", "I missed TDS but the payee already paid the tax.
 Q("tds-cert-issue", "biz", "I deducted TDS. By when must I give the certificate?",
   "Salary: Form 130 by 15 June after the tax year. Most other TDS: Form 131, within 15 days of the quarterly statement’s due date, so 15 August, "
   "15 November, 15 February and 15 June. If you are late, a penalty of ₹500 a day is possible, up to the tax itself (sections 395(4) and 465 of the "
-  "Income-tax Act, 2025).",
+  "Income-tax Act, 2025). For tax cut in 2025-26 or earlier, the certificates are Form 16 and Form 16A.",
   br=[], tl=["tds-certificate-issue-planner", "tds-deductor-ledger"],
   alt=["last date to issue tds certificate", "penalty for late tds certificate", "when should employer issue form 16", "issue form 131 to vendor"],
   kw="issue give certificate deductor form 130 131 132 133 late penalty", s=["itd"], ck="2026-12-27")
@@ -1988,7 +1988,7 @@ Q("penalty-waiver", "filing", "Can the penalty for under-reporting or misreporti
   "(the old 270AA), as changed by the Finance Act, 2026, you can apply to the Assessing Officer for a waiver if you pay the tax and "
   "interest in the order by the demand date, file no appeal and apply within one month from the end of the month you received the "
   "order. For misreporting you also pay additional income-tax of 100% of that tax (120% for unexplained income under section 195) in "
-  "place of the penalty. Giving up the appeal is a real choice: talk to a tax professional first.",
+  "place of the penalty. Giving up the appeal is a real choice: talk to a tax professional first. For 2025-26 and earlier years the old sections, 270A and 270AA, still apply.",
   tl=["penalty-and-waiver-calculator", "notice-explainer", "unexplained-cash-tax-calculator"],
   alt=["270aa immunity", "penalty waiver income tax", "section 440 immunity", "misreporting penalty waiver", "under reporting penalty 50%",
        "200% penalty", "immunity from penalty and prosecution", "penalty in lieu additional tax", "appeal or pay penalty",
@@ -2106,7 +2106,8 @@ Q("defective-return-notice", "filing", "I got a notice that my income tax return
   "263(7) of the 2025 Act (old 139(9)) gives fifteen days from the date of the notice to fix it, or more time if you ask. "
   "Answer on the e-filing portal under e-Proceedings: Agree and upload the corrected return, or Disagree and say why. If "
   "it is not fixed in time the return is treated as invalid, as if you had not filed it; fixed late but before the "
-  "assessment, the officer may still accept it (section 263(7)(c)). Go by the date in your notice.",
+  "assessment, the officer may still accept it (section 263(7)(c)). Go by the date in your notice. For a return of 2025-26 or earlier, the notice is under "
+  "section 139(9) of the 1961 Act, which has its own list of defects: fix the one your notice names.",
   tl=["defective-return-checker", "notice-explainer", "revised-return-checker"],
   alt=["defective return notice", "139(9) notice", "section 263(7)", "defective return 15 days", "invalid return",
        "itr defective what to do", "rule 166 defective return", "audit report filed after return defective",
@@ -2147,12 +2148,13 @@ Q("amt", "biz", "What is alternate minimum tax (AMT), and does it apply to my fi
 # ---- END round-64 amt-calculator
 # ---- BEGIN round-64 compliance-penalty-finder (sections 427, 428, 430, 441, 454, 461, 465 of the 2025 Act as the Finance Act, 2026 changed them)
 Q("compliance-penalty-finder", "filing", "What is the fee or penalty for a missed tax audit, TDS statement, SFT or notice?",
-  "Since 1 April 2026 a tax audit report filed up to a month late costs a fee of ₹75,000, and ₹1,50,000 after that (section "
+  "For tax year 2026-27 onward, a tax audit report filed up to a month late costs a fee of ₹75,000, and ₹1,50,000 after that (section "
   "428(c), old 271B); the section 172 report ₹50,000 and ₹1,00,000 (section 428(d)). A late TDS or TCS statement costs ₹200 a "
   "day, never more than the TDS in it (section 427(1), old 234E). A late SFT costs ₹200 a day up to ₹1,00,000 (section 427(3)), "
   "and ₹1,000 a day up to ₹1,00,000 more if it is still not filed after a notice (section 454, old 271FA). Not keeping books can "
   "cost ₹25,000 (section 441, old 271A), and each notice under section 268(1) left unanswered ₹10,000 (section 465(1)(d)). A fee "
-  "is due by law; a penalty needs an order, and most are not imposed if you show reasonable cause (section 470).",
+  "is due by law; a penalty needs an order, and most are not imposed if you show reasonable cause (section 470). For 2025-26 "
+  "and earlier years the 1961 Act’s penalties apply instead: for a missed tax audit, 0.5% of turnover up to ₹1,50,000.",
   tl=["compliance-penalty-finder", "late-filing-fee-calculator", "tds-late-interest-fee-calculator", "tax-audit-checker"],
   alt=["tax audit late fee", "penalty for not filing tax audit report", "271b penalty", "234e late fee", "sft late filing penalty",
        "271fa penalty", "penalty for not replying to notice", "272a penalty", "books of account penalty", "income tax penalty list",
@@ -2778,7 +2780,7 @@ Q("agent-filed-return-check", "filing", "An agent filed my return. How do I chec
 Q("tds-cut-not-in-26as", "filing", "TDS was deducted but it is not showing in my Form 26AS. What should I do?",
   "Credit is given on what the deductor reports (rule 203 of the Income-tax Rules, 2026), so ask the deductor to pay "
   "the tax and file or correct its TDS statement under your correct PAN, and to give you the certificate (Form No. 130 "
-  "for salary, 131 for most other TDS). Tax deducted and paid is paid on your behalf (section 390(5), old 199), and "
+  "for salary, 131 for most other TDS; Form 16 and 16A for 2025-26 and earlier). Tax deducted and paid is paid on your behalf (section 390(5), old 199), and "
   "section 401 (old 205) bars a demand on you for tax deducted from your income. Keep proof, follow up, and raise a "
   "grievance on the portal if nothing changes.",
   tl=["missing-tds-chaser", "tds-reconciliation", "ais-matcher"],
@@ -2966,7 +2968,7 @@ Q("tds-other-year", "filing", "TDS shows in one year but the income is in anothe
 Q("dispute-committee", "filing", "Can the Dispute Resolution Committee settle my small tax dispute?",
   "It may, if the changes in the order add up to ₹10 lakh or less and the income in your return is ₹50 lakh or less (section 379 of "
   "the Income-tax Act, 2025, old 245MA). The order must not come from a search, a survey or information from another country. You "
-  "apply in Form 119 with a fee of ₹1,000. Once it accepts your case, the portal says you can’t go back to the appeal.",
+  "apply with a fee of ₹1,000, in Form 34BC for years up to 2025-26 or Form 119 from tax year 2026-27. Once it accepts your case, the portal says you can’t go back to the appeal.",
   tl=["dispute-resolution-committee-checker", "wrong-order-remedy-chooser"],
   alt=["dispute resolution committee eligibility", "form 119 dispute", "form 34bc", "e-dispute resolution scheme", "alternative to income tax appeal",
        "small taxpayer dispute committee"],
@@ -2974,7 +2976,7 @@ Q("dispute-committee", "filing", "Can the Dispute Resolution Committee settle my
 Q("demand-stay", "filing", "I can’t pay a tax demand now. Can I get instalments or a stay?",
   "You can ask. For instalments or more time, write to the Assessing Officer before the last date to pay, usually 30 days from the "
   "notice (section 411(5) of the Income-tax Act, 2025, old 220(3)). If you have filed an appeal, the officer may treat you as not in "
-  "default on the amount in dispute (section 411(12), old 220(6)). Both are the officer’s choice, and interest can keep running.",
+  "default on the amount in dispute (section 411(12), old 220(6)). Both are the officer’s choice, and interest can keep running. For a demand of 2025-26 or an earlier year, quote the old sections.",
   tl=["pay-demand-or-stay-planner", "tax-demand-interest-calculator"],
   alt=["stay of demand", "pay tax demand in instalments", "stay petition income tax", "cannot pay income tax demand",
        "demand while appeal is pending", "extension of time to pay tax demand"],
@@ -3066,6 +3068,7 @@ Q("tp-applies", "business", "I bill my foreign parent company. Do transfer prici
   "Usually yes. If one of you is non-resident and you are linked in a way the law lists, such as 26% of the votes, you need an accountant’s report in "
   "Form 48 (section 172 of the Income-tax Act, 2025, old 92E). It has no minimum value. The full price records start when the year’s dealings are above "
   "₹1 crore. A late report costs ₹50,000 or ₹1,00,000.",
+  "₹1 crore. A late section 172 report costs a fee of ₹50,000 or ₹1,00,000.",
   tl=["transfer-pricing-applicability-checker", "safe-harbour-it-services-checker"],
   alt=["transfer pricing applicability", "form 3ceb required", "form 48 accountant report", "invoice to foreign parent company tax", "associated enterprise test"],
   kw="transfer pricing associated enterprise foreign parent related party form 48 3ceb 92e 172 arm length report", s=["itd"], ck="2026-12-27")
@@ -3103,7 +3106,7 @@ Q("ngo-donation-statement", "filing", "When must an NGO file its donation statem
 Q("ngo-unspent-income", "filing", "Our trust could not spend 85% of its income this year. What can we do?",
   "Use one or both of two forms by the due date of your return. Form 108 treats the gap as spent, and you must spend it in the next tax year. "
   "Form 109 sets money apart for a stated purpose for up to five years (sections 341 and 342 of the Income-tax Act, 2025, old section 11). Money not "
-  "spent in time is taxed at 30%.",
+  "spent in time is taxed at 30%. For income of 2025-26 and earlier, the old Forms 9A and 10 apply.",
   tl=["accumulate-unspent-ngo-income", "trust-income-application-calculator"],
   alt=["trust accumulation of income form 10", "form 109 accumulation", "form 9a deemed application", "ngo unspent income", "change purpose of accumulated income trust"],
   kw="trust ngo charity unspent accumulate 85% deemed application form 108 109 110 9a 10 341 342 set apart", s=["itd"], ck="2026-12-27")

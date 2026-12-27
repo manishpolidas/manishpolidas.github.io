@@ -126,7 +126,9 @@ def tools(ui):
                              "up the appeal. The Commissioner cannot make it worse for you. A fee comes with it."),
                 ("Updated return", "Section 263(6) (old 139(8A)): only to add income or pay more tax, with extra tax, "
                                    "and not once an assessment for that year is pending or done. It can't cut your "
-                                   "tax or raise a refund.")])),
+                                   "tax or raise a refund.")])
+             + "<p><b>Which section to quote:</b> for a year up to 2025-26, the old one in brackets. Section 536(2)(c) keeps the 1961 "
+               "Act’s procedure for those years, even for an order made now. We understand its time limits and fees to be the same.</p>"),
             ("Questions", ui.faq([
                 ("Can I file rectification and appeal together?", "You can ask for rectification and, while it is "
                  "pending, still file the appeal within its thirty days, so the appeal time is not lost. Section 287(2) "

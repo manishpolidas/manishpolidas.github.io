@@ -120,7 +120,8 @@ def tools(ui):
                "the notice, oldest first. This is a worksheet: the demand shown on the e-filing portal is the figure to pay.",
         sections=[
             ("What the Act says", sec_a + "<p>The section numbers are those of the Income-tax Act, 2025; the 1961 Act’s are given as "
-             "“old”. A notice of demand is issued under section 289 (old 156), in Form No. 103 (rule 179). An intimation after "
+             "“old”. A notice of demand is issued under section 289 (old 156), in Form No. 103 (rule 179). For a year up to 2025-26 it still comes "
+             "under section 156, in the older form (section 536(2)(c)). An intimation after "
              "processing your return is also treated as a notice of demand (section 289(2)).</p>"),
             ("How the interest is worked out", ui.bullets([
                 "<b>The period.</b> It starts the day after the last date to pay and ends on the day you pay (section 411(3)(a)(ii)). "
@@ -164,6 +165,9 @@ def tools(ui):
                 ("The notice was served before April 2026. Can I use this?", "No. A demand under the 1961 Act carries interest under its "
                  "section 220(2) for the time before 1 April 2026. For a tax year before 2026-27 with a default after that date, the 2025 "
                  "Act’s interest applies for the period after it (section 536(2)(g)). How the two are joined is not worked out here."),
+                ("The notice is recent, but for 2025-26 or an earlier year. Does this page fit?", "For the interest, yes: section 536(2)(g) applies "
+                 "the 2025 Act’s interest to the time after 1 April 2026. For instalments, a waiver or a stay, quote the old section too, "
+                 "since the 1961 Act’s procedure continues for those years: 220(3) (now 411(5)), 220(2A) (now 411(7)) and 220(6) (now 411(12))."),
                 ("Does an appeal stop the interest?", "No. An appeal, or the Assessing Officer treating you as not in default, holds off "
                  "recovery; the interest keeps running on what is unpaid. If the appeal reduces the demand, the interest falls with it."),
                 ("Is the date on the notice the start date?", "No. The 30 days run from the day the notice is served on you. For a notice "

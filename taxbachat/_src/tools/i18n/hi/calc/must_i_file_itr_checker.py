@@ -13,18 +13,17 @@ PAGE = dict(
     h1="क्या मुझे आयकर रिटर्न भरना ज़रूरी है?",
     lede="अपनी आय और साल की कुछ बातें डालें। आपको दिखेगा कि मूल छूट सीमा (basic exemption) से कम आय होने पर भी रिटर्न भरना ज़रूरी है या "
          "नहीं, कौन सी शर्तें लागू होती हैं और किस स्तर पर, और रिफ़ंड या घाटे के लिए रिटर्न भरना फिर भी फ़ायदेमंद है या नहीं।",
-    small="मूल छूट सीमा इस साइट के स्लैब आँकड़ों से ली गई है, ऊपर चुने कर वर्ष के लिए। बाक़ी स्तर वे हैं जो 1961 के अधिनियम (section 139(1) का "
-          "सातवाँ परंतुक और Rule 12AB) के तहत आम तौर पर बताए जाते हैं; आयकर अधिनियम, 2025 और नियम, 2026 में इनकी जगह यहाँ पक्की नहीं की गई है। "
-          "ई-फ़ाइलिंग पोर्टल पर जाँचें। " + SHORT,
+    small="मूल छूट सीमा इस साइट के स्लैब आँकड़ों से ली गई है, ऊपर चुने कर वर्ष के लिए। बाक़ी स्तर कर वर्ष 2026-27 से आयकर नियम, 2026 के नियम 163(1) में हैं (section "
+          "263(1)(a)(x))। 2025-26 के लिए 1961 के अधिनियम का Rule 12AB लागू है (section 139(1)); उसके लिए ई-फ़ाइलिंग पोर्टल पर जाँचें। " + SHORT,
     secs=[("यह पन्ना कौन सी शर्तें जाँचता है", [
         "कटौतियों से पहले की कुल आय मूल छूट सीमा से ज़्यादा: सीमा आपकी कर व्यवस्था, उम्र और निवास से तय होती है।",
         "बचत और चालू खातों में साल भर में जमा रकम, बिजली के बिल, विदेश यात्रा का ख़र्च, और TDS व TCS मिलाकर: हर एक का स्तर नतीजे में दिखता है।",
         "कारोबार का टर्नओवर और पेशे की कुल प्राप्तियाँ (gross receipts), अगर आपका कारोबार या पेशा है।",
         "भारत के बाहर कोई संपत्ति, या विदेशी खाते पर हस्ताक्षर का अधिकार (निवासियों के लिए), किसी भी रकम का।",
-        "आय वाली शर्त के सिवा हर स्तर “बताई गई सीमा, ई-फ़ाइलिंग पोर्टल पर जाँचें” के रूप में दिखाया गया है।"]),
+        "रकम वाले ये स्तर आयकर नियम, 2026 के नियम 163(1) में हैं।"]),
           ("भरोसा करने से पहले", [
         "आय 80C और 80D जैसी कटौतियों से पहले गिनी जाती है। छूट (rebate) से कर शून्य हो जाए, तब भी रिटर्न भरने का दायित्व नहीं हटता।",
-        "2025 के अधिनियम ने रिटर्न भरने का नियम section 263 में रखा है; ये स्तर अब कहाँ हैं, यह पन्ना पक्का नहीं कर पाया है।",
+        "2025 के अधिनियम ने रिटर्न भरने का नियम section 263 में रखा है, और ये स्तर नियम 163(1) में हैं। पड़ोसी देशों या अधिसूचित तीर्थ स्थानों की यात्रा नहीं गिनी जाती (नियम 163(2))।",
         "डायरेक्टर होना या असूचीबद्ध (unlisted) शेयर रखना जाँचने की बात के रूप में दिखाया गया है, रिटर्न के दायित्व के रूप में नहीं। पर ऐसे लोग, "
         "और भारत के बाहर संपत्ति वाले, ITR-1 नहीं भर सकते।",
         "75 या ज़्यादा उम्र में, सिर्फ़ पेंशन और उसी बैंक के ब्याज वाली आय हो, तो शायद रिटर्न भरना ज़रूरी न हो।"]),
@@ -52,12 +51,12 @@ E = {
     "No trigger found in what you entered.": "आपके डाले आँकड़ों में कोई शर्त नहीं मिली।",
     "No trigger found in what you entered. As a non-resident, the foreign-asset trigger does not apply; check other Indian income or tax deducted on the e-filing portal.":
         "आपके डाले आँकड़ों में कोई शर्त नहीं मिली। अनिवासी होने से विदेशी संपत्ति वाली शर्त लागू नहीं होती; भारत की अन्य आय या कटा कर ई-फ़ाइलिंग पोर्टल पर जाँचें।",
-    "Information, not advice. Levels marked \"reported threshold\" are not confirmed for the Income-tax Act, 2025; check the e-filing portal. Nothing you enter leaves this browser.":
-        "यह जानकारी है, सलाह नहीं। “बताई गई सीमा” वाले स्तर आयकर अधिनियम, 2025 के लिए पक्के नहीं हैं; ई-फ़ाइलिंग पोर्टल पर जाँचें। आपका डाला कुछ भी इस ब्राउज़र से बाहर नहीं जाता।",
-    "Information, not advice. Levels marked “reported threshold” are not confirmed for the Income-tax Act, 2025; check the e-filing portal. Nothing you enter leaves this browser.":
-        "यह जानकारी है, सलाह नहीं। “बताई गई सीमा” वाले स्तर आयकर अधिनियम, 2025 के लिए पक्के नहीं हैं; ई-फ़ाइलिंग पोर्टल पर जाँचें। आपका डाला कुछ भी इस ब्राउज़र से बाहर नहीं जाता।",
-    "<small>(reported threshold, check the e-filing portal)</small>": "<small>(बताई गई सीमा, ई-फ़ाइलिंग पोर्टल पर जाँचें)</small>",
-    "(reported threshold, check the e-filing portal)": "(बताई गई सीमा, ई-फ़ाइलिंग पोर्टल पर जाँचें)",
+    "Information, not advice. Money levels are in rule 163(1) of the Income-tax Rules, 2026, for tax year 2026-27 onward; for 2025-26 check the e-filing portal. Nothing you enter leaves this browser.":
+        "यह जानकारी है, सलाह नहीं। रकम वाले स्तर कर वर्ष 2026-27 से आयकर नियम, 2026 के नियम 163(1) में हैं; 2025-26 के लिए ई-फ़ाइलिंग पोर्टल पर जाँचें। आपका डाला कुछ भी इस ब्राउज़र से बाहर नहीं जाता।",
+    "Information, not advice. Money levels are in rule 163(1) of the Income-tax Rules, 2026, for tax year 2026-27 onward; for 2025-26 check the e-filing portal. Nothing you enter leaves this browser.":
+        "यह जानकारी है, सलाह नहीं। रकम वाले स्तर कर वर्ष 2026-27 से आयकर नियम, 2026 के नियम 163(1) में हैं; 2025-26 के लिए ई-फ़ाइलिंग पोर्टल पर जाँचें। आपका डाला कुछ भी इस ब्राउज़र से बाहर नहीं जाता।",
+    "<small>(rule 163(1), Income-tax Rules, 2026)</small>": "<small>(नियम 163(1), आयकर नियम, 2026)</small>",
+    "(rule 163(1), Income-tax Rules, 2026)": "(नियम 163(1), आयकर नियम, 2026)",
     "Next:": "आगे:", "which ITR form": "कौन सा ITR फ़ॉर्म", "pre-filing checklist": "रिटर्न से पहले की जाँच-सूची",
     "tax notice risk checker": "कर नोटिस जोखिम जाँच", "first job tax calculator": "पहली नौकरी कर कैलकुलेटर",
     "Belated return": "विलंबित रिटर्न", "late filing fee": "देर से भरने का शुल्क",
@@ -116,33 +115,33 @@ P = [
      + r" \((new|old) regime, (resident|non-resident)\)\. A rebate that makes the tax nil does not remove the duty to file\.$",
      "<b>मूल छूट सीमा से ज़्यादा आय</b>: कटौतियों से पहले आपकी आय, $1, मूल छूट सीमा $2 से ज़्यादा है ($3 व्यवस्था, $4)। छूट (rebate) से कर शून्य हो जाए, तब भी रिटर्न भरने का दायित्व नहीं हटता।"),
     (r"^<b>Savings account deposits of " + RS + r" or more</b>: You deposited " + A + r" in savings accounts\. Level: " + RS
-     + r" or more in the year <small>\(reported threshold, check the e-filing portal\)</small>\.$",
-     "<b>बचत खातों में $1 या ज़्यादा जमा</b>: आपने बचत खातों में $2 जमा किए। स्तर: साल में $3 या ज़्यादा <small>(बताई गई सीमा, ई-फ़ाइलिंग पोर्टल पर जाँचें)</small>।"),
+     + r" or more in the year <small>\(rule 163\(1\), Income-tax Rules, 2026\)</small>\.$",
+     "<b>बचत खातों में $1 या ज़्यादा जमा</b>: आपने बचत खातों में $2 जमा किए। स्तर: साल में $3 या ज़्यादा <small>(नियम 163(1), आयकर नियम, 2026)</small>।"),
     (r"^<b>Current account deposits above " + RS + r"</b>: You deposited " + A + r" in current accounts\. Level: more than " + RS
-     + r" in the year <small>\(reported threshold, check the e-filing portal\)</small>\.$",
-     "<b>चालू खातों में $1 से ज़्यादा जमा</b>: आपने चालू खातों में $2 जमा किए। स्तर: साल में $3 से ज़्यादा <small>(बताई गई सीमा, ई-फ़ाइलिंग पोर्टल पर जाँचें)</small>।"),
+     + r" in the year <small>\(rule 163\(1\), Income-tax Rules, 2026\)</small>\.$",
+     "<b>चालू खातों में $1 से ज़्यादा जमा</b>: आपने चालू खातों में $2 जमा किए। स्तर: साल में $3 से ज़्यादा <small>(नियम 163(1), आयकर नियम, 2026)</small>।"),
     (r"^<b>Electricity bills above " + RS + r"</b>: You paid " + A + r" for electricity\. Level: more than " + RS
-     + r" in the year <small>\(reported threshold, check the e-filing portal\)</small>\.$",
-     "<b>बिजली के बिल $1 से ज़्यादा</b>: आपने बिजली पर $2 चुकाए। स्तर: साल में $3 से ज़्यादा <small>(बताई गई सीमा, ई-फ़ाइलिंग पोर्टल पर जाँचें)</small>।"),
+     + r" in the year <small>\(rule 163\(1\), Income-tax Rules, 2026\)</small>\.$",
+     "<b>बिजली के बिल $1 से ज़्यादा</b>: आपने बिजली पर $2 चुकाए। स्तर: साल में $3 से ज़्यादा <small>(नियम 163(1), आयकर नियम, 2026)</small>।"),
     (r"^<b>Foreign travel above " + RS + r"</b>: You spent " + A + r" on foreign travel, for yourself or another person\. Level: more than " + RS
-     + r" <small>\(reported threshold, check the e-filing portal\)</small>\.$",
-     "<b>विदेश यात्रा पर $1 से ज़्यादा</b>: आपने अपने या किसी और के लिए विदेश यात्रा पर $2 ख़र्च किए। स्तर: $3 से ज़्यादा <small>(बताई गई सीमा, ई-फ़ाइलिंग पोर्टल पर जाँचें)</small>।"),
+     + r" <small>\(rule 163\(1\), Income-tax Rules, 2026\)</small>\.$",
+     "<b>विदेश यात्रा पर $1 से ज़्यादा</b>: आपने अपने या किसी और के लिए विदेश यात्रा पर $2 ख़र्च किए। स्तर: $3 से ज़्यादा <small>(नियम 163(1), आयकर नियम, 2026)</small>।"),
     (r"^<b>TDS and TCS of " + A + r" or more</b>: Tax of " + A + r" was deducted or collected\. Level: " + A
-     + r" or more for a resident aged 60 or more <small>\(reported threshold, check the e-filing portal\)</small>\.$",
-     "<b>$1 या ज़्यादा TDS और TCS</b>: $2 कर काटा या वसूला गया। स्तर: 60 या ज़्यादा उम्र के निवासी के लिए $3 या ज़्यादा <small>(बताई गई सीमा, ई-फ़ाइलिंग पोर्टल पर जाँचें)</small>।"),
+     + r" or more for a resident aged 60 or more <small>\(rule 163\(1\), Income-tax Rules, 2026\)</small>\.$",
+     "<b>$1 या ज़्यादा TDS और TCS</b>: $2 कर काटा या वसूला गया। स्तर: 60 या ज़्यादा उम्र के निवासी के लिए $3 या ज़्यादा <small>(नियम 163(1), आयकर नियम, 2026)</small>।"),
     (r"^<b>TDS and TCS of " + A + r" or more</b>: Tax of " + A + r" was deducted or collected\. Level: " + A
-     + r" or more \(" + A + r" for a resident aged 60 or more\) <small>\(reported threshold, check the e-filing portal\)</small>\.$",
-     "<b>$1 या ज़्यादा TDS और TCS</b>: $2 कर काटा या वसूला गया। स्तर: $3 या ज़्यादा (60 या ज़्यादा उम्र के निवासी के लिए $4) <small>(बताई गई सीमा, ई-फ़ाइलिंग पोर्टल पर जाँचें)</small>।"),
+     + r" or more \(" + A + r" for a resident aged 60 or more\) <small>\(rule 163\(1\), Income-tax Rules, 2026\)</small>\.$",
+     "<b>$1 या ज़्यादा TDS और TCS</b>: $2 कर काटा या वसूला गया। स्तर: $3 या ज़्यादा (60 या ज़्यादा उम्र के निवासी के लिए $4) <small>(नियम 163(1), आयकर नियम, 2026)</small>।"),
     (r"^<b>Business turnover above " + RS + r"</b>: Your turnover was " + A + r"\. Level: more than " + RS
-     + r" <small>\(reported threshold, check the e-filing portal\)</small>\.$",
-     "<b>कारोबार का टर्नओवर $1 से ज़्यादा</b>: आपका टर्नओवर $2 था। स्तर: $3 से ज़्यादा <small>(बताई गई सीमा, ई-फ़ाइलिंग पोर्टल पर जाँचें)</small>।"),
+     + r" <small>\(rule 163\(1\), Income-tax Rules, 2026\)</small>\.$",
+     "<b>कारोबार का टर्नओवर $1 से ज़्यादा</b>: आपका टर्नओवर $2 था। स्तर: $3 से ज़्यादा <small>(नियम 163(1), आयकर नियम, 2026)</small>।"),
     (r"^<b>Professional receipts above " + RS + r"</b>: Your gross receipts were " + A + r"\. Level: more than " + RS
-     + r" <small>\(reported threshold, check the e-filing portal\)</small>\.$",
-     "<b>पेशे की प्राप्तियाँ $1 से ज़्यादा</b>: आपकी कुल प्राप्तियाँ $2 थीं। स्तर: $3 से ज़्यादा <small>(बताई गई सीमा, ई-फ़ाइलिंग पोर्टल पर जाँचें)</small>।"),
+     + r" <small>\(rule 163\(1\), Income-tax Rules, 2026\)</small>\.$",
+     "<b>पेशे की प्राप्तियाँ $1 से ज़्यादा</b>: आपकी कुल प्राप्तियाँ $2 थीं। स्तर: $3 से ज़्यादा <small>(नियम 163(1), आयकर नियम, 2026)</small>।"),
     (r"^<b>Foreign asset or signing authority</b>: A resident with an asset outside India, or signing authority for a foreign account, must file and fill Schedule FA, whatever the income "
-     r"<small>\(reported, check the e-filing portal; not ordinarily residents may be outside this\)</small>\. " + LNK + r"Schedule FA helper(</a>)\. ?(.*)$",
+     r"<small>\(section 263\(1\)\(a\)\(ix\); not for a person who is not ordinarily resident\)</small>\. " + LNK + r"Schedule FA helper(</a>)\. ?(.*)$",
      "<b>विदेशी संपत्ति या हस्ताक्षर का अधिकार</b>: भारत के बाहर संपत्ति, या विदेशी खाते पर हस्ताक्षर का अधिकार रखने वाले निवासी को आय कितनी भी हो, रिटर्न भरना "
-     "और Schedule FA भरना है <small>(बताया गया, ई-फ़ाइलिंग पोर्टल पर जाँचें; साधारण निवासी नहीं (RNOR) वाले शायद इसके बाहर हैं)</small>। $1Schedule FA सहायक$2। $3"),
+     "और Schedule FA भरना है <small>(section 263(1)(a)(ix); RNOR पर लागू नहीं)</small>। $1Schedule FA सहायक$2। $3"),
     (r"^<b>You cannot use ITR-1 \(the simplest form\)</b>; see " + LNK + r"which ITR form(</a>) <small>\(confirmed: e-filing portal, ITR applicability page\)</small>\. ?(.*)$",
      "<b>आप ITR-1 (सबसे सरल फ़ॉर्म) नहीं भर सकते</b>; देखें: $1कौन सा ITR फ़ॉर्म$2 <small>(पक्का: ई-फ़ाइलिंग पोर्टल, ITR लागू होने वाला पन्ना)</small>। $3"),
     (r"^It also rules out ITR-4\.$", "इससे ITR-4 भी बाहर हो जाता है।"),

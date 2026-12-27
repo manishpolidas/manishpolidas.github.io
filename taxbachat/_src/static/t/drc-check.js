@@ -73,7 +73,7 @@
       : res === "ask" ? "You <em>may be eligible</em>: " + ask.length + (ask.length === 1 ? " point" : " points") + " to settle first"
       : "You <em>don’t look eligible</em> for the Dispute Resolution Committee";
     var sub = res === "no" ? bad.map(function (c) { return c.what; }).join("; ") + ": not met on what you entered."
-      : (last && !late ? "Apply in Form 119 by " + words(last) + ", with a fee of " + M(L.fee) + "." : "The application is Form 119, with a fee of " + M(L.fee) + ".");
+      : (last && !late ? "Apply in Form 34BC / 119 by " + words(last) + ", with a fee of " + M(L.fee) + "." : "The application is Form 34BC / 119, with a fee of " + M(L.fee) + ".");
     var hint = "";
     if (A && A.left >= 0 && ap === "no") hint = "<b>Keep the appeal date in view: " + words(A.last) + ".</b> " + (res === "no" ? "An appeal is still open to you." : "If you apply and are turned down, you may need to appeal quickly.");
     else if (A && ap === "no") hint = "<b>The time to appeal ended on " + words(A.last) + ".</b> A late appeal needs sufficient cause.";
@@ -87,7 +87,7 @@
 
     var td = function (a) { return "<tr>" + a.map(function (x) { return "<td>" + x + "</td>"; }).join("") + "</tr>"; };
     var cmp = [
-      ["Form", "Form 119", "Form 35 / 99"],
+      ["Form", "Form 34BC / 119", "Form 35 / 99"],
       ["Fee", M(L.fee), A && (v._given.ai || isTds) ? M(A.fee) : "Depends on total income"],
       ["Last date", last ? words(last) : "One month from receiving the order", A ? words(A.last) : K[2] ? "30 days, once you add the date" : "None yet on this order"],
       ["Who decides", "Three members: two retired tax officers and one serving Commissioner", "Commissioner (Appeals) or Joint Commissioner (Appeals)"],
@@ -106,15 +106,16 @@
       todo.push("Gather the order or draft, any notice of demand, proof of tax paid on your return, and your evidence.");
       todo.push("Write your grounds: each change you dispute, and why.");
       if (v.paid === "no") todo.push("Pay the tax due on the income in your return. Without it the Committee can’t cut a penalty or give immunity.");
-      todo.push("Look for Form 119 under e-File, Income Tax Forms on the e-filing portal.");
+      todo.push("Look for Form 34BC (years up to 2025-26) or Form 119 (from tax year 2026-27) under e-File, Income Tax Forms on the e-filing portal.");
       if (ap === "pend") todo.push("Don’t withdraw the appeal until the Committee accepts your application.");
     }
     var notes = [];
     if (res !== "no") notes.push("Once the Committee accepts your application, the portal says you can’t go back to the Commissioner (Appeals). If it rejects the application, you can appeal, and the time it took to decide on admission is left out.");
     if (kind === "draft") notes.push("Whether an application to the Committee stops the 30 days on a draft order is not something we could confirm.");
     if (v.paid === "no") notes.push("Rule 198(1) asks for the tax on your returned income to be paid in full before any penalty is cut or immunity given.");
-    if (sd && sd < "2026-04-01") notes.push("You received this order before 1 April 2026, when the 1961 Act’s section 245MA (now section 379) and Form 34BC applied.");
-    notes.push("The one-month limit comes from the portal’s FAQ on the earlier Form 34BC. Check the date for Form 119 on the portal before you rely on it.");
+    if (sd && sd < "2026-04-01") notes.push("You received this order before 1 April 2026. The month to apply has most likely ended.");
+    notes.push("The one-month limit comes from the portal’s FAQ on the earlier Form 34BC. Check the date on the portal before you rely on it.");
+    notes.push("Which form: an order about 2025-26 or an earlier year stays with the 1961 Act’s procedure (section 536(2)(c)), so section 245MA and Form 34BC. Form 119 is for tax year 2026-27 onward. If the portal shows only one of them, follow the portal.");
 
     return {
       verdict: verdict, sub: sub, hint: hint, rows: rows, html: html, notes: notes,

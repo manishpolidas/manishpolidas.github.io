@@ -526,8 +526,8 @@ DIARY = [
      b("lower-tds-certificate", "Lower TDS certificate"), F128),
 
     # ---- July 2026 ----
-    ("2026-07-10", "todo", ["sal", "inv"], "Pre-filing check: AIS, Form 130 and capital gains statements",
-     "Match your Form 130 to Form 26AS and the AIS, and get your mutual fund and broker capital gains statements. Raise any mismatch before you file.",
+    ("2026-07-10", "todo", ["sal", "inv"], "Pre-filing check: AIS, Form 16 and capital gains statements",
+     "Match your Form 16 to Form 26AS and the AIS, and get your mutual fund and broker capital gains statements. Raise any mismatch before you file.",
      t("pre-filing-checklist", "Pre-filing checklist"), ACT),
     ("2026-07-31", "due", ["sal", "inv", "senior", "nri"], "Last day to file the return for 2025-26 (ITR-1 and ITR-2)",
      "For income earned in 2025-26. With no business income, file by 31 July to keep the choice of the old regime. Pay any tax due before you file, and e-verify the return on the portal.",
@@ -535,7 +535,7 @@ DIARY = [
     ("2026-07-31", "usual", ["biz"], "Quarterly TDS return for April to June",
      "Due for employers and others who deducted TDS.", None, TDSFAQ),
     ("2026-07-31", "usual", ["sal", "inv", "nri"], "Foreign tax credit and arrears relief forms: file before your return",
-     "If you claim credit for tax paid abroad or relief for salary arrears (Form 10E under the old rules, now Form 39), file the form on the portal before you submit your return.",
+     "If you claim credit for tax paid abroad or relief for salary arrears in your 2025-26 return (Form 67 and Form 10E; from tax year 2026-27, Form 44 and Form 39), file the form on the portal before you submit your return.",
      b("relief-for-salary-arrears", "Relief for salary arrears"), RET),
 
     # ---- August 2026 ----

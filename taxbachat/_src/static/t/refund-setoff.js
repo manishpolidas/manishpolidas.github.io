@@ -14,7 +14,7 @@
     "right": ["Agree: the set-off settles the old demand", "The demand is right, so agreeing lets the refund pay it."],
     paid: ["Disagree: the demand was already paid", "Disagree in full (or in part, if you paid part), with the challan details."],
     appeal: ["Disagree in part: the demand is in appeal", "Say the appeal is pending and ask that the disputed amount not be set off. Whether it waits is the officer’s discretion."],
-    wrong: ["Disagree, and ask to rectify the old demand", "Disagree with the reason, and fix the old year by a rectification request under section 287 (old 154)."],
+    wrong: ["Disagree, and ask to rectify the old demand", "Disagree with the reason, and fix the old year by a rectification request under section 154 of the 1961 Act (section 287 for tax year 2026-27 onward)."],
     unknown: ["Find out what the demand is before you reply", "Open the demand on the e-filing portal and read the order or intimation behind it. Then agree or disagree."]
   };
   var PROOF = {
@@ -73,7 +73,7 @@
     o.html = h;
 
     var nx = ["On the e-filing portal: Pending Actions, then Response to Outstanding Demand. Agree, or disagree in full or in part with a reason."];
-    if (st === "wrong" || st === "paid") nx.push("Fix the old year: a <a href=\"" + TB.base + "rectification-request/\">rectification request</a> under section 287 (old 154).");
+    if (st === "wrong" || st === "paid") nx.push("Fix the old year: a <a href=\"" + TB.base + "rectification-request/\">rectification request</a> under section 154 of the 1961 Act (section 287 for tax year 2026-27 onward).");
     if (st === "appeal") nx.push("Check the appeal’s dates and fee on the <a href=\"" + TB.base + "appeal-deadline-and-fee-calculator/\">appeal deadline calculator</a>.");
     if (owe && st !== "wrong" && st !== "paid") nx.push("Work out interest on what is left with the <a href=\"" + TB.base + "tax-demand-interest-calculator/\">demand interest calculator</a>.");
     nx.push("Check the year of the refund on the <a href=\"" + TB.base + "intimation-143-1-checker/\">intimation checker</a>.");

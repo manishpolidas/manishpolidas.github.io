@@ -158,7 +158,7 @@ async function statement(o, progress) {
   }
   if (!use.length) await row(["", o.from || o.to ? "No entries between these dates" : "No entries yet", "", "", ""]);
   await row(["", "Total", plain(goods), plain(paid), plain(bal)], { b: 1 }); y -= 26;
-  await put(bal > 0 ? `Balance to pay on ${nice(last)}: Rs ${plain(bal)}` : bal < 0 ? `Paid extra on ${nice(last)}: Rs ${plain(-bal)}` : `Nothing to pay on ${nice(last)}`, M, y, { z: 14, b: 1 }); y -= 18;
+  await put(bal > 0 ? `Balance as of ${nice(last)}: Rs ${plain(bal)}` : bal < 0 ? `Paid extra as of ${nice(last)}: Rs ${plain(-bal)}` : `Nothing to pay as of ${nice(last)}`, M, y, { z: 14, b: 1 }); y -= 18;
   if (bal < 0 || before < 0 || use.some((l) => l.live && l.bal < 0)) await put("A minus sign in Balance means the customer has paid extra.", M, y, { z: 9 }); save();
   for (const [i, g] of pages.entries()) {
     s = g.s; await put(`Page ${i + 1} of ${pages.length}`, W - M, M - 8, { z: 9, right: true }); const pg = doc.addPage([W, H]); F.forEach((f, j) => pg.node.setFontDictionary(N("F" + j), f.ref)); for (const q of g.use) pg.node.setXObject(N(q.n), q.im.ref);
@@ -184,7 +184,7 @@ function mount(root) {
   const from = el("input", { type: "date" }), to = el("input", { type: "date" }), cross = el("input", { type: "checkbox" }), prB = ghost("Print statement", () => make("print")), shB = ghost("Share statement", () => make("share"));
   for (const i of [from, to, cross]) i.addEventListener("change", () => { res.hidden = true; });
   const ck = field("Show crossed-out entries", cross); ck.classList.add("ck"); acts.append(prB, shB);
-  const adj = el("details.plus", {}, el("summary", {}, "Statement dates and details"), field("Statement from", from, "Empty means from the start"), field("Statement up to", to, "Empty means today"), ck);
+  const adj = el("details.plus", {}, el("summary", {}, "Statement options"), field("Statement from", from, "Empty means from the start"), field("Statement up to", to, "Empty means today"), ck);
   const full = el("div", {}, el("button.lnk.du-backto", { type: "button", onclick: () => leave() }, "‹ All customers"), name, phone, bal, acts, adj, el("h3", {}, "Entries"), log, old, el("p.acts.du-end", {}, small("Edit name or phone", () => person(cur().p)), small("Delete customer", remove))), right = el("section.step.du-right", {}, full, blank);
   const go = el("button.btn", { type: "button", onclick: () => (B.v.people.length ? entry({ who: cur()?.p }) : person()) }), plate = el("div.plate.work.du", {}, alert, el("div.du-two", {}, left, right), el("section.step.run", {}, el("p.acts", {}, go), m.box));
   root.append(plate, res);
@@ -221,7 +221,7 @@ function mount(root) {
   }
   function one() {
     const c = cur(); full.hidden = !c; blank.hidden = !!c || !B.v.people.length; if (!c) return; const l = B.t.lines(at).reverse(), top = older ? l : l.slice(0, SHOW), held = new Set(B.held.flatMap((x) => (x.log || []).map((e) => e[ID])));
-    say(name, c.p.name); say(phone, c.p.phone); say(bal, owes(c.p.name, c.bal)); bal.className = "du-sum" + (c.bal < 0 ? " du-min" : "");
+    say(name, c.p.name); say(phone, c.p.phone); say(bal, c.bal > 0 ? `Owes ${inr(c.bal)}` : c.bal < 0 ? `You owe ${inr(c.bal)}` : "Owes nothing"); bal.className = "du-sum" + (c.bal < 0 ? " du-min" : "");
     log.replaceChildren(...top.map(({ e, live, bal, newest }) => { const [k, s] = KIND[e[SORT]]; return el("li" + (live ? "" : ".du-x"), {}, el("span", {}, el("b", {}, live ? k : el("s", {}, k)), el("i", {}, [nice(e[DATE]), e[NOTE]].filter(Boolean).join(" · ")), !live && el("i", {}, `Crossed out on ${nice(iso(new Date(when(newest[ID]))))}`), live && e[FIX] && el("i", {}, "Correction"), held.has(e[ID]) && el("i.bad", {}, "Not saved yet")),
       el("span.du-amt", {}, el("b", {}, live ? `${s > 0 ? "+" : "−"}${inr(e[PAISE])}` : el("s", {}, inr(e[PAISE]))), live && el("i", {}, bal < 0 ? `You owe ${inr(bal)}` : `Balance ${inr(bal)}`)), live ? small("Correct", () => correct(e), { "aria-label": `Correct ${k}, ${inr(e[PAISE])}, ${nice(e[DATE])}` }) : el("span")); }));
     if (!l.length) log.append(el("li", {}, el("span", {}, "No entries yet."))); old.replaceChildren(...(l.length > top.length ? [small(`Show all ${l.length.toLocaleString("en-IN")} entries`, () => { older = true; one(); })] : [])); old.hidden = !old.firstChild;
@@ -308,12 +308,12 @@ function mount(root) {
       await B.look(); const f = from.value, t = to.value; if (f && t && f > t) { adj.open = true; throw new UserError("“Statement from” is after “Statement up to”. Change one of them."); }
       m.set(0.05, "Making the statement…"); await tick(); const id = c.p.id, snap = B.v.log, crossed = cross.checked, ls = B.t.lines(id), now = cur(), hid = crossed ? 0 : ls.filter((l) => !l.live && (!f || l.e[DATE] >= f) && (!t || l.e[DATE] <= t)).length;
       const r = await statement({ shop: B.v.shop, person: now.p, lines: ls, from: f, to: t, crossed }, (p, s) => m.set(p, s)); pdf = out(`statement-${now.p.name.replace(/[\\/:*?"<>|\u0000-\u001f.]+/g, " ").trim().replace(/\s+/g, "-").slice(0, 60) || "customer"}-${r.last}.pdf`, r.bytes);
-      if (at !== id) return m.done(); if (B.v.log !== snap) throw new UserError("The book changed while this was being made. Press the button again."); m.done(); results(res, [pdf], { note: [`${plural(r.pages, "page")}, ${r.shown === 1 ? "1 entry" : r.shown.toLocaleString("en-IN") + " entries"}. ${r.bal > 0 ? `${now.p.name} has ${inr(r.bal)} to pay` : r.bal < 0 ? `${now.p.name} has paid ${inr(r.bal)} extra` : `${now.p.name} has nothing to pay`} on ${nice(r.last)}.`, hid && `${plural(hid, "crossed-out entry").replace(/entrys$/, "entries")} not shown.`, !B.v.shop.name && "Your shop name is not on it. Add it under Shop details.", "Print on A4 at 100%."].filter(Boolean).join(" ") });
-      if (how === "print") print(pdf.blob); else { const fl = new File([pdf.blob], pdf.name, { type: "application/pdf" }); if (navigator.canShare?.({ files: [fl] })) await navigator.share({ files: [fl] }).catch((e) => { if (e.name !== "AbortError") toast("Press Share below to send it."); }); else toast("This browser cannot share a file from here. Download it, then attach it to your message."); }
+      if (at !== id) return m.done(); if (B.v.log !== snap) throw new UserError("The book changed while this was being made. Press the button again."); m.done(); const fl = new File([pdf.blob], pdf.name, { type: "application/pdf" }), can = navigator.canShare?.({ files: [fl] }), byHand = how === "print" && (navigator.pdfViewerEnabled === false || /Android|iPhone|iPad/i.test(navigator.userAgent));
+      results(res, [pdf], { note: [byHand ? "Your statement is ready. Press Preview, then print from there." : how !== "print" && !can && "This browser cannot share a file. Download it, then attach it to your message.", `${plural(r.pages, "page")}, ${r.shown === 1 ? "1 entry" : r.shown.toLocaleString("en-IN") + " entries"}. ${r.bal > 0 ? `${now.p.name} owes ${inr(r.bal)}` : r.bal < 0 ? `${now.p.name} has paid ${inr(r.bal)} extra` : `${now.p.name} owes nothing`} as of ${nice(r.last)}.`, hid && `${plural(hid, "crossed-out entry").replace(/entrys$/, "entries")} not shown.`, !B.v.shop.name && "Your shop name is not on it. Add it under Shop details.", "Print on A4 at 100%."].filter(Boolean).join(" ") });
+      if (how === "print") { const [dl, pv] = ["Download", "Preview"].map((t) => [...res.querySelectorAll(".acts .btn")].find((b) => b.textContent === t)); if (dl && pv) { dl.classList.add("ghost"); pv.classList.remove("ghost"); dl.before(pv); } if (!byHand) print(pdf.blob); } else if (can) await navigator.share({ files: [fl] }).catch((e) => { if (e.name !== "AbortError") toast("Press Share below to send it."); });
     } catch (e) { m.fail(e); } finally { working = false; prB.disabled = shB.disabled = false; }
   }
   function print(blob) {
-    if (navigator.pdfViewerEnabled === false || /Android|iPhone|iPad/i.test(navigator.userAgent)) return toast("Your statement is ready below. Press Preview, then print from there.");
     const u = URL.createObjectURL(blob), fr = el("iframe.du-print", { src: u, title: "Statement to print", tabindex: "-1" }); document.querySelector(".du-print")?.remove(); fr.onload = () => setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch { toast("Press Preview below, then print from there."); } }, 300); document.body.append(fr);
   }
   addEventListener("beforeunload", (e) => { if (B.held.length || (B.state === "lost" && B.v.people.length)) e.preventDefault(); });

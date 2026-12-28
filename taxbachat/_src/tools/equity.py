@@ -135,7 +135,7 @@ def tools(ui):
                  ["Unlisted", "24 months or less", "Your slab rate", "None"],
                  ["Unlisted", "More than 24 months", "12.5% with no indexation (section 112, now 197)", "None"]])
              + "<p>The 2018 rule, the ₹1.25 lakh and the 15% cap on surcharge are the same in the old and new regimes. "
-               "In the new regime the 87A rebate (now section 156) does not reduce tax on these gains. In the old regime the rebate (up to ₹12,500, where total income is ₹5 lakh or less) can cover tax on short-term gains on listed shares and equity funds, but not on long-term gains. Unused basic exemption can reduce the gains in both regimes: a resident whose "
+               "In the new regime the 87A rebate (now section 156) does not reduce tax on these gains. In the old regime the rebate (up to ₹12,500, where total income is ₹5 lakh or less) can cover tax on short-term gains on listed shares and equity funds, but not on their long-term gains. Unused basic exemption can reduce the gains in both regimes: a resident whose "
                "other income is below the basic exemption limit has the difference taken off the gains first.</p>"),
             ("A worked example", f"<p>You bought 500 shares of a listed company on 10 June 2024 at ₹600, paying ₹300 in "
              f"brokerage and stamp duty. You sold them on 20 October 2026 at ₹1,100, paying ₹400 in charges. Your other "
@@ -197,7 +197,7 @@ def tools(ui):
                 ("Do I pay tax if my income is below the tax limit?",
                  "If you are a resident and your other income is below the basic exemption limit (₹4 lakh in the new regime), the "
                  "gap is taken off your gains before tax. The ₹1.25 lakh free limit then applies to what is left. "
-                 "The 87A rebate: new regime, none on these gains; old regime, it can cover tax on short-term gains (income up to ₹5 lakh) but not on long-term gains."),
+                 "The 87A rebate: new regime, none on these gains; old regime, it can cover tax on short-term gains (income up to ₹5 lakh) but not on long-term gains from listed shares and equity funds."),
                 ("Is the ₹1.25 lakh for each year?",
                  "Yes, for each tax year and each person, on long-term gains from listed shares, equity mutual funds and "
                  "units of business trusts. Unused amounts do not carry over."),
@@ -342,7 +342,7 @@ def tools(ui):
                  "No. The ₹1.25 lakh limit is only for equity-oriented funds and listed shares."),
                 ("Do I need to pay tax if my income is low?",
                  "A resident whose other income is below the basic exemption limit has the unused part taken off the gains "
-                 "first. The 87A rebate (now section 156) helps with slab-rate gains but not with tax at 20% or 12.5%."),
+                 "first. The 87A rebate (now section 156) helps with slab-rate gains. In the new regime it does not reduce tax at 20% or 12.5%. In the old regime (income up to ₹5 lakh) it can, except on long-term gains from equity funds."),
             ])),
         ],
         sources=[INH_SRC, ACT, MEMO, ("AMFI: how mutual fund categories are defined (SEBI categorisation)", "https://www.amfiindia.com/")],

@@ -62,7 +62,7 @@ def _rows():
       "Your employer works out your tax for the year and spreads it over the months. Tell them your regime and your claims (Form 124) early in the year.")
     a("epf", "EPF withdrawal before five years of service", "epf pf provident fund premature withdrawal", "392(7)", "192A", 0.10,
       50000, "all", "10%", "Withdrawal of ₹50,000 or more", S,
-      "Not cut if you transfer the account, or if service ends through ill health or the employer’s closure. Form 121 stops it if your tax is nil. "
+      "Not cut if you transfer the account, or if service ends through ill health or the employer’s closure. Form 121 stops it if your tax is nil and, if you are under 60, this and your other payments that Form 121 covers are together within your basic exemption limit. "
       "TDS applies when the payment is ₹50,000 or more (section 392(7)), so at exactly ₹50,000 too.", 0.20)
     a("int-bank-senior", "Interest from a bank or post office, senior citizen (60 or over)", "fd interest bank deposit senior 194a post office",
       "393(1) item 5(ii)", "194A", 0.10, 100000, "all", "10%", "Interest above ₹1 lakh a year from each bank", S,
@@ -127,7 +127,7 @@ def _rows():
     a("jda", "Payment under a joint development agreement (landowner)", "joint development agreement builder 194ic", "393(1) item 3(ii)",
       "194IC", 0.10, 0, "none", "10%", "No limit", S, "", 0.20)
     a("acq", "Compensation for compulsory acquisition of land", "compensation acquisition land 194la", "393(1) item 3(iii)", "194LA", 0.10,
-      500000, "all", "10%", "Compensation above ₹5 lakh", S, "Farmland in a rural area is not covered.", 0.20)
+      500000, "all", "10%", "Compensation above ₹5 lakh", S, "Farmland, rural or urban, is not covered.", 0.20)
     a("lic", "Life insurance payout that isn’t exempt", "life insurance maturity 194da ulip", "393(1) item 8(i)", "194DA", 0.02,
       100000, "all", "2% of the taxable part", "Payout above ₹1 lakh a year", S,
       "TDS is on the income part: the payout minus the premiums paid. Enter that part. The ₹1 lakh limit is tested on the whole payout, so a payout above it "

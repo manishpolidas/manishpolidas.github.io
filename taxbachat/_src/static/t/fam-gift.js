@@ -62,7 +62,7 @@
         "From relatives, at marriage, by will or inheritance, a gift is exempt whatever its size.";
 
       var hints = [];
-      if (v.nr) hints.push("<b>Non-resident.</b> Section 5(2) taxes you in India only on income received in India or arising here. A gift paid into an Indian account or of property in India counts; one received abroad generally does not. A non-resident gets no rebate. Check with a chartered accountant.");
+      if (v.nr) hints.push("<b>Non-resident.</b> Section 5(2) taxes you in India only on income received in India or arising here. A gift paid into an Indian account or of property in India counts. So does a taxable gift from a person resident in India, even if you receive it abroad (section 9(8)); a tax treaty may change this. A non-resident gets no rebate. Check with a chartered accountant.");
       if (clubbed) hints.push("<b>Clubbing.</b> What you give your spouse or son’s wife earns about " + T.money(clubbed) + " a year, which is taxed in your hands, costing " + T.money(clubTax) + " in tax.");
 
       var rows = [["Exempt gifts", exempt], ["Taxable gifts", taxable], ["Your tax without them", base.total], ["Your tax with them", withG.total], ["Extra tax", extra]];

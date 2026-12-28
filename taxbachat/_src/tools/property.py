@@ -55,7 +55,7 @@ def tools(ui):
           "with no other income, in the new regime, who bought the property.</p>"
         + _person(ui, fold="Salary, regime, or living abroad")
         + ui.opt("Stamp duty value, selling costs and TDS",
-                 fld("stamp", "Stamp duty value", "The circle or ready reckoner rate on the sale date. If more than 110% of the price, it counts as the price")
+                 fld("stamp", "Stamp duty value", "The circle or ready reckoner rate on the sale date, or on the agreement date if some of the price came by bank or online on or before it. If more than 110% of the price, it counts as the price")
                  + fld("tcost", "Costs of selling", "Brokerage and legal fees to transfer it. Not what you spent improving it")
                  + fld("tds", "TDS the buyer deducted", "1% if the price was ₹50 lakh or more. See Form 26AS or the AIS"),
                  "From the sale deed and Form 26AS")
@@ -254,7 +254,7 @@ def tools(ui):
                      "Same as section 54", "Share of the net sale price invested; you may own at most one other house; ₹10 crore of cost counts"],
                     ["54EC (now 85)", "Land or a building", "Bonds of REC, PFC and similar issuers", "6 months from the sale",
                      "₹50 lakh in the year of sale and the next together; locked for 5 years"],
-                    ["54B (now 83)", "Farmland you farmed for 2 years", "More farmland", "2 years", "The gain; keep it 3 years"]])
+                    ["54B (now 83)", "Farmland you or a parent farmed for 2 years", "More farmland", "2 years", "The gain; keep it 3 years"]])
              + "<p>The 2025 Act renumbered sections 54, 54B, 54EC and 54F as 82, 83, 85 and 86.</p>"),
             ("Section 54 and 54F in more detail", bullets([
                 "<b>54: house for house.</b> Only the gain has to be reinvested, not the whole price. The new house can be "
@@ -285,7 +285,7 @@ def tools(ui):
                  "and own at most one other. It does not qualify for 54 or 54EC."),
                 ("Can I use 54 and 54EC together?", "Yes. Section 54 takes the gain you put into a house and 54EC bonds can "
                  "cover the rest, up to ₹50 lakh."),
-                ("What happens if I spend less than I deposited?", "The part you haven’t used by the end of the three years "
+                ("What happens if I spend less than I deposited?", "The part you haven’t used by the end of the three years (two for farmland) "
                  "is taxed as a long-term gain in that year."),
                 ("Where do I report it?", "In the capital gains schedule of your return, with the dates and amounts of the "
                  "investment, and the account details if you used the Capital Gains Account Scheme."),

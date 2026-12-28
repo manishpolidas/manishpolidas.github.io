@@ -118,7 +118,8 @@ def _itax(ui):
                        "its limits")
                  + fld("odd", "Other old-regime deductions", "80DD, 80DDB, 80U, 80EEA, 80EEB, 80GG, 80GGC and the rest (now sections 123 to 154)")
                  + fld("dboth", "Deductions both regimes allow", "Agniveer Corpus Fund (80CCH) and new employees "
-                       "(80JJAA). Employer NPS goes under salary."),
+                       "(80JJAA). Employer NPS goes under salary. "
+                       '<span lang="en-IN">Only the Government’s Agniveer contribution goes here. Your own is for the old regime only: put it in the box above.</span>'),
                  "Optional. All but the last are for the old regime only. 80TTA and 80TTB are worked out from your "
                  "interest.")
         + ui.opt("Tax you’ve already paid",

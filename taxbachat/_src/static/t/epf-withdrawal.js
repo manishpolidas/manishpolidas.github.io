@@ -53,7 +53,7 @@
       if (!free) {
         if (tds > 0) {
           var ways = ["the payout were less than " + M(THR)];
-          if (nilTax) ways.push("you gave Form 121 (your tax for the year looks nil)");
+          if (nilTax) ways.push("you gave Form 121 (your tax for the year looks nil; under 60, it also needs these payments to be within the basic exemption limit)");
           ways.push("you waited until your service, with transferred accounts, reached five years (moving the PF to a new employer is a transfer, not a withdrawal)");
           notes.push("No TDS would be cut if " + ways.join(", or ") + ".");
           notes.push("Claim the TDS of " + M(tds) + " in your return: it counts against your tax, and any excess comes back as a refund. It shows in your AIS and Form 26AS.");

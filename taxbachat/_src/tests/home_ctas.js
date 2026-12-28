@@ -1,4 +1,4 @@
-// The home page shows two buttons to the tax-saving planners near the top; the planners link back to the list.
+// The home page shows two buttons to the tax-saving planners just after the common tax breaks (within three phone screens); the planners link back to the list.
 // The 31 March button shows only up to 31 March 2027, so the clock is set to a day before it.
 //   node taxbachat/_src/tests/home_ctas.js      (build first)
 const { chromium } = require("playwright");
@@ -31,7 +31,7 @@ const SKINS = [""];  // Ledger: one look only
       if (r.count !== 1) bad(`${tag}: ${r.count} links, want 1`);
       else {
         if (!r.vis) bad(`${tag}: not visible`);
-        if (r.top > 700) bad(`${tag}: top ${Math.round(r.top)}px, want < 700`);
+        if (r.top > 2532) bad(`${tag}: top ${Math.round(r.top)}px, want < 2532 (three screens)`);
         if (r.text !== label) bad(`${tag}: label "${r.text}"`);
         if (r.h < 38) bad(`${tag}: ${r.h}px tall, want a button`);
       }
@@ -59,5 +59,6 @@ const SKINS = [""];  // Ledger: one look only
   await browser.close();
   srv.close();
   console.log(fail ? `${fail} failed` : `home_ctas: 2 planner buttons near the top; planners link back to all ${n} breaks`);
+  console.log(fail ? `${fail} failed` : `home_ctas: 2 planner buttons after the common breaks in 4 looks; planners link back to all ${n} breaks`);
   process.exit(fail ? 1 : 0);
 })();

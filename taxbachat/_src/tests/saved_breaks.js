@@ -23,6 +23,7 @@ const SKINS = ["classic"];  // Ledger: one look only
     .filter((r) => !r.querySelector(".it.ended")).slice(0, 3).map((r) => r.querySelector(".sv").getAttribute("data-s")));
   ok(slugs.length === 3, "fewer than 3 open rows");
   ok((await page.textContent("#mylk")).includes("(0)"), "My saved breaks link should start at 0");
+  await page.click("#all220 > summary");   // the full list starts folded under "See all"
   for (const s of slugs) await page.click(`#fed .sv[data-s="${s}"]`);
   ok((await page.textContent("#mylk b")) === "3", "link count after 3 saves: " + (await page.textContent("#mylk b")));
 
@@ -39,6 +40,7 @@ const SKINS = ["classic"];  // Ledger: one look only
       visCalc: vis.filter((r) => r.querySelector(".it").hasAttribute("data-cl")).length,
       visSaved: vis.filter((r) => r.querySelector(".sv").getAttribute("aria-pressed") === "true").length };
   });
+  await page.click("#all220 > summary");   // the full list starts folded under "See all"
   await page.click("#more");
   let c = await counts();
   ok(c.m === 3, "Saved only count " + c.m);
@@ -103,6 +105,7 @@ const SKINS = ["classic"];  // Ledger: one look only
   ok((await page.evaluate(() => document.activeElement && document.activeElement.tagName)) === "H1", "focus after Clear");
   await page.goto(base, { waitUntil: "load" });
   ok((await page.textContent("#mylk b")) === "0", "home link count after Clear");
+  if (!(await page.$eval("#all220", (d) => d.open))) await page.click("#all220 > summary");
   await page.click("#more");
   await page.click('.tog[data-t="m"]');
   ok((await page.textContent("#nothing")).includes("Nothing saved yet"), "empty Saved only message");
@@ -118,6 +121,7 @@ const SKINS = ["classic"];  // Ledger: one look only
       await cx.addInitScript((k) => { localStorage.setItem("tb-skin", k); localStorage.setItem("tb-list", JSON.stringify(["hra-exemption"])); }, skin);
       const p = await cx.newPage();
       await p.goto(base, { waitUntil: "load" });
+      await p.click("#all220 > summary");   // the full list starts folded under "See all"
       await p.click("#more");
       const r = await p.evaluate(() => {
         const t = document.querySelector('.tog[data-t="m"] .tc'), b = t.getBoundingClientRect();

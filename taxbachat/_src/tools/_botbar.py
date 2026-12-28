@@ -1,9 +1,9 @@
 """The phone's bottom bar (Ledger P5): Home, Search, Calculators, Saved. Plain links, one bar on every page, shown by
 site.css under 760px. build.py _render() puts html(rel, code, version_of, tools) after the footer.
 
-Search goes to the search box on the English home page (id="search"; site.js puts the cursor in it). On a page in a
-language, Home and Calculators go to that language's home (/<code>/ and its #calculators), which are in the language;
-Search and Saved exist in English only, as in the header.
+Search goes to the search box on the home page (id="find"; site.js puts the cursor in it). On a page in a language,
+Home, Search and Calculators go to that language's own page (/<code>/, its #find and #calculators), which is in the
+language; Saved exists in English only, as in the header.
 
 Labels: "Calculators" is the language's own table entry. "Saved" is not (the tables have it as money saved): Hindi has
 its own words here and the others take the table's "Mine", the header's name for the same page."""
@@ -59,7 +59,7 @@ def html(rel, code, version_of, tools):
     cur, how = current(rel, code, version_of, tools)
     out = []
     for key, href, (w, eng) in (
-            ("home", own, word("Home", HOME)), ("search", f"{B}#search", word("Search", SEARCH)),
+            ("home", own, word("Home", HOME)), ("search", f"{own}#find", word("Search", SEARCH)),
             ("calc", f"{own}#calculators" if code else f"{B}calculators/", word("Calculators")),
             ("saved", f"{B}my/", word("Saved", SAVED))):
         here = f' aria-current="{how}"' if key == cur else ""

@@ -932,17 +932,17 @@ document.addEventListener("focusin", function (e) {
   D.addEventListener("focusin", function (e) { if (typing(e.target)) sync(); });
   D.addEventListener("focusout", function () { setTimeout(sync, 150); });
   sync();
-  // Search: /#search puts the cursor in the home page's search box.
+  // Search: #find puts the cursor in the search box of the home page or of a language's own page.
   var find = function () {
-    var t = D.getElementById("search");
+    var t = D.getElementById("find");
     if (t && !typing(t)) t = t.querySelector("input");
     if (t) t.focus();
   };
-  var asked = function () { if (location.hash === "#search") find(); };
+  var asked = function () { if (location.hash === "#find") find(); };
   addEventListener("hashchange", asked);
   D.getElementById("botbar").addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("a[href$='#search']");
-    if (a && location.hash === "#search" && a.pathname === location.pathname) setTimeout(find, 0);   // no hashchange then
+    var a = e.target.closest && e.target.closest("a[href$='#find']");
+    if (a && location.hash === "#find" && a.pathname === location.pathname) setTimeout(find, 0);   // no hashchange then
   });
   if (D.readyState === "complete") asked(); else addEventListener("load", asked);
 })();

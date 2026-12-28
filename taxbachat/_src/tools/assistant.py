@@ -593,7 +593,7 @@ Q("fd-tds", "invest", "Is TDS cut on FD interest, and up to what limit?",
   kw="fd fixed deposit interest tds limit", s=["itd"])
 Q("dividend", "invest", "How is dividend income taxed?",
   "Dividends are added to your income and taxed at your slab rate. From 2026-27, money from a company buyback is a capital gain, "
-  "not a dividend, so you pay only on the gain over what you paid.",
+  "not a dividend, so you pay only on the gain over what you paid. Promoters pay extra tax on it; in an unlisted company that includes anyone holding over 10%.",
   br=["buyback-taxed-as-capital-gains"], tl=["dividend-tax-calculator", "buyback-tax-calculator"], alt=["share buyback tax", "buyback tender offer tax", "tender in buyback or sell in market", "dividend tax", "dividend income tax", "buyback tax",
   "dividend par tax"], kw="dividend buyback tender", s=["itd"])
 Q("loss-carry", "invest", "Can I carry forward capital losses?",
@@ -2952,7 +2952,7 @@ Q("tcs-seller", "biz", "I sell scrap, timber or vehicles. How much TCS do I coll
 # ---- BEGIN round-80 first-time-tds-deductor-setup, tds-credit-year-mismatch-helper (section 397(1) of the 2025 Act; rule 203 of the 2026 Rules)
 Q("first-tds-tan", "business", "Do I need a TAN to deduct TDS for the first time?",
   "Usually yes: anyone who deducts tax applies for a TAN in Form 135 (section 397(1) of the Income-tax Act, 2025). Your PAN is enough for some "
-  "payments that go through Form 141, such as buying property from a resident, or an individual below the turnover line paying high rent or one large "
+  "payments that go through Form 141, such as buying property from a resident (since 1 October 2026, also from a non-resident, if you are a resident individual or HUF), or an individual below the turnover line paying high rent or one large "
   "contractor bill. Enter who you are and what you will pay to see the account, the forms and the dates.",
   br=["lower-tds-certificate"], tl=["first-time-tds-deductor-setup", "tds-deductor-ledger"],
   alt=["do i need a tan", "is tan required to deduct tds", "first time tds deductor", "new business tds setup", "deduct tds without tan", "apply for tan form 135"],

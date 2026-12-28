@@ -73,7 +73,7 @@ def _house(ui):
                   "perquisite", "perk", "rule 15", "furniture", "licence fee", "hotel accommodation", "psu", "bank"],
         h1="Rent-free accommodation perquisite calculator",
         lede="A house from your employer is taxed on a set value, not on its rent. For a company, bank or PSU that is "
-             "10%, 7.5% or 5% of salary by city size, or the lease rent if lower; for the government, the licence fee. "
+             "10%, 7.5% or 5% of salary by city size if it owns the house, or the lower of the lease rent and 10% of salary if it rents it; for the government, the licence fee. "
              "See what yours adds to your taxable salary in 2026-27, the tax it costs in each regime and the working.",
         title="Rent-free accommodation perquisite calculator 2026-27",
         desc="Work out the taxable value of a house, flat or hotel from your employer under rule 15 for 2026-27, and the extra tax in each regime.",

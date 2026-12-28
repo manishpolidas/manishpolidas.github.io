@@ -29,7 +29,7 @@
      "expect": {"n.long": 1, "n.tax": 0}},
     {"name": "Promoter: no figure, a note to check the Act",
      "in": {"promo": true, "bd": "2026-06-15", "pd": "2025-05-11", "tn": 100, "bpx": 150, "cps": 100},
-     "expect": {"n.promoter": 1, "sub": "~clause 34"}},
+     "expect": {"n.promoter": 1, "sub": "~section 69(2)"}},
     {"name": "Market sale comparison: long-term, 100 x 140 = 14,000 less 100 brokerage = 13,900, gain 3,900, tax nil; buyback 15,000 leaves 1,100 more",
      "in": {"bd": "2026-06-15", "pd": "2025-05-11", "tn": 100, "bpx": 150, "cps": 100, "mk": 140, "fee": 100},
      "expect": {"n.mgain": 3900, "n.mtax": 0, "n.mnet": 13900, "n.diff": 1100}},

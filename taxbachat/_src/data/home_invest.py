@@ -1172,7 +1172,7 @@ B = [
         need=["The donee's certificate showing your PAN", "Proof of payment"],
         watch=[
             "Old regime only.",
-            "Businesses that give to research claim under section 35 instead.",
+            "Businesses that give to research claim under section 45 (old section 35) instead.",
         ],
     ),
 ]

@@ -96,6 +96,7 @@ def _papers(ui):
         out_title="What is due to you",
         small="Information, not advice. Not connected with the RBI or any lender. The lender may say the delay was not its fault, so treat the amount as a claim, not a promise.",
         next=[("bank-complaint-escalation", "The bank will not fix it? Your next step", "en"),
+              ("gold-loan-release-checker", "Gold not returned after a gold loan? What is due", "en"),  # round-95
               (CREDIT, "Closed loan still showing in your credit report? Get it fixed", "en"),
               ("failed-transaction-compensation-calculator", "A payment failed but money was cut? What is due", "en")],
         assume="The day after full payment is day 1, and every calendar day counts. If a charge is still not removed, the count goes on until it is. "

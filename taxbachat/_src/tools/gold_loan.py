@@ -9,6 +9,8 @@ Gold price, interest rate and fee are the visitor's; the page ships none. The RB
     bullet repayment loans, however, the LTV calculation, and the loan amount, shall take into account the total amount
     repayable at maturity." Para 45: "shall be maintained on an ongoing basis throughout the tenor of the loan."
   banks, Responsible Business Conduct Directions, 2025: paras 377, 379, 382, 385, 388; NBFCs: paras 58, 60, 63, 66, 69
+Small finance banks (13124, paras 34 to 45), urban (13028) and rural (13002) co-operative banks, paras 33 to 44: same limits, read the same day. In 13002,
+para 43, the cell for "> ₹5 lakh" says only "per cent"; 75 is in para 19 of the 6 June 2025 Directions, which covered these banks.
 These replaced the stand-alone Lending Against Gold and Silver Collateral Directions of 6 June 2025 with the same limits."""
 
 VERIFIED = "2026-12-27"
@@ -83,12 +85,13 @@ def tools(ui):
               ("debt-payoff-planner", "Several loans? See which to clear first"),
               ("gold-tax-calculator", "Selling the gold instead? The tax on it"),
               ("loan-prepayment-charge-checker", "Asked to pay for closing the loan early? Check it", "en"),  # round-89 loan-prepayment-charge-checker
+              ("gold-loan-release-checker", "Loan paid but the gold is not back? What is due", "en"),  # round-95
               ("credit-report-error-compensation", "Wrong entry in your credit report? Get it fixed")],  # round-89
         assume="The gold price stays where it is except in the “if gold falls” table. Payments are made on time. The lender’s own weighing, "
                "purity test and policy decide the real offer.",
         sections=[
-            ("The RBI limits", lim + "<p>These are the most a bank or finance company may lend for personal use. It can always offer less. We read the rules for commercial banks and finance companies, not the separate ones for co-operative and small finance banks, so ask those lenders for their limit. For "
-             "business or farm loans this table does not apply, and the lender sets its own limit.</p>" + ui.bullets([
+            ("The RBI limits", lim + "<p>These are the most a bank or finance company may lend for personal use. It can always offer less. We read the same limits for commercial, small finance and co-operative banks and for finance companies. One gap: RBI’s page for rural co-operative banks leaves out the "
+             "last figure, so there we used the ₹75 from its June 2025 rules. For business or farm loans this table does not apply, and the lender sets its own limit.</p>" + ui.bullets([
                  "<b>Repaying everything at the end?</b> The limit covers the loan <b>and</b> its interest, so you get less in hand. Such a loan "
                  "for personal use can run for at most 12 months.",
                  "<b>The price used</b> is the lower of two: the average of the last 30 days, or the day before. Stones and making charges count for nothing.",
@@ -108,7 +111,7 @@ def tools(ui):
                  "If the auction falls short, it can ask you for the rest."),
             ])),
             ("Questions", ui.faq([
-                ("When do I get my gold back?", "On the day you repay in full, or within 7 working days at most. If the lender is at fault for a delay beyond that, it must pay you ₹5,000 for each day."),
+                ("When do I get my gold back?", "On the day you repay in full, or within 7 working days at most. If the lender is at fault for a delay beyond that, it must pay you ₹5,000 for each day. " + t("gold-loan-release-checker", "Check your dates and get a letter") + "."),
                 ("Which gold price should I enter?", "The one the lender will use for gold of your purity. A jeweller’s selling price is usually higher, so it makes the loan look bigger than it will be."),
                 ("My loan is from before April 2026. Do these limits apply?", "Perhaps not. RBI let loans given before a lender moved to the new rules carry on under the earlier ones. Lenders had until 1 April 2026 to move. Ask yours."),
                 ("Will they check my income?", "For more than ₹2.5 lakh in all, the lender must look at whether you can repay. Below that, it decides how much to ask."),
@@ -118,7 +121,10 @@ def tools(ui):
         sources=[("RBI: Commercial Banks – Credit Facilities Directions, 2025 (updated 1 October 2026), paragraphs 34 to 45: limits, price and purity", BANK),
                  ("RBI: Commercial Banks – Responsible Business Conduct Directions, 2025 (updated 1 October 2026), paragraphs 377 to 388: auction and return of gold", BANK_RBC),
                  ("RBI: NBFC – Credit Facilities Directions, 2025 (updated 15 July 2026), paragraphs 33 to 44: the same limits for finance companies", NBFC),
+                 ("RBI: Small Finance Banks – Credit Facilities Directions, 2025 (updated 1 October 2026), paragraphs 34 to 45", RBI + "BS_ViewMasDirections.aspx?id=13124"),
+                 ("RBI: Urban Co-operative Banks – Credit Facilities Directions, 2025 (updated 1 October 2026), paragraphs 33 to 44", RBI + "BS_ViewMasDirections.aspx?id=13028"),
+                 ("RBI: Rural Co-operative Banks – Credit Facilities Directions, 2025 (updated 1 April 2026), paragraphs 33 to 44", RBI + "BS_ViewMasDirections.aspx?id=13002"),
                  ("RBI: NBFC – Responsible Business Conduct Directions, 2025 (updated 1 July 2026), paragraphs 58 to 69", NBFC_RBC),
-                 ("RBI: the first gold and silver loan Directions, 6 June 2025, paragraph 4: older loans", RBI + "NotificationUser.aspx?Id=12859")],
+                 ("RBI: the first gold and silver loan Directions, 6 June 2025, paragraphs 4 and 19: older loans and the limits", RBI + "NotificationUser.aspx?Id=12859")],
         verified=VERIFIED, who=["salaried", "biz", "home"],
     )]

@@ -1950,6 +1950,7 @@
   {"name": "Round-93 travel-cash-limit-checker: Reach", "eval": "TLR(\"how much cash can i carry abroad\",\"travel-cash-limit\",\"travel-cash-limit-checker\")"},
   {"name": "Round-93 gold-from-abroad-duty-checker: Reach", "eval": "TLR(\"how much gold can i bring from dubai\",\"gold-from-abroad\",\"gold-from-abroad-duty-checker\")"},
   {"name": "Round-94 society-maintenance-gst-checker: Reach", "eval": "TLR(\"society charging gst on maintenance\",\"society-maintenance-gst\",\"society-maintenance-gst-checker\")"},
-  {"name": "Round-94 shop-rent-gst-checker: Reach", "eval": "TLR(\"do i pay gst on shop rent\",\"shop-rent-gst\",\"shop-rent-gst-checker\")"}
+  {"name": "Round-94 shop-rent-gst-checker: Reach", "eval": "TLR(\"do i pay gst on shop rent\",\"shop-rent-gst\",\"shop-rent-gst-checker\")"},
+  {"name": "Round-95 gold-loan-release-checker: Reach", "eval": "TLR(\"bank not returning gold after repayment\",\"gold-loan-release\",\"gold-loan-release-checker\")"}
  ]
 }

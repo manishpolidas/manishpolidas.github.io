@@ -4468,6 +4468,14 @@ Q("shop-rent-gst", "business", "Do I pay GST on shop rent?",
   alt=["gst on shop rent who pays", "reverse charge on office rent", "landlord not registered gst rent", "dukan ke kiraye par gst", "composition dealer gst on rent"],
   kw="shop office godown commercial rent gst landlord tenant reverse charge rcm", s=["gst"], ck="2026-12-27")
 # ---- END round-94 society-maintenance-gst-checker, shop-rent-gst-checker
+# ---- BEGIN round-95 gold-loan-release-checker (RBI Responsible Business Conduct Directions, 2025; same figures as tools/gold_release.py)
+Q("gold-loan-release", "misc", "I paid my gold loan but the gold is not back. What can I do?",
+  "It should come back the day you pay in full, or within seven working days at most. If the lender is at fault for a longer delay, it owes you ₹5,000 for each day. "
+  "Write to it first, then go to the RBI Ombudsman.",
+  tl=["gold-loan-release-checker", "bank-complaint-escalation"],
+  alt=["bank not returning gold after repayment", "gold loan closed gold not returned", "5000 per day gold loan delay", "sona wapas nahi mila loan ke baad", "bank lost my gold jewellery"],
+  kw="gold loan release return delay repaid closed jewellery compensation ornaments", s=["rbi"], ck="2026-12-27")
+# ---- END round-95 gold-loan-release-checker
 
 def pages(ui):
     E = ui.E

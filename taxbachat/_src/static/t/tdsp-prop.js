@@ -14,7 +14,17 @@
 
   // Registered as TB.calc["property-purchase-tds-calculator"]; the form is wired only on its own page, so the home sale
   // net proceeds calculator can load this script and use the same TDS sums.
+  // round-108 H33: a fold with a second seller, buyer or payment opens when the row appears (saved figures, or another tab), even if
+  // the row is still blank: it splits the TDS. It can be shut again.
+  var seen = {};
   var cfg = {
+    render: function () {
+      document.querySelectorAll("#tf details [data-rep]").forEach(function (fs) {
+        var k = fs.getAttribute("data-rep"), n = fs.querySelectorAll(".reprow").length;
+        if (n > 1 && n !== seen[k]) fs.closest("details").open = true;
+        seen[k] = n;
+      });
+    },
     calc: function (v) {
       var price = v.price || 0;
       if (!price) return { empty: true, emptySub: "Enter the price you pay." };

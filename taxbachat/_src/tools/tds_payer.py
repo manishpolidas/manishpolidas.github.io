@@ -27,6 +27,8 @@ MONTHS = ["April", "May", "June", "July", "August", "September", "October", "Nov
 SMALL = ("A guide, not advice: check the rules and with a chartered accountant before you deduct. Your numbers stay in this browser.")
 CSS = ".fld select{max-width:100%;min-width:0}.rt-m{width:100%;min-height:17em;font:inherit;padding:10px;margin-block-start:8px}"
 
+PP_CSS = ".pp-f legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}"  # the fold's title says it already
+
 
 def _rent(ui):
     fld, seg, sel, fs = ui.fld, ui.seg, ui.sel, ui.fs
@@ -113,13 +115,18 @@ def _prop(ui):
     insts = ui.rep("inst", "Payments (instalments)", (datef("dt_{i}", "Date") + fld("am_{i}", "Amount")),
                    label="Payment", add="Add a payment", least=1, most=10,
                    note="Token, advance and each instalment. Blank: the whole price is paid at once, with no date.")
+    # round-108 H33: price, stamp duty value and seller first, the rest folded. Every box keeps its name, default and words. The fold
+    # titles and hints are words the form already has, so every language has them. A fold with a figure in it opens by itself
+    # (openFilled in static/tools.js); tdsp-prop.js opens one with a second seller, buyer or payment.
     form = (
         fs("The property",
            fld("price", "Price you pay, in all", "As in the agreement", "75,00,000")
            + fld("sdv", "Stamp duty value", "The state’s value, from the registration papers. TDS is on this if it is more than the price. Blank: same as the price", "0")
-           + seg("land", "What is it?", [("bld", "House, flat, shop or plot"), ("agri", "Agricultural land in a rural area")])
            + seg("res", "Is the seller a resident?", [("res", "Resident in India"), ("nri", "Non-resident (NRI)")]))
-        + sellers + buyers + insts)
+        + ui.opt("What is it?", seg("land", "What is it?", [("bld", "House, flat, shop or plot"), ("agri", "Agricultural land in a rural area")]),
+                 "Agricultural land in a rural area")
+        + '<div class="pp-f">' + ui.opt("Payments (instalments)", insts) + ui.opt("Buyers (you and co-buyers)", buyers)
+        + ui.opt("Sellers", sellers, "No PAN or inoperative") + "</div>")
     return dict(
         slug="property-purchase-tds-calculator", group="money", also=["filing", "invest"], order=63,
         name="Property purchase TDS calculator for buyers",
@@ -127,11 +134,11 @@ def _prop(ui):
         keywords=["194ia", "tds on property", "1% tds", "buyer", "form 141", "393", "property purchase", "instalment", "stamp duty value"],
         h1="Property purchase TDS calculator: 1% TDS for buyers",
         lede="If you buy a house, flat or plot from a resident and the price or the stamp duty value is ₹50 lakh or more, you deduct 1% of the higher of the two before you pay the seller. "
-             "Enter the price, the buyers, the sellers and each payment to see the TDS, the net to the seller and the deposit date.",
+             "Enter the price to see the TDS and what the seller gets. Add the payments, buyers and sellers for the deposit dates and each share.",
         form=form, script="t/tdsp-prop.js", scripts=("t/tdsp-common.js",),
         example={"price": "7500000", "am_1": "2500000", "am_2": "2500000", "am_3": "2500000", "dt_1": "2026-12-10", "dt_2": "2027-02-10", "dt_3": "2027-04-10"},
         empty="Enter the price to see the TDS.",
-        out_title="Property TDS, tax year 2026-27", css=CSS, small=SMALL,
+        out_title="Property TDS, tax year 2026-27", css=CSS + PP_CSS, small=SMALL,
         related=["sell-within-10-percent-of-circle-rate", "claim-a-tds-refund", "check-ais-and-form-26as", "lower-tds-when-an-nri-sells-property"],
         sections=[
             ("How this is worked out", ui.steps([

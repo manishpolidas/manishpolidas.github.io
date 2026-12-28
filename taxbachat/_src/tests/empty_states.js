@@ -14,7 +14,7 @@ const TOOLS = {
   "home-loan-tax-calculator": [["#home", "250000"]],
   "tds-rate-finder": [["#q", "rent"], ["#pay", "rent-bld"], ["#amt", "600000"]],
   "refund-estimator": [["#tax", "120000"], ["#tds", "150000"]],
-  "which-itr-form": [["#rs", "res"]],
+  // which-itr-form opens on quick buttons since round 103: tests/itr_presets.js and tests/itr_guide.json cover it
   "emi-calculator": [["#amt", "3000000"], ["#rate", "8.5"], ["#ten", "20"]],
   "ppf-calculator": [["#dep", "150000"]],
   "nps-calculator": [["#age", "30"], ["#own", "100000"]],

@@ -176,7 +176,8 @@ def tools(ui):
               + fld("years", "Years of service with this employer", "Decimals are fine: 12.5", "20", dec=True)
               + seg("when", "When is the leave encashed", [("leave", "At retirement or resignation"), ("work", "While still working")],
                   "Leave cashed while you carry on working is fully taxed.")
-              + seg("sector", "Employer", [("pvt", "Private"), ("govt", "Government")]))
+              + seg("sector", "Employer", [("pvt", "Private"), ("govt", "Government")],
+                    en("Government means the Central or a State Government only. For a local body or public sector company, choose Private.")))
         + ui.opt(en("Days of leave, and earlier tax-free cash"),
                 fld("credit", "Leave at credit when you leave, in days", "Or the days you are encashing while working", "300", dec=True)
                 + fld("perYear", "Leave your employer gives you each year, in days", "The law counts at most 30 days a year", "30", dec=True)
@@ -209,7 +210,7 @@ def tools(ui):
         sections=[
             ("How it works", ui.steps([
                 ("While you work", "Cash for leave you encash during your job is salary and fully taxed."),
-                ("When you retire or resign", "Government employees (central, state and local) pay no tax on it. Everyone else pays tax only on the part above the limit below."),
+                ("When you retire or resign", "Central and State Government employees pay no tax on it. Everyone else, including staff of local bodies and public sector companies, pays tax only on the part above the limit below."),
                 ("The four limits", "For others, the tax-free amount is the least of: the cash you receive; ₹25 lakh over your career; 10 months’ average salary; and the cash value of the leave at credit, counted at no more than 30 days for each year of service, less leave already taken or encashed."),
                 ("Tax on the rest", "The part above the limit is added to your salary for the year and taxed at your slab rates."),
             ])),
@@ -218,7 +219,7 @@ def tools(ui):
                 [["Career limit for non-government staff", "₹25 lakh (raised from ₹3 lakh for leave encashed on or after 1 April 2023)"],
                  ["Average salary period", "The 10 months before you retire or resign"],
                  ["Leave earned, at most", "30 days for each year of service with that employer, less leave already taken or encashed"],
-                 ["Government employees", "Fully tax-free"],
+                 ["Central and State Government employees", "Fully tax-free"],
                  ["In both regimes", "Yes, under section 10(10AA), now section 19 of the Act of 2025"]])),
             ("A worked example", "<p>You retire from a private job with 20 years of service, an average salary of ₹80,000 and 450 days of leave at credit "
              "(the most you could have is 30 × 20 = 600 days). The company pays 450 ÷ 30 × ₹80,000 = ₹12,00,000.</p>"
@@ -274,7 +275,8 @@ def tools(ui):
                 + fld("claw", "Joining or retention bonus to repay", "Repaid out of the settlement", "0"),
                 en("Short notice, PF, bonus to repay"))
         + taxbox(ui, "this settlement", fld("tds", "Tax (TDS) already deducted this year", "Add up your payslips; this month’s TDS is worked out below", "0")
-                 + seg("emp", "Employer", [("pvt", "Private"), ("govt", "Government")])).replace("Your other salary this year", "Salary paid earlier this year")
+                 + seg("emp", "Employer", [("pvt", "Private"), ("govt", "Government")],
+                       en("Government means the Central or a State Government. For a local body, choose Private: its leave cash has a tax-free limit."))).replace("Your other salary this year", "Salary paid earlier this year")
     )
 
     fnf = dict(

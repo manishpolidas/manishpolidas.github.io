@@ -197,7 +197,7 @@ export default {
           }));
           if (hot) found.querySelector(`[data-k="${CSS.escape(hot)}"]`)?.focus();
           v.pages.forEach((p) => (p.near || p.under.firstChild) && drawPage(p)); all.hidden = !hits.size; all.textContent = [...hits.values()].some((h) => !h.on) ? `Mark all ${hits.size}` : "Unmark all";
-          if (!busy) st.textContent = hits.size ? "Tick what should go. Boxes are see-through here so that you can check them. They are solid in the saved file." : v.pages.every((p) => p.scan) ? "These pages are pictures, so there is no text to search yet." : "No PAN, Aadhaar, phone numbers or similar details were found. Look for names and addresses yourself.";
+          if (!busy) st.textContent = hits.size ? "Tick what should go. Boxes are see-through here so that you can check them. They are solid in the saved file." : v.pages.every((p) => p.scan) ? "These pages are pictures, so their words cannot be searched yet." : "No PAN, Aadhaar, phone numbers or similar details were found. Look for names and addresses yourself.";
           const sc = v.pages.filter((p) => p.scan && !p.read).length; scan.hidden = !sc && m.box.hidden; scanT.hidden = !sc; scanT.textContent = `${plural(sc, "page")} ${sc === 1 ? "has" : "have"} no text of ${sc === 1 ? "its" : "their"} own. Reading ${sc === 1 ? "it" : "them"} takes a few seconds a page, on this device. Reading scans can miss things, so check by eye.`;
         }
         async function readScans() {

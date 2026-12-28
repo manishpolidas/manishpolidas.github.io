@@ -165,7 +165,7 @@ export async function scanPrivacy(f, progress, o = {}) {
   for (const [o, fs] of photos.slice(0, 2000)) { let b = o.contents; if (fs[0] === "ASCII85Decode") { b = a85(b); fs.shift(); } if (fs.length > 1) try { b = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer()); } catch { continue; } const x = exif(b); if (!x) continue; if (x.gps) gps.push(x.gps.map((v) => v.toFixed(5)).join(", ")); const c = [x.make, x.model, x.date].filter(Boolean).join(" "); if (c) cams.add(c); }
   if (gps.length) add("high", "Where photos were taken", `GPS position kept in ${plural(gps.length, "photo")}. It can point to a home or workplace.`, [...new Set(gps)], "sanitize-pdf");
   if (cams.size) add("medium", "Camera details in photos", "Phone or camera model and the time of the picture.", [...cams], "sanitize-pdf");
-  if (js.length) add("high", "JavaScript", `${plural(js.length, "script")} that can run when the file is opened or used.`, js, "sanitize-pdf");
+  if (js.length) add("high", "JavaScript", `${plural(js.length, "script")} hidden in the file, able to run on opening or later.`, js, "sanitize-pdf");
   if (act.length) add("high", "Actions that reach outside the file", "Clicking or opening can do this.", [...new Set(act)], "sanitize-pdf");
   if (files.length) add("high", "Attached files", "Other files travel inside this PDF.", [...new Set(files)], "sanitize-pdf");
   const host = (u) => { try { return new URL(u).hostname; } catch { return ""; } }, web = [...urls.keys()], tr = web.filter((u) => TRACK.test(u) || SHORT.test(host(u))), mails = web.filter((u) => /^(mailto|tel):/i.test(u));

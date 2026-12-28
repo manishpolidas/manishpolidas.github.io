@@ -386,7 +386,7 @@ const ocrPdf = {
     } finally { await w?.terminate(); await js.loadingTask.destroy(); }
     if (!done) throw new UserError(`Every page of “${file.name}” already has text, so there is nothing to read. Choose “Read them too” to do it anyway.`);
     const outs = [out(`${stem(file.name)}-searchable.pdf`, await savePdf(doc))]; if (o.txt) outs.push(out(`${stem(file.name)}.txt`, "\uFEFF" + all.join("\n\n")));
-    return { outs, note: words ? `Read ${plural(words, "word")} on ${plural(done, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. The pages look the same as before. ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some. A sharper or straighter scan helps." : "Check names and numbers before you rely on them."}` : "No words were found. Check that the pages are upright and the right language is ticked." };
+    return { outs, note: words ? `Read ${plural(words, "word")} on ${plural(done, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. The pages look the same as before. ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some. A sharper or straighter scan helps." : "Read through names and figures, since OCR can slip."}` : "No words were found. Check that the pages are upright and the right language is ticked." };
   },
 };
 

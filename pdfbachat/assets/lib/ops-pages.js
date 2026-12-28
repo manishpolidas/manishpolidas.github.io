@@ -500,7 +500,7 @@ const nup = {
     { id: "turn", label: "Sheet direction", type: "select", options: [["auto", "Whichever fits larger"], ["p", "Upright"], ["l", "Sideways"]] },
     { id: "order", label: "Order", type: "select", options: [["z", "Across, then down"], ["n", "Down, then across"], ["rz", "Across from the right, then down"]] },
     { id: "margin", label: "Sheet margin (mm)", type: "number", def: 8, min: 0, max: 60 }, { id: "gap", label: "Gap between pages (mm)", type: "number", def: 4, min: 0, max: 60 },
-    { id: "border", label: "Thin line around each page", type: "check" }, { id: "same", label: "Fill each sheet with copies of one page", type: "check" },
+    { id: "border", label: "Thin line around each page", type: "check" }, { id: "same", label: "Repeat a single page across the sheet", type: "check" },
   ],
   async run({ file, opts: o, progress }) {
     const P = (gc.P = await L.lib()), src = await openLib(file.bytes), d = await P.PDFDocument.create({ updateMetadata: false }), f = await asForms(d, src, src.getPageIndices()); progress(0.5, "Laying out sheets");

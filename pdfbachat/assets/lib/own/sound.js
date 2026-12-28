@@ -1,7 +1,12 @@
 // Sound files: WAV, M4A (AAC) and Ogg (Opus). The browser's own encoder does the squeezing; the file wrappers are ours.
 const cat = (...a) => { const r = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let p = 0; for (const x of a) { r.set(x, p); p += x.length; } return r; };
 const txt = (s) => Uint8Array.from(s, (c) => c.charCodeAt(0)), num = (n) => (v) => { const r = new Uint8Array(n); for (let i = n - 1; i >= 0; i--) { r[i] = v % 256; v = Math.floor(v / 256); } return r; }, u8 = num(1), u16 = num(2), u32 = num(4), z = (n) => new Uint8Array(n);
-export function wav(pcm, rate) { const b = new ArrayBuffer(44 + pcm.length * 2), v = new DataView(b), s = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0))); s(0, "RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); s(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, "data"); v.setUint32(40, pcm.length * 2, true); new Int16Array(b, 44).set(pcm); return new Blob([b], { type: "audio/wav" }); }
+/** Low byte first, as WAV wants it. */
+const le = (n, v) => num(n)(v).reverse();
+export function wav(pcm, rate) {
+  const chunk = (name, body) => cat(txt(name), le(4, body.length), body), format = cat(le(2, 1), le(2, 1), le(4, rate), le(4, rate * 2), le(2, 2), le(2, 16)), sound = new Uint8Array(pcm.buffer, pcm.byteOffset, pcm.byteLength);
+  return new Blob([chunk("RIFF", cat(txt("WAVE"), chunk("fmt ", format), chunk("data", sound)))], { type: "audio/wav" });
+}
 async function encode(pcm, rate, cfg) {
   const out = []; let desc, bad; const e = new AudioEncoder({ output: (c, m) => { const b = new Uint8Array(c.byteLength); c.copyTo(b); out.push({ b, us: c.duration }); const d = m?.decoderConfig?.description; if (d) desc = new Uint8Array(d.buffer ? d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength) : d.slice(0)); }, error: (x) => (bad = x) });
   e.configure(cfg);

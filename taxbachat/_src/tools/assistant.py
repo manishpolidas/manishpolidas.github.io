@@ -4574,6 +4574,20 @@ Q("insurance-premium-gst", "misc", "Is there GST on my health or life insurance 
   alt=["gst on health insurance premium", "gst on term insurance", "insurer charged gst on premium", "insurance premium par gst", "gst on group health insurance"],
   kw="gst insurance premium health life term group policy exempt charged refund", s=["pib"], ck="2026-12-28")
 # ---- END round-100 home-loan-certificate-reader, insurance-premium-gst-checker
+# ---- BEGIN round-101 tenant-reported-rent-check, basic-demat-charge-checker (AIS FAQs; SEBI circulars of June 2024 and December 2025, read 28 December 2026)
+Q("tenant-rent-mismatch", "filing", "The rent in my AIS is wrong. What should I do?",
+  "Compare it with your monthly rent times the months. A deposit, advance rent or a co-owner’s share often explains the gap. Ask the tenant to correct a mistake, and give feedback in the AIS. "
+  "Declare the rent that is yours, even if it does not show.",
+  tl=["tenant-reported-rent-check", "ais-matcher"],
+  alt=["rent showing in ais wrong", "tenant reported wrong rent", "landlord rent mismatch in ais", "deposit shown as rent in ais", "ais mein rent galat hai"],
+  kw="rent ais tenant landlord reported mismatch deposit advance co-owner feedback", s=["efile"], ck="2026-12-28")
+Q("basic-demat-charge", "invest", "Can my demat account have no yearly charge?",
+  "Yes, if it is your only demat account as sole or first holder and holds up to ₹4 lakh. Up to ₹10 lakh, the most is ₹100 a year. Your provider should change it by itself, unless you agreed "
+  "to a regular account. The page has a letter.",
+  tl=["basic-demat-charge-checker", "investment-complaint-route"],
+  alt=["demat annual charge zero bsda", "what is bsda", "demat amc charges", "convert demat account to bsda", "demat account ka yearly charge"],
+  kw="demat bsda basic services account annual maintenance charge amc zero free", s=["sebi"], ck="2026-12-28")
+# ---- END round-101 tenant-reported-rent-check, basic-demat-charge-checker
 
 def pages(ui):
     E = ui.E

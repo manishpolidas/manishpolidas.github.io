@@ -1,0 +1,424 @@
+{
+ "page": "tenant-reported-rent-check/",
+ "fn": "tenant-reported-rent-check",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~rent shown"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Month rent missing",
+   "in": {
+    "tra": "100"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~rent a month"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Months 13 refused",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "13",
+    "tra": "1"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~between 1 and 12"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Share 0 refused",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "1",
+    "trp": "0"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~1 to 100"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Unpaid above the rent refused",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "1",
+    "tru": "480001"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~unpaid rent"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Same: 40,000 x 12 = 4,80,000",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "480000"
+   },
+   "expect": {
+    "n.state": "ok",
+    "n.mine": 480000,
+    "n.gap": 0,
+    "n.msg": "",
+    "n.fb": ""
+   },
+   "tol": 0
+  },
+  {
+   "name": "Within 100: still the same",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "480100"
+   },
+   "expect": {
+    "n.state": "ok",
+    "n.gap": 100
+   },
+   "tol": 0
+  },
+  {
+   "name": "101 over: not the same",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "480101"
+   },
+   "expect": {
+    "n.state": "high",
+    "n.gap": 101,
+    "hint": "~deposit"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Example: 5,40,000 = rent + 60,000 deposit",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "540000",
+    "trd": "60000"
+   },
+   "expect": {
+    "n.state": "dep",
+    "n.gap": 60000,
+    "n.msg": "~₹60,000",
+    "n.fb": "~₹4,80,000"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Next April's rent in it: 5,20,000",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "520000",
+    "trv": "40000"
+   },
+   "expect": {
+    "n.state": "adv",
+    "next": "~may be right",
+    "n.msg": "~in writing"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Old rent in it",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "520000",
+    "tro": "40000"
+   },
+   "expect": {
+    "n.state": "old",
+    "next": "~tax on rent arrears"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Advance and old rent both 40,000: says two reasons fit",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "520000",
+    "trv": "40000",
+    "tro": "40000"
+   },
+   "expect": {
+    "n.state": "adv",
+    "notes": "~Another reason"
+   },
+   "tol": 0
+  },
+  {
+   "name": "One month unpaid: 4,40,000",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "440000",
+    "tru": "40000"
+   },
+   "expect": {
+    "n.state": "due",
+    "n.gap": -40000,
+    "next": "~can still count"
+   },
+   "tol": 0
+  },
+  {
+   "name": "After TDS: 4,80,000 - 9,600",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "470400",
+    "trc": "9600",
+    "trt": "9600"
+   },
+   "expect": {
+    "n.state": "net",
+    "n.tds": "same"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Bills 24,000 in it",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "504000",
+    "trb": "24000"
+   },
+   "expect": {
+    "n.state": "bills"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Half owner, whole rent shown",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "480000",
+    "trp": "50"
+   },
+   "expect": {
+    "n.state": "whole",
+    "n.mine": 240000,
+    "n.gap": 240000,
+    "n.fb": "~own 50%"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Half owner, own half shown",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "240000",
+    "trp": "50"
+   },
+   "expect": {
+    "n.state": "ok"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Half owner, whole rent + deposit",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "540000",
+    "trp": "50",
+    "trd": "60000"
+   },
+   "expect": {
+    "n.state": "whole+dep",
+    "n.gap": 300000
+   },
+   "tol": 0
+  },
+  {
+   "name": "Counted twice",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "960000"
+   },
+   "expect": {
+    "n.state": "dup",
+    "n.gap": 480000
+   },
+   "tol": 0
+  },
+  {
+   "name": "Deposit and advance: 5,80,000",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "580000",
+    "trd": "60000",
+    "trv": "40000"
+   },
+   "expect": {
+    "n.state": "dep+adv"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Zero shown, TDS kept back",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "0",
+    "trc": "9600"
+   },
+   "expect": {
+    "n.state": "none",
+    "n.msg": "~₹9,600",
+    "next": "~Ask them for it"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Zero shown, no TDS: no message",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "0"
+   },
+   "expect": {
+    "n.state": "none",
+    "n.msg": ""
+   },
+   "tol": 0
+  },
+  {
+   "name": "TDS short by 5,000",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "480000",
+    "trc": "9600",
+    "trt": "4600"
+   },
+   "expect": {
+    "n.state": "ok",
+    "n.tds": "short",
+    "n.msg": "~only ₹4,600"
+   },
+   "tol": 0
+  },
+  {
+   "name": "More TDS than kept back",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "480000",
+    "trc": "1000",
+    "trt": "2000"
+   },
+   "expect": {
+    "n.tds": "more"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Half owner, half the TDS",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "240000",
+    "trp": "50",
+    "trc": "9600",
+    "trt": "4800"
+   },
+   "expect": {
+    "n.tds": "share"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Told by the tenant: no feedback words",
+   "in": {
+    "trs": "told",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "600000"
+   },
+   "expect": {
+    "n.state": "high",
+    "n.fb": "",
+    "n.msg": "~months and amounts"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Form 26AS: feedback is in the AIS",
+   "in": {
+    "trs": "26",
+    "trm": "40000",
+    "trn": "12",
+    "tra": "300000"
+   },
+   "expect": {
+    "n.state": "low",
+    "next": "~no feedback button"
+   },
+   "tol": 0
+  },
+  {
+   "name": "6.5 months of rent",
+   "in": {
+    "trs": "ais",
+    "trm": "40000",
+    "trn": "6.5",
+    "tra": "260000"
+   },
+   "expect": {
+    "n.state": "ok",
+    "n.mine": 260000
+   },
+   "tol": 0
+  }
+ ]
+}

@@ -134,7 +134,8 @@ def tools(ui):
               ("missing-tds-chaser", "TDS cut but missing from Form 26AS? Chase it"),
               ("tds-credit-year-mismatch-helper", "TDS in one year, income in another? Split the credit", "en"),  # round-80 tds-credit-year-mismatch-helper
               ("tax-after-a-death", "Filing for someone who has died"),
-              ("minor-disabled-or-talent-income-checker", "A minor child’s income: the child’s or a parent’s?", "en")],  # round-74 minor-disabled-or-talent-income-checker
+              ("minor-disabled-or-talent-income-checker", "A minor child’s income: the child’s or a parent’s?", "en"),
+              ("tenant-reported-rent-check", "Rent in the AIS does not match what you got?", "en")],  # round-74 minor-disabled-or-talent-income-checker
         sources=[ACT, RULES], verified=VERIFIED,
     )
     return [t]

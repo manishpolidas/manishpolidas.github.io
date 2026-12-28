@@ -70,7 +70,8 @@ def tools(ui):
               ("rental-income-tax-calculator", "Tax on one owner’s share"),
               ("co-owned-property-sale-splitter", "Selling it? Split the gain and the TDS", "en"),
               ("whose-income-is-it-clubbing-checker", "One owner paid for the other’s share? Check clubbing", "en"),
-              ("tds-credit-in-other-name-helper", "TDS on the whole rent in one name? Move the credit", "en")],
+              ("tds-credit-in-other-name-helper", "TDS on the whole rent in one name? Move the credit", "en"),
+              ("tenant-reported-rent-check", "Rent in the AIS does not match what you got?", "en")],  # round-101
         assume=f"Tax year {ui.TAX_YEAR}, one let-out property, owners who are taxed on house property income. "
                "The shares are taken as fixed for the whole year. A part that an owner lives in, interest paid before the home was finished "
                "and losses of earlier years are left out.",

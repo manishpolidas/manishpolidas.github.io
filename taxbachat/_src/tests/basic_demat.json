@@ -1,0 +1,300 @@
+{
+ "page": "basic-demat-charge-checker/",
+ "fn": "basic-demat-charge-checker",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~how many"
+   },
+   "tol": 0
+  },
+  {
+   "name": "No value",
+   "in": {
+    "bdn": "1"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~value of everything"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Accounts 0 refused",
+   "in": {
+    "bdw": "me",
+    "bdn": "0",
+    "bdk": "reg",
+    "bdr": "no",
+    "bdv": "1"
+   },
+   "expect": {
+    "empty": true
+   },
+   "tol": 0
+  },
+  {
+   "name": "Delisted above the value refused",
+   "in": {
+    "bdw": "me",
+    "bdn": "1",
+    "bdk": "reg",
+    "bdr": "no",
+    "bdv": "100",
+    "bdx": "101"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~more than the whole"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Example: 2,60,000, pays 300: zero",
+   "in": {
+    "bdw": "me",
+    "bdn": "1",
+    "bdk": "reg",
+    "bdr": "no",
+    "bdv": "260000",
+    "bdc": "300"
+   },
+   "expect": {
+    "n.state": "high",
+    "n.max": 0,
+    "n.over": 300,
+    "n.letter": "~no yearly maintenance charge"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Exactly 4,00,000: zero",
+   "in": {
+    "bdw": "me",
+    "bdn": "1",
+    "bdk": "reg",
+    "bdr": "no",
+    "bdv": "400000",
+    "bdc": "100"
+   },
+   "expect": {
+    "n.max": 0,
+    "n.over": 100,
+    "notes": "~close to"
+   },
+   "tol": 0
+  },
+  {
+   "name": "4,00,001: at most 100",
+   "in": {
+    "bdw": "me",
+    "bdn": "1",
+    "bdk": "reg",
+    "bdr": "no",
+    "bdv": "400001",
+    "bdc": "100"
+   },
+   "expect": {
+    "n.max": 100,
+    "n.over": 0,
+    "n.state": "fine"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Exactly 10,00,000: at most 100",
+   "in": {
+    "bdw": "me",
+    "bdn": "1",
+    "bdk": "reg",
+    "bdr": "no",
+    "bdv": "1000000",
+    "bdc": "500"
+   },
+   "expect": {
+    "n.max": 100,
+    "n.over": 400,
+    "n.state": "high"
+   },
+   "tol": 0
+  },
+  {
+   "name": "10,00,001: not basic",
+   "in": {
+    "bdw": "me",
+    "bdn": "1",
+    "bdk": "reg",
+    "bdr": "no",
+    "bdv": "1000001",
+    "bdc": "500"
+   },
+   "expect": {
+    "n.state": "over",
+    "n.max": null,
+    "n.letter": ""
+   },
+   "tol": 0
+  },
+  {
+   "name": "Delisted part takes it back under 10 lakh",
+   "in": {
+    "bdw": "me",
+    "bdn": "1",
+    "bdk": "reg",
+    "bdr": "no",
+    "bdv": "1000001",
+    "bdx": "1",
+    "bdc": "0"
+   },
+   "expect": {
+    "n.state": "fine",
+    "n.max": 100
+   },
+   "tol": 0
+  },
+  {
+   "name": "Two accounts",
+   "in": {
+    "bdw": "me",
+    "bdn": "2",
+    "bdk": "reg",
+    "bdr": "no",
+    "bdv": "100000",
+    "bdc": "300"
+   },
+   "expect": {
+    "n.state": "many",
+    "n.letter": "",
+    "next": "~₹0"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Jointly, first: same test",
+   "in": {
+    "bdw": "first",
+    "bdn": "1",
+    "bdk": "reg",
+    "bdr": "no",
+    "bdv": "100000",
+    "bdc": "0"
+   },
+   "expect": {
+    "n.state": "fine"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Jointly, second",
+   "in": {
+    "bdw": "second",
+    "bdn": "1",
+    "bdk": "reg",
+    "bdr": "no"
+   },
+   "expect": {
+    "n.state": "second"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Company",
+   "in": {
+    "bdw": "org",
+    "bdn": "1",
+    "bdk": "reg",
+    "bdr": "no"
+   },
+   "expect": {
+    "n.state": "org"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Agreed to regular",
+   "in": {
+    "bdw": "me",
+    "bdn": "1",
+    "bdk": "reg",
+    "bdr": "yes",
+    "bdv": "500000",
+    "bdc": "400"
+   },
+   "expect": {
+    "n.state": "agreed",
+    "n.over": 300,
+    "n.letter": "~no longer agree"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Went over 10 lakh in the year",
+   "in": {
+    "bdw": "me",
+    "bdn": "1",
+    "bdk": "reg",
+    "bdr": "no",
+    "bdv": "900000",
+    "bdh": "1000001",
+    "bdc": "300"
+   },
+   "expect": {
+    "n.state": "peak",
+    "n.max": 100
+   },
+   "tol": 0
+  },
+  {
+   "name": "Highest exactly 10 lakh: fine",
+   "in": {
+    "bdw": "me",
+    "bdn": "1",
+    "bdk": "reg",
+    "bdr": "no",
+    "bdv": "900000",
+    "bdh": "1000000",
+    "bdc": "100"
+   },
+   "expect": {
+    "n.state": "fine"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Charge not typed",
+   "in": {
+    "bdw": "me",
+    "bdn": "1",
+    "bdk": "ns",
+    "bdr": "no",
+    "bdv": "0"
+   },
+   "expect": {
+    "n.state": "fits",
+    "n.max": 0,
+    "n.letter": "~tell me if this is"
+   },
+   "tol": 0
+  },
+  {
+   "name": "118 on a 100 limit: asks about tax",
+   "in": {
+    "bdw": "me",
+    "bdn": "1",
+    "bdk": "reg",
+    "bdr": "no",
+    "bdv": "500000",
+    "bdc": "118"
+   },
+   "expect": {
+    "n.over": 18,
+    "notes": "~tax included"
+   },
+   "tol": 0
+  }
+ ]
+}

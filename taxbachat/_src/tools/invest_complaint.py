@@ -90,7 +90,8 @@ def tools(ui):
         next=[("investor-kyc-on-hold", "Blocked because KYC is on hold? What to fix", "en"),
               ("bank-complaint-escalation", "Complaint against a bank? The RBI Ombudsman", "en"),
               ("share-transmission-after-death", "Shares of someone who has died? The papers", "en"),
-              ("tax-message-scam-checker", "Got a message offering to recover your money? Check it", "en")],
+              ("tax-message-scam-checker", "Got a message offering to recover your money? Check it", "en"),
+              ("basic-demat-charge-checker", "Small demat account? The yearly charge may be zero", "en")],  # round-101
         assume="Counts leave out the first day and include every day after it, holidays too. SEBI’s circular does not say how a day is counted, so do not wait for the last one.",
         small="Information, not advice. Not connected with SEBI, an exchange or any company. Nothing here says whether to buy, keep or sell anything.",
         sections=[

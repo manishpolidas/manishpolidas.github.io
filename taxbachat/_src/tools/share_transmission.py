@@ -71,7 +71,8 @@ def tools(ui):
               ("investment-complaint-route", "Company or registrar not replying? Go to SEBI", "en"),  # round-95
               ("inherited-gifted-asset-cost-finder", "The cost to use if you ever sell", "en"),
               ("physical-share-transfer-window", "Old paper shares still in a seller’s name", "en"),
-              ("nomination-planner", "Check the nominees on your own accounts", "en")],
+              ("nomination-planner", "Check the nominees on your own accounts", "en"),
+              ("basic-demat-charge-checker", "Small demat account? The yearly charge may be zero", "en")],  # round-101
         assume="Uses SEBI’s rules for listed shares and mutual fund units, in force from 22 August 2026. Shares of a company that is not listed follow other rules. The office that holds the record decides if your papers are in order.",
         small="Information, not advice. Not SEBI, a company or a depository. Nothing here says whether to keep or sell a share. If the family disagrees, see a lawyer.",
         sections=[

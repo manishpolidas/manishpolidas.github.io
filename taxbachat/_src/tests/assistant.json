@@ -1959,6 +1959,8 @@
   {"name": "Round-95 flat-gst-checker: Reach", "eval": "TLR(\"builder charging gst on flat\",\"flat-gst\",\"flat-gst-checker\")"},
   {"name": "Round-95 minor-bank-account-rules: Reach", "eval": "TLR(\"can my child open bank account\",\"minor-bank-account\",\"minor-bank-account-rules\")"},
   {"name": "Round-98 tax-year-of-this-money: Reach", "eval": "TLR(\"march salary paid in april which year\",\"money-which-year\",\"tax-year-of-this-money\")"},
-  {"name": "Round-98 paid-by-31-march-checker: Reach", "eval": "TLR(\"does ppf cheque on 31 march count\",\"paid-by-31-march\",\"paid-by-31-march-checker\")"}
+  {"name": "Round-98 paid-by-31-march-checker: Reach", "eval": "TLR(\"does ppf cheque on 31 march count\",\"paid-by-31-march\",\"paid-by-31-march-checker\")"},
+  {"name": "Round-98 child-turns-18-checklist: Reach", "eval": "TLR(\"my child turned 18 what to do\",\"child-turns-18\",\"child-turns-18-checklist\")"},
+  {"name": "Round-98 senior-doorstep-banking: Reach", "eval": "TLR(\"bank services at home for senior citizen\",\"doorstep-banking\",\"senior-doorstep-banking\")"}
  ]
 }

@@ -4532,6 +4532,20 @@ Q("paid-by-31-march", "deductions", "I gave a PPF cheque on 31 March. Does it co
   alt=["ppf cheque 31 march counts", "elss units allotted in april", "insurance premium paid on 31 march by card", "upi payment on 31 march for 80c", "31 march ko cheque diya to chalega"],
   kw="cheque 31 march ppf elss nps premium upi card count cleared deadline last day", s=["rbi", "sebi", "pfrda"], ck="2026-12-28")
 # ---- END round-98 tax-year-of-this-money, paid-by-31-march-checker
+# ---- BEGIN round-98 child-turns-18-checklist, senior-doorstep-banking (section 99(1)(c); RBI directions read 28 December 2026)
+Q("child-turns-18", "family", "My child is turning 18. What should we do?",
+  "From the 18th birthday, what their savings earn is their own income, not a parent’s. The bank, demat, mutual funds, PPF and Sukanya all need the child’s own signature and papers. "
+  "The page gives you a dated list.",
+  tl=["child-turns-18-checklist", "minor-bank-account-rules"],
+  alt=["child turned 18 pan bank ppf tax", "minor to major what to do", "clubbing when child turns 18", "minor to major mutual fund demat", "sukanya account after 18"],
+  kw="child turns eighteen 18 major adult minor pan ppf sukanya demat mutual fund clubbing", s=["itd", "rbi"], ck="2026-12-28")
+Q("doorstep-banking", "misc", "Can the bank give services at home to a senior citizen?",
+  "Often, yes. RBI asks most banks to serve people over 70, and people with a certified illness or disability, at home: cash, cheques, drafts, KYC papers and life certificates. "
+  "Charges vary, so ask first. Co-operative banks may choose.",
+  tl=["senior-doorstep-banking", "bank-complaint-escalation"],
+  alt=["bank services at home for senior citizen", "doorstep banking", "bank home visit for old parents", "life certificate at home", "bank refused doorstep banking"],
+  kw="doorstep home visit bank senior citizen elderly disabled bedridden cash delivery life certificate", s=["rbi"], ck="2026-12-28")
+# ---- END round-98 child-turns-18-checklist, senior-doorstep-banking
 
 def pages(ui):
     E = ui.E

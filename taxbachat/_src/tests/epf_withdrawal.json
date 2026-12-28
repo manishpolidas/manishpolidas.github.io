@@ -20,6 +20,18 @@
   { "name": "Form 121 with nil tax: no TDS", "in": { "yrs": 3, "ee": 50000, "er": 40000, "int": 10000, "f15": "y" },
     "expect": { "n.tds": 0, "n.extraTax": 0, "n.avoid": 1 } },
   { "name": "Taxable split: employer 40,000 + its interest, own share only to 80C claimed", "in": { "yrs": 3, "ee": 50000, "er": 40000, "inte": 6000, "intr": 4000, "c80": 20000 },
-    "expect": { "n.salPart": 44000, "n.eePart": 20000, "n.othPart": 6000, "n.taxable": 70000 } }
+    "expect": { "n.salPart": 44000, "n.eePart": 20000, "n.othPart": 6000, "n.taxable": 70000 } },
+  { "name": "Round 106, one total: 3 years, 1,00,000 with PAN: 10% of the whole = 10,000, the same TDS as the split case above", "in": { "yrs": 3, "tot": 100000, "pan": "y" },
+    "expect": { "n.one": 1, "n.total": 100000, "n.tds": 10000, "sub": "~Approximate", "text": "~not worked out" } },
+  { "name": "One total, no PAN: 20% = 20,000", "in": { "yrs": 3, "tot": 100000, "pan": "n" }, "expect": { "n.tds": 20000, "n.rate": 0.2 } },
+  { "name": "One total of exactly 50,000: TDS 5,000", "in": { "yrs": 3, "tot": 50000 }, "expect": { "n.tds": 5000 } },
+  { "name": "One total of 49,999: no TDS", "in": { "yrs": 3, "tot": 49999 }, "expect": { "n.tds": 0, "n.avoid": 1 } },
+  { "name": "One total, exactly five years: tax-free", "in": { "yrs": 5, "tot": 300000 }, "expect": { "n.taxFree": 1, "n.tds": 0, "verdict": "~Tax-free" } },
+  { "name": "One total, 4.9 years: 10% of 3,00,000 = 30,000", "in": { "yrs": 4.9, "tot": 300000 }, "expect": { "n.taxFree": 0, "n.tds": 30000 } },
+  { "name": "One total, exit beyond control after 2 years: tax-free", "in": { "yrs": 2, "why": "forced", "tot": 200000 }, "expect": { "n.taxFree": 1, "n.tds": 0 } },
+  { "name": "One total with Form 121 and a PAN: no TDS", "in": { "yrs": 3, "tot": 100000, "f15": "y" }, "expect": { "n.tds": 0, "n.avoid": 1 } },
+  { "name": "One total with Form 121 but no PAN: 20% still cut", "in": { "yrs": 3, "tot": 100000, "f15": "y", "pan": "n" }, "expect": { "n.tds": 20000 } },
+  { "name": "One total and a split: the split is used and the page says so", "in": { "yrs": 3, "tot": 200000, "ee": 50000, "er": 40000, "int": 10000 },
+    "expect": { "n.total": 100000, "n.tds": 10000, "sub": "~not the one total of" } }
  ]
 }

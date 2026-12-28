@@ -28,6 +28,10 @@ const MORE = { "mutual-fund-tax-calculator": ["swp-tax-calculator"] };
     const lab = (await page.textContent('label[for="how"]')) || "";
     ok(/Did you buy the .+, or inherit them\?/.test(lab), rel + ": label " + lab);
     const hint = page.locator('label[for="how"] small');
+    // round-106: "How you got them" is folded; its summary names inheritance and gifts, and opening it shows the hint.
+    const fold = page.locator("details:has(#how) > summary");
+    ok(/Inherited, a gift\?/.test((await fold.textContent()) || "") && (await fold.isVisible()), rel + ": the fold does not name inheritance");
+    await fold.click();
     ok(await hint.isVisible(), rel + ": hint not visible");
     const ht = (await hint.textContent()) || "";
     ok(/Bought them/.test(ht) && /Inherited, or got by gift or will/.test(ht), rel + ": hint " + ht);

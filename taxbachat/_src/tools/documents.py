@@ -79,6 +79,11 @@ def tools(ui):
         return dict(name=b["name"], url=b["url"])
 
     # ------------------------------------------------------------------ Form 16 / Form 130 reader
+    # round-101 form-16-reader: shown while the year is 2026-27. Sections 16 to 19 of the 2025 Act, Gazette pp. 38 to 41.
+    note_130 = ('<div class="doc-130 small" lang="en-IN" hidden><p><b>Form 130 (tax year 2026-27):</b> we have not seen its printed layout. '
+                "The line and section numbers beside the boxes are Form 16’s, so go by the words. In the new Act, salary is in section 16, "
+                "perquisites in 17, profits in lieu of salary in 18, and the standard deduction and professional tax in 19. "
+                "If a figure is missing or looks wrong, type it from your form.</p></div>")
     reader_form = (
         '<fieldset class="fs"><legend>1. Pick your Form 16 or Form 130</legend>'
         '<div class="doc-pick">'
@@ -97,42 +102,55 @@ def tools(ui):
         'aria-label="Text copied from your Form 16 or Form 130" placeholder="Paste the text of your Form 16 here"></textarea></div>'
         '<button type="button" class="btn ghost small doc-read">Read this text</button></details>'
         '<p class="doc-sample"><button type="button" class="lnk doc-try">Try it with a made-up Form 16</button></p>'
+        # round-101 form-16-reader: doc-form16.js says here which year it found on the form (Form 16 or Form 130)
+        '<p class="small doc-yr" lang="en-IN" role="status" hidden></p>'
+        '<p class="small doc-type" lang="en-IN"><b>No PDF?</b> Type four things below: the year, the regime, your salary and the tax deducted.</p>'
         '</fieldset>'
         + ui.fs("2. Check the figures",
                 ns(sel("yr", "Tax year", [("2026-27", "2026-27"), ("2025-26", "2025-26"), ("2024-25", "2024-25"), ("2023-24", "2023-24")],
                                           "2025-26 is Form 16 with assessment year 2026-27; 2026-27 is Form 130", pick="2025-26"))
-                + F("tan", "Employer’s TAN", "The ten-character number of the deductor on the form", ph="ABCD12345E", kind="text")
-                + F("period", "Period with this employer", "From the form", ph="01-Apr-2025 to 31-Mar-2026", kind="text")
+                # ---- BEGIN round-101 form-16-reader: four boxes in view, the rest in two folds. doc-form16.js opens both after a file is
+                # read, and any fold that holds a figure, so nothing is counted out of sight. Ids and defaults are as before.
+                + note_130
                 + ns(seg("regime", "Regime your employer used", [("new", "New"), ("old", "Old")],
                          "Form 16 says ‘Yes’ to opting out of the new regime if it was the old one"))
                 + F("s171", "Salary under 17(1)", "Line 1(a): basic, allowances and bonus", ph="18,00,000")
-                + F("perq", "Perquisites, 17(2)", "Line 1(b)")
-                + F("prof", "Profits in lieu of salary, 17(3)", "Line 1(c)")
-                + F("exempt", "Allowances exempt under section 10", "Line 2: total of all exempt allowances")
-                + F("hra", "Of which house rent allowance", "Only the old regime lets you keep this")
-                + F("lta", "Of which leave travel allowance", "Only the old regime lets you keep this")
-                + F("std", "Standard deduction", "Line 4(a): ₹50,000 in the old regime, ₹75,000 in the new")
-                + F("ptax", "Professional tax", "Line 4(c): tax on employment")
-                + F("hp", "Income from house property", "Line 7(a), as reported to your employer; a loss is negative", neg=True)
-                + F("other", "Other income reported to your employer", "Line 7(b)")
-                + F("c80", "80C, 80CCC and 80CCD(1)", "Line 10: the deductible amount, up to ₹1.5 lakh together (now sections 123 and 124)")
-                + F("nps1b", "NPS extra, 80CCD(1B)", "Up to ₹50,000")
-                + F("nps2", "Employer’s NPS, 80CCD(2)", "Allowed in both regimes")
-                + F("d80", "Health insurance, 80D")
-                + F("dother", "Other Chapter VI-A deductions", "80E, 80G, 80TTA and the rest, added up (now sections 123 to 154)")
-                + F("taxable", "Total taxable income on the form", "Line 12; used only to check our sums")
-                + F("taxon", "Tax on total income on the form", "Line 13, before cess; used only to check our sums")
-                + F("rebate", "Rebate under 87A (now section 156)")
-                + F("surch", "Surcharge")
-                + F("cess", "Health and education cess")
-                + F("relief", "Relief under section 89")
-                + F("net", "Net tax payable on the form", "Line 19; used only to check our sums")
-                + F("tds", "Tax deducted by your employer", "The Total row of the quarterly summary in Part A", ph="2,05,170"),
+                + F("tds", "Tax deducted by your employer", "The Total row of the quarterly summary in Part A", ph="2,05,170")
+                + ui.opt('<span lang="en-IN">Perks, deductions, rent and home loan</span>',
+                         F("perq", "Perquisites, 17(2)", "Line 1(b)")
+                         + F("prof", "Profits in lieu of salary, 17(3)", "Line 1(c)")
+                         + F("exempt", "Allowances exempt under section 10", "Line 2: total of all exempt allowances")
+                         + F("hra", "Of which house rent allowance", "Only the old regime lets you keep this")
+                         + F("lta", "Of which leave travel allowance", "Only the old regime lets you keep this")
+                         + F("std", "Standard deduction", "Line 4(a): ₹50,000 in the old regime, ₹75,000 in the new")
+                         + F("ptax", "Professional tax", "Line 4(c): tax on employment")
+                         + F("hp", "Income from house property", "Line 7(a), as reported to your employer; a loss is negative", neg=True)
+                         + F("other", "Other income reported to your employer", "Line 7(b)")
+                         + F("c80", "80C, 80CCC and 80CCD(1)", "Line 10: the deductible amount, up to ₹1.5 lakh together (now sections 123 and 124)")
+                         + F("nps1b", "NPS extra, 80CCD(1B)", "Up to ₹50,000")
+                         + F("nps2", "Employer’s NPS, 80CCD(2)", "Allowed in both regimes")
+                         + F("d80", "Health insurance, 80D")
+                         + F("dother", "Other Chapter VI-A deductions", "80E, 80G, 80TTA and the rest, added up (now sections 123 to 154)"),
+                         '<span lang="en-IN">Copy any that are on your form. They can change the answer</span>')
+                + ui.opt('<span lang="en-IN">Figures used only to check our sums</span>',
+                         F("tan", "Employer’s TAN", "The ten-character number of the deductor on the form", ph="ABCD12345E", kind="text")
+                         + F("period", "Period with this employer", "From the form", ph="01-Apr-2025 to 31-Mar-2026", kind="text")
+                         + F("taxable", "Total taxable income on the form", "Line 12; used only to check our sums")
+                         + F("taxon", "Tax on total income on the form", "Line 13, before cess; used only to check our sums")
+                         + F("rebate", "Rebate under 87A (now section 156)")
+                         + F("surch", "Surcharge")
+                         + F("cess", "Health and education cess")
+                         + F("relief", "Relief under section 89")
+                         + F("net", "Net tax payable on the form", "Line 19; used only to check our sums"),
+                         '<span lang="en-IN">Optional</span>'),
+                # ---- END round-101 form-16-reader
                 "Every figure can be changed. A tag next to it says whether it was read from your form and checked against its own arithmetic.")
         + ui.fs("3. Your other facts",
                 F("age", "Your age on 31 March", "Over 60 or 80 changes the old regime only", ph="30", p="age")
-                + ns(seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res"))
                 + F("more", "Other income not on the form", "Bank and deposit interest, dividends and rent after 30%, added up")
+                # round-101 form-16-reader: the rest is folded
+                + ui.opt('<span lang="en-IN">Sold shares, other tax paid, living abroad, business or filing late</span>',
+                ns(seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res"))
                 + F("moretds", "TDS on that other income", "From Form 26AS")
                 + F("adv", "Advance tax or self-assessment tax paid")
                 + ns(chk("late", "I will file after the due date", "Filing late takes the old regime away if you have no business income"))
@@ -148,7 +166,8 @@ def tools(ui):
                 + ns(chk("biz", "I have business or freelance income"))
                 + ns(chk("dirsh", "I am a company director or hold unlisted shares"))
                 + ns(chk("loss", "I have a loss to carry forward"))
-                + ns(chk("agri", "My farm income is over ₹5,000")))
+                + ns(chk("agri", "My farm income is over ₹5,000")),
+                '<span lang="en-IN">These decide your return form, and can change the tax</span>'))
         + '<p class="doc-keep small"><button type="button" class="lnk doc-save">Keep these figures in this browser</button> '
           '<button type="button" class="lnk doc-load" hidden>Load the figures I kept</button> '
           '<button type="button" class="lnk doc-forget" hidden>Delete them</button></p>'
@@ -166,7 +185,8 @@ def tools(ui):
         order=8,
         name="Form 16 reader",
         blurb="Pick your Form 16 or Form 130 PDF: your browser reads it, and you get your tax in both regimes, deductions missed and refund or tax due.",
-        keywords=["form 16", "form 130", "form16", "tds certificate", "salary certificate", "pdf", "upload", "read form 16", "refund"],
+        keywords=["form 16", "form 130", "form16", "tds certificate", "salary certificate", "pdf", "upload", "read form 16", "refund",
+                  "form 130 reader"],
         h1="Form 16 and Form 130 reader",
         lede="Choose your Form 16 (Form 130 from tax year 2026-27) as a PDF. Your browser reads the figures on your device, you "
              "correct any it got wrong, and you see your tax in both regimes, the deductions you haven’t used and your refund or tax due. "

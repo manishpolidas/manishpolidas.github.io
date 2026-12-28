@@ -8,7 +8,7 @@ let papers = [], held = null, ghost = null;
 /* What each tool can open, by kind of file. Kinds not named here go to any tool in ANY. */
 const EXT = { pdf: "pdf", jpg: "pic", jpeg: "pic", png: "pic", webp: "pic", gif: "pic", bmp: "pic", svg: "pic", heic: "pic", avif: "pic", docx: "word", xlsx: "excel", pptx: "slides", csv: "csv", tsv: "csv", html: "html", htm: "html", md: "md", txt: "txt", epub: "epub", mp3: "sound", m4a: "sound", wav: "sound", ogg: "sound", webm: "sound" };
 const NAME = { pdf: "PDFs", pic: "photos", word: "Word files", excel: "Excel files", slides: "PowerPoint files", csv: "CSV files", html: "HTML files", md: "Markdown files", txt: "text files", epub: "e-books", sound: "recordings", other: "that kind of file" };
-const FITS = { pic: ["image-to-pdf", "merge-pdf", "photo-fitter", "photo-sheet", "words-from-picture", "number-cover", "both-sides", "compress-image", "convert-image", "scan-to-pdf", "handwriting-to-pdf", "thumbmark-generator", "organize-pdf", "gst-filing-prep", "upload-pack"], word: ["word-to-pdf", "upload-pack"], excel: ["excel-to-pdf", "upload-pack"], slides: ["powerpoint-to-pdf", "upload-pack"], csv: ["csv-to-pdf"], html: ["html-to-pdf"], md: ["markdown-to-pdf"], txt: ["text-to-pdf", "upload-pack"], epub: ["epub-to-pdf"], sound: ["transcribe-audio"], other: [] };
+const FITS = { pic: ["image-to-pdf", "watermark-pdf", "merge-pdf", "photo-fitter", "photo-sheet", "words-from-picture", "number-cover", "both-sides", "compress-image", "convert-image", "scan-to-pdf", "handwriting-to-pdf", "thumbmark-generator", "organize-pdf", "gst-filing-prep", "upload-pack"], word: ["word-to-pdf", "upload-pack"], excel: ["excel-to-pdf", "upload-pack"], slides: ["powerpoint-to-pdf", "upload-pack"], csv: ["csv-to-pdf"], html: ["html-to-pdf"], md: ["markdown-to-pdf"], txt: ["text-to-pdf", "upload-pack"], epub: ["epub-to-pdf"], sound: ["transcribe-audio"], other: [] };
 const ANY = ["pdf-to-zip", "pdf-fingerprint", "p2p-share"];
 /* Tools that start from nothing, or from something other than a PDF. */
 const NOPDF = /^(image|word|excel|powerpoint|html|markdown|text|csv|epub)-to-pdf$|^(scan-to-pdf|create-pdf|text-to-handwriting|compress-image|convert-image|photo-fitter|photo-sheet|words-from-picture|clear-browser|thumbmark-generator|transcribe-audio|gst-invoice|pos-billing|resume-builder|whiteboard)$/;
@@ -99,6 +99,7 @@ async function fits() { // of: the papers this tool would get
   add("compress-pdf", big.length > 1 ? `${big.length} large files` : `Large file, ${Math.round((big[0]?.f.size || 0) / 1048576) + " MB"}`, big);
   if (pdf.length > 2) add("search-pdfs", `Find a word in ${pdf.length} PDFs`, pdf);
   const pics = ps.filter((p) => p.k === "pic"); if (pics.length === 2) add("both-sides", "Front and back of a card", pics);
+  add("watermark-pdf", "Say who this copy is for", pdf.filter((p) => /^card-copy/.test(p.f.name)));
   for (const p of ps) for (const id of FITS[p.k] || []) if (!tip.some((x) => x.id === id)) tip.push({ id, of: ps.filter((q) => takes(id, q.k)) });
   const show = tip.slice(0, 4), key = JSON.stringify(show.map((x) => [x.id, x.why, x.of?.map((p) => p.key)])) + ps.length;
   if (key === fitKey) return; fitKey = key;

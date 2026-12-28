@@ -23,14 +23,20 @@ def tools(ui):
     fld, seg, fs, opt, chk = ui.fld, ui.seg, ui.fs, ui.opt, ui.chk
     row = _epf_row()
     yn = [("y", "Yes"), ("n", "No")]
+    en = lambda t: f'<span lang="en-IN">{t}</span>'
+    # round-106 H17: years, one total, why and PAN first; the passbook split, Form 121 and other income are folded with the same
+    # names, defaults and words. A fold with a figure in it opens by itself (openFilled in static/tools.js). The split wins over
+    # the total when both are filled (static/t/epf-withdrawal.js). New words are in English on every language page.
     form = (
         fs("Your service and why you are withdrawing",
            fld("yrs", "Years of continuous service", "Count earlier jobs too if their PF was transferred into this account", "3", dec=True)
+           + '<div lang="en-IN">' + fld("tot", "Total you are withdrawing", "₹ Your share, the employer’s and the interest, without the pension part", "1,00,000") + "</div>"
            + seg("why", "Why did the job end?", [("job", "Job change, resignation or other"),
                                                 ("forced", "Ill-health, employer's business closed, or another reason beyond your control")],
-                 small="A forced exit keeps the withdrawal tax-free even before five years"),
+                 small="A forced exit keeps the withdrawal tax-free even before five years")
+           + seg("pan", "Is your PAN linked to your UAN?", yn),
            "")
-        + fs("What you are withdrawing",
+        + opt("What you are withdrawing",
              fld("ee", "Your own contributions", "₹ you put in (employee share, including VPF)", "60,000")
              + fld("er", "Employer's contributions", "₹ your employer put into EPF (not the pension part)", "25,000")
              + fld("int", "Interest (total)", "₹ interest in the passbook. Leave the two boxes below blank to split it in the ratio of the shares.", "15,000")
@@ -38,11 +44,11 @@ def tools(ui):
                    fld("inte", "Interest on your own contributions", "₹ from the passbook", "0")
                    + fld("intr", "Interest on the employer's contributions", "₹ from the passbook", "0"))
              + fld("c80", "Your contributions on which you claimed 80C (now section 123)", "₹ claimed as a deduction in earlier years (old regime only). 0 if none or new regime.", "0"),
-             "")
-        + fs("TDS details",
-             seg("pan", "Is your PAN linked to your UAN?", yn)
-             + seg("f15", "Did you give Form 121 (earlier 15G or 15H)?", [("n", "No"), ("y", "Yes")],
-                   small="Only if your total tax for the year will be nil"))
+             en("Passbook split, for the tax"))
+        + opt("TDS details",
+             seg("f15", "Did you give Form 121 (earlier 15G or 15H)?", [("n", "No"), ("y", "Yes")],
+                   small="Only if your total tax for the year will be nil"),
+             en("Gave Form 121? Open this"))
         + opt("Your other income this year (for the tax estimate)",
               fld("sal", "Salary for the year", "₹ gross salary from this and any new job", "0", p="salary")
               + fld("oth", "Other taxable income", "₹ interest, rent after 30% and the like", "0")

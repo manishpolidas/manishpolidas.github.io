@@ -29,21 +29,35 @@ HOW_HINT = ("<b>Bought them</b>: enter your own purchase date and price. "
             "as their holding period and cost count as yours.")
 
 
+# round-106 H14, H15 (mutual funds, shares): the sale and the other income first, the rest folded. Every box keeps its name, default,
+# words and sums; a fold with a figure in it opens by itself (openFilled in static/tools.js). New words are in English on every language page.
+def _en(text):
+    return f'<span lang="en-IN">{text}</span>'
+
+
+def statement_first(ui, what, who):
+    """The line above the form for someone with many sales."""
+    return (f'<p class="small" lang="en-IN"><b>Many {what}?</b> Open the CSV from {who} in the '
+            + ui.tool("capital-gains-statement-analyser", "capital gains statement analyser")
+            + " instead. It is not uploaded.</p>")
+
+
 def how(ui, what="shares you sold"):
-    return ui.fs("How you got them", ui.sel("how", f"Did you buy the {what}, or inherit them?", HOW, HOW_HINT, pick="bought"))
+    return ui.opt("How you got them", ui.sel("how", f"Did you buy the {what}, or inherit them?", HOW, HOW_HINT, pick="bought"),
+                  _en("Inherited, a gift?"))
 
 
-def person(ui, note=""):
-    """The few facts about the person that every calculator here needs for the tax."""
+def person(ui, note="", fold=False):
+    """The few facts about the person that every calculator here needs for the tax. fold: only the income in view (round-106)."""
     fld, seg = ui.fld, ui.seg
-    return ui.fs(
-        "Your income",
-        fld("inc", "Your other taxable income this year",
-            "Salary, interest, rent and so on after deductions, without these gains. 0 if none.", "12,00,000")
-        + seg("regime", "Tax regime", [("new", "New"), ("old", "Old")], p="regime")
-        + fld("age", "Your age on 31 March", "Over 60 or 80 changes the old regime only", "30", p="age")
-        + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res"),
-        note)
+    inc = fld("inc", "Your other taxable income this year",
+              "Salary, interest, rent and so on after deductions, without these gains. 0 if none.", "12,00,000")
+    rest = (seg("regime", "Tax regime", [("new", "New"), ("old", "Old")], p="regime")
+            + fld("age", "Your age on 31 March", "Over 60 or 80 changes the old regime only", "30", p="age")
+            + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res"))
+    if fold:
+        return ui.fs("Your income", inc, note) + ui.opt(_en("Regime and residence"), rest, _en("New, resident"))
+    return ui.fs("Your income", inc + rest, note)
 
 
 def losses(ui, extra=""):
@@ -66,15 +80,17 @@ def tools(ui):
 
     # ------------------------------------------------------------------ shares
     sale = (
-        fld("nm_{i}", "Share name", "Optional, to tell the sales apart", "Infosys", kind="text")
-        + sel("ty_{i}", "Kind of share", [("listed", "Listed share, bought and sold on an exchange"),
-                                          ("offmkt", "Listed share, STT not paid when you bought it"),
-                                          ("unlisted", "Unlisted share")], pick="listed")
-        + date("bd_{i}", "Bought on")
+        date("bd_{i}", "Bought on")
         + date("sd_{i}", "Sold on")
         + fld("qt_{i}", "Quantity", "Number of shares sold", "100", dec=True)
         + fld("bp_{i}", "Buy price a share", "₹, without charges. 0 for bonus shares.", "500", dec=True)
         + fld("sp_{i}", "Sell price a share", "₹, without charges", "900", dec=True)
+        + ui.opt("Kind of share",
+                 sel("ty_{i}", "Kind of share", [("listed", "Listed share, bought and sold on an exchange"),
+                                                 ("offmkt", "Listed share, STT not paid when you bought it"),
+                                                 ("unlisted", "Unlisted share")], pick="listed")
+                 + fld("nm_{i}", "Share name", "Optional, to tell the sales apart", "Infosys", kind="text"),
+                 _en("Taken as listed"))
         + ui.opt("Charges and the 2018 price",
                  fld("bc_{i}", "Charges when buying", "Brokerage, stamp duty, GST on them. Leave out STT.", dec=True)
                  + fld("sc_{i}", "Charges when selling", "Brokerage, DP charges, GST on them. Leave out STT.", dec=True)
@@ -82,10 +98,11 @@ def tools(ui):
                        "Only for listed shares bought before 1 February 2018: the highest price quoted that day", dec=True))
     )
     share_form = (
-        how(ui)
+        statement_first(ui, "sales", "your broker")
         + ui.rep("s", "Your sales", sale, label="Sale", add="Add another sale", most=20,
                note="One row for each purchase you sold. Sold shares bought on different days? Add a row for each day.")
-        + person(ui)
+        + person(ui, fold=True)
+        + how(ui)
         + losses(ui)
     )
     out.append(dict(
@@ -227,8 +244,7 @@ def tools(ui):
 
     # ------------------------------------------------------------------ mutual funds
     mrow = (
-        fld("nm_{i}", "Fund name", "Optional, to tell the rows apart", "Flexi cap fund", kind="text")
-        + sel("ty_{i}", "Fund type", FUNDS, "Not sure? See the table below the calculator", pick="eq")
+        sel("ty_{i}", "Fund type", FUNDS, "Not sure? See the table below the calculator", pick="eq")
         + date("bd_{i}", "Bought on", "For regular instalments use the SIP calculator")
         + date("sd_{i}", "Sold on")
         + fld("ci_{i}", "Amount invested", "₹ you paid for these units", "5,00,000")
@@ -236,15 +252,19 @@ def tools(ui):
         + ui.opt("Exit load and the 2018 value",
                  fld("xl_{i}", "Exit load or other charges on selling", "₹. Leave out STT.", dec=True)
                  + date("rd_{i}", "Date you got the units", "Only for inherited or gifted debt fund units: the 1 April 2023 rule is counted from this date")
-                 + fld("fm_{i}", "Value of these units on 31 January 2018", "₹ (units × NAV). Only for equity funds bought before 1 February 2018.", dec=True))
+                 + fld("fm_{i}", "Value of these units on 31 January 2018", "₹ (units × NAV). Only for equity funds bought before 1 February 2018.", dec=True)
+                 + fld("nm_{i}", "Fund name", "Optional, to tell the rows apart", "Flexi cap fund", kind="text"),
+                 "And name")
     )
     mf_form = (
-        how(ui, "units you redeemed")
+        statement_first(ui, "redemptions", "your fund house or broker")
         + ui.rep("m", "Your redemptions", mrow, label="Redemption", add="Add another redemption", most=20,
                note="One row for each fund you sold, and one for each purchase date if you bought on several days.")
-        + ui.fs("IDCW", fld("idcw", "IDCW (dividend) received from funds this year",
-                            "Payouts from IDCW plans, added to your income at slab rates", "0"))
-        + person(ui)
+        + person(ui, fold=True)
+        + how(ui, "units you redeemed")
+        + ui.opt("IDCW (dividends)",
+                 fld("idcw", "IDCW (dividend) received from funds this year",
+                     "Payouts from IDCW plans, added to your income at slab rates", "0"), "If you got any")
         + losses(ui)
     )
     out.append(dict(

@@ -33,7 +33,7 @@
       if (v.bint > 100000) tdsNote = "If all your deposit interest of " + M(v.bint) + " is with one bank, that bank deducts TDS at 10% on it (" + M(R(v.bint * 0.1)) + ") because it is over ₹1 lakh, unless you give Form 121. Interest with several banks is counted bank by bank.";
       else if (v.bint) tdsNote = "No TDS on your deposit interest of " + M(v.bint) + " while it stays at or under ₹1 lakh a year with each bank, post office or co-operative bank.";
       if (tdsNote) hints.push("<b>TDS.</b> " + tdsNote);
-      if (!pick.total && (v.bint || v.scss || v.ann)) hints.push("<b>Form 121.</b> Your tax for the year is nil, so you can give each bank a Form 121 declaration (the old Form 15H) to stop TDS on your interest.");
+      if (res && !pick.total && (v.bint || v.scss || v.ann)) hints.push("<b>Form 121.</b> Your tax for the year is nil, so you can give each bank a Form 121 declaration (the old Form 15H) to stop TDS on your interest.");
       var adv = !v.biz && res;
       if (adv) hints.push("<b>No advance tax.</b> You are a resident aged 60 or more with no business income, so you can pay what you owe in one go before filing.");
       else if (pick.total >= 10000) hints.push("<b>Advance tax applies.</b> " + (v.biz ? "With business or professional income the senior exemption is lost, so" : "As a non-resident,") + " pay tax in instalments if the tax left after TDS is ₹10,000 or more.");

@@ -256,6 +256,10 @@
     // TDS on interest: Form 121 (the old 15G and 15H) only when the year's tax is nil.
     if (o.oiFd + o.oiSav > 0) {
       var nil = plan.total === 0, senior2 = o.age >= 60;
+      // Section 393(6), Note: under 60 the interest and dividends covered must also stay within the basic exemption limit.
+      var base121 = TB.tax.slabsFor(o.regime === "old" ? "old" : "new", o.age, true)[0].to, over121 = !senior2 && o.oiFd + o.oiDiv > base121;
+      if (nil && over121 && o.oiFdTds > 0) notes.push("<span lang=\"en-IN\">Your tax is nil, but under 60 you can’t give Form 121 when your interest and dividends are over your basic exemption limit of " + M(base121) + ". The TDS of " + M(o.oiFdTds) + " comes back through your return.</span>");
+      else
       if (nil && o.oiFdTds > 0) add("form121", "Give the bank Form 121 (the old " + (senior2 ? "15H" : "15G") + ") so it stops deducting TDS on interest", 0, "",
         ["Form 121 declaration to each bank, before the interest is credited", "Your PAN"],
         "Your total tax for the year works out at " + M(0) + ", so you may give the bank this declaration and keep " + M(o.oiFdTds) + " of TDS in hand instead of waiting for a refund. It is not a saving of tax, only of cash flow, and it is allowed only when your tax for the year will really be nil.");

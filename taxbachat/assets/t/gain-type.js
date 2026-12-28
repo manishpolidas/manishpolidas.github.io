@@ -80,7 +80,25 @@
   }
   TB.gainType = classify;
 
+  // ---- BEGIN round-94 F11: what the button carries. Only fields the calculator it opens already has: what was sold, the
+  // dates and whether it was inherited. start is the date the holding period counts from. No amounts: they are typed there.
+  function carry(v, r) {
+    var q = {}, inh = r.inh, k = r.kind;
+    if (r.slug === "share-capital-gains-calculator" || r.slug === "mutual-fund-tax-calculator") {
+      if (inh) q.how = "inherited";
+      q.ty_1 = { list: "listed", unl: "unlisted", eqf: "eq", debt: "debt" }[k]; q.bd_1 = r.start; q.sd_1 = v.sd;
+      if (inh && k === "debt") q.rd_1 = v.bd;
+    } else if (r.slug === "foreign-shares-tax-calculator") { q.bd = r.start; q.sd = v.sd; }
+    else if (r.slug === "property-capital-gains-calculator") { if (inh) { q.acq = "inh"; q.idate = v.bd; } q.pdate = r.start; q.sdate = v.sd; }
+    else if (r.slug === "gold-tax-calculator") { q.kind = { gold: "phys", getf: "etf", gmf: "mf" }[k]; q.bdate = r.start; q.sdate = v.sd; if (inh) q.inh = "1"; }
+    return Object.keys(q).map(function (x) { return x + "=" + encodeURIComponent(q[x]); }).join("&");
+  }
+  TB.gainCarry = carry;
+  // ---- END round-94 F11
+
   TB.tool({
+    // round-94 F11: the previous owner's date is asked only when the inherited box is ticked (it was only used then).
+    render: function (r, v) { var e = document.getElementById("pd"); if (e) e.closest(".fld").hidden = !v.inh; },
     calc: function (v) {
       var r = classify(v), E = K[K[v.kind] ? v.kind : "list"], go = "../" + E[2] + "/";
       if (r.empty) return { empty: true, emptySub: r.sub };
@@ -91,13 +109,15 @@
       else vd = "<em>" + (lt ? "Long-term" : "Short-term") + "</em>: held " + ht;
       if (r.slug === "crypto-tax-calculator") lt = null;
       var sub = r.rule + (r.from && !r.fixed ? (lt ? " It turned long-term on " + words(r.from) + "." : " It turns long-term on " + words(r.from) + ": sold on or after that date it would be long-term.") : "");
-      var btn = "<p class=\"gt-go\"><a class=\"btn\" href=\"" + go + "\">Open the " + (r.slug === "capital-gains-statement-analyser" ? "capital gains statement analyser" : r.slug.replace(/-calculator$/, "").replace(/-/g, " ") + " calculator") + "</a></p>";
+      var q = carry(v, r), tell = q ? "It opens with " + (r.kind === "frn" ? "your dates" : "what you sold and your dates") + " filled in. Add the amounts there to see the tax."
+        : r.kind === "vda" ? "It does not need your dates. Add the amounts there to see the tax." : "";
+      var btn = "<span class=\"gt-go\"><a class=\"btn\" href=\"" + go + (q ? "?" + TB.esc(q) : "") + "\">Open the " + (r.slug === "capital-gains-statement-analyser" ? "capital gains statement analyser" : r.slug.replace(/-calculator$/, "").replace(/-/g, " ") + " calculator") + "</a>" + (tell ? "<span>" + tell + "</span>" : "") + "</span>";
       var text = r.name + ": held " + ht + (lt === null ? "" : lt ? ", long-term" : ", short-term") + ". " + r.rule;
       return {
-        verdict: vd, sub: sub,
+        verdict: vd, sub: sub + btn,
         rows: [["Asset", r.name], ["Counted from", words(r.start) + (r.inh ? " (previous owner's purchase)" : "")], ["Sold on", words(v.sd)],
-          ["Held", ht], ["Held, in days", h.total]],
-        html: "<p><b>Rate and exemption pointer.</b> " + r.rate + "</p>" + btn,
+          ["Held", ht], ["Held, in days", h.total.toLocaleString("en-IN")]],
+        html: "<p><b>Rate and exemption pointer.</b> " + r.rate + "</p>",
         work: [["Holding period", "From " + words(r.start) + " to " + words(v.sd), ht],
           ["The rule", r.rule, ""],
           ["The line used", r.months ? "Long-term when the sale date is after " + words(addMonths(r.start, r.months)) + " (" + r.months + " months on). A sale on that date is still short-term." : "No months test applies", ""]],

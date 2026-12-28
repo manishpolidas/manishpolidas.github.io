@@ -10,11 +10,75 @@
     div: [10000, 10000, "dividend or mutual fund income"],
     rent: [600000, 600000, "rent paid by a business"],
     ins: [20000, 20000, "insurance commission"],
+    life: [100000, 100000, "a life insurance payout"], // round-94: 393(1) Table Sl. 8(i), "₹1,00,000", Gazette page 402
     other: [0, 0, "this payment"]
   };
 
+  // ---- BEGIN round-94 F15: every payer listed (rows nm_, am_, ty_). Section 393(6) Note (Gazette page 416): except for a
+  // resident individual of 60 or more, the form is shut if the listed payments together exceed "the maximum amount not
+  // chargeable to tax". Limits are per payer; the same name and kind is one payer. The old one-payer inputs keep their result.
+  function payers(v) {
+    var idx = {}, out = [];
+    T.list(v, "b").forEach(function (r) {
+      var a = r.am || 0; if (!(a > 0)) return;
+      var nm = (r.nm || "").trim(), ty = KINDS[r.ty] ? r.ty : "bank", key = nm ? ty + ":" + nm.toLowerCase() : "#" + r._i, p = idx[key];
+      if (!p) { p = idx[key] = { name: nm || "Payer " + r._i, ty: ty, amt: 0 }; out.push(p); }
+      p.amt += a;
+    });
+    return out;
+  }
+  function many(v, list, today) {
+    var M = T.money, huf = v.who === "huf", ind = v.who !== "huf" && v.who !== "oth", over60 = ind && (v.age === "s60" || v.age === "s80");
+    var regime = v.regime === "old" ? "old" : "new", age = !over60 ? 30 : v.age === "s80" ? 80 : 65, cg = Math.min(v.cg || 0, v.inc || 0);
+    if (!v._given.inc) return { empty: true, emptySub: "Enter your estimated taxable income for the year." };
+    var t = TB.tax.compute({ regime: regime, age: age, resident: v.res !== "nr", other: Math.max(0, (v.inc || 0) - cg), std: 0, ltcg112: cg });
+    var exempt = TB.tax.slabsFor(regime, over60 ? age : 0, true, t.year)[0].to;
+    var total = list.reduce(function (s, p) { return s + p.amt; }, 0), why = [], hint = [];
+    if (v.res === "nr") why.push("Non-residents can’t give Form 121. The payer deducts tax at the rate for non-residents.");
+    if (v.who === "oth") why.push("Only individuals and HUFs can give it. Companies and firms can’t.");
+    if (!why.length && t.total) why.push("Your estimated tax is " + M(t.total) + ", not nil.");
+    if (!why.length && !over60 && total > exempt) why.push("These payments add up to " + M(total) + ", over your basic exemption limit of " + M(exempt)
+      + ". " + (huf ? "An HUF" : "Under 60, you") + " can’t give the form then, even with nil tax.");
+    var ok = !why.length, give = [], shut = false, items = list.map(function (p) {
+      var k = KINDS[p.ty], lim = over60 ? k[1] : k[0], need = k[3] ? p.amt >= lim : p.amt > lim, nm = "<b>" + TB.esc(p.name) + "</b>: ";
+      if (p.ty === "rent") need = p.amt > 50000;   // a month's rent above ₹50,000 is enough; the year alone can't rule that out
+      if (huf && p.ty === "div") { shut = true; return nm + "an HUF can’t give the form for company dividends, so expect TDS on those. For mutual fund income it can."; }
+      if (need) give.push(p.name);
+      if (p.ty === "rent") return nm + (need ? "give it if any month’s rent is over ₹50,000. TDS on rent goes by the month." : "not needed. No month can be over ₹50,000.");
+      var by = M(p.amt) + " is " + (need ? (p.amt === lim ? "at" : "over") : "within") + " the " + M(lim) + " limit for " + k[2];
+      return nm + (need ? "give it. " : "not needed. ") + by + ".";
+    });
+    if (ok && shut && !give.length) { ok = false; why.push("An HUF can’t give it for company dividends, and no other payer here is over its limit."); }
+    var y = +today.slice(0, 4) + (today.slice(5) >= "04-01" ? 1 : 0);
+    if (ok && cg > 0) hint.push("Part of your income is taxed at special rates, and the rebate doesn’t cover that. Check your tax with a chartered accountant before you sign.");
+    if (ok && total > (v.inc || 0)) hint.push("The payments listed come to more than your total income. Check that your income figure includes them.");
+    var names = give.map(TB.esc), who = names.length > 3 ? "these " + names.length + " payers" : names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0];
+    var ev = { iso: y + "-04-01", slug: "form-15g-15h-checker", name: "Give Form 121 to your banks", line: "A new tax year starts today. If your tax for the year will be nil, give each bank a fresh Form 121." };
+    return {
+      verdict: !ok ? "No, you can’t give Form 121" : give.length ? "Yes. Give Form 121 to " + who : "You can give Form 121, but you don’t need to",
+      sub: !ok ? why[0] : give.length ? "Your estimated tax is nil. Give it now, before the next amount is credited or paid. Tax already cut comes back only through your return."
+        : "Your estimated tax is nil, and each payer below is within its limit, so no TDS is expected.",
+      html: ok ? "<ul class=\"bullets\">" + items.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ul>"
+        + "<p><b>When:</b> once each tax year, to each payer. Give a fresh one from 1 April " + y + ".</p>"
+        + "<p><button type=\"button\" class=\"btn ghost small\" data-ics-one=\"" + TB.esc(JSON.stringify(ev)) + "\" data-file=\"form-121-april.ics\">Add an April reminder to my calendar</button></p>" : "",
+      hint: hint.join(" "),
+      work: [["Estimated taxable income", "", v.inc || 0], ["Tax on it, " + regime + " regime, after rebate", "", t.total]]
+        .concat(over60 ? [] : [["All payments listed", "Must not be over " + M(exempt), total]]),
+      notes: ["A false declaration can lead to penalty and prosecution. The income is still taxable and must be reported in your return."],
+      next: ok ? "" : "<p>Let TDS be cut, and claim it back in your return. If your tax will be lower than the TDS, you can also apply for a lower deduction certificate (Form 128).</p>",
+      n: { ok: ok ? 1 : 0, tax: t.total, total: total, exempt: exempt, give: ok ? give.length : 0, payers: list.length }
+    };
+  }
+  // ---- END round-94 F15
+
   TB.tool({
+    render: function (r, v) {   // round-94 F15: the old one-payer boxes, only for figures already in them
+      var e = document.getElementById("f121old");
+      if (e) e.hidden = !!payers(v).length || !(v.pamt || e.contains(document.activeElement));
+    },
     calc: function (v) {
+      var list = payers(v);
+      if (list.length) return many(v, list, TB.todayIST());
       if (!v.inc && !v.pamt) return { empty: true, emptySub: "Enter your estimated taxable income for the year." };
       var senior = v.age === "s60" || v.age === "s80", k = KINDS[v.kind] || KINDS.other;
       var limit = senior ? k[1] : k[0];
@@ -29,7 +93,11 @@
       if (ok && !nil) { ok = false; reasons.push("Your estimated tax is " + T.money(t.total) + ", not nil. Form 121 is only for people whose tax for the year will be nil."); }
       if (ok && cg > 0) cautions.push("Part of your income is taxed at special rates, and the rebate doesn’t cover that. Check your tax with a chartered accountant before you sign.");
       var exempt = TB.tax.slabsFor(regime, v.age === "s80" ? 80 : senior ? 60 : 0, true, t.year)[0].to;
-      if (ok && !senior && v.pamt > exempt) cautions.push("The old Form 15G also required income covered by the form to be within the basic exemption limit (" + T.money(exempt) + " here). Check the current form before you sign.");
+      // Section 393(6), Note (Gazette page 416): only a resident individual of 60 or more may go over the basic exemption limit.
+      if (ok && !(senior && v.who !== "huf") && v.pamt > exempt) {
+        ok = false;
+        reasons.push("The payment is " + T.money(v.pamt) + ", over your basic exemption limit of " + T.money(exempt) + ". " + (v.who === "huf" ? "An HUF" : "Under 60, you") + " can’t give the form then, even with nil tax.");
+      }
       var needs = !!v.pamt && (k[3] ? v.pamt >= limit : v.pamt > limit);
       if (ok && v.pamt && !needs && limit) {
         cautions.push("This payer deducts no TDS below " + T.money(limit) + " a year, so you may not need the form for this payer at all.");

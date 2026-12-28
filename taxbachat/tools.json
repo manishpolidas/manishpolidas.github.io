@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 485,
+ "count": 491,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2800,6 +2800,7 @@
     "raise",
     "increment",
     "appraisal",
+    "april appraisal",
     "salary increase",
     "pay rise",
     "ctc hike",
@@ -6175,7 +6176,9 @@
     "short term capital gain",
     "inherited property holding period",
     "debt fund holding period",
-    "gain type"
+    "gain type",
+    "sold something how much tax",
+    "which capital gains calculator"
    ],
    "example": {
     "kind": "list",
@@ -7649,9 +7652,14 @@
     "senior citizen"
    ],
    "example": {
+    "age": "u60",
     "inc": "400000",
-    "kind": "bank",
-    "pamt": "60000"
+    "nm_1": "Bank A",
+    "am_1": "60000",
+    "ty_1": "bank",
+    "nm_2": "Bank B",
+    "am_2": "30000",
+    "ty_2": "bank"
    },
    "empty": "Enter your estimated income for the year."
   },
@@ -10468,6 +10476,33 @@
    "empty": "Enter what one unit costs you to buy or make."
   },
   {
+   "slug": "shop-rent-gst-checker",
+   "name": "Shop rent GST checker",
+   "group": "business",
+   "blurb": "See if GST is due on shop, office or house rent, how much, and whether the landlord or the tenant pays it.",
+   "url": "https://manishpolidas.github.io/taxbachat/shop-rent-gst-checker/",
+   "keywords": [
+    "gst on shop rent",
+    "gst on commercial rent",
+    "reverse charge on rent",
+    "rcm on rent",
+    "office rent gst",
+    "unregistered landlord gst",
+    "composition dealer rent gst",
+    "gst on house rent",
+    "who pays gst on rent",
+    "godown rent gst"
+   ],
+   "example": {
+    "rent": "50000",
+    "use": "shop",
+    "land": "no",
+    "ten": "reg",
+    "turn": "1200000"
+   },
+   "empty": "Enter the monthly rent."
+  },
+  {
    "slug": "tds-statement-correction-window",
    "name": "TDS statement correction dates",
    "group": "business",
@@ -10495,6 +10530,35 @@
     "cd": "2027-01-10"
    },
    "empty": "Enter the date you filed the statement."
+  },
+  {
+   "slug": "travel-cash-limit-checker",
+   "name": "Travel cash limit checker",
+   "group": "nri",
+   "blurb": "Rupees and foreign notes for a trip: what you may carry, when to fill the customs form, and the last day to sell back leftover foreign money.",
+   "url": "https://manishpolidas.github.io/taxbachat/travel-cash-limit-checker/",
+   "keywords": [
+    "how much cash can i carry abroad",
+    "cash limit international flight india",
+    "how much indian currency can i carry",
+    "how much foreign currency can i bring to india",
+    "currency declaration form",
+    "cdf form customs",
+    "25000 rupees limit travel",
+    "cash limit for nepal",
+    "leftover foreign currency",
+    "180 days surrender forex",
+    "videsh kitna cash le ja sakte hai"
+   ],
+   "example": {
+    "dir": "in",
+    "place": "oth",
+    "per": "res",
+    "inr": "20000",
+    "fx": "6000",
+    "ret": "2026-12-20"
+   },
+   "empty": "Enter the rupees or the foreign notes you will carry."
   },
   {
    "slug": "pro-investment-plan",
@@ -10780,6 +10844,38 @@
     "infl": "5"
    },
    "empty": "Enter the amount, the rate and the tenure to see the return."
+  },
+  {
+   "slug": "gold-from-abroad-duty-checker",
+   "name": "Gold from abroad: duty checker",
+   "group": "nri",
+   "blurb": "Bringing gold home from abroad? See how many grams of jewellery are free of duty, what to declare, and an estimate of the duty.",
+   "url": "https://manishpolidas.github.io/taxbachat/gold-from-abroad-duty-checker/",
+   "keywords": [
+    "how much gold can i bring from dubai",
+    "gold limit from abroad",
+    "gold duty free limit india",
+    "customs duty on gold jewellery",
+    "40 grams gold female",
+    "20 grams gold male",
+    "gold bar from dubai to india",
+    "baggage rules 2026",
+    "red channel gold",
+    "nri gold limit",
+    "dubai se kitna gold la sakte hai"
+   ],
+   "example": {
+    "per": "res",
+    "stay": "y",
+    "fem": "f",
+    "via": "a",
+    "jew": "60",
+    "bar": "10",
+    "oth": "60000",
+    "price": "10000",
+    "rate": "10"
+   },
+   "empty": "Enter the jewellery, coins or bars you are bringing, in grams."
   },
   {
    "slug": "deposit-insurance-cover-checker",
@@ -12176,6 +12272,32 @@
    "empty": "Enter your money, your age and how you would split it."
   },
   {
+   "slug": "society-maintenance-gst-checker",
+   "name": "Society maintenance GST checker",
+   "group": "money",
+   "blurb": "Type your monthly maintenance to see if GST is due, how much, and a note to send to the society’s committee.",
+   "url": "https://manishpolidas.github.io/taxbachat/society-maintenance-gst-checker/",
+   "keywords": [
+    "society maintenance gst",
+    "gst on maintenance charges",
+    "7500 maintenance gst",
+    "rwa gst",
+    "housing society gst",
+    "apartment association gst",
+    "two flats maintenance gst",
+    "maintenance above 7500",
+    "society gst number"
+   ],
+   "example": {
+    "charge": "9000",
+    "flats": "1",
+    "gst": "1620",
+    "turn": "5000000",
+    "reg": "yes"
+   },
+   "empty": "Enter the monthly maintenance for one flat."
+  },
+  {
    "slug": "tax-saver-fd-calculator",
    "name": "Tax-saver FD calculator",
    "group": "schemes",
@@ -12820,6 +12942,36 @@
    "empty": "Enter the date you last did KYC."
   },
   {
+   "slug": "loan-rate-reset-checker",
+   "name": "Loan rate change: EMI or months?",
+   "group": "money",
+   "blurb": "Loan rate went up or down but the EMI stayed the same? See how many EMIs are left now, or what the new EMI should be.",
+   "url": "https://manishpolidas.github.io/taxbachat/loan-rate-reset-checker/",
+   "keywords": [
+    "repo rate cut but emi same",
+    "emi not reduced after repo rate cut",
+    "repo rate hike emi",
+    "home loan rate reset",
+    "loan tenure increased",
+    "emi or tenure",
+    "floating rate reset",
+    "emi does not cover interest",
+    "negative amortisation",
+    "rate kam hua emi kam nahi hua"
+   ],
+   "example": {
+    "bal": "2500000",
+    "r0": "8.5",
+    "r1": "9",
+    "mon": "180",
+    "co": "cb",
+    "use": "home",
+    "ty": "ext",
+    "chg": "yes"
+   },
+   "empty": "Enter what you owe, the old rate, the new rate and the EMIs left."
+  },
+  {
    "slug": "gst-export-checker",
    "name": "GST export checker",
    "group": "business",
@@ -12890,6 +13042,41 @@
     "amt": "100000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "digital-loan-app-checker",
+   "name": "Loan app: cancel and check",
+   "group": "money",
+   "blurb": "Took a loan on an app and changed your mind? See what it costs to give it back, and which signs do not fit RBI’s rules.",
+   "url": "https://manishpolidas.github.io/taxbachat/digital-loan-app-checker/",
+   "keywords": [
+    "loan app cancel loan",
+    "cooling off period loan",
+    "cancel instant loan",
+    "return loan app money",
+    "loan app real or fake",
+    "loan app rbi list",
+    "digital lending rules",
+    "loan app contacts permission",
+    "loan app complaint",
+    "loan app se loan cancel kaise kare"
+   ],
+   "example": {
+    "amt": "20000",
+    "apr": "36",
+    "dd": "2026-12-26",
+    "xd": "2026-12-28",
+    "cool": "3",
+    "fee": "400",
+    "cut": "yes",
+    "fk": "yes",
+    "name": "yes",
+    "list": "dk",
+    "got": "me",
+    "pay": "len",
+    "ph": true
+   },
+   "empty": "Enter the loan amount, its yearly cost and the day the money came."
   },
   {
    "slug": "revised-return-checker",

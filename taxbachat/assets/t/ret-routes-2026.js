@@ -7,7 +7,77 @@
    data (data/basics.py through tools/return_routes_2026.py). */
 (function () {
   var R = TB.ret, T = TB.T, money = T.money, DAY = 864e5;
+  // ---- round-94 F16: a year up to 2025-26. Those returns stay under the 1961 Act (section 536(2)(c) of the 2025 Act,
+  // Gazette p. 491): late 139(4), revised 139(5), updated 139(8A). Dates as the 2025-26 routes page and the revised return
+  // checker: 2025-26 late to 31 December 2026, revised to 31 March 2027 (Finance Act, 2026, sections 5 and 16); before
+  // 2025-26 both ended together; updated returns to 48 months after the next financial year. English on every page.
+  var en = function (s) { return '<span lang="en-IN">' + s + "</span>"; };
+  function older(v, d) {
+    var yr = v.yr, y0 = +yr.slice(0, 4), Y = y0 + 1, now = R.pd(v.when) || R.today(), filed = v.filed === "yes", fix = v.fix === "yes";
+    var name = yr === "2020-21" ? "2020-21 or earlier" : yr, D = R.dates("2025-26", v.kind === "biz" || v.kind === "aud" ? v.kind : "sal");
+    var B = Date.UTC(Y, 11, 31), RV = y0 === 2025 ? D.revised : B, tier = 0, key, r = {}, last = 0;
+    var U = [1, 2, 3, 4].map(function (k) { return Date.UTC(Y + 1 + k, 2, 31); });
+    U.forEach(function (e, i) { if (!tier && now <= e) tier = i + 1; });
+    var left = function (to) { var n = Math.round((to - now) / DAY); return n > 1 ? n + " days left" : n === 1 ? "1 day left" : "today is the last day"; };
+    var link = R.link, step = "<b>Next step:</b> ";
+    if (!filed && y0 === 2025 && now <= D.due) {
+      key = "original"; last = D.due;
+      r.verdict = "File your " + name + " return by <em>" + R.words(last) + "</em>";
+      r.sub = step + link("which-itr-form", "find your return form") + ". There is no late fee up to that day.";
+    } else if (!filed && now <= B && y0 === 2025) {
+      key = "belated"; last = B;
+      r.verdict = "File a late return by <em>" + R.words(last) + "</em>: " + left(last);
+      r.sub = step + link("late-filing-fee-calculator", "work out the late fee and interest") + ", pay, then file. The fee is " + d.fee + ".";
+      r.hint = "Miss it and you can only add tax with an updated return, at extra cost. A refund may then need special permission.";
+    } else if (filed && !fix) {
+      key = "none";
+      r.verdict = "<em>Nothing to file</em>: your return stands";
+      r.sub = "Found a mistake? Change your answer above to see the last date.";
+    } else if (filed && now <= RV && y0 === 2025) {
+      key = "revise"; last = RV;
+      r.verdict = "File a revised return by <em>" + R.words(last) + "</em>: " + left(last);
+      r.sub = step + link("revised-return-checker", "check what a revised return can fix") + ". " +
+        (now <= B ? "It is free up to " + R.words(B) + ". After that the fee is " + d.feeB + "." : "The fee is now " + d.feeB + ".");
+      r.hint = "The new return replaces the old one. It can raise or lower your tax.";
+    } else if (now <= B) {
+      key = filed ? "revise" : "belated"; last = B;
+      r.verdict = "File a " + (filed ? "revised" : "late") + " return by <em>" + R.words(last) + "</em>: " + left(last);
+      r.sub = step + link("revised-return-checker", "check your " + name + " dates") + ".";
+    } else if (tier) {
+      key = filed ? "update" : "closed"; last = U[3];
+      r.verdict = "File an updated return by <em>" + R.words(last) + "</em>";
+      r.sub = step + link("updated-return-calculator", "work out what it costs") + ". Up to " + R.words(U[tier - 1]) + " you pay " + Math.round(R.TIERS[tier - 1] * 100) +
+        "% extra on the tax and interest." + (tier < 4 ? " Later costs more." : "");
+      r.hint = "<b>It can only add tax.</b> It can’t raise a refund or lower your tax. For that, " + link("itr-filing-guide/#after-condonation", "ask for permission to file late") + ".";
+    } else {
+      key = "gone";
+      r.verdict = "The last date has passed: <em>" + R.words(U[3]) + "</em>";
+      r.sub = step + "ask a chartered accountant. For a refund or a loss, " + link("itr-filing-guide/#after-condonation", "see if you can still ask for permission") + ".";
+    }
+    var sec = { original: "139(1) (now 263(1))", belated: "139(4) (now 263(4))", revise: "139(5) (now 263(5))", update: "139(8A) (now 263(6))", closed: "139(8A) (now 263(6))" }[key];
+    var rows = [["Year", name + (yr === "2020-21" ? "" : " (AY " + Y + "-" + String(Y + 1).slice(2) + ")")], ["Checked on", R.words(now)]];
+    if (sec) rows.push(["Law for this year", "1961 Act, section " + sec]);
+    r.rows = rows.map(function (x) { return [en(x[0]), en(x[1])]; });
+    ["verdict", "sub", "hint"].forEach(function (k) { if (r[k]) r[k] = en(r[k]); });
+    r.notes = [en("E-verify within 30 days, or the return counts as not filed. Got a notice for this year? Answer it first: " + link("notice-explainer", "see what it means") + ". Information, not advice.")];
+    r.n = { route: key, last: last ? R.iso(last) : "", pct: key === "update" || key === "closed" ? Math.round(R.TIERS[tier - 1] * 100) : 0 };
+    r.share = "My " + name + " return: " + T.strip(r.verdict);
+    return r;
+  }
+  function show(v) {
+    document.querySelectorAll(".rr-if").forEach(function (el) { var m = el.getAttribute("data-if").split("="); el.hidden = String(v[m[0]] || "") !== m[1]; });
+    // The heading and the "Filed your ... return?" question name the year picked.
+    var to = v.yr === "2020-21" ? "2020-21 or earlier" : v.yr || "2026-27", seg = document.querySelector('[data-seg="filed"]');
+    [document.querySelector("#tf legend"), seg && seg.parentNode.querySelector("label")].forEach(function (el) {
+      if (!el) return;
+      if (el._y == null) el._y = el.textContent;
+      var t = el._y.replace("2026-27", to);
+      if (el.textContent !== t) { el.textContent = t; if (seg && el.tagName === "LABEL") seg.setAttribute("aria-label", t); }
+    });
+  }
+  // ---- end round-94 F16
   var calc = function (v) {
+    if (/^20\d\d-\d\d$/.test(v.yr || "") && v.yr !== "2026-27") return older(v, T.data() || {});   // round-94 F16
     var d = T.data() || {}, kind = v.kind === "biz" || v.kind === "aud" ? v.kind : "sal";
     var D = R.dates("2026-27", kind), now = R.pd(v.when) || R.today();
     var opens = Date.UTC(2027, 3, 1), U = [1, 2, 3, 4].map(function (k) { return Date.UTC(2028 + k, 2, 31); });
@@ -88,5 +158,5 @@
     r.share = "My 2026-27 return routes: " + T.strip(r.verdict);
     return r;
   };
-  TB.tool({ calc: calc });
+  TB.tool({ calc: calc, render: function (r, v) { show(v); } });
 })();

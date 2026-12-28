@@ -13,8 +13,10 @@
     followYear: true,
     calc: function (v) {
       var g = function (k) { return Math.max(0, +v[k] || 0); };
-      var year = TB.tax.YEARS.indexOf(v.year) >= 0 ? v.year : TB.tax.YEAR, y0 = +year.slice(0, 4);
-      var L = TB.tax.L, reb = TB.tax.rebateFor(year), stdN = TB.tax.stdFor(year);
+      // yk is the engine's key for the year: "next" once static/tax.js holds the Budget's figures and that year is picked.
+      var X = TB.tax.NEXT, nx = !!X && v.year === X.year;
+      var year = nx || TB.tax.YEARS.indexOf(v.year) >= 0 ? v.year : TB.tax.YEAR, y0 = +year.slice(0, 4), yk = TB.tax.yearKey(year), yl = nx ? X.label : year;
+      var L = TB.tax.limitsFor(yk), reb = TB.tax.rebateFor(yk), stdN = TB.tax.stdFor(yk), cess = T.pct(L.cess);
       var age = Math.round(g("age")), res = v.res !== "nr", senior = res && age >= 60, fix = [];
 
       // Salary. Tax-free allowances and professional tax count only in the old regime.
@@ -62,7 +64,7 @@
       // Your own NPS: ₹50,000 under 80CCD(1B); above that, 80CCD(1) inside the ₹1.5 lakh 80C limit, up to 10% of basic pay
       // (half the salary if basic is blank) or, with no salary, 20% of gross income (TB.tax.npsOwn, shared with the other pages).
       var nb = sal ? (v._given && v._given.basic || basic ? basic : Math.round(sal * 0.5)) : 0;
-      var npsSp = TB.tax.npsOwn(g("nps1b"), sal ? 0.1 * nb : 0.2 * income, g("c80"));
+      var npsSp = TB.tax.npsOwn(g("nps1b"), sal ? 0.1 * nb : 0.2 * income, g("c80"), null, L);
       var DO = [["80C", Math.min(g("c80"), L.c80)], ["80CCD(1)", npsSp.ccd1In], ["80CCD(1B)", npsSp.b1], ["80D", d80], ["80E", g("e80")],
         ["80G", g("g80")], [senior ? "80TTB" : "80TTA", tta + ttb], ["other deductions", g("odd")], ["employer NPS", npsO],
         ["80CCH and 80JJAA", g("dboth")]];
@@ -74,7 +76,7 @@
         else fix.push("80CCD(1B) is capped at " + money(L.nps1b) + ". NPS above it counts under 80CCD(1) only up to 10% of basic pay, which leaves nothing here.");
       }
 
-      var base = { year: year, age: age, resident: res, div: div };
+      var base = { year: yk, age: age, resident: res, div: div };
       SP.forEach(function (k) { base[k] = sp[k]; });
       var run = function (o) { return TB.tax.compute(Object.assign({}, base, o)); };
       var N = run({ regime: "new", salary: sal, hp: letOut, other: slabN, dedNew: sum(DN) });
@@ -106,7 +108,7 @@
       if (!N.total && !O.total) {
         verdict = "Your tax: <em>nil</em>";
         sub = "Neither regime charges tax on this income for " + year + "." + (paid ? " The " + money(paid) + " of tax you’ve paid comes back as a refund when you file." : "");
-        hint = res && N.ti <= reb.upto && N.ti > TB.tax.slabsFor("new", age, res, year)[0].to ? "<b>Why it’s nil.</b> Your taxable income is " + money(N.ti) + " in the new regime: the rebate covers the tax on income up to " + T.lakh(reb.upto) + " for residents." : "";
+        hint = res && N.ti <= reb.upto && N.ti > TB.tax.slabsFor("new", age, res, yk)[0].to ? "<b>Why it’s nil.</b> Your taxable income is " + money(N.ti) + " in the new regime: the rebate covers the tax on income up to " + T.lakh(reb.upto) + " for residents." : "";
       } else {
         verdict = "Your tax: <em>" + money(W.total) + "</em>" + (diff ? " in the " + rg(best) : " in either regime");
         sub = (diff ? "The " + rg(best) + " costs " + money(diff) + " less than the " + rg(best === "old" ? "new" : "old") + ". " : "Both regimes cost the same. ") +
@@ -148,7 +150,7 @@
         line("Tax at special rates", N.specialTax, O.specialTax),
         line("Rebate", N.rebate ? -N.rebate : 0, O.rebate ? -O.rebate : 0),
         line("Surcharge", N.surcharge - N.relief, O.surcharge - O.relief),
-        line("Cess, 4%", N.cess, O.cess, true),
+        line("Cess, " + cess, N.cess, O.cess, true),
         paid ? line("Less TDS, TCS and advance tax", -paid, -paid) : null
       ].filter(Boolean);
       var foot = paid ? ["To pay (refund if below zero)", N.total - paid, O.total - paid] : ["Total tax", N.total, O.total];
@@ -158,13 +160,13 @@
       var hpHow = function (k) {
         var s = [];
         if (lrent || lint) s.push("Let-out home: rent " + money(lrent) + (mtax ? " less municipal tax " + money(mtax) : "") + ", less 30% (" + money(r30) + ") and loan interest " + money(lint));
-        if (home && k === "old") s.push("less interest on the home you live in, " + money(soi) + (home > 2e5 ? " (capped at ₹2 lakh)" : ""));
+        if (home && k === "old") s.push("less interest on the home you live in, " + money(soi) + (home > L.home24b ? " (capped at " + T.lakh(L.home24b) + ")" : ""));
         if (home && k === "new") s.push("interest on the home you live in doesn’t count in the new regime");
         if (letOut < 0 && k === "new") s.push("a loss can’t reduce other income in the new regime");
         return s.join("; ");
       };
       var work = function (r, k) {
-        var out = [[k === "new" ? "New regime" : "Old regime", "Tax year " + year + (res ? "" : ", non-resident"), ""]];
+        var out = [[k === "new" ? "New regime" : "Old regime", "Tax year " + yl + (res ? "" : ", non-resident"), ""]];
         if (k === "old" && sal && (exempt || pt)) {
           out.push(["Gross salary", "", sal]);
           if (exempt) out.push(["Less tax-free allowances", list([["HRA", Math.min(g("hraex"), sal)], ["LTA", g("lta")], ["others", g("oexempt")]]), -exempt]);
@@ -196,13 +198,14 @@
       if (due >= 10000 && !g("adv") && year === "2026-27") notes.push(TB.itax.noAdvance(res, age, biz > 0)
         ? "As a resident aged 60 or more with no business or professional income, you pay no advance tax: pay what is left as self-assessment tax before you file. See the <a href=\"" + TB.base + "advance-tax-calculator/\">advance tax calculator</a>."
         : "With ₹10,000 or more still to pay after TDS, advance tax may be due: see the <a href=\"" + TB.base + "advance-tax-calculator/\">advance tax calculator</a>.");
-      if (lint > 2e5 && letOut < -2e5 && best === "old") notes.push("In the old regime only ₹2 lakh of a house property loss comes off other income this year. The rest can be carried forward for eight years if you file on time.");
+      if (lint > L.hpLoss && letOut < -L.hpLoss && best === "old") notes.push("In the old regime only " + T.lakh(L.hpLoss) + " of a house property loss comes off other income this year. The rest can be carried forward for eight years if you file on time.");
 
       // ---- BEGIN round-90: salary is the only income and no tax is entered as paid: the tax spread over 12 months, in
       // English on every language version. Shown beside the answer; nothing above changes.
       var tdsMonth = sal && income === sal && !paid && W.total && year === TB.tax.YEAR ? Math.round(W.total / 12) : 0;
       // ---- END round-90
       var csv = [["", "New regime", "Old regime"]].concat(trows.map(function (x) { return [T.strip(x[0]), x[1], x[2]]; }), [foot]);
+      if (nx) { verdict = "<span>" + verdict + "</span>" + X.mark; sub = X.note + " <span>" + sub + "</span>"; csv.unshift(["Tax year " + X.label, "", ""]); }
       return {
         verdict: verdict, sub: sub, hint: hint,
         cmp: [box(N, "new"), box(O, "old")],
@@ -213,7 +216,7 @@
         n: { newTax: N.total, oldTax: O.total, bestOld: best === "old" ? 1 : 0, diff: diff, due: due, tiNew: N.ti, tiOld: O.ti,
           dedNew: N.ded, dedOld: O.ded, hpNew: N.hp, hpOld: O.hp, claim: claim, be: be == null ? -1 : be, paid: paid, tdsMonth: tdsMonth },
         text: T.strip(verdict) + "\n" + T.strip(sub) + "\nNew regime: " + money(N.total) + "\nOld regime: " + money(O.total),
-        share: "My income tax for " + year + ": " + money(W.total) + (diff ? " in the " + rg(best) + ", " + money(diff) + " less than the other." : "."),
+        share: "My income tax for " + yl + ": " + money(W.total) + (diff ? " in the " + rg(best) + ", " + money(diff) + " less than the other." : "."),
         csv: csv
       };
     }

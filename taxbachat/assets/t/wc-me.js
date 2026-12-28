@@ -64,13 +64,28 @@
       var cmp = function (y, r, bs) { return TB.tax.compute(Object.assign({}, bs || base, { year: y, regime: r })); };
       var a = cmp("2025-26", reg), b = cmp("2026-27", reg), a2 = cmp("2025-26", old ? "new" : "old", altBase), b2 = cmp("2026-27", old ? "new" : "old", altBase);
       var d = a.total - b.total;
+      // Budget day: once static/tax.js holds next year's figures, the same income on them, as a third column. The 2026-27
+      // answer above it, the card and the headline do not change.
+      var X = TB.tax.NEXT, c1 = 0, c2 = 0;
+      if (X) {
+        var NL = TB.tax.limitsFor("next"), nOwn = TB.tax.npsOwn(v.nps1b, v.salary > 0 ? NL.enpsOld * basic : 0.2 * other, v.d80c, null, NL);
+        var nHp = v.home ? -Math.min(v.home, NL.home24b, NL.hpLoss) : 0, nDed = nOwn.c80 + nOwn.b1 + v.d80e + v.hra + Math.min(v.d80d, (senior ? NL.d80Senior : NL.d80) + NL.d80Senior);
+        nDed += Math.min(v.d80g, Math.round(Math.max(0, v.salary - NL.stdOld + other + v.ltcg + v.stcg - nDed - empFor("old") + nHp) * 0.1));
+        var nx = function (r) {
+          return TB.tax.compute({ year: "next", regime: r, salary: v.salary, other: other, age: v.age, ltcg112a: v.ltcg, stcg111a: v.stcg,
+            hp: r === "old" ? nHp : 0, dedOld: nDed + empFor("old"), dedNew: empFor("new") }).total;
+        };
+        c1 = nx(reg); c2 = nx(old ? "new" : "old");
+      }
       var oth = old ? "new" : "old", cheaper = b2.total < b.total ? oth : reg;
 
       // (1) the two years
       var why = d === 0 ? "The slabs, the " + M(TB.tax.stdFor("2026-27")) + " standard deduction (" + M(TB.tax.L.stdOld) + " in the old regime) and the rebate are the same in both years, so this income is taxed alike. What changed is the law and its numbering."
         : d > 0 ? "You pay " + M(d) + " less in 2026-27 on this income." : "You pay " + M(-d) + " more in 2026-27 on this income.";
-      var s1 = "<h3>1. Your tax, same income, both years</h3>" + tbl(["", "2025-26", "2026-27"], [
-        [(old ? "Old" : "New") + " regime (yours)", M(a.total), M(b.total)], [(old ? "New" : "Old") + " regime", M(a2.total), M(b2.total)]]) +
+      var s1 = "<h3>1. Your tax, same income, both years</h3>" + tbl(["", "2025-26", "2026-27"].concat(X ? [X.label] : []), [
+        [(old ? "Old" : "New") + " regime (yours)", M(a.total), M(b.total)].concat(X ? [M(c1)] : []), [(old ? "New" : "Old") + " regime", M(a2.total), M(b2.total)].concat(X ? [M(c2)] : [])]) +
+        (X ? "<p>" + X.note + " On the same income, your regime would cost " + (c1 === b.total ? "the same as" : M(Math.abs(c1 - b.total)) + (c1 < b.total ? " less than" : " more than")) + " in 2026-27" +
+          (c2 < c1 ? ", and the " + (old ? "new" : "old") + " regime " + M(c1 - c2) + " less than that" : "") + ".</p>" : "") +
         "<p>" + why + (b2.total < b.total ? " For 2026-27 the " + oth + " regime would cost " + M(b.total - b2.total) + " less on these figures." : "") + "</p>" +
         (v.d80d > d80dCap ? "<p class=\"small\">80D is counted up to " + M(d80dCap) + " here (self and parents together); your entry was higher.</p>" : "") +
         (d80gCut ? "<p class=\"small\">Donations are counted up to 10% of your adjusted income (" + M(d80g) + "). Some gifts qualify for only half, so check the category with your tax adviser.</p>" : "") +
@@ -118,6 +133,7 @@
       var s5 = "<h3>5. What to do</h3>" + ul(act);
 
       var n = { n2025: a.total, n2026: b.total, diff: d, sections: p.list.length, deadlines: dls.length, cheaper: cheaper === reg ? 0 : 1 };
+      if (X) n.n2027 = c1, n.n2027b = c2;
       p.list.forEach(function (x) { n["s_" + x.slug] = 1; });
       var big = v.showfig ? M(b.total) : p.list.length + (p.list.length === 1 ? " change" : " changes");
       var card = { title: "What changed for me in 2026-27", big: big, sub: v.showfig ? "my tax for 2026-27, same slabs as last year" : "touch my tax return this year. Checked free and private.",
@@ -131,7 +147,7 @@
         html: s1 + s2 + s3 + s4 + s5 + btns,
         hint: "Information, not advice. Section and form names come from this site’s data; check them on the e-filing portal.",
         n: n, card: card,
-        text: "What changed for me in 2026-27: tax " + M(a.total) + " in 2025-26, " + M(b.total) + " in 2026-27; " + p.list.length + " section numbers apply.",
+        text: "What changed for me in 2026-27: tax " + M(a.total) + " in 2025-26, " + M(b.total) + " in 2026-27; " + (X ? M(c1) + " in " + X.label + "; " : "") + p.list.length + " section numbers apply.",
         csv: [["Item", "Old law", "Income-tax Act, 2025"]].concat(p.list.map(function (x) { var s = D.sec[x.slug]; return [s[0], s[1], s[2]]; }))
       };
     },

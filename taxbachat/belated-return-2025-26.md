@@ -1,6 +1,6 @@
 # Belated return for 2025-26
 
-Missed the 2025-26 deadline? The last day for a belated return is 31 December 2026, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 above that (none if you weren’t required to file), plus interest on unpaid tax.
+Missed the 2025-26 deadline? Up to 31 December 2026 you can file a belated return, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 above that (none if you weren’t required to file), plus interest on unpaid tax. From 1 January 2027 only an updated return is left.
 
 - Worth: Depends on your numbers.
 - Deadline: 31 December 2026, the last day for a belated return for 2025-26.

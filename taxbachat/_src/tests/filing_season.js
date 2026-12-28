@@ -9,7 +9,12 @@ const SITE = path.resolve(__dirname, "../..");
 const PAGES = ["", "income-tax-calculator/", "calculators/"];
 // Pages whose 2027-28 rupee figures are not 2027-28 rates: the NSC worked example lists the interest a 2026-27
 // deposit earns in each later year, at the 2026-27 rate locked in.
-const ALLOW = { "nsc-calculator/index.html": /2027-28\s+₹7,700/ };
+// The other three are worked examples of the visitor's own amounts by year (a deduction spread over three years, one
+// allowed in the next year, income a trust sets aside), not rates.
+const ALLOW = { "nsc-calculator/index.html": /2027-28\s+₹7,700/,
+  "accumulate-unspent-ngo-income/index.html": /2027-28\s+₹2,50,000/,
+  "new-employee-deduction-calculator/index.html": /₹2,64,000, in 2026-27, 2027-28/,
+  "tds-not-deducted-expense-disallowance/index.html": /₹1,20,000\s+2027-28/ };
 const WANT = ["2026-27 has ended", "31 July 2027", "31 August 2027", "2027-28 have not been added"];
 
 (async () => {

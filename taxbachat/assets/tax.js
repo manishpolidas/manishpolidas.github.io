@@ -11,7 +11,8 @@
    TB.tax.rebateFor(year), stdFor(year), reliefEnd(year)   new-regime rebate {upto, max}, standard deduction on
                                        salary, and the income where the rebate's marginal relief runs out
    TB.tax.num("15l")                   typed amounts to whole rupees; TB.tax.parse(v, {dec, neg}) keeps decimals or a minus
-   TB.tax.L                            limits for 2026-27 that many tools share */
+   TB.tax.L                            limits for 2026-27 that many tools share
+   TB.tax.NEXT, yearKey(y), limitsFor(y)   the next tax year, once the BUDGET block below is filled (else null) */
 (function () {
   var TB = window.TB;
   var YEAR = "2026-27";
@@ -26,8 +27,30 @@
     "2025-26": { slabs: NEW, std: 75000, rebateUpto: 12e5, rebateMax: 60000 },
     "2026-27": { slabs: NEW, std: 75000, rebateUpto: 12e5, rebateMax: 60000 }
   };
+  // ---- BEGIN budget-day: next year's figures. Fill this ONE block on Budget day (MAINTAINING.md, "Budget day").
+  // status "" and every figure null: next year is offered nowhere. Never put in a figure you have not read in the
+  // Finance Bill or Act. "same" means you read it and it is as in 2026-27. taxjs.next_year() stops the build if the
+  // block is half filled. Rates as fractions (0.05), money in rupees; bands [upper end, rate], last end Infinity.
+  var BUDGET = {
+    year: "2027-28",
+    status: "",            // "" | "proposed" (Finance Bill) | "enacted" (Finance Act, after assent)
+    date: "",              // "YYYY-MM-DD": the day of the Bill, or of the assent
+    source: "",            // the document read, in words
+    url: "",               // its page on a .gov.in site
+    slabs: null,           // new regime: [[end, rate], ...] or "same"
+    std: null,             // new regime: standard deduction on salary
+    rebateUpto: null,      // new regime: taxable income up to which the rebate applies
+    rebateMax: null,       // new regime: the most the rebate can be
+    oldSlabs: null,        // old regime by age: { 0: [[end, rate], ...], 60: [...], 80: [...] } or "same"
+    surcharge: null,       // { "new": [[income over, rate], ...], old: [...], cap: rate on gains and dividends } or "same"
+    cess: null,            // a fraction, or "same"
+    special: null,         // rates that changed, by SPECIAL key: { stcg111a: rate, ... } or "same"
+    limits: null           // limits that changed, by TB.tax.L key (taxjs.NEXT_LIMITS): { c80: rupees, ... } or "same"
+  };
+  // ---- END budget-day
   // The old regime has not changed since 2017-18. The higher exemptions at 60 and 80 are for residents only.
-  function OLD(age, res) {
+  function OLD(age, res, Y) {
+    if (Y && Y.oldSlabs) return Y.oldSlabs[res !== false && age >= 80 ? 80 : res !== false && age >= 60 ? 60 : 0];
     if (res !== false && age >= 80) return [[5e5, 0], [10e5, 0.2], [Infinity, 0.3]];
     return [[res !== false && age >= 60 ? 3e5 : 2.5e5, 0], [5e5, 0.05], [10e5, 0.2], [Infinity, 0.3]];
   }
@@ -46,26 +69,32 @@
   function chosen(y) { if (YEARS[y]) return y; TB.tyc = (TB.tyc || 0) + 1; return TB.year ? TB.year() : YEAR; }
   function baseTax(inc, regime, age, year) {
     var Y = YEARS[chosen(year)];
-    var tax = slabTax(inc, regime === "new" ? Y.slabs : OLD(age));
+    var tax = slabTax(inc, regime === "new" ? Y.slabs : OLD(age, true, Y)), W = Y.lim || LIM;
     if (regime === "new") tax = inc <= Y.rebateUpto ? Math.max(0, tax - Y.rebateMax) : Math.min(tax, inc - Y.rebateUpto);
-    else if (inc <= LIM.rebateOld) tax = Math.max(0, tax - LIM.rebateOldMax);
+    else if (inc <= W.rebateOld) tax = Math.max(0, tax - W.rebateOldMax);
     return tax;
   }
-  function sRate(inc, regime) {
+  function sRate(inc, regime, Y) {
+    if (Y && Y.sur) return Y.sur[regime === "old" ? "old" : "new"].reduce(function (r, x) { return inc > x[0] ? x[1] : r; }, 0);
     if (inc > 5e7 && regime === "old") return 0.37;
     if (inc > 2e7) return 0.25;
     if (inc > 1e7) return 0.15;
     if (inc > 5e6) return 0.1;
     return 0;
   }
+  function sLines(regime, Y) {
+    if (Y && Y.sur) return Y.sur[regime === "old" ? "old" : "new"].map(function (x) { return x[0]; });
+    return regime === "new" ? [5e6, 1e7, 2e7] : [5e6, 1e7, 2e7, 5e7];
+  }
   // Total tax on income taxed at slab rates: surcharge with marginal relief, then 4% cess.
   function total(inc, regime, age, year) {
     inc = Math.max(0, inc);
-    var t = baseTax(inc, regime, age, year) * (1 + sRate(inc, regime));
-    var lines = regime === "new" ? [5e6, 1e7, 2e7] : [5e6, 1e7, 2e7, 5e7];
+    var Y = YEARS[year]; // only a named year can have its own surcharge and cess (the budget-day block)
+    var t = baseTax(inc, regime, age, year) * (1 + sRate(inc, regime, Y));
+    var lines = sLines(regime, Y);
     var th = lines.filter(function (x) { return inc > x; }).pop();
-    if (th) t = Math.min(t, baseTax(th, regime, age, year) * (1 + sRate(th, regime)) + (inc - th));
-    return Math.round(t * 1.04);
+    if (th) t = Math.min(t, baseTax(th, regime, age, year) * (1 + sRate(th, regime, Y)) + (inc - th));
+    return Math.round(t * (1 + ((Y && Y.lim) || LIM).cess));
   }
 
   // Income taxed at special rates, for gains from 23 July 2024. In order: the basic exemption left over
@@ -91,23 +120,50 @@
     rebateOldMax: 12500, enpsNew: 0.14, enpsOld: 0.1, retireCap: 750000, giftFree: 50000, meal: 200, cess: 0.04
   };
   var pos = function (x) { return Math.max(0, +x || 0); };
+  // ---- BEGIN budget-day: the filled block becomes YEARS.next, which only a page that asks for yearKey("2027-28")
+  // gets; TB.tax.YEARS does not list it, so no other page picks up proposed rates by accident.
+  var NEXT = (function (B) {
+    var now = YEARS[YEAR], keep = function (v, w) { return v === "same" ? w : v; };
+    var full = (B.status === "proposed" || B.status === "enacted") && Object.keys(B).every(function (k) { return B[k] != null && B[k] !== ""; });
+    if (!full) return null;
+    var Y = { label: B.year, slabs: keep(B.slabs, now.slabs), std: keep(B.std, now.std), rebateUpto: keep(B.rebateUpto, now.rebateUpto),
+      rebateMax: keep(B.rebateMax, now.rebateMax), oldSlabs: keep(B.oldSlabs, null), sur: keep(B.surcharge, null), sp: keep(B.special, {}) };
+    Y.lim = Object.assign({}, LIM, keep(B.limits, {}), { stdNew: Y.std, rebateNew: Y.rebateUpto, cess: keep(B.cess, LIM.cess) });
+    YEARS.next = Y;
+    var prop = B.status === "proposed", en = function (t) { return '<span lang="en-IN">' + t + "</span>"; };
+    return { year: B.year, status: B.status, label: B.year + (prop ? " (proposed)" : ""),
+      mark: prop ? " " + en("(proposed " + B.year + " rates, not law)") : "",
+      note: en(prop ? "<b>Proposed, not law.</b> These are the Budget’s proposals for tax year " + B.year + ", which starts on 1 April " + B.year.slice(0, 4) +
+        ". Parliament can change them. Your " + YEAR + " tax is not affected. Limits the Budget did not change are as in " + YEAR + "."
+        : "Tax year " + B.year + " starts on 1 April " + B.year.slice(0, 4) + ". These are the enacted rates. Limits that did not change are as in " + YEAR + ".") };
+  })(BUDGET);
+  function yearKey(y) { return NEXT && y === NEXT.year ? "next" : y; }
+  function limitsFor(y) { return (YEARS[y] && YEARS[y].lim) || LIM; }
+  function pc(x) { return Math.round(x * 1e4) / 100 + "%"; }
+  function spRate(s, Y) { return Y.sp && Y.sp[s[0]] != null ? Y.sp[s[0]] : s[1]; }
+  function spLabel(s, Y) {
+    var t = s[5], W = Y.lim;
+    if (Y.sp && Y.sp[s[0]] != null) t = t.replace(/[\d.]+%/, pc(Y.sp[s[0]]));
+    return W && W.ltcgExempt !== EX112A ? t.replace("₹1.25 lakh", "₹" + W.ltcgExempt / 1e5 + " lakh") : t;
+  }
+  // ---- END budget-day
 
   function core(o, rg, Y, age, res, normal, sp) {
-    var ti = normal;
+    var ti = normal, W = Y.lim || LIM;
     SPECIAL.forEach(function (s) { ti += sp[s[0]]; });
-    var slabs = rg === "new" ? Y.slabs : OLD(age, res);
+    var slabs = rg === "new" ? Y.slabs : OLD(age, res, Y);
     var basic = slabs[0][1] === 0 ? slabs[0][0] : 0;
     var slabT = slabTax(normal, slabs);
     var short = res ? Math.max(0, basic - normal) : 0, used = 0, tx = {}, base = {};
     SPECIAL.forEach(function (s) {
       var k = s[0], amt = sp[k];
-      if (k === "ltcg112a") amt = Math.max(0, amt - EX112A);
+      if (k === "ltcg112a") amt = Math.max(0, amt - W.ltcgExempt);
       if (s[3] && short > 0) {
         var u = Math.min(short, amt);
         amt -= u; short -= u; used += u;
       }
       base[k] = amt;
-      tx[k] = amt * s[1];
+      tx[k] = amt * spRate(s, Y);
     });
     var specT = 0;
     SPECIAL.forEach(function (s) { specT += tx[s[0]]; });
@@ -117,29 +173,29 @@
         // Not against tax at special rates. Just above the limit, tax can't exceed the income over it.
         if (ti <= Y.rebateUpto) rebate = Math.min(slabT, Y.rebateMax);
         else if (pre > ti - Y.rebateUpto) rebate = Math.min(slabT, pre - (ti - Y.rebateUpto));
-      } else if (ti <= LIM.rebateOld) {
-        rebate = Math.min(LIM.rebateOldMax, pre - tx.ltcg112a - tx.vda); // not on crypto (VDA) tax
+      } else if (ti <= W.rebateOld) {
+        rebate = Math.min(W.rebateOldMax, pre - tx.ltcg112a - tx.vda); // not on crypto (VDA) tax
       }
     }
     var slabA = Math.max(0, slabT - rebate);
-    var r = sRate(ti, rg);
+    var r = sRate(ti, rg, Y), cap = Y.sur ? Y.sur.cap : 0.15;
     var divPart = normal > 0 ? slabA * Math.min(1, pos(o.div) / normal) : 0;
     var capped = tx.ltcg112idx + tx.stcg111a + tx.ltcg112 + tx.ltcg112a + divPart;
     var full = slabA - divPart + tx.vda + tx.lottery + tx.nr211;
-    var sur = r ? full * r + capped * Math.min(r, 0.15) : 0;
+    var sur = r ? full * r + capped * Math.min(r, cap) : 0;
     return { ti: ti, basic: basic, slabT: slabT, specT: specT, tx: tx, base: base, used: used, rebate: rebate,
-      after: pre - rebate, rate: r, sur: sur };
+      after: pre - rebate, rate: r, sur: sur, cap: cap };
   }
 
   function compute(o) {
     o = o || {};
     var rg = o.regime === "old" ? "old" : "new";
-    var year = chosen(o.year), Y = YEARS[year];
+    var year = chosen(o.year), Y = YEARS[year], W = Y.lim || LIM;
     var age = +o.age || 0, res = o.resident !== false;
     var salary = pos(o.salary);
-    var std = o.std != null ? Math.min(pos(o.std), salary) : Math.min(salary, rg === "new" ? Y.std : LIM.stdOld);
+    var std = o.std != null ? Math.min(pos(o.std), salary) : Math.min(salary, rg === "new" ? Y.std : W.stdOld);
     // A loss from house property comes off other income only in the old regime, up to ₹2 lakh a year.
-    var hp = +o.hp || 0, hpUsed = hp < 0 ? (rg === "old" ? Math.max(hp, -LIM.hpLoss) : 0) : hp;
+    var hp = +o.hp || 0, hpUsed = hp < 0 ? (rg === "old" ? Math.max(hp, -W.hpLoss) : 0) : hp;
     var other = pos(o.other) + pos(o.div);
     var gross = Math.max(0, salary - std + hpUsed + other);
     var dedIn = o["ded" + (rg === "old" ? "Old" : "New")];
@@ -149,7 +205,7 @@
     var c = core(o, rg, Y, age, res, normal, sp);
 
     // Marginal relief: above each surcharge line, tax and surcharge can't rise by more than the income over it.
-    var relief = 0, th = [5e6, 1e7, 2e7, 5e7].filter(function (x) { return c.ti > x && (rg === "old" || x < 5e7); }).pop();
+    var relief = 0, th = sLines(rg, Y).filter(function (x) { return c.ti > x; }).pop();
     if (c.rate && th) {
       var cut = c.ti - th, n2 = normal - Math.min(cut, normal), sp2 = {};
       cut -= normal - n2;
@@ -160,30 +216,30 @@
       var t = core(o, rg, Y, age, res, n2, sp2);
       relief = Math.max(0, c.after + c.sur - (t.after + t.sur + (c.ti - th)));
     }
-    var beforeCess = c.after + c.sur - relief, cess = beforeCess * 0.04, tot = Math.round(beforeCess + cess);
+    var beforeCess = c.after + c.sur - relief, cess = beforeCess * W.cess, tot = Math.round(beforeCess + cess);
 
     var L = [], add = function (label, n) { if (n) L.push([label, Math.round(n)]); };
     add("Salary", salary);
     add("Standard deduction", -std);
-    add(hp < 0 ? "Loss from house property" + (rg === "old" ? ", up to ₹2 lakh" : ": not allowed in the new regime") : "Income from house property", hpUsed);
+    add(hp < 0 ? "Loss from house property" + (rg === "old" ? ", up to ₹" + W.hpLoss / 1e5 + " lakh" : ": not allowed in the new regime") : "Income from house property", hpUsed);
     add("Other income taxed at slab rates", other);
     add("Deductions", -ded);
     L.push(["Income taxed at slab rates", Math.round(normal)]);
-    SPECIAL.forEach(function (s) { add(s[5], sp[s[0]]); });
+    SPECIAL.forEach(function (s) { add(spLabel(s, Y), sp[s[0]]); });
     L.push(["Total income", Math.round(c.ti)]);
     L.push(["Tax at slab rates", Math.round(c.slabT)]);
-    if (sp.ltcg112a) add("Long-term gains on listed shares and equity funds that are tax-free", -Math.min(sp.ltcg112a, EX112A));
+    if (sp.ltcg112a) add("Long-term gains on listed shares and equity funds that are tax-free", -Math.min(sp.ltcg112a, W.ltcgExempt));
     if (c.used) add("Basic exemption left over from slab income, used against gains", -c.used);
     add("Tax at special rates", c.specT);
     add("Rebate", -c.rebate);
-    add("Surcharge" + (c.rate ? ", " + Math.round(c.rate * 100) + "%" + (c.rate > 0.15 && c.specT ? " (15% on gains and dividends)" : "") : ""), c.sur);
+    add("Surcharge" + (c.rate ? ", " + Math.round(c.rate * 100) + "%" + (c.rate > c.cap && c.specT ? " (" + pc(c.cap) + " on gains and dividends)" : "") : ""), c.sur);
     add("Marginal relief on surcharge", -relief);
-    add("Health and education cess, 4%", cess);
+    add("Health and education cess, " + pc(W.cess), cess);
     L.push(["Total tax", tot]);
 
     return {
-      regime: rg, year: year, age: age, resident: res, salary: salary, std: std, hp: hpUsed, other: other, gross: gross,
-      ded: ded, normal: normal, special: sp, exempt112a: Math.min(sp.ltcg112a, EX112A), taxed: c.base, shortfallUsed: c.used,
+      regime: rg, year: Y.label || year, age: age, resident: res, salary: salary, std: std, hp: hpUsed, other: other, gross: gross,
+      ded: ded, normal: normal, special: sp, exempt112a: Math.min(sp.ltcg112a, W.ltcgExempt), taxed: c.base, shortfallUsed: c.used,
       ti: c.ti, basic: c.basic, slabTax: Math.round(c.slabT), specialTax: Math.round(c.specT), specialBy: c.tx,
       rebate: Math.round(c.rebate), surRate: c.rate, surcharge: Math.round(c.sur), relief: Math.round(relief),
       cess: Math.round(cess), total: tot, avg: c.ti > 0 ? tot / c.ti : 0, lines: L
@@ -231,7 +287,7 @@
     return { t: t, tL: tL, tS: tS, avg: avg, squeeze: squeeze, rows: out, credit: Math.min(credit, t.total) };
   }
   function slabsFor(regime, age, res, year) {
-    var s = regime === "old" ? OLD(+age || 0, res) : YEARS[chosen(year)].slabs, prev = 0;
+    var s = regime === "old" ? OLD(+age || 0, res, YEARS[year]) : YEARS[chosen(year)].slabs, prev = 0;
     return s.map(function (x) { var r = { from: prev, to: x[0], rate: x[1] }; prev = x[0]; return r; });
   }
 
@@ -264,8 +320,8 @@
   // portal, ITR-1 help). c80: the other 80C items, before the limit.
   // Returns b1 (80CCD(1B)), ccd1 (80CCD(1) before the ₹1.5 lakh limit), c80 (80C and 80CCD(1) together, within the
   // limit) and ccd1In (the part of ccd1 that fits; the 80C items count first).
-  function npsOwn(own, cap, c80, room1b) {
-    var lim = TB.tax.L, o = Math.max(0, +own || 0), items = Math.max(0, +c80 || 0);
+  function npsOwn(own, cap, c80, room1b, lims) {
+    var lim = lims || TB.tax.L, o = Math.max(0, +own || 0), items = Math.max(0, +c80 || 0);
     var b1 = Math.min(o, room1b == null ? lim.nps1b : Math.max(0, Math.min(lim.nps1b, room1b)));
     var ccd1 = Math.max(0, Math.min(o - b1, +cap || 0));
     var inC = Math.min(lim.c80, items + ccd1);
@@ -288,7 +344,7 @@
   }
 
   TB.tax = {
-    YEAR: YEAR, YEARS: Object.keys(YEARS), total: total, compute: compute, both: both, marginal: marginal, ftc: ftc,
+    YEAR: YEAR, YEARS: Object.keys(YEARS).filter(function (y) { return y !== "next"; }), BUDGET: BUDGET, NEXT: NEXT, yearKey: yearKey, limitsFor: limitsFor, total: total, compute: compute, both: both, marginal: marginal, ftc: ftc,
     slabsFor: slabsFor, npsOwn: npsOwn, rebateFor: function (y) { var Y = YEARS[chosen(y)]; return { upto: Y.rebateUpto, max: Y.rebateMax }; },
     stdFor: function (y) { return YEARS[chosen(y)].std; }, reliefEnd: reliefEnd, num: num, parse: parse, SPECIAL: SPECIAL.map(function (s) { return { key: s[0], rate: s[1], label: s[5] }; }),
     L: LIM // limits for 2026-27 that many tools share (above)

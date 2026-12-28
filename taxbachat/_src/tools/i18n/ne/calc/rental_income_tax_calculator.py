@@ -102,8 +102,8 @@ E = {
     "A loss can’t reduce other income": "घाटाले अन्य आय घटाउन सक्दैन",
     "Rent from a shop or office you own is house property income too, unless you run a business from it yourself.":
         "तपाईंको पसल वा कार्यालयको भाडा पनि घर सम्पत्तिको आय हो, जबसम्म तपाईं आफैँ त्यहाँ व्यवसाय चलाउनुहुन्न।",
-    "To use the old regime a salaried person must file by the due date. A loss can be carried forward only if the return is filed on time.":
-        "पुरानो व्यवस्था लिन जागिरेले अन्तिम मितिसम्म रिटर्न भर्नुपर्छ। रिटर्न समयमै भरिएको भए मात्र घाटा अगाडि सर्छ।",
+    "To use the old regime a salaried person must file by the due date.":
+        "पुरानो व्यवस्था लिन जागिरेले अन्तिम मितिसम्म रिटर्न भर्नुपर्छ।",
     "Co-owners each report their own share, if the deed shows the shares and each paid from their own money.":
         "हरेक सह-मालिकले आफ्नो भाग देखाउँछ, यदि डिडमा भाग लेखिएका छन् र हरेकले आफ्नै पैसाले तिरेका छन् भने।",
     "TDS is tax paid in advance: it is credited against your tax and shows in Form 26AS and your AIS. It is cut on the whole rent, so with co-owners it is split between you.":

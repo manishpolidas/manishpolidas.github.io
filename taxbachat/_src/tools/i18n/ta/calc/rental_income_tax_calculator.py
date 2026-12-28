@@ -99,8 +99,8 @@ E = {
     "A loss can’t reduce other income": 'நஷ்டம் பிற வருமானத்தைக் குறைக்க முடியாது',
     "Rent from a shop or office you own is house property income too, unless you run a business from it yourself.":
         'நீங்கள் சொந்தமாக வைத்திருக்கும் கடை அல்லது அலுவலகத்தின் வாடகையும் வீட்டுச் சொத்து வருமானமே, நீங்களே அதில் வணிகம் நடத்தினால் தவிர.',
-    "To use the old regime a salaried person must file by the due date. A loss can be carried forward only if the return is filed on time.":
-        'பழைய முறையைப் பயன்படுத்த சம்பளதாரர் கடைசி தேதிக்குள் தாக்கல் செய்ய வேண்டும். ரிட்டர்ன் உரிய நேரத்தில் தாக்கல் செய்யப்பட்டால் மட்டுமே நஷ்டத்தைக் கொண்டு செல்ல முடியும்.',
+    "To use the old regime a salaried person must file by the due date.":
+        'பழைய முறையைப் பயன்படுத்த சம்பளதாரர் கடைசி தேதிக்குள் தாக்கல் செய்ய வேண்டும்.',
     "Co-owners each report their own share, if the deed shows the shares and each paid from their own money.":
         'பத்திரத்தில் பங்குகள் குறிப்பிடப்பட்டு, ஒவ்வொருவரும் தன் சொந்தப் பணத்திலிருந்து கட்டியிருந்தால், இணை உரிமையாளர்கள் ஒவ்வொருவரும் தன் பங்கைத் தெரிவிக்கிறார்கள்.',
     "TDS is tax paid in advance: it is credited against your tax and shows in Form 26AS and your AIS. It is cut on the whole rent, so with co-owners it is split between you.":

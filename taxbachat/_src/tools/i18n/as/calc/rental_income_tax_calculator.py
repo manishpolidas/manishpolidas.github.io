@@ -99,8 +99,8 @@ E = {
     "A loss can’t reduce other income": "লোকচানে অন্য আয় কমাব নোৱাৰে",
     "Rent from a shop or office you own is house property income too, unless you run a business from it yourself.":
         "আপোনাৰ নিজৰ দোকান বা কাৰ্যালয়ৰ ভাড়াও ঘৰ-সম্পত্তিৰ আয়, যদিহে আপুনি নিজে তাত ব্যৱসায় নচলায়।",
-    "To use the old regime a salaried person must file by the due date. A loss can be carried forward only if the return is filed on time.":
-        "পুৰণি ব্যৱস্থা ল’বলৈ দৰমহা পোৱা লোকে শেষ তাৰিখৰ ভিতৰত ৰিটাৰ্ণ দাখিল কৰিব লাগিব। ৰিটাৰ্ণ সময়মতে দাখিল কৰিলেহে লোকচান আগবঢ়াই নিব পাৰি।",
+    "To use the old regime a salaried person must file by the due date.":
+        "পুৰণি ব্যৱস্থা ল’বলৈ দৰমহা পোৱা লোকে শেষ তাৰিখৰ ভিতৰত ৰিটাৰ্ণ দাখিল কৰিব লাগিব।",
     "Co-owners each report their own share, if the deed shows the shares and each paid from their own money.":
         "প্ৰতিজন সহ-গৰাকীয়ে নিজৰ অংশ দেখুৱায়, যদি দলিলত অংশ লিখা থাকে আৰু প্ৰত্যেকে নিজৰ ধনেৰে দিছে।",
     "TDS is tax paid in advance: it is credited against your tax and shows in Form 26AS and your AIS. It is cut on the whole rent, so with co-owners it is split between you.":

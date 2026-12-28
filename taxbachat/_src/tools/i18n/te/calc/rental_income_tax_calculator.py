@@ -102,8 +102,8 @@ E = {
     "A loss can’t reduce other income": "నష్టం ఇతర ఆదాయాన్ని తగ్గించలేదు",
     "Rent from a shop or office you own is house property income too, unless you run a business from it yourself.":
         "మీ సొంత షాపు లేదా ఆఫీసు నుంచి అద్దె కూడా ఇంటి ఆస్తి ఆదాయమే, మీరే అక్కడ వ్యాపారం నడపకపోతే.",
-    "To use the old regime a salaried person must file by the due date. A loss can be carried forward only if the return is filed on time.":
-        "పాత విధానం వాడాలంటే జీతగాళ్లు గడువు తేదీలోగా ఫైల్ చేయాలి. రిటర్న్ సమయానికి ఫైల్ చేస్తేనే నష్టాన్ని ముందుకు తీసుకెళ్లవచ్చు.",
+    "To use the old regime a salaried person must file by the due date.":
+        "పాత విధానం వాడాలంటే జీతగాళ్లు గడువు తేదీలోగా ఫైల్ చేయాలి.",
     "Co-owners each report their own share, if the deed shows the shares and each paid from their own money.":
         "డీడ్‌లో వాటాలు ఉండి, ప్రతి ఒక్కరూ సొంత డబ్బుతో కట్టి ఉంటే, సహ-యజమానులు ఎవరి వాటా వారు చూపిస్తారు.",
     "TDS is tax paid in advance: it is credited against your tax and shows in Form 26AS and your AIS. It is cut on the whole rent, so with co-owners it is split between you.":

@@ -102,8 +102,8 @@ E = {
     "A loss can’t reduce other income": "نقصان ٻي آمدني نٿو گهٽائي سگهي",
     "Rent from a shop or office you own is house property income too, unless you run a business from it yourself.":
         "توهان جي ملڪيت واري دڪان يا آفيس جو ڪرايو به گهر جي ملڪيت جي آمدني آهي، جيستائين توهان پاڻ ان مان ڪاروبار نه هلايو.",
-    "To use the old regime a salaried person must file by the due date. A loss can be carried forward only if the return is filed on time.":
-        "پراڻو نظام وٺڻ لاءِ پگهاردار کي آخري تاريخ تائين ريٽرن ڀرڻو پوندو. نقصان رڳو تڏهن اڳتي کڻي سگهجي ٿو جڏهن ريٽرن وقت تي ڀريل هجي.",
+    "To use the old regime a salaried person must file by the due date.":
+        "پراڻو نظام وٺڻ لاءِ پگهاردار کي آخري تاريخ تائين ريٽرن ڀرڻو پوندو.",
     "Co-owners each report their own share, if the deed shows the shares and each paid from their own money.":
         "گڏيل مالڪ هر هڪ پنهنجو حصو ڏيکاري ٿو، جيڪڏهن ڊيڊ ۾ حصا لکيل هجن ۽ هر هڪ پنهنجي پئسن سان ڀريو هجي.",
     "TDS is tax paid in advance: it is credited against your tax and shows in Form 26AS and your AIS. It is cut on the whole rent, so with co-owners it is split between you.":

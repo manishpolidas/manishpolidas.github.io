@@ -449,7 +449,7 @@ Q("home-loan-interest", "deductions", "How much home loan interest can I deduct?
   kw="home loan interest 24b housing", s=["itd"])
 Q("home-loan-principal", "deductions", "Is home loan principal deductible?",
   "Yes, under section 123 (old 80C): the principal in your EMIs, plus stamp duty and registration fees in the year you buy, up to the ₹1.5 lakh 80C limit "
-  "in the old regime. Sell within five years of getting possession and the deductions are added back.",
+  "in the old regime. Sell before five years from the end of the tax year you got possession and the deductions are added back.",
   br=["home-loan-principal-and-stamp-duty"], alt=["home loan principal 80c", "stamp duty deduction"], kw="principal repayment stamp duty", s=["itd"])
 Q("joint-loan", "deductions", "Do both of us get deductions on a joint home loan?",
   "Yes, if both are co-owners and both pay the EMIs: each can claim up to ₹2 lakh of interest and ₹1.5 lakh of principal, "

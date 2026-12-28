@@ -357,7 +357,7 @@ def _home(ui):
                  "₹2 lakh of it off your salary and carries the rest forward for 8 years; the new regime ignores it."),
                 ("Principal and stamp duty", "In the old regime they count for 80C, within the same ₹1.5 lakh as your "
                  "EPF, PPF and insurance. This calculator counts principal only from the year the home is finished, "
-                 "as most tax officers allow; if you sell the home within five years of getting possession, the 80C "
+                 "as most tax officers allow; if you sell the home before five years from the end of the tax year you got possession, the 80C "
                  "you claimed is added back to your income (Schedule XV)."),
                 ("Interest before possession", "Interest paid before the year the home is finished comes off in five "
                  "equal parts from that year. For a home you live in, it shares the ₹2 lakh limit."),

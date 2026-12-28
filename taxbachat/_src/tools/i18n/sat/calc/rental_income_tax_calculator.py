@@ -118,7 +118,7 @@ E = {
     'New regime tax without the house': 'ᱚᱲᱟᱜ ᱵᱟᱹᱱᱩᱜ ᱱᱟᱣᱟ ᱨᱤᱡᱤᱢ ᱴᱮᱠᱥ',
     'A loss can’t reduce other income': 'ᱞᱚᱥ ᱮᱴᱟᱜ ᱟᱨᱡᱟᱣ ᱵᱟᱝ ᱠᱟᱹᱢ ᱫᱟᱨᱮᱟᱜᱼᱟ',
     'Rent from a shop or office you own is house property income too, unless you run a business from it yourself.': 'ᱟᱢᱟᱜ ᱟᱪᱟᱜ ᱫᱳᱠᱟᱱ ᱥᱮ ᱚᱯᱷᱤᱥ ᱨᱮᱭᱟᱜ ᱵᱷᱟᱲᱟ ᱦᱚ ᱚᱲᱟᱜ ᱥᱚᱢᱯᱚᱛᱤ ᱟᱨᱡᱟᱣ ᱠᱟᱱᱟ, ᱟᱢ ᱟᱪᱜᱮ ᱚᱸᱰᱮ ᱵᱮᱯᱟᱨ ᱵᱟᱝ ᱪᱟᱞᱟᱳ ᱠᱷᱟᱱ᱾',
-    'To use the old regime a salaried person must file by the due date. A loss can be carried forward only if the return is filed on time.': 'ᱢᱟᱨᱮ ᱨᱤᱡᱤᱢ ᱵᱮᱵᱷᱟᱨ ᱞᱟᱹᱜᱤᱫ ᱫᱚᱨᱢᱟᱦᱟ ᱦᱚᱲ ᱢᱩᱪᱟᱹᱫ ᱢᱟᱹᱦᱤᱛ ᱦᱟᱵᱤᱪ ᱚᱞ ᱡᱚᱨᱩᱨᱤ᱾ ᱨᱤᱴᱟᱨᱱ ᱚᱠᱛᱮ ᱨᱮ ᱚᱞᱟᱠᱟᱱ ᱠᱷᱟᱱ ᱜᱮᱭᱮ ᱞᱚᱥ ᱥᱟᱢᱟᱝ ᱤᱫᱤ ᱫᱟᱨᱮᱟᱜᱼᱟ᱾',
+    'To use the old regime a salaried person must file by the due date.': 'ᱢᱟᱨᱮ ᱨᱤᱡᱤᱢ ᱵᱮᱵᱷᱟᱨ ᱞᱟᱹᱜᱤᱫ ᱫᱚᱨᱢᱟᱦᱟ ᱦᱚᱲ ᱢᱩᱪᱟᱹᱫ ᱢᱟᱹᱦᱤᱛ ᱦᱟᱵᱤᱪ ᱚᱞ ᱡᱚᱨᱩᱨᱤ᱾',
     'Co-owners each report their own share, if the deed shows the shares and each paid from their own money.': 'ᱥᱚᱝᱜᱮ ᱢᱟᱞᱤᱠ ᱟᱪᱟᱜ ᱟᱪᱟᱜ ᱦᱟᱹᱴᱤᱧ ᱩᱫᱩᱠ ᱮᱟ, ᱰᱤᱰ ᱨᱮ ᱦᱟᱹᱴᱤᱧ ᱚᱞ ᱢᱮᱱᱟᱜ ᱠᱷᱟᱱ ᱟᱨ ᱯᱚᱨᱛᱤ ᱦᱚᱲ ᱟᱪᱟᱜ ᱴᱟᱠᱟ ᱠᱷᱚᱱ ᱮᱢᱟᱠᱟᱱ ᱠᱷᱟᱱ᱾',
     'TDS is tax paid in advance: it is credited against your tax and shows in Form 26AS and your AIS. It is cut on the whole rent, so with co-owners it is split between you.': 'TDS ᱫᱳ ᱞᱟᱦᱟ ᱨᱮ ᱮᱢᱟᱠᱟᱱ ᱴᱮᱠᱥ ᱠᱟᱱᱟ: ᱱᱚᱣᱟ ᱟᱢᱟᱜ ᱴᱮᱠᱥ ᱨᱮ ᱠᱨᱮᱰᱤᱴ ᱦᱩᱭᱩᱜᱼᱟ ᱟᱨ Form 26AS ᱟᱨ ᱟᱢᱟᱜ AIS ᱨᱮ ᱧᱮᱞᱚᱜᱼᱟ᱾ ᱱᱚᱣᱟ ᱡᱚᱛᱚ ᱵᱷᱟᱲᱟ ᱨᱮ ᱠᱟᱴᱟᱣ ᱚᱜᱼᱟ, ᱚᱱᱟ ᱞᱟᱹᱜᱤᱫ ᱥᱚᱝᱜᱮ ᱢᱟᱞᱤᱠ ᱢᱮᱱᱟᱜ ᱠᱷᱟᱱ ᱟᱵᱮᱱ ᱛᱟᱞᱟᱨᱮ ᱦᱟᱛᱤᱧᱚᱜᱼᱟ᱾',
     'Old regime': 'ᱢᱟᱨᱮ ᱨᱤᱡᱤᱢ',

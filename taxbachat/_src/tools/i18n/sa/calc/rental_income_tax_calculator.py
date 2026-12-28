@@ -102,8 +102,8 @@ E = {
     "A loss can’t reduce other income": "हानिः अन्यायं न्यूनीकर्तुं न शक्नोति",
     "Rent from a shop or office you own is house property income too, unless you run a business from it yourself.":
         "भवतः आपणस्य कार्यालयस्य वा भाटकम् अपि गृहसम्पत्त्यायः, यावत् भवान् तत्र स्वयं व्यापारं न चालयति।",
-    "To use the old regime a salaried person must file by the due date. A loss can be carried forward only if the return is filed on time.":
-        "पुरातनव्यवस्थां ग्रहीतुं वेतनभोगिना अन्तिमतिथिपर्यन्तं विवरणपत्रं पूरणीयम्। हानिः तदा एव अग्रे गच्छति यदा विवरणपत्रं समये पूरितम्।",
+    "To use the old regime a salaried person must file by the due date.":
+        "पुरातनव्यवस्थां ग्रहीतुं वेतनभोगिना अन्तिमतिथिपर्यन्तं विवरणपत्रं पूरणीयम्।",
     "Co-owners each report their own share, if the deed shows the shares and each paid from their own money.":
         "प्रत्येकः सहस्वामी स्वभागं दर्शयति, यदि पत्रे (deed) भागाः लिखिताः प्रत्येकः च स्वधनेन दत्तवान्।",
     "TDS is tax paid in advance: it is credited against your tax and shows in Form 26AS and your AIS. It is cut on the whole rent, so with co-owners it is split between you.":

@@ -99,8 +99,8 @@ E = {
     "A loss can’t reduce other income": "നഷ്ടത്തിന് മറ്റ് വരുമാനം കുറയ്ക്കാനാവില്ല",
     "Rent from a shop or office you own is house property income too, unless you run a business from it yourself.":
         "നിങ്ങൾ സ്വന്തമായുള്ള കടയിൽ നിന്നോ ഓഫീസിൽ നിന്നോ ഉള്ള വാടകയും വീട്ടുവസ്തു വരുമാനമാണ്, നിങ്ങൾ തന്നെ അവിടെ ബിസിനസ് നടത്തുന്നില്ലെങ്കിൽ.",
-    "To use the old regime a salaried person must file by the due date. A loss can be carried forward only if the return is filed on time.":
-        "പഴയ രീതി ഉപയോഗിക്കാൻ ശമ്പളക്കാർ അവസാന തീയതിക്കകം ഫയൽ ചെയ്യണം. റിട്ടേൺ സമയത്ത് ഫയൽ ചെയ്താൽ മാത്രമേ നഷ്ടം മുന്നോട്ട് കൊണ്ടുപോകാനാകൂ.",
+    "To use the old regime a salaried person must file by the due date.":
+        "പഴയ രീതി ഉപയോഗിക്കാൻ ശമ്പളക്കാർ അവസാന തീയതിക്കകം ഫയൽ ചെയ്യണം.",
     "Co-owners each report their own share, if the deed shows the shares and each paid from their own money.":
         "ഡീഡിൽ വിഹിതങ്ങൾ കാണിക്കുകയും ഓരോരുത്തരും സ്വന്തം പണത്തിൽ നിന്ന് അടയ്ക്കുകയും ചെയ്തിട്ടുണ്ടെങ്കിൽ സഹ ഉടമകൾ ഓരോരുത്തരും സ്വന്തം വിഹിതം കാണിക്കും.",
     "TDS is tax paid in advance: it is credited against your tax and shows in Form 26AS and your AIS. It is cut on the whole rent, so with co-owners it is split between you.":

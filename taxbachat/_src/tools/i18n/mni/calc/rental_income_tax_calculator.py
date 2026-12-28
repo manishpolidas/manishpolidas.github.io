@@ -102,8 +102,8 @@ E = {
     "A loss can’t reduce other income": "ꯃꯡꯕꯅ ꯑꯇꯣꯞꯄ ꯏꯟꯀꯝ ꯍꯟꯊꯍꯟꯕ ꯉꯝꯗꯦ",
     "Rent from a shop or office you own is house property income too, unless you run a business from it yourself.":
         "ꯅꯍꯥꯛꯀꯤ ꯃꯁꯥꯒꯤ ꯗꯨꯀꯥꯟ ꯅꯠꯇ꯭ꯔꯒ ꯑꯣꯐꯤꯁꯒꯤ ꯚꯥꯔꯥꯁꯨ ꯌꯨꯝ ꯄ꯭ꯔꯣꯄꯔꯇꯤꯒꯤ ꯏꯟꯀꯝꯅꯤ, ꯃꯗꯨꯗꯒꯤ ꯅꯍꯥꯛ ꯃꯁꯥꯅ ꯕꯤꯖꯤꯅꯦꯁ ꯇꯧꯗꯔꯕꯗꯤ꯫",
-    "To use the old regime a salaried person must file by the due date. A loss can be carried forward only if the return is filed on time.":
-        "ꯑꯔꯤꯕ ꯔꯦꯖꯤꯝ ꯁꯤꯖꯤꯟꯅꯅꯕ ꯁꯦꯂꯥꯔꯤ ꯐꯡꯕ ꯃꯤꯅ ꯑꯀꯣꯟꯕ ꯇꯔꯤꯛ ꯐꯥꯎꯕ ꯐꯥꯏꯜ ꯇꯧꯒꯗꯕꯅꯤ꯫ ꯔꯤꯇꯔꯟ ꯃꯇꯝꯗ ꯐꯥꯏꯜ ꯇꯧꯈꯔꯕꯗꯤ ꯈꯛ ꯃꯡꯕ ꯃꯃꯡꯗ ꯄꯨꯊꯣꯛꯄ ꯌꯥꯏ꯫",
+    "To use the old regime a salaried person must file by the due date.":
+        "ꯑꯔꯤꯕ ꯔꯦꯖꯤꯝ ꯁꯤꯖꯤꯟꯅꯅꯕ ꯁꯦꯂꯥꯔꯤ ꯐꯡꯕ ꯃꯤꯅ ꯑꯀꯣꯟꯕ ꯇꯔꯤꯛ ꯐꯥꯎꯕ ꯐꯥꯏꯜ ꯇꯧꯒꯗꯕꯅꯤ꯫",
     "Co-owners each report their own share, if the deed shows the shares and each paid from their own money.":
         "ꯗꯤꯠꯇ ꯁꯔꯨꯛꯁꯤꯡ ꯏꯈꯔꯕꯗꯤ ꯑꯗꯨꯒ ꯃꯤ ꯈꯨꯗꯤꯡꯃꯛꯅ ꯃꯁꯥꯒꯤ ꯁꯦꯜꯅ ꯄꯤꯈꯔꯕꯗꯤ ꯀꯣ-ꯑꯣꯅꯔ ꯈꯨꯗꯤꯡꯃꯛꯅ ꯃꯁꯥꯒꯤ ꯁꯔꯨꯛ ꯎꯠꯂꯤ꯫",
     "TDS is tax paid in advance: it is credited against your tax and shows in Form 26AS and your AIS. It is cut on the whole rent, so with co-owners it is split between you.":

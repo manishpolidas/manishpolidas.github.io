@@ -99,8 +99,8 @@ E = {
     "A loss can’t reduce other income": "ನಷ್ಟ ಇತರ ಆದಾಯವನ್ನು ಕಡಿಮೆ ಮಾಡಲಾಗದು",
     "Rent from a shop or office you own is house property income too, unless you run a business from it yourself.":
         "ನಿಮ್ಮ ಸ್ವಂತ ಅಂಗಡಿ ಅಥವಾ ಕಚೇರಿಯ ಬಾಡಿಗೆಯೂ ಮನೆ ಆಸ್ತಿಯ ಆದಾಯವೇ, ನೀವೇ ಅಲ್ಲಿಂದ ವ್ಯಾಪಾರ ನಡೆಸದಿದ್ದರೆ.",
-    "To use the old regime a salaried person must file by the due date. A loss can be carried forward only if the return is filed on time.":
-        "ಹಳೆಯ ಪದ್ಧತಿ ಬಳಸಲು ಸಂಬಳದಾರರು ಕೊನೆಯ ದಿನಾಂಕದೊಳಗೆ ಸಲ್ಲಿಸಬೇಕು. ರಿಟರ್ನ್ ಸಮಯಕ್ಕೆ ಸಲ್ಲಿಸಿದರೆ ಮಾತ್ರ ನಷ್ಟವನ್ನು ಮುಂದಕ್ಕೆ ಒಯ್ಯಬಹುದು.",
+    "To use the old regime a salaried person must file by the due date.":
+        "ಹಳೆಯ ಪದ್ಧತಿ ಬಳಸಲು ಸಂಬಳದಾರರು ಕೊನೆಯ ದಿನಾಂಕದೊಳಗೆ ಸಲ್ಲಿಸಬೇಕು.",
     "Co-owners each report their own share, if the deed shows the shares and each paid from their own money.":
         "ಪತ್ರದಲ್ಲಿ ಪಾಲುಗಳು ಇದ್ದು ಪ್ರತಿಯೊಬ್ಬರೂ ತಮ್ಮ ಹಣದಿಂದ ಕಟ್ಟಿದ್ದರೆ, ಸಹ-ಮಾಲೀಕರು ತಮ್ಮ ತಮ್ಮ ಪಾಲನ್ನು ತೋರಿಸುತ್ತಾರೆ.",
     "TDS is tax paid in advance: it is credited against your tax and shows in Form 26AS and your AIS. It is cut on the whole rent, so with co-owners it is split between you.":

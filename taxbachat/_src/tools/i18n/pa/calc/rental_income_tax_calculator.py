@@ -102,8 +102,8 @@ E = {
     "A loss can’t reduce other income": "ਘਾਟਾ ਹੋਰ ਆਮਦਨ ਨਹੀਂ ਘਟਾ ਸਕਦਾ",
     "Rent from a shop or office you own is house property income too, unless you run a business from it yourself.":
         "ਤੁਹਾਡੀ ਦੁਕਾਨ ਜਾਂ ਦਫ਼ਤਰ ਦਾ ਕਿਰਾਇਆ ਵੀ ਮਕਾਨ ਦੀ ਜਾਇਦਾਦ ਦੀ ਆਮਦਨ ਹੈ, ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਉੱਥੇ ਖ਼ੁਦ ਕਾਰੋਬਾਰ ਨਾ ਚਲਾਓ।",
-    "To use the old regime a salaried person must file by the due date. A loss can be carried forward only if the return is filed on time.":
-        "ਪੁਰਾਣੀ ਪ੍ਰਣਾਲੀ ਲੈਣ ਲਈ ਤਨਖਾਹਦਾਰ ਨੂੰ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਤੱਕ ਰਿਟਰਨ ਭਰਨੀ ਪਵੇਗੀ। ਘਾਟਾ ਤਾਂ ਹੀ ਅੱਗੇ ਜਾਂਦਾ ਹੈ ਜਦੋਂ ਰਿਟਰਨ ਸਮੇਂ ਸਿਰ ਭਰੀ ਹੋਵੇ।",
+    "To use the old regime a salaried person must file by the due date.":
+        "ਪੁਰਾਣੀ ਪ੍ਰਣਾਲੀ ਲੈਣ ਲਈ ਤਨਖਾਹਦਾਰ ਨੂੰ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਤੱਕ ਰਿਟਰਨ ਭਰਨੀ ਪਵੇਗੀ।",
     "Co-owners each report their own share, if the deed shows the shares and each paid from their own money.":
         "ਹਰ ਸਹਿ-ਮਾਲਕ ਆਪਣਾ ਹਿੱਸਾ ਵਿਖਾਉਂਦਾ ਹੈ, ਜੇ ਡੀਡ ਵਿੱਚ ਹਿੱਸੇ ਲਿਖੇ ਹੋਣ ਅਤੇ ਹਰ ਇੱਕ ਨੇ ਆਪਣੇ ਪੈਸੇ ਨਾਲ ਭਰਿਆ ਹੋਵੇ।",
     "TDS is tax paid in advance: it is credited against your tax and shows in Form 26AS and your AIS. It is cut on the whole rent, so with co-owners it is split between you.":

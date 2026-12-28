@@ -102,8 +102,8 @@ E = {
     "A loss can’t reduce other income": "तोटा इतर उत्पन्न कमी करू शकत नाही",
     "Rent from a shop or office you own is house property income too, unless you run a business from it yourself.":
         "तुमच्या दुकानाचे किंवा कार्यालयाचे भाडेही घरमालमत्तेचे उत्पन्न आहे, जोपर्यंत तुम्ही तिथे स्वतः व्यवसाय करत नाही.",
-    "To use the old regime a salaried person must file by the due date. A loss can be carried forward only if the return is filed on time.":
-        "जुनी करप्रणाली घेण्यासाठी पगारदाराने शेवटच्या तारखेपर्यंत रिटर्न भरले पाहिजे. रिटर्न वेळेवर भरले असेल तरच तोटा पुढे जातो.",
+    "To use the old regime a salaried person must file by the due date.":
+        "जुनी करप्रणाली घेण्यासाठी पगारदाराने शेवटच्या तारखेपर्यंत रिटर्न भरले पाहिजे.",
     "Co-owners each report their own share, if the deed shows the shares and each paid from their own money.":
         "प्रत्येक सह-मालक आपला वाटा दाखवतो, जर करारपत्रात (deed) वाटे लिहिलेले असतील आणि प्रत्येकाने स्वतःच्या पैशांतून भरले असेल.",
     "TDS is tax paid in advance: it is credited against your tax and shows in Form 26AS and your AIS. It is cut on the whole rent, so with co-owners it is split between you.":

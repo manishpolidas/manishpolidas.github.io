@@ -102,8 +102,8 @@ E = {
     "A loss can’t reduce other income": "लोकसानआ गुबुन आय खमायनो हाया",
     "Rent from a shop or office you own is house property income too, unless you run a business from it yourself.":
         "नोंथांनि दकान एबा अफिसनि भाराबो ननि सम्पत्तिनि आय, नोंथां बेयाव गावनो बेपार खालामाखै सिम।",
-    "To use the old regime a salaried person must file by the due date. A loss can be carried forward only if the return is filed on time.":
-        "गोजाम बेबस्था लानो दरमाहा मोनग्राया जोबथा तारिख सिम रिटार्न फाइल खालामनांगोन। रिटार्न समाव फाइल खालामब्लाल' लोकसानआ सिगांथिं थांगोन।",
+    "To use the old regime a salaried person must file by the due date.":
+        "गोजाम बेबस्था लानो दरमाहा मोनग्राया जोबथा तारिख सिम रिटार्न फाइल खालामनांगोन।",
     "Co-owners each report their own share, if the deed shows the shares and each paid from their own money.":
         "लोगो गिरि फ्रोमबोआ गावनि बाहागो दिन्थियो, डिडाव बाहागो लिरनाय थाब्ला आरो सासे सासे गावनि रांजों होदोंब्ला।",
     "TDS is tax paid in advance: it is credited against your tax and shows in Form 26AS and your AIS. It is cut on the whole rent, so with co-owners it is split between you.":

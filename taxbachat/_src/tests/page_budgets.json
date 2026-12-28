@@ -492,8 +492,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/epf-withdrawal-tax-calculator/": {
-   "raw": 890880,
-   "gz": 210944,
+   "raw": 897024,
+   "gz": 212992,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/esop-tax-deferral-at-startups/": {
@@ -892,7 +892,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/reinvestment-deadline-tracker/": {
-   "raw": 902144,
+   "raw": 903168,
    "gz": 214016,
    "why": "round-64 reinvestment-deadline-tracker: like every Hindi calculator, it loads the Hindi common table (assets/i18n/hi.js, about 545 KB) as well as its own chunk"
   },

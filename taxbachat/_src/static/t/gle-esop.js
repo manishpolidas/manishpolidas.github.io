@@ -4,7 +4,29 @@
 (function () {
   var T = TB.T, G = TB.gle, M = G.M, pos = G.pos;
 
+  // ---- BEGIN round-96 F22: one timeline for options, RSUs, foreign shares and Schedule FA. No sums here: x holds what calc found.
+  function line(stage, x) {
+    var here = { grant: 0, rsu: 1, held: 3, sold: 4 }[stage], rsu = stage === "rsu", fo = rsu || x.fo;
+    var L = [["Given to you", "No tax."],
+      ["Vested (yours to take)", rsu ? "Taxed as salary that day, on the full value of the shares." : "Options: no tax yet."],
+      rsu ? null : ["You use the option", x.ex || "Taxed as salary: the share’s value that day, less what you pay."],
+      ["You keep the shares", "No tax just for keeping them; dividends are taxed." + (x.lt || "") + (fo ? (rsu ? " Shares of a foreign company" : " Foreign shares") +
+        " go in Schedule FA of your return for every calendar year you held them, if you are ordinarily resident in India." : "")],
+      ["You sell", x.sale || "Only the rise since " + (rsu ? "vesting" : "you used the option") + " is taxed, as a capital gain."]];
+    return '<h3 class="gle-h">Your shares, step by step</h3><ol class="gle-tl">' + L.map(function (s, i) {
+      return s ? "<li><b>" + s[0] + (i === here && !(rsu && i === 1) ? " (you are here)" : "") + ".</b> " + s[1] + "</li>" : "";
+    }).join("") + "</ol>";
+  }
+  function go(a) {
+    return '<div class="nx"><p><b>Next steps</b></p><ul>' + a.map(function (x) { return '<li><a href="../' + x[0] + '/">' + x[1] + "</a></li>"; }).join("") + "</ul></div>";
+  }
+  // ---- END round-96 F22
+
   TB.tool({
+    render: function (r, v) {   // round-96 F22
+      G.only(v.stage, { sold: ["sp"] });
+      document.getElementById("ge-fo").hidden = v.list !== "fo";
+    },
     // ---- BEGIN round-71 K7: calendar file for the deferred startup ESOP tax date (section 289(3), old 156(2))
     init: function (ctx) {
       document.addEventListener("click", function (e) {
@@ -15,6 +37,14 @@
     // ---- END round-71 K7
     calc: function (v) {
       var n = pos(v.shares), ex = pos(v.exp), fmv = pos(v.fmv);
+      // ---- BEGIN round-96 F22: answers that need no figures
+      var stage = v.stage || "held";
+      if (stage === "rsu") return { verdict: "RSUs are taxed as salary on the day they <em>vest</em>", sub: "Nothing is due before that. When you sell, only the rise after vesting is taxed. The RSU tax calculator works out both.",
+        html: line("rsu", {}), n: { stage: 1 }, share: "RSUs are taxed as salary on the day they vest.",
+        next: go([["rsu-tax-calculator", "Work out the tax on your RSUs"], ["foreign-shares-tax-calculator", "Tax when you sell foreign shares"], ["schedule-fa-helper", "List foreign shares in Schedule FA"]]) };
+      if (stage === "grant" && (!n || !fmv)) return { verdict: "<em>No tax yet</em> on your options", sub: "Being given options is not taxed, and nor is vesting. Tax starts when you use them to get shares. Fill in the boxes to see that tax.",
+        html: line("grant", { fo: v.list === "fo" }), n: { stage: 0 }, share: "No tax yet on my stock options." };
+      // ---- END round-96 F22
       if (!n || !fmv) return { empty: true, emptySub: "Enter how many options you exercised and the fair market value of a share on the day you exercised." };
       var exd = G.date(v.exd), perq = Math.max(0, (fmv - ex) * n);
       var b = G.base(v), fyEx = exd ? G.fy(G.iso(exd)) : "2026-27";
@@ -88,6 +118,14 @@
       var sub = perq ? (defer ? "The " + M(tEx) + " on the " + M(perq) + " perquisite can wait" + (dueIso ? " until about " + G.words(dueIso) : " until a trigger") + "; your employer deducts nothing at exercise. " :
         "Your employer deducts about " + M(tEx) + " as TDS on the " + M(perq) + " perquisite when you exercise. ") : "No perquisite: the shares were worth no more than you paid. ";
       if (sp) sub += "The sale adds " + M(taxSale) + (lt ? " (long-term)." : " (short-term).");
+      // ---- BEGIN round-96 F22
+      if (stage === "grant") sub = "Nothing is due until you use the options. This is the tax if you use them at this value. " + sub;
+      if (stage === "sold" && !sp) sub += " Enter the sale price and both dates to add the tax on the sale.";
+      var steps = line(stage === "held" && sp ? "sold" : stage, { fo: kind === "fo",
+        ex: perq ? "Taxed as salary: about " + M(tEx) + (defer ? ", which can wait" + (dueIso ? " until about " + G.words(dueIso) : "") : "") + "." : "No tax: the shares were worth no more than you paid.",
+        lt: exd ? " From " + G.words(G.iso(G.ltFrom(exd, months))) + " a gain is long-term." : "",
+        sale: sp ? (gain > 0 ? "A gain of " + M(gain) + ", taxed at about " + M(taxSale) + "." : "No gain, so no tax on the sale.") : "" });
+      // ---- END round-96 F22
       var notes = ["The perquisite is salary in the year you exercise, even if you keep the shares. Use the fair market value your employer reports on the exercise date: for shares listed in India, the average of the day’s opening and closing prices; for others, a merchant banker’s valuation.",
         "The sale year is taken to have the same other income as you entered. A gain and a perquisite in the same year would be taxed together, which can cost more.",
         "Exercise price and fees you paid are not extra deductions: the perquisite is already the value less what you paid."];
@@ -103,7 +141,7 @@
         ', with a reminder a week and a day before. It is made in this browser.</small></p>' : "";
       // ---- END round-71 K7
       return {
-        verdict: verdict, sub: sub, cmp: cmp, hint: hintSale, html: calHtml, ics: ics,
+        verdict: verdict, sub: sub, cmp: cmp, hint: hintSale, html: calHtml + steps, ics: ics,
         rows: [["Perquisite at exercise", perq], ["Tax at exercise", tEx], sp ? ["Capital gain at sale", gain] : null, sp ? ["Tax at sale", taxSale] : null, ["Total tax", total]],
         work: work.concat(saleLines, [["Total tax across both steps", "", total]]),
         notes: notes, n: Object.assign(res.n, { mr: Math.round(mr * 1000) / 1000, deferred: defer && perq ? 1 : 0, due: dueIso ? +dueIso.replace(/-/g, "") : 0 }),

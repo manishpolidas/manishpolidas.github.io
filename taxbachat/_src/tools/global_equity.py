@@ -5,7 +5,8 @@ VERIFIED = "2026-12-09"
 
 CSS = (".gle-h{font-weight:600;font-size:15px;margin:20px 0 6px}"
        ".gle-cal{margin:12px 0 0}.gle-cal small{display:block;color:var(--muted);margin-top:6px}"
-       ".gle-note{color:var(--muted);font-size:14px}")
+       ".gle-note{color:var(--muted);font-size:14px}"
+       ".gle-tl{margin:0;padding-inline-start:20px}.gle-tl li{margin:0 0 8px}")
 
 S_ACT = ("Income-tax Act, 2025 on India Code", "https://www.indiacode.nic.in/")
 S_TCS = ("TaxGuru: TCS rate chart for tax year 2026-27 under the Income-tax Act, 2025 (section 394(1): LRS 2% for education "
@@ -31,6 +32,25 @@ S_ESOP2 = ("TaxGuru: TDS on ESOP perquisite by eligible start-ups (deferral to t
 S_LRS = ("Reserve Bank of India: Liberalised Remittance Scheme", "https://www.rbi.org.in/")
 
 
+# round-96 F40, F22: one easy question first, then only the boxes that apply. .ge-if holds what an answer shows ("a|b");
+# gle-core.js G.only shows it for that answer, or when a box in it already holds a figure (a link, a saved visit).
+def _when(cond, inner, attr=""):
+    return f'<div class="ge-if" data-if="{cond}"{attr}>{inner}</div>'
+
+
+def _you_fold(ui):
+    """The same boxes as _you, folded: a flat 30% needs them only for surcharge, gifts and staking."""
+    fld, seg = ui.fld, ui.seg
+    return ui.opt("Your other income",
+                  "<p>Used to find the tax rate your gains meet. You are taken to be resident in India.</p>"
+                  + fld("salary", "Gross salary", "For the year, before the standard deduction. Blank if none", "15,00,000", p="salary")
+                  + fld("other", "Other income", "Interest, rent after its 30% deduction, business profit")
+                  + seg("regime", "Your regime", [("new", "New"), ("old", "Old")], p="regime")
+                  + fld("age", "Your age on 31 March 2027", "60 and 80 change the old regime only", "30", p="age")
+                  + fld("ded", "Deductions in the old regime", "80C, 80D and the rest (now sections 123 to 154). Ignored in the new regime"),
+                  "Optional")
+
+
 def _you(ui, note=""):
     fld, seg = ui.fld, ui.seg
     return ui.fs("Your other income",
@@ -46,38 +66,58 @@ def tools(ui):
     E, fld, seg, sel, chk, tool, brk = ui.E, ui.fld, ui.seg, ui.sel, ui.chk, ui.tool, ui.brk
 
     # ------------------------------------------------------------------ crypto
+    # The question is English only: other languages keep every box in view, as before (gle-crypto.js).
+    crypto_ask = (
+        '<div id="ge-ask" lang="en-IN">'
+        + ui.seg("did", "What happened to your crypto this year?",
+                 [("sold", "I sold it"), ("swap", "I swapped it"), ("gift", "I got it as a gift"), ("earn", "I earned it")],
+                 "More than one? Pick each in turn. Everything you fill in is counted")
+        + _when("sold", f"<p class=\"small\">Was 1% TDS cut? {ui.tool('crypto-tds-credit-reconciler', 'Match it with your trades')}. "
+                f"See {ui.tool('crypto-platform-reporting-preview', 'what your exchange reports about you')}.</p>")
+        + _when("swap", "<p class=\"small\">A swap counts as selling the old coin. In “Sold for”, put the rupee value of the new coin that day. "
+                f"{ui.tool('crypto-gift-and-swap-checker', 'Find the cost of the new coin')}.</p>")
+        + _when("gift", "<p class=\"small\">A gift from a relative is not taxed. "
+                f"{ui.tool('crypto-gift-and-swap-checker', 'Who counts as a relative, and wedding gifts')}.</p>")
+        + _when("earn", "<p class=\"small\">Staking, mining or airdrops: use the rupee value on the day you got each one.</p>")
+        + "</div>")
     crypto_form = (
-        ui.rep("trades", "Your sales",
-               fld("asset_{i}", "Asset", "Bitcoin, an NFT or a token. Only for your own reference", "Bitcoin", kind="text")
-               + fld("buy_{i}", "Bought for", "What you paid for what you sold")
-               + fld("sell_{i}", "Sold for", "What you got, before the fee")
-               + fld("bfee_{i}", "Fee when buying", "Counts as part of the cost")
-               + fld("sfee_{i}", "Fee when selling", "Not deductible: shown so you can see it is left out"),
-               label="Sale", add="Add a sale", most=40,
-               note="One row for each asset you sold or swapped for another coin.")
-        + ui.opt("Staking, mining, airdrops and gifts",
-                 fld("stake", "Staking, mining and airdrop income", "The value in rupees on the day you got each reward, added up")
-                 + fld("gifts", "Gifts of crypto from people who are not relatives", "The value on the day, added up. Gifts from relatives are not taxed"),
-                 "Only if you have them")
-        + ui.opt("TDS already deducted",
-                 sel("thr", "TDS limit that applies to you", [("50000", "₹50,000 a year (most people)"), ("10000", "₹10,000 a year")],
-                     "₹50,000 for individuals and HUFs without business income, or with business turnover up to ₹1 crore (profession ₹50 lakh); ₹10,000 for others")
-                 + fld("tds", "TDS shown in Form 26AS or your AIS", "Blank: 1% of your sales is estimated"),
-                 "Optional")
-        + _you(ui))
+        crypto_ask
+        + _when("sold|swap", ui.rep(
+            "trades", "Your sales",
+            fld("buy_{i}", "Bought for", "What you paid for what you sold")
+            + fld("sell_{i}", "Sold for", "What you got, before the fee")
+            + ui.opt("More detail",
+                     fld("asset_{i}", "Asset", "Bitcoin, an NFT or a token. Only for your own reference", "Bitcoin", kind="text")
+                     + fld("bfee_{i}", "Fee when buying", "Counts as part of the cost")
+                     + fld("sfee_{i}", "Fee when selling", "Not deductible: shown so you can see it is left out"), "Optional"),
+            label="Sale", add="Add a sale", most=40,
+            note="One row for each asset you sold or swapped for another coin."))
+        + _when("gift|earn", ui.opt(
+            "Staking, mining, airdrops and gifts",
+            _when("earn", fld("stake", "Staking, mining and airdrop income", "The value in rupees on the day you got each reward, added up"))
+            + _when("gift", fld("gifts", "Gifts of crypto from people who are not relatives", "The value on the day, added up. Gifts from relatives are not taxed")),
+            "Only if you have them"))
+        + _when("sold|swap", ui.opt(
+            "TDS already deducted",
+            sel("thr", "TDS limit that applies to you", [("50000", "₹50,000 a year (most people)"), ("10000", "₹10,000 a year")],
+                "₹50,000 for individuals and HUFs without business income, or with business turnover up to ₹1 crore (profession ₹50 lakh); ₹10,000 for others")
+            + fld("tds", "TDS shown in Form 26AS or your AIS", "Blank: 1% of your sales is estimated"),
+            "Optional"))
+        + _you_fold(ui))
     crypto = dict(
         slug="crypto-tax-calculator",
         next=[("advance-tax-calculator", "Advance tax on the gain"), ("crypto-tds-credit-reconciler", "Does the 1% TDS credit match your trades?", "en"),  # round-77 crypto-tds-credit-reconciler
-              ("which-itr-form", "Which ITR form to file")],
+              ("which-itr-form", "Which ITR form to file"),
+              ("crypto-gift-and-swap-checker", "Swaps and gifts, one by one", "en"),  # round-96 F40
+              ("crypto-platform-reporting-preview", "What your exchange reports", "en")],
         group="invest", order=70, who=["inv"],
         name="Crypto tax calculator",
         blurb="30% on every crypto gain with no deduction but the cost, no set-off of losses, the 1% TDS as a credit, and staking and gifts.",
         keywords=["crypto", "bitcoin", "vda", "virtual digital asset", "nft", "194s", "115bbh", "staking", "airdrop", "mining", "schedule vda",
                   "ethereum", "usdt"],
         h1="Crypto tax calculator",
-        lede="Gains on crypto and other virtual digital assets are taxed at a flat 30%, with only the cost of buying deducted. "
-             "A loss on one coin can’t be set off against a gain on another, or against anything else. Put in your sales to see the tax, "
-             "the loss you can’t use and the TDS you get credit for.",
+        lede="Sold, swapped or got crypto? Each gain is taxed at a flat 30%, and a loss can’t reduce it. "
+             "Answer one question, then fill only the boxes that apply.",
         form=crypto_form, script="t/gle-crypto.js", scripts=["t/gle-core.js"], css=CSS,
         empty="Add your crypto sales to see the tax.",
         example={"buy_1": "100000", "sell_1": "150000", "buy_2": "200000", "sell_2": "150000", "salary": "1500000"},
@@ -116,47 +156,66 @@ def tools(ui):
                 ("Can I carry a crypto loss forward?", "No. It can’t be set off against anything and can’t be carried forward."),
                 ("Is the ₹50,000 TDS limit an exemption?", "No. It is only the level above which the exchange starts deducting 1%. The 30% applies from the first rupee of gain."),
                 ("Does it matter how long I held it?", "No. Crypto is taxed at 30% whether you held it for a day or ten years."),
-                ("What about the new Act’s section numbers?", "The Income-tax Act, 2025 carries the rule forward; TDS is in section 393(1) of the new Act. "
-                 "The section for the 30% rate should be checked in the Act’s text; this page names the old number, 115BBH."),
+                ("What about the new Act’s section numbers?", "The Income-tax Act, 2025 carries the rule forward: the 30% rate is in section 194(1), Table serial number 4 (old 115BBH), "
+                 "and TDS is in section 393(1) (old 194S)."),
             ])),
         ],
-        sources=[S_VDA, S_115, S_194S, S_SCHVDA, S_ACT], verified=VERIFIED)
+        sources=[S_VDA, S_115, S_194S, S_SCHVDA, S_ACT], verified="2026-12-28")
 
     # ------------------------------------------------------------------ ESOP
     esop_form = (
-        ui.fs("Your options",
-              fld("shares", "Shares you exercised", "Number of options turned into shares", "1,000")
-              + fld("exp", "Exercise price a share", "What you paid for each share", "100", dec=True)
-              + fld("fmv", "Fair market value a share on the exercise date", "From your employer’s exercise statement", "500", dec=True)
-              + ui.date("exd", "Exercise date", "Decides the tax year and the holding period")
-              + sel("list", "The shares are", [("un", "Unlisted"), ("in", "Listed in India"), ("fo", "Listed abroad")],
-                    "Unlisted and foreign shares are long-term after 24 months, listed Indian shares after 12", pick="un")
-              + chk("startup", "My employer is an eligible startup", "Holds the Inter-Ministerial Board certificate under 80-IAC, so tax at exercise can be deferred"))
-        + ui.opt("Deferral at an eligible startup",
-                 ui.date("leave", "The day you leave the company", "If you know it. Leaving starts the 14 days. The deferral also ends 60 months after the end of the tax year of exercise (section 289(3) of the 2025 Act), the same date as the old 48 months from the end of the assessment year"),
-                 "Only if the startup box is ticked")
-        + ui.opt("When you sell",
-                 fld("sold", "Shares sold", "Blank: all of them")
-                 + fld("sp", "Sale price a share", "", "800", dec=True)
-                 + ui.date("sd", "Sale date")
-                 + fld("scost", "Brokerage and other costs of selling"),
-                 "Leave blank to see only the tax at exercise")
-        + _you(ui, "Used to find the tax rate. The year of sale is taken to have the same other income."))
+        ui.seg("stage", "Where are you with your shares?",
+               [("grant", "Options given, not used"), ("rsu", "RSUs, vested or not"), ("held", "Options used, shares kept"), ("sold", "Options used, shares sold")],
+               "Using an option means paying the fixed price to get the share", pick=2)
+        + _when("rsu", "<p class=\"small\">RSUs are shares given free. This page’s boxes are for options, so use the "
+                f"{ui.tool('rsu-tax-calculator', 'RSU tax calculator')}. It also handles dollars.</p>")
+        + _when("grant|held|sold", ui.fs(
+            "Your options",
+            fld("shares", "Shares you exercised", "Number of options turned into shares, or that you may turn into shares", "1,000")
+            + fld("exp", "Exercise price a share", "What you paid, or would pay, for each share", "100", dec=True)
+            + fld("fmv", "Fair market value a share on the exercise date", "In rupees, from your employer’s exercise statement. Not bought yet: today’s value", "500", dec=True)
+            + _when("held|sold", ui.date("exd", "Exercise date", "Decides the tax year and the holding period"))
+            + sel("list", "The shares are", [("un", "Unlisted"), ("in", "Listed in India"), ("fo", "Listed abroad")],
+                  "Unlisted and foreign shares are long-term after 24 months, listed Indian shares after 12", pick="un"))
+            + f'<p class="small" id="ge-fo" hidden>US or other foreign shares: enter every price in rupees. {ui.tool("foreign-income-rupee-converter", "Convert dollars to rupees")}.</p>'
+            + fld("salary", "Gross salary", "For the year, before the standard deduction. Blank if none", "15,00,000", p="salary"))
+        + _when("held|sold", ui.opt(
+            "When you sell",
+            fld("sp", "Sale price a share", "", "800", dec=True)
+            + ui.date("sd", "Sale date")
+            + ui.opt("Part sale or selling costs",
+                     fld("sold", "Shares sold", "Blank: all of them") + fld("scost", "Brokerage and other costs of selling")),
+            "Leave blank to see only the tax at exercise"))
+        + _when("held|sold", ui.opt(
+            "Deferral at an eligible startup",
+            chk("startup", "My employer is an eligible startup", "Holds the Inter-Ministerial Board certificate under 80-IAC, so tax at exercise can be deferred")
+            + ui.date("leave", "The day you leave the company", "If you know it. Leaving starts the 14 days. The deferral also ends 60 months after the end of the tax year of exercise (section 289(3) of the 2025 Act), the same date as the old 48 months from the end of the assessment year"),
+            "Only if your employer has the startup certificate"))
+        + _when("grant|held|sold", ui.opt(
+            "Other income, regime and age",
+            "<p>Used to find the tax rate. The year of sale is taken to have the same other income.</p>"
+            + fld("other", "Other income", "Interest, rent after its 30% deduction, business profit")
+            + ui.seg("regime", "Your regime", [("new", "New"), ("old", "Old")], p="regime")
+            + fld("age", "Your age on 31 March 2027", "60 and 80 change the old regime only", "30", p="age")
+            + fld("ded", "Deductions in the old regime", "80C, 80D and the rest (now sections 123 to 154). Ignored in the new regime"),
+            "New regime unless you change it")))
     esop = dict(
         slug="esop-tax-calculator",
         next=[("share-capital-gains-calculator", "Tax when you sell Indian listed shares"), ("foreign-shares-tax-calculator", "Tax when you sell foreign shares"), ("schedule-fa-helper", "Report foreign shares in Schedule FA"),
+              ("rsu-tax-calculator", "Tax when RSUs vest"),  # round-96 F22
               ("it-employee-tax-planner", "Plan the year's tax on pay, RSUs and ESOPs together")],
         group="invest", also=["salary"], order=72, who=["esop", "startup"],
         name="ESOP tax calculator",
         blurb="Tax when you exercise stock options (salary at slab rates), when an eligible startup lets you wait, and when you sell.",
-        keywords=["esop", "stock options", "perquisite", "exercise", "80-iac", "startup", "192(1c)", "esop deferral", "esop capital gains"],
+        keywords=["esop", "stock options", "perquisite", "exercise", "80-iac", "startup", "192(1c)", "esop deferral", "esop capital gains",
+                  "us company shares", "granted", "vested", "schedule fa"],
         h1="ESOP tax calculator",
-        lede="Exercising stock options is taxed twice: first as salary on the value over your exercise price, then as a capital gain when you sell. "
-             "Enter your exercise and your sale to see the tax at each step and in all, and when an eligible startup lets you defer the first.",
+        lede="Shares from your job are taxed twice: when you get them, and when you sell them. "
+             "Say where you are, then fill only the boxes that apply.",
         form=esop_form, script="t/gle-esop.js", scripts=["t/gle-core.js"], css=CSS,
         empty="Enter your exercise to see the tax.",
         example={"shares": "1000", "exp": "100", "fmv": "500", "exd": "2026-06-01", "list": "un", "salary": "2000000",
-                 "sp": "800", "sd": "2027-08-01"},
+                 "sp": "800", "sd": "2027-08-01", "stage": "sold"},
         assume="For a resident employee. Your other income is the same in the year of exercise and the year of sale, and the gain is the only capital gain of the year. "
                "Fair market value is the figure on your employer’s statement.",
         related=["esop-tax-deferral-at-startups", "hold-esop-shares-for-long-term-rates", "foreign-tax-credit-on-rsus"],
@@ -187,7 +246,7 @@ def tools(ui):
                 ("What if I sell some shares on exercise?", "The perquisite is on all the shares you exercised. The shares you sell the same day show little or no gain."),
             ])),
         ],
-        sources=[S_ESOP, S_ESOP2, S_ACT, S_BUDGET], verified=VERIFIED)
+        sources=[S_ESOP, S_ESOP2, S_ACT, S_BUDGET], verified="2026-12-28")
 
     # ------------------------------------------------------------------ RSU
     rsu_form = (

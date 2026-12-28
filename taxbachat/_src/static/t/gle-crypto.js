@@ -6,7 +6,16 @@
   var T = TB.T, G = TB.gle, M = G.M;
   var GIFT_LIMIT = 50000;
 
+  // round-96 F40: the first question is written in English only, so a page in another language shows every box, as before.
+  var ASK = /^en/i.test(document.documentElement.lang || "en");
+  var WANT = { gift: "Enter the value of the crypto you were given, on the day you got it.", earn: "Enter the value of what you earned, on the day you got it.",
+    swap: "Enter what you paid for the old coin, and what the new coin was worth on the day of the swap." };
+
   TB.tool({
+    render: function (r, v) {
+      if (ASK) G.only(v.did, { gift: ["gifts", "salary"], earn: ["stake", "salary"] });
+      else { var a = document.getElementById("ge-ask"); if (a) a.hidden = true; }
+    },
     calc: function (v) {
       var rows = [], sells = 0, gains = 0, losses = 0, costs = 0, sfees = 0;
       T.list(v, "trades").forEach(function (r) {
@@ -22,7 +31,7 @@
       var recv = stake + giftTax;
       if (!rows.length && !recv) {
         return { empty: true, emptySub: gifts && !stake ? "Crypto received as a gift counts as other property, like jewellery or shares: ₹50,000 or less of it in a year from people who aren’t relatives is not taxed. Money gifts have their own ₹50,000 limit. Add your trades, or staking, mining or airdrop income, to see tax." :
-          "Add each sale: what you paid and what you got. A trade with neither adds nothing. You can also enter staking, mining or airdrop income." };
+          ASK && WANT[v.did] ? WANT[v.did] : "Add each sale: what you paid and what you got. A trade with neither adds nothing. You can also enter staking, mining or airdrop income." };
       }
       var b = G.base(v);
       var t0 = G.tax(b, {}).total, tV = G.tax(b, { vda: gains }).total, tAll = G.tax(b, { vda: gains, other: recv }).total;

@@ -66,6 +66,24 @@
     if (b.regime === "old") o.dedOld = b.ded;
     return TB.tax.marginal(o, step || 10000);
   };
+  // ---- BEGIN round-96 F40, F22: show only what an answer needs. <div class="ge-if" data-if="a|b"> shows for those answers, or
+  // when a box inside already holds something, so a figure from a link or a saved visit is never counted out of sight.
+  // A fold inside opens when the answer changes to one that asks for it (list in `open`).
+  G.only = function (ans, open) {
+    var form = document.getElementById("tf"), box = "input,select,textarea,.seg[data-seg]";
+    function typed(el) {
+      if (el.type === "checkbox") return el.checked !== el.defaultChecked;
+      if (el.tagName === "SELECT") { var o = el.querySelector("option[selected]") || el.options[0]; return !!o && el.value !== o.value; }
+      if (el.classList.contains("seg")) { var d = el.querySelector("[data-default]") || el.querySelector("button"); return !!d && d.getAttribute("aria-pressed") !== "true"; }
+      return el.value !== el.defaultValue;
+    }
+    form.querySelectorAll(".ge-if").forEach(function (d) {
+      d.hidden = d.getAttribute("data-if").split("|").indexOf(ans) < 0 && ![].some.call(d.querySelectorAll(box), typed);
+    });
+    if (G.was !== ans) (open[ans] || []).forEach(function (id) { var e = document.getElementById(id), x = e && e.closest("details"); if (x) x.open = true; });
+    G.was = ans;
+  };
+  // ---- END round-96
   G.M = function (n) { return T.money(Math.round(n)); };
   G.usd = function (n, cur) { return (cur || "$") + Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 }); };
 

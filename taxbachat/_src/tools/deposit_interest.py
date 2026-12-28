@@ -26,18 +26,23 @@ def tools(ui):
     row = (fld("nm_{i}", "Bank or post office", "Name, to group accounts. Use the same name for the same bank.", "State Bank", kind="text")
            + sel("ty_{i}", "Type of account", TYPES, pick="sav")
            + fld("am_{i}", "Interest for the year", "₹ from the passbook, certificate or AIS", "12,000"))
+    # round-105 H27: one total first (static/t/dep-int.js runs it as one deposit, with no TDS); the bank rows are folded and win when filled.
+    # Old boxes keep their names, defaults and words; a fold with a figure in it opens by itself (openFilled in static/tools.js).
     form = (
-        fs("You",
-           sel("age", "Your age on 31 March", [("u60", "Under 60"), ("s60", "60 to 79"), ("s80", "80 or over")], pick="u60", p=None)
-           + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res")
-           + seg("regime", "Tax regime", [("new", "New"), ("old", "Old")], p="regime")
-           + seg("pan", "PAN given to the banks", [("y", "Yes, a valid PAN"), ("n", "No")], small="Without a valid PAN the TDS rate is higher"),
-           "Non-resident (NRO and NRE accounts) is not covered here: see the NRE and NRO calculator.")
-        + fs("Your other income",
-             fld("inc", "Other taxable income this year", "Salary, rent, pension and so on, before the deductions below. 0 if none.", "6,00,000")
-             + fld("ded", "Deductions you will claim from it", "Old regime only: 80C, 80D and so on (now sections 123 to 154). Leave 0 if none.", "0"))
-        + ui.rep("b", "Your interest, account by account", row, label="Account", add="Add another account", most=30,
-                 note="One row per account or deposit. Rows with the same bank name are added together for the TDS limit.")
+        fs("Your interest and income",
+           fld("tot", "All your interest this year", "One total from all banks and the post office, before any TDS. Leave blank if you fill in the bank rows below.", "87,000")
+           + fld("inc", "Other taxable income this year", "Salary, rent, pension and so on, before the deductions below. 0 if none.", "6,00,000")
+           + sel("age", "Your age on 31 March", [("u60", "Under 60"), ("s60", "60 to 79"), ("s80", "80 or over")], pick="u60", p=None)
+           + seg("regime", "Tax regime", [("new", "New"), ("old", "Old")], p="regime"))
+        + ui.opt("Will a bank cut TDS? Bank-by-bank check",
+                 ui.rep("b", "Your interest, account by account", row, label="Account", add="Add another account", most=30,
+                        note="One row per account or deposit. Rows with the same bank name are added together for the TDS limit.")
+                 + seg("pan", "PAN given to the banks", [("y", "Yes, a valid PAN"), ("n", "No")], small="Without a valid PAN the TDS rate is higher"),
+                 "Used in place of the one total")
+        + ui.opt("Deductions, or living abroad",
+                 fld("ded", "Deductions you will claim", "Old regime only: 80C, 80D and so on (now sections 123 to 154). Leave 0 if none.", "0")
+                 + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")],
+                       "Non-resident (NRO and NRE accounts) is not covered here: see the NRE and NRO calculator.", p="res"))
     )
     srcs = [ACT, S393, S393A, S397, R211,
             ("Income Tax Department: Form 121 FAQs", "https://www.incometaxindia.gov.in/documents/d/guest/form-121-faqs")]
@@ -54,8 +59,8 @@ def tools(ui):
         keywords=["interest income", "fd interest", "savings interest", "tds on interest", "80tta", "80ttb", "senior citizen", "post office",
                   "bank interest", "194a", "393", "form 121", "15g", "15h", "multiple banks"],
         h1="Interest income tax and TDS planner",
-        lede="List your interest account by account. You see which banks are likely to cut TDS, the 80TTA or 80TTB deduction, the "
-             "tax on the interest after that, and whether you pay more or can claim a refund once TDS is counted.",
+        lede="Enter your total interest to see the tax on it. To see which banks may cut TDS, and what is then left to pay, "
+             "fill in the bank-by-bank rows.",
         form=form,
         script="t/dep-int.js",
         example={"age": "u60", "res": "res", "regime": "old", "pan": "y", "inc": "800000", "nm_1": "Bank A", "ty_1": "sav", "am_1": "12000",
@@ -67,6 +72,8 @@ def tools(ui):
                "The 80TTA and 80TTB deductions apply in the old regime only. Your own return and each bank's certificate decide the real figures.",
         sections=[
             ("How this is worked out", ui.steps([
+                ("One total, or bank by bank", "One total gives the tax on your interest. It is treated as fixed deposit interest from a bank or post office, and no TDS is shown, "
+                 "because the TDS limit is for each bank. The steps on TDS below need the bank rows. If you fill in both, the rows are used."),
                 ("Group the interest by bank", "Rows with the same bank name are added together, because the limit is per bank across all its branches. "
                  "A row with no name counts as a bank of its own."),
                 ("Check the TDS limit", "TDS at 10% is expected once one bank's fixed, recurring and other time deposit interest passes ₹50,000 a year (₹1 lakh if you are 60 or over). "
@@ -83,6 +90,7 @@ def tools(ui):
             ])),
             ("Form 121, AIS and what to check", ui.bullets([
                 f"If your total tax for the year will be nil, a Form 121 declaration (the old 15G and 15H) to each bank can stop TDS. "
+                f"Under 60, there is a second test: the interest and similar income it covers must also be within the basic exemption limit (section 393(6)). "
                 f"Check whether you can give it with the {ui.tool('form-15g-15h-checker', 'Form 121 checker')}.",
                 f"Interest from your banks is reported to the department and shows in your AIS. Compare it with your passbooks using the "
                 f"{ui.tool('ais-matcher', 'AIS matcher')} or {ui.tool('check-ais-and-form-26as', 'the guide to checking AIS and Form 26AS')}.",

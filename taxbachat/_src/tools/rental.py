@@ -20,6 +20,11 @@ CSS = (".rent-w .fld.sg{grid-template-columns:minmax(0,1fr)}"
        ".rent-w .seg button{white-space:normal;height:auto;min-height:40px;padding:6px 8px;line-height:1.25}")
 
 
+def _en(text):   # round-105
+    """New words, in English on every language page."""
+    return f'<span lang="en-IN">{text}</span>'
+
+
 def _w(inner):
     return f'<div class="rent-w">{inner}</div>'
 
@@ -36,28 +41,34 @@ def tools(ui):
 def _let(ui):
     fld, seg, sel = ui.fld, ui.seg, ui.sel
     form = (
+        # round-105 H26: rent, property tax and interest first, the rest folded. Every box keeps its name, default and words. A fold
+        # with a figure in it opens by itself (openFilled in static/tools.js); rent-let.js opens "Your tenant" when TDS starts to matter.
         ui.fs("The rent",
               fld("rent", "Rent you get each month", "From your tenant, before any TDS they cut", "30,000")
-              + fld("months", "Months the home was let out", "Blank means all 12. Fewer means it stood empty for part of the year", "12", dec=True)
-              + fld("exp", "Rent it could fetch each month", "Only if it is more than the rent you get, for example a rent below the market. Blank: the rent you get")
-              + fld("unreal", "Rent you could not recover this year", "Rent a tenant never paid, which you tried to recover. See the rules below")
-              + fld("share", "Your share of the home, %", "Co-owners each report their own share. Blank means you own all of it", "100", dec=True))
-        + ui.fs("What you pay",
-                fld("mtax", "Property tax you paid this year", "Tax to the municipality, paid by you in this tax year, whatever year it was for")
-                + fld("int", "Home-loan interest for the year", "For the whole home; your share is worked out for you. No cap on a let-out home")
-                + sel("prey", "Interest paid before the home was finished", [("0", "None"), ("1", "Home finished this year: part 1 of 5"),
-                                                                              ("2", "Finished last year: part 2 of 5"), ("3", "Finished 2 years ago: part 3 of 5"),
-                                                                              ("4", "Finished 3 years ago: part 4 of 5"), ("5", "Finished 4 years ago: part 5 of 5")],
-                      "It is claimed in five equal parts from the year the home is finished", pick="0")
-                + fld("pre", "Total interest paid before it was finished", "All of it, from your lender’s certificates")
-                + fld("bf", "House property loss brought forward", "From earlier tax years, up to 8 years back; used against this year’s rent first"))
-        + ui.fs("Your tenant", _w(seg("tenant", "Who pays you rent", [("ind", "An individual or HUF"), ("co", "A company, firm or audited business")],
-                                      "Decides the TDS rate, if any")))
+              + fld("mtax", "Property tax you paid this year", "Tax to the municipality, paid by you in this tax year, whatever year it was for")
+              + fld("int", "Home-loan interest for the year", "For the whole home; your share is worked out for you. No cap on a let-out home"))
         + ui.opt("Your other income, to work out the tax",
                  fld("salary", "Gross salary a year", "", "15,00,000", p="salary")
                  + fld("other", "Other income a year", "Interest and other income taxed at slab rates")
                  + fld("ded", "Old-regime deductions", "80C, 80D, NPS and the rest (now sections 123 to 154), for the old regime only")
                  + fld("age", "Your age on 31 March 2027", "", "30", p="age"))
+        + ui.opt(_en("Empty months, co-owners or unpaid rent"),
+                 fld("months", "Months the home was let out", "Blank means all 12. Fewer means it stood empty for part of the year", "12", dec=True)
+                 + fld("share", "Your share of the home, %", "Co-owners each report their own share. Blank means you own all of it", "100", dec=True)
+                 + fld("unreal", "Rent you could not recover this year", "Rent a tenant never paid, which you tried to recover. See the rules below")
+                 + fld("exp", "Rent it could fetch each month", "Only if it is more than the rent you get, for example a rent below the market. Blank: the rent you get"),
+                 _en("Also a rent below the market"))
+        + ui.opt(_en("Earlier interest or loss"),
+                 sel("prey", "Interest paid before the home was finished", [("0", "None"), ("1", "Home finished this year: part 1 of 5"),
+                                                                              ("2", "Finished last year: part 2 of 5"), ("3", "Finished 2 years ago: part 3 of 5"),
+                                                                              ("4", "Finished 3 years ago: part 4 of 5"), ("5", "Finished 4 years ago: part 5 of 5")],
+                     "It is claimed in five equal parts from the year the home is finished", pick="0")
+                 + fld("pre", "Total interest paid before it was finished", "All of it, from your lender’s certificates")
+                 + fld("bf", "House property loss brought forward", "From earlier tax years, up to 8 years back; used against this year’s rent first"),
+                 _en("Before it was finished"))
+        + ui.opt("Your tenant", _w(seg("tenant", "Who pays you rent", [("ind", "An individual or HUF"), ("co", "A company, firm or audited business")],
+                                       "Decides the TDS rate, if any")),
+                 _en("Matters above ₹50,000 a month"))
     )
     example_tbl = ui.table(["Step", "Amount"], [
         ["Rent: ₹30,000 × 12 months", "₹3,60,000"], ["Less property tax paid", "−₹20,000"], ["Net annual value", "₹3,40,000"],
@@ -83,7 +94,7 @@ def _let(ui):
              "the TDS your tenant may cut and the tax you pay in the old and new regimes.",
         form=form, css=CSS,
         script="t/rent-let.js",
-        example={"rent": "30000", "mtax": "20000", "int": "200000", "salary": "1500000", "months": "12"},
+        example={"rent": "30000", "mtax": "20000", "int": "200000", "salary": "1500000"},
         next=[("multiple-properties-tax-calculator", "Tax on more than one house"), ("home-loan-tax-calculator", "Home loan tax benefit"), ("old-vs-new", "Old regime or new?"),
               ("letting-income-head-checker", "Let it furnished or with machinery? Check the head of income", "en"),  # round-65 letting-income-head-checker
               ("unsold-property-rent-value-calculator", "Builder with unsold flats? Their rent value", "en")],  # round-65 unsold-property-rent-value-calculator

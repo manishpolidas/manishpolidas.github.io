@@ -32,6 +32,11 @@ def _if(cond, inner):
     return f'<div class="allow-if" data-if="{cond}">{inner}</div>'
 
 
+def _en(text):   # round-105
+    """New words, in English on every language page."""
+    return f'<span lang="en-IN">{text}</span>'
+
+
 def _wide(inner):
     return f'<div class="allow-w">{inner}</div>'
 
@@ -278,15 +283,29 @@ def _home(ui):
     first = [("no", "No, or not sure"), ("ee", "80EE: loan sanctioned in 2016-17"),
              ("eea", "80EEA (now section 131): loan sanctioned April 2019 to March 2022")]
     form = (
+        # round-105 H9: interest, principal and salary first, the rest folded. Every box keeps its name, default and words. A fold
+        # with a figure in it opens by itself (openFilled in static/tools.js). New words are in English on every language page.
         ui.fs("Your home loan",
-              _wide(seg("use", "The home", [("self", "I live in it, or it’s empty"), ("let", "It’s let out")]))
-              + fld("home", "Interest this year", "From your lender’s certificate, for the whole loan", "2,00,000", p="home")
+              fld("home", "Interest this year", "From your lender’s certificate, for the whole loan", "2,00,000", p="home")
               + fld("prin", "Principal repaid this year", "", "1,50,000", p="prin")
-              + fld("share", "Your share of the loan and home, %", "For a joint loan with a co-owner; blank for 100%",
-                    "100", dec=True)
+              + fld("salary", "Gross salary a year", "", "15,00,000", p="salary")
+              + _wide(seg("use", "The home", [("self", "I live in it, or it’s empty"), ("let", "It’s let out")]))
               + _if("use=let", fld("rentin", "Rent you receive a year", "Your whole home’s rent", "2,40,000")
-                    + fld("mtax", "Property tax you pay a year"))
-              + _wide(seg("purpose", "The loan was to", [("buy", "Buy or build"), ("fix", "Repair or renovate")])))
+                    + fld("mtax", "Property tax you pay a year")))
+        + ui.opt("Your other old-regime deductions",
+                 fld("hrax", "Tax-free HRA you claim", "Old regime only; work it out with the HRA calculator")
+                 + fld("epf", "Your own EPF a year", "It shares the ₹1.5 lakh 80C limit with the principal", p="epf")
+                 + fld("c80", "Other 80C: PPF, ELSS, insurance, school fees")
+                 + fld("dedx", "Other deductions: 80D, NPS and the like (now sections 124 to 154)")
+                 + fld("other", "Other income a year", "Interest and the like")
+                 + fld("age", "Your age on 31 March 2027", "", "35", p="age"),
+                 _en("HRA, EPF, 80C; also other income and age"))
+        + '<p class="small" id="hl-tip" lang="en-IN" hidden></p>'
+        + ui.opt(_en("Joint loan, or a loan for repairs"),
+                 fld("share", "Your share of the loan and home, %", "For a joint loan with a co-owner; blank for 100%",
+                     "100", dec=True)
+                 + _wide(seg("purpose", "The loan was to", [("buy", "Buy or build"), ("fix", "Repair or renovate")])),
+                 _en("Can lower what you can claim"))
         + ui.opt("Bought under construction, first-home deductions, stamp duty",
                  sel("pos", "When you got possession", years, "Or when building was completed", pick="done")
                  + fld("pre", "Interest paid before that year, in total", "Before possession; it comes off in five parts")
@@ -295,15 +314,6 @@ def _home(ui):
                  + sel("first", "Extra deduction for a first home", first, "Only if the loan and home meet its conditions",
                        pick="no")
                  + fld("stamp", "Stamp duty and registration paid this year", "For 80C, in the year you bought"))
-        + ui.fs("Your income",
-                fld("salary", "Gross salary a year", "", "15,00,000", p="salary")
-                + fld("hrax", "Tax-free HRA you claim", "Old regime only; work it out with the HRA calculator")
-                + fld("other", "Other income a year", "Interest and the like"))
-        + ui.opt("Your other old-regime deductions",
-                 fld("epf", "Your own EPF a year", "It shares the ₹1.5 lakh 80C limit with the principal", p="epf")
-                 + fld("c80", "Other 80C: PPF, ELSS, insurance, school fees")
-                 + fld("dedx", "Other deductions: 80D, NPS and the like (now sections 124 to 154)")
-                 + fld("age", "Your age on 31 March 2027", "", "35", p="age"))
     )
     rules = ui.table(["", "Old regime", "New regime"], [
         ["Interest, home you live in", "Up to ₹2,00,000 (₹30,000 for repairs or late completion)", "Nothing"],

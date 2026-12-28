@@ -4677,6 +4677,23 @@ Q("pmjjby-pmsby-claim", "misc", "How does the family claim PMJJBY or PMSBY money
   tl=["pmjjby-pmsby-cover-checker", "death-in-family-path"], alt=["pmjjby claim after death", "pmsby accident claim", "2 lakh bank insurance claim", "pmjjby age limit 55", "436 bima claim kaise kare"],
   kw="pmjjby pmsby claim nominee death accident 2 lakh jeevan jyoti suraksha bima", s=["pib"], ck="2026-12-28")
 # ---- END round-110 refund-not-received, pmjjby-pmsby-cover-checker
+# ---- BEGIN round-111 life-certificate-due-checker, consumer-complaint-route, train-ticket-refund-calculator (PIB notes and the Act, read 28 December 2026)
+Q("life-certificate-when-due", "misc", "When is a pensioner’s life certificate due?",
+  "Central government pension: every November, or from October at 80. EPFO (EPS) pension: one year from the last one, in any month. Other pensions: ask the office. "
+  "Use the phone app, a bank or a post office. Hang up on callers who want an OTP.",
+  tl=["life-certificate-due-checker", "senior-doorstep-banking"], alt=["life certificate last date", "jeevan pramaan kaise kare", "pension stopped life certificate", "digital life certificate online", "eps life certificate validity"],
+  kw="life certificate jeevan pramaan pensioner november eps pension stopped", s=["pib"], ck="2026-12-28")
+Q("consumer-complaint-how", "misc", "How do I file a consumer complaint?",
+  "Write to the seller, then call the free helpline 1915. Not settled? File in a consumer commission, online on e-Jagriti or on paper. The District one takes prices up to ₹50 lakh, "
+  "with no fee up to ₹5 lakh. The limit is two years.",
+  tl=["consumer-complaint-route", "bank-complaint-escalation"], alt=["consumer court complaint online", "consumer helpline 1915", "seller not giving refund", "consumer court fee", "grahak shikayat kaise kare"],
+  kw="consumer complaint court commission 1915 e-jagriti seller refund defective", s=["pib", "indiacode"], ck="2026-12-28")
+Q("train-ticket-refund", "misc", "How much comes back if I cancel a train ticket?",
+  "Confirmed ticket: 72 hours or more before, only a flat charge is cut. From 72 to 24 hours, 25% of the fare. From 24 to 8 hours, 50%. Under 8 hours, nothing comes back. "
+  "RAC or waiting list: ₹60 each.",
+  tl=["train-ticket-refund-calculator", "failed-transaction-compensation-calculator"], alt=["train ticket cancellation charges", "irctc refund rules", "waiting ticket refund", "train late refund", "tatkal ticket refund"],
+  kw="train railway irctc ticket cancel refund charge waiting rac tatkal", s=["pib"], ck="2026-12-28")
+# ---- END round-111 life-certificate-due-checker, consumer-complaint-route, train-ticket-refund-calculator
 
 def pages(ui):
     E = ui.E

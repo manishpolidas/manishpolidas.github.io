@@ -59,7 +59,8 @@ def tools(ui):
         example={"due": "2025-06-30", "want": "stay", "rate": "10", "amt_1": "3000000", "on_1": "2023-07-01", "upto": "2026-06-30"},
         empty="Enter the possession date, your state’s rate and what you paid.",
         out_title="What the delay is worth",
-        next=[("home-loan-2-lakh-eligibility", "Home not ready? The home loan interest you can claim", "en"),
+        next=[("consumer-complaint-route", "Consumer complaint: where to go, and the fee", "en"),  # round-111
+              ("home-loan-2-lakh-eligibility", "Home not ready? The home loan interest you can claim", "en"),
               ("property-buyer-checklist", "The tax side of buying a home", "en"),
               ("rent-agreement-draft-maker", "Renting while you wait? Draft a rent agreement", "en")],
         assume="Simple interest for the exact days, on a year of 365 days. If you keep the flat, interest runs on all you have paid, from the day after the promised "

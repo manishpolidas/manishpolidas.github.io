@@ -1,0 +1,466 @@
+{
+ "page": "train-ticket-refund-calculator/",
+ "fn": "train-ticket-refund-calculator",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~fare"
+   }
+  },
+  {
+   "name": "Farah, 2 days before: 25%",
+   "in": {
+    "why": "me",
+    "st": "conf",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 2,
+    "band": "b24",
+    "tk": "e",
+    "tat": false,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.keep": 750,
+    "n.back": 2250,
+    "n.state": "share"
+   }
+  },
+  {
+   "name": "Farah, 4 days before: flat 180 each",
+   "in": {
+    "why": "me",
+    "st": "conf",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 2,
+    "band": "b72",
+    "tk": "e",
+    "tat": false,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.keep": 360,
+    "n.back": 2640,
+    "n.state": "flat"
+   }
+  },
+  {
+   "name": "Farah, 12 hours before: 50%",
+   "in": {
+    "why": "me",
+    "st": "conf",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 2,
+    "band": "b8",
+    "tk": "e",
+    "tat": false,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.keep": 1500,
+    "n.back": 1500
+   }
+  },
+  {
+   "name": "Farah, 5 hours before: none",
+   "in": {
+    "why": "me",
+    "st": "conf",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 2,
+    "band": "b0",
+    "tk": "e",
+    "tat": false,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.keep": 3000,
+    "n.back": 0,
+    "n.state": "none"
+   }
+  },
+  {
+   "name": "Sleeper 400: 25% is 100, so flat 120",
+   "in": {
+    "why": "me",
+    "st": "conf",
+    "cls": "sl",
+    "fare": 400,
+    "pax": 1,
+    "band": "b24",
+    "tk": "e",
+    "tat": false,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.keep": 120,
+    "n.state": "flat"
+   }
+  },
+  {
+   "name": "Second class 100 at 50%: flat 60 is more",
+   "in": {
+    "why": "me",
+    "st": "conf",
+    "cls": "s2",
+    "fare": 100,
+    "pax": 1,
+    "band": "b8",
+    "tk": "e",
+    "tat": false,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.keep": 60,
+    "n.back": 40
+   }
+  },
+  {
+   "name": "Fare under the flat charge: nothing below zero",
+   "in": {
+    "why": "me",
+    "st": "conf",
+    "cls": "s2",
+    "fare": 45,
+    "pax": 1,
+    "band": "b72",
+    "tk": "e",
+    "tat": false,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.keep": 45,
+    "n.back": 0
+   }
+  },
+  {
+   "name": "AC First 4,000 at 72 hours",
+   "in": {
+    "why": "me",
+    "st": "conf",
+    "cls": "a1",
+    "fare": 4000,
+    "pax": 1,
+    "band": "b72",
+    "tk": "e",
+    "tat": false,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.keep": 240
+   }
+  },
+  {
+   "name": "2-tier 2,000 at 72 hours",
+   "in": {
+    "why": "me",
+    "st": "conf",
+    "cls": "a2",
+    "fare": 2000,
+    "pax": 1,
+    "band": "b72",
+    "tk": "e",
+    "tat": false,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.keep": 200
+   }
+  },
+  {
+   "name": "Waiting list, 3 people",
+   "in": {
+    "why": "me",
+    "st": "wl",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 3,
+    "band": "b24",
+    "tk": "e",
+    "tat": false,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.keep": 180,
+    "n.state": "clerk"
+   }
+  },
+  {
+   "name": "RAC under 8 hours is still 60",
+   "in": {
+    "why": "me",
+    "st": "rac",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 1,
+    "band": "b0",
+    "tk": "e",
+    "tat": false,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.keep": 60
+   }
+  },
+  {
+   "name": "RAC after it left",
+   "in": {
+    "why": "me",
+    "st": "rac",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 2,
+    "band": "gone",
+    "tk": "e",
+    "tat": false,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.back": 0,
+    "n.state": "shut"
+   }
+  },
+  {
+   "name": "Waiting e-ticket after it left: by itself",
+   "in": {
+    "why": "me",
+    "st": "wl",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 1,
+    "band": "gone",
+    "tk": "e",
+    "tat": false,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.state": "auto",
+    "n.keep": 60
+   }
+  },
+  {
+   "name": "Part confirmed",
+   "in": {
+    "why": "me",
+    "st": "mix",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 4,
+    "band": "b24",
+    "tk": "e",
+    "tat": false,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.keep": 240
+   }
+  },
+  {
+   "name": "Confirmed Tatkal",
+   "in": {
+    "why": "me",
+    "st": "conf",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 2,
+    "band": "b24",
+    "tk": "e",
+    "tat": true,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.back": 0,
+    "n.state": "tatkal"
+   }
+  },
+  {
+   "name": "Waiting Tatkal",
+   "in": {
+    "why": "me",
+    "st": "wl",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 1,
+    "band": "b24",
+    "tk": "e",
+    "tat": true,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.keep": 60
+   }
+  },
+  {
+   "name": "Train cancelled: full, even Tatkal",
+   "in": {
+    "why": "off",
+    "st": "conf",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 2,
+    "band": "pick",
+    "tk": "e",
+    "tat": true,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.back": 3000
+   }
+  },
+  {
+   "name": "Train late: full",
+   "in": {
+    "why": "late",
+    "st": "conf",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 2,
+    "band": "pick",
+    "tk": "e",
+    "tat": false,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.back": 3000
+   }
+  },
+  {
+   "name": "Train late, due time passed: still full",
+   "in": {
+    "why": "late",
+    "st": "conf",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 2,
+    "band": "pick",
+    "tk": "e",
+    "tat": false,
+    "dep": "2026-12-27",
+    "tm": "12"
+   },
+   "expect": {
+    "n.back": 3000,
+    "n.state": "late"
+   }
+  },
+  {
+   "name": "Train late but left",
+   "in": {
+    "why": "late",
+    "st": "conf",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 2,
+    "band": "gone",
+    "tk": "e",
+    "tat": false,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "n.state": "latemiss",
+    "n.back": 0
+   }
+  },
+  {
+   "name": "Date and time a week ahead",
+   "in": {
+    "why": "me",
+    "st": "conf",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 2,
+    "band": "pick",
+    "tk": "e",
+    "tat": false,
+    "dep": "2027-01-04",
+    "tm": "20"
+   },
+   "expect": {
+    "n.band": "b72",
+    "html": "~1 Jan 2027, 10:00 am"
+   }
+  },
+  {
+   "name": "Date in the past",
+   "in": {
+    "why": "me",
+    "st": "conf",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 2,
+    "band": "pick",
+    "tk": "e",
+    "tat": false,
+    "dep": "2026-12-20",
+    "tm": "20"
+   },
+   "expect": {
+    "n.band": "gone",
+    "n.back": 0
+   }
+  },
+  {
+   "name": "Date without a time",
+   "in": {
+    "why": "me",
+    "st": "conf",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 2,
+    "band": "pick",
+    "tk": "e",
+    "tat": false,
+    "dep": "2027-01-04",
+    "tm": "x"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~time"
+   }
+  },
+  {
+   "name": "No choice of when",
+   "in": {
+    "why": "me",
+    "st": "conf",
+    "cls": "a3",
+    "fare": 3000,
+    "pax": 2,
+    "band": "pick",
+    "tk": "e",
+    "tat": false,
+    "dep": "",
+    "tm": "x"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

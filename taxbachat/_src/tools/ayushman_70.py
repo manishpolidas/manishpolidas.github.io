@@ -54,7 +54,8 @@ def tools(ui):
         example={"sr_age": "72", "has": "priv"},
         empty="Enter the person’s age.",
         out_title="What they can get",
-        next=[("health-insurance-cover-calculator", "Is the family’s health cover enough?"),
+        next=[("life-certificate-due-checker", "Pensioner? When the life certificate is due", "en"),  # round-111
+              ("health-insurance-cover-calculator", "Is the family’s health cover enough?"),
               ("health-insurance-80d-calculator", "Tax saved on a parent’s health premium"),
               ("senior-doorstep-banking", "Can’t go to the bank? Ask for services at home", "en"),
               ("parents-tax-concierge", "Handle a parent’s taxes", "en")],

@@ -23,7 +23,7 @@
    "expect": {"n.setoff": 0, "n.carried": 50000}},
   {"name": "Speculation loss vs salary: not allowed",
    "in": {"yr_1": "2025-26", "typ_1": "spec", "amt_1": 40000, "ot_1": "yes", "i_sal": 900000, "regime": "old", "cy": "2026-27"},
-   "expect": {"n.setoff": 0, "n.carried": 40000, "items.0.last": "2029-30", "html": "~not confirmed for the 2025 Act"}},
+   "expect": {"n.setoff": 0, "n.carried": 40000, "items.0.last": "2029-30", "html": "~section 113(3)"}},
   {"name": "This year's speculation loss vs salary: not allowed either",
    "in": {"yr_1": "2026-27", "typ_1": "spec", "amt_1": 40000, "ot_1": "yes", "i_sal": 900000, "regime": "old", "cy": "2026-27"},
    "expect": {"n.setoff": 0, "n.carried": 40000}},

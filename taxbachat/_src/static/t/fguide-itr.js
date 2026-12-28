@@ -40,8 +40,8 @@
     if (sal) {
       add(box, "p", "This is right if all of these are true:");
       var ul = add(box, "ul", ""); IF.forEach(function (t) { add(ul, "li", t); });
-      add(box, "p", "Is one not true? Change it in the boxes below.");
-    } else add(box, "p", "This goes by the boxes below. Change any that is wrong.");
+      add(box, "p", "Is one not true? Change it below. Open the closed lines for the less common ones.");
+    } else add(box, "p", "This goes by the boxes below. Change any that is wrong, and open the closed lines if one fits you.");
     add(box, "p", r.notes[0]).className = "small";
   }
   // ---- END round-103 G12
@@ -94,6 +94,6 @@
   form.addEventListener("click", function (e) { if (!applying && e.target.closest(".seg[data-seg] button")) { press(""); quick(); } });
   // ---- BEGIN round-103 G12
   var all = $("fgq-all");
-  if (all) all.addEventListener("click", function () { opened = true; quick(); var rs = $("rs"); if (rs) rs.focus(); var c = new Event("change", { bubbles: true }); form.dispatchEvent(c); });
+  if (all) all.addEventListener("click", function () { opened = true; quick(); var f1 = $("sal"); if (f1) f1.focus(); var c = new Event("change", { bubbles: true }); form.dispatchEvent(c); });
   // ---- END round-103 G12
 })();

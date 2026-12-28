@@ -498,8 +498,10 @@ def tools(ui):
         assert it[5] == "" or it[5] in ui.BYSLUG, it[0]
     # The first screen: income types as chips. The rest sit under one closed line, which tools.js opens by itself when a
     # saved visit or a shared link has something ticked there. Ids and defaults are the ones links and saved visits use.
-    chips = [("sal", "Salary", True), ("int", "Interest", True), ("rent_in", "Rent received", False), ("div", "Dividends", False),
-             ("cg_sh", "Shares or funds sold", False), ("cg_prop", "Property sold", False), ("biz", "Business or freelance", False),
+    # round-112 I38: four incomes most people know the answer to stay open; the other seven are in a fold of their own.
+    chips = [("sal", "Salary", True), ("int", "Interest", True),
+             ("cg_sh", "Shares or funds sold", False), ("biz", "Business or freelance", False)]
+    more = [("rent_in", "Rent received", False), ("div", "Dividends", False), ("cg_prop", "Property sold", False),
              ("esop", "ESOPs or foreign shares", False), ("crypto", "Crypto", False), ("agri", "Farm income", False),
              ("gift", "Gifts over ₹50,000", False)]
     qs = [
@@ -516,10 +518,12 @@ def tools(ui):
                        ("foreign", "I have foreign accounts, shares or property", False)]),
     ]
     form = ui.fs("Tap each income you had", '<div class="doc-chips">' + "".join(chk(i, t, on=on) for i, t, on in chips) + "</div>")
+    form += ui.opt("Any other income", '<div class="doc-chips">' + "".join(chk(i, t, on=on) for i, t, on in more) + "</div>",
+                   "Rent, dividends, property, ESOPs, crypto, farm, gifts")
     form += ('<details class="opt2 doc-more"><summary>Add tax breaks and other facts <small>Rent, loans, insurance, donations, job change</small></summary>'
              + "".join(ui.fs(head, "".join(chk(i, t, on=on) for i, t, on in rows)) for head, rows in qs) + "</details>")
     # ticks "when" lists use the question ids above; check each exists
-    ids = {i for i, _, _ in chips} | {i for _, rows in qs for i, _, _ in rows}
+    ids = {i for i, _, _ in chips + more} | {i for _, rows in qs for i, _, _ in rows}
     for it in items:
         assert all(w in ids for w in it[6]), (it[0], it[6])
     checklist = dict(
@@ -533,7 +537,7 @@ def tools(ui):
         blurb="A personal list of the papers you need to file and to claim each break, with where to get each one. Ticks stay in your browser.",
         keywords=["documents", "checklist", "papers", "proofs", "rent receipts", "form 10e", "form 39", "80g receipt", "interest certificate", "what to keep"],
         h1="Documents you need to file",
-        lede="Tap the income you had. You get one list of papers, sorted by where to get them. Your ticks stay in this browser.",
+        lede="Four taps to start: the income you had. You get one list of papers, sorted by where to get them. Your ticks stay in this browser.",
         form=form,
         script="t/doc-checklist.js",  # no doc-parse.js: the checklist reads no documents (R62 page budgets)
         example={"hra_c": "1", "c80": "1", "d80": "1", "cg_sh": "1", "hl": "1"},
@@ -548,7 +552,7 @@ def tools(ui):
                   tools=dict(reader=ui.BASE + "form-16-reader/", recon=ui.BASE + "tds-reconciliation/")),
         sections=[
             ("How it works", ui.steps([
-                ("Tap what applies", "Choose the income you had. Salary and interest are already on; tap to turn them off. Open the line below for rent, loans, insurance and other tax breaks."),
+                ("Tap what applies", "Choose the income you had. Salary and interest are already on; tap to turn them off. Open “Any other income” for rent, dividends, property and the rest, and the line below it for rent you pay, loans, insurance and other tax breaks."),
                 ("Collect the papers", "The list is sorted by where to get each paper. Each line says where to get the paper and what to check on it. Tick it when you have it. The ticks stay in this browser."),
                 ("Keep them for years", "You don’t send these papers with your return, but keep them: the department can ask for them for several years."),
                 ("Print the list", "Use ‘Print or save as PDF’ to take it with you or share it with whoever files for you."),

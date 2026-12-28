@@ -529,43 +529,50 @@ def tools(ui):
     form1 = (
         quick
         + '<div class="fgq-rest">'
+        # round-112 I19: the everyday income first, then where you lived; the rest is folded, each fold named by what is in it.
+        # Every box keeps its name and default, and a fold that holds an answer opens by itself (openFilled in static/tools.js).
+        + ui.fs("Your income",
+                chk("sal", "I have salary or a pension")
+                + chk("st", "I sold shares or equity funds within a year (short-term gains)")
+                + sel("lt", "Long-term gains on listed shares and equity funds",
+                      [("n", "None"), ("s", "Up to ₹1.25 lakh in the year"), ("b", "More than ₹1.25 lakh")],
+                      "Shares and equity funds held more than a year", pick="n")
+                + seg("hp", "House properties you own", [("0", "None"), ("1", "1"), ("2", "2"), ("3", "3 or more")],
+                      "Count homes you live in as well as houses you let out")
+                + sel("biz", "Business or professional income",
+                      [("none", "None"), ("pres", "Presumptive scheme (44AD, 44ADA, 44AE; now section 58)"),
+                       ("books", "With books of account"), ("firm", "Pay from a firm I am a partner in")],
+                      "Freelancing, consulting, YouTube and shops count as business or profession", pick="none"))
         + ui.fs("About you",
               sel("rs", "Where you lived for tax in 2026-27",
                   [("", "Choose one"), ("res", "Resident"), ("rnor", "Resident but not ordinarily resident (RNOR)"),
                    ("nr", "Non-resident")],
                   "In India for 182 days or more in the year makes you resident; other tests apply. Not sure? Use the "
-                  "residential status calculator", pick="")
-              + seg("who", "You are filing as", [("ind", "Individual"), ("huf", "HUF")], "HUF is a Hindu undivided family")
-              + chk("big", "My total income is more than ₹50 lakh",
-                    "Before deductions, but leave out long-term gains on shares of up to ₹1.25 lakh"))
-        + ui.fs("Your income",
-                chk("sal", "I have salary or a pension")
-                + seg("hp", "House properties you own", [("0", "None"), ("1", "1"), ("2", "2"), ("3", "3 or more")],
-                      "Count homes you live in as well as houses you let out")
-                + sel("lt", "Long-term gains on listed shares and equity funds",
-                      [("n", "None"), ("s", "Up to ₹1.25 lakh in the year"), ("b", "More than ₹1.25 lakh")],
-                      "Shares and equity funds held more than a year", pick="n")
-                + chk("st", "I sold shares or equity funds within a year (short-term gains)")
-                + chk("oth", "I sold property, gold, bonds, debt funds, or unlisted or foreign shares")
+                  "residential status calculator", pick=""))
+        + ui.opt("Income over ₹50 lakh, or filing for an HUF",
+              chk("big", "My total income is more than ₹50 lakh",
+                    "Before deductions, but leave out long-term gains on shares of up to ₹1.25 lakh")
+              + seg("who", "You are filing as", [("ind", "Individual"), ("huf", "HUF")], "HUF is a Hindu undivided family"),
+              "Open it if either is true")
+        + ui.opt("Any other income",
+                chk("oth", "I sold property, gold, bonds, debt funds, or unlisted or foreign shares")
                 + chk("vda", "I sold or traded crypto or other digital assets")
                 + chk("lot", "I won a lottery, betting or online game prize")
                 + chk("agri", "My farming income is more than ₹5,000")
-                + chk("club", "A spouse’s or child’s income is added to mine", "Clubbing"))
-        + ui.fs("Business",
-                sel("biz", "Business or professional income",
-                    [("none", "None"), ("pres", "Presumptive scheme (44AD, 44ADA, 44AE; now section 58)"),
-                     ("books", "With books of account"), ("firm", "Pay from a firm I am a partner in")],
-                    "Freelancing, consulting, YouTube and shops count as business or profession", pick="none")
-                + chk("fo", "I trade futures and options, or intraday")
+                + chk("club", "A spouse’s or child’s income is added to mine", "Clubbing"),
+                "Property, gold, crypto, lottery, farming, family")
+        + ui.opt("F&amp;O or intraday trading, or many trucks",
+                chk("fo", "I trade futures and options, or intraday")
                 + chk("gv", "I own more than ten goods vehicles (trucks or lorries) that I ply, hire or lease",
-                      "Section 44AE covers up to ten at any time in the year"))
+                      "Section 44AE covers up to ten at any time in the year"),
+                "Open it if either is true")
         + ui.opt("Other things that decide it",
                  chk("fa", "I hold assets or earn income abroad", "Bank account, shares, property, or signing authority")
                  + chk("dir", "I am a director of a company, or held unlisted shares")
                  + chk("loss", "I have a loss to carry forward, or one carried from earlier years")
                  + chk("esop", "Tax on my startup ESOPs is deferred")
                  + chk("cash", "TDS was cut on my cash withdrawals", "Section 194N, now 393"),
-                 "Tick any that apply")
+                 "Assets abroad, director, losses, ESOPs, cash")
         + "</div>")
     table_forms = ui.table(
         ["Form", "Who it is for", "It can’t be used if you have"],
@@ -607,7 +614,7 @@ def tools(ui):
         keywords=["itr-1", "itr-2", "itr-3", "itr-4", "sahaj", "sugam", "which itr", "return form", "itr for salaried",
                   "itr for freelancer", "itr for capital gains", "form for nri"],
         h1="Which ITR form should I file?",
-        lede="Say where you live for tax and what income you had. You get the form to file, why the others are out, "
+        lede="Tick the income you had and say where you lived. You get the form to file, why the simpler ones are out, "
              "what would change the answer and when it is due.",
         form=form1, script="t/fguide-itr.js", scripts=("t/fguide-lib.js",),
         css=CSS_ITR,

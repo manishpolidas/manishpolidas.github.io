@@ -77,7 +77,9 @@ def tools(ui):
         example={"co": "bank", "st": "none", "cd": "2026-11-10", "about": "chg", "loss": "10000"},
         empty="Enter the date they got your complaint.",
         out_title="Your next step",
-        next=[("inoperative-account-reactivation", "Old account blocked because it was not used?", "en"),  # round-93
+        next=[("upi-wrong-transfer-help", "Sent money to the wrong person? What to do", "en"),  # round-95
+              ("cheque-credit-time-checker", "Cheque put in but not credited? When it should come", "en"),  # round-95
+              ("inoperative-account-reactivation", "Old account blocked because it was not used?", "en"),  # round-93
               ("failed-transaction-compensation-calculator", "Payment failed but money was cut? What you are owed", "en"),
               ("online-fraud-money-back-checker", "Lost money to online fraud? What the bank must return", "en"),
               ("autopay-mandate-checker", "Autopay took money without an OTP? Check it", "en"),  # round-91

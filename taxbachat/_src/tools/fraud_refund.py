@@ -101,7 +101,8 @@ def tools(ui):
         example={"td": "2027-01-04", "amt": "40000", "how": "cred", "ch": "upi", "rd": "2027-01-05", "cd": "2027-01-05", "rec": "15000"},
         empty="Enter the date the money was taken, and how much.",
         out_title="What the rules say",
-        next=[("failed-transaction-compensation-calculator", "Payment failed but money was cut? What you are owed", "en"),
+        next=[("upi-wrong-transfer-help", "Sent money to the wrong person? What to do", "en"),  # round-95
+              ("failed-transaction-compensation-calculator", "Payment failed but money was cut? What you are owed", "en"),
               ("tax-message-scam-checker", "Got a suspicious message? Check it", "en"),
               ("strange-entry-on-my-pan", "Someone used your PAN? What to do", "en"),
               ("bank-debit-decoder", "A debit you can’t place? Find the likely reason", "en"),  # round-92

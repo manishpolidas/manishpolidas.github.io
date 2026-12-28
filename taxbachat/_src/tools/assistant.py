@@ -4468,6 +4468,20 @@ Q("shop-rent-gst", "business", "Do I pay GST on shop rent?",
   alt=["gst on shop rent who pays", "reverse charge on office rent", "landlord not registered gst rent", "dukan ke kiraye par gst", "composition dealer gst on rent"],
   kw="shop office godown commercial rent gst landlord tenant reverse charge rcm", s=["gst"], ck="2026-12-27")
 # ---- END round-94 society-maintenance-gst-checker, shop-rent-gst-checker
+# ---- BEGIN round-95 upi-wrong-transfer-help, cheque-credit-time-checker (RBI texts read 27 and 28 December 2026)
+Q("wrong-upi-transfer", "misc", "I sent money to the wrong UPI ID or account. Can I get it back?",
+  "Maybe, but nobody can promise it. Today, raise it in the app and write to your bank. The person should repay it by law, but we found no RBI rule that makes the bank take it back. "
+  "If you were tricked, call 1930 instead.",
+  tl=["upi-wrong-transfer-help", "failed-transaction-compensation-calculator", "online-fraud-money-back-checker"],
+  alt=["sent money to wrong person", "wrong upi transfer refund", "money transferred to wrong account number", "paid twice by upi by mistake", "galat upi pe paisa bhej diya"],
+  kw="wrong upi id account transfer sent mistake person refund reverse return recall", s=["rbi"], ck="2026-12-28")
+Q("cheque-not-credited", "misc", "I deposited a cheque but the money has not come. How long does it take?",
+  "Usually the same working day, by 8 pm, if your bank sends it for clearing by 3 pm. After that, the next working day. RBI makes banks pay interest for delay "
+  "under their own policy. The page gives your date and a letter.",
+  tl=["cheque-credit-time-checker", "cheque-bounce-timeline"],
+  alt=["cheque deposited not credited", "how long does a cheque take to clear", "cheque clearing time", "cheque jama kiya paisa nahi aaya", "cheque kab clear hoga"],
+  kw="cheque check deposited credited clear clearing time delay days bank", s=["rbi"], ck="2026-12-28")
+# ---- END round-95 upi-wrong-transfer-help, cheque-credit-time-checker
 
 def pages(ui):
     E = ui.E

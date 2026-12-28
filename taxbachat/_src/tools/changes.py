@@ -66,7 +66,7 @@ def changes():
         _c("2026-04-01", "new-forms-2026", "Form 16 is now Form 130; Forms 15G and 15H are now Form 121",
            "The new rules renamed and merged forms. Form 130 replaces Form 16, Form 124 replaces Form 12BB (your declaration to your employer), "
            "Form 121 replaces Forms 15G and 15H, and Form 128 replaces Form 13 for a lower or nil TDS certificate. "
-           "One Form 121 given to your depository can now cover interest and dividends on securities in demat.",
+           "From 1 April 2027 one Form 121 given to your depository can cover interest and dividends on listed securities in demat; until then give it to each payer.",
            "Salaried people, seniors, savers and freelancers", "force", ["salary", "tds"], S_F121,
            ["form-15g-15h", "lower-tds-certificate", "check-ais-and-form-26as"], ["form-15g-15h-checker", "form-16-reader"]),
         _c("2026-04-01", "stt-futures-options", "Securities transaction tax is higher on futures and options",

@@ -284,12 +284,12 @@ Q("lta", "salary", "How does leave travel allowance (LTA) work?",
   "block runs from 2026 to 2029. A trip that includes a foreign country doesn’t qualify. Old regime only.",
   br=["leave-travel-allowance"], alt=["lta exemption", "leave travel concession", "lta claim rules", "holiday travel tax free"], kw="lta travel leave", s=["itd"])
 Q("gratuity", "salary", "How much gratuity is tax-free?",
-  "Gratuity when you leave or retire is tax-free up to ₹20 lakh over your career for private-sector staff, and in full for "
-  "government employees, in both regimes. The ₹20 lakh is for your whole career, less any gratuity exempted before.",
+  "For private-sector staff, gratuity is tax-free up to the least of what you receive, ₹20 lakh, and a formula amount (for most staff, 15 days’ pay for each year of service). For "
+  "government employees it is tax-free in full. Both regimes. The ₹20 lakh is for your whole career, less any gratuity exempted before.",
   br=["gratuity"], tl=["gratuity-calculator", "full-and-final-settlement-calculator"], alt=["gratuity tax", "gratuity limit",
   "is gratuity taxable", "gratuity kitna tax free hai", "gratuity 20 lakh"], kw="gratuity retire resign", s=["itd"])
 Q("leave-encashment", "salary", "Is leave encashment taxable?",
-  "Cash for unused leave when you retire or resign is tax-free up to ₹25 lakh over your career for non-government staff, and in "
+  "Cash for unused leave when you retire or resign is tax-free for non-government staff up to the least of what you receive, ₹25 lakh over your career, 10 months’ average pay, and your unused leave at up to 30 days for each year of service. It is tax-free in "
   "full for government employees, in both regimes. Leave encashed while you are still in the job is taxed as salary.",
   br=["leave-encashment"], tl=["leave-encashment-calculator", "full-and-final-settlement-calculator"],
   alt=["leave encashment tax exemption", "leave encashment on resignation", "leave encashment 25 lakh", "earned leave encashment tax"],
@@ -597,8 +597,7 @@ Q("dividend", "invest", "How is dividend income taxed?",
   br=["buyback-taxed-as-capital-gains"], tl=["dividend-tax-calculator", "buyback-tax-calculator"], alt=["share buyback tax", "buyback tender offer tax", "tender in buyback or sell in market", "dividend tax", "dividend income tax", "buyback tax",
   "dividend par tax"], kw="dividend buyback tender", s=["itd"])
 Q("loss-carry", "invest", "Can I carry forward capital losses?",
-  "Yes, losses on shares, property, business or F&O can be set off against future gains for up to eight years, but only if you report "
-  "them in a return filed on time. Short-term losses offset any capital gains; long-term losses only long-term gains.",
+  "Yes, for up to eight years, but only if you report them in a return filed on time. Capital losses are set off against future capital gains; business and F&O losses only against future business profit. Short-term losses offset any capital gains; long-term losses only long-term gains.",
   br=["carry-forward-losses", "tax-loss-harvesting"], tl=["tax-loss-harvesting-calculator", "loss-carry-forward-register"], alt=["loss carry forward register", "when does my loss expire", "track brought forward losses", "house property loss carry forward", "carry forward loss", "capital loss set off",
   "loss harvesting", "share loss itr"], kw="loss set off carry forward harvesting register expire brought", s=["itd"])
 Q("harvest", "invest", "What is tax-gain harvesting before 31 March?",
@@ -701,7 +700,7 @@ Q("e-verify", "filing", "How do I e-verify my return, and by when?",
   kw="e-verify verification itr-v aadhaar otp", s=["everify"])
 Q("refund", "filing", "How do I get my income tax refund and check its status?",
   "File your return, e-verify it and make sure your bank account is pre-validated and linked to your PAN. Refunds carry interest of "
-  "0.5% a month, from 1 April for a return filed by the due date and from the filing date for a late one. Check status after logging "
+  "0.5% a month, from 1 April for a return filed by the due date and from the filing date for a late one (for self-assessment tax, from the day you filed or paid, whichever is later). Check status after logging "
   "in to the e-filing portal.",
   br=["claim-a-tds-refund"], tl=["refund-estimator"], alt=["itr refund status", "refund not received", "tax refund kab milega",
   "income tax refund delay", "tds refund"], kw="refund status tds refund delay", s=["efile"])
@@ -750,7 +749,7 @@ Q("tds-claim", "filing", "What is TDS and how do I claim it back?",
   alt=["tds kya hota hai", "tds credit", "excess tds deducted", "tds refund claim"], kw="tds deducted credit refund", s=["efile"])
 Q("form-121", "filing", "What happened to Forms 15G and 15H?",
   "Since April 2026 one declaration, Form 121, replaced Forms 15G and 15H. If your tax for the year will be nil it stops TDS on interest "
-  "and dividends, and for securities in demat you can give it once to your depository. Some bank screens still say 15G or 15H.",
+  "and dividends. Until 31 March 2027 give it to each payer; from 1 April 2027 one declaration to your depository can cover listed securities in demat. Some bank screens still say 15G or 15H.",
   br=["form-15g-15h"], tl=["form-15g-15h-checker"], alt=["15g 15h", "form 15h senior citizen", "form 15g how to fill", "stop tds on fd"],
   kw="15g 15h form 121", s=["efile"])
 Q("must-file", "filing", "Do I have to file a return if my tax is nil?",
@@ -770,14 +769,15 @@ Q("pan-aadhaar", "filing", "Do I need to link my PAN with Aadhaar?",
   tl=["pan-aadhaar-link-guide"], alt=["pan aadhaar link", "pan inoperative", "link aadhaar to pan", "pan card link"], kw="pan aadhaar link inoperative", s=["efile"])
 Q("tcs", "filing", "What is TCS on money sent abroad?",
   "TCS taken when you send money abroad isn’t extra tax: it is set against your tax or refunded. From 2026-27 it is 2% above ₹10 lakh "
-  "for education and medical costs and a flat 2% on overseas tour packages. The ₹10 lakh is per person per year, across all banks.",
+  "for education and medical costs and a flat 2% on overseas tour packages. The ₹10 lakh is for the tax year; the Act doesn’t say clearly whether it is counted per bank or across all your banks.",
   br=["tcs-on-foreign-remittances"], tl=["tcs-calculator"], alt=["lrs tcs", "tcs on foreign remittance", "tcs foreign tour"], kw="tcs lrs foreign remittance", s=["itd"])
 
 # ---- NRIs
 Q("nri-status", "nri", "Who counts as an NRI for income tax?",
   "You are a resident if you spend 182 days or more in India in the year, or 60 days or more in the year and 365 days or more in the "
   "four years before. For an Indian citizen or person of Indian origin visiting India, the 60 days becomes 182, or 120 if Indian income is over ₹15 lakh. "
-  "Otherwise you are a non-resident. Citizenship alone doesn’t decide it.",
+  "An Indian citizen who leaves for a job abroad, or as crew of an Indian ship, counts only the 182-day test that year. Otherwise you are a non-resident. One exception: "
+  "a citizen with Indian income over ₹15 lakh who isn’t liable to tax in any other country is treated as resident but not ordinarily resident.",
   br=["rnor-status-on-return"], tl=["residential-status-calculator", "india-days-tracker"], alt=["nri residential status", "182 days rule",
   "resident or non resident", "who is nri", "nri days in india", "residency rules"], kw="nri non resident residential status 182 days", s=["res"])
 Q("nre-nro", "nri", "Is interest on NRE and NRO accounts taxed?",
@@ -921,7 +921,7 @@ Q("what-is-this", "misc", "What can Ask TaxBachat do?",
 
 Q("vrs-retrenchment", "salary", "Is VRS or retrenchment compensation taxable?",
   "Compensation under a voluntary retirement scheme is tax-free up to ₹5 lakh, once in a lifetime, in both regimes. Compensation when "
-  "you are laid off is tax-free up to the lower of ₹5 lakh and 15 days’ average pay for each year of service, in both regimes.",
+  "you are laid off is tax-free up to the lower of ₹5 lakh and 15 days’ average pay for each year of service, in both regimes, but only for a “workman” under labour law: most managers and many supervisors are not covered.",
   br=["voluntary-retirement-compensation", "retrenchment-compensation"], tl=["full-and-final-settlement-calculator"],
   alt=["vrs compensation tax", "voluntary retirement tax free", "retrenchment compensation tax", "layoff compensation taxable",
        "vrs ka paisa tax free hai", "severance pay tax"], kw="vrs voluntary retirement retrenchment layoff severance compensation", s=["itd"])
@@ -2827,7 +2827,7 @@ Q("vrs-exempt-part-figure", "salary", "How much of my VRS or retrenchment compen
   "Voluntary retirement compensation is tax-free up to ₹5 lakh, once in a lifetime, if the employer and the scheme qualify "
   "(section 19(1) Table Sl. No. 12 of the Income-tax Act, 2025, old 10(10C)); claiming it rules out relief under section 157 "
   "(old 89) on that payment. Retrenchment compensation is tax-free up to the least of what you got, 15 days' average pay for "
-  "each year of service and the notified limit (Sl. No. 10, old 10(10B)). The rest is taxed as salary, in both regimes. "
+  "each year of service and the notified limit (Sl. No. 10, old 10(10B)), but only for a “workman” under labour law, which leaves out most managers. The rest is taxed as salary, in both regimes. "
   "The calculators work out both parts and the tax.",
   br=["voluntary-retirement-compensation", "retrenchment-compensation"],
   tl=["vrs-exemption-calculator", "retrenchment-compensation-calculator"],

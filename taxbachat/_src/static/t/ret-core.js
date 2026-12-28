@@ -257,33 +257,42 @@
       return r;
     }
     var pct = R.TIERS[tier - 1] + (v.notice ? 0.1 : 0);
-    var m234a = R.months(Date.UTC(Y, 7, 1), fd), m234b = v.nob ? 0 : R.months(Date.UTC(Y, 3, 1), fd);
+    // Section 267(1)(a): no earlier return, interest and fee for the late return too. Section 267(3)(a): earlier return filed, only advance-tax interest.
+    var filed = v.filed !== "no", fee = filed || !(tax > 0) ? 0 : v._given.extra && v.base + v.extra <= 5e5 ? 1000 : 5000;
+    var m234a = filed ? 0 : R.months(Date.UTC(Y, 7, 1), fd), m234b = v.nob ? 0 : R.months(Date.UTC(Y, 3, 1), fd);
     // Interest on the extra tax rounded down to ₹100 (rule 269(c)), as on the interest and late-fee calculators.
     var on = R.down100(tax), i234a = round(on * 0.01 * m234a), i234b = round(on * 0.01 * m234b);
-    var interest = i234a + i234b, extra = round(pct * (tax + interest)), total = tax + interest + extra;
+    var interest = i234a + i234b, extra = round(pct * (tax + interest)), total = tax + interest + extra + fee;
     var pen50 = round(tax * 0.5), pen200 = round(tax * 2);
-    var foundA = tax + interest + pen50, foundB = tax + interest + pen200;
+    var foundA = tax + interest + pen50 + fee, foundB = tax + interest + pen200 + fee;
     var next = tier < 4 ? ends[tier - 1] : null;
-    Object.assign(r.n, { pct: pct, tier: tier, interest: interest, extra: extra, total: total, m234a: m234a, m234b: m234b, pen50: pen50, pen200: pen200, foundA: foundA, foundB: foundB });
+    Object.assign(r.n, { pct: pct, tier: tier, fee: fee, interest: interest, extra: extra, total: total, m234a: m234a, m234b: m234b, pen50: pen50, pen200: pen200, foundA: foundA, foundB: foundB });
     r.verdict = "An updated return for " + yr + " costs about <em>" + money(total) + "</em>";
     r.sub = "That is the tax " + money(tax) + ", interest " + money(interest) + " and extra tax of " + T.pct(pct) + " (" + money(extra) + "), filed on " + R.words(fd) + "." +
-      (next ? " Wait past " + R.words(next) + " and the extra tax rises to " + T.pct(R.TIERS[tier] + (v.notice ? 0.1 : 0)) + "." : " This is the last band; the window closes on " + R.words(ends[3]) + ".");
+      (next ? " Wait past " + R.words(next) + " and the extra tax rises to " + T.pct(R.TIERS[tier] + (v.notice ? 0.1 : 0)) + "." : " This is the last band; the window closes on " + R.words(ends[3]) + ".") +
+      (fee ? " The total also has the late fee of " + money(fee) + "." : "");
     r.cmp = [{ label: "Updated return, filed on " + R.words(fd), value: total, win: true, rows: [["Tax", tax], ["Interest", interest], ["Extra tax, " + T.pct(pct), extra]] },
       { label: "If the department finds it: under-reporting, 50%", value: foundA, rows: [["Tax", tax], ["Interest, at least", interest], ["Penalty, 50% of tax", pen50]] },
       { label: "If the department finds it: misreporting, 200%", value: foundB, rows: [["Tax", tax], ["Interest, at least", interest], ["Penalty, 200% of tax", pen200]] }];
-    r.rows = [["Extra tax on the income left out", tax], ["Interest, sections 234A and 234B (estimate)", interest], ["Extra tax of " + T.pct(pct) + " on tax plus interest", extra], ["Total to pay before you file", total]];
+    r.rows = [["Extra tax on the income left out", tax], [filed ? "Interest, section 234B (estimate)" : "Interest, sections 234A and 234B (estimate)", interest], ["Extra tax of " + T.pct(pct) + " on tax plus interest", extra], ["Total to pay before you file", total]];
+    if (fee) {
+      r.rows.splice(3, 0, ["Late filing fee", fee]);
+      r.cmp.forEach(function (c) { c.rows.push(["Late filing fee", fee]); });
+    }
     r.work = [["Extra tax", how, tax],
-      ["Interest, 234A", "1% × " + m234a + " months from 1 August " + Y + " (day after the original due date) to " + R.words(fd) + " on " + money(on) + " (the tax rounded down to ₹100)", i234a],
+      ["Interest, 234A", filed ? "None: you filed a return for the year" : "1% × " + m234a + " months from 1 August " + Y + " (day after the original due date) to " + R.words(fd) + " on " + money(on) + " (the tax rounded down to ₹100)", i234a],
       ["Interest, 234B", v.nob ? "Left out: you said advance tax or TDS covered most of the tax" : "1% × " + m234b + " months from 1 April " + Y + " to " + R.words(fd) + " on " + money(on), i234b],
       ["Tax plus interest", "", tax + interest],
       ["Extra tax at " + T.pct(pct), "Filed in the " + ["first", "second", "third", "fourth"][tier - 1] + " year after the financial year that follows the tax year" + (v.notice ? ", plus 10% because it replies to a section 280 notice" : ""), extra],
       ["Total payable with the return", "", total]];
+    if (fee) r.work.splice(5, 0, ["Late filing fee", "", fee]);
     if (y0 >= 2025 && fd <= Date.UTC(Y + 1, 2, 31)) r.hint = "<b>If you filed a return for " + yr + ", revise it instead.</b> A revised return is open until " + R.words(Date.UTC(Y + 1, 2, 31)) +
       " with no extra tax. The 25% band starts “after the expiry of the time available” for belated and revised returns (section 267(5)(a); 140B(3) of the 1961 Act), so for a filed return the updated return may not open before then: check the portal. See the " + R.link("revised-return-checker", "revised return checker") + ".";
-    r.notes = ["Interest is an estimate, on the extra tax rounded down to ₹100 (rule 269(c) of the Income-tax Rules, 2026). The portal works out sections 234A, 234B and 234C itself when you prepare the return, and the challan must match it. Section 234C is not counted here.",
+    r.notes = [filed ? "You said you filed a return for the year, so interest for filing late (234A, now section 423) is left out: section 267(3) lists only the interest on advance tax. If the portal adds it, pay what the portal shows." : "You said you never filed for the year, so interest for filing late (234A) and the late fee (234F, now section 428) are added: ₹1,000 if total income is ₹5 lakh or less, otherwise ₹5,000. There is no fee if your income was below the basic exemption.",
+      "Interest is an estimate, on the extra tax rounded down to ₹100 (rule 269(c) of the Income-tax Rules, 2026). The portal works out sections 234A, 234B and 234C itself when you prepare the return, and the challan must match it. Section 234C is not counted here.",
       "The penalty boxes assume the same tax and interest. If the department finds the income later, interest keeps running until it is paid, so those totals would be higher."];
     r.share = "An updated return for " + yr + " would cost about " + money(total) + ", against " + money(foundA) + " or more if the department finds the income.";
-    r.csv = [["Item", "Amount"], ["Extra tax", tax], ["Interest", interest], ["Extra tax at " + T.pct(pct), extra], ["Total", total]];
+    r.csv = [["Item", "Amount"], ["Extra tax", tax], ["Interest", interest], ["Extra tax at " + T.pct(pct), extra]].concat(fee ? [["Late filing fee", fee]] : [], [["Total", total]]);
     return r;
   };
 

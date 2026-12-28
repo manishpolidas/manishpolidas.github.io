@@ -21,6 +21,12 @@
   {"name": "NRI rent ₹6 lakh, no municipal tax: 70% = ₹4.2 lakh; 5% of ₹20,000 = 1,000, cess 1,040",
    "in": {"st": "nr", "reg": "new", "rent": 600000},
    "expect": {"n.hp": 420000, "n.total": 1040}},
+  {"name": "NRI, dividends only ₹5 lakh: flat 20% (section 207(1) Table Sl. No. 1) = 1,00,000, cess 1,04,000",
+   "in": {"st": "nr", "reg": "new", "int": 0, "div": 500000, "tds": 104000},
+   "expect": {"n.total": 104000, "n.bal": 0}},
+  {"name": "RNOR, the same dividends: slab rates and the rebate, nil",
+   "in": {"st": "rnor", "reg": "new", "int": 0, "div": 500000},
+   "expect": {"n.total": 0}},
   {"name": "Resident picked: sent to the income tax calculator",
    "in": {"st": "res", "int": 500000},
    "expect": {"verdict": "~income tax calculator"}}

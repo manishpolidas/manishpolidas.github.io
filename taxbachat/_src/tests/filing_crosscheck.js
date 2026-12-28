@@ -484,7 +484,7 @@ const sentences = (t) => String(t || "").split(/\n+/).flatMap((l) => l.replace(/
       if (w > Y + "-12-31") [62400, 62450, 10000, 123457].forEach((t) => U.push({ yr, when: w, taxk: t }));
     });
   });
-  const ur = await calc("updated-return-calculator", U.map((u) => ({ yr: u.yr, when: u.when, taxk: u.taxk, extra: "", rate: "", notice: false, nob: false })));
+  const ur = await calc("updated-return-calculator", U.map((u) => ({ yr: u.yr, when: u.when, taxk: u.taxk, extra: "", rate: "", notice: false, nob: false, filed: "no" })));
   const uref = await itx.evaluate((U) => U.map((u) => {
     const Y = +u.yr.slice(0, 4) + 1, X = TB.itax;
     const a = X.i234a({ tax: u.taxk, due: Y + "-07-31", filed: u.when }), b = X.i234b({ year: u.yr, assessed: u.taxk, adv: 0, end: u.when });
@@ -576,12 +576,12 @@ const sentences = (t) => String(t || "").split(/\n+/).flatMap((l) => l.replace(/
   const updBody = await bodyText("updated-return-calculator/");
   {
     const p = ex(updBody, "Rani");
-    const m = /₹([\d.]+) lakh of [^.]* out of her (\d{4}-\d\d) return \(taxable income ₹([\d.]+) lakh, (new|old) regime\)[\s\S]*?She files on (\d{1,2} \w+ \d{4}), in the \w+ year \((\d+)%\)\. Interest: (\d+) months of 234A[^,]*, and (\d+) months of 234B[^:]*: [^=]*= ₹([\d,]+)\. The extra tax is \d+% × [^=]*= ₹([\d,]+)\. She pays ₹([\d,]+)/.exec(p);
+    const m = /₹([\d.]+) lakh of [^.]* out of her (\d{4}-\d\d) return \(taxable income ₹([\d.]+) lakh, (new|old) regime\)[\s\S]*?She files on (\d{1,2} \w+ \d{4}), in the \w+ year \((\d+)%\)\. She had filed on time, so there is no (234A)\. Interest: (\d+) months of 234B[^:]*: [^=]*= ₹([\d,]+)\. The extra tax is \d+% × [^=]*= ₹([\d,]+)\. She pays ₹([\d,]+)/.exec(p);
     check("worked example parsed|updated-return-calculator|Rani", !!m, p.slice(0, 200));
     if (m) {
       const n = (await calc("updated-return-calculator", [{ yr: m[2], extra: +m[1] * 1e5, base: +m[3] * 1e5, regime: m[4], age: 30, when: isoOf(m[5]), taxk: "", rate: "", notice: false, nob: false }]))[0].n;
-      check("worked example recomputed|updated-return-calculator|Rani", Math.round(n.pct * 100) === +m[6] && n.m234a === +m[7] && n.m234b === +m[8] && n.interest === num(m[9]) && n.extra === num(m[10]) && n.total === num(m[11]),
-        "page: " + m[6] + "%, " + m[7] + "+" + m[8] + " months, " + m[9] + ", " + m[10] + ", " + m[11] + "; calculator: " + Math.round(n.pct * 100) + "%, " + n.m234a + "+" + n.m234b + ", " + inr(n.interest) + ", " + inr(n.extra) + ", " + inr(n.total));
+      check("worked example recomputed|updated-return-calculator|Rani", Math.round(n.pct * 100) === +m[6] && n.m234a === 0 && n.fee === 0 && n.m234b === +m[8] && n.interest === num(m[9]) && n.extra === num(m[10]) && n.total === num(m[11]),
+        "page: " + m[6] + "%, " + m[8] + " months of 234B, " + m[9] + ", " + m[10] + ", " + m[11] + "; calculator: " + Math.round(n.pct * 100) + "%, " + n.m234a + "+" + n.m234b + ", " + inr(n.interest) + ", " + inr(n.extra) + ", " + inr(n.total));
     }
   }
 

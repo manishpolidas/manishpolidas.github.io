@@ -206,7 +206,7 @@ MYTHS = [
      "The ₹50 figure is old and still circulates in payroll notes. Cash meal allowance paid with your salary is still fully taxed.",
      b("meal-vouchers"), None),
     ("salary", "gratuity-all", "All the gratuity you get is tax-free.",
-     "Gratuity is tax-free up to ₹20 lakh over your career for private-sector staff, and in full for government employees.",
+     "Gratuity is tax-free up to a formula amount, at most ₹20 lakh over your career, for private-sector staff, and in full for government employees.",
      "The limit covers your whole career, less any gratuity already exempted. Gratuity paid while you are still in the job is taxed.",
      b("gratuity"), t("gratuity-calculator", "Gratuity calculator")),
     ("salary", "leave-encashment-in-job", "Cash for unused leave is tax-free whenever you get it.",

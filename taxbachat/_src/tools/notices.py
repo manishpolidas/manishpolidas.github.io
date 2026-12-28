@@ -123,7 +123,7 @@ NOTICES = [
          kw="148a show cause reassessment reopening income escaped assessment information risk management search survey notice before 148",
          what="The officer thinks income has escaped assessment and gives you the information. Before reopening they must hear you.",
          level=3, why="If you do not satisfy the officer, a notice under 148 follows and the case is reopened.",
-         deadline="The notice gives a date, at least seven days and at most thirty days from the notice. Confirm the date in the notice itself.",
+         deadline="The notice gives the date. The 2025 Act sets no minimum or maximum, so go by the notice.",
          steps=["Open the notice under Pending Actions, then e-Proceedings, and read the information relied on.",
                 "Check it against your return, AIS and Form 26AS.",
                 "Reply with documents showing the income was reported, was not yours, or is not taxable.",

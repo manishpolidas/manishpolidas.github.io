@@ -268,7 +268,7 @@ def tools(ui):
                  + fld("ss", "Shares sold")
                  + fld("sp", "Sale price a share", "", dec=True)
                  + ui.date("sdt", "Sale date")
-                 + fld("sr", "Exchange rate on the sale date", "", dec=True)
+                 + fld("sr", "Exchange rate for the sale", "SBI TT buying rate on the last day of the month before the month of sale", dec=True)
                  + fld("scost", "Brokerage and other costs", "In rupees"),
                  "Leave blank if you have not sold")
         + ui.opt("Dividends on the shares",
@@ -300,7 +300,7 @@ def tools(ui):
                 ("At vest: salary", "The value of all the shares that vest (shares × price on the vest date × exchange rate) is a perquisite. It is salary for the year, taxed at your slab rate. "
                  "Withheld shares are part of it: they are a way of paying the tax, not a reduction."),
                 ("The exchange rate", "The State Bank of India’s telegraphic transfer buying rate on the last day of the month before the vest, for the perquisite. "
-                 "For the sale, the rate on the date of sale (Rule 206 of the Income-tax Rules, 2026, which replaces rule 115). Confirm the exact dates in the rule text."),
+                 "For the sale, the same rate on the last day of the month before the month of sale (rule 206 of the Income-tax Rules, 2026, item 6 of its table; old rule 115)."),
                 ("At sale: capital gains", "Cost is the perquisite already taxed. Foreign shares held more than 24 months are long-term, taxed at 12.5% with no indexation. "
                  "Held 24 months or less, the gain is taxed at your slab rate."),
                 ("Dividends and foreign tax", "Dividends are taxed at your slab rate. US tax withheld on them can be claimed as credit through Form 67 (for 2025-26 and earlier; Form 44 replaces it from tax year 2026-27, rule 76), up to the Indian tax on that income."),
@@ -310,7 +310,7 @@ def tools(ui):
              "That adds to her income at her top slab rate (30% plus cess); the calculator shows the exact tax, and how much of it the withheld shares cover.</p>"),
             ("Common mistakes", ui.bullets([
                 "Taxing only the shares you receive. The tax is on all the shares that vest, including those withheld.",
-                "Using the exchange rate on the sale date for the vest. The perquisite uses the rate for the vest.",
+                "Using the sale’s exchange rate for the vest. The perquisite uses the rate for the vest.",
                 "Counting 12 months for long-term. Foreign shares need more than 24 months.",
                 "Leaving the shares out of Schedule FA because they are held through your employer’s broker.",
                 "Not claiming credit for foreign tax withheld on dividends."])),
@@ -333,7 +333,7 @@ def tools(ui):
               + fld("bfee", "Fees when buying", "In rupees")
               + fld("sp", "Sale price a share, in dollars", "", "300", dec=True)
               + ui.date("sd", "Sale date")
-              + fld("sr", "Rupees per dollar on the sale date", "SBI telegraphic transfer buying rate", "88.00", dec=True)
+              + fld("sr", "Rupees per dollar for the sale", "SBI telegraphic transfer buying rate on the last day of the month before the month of sale", "88.00", dec=True)
               + fld("sfee", "Fees when selling", "In rupees"),
               note="Shares and ETFs bought abroad. Leave blank if you want only dividends or TCS.")
         + ui.opt("Dividends",
@@ -369,7 +369,7 @@ def tools(ui):
         related=["foreign-tax-credit-on-rsus", "tcs-on-foreign-remittances", "dtaa-relief-and-foreign-tax-credit", "hold-esop-shares-for-long-term-rates"],
         sections=[
             ("How foreign shares are taxed", ui.steps([
-                ("Convert at the right rates", "Cost in rupees uses the State Bank of India’s telegraphic transfer buying rate for the buy date; sale value uses the rate for the sale date. "
+                ("Convert at the right rates", "Cost in rupees uses the State Bank of India’s telegraphic transfer buying rate for the buy date; sale value uses that rate on the last day of the month before the month of sale (rule 206 of the Income-tax Rules, 2026). The rule does not give a separate date for the cost. "
                  "The rupee’s fall is part of your gain. The rule is Rule 206 of the Income-tax Rules, 2026 (old rule 115); check its dates."),
                 ("Long-term after 24 months", "Shares held abroad count as long-term only after more than 24 months. The tax is 12.5% with no indexation. The ₹1.25 lakh exemption is for listed Indian shares only."),
                 ("Short-term at slab rate", "Sold in 24 months or less, the gain is added to your income and taxed at your slab rate, up to 30% plus cess."),

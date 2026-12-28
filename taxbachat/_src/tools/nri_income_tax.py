@@ -47,7 +47,8 @@ def tools(ui):
                 + fld("mtax", "Municipal tax you paid on that house")
                 + fld("hint", "Interest on a loan for that house", "This year's interest")
                 + fld("int", "Interest: NRO account, deposits, bonds", "NRE and FCNR interest is tax-free for an NRI: leave it out")
-                + fld("oth", "Other income at slab rates", "Dividends, other short-term gains, anything else")
+                + fld("div", "Dividends from Indian companies and mutual funds", "Taxed at 20% for a non-resident; at slab rates for an RNOR")
+                + fld("oth", "Other income at slab rates", "Other short-term gains, anything else")
                 + fld("stcg", "Short-term gains on listed shares and equity funds", "Taxed at a special rate")
                 + fld("ltcgs", "Long-term gains on listed shares and equity funds", "A special rate above the yearly exempt amount")
                 + fld("ltcgo", "Other long-term gains (property, unlisted shares, gold)", "Taxed at a special rate"))
@@ -83,6 +84,7 @@ def tools(ui):
                 "Gains at special rates can't use the unused basic exemption: sections 196 and 198 (old 111A and 112A) "
                 "allow that only to a resident.",
                 "The old regime's higher exemption at 60 and 80 is for residents; a non-resident gets the basic one at any age.",
+                "Dividends are taxed at a flat 20% for a non-resident (section 207), whatever your slab. A tax treaty may cut that.",
                 "An RNOR is resident, so gets the rebate and the exemption against gains; foreign income is still left out.",
             ])),
             ("TDS and the refund", ui.bullets([
@@ -92,7 +94,7 @@ def tools(ui):
                 "cut, you may not need to file; check the break linked below.",
             ])),
             ("Questions", ui.faq([
-                ("Is NRE interest taxed?", "No, while you are a non-resident (or RNOR). Leave it out. NRO interest is taxed."),
+                ("Is NRE interest taxed?", "No, while you live outside India under the foreign exchange law (FEMA). Leave it out. After you return for good it is taxed, even if you are still RNOR. NRO interest is always taxed."),
                 ("Does the new regime apply to NRIs?", "Yes. It is the default for any individual; you can choose the old "
                  "regime in your return."),
                 ("What about tax paid abroad?", "A non-resident is taxed in India only on Indian income, so foreign tax "

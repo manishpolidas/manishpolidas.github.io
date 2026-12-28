@@ -102,7 +102,7 @@ export function results(box, outs, o = {}) {
   const isPdf = one && outs[0].blob.type === "application/pdf";
   const saved = o.before && one && total < o.before ? Math.round((1 - total / o.before) * 100) : 0;
   const list = el("ul.outs", {}, outs.slice(0, 200).map((x) => {
-    const pic = x.blob.type.startsWith("image/") && outs.length <= 60;
+    const pic = x.blob.type.startsWith("image/") && x.blob.type !== "image/tiff" && outs.length <= 60;
     return el("li", {}, pic && el("img", { src: URL.createObjectURL(x.blob), alt: "", loading: "lazy" }), el("span", {}, el("b", {}, x.name), el("i", {}, size(x.blob.size) + (x.note ? " · " + x.note : ""))), el("button.btn.ghost.small", { type: "button", "aria-label": "Download " + x.name, onclick: () => download(x.blob, x.name) }, "Download"));
   }));
   const view = isPdf && el("button.btn.ghost", { type: "button", onclick: () => window.open(URL.createObjectURL(outs[0].blob), "_blank") }, "Preview");

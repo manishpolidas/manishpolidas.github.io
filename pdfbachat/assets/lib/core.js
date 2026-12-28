@@ -80,7 +80,7 @@ export const rangeName = (ix) => {
 /* ---------- Opening ---------- */
 export async function openJs(bytes, password) {
   const m = await L.js();
-  const task = m.getDocument({ data: bytes.slice(), password, cMapUrl: V + "pdfjs/cmaps/", cMapPacked: true, standardFontDataUrl: V + "pdfjs/standard_fonts/", wasmUrl: V + "pdfjs/wasm/", iccUrl: V + "pdfjs/iccs/", isEvalSupported: false, enableXfa: false, verbosity: 0 });
+  const task = m.getDocument({ fontExtraProperties: true, data: bytes.slice(), password, cMapUrl: V + "pdfjs/cmaps/", cMapPacked: true, standardFontDataUrl: V + "pdfjs/standard_fonts/", wasmUrl: V + "pdfjs/wasm/", iccUrl: V + "pdfjs/iccs/", isEvalSupported: false, enableXfa: false, verbosity: 0 });
   return task.promise;
 }
 export async function openLib(bytes, o = {}) {

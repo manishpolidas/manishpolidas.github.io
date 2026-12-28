@@ -192,7 +192,7 @@ export async function xlsxOf(sheets, { numbers = true } = {}) {
 /** Text of a page as boxes: lines that belong together share one. */
 export function textBoxes(its) {
   const boxes = [];
-  its = its.filter((i) => !i.field); // those are already in the picture
+  its = its.filter((i) => !(i.field && /^\[[x ]\]$/.test(i.s))); // tick boxes are already in the picture
   for (const r of rows(its, 0.9)) for (const s of r.segs) {
     let b = null;
     for (let i = boxes.length - 1; i >= 0 && !b; i--) { const q = boxes[i], l = q.lines[q.lines.length - 1], g = r.y - l.y; if (g > 0 && g < 1.45 * r.size && Math.abs(l.size - r.size) < 0.6 && (q.lead == null || Math.abs(g - q.lead) < 1) && l.text.length > 18 && (Math.abs(l.x - s.x) < 2 || Math.abs(l.x + l.x2 - s.x - s.x2) < 3)) b = q; }

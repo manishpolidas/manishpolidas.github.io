@@ -1,7 +1,7 @@
 {
  "files": {
   "calculators/index.html": {
-   "raw": 438272,
+   "raw": 440320,
    "gz": 124928
   },
   "index.html": {
@@ -9,15 +9,15 @@
    "gz": 72704
   },
   "ask/index.html": {
-   "raw": 296960,
-   "gz": 96256
+   "raw": 297984,
+   "gz": 97280
   },
   "tax-saving-plan/index.html": {
    "raw": 195584,
    "gz": 56320
   },
   "whats-new/index.html": {
-   "raw": 168960,
+   "raw": 169984,
    "gz": 50176
   },
   "hi/income-heads-finder/index.html": {
@@ -229,8 +229,8 @@
    "gz": 20480
   },
   "assets/t/ask-index.js": {
-   "raw": 319488,
-   "gz": 95232
+   "raw": 320512,
+   "gz": 96256
   },
   "assets/t/my-core.js": {
    "raw": 58368,
@@ -302,12 +302,12 @@
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 789504,
-   "gz": 251904,
+   "raw": 792576,
+   "gz": 252928,
    "why": "Ask TaxBachat: every question and answer once as readable HTML in the page, the rest of the search data (break index, other wordings, links) in ask-index.js, cached; the answers are the page"
   },
   "calculators/": {
-   "raw": 503808,
+   "raw": 504832,
    "gz": 147456,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
@@ -537,8 +537,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/full-and-final-settlement-calculator/": {
-   "raw": 911360,
-   "gz": 216064,
+   "raw": 912384,
+   "gz": 217088,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/general-provident-fund-gpf/": {
@@ -547,7 +547,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/gratuity-calculator/": {
-   "raw": 922624,
+   "raw": 924672,
    "gz": 219136,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -632,7 +632,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/leave-encashment-calculator/": {
-   "raw": 889856,
+   "raw": 891904,
    "gz": 211968,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -832,7 +832,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/pro-life-events-plan/": {
-   "raw": 1083392,
+   "raw": 1084416,
    "gz": 263168,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -852,7 +852,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/pro-retirement-plan/": {
-   "raw": 979968,
+   "raw": 980992,
    "gz": 239616,
    "why": "set by --update: say why this page is heavier than its class"
   },

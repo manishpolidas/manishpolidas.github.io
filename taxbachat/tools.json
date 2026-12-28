@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 510,
+ "count": 513,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1855,6 +1855,30 @@
     "int": "200000"
    },
    "empty": "Enter the age to see the answer."
+  },
+  {
+   "slug": "ppf-maturity-choices",
+   "name": "PPF completed 15 years: your choices",
+   "group": "schemes",
+   "blurb": "PPF completing 15 years? See the date, your three choices, and the last day to say you want to go on depositing.",
+   "url": "https://manishpolidas.github.io/taxbachat/ppf-maturity-choices/",
+   "keywords": [
+    "ppf matured what to do",
+    "ppf maturity date",
+    "ppf after 15 years",
+    "ppf extension",
+    "ppf form 4",
+    "extend ppf with contribution",
+    "ppf extension without deposit",
+    "ppf extension last date",
+    "ppf 15 saal baad",
+    "ppf closure form 3"
+   ],
+   "example": {
+    "od": "2011-07-10",
+    "ext": "no"
+   },
+   "empty": "Enter the date you opened the PPF account."
   },
   {
    "slug": "personal-loan-true-cost-calculator",
@@ -11218,6 +11242,32 @@
    "empty": "Enter the jewellery, coins or bars you are bringing, in grams."
   },
   {
+   "slug": "itr-e-verification-checker",
+   "name": "ITR e-verification: last date checker",
+   "group": "filing",
+   "blurb": "Filed your return? See the last day to verify it, the ways to do it, and what happens if you are late.",
+   "url": "https://manishpolidas.github.io/taxbachat/itr-e-verification-checker/",
+   "keywords": [
+    "itr e-verify last date",
+    "e verify itr",
+    "itr verification time limit",
+    "itr v 30 days",
+    "itr not verified",
+    "late e verification",
+    "condonation of delay itr",
+    "itr-v post bengaluru",
+    "itr verify nahi kiya",
+    "e verify kab tak"
+   ],
+   "example": {
+    "fd": "2026-12-20",
+    "st": "no",
+    "yr": "2025",
+    "typ": "sal"
+   },
+   "empty": "Enter the date you filed your return."
+  },
+  {
    "slug": "deposit-insurance-cover-checker",
    "name": "Is my bank deposit insured?",
    "group": "money",
@@ -11859,6 +11909,32 @@
    ],
    "example": {},
    "empty": "Start by using any calculator: nothing is saved in this browser yet."
+  },
+  {
+   "slug": "pf-claim-rejected",
+   "name": "PF claim rejected: what to fix",
+   "group": "money",
+   "blurb": "PF withdrawal rejected? Pick the reason. See what to compare, who can correct it, and a message you can copy.",
+   "url": "https://manishpolidas.github.io/taxbachat/pf-claim-rejected/",
+   "keywords": [
+    "pf claim rejected reason",
+    "epf claim rejected",
+    "pf withdrawal rejected",
+    "pf name mismatch",
+    "date of exit not updated pf",
+    "pf bank account not verified",
+    "epfo grievance",
+    "epfigms complaint",
+    "pf claim reject ho gaya",
+    "pf nahi mil raha"
+   ],
+   "example": {
+    "why": "exit",
+    "kyc": "yes",
+    "old": "no",
+    "emp": "yes"
+   },
+   "empty": "Choose the reason closest to yours."
   },
   {
    "slug": "pf-withdrawal-eligibility-checker",

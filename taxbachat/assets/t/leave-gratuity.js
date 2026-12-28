@@ -20,6 +20,11 @@
   // ---- END round-88 gratuity-calculator
 
   TB.tool({
+    render: function (r, v) {   // round-104 H11
+      LV.ease([].concat(v.how === "working" || v.sector === "govt" ? ["recv"] : [], v.sector === "not" ? ["avg10"] : []),
+        r.n && r.n.eligible && v.sector === "cov" && v.rule50 && !v.total ? "Is basic pay less than half of your total pay? Then the law can give you more. Add your total pay in “DA and total pay” above." :
+        r.n && r.n.taxable > 0 && !v.sal ? "The tax here counts this as your only pay in the year. Add your other salary in the section above for the right tax." : "");
+    },
     calc: function (v) {
       if (v.how === "working") {
         // The guide says only: "Gratuity paid while you are still in the job is taxed." No exemption, no 5-year test, no ceiling.

@@ -3,6 +3,9 @@
   var T = TB.T, LV = TB.leave;
 
   TB.tool({
+    render: function (r, v) {   // round-104 H16
+      LV.ease([], r.n && r.n.taxable > 0 && !v.sal ? "The tax here counts this as your only pay in the year. Add your other salary in the section above for the right tax." : "");
+    },
     calc: function (v) {
       var leaving = v.when !== "work", govt = v.sector === "govt";
       var days = v.credit || 0;

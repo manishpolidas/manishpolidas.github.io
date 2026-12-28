@@ -83,4 +83,20 @@
     var b = TB.tax.compute(Object.assign({}, o, { salary: o.salary + Math.max(0, extra) }));
     return { without: a, withIt: b, tax: b.total - a.total };
   };
+
+  // ---- BEGIN round-104 H4, H11, H16: the shorter forms (tools/leaving.py). Nothing here changes a figure.
+  // need: ids of boxes this answer asks for; the fold around one opens when the answer starts to ask for it, and can be shut again.
+  // tip: words for the line under the tax fold, shown while the salary box is blank ("" hides it). English on every page.
+  var asked = {};
+  L.ease = function (need, tip) {
+    var now = {}, p = document.getElementById("lv-sal");
+    need.forEach(function (id) {
+      var e = document.getElementById(id), d = e && e.closest("details");
+      now[id] = 1;
+      if (d && !asked[id]) d.open = true;
+    });
+    asked = now;
+    if (p) { p.hidden = !tip; p.textContent = tip || ""; }
+  };
+  // ---- END round-104
 })();

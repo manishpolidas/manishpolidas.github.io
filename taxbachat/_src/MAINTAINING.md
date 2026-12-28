@@ -40,6 +40,17 @@ The rates (PPF, Sukanya, SCSS, NSC, KVP, the 5-year post-office deposit and the 
    A grep such as `grep -rnE "\b(7\.1|8\.2|7\.7|7\.5)\b" tools static/t data` (with the old rates) finds strays.
 4. Move the `STALE_TEXT` rows for the quarter (small-savings-rates, ppf-calculator, rbi-floating-rate-bonds-calculator).
 
+## Colours
+
+One look ("Ledger"), light and dark. All colours are variables at the top of `static/site.css`; use them, never a
+literal colour. Main ones: `--bg` cream page, `--face`/`--paper` cards and fields, `--ink`, `--muted`, `--rule` (field
+borders), `--hair` (dividers), `--edge` (card outlines), `--accent`/`--accent-ink` (buttons), `--accText` (orange text),
+`--save`/`--save-ink` (green), `--focus`. The same in light and dark: `--band`, `--band-ink`, `--band-muted`,
+`--band-rule`, `--band-acc` (near-black bands) and `--save-band`, `--save-band-ink` (green result bar). The dark values
+are written twice there (chosen, and by the device). If `--bg` changes, change it in `THEME_META` and the manifest in
+build.py and in `paintMeta()` in static/site.js too. `node tests/skins.js` checks the contrast of every pair, the page
+background in those places, and that a colour theme saved in the past is dropped with the dark or light choice kept.
+
 ## Budget day
 
 One block holds next year's figures: `BUDGET` in `static/tax.js`, between the `budget-day` markers. While it is empty the

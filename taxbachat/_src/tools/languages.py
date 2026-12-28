@@ -26,7 +26,7 @@ CSS = """
 .lang-g li{margin:8px 0}
 .lang-g section{margin-top:34px}
 .lang-sw{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.lang-sw a,.lang-sw span{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:1px solid var(--rule);border-radius:22px;text-decoration:none;color:var(--ink);font-size:17px;line-height:1.4}
+.lang-sw a,.lang-sw span{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:1px solid var(--rule);border-radius:var(--r);text-decoration:none;color:var(--ink);font-size:17px;line-height:1.4}
 .lang-sw span{background:var(--ink);color:var(--onInk);border-color:var(--ink)}
 .lang-note{border-left:4px solid var(--acc);background:var(--face);padding:12px 16px;margin:16px 0}
 .lang-note p{margin:6px 0}
@@ -126,7 +126,7 @@ def _guide(ui, mods, c):
     body = (
         f'<article class="bp lang-g" lang="{c}">'
         f'{crumb}'
-        f'<h1 class="lang-h1">{E(L["h1"])}</h1><p>{E(L["lede"])}</p>'
+        f'{_band(ui, c, L["h1"]) + _icon_cards(ui, c) if c in I18N.codes() else "<h1 class=lang-h1>" + E(L["h1"]) + "</h1>"}<p>{E(L["lede"])}</p>'
         f'{sw}'
         f'<div class="lang-note"><p>{E(L["note"])}</p><p lang="en-IN">{E(NOTE_EN)}</p></div>'
         f'<section id="regime"><h2>{E(s1["h"])}</h2><p>{_links(ui, L, s1["intro"])}</p>'
@@ -146,7 +146,7 @@ def _guide(ui, mods, c):
         f'{sw_end}</article>'
     )
     body = _own(c, body)
-    return dict(rel=guide_rel(c), title=L["title"], desc=L["desc"], body=body, css=CSS, lang=_tag(c), head=_hreflang(mods), modified=CHECKED)
+    return dict(rel=guide_rel(c), title=L["title"], desc=L["desc"], body=body, css=CSS, scripts=("langhome.js",), lang=_tag(c), head=_hreflang(mods), modified=CHECKED)
 
 
 # ---- BEGIN seo-multilingual L2 L3 L4
@@ -198,17 +198,51 @@ def _own(c, body):
     return I18N.links(c, body) if c in I18N.codes() else body
 
 
-def _cards(c):
-    p = I18N.pkg(c)
-    return "".join(f'<a href="{C.BASE}{c}/{s}/"><b>{p.PAGES[s]["name"]}</b><span>{p.PAGES[s]["blurb"]}</span></a>'
-                   for s in p.SLUGS)
+def _cards(ui, c):
+    """The language's calculators under their subjects (ledger P2)."""
+    p, T = I18N.pkg(c), I18N.table(c)
+    one = lambda s: f'<a href="{C.BASE}{c}/{s}/"><b>{p.PAGES[s]["name"]}</b><span>{p.PAGES[s]["blurb"]}</span></a>'
+    return "".join(f'<h3 id="c-{k}">{T.tr(ui.GROUPS[k][0])}</h3><div class="tcards">{"".join(one(s) for s in v)}</div>'
+                   for k, v in _by_group(ui, c).items())
+
+
+# ---- BEGIN ledger P2: the top of a language's page: search on a dark band, icon cards, calculators by subject
+# Subjects in this order; a card and a heading are left out when the language has no calculator in that subject. The
+# words are the calculators groups' names (build.py GROUPS) and the menu's, already in every language's table.
+CARD_NAMES = {"salary": "Salary", "filing": "Filing and notices", "invest": "Investments and capital gains", "money": "Home loan",
+              "business": "Business", "family": "Family, seniors and retirement"}
+
+
+def _band(ui, c, h1):
+    lab = ui.E(_calcs_in(c))
+    return (f'<div class="hband dark" id="find"><h1 class="lang-h1">{ui.E(h1)}</h1>'
+            f'<form class="hf" action="#calculators" method="get" role="search">'
+            + (f'<label for="hq">{lab}</label>' if h1 != _calcs_in(c) else f'<label for="hq" class="vh">{lab}</label>')
+            + f'<div class="hfb">{ui.FIND_ICON}<input id="hq" name="q" type="search" placeholder="HRA, 80C, GST" autocomplete="off" '
+            f'enterkeyhint="search"></div></form><div id="hres" class="hres" hidden></div><p id="hsay" class="vh" role="status"></p></div>')
+
+
+def _by_group(ui, c):
+    """{group: [slug]} of the language's calculators, in the calculators hub's order."""
+    g = {t["slug"]: t["group"] for t in ui.TOOLS}
+    g.update({"old-vs-new": "tax", "salary-simulator": "salary", "sections": "filing"})
+    out = {k: [] for k in ui.GROUPS}
+    for s in I18N.pkg(c).SLUGS:
+        out[g.get(s, "tax")].append(s)
+    return {k: v for k, v in out.items() if v}
+
+
+def _icon_cards(ui, c):
+    T, have = I18N.table(c), _by_group(ui, c)
+    return ('<div class="hcards">' + "".join(ui.icon_card(k, f"#c-{k}", T.tr(n)) for k, n in CARD_NAMES.items() if k in have) + '</div>')
+# ---- END ledger P2
 
 
 def _calcs(ui, c):
     """The guide's section listing the language's calculators, with their names and blurbs in the language."""
     if c not in I18N.codes():
         return ""
-    return f'<section id="calculators"><h2>{ui.E(_calcs_in(c))}</h2><div class="tcards">{_cards(c)}</div></section>'
+    return f'<section id="calculators"><h2>{ui.E(_calcs_in(c))}</h2>{_cards(ui, c)}</section>'
 
 
 def _home(ui, mods, c):
@@ -219,9 +253,9 @@ def _home(ui, mods, c):
     sw = _switch(ui, mods, c)
     sw_end = sw.replace('aria-label="Language"', 'aria-label="Language, end of page"', 1)
     body = (f'<article class="bp lang-g lang-home" lang="{_tag(c)}">{_crumb(ui, c)}'
-            f'<h1 class="lang-h1">{ui.E(h1)}</h1><p>{intro}</p>'
+            f'{_band(ui, c, h1)}{_icon_cards(ui, c)}<p>{intro}</p>'
             f'<div class="lang-note"><p>{p.CHROME["tail"]}</p></div>{sw}'
-            f'<section id="calculators"><h2>{T.tr("All calculators")}</h2><div class="tcards">{_cards(c)}</div></section>'
+            f'<section id="calculators"><h2>{T.tr("All calculators")}</h2>{_cards(ui, c)}</section>'
             f'{sw_end}</article>')
     sep = "، " if Lr["dir"] == "rtl" else ", "
     runs = re.sub(r"<[^>]*>", "", T.E.get(HOME_INTRO[0], ""))
@@ -233,7 +267,7 @@ def _home(ui, mods, c):
         if len(desc) <= 160:
             break
     return dict(rel=guide_rel(c), title=f"{h1} | {C.SITE_NAME}", desc=desc,
-                body=_own(c, body), css=CSS, lang=_tag(c), head=_hreflang(mods))
+                body=_own(c, body), css=CSS, scripts=("langhome.js",), lang=_tag(c), head=_hreflang(mods))
 # ---- END seo-multilingual L2 L3 L4
 
 

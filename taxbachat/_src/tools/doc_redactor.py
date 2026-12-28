@@ -14,7 +14,7 @@ VERIFIED = "2026-12-26"
 PORTAL = "https://www.incometax.gov.in/iec/foportal/"
 SRC = [("Income Tax Department e-filing portal (where Form 16 details, the AIS and Form 26AS can be checked)", PORTAL)]
 
-CSS = (".dr-wrap{margin:8px 0;border:1px solid var(--line,#ccc);background:#f4f4f4;text-align:center}"
+CSS = (".dr-wrap{margin:8px 0;border:1px solid var(--line);background:var(--bg);text-align:center}"
        ".dr-wrap canvas{max-width:100%;height:auto;touch-action:none;cursor:crosshair;display:block;margin:0 auto}"
        ".dr-bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.dr-l{margin:6px 0 0;padding-inline-start:20px}")
 

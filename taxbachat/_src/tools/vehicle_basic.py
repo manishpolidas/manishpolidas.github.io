@@ -22,7 +22,7 @@ CSS = (
     ".vb-ct{margin:0 0 6px;font-weight:600}"
     ".vb-chips>div{display:flex;flex-wrap:wrap;gap:8px}"
     ".vb-chip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border:1px solid var(--hair);"
-    "border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-align:left}"
+    "border-radius:var(--r);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-align:left}"
     ".vb-chip small{font-weight:400;color:var(--muted);font-size:12.5px}"
     ".vb-chip:hover,.vb-chip:focus-visible{border-color:var(--accText)}"
 )

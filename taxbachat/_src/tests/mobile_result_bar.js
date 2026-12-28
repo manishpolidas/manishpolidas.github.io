@@ -1,9 +1,9 @@
-// Phone result bar (static/rbar.js, the "Phone result bar" block in site.css, rbar=True in a tool dict) at 390px:
+// Phone result bar (static/rbar.js, the "Phone result bar" block in site.css, every calculator) at 390px:
 // hidden with no result and while the headline is on screen; shown once the headline is below the screen, with the
 // headline's text after every edit; "See result" scrolls to it; nothing on the page moves when it shows; a focused field
 // is not left under it; no live region of its own; text and link 4.5:1 or better in every look, light and dark;
-// hidden when printing; no slide under reduced motion; never on a wide screen; Hindi pages; tools that don't opt in
-// have no bar.
+// hidden when printing; no slide under reduced motion; never on a wide screen; Hindi pages; every
+// calculator has it, with the figure large when the answer is an amount and words alone when it is not.
 //   node taxbachat/_src/tests/mobile_result_bar.js   (build first)
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
@@ -11,7 +11,7 @@ const serve = require("./serve");
 const SITE = path.resolve(__dirname, "../..");
 const TOOLS = JSON.parse(fs.readFileSync(path.join(SITE, "tools.json"), "utf8")).tools;
 const EX = Object.fromEntries(TOOLS.map((t) => [t.slug, t.example || {}]));
-const SKINS = ["classic", "calm", "editorial", "soft"];
+const SKINS = ["classic"];  // Ledger: one look only
 // [page, field to type a figure into, figure, a second figure]
 const PAGES = [
   ["income-tax-calculator", "#salary", null, "2400000"],
@@ -86,6 +86,12 @@ const norm = (s) => String(s || "").replace(/\s+/g, " ").trim();
     s = await state(page);
     ok(s && s.text === s.head, rel + ": after a second edit, bar '" + (s && s.text) + "' vs headline '" + (s && s.head) + "'");
     // nothing on the page moves when the bar shows or hides: the page height and the form's place are unchanged
+    // Back to a figure whose headline is below the screen from the top of the page: with 12,34,567 old-vs-new hides its
+    // deductions row, so its headline is already on screen there and the bar is rightly off.
+    await page.fill(field, val2);
+    await page.waitForTimeout(350);
+    await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(250);
+    ok((await state(page)).on, rel + ": bar not shown at the top of the page");
     const lay = await page.evaluate(async () => {
       const f = document.querySelector(".calc[data-rbar] form"), m = () => [document.documentElement.scrollHeight, Math.round(f.getBoundingClientRect().top + scrollY)];
       const a = m(), b = document.getElementById("rbar");
@@ -188,8 +194,14 @@ const norm = (s) => String(s || "").replace(/\s+/g, " ").trim();
     await page.waitForTimeout(350);
     const s = await state(page);
     ok(s && s.on, "1280px to 390px: bar not shown after narrowing");
-    await page.goto(base + "gratuity-calculator/", { waitUntil: "load" });
-    ok(await page.locator("#rbar").count() === 0, "gratuity-calculator: has a bar but did not opt in");
+    // every calculator has the bar: money answers show the figure large, word answers only the headline's words
+    for (const [slug, money] of [["gratuity-calculator", true], ["train-ticket-refund-calculator", true], ["residential-status-calculator", false], ["which-itr-form", false]]) {
+      await page.goto(base + slug + "/?" + new URLSearchParams(EX[slug]), { waitUntil: "load" });
+      await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(350);
+      const b = await state(page), f = await page.evaluate(() => { const x = document.querySelector("#rbar .rbar-f"); return x.hidden ? "" : x.textContent; });
+      ok(b && b.on && b.text === b.head, slug + ": bar '" + (b && b.text) + "' vs headline '" + (b && b.head) + "'");
+      ok(money ? /^₹/.test(f) && b.head.includes(f) : f === "", slug + ": large figure '" + f + "'");
+    }
     await ctx.close();
   }
   await browser.close(); srv.close();

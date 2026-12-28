@@ -14,7 +14,7 @@
 const { chromium } = require("playwright");
 const serve = require("./serve");
 
-const LOOKS = ["classic", "calm", "editorial", "soft"];
+const LOOKS = ["classic"];  // Ledger: one look only
 const DEC = "2026-12-22T12:00:00+05:30";
 // name, page, query, clock, scope (CSS selector of the feature), viewport width, set-up in the page
 const CASES = [

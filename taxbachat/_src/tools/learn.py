@@ -871,7 +871,7 @@ def files(ui):
 # ---------------------------------------------------------------------------------------------- CSS
 CSS_COMMON = """
 .learn-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.learn-chip{min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:20px;background:var(--face);color:var(--ink);font:500 15px var(--f);cursor:pointer}
+.learn-chip{min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:var(--r);background:var(--face);color:var(--ink);font:500 15px var(--f);cursor:pointer}
 .learn-chip[aria-pressed=true]{background:var(--ink);color:var(--onInk);border-color:var(--ink)}
 .learn-lead{max-width:62ch}
 .learn-src{font-size:13.5px;color:var(--muted)}
@@ -881,15 +881,15 @@ CSS_COMMON = """
 CSS_QUIZ = CSS_COMMON + """
 .learn-q{margin:18px 0;padding:18px}
 .learn-rounds{display:grid;gap:12px;margin:18px 0}
-.learn-round{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid var(--rule);border-radius:10px;background:var(--face)}
+.learn-round{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid var(--rule);border-radius:var(--r);background:var(--face)}
 .learn-round h2{font-size:18px;margin:0}.learn-round p{margin:2px 0 0;font-size:14.5px;color:var(--muted)}
 .learn-score{font:600 15px var(--c);color:var(--accText)}
-.learn-bar{height:6px;border-radius:3px;background:var(--hair);margin:0 0 14px;overflow:hidden}
+.learn-bar{height:6px;border-radius:var(--r);background:var(--hair);margin:0 0 14px;overflow:hidden}
 .learn-bar i{display:block;height:100%;background:var(--ink);width:0}
 .learn-meta{font-size:14px;color:var(--muted);margin:0 0 6px}
 .learn-q h2{font-size:20px;line-height:1.35;margin:0 0 14px}
 .learn-opts{display:grid;gap:10px}
-.learn-opt{display:block;width:100%;text-align:left;min-height:48px;padding:10px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);font:500 16px/1.35 var(--f);cursor:pointer}
+.learn-opt{display:block;width:100%;text-align:left;min-height:48px;padding:10px 14px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);color:var(--ink);font:500 16px/1.35 var(--f);cursor:pointer}
 .learn-opt:hover:not(:disabled){border-color:var(--ink)}
 .learn-opt:disabled{cursor:default;opacity:1}
 .learn-opt.learn-right{border:2px solid var(--green);background:var(--paper)}
@@ -907,7 +907,7 @@ CSS_QUIZ = CSS_COMMON + """
 """
 
 CSS_MYTHS = CSS_COMMON + """
-.learn-find{display:block;width:100%;max-width:420px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);font:16px var(--f);margin:6px 0}
+.learn-find{display:block;width:100%;max-width:420px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);color:var(--ink);font:16px var(--f);margin:6px 0}
 .learn-g{margin:30px 0 0}.learn-g h2{font-size:21px;margin:0 0 6px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
 .learn-m{padding:16px 0;border-bottom:1px solid var(--hair)}
 .learn-m:target{background:var(--face);outline:2px solid var(--acc);outline-offset:4px}
@@ -936,7 +936,7 @@ CSS_TIPS = CSS_COMMON + """
 .learn-mo{margin:28px 0 0}
 .learn-mo h2{font-size:20px;margin:0 0 6px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
 .learn-mo.learn-cur h2{border-bottom-color:var(--acc)}
-.learn-mo .learn-pill{display:inline-block;margin-left:10px;padding:1px 10px;border-radius:12px;background:var(--acc);color:var(--onAcc);font:600 13px var(--f);vertical-align:middle}
+.learn-mo .learn-pill{display:inline-block;margin-left:10px;padding:1px 10px;border-radius:var(--r);background:var(--acc);color:var(--onAcc);font:600 13px var(--f);vertical-align:middle}
 .learn-sec{margin-left:0;font-size:13px;color:var(--muted);font-weight:400}
 .learn-l{list-style:none;margin:0;padding:0}
 .learn-i{display:grid;grid-template-columns:58px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--hair)}
@@ -947,9 +947,9 @@ CSS_TIPS = CSS_COMMON + """
 .learn-i h3{font-size:16.5px;margin:0 0 4px;line-height:1.3}.learn-i p{margin:0 0 6px;font-size:15px}
 .learn-meta2{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13.5px;color:var(--muted)}
 .learn-meta2 a{color:var(--ink)}
-.learn-tag{display:inline-block;padding:1px 8px;border:1px solid var(--rule);border-radius:10px;font-size:12.5px}
+.learn-tag{display:inline-block;padding:1px 8px;border:1px solid var(--rule);border-radius:var(--r);font-size:12.5px}
 .learn-tag.learn-todo,.learn-tag.learn-usual{border-style:dashed}
-.learn-add{min-height:40px;padding:0 12px;border:1px solid var(--rule);border-radius:6px;background:transparent;color:var(--ink);font:500 14px var(--f);cursor:pointer}
+.learn-add{min-height:40px;padding:0 12px;border:1px solid var(--rule);border-radius:var(--r);background:transparent;color:var(--ink);font:500 14px var(--f);cursor:pointer}
 .learn-cnt{color:var(--muted);font-size:14.5px}
 @media (max-width:480px){.learn-i{grid-template-columns:48px minmax(0,1fr);gap:4px 10px}.learn-dt b{font-size:21px}}
 """

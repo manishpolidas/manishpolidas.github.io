@@ -598,8 +598,8 @@ E.update({
     "Runs in your browser. Nothing you type leaves this device.": "તમારા બ્રાઉઝરમાં ચાલે છે. તમે જે લખો છો તે આ ડિવાઇસની બહાર જતું નથી.",
     "Privacy": "ગોપનીયતા", "Install app": "ઍપ ઇન્સ્ટૉલ કરો",
     "Breaks": "છૂટ", "Calculators": "કેલ્ક્યુલેટર", "Calendar": "કેલેન્ડર", "Ask": "પૂછો", "Mine": "મારું", "Menu": "મેનુ",
-    "Dark theme": "ડાર્ક થીમ", "Look": "દેખાવ", "Choose a look": "દેખાવ પસંદ કરો", "Classic": "ક્લાસિક", "Calm fintech": "શાંત ફિનટેક",
-    "Bold editorial": "બોલ્ડ એડિટોરિયલ", "Soft cards": "નરમ કાર્ડ", "Tax year for the calculators": "કેલ્ક્યુલેટર માટે ટેક્સ વર્ષ",
+    "Dark theme": "ડાર્ક થીમ",
+    "Tax year for the calculators": "કેલ્ક્યુલેટર માટે ટેક્સ વર્ષ",
 })
 # ---- site menu and footer link lists (build.py menu_links() and footer(); topic and reader names from config.py)
 E.update({

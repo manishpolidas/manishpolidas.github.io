@@ -5,7 +5,7 @@ const { chromium } = require("playwright");
 const serve = require("./serve");
 const PAGES = [["income-tax-calculator/", "#salary", "1800000", "18,00,000"], ["hra-calculator/", "#basic", "720000", "7,20,000", { "#hra": "300000", "#rent": "25000" }],
   ["hi/income-tax-calculator/", "#salary", "1800000", "18,00,000"]];
-const SKINS = ["classic", "editorial"];
+const SKINS = ["classic"];  // Ledger: one look only
 
 (async () => {
   const { srv, base } = await serve();
@@ -22,11 +22,11 @@ const SKINS = ["classic", "editorial"];
       page.on("request", (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith("data:")) errs.push("calls out to " + r.url()); });
       await page.goto(base + rel, { waitUntil: "load" });
       n++;
-      if (!(await page.isVisible("#tprint"))) bad(tag + ": print button not shown");
+      if (await page.isVisible("#tprint")) bad(tag + ": print button shown with no answer");
       await page.fill(sel, val);
       for (const k in more || {}) await page.fill(k, more[k]);
       await page.waitForTimeout(300);
-      if (await page.isDisabled("#tprint")) bad(tag + ": print button still disabled after a result");
+      if (!(await page.isVisible("#tprint")) || await page.isDisabled("#tprint")) bad(tag + ": print button hidden or disabled after a result");
       await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
       await page.emulateMedia({ media: "print" });
       const r = await page.evaluate(() => {
@@ -62,7 +62,7 @@ const SKINS = ["classic", "editorial"];
     ["hi/old-vs-new/", "#cprint", "#verdict", { "#gross": "1500000", "#oth": "200000" }, ["15,00,000", "2,00,000"]],
     ["income-tax-on-15-lakh-salary/", "#spg-print", "#spg-res .verdict", { "#spg-sal": "1800000", "#spg-oth": "200000" }, ["18,00,000", "2,00,000"]],
     ["salary-simulator/", "#sprint", "#sv", { "#salary": "1800000", "#rent": "25000" }, ["18,00,000", "25,000"]]];
-  for (const skin of ["calm", "soft"]) {
+  for (const skin of ["classic"]) {
     const ctx = await browser.newContext({ serviceWorkers: "block", colorScheme: "dark" });
     await ctx.addInitScript((k) => { try { localStorage.clear(); localStorage.setItem("tb-skin", k); } catch (e) {} }, skin);
     for (const [rel, btn, res, fill, want] of QUICK) {
@@ -72,11 +72,13 @@ const SKINS = ["classic", "editorial"];
         page.on("request", (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith("data:")) errs.push("calls out to " + r.url()); });
         await page.goto(base + rel, { waitUntil: "load" });
         n++;
-        if (!(await page.isVisible(btn))) bad(tag + ": print button not shown");
         await page.evaluate(() => document.querySelectorAll("#cf details").forEach((d) => { d.hidden = false; d.open = true; }));   // round 96: deductions sit in a closed row, asked only when they matter
         if (empty) { for (const k in fill) await page.fill(k, ""); }
         else for (const k in fill) await page.fill(k, fill[k]);
         await page.waitForTimeout(250);
+        // the calculators' result card shows its buttons only once there is an answer (the salary pages always have one)
+        const hide = empty && btn !== "#spg-print";
+        if ((await page.isVisible(btn)) === hide) bad(tag + ": print button " + (hide ? "shown with no answer" : "not shown"));
         await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
         await page.emulateMedia({ media: "print" });
         const r = await page.evaluate((res) => {

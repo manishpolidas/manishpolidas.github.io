@@ -9,7 +9,7 @@ import config as C
 from tools._pro_steps import strip, CSS as STEPS_CSS
 
 CSS = (STEPS_CSS + ".tk-box{border-left:4px solid var(--rule);padding:.5rem .8rem;margin:.6rem 0;background:var(--face)}.tk-box h4{margin:0 0 .2rem}"
-       ".tk-jump,.tk-short{border-left-color:#b45309}.tk-refund{border-left-color:#1d4ed8}.tk-n{color:var(--muted)}.tk-t{list-style:none;margin:.3rem 0;padding:0}.tk-t li{margin:.3rem 0}"
+       ".tk-jump,.tk-short{border-inline-start-color:var(--warn)}.tk-refund{border-inline-start-color:var(--green)}.tk-n{color:var(--muted)}.tk-t{list-style:none;margin:.3rem 0;padding:0}.tk-t li{margin:.3rem 0}"
        "@media print{.tk-box{break-inside:avoid}}")
 
 

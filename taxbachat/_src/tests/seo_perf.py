@@ -4,8 +4,7 @@
 
 PX1  The rupee sign (U+20B9) is in no web font's unicode-range: it is drawn by the size-adjusted fallback (Fb), so no
      page fetches a latin-ext Barlow file for it, and no page preloads a latin-ext file.
-PX2  The looks (skins) are not in the render-blocking site.css: each is assets/skins/<name>.css, and every page that
-     links site.css has the head script that writes the saved look's link right after it.
+PX2  The old looks (skins) are gone: no assets/skins/ and no loader for them in any page.
 PX7  sw.js precaches no language's common table (assets/i18n/<code>.js); it names each in LANG_TABLES instead.
 PX10 The old Hindi-only runtime (assets/hi.js, 2.7 MB) is not published.
 """
@@ -45,12 +44,8 @@ if not any("local(Arial)" in f and "size-adjust" in f for f in faces):
     bad.append("site.css: the size-adjusted fallback face (Fb) is gone")
 
 # PX2
-skins = sorted(n[:-4] for n in os.listdir(os.path.join(SRC, "static/skins")) if n.endswith(".css"))
-for k in skins:
-    if f":root[data-skin={k}]{{" in css:
-        bad.append(f"site.css still carries the {k} look's rules")
-    if not os.path.exists(os.path.join(SITE, "assets/skins", k + ".css")):
-        bad.append(f"assets/skins/{k}.css is not built")
+if os.path.exists(os.path.join(SITE, "assets/skins")) or "data-skin" in css:
+    bad.append("the old looks' stylesheets or rules are still built")
 pages = 0
 for root, dirs, files in os.walk(SITE):
     if root == SITE:
@@ -64,8 +59,8 @@ for root, dirs, files in os.walk(SITE):
     pages += 1
     if re.search(r'rel="preload"[^>]*latin-ext', h):
         bad.append(rel + ": preloads a latin-ext font")
-    if not re.search(r'assets/site\.css\?v=[0-9a-f]+"><script>var TB_SKINV="[0-9a-f]+";', h):
-        bad.append(rel + ": no skin loader right after the site.css link")
+    if "TB_SKINV" in h or "tb-skin" in h or "assets/skins/" in h:
+        bad.append(rel + ": still loads or offers an old look")
     if len(bad) > 40:
         break
 
@@ -88,5 +83,5 @@ if os.path.exists(os.path.join(SITE, "assets/hi.js")):
 if bad:
     print("FAIL seo_perf\n  " + "\n  ".join(bad[:60]))
     sys.exit(1)
-print(f"seo_perf: ok ({pages} pages: no ₹ in a web font's range, no latin-ext preload, skins out of site.css, "
+print(f"seo_perf: ok ({pages} pages: no ₹ in a web font's range, no latin-ext preload, no old looks, "
       f"no language table in the SW shell, assets/hi.js not published)")

@@ -239,7 +239,7 @@ CSS = """
 .cal-next h2{margin:0 0 6px;font-size:22px}.cal-next p{margin:4px 0}
 .cal-next .cal-then{font-size:14.5px;color:var(--muted)}
 .cal-bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
-.cal-chip{min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:20px;background:var(--face);color:var(--ink);font:500 15px var(--f);cursor:pointer}
+.cal-chip{min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:var(--r);background:var(--face);color:var(--ink);font:500 15px var(--f);cursor:pointer}
 .cal-chip[aria-pressed=true]{background:var(--ink);color:var(--onInk);border-color:var(--ink)}
 .cal-opts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:10px 0}
 .cal-opts label{display:flex;gap:8px;align-items:center;min-height:40px}
@@ -252,9 +252,9 @@ CSS = """
 .cal-i h3{font-size:16.5px;margin:0 0 4px;line-height:1.3}.cal-i p{margin:0 0 6px;font-size:15px}
 .cal-meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13.5px;color:var(--muted)}
 .cal-meta a{color:var(--ink)}
-.cal-tag{display:inline-block;padding:1px 8px;border:1px solid var(--rule);border-radius:10px;font-size:12.5px}
+.cal-tag{display:inline-block;padding:1px 8px;border:1px solid var(--rule);border-radius:var(--r);font-size:12.5px}
 .cal-tag.cal-usual{border-style:dashed}
-.cal-add{min-height:40px;padding:0 12px;border:1px solid var(--rule);border-radius:6px;background:transparent;color:var(--ink);font:500 14px var(--f);cursor:pointer}
+.cal-add{min-height:40px;padding:0 12px;border:1px solid var(--rule);border-radius:var(--r);background:transparent;color:var(--ink);font:500 14px var(--f);cursor:pointer}
 .cal-cnt{color:var(--muted);font-size:14.5px}
 .cal-rec{margin-top:30px}
 @media (max-width:480px){.cal-i{grid-template-columns:50px minmax(0,1fr);gap:4px 10px}.cal-dt b{font-size:22px}}

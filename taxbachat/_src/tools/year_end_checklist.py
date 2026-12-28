@@ -197,7 +197,7 @@ def pages(ui):
     css = (".ye-who{border:0;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}"
            ".ye-who legend{font-weight:600;margin-bottom:8px;padding:0}"
            ".ye-pick{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--rule);"
-           "border-radius:4px;cursor:pointer}.ye-pick input{width:18px;height:18px;margin:0;accent-color:var(--ink)}"
+           "border-radius:var(--r);cursor:pointer}.ye-pick input{width:18px;height:18px;margin:0;accent-color:var(--ink)}"
            ".ye-off,.steps li.ye-off{display:none}.ye-for{display:block;color:var(--muted);font-size:13.5px;margin-top:4px}"
            ".ye-go{display:block;margin-top:4px}.ye-out.ye-off{display:none}")
     return [dict(rel=REL, title=f"Before {ui.date_words(show31)}: a tax checklist by situation | {ui.C.SITE_NAME}",

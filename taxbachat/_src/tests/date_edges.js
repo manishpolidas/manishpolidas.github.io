@@ -44,7 +44,7 @@ const CASES = [
     ["countdown", a || i.left.join() === "Today is the last day", i.left.join()],
     ["menu and season unchanged", i.menu.join() === "Before 31 March" && i.season === "hidden", i.menu.join() + " / season " + i.season]]],
   ["31 December 2026", "calculators/filing/", (i, a) => [
-    ["deadline card", a ? i.dlcard === "gone" : i.dlcard === "shown" && has(i.dltext, "Belated 2025-26 return: last day 31 Dec"), i.dlcard + " " + i.dltext.slice(0, 60)],
+    ["deadline card", a ? i.dlcard === "gone" : i.dlcard === "shown" && has(i.dltext, "Belated 2025-26 return: last day 31 December 2026"), i.dlcard + " " + i.dltext.slice(0, 60)],
     ["countdown", a || i.left.join() === "Today is the last day", i.left.join()]]],
   ["31 December 2026", "belated-return-2025-26/", (i, a) => [
     ["closed note", a ? i.ends.some((e) => has(e.text, "This window has closed") && e.hrefs.includes("/taxbachat/return-routes-2025-26/")) : !i.ends.length, JSON.stringify(i.ends)]]],

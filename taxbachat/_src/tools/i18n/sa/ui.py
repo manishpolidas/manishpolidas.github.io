@@ -600,8 +600,8 @@ E.update({
     "Runs in your browser. Nothing you type leaves this device.": "भवतः ब्राउजर-मध्ये चलति। भवता लिखितं किमपि अस्मात् यन्त्रात् बहिः न गच्छति।",
     "Privacy": "गोपनीयता", "Install app": "ऐप स्थापयतु",
     "Breaks": "करलाभाः", "Calculators": "गणकानि", "Calendar": "पञ्चाङ्गम्", "Ask": "पृच्छतु", "Mine": "मदीयम्", "Menu": "सूची",
-    "Dark theme": "गाढविषयः (dark theme)", "Look": "रूपम्", "Choose a look": "रूपं चिनोतु", "Classic": "पारम्परिकम्", "Calm fintech": "शान्तं फिनटेक",
-    "Bold editorial": "प्रबलं सम्पादकीयम्", "Soft cards": "मृदुपत्रम्", "Tax year for the calculators": "गणकेभ्यः करवर्षम्",
+    "Dark theme": "गाढविषयः (dark theme)",
+    "Tax year for the calculators": "गणकेभ्यः करवर्षम्",
 })
 # ---- site menu and footer link lists (build.py menu_links() and footer(); topic and reader names from config.py)
 E.update({

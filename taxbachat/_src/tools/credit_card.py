@@ -34,7 +34,7 @@ CATS = [("std", "Everyday shopping, dining, travel"), ("fuel", "Fuel"), ("rent",
         ("emi", "Converted to EMI")]
 LEVEL = {k: lvl for k, _, _, lvl, *_ in sft.ITEMS}   # rule 237 item 4 levels, from the checker that owns them
 
-CSS = (".cr-warn{border-inline-start:4px solid #b45309;padding:8px 12px;margin:10px 0}"
+CSS = (".cr-warn{border-inline-start:4px solid var(--warn);padding:8px 12px;margin:10px 0}"
        ".cr-hub .tcards a:first-child{border-width:2px}.cr-hub h2{margin-block-start:28px}")
 
 RULES = ("Income-tax Rules, 2026 (G.S.R. 198(E), 20 March 2026): rule 237 Table items 4 and 8, rule 159 Table item 1, "

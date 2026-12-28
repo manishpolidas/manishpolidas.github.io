@@ -22,7 +22,7 @@ EFILE = ("Income Tax Department e-filing portal: download filed returns, the ack
 PURPOSES = [("visa", "A visa application"), ("loan", "A loan or credit card"), ("rent", "Renting a home")]
 
 CSS = (".ip-l{margin:8px 0 0;padding-inline-start:20px}.ip-l li{margin:4px 0}"
-       ".ip-letter{white-space:pre-wrap;border:1px solid currentColor;border-radius:6px;padding:12px;margin:10px 0;"
+       ".ip-letter{white-space:pre-wrap;border:1px solid currentColor;border-radius:var(--r);padding:12px;margin:10px 0;"
        "font-family:inherit;text-align:start}.ip-mark{font-weight:700}")
 
 

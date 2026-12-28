@@ -13,7 +13,7 @@ import re
 VERIFIED = "2026-12-27"
 CSS = (".pfs-bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pfs-l{margin:6px 0 0;padding-inline-start:20px}"
        ".pfs-q{display:flex;align-items:center;gap:10px}.pfs-q input{flex:1;min-width:0}"
-       ".pfs-th{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pfs-th canvas{border:1px solid var(--rule,#ccc);max-height:90px;width:auto}")
+       ".pfs-th{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pfs-th canvas{border:1px solid var(--rule);max-height:90px;width:auto}")
 
 
 def tools(ui):

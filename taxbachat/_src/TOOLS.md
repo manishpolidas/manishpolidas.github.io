@@ -83,7 +83,6 @@ _src/tests/<area>.json      cases for node tests/run.js
 | `sections` | `[(heading, html)]` under the calculator: how it works, the rules, a worked example, questions |
 | `related` | slugs of breaks in `data/*.py` it touches (shown as links with their worth) |
 | `next` | `[(slug, label)]` of calculators to try after this one, shown as "What next" under the result only when there is one (not when the result has its own `.nx` next steps); each slug must be in tools.json |
-| `rbar` | `True` for a long calculator whose result is far below the form on a phone: at 600px wide or less, a bar at the bottom repeats the headline (`.verdict`) with a "See result" link while the headline is below the screen (`static/rbar.js`, checked by `tests/mobile_result_bar.js`). Needs the standard result panel or a `.out` with a `.verdict`; the Hindi page follows |
 | `sources`, `verified` | see Accuracy. Both required. |
 | `keywords` | words people might search for on the hub (`["80gg", "rent receipts"]`) |
 | `order` | 1 to 99, lower comes first in its group (default 50) |
@@ -242,7 +241,8 @@ calculator or a page. A page in another language sets `lang` ("hi", "ta", ...). 
 - Extra CSS goes in the tool's or page's `css` field, with class names that start with your own prefix
   (`.cg-...`). Never edit `site.css`.
 - Colours only from the variables: `--bg`, `--face`, `--paper` (input background), `--ink`, `--onInk` (text on
-  ink), `--muted`, `--rule`, `--hair`, `--acc`, `--accText` (orange text), `--green`, `--red`. A dark theme swaps
+  ink), `--muted`, `--rule`, `--hair`, `--acc` (burnt orange button fill), `--onAcc` (text on it),
+  `--accText` (orange text), `--green` (savings), `--red`, `--warn`. A dark theme swaps
   them, so a literal colour will look wrong.
 - Phones first: check at 390px wide. Nothing may scroll sideways; wide tables go through `T.table` / `ui.table`,
   which scroll inside themselves. Tap targets at least 40px high.

@@ -17,7 +17,7 @@ CSS = """
 .doc-status{margin:10px 0 0;font-size:14.5px;min-height:1.4em}
 .doc-status.bad{color:var(--red)}
 .doc-status b{font-weight:600}
-.doc-conf{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:600;padding:0 7px;border-radius:99px;border:1px solid currentColor;vertical-align:middle;line-height:1.6}
+.doc-conf{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:600;padding:0 7px;border-radius:var(--r);border:1px solid currentColor;vertical-align:middle;line-height:1.6}
 .doc-conf[data-c=ok]{color:var(--green)}
 .doc-conf[data-c=check]{color:var(--accText)}
 .doc-conf[data-c=none]{color:var(--muted)}
@@ -41,7 +41,7 @@ CSS = """
 .doc-list a{font-size:13px}
 .doc-chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 4px}
 .doc-chips .fld.ck{display:block;position:relative;padding:0;border:0}
-.doc-chips label{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:99px;background:var(--paper);cursor:pointer}
+.doc-chips label{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);cursor:pointer}
 .doc-chips input[type=checkbox]{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .doc-chips .fld:has(input:checked) label{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
 .doc-chips .fld:has(input:checked) label:before{content:"\\2713"/"";color:var(--accText);font-weight:700}
@@ -52,7 +52,7 @@ CSS = """
 .doc-act ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
 .doc-act li{margin:4px 0}
 .doc-act.good{border-color:var(--green)}
-.doc-tag{display:inline-block;font-size:11.5px;font-weight:600;padding:0 7px;border-radius:99px;border:1px solid currentColor;margin-right:6px;line-height:1.6}
+.doc-tag{display:inline-block;font-size:11.5px;font-weight:600;padding:0 7px;border-radius:var(--r);border:1px solid currentColor;margin-right:6px;line-height:1.6}
 .doc-tag.claim{color:var(--green)}
 .doc-tag.fix{color:var(--accText)}
 .doc-tag.note{color:var(--muted)}

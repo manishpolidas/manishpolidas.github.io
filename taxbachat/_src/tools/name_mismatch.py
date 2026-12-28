@@ -21,7 +21,7 @@ SRC = [("e-filing portal: Link Aadhaar help, FAQ on a name or date of birth mism
 DOCS = [("pan", "PAN"), ("aad", "Aadhaar"), ("bank", "Bank record"), ("epf", "EPF (UAN)"), ("f16", "Form 16 / Form No. 130")]
 
 CSS = (".nm-t{width:100%;border-collapse:collapse;margin:8px 0}.nm-t th,.nm-t td{text-align:start;padding:4px 6px;"
-       "border-block-end:1px solid var(--line,#ddd);vertical-align:top}.nm-t mark{background:#ffd76a;color:inherit;"
+       "border-block-end:1px solid var(--line);vertical-align:top}.nm-t mark{background:var(--mark);color:inherit;"
        "border-radius:2px}.nm-t .nm-x{font-family:monospace;white-space:pre-wrap}.nm-l{margin:8px 0 0;"
        "padding-inline-start:20px}.nm-l li{margin:4px 0}")
 

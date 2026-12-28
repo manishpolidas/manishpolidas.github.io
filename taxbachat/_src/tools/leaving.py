@@ -17,17 +17,29 @@ def kv(ui, rows):
     return ui.bullets([f"<b>{a}.</b> {b}" for a, b in rows])
 
 
-def taxbox(ui, what):
-    """The fields every calculator here uses to put a lump sum on top of your salary for the year."""
-    return (ui.fs("Your tax this year",
-                  ui.fld("sal", "Your other salary this year",
-                         f"Gross salary from all employers this tax year, before the standard deduction, not counting {what}. "
-                         "Include pay for the months you already worked.", "15,00,000")
-                  + ui.seg("regime", "Regime", [("new", "New"), ("old", "Old")], p="regime")
-                  + ui.fld("age", "Your age on 31 March 2027", "Over 60 or 80 changes the old regime only", "35", p="age")
-                  + ui.opt("Other income and deductions",
-                           ui.fld("oth", "Other income taxed at slab rates", "Interest, rent after 30%, and so on", "0")
-                           + ui.fld("ded", "Deductions in the old regime", "80C, 80D and the rest (now sections 123 to 154); ignored in the new regime", "0"))))
+# ---- BEGIN round-104 H4, H11, H16: a few easy boxes first, the rest folded. Every box keeps its name, default and words. A fold
+# with a figure in it opens by itself (openFilled in static/tools.js); LV.ease in static/t/leave-lib.js opens one an answer needs.
+def en(text):
+    """New words, in English on every language page."""
+    return f'<span lang="en-IN">{text}</span>'
+
+
+def taxbox(ui, what, first=""):
+    """The fields every calculator here uses to put a lump sum on top of your salary for the year, folded.
+    first: more boxes for the top of the fold. The line under it shows while the salary box is blank and that matters."""
+    return (ui.opt("Your tax this year",
+                   ui.fld("sal", "Your other salary this year",
+                          f"Gross salary from all employers this tax year, before the standard deduction, not counting {what}. "
+                          "Include pay for the months you already worked.", "15,00,000")
+                   + first
+                   + ui.seg("regime", "Regime", [("new", "New"), ("old", "Old")], p="regime")
+                   + ui.fld("age", "Your age on 31 March 2027", "Over 60 or 80 changes the old regime only", "35", p="age")
+                   + ui.opt("Other income and deductions",
+                            ui.fld("oth", "Other income taxed at slab rates", "Interest, rent after 30%, and so on", "0")
+                            + ui.fld("ded", "Deductions in the old regime", "80C, 80D and the rest (now sections 123 to 154); ignored in the new regime", "0")),
+                   en("Salary, regime and age" if not first else "Salary and TDS so far, regime"))
+            + '<p class="small" id="lv-sal" lang="en-IN" hidden></p>')
+# ---- END round-104
 
 
 def tools(ui):
@@ -35,32 +47,36 @@ def tools(ui):
     tool = ui.tool
 
     # ------------------------------------------------------------------ gratuity
+    # round-104 H11: dates and basic pay first
     g_form = (
         ui.fs("Your job",
-              sel("sector", "Who is your employer", [
-                  ("cov", "A private employer covered by the gratuity law"),
-                  ("not", "A private employer not covered by it"),
-                  ("govt", "Government (central, state or local body)")],
-                  "Shops, factories, mines, plantations, ports, railways and most establishments with 10 or more staff are covered. "
-                  "If unsure, choose the first.", pick="cov")
-              + sel("how", "How your service ends", [
+              date("joined", "Date you joined")
+              + date("left", "Your last working day", "The gratuity runs to the end of this day")
+              + fld("basic", "Basic pay", "Per month, in the last month you were paid", "60,000"))
+        + ui.opt("How your service ends",
+              sel("how", "How your service ends", [
                   ("norm", "Resignation, retirement or termination"),
                   ("fixed", "A fixed-term contract ends"),
                   ("death", "Death or disablement"),
                   ("working", "Still working (paid during the job)")],
                   "If you are still working, only the gratuity paid is needed, under What you actually received.", pick="norm")
-              + date("joined", "Date you joined")
-              + date("left", "Your last working day", "The gratuity runs to the end of this day"))
-        + ui.fs("Your pay each month",
-                fld("basic", "Basic pay", "Per month, in the last month you were paid", "60,000")
-                + fld("da", "Dearness allowance", "Per month, if your pay has it", "0")
+              + sel("sector", "Who is your employer", [
+                  ("cov", "A private employer covered by the gratuity law"),
+                  ("not", "A private employer not covered by it"),
+                  ("govt", "Government (central, state or local body)")],
+                  "Shops, factories, mines, plantations, ports, railways and most establishments with 10 or more staff are covered. "
+                  "If unsure, choose the first.", pick="cov"),
+              en("Contract ended, death, still working, government job"))
+        + ui.opt("Your pay each month",
+                fld("da", "Dearness allowance", "Per month, if your pay has it", "0")
                 + fld("total", "Total monthly pay, all allowances included",
                       "Basic, DA, HRA, special allowance, employer PF and the rest, before any deductions. Used for the 50% rule below.", "1,00,000")
                 + chk("rule50", "Apply the 50% rule of the labour codes",
                       "Under the codes, basic and DA must make up at least half of your total pay when working out gratuity. "
                       "Untick to use basic and DA alone.", on=True)
                 + fld("avg10", "Average monthly basic and DA of the last 10 months",
-                      "Only for employers not covered by the law. Leave blank to use this month’s basic and DA.", "0"))
+                      "Only for employers not covered by the law. Leave blank to use this month’s basic and DA.", "0"),
+                en("DA and total pay. Can raise your gratuity"))
         + ui.opt("What you actually received, and earlier gratuity",
                  fld("recv", "Gratuity your employer paid or offered",
                      "Leave blank to use the amount worked out here. Government staff must enter it.", "0")
@@ -81,8 +97,7 @@ def tools(ui):
         blurb="The gratuity you are owed when you leave, how much of it is tax-free, and the tax on the rest.",
         keywords=["gratuity", "15 days", "5 years", "payment of gratuity", "labour code", "fixed term", "10(10)", "tax free"],
         h1="Gratuity calculator",
-        lede="Enter your joining date, last day and pay to see what your gratuity should be, whether you qualify yet, "
-             "how much is tax-free and what tax the rest costs you.",
+        lede="Enter two dates and your basic pay to see your gratuity, whether you qualify yet and how much is tax-free.",
         form=g_form,
         script="t/leave-gratuity.js",
         scripts=LIB,
@@ -152,20 +167,22 @@ def tools(ui):
     )
 
     # ------------------------------------------------------------------ leave encashment
+    # round-104 H16: amount, average salary and years first
     l_form = (
-        ui.fs("When and who",
-              seg("when", "When is the leave encashed", [("leave", "At retirement or resignation"), ("work", "While still working")],
+        ui.fs("Your leave",
+              fld("recv", "Amount you received or will receive", "Leave blank to use days at credit × average salary ÷ 30", "0")
+              + fld("avg", "Average monthly salary, last 10 months", "Basic pay plus DA, and commission paid as a fixed percentage of turnover. "
+                    "The average of the 10 months before you leave.", "80,000")
+              + fld("years", "Years of service with this employer", "Decimals are fine: 12.5", "20", dec=True)
+              + seg("when", "When is the leave encashed", [("leave", "At retirement or resignation"), ("work", "While still working")],
                   "Leave cashed while you carry on working is fully taxed.")
               + seg("sector", "Employer", [("pvt", "Private"), ("govt", "Government")]))
-        + ui.fs("Your leave",
-                fld("avg", "Average monthly salary, last 10 months", "Basic pay plus DA, and commission paid as a fixed percentage of turnover. "
-                    "The average of the 10 months before you leave.", "80,000")
-                + fld("years", "Years of service with this employer", "Decimals are fine: 12.5", "20", dec=True)
-                + fld("credit", "Leave at credit when you leave, in days", "Or the days you are encashing while working", "300", dec=True)
+        + ui.opt(en("Days of leave, and earlier tax-free cash"),
+                fld("credit", "Leave at credit when you leave, in days", "Or the days you are encashing while working", "300", dec=True)
                 + fld("perYear", "Leave your employer gives you each year, in days", "The law counts at most 30 days a year", "30", dec=True)
                 + fld("availed", "Leave already taken or encashed in earlier years, in days", "Counted against the 30 days a year", "0", dec=True)
-                + fld("recv", "Amount you received or will receive", "Leave blank to use days at credit × average salary ÷ 30", "0")
-                + fld("prior", "Leave encashment already treated as tax-free earlier", "From earlier employers; ₹25 lakh is for your whole career", "0"))
+                + fld("prior", "Leave encashment already treated as tax-free earlier", "From earlier employers; ₹25 lakh is for your whole career", "0"),
+                en("Can lower the tax-free part"))
         + taxbox(ui, "the leave encashment")
     )
 
@@ -178,8 +195,7 @@ def tools(ui):
         blurb="How much of your leave encashment is tax-free when you retire or resign, and the tax on the rest.",
         keywords=["leave encashment", "earned leave", "10(10aa)", "25 lakh", "privilege leave", "retirement", "resign"],
         h1="Leave encashment calculator",
-        lede="Enter your leave, your average pay and your service to see how much of the cash you get for unused leave is tax-free, "
-             "and what tax is due on the rest.",
+        lede="Got cash for unused leave? See how much is tax-free, and the tax on the rest.",
         form=l_form,
         script="t/leave-encash.js",
         scripts=LIB,
@@ -225,37 +241,40 @@ def tools(ui):
             ])),
         ],
         sources=[SRC_ACT,
-                 ("Income Tax Department: section 10(10AA), leave salary limit of ₹25 lakh (notification of 24 May 2023)", "https://www.incometaxindia.gov.in/")],
+                 ("PIB, 25 May 2023: leave encashment limit raised to ₹25 lakh from 1 April 2023 (notification 31/2023 of 24 May 2023)",
+                  "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1927265")],
         verified=VERIFIED,
     )
 
     # ------------------------------------------------------------------ full and final
+    # round-104 H4: dates, pay and leave first
     f_form = (
         ui.fs("Your last month",
-              seg("emp", "Employer", [("pvt", "Private"), ("govt", "Government")])
-              + date("joined", "Date you joined", "Needed for the tax-free parts of leave, gratuity and retrenchment compensation")
+              date("joined", "Date you joined", "Needed for the tax-free parts of leave, gratuity and retrenchment compensation")
               + date("lastday", "Your last working day", "Shows the date your payment is due, and ends your service")
               + fld("gross", "Monthly gross pay", "All pay for a full month, before deductions", "1,00,000")
               + fld("basic", "Monthly basic pay and DA", "", "40,000")
               + fld("dpaid", "Days you are paid for in the last month", "", "15", dec=True)
-              + fld("dmonth", "Days in that month", "Your payslip may use 30 or 26", "30", dec=True))
-        + ui.fs("What you are owed",
-                fld("leaveD", "Leave days to be encashed", "Tax-free for at most 30 days for each year of service", "0", dec=True)
-                + fld("leaveRate", "Pay for one day of leave", "Leave blank to use basic pay ÷ 30", "0")
-                + fld("grat", "Gratuity", "Use the gratuity calculator; blank if none", "0")
+              + fld("dmonth", "Days in that month", "Your payslip may use 30 or 26", "30", dec=True)
+              + fld("leaveD", "Leave days to be encashed", "Tax-free for at most 30 days for each year of service", "0", dec=True))
+        + ui.opt("What you are owed",
+                fld("grat", "Gratuity", "Use the gratuity calculator; blank if none", "0")
                 + fld("bonus", "Bonus, incentive or other dues", "Taxed as salary", "0")
                 + fld("npay", "Notice pay the employer pays you", "Only if the employer ends your job and pays in place of notice", "0")
+                + fld("leaveRate", "Pay for one day of leave", "Leave blank to use basic pay ÷ 30", "0")
                 + sel("sep", "Compensation for losing your job", [("none", "None"), ("retr", "Retrenchment compensation"), ("vrs", "Voluntary retirement scheme")], pick="none")
-                + fld("sepAmt", "Amount of that compensation", "", "0"))
-        + ui.fs("What may be taken off",
+                + fld("sepAmt", "Amount of that compensation", "", "0"),
+                en("Gratuity, bonus, notice pay, compensation"))
+        + ui.opt("What may be taken off",
                 fld("nreq", "Notice period in your contract, in days", "", "60", dec=True)
                 + fld("nserved", "Notice days you serve", "Count days you work, not days the employer waives", "60", dec=True)
                 + seg("nbasis", "Shortfall is recovered on", [("basic", "Basic pay"), ("gross", "Gross pay")], "Your offer letter says which")
-                + fld("claw", "Joining or retention bonus to repay", "Repaid out of the settlement", "0")
                 + fld("pf", "PF taken from this month’s pay", "Your share, usually 12% of basic", "0")
                 + fld("pt", "Professional tax", "", "0")
-                + fld("tds", "Tax (TDS) already deducted this year", "Add up your payslips; this month’s TDS is worked out below", "0"))
-        + taxbox(ui, "this settlement").replace("Your other salary this year", "Salary paid earlier this year")
+                + fld("claw", "Joining or retention bonus to repay", "Repaid out of the settlement", "0"),
+                en("Short notice, PF, bonus to repay"))
+        + taxbox(ui, "this settlement", fld("tds", "Tax (TDS) already deducted this year", "Add up your payslips; this month’s TDS is worked out below", "0")
+                 + seg("emp", "Employer", [("pvt", "Private"), ("govt", "Government")])).replace("Your other salary this year", "Salary paid earlier this year")
     )
 
     fnf = dict(
@@ -268,8 +287,7 @@ def tools(ui):
              "shortfall, PF and tax, and the date it is due.",
         keywords=["f&f", "full and final", "settlement", "notice period", "resignation", "last month salary", "clawback", "retention bonus", "vrs", "retrenchment"],
         h1="Full and final settlement calculator",
-        lede="Add up what your employer owes you when you leave, take off what they may recover, and see the amount that "
-             "reaches your bank account, the tax on it and the date it is due.",
+        lede="Leaving a job? See what should reach your bank, the tax on it and the date it is due.",
         form=f_form,
         script="t/leave-fnf.js",
         scripts=LIB,

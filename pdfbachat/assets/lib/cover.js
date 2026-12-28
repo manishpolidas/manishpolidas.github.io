@@ -6,7 +6,7 @@ import { button, put } from "./kit.js";
 import { lay } from "./redact.js";
 import { exact } from "./editor.js";
 
-const FULL = 16e6, READ = 2400, DPI = 200, RAD = Math.PI / 180, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mid = (a) => a.slice().sort((x, y) => x - y)[a.length >> 1];
+const FULL = 16e6, READ = 2400, DPI = 200, SHOW = 30, RAD = Math.PI / 180, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mid = (a) => a.slice().sort((x, y) => x - y)[a.length >> 1];
 
 /* ---------- The number ---------- */
 // Verhoeff's check: digits combined as the ten turns and flips of a five-sided shape, each place shuffled once more than the one before it.
@@ -42,6 +42,8 @@ export function findNumbers(text, seen = false) {
     // A longer row of numbers: look for groups of 4, 4 and 4 that pass the check.
     for (let k = 0, p = 0; k < g.length - 2; p += g[k++]) if (g[k] === 4 && g[k + 1] === 4 && g[k + 2] === 4 && good(v.slice(p, p + 12))) { add(at.slice(p, p + 12), 12, false); p += 8; k += 2; }
   }
+  // Three groups of four, set far apart. In exact text that could be a row of a table, so there it must pass the check.
+  for (const m of t.matchAll(/(?<!\d[ \t]*)\d{4}[ \t]+\d{4}[ \t]+\d{4}(?![ \t]*\d)/g)) { const at = spots(m), v = val(at), vid = /v\W?[i1l]\W?d\W*$/i.test(t.slice(Math.max(0, m.index - 9), m.index)); if (good(v)) add(at, 12, seen); else if (seen && !vid) add(at, 12, false); }
   // Broken over two lines.
   for (const m of t.matchAll(/(?<!\d[ -]?)\d{4}(?:[ -]?\d{4} ?-?\s?\n\s?\d{4}| ?-?\s?\n\s?\d{4}[ -]?\d{4})(?![ -]?\d)/g)) { const at = spots(m); if (good(val(at))) add(at, 12, false); }
   return hits.sort((a, b) => a.at[0] - b.at[0]);
@@ -95,7 +97,7 @@ function rowsOf(px) {
   }
   ms.sort((p, q) => p.x - q.x); const res = [];
   for (const m of ms) {
-    let best = null; for (const r of res) { const e = r[r.length - 1], gap = m.x0 - e.x1, H = r.H; if (gap < -H * 0.2 || gap > H * 1.7 || Math.abs(m.h - H) > H * 0.14 + 1 || Math.abs(m.y - e.y) > H * 0.12 + Math.abs(m.x - e.x) * 0.2) continue; if (!best || gap < m.x0 - best[best.length - 1].x1) best = r; }
+    let best = null; for (const r of res) { const e = r[r.length - 1], gap = m.x0 - e.x1, H = r.H; if (gap < -H * 0.2 || gap > H * 2.4 || Math.abs(m.h - H) > H * 0.14 + 1 || Math.abs(m.y - e.y) > H * 0.12 + Math.abs(m.x - e.x) * 0.2) continue; if (!best || gap < m.x0 - best[best.length - 1].x1) best = r; }
     if (best) { best.push(m); best.H = mid(best.map((q) => q.h)); } else { const r = [m]; r.H = m.h; res.push(r); }
   }
   return res.filter((r) => r.length > 7 && r.length < 21);
@@ -229,7 +231,7 @@ async function openFile(file) {
   }
   let im; try { im = await loadImage(file); } catch { throw new UserError(/^(image\/|$)/.test(file.type) || /hei[cf]$/i.test(file.name) ? `This browser cannot open “${file.name}”. Open it on your device, take a screenshot of it, and choose the screenshot.` : `“${file.name}” is not a picture or a PDF. Choose a photo, a screenshot or a PDF.`); }
   const W = im.naturalWidth || 1200, H = im.naturalHeight || 1200, k = Math.min(1, Math.sqrt(FULL / (W * H))), full = el("canvas"); full.width = Math.round(W * k); full.height = Math.round(H * k); const g = full.getContext("2d", { willReadFrequently: true }); g.fillStyle = "#fff"; g.fillRect(0, 0, full.width, full.height); g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, full.width, full.height); URL.revokeObjectURL(im.src);
-  return { name: file.name, png: !/jpe?g|hei[cf]|webp/i.test(file.type || file.name), small: k < 1, pages: [{ w: full.width, h: full.height, full, draw: async (z) => turn(full, 0, z).c }], close: () => (full.width = full.height = 0) };
+  return { name: file.name, was: [W, H], png: !/jpe?g|hei[cf]|webp/i.test(file.type || file.name), small: k < 1, pages: [{ w: full.width, h: full.height, full, draw: async (z) => turn(full, 0, z).c }], close: () => (full.width = full.height = 0) };
 }
 /** Covers for one page: [{covers, kind, sure, val}] and QR codes. reader() gives the text reader, started when first needed. */
 async function searchPage(p, reader, say, single) {
@@ -264,13 +266,19 @@ async function save(f, progress) {
   const bad = () => new UserError("The finished copy did not pass our check, so it was not saved. Make the covers a little larger and try again."), nums = f.pages.flatMap((p) => p.covers.filter((c) => c.val).map((c) => c.val)), name = stem(f.name), ds = name.replace(/\D/g, ""), leak = findNumbers(name.replace(/_/g, " ")).length || nums.some((v) => ds.includes(v.slice(0, 8))), base = leak ? "aadhaar-covered" : name + "-covered";
   if (!f.pdf) {
     const p = f.pages[0], c = await p.draw(1); progress(0.3, "Painting the covers"); paint(c, p.covers, 1); const o = out(base + (f.png ? ".png" : ".jpg"), await toBlob(c, f.png ? "image/png" : "image/jpeg", 0.92)); progress(0.7, "Checking the copy");
-    const im = await loadImage(o.blob), t = turn(im, 0, 1).c; URL.revokeObjectURL(im.src); if (!solid(t, p.covers, 1)) throw bad(); return { o, leak };
+    const im = await loadImage(o.blob), t = turn(im, 0, 1).c; URL.revokeObjectURL(im.src); if (!solid(t, p.covers, 1)) throw bad(); return { o, leak, pics: [o.blob] };
   }
   const { PDFDocument } = await L.lib(), doc = await PDFDocument.create({ updateMetadata: false }), n = f.pages.length;
   for (const [i, p] of f.pages.entries()) { progress((i / n) * 0.85, `Drawing page ${i + 1} of ${n}`); const c = await p.draw(DPI / 72); paint(c, p.covers, c.width / p.w); const im = await doc.embedJpg(await toBytes(c, "image/jpeg", 0.9)); c.width = c.height = 0; doc.addPage([p.w, p.h]).drawImage(im, { x: 0, y: 0, width: p.w, height: p.h }); await tick(); }
   doc.setProducer("PDFBachat"); const bytes = await doc.save({ addDefaultPage: false }), d = await openJs(bytes);
-  try { for (const [i, p] of f.pages.entries()) { progress(0.88 + (i / n) * 0.1, "Checking the copy"); const js = await d.getPage(i + 1); if ((await js.getTextContent()).items.length) throw bad(); if (p.covers.length) { const c = await render(js, { scale: DPI / 72 }); if (!solid(c, p.covers, c.width / p.w)) throw bad(); c.width = c.height = 0; } } } finally { d.loadingTask.destroy(); }
-  return { o: out(base + ".pdf", bytes), leak };
+  const pics = [];
+  try {
+    for (const [i, p] of f.pages.entries()) {
+      progress(0.88 + (i / n) * 0.1, "Checking the copy"); const js = await d.getPage(i + 1); if ((await js.getTextContent()).items.length) throw bad(); if (!p.covers.length && pics.length >= SHOW) continue;
+      const c = await render(js, { scale: DPI / 72 }); if (p.covers.length && !solid(c, p.covers, c.width / p.w)) throw bad(); if (pics.length < SHOW) { const t = turn(c, 0, Math.min(1, 1100 / Math.max(c.width, c.height))).c; pics.push(await toBlob(t, "image/jpeg", 0.85)); t.width = t.height = 0; } c.width = c.height = 0;
+    }
+  } finally { d.loadingTask.destroy(); }
+  return { o: out(base + ".pdf", bytes), leak, pics };
 }
 
 /* ---------- The page ---------- */
@@ -281,33 +289,37 @@ function mount(root) {
   const info = el("p.small", { role: "status" }), open = meter(), dz = dropzone({ accept: "*", raw: true, label: "Choose a file", onfiles: ([x]) => take(x.file) }), pick = dz.box.querySelector(".btn"); dz.inp.accept = "image/*,application/pdf,.heic,.heif";
   const camIn = el("input.vh", { type: "file", accept: "image/*", capture: "environment", tabindex: "-1", "aria-hidden": "true", onchange: () => { if (camIn.files.length) dz.take(camIn.files); camIn.value = ""; } }), cam = button("Use the camera", () => camIn.click(), ".ghost.nc-cam"); pick.after(cam, camIn);
   /* Step 2 */
-  const lead = el("p.nc-lead", { role: "status" }), look = meter(), stop = button("Stop searching", () => { run++; searching = false; look.done(); f.stopped = true; all(); });
+  const lead = el("p.nc-lead", { role: "status" }), look = meter(), first = el("p.acts", { hidden: true }), acts = el("p.acts"), stop = button("Stop searching", () => { run++; searching = false; look.done(); f.stopped = true; p().seen = true; all(); });
   const view = el("canvas"), layer = el("div.nc-layer"), inner = el("div.nc-page", {}, view, layer), stage = el("div.nc-stage", { tabindex: "0", role: "region", "aria-label": "Your page" }, inner);
   const prev = button("Previous page", () => go(cur - 1)), next = button("Next page", () => go(cur + 1)), where = el("b", { role: "status" }), pager = el("div.nc-pager", {}, prev, where, next), ib = (t, n, fn) => el("button.ib", { type: "button", "aria-label": n, title: n, onclick: fn }, t), zout = ib("−", "Zoom out", () => zoom(z / 1.5)), zin = ib("+", "Zoom in", () => zoom(z * 1.5));
-  const addB = button("Add a cover", add), undo = button("Bring back the last cover", bring), selT = el("b"), more = el("details.nc-more", {}, el("summary", {}, "More ways to adjust")), selBox = el("div.nc-sel", {}, el("div.nc-row", {}, selT, button("Remove", () => remove(sel))), more);
+  const addB = button("Add a cover", add), undo = button("Bring back the last cover", bring), selT = el("b"), more = el("details.nc-more.plus", {}, el("summary", {}, "More ways to adjust")), selBox = el("div.nc-sel", {}, el("div.nc-row", {}, selT, button("Remove", () => remove(sel))), more);
   const nudge = (t, n, fn) => ib(t, n, () => sel && (fn(sel, p().w * 0.006), moved()));
   more.append(el("div.nc-pad", { role: "group", "aria-label": "Move the cover" }, el("span", {}, "Move"), nudge("←", "Move left", (c, s) => (c.x -= s)), nudge("↑", "Move up", (c, s) => (c.y -= s)), nudge("↓", "Move down", (c, s) => (c.y += s)), nudge("→", "Move right", (c, s) => (c.x += s))),
     el("div.nc-pad", { role: "group", "aria-label": "Size of the cover" }, el("span", {}, "Size"), ...[["Wider", 1, 0], ["Narrower", -1, 0], ["Taller", 0, 1], ["Shorter", 0, -1]].map(([t, a, b]) => button(t, () => { if (sel) { grow(sel, a, b); moved(); } }))),
     el("div.nc-pad", { role: "group", "aria-label": "Turn the cover" }, el("span", {}, "Turn"), button("Left", () => tilt(-2)), button("Right", () => tilt(2))), el("p.small", {}, "Keyboard: arrow keys move a cover, Shift with arrow keys changes its size, Delete removes it."));
   const list = el("ul.nc-list"), listH = el("h3", {}, "Covers"), qrC = el("input", { type: "checkbox", id: "nc-qr", onchange: () => { qrOn = qrC.checked; dirty(); setQr(); all(); } }), qrRow = el("label.nc-qr", { for: "nc-qr", hidden: true }, qrC, el("span", {}, "Cover the QR code too", el("small", {}, "It can hold the name, birth date and address. On some older cards it holds the full number.")));
   const drop = button("Remove every “Not sure” cover", () => { dirty(); for (const q of f.pages) q.covers = q.covers.filter((c) => c.sure !== false); sel = null; all(); listH.focus(); }); listH.tabIndex = -1;
-  const s2 = el("section.step", { hidden: true }, el("h2", {}, "2. Check the covers"), lead, look.box, el("p.acts.nc-stop", {}, stop), el("div.nc-two", {}, el("div", {}, stage, el("div.nc-bar", {}, el("div.nc-zoom", {}, zout, zin), pager), selBox), el("aside", {}, listH, list, el("p.acts", {}, addB, undo, drop), qrRow)));
+  const s2 = el("section.step", { hidden: true }, el("h2", {}, "2. Check the covers"), lead, first, look.box, el("p.acts.nc-stop", {}, stop), el("div.nc-two", {}, el("div", {}, stage, el("div.nc-bar", {}, el("div.nc-zoom", {}, zout, zin), pager), selBox), el("aside", {}, listH, list, acts, qrRow)));
   /* Save */
-  const ok = el("input", { type: "checkbox", id: "nc-ok", onchange: () => { gate(); unseen(); } }), okT = el("small", { role: "status" }), okL = el("label.nc-ok", { for: "nc-ok" }, ok, el("span", {}, "I have checked every page", okT)), saveB = el("button.btn", { type: "button", disabled: true, onclick: doSave }, "Save covered copy"), m = meter(), res = el("div.plate.out", { hidden: true });
+  const ok = el("input", { type: "checkbox", id: "nc-ok", onchange: gate }), okT = el("small", { role: "status" }), okL = el("label.nc-ok", { for: "nc-ok" }, ok, el("span", {}, "I have checked every page", okT)), saveB = el("button.btn", { type: "button", disabled: true, onclick: doSave }, "Save covered copy"), m = meter(), res = el("div.plate.out", { hidden: true });
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your picture or PDF"), dz.box, open.box, info), s2, el("section.step.run", {}, okL, el("p.acts", {}, saveB), m.box)), res);
 
   const p = () => f.pages[cur], covers = () => (f ? f.pages.flatMap((q) => q.covers) : []), label = (c) => (c.kind === "qr" ? "QR code" : `Cover ${c.n}`), tell = (c) => (c.kind === "qr" ? "" : c.val ? `Ends in ${c.val.slice(-4)}` : c.hit ? "Not read in full" : "Added by you");
   const make = (q, x) => ({ n: ++seq, kind: 12, sure: true, val: "", ...x, x: q.x, y: q.y, w: q.w, h: q.h, a: q.a || 0 });
-  function gate() { okL.hidden = !f; ok.disabled = !f || searching || saving; saveB.disabled = !f || !ok.checked || searching || saving; }
-  function unseen() { const u = ok.checked && f ? f.pages.map((q, i) => (q.seen ? 0 : i + 1)).filter(Boolean) : []; okT.textContent = u.length ? `You have not opened page ${u.length > 6 ? u.slice(0, 6).join(", ") + " and others" : u.join(", ")} yet.` : ""; }
+  /** The next page nobody has opened yet, or -1. Pages looked at while the search was still running do not count. */
+  const unopened = () => { if (!f || searching) return -1; const n = f.pages.length; for (let i = 1; i <= n; i++) if (!f.pages[(cur + i) % n].seen) return (cur + i) % n; return -1; };
+  function gate() {
+    const u = unopened(), n = f ? f.pages.filter((q) => !q.seen).length : 0; okL.hidden = !f; if (u >= 0) ok.checked = false; ok.disabled = !f || searching || saving || u >= 0;
+    saveB.textContent = u >= 0 ? `See page ${u + 1}` : "Save covered copy"; saveB.disabled = !f || searching || saving || (u < 0 && !ok.checked); okT.textContent = u >= 0 ? `${plural(n, "page")} still to open.` : "";
+  }
   /** Any change takes the tick and the old result away. */
-  function dirty() { ok.checked = false; res.hidden = true; saveB.classList.remove("ghost"); if (!saving) m.done(); unseen(); gate(); }
+  function dirty() { ok.checked = false; res.hidden = true; saveB.classList.remove("ghost"); if (!saving) m.done(); gate(); }
 
   async function take(file) {
-    const me = ++run; searching = false; look.done(); open.set(0.3, "Opening the file"); pick.disabled = cam.disabled = true; let x;
+    const me = ++run; searching = false; look.done(); if (f) dirty(); open.set(0.3, "Opening the file"); pick.disabled = cam.disabled = true; let x;
     try { x = await openFile(file); } catch (e) { if (f) { f.stopped = true; all(); } busy(!!f); pick.disabled = cam.disabled = false; if (f) pick.textContent = "Choose another"; return open.fail(e); }
     pick.disabled = cam.disabled = false; open.done(); if (me !== run) return x.close(); f?.close(); f = x; cur = 0; sel = gone = null; z = 1; seq = 0; qrOn = qrC.checked = false; for (const q of f.pages) Object.assign(q, { covers: [], maybe: [], qr: [], seen: false });
-    pick.textContent = "Choose another"; pick.classList.add("ghost"); s2.hidden = false; info.textContent = [f.name, size(file.size), f.pdf && plural(f.pages.length, "page")].filter(Boolean).join(" · "); dirty(); searching = true; all(); if (innerWidth < 900) s2.scrollIntoView({ block: "start", behavior: calm() }); await show(); search(me);
+    pick.textContent = "Choose another"; pick.classList.add("ghost"); s2.hidden = false; info.textContent = [f.name, size(file.size), f.pdf ? plural(f.pages.length, "page") : f.was.map((n) => n.toLocaleString("en-IN")).join(" × ") + " pixels"].join(" · "); dirty(); searching = true; all(); if (innerWidth < 900) s2.scrollIntoView({ block: "start", behavior: calm() }); await show(); search(me);
   }
   async function search(me) {
     let W = null, said = () => {}; const n = f.pages.length, t0 = (i) => (n > 1 ? `Reading page ${i + 1} of ${n}` : f.pdf ? "Reading page 1 of 1" : "Reading the picture"), reader = async () => (W ||= await ocr("eng", (q) => said(q))); let bad;
@@ -320,15 +332,15 @@ function mount(root) {
     }
     W?.terminate(); if (me !== run) return;
     // Number them as they stand in the file.
-    seq = 0; for (const q of f.pages) for (const c of q.covers) c.n = ++seq; searching = false; look.done(); all();
+    seq = 0; for (const q of f.pages) for (const c of q.covers) c.n = ++seq; searching = false; look.done(); p().seen = true; all();
     if (bad) { console.warn(bad); look.fail(new UserError(`${bad instanceof UserError ? bad.message : "Some pictures could not be read."} You can still add covers by hand.`)); }
-    const first = f.pages.findIndex((q) => q.covers.length); if (first > 0 && cur === 0 && !sel) { cur = first; await show(); }
+    const at = f.pages.findIndex((q) => q.covers.length); if (at > 0 && cur === 0 && !sel) { p().seen = false; cur = at; await show(); }
   }
   function setQr() { for (const q of f.pages) { q.covers = q.covers.filter((c) => c.kind !== "qr"); if (qrOn) q.covers.push(...q.qr.map((c) => make(c, { kind: "qr" }))); } if (sel?.kind === "qr") sel = null; let n = 0; for (const c of covers()) if (c.kind !== "qr") n = Math.max(n, c.n); seq = n; }
 
   /* Showing the page */
   async function show() {
-    const q = p(), me = (show.n = (show.n || 0) + 1); q.seen = true; unseen(); all(); fit();
+    const q = p(), me = (show.n = (show.n || 0) + 1); q.seen ||= !searching; all(); fit();
     const c = await q.draw(Math.min(2000 / Math.max(q.w, q.h), f.pdf ? 9 : 1)); if (me !== show.n) return; view.width = c.width; view.height = c.height; view.getContext("2d").drawImage(c, 0, 0); c.width = c.height = 0;
   }
   function go(i) { cur = clamp(i, 0, f.pages.length - 1); sel = null; z = 1; show(); stage.scrollIntoView({ block: innerWidth < 900 ? "start" : "nearest", behavior: calm() }); }
@@ -348,7 +360,7 @@ function mount(root) {
   }
   const node = (c) => [...layer.children].find((n) => n.cover === c);
   function select(c) { if (sel === c) return; sel = c; drawCovers(); side(); }
-  function moved() { const q = p(), c = sel; c.x = clamp(c.x, 0, q.w); c.y = clamp(c.y, 0, q.h); dirty(); place(); }
+  function moved() { const q = p(), c = sel; c.hand = true; c.x = clamp(c.x, 0, q.w); c.y = clamp(c.y, 0, q.h); dirty(); place(); }
   function grow(c, a, b) { const s = p().w * 0.012; c.w = Math.max(p().w * 0.006, c.w + a * s); c.h = Math.max(p().w * 0.006, c.h + b * s); }
   function tilt(d) { if (sel) { sel.a = (((sel.a + d + 540) % 360) - 180); if (Math.abs(sel.a) < 0.01) sel.a = 0; moved(); } }
   function key(e, c) { if (e.ctrlKey || e.metaKey || e.altKey) return; const s = p().w * 0.004, a = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (a) { sel = c; if (e.shiftKey) grow(c, a[0], a[1]); else { c.x += a[0] * s; c.y += a[1] * s; } moved(); } else if (e.key === "Delete" || e.key === "Backspace") remove(c); else if (e.key === "Enter" || e.key === " ") select(c); else return; e.preventDefault(); }
@@ -360,7 +372,7 @@ function mount(root) {
     const up = (x) => { if (x.pointerId === id) { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); } }; addEventListener("pointermove", mv); addEventListener("pointerup", up); addEventListener("pointercancel", up);
   }
   function add() {
-    dirty(); const q = p(), k = inner.offsetWidth / q.w, vw = Math.min(stage.clientWidth, inner.offsetWidth) / k, vh = Math.min(stage.clientHeight, inner.offsetHeight) / k, c = make({ x: clamp(stage.scrollLeft / k + vw / 2, 0, q.w), y: clamp(stage.scrollTop / k + vh / 2, 0, q.h), w: Math.max(vw * 0.36, 60 / k), h: Math.max(vw * 0.07, 26 / k) }, {});
+    dirty(); const q = p(), k = inner.offsetWidth / q.w, vw = Math.min(stage.clientWidth, inner.offsetWidth) / k, vh = Math.min(stage.clientHeight, inner.offsetHeight) / k, c = make({ x: clamp(stage.scrollLeft / k + vw / 2, 0, q.w), y: clamp(stage.scrollTop / k + vh / 2, 0, q.h), w: Math.max(vw * 0.36, 60 / k), h: Math.max(vw * 0.07, 26 / k) }, { hand: true });
     q.covers.push(c); sel = c; all(); stage.scrollIntoView({ block: "nearest", behavior: calm() }); node(c)?.focus({ preventScroll: true });
   }
   function remove(c) { const q = f.pages.find((x) => x.covers.includes(c)); if (!q) return; const had = layer.contains(document.activeElement) || selBox.contains(document.activeElement) || list.contains(document.activeElement); dirty(); q.covers = q.covers.filter((x) => x !== c); if (c.kind === 16) q.maybe.push(c); else gone = { q, c }; if (sel === c) sel = null; if (c.kind === "qr" && !covers().some((x) => x.kind === "qr")) qrOn = qrC.checked = false; all(); if (had) (undo.hidden ? addB : undo).focus(); }
@@ -375,17 +387,21 @@ function mount(root) {
     if (!f) return; const cs = covers(), nums = cs.filter((c) => c.kind === 12 && c.hit), may = f.pages.flatMap((q) => q.maybe), n = new Set(nums.map((c) => c.hit)).size, many = f.pages.length > 1, row = (c, head, text, unsure, ...bs) => { const li = el("li", {}, el("span", {}, el("b", {}, head), text && el("i", {}, text), unsure && el("em", {}, "Not sure"), many && el("i", {}, `Page ${f.pages.findIndex((q) => q.covers.includes(c) || q.maybe.includes(c)) + 1}`)), el("div", {}, bs)); li.cover = c; return li; };
     lead.hidden = searching; stop.parentNode.hidden = !searching; lead.textContent = f.stopped && !nums.length ? "The search was stopped. Look at every page and add covers by hand." : nums.length ? `${plural(n, "number")} found. Look at every page. Some may be missed.` : "We did not find a 12-digit number. Add a cover by hand.";
     put(list, ...cs.map((c) => row(c, label(c), tell(c), !c.sure, button("Show", () => reach(c), ".ghost.small", { "aria-label": `Show ${label(c)}` }), button("Remove", () => remove(c), ".ghost.small", { "aria-label": `Remove ${label(c)}` }))), ...may.map((c) => row(c, c.val.length === 16 ? "16-digit number" : "Longer number", `${c.val.length === 16 ? `Ends in ${c.val.slice(-4)}.` : "It was not read in full."} This may be a virtual ID or a card number, so it is not covered.`, true, button("Show", () => reach(c), ".ghost.small", { "aria-label": `Show the 16-digit number ending in ${c.val.slice(-4)}` }), button("Cover it", () => coverIt(c), ".ghost.small", { "aria-label": `Cover the 16-digit number ending in ${c.val.slice(-4)}` }))));
+    // With nothing found, adding a cover is the next thing to do, so the button stands right under the message.
+    const bare = !searching && !cs.length; first.hidden = !bare; if (addB.parentNode !== (bare ? first : acts)) (bare ? first : acts).prepend(addB);
     if (!list.children.length) list.append(el("li.none", {}, searching ? "Looking for numbers." : "No covers yet."));
     undo.hidden = !gone; drop.hidden = searching || cs.filter((c) => !c.sure).length < 4; const qr = f.pages.reduce((t, q) => t + q.qr.length, 0); qrRow.hidden = !qr; qrRow.querySelector("span").firstChild.data = qr > 1 ? "Cover the QR codes too" : "Cover the QR code too";
     pager.hidden = !many; prev.disabled = !cur; next.disabled = cur === f.pages.length - 1; where.textContent = `Page ${cur + 1} of ${f.pages.length}`; stage.setAttribute("aria-label", many ? `Page ${cur + 1}` : "Your page"); drawCovers(); side(); gate(); busy(true);
   }
 
   async function doSave() {
-    if (saving || !ok.checked) return; if (!covers().length) return m.fail(new UserError("There is no cover yet. Press “Add a cover” first.")); saving = true; s2.inert = dz.box.inert = true; gate(); m.set(0.05, "Working"); await tick(); let r, bad;
+    const u = unopened(); if (u >= 0) return go(u); if (saving || !ok.checked) return; if (!covers().length) return m.fail(new UserError("There is no cover yet. Press “Add a cover” first.")); saving = true; s2.inert = dz.box.inert = true; gate(); m.set(0.05, "Working"); await tick(); let r, bad;
     try { r = await save(f, m.set); } catch (e) { bad = e; } saving = false; s2.inert = dz.box.inert = false; gate(); if (bad) return m.fail(bad); m.done();
-    const left = f.pages.reduce((t, q) => t + q.maybe.length, 0), qrLeft = f.pages.some((q) => q.qr.length) && !covers().some((c) => c.kind === "qr"), note = ["The covered digits are not in this copy.", f.pdf ? "Every page is now a picture, so its words cannot be searched or copied." : "", left ? left > 1 ? `${left} long numbers were left as they are.` : "A long number was left as it is." : "", qrLeft ? "The QR code was left as it is. On some older cards it holds the full number." : "", r.leak ? "The old file name held a number, so the copy has a plain name." : "", f.small ? "The picture was very large, so the copy has fewer pixels." : ""].filter(Boolean).join(" ");
-    results(res, [r.o], { note }); saveB.classList.add("ghost"); const h = res.querySelector(".verdict"); h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ block: "start", behavior: calm() });
+    const left = f.pages.reduce((t, q) => t + q.maybe.length, 0), qrLeft = f.pages.some((q) => q.qr.length) && !covers().some((c) => c.kind === "qr"), note = [covers().some((c) => c.hand) ? "Only what is under the black covers was removed. Look at the copy before you share it." : "The covered digits are not in this copy.", f.pdf ? "Every page is now a picture, so its words cannot be searched or copied." : "", left ? left > 1 ? `${left} long numbers were left as they are.` : "A long number was left as it is." : "", qrLeft ? "The QR code was left as it is. On some older cards it holds the full number." : "", r.leak ? "The old file name held a number, so the copy has a plain name." : "", f.small ? "The picture was very large, so the copy has fewer pixels." : ""].filter(Boolean).join(" ");
+    results(res, [r.o], { note });
+    const many = f.pages.length, shots = r.pics.map((b, i) => el("figure", {}, el("img", { src: URL.createObjectURL(b), alt: f.pdf ? `Page ${i + 1} of the saved copy` : "The saved copy", loading: "lazy" }), many > 1 && el("figcaption", {}, `Page ${i + 1}`)));
+    res.querySelector(".acts").after(el("h3", {}, f.pdf ? "The saved pages" : "The saved picture"), el("div.nc-shots" + (many > 1 ? ".many" : ""), { tabindex: "0", role: "region", "aria-label": "The saved copy" }, shots), many > shots.length && el("p.small", {}, `The first ${shots.length} pages are shown. Open the file to see the rest.`) || ""); saveB.classList.add("ghost"); const h = res.querySelector(".verdict"); h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ block: "start", behavior: calm() });
   }
-  side(); gate(); return { take: dz.take };
+  acts.append(addB, undo, drop); side(); gate(); return { take: dz.take };
 }
 export default { "number-cover": { mount } };

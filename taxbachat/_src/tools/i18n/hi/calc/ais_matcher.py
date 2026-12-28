@@ -66,6 +66,12 @@ E = {
     "Old regime only: 80C, 80D and the rest (now sections 123 to 154), added up": "सिर्फ़ पुरानी व्यवस्था: 80C, 80D और बाक़ी (अब sections 123 से 154), जोड़कर",
     "Fill from my profile and Form 16 reader": "मेरी प्रोफ़ाइल और Form 16 रीडर से भरें",
     "3. Check what was read": "3. जो पढ़ा गया उसे जाँचें",
+    # round-95 F33: the folds and the "do this first" answer
+    "Rent, capital gains or other income": "किराया, पूँजीगत लाभ या दूसरी आय",
+    "Regime, deductions and age": "व्यवस्था, कटौतियाँ और उम्र", "New regime unless you change it": "न बदलें तो नई व्यवस्था",
+    "Only if you have them": "सिर्फ़ तब, जब ये हों", "What the department holds": "विभाग के पास क्या है",
+    "Or type it here if you have no file": "फ़ाइल न हो तो यहाँ लिखें",
+    "Mismatches": "अंतर", "Do this first:": "पहले यह करें:",
     "Every figure can be changed. They are added up from the lines of your file by the words and section codes on each line.": "हर आँकड़ा बदला जा सकता है। ये आपकी फ़ाइल की लाइनों से, हर लाइन के शब्दों और section कोड के हिसाब से जोड़े गए हैं।",
     "AIS or 26AS, before exemptions": "AIS या 26AS, छूट से पहले",
     "Savings, deposits, recurring deposits": "बचत खाता, जमा, आवर्ती जमा (RD)",
@@ -254,6 +260,11 @@ P += [  # "Copy result": "AIS match: 1 High, 2 Medium, 3 Low." then "High: <titl
 
 # A finding whole (its <div>): before a shared pattern such as "^([^,₹]+?) (₹..), (.+)$" takes the div's HTML in one go.
 P[0:0] = [
+    (r"^Extra tax if you add it: about " + A + "$", "इसे जोड़ने पर अतिरिक्त कर: लगभग $1"),
+    (r"^Tax credit at stake: " + A + "$", "दाँव पर टैक्स क्रेडिट: $1"),
+    (r"^<b>Do this first:</b> (.+)$", "<b>पहले यह करें:</b> $1"),
+    (r'^<p><span class="ais-l">(High|Medium|Low)</span><b>([^<]+)</b></p><p>([^<]+)</p><p>([^<]+)</p><p><b>Next:</b> ([^<]+)</p>$',
+     '<p><span class="ais-l">$1</span><b>$2</b></p><p>$3</p><p>$4</p><p><b>आगे:</b> $5</p>'),
     (r'^<p><span class="ais-l">(High|Medium|Low)</span><b>([^<]+)</b></p><p>([^<]+)</p><p><b>Next:</b> ([^<]+)</p>$',
      '<p><span class="ais-l">$1</span><b>$2</b></p><p>$3</p><p><b>आगे:</b> $4</p>'),
     (r'^<p><span class="ais-l">(High|Medium|Low)</span><b>([^<]+)</b></p><p>([^<]+)</p>$', '<p><span class="ais-l">$1</span><b>$2</b></p><p>$3</p>'),

@@ -600,8 +600,8 @@ E.update({
     "Runs in your browser. Nothing you type leaves this device.": "ꯅꯍꯥꯛꯀꯤ ꯕ꯭ꯔꯥꯎꯁꯔꯗ ꯆꯠꯂꯤ꯫ ꯅꯍꯥꯛꯅ ꯏꯕ ꯀꯔꯤ ꯑꯃꯇ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯊꯣꯛꯇꯦ꯫",
     "Privacy": "ꯄ꯭ꯔꯥꯏꯚꯦꯁꯤ", "Install app": "ꯑꯦꯞ ꯏꯟꯁꯇꯣꯜ ꯇꯧꯕꯤꯌꯨ",
     "Breaks": "ꯇꯦꯛꯁ ꯍꯟꯊꯍꯟꯕ ꯂꯝꯕꯤ", "Calculators": "ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔ", "Calendar": "ꯀ꯭ꯌꯥꯂꯦꯟꯗꯔ", "Ask": "ꯍꯡꯕꯤꯌꯨ", "Mine": "ꯑꯩꯒꯤ", "Menu": "ꯃꯦꯅꯨ",
-    "Dark theme": "ꯑꯃꯨꯕꯤ ꯊꯤꯝ", "Look": "ꯃꯋꯣꯡ", "Choose a look": "ꯃꯋꯣꯡ ꯑꯃ ꯈꯟꯕꯤꯌꯨ", "Classic": "ꯀ꯭ꯂꯥꯁꯤꯛ", "Calm fintech": "ꯅꯤꯡꯊꯤꯕ ꯐꯤꯟꯇꯦꯛ",
-    "Bold editorial": "ꯄꯥꯉꯜ ꯂꯩꯕ ꯑꯦꯗꯤꯇꯣꯔꯤꯌꯜ", "Soft cards": "ꯅꯣꯑꯣꯉꯥꯏꯕ ꯀꯥꯔꯗ", "Tax year for the calculators": "ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔꯁꯤꯡꯒꯤꯗꯃꯛ ꯇꯦꯛꯁ ꯆꯍꯤ",
+    "Dark theme": "ꯑꯃꯨꯕꯤ ꯊꯤꯝ",
+    "Tax year for the calculators": "ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔꯁꯤꯡꯒꯤꯗꯃꯛ ꯇꯦꯛꯁ ꯆꯍꯤ",
 })
 # ---- site menu and footer link lists (build.py menu_links() and footer(); topic and reader names from config.py)
 E.update({

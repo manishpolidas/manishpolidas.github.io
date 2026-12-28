@@ -5,7 +5,7 @@ const { chromium } = require("playwright");
 const serve = require("./serve");
 const PAGES = [["income-tax-calculator/", "#salary", "1800000", "18,00,000"], ["hra-calculator/", "#basic", "720000", "7,20,000", { "#hra": "300000", "#rent": "25000" }],
   ["hi/income-tax-calculator/", "#salary", "1800000", "18,00,000"]];
-const SKINS = ["classic", "editorial"];
+const SKINS = ["classic"];  // Ledger: one look only
 
 (async () => {
   const { srv, base } = await serve();
@@ -62,7 +62,7 @@ const SKINS = ["classic", "editorial"];
     ["hi/old-vs-new/", "#cprint", "#verdict", { "#gross": "1500000", "#oth": "200000" }, ["15,00,000", "2,00,000"]],
     ["income-tax-on-15-lakh-salary/", "#spg-print", "#spg-res .verdict", { "#spg-sal": "1800000", "#spg-oth": "200000" }, ["18,00,000", "2,00,000"]],
     ["salary-simulator/", "#sprint", "#sv", { "#salary": "1800000", "#rent": "25000" }, ["18,00,000", "25,000"]]];
-  for (const skin of ["calm", "soft"]) {
+  for (const skin of ["classic"]) {
     const ctx = await browser.newContext({ serviceWorkers: "block", colorScheme: "dark" });
     await ctx.addInitScript((k) => { try { localStorage.clear(); localStorage.setItem("tb-skin", k); } catch (e) {} }, skin);
     for (const [rel, btn, res, fill, want] of QUICK) {

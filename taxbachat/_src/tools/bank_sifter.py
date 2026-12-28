@@ -38,7 +38,7 @@ TAGS = [
 ]
 
 CSS = (".bs-t{width:100%;border-collapse:collapse;font-size:.92em}.bs-t td,.bs-t th{padding:4px 6px;border-bottom:1px solid "
-       "var(--line,#ddd);text-align:start;vertical-align:top}.bs-t td.n{text-align:end;white-space:nowrap}"
+       "var(--line);text-align:start;vertical-align:top}.bs-t td.n{text-align:end;white-space:nowrap}"
        ".bs-t select{max-width:14em}.bs-w{overflow-x:auto}.bs-l{margin:6px 0 0;padding-inline-start:20px}")
 
 SAMPLE = "\n".join([

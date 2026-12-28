@@ -179,14 +179,14 @@ def files(ui):
 CSS = """
 .chg-bar{margin:14px 0 4px}.chg-bar h2{font-size:15px;margin:10px 0 6px;color:var(--muted);font-weight:600}
 .chg-chips{display:flex;flex-wrap:wrap;gap:8px}
-.chg-chip{min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:20px;background:var(--face);color:var(--ink);font:500 15px var(--f);cursor:pointer}
+.chg-chip{min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:var(--r);background:var(--face);color:var(--ink);font:500 15px var(--f);cursor:pointer}
 .chg-chip[aria-pressed=true]{background:var(--ink);color:var(--onInk);border-color:var(--ink)}
 .chg-cnt{color:var(--muted);font-size:14.5px;margin:12px 0}
 .chg-l{list-style:none;margin:0;padding:0}
 .chg-i{padding:18px 0;border-bottom:1px solid var(--hair)}
 .chg-i h3{font-size:18px;margin:6px 0;line-height:1.3}.chg-i p{margin:0 0 8px;font-size:15.5px}
 .chg-top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px;color:var(--muted)}
-.chg-st{display:inline-block;padding:1px 9px;border-radius:10px;border:1px solid var(--rule);font-weight:600;font-size:13px;color:var(--ink)}
+.chg-st{display:inline-block;padding:1px 9px;border-radius:var(--r);border:1px solid var(--rule);font-weight:600;font-size:13px;color:var(--ink)}
 .chg-st.chg-force{border-color:var(--green);color:var(--green)}.chg-st.chg-later{border-color:var(--accText);color:var(--accText)}.chg-st.chg-proposed{border-style:dashed}
 .chg-who{font-size:14.5px;color:var(--muted)}
 .chg-aff{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14.5px;margin-top:6px}

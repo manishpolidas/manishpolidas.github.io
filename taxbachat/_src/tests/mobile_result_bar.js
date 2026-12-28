@@ -11,7 +11,7 @@ const serve = require("./serve");
 const SITE = path.resolve(__dirname, "../..");
 const TOOLS = JSON.parse(fs.readFileSync(path.join(SITE, "tools.json"), "utf8")).tools;
 const EX = Object.fromEntries(TOOLS.map((t) => [t.slug, t.example || {}]));
-const SKINS = ["classic", "calm", "editorial", "soft"];
+const SKINS = ["classic"];  // Ledger: one look only
 // [page, field to type a figure into, figure, a second figure]
 const PAGES = [
   ["income-tax-calculator", "#salary", null, "2400000"],

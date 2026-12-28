@@ -600,8 +600,8 @@ E.update({
     "Runs in your browser. Nothing you type leaves this device.": "آپ کے براؤزر میں چلتا ہے۔ آپ جو لکھتے ہیں وہ اس ڈیوائس سے باہر نہیں جاتا۔",
     "Privacy": "رازداری", "Install app": "ایپ انسٹال کریں",
     "Breaks": "ٹیکس چھوٹ", "Calculators": "کیلکولیٹر", "Calendar": "کیلنڈر", "Ask": "پوچھیں", "Mine": "میرا", "Menu": "مینو",
-    "Dark theme": "ڈارک تھیم", "Look": "انداز", "Choose a look": "انداز چنیں", "Classic": "کلاسک", "Calm fintech": "پرسکون فِن ٹیک",
-    "Bold editorial": "نمایاں اداریہ", "Soft cards": "نرم کارڈ", "Tax year for the calculators": "کیلکولیٹرز کے لیے ٹیکس سال",
+    "Dark theme": "ڈارک تھیم",
+    "Tax year for the calculators": "کیلکولیٹرز کے لیے ٹیکس سال",
 })
 # ---- site menu and footer link lists (build.py menu_links() and footer(); topic and reader names from config.py)
 E.update({

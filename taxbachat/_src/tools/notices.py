@@ -295,7 +295,7 @@ def tools(ui):
         data={"notices": NOTICES},
         assume="Dates and rules are those under the 1961 Act for tax year 2025-26 and earlier, and the 2025 Act for later years. The notice itself decides your date.",
         css=".notice-card h3{margin:1rem 0 .3rem;font-size:1rem}.notice-card p,.notice-card li{line-height:1.5}"
-            ".notice-lvl{display:inline-block;padding:.1rem .6rem;border-radius:1rem;border:1px solid var(--rule);font-size:.85rem}"
+            ".notice-lvl{display:inline-block;padding:.1rem .6rem;border-radius:var(--r);border:1px solid var(--rule);font-size:.85rem}"
             ".notice-l3{color:var(--red)}.notice-l2{color:var(--accText)}.notice-l1{color:var(--green)}"
             ".notice-card ol,.notice-card ul{padding-left:1.2rem}"
             ".fld:has(>#n){grid-template-columns:1fr;gap:6px}.fld>#n{text-align:left}",

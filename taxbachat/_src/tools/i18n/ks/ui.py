@@ -599,8 +599,8 @@ E.update({
     "Runs in your browser. Nothing you type leaves this device.": "یہِ چلان تُہٕنٛدِس براؤزرس منٛز۔ یُس توٚہۍ لیٚکھِو سُہ نیٚرِ نہٕ یَتھ ڈیوائسہٕ نیبر۔",
     "Privacy": "پرائیویسی", "Install app": "ایپ اِنسٹال کٔرِو",
     "Breaks": "چھوٗٹ", "Calculators": "کیلکولیٹر", "Calendar": "کیلنڈر", "Ask": "پرٛژھِو", "Mine": "میٲنۍ", "Menu": "مینیو",
-    "Dark theme": "اَنٛدٕ گوٚٹ تھیم", "Look": "صورت", "Choose a look": "صورت ژٲرِو", "Classic": "کلاسک", "Calm fintech": "پُرسکون فِن ٹیک",
-    "Bold editorial": "بوڈ اِدارتی", "Soft cards": "نرم کارڈ", "Tax year for the calculators": "کیلکولیٹرن خٲطرٕ ٹیکس ؤری",
+    "Dark theme": "اَنٛدٕ گوٚٹ تھیم",
+    "Tax year for the calculators": "کیلکولیٹرن خٲطرٕ ٹیکس ؤری",
 })
 # ---- site menu and footer link lists (build.py menu_links() and footer(); topic and reader names from config.py)
 E.update({

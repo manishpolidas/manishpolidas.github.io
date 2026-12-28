@@ -97,7 +97,7 @@ def main():
         print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
     # --- end budget-day block ---
 
-    # --- add-only block (seo_perf): fonts, skins out of site.css, i18n first pass, SW shell, no assets/hi.js ---
+    # --- add-only block (seo_perf): fonts, no old looks, i18n first pass, SW shell, no assets/hi.js ---
     for f in ["tests/seo_perf.py"]:
         results.append(run(os.path.basename(f), [py, f], env))
         print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)

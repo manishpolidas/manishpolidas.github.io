@@ -39,7 +39,7 @@ RULES = ("Income-tax Rules, 2026: rule 15 (meals, telephones), rule 278 (LTA), r
 FA = ("Finance Act, 2026, section 56: section 202(2)(a)(iii) omitted; the provisions used here are unchanged",
       "https://egazette.gov.in/WriteReadData/2026/271439.pdf")
 
-CSS = (".co-mail{white-space:pre-wrap;font:inherit;background:var(--tint);padding:10px 12px;border-radius:8px;"
+CSS = (".co-mail{white-space:pre-wrap;font:inherit;background:var(--tint);padding:10px 12px;border-radius:var(--r);"
        "text-align:start}.co-copy{margin:8px 0 0}")
 
 

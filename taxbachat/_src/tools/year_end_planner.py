@@ -28,8 +28,8 @@ ROWS = {
 }
 
 CSS = (".yp-l{margin:6px 0 0;padding-inline-start:20px}.yp-l li{margin:.5em 0}.yp-l .yp-d{font-weight:600}"
-       ".yp-l small{display:block;color:var(--mut,#555)}.yp-b{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}"
-       ".yp-p{color:var(--mut,#555)}")
+       ".yp-l small{display:block;color:var(--mut)}.yp-b{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}"
+       ".yp-p{color:var(--mut)}")
 
 
 def _data():

@@ -32,10 +32,10 @@ FIELDS = [   # (suffix, label, hint, placeholder, textarea?)
     ("ca", "Chartered accountant or tax helper", "Name and phone number", "Mehta and Co, 98xxxxxx10", False),
 ]
 
-CSS = (".fe-w .fld.ar textarea{min-height:3.2em}.fe-warn{border:2px solid #b45309;border-radius:8px;padding:10px 12px;margin:0 0 12px}"
+CSS = (".fe-w .fld.ar textarea{min-height:3.2em}.fe-warn{border:2px solid var(--warn);border-radius:var(--r);padding:10px 12px;margin:0 0 12px}"
        ".fe-warn strong{display:block;margin-block-end:4px}.fe-btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}"
        ".fe-doc h3{margin:18px 0 6px}.fe-doc table{width:100%;border-collapse:collapse}"
-       ".fe-doc th,.fe-doc td{text-align:start;vertical-align:top;padding:6px 8px;border-block-end:1px solid #ddd}"
+       ".fe-doc th,.fe-doc td{text-align:start;vertical-align:top;padding:6px 8px;border-block-end:1px solid var(--hair)}"
        ".fe-doc td{white-space:pre-line}.fe-doc ol{padding-inline-start:22px}"
        "@media print{.fe-doc h3{break-after:avoid}.fe-doc table{break-inside:auto}.fe-doc tr{break-inside:avoid}}")
 

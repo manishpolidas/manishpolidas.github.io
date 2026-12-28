@@ -386,7 +386,7 @@ def _advance(ui):
         assume="Assumes your estimate of the year’s tax is right; if your income changes, work it out again and adjust "
                "the next instalment.",
         css=".itax-cal{margin:16px 0 0}.itax-cal small{display:block;margin-top:6px;font-size:13px;color:var(--muted)}"
-            ".lgout{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px}.lgout p{margin:6px 0}"
+            ".lgout{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r)}.lgout p{margin:6px 0}"
             ".lgout dl{margin:8px 0}",
         next=[("advance-tax-payment-log", "Log your advance tax payments"), ("interest-234-calculator", "Interest for paying late"), ("income-tax-calculator", "Income tax calculator")],
         related=["advance-tax", "advance-tax-by-15-march", "no-advance-tax-for-seniors",

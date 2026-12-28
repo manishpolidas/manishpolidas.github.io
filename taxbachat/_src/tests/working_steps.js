@@ -9,7 +9,7 @@
 //   node taxbachat/_src/tests/working_steps.js [slug ...]      (build first)
 const { chromium } = require("playwright");
 const serve = require("./serve");
-const LOOKS = ["classic", "calm", "soft", "editorial"];
+const LOOKS = ["classic"];  // Ledger: one look only
 
 // [page, [inputs, ...], {settle}] ; inputs are {selector: value}; selects and dates are set the same way.
 const PAGES = [

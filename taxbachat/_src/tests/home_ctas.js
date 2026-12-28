@@ -4,7 +4,7 @@
 const { chromium } = require("playwright");
 const serve = require("./serve");
 const CTAS = [["tax-saving-plan", "Plan my tax saving"], ["march-tax-saver", "How much room is left before 31 March"]];
-const SKINS = ["", "calm", "editorial", "soft"];
+const SKINS = [""];  // Ledger: one look only
 
 (async () => {
   const { srv, base } = await serve();
@@ -58,6 +58,6 @@ const SKINS = ["", "calm", "editorial", "soft"];
   }
   await browser.close();
   srv.close();
-  console.log(fail ? `${fail} failed` : `home_ctas: 2 planner buttons near the top in 4 looks; planners link back to all ${n} breaks`);
+  console.log(fail ? `${fail} failed` : `home_ctas: 2 planner buttons near the top; planners link back to all ${n} breaks`);
   process.exit(fail ? 1 : 0);
 })();

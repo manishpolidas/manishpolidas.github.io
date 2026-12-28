@@ -16,7 +16,7 @@ VERIFIED = "2026-12-27"
 SRC = [("EPFO: frequently asked questions (passbook, UAN and grievances)", "https://www.epfindia.gov.in/site_en/FAQ.php")]
 
 CSS = (".ep-t{width:100%;border-collapse:collapse;font-size:.92em}.ep-t td,.ep-t th{padding:4px 6px;border-bottom:1px solid "
-       "var(--line,#ddd);text-align:start;vertical-align:top}.ep-t td.n{text-align:end;white-space:nowrap}.ep-w{overflow-x:auto}"
+       "var(--line);text-align:start;vertical-align:top}.ep-t td.n{text-align:end;white-space:nowrap}.ep-w{overflow-x:auto}"
        ".ep-l{margin:6px 0 0;padding-inline-start:20px}.ep-m{width:100%;min-height:12em;font:inherit;font-size:.92em}")
 
 ROWS = [("APR-2026", "15/05/2026", 7200, 2200, 1250), ("MAY-2026", "14/06/2026", 7200, 2200, 1250),

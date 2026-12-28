@@ -709,20 +709,24 @@ main:focus{outline:none}
 #tnoload{display:none}#tnoload.on{display:block}
 
 @media print{.skip,#tnoload{display:none}}
-/* ==== Phone result bar (static/rbar.js, opt-in per calculator with rbar=True) ====
-   Fixed to the bottom on screens 600px wide or less, so it never moves the page; ink on --onInk in every look.
+/* ==== Phone result bar (static/rbar.js, on every calculator) ====
+   Fixed to the bottom (above --botbar) on screens 640px wide or less, so it never moves the page; ink on --onInk in every look.
    Above the page (z 40) but under the storage notice and dialogs (z 60); the notice moves up while the bar shows. */
 .rbar{display:none}
-@media(max-width:600px){
-  .rbar{position:fixed;inset-inline-start:0;inset-inline-end:0;bottom:0;z-index:40;display:flex;align-items:center;gap:12px;padding:6px 16px calc(6px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--onInk);border-top:1px solid var(--rule);transform:translateY(110%);visibility:hidden}
+@media(max-width:640px){
+  .rbar{position:fixed;inset-inline-start:0;inset-inline-end:0;bottom:var(--botbar,0px);z-index:40;display:flex;align-items:center;gap:12px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--onInk);border-top:1px solid var(--rule);transform:translateY(110%);visibility:hidden}
   .rbar.on{transform:none;visibility:visible}
-  .rbar-t{flex:1;margin:0;font-weight:600;font-size:15px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .rbar-a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--onInk);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-  html:root .rbar-a:focus-visible{outline:2px solid var(--onInk);outline-offset:1px}
-  html.rbar-on{scroll-padding-bottom:calc(var(--rbar-h,60px) + 12px)}
-  html.rbar-on #tb-notice{bottom:calc(var(--rbar-h,60px) + 12px)!important}
+  .rbar-b{flex:1}
+  .rbar-t{margin:0;font-weight:600;font-size:15px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .rbar-t:has(+.rbar-f:not([hidden])){-webkit-line-clamp:1;font-size:13px;font-weight:500}
+  .rbar-f{display:block;font-family:var(--c);font-weight:600;font-size:25px;line-height:1.1;white-space:nowrap}
+  .rbar-t:lang(ur){line-height:2}
+  .rbar-a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--onInk);border-radius:2px;color:var(--onInk);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+  html:root .rbar-a:focus-visible{outline:2px solid var(--onInk);outline-offset:2px}
+  html.rbar-on{scroll-padding-bottom:calc(var(--rbar-h,60px) + var(--botbar,0px) + 12px)}
+  html.rbar-on #tb-notice,html.rbar-on .lgb{bottom:calc(var(--rbar-h,60px) + var(--botbar,0px) + 12px)!important}
 }
-@media(max-width:600px) and (prefers-reduced-motion:no-preference){.rbar{transition:transform .2s ease,visibility .2s}}
+@media(max-width:640px) and (prefers-reduced-motion:no-preference){.rbar{transition:transform .2s ease,visibility .2s}}
 @media print{.rbar{display:none!important}}
 /* ==== end Phone result bar ==== */
 /* Print summary (tools.js adds .tps blocks at print time and removes them after): a plain light page with the title,
@@ -847,3 +851,83 @@ html:root .seg button:focus-visible{outline:2px solid var(--accText);outline-off
    not only on phones (there .lnk is 32px). Built this way, so nothing moves after load. ---- */
 .doit .lnk{min-height:24px;display:inline-flex;align-items:center}
 /* ---- end go-live sweep ---- */
+/* ---- BEGIN ledger P1 ---- calculator pages (.calcp): the "Ledger" shapes.
+   html:root in front puts the layout rules above the looks' own (static/skins/), so every look has the same layout; the
+   rules under :root:not([data-skin]) are the look itself (square boxes, thin rules, heading band) and leave the others alone. */
+.calcp{--h1l:1.05;position:relative}
+.calcp:not(:lang(en)){--h1l:1.35}
+.calcp:lang(ur){--h1l:1.9}
+html:root .bp.calcp h1{font-family:var(--c);font-weight:600;font-size:clamp(34px,3.4vw,46px);line-height:var(--h1l);letter-spacing:0;text-transform:none;max-width:none;margin:8px 0 0}
+html:root .bp.calcp:not(:lang(en)) h1{font-size:clamp(26px,2.8vw,38px)}
+html:root .calcp .ldw .lede{font-size:17px;margin-top:6px;max-width:75ch}
+html:root .calcp .ldw .yrline{font-size:13px;margin:4px 0 0}
+.ldm,.tsmb{display:none}
+.calcp .tfav{position:absolute;inset-inline-end:0;top:4px;margin:0;z-index:1}
+html:root .calcp #tfav{min-height:44px}
+.calcp .crumb{font-size:14px;padding-inline-end:170px}
+.calcp .tsample{margin-top:6px}
+html:root .calcp .calc{margin-top:20px}
+/* Nothing to show yet: one short line; the buttons and small print come with the answer. */
+.calcp .out[data-empty] :is(.acts2,.tacts,.tpr,.cmp2,.go2,.wi),.calcp .out[data-empty=sub]>.verdict,.calcp .out[data-empty=one]>#tsub{display:none}
+@media screen{.calcp .out[data-empty]:not(.on)>p.small:not([id]){display:none}}
+.calcp .out[data-empty]>.tsmb{display:block;margin:4px 0 0}
+.calcp .out>.tsmb .lnk{min-height:44px;font-size:14px;color:var(--muted)}
+html:root .calcp .out[data-empty]>.verdict,html:root .calcp .out[data-empty=sub]>#tsub{font:600 16.5px/1.45 var(--f);letter-spacing:0;text-transform:none;margin:0;color:var(--ink)}
+html:root .calcp:lang(ur) .out[data-empty]>.verdict,html:root .calcp:lang(ur) .out[data-empty=sub]>#tsub{line-height:2}
+.calcp .out .acts2{margin:14px 0 0}
+.calcp .out .tacts{margin:6px 0 0}
+.calcp .verdict{overflow-wrap:break-word}
+/* A fold's hint goes under its heading, the plus sign at the end of the row. */
+html:root .calcp .opt2>summary{display:block;position:relative;padding:13px 0;padding-inline-end:34px;min-height:44px}
+html:root .calcp .opt2>summary small{display:block;font-family:var(--f);font-weight:400;font-size:13.5px;line-height:1.4;letter-spacing:0;text-transform:none;margin-top:1px}
+html:root .calcp .opt2>summary:before{position:absolute;inset-inline-end:4px;top:50%;margin-top:-15px;width:auto;font-family:var(--c);font-size:26px;line-height:30px;font-weight:400}
+.calcp .fs legend{padding-top:14px}
+:root:not([data-skin]) .calcp{--r:2px}
+:root:not([data-skin]) .calcp .calc>:is(form,.out).plate{border-color:var(--ink)}
+html:root .calcp .calc>#tlinknote{padding:8px 12px;margin:0}
+:root:not([data-skin]) .calcp .calc>form.plate{border-top-width:5px}
+:root:not([data-skin]) .calcp .fld :is(input[type=text],input[type=date],select,textarea),:root:not([data-skin]) .calcp .seg{border-color:var(--muted)}
+:root:not([data-skin]) .calcp .fld label{font-weight:600}
+:root:not([data-skin]) .calcp .fld label small{font-weight:400}
+:root:not([data-skin]) .calcp .fs legend{font-family:var(--c);font-weight:600;font-size:20px;letter-spacing:0;border-bottom:1px solid var(--ink)}
+:root:not([data-skin]) .calcp .opt2{margin-top:0;border-top:1px solid var(--rule)}
+:root:not([data-skin]) .calcp .opt2>summary{font-size:16.5px;font-weight:600;letter-spacing:0;line-height:1.35}
+:root:not([data-skin]) .calcp .verdict{font-family:var(--c);font-weight:600;font-size:clamp(28px,2.8vw,36px);line-height:1.12;letter-spacing:0;margin:0 0 6px}
+:root:not([data-skin]) .calcp .verdict em{font-size:1.3em;line-height:1}
+:root:not([data-skin]) .calcp:not(:lang(en)) .verdict{font-size:clamp(23px,2.3vw,30px);line-height:1.45}
+:root:not([data-skin]) .calcp:lang(ur) :is(.verdict,.opt2>summary,.fs legend){line-height:2}
+@media screen{
+  :root:not([data-skin]) .calcp .calc>.out>h2:first-child{margin:-20px -20px 16px;padding:12px 20px;background:var(--ink);color:var(--onInk);font-size:15px;line-height:1.4}
+  :root:not([data-skin]) .calcp:lang(ur) .calc>.out>h2:first-child{line-height:2}
+}
+@media screen and (max-width:640px){
+  html:root .bp.calcp h1{font-size:30px;margin-top:2px}
+  html:root .bp.calcp:not(:lang(en)) h1{font-size:25px}
+  .calcp .crumb{font-size:13.5px;padding-top:0;padding-inline-end:52px;gap:6px}
+  .calcp .crumb>:nth-last-child(-n+2):not(:first-child),.calcp .crumb>:nth-child(-n+2):nth-last-child(n+6){display:none}
+  .calcp .tfav{top:-4px;inset-inline-end:-8px}
+  .calcp #tfav{width:44px;height:44px;justify-content:center}
+  .calcp #tfav span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .calcp #tfav:before{width:20px;height:20px}
+  .calcp .ldw{position:relative;padding-inline-end:44px}
+  html:root .calcp .ldw .lede{font-size:15.5px;margin-top:3px;color:var(--muted)}
+  html:root .calcp .ldw .yrline{margin-top:1px;font-size:12.5px}
+  .calcp .ldw:not(.on) .lede,.calcp .ldw:not(.on) .yrline{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .calcp .ldw.on .lede{color:var(--ink)}
+  .calcp .ldm{display:block;position:absolute;inset-inline-end:-8px;top:0;width:44px;height:44px;padding:0;border:0;background:var(--chev) center/14px no-repeat;cursor:pointer}
+  .calcp .ldw.on .ldm{transform:rotate(180deg)}
+  .calcp .tsample{margin-top:4px}
+  html:root .calcp .calc{margin-top:12px;gap:18px}
+  .calcp .calc form{padding:2px 16px 16px}
+  :root:not([data-skin]) .calcp .calc>.out{padding:16px}
+  :root:not([data-skin]) .calcp .calc>.out>h2:first-child{margin:-16px -16px 14px;padding:11px 16px}
+  html:root .calcp .calc .fld:not(.ck){grid-template-columns:minmax(0,1fr);gap:6px;padding:11px 0 18px}
+  html:root .calcp .calc .fld :is(input[type=text],input[type=date],select){height:48px;text-align:start}
+  html:root[dir=rtl] .calcp .calc .fld input[type=text]:is([inputmode=numeric],[inputmode=decimal]){text-align:end}
+  html:root .calcp .calc .seg button{flex:1 1 auto;min-height:44px;font-size:15px}
+  .calcp .fwords{bottom:1px;inset-inline-start:0;inset-inline-end:auto;padding-inline-start:0}
+  .calcp .fhint{text-align:start}
+  .calcp .out .acts2 .btn{flex:1 1 auto}
+  .calcp .out .tacts .lnk{min-height:44px}
+}
+/* ---- END ledger P1 ---- */

@@ -340,18 +340,17 @@ def _tool_page(code, ui, t):
     form = (f'<form class="plate" id="tf" data-tool="{slug}" autocomplete="off" onsubmit="return false">{links(code, t["form"])}'
             f'<p class="small tfoot"><button class="lnk" id="treset" type="button">Start again</button>'
             f'<button class="lnk" id="tkeep" type="button" hidden>Save to my profile</button></p></form>'
-            f'<noscript><p class="plate small">{ch["noscript"]}</p></noscript>')
+            f'<noscript><p class="plate small">{ch["noscript"]}</p></noscript>{ui.NOJS_CSS}')
     out = ui.tool_out(dict(t, empty=p.get("empty") or pkg(code).EMPTY, small=p["small"], assume=""))
     secs = "".join(f'<section><h2>{h}</h2>{ui.bullets(b)}</section>' for h, b in p["secs"])
     src = "".join(f'<li><a lang="en-IN" href="{ui.E(u)}" rel="noopener">{ui.E(n)}</a></li>' for n, u in t["sources"])
     srcs = (f'<section class="sp tsrc"><h2>{ch["sources"]}</h2><p>{ch["sources_p"].format(date=ui.date_words(t["verified"]))}</p>'
             f'<ul class="bullets">{src}</ul><p class="small">{ch["no_ca"]}</p></section>')
-    lay = " stack" if t.get("layout") == "stack" else ""
+    lay = ui.calc_lay(t)
     css = f'<style>{t["css"]}</style>' if t.get("css") else ""
-    return (f'{css}<article class="bp {code}-page tool" lang="{tag}">{_crumb(code, ui, p["name"])}<h1>{p["h1"]}</h1>'
-            f'{_switch(code, slug)}<p class="lede">{p["lede"]}</p>'
-            f'<p class="tfav"><button class="lnk" id="tfav" type="button" aria-pressed="false"><span>Add to favourites</span></button></p>'
-            f'<div class="calc{lay}"{ui.rbar_attr(t.get("rbar"))}>{form}{links(code, out)}</div><div class="prose tprose">{secs}</div>'
+    return (f'{css}<article class="bp calcp {code}-page tool" lang="{tag}">{_crumb(code, ui, p["name"])}{ui.FAV_BTN}<h1>{p["h1"]}</h1>'
+            f'{_switch(code, slug)}<div class="ldw"><p class="lede">{p["lede"]}</p>{ui.MORE_BTN}</div>'
+            f'<div class="calc{lay}"{ui.rbar_attr(True)}>{form}{links(code, out)}</div><div class="prose tprose">{secs}</div>'
             f'{_tail(code, slug, name=t["name"])}{srcs}</article>')
 
 
@@ -363,7 +362,7 @@ def _calc_page(code, ui):
     b = ui.calc_body()
     b = links(code, re.sub(r'^<main class="w">|</main>$', "", b))
     b = re.sub(r'<nav class="crumb".*?</nav>', _crumb(code, ui, p["name"]), b, 1, re.S)
-    b = b.replace('<article class="bp">', f'<article class="bp {code}-page" lang="{tag}">', 1)
+    b = b.replace('<article class="bp calcp">', f'<article class="bp calcp {code}-page" lang="{tag}">', 1)
     b = b.replace("<h1>Old regime or new?</h1>", "<h1>Old regime or new?</h1>" + _switch(code, "old-vs-new"), 1)
     b = b.replace("</article>", _tail(code, "old-vs-new", name=OLD_VS_NEW_NAME) + "</article>", 1)
     return b
@@ -390,7 +389,7 @@ def calc_page(code, ui, slug):
     else:
         t = next(x for x in ui.TOOLS if x["slug"] == slug)
         body = _tool_page(code, ui, t)
-        scripts = ui.rbar_scripts(t.get("rbar")) + ("tax.js", "tools.js") + tuple(t.get("scripts", ())) + (t["script"],)
+        scripts = ui.rbar_scripts(True) + ("tax.js", "tools.js") + tuple(t.get("scripts", ())) + (t["script"],)
         data, verified = t.get("data"), t["verified"]
     en_name = OLD_VS_NEW_NAME if slug == "old-vs-new" else t["name"]  # seo-multilingual L9
     return dict(rel=f"{code}/{slug}/", title=p["title"], desc=p["desc"], body=fill_en_name(table(code).tr_html(label_en(body)), en_name),

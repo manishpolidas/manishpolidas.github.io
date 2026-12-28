@@ -22,11 +22,11 @@ const SKINS = ["classic", "editorial"];
       page.on("request", (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith("data:")) errs.push("calls out to " + r.url()); });
       await page.goto(base + rel, { waitUntil: "load" });
       n++;
-      if (!(await page.isVisible("#tprint"))) bad(tag + ": print button not shown");
+      if (await page.isVisible("#tprint")) bad(tag + ": print button shown with no answer");
       await page.fill(sel, val);
       for (const k in more || {}) await page.fill(k, more[k]);
       await page.waitForTimeout(300);
-      if (await page.isDisabled("#tprint")) bad(tag + ": print button still disabled after a result");
+      if (!(await page.isVisible("#tprint")) || await page.isDisabled("#tprint")) bad(tag + ": print button hidden or disabled after a result");
       await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
       await page.emulateMedia({ media: "print" });
       const r = await page.evaluate(() => {
@@ -72,11 +72,13 @@ const SKINS = ["classic", "editorial"];
         page.on("request", (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith("data:")) errs.push("calls out to " + r.url()); });
         await page.goto(base + rel, { waitUntil: "load" });
         n++;
-        if (!(await page.isVisible(btn))) bad(tag + ": print button not shown");
         await page.evaluate(() => document.querySelectorAll("#cf details").forEach((d) => { d.hidden = false; d.open = true; }));   // round 96: deductions sit in a closed row, asked only when they matter
         if (empty) { for (const k in fill) await page.fill(k, ""); }
         else for (const k in fill) await page.fill(k, fill[k]);
         await page.waitForTimeout(250);
+        // the calculators' result card shows its buttons only once there is an answer (the salary pages always have one)
+        const hide = empty && btn !== "#spg-print";
+        if ((await page.isVisible(btn)) === hide) bad(tag + ": print button " + (hide ? "shown with no answer" : "not shown"));
         await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
         await page.emulateMedia({ media: "print" });
         const r = await page.evaluate((res) => {

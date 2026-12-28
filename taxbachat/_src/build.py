@@ -624,6 +624,8 @@ def copy_assets():
             assert data.count(b'"site-extra.js"') == 1, "site.js must name site-extra.js once"
             data = data.replace(b'"site-extra.js"', f'"site-extra.js?v={xh}"'.encode())
         # ---- END
+        if rel in ("tools.js", "rbar.js"):  # every calculator loads both: the notes at the top stay in _src
+            data = re.sub(rb"\A/\*.*?\*/\n", b"", data, count=1, flags=re.S)
         (dst / rel).write_bytes(data)
         ASSETS[rel] = f"{C.BASE}assets/{rel}?v={hashlib.md5(data).hexdigest()[:8]}"
     # Each language's tables for static/i18n.js (tools/i18n/site.py runtime_tables()): the common one,
@@ -1215,7 +1217,8 @@ def _render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, cod
     ld = seo.graph(url, title, desc, body, kind or seo.page_kind(rel), modified,
                    [ld] if isinstance(ld, dict) else list(ld or []),
                    lang=ld_lang, published=first_pub, hub=seo.is_hub(version_of or rel))
-    pf = ["barlow-latin-400-normal.woff2", "barlow-latin-600-normal.woff2", "barlow-latin-700-normal.woff2"]
+    pf = ["barlow-latin-400-normal.woff2", "barlow-latin-600-normal.woff2",
+          "barlow-condensed-latin-600-normal.woff2" if ' calcp' in body else "barlow-latin-700-normal.woff2"]  # a calculator's heading is condensed
     # seo-perf PX1: ₹ is no longer in the latin-ext faces' unicode-range (static/site.css), so it is drawn by the
     # size-adjusted fallback (Fb) and no latin-ext file is fetched or preloaded for it.
     pre = "".join(f'<link rel="preload" href="{C.BASE}assets/fonts/{FONTS[f]}" as="font" type="font/woff2" crossorigin>' for f in pf)
@@ -2825,14 +2828,14 @@ def calc_body():
         + '</fieldset></details><p class="small"><button class="lnk" id="reset" type="button">Start again</button></p></form>'
     )
     out = (
-        '<div class="plate out" aria-live="polite"><h2>Tax year 2026-27</h2><p class="verdict" id="verdict">Enter your salary to compare.</p>'
+        '<div class="plate out" aria-live="polite" data-empty><h2>Tax year 2026-27</h2><p class="verdict" id="verdict">Enter your salary to compare.</p>'
         '<p class="small" id="sub"></p><div class="cmp2"><div id="oldBox"><small>Old regime</small><b id="oldTax">₹0</b>'
         '<div class="bar2"><i id="oldBar" style="width:0"></i></div><dl id="oldDl"></dl></div><div id="newBox"><small>New regime'
         '</small><b id="newTax">₹0</b><div class="bar2"><i id="newBar" style="width:0"></i></div><dl id="newDl"></dl></div></div>'
         '<p class="hint" id="hint" hidden></p><details class="work" id="cworkw" hidden><summary>How we worked it out</summary>'
         '<ol id="cwork"></ol></details><p class="small">For resident individuals with salary. Includes the rebate, '
         'surcharge with marginal relief, and 4% cess. Capital gains taxed at special rates are left out. A guide, not advice. '
-        'Your numbers stay in this browser.</p><p class="tpr"><button class="btn ghost" id="clink" type="button">Copy link</button> '
+        'Your numbers stay in this browser.</p>' + SMALL_BTN + '<p class="tpr"><button class="btn ghost" id="clink" type="button">Copy link</button> '
         '<button class="btn ghost" id="cprint" type="button" hidden>Print or save as PDF</button></p></div>'
     )
     slabs_new = [("Up to ₹4 lakh", "Nil"), ("₹4 lakh to ₹8 lakh", "5%"), ("₹8 lakh to ₹12 lakh", "10%"),
@@ -2844,11 +2847,11 @@ def calc_body():
     n_new = sum(1 for b in OPEN if b["regime"] in ("both", "new"))
     n_old = sum(1 for b in OPEN if b["regime"] == "old")
     body = (
-        f'<main class="w"><article class="bp">{crumb((None, "Old vs new"))}<h1>Old regime or new?</h1>'
-        f'<p class="lede">Put in your salary and what you claim, and see which regime costs less for tax year {C.TAX_YEAR}, '
+        f'<main class="w"><article class="bp calcp">{crumb((None, "Old vs new"))}<h1>Old regime or new?</h1>'
+        f'<div class="ldw"><p class="lede">Put in your salary and what you claim, and see which regime costs less for tax year {C.TAX_YEAR}, '
         f'by how much, and the deductions at which the old one starts to win. Not sure what you could claim? The '
-        f'<a href="{C.BASE}salary-simulator/">salary simulator</a> works out the most you can save, step by step.</p>'
-        f'<div class="calc"{rbar_attr(True)}>{form}{out}</div>'
+        f'<a href="{C.BASE}salary-simulator/">salary simulator</a> works out the most you can save, step by step.</p><!--yrl-->{MORE_BTN}</div>'
+        f'<div class="calc"{rbar_attr(True)}>{form}{out}</div>{NOJS_CSS}'
         f'<div class="vs" style="margin-top:48px"><div class="grid"><div><h2 style="margin:0 0 8px">The new regime</h2>'
         f'<table class="be"><thead><tr><th>Taxable income</th><th>Rate</th></tr></thead><tbody>{tbl(slabs_new)}</tbody></table>'
         f'<p class="small">No tax up to ₹12 lakh of taxable income, through the rebate, with marginal relief just above it. '
@@ -2875,8 +2878,8 @@ def calc_body():
 
 def build_calc():
     body = calc_body().replace("<h1>Old regime or new?</h1>", "<h1>Old regime or new?</h1>" + HIU.switch_en("old-vs-new"), 1)
-    body = body.replace("</h1>", "</h1>" + f'<p class="go2"><a href="{C.BASE}professional-tax-planning/">Salaried? Plan your whole year in depth</a></p>', 1)
-    body = body.replace("<h1>Old regime or new?</h1>", f"<h1>Old vs new tax regime calculator, {C.FY_LABEL}</h1>{year_line()}", 1)  # seo-titles OP-7, English only
+    body = body.replace(f"{MORE_BTN}</div>", f"{MORE_BTN}</div>" + f'<p class="go2"><a href="{C.BASE}professional-tax-planning/">Salaried? Plan your whole year in depth</a></p>', 1)
+    body = body.replace("<h1>Old regime or new?</h1>", f"<h1>Old vs new tax regime calculator, {C.FY_LABEL}</h1>", 1).replace("<!--yrl-->", year_line(), 1)  # seo-titles OP-7, English only
     # Round 96 F8, English only: the two lighter ways in.
     body = body.replace('<div class="vs" style="margin-top:48px">', f'<p class="small">Don’t have the figures? Answer the <a href="{C.BASE}which-regime-quiz/">which '
                         f'regime quiz</a>. Want to see what could make up the break-even amount? Use the <a href="{C.BASE}regime-breakeven-finder/">breakeven '
@@ -3206,7 +3209,7 @@ def build_sim():
         + '</fieldset></details><p class="small"><button class="lnk" id="sreset" type="button">Start again</button></p></form>'
     )
     out = (
-        '<div class="plate out" aria-live="polite"><h2>Tax year 2026-27</h2>'
+        '<div class="plate out" aria-live="polite" data-empty><h2>Tax year 2026-27</h2>'
         '<p class="verdict" id="sv">Enter your salary to see your plan.</p><p class="small" id="ssub"></p>'
         '<div class="cmp2"><div id="nBox"><small id="nLab">New regime, your plan</small><b id="nTax">₹0</b>'
         '<div class="bar2"><i id="nBar" style="width:0"></i></div><dl id="nDl"></dl></div>'
@@ -3220,7 +3223,7 @@ def build_sim():
         f'<p class="go2"><a href="{C.BASE}professional-tax-planning/">Want more depth? Professional tax planning: restructure your salary, plan month by month, family moves and three years</a></p>'
         '<p class="small">For a resident with salary as the only income. Includes the rebate, surcharge with marginal '
         'relief and 4% cess. A guide, not advice: check your figures with HR or a CA before you act. Your numbers stay '
-        'in this browser.</p></div>'
+        'in this browser.</p>' + SMALL_BTN + '</div>'
     )
     plans = (
         '<div id="plans" hidden>'
@@ -3278,11 +3281,11 @@ def build_sim():
     more = [BYSLUG[s] for s in SIM_MORE if s in BYSLUG]
     data = {"lv": {k: {"name": n, "url": BYSLUG[s]["url"]} for k, s, n in SIM_PAY + SIM_OLD}}
     body = (
-        f'<main class="w"><article class="bp">{crumb((None, "Salary simulator"))}'
+        f'<main class="w"><article class="bp calcp">{crumb((None, "Salary simulator"))}'
         f'<h1>{nw("How much tax can you save on your salary?")}</h1>'
-        f'<p class="lede">Put in your salary and see the most you can cut your tax for {C.TAX_YEAR}, in the new regime and '
-        f'the old: each step, what it saves, how to do it and what to watch out for.</p>'
-        f'<div class="calc"{rbar_attr(True)}>{form}{out}</div>{plans}'
+        f'<div class="ldw"><p class="lede">Put in your salary and see the most you can cut your tax for {C.TAX_YEAR}, in the new regime and '
+        f'the old: each step, what it saves, how to do it and what to watch out for.</p>{MORE_BTN}</div>'
+        f'<div class="calc"{rbar_attr(True)}>{form}{out}</div>{NOJS_CSS}{plans}'
         f'<section class="vs"><div class="sec"><h2>How to do each step</h2><span>Works in both regimes</span></div>'
         f'{hows[0]}</section>'
         f'<section class="vs"><div class="sec"><h2>Old regime only</h2><span>Rent, invest, insure, borrow</span></div>'
@@ -3638,7 +3641,7 @@ def group_url(g):
 
 
 def rbar_attr(on):
-    """Opt-in phone result bar (static/rbar.js): a tool with rbar=True gets this on its .calc and loads rbar.js."""
+    """Phone result bar (static/rbar.js): every calculator gets this on its .calc and loads rbar.js."""
     return " data-rbar" if on else ""
 
 
@@ -3658,6 +3661,24 @@ def next_links(t):
             + " · ".join(f'<a href="{C.BASE}{x[0]}/"' + (' lang="en-IN"' if x[2:] == ("en",) else "") + f'>{E(x[1])}</a>' for x in nx) + "</p>")
 
 
+# The intro and the year line show as one line each on a phone, with a button for the rest; the small print under a
+# result waits behind the same words until there is an answer (site.js opens both; NOJS_CSS shows them without a script).
+FAV_BTN = '<p class="tfav"><button class="lnk" id="tfav" type="button" aria-pressed="false"><span>Add to favourites</span></button></p>'
+MORE_BTN = '<button class="ldm" type="button" data-more aria-expanded="false" aria-label="More detail"></button>'
+SMALL_BTN = '<p class="tsmb"><button class="lnk" type="button" data-more aria-expanded="false">More detail</button></p>'
+NOJS_CSS = ('<noscript><style>#tnoload,.calcp .ldm,.calcp .tsmb{display:none!important}.calcp .ldw .lede,.calcp .ldw .yrline{display:block!important}'
+            '.calcp .out>p.small{display:block!important}</style></noscript>')
+
+
+def calc_lay(t):
+    """Form and result side by side on a wide screen, or one under the other: layout="stack" keeps a page stacked
+    unless data/side_by_side.json lists it (its result was measured to fit the half-width column at 1280px)."""
+    return " stack" if t.get("layout") == "stack" and t["slug"] not in SIDE_BY_SIDE else ""
+
+
+SIDE_BY_SIDE = set(json.loads((HERE / "data" / "side_by_side.json").read_text(encoding="utf-8")))
+
+
 def tool_out(t):
     empty = t.get("empty", "Enter your numbers to see the result.")
     small = t.get("small") or ("A guide, not advice: check with a chartered accountant before you act. "
@@ -3665,19 +3686,19 @@ def tool_out(t):
     if t.get("assume"):
         small = t["assume"] + " " + small
     return (
-        f'<div class="plate out" id="tout" aria-live="polite"><h2>{t.get("out_title", "Tax year " + C.TAX_YEAR)}</h2>'
+        f'<div class="plate out" id="tout" aria-live="polite" data-empty><h2>{t.get("out_title", "Tax year " + C.TAX_YEAR)}</h2>'
         f'<p class="verdict" id="tv">{empty}</p><p class="small" id="tsub"></p>'
-        f'<div class="cmp2" id="tcmp" hidden></div><dl class="tdl" id="trows" hidden></dl><div id="ttable" hidden></div>'
-        f'<div id="tx" hidden></div>'
-        f'<p class="hint" id="thint" hidden></p>'
-        f'<details class="work" id="tworkw" hidden><summary>How we worked it out</summary><ol id="twork"></ol></details>'
-        f'<div class="tnotes" id="tnotes" hidden></div>{next_links(t)}'
         f'<div class="acts2"><button class="btn" id="tcopy" type="button" disabled>Copy result</button>'
         f'<button class="btn ghost" id="twa" type="button" disabled>{WA}Share on WhatsApp</button></div>'
         f'<p class="tacts"><button class="lnk" id="tlink" type="button" disabled>Copy link</button>'
         f'<button class="lnk" id="tprint" type="button" hidden disabled>Print or save as PDF</button>'
         f'<button class="lnk" id="tcsv" type="button" hidden>Download CSV for Excel</button></p>'
-        f'<p class="small">{small}</p></div>'
+        f'<div class="cmp2" id="tcmp" hidden></div><dl class="tdl" id="trows" hidden></dl><div id="ttable" hidden></div>'
+        f'<div id="tx" hidden></div>'
+        f'<p class="hint" id="thint" hidden></p>'
+        f'<details class="work" id="tworkw" hidden><summary>How we worked it out</summary><ol id="twork"></ol></details>'
+        f'<div class="tnotes" id="tnotes" hidden></div>{next_links(t)}'
+        f'<p class="small">{small}</p>{SMALL_BTN}</div>'
     )
 
 
@@ -3716,7 +3737,7 @@ def build_tool(t):
             f'<p class="small tfoot"><button class="lnk" id="treset" type="button">Start again</button>'
             f'<button class="lnk" id="tkeep" type="button" hidden>Save to my profile</button></p></form>'
             f'<noscript><p class="plate small">This calculator needs JavaScript. The explanation below works without it.</p></noscript><p class="plate small" id="tnoload" role="status">This calculator didn’t load. Reload the page; if it still doesn’t work, check your connection.</p>'
-            f'<noscript><style>#tnoload{{display:none}}</style></noscript>')
+            f'{NOJS_CSS}')
     out = t.get("out") or tool_out(t)
     ids = t.get("ids", {})
     assert set(ids) <= {h for h, _ in t.get("sections", [])}, f"{t['slug']}: ids name a missing section"
@@ -3737,7 +3758,7 @@ def build_tool(t):
             f'<a href="{issue}" rel="noopener">Tell us</a>.</p></section>')
     data = f'<script type="application/json" id="tb-data">{jdump(t["data"])}</script>' if t.get("data") is not None else ""
     css = f'<style>{t["css"]}</style>' if t.get("css") else ""
-    lay = " stack" if t.get("layout") == "stack" else ""
+    lay = calc_lay(t)
     ex = t.get("example") if t.get("sample") else None
     sample = (f'<p class="small tsample"><a href="{C.BASE}{t["slug"]}/?{E(urlencode(ex))}&amp;sample=1" id="tsample">Try sample numbers</a> '
               f'to see how it works.</p>' if ex else "")
@@ -3746,16 +3767,16 @@ def build_tool(t):
             if t["slug"] in ("tax-saving-plan", "march-tax-saver") else "")
     rnote = f'<p class="small ratenote">{rate_note()}</p>' if t.get("rates") else ""  # small-savings rates on the page
     body = (
-        f'<main class="w tool">{css}<article class="bp">'
+        f'<main class="w tool">{css}<article class="bp calcp">'
         f'{crumb((C.BASE + "calculators/", "Calculators"), (group_url(g), GROUPS[g][0]), (None, t["name"]))}'
-        f'{back}<h1>{nw(prev_year_name(t["h1"]))}</h1>{year_line(C.prev_year() in t["slug"])}{HIU.switch_en(t["slug"])}<p class="lede">{t["lede"]}</p>{rnote}{advance_next(False) if t["slug"] == "advance-tax-calculator" else ""}{t.get("pre", "")}'
-        f'{sample}<p class="tfav"><button class="lnk" id="tfav" type="button" aria-pressed="false"><span>Add to favourites</span></button></p>'
-        f'<div class="calc{lay}"{rbar_attr(t.get("rbar"))}>{form}{out}</div>'
+        f'{back}{FAV_BTN}<h1>{nw(prev_year_name(t["h1"]))}</h1>{HIU.switch_en(t["slug"])}<div class="ldw"><p class="lede">{t["lede"]}</p>{year_line(C.prev_year() in t["slug"])}{MORE_BTN}</div>{rnote}{advance_next(False) if t["slug"] == "advance-tax-calculator" else ""}{t.get("pre", "")}'
+        f'{sample}'
+        f'<div class="calc{lay}"{rbar_attr(True)}>{form}{out}</div>'
         f'<div class="prose tprose">{secs}</div>{rel_html}{near_html}{srcs}</article></main>{data}'
     )
     title = t.get("title") or (f'{t["name"]} ({C.TAX_YEAR}) | {C.SITE_NAME}' if t["name"].endswith("?")  # not "taxable?, 2026-27"
                                else f'{t["name"]}, {C.TAX_YEAR} | {C.SITE_NAME}')
-    scripts = rbar_scripts(t.get("rbar")) + ("tax.js", "tools.js") + tuple(t.get("scripts", ())) + (t["script"],)
+    scripts = rbar_scripts(True) + ("tax.js", "tools.js") + tuple(t.get("scripts", ())) + (t["script"],)
     page(f'{t["slug"]}/', title, tool_desc(t), body, scripts=scripts, kind="tool", modified=t["verified"])
 
 
@@ -3935,7 +3956,8 @@ def load_extra():
 OWN_FILES = {"sitemap.xml", *(f"sitemap-{x['code']}.xml" for x in i18n.LANGS), "llms.txt", "llms-full.txt", "breaks.json", "breaks.md", "states.json", "tools.json"}
 UI.calc_body, UI.tool_out, UI.group_url, UI.GROUPS = (staticmethod(calc_body), staticmethod(tool_out),
                                                        staticmethod(group_url), GROUPS)
-UI.rbar_attr, UI.rbar_scripts = staticmethod(rbar_attr), staticmethod(rbar_scripts)
+UI.rbar_attr, UI.rbar_scripts, UI.calc_lay = staticmethod(rbar_attr), staticmethod(rbar_scripts), staticmethod(calc_lay)
+UI.MORE_BTN, UI.FAV_BTN, UI.NOJS_CSS = MORE_BTN, FAV_BTN, NOJS_CSS
 EXTRA_PAGES, EXTRA_FILES = load_extra()
 EXTRA_RELS = {pg["rel"] for pg in EXTRA_PAGES}
 

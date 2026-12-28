@@ -930,3 +930,13 @@
 })();
 // A tool page whose script never started: say so once everything has loaded (tools.js removes the note when it starts).
 window.addEventListener("load", function () { var n = document.getElementById("tnoload"); if (n) n.className += " on"; });
+// Calculator pages: "More detail" opens the rest of the intro and year line (.ldw, one line each on a phone) or the
+// small print of an empty result card. A link in the shortened intro that gets focus opens it too.
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest("[data-more]"), box = b && b.closest(".ldw,.out");
+  if (box) b.setAttribute("aria-expanded", box.classList.toggle("on"));
+});
+document.addEventListener("focusin", function (e) {
+  var box = e.target.closest && e.target.closest(".ldw:not(.on)"), b = box && box.querySelector("[data-more]");
+  if (b && e.target !== b) { box.classList.add("on"); b.setAttribute("aria-expanded", "true"); }
+});

@@ -1,12 +1,12 @@
 # Builder brief: PDFBachat, one round of five
 
-PDFBachat is a live site of 95 PDF tools that run fully in the browser. Code: `pdfbachat/` in your worktree. You build ONE feature. Four other builders work at the same time in their own worktrees.
+PDFBachat is a live site of 100+ PDF tools that run fully in the browser. Code: `pdfbachat/` in your worktree. You build ONE feature. Other builders work at the same time in their own worktrees.
 
 ## Read first
 - `assets/lib/ui.js` (dropzone, fields, results, runner, handTo, busy), `assets/lib/core.js` (el, L loaders, intake, embedPic, drawLine, toBytes), `assets/tool.js` (how a tool mounts), `assets/site.css`, one existing module close to yours, and `_src/tools.mjs` (entry format).
 - The idea entry for your feature is in your task text.
-- The designer's notes: `/tmp/claude-0/s/941905390207/scratchpad/r2/design/notes.md`, your section and "All five". Follow them. If a note cannot work, do the nearest thing and say so in your report.
-- Newest tools to match in feel: `assets/lib/photo.js`, `pack.js`, `card.js` (+ .css).
+- The designer's notes: the notes file named in your task: your section and the shared rules. Follow them. If a note cannot work, do the nearest thing and say so in your report.
+- Newest tools to match in feel: `assets/lib/sheet.js`, `words.js`, `find.js`, `cover.js` (+ .css). Use `details.plus` for "More ways to adjust", `toDesk()` for "Put on the desk", `toast(msg, {label, run})` for undo.
 
 ## Rules
 - Own code only. No new library, no code from GitHub or other sites, no outside service or API. Name no other PDF site anywhere. Files never leave the device.
@@ -26,10 +26,18 @@ PDFBachat is a live site of 95 PDF tools that run fully in the browser. Code: `p
 
 ## Test for real
 - Serve your worktree root: `python3 -m http.server <your port> & echo $! > <pidfile in your scratch folder>`. Stop only that pid at the end.
-- Playwright: `require('playwright')` works anywhere, no install, no options. One browser at a time (five builders share the machine). Run every browser script through `/tmp/claude-0/s/941905390207/scratchpad/build/slot node x.js`, which allows 3 at once. Keep each command under a minute.
+- Playwright: `require('playwright')` works anywhere, no install, no options. One browser at a time (the builders share the machine). Run every browser script through `/tmp/claude-0/s/941905390207/scratchpad/build/slot node x.js`, which allows 3 at once. Keep each command under a minute.
 - Drive the feature end to end and check the saved FILE, not only the screen (python3 has pypdf and PIL). Cover: the normal path, wrong or odd input, 360 px and 1280 px, dark, keyboard only. Zero page errors.
 - Look at your own screenshots with Read and fix what looks off.
 - Sample files: `/tmp/claude-0/s/941905390207/scratchpad/` has a.pdf (4 pages, mixed directions), b.pdf, scan.pdf, locked.pdf (password pw), sc-1.png, md.docx. Make others yourself.
 
-## Report (under 350 words)
+## Learned in earlier rounds, check yours for these
+- Opening a second file must clear the result and text of the first at once.
+- Say only what was done. After hand edits, do not claim everything was found or removed.
+- Test with samples you did not tune on, and with files passed from the desk (`home.js` papers, then a tool).
+- An upgrade of an existing tool must leave its normal path, saved data and backups working. Old saved data must still open.
+- New stored data needs a key in `assets/lib/clean.js` (NAMES and the right group). Give the line in your report, do not edit it. Money or customer records belong with bills and invoices: protected, with a backup and restore.
+- File details read: name, size, then pages or pixels.
+
+## Report (under 250 words)
 What works and how you checked it (real numbers), what you did not test, known limits, commit hash and branch, worktree path, the tools.mjs lines, which file kinds the tool opens (pdf, pic, word, ...), and paths of 2 screenshots (one phone, one desktop). Do not claim anything you did not run. Do not spawn other agents.

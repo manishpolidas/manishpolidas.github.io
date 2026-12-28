@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 506,
+ "count": 508,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -400,7 +400,8 @@
     "pdf",
     "upload",
     "read form 16",
-    "refund"
+    "refund",
+    "form 130 reader"
    ],
    "example": {
     "yr": "2025-26",
@@ -8116,6 +8117,34 @@
    "empty": "Enter the shares, the paid-up values and the balance sheet totals to see the fair market value."
   },
   {
+   "slug": "basic-demat-charge-checker",
+   "name": "Basic demat charge checker",
+   "group": "invest",
+   "blurb": "Small demat account? See if SEBI’s basic account rule makes the yearly charge zero or ₹100, with a letter to ask for it.",
+   "url": "https://manishpolidas.github.io/taxbachat/basic-demat-charge-checker/",
+   "keywords": [
+    "demat annual charge zero",
+    "bsda",
+    "basic services demat account",
+    "demat amc charges",
+    "bsda eligibility",
+    "bsda limit",
+    "convert demat to bsda",
+    "demat account maintenance charge refund",
+    "demat account ka charge",
+    "free demat account amc"
+   ],
+   "example": {
+    "bdw": "me",
+    "bdn": "1",
+    "bdv": "260000",
+    "bdc": "300",
+    "bdk": "reg",
+    "bdr": "no"
+   },
+   "empty": "Enter how many demat accounts you have, and the value in this one."
+  },
+  {
    "slug": "foreign-remittance-paperwork-checker",
    "name": "Foreign payment forms checker",
    "group": "business",
@@ -11799,6 +11828,33 @@
     "pf_need": "150000"
    },
    "empty": "Enter your months as a member and your PF balance."
+  },
+  {
+   "slug": "tenant-reported-rent-check",
+   "name": "Rent your tenant reported: does it match?",
+   "group": "filing",
+   "blurb": "Rent in your AIS does not match what you got? Find the likely reason and get words for the tenant and for AIS feedback.",
+   "url": "https://manishpolidas.github.io/taxbachat/tenant-reported-rent-check/",
+   "keywords": [
+    "rent showing in ais wrong",
+    "tenant reported wrong rent",
+    "rent in ais not matching",
+    "landlord ais rent",
+    "tds on rent wrong amount",
+    "deposit shown as rent in ais",
+    "tenant reported full rent co-owner",
+    "ais feedback rent",
+    "tenant hra claim landlord ais",
+    "makan malik ais rent galat"
+   ],
+   "example": {
+    "trs": "ais",
+    "tra": "540000",
+    "trm": "40000",
+    "trn": "12",
+    "trd": "60000"
+   },
+   "empty": "Enter the rent shown against you, and the rent a month."
   },
   {
    "slug": "restaurant-bill-gst-checker",

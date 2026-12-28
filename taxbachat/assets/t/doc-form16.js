@@ -175,6 +175,40 @@
     if (c && k) k.closest(".fld").hidden = !c.checked;
   }
 
+  // ---- BEGIN round-101 form-16-reader
+  // From 1 April 2027 the page starts on 2026-27 (Form 130), unless the address brings figures: an old link keeps its year.
+  (function () {
+    var s = document.getElementById("yr");
+    if (!s || location.search || TB.todayIST() < "2027-04-01") return;
+    [].forEach.call(s.options, function (o) { if (o.value === "2026-27") o.setAttribute("selected", ""); else o.removeAttribute("selected"); });
+    s.value = "2026-27";
+  })();
+  // The note about Form 130 shows for the years that use it.
+  function noteShown(form) {
+    var n = form.querySelector(".doc-130"), y = form.querySelector("#yr");
+    if (n && y) n.hidden = y.value < "2026-27";
+  }
+  // Open every fold that holds a figure; after a file is read, every fold with a tag, so "Not found" is seen too.
+  function openFolds(form) {
+    form.querySelectorAll("details:not(.doc-paste)").forEach(function (d) {
+      if ([].some.call(d.querySelectorAll("input,select"), function (e) {
+        return e.type === "checkbox" ? e.checked : e.tagName === "SELECT" ? false : e.value !== e.defaultValue;
+      }) || d.querySelector(".doc-conf:not([hidden])") || d.querySelector('.seg button:not(:first-child)[aria-pressed="true"]')) d.open = true;
+    });
+  }
+  function yearSaid(form, res) {
+    var p = form.querySelector(".doc-yr"), y = form.querySelector("#yr");
+    if (!p || !y) return;
+    var nm = res.kind === "130" ? "Form 130" : res.kind === "16" ? "Form 16" : "your form", has = [].some.call(y.options, function (o) { return o.value === res.fy; });
+    p.textContent = !res.fy ? "We could not find the year on " + nm + ". Check the tax year below: it says " + y.value + "." :
+      !has ? "This form is for tax year " + res.fy + ", which this page does not cover. The answer below uses the rates of " + y.value + ", so do not rely on it." :
+      res.fyFrom === "form" ? "We could not find the year on " + nm + ", so we set 2026-27, the first year of this form. Change it if yours is different." :
+      res.fyFrom === "period" ? "Tax year set to " + res.fy + ", from the dates of your job on " + nm + ". Check it." :
+      "Tax year set to " + res.fy + ", read from " + nm + ".";
+    p.hidden = false;
+  }
+  // ---- END round-101 form-16-reader
+
   TB.tool({
     calc: calc,
     init: function (ctx) {
@@ -203,6 +237,7 @@
         if (res.fy) { var sel = q("#yr"); if (sel && [].some.call(sel.options, function (o) { return o.value === res.fy; })) sel.value = res.fy; }
         if (res.regime) setSeg("regime", res.regime);
         setting = false;
+        noteShown(form); yearSaid(form, res); openFolds(form);   // round-101
         fire();
         var checks = Object.keys(res.fields).filter(function (k) { return res.fields[k].conf === "check" && MAP.indexOf(k) >= 0; }).length;
         var shown = MAP.filter(function (k) { return res.fields[k]; }).length;
@@ -268,6 +303,9 @@
       form.addEventListener("change", showKind);
       form.addEventListener("input", showKind);
       showKind();
+      form.addEventListener("change", function () { noteShown(form); });   // round-101
+      form.addEventListener("input", function () { noteShown(form); });
+      noteShown(form);
       form.addEventListener("input", function (e) { if (!setting && e.target.id && e.target.closest) { var b = q('.doc-conf[data-for="' + e.target.id + '"]'); if (b && !b.hidden) { b.setAttribute("data-c", "none"); b.textContent = "Edited"; } } });
 
       // Keeping figures in this browser is the person's choice.
@@ -291,7 +329,7 @@
           var el = form.querySelector("#" + id);
           if (el) { if (el.type === "checkbox") el.checked = o[id] === "1"; else el.value = o[id]; } else setSeg(id, o[id]);
         });
-        setting = false; showKind(); fire(); say("Loaded the figures you kept in this browser.");
+        setting = false; showKind(); openFolds(form); fire(); say("Loaded the figures you kept in this browser.");
       });
       kforget.addEventListener("click", function () { try { localStorage.removeItem(KEEP); } catch (e) {} paint(); say("Deleted the figures kept in this browser."); });
       paint();
@@ -301,6 +339,8 @@
       var s = ctx.form.querySelector(".doc-status"); if (s) { s.className = "doc-status"; s.textContent = ""; }
       var p = ctx.form.querySelector(".doc-pwrow"); if (p) p.hidden = true;
       kindShown(ctx.form);
+      var yp = ctx.form.querySelector(".doc-yr"); if (yp) yp.hidden = true;   // round-101
+      noteShown(ctx.form);
     }
   });
 })();

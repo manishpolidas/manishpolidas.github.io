@@ -178,6 +178,17 @@
       if (ds && ds.length >= 2) { res.from = ds[0]; res.to = ds[1]; res.period = ds[0] + " to " + ds[1]; }
     }
 
+    // ---- BEGIN round-101 form-16-reader: a Form 130 with no year on it. The period with the employer gives the year; failing
+    // that, 2026-27, the first year of the form. fyFrom says how the year was found ("" = it is printed on the form, or unknown).
+    res.fyFrom = "";
+    if (res.kind === "130" && !res.fy) {
+      var dm = /[-\/. ](\d{1,2}|[A-Za-z]{3,9})[-\/. ,]+(\d{4})$/.exec(res.from), mo = dm ? +dm[1] || MON[dm[1].slice(0, 3).toLowerCase()] : 0;
+      res.fyFrom = mo >= 1 && mo <= 12 ? "period" : "form";
+      res.fy = res.fyFrom === "period" ? yl(+dm[2] - (mo < 4 ? 1 : 0)) : "2026-27";
+      res.yearLabel = "Tax year " + res.fy;
+    }
+    // ---- END round-101 form-16-reader
+
     // Regime the employer used
     var rm = /opting out of taxation[^?]{0,60}\??\s*[:\-]?\s*(yes|no)\b/i.exec(flat);
     if (rm) res.regime = rm[1].toLowerCase() === "yes" ? "old" : "new";

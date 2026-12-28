@@ -214,6 +214,6 @@
     {"name": "Round 116 J25: home: afford, pay early", "in": {"amt": 2500000, "rate": 8.5, "ten": 20, "loan": "home"}, "expect": {"next": "~Can I afford it? · Pay it off early · Tax benefit"}},
     {"name": "Round 116 J25: car", "in": {"amt": 2500000, "rate": 8.5, "ten": 20, "loan": "car"}, "expect": {"next": "~Any tax benefit?"}},
     {"name": "Round 116 J25: personal", "in": {"amt": 2500000, "rate": 8.5, "ten": 20, "loan": "pers"}, "expect": {"next": "~No tax benefit"}},
-    {"name": "Round 116 J25: the home loan goes along: 25L, 8.5%, 20 years; first-year principal 49,756", "eval": "LT('emi-calculator',{\"amt\": 2500000, \"rate\": 8.5, \"ten\": 20, \"loan\": \"home\"},{\"n.emi\": 21696})===true&&(function(){var v=TB.T.read(document.getElementById('tf'));delete v._given;v.amt=2500000;v.rate=8.5;v.ten=20;v.loan='home';var h=TB.calc['emi-calculator'](v).next;return /out=2500000&amp;rate=8.5&amp;left=20/.test(h)&&/prin=49756/.test(h)||h})()"}
+    {"name": "Round 116 J25: the home loan goes along: 25L, 8.5%, 20 years; first-year principal 49,756", "eval": "LT('emi-calculator',{\"amt\": 2500000, \"rate\": 8.5, \"ten\": 20, \"loan\": \"home\"},{\"n.emi\": 21696})===true&&(function(){var v=TB.T.read(document.getElementById('tf'));v._given={amt:true,rate:true,ten:true};v.amt=2500000;v.rate=8.5;v.ten=20;v.loan='home';var h=TB.calc['emi-calculator'](v).next;return /out=2500000&amp;rate=8.5&amp;left=20/.test(h)&&/prin=49756/.test(h)||h})()"}
  ]
 }

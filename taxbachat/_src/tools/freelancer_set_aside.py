@@ -95,6 +95,7 @@ def tools(ui):
         related=["presumptive-tax-for-professionals", "advance-tax", "one-advance-tax-payment-for-presumptive-tax",
                  "gst-registration-threshold", "export-services-under-lut"],
         next=[("creator-tax-kit", "YouTuber or influencer? Creator tax kit", "en"),
+              ("gst-lut-renewal-checker", "Foreign clients? See if you need a new LUT", "en"),  # round-113
               ("freelancer-tax-calculator", "Freelancer tax calculator"),
               ("advance-tax-payment-log", "Log your advance tax payments"),
               ("gst-registration-checker", "Do you need GST registration?"),

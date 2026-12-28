@@ -238,6 +238,7 @@ def tools(ui):
         next=[("cash-rules-checker", "Can you pay or receive it in cash?"),
               ("property-buyer-checklist", "Buying a home? The buyer’s tax checklist"),
               ("pan-aadhaar-link-guide", "Is your PAN linked to Aadhaar?"),
+              ("pan-correction-guide", "Wrong name or birth date on your PAN? Fix it", "en"),  # round-113
               ("name-mismatch-checker", "Name or date of birth differs on PAN and Aadhaar? Name mismatch checker", "en"),  # round-68 name-mismatch-checker
               ("must-i-file-itr-checker", "Do these transactions mean you must file a return?"),
               ("deposit-interest-tax-calculator", "Tax and TDS on the interest from your deposits"),

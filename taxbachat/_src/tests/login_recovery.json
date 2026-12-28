@@ -1,0 +1,18 @@
+{
+ "page": "efiling-login-recovery/",
+ "fn": "efiling-login-recovery",
+ "today": "2026-12-28",
+ "cases": [
+  {"name": "Nothing chosen", "in": {}, "expect": {"empty": true, "emptySub": "~Choose"}},
+  {"name": "Forgot, Aadhaar mobile only", "in": {"prob": "forgot", "aad": true}, "expect": {"n.state": "forgot", "n.route": "aad", "n.count": 1, "verdict": "~Aadhaar mobile"}},
+  {"name": "Forgot, portal mobile and Aadhaar: portal OTP is the default way, so first", "in": {"prob": "forgot", "ef": true, "aad": true}, "expect": {"n.route": "ef", "n.count": 2}},
+  {"name": "Forgot, nothing left: helpdesk", "in": {"prob": "forgot"}, "expect": {"n.state": "help", "n.route": "help", "verdict": "~helpdesk"}},
+  {"name": "Old number: the portal OTP is left out even if ticked", "in": {"prob": "oldnum", "ef": true, "bnk": true}, "expect": {"n.state": "oldnum", "n.route": "bnk", "n.count": 1}},
+  {"name": "Old number and nothing else", "in": {"prob": "oldnum", "ef": true}, "expect": {"n.state": "help", "n.route": "help"}},
+  {"name": "Locked: 30 minutes", "in": {"prob": "locked", "dsc": true}, "expect": {"n.state": "locked", "n.route": "dsc", "verdict": "~30 minutes"}},
+  {"name": "User ID is the PAN", "in": {"prob": "nouser"}, "expect": {"n.state": "nouser", "verdict": "~PAN"}},
+  {"name": "PAN has no account", "in": {"prob": "notreg"}, "expect": {"n.state": "notreg", "verdict": "~register"}},
+  {"name": "Message with a link", "in": {"prob": "link"}, "expect": {"n.state": "link", "verdict": "~Don’t open"}},
+  {"name": "The form has no box to type in", "eval": "document.querySelectorAll('#tf input:not([type=checkbox]):not([type=hidden]), #tf textarea').length === 0 || 'found a text box'"}
+ ]
+}

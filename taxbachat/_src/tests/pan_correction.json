@@ -1,0 +1,19 @@
+{
+ "page": "pan-correction-guide/",
+ "fn": "pan-correction-guide",
+ "today": "2026-12-28",
+ "cases": [
+  {"name": "Nothing chosen", "in": {}, "expect": {"empty": true, "emptySub": "~Choose"}},
+  {"name": "Date of birth with Aadhaar: rule 158(8) table says No", "in": {"what": "dob", "aad": "yes", "doc": "aadh", "who": "me"}, "expect": {"n.state": "fix", "n.fits": "no", "n.col": 4}},
+  {"name": "Date of birth with Class 10 certificate: Yes", "in": {"what": "dob", "aad": "yes", "doc": "matric"}, "expect": {"n.fits": "yes"}},
+  {"name": "Name with Aadhaar: identity Yes", "in": {"what": "name", "aad": "yes", "doc": "aadh"}, "expect": {"n.fits": "yes", "n.col": 2}},
+  {"name": "Name with a birth certificate: identity No", "in": {"what": "name", "aad": "yes", "doc": "birth"}, "expect": {"n.fits": "no"}},
+  {"name": "Aadhaar has the wrong name too", "in": {"what": "name", "aad": "no", "doc": "pass"}, "expect": {"n.state": "aadhaar", "verdict": "~Aadhaar first"}},
+  {"name": "Address: Aadhaar being different does not come first; bill is proof", "in": {"what": "addr", "aad": "no", "doc": "util"}, "expect": {"n.state": "fix", "n.fits": "yes", "n.col": 3}},
+  {"name": "Address with ration card: No", "in": {"what": "addr", "doc": "ration"}, "expect": {"n.fits": "no"}},
+  {"name": "No paper chosen", "in": {"what": "dob", "doc": "pick"}, "expect": {"n.fits": "none"}},
+  {"name": "Company: no individual proof test", "in": {"what": "name", "who": "org", "aad": "no", "doc": "aadh"}, "expect": {"n.state": "fix", "n.fits": ""}},
+  {"name": "Two PANs", "in": {"what": "two"}, "expect": {"n.state": "two"}},
+  {"name": "Lost card: reprint", "in": {"what": "lost"}, "expect": {"n.state": "lost", "verdict": "~reprint"}}
+ ]
+}

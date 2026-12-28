@@ -66,6 +66,7 @@ def tools(ui):
         empty="Enter the date you filed your return.",
         out_title="Your last day to verify",
         next=[("late-filing-fee-calculator", "Counts as a late return? See the fee and interest"),
+              ("efiling-login-recovery", "Can’t log in to the portal? Ways back in", "en"),  # round-113
               ("after-filing-second-look", "Someone filed it for you? Check what was filed", "en"),
               ("refund-estimator", "Waiting for a refund? See where it is"),
               ("refund-not-received", "Refund late? The next step and a note to send", "en"),  # round-110

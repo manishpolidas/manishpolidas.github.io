@@ -147,6 +147,7 @@ def tools(ui):
             ])),
         ],
         next=[("notice-explainer", "Got a real notice? What it means"),
+              ("efiling-login-recovery", "Locked out of the tax portal? Ways back in", "en"),  # round-113
               ("failed-transaction-compensation-calculator", "A payment failed but money was cut? When it must come back", "en"),  # round-85 failed-transaction-compensation-calculator
               ("notice-served-date-and-reply-clock", "A real notice? When it counts as served, and the reply date", "en"),  # round-80 notice-served-date-and-reply-clock
               ("online-fraud-money-back-checker", "Money already taken? What the bank may return", "en"),  # round-85 online-fraud-money-back-checker

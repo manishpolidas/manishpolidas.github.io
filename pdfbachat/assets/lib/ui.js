@@ -80,21 +80,65 @@ export function fields(opts, onchange) {
     const read = () => { val[o.id] = o.type === "check" ? i.checked : o.type === "file" ? i.files[0] || null : o.type === "number" || o.type === "range" ? (i.value === "" ? null : Math.min(o.max ?? Infinity, Math.max(o.min ?? -Infinity, +i.value))) : i.value; if (ro) ro.textContent = i.value + (o.unit || ""); upd(); onchange?.(val, o.id); };
     i.addEventListener(o.type === "select" || o.type === "check" || o.type === "file" ? "change" : "input", read);
     const r = el("div.fld" + (o.type === "check" ? ".ck" : o.type === "area" ? ".ar" : o.wide || o.type === "file" || o.type === "text" || o.type === "password" ? ".wide" : ""), {}, el("label", { for: id }, o.label, ro && " ", ro, o.hint && el("small", {}, o.hint)), i);
-    box.append(r); rows.push([o, r, i]);
+    box.append(r); rows.push([o, r, i, ro]);
   }
   const upd = () => { for (const [o, r] of rows) r.hidden = o.show ? !o.show(val) : false; };
   upd();
-  return { box, val, set(id, v) { const r = rows.find((x) => x[0].id === id); val[id] = v; if (r[0].type === "check") r[2].checked = v; else r[2].value = v; upd(); onchange?.(val, id); } };
+  return { box, val, set(id, v) { const r = rows.find((x) => x[0].id === id); val[id] = v; if (r[0].type === "check") r[2].checked = v; else r[2].value = v; if (r[3]) r[3].textContent = v + (r[0].unit || ""); upd(); onchange?.(val, id); } };
 }
 export const field = (label, input, hint) => { input.id ||= "f-" + uid(); return el("div.fld", {}, el("label", { for: input.id }, label, hint && el("small", {}, hint)), input); };
 
 /* ---------- Handing a file to the next tool ---------- */
-const db = () => new Promise((r, j) => { const q = indexedDB.open("pdfbachat", 1); q.onupgradeneeded = () => q.result.createObjectStore("hand"); q.onsuccess = () => r(q.result); q.onerror = () => j(q.error); });
-const tx = async (mode, fn) => { const d = await db(); return new Promise((r, j) => { const t = d.transaction("hand", mode), q = fn(t.objectStore("hand")); t.oncomplete = () => { r(q.result); d.close(); }; t.onerror = () => j(t.error); }); };
-export async function handTo(href, outs) { await tx("readwrite", (s) => s.put({ at: Date.now(), files: outs.map((o) => ({ name: o.name, blob: o.blob })) }, "next")); location.href = href; }
-/** Files another tool passed on, once. Anything older than ten minutes is dropped. */
+// One store, still version 1, so a tab left open on an older copy of the site keeps working. Key "next" is a handover, "desk:<time>:<id>" is a paper on the home desk.
+const db = () => new Promise((r, j) => { const q = indexedDB.open("pdfbachat", 1), late = setTimeout(() => j(new Error("storage did not answer")), 5000); q.onupgradeneeded = () => q.result.createObjectStore("hand"); q.onsuccess = () => { clearTimeout(late); r(q.result); }; q.onerror = () => { clearTimeout(late); j(q.error); }; });
+const tx = async (mode, fn) => { const d = await db(); try { return await new Promise((r, j) => { const t = d.transaction("hand", mode), q = fn(t.objectStore("hand")); t.oncomplete = () => r(q?.result); t.onabort = t.onerror = () => j(t.error || new Error("storage is full or blocked")); }); } finally { d.close(); } };
+export async function handTo(href, outs) { await tx("readwrite", (s) => s.put({ at: Date.now(), to: new URL(href, location.href).pathname, files: outs.map((o) => ({ name: o.name, blob: o.blob })) }, "next")); location.href = href; }
+/** Files another page passed to this one, once. Anything older than ten minutes is dropped. */
 export async function handed() {
-  try { const v = await tx("readonly", (s) => s.get("next")); if (!v) return []; await tx("readwrite", (s) => s.delete("next")); return Date.now() - v.at < 6e5 ? v.files.map((f) => new File([f.blob], f.name, { type: f.blob.type })) : []; } catch { return []; }
+  try { const v = await tx("readonly", (s) => s.get("next")); if (!v || (v.to && v.to !== location.pathname)) return []; await tx("readwrite", (s) => s.delete("next")); return Date.now() - v.at < 6e5 ? v.files.map((f) => new File([f.blob], f.name, { type: f.blob.type })) : []; } catch { return []; }
+}
+
+/* ---------- Papers the home desk remembers ---------- */
+const HOUR = 36e5, span = (a = "desk:", b = "desk;") => IDBKeyRange.bound(a, b), oldest = () => "desk:" + (Date.now() - HOUR);
+export const desk = {
+  life: HOUR, cap: 1e8,
+  key: (i = 0) => `desk:${Date.now()}:${String(i).padStart(4, "0")}${uid()}`,
+  expired: (key) => key < oldest(),
+  /** [[key, File]] of what is still in date, oldest first. */
+  async all() { const v = []; await tx("readonly", (s) => { s.openCursor(span(oldest())).onsuccess = (e) => { const c = e.target.result; if (c) { v.push([c.key, new File([c.value.blob], c.value.name, { type: c.value.blob.type })]); c.continue(); } }; }); return v; },
+  async put(key, f) {
+    // Passing papers to a tool needs a second copy for a moment, so leave room for it.
+    const e = await navigator.storage?.estimate?.().catch(() => null); if (e?.quota && e.quota - e.usage < f.size * 3) throw new Error("no room");
+    await tx("readwrite", (s) => s.put({ name: f.name, blob: f }, key)); tidy();
+  },
+  del: (key) => tx("readwrite", (s) => s.delete(key)),
+  clear: () => tx("readwrite", (s) => s.delete(span())),
+};
+/** Deletes papers over an hour old and forgotten handovers. Runs on every page with a tool or the desk, and again when the next paper is due. */
+async function tidy() {
+  clearTimeout(tidy.t);
+  try {
+    const now = Date.now(), keys = await tx("readwrite", (s) => { s.delete(span("desk:", oldest())); s.delete(span("desk:" + (now + 6e4))); const g = s.get("next"); g.onsuccess = () => { if (g.result && now - g.result.at > 6e5) s.delete("next"); }; return s.getAllKeys(span()); });
+    if (keys.length) tidy.t = setTimeout(() => tidy().then(() => dispatchEvent(new Event("pb-tidy"))), Math.max(1000, +keys[0].split(":")[1] + HOUR - now + 50));
+  } catch { /* storage is blocked, so there is nothing to delete */ }
+}
+if (typeof document !== "undefined") { tidy(); document.addEventListener("visibilitychange", () => { if (!document.hidden) tidy(); }); }
+
+/* ---------- Last settings of a standard tool ---------- */
+// Only choices, numbers, ticks and colours. Never typed text, dates, passwords or files, and never a tick that says "I may".
+const LAST = "pb-last", lasts = () => { try { return JSON.parse(localStorage.getItem(LAST)) || {}; } catch { return {}; } };
+const canKeep = (o) => /^(select|number|range|check|color)$/.test(o.type) && !/^I /.test(o.label || "") && o.keep !== false;
+function lastSettings(id, opts, f) {
+  const os = opts.filter(canKeep), norm = { ...f.val }, same = (a, b) => os.every((o) => !(o.id in a) || String(a[o.id] ?? "") === String(b[o.id] ?? ""));
+  const fits = (o, v) => (o.type === "select" ? o.options.some(([x]) => String(x) === String(v)) : o.type === "check" ? typeof v === "boolean" : o.type === "color" ? /^#[0-9a-f]{6}$/i.test(v) : v === null || (typeof v === "number" && v >= (o.min ?? -Infinity) && v <= (o.max ?? Infinity)));
+  const read = () => { const v = lasts()[id] || {}; return Object.fromEntries(os.filter((o) => o.id in v && fits(o, v[o.id])).map((o) => [o.id, v[o.id]])); };
+  let was = read();
+  const put = (v, said, to) => { for (const o of os) if (o.id in v) f.set(o.id, v[o.id]); f.box.dispatchEvent(new Event("change", { bubbles: true })); say.textContent = said; (to.hidden ? f.box.querySelector("select,input,textarea") : to).focus(); };
+  const last = el("button.btn.ghost.small", { type: "button", onclick: () => put(was, "Your last settings are in place.", back) }, "Use last settings"), back = el("button.btn.ghost.small", { type: "button", onclick: () => put(norm, "The normal settings are back.", last) }, "Back to normal settings"), say = el("span.vh", { role: "status" });
+  const box = el("p.acts.dk-last", {}, last, back, say);
+  const show = () => { last.hidden = !Object.keys(was).length || same(was, f.val); back.hidden = same(norm, f.val); box.classList.toggle("dk-none", last.hidden && back.hidden); };
+  show();
+  return { box, show, keep() { const v = Object.fromEntries(os.map((o) => [o.id, f.val[o.id]])), all = lasts(); if (same(norm, v)) delete all[id]; else all[id] = v; try { localStorage.setItem(LAST, JSON.stringify(all)); was = read(); } catch { /* not remembered */ } show(); } };
 }
 
 /* ---------- Results ---------- */
@@ -110,9 +154,12 @@ export function results(box, outs, o = {}) {
   const view = isPdf && el("button.btn.ghost", { type: "button", onclick: () => window.open(URL.createObjectURL(outs[0].blob), "_blank") }, "Preview");
   const share = navigator.canShare?.({ files: [new File([outs[0].blob], outs[0].name, { type: outs[0].blob.type })] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: outs.slice(0, 10).map((x) => new File([x.blob], x.name, { type: x.blob.type })) }).catch(() => {}) }, "Share");
   const pdfs = outs.filter((x) => x.blob.type === "application/pdf");
-  const next = pdfs.length && el("p.next", {}, el("b", {}, "Next: "), (pdfs.length > 1 ? [["merge-pdf", "Merge"], ["compress-pdf", "Compress"], ["protect-pdf", "Protect"]] : [["compress-pdf", "Compress"], ["sign-pdf", "Sign"], ["protect-pdf", "Protect"], ["watermark-pdf", "Watermark"], ["pdf-to-jpg", "To JPG"]]).filter(([id]) => !location.pathname.includes("/" + id + "/")).map(([id, n]) => el("button.lnk", { type: "button", onclick: () => handTo(base + id + "/", pdfs) }, n)));
+  const pass = async (href, fs, b) => { b.disabled = true; try { await handTo(href, fs); } catch { toast("This browser could not pass the file on. Download it, then open it from there."); } b.disabled = false; };
+  // Only what the desk has tools for: PDFs and pictures, and not a whole stack of them.
+  const forDesk = outs.filter((x) => x.blob.size && /^(application\/pdf|image\/(jpeg|png|webp))$/.test(x.blob.type)), toDesk = forDesk.length > 0 && forDesk.length <= 30 && el("button.btn.ghost", { type: "button", onclick: (e) => pass(base, forDesk, e.currentTarget) }, "Put on the desk");
+  const next = pdfs.length && el("p.next", {}, el("b", {}, "Next: "), (pdfs.length > 1 ? [["merge-pdf", "Merge"], ["compress-pdf", "Compress"], ["protect-pdf", "Protect"]] : [["compress-pdf", "Compress"], ["sign-pdf", "Sign"], ["protect-pdf", "Protect"], ["watermark-pdf", "Watermark"], ["pdf-to-jpg", "To JPG"]]).filter(([id]) => !location.pathname.includes("/" + id + "/")).map(([id, n]) => el("button.lnk", { type: "button", onclick: (e) => pass(base + id + "/", pdfs, e.currentTarget) }, n)));
   box.replaceChildren(...[el("div.verdict", {}, el("b", {}, one ? "Done" : `Done: ${plural(outs.length, "file")}`), el("span", {}, saved > 0 ? `${size(o.before)} → ${size(total)}, ${saved}% smaller` : size(total))),
-    o.note && el("p.small", {}, o.note), o.html, el("p.acts", {}, el("button.btn", { type: "button", onclick: async (e) => { if (one) return download(outs[0].blob, outs[0].name); e.target.disabled = true; const z = await zipAll(outs, (o.zip || "pdfbachat") + ".zip"); download(z.blob, z.name); e.target.disabled = false; } }, one ? "Download" : "Download all (ZIP)"), view, share), (!one || !isPdf) && list, next].filter(Boolean));
+    o.note && el("p.small", {}, o.note), o.html, el("p.acts", {}, el("button.btn", { type: "button", onclick: async (e) => { if (one) return download(outs[0].blob, outs[0].name); e.target.disabled = true; const z = await zipAll(outs, (o.zip || "pdfbachat") + ".zip"); download(z.blob, z.name); e.target.disabled = false; } }, one ? "Download" : "Download all (ZIP)"), toDesk, view, share), (!one || !isPdf) && list, next].filter(Boolean));
   box.hidden = false; box.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
 
@@ -121,11 +168,13 @@ export function results(box, outs, o = {}) {
 export function runner(root, def, tool) {
   let files = [];
   const list = el("ol.files"), m = meter(), res = el("div.plate.out", { hidden: true });
-  const f = fields(def.opts || []);
+  let last; const f = fields(def.opts || [], () => last?.show());
+  // Pages with a limit of their own, such as "to 200 KB", always start from that limit.
+  if ((def.opts || []).some(canKeep) && !$("#tool")?.dataset.preset) last = lastSettings(tool.id, def.opts, f);
   const go = el("button.btn", { type: "button", disabled: true, onclick: run }, def.action || tool.name);
   const dz = dropzone({ accept: def.accept || ".pdf", multi: def.multi !== false, raw: def.raw, onfiles: (x) => { files = def.multi === false ? x : files.concat(x); draw(); } });
   if (def.damaged) dz.takeDamaged = true;
-  const s2 = el("section.step", { hidden: !(def.opts || []).length }, el("h2", {}, "2. Options"), f.box);
+  const s2 = el("section.step", { hidden: !(def.opts || []).length }, el("h2", {}, "2. Options"), last?.box, f.box);
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. " + (def.multi === false ? "Your file" : "Your files")), dz.box, list), s2, el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
   const move = (i, d) => { const [x] = files.splice(i, 1); files.splice(i + d, 0, x); draw(); };
   function draw() {
@@ -148,7 +197,7 @@ export function runner(root, def, tool) {
       if (def.each) { const outs = [], notes = []; for (let i = 0; i < files.length; i++) { const x = await def.run({ files: [files[i]], file: files[i], opts: f.val, progress: (p, t) => m.set((i + (p || 0)) / files.length, files.length > 1 ? `${files[i].name}: ${t || ""}` : t) }); outs.push(...(x.outs || x)); if (x.note) notes.push(files.length > 1 ? `${files[i].name}: ${x.note}` : x.note); if (x.html) r = { html: x.html }; } r = { ...r, outs, note: notes.join(" ") }; }
       else r = await def.run({ files, file: files[0], opts: f.val, progress: (p, t) => m.set(p, t) });
       const outs = r.outs || r; if (!outs.length) throw new UserError(r.note || "There was nothing to save.");
-      m.done(); results(res, outs, { before: def.saves && files.length === 1 ? files[0].size : 0, note: r.note, html: r.html, zip: stem(files[0].name) + "-" + tool.id });
+      last?.keep(); m.done(); results(res, outs, { before: def.saves && files.length === 1 ? files[0].size : 0, note: r.note, html: r.html, zip: stem(files[0].name) + "-" + tool.id });
     } catch (e) { m.fail(e); }
     go.disabled = files.length < (def.min || 1);
   }

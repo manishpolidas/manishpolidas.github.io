@@ -23,6 +23,7 @@ Compensation when you are laid off is tax-free up to the lower of ₹5 lakh and 
 
 ## Watch out for
 
+- It is only for a “workman” as the Industrial Disputes Act, 1947 defines it. Most managers and many supervisors are not covered, so their payment is taxed.
 - Notice pay, bonus and leave encashment paid with it are taxed under their own rules.
 - The relief for arrears (Section 89, now 157), claimed in Form 39 (Form 10E for years up to 2025-26), can spread the taxed part over earlier years.
 

@@ -76,7 +76,7 @@
       if (ss && sp) {
         var sd = G.date(v.sdt), sr = pos(v.sr), vi = Math.round(pos(v.srow)) || 1, lot = vests.filter(function (x) { return x.i === vi; })[0];
         if (!lot) return { empty: true, emptySub: "The sale refers to vest " + vi + ", but there is no complete vest in that row. Enter the row number of a vest you filled in above." };
-        if (!sd || !sr) return { empty: true, emptySub: "To tax the sale, enter its date and the exchange rate on that date." };
+        if (!sd || !sr) return { empty: true, emptySub: "To tax the sale, enter its date and the exchange rate for the sale." };
         if (sd < lot.d) return { empty: true, emptySub: "The sale date is before the vest date of the lot you are selling." };
         if (ss > lot.sh) return { empty: true, emptySub: "You are selling more shares (" + ss + ") than the " + lot.sh + " in vest " + lot.i + ". Sell from one vest at a time." };
         var sell = ss * sp * sr - pos(v.scost), cost = ss * lot.perq / lot.sh;
@@ -110,7 +110,7 @@
       var verdict = "Tax on your RSUs at vesting: <em>" + M(taxAll) + "</em>";
       var by = order.length > 1 ? "across " + order.length + " tax years" : "for tax year " + order[0];
       var notes = ["The perquisite is the value of all the shares that vested, including shares withheld to pay tax. Your employer deducts TDS on it as salary.",
-        "Use the exchange rate the rules require. For the perquisite it is the State Bank of India’s TTBR on the last day of the month before the vest; for the sale, the rate on the sale date (Rule 206 of the Income-tax Rules, 2026, old rule 115). Check the notified text, and your employer’s Form 130, before filing.",
+        "Use the exchange rate the rules require. For the perquisite it is the State Bank of India’s TTBR on the last day of the month before the vest; for the sale, that rate on the last day of the month before the month of sale (rule 206 of the Income-tax Rules, 2026, old rule 115). Check the notified text, and your employer’s Form 130, before filing.",
         "Tax years other than 2023-24 to 2026-27 are worked at 2026-27 rates. Your other income is taken to be the same every year."];
       if (dv) notes.push(FTC_NOTE);
       if (!cal.length) notes.push("No vests fall in the 12 months from " + G.words(G.iso(asof)) + ". Add your future vests, with the price you expect, to see the calendar.");

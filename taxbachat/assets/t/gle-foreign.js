@@ -16,7 +16,7 @@
       if (dv && !(pos(v.dr) || sr || br)) return { empty: true, emptySub: "For the dividends, enter the exchange rate (rupees per dollar) when they were paid. Without it the tax can’t be worked out." };
       var cost = 0, sell = 0, gain = 0, lt = null, add = {}, ltOn = "", work = [], hint = "", notes = [], bd = G.date(v.bd), sd = G.date(v.sd);
       if (sale) {
-        if (!bp || !br || !sr) return { empty: true, emptySub: "For the sale, enter the buy price, and the exchange rate (rupees per dollar) on the buy date and on the sale date." };
+        if (!bp || !br || !sr) return { empty: true, emptySub: "For the sale, enter the buy price, and the exchange rate (rupees per dollar) for the buy date and for the sale." };
         if (!bd || !sd) return { empty: true, emptySub: "Enter the buy date and the sale date: they decide short-term or long-term." };
         if (sd < bd) return { empty: true, emptySub: "The sale date is before the buy date. Check both dates." };
         cost = n * bp * br + pos(v.bfee); sell = n * sp * sr - pos(v.sfee);
@@ -57,7 +57,7 @@
       if (lostFtc > 0) notes.push("Foreign tax of " + M(lostFtc) + " is more than the Indian tax on those dividends, so that part gets no credit. It can’t be carried forward.");
       if (dv && dt) notes.push("Rule 76(7)(a) of the Income-tax Rules, 2026 (old rule 128) caps the credit at “the tax payable under the Act on such income”. It doesn’t say how to work that out; this takes your average rate of Indian tax on income at slab rates times the dividends, as section 160 does for countries with no treaty and as the foreign tax credit calculator does. That is often less than what the dividends add to your tax. Check with a CA if the amount matters.");
       notes.push("File the foreign tax credit statement (Form 67; Form 44 replaces it from tax year 2026-27, rule 76) with the Indian tax on the same income, and list the shares in Schedule FA for the calendar year 2026 (January to December), along with Schedules FSI and TR for foreign income and tax relief.");
-      notes.push("Rates: use the State Bank of India’s telegraphic transfer buying rate. For the sale and cost it is taken on the sale and buy dates; for dividends on the last day of the month before the dividend, as I could read it in Rule 206 of the Income-tax Rules, 2026. Check the notified text.");
+      notes.push("Rates: use the State Bank of India’s telegraphic transfer buying rate. For the sale it is the rate on the last day of the month before the month of sale, and for dividends the last day of the month before the month of the dividend (rule 206 of the Income-tax Rules, 2026). The rule does not give a separate date for the cost, so the rate for the buy date is used.");
       notes.push("The tax year is taken from the sale date you enter, not from the year picker in the header.");
       notes.push("Taken as a resident, with the same other income in every year. NRIs and RNORs are taxed differently.");
       var verdict = sale ? (tCg > 0 || tD > 0 ? "Tax on your foreign shares: <em>" + M(tax) + "</em>" : (gain < 0 ? "A loss of <em>" + M(-gain) + "</em>: no tax" : "No tax on your foreign shares")) : dv ? "Tax on your dividends: <em>" + M(tax) + "</em>" : (tcs > 0 ? "TCS on your remittances: <em>" + M(tcs) + "</em>, credited against your tax" : "No TCS on your remittances");

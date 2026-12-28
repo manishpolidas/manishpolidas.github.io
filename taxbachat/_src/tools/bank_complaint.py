@@ -77,7 +77,8 @@ def tools(ui):
         example={"co": "bank", "st": "none", "cd": "2026-11-10", "about": "chg", "loss": "10000"},
         empty="Enter the date they got your complaint.",
         out_title="Your next step",
-        next=[("upi-wrong-transfer-help", "Sent money to the wrong person? What to do", "en"),  # round-95
+        next=[("bank-debit-hold-helper", "Account frozen or on hold? Who can lift it", "en"),  # round-99
+              ("upi-wrong-transfer-help", "Sent money to the wrong person? What to do", "en"),  # round-95
               ("cheque-credit-time-checker", "Cheque put in but not credited? When it should come", "en"),  # round-95
               ("senior-doorstep-banking", "Can’t go to the bank? Ask for services at home", "en"),  # round-98
               ("inoperative-account-reactivation", "Old account blocked because it was not used?", "en"),  # round-93

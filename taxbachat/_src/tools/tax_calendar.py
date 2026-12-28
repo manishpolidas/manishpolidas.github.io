@@ -425,6 +425,7 @@ def tools(ui):
         form=form, script="t/tyc.js", css=".tyc-why{margin:10px 0 0;padding-left:18px}.tyc-why li{margin:6px 0}",
         layout="stack",
         example={"salary": "1500000", "age": "30"},
+        next=[("budget-proposal-or-law", "Heard about new rates in a Budget? See if they are law yet", "en")],  # round-99
         related=["rebate-87a-new-regime", "standard-deduction", "choose-the-cheaper-regime", "marginal-relief-12-lakh"],
         sections=[
             ("What changed each year, in the new regime", slabs + old_line),

@@ -1961,6 +1961,8 @@
   {"name": "Round-98 tax-year-of-this-money: Reach", "eval": "TLR(\"march salary paid in april which year\",\"money-which-year\",\"tax-year-of-this-money\")"},
   {"name": "Round-98 paid-by-31-march-checker: Reach", "eval": "TLR(\"does ppf cheque on 31 march count\",\"paid-by-31-march\",\"paid-by-31-march-checker\")"},
   {"name": "Round-98 child-turns-18-checklist: Reach", "eval": "TLR(\"my child turned 18 what to do\",\"child-turns-18\",\"child-turns-18-checklist\")"},
-  {"name": "Round-98 senior-doorstep-banking: Reach", "eval": "TLR(\"bank services at home for senior citizen\",\"doorstep-banking\",\"senior-doorstep-banking\")"}
+  {"name": "Round-98 senior-doorstep-banking: Reach", "eval": "TLR(\"bank services at home for senior citizen\",\"doorstep-banking\",\"senior-doorstep-banking\")"},
+  {"name": "Round-99 budget-proposal-or-law: Reach", "eval": "TLR(\"is budget 2027 change applicable now\",\"budget-law-yet\",\"budget-proposal-or-law\")"},
+  {"name": "Round-99 bank-debit-hold-helper: Reach", "eval": "TLR(\"bank froze my account suspicious transaction\",\"bank-account-hold\",\"bank-debit-hold-helper\")"}
  ]
 }

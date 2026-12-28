@@ -1,0 +1,239 @@
+{
+ "page": "budget-proposal-or-law/",
+ "fn": "budget-proposal-or-law",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose where"
+   }
+  },
+  {
+   "name": "News only",
+   "in": {
+    "doc": "news"
+   },
+   "expect": {
+    "n.state": "news",
+    "n.ret": "no",
+    "verdict": "~not law"
+   }
+  },
+  {
+   "name": "Speech, names 2027-28",
+   "in": {
+    "doc": "sp",
+    "yr": "y27"
+   },
+   "expect": {
+    "n.state": "prop",
+    "n.ret": "no"
+   }
+  },
+  {
+   "name": "Bill with a start date is still only proposed",
+   "in": {
+    "doc": "bill",
+    "st": "date",
+    "sd": "2026-04-01",
+    "yr": "y26"
+   },
+   "expect": {
+    "n.state": "prop",
+    "n.ret": "no",
+    "verdict": "~proposed"
+   }
+  },
+  {
+   "name": "Finance Act 2026 s.84(c): law, starts 1 April 2027",
+   "in": {
+    "doc": "act",
+    "st": "date",
+    "sd": "2027-04-01"
+   },
+   "expect": {
+    "n.state": "later",
+    "n.ret": "unlikely",
+    "verdict": "~1 Apr 2027"
+   }
+  },
+  {
+   "name": "Finance Act 2026 s.87: started 1 October 2026",
+   "in": {
+    "doc": "act",
+    "st": "date",
+    "sd": "2026-10-01"
+   },
+   "expect": {
+    "n.state": "on",
+    "n.ret": "check"
+   }
+  },
+  {
+   "name": "Finance Act 2026 s.153: date to be notified",
+   "in": {
+    "doc": "act",
+    "tax": "oth",
+    "st": "ntf"
+   },
+   "expect": {
+    "n.state": "wait",
+    "n.ret": "na"
+   }
+  },
+  {
+   "name": "Start date today has started",
+   "in": {
+    "doc": "act",
+    "st": "date",
+    "sd": "2026-12-28",
+    "yr": "y26"
+   },
+   "expect": {
+    "n.state": "on",
+    "n.ret": "yes"
+   }
+  },
+  {
+   "name": "Start date tomorrow has not",
+   "in": {
+    "doc": "act",
+    "st": "date",
+    "sd": "2026-12-29",
+    "yr": "y26"
+   },
+   "expect": {
+    "n.state": "later",
+    "n.ret": "check"
+   }
+  },
+  {
+   "name": "31 March 2027 is inside the year",
+   "in": {
+    "doc": "act",
+    "st": "date",
+    "sd": "2027-03-31"
+   },
+   "expect": {
+    "n.state": "later",
+    "n.ret": "check"
+   }
+  },
+  {
+   "name": "Assessment year 2026-27 is income of 2025-26",
+   "in": {
+    "doc": "act",
+    "st": "date",
+    "sd": "2026-04-01",
+    "yr": "y25"
+   },
+   "expect": {
+    "n.state": "on",
+    "n.ret": "no",
+    "hint": "~2025-26"
+   }
+  },
+  {
+   "name": "Act without a date; an old date left in the box is ignored",
+   "in": {
+    "doc": "act",
+    "st": "no",
+    "sd": "2026-04-01"
+   },
+   "expect": {
+    "n.state": "nodate",
+    "n.ret": "check"
+   }
+  },
+  {
+   "name": "Gazette rule for 2027-28",
+   "in": {
+    "doc": "rule",
+    "st": "date",
+    "sd": "2027-04-01",
+    "yr": "y27"
+   },
+   "expect": {
+    "n.state": "later",
+    "n.ret": "no"
+   }
+  },
+  {
+   "name": "Customs duty in a Bill, no date",
+   "in": {
+    "doc": "bill",
+    "tax": "cus"
+   },
+   "expect": {
+    "n.state": "duty",
+    "n.ret": "na",
+    "n.from": ""
+   }
+  },
+  {
+   "name": "Customs, Bill of 14 Oct 2026: from the 15th, 75th day is today (17 left in Oct + 30 + 28)",
+   "in": {
+    "doc": "bill",
+    "tax": "cus",
+    "bd": "2026-10-14"
+   },
+   "expect": {
+    "n.state": "duty",
+    "n.from": "2026-10-15",
+    "n.end": "2026-12-28"
+   }
+  },
+  {
+   "name": "Customs, one day older: over",
+   "in": {
+    "doc": "bill",
+    "tax": "cus",
+    "bd": "2026-10-13"
+   },
+   "expect": {
+    "n.state": "dutyend",
+    "n.end": "2026-12-27"
+   }
+  },
+  {
+   "name": "Customs, 2026 Bill: 2 February to 17 April 2026 (27 + 31 + 17 = 75)",
+   "in": {
+    "doc": "bill",
+    "tax": "cus",
+    "bd": "2026-02-01"
+   },
+   "expect": {
+    "n.from": "2026-02-02",
+    "n.end": "2026-04-17",
+    "n.state": "dutyend"
+   }
+  },
+  {
+   "name": "Bill dated after today",
+   "in": {
+    "doc": "bill",
+    "tax": "cus",
+    "bd": "2027-02-01"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~after today"
+   }
+  },
+  {
+   "name": "Income tax Bill never gets the customs dates",
+   "in": {
+    "doc": "bill",
+    "tax": "inc",
+    "bd": "2026-12-01"
+   },
+   "expect": {
+    "n.state": "prop",
+    "n.from": ""
+   }
+  }
+ ]
+}

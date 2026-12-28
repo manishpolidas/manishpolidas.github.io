@@ -236,7 +236,7 @@ def tools(ui):
                  "to a resident is in section 393(1), under an item number. Old numbers such as 194J are still how people talk. Returns and certificates now use "
                  "new form numbers: Form 140 for the quarterly statement, Form 131 for the certificate, Form 130 for salary."),
                 ("How do I stop TDS I know will be refunded?", "On interest, give the bank Form 121 (old 15G and 15H): see the "
-                 + ui.tool("form-15g-15h-checker", "Form 121 checker") + ". On fees or rent, apply for a lower deduction certificate (Form 128)."),
+                 + ui.tool("form-15g-15h-checker", "Form 121 checker") + ". If a business pays you rent and your tax for the year is nil, Form 121 works there too. On fees, or if you will owe some tax, apply for a lower deduction certificate (Form 128)."),
                 ("I pay high rent or I am buying a flat. Do I deduct TDS myself?", "Yes, even as an individual: on rent above ₹50,000 a month "
                  "and on property of ₹50 lakh or more bought from a resident. Work out the amount and due dates with the "
                  + ui.tool("rent-tds-calculator", "rent TDS calculator") + " or the "

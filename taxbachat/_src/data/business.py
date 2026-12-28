@@ -856,7 +856,7 @@ B = [
         topic="biz", kind="No penalty", by="C", regime="both",
         upto=0, basis="",
         dl="", who=["biz"],
-        old="44AB, 271B", new="63, 446", src="itd",
+        old="44AB, 271B", new="63, 428", src="itd",
         steps=[
             ("Add up your cash", "Cash received, as a share of all receipts, and cash paid, as a share of all payments. A cheque or draft that isn't account payee counts as cash."),
             ("Check your limit", "Both 5% or less: no audit until business turnover passes ₹10 crore. Otherwise ₹1 crore. For a profession, gross receipts over ₹50 lakh."),
@@ -868,10 +868,10 @@ B = [
         ],
         watch=[
             "Declare less than the presumptive profit with income above the basic exemption and you need an audit at any turnover.",
-            "Missing the audit can cost 0.5% of turnover or receipts, up to ₹1.5 lakh (section 446).",
+            "Missing the audit costs a fee: ₹75,000 for a delay up to one month, ₹1.5 lakh after that (section 428(c)). For years up to 2025-26 the old penalty was 0.5% of turnover, up to ₹1.5 lakh.",
         ],
         refs=[
-            ("Income-tax Act, 2025: section 63, tax audit (Gazette page 97), section 58(3) and (10), and section 446, penalty", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Income-tax Act, 2025: section 63, tax audit (Gazette page 97), section 58(3) and (10)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
             ("Form 26, the tax audit report (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/form-no-26-1"),
         ],
         checked="2026-12-22",

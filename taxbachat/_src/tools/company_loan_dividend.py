@@ -28,8 +28,8 @@ Read on 2026-12-26 in the Gazette text of the Income-tax Act, 2025 (egazette 265
     section 8 companies, listed non-private companies and the others listed there).
   - section 7(2)(a) (page 27): a dividend "within the meaning of section 2(40)(a) to (f)" is income of the tax year in
     which it is "declared, distributed or paid"; Finance Act, 2026, section 36 changes "(f)" to "(e)".
-  - section 92(2)(a) (page 138): "any dividend" is chargeable under "Income from other sources"; section 93(2)(b)
-    (page 142): for dividend income the only deduction is interest, up to 20% of it.
+  - section 92(2)(a) (page 138): "any dividend" is chargeable under "Income from other sources"; section 93(2)
+    as substituted by the Finance Act, 2026, section 44: no deduction at all from dividend income.
   - section 393(1) Table Sl. No. 7 (page 402): TDS on "Any dividend ... declared" by a domestic company.
   - Finance Act, 2026 (egazette 271439), section 35(b): in clause (40) sub-clause (f) (buy-back) is omitted and exclusion
     (v) (loans between group entities through an IFSC Finance Company or Finance Unit) is substituted; sub-clause (e) and

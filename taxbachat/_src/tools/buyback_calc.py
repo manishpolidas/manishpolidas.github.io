@@ -62,8 +62,8 @@ def tools(ui):
             ])),
             ("What changed in 2026-27", "<p>Until March 2026 buyback money was taxed as a dividend. From 2026-27 it is a capital gain "
              "(section 69 of the Income-tax Act, 2025, as substituted by the Finance Act, 2026; section 46A before). Earlier buybacks were taxed "
-             "differently; this calculator is for 2026-27 onwards. Promoters have extra rules in the Finance Act, 2026 that this site has not "
-             "checked, so the calculator shows no figure for them: read the Act and ask a chartered accountant.</p>"),
+             "differently; this calculator is for 2026-27 onwards. Promoters pay an additional income-tax on the gain "
+             "(section 69(2)): 2% on short-term and 9.5% on long-term gains for a promoter that is a domestic company, 10% and 17.5% for any other promoter. In an unlisted company, anyone holding more than 10% counts as a promoter. The calculator leaves this out: ask a chartered accountant.</p>"),
             ("A loss on a buyback", "<p>If the buyback price is below your cost you have a capital loss and no tax. A short-term loss can meet any "
              "capital gain; a long-term loss meets only long-term gains; either carries forward for 8 years if you file your return by the due date. "
              f"The {ui.tool('tax-loss-harvesting-calculator', 'tax-loss harvesting calculator')} shows how to use it.</p>"),

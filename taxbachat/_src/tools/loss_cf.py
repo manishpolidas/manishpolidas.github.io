@@ -80,14 +80,14 @@ def tools(ui):
                 ["House property", "House property income, then up to ₹2 lakh against other heads in the old regime only; in the new regime, none against other heads and no carry forward",
                  "House property income only", "8"],
                 ["Business (non-speculative)", "Any head except salary", "Business income only", "8"],
-                ["Speculation business", "Speculation profit only", "Speculation profit only", "4 (unconfirmed)"],
+                ["Speculation business", "Speculation profit only", "Speculation profit only", "4"],
                 ["Short-term capital", "Any capital gain", "Any capital gain", "8"],
                 ["Long-term capital", "Long-term capital gain only", "Long-term capital gain only", "8"],
             ])),
             ("Before you rely on it", ui.bullets([
-                "A loss is carried forward only if the return for that year was filed by the due date. Under the 1961 Act a house property loss was "
-                "the exception; this page treats it the same way and flags it, as the 2025 Act position is not confirmed here.",
-                "The speculation period of 4 years matches the 1961 Act and the rest of this site; it is shown as unconfirmed for the 2025 Act.",
+                "A loss is carried forward only if the return for that year was filed by the due date. A house property loss is the "
+                "exception: section 121 of the 2025 Act, which bars late-return losses, does not list it.",
+                "A speculation loss is carried forward for 4 years (section 113(3)).",
                 "The new regime: a house property loss cannot be set off against any other head and cannot be carried forward, as the e-filing portal's ITR help says; "
                 "interest on a home you live in is not deductible there at all. Whether a loss brought forward from an old-regime year can still be used "
                 "is not stated there, so the page flags it.",

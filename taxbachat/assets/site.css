@@ -1113,6 +1113,9 @@ details.tgrp+details.tgrp{border-block-start-width:0}
 :is(.tdl,.cmp2 dl) dd{white-space:normal;overflow-wrap:break-word}
 @media(min-width:961px) and (max-width:1180px){:root:lang(mni) header .links .m1{display:none}}
 /* ---- END narrow-form fixes ---- */
+/* the one next action under the income tax headline */
+.tact{margin:12px 0 0;padding:10px 12px;border-inline-start:4px solid var(--accent);background:rgba(169,59,0,.07)}
+.tact p{margin:0}.tact p+p{margin-top:4px}.tact em{font-style:normal}
 
 /* Languages (tools/i18n/README.md). build.py appends this file to site.css.
    Fonts: system fonts only, no web fonts. Barlow has Latin only, so figures (Latin digits, ₹) stay in Barlow in every

@@ -210,7 +210,7 @@
         notes.push("<b>Check the gains.</b> Before 23 July 2024, short-term gains on shares were taxed at 15%, long-term gains on shares at 10% (over ₹1 lakh in 2023-24) and other long-term gains at 20% with indexation. This calculator uses today’s rates, so for " + year + " the tax on gains may be off.");
       if (biz) notes.push("With business or professional income you can leave the new regime, and come back to it, only once. A chartered accountant can check your accounts and the right return form.");
       if (!res) notes.push("Non-residents get no rebate, no higher exemption at 60 or 80 and no 80TTB, and pay tax only on income earned in India. A tax treaty may cut the rate: see a chartered accountant.");
-      if (due >= 10000 && !g("adv") && year === "2026-27") notes.push(TB.itax.noAdvance(res, age, biz > 0)
+      if (due >= 10000 && !g("adv") && year === "2026-27" && !(paid || (v._given || {}).tds || (v._given || {}).tcs)) notes.push(TB.itax.noAdvance(res, age, biz > 0)
         ? "As a resident aged 60 or more with no business or professional income, you pay no advance tax: pay what is left as self-assessment tax before you file. See the <a href=\"" + TB.base + "advance-tax-calculator/\">advance tax calculator</a>."
         : "With ₹10,000 or more still to pay after TDS, advance tax may be due: see the <a href=\"" + TB.base + "advance-tax-calculator/\">advance tax calculator</a>.");
       if (lint > L.hpLoss && letOut < -L.hpLoss && best === "old") notes.push("In the old regime only " + T.lakh(L.hpLoss) + " of a house property loss comes off other income this year. The rest can be carried forward for eight years if you file on time.");
@@ -224,7 +224,7 @@
       var gv = v._given || {}, step = paid || gv.tds || gv.tcs || gv.adv ? TB.itax.nextStep({ year: year, total: W.total, tds: g("tds"), tcs: g("tcs"), adv: g("adv"),
         res: res, age: age, biz: biz > 0 }) : null;   // round 116 J6
       return {
-        verdict: verdict, sub: sub, hint: hint, step: step, next: step ? nextHtml(step, biz > 0) : "",
+        verdict: verdict, sub: sub, hint: hint, step: step, act: step ? nextHtml(step, biz > 0) : "",
         cmp: [box(N, "new"), box(O, "old")],
         rows: tdsMonth ? [["About this much TDS a month, if your employer spreads it over 12 months" +
           (best === "old" ? " and you have told them you want the old regime" : ""), tdsMonth]] : null,

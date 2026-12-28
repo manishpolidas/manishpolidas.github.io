@@ -108,7 +108,7 @@ function look(BADNOTE_) {
   const out = document.querySelector("#tout");
   if (!out) return null;
   const vis = (e) => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== "hidden" && !e.closest("[hidden]");
-  const CAT = { tv: "H", tsub: "H", tyl: "H", tcmp: "F", trows: "F", ttable: "F", tx: "F", thint: "F", tworkw: "W", tnotes: "A", tnx: "N", tnext: "N" };
+  const CAT = { tv: "H", tsub: "H", tact: "H", tyl: "H", tcmp: "F", trows: "F", ttable: "F", tx: "F", thint: "F", tworkw: "W", tnotes: "A", tnx: "N", tnext: "N" };
   const seq = [], custom = [];
   [...out.children].forEach((c) => {
     if (!vis(c) || !c.innerText.trim()) return;

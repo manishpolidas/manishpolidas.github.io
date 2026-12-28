@@ -440,6 +440,13 @@
       // ---- round 62 (result consistency): r.next, the result's own next steps, goes after the working and the small
       // print (headline, key figures, working, assumptions, next steps), in a slot made on first use. Cleared when not
       // shown, so a hidden one never hides "What next" below.
+      // r.act: the one thing to do now, right under the headline (income tax: pay by, or file by), made on first use.
+      var tact = $("tact");
+      if (!tact && on && r.act && sub) {
+        tact = D.createElement("div"); tact.id = "tact"; tact.className = "tact"; tact.hidden = true;
+        sub.parentNode.insertBefore(tact, sub.nextSibling);
+      }
+      if (tact) { tact.hidden = !(on && r.act); tact.innerHTML = tact.hidden ? "" : r.act; }
       var tnx = $("tnx");
       if (!tnx && on && r.next && $("tnotes")) {
         tnx = D.createElement("div"); tnx.id = "tnx"; tnx.className = "tnx"; tnx.hidden = true;

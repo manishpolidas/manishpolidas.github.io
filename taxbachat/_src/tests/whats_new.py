@@ -48,6 +48,7 @@ if page.exists():
     for href in re.findall(r'href="([^"]+)"', main):
         check(resolve(href), f"link does not resolve: {href}")
     text = re.sub(r"<[^>]+>", " ", re.sub(r"<style.*?</style>", "", main, flags=re.S))
+    text = re.sub(r"Loan recovery agent|Recovery agents?|AI agents?", " ", text, flags=re.I)   # public words, not our build process
     for w in (r"\bround\s*\d", r"\bagents?\b", "FIXME", r"cross-?check"):
         check(not re.search(w, text, re.I), f"internal word in page: {w}")
     check("New calculators" in main and "New tax breaks" in main, "no calculator or break lists")

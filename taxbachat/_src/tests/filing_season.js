@@ -66,7 +66,8 @@ const WANT = ["2026-27 has ended", "31 July 2027", "31 August 2027", "2027-28 ha
     await page.clock.setFixedTime(new Date(when));
     await page.goto(base + "income-tax-calculator/?salary=1500000", { waitUntil: "load" });
     await page.waitForFunction(() => /₹/.test((document.querySelector("#tout") || {}).innerText || ""), null, { timeout: 5000 }).catch(() => {});
-    tax[day] = await page.evaluate(() => (document.querySelector("#tout") || {}).innerText || "");
+    // textContent, not innerText: whether innerText includes a closed fold depends on when the browser laid it out.
+    tax[day] = await page.evaluate(() => (document.querySelector("#tout") || {}).textContent || "");
     if (!/₹/.test(tax[day])) bad(`${day}: no income-tax result for 15 lakh`);
     // A shared link with another year: the year note shows, the strip text stays as it is.
     await page.goto(base + "income-tax-calculator/?ty=2024-25&salary=1500000", { waitUntil: "load" });

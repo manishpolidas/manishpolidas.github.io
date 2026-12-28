@@ -67,10 +67,11 @@ const nums = (s) => (s.match(/[−-]?₹\d(?:[\d,]*\d)?(?:\.\d+)?|\d+(?:\.\d+)?%
         res[k] = await p.evaluate(() => {
           const o = document.querySelector(".calc .out, #tout, .out");
           const english = [], w = document.createTreeWalker(o, NodeFilter.SHOW_TEXT);
-          for (let t; (t = w.nextNode());) if (!t.parentElement.closest("script,style,noscript")) english.push(t.nodeValue.trim());
+          for (let t; (t = w.nextNode());) if (!t.parentElement.closest("script,style,noscript,[lang^=en]")) english.push(t.nodeValue.trim());
           // The footnote of assumptions is worded differently on each page, so the figures are compared without it.
           const c = o.cloneNode(true);
           [...c.children].filter((x) => x.matches("p.small:not([id])")).forEach((x) => x.remove());
+          c.querySelectorAll("[data-en-only]").forEach((x) => x.remove());   // a box shown on the English page only
           document.body.appendChild(c);
           const text = c.innerText;
           c.remove();

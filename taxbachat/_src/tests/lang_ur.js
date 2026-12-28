@@ -69,6 +69,7 @@ const english = (t) => /[A-Za-z]{4,}/.test(t.replace(/https?:\/\/\S+/g, "").repl
           for (let t; (t = w.nextNode());) if (!t.parentElement.closest("script,style,noscript,[lang^=en]")) nodes.push(t.nodeValue.trim());
           const c = o.cloneNode(true);
           [...c.children].filter((x) => x.matches("p.small:not([id])")).forEach((x) => x.remove());
+          c.querySelectorAll("[data-en-only]").forEach((x) => x.remove());   // a box shown on the English page only
           document.body.appendChild(c);
           const text = c.innerText;
           c.remove();

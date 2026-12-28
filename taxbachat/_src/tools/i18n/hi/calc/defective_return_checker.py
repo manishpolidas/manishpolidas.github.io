@@ -137,6 +137,10 @@ E = {
         'पंद्रह दिन नोटिस की तारीख़ के अगले दिन से गिने गए हैं। पोर्टल का FAQ उन्हें नोटिस मिलने के दिन से गिनता है: अपने नोटिस की तारीख़ मानें, और ज़रूरत हो तो समय ख़त्म होने से पहले और समय माँगें।',
     'The Board can notify people for whom a condition does not apply or applies with changes (rule 166(2)). This page does not check such notifications.':
         'बोर्ड कुछ लोगों के लिए कोई शर्त हटा या बदल सकता है (नियम 166(2))। यह पेज ऐसी अधिसूचनाएँ नहीं जाँचता।',
+    'Is the return for 2025-26 or an earlier year?':
+        'क्या रिटर्न 2025-26 या उससे पहले के साल का है?',
+    'Then the notice is under section 139(9) of the 1961 Act (section 536(2)(c) of the 2025 Act), not rule 166. That Act has its own list of defects, which this page has not checked: fix the defect your notice names. The portal gives 15 days there too.':
+        'तब नोटिस 1961 के अधिनियम की धारा 139(9) में है (2025 के अधिनियम की धारा 536(2)(c)), नियम 166 में नहीं। उस अधिनियम में कमियों की अपनी सूची है, जो इस पेज ने नहीं जाँची: नोटिस में लिखी कमी ठीक करें। वहाँ भी पोर्टल 15 दिन देता है।',
     'How to answer the notice':
         'नोटिस का जवाब कैसे दें',
     'On the e-filing portal: Pending Actions, then e-Proceedings, then View Notice.':

@@ -106,7 +106,7 @@ const MENU_EN = ["Tax breaks", "Tax calendar", "Ask a question", "Tax myths", "T
     const h = fs.readFileSync(f, "utf8");
     if (h.length > 100 * 1024) bad.push(d + ": " + h.length + " bytes (over 100 KB)");
     // System fonts for the script: no font from another host, and no font file but the site's own Latin Barlow.
-    if (/<link(?![^>]*rel="(?:canonical|alternate)")[^>]+href="https?:\/\/(?!manishpolidas\.github\.io)/.test(h) || [...h.matchAll(/[\w-]+\.woff2?/g)].some((m) => !/^barlow-latin-/.test(m[0]))) bad.push(d + ": loads a web font or an external file");
+    if (/<link(?![^>]*rel="(?:canonical|alternate)")[^>]+href="https?:\/\/(?!manishpolidas\.github\.io)/.test(h) || [...h.matchAll(/[\w-]+\.woff2?/g)].some((m) => !/^barlow-(condensed-)?latin-/.test(m[0]))) bad.push(d + ": loads a web font or an external file");
     if (!/<script src="[^"]*assets\/i18n\/kok\.js\?v=[0-9a-f]+" defer><\/script>(?:<script src="[^"]*assets\/i18n\/kok\/[\w-]+\.js\?v=[0-9a-f]+" defer><\/script>)?<script src="[^"]*assets\/i18n\.js\?v=[0-9a-f]+" defer>/.test(h)) bad.push(d + ": does not load assets/i18n/kok.js then assets/i18n.js");
     if (/[\u0966-\u096F]/.test(h)) bad.push(d + ": Devanagari digits in the page (Latin digits only)");
     const text = new Set(h.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/g, "").split(/<[^>]*>/).map((t) => t.trim()));
@@ -159,6 +159,7 @@ function serve() {
           for (let t; (t = w.nextNode());) if (!t.parentElement.closest("script,style,noscript,[lang^=en]")) nodes.push(t.nodeValue.trim());
           const c = o.cloneNode(true);
           [...c.children].filter((x) => x.matches("p.small:not([id])")).forEach((x) => x.remove());
+          c.querySelectorAll("[data-en-only]").forEach((x) => x.remove());   // a box shown on the English page only
           document.body.appendChild(c);
           const text = c.innerText;
           c.remove();

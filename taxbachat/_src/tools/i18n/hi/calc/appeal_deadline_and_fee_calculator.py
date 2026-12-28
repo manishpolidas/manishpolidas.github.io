@@ -175,6 +175,10 @@ E = {
         'सुधार रिकॉर्ड पर साफ़ दिखती ग़लती के लिए है, और चार साल उस वित्त वर्ष के अंत से गिने जाते हैं जिसमें आदेश पारित हुआ: ऊपर की तारीख़ उसे वह साल मानती है जिसमें आदेश आपको मिला।',
     'The thirty days or two months are counted from the day after the order reached you. If the last day is a Sunday or holiday, file before it.':
         'तीस दिन या दो महीने आदेश मिलने के अगले दिन से गिने गए हैं। आख़िरी दिन रविवार या छुट्टी हो, तो उससे पहले अपील करें।',
+    'Which form: Form 35 for years up to 2025-26, Form 99 from tax year 2026-27. Appeals for the earlier years follow the 1961 Act (section 536(2)(c)), whose time limits and fees we understand to be the same.':
+        'कौन सा फ़ॉर्म: 2025-26 तक के सालों के लिए Form 35, कर वर्ष 2026-27 से Form 99। पहले के सालों की अपील 1961 के अधिनियम से चलती है (धारा 536(2)(c)); हमारी समझ में उसकी समय-सीमा और फ़ीस यही हैं।',
+    'Which form: Form 36 for years up to 2025-26, Form 115 from tax year 2026-27. Appeals for the earlier years follow the 1961 Act (section 536(2)(c)), whose time limits and fees we understand to be the same.':
+        'कौन सा फ़ॉर्म: 2025-26 तक के सालों के लिए Form 36, कर वर्ष 2026-27 से Form 115। पहले के सालों की अपील 1961 के अधिनियम से चलती है (धारा 536(2)(c)); हमारी समझ में उसकी समय-सीमा और फ़ीस यही हैं।',
     'Before you file':
         'अपील से पहले',
     'Keep the order, the notice of demand and the date each reached you.':

@@ -63,7 +63,8 @@ def tools(ui):
         next=[("gst-registration-checker", "Do you need to register for GST?", "en"),
               ("rent-tds-calculator", "Income tax to cut from the rent (TDS)", "en"),
               ("rental-income-tax-calculator", "Landlord: income tax on the rent", "en"),
-              ("society-maintenance-gst-checker", "GST on society maintenance", "en")],
+              ("society-maintenance-gst-checker", "GST on society maintenance", "en"),
+              ("gst-notice-explainer", "Got a GST notice? See what it means", "en")],
         assume="A private landlord in India, with the property in the state where they are or would be registered. Not for a government or local authority landlord, a landlord abroad, a special economic zone, hotels or hostels.",
         small="Information, not advice. Not connected with the GST department.",
         sections=[

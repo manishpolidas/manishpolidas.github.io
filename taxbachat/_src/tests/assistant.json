@@ -1972,6 +1972,9 @@
   {"name": "Round-103 itr-without-form-130: Reach", "eval": "TLR(\"file itr without form 16\",\"file-without-salary-certificate\",\"itr-without-form-130\")"},
   {"name": "Round-104 itr-e-verification-checker: Reach", "eval": "TLR(\"forgot to e verify itr\",\"return-verify-last-day\",\"itr-e-verification-checker\")"},
   {"name": "Round-104 ppf-maturity-choices: Reach", "eval": "TLR(\"ppf matured what to do\",\"ppf-after-15-years\",\"ppf-maturity-choices\")"},
-  {"name": "Round-104 pf-claim-rejected: Reach", "eval": "TLR(\"pf claim rejected reason\",\"pf-claim-rejected\",\"pf-claim-rejected\")"}
+  {"name": "Round-104 pf-claim-rejected: Reach", "eval": "TLR(\"pf claim rejected reason\",\"pf-claim-rejected\",\"pf-claim-rejected\")"},
+  {"name": "Round-105 change-tax-regime-when-filing: Reach", "eval": "TLR(\"employer deducted new regime can i claim old\",\"switch-regime-at-filing\",\"change-tax-regime-when-filing\")"},
+  {"name": "Round-105 salary-not-paid-on-time: Reach", "eval": "TLR(\"company not paying salary\",\"company-not-paying-salary\",\"salary-not-paid-on-time\")"},
+  {"name": "Round-105 gst-notice-explainer: Reach", "eval": "TLR(\"GST notice received DRC-01\",\"gst-notice-received\",\"gst-notice-explainer\")"}
  ]
 }

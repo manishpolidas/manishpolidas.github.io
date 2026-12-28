@@ -58,7 +58,8 @@ def tools(ui):
         empty="Enter the minimum wage for your work.",
         out_title="Your pay against the minimum",
         rbar=True,
-        next=[("overtime-and-per-day-salary-calculator", "Work out overtime or a pay cut for leave", "en"),
+        next=[("salary-not-paid-on-time", "Pay is late or missing? What to do", "en"),  # round-105
+              ("overtime-and-per-day-salary-calculator", "Work out overtime or a pay cut for leave", "en"),
               ("statutory-bonus-calculator", "Check the yearly bonus the law gives you", "en")],
         assume="A month’s pay is a day’s pay times the paid days you enter, and a day’s pay is an hour’s pay times your normal hours. The rate is the one "
                "you type: this page does not know today’s rate for your state or your work.",

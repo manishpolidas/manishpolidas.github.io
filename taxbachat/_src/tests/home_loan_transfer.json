@@ -1,0 +1,19 @@
+{
+ "page": "home-loan-balance-transfer-calculator/",
+ "fn": "home-loan-balance-transfer-calculator",
+ "tol": 1,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter what you still owe"}},
+  {"name": "Page example", "in": {"bal": 4000000, "yrs": 15, "r0": 9, "r1": 8.25, "cost": 25000}, "expect": {"n.state": "move", "n.emi0": 40571, "n.emi1": 38806, "n.i0": 3302719, "n.i1": 2985011, "n.save": 292709, "n.be": 11, "n.match": 8.3, "n.keepN": 166, "n.keepSave": 570612}},
+  {"name": "Present lender at 8.4% for 5,000", "in": {"bal": 4000000, "yrs": 15, "r0": 9, "r1": 8.25, "cost": 25000, "r2": 8.4, "fee2": 5000}, "expect": {"n.state": "move", "n.save2": 249736}},
+  {"name": "Present lender matches the rate for a smaller fee: stay", "in": {"bal": 4000000, "yrs": 15, "r0": 9, "r1": 8.25, "cost": 25000, "r2": 8.25, "fee2": 5000}, "expect": {"n.state": "reprice", "n.save2": 312709, "verdict": "~Stay at your lender"}},
+  {"name": "Small loan, two years left: costs win", "in": {"bal": 300000, "yrs": 2, "r0": 9, "r1": 8.5, "cost": 15000}, "expect": {"n.state": "stay", "n.save": -13351, "n.be": 0}},
+  {"name": "Longer new loan: smaller EMI, bigger cost", "in": {"bal": 4000000, "yrs": 15, "r0": 9, "r1": 8.25, "cost": 25000, "yrs1": 20}, "expect": {"n.state": "stay", "n.save": -902111, "n.emi1": 34083, "sub": "~runs longer"}},
+  {"name": "No costs: ahead from month 1", "in": {"bal": 4000000, "yrs": 15, "r0": 9, "r1": 8.75}, "expect": {"n.state": "move", "n.save": 106689, "n.be": 1}},
+  {"name": "Same rate, no costs: no difference", "in": {"bal": 4000000, "yrs": 15, "r0": 9, "r1": 9}, "expect": {"n.state": "stay", "n.save": 0, "verdict": "~no difference"}},
+  {"name": "New rate higher", "in": {"bal": 4000000, "yrs": 15, "r0": 9, "r1": 9.5, "cost": 10000}, "expect": {"n.state": "stay", "n.save": -225698}},
+  {"name": "Closing charge adds to the costs", "in": {"bal": 4000000, "yrs": 15, "r0": 9, "r1": 8.25, "cost": 25000, "fore": 40000, "ty": "flo"}, "expect": {"n.save": 252709, "n.be": 27}},
+  {"name": "41 years is too long", "in": {"bal": 4000000, "yrs": 41, "r0": 9, "r1": 8.25, "cost": 25000}, "expect": {"empty": true, "emptySub": "~up to 40"}},
+  {"name": "No new rate", "in": {"bal": 4000000, "yrs": 15, "r0": 9, "r1": 0, "cost": 25000}, "expect": {"empty": true}}
+ ]
+}

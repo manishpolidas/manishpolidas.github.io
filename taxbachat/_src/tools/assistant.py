@@ -4712,6 +4712,23 @@ Q("pan-correction-how", "filing", "How do I correct my name or date of birth on 
   kw="pan card correction change name date of birth address reprint lost duplicate", s=["efile"], ck="2026-12-28")
 # ---- END round 113 gst-lut-renewal-checker, efiling-login-recovery, pan-correction-guide
 
+# ---- BEGIN round 114 home-loan-balance-transfer-calculator, domestic-help-salary-planner, leave-carry-forward-checker (read 27 December 2026)
+Q("home-loan-transfer", "money", "Should I move my home loan to another bank?",
+  "Only if the interest you save is more than all the costs: processing, legal, valuation and stamp duty. Ask your present bank for a lower rate first. For a floating home loan in your own name, "
+  "RBI’s rules mostly bar a charge for closing it early.",
+  tl=["home-loan-balance-transfer-calculator", "loan-prepayment-charge-checker"], alt=["home loan balance transfer", "home loan transfer to another bank", "refinance home loan", "home loan takeover", "switch home loan bank"],
+  kw="home loan balance transfer move switch bank lower rate refinance break even", s=["rbi"], ck="2026-12-27")
+Q("domestic-help-pay", "money", "How do I work out my maid’s salary after leave?",
+  "Divide the monthly pay by 30 (or 26). Multiply by the unpaid days off and take that away. Take back an advance a little at a time, and keep a signed note or UPI record of each payment.",
+  tl=["domestic-help-salary-planner", "minimum-wage-checker"], alt=["maid salary calculator", "maid salary leave cut", "house help salary slip", "domestic help bonus", "bai ki salary"],
+  kw="maid cook driver nanny servant domestic help salary leave cut advance bonus slip", ck="2026-12-27")
+Q("leave-carry-forward", "salary", "Can my company lapse my unused leave?",
+  "If the labour code covers you, not simply. Up to 30 days of earned leave carry forward, refused leave carries with no limit, and you can ask for cash at the end of the year. "
+  "It covers workers in places with 10 or more, not mainly managers.",
+  tl=["leave-carry-forward-checker", "leave-encashment-calculator"], alt=["can company lapse my leave", "leave carry forward rule", "earned leave lapse", "unused leave at year end", "company refused leave encashment"],
+  kw="leave lapse carry forward unused earned privilege year end encash company policy", ck="2026-12-27")
+# ---- END round 114 home-loan-balance-transfer-calculator, domestic-help-salary-planner, leave-carry-forward-checker
+
 def pages(ui):
     E = ui.E
     n_calc = len(_tools(ui))

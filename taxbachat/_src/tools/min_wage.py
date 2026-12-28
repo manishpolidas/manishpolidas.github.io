@@ -59,6 +59,7 @@ def tools(ui):
         out_title="Your pay against the minimum",
         rbar=True,
         next=[("salary-not-paid-on-time", "Pay is late or missing? What to do", "en"),  # round-105
+              ("domestic-help-salary-planner", "You pay a house help? Work out the month’s pay", "en"),  # round-114
               ("overtime-and-per-day-salary-calculator", "Work out overtime or a pay cut for leave", "en"),
               ("statutory-bonus-calculator", "Check the yearly bonus the law gives you", "en")],
         assume="A month’s pay is a day’s pay times the paid days you enter, and a day’s pay is an hour’s pay times your normal hours. The rate is the one "

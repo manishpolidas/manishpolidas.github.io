@@ -17,30 +17,41 @@ def tools(ui):
     def count(*a):   # a count, so no "₹5" readout under it
         return ui.fld(*a, dec=True).replace('<input type="text"', '<input type="text" data-nowords', 1)
 
+    # round-109 H35: the bill and what was paid first, then one fold for each reason an insurer's letter may name. hc_bill is new; every
+    # other box keeps its name and default. A fold with a figure in it opens by itself (openFilled in static/tools.js).
     form = (
-        fs("The hospital bill",
-           fld("hc_room", "Room rent for a day, ₹", "What the hospital charged", "8,000")
-           + count("hc_days", "Days of room rent", "From the bill", "5")
-           + fld("hc_linked", "Doctor, surgery, theatre and nursing, ₹", "Charges that often go up with the room", "1,20,000")
-           + fld("hc_meds", "Medicines, tests, implants and devices, ₹", "", "80,000")
-           + fld("hc_non", "Items the policy does not pay for, ₹", "Often gloves, food for visitors, registration and other charges. See the insurer’s letter", "10,000"))
-        + fs("Your policy",
-             fld("hc_si", "Sum insured, ₹", "The cover for the year, with any bonus", "5,00,000")
-             + sel("hc_kind", "Room rent limit", [("none", "No limit"), ("rs", "An amount a day"), ("pct", "A % of the sum insured, a day")],
-                   "If it names a type of room, choose “An amount a day” and enter the hospital’s price for that room", pick="none")
-             + fld("hc_lim", "The limit: ₹ a day, or %", "Leave blank if there is no limit", "5,000", dec=True).replace('<input type="text"', '<input type="text" data-nowords', 1)
-             + sel("hc_cut", "If the room costs more than the limit, the policy also cuts", [
-                 ("linked", "Doctor, surgery, theatre and nursing"), ("all", "Those, and medicines and tests too"), ("none", "Nothing but the room rent")],
-                 "Look for the word “proportionate”", pick="linked")
-             + count("hc_co", "Co-pay, %", "The share of each claim you bear. 0 if none", "10")
-             + fld("hc_ded", "Deductible, ₹", "The part you bear before the policy pays. Common in top-up policies", "0"))
-        + opt("ICU, treatment limit, cover used, amount received",
+        fs("The bill and the payment",
+           fld("hc_bill", "The hospital bill in all, ₹", "Before the insurer’s cuts", "2,50,000")
+           + fld("hc_got", "What the insurer paid, ₹", "Leave blank before a stay, or if it has not paid yet", "1,62,000"))
+        + '<p>Now open the reason the insurer’s letter gives. There may be more than one.</p>'
+        + opt("Room rent limit, or “proportionate” cut",
+              fld("hc_room", "Room rent for a day, ₹", "What the hospital charged", "8,000")
+              + count("hc_days", "Days of room rent", "From the bill", "5")
+              + sel("hc_kind", "Room rent limit", [("none", "No limit"), ("rs", "An amount a day"), ("pct", "A % of the sum insured, a day")],
+                    "If it names a type of room, choose “An amount a day” and enter the hospital’s price for that room", pick="none")
+              + fld("hc_lim", "The limit: ₹ a day, or %", "Leave blank if there is no limit", "5,000", dec=True).replace('<input type="text"', '<input type="text" data-nowords', 1)
+              + sel("hc_cut", "If the room costs more than the limit, the policy also cuts", [
+                  ("linked", "Doctor, surgery, theatre and nursing"), ("all", "Those, and medicines and tests too"), ("none", "Nothing but the room rent")],
+                  "Look for the word “proportionate”", pick="linked")
+              + fld("hc_linked", "Doctor, surgery, theatre and nursing, ₹", "Charges that often go up with the room", "1,20,000")
+              + fld("hc_meds", "Medicines, tests, implants and devices, ₹", "You can leave this blank if you entered the bill in all", "80,000"),
+              "Room cost more than the policy allows")
+        + opt("Items the policy does not pay for",
+              fld("hc_non", "Items the policy does not pay for, ₹", "Often gloves, food for visitors, registration and other charges. See the insurer’s letter", "10,000"),
+              "“Non-payable” or “non-medical”")
+        + opt("Co-pay or deductible",
+              count("hc_co", "Co-pay, %", "The share of each claim you bear. 0 if none", "10")
+              + fld("hc_ded", "Deductible, ₹", "The part you bear before the policy pays. Common in top-up policies", "0"),
+              "A part you always bear")
+        + opt("Sum insured, or a limit for the treatment",
+              fld("hc_si", "Sum insured, ₹", "The cover for the year, with any bonus", "5,00,000")
+              + fld("hc_used", "Cover already used this year, ₹", "", "0")
+              + fld("hc_sub", "Policy’s limit for this treatment, ₹", "Some policies cap cataract, joint surgery and others. Blank if there is none", ""),
+              "Needed before a stay")
+        + opt("ICU limit",
               fld("hc_icu", "ICU charge for a day, ₹", "", "0")
               + count("hc_icudays", "Days in the ICU", "", "0")
-              + fld("hc_iculim", "ICU limit for a day, ₹", "Blank if there is none", "")
-              + fld("hc_sub", "Policy’s limit for this treatment, ₹", "Some policies cap cataract, joint surgery and others. Blank if there is none", "")
-              + fld("hc_used", "Cover already used this year, ₹", "", "0")
-              + fld("hc_got", "What the insurer paid, ₹", "To compare with this estimate", ""))
+              + fld("hc_iculim", "ICU limit for a day, ₹", "Blank if there is none", ""))
     )
     return [dict(
         slug=SLUG, group="money", also=["family"], order=41,
@@ -50,13 +61,13 @@ def tools(ui):
                   "mediclaim kam mila", "claim partly settled", "deductible", "non payable items", "cashless claim short"],
         h1="Why did health insurance pay less than the bill?",
         desc="Health claim shortfall calculator: why insurance paid less than the bill. Room rent limit, proportionate cut, co-pay and deductible, in rupees.",
-        lede="Enter the hospital bill and a few terms from your policy. You see what insurance may pay, what is left for you, and "
-             "which rule took away how much. It also works before a planned stay.",
+        lede="Enter the hospital bill and what the insurer paid. Then open the reason its letter gives, and see how much of the gap that "
+             "reason explains, in rupees. It also works before a planned stay.",
         form=form, script="t/health-claim.js",
-        example={"hc_room": "8000", "hc_days": "5", "hc_linked": "120000", "hc_meds": "80000", "hc_non": "10000", "hc_si": "500000",
+        example={"hc_bill": "250000", "hc_got": "162000", "hc_room": "8000", "hc_days": "5", "hc_linked": "120000", "hc_meds": "80000", "hc_non": "10000", "hc_si": "500000",
                  "hc_kind": "rs", "hc_lim": "5000", "hc_cut": "linked", "hc_co": "10", "hc_ded": "0"},
-        empty="Enter the amounts from the hospital bill.",
-        out_title="What insurance may pay",
+        empty="Enter the hospital bill and what the insurer paid.",
+        out_title="Why the insurer paid less",
         small="Information, not advice. Not connected with any insurer or regulator. Your policy’s wording decides the claim.",
         next=[("health-insurance-cover-calculator", "Is your health cover enough?"),
               ("health-deduction-proof-checker", "Which health costs lower your tax", "en"),
@@ -92,7 +103,7 @@ def tools(ui):
              "state none here. If a cut looks wrong, ask the insurer which rule and which policy clause allow it.</p>"),
             ("If the cut looks wrong", ui.steps([
                 ("Ask for the break-up", "Get the settlement letter with each item, the amount cut and the policy clause."),
-                ("Match it", "Enter your terms above and the amount the insurer paid. See which cut does not fit."),
+                ("Match it", "Enter the bill, the payment and the terms the letter names. See how much is still not explained."),
                 ("Write to the insurer", "Name the item, the clause and the amount you think is due. Keep a copy and the date."),
                 ("Go further", "If the answer does not settle it, you can complain on Bima Bharosa, the regulator’s portal. Your policy also says how to "
                  "reach the Insurance Ombudsman and by when."),

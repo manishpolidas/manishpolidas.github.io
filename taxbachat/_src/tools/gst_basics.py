@@ -42,6 +42,10 @@ GSTB_CSS = ".gstb-h{font-size:1em;margin:1.2em 0 .4em}"
 # are data-nosave and data-noshare and the calculator never reads them: gstb-calc.js writes them into the bill with textContent.
 S_CGST = ("Central Goods and Services Tax Act, 2017, as on 1 November 2026 (India Code): sections 31, 32 and 170",
           "https://indiacode.gov.in/items/1f98f6d0-ec9d-42f0-bd50-dc34d25998e1")
+# round-109 H40: section 10 and rules 3 and 7, for the composition calculator
+S_CGST10 = ("Central Goods and Services Tax Act, 2017, as on 1 November 2026 (India Code): section 10, composition levy", S_CGST[1])
+S_RULES3 = ("CGST Rules, 2017, copy as on 24 September 2021 (CBIC): rule 3(3), Form CMP-02, and rule 7, the rates",
+            "https://cbic-gst.gov.in/pdf/24092021-CGST-Rules-2017-Part-A-Rules.pdf")
 BILL_PRIVATE = ("bseller", "bsaddr", "bsgst", "bbuyer", "bbaddr", "bbgst", "bno", "bdate")
 BILL_CSS = (".gb-doc{border:1px solid var(--rule);padding:14px;margin:12px 0}.gb-doc h3{margin:0 0 8px}.gb-pp{display:flex;gap:16px;flex-wrap:wrap}"
             ".gb-pp>div{flex:1 1 200px}.gb-pp p,.gb-top p{margin:2px 0;overflow-wrap:anywhere}#gb-print{display:none}"
@@ -215,32 +219,38 @@ def tools(ui):
         verified=VERIFIED)
 
     # ------------------------------------------------------------------ composition calculator
+    # round-109 H40: trade, state and sales first, the rest folded. Every box keeps its name and default; a fold with a figure or a
+    # tick in it opens by itself (openFilled in static/tools.js). The 'inter' and 'ecom' words follow section 10(2)(c) and (d).
     m_form = (
         fs("Your business",
            sel("type", "What do you do?", [("trader", "Trader (goods)"), ("maker", "Manufacturer"), ("rest", "Restaurant"), ("svc", "Services")],
                "Services is the services option, for suppliers of services up to ₹50 lakh", pick="trader")
            + sel("state", "Your state or union territory", states, "A few states have a lower limit", p="state")
-           + fld("turn", "Your sales for the year", "What customers pay you, this year", "80,00,000")
-           + fld("prev", "Last year’s turnover", "Decides if you can opt in. Blank means the same as this year", ""))
-        + fs("The regular scheme for comparison",
-             sel("rate", "GST rate on your sales", RATES[:7], pick="18")
-             + fld("buy", "Purchases and expenses with GST", "Before GST, a year", "50,00,000")
+           + fld("turn", "Your sales for the year", "What customers pay you, this year", "80,00,000"))
+        + opt("Compare with regular GST",
+             fld("buy", "Purchases and expenses with GST", "Before GST, a year. Enter 0 if you have none", "50,00,000")
+             + sel("rate", "GST rate on your sales", RATES[:7], pick="18")
              + sel("brate", "GST rate on those purchases", RATES[:7], pick="18")
              + seg("pass", "Your prices under the regular scheme", [("incl", "Stay the same"), ("top", "GST added on top")],
-                   "Stay the same: customers pay no more, so GST comes out of your margin"))
-        + opt("Things that rule composition out",
-              chk("inter", "I sell goods to other states") + chk("ecom", "I sell through an e-commerce operator")
-              + chk("ice", "I make ice cream, pan masala or tobacco products"), "Optional")
+                   "Stay the same: customers pay no more, so GST comes out of your margin"),
+             "We assume 18% GST")
+        + opt("Last year’s sales, and what rules composition out",
+              fld("prev", "Last year’s turnover", "Decides if you can opt in. Blank means the same as this year", "")
+              + chk("inter", "I sell goods to other states", "Services sold to other states rule it out too")
+              + chk("ecom", "I sell services through an e-commerce operator", "A website or app that must collect GST at source (TCS). Selling goods on one no longer "
+                    "rules you out, since 1 October 2023. Restaurant on a food app? Ask a CA")
+              + chk("ice", "I make ice cream, pan masala or tobacco products"), "We assume none apply")
     )
     m = dict(
         slug="gst-composition-calculator", group="business", order=12,
-        next=[("gst-registration-checker", "Do you need GST registration?"), ("presumptive-tax-calculator", "Presumptive income tax on your turnover")],
+        next=[("gst-registration-checker", "Do you need GST registration?"), ("presumptive-tax-calculator", "Presumptive income tax on your turnover"),
+              ("gst-year-end-checklist", "What to file before 1 April")],
         name="GST composition scheme calculator",
         blurb="Can you use the composition scheme, and does it cost less than regular GST for your sales and purchases?",
         keywords=["composition", "cmp-08", "gstr-4", "1.5 crore", "bill of supply", "restaurant 5%", "6% services"],
         h1="GST composition scheme calculator",
-        lede="Check whether you can opt for the composition scheme and compare its tax with the regular scheme "
-             "(output tax less input credit) for your own numbers. " + notgst,
+        lede="Pick your trade and enter your sales to see whether the composition scheme is open to you and what it costs. Add your "
+             "purchases to compare it with regular GST (tax on sales less credit on purchases). " + notgst,
         form=m_form, script="t/gstb-comp.js", scripts=("t/gstb-lib.js",), css=GSTB_CSS,
         example={"type": "trader", "turn": "8000000", "buy": "5000000", "rate": "18", "brate": "18", "pass": "incl"},
         data=data, layout="stack", out_title="Composition or regular",
@@ -250,8 +260,9 @@ def tools(ui):
         sections=[
             ("How it works", ui.steps([
                 ("Eligibility", "Last year’s turnover up to ₹1.5 crore for goods and restaurants (₹75 lakh in some special-category states), "
-                 "or ₹50 lakh for the services option. No sales of goods to other states."),
-                ("The tax", "A flat percentage of turnover: 1% for traders and manufacturers, 5% for restaurants, 6% for services."),
+                 "or ₹50 lakh for the services option. No sales of goods or services to other states."),
+                ("The tax", "A flat percentage of turnover: 1% for traders and manufacturers, 5% for restaurants, 6% for services. A trader pays it on "
+                 "taxable sales only, so leave exempt sales out (rule 7 of the CGST Rules)."),
                 ("The comparison", "Regular scheme: tax on your sales less the credit on your purchases. Composition: the flat tax, with no credit."),
                 ("Returns", "CMP-08 each quarter to pay, and GSTR-4 once a year, instead of the regular monthly or quarterly returns.")])),
             ("A worked example", "<p>A trader with ₹80 lakh of sales and ₹50 lakh of purchases, both at 18%, whose prices stay the same. "
@@ -261,14 +272,17 @@ def tools(ui):
             ("What you give up", ui.bullets([
                 "Input tax credit on purchases and expenses.",
                 "The right to charge GST: you issue a bill of supply and customers cannot claim credit.",
-                "Inter-state sales of goods, and generally sales through e-commerce operators.",
+                "Sales of goods or services to other states, and services sold through an e-commerce operator that must collect GST at source "
+                "(conditions (c) and (d) in the CGST Act’s composition section, linked below). Until 30 September 2023 goods sold that way were barred too.",
                 "You must leave the scheme if turnover crosses the limit during the year."])),
             ("Questions", ui.faq([
-                ("When does composition win?", "When your margin is thin and most of your sales go to consumers, who cannot claim credit anyway."),
-                ("When does it lose?", "When your purchases carry a lot of GST, or your customers are businesses that need your invoices to claim credit."),
-                ("When can I opt in?", "File intimation by 31 March for the next year, or when you first register."),
+                ("When does composition win?", "When you add a lot to the cost of what you buy, so there is little credit to lose, and most of your sales go to consumers, who cannot claim credit anyway."),
+                ("When does it lose?", "When your margin is thin, so the credit on your purchases covers most of the GST on your sales, or your customers are businesses that need your invoices to claim credit."),
+                ("When can I opt in?", "A business already on regular GST files Form CMP-02 before the tax year starts, so by 31 March for the year from 1 April (rule 3(3) of the "
+                 "CGST Rules). Within 60 days of the year’s start it also files Form ITC-03, about credit on its stock. A new business can choose the scheme when it registers. "
+                 "We read these rules in the government’s 2021 copy: check the dates on the GST portal."),
             ])),
         ],
-        sources=[S_CMP, S_14, S_PORTAL],
+        sources=[S_CMP, S_14, S_PORTAL, S_CGST10, S_RULES3],
         verified=VERIFIED)
     return [c, r, m]

@@ -3,6 +3,7 @@
 One shared script (t/pay-core.js) does the CTC, professional tax, HRA and tax sums; each page has its own
 script (t/pay-*.js) that chooses what to ask and show. The professional tax table below is the only copy.
 """
+import config as C
 from tools import _next_year as NY  # Budget day: the hike page names next year's rates once the block is filled
 
 VERIFIED = "2026-12-09"
@@ -307,15 +308,24 @@ def tools(ui):
     )
 
     # ================================================================== 2. Bonus tax
+    _y1 = int(C.TAX_YEAR[:4]) + 1   # round-103 G23
     bonus_form = (
         fs("Your pay and the bonus",
            fld("salary", "Yearly salary before the bonus", "Gross a year, the pay in your offer letter, not the take-home", "15,00,000", p="salary")
            + fld("bonus", "The bonus", "Before tax", "2,00,000")
+           # round-103 G23: which tax year. English on every language's page; "now" is this page's usual answer.
+           + '<div lang="en-IN">'
+           + seg("paid", "Which month is it paid?", [("now", f"March {_y1} or before"), ("next", f"April {_y1} or after")],
+                 f"This picks the tax year. If it was due by March {_y1} but comes later, choose March")
+           + f'<p class="small" id="bx27t" hidden>For “Yearly salary”, use your pay from April {_y1} to March {_y1 + 1}. If you '
+             f'picked the old regime, use your age on 31 March {_y1 + 1}.</p></div>'
            + seg("regime", "Your regime", [("new", "New"), ("old", "Old")], "Both are compared in the result", p="regime"))
-        + fs("Part of it as employer NPS?",
-             fld("nps", "Amount to take as employer NPS", "Leave blank to see what you could save", "0")
-             + fld("basic", "Basic pay plus DA a year", "Sets the NPS limit. Blank means half your salary", "auto", p="basic"),
-             "Some employers let you move part of a bonus into your NPS account, which comes off your taxable income.")
+        # round-103 G23: folded, as both boxes may stay blank; tools.js opens it when one holds a figure
+        + opt("Part of it as employer NPS?",
+              "<p>Some employers let you move part of a bonus into your NPS account, which comes off your taxable income.</p>"
+              + fld("nps", "Amount to take as employer NPS", "Leave blank to see what you could save", "0")
+              + fld("basic", "Basic pay plus DA a year", "Sets the NPS limit. Blank means half your salary", "auto", p="basic"),
+              "Optional")
         + opt("More detail",
               fld("ded", "Old-regime deductions and exemptions a year", "80C, 80D (now sections 123 and 126), HRA exemption, home-loan interest: all together. Old regime only", "0")
               + fld("enps", "Employer NPS you already get a year", "Already inside your salary figure", "0")
@@ -327,7 +337,7 @@ def tools(ui):
         slug="bonus-tax-calculator", group="salary", order=14,
         name="Bonus tax calculator",
         blurb="Tax on a bonus, what you keep, the TDS your bonus month will show and what an employer NPS contribution saves.",
-        keywords=["bonus", "variable pay", "incentive", "performance bonus", "diwali bonus", "tds on bonus", "bonus month", "retention bonus", "joining bonus"],
+        keywords=["bonus", "variable pay", "incentive", "performance bonus", "diwali bonus", "tds on bonus", "bonus month", "bonus in april", "retention bonus", "joining bonus"],
         h1="Bonus tax calculator",
         lede="A bonus has no tax rate of its own: it is added to your salary and taxed at the rate your income reaches. "
              "Type your salary and your bonus to see the tax on it, the cash you keep and the TDS on your bonus month’s payslip.",
@@ -359,6 +369,10 @@ def tools(ui):
              "(₹5,000) = ₹1,25,000, and cess makes it ₹1,30,000. The tax on the bonus is ₹1,30,000 − ₹97,500 = <b>₹32,500</b>, which is 16.25%: "
              "the first ₹1,75,000 is taxed at 15% plus cess (15.6%, ₹27,300) and the last ₹25,000 crosses into the 20% slab (20.8%, ₹5,200). "
              "You keep ₹1,67,500, and the bonus month’s payslip shows about ₹8,125 + ₹32,500 = ₹40,625 of TDS.</p>"),
+            ("A bonus paid in April or later", f"<p>A bonus paid from April {_y1} counts in the next tax year, {C.ay_old()[3:]}, not in "
+             f"{C.TAX_YEAR}. Salary is taxed in the year it is due or paid, whichever comes first (section 15 of the Income-tax Act, 2025). So a bonus that "
+             f"was due in March but came in April still counts in {C.TAX_YEAR}. The rates for a year are settled only when its Budget becomes law. "
+             "Until then this page works out an April bonus as an estimate and says which rates it used.</p>"),
             ("Lines a bonus can cross", ui.bullets([
                 "<b>The ₹12 lakh rebate line (new regime).</b> Taxable income up to ₹12 lakh pays no tax. Above it, marginal relief caps the tax at the income "
                 "over ₹12 lakh, until about ₹12.7 lakh. In that stretch almost every extra rupee goes in tax: the tax rises ₹1.04 for each ₹1 "

@@ -46,7 +46,8 @@ One block holds next year's figures: `BUDGET` in `static/tax.js`, between the `b
 site offers no 2027-28 anywhere. Filled, the income tax calculator, the income tax slab calculator and "What changed for
 me" offer 2027-28, marked "(proposed)" until you set it to enacted. 2026-27 stays the default, and no other calculator changes,
 except that the April lines under the answer on `salary-hike-calculator` are worked again on the 2027-28 rates (`april()` in
-`static/t/pay-hike.js`). From 1 February 2027 until the block is filled, those lines say the page does not have the rates yet.
+`static/t/pay-hike.js`), and `bonus-tax-calculator` works a bonus paid from April on them (`later()` in `static/t/pay-bonus.js`).
+From 1 February 2027 until the block is filled, both say the page does not have the rates yet.
 The translated income tax pages offer it too, with the "proposed" wording and any note in English.
 
 **Before the day** (any time in January): `python3 tests/budget_day.py --build` does a whole trial build with made-up
@@ -78,7 +79,7 @@ figures in a temporary folder. It takes several minutes and changes nothing here
    has its own example, try that. Check that "Proposed, not law" shows, and that a fresh visit still opens on 2026-27.
 7. Update the wording that says the rates are not known: `grep -rnE "2027-28|February( 2027)? Budget" tools static/t`.
    On 28 December 2026 that was `tools/april_path.py`, `static/t/april-path.js` and `tools/assistant.py`.
-   `tools/pay.py` and `static/t/pay-hike.js` turn up too, but switch by themselves. Then remove the `budget-day` row from `STALE_TEXT`, and publish as usual.
+   `tools/pay.py`, `static/t/pay-hike.js` and `static/t/pay-bonus.js` turn up too, but switch by themselves. Then remove the `budget-day` row from `STALE_TEXT`, and publish as usual.
 
 **What the block does not cover.** Limits outside `NEXT_LIMITS` in `taxjs.py` (employer NPS, family pension, professional
 tax) and new kinds of rule, such as a new deduction or a changed test for the rebate. If the Bill changes one, those two

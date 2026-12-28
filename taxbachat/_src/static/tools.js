@@ -548,12 +548,12 @@
       var s = text0(r);
       return TB.msg ? TB.msg(s) : s;
     }
-    function text0(r) {
-      if (r.text) return r.text + "\n\n" + (yearUsed ? "Worked on tax year " + TB.year() + ". " : "") + link();
+    function text0(r) {   // r.ty: the year a result was worked on, when it is not the picked one (round-103 bonus-tax-calculator)
+      if (r.text) return r.text + "\n\n" + (yearUsed ? "Worked on tax year " + (r.ty || TB.year()) + ". " : "") + link();
       var L = [T.strip(r.verdict)];
       if (r.sub) L.push(T.strip(r.sub));
       (r.rows || []).filter(Boolean).forEach(function (x) { L.push(T.strip(x[0]) + ": " + T.strip(T.val(x[1]))); });
-      L.push("", (yearUsed ? "Worked on tax year " + TB.year() + ". " : "") + "From TaxBachat: " + link());
+      L.push("", (yearUsed ? "Worked on tax year " + (r.ty || TB.year()) + ". " : "") + "From TaxBachat: " + link());
       return L.join("\n");
     }
 

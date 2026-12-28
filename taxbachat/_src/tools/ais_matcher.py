@@ -14,6 +14,10 @@ CSS = DOC_CSS + """
 .ais-ded{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
 .ais-ded th,.ais-ded td{border-bottom:1px solid var(--hair);padding:4px 6px;text-align:left}
 .ais-ded td.r,.ais-ded th.r{text-align:right}
+/* round-103 G25: English pages open on one kind of income. .ai-if shows when it has .on (ais-check.js only()); every other
+   language keeps all its boxes in view and does not see the English question. */
+html[lang^="en"] .ai-if:not(.on){display:none}html:not([lang^="en"]) .ai-ask{display:none}
+.ais-one .ai-fold>summary,.ais-one .fs>p:not(.doc-status){display:none}
 @media print{#tf,.lede,.tprose,.tsrc,.trel,.tnear,.crumb,.tfav,.tb-priv{display:none!important}}
 """
 
@@ -24,10 +28,16 @@ def ns(h):
     return h.replace('<div class="seg"', '<div class="seg" data-nosave data-noshare')
 
 
+def _if(kinds, h):
+    """Mark the first tag of h as shown only for these answers to the first question (round-103 G25)."""
+    on = " on" if "int" in kinds.split("|") else ""
+    return re.sub(r'^<(\w+)( class="([^"]*)")?', lambda m: f'<{m[1]} class="{(m[3] + " ") if m[3] else ""}ai-if{on}" data-if="{kinds}"', h, count=1)
+
+
 def tools(ui):
     fld, seg, chk, E = ui.fld, ui.seg, ui.chk, ui.E
 
-    pick = (
+    pick = _if("all",
         '<fieldset class="fs"><legend>1. Open your AIS or Form 26AS</legend>'
         '<div class="doc-pick">'
         '<p class="doc-priv"><b>Your file never leaves this device.</b> Your browser reads it here. Nothing is uploaded or sent, '
@@ -50,45 +60,52 @@ def tools(ui):
     )
     plan = ui.fs(
         "2. What you plan to report",
-        ns(fld("p_sal", "Salary", "Gross, a year", "0", p="salary")
-           + fld("p_int", "Interest", "Savings, deposits, post office", "0")
-           + fld("p_div", "Dividends", "", "0")
-           + fld("t_claim", "TDS you will claim", "From Form 16 or your own records", "0"))
+        ns(_if("sal", fld("p_sal", "Salary", "Gross, a year", "0", p="salary"))
+           + _if("int", fld("p_int", "Interest", "Savings, deposits, post office", "0"))
+           + _if("div", fld("p_div", "Dividends", "", "0"))
+           + _if("tds", fld("t_claim", "TDS you will claim", "From Form 16 or your own records", "0")))
         # round-95 F33: four boxes first; the rest is folded with its old names and defaults. A saved figure opens its fold.
-        + ui.opt("Rent, capital gains or other income", ns(
-           fld("p_rent", "Rent received", "Before the 30% deduction", "0")
-           + fld("p_cg", "Capital gains", "The gain, not the sale value", "0")
-           + fld("p_oth", "Fees, commission, business and other income", "", "0")), "Only if you have them")
-        + ui.opt("Regime, deductions and age", ns(
+        + _if("rent|sale|fee", ui.opt("Rent, capital gains or other income", ns(
+           _if("rent", fld("p_rent", "Rent received", "Before the 30% deduction", "0"))
+           + _if("sale", fld("p_cg", "Capital gains", "The gain, not the sale value", "0"))
+           + _if("fee", fld("p_oth", "Fees, commission, business and other income", "", "0"))), "Only if you have them")).replace("opt2", "opt2 ai-fold", 1)
+        + _if("all", ui.opt("Regime, deductions and age", ns(
            seg("regime", "Regime you will file in", [("new", "New"), ("old", "Old")], p="regime")
            + fld("d_ded", "Deductions you will claim", "Old regime only: 80C, 80D and the rest (now sections 123 to 154), added up", "0")
-           + fld("age", "Your age on 31 March", "", "35", p="age")), "New regime unless you change it"),
+           + fld("age", "Your age on 31 March", "", "35", p="age")), "New regime unless you change it")),
         "Type the figures as they will appear in your return, or press the button to bring in what you kept. Leave blank what you have none of.")
-    plan += '<p class="doc-keep small"><button type="button" class="lnk ais-fill">Fill from my profile and Form 16 reader</button></p>'
+    plan += '<p class="doc-keep small ai-if" data-if="all"><button type="button" class="lnk ais-fill">Fill from my profile and Form 16 reader</button></p>'
     ais = ui.opt("3. Check what was read", ui.fs(
         "What the department holds",
-        ns(fld("a_sal", "Salary", "AIS or 26AS, before exemptions", "0")
-           + fld("a_int", "Interest", "Savings, deposits, recurring deposits", "0")
-           + fld("a_div", "Dividends", "", "0")
-           + fld("a_rent", "Rent received", "", "0")
-           + fld("a_biz", "Fees, commission, contract receipts", "", "0")
-           + fld("a_sale", "Sale of shares and units", "Sale value, not gain", "0")
-           + fld("a_tds", "TDS in total", "Tax deducted against your PAN", "0")
-           + fld("a_tcs", "TCS in total", "Tax collected at source", "0"))
-        + ui.opt("Big transactions and other entries",
+        ns(_if("sal", fld("a_sal", "Salary", "AIS or 26AS, before exemptions", "0"))
+           + _if("int", fld("a_int", "Interest", "Savings, deposits, recurring deposits", "0"))
+           + _if("div", fld("a_div", "Dividends", "", "0"))
+           + _if("rent", fld("a_rent", "Rent received", "", "0"))
+           + _if("fee", fld("a_biz", "Fees, commission, contract receipts", "", "0"))
+           + _if("sale", fld("a_sale", "Sale of shares and units", "Sale value, not gain", "0"))
+           + _if("tds", fld("a_tds", "TDS in total", "Tax deducted against your PAN", "0"))
+           + _if("all", fld("a_tcs", "TCS in total", "Tax collected at source", "0")))
+        + _if("all", ui.opt("Big transactions and other entries",
                  ns(fld("x_cash", "Cash deposited", "", "0") + fld("x_prop", "Property bought or sold", "", "0")
                     + fld("x_card", "Credit-card payments", "", "0") + fld("x_forex", "Money sent abroad", "", "0")
                     + fld("x_inv", "Shares and funds bought", "", "0") + fld("a_vda", "Crypto transfers", "", "0")
                     + fld("a_refund", "Refund of an earlier year", "", "0")),
-                 "Filled from the file. Change any that is wrong.")
-        + '<div class="fld ar"><label for="ded">Deductors found <small>One per line: TAN, name, section, amount paid, TDS</small></label>'
+                 "Filled from the file. Change any that is wrong."))
+        + '<div class="fld ar ai-if" data-if="all"><label for="ded">Deductors found <small>One per line: TAN, name, section, amount paid, TDS</small></label>'
           '<textarea id="ded" rows="5" data-nosave data-noshare spellcheck="false" placeholder="ABCD12345E  Sample Employer Ltd  192  1800000  205170"></textarea></div>',
         "Every figure can be changed. They are added up from the lines of your file by the words and section codes on each line."),
-        "Or type it here if you have no file")
+        "Or type it here if you have no file").replace("opt2", "opt2 ai-fold", 1)
     keep = ('<p class="doc-keep small"><button type="button" class="lnk doc-save">Keep these figures in this browser</button> '
             '<button type="button" class="lnk doc-load" hidden>Load the figures I kept</button> '
             '<button type="button" class="lnk doc-forget" hidden>Delete them</button></p>')
-    form = pick + plan + ais + keep
+    # round-103 G25: one question first, in English only. Every answer keeps the sums as they were (ais-check.js).
+    ask = ('<div class="ai-ask" lang="en-IN">'
+           + ns(seg("kind", "What does not match?", [("int", "Interest"), ("sal", "Salary"), ("div", "Dividends"), ("rent", "Rent"),
+                                                     ("fee", "Fees or commission"), ("sale", "Shares or funds sold"), ("tds", "TDS"),
+                                                     ("all", "Not sure: check it all")],
+                    "Pick one and fill two boxes. “Not sure” opens your AIS file and checks everything"))
+           + "</div>")
+    form = ask + pick + plan + ais + keep
 
     srcs = [
         ("Income Tax Department: e-filing portal, where the AIS and Form 26AS are downloaded", "https://www.incometax.gov.in/iec/foportal/"),
@@ -122,7 +139,7 @@ def tools(ui):
         desc="AIS and Form 26AS matcher: open the file you downloaded, your browser reads it, finds mismatches with "
              "your return and says what to do about each.",
         keywords=["ais", "26as", "annual information statement", "form 26as", "form 168", "tds mismatch", "ais pdf", "tis", "reconcile",
-                  "high value transactions", "feedback", "mismatch"],
+                  "high value transactions", "feedback", "mismatch", "interest mismatch"],
         h1="AIS and Form 26AS matcher",
         lede="Does the tax department’s record match your return? Open your AIS, Form 26AS or Form 168, then type what you plan to report. "
              "You see what to fix first. Nothing is uploaded.",
@@ -131,7 +148,7 @@ def tools(ui):
         scripts=["t/doc-parse.js", "t/ais-parse.js"],
         example={"p_sal": "1850000", "p_int": "18500", "p_div": "8000", "t_claim": "227930", "regime": "new", "age": "35",
                  "a_sal": "1850000", "a_int": "79500", "a_div": "8000", "a_rent": "96000", "a_sale": "540000", "a_tds": "227930",
-                 "a_tcs": "2000", "x_cash": "1250000", "x_card": "1150000", "x_forex": "800000", "x_inv": "300000", "a_refund": "12000"},
+                 "a_tcs": "2000", "x_cash": "1250000", "x_card": "1150000", "x_forex": "800000", "x_inv": "300000", "a_refund": "12000", "kind": "all"},
         related=["check-ais-and-form-26as", "reply-to-a-mismatch-notice", "claim-a-tds-refund", "rectification-request"],
         next=[("missing-tds-chaser", "TDS cut but missing from the AIS? Chase it", "en"),  # round-67 missing-tds-chaser
               ("ecommerce-seller-tds-reconciler", "Marketplace seller? Match its TDS month by month", "en")],  # round-71 ecommerce-seller-tds-reconciler
@@ -140,6 +157,12 @@ def tools(ui):
         empty="Choose your AIS or Form 26AS file, or try the sample, to see the match.",
         css=CSS,
         sections=[
+            ("Only one thing does not match?", ui.bullets([  # round-103 G25
+                "Pick it in the first question. Type what your AIS shows and what you plan to report.",
+                "Example: your AIS shows ₹80,000 of interest and you planned ₹20,000. The gap is ₹60,000, so the page says High and tells you to add it, "
+                "or to give feedback in the AIS if the entry is wrong.",
+                "You plan to report nothing for it? Type 0.",
+                "To check the whole statement, or to see the extra tax, pick “Not sure: check it all”."])),
             ("How it works", ui.steps([
                 ("Download the statement", "Log in to the e-filing portal, open the AIS and download it as a PDF, JSON or CSV. Form 26AS (Form 168 from tax year 2026-27) is also on the portal. "
                  "A PDF may be password-protected: the portal’s download page says what the password is."),

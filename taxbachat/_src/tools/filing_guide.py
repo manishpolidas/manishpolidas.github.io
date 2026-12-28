@@ -503,6 +503,10 @@ CSS = """
 .fguide-clear{min-height:40px}
 .fguide-lim td:first-child{font-weight:600}
 """
+# round-103 G12: English pages open on the quick start alone (fguide-itr.js adds .on); other languages keep every box in view
+CSS_ITR = CSS + """html[lang^="en"] .fgq-rest:not(.on){display:none}html:not([lang^="en"]) .fgq-en{display:none}
+#fgq-a{margin:8px 0;padding:8px 12px}#fgq-a p{margin:.3em 0}#fgq-a ul{margin:.3em 0;padding-inline-start:20px}
+"""
 CSS_LIST = CSS + "@media print{#tf,.fguide-clear,.tfav{display:none!important}.fguide-cl label{break-inside:avoid}}"
 
 
@@ -518,9 +522,13 @@ def tools(ui):
              + "".join(f'<button type="button" data-preset="{k}" aria-pressed="false">{t}</button>'
                        for k, t in [("sal", "Salaried only"), ("shares", "Salary + shares or mutual funds"),
                                     ("free", "Freelancer or professional"), ("shop", "Small business")])
-             + "</div></div>")
+             + "</div></div>"
+             # round-103 G12: the answer right under the quick start, and the way to the questions, in English only
+             + '<div class="fgq-en" lang="en-IN"><div id="fgq-a" class="plate" hidden></div>'
+               '<p class="small" id="fgq-n"><button type="button" class="lnk" id="fgq-all">None of these: answer each question</button></p></div>')
     form1 = (
         quick
+        + '<div class="fgq-rest">'
         + ui.fs("About you",
               sel("rs", "Where you lived for tax in 2026-27",
                   [("", "Choose one"), ("res", "Resident"), ("rnor", "Resident but not ordinarily resident (RNOR)"),
@@ -557,7 +565,8 @@ def tools(ui):
                  + chk("loss", "I have a loss to carry forward, or one carried from earlier years")
                  + chk("esop", "Tax on my startup ESOPs is deferred")
                  + chk("cash", "TDS was cut on my cash withdrawals", "Section 194N, now 393"),
-                 "Tick any that apply"))
+                 "Tick any that apply")
+        + "</div>")
     table_forms = ui.table(
         ["Form", "Who it is for", "It can’t be used if you have"],
         [["ITR-1 (Sahaj)", "A resident individual with up to ₹50 lakh from salary or pension, up to two houses, other "
@@ -601,7 +610,7 @@ def tools(ui):
         lede="Say where you live for tax and what income you had. You get the form to file, why the others are out, "
              "what would change the answer and when it is due.",
         form=form1, script="t/fguide-itr.js", scripts=("t/fguide-lib.js",),
-        css=CSS,
+        css=CSS_ITR,
         example={"rs": "res", "sal": "1", "hp": "2", "lt": "s"},
         empty="Choose where you live for tax to start.",
         out_title="Your ITR form",
@@ -613,6 +622,11 @@ def tools(ui):
                "as the forms for tax year 2026-27 aren’t out yet. It doesn’t cover companies, firms, trusts or "
                "ITR-5 to ITR-7.",
         sections=[
+            ("Only salary?", "<p>Press “Salaried only” for an answer at once. A salary, a pension and bank interest usually go on "
+             "<b>ITR-1</b>. It stops being right if you earn over ₹50 lakh, sold shares within a year, sold property or crypto, are a "
+             "company director, or hold anything abroad. The page lists these under the answer, so you can check each one.</p>"
+             "<p>The forms for tax year 2026-27 were not out when we looked at the e-filing portal’s download page on 28 December 2026: the newest "
+             "there were for income of 2025-26. The answer follows those, so check again when the new forms come.</p>"),  # round-103 G12
             ("How the answer is worked out", f"<p>Four things decide it: whether you are an ordinarily resident "
              f"individual, what kinds of income you have, how much, and whether you hold anything abroad. The page "
              f"starts from the simplest form, ITR-1, and moves up each time something you tell it rules a form out. "

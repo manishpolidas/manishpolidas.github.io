@@ -37,7 +37,7 @@ def strip_text(text):
     head = text.split(" Rates for ")[0]
     say = "proposed" if n["next"]["status"] == "proposed" else "enacted"
     return (f"{head} The {say} {n['next']['year']} rates are in these places only: the income tax calculator, the income tax slab "
-            f"calculator, What changed for me and the April lines of the salary hike calculator.")
+            f"calculator, What changed for me, the April lines of the salary hike calculator, and the bonus tax calculator for a bonus paid from April.")
 
 
 def _pct(r):

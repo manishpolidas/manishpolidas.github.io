@@ -33,16 +33,55 @@
     return TB.tax.compute(o);
   }
 
+  // ---- BEGIN round-103 G25: the first question (v.kind). It picks which boxes show and trims the words of the answer; the
+  // findings, levels and figures (r.n) are the same whatever it says. English pages only: the others never pass this gate.
+  var EN = !TB.lang || TB.lang === "en";
+  var KIND = {
+    sal: ["p_sal", "a_sal", 0, "the salary your AIS shows"], int: ["p_int", "a_int", 1, "the interest your AIS shows"],
+    div: ["p_div", "a_div", 2, "the dividends your AIS shows"], rent: ["p_rent", "a_rent", 3, "the rent your AIS shows"],
+    fee: ["p_oth", "a_biz", 4, "the fees or commission your AIS shows"], sale: ["p_cg", "a_sale", 5, "the sale value your AIS shows"],
+    tds: ["t_claim", "a_tds", 6, "the TDS your AIS or Form 26AS shows"]
+  };
+  // The kind picked, when no box outside it holds a figure that the answer uses; else null and the usual full answer.
+  function only1(v) {
+    var k = EN && KIND[v.kind];
+    if (!k) return null;
+    return Object.keys(v).some(function (id) { return /^(p_|a_|x_|t_claim$)/.test(id) && +v[id] > 0 && id !== k[0] && id !== k[1]; }) || String(v.ded || "").trim() ? null : k;
+  }
+  function typed(el) {
+    if (el.classList.contains("seg")) { var d = el.querySelector("[data-default]") || el.querySelector("button"); return !!d && d.getAttribute("aria-pressed") !== "true"; }
+    return el.type !== "file" && el.type !== "password" && el.value !== el.defaultValue;
+  }
+  function holds(d) { return [].some.call(d.querySelectorAll("input,textarea,select,.seg[data-seg]"), typed); }
+  function paint(r, v, ctx) {
+    if (!EN) return;
+    var one = v.kind !== "all", form = ctx.form;
+    form.classList.toggle("ais-one", one);
+    form.querySelectorAll(".ai-if").forEach(function (d) { d.classList.toggle("on", !one || d.getAttribute("data-if").split("|").indexOf(v.kind) >= 0 || holds(d)); });
+    // The two folds that hold single boxes open without their heading; back in the full view they shut again unless in use.
+    form.querySelectorAll(".ai-fold").forEach(function (d) {
+      if (one) { if (!d.open) { d.open = true; d.setAttribute("data-by", "1"); } }
+      else if (d.getAttribute("data-by")) { d.removeAttribute("data-by"); if (!holds(d)) d.open = false; }
+    });
+    var lg = [].filter.call(form.querySelectorAll("legend"), function (l) { return /^(2\. )?What you plan to report$/.test(l.textContent); })[0];
+    if (lg) lg.textContent = (one ? "" : "2. ") + "What you plan to report";
+  }
+  function pickKind(form, k) { form.querySelectorAll('.seg[data-seg="kind"] button').forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === k)); }); }
+  // ---- END round-103 G25
+
   TB.tool({
+    render: paint,   // round-103 G25
     calc: function (v) {
+      var K1 = only1(v);   // round-103 G25
       var f = figures(v), p = f.p, ai = f.a;
       var heads = ["sal", "int", "div", "rent", "biz", "sale", "tds", "tcs", "cash", "prop", "card", "forex", "invest", "vda", "refund"];
       var ded = D.parseRows(v.ded || "");
       var all = Math.max(ded.length, HELD.length), dedAll = HELD.length > ded.length ? HELD : ded;
       if (ded.length > ROWCAP && !SHOWALL) ded = ded.slice(0, ROWCAP);
       if (!heads.some(function (k) { return (+ai[k] || 0) > 0; }) && !ded.length)
-        return { empty: true, emptySub: "Choose your AIS or Form 26AS file, or try the sample." };
+        return { empty: true, emptySub: K1 ? "Enter " + K1[3] + ", and what you plan to " + (v.kind === "tds" ? "claim" : "report") + ". Type 0 if you plan none." : "Choose your AIS or Form 26AS file, or try the sample." };
       var r = A.compare(p, ai, money, pct), F = r.findings, n = r.n;
+      if (K1 && (v._given || {})[K1[0]]) r.haveAny = true;   // round-103 G25: "0" typed for the one kind picked means none planned
       var K = ["", "low", "med", "high"], lv = {};
       ["h_sal", "h_int", "h_div", "h_rent", "h_biz", "sale", "tds", "tcs", "hv", "forex", "below", "refund", "vda"].forEach(function (k) { lv["l_" + k] = 0; });
       F.forEach(function (x) { lv["l_" + x.id] = x.lvl; });
@@ -86,9 +125,17 @@
       rowsT.push(["Sale of shares and units (value, not gain)", +p.cg || "—", +ai.sale || "—", "—"]);
       rowsT.push(["TDS", +p.tds || "—", +ai.tds || "—", (+ai.tds || 0) > (+p.tds || 0) ? ai.tds - (+p.tds || 0) : "—"]);
 
+      // ---- BEGIN round-103 G25: with one kind filled in, the tax on it alone would mislead, so it is left out
+      if (K1) {
+        rowsT = [rowsT[K1[2]]];
+        sub = !r.haveAny ? "Enter what you plan to " + (v.kind === "tds" ? "claim" : "report") + ". Type 0 if you plan none."
+          : top ? (KIND[v.kind][2] < 5 ? "The extra tax depends on your other income. To see it, pick “Not sure: check it all” and add your salary." : "")
+          : v.kind === "sale" ? "The sale value is not your gain, so the two need not match. See the note below." : "Your figure is close to what the statement shows, or higher. This page checks only the one thing you picked.";
+      }
+      // ---- END round-103 G25
       var fh = F.map(function (x) {
         return '<div class="ais-f ais-' + x.lvl + '"><p><span class="ais-l">' + L[x.lvl] + "</span><b>" + esc(x.title) + "</b></p><p>" + esc(x.why) + "</p>" +
-          (x.eff > 0 && r.haveAny ? "<p>" + (x.id === "tds" ? "Tax credit at stake: " : "Extra tax if you add it: about ") + money(x.eff) + "</p>" : "") +
+          (x.eff > 0 && r.haveAny && (!K1 || x.id === "tds") ? "<p>" + (x.id === "tds" ? "Tax credit at stake: " : "Extra tax if you add it: about ") + money(x.eff) + "</p>" : "") +
           (x.next ? "<p><b>Next:</b> " + esc(x.next) + "</p>" : "") + "</div>";
       }).join("") || '<div class="ais-f ais-1"><p><b>Nothing to fix in what you entered.</b> That covers only the lines read from your file.</p></div>';
 
@@ -105,16 +152,16 @@
       rowsT.forEach(function (x) { csv.push(x); });
       csv.push([], ["TAN", "Deductor", "Section", "Paid", "TDS"]);
       dedAll.forEach(function (d) { csv.push([d.tan || "", d.name || "", d.sec || "", d.paid, d.tds]); });
-      csv.push([], ["Tax on your plan", t0.total], ["Tax with AIS income added", t1.total], ["Extra tax", extra]);
+      if (!K1) csv.push([], ["Tax on your plan", t0.total], ["Tax with AIS income added", t1.total], ["Extra tax", extra]);
 
       return {
         verdict: verdict, sub: top ? "<b>Do this first:</b> " + esc(top.next) : sub, hint: top ? sub : "",
-        rows: (top ? [["Mismatches", counts]] : []).concat([["Income in the AIS (salary, interest, dividends, rent, fees)", aisInc], ["Income you plan to report (same heads)", planInc],
+        rows: (top ? [["Mismatches", counts]] : []).concat(K1 ? [["In the statement", +v[K1[1]] || 0], [v.kind === "tds" ? "You plan to claim" : "You plan to report", +v[K1[0]] || 0]] : [["Income in the AIS (salary, interest, dividends, rent, fees)", aisInc], ["Income you plan to report (same heads)", planInc],
           ["TDS and TCS in the statement", tdsNet], ["Tax on your plan", t0.total], ["Tax if the AIS income is added", t1.total], ["Extra tax from the gaps", extra]]),
         table: { head: ["Head", "You plan", "AIS or 26AS", "AIS is higher by"], rows: rowsT },
         html: "<h3 class=\"small\">Mismatches, most serious first</h3>" + fh + dh,
         next: nx,
-        notes: ["The tax figures use the same tax engine as the rest of the site, on salary, interest, dividends, rent (after 30%) and fees, in the " + (v.regime === "old" ? "old" : "new") +
+        notes: K1 ? ["This looks at one kind of entry, from the figures you typed. Check them against your AIS."] : ["The tax figures use the same tax engine as the rest of the site, on salary, interest, dividends, rent (after 30%) and fees, in the " + (v.regime === "old" ? "old" : "new") +
           " regime. They leave out capital gains and, in the new regime, deductions.",
           "A reading of a PDF can miss or misread a line. Check each figure against your file, and change any that is wrong in step 3."],
         n: Object.assign({ total: F.length, high: n.high, med: n.med, low: n.low, extraTax: extra, aisIncome: aisInc, planIncome: planInc, tds: +ai.tds || 0, tcs: +ai.tcs || 0, deductors: ded.length }, lv),
@@ -125,6 +172,7 @@
     },
 
     init: function (ctx) {
+      if (EN && document.getElementById("tlinknote")) pickKind(ctx.form, "all");   // round-103 G25: figures from a link show as they always did
       var form = ctx.form, q = function (s) { return form.querySelector(s); };
       var status = q(".doc-status"), input = q(".doc-input"), pwrow = q(".doc-pwrow"), pw = q(".doc-pw"), pending = null, setting = false;
       var say = function (html, bad) { status.className = "doc-status" + (bad ? " bad" : ""); status.innerHTML = html; };
@@ -294,6 +342,7 @@
       kload.addEventListener("click", function () {
         var o = {}; try { o = JSON.parse(localStorage.getItem(KEEP) || "{}"); } catch (e) {}
         setting = true;
+        if (!o.kind) pickKind(form, "all");   // round-103 G25: kept before the first question existed
         Object.keys(o).forEach(function (id) { var el = form.querySelector("#" + id); if (el) { if (el.type === "checkbox") el.checked = o[id] === "1"; else el.value = o[id]; } else setSeg(id, o[id]); });
         setting = false; fire(); say("Loaded the figures you kept in this browser.");
       });

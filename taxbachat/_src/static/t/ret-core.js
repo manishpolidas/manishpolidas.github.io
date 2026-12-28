@@ -111,6 +111,25 @@
   R.link = function (slug, text) { return '<a href="/taxbachat/' + slug + '/">' + text + "</a>"; };
   R.out = function (href, text) { return '<a href="' + href + '" rel="noopener">' + text + "</a>"; };
 
+  // The year a page starts on, by India's date (round 97, G19 and G26). open: the first year whose belated window
+  // (31 December after the tax year) is still open; else the latest year whose window has shut, the first an updated
+  // return can be for. The select is marked data-dated, so a shared link always names its year (tools.js link()). A link
+  // made before that left out the year the page is built with, so a link with figures and no year keeps that one.
+  R.startYear = function (years, open, today) {
+    var shut = function (y) { return (+y.slice(0, 4) + 1) + "-12-31" < today; }, ys = years.slice().sort();
+    if (open) return ys.filter(function (y) { return !shut(y); })[0] || ys[ys.length - 1];
+    return ys.filter(shut).pop() || ys[0];
+  };
+  R.startOn = function (open) {
+    var s = document.getElementById("yr");
+    if (!s || s.tagName !== "SELECT") return;
+    s.setAttribute("data-dated", "");
+    if (/[?&](inc|unpaid|fdate|kind|extra|base|when|taxk|rate)=/.test(location.search) && !/[?&]yr=/.test(location.search)) return;
+    var y = R.startYear([].map.call(s.options, function (o) { return o.value; }), open, TB.todayIST());
+    [].forEach.call(s.options, function (o) { if (o.value === y) o.setAttribute("selected", ""); else o.removeAttribute("selected"); });
+    s.value = y;
+  };
+
   // ---------- 2. Late filing fee
   // Due dates for a tax year, by kind of filer. 2025-26 is under the 1961 Act, 2026-27 under the 2025 Act.
   R.dates = function (yr, kind) {

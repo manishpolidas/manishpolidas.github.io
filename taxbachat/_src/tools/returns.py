@@ -197,8 +197,17 @@ def tools(ui):
     )
 
     # ------------------------------------------------------------------ late filing fee
+    # ---- BEGIN round-97 G19: from the day after the belated window shuts the page starts on the next year (ret-core.js
+    # R.startOn), so say first what is left for 2025-26. English on every language version.
+    D1, R1 = ui.DEADLINES["dec31"], ui.DEADLINES["mar31"]
+    shut = (f"<b>Looking for 2025-26?</b> The last day for a belated return was {D1['long']}. If you never filed, only an "
+            f"updated return is left: see the {tool('updated-return-calculator', 'updated return calculator')}.")
+    late_note = '<div lang="en-IN">' + ui.until(D1["iso"], "", f'<p class="hint">{shut}'
+        + ui.until(R1["iso"], f" If you did file, you can still correct it until {R1['long']}: see the "
+                   f"{tool('revised-return-checker', 'revised return checker')}.") + "</p>", tag="div") + "</div>"
+    # ---- END round-97 G19
     late_form = (
-        ui.fs("Your return",
+        late_note + ui.fs("Your return",
               sel("yr", "Tax year", YEARS_NOW, pick="2025-26")
               + seg("kind", "Your income", [("sal", "Salary etc."), ("biz", "Business"),
                                             ("aud", "Audit")],

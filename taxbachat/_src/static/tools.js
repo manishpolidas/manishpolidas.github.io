@@ -527,7 +527,7 @@
       fields(form).forEach(function (f) {
         if (f.el.hasAttribute("data-noshare") || f.el.tagName === "TEXTAREA") return;   // personal free text (names, contacts, notes) is marked data-noshare and never goes into a link
         var x = raw(f);
-        if (x !== def(f) || (f.id === "year" && f.kind === "sel")) p.push(encodeURIComponent(f.id) + "=" + encodeURIComponent(f.kind === "num" ? String(TB.tax.parse(x, { dec: f.el.hasAttribute("data-dec"), neg: f.el.hasAttribute("data-neg") })) : x));
+        if (x !== def(f) || (f.id === "year" && f.kind === "sel") || f.el.hasAttribute("data-dated")) p.push(encodeURIComponent(f.id) + "=" + encodeURIComponent(f.kind === "num" ? String(TB.tax.parse(x, { dec: f.el.hasAttribute("data-dec"), neg: f.el.hasAttribute("data-neg") })) : x));
       });
       if (TB.year && yearUsed) p.push("ty=" + encodeURIComponent(TB.year()));
       // A translated calculator page (<html lang="hi">, built at hi/<slug>/; any language at <code>/<slug>/) links to

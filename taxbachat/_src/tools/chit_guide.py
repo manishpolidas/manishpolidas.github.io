@@ -22,9 +22,9 @@ SRC_EGAZ = ("e-Gazette of India (Acts and notifications)", "https://egazette.gov
 
 CSS = """
 .cg-ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
-.cg-ex>div{background:var(--face);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.cg-ex>div{background:var(--face);border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px}
 .cg-ex b{display:block;font-size:22px;letter-spacing:-.01em}
-.cg-try{background:var(--face);border:1px solid var(--rule);border-radius:12px;padding:16px;margin:14px 0}
+.cg-try{background:var(--face);border:1px solid var(--rule);border-radius:var(--r);padding:16px;margin:14px 0}
 .cg-try .fld{margin-bottom:12px}
 .cg-out{margin-top:10px;font-size:16.5px}
 .cg-out em{font-style:normal;font-weight:700}
@@ -32,10 +32,10 @@ CSS = """
 .cg-case b{display:block}
 .cg-list{list-style:none;padding:0;margin:12px 0}
 .cg-list li{margin:0}
-.cg-list label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;margin-bottom:8px;background:var(--face);cursor:pointer}
+.cg-list label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:10px 12px;border:1px solid var(--rule);border-radius:var(--r);margin-bottom:8px;background:var(--face);cursor:pointer}
 .cg-list input{width:22px;height:22px;flex:none;margin-top:2px}
 .cg-list label span small{display:block;color:var(--muted);margin-top:2px}
-.cg-score{position:sticky;top:8px;z-index:2;background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:12px 16px;margin:16px 0}
+.cg-score{position:sticky;top:8px;z-index:2;background:var(--bg);border:2px solid var(--ink);border-radius:var(--r);padding:12px 16px;margin:16px 0}
 .cg-score b{font-size:26px}
 .cg-score.cg-bad{border-color:var(--red)}
 .cg-score.cg-good{border-color:var(--green)}

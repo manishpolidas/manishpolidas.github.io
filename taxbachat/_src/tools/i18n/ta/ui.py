@@ -599,8 +599,7 @@ E.update({
     "Runs in your browser. Nothing you type leaves this device.": 'உங்கள் பிரவுசரிலேயே இயங்குகிறது. நீங்கள் உள்ளிடுவது இந்தச் சாதனத்தை விட்டு வெளியே போகாது.',
     "Privacy": 'தனியுரிமை', "Install app": 'ஆப்பை நிறுவு',
     "Breaks": 'சலுகைகள்', "Calculators": 'கால்குலேட்டர்கள்', "Calendar": 'காலண்டர்', "Ask": 'கேள்', "Mine": 'எனது', "Menu": 'மெனு',
-    "Dark theme": 'இருண்ட தீம்', "Look": 'தோற்றம்', "Choose a look": 'தோற்றத்தைத் தேர்ந்தெடு', "Classic": 'கிளாசிக்', "Calm fintech": 'அமைதியான ஃபின்டெக்',
-    "Bold editorial": 'தடித்த பத்திரிகை', "Soft cards": 'மென்மையான அட்டைகள்', "Tax year for the calculators": 'கால்குலேட்டர்களுக்கான வரி ஆண்டு',
+    "Dark theme": 'இருண்ட தீம்', "Tax year for the calculators": 'கால்குலேட்டர்களுக்கான வரி ஆண்டு',
 })
 # ---- site menu and footer link lists (build.py menu_links() and footer(); topic and reader names from config.py)
 E.update({

@@ -33,7 +33,7 @@ CSS = """
 .my-start .tcards{margin-top:6px}
 .my-pbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px}
 .my-chips{display:flex;flex-wrap:wrap;gap:8px;min-height:40px}
-.my-chips button{min-height:40px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);cursor:pointer;font-size:15px}
+.my-chips button{min-height:40px;padding:0 16px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);cursor:pointer;font-size:15px}
 .my-chips button[aria-pressed=true]{background:var(--ink);color:var(--onInk);border-color:var(--ink);font-weight:600}
 .my-pbar .lnk,.my-pacts .lnk,.my-list .lnk,.my-inline .lnk{min-height:40px;font-size:14.5px}
 .my-inline{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;margin:14px 0 0;padding:14px 16px;background:var(--face);border:1px solid var(--rule);border-radius:var(--r)}
@@ -120,7 +120,7 @@ CSS = """
   .my-acts2 .btn{flex:1 1 100%}
 }
 .my-au-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 0}
-.my-au-n div{border:1px solid var(--rule);padding:10px 12px;border-radius:6px}
+.my-au-n div{border:1px solid var(--rule);padding:10px 12px;border-radius:var(--r)}
 .my-au-n b{display:block;font:600 26px var(--c);line-height:1.1}
 .my-au-n span{font-size:13.5px;color:var(--muted)}
 .my-au-who{margin:18px 0 0;padding:0;border:0;min-width:0}
@@ -212,8 +212,6 @@ def pages(ui):
         f'<nav class="my-jump" aria-label="On this page"><a href="#my-profile">Profiles</a>'
         f'<a href="#my-saved">Saved calculations</a><a href="#my-favs">Favourites</a><a href="#my-breaks">Saved breaks</a><a href="#my-audit">My tax audit</a>'
         f'<a href="#my-tracker">Savings tracker</a><a href="#my-backup">Backup</a><a href="#my-out">Print or Excel</a></nav>'
-        f'<section class="my-sec" id="my-look" aria-labelledby="my-h-look"><h2 id="my-h-look">Look</h2>'
-        f'<p>Pick how the site looks on this device. The choice is kept in this browser only.</p>{ui.look_list("p")}</section>'
         f'<noscript><p class="none">This page needs JavaScript: everything on it is read from this browser.</p></noscript>'
         f'<div class="my-app" id="my-app">'
 

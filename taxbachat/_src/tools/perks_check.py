@@ -24,7 +24,7 @@ OTHER = [("car", "Company car", "company-car-perquisite-calculator"),
 CSS = (".pk-t td:nth-child(n+2){text-align:right}"
        ".pk-chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 4px}"
        ".pk-chips .fld.ck{display:block;position:relative;padding:0;border:0}"
-       ".pk-chips label{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:99px;background:var(--paper);cursor:pointer}"
+       ".pk-chips label{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);cursor:pointer}"
        ".pk-chips input[type=checkbox]{position:absolute;inset:0;width:100%;height:100%;opacity:0}"
        ".pk-chips .fld:has(input:checked) label{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}"
        ".pk-chips .fld:has(input:checked) label:before{content:\"\\2713\"/\"\";color:var(--accText);font-weight:700}"

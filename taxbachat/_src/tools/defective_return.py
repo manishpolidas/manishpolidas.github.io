@@ -55,7 +55,7 @@ EPROC_FAQ = ("e-Proceedings FAQs (e-filing portal): 15 days for a defective retu
              "https://www.incometax.gov.in/iec/foportal/help/respond-to-e-proceedings-faq")
 
 CSS = (".dr-w .seg button{white-space:normal;height:auto;min-height:40px;padding:6px 8px;line-height:1.25}"
-       ".dr-c{margin:10px 0;padding:8px 12px;border:1px solid var(--rule);border-radius:8px}"
+       ".dr-c{margin:10px 0;padding:8px 12px;border:1px solid var(--rule);border-radius:var(--r)}"
        ".dr-c h3{margin:0 0 4px;font-size:1rem}.dr-c p{margin:4px 0}"
        ".dr-ck{margin:6px 0 0;padding-inline-start:22px}.dr-ck li{margin:6px 0}")
 

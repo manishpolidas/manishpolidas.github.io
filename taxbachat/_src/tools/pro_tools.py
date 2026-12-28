@@ -51,13 +51,12 @@ def files(ui):
 
 EMBED_CSS = """
 body>div.w,body>footer,body>header,.skip,.skiplink{display:none!important}
-:root{--eb:#fff;--ei:#1b1f24;--em:#58616b;--er:#d9dde2;--ea:#a23f08;--ec:#f3f5f7}
-@media (prefers-color-scheme:dark){:root{--eb:#15181d;--ei:#eceff2;--em:#a3acb6;--er:#323841;--ea:#ff9d62;--ec:#1f242b}}
+:root{--eb:var(--face);--ei:var(--ink);--em:var(--muted);--er:var(--rule);--ea:var(--accText);--ec:var(--bg)}
 html,body{background:var(--eb)!important;color:var(--ei);margin:0;padding:0}
 main.w{max-width:none;margin:0;padding:10px 12px}
 .ed{font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ei)}
 .ed-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.ed-i{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;background:var(--ec);border:1px solid var(--er);border-radius:8px;padding:8px 10px}
+.ed-i{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;background:var(--ec);border:1px solid var(--er);border-radius:var(--r);padding:8px 10px}
 .ed-d{text-align:center;line-height:1.1}
 .ed-d b{display:block;font-size:26px;font-weight:700;color:var(--ea)}
 .ed-d span{font-size:12px;color:var(--em)}
@@ -67,16 +66,16 @@ main.w{max-width:none;margin:0;padding:10px 12px}
 .ed-f a{color:var(--ea);font-weight:600;text-decoration:none}
 .ed-f a:hover{text-decoration:underline}
 .ed-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0;border:0}
-.ed-n{padding:10px;border:1px solid var(--er);border-radius:8px}
+.ed-n{padding:10px;border:1px solid var(--er);border-radius:var(--r)}
 """
 
 WIDGET_CSS = """
 .pt-w-f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:520px){.pt-w-f{grid-template-columns:1fr}}
 .pt-h{font-size:1rem;margin:16px 0 6px}
-.pt-prev{border:1px dashed var(--rule);border-radius:8px;padding:8px;max-width:440px}
+.pt-prev{border:1px dashed var(--rule);border-radius:var(--r);padding:8px;max-width:440px}
 .pt-prev iframe{width:100%;border:0;display:block;background:transparent}
-.pt-code{width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px;box-sizing:border-box}
+.pt-code{width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:var(--r);padding:8px;box-sizing:border-box}
 """
 
 
@@ -144,7 +143,7 @@ def pages(ui):
 BULK_CSS = """
 .pt-drop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
 .pt-drop input[type=file]{max-width:100%}
-.pt-ta{width:100%;box-sizing:border-box;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px;white-space:pre;overflow:auto}
+.pt-ta{width:100%;box-sizing:border-box;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:var(--r);padding:8px;white-space:pre;overflow:auto}
 .pt-err td:first-child{color:var(--red)}
 .pt-sec{margin:14px 0 4px;font-size:1rem}
 """
@@ -244,7 +243,7 @@ def bulk(ui):
 
 # ---------------------------------------------------------------- employee briefing pack
 BRIEF_CSS = """
-.pt-brief{background:#fff;color:#111;border:1px solid var(--rule);border-radius:10px;padding:22px 26px;font-size:15px;line-height:1.5;max-width:860px;margin:0 auto}
+.pt-brief{background:#fff;color:#111;border:1px solid var(--rule);border-radius:var(--r);padding:22px 26px;font-size:15px;line-height:1.5;max-width:860px;margin:0 auto}
 .pt-brief h2{font-size:1.25rem;margin:0 0 4px;color:#111}
 /* the brief is always black on white: beat the looks' result-heading and dark-mode focus colours */
 .pt-brief h2,.pt-brief h3{color:#111!important}
@@ -252,13 +251,13 @@ BRIEF_CSS = """
 .pt-brief h3{font-size:1.02rem;margin:18px 0 6px;color:#111;border-bottom:2px solid #d9dde2;padding-bottom:3px;break-after:avoid}
 .pt-brief p,.pt-brief li{color:#111}
 .pt-brief .pt-k{color:#555;font-size:.9rem;margin:0 0 10px}
-.pt-brief a{color:#8a3504}
+.pt-brief a{color:#a93b00}
 .pt-brief table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
 .pt-brief th,.pt-brief td{border:1px solid #c7ccd2;padding:5px 8px;text-align:left;vertical-align:top}
 .pt-brief th{background:#eef0f3}
 .pt-brief td.r,.pt-brief th.r{text-align:right}
 .pt-brief ul,.pt-brief ol{margin:6px 0 6px 20px;padding:0}
-.pt-brief .pt-box{border:1px solid #c7ccd2;border-left:4px solid #b4470f;padding:8px 12px;margin:10px 0;break-inside:avoid}
+.pt-brief .pt-box{border:1px solid #c7ccd2;border-inline-start:4px solid #a93b00;padding:8px 12px;margin:10px 0;break-inside:avoid}
 .pt-brief .pt-foot{font-size:.82rem;color:#444;border-top:1px solid #c7ccd2;margin-top:18px;padding-top:8px}
 .pt-brief .pt-pb{break-before:page}
 .pt-brief .pt-ck li{list-style:none;margin-left:-18px}

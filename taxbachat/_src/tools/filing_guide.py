@@ -479,7 +479,7 @@ CSS = """
 .fguide-card h4{margin:0 0 6px;font-size:16px;line-height:1.3}
 .fguide-card p{margin:5px 0 0;font-size:14.5px}
 .fguide-card .fguide-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
-.fguide-tags span{border:1px solid var(--rule);border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:600}
+.fguide-tags span{border:1px solid var(--rule);border-radius:var(--r);padding:2px 10px;font-size:12.5px;font-weight:600}
 .fguide-tags span.fguide-t{border-color:var(--accText);color:var(--accText)}
 .fguide-tags span.fguide-p{border-color:var(--accText);color:var(--accText)}
 .fguide-tags span.fguide-f{border-color:var(--green);color:var(--green)}

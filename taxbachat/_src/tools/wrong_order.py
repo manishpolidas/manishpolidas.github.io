@@ -53,7 +53,7 @@ PORTAL = ("e-Filing portal: Raise Rectification Request FAQs (a mistake apparent
 DATA = {"fees": FEES, "revFee": 500}
 
 CSS = (".wo-n{margin:6px 0 0;padding-inline-start:20px}.wo-l{margin:6px 0 0;padding-inline-start:0;list-style:none}"
-       ".wo-l li{margin:.5em 0;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:8px}"
+       ".wo-l li{margin:.5em 0;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r)}"
        ".wo-l li.wo-x{opacity:.75}.wo-l b{display:block}.wo-w .seg button{white-space:normal;height:auto;"
        "min-height:40px;padding:6px 8px;line-height:1.25}")
 

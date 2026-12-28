@@ -64,7 +64,7 @@ def tools(ui):
            ".cf-ws table{border-collapse:collapse;width:100%}"
            ".cf-ws th,.cf-ws td{border:1px solid var(--hair);padding:6px 8px;text-align:left;font-size:14px}"
            ".cf-ws td.n,.cf-ws th.n{text-align:right}"
-           ".cf-pan{margin-top:18px;padding:12px 14px;border:1px solid var(--hair);border-radius:10px}"
+           ".cf-pan{margin-top:18px;padding:12px 14px;border:1px solid var(--hair);border-radius:var(--r)}"
            ".cf-pan h3{margin:0 0 6px;font-size:16px}.cf-pan p{margin:6px 0}"
            "@media print{.cf-ws{break-inside:avoid}}")
 

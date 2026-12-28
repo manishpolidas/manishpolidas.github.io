@@ -231,9 +231,9 @@ async function toolPage(browser, base, t, fails) {
 // Quick calculators: their own panels, the same rules.
 const QUICK = [
   { slug: "old-vs-new", rel: "old-vs-new/", fill: { "#gross": "1500000" }, verdict: "#verdict", sub: "#sub", panel: ".plate.out", form: "#cf",
-    btns: { copy: "#egcopy", wa: "#egwa", link: "#clink", print: "#cprint" }, work: "#cworkw", after: [".acts2", "section.wi"] },
+    btns: { copy: "#egcopy", wa: "#egwa", link: "#clink", print: "#cprint" }, work: "#cworkw", after: ["section.wi"] },
   { slug: "hi/old-vs-new", rel: "hi/old-vs-new/", fill: { "#gross": "1500000" }, verdict: "#verdict", sub: "#sub", panel: ".plate.out", form: "#cf", hindi: true,
-    btns: { copy: "#egcopy", wa: "#egwa", link: "#clink", print: "#cprint" }, work: "#cworkw", after: [".acts2", "section.wi"] },
+    btns: { copy: "#egcopy", wa: "#egwa", link: "#clink", print: "#cprint" }, work: "#cworkw", after: ["section.wi"] },
   { slug: "salary-simulator", rel: "salary-simulator/", fill: { "#salary": "1800000" }, verdict: "#sv", sub: "#ssub", panel: ".plate.out", form: "#sf",
     btns: { copy: "#scp", wa: "#swa", link: "#slink", print: "#sprint" } },
   { slug: "income-tax-on-15-lakh-salary", rel: "income-tax-on-15-lakh-salary/", clear: ["#spg-sal"], fill: { "#spg-sal": "1800000" }, verdict: "#spg-res .verdict, #spg-res p", sub: null, panel: "#spg-out", form: "#spg-f",

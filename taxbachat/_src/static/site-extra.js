@@ -1,5 +1,5 @@
 /* TaxBachat: the parts of site.js not needed to show a page (seo-perf PX9). Loaded by TB.extra() in site.js on first
-   use of the menu, the look picker or the theme switch, or once the page is idle: the look and theme actions, the
+   use of the menu or the theme switch, or once the page is idle: the theme action, the
    save-refused notice, the "Available offline" note, the "Install app" button and drawing the share card. */
 (function () {
   var TB = window.TB, C = TB && TB._xc;
@@ -10,21 +10,12 @@
     try { localStorage.setItem("tb-theme", t); } catch (e) { TB.fullNotice(e); }
     C.paintTheme();
   };
-  TB.setSkin = function (k) {
-    if (C.skins.indexOf(k) < 0) k = "classic";
-    if (k === "classic") root.removeAttribute("data-skin"); else { C.skinCss(k); root.setAttribute("data-skin", k); }
-    C.mem(k);
-    try {
-      if (k === "classic") localStorage.removeItem("tb-skin"); else localStorage.setItem("tb-skin", k);
-    } catch (e) { TB.fullNotice(e); }
-    C.paintSkin();
-  };
   // One small, non-blocking notice (used when the browser refuses to save).
   TB.notice = function (msg) {
     if (document.getElementById("tb-notice") || !document.body) return;
     var n = document.createElement("div");
     n.id = "tb-notice"; n.setAttribute("role", "status");
-    n.style.cssText = "position:fixed;left:12px;bottom:12px;max-width:min(92vw,360px);z-index:60;padding:8px 12px;font-size:.85rem;line-height:1.4;background:var(--face);color:var(--ink);border:1px solid var(--rule);border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)";
+    n.style.cssText = "position:fixed;left:12px;bottom:12px;max-width:min(92vw,360px);z-index:60;padding:8px 12px;font-size:.85rem;line-height:1.4;background:var(--face);color:var(--ink);border:1px solid var(--rule);border-radius:var(--r);box-shadow:0 2px 8px rgba(0,0,0,.2)";
     n.textContent = msg + " ";
     var b = document.createElement("button");
     b.type = "button"; b.textContent = "Dismiss"; b.style.cssText = "margin-left:6px;font:inherit;cursor:pointer;background:none;border:0;color:inherit;text-decoration:underline";
@@ -38,7 +29,7 @@
   // ---- Share card (site.js keeps TB.card(o), CARD.sizes, CARD.regimeName, CARD.text and CARD.saving): drawing it,
   // the preview with its buttons, and the dialog. Drawn in the site's light colours whatever theme is on.
   var CARD = TB.card;
-  var CK = { bg: "#E4E6E9", face: "#F4F5F6", ink: "#000000", muted: "#585D65", rule: "#C3C8CE", acc: "#FF4A00", accText: "#C93A00", green: "#0B7A3E" };
+  var CK = { bg: "#F5F0E6", face: "#FFFFFF", ink: "#17130F", muted: "#5C544A", rule: "#6F675C", acc: "#A93B00", accText: "#A93B00", green: "#0B6638" };
   var FONT = "Barlow, Arial, system-ui, sans-serif";
   function cardWrap(ctx, text, max, maxLines) {
     var words = String(text).split(/\s+/), out = [], cur = "";
@@ -192,10 +183,6 @@
     return api;
   };
   TB._xready({
-    // the look picker's radios (header menu and the dashboard's list) show the look in use
-    tick: function (k) {
-      document.querySelectorAll('input[name^="tb-look"]').forEach(function (r) { r.checked = r.value === k; });
-    },
     offlineNote: function () {
       var f = document.querySelector("footer .tb-priv");
       if (!f || document.getElementById("tb-offline")) return;

@@ -4,7 +4,7 @@
 //      works once there is a result; at print time the date printed, the result and the "Information, not advice"
 //      footer show, on white with dark text, with the header hidden; the inputs list shows on the three calculators.
 //      The family loan note prints the note itself in place of the form (its own print CSS), so there the note must
-//      show and hold the names and the amount instead. Classic light and editorial dark (the accent panel).
+//      show and hold the names and the amount instead. Light and dark.
 //   2. Odd input together in several fields (tests/input_fuzz.js changes one field at a time): a fixed list of
 //      regression cases, then seeded random mixes of odd values, dates, selects, ticks and segmented buttons. The
 //      result panel must show no NaN, Infinity, undefined, "₹-", "−₹0" or "e+" (the CHECKS of tests/input_fuzz.js),
@@ -84,7 +84,7 @@ function mix([seed, NUMS, DATES]) {   // in the page: set a seeded random mix of
   };
 
   // 1. print
-  for (const [skin, scheme] of [["classic", "light"], ["editorial", "dark"]]) {
+  for (const [skin, scheme] of [["classic", "light"], ["classic", "dark"]]) {
     const ctx = await browser.newContext({ serviceWorkers: "block", colorScheme: scheme });
     await ctx.addInitScript((k) => { try { localStorage.clear(); if (k !== "classic") localStorage.setItem("tb-skin", k); } catch (e) {} }, skin);
     for (const [slug, fill, list, shows] of PRINT) {

@@ -370,7 +370,7 @@
     if (!form) return;
     var slug = form.getAttribute("data-tool"), key = "tb-t-" + slug;
     var nl = $("tnoload"); if (nl) nl.remove();   // the script started, so the "didn't load" note is not needed
-    var emptyText = ($("tv") || {}).innerHTML || "";
+    var emptyText = ($("tv") || {}).innerHTML || "", emptyEn = ($("tv") || {}).textContent || "";
     var ctx = { slug: slug, form: form, last: null, v: null, update: function () { run(); } };
     TB.calc[slug] = cfg.calc;
     // cfg.followYear: the tool's own "year" select follows the header year picker (a shared link keeps its year).
@@ -410,6 +410,14 @@
       var vEl = $("tv"), sub = $("tsub"), on = !r.empty;
       if (vEl) vEl.innerHTML = on ? r.verdict || "" : emptyText;
       if (sub) sub.innerHTML = on ? r.sub || "" : r.emptySub || "";
+      // With no answer the card is one short line (site.css hides the buttons and the small print by data-empty): what to
+      // enter, when the tool says it ("sub" hides the general headline), or the headline alone when the two are the same.
+      var card = $("tout");
+      if (card) {
+        if (on) card.removeAttribute("data-empty");
+        else card.setAttribute("data-empty", !r.emptySub ? "" : T.strip(r.emptySub) === T.strip(emptyEn) ? "one" :
+          /^(Enter|Add|Choose|Pick|Fill|Type|Tick|Select|Open|Search|Paste|Put|Start|Answer|Say|Give)\b/.test(T.strip(r.emptySub)) ? "sub" : "");
+      }
       var slot = function (id, show, html) { var el = $(id); if (!el) return; el.hidden = !show; if (show) el.innerHTML = html; };
       slot("tcmp", on && r.cmp, on && r.cmp ? r.cmp.map(function (b) {
         return '<div class="' + (b.win ? "win" : "") + '"><small>' + b.label + "</small><b>" + T.val(b.value) + "</b>" +

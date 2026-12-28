@@ -12,7 +12,7 @@
 //     ring 3:1 or better against its background (2.4.3, 2.4.7, 1.4.11). The Tab budget is the number of stops plus
 //     3 per date field (day, month, year) plus a little slack.
 //   - text contrast 4.5:1 (3:1 large) in the classic light look, and in a second look that rotates page by page over
-//     calm, editorial, soft and classic, light and dark, so every look is covered across the pages (1.4.3)
+//     classic (the only look), light and dark, so both modes are covered across the pages (1.4.3)
 //   - reduced motion (the second look's context asks for it): no transition or animation time, no smooth scrolling
 //   - every visible <img> has an alt attribute; every visible <svg> is aria-hidden / role=presentation, or role=img with
 //     a name (aria-label, aria-labelledby or <title>) (1.1.1)
@@ -29,13 +29,11 @@ const { probe, ring } = require("./a11y_new");
 
 const SITE = path.resolve(__dirname, "../..");
 const PAR = 6;
-// Known site-wide problems, in files this test's owner does not edit (static/skins/*.css). They are printed as KNOWN and
-// do not fail the run; A11Y_STRICT=1 makes them fail. Remove an entry once its fix is in. (None now: the editorial
-// dark result plate and the calm dark band were fixed in editorial.css and calm.css.)
+// Known site-wide problems, in files this test's owner does not edit . They are printed as KNOWN and
+// do not fail the run; A11Y_STRICT=1 makes them fail. Remove an entry once its fix is in. (None now.)
 const KNOWN = [
 ];
-const SECOND = [["calm", "light"], ["editorial", "dark"], ["soft", "light"], ["classic", "dark"],
-                ["calm", "dark"], ["editorial", "light"], ["soft", "dark"]];
+const SECOND = [["classic", "dark"], ["classic", "light"]];
 
 function pages() {
   const tools = JSON.parse(fs.readFileSync(path.join(SITE, "tools.json"), "utf8")).tools;
@@ -281,7 +279,7 @@ const rat = (a, b) => { const x = lumv(a), y = lumv(b); return (Math.max(x, y) +
     // 2. the second look, with reduced motion: contrast, focus rings, motion
     {
       const [skin, scheme] = SECOND[order.get(rel) % SECOND.length];
-      looksSeen.add(skin);
+      looksSeen.add(scheme);
       const ctx = await skinCtx(R, skin, scheme, { reducedMotion: "reduce" });
       const tag = name + " " + skin + "/" + scheme + " reduced-motion";
       const { page, errs } = await open(ctx, p);
@@ -325,7 +323,7 @@ const rat = (a, b) => { const x = lumv(a), y = lumv(b); return (Math.max(x, y) +
       });
     }
   }));
-  if (!filters.length) ok(looksSeen.size === 4, "second looks covered: " + [...looksSeen].join(", "), "");
+  if (!filters.length) ok(looksSeen.size === 2, "second modes covered: " + [...looksSeen].join(", "), "");
 
   await browser.close().catch(() => {}); srv.close();
   const secs = Math.round((Date.now() - t0) / 1000);

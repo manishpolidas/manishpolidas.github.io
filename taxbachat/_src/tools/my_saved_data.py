@@ -11,7 +11,7 @@ import re
 VERIFIED = "2026-12-27"
 CSS = (".msd-bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}"
        ".msd-t{width:100%;border-collapse:collapse;font-size:.92rem}"
-       ".msd-t th,.msd-t td{border-bottom:1px solid var(--rule,#ccc);padding:.3rem .4rem;text-align:start;vertical-align:top}"
+       ".msd-t th,.msd-t td{border-bottom:1px solid var(--rule);padding:.3rem .4rem;text-align:start;vertical-align:top}"
        ".msd-t td.msd-n{text-align:end;white-space:nowrap}.msd-k{font-family:monospace;font-size:.82rem;overflow-wrap:anywhere}")
 
 

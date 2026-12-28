@@ -4399,7 +4399,7 @@ CSS = """
 .ask-voice p{margin:0 0 8px}
 .ask-voice .btn{margin-right:8px}
 .ask-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none;min-height:700px}
-.ask-chip{min-height:40px;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--face);color:var(--ink);font-size:14.5px;line-height:1.25;cursor:pointer;text-align:left}
+.ask-chip{min-height:40px;padding:6px 12px;border:1px solid var(--rule);border-radius:var(--r);background:var(--face);color:var(--ink);font-size:14.5px;line-height:1.25;cursor:pointer;text-align:left}
 .ask-chip:hover,.ask-chip:focus-visible{border-color:var(--ink)}
 .ask-log{margin-top:24px;display:grid;gap:22px}
 .ask-turn{display:grid;gap:10px}

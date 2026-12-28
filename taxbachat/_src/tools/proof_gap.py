@@ -41,7 +41,7 @@ ITEMS = [
 ]
 
 CSS = (".pg-t{width:100%;border-collapse:collapse;font-size:.92em}.pg-t td,.pg-t th{padding:4px 6px;border-bottom:1px solid "
-       "var(--line,#ddd);text-align:start;vertical-align:top}.pg-t td.n{text-align:end;white-space:nowrap}.pg-w{overflow-x:auto}"
+       "var(--line);text-align:start;vertical-align:top}.pg-t td.n{text-align:end;white-space:nowrap}.pg-w{overflow-x:auto}"
        ".pg-l{margin:6px 0 0;padding-inline-start:20px}.pg-l li{margin:.35em 0}"
        # round-98: tick boxes as chips; the two amounts of an item side by side
        ".pg-q{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.pg-q label{display:flex;align-items:center;gap:7px;min-height:44px;"

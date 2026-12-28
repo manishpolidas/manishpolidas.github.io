@@ -130,6 +130,7 @@
     $("#verdict").innerHTML = !r.income ? "Enter your salary to compare."
       : win ? "The <em>" + win + " regime</em> saves you " + TB.inr(diff, true) + " a year."
       : "Both regimes cost the same.";
+    $("#verdict").parentNode.toggleAttribute("data-empty", !r.income);   // no answer yet: no buttons or small print (site.css)
     $("#sub").textContent = !r.income ? "" : "That is " + TB.inr(Math.round(diff / 12), true) + " a month of TDS. Tax year " + TB.year() + ", including 4% cess" +
       (r.income > 5e6 ? " and surcharge" : "") + ".";
     var max = Math.max(r.oldTax, r.newTax, 1);
@@ -161,9 +162,8 @@
       wrap.className = "acts2";
       wrap.innerHTML = '<button type="button" class="btn ghost" id="egcard">Make a share card</button> <button type="button" class="btn ghost" id="egcopy">Copy result</button>' +
         ' <button type="button" class="btn ghost" id="egwa">Share on WhatsApp</button>';
-      // Round 62: the actions go after "How we worked it out" (headline, figures, working, then what to do), as on
-      // the tools.js calculators.
-      var at = $("#cworkw") || $("#hint");
+      // The actions go straight under the headline, as on the tools.js calculators.
+      var at = $("#sub");
       at.parentNode.insertBefore(wrap, at.nextSibling);
       cardBtn = $("#egcard");
       cardBtn.addEventListener("click", function () {

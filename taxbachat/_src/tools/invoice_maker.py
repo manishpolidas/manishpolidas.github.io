@@ -31,10 +31,10 @@ TDS_LABEL = {"prof": "Professional fees (section 393(1) item 6(iii))",
 ACT = ("Income-tax Act, 2025: section 37(2)(g), Gazette page 64; section 393(1) Table items 6(i) to 6(iii) as on the "
        "TDS rate finder (e-Gazette)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf")
 
-CSS = (".im-doc{border:1px solid #ccc;border-radius:8px;padding:14px 16px}.im-doc h3{margin:0 0 8px}"
+CSS = (".im-doc{border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px}.im-doc h3{margin:0 0 8px}"
        ".im-pp{display:flex;gap:16px;flex-wrap:wrap}.im-pp>div{flex:1 1 220px}.im-pp p{margin:2px 0;white-space:pre-line}"
        ".im-doc table{width:100%;border-collapse:collapse;margin:10px 0}"
-       ".im-doc th,.im-doc td{text-align:start;padding:5px 8px;border-block-end:1px solid #ddd}"
+       ".im-doc th,.im-doc td{text-align:start;padding:5px 8px;border-block-end:1px solid var(--hair)}"
        ".im-doc td.im-n,.im-doc th.im-n{text-align:end}.im-l{margin:6px 0;padding-inline-start:22px}.im-l li{margin:5px 0}"
        ".im-clr{margin:4px 0 0}@media print{.im-doc{border:0;padding:0}.im-doc tr{break-inside:avoid}}")
 

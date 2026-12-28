@@ -13,7 +13,7 @@ CSS = (
     ".vo-ring{display:block;max-width:100%;height:auto}"
     ".vo-lg{list-style:none;margin:0;padding:0;font-size:14px;flex:1;min-width:220px}"
     ".vo-lg li{display:flex;align-items:center;gap:8px;padding:3px 0;flex-wrap:wrap}"
-    ".vo-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}"
+    ".vo-lg i{display:inline-block;width:12px;height:12px;border-radius:var(--r);flex:none}"
     ".vo-lg span{color:var(--muted)}"
     ".vo-bars{margin-top:8px}"
     "#evb_e[hidden],#evb_p[hidden],#evb_d[hidden],#evb_c[hidden]{display:none}"

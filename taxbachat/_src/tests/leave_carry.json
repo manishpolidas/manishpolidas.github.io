@@ -1,0 +1,24 @@
+{
+ "page": "leave-carry-forward-checker/",
+ "fn": "leave-carry-forward-checker",
+ "tol": 0.011,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true}},
+  {"name": "Page example: 38 days, 30 carry, 8 in cash at 1,000; the firm allows 10, so 20 short", "in": {"place": "ten", "job": "w", "bal": 38, "cap": 10, "pay": 1000}, "expect": {"n.state": "law", "n.keep": 30, "n.cash": 8, "n.value": 8000, "n.gap": 20}},
+  {"name": "Exactly 30: all carry", "in": {"place": "ten", "job": "w", "bal": 30}, "expect": {"n.keep": 30, "n.cash": 0, "n.gap": 0}},
+  {"name": "30.5: half a day in cash", "in": {"place": "ten", "job": "w", "bal": 30.5, "pay": 1000}, "expect": {"n.keep": 30, "n.cash": 0.5, "n.value": 500}},
+  {"name": "50 days, 15 refused: 35 others, 30 + 15 = 45 carry, 5 in cash", "in": {"place": "ten", "job": "w", "bal": 50, "ref": 15}, "expect": {"n.keep": 45, "n.cash": 5}},
+  {"name": "All 40 refused: all carry", "in": {"place": "ten", "job": "w", "bal": 40, "ref": 40}, "expect": {"n.keep": 40, "n.cash": 0}},
+  {"name": "Firm says all lapse: cap 0, 12 days", "in": {"place": "ten", "job": "w", "bal": 12, "cap": 0}, "expect": {"n.keep": 12, "n.gap": 12}},
+  {"name": "Firm allows 45, more than the law", "in": {"place": "ten", "job": "w", "bal": 40, "cap": 45}, "expect": {"n.keep": 30, "n.gap": 0, "notes.0": "~more than the law"}},
+  {"name": "179 days worked: no leave yet this year", "in": {"place": "ten", "job": "w", "bal": 5, "worked": 179}, "expect": {"rows.2.1": "~Nothing yet"}},
+  {"name": "180 days worked: 180/20 = 9", "in": {"place": "ten", "job": "w", "bal": 9, "worked": 180}, "expect": {"rows.2.1": "About 9 days"}},
+  {"name": "Manager: policy decides, 38 - 10 = 28 may lapse", "in": {"bal": 38, "place": "ten", "job": "m", "cap": 10, "pay": 1000}, "expect": {"n.state": "policy", "n.why": "mgr", "n.keep": 10, "n.lapse": 28, "n.value": 28000}},
+  {"name": "Supervisor up to 18,000 is covered", "in": {"bal": 20, "place": "ten", "job": "s"}, "expect": {"n.state": "law"}},
+  {"name": "Supervisor above 18,000 is not", "in": {"bal": 20, "place": "ten", "job": "s2"}, "expect": {"n.state": "policy", "n.why": "sup"}},
+  {"name": "Fewer than 10 workers", "in": {"bal": 20, "place": "few", "job": "w"}, "expect": {"n.state": "policy", "n.why": "few"}},
+  {"name": "Government office", "in": {"bal": 20, "place": "gov", "job": "w"}, "expect": {"n.state": "policy", "n.why": "gov"}},
+  {"name": "Not sure of the job", "in": {"bal": 38, "place": "ten", "job": "dk"}, "expect": {"n.state": "maybe", "n.keep": 30, "verdict": "~If the law covers you"}},
+  {"name": "More refused than unused", "in": {"place": "ten", "job": "w", "bal": 10, "ref": 11}, "expect": {"empty": true}}
+ ]
+}

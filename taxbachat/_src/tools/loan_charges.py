@@ -106,6 +106,7 @@ def tools(ui):
         next=[("bank-complaint-escalation", "The bank will not fix it? Your next step", "en"),
               ("vehicle-loan-prepayment-calculator", "See what paying early saves on a vehicle loan"),
               ("home-loan-prepayment-calculator", "See what paying early saves on a home loan"),
+              ("home-loan-balance-transfer-calculator", "Moving a home loan? See if it saves after costs", "en"),  # round-114
               (SLUG_PEN, "Charged a penalty for a late EMI? Check it", "en"),
               ("loan-rate-reset-checker", "Rate changed but the EMI is the same? Check the months left", "en"),  # round-93
               ("digital-loan-app-checker", "Loan from an app? Cancel it in the cooling-off time, or check it", "en"),  # round-93

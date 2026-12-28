@@ -17,7 +17,7 @@ a{color:inherit}button,select,input,textarea{font:inherit;color:inherit}[hidden]
 .plate :focus-visible,.prose :focus-visible,.sheet :focus-visible,.mp :focus-visible,.hres :focus-visible{outline-color:var(--focus)}
 .run :focus-visible,.dock :focus-visible{outline-color:#fff}
 .skip{position:absolute;inset-inline-start:8px;top:-70px;z-index:100;padding:10px 16px;background:var(--sun);color:var(--navy);border-radius:var(--br)}.skip:focus{top:8px}
-main:focus{outline:0}.gone{display:none}
+main{overflow-x:clip}main:focus{outline:0}.gone{display:none}
 /* Paper */
 .plate,.prose,.sheet,.mp,.hres,.grid li{color:var(--ink)}
 .plate,.prose{background:var(--face);border-radius:var(--r);box-shadow:5px 7px 0 var(--sh)}

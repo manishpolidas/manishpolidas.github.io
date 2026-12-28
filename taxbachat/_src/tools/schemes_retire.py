@@ -494,7 +494,7 @@ def _nps(ui):
                 "<b>The annuity</b> you buy isn’t taxed when you buy it, but the pension it pays is taxed every year "
                 "as income.",
                 "<b>Partial withdrawals</b> of up to 25% of your own contributions, for reasons such as a child’s "
-                "education or marriage, a first home or illness, are tax-free (section 10(12B) of the old Act; now Schedule III).",
+                "education or marriage, a first home or illness, are tax-free for employees (section 10(12B) of the old Act; now Schedule III). For the self-employed the Act does not clearly say so.",
             ])),
             ("A worked example", ui.steps([
                 ("₹50,000 a year from you, ₹1,00,000 from your employer", "Over 30 years, rising 5% a year, that is "

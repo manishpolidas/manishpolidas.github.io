@@ -160,7 +160,8 @@ def _hra(ui):
                  "because the home you own is in another city or still being built. Work out the loan with the "
                  + ui.tool("home-loan-tax-calculator", "home loan tax calculator") + "."),
                 ("Does it matter where my office is?", "The city is where the rented home is. If you rent in Gurugram "
-                 "and work in Delhi, the 40% limit applies."),
+                 "and work in Delhi, the 40% limit applies. Rule 279 also mentions where you are employed, so if home and office are in different cities, "
+                 "check with your payroll team."),
                 ("What if I moved city in the middle of the year?", "Choose “It changed, or I moved” and add a period "
                  "for each city. Each is worked out with its own rent, city and pay."),
                 ("Is HRA taxed if I don’t pay rent?", "Yes, all of it, in both regimes."),

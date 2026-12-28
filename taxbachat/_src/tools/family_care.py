@@ -74,7 +74,7 @@ def _health(ui):
                  "medical-bills-of-an-uninsured-senior", "employer-group-health-insurance", "choose-the-cheaper-regime"],
         sections=[
             ("How it works", ui.steps([
-                ("Two separate limits", "One limit covers you, your spouse and your children: ₹25,000, or ₹50,000 if you or your "
+                ("Two separate limits", "One limit covers you, your spouse and your dependent children: ₹25,000, or ₹50,000 if you or your "
                  "spouse is 60 or older. A second limit covers your parents: ₹25,000, or ₹50,000 if either parent is 60 or older. "
                  "The two add up to ₹1 lakh at most."),
                 ("Premiums count if not paid in cash", "Pay by card, UPI, net banking or cheque from your own account. Cash premiums get nothing."),
@@ -105,7 +105,7 @@ def _health(ui):
                 "Claiming bills for a parent who has a health policy: bills are for uninsured seniors only.",
             ])),
             ("Questions", ui.faq([
-                ("Is the limit per person?", "No. It is one limit for you, your spouse and your children together, and one for your "
+                ("Is the limit per person?", "No. It is one limit for you, your spouse and your dependent children together, and one for your "
                  "parents together."),
                 ("Can I claim 80D in the new regime?", "No. The new regime allows almost no deductions. Compare the two with the "
                  + ui.tool("old-vs-new", "old vs new regime calculator") + " before you choose."),
@@ -168,7 +168,7 @@ def _edu(ui):
                 "Loans from relatives or friends, or from your employer, don’t qualify.",
                 "Higher education means any course after Class 12 and covers study in India or abroad.",
                 "Keep the lender’s interest certificate each year, which splits the year’s EMIs into interest and principal.",
-                "If you refinance with another bank or institution, the interest on the new loan still counts if it replaced the original loan.",
+                "If you refinance with another bank or institution, the Act does not say if interest on the new loan still counts. Keep both sanction letters, and ask a tax adviser before you claim it.",
                 "The person who took the loan claims it: a parent who borrowed for a child claims, not the child.",
             ])),
             ("Common mistakes", ui.bullets([

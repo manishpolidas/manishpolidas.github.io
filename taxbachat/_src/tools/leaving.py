@@ -400,7 +400,7 @@ def tools(ui):
                 ("Tax this year with and without the arrears", "The difference is the extra tax the arrears cost you in 2026-27, taxed at today’s higher slab."),
                 ("Tax in each earlier year with and without its share", "Add each year’s share of arrears to that year’s income and see how much extra tax it would have caused then."),
                 ("Relief = tax this year on the arrears − the extra tax in the earlier years", "If the result is zero or negative, there is no relief."),
-                ("Claim it", "File Form 39 on the e-filing portal before you file your return, then claim the relief in the return. Form 39 replaced Form 10E for 2026-27; for earlier years’ claims the old Form 10E applies. The Income-tax Department’s own FAQs say no separate due date is set in the Act for Form 39; file it before the return."),
+                ("Claim it", "File Form 39 on the e-filing portal before you file your return, then claim the relief in the return. Form 39 replaced Form 10E for 2026-27; for earlier years’ claims the old Form 10E applies. Rule 73(3) says to file it on or before the due date of your return, so do not leave it for a late return."),
             ])),
             ("What counts", ui.bullets([
                 "Salary or family pension paid in arrears, or in advance, plus some lump sums: gratuity, retrenchment compensation, commuted pension.",

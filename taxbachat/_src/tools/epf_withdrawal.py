@@ -83,7 +83,7 @@ def tools(ui):
                  "share is taxed only to the extent you claimed 80C on it; interest on your own share is taxed as other income. "
                  "This split is not confirmed here: check with a CA."),
                 ("TDS", f"The EPFO cuts TDS of {row['rate']:.0%} on the whole payout when it is ₹{row['thr']:,} or more (section 392(7)), and "
-                 f"{row['np']:.0%} if your PAN is not on record. Form 121 (earlier 15G or 15H) stops it if your tax for the year is nil."),
+                 f"{row['np']:.0%} if your PAN is not on record. Form 121 (earlier 15G or 15H) stops it if your tax for the year is nil and, if you are under 60, this and your other payments that Form 121 covers are together within your basic exemption limit (section 393(6))."),
             ])),
             ("What to check", ui.bullets([
                 "Moving your PF to a new employer's account is a transfer, not a withdrawal: no tax and no TDS.",

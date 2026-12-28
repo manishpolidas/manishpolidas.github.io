@@ -273,7 +273,7 @@ def _gift(ui):
                 "Section 92(5)(g) of the Income-tax Act, 2025 lists them (old section 56(2)(x))."])),
             ("Inheritance and sale", ui.bullets([
                 "India has no inheritance tax or estate duty. What you inherit is not taxed when you receive it.",
-                "When you sell what you inherited or were gifted, capital gains tax applies. The cost is what the previous owner paid, and the time they held it counts toward long term; there is no indexation for assets sold after 23 July 2024.",
+                "When you sell what you inherited or were gifted, capital gains tax applies. For a tax-free gift or an inheritance, the cost is what the previous owner paid, and the time they held it counts toward long term. If the gift was taxed when you got it, your cost is the value that was taxed (section 73). There is no indexation, with one exception: a resident who sells land or a building acquired before 23 July 2024 pays the lower of 12.5% without it and 20% with it (section 197(3)).",
                 "What the property earns after you receive it, such as rent or interest, is taxed as your income. Check the rules for your case with a chartered accountant."])),
             ("Clubbing on gifts you give", ui.bullets([
                 "Income from money you give your spouse is taxed as yours (section 99(1)(a)(ii)); so is income on a gift to your son’s wife (99(1)(b)). Gifts to a minor child are clubbed under 99(1)(c).",
@@ -281,7 +281,7 @@ def _gift(ui):
                 "Income earned on that income, on its own, is taxed in the receiver’s hands."])),
             ("Non-residents", ui.bullets([
                 "A non-resident is taxed in India on income received in India or arising in India (section 5(2)).",
-                "A gift from a relative is exempt for anyone. A taxable gift from a non-relative is added to a non-resident’s income only if it is received in India or relates to property in India. If you’re unsure where it falls, ask a chartered accountant. A non-resident gets no rebate."])),
+                "A gift from a relative is exempt for anyone. A taxable gift from a non-relative is added to a non-resident’s income if it is received in India, relates to property in India, or is paid by a person resident in India, even when it reaches you abroad (section 9(8)). A tax treaty may change this. If you’re unsure where it falls, ask a chartered accountant. A non-resident gets no rebate."])),
             ("Common mistakes", ui.bullets([
                 "Thinking only the amount above ₹50,000 is taxed. Once the total passes ₹50,000, all of it is.",
                 "Taking a gift in cash of ₹2 lakh or more. It can draw a penalty even when exempt.",

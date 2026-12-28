@@ -68,7 +68,7 @@ def tools(ui):
         + ui.fs("The sale",
                 date("sdate", "Date of the sale", "Of the sale deed, in tax year " + C.TAX_YEAR)
                 + fld("sprice", "Sale price", "What the deed says the buyer pays", "90,00,000")
-                + fld("stamp", "Stamp duty value", "The circle or ready reckoner rate on the sale date. Blank if the same as the price")
+                + fld("stamp", "Stamp duty value", "The circle or ready reckoner rate on the sale date, or on the agreement date if some of the price came by bank or online on or before it. Blank if the same as the price")
                 + fld("loan", "Home loan to close", "What the bank needs to close the loan and release the papers. Blank if none")
                 + fld("brok", "Brokerage", "The broker’s fee on the sale")
                 + fld("ocost", "Other costs of selling", "Legal fees and other costs of the transfer. Not repairs before the sale"))

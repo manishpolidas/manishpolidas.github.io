@@ -74,7 +74,8 @@ def tools(ui):
               ("let-out-coowner-rent-splitter", "Own it jointly? What each owner reports", "en"),
               ("rental-income-tax-calculator", "Tax on the year’s rent in both regimes"),
               ("rent-agreement-draft-maker", "New tenant? Draft a rent agreement", "en"),  # round-86 rent-agreement-draft-maker
-              ("multiple-properties-tax-calculator", "Own more homes? Pick the two to treat as self-occupied")],
+              ("multiple-properties-tax-calculator", "Own more homes? Pick the two to treat as self-occupied"),
+              ("tenant-reported-rent-check", "Rent in the AIS does not match what you got?", "en")],  # round-101
         assume=f"Tax year {ui.TAX_YEAR}, one property, owned by you alone and not held as business stock. The rent it could "
                "fetch is your figure: municipal value and rent-control limits are not checked. Property tax is counted only up to the annual value.",
         sections=[

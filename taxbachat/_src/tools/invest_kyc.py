@@ -71,7 +71,8 @@ def tools(ui):
               ("name-mismatch-checker", "Name differs on PAN and Aadhaar? What to correct", "en"),
               ("investment-complaint-route", "Fund or broker not replying? Go to SEBI", "en"),
               ("kyc-update-due-checker", "Bank asking for KYC? That is a different one", "en"),
-              ("tax-message-scam-checker", "Got a KYC message with a link? Check it first", "en")],
+              ("tax-message-scam-checker", "Got a KYC message with a link? Check it first", "en"),
+              ("basic-demat-charge-checker", "Small demat account? The yearly charge may be zero", "en")],  # round-101
         assume="Uses your answers as true, and SEBI’s rules for people. Only your fund, broker or the KRA can tell you which detail failed.",
         small="Information, not advice. Not connected with SEBI, any KRA, fund or broker. Nothing here says whether to buy, keep or sell anything.",
         sections=[

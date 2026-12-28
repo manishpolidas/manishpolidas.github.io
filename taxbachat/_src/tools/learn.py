@@ -542,7 +542,7 @@ DIARY = [
 
     # ---- August 2026 ----
     ("2026-08-16", "due", ["sal", "inv", "nri"], "FAST-DS 2026 opens for foreign assets you did not report",
-     "A one-time window for small taxpayers who did not report foreign income or assets. Its last day is 31 December 2026. Read the FAQs for who can use it and what it costs.",
+     "A one-time window for small taxpayers who did not report foreign income or assets. It runs to 31 December 2026. Read the FAQs for who can use it and what it costs.",
      p("changes", "What changed in the law"), FASTDS),
     ("2026-08-31", "due", ["biz"], "Last day to file for 2025-26 (business or profession, no audit)",
      "The Finance Act, 2026 made 31 August the date for ITR-3 and ITR-4 filers who need no audit, and for partners in such firms.",

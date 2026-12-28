@@ -400,6 +400,15 @@ def who_sentence(b):
     return s[0].upper() + s[1:] + "."
 
 
+def answer_html(b):
+    """answer() on the guide page: for a 2026 date (15 or 31 December) "is" turns to "was" the day after, India time."""
+    t, D = answer(b), C.DEADLINES.get(b["dl"])
+    now = f"the deadline is {D['long']}" if D else ""
+    if b["dl"] not in ("dec15", "dec31") or now not in t:
+        return E(t)
+    return until_text(D["iso"], E(t), E(t.replace(now, f"the deadline was {D['long']}")))
+
+
 def answer(b):
     if b["ended"]:
         return "This break has ended. It is listed so you know it no longer works."
@@ -896,13 +905,14 @@ def states_for_break(slug):
     out = []
     for code, name in sorted(C.STATES.items(), key=lambda x: x[1]):
         st = S.get(code, {})
-        line = st.get("notes", {}).get(slug)
+        line, row = st.get("notes", {}).get(slug), None
         if slug == "hra-exemption" and line and (line.startswith("No city") or not re.search(r"\b(?:is|are) (?:a |one of the eight )?50% HRA cit", line)):
             line = None  # HRA: only the states with a 50% city; every other state uses the 40% limit
         if not line:
-            line = next((r["line"] for r in st.get("rows", []) if STATE_ROW_BREAK.get(r["kind"]) == slug), None)
-        if line:
-            out.append((code, name, line))
+            row = next((r for r in st.get("rows", []) if STATE_ROW_BREAK.get(r["kind"]) == slug), None)
+            line = row and row["line"]
+        if line:  # HTML: a row that ends on a day carries its own note from the day after
+            out.append((code, name, E(line) + (ended_note(row, "span") if row else "")))
     return out
 
 
@@ -917,7 +927,7 @@ def break_states_html(b):
     lead = {"hra-exemption": "The states with a city where the 50%-of-salary limit applies. Everywhere else the limit is 40%."
             }.get(b["slug"], f"The states and union territories with a note on {E(_lc(b['name']))}. Open one for its own rules.")
     if len(xs) <= 10:
-        lst = '<div class="hl">' + "".join(f'<a href="{C.BASE}states/{state_slug(n)}/"><b>{E(n)}</b><i>{E(t)}</i></a>' for _, n, t in xs) + "</div>"
+        lst = '<div class="hl">' + "".join(f'<a href="{C.BASE}states/{state_slug(n)}/"><b>{E(n)}</b><i>{t}</i></a>' for _, n, t in xs) + "</div>"
     else:
         lst = "<p>" + ", ".join(f'<a href="{C.BASE}states/{state_slug(n)}/">{E(n)}</a>' for _, n, t in xs) + ".</p>"
     return (f'<section id="by-state"><h2>By state</h2><p>{lead}</p>{lst}'
@@ -1431,8 +1441,9 @@ def build_home():
     rail = [f'<button class="today" data-when=""><em>Today</em><b>{n_open}</b><span>open breaks</span></button>']
     for k, d in C.DEADLINES.items():
         days = f'<i data-days="{d["iso"]}"></i>' if d["iso"] and k != "itr" else ""
+        gone = f'<i data-from="{day_after(d["iso"])}" hidden>, passed</i>' if k in ("dec15", "dec31") else ""
         rail.append(f'<button data-when="{k}" aria-pressed="false"><em>{E(d["label"])}</em><b>{counts[k]}</b>'
-                    f'<span>{E(d["rail"])}{days}</span></button>')
+                    f'<span>{E(d["rail"])}{days}{gone}</span></button>')
 
     states = "".join(f'<option value="{c}">{E(n)}</option>' for c, n in sorted(C.STATES.items(), key=lambda x: x[1]))
     used_w = {w for b in OPEN for w in b["who"]}
@@ -2380,7 +2391,7 @@ def build_break(b):
     D = C.DEADLINES.get(b["dl"])
     if D and D["iso"] and not b["ended"]:
         ev = {"slug": b["slug"], "name": b["name"], "line": b["line"], "iso": D["iso"]}
-        keep.append(f'<button class="btn ghost small" data-ics-one="{E(jdump(ev))}" data-file="{b["slug"]}.ics">'
+        keep.append(f'<button class="btn ghost small" data-until="{D["iso"]}" hidden data-ics-one="{E(jdump(ev))}" data-file="{b["slug"]}.ics">'
                     f'Add {E(D["label"])} to my calendar</button>')
     wa = f"{b['name']}: {b['line']} {b['abs']}"
     keep.append(f'<button class="btn ghost small" data-wa="{E(wa)}">{WA}Share on WhatsApp</button>')
@@ -2389,7 +2400,7 @@ def build_break(b):
 
     body = (
         f'<main class="w"><article class="bp">{crumb((C.BASE + "topics/" + tslug + "/", tlabel), (None, b["name"]))}'
-        f'<h1>{nw(b["name"])}</h1><p class="lede">{E(b["lede"])}</p>{ended_note(b)}{year_end_note(b)}{advance_next() if b["slug"] == "advance-tax" else ""}{tocalc}<p class="answer">{E(answer(b))}</p>'
+        f'<h1>{nw(b["name"])}</h1><p class="lede">{E(b["lede"])}</p>{ended_note(b)}{year_end_note(b)}{advance_next() if b["slug"] == "advance-tax" else ""}{tocalc}<p class="answer">{answer_html(b)}</p>'
         f'<div class="flags">{"".join(flags)}</div>'
         f'<div class="plate datasheet">{dial(b)}{facts(b)}</div>{nx}'
         f'<div class="cols"><div><section id="how-to-do-it"><h2>How to do it</h2><ol class="steps">{steps}</ol>{calc_box(b)}{ask_box(b)}</section>'
@@ -2505,7 +2516,7 @@ def build_deadlines():
                      f'<b>{dl_passed(key)}</b></p>')
             ev = {"slug": "deadlines/" + D["slug"], "name": D["title"], "line": f"{len(items)} tax breaks to act on.",
                   "iso": D["iso"]}
-            cal = (f'<button class="btn ghost" data-ics-one="{E(jdump(ev))}" data-file="{D["slug"]}.ics">'
+            cal = (f'<button class="btn ghost" data-until="{D["iso"]}" hidden data-ics-one="{E(jdump(ev))}" data-file="{D["slug"]}.ics">'
                    f'Add {E(D["label"])} to my calendar</button>')
             n_ = len(items)
             lede = f"{n_} tax break{' needs' if n_ == 1 else 's need'} you to act by {D['long']}."

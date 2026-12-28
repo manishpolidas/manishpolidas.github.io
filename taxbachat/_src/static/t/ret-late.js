@@ -36,6 +36,7 @@
   }
   // ---- END round-94 F18
 
+  R.startOn(true);
   TB.tool({
     calc: function (v) {
       var r = R.late(v), o = owed(r, v);

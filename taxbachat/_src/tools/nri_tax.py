@@ -220,7 +220,7 @@ def _fa(ui, fld, seg, sel, chk):
                          [("ror", "Resident"), ("rnor", "RNOR"), ("nr", "NRI")],
                          "Only residents who are ordinarily resident fill Schedule FA. NRI means non-resident")
               + seg("cy", "The return you’re filling", [("2026", "2026-27"), ("2025", "2025-26")],
-                    "2026-27 is filed in 2027; the 2025-26 belated return is due by 31 December 2026")
+                    "2026-27 is filed in 2027; a 2025-26 return can be filed late up to 31 December 2026 and revised up to 31 March 2027")
               + chk("fv", "You’re a foreign citizen in India on a business, employment or student visa"))
         + '<div class="nrt-g">' + ui.rep("a", "Your foreign assets, accounts and income", row, label="Asset",
                                           add="Add another asset", most=40,
@@ -280,8 +280,8 @@ def _fa(ui, fld, seg, sel, chk):
                 "Accounts in India, including NRE and NRO accounts, aren’t foreign assets.",
             ])),
             ("The period is a calendar year", "<p>Schedule FA asks what you held at any time in the calendar year "
-             "ending 31 December, not in the April-to-March tax year. The 2025-26 return (belated return due by "
-             "31 December 2026) covers 1 January to 31 December 2025. The 2026-27 return should cover calendar 2026 "
+             "ending 31 December, not in the April-to-March tax year. The 2025-26 return (late up to "
+             "31 December 2026, revised up to 31 March 2027) covers 1 January to 31 December 2025. The 2026-27 return should cover calendar 2026 "
              "if its form follows the same pattern; the form isn’t out yet. An account you open in February 2027 goes "
              "in next year’s return; one you closed in June 2026 still goes in this one.</p>"),
             ("The tables", tables + "<p>Shares from RSUs and ESPPs go in A3, one row for each company. Many people "

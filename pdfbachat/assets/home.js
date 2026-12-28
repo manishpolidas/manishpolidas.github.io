@@ -25,7 +25,9 @@ function put(list, quiet) {
   if (held && !quiet) return use(held);
   draw(); if (innerWidth < 760) paper.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
 }
-const keepSay = el("p.small", { role: "status" }), keepBox = el("div.dk-keep", { hidden: true }, keepSay, el("button.lnk", { type: "button", onclick: () => { papers = []; draw(); $("#open").focus(); toast("The desk is clear."); later(() => store?.clear()); } }, "Clear the desk"));
+const keepSay = el("p.small", { role: "status" }), keepBox = el("div.dk-keep", { hidden: true }, keepSay, el("button.lnk", { type: "button", onclick: clear }, "Clear the desk"));
+/* Clearing deletes at once. Undo puts the papers back from this page's memory, so leaving the page leaves nothing behind. */
+function clear() { const l = papers; papers = []; draw(); $("#open").focus(); later(() => store?.clear()); toast("The desk is clear.", { label: "Undo", run: () => { for (const p of l) if (p.st === "kept") p.st = ""; papers = l.concat(papers); draw(); keep(); $("#papers input, #papers button")?.focus(); } }); }
 $("#fits").after(keepBox);
 function draw() {
   const n = papers.length; if (n === 1) papers[0].off = false;
@@ -37,8 +39,11 @@ function draw() {
     if (n < 2) return el("li", {}, p.pic, name, x);
     return el("li", {}, el("label.dk-use", {}, el("input", { type: "checkbox", checked: !p.off, "aria-label": "Use " + p.f.name, onchange: (e) => { p.off = !e.target.checked; state(); } }), p.pic, name), x);
   }));
+  // On a phone two papers show, so that the tools stay near.
+  $("#papers").classList.toggle("dk-all", all); if (n > 2) $("#papers").append(el("li.dk-more", {}, el("button.lnk", { type: "button", "aria-expanded": String(all), onclick: () => { all = !all; draw(); $("#papers .dk-more button").focus({ preventScroll: true }); } }, all ? "Show less" : `and ${n - 2} more`)));
   state();
 }
+let all = false;
 /** Everything that follows from which papers are out and ticked. */
 function state() {
   const ps = on(); try { sessionStorage["pb-off"] = JSON.stringify(papers.filter((p) => p.off).map((p) => p.key)); } catch {}
@@ -83,7 +88,7 @@ const quiet = (fn) => (line = line.then(fn).catch((e) => console.warn(e)));
 /* ---------- What a paper looks like, and what might help ---------- */
 /** Tools that fit the ticked papers: for PDFs only what was seen in the file, for the rest the tools made for them. */
 let fitKey = "";
-async function fits() {
+async function fits() { // of: the papers this tool would get
   const ps = on(), box = $("#fits"), pdf = ps.filter((p) => p.k === "pdf"), tip = [], add = (id, why, of) => of.length && tip.push({ id, why, of });
   const saw = (t) => ps.filter((p) => p.tips?.includes(t)), pages = (l) => l.some((p) => p.pages > 1);
   add("unlock-pdf", "Locked", saw("locked")); add("repair-pdf", "Did not open", saw("broken"));
@@ -92,14 +97,14 @@ async function fits() {
   add("rotate-pdf", sw.length ? "Sideways page" : "Upside-down page", sw.length ? sw.concat(up) : up);
   if (pdf.length && join.length > 1) add("merge-pdf", plural(join.length, "paper"), join);
   add("compress-pdf", big.length > 1 ? `${big.length} large files` : `Large file, ${Math.round((big[0]?.f.size || 0) / 1048576) + " MB"}`, big);
-  for (const p of ps) for (const id of FITS[p.k] || []) if (!tip.some((x) => x.id === id)) tip.push({ id });
+  for (const p of ps) for (const id of FITS[p.k] || []) if (!tip.some((x) => x.id === id)) tip.push({ id, of: ps.filter((q) => takes(id, q.k)) });
   const show = tip.slice(0, 4), key = JSON.stringify(show.map((x) => [x.id, x.why, x.of?.map((p) => p.key)])) + ps.length;
   if (key === fitKey) return; fitKey = key;
   if (!show.length) { box.hidden = true; return box.replaceChildren(); }
   const ts = await names().catch(() => []); if (key !== fitKey) return;
   box.hidden = false; box.replaceChildren(el("b", {}, show[0].why ? "These may help" : "Made for these"), ...show.map((x) => {
-    const n = ts.find((t) => t.id === x.id)?.name || x.id, a = el("a", { href: base + x.id + "/", "data-t": x.id, "data-n": n }, x.why ? el("span", {}, el("i.dk-why", {}, x.why + ": "), n, x.of.length < ps.length && el("small.dk-of", {}, x.of.length > 1 ? plural(x.of.length, "paper") : x.of[0].f.name)) : n);
-    if (x.of) a.only = x.of; return a;
+    const n = ts.find((t) => t.id === x.id)?.name || x.id, a = el("a", { href: base + x.id + "/", "data-t": x.id, "data-n": n }, el("span", {}, x.why && el("i.dk-why", {}, x.why + ": "), n, x.of.length < ps.length && el("small.dk-of", {}, x.of.length > 1 ? plural(x.of.length, x.of.every((p) => p.k === "pic") ? "picture" : "paper") : x.of[0].f.name)));
+    a.only = x.of; return a;
   }));
 }
 /** A small picture of the first page, and what can be said about it. Files of 40 MB and more are not opened. */

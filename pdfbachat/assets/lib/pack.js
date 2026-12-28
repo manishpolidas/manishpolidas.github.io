@@ -34,8 +34,8 @@ export function readLine(text) {
   if (!sizes.length && !/\d/.test(s) && /\b(name|document|paper)/i.test(s) && /\b(type|format)\b|\bsize\b|\blimit\b/i.test(s)) return null;
   const marks = [...sizes, ...types].map((m) => [m.index, m.index + m[0].length]);
   if (sizes.length) {
-    const all = sizes.map((m) => { const u = m[4].toLowerCase(), k = u[0] === "b" ? 1 : u[0] === "m" ? 1e6 : 1e3; return { n: +(/^\d,\d$/.test(m[3]) ? m[3].replace(",", ".") : m[3].replace(/,/g, "")) * k, mb: k === 1e6, low: m[1] && `${m[1]} ${UP(m[2] || m[4])}` }; }), top = all.reduce((a, b) => (b.n > a.n ? b : a)), low = top.low || (all.length > 1 && show(Math.min(...all.map((x) => x.n))));
-    if (top.n > 0) { row.unit = top.mb ? "MB" : "KB"; row.size = trim(top.n / (top.mb ? 1e6 : 1e3), 3); if (low) ask.push(`Only the largest size, ${row.size} ${row.unit}, is used. The other figure, ${low}, is not checked.`); }
+    const all = sizes.map((m) => { const u = m[4].toLowerCase(), k = u[0] === "b" ? 1 : u[0] === "m" ? 1e6 : 1e3; return { n: +(/^\d,\d$/.test(m[3]) ? m[3].replace(",", ".") : m[3].replace(/,/g, "")) * k, mb: k === 1e6, low: m[1] && `${m[1]} ${UP(m[2] || m[4])}`, least: m[1] ? +m[1].replace(/,/g, "") * { b: 1, k: 1e3, m: 1e6 }[(m[2] || m[4])[0].toLowerCase()] : 0 }; }), top = all.reduce((a, b) => (b.n > a.n ? b : a)), low = top.low || (all.length > 1 && show(Math.min(...all.map((x) => x.n))));
+    if (top.n > 0) { row.unit = top.mb ? "MB" : "KB"; row.size = trim(top.n / (top.mb ? 1e6 : 1e3), 3); if (low) { row.low = top.least || Math.min(...all.map((x) => x.n)); if (!(row.low > 0 && row.low < top.n)) row.low = 0; } }
   } else {
     const end = /(?:[,;|:]|\bmax(?:imum)?|\bupto|\bunder|(?:pdf|jpe?g|png))\s*(\d+(?:\.\d+)?)\s*$/i.exec(s);
     if (end) { const v = +end[1]; if (v > 0) { row.size = trim(v, 3); row.unit = v < 20 ? "MB" : "KB"; ask.push(`The size had no unit, so ${row.size} was read as ${row.unit}.`); } marks.push([s.length - end[0].length + end[0].search(/\d/), s.length]); }
@@ -125,7 +125,7 @@ async function fit(r, progress) {
   const most = cap(r), x = await (r.type === "pdf" ? makePdf : makePic)(r, most, progress), b = await bytesOf(x.blob);
   if (magic(b) !== r.type && !(r.type === "pdf" && x.same)) throw new UserError(`The file made was not a real ${UP(r.type)}, so it was not kept. This browser may not be able to write that type.`);
   if (most && b.length > most) throw new UserError(`Could not get under ${capText(r)}. The smallest that worked was ${show(b.length)}. ${x.fix}`);
-  return { ok: true, blob: x.blob, size: b.length, note: x.note };
+  return { ok: true, blob: x.blob, size: b.length, note: x.note, small: r.low * 1.024 > b.length };
 }
 
 /* ---------- Saved lists ---------- */
@@ -150,12 +150,12 @@ function mount(root) {
   const label = (r) => r.name.trim() || `line ${rows.indexOf(r) + 1}`;
   const fileName = (r) => `${String(rows.indexOf(r) + 1).padStart(2, "0")}-${clean(r.name) || clean(stem(r.files[0]?.name || "")) || "paper"}.${r.type}`;
   function add(v = {}) {
-    const r = { id: uid(), name: v.name || "", type: KINDS.includes(v.type) ? v.type : "pdf", size: String(v.size ?? ""), unit: v.unit === "MB" ? "MB" : "KB", ask: v.ask || [], files: [], page: "1", st: null, msg: "", opening: 0 };
+    const r = { id: uid(), name: v.name || "", type: KINDS.includes(v.type) ? v.type : "pdf", size: String(v.size ?? ""), unit: v.unit === "MB" ? "MB" : "KB", low: +v.low || 0, ask: v.ask || [], files: [], page: "1", st: null, msg: "", opening: 0 };
     const lab = (t, i, c = "") => { i.id = `pk-${r.id}-${t[0]}${t.length}`; return el("div.pk-f" + c, {}, el("label", { for: i.id }, t), i); }, changed = () => { r.st = null; paint(r); after(); };
     r.nameI = el("input", { type: "text", maxlength: "80", value: r.name, autocomplete: "off", placeholder: "Marksheet", oninput: () => { r.name = r.nameI.value; r.ask = r.ask.filter((x) => !/^No name/.test(x)); paint(r); after(); }, onpaste: (e) => { const t = e.clipboardData.getData("text/plain"); if (/\S[\r\n]+\s*\S/.test(t)) { e.preventDefault(); addText(t); } } });
     r.typeI = el("select", { onchange: () => { r.type = r.typeI.value; r.ask = []; changed(); } }, KINDS.map((k) => el("option", { value: k, selected: k === r.type }, UP(k))));
-    r.sizeI = el("input", { type: "text", inputmode: "decimal", value: r.size, autocomplete: "off", placeholder: "No limit", oninput: () => { const u = /^\s*([\d.,]+)\s*([km])b?\s*$/i.exec(r.sizeI.value); if (u) { r.unit = UP(u[2]) + "B"; r.unitI.value = r.unit; } r.size = u ? u[1] : r.sizeI.value; r.ask = []; changed(); }, onblur: () => { if (!Number.isNaN(figure(r.size))) r.sizeI.value = r.size; } });
-    r.unitI = el("select", { onchange: () => { r.unit = r.unitI.value; r.ask = []; changed(); } }, ["KB", "MB"].map((u) => el("option", { value: u, selected: u === r.unit }, u)));
+    r.sizeI = el("input", { type: "text", inputmode: "decimal", value: r.size, autocomplete: "off", placeholder: "No limit", oninput: () => { const u = /^\s*([\d.,]+)\s*([km])b?\s*$/i.exec(r.sizeI.value); if (u) { r.unit = UP(u[2]) + "B"; r.unitI.value = r.unit; } r.size = u ? u[1] : r.sizeI.value; r.low = 0; r.ask = []; changed(); }, onblur: () => { if (!Number.isNaN(figure(r.size))) r.sizeI.value = r.size; } });
+    r.unitI = el("select", { onchange: () => { r.unit = r.unitI.value; r.low = 0; r.ask = []; changed(); } }, ["KB", "MB"].map((u) => el("option", { value: u, selected: u === r.unit }, u)));
     r.pick = el("input.vh", { type: "file", accept: ACCEPT, multiple: true, tabindex: "-1", "aria-hidden": "true", onchange: () => { const fs = [...r.pick.files]; r.pick.value = ""; put(r, fs); } });
     r.addF = el("button.btn.small", { type: "button", onclick: () => r.pick.click() }); r.no = el("b.pk-n", {}); r.fl = el("ul.files"); r.pg = el("div.pk-f.pk-page", { hidden: true }); r.hint = el("p.small.pk-hint", { hidden: true }); r.out = el("div.pk-st", { hidden: true });
     r.del = el("button.ib", { type: "button", onclick: () => { const i = rows.indexOf(r); rows.splice(i, 1); r.li.remove(); if (!rows.length) add(); after(); (rows[Math.min(i, rows.length - 1)]?.nameI || addB).focus(); } }, "×");
@@ -170,7 +170,7 @@ function mount(root) {
     const i = rows.indexOf(r), n = r.files.length, same = r.name.trim() && rows.some((x) => x !== r && x.name.trim().toLowerCase() === r.name.trim().toLowerCase()), bad = Number.isNaN(figure(r.size));
     r.no.textContent = i + 1; r.li.setAttribute("aria-label", `Line ${i + 1}${r.name.trim() ? ", " + r.name.trim() : ""}`); r.del.setAttribute("aria-label", `Remove line ${i + 1}`);
     r.addF.textContent = r.opening ? "Opening…" : n ? "Add another file" : "Add a file"; r.addF.disabled = !!r.opening; r.addF.classList.toggle("ghost", !!n); r.addF.setAttribute("aria-label", `${r.addF.textContent} to ${label(r)}`);
-    const hints = [...r.ask, same && "Another line has this name too. The number in front keeps the two files apart."].filter(Boolean); r.hint.textContent = hints.join(" "); r.hint.hidden = !hints.length; r.sizeI.setAttribute("aria-invalid", String(bad));
+    const hints = [...r.ask, r.low && `The form's smallest size, ${show(r.low)}, is checked too.`, same && "Another line has this name too. The number in front keeps the two files apart."].filter(Boolean); r.hint.textContent = hints.join(" "); r.hint.hidden = !hints.length; r.sizeI.setAttribute("aria-invalid", String(bad));
     r.fl.replaceChildren(...r.files.map((f, k) => el("li", {}, el("span", {}, el("b", {}, f.name), el("i", {}, [show(f.file.size), (f.pdf || f.pages > 1) && plural(f.pages, "page"), f.password && "opened with its password"].filter(Boolean).join(" · "))), n > 1 && el("button.ib", { type: "button", disabled: !k, "aria-label": `Move ${f.name} up`, onclick: () => { r.files.splice(k - 1, 0, r.files.splice(k, 1)[0]); r.st = null; paint(r); after(); (r.fl.children[k - 1].querySelector(".ib:not(:disabled)") || r.addF).focus(); } }, "↑"), el("button.ib", { type: "button", "aria-label": `Remove ${f.name}`, onclick: () => { r.files.splice(k, 1); r.st = null; r.msg = ""; r.page = "1"; paint(r); after(); r.addF.focus(); } }, "×"))));
     const pages = r.type !== "pdf" && n === 1 ? r.files[0].pages || 1 : 1; r.pg.hidden = pages < 2;
     if (pages > 1 && r.pg.dataset.for !== r.files[0].id + r.type) {
@@ -181,7 +181,7 @@ function mount(root) {
     if (bad) kids.push(el("p.bad", {}, `“${r.sizeI.value.trim()}” is not a size. Type a number, like 300.`));
     if (msg) kids.push(el("p.bad", {}, msg));
     if (s?.work) kids.push(el("p", {}, "Working…"));
-    if (s?.ok) kids.push(el("p", {}, el("b.pk-ready", {}, `Ready, ${show(s.size)}`), cap(r) ? ` (limit ${capText(r)})` : " (no limit was typed)", el("small", {}, `${fileName(r)}. ${s.note}`)), el("p.acts", {}, el("button.btn.small", { type: "button", "aria-label": `Download ${fileName(r)}`, onclick: () => download(s.blob, fileName(r)) }, "Download"), el("button.btn.ghost.small", { type: "button", "aria-label": `Look at ${fileName(r)}`, onclick: () => { const u = URL.createObjectURL(s.blob); window.open(u, "_blank"); setTimeout(() => URL.revokeObjectURL(u), 6e5); } }, "Look at it")));
+    if (s?.ok) kids.push(el("p", {}, el("b.pk-ready", {}, `Ready, ${show(s.size)}`), cap(r) ? ` (limit ${capText(r)})` : " (no limit was typed)", el("small", {}, `${fileName(r)}. ${s.note}`)), ...[s.small && el("p.note", {}, `This file is smaller than the form's smallest size, ${show(r.low)}. `, r.type === "pdf" ? "Scan the paper again at a higher setting." : el("span", {}, "The ", el("a", { href: "../photo-fitter/" }, "Photo and signature fitter"), " can meet both sizes."))].filter(Boolean), el("p.acts", {}, el("button.btn.small", { type: "button", "aria-label": `Download ${fileName(r)}`, onclick: () => download(s.blob, fileName(r)) }, "Download"), el("button.btn.ghost.small", { type: "button", "aria-label": `Look at ${fileName(r)}`, onclick: () => { const u = URL.createObjectURL(s.blob); window.open(u, "_blank"); setTimeout(() => URL.revokeObjectURL(u), 6e5); } }, "Look at it")));
     r.out.replaceChildren(...kids); r.out.hidden = !kids.length;
   }
   const ready = () => rows.filter((r) => r.st?.ok), asked = () => rows.filter((r) => !blank(r));
@@ -250,7 +250,7 @@ function mount(root) {
   /* Saved lists */
   async function keep() {
     const i = el("input", { type: "text", id: "pk-as", maxlength: "40", value: listName, autocomplete: "off" }), n = await dialog("Save this list", el("div", {}, el("label", { for: "pk-as" }, "Name of the list"), i, el("p.small", {}, "Only names, types and sizes are kept, in this browser. Your files are not saved.")), [{ label: "Save", value: () => i.value.trim() || (i.focus(), false) }, { label: "Cancel", ghost: true, value: () => null }]);
-    if (!n) return saveB.focus(); const all = read(), old = all.findIndex((p) => p.name.toLowerCase() === n.toLowerCase()), v = { name: n, lines: asked().map((r) => ({ name: r.name.trim(), type: r.type, size: r.size.trim(), unit: r.unit })) };
+    if (!n) return saveB.focus(); const all = read(), old = all.findIndex((p) => p.name.toLowerCase() === n.toLowerCase()), v = { name: n, lines: asked().map((r) => ({ name: r.name.trim(), type: r.type, size: r.size.trim(), unit: r.unit, low: r.low })) };
     if (old >= 0) all[old] = v; else all.push(v); if (write(all)) { listName = n; toast(old >= 0 ? `“${n}” was updated.` : `“${n}” is saved in this browser.`); saved(); } saveB.focus();
   }
   function saved() {

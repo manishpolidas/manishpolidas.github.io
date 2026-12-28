@@ -1,7 +1,7 @@
 // Photo and signature fitter: crop to the shape a form asks for, save at exact pixels inside a KB range, then read the saved file back and check it.
 // KB: some sites count 1000 bytes, others 1024. The largest limit uses 1000 and the smallest 1024, the stricter side each time, so the file passes either way.
 import { el, out, download, loadImage, canvasOf, toBytes, tick, UserError } from "./core.js";
-import { dropzone, fields, meter, busy } from "./ui.js";
+import { dropzone, fields, meter, busy, toDesk } from "./ui.js";
 
 const FULL = 12e6, VIEW = 1200, ZOOM = 10, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), num = (n) => n.toLocaleString("en-IN"), size = (n) => `${num(Math.round(n / 102.4) / 10)} KB`;
 const join = (...p) => { const r = new Uint8Array(p.reduce((a, x) => a + x.length, 0)); let i = 0; for (const x of p) { r.set(x, i); i += x.length; } return r; };
@@ -153,9 +153,11 @@ function slot(d, changed) {
   const ib = (t, n, f) => el("button.ib", { type: "button", "aria-label": n, title: n, onclick: f }, t), bt = (t, f) => el("button.btn.ghost.small", { type: "button", onclick: f }, t);
   const tools = el("div", {}, el("div.ph-zoom", {}, ib("−", "Zoom out", () => by(1 / 1.15)), zoom, ib("+", "Zoom in", () => by(1.15))),
     el("div.ph-tools", {}, ib("←", "Move picture left", () => move(-0.03, 0)), ib("↑", "Move picture up", () => move(0, -0.03)), ib("↓", "Move picture down", () => move(0, 0.03)), ib("→", "Move picture right", () => move(0.03, 0)), bt("Quarter turn", turn), bt("Fill the frame", () => { at.k = 1; touch(); }), bt("Show it all", () => { at.k = 0; touch(); })));
-  const f = fields(ask(d), (v, id) => { if (/clean|power/.test(id)) cleanView(); touch(); });
-  const place = el("section.step", { hidden: true }, el("h2", {}, "3. Place it in the frame"), stage, hint, tools);
-  me.f = f; me.file = file; me.box = el("div.ph-two", { hidden: true }, el("section.step", {}, el("h2", {}, "2. What the form asks for"), f.box, px), place);
+  const f = fields(ask(d), (v, id) => { if (id === "unit" && PER[v.unit]) extra.open = true; if (/clean|power/.test(id)) cleanView(); touch(); });
+  const place = el("section.step", { hidden: true }, el("h2", {}, "2. Place it in the frame"), stage, hint, tools);
+  me.f = f; me.file = file; me.box = el("div.ph-two", { hidden: true }, place, el("section.step", {}, el("h2", {}, "3. What the form asks for"), f.box, px));
+  // Dpi and the kind of file are rarely needed, so they wait under More until the unit calls for dpi.
+  const few = ["dpi", "type"].map((n) => [...f.box.children].find((r) => r.querySelector("label").textContent.startsWith({ dpi: "Dpi", type: "Save as" }[n]))), extra = el("details.ph-more", {}, el("summary", {}, "More: dpi and file type"), few); f.box.append(extra);
   const ar = () => { const p = pixels(f.val); if (p && p[0] > 0 && p[1] > 0) return clamp(p[0] / p[1], 0.05, 20); if (f.val.w > 0 && f.val.h > 0) return clamp(f.val.w / f.val.h, 0.05, 20); const [w, h] = turned(me.pic, at); return clamp(w / h, 0.05, 20); };
   me.ar = ar;
 
@@ -235,7 +237,7 @@ function mount(root) {
     const r = s.done, other = all.find((x) => x !== s), url = URL.createObjectURL(r.blob), file = new File([r.blob], r.name, { type: r.blob.type });
     return el("section.ph-card", {}, el("div.ph-pic", {}, el("img", { src: url, alt: "Finished " + s.id })), el("div", {}, el("h3", {}, r.name), el("p.ph-size", {}, `${r.rows[0][1]} pixels, ${size(r.blob.size)} (${num(r.blob.size)} bytes)`),
       el("ul.ph-rules", {}, r.rows.map(([a, b, ok]) => el("li" + (ok ? ".good" : ".bad"), {}, el("b", {}, ok ? "Met" : "Not met"), el("span", {}, a), !ok && el("i", {}, "It is " + b)))), r.notes.map((n) => el("p.note", {}, n)),
-      el("p.acts", {}, el("button.btn", { type: "button", onclick: () => download(r.blob, r.name) }, r.met ? "Download " + s.id : "Download anyway"), navigator.canShare?.({ files: [file] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: [file] }).catch(() => {}) }, "Share"),
+      el("p.acts", {}, el("button.btn", { type: "button", onclick: () => download(r.blob, r.name) }, r.met ? "Download " + s.id : "Download anyway"), toDesk([r]), navigator.canShare?.({ files: [file] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: [file] }).catch(() => {}) }, "Share"),
         s === cur && !other.done && el("button.btn.ghost", { type: "button", onclick: () => { pick(other); root.scrollIntoView({ block: "start" }); (other.pic ? go : dz.box.querySelector("button")).focus({ preventScroll: true }); } }, `Now do the ${other.id}`))));
   }
   sync(); return { take: dz.take };

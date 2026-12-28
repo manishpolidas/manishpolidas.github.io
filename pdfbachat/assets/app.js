@@ -17,7 +17,10 @@
       const w = q.value.toLowerCase().trim().split(/\s+/).filter((x) => x && !/^(a|an|the|to|my|i|want|how|pdf|pdfs|from|in|of|do|me|please|hai|h|ko|ka|ki|ke|se|mein|main|mujhe|mera|meri|karo|karna|karne|kare|karein|kaise|chahiye|को|का|की|के|से|में|है|करें|करो|करना|कैसे|मुझे|पीडीएफ)$/.test(x)), raw = q.value.trim();
       if (!raw) { res.hidden = true; return; }
       const ts = await all(), use = w.length ? w : [raw.toLowerCase()];
-      const hits = ts.map((t, i) => { const n = t.name.toLowerCase(), k = (t.kw + " " + t.desc).toLowerCase(); let s = 0; for (const x of use) { const c = (" " + n).includes(" " + x) ? 5 : n.includes(x) ? 3 : (" " + k).includes(" " + x) ? 2 : k.includes(x) ? 1 : 0; if (!c) return null; s += c; } if (n.startsWith(raw.toLowerCase())) s += 4; return { t, s: s - i / 1000 }; }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 8);
+      // A word nobody uses may be a slip of the finger: then words one letter away count too.
+      const near = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; let j = 0; while (j < Math.min(a.length, b.length) - i && a.at(-1 - j) === b.at(-1 - j)) j++; const p = a.length - i - j, q = b.length - i - j; return (p < 2 && q < 2) || (p === 2 && q === 2 && a[i] === b[i + 1] && a[i + 1] === b[i]); };
+      const look = (loose) => ts.map((t, i) => { const n = t.name.toLowerCase(), k = (t.kw + " " + t.desc).toLowerCase(); let s = 0; for (const x of use) { const c = (" " + n).includes(" " + x) ? 5 : n.includes(x) ? 3 : (" " + k).includes(" " + x) ? 2 : k.includes(x) ? 1 : loose && x.length > 3 && (n + " " + k).split(/[\s,.]+/).some((y) => near(x, y)) ? 1 : 0; if (!c) return null; s += c; } if (n.startsWith(raw.toLowerCase())) s += 4; return { t, s: s - i / 1000 }; }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 8);
+      let hits = look(); if (!hits.length) hits = look(true);
       res.replaceChildren(...hits.map((x) => { const li = d.createElement("li"); li.append(row(x.t)); return li; }));
       if (!hits.length) { const p = d.createElement("p"); p.textContent = "No tool matches that. Try a shorter word, such as merge or Word."; const li = d.createElement("li"); li.append(p); res.append(li); }
       res.hidden = false; at = -1; say.textContent = hits.length + " tools found";

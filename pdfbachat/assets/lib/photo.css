@@ -5,6 +5,7 @@
 .ph-card h3{overflow-wrap:anywhere}.ph-size{margin:2px 0 10px;font-size:18px;font-weight:600}
 .ph-rules{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}.ph-rules li{display:flex;flex-wrap:wrap;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--hair);font-size:16px}.ph-rules b{flex:0 0 72px}.ph-rules span{color:var(--ink);font-weight:400;flex:1}.ph-rules i{flex-basis:100%;font-style:normal;padding-inline-start:84px}
 .verdict.ph-no{background:var(--sun)}
-@media(min-width:900px){.ph-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:start}}
+@media(min-width:900px){.ph-two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}}
 @media(pointer:coarse){.ph-zoom input{height:48px}}
 @media(max-width:640px){.ph-card{grid-template-columns:minmax(0,1fr);gap:12px}.ph-pic img{max-height:220px}}
+.ph-more summary{min-height:52px;display:flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.ph-more summary:before{content:"+";width:20px;font-weight:700}.ph-more[open] summary:before{content:"−"}

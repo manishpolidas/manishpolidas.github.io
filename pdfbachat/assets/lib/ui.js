@@ -2,9 +2,11 @@
 import { $, el, intake, size, download, zipAll, plural, UserError, stem, uid } from "./core.js";
 
 /* ---------- Messages and progress ---------- */
-export function toast(msg) {
+/** act: {label, run} adds one button, and the message then stays for eight seconds. */
+export function toast(msg, act) {
   let t = $("#toast"); if (!t) document.body.append((t = el("div", { id: "toast", role: "status" })));
-  t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 4000);
+  const off = () => t.classList.remove("on"); t.replaceChildren(...[msg, act && el("button.lnk", { type: "button", onclick: () => { off(); act.run(); } }, act.label)].filter(Boolean));
+  t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(off, act ? 8000 : 4000);
 }
 export function dialog(title, body, buttons = [{ label: "Close" }]) {
   return new Promise((done) => {
@@ -31,7 +33,10 @@ export function meter() {
 
 /* ---------- Files ---------- */
 /** While a file is open the action bar sticks to the bottom and the phone menu steps aside. */
-export const busy = (on) => document.body.classList.toggle("busy", !!on);
+export const busy = (on) => { document.body.classList.toggle("busy", !!on); document.dispatchEvent(new Event("pb-busy")); };
+/** ".jpg,.heic,image/*" in plain words. */
+const KINDS = [[/^(image\/|\.(jpe?g|png|webp|gif|bmp|svg|hei[cf]|avif|tiff?)$)/, "pictures"], [/^(audio\/|\.(mp3|m4a|wav|ogg|webm)$)/, "sound files"], [/pdf$/, "PDFs"], [/^\.docx?$/, "Word files"], [/^\.xls[xm]?$/, "Excel files"], [/^\.pptx?$/, "PowerPoint files"], [/^\.html?$/, "HTML files"], [/^\.(md|markdown)$/, "Markdown files"], [/^(\.txt|text\/)/, "text files"], [/^\.[ct]sv$/, "CSV files"], [/^\.epub$/, "e-books"], [/json/, "backup files"]];
+const words = (accept) => { const l = [...new Set(accept.split(",").map((a) => { a = a.trim().toLowerCase(); return KINDS.find(([r]) => r.test(a))?.[1] || a; }))]; return l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l.at(-1) : l[0]; };
 /** Drop zone. onfiles gets intake()'d files; locked PDFs have been asked about and opened. */
 export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small = false, raw = false }) {
   const inp = el("input.vh", { type: "file", accept, multiple: multi, "aria-label": label || "Choose files" });
@@ -44,15 +49,19 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
     let fs = [...list]; if (!fs.length) return;
     err.hidden = true;
     const bad = fs.filter((f) => !ok(f)); fs = fs.filter(ok);
-    const msgs = bad.length ? [`Left out ${bad.map((f) => "“" + f.name + "”").join(", ")}: this tool takes ${accept.replace(/image\/\*/, "pictures").replace(/audio\/\*/, "sound files").replace(/,\s*/g, ", ")}.`] : [];
+    const msgs = bad.length ? [`Left out ${bad.map((f) => "“" + f.name + "”").join(", ")}: this tool takes ${words(accept)}.`] : [];
     if (!multi && fs.length > 1) { toast(`This tool opens one file at a time, so only “${fs[0].name}” was opened.`); fs = fs.slice(0, 1); }
     box.classList.add("busy"); btn.disabled = true; btn.textContent = "Opening…";
     const got = [];
     for (const f of fs) try { got.push(raw ? { id: uid(), name: f.name, type: f.type, size: f.size, file: f } : await intake(f, askPassword)); } catch (e) { msgs.push(errorText(e)); if (e.damaged && api.takeDamaged) got.push(e.damaged); }
-    box.classList.remove("busy"); btn.disabled = false; btn.textContent = lab; inp.value = "";
+    box.classList.remove("busy"); btn.disabled = false; inp.value = "";
     if (msgs.length) { err.textContent = msgs.join(" "); err.hidden = false; if (!err.offsetParent) toast(err.textContent); }
-    if (got.length) { busy(true); onfiles(got); }
+    if (got.length) { used = true; busy(true); onfiles(got); }
+    face();
   }
+  // Once something is open, the main button of the page is the next step, so this one steps back.
+  let used = false; const face = () => { if (btn.disabled) return; const on = used && document.body.classList.contains("busy"); btn.classList.toggle("ghost", on); btn.textContent = !on ? lab : multi ? "Add more" : "Choose another"; };
+  document.addEventListener("pb-busy", face);
   inp.onchange = () => take(inp.files);
   for (const e of ["dragenter", "dragover"]) box.addEventListener(e, (x) => { x.preventDefault(); box.classList.add("over"); });
   for (const e of ["dragleave", "drop"]) box.addEventListener(e, (x) => { x.preventDefault(); box.classList.remove("over"); });
@@ -142,6 +151,9 @@ function lastSettings(id, opts, f) {
 }
 
 /* ---------- Results ---------- */
+const pass = async (href, fs, b) => { b.disabled = true; try { await handTo(href, fs); } catch { toast("This browser could not pass the file on. Download it, then open it from there."); } b.disabled = false; };
+/** "Put on the desk", for what the desk has tools for: PDFs and pictures, and not a whole stack of them. */
+export function toDesk(outs) { const l = outs.filter((x) => x.blob.size && /^(application\/pdf|image\/(jpeg|png|webp))$/.test(x.blob.type)); return l.length > 0 && l.length <= 30 && el("button.btn.ghost", { type: "button", onclick: (e) => pass(document.documentElement.dataset.base, l, e.currentTarget) }, "Put on the desk"); }
 /** Show outputs. outs: [{name, blob, note}]; o: {before: bytes in, note, html: Node} */
 export function results(box, outs, o = {}) {
   const base = document.documentElement.dataset.base, total = outs.reduce((a, x) => a + x.blob.size, 0), one = outs.length === 1;
@@ -154,12 +166,9 @@ export function results(box, outs, o = {}) {
   const view = isPdf && el("button.btn.ghost", { type: "button", onclick: () => window.open(URL.createObjectURL(outs[0].blob), "_blank") }, "Preview");
   const share = navigator.canShare?.({ files: [new File([outs[0].blob], outs[0].name, { type: outs[0].blob.type })] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: outs.slice(0, 10).map((x) => new File([x.blob], x.name, { type: x.blob.type })) }).catch(() => {}) }, "Share");
   const pdfs = outs.filter((x) => x.blob.type === "application/pdf");
-  const pass = async (href, fs, b) => { b.disabled = true; try { await handTo(href, fs); } catch { toast("This browser could not pass the file on. Download it, then open it from there."); } b.disabled = false; };
-  // Only what the desk has tools for: PDFs and pictures, and not a whole stack of them.
-  const forDesk = outs.filter((x) => x.blob.size && /^(application\/pdf|image\/(jpeg|png|webp))$/.test(x.blob.type)), toDesk = forDesk.length > 0 && forDesk.length <= 30 && el("button.btn.ghost", { type: "button", onclick: (e) => pass(base, forDesk, e.currentTarget) }, "Put on the desk");
   const next = pdfs.length && el("p.next", {}, el("b", {}, "Next: "), (pdfs.length > 1 ? [["merge-pdf", "Merge"], ["compress-pdf", "Compress"], ["protect-pdf", "Protect"]] : [["compress-pdf", "Compress"], ["sign-pdf", "Sign"], ["protect-pdf", "Protect"], ["watermark-pdf", "Watermark"], ["pdf-to-jpg", "To JPG"]]).filter(([id]) => !location.pathname.includes("/" + id + "/")).map(([id, n]) => el("button.lnk", { type: "button", onclick: (e) => pass(base + id + "/", pdfs, e.currentTarget) }, n)));
   box.replaceChildren(...[el("div.verdict", {}, el("b", {}, one ? "Done" : `Done: ${plural(outs.length, "file")}`), el("span", {}, saved > 0 ? `${size(o.before)} → ${size(total)}, ${saved}% smaller` : size(total))),
-    o.note && el("p.small", {}, o.note), o.html, el("p.acts", {}, el("button.btn", { type: "button", onclick: async (e) => { if (one) return download(outs[0].blob, outs[0].name); e.target.disabled = true; const z = await zipAll(outs, (o.zip || "pdfbachat") + ".zip"); download(z.blob, z.name); e.target.disabled = false; } }, one ? "Download" : "Download all (ZIP)"), toDesk, view, share), (!one || !isPdf) && list, next].filter(Boolean));
+    o.note && el("p.small", {}, o.note), o.html, el("p.acts", {}, el("button.btn", { type: "button", onclick: async (e) => { if (one) return download(outs[0].blob, outs[0].name); e.target.disabled = true; const z = await zipAll(outs, (o.zip || "pdfbachat") + ".zip"); download(z.blob, z.name); e.target.disabled = false; } }, one ? "Download" : "Download all (ZIP)"), toDesk(outs), view, share), (!one || !isPdf) && list, next].filter(Boolean));
   box.hidden = false; box.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
 

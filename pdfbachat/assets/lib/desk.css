@@ -8,5 +8,10 @@
 .fits a>span{padding:7px 0;line-height:1.25}
 .fits .dk-why{font-style:normal;font-weight:400}
 .fits .dk-of{display:block;font-size:14px;font-weight:400;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.dk-more button{min-height:44px;font-weight:600}
+#toast .lnk{margin-inline-start:14px;min-height:44px;color:inherit;font-weight:700}
+@media(min-width:760px){.dk-more{display:none!important}}
+@media(max-width:759px){.papers:not(.dk-all) li:nth-child(n+3):not(.dk-more){display:none}
+.fits{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:2px 18px 8px;scroll-snap-type:x proximity;scroll-padding:18px;position:relative}.fits b{position:sticky;left:0;flex:none;align-self:center;max-width:52px;display:none}.fits a{flex:none;max-width:78%;scroll-snap-align:start}}
 .dk-last{align-items:center}
 .dk-last.dk-none{display:none}

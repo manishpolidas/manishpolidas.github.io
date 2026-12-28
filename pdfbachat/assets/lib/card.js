@@ -100,13 +100,14 @@ function layout(shapes, size) {
 }
 /** The line over the pictures, from what was typed, in up to two parts. */
 const partsOf = (o) => { const t = (s) => (s || "").replace(/\s+/g, " ").trim(), who = t(o.who), why = t(o.why), day = o.day && new Date(o.day + "T12:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); return [who ? `Copy for ${who} only` : "Copy", [why && "For: " + why, day].filter(Boolean).join(". ")].filter(Boolean); };
+const lined = (o) => o.line && !!o.who?.trim(); // no name, no line: a bare date only covers the card
 const lineOf = (o) => partsOf(o).join(". ");
 /** One side ready for the page: k pixels a mm, grey and the line put into the picture itself. */
 function face(s, r, k, o) {
   const d = develop({ src: s.src, quad: s.quad, rot: s.rot, filter: "photo" }, Math.round(Math.max(r.w, r.h) * k * 1.15)), c = el("canvas"); c.width = Math.round(r.w * k); c.height = Math.round(r.h * k);
   const g = c.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; g.drawImage(d, 0, 0, c.width, c.height);
   if (o.look === "grey") { const im = g.getImageData(0, 0, c.width, c.height), p = im.data; for (let i = 0; i < p.length; i += 4) p[i] = p[i + 1] = p[i + 2] = p[i] * 0.3 + p[i + 1] * 0.59 + p[i + 2] * 0.11; g.putImageData(im, 0, 0); }
-  if (o.line) write(g, r, k, partsOf(o)); return c;
+  if (lined(o)) write(g, r, k, partsOf(o)); return c;
 }
 /** The line on a slant from edge to edge, repeated. The browser draws it, so Hindi and other scripts come out right. */
 function write(g, { w, h }, k, parts) {
@@ -130,7 +131,7 @@ async function makePdf(list, o, progress) {
 /* ---------- The tool ---------- */
 const card = { mount(root) {
   const side = [null, null], slots = SIDES.map((n) => el("section.cd-side", { "aria-label": n })), m = meter(), work = meter(), res = el("div.plate.out", { hidden: true }), d = new Date(), today = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
-  let want = null, stream = null, camFor = 0, wait, wait2;
+  const open = [false, false]; let want = null, stream = null, camFor = 0, wait, wait2;
   const f = fields([
     { id: "size", label: "Card size", type: "select", options: [["id1", "Standard card"], ["own", "Type the size"]], hint: "Bank cards and most plastic cards are standard: 85.60 × 53.98 mm." },
     { id: "w", label: "Width in mm", type: "number", step: "any", placeholder: "85.6", show: (o) => o.size === "own" }, { id: "h", label: "Height in mm", type: "number", step: "any", placeholder: "54", show: (o) => o.size === "own" },
@@ -189,7 +190,7 @@ const card = { mount(root) {
       onpointerdown: (e) => { e.preventDefault(); const h = e.currentTarget, r = box.getBoundingClientRect(), dx = e.clientX - r.left - s.quad[j][0] * r.width, dy = e.clientY - r.top - s.quad[j][1] * r.height; h.focus(); h.setPointerCapture(e.pointerId); zoom(j); h.onpointermove = (v) => { const r = box.getBoundingClientRect(); set(j, (v.clientX - r.left - dx) / r.width, (v.clientY - r.top - dy) / r.height); zoom(j); }; h.onpointerup = h.onpointercancel = () => { h.onpointermove = null; lens.hidden = true; }; },
       onkeydown: (e) => { const v = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!v) return; e.preventDefault(); const u = e.shiftKey ? 0.03 : 0.003; set(j, s.quad[j][0] + v[0] * u, s.quad[j][1] + v[1] * u); zoom(j); } })), box = el("div.cd-edit", {}, view, svg, hs, lens);
     const b = (label, fn) => button(label, fn, ".ghost.small", { "aria-label": `${label}: ${n.toLowerCase()}` }), turn = (r) => { s.rot = (s.rot + r) % 4; fresh(); };
-    slots[i].classList.remove("none"); put(slots[i], el("h3", {}, n), box, note, shot, el("div.tools", {}, b("Turn left", () => turn(3)), b("Turn right", () => turn(1)), b("Find edges", () => { seek(s); fresh(); }), b("Whole photo", () => { s.quad = FULL; s.moved = true; fresh(); }), b("Swap sides", () => { side.reverse(); draw(); slots[1 - i].querySelector(".cd-swap")?.focus(); }), b("Replace photo", () => pick(i)), b("Remove", () => { side[i] = null; draw(); slots[i].querySelector("button").focus(); })));
+    slots[i].classList.remove("none"); put(slots[i], el("h3", {}, n), box, note, shot, el("div.tools", {}, b("Turn", () => turn(1)), b("Replace photo", () => pick(i))), el("details.cd-more", { open: open[i], ontoggle: (e) => (open[i] = e.currentTarget.open) }, el("summary", {}, "More ways to adjust"), el("div.tools", {}, b("Turn left", () => turn(3)), b("Find edges", () => { seek(s); fresh(); }), b("Whole photo", () => { s.quad = FULL; s.moved = true; fresh(); }), b("Swap sides", () => { side.reverse(); open.reverse(); draw(); slots[1 - i].querySelector(".cd-swap")?.focus(); }), b("Remove", () => { side[i] = null; draw(); slots[i].querySelector("button").focus(); }))));
     [...slots[i].querySelectorAll("button")].find((x) => x.textContent === "Swap sides").classList.add("cd-swap"); fresh();
   }
 
@@ -198,7 +199,7 @@ const card = { mount(root) {
     res.hidden = true; const list = side.filter(Boolean); go.disabled = !list.length; proof.hidden = !list.length; clearTimeout(wait); if (!list.length) return;
     wait = setTimeout(() => {
       const k = 4, g = page.getContext("2d"); page.width = A4[0] * k; page.height = A4[1] * k; g.fillStyle = "#fff"; g.fillRect(0, 0, page.width, page.height); say.className = "small";
-      try { const at = layout(list.map(upright), sizeOf(f.val)); at.forEach((r, i) => g.drawImage(face(list[i], r, 8, f.val), r.x * k, r.y * k, r.w * k, r.h * k)); page.hidden = false; const what = list.length > 1 ? "Front above back" : `Only the ${SIDES[side.findIndex(Boolean)].toLowerCase()} so far`; page.setAttribute("aria-label", `The A4 page. ${what}.` + (f.val.line ? ` Written across it: ${lineOf(f.val)}` : "")); say.textContent = `${what}, ${at.map((r) => `${+r.w.toFixed(2)} × ${+r.h.toFixed(2)} mm`).filter((t, i, a) => a.indexOf(t) === i).join(" and ")} on A4.` + (f.val.line && !f.val.who.trim() ? " Fill in who the copy is for: a line without a name does much less." : ""); } catch (e) { page.hidden = true; say.className = "small bad"; say.textContent = e.message; }
+      try { const at = layout(list.map(upright), sizeOf(f.val)); at.forEach((r, i) => g.drawImage(face(list[i], r, 8, f.val), r.x * k, r.y * k, r.w * k, r.h * k)); page.hidden = false; const what = list.length > 1 ? "Front above back" : `Only the ${SIDES[side.findIndex(Boolean)].toLowerCase()} so far`; page.setAttribute("aria-label", `The A4 page. ${what}.` + (lined(f.val) ? ` Written across it: ${lineOf(f.val)}` : "")); say.textContent = `${what}, ${at.map((r) => `${+r.w.toFixed(2)} × ${+r.h.toFixed(2)} mm`).filter((t, i, a) => a.indexOf(t) === i).join(" and ")} on A4.` + (f.val.line && !lined(f.val) ? " Nothing is written across it yet. Type who the copy is for in step 2." : ""); } catch (e) { page.hidden = true; say.className = "small bad"; say.textContent = e.message; }
     }, 120);
   }
   async function make() { await job(work, go, async (p) => { closeCam(); const list = side.filter(Boolean), bytes = await makePdf(list, f.val, p); results(res, [out("card-copy.pdf", bytes)], { note: (list.length < 2 ? `Only the ${SIDES[side.findIndex(Boolean)].toLowerCase()} is on this page. ` : "") + "When you print, choose Actual size or 100%, not Fit to page, or the card will not come out at its real size." }); }); }

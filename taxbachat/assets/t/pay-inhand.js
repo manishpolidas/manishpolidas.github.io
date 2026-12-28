@@ -54,7 +54,25 @@
   }
   // ---- END round-87
 
+  // ---- BEGIN round 116 J18: the usual month's figures, for the boxes of the payslip checker. "sample=1" makes that page say
+  // "Sample numbers — replace with yours", as they are our estimate and not the payslip. The net pay box is left for the visitor.
+  function slip(v, o, s, rg) {
+    var m = function (x) { return Math.round(x / 12); }, gross = m(s.gross), basic = m(s.basic), hra = m(s.hra);
+    // Professional tax in an ordinary month: a state with a bigger February cut (200 × 11 + 300) shows the smaller one.
+    var tab = ((T.data() || {}).pt || {})[o.state], pt = m(s.pt.annual);
+    if (tab && tab.k === "m") tab.s.forEach(function (r) { if (r[2] != null && r[1] * 11 + r[2] === s.pt.annual) pt = r[1]; });
+    var q = { basic: basic, hra: hra, special: gross - basic - hra, pf: m(s.eePf), pt: pt, tds: m(s.rg[rg].taxFixed), regime: rg,
+      state: v.state || "", city: v.city === "other" ? "other" : "metro", rent: Math.round(o.rent || 0) };
+    if (rg === "old") q.ded = Math.max(0, Math.round(s.c80 - Math.min(TB.tax.L.c80, s.eePf) + (o.dedOther || 0)));
+    return "#?" + Object.keys(q).filter(function (k) { return q[k]; }).map(function (k) { return k + "=" + encodeURIComponent(q[k]); }).join("&") + "&sample=1";
+  }
+  // ---- END round 116 J18
+
   TB.tool({
+    render: function (r) {   // round 116 J18: the "What next" link carries them (build.py points it at the page in the visitor's language)
+      var a = document.querySelector('#tnext a[href*="/payslip-checker/"]');
+      if (a) a.setAttribute("href", a.getAttribute("href").split("#")[0] + (r.slip || ""));
+    },
     calc: function (v) {
       if (!v.ctc) return { empty: true, emptySub: "Enter your yearly CTC (cost to company) to see what reaches your bank account." };
       var o = P.opts(v);
@@ -130,6 +148,7 @@
         share: "My in-hand salary on a CTC of " + M(s.ctc) + ": about " + M(inM) + " a month.",
         csv: [["Item", "A month", "A year"]].concat(rows.map(function (r) { var c = r.cells || r; return [c[0], Math.round(c[1]), Math.round(c[2])]; }))
       };
+      out.slip = slip(v, o, s, rg);   // round 116 J18
       // ---- BEGIN round-87: one short month, only when its days are typed
       var x = shortMonth(v, o, s, rg);
       if (x) {

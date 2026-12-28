@@ -70,6 +70,7 @@ def tools(ui):
         empty="Enter the date you gave the cheque to the bank.",
         out_title="When the money should come",
         next=[("cheque-bounce-timeline", "Cheque returned unpaid? The dates that matter", "en"),
+              ("paid-by-31-march-checker", "Cheque near 31 March? See if it counts for tax", "en"),
               ("bank-complaint-escalation", "Bank not replying? When to go to the RBI Ombudsman", "en"),
               ("failed-transaction-compensation-calculator", "Online payment failed instead? What you are owed", "en"),
               ("upi-wrong-transfer-help", "Sent money to the wrong person? What to do", "en")],

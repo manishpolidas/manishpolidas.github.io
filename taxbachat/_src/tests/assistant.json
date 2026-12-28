@@ -1957,6 +1957,8 @@
   {"name": "Round-95 investment-complaint-route: Reach", "eval": "TLR(\"broker not replying to complaint\",\"invest-complaint\",\"investment-complaint-route\")"},
   {"name": "Round-95 investor-kyc-on-hold: Reach", "eval": "TLR(\"mutual fund kyc on hold\",\"invest-kyc-hold\",\"investor-kyc-on-hold\")"},
   {"name": "Round-95 flat-gst-checker: Reach", "eval": "TLR(\"builder charging gst on flat\",\"flat-gst\",\"flat-gst-checker\")"},
-  {"name": "Round-95 minor-bank-account-rules: Reach", "eval": "TLR(\"can my child open bank account\",\"minor-bank-account\",\"minor-bank-account-rules\")"}
+  {"name": "Round-95 minor-bank-account-rules: Reach", "eval": "TLR(\"can my child open bank account\",\"minor-bank-account\",\"minor-bank-account-rules\")"},
+  {"name": "Round-98 tax-year-of-this-money: Reach", "eval": "TLR(\"march salary paid in april which year\",\"money-which-year\",\"tax-year-of-this-money\")"},
+  {"name": "Round-98 paid-by-31-march-checker: Reach", "eval": "TLR(\"does ppf cheque on 31 march count\",\"paid-by-31-march\",\"paid-by-31-march-checker\")"}
  ]
 }

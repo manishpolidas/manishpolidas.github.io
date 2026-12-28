@@ -1,0 +1,253 @@
+{
+ "page": "tax-year-of-this-money/",
+ "fn": "tax-year-of-this-money",
+ "today": "2026-12-28",
+ "tol": 0.5,
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Worked example: March 2026 pay due 31 March, paid 5 April: due first, 2025-26, 1961 Act",
+   "in": {
+    "kind": "sal",
+    "due": "2026-03-31",
+    "paid": "2026-04-05",
+    "amt": 50000
+   },
+   "expect": {
+    "n.fy": 2025,
+    "n.act": 1961,
+    "n.state": "due",
+    "verdict": "~2025-26"
+   }
+  },
+  {
+   "name": "Same pay, due on 1 April by the job terms: 2026-27, 2025 Act",
+   "in": {
+    "kind": "sal",
+    "due": "2026-04-01",
+    "paid": "2026-04-05"
+   },
+   "expect": {
+    "n.fy": 2026,
+    "n.act": 2025
+   }
+  },
+  {
+   "name": "April pay paid early on 30 March 2027: 15(1)(b), the year paid, 2026-27",
+   "in": {
+    "kind": "sal",
+    "due": "2027-04-30",
+    "paid": "2027-03-30"
+   },
+   "expect": {
+    "n.fy": 2026,
+    "n.state": "early",
+    "verdict": "~2026-27"
+   }
+  },
+  {
+   "name": "Due 31 March 2027, never paid: still 2026-27",
+   "in": {
+    "kind": "sal",
+    "due": "2027-03-31"
+   },
+   "expect": {
+    "n.fy": 2026,
+    "n.state": "due"
+   }
+  },
+  {
+   "name": "Bonus with no fixed date, paid 10 April 2026: year paid",
+   "in": {
+    "kind": "bonus",
+    "paid": "2026-04-10"
+   },
+   "expect": {
+    "n.fy": 2026,
+    "n.state": "nodue"
+   }
+  },
+  {
+   "name": "Arrears for 2023 paid 20 May 2026: 15(1)(c), 2026-27",
+   "in": {
+    "kind": "arr",
+    "paid": "2026-05-20"
+   },
+   "expect": {
+    "n.fy": 2026,
+    "n.act": 2025,
+    "n.state": "paid"
+   }
+  },
+  {
+   "name": "Arrears already taxed: not again",
+   "in": {
+    "kind": "arr",
+    "paid": "2026-05-20",
+    "done": "yes"
+   },
+   "expect": {
+    "n.fy": 0,
+    "n.state": "done",
+    "verdict": "~do not count it again"
+   }
+  },
+  {
+   "name": "March 2027 rent paid 6 April 2027: month of the rent, 2026-27",
+   "in": {
+    "kind": "rent",
+    "due": "2027-03-01",
+    "paid": "2027-04-06"
+   },
+   "expect": {
+    "n.fy": 2026
+   }
+  },
+  {
+   "name": "April 2027 rent paid 28 March 2027: 2027-28, hedged",
+   "in": {
+    "kind": "rent",
+    "due": "2027-04-01",
+    "paid": "2027-03-28"
+   },
+   "expect": {
+    "n.fy": 2027,
+    "notes": "~usual reading"
+   }
+  },
+  {
+   "name": "Old rent received 1 April 2026: 23(1), 2026-27",
+   "in": {
+    "kind": "oldrent",
+    "paid": "2026-04-01"
+   },
+   "expect": {
+    "n.fy": 2026
+   }
+  },
+  {
+   "name": "Interest, counted when paid, 31 March 2027: 2026-27",
+   "in": {
+    "kind": "int",
+    "basis": "cash",
+    "paid": "2027-03-31"
+   },
+   "expect": {
+    "n.fy": 2026,
+    "n.state": "paid"
+   }
+  },
+  {
+   "name": "Interest as earned, 1 Jan to 30 June 2026: 90 days to 31 March, 91 after; 18,100 at 100 a day = 9,000 and 9,100",
+   "in": {
+    "kind": "int",
+    "basis": "acc",
+    "from": "2026-01-01",
+    "due": "2026-06-30",
+    "amt": 18100
+   },
+   "expect": {
+    "n.state": "split",
+    "n.split": "2025:90:9000,2026:91:9100"
+   }
+  },
+  {
+   "name": "Interest as earned inside one year: no split",
+   "in": {
+    "kind": "int",
+    "basis": "acc",
+    "from": "2026-04-01",
+    "due": "2027-03-31",
+    "amt": 1000
+   },
+   "expect": {
+    "n.state": "due",
+    "n.fy": 2026
+   }
+  },
+  {
+   "name": "Fee billed 25 March 2027, paid 10 April, as earned: 2026-27",
+   "in": {
+    "kind": "fee",
+    "basis": "acc",
+    "due": "2027-03-25",
+    "paid": "2027-04-10"
+   },
+   "expect": {
+    "n.fy": 2026
+   }
+  },
+  {
+   "name": "Same fee, counted when paid: 2027-28",
+   "in": {
+    "kind": "fee",
+    "basis": "cash",
+    "due": "2027-03-25",
+    "paid": "2027-04-10"
+   },
+   "expect": {
+    "n.fy": 2027
+   }
+  },
+  {
+   "name": "Final dividend declared 28 March 2027, paid 15 April: 7(2)(a), 2026-27",
+   "in": {
+    "kind": "div",
+    "due": "2027-03-28",
+    "paid": "2027-04-15"
+   },
+   "expect": {
+    "n.fy": 2026
+   }
+  },
+  {
+   "name": "House sold 30 March 2026, money 2 May: 67(1), 2025-26",
+   "in": {
+    "kind": "sale",
+    "due": "2026-03-30",
+    "paid": "2026-05-02"
+   },
+   "expect": {
+    "n.fy": 2025,
+    "n.act": 1961
+   }
+  },
+  {
+   "name": "Sale with only the money date: asks for the sale date",
+   "in": {
+    "kind": "sale",
+    "paid": "2026-05-02"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~date of the sale"
+   }
+  },
+  {
+   "name": "Interest on compensation got 3 April 2026: 278(1)",
+   "in": {
+    "kind": "cmp",
+    "paid": "2026-04-03"
+   },
+   "expect": {
+    "n.fy": 2026
+   }
+  },
+  {
+   "name": "A date that does not exist",
+   "in": {
+    "kind": "sal",
+    "due": "2027-02-30"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

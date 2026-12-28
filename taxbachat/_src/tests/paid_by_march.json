@@ -1,0 +1,167 @@
+{
+ "page": "paid-by-31-march-checker/",
+ "fn": "paid-by-31-march-checker",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Worked example: PPF cheque 31 March 2027, clears 2 April: likely 2027-28",
+   "in": {
+    "what": "ppf",
+    "how": "chq",
+    "pd": "2027-03-31",
+    "got": "2027-04-02"
+   },
+   "expect": {
+    "n.state": "next",
+    "n.fy": 2027,
+    "verdict": "~2027-28"
+   }
+  },
+  {
+   "name": "PPF cheque 10 March, clears 11 March: in time",
+   "in": {
+    "what": "ppf",
+    "how": "chq",
+    "pd": "2027-03-10",
+    "got": "2027-03-11"
+   },
+   "expect": {
+    "n.state": "in",
+    "n.fy": 2026
+   }
+  },
+  {
+   "name": "Clears on 31 March itself: in time",
+   "in": {
+    "what": "ppf",
+    "how": "chq",
+    "pd": "2027-03-30",
+    "got": "2027-03-31"
+   },
+   "expect": {
+    "n.state": "in",
+    "n.fy": 2026
+   }
+  },
+  {
+   "name": "PPF by UPI, credited 1 April: not confirmed",
+   "in": {
+    "what": "ppf",
+    "how": "upi",
+    "pd": "2027-03-31",
+    "got": "2027-04-01"
+   },
+   "expect": {
+    "n.state": "risk"
+   }
+  },
+  {
+   "name": "Tax cheque handed in 31 March, clears 2 April: presentation date",
+   "in": {
+    "what": "tax",
+    "how": "chq",
+    "pd": "2027-03-31",
+    "got": "2027-04-02"
+   },
+   "expect": {
+    "n.state": "tender",
+    "n.fy": 2026
+   }
+  },
+  {
+   "name": "Tax by NEFT landing 1 April: not confirmed",
+   "in": {
+    "what": "tax",
+    "how": "net",
+    "pd": "2027-03-31",
+    "got": "2027-04-01"
+   },
+   "expect": {
+    "n.state": "risk"
+   }
+  },
+  {
+   "name": "ELSS SIP 31 March, units 1 April: not confirmed, 3 pm note",
+   "in": {
+    "what": "elss",
+    "how": "auto",
+    "pd": "2027-03-31",
+    "got": "2027-04-01"
+   },
+   "expect": {
+    "n.state": "risk",
+    "notes": "~3 pm"
+   }
+  },
+  {
+   "name": "NPS planned for 20 March 2027: 11 days left, 1:30 note, calendar note",
+   "in": {
+    "what": "nps",
+    "how": "net",
+    "pd": "2027-03-20"
+   },
+   "expect": {
+    "n.state": "wait",
+    "n.left": 11,
+    "notes": "~1:30 pm"
+   }
+  },
+  {
+   "name": "Paying on the last day",
+   "in": {
+    "what": "life",
+    "how": "card",
+    "pd": "2027-03-31"
+   },
+   "expect": {
+    "n.state": "wait",
+    "n.left": 0,
+    "sub": "~last day"
+   }
+  },
+  {
+   "name": "Past year, no landing date: find it",
+   "in": {
+    "what": "health",
+    "how": "card",
+    "pd": "2026-03-31"
+   },
+   "expect": {
+    "n.state": "find",
+    "n.fy": 2025
+   }
+  },
+  {
+   "name": "1 April 2027 is the new year",
+   "in": {
+    "what": "don",
+    "how": "upi",
+    "pd": "2027-04-01",
+    "got": "2027-04-01"
+   },
+   "expect": {
+    "n.state": "in",
+    "n.fy": 2027
+   }
+  },
+  {
+   "name": "Reached before it was paid",
+   "in": {
+    "what": "fd",
+    "how": "net",
+    "pd": "2027-03-20",
+    "got": "2027-03-19"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

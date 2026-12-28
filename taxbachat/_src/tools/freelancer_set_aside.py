@@ -101,7 +101,8 @@ def tools(ui):
               ("gst-registration-checker", "Do you need GST registration?"),
               ("income-proof-pack", "Income proof pack for a visa or loan", "en"),  # round-67 income-proof-pack
               ("freelancer-invoice-maker", "Make an invoice with GST and TDS", "en"),  # round-68 freelancer-invoice-maker
-              ("gig-worker-earnings-calculator", "Ride or drive for an app? Your real hourly pay", "en")],  # round-84 gig-worker-earnings-calculator
+              ("gig-worker-earnings-calculator", "Ride or drive for an app? Your real hourly pay", "en"),
+              ("gig-social-security-checker", "App worker? See if you can register for benefits", "en")],  # round-84 gig-worker-earnings-calculator
         assume="Information, not advice. The income tax to set aside is the extra tax your fees add for the year (in the "
                "regime that costs less), spread evenly over the year's fees, less the TDS each client cut. GST to set "
                "aside is the GST you charged, in full: input tax credit is not taken off. Your salary's own TDS is "

@@ -10,8 +10,7 @@ Read on 27 December 2026 in the Gazette text of the Income-tax Act, 2025 (egazet
     is higher"; 58(11)(a) (page 91): an "eligible assessee" is one who "does not earn any income in the nature of commission or
     brokerage" and "does not carry on any agency business". The Finance Act, 2026 omits only 58(11)(a)(i).
 Not confirmed, so not used and said on the page: whether app work is commission or agency income, which decides if the
-presumptive scheme is open; the benefits for gig workers under the Code on Social Security, 2020 (its text and the labour
-ministry's site could not be read)."""
+presumptive scheme is open. The gig worker part of the Code on Social Security, 2020 is on tools/gig_security.py (round 115)."""
 
 SLUG = "gig-worker-earnings-calculator"
 VERIFIED = "2026-12-27"
@@ -73,7 +72,8 @@ def tools(ui):
         empty="Enter what the apps paid you in a normal month.",
         out_title="What you really earn",
         rbar=True,
-        next=[("vehicle-total-cost-of-ownership", "What your vehicle costs over the years"),
+        next=[("gig-social-security-checker", "Can you register for gig worker social security?", "en"),  # round-115
+              ("vehicle-total-cost-of-ownership", "What your vehicle costs over the years"),
               ("presumptive-tax-calculator", "Tax on a small business, the simpler scheme"),
               ("freelancer-tax-set-aside", "Paid fee by fee? Keep a set-aside ledger", "en"),
               ("shop-price-margin-calculator", "Sell things too? Set your price", "en")],
@@ -117,7 +117,8 @@ def tools(ui):
                  "petrol, repairs, EMI or the time you wait between orders."),
                 ("Should I count waiting time?", "Yes. If you are out and ready for orders, that is time you can’t use for other work."),
                 ("Are there government benefits for gig workers?", "The Code on Social Security, 2020 speaks of schemes for gig and "
-                 "platform workers. We could not check the current benefits or how to join, so ask your app or your state labour office."),
+                 "platform workers. Registration is open, but we found no notice that the new benefits have started. See the "
+                 f"{t('gig-social-security-checker', 'gig worker social security check')}."),  # round-115
                 ("Is anything I type sent anywhere?", "No. It is worked out in your browser. It may be kept on this device so you can "
                  "come back to it; Start again clears it."),
             ])),

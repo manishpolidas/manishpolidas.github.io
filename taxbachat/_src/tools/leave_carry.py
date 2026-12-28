@@ -53,7 +53,8 @@ def tools(ui):
         next=[("leave-encashment-calculator", "See the tax on cash for unused leave"),
               ("full-and-final-settlement-calculator", "Leaving the job? Work out your last pay"),
               ("overtime-and-per-day-salary-calculator", "Find what one day of your pay is worth", "en"),
-              ("salary-not-paid-on-time", "Money not paid? What to do", "en")],
+              ("salary-not-paid-on-time", "Money not paid? What to do", "en"),
+              ("labour-code-salary-impact", "Will the labour code change your take-home?", "en")],  # round-115
         assume="Your days are all earned leave from this employer, up to the end of the calendar year. We read refused leave as coming on top of the 30 days. State shop laws, state rules and "
                "the central rules of 2026 are not checked here: they can add to this or change it.",
         small="Information, not advice. Not connected with any labour office.",

@@ -1,0 +1,22 @@
+{
+ "page": "gst-lut-renewal-checker/",
+ "fn": "gst-lut-renewal-checker",
+ "today": "2027-03-10",
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true, "emptySub": "~Enter the date"}},
+  {"name": "Bill 10 Apr 2027, LUT for 2026-27 only: new one; 5,00,000 at 18% = 90,000; 90,000 x 18% x 30/365 = 1,331.5 -> 1,332", "in": {"nxt": "2027-04-10", "cov": "cy", "val": 500000, "rate": 18}, "expect": {"n.state": "need", "n.year": 2027, "n.igst": 90000, "n.interest30": 1332, "n.events": 1, "verdict": "~2027-28"}},
+  {"name": "31 Mar 2027 is still 2026-27: covered, renew next", "in": {"nxt": "2027-03-31", "cov": "cy"}, "expect": {"n.state": "okrenew", "n.year": 2026, "n.events": 1}},
+  {"name": "1 Apr 2027 is the new year", "in": {"nxt": "2027-04-01", "cov": "cy"}, "expect": {"n.state": "need", "n.year": 2027}},
+  {"name": "Both years filed", "in": {"nxt": "2027-04-01", "cov": "both"}, "expect": {"n.state": "ok", "n.events": 0}},
+  {"name": "Only the new year filed, bill in March", "in": {"nxt": "2027-03-20", "cov": "ny"}, "expect": {"n.state": "need", "n.year": 2026}},
+  {"name": "Bill already sent with no LUT", "in": {"nxt": "2027-02-01", "cov": "none"}, "expect": {"n.state": "late", "verdict": "~now"}},
+  {"name": "Bill dated today is not late", "in": {"nxt": "2027-03-10", "cov": "none"}, "expect": {"n.state": "need"}},
+  {"name": "Not registered", "in": {"nxt": "2027-04-10", "reg": "no"}, "expect": {"n.state": "noreg"}},
+  {"name": "Prosecuted: bond", "in": {"nxt": "2027-04-10", "pros": true}, "expect": {"n.state": "bond"}},
+  {"name": "Date before the years covered", "in": {"nxt": "2026-03-31"}, "expect": {"empty": true, "emptySub": "~from 1 Apr 2026"}},
+  {"name": "Date after the years covered", "in": {"nxt": "2028-04-01"}, "expect": {"empty": true}},
+  {"name": "Service bill 15 Jun 2026: one year is 15 Jun 2027, plus 15 days = 30 Jun 2027", "in": {"nxt": "2027-04-10", "cov": "both", "kind": "s", "inv": "2026-06-15"}, "expect": {"n.payBy": "2027-06-30", "n.events": 1}},
+  {"name": "Goods bill 30 Nov 2026: three months is 28 Feb 2027, plus 15 days = 15 Mar 2027", "in": {"nxt": "2027-04-10", "cov": "both", "kind": "g", "inv": "2026-11-30"}, "expect": {"n.payBy": "2027-03-15"}},
+  {"name": "Goods bill 1 Nov 2026: 1 Feb 2027 plus 15 days = 16 Feb 2027, passed, so no reminder", "in": {"nxt": "2027-04-10", "cov": "both", "kind": "g", "inv": "2026-11-01"}, "expect": {"n.payBy": "2027-02-16", "n.events": 0}}
+ ]
+}

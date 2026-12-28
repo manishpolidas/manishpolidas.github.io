@@ -94,6 +94,7 @@ def tools(ui):
         assume="For a business already registered for GST. One unpaid bill at a time. The 180 days are counted from the day after the bill date.",
         small="Information, not advice. Not connected with the GST department. Dates can be extended: check the GST portal before you rely on one.",
         next=[("april-new-tax-year-checklist", "Income tax: what to do on 1 April", "en"),  # round-93
+              ("gst-lut-renewal-checker", "You export? See if you need a new LUT", "en"),  # round-113
               ("gst-late-fee-interest-calculator", "Already late? See the late fee and interest", "en"),
               ("year-end-31-march-planner", "Income tax: plan before 31 March"),
               ("shop-start-path", "Opening another shop? Start here", "en"),

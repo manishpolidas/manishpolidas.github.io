@@ -4694,6 +4694,23 @@ Q("train-ticket-refund", "misc", "How much comes back if I cancel a train ticket
   tl=["train-ticket-refund-calculator", "failed-transaction-compensation-calculator"], alt=["train ticket cancellation charges", "irctc refund rules", "waiting ticket refund", "train late refund", "tatkal ticket refund"],
   kw="train railway irctc ticket cancel refund charge waiting rac tatkal", s=["pib"], ck="2026-12-28")
 # ---- END round-111 life-certificate-due-checker, consumer-complaint-route, train-ticket-refund-calculator
+# ---- BEGIN round 113 gst-lut-renewal-checker, efiling-login-recovery, pan-correction-guide (official pages read 28 December 2026)
+Q("lut-renewal", "biz", "Do I need to renew my LUT every year?",
+  "Yes. A letter of undertaking covers one financial year. File a new Form GST RFD-11 before your first export bill on or after 1 April. Forgot? File it now: "
+  "the officer may accept it late. Otherwise you may have to pay IGST first and claim it back.",
+  tl=["gst-lut-renewal-checker", "gst-export-checker"], alt=["lut renewal", "gst lut last date", "forgot to file lut", "export without lut", "rfd-11 filing"],
+  kw="lut letter of undertaking renewal rfd-11 export expired year", s=["cbic"], ck="2026-12-28")
+Q("efiling-login-lost", "filing", "I forgot my income tax portal password. How do I get back in?",
+  "Type www.incometax.gov.in yourself and use Forgot Password. You can reset with an OTP to the portal’s mobile and email, your Aadhaar mobile, a validated bank account, net banking or a "
+  "digital signature. None of these? Call 1800 103 0025. Never use a link from a message.",
+  tl=["efiling-login-recovery", "tax-message-scam-checker"], alt=["forgot income tax portal password", "income tax account locked", "reset password without mobile number", "income tax login problem", "efiling user id forgot"],
+  kw="login password forgot reset locked unlock efiling portal user id otp", s=["efile"], ck="2026-12-28")
+Q("pan-correction-how", "filing", "How do I correct my name or date of birth on my PAN?",
+  "Ask Protean or UTIITSL for a change in PAN details, not a new PAN. Attach a paper that shows the right detail. For date of birth, Aadhaar is not on the official list for a new PAN; "
+  "a Class 10 certificate or passport is. The number stays the same.",
+  tl=["pan-correction-guide", "name-mismatch-checker"], alt=["pan correction", "pan card name change", "pan card date of birth correction", "pan name change after marriage", "lost pan card"],
+  kw="pan card correction change name date of birth address reprint lost duplicate", s=["efile"], ck="2026-12-28")
+# ---- END round 113 gst-lut-renewal-checker, efiling-login-recovery, pan-correction-guide
 
 def pages(ui):
     E = ui.E

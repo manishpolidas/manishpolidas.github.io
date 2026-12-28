@@ -242,7 +242,8 @@ def tools(ui):
              + fld("rate", "IGST rate", "", "18", dec=True, val="18")))
     ex = dict(
         slug="gst-export-checker", group="business", order=55,
-        next=[("gst-itc-calculator", "Work out input tax credit"), ("gst-due-dates", "GST due dates")],
+        next=[("gst-itc-calculator", "Work out input tax credit"), ("gst-due-dates", "GST due dates"),
+              ("gst-lut-renewal-checker", "Need a new LUT this April? Check", "en")],
         name="GST export checker",
         blurb="Is your service an export under the IGST Act, LUT or IGST with a refund, the papers to keep, and a note on goods.",
         keywords=["export of services", "lut", "rfd-11", "zero rated", "firc", "freelancer", "igst refund", "foreign client"],

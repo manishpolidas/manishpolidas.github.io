@@ -8,6 +8,9 @@
 .fits a>span{padding:7px 0;line-height:1.25}
 .fits .dk-why{font-style:normal;font-weight:400}
 .fits .dk-of{display:block;font-size:14px;font-weight:400;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.dk-keep{flex-flow:row wrap;gap:0 18px;align-items:center}.dk-keep p{flex-basis:100%}
+.papers li.dk-more{padding:0;border:0}
+@media(max-width:759px){.has .desk h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .dk-more button{min-height:44px;font-weight:600}
 #toast .lnk{margin-inline-start:14px;min-height:44px;color:inherit;font-weight:700}
 @media(min-width:760px){.dk-more{display:none!important}}

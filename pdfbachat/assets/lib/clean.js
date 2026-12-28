@@ -36,7 +36,7 @@ const sum = (l) => l.reduce((a, x) => a + x[1], 0);
 const DESK = ["pdfbachat", "hand"], BOARD = ["pdfbachat-board", "kv"], PLACE = /^pb-read-[0-9a-f]{16}$/;
 /** key: [what to call it, the pages that hold it in memory and could write it back] */
 const NAMES = {
-  "pb-desk": [() => "small notes about the desk"], "pb-off": [() => "small notes about the desk"],
+  "pb-desk": [() => "the time you last used the desk"], "pb-off": [() => "which desk papers were ticked"],
   "pb-cv": [() => "resume", ["resume-builder"]], "pdfbachat-doc": [() => "document draft", ["create-pdf"]], "pb-hand": [(v) => (many(v) ? plural(many(v), "letter") + " in your handwriting" : "an empty list of handwritten letters"), ["text-to-handwriting", "pdf-to-handwriting"]],
   "pdfbachat.signature": [(v) => [v?.sign && "signature", Object.keys(v || {}).some((k) => k !== "sign") && "initials"].filter(Boolean).join(" and ") || "signature", ["sign-pdf", "edit-pdf"]],
   "pb-packs": [(v) => plural(many(v), "upload list"), ["upload-pack"]], "pb-recipes": [(v) => plural(many(v), "workflow recipe"), ["workflow"]], "pb-gemini-key": [() => "Google Gemini key", ["summarize-pdf", "chat-with-pdf", "translate-pdf", "flashcards-from-pdf"]],
@@ -152,7 +152,7 @@ function mount(root) {
     const { n, parts } = g.about(raw), err = el("p.bad", { hidden: true, role: "alert" }), i = el("input", { type: "text", inputmode: "numeric", autocomplete: "off", id: "cl-n", onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); i.closest("form").querySelectorAll(".acts button")[1].click(); } } });
     const how = await dialog("Save a backup first?", el("div", {}, el("p", {}, `${g.name}: ${parts.join(", ") || "only your details"}. ${g.screen === "this page" ? "The backup is a file you can put back at the bottom of this page." : `The backup is a file you can put back with Restore in ${g.screen}, or at the bottom of this page.`} Nothing is removed until you press the Remove button.`), n > 0 && el("div.fld", {}, el("label", { for: "cl-n" }, `To go on without a backup, type ${n}`), i), err), [
       { label: "Save backup", value: () => "file" },
-      { label: "Remove without a backup", ghost: true, value: () => { if (!n || i.value.replace(/[\s,]/g, "") === String(n)) return "none"; err.textContent = `Type ${n} in the box to go on without a backup.`; err.hidden = false; i.focus(); return false; } },
+      { label: "Tick without a backup", ghost: true, value: () => { if (!n || i.value.replace(/[\s,]/g, "") === String(n)) return "none"; err.textContent = `Type ${n} in the box to go on without a backup.`; err.hidden = false; i.focus(); return false; } },
       { label: "Keep them", ghost: true, value: () => null }]);
     if (!how) return false;
     if (how === "file") { try { raw = g.raw(); } catch { return false; } download(new Blob([raw], { type: "application/json" }), g.file); }

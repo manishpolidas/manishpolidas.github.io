@@ -8,4 +8,3 @@
 @media(min-width:900px){.ph-two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}}
 @media(pointer:coarse){.ph-zoom input{height:48px}}
 @media(max-width:640px){.ph-card{grid-template-columns:minmax(0,1fr);gap:12px}.ph-pic img{max-height:220px}}
-.ph-more summary{min-height:52px;display:flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.ph-more summary:before{content:"+";width:20px;font-weight:700}.ph-more[open] summary:before{content:"−"}

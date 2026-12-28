@@ -190,14 +190,14 @@ function mount(root) {
     const ok = ready(), all = asked(), some = rows.some((r) => r.files.length), wrong = all.find((r) => r.st?.bad || r.msg || Number.isNaN(figure(r.size))), done = all.length && ok.length === all.length;
     busy(some || all.length > 1); go.hidden = !!done && !running; go.disabled = running || !!opening || !some; saveB.disabled = !all.length;
     go.classList.toggle("ghost", ok.length > 0 && !running); go.textContent = ok.length && !running ? "Do the rest" : "Make them fit";
-    zip.hidden = !ok.length || running; zip.textContent = ok.length === 1 ? "Download the one ready" : `Download ${ok.length} files (ZIP)`;
-    sum.hidden = running || !(ok.length || wrong); sum.replaceChildren(done ? `All ${plural(ok.length, "paper")} ready. Look at each file before you upload it.` : `${ok.length} of ${all.length} ready. `, ...(wrong && !done ? [el("button.lnk", { type: "button", onclick: () => { wrong.li.scrollIntoView({ block: "center" }); wrong.addF.focus({ preventScroll: true }); } }, `See line ${rows.indexOf(wrong) + 1}`)] : []));
+    zip.hidden = !ok.length || running; zip.textContent = ok.length === 1 ? "Download" : `Download ${ok.length} files (ZIP)`;
+    sum.hidden = running || !(ok.length || wrong); sum.replaceChildren(done ? ok.length === 1 ? "Your paper is ready. Look at it before you upload it." : `All ${ok.length} papers are ready. Look at each file before you upload it.` : `${ok.length} of ${all.length} ready. `, ...(wrong && !done ? [el("button.lnk", { type: "button", onclick: () => { wrong.li.scrollIntoView({ block: "center" }); wrong.addF.focus({ preventScroll: true }); } }, `See line ${rows.indexOf(wrong) + 1}`)] : []));
   }
   function addText(text) {
     const lines = text.split(/\r?\n/).filter((x) => x.trim()), got = lines.slice(0, MAX_LINES).map(readLine).filter(Boolean); if (!got.length) { say("No papers were found in that text. Put one on each line, like: Marksheet, PDF, 300 KB"); return false; }
     for (const r of rows.filter(blank)) { rows.splice(rows.indexOf(r), 1); r.li.remove(); }
     const made = got.map(add), odd = made.filter((r) => r.ask.length).map((r) => rows.indexOf(r) + 1), skipped = Math.min(lines.length, MAX_LINES) - got.length;
-    say([`${plural(got.length, "line")} read.`, odd.length ? `Something was guessed or missing on ${odd.length === 1 ? "line" : "lines"} ${odd.join(", ")}, so check ${odd.length === 1 ? "it" : "them"} below.` : "Check them against the form.", skipped && `${plural(skipped, "line")} left out as a heading or empty.`, lines.length > MAX_LINES && `Only the first ${MAX_LINES} lines were used.`].filter(Boolean).join(" ")); after(); return true;
+    say([`${plural(got.length, "line")} read.`, odd.length ? `Something was guessed or missing on ${odd.length === 1 ? "line" : "lines"} ${odd.join(", ")}, so check ${odd.length === 1 ? "it" : "them"} below.` : got.length === 1 ? "Check it against the form." : "Check them against the form.", skipped && `${plural(skipped, "line")} left out as a heading or empty.`, lines.length > MAX_LINES && `Only the first ${MAX_LINES} lines were used.`].filter(Boolean).join(" ")); after(); return true;
   }
 
   /* Files */

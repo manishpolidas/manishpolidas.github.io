@@ -1,6 +1,6 @@
 // Passport photo print sheet: crop a face photo to a size typed in mm, fill 4 x 6 inch, 5 x 7 inch or A4 paper with it at true size, with cut lines.
 // The size always comes from the person. No official size is built in, and none is suggested.
-import { L, el, out, savePdf, toBytes, embedPic, loadImage, drawLine, download, tick, UserError, FAM } from "./core.js";
+import { L, el, out, savePdf, toBytes, embedPic, loadImage, drawLine, download, tick, size as inKb, UserError, FAM } from "./core.js";
 import { dropzone, fields, meter, results, busy, toast } from "./ui.js";
 import { button } from "./kit.js";
 
@@ -64,7 +64,7 @@ async function open(f) {
   const W = im.naturalWidth || im.width || 1000, H = im.naturalHeight || im.height || 1000, k = Math.min(1, Math.sqrt(FULL / (W * H))), [full, g] = canvas(W * k, H * k);
   g.drawImage(im, 0, 0, full.width, full.height); await tick();
   const v = Math.min(1, VIEW / Math.max(full.width, full.height)), [view, q] = canvas(full.width * v, full.height * v); q.drawImage(full, 0, 0, view.width, view.height);
-  return { name: f.name, W, H, full, view, w: full.width, h: full.height };
+  return { name: f.name, bytes: f.size, W, H, full, view, w: full.width, h: full.height };
 }
 /** at: x, y is the middle of the crop in pixels of the turned photo, k the zoom (1 just fills the frame), turn 0 to 3. Keeps the crop inside the photo and returns its width and height. */
 function crop(p, at, ar) {
@@ -96,7 +96,7 @@ function mount(root) {
   const paper = el("canvas", { role: "img" }), count = el("p.ps-count", { role: "status" }), why = el("p.small", {}), wrap = el("div.ps-paper", {}, paper);
   const two = el("div.ps-two", { hidden: true }, el("div", {}, el("section.step", {}, el("h2", {}, "2. Size and paper"), f.box, bad),
     el("section.step", {}, el("h2", {}, "3. Place the face"), stage, hint, soft, el("div.ps-zoom", {}, ib("−", "Zoom out", () => by(1 / 1.1)), zoom, ib("+", "Zoom in", () => by(1.1))), el("div.ps-move", { role: "group", "aria-label": "Move the photo" }, ib("←", "Move photo left", () => move(-0.02, 0)), ib("↑", "Move photo up", () => move(0, -0.02)), ib("↓", "Move photo down", () => move(0, 0.02)), ib("→", "Move photo right", () => move(0.02, 0))),
-      el("details.ps-more", {}, el("summary", {}, "More ways to adjust"), el("p.acts", {}, button("Quarter turn", turn), button("Start again", reset))))), el("section.step.ps-side", {}, el("h2", {}, "4. Your sheet"), wrap, count, why, o.box, badN));
+      el("details.ps-more.plus", {}, el("summary", {}, "More ways to adjust"), el("p.acts", {}, button("Quarter turn", turn), button("Start again", reset))))), el("section.step.ps-side", {}, el("h2", {}, "4. Your sheet"), wrap, count, why, o.box, badN));
   const go = el("button.btn", { type: "button", onclick: run }), plate = el("div.plate.work.ps-work", {}, el("section.step", {}, el("h2", {}, "1. Your photo"), dz.box, file, cam), two, el("section.step.run", {}, el("p.acts", {}, go), m.box));
   root.append(plate, res);
 
@@ -160,7 +160,7 @@ function mount(root) {
 
   async function add(x) {
     if (working) return; working = true; res.hidden = true; m.set(0.4, "Opening the photo…"); await new Promise((r) => setTimeout(r, 30)); let e;
-    try { pic = await open(x); reset(); file.textContent = `${pic.name}, ${num(pic.W)} × ${num(pic.H)} pixels`; } catch (err) { e = err; }
+    try { pic = await open(x); reset(); file.textContent = `${pic.name} · ${inKb(pic.bytes)} · ${num(pic.W)} × ${num(pic.H)} pixels`; } catch (err) { e = err; }
     working = false; busy(!!pic); show(); if (e) m.fail(e); else m.done();
   }
   /** Same crop for both files. The PDF keeps the photo's own detail, from 300 up to 600 dpi. */

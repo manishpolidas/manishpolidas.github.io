@@ -40,7 +40,7 @@ async function open(f) {
   const W = im.naturalWidth || 1000, H = im.naturalHeight || 1000, k = Math.min(1, Math.sqrt(FULL / (W * H)));
   await tick(); const full = shrink(im, W * k, H * k); await tick();
   const v = Math.min(1, VIEW / Math.max(full.width, full.height));
-  return { name: f.name, W, H, full, w: full.width, h: full.height, view: shrink(full, full.width * v, full.height * v) };
+  return { name: f.name, bytes: f.size, W, H, full, w: full.width, h: full.height, view: shrink(full, full.width * v, full.height * v) };
 }
 function shrink(im, w, h) { const c = el("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); return c; }
 
@@ -157,7 +157,7 @@ function slot(d, changed) {
   const place = el("section.step", { hidden: true }, el("h2", {}, "2. Place it in the frame"), stage, hint, tools);
   me.f = f; me.file = file; me.box = el("div.ph-two", { hidden: true }, place, el("section.step", {}, el("h2", {}, "3. What the form asks for"), f.box, px));
   // Dpi and the kind of file are rarely needed, so they wait under More until the unit calls for dpi.
-  const few = ["dpi", "type"].map((n) => [...f.box.children].find((r) => r.querySelector("label").textContent.startsWith({ dpi: "Dpi", type: "Save as" }[n]))), extra = el("details.ph-more", {}, el("summary", {}, "More: dpi and file type"), few); f.box.append(extra);
+  const few = ["dpi", "type"].map((n) => [...f.box.children].find((r) => r.querySelector("label").textContent.startsWith({ dpi: "Dpi", type: "Save as" }[n]))), extra = el("details.plus", {}, el("summary", {}, "More: dpi and file type"), few); f.box.append(extra);
   const ar = () => { const p = pixels(f.val); if (p && p[0] > 0 && p[1] > 0) return clamp(p[0] / p[1], 0.05, 20); if (f.val.w > 0 && f.val.h > 0) return clamp(f.val.w / f.val.h, 0.05, 20); const [w, h] = turned(me.pic, at); return clamp(w / h, 0.05, 20); };
   me.ar = ar;
 
@@ -191,7 +191,7 @@ function slot(d, changed) {
   stage.addEventListener("wheel", (e) => { if (!e.ctrlKey) return; e.preventDefault(); by(Math.exp(-e.deltaY / 200)); }, { passive: false });
   new ResizeObserver(paint).observe(stage);
 
-  me.set = (p) => { me.pic = p; at.turn = 0; at.k = 1; at.x = p.w / 2; at.y = p.h / 2; cleanView(); place.hidden = false; file.textContent = `${p.name}, ${num(p.W)} × ${num(p.H)} pixels`; touch(); };
+  me.set = (p) => { me.pic = p; at.turn = 0; at.k = 1; at.x = p.w / 2; at.y = p.h / 2; cleanView(); place.hidden = false; file.textContent = `${p.name} · ${size(p.bytes)} · ${num(p.W)} × ${num(p.H)} pixels`; touch(); };
   me.make = async (progress) => {
     const v = f.val, o = wanted(v), name = `${d.id}-${o.W}x${o.H}.${o.type}`; progress(0.1, "Drawing…"); await tick();
     const c = await draw(me.pic, at, o.W, o.H, v.clean ? Math.max(0.01, v.power / 100) : 0), r = await fit(c, o, progress), file = out(name, r.b), rows = await check(r.b, o, file.blob), n = r.b.length;

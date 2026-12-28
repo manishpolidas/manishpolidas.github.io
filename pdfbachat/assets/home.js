@@ -28,7 +28,7 @@ function put(list, quiet) {
 const keepSay = el("p.small", { role: "status" }), keepBox = el("div.dk-keep", { hidden: true }, keepSay, el("button.lnk", { type: "button", onclick: clear }, "Clear the desk"), el("a.small", { href: base + "clear-browser/" }, "On a shared computer? Clear everything"));
 /* Clearing deletes at once. Undo puts the papers back from this page's memory, so leaving the page leaves nothing behind. */
 function clear() { const l = papers; papers = []; draw(); $("#open").focus(); later(() => store?.clear()); toast("The desk is clear.", { label: "Undo", run: () => { for (const p of l) if (p.st === "kept") p.st = ""; papers = l.concat(papers); draw(); keep(); $("#papers input, #papers button")?.focus(); } }); }
-$("#fits").after(keepBox);
+$("#paper .pb").after(keepBox);
 function draw() {
   const n = papers.length; if (n === 1) papers[0].off = false;
   document.body.classList.toggle("has", !!n); paper.classList.toggle("full", !!n);

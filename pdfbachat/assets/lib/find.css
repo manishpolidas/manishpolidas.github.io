@@ -18,3 +18,4 @@
 @media(min-width:900px){.sm-two.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px}.sm-dock .sm-view{position:sticky;top:12px;height:calc(100vh - 170px);min-height:380px;margin-top:10px}.sm-dock .sm-vf .btn:last-child{display:none}.sm-bar{grid-template-columns:auto minmax(0,1fr) minmax(0,.8fr);align-items:center;gap:8px 18px}.sm-first{grid-column:2/-1}}
 @media(max-width:899px){.sm-dock{display:none}}
 @media(max-width:640px){.sm .drop>.btn{width:100%}.sm .drop>.btn+.btn{margin:10px 0 0}.busy .sm .drop{display:grid;grid-template-columns:1fr 1fr;gap:8px}.busy .sm .drop>.btn{margin:0;padding:0 8px;font-size:15px}.busy .sm .drop>p{grid-column:1/-1}.sm-row{grid-template-columns:minmax(0,1fr)}.sm-row small{display:inline;margin-inline-start:8px}.sm-bar label{font-size:16px}.sm-bar>input{height:50px}.sm-bar{gap:6px}.sm-now .meter{font-size:14px}}
+@media(max-width:640px){.sm-whole small{display:none}}

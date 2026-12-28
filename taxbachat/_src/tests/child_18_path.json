@@ -1,0 +1,146 @@
+{
+ "page": "child-turns-18-checklist/",
+ "fn": "child-turns-18-checklist",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the day"
+   }
+  },
+  {
+   "name": "Page example, 15 Jan 2027: 1 Apr 2026 to 14 Jan = 289 days, 15 Jan to 31 Mar = 17+28+31 = 76. -45 = 1 Dec and -30 = 16 Dec 2026 both passed; +7 22 Jan, +10 25 Jan, +14 29 Jan, +21 5 Feb, +45 1 Mar, +60 16 Mar",
+   "in": {
+    "b18": "2027-01-15",
+    "bank": true,
+    "inc": true,
+    "inv": true,
+    "ppf": true
+   },
+   "expect": {
+    "n.par": 289,
+    "n.kid": 76,
+    "n.ret": "2027-07-31",
+    "n.ids": "ids,askbank,day,split,bank,f121,demat,mf,ppf,nom,gift,ret",
+    "n.dates": "ids:,askbank:,day:2027-01-15,split:2027-01-15,bank:2027-01-22,f121:2027-01-25,demat:2027-01-29,mf:2027-01-29,ppf:2027-02-05,nom:2027-03-01,gift:2027-03-16,ret:2027-07-31",
+    "verdict": "~15 January 2027"
+   }
+  },
+  {
+   "name": "Date only: no tax steps, and a new bank account instead of an update",
+   "in": {
+    "b18": "2027-01-15"
+   },
+   "expect": {
+    "n.par": 0,
+    "n.kid": 0,
+    "n.ids": "ids,day,newbank,nom"
+   }
+  },
+  {
+   "name": "Birthday on 1 April 2027: whole of 2026-27 is the parent's, 365 days; nothing of it is the child's",
+   "in": {
+    "b18": "2027-04-01",
+    "inc": true
+   },
+   "expect": {
+    "n.par": 365,
+    "n.kid": 0,
+    "n.ret": "2027-07-31",
+    "html": "~first day of a tax year"
+   }
+  },
+  {
+   "name": "Birthday on 2 April 2026: one day is the parent's, 364 the child's",
+   "in": {
+    "b18": "2026-04-02",
+    "inc": true
+   },
+   "expect": {
+    "n.par": 1,
+    "n.kid": 364
+   }
+  },
+  {
+   "name": "Birthday on 31 March 2027: 364 days the parent's, one day the child's",
+   "in": {
+    "b18": "2027-03-31",
+    "inc": true
+   },
+   "expect": {
+    "n.par": 364,
+    "n.kid": 1
+   }
+  },
+  {
+   "name": "Birthday on 1 April 2026: the year before (2025-26) is all the parent's; late return open to 31 Dec 2026",
+   "in": {
+    "b18": "2026-04-01",
+    "inc": true
+   },
+   "expect": {
+    "n.par": 365,
+    "n.kid": 0,
+    "n.ret": "2026-12-31",
+    "html": "~late return"
+   }
+  },
+  {
+   "name": "Leap year: 1 March 2028. 1 Apr 2027 to 29 Feb 2028 = 335 days, March = 31; no open return date yet",
+   "in": {
+    "b18": "2028-03-01",
+    "inc": true
+   },
+   "expect": {
+    "n.par": 335,
+    "n.kid": 31,
+    "n.ret": "",
+    "html": "~do not have an open return date"
+   }
+  },
+  {
+   "name": "Sukanya only",
+   "in": {
+    "b18": "2027-01-15",
+    "ssy": true,
+    "bank": true
+   },
+   "expect": {
+    "n.ids": "ids,askbank,day,bank,ssy,nom"
+   }
+  },
+  {
+   "name": "A date of birth typed by mistake",
+   "in": {
+    "b18": "2009-01-15"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~not the date of birth"
+   }
+  },
+  {
+   "name": "More than three years away",
+   "in": {
+    "b18": "2030-06-01"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~more than three years"
+   }
+  },
+  {
+   "name": "Four years ago",
+   "in": {
+    "b18": "2022-12-01"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~last three years"
+   }
+  }
+ ]
+}

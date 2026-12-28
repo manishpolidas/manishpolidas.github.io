@@ -1957,6 +1957,8 @@
   {"name": "Round-95 investment-complaint-route: Reach", "eval": "TLR(\"broker not replying to complaint\",\"invest-complaint\",\"investment-complaint-route\")"},
   {"name": "Round-95 investor-kyc-on-hold: Reach", "eval": "TLR(\"mutual fund kyc on hold\",\"invest-kyc-hold\",\"investor-kyc-on-hold\")"},
   {"name": "Round-95 flat-gst-checker: Reach", "eval": "TLR(\"builder charging gst on flat\",\"flat-gst\",\"flat-gst-checker\")"},
-  {"name": "Round-95 minor-bank-account-rules: Reach", "eval": "TLR(\"can my child open bank account\",\"minor-bank-account\",\"minor-bank-account-rules\")"}
+  {"name": "Round-95 minor-bank-account-rules: Reach", "eval": "TLR(\"can my child open bank account\",\"minor-bank-account\",\"minor-bank-account-rules\")"},
+  {"name": "Round-98 child-turns-18-checklist: Reach", "eval": "TLR(\"my child turned 18 what to do\",\"child-turns-18\",\"child-turns-18-checklist\")"},
+  {"name": "Round-98 senior-doorstep-banking: Reach", "eval": "TLR(\"bank services at home for senior citizen\",\"doorstep-banking\",\"senior-doorstep-banking\")"}
  ]
 }

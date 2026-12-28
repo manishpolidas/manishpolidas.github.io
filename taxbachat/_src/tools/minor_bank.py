@@ -70,6 +70,7 @@ def tools(ui):
         out_title="Your child’s account",
         next=[("child-income-clubbing-calculator", "Whose income is the interest? Work out the tax", "en"),
               ("minor-disabled-or-talent-income-checker", "The child earns money of their own", "en"),
+              ("child-turns-18-checklist", "Child turning 18? The full list, by date", "en"),  # round-98
               ("kyc-update-due-checker", "When the bank needs new KYC papers", "en"),
               ("bank-complaint-escalation", "Bank says no? How to complain", "en")],
         assume="Savings accounts and fixed or recurring deposits in a bank in India, for a child who lives in India. Post office accounts, demat accounts and accounts for a child living abroad have their own rules.",

@@ -1,0 +1,179 @@
+{
+ "page": "senior-doorstep-banking/",
+ "fn": "senior-doorstep-banking",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose"
+   }
+  },
+  {
+   "name": "Page example: 76, well, government or private bank",
+   "in": {
+    "age": "over",
+    "bank": "com",
+    "st": "new",
+    "cout": true,
+    "life": true
+   },
+   "expect": {
+    "n.state": "yes",
+    "n.duty": 1,
+    "n.want": 2,
+    "n.draft": "~more than 70 years old",
+    "html": "~life certificate"
+   }
+  },
+  {
+   "name": "Exactly 70 and well: ask",
+   "in": {
+    "age": "at",
+    "bank": "com"
+   },
+   "expect": {
+    "n.state": "near",
+    "sub": "~more than 70"
+   }
+  },
+  {
+   "name": "Exactly 70 with a certificate: age does not matter",
+   "in": {
+    "age": "at",
+    "ill": "cert",
+    "bank": "com"
+   },
+   "expect": {
+    "n.state": "yes"
+   }
+  },
+  {
+   "name": "Under 70 and well",
+   "in": {
+    "age": "under",
+    "bank": "sfb"
+   },
+   "expect": {
+    "n.state": "no",
+    "n.draft": "~[reason]"
+   }
+  },
+  {
+   "name": "Under 70, illness certified",
+   "in": {
+    "age": "under",
+    "ill": "cert",
+    "bank": "rrb"
+   },
+   "expect": {
+    "n.state": "yes",
+    "n.draft": "~certified by a doctor"
+   }
+  },
+  {
+   "name": "Under 70, no certificate yet",
+   "in": {
+    "age": "under",
+    "ill": "nocert",
+    "bank": "pay"
+   },
+   "expect": {
+    "n.state": "paper",
+    "next": "~Get a certificate"
+   }
+  },
+  {
+   "name": "Under 70, cannot see",
+   "in": {
+    "age": "under",
+    "ill": "eye",
+    "bank": "com"
+   },
+   "expect": {
+    "n.state": "yes",
+    "n.draft": "~cannot see well"
+   }
+  },
+  {
+   "name": "Over 70 without a certificate for an illness: age is enough",
+   "in": {
+    "age": "over",
+    "ill": "nocert",
+    "bank": "com"
+   },
+   "expect": {
+    "n.fit": "yes"
+   }
+  },
+  {
+   "name": "Urban co-operative bank: its choice, though over 70",
+   "in": {
+    "age": "over",
+    "bank": "ucb"
+   },
+   "expect": {
+    "n.state": "choice",
+    "n.duty": 0
+   }
+  },
+  {
+   "name": "District co-operative bank",
+   "in": {
+    "age": "over",
+    "bank": "rcb"
+   },
+   "expect": {
+    "n.state": "choice"
+   }
+  },
+  {
+   "name": "Local area bank: rule names no age",
+   "in": {
+    "age": "under",
+    "bank": "lab"
+   },
+   "expect": {
+    "n.state": "local",
+    "n.duty": 2
+   }
+  },
+  {
+   "name": "Not sure of the bank: the commercial bank rule, and said so",
+   "in": {
+    "age": "over",
+    "bank": "ns"
+   },
+   "expect": {
+    "n.state": "yes",
+    "n.duty": 1
+   }
+  },
+  {
+   "name": "Refused: a complaint, 30 days, Ombudsman",
+   "in": {
+    "age": "over",
+    "bank": "com",
+    "st": "no"
+   },
+   "expect": {
+    "n.draft": "~in 30 days",
+    "next": "~Ombudsman"
+   }
+  },
+  {
+   "name": "Charge not as told",
+   "in": {
+    "age": "over",
+    "bank": "com",
+    "st": "chg"
+   },
+   "expect": {
+    "n.draft": "~return anything taken above it",
+    "next": "~30 days"
+   }
+  }
+ ]
+}

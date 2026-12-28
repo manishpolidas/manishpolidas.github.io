@@ -84,7 +84,7 @@ E = {
         "2026-27 کا اپنا ٹرن اوور درج کریں: بینک، UPI یا کارڈ سے کتنا آیا، اور نقد کتنا۔",
     "Enter your fees for 2026-27: what came in by bank, UPI or card, and in cash.":
         "2026-27 کی اپنی فیس درج کریں: بینک، UPI یا کارڈ سے کتنی آئی، اور نقد کتنی۔",
-    "Presumptive profit": "مانا گیا منافع", "No turnover limit for goods vehicles": "مال بردار گاڑیوں کے لیے ٹرن اوور کی کوئی حد نہیں",
+    "Limit for presumptive tax": "تخمینی ٹیکس: حد", "Presumptive profit": "مانا گیا منافع", "No turnover limit for goods vehicles": "مال بردار گاڑیوں کے لیے ٹرن اوور کی کوئی حد نہیں",
     "Up to 12 tonnes": "12 ٹن تک", "Up to 10 vehicles at any time.": "کسی بھی وقت 10 گاڑیوں تک۔",
     "Not a heavy vehicle.": "بھاری گاڑی نہیں۔",
     "A vehicle of 12 tonnes or less gross weight is taken at ₹7,500 a month, so that is what is used.":

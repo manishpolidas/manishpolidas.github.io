@@ -80,7 +80,9 @@ async function trial(arg) {
     window.__fz = [];
     if (idx === "all") els.forEach((el) => set(el, val)); else if (idx !== -1) set(els[idx], val);
     await tick();
-    res.push({ txt: panel(), errs: window.__fz.slice() });
+    res.push({ txt: panel(), errs: window.__fz.slice(),
+      // text a translated page marks as English on purpose (i18n_fuzz.js leaves it out of its language check)
+      en: [...document.querySelectorAll("#tout [lang^=en],.out [lang^=en],#plans [lang^=en]")].map((e) => (e.innerText || "").replace(/[ \t]+/g, " ").trim()).filter(Boolean) });
   }
   if (idx === "all") els.forEach((el, i) => set(el, base[i])); else if (idx !== -1) set(els[idx], base[idx]);
   await tick();

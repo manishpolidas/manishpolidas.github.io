@@ -81,7 +81,7 @@ const english = L.englishRuns;
           const vname = vals[j][0];
           r.errs.forEach((e) => add(field, vname, "error", e.split("\n")[0]));
           F.CHECKS.forEach(([name, re]) => { const m = r.txt.match(re); if (m) add(field, vname, name, F.ctxOf(r.txt, m.index)); });
-          const en = english(r.txt);
+          const en = english((r.en || []).reduce((s, x) => s.split(x).join("§"), r.txt));
           if (en.length) add(field, vname, "english", en.map((x) => JSON.stringify(x.slice(0, 100))).join(" | "));
         });
       };

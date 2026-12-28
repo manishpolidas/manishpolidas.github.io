@@ -81,7 +81,7 @@ E = {
         "2026-27 चो तुमचो टर्नओव्हर घालात: बँक, UPI वा कार्डा वरवीं कितलें आयलें, आनी रोख कितलें.",
     "Enter your fees for 2026-27: what came in by bank, UPI or card, and in cash.":
         "2026-27 ची तुमची फी घालात: बँक, UPI वा कार्डा वरवीं कितली आयली, आनी रोख कितली.",
-    "Presumptive profit": "मानिल्लो नफो", "No turnover limit for goods vehicles": "माल वाहनां खातीर टर्नओव्हराची मर्यादा ना",
+    "Limit for presumptive tax": "अनुमानीत कर: मर्यादा", "Presumptive profit": "मानिल्लो नफो", "No turnover limit for goods vehicles": "माल वाहनां खातीर टर्नओव्हराची मर्यादा ना",
     "Up to 12 tonnes": "12 टनां मेरेन", "Up to 10 vehicles at any time.": "खंयच्याय वेळार 10 वाहनां मेरेन.",
     "Not a heavy vehicle.": "जड वाहन न्हय.",
     "A vehicle of 12 tonnes or less gross weight is taken at ₹7,500 a month, so that is what is used.":

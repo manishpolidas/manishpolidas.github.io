@@ -84,7 +84,7 @@ E = {
         "2026-27 మీ టర్నోవర్ నమోదు చేయండి: బ్యాంక్, UPI లేదా కార్డ్ ద్వారా, నగదుగా వచ్చినవి.",
     "Enter your fees for 2026-27: what came in by bank, UPI or card, and in cash.":
         "2026-27 మీ ఫీజులు నమోదు చేయండి: బ్యాంక్, UPI లేదా కార్డ్ ద్వారా, నగదుగా వచ్చినవి.",
-    "Presumptive profit": "తీసుకున్న లాభం", "No turnover limit for goods vehicles": "సరుకు వాహనాలకు టర్నోవర్ పరిమితి లేదు",
+    "Limit for presumptive tax": "అంచనా పన్ను: పరిమితి", "Presumptive profit": "తీసుకున్న లాభం", "No turnover limit for goods vehicles": "సరుకు వాహనాలకు టర్నోవర్ పరిమితి లేదు",
     "Up to 12 tonnes": "12 టన్నుల వరకు", "Up to 10 vehicles at any time.": "ఎప్పుడైనా 10 వాహనాల వరకు.",
     "Not a heavy vehicle.": "భారీ వాహనం కాదు.",
     "A vehicle of 12 tonnes or less gross weight is taken at ₹7,500 a month, so that is what is used.":

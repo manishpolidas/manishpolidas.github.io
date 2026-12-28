@@ -154,9 +154,9 @@ E = {
     'Rectification open until (section 287(8))':
         'درستگی اس تاریخ تک کھلی (دفعہ 287(8))',
     'Form 35 / 99':
-        'فارم 99',
+        'فارم 35 / 99',
     'Form 36 / 115':
-        'فارم 115',
+        'فارم 36 / 115',
     'As you entered':
         'جیسا آپ نے ڈالا',
     'Less tax already paid':

@@ -81,7 +81,7 @@ E = {
         "2026-27-ലെ നിങ്ങളുടെ വിറ്റുവരവ് നൽകുക: ബാങ്ക്, UPI അല്ലെങ്കിൽ കാർഡ് വഴിയും പണമായും ലഭിച്ചത്.",
     "Enter your fees for 2026-27: what came in by bank, UPI or card, and in cash.":
         "2026-27-ലെ നിങ്ങളുടെ ഫീസ് നൽകുക: ബാങ്ക്, UPI അല്ലെങ്കിൽ കാർഡ് വഴിയും പണമായും ലഭിച്ചത്.",
-    "Presumptive profit": "അനുമാനിത ലാഭം", "No turnover limit for goods vehicles": "ചരക്ക് വാഹനങ്ങൾക്ക് വിറ്റുവരവ് പരിധിയില്ല",
+    "Limit for presumptive tax": "അനുമാനിത നികുതി: പരിധി", "Presumptive profit": "അനുമാനിത ലാഭം", "No turnover limit for goods vehicles": "ചരക്ക് വാഹനങ്ങൾക്ക് വിറ്റുവരവ് പരിധിയില്ല",
     "Up to 12 tonnes": "12 ടൺ വരെ", "Up to 10 vehicles at any time.": "ഏത് സമയത്തും 10 വാഹനങ്ങൾ വരെ.",
     "Not a heavy vehicle.": "ഭാരമേറിയ വാഹനമല്ല.",
     "A vehicle of 12 tonnes or less gross weight is taken at ₹7,500 a month, so that is what is used.":

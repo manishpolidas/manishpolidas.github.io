@@ -81,7 +81,7 @@ E = {
         "2026-27 ৰ আপোনাৰ টাৰ্নঅভাৰ দিয়ক: বেংক, UPI বা কাৰ্ডেৰে কিমান আহিল, আৰু নগদ কিমান।",
     "Enter your fees for 2026-27: what came in by bank, UPI or card, and in cash.":
         "2026-27 ৰ আপোনাৰ মাচুল (fees) দিয়ক: বেংক, UPI বা কাৰ্ডেৰে কিমান আহিল, আৰু নগদ কিমান।",
-    "Presumptive profit": "ধৰি লোৱা লাভ", "No turnover limit for goods vehicles": "মালবাহী গাড়ীৰ বাবে টাৰ্নঅভাৰৰ কোনো সীমা নাই",
+    "Limit for presumptive tax": "আনুমানিক কৰ: সীমা", "Presumptive profit": "ধৰি লোৱা লাভ", "No turnover limit for goods vehicles": "মালবাহী গাড়ীৰ বাবে টাৰ্নঅভাৰৰ কোনো সীমা নাই",
     "Up to 12 tonnes": "12 টনলৈকে", "Up to 10 vehicles at any time.": "যিকোনো সময়ত 10 খন গাড়ীলৈকে।",
     "Not a heavy vehicle.": "গধুৰ গাড়ী নহয়।",
     "A vehicle of 12 tonnes or less gross weight is taken at ₹7,500 a month, so that is what is used.":

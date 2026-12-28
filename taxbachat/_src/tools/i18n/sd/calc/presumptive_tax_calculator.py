@@ -84,7 +84,7 @@ E = {
         "2026-27 لاءِ پنهنجو ٽرن اوور وجهو: بئنڪ، UPI يا ڪارڊ ذريعي ڇا آيو، ۽ نقد ۾.",
     "Enter your fees for 2026-27: what came in by bank, UPI or card, and in cash.":
         "2026-27 لاءِ پنهنجي في وجهو: بئنڪ، UPI يا ڪارڊ ذريعي ڇا آيو، ۽ نقد ۾.",
-    "Presumptive profit": "ورتل نفعو", "No turnover limit for goods vehicles": "مال گاڏين لاءِ ٽرن اوور جي ڪا حد ناهي",
+    "Limit for presumptive tax": "اندازي وارو ٽيڪس: حد", "Presumptive profit": "ورتل نفعو", "No turnover limit for goods vehicles": "مال گاڏين لاءِ ٽرن اوور جي ڪا حد ناهي",
     "Up to 12 tonnes": "12 ٽن تائين", "Up to 10 vehicles at any time.": "ڪنهن به وقت 10 گاڏين تائين.",
     "Not a heavy vehicle.": "ڳري گاڏي ناهي.",
     "A vehicle of 12 tonnes or less gross weight is taken at ₹7,500 a month, so that is what is used.":

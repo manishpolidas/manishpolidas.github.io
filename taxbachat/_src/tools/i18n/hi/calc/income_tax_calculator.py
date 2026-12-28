@@ -21,4 +21,5 @@ PAGE = dict(
         "पुरानी व्यवस्था में HRA, 80C, 80D और गृह ऋण का ब्याज जैसी कटौतियाँ मिलती हैं।",
         "नीचे के हिसाब में हर क़दम दिखता है, ताकि आप अपने Form 16 से मिलान कर सकें।"])])
 
-E, W, P = {}, {}, []
+E, W, P = {'About this much TDS a month, if your employer spreads it over 12 months': 'अगर नियोक्ता इसे 12 महीनों में बाँटे, तो हर महीने लगभग इतना TDS',
+           'About this much TDS a month, if your employer spreads it over 12 months and you have told them you want the old regime': 'अगर नियोक्ता इसे 12 महीनों में बाँटे, तो हर महीने लगभग इतना TDS (और आपने उन्हें बताया है कि आप पुरानी व्यवस्था चाहते हैं)'}, {}, []

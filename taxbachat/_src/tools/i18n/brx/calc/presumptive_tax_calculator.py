@@ -84,7 +84,7 @@ E = {
         "2026-27 नि नोंथांनि टार्नअभार लिर: बेंक, UPI एबा कार्डजों बेसेबां फैदों, आरो नगद बेसेबां।",
     "Enter your fees for 2026-27: what came in by bank, UPI or card, and in cash.":
         "2026-27 नि नोंथांनि फि लिर: बेंक, UPI एबा कार्डजों बेसेबां फैदों, आरो नगद बेसेबां।",
-    "Presumptive profit": "गनायनाय मुनाफा", "No turnover limit for goods vehicles": "मालनि गाडिनि थाखाय टार्नअभारनि सिमा गैया",
+    "Limit for presumptive tax": "प्रेजाम्पटिभ खाजना: सिमा", "Presumptive profit": "गनायनाय मुनाफा", "No turnover limit for goods vehicles": "मालनि गाडिनि थाखाय टार्नअभारनि सिमा गैया",
     "Up to 12 tonnes": "12 टन सिम", "Up to 10 vehicles at any time.": "जेब्लाबो 10 गाडि सिम।",
     "Not a heavy vehicle.": "गोरोम गाडि नङा।",
     "A vehicle of 12 tonnes or less gross weight is taken at ₹7,500 a month, so that is what is used.":

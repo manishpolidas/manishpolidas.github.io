@@ -110,7 +110,10 @@ function scan(sel) {
     return r;
   };
   for (let i = items.length - 1; i >= 0; i--) {
-    const it = items[i], v = visibleIn(it.e);
+    const it = items[i];
+    let v = visibleIn(it.e);
+    // Text also stops at its own element's edge when that hides overflow (the one-line intro on phones).
+    if (it.k === "t" && /hidden|clip/.test(cs(it.e).overflowY)) { const q = it.e.getBoundingClientRect(); v = { l: Math.max(v.l, q.left), r: Math.min(v.r, q.right), t: Math.max(v.t, q.top), b: Math.min(v.b, q.bottom) }; }
     // a control's own box also clips when it hides overflow, so use its parent's view for controls
     const r = { l: Math.max(it.r.l, v.l), r: Math.min(it.r.r, v.r), t: Math.max(it.r.t, v.t), b: Math.min(it.r.b, v.b) };
     if (r.r - r.l < 1 || r.b - r.t < 1) { items.splice(i, 1); continue; }

@@ -209,7 +209,7 @@
       return {
         verdict: verdict, sub: sub, hint: hint,
         cmp: [box(N, "new"), box(O, "old")],
-        rows: tdsMonth ? [['<span lang="en-IN">About this much TDS a month, if your employer spreads it over 12 months' +
+        rows: tdsMonth ? [[(/^(en|hi)/i.test(document.documentElement.lang || "en") ? "<span>" : '<span lang="en-IN">') + 'About this much TDS a month, if your employer spreads it over 12 months' +
           (best === "old" ? " and you have told them you want the old regime" : "") + "</span>", tdsMonth]] : null,
         table: { head: ["", "New regime", "Old regime"], rows: trows, foot: foot },
         work: steps, notes: notes,

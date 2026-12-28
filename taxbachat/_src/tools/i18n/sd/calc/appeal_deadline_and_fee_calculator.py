@@ -154,9 +154,9 @@ E = {
     'Rectification open until (section 287(8))':
         'درستگي هن تاريخ تائين کليل (دفعو 287(8))',
     'Form 35 / 99':
-        'فارم 99',
+        'فارم 35 / 99',
     'Form 36 / 115':
-        'فارم 115',
+        'فارم 36 / 115',
     'As you entered':
         'جيئن توهان وڌو',
     'Less tax already paid':

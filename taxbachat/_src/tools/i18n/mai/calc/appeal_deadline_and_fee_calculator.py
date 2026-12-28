@@ -154,9 +154,9 @@ E = {
     'Rectification open until (section 287(8))':
         'सुधार एहि तारीख धरि खुजल (धारा 287(8))',
     'Form 35 / 99':
-        'फॉर्म 99',
+        'फॉर्म 35 / 99',
     'Form 36 / 115':
-        'फॉर्म 115',
+        'फॉर्म 36 / 115',
     'As you entered':
         'जेना अहाँ भरलहुँ',
     'Less tax already paid':

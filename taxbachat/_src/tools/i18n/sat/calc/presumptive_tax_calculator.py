@@ -81,7 +81,7 @@ E = {
     'Add each goods vehicle: its type, its weight and the months you owned it in 2026-27.': 'ᱯᱚᱨᱛᱤ ᱢᱟᱞ ᱜᱟᱲᱤ ᱥᱮᱞᱮᱫ ᱢᱮ: ᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱞᱮᱠᱟᱱ, ᱟᱹᱨᱜᱚ ᱟᱨ 2026-27 ᱨᱮ ᱟᱢ ᱟᱪᱟᱜ ᱛᱟᱦᱮᱸᱠᱟᱱ ᱪᱟᱸᱫᱚ᱾',
     'Enter your turnover for 2026-27: what came in by bank, UPI or card, and in cash.': '2026-27 ᱨᱮᱭᱟᱜ ᱟᱢᱟᱜ ᱴᱟᱨᱱᱳᱵᱷᱟᱨ ᱚᱞ ᱢᱮ: ᱵᱮᱝᱠ, UPI ᱥᱮ ᱠᱟᱲᱰ ᱦᱚᱛᱮᱛᱮ ᱟᱨ ᱱᱟᱜᱟᱫ ᱦᱤᱡᱩᱠᱟᱱ᱾',
     'Enter your fees for 2026-27: what came in by bank, UPI or card, and in cash.': '2026-27 ᱨᱮᱭᱟᱜ ᱟᱢᱟᱜ ᱯᱷᱤ ᱚᱞ ᱢᱮ: ᱵᱮᱝᱠ, UPI ᱥᱮ ᱠᱟᱲᱰ ᱦᱚᱛᱮᱛᱮ ᱟᱨ ᱱᱟᱜᱟᱫ ᱦᱤᱡᱩᱠᱟᱱ᱾',
-    'Presumptive profit': 'ᱟᱱᱫᱟ ᱞᱟᱵᱷ',
+    "Limit for presumptive tax": "ᱥᱤᱢᱟ (presumptive tax)", 'Presumptive profit': 'ᱟᱱᱫᱟ ᱞᱟᱵᱷ',
     'No turnover limit for goods vehicles': 'ᱢᱟᱞ ᱜᱟᱲᱤ ᱞᱟᱹᱜᱤᱫ ᱴᱟᱨᱱᱳᱵᱷᱟᱨ ᱥᱤᱢᱟ ᱵᱟᱹᱱᱩᱜ',
     'Up to 12 tonnes': '12 ᱴᱚᱱ ᱦᱟᱵᱤᱪ',
     'Up to 10 vehicles at any time.': 'ᱡᱟᱦᱟᱱ ᱚᱠᱛᱮ ᱦᱚ 10 ᱜᱟᱲᱤ ᱦᱟᱵᱤᱪ᱾',

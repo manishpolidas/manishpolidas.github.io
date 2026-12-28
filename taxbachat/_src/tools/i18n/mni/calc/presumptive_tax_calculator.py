@@ -84,7 +84,7 @@ E = {
         "2026-27ꯒꯤ ꯅꯍꯥꯛꯀꯤ ꯇꯔꯅꯣꯚꯔ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ: ꯕ꯭ꯌꯥꯟꯛ, UPI ꯅꯠꯇ꯭ꯔꯒ ꯀꯥꯔꯗꯀꯤ ꯃꯍꯨꯠꯇ ꯀꯌꯥ ꯂꯛꯈꯤꯕꯒꯦ, ꯑꯃꯁꯨꯡ ꯀ꯭ꯌꯥꯁꯇ ꯀꯌꯥ꯫",
     "Enter your fees for 2026-27: what came in by bank, UPI or card, and in cash.":
         "2026-27ꯒꯤ ꯅꯍꯥꯛꯀꯤ ꯐꯤ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ: ꯕ꯭ꯌꯥꯟꯛ, UPI ꯅꯠꯇ꯭ꯔꯒ ꯀꯥꯔꯗꯀꯤ ꯃꯍꯨꯠꯇ ꯀꯌꯥ ꯂꯛꯈꯤꯕꯒꯦ, ꯑꯃꯁꯨꯡ ꯀ꯭ꯌꯥꯁꯇ ꯀꯌꯥ꯫",
-    "Presumptive profit": "ꯂꯧꯕ ꯄ꯭ꯔꯐꯤꯠ", "No turnover limit for goods vehicles": "ꯒꯨꯗꯖ ꯒꯥꯗꯤꯁꯤꯡꯒꯤꯗꯃꯛ ꯇꯔꯅꯣꯚꯔꯀꯤ ꯉꯝꯈꯩ ꯂꯩꯇꯦ",
+    "Limit for presumptive tax": "ꯄ꯭ꯔꯦꯁꯝꯄꯇꯤꯚ ꯇꯦꯛꯁ: ꯉꯝꯈꯩ", "Presumptive profit": "ꯂꯧꯕ ꯄ꯭ꯔꯐꯤꯠ", "No turnover limit for goods vehicles": "ꯒꯨꯗꯖ ꯒꯥꯗꯤꯁꯤꯡꯒꯤꯗꯃꯛ ꯇꯔꯅꯣꯚꯔꯀꯤ ꯉꯝꯈꯩ ꯂꯩꯇꯦ",
     "Up to 12 tonnes": "ꯇꯣꯟ 12 ꯐꯥꯎꯕ", "Up to 10 vehicles at any time.": "ꯀꯔꯤ ꯃꯇꯝꯗꯁꯨ ꯒꯥꯗꯤ 10 ꯐꯥꯎꯕ꯫",
     "Not a heavy vehicle.": "ꯔꯡꯕ ꯒꯥꯗꯤ ꯅꯠꯇꯦ꯫",
     "A vehicle of 12 tonnes or less gross weight is taken at ₹7,500 a month, so that is what is used.":

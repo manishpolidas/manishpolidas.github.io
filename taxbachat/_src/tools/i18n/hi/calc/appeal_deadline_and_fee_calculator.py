@@ -156,9 +156,9 @@ E = {
     'Rectification open until (section 287(8))':
         'सुधार इस तारीख़ तक खुला (धारा 287(8))',
     'Form 35 / 99':
-        'फ़ॉर्म 99',
+        'फ़ॉर्म 35 / 99',
     'Form 36 / 115':
-        'फ़ॉर्म 115',
+        'फ़ॉर्म 36 / 115',
     'As you entered':
         'जैसा आपने डाला',
     'Less tax already paid':

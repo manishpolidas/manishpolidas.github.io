@@ -24,7 +24,7 @@
   },
   {
    "name": "Keyboard: arrow keys move between the three buttons of a row and the tab stop follows; Enter or Space (a button click) marks",
-   "eval": "localStorage.clear(); TB.audit.changed();\nvar g = aut.q(\"#fed .au\"), b = g.querySelectorAll(\"button\"); b[0].focus();\nb[0].dispatchEvent(new KeyboardEvent(\"keydown\", { key: \"ArrowRight\", bubbles: true }));\nvar one = document.activeElement === b[1] && b[1].tabIndex === 0 && b[0].tabIndex === -1;\nb[1].dispatchEvent(new KeyboardEvent(\"keydown\", { key: \"ArrowLeft\", bubbles: true }));\nb[0].dispatchEvent(new KeyboardEvent(\"keydown\", { key: \"ArrowLeft\", bubbles: true }));\naut.check([[one, \"right moved to the second\"], [document.activeElement === b[2], \"left from the first wraps to the last\"]])"
+   "eval": "localStorage.clear(); TB.audit.changed(); aut.q(\"#all220\").open = true;\nvar g = aut.q(\"#fed .au\"), b = g.querySelectorAll(\"button\"); b[0].focus();\nb[0].dispatchEvent(new KeyboardEvent(\"keydown\", { key: \"ArrowRight\", bubbles: true }));\nvar one = document.activeElement === b[1] && b[1].tabIndex === 0 && b[0].tabIndex === -1;\nb[1].dispatchEvent(new KeyboardEvent(\"keydown\", { key: \"ArrowLeft\", bubbles: true }));\nb[0].dispatchEvent(new KeyboardEvent(\"keydown\", { key: \"ArrowLeft\", bubbles: true }));\naut.check([[one, \"right moved to the second\"], [document.activeElement === b[2], \"left from the first wraps to the last\"]])"
   },
   {
    "name": "Filter Only Interested: with 3 breaks marked (i, a, n) only the Interested row shows; hide Not applicable hides the n one; Not yet decided shows the rest",

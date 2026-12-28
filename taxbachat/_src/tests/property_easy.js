@@ -39,6 +39,8 @@ const SETS = [
         out: ["tout", "trows", "twork", "thint", "tcmp", "tnotes", "tnext"].map((k) => { const e = document.getElementById(k); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; }).join(" # "), link: (document.querySelector('#tnext a[href*="advance-tax"]') || {}).href || "" };
     });
     await ctx.close();
+    // The Ledger pages put the Copy, Share and Download row right under the answer, and name the fold: same answer, new order.
+    r.out = r.out.replace(/Copy resultShare on WhatsApp.*?Download Excel \(\.xlsx\)|More detail/g, "");
     return r;
   }
   for (const how of ["link", "saved"]) for (const [i, s] of SETS.entries()) {

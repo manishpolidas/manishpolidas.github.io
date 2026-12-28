@@ -84,7 +84,7 @@ E = {
         "2026-27 स्वावर्तं (turnover) लिखतु: वित्तकोष-UPI-कार्ड-द्वारा कियत् आगतं, नगदं कियत् च।",
     "Enter your fees for 2026-27: what came in by bank, UPI or card, and in cash.":
         "2026-27 स्वशुल्कं लिखतु: वित्तकोष-UPI-कार्ड-द्वारा कियत् आगतं, नगदं कियत् च।",
-    "Presumptive profit": "मतः लाभः", "No turnover limit for goods vehicles": "मालवाहनेभ्यः आवर्तसीमा नास्ति",
+    "Limit for presumptive tax": "अनुमितकरः: सीमा", "Presumptive profit": "मतः लाभः", "No turnover limit for goods vehicles": "मालवाहनेभ्यः आवर्तसीमा नास्ति",
     "Up to 12 tonnes": "12 टनपर्यन्तम्", "Up to 10 vehicles at any time.": "कस्मिन् अपि समये 10 वाहनपर्यन्तम्।",
     "Not a heavy vehicle.": "गुरुवाहनं न।",
     "A vehicle of 12 tonnes or less gross weight is taken at ₹7,500 a month, so that is what is used.":

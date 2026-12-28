@@ -81,7 +81,7 @@ E = {
         "2026-27ರ ನಿಮ್ಮ ವಹಿವಾಟನ್ನು ನಮೂದಿಸಿ: ಬ್ಯಾಂಕ್, UPI ಅಥವಾ ಕಾರ್ಡ್ ಮೂಲಕ ಮತ್ತು ನಗದಾಗಿ ಬಂದದ್ದು.",
     "Enter your fees for 2026-27: what came in by bank, UPI or card, and in cash.":
         "2026-27ರ ನಿಮ್ಮ ಶುಲ್ಕದ ಆದಾಯವನ್ನು ನಮೂದಿಸಿ: ಬ್ಯಾಂಕ್, UPI ಅಥವಾ ಕಾರ್ಡ್ ಮೂಲಕ ಮತ್ತು ನಗದಾಗಿ ಬಂದದ್ದು.",
-    "Presumptive profit": "ಪರಿಗಣಿಸಿದ ಲಾಭ", "No turnover limit for goods vehicles": "ಸರಕು ವಾಹನಗಳಿಗೆ ವಹಿವಾಟಿನ ಮಿತಿ ಇಲ್ಲ",
+    "Limit for presumptive tax": "ಅಂದಾಜು ತೆರಿಗೆ: ಮಿತಿ", "Presumptive profit": "ಪರಿಗಣಿಸಿದ ಲಾಭ", "No turnover limit for goods vehicles": "ಸರಕು ವಾಹನಗಳಿಗೆ ವಹಿವಾಟಿನ ಮಿತಿ ಇಲ್ಲ",
     "Up to 12 tonnes": "12 ಟನ್‌ವರೆಗೆ", "Up to 10 vehicles at any time.": "ಯಾವ ಸಮಯದಲ್ಲೂ 10 ವಾಹನಗಳವರೆಗೆ.",
     "Not a heavy vehicle.": "ಭಾರೀ ವಾಹನ ಅಲ್ಲ.",
     "A vehicle of 12 tonnes or less gross weight is taken at ₹7,500 a month, so that is what is used.":

@@ -84,7 +84,7 @@ E = {
         "2026-27-এর আপনার টার্নওভার লিখুন: ব্যাংক, UPI বা কার্ডে কত এসেছে, আর নগদে কত।",
     "Enter your fees for 2026-27: what came in by bank, UPI or card, and in cash.":
         "2026-27-এর আপনার ফি লিখুন: ব্যাংক, UPI বা কার্ডে কত এসেছে, আর নগদে কত।",
-    "Presumptive profit": "ধরে নেওয়া মুনাফা", "No turnover limit for goods vehicles": "মালবাহী গাড়ির জন্য টার্নওভারের কোনো সীমা নেই",
+    "Limit for presumptive tax": "আনুমানিক কর: সীমা", "Presumptive profit": "ধরে নেওয়া মুনাফা", "No turnover limit for goods vehicles": "মালবাহী গাড়ির জন্য টার্নওভারের কোনো সীমা নেই",
     "Up to 12 tonnes": "12 টন পর্যন্ত", "Up to 10 vehicles at any time.": "যেকোনো সময়ে 10টি গাড়ি পর্যন্ত।",
     "Not a heavy vehicle.": "ভারী গাড়ি নয়।",
     "A vehicle of 12 tonnes or less gross weight is taken at ₹7,500 a month, so that is what is used.":

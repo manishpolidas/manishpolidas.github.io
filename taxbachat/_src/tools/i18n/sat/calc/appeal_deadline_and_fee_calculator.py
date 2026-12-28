@@ -154,9 +154,9 @@ E = {
     'Rectification open until (section 287(8))':
         'ᱥᱩᱫᱷᱨᱟᱹᱣ ᱱᱚᱣᱟ ᱢᱟᱹᱦᱤᱛ ᱦᱟᱵᱤᱪ (ᱫᱷᱟᱨᱟ 287(8))',
     'Form 35 / 99':
-        'ᱯᱷᱚᱨᱢ 99',
+        'ᱯᱷᱚᱨᱢ 35 / 99',
     'Form 36 / 115':
-        'ᱯᱷᱚᱨᱢ 115',
+        'ᱯᱷᱚᱨᱢ 36 / 115',
     'As you entered':
         'ᱟᱢ ᱚᱞ ᱞᱮᱠᱟ',
     'Less tax already paid':

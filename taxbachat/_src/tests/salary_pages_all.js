@@ -34,7 +34,7 @@ for (const d of dirs) {
   for (const k of ["gross", "ti", "slab", "cess", "tax", "tds", "pfm", "take", "none.new", "none.old", "c80.old", "c80dn.old", "loan.old"]) ok(seen[k], d + ": missing " + k);
   ok(!!seen.rebate === (n.rebate > 0) && !!seen.surcharge === (n.surcharge > 0), d + ": rebate/surcharge rows do not match the engine");
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
-  ok(title && title.length < 60 && title.includes("salary 2026-27"), d + ": title " + title);
+  ok(title && title.length < 60 && /salary (FY )?2026-27/.test(title), d + ": title " + title);
   const desc = (html.match(/name="description" content="([^"]*)"/) || [])[1];
   ok(desc && desc.length <= 160, d + ": description length " + (desc || "").length);
   const faq = (html.match(/<details>/g) || []).length;

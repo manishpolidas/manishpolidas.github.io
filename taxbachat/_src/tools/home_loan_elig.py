@@ -20,21 +20,25 @@ SRC = [
 def tools(ui):
     fld, seg, fs, opt = ui.fld, ui.seg, ui.fs, ui.opt
     form = (
-        fs("Income",
+        # round-108 H37: income, EMIs, rate, years and own money first; the co-applicant and the lender's two limits folded, with what
+        # a blank means shown on the fold. Every box keeps its name and default; a fold with a figure in it opens by itself.
+        fs("Your income and the loan",
            fld("inc", "Your net monthly income", "Take-home pay or business income after tax", "1,00,000")
-           + fld("co", "Co-applicant’s net monthly income", "Optional: a spouse or parent who applies with you", "0")
-           + fld("emis", "EMIs you already pay each month", "Car, personal or other loans; add the co-applicant’s too", "10,000"))
-        + fs("The loan",
-             fld("foir", "EMI-to-income limit, %", "Often called FOIR. A typical lender assumption, not a rule: lenders differ. "
-                 "Blank uses 50", "50", dec=True)
-             + fld("rate", "Interest rate, % a year", "As in your offer", "8.5", dec=True)
-             + fld("ten", "Tenure", "How long you would repay", "20", dec=True)
-             + seg("unit", "Tenure is in", [("y", "Years"), ("m", "Months")]))
-        + fs("Your own money",
-             fld("dp", "Own contribution (down payment)", "Cash for the price itself, after keeping aside stamp duty and "
-                 "registration", "15,00,000")
-             + fld("ltv", "Share of the price your lender funds, %", "Optional: loan-to-value from your lender. Blank uses the "
-                   "RBI upper limits by loan size", "80", dec=True))
+           + fld("emis", "EMIs you already pay each month", "Car, personal or other loans; add the co-applicant’s too", "10,000")
+           + fld("rate", "Interest rate, % a year", "As in your offer", "8.5", dec=True)
+           + fld("ten", "Tenure", "How long you would repay", "20", dec=True)
+           + seg("unit", "Tenure is in", [("y", "Years"), ("m", "Months")])
+           + fld("dp", "Own contribution (down payment)", "Cash for the price itself, after keeping aside stamp duty and "
+                 "registration", "15,00,000"))
+        + opt("Someone applying with you",
+              fld("co", "Co-applicant’s net monthly income", "Optional: a spouse or parent who applies with you", "0"),
+              "Their income counts too")
+        + opt("Your lender’s own limits",
+              fld("foir", "EMI-to-income limit, %", "Often called FOIR. A typical lender assumption, not a rule: lenders differ. "
+                  "Blank uses 50", "50", dec=True)
+              + fld("ltv", "Share of the price your lender funds, %", "Optional: loan-to-value from your lender. Blank uses the "
+                    "RBI upper limits by loan size", "80", dec=True),
+              "We use 50% of income for EMIs, and the RBI’s upper limits on the loan")
     )
     worked = ui.table(
         ["Step", "Sum", "Result"],
@@ -52,10 +56,10 @@ def tools(ui):
         keywords=["home loan eligibility", "housing loan eligibility", "how much home loan can i get", "foir", "emi to income",
                   "loan to value", "ltv", "down payment", "co applicant", "property price", "home loan kitna milega"],
         h1="Home loan eligibility calculator",
-        lede="Enter your income, the EMIs you already pay, the rate, the tenure and the money you can put in yourself. See the "
-             "largest EMI and loan your income supports, the loan your own money allows, and the most you could pay for a home.",
+        lede="Enter your income, the EMIs you already pay, the rate, the years and the money you can put in yourself. See about how "
+             "much you could borrow, the EMI, and the most you could pay for a home. Know your lender’s limits? Add them below.",
         form=form, script="t/home-loan-elig.js", scripts=("t/loan-lib.js",),
-        example={"inc": "100000", "emis": "10000", "foir": "50", "rate": "8.5", "ten": "20", "dp": "1500000", "ltv": "80"},
+        example={"inc": "100000", "emis": "10000", "rate": "8.5", "ten": "20", "dp": "1500000"},
         who=["home", "salaried"],
         next=[("home-purchase-path", "Buying a home: the cash you need and the steps in order", "en"),  # round-90
               ("home-loan-tax-calculator", "Tax benefit on the home loan"), ("emi-calculator", "The EMI and the schedule"),

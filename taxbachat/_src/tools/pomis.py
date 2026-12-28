@@ -85,6 +85,7 @@ def tools(ui):
         next=[("deposit-return-calculator", "Compare with an FD or a Time Deposit"),
               ("scss-calculator", "At 60 or over: the SCSS calculator"),
               ("retiree-monthly-income-planner", "Mix it with SCSS, bonds and FDs: income month by month", "en"),  # round-85
+              ("scss-maturity-choices", "SCSS account maturing? Your choices and dates", "en"),  # round-108
               ("form-15g-15h-checker", "Stop TDS if your tax is nil")],
         who=["senior"],
         sections=[

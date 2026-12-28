@@ -28,3 +28,8 @@ E.update({
     "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
         "পৰিৱৰ্তনশীল দৰমহা, মূল দৰমহা, PF, ভাড়া বা পুৰণি ব্যৱস্থা। ইয়াৰ কোনোবা প্ৰযোজ্য হ’লে খোলক",
 })
+
+# ---- Round 116: the month's figures, taken to the payslip checker
+E.update({
+    "Compare with my payslip": "মোৰ দৰমহাৰ স্লিপৰ (payslip) সৈতে মিলাওক",
+})

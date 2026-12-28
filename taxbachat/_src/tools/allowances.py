@@ -98,7 +98,7 @@ def _hra(ui):
              "No HRA in your pay? It works out 80GG instead.",
         form=form,
         script="t/allow-hra.js",
-        scripts=["t/allow-common.js"],
+        scripts=["t/allow-common.js", "t/give-back.js"],
         css=CSS,
         example={"basic": "600000", "hra": "300000", "rent": "360000", "city": "metro", "salary": "1500000"},
         sample=True,

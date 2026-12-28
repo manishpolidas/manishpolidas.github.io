@@ -32,3 +32,21 @@ E.update({
     "Open if you are 60 or older, a non-resident, or want another year":
         "آپ کی عمر 60 یا زیادہ ہے، آپ غیر مقیم ہیں، یا کوئی اور سال چاہیے، تو کھولیں",
 })
+
+# ---- Round 116: boxes worked out on another calculator (static/t/give-back.js), and the one next action (static/t/itax-income.js)
+E.update({
+    "Work it out from your share sales":
+        "اپنی شیئرز کی فروخت سے نکالیں",
+    "Use this in the income tax calculator":
+        "اسے انکم ٹیکس کیلکولیٹر میں استعمال کریں",
+    "Filled in from the other calculator.":
+        "دوسرے کیلکولیٹر سے بھرا گیا۔",
+    "This box already had a figure, so we left it. Add this gain yourself:":
+        "اس خانے میں پہلے سے ایک عدد تھا، اس لیے ہم نے اسے رہنے دیا۔ یہ منافع خود جوڑیں:",
+})
+from tools.i18n.rx import A, D  # noqa: E402
+
+P += [
+    (r"^File your return by " + D + r" to get " + A + r" back\.$", "$2 واپس پانے کے لیے $1 تک ریٹرن بھریں۔"),
+    (r"^Nothing more to pay\. File your return by " + D + r"\.$", "اب اور کچھ ادا نہیں کرنا۔ $1 تک ریٹرن بھریں۔"),
+]

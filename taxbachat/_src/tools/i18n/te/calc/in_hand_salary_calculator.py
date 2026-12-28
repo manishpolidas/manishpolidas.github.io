@@ -28,3 +28,8 @@ E.update({
     "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
         "వేరియబుల్ జీతం, మూల వేతనం, PF, అద్దె లేదా పాత విధానం. వీటిలో ఏదైనా వర్తిస్తే తెరవండి",
 })
+
+# ---- Round 116: the month's figures, taken to the payslip checker
+E.update({
+    "Compare with my payslip": "నా పేస్లిప్‌తో పోల్చండి",
+})

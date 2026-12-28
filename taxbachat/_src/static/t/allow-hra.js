@@ -104,6 +104,7 @@
       var ask = !!r.empty && v.how !== "rows" && v.rent > 0 && !v.hra && !v.salary && !v.other, e = document.getElementById("salary"), d = e && e.closest("details");
       if (ask && !asked && d) d.open = true;
       asked = ask;
+      if (TB.giveBack) TB.giveBack.offer(!r.empty && r.n.hra ? { hraex: r.n.ex } : null);   // round 116 J3
     },
     calc: function (v) {
       var r = work0(v);

@@ -116,7 +116,7 @@ def tools(ui):
              "other income.",
         form=share_form,
         script="t/eq-share.js",
-        scripts=("t/eq-common.js",),
+        scripts=("t/eq-common.js", "t/give-back.js"),
         example={"bd_1": "2024-06-10", "sd_1": "2026-10-20", "qt_1": "500", "bp_1": "600", "sp_1": "1100",
                  "bc_1": "300", "sc_1": "400", "inc": "2000000", "regime": "new"},
         empty="Add a sale to see the gain and the tax.",

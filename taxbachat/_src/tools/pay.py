@@ -204,7 +204,8 @@ def tools(ui):
         example={"ctc": "1200000", "state": "KA", "regime": "new"},
         data=data,
         who=["salaried", "student"],
-        next=[("salary-structure-optimiser", "Get more in hand from the same CTC"), ("old-vs-new", "Old regime or new?"), ("hra-calculator", "Work out your HRA exemption"),
+        next=[("payslip-checker", "Compare with my payslip"),  # round 116 J18: static/t/pay-inhand.js adds the month's figures
+              ("salary-structure-optimiser", "Get more in hand from the same CTC"), ("old-vs-new", "Old regime or new?"), ("hra-calculator", "Work out your HRA exemption"),
               ("payslip-xray", "Payslip X-ray: will March bring a TDS shock?", "en"),  # round-66 payslip-xray
               ("tds-rest-of-year-calculator", "Pay dropped in January to March? See the tax left to cut", "en"),  # round-92 in-hand-salary-calculator
               ("ctc-offer-optimiser", "New offer? Ask HR for a tax-smart CTC", "en")],  # round-66 ctc-offer-optimiser

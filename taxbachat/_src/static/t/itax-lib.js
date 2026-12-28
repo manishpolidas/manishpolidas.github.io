@@ -38,6 +38,29 @@
     return (b[0] - a[0]) * 12 + (b[1] - a[1]) + (b[2] >= a[2] ? 1 : 0);
   };
   X.noAdvance = function (res, age, business) { return !!res && age >= 60 && !business; };
+  // ---- BEGIN round 116 J6: the one thing to do next, from the year's tax and what is paid. Advance tax is payable "where the
+  // amount of such tax payable during that year, as computed under this Part, is ₹10000 or more" (section 404; section 405
+  // takes off TDS and TCS, not advance tax already paid), but not by a resident of 60 or more with no business or
+  // professional income (section 403(3)). An amount paid by 31 March still counts as advance tax (section 408(3)). Gazette p. 434.
+  X.MIN_ADVANCE = 10000;
+  // o: {year, total, tds, tcs, adv, res, age, biz (true or false), today}. Returns null outside 1 April to the due date of the
+  // return, else {k, amt, by}: "refund", "done", "adv" (amt is what the next date needs), "late" (16 to 31 March), "senior", "file".
+  X.nextStep = function (o) {
+    var pl = X.plan(o.year), day = o.today || X.today(), file = o.biz ? pl.dueBiz : pl.due;
+    var net = (o.total || 0) - (o.tds || 0) - (o.tcs || 0), adv = o.adv || 0, due = Math.round(net - adv), i, d, need;
+    if (day < pl.start || day > file) return null;
+    if (due <= 0) return { k: due ? "refund" : "done", amt: -due || 0, by: file };
+    if (net >= X.MIN_ADVANCE) {
+      if (X.noAdvance(o.res, o.age, o.biz)) return { k: "senior", amt: due, by: file };
+      for (i = 0; i < pl.inst.length; i++) {
+        d = pl.inst[i]; need = Math.min(due, Math.ceil(d.pct * net - adv));
+        if (d.iso >= day && need > 0) return { k: "adv", amt: need, by: d.iso };
+      }
+      if (day <= pl.last) return { k: "late", amt: due, by: pl.last };
+    }
+    return { k: "file", amt: due, by: file };
+  };
+  // ---- END round 116 J6
   X.down100 = function (n) { return n > 0 ? Math.floor(n / 100 + 1e-9) * 100 : 0; };
   X.sum = function (a) { return a.reduce(function (s, x) { return s + (+x || 0); }, 0); };
 

@@ -28,3 +28,8 @@ E.update({
     "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
         "बदलदी तनखाह, मूल तनखाह, PF, कराया जां परानी व्यवस्था। इंदे चा किश बी लागू होऐ तां खोह्‌लो",
 })
+
+# ---- Round 116: the month's figures, taken to the payslip checker
+E.update({
+    "Compare with my payslip": "मेरी तनखाह पर्ची (payslip) थमां मलाओ",
+})

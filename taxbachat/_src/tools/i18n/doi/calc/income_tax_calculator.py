@@ -32,3 +32,21 @@ E.update({
     "Open if you are 60 or older, a non-resident, or want another year":
         "जेकर तुंदी उमर 60 जां बद्ध ऐ, तुस अनिवासी ओ, जां कोई होर साल चाहिदा ऐ, तां खोह्‌लो",
 })
+
+# ---- Round 116: boxes worked out on another calculator (static/t/give-back.js), and the one next action (static/t/itax-income.js)
+E.update({
+    "Work it out from your share sales":
+        "अपनी शेयर बिक्री थमां कड्ढो",
+    "Use this in the income tax calculator":
+        "इसगी इन्कम टैक्स कैलकुलेटर च बरतो",
+    "Filled in from the other calculator.":
+        "दूए कैलकुलेटर थमां भरेआ गेआ।",
+    "This box already had a figure, so we left it. Add this gain yourself:":
+        "इस खाने च पैह्लें थमां इक आंकड़ा हा, इस करी असें उसगी रौह्न दित्ता। एह् लाभ आपूं जोड़ो:",
+})
+from tools.i18n.rx import A, D  # noqa: E402
+
+P += [
+    (r"^File your return by " + D + r" to get " + A + r" back\.$", "$2 वापस लैने आस्तै $1 तगर रिटर्न भरो।"),
+    (r"^Nothing more to pay\. File your return by " + D + r"\.$", "हून होर किश नेईं भरना। $1 तगर रिटर्न भरो।"),
+]

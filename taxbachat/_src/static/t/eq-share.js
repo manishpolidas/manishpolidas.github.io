@@ -28,6 +28,10 @@
   }
 
   TB.tool({
+    // round 116 J3: back to the income tax calculator's boxes, which take gains after losses
+    render: function (r) {
+      if (TB.giveBack) TB.giveBack.offer(r.empty ? null : { stcg111a: r.n.st111a, ltcg112a: r.n.lt112a, ltcg112: r.n.lt112, stcgslab: r.n.stSlab });
+    },
     calc: function (v) {
       var rows = [], notes = [], inh = Q.inherited(v);
       Q.relabel(inh, { bd: "Previous owner’s purchase date", bp: "Previous owner’s cost a share", bc: "Previous owner’s charges when buying" });

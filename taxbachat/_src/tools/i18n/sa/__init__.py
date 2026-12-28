@@ -121,6 +121,7 @@ P_ORDER.insert(0, "bond-debenture-tax-calculator")
 # ---- END round-64 bond-debenture-tax-calculator
 # ---- the payment steps (itax-advance.js)
 P_ORDER.insert(0, "advance-tax-calculator")
+P_ORDER.insert(0, "income-tax-calculator")  # round 116
 CALC = {s: load(s) for s in SLUGS}
 
 

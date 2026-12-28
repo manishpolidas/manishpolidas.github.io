@@ -32,3 +32,21 @@ E.update({
     "Open if you are 60 or older, a non-resident, or want another year":
         "ನಿಮಗೆ 60 ಅಥವಾ ಹೆಚ್ಚು ವಯಸ್ಸಾಗಿದ್ದರೆ, ನೀವು ಅನಿವಾಸಿಯಾಗಿದ್ದರೆ, ಅಥವಾ ಬೇರೆ ವರ್ಷ ಬೇಕಿದ್ದರೆ ತೆರೆಯಿರಿ",
 })
+
+# ---- Round 116: boxes worked out on another calculator (static/t/give-back.js), and the one next action (static/t/itax-income.js)
+E.update({
+    "Work it out from your share sales":
+        "ನಿಮ್ಮ ಷೇರು ಮಾರಾಟಗಳಿಂದ ಲೆಕ್ಕ ಹಾಕಿ",
+    "Use this in the income tax calculator":
+        "ಇದನ್ನು ಆದಾಯ ತೆರಿಗೆ ಕ್ಯಾಲ್ಕುಲೇಟರ್‌ನಲ್ಲಿ ಬಳಸಿ",
+    "Filled in from the other calculator.":
+        "ಇನ್ನೊಂದು ಕ್ಯಾಲ್ಕುಲೇಟರ್‌ನಿಂದ ತುಂಬಲಾಗಿದೆ.",
+    "This box already had a figure, so we left it. Add this gain yourself:":
+        "ಈ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಮೊದಲೇ ಒಂದು ಅಂಕಿ ಇತ್ತು, ಆದ್ದರಿಂದ ಅದನ್ನು ಹಾಗೆಯೇ ಬಿಟ್ಟಿದ್ದೇವೆ. ಈ ಲಾಭವನ್ನು ನೀವೇ ಸೇರಿಸಿ:",
+})
+from tools.i18n.rx import A, D  # noqa: E402
+
+P += [
+    (r"^File your return by " + D + r" to get " + A + r" back\.$", "$2 ಮರಳಿ ಪಡೆಯಲು $1ರೊಳಗೆ ರಿಟರ್ನ್ ಸಲ್ಲಿಸಿ."),
+    (r"^Nothing more to pay\. File your return by " + D + r"\.$", "ಇನ್ನೇನೂ ಕಟ್ಟಬೇಕಿಲ್ಲ. $1ರೊಳಗೆ ರಿಟರ್ನ್ ಸಲ್ಲಿಸಿ."),
+]

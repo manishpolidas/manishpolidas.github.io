@@ -210,6 +210,10 @@
     {"name": "Round-96 F20: 8L at 7% for 5y: EMI 15,841 as before; as a flat rate 8L + 2.8L over 60 = 18,000, really 12.5% (same as the flat-rate page)", "eval": "LT('emi-calculator',{\"amt\": 800000, \"rate\": 7, \"ten\": 5},{\"n.emi\": 15841, \"n.flatEmi\": 18000, \"n.flatReal\": 12.5, \"html\": \"~Compare flat and reducing\"})"},
     {"name": "Round-96 F20: vehicle: same EMI, vehicle links", "eval": "LT('emi-calculator',{\"amt\": 800000, \"rate\": 7, \"ten\": 5, \"loan\": \"car\"},{\"n.emi\": 15841, \"n.flatEmi\": 18000, \"notes\": \"~vehicle loan EMI calculator\"})"},
     {"name": "Round-96 F20: personal, 1.2L at 10% for 12 months: 1,32,000 / 12 = 11,000 flat", "eval": "LT('emi-calculator',{\"amt\": 120000, \"rate\": 10, \"ten\": 12, \"unit\": \"m\", \"loan\": \"pers\"},{\"n.flatEmi\": 11000, \"notes\": \"~true cost\"})"},
-    {"name": "Round-96 F20: 10 years is the last with the flat line: 10L at 10% = 20L / 120 = 16,667", "eval": "LT('emi-calculator',{\"amt\": 1000000, \"rate\": 10, \"ten\": 10},{\"n.flatEmi\": 16667})"}
+    {"name": "Round-96 F20: 10 years is the last with the flat line: 10L at 10% = 20L / 120 = 16,667", "eval": "LT('emi-calculator',{\"amt\": 1000000, \"rate\": 10, \"ten\": 10},{\"n.flatEmi\": 16667})"},
+    {"name": "Round 116 J25: home: afford, pay early", "in": {"amt": 2500000, "rate": 8.5, "ten": 20, "loan": "home"}, "expect": {"next": "~Can I afford it? · Pay it off early · Tax benefit"}},
+    {"name": "Round 116 J25: car", "in": {"amt": 2500000, "rate": 8.5, "ten": 20, "loan": "car"}, "expect": {"next": "~Any tax benefit?"}},
+    {"name": "Round 116 J25: personal", "in": {"amt": 2500000, "rate": 8.5, "ten": 20, "loan": "pers"}, "expect": {"next": "~No tax benefit"}},
+    {"name": "Round 116 J25: the home loan goes along: 25L, 8.5%, 20 years; first-year principal 49,756", "eval": "LT('emi-calculator',{\"amt\": 2500000, \"rate\": 8.5, \"ten\": 20, \"loan\": \"home\"},{\"n.emi\": 21696})===true&&(function(){var v=TB.T.read(document.getElementById('tf'));v.amt=2500000;v.rate=8.5;v.ten=20;v.loan='home';var h=TB.calc['emi-calculator'](v).next;return /out=2500000&amp;rate=8.5&amp;left=20/.test(h)&&/prin=49756/.test(h)||h})()"}
  ]
 }

@@ -31,6 +31,11 @@
       (note ? "<i>" + TB.esc(note) + "</i>" : "") + "</a>";
   };
 
+  // round 116 J7: "Start with these" for this month (India time), when build.py HUB_SEASONS has a set for it.
+  var mo = String(+TB.todayIST().slice(5, 7)), sets = [].slice.call(D.querySelectorAll("#tstart [data-mo]"));
+  if (sets.some(function (s) { return s.getAttribute("data-mo").split(" ").indexOf(mo) >= 0; }))
+    sets.forEach(function (s) { s.hidden = s.getAttribute("data-mo").split(" ").indexOf(mo) < 0; });
+
   var favs = get("tb-fav", "[]").filter(function (s) { return by[s]; });
   if (favs.length && $("tfavs")) {
     $("tfavl").innerHTML = favs.map(function (s) { return card(by[s]); }).join("");

@@ -105,6 +105,7 @@ def tools(ui):
             ])),
         ],
         next=[("epf-calculator", "Project your EPF at retirement"),
+              ("pf-claim-rejected", "PF claim rejected? What to fix first", "en"),  # round-104
               ("salary-credit-reconciler", "Match your salary credits with payslips", "en"),
               ("payslip-checker", "Check a payslip line by line"),
               ("pf-withdrawal-eligibility-checker", "How much PF you can take out now", "en"),  # round-85

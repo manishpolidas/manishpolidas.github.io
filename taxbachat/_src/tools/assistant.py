@@ -4604,6 +4604,23 @@ Q("file-without-salary-certificate", "filing", "My employer has not given me For
   alt=["file itr without form 16", "employer not giving form 16", "no form 130 from old employer", "company closed no form 16", "form 16 nahi mila"],
   kw="file itr without form 16 form 130 not received payslips employer closed", s=["itd"], ck="2026-12-28")
 # ---- END round-103 itr-without-form-130
+# ---- BEGIN round-104 itr-e-verification-checker, ppf-maturity-choices, pf-claim-rejected (portal e-verify pages, PPF Scheme 2019, PIB notes; read 28 December 2026)
+Q("return-verify-last-day", "filing", "I filed my return. By when must I verify it?",
+  "Within 30 days of the day you filed it. In time, it counts from the day you filed. Late, you must ask the department to accept the delay, and it can count from the day you verify. "
+  "Never verified, it does not count. The page gives your date.",
+  tl=["itr-e-verification-checker"], alt=["e verify last date", "itr v 30 days", "forgot to e verify itr", "late e verification of return", "itr verify nahi kiya"],
+  kw="verify return last day everify itr-v 30 days condonation", s=["itd"], ck="2026-12-28")
+Q("ppf-after-15-years", "deductions", "My PPF has completed 15 years. What can I do?",
+  "Close it, leave it to earn interest, or go on depositing for 5 more years. For the last one, give Form 4 within one year of maturity. Miss that and you can never deposit in it again. "
+  "The page works out your dates.",
+  tl=["ppf-maturity-choices", "ppf-calculator"], alt=["ppf matured what to do", "ppf extension form 4", "extend ppf after 15 years", "ppf maturity date", "ppf 15 saal ke baad"],
+  kw="ppf matured maturity extend extension 15 years form 4 close", s=["nsi"], ck="2026-12-28")
+Q("pf-claim-rejected", "salary", "My PF claim was rejected. What should I do?",
+  "Find which record does not match: name, birth date, leaving date, bank or Aadhaar. With a verified Aadhaar you can correct most of them yourself online, then claim again. "
+  "The page shows who can fix each one and gives a message to copy.",
+  tl=["pf-claim-rejected", "name-mismatch-checker"], alt=["pf claim rejected reason", "epf withdrawal rejected", "date of exit missing pf", "pf bank account not verified", "pf claim reject ho gaya"],
+  kw="pf epf claim rejected reject mismatch date of exit kyc grievance", s=["pib"], ck="2026-12-28")
+# ---- END round-104 itr-e-verification-checker, ppf-maturity-choices, pf-claim-rejected
 
 def pages(ui):
     E = ui.E

@@ -67,6 +67,7 @@ def tools(ui):
         empty="Choose the year, then add the pay and TDS from your payslips.",
         out_title="Your figures without the certificate",
         next=[("income-tax-calculator", "Work out your tax on this salary"),
+              ("itr-e-verification-checker", "Not verified the return yet? See the last day", "en"),  # round-104
               ("missing-tds-chaser", "TDS still missing? Follow it up in steps", "en"),
               ("two-employers-tax-calculator", "Two jobs in one year? Add both"),
               ("tds-certificate-tracker", "When is each TDS certificate due?", "en"),

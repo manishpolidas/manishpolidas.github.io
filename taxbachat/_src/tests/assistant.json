@@ -1969,6 +1969,9 @@
   {"name": "Round-101 tenant-reported-rent-check: Reach", "eval": "TLR(\"rent showing in ais wrong\",\"tenant-rent-mismatch\",\"tenant-reported-rent-check\")"},
   {"name": "Round-101 basic-demat-charge-checker: Reach", "eval": "TLR(\"demat annual charge zero bsda\",\"basic-demat-charge\",\"basic-demat-charge-checker\")"},
   {"name": "Round-102 salary-certificate-correction: Reach", "eval": "TLR(\"form 130 wrong details\",\"salary-certificate-wrong\",\"salary-certificate-correction\")"},
-  {"name": "Round-103 itr-without-form-130: Reach", "eval": "TLR(\"file itr without form 16\",\"file-without-salary-certificate\",\"itr-without-form-130\")"}
+  {"name": "Round-103 itr-without-form-130: Reach", "eval": "TLR(\"file itr without form 16\",\"file-without-salary-certificate\",\"itr-without-form-130\")"},
+  {"name": "Round-104 itr-e-verification-checker: Reach", "eval": "TLR(\"forgot to e verify itr\",\"return-verify-last-day\",\"itr-e-verification-checker\")"},
+  {"name": "Round-104 ppf-maturity-choices: Reach", "eval": "TLR(\"ppf matured what to do\",\"ppf-after-15-years\",\"ppf-maturity-choices\")"},
+  {"name": "Round-104 pf-claim-rejected: Reach", "eval": "TLR(\"pf claim rejected reason\",\"pf-claim-rejected\",\"pf-claim-rejected\")"}
  ]
 }

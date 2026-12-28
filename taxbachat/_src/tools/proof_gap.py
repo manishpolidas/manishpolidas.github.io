@@ -21,6 +21,10 @@ FAQ = ("e-Filing portal: TDS compliance FAQ, questions 19 and 20 (TDS on salary 
 EFILE = ("e-Filing portal: salaried individuals, deductions you can claim in your return",
          "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1")
 
+# round-98 G4: the first question. key -> the short name on its tick box.
+SHORT = {"c80": "80C savings", "nps": "NPS", "d80": "Health cover", "d80p": "Parents’ health cover",
+         "hra": "Rent (HRA)", "home": "Home-loan interest", "lta": "Leave travel"}
+
 # key, label, what counts as proof
 ITEMS = [
     ("c80", "80C: PPF, ELSS, life insurance, tuition fees, home-loan principal", "Not your PF, which payroll already counts"),
@@ -34,31 +38,44 @@ ITEMS = [
 
 CSS = (".pg-t{width:100%;border-collapse:collapse;font-size:.92em}.pg-t td,.pg-t th{padding:4px 6px;border-bottom:1px solid "
        "var(--line,#ddd);text-align:start;vertical-align:top}.pg-t td.n{text-align:end;white-space:nowrap}.pg-w{overflow-x:auto}"
-       ".pg-l{margin:6px 0 0;padding-inline-start:20px}.pg-l li{margin:.35em 0}")
+       ".pg-l{margin:6px 0 0;padding-inline-start:20px}.pg-l li{margin:.35em 0}"
+       # round-98: tick boxes as chips; the two amounts of an item side by side
+       ".pg-q{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.pg-q label{display:flex;align-items:center;gap:7px;min-height:44px;"
+       "padding:4px 12px 4px 9px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);font-size:14.5px;cursor:pointer}"
+       ".pg-q input{width:20px;height:20px;margin:0;accent-color:var(--ink)}"
+       ".pg-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}.pg-2 .fld{grid-template-columns:minmax(0,1fr)}"
+       ".pg-i>p{margin-top:10px;color:inherit}")
 
 
 def tools(ui):
     fld = ui.fld
+    # round-98 G4: only the ticked items' boxes show (static/t/jan-path.js); a box that holds a figure always shows.
+    more = {"c80": fld("epf", "Your PF (EPF and VPF) a year", "Counts in 80C; payroll already has it", "86,400"),
+            "d80p": ui.chk("srp", "A parent is 60 or older", "Raises the 80D (now section 126) limit for their health insurance")}
+    ticks = "".join(f'<label for="q_{k}"><input type="checkbox" id="q_{k}">{SHORT[k]}</label>' for k, _, _ in ITEMS)
     pairs = "".join(
+        f'<div class="jp-if pg-i" data-if="{k}" hidden>'
         f"<p><b>{label}</b>{f' <small>{note}</small>' if note else ''}</p>"
-        + fld(f"d_{k}", "Declared to your employer", "", "0")
-        + fld(f"p_{k}", "Actually made, with proof", "Paid or invested so far, with the receipt or statement in hand", "0")
+        + '<div class="pg-2">' + fld(f"d_{k}", "You declared", "", "0") + fld(f"p_{k}", "You can prove", "", "0") + "</div>"
+        + more.get(k, "") + "</div>"
         for k, label, note in ITEMS)
     form = (
-        ui.fs("Your pay",
+        ui.fs("What did you tell payroll you would claim?",
+              f'<div class="pg-q" role="group" aria-label="What did you tell payroll you would claim?">{ticks}</div>'
+              + '<div class="jp-if" data-if="any" hidden><p>“You can prove” means already paid or invested, with the receipt in hand.</p></div>'
+              + pairs, "Tick each one. You fill in only those.")
+        + ui.fs("Your pay",
               fld("salary", "Gross salary a year", "Before any deduction", "18,00,000", p="salary")
-              + fld("age", "Your age on 31 March", "", "30", p="age")
               + ui.seg("regime", "Regime you told your employer", [("old", "Old"), ("new", "New")])
-              + ui.chk("srp", "A parent is 60 or older", "Raises the 80D (now section 126) limit for their health insurance")
-              + fld("epf", "Your PF (EPF and VPF) a year", "Counts in 80C; payroll already has it", "86,400"))
-        + ui.fs("Declared against proven", pairs)
-        + ui.fs("Your payslips",
-                fld("tds", "TDS deducted so far this year", "Add up the TDS on your payslips from April", "1,50,000")
+              + '<div class="jp-if" data-if="old">'
+              + fld("tds", "TDS deducted so far this year", "From your last payslip, or add them up from April", "1,50,000") + "</div>")
+        + '<div class="jp-if" data-if="old">' + ui.opt("Age, take-home, last date for proofs",
+                fld("age", "Your age on 31 March", "", "30", p="age")
                 + fld("months", "Payslips left, this month included", "Blank counts from today’s date in India: January 3, "
                       "February 2, March 1", "", dec=True)
                 + fld("net", "Take-home pay a month now", "Optional: the net pay on your last payslip", "1,10,000")
                 + ui.date("cutoff", "Your employer’s last date for proofs", "Optional. Your employer sets it; often in January "
-                          "or February"))
+                          "or February")) + "</div>"
     )
     t = dict(
         slug="proof-gap-rescue", group="salary", also=["invest"], order=28,
@@ -69,15 +86,13 @@ def tools(ui):
         keywords=["investment proof", "proof submission", "declared vs actual", "tds jump january", "form 12bb proof",
                   "missed proof deadline", "80c gap", "rent receipts", "claim in return", "take-home march"],
         h1="Proof-gap rescue: declared against proven, January to March",
-        lede="Told payroll in April you would invest more than you have? Enter what you declared and what you can prove. "
-             "See the extra TDS on each payslip left, your take-home a month, and for each item whether you can still "
-             "invest before 31 March or only claim it in your return.",
+        lede="Told payroll you would invest more than you have? See the extra TDS on each payslip left, and what you can still fix.",
         desc=f"FY {C.TAX_YEAR} proof-gap rescue: declared investments against proofs, the extra TDS on each payslip left, "
              "take-home, and what you can still buy by 31 March.",
-        form=form, script="t/proof-gap.js", css=CSS, layout="stack", who=["salaried"],
+        form=form, script="t/proof-gap.js", scripts=["t/jan-path.js"], css=CSS, layout="stack", who=["salaried"],
         example={"salary": "1800000", "age": "32", "epf": "86400", "d_c80": "63600", "p_c80": "20000", "d_nps": "50000",
                  "d_d80": "25000", "p_d80": "25000", "d_hra": "180000", "tds": "150000", "months": "3", "net": "110000"},
-        empty="Enter your gross salary and what you declared to see the gap.",
+        empty="Pick what you declared, then enter the amounts and your salary to see the gap.",
         out_title="Your proof gap",
         assume="Old regime figures from the site’s tax engine, tax year " + ui.TAX_YEAR + ", salary from one employer. "
                "Payroll is taken to have planned TDS on everything you declared and to spread what is left evenly over the "
@@ -94,6 +109,8 @@ def tools(ui):
                 ("What can’t be bought", "Rent and home-loan interest were already paid: only the paperwork is missing. "
                                          "LTA is usually allowed only through your employer.")])),
             ("Questions", ui.faq([
+                ("Why do only some boxes show?", "The page asks only about what you ticked. A box that already holds a figure always "
+                 "shows and always counts, ticked or not: clear it to leave it out."),
                 ("Can I claim in my return what payroll refused?", "Usually yes for deductions such as 80C (now section 123), "
                  "80D (now section 126) and your own NPS, and for HRA on rent you actually paid, if you have the documents. Keep them: the "
                  "department may ask."),

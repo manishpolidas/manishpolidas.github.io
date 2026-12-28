@@ -15,14 +15,25 @@ FAQ = ("e-Filing portal: TDS compliance FAQ, questions 19 and 20 (TDS on salary 
 
 def tools(ui):
     fld = ui.fld
+    # round-98 G5: one question first. "No" works the tax out from the salary with the shared engine (static/tax.js). The question
+    # is in English only, so a page in another language keeps its boxes as before (static/t/jan-path.js, data-en).
     form = (
-        ui.fs("Your tax and TDS",
-              fld("tax", "Tax for the year, estimated", f"Your whole tax for tax year {ui.TAX_YEAR}, cess included", "1,20,000", neg=True)
+        '<div class="jp-if" data-if="ask" data-en lang="en-IN">'
+        + ui.seg("how", "Do you know your tax for the whole year?", [("tax", "Yes"), ("sal", "No, use my salary")])
+        + '<div class="jp-if" data-if="sal" hidden>'
+        + fld("salary", "Gross salary for the year", "All 12 months, before any deduction. Not one month", "15,00,000")
+        + ui.seg("regime", "Regime your employer uses", [("new", "New"), ("old", "Old")], "Not sure? New is the usual one unless you chose old")
+        + '<div class="jp-if" data-if="old" hidden>'
+        + fld("ded", "Deductions payroll has accepted", "80C (now section 123), health insurance, HRA, home loan, added up. Leave out the standard deduction", "0")
+        + fld("age", "Your age on 31 March", "", "30")
+        + '</div></div><p class="small" id="jp-both" hidden></p></div>'
+        + ui.fs("Your tax and TDS",
+              '<div class="jp-if" data-if="tax"><p class="jp-off">Don’t know your tax for the year? Work it out on the '
+              + ui.tool("income-tax-calculator", "income tax calculator") + " and come back.</p>"
+              + fld("tax", "Tax for the year, estimated", f"Your whole tax for tax year {ui.TAX_YEAR}, cess included", "1,20,000", neg=True) + "</div>"
               + fld("tds", "TDS deducted so far", "Add up the TDS on your payslips from April, or read it from your last payslip", "80,000", neg=True)
-              + fld("months", "Months left, this month included", "Blank counts from today’s date in India: January 3, February 2, March 1; "
-                    "April to December, the months to March with this one included", "", dec=True, neg=True),
-              "Don’t know your tax for the year? Work it out on the " + ui.tool("income-tax-calculator", "income tax calculator")
-              + " and come back.")
+              + ui.opt("Months left", fld("months", "Months left, this month included", "Blank counts from today’s date in India: January 3, February 2, March 1; "
+                    "April to December, the months to March with this one included", "", dec=True, neg=True)))
     )
     rest = dict(
         slug="tds-rest-of-year-calculator", group="salary", order=27,
@@ -34,9 +45,8 @@ def tools(ui):
         keywords=["tds january", "tds february", "tds march", "remaining tds", "monthly tds", "tds rest of year", "tds on salary",
                   "payslip tds", "tax left", "tds over deducted", "refund", "months left"],
         h1="TDS for the rest of the year",
-        lede="Enter your tax for the year and the TDS your employer has deducted so far. See the tax still to come off your pay, what that "
-             "works out to each month until March, and whether you have already paid more than enough.",
-        form=form, script="t/tds-rest.js",
+        lede="Is your January pay lower? See the tax still to come off your pay, month by month to March.",
+        form=form, script="t/tds-rest.js", scripts=["t/jan-path.js"], css="html[lang^=en] .jp-off{display:none}",
         example={"tax": "120000", "tds": "80000", "months": "3"},
         related=["choose-the-cheaper-regime", "section-80c"],
         who=["salaried"],
@@ -64,6 +74,9 @@ def tools(ui):
             ("Questions", ui.faq([
                 ("Why does my TDS jump in January?", "Often because proofs were not accepted, a bonus was paid or the regime changed. The tax for the "
                  "year went up and fewer months are left to spread it over."),
+                ("I don’t know my tax for the year. What then?", "Choose “No, use my salary”. The page works out the tax from your salary "
+                 "and regime, the same way as the " + ui.tool("income-tax-calculator", "income tax calculator") + ", for salary from one employer "
+                 "and no other income."),
                 ("What if no months are left?", "Tax still due can no longer come out of this year’s salary. Pay it yourself before you file your return; "
                  "the " + ui.tool("advance-tax-calculator", "advance tax calculator") + " shows the dates and any interest."),
                 ("Can other income, a home-loan loss or TCS change my TDS?", "Yes, if you give them to your employer on Form 122: a "

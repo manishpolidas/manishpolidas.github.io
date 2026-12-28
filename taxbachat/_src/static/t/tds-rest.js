@@ -16,7 +16,47 @@
   }
   function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
 
+  // ---- BEGIN round-98 G5: the second route. The year's tax from salary and regime, all of it from TB.tax.compute (static/tax.js).
+  var J = TB.jan, EN = '<span lang="en-IN">';
+  function fromSalary(v) {
+    var old = v.regime === "old";
+    return TB.tax.compute({ year: TB.year(), regime: old ? "old" : "new", salary: v.salary, age: v.age || 30, dedOld: old ? v.ded || 0 : 0 }).total;
+  }
   function calc(v) {
+    if (v.how !== "sal") return rest(v);
+    if (!v._given.salary) return { empty: true, emptySub: EN + "Enter your salary for the whole year, and the TDS cut so far.</span>" };
+    if (v.salary < 5e4) return { empty: true, emptySub: EN + "Enter your salary for the whole year, not one month.</span>" };
+    var tax = fromSalary(v), from = EN + "On a salary of " + M(v.salary) + ", " + (v.regime === "old" ? "old regime" + (v.ded ? ", " + M(v.ded) + " of deductions" : "") : "new regime") + "</span>";
+    var left = v._given.months ? v.months : monthsLeft(v._today || TB.todayIST());
+    // With no TDS typed after April, "nothing deducted so far" would be a guess that makes every month look too high.
+    if (tax && !v._given.tds && left < 12) return {
+      verdict: EN + "Your tax for the year is about <em>" + M(tax) + "</em></span>",
+      sub: EN + "Now add the TDS cut so far, from your last payslip, to see what each month to March takes. Type 0 if none was cut.</span>",
+      rows: [["Tax for the year", tax]], work: [["Tax for the year", from, tax]], n: { tax: tax, left: left, need: 1 },
+      share: "I worked out my TDS for the rest of the year."
+    };
+    var r = rest(Object.assign({}, v, { tax: tax, _given: Object.assign({}, v._given, { tax: true }) }));
+    if (r.work) r.work[0][1] = from;
+    return r;
+  }
+  function render(r, v) {
+    var sal = v.how === "sal", both = document.getElementById("jp-both");
+    J.show(["ask", sal ? "sal" : "tax"].concat(sal && v.regime === "old" ? ["old"] : []));
+    both.hidden = !(v._given.tax && v._given.salary);
+    if (!both.hidden) both.textContent = sal ? "Using your salary, not the tax typed below." : "Using the tax you typed below, not your salary.";
+    if (r.empty && sal && J.en) document.getElementById("tv").textContent = "Enter your salary to see your TDS to March.";
+    J.keep(r, v);
+  }
+  // Figures for the other two January pages, only on a click and only inside this browser (jan-path.js).
+  if (J) J.carry(function (slug, v) {
+    var sal = v.how === "sal", o = {}, g = v._given;
+    if (sal && g.salary) { o[slug === "march-tax-saver" ? "sal" : "salary"] = v.salary; o.regime = v.regime; if (g.age) o.age = v.age; }
+    if (slug === "proof-gap-rescue") { if (g.tds && v.tds > 0) o.tds = v.tds; if (g.months) o.months = v.months; }
+    return o;
+  });
+  // ---- END round-98 G5
+
+  function rest(v) {
     if (!v._given.tax) return { empty: true, emptySub: "Enter your tax for the year to see the months left." };
     var tax = v.tax, tds = v.tds || 0, today = v._today || TB.todayIST();
     var given = !!v._given.months, left = given ? v.months : monthsLeft(today);
@@ -91,5 +131,5 @@
   }
 
   TB.tdsRest = { monthsLeft: monthsLeft, span: span };
-  TB.tool({ calc: calc });
+  TB.tool({ calc: calc, render: render });
 })();

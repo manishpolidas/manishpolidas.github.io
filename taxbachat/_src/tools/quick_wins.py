@@ -83,18 +83,22 @@ def tools(ui):
         blurb="How much room is left in 80C, 80D and NPS, the tax you lose by leaving it unused, and whether it is worth filling.",
         keywords=["31 march", "last minute", "tax saving", "80c", "elss", "ppf", "nps", "80d", "countdown", "reminder"],
         h1="Last-minute tax saver before 31 March",
-        lede="Enter what you have already invested for tax year 2026-27. The page shows the room left in each limit, "
-             "what each gap costs you in tax, and whether filling them even makes the old regime worth it.",
-        form=(ui.fs("Your income",
+        lede="See how much more you can put in, the tax it saves, and whether it is worth it at all.",
+        # round-98 G6: one question first, shared by the three January pages. In English only: a page in another language keeps
+        # every box in view, as before (static/t/jan-path.js). Extra cash shows only once it could save tax (qw-march.js).
+        form=('<div class="jp-if" data-if="ask" data-en lang="en-IN">'
+              + seg("need", "What do you want to sort out?", [("save", "Save tax by 31 March"), ("pay", "My pay is lower"), ("proof", "Payroll wants proofs")]).replace(' data-seg=', ' data-nosave data-seg=')  # asked afresh each visit
+              + "</div>"
+              + '<div class="jp-if" data-if="save">' + ui.fs("Your income",
                     fld("sal", "Gross salary for the year", "Before any deduction", "15,00,000", p="salary")
                     # round 89: what you can put in now. In English on every language version (lang="en-IN").
-                    + '<div lang="en-IN">' + fld("cash", "Money you can put in before 31 March", "Optional. Gives you one amount, the tax it saves "
+                    + '<div class="jp-if" data-if="cash" hidden lang="en-IN">' + fld("cash", "Money you can put in before 31 March", "Optional. Gives you one amount, the tax it saves "
                           "and dates to pay by") + "</div>")
-              + ui.fs("Already invested for 2026-27",
+              + "</div>" + '<div class="jp-if" data-if="save">' + ui.fs("Already invested for 2026-27",
                       fld("basic", "Basic pay for the year", "Your EPF is taken as 12% of this unless you type it below", "6,00,000", p="basic")
                       + fld("c80", "Other 80C: PPF, ELSS, life insurance, tax-saver FD, tuition fees", "Paid so far this year", "0"))
               # round 89: folded; tools.js opens it when it holds a saved, shared or profile figure
-              + ui.opt("Other deductions",
+              + "</div>" + '<div class="jp-if" data-if="save">' + ui.opt("Other deductions",
                       fld("epf", "Your EPF for the year", "Your own share, from the payslip", "0", p="epf")
                       + fld("d80s", "80D premium paid for you and family", "Paid so far, not in cash", "0")
                       + fld("d80p", "80D premium paid for your parents", "Paid so far", "0")
@@ -105,8 +109,8 @@ def tools(ui):
                       + fld("other", "Other old-regime deductions you already have", "HRA exemption, employer NPS, education loan interest", "0")
                       + seg("regime", "Regime you plan to use", [("new", "New"), ("old", "Old")], p="regime", small="The page compares both anyway")
                       + fld("age", "Your age on 31 March 2027", "60 or more lifts your 80D (now section 126) limit to ₹50,000", "30", p="age"),
-                      '<span lang="en-IN">HRA, home loan, health premium, NPS, age. Any of these can change the answer</span>')),
-        script="t/qw-march.js", scripts=["t/qw-common.js"],
+                      '<span lang="en-IN">HRA, home loan, health premium, NPS, age. Any of these can change the answer</span>') + "</div>"),
+        script="t/qw-march.js", scripts=["t/qw-common.js", "t/jan-path.js"],
         next=[("paid-by-31-march-checker", "Paying near 31 March? See if it counts", "en"),
               ("tds-rest-of-year-calculator", "TDS on your January to March payslips"),
               ("year-end-31-march-planner", "Year-end planner: your dated tax actions before 31 March", "en")],  # round-69 year-end-31-march-planner   # "en": that page is English only

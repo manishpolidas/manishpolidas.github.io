@@ -1967,6 +1967,7 @@
   {"name": "Round-100 home-loan-certificate-reader: Reach", "eval": "TLR(\"home loan provisional interest certificate\",\"home-loan-certificate-use\",\"home-loan-certificate-reader\")"},
   {"name": "Round-100 insurance-premium-gst-checker: Reach", "eval": "TLR(\"gst on health insurance premium\",\"insurance-premium-gst\",\"insurance-premium-gst-checker\")"},
   {"name": "Round-101 tenant-reported-rent-check: Reach", "eval": "TLR(\"rent showing in ais wrong\",\"tenant-rent-mismatch\",\"tenant-reported-rent-check\")"},
-  {"name": "Round-101 basic-demat-charge-checker: Reach", "eval": "TLR(\"demat annual charge zero bsda\",\"basic-demat-charge\",\"basic-demat-charge-checker\")"}
+  {"name": "Round-101 basic-demat-charge-checker: Reach", "eval": "TLR(\"demat annual charge zero bsda\",\"basic-demat-charge\",\"basic-demat-charge-checker\")"},
+  {"name": "Round-102 salary-certificate-correction: Reach", "eval": "TLR(\"form 130 wrong details\",\"salary-certificate-wrong\",\"salary-certificate-correction\")"}
  ]
 }

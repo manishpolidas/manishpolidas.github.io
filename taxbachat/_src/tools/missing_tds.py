@@ -141,6 +141,7 @@ def tools(ui):
             ])),
         ],
         next=[("tds-reconciliation", "Match all your TDS with Form 26AS"),
+              ("salary-certificate-correction", "Salary certificate wrong too? What to ask your employer", "en"),  # round-102 salary-certificate-correction
               ("ais-matcher", "Match the AIS with what you will declare"),
               ("tds-credit-year-mismatch-helper", "TDS shows in a different year? Which return takes it", "en"),  # round-80 tds-credit-year-mismatch-helper
               ("crypto-tds-credit-reconciler", "Crypto sales? Match the 1% TDS on them", "en"),  # round-77 crypto-tds-credit-reconciler

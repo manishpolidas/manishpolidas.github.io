@@ -19,12 +19,15 @@ S_86 = ("Income Tax Department: section 86 of the Income-tax Act, 2025 (the old 
 S_RBI = ("Reserve Bank of India: Sovereign Gold Bond scheme", "https://www.rbi.org.in/")
 
 CSS = (".prop-h{font-weight:600;margin:16px 0 0}"
-       ".prop-two[hidden]{display:none}")
+       ".prop-two[hidden]{display:none}"
+       ".prop-n{margin:14px 0 4px;color:var(--muted)}")
 
 
-def _person(ui, note=""):
+def _person(ui, note="", fold=""):
+    """The same boxes on each page here. fold: the summary's small text, to put them in a fold (round-102 G24)."""
     fld, seg = ui.fld, ui.seg
-    return ui.fs(
+    wrap = (lambda t, x, note: ui.opt(t, x, fold)) if fold else ui.fs
+    return wrap(
         "You and your other income",
         seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res")
         + fld("salary", "Salary a year", "Gross, before the standard deduction. Blank if none", "15,00,000", p="salary")
@@ -40,33 +43,40 @@ def tools(ui):
     tool, faq, bullets, steps, table = ui.tool, ui.faq, ui.bullets, ui.steps, ui.table
 
     # ------------------------------------------------------------------ property sale
+    # round-102 G24: two dates and two prices first. Everything else is folded with the same names, defaults and sums;
+    # static/tools.js opens a fold that holds a saved, shared or profile figure, so none is counted out of sight.
     sale_form = (
-        ui.fs("The property",
-              seg("acq", "How you got it", [("buy", "Bought it"), ("inh", "Inherited or gifted")],
-                  "Inherited or gifted: use the previous owner’s cost and date below")
-              + date("pdate", "Date you bought it", "Of the registered deed or the allotment. Inherited: the date the previous owner bought it")
+        ui.fs("Dates and prices",
+              date("pdate", "Date you bought it", "Of the registered deed or the allotment. Inherited: the date the previous owner bought it")
               + fld("pcost", "What you paid", "The price plus stamp duty, registration and brokerage. Inherited: the previous owner’s cost", "45,00,000")
-              + ui.opt("Bought before 1 April 2001",
-                       fld("fmv01", "Fair market value on 1 April 2001", "From a registered valuer. It can replace what you paid if higher")
-                       + fld("stamp01", "Stamp duty value on 1 April 2001", "The circle rate then. The 2001 value can’t be more than this"),
-                       "Optional")
-              + ui.opt("Inherited or gifted",
-                       date("idate", "Date you received it", "Decides whether you get the indexation choice (property acquired before 23 July 2024)")
-                       + seg("ixfrom", "Index the cost from", [("prev", "The year the previous owner bought it"), ("mine", "The year you received it")],
-                             "Courts have disagreed. The first gives a bigger cost"),
-                       "Optional"))
-        + ui.rep("imp", "Improvements",
-                 date("impd_{i}", "Date", "When you paid for it")
-                 + fld("impa_{i}", "Amount", "Extra rooms, a new floor, major structural work. Not repairs or painting"),
-                 label="Improvement", add="Add an improvement", least=1, most=15,
-                 note="Work that added to the property, with bills.")
-        + ui.fs("The sale",
-                date("sdate", "Date you sold it", "Of the sale deed or, if the deed came later, when you gave possession")
-                + fld("sprice", "Sale price", "What the deed says you got", "90,00,000")
-                + fld("stamp", "Stamp duty value", "The circle or ready reckoner rate on the sale date. If more than 110% of the price, it counts as the price")
-                + fld("tcost", "Costs of selling", "Brokerage and legal fees to transfer it. Not what you spent improving it")
-                + fld("tds", "TDS the buyer deducted", "1% if the price was ₹50 lakh or more. See Form 26AS or the AIS"))
-        + _person(ui))
+              + date("sdate", "Date you sold it", "Of the sale deed or, if the deed came later, when you gave possession")
+              + fld("sprice", "Sale price", "What the deed says you got", "90,00,000"))
+        + '<p class="prop-n">Open what applies to you: each can change the answer. Left as they are, the answer is for a resident '
+          "with no other income, in the new regime, who bought the property.</p>"
+        + _person(ui, fold="Salary, regime, or living abroad")
+        + ui.opt("Stamp duty value, selling costs and TDS",
+                 fld("stamp", "Stamp duty value", "The circle or ready reckoner rate on the sale date. If more than 110% of the price, it counts as the price")
+                 + fld("tcost", "Costs of selling", "Brokerage and legal fees to transfer it. Not what you spent improving it")
+                 + fld("tds", "TDS the buyer deducted", "1% if the price was ₹50 lakh or more. See Form 26AS or the AIS"),
+                 "From the sale deed and Form 26AS")
+        + ui.opt("Improvements",
+                 ui.rep("imp", "Improvements",
+                        date("impd_{i}", "Date", "When you paid for it")
+                        + fld("impa_{i}", "Amount", "Extra rooms, a new floor, major structural work. Not repairs or painting"),
+                        label="Improvement", add="Add an improvement", least=1, most=15,
+                        note="Work that added to the property, with bills."),
+                 "Work that added to it, with bills")
+        + ui.opt("Inherited or gifted",
+                 seg("acq", "How you got it", [("buy", "Bought it"), ("inh", "Inherited or gifted")],
+                     "Inherited or gifted: use the previous owner’s cost and date above")
+                 + date("idate", "Date you received it", "Decides whether you get the indexation choice (property acquired before 23 July 2024)")
+                 + seg("ixfrom", "Index the cost from", [("prev", "The year the previous owner bought it"), ("mine", "The year you received it")],
+                       "Courts have disagreed. The first gives a bigger cost"),
+                 "If you did not buy it yourself")
+        + ui.opt("Bought before 1 April 2001",
+                 fld("fmv01", "Fair market value on 1 April 2001", "From a registered valuer. It can replace what you paid if higher")
+                 + fld("stamp01", "Stamp duty value on 1 April 2001", "The circle rate then. The 2001 value can’t be more than this"),
+                 "The 2001 value can cut the gain"))
     sale_example = {"pdate": "2015-06-10", "pcost": "4500000", "impd_1": "2019-03-15", "impa_1": "500000",
                     "sdate": "2026-08-20", "sprice": "9000000", "stamp": "9000000", "tcost": "100000",
                     "salary": "1500000", "res": "res", "regime": "new"}
@@ -86,7 +96,7 @@ def tools(ui):
         keywords=["property", "land", "plot", "flat", "house", "sale", "capital gains", "indexation", "cii",
                   "cost inflation index", "stamp duty value", "circle rate", "50c", "194ia", "tds", "inherited", "2001"],
         h1="Property capital gains calculator",
-        lede="Selling land, a flat or a house? Enter what you paid, the work you added and what you sold it for. "
+        lede="Selling land, a flat or a house? Start with two dates and two prices. "
              "You see the gain, the tax at 12.5% without indexation and at 20% with it, and which is lower, "
              "after the buyer’s 1% TDS.",
         form=sale_form,

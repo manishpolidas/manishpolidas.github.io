@@ -4588,6 +4588,14 @@ Q("basic-demat-charge", "invest", "Can my demat account have no yearly charge?",
   alt=["demat annual charge zero bsda", "what is bsda", "demat amc charges", "convert demat account to bsda", "demat account ka yearly charge"],
   kw="demat bsda basic services account annual maintenance charge amc zero free", s=["sebi"], ck="2026-12-28")
 # ---- END round-101 tenant-reported-rent-check, basic-demat-charge-checker
+# ---- BEGIN round-102 salary-certificate-correction (sections 397(3)(f) and 202; rules 203, 215 and 219 as first notified, read 28 December 2026)
+Q("salary-certificate-wrong", "filing", "My Form 130 or Form 16 is wrong. What should I do?",
+  "Compare it with your payslips. Wrong TDS, salary, PAN or dates: only your employer can correct them, so ask in writing. A deduction it left out can still go in your "
+  "return, if you are entitled and have proof. The page writes a request for you.",
+  tl=["salary-certificate-correction", "missing-tds-chaser", "form-16-reader"],
+  alt=["form 130 wrong details", "form 16 correction request", "form 16 not matching payslip", "wrong pan in form 16", "form 16 galat hai"],
+  kw="form 130 form 16 wrong correct employer payslip mismatch certificate revised", s=["itd"], ck="2026-12-28")
+# ---- END round-102 salary-certificate-correction
 
 def pages(ui):
     E = ui.E

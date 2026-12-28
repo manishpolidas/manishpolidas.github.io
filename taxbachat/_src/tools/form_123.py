@@ -92,7 +92,8 @@ def tools(ui):
         out_title="Your perquisite statement, tax year " + ui.TAX_YEAR,
         next=[("form-16-reader", "Read the rest of your Form 16 or Form 130"),
               ("employer-perks-tax-checker", "Gifts, loans, meals and phone bills from your employer"),
-              ("transfer-double-accommodation-perk-calculator", "Two company homes after a transfer", "en")],
+              ("transfer-double-accommodation-perk-calculator", "Two company homes after a transfer", "en"),
+              ("salary-certificate-correction", "Form 130 or Form 16 does not match your payslips? What to ask", "en")],  # round-102 salary-certificate-correction
         assume=f"Tax year {ui.TAX_YEAR}, a resident employee. The tax on a gap comes from the site's tax engine with the salary "
                "you enter, the standard deduction and cess; other income and deductions are left out. We have not seen the layout of Form 123, so its columns may be named differently from the boxes here.",
         sections=[

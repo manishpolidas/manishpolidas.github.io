@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 509,
+ "count": 510,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -661,7 +661,8 @@
     "reconcile",
     "high value transactions",
     "feedback",
-    "mismatch"
+    "mismatch",
+    "interest mismatch"
    ],
    "example": {
     "p_sal": "1850000",
@@ -681,7 +682,8 @@
     "x_card": "1150000",
     "x_forex": "800000",
     "x_inv": "300000",
-    "a_refund": "12000"
+    "a_refund": "12000",
+    "kind": "all"
    },
    "empty": "Choose your AIS or Form 26AS file, or try the sample, to see the match."
   },
@@ -1426,6 +1428,34 @@
    "empty": "Enter your basic pay and age."
   },
   {
+   "slug": "itr-without-form-130",
+   "name": "File your return without Form 130 or Form 16",
+   "group": "filing",
+   "blurb": "No Form 16 or Form 130 from your employer? Add up salary and TDS from payslips, see what is missing, and get a request to send.",
+   "url": "https://manishpolidas.github.io/taxbachat/itr-without-form-130/",
+   "keywords": [
+    "file itr without form 16",
+    "itr without form 130",
+    "employer not giving form 16",
+    "form 16 not received",
+    "no form 16",
+    "form 16 nahi mila",
+    "salary from payslips itr",
+    "company closed form 16",
+    "old employer form 16",
+    "form 16 request letter"
+   ],
+   "example": {
+    "yr": "2025",
+    "pn_1": "12",
+    "pg_1": "100000",
+    "pt_1": "6000",
+    "ss": "1200000",
+    "st": "54000"
+   },
+   "empty": "Choose the year, then add the pay and TDS from your payslips."
+  },
+  {
    "slug": "gst-composition-calculator",
    "name": "GST composition scheme calculator",
    "group": "business",
@@ -2057,6 +2087,7 @@
     "diwali bonus",
     "tds on bonus",
     "bonus month",
+    "bonus in april",
     "retention bonus",
     "joining bonus"
    ],

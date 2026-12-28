@@ -11,7 +11,7 @@ const NAME = { pdf: "PDFs", pic: "photos", word: "Word files", excel: "Excel fil
 const FITS = { pic: ["image-to-pdf", "merge-pdf", "photo-fitter", "photo-sheet", "both-sides", "compress-image", "convert-image", "scan-to-pdf", "handwriting-to-pdf", "thumbmark-generator", "organize-pdf", "gst-filing-prep", "upload-pack"], word: ["word-to-pdf", "upload-pack"], excel: ["excel-to-pdf", "upload-pack"], slides: ["powerpoint-to-pdf", "upload-pack"], csv: ["csv-to-pdf"], html: ["html-to-pdf"], md: ["markdown-to-pdf"], txt: ["text-to-pdf", "upload-pack"], epub: ["epub-to-pdf"], sound: ["transcribe-audio"], other: [] };
 const ANY = ["pdf-to-zip", "pdf-fingerprint", "p2p-share"];
 /* Tools that start from nothing, or from something other than a PDF. */
-const NOPDF = /^(image|word|excel|powerpoint|html|markdown|text|csv|epub)-to-pdf$|^(scan-to-pdf|create-pdf|text-to-handwriting|compress-image|convert-image|photo-fitter|photo-sheet|thumbmark-generator|transcribe-audio|gst-invoice|pos-billing|resume-builder|whiteboard)$/;
+const NOPDF = /^(image|word|excel|powerpoint|html|markdown|text|csv|epub)-to-pdf$|^(scan-to-pdf|create-pdf|text-to-handwriting|compress-image|convert-image|photo-fitter|photo-sheet|clear-browser|thumbmark-generator|transcribe-audio|gst-invoice|pos-billing|resume-builder|whiteboard)$/;
 const kind = (f) => EXT[f.name.split(".").pop().toLowerCase()] || (f.type.startsWith("image/") ? "pic" : f.type.startsWith("audio/") ? "sound" : f.type === "application/pdf" ? "pdf" : "other");
 const takes = (id, k) => ANY.includes(id) || (k === "pdf" ? !NOPDF.test(id) : FITS[k].includes(id));
 const names = () => tools.p ||= fetch(base + "tools.json").then((r) => r.json()); const tools = {};
@@ -25,7 +25,7 @@ function put(list, quiet) {
   if (held && !quiet) return use(held);
   draw(); if (innerWidth < 760) paper.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
 }
-const keepSay = el("p.small", { role: "status" }), keepBox = el("div.dk-keep", { hidden: true }, keepSay, el("button.lnk", { type: "button", onclick: clear }, "Clear the desk"));
+const keepSay = el("p.small", { role: "status" }), keepBox = el("div.dk-keep", { hidden: true }, keepSay, el("button.lnk", { type: "button", onclick: clear }, "Clear the desk"), el("a.small", { href: base + "clear-browser/" }, "On a shared computer? Clear everything"));
 /* Clearing deletes at once. Undo puts the papers back from this page's memory, so leaving the page leaves nothing behind. */
 function clear() { const l = papers; papers = []; draw(); $("#open").focus(); later(() => store?.clear()); toast("The desk is clear.", { label: "Undo", run: () => { for (const p of l) if (p.st === "kept") p.st = ""; papers = l.concat(papers); draw(); keep(); $("#papers input, #papers button")?.focus(); } }); }
 $("#fits").after(keepBox);
@@ -97,6 +97,7 @@ async function fits() { // of: the papers this tool would get
   add("rotate-pdf", sw.length ? "Sideways page" : "Upside-down page", sw.length ? sw.concat(up) : up);
   if (pdf.length && join.length > 1) add("merge-pdf", plural(join.length, "paper"), join);
   add("compress-pdf", big.length > 1 ? `${big.length} large files` : `Large file, ${Math.round((big[0]?.f.size || 0) / 1048576) + " MB"}`, big);
+  const pics = ps.filter((p) => p.k === "pic"); if (pics.length === 2) add("both-sides", "Front and back of a card", pics);
   for (const p of ps) for (const id of FITS[p.k] || []) if (!tip.some((x) => x.id === id)) tip.push({ id, of: ps.filter((q) => takes(id, q.k)) });
   const show = tip.slice(0, 4), key = JSON.stringify(show.map((x) => [x.id, x.why, x.of?.map((p) => p.key)])) + ps.length;
   if (key === fitKey) return; fitKey = key;

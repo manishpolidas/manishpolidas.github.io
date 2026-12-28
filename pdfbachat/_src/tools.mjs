@@ -97,6 +97,7 @@ export const tools = [
   T("redaction-checker", S, "privacy", "check", "Redaction checker", "Is the text still there under the black boxes?", "failed redaction hidden text black box verify", ["Open the redacted PDF.", "Read the result for each page.", "When something shows up, go back to the first file and black it out properly."]),
   T("pdf-privacy-scanner", S, "privacy", "eye", "Privacy scanner", "See what a PDF gives away before you send it.", "hidden data metadata risk check personal", ["Open a PDF.", "Read the list of what was found.", "Fix it with Redact or Clean hidden data."]),
   T("sanitize-pdf", S, "ops-optimise", "broom", "Clean hidden data", "Strip metadata, scripts and attachments.", "sanitize remove metadata javascript", ["Add PDFs.", "Press Clean.", "See what was removed and download."]),
+  T("clear-browser", S, "clean", "broom", "Clear this browser", "See what this site kept here, and remove it.", "shared computer cyber cafe delete history data storage clean wipe privacy logout cache drafts bills", ["Read the list. It is counted from this browser.", "Untick what you want to keep. Bills and invoices are not ticked and offer a backup first.", "Press Remove, then read what went and what is still here."], [["Can I undo it?", "No. Only bills and invoices can be put back, and only from a backup you saved."], ["Does it delete my downloads or history?", "No. Files in Downloads and the browser history are not touched. Delete those yourself on a shared computer."], ["Does it touch other sites?", "No. It removes only what PDFBachat kept, by name."]]),
   T("compare-pdf", S, "compare", "compare", "Compare PDFs", "See each change in words or in looks.", "difference diff versions contract", ["Open the old file and the new file.", "Step through the changes.", "Save a report."]),
   T("pdf-fingerprint", S, "ops-optimise", "finger", "File fingerprint", "SHA-256 check that a file has not changed.", "hash checksum sha256 verify integrity", ["Add any file.", "Copy its fingerprint, or paste one to compare.", "A match means the files are the same."]),
 
@@ -129,6 +130,7 @@ export const aliases = [
 
 /** Search words people type in Hindi, in Roman and Devanagari letters. Added to kw when the site is built. */
 export const hindi = {
+  "clear-browser": "saaf safai hatao mitao delete cyber cafe dukaan computer data nikalo साफ सफाई हटाना मिटाना डेटा कंप्यूटर",
   "photo-sheet": "passport size photo print chhapna chaapna ek page par kai photo tasveer पासपोर्ट साइज फोटो प्रिंट छापना तस्वीर",
   "both-sides": "card aage peeche dono taraf photocopy xerox ek page naqal कार्ड आगे पीछे दोनों तरफ फोटोकॉपी एक पेज",
   "upload-pack": "form ke kagaz kaagaz dastavez document taiyar jama bharti naukri admission loan फॉर्म दस्तावेज़ कागज जमा भर्ती",

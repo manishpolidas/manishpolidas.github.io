@@ -15,3 +15,4 @@
 .fits{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:2px 18px 8px;scroll-snap-type:x proximity;scroll-padding:18px;position:relative}.fits b{position:sticky;left:0;flex:none;align-self:center;max-width:52px;display:none}.fits a{flex:none;max-width:78%;scroll-snap-align:start}}
 .dk-last{align-items:center}
 .dk-last.dk-none{display:none}
+.dk-keep a.small{min-height:44px;display:inline-flex;align-items:center;color:inherit}

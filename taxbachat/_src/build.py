@@ -28,6 +28,7 @@ import icons  # noqa: E402
 import seo  # noqa: E402
 from tools import _hi_ui as HIU  # noqa: E402
 from tools import filing_guide as FG  # noqa: E402
+from tools import _next_year as NEXTY  # noqa: E402
 from tools import i18n  # noqa: E402
 from tools.i18n import site as I18N  # noqa: E402
 from tools.i18n import picker as PICK  # noqa: E402
@@ -762,8 +763,12 @@ I18N.add_season(SEASON_TEXT, FG.DUE_NOBIZ, FG.DUE_BIZ_NOAUDIT)  # each language'
 def season_strip():
     if getattr(C, "NEXT_YEAR_RATES", False):
         return ""
+    # Budget day: once the BUDGET block of static/tax.js is filled, the last sentence would be wrong; say where the new
+    # rates are instead (in English on every page, as this wording is not translated).
+    nxt = NEXTY.strip_text(SEASON_TEXT)
+    text = f'<p lang="en-IN">{E(nxt)}</p>' if nxt else f"<p>{E(SEASON_TEXT)}</p>"
     return (f'<div class="season" id="season" role="note" data-from="{SEASON_FROM}" data-until="{SEASON_UNTIL}" hidden>'
-            f'<div class="w"><p>{E(SEASON_TEXT)}</p></div></div>')
+            f'<div class="w">{text}</div></div>')
 
 
 def footer():
@@ -3463,6 +3468,9 @@ STALE_TEXT = [
     ("ask", "tools/assistant.py revised-return: a revised return for 2025-26 can be filed until this day", "2027-03-31"),  # round-92
     ("home", "build.py: home lede and button, menu item, salary simulator list (MAR31_UNTIL / MAR31_FROM)", "2027-03-31"),
     ("season", "build.py season_strip(): 2026-27 filing-season strip; add 2027-28 slabs, then set NEXT_YEAR_RATES", SEASON_UNTIL),
+    # ---- BEGIN budget-day
+    ("budget-day", "static/tax.js BUDGET block: fill it from the Finance Bill (MAINTAINING.md, 'Budget day')", "2027-01-31"),
+    # ---- END budget-day
     ("guides", "build.py year_end_note(): 31 March 2027 guides switch to the 2027-28 note", "2027-03-31"),
     ("guides", "build.py year_end_note(): 15 March 2027 guides switch to the 2027-28 note", "2027-03-15"),
     ("home_prompt", "build.py home_prompt(): breaks for tax year 2026-27, many end on 31 March 2027", "2027-03-31"),

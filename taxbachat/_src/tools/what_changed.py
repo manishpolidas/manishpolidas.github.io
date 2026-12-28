@@ -1,5 +1,6 @@
 """What changed for me in 2026-27: a personal summary of the new-Act changes, built from what the person enters or has saved."""
 import config as C
+from tools import _next_year as NY
 from tools import tax_calendar as _cal
 
 SLUGS = [
@@ -86,7 +87,7 @@ def tools(ui):
         out_title="Your 2026-27",
         empty="Enter your salary or other income to see what changed for you.",
         related=["choose-the-cheaper-regime", "standard-deduction"], also=["filing"],
-        sections=[
+        sections=NY.section(ui) + [
             ("How to read it", "<p>Slabs, the standard deduction and the rebate are the same in 2025-26 and 2026-27, so the tax on the same income "
              "is usually the same. What changed is the law itself: section numbers, form names and some tax-free limits. "
              f"The full list is on the {ui.tool('changes', 'changes page')}.</p>"),

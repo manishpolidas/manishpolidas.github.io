@@ -42,7 +42,8 @@ TAX_YEAR = "2026-27"
 UPDATED = "2026-12-07"
 UPDATED_WORDS = "7 December 2026"
 # Set True once the 2027-28 slabs are in the calculators: the "tax year 2026-27 has ended" strip (April to December
-# 2027, build.py season_strip()) is then not built.
+# 2027, build.py season_strip()) is then not built. Budget day does NOT set this: the BUDGET block of static/tax.js puts
+# 2027-28 on three pages only (MAINTAINING.md, "Budget day"). Set it when every calculator has moved.
 NEXT_YEAR_RATES = False
 
 

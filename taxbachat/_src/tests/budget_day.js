@@ -1,0 +1,132 @@
+/* Budget day: next year's figures (the BUDGET block of static/tax.js) on the three pages that offer the year.
+
+       node taxbachat/_src/tests/budget_day.js        (run by tests/all.py; build first)
+
+   1. As shipped: while the block is empty, none of the three pages (nor the translated ones) offers the year; once it is
+      filled, all of them do, with this year still picked.
+   2. Switched on, with the made-up figures of tests/budget_day_fill.txt: the served pages get a tax.js with those figures
+      in memory only (nothing is written), and hand-worked answers are checked. This year's answers must not move.
+   tests/budget_day.py checks the built HTML; its --build does a whole trial build in a temporary folder. */
+const fs = require("fs"), path = require("path"), vm = require("vm");
+const { chromium } = require("playwright");
+const serve = require("./serve");
+const SRC = path.resolve(__dirname, ".."), OUT = path.dirname(SRC);
+const PAGES = ["income-tax-calculator", "income-tax-slab-calculator", "what-changed-for-me"];
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) pass++; else { fail++; console.log("FAIL " + m); } };
+const is = (got, want, m) => ok(got === want, m + ": wanted " + want + ", got " + got);
+const shipped = fs.readFileSync(path.join(SRC, "static/tax.js"), "utf8"), BLOCK = /  var BUDGET = \{[\s\S]*?\n  \};\n/;
+const fill = fs.readFileSync(path.join(__dirname, "budget_day_fill.txt"), "utf8");
+if (!BLOCK.test(shipped)) { console.log("FAIL no BUDGET block in static/tax.js"); process.exit(1); }
+const load = (s) => { const c = { window: { TB: {} } }; vm.runInNewContext(s, c); return c.window.TB.tax; };
+const on = shipped.replace(BLOCK, () => fill), enacted = on.replace('status: "proposed"', 'status: "enacted"');
+const half = on.replace("cess: 0.05", "cess: null"), same = on.replace(/slabs: \[\[5e5[\s\S]*?limits: \{.*?\}/, () =>
+  ["slabs", "std", "rebateUpto", "rebateMax", "oldSlabs", "surcharge", "cess", "special", "limits"].map((k) => k + ': "same"').join(", "));
+const A = load(shipped), B = load(on);
+
+// ---- the engine
+const LIVE = !!A.NEXT;
+is(B.NEXT.label, "2027-28 (proposed)", "label"); is(load(enacted).NEXT.label, "2027-28", "enacted label"); is(load(enacted).NEXT.mark, "", "enacted mark");
+is(load(half).NEXT, null, "a half-filled block switches nothing on");
+ok(B.YEARS.indexOf("next") < 0 && B.YEARS.indexOf("2027-28") < 0, "other pages must not see next year in TB.tax.YEARS");
+is(B.compute({ year: "2027-28", salary: 2e6 }).total, B.compute({ year: "2026-27", salary: 2e6 }).total, "a page that does not ask for yearKey() never gets proposed rates");
+// this year is untouched whatever the block holds, and "same" everywhere gives this year's tax
+const S = load(same);
+for (const rg of ["new", "old"]) for (const age of [30, 65, 82]) for (const inc of [0, 499999, 700000, 1210000, 2400000, 5100000, 10100000, 20500000, 50500000]) {
+  const o = { regime: rg, age, salary: inc, stcg111a: 2e5, ltcg112a: 3e5, hp: -3e5, ded: 5e4 };
+  for (const y of A.YEARS) is(JSON.stringify(B.compute({ ...o, year: y })), JSON.stringify(A.compute({ ...o, year: y })), y + " " + rg + " " + age + " " + inc);
+  is(S.compute({ ...o, year: "next" }).total, A.compute({ ...o, year: "2026-27" }).total, "all same " + rg + " " + age + " " + inc);
+  is(B.total(inc, rg, age, "next"), B.compute({ regime: rg, age, year: "next", other: inc }).total, "total() and compute() agree " + rg + " " + age + " " + inc);
+}
+const t = (o) => B.compute({ year: "next", ...o }).total;
+is(t({ other: 1000000 }), 0, "rebate edge: 7% of 5 lakh = 35,000, all rebated");
+is(t({ other: 1010000 }), 10500, "just over: tax capped at the 10,000 over the limit, + 5% cess");
+is(t({ salary: 2090000 }), 383250, "20,90,000 - 90,000 = 20 lakh: 35,000 + 33% of 10 lakh = 3,65,000; × 1.05");
+is(t({ regime: "old", other: 1000000 }), 176400, "old: 21% of 8 lakh = 1,68,000; × 1.05");
+is(t({ regime: "old", other: 1000000, age: 65 }), 132300, "old at 65: 21% of 6 lakh = 1,26,000; × 1.05");
+is(t({ regime: "old", other: 1000000, age: 82 }), 88200, "old at 82: 21% of 4 lakh = 84,000; × 1.05");
+is(t({ regime: "old", salary: 1060000 }), 176400, "old standard deduction 60,000");
+is(t({ other: 6000000 }), 1769250, "on the surcharge line: 35,000 + 33% of 50 lakh = 16,85,000; no surcharge");
+is(t({ other: 10000000 }), 3502328, "1 crore: 35,000 + 29,70,000 = 30,05,000; × 1.11 × 1.05 = 35,02,327.5");
+is(t({ other: 6050000 }), 1821750, "50,000 over the line: relief caps tax at 16,85,000 + 50,000; × 1.05");
+is(t({ other: 2000000, stcg111a: 100000, ltcg112a: 250000 }), 383250 + 23100 + 13650, "gains: 22% of 1 lakh, 13% of (2.5 - 1.5) lakh; × 1.05");
+is(t({ other: 10000000, stcg111a: 1000000 }), Math.round((3005000 * 1.11 + 220000 * 1.09) * 1.05), "surcharge on gains capped at 9%");
+const lab = B.compute({ year: "next", other: 1e7, stcg111a: 1e6, ltcg112a: 3e5 }).lines.map((l) => l[0]).join("|");
+ok(/funds, 22%/.test(lab) && /13% over ₹1\.5 lakh/.test(lab) && /cess, 5%/.test(lab) && /\(9% on gains/.test(lab), "labels follow the figures: " + lab);
+
+(async () => {
+  // ---- the pages as built
+  const langs = fs.readdirSync(OUT).filter((d) => fs.existsSync(path.join(OUT, d, "income-tax-calculator/index.html")));
+  for (const rel of PAGES.concat(...langs.map((l) => PAGES.map((p) => l + "/" + p)))) {
+    const f = path.join(OUT, rel, "index.html");
+    if (!fs.existsSync(f)) continue;
+    const h = fs.readFileSync(f, "utf8"), opt = (h.match(/<option[^>]*value="2027-28"[^>]*>([^<]*)/) || [])[1];
+    if (!LIVE) ok(!opt && !/data-budget/.test(h), rel + ": offers 2027-28 while the BUDGET block is empty");
+    else { // a translated page gets the year and the marked answer; the table is on the English page only
+      if (!rel.includes("/")) ok(/data-budget/.test(h), rel + ": no table of next year's figures");
+      if (!/what-changed/.test(rel)) { is(opt, A.NEXT.label, rel + " option"); ok(/value="2026-27" selected/.test(h) && !/value="2027-28"[^>]*selected/.test(h), rel + ": 2026-27 must stay the default"); }
+    }
+  }
+  // ---- the pages with the made-up figures
+  const { srv, base } = await serve(), br = await chromium.launch();
+  const open = async (rel, js) => {
+    const p = await (await br.newContext({ serviceWorkers: "block" })).newPage();
+    p.errs = []; p.on("pageerror", (e) => p.errs.push(e.message));
+    if (js) await p.route(/assets\/tax\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: js }));
+    await p.goto(base + rel, { waitUntil: "load" });
+    // the built page has no option for the year until the block is filled: put in the one tools/_next_year.py would
+    if (js) await p.evaluate((l) => { const s = document.getElementById("year"); if (s && ![...s.options].some((o) => o.value === "2027-28")) { const o = new Option(l, "2027-28"); o.lang = "en-IN"; s.add(o, 0); } }, load(js).NEXT.label);
+    return p;
+  };
+  const calc = (p, slug, v) => p.evaluate(([slug, v]) => { const d = TB.T.read(document.getElementById("tf")); d._given = {}; for (const k in v) { d[k] = v[k]; d._given[k] = true; } return JSON.parse(JSON.stringify(TB.calc[slug](d))); }, [slug, v]);
+  const text = (x) => String(x).replace(/<[^>]+>/g, "");
+  const MARK = /proposed 2027-28 rates, not law/, NOTE = /Proposed, not law\./;
+  const cases = { "income-tax-calculator": { salary: 2090000, c80: 200000 }, "income-tax-slab-calculator": { inc: 2000000, regime: "new" }, "what-changed-for-me": { salary: 2090000, regime: "old", age: 35, d80c: 200000 } };
+  for (const slug of PAGES) {
+    const p0 = await open(slug + "/", null), p1 = await open(slug + "/", on), v = cases[slug];
+    const now0 = await calc(p0, slug, v), now1 = await calc(p1, slug, v);
+    if (slug !== "what-changed-for-me") {
+      if (!LIVE) is(JSON.stringify(now1), JSON.stringify(now0), slug + ": this year's answer moved");
+      is(await p1.evaluate(() => document.getElementById("year").value), "2026-27", slug + ": default year");
+      const r = await calc(p1, slug, { ...v, year: "2027-28" });
+      ok(MARK.test(text(r.verdict)) && NOTE.test(text(r.sub)), slug + ": answer not marked as proposed: " + text(r.verdict));
+      ok(/2027-28 \(proposed\)/.test(r.share) && JSON.stringify(r.csv[0]).includes("2027-28 (proposed)"), slug + ": share text or CSV not marked");
+      if (slug === "income-tax-slab-calculator") {
+        is(r.n.total, 383250, "slab page total"); is(r.table.rows.length, 3, "slab page bands"); ok(/Cess, 5%/.test(JSON.stringify(r.rows)), "slab page cess label");
+      } else {
+        is(r.n.newTax, 383250, "income tax page, new regime");
+        is(r.n.oldTax, Math.round((2090000 - 60000 - 160000 - 200000) * 0.21 * 1.05), "income tax page, old regime: 60,000 standard deduction, 80C at 1,60,000");
+      }
+      const e = await (async () => { const q = await open(slug + "/", enacted), x = await calc(q, slug, { ...v, year: "2027-28" }); await q.close(); return x; })();
+      ok(!/proposed/i.test(JSON.stringify(e)) && /enacted rates/.test(e.sub), slug + ": wording once enacted");
+      // a visitor who picks the year, and a link that carries it
+      const q = await open(slug + "/", on);
+      await q.evaluate((v) => { for (const k in v) { const el = document.getElementById(k); if (el) { el.value = v[k]; el.dispatchEvent(new Event("input", { bubbles: true })); } } const s = document.getElementById("year"); s.value = "2027-28"; s.dispatchEvent(new Event("change", { bubbles: true })); s.dispatchEvent(new Event("input", { bubbles: true })); }, v);
+      await q.waitForTimeout(500);
+      const seen = await q.evaluate(() => document.getElementById("tout").innerText);
+      ok(MARK.test(seen) && NOTE.test(seen) && /3,83,250/.test(seen), slug + ": the page after picking 2027-28: " + seen.slice(0, 200));
+      ok(/^Tax year 2027-28/.test(seen), slug + ": heading: " + seen.slice(0, 30));
+      ok(!q.errs.length, slug + ": " + q.errs.join("; ")); await q.close();
+    } else {
+      if (!LIVE) ok(!/2027-28/.test(JSON.stringify(now0)), slug + ": 2027-28 in the answer while the block is empty");
+      is(now1.verdict, now0.verdict, slug + ": headline moved"); is(now1.n.n2026, now0.n.n2026, slug + ": 2026-27 tax moved");
+      ok(/<th>2027-28 \(proposed\)<\/th>/.test(now1.html) && NOTE.test(text(now1.html)) && /2027-28 \(proposed\)/.test(now1.text), slug + ": no marked third column");
+      is(now1.n.n2027, Math.round((2090000 - 60000 - 160000 - 200000) * 0.21 * 1.05), slug + ": old regime"); is(now1.n.n2027b, 383250, slug + ": new regime");
+    }
+    ok(!p1.errs.length && !p0.errs.length, slug + ": errors: " + p1.errs.concat(p0.errs).join("; "));
+    await p0.close(); await p1.close();
+  }
+  // a translated page: its heading and sentence stay translated, the warning is in English
+  if (langs.includes("hi")) {
+    const q = await open("hi/income-tax-calculator/", on);
+    await q.evaluate(() => { const g = (i, v) => { const e = document.getElementById(i); e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); }; g("salary", "2090000"); g("year", "2027-28"); });
+    await q.waitForTimeout(700);
+    const s = await q.evaluate(() => [document.querySelector("#tout h2").innerText, document.getElementById("tv").innerText, document.getElementById("tsub").innerText]);
+    ok(/2027-28/.test(s[0]) && !/Tax year/.test(s[0]), "Hindi heading: " + s[0]);
+    ok(/3,83,250/.test(s[1]) && MARK.test(s[1]) && !/Your tax/.test(s[1]) && NOTE.test(s[2]), "Hindi answer: " + s[1] + " / " + s[2]);
+    ok(!q.errs.length, "Hindi page: " + q.errs.join("; ")); await q.close();
+  }
+  await br.close(); srv.close();
+  console.log("budget_day.js: " + pass + " checks passed, " + fail + " failed (BUDGET block " + (LIVE ? "filled: " + A.NEXT.label : "empty") + ")");
+  process.exit(fail ? 1 : 0);
+})();

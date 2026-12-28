@@ -1,4 +1,5 @@
 """The reference calculator: copy this file's shape when you add one. See _src/TOOLS.md."""
+from tools import _next_year as NY  # Budget day: next year's option and table; nothing until the block is filled
 
 
 def _slab_table(ui):
@@ -25,7 +26,7 @@ def _slab_table(ui):
 def tools(ui):
     E, fld, seg, sel = ui.E, ui.fld, ui.seg, ui.sel
     years = [("2026-27", "2026-27"), ("2025-26", "2025-26"), ("2024-25", "2024-25"), ("2023-24", "2023-24")]
-    form = (
+    form = NY.with_year(
         ui.fs("Your income",
               fld("inc", "Income taxed at slab rates", "Your total income after the standard deduction and any "
                   "deductions, without capital gains", "12,00,000")
@@ -51,7 +52,7 @@ def tools(ui):
         example={"inc": "1800000", "regime": "new"},
         related=["choose-the-cheaper-regime", "rebate-87a-new-regime", "marginal-relief-12-lakh",
                  "higher-basic-exemption-for-seniors"],
-        sections=[
+        sections=NY.section(ui) + [
             ("The slabs for the current tax year, 2026-27", f"<p>The new regime is the default. Its slabs are the same for every age; "
              f"the old regime lets people over 60 earn ₹3 lakh, and over 80 ₹5 lakh, before tax starts.</p>{slabs_now}"),
             ("What else changes your tax", ui.bullets([

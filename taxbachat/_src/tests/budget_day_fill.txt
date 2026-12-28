@@ -1,0 +1,17 @@
+  // MADE-UP FIGURES FOR TESTS ONLY (tests/budget_day.js, tests/budget_day.py). Not a forecast. Never copy into static/tax.js.
+  var BUDGET = {
+    year: "2027-28",
+    status: "proposed",
+    date: "2027-02-01",
+    source: "Made-up Bill for tests",
+    url: "https://www.indiabudget.gov.in/",
+    slabs: [[5e5, 0], [10e5, 0.07], [Infinity, 0.33]],
+    std: 90000,
+    rebateUpto: 10e5,
+    rebateMax: 35000,
+    oldSlabs: { 0: [[2e5, 0], [Infinity, 0.21]], 60: [[4e5, 0], [Infinity, 0.21]], 80: [[6e5, 0], [Infinity, 0.21]] },
+    surcharge: { "new": [[6e6, 0.11]], old: [[6e6, 0.11], [6e7, 0.4]], cap: 0.09 },
+    cess: 0.05,
+    special: { stcg111a: 0.22, ltcg112a: 0.13 },
+    limits: { stdOld: 60000, c80: 160000, ltcgExempt: 150000 }
+  };

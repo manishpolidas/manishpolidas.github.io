@@ -357,7 +357,7 @@ def tools(ui):
     )
 
     # ------------------------------------------------------------------ arrears
-    yrs = [(y, y) for y in ["2025-26", "2024-25", "2023-24", "2022-23", "2021-22", "2020-21", "2019-20", "2018-19"]]
+    yrs = [(y, y) for y in ["2026-27", "2025-26", "2024-25", "2023-24", "2022-23", "2021-22", "2020-21", "2019-20", "2018-19"]]
     a_rows = ui.rep("yr", "Arrears for each earlier year",
                     sel("yr_{i}", "The year the arrears are for", yrs, pick="2025-26")
                     + fld("arr_{i}", "Arrears for that year", "The part of the payment that belongs to that year", "2,00,000")
@@ -367,7 +367,12 @@ def tools(ui):
                     label="Year", add="Add another year", most=8,
                     note="Add a row for each year the arrears cover. Tax years before 2020-21 had only the old regime.")
     a_form = (
-        ui.fs("This year, 2026-27",
+        # round-107 H20: the date picks the tax year (t/leave-arrears.js). English on every language's page; blank is the usual answer.
+        '<div lang="en-IN">' + ui.fs("When you got the arrears",
+              ui.date("recv", "Date the arrears were paid to you", "Optional. Blank: received in 2026-27")
+              + '<p class="small" id="recvt" hidden>From April 2027 the arrears count in tax year 2027-28. For “this year” below, use your salary from '
+                "April 2027 to March 2028 and your age on 31 March 2028. The arrears can then be for 2026-27 too.</p>") + "</div>"
+        + ui.fs("This year, 2026-27",
               fld("sal", "Your salary this year, without the arrears", "Gross salary for 2026-27 before the standard deduction", "20,00,000")
               + fld("ded", "Deductions in the old regime", "80C and the rest (now sections 123 to 154); ignored in the new regime", "0")
               + seg("regime", "Regime this year", [("new", "New"), ("old", "Old")], p="regime")
@@ -387,7 +392,7 @@ def tools(ui):
         lede="If you were paid salary in 2026-27 that belongs to earlier years, the tax can spread back to those years. "
              "Enter the arrears and your incomes to see the relief you can claim.",
         form=a_form,
-        script="t/leave-arrears.js",  # leave-arrears.js needs nothing from leave-lib.js (TB.leave)
+        scripts=["t/next-year.js"], script="t/leave-arrears.js",  # leave-arrears.js needs nothing from leave-lib.js (TB.leave)
         example={"sal": "2000000", "regime": "new", "age": "35", "yr_1": "2025-26", "arr_1": "200000", "inc_1": "1000000", "rg_1": "new"},
         related=["relief-for-salary-arrears", "gratuity", "retrenchment-compensation", "family-pension-deduction"],
         who=["salaried", "govt", "senior"],
@@ -403,7 +408,7 @@ def tools(ui):
                 ("Claim it", "File Form 39 on the e-filing portal before you file your return, then claim the relief in the return. Form 39 replaced Form 10E for 2026-27; for earlier years’ claims the old Form 10E applies. Rule 73(3) says to file it on or before the due date of your return, so do not leave it for a late return."),
             ])),
             ("What counts", ui.bullets([
-                "Salary or family pension paid in arrears, or in advance, plus some lump sums: gratuity, retrenchment compensation, commuted pension.",
+                "Salary paid in arrears or in advance, and family pension paid in arrears, plus some lump sums: gratuity, retrenchment compensation, commuted pension.",
                 "Arrears for the same year you received them do not qualify.",
                 "It only helps if your slab rate this year is higher than the rate in the years the pay belongs to.",
             ])),
@@ -419,6 +424,9 @@ def tools(ui):
             ("Questions", ui.faq([
                 ("Is section 89 still the section?", "In the Income-tax Act, 2025 the same relief is section 157(1) (relief when salary is paid in arrears or in advance); the form is Form 39 under Rule 73 of the Income-tax Rules, 2026."),
                 ("Which year’s form applies?", "Form 39 is for the tax year 2026-27 onwards. For arrears received before 1 April 2026 the old Form 10E still applies."),
+                # round-107 H20
+                ("What if the arrears come in April 2027 or later?", "Put the date in the first box. Arrears are taxed in the year you are paid, so these count in tax year 2027-28. "
+                 "Rates for that year come with the Budget of 1 February 2027. Until this page has them, it works the figure at 2026-27 rates and says so beside the answer."),
                 ("Can I use the new regime for the earlier years?", "Use the regime you filed in. In the new regime the 2023-24 to 2025-26 slabs differ, and this page uses the right one for each year."),
                 ("What if the relief shows nil?", "Then the arrears are not costing extra tax by being bunched into this year, and Form 39 will not help."),
                 ("Related pages", "See the " + tool("gratuity-calculator", "gratuity calculator") + " and the "

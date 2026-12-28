@@ -2,6 +2,8 @@
 the parents' tax planner. Scripts: static/t/care-*.js. Checked 2026-12-09 against the Income-tax Act, 2025 (section 126
 for 80D, 129 for 80E, 93 for family pension), the Income-tax Rules, 2026 (Form 121 and Form 125) and the e-filing portal."""
 
+from tools import _next_year as NY  # round-107 H24: next year on the senior citizen page
+
 VERIFIED = "2026-12-09"
 
 ACT = ("Income-tax Act, 2025, Gazette of India, 21 August 2025 (copy of the gazette)",
@@ -194,18 +196,33 @@ def _edu(ui):
 
 
 # ------------------------------------------------------------------------------------------ Senior citizens
+def _senior_next():
+    """round-107 H24: the 2027-28 section while the BUDGET block of static/tax.js is empty; tools/_next_year.py section() once it is filled."""
+    return ("Your tax for 2027-28", "<p>Pick 2027-28 in the form for pension and interest you will get from April 2027. "
+            '<span data-until="2027-01-31" hidden>The rates for that year are not settled until the Budget of 1 February 2027, so the answer is an estimate.</span>'
+            '<span data-from="2027-02-01" hidden>This page does not have the rates from the February 2027 Budget yet, so the answer is an estimate.</span>'
+            " It is worked at 2026-27 rates and says so.</p>")
+
+
 def _senior(ui):
     fld, seg, chk = ui.fld, ui.seg, ui.chk
+    # round-107 H24: pension and interest first, then age and the year; SCSS, annuity and rent in a fold that opens by itself when
+    # a box in it holds a figure (tools.js openFilled). Every older box keeps its name, default and words.
     form = (
-        ui.fs("About you",
-              fld("age", "Your age on 31 March 2027", "60 to 79, or 80 and over", "68", p="age")
-              + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], "Only residents get the higher old-regime limit and 80TTB", p="res"))
-        + ui.fs("Your income for the year",
-                fld("pen", "Pension from a former employer", "Taxed as salary; the standard deduction comes off", "4,00,000")
-                + fld("bint", "Interest on bank, co-operative bank and post office deposits", "Savings, fixed and recurring deposits", "1,20,000")
-                + fld("scss", "Senior Citizens Savings Scheme interest", "Taxable; counts for 80TTB with your deposit interest")
-                + fld("ann", "Annuity and other income", "Annuity from an insurer, dividends and the like")
-                + fld("rent", "Rent received a year", "30% comes off automatically"))
+        ui.fs("Your income for the year",
+              fld("pen", "Pension from a former employer", "Taxed as salary; the standard deduction comes off", "4,00,000")
+              + fld("bint", "Interest on bank, co-operative bank and post office deposits", "Savings, fixed and recurring deposits", "1,20,000"))
+        + ui.fs("About you",
+                fld("age", "Your age on 31 March 2027", "60 to 79, or 80 and over", "68", p="age")
+                + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], "Only residents get the higher old-regime limit and 80TTB", p="res")
+                + '<div lang="en-IN">'
+                + seg("nyr", "Which year’s income?", [("now", "2026-27, up to March 2027"), ("next", "2027-28, from April 2027")])
+                + '<p class="small" id="nyrt" hidden>Enter what you expect from April 2027 to March 2028, and your age on 31 March 2028.</p></div>')
+        + ui.opt('<span lang="en-IN">SCSS, annuity or rent</span>',
+                 fld("scss", "Senior Citizens Savings Scheme interest", "Taxable; counts for 80TTB with your deposit interest")
+                 + fld("ann", "Annuity and other income", "Annuity from an insurer, dividends and the like")
+                 + fld("rent", "Rent received a year", "30% comes off automatically"),
+                 '<span lang="en-IN">Open if you have any other income</span>')
         + ui.opt("Deductions and other facts",
                  fld("ded", "Other old-regime deductions", "80C, 80D, 80DDB and the like (now sections 123 to 154)")
                  + chk("biz", "I have business or professional income", "No advance tax exemption then")
@@ -219,9 +236,9 @@ def _senior(ui):
         blurb="Tax for people aged 60 and over: pension, interest, SCSS and rent in both regimes, with 80TTB, TDS and the no-return rule at 75.",
         keywords=["senior citizen", "80ttb", "pension", "scss", "194p", "form 15h", "form 121", "form 125", "super senior", "75 years"],
         h1="Senior citizen tax calculator",
-        lede="Put in your pension, interest, SCSS and rent. See your tax in both regimes, what 80TTB (now section 153) does in the old one, "
-             "when TDS starts, and whether you can skip filing a return at 75.",
-        form=form, script="t/care-senior.js", scripts=["t/care-common.js"], css=CSS,
+        lede="Put in your pension and your bank interest. See the tax on the two together in both regimes, what 80TTB (now section 153) does in "
+             "the old one, when TDS starts, and whether you can skip filing a return at 75. SCSS, annuity and rent can be added.",
+        form=form, script="t/care-senior.js", scripts=["t/care-common.js", "t/next-year.js"], css=CSS,
         example={"age": "68", "pen": "400000", "bint": "120000", "res": "res"},
         assume="Assumes you are 60 or older at any time in 2026-27. Rent is shown after the 30% deduction with no municipal tax. "
                "SCSS interest is taxable and counts for 80TTB with your other deposit interest, within the one ₹50,000 cap.",
@@ -253,8 +270,9 @@ def _senior(ui):
             ])),
             ("A worked example", "<p>Mr Rao, 68, has a pension of ₹4 lakh and bank interest of ₹1.2 lakh. New regime: ₹4,00,000 − ₹75,000 + "
              "₹1,20,000 = ₹4,45,000; tax of ₹2,250 is wiped out by the rebate, so he pays nothing. Old regime: ₹3,50,000 + ₹1,20,000 − "
-             "80TTB ₹50,000 = ₹4,20,000; ₹1,20,000 above ₹3 lakh at 5% is ₹6,000, less the ₹12,500 rebate, nil. His bank will cut 10% TDS on "
-             "the interest above ₹1 lakh unless he gives Form 121.</p>"),
+             "80TTB ₹50,000 = ₹4,20,000; ₹1,20,000 above ₹3 lakh at 5% is ₹6,000, less the ₹12,500 rebate, nil. If the interest is all from one bank, that "
+             "bank cuts 10% TDS on the whole ₹1.2 lakh, not only the part above ₹1 lakh, unless he gives Form 121.</p>"),
+            *(NY.section(ui) or [_senior_next()]),  # round-107 H24
             ("Common mistakes", ui.bullets([
                 "Counting annuity or rent under 80TTB: it covers deposits with banks, co-operative banks and the post office (SCSS included), up to ₹50,000 in all.",
                 "Forgetting the interest on savings accounts, which is taxable even without TDS.",

@@ -51,6 +51,8 @@ Also, months from April 2027 on `first-job-tax-calculator` (`rates()` in `static
 until then, and use the block once it is filled.
 `static/t/pay-hike.js`), and `bonus-tax-calculator` works a bonus paid from April on them (`later()` in `static/t/pay-bonus.js`).
 From 1 February 2027 until the block is filled, both say the page does not have the rates yet.
+Round 107: `senior-citizen-tax-calculator` (its "Which year’s income?" choice, and a table of the year once the block is filled) and
+`salary-arrears-relief-calculator` (a receipt date from 1 April 2027) do the same, through `static/t/next-year.js`.
 The translated income tax pages offer it too, with the "proposed" wording and any note in English.
 
 **Before the day** (any time in January): `python3 tests/budget_day.py --build` does a whole trial build with made-up

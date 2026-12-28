@@ -12,6 +12,9 @@
     "tds2": 1
    },
    "eval": "(function(){var r=TB.calc['two-employers-tax-calculator']({sal1:1,tds1:1,sal2:1,tds2:1,regime:'new',_given:{sal1:1,tds1:1,sal2:1,tds2:1}});var bad=(r.work||[]).filter(function(w){return typeof w[2]==='number'&&w[2]<0&&/Shortfall/.test(w[0])});return bad.length?'negative shortfall':true})()"
-  }
+  },
+  {"name": "round-107 H28: year over: same tax and interest as the page's example (1,13,100; 5,706 + 4,524), months left ignored, no advice to tell the employer", "in": {"sal1": 800000, "tds1": 0, "sal2": 800000, "tds2": 0, "regime": "new", "left": 3, "over": "yes"}, "expect": {"n.total": 113100, "n.shortfall": 113100, "n.int234C": 5706, "n.int234B": 4524, "n.perMonth": 0, "html": "~Pay the gap yourself"}},
+  {"name": "round-107 H28: year not over: 1,13,100 over 3 months = 37,700 a month", "in": {"sal1": 800000, "tds1": 0, "sal2": 800000, "tds2": 0, "regime": "new", "left": 3, "over": "no"}, "expect": {"n.perMonth": 37700, "html": "~Tell the new employer now"}},
+  {"name": "round-107: a small gap paid after 31 July 2027 mentions late-filing interest (section 423)", "in": {"sal1": 800000, "tds1": 100000, "sal2": 800000, "tds2": 10000, "regime": "new", "pay": "2027-09-15"}, "expect": {"n.shortfall": 3100, "n.applies": 0, "html": "~section 423"}}
  ]
 }

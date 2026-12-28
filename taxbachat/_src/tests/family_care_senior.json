@@ -19,6 +19,8 @@
     {"name": "Age 76 with rent: the no-return rule does not apply",
      "in": {"age": 76, "pen": 400000, "bint": 100000, "rent": 100000, "same": true}, "expect": {"n.p194": 0, "hint": "~does not apply"}},
     {"name": "SCSS interest counts for 80TTB with bank interest (both deposits): 65, pension 6L, bank 40,000, SCSS 8,200, old: 5,50,000 + 48,200 − 48,200 = 5,50,000 → 10,000 + 10,000 = 20,000 ×1.04 = 20,800", "in": {"age": 65, "pen": 600000, "bint": 40000, "scss": 8200, "res": "res"}, "expect": {"n.ttb": 48200, "n.od": 20800}},
-    {"name": "80TTB on bank plus SCSS interest is capped once at 50,000: bank 45,000 + SCSS 20,000", "in": {"age": 70, "pen": 300000, "bint": 45000, "scss": 20000, "res": "res"}, "expect": {"n.ttb": 50000}}
+    {"name": "80TTB on bank plus SCSS interest is capped once at 50,000: bank 45,000 + SCSS 20,000", "in": {"age": 70, "pen": 300000, "bint": 45000, "scss": 20000, "res": "res"}, "expect": {"n.ttb": 50000}},
+  {"name": "round-107 H24: Rao in 2027-28, block empty: this year's sums, labelled as worked at 2026-27 rates", "today": "2027-01-10", "in": {"age": 68, "pen": 400000, "bint": 120000, "res": "res", "nyr": "next"}, "expect": {"n.nwTi": 445000, "n.odTi": 420000, "n.tax": 0, "n.exOld": 300000, "verdict": "~worked at 2026-27 rates"}},
+  {"name": "round-107 H24: 2027-28 with a non-resident of 65: 6,500 and 23,400 as in 2026-27", "today": "2027-01-10", "in": {"age": 65, "pen": 500000, "bint": 100000, "res": "nr", "nyr": "next"}, "expect": {"n.nw": 6500, "n.od": 23400, "n.exOld": 250000}}
  ]
 }

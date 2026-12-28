@@ -54,7 +54,7 @@ def tools(ui):
         next=[("vehicle-total-cost-of-ownership", "See what your vehicle costs you in all", "en"),
               ("vehicle-scrappage-benefit-checker", "Old vehicle? Compare scrapping with selling", "en"),
               ("consumer-complaint-route", "Insurer not helping? How to complain", "en"),
-              ("damaged-property-insurance-gain-calculator", "Business vehicle written off? The tax", "en")],
+              ("damaged-property-insurance-gain-calculator", "Insurance money for a damaged business vehicle", "en")],
         assume="The own-damage premium stays the same each year and you make no other claim. After a claim the gap in the bonus closes by equal steps over the years you typed. "
                "Your insurer’s own steps may differ. GST counts only if you include it.",
         small="Information, not advice. Not connected with any insurer. Every premium and percentage here is the one you typed.",

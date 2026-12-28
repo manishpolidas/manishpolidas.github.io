@@ -21,7 +21,7 @@
       var net = Math.max(0, G.r2(out - itc)), carry = Math.max(0, G.r2(itc - out));
       var why = [];
       if (prev > lim) why.push("Last year’s turnover of " + (Math.abs(prev - lim) < 1e5 ? T.money(prev) : T.lakh(prev)) + " is above the " + T.lakh(lim) + " limit.");
-      if (v.inter && type !== "svc") why.push("You sell goods to other states. Composition dealers cannot make inter-state supplies of goods.");
+      if (v.inter) why.push(type === "svc" ? "You sell to other states. The services option is closed to anyone who sells goods or services to another state (section 10(2A) of the CGST Act)." : "You sell goods to other states. Composition dealers cannot make inter-state supplies of goods.");
       if (v.ecom) why.push("You sell services through an e-commerce operator. Composition is not open to you if that operator must collect GST at source.");
       if (v.ice) why.push("You make ice cream, pan masala or tobacco products, which are excluded.");
       var elig = !why.length;
@@ -60,8 +60,7 @@
       return {
         verdict: verdict, sub: sub, cmp: cmp, work: work,
         hint: !elig ? "<b>Not eligible:</b> " + why.join(" ") :
-          (v.inter && type === "svc" ? "<b>Check first: you may not qualify.</b> You ticked sales to other states. The services option is closed to anyone who sells goods or services to another state (section 10(2A) of the CGST Act)." :
-            "<b>The date to know: 31 March.</b> A business on regular GST files Form CMP-02 before 1 April to use composition for that year. A new business can choose it when it registers."),
+          "<b>The date to know: 31 March.</b> A business on regular GST files Form CMP-02 before 1 April to use composition for that year. A new business can choose it when it registers.",
         html: html,
         notes: [].concat(["The comparison uses one rate for all your sales and one for all your purchases. If you sell at several rates, work out each and add them.",
           noItc ? "A restaurant charging 5% under the regular scheme gets no input tax credit, so none is counted for the regular scheme here. Check with a CA which rate applies to you." : "",

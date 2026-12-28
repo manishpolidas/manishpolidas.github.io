@@ -36,7 +36,7 @@
   {"name": "Round 109: trade and sales only: 1% of 80,00,000 = 80,000, no saving claimed until purchases are in", "in": {"type": "trader", "turn": 8000000}, "expect": {"n.comp": 80000, "n.elig": 1, "verdict": "~₹80,000", "sub": "~depends on your purchases", "hint": "~31 March", "cmp.0.win": false}},
   {"name": "Round 109: restaurant at 5% gets no credit, so sales alone settle it: 2,50,000 against 2,38,095", "in": {"type": "rest", "turn": 5000000, "rate": "5", "pass": "incl"}, "expect": {"n.diff": -11904.76, "verdict": "~regular scheme is cheaper"}},
   {"name": "Round 109: thin margin: sales 80,00,000, purchases 66,00,000 before GST: credit 11,88,000, net 32,338.98, under the 80,000 of composition", "in": {"type": "trader", "turn": 8000000, "buy": 6600000, "rate": "18", "brate": "18", "pass": "incl"}, "expect": {"n.net": 32338.98, "n.diff": -47661.02}},
-  {"name": "Round 109: services with sales to other states: section 10(2A) warning", "in": {"type": "svc", "turn": 4000000, "inter": true}, "expect": {"hint": "~may not qualify"}},
+  {"name": "Round 109: services with sales to other states: not eligible, section 10(2A)(b)", "in": {"type": "svc", "turn": 4000000, "inter": true}, "expect": {"n.elig": 0, "verdict": "~can’t use composition", "hint": "~section 10(2A)"}},
   {"name": "Round 109: services through an e-commerce operator", "in": {"type": "trader", "turn": 4000000, "ecom": true}, "expect": {"n.elig": 0, "sub": "~services through"}}
  ]
 }

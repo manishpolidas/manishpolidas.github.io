@@ -199,7 +199,8 @@ def tools(ui):
                  "cess": "7891", "net": "205170", "tds": "205170"},
         related=["claim-what-your-employer-missed", "choose-the-cheaper-regime", "check-ais-and-form-26as", "claim-a-tds-refund",
                  "hra-exemption", "section-80c", "health-insurance-80d", "nps-extra-50000"],
-        next=[("two-employers-tax-calculator", "Two forms this year? Add both and see if you must pay more", "en")],  # round-92 form-16-reader
+        next=[("two-employers-tax-calculator", "Two forms this year? Add both and see if you must pay more", "en"),  # round-92 form-16-reader
+              ("salary-certificate-correction", "Does it match your payslips? What to ask your employer", "en")],  # round-102 salary-certificate-correction
         layout="stack",
         out_title="Your Form 16 report",
         empty="Choose your Form 16 or Form 130 PDF, or type the figures from it.",

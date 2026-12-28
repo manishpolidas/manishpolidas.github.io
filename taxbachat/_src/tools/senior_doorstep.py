@@ -82,7 +82,8 @@ def tools(ui):
         example={"age": "over", "ill": "none", "bank": "com", "st": "new", "cout": "true", "life": "true"},
         empty="Choose the person’s age.",
         out_title="Your answer",
-        next=[("bank-complaint-escalation", "Bank not replying? When to go to the RBI Ombudsman", "en"),
+        next=[("life-certificate-due-checker", "When is the life certificate due?", "en"),  # round-111
+              ("bank-complaint-escalation", "Bank not replying? When to go to the RBI Ombudsman", "en"),
               ("kyc-update-due-checker", "When is KYC due?", "en"),
               ("nomination-planner", "Check the nominees while you are at it", "en"),
               ("parents-tax-concierge", "Handle a parent’s taxes", "en"),

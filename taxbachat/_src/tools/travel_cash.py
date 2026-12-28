@@ -64,7 +64,8 @@ def tools(ui):
         out_title="Your travel money",
         assume="Limits are for one person. Foreign money is counted in US dollars or its equal. Forex cards and bank transfers are not cash and are not counted here.",
         small="Information, not advice. The customs officer decides at the airport. If you are over a limit, or not sure, say so and declare it.",
-        next=[("gold-from-abroad-duty-checker", "Bringing gold or jewellery? Check it", "en"), ("lrs-tcs-tracker", "Money sent abroad this year, and the TCS on it")],
+        next=[("train-ticket-refund-calculator", "Train ticket cancelled? Your refund", "en"),  # round-111
+              ("gold-from-abroad-duty-checker", "Bringing gold or jewellery? Check it", "en"), ("lrs-tcs-tracker", "Money sent abroad this year, and the TCS on it")],
         sections=[
             ("The limits in one table", limits),
             ("A worked example", f"<p>Asha lives in India. She flies back from Singapore on 20 December 2026 with ₹20,000 and foreign notes worth US$6,000.</p>" + ui.bullets([

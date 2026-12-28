@@ -70,7 +70,8 @@ def tools(ui):
         example={"food": "2000", "svc": "200", "gst": "110", "place": "own", "asked": "2310"},
         empty="Enter the food total from your bill.",
         out_title="What your bill should be",
-        next=[("gst-calculator", "Add GST to any price, or take it out", "en"),
+        next=[("consumer-complaint-route", "Restaurant will not refund it? How to complain", "en"),  # round-111
+              ("gst-calculator", "Add GST to any price, or take it out", "en"),
               ("fastag-annual-pass-calculator", "Road trip? See if the FASTag annual pass saves money", "en"),
               ("rent-split-and-shared-expense-calculator", "Split a bill with friends", "en"),
               ("household-budget-planner", "Plan your monthly spending", "en")],

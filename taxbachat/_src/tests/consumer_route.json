@@ -1,0 +1,259 @@
+{
+ "page": "consumer-complaint-route/",
+ "fn": "consumer-complaint-route",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Anil: call 1915, District, no fee",
+   "in": {
+    "kind": "goods",
+    "paid": 18000,
+    "d": "2026-10-05",
+    "use": "me",
+    "stage": "told"
+   },
+   "expect": {
+    "n.state": "helpline",
+    "n.where": "District",
+    "n.fee": false,
+    "n.last": "2028-10-05"
+   }
+  },
+  {
+   "name": "Nothing done: seller first",
+   "in": {
+    "kind": "goods",
+    "paid": 18000,
+    "d": "2026-10-05",
+    "use": "me",
+    "stage": "new"
+   },
+   "expect": {
+    "n.state": "seller",
+    "n.draft": "~To: [seller"
+   }
+  },
+  {
+   "name": "Helpline tried: file",
+   "in": {
+    "kind": "goods",
+    "paid": 18000,
+    "d": "2026-10-05",
+    "use": "me",
+    "stage": "nch"
+   },
+   "expect": {
+    "n.state": "file"
+   }
+  },
+  {
+   "name": "5 lakh: no fee",
+   "in": {
+    "kind": "goods",
+    "paid": 500000,
+    "d": "2026-10-05",
+    "use": "me",
+    "stage": "told"
+   },
+   "expect": {
+    "n.fee": false
+   }
+  },
+  {
+   "name": "5,00,001: fee",
+   "in": {
+    "kind": "goods",
+    "paid": 500001,
+    "d": "2026-10-05",
+    "use": "me",
+    "stage": "told"
+   },
+   "expect": {
+    "n.fee": true,
+    "n.where": "District"
+   }
+  },
+  {
+   "name": "50 lakh: District",
+   "in": {
+    "kind": "goods",
+    "paid": 5000000,
+    "d": "2026-10-05",
+    "use": "me",
+    "stage": "told"
+   },
+   "expect": {
+    "n.where": "District"
+   }
+  },
+  {
+   "name": "50,00,001: State",
+   "in": {
+    "kind": "goods",
+    "paid": 5000001,
+    "d": "2026-10-05",
+    "use": "me",
+    "stage": "told"
+   },
+   "expect": {
+    "n.where": "State"
+   }
+  },
+  {
+   "name": "2 crore: State",
+   "in": {
+    "kind": "goods",
+    "paid": 20000000,
+    "d": "2026-10-05",
+    "use": "me",
+    "stage": "told"
+   },
+   "expect": {
+    "n.where": "State"
+   }
+  },
+  {
+   "name": "Above 2 crore: National",
+   "in": {
+    "kind": "goods",
+    "paid": 20000001,
+    "d": "2026-10-05",
+    "use": "me",
+    "stage": "told"
+   },
+   "expect": {
+    "n.where": "National"
+   }
+  },
+  {
+   "name": "Last day today",
+   "in": {
+    "kind": "goods",
+    "paid": 18000,
+    "d": "2024-12-28",
+    "use": "me",
+    "stage": "told"
+   },
+   "expect": {
+    "n.state": "near",
+    "n.left": 0,
+    "verdict": "~today is the last day"
+   }
+  },
+  {
+   "name": "One day over",
+   "in": {
+    "kind": "goods",
+    "paid": 18000,
+    "d": "2024-12-27",
+    "use": "me",
+    "stage": "told"
+   },
+   "expect": {
+    "n.state": "late",
+    "n.draft": "~could not file within two years"
+   }
+  },
+  {
+   "name": "60 days left: file now",
+   "in": {
+    "kind": "goods",
+    "paid": 18000,
+    "d": "2025-02-26",
+    "use": "me",
+    "stage": "new"
+   },
+   "expect": {
+    "n.state": "near",
+    "n.left": 60
+   }
+  },
+  {
+   "name": "61 days left: still in order",
+   "in": {
+    "kind": "goods",
+    "paid": 18000,
+    "d": "2025-02-27",
+    "use": "me",
+    "stage": "new"
+   },
+   "expect": {
+    "n.state": "seller",
+    "n.left": 61
+   }
+  },
+  {
+   "name": "29 February",
+   "in": {
+    "kind": "goods",
+    "paid": 18000,
+    "d": "2024-02-29",
+    "use": "me",
+    "stage": "told"
+   },
+   "expect": {
+    "n.last": "2026-02-28"
+   }
+  },
+  {
+   "name": "For resale",
+   "in": {
+    "kind": "goods",
+    "paid": 18000,
+    "d": "2026-10-05",
+    "use": "biz",
+    "stage": "told"
+   },
+   "expect": {
+    "n.state": "biz"
+   }
+  },
+  {
+   "name": "Own livelihood",
+   "in": {
+    "kind": "goods",
+    "paid": 18000,
+    "d": "2026-10-05",
+    "use": "self",
+    "stage": "told"
+   },
+   "expect": {
+    "n.state": "helpline",
+    "notes": "~earn your living"
+   }
+  },
+  {
+   "name": "Bank: points to the Ombudsman",
+   "in": {
+    "kind": "bank",
+    "paid": 18000,
+    "d": "2026-10-05",
+    "use": "me",
+    "stage": "told"
+   },
+   "expect": {
+    "notes": "~RBI Ombudsman"
+   }
+  },
+  {
+   "name": "Future date",
+   "in": {
+    "kind": "goods",
+    "paid": 18000,
+    "d": "2027-01-01",
+    "use": "me",
+    "stage": "told"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

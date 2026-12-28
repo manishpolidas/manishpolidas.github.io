@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 525,
+ "count": 528,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -10619,6 +10619,32 @@
    "empty": "Enter the amount, the rate and the tenure to see the maturity and the tax."
   },
   {
+   "slug": "efiling-login-recovery",
+   "name": "Income tax login help",
+   "group": "filing",
+   "blurb": "Forgot your income tax portal password, or locked out? Tick what you still have and see the official way back in. Asks for no personal details.",
+   "url": "https://manishpolidas.github.io/taxbachat/efiling-login-recovery/",
+   "keywords": [
+    "forgot income tax portal password",
+    "income tax login problem",
+    "efiling password reset",
+    "income tax account locked",
+    "reset password without mobile number",
+    "income tax portal old mobile number",
+    "income tax user id forgot",
+    "pan does not exist efiling",
+    "income tax login otp not received",
+    "fake income tax website",
+    "income tax password bhul gaya"
+   ],
+   "example": {
+    "prob": "forgot",
+    "ef": false,
+    "aad": true
+   },
+   "empty": "Choose what went wrong."
+  },
+  {
    "slug": "insurance-premium-gst-checker",
    "name": "Insurance premium GST checker",
    "group": "money",
@@ -11667,6 +11693,34 @@
     "rec": "15000"
    },
    "empty": "Enter the date the money was taken, and how much."
+  },
+  {
+   "slug": "pan-correction-guide",
+   "name": "PAN correction guide",
+   "group": "filing",
+   "blurb": "Wrong name, date of birth or address on your PAN? See if your paper fits, how to apply, and what else to update after.",
+   "url": "https://manishpolidas.github.io/taxbachat/pan-correction-guide/",
+   "keywords": [
+    "pan correction",
+    "pan card name change",
+    "pan card date of birth correction",
+    "pan name change after marriage",
+    "pan address change",
+    "pan card correction documents",
+    "pan card correction form",
+    "pan correction fee",
+    "lost pan card",
+    "duplicate pan card",
+    "two pan cards surrender",
+    "pan card me naam kaise badle"
+   ],
+   "example": {
+    "what": "dob",
+    "aad": "yes",
+    "doc": "aadh",
+    "who": "me"
+   },
+   "empty": "Choose what is wrong on your PAN."
   },
   {
    "slug": "wrongly-borne-tds-refund",
@@ -13953,6 +14007,35 @@
     "cnt": "2"
    },
    "empty": "Choose what is wrong with the note."
+  },
+  {
+   "slug": "gst-lut-renewal-checker",
+   "name": "GST LUT renewal checker",
+   "group": "business",
+   "blurb": "Export services or goods without paying GST first? See if you need a new letter of undertaking, by when, and what missing it could cost.",
+   "url": "https://manishpolidas.github.io/taxbachat/gst-lut-renewal-checker/",
+   "keywords": [
+    "lut renewal 2027-28",
+    "lut renewal",
+    "gst lut last date",
+    "letter of undertaking gst",
+    "rfd-11",
+    "gst rfd 11 filing",
+    "lut for freelancers",
+    "export without lut",
+    "forgot to file lut",
+    "lut validity",
+    "lut expired",
+    "lut kab renew kare"
+   ],
+   "example": {
+    "nxt": "2027-04-10",
+    "cov": "cy",
+    "reg": "yes",
+    "val": "500000",
+    "rate": "18"
+   },
+   "empty": "Enter the date of your next export bill."
   },
   {
    "slug": "slump-sale-calculator",

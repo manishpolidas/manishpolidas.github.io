@@ -1,13 +1,3 @@
-/* Phone result bar. On a calculator that opts in (rbar=True in its tool dict; build.py puts data-rbar on its .calc and
-   loads this file before the calculator's own script), a screen 600px wide or less gets a small bar at the bottom that
-   repeats the headline result (the .verdict in the result panel) while that headline is below the screen, with a
-   "See result" link that scrolls to it.
-   - Shown only once there is a result: the headline's text when this file runs (the server-written empty text) means none.
-   - IntersectionObserver on the headline, with the bar's height taken off the bottom of the viewport.
-   - position:fixed, so nothing on the page moves; while it shows, html gets .rbar-on, whose scroll-padding-bottom keeps
-     a focused field clear of the bar, and a focused field that still ends up under it is scrolled clear.
-   - No aria-live: the result panel already announces the result, and the bar only repeats it.
-   - Styles: the "Phone result bar" block in site.css (hidden when printing, no slide under reduced motion). */
 (function () {
   var D = document, calc = D.querySelector(".calc[data-rbar]");
   if (!calc || !("IntersectionObserver" in window) || !window.matchMedia) return;
@@ -16,7 +6,7 @@
   var root = D.documentElement, TB = window.TB || { t: function (x) { return x; } };
   var norm = function (s) { return String(s || "").replace(/\s+/g, " ").trim(); };
   var empty = norm(v.textContent);
-  var narrow = window.matchMedia("(max-width: 600px)");
+  var narrow = window.matchMedia("(max-width: 640px)");
   if (!out.id) out.id = "rbar-out";
   if (!out.hasAttribute("tabindex")) out.setAttribute("tabindex", "-1");
 
@@ -27,14 +17,25 @@
   var txt = D.createElement("p"); txt.className = "rbar-t";
   var a = D.createElement("a"); a.className = "rbar-a"; a.href = "#" + out.id;
   a.textContent = TB.t("See result");
-  bar.appendChild(txt); bar.appendChild(a);
+  var fig = D.createElement("b"); fig.className = "rbar-f"; fig.setAttribute("aria-hidden", "true"); fig.hidden = true;   // the line above it says the figure
+  var box = D.createElement("div"); box.className = "rbar-b"; box.appendChild(txt); box.appendChild(fig);
+  bar.appendChild(box); bar.appendChild(a);
   D.body.appendChild(bar);
 
   var below = false, shown = false;
   function sync() {
     var t = norm(v.textContent);
-    if (txt.textContent !== t) txt.textContent = t;
-    var on = narrow.matches && below && !!t && t !== empty;
+    var em = v.querySelectorAll("em"), f = em.length === 1 ? norm(em[0].textContent) : "";
+    if (!/[₹%]/.test(f) || !/\d/.test(f) || f.length > 18) f = "";
+    if (txt.textContent !== t || fig.textContent !== f) {
+      txt.textContent = t; fig.textContent = f; fig.hidden = !f;
+      if (f && t.slice(-f.length) === f && t !== f) {   // "You get back about ₹2,250": the figure ends the line, so only the large one is seen
+        txt.textContent = t.slice(0, -f.length);
+        var end = D.createElement("span"); end.className = "vh"; end.textContent = f; txt.appendChild(end);
+      }
+    }
+    var on = narrow.matches && below && !!t && t !== empty && !out.hasAttribute("data-empty");
+    if (on && shown) root.style.setProperty("--rbar-h", bar.offsetHeight + "px");
     if (on === shown) return;
     shown = on;
     bar.classList.toggle("on", on);
@@ -58,7 +59,9 @@
     io.observe(v);
   }
   watch();
-  new MutationObserver(sync).observe(v, { childList: true, characterData: true, subtree: true });
+  var mo = new MutationObserver(sync);
+  mo.observe(v, { childList: true, characterData: true, subtree: true });
+  mo.observe(out, { attributes: true, attributeFilter: ["data-empty"] });
   if (narrow.addEventListener) narrow.addEventListener("change", sync); else narrow.addListener(sync);
 
   a.addEventListener("click", function (e) {

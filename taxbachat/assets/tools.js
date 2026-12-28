@@ -1,34 +1,3 @@
-/* TaxBachat tools: the shared wiring for every calculator page built from _src/tools/.
-
-   A tool's own script calls TB.tool({ calc: function (v) { ... return r; } }).
-
-   v is what the form holds: numbers for amount fields (blank is 0, and v._given[id] says if it was typed),
-   strings for text, date, select and segmented fields, true or false for checkboxes.
-
-   r, the result (every key optional):
-     empty    true while there is nothing to show yet; emptySub explains what to enter
-     verdict  the headline, HTML; put the key figure in <em>
-     sub      a line under it, HTML
-     cmp      two or three boxes side by side: [{label, value, rows: [[k, v]], win, bar (0 to 1)}]
-     rows     [[label, value]], a list of figures; numbers are shown as rupees
-     table    {head: [...], rows: [[...]], foot: [...], cls} ; numbers are shown as rupees, pass strings for
-              anything else ("7.1%", "2031"); a row can be {cls: "hi", cells: [...]} to stand out
-     html     any other block, HTML (T.bars() makes a bar chart)
-     hint     a note with an orange rule, HTML
-     work     [[step, how, amount]] for "How we worked it out"; amount may be "" or a number
-     notes    [HTML] small print
-     next     HTML: next steps (links to what to do or read next), shown after the working and the small print
-     n        {key: number} the figures tests check
-     text     plain text for "Copy result" (made from the verdict and rows if absent)
-     share    the WhatsApp message (made from the verdict if absent); the link is added
-     csv      [[...]] rows for "Download CSV" and "Download Excel"
-   Escape anything the user typed with TB.esc before putting it in HTML.
-
-   Rows the user can add (UI.rep in Python): fields are named like amt_1, amt_2; T.list(v, "key") gives
-   [{amt: ..., _i: 1}, ...] in the order shown. Saved values and shared links bring their rows back.
-
-   Optional hooks: render(r, v, ctx) after the standard output is drawn; init(ctx) once at start;
-   prepare(saved) before saved or shared values are filled in (to add rows they need). ctx.update() redraws. */
 (function () {
   var TB = window.TB, D = document;
   var $ = function (id) { return D.getElementById(id); };
@@ -370,7 +339,7 @@
     if (!form) return;
     var slug = form.getAttribute("data-tool"), key = "tb-t-" + slug;
     var nl = $("tnoload"); if (nl) nl.remove();   // the script started, so the "didn't load" note is not needed
-    var emptyText = ($("tv") || {}).innerHTML || "";
+    var emptyText = ($("tv") || {}).innerHTML || "", emptyEn = ($("tv") || {}).textContent || "";
     var ctx = { slug: slug, form: form, last: null, v: null, update: function () { run(); } };
     TB.calc[slug] = cfg.calc;
     // cfg.followYear: the tool's own "year" select follows the header year picker (a shared link keeps its year).
@@ -410,6 +379,14 @@
       var vEl = $("tv"), sub = $("tsub"), on = !r.empty;
       if (vEl) vEl.innerHTML = on ? r.verdict || "" : emptyText;
       if (sub) sub.innerHTML = on ? r.sub || "" : r.emptySub || "";
+      // With no answer the card is one short line (site.css hides the buttons and the small print by data-empty): what to
+      // enter, when the tool says it ("sub" hides the general headline), or the headline alone when the two are the same.
+      var card = $("tout");
+      if (card) {
+        if (on) card.removeAttribute("data-empty");
+        else card.setAttribute("data-empty", !r.emptySub ? "" : T.strip(r.emptySub) === T.strip(emptyEn) ? "one" :
+          /^(Enter|Add|Choose|Pick|Fill|Type|Tick|Select|Open|Search|Paste|Put|Start|Answer|Say|Give)\b/.test(T.strip(r.emptySub)) ? "sub" : "");
+      }
       var slot = function (id, show, html) { var el = $(id); if (!el) return; el.hidden = !show; if (show) el.innerHTML = html; };
       slot("tcmp", on && r.cmp, on && r.cmp ? r.cmp.map(function (b) {
         return '<div class="' + (b.win ? "win" : "") + '"><small>' + b.label + "</small><b>" + T.val(b.value) + "</b>" +

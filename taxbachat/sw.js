@@ -1,6 +1,6 @@
 /* TaxBachat service worker. Scope: /taxbachat/ only. Keeps pages and files on this device so they open without a network.
    Nothing here sends anything anywhere: it only reads from this site and the copies already in this browser. */
-var CACHE = "tb-23af79acb5";
+var CACHE = "tb-e0b80e69a8";
 var BASE = "/taxbachat/";
 var SHELL = [
  "/taxbachat/",
@@ -32,14 +32,15 @@ var SHELL = [
  "/taxbachat/privacy/",
  "/taxbachat/assets/favicon.svg",
  "/taxbachat/assets/icon-192.png",
- "/taxbachat/assets/home.js?v=37733909",
- "/taxbachat/assets/hub.js?v=0e5176a0",
+ "/taxbachat/assets/home.js?v=1024d868",
+ "/taxbachat/assets/hub.js?v=b3ee2e7e",
  "/taxbachat/assets/i18n.js?v=7f9f6d8d",
- "/taxbachat/assets/site.css?v=c5c0a259",
- "/taxbachat/assets/site.js?v=6d66ba76",
+ "/taxbachat/assets/langhome.js?v=d697216d",
+ "/taxbachat/assets/site.css?v=2ee2ecc2",
+ "/taxbachat/assets/site.js?v=650adbc0",
  "/taxbachat/assets/t/dg-whatif.js?v=1bd8d010",
  "/taxbachat/assets/tax.js?v=fd4e72de",
- "/taxbachat/assets/tools.js?v=97a51c2d",
+ "/taxbachat/assets/tools.js?v=ddf5a20f",
  "/taxbachat/assets/fonts/barlow-condensed-latin-600-normal.woff2?v=ba451349",
  "/taxbachat/assets/fonts/barlow-condensed-latin-ext-600-normal.woff2?v=ee77e8f6",
  "/taxbachat/assets/fonts/barlow-latin-400-normal.woff2?v=81419bf5",
@@ -48,37 +49,34 @@ var SHELL = [
  "/taxbachat/assets/fonts/barlow-latin-ext-400-normal.woff2?v=30fe91f5",
  "/taxbachat/assets/fonts/barlow-latin-ext-600-normal.woff2?v=7befe7b2",
  "/taxbachat/assets/fonts/barlow-latin-ext-700-normal.woff2?v=9b01ea2f",
- "/taxbachat/assets/skins/calm.css?v=5b6a2403",
- "/taxbachat/assets/skins/editorial.css?v=5b6a2403",
- "/taxbachat/assets/skins/soft.css?v=5b6a2403",
- "/taxbachat/assets/site-extra.js?v=d7e29c99"
+ "/taxbachat/assets/site-extra.js?v=d25bf8af"
 ];
 var OFFLINE = BASE + "offline/";
 var LANGS = ["hi", "bn", "mr", "te", "ta", "gu", "kn", "ml", "or", "pa", "as", "ur", "mai", "kok", "ne", "doi", "brx", "sa", "sd", "ks", "mni", "sat"];   // the built languages: an unopened address under BASE + code + "/" gets offline/<code>/
 // Each language's common table (assets/i18n/<code>.js): not in SHELL; saved with the first page opened in that language.
 var LANG_TABLES = {
- "hi": "/taxbachat/assets/i18n/hi.js?v=eab784f9",
- "bn": "/taxbachat/assets/i18n/bn.js?v=68146c4f",
- "mr": "/taxbachat/assets/i18n/mr.js?v=fab3886b",
- "te": "/taxbachat/assets/i18n/te.js?v=0c39b672",
- "ta": "/taxbachat/assets/i18n/ta.js?v=b4c51f8f",
- "gu": "/taxbachat/assets/i18n/gu.js?v=950a0721",
- "kn": "/taxbachat/assets/i18n/kn.js?v=7f646e44",
- "ml": "/taxbachat/assets/i18n/ml.js?v=a249a8ba",
- "or": "/taxbachat/assets/i18n/or.js?v=13e6ddf1",
- "pa": "/taxbachat/assets/i18n/pa.js?v=b6feb545",
- "as": "/taxbachat/assets/i18n/as.js?v=d182f680",
- "ur": "/taxbachat/assets/i18n/ur.js?v=8e788311",
- "mai": "/taxbachat/assets/i18n/mai.js?v=6753cbba",
- "kok": "/taxbachat/assets/i18n/kok.js?v=2b9936a4",
- "ne": "/taxbachat/assets/i18n/ne.js?v=ae9dab8a",
- "doi": "/taxbachat/assets/i18n/doi.js?v=895e1813",
- "brx": "/taxbachat/assets/i18n/brx.js?v=0db0d483",
- "sa": "/taxbachat/assets/i18n/sa.js?v=15a2dc94",
- "sd": "/taxbachat/assets/i18n/sd.js?v=637e10cc",
- "ks": "/taxbachat/assets/i18n/ks.js?v=7dc56523",
- "mni": "/taxbachat/assets/i18n/mni.js?v=9291f74b",
- "sat": "/taxbachat/assets/i18n/sat.js?v=9a0dacb9"
+ "hi": "/taxbachat/assets/i18n/hi.js?v=2faebce1",
+ "bn": "/taxbachat/assets/i18n/bn.js?v=734c01f0",
+ "mr": "/taxbachat/assets/i18n/mr.js?v=ea7e1991",
+ "te": "/taxbachat/assets/i18n/te.js?v=7f152a96",
+ "ta": "/taxbachat/assets/i18n/ta.js?v=3896db7e",
+ "gu": "/taxbachat/assets/i18n/gu.js?v=6d3b7725",
+ "kn": "/taxbachat/assets/i18n/kn.js?v=29e3369f",
+ "ml": "/taxbachat/assets/i18n/ml.js?v=9cf7679d",
+ "or": "/taxbachat/assets/i18n/or.js?v=41ca5e62",
+ "pa": "/taxbachat/assets/i18n/pa.js?v=5e54ec6d",
+ "as": "/taxbachat/assets/i18n/as.js?v=ca711701",
+ "ur": "/taxbachat/assets/i18n/ur.js?v=6824ec38",
+ "mai": "/taxbachat/assets/i18n/mai.js?v=e1b336d9",
+ "kok": "/taxbachat/assets/i18n/kok.js?v=d3d9f329",
+ "ne": "/taxbachat/assets/i18n/ne.js?v=70e8db77",
+ "doi": "/taxbachat/assets/i18n/doi.js?v=c8e62030",
+ "brx": "/taxbachat/assets/i18n/brx.js?v=85f9902f",
+ "sa": "/taxbachat/assets/i18n/sa.js?v=4a877358",
+ "sd": "/taxbachat/assets/i18n/sd.js?v=6ba026e8",
+ "ks": "/taxbachat/assets/i18n/ks.js?v=51a2d259",
+ "mni": "/taxbachat/assets/i18n/mni.js?v=86a39143",
+ "sat": "/taxbachat/assets/i18n/sat.js?v=8c492346"
 };
 function langOf(path) {
   for (var i = 0; i < LANGS.length; i++) if (path.indexOf(BASE + LANGS[i] + "/") === 0) return LANGS[i];

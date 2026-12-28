@@ -80,7 +80,7 @@
       }
       if (nd !== null) notes.push("The fifteen days are counted from the day after the date of the notice. The portal’s FAQ counts them from the day you receive it: go by the date in your notice, and ask for more time before it ends if you need it.");
       // round-83: section 536(2)(c)
-      notes.push("<span lang=\"en-IN\"><b>Is the return for 2025-26 or an earlier year?</b> Then the notice is under section 139(9) of the 1961 Act (section 536(2)(c) of the 2025 Act), not rule 166. That Act has its own list of defects, which this page has not checked: fix the defect your notice names. The portal gives 15 days there too.</span>");
+      notes.push("<span" + (/^(en|hi)/i.test(document.documentElement.lang || "en") ? "" : " lang=\"en-IN\"") + "><b>Is the return for 2025-26 or an earlier year?</b> Then the notice is under section 139(9) of the 1961 Act (section 536(2)(c) of the 2025 Act), not rule 166. That Act has its own list of defects, which this page has not checked: fix the defect your notice names. The portal gives 15 days there too.</span>");
       notes.push("The Board can notify people for whom a condition does not apply or applies with changes (rule 166(2)). This page does not check such notifications.");
 
       var ck = "<h3>How to answer the notice</h3><ol class=\"dr-ck\">"

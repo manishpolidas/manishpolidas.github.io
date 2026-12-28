@@ -10,21 +10,27 @@
 @font-face{font-family:Fb;src:local(Arial);size-adjust:91%;ascent-override:104%;descent-override:21%;line-gap-override:0%}
 
 :root{
-  --bg:#E4E6E9;--face:#F4F5F6;--ink:#000;--muted:#585D65;--rule:#C3C8CE;--hair:#D3D7DC;
-  --acc:#FF4A00;--accText:#B03200;--green:#09693A;--onAcc:#000;--red:#B42318;--paper:#fff;--onInk:#fff;--r:6px;color-scheme:light;
-  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  /* Ledger: cream paper, white cards, near-black ink, burnt orange for actions, green for savings. MAINTAINING.md "Colours". */
+  --bg:#F5F0E6;--face:#fff;--ink:#17130F;--muted:#5C544A;--rule:#6F675C;--hair:#D9D0C0;
+  --acc:#A93B00;--accText:#A93B00;--green:#0B6638;--red:#B42318;--warn:#8A5300;--paper:#fff;--onInk:#fff;--onAcc:#fff;--onGreen:#fff;--mark:#FFE08A;--r:3px;color-scheme:light;
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2317130F' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  /* Same in light and dark: the near-black band (hero, bottom bar) and the green result bar. */
+  --band:#17130F;--band-ink:#fff;--band-muted:#D8D0C2;--band-rule:#6F675C;--band-acc:#FF6A2B;--save-band:#0B6638;--save-band-ink:#fff;
+  /* Other names for the colours above; they follow the theme. --edge: card outlines, --focus: focus rings. */
+  --accent:var(--acc);--accent-ink:var(--onAcc);--save:var(--green);--save-ink:var(--onGreen);--edge:var(--ink);--focus:var(--accText);
+  --line:var(--hair);--tint:var(--bg);--fld:var(--rule);--ok:var(--green);--bad:var(--red);--amber:var(--warn);--mut:var(--muted);
   --f:Barlow,Fb,system-ui,sans-serif;--c:"Barlow Condensed",Barlow,Fb,system-ui,sans-serif
 }
 /* Dark theme: chosen with the switch in the header (data-theme), or by the device when nothing is chosen. */
 :root[data-theme=dark]{
-  --bg:#121417;--face:#1A1D21;--ink:#ECEEF0;--muted:#A0A7AF;--rule:#3A4047;--hair:#2A2F35;
-  --acc:#FF5A1F;--accText:#FF8552;--green:#4CC38A;--red:#FF6B5E;--paper:#22262B;--onInk:#121417;--onAcc:#121417;color-scheme:dark;
-  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23ECEEF0' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  --bg:#14120F;--face:#1F1C18;--ink:#F3EEE4;--muted:#B8AF9F;--rule:#857C6E;--hair:#3A352D;
+  --acc:#FF9A66;--accText:#FF9A66;--green:#66D098;--red:#FF8A7A;--warn:#F0B45A;--paper:#1F1C18;--onInk:#17130F;--onAcc:#17130F;--onGreen:#17130F;--mark:#5A4300;color-scheme:dark;
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23F3EEE4' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
 }
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){
-  --bg:#121417;--face:#1A1D21;--ink:#ECEEF0;--muted:#A0A7AF;--rule:#3A4047;--hair:#2A2F35;
-  --acc:#FF5A1F;--accText:#FF8552;--green:#4CC38A;--red:#FF6B5E;--paper:#22262B;--onInk:#121417;--onAcc:#121417;color-scheme:dark;
-  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23ECEEF0' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  --bg:#14120F;--face:#1F1C18;--ink:#F3EEE4;--muted:#B8AF9F;--rule:#857C6E;--hair:#3A352D;
+  --acc:#FF9A66;--accText:#FF9A66;--green:#66D098;--red:#FF8A7A;--warn:#F0B45A;--paper:#1F1C18;--onInk:#17130F;--onAcc:#17130F;--onGreen:#17130F;--mark:#5A4300;color-scheme:dark;
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23F3EEE4' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
 }}
 /* Drawings written with fixed colours follow the theme; the logo keeps its own. */
 svg [stroke="#000"]{stroke:var(--ink)}
@@ -45,7 +51,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 [hidden]{display:none!important}
 .w{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 
 /* Header */
 .bar{display:flex;align-items:center;gap:20px;padding:18px 0}
@@ -59,15 +65,13 @@ button,select,input,textarea{font:inherit;color:inherit}
 .links{align-items:center}
 .menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;user-select:none;-webkit-user-select:none}
 .menu summary::-webkit-details-marker{display:none}
-.menu summary:after{content:"";width:10px;height:7px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .15s}
-.menu[open] summary:after{transform:rotate(180deg)}
 .menu summary:hover{text-decoration:underline;text-underline-offset:4px}
 .mp{position:absolute;inset-inline-end:0;top:100%;z-index:30;width:min(940px,100%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 24px;padding:22px 24px;background:var(--face);border:1px solid var(--rule);border-radius:var(--r);box-shadow:0 14px 36px rgba(0,0,0,.16)}
 .mp b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
 .mp a{display:block;padding:5px 0;font-size:15px;line-height:1.3;text-decoration:none}
 .mp a:hover{text-decoration:underline;text-underline-offset:3px}
 .mp .yr{white-space:nowrap}
-.yr{flex:none;height:34px;max-width:92px;padding:0 6px;border:1px solid var(--rule);border-radius:17px;background:transparent;color:inherit;font:600 13px var(--c);cursor:pointer}
+.yr{flex:none;height:34px;max-width:92px;padding:0 6px;border:1px solid var(--rule);border-radius:var(--r);background:transparent;color:inherit;font:600 13px var(--c);cursor:pointer}
 .yr:hover{border-color:var(--ink)}
 @media(min-width:641px){.yr.filenow{max-width:150px}}
 .season{background:var(--face);border-bottom:1px solid var(--rule);font-size:13.5px;line-height:1.4}
@@ -75,15 +79,15 @@ button,select,input,textarea{font:inherit;color:inherit}
 .yrnote{background:var(--face);border-bottom:1px solid var(--rule);font-size:13.5px;line-height:1.4}
 .yrnote p{margin:0;padding:7px 0}
 .yrnote button{background:none;border:0;padding:0;font:inherit;color:var(--accText);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.theme{flex:none;width:34px;height:34px;padding:0;border:1px solid var(--rule);border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer}
+.theme{flex:none;width:34px;height:34px;padding:0;border:1px solid var(--rule);border-radius:var(--r);background:transparent;display:grid;place-items:center;cursor:pointer}
 .theme:hover{border-color:var(--ink)}
 .theme:before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13.6 9.7A5.9 5.9 0 0 1 6.3 2.4a5.9 5.9 0 1 0 7.3 7.3z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13.6 9.7A5.9 5.9 0 0 1 6.3 2.4a5.9 5.9 0 1 0 7.3 7.3z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .theme[aria-pressed=true]:before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Cpath d='M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Cpath d='M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13'/%3E%3C/svg%3E")}
 
 /* Type */
-h1{font-weight:700;font-size:clamp(44px,7.4vw,96px);line-height:.92;letter-spacing:-.035em;margin:0;max-width:14ch}
+h1{font-weight:600;font-family:var(--c);font-size:clamp(40px,5.6vw,72px);line-height:1.04;letter-spacing:-.005em;margin:0;max-width:20ch}
 .lede{font-size:clamp(17px,1.6vw,20px);line-height:1.45;max-width:640px;margin:18px 0 0}
-.plate{background:var(--face);border:1px solid var(--rule);border-radius:var(--r)}
+.plate{background:var(--face);border:1px solid var(--edge);border-radius:var(--r)}
 p.small{font-size:13.5px;color:var(--muted);margin-top:8px}
 .muted{color:var(--muted)}
 
@@ -129,10 +133,10 @@ select.on{border-color:var(--ink);background-color:var(--paper)}
 /* Who you are, more filters, topics */
 .who{display:flex;flex-wrap:wrap;gap:6px;padding:18px 0 4px}
 .who>b{width:100%;font-size:14px;font-weight:600;margin-bottom:2px}
-.key{min-height:38px;padding:0 12px 0 10px;border:1px solid var(--rule);border-radius:4px;background:var(--face);cursor:pointer;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;box-shadow:inset 0 -2px 0 var(--hair)}
+.key{min-height:38px;padding:0 12px 0 10px;border:1px solid var(--rule);border-radius:var(--r);background:var(--face);cursor:pointer;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;box-shadow:inset 0 -2px 0 var(--hair)}
 .key i{width:7px;height:7px;border-radius:50%;background:var(--rule)}
 .key[aria-pressed=true]{border-color:var(--ink);box-shadow:none;background:var(--paper)}
-.key[aria-pressed=true] i{background:var(--acc);box-shadow:0 0 0 3px #ff4a002e}
+.key[aria-pressed=true] i{background:var(--acc);box-shadow:0 0 0 3px var(--hair)}
 .panel{display:none;grid-template-columns:2fr 1fr 1.4fr 1.3fr 1.2fr;gap:14px 24px;padding:16px 0 12px;border-top:1px solid var(--rule);margin-top:14px}
 .panel.on{display:grid}
 .grp b{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
@@ -143,7 +147,7 @@ select.on{border-color:var(--ink);background-color:var(--paper)}
 .tog s{flex:none;width:30px;height:18px;border-radius:9px;background:var(--rule);position:relative}
 .tog s:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--paper);top:3px;inset-inline-start:3px}
 .tog[aria-pressed=true] s{background:var(--ink)}
-.tog[aria-pressed=true] s:after{inset-inline-start:15px;background:var(--acc)}
+.tog[aria-pressed=true] s:after{inset-inline-start:15px;background:var(--onInk)}
 .tog .tc{font-style:normal;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .topics{display:flex;gap:18px;overflow-x:auto;padding:16px 0 0;border-bottom:1px solid var(--rule);scrollbar-width:none;font-size:15px}
 .topics::-webkit-scrollbar{display:none}
@@ -158,8 +162,8 @@ select.on{border-color:var(--ink);background-color:var(--paper)}
 .res .hid .lnk{font-size:inherit;color:var(--muted)}
 .res .acts{display:flex;gap:16px;align-items:center}
 .lnk{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:14.5px;color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r);background:var(--ink);color:var(--onInk);border:0;cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;text-align:center}
-.btn.acc{background:var(--acc);color:#000}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r);background:var(--acc);color:var(--onAcc);border:0;cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;text-align:center}
+.btn.acc{background:var(--acc);color:var(--onAcc)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .btn.small{min-height:38px;font-size:14px;padding:0 14px}
 .btn[aria-pressed=true]{background:var(--paper);color:var(--ink);border:1px solid var(--ink)}
@@ -237,14 +241,14 @@ select.on{border-color:var(--ink);background-color:var(--paper)}
 
 /* Bands */
 .band{padding:clamp(40px,6vw,76px) 0}
-.dark{background:#000;color:#fff}
-.dark .muted{color:#a9aeb5}
+.dark{background:var(--band);color:var(--band-ink);--focus:var(--band-acc);--accText:var(--band-acc)}
+.dark .muted{color:var(--band-muted)}
 h2.big{font-weight:700;font-size:clamp(32px,4.4vw,52px);line-height:1;letter-spacing:-.03em;margin:0 0 12px;max-width:20ch}
-.code{font:13.5px/1.5 ui-monospace,Menlo,monospace;background:#16181b;border:1px solid #2C2F34;padding:12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
-.dark .btn{background:#fff;color:#000;align-self:flex-start}
-.dark .btn.ghost{background:transparent;color:#fff;border-color:#fff}
-.dark a{color:#fff}
-.faq details{border-bottom:1px solid var(--rule);padding:16px 0}
+.code{font:13.5px/1.5 ui-monospace,Menlo,monospace;background:#221D18;border:1px solid var(--band-rule);padding:12px;border-radius:var(--r);overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.dark .btn{background:var(--band-ink);color:var(--band);align-self:flex-start}
+.dark .btn.ghost{background:transparent;color:var(--band-ink);border-color:var(--band-ink)}
+.dark a{color:var(--band-ink)}
+.faq details{border-bottom:1px solid var(--hair);padding:16px 0}
 .faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
 .faq p{margin:8px 0 0;max-width:70ch}
@@ -259,11 +263,11 @@ footer{border-top:1px solid var(--rule);padding:26px 0 60px;font-size:14px;color
 /* Inner pages */
 .crumb{font-size:15px;padding:8px 0 0;display:flex;gap:8px;flex-wrap:wrap;color:var(--muted)}
 .crumb a{color:var(--ink)}
-.bp h1{font-size:clamp(38px,5.6vw,72px);max-width:17ch;margin-top:14px;line-height:.98}
+.bp h1{font-size:clamp(34px,4.2vw,52px);max-width:26ch;margin-top:14px;line-height:1.08}
 .bp .lede{max-width:700px}
 .answer{font-size:16.5px;max-width:700px;margin:10px 0 0}
 .flags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.flag{font-size:13.5px;font-weight:600;border:1px solid var(--ink);border-radius:3px;padding:2px 8px}
+.flag{font-size:13.5px;font-weight:600;border:1px solid var(--ink);border-radius:var(--r);padding:2px 8px}
 .flag.hot{background:var(--acc);border-color:var(--acc);color:var(--onAcc)}
 .flag.both{border-color:var(--green);color:var(--green)}
 .flag.old{border-color:var(--muted);color:var(--muted)}
@@ -346,11 +350,11 @@ footer{border-top:1px solid var(--rule);padding:26px 0 60px;font-size:14px;color
 .keep>*{max-width:640px}
 .keep h2{margin:0 0 6px}
 .keep p{margin:0 0 4px}
-.codel{font:14px/1.55 ui-monospace,Menlo,monospace;background:var(--face);border:1px solid var(--rule);padding:14px 16px;border-radius:4px;margin:0 0 14px;overflow-wrap:break-word}
+.codel{font:14px/1.55 ui-monospace,Menlo,monospace;background:var(--face);border:1px solid var(--rule);padding:14px 16px;border-radius:var(--r);margin:0 0 14px;overflow-wrap:break-word}
 .agent section{margin-top:40px;max-width:760px}
 .agent section h2{font-size:22px;margin:0 0 8px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
 .agent section>p{margin:0 0 14px}
-.files a{display:grid;grid-template-columns:minmax(0,19em) minmax(0,1fr);gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.files a{display:grid;grid-template-columns:minmax(0,19em) minmax(0,1fr);gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--hair);text-decoration:none;color:var(--ink)}
 .files code{font:14px ui-monospace,Menlo,monospace;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .files span{color:var(--muted);font-size:15px}
 .prose{max-width:720px}
@@ -424,7 +428,7 @@ footer{border-top:1px solid var(--rule);padding:26px 0 60px;font-size:14px;color
 .pr .pk input,.pr .pk0{flex:none;width:18px;height:18px;margin:3px 0 0;accent-color:var(--ink);cursor:pointer}
 .pr .pn{display:block;font-weight:600}
 .pr .pw{display:block;font-size:14.5px;color:var(--muted);margin-top:2px;max-width:64ch}
-.pr .pw i{display:inline-block;font-style:normal;font-size:12.5px;color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:0 6px;margin-inline-start:4px;white-space:nowrap}
+.pr .pw i{display:inline-block;font-style:normal;font-size:12.5px;color:var(--ink);border:1px solid var(--rule);border-radius:var(--r);padding:0 6px;margin-inline-start:4px;white-space:nowrap}
 .pr .pa,.pr .ps{text-align:end;font-size:15px}
 .pr small{display:block;font-size:12.5px;color:var(--muted)}
 .pr .ps b{font-family:var(--c);font-weight:600;font-size:24px;line-height:1.1}
@@ -434,7 +438,7 @@ footer{border-top:1px solid var(--rule);padding:26px 0 60px;font-size:14px;color
 .pr.mu .pn{color:var(--muted);font-weight:500}
 .pr .pw .lnk{font-size:inherit;color:var(--ink);margin-inline-start:2px}
 .pr.offd .pn,.pr.offd .ps b{color:var(--muted)}
-.how{padding:24px 0;border-bottom:1px solid var(--rule)}
+.how{padding:24px 0;border-bottom:1px solid var(--hair)}
 .how h3{margin:0;font-size:21px;letter-spacing:-.01em}
 .how p.tags{margin:6px 0 0}
 .how .hl1{margin:10px 0 0;max-width:70ch}
@@ -509,7 +513,7 @@ footer{border-top:1px solid var(--rule);padding:26px 0 60px;font-size:14px;color
 .cmp2.three>div>b{font-size:clamp(24px,2.6vw,32px)}
 .ok{color:var(--green)}
 .bad{color:var(--red)}
-.pill{display:inline-block;font-size:12.5px;line-height:1.5;border:1px solid var(--rule);border-radius:4px;padding:0 6px;white-space:nowrap}
+.pill{display:inline-block;font-size:12.5px;line-height:1.5;border:1px solid var(--rule);border-radius:var(--r);padding:0 6px;white-space:nowrap}
 .fx2{margin-top:26px;max-width:640px}
 .fx2 input{width:100%;height:50px;border:1px solid var(--rule);border-radius:var(--r);background:var(--face);padding:0 16px;font-size:16px}
 .fx2 input:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);background:var(--paper)}
@@ -540,20 +544,14 @@ footer{border-top:1px solid var(--rule);padding:26px 0 60px;font-size:14px;color
   .cols{grid-template-columns:minmax(0,1fr);gap:36px}
   .upto b{font-size:22px}
   .sitemap{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .links>a.m1{display:none}
   .mp{grid-template-columns:repeat(3,minmax(0,1fr))}
   .calc{grid-template-columns:minmax(0,1fr)}
   .out{position:static}
   .vs .grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){
-  .links>a.m2{display:none}
-  .links{gap:10px;flex-wrap:nowrap}
-  .yr{height:32px;max-width:70px;padding:0 2px;font-size:12px}
-  .links>a,.menu summary{padding:10px 0}
   .mp{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;padding:18px;max-height:calc(100vh - 80px);overflow:auto}
   .mp a{padding:7px 0}
-  .bar{padding:8px 0}
   .who{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px));padding:46px max(4vw,16px) 4px;position:relative}
   .who::-webkit-scrollbar{display:none}
   .who>b{position:absolute;top:18px;inset-inline-start:max(4vw,16px);width:auto}
@@ -622,7 +620,7 @@ footer .tb-priv{margin:10px 0 0;font-size:14px}
 .eg-modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}
 .eg-box{background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:var(--r);width:min(640px,100%);padding:16px 18px 18px;margin:auto}
 .eg-top{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}
-.eg-prev{margin:12px 0;border:1px solid var(--rule);line-height:0;background:#E4E6E9}
+.eg-prev{margin:12px 0;border:1px solid var(--rule);line-height:0;background:var(--bg)}
 .eg-cv{width:100%;height:auto;display:block}
 .eg-sz{display:flex}
 .eg-sz button{flex:1;min-height:40px;font-size:14px}
@@ -667,8 +665,6 @@ label:has(>input[type=checkbox]){min-height:44px;display:inline-flex;align-items
   select,.yr,input,textarea,.fld input[type=text],.fld input[type=date],.fld select,.fld textarea,.fx select,.eg-scen-form input{font-size:16px}
   main select,main input:not([type=checkbox]):not([type=radio]),main textarea,#ask-lng,#my-file{font-size:16px!important}
   .fld textarea{font-family:ui-monospace,Menlo,monospace;line-height:1.45}
-  .yr{height:44px;max-width:96px;padding:0 6px}
-  .links{gap:6px}
   .lnk,.tacts .lnk,.faq summary,.myths summary{min-height:32px}
   .lnk{display:inline-flex;align-items:center}
 }
@@ -682,8 +678,6 @@ h1{overflow-wrap:anywhere;hyphens:auto}
   .seg{flex-wrap:wrap}
 }
 @media(max-width:380px){
-  .links>a.m3{display:none}
-  .logo{font-size:17px;gap:8px}
   h1{font-size:clamp(30px,10vw,44px)}
   .bp h1{font-size:clamp(28px,9vw,38px)}
 }
@@ -702,38 +696,42 @@ h1{overflow-wrap:anywhere;hyphens:auto}
 .hi-page h1,.hi-page h2,.hi-page h3,.hi-page p,.hi-page li,.hi-page label,.hi-page small{letter-spacing:0}
 .hi-page .lede,.hi-page .prose p,.hi-page .prose li{line-height:1.8}
 /* skip link: off screen until focused */
-.skip{position:absolute;inset-inline-start:8px;top:-60px;z-index:100;padding:8px 14px;background:var(--face,#fff);color:var(--ink,#000);border:2px solid var(--ink,#000);border-radius:6px;font-weight:600;text-decoration:none}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;z-index:100;padding:8px 14px;background:var(--face,#fff);color:var(--ink,#000);border:2px solid var(--ink,#000);border-radius:var(--r);font-weight:600;text-decoration:none}
 .skip:focus{top:8px}
 main:focus{outline:none}
 /* shown only if the calculator's script never started: site.js adds .on after the page has loaded; tools.js removes the note when it starts */
 #tnoload{display:none}#tnoload.on{display:block}
 
 @media print{.skip,#tnoload{display:none}}
-/* ==== Phone result bar (static/rbar.js, opt-in per calculator with rbar=True) ====
-   Fixed to the bottom on screens 600px wide or less, so it never moves the page; ink on --onInk in every look.
+/* ==== Phone result bar (static/rbar.js, on every calculator) ====
+   Fixed to the bottom (above --botbar) on screens 640px wide or less, so it never moves the page; the green --save-band in both modes.
    Above the page (z 40) but under the storage notice and dialogs (z 60); the notice moves up while the bar shows. */
 .rbar{display:none}
-@media(max-width:600px){
-  .rbar{position:fixed;inset-inline-start:0;inset-inline-end:0;bottom:0;z-index:40;display:flex;align-items:center;gap:12px;padding:6px 16px calc(6px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--onInk);border-top:1px solid var(--rule);transform:translateY(110%);visibility:hidden}
+@media(max-width:640px){
+  .rbar{position:fixed;inset-inline-start:0;inset-inline-end:0;bottom:var(--botbar,0px);z-index:40;display:flex;align-items:center;gap:12px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--save-band);color:var(--save-band-ink);border-top:1px solid var(--rule);transform:translateY(110%);visibility:hidden}
   .rbar.on{transform:none;visibility:visible}
-  .rbar-t{flex:1;margin:0;font-weight:600;font-size:15px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .rbar-a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--onInk);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-  html:root .rbar-a:focus-visible{outline:2px solid var(--onInk);outline-offset:1px}
-  html.rbar-on{scroll-padding-bottom:calc(var(--rbar-h,60px) + 12px)}
-  html.rbar-on #tb-notice{bottom:calc(var(--rbar-h,60px) + 12px)!important}
+  .rbar-b{flex:1}
+  .rbar-t{margin:0;font-weight:600;font-size:15px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .rbar-t:has(+.rbar-f:not([hidden])){-webkit-line-clamp:1;font-size:13px;font-weight:500}
+  .rbar-f{display:block;font-family:var(--c);font-weight:600;font-size:25px;line-height:1.1;white-space:nowrap}
+  .rbar-t:lang(ur){line-height:2}
+  .rbar-a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--save-band-ink);border-radius:2px;color:var(--save-band-ink);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+  html:root .rbar-a:focus-visible{outline:2px solid var(--save-band-ink);outline-offset:2px}
+  html.rbar-on{scroll-padding-bottom:calc(var(--rbar-h,60px) + var(--botbar,0px) + 12px)}
+  html.rbar-on #tb-notice,html.rbar-on .lgb{bottom:calc(var(--rbar-h,60px) + var(--botbar,0px) + 12px)!important}
 }
-@media(max-width:600px) and (prefers-reduced-motion:no-preference){.rbar{transition:transform .2s ease,visibility .2s}}
+@media(max-width:640px) and (prefers-reduced-motion:no-preference){.rbar{transition:transform .2s ease,visibility .2s}}
 @media print{.rbar{display:none!important}}
 /* ==== end Phone result bar ==== */
 /* Print summary (tools.js adds .tps blocks at print time and removes them after): a plain light page with the title,
    the date printed, the inputs as a two-column list, the result and an "information, not advice" footer. It must never
-   look like an official form: no boxes to fill, no emblems, no form numbers. Every look prints in this one palette. */
+   look like an official form: no boxes to fill, no emblems, no form numbers. Light and dark print in this one palette. */
 .tps{display:none}
 @media print{
-  :root,:root[data-skin],:root[data-theme],:root[data-skin][data-theme]{--bg:#fff!important;--face:#fff!important;--paper:#fff!important;--ink:#111!important;--muted:#444!important;--rule:#999!important;--hair:#ccc!important;--line:#ccc!important;--tint:#fff!important;--acc:#111!important;--accText:#111!important;--green:#111!important;--red:#111!important;--onInk:#fff!important;--onAcc:#111!important;--shadow:none!important;color-scheme:light!important}
+  :root,:root[data-theme]{--bg:#fff!important;--face:#fff!important;--paper:#fff!important;--ink:#111!important;--muted:#444!important;--rule:#999!important;--hair:#ccc!important;--line:#ccc!important;--tint:#fff!important;--acc:#111!important;--accText:#111!important;--green:#111!important;--red:#111!important;--warn:#111!important;--mark:#eee!important;--edge:#999!important;--band:#fff!important;--band-ink:#111!important;--band-muted:#444!important;--band-acc:#111!important;--save-band:#fff!important;--save-band-ink:#111!important;--onGreen:#fff!important;--onInk:#fff!important;--onAcc:#fff!important;--shadow:none!important;color-scheme:light!important}
   html,body,main,.tool,.calc,.bp,.bp h1,.plate,.out{background:#fff!important;background-image:none!important;color:#111!important;box-shadow:none!important}
   *{box-shadow:none!important;text-shadow:none!important}
-  body>header,header.bar,nav,.links,.crumb,body>footer,#look,.tfav,.trel,.tnear,.acts2,.tacts,.tpr,.hub,.hubs,.related{display:none!important}
+  body>header,header.bar,nav,.links,.crumb,body>footer,.tfav,.trel,.tnear,.acts2,.tacts,.tpr,.hub,.hubs,.related{display:none!important}
   .tps{display:block!important}
   .tps-h p{margin:2px 0 10px;font-size:12pt;color:#444}
   form.tps-on{border:0!important;padding:0!important}
@@ -754,14 +752,9 @@ body>footer{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 #ttable{content-visibility:auto;contain-intrinsic-size:auto 420px}
 @media print{body>footer,.tool .prose.tprose,.tool section.sp,.lang-g section,#ttable{content-visibility:visible}}
 /* Header fit: items keep their natural width (the site-wide min-width:0 must not squeeze them into each other);
-   links move into Menu as the screen narrows, in every look (hence !important). Every link hidden here is also in Menu. */
+   links move into Menu as the screen narrows (hence !important). Every link hidden here is also in Menu. */
 .bar>*,.links>*,.links .menu summary{flex-shrink:0}
 @media(max-width:960px){.links>a.m1{display:none!important}}
-@media(max-width:760px){.links>a.m2{display:none!important}}
-@media(max-width:640px){.bar{gap:10px}.links{gap:4px}}
-@media(min-width:400px) and (max-width:640px){.links{gap:10px}}
-@media(max-width:460px){.links>a.m3{display:none!important}.logo{font-size:17px;gap:8px}}
-@media(max-width:365px){.logo .ln{display:none}}
 /* Tablets: the amount column of a break row must not grow with a long note and squeeze the name column away. */
 @media(max-width:960px){.it .upto{max-width:240px}}
 /* Dropdowns in the page always show their arrow: some rules set the background shorthand, which wiped the arrow image. */
@@ -780,41 +773,17 @@ main select:not([multiple]):not([size]):not(.yr){background-image:var(--chev)!im
 .crumb{align-items:center}
 /* Ask: the suggestion chips are buttons, not list rows. */
 .ask .ask-chips li{padding:0;border-top:0}
-/* Look picker (header button and My TaxBachat): a small menu of radio buttons with a three-colour swatch each. */
-.look{position:relative;flex:none}
-.look summary{list-style:none;cursor:pointer;width:34px;height:34px;border:1px solid var(--rule);border-radius:50%;display:grid;place-items:center;user-select:none;-webkit-user-select:none}
-.look summary::-webkit-details-marker{display:none}
-.look summary:hover,.look[open] summary{border-color:var(--ink)}
-.lkg{display:flex;gap:2px}
-.lkg i{width:5px;height:14px;border-radius:2px;background:var(--ink)}
-.lkg i:nth-child(2){background:var(--acc)}
-.lkg i:nth-child(3){background:var(--muted)}
-.look .lp{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:30;width:230px;padding:6px;background:var(--face);border:1px solid var(--rule);border-radius:var(--r);box-shadow:0 14px 36px rgba(0,0,0,.18)}
-.lklist{display:grid;gap:2px}
-.lk{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:var(--r);cursor:pointer;position:relative;font-size:15px}
-.lk:hover{background:var(--hair)}
-.lk input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.lk .sw{display:flex;flex:none;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
-.lk .sw i{width:16px;height:22px}
-.lk .lkn{flex:1}
-.lk:has(input:checked){font-weight:600}
-.lk:has(input:checked):after{content:"\2713";color:var(--accText);font-weight:700}
-.lk:has(input:focus-visible){outline:3px solid var(--accText);outline-offset:-3px}
-#my-look .lklist{max-width:320px}
-#my-look .lk{border:1px solid var(--rule);background:var(--face)}
-@media(max-width:640px){.look .lp{position:fixed;inset-inline-start:12px;inset-inline-end:12px;top:auto;width:auto;margin-top:6px}}
 
 /* ==== Accessibility (focus outlines, reduced motion) ====
    Keyboard focus is always visible: links, buttons, inputs, selects, summary and segmented buttons get an outline in
-   --accText (3:1 or better against the page and panel colours of every look, light and dark). The calm and editorial
-   looks keep their own, stronger focus rules (they are more specific than these). The skip links sit side by side. */
+   --focus (3:1 or better against the page and panel colours, light and dark). The skip links sit side by side. */
 :root a:focus-visible,:root button:focus-visible,:root input:focus-visible,:root select:focus-visible,
-:root textarea:focus-visible,:root summary:focus-visible,:root .seg button:focus-visible,:root [tabindex]:not([tabindex="-1"]):focus-visible{outline:2px solid var(--accText);outline-offset:2px}
-:root .fld input:focus-visible,:root .fld select:focus-visible,:root .fld textarea:focus-visible,:root .fx2 input:focus-visible{outline:2px solid var(--accText);outline-offset:1px}
+:root textarea:focus-visible,:root summary:focus-visible,:root .seg button:focus-visible,:root [tabindex]:not([tabindex="-1"]):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+:root .fld input:focus-visible,:root .fld select:focus-visible,:root .fld textarea:focus-visible,:root .fx2 input:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
 /* A date field's calendar button takes focus on its own, and the field is then not :focus: ring the field. */
-html:root input[type=date]:focus-within:not(:focus){outline:2px solid var(--accText);outline-offset:1px}
+html:root input[type=date]:focus-within:not(:focus){outline:2px solid var(--focus);outline-offset:1px}
 /* .seg clips overflow, so the ring goes inside the button with a paper gap (readable on a pressed, ink button too) */
-html:root .seg button:focus-visible{outline:2px solid var(--accText);outline-offset:-4px;box-shadow:inset 0 0 0 2px var(--paper)}
+html:root .seg button:focus-visible{outline:2px solid var(--focus);outline-offset:-4px;box-shadow:inset 0 0 0 2px var(--paper)}
 .skip-calc:focus{inset-inline-start:180px}
 .calc form:focus{outline:none}
 @media(prefers-reduced-motion:reduce){
@@ -826,7 +795,7 @@ html:root .seg button:focus-visible{outline:2px solid var(--accText);outline-off
 .soon{margin-top:26px}
 .soon .sec{padding-top:0}
 #soonl{list-style:none;margin:0;padding:0}
-#soonl li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:2px 16px;padding:10px 0;border-bottom:1px solid var(--rule)}
+#soonl li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:2px 16px;padding:10px 0;border-bottom:1px solid var(--hair)}
 #soonl time b{display:block;font-family:var(--c);font-weight:600;font-size:20px;line-height:1.15}
 #soonl time i{display:block;font-style:normal;font-size:13.5px;color:var(--muted)}
 #soonl div{min-width:0}
@@ -847,8 +816,296 @@ html:root .seg button:focus-visible{outline:2px solid var(--accText);outline-off
    not only on phones (there .lnk is 32px). Built this way, so nothing moves after load. ---- */
 .doit .lnk{min-height:24px;display:inline-flex;align-items:center}
 /* ---- end go-live sweep ---- */
+/* ---- BEGIN ledger P1 ---- calculator pages (.calcp): the "Ledger" shapes.
+   html:root and :root:root in front lift these rules above the older ones. */
+.calcp{--h1l:1.05;position:relative}
+.calcp:not(:lang(en)){--h1l:1.35}
+.calcp:lang(ur){--h1l:1.9}
+html:root .bp.calcp h1{font-family:var(--c);font-weight:600;font-size:clamp(34px,3.4vw,46px);line-height:var(--h1l);letter-spacing:0;text-transform:none;max-width:none;margin:8px 0 0}
+html:root .bp.calcp:not(:lang(en)) h1{font-size:clamp(26px,2.8vw,38px)}
+html:root .calcp .ldw .lede{font-size:17px;margin-top:6px;max-width:75ch}
+html:root .calcp .ldw .yrline{font-size:13px;margin:4px 0 0}
+.ldm,.tsmb{display:none}
+.calcp .tfav{position:absolute;inset-inline-end:0;top:4px;margin:0;z-index:1}
+html:root .calcp #tfav{min-height:44px}
+.calcp .crumb{font-size:14px;padding-inline-end:170px}
+.calcp .tsample{margin-top:6px}
+html:root .calcp .calc{margin-top:20px}
+/* Nothing to show yet: one short line; the buttons and small print come with the answer. */
+.calcp .out[data-empty] :is(.acts2,.tacts,.tpr,.cmp2,.go2,.wi),.calcp .out[data-empty=sub]>.verdict,.calcp .out[data-empty=one]>#tsub{display:none}
+@media screen{.calcp .out[data-empty]:not(.on)>p.small:not([id]){display:none}}
+.calcp .out[data-empty]>.tsmb{display:block;margin:4px 0 0}
+.calcp .out>.tsmb .lnk{min-height:44px;font-size:14px;color:var(--muted)}
+html:root .calcp .out[data-empty]>.verdict,html:root .calcp .out[data-empty=sub]>#tsub{font:600 16.5px/1.45 var(--f);letter-spacing:0;text-transform:none;margin:0;color:var(--ink)}
+html:root .calcp:lang(ur) .out[data-empty]>.verdict,html:root .calcp:lang(ur) .out[data-empty=sub]>#tsub{line-height:2}
+.calcp .out .acts2{margin:14px 0 0}
+.calcp .out .tacts{margin:6px 0 0}
+.calcp .verdict{overflow-wrap:break-word}
+/* A fold's hint goes under its heading, the plus sign at the end of the row. */
+html:root .calcp .opt2>summary{display:block;position:relative;padding:13px 0;padding-inline-end:34px;min-height:44px}
+html:root .calcp .opt2>summary small{display:block;font-family:var(--f);font-weight:400;font-size:13.5px;line-height:1.4;letter-spacing:0;text-transform:none;margin-top:1px}
+html:root .calcp .opt2>summary:before{position:absolute;inset-inline-end:4px;top:50%;margin-top:-15px;width:auto;font-family:var(--c);font-size:26px;line-height:30px;font-weight:400}
+.calcp .fs legend{padding-top:14px}
+:root:root .calcp{--r:2px}
+:root:root .calcp .calc>:is(form,.out).plate{border-color:var(--ink)}
+html:root .calcp .calc>#tlinknote{padding:8px 12px;margin:0}
+:root:root .calcp .calc>form.plate{border-top-width:5px}
+:root:root .calcp .fld :is(input[type=text],input[type=date],select,textarea),:root:root .calcp .seg{border-color:var(--muted)}
+:root:root .calcp .fld label{font-weight:600}
+:root:root .calcp .fld label small{font-weight:400}
+:root:root .calcp .fs legend{font-family:var(--c);font-weight:600;font-size:20px;letter-spacing:0;border-bottom:1px solid var(--ink)}
+:root:root .calcp .opt2{margin-top:0;border-top:1px solid var(--rule)}
+:root:root .calcp .opt2>summary{font-size:16.5px;font-weight:600;letter-spacing:0;line-height:1.35}
+:root:root .calcp .verdict{font-family:var(--c);font-weight:600;font-size:clamp(28px,2.8vw,36px);line-height:1.12;letter-spacing:0;margin:0 0 6px}
+:root:root .calcp .verdict em{font-size:1.3em;line-height:1}
+:root:root .calcp:not(:lang(en)) .verdict{font-size:clamp(23px,2.3vw,30px);line-height:1.45}
+:root:root .calcp:lang(ur) :is(.verdict,.opt2>summary,.fs legend){line-height:2}
+@media screen{
+  :root:root .calcp .calc>.out>h2:first-child{margin:-20px -20px 16px;padding:12px 20px;background:var(--ink);color:var(--onInk);font-size:15px;line-height:1.4}
+  :root:root .calcp:lang(ur) .calc>.out>h2:first-child{line-height:2}
+}
+@media screen and (max-width:640px){
+  html:root .bp.calcp h1{font-size:30px;margin-top:2px}
+  html:root .bp.calcp:not(:lang(en)) h1{font-size:25px}
+  .calcp .crumb{font-size:13.5px;padding-top:0;padding-inline-end:52px;gap:6px}
+  .calcp .crumb>:nth-last-child(-n+2):not(:first-child),.calcp .crumb>:nth-child(-n+2):nth-last-child(n+6){display:none}
+  .calcp .tfav{top:-4px;inset-inline-end:-8px}
+  .calcp #tfav{width:44px;height:44px;justify-content:center}
+  .calcp #tfav span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .calcp #tfav:before{width:20px;height:20px}
+  .calcp .ldw{position:relative;padding-inline-end:44px}
+  html:root .calcp .ldw .lede{font-size:15.5px;margin-top:3px;color:var(--muted)}
+  html:root .calcp .ldw .yrline{margin-top:1px;font-size:12.5px}
+  .calcp .ldw:not(.on) .lede,.calcp .ldw:not(.on) .yrline{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .calcp .ldw.on .lede{color:var(--ink)}
+  .calcp .ldm{display:block;position:absolute;inset-inline-end:-8px;top:0;width:44px;height:44px;padding:0;border:0;background:var(--chev) center/14px no-repeat;cursor:pointer}
+  .calcp .ldw.on .ldm{transform:rotate(180deg)}
+  .calcp .tsample{margin-top:4px}
+  html:root .calcp .calc{margin-top:12px;gap:18px}
+  .calcp .calc form{padding:2px 16px 16px}
+  :root:root .calcp .calc>.out{padding:16px}
+  :root:root .calcp .calc>.out>h2:first-child{margin:-16px -16px 14px;padding:11px 16px}
+  html:root .calcp .calc .fld:not(.ck){grid-template-columns:minmax(0,1fr);gap:6px;padding:11px 0 18px}
+  html:root .calcp .calc .fld :is(input[type=text],input[type=date],select){height:48px;text-align:start}
+  html:root[dir=rtl] .calcp .calc .fld input[type=text]:is([inputmode=numeric],[inputmode=decimal]){text-align:end}
+  html:root .calcp .calc .seg button{flex:1 1 auto;min-height:44px;font-size:15px}
+  .calcp .fwords{bottom:1px;inset-inline-start:0;inset-inline-end:auto;padding-inline-start:0}
+  .calcp .fhint{text-align:start}
+  .calcp .out .acts2 .btn{flex:1 1 auto}
+  .calcp .out .tacts .lnk{min-height:44px}
+}
+/* ---- END ledger P1 ---- */
 
-/* Languages (tools/i18n/README.md). build.py appends this file to site.css, and again after each skin in assets/skins/.
+/* ---- BEGIN ledger P4 ---- */
+/* The site bar is a white band with a dark rule; its controls are square with a dark outline. */
+body>header{background:var(--face);border-bottom:2px solid var(--ink)}
+.yr,.theme,.lng summary,.mp,.lgp{border-color:var(--ink)}
+footer{border-top:2px solid var(--ink)}
+.tt thead th{color:var(--ink);font-weight:600}
+/* ---- END ledger P4 ---- */
+/* ---- BEGIN ledger P2: home page and each language's own page ---- */
+.hband{padding:26px 0 24px}
+.hband label{display:block;font:600 clamp(38px,5vw,58px)/1.06 var(--c);letter-spacing:-.01em;max-width:18ch;margin:0 0 18px}
+.hf{margin:0;max-width:720px}
+.hfb{position:relative}
+.hfb svg{position:absolute;inset-inline-start:17px;top:17px;color:var(--ink);pointer-events:none}
+.hfb input{display:block;width:100%;height:58px;border:0;border-block-end:4px solid var(--acc);border-radius:4px;padding:0 14px;padding-inline-start:50px;background:var(--paper);color:var(--ink);font-size:18px}
+.hfb input::placeholder{color:var(--muted);opacity:1}
+.hfb input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.hres a:focus-visible{outline:2px solid var(--ink)!important;outline-offset:3px}
+.hband h1 span{white-space:nowrap}
+.hband h1{font-size:17px;line-height:1.4;font-weight:600;letter-spacing:0;max-width:none;margin:16px 0 0}
+.hband .w>p:not(.vh){margin:2px 0 0;font-size:15px}
+.hres{max-width:720px;background:var(--paper);color:var(--ink);padding:2px 16px 8px;border-radius:0 0 4px 4px}
+.hres h2{margin:12px 0 0;font-size:14px;font-weight:600;color:var(--muted)}
+.hres ul{list-style:none;margin:0;padding:0}
+.hres li{margin:0;border-block-end:1px solid var(--hair)}
+.hres li:last-child{border:0}
+.dark .hres a{display:block;min-height:44px;padding:9px 0;color:var(--ink);text-decoration:none}
+.dark .hres p a{display:inline;text-decoration:underline}
+.hres a b{display:block;font-weight:600;line-height:1.35}
+.hres a span{display:block;font-size:14px;line-height:1.4;color:var(--muted)}
+.hres a:hover b,.dark .hres .hall{text-decoration:underline;text-underline-offset:3px}
+.dark .hres .hall{color:var(--acc);font-weight:600;padding-block:11px}
+.dl1{display:flex;align-items:baseline;gap:4px 14px;margin-top:14px;font-size:14px}
+.dl1 details{flex:1}
+.dl1 summary{cursor:pointer;padding:3px 0}
+.dl1 p{margin:4px 0 0}
+.dl1>a{flex:none;font-weight:600;padding:3px 0}
+.hcards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;margin:20px 0 0;padding:1px}
+.hcards a{display:block;box-shadow:0 0 0 1px var(--ink);padding:16px 14px 14px;background:var(--face);text-decoration:none}
+.hcards a:hover,.top10 a:hover{background:var(--paper)}
+.hcards a:focus-visible,.top10 a:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
+.dl1 :focus-visible{outline-color:var(--ink)}
+.hcards svg{display:block;color:var(--accText)}
+.hcards b{display:block;margin-top:12px;font:600 23px/1.2 var(--c)}
+.hcards span{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:var(--muted)}
+.top10{margin-top:32px;border-top:4px solid var(--ink)}
+.top10 h2,.h2p{font:600 28px/1.2 var(--c);letter-spacing:0;margin:14px 0 0}
+.top10 .sub{margin:2px 0 12px;font-size:14.5px;color:var(--muted)}
+.top10 ol{list-style:none;counter-reset:t;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:1px;background:var(--ink);border:1px solid var(--ink)}
+.top10 li{counter-increment:t;display:grid;background:var(--face)}
+.top10 a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 14px;text-decoration:none}
+.top10 a:before{content:counter(t);font:600 26px/1 var(--c);color:var(--accText)}
+.top10 b{display:block;font-weight:600;line-height:1.3}
+.top10 i{display:block;font-style:normal;font-size:13.5px;color:var(--muted)}
+.top10 .ta{text-align:end;white-space:nowrap}
+.top10 .ta i{line-height:1.2}
+.top10 strong{font:600 23px/1.15 var(--c);color:var(--green)}
+.top10 em{font-style:normal;color:var(--muted);font-size:15px}
+.all220>summary{list-style:none;max-width:1200px;margin:14px auto 0;padding:0 max(4vw,16px);cursor:pointer}
+.all220>summary::-webkit-details-marker{display:none}
+.all220>summary .btn{display:flex;min-height:52px;font-size:16px;background:var(--accText);color:var(--paper)}
+.all220>summary:focus-visible{outline:0}
+.all220>summary:focus-visible .btn{outline:3px solid var(--ink);outline-offset:3px}
+.all220 .sc,.all220[open] .so{display:none}
+.all220[open] .sc{display:inline}
+.all220[open]>summary .btn{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.hplan{padding-top:36px}
+#list{scroll-margin-top:30px}
+.h2p{margin:0}
+.lang-g .hband{padding:22px 0;margin:14px 0 0;position:relative;isolation:isolate}
+.lang-g .hband:before{content:"";position:absolute;z-index:-1;inset-block:0;width:100vw;inset-inline-start:calc(-1*(max(0px,(100vw - 1200px)/2) + max(4vw,16px)));background:inherit}
+.lang-g .hband h1.lang-h1{margin:0}
+.lang-g .hband label{font-family:inherit;font-size:17px;line-height:1.7;margin:8px 0 6px;letter-spacing:0;max-width:none}
+.lang-g .hband .hf{margin-top:14px}
+.lang-g .hres ul{padding:0;margin:0}
+.lang-g .hres li{margin:0;line-height:1.6}
+.lang-g .hcards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lang-g .hcards b{font-family:inherit;font-size:18px;line-height:1.55}
+@media(max-width:960px){.hcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){
+  .hcards,.lang-g .hcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top10 ol{display:block}
+  .top10 li+li{border-block-start:1px solid var(--rule)}
+  .top10 a{padding:9px 12px;min-height:60px}
+  .dl1{flex-wrap:wrap}
+  .dl1 summary,.dl1>a{padding-block:12px}
+}
+@media print{.hf,.hres,.all220>summary{display:none!important}}
+/* ---- END ledger P2 ---- */
+/* ---- BEGIN ledger P5 ---- */
+/* Headings: the condensed face for Latin. Small panel titles (.out h2) keep the text face. */
+h2{font-family:var(--c);font-weight:600;line-height:1.15}
+h1{hyphens:manual}
+:is(.cols,.sp,.agent section,.prose,.sec) h2{font-size:25px;font-weight:600;letter-spacing:0;line-height:1.15}
+.side h2{font-size:20px;font-weight:600}
+.out h2,.tps h2{font-family:var(--f)}
+/* Every other script: its own face at its natural width (--f), with room for marks above and below the line, and no
+   letter-spacing, which breaks the headline of Devanagari and Bengali and the joins of Arabic script. */
+:root :not(:lang(en)){letter-spacing:0}
+:root body :is(h1,h2):not(:lang(en)){font-family:var(--f);font-weight:700;line-height:1.35;letter-spacing:0;hyphens:manual}
+:root body h1:not(:lang(en)){font-size:clamp(27px,3.6vw,46px);max-width:36ch}
+:root body h1:is(:lang(ta),:lang(ml),:lang(te),:lang(kn),:lang(or),:lang(mni),:lang(sat)){font-size:clamp(24px,3.2vw,40px);line-height:1.42}
+:root body h1:is(:lang(sd),:lang(ks)){line-height:1.6}
+:root body h1:lang(ur){font-size:clamp(25px,3.2vw,40px);line-height:2}
+:root body h2:is(:lang(sd),:lang(ks)){line-height:1.6}
+:root body h2:lang(ur){line-height:1.9}
+:root body :is(.cols,.sp,.agent section,.prose,.sec) h2:not(:lang(en)){font-size:21px}
+html:root .bp.calcp h1:not(:lang(en)){font-family:var(--f);font-weight:700}
+html:root .bp.calcp h1:lang(ur){margin-top:12px;line-height:2}
+html:root .calcp:lang(ur) .ldw .lede{padding-inline:5px;line-height:2.1}
+:root:root .calcp .fs legend:not(:lang(en)){font-family:var(--f);font-size:18px}
+:root body .side h2:not(:lang(en)){font-size:18px}
+
+/* Header (its band is in ledger P4): square buttons 44px high; the menu is a button with three lines. */
+.bar{padding:10px 0}
+.links{gap:10px 20px}
+.links>a{padding:10px 0 8px;border-bottom:3px solid transparent}
+.links>a[aria-current]{font-weight:600;border-bottom-color:var(--accText)}
+.links>a[aria-current]:hover{text-decoration:none}
+.links>.yr,.links>.theme,.links>.lng>summary,.links>.menu>summary{height:44px;border:1px solid var(--ink);border-radius:4px;background-color:var(--paper)}
+.links>.theme{width:44px}
+.links>.menu>summary{width:44px;justify-content:center;padding:0;gap:0}
+.links>.menu[open]>summary{background:var(--ink);color:var(--onInk)}
+.mp span.yr{height:auto;max-width:none;padding:0;border:0;font:inherit}
+.mt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.yrow{display:flex;align-items:center;justify-content:space-between;gap:12px;grid-column:1/-1;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.mp .yrow b{flex:1;min-width:0;overflow-wrap:anywhere;margin:0;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
+.skip:not(:focus){top:-200px}
+.yrow .yr{flex:none;height:44px;max-width:150px;padding:0 12px;border:1px solid var(--ink);border-radius:4px}
+
+/* The phone's bottom bar. --botbar is the height it takes from the screen: 0px on wide screens, in print and while a
+   text field has the focus. --botbar-h keeps the room at the end of the page, so typing never moves the page. */
+:root{--botbar:0px;--botbar-h:0px}
+.botbar{display:none}
+@media screen and (max-width:760px){
+  :root{--botbar-h:calc(58px + env(safe-area-inset-bottom,0px));--botbar:var(--botbar-h);scroll-padding-bottom:calc(var(--botbar) + 12px)}
+  :root.typing{--botbar:0px}
+  body{padding-bottom:var(--botbar-h)}
+  .botbar{position:fixed;inset-inline:0;bottom:0;z-index:42;display:flex;height:var(--botbar-h);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--band);color:var(--band-ink);box-shadow:0 -1px 0 var(--band-rule)}
+  :root.typing .botbar{display:none}
+  /* four equal parts, unless a long word (Tamil, Malayalam) needs more than its quarter */
+  .botbar a{flex:1 0 21%;min-width:min-content;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px 0;border-top:4px solid transparent;text-decoration:none;font-size:12px;font-weight:500;line-height:1.35}
+  .botbar a[aria-current]{border-top-color:var(--band-acc);font-weight:700}
+  .botbar svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .botbar span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .botbar:is(:lang(ta),:lang(ml)) a{font-size:11px}
+  .botbar:lang(ur) a{gap:0;line-height:1.75}
+  html:root .botbar a:focus-visible{outline:2px solid var(--band-ink);outline-offset:-5px}
+  /* The result bar's own room for the safe area is needed only when it is the lowest bar. */
+  :root:not(.typing) .rbar{padding-bottom:8px}
+  html:not(.rbar-on) #tb-notice{bottom:calc(var(--botbar) + 12px)!important}
+  body>.lgb{bottom:calc(var(--botbar) + 12px)}
+
+  .links>a,.links>.yr{display:none!important}
+  .bar,.has-lng .links{gap:8px}
+  .links,.has-lng .links{flex-wrap:nowrap!important;gap:8px}
+  .logo{font-size:18px;gap:8px}
+  .bar .logo .ln{display:inline!important}
+  .links>.lng>summary{padding:0 10px}
+  .lgc{max-width:5.2em}
+  .mp{max-height:calc(100vh - 84px - var(--botbar));max-height:calc(100dvh - 84px - var(--botbar));overflow:auto}
+}
+@media(max-width:340px){.bar .logo .ln{display:none!important}}
+@media print{.botbar{display:none!important}}
+/* ---- END ledger P5 ---- */
+/* ---- BEGIN ledger P3 ---- calculators list and its category pages */
+.hubp h1{font-family:var(--c);font-weight:600;font-size:clamp(32px,4vw,46px);line-height:1.1;letter-spacing:0;margin-top:8px;max-width:none}
+.hubp .lede{font-size:16px;margin-top:4px;color:var(--muted)}
+.hubp .fx2{margin-top:16px}
+.hubp .fx2 input{background:var(--paper);border-color:var(--ink)}
+.hubp .ny{white-space:nowrap}
+.hubp .fx2 input::placeholder{color:var(--muted);opacity:1}
+.hubp .tcount{margin:10px 0}
+.hubp .tcount:empty{margin:0;min-height:0}
+.hubp .none{padding:24px 0}
+#tstart h2,.hcats>h2,.hfold h2{font-family:var(--c);font-weight:600;font-size:24px;line-height:1.25;letter-spacing:0;margin:0}
+#tstart h2,.hcats>h2{margin:24px 0 10px}
+.hstart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hstart a{display:flex;align-items:center;min-height:48px;padding:8px 12px;background:var(--paper);border:1px solid var(--ink);border-block-end-width:3px;border-radius:2px;font-weight:600;font-size:15px;line-height:1.25;text-decoration:none}
+.hstart a:hover{text-decoration:underline;text-underline-offset:3px}
+#tfavs .tcards a,#trec .tcards a{padding:11px 0}
+#tfavs .tcards span,#trec .tcards span{display:none}
+details.tgrp{background:var(--paper);border:1px solid var(--ink)}
+details.tgrp+details.tgrp{border-block-start-width:0}
+:root .hubp details.tgrp>.sec{display:grid;grid-template-columns:24px minmax(0,1fr) 14px;gap:0 14px;align-items:center;padding:10px 14px;border:0;cursor:pointer;list-style:none;background:var(--paper);color:var(--ink)}
+.tgrp>.sec::-webkit-details-marker,.hfold>summary::-webkit-details-marker{display:none}
+.tgrp>.sec svg{grid-row:1/3;color:var(--accText)}
+:root .hubp details.tgrp>.sec h2{grid-column:2;font-family:var(--c);font-weight:600;font-size:21px;line-height:1.2;letter-spacing:0;color:inherit}
+:root .hubp details.tgrp>.sec>span{grid-column:2;font-size:14px;line-height:1.35}
+.tgrp>.sec:after,.hfold>summary:after{content:"+";content:"+" / "";font-size:22px;line-height:1;text-align:center}
+.tgrp>.sec:after{grid-column:3;grid-row:1/3}
+.tgrp[open]>.sec:after,.hfold[open]>summary:after{content:"\2212";content:"\2212" / ""}
+.tgrp>.sec:hover h2{text-decoration:underline;text-underline-offset:4px}
+:root .hubp details.tgrp[open]>.sec{position:sticky;top:0;z-index:2;background:var(--ink);color:var(--onInk)}
+:root .hubp details.tgrp[open]>.sec :is(svg,span){color:inherit}
+.tin{padding:0 14px;scroll-margin-top:72px}
+.tin .tcards a{scroll-margin-top:72px}
+.hubp .tgrp .tcards a{padding:12px 0}
+.tall{margin:0}
+.tall a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px;color:var(--accText)}
+#tnew{margin-top:24px}
+.hfold{border-block:1px solid var(--ink)}
+.hfold>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:0 14px 0 0;cursor:pointer;list-style:none}
+.hfold h2{font-size:21px}
+.hnote{margin-top:20px}
+@media(max-width:380px){.hubp .lede{font-size:15px}}
+@media(max-width:640px){.hstart{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.tgrp::details-content{content-visibility:visible;height:auto}.tgrp>.sec:after{display:none}:root .hubp details.tgrp[open]>.sec{position:static}}
+/* ---- END ledger P3 ---- */
+
+/* Languages (tools/i18n/README.md). build.py appends this file to site.css.
    Fonts: system fonts only, no web fonts. Barlow has Latin only, so figures (Latin digits, ₹) stay in Barlow in every
    language and each script falls through to the device's own font: a page (or an element) in a language gets --f and
    --c with its script's stack after Fb. Arabic script goes before Fb (Arial has Arabic letters but not Nastaliq).
@@ -900,7 +1157,7 @@ body:lang(ur){line-height:2.1}
 
 /* The language picker in the header (tools/i18n/picker.py): a pill like the tax-year select, a list of links. */
 .lng{position:relative;flex:none}
-.lng summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:5px;height:34px;padding:0 10px;border:1px solid var(--rule);border-radius:17px;font-size:13px;font-weight:600;line-height:1;white-space:nowrap;user-select:none;-webkit-user-select:none}
+.lng summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:5px;height:34px;padding:0 10px;border:1px solid var(--rule);border-radius:var(--r);font-size:13px;font-weight:600;line-height:1;white-space:nowrap;user-select:none;-webkit-user-select:none}
 .lng summary::-webkit-details-marker{display:none}
 .lng summary:hover,.lng[open] summary{border-color:var(--ink)}
 .lng summary:focus-visible{outline:3px solid var(--accText);outline-offset:2px}
@@ -908,7 +1165,7 @@ body:lang(ur){line-height:2.1}
 .lgc{display:block;max-width:9em;overflow:hidden;text-overflow:ellipsis}
 .lgp{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:30;min-width:210px;max-height:min(70vh,560px);overflow:auto;padding:6px;background:var(--face);border:1px solid var(--rule);border-radius:var(--r);box-shadow:0 14px 36px rgba(0,0,0,.18)}
 .lgl{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-/* :root .links .lng: above the looks' rules for links in the bar (.links a). */
+/* :root .links .lng: above the rules for links in the bar (.links a). */
 :root .links .lng .lgl a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:var(--r);background:none;text-decoration:none;font-size:16px;font-weight:400;line-height:1.3}
 :root .links .lng .lgl a:hover{background:var(--hair);text-decoration:none}
 :root .links .lng .lgl a:focus-visible{outline:3px solid var(--accText);outline-offset:-3px}
@@ -925,32 +1182,13 @@ body:lang(ur){line-height:2.1}
 .lgb{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;max-width:460px;margin:0 auto;display:flex;align-items:center;gap:6px;padding-block:4px;padding-inline:16px 4px;background:var(--ink);color:var(--onInk);border-radius:var(--r);box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:15px;line-height:1.4}
 .lgb p{margin:0;flex:1;min-width:0}
 .lgb a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:10px 0}
-.lgb a:focus-visible,.lgx:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lgb a:focus-visible,.lgx:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .lgx{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;font-size:24px;line-height:1;cursor:pointer}
 .lgx:hover{background:rgba(127,127,127,.25)}
 @media print{.lgb,.lng{display:none!important}}
 
-/* Room for the picker in the bar (has-lng: the bar has one): the text links and the name beside the logo go at a
-   wider screen than usual, and on the narrowest screens the picker, last in the bar, wraps onto a line of its own. */
-.has-lng .links{flex-wrap:wrap!important;flex-shrink:1;min-width:0;row-gap:6px}
-@media(max-width:1054px){.has-lng .links>a.m1{display:none!important}}
-@media(max-width:820px){.has-lng .links>a.m2{display:none!important}}
-@media(max-width:650px){.has-lng .links>a.m3{display:none!important}}
-@media(max-width:505px){.has-lng .logo .ln{display:none!important}}
-@media(max-width:360px){
-  .has-lng .lng summary{padding:0 6px;font-size:12px}
-  .has-lng .yr{max-width:58px!important;padding-inline:2px!important}
-  .has-lng .menu summary{padding-inline:5px!important}
-}
-/* The picker in each look, as that look draws the tax-year select. */
-:root[data-skin=calm] .lng summary{border-color:var(--fld);height:44px;border-radius:99px;padding:0 12px}
-:root[data-skin=calm] .lng summary:hover,:root[data-skin=calm] .lng[open] summary{border-color:var(--accText);background:var(--tint)}
-:root[data-skin=calm] .lgp{border-radius:14px}
-:root[data-skin=editorial] .lng summary{border:2px solid var(--ink);border-radius:0;height:44px;background:var(--paper)}
-:root[data-skin=editorial] .lng summary:hover,:root[data-skin=editorial] .lng[open] summary{background:var(--tint)}
-:root[data-skin=editorial] .lgp{border:2px solid var(--ink);border-radius:0}
-:root[data-skin=soft] .lng summary{border-color:var(--rule);background:var(--paper);height:36px;border-radius:99px}
-:root[data-skin=soft] .lng summary:hover,:root[data-skin=soft] .lng[open] summary{border-color:var(--accText);background:var(--tint)}
-:root[data-skin=soft] .lgp{border-radius:18px}
-@media(max-width:640px){:root[data-skin] .lng summary{height:44px}:root[data-skin=calm] .lng summary{padding:0 8px}}
-@media(max-width:360px){:root[data-skin] .has-lng .lng summary{padding:0 6px}}
+/* Room for the picker in the bar (has-lng: the bar has one): the text links beside the logo go at a wider screen than
+   usual. Under 760px the bar is laid out by site.css (ledger P5). */
+.has-lng .links{flex-shrink:1;min-width:0}
+@media(max-width:1100px){.has-lng .links>a.m1{display:none!important}}
+@media(max-width:860px){.has-lng .links>a.m2{display:none!important}}

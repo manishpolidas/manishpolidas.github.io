@@ -228,6 +228,7 @@
     // No tax in the new regime: nothing to plan, so compare the two regimes as they stand.
     var show = c.S > 0, zero = show && !base;
     var nT = N.tax, oT = zero ? O.tax0 : O.tax, max = Math.max(nT, oT, 1);
+    $("#sv").parentNode.toggleAttribute("data-empty", !show);   // no answer yet: no buttons or small print (site.css)
     $("#nBox").className = show && (zero || (win === "new" && N.tax < O.tax)) ? "win" : "";
     $("#oBox").className = show && !zero && win === "old" ? "win" : "";
     $("#nLab").textContent = "New regime, " + (zero ? "no planning" : "your plan");

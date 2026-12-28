@@ -101,7 +101,8 @@
       if (cit && v.rf === "no") notes.push("You filed no return, so pay an amount equal to the advance tax you owed for that year before you appeal, or ask the Commissioner (Appeals) to excuse it (section 358(7)).");
       if (!cit) notes.push("A stay of demand asked of the Tribunal costs ₹500 more (section 362(8)). Section 358(6) asks for the tax on your own return to be paid before an appeal: you met it at the first appeal.");
       notes.push("Rectification is for a mistake apparent from the record, and the four years run from the end of the financial year in which the order was passed: the date above takes it as the year you received it.");
-      notes.push((cit ? "Which form: Form 35 for years up to 2025-26, Form 99 from tax year 2026-27." : "Which form: Form 36 for years up to 2025-26, Form 115 from tax year 2026-27.") + " Appeals for the earlier years follow the 1961 Act (section 536(2)(c)), whose time limits and fees we understand to be the same.");
+      var other = !/^(en|hi)/i.test(document.documentElement.lang || "en");   // not translated yet: marked as English
+      notes.push((other ? "<span lang=\"en-IN\">" : "") + (cit ? "Which form: Form 35 for years up to 2025-26, Form 99 from tax year 2026-27." : "Which form: Form 36 for years up to 2025-26, Form 115 from tax year 2026-27.") + " Appeals for the earlier years follow the 1961 Act (section 536(2)(c)), whose time limits and fees we understand to be the same." + (other ? "</span>" : ""));
       notes.push("The thirty days or two months are counted from the day after the order reached you. If the last day is a Sunday or holiday, file before it.");
 
       var ck = "<h3>Before you file</h3><ol class=\"ad-ck\">"

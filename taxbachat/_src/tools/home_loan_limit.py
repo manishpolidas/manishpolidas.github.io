@@ -68,6 +68,7 @@ def tools(ui):
         empty="Enter what you borrowed for, the date and this year’s interest.",
         out_title="Your interest limit, tax year " + ui.TAX_YEAR,
         next=[("home-loan-tax-calculator", "What the loan saves you in tax"),
+              ("home-loan-certificate-reader", "Got the certificate? See what to claim where", "en"),  # round-100
               ("multiple-properties-tax-calculator", "Tax on more than one home"),
               ("loan-interest-double-claim-checker", "Selling the home? Which interest can’t go into its cost", "en"),  # round-79 loan-interest-double-claim-checker
               ("builder-delay-interest-calculator", "Builder late? The interest due to you", "en"),  # round-86 builder-delay-interest-calculator

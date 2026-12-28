@@ -1,0 +1,207 @@
+{
+ "page": "insurance-premium-gst-checker/",
+ "fn": "insurance-premium-gst-checker",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Example: health, all after, 3,600 shown",
+   "in": {
+    "igk": "health",
+    "igb": "yes",
+    "iga": 3600,
+    "igp": "2026-11-10",
+    "igi": "2026-11-05",
+    "igs": "2026-11-15"
+   },
+   "expect": {
+    "n.state": "wrong",
+    "verdict": "~₹3,600",
+    "n.letter": "~return the GST"
+   }
+  },
+  {
+   "name": "Start day itself: no GST",
+   "in": {
+    "igk": "life",
+    "igb": "ns",
+    "igp": "2025-09-22",
+    "igi": "2025-09-22"
+   },
+   "expect": {
+    "n.state": "none",
+    "n.after": "yes"
+   }
+  },
+  {
+   "name": "Day before: old rate",
+   "in": {
+    "igk": "life",
+    "igb": "yes",
+    "iga": 500,
+    "igp": "2025-09-21",
+    "igi": "2025-09-21"
+   },
+   "expect": {
+    "n.state": "old",
+    "n.after": "no",
+    "n.letter": "",
+    "notes": "~part of the premium"
+   }
+  },
+  {
+   "name": "Bill and payment before, cover after, 14(b)(ii): old rate",
+   "in": {
+    "igk": "health",
+    "igp": "2025-09-10",
+    "igi": "2025-09-05",
+    "igs": "2025-10-01"
+   },
+   "expect": {
+    "n.state": "old",
+    "n.after": "no"
+   }
+  },
+  {
+   "name": "Bill and payment after, cover before, 14(a)(i): none",
+   "in": {
+    "igk": "health",
+    "igb": "no",
+    "igp": "2025-09-25",
+    "igi": "2025-09-24",
+    "igs": "2025-09-15"
+   },
+   "expect": {
+    "n.state": "right",
+    "n.letter": ""
+   }
+  },
+  {
+   "name": "Bill before, paid after, cover after, 14(b)(i): payment date, none",
+   "in": {
+    "igk": "health",
+    "igb": "yes",
+    "igp": "2025-09-25",
+    "igi": "2025-09-10",
+    "igs": "2025-09-28"
+   },
+   "expect": {
+    "n.after": "maybe-yes",
+    "n.state": "wrong",
+    "verdict": "~likely"
+   }
+  },
+  {
+   "name": "Bill before, paid after, cover before, 14(a)(ii): bill date, old",
+   "in": {
+    "igk": "health",
+    "igp": "2025-09-25",
+    "igi": "2025-09-10",
+    "igs": "2025-09-12"
+   },
+   "expect": {
+    "n.after": "maybe-no",
+    "n.state": "old",
+    "n.letter": "~date of supply"
+   }
+  },
+  {
+   "name": "Paid before, bill after, cover before, 14(a)(iii): payment date, old",
+   "in": {
+    "igk": "life",
+    "igp": "2025-09-15",
+    "igi": "2025-09-25",
+    "igs": "2025-09-16"
+   },
+   "expect": {
+    "n.after": "maybe-no"
+   }
+  },
+  {
+   "name": "Paid before, bill and cover after, 14(b)(iii): bill date, none",
+   "in": {
+    "igk": "life",
+    "igp": "2025-09-15",
+    "igi": "2025-09-25",
+    "igs": "2025-09-25"
+   },
+   "expect": {
+    "n.after": "maybe-yes"
+   }
+  },
+  {
+   "name": "Mixed and no cover date",
+   "in": {
+    "igk": "health",
+    "igp": "2025-09-25",
+    "igi": "2025-09-10"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~cover started"
+   }
+  },
+  {
+   "name": "No dates: taken as after",
+   "in": {
+    "igk": "health",
+    "igb": "no"
+   },
+   "expect": {
+    "n.state": "right",
+    "n.after": "assumed"
+   }
+  },
+  {
+   "name": "Group",
+   "in": {
+    "igk": "group",
+    "igb": "yes",
+    "iga": 900,
+    "igp": "2026-10-01"
+   },
+   "expect": {
+    "n.state": "group",
+    "n.gst": "can",
+    "n.letter": "~group policy"
+   }
+  },
+  {
+   "name": "Car",
+   "in": {
+    "igk": "other"
+   },
+   "expect": {
+    "n.state": "other",
+    "n.letter": ""
+   }
+  },
+  {
+   "name": "Loan cover: ask",
+   "in": {
+    "igk": "loan"
+   },
+   "expect": {
+    "n.state": "ask",
+    "n.letter": "~individual policy or a group policy"
+   }
+  },
+  {
+   "name": "Before GST began",
+   "in": {
+    "igk": "life",
+    "igp": "2017-06-30"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~the date you paid"
+   }
+  }
+ ]
+}

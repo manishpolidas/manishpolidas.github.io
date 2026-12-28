@@ -4560,6 +4560,20 @@ Q("bank-account-hold", "misc", "My bank froze my account. What should I do?",
   alt=["bank froze my account suspicious transaction", "account frozen by cyber crime", "lien on my bank account", "bank account freeze ho gaya", "how to unfreeze bank account"],
   kw="bank account frozen freeze hold lien debit police cyber crime attached suspicious", s=["rbi"], ck="2026-12-28")
 # ---- END round-99 budget-proposal-or-law, bank-debit-hold-helper
+# ---- BEGIN round-100 home-loan-certificate-reader, insurance-premium-gst-checker (Income-tax Act, 2025; PIB 2163555 and 2167151, read 28 December 2026)
+Q("home-loan-certificate-use", "salary", "What do I do with my home loan interest certificate?",
+  "Give your employer your share of the interest and principal, with the lender’s name, address and PAN. The first certificate is an estimate. Get the final one after 31 March "
+  "and use it in your return. The page splits the totals between borrowers.",
+  tl=["home-loan-certificate-reader", "home-loan-tax-calculator"],
+  alt=["home loan provisional interest certificate", "provisional or final home loan certificate", "split home loan certificate between co borrowers", "home loan ka interest certificate"],
+  kw="home loan interest certificate provisional final principal employer proof co-borrower share", s=["itd"], ck="2026-12-28")
+Q("insurance-premium-gst", "misc", "Is there GST on my health or life insurance premium?",
+  "Not on a policy you buy for yourself or your family, from 22 September 2025. That covers term, savings, ULIP, family floater and senior citizen policies. Group cover can still have "
+  "GST. The page checks your dates and gives a letter to the insurer.",
+  tl=["insurance-premium-gst-checker", "health-insurance-80d-calculator"],
+  alt=["gst on health insurance premium", "gst on term insurance", "insurer charged gst on premium", "insurance premium par gst", "gst on group health insurance"],
+  kw="gst insurance premium health life term group policy exempt charged refund", s=["pib"], ck="2026-12-28")
+# ---- END round-100 home-loan-certificate-reader, insurance-premium-gst-checker
 
 def pages(ui):
     E = ui.E

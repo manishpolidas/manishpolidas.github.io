@@ -64,7 +64,8 @@ def tools(ui):
                "business. Interest claimed in years before that, under the 1961 Act, is treated as barred too. Information, not advice.",
         next=[("property-capital-gains-calculator", "Work out the gain with this cost"),
               ("home-loan-2-lakh-eligibility", "Which yearly interest limit applied to you?", "en"),
-              ("future-sale-proof-file", "Keep the cost and its proofs in one file", "en")],
+              ("future-sale-proof-file", "Keep the cost and its proofs in one file", "en"),
+              ("home-loan-certificate-reader", "Split the lender’s certificate between borrowers", "en")],
         sections=[
             ("The three groups", ui.table(["Interest", "In the cost?", "Why"], [
                 ["Claimed as a deduction", "No", "Section 72(3)(a) bars it, so the same rupee is not used twice"],

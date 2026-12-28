@@ -1,8 +1,8 @@
 {
  "files": {
   "calculators/index.html": {
-   "raw": 431104,
-   "gz": 122880
+   "raw": 434176,
+   "gz": 123904
   },
   "index.html": {
    "raw": 367616,
@@ -229,7 +229,7 @@
    "gz": 20480
   },
   "assets/t/ask-index.js": {
-   "raw": 317440,
+   "raw": 318464,
    "gz": 95232
   },
   "assets/t/my-core.js": {
@@ -302,12 +302,12 @@
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 784384,
+   "raw": 786432,
    "gz": 250880,
    "why": "Ask TaxBachat: every question and answer once as readable HTML in the page, the rest of the search data (break index, other wordings, links) in ask-index.js, cached; the answers are the page"
   },
   "calculators/": {
-   "raw": 495616,
+   "raw": 498688,
    "gz": 145408,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
@@ -322,8 +322,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/advance-tax-calculator/": {
-   "raw": 932864,
-   "gz": 224256,
+   "raw": 939008,
+   "gz": 226304,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/agricultural-extension-project/": {
@@ -1162,8 +1162,8 @@
    "why": "every break with an amount (tb-data b, about 65 KB) and the search list (about 53 KB); the plan is worked out in the browser"
   },
   "whats-new/": {
-   "raw": 226304,
-   "gz": 68608,
+   "raw": 227328,
+   "gz": 69632,
    "why": "set by --update: say why this page is heavier than its class"
   }
  },

@@ -10,8 +10,8 @@
   q.split(",").forEach(function (w) { if (valid.indexOf(w) >= 0) boxes[valid.indexOf(w)].checked = true; });
 
   function live(el) {   // still before or on its day, India time (site.js removes it after)
-    var d = el.getAttribute("data-until");
-    return el.isConnected && (!d || TB.daysLeft(d) >= 0);
+    var d = el.getAttribute("data-until"), sec = el.closest(".ye-sec"), f = sec && sec.getAttribute("data-from");
+    return el.isConnected && (!d || TB.daysLeft(d) >= 0) && (!f || TB.daysLeft(f) <= 0);   // next year's list: not before its day
   }
   // One polite status line: after a tick or untick, say how many items are now listed (not on page load).
   var status = document.getElementById("ye-status");

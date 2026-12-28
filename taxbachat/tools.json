@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 504,
+ "count": 506,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -6270,6 +6270,40 @@
    "empty": "Enter the conversion date, and the date and cost of what you held."
   },
   {
+   "slug": "home-loan-certificate-reader",
+   "name": "Home loan certificate reader",
+   "group": "money",
+   "blurb": "Type the totals from your lender’s certificate. See each borrower’s share, what to give the employer and what goes in the return.",
+   "url": "https://manishpolidas.github.io/taxbachat/home-loan-certificate-reader/",
+   "keywords": [
+    "home loan provisional interest certificate",
+    "home loan interest certificate",
+    "provisional certificate or final certificate",
+    "housing loan statement for income tax",
+    "interest certificate for employer",
+    "form 124 home loan",
+    "form 12bb home loan",
+    "joint home loan certificate split",
+    "co borrower share interest",
+    "pre possession interest certificate"
+   ],
+   "example": {
+    "pin": "300000",
+    "ppr": "160000",
+    "lcu": "self",
+    "lcr": "1",
+    "lcb": "400000",
+    "bsh_1": "50",
+    "bow_1": "yes",
+    "brg_1": "old",
+    "bcc_1": "100000",
+    "bsh_2": "50",
+    "bow_2": "yes",
+    "brg_2": "new"
+   },
+   "empty": "Enter the interest and principal from the certificate."
+  },
+  {
    "slug": "capital-gain-type-finder",
    "name": "Is my gain short-term or long-term?",
    "group": "invest",
@@ -10324,6 +10358,34 @@
     "pan": "y"
    },
    "empty": "Enter the amount, the rate and the tenure to see the maturity and the tax."
+  },
+  {
+   "slug": "insurance-premium-gst-checker",
+   "name": "Insurance premium GST checker",
+   "group": "money",
+   "blurb": "Pick your policy and dates to see if your health or life insurance bill should have GST, with a letter to ask the insurer.",
+   "url": "https://manishpolidas.github.io/taxbachat/insurance-premium-gst-checker/",
+   "keywords": [
+    "gst on health insurance premium",
+    "gst on life insurance premium",
+    "gst on term insurance",
+    "is insurance gst free",
+    "gst on group health insurance",
+    "insurance gst 22 september 2025",
+    "insurer charged gst on premium",
+    "gst refund insurance premium",
+    "gst on family floater",
+    "senior citizen health insurance gst"
+   ],
+   "example": {
+    "igk": "health",
+    "igb": "yes",
+    "iga": "3600",
+    "igp": "2026-11-10",
+    "igi": "2026-11-05",
+    "igs": "2026-11-15"
+   },
+   "empty": "Choose the kind of policy."
   },
   {
    "slug": "deposit-interest-tax-calculator",

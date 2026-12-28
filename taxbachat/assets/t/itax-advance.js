@@ -8,7 +8,61 @@
     var inc = v.how === "inc", a = document.getElementById("itax-tq"), b = document.getElementById("itax-iq");
     if (a) a.hidden = inc;
     if (b) b.hidden = !inc;
+    aim(v.aim);
   }
+
+  // ---- BEGIN round-100 G9. The first question (aim) only picks which boxes show: <div data-aim="pay|gain">. A block with a
+  // box that already holds something (a link, a saved visit) always shows, and so does the one being typed in. In English only:
+  // on a page in another language the question is hidden and every box shows, as before.
+  var EN = !TB.lang || TB.lang === "en", lastAim = "pay";
+  function holds(el) {
+    if (el.classList.contains("seg")) { var d = el.querySelector("[data-default]") || el.querySelector("button"); return d.getAttribute("aria-pressed") !== "true"; }
+    if (el.type === "checkbox") return el.checked !== el.defaultChecked;
+    if (el.tagName === "SELECT") { var o = el.querySelector("option[selected]") || el.options[0]; return !!o && el.value !== o.value; }
+    return el.value !== el.defaultValue;
+  }
+  function aim(a) {
+    a = a || "pay";
+    var form = document.getElementById("tf"), q = form && form.querySelector("[data-aim-q]");
+    if (!q) return;
+    q.hidden = !EN;
+    form.querySelectorAll("[data-aim]").forEach(function (d) {
+      var want = d.getAttribute("data-aim").split("|").indexOf(a) >= 0, f = d.querySelector("details");
+      d.hidden = EN && !want && !d.contains(document.activeElement) && ![].some.call(d.querySelectorAll("input,select,.seg[data-seg]"), holds);
+      if (EN && want && f && a !== lastAim) f.open = true;
+    });
+    lastAim = a;
+  }
+
+  // "What waiting costs": up to 15 March, once that is the next date and tax is left. The interest for the whole year if the
+  // rest is paid by 15 March, by 31 March, or only with the return: TB.itax's 234C and 234B (now 425 and 424) on the same
+  // figures as the headline. From 16 March paintNow() below says what to pay instead. Shown on the English page only.
+  function waitCost(o) {
+    var paid = o.paid.slice(), c = function (p) { return X.i234c({ year: YEAR, due: o.net, paid: p, single: o.single }).total; };
+    paid[3] = (paid[3] || 0) + o.rest;
+    var none = c(o.paid), b = X.i234b({ year: YEAR, assessed: o.net, adv: o.have, end: o.due }).total;
+    return { rest: o.rest, by: o.pl.all[3].iso, last: o.pl.last, due: o.due, onTime: Math.round(c(paid)), march: Math.round(none), wait: Math.round(none + b) };
+  }
+  function paintWait(W) {
+    var box = document.getElementById("itax-wait"), sub = document.getElementById("tsub");
+    if (!box) {
+      if (!W || !EN || !sub) return;
+      box = el("div", null, "lgout"); box.id = "itax-wait"; box.lang = "en-IN"; box.setAttribute("data-en-only", "");
+      sub.parentNode.insertBefore(box, sub.nextSibling);
+    }
+    box.textContent = "";
+    box.hidden = !W;
+    if (!W) return;
+    var p = el("p"), dl = el("dl");
+    p.appendChild(el("b", "What waiting costs")); box.appendChild(p);
+    box.appendChild(el("p", "Interest for the whole year, if you pay the " + money(W.rest) + ":"));
+    [["By " + X.words(W.by), W.onTime], ["From 16 March to " + X.words(W.last), W.march], ["Only when you file, on " + X.words(W.due), W.wait]].forEach(function (r) {
+      dl.appendChild(el("dt", r[0])); dl.appendChild(el("dd", r[1] ? money(r[1]) : "No interest"));
+    });
+    box.appendChild(dl);
+    box.appendChild(el("p", (W.onTime ? "The first figure is for dates already missed. " : "") + "Interest is paid before you file your return. It is not part of the " + money(W.rest) + ".", "small"));
+  }
+  // ---- END round-100 G9
 
   // The engine's input from the "from my income" fields (shared by the year's tax and the late-gain panel).
   function engArgs(v, g) {
@@ -143,7 +197,7 @@
         if (b && ctx.last && ctx.last.ics && ctx.last.ics.length) TB.ics(ctx.last.ics, "advance-tax-" + YEAR + ".ics");
       });
     },
-    render: function (r, v) { show(v); paintLate(r.late); paintNow(r.empty ? null : r.payNow); },
+    render: function (r, v) { show(v); paintLate(r.late); paintNow(r.empty ? null : r.payNow); paintWait(r.empty ? null : r.wait); },
     calc: function (v) {
       var g = function (k) { return Math.max(0, +v[k] || 0); };
       var inc = v.how === "inc", age = Math.round(g("age")), res = v.res !== "nr", tax, eng = null;
@@ -265,6 +319,8 @@
       // round-94 F25
       var pn = !next && left > 0 ? payNow({ net: net, have: have, owe: left, c: c.total, today: today, pl: pl, due: business ? pl.dueBiz : pl.due }) : null;
       if (pn) { base.n.nowAll = pn.rows[0].all; base.n.nowInterest = pn.rows[0].interest; pn.rows.forEach(function (x, i) { base.n["now" + (i + 1)] = x.all; }); }
+      // round-100 G9: the last date is next and tax is left
+      if (next && next.k === 3 && left > 0) base.wait = waitCost({ pl: pl, net: net, paid: paid, have: have, rest: left, single: single, due: business ? pl.dueBiz : pl.due });
       // Round 89: the payment steps with the answer, in English on every language version.
       var steps = "";
       if (base.n.payNext) {

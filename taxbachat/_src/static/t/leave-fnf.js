@@ -4,6 +4,9 @@
   var r2 = function (x) { return Math.round(x * 100) / 100; };
 
   TB.tool({
+    render: function (r, v) {   // round-104 H4
+      LV.ease([], r.empty || v.sal ? "" : "The tax here counts this as your only pay in the year. Add your earlier salary and the TDS already cut, in the section above, for the right tax.");
+    },
     calc: function (v) {
       if (!v.gross && !v.basic) return { empty: true, emptySub: "Enter your monthly gross pay and basic pay." };
       var govt = v.emp === "govt", dm = v.dmonth > 0 ? v.dmonth : 30;

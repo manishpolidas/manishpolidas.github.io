@@ -506,6 +506,7 @@
         var x = vals && vals[f.id] != null && typeof vals[f.id] !== "object" ? vals[f.id] : null;
         if (x != null) put(f, x); else { put(f, def(f)); if (f.kind !== "seg" && f.kind !== "chk" && f.kind !== "sel") f.el.value = def(f); }
       });
+      openFilled();   // round-99
       base = snap();
       run(); pending = null; clearTimeout(timer);
     }
@@ -603,9 +604,13 @@
         if (!readRec()) { var m = D.createElement("small"); m.textContent = "Couldn’t save them: this browser’s storage is off or full."; form.parentNode.insertBefore(m, form); setTimeout(function () { m.remove(); }, 4000); }
       });
     }
-    form.querySelectorAll("details").forEach(function (d) {
-      if (d.querySelector("input,select,textarea") && fields(d).some(function (f) { var x = raw(f); return x !== def(f); })) d.open = true;
-    });
+    // A fold that holds a figure opens, on arrival and when another tab's figures come in, so none is counted out of sight.
+    function openFilled() {
+      form.querySelectorAll("details").forEach(function (d) {
+        if (d.querySelector("input,select,textarea") && fields(d).some(function (f) { var x = raw(f); return x !== def(f); })) d.open = true;
+      });
+    }
+    openFilled();
 
     form.addEventListener("input", run);
     form.addEventListener("change", run);

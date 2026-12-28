@@ -44,7 +44,9 @@ The rates (PPF, Sukanya, SCSS, NSC, KVP, the 5-year post-office deposit and the 
 
 One block holds next year's figures: `BUDGET` in `static/tax.js`, between the `budget-day` markers. While it is empty the
 site offers no 2027-28 anywhere. Filled, the income tax calculator, the income tax slab calculator and "What changed for
-me" offer 2027-28, marked "(proposed)" until you set it to enacted. 2026-27 stays the default, and no other calculator changes.
+me" offer 2027-28, marked "(proposed)" until you set it to enacted. 2026-27 stays the default, and no other calculator changes,
+except that the April lines under the answer on `salary-hike-calculator` are worked again on the 2027-28 rates (`april()` in
+`static/t/pay-hike.js`). From 1 February 2027 until the block is filled, those lines say the page does not have the rates yet.
 The translated income tax pages offer it too, with the "proposed" wording and any note in English.
 
 **Before the day** (any time in January): `python3 tests/budget_day.py --build` does a whole trial build with made-up
@@ -75,8 +77,8 @@ figures in a temporary folder. It takes several minutes and changes nothing here
 6. Open the three pages. Pick 2027-28 on the first two. Work one salary by hand from the Bill and compare. If the Bill
    has its own example, try that. Check that "Proposed, not law" shows, and that a fresh visit still opens on 2026-27.
 7. Update the wording that says the rates are not known: `grep -rnE "2027-28|February( 2027)? Budget" tools static/t`.
-   On 28 December 2026 that was `tools/pay.py`, `static/t/pay-hike.js`, `tools/april_path.py`, `static/t/april-path.js` and `tools/assistant.py`.
-   Then remove the `budget-day` row from `STALE_TEXT`, and publish as usual.
+   On 28 December 2026 that was `tools/april_path.py`, `static/t/april-path.js` and `tools/assistant.py`.
+   `tools/pay.py` and `static/t/pay-hike.js` turn up too, but switch by themselves. Then remove the `budget-day` row from `STALE_TEXT`, and publish as usual.
 
 **What the block does not cover.** Limits outside `NEXT_LIMITS` in `taxjs.py` (employer NPS, family pension, professional
 tax) and new kinds of rule, such as a new deduction or a changed test for the rebate. If the Bill changes one, those two
@@ -89,7 +91,7 @@ goes from every page by itself.
 **To switch it off again**, set `status`, `date`, `source` and `url` back to `""` and every figure to `null`, then rebuild.
 
 Leave `NEXT_YEAR_RATES` in `config.py` False: it is for when every calculator has moved. Until then the strip shown from
-1 April says which three pages have the new rates. Moving the whole site to 2027-28 is the next section.
+1 April says which pages have the new rates. Moving the whole site to 2027-28 is the next section.
 
 ## Every year: the new tax year
 

@@ -126,6 +126,28 @@ ok(/funds, 22%/.test(lab) && /13% over ₹1\.5 lakh/.test(lab) && /cess, 5%/.tes
     ok(/3,83,250/.test(s[1]) && MARK.test(s[1]) && !/Your tax/.test(s[1]) && NOTE.test(s[2]), "Hindi answer: " + s[1] + " / " + s[2]);
     ok(!q.errs.length, "Hindi page: " + q.errs.join("; ")); await q.close();
   }
+  // ---- BEGIN round-99 G15: the April lines of the salary hike page, before the Budget, after it with the block empty, and filled
+  {
+    // 13L to 24L, Delhi. After: basic 12,00,000, PF 1,44,000, gratuity 57,720, fixed pay 21,98,280. Made-up rates: less 90,000
+    // = 21,08,280; 35,000 + 33% of 11,08,280 = 4,00,732.4; x 1.05 = 4,20,769, or 35,064 a month.
+    // In hand (21,98,280 - 1,44,000 - 4,20,769) / 12 = 1,36,125.92. Now 92,727.92 (tests/pay-hike.json), nil tax: 46.8% more.
+    const H = "salary-hike-calculator", v = { ctc: 1300000, mode: "ctc", newCtc: 2400000, state: "DL", regime: "new" };
+    const day = async (iso, js) => { const q = await open(H + "/", js); await q.clock.setFixedTime(new Date(iso + "T12:00:00+05:30")); const r = await calc(q, H, v); r.lines = r.april.map((l) => l.join("")); await q.close(); return r; };
+    const main = (r) => JSON.stringify({ ...r, april: 0, lines: 0 });
+    if (!LIVE) {
+      const a = await day("2027-01-31", null), b = await day("2027-02-01", null);
+      ok(/not known until the February 2027 Budget/.test(a.lines[2]), H + " on 31 January: " + a.lines[2]);
+      ok(/does not have the 2027-28 rates yet/.test(b.lines[2]) && !/not known/.test(b.lines[2]), H + " on 1 February: " + b.lines[2]);
+      is(b.lines[1], a.lines[1], H + ": figures must not move on 1 February"); is(main(b), main(a), H + ": answer must not move on 1 February");
+    }
+    const p = await day("2027-02-02", on), e = await day("2027-04-02", enacted), z = await day("2027-02-02", null);
+    ok(/₹1,36,126 a month/.test(p.lines[0]) && /46\.8% more/.test(p.lines[0]), H + " new pay on made-up rates: " + p.lines[0]);
+    ok(/about ₹35,064 a month/.test(p.lines[1]) && /it is nil/.test(p.lines[1]), H + " TDS on made-up rates: " + p.lines[1]);
+    ok(/proposed 2027-28 rates/.test(p.lines[2]) && /not law yet/.test(p.lines[2]), H + " proposed wording: " + p.lines[2]);
+    ok(!/proposed|not law/i.test(e.lines.join()) && /Worked on 2027-28 rates/.test(e.lines[2]), H + " enacted wording: " + e.lines[2]);
+    if (!LIVE) is(main(p), main(z), H + ": this year's answer moved");
+  }
+  // ---- END round-99 G15
   await br.close(); srv.close();
   console.log("budget_day.js: " + pass + " checks passed, " + fail + " failed (BUDGET block " + (LIVE ? "filled: " + A.NEXT.label : "empty") + ")");
   process.exit(fail ? 1 : 0);

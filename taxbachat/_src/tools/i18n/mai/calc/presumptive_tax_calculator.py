@@ -188,3 +188,9 @@ P = [
      "$1 लेल हमर मानल गेल मुनाफा $2 अछि। हमर आयकर: $4 व्यवस्थामे $3।"),
     (r"^My income tax: " + A + r" in the (new|old) regime\.$", "हमर आयकर: $2 व्यवस्थामे $1।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "A shop, trading, a workshop, a food stall or contract work: choose Business. Your own trucks or tempos: choose Vehicles.":
+        "दोकान, व्यापार, वर्कशॉप, खाय-पीबाक ठेला वा ठेकाक काज: कारोबार चुनू। अहाँक अपन ट्रक वा टेम्पो: माल गाड़ी चुनू।",
+})

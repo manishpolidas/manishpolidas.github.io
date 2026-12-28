@@ -22,3 +22,13 @@ PAGE = dict(
         "అద్దె ఒప్పందం (rent agreement), అద్దె రసీదులు లేదా బ్యాంక్ రికార్డులు జాగ్రత్తగా ఉంచుకోండి."])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Compare the old and new regime":
+        "పాత, కొత్త విధానాలను పోల్చండి",
+    "Needs your gross salary":
+        "మీ మొత్తం స్థూల జీతం కావాలి",
+    "DA, rent that changed or part of the year, and who your landlord is, for a proof list":
+        "DA, మారిన లేదా సంవత్సరంలో కొంత భాగానికి అద్దె, ఇంటి యజమాని ఎవరు అనేది, రుజువుల జాబితా కోసం",
+})

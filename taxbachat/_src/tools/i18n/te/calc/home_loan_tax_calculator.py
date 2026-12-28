@@ -167,3 +167,13 @@ P = [
      "రుణగ్రహీత కూడా అయి తమ సొంత డబ్బుతో కట్టే ప్రతి సహ-యజమాని తమ రిటర్న్‌లో తమ వాటా క్లెయిమ్ చేస్తారు, తమ సొంత $1, $2 పరిమితులతో."),
     (r"^My home loan saves me " + A + r" in tax this year\.$", "నా గృహ రుణం ఈ సంవత్సరం నాకు $1 పన్ను ఆదా చేస్తుంది."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA, EPF, 80C; ఇతర ఆదాయం, వయసు కూడా",
+    "Joint loan, or a loan for repairs":
+        "ఉమ్మడి రుణం, లేదా మరమ్మతుల కోసం రుణం",
+    "Can lower what you can claim":
+        "మీరు క్లెయిమ్ చేయగలిగేది దీనివల్ల తగ్గవచ్చు",
+})

@@ -178,3 +178,33 @@ P = [
     (r"^My gratuity works out at " + A + r", of which " + A + r" is tax-free\.$", "हमर ग्रेच्युटी $1 बनैत अछि, जाहिमेसँ $2 कर-मुक्त अछि।"),
     (r"^My gratuity paid while still in the job is " + A + r", all of it taxable\.$", "नोकरीक दौरान भेटल हमर ग्रेच्युटी $1 अछि, पूरा करयोग्य।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "<b>Less than one year is not settled.</b> Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "<b>एक सालसँ कमक बात तय नहि अछि।</b> तय अवधि पूरा भेला पर धारा 53 पाँच सालक शर्त हटबैत अछि आ एक सालक कोनो न्यूनतम नहि बतबैत अछि। मुदा सरकारी प्रेस नोट कहैत अछि जे ग्रेच्युटी “एक सालक लगातार सेवाक बाद” शुरू होइत अछि। नियोक्ता मना क' सकैत छथि; हुनकासँ कारण लिखित मे माँगू।",
+    "This is for a written contract that ran to its end date. If you resigned early, the five-year wait may still apply.":
+        "ई ओहि लिखित अनुबंधक लेल अछि जे अपन अंतिम तारीख धरि चलल। अहाँ पहिनहि इस्तीफा देने होइ, तँ पाँच सालक शर्त तैयो लागि सकैत अछि।",
+    "The Code does not spell out how to count part of a year, so treat this as an estimate. The tax shown on this page is on the main result, not on this figure.":
+        "संहिता साफ नहि बतबैत अछि जे अधूरा साल कोना गनी, तेँ एकरा अनुमान मानू। एहि पन्ना पर देखाओल कर मुख्य नतीजा पर अछि, एहि आँकड़ा पर नहि।",
+    "Contract ended, death, still working, government job":
+        "अनुबंध समाप्त, मृत्यु, एखन नोकरीमे, सरकारी नोकरी",
+    "DA and total pay. Can raise your gratuity":
+        "DA आ कुल दरमाहा। एहिसँ अहाँक ग्रेच्युटी बढ़ि सकैत अछि",
+    "Salary, regime and age":
+        "दरमाहा, व्यवस्था आ उमेर",
+    "Less than one year is not settled. Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "एक सालसँ कमक बात तय नहि अछि। तय अवधि पूरा भेला पर धारा 53 पाँच सालक शर्त हटबैत अछि आ एक सालक कोनो न्यूनतम नहि बतबैत अछि। मुदा सरकारी प्रेस नोट कहैत अछि जे ग्रेच्युटी “एक सालक लगातार सेवाक बाद” शुरू होइत अछि। नियोक्ता मना क' सकैत छथि; हुनकासँ कारण लिखित मे माँगू।",
+})
+P += [
+    (r"^By exact time served: about (−?₹[\d,.]+)$",
+     "सेवाक ठीक-ठीक समयसँ: लगभग $1"),
+    (r"^The Code on Social Security, 2020 says gratuity for a fixed-term contract is paid “on pro rata basis”: in step with the time you worked\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "सामाजिक सुरक्षा संहिता, 2020 कहैत अछि जे तय अवधिक अनुबंधक ग्रेच्युटी “आनुपातिक आधार पर” देल जाइत अछि: जतेक समय अहाँ काज कयलहुँ, ओही हिसाबसँ। ठीक $1 गनला पर: $2 × 15 ÷ 26 × $3 साल = $4$5।"),
+    (r"^If the employee died, the Code on Social Security, 2020 says gratuity is paid “on pro rata basis”: in step with the time worked\. For disablement it does not say this\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "कर्मचारीक मृत्यु भेल हो, तँ सामाजिक सुरक्षा संहिता, 2020 कहैत अछि जे ग्रेच्युटी “आनुपातिक आधार पर” देल जाइत अछि: जतेक समय काज कयलनि, ओही हिसाबसँ। अपंगता लेल ओ एहन नहि कहैत अछि। ठीक $1 गनला पर: $2 × 15 ÷ 26 × $3 साल = $4$5।"),
+    (r"^, held to the (−?₹[\d,.]+) ceiling$",
+     ", जे $1 क अधिकतम सीमा धरि सीमित अछि"),
+    (r"^The main result on this page shows (−?₹[\d,.]+), because it counts whole years only\.$",
+     "एहि पन्नाक मुख्य नतीजा $1 देखबैत अछि, किएक तँ ओ मात्र पूरा साल गनैत अछि।"),
+]

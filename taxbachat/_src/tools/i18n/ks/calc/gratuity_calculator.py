@@ -178,3 +178,33 @@ P = [
     (r"^My gratuity works out at " + A + r", of which " + A + r" is tax-free\.$", "میٲنۍ گریچویٹی چھےٚ $1 بنان، یَتھ منٛزٕ $2 ٹیکس فری چھُ۔"),
     (r"^My gratuity paid while still in the job is " + A + r", all of it taxable\.$", "نوکری دوران مِلمٕژ میٲنۍ گریچویٹی چھےٚ $1، سٲری ٹیکس لایق۔"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "<b>Less than one year is not settled.</b> Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "<b>اَکہِ ؤرِیہِ کھوتہٕ کمچ کَتھ چھےٚنہٕ طَے۔</b> مقرر مُدت ختم گژھنس پؠٹھ چھُ سیکشن 53 پانٛژن ؤرِیَن ہُنٛد شرط ہٹاوان تہٕ اَکہِ ؤرِیُک کانٛہہ کم از کم حد چھُنہٕ ونان۔ مگر سرکٲرۍ پریس نوٹ چھِ ونان زِ گریچویٹی چھےٚ “اَکہِ ؤرِیہِ لگاتار سروسہِ پتہٕ” شروٗع گژھان۔ آجِر ہیٚکہِ اِنکار کٔرِتھ؛ تَس منٛگِو وَجہ لیٚکھِتھ۔",
+    "This is for a written contract that ran to its end date. If you resigned early, the five-year wait may still apply.":
+        "یہِ چھُ تَتھ لیٚکھِتھ کنٹریکٹس خٲطرٕ یُس پننہِ آخری تٲریخ تام چوٚل۔ اگر توٚہۍ برونٛہہ استعفیٰ دیُت، پانٛژن ؤرِیَن ہُنٛد شرط ہیٚکہِ تۆتہِ لٔگِتھ۔",
+    "The Code does not spell out how to count part of a year, so treat this as an estimate. The tax shown on this page is on the main result, not on this figure.":
+        "کوڈ چھُنہٕ صاف ونان زِ نامُکمَل ؤری کِتھہٕ پٲٹھۍ گنٛزراون، امہِ کِنۍ مٲنِو یہِ اَنٛدازٕ۔ یتھ صَفس پؠٹھ ہاونہٕ آمُت ٹیکس چھُ اصل نتیجس پؠٹھ، یتھ رقمس پؠٹھ نہٕ۔",
+    "Contract ended, death, still working, government job":
+        "کنٹریکٹ ختم، موت، وُنہِ کٲم کران، سرکٲرۍ نوکری",
+    "DA and total pay. Can raise your gratuity":
+        "DA تہٕ کُل تنخواہ۔ امہِ سٟتۍ ہیٚکہِ گریچویٹی ہُرِتھ",
+    "Salary, regime and age":
+        "تنخواہ، نظام تہٕ وٲنٛس",
+    "Less than one year is not settled. Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "اَکہِ ؤرِیہِ کھوتہٕ کمچ کَتھ چھےٚنہٕ طَے۔ مقرر مُدت ختم گژھنس پؠٹھ چھُ سیکشن 53 پانٛژن ؤرِیَن ہُنٛد شرط ہٹاوان تہٕ اَکہِ ؤرِیُک کانٛہہ کم از کم حد چھُنہٕ ونان۔ مگر سرکٲرۍ پریس نوٹ چھِ ونان زِ گریچویٹی چھےٚ “اَکہِ ؤرِیہِ لگاتار سروسہِ پتہٕ” شروٗع گژھان۔ آجِر ہیٚکہِ اِنکار کٔرِتھ؛ تَس منٛگِو وَجہ لیٚکھِتھ۔",
+})
+P += [
+    (r"^By exact time served: about (−?₹[\d,.]+)$",
+     "سروسہِ ہٕنٛدِ ٹھیک وقتہٕ مُطٲبِق: تقریبن $1"),
+    (r"^The Code on Social Security, 2020 says gratuity for a fixed-term contract is paid “on pro rata basis”: in step with the time you worked\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "کوڈ آن سوشل سیکیورٹی، 2020 چھُ ونان زِ مقرر مُدتٕکِس کنٹریکٹس چھےٚ گریچویٹی “تناسُبٕ کِس بُنیادس پؠٹھ” دِنہٕ یِوان: یوٗت وقت توٚہۍ کٲم کٔر، تمی ہِسابہٕ۔ ٹھیک $1 گنٛزرِتھ: $2 × 15 ÷ 26 × $3 ؤری = $4$5۔"),
+    (r"^If the employee died, the Code on Social Security, 2020 says gratuity is paid “on pro rata basis”: in step with the time worked\. For disablement it does not say this\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "اگر مُلٲزِم گُزرٮ۪و، کوڈ آن سوشل سیکیورٹی، 2020 چھُ ونان زِ گریچویٹی چھےٚ “تناسُبٕ کِس بُنیادس پؠٹھ” دِنہٕ یِوان: یوٗت وقت کٲم کٔر، تمی ہِسابہٕ۔ معذوری خٲطرٕ چھُنہٕ یہِ تِتھ ونان۔ ٹھیک $1 گنٛزرِتھ: $2 × 15 ÷ 26 × $3 ؤری = $4$5۔"),
+    (r"^, held to the (−?₹[\d,.]+) ceiling$",
+     "، یُس $1 کِس زیادٕ کھوتہٕ زیادٕ حدس تام محدوٗد چھُ"),
+    (r"^The main result on this page shows (−?₹[\d,.]+), because it counts whole years only\.$",
+     "یتھ صَفس پؠٹھ چھُ اصل نتیجہٕ $1 ہاوان، تِکیازِ سُہ چھُ صرف پوٗرٕ ؤری گنٛزران۔"),
+]

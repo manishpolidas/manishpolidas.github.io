@@ -4712,6 +4712,45 @@ Q("pan-correction-how", "filing", "How do I correct my name or date of birth on 
   kw="pan card correction change name date of birth address reprint lost duplicate", s=["efile"], ck="2026-12-28")
 # ---- END round 113 gst-lut-renewal-checker, efiling-login-recovery, pan-correction-guide
 
+# ---- BEGIN round 114 home-loan-balance-transfer-calculator, domestic-help-salary-planner, leave-carry-forward-checker (read 27 December 2026)
+Q("home-loan-transfer", "money", "Should I move my home loan to another bank?",
+  "Only if the interest you save is more than all the costs: processing, legal, valuation and stamp duty. Ask your present bank for a lower rate first. For a floating home loan in your own name, "
+  "RBI’s rules mostly bar a charge for closing it early.",
+  tl=["home-loan-balance-transfer-calculator", "loan-prepayment-charge-checker"], alt=["home loan balance transfer", "home loan transfer to another bank", "refinance home loan", "home loan takeover", "switch home loan bank"],
+  kw="home loan balance transfer move switch bank lower rate refinance break even", s=["rbi"], ck="2026-12-27")
+Q("domestic-help-pay", "money", "How do I work out my maid’s salary after leave?",
+  "Divide the monthly pay by 30 (or 26). Multiply by the unpaid days off and take that away. Take back an advance a little at a time, and keep a signed note or UPI record of each payment.",
+  tl=["domestic-help-salary-planner", "minimum-wage-checker"], alt=["maid salary calculator", "maid salary leave cut", "house help salary slip", "domestic help bonus", "bai ki salary"],
+  kw="maid cook driver nanny servant domestic help salary leave cut advance bonus slip", s=["indiacode"], ck="2026-12-27")
+Q("leave-carry-forward", "salary", "Can my company lapse my unused leave?",
+  "If the labour code covers you, not simply. Up to 30 days of earned leave carry forward, refused leave carries with no limit, and you can ask for cash at the end of the year. "
+  "It covers workers in places with 10 or more, not mainly managers.",
+  tl=["leave-carry-forward-checker", "leave-encashment-calculator"], alt=["can company lapse my leave", "leave carry forward rule", "earned leave lapse", "unused leave at year end", "company refused leave encashment"],
+  kw="leave lapse carry forward unused earned privilege year end encash company policy", s=["indiacode"], ck="2026-12-27")
+# ---- END round 114 home-loan-balance-transfer-calculator, domestic-help-salary-planner, leave-carry-forward-checker
+# ---- BEGIN round 115 labour-code-salary-impact, motor-insurance-renewal-check, gig-social-security-checker, vehicle-scrappage-benefit-checker (read 28 December 2026)
+Q("labour-code-take-home", "salary", "Will the new labour code cut my take-home salary?",
+  "It may, if your basic pay is less than half of your total pay. The part of your allowances above half then counts as wages, so PF and gratuity can go up. "
+  "If your PF is cut only on the ceiling, little may change. The page shows the figure for your pay.",
+  tl=["labour-code-salary-impact", "in-hand-salary-calculator"], alt=["new labour code take home salary", "50% basic pay rule", "labour code pf increase", "wage code salary structure", "naya labour code salary"],
+  kw="labour code wage 50 percent basic half take home fall pf gratuity ctc structure", s=["pib"], ck="2026-12-28")
+Q("motor-claim-or-bonus", "money", "Should I claim a small car repair or keep my no-claim bonus?",
+  "Compare two sums. One is what the insurer would pay after your own share. The other is the bonus you would lose until you win it back. Claim only if the first is bigger. "
+  "Ask your insurer how far the bonus drops.",
+  tl=["motor-insurance-renewal-check", "vehicle-total-cost-of-ownership"], alt=["car insurance renewal no claim bonus", "ncb calculator", "small car repair claim or not", "bike insurance renewal", "car insurance expired"],
+  kw="car bike motor insurance no claim bonus ncb repair renewal idv expired", s=["pib"], ck="2026-12-28")
+Q("gig-worker-register", "misc", "Can a delivery or cab-app worker register for social security?",
+  "Yes, from age 16, free, on e-Shram with Aadhaar and a mobile number. The official note leaves out people who pay income tax or have PF or ESI. "
+  "We found no notice that the new insurance or pension schemes have started.",
+  tl=["gig-social-security-checker", "gig-worker-earnings-calculator"], alt=["gig worker social security registration", "e-shram for delivery boy", "gig worker benefits", "platform worker registration", "cab driver e-shram"],
+  kw="gig platform worker eshram e-shram register social security benefits delivery cab rider", s=["pib", "indiacode"], ck="2026-12-28")
+Q("old-car-scrap-or-sell", "money", "Should I scrap my old car or sell it?",
+  "Add up the scrap centre’s offer, the road tax cut on a new vehicle and the registration fee you save. If a buyer pays more than that, sell. "
+  "The state decides the tax cut, so ask first. Only a registered centre gives the certificate you need.",
+  tl=["vehicle-scrappage-benefit-checker", "vehicle-total-cost-of-ownership"], alt=["old car scrappage benefit", "scrap or sell old car", "vehicle scrapping policy", "certificate of deposit vehicle", "purani gaadi scrap"],
+  kw="scrap scrapping scrappage old car bike vehicle certificate deposit road tax cut resale", s=["pib", "indiacode"], ck="2026-12-28")
+# ---- END round 115 labour-code-salary-impact, motor-insurance-renewal-check, gig-social-security-checker, vehicle-scrappage-benefit-checker
+
 def pages(ui):
     E = ui.E
     n_calc = len(_tools(ui))

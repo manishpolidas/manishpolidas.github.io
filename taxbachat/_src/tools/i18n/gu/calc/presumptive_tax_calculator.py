@@ -194,3 +194,9 @@ P = [
      "$1 માટે મારો માનેલો નફો $2 છે. મારો ઇન્કમ ટેક્સ: $4 વ્યવસ્થામાં $3."),
     (r"^My income tax: " + A + r" in the (new|old) regime\.$", "મારો ઇન્કમ ટેક્સ: $2 વ્યવસ્થામાં $1."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "A shop, trading, a workshop, a food stall or contract work: choose Business. Your own trucks or tempos: choose Vehicles.":
+        "દુકાન, વેપાર, વર્કશોપ, ખાણીપીણીની લારી કે કોન્ટ્રાક્ટનું કામ: ધંધો પસંદ કરો. તમારા પોતાના ટ્રક કે ટેમ્પો: વાહનો પસંદ કરો.",
+})

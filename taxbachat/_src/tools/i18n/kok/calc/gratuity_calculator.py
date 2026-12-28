@@ -179,3 +179,33 @@ P = [
     (r"^My gratuity works out at " + A + r", of which " + A + r" is tax-free\.$", "म्हजी ग्रॅच्युइटी $1 जाता, तातूंतली $2 करमुक्त."),
     (r"^My gratuity paid while still in the job is " + A + r", all of it taxable\.$", "नोकरी चालू आसतना मेळिल्ली म्हजी ग्रॅच्युइटी $1, सगळ्याचेर कर लागता."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "<b>Less than one year is not settled.</b> Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "<b>एका वर्सा परस उण्या काळाची गजाल थारूंक ना.</b> थारायिल्ली मुदत सोंपतकच कलम 53 पांच वर्सांची अट काडटा आनी एका वर्साची उण्यांत उणी मुदत सांगना. पूण सरकारी प्रेस नोट म्हणटात की ग्रॅच्युइटी “एका वर्साच्या अखंड सेवे उपरांत” सुरू जाता. मालक न्हयकारूं शकता; कारण बरोवन मागात.",
+    "This is for a written contract that ran to its end date. If you resigned early, the five-year wait may still apply.":
+        "हें निमण्या तारखे मेरेन चलिल्ल्या बरयल्ल्या करारा खातीर. तुमी आदींच राजीनामो दिला जाल्यार, पांच वर्सांची अट तरीय लागूं शकता.",
+    "The Code does not spell out how to count part of a year, so treat this as an estimate. The tax shown on this page is on the main result, not on this figure.":
+        "अपुरें वर्स कशें मेजप तें संहिता स्पश्ट सांगना, देखून हो अदमास मानात. ह्या पानार दाखयिल्लो कर मुखेल निकालाचेर आसा, ह्या आंकड्याचेर न्हय.",
+    "Contract ended, death, still working, government job":
+        "करार सोंपलो, मरण, अजून नोकरेंत, सरकारी नोकरी",
+    "DA and total pay. Can raise your gratuity":
+        "DA आनी एकूण पगार. हाका लागून ग्रॅच्युइटी वाडूंक शकता",
+    "Salary, regime and age":
+        "पगार, पद्दत आनी पिराय",
+    "Less than one year is not settled. Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "एका वर्सा परस उण्या काळाची गजाल थारूंक ना. थारायिल्ली मुदत सोंपतकच कलम 53 पांच वर्सांची अट काडटा आनी एका वर्साची उण्यांत उणी मुदत सांगना. पूण सरकारी प्रेस नोट म्हणटात की ग्रॅच्युइटी “एका वर्साच्या अखंड सेवे उपरांत” सुरू जाता. मालक न्हयकारूं शकता; कारण बरोवन मागात.",
+})
+P += [
+    (r"^By exact time served: about (−?₹[\d,.]+)$",
+     "सेवेच्या खऱ्या काळा प्रमाण: अदमासान $1"),
+    (r"^The Code on Social Security, 2020 says gratuity for a fixed-term contract is paid “on pro rata basis”: in step with the time you worked\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "सामाजीक सुरक्षा संहिता, 2020 सांगता की थारायिल्ल्या मुदतीच्या कराराची ग्रॅच्युइटी “प्रमाणशीर आदाराचेर” दितात: तुमी जितलो काळ काम केलें त्या प्रमाणांत. बरोबर $1 मेजल्यार: $2 × 15 ÷ 26 × $3 वर्सां = $4$5."),
+    (r"^If the employee died, the Code on Social Security, 2020 says gratuity is paid “on pro rata basis”: in step with the time worked\. For disablement it does not say this\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "कर्मचाऱ्याक मरण आयलां जाल्यार, सामाजीक सुरक्षा संहिता, 2020 सांगता की ग्रॅच्युइटी “प्रमाणशीर आदाराचेर” दितात: जितलो काळ काम केलें त्या प्रमाणांत. अपंगत्वा खातीर ती अशें सांगना. बरोबर $1 मेजल्यार: $2 × 15 ÷ 26 × $3 वर्सां = $4$5."),
+    (r"^, held to the (−?₹[\d,.]+) ceiling$",
+     ", जी $1 च्या चडांत चड मर्यादे मेरेन मर्यादित आसा"),
+    (r"^The main result on this page shows (−?₹[\d,.]+), because it counts whole years only\.$",
+     "ह्या पानाचो मुखेल निकाल $1 दाखयता, कारण तो फकत पुराय वर्सां मेजता."),
+]

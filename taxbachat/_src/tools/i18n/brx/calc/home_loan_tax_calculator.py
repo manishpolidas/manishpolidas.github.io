@@ -167,3 +167,13 @@ P = [
      "धार लाग्राबो जानाय आरो गावनि रांजों होनाय लोगो गिरि फ्रोमबोआ गावनि रिटार्नआव गावनि बाहागो बियो, गावनि $1 आरो $2 नि सिमाजों।"),
     (r"^My home loan saves me " + A + r" in tax this year\.$", "आंनि न धारआ बे बोसोराव आंनि $1 खाजना खमायो।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA, EPF, 80C; गुबुन आय आरो बैसोबो",
+    "Joint loan, or a loan for repairs":
+        "लोगोसे लानाय दाहार, एबा फाहामनायनि थाखाय दाहार",
+    "Can lower what you can claim":
+        "नोंथाङा दाबि खालामनो हानाया बेनिफ्राय खम जानो हायो",
+})

@@ -222,6 +222,7 @@ P = [
     (r"^Up to " + A + r" \(a parent is 60 or older\)$", "$1 तक (माता-पिता में कोई 60 या ज़्यादा के हैं)"),
     (r"^Up to " + A + r"; " + A + r" if a parent is 60 or older$", "$1 तक; माता-पिता में कोई 60 या ज़्यादा के हों तो $2"),
     (r"^Up to (\d+%) of basic pay and DA: " + A + r"$", "मूल वेतन और DA के $1 तक: $2"),
+    (r"^((?:Section 80C limit|Extra|Up to) .+?)\. (Put it in .+|Contribute through .+|Pay .+|ELSS locks .+|Locked until .+|Cash payments .+|Keep the insurer’s .+)$", "$1। $2"),
     (r"^(.+?\.) (Put it in monthly from April, or by 28 March at the latest\.|Contribute through your NPS account before 31 March and keep the receipt\.|"
      r"Pay the premium by bank transfer or card before 31 March\.|Pay in your own name by bank transfer before 31 March\.|"
      r"Ask payroll to carve it out of your CTC; it works from the month they start it\.|ELSS locks .+|Locked until 60 .+|Cash payments do not count .+|Keep the insurer’s receipt .+|Needs your employer .+)$", "$1 $2"),

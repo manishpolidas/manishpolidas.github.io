@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 528,
+ "count": 535,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3534,6 +3534,33 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "leave-carry-forward-checker",
+   "name": "Leave carry forward checker",
+   "group": "salary",
+   "blurb": "Company says unused leave will lapse? See how many days carry forward, which you can ask to be paid for, and what to write.",
+   "url": "https://manishpolidas.github.io/taxbachat/leave-carry-forward-checker/",
+   "keywords": [
+    "can company lapse my leave",
+    "leave carry forward",
+    "earned leave carry forward rule",
+    "unused leave lapse",
+    "leave encashment every year",
+    "privilege leave lapse",
+    "leave policy new labour code",
+    "30 days leave carry forward",
+    "leave refused by company",
+    "chhutti lapse"
+   ],
+   "example": {
+    "bal": "38",
+    "place": "ten",
+    "job": "w",
+    "cap": "10",
+    "pay": "1000"
+   },
+   "empty": "Enter your unused earned leave in days."
+  },
+  {
    "slug": "minor-disabled-or-talent-income-checker",
    "name": "Minor’s talent or disability income checker",
    "group": "family",
@@ -3562,6 +3589,31 @@
     "p2reg": "new"
    },
    "empty": "Enter the child’s income to see whose return it goes in."
+  },
+  {
+   "slug": "labour-code-salary-impact",
+   "name": "Labour code salary check",
+   "group": "salary",
+   "blurb": "Is your basic pay less than half of your total pay? See what the labour code’s 50% rule can do to your PF, gratuity and monthly take-home.",
+   "url": "https://manishpolidas.github.io/taxbachat/labour-code-salary-impact/",
+   "keywords": [
+    "new labour code take home salary",
+    "labour code salary calculator",
+    "50% basic pay rule",
+    "new wage code salary",
+    "labour code pf impact",
+    "basic pay half of ctc",
+    "take home salary reduce labour code",
+    "wage definition 50 percent",
+    "new labour law salary structure",
+    "naya labour code salary"
+   ],
+   "example": {
+    "ctc": "1200000",
+    "basic": "360000",
+    "pf": "full"
+   },
+   "empty": "Enter your fixed CTC and basic pay for a year."
   },
   {
    "slug": "relocation-allowance-calculator",
@@ -10619,6 +10671,35 @@
    "empty": "Enter the amount, the rate and the tenure to see the maturity and the tax."
   },
   {
+   "slug": "gig-social-security-checker",
+   "name": "Gig worker social security check",
+   "group": "business",
+   "blurb": "Deliver, drive or work through an app? See if you can register for social security, what papers you need, and which benefits are not ready yet.",
+   "url": "https://manishpolidas.github.io/taxbachat/gig-social-security-checker/",
+   "keywords": [
+    "gig worker social security registration",
+    "e-shram for delivery boy",
+    "gig worker benefits",
+    "platform worker registration",
+    "eshram card gig worker",
+    "gig worker labour code",
+    "delivery partner insurance government",
+    "cab driver e-shram",
+    "aggregator contribution gig workers",
+    "karnataka gig worker act",
+    "gig worker yojana"
+   ],
+   "example": {
+    "work": "app",
+    "myage": "28",
+    "tax": "no",
+    "mem": "no",
+    "reg": "no",
+    "st": "oth"
+   },
+   "empty": "Enter your age."
+  },
+  {
    "slug": "efiling-login-recovery",
    "name": "Income tax login help",
    "group": "filing",
@@ -13867,6 +13948,34 @@
    "empty": "Choose the tests that apply to you."
   },
   {
+   "slug": "home-loan-balance-transfer-calculator",
+   "name": "Home loan balance transfer calculator",
+   "group": "money",
+   "blurb": "Another bank offers a lower home loan rate? See what you save after all fees, from which month, and what to say to your present lender.",
+   "url": "https://manishpolidas.github.io/taxbachat/home-loan-balance-transfer-calculator/",
+   "keywords": [
+    "home loan balance transfer",
+    "home loan transfer to another bank",
+    "home loan switch",
+    "housing loan takeover",
+    "refinance home loan",
+    "bt home loan",
+    "balance transfer break even",
+    "home loan repricing",
+    "reduce home loan interest rate",
+    "home loan dusre bank me transfer"
+   ],
+   "example": {
+    "bal": "4000000",
+    "yrs": "15",
+    "r0": "9",
+    "r1": "8.25",
+    "cost": "25000",
+    "ty": "flo"
+   },
+   "empty": "Enter what you owe, the years left and both rates."
+  },
+  {
    "slug": "inoperative-account-reactivation",
    "name": "Inactive bank account: how to restart it",
    "group": "money",
@@ -16029,6 +16138,37 @@
    "empty": "Enter the age of the person covered."
   },
   {
+   "slug": "domestic-help-salary-planner",
+   "name": "Domestic help salary planner",
+   "group": "money",
+   "blurb": "Pay a maid, cook, driver or carer? Work out this month’s pay after leave and advance, copy a pay slip, and see the cost for a year.",
+   "url": "https://manishpolidas.github.io/taxbachat/domestic-help-salary-planner/",
+   "keywords": [
+    "maid salary calculator",
+    "maid salary leave and bonus",
+    "domestic help salary",
+    "house help salary slip",
+    "cook salary",
+    "driver salary",
+    "nanny salary",
+    "servant salary leave cut",
+    "maid advance recovery",
+    "maid bonus diwali",
+    "kaamwali salary",
+    "bai ki salary"
+   ],
+   "example": {
+    "pay": "9000",
+    "leave": "4",
+    "free": "2",
+    "adv": "6000",
+    "rec": "1000",
+    "bonus": "9000",
+    "basis": "30"
+   },
+   "empty": "Enter the monthly pay."
+  },
+  {
    "slug": "ews-obc-creamy-layer-checker",
    "name": "EWS and OBC creamy layer checker",
    "group": "family",
@@ -16189,6 +16329,35 @@
    "empty": "Choose at least one kind of money you think is there."
   },
   {
+   "slug": "motor-insurance-renewal-check",
+   "name": "Motor insurance renewal check",
+   "group": "money",
+   "blurb": "Renewing car or bike insurance? See what your no-claim bonus is worth, if a small repair is worth claiming, and what to question in the quote.",
+   "url": "https://manishpolidas.github.io/taxbachat/motor-insurance-renewal-check/",
+   "keywords": [
+    "car insurance renewal no claim bonus",
+    "ncb calculator",
+    "should i claim car insurance",
+    "no claim bonus loss",
+    "small repair claim or not",
+    "bike insurance renewal",
+    "idv meaning",
+    "zero depreciation worth it",
+    "car insurance expired",
+    "two wheeler insurance renewal",
+    "gaadi insurance renewal"
+   ],
+   "example": {
+    "od": "10000",
+    "ncb": "50",
+    "after": "0",
+    "bill": "9000",
+    "own": "2000",
+    "yrs": "3"
+   },
+   "empty": "Enter the own-damage premium and your bonus."
+  },
+  {
    "slug": "physical-share-transfer-window",
    "name": "Old paper shares: transfer window",
    "group": "family",
@@ -16251,6 +16420,37 @@
     "purpose": "inv"
    },
    "empty": "Enter the shares you sold, your dividends or money you sent abroad."
+  },
+  {
+   "slug": "vehicle-scrappage-benefit-checker",
+   "name": "Vehicle scrappage benefit check",
+   "group": "money",
+   "blurb": "Old car, bike or truck? Compare the scrap offer and the road tax cut on a new vehicle with what a buyer would pay you.",
+   "url": "https://manishpolidas.github.io/taxbachat/vehicle-scrappage-benefit-checker/",
+   "keywords": [
+    "old car scrappage benefit",
+    "vehicle scrapping policy",
+    "scrap value of car",
+    "certificate of deposit vehicle",
+    "road tax rebate scrapping",
+    "15 year old car scrap",
+    "scrap or sell old car",
+    "rvsf near me",
+    "vehicle scrap certificate",
+    "purani gaadi scrap",
+    "bike scrap value"
+   ],
+   "example": {
+    "kind": "nt",
+    "vyrs": "16",
+    "scrap": "25000",
+    "sell": "40000",
+    "buy": "yes",
+    "tax": "90000",
+    "conc": "25",
+    "fee": "600"
+   },
+   "empty": "Enter the scrap centre’s offer."
   },
   {
    "slug": "employer-pf-nps-excess-calculator",

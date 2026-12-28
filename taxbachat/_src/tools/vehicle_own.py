@@ -371,7 +371,9 @@ def _tco(ui):
                  "fuel": "100", "fuelup": "3", "maint": "15000", "maintup": "5", "tyre": "24000", "life": "40000", "park": "2000"},
         css=CSS,
         who=["salaried", "biz"],
-        next=[("fastag-annual-pass-calculator", "Pay highway tolls? See if the FASTag annual pass saves money", "en")],  # round-92
+        next=[("fastag-annual-pass-calculator", "Pay highway tolls? See if the FASTag annual pass saves money", "en"),  # round-92
+              ("motor-insurance-renewal-check", "Insurance due? Claim, or keep the bonus", "en"),  # round-115
+              ("vehicle-scrappage-benefit-checker", "Old vehicle? Scrap it or sell it", "en")],
         related=["depreciation-and-the-180-day-rule", "gst-input-tax-credit", "car-from-your-employer",
                  "electric-vehicle-loan-interest-80eeb"],
         assume="Total cost is the fall in value plus interest and fee plus running costs. Depreciation rates, tax rates, "

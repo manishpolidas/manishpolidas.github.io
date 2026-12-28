@@ -22,3 +22,13 @@ PAGE = dict(
         "کرایہ نامہ (rent agreement) اور کرائے کی رسیدیں یا بینک ریکارڈ سنبھال کر رکھیں۔"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Compare the old and new regime":
+        "پرانے اور نئے نظام کا موازنہ کریں",
+    "Needs your gross salary":
+        "آپ کی کل تنخواہ چاہیے",
+    "DA, rent that changed or part of the year, and who your landlord is, for a proof list":
+        "DA، بدلا ہوا یا سال کے کچھ حصے کا کرایہ، اور مکان مالک کون ہے، ثبوتوں کی فہرست کے لیے",
+})

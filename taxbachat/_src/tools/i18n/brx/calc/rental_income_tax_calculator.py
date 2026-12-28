@@ -156,3 +156,29 @@ P = [
     (r"^My income from a let-out house this year is " + A + r" after the 30% deduction and interest\.$",
      "30% नि डिडाकसन आरो सुदनि उनाव बे बोसोराव भारानि ननिफ्राय आंनि आय $1।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.":
+        "गोबाव रिटार्न फाइल खालामनायनि थाखायल' ननि लोकसाना बातिल जाया (धारा 121 आव बेनि मुंख' गैया)। नाथाय गोबाव फाइल खालामग्रा दरमाहा मोनग्रानिआव गोदान बेबस्थाव खाजना गोनांगोन, जेराव बे बिलाइआ लोकसाना सिगांथिं थाङा होनना गनायो।",
+    "<b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "<b>सिगांनि लोकसाना बबेनिफ्राय फैदों नाय।</b> नोंथाङा गावनो थानाय ननि दाहारनि सुदनिफ्राय जानाय लोकसानखौ गोदान बेबस्थाव खमायनो हाया (धारा 202(2)(b))। नोंथांनि लोकसाना बेबादि जाब्ला, गोदान बेबस्थानि खाजनाया बेयाव दिन्थिनायनिख्रुइ बांसिन जागोन।",
+    "Empty months, co-owners or unpaid rent":
+        "लांदां दान, लोगो मालिक एबा मोनि भारा",
+    "Also a rent below the market":
+        "हाथाइनिख्रुइ खम भाराबो",
+    "Earlier interest or loss":
+        "सिगांनि सुद एबा लोकसान",
+    "Before it was finished":
+        "न आबुं जानायनि सिगांनि",
+    "Matters above ₹50,000 a month":
+        "दानाव ₹50,000 निख्रुइ बांसिन जाब्ला गोनांथि",
+    "Check where the earlier loss came from. The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "सिगांनि लोकसाना बबेनिफ्राय फैदों नाय। नोंथाङा गावनो थानाय ननि दाहारनि सुदनिफ्राय जानाय लोकसानखौ गोदान बेबस्थाव खमायनो हाया (धारा 202(2)(b))। नोंथांनि लोकसाना बेबादि जाब्ला, गोदान बेबस्थानि खाजनाया बेयाव दिन्थिनायनिख्रुइ बांसिन जागोन।",
+})
+P += [
+    (r"^<b>Another reading\.</b> Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the (<a [^>]+>)vacancy and unpaid rent checker</a> shows both\.$",
+     "<b>गुबुन मोनसे बेखेवनाय।</b> भाराया “बेबादि लांदां थानायनि थाखाय” खम जायोब्ला धारा 21(2) आ बे रिलिफखौ होयो। लांदां दान गैयाब्लाबो नोंथांनि भाराया $1 निख्रुइ खम जागोनमोन, बेनिखायनो अफिसारा लांदां थानाया जाहोन नङा होनना बुंनो हायो आरो $2 खौ बोसोरनि बेसेन होनना लानो हायो। बे बिलाइआ नोंथांनि मोननाय भाराखौ लायो; $3लांदां थानाय आरो मोनि भारानि नायबिजिरनाया</a> मोननैबो दिन्थियो।"),
+    (r"^(−?₹[\d,.]+)nother reading\. Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the vacancy and unpaid rent checker shows both\.$",
+     "गुबुन मोनसे बेखेवनाय। भाराया “बेबादि लांदां थानायनि थाखाय” खम जायोब्ला धारा 21(2) आ बे रिलिफखौ होयो। लांदां दान गैयाब्लाबो नोंथांनि भाराया $1 निख्रुइ खम जागोनमोन, बेनिखायनो अफिसारा लांदां थानाया जाहोन नङा होनना बुंनो हायो आरो $2 खौ बोसोरनि बेसेन होनना लानो हायो। बे बिलाइआ नोंथांनि मोननाय भाराखौ लायो; लांदां थानाय आरो मोनि भारानि नायबिजिरनाया मोननैबो दिन्थियो।"),
+]

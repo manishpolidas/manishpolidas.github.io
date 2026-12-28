@@ -22,3 +22,13 @@ PAGE = dict(
         "താഴെയുള്ള കണക്കിൽ ഓരോ ഘട്ടവും കാണാം, നിങ്ങളുടെ Form 16-മായി ഒത്തുനോക്കാൻ."])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "About this much TDS a month, if your employer spreads it over 12 months":
+        "തൊഴിലുടമ 12 മാസമായി വീതിച്ചാൽ, മാസം ഏകദേശം ഇത്ര TDS",
+    "About this much TDS a month, if your employer spreads it over 12 months and you have told them you want the old regime":
+        "തൊഴിലുടമ 12 മാസമായി വീതിച്ചാൽ, മാസം ഏകദേശം ഇത്ര TDS (പഴയ രീതി വേണമെന്ന് നിങ്ങൾ അവരെ അറിയിച്ചിട്ടുമുണ്ട്)",
+    "Open if you are 60 or older, a non-resident, or want another year":
+        "നിങ്ങൾക്ക് 60 വയസ്സോ കൂടുതലോ ആണെങ്കിൽ, നിങ്ങൾ നോൺ-റസിഡന്റ് ആണെങ്കിൽ, അല്ലെങ്കിൽ മറ്റൊരു വർഷം വേണമെങ്കിൽ തുറക്കുക",
+})

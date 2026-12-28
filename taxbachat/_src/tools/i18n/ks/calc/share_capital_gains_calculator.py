@@ -122,7 +122,7 @@ E = {
         "سلیب، خاص شرحہٕ، رِبیٹ، سرچارج تہٕ سیس، سلیب کیلکولیٹرُک سُے انجن کٔرِتھ حساب",
     "Less tax without them": "یِمن بغٲر ٹیکس کم کٔرِتھ", "Your other income, and any other gains you entered": "تُہٕنٛز باقی آمدنی، تہٕ باقی کانٛہہ گین یِم توٚہۍ درج کٔرۍ",
     "STT (securities transaction tax) is not deducted from the gain. Short-term gains need STT on the sale; long-term gains on listed shares need it on the purchase as well, with exceptions the government has notified. Rates are for sales from 23 July 2024.":
-        "STT (securities transaction tax) چھُنہٕ گینس منٛزٕ کم گژھان۔ شارٹ ٹرم گینن خٲطرٕ چھُ کِنِتھ پؠٹھ STT ضروری؛ لِسٹڈ شیئرن ہٕنٛدٮ۪ن لانٛگ ٹرم گینن خٲطرٕ ہیٚنہٕ وِزِ تہِ، سرکارن نوٹیفائی کٔرمٕتٮ۪ن استثنا سان۔ شرحہٕ چھِ 23 جوٗلایی 2024 پؠٹھٕ کِنِتھ خٲطرٕ۔",
+        "STT (سیکیورٹیز ٹرانزیکشن ٹیکس) چھُنہٕ گینس منٛزٕ کم گژھان۔ شارٹ ٹرم گینن خٲطرٕ چھُ کِنِتھ پؠٹھ STT ضروری؛ لِسٹڈ شیئرن ہٕنٛدٮ۪ن لانٛگ ٹرم گینن خٲطرٕ ہیٚنہٕ وِزِ تہِ، سرکارن نوٹیفائی کٔرمٕتٮ۪ن استثنا سان۔ شرحہٕ چھِ 23 جوٗلایی 2024 پؠٹھٕ کِنِتھ خٲطرٕ۔",
     "Bought": "ہیوٚتمُت", "Sold": "کوٚنمُت",
 }
 
@@ -174,3 +174,15 @@ P = [
     (r"^The first " + A + r" a year \(section 198 of the Income-tax Act, 2025; 112A before\)$", "ؤرِیس گۄڈنیُک $1 (انکم ٹیکس ایکٹ، 2025 ہُنٛد سیکشن 198؛ برونٛہہ 112A)"),
     (r"^Tax on my share sales for (\d{4}-\d{2}): " + A + r" on gains of " + A + r"\.$", "$1 خٲطرٕ میٲنۍ شیئر کِنِتھ پؠٹھ ٹیکس: $3 گینن پؠٹھ $2۔"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Taken as listed":
+        "لِسٹڈ ماننہٕ آمُت",
+    "Regime and residence":
+        "نظام تہٕ رِہٲیِش",
+    "New, resident":
+        "نۆو، رہائشی",
+    "Inherited, a gift?":
+        "وِراثتس منٛز مِلیوٚومُت، یا تحفہٕ؟",
+})

@@ -29,3 +29,9 @@ E = {}
 W = {}
 
 P = []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
+        "ᱵᱚᱫᱚᱞᱚᱜ ᱫᱚᱨᱢᱟᱦᱟ, ᱢᱩᱞ ᱫᱚᱨᱢᱟᱦᱟ, PF, ᱵᱷᱟᱲᱟ ᱥᱮ ᱢᱟᱨᱮ ᱨᱤᱡᱤᱢ᱾ ᱱᱚᱣᱟ ᱠᱷᱚᱱ ᱡᱟᱦᱟᱱ ᱞᱟᱜᱟᱜ ᱠᱷᱟᱱ ᱡᱷᱤᱡ ᱢᱮ",
+})

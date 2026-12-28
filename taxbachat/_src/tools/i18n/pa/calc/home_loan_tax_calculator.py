@@ -167,3 +167,13 @@ P = [
      "ਹਰ ਸਹਿ-ਮਾਲਕ ਜੋ ਕਰਜ਼ਦਾਰ ਵੀ ਹੈ ਅਤੇ ਆਪਣੇ ਪੈਸੇ ਨਾਲ ਭਰਦਾ ਹੈ, ਆਪਣੀ ਰਿਟਰਨ ਵਿੱਚ ਆਪਣਾ ਹਿੱਸਾ ਮੰਗਦਾ ਹੈ, ਆਪਣੀਆਂ $1 ਅਤੇ $2 ਦੀਆਂ ਹੱਦਾਂ ਨਾਲ।"),
     (r"^My home loan saves me " + A + r" in tax this year\.$", "ਮੇਰਾ ਹੋਮ ਲੋਨ ਇਸ ਸਾਲ ਮੇਰਾ $1 ਟੈਕਸ ਬਚਾਉਂਦਾ ਹੈ।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA, EPF, 80C; ਹੋਰ ਆਮਦਨ ਅਤੇ ਉਮਰ ਵੀ",
+    "Joint loan, or a loan for repairs":
+        "ਸਾਂਝਾ ਕਰਜ਼ਾ, ਜਾਂ ਮੁਰੰਮਤ ਲਈ ਕਰਜ਼ਾ",
+    "Can lower what you can claim":
+        "ਤੁਸੀਂ ਜਿੰਨਾ ਕਲੇਮ ਕਰ ਸਕਦੇ ਹੋ, ਉਹ ਇਸ ਨਾਲ ਘਟ ਸਕਦਾ ਹੈ",
+})

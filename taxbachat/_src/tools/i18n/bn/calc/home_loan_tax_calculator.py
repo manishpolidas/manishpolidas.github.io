@@ -167,3 +167,13 @@ P = [
      "প্রত্যেক সহ-মালিক যিনি ঋণগ্রহীতাও আর নিজের টাকায় শোধ করেন, নিজের রিটার্নে নিজের ভাগ দাবি করেন, নিজের $1 আর $2 সীমাসহ।"),
     (r"^My home loan saves me " + A + r" in tax this year\.$", "আমার গৃহঋণ এ বছর আমার $1 কর বাঁচায়।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA, EPF, 80C; অন্য আয় আর বয়সও",
+    "Joint loan, or a loan for repairs":
+        "যৌথ ঋণ, বা মেরামতের ঋণ",
+    "Can lower what you can claim":
+        "আপনি যতটা দাবি করতে পারেন তা কমতে পারে",
+})

@@ -22,3 +22,9 @@ PAGE = dict(
         "अन्तिम कुरा तपाईंको तलब पर्ची (payslip) कै हो: रोजगारदाताले केही महिनामा बढी TDS काट्न सक्छन्।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
+        "परिवर्तनशील तलब, मूल तलब, PF, भाडा वा पुरानो व्यवस्था। यीमध्ये कुनै लागू भए खोल्नुहोस्",
+})

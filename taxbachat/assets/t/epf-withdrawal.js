@@ -75,7 +75,7 @@
       if (!pan) notes.push("Link your PAN to your UAN before you claim, or TDS is cut at " + pc(NP) + " instead of " + pc(RATE) + ".");
       notes.push("See the " + a("form-15g-15h-checker", "Form 121 checker") + ", the " + a("tds-rate-finder", "TDS rate finder") + ", the " + a("full-and-final-settlement-calculator", "full and final settlement calculator") + " and the " + a("epf-calculator", "EPF calculator") + ".");
 
-      if (v.tot > 0 && Math.round(v.tot) !== Math.round(total)) sub += " " + en("<b>The passbook split adds up to " + M(total) + " and is used here, not the one total of " + M(v.tot) + ".</b>");
+      if (v.tot > 0 && Math.round(v.tot) !== Math.round(total)) sub += " " + "<b>The passbook split adds up to " + M(total) + " and is used here, not the one total of " + M(v.tot) + ".</b>";
 
       var tbl = { head: ["Part", "Amount", "Taxable"],
         rows: [["Your own contributions", ee, eePart], ["Employer's contributions", er, free ? 0 : er],

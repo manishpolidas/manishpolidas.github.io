@@ -32,11 +32,6 @@ def _if(cond, inner):
     return f'<div class="allow-if" data-if="{cond}">{inner}</div>'
 
 
-def _en(text):   # round-105
-    """New words, in English on every language page."""
-    return f'<span lang="en-IN">{text}</span>'
-
-
 def _wide(inner):
     return f'<div class="allow-w">{inner}</div>'
 
@@ -65,13 +60,13 @@ def _hra(ui):
         + _if("how=year", ui.fs("Your rent", fld("rent", "Rent you pay a year", "For the months you rented", "3,60,000", p="rent") + _wide(city)))
         # round-99 G8: basic, HRA, rent and city first. The rest is unchanged in name and default; tools.js opens a fold when a
         # link, saved inputs or the profile fill any of it, and allow-hra.js opens the first when 80GG needs the salary.
-        + ui.opt('<span lang="en-IN">Compare the old and new regime</span>',
+        + ui.opt('Compare the old and new regime',
                  fld("salary", "Gross salary a year", "To compare the two regimes; blank to skip", "15,00,000", p="salary")
                  + ui.opt("Other income and old-regime deductions",
                           fld("ded", "Other deductions in the old regime", "80C, 80D, NPS (now sections 123 to 126), home-loan interest and the like")
                           + fld("other", "Other income a year", "Interest and other income taxed at slab rates")
                           + fld("age", "Your age on 31 March 2027", "", "30", p="age")),
-                 '<span lang="en-IN">Needs your gross salary</span>')
+                 'Needs your gross salary')
         + ui.opt("More detail",
                  fld("da", "Dearness allowance a year", "Only DA your terms of employment count as salary, usually the DA that counts for retirement; blank if none")
                  + _wide(seg("how", "Your rent this year", [("year", "Same all year"), ("rows", "It changed, or I moved")]))
@@ -82,7 +77,7 @@ def _hra(ui):
                                                  [("", "Choose to see your proof list"), ("none", "Not related to me"), ("parent", "My mother or father"),
                                                   ("spouse", "My husband or wife"), ("other", "Another relative")],
                                                  "Optional. Lists what to give your employer") + "</div>",
-                 '<span lang="en-IN">DA, rent that changed or part of the year, and who your landlord is, for a proof list</span>')
+                 'DA, rent that changed or part of the year, and who your landlord is, for a proof list')
     )
     example = ui.table(["", "Amount"], [
         ["Basic pay (no DA)", "₹6,00,000"], ["HRA", "₹3,00,000"], ["Rent, ₹30,000 a month", "₹3,60,000"],
@@ -300,13 +295,13 @@ def _home(ui):
                  + fld("dedx", "Other deductions: 80D, NPS and the like (now sections 124 to 154)")
                  + fld("other", "Other income a year", "Interest and the like")
                  + fld("age", "Your age on 31 March 2027", "", "35", p="age"),
-                 _en("HRA, EPF, 80C; also other income and age"))
+                 "HRA, EPF, 80C; also other income and age")
         + '<p class="small" id="hl-tip" lang="en-IN" hidden></p>'
-        + ui.opt(_en("Joint loan, or a loan for repairs"),
+        + ui.opt("Joint loan, or a loan for repairs",
                  fld("share", "Your share of the loan and home, %", "For a joint loan with a co-owner; blank for 100%",
                      "100", dec=True)
                  + _wide(seg("purpose", "The loan was to", [("buy", "Buy or build"), ("fix", "Repair or renovate")])),
-                 _en("Can lower what you can claim"))
+                 "Can lower what you can claim")
         + ui.opt("Bought under construction, first-home deductions, stamp duty",
                  sel("pos", "When you got possession", years, "Or when building was completed", pick="done")
                  + fld("pre", "Interest paid before that year, in total", "Before possession; it comes off in five parts")

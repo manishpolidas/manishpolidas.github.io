@@ -194,3 +194,9 @@ P = [
      "$1 కి నా అంచనా లాభం $2. నా ఆదాయపు పన్ను: $4 విధానంలో $3."),
     (r"^My income tax: " + A + r" in the (new|old) regime\.$", "నా ఆదాయపు పన్ను: $2 విధానంలో $1."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "A shop, trading, a workshop, a food stall or contract work: choose Business. Your own trucks or tempos: choose Vehicles.":
+        "దుకాణం, వర్తకం, వర్క్‌షాప్, తినుబండారాల బండి లేదా కాంట్రాక్ట్ పని: వ్యాపారం ఎంచుకోండి. మీ సొంత ట్రక్కులు లేదా టెంపోలు: వాహనాలు ఎంచుకోండి.",
+})

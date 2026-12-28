@@ -156,3 +156,29 @@ P = [
     (r"^My income from a let-out house this year is " + A + r" after the 30% deduction and interest\.$",
      "30% कर्तनस्य व्याजस्य च अनन्तरम् अस्मिन् वर्षे भाटकगृहात् मम आयः $1।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.":
+        "केवलं विलम्बेन विवरणपत्रपूरणात् गृहहानिः न निरस्यते (धारायां 121 तस्याः उल्लेखः नास्ति)। किन्तु विलम्बेन पूरयतः वेतनभोगिनः करः नूतनव्यवस्थायां भवति, यत्र एतत् पृष्ठं हानिम् अग्रे न गच्छन्तीं मन्यते।",
+    "<b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "<b>पूर्वहानिः कुतः आगता इति पश्यतु।</b> यस्मिन् गृहे भवान् स्वयं वसति, तस्य ऋणस्य व्याजात् जाता हानिः नूतनव्यवस्थायां न न्यूनीभवति (धारा 202(2)(b))। भवतः हानिः तादृशी चेत्, नूतनव्यवस्थायाः करः अत्र दर्शितात् अधिकः भविष्यति।",
+    "Empty months, co-owners or unpaid rent":
+        "रिक्तमासाः, सहस्वामिनः, अप्राप्तं भाटकं वा",
+    "Also a rent below the market":
+        "विपणितः न्यूनं भाटकम् अपि",
+    "Earlier interest or loss":
+        "पूर्वव्याजः हानिः वा",
+    "Before it was finished":
+        "गृहपूर्णतायाः पूर्वम्",
+    "Matters above ₹50,000 a month":
+        "मासे ₹50,000 इत्यस्मात् अधिकं चेत् महत्त्वपूर्णम्",
+    "Check where the earlier loss came from. The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "पूर्वहानिः कुतः आगता इति पश्यतु। यस्मिन् गृहे भवान् स्वयं वसति, तस्य ऋणस्य व्याजात् जाता हानिः नूतनव्यवस्थायां न न्यूनीभवति (धारा 202(2)(b))। भवतः हानिः तादृशी चेत्, नूतनव्यवस्थायाः करः अत्र दर्शितात् अधिकः भविष्यति।",
+})
+P += [
+    (r"^<b>Another reading\.</b> Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the (<a [^>]+>)vacancy and unpaid rent checker</a> shows both\.$",
+     "<b>अन्या व्याख्या।</b> यदा भाटकं “तादृशरिक्ततायाः कारणात्” न्यूनं भवति तदा धारा 21(2) एतां राहतिं ददाति। रिक्तमासान् विना अपि भवतः भाटकं $1 इत्यस्मात् न्यूनम् अभविष्यत्, अतः अधिकारी वक्तुं शक्नोति यत् रिक्तता कारणं नास्ति, $2 इति च वार्षिकमूल्यं मन्तुं शक्नोति। एतत् पृष्ठं भवता प्राप्तं भाटकं गृह्णाति; $3रिक्तगृहस्य अप्राप्तभाटकस्य च परीक्षणम्</a> उभयं दर्शयति।"),
+    (r"^(−?₹[\d,.]+)nother reading\. Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the vacancy and unpaid rent checker shows both\.$",
+     "अन्या व्याख्या। यदा भाटकं “तादृशरिक्ततायाः कारणात्” न्यूनं भवति तदा धारा 21(2) एतां राहतिं ददाति। रिक्तमासान् विना अपि भवतः भाटकं $1 इत्यस्मात् न्यूनम् अभविष्यत्, अतः अधिकारी वक्तुं शक्नोति यत् रिक्तता कारणं नास्ति, $2 इति च वार्षिकमूल्यं मन्तुं शक्नोति। एतत् पृष्ठं भवता प्राप्तं भाटकं गृह्णाति; रिक्तगृहस्य अप्राप्तभाटकस्य च परीक्षणम् उभयं दर्शयति।"),
+]

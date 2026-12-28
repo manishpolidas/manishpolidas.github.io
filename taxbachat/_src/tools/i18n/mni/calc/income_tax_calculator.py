@@ -22,3 +22,13 @@ PAGE = dict(
         "ꯃꯈꯀꯤ ꯍꯤꯁꯥꯕꯇ ꯈꯣꯡꯊꯝ ꯈꯨꯗꯤꯡꯃꯛ ꯎꯠꯂꯤ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯅꯍꯥꯛꯀꯤ Form 16ꯒ ꯆꯡꯗꯝꯅꯕ ꯌꯥꯏ꯫"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "About this much TDS a month, if your employer spreads it over 12 months":
+        "ꯑꯦꯝꯄ꯭ꯂꯣꯏꯌꯔꯅ ꯊꯥ 12ꯗ ꯌꯦꯟꯊꯣꯛꯂꯕꯗꯤ, ꯊꯥ ꯈꯨꯗꯤꯡꯒꯤ ꯆꯥꯎꯔꯥꯛꯅ ꯑꯁꯨꯛ TDS",
+    "About this much TDS a month, if your employer spreads it over 12 months and you have told them you want the old regime":
+        "ꯑꯦꯝꯄ꯭ꯂꯣꯏꯌꯔꯅ ꯊꯥ 12ꯗ ꯌꯦꯟꯊꯣꯛꯂꯕꯗꯤ, ꯊꯥ ꯈꯨꯗꯤꯡꯒꯤ ꯆꯥꯎꯔꯥꯛꯅ ꯑꯁꯨꯛ TDS (ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯅ ꯑꯔꯤꯕ ꯔꯦꯖꯤꯝ ꯄꯥꯝꯃꯤ ꯍꯥꯏꯅ ꯃꯈꯣꯏꯗ ꯈꯪꯍꯟꯈ꯭ꯔꯦ)",
+    "Open if you are 60 or older, a non-resident, or want another year":
+        "ꯅꯍꯥꯛ ꯆꯍꯤ 60 ꯅꯠꯇ꯭ꯔꯒ ꯍꯦꯟꯅ ꯑꯣꯏꯔꯕꯗꯤ, ꯅꯣꯟ-ꯔꯦꯁꯤꯗꯦꯟꯠ ꯑꯣꯏꯔꯕꯗꯤ, ꯅꯠꯇ꯭ꯔꯒ ꯑꯇꯣꯞꯄ ꯆꯍꯤ ꯃꯊꯧ ꯇꯥꯔꯕꯗꯤ ꯍꯥꯡꯗꯣꯛꯎ",
+})

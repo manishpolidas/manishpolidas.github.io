@@ -187,3 +187,15 @@ P = [
     (r"^The first " + A + r" a year \(section 198 of the Income-tax Act, 2025; 112A before\)$", "वर्षाचे पहिले $1 (आयकर कायदा, 2025 चे कलम 198; आधी 112A)"),
     (r"^Tax on my share sales for (\d{4}-\d{2}): " + A + r" on gains of " + A + r"\.$", "$1 मध्ये माझ्या शेअर विक्रीवर कर: $3 च्या नफ्यावर $2."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Taken as listed":
+        "लिस्टेड धरले आहे",
+    "Regime and residence":
+        "करप्रणाली आणि निवास",
+    "New, resident":
+        "नवीन, निवासी",
+    "Inherited, a gift?":
+        "वारशाने मिळाले, की भेट?",
+})

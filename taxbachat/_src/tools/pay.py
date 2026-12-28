@@ -171,7 +171,7 @@ def tools(ui):
               + chk("woman", "I am a woman", "Maharashtra charges women nothing up to ₹25,000 a month")
               + fld("other80c", "Other 80C savings a year", "PPF, ELSS, life cover. Your own PF already counts. Old regime only. 80C is now section 123")
               + fld("dedOther", "Other old-regime deductions a year", "80D health insurance, home-loan interest, NPS 80CCD(1B); now sections 126, 22 and 124"),
-              '<span lang="en-IN">Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply</span>')
+              'Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply')
         # ---- BEGIN round-87: one short month (English on every language page; static/t/pay-inhand.js shortMonth)
         + '<div lang="en-IN">' + opt(
             "This month: unpaid leave, or you just joined",

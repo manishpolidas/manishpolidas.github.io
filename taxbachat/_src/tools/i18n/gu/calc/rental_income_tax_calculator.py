@@ -156,3 +156,29 @@ P = [
     (r"^My income from a let-out house this year is " + A + r" after the 30% deduction and interest\.$",
      "30%ની કપાત અને વ્યાજ પછી આ વર્ષે ભાડે આપેલા મકાનમાંથી મારી આવક $1 છે."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.":
+        "ફક્ત મોડું રિટર્ન ભરવાથી મકાનનું નુકસાન રદ થતું નથી (કલમ 121માં એનો ઉલ્લેખ નથી). પણ મોડું ભરનાર પગારદાર પર નવી વ્યવસ્થામાં ટેક્સ લાગે છે, જ્યાં આ પેજ નુકસાનને આગળ ન જતું ગણે છે.",
+    "<b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "<b>પહેલાંનું નુકસાન ક્યાંથી આવ્યું તે તપાસો.</b> તમે પોતે રહો છો તે ઘરની લોનના વ્યાજથી થયેલું નુકસાન નવી વ્યવસ્થામાં બાદ મળતું નથી (કલમ 202(2)(b)). તમારું નુકસાન એવું હોય, તો નવી વ્યવસ્થાનો ટેક્સ અહીં બતાવ્યા કરતાં વધારે આવશે.",
+    "Empty months, co-owners or unpaid rent":
+        "ખાલી મહિના, સહ-માલિક કે ન મળેલું ભાડું",
+    "Also a rent below the market":
+        "બજારથી ઓછું ભાડું પણ",
+    "Earlier interest or loss":
+        "પહેલાંનું વ્યાજ કે નુકસાન",
+    "Before it was finished":
+        "ઘર પૂરું થયા પહેલાંનું",
+    "Matters above ₹50,000 a month":
+        "મહિને ₹50,000થી વધુ હોય તો મહત્ત્વનું",
+    "Check where the earlier loss came from. The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "પહેલાંનું નુકસાન ક્યાંથી આવ્યું તે તપાસો. તમે પોતે રહો છો તે ઘરની લોનના વ્યાજથી થયેલું નુકસાન નવી વ્યવસ્થામાં બાદ મળતું નથી (કલમ 202(2)(b)). તમારું નુકસાન એવું હોય, તો નવી વ્યવસ્થાનો ટેક્સ અહીં બતાવ્યા કરતાં વધારે આવશે.",
+})
+P += [
+    (r"^<b>Another reading\.</b> Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the (<a [^>]+>)vacancy and unpaid rent checker</a> shows both\.$",
+     "<b>બીજું અર્થઘટન.</b> કલમ 21(2) આ રાહત ત્યારે આપે છે જ્યારે ભાડું “આવી રીતે ખાલી રહેવાને કારણે” ઓછું હોય. ખાલી મહિના વગર પણ તમારું ભાડું $1થી ઓછું હોત, એટલે અધિકારી કહી શકે કે ખાલી રહેવું કારણ નથી, અને $2ને વાર્ષિક મૂલ્ય ગણી શકે. આ પેજ તમને મળેલું ભાડું લે છે; $3ખાલી રહેવા અને ન મળેલા ભાડાની તપાસ</a> બંને બતાવે છે."),
+    (r"^(−?₹[\d,.]+)nother reading\. Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the vacancy and unpaid rent checker shows both\.$",
+     "બીજું અર્થઘટન. કલમ 21(2) આ રાહત ત્યારે આપે છે જ્યારે ભાડું “આવી રીતે ખાલી રહેવાને કારણે” ઓછું હોય. ખાલી મહિના વગર પણ તમારું ભાડું $1થી ઓછું હોત, એટલે અધિકારી કહી શકે કે ખાલી રહેવું કારણ નથી, અને $2ને વાર્ષિક મૂલ્ય ગણી શકે. આ પેજ તમને મળેલું ભાડું લે છે; ખાલી રહેવા અને ન મળેલા ભાડાની તપાસ બંને બતાવે છે."),
+]

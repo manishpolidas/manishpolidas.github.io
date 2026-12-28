@@ -167,3 +167,13 @@ P = [
      "प्रत्येकः सहस्वामी यः ऋणी अपि स्वधनेन ददाति च, स्वविवरणपत्रे स्वभागं याचते, स्वकीयाभ्यां $1 $2 च सीमाभ्यां सह।"),
     (r"^My home loan saves me " + A + r" in tax this year\.$", "मम गृहऋणम् अस्मिन् वर्षे मम $1 करं रक्षति।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA, EPF, 80C; अन्यायः वयः च अपि",
+    "Joint loan, or a loan for repairs":
+        "संयुक्तऋणम्, संस्कारार्थम् ऋणं वा",
+    "Can lower what you can claim":
+        "यावत् भवान् न्यूनीकर्तुं शक्नोति तत् अनेन न्यूनं भवितुं शक्नोति",
+})

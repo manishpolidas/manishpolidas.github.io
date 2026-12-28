@@ -58,7 +58,8 @@ def tools(ui):
               ("overtime-and-per-day-salary-calculator", "Work out overtime or a leave cut", "en"),
               ("minimum-wage-checker", "Check if you are paid below the minimum wage", "en"),  # round-87 minimum-wage-checker
               ("household-budget-planner", "Plan where the bonus goes", "en"),
-              ("salary-not-paid-on-time", "Salary itself is late? What to do", "en")],
+              ("salary-not-paid-on-time", "Salary itself is late? What to do", "en"),
+              ("labour-code-salary-impact", "Will the 50% wage rule change your take-home?", "en")],  # round-115
         assume="Wages for the year are your monthly wages × 12, cut for the days you did not work. The least bonus is one-twelfth (8.33%) of "
                "that and the most is 20%. Whether your employer’s profits call for more than the least can’t be worked out here.",
         small="Information, not advice. The wage limits are the ones you type. State governments fix them for most private firms, so they can differ.",

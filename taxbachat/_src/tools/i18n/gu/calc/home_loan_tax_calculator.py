@@ -167,3 +167,13 @@ P = [
      "દરેક સહ-માલિક જે ઉધાર લેનાર પણ છે અને પોતાના પૈસાથી ભરે છે, પોતાના રિટર્નમાં પોતાનો હિસ્સો માગે છે, પોતાની $1 અને $2ની મર્યાદા સાથે."),
     (r"^My home loan saves me " + A + r" in tax this year\.$", "મારી હોમ લોન આ વર્ષે મારો $1 ટેક્સ બચાવે છે."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA, EPF, 80C; બીજી આવક અને ઉંમર પણ",
+    "Joint loan, or a loan for repairs":
+        "સંયુક્ત લોન, કે સમારકામ માટેની લોન",
+    "Can lower what you can claim":
+        "તમે જેટલું બાદ માગી શકો તે આનાથી ઘટી શકે",
+})

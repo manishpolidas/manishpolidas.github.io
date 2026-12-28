@@ -204,3 +204,33 @@ P = [
     ('^My gratuity paid while still in the job is (−?₹[\\d,.]+), all of it taxable\\.$',
      'ᱠᱟᱹᱢᱤ ᱵᱷᱤᱛᱨᱤ ᱧᱟᱢᱟᱠᱟᱱ ᱤᱧᱟᱜ ᱜᱨᱮᱪᱩᱭᱤᱴᱤ $1, ᱡᱚᱛᱚ ᱨᱮ ᱴᱮᱠᱥ ᱞᱟᱜᱟᱣ ᱚᱜᱼᱟ᱾'),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "<b>Less than one year is not settled.</b> Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "<b>ᱢᱤᱛ ᱥᱮᱨᱢᱟ ᱠᱷᱚᱱ ᱠᱟᱹᱢ ᱨᱮᱭᱟᱜ ᱠᱟᱛᱷᱟ ᱵᱟᱝ ᱴᱷᱤᱠ ᱟᱠᱟᱱᱟ᱾</b> ᱴᱷᱤᱠ ᱚᱠᱛᱮ ᱪᱟᱵᱟ ᱨᱮ ᱥᱮᱠᱥᱚᱱ 53 ᱢᱚᱬᱮ ᱥᱮᱨᱢᱟ ᱨᱮᱭᱟᱜ ᱥᱚᱨᱛ ᱮ ᱚᱪᱚᱜᱟ ᱟᱨ ᱢᱤᱛ ᱥᱮᱨᱢᱟ ᱨᱮᱭᱟᱜ ᱡᱟᱦᱟᱱ ᱠᱟᱹᱢ ᱥᱮ ᱠᱟᱹᱢ ᱥᱤᱢᱟᱹ ᱵᱟᱭ ᱢᱮᱱᱟ᱾ ᱢᱮᱱᱠᱷᱟᱱ ᱥᱚᱨᱠᱟᱨ ᱨᱮᱭᱟᱜ ᱯᱨᱮᱥ ᱱᱳᱴ ᱢᱮᱱ ᱮᱟ ᱡᱮ ᱜᱨᱮᱪᱩᱭᱤᱴᱤ “ᱢᱤᱛ ᱥᱮᱨᱢᱟ ᱞᱟᱜᱟᱛᱟᱨ ᱠᱟᱹᱢᱤ ᱛᱟᱭᱚᱢ” ᱮᱛᱚᱦᱚᱵᱚᱜᱼᱟ᱾ ᱢᱟᱞᱤᱠ ᱵᱟᱭ ᱮᱢ ᱫᱟᱨᱮᱟᱜᱼᱟ; ᱠᱟᱨᱚᱱ ᱚᱞ ᱛᱮ ᱠᱷᱚᱡ ᱢᱮ᱾",
+    "This is for a written contract that ran to its end date. If you resigned early, the five-year wait may still apply.":
+        "ᱱᱚᱣᱟ ᱫᱳ ᱢᱩᱪᱟᱹᱫ ᱢᱟᱹᱦᱤᱛ ᱦᱟᱵᱤᱪ ᱪᱟᱞᱟᱣᱟᱠᱟᱱ ᱚᱞ ᱠᱚᱱᱴᱨᱟᱠᱴ ᱞᱟᱹᱜᱤᱫ ᱠᱟᱱᱟ᱾ ᱟᱢ ᱞᱟᱦᱟ ᱨᱮ ᱠᱟᱹᱢᱤ ᱮᱢ ᱵᱟᱜᱤᱟᱠᱟᱫ ᱠᱷᱟᱱ, ᱢᱚᱬᱮ ᱥᱮᱨᱢᱟ ᱨᱮᱭᱟᱜ ᱥᱚᱨᱛ ᱦᱚ ᱞᱟᱜᱟᱜ ᱫᱟᱨᱮᱟᱜᱼᱟ᱾",
+    "The Code does not spell out how to count part of a year, so treat this as an estimate. The tax shown on this page is on the main result, not on this figure.":
+        "ᱵᱟᱝ ᱯᱩᱨᱟ ᱥᱮᱨᱢᱟ ᱪᱮᱫ ᱞᱮᱠᱟ ᱞᱮᱠᱷᱟ ᱦᱩᱭᱩᱜᱼᱟ Code ᱯᱷᱟᱨᱪᱟ ᱛᱮ ᱵᱟᱭ ᱢᱮᱱᱟ, ᱚᱱᱟ ᱞᱟᱹᱜᱤᱫ ᱱᱚᱣᱟ ᱟᱱᱫᱟᱡ ᱞᱮᱠᱟ ᱦᱟᱛᱟᱣ ᱢᱮ᱾ ᱱᱚᱣᱟ ᱥᱟᱦᱴᱟ ᱨᱮ ᱫᱮᱠᱷᱟᱣ ᱴᱮᱠᱥ ᱢᱩᱞ ᱯᱷᱚᱞ ᱨᱮ ᱠᱟᱱᱟ, ᱱᱚᱣᱟ ᱮᱞ ᱨᱮ ᱵᱟᱝ᱾",
+    "Contract ended, death, still working, government job":
+        "ᱠᱚᱱᱴᱨᱟᱠᱴ ᱪᱟᱵᱟ, ᱜᱩᱡᱩᱜ, ᱱᱤᱛᱚᱜ ᱦᱚ ᱠᱟᱹᱢᱤ ᱠᱟᱱᱟ, ᱥᱚᱨᱠᱟᱨᱤ ᱠᱟᱹᱢᱤ",
+    "DA and total pay. Can raise your gratuity":
+        "DA ᱟᱨ ᱡᱚᱛᱚ ᱫᱚᱨᱢᱟᱦᱟ᱾ ᱱᱚᱣᱟ ᱛᱮ ᱜᱨᱮᱪᱩᱭᱤᱴᱤ ᱵᱟᱹᱲᱛᱤ ᱫᱟᱨᱮᱟᱜᱼᱟ",
+    "Salary, regime and age":
+        "ᱫᱚᱨᱢᱟᱦᱟ, ᱨᱤᱡᱤᱢ ᱟᱨ ᱩᱢᱮᱨ",
+    "Less than one year is not settled. Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "ᱢᱤᱛ ᱥᱮᱨᱢᱟ ᱠᱷᱚᱱ ᱠᱟᱹᱢ ᱨᱮᱭᱟᱜ ᱠᱟᱛᱷᱟ ᱵᱟᱝ ᱴᱷᱤᱠ ᱟᱠᱟᱱᱟ᱾ ᱴᱷᱤᱠ ᱚᱠᱛᱮ ᱪᱟᱵᱟ ᱨᱮ ᱥᱮᱠᱥᱚᱱ 53 ᱢᱚᱬᱮ ᱥᱮᱨᱢᱟ ᱨᱮᱭᱟᱜ ᱥᱚᱨᱛ ᱮ ᱚᱪᱚᱜᱟ ᱟᱨ ᱢᱤᱛ ᱥᱮᱨᱢᱟ ᱨᱮᱭᱟᱜ ᱡᱟᱦᱟᱱ ᱠᱟᱹᱢ ᱥᱮ ᱠᱟᱹᱢ ᱥᱤᱢᱟᱹ ᱵᱟᱭ ᱢᱮᱱᱟ᱾ ᱢᱮᱱᱠᱷᱟᱱ ᱥᱚᱨᱠᱟᱨ ᱨᱮᱭᱟᱜ ᱯᱨᱮᱥ ᱱᱳᱴ ᱢᱮᱱ ᱮᱟ ᱡᱮ ᱜᱨᱮᱪᱩᱭᱤᱴᱤ “ᱢᱤᱛ ᱥᱮᱨᱢᱟ ᱞᱟᱜᱟᱛᱟᱨ ᱠᱟᱹᱢᱤ ᱛᱟᱭᱚᱢ” ᱮᱛᱚᱦᱚᱵᱚᱜᱼᱟ᱾ ᱢᱟᱞᱤᱠ ᱵᱟᱭ ᱮᱢ ᱫᱟᱨᱮᱟᱜᱼᱟ; ᱠᱟᱨᱚᱱ ᱚᱞ ᱛᱮ ᱠᱷᱚᱡ ᱢᱮ᱾",
+})
+P += [
+    (r"^By exact time served: about (−?₹[\d,.]+)$",
+     "ᱠᱟᱹᱢᱤ ᱨᱮᱭᱟᱜ ᱴᱷᱤᱠ ᱚᱠᱛᱮ ᱞᱮᱠᱟᱛᱮ: ᱱᱚᱸᱠᱟᱱ ᱜᱟᱱ $1"),
+    (r"^The Code on Social Security, 2020 says gratuity for a fixed-term contract is paid “on pro rata basis”: in step with the time you worked\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "Code ᱳᱱ Social Security, 2020 ᱢᱮᱱ ᱮᱟ ᱡᱮ ᱴᱷᱤᱠ ᱚᱠᱛᱮ ᱠᱟᱹᱢᱤ ᱠᱚᱱᱴᱨᱟᱠᱴ ᱨᱮᱭᱟᱜ ᱜᱨᱮᱪᱩᱭᱤᱴᱤ “ᱚᱠᱛᱮ ᱞᱮᱠᱷᱟ ᱛᱮ” ᱮᱢᱚᱜᱼᱟ: ᱟᱢ ᱛᱤᱱᱟᱹᱜ ᱚᱠᱛᱮ ᱮᱢ ᱠᱟᱹᱢᱤ ᱠᱮᱫᱟ ᱚᱱᱟ ᱞᱮᱠᱟᱛᱮ᱾ ᱴᱷᱤᱠ $1 ᱞᱮᱠᱷᱟ ᱠᱷᱟᱱ: $2 × 15 ÷ 26 × $3 ᱥᱮᱨᱢᱟ = $4$5᱾"),
+    (r"^If the employee died, the Code on Social Security, 2020 says gratuity is paid “on pro rata basis”: in step with the time worked\. For disablement it does not say this\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "ᱠᱟᱹᱢᱤ ᱦᱚᱲ ᱜᱩᱡ ᱠᱷᱟᱱ, Code ᱳᱱ Social Security, 2020 ᱢᱮᱱ ᱮᱟ ᱡᱮ ᱜᱨᱮᱪᱩᱭᱤᱴᱤ “ᱚᱠᱛᱮ ᱞᱮᱠᱷᱟ ᱛᱮ” ᱮᱢᱚᱜᱼᱟ: ᱛᱤᱱᱟᱹᱜ ᱚᱠᱛᱮ ᱠᱟᱹᱢᱤ ᱦᱩᱭ ᱮᱱᱟ ᱚᱱᱟ ᱞᱮᱠᱟᱛᱮ᱾ ᱵᱟᱝ ᱫᱟᱲᱮᱭᱟᱱ (disablement) ᱞᱟᱹᱜᱤᱫ ᱱᱚᱣᱟ ᱵᱟᱭ ᱢᱮᱱᱟ᱾ ᱴᱷᱤᱠ $1 ᱞᱮᱠᱷᱟ ᱠᱷᱟᱱ: $2 × 15 ÷ 26 × $3 ᱥᱮᱨᱢᱟ = $4$5᱾"),
+    (r"^, held to the (−?₹[\d,.]+) ceiling$",
+     ", $1 ᱨᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ ᱥᱤᱢᱟᱹ ᱨᱮ ᱫᱚᱦᱚᱟᱠᱟᱱ"),
+    (r"^The main result on this page shows (−?₹[\d,.]+), because it counts whole years only\.$",
+     "ᱱᱚᱣᱟ ᱥᱟᱦᱴᱟ ᱨᱮᱭᱟᱜ ᱢᱩᱞ ᱯᱷᱚᱞ $1 ᱮ ᱫᱮᱠᱷᱟᱣᱟ, ᱪᱮᱫᱟᱜ ᱥᱮ ᱱᱚᱣᱟ ᱠᱷᱟᱹᱞᱤ ᱯᱩᱨᱟ ᱥᱮᱨᱢᱟ ᱮ ᱞᱮᱠᱷᱟᱭᱟ᱾"),
+]

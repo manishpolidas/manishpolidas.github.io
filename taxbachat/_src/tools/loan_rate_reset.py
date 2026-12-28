@@ -99,6 +99,7 @@ def tools(ui):
         empty="Enter what you owe, the old rate, the new rate and the EMIs left.",
         out_title="EMI or months?",
         next=[("home-loan-prepayment-calculator", "See what paying part of the loan early saves"),
+              ("home-loan-balance-transfer-calculator", "Lower rate at another bank? See if moving saves", "en"),  # round-114
               ("loan-prepayment-charge-checker", "Moving the loan or paying early? Check the charge", "en"),
               ("bank-complaint-escalation", "Lender not solving your complaint? Your next step", "en"),
               ("household-budget-planner", "Fit the new EMI in your household budget"),

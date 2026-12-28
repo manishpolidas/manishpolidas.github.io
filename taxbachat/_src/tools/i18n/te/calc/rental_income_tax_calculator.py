@@ -156,3 +156,29 @@ P = [
     (r"^My income from a let-out house this year is " + A + r" after the 30% deduction and interest\.$",
      "30% మినహాయింపు, వడ్డీ తర్వాత ఈ సంవత్సరం అద్దె ఇంటి నుంచి నా ఆదాయం $1."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.":
+        "ఆలస్యంగా ఫైల్ చేసినంత మాత్రాన ఇంటి నష్టం రద్దు కాదు (సెక్షన్ 121 దాన్ని పేర్కొనలేదు). కానీ ఆలస్యంగా ఫైల్ చేసే జీతగాళ్లకు కొత్త విధానంలో పన్ను వేస్తారు; అక్కడ నష్టం ముందుకు వెళ్లదని ఈ పేజీ భావిస్తుంది.",
+    "<b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "<b>మునుపటి నష్టం ఎక్కడి నుంచి వచ్చిందో చూడండి.</b> మీరు ఉంటున్న ఇంటి రుణ వడ్డీ వల్ల వచ్చిన నష్టాన్ని కొత్త విధానం అనుమతించదు (సెక్షన్ 202(2)(b)). మీది అలాంటిదైతే, కొత్త విధానం పన్ను ఇక్కడ చూపిన దానికంటే ఎక్కువ ఉంటుంది.",
+    "Empty months, co-owners or unpaid rent":
+        "ఖాళీ నెలలు, సహ యజమానులు లేదా రాని అద్దె",
+    "Also a rent below the market":
+        "మార్కెట్ కంటే తక్కువ అద్దె కూడా",
+    "Earlier interest or loss":
+        "మునుపటి వడ్డీ లేదా నష్టం",
+    "Before it was finished":
+        "ఇల్లు పూర్తవక ముందుది",
+    "Matters above ₹50,000 a month":
+        "నెలకు ₹50,000 దాటితే ముఖ్యం",
+    "Check where the earlier loss came from. The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "మునుపటి నష్టం ఎక్కడి నుంచి వచ్చిందో చూడండి. మీరు ఉంటున్న ఇంటి రుణ వడ్డీ వల్ల వచ్చిన నష్టాన్ని కొత్త విధానం అనుమతించదు (సెక్షన్ 202(2)(b)). మీది అలాంటిదైతే, కొత్త విధానం పన్ను ఇక్కడ చూపిన దానికంటే ఎక్కువ ఉంటుంది.",
+})
+P += [
+    (r"^<b>Another reading\.</b> Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the (<a [^>]+>)vacancy and unpaid rent checker</a> shows both\.$",
+     "<b>మరో వివరణ.</b> అద్దె “అలా ఖాళీగా ఉండటం వల్ల” తగ్గినప్పుడు సెక్షన్ 21(2) ఈ ఉపశమనం ఇస్తుంది. ఖాళీ నెలలు లేకపోయినా మీ అద్దె $1 కంటే తక్కువే ఉండేది, కాబట్టి ఖాళీగా ఉండటం కారణం కాదని అధికారి చెప్పి $2 ను వార్షిక విలువగా తీసుకోవచ్చు. ఈ పేజీ మీకు వచ్చిన అద్దెను వాడుతుంది; $3ఖాళీ ఇల్లు, రాని అద్దె చెకర్</a> రెండూ చూపిస్తుంది."),
+    (r"^(−?₹[\d,.]+)nother reading\. Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the vacancy and unpaid rent checker shows both\.$",
+     "మరో వివరణ. అద్దె “అలా ఖాళీగా ఉండటం వల్ల” తగ్గినప్పుడు సెక్షన్ 21(2) ఈ ఉపశమనం ఇస్తుంది. ఖాళీ నెలలు లేకపోయినా మీ అద్దె $1 కంటే తక్కువే ఉండేది, కాబట్టి ఖాళీగా ఉండటం కారణం కాదని అధికారి చెప్పి $2 ను వార్షిక విలువగా తీసుకోవచ్చు. ఈ పేజీ మీకు వచ్చిన అద్దెను వాడుతుంది; ఖాళీ ఇల్లు, రాని అద్దె చెకర్ రెండూ చూపిస్తుంది."),
+]

@@ -22,3 +22,13 @@ PAGE = dict(
         "ꯚꯥꯔꯥꯒꯤ ꯑꯦꯒꯔꯤꯃꯦꯟ ꯑꯃꯁꯨꯡ ꯚꯥꯔꯥꯒꯤ ꯔꯤꯁꯤꯠ ꯅꯠꯇ꯭ꯔꯒ ꯕ꯭ꯌꯥꯟꯛꯀꯤ ꯔꯦꯀꯣꯔꯗ ꯊꯝꯕꯤꯌꯨ꯫"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Compare the old and new regime":
+        "ꯑꯔꯤꯕ ꯑꯃꯁꯨꯡ ꯑꯅꯧꯕ ꯔꯦꯖꯤꯝ ꯆꯥꯡꯗꯝꯅꯕꯤꯌꯨ",
+    "Needs your gross salary":
+        "ꯅꯍꯥꯛꯀꯤ ꯑꯄꯨꯟꯕ ꯁꯦꯂꯥꯔꯤ ꯃꯊꯧ ꯇꯥꯏ",
+    "DA, rent that changed or part of the year, and who your landlord is, for a proof list":
+        "DA, ꯍꯣꯡꯈꯤꯕ ꯅꯠꯇ꯭ꯔꯒ ꯆꯍꯤꯒꯤ ꯁꯔꯨꯛ ꯈꯔꯒꯤ ꯚꯥꯔꯥ, ꯑꯃꯁꯨꯡ ꯌꯨꯝꯒꯤ ꯃꯄꯨ ꯀꯅꯥꯅꯣ, ꯄ꯭ꯔꯨꯐ ꯂꯤꯁ꯭ꯇꯀꯤꯗꯃꯛ",
+})

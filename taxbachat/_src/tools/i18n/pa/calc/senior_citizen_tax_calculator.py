@@ -133,3 +133,11 @@ P = [
      "$1 ਸਾਲ ਦੀ ਉਮਰ ਵਿੱਚ ਤੁਸੀਂ $2 ਵਾਲੇ ਸਮੂਹ ਵਿੱਚ ਹੋ: ਪੁਰਾਣੀ ਪ੍ਰਣਾਲੀ ਵਿੱਚ ਆਮਦਨ ਦੇ ਪਹਿਲੇ $3 ਸਿਰਫ਼ ਨਿਵਾਸੀਆਂ ਲਈ ਟੈਕਸ-ਮੁਕਤ ਹਨ, ਇਸ ਲਈ ਗ਼ੈਰ-ਨਿਵਾਸੀਆਂ 'ਤੇ ਟੈਕਸ ₹2.5 ਲੱਖ ਤੋਂ ਉੱਪਰ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ।"),
     (r"^My tax as a senior citizen for (\d{4}-\d{2}): " + A + r" in the (new|old) regime\.$", "ਸੀਨੀਅਰ ਨਾਗਰਿਕ ਵਜੋਂ $1 ਲਈ ਮੇਰਾ ਟੈਕਸ: $3 ਪ੍ਰਣਾਲੀ ਵਿੱਚ $2।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "SCSS, annuity or rent":
+        "SCSS, ਐਨੂਇਟੀ ਜਾਂ ਕਿਰਾਇਆ",
+    "Open if you have any other income":
+        "ਕੋਈ ਹੋਰ ਆਮਦਨ ਹੋਵੇ ਤਾਂ ਖੋਲ੍ਹੋ",
+})

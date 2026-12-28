@@ -29,3 +29,13 @@ E = {}
 W = {}
 
 P = []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Compare the old and new regime":
+        "ᱢᱟᱨᱮ ᱟᱨ ᱱᱟᱣᱟ ᱨᱤᱡᱤᱢ ᱛᱩᱞᱟᱹᱣ ᱢᱮ",
+    "Needs your gross salary":
+        "ᱟᱢᱟᱜ ᱡᱚᱛᱚ ᱫᱚᱨᱢᱟᱦᱟ ᱡᱚᱨᱩᱨᱤ",
+    "DA, rent that changed or part of the year, and who your landlord is, for a proof list":
+        "DA, ᱵᱚᱫᱚᱞᱟᱠᱟᱱ ᱥᱮ ᱥᱮᱨᱢᱟ ᱨᱮᱭᱟᱜ ᱛᱷᱚᱲᱟ ᱦᱤᱥ ᱨᱮᱭᱟᱜ ᱵᱷᱟᱲᱟ, ᱟᱨ ᱚᱲᱟᱜ ᱢᱟᱞᱤᱠ ᱚᱠᱚᱭ ᱠᱟᱱᱟ, ᱥᱟᱵᱩᱫ ᱛᱟᱞᱤᱠᱟ ᱞᱟᱹᱜᱤᱫ",
+})

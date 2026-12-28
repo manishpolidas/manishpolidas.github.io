@@ -109,7 +109,7 @@ def tools(ui):
                       + fld("other", "Other old-regime deductions you already have", "HRA exemption, employer NPS, education loan interest", "0")
                       + seg("regime", "Regime you plan to use", [("new", "New"), ("old", "Old")], p="regime", small="The page compares both anyway")
                       + fld("age", "Your age on 31 March 2027", "60 or more lifts your 80D (now section 126) limit to ₹50,000", "30", p="age"),
-                      '<span lang="en-IN">HRA, home loan, health premium, NPS, age. Any of these can change the answer</span>') + "</div>"),
+                      'HRA, home loan, health premium, NPS, age. Any of these can change the answer') + "</div>"),
         script="t/qw-march.js", scripts=["t/qw-common.js", "t/jan-path.js"],
         next=[("paid-by-31-march-checker", "Paying near 31 March? See if it counts", "en"),
               ("tds-rest-of-year-calculator", "TDS on your January to March payslips"),

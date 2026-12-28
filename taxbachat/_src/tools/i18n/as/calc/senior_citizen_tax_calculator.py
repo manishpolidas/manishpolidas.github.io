@@ -123,3 +123,11 @@ P = [
      "$1 বছৰ বয়সত আপুনি $2 ৰ গোটত: পুৰণি ব্যৱস্থাত আয়ৰ প্ৰথম $3 কেৱল নিবাসীৰ বাবে কৰমুক্ত, সেয়েহে অনিবাসীৰ ক্ষেত্ৰত ₹2.5 লাখৰ ওপৰত কৰ আৰম্ভ হয়।"),
     (r"^My tax as a senior citizen for (\d{4}-\d{2}): " + A + r" in the (new|old) regime\.$", "জ্যেষ্ঠ নাগৰিক হিচাপে $1 ৰ বাবে মোৰ কৰ: $3 ব্যৱস্থাত $2।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "SCSS, annuity or rent":
+        "SCSS, এনুইটি বা ভাড়া",
+    "Open if you have any other income":
+        "অন্য কোনো আয় থাকিলে খোলক",
+})

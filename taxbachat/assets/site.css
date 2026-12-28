@@ -1104,6 +1104,15 @@ details.tgrp+details.tgrp{border-block-start-width:0}
 @media(max-width:640px){.hstart{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.tgrp::details-content{content-visibility:visible;height:auto}.tgrp>.sec:after{display:none}:root .hubp details.tgrp[open]>.sec{position:static}}
 /* ---- END ledger P3 ---- */
+/* ---- BEGIN narrow-form fixes: a box beside its label squeezed the label to nothing in narrow columns ---- */
+:is(.adv-cols,.td-two,.lb-yrs) .fld:not(.ck){grid-template-columns:minmax(0,1fr);gap:6px}
+:is(.adv-cols,.td-two,.lb-yrs) .fld:not(.ck) :is(.seg,select){justify-self:start;max-width:100%}
+.fld label{overflow-wrap:anywhere}
+.tdl{grid-template-columns:minmax(0,1fr) fit-content(58%)}
+.cmp2 dl{grid-template-columns:minmax(0,1fr) fit-content(50%)}
+:is(.tdl,.cmp2 dl) dd{white-space:normal;overflow-wrap:break-word}
+@media(min-width:961px) and (max-width:1180px){:root:lang(mni) header .links .m1{display:none}}
+/* ---- END narrow-form fixes ---- */
 
 /* Languages (tools/i18n/README.md). build.py appends this file to site.css.
    Fonts: system fonts only, no web fonts. Barlow has Latin only, so figures (Latin digits, ₹) stay in Barlow in every

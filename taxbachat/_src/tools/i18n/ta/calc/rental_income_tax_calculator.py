@@ -152,3 +152,29 @@ P = [
     (r"^My income from a let-out house this year is " + A + r" after the 30% deduction and interest\.$",
      '30% கழிவு, வட்டிக்குப் பிறகு, இந்த ஆண்டு வாடகைக்கு விட்ட வீட்டிலிருந்து என் வருமானம் $1.'),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.":
+        "தாமதமாகத் தாக்கல் செய்வதால் மட்டும் வீட்டு நஷ்டம் ரத்தாகாது (பிரிவு 121 அதைக் குறிப்பிடவில்லை). ஆனால் தாமதமாகத் தாக்கல் செய்யும் சம்பளதாரருக்குப் புதிய முறையில் வரி விதிக்கப்படும்; அதில் நஷ்டத்தைக் கொண்டு செல்ல முடியாது என்று இந்தப் பக்கம் கொள்கிறது.",
+    "<b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "<b>முந்தைய நஷ்டம் எங்கிருந்து வந்தது என்று பாருங்கள்.</b> நீங்கள் வசிக்கும் வீட்டின் கடன் வட்டியால் வந்த நஷ்டத்தைப் புதிய முறை அனுமதிக்காது (பிரிவு 202(2)(b)). உங்களுடையது அப்படியானால், புதிய முறை வரி இங்கே காட்டப்படுவதை விட அதிகமாக இருக்கும்.",
+    "Empty months, co-owners or unpaid rent":
+        "காலி மாதங்கள், இணை உரிமையாளர்கள் அல்லது வராத வாடகை",
+    "Also a rent below the market":
+        "சந்தையை விடக் குறைந்த வாடகையும்",
+    "Earlier interest or loss":
+        "முந்தைய வட்டி அல்லது நஷ்டம்",
+    "Before it was finished":
+        "வீடு முடிவதற்கு முந்தையது",
+    "Matters above ₹50,000 a month":
+        "மாதம் ₹50,000-க்கு மேல் இருந்தால் முக்கியம்",
+    "Check where the earlier loss came from. The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "முந்தைய நஷ்டம் எங்கிருந்து வந்தது என்று பாருங்கள். நீங்கள் வசிக்கும் வீட்டின் கடன் வட்டியால் வந்த நஷ்டத்தைப் புதிய முறை அனுமதிக்காது (பிரிவு 202(2)(b)). உங்களுடையது அப்படியானால், புதிய முறை வரி இங்கே காட்டப்படுவதை விட அதிகமாக இருக்கும்.",
+})
+P += [
+    (r"^<b>Another reading\.</b> Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the (<a [^>]+>)vacancy and unpaid rent checker</a> shows both\.$",
+     "<b>இன்னொரு விளக்கம்.</b> வாடகை “அவ்வாறு காலியாக இருந்ததால்” குறைந்தால்தான் பிரிவு 21(2) இந்த நிவாரணத்தைத் தருகிறது. காலி மாதங்கள் இல்லாவிட்டாலும் உங்கள் வாடகை $1-க்குக் கீழேதான் இருந்திருக்கும், எனவே காலியாக இருந்தது காரணமல்ல என்று அதிகாரி சொல்லி $2-ஐ ஆண்டு மதிப்பாக எடுக்கலாம். இந்தப் பக்கம் நீங்கள் பெற்ற வாடகையைப் பயன்படுத்துகிறது; $3காலி வீடு, வராத வாடகை சரிபார்ப்பி</a> இரண்டையும் காட்டுகிறது."),
+    (r"^(−?₹[\d,.]+)nother reading\. Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the vacancy and unpaid rent checker shows both\.$",
+     "இன்னொரு விளக்கம். வாடகை “அவ்வாறு காலியாக இருந்ததால்” குறைந்தால்தான் பிரிவு 21(2) இந்த நிவாரணத்தைத் தருகிறது. காலி மாதங்கள் இல்லாவிட்டாலும் உங்கள் வாடகை $1-க்குக் கீழேதான் இருந்திருக்கும், எனவே காலியாக இருந்தது காரணமல்ல என்று அதிகாரி சொல்லி $2-ஐ ஆண்டு மதிப்பாக எடுக்கலாம். இந்தப் பக்கம் நீங்கள் பெற்ற வாடகையைப் பயன்படுத்துகிறது; காலி வீடு, வராத வாடகை சரிபார்ப்பி இரண்டையும் காட்டுகிறது."),
+]

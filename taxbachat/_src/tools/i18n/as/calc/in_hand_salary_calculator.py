@@ -22,3 +22,9 @@ PAGE = dict(
         "শেষ কথা আপোনাৰ দৰমহাৰ স্লিপ (payslip) ৰ: নিয়োগকৰ্তাই কিছুমান মাহত বেছি TDS কাটিব পাৰে।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
+        "পৰিৱৰ্তনশীল দৰমহা, মূল দৰমহা, PF, ভাড়া বা পুৰণি ব্যৱস্থা। ইয়াৰ কোনোবা প্ৰযোজ্য হ’লে খোলক",
+})

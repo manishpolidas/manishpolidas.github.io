@@ -152,3 +152,29 @@ P = [
     (r"^My income from a let-out house this year is " + A + r" after the 30% deduction and interest\.$",
      "یِمہِ ؤرِیہِ کرایہٕ پؠٹھ دِتمتِس گرٕ پؠٹھٕ میٲنۍ آمدنی چھےٚ 30% کٹوتی تہٕ سوٗدٕ پتہٕ $1۔"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.":
+        "صرف ژیٖرۍ فائل کرنہٕ سٟتۍ چھُنہٕ گرُک نُقصان منسوخ گژھان (سیکشن 121 منٛز چھُنہٕ امیُک ذِکِر)۔ مگر ژیٖرۍ فائل کرن وٲلِس تنخواہ دارس پؠٹھ چھُ نۆو نظامَس منٛز ٹیکس لگان، یَتہِ یہِ صَفہٕ نُقصان برونٛہہ گژھان چھُنہٕ مانان۔",
+    "<b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "<b>وُچھِو زِ برونٛہُک نُقصان کتہِ پؠٹھٕ آو۔</b> یتھ گرس منٛز توٚہۍ پانہٕ روزان چھِو، تمِہ کِس قرضہٕ کِس سوٗدس سٟتۍ گوٚمُت نُقصان چھُنہٕ نۆو نظام منٛز کم گژھان (سیکشن 202(2)(b))۔ اگر تُہُنٛد نُقصان یُتھ آسہِ، نۆو نظامُک ٹیکس آسہِ یَتہِ ہاوَنہٕ آمتہِ کھوتہٕ زیادٕ۔",
+    "Empty months, co-owners or unpaid rent":
+        "خٲلی رٮ۪تھ، شریک مٲلِک یا نہٕ مِلیوٚومُت کرایہٕ",
+    "Also a rent below the market":
+        "بازرٕ کھوتہٕ کم کرایہٕ تہِ",
+    "Earlier interest or loss":
+        "برونٛہُک سوٗد یا نُقصان",
+    "Before it was finished":
+        "گرٕ تیار گژھنہٕ برونٛہُک",
+    "Matters above ₹50,000 a month":
+        "رٮ۪تھس ₹50,000 کھوتہٕ زیادٕ آسہِ تیٚلہِ چھُ اَہم",
+    "Check where the earlier loss came from. The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "وُچھِو زِ برونٛہُک نُقصان کتہِ پؠٹھٕ آو۔ یتھ گرس منٛز توٚہۍ پانہٕ روزان چھِو، تمِہ کِس قرضہٕ کِس سوٗدس سٟتۍ گوٚمُت نُقصان چھُنہٕ نۆو نظام منٛز کم گژھان (سیکشن 202(2)(b))۔ اگر تُہُنٛد نُقصان یُتھ آسہِ، نۆو نظامُک ٹیکس آسہِ یَتہِ ہاوَنہٕ آمتہِ کھوتہٕ زیادٕ۔",
+})
+P += [
+    (r"^<b>Another reading\.</b> Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the (<a [^>]+>)vacancy and unpaid rent checker</a> shows both\.$",
+     "<b>بیٚاکھ مطلب۔</b> سیکشن 21(2) چھُ یہِ راحت تیٚلہِ دِوان یٚلہِ کرایہٕ “امہِ آیہِ خٲلی آسنہٕ کِنۍ” کم آسہِ۔ خٲلی رٮ۪تھ نہٕ آسنہٕ پتہٕ تہِ آسہِ ہے تُہُنٛد کرایہٕ $1 کھوتہٕ کم، امہِ کِنۍ ہیٚکہِ افسر ؤنِتھ زِ خٲلی آسُن چھُنہٕ وَجہ، تہٕ $2 ہیٚکہِ ؤرِیُک قیمت مٲنِتھ۔ یہِ صَفہٕ چھُ توٚہہِ مِلیوٚومُت کرایہٕ نِوان؛ $3خٲلی گرٕ تہٕ نہٕ مِلیوٚومتہِ کرایچ جانچ</a> چھےٚ دۄشوَے ہاوان۔"),
+    (r"^(−?₹[\d,.]+)nother reading\. Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the vacancy and unpaid rent checker shows both\.$",
+     "بیٚاکھ مطلب۔ سیکشن 21(2) چھُ یہِ راحت تیٚلہِ دِوان یٚلہِ کرایہٕ “امہِ آیہِ خٲلی آسنہٕ کِنۍ” کم آسہِ۔ خٲلی رٮ۪تھ نہٕ آسنہٕ پتہٕ تہِ آسہِ ہے تُہُنٛد کرایہٕ $1 کھوتہٕ کم، امہِ کِنۍ ہیٚکہِ افسر ؤنِتھ زِ خٲلی آسُن چھُنہٕ وَجہ، تہٕ $2 ہیٚکہِ ؤرِیُک قیمت مٲنِتھ۔ یہِ صَفہٕ چھُ توٚہہِ مِلیوٚومُت کرایہٕ نِوان؛ خٲلی گرٕ تہٕ نہٕ مِلیوٚومتہِ کرایچ جانچ چھےٚ دۄشوَے ہاوان۔"),
+]

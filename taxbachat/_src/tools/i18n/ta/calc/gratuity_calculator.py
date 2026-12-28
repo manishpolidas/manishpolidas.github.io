@@ -178,3 +178,33 @@ P = [
     (r"^My gratuity works out at " + A + r", of which " + A + r" is tax-free\.$", 'என் பணிக்கொடை $1, அதில் $2 வரி இல்லாதது.'),
     (r"^My gratuity paid while still in the job is " + A + r", all of it taxable\.$", 'வேலையில் இருக்கும்போதே எனக்குக் கொடுக்கப்பட்ட பணிக்கொடை $1, முழுவதும் வரிக்குட்பட்டது.'),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "<b>Less than one year is not settled.</b> Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "<b>ஓர் ஆண்டுக்குக் குறைவானது முடிவாகவில்லை.</b> நிலையான காலம் முடியும்போது பிரிவு 53 ஐந்து ஆண்டு நிபந்தனையை நீக்குகிறது, ஓர் ஆண்டு குறைந்தபட்சம் எதையும் சொல்லவில்லை. ஆனால் பணிக்கொடை “ஓர் ஆண்டு தொடர் பணிக்குப் பிறகு” தொடங்கும் என்று அரசின் செய்திக்குறிப்புகள் சொல்கின்றன. முதலாளி மறுக்கலாம்; காரணத்தை எழுத்தில் கேளுங்கள்.",
+    "This is for a written contract that ran to its end date. If you resigned early, the five-year wait may still apply.":
+        "இது கடைசி தேதி வரை நடந்த எழுத்து ஒப்பந்தத்துக்கானது. நீங்கள் முன்பே ராஜினாமா செய்திருந்தால், ஐந்து ஆண்டு நிபந்தனை இன்னும் பொருந்தலாம்.",
+    "The Code does not spell out how to count part of a year, so treat this as an estimate. The tax shown on this page is on the main result, not on this figure.":
+        "ஆண்டின் ஒரு பகுதியை எப்படி எண்ணுவது என்று சட்டத் தொகுப்பு தெளிவாகச் சொல்லவில்லை, எனவே இதை மதிப்பீடாகக் கொள்ளுங்கள். இந்தப் பக்கத்தில் காட்டும் வரி முக்கிய முடிவுக்கானது, இந்தத் தொகைக்கானது அல்ல.",
+    "Contract ended, death, still working, government job":
+        "ஒப்பந்தம் முடிந்தது, இறப்பு, இன்னும் வேலையில், அரசு வேலை",
+    "DA and total pay. Can raise your gratuity":
+        "DA, மொத்தச் சம்பளம். இது பணிக்கொடையை அதிகரிக்கலாம்",
+    "Salary, regime and age":
+        "சம்பளம், முறை, வயது",
+    "Less than one year is not settled. Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "ஓர் ஆண்டுக்குக் குறைவானது முடிவாகவில்லை. நிலையான காலம் முடியும்போது பிரிவு 53 ஐந்து ஆண்டு நிபந்தனையை நீக்குகிறது, ஓர் ஆண்டு குறைந்தபட்சம் எதையும் சொல்லவில்லை. ஆனால் பணிக்கொடை “ஓர் ஆண்டு தொடர் பணிக்குப் பிறகு” தொடங்கும் என்று அரசின் செய்திக்குறிப்புகள் சொல்கின்றன. முதலாளி மறுக்கலாம்; காரணத்தை எழுத்தில் கேளுங்கள்.",
+})
+P += [
+    (r"^By exact time served: about (−?₹[\d,.]+)$",
+     "பணிபுரிந்த சரியான காலத்தின்படி: சுமார் $1"),
+    (r"^The Code on Social Security, 2020 says gratuity for a fixed-term contract is paid “on pro rata basis”: in step with the time you worked\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "நிலையான கால ஒப்பந்தத்துக்கான பணிக்கொடை “விகிதாசார அடிப்படையில்” கொடுக்கப்படும் என்று சமூகப் பாதுகாப்புச் சட்டத் தொகுப்பு, 2020 சொல்கிறது: நீங்கள் வேலை செய்த காலத்துக்கு ஏற்ப. சரியாக $1 எனக் கணக்கிட்டால்: $2 × 15 ÷ 26 × $3 ஆண்டுகள் = $4$5."),
+    (r"^If the employee died, the Code on Social Security, 2020 says gratuity is paid “on pro rata basis”: in step with the time worked\. For disablement it does not say this\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "ஊழியர் இறந்திருந்தால், பணிக்கொடை “விகிதாசார அடிப்படையில்” கொடுக்கப்படும் என்று சமூகப் பாதுகாப்புச் சட்டத் தொகுப்பு, 2020 சொல்கிறது: வேலை செய்த காலத்துக்கு ஏற்ப. ஊனத்துக்கு அது இப்படிச் சொல்லவில்லை. சரியாக $1 எனக் கணக்கிட்டால்: $2 × 15 ÷ 26 × $3 ஆண்டுகள் = $4$5."),
+    (r"^, held to the (−?₹[\d,.]+) ceiling$",
+     ", $1 உச்சவரம்புக்குள் வைக்கப்பட்டது"),
+    (r"^The main result on this page shows (−?₹[\d,.]+), because it counts whole years only\.$",
+     "இந்தப் பக்கத்தின் முக்கிய முடிவு $1 காட்டுகிறது, ஏனெனில் அது முழு ஆண்டுகளை மட்டும் எண்ணுகிறது."),
+]

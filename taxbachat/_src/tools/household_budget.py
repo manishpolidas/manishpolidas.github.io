@@ -86,6 +86,7 @@ def tools(ui):
               ("emergency-fund-calculator", "How big an emergency fund you need"),
               ("goal-savings-calculator", "What to save each month for a goal"),
               ("emi-calculator", "Check an EMI before you take it"),
+              ("domestic-help-salary-planner", "Pay a maid or cook? Plan the pay and the year", "en"),  # round-114
               ("failed-transaction-compensation-calculator", "Payment failed but money cut? What is due to you", "en"),  # round-85 failed-transaction-compensation-calculator
               ("overtime-and-per-day-salary-calculator", "Work out overtime or a pay cut for leave", "en"),
               ("electricity-bill-calculator", "Find what is raising your electricity bill", "en"),  # round-86 electricity-bill-calculator

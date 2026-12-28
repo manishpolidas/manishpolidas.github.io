@@ -37,7 +37,7 @@ def taxbox(ui, what, first=""):
                    + ui.opt("Other income and deductions",
                             ui.fld("oth", "Other income taxed at slab rates", "Interest, rent after 30%, and so on", "0")
                             + ui.fld("ded", "Deductions in the old regime", "80C, 80D and the rest (now sections 123 to 154); ignored in the new regime", "0")),
-                   en("Salary, regime and age" if not first else "Salary and TDS so far, regime"))
+                   "Salary, regime and age" if not first else en("Salary and TDS so far, regime"))
             + '<p class="small" id="lv-sal" lang="en-IN" hidden></p>')
 # ---- END round-104
 
@@ -66,7 +66,7 @@ def tools(ui):
                   ("govt", "Government (central, state or local body)")],
                   "Shops, factories, mines, plantations, ports, railways and most establishments with 10 or more staff are covered. "
                   "If unsure, choose the first.", pick="cov"),
-              en("Contract ended, death, still working, government job"))
+              "Contract ended, death, still working, government job")
         + ui.opt("Your pay each month",
                 fld("da", "Dearness allowance", "Per month, if your pay has it", "0")
                 + fld("total", "Total monthly pay, all allowances included",
@@ -76,7 +76,7 @@ def tools(ui):
                       "Untick to use basic and DA alone.", on=True)
                 + fld("avg10", "Average monthly basic and DA of the last 10 months",
                       "Only for employers not covered by the law. Leave blank to use this month’s basic and DA.", "0"),
-                en("DA and total pay. Can raise your gratuity"))
+                "DA and total pay. Can raise your gratuity")
         + ui.opt("What you actually received, and earlier gratuity",
                  fld("recv", "Gratuity your employer paid or offered",
                      "Leave blank to use the amount worked out here. Government staff must enter it.", "0")

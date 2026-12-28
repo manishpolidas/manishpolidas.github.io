@@ -174,3 +174,15 @@ P = [
     (r"^The first " + A + r" a year \(section 198 of the Income-tax Act, 2025; 112A before\)$", "ವರ್ಷದ ಮೊದಲ $1 (ಆದಾಯ ತೆರಿಗೆ ಕಾಯ್ದೆ, 2025ರ ಸೆಕ್ಷನ್ 198; ಹಿಂದೆ 112A)"),
     (r"^Tax on my share sales for (\d{4}-\d{2}): " + A + r" on gains of " + A + r"\.$", "$1ರಲ್ಲಿ ನನ್ನ ಷೇರು ಮಾರಾಟಗಳ ಮೇಲೆ ತೆರಿಗೆ: $3 ಲಾಭದ ಮೇಲೆ $2."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Taken as listed":
+        "ಲಿಸ್ಟೆಡ್ ಎಂದು ಪರಿಗಣಿಸಲಾಗಿದೆ",
+    "Regime and residence":
+        "ಪದ್ಧತಿ ಮತ್ತು ವಾಸ",
+    "New, resident":
+        "ಹೊಸ, ನಿವಾಸಿ",
+    "Inherited, a gift?":
+        "ಆನುವಂಶಿಕವಾಗಿ ಬಂದದ್ದೇ, ಉಡುಗೊರೆಯೇ?",
+})

@@ -58,6 +58,7 @@ def tools(ui):
         out_title="How late your pay is",
         next=[("full-and-final-settlement-calculator", "Left the job? Work out your full final settlement"),
               ("overtime-and-per-day-salary-calculator", "Pay cut for leave, or part of a month? Check the sum", "en"),
+              ("leave-carry-forward-checker", "Unused leave? See what carries forward", "en"),  # round-114
               ("epf-passbook-reconciler", "Is your PF being paid in? Check month by month", "en"),
               ("missing-tds-chaser", "Tax cut from pay but not in Form 26AS?", "en"),
               ("job-loss-path", "How long will your savings last?", "en")],

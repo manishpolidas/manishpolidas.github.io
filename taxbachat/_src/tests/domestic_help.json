@@ -1,0 +1,21 @@
+{
+ "page": "domestic-help-salary-planner/",
+ "fn": "domestic-help-salary-planner",
+ "tol": 0.011,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true}},
+  {"name": "Page example: 9,000/30 = 300; 2 unpaid = 600; less 1,000 = 7,400; advance left 5,000 in 5 months; year 1,17,000", "in": {"pay": 9000, "basis": "30", "leave": 4, "free": 2, "adv": 6000, "rec": 1000, "bonus": 9000}, "expect": {"n.net": 7400, "n.day": 300, "n.cut": 600, "n.left": 5000, "n.more": 5, "n.year": 117000, "n.month": 9750, "n.high": 0}},
+  {"name": "By 26 days: 9,100/26 = 350, one day", "in": {"pay": 9100, "basis": "26", "leave": 1}, "expect": {"n.day": 350, "n.net": 8750}},
+  {"name": "Days off within the paid ones: no cut", "in": {"pay": 9000, "basis": "30", "leave": 2, "free": 2}, "expect": {"n.net": 9000, "n.cut": 0}},
+  {"name": "Half a day: 150", "in": {"pay": 9000, "basis": "30", "leave": 2.5, "free": 2}, "expect": {"n.cut": 150, "n.net": 8850}},
+  {"name": "Whole month off by 26 days: the cut stops at the pay", "in": {"pay": 9000, "basis": "26", "leave": 31}, "expect": {"n.cut": 9000, "n.net": 0}},
+  {"name": "Extra 2 days and a gift: 9,000 + 600 + 500", "in": {"pay": 9000, "basis": "30", "extra": 2, "gift": 500}, "expect": {"n.net": 10100}},
+  {"name": "Cuts of exactly half: 4,500", "in": {"pay": 9000, "basis": "30", "adv": 4500, "rec": 4500}, "expect": {"n.high": 0, "n.left": 0, "n.net": 4500}},
+  {"name": "One rupee above half", "in": {"pay": 9000, "basis": "30", "adv": 4501, "rec": 4501}, "expect": {"n.high": 1}},
+  {"name": "Last part of an advance: 2,500 at 1,000 leaves 1,500, two more months", "in": {"pay": 9000, "basis": "30", "adv": 2500, "rec": 1000}, "expect": {"n.left": 1500, "n.more": 2}},
+  {"name": "Minimum typed is 10,000: 1,000 short", "in": {"pay": 9000, "basis": "30", "min": 10000}, "expect": {"n.short": 1000}},
+  {"name": "Minimum equal to the pay", "in": {"pay": 9000, "basis": "30", "min": 9000}, "expect": {"n.short": 0}},
+  {"name": "Taking back more than the advance", "in": {"pay": 9000, "basis": "30", "adv": 500, "rec": 600}, "expect": {"empty": true}},
+  {"name": "Taking back more than the pay", "in": {"pay": 9000, "basis": "30", "adv": 20000, "rec": 9500}, "expect": {"empty": true, "emptySub": "~smaller amount"}}
+ ]
+}

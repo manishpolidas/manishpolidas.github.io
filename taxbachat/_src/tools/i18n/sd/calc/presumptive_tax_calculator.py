@@ -194,3 +194,9 @@ P = [
      "$1 لاءِ منهنجو مڃيل نفعو $2 آهي. منهنجو انڪم ٽيڪس: $4 نظام ۾ $3."),
     (r"^My income tax: " + A + r" in the (new|old) regime\.$", "منهنجو انڪم ٽيڪس: $2 نظام ۾ $1."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "A shop, trading, a workshop, a food stall or contract work: choose Business. Your own trucks or tempos: choose Vehicles.":
+        "دڪان، واپار، ورڪشاپ، کاڌي جو ٺيلو يا ٺيڪي جو ڪم: ڪاروبار چونڊيو. توهان جا پنهنجا ٽرڪ يا ٽيمپو: گاڏيون چونڊيو.",
+})

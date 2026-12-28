@@ -948,5 +948,6 @@
  {"page": "buyback-tax-calculator/", "topic": "long-term gains", "figure": "10%", "count": 1, "reason": "promoters' additional income-tax rate on a buyback, section 69(2)"},
  {"page": "buyback-tax-calculator/", "topic": "long-term gains", "figure": "17.5%", "count": 1, "reason": "promoters' additional income-tax rate on a buyback, section 69(2)"},
  {"page": "buyback-tax-calculator/", "topic": "short-term gains", "figure": "2%", "count": 1, "reason": "promoters' additional income-tax rate on a buyback, section 69(2)"},
- {"page": "buyback-tax-calculator/", "topic": "short-term gains", "figure": "9.5%", "count": 1, "reason": "promoters' additional income-tax rate on a buyback, section 69(2)"}
+ {"page": "buyback-tax-calculator/", "topic": "short-term gains", "figure": "9.5%", "count": 1, "reason": "promoters' additional income-tax rate on a buyback, section 69(2)"},
+ {"page": "labour-code-salary-impact/", "topic": "EPF", "figure": "50%", "count": 1, "reason": "the labour codes' wage share: allowances above 50% of pay count as wages; not a PF rate"}
 ]

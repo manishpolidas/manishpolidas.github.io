@@ -162,3 +162,13 @@ P = [
      "پرٛتھ شریک مالِک یُس قرضدار تہِ چھُ تہٕ پنٕنۍ پونٛسہٕ بَران چھُ، چھُ پنُن حصہٕ پنٕنِس رِٹَرنس منٛز کلیم کران، پنٕنٮ۪ن $1 تہٕ $2 حدن سٟتۍ۔"),
     (r"^My home loan saves me " + A + r" in tax this year\.$", "میٲنۍ گرٕ قرضہٕ چھُ یِمہِ ؤرِیہِ $1 ٹیکس بچاوان۔"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA، EPF، 80C؛ باقی آمدنی تہٕ وٲنٛس تہِ",
+    "Joint loan, or a loan for repairs":
+        "مُشترکہ قرضہٕ، یا مرمت خٲطرٕ قرضہٕ",
+    "Can lower what you can claim":
+        "یوٗت توٚہۍ کلیم کٔرِتھ ہیٚکِو، سُہ ہیٚکہِ امہِ سٟتۍ کم گژھِتھ",
+})

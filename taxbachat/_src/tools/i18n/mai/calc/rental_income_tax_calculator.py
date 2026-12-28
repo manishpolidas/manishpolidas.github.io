@@ -152,3 +152,29 @@ P = [
     (r"^My income from a let-out house this year is " + A + r" after the 30% deduction and interest\.$",
      "30% क कटौती आ सूदक बाद एहि साल भाड़ाक मकानसँ हमर आय $1 अछि।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.":
+        "मात्र देरीसँ रिटर्न भरलासँ मकानक घाटा रद्द नहि होइत अछि (धारा 121 मे एकर उल्लेख नहि अछि)। मुदा देरीसँ भरय बला दरमाहा बला पर नव व्यवस्थामे कर लगैत अछि, जतय ई पन्ना घाटाकेँ आगाँ जाइत नहि मानैत अछि।",
+    "<b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "<b>देखू जे पहिलुका घाटा कतयसँ आयल।</b> जाहि घरमे अहाँ स्वयं रहैत छी, ओकर ऋणक सूदसँ भेल घाटा नव व्यवस्थामे नहि घटैत अछि (धारा 202(2)(b))। अहाँक घाटा एहन हो, तँ नव व्यवस्थाक कर एतय देखाओलसँ बेसी होयत।",
+    "Empty months, co-owners or unpaid rent":
+        "खाली मास, सह-मालिक वा नहि भेटल भाड़ा",
+    "Also a rent below the market":
+        "बजारसँ कम भाड़ा सेहो",
+    "Earlier interest or loss":
+        "पहिलुका सूद वा घाटा",
+    "Before it was finished":
+        "घर पूरा होबासँ पहिलुका",
+    "Matters above ₹50,000 a month":
+        "मासमे ₹50,000 सँ ऊपर हो तँ महत्वपूर्ण",
+    "Check where the earlier loss came from. The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "देखू जे पहिलुका घाटा कतयसँ आयल। जाहि घरमे अहाँ स्वयं रहैत छी, ओकर ऋणक सूदसँ भेल घाटा नव व्यवस्थामे नहि घटैत अछि (धारा 202(2)(b))। अहाँक घाटा एहन हो, तँ नव व्यवस्थाक कर एतय देखाओलसँ बेसी होयत।",
+})
+P += [
+    (r"^<b>Another reading\.</b> Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the (<a [^>]+>)vacancy and unpaid rent checker</a> shows both\.$",
+     "<b>एकटा आर व्याख्या।</b> धारा 21(2) ई राहत तखन दैत अछि जखन भाड़ा “एहि तरहेँ खाली रहबाक कारण” कम हो। खाली मासक बिना सेहो अहाँक भाड़ा $1 सँ कम रहैत, तेँ अधिकारी कहि सकैत छथि जे खाली रहब कारण नहि अछि, आ $2 केँ सालाना मूल्य मानि सकैत छथि। ई पन्ना अहाँकेँ भेटल भाड़ा लैत अछि; $3खाली घर आ नहि भेटल भाड़ाक जाँच</a> दुनू देखबैत अछि।"),
+    (r"^(−?₹[\d,.]+)nother reading\. Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the vacancy and unpaid rent checker shows both\.$",
+     "एकटा आर व्याख्या। धारा 21(2) ई राहत तखन दैत अछि जखन भाड़ा “एहि तरहेँ खाली रहबाक कारण” कम हो। खाली मासक बिना सेहो अहाँक भाड़ा $1 सँ कम रहैत, तेँ अधिकारी कहि सकैत छथि जे खाली रहब कारण नहि अछि, आ $2 केँ सालाना मूल्य मानि सकैत छथि। ई पन्ना अहाँकेँ भेटल भाड़ा लैत अछि; खाली घर आ नहि भेटल भाड़ाक जाँच दुनू देखबैत अछि।"),
+]

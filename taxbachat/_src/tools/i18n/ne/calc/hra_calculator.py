@@ -22,3 +22,13 @@ PAGE = dict(
         "भाडा सम्झौता (rent agreement) र भाडाको रसिद वा बैंक रेकर्ड सुरक्षित राख्नुहोस्।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Compare the old and new regime":
+        "पुरानो र नयाँ व्यवस्था तुलना गर्नुहोस्",
+    "Needs your gross salary":
+        "तपाईंको कुल तलब चाहिन्छ",
+    "DA, rent that changed or part of the year, and who your landlord is, for a proof list":
+        "DA, बदलिएको वा वर्षको केही भागको भाडा, र घरधनी को हो, प्रमाणको सूचीका लागि",
+})

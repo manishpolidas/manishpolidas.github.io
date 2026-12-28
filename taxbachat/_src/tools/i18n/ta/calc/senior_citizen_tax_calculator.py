@@ -123,3 +123,11 @@ P = [
      '$1 வயது உங்களை $2 பிரிவில் வைக்கிறது: பழைய முறையில் வருமானத்தின் முதல் $3-க்கு வரி இல்லை என்பது குடியிருப்பாளர்களுக்கு மட்டுமே, எனவே குடியிருப்பாளர் அல்லாதவர்களுக்கு ₹2.5 லட்சத்திலிருந்து.'),
     (r"^My tax as a senior citizen for (\d{4}-\d{2}): " + A + r" in the (new|old) regime\.$", '$1-க்கான மூத்த குடிமகனாக என் வரி: $3 முறையில் $2.'),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "SCSS, annuity or rent":
+        "SCSS, ஆன்யுட்டி அல்லது வாடகை",
+    "Open if you have any other income":
+        "வேறு வருமானம் இருந்தால் திறக்கவும்",
+})

@@ -184,3 +184,33 @@ P = [
     (r"^My gratuity works out at " + A + r", of which " + A + r" is tax-free\.$", "আমার গ্র্যাচুইটি $1, যার মধ্যে $2 করমুক্ত।"),
     (r"^My gratuity paid while still in the job is " + A + r", all of it taxable\.$", "চাকরিতে থাকাকালীন পাওয়া আমার গ্র্যাচুইটি $1, পুরোটাই করযোগ্য।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "<b>Less than one year is not settled.</b> Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "<b>এক বছরের কম হলে বিষয়টা স্থির নয়।</b> নির্দিষ্ট মেয়াদ শেষ হলে ধারা 53 পাঁচ বছরের শর্ত তুলে দেয় আর এক বছরের কোনো ন্যূনতম সীমা বলে না। কিন্তু সরকারি প্রেস নোট বলে গ্র্যাচুইটি “এক বছরের একটানা চাকরির পরে” শুরু হয়। নিয়োগকর্তা না দিতে পারেন; কারণটা লিখিতভাবে চান।",
+    "This is for a written contract that ran to its end date. If you resigned early, the five-year wait may still apply.":
+        "এটা সেই লিখিত চুক্তির জন্য যা শেষ তারিখ পর্যন্ত চলেছে। আপনি আগে ইস্তফা দিয়ে থাকলে পাঁচ বছরের শর্ত তবু লাগতে পারে।",
+    "The Code does not spell out how to count part of a year, so treat this as an estimate. The tax shown on this page is on the main result, not on this figure.":
+        "অসম্পূর্ণ বছর কীভাবে গুনতে হবে বিধি তা স্পষ্ট বলে না, তাই এটাকে আন্দাজ ধরুন। এই পাতায় দেখানো কর মূল ফলাফলের ওপর, এই অঙ্কের ওপর নয়।",
+    "Contract ended, death, still working, government job":
+        "চুক্তি শেষ, মৃত্যু, এখনও চাকরিতে, সরকারি চাকরি",
+    "DA and total pay. Can raise your gratuity":
+        "DA আর মোট বেতন। এতে গ্র্যাচুইটি বাড়তে পারে",
+    "Salary, regime and age":
+        "বেতন, ব্যবস্থা আর বয়স",
+    "Less than one year is not settled. Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "এক বছরের কম হলে বিষয়টা স্থির নয়। নির্দিষ্ট মেয়াদ শেষ হলে ধারা 53 পাঁচ বছরের শর্ত তুলে দেয় আর এক বছরের কোনো ন্যূনতম সীমা বলে না। কিন্তু সরকারি প্রেস নোট বলে গ্র্যাচুইটি “এক বছরের একটানা চাকরির পরে” শুরু হয়। নিয়োগকর্তা না দিতে পারেন; কারণটা লিখিতভাবে চান।",
+})
+P += [
+    (r"^By exact time served: about (−?₹[\d,.]+)$",
+     "চাকরির ঠিক সময় ধরে: প্রায় $1"),
+    (r"^The Code on Social Security, 2020 says gratuity for a fixed-term contract is paid “on pro rata basis”: in step with the time you worked\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "সামাজিক সুরক্ষা বিধি, 2020 বলে নির্দিষ্ট মেয়াদের চুক্তির গ্র্যাচুইটি “আনুপাতিক ভিত্তিতে” দেওয়া হয়: আপনি যত সময় কাজ করেছেন সেই অনুপাতে। ঠিক $1 ধরলে: $2 × 15 ÷ 26 × $3 বছর = $4$5।"),
+    (r"^If the employee died, the Code on Social Security, 2020 says gratuity is paid “on pro rata basis”: in step with the time worked\. For disablement it does not say this\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "কর্মীর মৃত্যু হলে, সামাজিক সুরক্ষা বিধি, 2020 বলে গ্র্যাচুইটি “আনুপাতিক ভিত্তিতে” দেওয়া হয়: যত সময় কাজ করেছেন সেই অনুপাতে। অক্ষমতার ক্ষেত্রে এ কথা বলা নেই। ঠিক $1 ধরলে: $2 × 15 ÷ 26 × $3 বছর = $4$5।"),
+    (r"^, held to the (−?₹[\d,.]+) ceiling$",
+     ", যা $1-এর সর্বোচ্চ সীমায় আটকানো"),
+    (r"^The main result on this page shows (−?₹[\d,.]+), because it counts whole years only\.$",
+     "এই পাতার মূল ফলাফল $1 দেখায়, কারণ সেটা শুধু পুরো বছর গোনে।"),
+]

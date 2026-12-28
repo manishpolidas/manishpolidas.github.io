@@ -22,3 +22,13 @@ PAGE = dict(
         "भाटकसन्धिपत्रं (rent agreement) भाटकपत्राणि वित्तकोषाभिलेखाः वा रक्षतु।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Compare the old and new regime":
+        "पुरातनां नूतनां च व्यवस्थां तोलयतु",
+    "Needs your gross salary":
+        "भवतः सकलवेतनम् आवश्यकम्",
+    "DA, rent that changed or part of the year, and who your landlord is, for a proof list":
+        "DA, परिवर्तितं वर्षस्य कस्यचित् भागस्य वा भाटकं, गृहस्वामी कः इति च, प्रमाणसूच्यै",
+})

@@ -22,3 +22,13 @@ PAGE = dict(
         "भाडे करार (rent agreement) आणि भाड्याच्या पावत्या किंवा बँक नोंदी जपून ठेवा."])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Compare the old and new regime":
+        "जुन्या आणि नवीन करप्रणालीची तुलना करा",
+    "Needs your gross salary":
+        "तुमचा एकूण पगार लागेल",
+    "DA, rent that changed or part of the year, and who your landlord is, for a proof list":
+        "DA, बदललेले किंवा वर्षाच्या काही भागाचे भाडे, आणि घरमालक कोण आहे, पुराव्यांच्या यादीसाठी",
+})

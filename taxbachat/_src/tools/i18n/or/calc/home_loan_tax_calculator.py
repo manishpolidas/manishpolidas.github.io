@@ -167,3 +167,13 @@ P = [
      "ପ୍ରତ୍ୟେକ ସହ-ମାଲିକ ଯିଏ ଋଣଗ୍ରହୀତା ବି ଓ ନିଜ ଟଙ୍କାରୁ ଦିଅନ୍ତି, ନିଜ ରିଟର୍ନରେ ନିଜ ଅଂଶ ଦାବି କରନ୍ତି, ନିଜ $1 ଓ $2 ସୀମା ସହ।"),
     (r"^My home loan saves me " + A + r" in tax this year\.$", "ମୋ ଗୃହ ଋଣ ଏ ବର୍ଷ ମୋର $1 ଟିକସ ବଞ୍ଚାଏ।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA, EPF, 80C; ଅନ୍ୟ ଆୟ ଓ ବୟସ ମଧ୍ୟ",
+    "Joint loan, or a loan for repairs":
+        "ମିଳିତ ଋଣ, ବା ମରାମତି ପାଇଁ ଋଣ",
+    "Can lower what you can claim":
+        "ଆପଣ ଯେତିକି ଦାବି କରିପାରିବେ ତାହା ଏଥିରେ କମିପାରେ",
+})

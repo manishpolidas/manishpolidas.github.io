@@ -188,3 +188,9 @@ P = [
      "$1 ৰ বাবে মোৰ আনুমানিক লাভ $2। মোৰ আয়কৰ: $4 ব্যৱস্থাত $3।"),
     (r"^My income tax: " + A + r" in the (new|old) regime\.$", "মোৰ আয়কৰ: $2 ব্যৱস্থাত $1।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "A shop, trading, a workshop, a food stall or contract work: choose Business. Your own trucks or tempos: choose Vehicles.":
+        "দোকান, বেপাৰ, কৰ্মশালা, খাদ্যৰ দোকান বা ঠিকাৰ কাম: ব্যৱসায় বাছক। আপোনাৰ নিজৰ ট্ৰাক বা টেম্প’: মালবাহী গাড়ী বাছক।",
+})

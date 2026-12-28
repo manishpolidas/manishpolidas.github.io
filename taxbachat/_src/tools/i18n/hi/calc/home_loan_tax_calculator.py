@@ -167,3 +167,13 @@ P = [
      "हर सह-मालिक जो उधारकर्ता भी है और अपने पैसे से भरता है, अपने रिटर्न में अपना हिस्सा माँगता है, अपनी $1 और $2 की सीमाओं के साथ।"),
     (r"^My home loan saves me " + A + r" in tax this year\.$", "मेरा गृह ऋण इस साल मेरा $1 कर बचाता है।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA, EPF, 80C; दूसरी आय और उम्र भी",
+    "Joint loan, or a loan for repairs":
+        "संयुक्त ऋण, या मरम्मत के लिए ऋण",
+    "Can lower what you can claim":
+        "आप जितना घटा सकते हैं, वह इससे कम हो सकता है",
+})

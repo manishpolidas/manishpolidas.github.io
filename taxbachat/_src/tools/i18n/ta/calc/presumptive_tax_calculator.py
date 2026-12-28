@@ -188,3 +188,9 @@ P = [
      '$1-க்கான என் அனுமான லாபம் $2. என் வருமான வரி: $4 முறையில் $3.'),
     (r"^My income tax: " + A + r" in the (new|old) regime\.$", 'என் வருமான வரி: $2 முறையில் $1.'),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "A shop, trading, a workshop, a food stall or contract work: choose Business. Your own trucks or tempos: choose Vehicles.":
+        "கடை, வியாபாரம், பட்டறை, உணவுக் கடை அல்லது ஒப்பந்த வேலை: வணிகம் என்பதைத் தேர்ந்தெடுக்கவும். உங்கள் சொந்த லாரி அல்லது டெம்போ: வாகனங்கள் என்பதைத் தேர்ந்தெடுக்கவும்.",
+})

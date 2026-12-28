@@ -109,7 +109,7 @@ def tools(ui):
                 ("Gifts and vouchers", "Gifts in kind, vouchers and tokens are tax-free if they add up to less than ₹15,000 in the tax year. "
                  "At ₹15,000 or more, this page treats the whole amount as taxable, not just the part above it. Cash gifts are always taxed."),
                 ("Loans", "Loans from your employer are not a perk if they total ₹2 lakh or less. Above that, the interest you save is "
-                 "taxed as salary, measured against the benchmark rate you enter. A loan for a listed disease is exempt at any size. "
+                 "taxed as salary, measured against the benchmark rate you enter. A loan for a listed disease is exempt at any size, except any part your medical insurance has paid back to you. "
                  "Payroll may value the loan month by month, so treat the loan figure as an estimate."),
                 ("Meals", "Meals and food-only vouchers are tax-free up to ₹200 a meal. The part above ₹200 is shown as taxable here; "
                  "check with your payroll team whether they tax only the excess."),

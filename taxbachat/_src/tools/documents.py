@@ -39,6 +39,14 @@ CSS = """
 .doc-list small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
 .doc-list li.done b{text-decoration:line-through;color:var(--muted)}
 .doc-list a{font-size:13px}
+.doc-chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 4px}
+.doc-chips .fld.ck{display:block;position:relative;padding:0;border:0}
+.doc-chips label{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:99px;background:var(--paper);cursor:pointer}
+.doc-chips input[type=checkbox]{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.doc-chips .fld:has(input:checked) label{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.doc-chips .fld:has(input:checked) label:before{content:"\\2713"/"";color:var(--accText);font-weight:700}
+.doc-chips .fld:focus-within label{outline:2px solid var(--acc);outline-offset:2px}
+.doc-more summary{flex-wrap:wrap}
 .doc-act{margin:12px 0 0;padding:10px 12px;border:1px solid var(--rule);border-radius:var(--r)}
 .doc-act>b{display:block;font-weight:600}
 .doc-act ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
@@ -183,7 +191,32 @@ def tools(ui):
                                            "savings-interest-80tta", "employer-nps-contribution", "choose-the-cheaper-regime",
                                            "claim-a-tds-refund", "check-ais-and-form-26as", "file-on-time-to-keep-old-regime",
                                            "claim-what-your-employer-missed", "pay-self-assessment-tax-before-filing"]}, links=links),
+        pre='<p class="small" lang="en-IN"><a href="#form-130">What is Form 130, and what if it has not come?</a></p>',  # round-95 form-16-reader
         sections=[
+            # ---- BEGIN round-95 form-16-reader: Form 130 in plain words (Income-tax Rules, 2026 as first notified, rule 215(1)
+            # Table Sl. No. 1, 215(2), 215(3) and rule 245(1); section 395(4)(b); read 2026-12-28)
+            ("Form 130 in plain words", '<div lang="en-IN" id="form-130">'
+             "<p><b>Form 130 is your employer’s statement of the salary it paid you and the tax it took out and paid to the "
+             "government for you.</b> It does the job Form 16 did, for salary from 1 April 2026. "
+             + ui.until("2027-06-15", "Your employer must give you the first one, for tax year 2026-27, by 15 June 2027.",
+                        "The first one, for tax year 2026-27, was due from employers by 15 June 2027.")
+             + " If no tax was taken from your pay, you may not get one.</p>"
+             "<p><b>Match three things with Form 168</b> (the old Form 26AS), which you open on the e-filing portal:</p>"
+             + ui.bullets([
+                 "<b>Who:</b> your employer’s name and TAN are the same on both.",
+                 "<b>Tax:</b> the total tax deducted is the same on both. You get credit for tax that has reached the government in your PAN.",
+                 "<b>Salary:</b> the pay shown against your employer fits your payslips for the year."])
+             + "<p>If the tax is missing or lower in Form 168, ask your employer to correct its TDS statement: the "
+             + T("missing-tds-chaser", "missing TDS page") + " drafts the request.</p>"
+             "<p><b>Has it not come?</b></p>"
+             + ui.steps([
+                 ("Look first", "Check your payroll or HR portal and your email, including spam."),
+                 ("Ask in writing", "Write to HR or payroll and keep a copy. The " + T("tds-certificate-tracker", "TDS certificate tracker")
+                  + " shows the due date and writes the request. If you had it and lost it, you can ask for a duplicate."),
+                 ("Don’t miss your return date", "Use your payslips and Form 168 to fill in your salary and tax. You don’t attach Form 130 to the return.")])
+             + '<p class="small">From rule 215 of the Income-tax Rules, 2026, as first notified, and section 395(4) of the Income-tax Act, 2025. '
+               "Rules can change, so check the date again in 2027.</p></div>"),
+            # ---- END round-95 form-16-reader
             ("How it works", ui.steps([
                 ("Choose your PDF", "Your browser opens it with pdf.js, an open-source reader that is loaded from this site only when you pick a file. "
                  "It pulls out the text; nothing is sent anywhere. If the PDF has a password, you are asked for it."),
@@ -245,6 +278,8 @@ def tools(ui):
             ("Income Tax Department: Form 130 FAQs (Form 130 replaces Form 16)", "https://www.incometaxindia.gov.in/documents/d/guest/form-130-faqs"),
             ("Income Tax Department: Form 168 (earlier Form 26AS), annual tax statement", "https://www.incometaxindia.gov.in/tax-services/process-annual-tax-statement-e-filing-form-26as-form-168"),
             ("e-Filing portal: who can file ITR-1 and ITR-2, assessment year 2026-27", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+            ("Income-tax Rules, 2026, as first notified on 20 March 2026: rule 215, Form 130 by 15 June (Income Tax Department)",
+             "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"),  # round-95
             ("pdf.js, the open-source PDF reader used here (Apache licence)", "https://github.com/mozilla/pdf.js"),
         ],
         verified=VERIFIED,
@@ -348,117 +383,128 @@ def tools(ui):
     )
 
     # ------------------------------------------------------------------ documents checklist
-    # id, group, title, where to get it, tip, break slug or "", when: ids of the ticked questions that need it ([] = always)
+    # id, where to get it (the heading of the list, in the order of PLACES), title, where to get it, tip, break slug or "", when: ids of the ticked questions that need it ([] = always)
     items = [
-        ("pan", "To start", "PAN, linked to Aadhaar", "Your PAN card; the link status is on the e-filing portal.",
+        ("pan", "On the e-filing portal", "PAN, linked to Aadhaar", "Your PAN card; the link status is on the e-filing portal.",
          "Check the link before you start and link it first if it isn’t.", "", []),
-        ("login", "To start", "Your e-filing login and the mobile number and email on it", "incometax.gov.in, with your PAN as the user ID.",
+        ("login", "On the e-filing portal", "Your e-filing login and the mobile number and email on it", "incometax.gov.in, with your PAN as the user ID.",
          "You need the registered mobile for the OTP when you e-verify.", "", []),
-        ("bank", "To start", "Bank account number and IFSC, validated for refunds", "A cancelled cheque or passbook page; validate the account in your profile on the e-filing portal.",
+        ("bank", "From your bank or lender", "Bank account number and IFSC, validated for refunds", "A cancelled cheque or passbook page; validate the account in your profile on the e-filing portal.",
          "A refund is paid only to an account in your name that is validated against your PAN.", "claim-a-tds-refund", []),
-        ("form16", "To start", "Form 16, or Form 130 from tax year 2026-27, from each employer", "Your employer’s HR or payroll portal. Employers issue it by 15 June after the year.",
+        ("form16", "From your employer", "Form 16, or Form 130 from tax year 2026-27, from each employer", "Your employer’s HR or payroll portal. Employers issue it by 15 June after the year.",
          "If you changed jobs you need one from each employer. The Form 16 reader can read it.", "claim-what-your-employer-missed", []),
-        ("ais", "To start", "AIS and Form 26AS (Form 168 from tax year 2026-27)", "The e-filing portal: e-File, Income Tax Return, View AIS; and View Annual Tax Statement.",
+        ("ais", "On the e-filing portal", "AIS and Form 26AS (Form 168 from tax year 2026-27)", "The e-filing portal: e-File, Income Tax Return, View AIS; and View Annual Tax Statement.",
          "Match them with your own records before you file. The TDS reconciliation helps.", "check-ais-and-form-26as", []),
-        ("payslip", "Salary", "Your last payslip and salary break-up", "Your payroll portal or HR.",
+        ("payslip", "From your employer", "Your last payslip and salary break-up", "Your payroll portal or HR.",
          "It shows basic pay, HRA and other allowances that your exemptions depend on.", "", ["sal"]),
-        ("f124", "Salary", "The declaration you gave your employer (Form 124, earlier Form 12BB)", "Your payroll portal, or ask HR.",
+        ("f124", "From your employer", "The declaration you gave your employer (Form 124, earlier Form 12BB)", "Your payroll portal, or ask HR.",
          "Keep the proofs for each claim in it, since your employer may ask for them again.", "", ["hra_c", "lta_c", "c80", "d80", "hl"]),
-        ("prev", "Salary", "Income and tax statement from your previous employer", "Ask the old employer’s HR before you leave, or for their Form 16 or Form 130.",
+        ("prev", "From your employer", "Income and tax statement from your previous employer", "Ask the old employer’s HR before you leave, or for their Form 16 or Form 130.",
          "Salary from both employers has to be in your return once, and the standard deduction only once.", "claim-what-your-employer-missed", ["prev"]),
-        ("arrears", "Salary", "Arrears statement by year, and Form 10E (Form 39 from tax year 2026-27)", "Your employer for the split by year; the form on the e-filing portal.",
+        ("arrears", "From your employer", "Arrears statement by year, and Form 10E (Form 39 from tax year 2026-27)", "Your employer for the split by year; the form on the e-filing portal.",
          "File Form 10E / 39 before your return, or the relief isn’t given.", "relief-for-salary-arrears", ["arrears"]),
-        ("rentrec", "Rent and homes", "Rent receipts or bank and UPI proof of each month’s rent, and the rent agreement", "Your landlord; your bank statement.",
+        ("rentrec", "From people and groups you paid or who paid you", "Rent receipts or bank and UPI proof of each month’s rent, and the rent agreement", "Your landlord; your bank statement.",
          "Pay by bank transfer or UPI so there is a record. Old regime only.", "hra-exemption", ["hra_c"]),
-        ("landlord", "Rent and homes", "Landlord’s name, address and PAN", "Ask your landlord.",
+        ("landlord", "From people and groups you paid or who paid you", "Landlord’s name, address and PAN", "Ask your landlord.",
          "The PAN is needed when your rent is over ₹1 lakh in the year.", "hra-exemption", ["hra_c"]),
-        ("lta", "Rent and homes", "Tickets or fare receipts for the leave travel", "The airline, railway or bus booking history.",
+        ("lta", "From your own records", "Tickets or fare receipts for the leave travel", "The airline, railway or bus booking history.",
          "Trips within India on leave; the old regime only.", "leave-travel-allowance", ["lta_c"]),
-        ("hlint", "Rent and homes", "Home-loan interest certificate for the year", "Your lender’s website or branch; it also splits the EMIs into interest and principal.",
+        ("hlint", "From your bank or lender", "Home-loan interest certificate for the year", "Your lender’s website or branch; it also splits the EMIs into interest and principal.",
          "The principal repaid goes under 80C (now 123). Keep the possession or completion date.", "home-loan-interest-24b", ["hl"]),
-        ("rentin", "Rent and homes", "Rent agreement, rent received each month and property tax receipts for a let-out home", "Your records; the municipality for property tax.",
+        ("rentin", "From your own records", "Rent agreement, rent received each month and property tax receipts for a let-out home", "Your records; the municipality for property tax.",
          "If the tenant cut TDS, ask them for the TDS certificate. Rent less 30% is taxed.", "30-percent-deduction-on-rent", ["rent_in"]),
-        ("hlet", "Rent and homes", "Interest certificate for a loan on a let-out home", "Your lender.",
+        ("hlet", "From your bank or lender", "Interest certificate for a loan on a let-out home", "Your lender.",
          "Interest on a let-out home has no ₹2 lakh limit, but a loss against other income is capped at ₹2 lakh a year.", "interest-on-a-let-out-home", ["hl_let"]),
-        ("c80", "Savings and deductions", "80C proofs: life insurance premium receipts, PPF passbook, ELSS and NSC statements, tax-saver FD receipt, tuition fee receipts",
+        ("c80", "From insurers and savings plans", "80C proofs: life insurance premium receipts, PPF passbook, ELSS and NSC statements, tax-saver FD receipt, tuition fee receipts",
          "Insurers, your bank or post office, the fund’s statement, the school.", "The limit is ₹1.5 lakh together; old regime only.", "section-80c", ["c80"]),
-        ("nps", "Savings and deductions", "NPS contribution statement", "The website or app of your NPS record-keeping agency.",
+        ("nps", "From insurers and savings plans", "NPS contribution statement", "The website or app of your NPS record-keeping agency.",
          "Your employer’s NPS contribution is on your payslip and Form 16. The extra ₹50,000 is yours.", "nps-extra-50000", ["nps"]),
-        ("d80", "Savings and deductions", "Health insurance premium certificate naming those covered", "Your insurer’s website or app.",
+        ("d80", "From insurers and savings plans", "Health insurance premium certificate naming those covered", "Your insurer’s website or app.",
          "Pay by any mode but cash. The limit is for you, your spouse and children together.", "health-insurance-80d", ["d80"]),
-        ("d80p", "Savings and deductions", "Premium receipt for your parents’ health policy, and proof of their age if they are seniors", "Your insurer.",
+        ("d80p", "From insurers and savings plans", "Premium receipt for your parents’ health policy, and proof of their age if they are seniors", "Your insurer.",
          "Parents have a separate limit; parents-in-law don’t count.", "parents-health-insurance-80d", ["d80p"]),
-        ("dis", "Savings and deductions", "Disability certificate from a medical authority, showing the percentage", "A government hospital or the authority your state names.",
+        ("dis", "From a doctor or hospital", "Disability certificate from a medical authority, showing the percentage", "A government hospital or the authority your state names.",
          "The disability has to be 40% or more. It covers you (80U) or a dependant (80DD).", "own-disability-80u", ["dis"]),
-        ("ddb", "Savings and deductions", "A specialist’s certificate for a listed disease, and the treatment bills", "The doctor or hospital that treated it.",
+        ("ddb", "From a doctor or hospital", "A specialist’s certificate for a listed disease, and the treatment bills", "The doctor or hospital that treated it.",
          "", "specified-diseases-80ddb", ["ddb"]),
-        ("e80", "Savings and deductions", "Education-loan interest certificate", "Your lender.",
+        ("e80", "From your bank or lender", "Education-loan interest certificate", "Your lender.",
          "Only the interest counts, for up to eight years; there is no upper limit.", "education-loan-interest-80e", ["e80"]),
-        ("g80", "Giving", "Donation receipts: the charity’s name, address, PAN and 80G registration number, your PAN, the amount and how you paid", "The charity.",
+        ("g80", "From people and groups you paid or who paid you", "Donation receipts: the charity’s name, address, PAN and 80G registration number, your PAN, the amount and how you paid", "The charity.",
          "Ask for the Form 10BE / 114 certificate. Cash over ₹2,000 gets no deduction.", "donations-80g", ["g80"]),
-        ("polit", "Giving", "Receipt from the political party and proof of non-cash payment", "The party.",
+        ("polit", "From people and groups you paid or who paid you", "Receipt from the political party and proof of non-cash payment", "The party.",
          "", "political-donations-80ggc", ["polit"]),
-        ("int", "Other income", "Interest certificates: savings, fixed and recurring deposits, post office, bonds", "Your bank’s website or app; the post office passbook.",
+        ("int", "From your bank or lender", "Interest certificates: savings, fixed and recurring deposits, post office, bonds", "Your bank’s website or app; the post office passbook.",
          "Form 16A shows any TDS. Interest is in your AIS. The ₹10,000 savings-interest deduction is old regime only.", "savings-interest-80tta", ["int"]),
-        ("div", "Other income", "Dividend statements", "Your depository or broker; the company or its registrar.",
+        ("div", "From brokers, funds and exchanges", "Dividend statements", "Your depository or broker; the company or its registrar.",
          "Dividends are taxed at your slab rate. They are in your AIS.", "", ["div"]),
-        ("senior", "Other income", "Age proof, and copies of the forms you gave banks to stop TDS (Form 121, earlier 15G and 15H)", "Your bank branches.",
+        ("senior", "From your own records", "Age proof, and copies of the forms you gave banks to stop TDS (Form 121, earlier 15G and 15H)", "Your bank branches.",
          "Seniors have a higher tax-free limit in the old regime and a ₹50,000 deposit-interest deduction.", "form-15g-15h", ["senior"]),
-        ("cgsh", "Capital gains", "Capital gains statement from your broker, and from each mutual fund registrar", "Your broker’s back office; the fund house or its registrar’s website.",
+        ("cgsh", "From brokers, funds and exchanges", "Capital gains statement from your broker, and from each mutual fund registrar", "Your broker’s back office; the fund house or its registrar’s website.",
          "Check purchase dates and costs line by line. Shares bought before 1 February 2018 have a special cost rule.", "shares-bought-before-february-2018", ["cg_sh"]),
-        ("cgprop", "Capital gains", "Sale deed and purchase deed, bills for improvements, brokerage, and the stamp-duty value at sale", "The registration office; your own records.",
+        ("cgprop", "From your own records", "Sale deed and purchase deed, bills for improvements, brokerage, and the stamp-duty value at sale", "The registration office; your own records.",
          "For property bought before April 2001, you need its value on 1 April 2001.", "property-bought-before-2001", ["cg_prop"]),
-        ("cgex", "Capital gains", "Proof that you reinvested: the new house deed, 54EC bond allotment, or a Capital Gains Account deposit slip", "The registrar, the bond issuer or the bank.",
+        ("cgex", "From your own records", "Proof that you reinvested: the new house deed, 54EC bond allotment, or a Capital Gains Account deposit slip", "The registrar, the bond issuer or the bank.",
          "Each exemption has its own deadline, and a Capital Gains Account must be used by the return’s due date.", "section-54-new-house", ["cg_prop"]),
-        ("esop", "Capital gains", "Grant, vest and exercise dates and values, your employer’s perquisite statement, and the sale statements", "Your employer or the plan’s portal; the broker.",
+        ("esop", "From brokers, funds and exchanges", "Grant, vest and exercise dates and values, your employer’s perquisite statement, and the sale statements", "Your employer or the plan’s portal; the broker.",
          "Perquisite tax is taken in your salary; the sale is a capital gain.", "hold-esop-shares-for-long-term-rates", ["esop"]),
-        ("foreign", "Capital gains", "Statements for foreign accounts, shares and property, and proof of foreign tax paid", "Your foreign bank, broker or employer’s plan.",
+        ("foreign", "From brokers, funds and exchanges", "Statements for foreign accounts, shares and property, and proof of foreign tax paid", "Your foreign bank, broker or employer’s plan.",
          "Foreign assets are reported in their own schedule even when they earned nothing.", "foreign-tax-credit-on-rsus", ["foreign", "esop"]),
-        ("crypto", "Capital gains", "Exchange statements for every trade and transfer of crypto, and the TDS statements", "Each exchange’s tax or report section.",
+        ("crypto", "From brokers, funds and exchanges", "Exchange statements for every trade and transfer of crypto, and the TDS statements", "Each exchange’s tax or report section.",
          "Crypto gains are taxed at 30% and losses can’t be set off.", "", ["crypto"]),
-        ("biz", "Business and freelance", "Bank statements, invoices, expense bills, TDS certificates, and GST returns if you are registered", "Your accounts; the GST portal; your clients.",
+        ("biz", "From your own records", "Bank statements, invoices, expense bills, TDS certificates, and GST returns if you are registered", "Your accounts; the GST portal; your clients.",
          "Under the presumptive schemes you still need your receipts total.", "presumptive-tax-for-professionals", ["biz"]),
-        ("agri", "Special cases", "Land records and sale bills for your farm income", "The land records office; your buyers.",
+        ("agri", "From your own records", "Land records and sale bills for your farm income", "The land records office; your buyers.",
          "Farm income is tax-free but is counted to work out the rate on your other income if it is over ₹5,000.", "agricultural-income", ["agri"]),
-        ("gifts", "Special cases", "Gift deeds or bank proof, and proof of relationship for gifts from relatives", "The giver.",
+        ("gifts", "From people and groups you paid or who paid you", "Gift deeds or bank proof, and proof of relationship for gifts from relatives", "The giver.",
          "Gifts from relatives are tax-free; from others, money and other property each have their own ₹50,000 limit.", "gifts-from-relatives", ["gift"]),
-        ("loss", "Special cases", "Acknowledgements and computations of the earlier years’ returns where the loss arose", "Your e-filing account, under filed returns.",
+        ("loss", "On the e-filing portal", "Acknowledgements and computations of the earlier years’ returns where the loss arose", "Your e-filing account, under filed returns.",
          "A loss can be carried forward only if it was in a return filed on time.", "carry-forward-losses", ["loss"]),
-        ("nri", "Special cases", "Passport pages showing your days in India, a tax residency certificate, and NRO and NRE statements", "Your passport; your foreign tax office; your bank.",
+        ("nri", "From your own records", "Passport pages showing your days in India, a tax residency certificate, and NRO and NRE statements", "Your passport; your foreign tax office; your bank.",
          "Your days in India decide your residential status.", "dtaa-relief-and-foreign-tax-credit", ["nri"]),
-        ("challan", "Tax you have paid", "Challans for advance tax and self-assessment tax: BSR code, serial number and date", "The e-filing portal’s e-Pay Tax history or your bank’s challan receipt.",
+        ("challan", "On the e-filing portal", "Challans for advance tax and self-assessment tax: BSR code, serial number and date", "The e-filing portal’s e-Pay Tax history or your bank’s challan receipt.",
          "These are needed to enter the tax in your return.", "pay-self-assessment-tax-before-filing", ["adv"]),
     ]
+    PLACES = ["On the e-filing portal",
+              "From your employer",
+              "From your bank or lender",
+              "From brokers, funds and exchanges",
+              "From insurers and savings plans",
+              "From a doctor or hospital",
+              "From people and groups you paid or who paid you",
+              "From your own records"]
     for it in items:
+        assert it[1] in PLACES, it[0]
         assert it[5] == "" or it[5] in ui.BYSLUG, it[0]
+    # The first screen: income types as chips. The rest sit under one closed line, which tools.js opens by itself when a
+    # saved visit or a shared link has something ticked there. Ids and defaults are the ones links and saved visits use.
+    chips = [("sal", "Salary", True), ("int", "Interest", True), ("rent_in", "Rent received", False), ("div", "Dividends", False),
+             ("cg_sh", "Shares or funds sold", False), ("cg_prop", "Property sold", False), ("biz", "Business or freelance", False),
+             ("esop", "ESOPs or foreign shares", False), ("crypto", "Crypto", False), ("agri", "Farm income", False),
+             ("gift", "Gifts over ₹50,000", False)]
     qs = [
-        ("About you", [("sal", "I have a salary", True), ("prev", "I changed jobs or had two employers", False),
-                       ("senior", "I am 60 or older", False), ("nri", "I was a non-resident for part of the year", False)]),
-        ("Income", [("rent_in", "I earn rent from a house", False), ("int", "I earn bank or deposit interest", True),
-                    ("div", "I get dividends", False), ("cg_sh", "I sold shares or mutual funds", False),
-                    ("cg_prop", "I sold property", False), ("esop", "I have ESOPs, RSUs or foreign shares", False),
-                    ("crypto", "I traded crypto", False), ("biz", "I have business or freelance income", False),
-                    ("agri", "I have farm income", False), ("gift", "I received gifts over ₹50,000", False),
-                    ("arrears", "I got salary arrears", False), ("loss", "I have a loss to carry forward", False)]),
         ("What you claim", [("hra_c", "I pay rent and claim HRA", False), ("lta_c", "I claim leave travel allowance", False),
                             ("c80", "I invest under 80C, now section 123 (PPF, ELSS, insurance, tuition fees)", False), ("nps", "I put money in NPS", False),
                             ("d80", "I pay health insurance for my family", False), ("d80p", "I pay health insurance for my parents", False),
                             ("dis", "I or a dependant has a disability", False), ("ddb", "I pay for treatment of a listed disease", False),
                             ("e80", "I repay an education loan", False), ("hl", "I repay a loan on the home I live in", False),
                             ("hl_let", "I repay a loan on a home I let out", False), ("g80", "I give to charity", False),
-                            ("polit", "I give to a political party", False), ("adv", "I paid advance or self-assessment tax", False),
-                            ("foreign", "I have foreign accounts, shares or property", False)]),
+                            ("polit", "I give to a political party", False)]),
+        ("About you", [("prev", "I changed jobs or had two employers", False), ("senior", "I am 60 or older", False),
+                       ("nri", "I was a non-resident for part of the year", False), ("arrears", "I got salary arrears", False),
+                       ("adv", "I paid advance or self-assessment tax", False), ("loss", "I have a loss to carry forward", False),
+                       ("foreign", "I have foreign accounts, shares or property", False)]),
     ]
-    form = ""
-    for head, rows in qs:
-        form += ui.fs(head, "".join(chk(i, t, on=on) for i, t, on in rows))
+    form = ui.fs("Tap each income you had", '<div class="doc-chips">' + "".join(chk(i, t, on=on) for i, t, on in chips) + "</div>")
+    form += ('<details class="opt2 doc-more"><summary>Add tax breaks and other facts <small>Rent, loans, insurance, donations, job change</small></summary>'
+             + "".join(ui.fs(head, "".join(chk(i, t, on=on) for i, t, on in rows)) for head, rows in qs) + "</details>")
     # ticks "when" lists use the question ids above; check each exists
-    ids = {i for _, rows in qs for i, _, _ in rows}
+    ids = {i for i, _, _ in chips} | {i for _, rows in qs for i, _, _ in rows}
     for it in items:
         assert all(w in ids for w in it[6]), (it[0], it[6])
     checklist = dict(
         slug="documents-checklist",
-        next=[("ca-handoff-pack", "CA hand-off pack: everything on one printable page"), ("tds-reconciliation", "Match your TDS with Form 26AS"),
+        next=[("pre-filing-checklist", "Got the papers? The steps to file, in order"),
+              ("ca-handoff-pack", "CA hand-off pack: everything on one printable page"), ("tds-reconciliation", "Match your TDS with Form 26AS"),
               ("document-redactor", "Redact a document photo before you share it", "en")],  # round-67 document-redactor
         group="filing",
         order=10,
@@ -466,8 +512,7 @@ def tools(ui):
         blurb="A personal list of the papers you need to file and to claim each break, with where to get each one. Ticks stay in your browser.",
         keywords=["documents", "checklist", "papers", "proofs", "rent receipts", "form 10e", "form 39", "80g receipt", "interest certificate", "what to keep"],
         h1="Documents you need to file",
-        lede="Tell us what applies to you and get the list of papers you need for your return and for each break you claim, "
-             "with where to get each one. Tick them off as you collect them: the ticks stay in this browser.",
+        lede="Tap the income you had. You get one list of papers, sorted by where to get them. Your ticks stay in this browser.",
         form=form,
         script="t/doc-checklist.js",  # no doc-parse.js: the checklist reads no documents (R62 page budgets)
         example={"hra_c": "1", "c80": "1", "d80": "1", "cg_sh": "1", "hl": "1"},
@@ -478,12 +523,12 @@ def tools(ui):
         empty="Choose what applies to you to get your list.",
         assume="The list covers the common cases for individuals. Your own situation may need more, so ask a chartered accountant if you have business income, foreign income or a large sale.",
         data=dict(items=[dict(id=i, group=g, title=t, where=w, tip=tp, brk=(brk(b) if b else None), when=wh) for i, g, t, w, tp, b, wh in items],
-                  groups=[g for g in dict.fromkeys(i[1] for i in items)],
+                  groups=PLACES,
                   tools=dict(reader=ui.BASE + "form-16-reader/", recon=ui.BASE + "tds-reconciliation/")),
         sections=[
             ("How it works", ui.steps([
-                ("Tick what applies", "Answer the questions about your income and the breaks you claim. The first group is on by default for most salaried people; change it."),
-                ("Collect the papers", "Each line says where to get the paper and what to check on it. Tick it when you have it. The ticks stay in this browser."),
+                ("Tap what applies", "Choose the income you had. Salary and interest are already on; tap to turn them off. Open the line below for rent, loans, insurance and other tax breaks."),
+                ("Collect the papers", "The list is sorted by where to get each paper. Each line says where to get the paper and what to check on it. Tick it when you have it. The ticks stay in this browser."),
                 ("Keep them for years", "You don’t send these papers with your return, but keep them: the department can ask for them for several years."),
                 ("Print the list", "Use ‘Print or save as PDF’ to take it with you or share it with whoever files for you."),
             ])),

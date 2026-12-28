@@ -11,13 +11,12 @@ PAGE = dict(
     desc="रिटर्न भरने और हर छूट या कटौती लेने के लिए ज़रूरी काग़ज़ों की आपकी अपनी सूची, हर एक कहाँ से मिलेगा इसके साथ। टिक आपके ब्राउज़र में रहते हैं।",
     blurb="रिटर्न और हर छूट के लिए ज़रूरी काग़ज़ों की आपकी सूची, हर एक कहाँ से मिलेगा।",
     h1="रिटर्न भरने के लिए ज़रूरी काग़ज़",
-    lede="बताएँ कि आप पर क्या लागू होता है, और अपने रिटर्न व हर छूट या कटौती के लिए ज़रूरी काग़ज़ों की सूची पाएँ, हर एक कहाँ से मिलेगा इसके साथ। "
-         "जैसे-जैसे जुटाएँ, टिक करते जाएँ: टिक इसी ब्राउज़र में रहते हैं।",
+    lede="जो आय हुई, उस पर टैप करें। काग़ज़ों की एक सूची मिलेगी, इस हिसाब से कि कौन-सा काग़ज़ कहाँ मिलेगा। टिक इसी ब्राउज़र में रहते हैं।",
     small="सूची व्यक्तियों के आम मामलों के लिए है। आपकी स्थिति में और भी चाहिए हो सकता है; कारोबार की आय, विदेशी आय या कोई बड़ी बिक्री हो तो "
           "चार्टर्ड अकाउंटेंट से पूछें। " + SHORT,
     secs=[("यह कैसे काम करता है", [
-        "<b>जो लागू हो उस पर टिक करें:</b> अपनी आय और ली जाने वाली छूटों के सवालों के जवाब दें। पहला समूह ज़्यादातर वेतनभोगियों के लिए पहले से चुना है; बदल लें।",
-        "<b>काग़ज़ जुटाएँ:</b> हर लाइन बताती है कि काग़ज़ कहाँ मिलेगा और उसमें क्या जाँचना है। मिल जाए तो टिक करें।",
+        "<b>जो लागू हो उस पर टैप करें:</b> जो आय हुई, उसे चुनें। वेतन और ब्याज पहले से चुने हैं; हटाने के लिए टैप करें। किराया, लोन, बीमा और दूसरी छूटों के लिए नीचे वाली लाइन खोलें।",
+        "<b>काग़ज़ जुटाएँ:</b> सूची इस हिसाब से बनी है कि काग़ज़ कहाँ मिलेगा। हर लाइन बताती है कि काग़ज़ कहाँ मिलेगा और उसमें क्या जाँचना है। मिल जाए तो टिक करें।",
         "<b>सालों तक रखें:</b> ये काग़ज़ रिटर्न के साथ नहीं भेजे जाते, पर विभाग कई साल तक माँग सकता है।",
         "<b>सूची प्रिंट करें:</b> साथ ले जाने या रिटर्न भरने वाले को देने के लिए ‘प्रिंट करें या PDF सहेजें’ इस्तेमाल करें।"]),
           ("सवाल", [
@@ -29,20 +28,9 @@ PAGE = dict(
 W = {}
 
 E = {
-    "I have a salary": "मुझे वेतन मिलता है",
     "I changed jobs or had two employers": "मैंने नौकरी बदली या दो नियोक्ता थे",
     "I am 60 or older": "मेरी उम्र 60 या ज़्यादा है",
     "I was a non-resident for part of the year": "साल के कुछ हिस्से में मैं अनिवासी था",
-    "Income": "आय",
-    "I earn rent from a house": "मुझे मकान से किराया मिलता है",
-    "I earn bank or deposit interest": "मुझे बैंक या जमा पर ब्याज मिलता है",
-    "I get dividends": "मुझे डिविडेंड मिलता है",
-    "I sold shares or mutual funds": "मैंने शेयर या म्यूचुअल फ़ंड बेचे",
-    "I sold property": "मैंने संपत्ति बेची",
-    "I have ESOPs, RSUs or foreign shares": "मेरे पास ESOP, RSU या विदेशी शेयर हैं",
-    "I traded crypto": "मैंने क्रिप्टो का लेन-देन किया",
-    "I have farm income": "मेरी खेती की आय है",
-    "I received gifts over ₹50,000": "मुझे ₹50,000 से ज़्यादा के उपहार मिले",
     "I got salary arrears": "मुझे वेतन का बकाया (arrears) मिला",
     "What you claim": "आप क्या दावा करते हैं",
     "I pay rent and claim HRA": "मैं किराया देता हूँ और HRA लेता हूँ",
@@ -63,11 +51,6 @@ E = {
     "Your documents": "आपके काग़ज़",
     "CA hand-off pack: everything on one printable page": "CA को देने वाला पैक: सब कुछ एक प्रिंट होने वाले पन्ने पर",
     "Match your TDS with Form 26AS": "अपना TDS Form 26AS से मिलाएँ",
-    "To start": "शुरू करने के लिए",
-    "Rent and homes": "किराया और घर",
-    "Savings and deductions": "बचत और कटौतियाँ",
-    "Business and freelance": "कारोबार और फ़्रीलांस",
-    "Tax you have paid": "आपका चुकाया कर",
     "PAN, linked to Aadhaar": "आधार से जुड़ा PAN",
     "Your PAN card; the link status is on the e-filing portal.": "आपका PAN कार्ड; जुड़ने की स्थिति ई-फ़ाइलिंग पोर्टल पर है।",
     "Check the link before you start and link it first if it isn’t.": "शुरू करने से पहले लिंक जाँचें, और न जुड़ा हो तो पहले जोड़ें।",
@@ -206,7 +189,6 @@ P += [
 # texts of this page's data that other modules translate too (each page's browser chunk carries only its own)
 E.update({
     "30% off rent, with no bills": "किराये पर 30% की कटौती, बिना बिलों के",
-    "Capital gains": "पूँजीगत लाभ",
     "Carry forward losses": "घाटा आगे ले जाएँ",
     "Check AIS and Form 26AS before you file": "रिटर्न से पहले AIS और Form 26AS जाँचें",
     "Claim a TDS refund": "TDS रिफ़ंड लें",
@@ -216,7 +198,6 @@ E.update({
     "Donations to registered charities": "पंजीकृत धर्मार्थ संस्थाओं को दान",
     "Full home loan interest on a let-out home": "किराये पर दिए घर पर होम लोन का पूरा ब्याज",
     "Gifts from relatives, on marriage and by inheritance": "रिश्तेदारों से, शादी पर और विरासत में उपहार",
-    "Giving": "दान",
     "HRA exemption": "HRA छूट",
     "Health insurance for you and your family": "आपके और परिवार के लिए स्वास्थ्य बीमा",
     "Health insurance for your parents": "माता-पिता के लिए स्वास्थ्य बीमा",
@@ -225,7 +206,6 @@ E.update({
     "Interest on an education loan": "शिक्षा ऋण पर ब्याज",
     "Leave travel allowance (LTA)": "यात्रा भत्ता (LTA)",
     "NPS: an extra ₹50,000 over 80C": "NPS: 80C के ऊपर ₹50,000 अतिरिक्त",
-    "Other income": "दूसरी आय",
     "Pay any tax due before you file, and early": "बकाया कर रिटर्न से पहले, और जल्दी चुकाएँ",
     "Presumptive tax for professionals": "पेशेवरों के लिए अनुमानित कर",
     "Property owned before April 2001: use its 2001 value as your cost": "अप्रैल 2001 से पहले की संपत्ति: 2001 का मूल्य लागत मानें",
@@ -234,7 +214,6 @@ E.update({
     "Section 80C, up to ₹1.5 lakh": "Section 80C, ₹1.5 lakh तक",
     "Sell a house and put the gain into another": "घर बेचें और लाभ दूसरे घर में लगाएँ",
     "Shares bought before 1 February 2018 keep their 2018 value": "1 फ़रवरी 2018 से पहले ख़रीदे शेयरों का 2018 वाला मूल्य बना रहता है",
-    "Special cases": "ख़ास मामले",
     "Stop TDS on interest with Form 121, the old 15G and 15H": "Form 121 (पुराने 15G और 15H) से ब्याज पर TDS रोकें",
     "Tax-free agricultural income": "कर-मुक्त खेती की आय",
     "Treatment of specified serious diseases": "चुनी हुई गंभीर बीमारियों का इलाज",
@@ -242,3 +221,30 @@ E.update({
     "Your own disability": "आपकी अपनी विकलांगता",
     "₹10,000 of savings account interest": "बचत खाते का ₹10,000 ब्याज",
 })
+
+# ---- BEGIN round-95 documents-checklist: income chips and the list by where to get each paper
+E.update({
+    "Tap each income you had": "जो-जो आय हुई, उस पर टैप करें",
+    "Interest": "ब्याज",
+    "Rent received": "मिला किराया",
+    "Dividends": "डिविडेंड",
+    "Shares or funds sold": "शेयर या फ़ंड बेचे",
+    "Property sold": "संपत्ति बेची",
+    "Business or freelance": "कारोबार या फ़्रीलांस",
+    "ESOPs or foreign shares": "ESOP या विदेशी शेयर",
+    "Crypto": "क्रिप्टो",
+    "Farm income": "खेती की आय",
+    "Gifts over ₹50,000": "₹50,000 से ज़्यादा के उपहार",
+    "Add tax breaks and other facts": "टैक्स छूट और दूसरी बातें जोड़ें",
+    "Rent, loans, insurance, donations, job change": "किराया, लोन, बीमा, दान, नौकरी बदलना",
+    "On the e-filing portal": "ई-फ़ाइलिंग पोर्टल पर",
+    "From your employer": "आपके नियोक्ता से",
+    "From your bank or lender": "आपके बैंक या लोन देने वाले से",
+    "From brokers, funds and exchanges": "ब्रोकर, फ़ंड और एक्सचेंज से",
+    "From insurers and savings plans": "बीमा कंपनियों और बचत योजनाओं से",
+    "From a doctor or hospital": "डॉक्टर या अस्पताल से",
+    "From people and groups you paid or who paid you": "जिन्हें आपने पैसे दिए या जिनसे मिले, उनसे",
+    "From your own records": "आपके अपने रिकॉर्ड से",
+    "Got the papers? The steps to file, in order": "काग़ज़ मिल गए? रिटर्न भरने के क़दम, क्रम से",
+})
+# ---- END round-95 documents-checklist

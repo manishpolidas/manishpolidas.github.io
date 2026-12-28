@@ -68,6 +68,7 @@ def tools(ui):
         next=[("death-in-family-path", "The whole list: what to do after a death, in order", "en"),
               ("bank-claim-after-death", "Claim their bank account", "en"),
               ("legal-heir-share-calculator", "No will? Who gets how much", "en"),
+              ("investment-complaint-route", "Company or registrar not replying? Go to SEBI", "en"),  # round-95
               ("inherited-gifted-asset-cost-finder", "The cost to use if you ever sell", "en"),
               ("physical-share-transfer-window", "Old paper shares still in a seller’s name", "en"),
               ("nomination-planner", "Check the nominees on your own accounts", "en")],

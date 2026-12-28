@@ -4665,6 +4665,18 @@ Q("ayushman-card-at-70", "misc", "Can my parent get the Ayushman card at 70?",
   tl=["ayushman-70-checker", "senior-doorstep-banking"], alt=["ayushman card above 70", "vay vandana card", "ayushman card with cghs", "70 saal ayushman card"],
   kw="ayushman vay vandana pmjay senior 70 hospital card cghs echs", s=["pib"], ck="2026-12-28")
 # ---- END round-109 pm-vidyalaxmi-checker, pmay-interest-subsidy-checker, ayushman-70-checker
+# ---- BEGIN round-110 refund-not-received, pmjjby-pmsby-cover-checker (portal manuals and PIB notes, read 28 December 2026)
+Q("refund-late-or-failed", "filing", "My refund is late or failed. What do I do?",
+  "The portal says 4 to 5 weeks from e-verifying is usual. Late? Send a grievance on the portal, to CPC-ITR. Failed? Fix and validate your bank account, then use Refund Reissue. "
+  "Ignore messages with a refund link: they are fake.",
+  tl=["refund-not-received", "refund-estimator"], alt=["refund failed what to do", "refund issued but not in bank", "itr refund late complaint", "refund reissue request", "refund grievance"],
+  kw="refund late failed reissue grievance not credited bank", s=["efile"], ck="2026-12-28")
+Q("pmjjby-pmsby-claim", "misc", "How does the family claim PMJJBY or PMSBY money?",
+  "Go to the bank that took the ₹436 or ₹20 and ask for the claim form. PMJJBY pays ₹2 lakh on death from any cause, PMSBY ₹2 lakh on death by accident. "
+  "The insurer decides. Never pay a fee to get it.",
+  tl=["pmjjby-pmsby-cover-checker", "death-in-family-path"], alt=["pmjjby claim after death", "pmsby accident claim", "2 lakh bank insurance claim", "pmjjby age limit 55", "436 bima claim kaise kare"],
+  kw="pmjjby pmsby claim nominee death accident 2 lakh jeevan jyoti suraksha bima", s=["pib"], ck="2026-12-28")
+# ---- END round-110 refund-not-received, pmjjby-pmsby-cover-checker
 
 def pages(ui):
     E = ui.E

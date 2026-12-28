@@ -92,7 +92,8 @@ def tools(ui):
         out_title="Your list, in order",
         assume="The steps depend only on your answers. Dates are our suggestion unless marked fixed. Return dates are for a person with no tax audit, from the site’s tax calendar.",
         small="Information, not advice. If the family disagrees, or there are large debts, see a lawyer before you share anything out.",
-        next=[("family-emergency-tax-file", "One page with where everything is, for your own family", "en")],
+        next=[("family-emergency-tax-file", "One page with where everything is, for your own family", "en"),
+              ("pmjjby-pmsby-cover-checker", "₹436 or ₹20 in the passbook? Check for insurance", "en")],  # round-110
         sections=[
             ("A worked example", "<p>Ravi’s father died on 5 December 2026. He had a job, a bank account and a life insurance policy, and left no will. Ravi’s list starts with the first days, when only the "
              "urgent papers matter. The death certificate comes around 19 December, and the insurance and bank claims around 30 December and 4 January. The PF insurance and the heirs come after that. "

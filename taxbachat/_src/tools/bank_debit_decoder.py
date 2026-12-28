@@ -65,7 +65,8 @@ def tools(ui):
         form=form, script="t/bank-debit.js", css=CSS, data=D, layout="stack",
         example={"amt": "436", "mon": "6", "know": "ns"},
         empty="Enter the amount taken from your account.", out_title="What it probably was",
-        next=[("inoperative-account-reactivation", "Charged on an account you do not use? Check it", "en"),  # round-93
+        next=[("pmjjby-pmsby-cover-checker", "₹436 or ₹20? See what it covers and how to claim", "en"),  # round-110
+              ("inoperative-account-reactivation", "Charged on an account you do not use? Check it", "en"),  # round-93
               ("autopay-mandate-checker", "Autopay you did not expect? Check it", "en"),
               ("online-fraud-money-back-checker", "Nobody in the family knows it? What the bank must return", "en"),
               ("atm-and-balance-charge-checker", "ATM or low balance charge? Check it", "en"),

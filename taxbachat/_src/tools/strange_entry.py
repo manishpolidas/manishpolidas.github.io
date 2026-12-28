@@ -22,7 +22,9 @@ VERIFIED = "2026-12-27"
 SRC = [("e-filing portal: AIS FAQs (how to give feedback, acknowledgement, consolidated feedback file), read 27 "
         "December 2026", "https://www.incometax.gov.in/iec/foportal/ais-faq"),
        ("e-filing portal: AIS (Annual Information Statement) help",
-        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/ais-annual-information-statement")]
+        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/ais-annual-information-statement"),
+       ("e-filing portal: Submit Grievances user manual (offices and categories), read 28 December 2026",
+        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/submit-grievance-UM")]
 
 KIND = [("int", "Interest (savings, deposit)"), ("div", "Dividend"), ("sal", "Salary"), ("rent", "Rent received"),
         ("sec", "Sale or purchase of shares or mutual funds"), ("prop", "Sale or purchase of property"),
@@ -111,6 +113,13 @@ def tools(ui):
                 "Possible PAN misuse: a reporter you never dealt with. It can also be the reporter typing a wrong PAN, "
                 "so ask them first before assuming fraud.",
             ])),
+            ("Who has to correct it", ui.bullets([  # round-110
+                "TDS or TCS entry: the person who cut or collected the tax, by correcting its TDS or TCS return.",
+                "Interest, sale, cash or card entry: the bank, company, fund or registrar that reported it.",
+                "You: give feedback, keep the receipt, and report the right figure in your return.",
+                "No answer on a TDS entry? The portal’s grievance form has the office CPC-TDS, with “Inaccuracy of TDS/TCS in Form 26AS” on its list.",
+                "Stuck on the AIS itself? The portal lists an AIS helpline: 1800 103 4215, Monday to Friday, 9:30 am to 6 pm.",
+            ]) + "<p class=\"small\">The helpline and grievance office are from the e-filing portal, read 28 December 2026.</p>"),
             ("If someone may be using your PAN", ui.bullets([
                 "Write to the reporter with your PAN masked except the last four characters, and ask what KYC "
                 "documents they hold for the account.",

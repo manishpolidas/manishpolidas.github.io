@@ -41,6 +41,24 @@
    "expect": {
     "n.count": 8
    }
+  },
+  {
+   "name": "Round 95: all 11 income chips on. 5 always + payslip, interest, rent, dividends, shares, property sold 2, business, ESOP 1 + foreign 1, crypto, farm, gifts = 18",
+   "in": {
+    "rent_in": true, "div": true, "cg_sh": true, "cg_prop": true, "biz": true, "esop": true, "crypto": true, "agri": true, "gift": true
+   },
+   "expect": {
+    "n.count": 18
+   }
+  },
+  {
+   "name": "Round 95: a link made before the chips (rent, 80C, home loan, job change): 7 + rent 2 + 80C + Form 124 + loan + old employer = 13",
+   "in": {
+    "hra_c": true, "c80": true, "hl": true, "prev": true
+   },
+   "expect": {
+    "n.count": 13
+   }
   }
  ]
 }

@@ -223,6 +223,21 @@
    "expect": {
     "empty": true
    }
+  },
+  {
+   "name": "Round 108: costs left blank, listed work, 20 lakh: 50% scheme profit 10,00,000 is under the rebate limit, tax 0; the page says no cost figures are needed",
+   "in": {"ind": 2000000, "tdsr": "0"},
+   "expect": {"n.pres": 1000000, "n.exp": 0, "n.tax": 0, "hint": "~needs no cost figures", "sub": "~costs are not counted yet"}
+  },
+  {
+   "name": "Round 108: costs left blank, other work: taxed on all the fees, so the page asks for costs; books depend on section 62(2)",
+   "in": {"ind": 1000000, "tdsr": "0", "prof": "no"},
+   "expect": {"n.eligible": 0, "n.actual": 1000000, "hint": "~Add your costs"}
+  },
+  {
+   "name": "Round 108: other work: books are tested by profit and fees, section 62(2)",
+   "in": {"ind": 1000000, "tdsr": "0", "prof": "no", "othx": 100000},
+   "expect": {"n.actual": 900000, "hint": "~section 62(2)"}
   }
  ]
 }

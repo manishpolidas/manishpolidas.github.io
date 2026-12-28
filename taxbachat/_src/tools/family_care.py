@@ -38,19 +38,23 @@ def tools(ui):
 def _health(ui):
     fld, chk, sel = ui.fld, ui.chk, ui.sel
     yrs = [("1", "One year"), ("2", "Two years"), ("3", "Three years"), ("5", "Five years")]
+    # round-108 H32: two premiums and two age ticks first, the rest folded. Every box keeps its name and default; a fold with a figure
+    # in it opens by itself (openFilled in static/tools.js).
     form = (
         ui.fs("You, your spouse and your children",
-              chk("selfsr", "You or your spouse is 60 or older", "Raises the limit from ₹25,000 to ₹50,000")
-              + fld("pself", "Health insurance premium paid", "Paid by card, UPI, net banking or cheque, not cash", "20,000")
-              + sel("yself", "Years of cover that premium pays for", yrs, "A multi-year premium is spread equally over the years", pick="1")
-              + fld("cself", "Preventive health check-up", "Cash is allowed; ₹5,000 in all, for the whole family and parents together")
-              + fld("bself", "Medical bills of a senior with no health insurance", "You or your spouse, 60 or older, paid by bank, card or UPI"))
+              fld("pself", "Health insurance premium paid", "Paid by card, UPI, net banking or cheque, not cash", "20,000")
+              + chk("selfsr", "You or your spouse is 60 or older", "Raises the limit from ₹25,000 to ₹50,000"))
         + ui.fs("Your parents",
-                chk("parsr", "A parent is 60 or older", "Raises the limit from ₹25,000 to ₹50,000")
-                + fld("ppar", "Health insurance premium you paid for them", "From your own account", "30,000")
-                + sel("ypar", "Years of cover that premium pays for", yrs, pick="1")
-                + fld("cpar", "Preventive health check-up for them")
-                + fld("bpar", "Medical bills of a senior parent with no health insurance"))
+                fld("ppar", "Health insurance premium you paid for them", "From your own account", "30,000")
+                + chk("parsr", "A parent is 60 or older", "Raises the limit from ₹25,000 to ₹50,000"))
+        + ui.opt("A premium for more than one year",
+                 sel("yself", "Years your family’s premium pays for", yrs, "A multi-year premium is spread equally over the years", pick="1")
+                 + sel("ypar", "Years your parents’ premium pays for", yrs, pick="1"), "If paid in one go")
+        + ui.opt("Check-ups and medical bills",
+                 fld("cself", "Preventive health check-up for you and your family", "Cash is allowed; ₹5,000 in all, for the whole family and parents together")
+                 + fld("cpar", "Preventive health check-up for your parents")
+                 + fld("bself", "Medical bills of a senior with no health insurance", "You or your spouse, 60 or older, paid by bank, card or UPI")
+                 + fld("bpar", "Medical bills of a senior parent with no health insurance"), "Senior with no insurance")
         + ui.opt("Your tax saved (old regime)",
                  fld("inc", "Your income taxed at slab rates, old regime", "After the standard deduction and other deductions, before 80D", "10,00,000")
                  + fld("age", "Your age on 31 March 2027", "", "35", p="age"), small="To see the tax saved")
@@ -85,7 +89,9 @@ def _health(ui):
                 ("Bills for an uninsured senior", "If a senior (60 or older) has no health insurance at all, their medical bills "
                  "count instead of a premium, up to the same limit, paid by any mode but cash."),
                 ("Multi-year premiums", "If you pay premiums for several years in one go, the deduction is spread equally over the "
-                 "years the cover lasts, not claimed at once."),
+                 "tax years in which the cover is in force, not claimed at once (section 126(8) and (10)). A three-year policy that starts "
+                 "in the middle of a tax year runs into a fourth. This page divides by the years you pick; to split by tax year, use the "
+                 + ui.tool("health-deduction-proof-checker", "health deduction proof checker") + "."),
             ])),
             ("A worked example", "<p>Meera, 35, pays ₹20,000 for her own cover and ₹30,000 for her mother, 66. Her income is "
              "₹10 lakh in the old regime.</p>" + ui.bullets([

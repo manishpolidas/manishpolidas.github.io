@@ -323,27 +323,35 @@ def tools(ui):
 
     # ------------------------------------------------------------------ freelancer
     states = [("", "Pick your state")] + sorted(((c, n) for c, n in ui.C.STATES.items()), key=lambda x: x[1])
+    # round-108 H19: fees and kind of work first, the rest folded. Every box keeps its name and default; a fold with a figure in it
+    # opens by itself (openFilled in static/tools.js).
     f_form = (
         fs("Your fees for tax year 2026-27",
            fld("ind", "From clients in India", "What you billed for the year, before TDS and without GST", "12,00,000")
-           + seg("tdsr", "TDS your Indian clients cut", [("10", "10%"), ("2", "2%"), ("0", "None")],
-                 "10% on professional fees, 2% on technical services. Section 194J, now section 393")
            + fld("abr", "From clients abroad", "In rupees, as credited to your bank", "6,00,000")
            + seg("prof", "Your work", [("yes", "Listed profession"), ("no", "Other work")],
                  "Listed: information technology, engineering, architecture, interior decoration, technical "
                  "consultancy, medicine, law, accountancy, film artists, company secretaries. Writing, marketing, "
                  "photography and graphic design are not on the list"))
-        + fs("Your expenses for the work",
-             fld("rent", "Rent for your home for the year", "Leave blank if you own it", "3,60,000")
-             + fld("share", "Share of your home used for work, %", "A room used only for work, or a fair share",
-                   "20", dec=True)
-             + fld("net", "Internet and phone, work share", "", "24,000")
-             + fld("lap", "Laptop or equipment bought this year", "Written off at 40% a year", "1,20,000")
-             + seg("lapd", "When you started using it", [("early", "By 3 Oct 2026"), ("late", "After 3 Oct 2026")],
-                   "Used under 180 days in the year: half the rate")
-             + fld("soft", "Software, subscriptions and tools", "", "30,000")
-             + fld("trav", "Travel for work", "", "")
-             + fld("othx", "Other expenses", "Co-working, accountant’s fees, depreciation on older equipment", ""))
+        + opt("Your costs, to compare with books",
+              fld("rent", "Rent for your home for the year", "Leave blank if you own it", "3,60,000")
+              + fld("share", "Share of your home used for work, %", "A room used only for work, or a fair share",
+                    "20", dec=True)
+              + fld("net", "Internet and phone, work share", "", "24,000")
+              + fld("lap", "Laptop or equipment bought this year", "Written off at 40% a year", "1,20,000")
+              + seg("lapd", "When you started using it", [("early", "By 3 Oct 2026"), ("late", "After 3 Oct 2026")],
+                    "Used under 180 days in the year: half the rate")
+              + fld("soft", "Software, subscriptions and tools", "", "30,000")
+              + fld("trav", "Travel for work", "", "")
+              + fld("othx", "Other expenses", "Co-working, accountant’s fees, depreciation on older equipment", ""),
+              "Needed for other work")
+        + opt("TDS, tax paid and cash fees",
+              seg("tdsr", "TDS your Indian clients cut", [("10", "10%"), ("2", "2%"), ("0", "None")],
+                  "10% on professional fees, 2% on technical services. Section 194J, now section 393")
+              + fld("paid", "Advance tax already paid", "")
+              + fld("cashr", "Fees received in cash", "Over 5% of your fees in cash lowers the 50% scheme’s limit to "
+                    "₹50 lakh", "0"),
+              "We assume 10% TDS")
         + opt("A salaried job too",
               fld("sal", "Gross salary for the year", "Before the standard deduction", p="salary")
               + fld("saltds", "TDS your employer cuts", "From your payslips or Form 130 (the old Form 16)"))
@@ -351,9 +359,6 @@ def tools(ui):
               fld("intr", "Other income", "Interest, rent after its 30% deduction, and the rest")
               + fld("ded", "Deductions, old regime only", "80C, 80D and the rest (now sections 123 to 154)")
               + fld("age", "Your age on 31 March 2027", "Over 60 or 80 changes the old regime only", "30", p="age")
-              + fld("cashr", "Fees received in cash", "Over 5% of your fees in cash lowers the 50% scheme’s limit to "
-                    "₹50 lakh", "0")
-              + fld("paid", "Advance tax already paid", "")
               + sel("state", "Your state, for the GST limit", states, p="state"))
     )
     freelancer = dict(
@@ -367,9 +372,9 @@ def tools(ui):
                   "side income", "gst for freelancers", "advance tax", "itr-4"],
         who=["biz", "salaried"],
         h1="Freelancer tax calculator",
-        lede="For freelancers and consultants, including those with a salaried job. Enter your fees and costs to see "
-             "whether the 50% presumptive scheme or your actual profit costs less, your tax in both regimes after "
-             "your clients’ TDS, the advance tax to pay, whether you need GST, and what you keep.",
+        lede="For freelancers and consultants, including those with a salaried job. Enter your fees and pick your kind of "
+             "work to see your tax after your clients’ TDS, the advance tax to pay and whether you need GST. Add your "
+             "costs to see whether the 50% presumptive scheme or your actual profit costs less.",
         form=f_form,
         script="t/biz-freelancer.js",
         scripts=("t/biz-common.js", "t/audit-rule.js"),

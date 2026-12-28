@@ -35,8 +35,8 @@
       // Headline and the comparison.
       var hints = [], notes = [], work = [];
       var verdict = "You keep <em>" + T.money(keep) + "</em>";
-      var sub = "Of " + T.money(fees + sal + intr) + " earned in " + TB.year() + ", after " + T.money(exp) + " of costs and " + T.money(t.total) +
-        " of income tax " + (route === "pres" ? "on the 50% scheme" : "on your actual profit") + " in the " + regName(rb) + ".";
+      var sub = "Of " + T.money(fees + sal + intr) + " earned in " + TB.year() + ", after " + (exp ? T.money(exp) + " of costs and " : "") + T.money(t.total) +
+        " of income tax " + (route === "pres" ? "on the 50% scheme" : "on your actual profit") + " in the " + regName(rb) + "." + (exp ? "" : " Your costs are not counted yet.");   // round-108 H19: the costs are in a fold
       var cmp;
       if (ok) {
         cmp = [
@@ -51,11 +51,13 @@
         });
       }
 
-      if (!listed) hints.push("<b>Not a listed profession.</b> The 50% scheme is for listed professions, so your actual profit is taxed and you need books. Ask a CA whether the 6% or 8% business scheme fits your work.");
+      if (!listed) hints.push("<b>Not a listed profession.</b> The 50% scheme is for listed professions, so your actual profit is taxed. Whether you must keep books depends on your profit and fees (section 62(2)): see the <a href=\"" + TB.base + "books-of-account-checker/\">books of account checker</a>. Ask a CA whether the 6% or 8% business scheme fits your work.");
       else if (!ok) hints.push("<b>Over the 50% scheme’s limit.</b> Your fees of " + B.near(fees, plim) + " are over " + T.lakh(plim) + (share > 0.05 ? ", the limit when more than 5% comes in cash" : "") + ", so your actual profit is taxed.");
+      if (!exp && !ok) hints.push("<b>Add your costs.</b> The tax above is on all your fees. Open “Your costs” and fill them in to bring it down to your actual profit.");
       if (fees > 5e6) hints.push("<b>Tax audit.</b> Fees over ₹50 lakh need a tax audit unless you declare at least 50% under the scheme with cash at 5% or less; check with the <a href=\"" + TB.base + "tax-audit-checker/\">tax audit checker</a>.");
       if (ok && taxA < taxP) hints.push("<b>Your costs are high.</b> Declaring your actual profit of " + T.money(actual) + " would save " + T.money(taxP - taxA) + " of tax, but " +
         (tiA > exA ? "needs books and a tax audit, since your income is above the basic exemption; weigh the saving against a CA’s fee." : "needs books."));
+      else if (ok && !exp) hints.push("<b>The 50% scheme needs no cost figures.</b> It taxes half your fees. If your costs are more than half your fees, open “Your costs” and fill them in to compare with your actual profit.");
       else if (ok && taxA > taxP) hints.push("<b>The 50% scheme suits you.</b> Your costs are " + T.pct(exp / fees, 0) + " of your fees, so taxing half of them costs " + T.money(taxA - taxP) + " less than your actual profit, with no books.");
       if (rb === "old") hints.push("<b>The old regime costs less.</b> With freelance income you are in the new regime unless you choose the old regime in a return filed by its due date (Form 10-IEA under the old rules; the choice is now made in the return itself), and you can come back to the new regime only once.");
       if (gst) hints.push("<b>GST registration needed.</b> Your fees of " + B.near(fees, thr) + " are over the " + T.lakh(thr) + " limit" + (abr ? "; foreign fees count too. Exports can be billed without GST under a Letter of Undertaking: see the <a href=\"" + TB.base + "gst-export-checker/\">GST export checker</a>." : ". Indian clients then pay 18% GST on top of your fee."));

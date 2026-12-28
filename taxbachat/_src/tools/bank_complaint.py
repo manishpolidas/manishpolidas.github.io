@@ -92,7 +92,6 @@ def tools(ui):
               ("loan-penal-charge-checker", "Penalty on a late EMI? Check it", "en"),
               ("bank-locker-loss-compensation", "Loss from a bank locker? What the bank pays", "en"),  # round-91
               ("tax-message-scam-checker", "Got a message offering to help? Check it first", "en"),
-              ("tax-message-scam-checker", "Got a message offering to help? Check it first", "en"),
               ("kyc-update-due-checker", "Account stopped for KYC? See when it is due", "en"),  # round-91
               ("loan-recovery-agent-checker", "Recovery agent calling at night or using threats? Check the rule", "en"),  # round-93
               ("loan-rate-reset-checker", "Rate changed but the EMI is the same? Check the months left", "en"),  # round-93

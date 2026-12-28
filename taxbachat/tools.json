@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 517,
+ "count": 520,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2952,6 +2952,36 @@
     "amt": "50000"
    },
    "empty": "Enter your child’s age and what you will put in each year."
+  },
+  {
+   "slug": "pmay-interest-subsidy-checker",
+   "name": "PM Awas home loan subsidy checker",
+   "group": "money",
+   "blurb": "Buying a first home in a town? See if the PM Awas interest subsidy may fit your income, home and loan, and get a letter for the lender.",
+   "url": "https://manishpolidas.github.io/taxbachat/pmay-interest-subsidy-checker/",
+   "keywords": [
+    "pmay interest subsidy",
+    "pm awas yojana home loan subsidy",
+    "pmay urban 2.0 eligibility",
+    "pmay subsidy 1.80 lakh",
+    "home loan subsidy",
+    "pradhan mantri awas yojana income limit",
+    "pmay carpet area limit",
+    "interest subsidy scheme iss",
+    "clss pmay",
+    "ghar loan subsidy"
+   ],
+   "example": {
+    "faminc": "700000",
+    "own": "no",
+    "price": "3000000",
+    "area": "650",
+    "unit": "ft",
+    "loan": "2000000",
+    "ten": "15",
+    "when": "not"
+   },
+   "empty": "Enter the family income, the home and the loan."
   },
   {
    "slug": "salary-hike-calculator",
@@ -7742,6 +7772,8 @@
     "cashless claim short"
    ],
    "example": {
+    "hc_bill": "250000",
+    "hc_got": "162000",
     "hc_room": "8000",
     "hc_days": "5",
     "hc_linked": "120000",
@@ -7754,7 +7786,7 @@
     "hc_co": "10",
     "hc_ded": "0"
    },
-   "empty": "Enter the amounts from the hospital bill."
+   "empty": "Enter the hospital bill and what the insurer paid."
   },
   {
    "slug": "intimation-143-1-checker",
@@ -10815,6 +10847,33 @@
    "empty": "Enter your pay, or any other income, to see your plan."
   },
   {
+   "slug": "pm-vidyalaxmi-checker",
+   "name": "PM-Vidyalaxmi loan help checker",
+   "group": "money",
+   "blurb": "Taking an education loan? See if the government may pay part of the interest, about how much, and what to ask the bank.",
+   "url": "https://manishpolidas.github.io/taxbachat/pm-vidyalaxmi-checker/",
+   "keywords": [
+    "pm vidyalaxmi",
+    "pm vidyalaxmi eligibility",
+    "pm vidya lakshmi",
+    "education loan interest subsidy",
+    "csis education loan",
+    "education loan without collateral",
+    "3 percent interest subvention education loan",
+    "education loan subsidy income limit",
+    "government education loan",
+    "padhai loan subsidy"
+   ],
+   "example": {
+    "inst": "yes",
+    "seat": "merit",
+    "faminc": "600000",
+    "ploan": "800000",
+    "yrs": "4"
+   },
+   "empty": "Choose whether the college is on the list, and enter the family income."
+  },
+  {
    "slug": "penalty-and-waiver-calculator",
    "name": "Penalty and waiver calculator",
    "group": "filing",
@@ -13834,6 +13893,30 @@
     "regime": "new"
    },
    "empty": "Enter the dates, the price and the net worth to see the gain."
+  },
+  {
+   "slug": "ayushman-70-checker",
+   "name": "Ayushman card at 70 checker",
+   "group": "family",
+   "blurb": "Parent 70 or older? See if they can get the Ayushman card, whether they must give up CGHS or ECHS, the steps, and the scams to avoid.",
+   "url": "https://manishpolidas.github.io/taxbachat/ayushman-70-checker/",
+   "keywords": [
+    "ayushman card above 70",
+    "ayushman vay vandana card",
+    "ayushman card for senior citizens",
+    "ayushman card 70 years",
+    "ayushman card cghs",
+    "ayushman card echs",
+    "ayushman card private insurance",
+    "free health insurance senior citizen",
+    "pmjay 70 plus",
+    "70 saal ayushman card"
+   ],
+   "example": {
+    "sr_age": "72",
+    "has": "priv"
+   },
+   "empty": "Enter the person’s age."
   },
   {
    "slug": "post-office-mis-calculator",

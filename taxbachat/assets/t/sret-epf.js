@@ -146,7 +146,9 @@
       return {
         verdict: "Your EPF at " + ageTxt(ret) + ": <em>" + big(Math.round(b)) + "</em>",
         sub: "You put in " + T.money(ownT) + ", your employer " + T.money(erT) + ", and interest adds " + T.money(intT) + "." +
-          (!member ? " You aren’t in EPS, so there is no EPS pension." : pension ? " Plus an EPS pension of about " + pTxt + " a month from 58." : " Less than 10 years in EPS, so no EPS pension: you get a lump sum instead."),
+          (!member ? " You aren’t in EPS, so there is no EPS pension." : pension ? " Plus an EPS pension of about " + pTxt + " a month from 58." : " Less than 10 years in EPS, so no EPS pension: you get a lump sum instead.") +
+          // round-109 H34: the rate is in a fold, so the answer names it and the year it was declared for
+          (r === D.rate / 100 ? " Interest is taken at " + D.rate + "%, the rate declared for " + D.rate_for + ", for every year." : " Interest is taken at " + T.pct(r, 2) + " for every year, as you entered."),
         cmp: [
           { label: "EPF lump sum at " + ageTxt(ret), value: Math.round(b), rows: [["Your contributions", ownT], ["Employer’s", erT], ["Interest", intT]].concat(v.bal ? [["Balance now", v.bal]] : []) },
           { label: "EPS pension from 58, a month", value: pTxt, rows: member ? [["Service in EPS", yrs(svc + bonus)], ["Pensionable salary", Math.round(ps)], ["Your employer’s EPS share", epsT]] : [["Joined after 1 September 2014 above the ceiling", "No EPS"]] }

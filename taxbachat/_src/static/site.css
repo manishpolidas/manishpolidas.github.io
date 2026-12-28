@@ -1108,7 +1108,8 @@ details.tgrp+details.tgrp{border-block-start-width:0}
 :is(.adv-cols,.td-two,.lb-yrs) .fld:not(.ck){grid-template-columns:minmax(0,1fr);gap:6px}
 :is(.adv-cols,.td-two,.lb-yrs) .fld:not(.ck) :is(.seg,select){justify-self:start;max-width:100%}
 .fld label{overflow-wrap:anywhere}
-.tdl{grid-template-columns:minmax(42%,1fr) auto}
-.cmp2 .win dl{grid-template-columns:minmax(45%,1fr) auto}
+.tdl{grid-template-columns:minmax(0,1fr) fit-content(58%)}
+.cmp2 dl{grid-template-columns:minmax(0,1fr) fit-content(50%)}
+:is(.tdl,.cmp2 dl) dd{white-space:normal;overflow-wrap:break-word}
 @media(min-width:961px) and (max-width:1180px){:root:lang(mni) header .links .m1{display:none}}
 /* ---- END narrow-form fixes ---- */

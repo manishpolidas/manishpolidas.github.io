@@ -7,6 +7,7 @@
 (function () {
   var T = TB.T, Q = TB.eq, G = TB.grow, M = T.money;
   var MAX_YEARS = 40, MAX_RET = 50, MAX_STEP = 50, MAX_INFL = 30;
+  var GAP = 0.04;   // round-111: how far the two other returns sit from the visitor's own, when they enter none
   var NAME = { eq: "equity-oriented fund", debt: "debt fund", other: "hybrid fund" };
   var ZERO = function () { return { st111a: 0, stSlab: 0, lt112a: 0, lt112: 0 }; };
 
@@ -88,8 +89,21 @@
       if (pz && pz.note) notes.push(pz.note);
       if (pz && !pz.L) pz = null;
 
+      // ---- round-111 I32: the same instalments at two other returns, each the visitor's own or GAP points either side of theirs
+      var three = [], given = v._given || {}, extra = function (x, max) { return Math.min(max, Math.max(0, x || 0)) / 100; };
+      var rs = [given.ret2 ? extra(v.ret2, MAX_RET) : given.ret ? Math.max(0, r - GAP) : null, r,
+        given.ret3 ? extra(v.ret3, MAX_RET) : given.ret ? Math.min(MAX_RET / 100, r + GAP) : null];
+      rs.forEach(function (q, k) {
+        if (q == null || three.some(function (t) { return Math.abs(t.r - q) < 1e-9; }) || (k !== 1 && Math.abs(q - r) < 1e-9)) return;
+        var iq = G.mrate(q), val = 0;
+        if (k === 1) val = value; else lots.forEach(function (x, m) { val += x.a * Math.pow(1 + iq, N - m); });
+        three.push({ r: q, v: val, mine: k === 1 });
+      });
+      three.sort(function (a, b) { return a.r - b.r; });
+      if (three.length < 2) three = [];
+
       // ---- the result
-      var sub = ["You put in " + M(inv) + " over " + yrs + (yrs === 1 ? " year" : " years") + "; the gain is " + M(gain) + "."];
+      var sub = [(given.ret ? "At the " + T.pct(r, 1) + " a year you typed. " : "") + "You put in " + M(inv) + " over " + yrs + (yrs === 1 ? " year" : " years") + "; the gain is " + M(gain) + "."];
       sub.push("Redeemed in full on " + Q.words(rd) + ", the tax would be " + M(tax) + ", leaving " + M(after) + ".");
       if (f) sub.push("At " + T.pct(f, 1) + " a year price rise, " + M(after) + " then buys what " + M(realAfter) + " buys today.");
 
@@ -123,6 +137,8 @@
       if (r === 0) hint.push("With a 0% return there is no gain, so no tax: the value is what you put in.");
       if (pz) hint.push(r === 0 ? "At a 0% return the pause costs only the " + M(pz.cash) + " you did not put in." :
         "<b>The pause costs more than the money you kept.</b> You kept " + M(pz.cash) + " in hand, and missed " + M(pz.growth) + " of growth at your assumed return. The earlier the pause, the more growth is missed.");
+      if (three.length) hint.push("<b>No one knows the return.</b> The three figures use returns to try, not forecasts, and a fund can do worse than the lowest.");
+      if (!given.inc && tax > 0) hint.push("The tax counts no other income. Add yours under “Type of fund, and your income for the tax” for a closer figure.");
       notes.forEach(function (x) { hint.push(x); });
 
       var work = [
@@ -142,7 +158,11 @@
       var csv = [head].concat(rows.map(function (rw) { return rw.map(function (x) { return typeof x === "number" ? Math.round(x) : x; }); }));
 
       return {
-        verdict: "Your SIP could grow to <em>" + M(value) + "</em>", sub: sub.join(" "), rows: lines, table: table,
+        verdict: "Your SIP could grow to <em>" + M(value) + "</em>", sub: sub.join(" "),
+        cmp: three.length ? three.map(function (t) {
+          return { label: "At " + T.pct(t.r, 1) + " a year" + (t.mine ? ", yours" : ""), value: t.v, rows: [["You put in", inv], ["Gain", t.v - inv], f ? ["In today’s money", t.v / disc] : null].filter(Boolean) };
+        }) : null,
+        rows: lines, table: table,
         hint: hint.join("<br>"), work: work, csv: csv,
         notes: ["The return is your assumption, the same every month: a real fund’s value rises and falls, so the result will differ. " +
           "Each instalment goes in at the start of a month; the value is at the end of the last month. " +
@@ -151,7 +171,8 @@
         n: { invested: inv, value: value, gain: gain, tax: tax, after: after, real: real, realAfter: realAfter, st: st, lt: lt,
           stLots: stLots, months: N, free: free, years: yrs, y1val: years[0].val, lastA: years[years.length - 1].a,
           pzMonths: pz ? pz.L : 0, pzCash: pz ? pz.cash : 0, pzLost: pz ? pz.lost : 0, pzGrowth: pz ? pz.growth : 0, pzValue: pz ? pz.value : value,
-          pzAfter: pz ? pz.after : after, pzReal: pz ? pz.lostReal : 0 },
+          pzAfter: pz ? pz.after : after, pzReal: pz ? pz.lostReal : 0,
+          three: three.length, lowV: three.length ? three[0].v : 0, highV: three.length ? three[three.length - 1].v : 0 },
         share: "My SIP of " + M(amt) + " a month for " + yrs + (yrs === 1 ? " year" : " years") + " at an assumed " + T.pct(r, 1) + ": " + M(value) + ", " + M(after) + " after tax."
       };
     }

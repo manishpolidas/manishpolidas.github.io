@@ -104,13 +104,15 @@
 
       var due = b.total - paid, plan = B.advance(due, K !== "veh" && ok);
       r.rows = [
-        K === "veh" ? ["Vehicles", String(vl.list.length)] : [K === "biz" ? "Turnover" : "Gross receipts", tot],
         ok ? ["Presumptive profit", deemed] : null,
         hasAct ? ["Your actual profit", act] : null,
         sal ? ["Salary", sal] : null,
         ["Tax, " + name(best), b.total],
         paid ? ["TDS and advance tax paid", -paid] : null,
-        due > 0 ? [due >= 10000 ? "Advance tax still to pay" : "Tax still to pay, no advance tax needed", due] : due < 0 ? ["Refund due", -due] : null
+        due > 0 ? [due >= 10000 ? "Advance tax still to pay" : "Tax still to pay, no advance tax needed", due] : due < 0 ? ["Refund due", -due] : null,
+        // round-111 I36: the profit and the tax come first, then what they were worked out from and the limit
+        K === "veh" ? ["Vehicles", String(vl.list.length)] : [K === "biz" ? "Turnover" : "Gross receipts", tot],
+        K === "veh" ? null : ["Limit for presumptive tax", limit]
       ].filter(Boolean);
 
       // Steps of the tax itself, from the engine.

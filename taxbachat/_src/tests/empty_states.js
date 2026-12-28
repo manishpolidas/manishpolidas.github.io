@@ -17,7 +17,7 @@ const TOOLS = {
   // which-itr-form opens on quick buttons since round 103: tests/itr_presets.js and tests/itr_guide.json cover it
   "emi-calculator": [["#amt", "3000000"], ["#rate", "8.5"], ["#ten", "20"]],
   "ppf-calculator": [["#dep", "150000"]],
-  "nps-calculator": [["#age", "30"], ["#own", "100000"]],
+  "nps-calculator": [["#age", "30"], ["#mon", "8000"]],
   "property-capital-gains-calculator": [["#pdate", "2015-04-10"], ["#pcost", "4000000"], ["#sdate", "2026-06-15"], ["#sprice", "9000000"]],
   "share-capital-gains-calculator": [["#bd_1", "2022-01-10"], ["#sd_1", "2026-06-10"], ["#qt_1", "100"], ["#bp_1", "1000"], ["#sp_1", "2500"]],
   "tax-saving-plan": [["#salary", "1500000"], ["#b_1", "section-80c"], ["#amt_1", "150000"]]

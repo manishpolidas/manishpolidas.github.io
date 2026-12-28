@@ -405,28 +405,39 @@ def _nps(ui):
     fld, seg, sel = ui.fld, ui.seg, ui.sel
     n = NPS
     form = (
-        ui.fs("You and your contributions",
+        # round-111 I37: age, the monthly amount (new box: mon) and the balance; the rest is folded, each fold saying what is
+        # counted. Every older box keeps its name and default (own is still a year's amount, so old links give the same
+        # figures), and a fold that holds a figure of your own opens by itself (openFilled in static/tools.js).
+        ui.fs("You and your NPS",
               fld("age", "Your age", "", "30", dec=True, p="age")
-              + fld("exit", "Age you leave NPS", "Normal exit is at 60; you can stay invested up to 85", "60", dec=True,
-                    val="60")
-              + fld("own", "Your contribution, a year", "₹50,000 fills the extra 80CCD(1B) deduction", "50,000")
-              + fld("emp", "Your employer’s contribution, a year", "Corporate NPS through your employer", "0")
-              + fld("step", "Increase each year, %", "As your pay rises", "5", dec=True, val="5")
+              + fld("mon", "You put in each month", "Your own money, not your employer’s", "5,000")
               + fld("bal", "NPS balance now", "Optional, from your statement"))
-        + ui.fs("How it is invested",
+        + ui.opt("Employer’s share, yearly amounts, yearly increase",
+              fld("emp", "Your employer’s contribution, a year", "Corporate NPS through your employer", "0")
+              + fld("own", "Your own contribution by the year", "If you pay yearly, or on top of the monthly amount: it is added. "
+                    "₹50,000 of your own money a year fills the extra 80CCD(1B) deduction", "50,000")
+              + fld("step", "Increase each year, %", "As your pay rises", "5", dec=True, val="5"),
+              "We raise the amount 5% a year")
+        + ui.opt("Returns and inflation",
                 fld("eq", "Share in equity, %", "The share of your money in shares; the rest is in bonds", "50", dec=True, val="50")
                 + fld("req", "Equity return, % a year", "A long-run guess, not a promise", "10", dec=True, val="10")
-                + fld("rdebt", "Bond and government security return, % a year", "", "7", dec=True, val="7"))
-        + ui.fs("When you leave",
+                + fld("rdebt", "Bond and government security return, % a year", "", "7", dec=True, val="7")
+                + fld("band", "Width of the range, points either side", "How far below and above these returns the pension range goes", "2",
+                      dec=True, val="2")
+                + fld("inf", "Inflation, % a year", "To show your pension in today’s money", "6", dec=True, val="6"),
+                "Half in shares at 10%, half in bonds at 7%, prices up 6%: guesses to change")
+        + ui.opt("When you leave: age, lump sum, pension rate",
                 sel("who", "You are", [("pvt", "Private job"), ("govt", "Government"), ("self", "Self-employed")],
                     "Government staff keep the older 60% limit on the lump sum", pick="pvt")
+                + fld("exit", "Age you leave NPS", "Normal exit is at 60; you can stay invested up to 85", "60", dec=True,
+                      val="60")
                 + sel("lump", "Lump sum you take", [("60", "60%, tax-free"), ("80", "80%, the most"),
                                                    ("100", "100%, to ₹8 lakh"), ("40", "40%"), ("20", "20%"),
                                                    ("0", "None")], "60% is the most that is tax-free. Government "
                       "staff: at most 60%", pick="60")
                 + fld("ann", "Annuity rate, % a year", "What an insurer pays for life on what you put in; compare "
-                      "quotes when you retire", "6", dec=True, val="6")
-                + fld("inf", "Inflation, % a year", "To show your pension in today’s money", "6", dec=True, val="6"))
+                      "quotes when you retire", "6", dec=True, val="6"),
+                "At 60, 60% as a lump sum, pension at 6% of the rest")
         + ui.opt("Tax you save this year",
                  seg("regime", "Your regime", [("new", "New"), ("old", "Old")], p="regime")
                  + fld("salary", "Gross salary a year", "Including your employer’s NPS. Self-employed: your income",
@@ -438,6 +449,7 @@ def _nps(ui):
     return dict(
         slug="nps-calculator", rbar=True,
         next=[("tax-saving-plan", "Plan your tax saving"), ("deduction-checker", "Check which deductions you can claim"),
+              ("retirement-corpus-calculator", "Will it be enough to retire on?"),
               ("pension-scheme-exit-tax-checker", "Leaving NPS? Tax on the exit, early exit or a nominee's claim", "en")],  # round-73 pension-scheme-exit-tax-checker
         group="schemes",
         layout="stack",
@@ -449,15 +461,14 @@ def _nps(ui):
         keywords=["national pension system", "nps", "80ccd", "80ccd(1b)", "80ccd(2)", "annuity", "tier 1", "tier ii",
                   "ups", "unified pension scheme", "pension", "corporate nps", "lump sum"],
         h1="NPS calculator",
-        lede="Type what you and your employer put into the National Pension System to see your corpus at 60, how "
-             "much you can take as a lump sum under PFRDA’s new exit rules, the pension the rest buys, and the tax "
-             "your contributions save this year.",
+        lede="Enter your age and what you put into the National Pension System each month. See the monthly pension as a range, "
+             "then your NPS at 60, the lump sum under PFRDA’s new exit rules, and the tax you save this year.",
         form=form,
         scripts=("t/grow-lib.js",),
         script="t/sret-nps.js",
-        example={"age": "30", "own": "50000", "emp": "100000"},
+        example={"age": "30", "mon": "5000"},
         out_title="Your NPS",
-        empty="Enter your age and what goes into NPS each year.",
+        empty="Enter your age and what you put into NPS each month.",
         assume="Assumes the returns and the yearly increase you enter, the same mix all the way, a twelfth of each "
                "year's contributions put in at the end of each month and grown month by month, and no partial "
                "withdrawals.",
@@ -492,8 +503,8 @@ def _nps(ui):
                      "a perk. Tier II, the account you can withdraw from at any time, gives no deduction for most "
                      "people (central government staff get 80C, now section 123, on it with a three-year lock-in).</p>"),
             ("Tax when you take it out", ui.bullets([
-                "<b>Up to 60% of the corpus</b> taken as a lump sum is tax-free in both regimes (section 10(12A) of "
-                "the old Act).",
+                "<b>Up to 60% of the corpus</b> taken as a lump sum is tax-free in both regimes (Schedule II, table, item 6 "
+                "of the Income-tax Act, 2025; section 10(12A) of the old Act).",
                 "<b>Above 60%.</b> The 80% option came from PFRDA, not the Income-tax Act, so as we read the law the "
                 "part of a lump sum above 60% of the corpus is taxed at your slab rate. Check before you exit, in "
                 "case the law changes.",
@@ -503,12 +514,12 @@ def _nps(ui):
                 "education or marriage, a first home or illness, are tax-free for employees (section 10(12B) of the old Act; now Schedule III). For the self-employed the Act does not clearly say so.",
             ])),
             ("A worked example", ui.steps([
-                ("₹50,000 a year from you, ₹1,00,000 from your employer", "Over 30 years, rising 5% a year, that is "
-                 "₹99.7 lakh paid in."),
-                ("Half in equity at 10%, half in bonds at 7%", "8.5% a year on average. The calculator works it month "
-                 "by month."),
-                ("At 60", "Take 60% tax-free; the other 40% buys a pension at the annuity rate you enter. Enter these "
-                 "numbers above to see each figure."),
+                ("₹5,000 a month from age 30 to 60", "₹60,000 in the first year, rising 5% a year: ₹39,86,331 paid in over 30 years."),
+                ("Half in shares, half in bonds", "The boxes start at 10% for shares and 7% for bonds, so 8.5% a year on average. These are "
+                 "guesses, so the result also shows 6.5% and 10.5%."),
+                ("The pension", "With 60% taken as a lump sum and a pension rate of 6% on the rest: ₹18,880 a month at 6.5% a "
+                 "year, ₹25,763 at 8.5% and ₹35,806 at 10.5%."),
+                ("In today’s money", "Prices rising 6% a year for 30 years cut ₹25,763 to what ₹4,486 buys today."),
             ])),
             ("The Unified Pension Scheme", "<p>Central government employees who joined NPS could choose the Unified "
              "Pension Scheme (UPS), which started on 1 April 2025; the last date to opt in was 30 November 2025. It "
@@ -532,9 +543,8 @@ def _nps(ui):
                  "the corpus is tax-free."),
                 ("Is the employer’s NPS contribution allowed in the new regime?", "Yes, up to 14% of basic and DA, "
                  "for any employer. It is one of the few deductions the new regime keeps."),
-                ("What return should I assume?", "Nobody knows. Long-run equity returns in India have been around "
-                 "10% to 12% a year, and bonds 7% to 8%, but past returns don’t promise future ones. Try a lower "
-                 "figure to see a careful case."),
+                ("What return should I assume?", "Nobody knows, and this page can’t tell you. The boxes start at 10% for shares and "
+                 "7% for bonds only to show how the sum works. Put in your own figures, try lower ones, and plan on the low end of the range."),
                 ("Can I leave before 60?", "Yes, after a minimum period, but the rules are stricter: most of the "
                  "money must buy an annuity. This calculator works out exit at 60 or later."),
                 ("Can I keep contributing after 60?", "Yes, you can stay in NPS and keep investing up to 85."),

@@ -176,6 +176,20 @@
     }
   } catch (e) {}
   if (!DATA.states[t.state]) t.state = "";
+  // ---- BEGIN ledger P2: the full list is folded under "See all"; a link or a saved filter that points into it opens it.
+  var ALL = $("#all220");
+  function inList() { try { return location.hash.length > 1 && !!ALL.querySelector(location.hash); } catch (e) { return false; } }
+  function openList(go) {
+    ALL.open = true;
+    if (go) $("#list").scrollIntoView();
+  }
+  if (P.toString() || t.state || t.who.length || t.rg) ALL.open = true;
+  if (inList()) openList(true);
+  window.addEventListener("hashchange", function () { if (inList()) openList(true); });
+  var printed = false;
+  window.addEventListener("beforeprint", function () { if (!ALL.open) { ALL.open = printed = true; } });
+  window.addEventListener("afterprint", function () { if (printed) { ALL.open = printed = false; } });
+  // ---- END ledger P2
 
   // Search: every typed word has to be somewhere in the row (any order), punctuation ignored ("24b" finds "24(b)"),
   // a few everyday words mapped to the site's wording, and a missing last letter or two forgiven on long words.
@@ -436,7 +450,8 @@
     if ((a = n.closest(".rail [data-when]"))) {
       var d = a.getAttribute("data-when");
       t.w = d && t.w !== d ? d : "";
-      return paint();
+      paint();
+      return openList(true);  // ledger P2
     }
     if ((a = n.closest("#topics [data-cat]"))) { t.cat = a.getAttribute("data-cat"); return paint(); }
     if ((a = n.closest(".opt[data-f]"))) { t[a.getAttribute("data-f")] = a.getAttribute("data-v"); return paint(); }
@@ -475,6 +490,19 @@
   paintSaves();
   TB.onFresh.push(function () { paintSaves(); paint(true); });
 
+  // ---- BEGIN ledger P2: the search at the top asks for breaks by the list's own rules, and can show them all in it.
+  TB.homeBreaks = function (q) {
+    var was = t.q;
+    t.q = q;
+    var out = rows.filter(function (r) { return r.s !== "ended" && qOK(r); });
+    out.forEach(function (r) { r.sc = qScore(r); });
+    var lead = function (r) { return r.name.toLowerCase().indexOf(q.toLowerCase()) === 0 ? 1 : 0; };
+    out.sort(function (a, b) { return lead(b) - lead(a) || b.sc - a.sc || b.o - a.o; });
+    t.q = was;
+    return out.map(function (r) { return { name: r.name, note: r.rg, url: r.e.getAttribute("href"), top: r.sc > 1 }; });
+  };
+  TB.homeShow = function (q) { reset(); t.q = q; paint(); openList(true); $("#q").focus({ preventScroll: true }); };
+  // ---- END ledger P2
   pickState();
   R.onHover(R.hover);
   R.sweep();
@@ -531,3 +559,78 @@
   draw();
   TB.onFresh.push(draw);
 })();
+
+/* ---- BEGIN ledger P2: the search at the top of the home page. Calculators come from tools.json (the file Ask reads),
+   fetched when the box is first used; breaks from the list already in the page. What is typed stays in this browser. ---- */
+(function () {
+  var D = document, TB = window.TB, q = D.getElementById("hq"), box = D.getElementById("hres"), say = D.getElementById("hsay");
+  if (!q || !box) return;
+  var tools = null, asked = false, timer = 0, MAX = 5;
+  var norm = function (s) { return s.toLowerCase().replace(/[^a-z0-9₹]+/g, " ").trim(); };
+  function load() {
+    if (asked) return;
+    asked = true;
+    fetch(TB.base + "tools.json").then(function (r) { return r.json(); }).then(function (d) {
+      tools = d.tools.map(function (x) {
+        return { name: x.name, note: x.blurb, url: TB.base + x.slug + "/", n: " " + norm(x.name) + " " + norm(x.name).replace(/ /g, ""),
+          t: " " + norm([x.name, x.blurb, x.slug, (x.keywords || []).join(" ")].join(" ")) };
+      });
+      draw();
+    }).catch(function () { asked = false; });
+  }
+  function calcs(text) {
+    var ws = norm(text.replace(/(\d)\s*-\s*([a-z])/gi, "$1$2")).split(" ").filter(function (w) { return w && !/^(section|sec|calculator|calculators)$/.test(w); });
+    if (!ws.length || !tools) return [];
+    var has = function (s, w) { return s.indexOf(" " + w) >= 0 || (w.length >= 6 && s.indexOf(" " + w.slice(0, -2)) >= 0); };
+    return tools.map(function (x, i) {
+      var all = function (s) { return ws.every(function (w) { return has(s, w); }); };
+      return { x: x, i: i, s: all(x.n) ? (x.n.indexOf(" " + ws.join(" ")) === 0 ? 3 : 2) : all(x.t) ? 1 : 0 };
+    }).filter(function (r) { return r.s; }).sort(function (a, b) { return b.s - a.s || a.i - b.i; }).map(function (r) { return r.x; });
+  }
+  function group(title, list, more) {
+    if (!list.length) return "";
+    return "<h2>" + title + '</h2><ul>' + list.slice(0, MAX).map(function (r) {
+      return '<li><a href="' + TB.esc(r.url) + '"><b>' + TB.esc(r.name) + "</b><span>" + TB.esc(r.note) + "</span></a></li>";
+    }).join("") + (list.length > MAX ? "<li>" + more + "</li>" : "") + "</ul>";
+  }
+  function draw() {
+    var v = q.value.trim();
+    clearTimeout(timer);
+    if (v.length < 2) { box.hidden = true; box.innerHTML = ""; say.textContent = ""; return; }
+    var c = calcs(v), b = TB.homeBreaks(v);
+    var cs = group("Calculators", c, '<a class="hall" href="' + TB.base + "calculators/#?q=" + encodeURIComponent(v) + '">See all ' + c.length + " calculators</a>");
+    var bs = group("Tax breaks", b, '<a class="hall" id="hallb" href="#list">See all ' + b.length + " tax breaks</a>");
+    // The kind whose name matches comes first; calculators on a tie.
+    var html = b.length && b[0].top && !(c.length && calcTop(v, c[0])) ? bs + cs : cs + bs;
+    var none = !c.length && !b.length;
+    box.innerHTML = html || (tools ? '<p>Nothing matches. Try a plainer word, or <a href="' + TB.base + 'calculators/">see every calculator</a>.</p>' : "<p>Searching…</p>");
+    box.hidden = false;
+    timer = setTimeout(function () {
+      say.textContent = none ? (tools ? "Nothing matches" : "") : c.length + (c.length === 1 ? " calculator, " : " calculators, ") + b.length + (b.length === 1 ? " tax break" : " tax breaks");
+    }, 600);
+  }
+  function calcTop(v, x) { return norm(v).split(" ").every(function (w) { return x.n.indexOf(" " + w) >= 0; }); }
+  q.addEventListener("focus", load);
+  q.addEventListener("input", function () { load(); draw(); });
+  q.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && q.value) { q.value = ""; draw(); e.preventDefault(); }
+    if (e.key === "ArrowDown") { var a = box.querySelector("a"); if (a) { a.focus(); e.preventDefault(); } }
+  });
+  // Enter moves to the first answer (and puts a phone's keyboard away); with none, to the calculators.
+  q.form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    draw();
+    var a = box.querySelector("li a"), v = q.value.trim();
+    if (a) a.focus();
+    else location.href = TB.base + "calculators/" + (v && !tools ? "#?q=" + encodeURIComponent(v) : "");
+  });
+  box.addEventListener("click", function (e) {
+    if (e.target.closest("#hallb")) { e.preventDefault(); TB.homeShow(q.value.trim()); }
+  });
+  // "/#find" (a Search link on another page) puts the cursor in the box.
+  function here() { if (location.hash === "#find") q.focus(); }
+  window.addEventListener("hashchange", here);
+  here();
+  if (q.value) { load(); draw(); }
+})();
+/* ---- END ledger P2 ---- */

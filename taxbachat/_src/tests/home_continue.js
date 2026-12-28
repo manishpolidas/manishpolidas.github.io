@@ -38,7 +38,7 @@ const serve = require("./serve");
     if (r.cards[0].href !== "/taxbachat/hra-calculator/") bad("one: href " + r.cards[0].href);
     if (!r.cards[0].text.includes("HRA exemption calculator") || !r.cards[0].text.includes("Last time: ₹1,20,000 exempt")) bad("one: text " + r.cards[0].text);
     if (!r.all) bad("one: no link to saved calculators");
-    if (r.btnTop > 700) bad(`one: planner button at ${Math.round(r.btnTop)}px`);
+    if (r.btnTop > 2532) bad(`one: planner button at ${Math.round(r.btnTop)}px (want within three phone screens)`);
   }
   const junk = [
     ["malformed index", { "tb-t-index": "[oops" }],

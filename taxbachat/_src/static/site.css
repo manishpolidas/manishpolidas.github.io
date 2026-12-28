@@ -847,3 +847,84 @@ html:root .seg button:focus-visible{outline:2px solid var(--accText);outline-off
    not only on phones (there .lnk is 32px). Built this way, so nothing moves after load. ---- */
 .doit .lnk{min-height:24px;display:inline-flex;align-items:center}
 /* ---- end go-live sweep ---- */
+/* ---- BEGIN ledger P2: home page and each language's own page ---- */
+.hband{padding:26px 0 24px}
+.hband label{display:block;font:600 clamp(38px,5vw,58px)/1.06 var(--c);letter-spacing:-.01em;max-width:18ch;margin:0 0 18px}
+.hf{margin:0;max-width:720px}
+.hfb{position:relative}
+.hfb svg{position:absolute;inset-inline-start:17px;top:17px;color:var(--ink);pointer-events:none}
+.hfb input{display:block;width:100%;height:58px;border:0;border-block-end:4px solid var(--acc);border-radius:4px;padding:0 14px;padding-inline-start:50px;background:var(--paper);color:var(--ink);font-size:18px}
+.hfb input::placeholder{color:var(--muted);opacity:1}
+.hfb input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.hres a:focus-visible{outline:2px solid var(--ink)!important;outline-offset:3px}
+.hband h1 span{white-space:nowrap}
+.hband h1{font-size:17px;line-height:1.4;font-weight:600;letter-spacing:0;max-width:none;margin:16px 0 0}
+.hband .w>p:not(.vh){margin:2px 0 0;font-size:15px}
+.hres{max-width:720px;background:var(--paper);color:var(--ink);padding:2px 16px 8px;border-radius:0 0 4px 4px}
+.hres h2{margin:12px 0 0;font-size:14px;font-weight:600;color:var(--muted)}
+.hres ul{list-style:none;margin:0;padding:0}
+.hres li{margin:0;border-block-end:1px solid var(--hair)}
+.hres li:last-child{border:0}
+.dark .hres a{display:block;min-height:44px;padding:9px 0;color:var(--ink);text-decoration:none}
+.dark .hres p a{display:inline;text-decoration:underline}
+.hres a b{display:block;font-weight:600;line-height:1.35}
+.hres a span{display:block;font-size:14px;line-height:1.4;color:var(--muted)}
+.hres a:hover b,.dark .hres .hall{text-decoration:underline;text-underline-offset:3px}
+.dark .hres .hall{color:var(--accText);font-weight:600;padding-block:11px}
+.dl1{display:flex;align-items:baseline;gap:4px 14px;margin-top:14px;font-size:14px}
+.dl1 details{flex:1}
+.dl1 summary{cursor:pointer;padding:3px 0}
+.dl1 p{margin:4px 0 0}
+.dl1>a{flex:none;font-weight:600;padding:3px 0}
+.hcards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;margin:20px 0 0;padding:1px}
+.hcards a{display:block;box-shadow:0 0 0 1px var(--ink);padding:16px 14px 14px;background:var(--face);text-decoration:none}
+.hcards a:hover,.top10 a:hover{background:var(--paper)}
+.hcards a:focus-visible,.top10 a:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
+.dl1 :focus-visible{outline-color:var(--ink)}
+.hcards svg{display:block;color:var(--accText)}
+.hcards b{display:block;margin-top:12px;font:600 23px/1.2 var(--c)}
+.hcards span{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:var(--muted)}
+.top10{margin-top:32px;border-top:4px solid var(--ink)}
+.top10 h2,.h2p{font:600 28px/1.2 var(--c);letter-spacing:0;margin:14px 0 0}
+.top10 .sub{margin:2px 0 12px;font-size:14.5px;color:var(--muted)}
+.top10 ol{list-style:none;counter-reset:t;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:1px;background:var(--ink);border:1px solid var(--ink)}
+.top10 li{counter-increment:t;display:grid;background:var(--face)}
+.top10 a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 14px;text-decoration:none}
+.top10 a:before{content:counter(t);font:600 26px/1 var(--c);color:var(--accText)}
+.top10 b{display:block;font-weight:600;line-height:1.3}
+.top10 i{display:block;font-style:normal;font-size:13.5px;color:var(--muted)}
+.top10 .ta{text-align:end;white-space:nowrap}
+.top10 .ta i{line-height:1.2}
+.top10 strong{font:600 23px/1.15 var(--c);color:var(--green)}
+.top10 em{font-style:normal;color:var(--muted);font-size:15px}
+.all220>summary{list-style:none;max-width:1200px;margin:14px auto 0;padding:0 max(4vw,16px);cursor:pointer}
+.all220>summary::-webkit-details-marker{display:none}
+.all220>summary .btn{display:flex;min-height:52px;font-size:16px;background:var(--accText);color:var(--paper)}
+.all220>summary:focus-visible{outline:0}
+.all220>summary:focus-visible .btn{outline:3px solid var(--ink);outline-offset:3px}
+.all220 .sc,.all220[open] .so{display:none}
+.all220[open] .sc{display:inline}
+.all220[open]>summary .btn{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.hplan{padding-top:36px}
+#list{scroll-margin-top:30px}
+.h2p{margin:0}
+.lang-g .hband{padding:22px 0;margin:14px 0 0;position:relative;isolation:isolate}
+.lang-g .hband:before{content:"";position:absolute;z-index:-1;inset-block:0;width:100vw;inset-inline-start:calc(-1*(max(0px,(100vw - 1200px)/2) + max(4vw,16px)));background:inherit}
+.lang-g .hband h1.lang-h1{margin:0}
+.lang-g .hband label{font-family:inherit;font-size:17px;line-height:1.7;margin:8px 0 6px;letter-spacing:0;max-width:none}
+.lang-g .hband .hf{margin-top:14px}
+.lang-g .hres ul{padding:0;margin:0}
+.lang-g .hres li{margin:0;line-height:1.6}
+.lang-g .hcards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lang-g .hcards b{font-family:inherit;font-size:18px;line-height:1.55}
+@media(max-width:960px){.hcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){
+  .hcards,.lang-g .hcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top10 ol{display:block}
+  .top10 li+li{border-block-start:1px solid var(--rule)}
+  .top10 a{padding:9px 12px;min-height:60px}
+  .dl1{flex-wrap:wrap}
+  .dl1 summary,.dl1>a{padding-block:12px}
+}
+@media print{.hf,.hres,.all220>summary{display:none!important}}
+/* ---- END ledger P2 ---- */

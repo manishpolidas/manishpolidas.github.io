@@ -150,6 +150,14 @@
    "expect": {
     "csv": "~January to March 2027"
    }
-  }
+  },
+    {"name": "Round-96 F38: monthly, 28 Dec 2026: 31 Dec, 11 Jan, 20 Jan", "in": {"kind": "reg", "asof": "2026-12-28"}, "expect": {"n.next": "2026-12-31", "n.shown": 3, "n.third": "2027-01-20", "table.rows.length": 3, "html": "~all 9 dates"}},
+    {"name": "Round-96 F38: above 5 crore: GSTR-9 and 9C share 31 Dec, so three days are four returns", "in": {"kind": "reg", "size": "big", "asof": "2026-12-28"}, "expect": {"n.shown": 3, "n.third": "2027-01-20", "table.rows.length": 4}},
+    {"name": "Round-96 F38: quarterly, Delhi, 28 Dec 2026: 31 Dec, 13 Jan, 24 Jan", "in": {"kind": "qrmp", "state": "DL", "asof": "2026-12-28"}, "expect": {"n.next": "2026-12-31", "n.third": "2027-01-24"}},
+    {"name": "Round-96 F38: quarterly, Maharashtra: the third is 22 Jan", "in": {"kind": "qrmp", "state": "MH", "asof": "2026-12-28"}, "expect": {"n.third": "2027-01-22"}},
+    {"name": "Round-96 F38: composition, 28 Dec 2026: 18 Jan, 18 Apr, 30 Jun 2027", "in": {"kind": "comp", "asof": "2026-12-28"}, "expect": {"n.next": "2027-01-18", "n.third": "2027-06-30", "table.rows.length": 3}},
+    {"name": "Round-96 F38: a date due today still counts", "in": {"kind": "reg", "asof": "2027-01-20"}, "expect": {"n.next": "2027-01-20", "n.left": 0, "n.third": "2027-02-20"}},
+    {"name": "Round-96 F38: 20 Apr 2027: one date left", "in": {"kind": "reg", "asof": "2027-04-20"}, "expect": {"n.shown": 1, "table.rows.length": 1, "html": "~this date"}},
+    {"name": "Round-96 F38: 21 Apr 2027: none left, no table, whole year still listed", "in": {"kind": "reg", "asof": "2027-04-21"}, "expect": {"n.shown": 0, "n.count": 25, "html": "~All 25 dates"}}
  ]
 }

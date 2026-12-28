@@ -206,6 +206,10 @@
     {"name": "Round-87 prepay: the raise does nothing to a one-time amount", "eval": "LT('home-loan-prepayment-calculator',{\"out\": 3000000, \"rate\": 8.5, \"left\": 18, \"once\": 500000, \"xup\": 10},{\"n.months1\": 150, \"n.saved\": 1306087})"},
     {"name": "Round-87 prepay: a monthly extra as big as the loan clears it in one EMI: only 21,250 of interest", "eval": "LT('home-loan-prepayment-calculator',{\"out\": 3000000, \"rate\": 8.5, \"left\": 18, \"xmon\": 3000000},{\"n.months1\": 1, \"n.interest1\": 21250, \"n.extra\": 2994086})"},
     {"name": "Round-87 prepay: an 8.5% loan beats investing up to 8.84% for regular extras too (new regime)", "eval": "LT('home-loan-prepayment-calculator',{\"out\": 3000000, \"rate\": 8.5, \"left\": 18, \"xmon\": 2000},{\"n.be\": 8.84})"},
-    {"name": "Round-87 prepay: a raise alone still asks for a prepayment", "eval": "LT('home-loan-prepayment-calculator',{\"out\": 3000000, \"rate\": 8.5, \"left\": 18, \"xup\": 10},{\"empty\": true, \"emptySub\": \"~Enter a prepayment\"})"}
-  ]
+    {"name": "Round-87 prepay: a raise alone still asks for a prepayment", "eval": "LT('home-loan-prepayment-calculator',{\"out\": 3000000, \"rate\": 8.5, \"left\": 18, \"xup\": 10},{\"empty\": true, \"emptySub\": \"~Enter a prepayment\"})"},
+    {"name": "Round-96 F20: 8L at 7% for 5y: EMI 15,841 as before; as a flat rate 8L + 2.8L over 60 = 18,000, really 12.5% (same as the flat-rate page)", "eval": "LT('emi-calculator',{\"amt\": 800000, \"rate\": 7, \"ten\": 5},{\"n.emi\": 15841, \"n.flatEmi\": 18000, \"n.flatReal\": 12.5, \"html\": \"~Compare flat and reducing\"})"},
+    {"name": "Round-96 F20: vehicle: same EMI, vehicle links", "eval": "LT('emi-calculator',{\"amt\": 800000, \"rate\": 7, \"ten\": 5, \"loan\": \"car\"},{\"n.emi\": 15841, \"n.flatEmi\": 18000, \"notes\": \"~vehicle loan EMI calculator\"})"},
+    {"name": "Round-96 F20: personal, 1.2L at 10% for 12 months: 1,32,000 / 12 = 11,000 flat", "eval": "LT('emi-calculator',{\"amt\": 120000, \"rate\": 10, \"ten\": 12, \"unit\": \"m\", \"loan\": \"pers\"},{\"n.flatEmi\": 11000, \"notes\": \"~true cost\"})"},
+    {"name": "Round-96 F20: 10 years is the last with the flat line: 10L at 10% = 20L / 120 = 16,667", "eval": "LT('emi-calculator',{\"amt\": 1000000, \"rate\": 10, \"ten\": 10},{\"n.flatEmi\": 16667})"}
+ ]
 }

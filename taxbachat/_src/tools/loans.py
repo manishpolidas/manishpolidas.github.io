@@ -45,12 +45,16 @@ def _emi(ui):
     fld, seg, fs, opt = ui.fld, ui.seg, ui.fs, ui.opt
     form = (
         fs("Your loan",
-           fld("amt", "Loan amount", "What you borrow, not the price", "25,00,000")
+           # round-96 F20: kind of loan and three boxes; unit and start keep their names and defaults in a fold, which
+           # tools.js opens when a link or saved figures use them. The kind changes the notes and links, never the EMI.
+           seg("loan", "Kind of loan", [("any", "Any"), ("home", "Home"), ("car", "Vehicle"), ("pers", "Personal"), ("edu", "Study")])
+           + fld("amt", "Loan amount", "What you borrow, not the price", "25,00,000")
            + fld("rate", "Interest rate, % a year", "As in your sanction letter", "8.5", dec=True)
-           + fld("ten", "Tenure", "How long you have to repay", "20", dec=True)
-           + seg("unit", "Tenure is in", [("y", "Years"), ("m", "Months")])
-           + ui.date("start", "First EMI on", "Optional: shows the table by tax year, April to March, as your lender's "
-                     "certificate does"))
+           + fld("ten", "Tenure", "In years, unless you pick months below", "20", dec=True))
+        + opt("Months, or a start date",
+              seg("unit", "Tenure is in", [("y", "Years"), ("m", "Months")])
+              + ui.date("start", "First EMI on", "Shows the table by tax year, April to March, as your lender's "
+                        "certificate does"))
         + opt("If the rate changes",
               fld("nrate", "New rate, % a year", "A floating rate moves with the lender's benchmark", "9.25", dec=True)
               + fld("nfrom", "From year", "1 is the loan's first year; leave blank for the second", "2")
@@ -62,12 +66,12 @@ def _emi(ui):
               + fld("pyr", "Extra every year", "Paid after each year's 12th EMI", "50,000")
               + seg("pmode", "Use it to", [("ten", "Cut the tenure"), ("emi", "Cut the EMI")]))
         # ---- BEGIN round-87 emi-calculator (a loan already running)
-        + opt("Already have a loan? See the rate you really pay",
-              fld("rbal", "What you still owe", "The outstanding principal on your latest statement", "20,00,000")
+        + opt("Already have a loan?",
+              fld("rbal", "What you still owe", "The outstanding principal on your latest statement. Leave the boxes at the top blank", "20,00,000")
               + fld("remi", "Your EMI now", "", "20,000")
               + fld("rleft", "EMIs left", "The number of months still to pay, on the same statement", "150")
               + fld("rnew", "New rate, % a year", "Only if the bank is changing your rate: see both ways to take it", "9.5", dec=True),
-              "On its own: leave the boxes above blank")
+              "See your real rate")
         # ---- END round-87 emi-calculator
     )
     worked = ui.table(
@@ -90,8 +94,8 @@ def _emi(ui):
         keywords=["emi", "loan", "home loan emi", "car loan emi", "personal loan", "amortisation", "amortization",
                   "schedule", "interest", "tenure", "floating rate", "prepayment", "what rate am i paying", "bank raised rate"],
         h1="EMI calculator",
-        lede="Type the loan, the rate and the tenure to see your EMI, the interest you pay over the loan and a year-by-year "
-             "table you can download. Open the extra sections to see what a new rate or a prepayment does.",
+        lede="Type the loan, the rate and the tenure to see your EMI and the interest you pay. "
+             "Open the extra sections for a new rate or a prepayment.",
         form=form,
         script="t/loan-emi.js",
         scripts=("t/loan-lib.js",),

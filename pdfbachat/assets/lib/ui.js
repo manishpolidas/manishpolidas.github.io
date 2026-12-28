@@ -1,4 +1,5 @@
 // The parts every tool page is made of. Look: assets/site.css.
+import { work, stop } from "./awake.js";
 import { $, el, intake, size, download, zipAll, plural, UserError, stem, uid } from "./core.js";
 
 /* ---------- Messages and progress ---------- */
@@ -28,7 +29,7 @@ export function errorText(e) {
 /** Progress line. set(0..1, "text"), done(), fail(err). */
 export function meter() {
   const bar = el("i"), txt = el("span"), box = el("div.meter", { hidden: true, role: "status", "aria-live": "polite" }, txt, el("s", {}, bar));
-  return { box, set(p, t) { box.hidden = false; box.classList.remove("bad"); bar.style.width = Math.round(Math.min(1, Math.max(0.02, p || 0)) * 100) + "%"; if (t) txt.textContent = t; }, done() { box.hidden = true; }, fail(e) { box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e); } };
+  return { box, set(p, t) { work(box); box.hidden = false; box.classList.remove("bad"); bar.style.width = Math.round(Math.min(1, Math.max(0.02, p || 0)) * 100) + "%"; if (t) txt.textContent = t; }, done() { stop(box); box.hidden = true; }, fail(e) { stop(box); box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e); } };
 }
 
 /* ---------- Files ---------- */

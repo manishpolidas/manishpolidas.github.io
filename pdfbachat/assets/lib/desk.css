@@ -19,3 +19,4 @@
 .dk-last{align-items:center}
 .dk-last.dk-none{display:none}
 .dk-keep a.small{min-height:44px;display:inline-flex;align-items:center;color:inherit}
+.meter .awake{display:block;font-size:14px;font-weight:400;margin-top:8px}

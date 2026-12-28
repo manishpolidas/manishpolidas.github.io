@@ -255,6 +255,7 @@ textarea.bded{position:absolute;border:0;border-radius:0;box-shadow:0 0 0 1.5px 
 .dk-last{align-items:center}
 .dk-last.dk-none{display:none}
 .dk-keep a.small{min-height:44px;display:inline-flex;align-items:center;color:inherit}
+.meter .awake{display:block;font-size:14px;font-weight:400;margin-top:8px}
 
 /* Page editor (editor.js, redact.js, forms.js) */
 .ed{margin-top:12px}.ed-file{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;font-size:14px;color:var(--muted)}.ed-file b{color:var(--ink);font-size:15px;overflow-wrap:anywhere}

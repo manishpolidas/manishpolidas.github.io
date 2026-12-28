@@ -65,7 +65,7 @@ function turn(c, a, k) {
 }
 function grey(c) { const { width: w, height: h } = c, d = c.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, w, h).data, g = new Uint8Array(w * h); for (let i = 0, j = 0; i < g.length; i++, j += 4) g[i] = (d[j] * 77 + d[j + 1] * 150 + d[j + 2] * 29) >> 8; return { g, w, h }; }
 /** How far the lines of writing lean, in degrees (-45 to 45), and whether they run up the page. */
-function lean(c) {
+function lean(c, max = 45) {
   const k = Math.min(1, 700 / Math.max(c.width, c.height)), { g, w, h } = grey(turn(c, 0, k).c), hist = new Uint32Array(256); let lim = 255, n = 0;
   const e = (x, y) => Math.min(255, Math.abs(g[y * w + x] - g[y * w + x + 1]) + Math.abs(g[y * w + x] - g[(y + 1) * w + x]));
   for (let y = 4; y < h - 5; y++) for (let x = 4; x < w - 5; x++) hist[e(x, y)]++;
@@ -75,7 +75,7 @@ function lean(c) {
   for (let y0 = 4; y0 < h - Z / 2; y0 += Z >> 1) for (let x0 = 4; x0 < w - Z / 2; x0 += Z >> 1) { const pts = []; for (let y = y0; y < Math.min(h - 5, y0 + Z); y++) for (let x = x0; x < Math.min(w - 5, x0 + Z); x++) if (e(x, y) >= lim) pts.push(x - x0, y - y0); if (pts.length > Z * 2) sq.push(pts); }
   const rough = (pts, u, v) => { bins.fill(0); for (let i = 0; i < pts.length; i += 2) { const d = pts[i] * u + pts[i + 1] * v + R, j = Math.floor(d), f = d - j; bins[j] += 1 - f; bins[j + 1] += f; } let t = 0; for (let i = 3; i < bins.length; i++) t += (bins[i] + bins[i - 1] - bins[i - 2] - bins[i - 3]) ** 2; return t; };
   const diff = (a) => { const s = Math.sin(a * RAD), q = Math.cos(a * RAD); let t = 0; for (const pts of sq) t += (rough(pts, -s, q) - rough(pts, q, s)) / pts.length; return t; }; let best = { a: 0, s: diff(0) * 1.05 };
-  for (const [from, to, by] of [[-45, 45, 1.5], [-1.5, 1.5, 0.25]]) { const c0 = by < 1 ? best.a : 0; for (let a = c0 + from; a <= c0 + to; a += by) { const s = diff(a); if (Math.abs(s) > Math.abs(best.s)) best = { a, s }; } }
+  for (const [from, to, by] of [[-max, max, 1.5], [-1.5, 1.5, 0.25]]) { const c0 = by < 1 ? best.a : 0; for (let a = c0 + from; a <= c0 + to; a += by) { const s = diff(a); if (Math.abs(s) > Math.abs(best.s)) best = { a, s }; } }
   best.up = best.s < 0;
   return best;
 }
@@ -164,7 +164,7 @@ function wordsOf(data, lift) {
 }
 /** Everything found on one page picture. src: canvas, k pixels to a page unit. */
 async function readPicture(src, k, px, W, say, single) {
-  const found = [], s0 = Math.min(READ / Math.max(src.width, src.height), 2.5), way = (c) => { const l = lean(c); return -l.a + (l.up ? -90 : 0); }, base = way(src), late = []; let mode = "";
+  const found = [], s0 = Math.min(READ / Math.max(src.width, src.height), 2.5), way = (c, max) => { const l = lean(c, max); return -l.a + (l.up ? -90 : 0); }, base = way(src), late = []; let mode = "";
   const set = async (m) => { if (mode !== m) await W.setParameters({ tessedit_pageseg_mode: m === "line" ? "7" : m, tessedit_char_whitelist: m === "line" ? "0123456789 " : "" }); mode = m; };
   const keep = (hits, chars, back) => { for (const h of hits) { const cs = toCovers(h, chars, back, px, k), old = found.find((f) => cs.some((c) => f.covers.some((o) => over(o, c)))); if (!old) found.push({ ...h, covers: cs }); else if (h.kind === 12 && h.sure && !old.sure) Object.assign(old, h, { covers: cs }); } };
   async function pass(a, m, scale, from = src) {
@@ -172,10 +172,12 @@ async function readPicture(src, k, px, W, say, single) {
     const its = wordsOf(data), { text, chars } = lay(its), hits = findNumbers(text, true); keep(hits, chars, back);
     const w = its.filter((i) => /[A-Za-z0-9]{3}/.test(i.s)), n = w.reduce((t, i) => t + i.s.length, 0), sure = n ? w.reduce((t, i) => t + i.conf * i.s.length, 0) / n : 0; return { a, M, scale, from, text, chars, hits, back, n, sure, score: n * Math.max(0, sure - 35) };
   }
+  // Read as digits only, the strokes of a date turn into ones and sevens.
+  const slash = /\d ?[/\\] ?\d|\bd\W?o\W?b\b/i;
   /** Lines with enough digits for a number but no good reading: once more, larger, looking for digits only. */
   async function closer(r) {
     let p = 0, tries = 0; for (const line of r.text.split("\n")) {
-      const a = p; p += line.length + 1; const n = plain(line, true).replace(/\D/g, "").length; if (n < 7 || n > 24 || tries > 5 || /\bv\W?[i1l]\W?d\b|virtual/i.test(line) || r.hits.some((h) => h.sure && h.at[0] >= a && h.at[0] < p)) continue; tries++;
+      const a = p; p += line.length + 1; const n = plain(line, true).replace(/\D/g, "").length; if (n < 7 || n > 24 || tries > 5 || slash.test(line) || /\bv\W?[i1l]\W?d\b|virtual/i.test(line) || r.hits.some((h) => h.sure && h.at[0] >= a && h.at[0] < p)) continue; tries++;
       const sy = [], all = []; for (let i = a; i < p - 1; i++) { const q = r.chars[i]; if (!q) continue; const s = q[0].sym[q[1]]; all.push(s); if (/\d/.test(line[i - a])) sy.push(s); } if (!sy.length) continue;
       const h = mid(sy.map((s) => s.y1 - s.y0)), x0 = Math.min(...all.map((s) => s.x0)), x1 = Math.max(...all.map((s) => s.x1)), y0 = mid(sy.map((s) => s.y0)), y1 = mid(sy.map((s) => s.y1)), { hits, chars, back } = await strip(r, (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, h, 0, "line");
       for (const x of hits) if (x.sure) keep([x], chars, back); else if (n > 9) late.push([[x], chars, back]);
@@ -191,7 +193,7 @@ async function readPicture(src, k, px, W, say, single) {
     const z = Math.min(1, 1700 / Math.max(r.from.width, r.from.height)), t = turn(r.from, r.a, z), q = { ...r, M: t.M, scale: z }, rs = rowsOf(grey(t.c)); t.c.width = t.c.height = 0; let tries = 0;
     for (const row of rs.sort((a, b) => Math.abs(a.length - 12) - Math.abs(b.length - 12) || b.H - a.H).slice(0, 8)) {
       const f = row[0], e = row[row.length - 1], a = Math.atan2(e.y - f.y, e.x - f.x) / RAD, l = await strip(q, (f.x0 + e.x1) / 2, (f.y + e.y) / 2, e.x1 - f.x0, row.H, a, "7"); let hit = l.hits; if (l.part < 0.5) continue;
-      if (hit.some((x) => x.sure || x.kind === 16)) { keep(hit, l.chars, l.back); continue; } if (row.length < 10) continue;
+      if (hit.some((x) => x.sure || x.kind === 16)) { keep(hit, l.chars, l.back); continue; } if (row.length < 10 || slash.test(l.text)) continue;
       const d = await strip(q, (f.x0 + e.x1) / 2, (f.y + e.y) / 2, e.x1 - f.x0, row.H, a, "line"); if (d.hits.some((x) => x.sure)) { keep(d.hits, d.chars, d.back); continue; } if (hit.length) { keep(hit, l.chars, l.back); continue; } if (d.hits.length) { keep(d.hits, d.chars, d.back); continue; }
       // Not readable for certain, but twelve marks in three groups of four: show it, marked as not sure.
       const gaps = row.slice(1).map((m, i) => m.x0 - row[i].x1), wide = gaps.map((g, i) => [g, i + 1]).sort((p, q) => q[0] - p[0]); if (row.length === 12 && wide[0][1] + wide[1][1] === 12 && Math.abs(wide[0][1] - wide[1][1]) === 4 && wide[1][0] > wide[2][0] * 1.5) keep([{ at: row.map((_, i) => i), kind: 12, sure: false, cut: 8, val: "" }], row.map((_, i) => [{ sym: row }, i]), { M: new DOMMatrix().scaleSelf(1 / k).multiplySelf(t.M.inverse()), k: z * k, a: -r.a });
@@ -203,6 +205,8 @@ async function readPicture(src, k, px, W, say, single) {
   if (!any()) { say(0.15); await rows(r); }
   // Uneven light or a dark table can drown the writing. Even it out, look again at how it leans, and read once more.
   if (poor()) { say(0.2); const e = even(src), a = way(e); if (Math.abs(a - base) > 1) { r = { ...r, a, from: e }; await rows(r); } if (!any()) better(await pass(a, "11", s0, e)); if (best.from !== e) e.width = e.height = 0; }
+  // A pattern can still pull the guess far off. Most cards are held nearly straight, so try the best guess close to that.
+  if (poor()) { const a = way(src, 20); if (Math.abs(a - base) > 1 && Math.abs(a - best.a) > 1) { await rows({ ...best, a, from: src }); if (!any()) better(await pass(a, "11", s0)); } }
   // Little that reads like words: the page may be lying on its side or upside down.
   if (poor()) for (const t of [180, 90, 270]) { say(0.3 + t / 1200); better(await pass(best.a + t, "11", Math.min(s0, 1700 / Math.max(src.width, src.height)), best.from)); if (any()) break; }
   say(0.6); await closer(best);

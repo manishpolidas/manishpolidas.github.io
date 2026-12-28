@@ -25,7 +25,7 @@ FA26 = ("Finance Act, 2026: section 60, new section 217, the declaration on beco
 
 CSS = (".rc-d{border:1px solid var(--rule);padding:14px;margin:12px 0;background:var(--paper);color:var(--ink);white-space:pre-wrap;"
        "overflow-wrap:anywhere}"
-       "@media screen{:root[data-skin=editorial] .out .rc-d{--ink:var(--e-ink);--rule:var(--e-ink);background:var(--e-face);color:var(--e-ink)}}"
+       ""
        ".rc-l{margin:6px 0 0;padding-inline-start:20px}.rc-l li{margin:4px 0}")
 
 

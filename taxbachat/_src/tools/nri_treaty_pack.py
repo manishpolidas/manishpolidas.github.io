@@ -30,7 +30,7 @@ PORTAL = ("e-Filing portal: Form 41 User Manual, read 27 December 2026",
 
 CSS = (".tp-s{border:1px solid var(--rule);padding:14px;margin:12px 0;background:var(--paper);color:var(--ink);white-space:pre-wrap;"
        "overflow-wrap:anywhere}"
-       "@media screen{:root[data-skin=editorial] .out .tp-s{--ink:var(--e-ink);--rule:var(--e-ink);background:var(--e-face);color:var(--e-ink)}}"
+       ""
        ".tp-l{margin:6px 0 0;padding-inline-start:20px}.tp-l li{margin:4px 0}")
 
 

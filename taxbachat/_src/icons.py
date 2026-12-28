@@ -99,7 +99,7 @@ def og_png():
     from pathlib import Path
     from PIL import Image, ImageDraw, ImageFont
     fonts = Path(__file__).resolve().parent / "static" / "fonts"
-    W, H, bg, ink, muted, acc = 1200, 630, (228, 230, 233), (0, 0, 0), (88, 93, 101), (255, 74, 0)
+    W, H, bg, ink, muted, acc = 1200, 630, (245, 240, 230), (23, 19, 15), (92, 84, 73), (169, 59, 0)
     im = Image.new("RGB", (W, H), bg)
     logo = Image.open(io.BytesIO(png(200))).convert("RGBA")
     im.paste(logo, (96, 120), logo)
@@ -110,7 +110,7 @@ def og_png():
     d.text((340, 128), "TaxBachat", font=big, fill=ink)
     d.text((96, 380), "Every income-tax break,", font=tag, fill=ink)
     d.text((96, 444), "free and private", font=tag, fill=acc)
-    d.rectangle((0, H - 18, W, H), fill=acc)
+    d.rectangle((0, H - 18, W, H), fill=ink)
     d.text((96, 540), "Information, not advice. Runs in your browser.", font=small, fill=muted)
     out = io.BytesIO()
     im.quantize(colors=64).save(out, "PNG", optimize=True)

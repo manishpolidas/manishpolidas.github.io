@@ -42,7 +42,7 @@ SRC = [
 
 CSS = (".ms-s{border:1px solid var(--rule);padding:14px;margin:12px 0;background:var(--paper);color:var(--ink);white-space:pre-wrap;"
        "overflow-wrap:anywhere;text-align:start}"
-       "@media screen{:root[data-skin=editorial] .out .ms-s{--ink:var(--e-ink);--rule:var(--e-ink);background:var(--e-face);color:var(--e-ink)}}"
+       ""
        ".tt.ms-t th,.tt.ms-t td{text-align:start;white-space:normal}"
        ".ms-l{margin:6px 0 0;padding-inline-start:20px}.ms-l li{margin:4px 0}")
 

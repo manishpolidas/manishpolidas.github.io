@@ -37,7 +37,7 @@ FAQ = ("e-Filing portal: Reassessment Proceedings FAQs",
 
 CSS = (".rs-s{border:1px solid var(--rule);padding:14px;margin:12px 0;background:var(--paper);color:var(--ink);white-space:pre-wrap;"
        "overflow-wrap:anywhere}"
-       "@media screen{:root[data-skin=editorial] .out .rs-s{--ink:var(--e-ink);--rule:var(--e-ink);background:var(--e-face);color:var(--e-ink)}}"
+       ""
        ".rs-l{margin:6px 0 0;padding-inline-start:20px}.rs-l li{margin:4px 0}")
 
 

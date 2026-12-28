@@ -26,7 +26,7 @@ ACT = ("Income-tax Act, 2025: section 253, powers of survey (Gazette pages 283 t
        "263(6)(d) (page 293); section 465(1) (page 462); section 524 (page 486)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf")
 CSS = (".sv-s{border:1px solid var(--rule);padding:14px;margin:12px 0;background:var(--paper);color:var(--ink);white-space:pre-wrap;"
        "overflow-wrap:anywhere}"
-       "@media screen{:root[data-skin=editorial] .out .sv-s{--ink:var(--e-ink);--rule:var(--e-ink);background:var(--e-face);color:var(--e-ink)}}"
+       ""
        ".sv-l{margin:6px 0 0;padding-inline-start:20px}.sv-l li{margin:4px 0}")
 
 

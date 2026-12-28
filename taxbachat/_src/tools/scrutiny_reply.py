@@ -33,7 +33,7 @@ PORTAL = ("e-Filing portal: respond to e-Proceedings, user manual", "https://www
 
 CSS = (".sr-s{border:1px solid var(--rule);padding:14px;margin:12px 0;background:var(--paper);color:var(--ink);white-space:pre-wrap;"
        "overflow-wrap:anywhere}"
-       "@media screen{:root[data-skin=editorial] .out .sr-s{--ink:var(--e-ink);--rule:var(--e-ink);background:var(--e-face);color:var(--e-ink)}}"
+       ""
        ".sr-l{margin:6px 0 0;padding-inline-start:20px}.sr-l li{margin:4px 0}")
 
 

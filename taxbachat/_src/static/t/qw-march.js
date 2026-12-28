@@ -53,8 +53,43 @@
   }
   // ---- END round-89
 
-  TB.tool({
-    calc: function (v) {
+  // ---- BEGIN round-98 G6: the first question. The two other January questions have their own page; figures typed here go along.
+  var J = TB.jan, HAVE = 0;
+  var ROUTE = {
+    pay: ["tds-rest-of-year-calculator", "See your TDS to March", "Why is my pay <em>lower</em>?",
+      "In January to March payroll spreads the tax still left over fewer payslips. The next page shows yours."],
+    proof: ["proof-gap-rescue", "Check your proofs", "Payroll <em>wants proofs</em>",
+      "What you can’t prove in time is taxed on the payslips left. The next page shows how much, and what you can still fix."]
+  };
+  function route(k) {
+    var a = ROUTE[k];
+    return { verdict: EN + a[2] + "</span>", sub: EN + a[3] + "</span>",
+      next: '<p lang="en-IN"><a class="btn" data-jan href="' + J.url(a[0]) + '">' + a[1] + '</a></p><p class="small" lang="en-IN">Anything you have typed here goes along, inside this browser only.</p>',
+      share: "TaxBachat: January to March payslips, proofs and tax saving. Check yours:" };
+  }
+  J.carry(function (slug, v, r) {
+    var g = v._given, o = {}, old = v.regime === "old";
+    if (slug === "tds-rest-of-year-calculator") {
+      if (!g.sal || v.sal < 5e4) {   // nothing to carry: open the salary route, unless that page has figures saved
+        try { if (J.en && ROUTE[v.need] && !localStorage.getItem("tb-t-" + slug)) o.how = "sal"; } catch (e) {}
+        return o;
+      }
+      if (!J.en) { if (r.n) o.tax = old ? r.n.cur : r.n.newT; return o; }   // the salary boxes there are in English only
+      o = { how: "sal", salary: v.sal, regime: v.regime };
+      if (g.age) o.age = v.age;
+      if (old) { march(v); o.ded = HAVE || ""; }
+      return o;
+    }
+    // The proofs page: what is invested so far is what can be proved. It starts on the old regime, so only that choice is sent.
+    if (g.sal) o.salary = v.sal;
+    if (g.age) o.age = v.age;
+    if (g.epf) o.epf = v.epf;
+    o.srp = v.psen; o.p_c80 = v.c80 || ""; o.p_nps = v.nps || ""; o.p_d80 = v.d80s || ""; o.p_d80p = v.d80p || ""; o.p_home = v.home || "";
+    return o;
+  });
+  // ---- END round-98 G6
+
+  var march = function (v) {
       if (!v.sal) return { empty: true, emptySub: "Enter your gross salary for the year to see what you can still save." };
       if (v.sal < 5e4) return { empty: true, emptySub: "Enter your gross salary for the whole year, not a month." };
       var age = v.age || 30, days = daysLeft();
@@ -70,7 +105,7 @@
       var dP = Math.min(limP, v.d80p), roomP = parents ? limP - dP : 0;
       var nps = sp.b1, roomN = L.nps1b - nps;
       var home = Math.min(L.home24b, v.home), other = v.other || 0;
-      var have = c80in + dS + dP + nps + home + other;
+      var have = HAVE = c80in + dS + dP + nps + home + other;
       var oldT = function (extra) { return QW.tax("old", v.sal, age, have + extra); };
       var cur = oldT(0), full = oldT(room80 + roomS + roomP + roomN), newT = QW.tax("new", v.sal, age, 0);
       var parts = [["c80", "80C", room80], ["ds", "80D for you", roomS], ["dp", "80D for parents", roomP], ["nps", "NPS 80CCD(1B)", roomN]];
@@ -149,7 +184,10 @@
       }
       return res;
       // ---- END round-89
-    },
+  };
+
+  TB.tool({
+    calc: function (v) { return ROUTE[v.need] ? route(v.need) : march(v); },   // round-98 G6
     init: function () {
       document.addEventListener("click", function (e) {
         var b = e.target.closest ? e.target.closest("#qw-ics, #qw-card") : null;
@@ -162,7 +200,10 @@
         }
       });
     },
-    render: function (r) {
+    render: function (r, v) {
+      // round-98 G6: only the boxes this answer needs. Cash to put in matters only where the old regime could win.
+      J.show(["ask"].concat(ROUTE[v.need] ? [] : ["save", r.n && r.n.oldWins && !r.n.closed ? "cash" : ""]));
+      J.keep(r, v);
       var b = document.getElementById("qw-card");
       if (b) b.hidden = !(window.TB && TB.card) || !!r.empty || !r.card;
     }

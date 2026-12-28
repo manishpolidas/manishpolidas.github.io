@@ -1,0 +1,792 @@
+// Shared helpers. Everything runs in the tab: no file ever leaves the device.
+const V = new URL("../vendor/", import.meta.url).href;
+const once = (f) => { let p; return () => (p ||= f()); };
+export const L = {
+  lib: once(() => import("../vendor/pdf-lib.js")),
+  zip: once(async () => (await import("./own/zip.js")).default),
+  marked: once(async () => (await import("./own/md.js")).marked),
+  qr: once(async () => (await import("./own/qr.js")).default),
+  diff: once(() => import("./own/diff.js")),
+  js: once(async () => {
+    const m = await import("../vendor/pdfjs/pdf.min.mjs");
+    m.GlobalWorkerOptions.workerSrc = V + "pdfjs/pdf.worker.min.mjs";
+    return m;
+  }),
+};
+export const $ = (s, r = document) => r.querySelector(s);
+export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/** el("div.cls", {attrs, on: {}}, ...children) */
+export function el(tag, at = {}, ...kids) {
+  const [t, ...cls] = tag.split(".");
+  const n = document.createElement(t || "div");
+  if (cls.length) n.className = cls.join(" ");
+  for (const k in at) {
+    const v = at[k];
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (k === "style" && typeof v === "object") Object.assign(n.style, v);
+    else if (k in n && typeof v !== "string") n[k] = v;
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  n.append(...kids.flat().filter((x) => x != null && x !== false));
+  return n;
+}
+export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+export const size = (n) => (n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(n < 10240 ? 1 : 0) + " KB" : (n / 1048576).toFixed(n < 104857600 ? 2 : 0) + " MB");
+export const stem = (n) => n.replace(/\.[^.]+$/, "") || "file";
+export const plural = (n, w) => `${n.toLocaleString("en-IN")} ${w}${n === 1 ? "" : "s"}`;
+export const tick = () => new Promise((r) => setTimeout(r));
+export const uid = () => Math.random().toString(36).slice(2, 9);
+export class UserError extends Error {}
+export function download(blob, name) {
+  const a = el("a", { href: URL.createObjectURL(blob), download: name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+export const TYPES = { pdf: "application/pdf", zip: "application/zip", txt: "text/plain", md: "text/markdown", html: "text/html", csv: "text/csv", json: "application/json", jpg: "image/jpeg", png: "image/png", tif: "image/tiff", webp: "image/webp", epub: "application/epub+zip", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation" };
+export const out = (name, data, extra = {}) => ({ name, blob: data instanceof Blob ? data : new Blob([data], { type: TYPES[name.split(".").pop()] || "application/octet-stream" }), ...extra });
+export async function zipAll(outs, name) {
+  const Z = await L.zip(), z = new Z(), used = new Set();
+  for (const o of outs) {
+    let n = o.name, i = 2;
+    while (used.has(n)) n = o.name.replace(/(\.[^.]+)?$/, ` (${i++})$1`);
+    used.add(n); z.file(n, o.blob);
+  }
+  return out(name, await z.generateAsync({ type: "blob", compression: "STORE" }));
+}
+
+/** "1-3, 5, 8-, last, odd" -> zero-based indexes, in the order typed. Empty means every page. */
+export function pages(str, n, { empty = true } = {}) {
+  const s = String(str || "").trim().toLowerCase().replace(/\s*([-–])\s*/g, "$1");
+  if (!s || s === "all") { if (!s && !empty) return []; return [...Array(n).keys()]; }
+  const res = [];
+  const num = (t) => (t === "last" || t === "end" ? n : /^\d+$/.test(t) ? +t : NaN);
+  for (const part of s.split(/[,;\s]+(?![-–])/).filter(Boolean)) {
+    if (part === "odd" || part === "even") { for (let i = part === "odd" ? 0 : 1; i < n; i += 2) res.push(i); continue; }
+    const m = part.replace(/\s/g, "").match(/^(\d+|last|end)?(?:([-–])(\d+|last|end)?)?$/);
+    if (!m || (!m[1] && !m[3])) throw new UserError(`“${part}” is not a page or a range. Try 1-3, 5, 8-last.`);
+    const a = m[1] ? num(m[1]) : 1, b = m[2] ? (m[3] ? num(m[3]) : n) : a;
+    for (const x of [a, b]) if (x < 1 || x > n) throw new UserError(`Page ${x} does not exist: this file has ${plural(n, "page")}.`);
+    if (a <= b) for (let i = a; i <= b; i++) res.push(i - 1); else for (let i = a; i >= b; i--) res.push(i - 1);
+  }
+  return res;
+}
+export const rangeName = (ix) => {
+  const p = []; let i = 0;
+  while (i < ix.length) { let j = i; while (j + 1 < ix.length && ix[j + 1] === ix[j] + 1) j++; p.push(i === j ? `${ix[i] + 1}` : `${ix[i] + 1}-${ix[j] + 1}`); i = j + 1; }
+  return p.length > 4 ? p.slice(0, 4).join("_") + "_etc" : p.join("_");
+};
+
+/* ---------- Opening ---------- */
+export async function openJs(bytes, password) {
+  const m = await L.js();
+  const task = m.getDocument({ data: bytes.slice(), password, cMapUrl: V + "pdfjs/cmaps/", cMapPacked: true, standardFontDataUrl: V + "pdfjs/standard_fonts/", wasmUrl: V + "pdfjs/wasm/", iccUrl: V + "pdfjs/iccs/", isEvalSupported: false, enableXfa: false, verbosity: 0 });
+  return task.promise;
+}
+export async function openLib(bytes, o = {}) {
+  const { PDFDocument } = await L.lib();
+  return PDFDocument.load(bytes, { updateMetadata: false, ...o });
+}
+/** A File -> {name, bytes, size, pdf, pages}. A locked PDF asks for its password and is decrypted in memory. */
+export async function intake(file, askPassword) {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const f = { id: uid(), name: file.name || "file", type: file.type, bytes, size: bytes.length, file };
+  const head = String.fromCharCode(...bytes.subarray(0, 1024));
+  if (!head.includes("%PDF-") && !/\.pdf$/i.test(f.name)) return f;
+  f.pdf = true;
+  const m = await L.js();
+  let pw, d;
+  for (let bad = false; ; bad = true) {
+    try { d = await openJs(bytes, pw); break; } catch (e) {
+      if (e?.name !== "PasswordException") throw Object.assign(new UserError(`“${f.name}” could not be opened: it is damaged or is not a PDF. The Repair tool may be able to recover it.`), { damaged: f });
+      pw = askPassword ? await askPassword(f.name, bad) : null;
+      if (pw == null) throw new UserError(`“${f.name}” is locked, so it was left out.`);
+    }
+  }
+  f.pages = d.numPages;
+  let enc = pw != null;
+  if (!enc) { const perms = await d.getPermissions().catch(() => null); enc = perms != null; }
+  if (enc) {
+    f.wasLocked = true; f.password = pw || "";
+    try {
+      const { PDFDocument } = await L.lib();
+      const src = await PDFDocument.load(bytes, { password: pw || "", updateMetadata: false });
+      f.bytes = await savePdf(src);
+      f.size = f.bytes.length;
+    } catch (e) { console.warn(e); throw new UserError(`“${f.name}” uses a kind of encryption this tool cannot remove.`); }
+  }
+  await d.loadingTask.destroy();
+  return f;
+}
+
+/* ---------- Saving ---------- */
+/** Drop objects nothing points to, then write with object streams. */
+export function gc(doc) {
+  const P = gc.P, ctx = doc.context, seen = new Set(), st = [];
+  const t = ctx.trailerInfo;
+  for (const k of ["Root", "Info"]) if (t[k]) st.push(t[k]);
+  while (st.length) {
+    const o = st.pop();
+    if (o instanceof P.PDFRef) { if (seen.has(o.tag)) continue; seen.add(o.tag); const v = ctx.lookup(o); if (v) st.push(v); }
+    else if (o instanceof P.PDFDict) st.push(...o.values());
+    else if (o instanceof P.PDFArray) st.push(...o.asArray());
+    else if (o?.dict instanceof P.PDFDict) st.push(...o.dict.values());
+  }
+  let n = 0;
+  for (const [ref] of ctx.enumerateIndirectObjects()) if (!seen.has(ref.tag)) { ctx.delete(ref); n++; }
+  return n;
+}
+export async function savePdf(doc, o = {}) {
+  gc.P = await L.lib();
+  await doc.flush();
+  gc(doc);
+  doc.setProducer("PDFBachat");
+  return doc.save({ useObjectStreams: true, updateFieldAppearances: false, addDefaultPage: false, ...o });
+}
+/** New document holding the given pages of src (title kept). */
+export async function subset(src, ix) {
+  const { PDFDocument } = await L.lib();
+  const d = await PDFDocument.create({ updateMetadata: false });
+  for (const p of await d.copyPages(src, ix)) d.addPage(p);
+  try { const t = src.getTitle(); if (t) d.setTitle(t); } catch {}
+  return d;
+}
+
+/* ---------- Rendering ---------- */
+export async function render(jsPage, { scale = 1, width, height, max = 16e6, canvas, noText = false, bg = "#fff", rotation } = {}) {
+  const base = jsPage.getViewport({ scale: 1, ...(rotation != null && { rotation }) });
+  let s = width ? width / base.width : height ? height / base.height : scale;
+  if (base.width * base.height * s * s > max) s = Math.sqrt(max / (base.width * base.height));
+  const vp = jsPage.getViewport({ scale: s, ...(rotation != null && { rotation }) });
+  const c = canvas || document.createElement("canvas");
+  c.width = Math.max(1, Math.round(vp.width)); c.height = Math.max(1, Math.round(vp.height));
+  const g = c.getContext("2d", { willReadFrequently: false });
+  await jsPage.render({ canvas: c, canvasContext: g, viewport: vp, background: bg, annotationMode: 1, ...(noText && { operationsFilter: (i, ol) => !(ol.fnArray[i] >= 44 && ol.fnArray[i] <= 47) }) }).promise;
+  c.scale = s;
+  return c;
+}
+export const toBlob = (c, type = "image/png", q) => new Promise((r, j) => c.toBlob((b) => (b ? r(b) : j(new UserError("The page is too large for this browser to draw."))), type, q));
+export const toBytes = async (c, type, q) => new Uint8Array(await (await toBlob(c, type, q)).arrayBuffer());
+export async function loadImage(src) {
+  const url = typeof src === "string" ? src : URL.createObjectURL(src);
+  const im = new Image(); im.src = url;
+  try { await im.decode(); } catch { throw new UserError(`This browser cannot read ${src.name ? "“" + src.name + "”" : "that picture"}.`); }
+  return im;
+}
+export function canvasOf(im, w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, bg) {
+  const c = el("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h));
+  const g = c.getContext("2d");
+  if (bg) { g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); }
+  g.drawImage(im, 0, 0, c.width, c.height);
+  return c;
+}
+
+/* ---------- Drawing on pages ---------- */
+/** Draw in the space the reader sees (origin bottom left), whatever /Rotate and the crop box say. */
+export async function visual(page, fn, { under = false } = {}) {
+  const P = await L.lib();
+  const box = page.getCropBox(), R = ((page.getRotation().angle % 360) + 360) % 360;
+  const { width: W, height: H, x, y } = box;
+  const m = R === 90 ? [0, 1, -1, 0, x + W, y] : R === 180 ? [-1, 0, 0, -1, x + W, y + H] : R === 270 ? [0, -1, 1, 0, x, y + H] : [1, 0, 0, 1, x, y];
+  const w = R % 180 ? H : W, h = R % 180 ? W : H;
+  page.contentStream = undefined;
+  page.pushOperators(P.pushGraphicsState(), P.concatTransformationMatrix(...m));
+  await fn({ w, h, m });
+  page.pushOperators(P.popGraphicsState());
+  if (under) {
+    const c = page.node.Contents();
+    if (c instanceof P.PDFArray && c.size() > 1) { const last = c.get(c.size() - 1); c.remove(c.size() - 1); c.insert(0, last); }
+  }
+  page.contentStream = undefined;
+}
+export const visualSize = (page) => { const b = page.getCropBox(), r = page.getRotation().angle % 180; return r ? { w: b.height, h: b.width } : { w: b.width, h: b.height }; };
+export const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+export const FAM = { sans: ["Helvetica", "HelveticaBold", "HelveticaOblique", "HelveticaBoldOblique", "Arial, 'Liberation Sans', Helvetica, sans-serif"], serif: ["TimesRoman", "TimesRomanBold", "TimesRomanItalic", "TimesRomanBoldItalic", "'Times New Roman', 'Liberation Serif', Times, serif"], mono: ["Courier", "CourierBold", "CourierOblique", "CourierBoldOblique", "'Courier New', 'Liberation Mono', Courier, monospace"] };
+const fonts = new WeakMap();
+export async function stdFont(doc, fam = "sans", bold, italic) {
+  const P = await L.lib(); let m = fonts.get(doc); if (!m) fonts.set(doc, (m = {}));
+  const n = FAM[fam][(bold ? 1 : 0) + (italic ? 2 : 0)];
+  return (m[n] ||= doc.embedFont(P.StandardFonts[n]));
+}
+const enc = new Map();
+export function encodable(font, s) {
+  let set = enc.get(font); if (!set) enc.set(font, (set = new Set(font.getCharacterSet())));
+  for (const ch of s) if (!set.has(ch.codePointAt(0))) return false;
+  return true;
+}
+export function textPic(text, { size: sz, fam = "sans", bold, italic, color = "#000000", k = 4 }) {
+  const c = el("canvas"), f = `${italic ? "italic " : ""}${bold ? "bold " : ""}${sz * k}px ${FAM[fam][4]}`;
+  let g = c.getContext("2d"); g.font = f;
+  const w = Math.max(1, Math.ceil(g.measureText(text).width + sz * k * 0.1));
+  c.width = Math.min(w, 8000); c.height = Math.ceil(sz * k * 1.6);
+  g = c.getContext("2d"); g.font = f; g.fillStyle = color; g.textBaseline = "alphabetic";
+  g.fillText(text, 0, sz * k * 1.15);
+  return { canvas: c, w: c.width / k, h: c.height / k, base: c.height / k - sz * 1.15 };
+}
+/** Measure one line; works for every script. */
+export async function measure(doc, text, o) {
+  const f = await stdFont(doc, o.fam, o.bold, o.italic);
+  if (encodable(f, text)) return f.widthOfTextAtSize(text, o.size);
+  return textPic(text, o).w;
+}
+/** One line at a baseline. Scripts the built-in PDF fonts lack (Hindi, Tamil, ₹ ...) are drawn as a sharp picture. */
+export async function drawLine(doc, page, text, { x, y, size: sz, fam, bold, italic, color = "#000000", opacity = 1, rotate = 0 }) {
+  if (!text) return;
+  const P = await L.lib(), f = await stdFont(doc, fam, bold, italic);
+  if (encodable(f, text)) return page.drawText(text, { x, y, size: sz, font: f, color: P.rgb(...rgbOf(color)), opacity, rotate: P.degrees(rotate) });
+  const t = textPic(text, { size: sz, fam, bold, italic, color });
+  const im = await doc.embedPng(await toBytes(t.canvas)), a = (rotate * Math.PI) / 180;
+  page.drawImage(im, { x: x + Math.sin(a) * t.base, y: y - Math.cos(a) * t.base, width: t.w, height: t.h, opacity, rotate: P.degrees(rotate) });
+}
+export async function embedPic(doc, bytes) {
+  if (bytes[0] === 0xff && bytes[1] === 0xd8) { try { return await doc.embedJpg(bytes); } catch {} }
+  if (bytes[0] === 0x89 && bytes[1] === 0x50) { try { return await doc.embedPng(bytes); } catch {} }
+  const im = await loadImage(new Blob([bytes]));
+  return doc.embedPng(await toBytes(canvasOf(im)));
+}
+
+/* ---------- Reading text ---------- */
+const mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+const at = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
+const pale = (c) => /^#f[a-f0-9]f[a-f0-9]f[a-f0-9]$/i.test(c);
+/** What is drawn on a page, in view coordinates: straight rules (h, v), shapes, pictures, and the ink colour of each piece of text. */
+export async function drawn(pg) {
+  const { OPS: O } = await L.js(), ol = await pg.getOperatorList(), vp = pg.getViewport({ scale: 1 }), W = vp.width, H = vp.height;
+  const h = [], v = [], shapes = [], pics = [], ink = [], st = [];
+  let c = { m: vp.transform, fill: "#000000", stroke: "#000000", tm: [1, 0, 0, 1, 0, 0], lx: 0, ly: 0, x: 0, lead: 0, cs: 0, ws: 0, hs: 1, rise: 0, size: 1, fm: 0.001, mode: 0 };
+  const bbox = (pts) => { const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]); return { x: Math.min(...xs), y: Math.min(...ys), x2: Math.max(...xs), y2: Math.max(...ys) }; };
+  const line = (a, b, soft) => { if (Math.abs(a[1] - b[1]) < 0.7 && Math.abs(a[0] - b[0]) > 5) h.push({ p: (a[1] + b[1]) / 2, a: Math.min(a[0], b[0]), b: Math.max(a[0], b[0]), soft }); else if (Math.abs(a[0] - b[0]) < 0.7 && Math.abs(a[1] - b[1]) > 5) v.push({ p: (a[0] + b[0]) / 2, a: Math.min(a[1], b[1]), b: Math.max(a[1], b[1]), soft }); else return Math.hypot(a[0] - b[0], a[1] - b[1]) > 5; };
+  const pic = (m, extra) => { const b = bbox([at(m, 0, 0), at(m, 1, 0), at(m, 0, 1), at(m, 1, 1)]); b.x = Math.max(0, b.x); b.y = Math.max(0, b.y); b.x2 = Math.min(W, b.x2); b.y2 = Math.min(H, b.y2); if (b.x2 - b.x > 3 && b.y2 - b.y > 3) pics.push({ ...b, ...extra }); };
+  const move = (x, y) => { c.x = c.lx += x; c.ly += y; };
+  const show = (gl) => {
+    const m = mul(c.m, c.tm); let s = "", p = at(m, c.x, c.ly + c.rise);
+    for (const g of gl || []) { if (g?.unicode?.trim() && !s.trim()) p = at(m, c.x, c.ly + c.rise); if (typeof g === "number") c.x -= (g * c.size * c.hs) / 1000; else if (g) { s += g.unicode || ""; c.x += (g.width * c.size * c.fm + (g.isSpace ? c.ws : 0) + c.cs) * c.hs; } }
+    if (s.trim()) ink.push({ s, x: p[0], y: p[1], x2: at(m, c.x, c.ly)[0], c: c.fill, hidden: c.mode === 3 });
+  };
+  for (let i = 0; i < ol.fnArray.length; i++) {
+    const a = ol.argsArray[i];
+    switch (ol.fnArray[i]) {
+      case O.save: case O.beginGroup: st.push({ ...c }); break;
+      case O.restore: case O.paintFormXObjectEnd: case O.endGroup: case O.endAnnotation: if (st.length) c = st.pop(); break;
+      case O.paintFormXObjectBegin: st.push({ ...c }); if (a[0]) c.m = mul(c.m, a[0]); break;
+      case O.beginAnnotation: st.push({ ...c }); c = { ...c, m: mul(mul(vp.transform, a[2] || [1, 0, 0, 1, 0, 0]), a[3] || [1, 0, 0, 1, 0, 0]) }; break;
+      case O.transform: c.m = mul(c.m, a); break;
+      case O.setFillRGBColor: c.fill = a[0]; break;
+      case O.setStrokeRGBColor: c.stroke = a[0]; break;
+      case O.setFillColorN: c.fill = "#808080"; break;
+      case O.beginText: c.tm = [1, 0, 0, 1, 0, 0]; c.x = c.lx = c.ly = 0; break;
+      case O.setTextMatrix: c.tm = a[0].length ? a[0] : a; c.x = c.lx = c.ly = 0; break;
+      case O.moveText: move(a[0], a[1]); break;
+      case O.setLeadingMoveText: c.lead = a[1]; move(a[0], a[1]); break;
+      case O.setLeading: c.lead = -a[0]; break;
+      case O.nextLine: move(0, c.lead); break;
+      case O.setFont: c.size = a[1]; c.fm = 0.001; try { c.fm = pg.commonObjs.get(a[0]).fontMatrix?.[0] || 0.001; } catch {} break;
+      case O.setCharSpacing: c.cs = a[0]; break;
+      case O.setWordSpacing: c.ws = a[0]; break;
+      case O.setHScale: c.hs = a[0] / 100; break;
+      case O.setTextRise: c.rise = a[0]; break;
+      case O.setTextRenderingMode: c.mode = a[0]; break;
+      case O.showText: case O.showSpacedText: show(a[0]); break;
+      case O.nextLineShowText: move(0, c.lead); show(a[0]); break;
+      case O.nextLineSetSpacingShowText: c.ws = a[0]; c.cs = a[1]; move(0, c.lead); show(a[2]); break;
+      case O.paintImageXObject: case O.paintInlineImageXObject: case O.paintImageMaskXObject: pic(c.m, { obj: a[0] }); break;
+      case O.paintImageXObjectRepeat: case O.paintImageMaskXObjectRepeat: { const q = a[a.length - 1], k = a.length > 4 ? [a[1], a[2], a[3], a[4]] : [a[1], 0, 0, a[2]]; for (let j = 0; j < q.length; j += 2) pic(mul(c.m, [...k, q[j], q[j + 1]])); break; }
+      case O.paintInlineImageXObjectGroup: for (const e of a[1]) pic(mul(c.m, e.transform)); break;
+      case O.paintImageMaskXObjectGroup: for (const e of a[0]) pic(mul(c.m, e.transform)); break;
+      case O.shadingFill: break;
+      case O.constructPath: {
+        const [op, [d], mm] = a; if (!d || !mm || op === O.endPath) break;
+        const sk = [O.stroke, O.closeStroke].includes(op), both = [O.fillStroke, O.eoFillStroke, O.closeFillStroke, O.closeEOFillStroke].includes(op);
+        if (![sk, both].some(Boolean) && op !== O.fill && op !== O.eoFill) break;
+        const col = sk || both ? c.stroke : c.fill, all = [], subs = []; let curvy = false, cur = null;
+        for (let j = 0; j < d.length;) {
+          const k = d[j++];
+          if (k === 0) subs.push((cur = [at(c.m, d[j], d[j + 1])])), (j += 2);
+          else if (k === 1) { cur?.push(at(c.m, d[j], d[j + 1])); j += 2; }
+          else if (k === 2) { curvy = true; cur?.push(at(c.m, d[j + 4], d[j + 5])); j += 6; }
+          else if (k === 3) { curvy = true; cur?.push(at(c.m, d[j + 2], d[j + 3])); j += 4; }
+          else if (k === 4 && cur) cur.push(cur[0]);
+        }
+        for (const s of subs) {
+          const b = bbox(s), bw = b.x2 - b.x, bh = b.y2 - b.y; if (b.x2 < 0 || b.y2 < 0 || b.x > W || b.y > H) continue;
+          let odd = curvy;
+          if (!curvy && !sk && bh < 2.6 && bw > 5) { if (!pale(col)) h.push({ p: (b.y + b.y2) / 2, a: b.x, b: b.x2 }); }
+          else if (!curvy && !sk && bw < 2.6 && bh > 5) { if (!pale(col)) v.push({ p: (b.x + b.x2) / 2, a: b.y, b: b.y2 }); }
+          else if (!curvy) { const q = sk ? s : s.concat([s[0]]); for (let j = 1; j < q.length; j++) if (pale(col) && sk) break; else if (line(q[j - 1], q[j], !sk && !both)) odd = true; }
+          if (!(pale(c.fill) && !sk && !both)) all.push({ ...b, odd, fill: !sk && bw > 3 && bh > 3 });
+        }
+        if (all.length) { const x = { x: Math.min(...all.map((q) => q.x)), y: Math.min(...all.map((q) => q.y)), x2: Math.max(...all.map((q) => q.x2)), y2: Math.max(...all.map((q) => q.y2)), odd: all.some((q) => q.odd), fill: all.some((q) => q.fill) }; if ((x.x2 - x.x) * (x.y2 - x.y) < W * H * 0.7) shapes.push(x); }
+      }
+    }
+  }
+  return { h, v, shapes, pics, ink, w: W, h_: H };
+}
+let ruler;
+const PRE = "\u093F\u09BF\u09C7\u09C8\u0A3F\u0ABF\u0BC6-\u0BC8", CONS = "[\u0915-\u0939\u0958-\u095F\u0995-\u09B9\u09DC-\u09DF\u0A15-\u0A39\u0A95-\u0AB9\u0B95-\u0BB9][\u093C\u09BC\u0A3C\u0ABC]?", VIR = "[\u094D\u09CD\u0A4D\u0ACD\u0BCD]";
+const early = new RegExp(`(^|[^\u0915-\u0939\u0958-\u095F\u0995-\u09B9\u09DC-\u09DF\u0A15-\u0A39\u0A95-\u0AB9\u0B95-\u0BB9\u093C\u09BC\u0A3C\u0ABC])[${PRE}]`, "g"), swap = new RegExp(`([${PRE}])((?:${CONS}${VIR})*${CONS})`, "g");
+/** Some PDFs (Chrome's among them) store Indian vowel signs in the order they are drawn: put them back after their letter. */
+const unswap = (its) => { let bad = 0, all = 0; for (const i of its) if (/[\u0900-\u0BFF]/.test(i.s)) { bad += (i.s.match(early) || []).length; all += (i.s.match(new RegExp(`[${PRE}]`, "g")) || []).length; } if (bad && bad > all * 0.15) for (const i of its) i.s = i.s.replace(swap, "$2$1"); };
+/** A page whose text mostly runs sideways, seen turned so that it reads upright. */
+export async function upright(pg) {
+  const t = await pg.getTextContent(), v = pg.getViewport({ scale: 1 }), n = {};
+  for (const i of t.items) if (i.str?.trim()) { const m = i.transform, a = ((Math.round((Math.atan2(v.transform[1] * m[0] + v.transform[3] * m[1], v.transform[0] * m[0] + v.transform[2] * m[1]) * 2) / Math.PI) * 90) % 360 + 360) % 360; n[a] = (n[a] || 0) + i.str.length; }
+  const a = +(Object.entries(n).sort((x, y) => y[1] - x[1])[0]?.[0] || 0);
+  return a ? new Proxy(pg, { get: (o, k) => { if (k === "getViewport") return (q) => o.getViewport({ ...q, rotation: (v.rotation - a + 360) % 360 }); const x = o[k]; return typeof x === "function" ? x.bind(o) : x; } }) : pg;
+}
+const FONTS = /^(arial|helvetica|times|courier|calibri|cambria|georgia|verdana|tahoma|garamond|trebuchet|consolas|segoe|nirmala|mangal|aptos|candara|constantia|corbel|century|bookman|palatino|kokila|utsaah|aparajita|roboto|lato|open ?sans|noto|montserrat|poppins|inter|liberation|dejavu)/i;
+const fontName = (n) => { const s = n.replace(/^[A-Z]{6}\+/, "").replace(/[-,](bold|italic|oblique|regular|roman|medium|light|semi|black|book|ital|bd|mt).*$/i, "").replace(/(PS)?MT$/, "").replace(/PS$/, "").replace(/([a-z])([A-Z])/g, "$1 $2").trim(); return FONTS.test(s) ? s : ""; };
+/** Words on a page, in view coordinates at scale 1 (y down, y is the baseline). With fontsInfo each also has bold, italic, fam, font, color, href. */
+export async function items(pg, { fontsInfo = false, draw } = {}) {
+  const vp = pg.getViewport({ scale: 1 }), t = await pg.getTextContent();
+  const d = fontsInfo ? draw || (await drawn(pg)) : null, fi = {};
+  const font = (n) => {
+    if (fi[n]) return fi[n];
+    let name = "", fam = t.styles[n]?.fontFamily || ""; const o = (fi[n] = {});
+    if (fontsInfo) try { if (pg.commonObjs.has(n)) { const f = pg.commonObjs.get(n); name = f.name || ""; o.bold = !!(f.bold || f.black); o.italic = !!f.italic; o.font = fontName(name); } } catch {}
+    o.bold ||= /bold|black|heavy|semibold|demi/i.test(name); o.italic ||= /ital|obliq/i.test(name);
+    o.fam = /mono|courier|consol|menlo/i.test(name + fam) ? "mono" : (/serif/i.test(fam) && !/sans/i.test(fam) && !/arial|helvet|sans|gothic|calibri|verdana/i.test(name)) || /times|georgia|garamond|roman|cambria|serif/i.test(name) && !/sans/i.test(name) ? "serif" : "sans";
+    return o;
+  };
+  const v = vp.transform; let res = [];
+  for (const i of t.items) {
+    if (!i.str) { if (i.hasEOL && res.length) res[res.length - 1].eol = true; continue; }
+    const m = i.transform, a = v[0] * m[0] + v[2] * m[1], b = v[1] * m[0] + v[3] * m[1], c = v[0] * m[2] + v[2] * m[3], e = v[1] * m[2] + v[3] * m[3];
+    const [x, y] = at(v, m[4], m[5]);
+    let ang = Math.round((Math.atan2(b, a) * 180) / Math.PI); if (Math.abs(ang) < 4) ang = 0;
+    if (x < -20 || y < -5 || x > vp.width + 5 || y > vp.height + 20) continue;
+    res.push({ s: i.str, x, y, w: i.width, size: Math.hypot(c, e) || i.height || 10, ang, eol: i.hasEOL, ...font(i.fontName) });
+  }
+  unswap(res);
+  // The same words drawn twice to look bold.
+  const seen = new Map();
+  res = res.filter((i) => { if (!i.s.trim()) return true; const k = i.s + "|" + Math.round(i.y / 2), p = seen.get(k); if (p?.some((x) => Math.abs(x - i.x) < Math.min(1.5, i.w / 2))) return false; seen.set(k, (p || []).concat(i.x)); return true; });
+  if (fontsInfo) {
+    const by = new Map(); for (const k of d.ink) { const y = Math.round(k.y); (by.get(y) || by.set(y, []).get(y)).push(k); }
+    const bare = (s) => s.replace(/\s/g, "").length;
+    res = res.flatMap((i) => {
+      if (i.ang || !i.s.trim()) return [i];
+      const on = [-1, 0, 1].flatMap((q) => by.get(Math.round(i.y) + q) || []).filter((k) => Math.abs(k.y - i.y) < 1.2 && k.x > i.x - 1.5 && k.x < i.x + i.w - 0.2).sort((a, b) => a.x - b.x);
+      const first = on[0]; if (!first) return [i];
+      if (on.every((k) => k.c === first.c) || on.reduce((n, k) => n + bare(k.s), 0) !== bare(i.s)) return [{ ...i, color: first.c }];
+      const parts = []; let p = 0;
+      on.forEach((k, n) => {
+        let q = p, left = bare(k.s); while (q < i.s.length && left > 0) { if (/\S/.test(i.s[q])) left--; q++; }
+        if (n === on.length - 1) q = i.s.length;
+        const l = parts[parts.length - 1], s = i.s.slice(p, q); p = q;
+        if (l && l.color === k.c) { l.s += s; l.w = k.x2 - l.x; } else parts.push({ ...i, s, x: k.x, w: k.x2 - k.x, color: k.c });
+      });
+      return parts;
+    });
+    // Links, and what was typed in form fields.
+    for (const n of await pg.getAnnotations().catch(() => [])) {
+      const [x1, y1] = vp.convertToViewportPoint(n.rect[0], n.rect[1]), [x2, y2] = vp.convertToViewportPoint(n.rect[2], n.rect[3]), X = Math.min(x1, x2), Y = Math.min(y1, y2), w = Math.abs(x2 - x1), h = Math.abs(y2 - y1);
+      if (n.subtype === "Link" && /^(https?|mailto|tel):/i.test(n.url || "")) res = res.flatMap((i) => {
+        if (i.ang || !i.s.trim() || i.y < Y || i.y - i.size * 0.5 > Y + h || i.x + i.w < X + 2 || i.x > X + w - 2) return [i];
+        // Only some words of a line may be the link: cut at the words nearest to its edges.
+        const g = (ruler ||= document.createElement("canvas").getContext("2d")); g.font = `100px ${i.fam === "serif" ? "Times New Roman, serif" : i.fam === "mono" ? "monospace" : "Arial, sans-serif"}`;
+        const all = g.measureText(i.s).width || 1, pos = (k) => i.x + (g.measureText(i.s.slice(0, k)).width / all) * i.w, cuts = [0, ...[...i.s.matchAll(/\s+(?=\S)|(?<=\w)(?=[.,;:)])/g)].map((m) => m.index + m[0].length), i.s.length], near = (x) => cuts.reduce((b, k) => (Math.abs(pos(k) - x) < Math.abs(pos(b) - x) ? k : b), 0), a = near(X), b = near(X + w);
+        return b <= a ? [i] : [[0, a], [a, b, n.url], [b, i.s.length]].filter(([p, q]) => q > p).map(([p, q, u]) => ({ ...i, s: i.s.slice(p, q), x: pos(p), w: pos(q) - pos(p), href: u || i.href }));
+      });
+      else if (n.subtype === "Widget" && !n.hidden && !n.password) {
+        const val = n.checkBox || n.radioButton ? (n.fieldValue && n.fieldValue !== "Off" && n.fieldValue === (n.exportValue || n.buttonValue) ? "[x]" : "[ ]") : n.fieldType === "Tx" || n.fieldType === "Ch" ? [].concat(n.fieldValue ?? "").join(", ") : "";
+        const size = Math.min(12, Math.max(6, n.defaultAppearanceData?.fontSize || h * 0.65));
+        val.split(/\r\n?|\n/).forEach((s, k) => { if (s.trim()) res.push({ s, x: X + 2, y: n.multiLine ? Y + size * (1.1 + k * 1.2) : Y + h / 2 + size * 0.35, w: Math.min(w - 4, s.length * size * 0.5), size, ang: 0, eol: true, bold: false, italic: false, fam: "sans", field: true }); });
+      }
+    }
+  }
+  return { items: res, w: vp.width, h: vp.height };
+}
+/** Rows from top to bottom, each split in segments wherever there is a wide gap. */
+export function rows(its, gap = 1.3) {
+  const flat = its.filter((i) => i.ang === 0 && i.s.trim()).sort((a, b) => a.y - b.y || a.x - b.x), rs = [];
+  for (const i of flat) {
+    let r = null;
+    for (let k = rs.length - 1; k >= 0 && k > rs.length - 5; k--) {
+      const q = rs[k], d = Math.abs(q.y - i.y), lo = Math.min(q.size, i.size), hi = Math.max(q.size, i.size);
+      if (d < lo * 0.45 || (lo < hi * 0.86 && d < hi * 0.56 && q.its.some((o) => Math.abs(o.x + o.w - i.x) < hi * 0.4 || Math.abs(i.x + i.w - o.x) < hi * 0.4))) { r = q; break; }
+    }
+    if (!r) rs.push((r = { y: i.y, size: i.size, its: [] }));
+    r.its.push(i); if (i.size > r.size) { r.size = i.size; r.y = i.y; }
+  }
+  for (const r of rs) {
+    r.its.sort((a, b) => a.x - b.x); r.segs = [];
+    const bySize = {}; for (const i of r.its) bySize[i.size.toFixed(1)] = (bySize[i.size.toFixed(1)] || 0) + i.s.trim().length;
+    const main = +Object.entries(bySize).sort((a, b) => b[1] - a[1])[0][0];
+    let s = null;
+    r.its = r.its.map((i, k) => {
+      if (i.sup || i.sub) i = { ...i, sup: false, sub: false }; if (i.size > main * 0.86 || i.s.trim().length > 12 || i.conf != null) return i;
+      const by = [r.its[k - 1], r.its[k + 1]].some((o, n) => o && o.size > i.size * 1.15 && (n ? o.x - i.x - i.w : i.x - o.x - o.w) < main * 0.4), dy = i.y - r.y;
+      return by && dy < -main * 0.15 ? { ...i, sup: true } : by && dy > main * 0.07 ? { ...i, sub: true } : i;
+    });
+    for (const i of r.its) {
+      const g = s ? i.x - s.x2 : 0;
+      if (!s || g > gap * Math.max(6, Math.min(i.size, s.size))) r.segs.push((s = { x: i.x, x2: i.x + i.w, y: r.y, size: i.size, text: i.s, runs: [i] }));
+      else { const sp = g > i.size * 0.16 && !/\s$/.test(s.text) && !/^\s/.test(i.s) ? " " : ""; s.text += sp + i.s; s.runs.push(sp ? { ...i, s: sp + i.s } : i); s.x2 = Math.max(s.x2, i.x + i.w); s.size = Math.max(s.size, i.size); }
+    }
+    r.size = main;
+  }
+  return rs.sort((a, b) => a.y - b.y);
+}
+const over = (a, b, c, d) => Math.min(b, d) - Math.max(a, c);
+export const NUM = /^[(\-−+]?\s?(?:₹|Rs\.?|INR|\$|€|£)?\s?[(\-−+]?\d[\d,]*(?:\.\d+)?\)?\s?-?%?(?:\s?(?:Cr|Dr)\.?)?$/i;
+/** Column spans of a run of rows. The rows with the most pieces set them, the others may add what is missing. */
+function columns(rs) {
+  const most = Math.max(...rs.map((r) => r.segs.length)), full = rs.filter((r) => r.segs.length === most), cols = [];
+  for (let k = 0; k < most; k++) cols.push({ a: Math.min(...full.map((r) => r.segs[k].x)), b: Math.max(...full.map((r) => r.segs[k].x2)), n: full.length });
+  // Full rows that do not line up: keep the spans of the first and let the rest vote.
+  for (let k = 1; k < most; k++) if (cols[k].a < cols[k - 1].b) { const f = full[0].segs; cols[k].a = Math.max(f[k].x, Math.min(cols[k].a, f[k].x)); if (cols[k - 1].b > cols[k].a) { cols[k - 1].b = Math.max(f[k - 1].x2, Math.min(cols[k - 1].b, cols[k].a - 1)); cols[k].a = Math.max(cols[k].a, cols[k - 1].b); } }
+  for (const r of rs) if (r.segs.length > 1) for (const s of r.segs) {
+    const hit = cols.filter((c) => over(s.x, s.x2, c.a, c.b) > 0);
+    if (hit.length === 1) { const i = cols.indexOf(hit[0]); hit[0].a = Math.max(Math.min(hit[0].a, s.x), cols[i - 1]?.b ?? -1e9); hit[0].b = Math.min(Math.max(hit[0].b, s.x2), cols[i + 1]?.a ?? 1e9); }
+    else if (!hit.length) { cols.push({ a: s.x, b: s.x2, n: 1 }); cols.sort((a, b) => a.a - b.a); }
+  }
+  return cols;
+}
+const cellOf = (segs) => {
+  // A line that stops short was broken on purpose; the others only ran out of room.
+  const runs = [], far = Math.max(...segs.map((s) => s.x2)); let p = null;
+  for (const s of segs) { s.runs.forEach((r, i) => { const n = { ...r }; if (!i && p) n.s = (p.y !== s.y && p.x2 + (s.text.trim().match(/^\S+/)?.[0].length || 1) * s.size * 0.5 < far - 2 ? "\n" : " ") + n.s.trimStart(); runs.push(n); }); p = s; }
+  return { runs, text: runs.map((r) => r.s).join("").replace(/\n/g, " ").replace(/ {2,}/g, " ").trim(), cs: 1, rs: 1, x: Math.min(...segs.map((s) => s.x)), x2: Math.max(...segs.map((s) => s.x2)) };
+};
+const blank = () => ({ runs: [], text: "", cs: 1, rs: 1 });
+function gridOf(rs, cols) {
+  return rs.map((r) => {
+    const cell = cols.map(() => []);
+    for (const s of r.segs) {
+      const put = (x, y, seg) => { let k = 0, best = -Infinity; cols.forEach((c, i) => { const o = over(x, y, c.a, c.b); if (o > best) { best = o; k = i; } }); cell[k].push(seg); };
+      const hit = cols.filter((c) => over(s.x, s.x2, c.a, c.b) > 1);
+      if (hit.length > 1 && s.runs.length > 1) for (const i of s.runs) put(i.x, i.x + i.w, { x: i.x, x2: i.x + i.w, y: s.y, text: i.s, runs: [i] }); else put(s.x, s.x2, s);
+    }
+    return cell.map((c) => (c.length ? cellOf(c) : blank()));
+  });
+}
+export const tableOf = (rs) => gridOf(rs, columns(rs)).map((r) => r.map((c) => c.text));
+const joinCell = (a, b) => (!b.text ? a : !a.text ? { ...b } : { ...a, runs: a.runs.concat(b.runs.map((r, i) => (i ? r : { ...r, s: "\n" + r.s.trimStart() }))), text: a.text + " " + b.text, x: Math.min(a.x, b.x), x2: Math.max(a.x2, b.x2) });
+const table = (cells, o) => {
+  const cols = o.cols || [];
+  cols.forEach((c, k) => { const full = cells.map((r) => r[k]).filter((x) => x?.text && x.cs === 1), num = full.filter((x) => NUM.test(x.text)).length; if (num && num >= full.length * 0.6) c.num = true; const lo = Math.min(...full.map((x) => x.x)), hi = Math.max(...full.map((x) => x.x2)); const dl = full.reduce((s, x) => s + x.x - lo, 0), dr = full.reduce((s, x) => s + hi - x.x2, 0), n = full.length || 1; c.align = n > 1 && ((dr / n < 1.5 && dl / n > 3) || (c.num && k && dr <= dl && dr / n < 1.5)) ? "right" : n > 1 && dl / n > 3 && Math.abs(dl - dr) / n < 2 ? "center" : "left"; });
+  for (const r of cells) r.forEach((c, k) => { if (c && !c.align) c.align = cols[k]?.align || "left"; });
+  return { type: "table", cells, rows: cells.map((r) => r.map((c) => c?.text || "")), head: cells.length > 1 && cells[0].some((c) => c?.text) && cells[0].every((c) => !c?.text || !NUM.test(c.text)), ...o };
+};
+
+/** Tables with drawn rules: groups of crossing lines become a grid, joined cells included. */
+function ruled(its, d) {
+  const join = (ls) => { const o = []; for (const l of [...ls].sort((a, b) => a.p - b.p || a.a - b.a)) { const m = o.find((q) => Math.abs(q.p - l.p) < 1.6 && l.a < q.b + 3 && l.b > q.a - 3); if (m) { m.a = Math.min(m.a, l.a); m.b = Math.max(m.b, l.b); } else o.push({ ...l }); } return o; };
+  const hs = join(d.h), vs = join(d.v); if (hs.length + vs.length > 3000) return { tables: [], hs };
+  const par = [...hs, ...vs].map((_, i) => i), find = (i) => (par[i] === i ? i : (par[i] = find(par[i])));
+  hs.forEach((h, i) => vs.forEach((v, j) => { if (v.p > h.a - 3 && v.p < h.b + 3 && h.p > v.a - 3 && h.p < v.b + 3) par[find(i)] = find(hs.length + j); }));
+  const sets = {}; [...hs, ...vs].forEach((l, i) => { const s = (sets[find(i)] ||= { h: [], v: [] }); (i < hs.length ? s.h : s.v).push(l); });
+  const uniq = (a) => a.sort((x, y) => x - y).filter((x, i, l) => !i || x - l[i - 1] > 3).reduce((o, x) => (o.length && x - o[o.length - 1] < 3 ? o : o.concat(x)), []);
+  const tables = [];
+  for (const { h, v } of Object.values(sets)) {
+    if (h.length < 2 || !v.length) continue;
+    const xs = uniq([...v.map((l) => l.p), Math.min(...h.map((l) => l.a)), Math.max(...h.map((l) => l.b))]), ys = uniq([...h.map((l) => l.p), Math.min(...v.map((l) => l.a)), Math.max(...v.map((l) => l.b))]);
+    const C = xs.length - 1, R = ys.length - 1; if (C < 2 || R < 1 || C * R > 6000) continue;
+    const [X0, X1, Y0, Y1] = [xs[0], xs[C], ys[0], ys[R]], mine = its.filter((i) => !i.ang && i.s.trim() && i.x + i.w / 2 > X0 && i.x + i.w / 2 < X1 && i.y - i.size * 0.3 > Y0 && i.y - i.size * 0.3 < Y1);
+    const has = (ls, p, a, b) => { let n = 0; for (const l of ls) if (Math.abs(l.p - p) < 3) n += Math.max(0, over(l.a, l.b, a, b)); return n > (b - a) * 0.5; };
+    const own = Array.from({ length: R }, (_, r) => Array.from({ length: C }, (_, c) => [r, c])), top = (r, c) => { const o = own[r][c]; return o[0] === r && o[1] === c ? o : (own[r][c] = top(...o)); };
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+      if (c && !has(v, xs[c], ys[r], ys[r + 1])) { const a = top(r, c - 1), b = top(r, c); if (a !== b) own[b[0]][b[1]] = a; }
+      if (r && !has(h, ys[r], xs[c], xs[c + 1])) { const a = top(r - 1, c), b = top(r, c); if (a !== b) { const [k, l] = a[0] < b[0] || (a[0] === b[0] && a[1] <= b[1]) ? [a, b] : [b, a]; own[l[0]][l[1]] = k; } }
+    }
+    const bag = {}, find1 = (a, p) => { let k = a.findIndex((x) => x > p) - 1; return k < 0 ? 0 : k; };
+    for (const i of mine) { const o = top(Math.min(R - 1, find1(ys, i.y - i.size * 0.3)), Math.min(C - 1, find1(xs, i.x + Math.min(i.w / 2, (i.x + i.w) / 2)))); (bag[o] ||= []).push(i); }
+    const filled = Object.keys(bag).length; if (filled < 2 || (R > 1 && filled < C * R * 0.12) || (R === 1 && (C < 3 || filled < 3) && !Object.values(bag).some((b) => rows(b).length > 1)) ) continue;
+    // A chart: many crossings, few words.
+    if (d.shapes.filter((s) => s.odd && s.x > X0 - 2 && s.x2 < X1 + 2 && s.y > Y0 - 2 && s.y2 < Y1 + 2).length > 4 && filled < C * R * 0.4) continue;
+    let cells = Array.from({ length: R }, () => Array(C).fill(null)); const line = [];
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+      const [a, b] = top(r, c); if (a !== r || b !== c) continue;
+      let cs = 1, rs = 1; while (c + cs < C && top(r, c + cs)[0] === r && top(r, c + cs)[1] === c) cs++; while (r + rs < R && top(r + rs, c)[0] === r && top(r + rs, c)[1] === c) rs++;
+      const ls = bag[[r, c]] ? rows(bag[[r, c]], 4).map((q) => q.segs.map((s) => ({ ...s, y: q.y }))).flat() : [];
+      const o = ls.length ? cellOf(ls) : blank(); o.cs = cs; o.rs = rs; o.lines = ls;
+      if (o.text) { const l = o.x - xs[c], rt = xs[c + cs] - o.x2; o.align = Math.abs(l - rt) < 3 && l > 6 ? "center" : rt < l - 3 && rt < 14 ? "right" : "left"; }
+      cells[r][c] = o;
+    }
+    // Only column rules between the lines of a bill: split such a row at its numbers.
+    cells = cells.flatMap((row) => {
+      if (row.some((c) => !c || c.rs > 1 || c.cs > 1)) return [row];
+      const multi = row.filter((c) => (c.lines || []).length > 1); if (multi.length < 2) return [row];
+      const keys = multi.filter((c) => c.lines.every((l) => NUM.test(l.text.trim()))).sort((a, b) => b.lines.length - a.lines.length);
+      const key = keys.find((k) => multi.some((o) => o !== k && k.lines.filter((l) => o.lines.some((q) => Math.abs(q.y - l.y) < 2)).length >= 2)); if (!key) return [row];
+      const ysK = key.lines.map((l) => l.y), first = Math.min(...row.flatMap((c) => c.lines.map((l) => l.y))), cut = first < ysK[0] - 3 ? [first, ...ysK] : ysK;
+      return cut.map((y, i) => row.map((c) => { const ls = c.lines.filter((l) => (!i || l.y > y - 3) && (i === cut.length - 1 || l.y <= cut[i + 1] - 3)); return ls.length ? { ...cellOf(ls), align: c.align } : blank(); }));
+    });
+    const keepC = xs.slice(0, C).map((_, c) => cells.some((r) => r[c] && (r[c].text || r[c].cs > 1)) || cells.every((r) => r[c])), keepR = cells.filter((r) => r.some((c) => c?.text) || r.some((c) => !c || c.rs > 1));
+    if (keepC.every(Boolean)) cells = keepR;
+    tables.push(table(cells, { x: X0, x2: X1, y: Y0, y2: Y1, ruled: !h.every((l) => l.soft), size: mine[0].size, cols: xs.slice(0, C).map((x, i) => ({ a: x, b: xs[i + 1] })), its: new Set(mine) }));
+  }
+  // A frame around another table is not a table itself.
+  return { tables: tables.filter((t) => !tables.some((o) => o !== t && o.its.size && [...o.its].every((i) => t.its.has(i)) && (o.its.size < t.its.size || o.cells.length * o.cells[0].length > t.cells.length * t.cells[0].length))), hs };
+}
+
+/** Pictures and drawings worth keeping as pictures: [{x,y,x2,y2,words}] (words: labels belong to it). */
+function artOf(its, d, tables) {
+  const inT = (b) => tables.some((t) => b.x > t.x - 4 && b.x2 < t.x2 + 4 && b.y > t.y - 4 && b.y2 < t.y2 + 4);
+  const group = (bs, gap) => { const g = []; for (const b of bs) { let n = { ...b, n: [b] }; for (let i = g.length - 1; i >= 0; i--) if (over(g[i].x, g[i].x2, n.x, n.x2) > -gap && over(g[i].y, g[i].y2, n.y, n.y2) > -gap) { const o = g.splice(i, 1)[0]; n = { x: Math.min(n.x, o.x), y: Math.min(n.y, o.y), x2: Math.max(n.x2, o.x2), y2: Math.max(n.y2, o.y2), n: n.n.concat(o.n) }; i = g.length; } g.push(n); } return g; };
+  const page = d.w * d.h_, res = [], txt = its.filter((i) => i.s.trim()), inside = (b, g = 0) => txt.filter((i) => i.x + i.w / 2 > b.x - g && i.x + i.w / 2 < b.x2 + g && i.y - i.size * 0.3 > b.y - (i.s.trim().length < 5 ? g + 5 : Math.min(g, 4)) && i.y - i.size * 0.3 < b.y2 + g);
+  for (const p of group(d.pics, 1.5)) if (p.x2 - p.x > 11 && p.y2 - p.y > 11 && !(txt.length > 8 && (p.x2 - p.x) * (p.y2 - p.y) > page * 0.8)) res.push(p);
+  const sh = d.shapes.filter((s) => !inT(s)); if (sh.length > 1 && sh.length < 6000) for (const g of group(sh, 5)) {
+    const w = g.x2 - g.x, h = g.y2 - g.y; if (w < 24 || h < 24 || w * h > page * 0.7) continue;
+    const odd = g.n.filter((s) => s.odd).length, bars = g.n.filter((s) => s.fill && !s.odd), t = inside(g), chars = t.reduce((n, i) => n + i.s.trim().length, 0), full = bars.filter((b) => inside(b).length).length;
+    if (!(odd >= 3 || (odd && !chars) || (bars.length >= 3 && full < bars.length * 0.4)) || chars > 300 || t.some((i) => i.s.length > 60)) continue;
+    const near = inside(g, 10).filter((i) => t.includes(i) || i.s.length < 25);
+    res.push({ x: Math.max(0, Math.min(g.x - 1, ...near.map((i) => i.x))), x2: Math.min(d.w, Math.max(g.x2 + 1, ...near.map((i) => i.x + i.w))), y: Math.max(0, Math.min(g.y - 1, ...near.map((i) => i.y - i.size * 0.8))), y2: Math.min(d.h_, Math.max(g.y2 + 1, ...near.map((i) => i.y + i.size * 0.3))), words: new Set(near) });
+  }
+  return res.map(({ n, obj, ...p }) => ({ type: "pic", ...p }));
+}
+
+/** Columns of prose: [{its, atoms}] in reading order. */
+function regions(its, atoms, a, b, depth = 0) {
+  const all = [{ its, atoms }], W = b - a; if (depth > 2 || W < 150) return all;
+  const rs = rows(its, 0.75); if (rs.length < 6) return all;
+  const boxes = rs.map((r) => ({ y: r.y, size: r.size, segs: r.segs })).concat(atoms.map((t) => ({ y: t.y, size: 10, atom: t, segs: [{ x: t.x, x2: t.x2, text: "" }] }))).sort((p, q) => p.y - q.y);
+  const med = (l) => [...l].sort((p, q) => p - q)[l.length >> 1] || 0;
+  let best = null;
+  for (let x = a + W * 0.22; x <= b - W * 0.22; x += 2) {
+    const bands = []; let cur = null, score = 0;
+    for (const r of boxes) {
+      const cross = r.segs.some((s) => s.x < x - 1 && s.x2 > x + 1);
+      if (!cur || cur.cross !== cross) bands.push((cur = { cross, r: [] })); cur.r.push(r);
+    }
+    for (const k of bands) if (!k.cross) {
+      const l = k.r.flatMap((r) => r.segs.filter((s) => s.x2 <= x + 1 && !r.atom)), r = k.r.flatMap((q) => q.segs.filter((s) => s.x >= x - 1 && !q.atom));
+      const lx = Math.min(...l.map((s) => s.x)), lb = Math.max(...l.map((s) => s.x2)), rx = Math.min(...r.map((s) => s.x)), rb = Math.max(...r.map((s) => s.x2));
+      if (l.length > 2 && r.length > 2 && med(l.map((s) => s.text.length)) > 19 && med(r.map((s) => s.text.length)) > 19 && med(l.map((s) => (s.x2 - s.x) / (lb - lx))) > 0.62 && med(r.map((s) => (s.x2 - s.x) / (rb - rx))) > 0.62 && rx - lb > 5) { k.two = true; score += l.length + r.length; }
+    }
+    if (score > (best?.score || 7)) best = { score, x, x2: x, bands }; else if (best && score === best.score && best.x2 === x - 2) best.x2 = x;
+  }
+  if (!best) return all;
+  const x = (best.x + best.x2) / 2, res = [];
+  let one = null;
+  for (const k of best.bands) {
+    const at = (f) => ({ its: k.r.filter((r) => !r.atom).flatMap((r) => r.segs.filter(f).flatMap((s) => s.runs)), atoms: k.r.filter((r) => r.atom && f(r.segs[0])).map((r) => r.atom) });
+    if (k.two) { one = null; for (const [f, p, q] of [[(s) => s.x + s.x2 < 2 * x, a, x], [(s) => s.x + s.x2 >= 2 * x, x, b]]) { const o = at(f); res.push(...regions(o.its, o.atoms, p, q, depth + 1).map((g) => ({ ...g, col: true }))); } }
+    else { const o = at(() => true); if (!one) res.push((one = { its: [], atoms: [] })); one.its.push(...o.its); one.atoms.push(...o.atoms); }
+  }
+  return res;
+}
+
+export const MARK = /^(?:[•◦▪▫‣●○■□❖➢➤✓✔·∙\uE000-\uF8FF–—*-]|o(?=\s)|\(?\d{1,3}[.)]|\(?[a-zA-Z][.)]|\(?[ivx]{1,5}[.)])\s+(?=\S)/, ALONE = /^(?:[•◦▪▫‣●○■□❖➢➤✓✔·∙\uE000-\uF8FF–—*-]|o|\(?\d{1,3}[.)]?|\(?[a-zA-Z][.)]|\(?[ivx]{1,5}[.)])$/;
+const strip = (r) => r.runs.map((x) => x.s).join("");
+/** One region from top to bottom: paragraphs, headings, list items and tables without rules. */
+function linear(its, atoms, { w, body, hs, dots = [], ext }) {
+  const g = rows(its), res = []; let i = 0, para = null, prev = null;
+  atoms = [...atoms].sort((a, b) => a.y - b.y);
+  // A bullet or number that stands apart belongs to the text after it; dot leaders become a tab.
+  const loose = (r) => { const [a, b] = r.segs[0].runs; return b && ALONE.test(a.s.trim()) && !/^\d+[.)]|\p{L}[.)]/u.test(a.s.trim()) && b.x - a.x - a.w > r.size * 0.35 ? a : null; }, nums = g.map(loose).filter((a) => a && /^\d+$/.test(a.s.trim()));
+  for (const r of g) {
+    const dot = dots.find((o) => o.x2 < r.segs[0].x && r.segs[0].x - o.x2 < r.size * 2 && o.y2 < r.y + 1 && o.y > r.y - r.size * 0.8), a = loose(r), s = r.segs[0];
+    if (dot) { const k = { ...s.runs[0], s: "•", x: dot.x, w: dot.x2 - dot.x, bold: false, href: null }; r.its.unshift(k); r.segs.unshift({ x: dot.x, x2: dot.x2, y: r.y, size: r.size, text: "•", runs: [k] }); }
+    else if (a && (!/^\d+$/.test(a.s.trim()) || nums.some((q) => q !== a && Math.abs(q.x - a.x) < 6 && Math.abs(q.s - a.s) === 1))) r.segs.splice(0, 1, { ...s, x2: a.x + a.w, text: a.s, runs: [a], num: true }, { ...s, x: s.runs[1].x, text: s.runs.slice(1).map((x) => x.s).join("").trimStart(), runs: s.runs.slice(1).map((x, n) => (n ? x : { ...x, s: x.s.trimStart() })) });
+  }
+  const marked = (r) => r.segs.length >= 2 && ALONE.test(r.segs[0].text.trim()) && r.segs[1].x - r.segs[0].x2 < 4 * r.size;
+  for (let k = 0; k < g.length; k++) {
+    const r = g[k];
+    if (/\.{5,}|(?:\. ){4,}|…{2,}/.test(r.its.map((x) => x.s).join(""))) { const runs = r.segs.flatMap((s, n) => (n ? [{ ...s.runs[0], s: "\t" }] : []).concat(s.runs)).map((x) => ({ ...x, s: x.s.replace(/\s*(?:\.{5,}|(?:\. ){4,}\.?|…{2,})\s*/g, "\t") })); r.segs = [{ ...r.segs[0], x2: r.segs[r.segs.length - 1].x2, text: runs.map((x) => x.s).join("").replace(/\s*\t\s*/g, "\t"), runs: runs.filter((x, n) => x.s !== "\t" || !/\t\s*$/.test(runs[n - 1]?.s || "")).map((x, n, l) => (n && /\t$/.test(l[n - 1].s) ? { ...x, s: x.s.trimStart() } : x)), toc: true }]; continue; }
+    if (marked(r) && (r.segs.length === 2 || !/\d/.test(r.segs[0].text)) && (r.segs[0].num || /[^\d]/.test(r.segs[0].text.trim()) || (r.segs[1].text.length > 12 && !NUM.test(r.segs[1].text)) || [g[k - 1], g[k + 1]].some((q) => q && marked(q) && q.segs.length === 2 && Math.abs(q.segs[0].x - r.segs[0].x) < 6))) {
+      const [a, b] = r.segs, m = /^\d+$/.test(a.text.trim()) ? a.text.trim() + "." : a.text.trim();
+      r.segs.splice(0, 2, { ...b, x: a.x, tx: b.x, text: m + " " + b.text, runs: [{ ...a.runs[0], s: m + " " }, ...b.runs], mark: true });
+    }
+  }
+  const single = g.filter((r) => r.segs.length === 1), left = Math.min(...g.map((r) => r.segs[0].x)), right = Math.max(...(single.length ? single : g).map((r) => r.segs[r.segs.length - 1].x2));
+  const [L0, R0] = ext || [left, right];
+  const flush = () => { if (para) res.push(para); para = null; };
+  const wall = (y0, y1) => atoms.some((t) => t.y > y0 && t.y <= y1);
+  const lined = (r, q) => r.segs.some((s) => q.segs.some((t) => Math.abs(s.x - t.x) < 4 || Math.abs(s.x2 - t.x2) < 4 || Math.abs(s.x + s.x2 - t.x - t.x2) < 6));
+  const score = (rr) => { let n = 0, k = 0; for (let a = 1; a < rr.length; a++) for (const s of rr[a].segs) { n++; if (rr.slice(Math.max(0, a - 4), a).some((q) => q.segs.some((t) => Math.abs(s.x - t.x) < 3 || Math.abs(s.x2 - t.x2) < 3 || Math.abs(s.x + s.x2 - t.x - t.x2) < 4))) k++; } return n ? k / n : 0; };
+  while (i < g.length) {
+    const r = g[i];
+    while (atoms.length && atoms[0].y <= r.y - r.size * 0.4) { flush(); prev = null; res.push(atoms.shift()); }
+    if (r.segs.length > 1) {
+      let j = i + 1, last = i;
+      while (j < g.length) {
+        const q = g[j], gap = q.y - g[j - 1].y; if (wall(g[j - 1].y, q.y)) break;
+        if (q.segs.length > 1) { if (gap > 4.5 * q.size || (j === i + 1 && !lined(r, q))) break; last = j++; continue; }
+        // One piece only: a wrapped cell or a label. Keep it when the table goes on right after.
+        let k = j; while (k < g.length && k < j + 4 && g[k].segs.length === 1 && g[k].y - g[k - 1].y < 2.4 * g[k].size) k++;
+        const tail = g.slice(i, last + 1), col = columns(tail), one = g.slice(j, k).every((z) => col.filter((c) => over(z.segs[0].x, z.segs[0].x2, c.a, c.b) > 1).length <= 1 && z.segs[0].x > col[0].a - 3), go = k < g.length && g[k].segs.length > 1 && g[k].y - g[k - 1].y < 3 * g[k].size && lined(g[k], g[last]);
+        if (go && (one || k === j + 1) && !wall(g[last].y, g[k].y)) { last = k; j = k + 1; continue; }
+        // Wrapped lines under the last row.
+        const n0 = j; while (one && j < k && tail.length > 1 && g[j].y - g[j - 1].y < 1.35 * g[j].size && g[j].segs[0].x > col[0].b - 1 && !wall(g[j - 1].y, g[j].y)) last = j++;
+        if (j === n0) break; break;
+      }
+      // Lines above the header row (name, period) are not part of the table.
+      const all = g.slice(i, last + 1), most = Math.max(...all.map((q) => q.segs.length)), f = all.findIndex((q) => q.segs.length === most);
+      if (most > 3 && f > 0 && f < 12 && all.length - f > 2 && all.slice(0, f).every((q) => q.segs.length <= most * 0.6) && (all[f].y - all[f - 1].y > 1.5 * all[f].size || all[f].its.every((x) => x.bold))) last = i + f - 1;
+      const rr = g.slice(i, last + 1), multi = rr.filter((q) => q.segs.length > 1);
+      const fits = multi.length >= 2 && score(multi) > (multi.length < 4 ? 0.7 : 0.55) && !(multi.length < 3 && Math.max(...multi.map((q) => q.segs.length)) === 2 && multi.some((q) => q.segs.some((s) => s.text.length > 70)));
+      if (fits) {
+        flush(); prev = null;
+        const cols = columns(rr), grid = gridOf(rr, cols), out = [], ys = [];
+        const xa = cols[0].a, xb = cols[cols.length - 1].b, rules = hs.filter((l) => l.a < xa + 12 && l.b > xb - 12 && l.p > rr[0].y - rr[0].size && l.p < rr[rr.length - 1].y + 4), sep = rules.length > 2 && rules.length >= multi.length * 0.5;
+        const gaps = rr.slice(1).map((q, k) => q.y - rr[k].y), wide = Math.max(...gaps);
+        rr.forEach((q, k) => {
+          const row = grid[k], p = out[out.length - 1], gap = k ? gaps[k - 1] : 0;
+          const cont = p && (sep ? !rules.some((l) => l.p > rr[k - 1].y && l.p < q.y - q.size * 0.3) : gap < 1.4 * q.size && gap < wide * 0.92 && !row[0].text && row.every((c) => !c.text || !NUM.test(c.text)) && row.filter((c) => c.text).length < cols.length && row.every((c, n) => !c.text || p[n].text));
+          if (cont) out[out.length - 1] = p.map((c, n) => joinCell(c, row[n])); else { out.push(row); ys.push(q.y); }
+        });
+        res.push(table(out, { cols, x: xa, x2: xb, y: r.y - r.size, y2: rr[rr.length - 1].y + 3, size: r.size })); i = last + 1; continue;
+      }
+    }
+    const segs = r.segs, runs = segs.flatMap((s, k) => (k ? [{ ...s.runs[0], s: "\t", href: null }] : []).concat(s.runs)), text = runs.map((x) => x.s).join("").trim(), toc = segs[0].toc;
+    const sz = r.size, bold = r.its.every((x) => x.bold || !x.s.trim()), x0 = segs[0].x, x1 = segs[segs.length - 1].x2, mid = (x0 + x1) / 2, mk = toc ? null : text.match(MARK)?.[0].trim() || null;
+    const big = sz > body * 1.7 ? 1 : sz > body * 1.3 ? 2 : sz > body * 1.12 ? 3 : 0;
+    const head = !toc && segs.length === 1 && /[\p{L}\p{N}]/u.test(text) && text.length < 160 ? (big && (big < 3 || bold || text.length < 90) ? big : bold && text.length < 90 && !/[.,;:]$/.test(text) && !segs[0].mark && !NUM.test(text) ? 3 : 0) : 0;
+    const bullet = !!mk && !(head && !/^[•◦▪●○■\uE000-\uF8FF]/.test(mk));
+    const mid0 = L0 > w * 0.4 || R0 < w * 0.6 ? (L0 + R0) / 2 : w / 2, align = x0 > L0 + 14 && R0 - x1 > 8 && (Math.abs(mid - mid0) < 6 || Math.abs(mid - (L0 + R0) / 2) < 4) ? "center" : x0 > L0 + (R0 - L0) * 0.4 && R0 - x1 < 4 && x0 > L0 + 60 ? "right" : "left";
+    const gap = prev ? r.y - prev.y : 0, word = (text.match(/^\S+/)?.[0].length || 1) * sz * 0.5, room = right - (prev?.x1 ?? 0);
+    const same = para && prev && !toc && !para.toc && segs.length === 1 && !bullet && gap > 0 && head === para.head && Math.abs(sz - para.size) < 1.1 && gap < sz * (para.head ? 1.6 : 1.95) && (para.n < 2 || gap < para.lead * 1.25 + 0.5) && !wall(prev.y, r.y);
+    const full = align === "center" && para?.align === "center" ? room + (prev?.x0 - left) < word * 1.6 + 30 : para?.bullet || para?.head ? room < word + (right - left) * 0.25 : room < word + (right - left) * 0.12;
+    const indent = para && !para.bullet && para.n > 1 && x0 > para.x + sz * 0.9 && prev.x0 < para.x + 4, under = para && (!para.bullet || x0 > para.x + 3 || (x0 > para.x - 2 && full && gap < para.size * 1.5));
+    const fits2 = same && full && !indent && under && (align === para.align || (!head && (para.align !== "center" || para.n > 1 || para.x - x0 < sz * 4) && para.align !== "right" && align !== "right" && (para.n > 1 || x0 <= para.x + 2 || para.bullet)));
+    if (fits2) {
+      const last = para.runs[para.runs.length - 1];
+      if (/[a-z]-$/.test(last.s) && /^[a-z]/.test(text)) { last.s = last.s.slice(0, -1); last.hy = true; } else if (!/\s$/.test(last.s)) last.s += " ";
+      para.runs.push(...runs.map((x) => ({ ...x }))); if (align === "left" || para.align !== "center") para.align = para.align === "center" && x0 > L0 + 14 ? "center" : align === "right" ? para.align : "left";
+      para.lead = para.n > 1 ? Math.max(para.lead, gap) : gap; para.n++; para.y2 = r.y; para.x2 = Math.max(para.x2, x1); if (para.n === 2 && !para.bullet && x0 < para.x - 6) { para.first = para.x - x0; para.x = x0; } if (para.bullet && para.n === 2) para.tx = x0; para.edge.push([x0, x1]);
+    } else {
+      flush();
+      para = { type: head ? "h" : "p", head, bullet, mark: bullet ? mk : null, size: sz, align: bullet ? "left" : align, y: r.y, y2: r.y, x: x0, x2: x1, tx: segs[0].tx, left, right, n: 1, lead: 0, toc, runs: runs.map((x) => ({ ...x })), edge: [[x0, x1]] };
+    }
+    prev = { y: r.y, x0, x1 }; i++;
+  }
+  flush(); res.push(...atoms);
+  // Justified text: every line but the last ends at the same place.
+  for (const b of res) if (b.edge) { const e = b.edge.slice(0, -1); if (b.align === "center" && b.n > 1 && b.edge.every((q) => Math.abs(q[0] - b.x) < 2.5)) b.align = "left"; if (b.align === "left" && e.length > 1 && e.every((q) => Math.abs(q[1] - e[0][1]) < 1.5)) b.align = "justify"; delete b.edge; }
+  // Depth of nested list items.
+  let xs = []; for (const b of res) if (b.bullet) { while (xs.length && b.x < xs[xs.length - 1] - 5) xs.pop(); if (!xs.length || b.x > xs[xs.length - 1] + 5) xs.push(b.x); b.level = xs.length - 1; } else if (b.type !== "p" || b.x < (xs[0] ?? 0) + 3) xs = [];
+  return res;
+}
+const turned = (pg, by) => (by ? new Proxy(pg, { get: (o, k) => { if (k === "getViewport") return (q) => o.getViewport({ ...q, rotation: (o.getViewport({ scale: 1 }).rotation + by + 360) % 360 }); const x = o[k]; return typeof x === "function" ? x.bind(o) : x; } }) : pg);
+/** Text that is only noise: glyphs without a meaning, or Indian letters mixed with stray signs. */
+function garbage(s) {
+  s = s.replace(/\s/g, ""); if (s.length < 12) return false;
+  const bad = (s.match(/[\uFFFD\uE000-\uF8FF\u0000-\u001f\u007f-\u009f]/g) || []).length, ind = (s.match(/[\u0900-\u0DFF]/g) || []).length, odd = (s.match(/[\u0900-\u0DFF][!"#$%&*+<=>@^~]/g) || []).length;
+  return bad > s.length * 0.3 || (ind > 20 && odd > ind * 0.03);
+}
+/** Straight lines in a scan. They are taken out of the picture, because the OCR trips over them. */
+function scanRules(c) {
+  const g = c.getContext("2d"), W = c.width, H = c.height, im = g.getImageData(0, 0, W, H), px = new Uint8Array(W * H), d = im.data, k = c.scale, long = Math.round(26 * k), h = [], v = [];
+  const lum = (i) => d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11; let sum = 0, cnt = 0; for (let i = 0; i < px.length; i += 97) { sum += lum(i); cnt++; } const lim = Math.min(185, (sum / cnt) * 0.78);
+  for (let i = 0; i < px.length; i++) px[i] = lum(i) < lim ? 1 : 0;
+  const scan = (n, len, at, res, min) => {
+    let open = [];
+    for (let a = 0; a < n; a++) {
+      const runs = []; let s = -1, gap = 0;
+      for (let b = 0; b <= len; b++) { const on = b < len && px[at(a, b)]; if (on) { if (s < 0) s = b; gap = 0; } else if (s >= 0 && (++gap > 2 || b === len)) { const e = b - gap + 1; if (e - s >= min) runs.push([s, e]); s = -1; gap = 0; } }
+      const next = [];
+      for (const [s, e] of runs) { const o = open.find((q) => q.last >= a - 2 && s < q.b + 3 && e > q.a - 3); if (o) { o.a = Math.min(o.a, s); o.b = Math.max(o.b, e); o.last = a; if (!next.includes(o)) next.push(o); } else { const q = { p0: a, a: s, b: e, last: a }; res.push(q); next.push(q); } }
+      open = open.filter((q) => q.last >= a - 2 && !next.includes(q)).concat(next);
+    }
+  };
+  scan(H, W, (a, b) => a * W + b, h, long); scan(W, H, (a, b) => b * W + a, v, Math.round(11 * k));
+  const thin = (l) => l.filter((q) => { const t = q.last - q.p0 + 1; return t < 4.5 * k && q.b - q.a > t * 6; }), hs = thin(h), near = (x, y) => hs.some((q) => x > q.a - 2 * k && x < q.b + 2 * k && y > q.p0 - 2 * k && y < q.last + 2 * k), vs = thin(v).filter((q) => q.b - q.a >= long || (near(q.p0, q.a) && near(q.p0, q.b)));
+  g.fillStyle = "#fff"; for (const q of hs) g.fillRect(q.a - 1, q.p0 - 1, q.b - q.a + 2, q.last - q.p0 + 3); for (const q of vs) g.fillRect(q.p0 - 1, q.a - 1, q.last - q.p0 + 3, q.b - q.a + 2);
+  const to = (q) => ({ p: (q.p0 + q.last + 1) / 2 / k, a: q.a / k, b: q.b / k }); return { h: hs.map(to), v: vs.map(to) };
+}
+let shared = null;
+/** One text reader for the whole tab, kept while it is in use and let go after a quiet minute. */
+async function sharedOcr(langs, onProgress) {
+  // English first: the Indian language files alone misread digits, above all 1.
+  if (/\beng\b/.test(langs)) langs = ["eng", ...langs.split("+").filter((l) => l !== "eng")].join("+");
+  if (shared?.langs !== langs) { const old = shared; shared = { langs, w: ocr(langs, (p) => shared?.tell?.(p)) }; old?.w.then((w) => w.terminate(), () => {}); shared.w.catch(() => (shared = null)); }
+  const s = shared; s.tell = onProgress; clearTimeout(s.t); s.t = setTimeout(() => { if (shared === s && !s.busy) { shared = null; s.w.then((w) => w.terminate()); } }, 60000); return s.w;
+}
+async function ocrPage(pg, w, scale = 2.8) {
+  const c = await render(pg, { scale, max: 14e6 }), k = c.scale, vp = pg.getViewport({ scale: 1 }), rule = scanRules(c), { data } = await w.recognize(c, {}, { blocks: true }); c.width = c.height = 0;
+  const lines = (data.blocks || []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines)).map((l) => ({ l, ws: l.words.map((x) => ({ ...x, text: x.text.replace(/¥(?=\s?[\d-])/g, "₹").replace(/^[|\[\]]+(?=.)|(?<=.)[|\[\]]+$/g, "").trim() })).filter((x) => x.text && (x.confidence > 40 || /[\p{L}\p{N}₹]/u.test(x.text)) && !/^[|_~]+$/.test(x.text)) })).filter((x) => { const q = x.ws.filter((y) => /[\p{L}\p{N}]/u.test(y.text)); return q.length && q.reduce((n, y) => n + y.confidence, 0) / q.length > 28; });
+  for (const { ws } of lines) if (ws.length > 1 && /^[«*¢°+»©®]$/.test(ws[0].text)) ws[0].text = "•";
+  // A page laid slightly askew: straighten it, or lines and columns fall apart.
+  const sl = lines.filter(({ l }) => l.baseline.x1 - l.baseline.x0 > c.width * 0.2 + 150).map(({ l }) => (l.baseline.y1 - l.baseline.y0) / (l.baseline.x1 - l.baseline.x0)).filter((q) => Math.abs(q) < 0.1).sort((a, b) => a - b), tilt = sl.length ? sl[sl.length >> 1] : 0, X = vp.width / 2, Y = vp.height / 2;
+  const res = [], sizes = {}; let sure = 0;
+  for (const { l, ws } of lines) {
+    const hs = ws.map((x) => x.bbox.y1 - x.bbox.y0).sort((a, b) => a - b), ra = l.rowAttributes, raw = Math.max(4, (ra?.rowHeight > 4 ? ra.rowHeight * 1.06 : hs[hs.length >> 1] * 1.3) / k), run = Math.max(1, l.baseline.x1 - l.baseline.x0), sp = Math.abs((l.baseline.y1 - l.baseline.y0) / run) < 0.12 ? (l.baseline.y1 - l.baseline.y0) / run : tilt, m = (ws[0].bbox.x0 + ws[ws.length - 1].bbox.x1) / 2, y = (l.baseline.y0 + (m - l.baseline.x0) * sp) / k - tilt * (m / k - X);
+    for (const x of ws) { sure += x.confidence * x.text.length; res.push({ s: x.text, x: x.bbox.x0 / k + tilt * (x.bbox.y0 / k - Y), y, w: (x.bbox.x1 - x.bbox.x0) / k, size: raw, ang: 0, eol: x === ws[ws.length - 1], bold: false, italic: false, fam: "sans", color: "#000000", conf: Math.round(x.confidence) }); }
+    const r = Math.round(raw); sizes[r] = (sizes[r] || 0) + ws.reduce((n, x) => n + x.text.length, 0);
+  }
+  // Measured heights wobble from line to line: those near the usual size take it.
+  const body = +(Object.entries(sizes).sort((a, b) => b[1] - a[1])[0]?.[0] || 11); for (const i of res) i.size = i.size > body * 0.62 && i.size < body * 1.26 ? body : Math.round(i.size);
+  return { items: res, sure, chars: res.reduce((n, i) => n + i.s.length, 0), h: rule.h.map((q) => ({ p: q.p - tilt * ((q.a + q.b) / 2 - X), a: q.a, b: q.b })), v: rule.v.map((q) => ({ p: q.p + tilt * ((q.a + q.b) / 2 - Y), a: q.a, b: q.b })) };
+}
+/** Lines of writing leave stripes: do they run up the page? */
+async function sideways(pg) {
+  const c = await render(pg, { width: 500 }), { width: W, height: H } = c, d = c.getContext("2d").getImageData(0, 0, W, H).data, r = new Float64Array(H), q = new Float64Array(W); c.width = c.height = 0;
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) { const v = 255 - d[i + 1]; r[y] += v; q[x] += v; }
+  const rough = (a, n) => { let s = 0; for (let i = 2; i < a.length - 2; i++) s += Math.abs(a[i] * 2 - a[i - 2] - a[i + 2]); return s / n / a.length; };
+  return rough(q, H) > rough(r, W) * 1.5;
+}
+/**
+ * Words of a page whatever it is made of. ocr: "auto" (only pages without usable text), "always" or "off"; langs: "eng", "hin+eng" ...
+ * -> {items, w, h, scanned, needs, page, draw}: items as from items(); scanned = read by OCR; needs = a scan that was left unread (ocr off); page = the page turned upright, to be used for drawing.
+ * worker: from ocr(); without one a shared worker is used and closed by itself.
+ */
+export async function readPage(pg, { ocr: how = "auto", langs = "eng", worker, onProgress } = {}) {
+  pg = await upright(pg);
+  const draw = await drawn(pg), got = await items(pg, { fontsInfo: true, draw }), txt = got.items.map((i) => i.s).join(""), n = txt.replace(/\s/g, "").length, A = got.w * got.h, cover = Math.max(0, ...draw.pics.map((p) => ((p.x2 - p.x) * (p.y2 - p.y)) / A), draw.pics.reduce((s, p) => s + (p.x2 - p.x) * (p.y2 - p.y), 0) / A), junk = garbage(txt);
+  const scan = junk || (n < 4 && (cover > 0.2 || draw.shapes.length > 30)) || (n < 120 && cover > 0.55), base = { ...got, scanned: false, needs: false, page: pg, draw };
+  if (how === "off" || (how === "auto" && !scan)) return { ...base, needs: scan && (junk || n < 4) };
+  if (langs === "eng" && junk && /[\u0900-\u097F]/.test(txt)) langs = "hin+eng";
+  const w = worker || (await sharedOcr(langs, onProgress)); if (!worker) shared.busy = true;
+  try {
+    let by0 = (await sideways(pg)) ? 90 : 0, page = turned(pg, by0), r = await ocrPage(page, w), avg = (q) => q.sure / Math.max(1, q.chars);
+    if (r.chars < 12 || avg(r) < 62) { // Perhaps the paper lay sideways or upside down.
+      let best = { by: by0, score: r.sure * avg(r) }; for (const by of by0 ? [270, 0] : [180, 90, 270]) { const q = await ocrPage(turned(pg, by), w, 1.8), score = q.sure * avg(q); if (score > best.score * 1.3 && avg(q) > 50) best = { by, score }; if (best.by !== by0 && avg(q) > 75) break; }
+      if (best.by !== by0) { page = turned(pg, best.by); r = await ocrPage(page, w); }
+    }
+    if (!junk && how === "auto" && r.chars < n * 1.3) return base;
+    if (!r.chars) return { ...base, needs: false };
+    const vp = page.getViewport({ scale: 1 }), small = page === pg ? draw.pics.filter((p) => (p.x2 - p.x) * (p.y2 - p.y) < A * 0.3) : [];
+    return { items: r.items, w: vp.width, h: vp.height, scanned: true, needs: false, page, draw: { h: r.h, v: r.v, shapes: [], pics: small, ink: [], w: vp.width, h_: vp.height } };
+  } finally { if (!worker && shared) shared.busy = false; }
+}
+/** Page -> blocks in reading order: headings, paragraphs, list items, tables and pictures ({pics:true}). its/draw may be given (from readPage, or with repeated lines taken out); with ocr, langs ... scans are read too. */
+export async function blocks(pg, { its, draw, pics = false, ...o } = {}) {
+  let scanned = false;
+  if (!its && o.ocr) ({ items: its, draw, page: pg, scanned } = await readPage(pg, o)); else if (!its && !draw) pg = await upright(pg);
+  const d = draw || (await drawn(pg)), vp = pg.getViewport({ scale: 1 }), w = vp.width, h = vp.height;
+  its ||= (await items(pg, { fontsInfo: true, draw: d })).items;
+  const { tables, hs } = ruled(its, d), art = artOf(its, d, tables).filter((a) => pics || a.words), used = new Set();
+  for (const t of tables) { for (const i of t.its) used.add(i); delete t.its; }
+  for (const a of art) { if (pics) for (const i of a.words || []) used.add(i); if (a.words) a.words = true; }
+  const free = its.filter((i) => !used.has(i)), sizes = {}; for (const i of its) if (i.s.trim()) sizes[i.size.toFixed(1)] = (sizes[i.size.toFixed(1)] || 0) + i.s.length;
+  const body = +(Object.entries(sizes).sort((a, b) => b[1] - a[1])[0]?.[0] || 11);
+  const up = free.filter((i) => !i.ang && i.s.trim()), ext = [Math.min(...up.map((i) => i.x), ...tables.map((t) => t.x)), Math.max(...up.map((i) => i.x + i.w), ...tables.map((t) => t.x2))];
+  const dots = d.shapes.filter((s) => { const a = s.x2 - s.x, b = s.y2 - s.y; return a > 1 && a < 7 && Math.abs(a - b) < 1 && a < body * 0.7; });
+  const res = regions(free.filter((i) => !i.ang && i.s.trim()), [...tables, ...(pics ? art : [])], 0, w).flatMap((g) => linear(g.its, g.atoms, { w, body, hs, dots, ext: g.col ? null : ext }).map((b) => (g.col ? { ...b, col: true } : b)));
+  // Text that runs up, down or upside down comes last.
+  const side = {}; for (const i of free) if (i.ang && i.s.trim()) (side[i.ang] ||= []).push(i);
+  for (const a in side) {
+    const t = (-a * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t), o = side[a].map((i) => ({ ...i, ang: 0, x: i.x * c - i.y * s, y: i.x * s + i.y * c }));
+    for (const b of linear(o, [], { w: 1e4, body, hs: [] })) res.push({ ...b, turned: +a, align: "left", x: 40, x2: w - 40, y: h, y2: h });
+  }
+  for (const b of res) if (b.runs) b.text = strip(b).replace(/ {2,}/g, " ").trim();
+  return { blocks: res, w, h, body, items: its, scanned, page: pg };
+}
+export async function pageText(pg, layout, o = {}) {
+  if (layout) {
+    if (!o.its && o.ocr) { const r = await readPage(pg, o); o = { its: r.items }; pg = r.page; }
+    const { items: its, w } = o.its ? { items: o.its, w: pg.getViewport({ scale: 1 }).width } : await items(pg, { fontsInfo: true }); const rs = rows(its, 0.9); let last = 0;
+    const cw = its.filter((i) => !i.ang && i.s.trim().length > 3).map((i) => i.w / i.s.length).sort((a, b) => a - b), u = Math.max(w / 160, cw[cw.length >> 1] || w / 110), x0 = Math.min(...rs.map((r) => r.segs[0].x));
+    return rs.map((r) => { let s = ""; for (const g of r.segs) s = s.padEnd(Math.max(s ? s.length + 2 : 0, Math.round((g.x - x0) / u))) + g.text.trim(); const gap = last && r.y - last > r.size * 2 ? "\n" : ""; last = r.y; return gap + s; }).join("\n");
+  }
+  const { blocks: b } = await blocks(pg, o);
+  return b.filter((x) => x.type !== "pic").map((x, i, a) => (x.type === "table" ? x.rows.map((r) => r.join("\t")).join("\n") : x.text) + (x.bullet && a[i + 1]?.bullet ? "\n" : "\n\n")).join("").trim();
+}
+/** Text of every page. o as for readPage: {ocr: "auto", langs: "hin+eng"} reads scans as well. */
+export async function allText(bytes, progress, o = {}) {
+  const d = await openJs(bytes), res = [];
+  for (let i = 1; i <= d.numPages; i++) { const p = await d.getPage(i), t = `Reading page ${i} of ${d.numPages}`; progress?.((i - 1) / d.numPages, t); res.push(await pageText(p, false, { ...o, onProgress: (x) => progress?.((i - 1 + x) / d.numPages, t + " (OCR)") })); p.cleanup(); progress?.(i / d.numPages, t); }
+  await d.loadingTask.destroy();
+  return res;
+}
+
+/* ---------- OCR ---------- */
+export const LANGS = { eng: "English", hin: "Hindi", mar: "Marathi", ben: "Bengali", guj: "Gujarati", tam: "Tamil", tel: "Telugu", kan: "Kannada" };
+export async function ocr(langs, onProgress) {
+  if (!window.Tesseract) await new Promise((r, j) => document.head.append(el("script", { src: V + "tesseract/tesseract.min.js", onload: r, onerror: () => j(new UserError("The text reader did not load. Check your connection.")) })));
+  const w = await window.Tesseract.createWorker(langs, 1, { workerPath: V + "tesseract/worker.min.js", corePath: V + "tesseract/core/", langPath: V + "tesseract/lang", workerBlobURL: false, cacheMethod: "none", logger: (m) => m.status === "recognizing text" && onProgress?.(m.progress) });
+  return w;
+}
+/** Tesseract page -> words with boxes in canvas pixels. */
+export const ocrWords = (data) => (data.blocks || []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines.flatMap((l) => l.words.map((w, i, a) => ({ s: w.text, ...w.bbox, base: l.baseline, last: i === a.length - 1, line: l.bbox, conf: w.confidence })))));

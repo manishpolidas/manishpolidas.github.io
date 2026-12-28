@@ -1,0 +1,8 @@
+// Built by _src/build.mjs. Pages and scripts: network first, saved copy when offline. Engines and fonts: saved copy first.
+const C="pdfbachat-986d08d6",VEN="pdfbachat-engines-1",B="/pdfbachat/";
+self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["","tools.json","assets/all.css?v=986d08d6","assets/app.js?v=986d08d6","assets/tool.js","assets/lib/core.js","assets/lib/ui.js","assets/fonts/barlow-latin-400-normal.woff2","assets/fonts/barlow-latin-600-normal.woff2","assets/fonts/barlow-latin-700-normal.woff2","assets/fonts/barlow-condensed-latin-600-normal.woff2","assets/favicon.svg"].map(u=>B+u))))});
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("pdfbachat-")&&x!==C&&x!==VEN).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);if(r.method!=="GET"||u.origin!==location.origin||!u.pathname.startsWith(B))return;
+const ven=/\/assets\/(vendor|fonts)\//.test(u.pathname),put=(n,x)=>{if(x.ok&&x.status===200){const k=x.clone();e.waitUntil(caches.open(n).then(c=>c.put(r,k)))}return x};
+if(ven)e.respondWith(caches.match(r).then(h=>h||fetch(r).then(x=>put(VEN,x))));
+else e.respondWith(fetch(r).then(x=>put(C,x)).catch(()=>caches.match(r,{ignoreSearch:true}).then(h=>h||(r.mode==="navigate"?caches.match(B):Response.error()))))});

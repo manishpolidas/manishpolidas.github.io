@@ -1,0 +1,154 @@
+// The parts every tool page is made of. Look: TaxBachat's ledger (assets/site.css).
+import { $, el, intake, size, download, zipAll, plural, UserError, stem, uid } from "./core.js";
+
+/* ---------- Messages and progress ---------- */
+export function toast(msg) {
+  let t = $("#toast"); if (!t) document.body.append((t = el("div", { id: "toast", role: "status" })));
+  t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 4000);
+}
+export function dialog(title, body, buttons = [{ label: "Close" }]) {
+  return new Promise((done) => {
+    let val = null;
+    const d = el("dialog.plate.dlg", { "aria-label": title, onclose: () => { d.remove(); done(val); } }, el("form", { method: "dialog", onsubmit: (e) => { e.preventDefault(); const b = e.submitter?.b || buttons[0]; const v = b.value ? b.value() : null; if (v === false) return; val = v; d.close(); } }, el("h2", {}, title), body, el("p.acts", {}, buttons.map((b) => { const n = el("button.btn" + (b.ghost ? ".ghost" : ""), { type: "submit" }, b.label); n.b = b; return n; }))));
+    document.body.append(d); d.showModal();
+  });
+}
+export async function askPassword(name, bad) {
+  const i = el("input", { type: "password", autocomplete: "off", "aria-label": "Password", placeholder: "Password" });
+  return dialog("This PDF is locked", el("div", {}, el("p", {}, `Enter the password for “${name}”. It is used on this device only.`), bad && el("p.bad", {}, "That password did not work."), i), [{ label: "Open", value: () => i.value }, { label: "Leave it out", ghost: true, value: () => null }]);
+}
+export function errorText(e) {
+  if (e instanceof UserError || e?.name === "UserError") return e.message;
+  console.error(e);
+  if (/memory|allocation|too large/i.test(e?.message)) return "This device ran out of memory. Try fewer pages or a lower quality.";
+  return "That did not work on this file. " + (e?.message ? `(${String(e.message).slice(0, 160)})` : "");
+}
+/** Progress line. set(0..1, "text"), done(), fail(err). */
+export function meter() {
+  const bar = el("i"), txt = el("span"), box = el("div.meter", { hidden: true, role: "status", "aria-live": "polite" }, txt, el("s", {}, bar));
+  return { box, set(p, t) { box.hidden = false; box.classList.remove("bad"); bar.style.width = Math.round(Math.min(1, Math.max(0.02, p || 0)) * 100) + "%"; if (t) txt.textContent = t; }, done() { box.hidden = true; }, fail(e) { box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e); } };
+}
+
+/* ---------- Files ---------- */
+/** Drop zone. onfiles gets intake()'d files; locked PDFs have been asked about and opened. */
+export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small = false, raw = false }) {
+  const inp = el("input.vh", { type: "file", accept, multiple: multi, "aria-label": label || "Choose files" });
+  const err = el("p.bad", { hidden: true, role: "alert" });
+  const lab = label || (multi ? "Choose files" : "Choose a file");
+  const btn = el("button.btn", { type: "button", onclick: () => inp.click() }, lab);
+  const box = el("div.drop" + (small ? ".small" : ""), { onclick: (e) => { if (e.target === box) inp.click(); } }, inp, btn, el("p", {}, small ? "or drop them here" : `or drop ${multi ? "them" : "it"} here, or paste. Files stay on this device.`), err);
+  const ok = (f) => accept === "*" || accept.split(",").some((a) => { a = a.trim(); return a.startsWith(".") ? f.name.toLowerCase().endsWith(a) : a.endsWith("/*") ? f.type.startsWith(a.slice(0, -1)) : f.type === a; });
+  async function take(list) {
+    let fs = [...list]; if (!fs.length) return;
+    err.hidden = true;
+    const bad = fs.filter((f) => !ok(f)); fs = fs.filter(ok);
+    const msgs = bad.length ? [`Left out ${bad.map((f) => "“" + f.name + "”").join(", ")}: this tool takes ${accept.replace(/image\/\*/, "pictures").replace(/audio\/\*/, "sound files").replace(/,\s*/g, ", ")}.`] : [];
+    if (!multi) fs = fs.slice(0, 1);
+    box.classList.add("busy"); btn.disabled = true; btn.textContent = "Opening…";
+    const got = [];
+    for (const f of fs) try { got.push(raw ? { id: uid(), name: f.name, type: f.type, size: f.size, file: f } : await intake(f, askPassword)); } catch (e) { msgs.push(errorText(e)); if (e.damaged && api.takeDamaged) got.push(e.damaged); }
+    box.classList.remove("busy"); btn.disabled = false; btn.textContent = lab; inp.value = "";
+    if (msgs.length) { err.textContent = msgs.join(" "); err.hidden = false; }
+    if (got.length) onfiles(got);
+  }
+  inp.onchange = () => take(inp.files);
+  for (const e of ["dragenter", "dragover"]) box.addEventListener(e, (x) => { x.preventDefault(); box.classList.add("over"); });
+  for (const e of ["dragleave", "drop"]) box.addEventListener(e, (x) => { x.preventDefault(); box.classList.remove("over"); });
+  box.addEventListener("drop", (e) => { e.stopPropagation(); take(e.dataTransfer.files); });
+  document.addEventListener("dragover", (e) => { if (box.isConnected) e.preventDefault(); });
+  document.addEventListener("drop", (e) => { if (box.isConnected && !e.defaultPrevented) { e.preventDefault(); take(e.dataTransfer.files); } });
+  document.addEventListener("paste", (e) => { if (box.isConnected && !box.closest("[hidden]") && e.clipboardData.files.length && !/INPUT|TEXTAREA/.test(e.target.tagName)) take(e.clipboardData.files); });
+  const api = { box, take, inp };
+  return api;
+}
+
+/* ---------- Options ---------- */
+/** opts: [{id,label,hint,type:select|number|text|area|check|color|range|file|date|password,def,options:[[v,label]],min,max,step,unit,placeholder,accept,show:(o)=>bool}] */
+export function fields(opts, onchange) {
+  const val = {}, rows = [], box = el("div.flds");
+  for (const o of opts) {
+    if (o.type === "head") { const h = el("h3", {}, o.label); box.append(h); rows.push([o, h]); continue; }
+    const id = "o-" + o.id + "-" + uid(); let i;
+    val[o.id] = o.def ?? (o.type === "check" ? false : o.type === "select" ? o.options[0][0] : "");
+    if (o.type === "select") { i = el("select", { id }, o.options.map(([v, l]) => el("option", { value: String(v), selected: String(v) === String(val[o.id]) }, l))); }
+    else if (o.type === "area") i = el("textarea", { id, rows: String(o.rows || 4), placeholder: o.placeholder });
+    else i = el("input", { id, type: o.type === "check" ? "checkbox" : o.type || "text", min: o.min?.toString(), max: o.max?.toString(), step: o.step?.toString(), placeholder: o.placeholder, accept: o.accept, autocomplete: "off" });
+    if (o.type === "check") i.checked = !!val[o.id]; else if (o.type !== "file" && o.type !== "select") i.value = val[o.id];
+    const ro = o.type === "range" && el("output", {}, val[o.id] + (o.unit || ""));
+    const read = () => { val[o.id] = o.type === "check" ? i.checked : o.type === "file" ? i.files[0] || null : o.type === "number" || o.type === "range" ? (i.value === "" ? null : Math.min(o.max ?? Infinity, Math.max(o.min ?? -Infinity, +i.value))) : i.value; if (ro) ro.textContent = i.value + (o.unit || ""); upd(); onchange?.(val, o.id); };
+    i.addEventListener(o.type === "select" || o.type === "check" || o.type === "file" ? "change" : "input", read);
+    const r = el("div.fld" + (o.type === "check" ? ".ck" : o.type === "area" ? ".ar" : o.wide || o.type === "file" || o.type === "text" || o.type === "password" ? ".wide" : ""), {}, el("label", { for: id }, o.label, ro && " ", ro, o.hint && el("small", {}, o.hint)), i);
+    box.append(r); rows.push([o, r, i]);
+  }
+  const upd = () => { for (const [o, r] of rows) r.hidden = o.show ? !o.show(val) : false; };
+  upd();
+  return { box, val, set(id, v) { const r = rows.find((x) => x[0].id === id); val[id] = v; if (r[0].type === "check") r[2].checked = v; else r[2].value = v; upd(); onchange?.(val, id); } };
+}
+export const field = (label, input, hint) => { input.id ||= "f-" + uid(); return el("div.fld", {}, el("label", { for: input.id }, label, hint && el("small", {}, hint)), input); };
+
+/* ---------- Handing a file to the next tool ---------- */
+const db = () => new Promise((r, j) => { const q = indexedDB.open("pdfbachat", 1); q.onupgradeneeded = () => q.result.createObjectStore("hand"); q.onsuccess = () => r(q.result); q.onerror = () => j(q.error); });
+const tx = async (mode, fn) => { const d = await db(); return new Promise((r, j) => { const t = d.transaction("hand", mode), q = fn(t.objectStore("hand")); t.oncomplete = () => { r(q.result); d.close(); }; t.onerror = () => j(t.error); }); };
+export async function handTo(href, outs) { await tx("readwrite", (s) => s.put({ at: Date.now(), files: outs.map((o) => ({ name: o.name, blob: o.blob })) }, "next")); location.href = href; }
+/** Files another tool passed on, once. Anything older than ten minutes is dropped. */
+export async function handed() {
+  try { const v = await tx("readonly", (s) => s.get("next")); if (!v) return []; await tx("readwrite", (s) => s.delete("next")); return Date.now() - v.at < 6e5 ? v.files.map((f) => new File([f.blob], f.name, { type: f.blob.type })) : []; } catch { return []; }
+}
+
+/* ---------- Results ---------- */
+/** Show outputs. outs: [{name, blob, note}]; o: {before: bytes in, note, html: Node} */
+export function results(box, outs, o = {}) {
+  const base = document.documentElement.dataset.base, total = outs.reduce((a, x) => a + x.blob.size, 0), one = outs.length === 1;
+  const isPdf = one && outs[0].blob.type === "application/pdf";
+  const saved = o.before && one && total < o.before ? Math.round((1 - total / o.before) * 100) : 0;
+  const list = el("ul.outs", {}, outs.slice(0, 200).map((x) => {
+    const pic = x.blob.type.startsWith("image/") && outs.length <= 60;
+    return el("li", {}, pic && el("img", { src: URL.createObjectURL(x.blob), alt: "", loading: "lazy" }), el("span", {}, el("b", {}, x.name), el("i", {}, size(x.blob.size) + (x.note ? " · " + x.note : ""))), el("button.btn.ghost.small", { type: "button", "aria-label": "Download " + x.name, onclick: () => download(x.blob, x.name) }, "Download"));
+  }));
+  const view = isPdf && el("button.btn.ghost", { type: "button", onclick: () => window.open(URL.createObjectURL(outs[0].blob), "_blank") }, "Preview");
+  const share = navigator.canShare?.({ files: [new File([outs[0].blob], outs[0].name, { type: outs[0].blob.type })] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: outs.slice(0, 10).map((x) => new File([x.blob], x.name, { type: x.blob.type })) }).catch(() => {}) }, "Share");
+  const pdfs = outs.filter((x) => x.blob.type === "application/pdf");
+  const next = pdfs.length && el("p.next", {}, el("b", {}, "Next: "), (pdfs.length > 1 ? [["merge-pdf", "Merge"], ["compress-pdf", "Compress"], ["protect-pdf", "Protect"]] : [["compress-pdf", "Compress"], ["sign-pdf", "Sign"], ["protect-pdf", "Protect"], ["watermark-pdf", "Watermark"], ["pdf-to-jpg", "To JPG"]]).filter(([id]) => !location.pathname.includes("/" + id + "/")).map(([id, n]) => el("button.lnk", { type: "button", onclick: () => handTo(base + id + "/", pdfs) }, n)));
+  box.replaceChildren(...[el("div.verdict", {}, el("b", {}, one ? "Done" : `Done: ${plural(outs.length, "file")}`), el("span", {}, saved > 0 ? `${size(o.before)} → ${size(total)}, ${saved}% smaller` : size(total))),
+    o.note && el("p.small", {}, o.note), o.html, el("p.acts", {}, el("button.btn", { type: "button", onclick: async (e) => { if (one) return download(outs[0].blob, outs[0].name); e.target.disabled = true; const z = await zipAll(outs, (o.zip || "pdfbachat") + ".zip"); download(z.blob, z.name); e.target.disabled = false; } }, one ? "Download" : "Download all (ZIP)"), view, share), (!one || !isPdf) && list, next].filter(Boolean));
+  box.hidden = false; box.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+}
+
+/* ---------- The standard page: files, options, run, result ---------- */
+/** def: {accept, multi, min, opts, action, run({files, file, opts, progress}) -> outs | {outs, note, html}, each: true to run once per file, damaged} */
+export function runner(root, def, tool) {
+  let files = [];
+  const list = el("ol.files"), m = meter(), res = el("div.plate.out", { hidden: true });
+  const f = fields(def.opts || []);
+  const go = el("button.btn", { type: "button", disabled: true, onclick: run }, def.action || tool.name);
+  const dz = dropzone({ accept: def.accept || ".pdf", multi: def.multi !== false, raw: def.raw, onfiles: (x) => { files = def.multi === false ? x : files.concat(x); draw(); } });
+  if (def.damaged) dz.takeDamaged = true;
+  const s2 = el("section.step", { hidden: !(def.opts || []).length }, el("h2", {}, "2. Options"), f.box);
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. " + (def.multi === false ? "Your file" : "Your files")), dz.box, list), s2, el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
+  const move = (i, d) => { const [x] = files.splice(i, 1); files.splice(i + d, 0, x); draw(); };
+  function draw() {
+    list.replaceChildren(...files.map((x, i) => {
+      const li = el("li", { draggable: files.length > 1 }, el("span", {}, el("b", {}, x.name), el("i", {}, [size(x.size), x.pages && plural(x.pages, "page"), x.wasLocked && "opened with its password"].filter(Boolean).join(" · "))),
+        def.order && files.length > 1 && el("button.ib", { type: "button", "aria-label": "Move up", disabled: !i, onclick: () => move(i, -1) }, "↑"), def.order && files.length > 1 && el("button.ib", { type: "button", "aria-label": "Move down", disabled: i === files.length - 1, onclick: () => move(i, 1) }, "↓"),
+        el("button.ib", { type: "button", "aria-label": "Remove " + x.name, onclick: () => { files.splice(i, 1); draw(); } }, "×"));
+      li.ondragstart = (e) => { e.dataTransfer.setData("text/x-i", i); e.dataTransfer.effectAllowed = "move"; };
+      li.ondragover = (e) => e.preventDefault();
+      li.ondrop = (e) => { const a = e.dataTransfer.getData("text/x-i"); if (a !== "") { e.preventDefault(); e.stopPropagation(); move(+a, i - a); } };
+      return li;
+    }));
+    go.disabled = files.length < (def.min || 1); res.hidden = true;
+    def.onfiles?.(files, f);
+  }
+  async function run() {
+    go.disabled = true; res.hidden = true; m.set(0.02, "Working…");
+    try {
+      let r;
+      if (def.each) { const outs = [], notes = []; for (let i = 0; i < files.length; i++) { const x = await def.run({ files: [files[i]], file: files[i], opts: f.val, progress: (p, t) => m.set((i + (p || 0)) / files.length, files.length > 1 ? `${files[i].name}: ${t || ""}` : t) }); outs.push(...(x.outs || x)); if (x.note) notes.push(files.length > 1 ? `${files[i].name}: ${x.note}` : x.note); if (x.html) r = { html: x.html }; } r = { ...r, outs, note: notes.join(" ") }; }
+      else r = await def.run({ files, file: files[0], opts: f.val, progress: (p, t) => m.set(p, t) });
+      const outs = r.outs || r; if (!outs.length) throw new UserError(r.note || "There was nothing to save.");
+      m.done(); results(res, outs, { before: def.saves && files.length === 1 ? files[0].size : 0, note: r.note, html: r.html, zip: stem(files[0].name) + "-" + tool.id });
+    } catch (e) { m.fail(e); }
+    go.disabled = files.length < (def.min || 1);
+  }
+  return { take: dz.take };
+}

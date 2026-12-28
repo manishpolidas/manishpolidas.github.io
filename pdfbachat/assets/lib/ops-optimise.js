@@ -1,5 +1,5 @@
 // Size, repair, OCR, colour, locks and cleaning.
-import { L, $, el, UserError, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, canvasOf, items, out, tick, LANGS, ocr, ocrWords } from "./core.js";
+import { L, $, el, UserError, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, canvasOf, items, out, tick, LANGS, ocr, ocrWords } from "./core.js";
 import { runner } from "./ui.js";
 import { flattenAnnots, pruneFields, pictureOf, onPage, stamper, saveBare, readInfo, weigh } from "./ops-pages.js";
 
@@ -558,9 +558,9 @@ const protect = {
 const unlock = {
   each: true, action: "Unlock PDF",
   opts: [{ id: "right", label: "I may remove this lock", hint: "The file is mine, or its owner agreed. You need to know the password if it has one to open.", type: "check" }],
-  async run({ file, opts: o }) {
-    if (!o.right) throw new UserError("Please confirm first that you may remove the lock."); if (!file.wasLocked) throw new UserError(`“${file.name}” has no password and no limits, so there is nothing to unlock.`);
-    return { outs: [out(`${stem(file.name)}-unlocked.pdf`, file.bytes)], note: file.password ? "The password is gone. Anyone can open this copy." : "The limits on printing, copying and editing are gone." };
+  async run({ file, of, opts: o }) {
+    if (!o.right) throw new UserError("Please confirm first that you may remove the lock."); if (!file.wasLocked) throw of > 1 ? trouble(`“${file.name}” is not locked, so it was left as it is.`, "same") : new UserError(`“${file.name}” has no password and no limits, so there is nothing to unlock.`);
+    return { outs: [out(`${stem(file.name)}-unlocked.pdf`, file.bytes)], note: of > 1 ? "The new copies have no password and no limits. Anyone can open them." : file.password ? "The password is gone. Anyone can open this copy." : "The limits on printing, copying and editing are gone." };
   },
 };
 

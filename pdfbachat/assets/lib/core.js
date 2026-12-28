@@ -78,45 +78,70 @@ export const rangeName = (ix) => {
 };
 
 /* ---------- Opening ---------- */
-export async function openJs(bytes, password) {
+const jsTask = async (bytes, password) => {
   const m = await L.js();
-  const task = m.getDocument({ fontExtraProperties: true, data: bytes.slice(), password, cMapUrl: V + "pdfjs/cmaps/", cMapPacked: true, standardFontDataUrl: V + "pdfjs/standard_fonts/", wasmUrl: V + "pdfjs/wasm/", iccUrl: V + "pdfjs/iccs/", isEvalSupported: false, enableXfa: false, verbosity: 0 });
-  return task.promise;
-}
+  return m.getDocument({ fontExtraProperties: true, data: bytes.slice(), password, cMapUrl: V + "pdfjs/cmaps/", cMapPacked: true, standardFontDataUrl: V + "pdfjs/standard_fonts/", wasmUrl: V + "pdfjs/wasm/", iccUrl: V + "pdfjs/iccs/", isEvalSupported: false, enableXfa: false, verbosity: 0 });
+};
+export const openJs = async (bytes, password) => (await jsTask(bytes, password)).promise;
 export async function openLib(bytes, o = {}) {
   const { PDFDocument } = await L.lib();
   return PDFDocument.load(bytes, { updateMetadata: false, ...o });
 }
-/** A File -> {name, bytes, size, pdf, pages}. A locked PDF asks for its password and is decrypted in memory. */
-export async function intake(file, askPassword) {
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const f = { id: uid(), name: file.name || "file", type: file.type, bytes, size: bytes.length, file };
-  const head = String.fromCharCode(...bytes.subarray(0, 1024));
-  if (!head.includes("%PDF-") && !/\.pdf$/i.test(f.name)) return f;
-  f.pdf = true;
-  const m = await L.js();
-  let pw, d;
-  for (let bad = false; ; bad = true) {
-    try { d = await openJs(bytes, pw); break; } catch (e) {
-      if (e?.name !== "PasswordException") throw Object.assign(new UserError(`“${f.name}” could not be opened: it is damaged or is not a PDF. The Repair tool may be able to recover it.`), { damaged: f });
-      pw = askPassword ? await askPassword(f.name, bad) : null;
-      if (pw == null) throw new UserError(`“${f.name}” is locked, so it was left out.`);
-    }
+/* Passwords that worked on this page, newest first, so the next locked file can be tried with them. Only in memory, and gone when the page is left. */
+const keys = [], MAXKEYS = 4;
+const keepKey = (pw) => { if (!pw) return; const i = keys.indexOf(pw); if (i >= 0) keys.splice(i, 1); keys.unshift(pw); keys.length = Math.min(keys.length, MAXKEYS); };
+if (typeof window !== "undefined") addEventListener("pagehide", () => { keys.length = 0; });
+const has = (b, t, n = b.length) => { const c = [...t].map((x) => x.charCodeAt(0)); for (let i = b.indexOf(c[0]); i >= 0 && i < n; i = b.indexOf(c[0], i + 1)) if (c.every((x, k) => b[i + k] === x)) return true; return false; };
+/** What a file that is not a PDF really is, from its bytes: an ending, "html", "empty", or "" when nothing is known. */
+export function sniff(b) {
+  if (!b.length) return "empty"; const h = String.fromCharCode(...b.subarray(0, 400));
+  if (h.startsWith("\xff\xd8\xff")) return "jpg"; if (h.startsWith("\x89PNG")) return "png"; if (/^GIF8/.test(h)) return "gif"; if (/^RIFF[^]{4}WEBP/.test(h)) return "webp";
+  if (h.startsWith("PK\x03\x04")) return has(b, "word/document") ? "docx" : has(b, "xl/workbook") ? "xlsx" : has(b, "ppt/presentation") ? "pptx" : has(b, "application/epub+zip", 200) ? "epub" : "zip";
+  return /^\W*<(!doctype\s+html|html|head|body)\b/i.test(h) ? "html" : "";
+}
+/** An error that a button can help with. kind: locked, damaged, other (really: what it is), gone. The words also stand alone. */
+export const trouble = (msg, kind, more) => Object.assign(new UserError(msg), { kind, ...more });
+/** Opens with the first of these passwords that fits, in one go, or throws a PasswordException. */
+async function openWith(bytes, tries) {
+  const task = await jsTask(bytes), left = [...new Set(tries)]; let pw = null, no;
+  const none = new Promise((_, j) => (no = j)); none.catch(() => {});
+  task.onPassword = (again) => { if (left.length) again((pw = left.shift())); else no(new DOMException("locked", "PasswordException")); };
+  try { return { d: await Promise.race([task.promise, none]), pw }; } catch (e) { task.destroy().catch(() => {}); throw e; }
+}
+/** Opens f with one of the passwords and takes the lock off in memory. False when none fits. */
+async function open(f, tries) {
+  let r; const { bytes } = f; await L.js();
+  try { r = await openWith(bytes, tries); } catch (e) {
+    if (e?.name === "PasswordException") return false; if (e instanceof RangeError || /memory|allocation|worker/i.test(e?.message)) throw e;
+    const is = has(bytes, "%PDF-", 1024) ? "" : sniff(bytes), more = { file: f.file, damaged: f, really: is };
+    if (is === "empty") throw trouble(`“${f.name}” is empty. Save or download it again, then add it.`, "gone", more);
+    if (is === "html") throw trouble(`“${f.name}” is a web page, not a PDF. The download may not have worked, so get the file again.`, "gone", more);
+    if (is && is !== "zip") throw trouble(`“${f.name}” is not a PDF. It is ${{ docx: "a Word file", xlsx: "an Excel file", pptx: "a PowerPoint file", epub: "an e-book" }[is] || "a picture"} with the wrong name.`, "other", more);
+    if (!has(bytes, "%PDF-") && !has(bytes, " obj")) throw trouble(`“${f.name}” is not a PDF, or nothing is left of it. Get the file again if you can.`, "gone", more);
+    throw trouble(`“${f.name}” is damaged and could not be opened. The Repair tool may be able to recover it.`, "damaged", more);
   }
-  f.pages = d.numPages;
-  let enc = pw != null;
-  if (!enc) { const perms = await d.getPermissions().catch(() => null); enc = perms != null; }
-  if (enc) {
+  const { d, pw } = r; f.pages = d.numPages; keepKey(pw);
+  try {
+    if (pw == null && (await d.getPermissions().catch(() => null)) == null) return f;
     f.wasLocked = true; f.password = pw || "";
-    try {
-      const { PDFDocument } = await L.lib();
-      const src = await PDFDocument.load(bytes, { password: pw || "", updateMetadata: false });
-      f.bytes = await savePdf(src);
-      f.size = f.bytes.length;
-    } catch (e) { console.warn(e); throw new UserError(`“${f.name}” uses a kind of encryption this tool cannot remove.`); }
+    try { const { PDFDocument } = await L.lib(), src = await PDFDocument.load(bytes, { password: pw || "", updateMetadata: false }); f.bytes = await savePdf(src); f.size = f.bytes.length; } catch (e) { console.warn(e); throw new UserError(`“${f.name}” uses a kind of encryption this tool cannot remove.`); }
+    return f;
+  } finally { await d.loadingTask.destroy(); }
+}
+/** One more password for a file that intake() left locked. */
+export const tryKey = (f, pw) => open(f, [pw, pw.trim()].filter(Boolean));
+/** A File -> {name, bytes, size, pdf, pages}. A locked PDF is tried with the passwords that worked before on this page, then asks for its own, and is decrypted in memory. */
+export async function intake(file, askPassword) {
+  let bytes; try { bytes = new Uint8Array(await file.arrayBuffer()); } catch (e) { if (/NotReadable|NotFound/.test(e?.name)) throw new UserError(`“${file.name}” could not be read. If it was moved or changed, add it again.`); throw e; }
+  const f = { id: uid(), name: file.name || "file", type: file.type, bytes, size: bytes.length, file };
+  if (!has(bytes, "%PDF-", 1024) && !/\.pdf$/i.test(f.name)) return f;
+  f.pdf = true;
+  if (await open(f, keys)) return f;
+  for (let bad = false; ; bad = true) {
+    const pw = askPassword ? await askPassword(f.name, bad) : null;
+    if (pw == null) throw trouble(`“${f.name}” is locked, so it was left out.`, "locked", { file, locked: f });
+    if (await tryKey(f, pw)) return f;
   }
-  await d.loadingTask.destroy();
-  return f;
 }
 
 /* ---------- Saving ---------- */

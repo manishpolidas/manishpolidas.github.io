@@ -1,6 +1,6 @@
 // The parts every tool page is made of. Look: assets/site.css.
 import { work, stop } from "./awake.js";
-import { $, el, intake, size, download, zipAll, plural, UserError, stem, uid } from "./core.js";
+import { $, el, intake, tryKey, size, download, zipAll, plural, UserError, stem, uid } from "./core.js";
 
 /* ---------- Messages and progress ---------- */
 /** act: {label, run} adds one button, and the message then stays for eight seconds. */
@@ -12,7 +12,7 @@ export function toast(msg, act) {
 export function dialog(title, body, buttons = [{ label: "Close" }]) {
   return new Promise((done) => {
     let val = null;
-    const d = el("dialog.plate.dlg", { "aria-label": title, onclose: () => { d.remove(); done(val); } }, el("form", { method: "dialog", onsubmit: (e) => { e.preventDefault(); const b = e.submitter?.b || buttons[0]; const v = b.value ? b.value() : null; if (v === false) return; val = v; d.close(); } }, el("h2", {}, title), body, el("p.acts", {}, buttons.map((b) => { const n = el("button.btn" + (b.ghost ? ".ghost" : ""), { type: "submit" }, b.label); n.b = b; return n; }))));
+    const d = el("dialog.plate.dlg", { "aria-label": title, onclose: () => { d.remove(); done(val); } }, el("form", { method: "dialog", onsubmit: async (e) => { e.preventDefault(); const b = e.submitter?.b || buttons[0]; let v = b.value ? b.value() : null; if (v?.then) v = await v; if (v === false || !d.open) return; val = v; d.close(); } }, el("h2", {}, title), body, el("p.acts", {}, buttons.map((b) => { const n = el("button.btn" + (b.ghost ? ".ghost" : ""), { type: "submit" }, b.label); n.b = b; return n; }))));
     document.body.append(d); d.showModal();
   });
 }
@@ -26,39 +26,127 @@ export function errorText(e) {
   if (/memory|allocation|too large/i.test(e?.message)) return "This device ran out of memory. Try fewer pages or a lower quality.";
   return "That did not work on this file. " + (e?.message ? `(${String(e.message).slice(0, 160)})` : "");
 }
-/** Progress line. set(0..1, "text"), done(), fail(err). */
-export function meter() {
-  const bar = el("i"), txt = el("span"), box = el("div.meter", { hidden: true, role: "status", "aria-live": "polite" }, txt, el("s", {}, bar));
-  return { box, set(p, t) { work(box); box.hidden = false; box.classList.remove("bad"); bar.style.width = Math.round(Math.min(1, Math.max(0.02, p || 0)) * 100) + "%"; if (t) txt.textContent = t; }, done() { stop(box); box.hidden = true; }, fail(e) { stop(box); box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e); } };
+/** One question for all locked files of a batch. test(item, password) says if it opened. It ends when all are open or the rest is left out. */
+async function askMany(locked, test) {
+  const all = locked.length, i = el("input", { type: "password", id: "pw-" + uid(), autocomplete: "off", autocapitalize: "none", spellcheck: "false" }), files = el("ul.pw-names", { "aria-label": "Locked files" }), say = el("p.pw-say", { role: "status" });
+  const eye = el("button.btn.ghost.small", { type: "button", "aria-pressed": "false", onclick: () => { const on = i.type === "password"; i.type = on ? "text" : "password"; eye.setAttribute("aria-pressed", String(on)); } }, "Show password");
+  const more = el("button.lnk.pw-more", { type: "button", onclick: () => { files.classList.add("on"); more.hidden = true; } });
+  const body = el("div.pw", {}, el("p.small", {}, "Used on this device only, and forgotten when you close the page."), say, el("div.pw-two", {}, el("div", {}, el("label", { for: i.id }, "Password"), i, eye), el("div", {}, files, more)));
+  let left = locked, trying = false;
+  const draw = () => {
+    const n = left.length, d = body.closest("dialog"), [go, no] = d.querySelectorAll(".acts .btn"), t = all === n ? `${n} files are locked` : n === 1 ? "1 file is still locked" : `${n} files are still locked`;
+    d.setAttribute("aria-label", t); d.querySelector("h2").textContent = t; go.textContent = n === 1 ? "Try on this file" : n === all ? `Try on all ${n}` : `Try on these ${n}`; no.textContent = n === 1 ? "Skip this file" : "Leave them out";
+    files.replaceChildren(...left.map((x) => el("li", {}, x.f.name))); more.textContent = `Show all ${n} names`; more.hidden = n < 4 || files.classList.contains("on");
+  };
+  const tell = (t, bad) => { say.textContent = t; say.classList.toggle("bad", !!bad); };
+  async function go() {
+    if (trying) return false; const pw = i.value; if (!pw) { tell("Type the password first.", true); i.focus(); return false; }
+    trying = true; const d = body.closest("dialog"), was = left.length, rest = []; let k = 0, odd = 0; i.readOnly = true;
+    for (const x of left) { if (!d.open) { rest.push(x); continue; } tell(`Trying file ${++k} of ${was}. Opened ${all - was + k - 1 - rest.length - odd} of ${all}.`); const r = await test(x, pw); if (r === false) rest.push(x); else if (r === null) odd++; }
+    const got = was - rest.length - odd; left = rest; trying = false; i.readOnly = false; if (!left.length || !d.open) return true;
+    draw(); tell([got ? `${got} opened. ${left.length === 1 ? "1 needs" : left.length + " need"} another password.` : left.length === 1 ? "That password did not open it. Check capitals and spaces." : "That password opened none of them. Check capitals and spaces.", odd && `${odd} could not be opened at all.`].filter(Boolean).join(" "), !got); if (got) i.value = ""; i.focus(); i.select(); return false;
+  }
+  const p = dialog("Locked files", body, [{ label: "Try", value: go }, { label: "Leave them out", ghost: true, value: () => null }]); body.closest("dialog").classList.add("pw-dlg"); draw(); i.focus(); await p; i.value = "";
 }
+
+/* ---------- A way out of an error ---------- */
+const HERE = () => $("#tool")?.dataset.tool || "", BASE = () => document.documentElement.dataset.base || "/", help = () => import("./fix.js").catch(() => null);
+const takesKind = (accept, f) => accept === "*" || accept.split(",").some((a) => { a = a.trim(); return a.startsWith(".") ? f.name.toLowerCase().endsWith(a) : a.endsWith("/*") ? !!f.type?.startsWith(a.slice(0, -1)) : f.type === a; });
+// open: what the page holds now, for messages that name no file. from: the tool that sent a file here to be mended. mended: file name -> tools that already worked on it.
+let open = null, from = null; const mended = {};
+/** The button of an answer from fix.js. x: {others() Files that go along, at: place among them, multi, takes, unsaved: text to agree to first, set(id, value)} */
+function wayOut(r, x) { return el("button.btn.ghost.small.fx-b", { type: "button", onclick: (e) => follow(r, x, e.currentTarget) }, r.label); }
+async function follow(r, x, b) {
+  if (r.run) return r.run(); if (r.set) return x.set(...r.set);
+  if (x.unsaved && !(await dialog("Leave this page?", el("p", {}, x.unsaved), [{ label: r.label, value: () => true }, { label: "Stay here", ghost: true }]))) return;
+  const rest = r.back ? x.others?.() || [] : [], back = r.back && { to: location.pathname, name: $("h1")?.textContent || "the last tool", takes: x.accept || ".pdf", multi: !!x.multi, at: x.at ?? rest.length, via: r.to, files: rest.map((f) => ({ name: f.name, blob: f })) };
+  const files = r.files.map((f) => ({ name: f.name, blob: f })), href = BASE() + r.to + "/"; b.disabled = true;
+  try { await handTo(href, files, { back }); } catch {
+    // Not enough room for all of them: say so before leaving.
+    try {
+      if (rest.length) { if (!(await dialog("Not enough room", el("p", {}, `This browser cannot keep your ${plural(rest.length, "other file")} for later. You can go on with this file and add ${rest.length === 1 ? "the other one" : "the others"} again afterwards.`), [{ label: "Go on", value: () => true }, { label: "Stay here", ghost: true }]))) return (b.disabled = false); back.files = []; await handTo(href, files, { back }); } else throw 0;
+    } catch { toast("This browser could not pass the file on. Open the other tool and add it there."); }
+  }
+  b.disabled = false;
+}
+/** "Back to Extract pages", with the mended files and the ones that waited. Without outs: only the ones that waited. */
+function wayBack(outs = []) {
+  if (!from) return null; const good = outs.filter((o) => takesKind(from.takes, { name: o.name, type: o.blob.type })); if (outs.length ? !good.length || (!from.multi && good.length > 1) : !from.files.length) return null;
+  const n = from.files.length, l = [...from.files]; l.splice(from.at, 0, ...good);
+  return { note: n && good.length ? `Takes ${good.length === 1 ? "this file" : "these files"} and your ${plural(n, "other file")} back.` : "", btn: el("button.btn" + (good.length ? "" : ".ghost.small.fx-b"), { type: "button", onclick: async (e) => { const b = e.currentTarget; b.disabled = true; try { await handTo(from.to, l, { mended: { by: from.via, names: good.map((o) => o.name) } }); } catch { toast("This browser could not pass the files on. Download this one, then open it there."); } b.disabled = false; } }, "Back to " + from.name) };
+}
+/** Files that were not done, each with its reason and, where there is one, its way out. */
+const leftOut = (rows) => el("div.fx-left", { role: "alert" }, el("h3", {}, `${plural(rows.length, "file")} not changed`), el("ul", {}, rows.map((r) => el("li", {}, el("span" + (r.calm ? "" : ".bad"), {}, r.text.includes(r.name) ? r.text : `“${r.name}”: ${r.text}`), r.fix && wayOut(r.fix, r.x)))));
+
+/** Progress line. set(0..1, "text"), done(), fail(err, what helps to find a way out). */
+export function meter() {
+  const bar = el("i"), txt = el("span"), box = el("div.meter", { hidden: true, role: "status", "aria-live": "polite" }, txt, el("s", {}, bar)); let n = 0;
+  const clear = () => { n++; txt.nextSibling.matches?.(".fx") && txt.nextSibling.remove(); };
+  return { box, set(p, t) { clear(); work(box); box.hidden = false; box.classList.remove("bad"); bar.style.width = Math.round(Math.min(1, Math.max(0.02, p || 0)) * 100) + "%"; if (t) txt.textContent = t; }, done() { clear(); stop(box); box.hidden = true; }, async fail(e, x) {
+    clear(); stop(box); const me = n; box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e);
+    const odd = /^That did not work/.test(txt.textContent), here = x === false ? null : x || pageNow(e), h = await help(); if (me !== n) return;
+    const r = here && (await h?.remedy(e, here).catch(() => null)); if (me !== n) return;
+    const bk = !r?.label && wayBack(); if (r) txt.textContent = r.say; else if (odd) txt.textContent = "That did not work on this file. Try it on another device or browser.";
+    const kids = [r?.label && wayOut(r, here), bk && bk.btn, odd && !r && e?.message && el("details.plus", {}, el("summary", {}, "Details"), el("p.small", {}, String(e.message).slice(0, 300)))].filter(Boolean); if (kids.length) txt.after(el("div.fx", {}, kids));
+  } };
+}
+/** What is open on a page that keeps its own files, when it is clear which file the message is about. */
+function pageNow(e) {
+  if (!open) return null; const l = open.list, f = e?.file ? l.find((x) => x.file === e.file) : l.length === 1 ? l[0] : l.find((x) => String(e?.message).includes(`“${x.name}”`)); if (!f) return null;
+  return { id: HERE(), file: f, mended: mended[f.name], ...along(() => l.filter((x) => x !== f).map((x) => x.file), l.indexOf(f), open), unsaved: "What you did on this page is not kept. Your files are, and you can come back with them." };
+}
+const along = (others, at, d) => ({ others, at, multi: d.multi, accept: d.accept, takes: (f) => takesKind(d.accept, f) });
 
 /* ---------- Files ---------- */
 /** While a file is open the action bar sticks to the bottom and the phone menu steps aside. */
 export const busy = (on) => { document.body.classList.toggle("busy", !!on); document.dispatchEvent(new Event("pb-busy")); };
 /** ".jpg,.heic,image/*" in plain words. */
-const KINDS = [[/^(image\/|\.(jpe?g|png|webp|gif|bmp|svg|hei[cf]|avif|tiff?)$)/, "pictures"], [/^(audio\/|\.(mp3|m4a|wav|ogg|webm)$)/, "sound files"], [/pdf$/, "PDFs"], [/^\.docx?$/, "Word files"], [/^\.xls[xm]?$/, "Excel files"], [/^\.pptx?$/, "PowerPoint files"], [/^\.html?$/, "HTML files"], [/^\.(md|markdown)$/, "Markdown files"], [/^(\.txt|text\/)/, "text files"], [/^\.[ct]sv$/, "CSV files"], [/^\.epub$/, "e-books"], [/json/, "backup files"]];
+const KINDS = [[/^(image\/|\.(jpe?g|jfif|png|webp|gif|bmp|svg|hei[cf]|avif|tiff?)$)/, "pictures"], [/^(audio\/|\.(mp3|m4a|wav|ogg|webm|opus|flac|aac)$|video\/)/, "sound files"], [/pdf$/, "PDFs"], [/^\.do(cx?|cm|tx)$/, "Word files"], [/^\.xl(s[xm]?|tx)$/, "Excel files"], [/^\.(pp(t[xm]?|sx)|potx)$/, "PowerPoint files"], [/^\.x?html?$/, "HTML files"], [/^\.(md|markdown|mdown)$/, "Markdown files"], [/^(\.txt|text\/)/, "text files"], [/^\.([ct]sv|tab)$/, "CSV files"], [/^\.epub$/, "e-books"], [/json/, "backup files"]];
 const words = (accept) => { const l = [...new Set(accept.split(",").map((a) => { a = a.trim().toLowerCase(); return KINDS.find(([r]) => r.test(a))?.[1] || a; }))]; return l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l.at(-1) : l[0]; };
 /** Drop zone. onfiles gets intake()'d files; locked PDFs have been asked about and opened. */
 export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small = false, raw = false }) {
   const inp = el("input.vh", { type: "file", accept, multiple: multi, "aria-label": label || "Choose files" });
-  const err = el("p.bad", { hidden: true, role: "alert" });
+  const err = el("p.bad", { hidden: true, role: "alert" }), fixes = el("div.fx-list", { role: "alert" }), strip = el("div.fx-strip");
   const lab = label || (multi ? "Choose files" : "Choose a file");
   const btn = el("button.btn", { type: "button", onclick: () => inp.click() }, lab);
-  const box = el("div.drop" + (small ? ".small" : ""), { onclick: (e) => { if (e.target === box) inp.click(); } }, inp, btn, el("p", {}, small ? "or drop them here" : `or drop ${multi ? "them" : "it"} here, or paste. Files stay on this device.`), err);
-  const ok = (f) => accept === "*" || accept.split(",").some((a) => { a = a.trim(); return a.startsWith(".") ? f.name.toLowerCase().endsWith(a) : a.endsWith("/*") ? f.type.startsWith(a.slice(0, -1)) : f.type === a; });
+  const box = el("div.drop" + (small ? ".small" : ""), { onclick: (e) => { if (e.target === box) inp.click(); } }, inp, btn, el("p", {}, small ? "or drop them here" : `or drop ${multi ? "them" : "it"} here, or paste. Files stay on this device.`), err, fixes);
+  const ok = (f) => takesKind(accept, f), want = words(accept.replace(/, *\.hei[cf]\b/g, ""));
+  let mine = []; // the files this page holds, for pages that do not say so themselves
   async function take(list) {
     let fs = [...list]; if (!fs.length) return;
-    err.hidden = true;
-    const bad = fs.filter((f) => !ok(f)); fs = fs.filter(ok);
-    const msgs = bad.length ? [`Left out ${bad.map((f) => "“" + f.name + "”").join(", ")}: this tool takes ${words(accept)}.`] : [];
+    err.hidden = true; fixes.replaceChildren(); strip.remove();
+    const bad = fs.filter((f) => !ok(f)), rows = [], slots = [], locked = [], out = []; fs = fs.filter(ok);
     if (!multi && fs.length > 1) { toast(`This tool opens one file at a time, so only “${fs[0].name}” was opened.`); fs = fs.slice(0, 1); }
     box.classList.add("busy"); btn.disabled = true; btn.textContent = "Opening…";
-    const got = [];
-    for (const f of fs) try { got.push(raw ? { id: uid(), name: f.name, type: f.type, size: f.size, file: f } : await intake(f, askPassword)); } catch (e) { msgs.push(errorText(e)); if (e.damaged && api.takeDamaged) got.push(e.damaged); }
+    const held = () => (api.others ? api.others() : multi ? mine.map((x) => x.file) : []), had = held().length, unsaved = () => api.others || !used || !document.body.classList.contains("busy") ? "" : multi ? "The files that are open here can come back with you. Changes made on this page are not kept." : "What is open on this page is not kept. Save it first if you need it.";
+    const fail = async (e, f, i) => { const r = await (await help())?.remedy(e, { id: HERE(), file: f, mended: mended[f.name], ...along(held, 0, { multi, accept }) }).catch(() => null); out.push([i, r?.say || errorText(e), r?.label && r]); };
+    if (bad.length) { const h = await help(); rows.push(...((await h?.wrongKind(bad, { id: HERE(), takes: ok, want }).catch(() => null)) || [{ say: `Left out ${bad.map((f) => "“" + f.name + "”").join(", ")}: this tool takes ${want}.` }])); }
+    for (const [i, f] of fs.entries()) try {
+      if (fs.length > 2) btn.textContent = `Opening ${i + 1} of ${fs.length}…`;
+      slots[i] = raw ? { id: uid(), name: f.name, type: f.type, size: f.size, file: f } : await intake(f);
+    } catch (e) { if (e.kind === "locked") locked.push({ i, f: e.locked }); else if (e.kind === "damaged" && api.takeDamaged) slots[i] = e.damaged; else await fail(e, f, i); }
+    // The whole batch is read first, so that one question does for all locked files.
+    if (locked.length) {
+      const test = async (x, pw) => { try { if (!(await tryKey(x.f, pw))) return false; slots[x.i] = x.f; } catch (e) { await fail(e, x.f.file, x.i); x.odd = true; return null; } };
+      if (locked.length > 1) await askMany(locked, test); else for (let no = false; ; no = true) { const pw = await askPassword(locked[0].f.name, no); if (pw == null || (await test(locked[0], pw)) !== false) break; }
+      const shut = locked.filter((x) => !slots[x.i] && !x.odd).map((x) => x.f.file);
+      if (shut.length) rows.push({ say: shut.length === 1 ? `“${shut[0].name}” is locked, so it was left out.` : `${shut.length} files are locked, so they were left out: ${shut.slice(0, 3).map((f) => `“${f.name}”`).join(", ")}${shut.length > 3 ? ` and ${shut.length - 3} more` : ""}.`, label: "Enter the password", run: () => take(shut) });
+    }
     box.classList.remove("busy"); btn.disabled = false; inp.value = "";
-    if (msgs.length) { err.textContent = msgs.join(" "); err.hidden = false; if (!err.offsetParent) toast(err.textContent); }
-    if (got.length) { used = true; busy(true); onfiles(got); }
+    const got = slots.filter(Boolean); let loading;
+    rows.push(...out.map(([i, say, r]) => ({ ...r, say, at: had + slots.slice(0, i).filter(Boolean).length })));
+    const plain = rows.filter((r) => !r.label).map((r) => r.say); if (plain.length) { err.textContent = plain.join(" "); err.hidden = false; }
+    const way = (r) => ({ ...along(held, r.at, { multi, accept }), get unsaved() { return unsaved(); } });
+    fixes.replaceChildren(...rows.filter((r) => r.label).map((r) => el("div.fx", {}, el("span.bad", {}, r.say), wayOut(r, way(r)))));
+    if (got.length) { used = true; mine = multi ? mine.concat(got) : got; open = { list: mine, multi, accept }; busy(true); loading = onfiles(got); }
     face();
+    // Some tools put this box away once a file is open. The message then stays at the top of the page's work.
+    let told = false; const show = () => {
+      if (told || !rows.length || box.offsetParent || !fixes.isConnected) return; told = true; const r = rows.find((x) => x.label), plate = box.closest(".work"), host = plate?.offsetParent ? plate : $("#tool"); if (!host) return;
+      strip.replaceChildren(el("div", {}, rows.map((r) => el("div.fx", {}, el("span.bad", {}, r.say), r.label && wayOut(r, way(r))))), el("button.ib", { type: "button", "aria-label": "Close this message", onclick: () => strip.remove() }, "×")); host.prepend(strip); const at = strip.getBoundingClientRect(); if (at.top >= 0 && at.bottom < innerHeight * 0.7) return;
+      toast(rows.map((x) => x.say).join(" "), r && { label: r.label, run: () => follow(r, way(r), btn) });
+    };
+    show(); Promise.resolve(loading).then(show, () => {});
   }
   // Once something is open, the main button of the page is the next step, so this one steps back.
   let used = false; const face = () => { if (btn.disabled) return; const on = used && document.body.classList.contains("busy"); btn.classList.toggle("ghost", on); btn.textContent = !on ? lab : multi ? "Add more" : "Choose another"; };
@@ -102,10 +190,11 @@ export const field = (label, input, hint) => { input.id ||= "f-" + uid(); return
 // One store, still version 1, so a tab left open on an older copy of the site keeps working. Key "next" is a handover, "desk:<time>:<id>" is a paper on the home desk.
 const db = () => new Promise((r, j) => { const q = indexedDB.open("pdfbachat", 1), late = setTimeout(() => j(new Error("storage did not answer")), 5000); q.onupgradeneeded = () => q.result.createObjectStore("hand"); q.onsuccess = () => { clearTimeout(late); r(q.result); }; q.onerror = () => { clearTimeout(late); j(q.error); }; });
 const tx = async (mode, fn) => { const d = await db(); try { return await new Promise((r, j) => { const t = d.transaction("hand", mode), q = fn(t.objectStore("hand")); t.oncomplete = () => r(q?.result); t.onabort = t.onerror = () => j(t.error || new Error("storage is full or blocked")); }); } finally { d.close(); } };
-export async function handTo(href, outs) { await tx("readwrite", (s) => s.put({ at: Date.now(), to: new URL(href, location.href).pathname, files: outs.map((o) => ({ name: o.name, blob: o.blob })) }, "next")); location.href = href; }
+/** more: {back: where the files came from and what waits there} or {mended: {by, names}} on the way back. */
+export async function handTo(href, outs, more = {}) { await tx("readwrite", (s) => s.put({ at: Date.now(), to: new URL(href, location.href).pathname, files: outs.map((o) => ({ name: o.name, blob: o.blob })), ...more }, "next")); location.href = href; }
 /** Files another page passed to this one, once. Anything older than ten minutes is dropped. */
 export async function handed() {
-  try { const v = await tx("readonly", (s) => s.get("next")); if (!v || (v.to && v.to !== location.pathname)) return []; await tx("readwrite", (s) => s.delete("next")); return Date.now() - v.at < 6e5 ? v.files.map((f) => new File([f.blob], f.name, { type: f.blob.type })) : []; } catch { return []; }
+  try { const v = await tx("readonly", (s) => s.get("next")); if (!v || (v.to && v.to !== location.pathname)) return []; await tx("readwrite", (s) => s.delete("next")); if (Date.now() - v.at >= 6e5) return []; if (v.back) from = v.back; for (const n of v.mended?.names || []) (mended[n] ||= []).push(v.mended.by); return v.files.map((f) => new File([f.blob], f.name, { type: f.blob.type })); } catch { return []; }
 }
 
 /* ---------- Papers the home desk remembers ---------- */
@@ -155,7 +244,7 @@ function lastSettings(id, opts, f) {
 const pass = async (href, fs, b) => { b.disabled = true; try { await handTo(href, fs); } catch { toast("This browser could not pass the file on. Download it, then open it from there."); } b.disabled = false; };
 /** "Put on the desk", for what the desk has tools for: PDFs and pictures, and not a whole stack of them. */
 export function toDesk(outs) { const l = outs.filter((x) => x.blob.size && /^(application\/pdf|image\/(jpeg|png|webp))$/.test(x.blob.type)); return l.length > 0 && l.length <= 30 && el("button.btn.ghost", { type: "button", onclick: (e) => pass(document.documentElement.dataset.base, l, e.currentTarget) }, "Put on the desk"); }
-/** Show outputs. outs: [{name, blob, note}]; o: {before: bytes in, note, html: Node} */
+/** Show outputs. outs: [{name, blob, note}]; o: {before: bytes in, note, html: Node, left: files not done} */
 export function results(box, outs, o = {}) {
   const base = document.documentElement.dataset.base, total = outs.reduce((a, x) => a + x.blob.size, 0), one = outs.length === 1;
   const isPdf = one && outs[0].blob.type === "application/pdf";
@@ -166,10 +255,10 @@ export function results(box, outs, o = {}) {
   }));
   const view = isPdf && el("button.btn.ghost", { type: "button", onclick: () => window.open(URL.createObjectURL(outs[0].blob), "_blank") }, "Preview");
   const share = navigator.canShare?.({ files: [new File([outs[0].blob], outs[0].name, { type: outs[0].blob.type })] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: outs.slice(0, 10).map((x) => new File([x.blob], x.name, { type: x.blob.type })) }).catch(() => {}) }, "Share");
-  const pdfs = outs.filter((x) => x.blob.type === "application/pdf");
+  const pdfs = outs.filter((x) => x.blob.type === "application/pdf"), back = wayBack(outs);
   const next = pdfs.length && el("p.next", {}, el("b", {}, "Next: "), (pdfs.length > 1 ? [["merge-pdf", "Merge"], ["compress-pdf", "Compress"], ["protect-pdf", "Protect"]] : [["compress-pdf", "Compress"], ["sign-pdf", "Sign"], ["protect-pdf", "Protect"], ["watermark-pdf", "Watermark"], ["pdf-to-jpg", "To JPG"]]).filter(([id]) => !location.pathname.includes("/" + id + "/")).map(([id, n]) => el("button.lnk", { type: "button", onclick: (e) => pass(base + id + "/", pdfs, e.currentTarget) }, n)));
   box.replaceChildren(...[el("div.verdict", {}, el("b", {}, one ? "Done" : `Done: ${plural(outs.length, "file")}`), el("span", {}, saved > 0 ? `${size(o.before)} → ${size(total)}, ${saved}% smaller` : size(total))),
-    o.note && el("p.small", {}, o.note), o.html, el("p.acts", {}, el("button.btn", { type: "button", onclick: async (e) => { if (one) return download(outs[0].blob, outs[0].name); e.target.disabled = true; const z = await zipAll(outs, (o.zip || "pdfbachat") + ".zip"); download(z.blob, z.name); e.target.disabled = false; } }, one ? "Download" : "Download all (ZIP)"), toDesk(outs), view, share), (!one || !isPdf) && list, next].filter(Boolean));
+    o.left?.length && leftOut(o.left), o.note && el("p.small", {}, o.note), o.html, el("p.acts", {}, back && back.btn, el("button.btn" + (back ? ".ghost" : ""), { type: "button", onclick: async (e) => { if (one) return download(outs[0].blob, outs[0].name); e.target.disabled = true; const z = await zipAll(outs, (o.zip || "pdfbachat") + ".zip"); download(z.blob, z.name); e.target.disabled = false; } }, one ? "Download" : "Download all (ZIP)"), toDesk(outs), view, share), back?.note && el("p.small", {}, back.note), (!one || !isPdf) && list, next].filter(Boolean));
   box.hidden = false; box.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
 
@@ -183,7 +272,7 @@ export function runner(root, def, tool) {
   if ((def.opts || []).some(canKeep) && !$("#tool")?.dataset.preset) last = lastSettings(tool.id, def.opts, f);
   const go = el("button.btn", { type: "button", disabled: true, onclick: run }, def.action || tool.name);
   const dz = dropzone({ accept: def.accept || ".pdf", multi: def.multi !== false, raw: def.raw, onfiles: (x) => { files = def.multi === false ? x : files.concat(x); draw(); } });
-  if (def.damaged) dz.takeDamaged = true;
+  if (def.damaged) dz.takeDamaged = true; dz.others = () => files.map((x) => x.file);
   const s2 = el("section.step", { hidden: !(def.opts || []).length }, el("h2", {}, "2. Options"), last?.box, f.box);
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. " + (def.multi === false ? "Your file" : "Your files")), dz.box, list), s2, el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
   const move = (i, d) => { const [x] = files.splice(i, 1); files.splice(i + d, 0, x); draw(); };
@@ -201,14 +290,19 @@ export function runner(root, def, tool) {
     def.onfiles?.(files, f);
   }
   async function run() {
-    go.disabled = true; res.hidden = true; m.set(0.02, "Working…");
+    go.disabled = true; res.hidden = true; m.set(0.02, "Working…"); let about = files.length === 1 ? files[0] : null; const left = [];
+    const ways = (x, unsaved) => ({ id: tool.id, file: x, opts: def.opts, val: f.val, mended: mended[x.name], ...along(() => (unsaved ? [] : files.filter((y) => y !== x).map((y) => y.file)), unsaved ? 0 : files.indexOf(x), { multi: def.multi !== false, accept: def.accept || ".pdf" }), unsaved, set: (id, v) => { f.set(id, v); run(); } });
+    const reasons = async (unsaved) => { const h = await help(); for (const x of left) { const way = ways(x.f, unsaved), r = await h?.remedy(x.e, way).catch(() => null); Object.assign(x, { name: x.f.name, text: r?.say || errorText(x.e), fix: r?.label && !r.set && r, x: way, calm: x.e.kind === "same" }); } };
     try {
       let r;
-      if (def.each) { const outs = [], notes = []; for (let i = 0; i < files.length; i++) { const x = await def.run({ files: [files[i]], file: files[i], opts: f.val, progress: (p, t) => m.set((i + (p || 0)) / files.length, files.length > 1 ? `${files[i].name}: ${t || ""}` : t) }); outs.push(...(x.outs || x)); if (x.note) notes.push(files.length > 1 ? `${files[i].name}: ${x.note}` : x.note); if (x.html) r = { html: x.html }; } r = { ...r, outs, note: notes.join(" ") }; }
+      if (def.each) { const outs = [], notes = []; for (let i = 0; i < files.length; i++) try { const x = await def.run({ files: [files[i]], file: files[i], of: files.length, opts: f.val, progress: (p, t) => m.set((i + (p || 0)) / files.length, files.length > 1 ? `${files[i].name}: ${t || ""}` : t) }); outs.push(...(x.outs || x)); if (x.note) notes.push([files[i].name, x.note]); if (x.html) r = { html: x.html }; } catch (e) { if (files.length === 1) throw e; left.push({ e, f: files[i] }); }
+        // One bad file does not stop the others. When nothing at all came out, a reason they share is said once.
+        if (left.length && !outs.length) { if (new Set(left.map((x) => errorText(x.e))).size === 1) { if (left.length === 1) about = left[0].f; throw left[0].e; } await reasons(""); m.fail(new UserError("None of these files could be done. The reasons are below."), false); res.replaceChildren(leftOut(left)); res.hidden = false; go.disabled = false; return; }
+        const shared = notes.length === files.length - left.length && new Set(notes.map((x) => x[1])).size === 1; r = { ...r, outs, note: files.length > 1 && !shared ? notes.map((x) => x.join(": ")).join(" ") : notes[0]?.[1] || "" }; if (left.length) await reasons("The files made here are not kept. Download them first."); }
       else r = await def.run({ files, file: files[0], opts: f.val, progress: (p, t) => m.set(p, t) });
       const outs = r.outs || r; if (!outs.length) throw new UserError(r.note || "There was nothing to save.");
-      last?.keep(); m.done(); results(res, outs, { before: def.saves && files.length === 1 ? files[0].size : 0, note: r.note, html: r.html, zip: stem(files[0].name) + "-" + tool.id });
-    } catch (e) { m.fail(e); }
+      last?.keep(); m.done(); results(res, outs, { before: def.saves && files.length === 1 ? files[0].size : 0, note: r.note, html: r.html, left, zip: stem(files[0].name) + "-" + tool.id });
+    } catch (e) { about ||= files.find((x) => String(e?.message).includes(`“${x.name}”`)); m.fail(e, about && !(e.file && e.file !== about.file) ? ways(about) : false); }
     go.disabled = files.length < (def.min || 1);
   }
   return { take: dz.take };

@@ -88,6 +88,7 @@ def tools(ui):
               ("loan-closure-document-delay", "Loan paid but papers not returned? The money due", "en"),
               ("credit-report-error-compensation", "Mistake in your credit report not fixed?", "en"),
               ("loan-prepayment-charge-checker", "Charged for closing a loan early? Check it", "en"),
+              ("gold-loan-release-checker", "Gold loan paid but the gold is not back? The money due", "en"),  # round-95
               ("loan-penal-charge-checker", "Penalty on a late EMI? Check it", "en"),
               ("bank-locker-loss-compensation", "Loss from a bank locker? What the bank pays", "en"),  # round-91
               ("tax-message-scam-checker", "Got a message offering to help? Check it first", "en"),

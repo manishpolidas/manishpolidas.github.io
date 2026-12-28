@@ -78,17 +78,29 @@
     }
 
     var ul = function (a) { return '<ul class="se-l">' + a.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"; };
+    // round-110: who must correct it, and a note to them (the feedback alone does not change the reporter's own filing)
+    var tds = v.kind === "tds" || !!L.tan, fix = c === "ok" || c === "check" ? "" : (src || "The reporter") + (tds ? " (its TDS or TCS return)" : " (its statement to the tax department)");
+    n.fix = fix ? (tds ? "tds" : "sft") : "";
+    var WHY = { dup: "It appears twice. It happened once.", year: "It is shown in the wrong year. The real date is [date].", joint: "The account or asset is held jointly. My share is [x]%.",
+      value: mine ? "The amount is wrong. The right amount is " + R(mine) + "." : "", misuse: "I have no account or dealing with you. Please check whose it is, and whether my PAN was entered by mistake." };
+    var ask = fix ? ["Subject: Please correct an entry reported against my PAN", "", "My Annual Information Statement for [year] shows: " + kind + " of " + R(val) + ", reported by you.", WHY[c], "", "Please:",
+      "- check your records and tell me in writing what you find;", "- correct " + (tds ? "your TDS or TCS return" : "the statement you filed") + " if it is wrong, and tell me the date you did it.", "",
+      "Attached: [my proof]. I have given feedback on the tax portal on [date].", "", "[Your name, and the last four characters of your PAN]"].join("\n") : "";
     var o = { n: n };
     o.verdict = "Most likely: <em>" + NAME[c] + "</em>";
     o.sub = c === "misuse" && warn ? "You ticked " + warn + " warning sign" + (warn > 1 ? "s" : "") + ": act on it soon." : "Gather the proof, then give feedback in the AIS.";
     o.rows = [["Entry", esc(kind)], ["Amount in AIS", R(val)]];
     if (mine) o.rows.push(["What you really had", R(mine)], ["Difference", R(Math.abs(n.diff))]);
+    if (fix) o.rows.push(["Who can correct it", esc(fix)]);
     if (L.tan) o.rows.push(["TAN in the pasted line", esc(L.tan)]);
     o.html = "<p><b>Proof to gather</b></p>" + ul(ev) +
       "<p><b>Feedback wording to adapt</b> (fill the brackets, keep it short)</p><textarea id=\"se-fb\" class=\"se-m\" readonly>" + esc(fb) + "</textarea>" +
-      '<p class="se-k"><button type="button" class="btn ghost small" data-copy-from="se-fb">Copy</button></p>';
+      '<p class="se-k"><button type="button" class="btn ghost small" data-copy-from="se-fb">Copy</button></p>' +
+      (ask ? "<p><b>A note to whoever reported it</b> (your own words: change what does not fit)</p><textarea id=\"se-ask\" class=\"se-m\" readonly aria-label=\"A note to whoever reported it\">" + esc(ask) + "</textarea>" +
+        '<p class="se-k"><button type="button" class="btn ghost small" data-copy-from="se-ask">Copy</button></p>' : "");
     o.next = '<div class="nx"><p><b>Next steps</b></p>' + ul(steps) + "</div>";
     o.notes = ["On the portal pick the feedback option closest to “" + NAME[c] + "”; the portal’s names may differ."];
+    if (fix) o.notes.push("Your feedback shows beside the entry. It does not change what the reporter filed, so write to them too. Look at the AIS again after a few weeks.");
     if (L.pan) o.notes.push("Your pasted line had a PAN in it. It was not shown or kept.");
     o.share = "AIS entry: most likely " + NAME[c];
     return o;

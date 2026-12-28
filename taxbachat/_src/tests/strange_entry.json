@@ -43,6 +43,21 @@
    "name": "Nothing typed -> empty",
    "in": {"val": "", "line": ""},
    "expect": {"empty": true}
+  },
+  {
+   "name": "Round 110: wrong bank amount, the bank corrects its statement, note to it",
+   "in": {"val": "41000", "realamt": "32800", "kind": "int", "src": "XYZ Bank", "rel": "yes", "yr": "same", "joint": "no"},
+   "expect": {"n.cls": "value", "n.fix": "sft", "html": "~The right amount is ₹32,800"}
+  },
+  {
+   "name": "Round 110: TDS entry, the deductor corrects its TDS return",
+   "in": {"val": "5000", "kind": "tds", "rel": "no", "yr": "same", "joint": "no"},
+   "expect": {"n.cls": "misuse", "n.fix": "tds", "html": "~your TDS or TCS return"}
+  },
+  {
+   "name": "Round 110: right entry, nobody to write to",
+   "in": {"val": "41000", "realamt": "41000", "rel": "yes", "yr": "same", "joint": "no"},
+   "expect": {"n.cls": "ok", "n.fix": ""}
   }
  ]
 }

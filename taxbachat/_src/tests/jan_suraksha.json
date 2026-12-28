@@ -1,0 +1,426 @@
+{
+ "page": "pmjjby-pmsby-cover-checker/",
+ "fn": "pmjjby-pmsby-cover-checker",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the age"
+   }
+  },
+  {
+   "name": "42, both plans: 2 lakh, or 4 lakh by accident",
+   "in": {
+    "need": "see",
+    "has": "both",
+    "yrs": 42
+   },
+   "expect": {
+    "n.state": "on",
+    "n.pay": 400000,
+    "n.any": 200000,
+    "sub": "~31 May 2027"
+   }
+  },
+  {
+   "name": "50: may still join, cover on",
+   "in": {
+    "need": "see",
+    "has": "j",
+    "yrs": 50
+   },
+   "expect": {
+    "n.j": "on",
+    "n.pay": 200000
+   }
+  },
+  {
+   "name": "55: last age named for PMJJBY",
+   "in": {
+    "need": "see",
+    "has": "j",
+    "yrs": 55
+   },
+   "expect": {
+    "n.j": "on",
+    "notes": "~about to end"
+   }
+  },
+  {
+   "name": "56: PMJJBY over, PMSBY goes on",
+   "in": {
+    "need": "see",
+    "has": "both",
+    "yrs": 56
+   },
+   "expect": {
+    "n.j": "over",
+    "n.s": "on",
+    "n.pay": 200000,
+    "n.any": 0,
+    "hint": "~PMJJBY cover ends at 55"
+   }
+  },
+  {
+   "name": "70: PMSBY edge, nearest birthday",
+   "in": {
+    "need": "see",
+    "has": "s",
+    "yrs": 70
+   },
+   "expect": {
+    "n.s": "on",
+    "n.pay": 200000,
+    "notes": "~nearest birthday"
+   }
+  },
+  {
+   "name": "71: both over",
+   "in": {
+    "need": "see",
+    "has": "both",
+    "yrs": 71
+   },
+   "expect": {
+    "n.state": "off",
+    "n.pay": 0,
+    "hint": "~PMSBY cover ends at 70"
+   }
+  },
+  {
+   "name": "17: too young",
+   "in": {
+    "need": "see",
+    "has": "both",
+    "yrs": 17
+   },
+   "expect": {
+    "n.j": "young",
+    "n.s": "young",
+    "n.state": "off"
+   }
+  },
+  {
+   "name": "Neither, 30, in December: 228 to join",
+   "in": {
+    "need": "see",
+    "has": "no",
+    "yrs": 30
+   },
+   "expect": {
+    "n.state": "off",
+    "n.join": 228,
+    "sub": "~still join"
+   }
+  },
+  {
+   "name": "Neither, 51: PMJJBY age gone, PMSBY open",
+   "in": {
+    "need": "see",
+    "has": "no",
+    "yrs": 51
+   },
+   "expect": {
+    "n.join": 0,
+    "sub": "~still join"
+   }
+  },
+  {
+   "name": "Joined 1 December, checked 28 December: waiting to 31 December",
+   "in": {
+    "need": "see",
+    "has": "j",
+    "yrs": 42,
+    "jd": "2026-12-01"
+   },
+   "expect": {
+    "n.state": "wait",
+    "n.clear": "2026-12-31"
+   }
+  },
+  {
+   "name": "Joined 28 November: the 30 days are over on 28 December",
+   "in": {
+    "need": "see",
+    "has": "j",
+    "yrs": 42,
+    "jd": "2026-11-28"
+   },
+   "expect": {
+    "n.state": "on",
+    "n.clear": "2026-12-28"
+   }
+  },
+  {
+   "name": "Joined 29 November: one day short",
+   "in": {
+    "need": "see",
+    "has": "j",
+    "yrs": 42,
+    "jd": "2026-11-29"
+   },
+   "expect": {
+    "n.state": "wait",
+    "n.clear": "2026-12-29"
+   }
+  },
+  {
+   "name": "Joining date in the future",
+   "in": {
+    "need": "see",
+    "has": "both",
+    "yrs": 42,
+    "jd": "2027-01-05"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~not in the future"
+   }
+  },
+  {
+   "name": "Two accounts: no double cover",
+   "in": {
+    "need": "see",
+    "has": "both",
+    "yrs": 42,
+    "dup": true
+   },
+   "expect": {
+    "n.pay": 400000,
+    "notes": "~do not mean two covers"
+   }
+  },
+  {
+   "name": "Not sure what was taken",
+   "in": {
+    "need": "see",
+    "has": "ns",
+    "yrs": 42
+   },
+   "expect": {
+    "n.state": "find"
+   }
+  },
+  {
+   "name": "Claim: no date",
+   "in": {
+    "need": "claim",
+    "has": "both",
+    "wd": "",
+    "yrs": 42
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~date it happened"
+   }
+  },
+  {
+   "name": "Claim: accident death, both plans",
+   "in": {
+    "need": "claim",
+    "has": "both",
+    "wd": "2026-11-10",
+    "yrs": 42,
+    "what": "acc"
+   },
+   "expect": {
+    "n.state": "claim",
+    "n.pay": 400000
+   }
+  },
+  {
+   "name": "Claim: illness, both plans",
+   "in": {
+    "need": "claim",
+    "has": "both",
+    "wd": "2026-11-10",
+    "yrs": 42,
+    "what": "nat"
+   },
+   "expect": {
+    "n.state": "claim",
+    "n.pay": 200000
+   }
+  },
+  {
+   "name": "Claim: illness, PMSBY only",
+   "in": {
+    "need": "claim",
+    "has": "s",
+    "wd": "2026-11-10",
+    "yrs": 42,
+    "what": "nat"
+   },
+   "expect": {
+    "n.state": "nopay",
+    "n.pay": 0,
+    "sub": "~accidents only"
+   }
+  },
+  {
+   "name": "Claim: one hand lost: 1 lakh",
+   "in": {
+    "need": "claim",
+    "has": "both",
+    "wd": "2026-11-10",
+    "yrs": 42,
+    "what": "d1"
+   },
+   "expect": {
+    "n.pay": 100000
+   }
+  },
+  {
+   "name": "Claim: both eyes lost: 2 lakh, PMJJBY pays on death only",
+   "in": {
+    "need": "claim",
+    "has": "both",
+    "wd": "2026-11-10",
+    "yrs": 42,
+    "what": "d2"
+   },
+   "expect": {
+    "n.pay": 200000
+   }
+  },
+  {
+   "name": "Claim: injury, PMJJBY only",
+   "in": {
+    "need": "claim",
+    "has": "j",
+    "wd": "2026-11-10",
+    "yrs": 42,
+    "what": "d1"
+   },
+   "expect": {
+    "n.state": "nopay",
+    "sub": "~death only"
+   }
+  },
+  {
+   "name": "Claim: illness 29 days after joining",
+   "in": {
+    "need": "claim",
+    "has": "j",
+    "wd": "2026-11-10",
+    "yrs": 42,
+    "what": "nat",
+    "jd": "2026-10-12"
+   },
+   "expect": {
+    "n.state": "nopay",
+    "sub": "~within 30 days"
+   }
+  },
+  {
+   "name": "Claim: illness 30 days after joining",
+   "in": {
+    "need": "claim",
+    "has": "j",
+    "wd": "2026-11-10",
+    "yrs": 42,
+    "what": "nat",
+    "jd": "2026-10-11"
+   },
+   "expect": {
+    "n.state": "claim",
+    "n.pay": 200000
+   }
+  },
+  {
+   "name": "Claim: accident in the first 30 days, PMJJBY only: not settled",
+   "in": {
+    "need": "claim",
+    "has": "j",
+    "wd": "2026-11-10",
+    "yrs": 42,
+    "what": "acc",
+    "jd": "2026-11-01"
+   },
+   "expect": {
+    "n.state": "ask"
+   }
+  },
+  {
+   "name": "Claim: accident in the first 30 days, both: PMSBY counts",
+   "in": {
+    "need": "claim",
+    "has": "both",
+    "wd": "2026-11-10",
+    "yrs": 42,
+    "what": "acc",
+    "jd": "2026-11-01"
+   },
+   "expect": {
+    "n.state": "claim",
+    "n.pay": 200000
+   }
+  },
+  {
+   "name": "Claim: death on 31 May is in the year ending that day",
+   "in": {
+    "need": "claim",
+    "has": "both",
+    "wd": "2026-05-31",
+    "yrs": 42,
+    "what": "nat"
+   },
+   "expect": {
+    "n.state": "claim",
+    "text": "~2,00,000",
+    "csv": "~31 May 2026"
+   }
+  },
+  {
+   "name": "Claim: joined after it happened",
+   "in": {
+    "need": "claim",
+    "has": "both",
+    "wd": "2026-11-10",
+    "yrs": 42,
+    "jd": "2026-11-20"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~on or before"
+   }
+  },
+  {
+   "name": "Claim: nothing found yet",
+   "in": {
+    "need": "claim",
+    "has": "ns",
+    "wd": "2026-11-10",
+    "yrs": 42
+   },
+   "expect": {
+    "n.state": "find"
+   }
+  },
+  {
+   "name": "Stop: both, no age needed",
+   "in": {
+    "need": "stop",
+    "has": "both"
+   },
+   "expect": {
+    "n.state": "stop",
+    "verdict": "~31 May 2027",
+    "n.draft": "~PMJJBY and PMSBY"
+   }
+  },
+  {
+   "name": "Stop: nothing taken",
+   "in": {
+    "need": "stop",
+    "has": "no"
+   },
+   "expect": {
+    "n.state": "find"
+   }
+  }
+ ]
+}

@@ -120,8 +120,9 @@ def tools(ui):
         next=[("tax-demand-interest-calculator", "Interest on the demand left to pay"),
               ("intimation-143-1-checker", "Check the intimation for the year of the refund"),
               ("appeal-deadline-and-fee-calculator", "Appeal deadline and fee"),
-              ("wrong-order-remedy-chooser", "Old demand wrong? Rectify, appeal or revise", "en"),
-              ("pay-demand-or-stay-planner", "Can’t pay what is left? Ask for time", "en")],  # round-70 wrong-order-remedy-chooser
+              ("wrong-order-remedy-chooser", "Old demand wrong? Rectify, appeal or revise", "en"),  # round-70 wrong-order-remedy-chooser
+              ("pay-demand-or-stay-planner", "Can’t pay what is left? Ask for time", "en"),
+              ("refund-not-received", "Rest of the refund not come? What to do", "en")],  # round-110
         sources=[ACT, FA, FAQ], verified=VERIFIED,
     )
     return [t]

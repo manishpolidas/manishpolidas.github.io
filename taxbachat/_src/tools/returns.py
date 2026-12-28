@@ -58,7 +58,8 @@ def refund_status(ui):
     ]
     return ('<div lang="en-IN" id="rstatus"><p><b>What does your refund status say?</b> Pick one.</p>'
             + "".join(f"<details><summary>{a}</summary><p>{b}</p></details>" for a, b in items)
-            + "<p>Waiting? The calculator below adds the interest due to you, if you give the dates.</p></div>")
+            + "<p>Waiting? The calculator below adds the interest due to you, if you give the dates. "
+            + t("refund-not-received", "Late already? See your next step and a note to send") + ".</p></div>")  # link: round-110
 # ---- END round-92 refund-estimator
 
 

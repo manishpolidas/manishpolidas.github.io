@@ -1,0 +1,292 @@
+{
+ "page": "refund-not-received/",
+ "fn": "refund-not-received",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~date you filed"
+   }
+  },
+  {
+   "name": "Meera: late, 1,125 interest for nine months",
+   "in": {
+    "st": "proc",
+    "fd": "2026-07-20",
+    "ev": "2026-07-22",
+    "yr": "2025-26",
+    "filed": "on",
+    "amt": 25000
+   },
+   "expect": {
+    "n.state": "late",
+    "n.usual": "2026-08-26",
+    "n.last": "2027-12-31",
+    "n.months": 9,
+    "n.interest": 1125
+   }
+  },
+  {
+   "name": "E-verified 23 November: five weeks end today, still waiting",
+   "in": {
+    "st": "proc",
+    "fd": "2026-11-20",
+    "ev": "2026-11-23",
+    "yr": "2025-26",
+    "filed": "late"
+   },
+   "expect": {
+    "n.state": "wait",
+    "n.usual": "2026-12-28"
+   }
+  },
+  {
+   "name": "E-verified 22 November: a day past",
+   "in": {
+    "st": "proc",
+    "fd": "2026-11-20",
+    "ev": "2026-11-22",
+    "yr": "2025-26",
+    "filed": "late"
+   },
+   "expect": {
+    "n.state": "late",
+    "n.usual": "2026-12-27"
+   }
+  },
+  {
+   "name": "No e-verified date: the filing day is used",
+   "in": {
+    "st": "proc",
+    "fd": "2026-07-20",
+    "ev": "",
+    "yr": "2025-26",
+    "filed": "on"
+   },
+   "expect": {
+    "n.usual": "2026-08-24",
+    "n.state": "late"
+   }
+  },
+  {
+   "name": "Filed late: interest from the filing day, 20 November to 28 December is two months",
+   "in": {
+    "st": "proc",
+    "fd": "2026-11-20",
+    "ev": "2026-11-20",
+    "yr": "2025-26",
+    "filed": "late",
+    "amt": 10000
+   },
+   "expect": {
+    "n.months": 2,
+    "n.interest": 100
+   }
+  },
+  {
+   "name": "Older year filed March 2025: last day 31 December 2025 has passed",
+   "in": {
+    "st": "proc",
+    "fd": "2025-03-31",
+    "ev": "2025-03-31",
+    "yr": "old",
+    "filed": "on",
+    "amt": 10000
+   },
+   "expect": {
+    "n.state": "past",
+    "n.last": "2025-12-31",
+    "n.interest": 0,
+    "hint": "~has passed"
+   }
+  },
+  {
+   "name": "Older year filed 1 April 2025: last day 31 December 2026",
+   "in": {
+    "st": "proc",
+    "fd": "2025-04-01",
+    "ev": "2025-04-01",
+    "yr": "old",
+    "filed": "on"
+   },
+   "expect": {
+    "n.state": "late",
+    "n.last": "2026-12-31"
+   }
+  },
+  {
+   "name": "Not e-verified, filed 28 November: last day is today",
+   "in": {
+    "st": "nov",
+    "fd": "2026-11-28",
+    "ev": "",
+    "yr": "2025-26",
+    "filed": "on"
+   },
+   "expect": {
+    "n.state": "verify",
+    "n.verify": "2026-12-28",
+    "sub": "~only today"
+   }
+  },
+  {
+   "name": "Not e-verified, filed 27 November: over",
+   "in": {
+    "st": "nov",
+    "fd": "2026-11-27",
+    "ev": "",
+    "yr": "2025-26",
+    "filed": "on"
+   },
+   "expect": {
+    "n.state": "verifylate"
+   }
+  },
+  {
+   "name": "E-verified after 31 days: warned",
+   "in": {
+    "st": "proc",
+    "fd": "2026-07-20",
+    "ev": "2026-08-20",
+    "yr": "2025-26",
+    "filed": "on"
+   },
+   "expect": {
+    "notes": "~more than 30 days"
+   }
+  },
+  {
+   "name": "Failed",
+   "in": {
+    "st": "fail",
+    "fd": "2026-07-20",
+    "ev": "2026-07-22",
+    "yr": "2025-26",
+    "filed": "on"
+   },
+   "expect": {
+    "n.state": "fail",
+    "next": "~Create Refund Reissue Request"
+   }
+  },
+  {
+   "name": "Failed, asked again",
+   "in": {
+    "st": "fail",
+    "fd": "2026-07-20",
+    "ev": "2026-07-22",
+    "yr": "2025-26",
+    "filed": "on",
+    "again": true
+   },
+   "expect": {
+    "n.state": "failagain",
+    "n.draft": "~Transaction ID [number]"
+   }
+  },
+  {
+   "name": "Issued, not in the bank",
+   "in": {
+    "st": "iss",
+    "fd": "2026-07-20",
+    "ev": "2026-07-22",
+    "yr": "2025-26",
+    "filed": "on",
+    "amt": 25000
+   },
+   "expect": {
+    "n.state": "iss",
+    "n.draft": "~25,000",
+    "n.interest": 1125
+   }
+  },
+  {
+   "name": "Adjusted: no interest or note",
+   "in": {
+    "st": "adj",
+    "fd": "2026-07-20",
+    "ev": "2026-07-22",
+    "yr": "2025-26",
+    "filed": "on",
+    "amt": 25000
+   },
+   "expect": {
+    "n.state": "adj",
+    "n.interest": 0,
+    "next": "~Check the demand and draft a reply"
+   }
+  },
+  {
+   "name": "Less than claimed",
+   "in": {
+    "st": "less",
+    "fd": "2026-07-20",
+    "ev": "2026-07-22",
+    "yr": "2025-26",
+    "filed": "on"
+   },
+   "expect": {
+    "n.state": "less",
+    "next": "~Find the line that differs"
+   }
+  },
+  {
+   "name": "E-verified before filing",
+   "in": {
+    "st": "proc",
+    "fd": "2026-07-20",
+    "ev": "2026-07-19",
+    "yr": "2025-26",
+    "filed": "on"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~on or after"
+   }
+  },
+  {
+   "name": "Future filing date",
+   "in": {
+    "st": "proc",
+    "fd": "2027-01-02",
+    "ev": "",
+    "yr": "2025-26",
+    "filed": "on"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~not in the future"
+   }
+  },
+  {
+   "name": "Filed before the year ended",
+   "in": {
+    "st": "proc",
+    "fd": "2026-03-20",
+    "ev": "",
+    "yr": "2025-26",
+    "filed": "on"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~after the year ended"
+   }
+  },
+  {
+   "name": "1961 Act for income of 2025-26",
+   "in": {
+    "st": "proc",
+    "fd": "2026-07-20",
+    "ev": "2026-07-22",
+    "yr": "2025-26",
+    "filed": "on"
+   },
+   "expect": {
+    "next": "~Income-tax Act, 1961"
+   }
+  }
+ ]
+}

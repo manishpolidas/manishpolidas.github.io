@@ -5,12 +5,14 @@
   var squash = function (s) { return String(s || "").toLowerCase().replace(/[\s.]/g, "").replace(/^(section|sec|u\/s|us)/, ""); };
 
   function score(n, q) {
-    var words = norm(q).split(" ").filter(Boolean), hay = norm(n.name + " " + n.kw + " " + n.old + " " + n.new), s = 0;
+    var words = norm(q).split(" ").filter(Boolean), s = 0;
+    // "no demand" in a name must not match a search for "demand", unless the search itself says "no".
+    var name = words.indexOf("no") >= 0 ? norm(n.name) : norm(n.name).replace(/\bno \S+/g, " "), hay = norm(name + " " + n.kw + " " + n.old + " " + n.new);
     var sq = squash(q);
     var secs = (n.old + "," + n.new).toLowerCase().replace(/\s/g, "").split(",");
     if (sq && secs.some(function (x) { return x === sq; })) s += 10;
     else if (sq.length > 2 && secs.some(function (x) { return x.indexOf(sq) === 0; })) s += 4;
-    words.forEach(function (w) { if (w.length > 1 && hay.indexOf(w) >= 0) s += norm(n.name).indexOf(w) >= 0 ? 3 : 2; });
+    words.forEach(function (w) { if (w.length > 1 && hay.indexOf(w) >= 0) s += name.indexOf(w) >= 0 ? 3 : 2; });
     return s;
   }
   function find(v, list) {

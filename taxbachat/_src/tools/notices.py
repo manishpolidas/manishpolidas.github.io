@@ -164,7 +164,7 @@ NOTICES = [
          kw="245 set off refund adjusted against demand intimation refund withheld outstanding demand previous year",
          what="The department intends to keep your refund, wholly or partly, against an old demand. You are told before it happens.",
          level=2, why="Your refund is held back and the demand shrinks by that amount.",
-         deadline="Reply within 30 days of the intimation. After that the set-off can be made.",
+         deadline="Reply by the date printed in the intimation. The law gives no fixed number of days. After that the set-off can be made.",
          steps=["Open the intimation under Pending Actions, then e-Proceedings, and check which demand it names.",
                 "If the demand is right, agree and the refund will be adjusted.",
                 "If it is already paid or wrong, disagree, with challan or order details, and ask for rectification of that demand.",

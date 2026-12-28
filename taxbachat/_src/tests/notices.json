@@ -25,6 +25,8 @@
   {"name": "round-94 F12: refund set-off: the Act gives no days (438(2))", "today": "2026-12-27", "in": {"n": "setoff-245", "nd": "2026-12-01"}, "expect": {"n.last": "", "verdict": "~the date printed in it"}},
   {"name": "round-94 F12: processed with a refund: no reply", "today": "2026-12-27", "in": {"n": "int-refund", "nd": "2026-12-01"}, "expect": {"verdict": "~No reply needed"}},
   {"name": "round-94 F12: words work with a date too, leap year: 14 Feb 2028 + 15 = 29 Feb", "today": "2028-02-20", "in": {"q": "139(9)", "nd": "2028-02-14"}, "expect": {"n.last": "2028-02-29"}},
-  {"name": "round-94 F12: no date: the old answer", "today": "2026-12-27", "in": {"n": "demand-156"}, "expect": {"verdict": "~Notice of demand under 156"}}
- ]
+  {"name": "round-94 F12: no date: the old answer", "today": "2026-12-27", "in": {"n": "demand-156"}, "expect": {"verdict": "~Notice of demand under 156"}},
+    {"name": "Typing demand finds the demand to pay, not 'no demand, no refund'", "in": {"q": "demand"}, "expect": {"n.matched": 2}},
+    {"name": "Typing no demand still finds the nil intimation", "in": {"q": "no demand no refund"}, "expect": {"n.matched": 0}}
+  ]
 }

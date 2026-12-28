@@ -64,7 +64,7 @@ def quick():
             h = "".join(a + b for a, b in s)
             for want in ("Proposed, not law.", "1 February 2027", "7% ₹5 lakh to ₹10 lakh", "33% above ₹10 lakh", "₹90,000", "11% above ₹60 lakh", "<td>5%</td>", "<td>22%</td>"):
                 check(want in h, f"section: no {want!r}")
-            check("2027-28 rates are in three places only" in NY.strip_text("A. Rates for x."), "season strip wording")
+            check("2027-28 rates are in these places only" in NY.strip_text("A. Rates for x."), "season strip wording")
         e = read(FILL.replace('"proposed"', '"enacted"'), d)
         check(isinstance(e, dict), f"enacted refused: {e}")
         if isinstance(e, dict):

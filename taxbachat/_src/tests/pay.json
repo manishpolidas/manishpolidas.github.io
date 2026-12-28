@@ -171,6 +171,8 @@
   {
    "name": "Andhra Pradesh and Telangana: 150 x 12 = 1,800 at ₹17,000; 200 x 12 = 2,400 above ₹20,000. Bihar on yearly pay: 6L -> 2,000; 12L -> 2,500",
    "eval": "var a=TB.pay.pt('AP',17000).annual,b=TB.pay.pt('TG',60000).annual,c=TB.pay.pt('BR',50000).annual,d=TB.pay.pt('BR',100000).annual; (a===1800&&b===2400&&c===2000&&d===2500)||[a,b,c,d].join()"
-  }
- ]
+  },
+    {"name": "G3: a first visit shows two boxes, CTC and state", "eval": "(async function(){try{localStorage.clear()}catch(e){}var vis=function(d){return [].filter.call(d.querySelectorAll('#tf .fld,#tf .chk'),function(e){return e.checkVisibility()&&!e.closest('details:not([open])')}).map(function(e){var x=e.querySelector('input,select,[data-seg]');return x.id||x.getAttribute('data-seg')}).join()};var open=function(h){return new Promise(function(ok){var f=document.createElement('iframe');f.style.width='390px';f.style.height='800px';f.src=location.pathname+h;f.onload=function(){setTimeout(function(){ok(f)},400)};document.body.appendChild(f)})};var f=await open(''),a=vis(f.contentDocument);f.remove();return a==='ctc,state'||a})()"},
+    {"name": "G3: a figure in a link opens the fold that holds it; a link with CTC and state alone does not", "eval": "(async function(){try{localStorage.clear()}catch(e){}var vis=function(d){return [].filter.call(d.querySelectorAll('#tf .fld,#tf .chk'),function(e){return e.checkVisibility()&&!e.closest('details:not([open])')}).map(function(e){var x=e.querySelector('input,select,[data-seg]');return x.id||x.getAttribute('data-seg')}).join()};var open=function(h){return new Promise(function(ok){var f=document.createElement('iframe');f.style.width='390px';f.style.height='800px';f.src=location.pathname+h;f.onload=function(){setTimeout(function(){ok(f)},400)};document.body.appendChild(f)})};var f=await open('#?ctc=1200000&varT=100000'),a=vis(f.contentDocument),g=await open('#?ctc=1200000&state=KA'),b=vis(g.contentDocument);f.remove();g.remove();return a.indexOf('varT')>0&&a.indexOf('rent')>0&&b==='ctc,state'||a+' / '+b})()"}
+  ]
 }

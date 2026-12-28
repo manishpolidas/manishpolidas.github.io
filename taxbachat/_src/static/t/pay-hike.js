@@ -3,16 +3,20 @@
 (function () {
   var T = TB.T, P = TB.pay, M = T.money;
 
-  // ---- BEGIN round-94 F23: new in-hand pay, its real rise, and TDS a month for a hike from April 2027. It reads the two
-  // runs calc already made (tax from the shared engine), so no figure changes. Rates for 2027-28 come with the February
-  // 2027 Budget: after it, change this wording (build.py STALE_TEXT has a row).
-  function april(A, B, yr) {
-    var d = A.monthly > 0 ? B.monthly / A.monthly - 1 : null, was = Math.round(A.taxAll / 12), now = Math.round(B.taxAll / 12);
+  // ---- BEGIN round-94 F23, round-99 G15: new in-hand pay, its real rise, and TDS a month for a hike from April 2027.
+  // Three states, by themselves: before the February 2027 Budget; after it, while the BUDGET block of static/tax.js is still
+  // empty; and with that block filled, when the new pay is worked again on the 2027-28 rates (o2.year = "next"), marked as
+  // proposed until the block says enacted. The main answer always stays on the picked year's rates.
+  function april(A, B, yr, rg, o2) {
+    var X = TB.tax.NEXT, N = X ? P.run(Object.assign({}, o2, { year: "next" })).rg[rg] : B, prop = !!X && X.status === "proposed";
+    var d = A.monthly > 0 ? N.monthly / A.monthly - 1 : null, was = Math.round(A.taxAll / 12), now = Math.round(N.taxAll / 12);
     var tax = function (x) { return x ? M(x) : "nil"; };
     return [
-      ["New in-hand pay: " + M(B.monthly) + " a month. ", "Now it is " + M(A.monthly) + (d === null ? "." : ", so that is " + T.pct(Math.abs(d), 1) + (d < 0 ? " less." : " more."))],
+      ["New in-hand pay" + (X ? " from April 2027" : "") + ": " + M(N.monthly) + " a month. ", "Now it is " + M(A.monthly) + (d === null ? "." : ", so that is " + T.pct(Math.abs(d), 1) + (d < 0 ? " less." : " more."))],
       ["TDS from April 2027: " + (now ? "about " + M(now) + " a month. " : "nil. "), now === was ? "That is the same as at your current pay." : "At your current pay it is " + tax(was) + ", so TDS goes " + (now > was ? "up" : "down") + " by about " + M(Math.abs(now - was)) + " a month."],
-      ["Worked on " + yr + " rates. ", "The rates for 2027-28 are not known until the February 2027 Budget, so this TDS can change."]
+      X ? ["Worked on " + (prop ? "the proposed " : "") + X.year + " rates. ", (prop ? "They are not law yet: Parliament can change them, and your TDS with them. " : "") + "Your current pay, and the rest of this answer, use " + yr + " rates."]
+        : ["Worked on " + yr + " rates. ", TB.daysLeft("2027-02-01") > 0 ? "The rates for 2027-28 are not known until the February 2027 Budget, so this TDS can change."
+          : "This page does not have the 2027-28 rates yet. If the February 2027 Budget changed them, your TDS will differ."]
     ];
   }
   function paint(r, v) {
@@ -61,8 +65,8 @@
       if (a.pt.kind === "ask") hint += " <b>Choose your state</b> for professional tax; it is left out for now.";
 
       var cmp = ["new", "old"].map(function (k) {
-        var x = a.rg[k], y = b.rg[k], dm = y.monthly - x.monthly, o2 = k === "new" ? "old" : "new";
-        return { label: (k === "new" ? "New regime" : "Old regime"), value: dm, win: dm > b.rg[o2].monthly - a.rg[o2].monthly + 0.5,
+        var x = a.rg[k], y = b.rg[k], dm = y.monthly - x.monthly, ot = k === "new" ? "old" : "new";
+        return { label: (k === "new" ? "New regime" : "Old regime"), value: dm, win: dm > b.rg[ot].monthly - a.rg[ot].monthly + 0.5,
           rows: [["Tax a year", M(x.taxAll) + " to " + M(y.taxAll)], ["In hand a month", M(x.monthly) + " to " + M(y.monthly)]] };
       });
 
@@ -90,7 +94,7 @@
         verdict: (up ? "You take home <em>" + M(dMonth) + "</em> more a month" : "You take home <em>" + M(-dMonth) + "</em> less a month"),
         sub: "A " + T.pct(Math.abs(hikePct), 1) + (up ? " hike" : " cut") + " from " + T.lakh(v.ctc) + " to " + T.lakh(newC) + " CTC leaves you " + M(Math.abs(dYear)) + " " + (up ? "better" : "worse") + " off a year in the " + nm +
           ": about ₹" + Math.round(keep * 100) + " of every ₹100 of " + (up ? "hike" : "cut") + " in CTC reaches your bank account.",
-        april: april(A, B, TB.year()),   // round-94 F23
+        april: april(A, B, TB.year(), rg, o2),   // round-94 F23
         cmp: cmp,
         table: { head: ["A year", "Now", "After", "Change"], rows: rows },
         rows: [["Tax on the " + word + " pay", dTax], ["Tax as a share of the " + word + " pay", T.pct(eff, 1)], ["Taken by PF and professional tax", dPf + dPt]],

@@ -56,23 +56,28 @@ def _hra(ui):
     form = (
         ui.fs("Your salary",
               fld("basic", "Basic pay a year", "From your payslip or offer letter", "6,00,000", p="basic")
-              + fld("da", "Dearness allowance a year", "Only DA your terms of employment count as salary, usually the DA that counts for retirement; blank if none")
-              + fld("hra", "HRA a year", "House rent allowance in your salary. None? Leave it blank to check 80GG", "3,00,000", p="hra")
-              + fld("salary", "Gross salary a year", "To compare the two regimes; blank to skip", "15,00,000", p="salary"))
-        + ui.fs("Your rent", _wide(seg("how", "Your rent this year", [("year", "Same all year"), ("rows", "It changed, or I moved")]))
-                + _if("how=year", fld("rent", "Rent you pay a year", "For the months you rented", "3,60,000", p="rent")
-                      + fld("months", "Months you paid rent", "If you rented only part of the year", "12", dec=True)
-                      + _wide(city)))
-        + _if("how=rows", per)
-        # round-90 E17: English on every language version (lang="en-IN"); blank leaves the result as it was.
-        + '<div lang="en-IN">' + ui.sel("rel", "Who is your landlord?",
-                                        [("", "Choose to see your proof list"), ("none", "Not related to me"), ("parent", "My mother or father"),
-                                         ("spouse", "My husband or wife"), ("other", "Another relative")],
-                                        "Optional. Lists what to give your employer") + "</div>"
-        + ui.opt("Other income and old-regime deductions",
-                 fld("ded", "Other deductions in the old regime", "80C, 80D, NPS (now sections 123 to 126), home-loan interest and the like")
-                 + fld("other", "Other income a year", "Interest and other income taxed at slab rates")
-                 + fld("age", "Your age on 31 March 2027", "", "30", p="age"))
+              + fld("hra", "HRA a year", "House rent allowance in your salary. None? Leave it blank to check 80GG", "3,00,000", p="hra"))
+        + _if("how=year", ui.fs("Your rent", fld("rent", "Rent you pay a year", "For the months you rented", "3,60,000", p="rent") + _wide(city)))
+        # round-99 G8: basic, HRA, rent and city first. The rest is unchanged in name and default; tools.js opens a fold when a
+        # link, saved inputs or the profile fill any of it, and allow-hra.js opens the first when 80GG needs the salary.
+        + ui.opt('<span lang="en-IN">Compare the old and new regime</span>',
+                 fld("salary", "Gross salary a year", "To compare the two regimes; blank to skip", "15,00,000", p="salary")
+                 + ui.opt("Other income and old-regime deductions",
+                          fld("ded", "Other deductions in the old regime", "80C, 80D, NPS (now sections 123 to 126), home-loan interest and the like")
+                          + fld("other", "Other income a year", "Interest and other income taxed at slab rates")
+                          + fld("age", "Your age on 31 March 2027", "", "30", p="age")),
+                 '<span lang="en-IN">Needs your gross salary</span>')
+        + ui.opt("More detail",
+                 fld("da", "Dearness allowance a year", "Only DA your terms of employment count as salary, usually the DA that counts for retirement; blank if none")
+                 + _wide(seg("how", "Your rent this year", [("year", "Same all year"), ("rows", "It changed, or I moved")]))
+                 + _if("how=year", fld("months", "Months you paid rent", "If you rented only part of the year", "12", dec=True))
+                 + _if("how=rows", per)
+                 # round-90 E17: English on every language version (lang="en-IN"); blank leaves the result as it was.
+                 + '<div lang="en-IN">' + ui.sel("rel", "Who is your landlord?",
+                                                 [("", "Choose to see your proof list"), ("none", "Not related to me"), ("parent", "My mother or father"),
+                                                  ("spouse", "My husband or wife"), ("other", "Another relative")],
+                                                 "Optional. Lists what to give your employer") + "</div>",
+                 '<span lang="en-IN">DA, rent that changed or part of the year, and who your landlord is, for a proof list</span>')
     )
     example = ui.table(["", "Amount"], [
         ["Basic pay (no DA)", "₹6,00,000"], ["HRA", "₹3,00,000"], ["Rent, ₹30,000 a month", "₹3,60,000"],

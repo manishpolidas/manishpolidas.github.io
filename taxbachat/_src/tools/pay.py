@@ -3,6 +3,7 @@
 One shared script (t/pay-core.js) does the CTC, professional tax, HRA and tax sums; each page has its own
 script (t/pay-*.js) that chooses what to ask and show. The professional tax table below is the only copy.
 """
+from tools import _next_year as NY  # Budget day: the hike page names next year's rates once the block is filled
 
 VERIFIED = "2026-12-09"
 
@@ -145,28 +146,31 @@ def tools(ui):
     ]
 
     # ================================================================== 1. In-hand salary
+    # round-99 G3: CTC and state first; every other box, unchanged in name, default and hint, is under "More detail" (tools.js
+    # opens it when a link, saved inputs or the profile fill any of it).
     inhand_form = (
         fs("Your pay",
            fld("ctc", "Annual CTC", "Cost to company: the total your offer letter says, for a year", "12,00,000", p="salary")
-           + fld("varT", "Variable pay inside that CTC", "Bonus or incentive at its target. Kept out of the monthly figure")
-           + fld("varPct", "Share of the variable pay you expect to get", "A percentage. Blank means all of it", "100", dec=True))
-        + fs("How your CTC is split",
-             fld("basicPct", "Basic pay as a share of CTC", "A percentage. Blank means 50%", "50", dec=True)
-             + fld("hraPct", "HRA as a share of basic pay", "Blank means 50% in the big 8 cities and 40% elsewhere", "auto", dec=True)
-             + chk("pfIn", "My CTC includes my employer’s PF", "12% of basic pay, or of the wage ceiling", on=True)
-             + chk("gratIn", "My CTC includes gratuity", "4.81% of basic pay, set aside by your employer", on=True)
-             + seg("pf", "Your PF is worked on", [("full", "Full basic pay"), ("cap", "Wage ceiling only")],
-                   "Many employers pay 12% on the ceiling, ₹25,000 a month, and no more"))
-        + fs("Where you live", where_fields() + seg("regime", "Regime used for the headline",
-                                                     [("new", "New"), ("old", "Old")], "Both are shown below", p="regime"))
+           + sel("state", "Your state", state_opts, "For professional tax. Profile: state", p="state"))
         + opt("More detail",
-              fld("basic", "Basic pay a year, if you know it", "Overrides the share above", "0", p="basic")
-              + fld("ceil", "EPF wage ceiling a month", "₹25,000 since 17 September 2026. Type 15,000 if your employer still uses the old one", "25,000")
+              fld("varT", "Variable pay inside that CTC", "Bonus or incentive at its target. Kept out of the monthly figure")
+              + fld("varPct", "Share of the variable pay you expect to get", "A percentage. Blank means all of it", "100", dec=True)
+              + fs("How your CTC is split",
+                   fld("basicPct", "Basic pay as a share of CTC", "A percentage. Blank means 50%", "50", dec=True)
+                   + fld("basic", "Basic pay a year, if you know it", "Overrides the share above", "0", p="basic")
+                   + fld("hraPct", "HRA as a share of basic pay", "Blank means 50% in the big 8 cities and 40% elsewhere", "auto", dec=True)
+                   + chk("pfIn", "My CTC includes my employer’s PF", "12% of basic pay, or of the wage ceiling", on=True)
+                   + chk("gratIn", "My CTC includes gratuity", "4.81% of basic pay, set aside by your employer", on=True)
+                   + seg("pf", "Your PF is worked on", [("full", "Full basic pay"), ("cap", "Wage ceiling only")],
+                         "Many employers pay 12% on the ceiling, ₹25,000 a month, and no more")
+                   + fld("ceil", "EPF wage ceiling a month", "₹25,000 since 17 September 2026. Type 15,000 if your employer still uses the old one", "25,000"))
+              + fs("Where you live", where_fields(state=False)
+                   + seg("regime", "Regime used for the headline", [("new", "New"), ("old", "Old")], "Both are shown below", p="regime"))
               + fld("ptx", "Professional tax a year, from your payslip", "Overrides the table. Type 0 if you pay none", "0")
               + chk("woman", "I am a woman", "Maharashtra charges women nothing up to ₹25,000 a month")
               + fld("other80c", "Other 80C savings a year", "PPF, ELSS, life cover. Your own PF already counts. Old regime only. 80C is now section 123")
               + fld("dedOther", "Other old-regime deductions a year", "80D health insurance, home-loan interest, NPS 80CCD(1B); now sections 126, 22 and 124"),
-              "Optional")
+              '<span lang="en-IN">Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply</span>')
         # ---- BEGIN round-87: one short month (English on every language page; static/t/pay-inhand.js shortMonth)
         + '<div lang="en-IN">' + opt(
             "This month: unpaid leave, or you just joined",
@@ -418,6 +422,12 @@ def tools(ui):
               + fld("dedOther", "Other old-regime deductions a year", "80D, home-loan interest, NPS 80CCD(1B); now sections 126, 22 and 124"),
               "Optional")
     )
+    # round-99 G15: true before and after Budget day, so it needs no date switch; the lines under the answer (pay-hike.js
+    # april) say which rates they use. Once the BUDGET block of static/tax.js is filled, this names the year's rates.
+    ny = NY.label()
+    APRIL_FAQ = ((f"The rates for tax year {ny}. The April lines under the answer use them, and the rest of the answer uses the rates of the tax year shown with it."
+                  if ny else "The rates for tax year 2027-28, which the February 2027 Budget sets. Until this page has them it uses the rates of the "
+                  "tax year shown with the result and says so.") + " Check your TDS again after the Budget.")
     hike = dict(
         slug="salary-hike-calculator", rbar=True, group="salary", order=16,
         name="Salary hike calculator",
@@ -475,8 +485,7 @@ def tools(ui):
                  "The tax rate shown is the average on the extra pay."),
                 ("Will my employer cut more TDS after the hike?", "Yes. Your employer re-estimates your year’s income and spreads the extra tax "
                  "over the months left. If the hike starts mid-year, only part of the year’s extra pay is taxed this tax year."),
-                ("My hike starts in April 2027. Which tax rates apply?", "The rates for tax year 2027-28. They are not known until the February 2027 "
-                 "Budget, so this page uses the rates of the tax year shown with the result and says so. Check your TDS again after the Budget."),
+                ("My hike starts in April 2027. Which tax rates apply?", APRIL_FAQ),
                 ("Does the same hike help more in the old regime?", "Only if you have deductions and exemptions to claim. The result shows both so you can see."),
             ])),
             ("Related calculators", ui.bullets([

@@ -43,7 +43,7 @@
 
   // Tax for a year through TB.tax. Returns the engine's result.
   function taxOf(rg, salary, o, ded, hraEx, excess) {
-    return TB.tax.compute({ regime: rg, salary: Math.max(0, salary + excess - (rg === "old" ? hraEx : 0)), dedOld: ded, age: o.age || 0 });
+    return TB.tax.compute({ year: o.year, regime: rg, salary: Math.max(0, salary + excess - (rg === "old" ? hraEx : 0)), dedOld: ded, age: o.age || 0 });
   }
 
   P.taxOf = taxOf;   // round 87: pay-inhand.js works out a year with a short month in it

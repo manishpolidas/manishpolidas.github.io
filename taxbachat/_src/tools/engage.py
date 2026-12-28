@@ -205,7 +205,9 @@ def pages(ui):
             "example the question, or a link back to the calculator with your numbers in it. That site’s own privacy "
             "rules apply from then on.",
             "<b>Shared links.</b> “Copy link” puts your numbers into the web address so the person you send it to sees "
-            "the same result. Text fields such as names and PAN are left out. Anyone who gets the link can read those numbers.",
+            "the same result. Text fields such as names and PAN are left out. Anyone who gets the link can read those numbers. "
+            "They sit after a # in the address, a part your browser does not send to the web host. Links copied before "
+            "29 December 2026 do not have the #, so opening one of those does send its numbers to the host.",
             "<b>The microphone on the Ask page.</b> It is off until you press it. Voice typing is done by your "
             "browser, and some browsers send the audio to their maker’s speech service. That is the browser’s "
             "feature, not TaxBachat’s.",

@@ -185,7 +185,7 @@
     p.push("age=" + state.age, "emp=" + state.emp, "city=" + state.city, "par=" + state.par);
     var o = Object.keys(off).filter(function (k) { return off[k]; });
     if (o.length) p.push("off=" + o.join(","));
-    return (here ? location.origin + location.pathname : TB.site + "/salary-simulator/") + "?" + p.join("&");
+    return (here ? location.origin + location.pathname : TB.site + "/salary-simulator/") + "#?" + p.join("&");
   }
 
   var last = null;

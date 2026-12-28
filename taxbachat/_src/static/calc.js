@@ -186,7 +186,7 @@
       var d = document.querySelector('[data-seg="' + k + '"] button');
       if (d && String(state[k]) !== d.getAttribute("data-v")) p.push(k + "=" + encodeURIComponent(state[k]));
     });
-    return location.origin + location.pathname + (p.length ? "?" + p.join("&") : "");
+    return location.origin + location.pathname + (p.length ? "#?" + p.join("&") : "");
   }
   if ($("#clink")) $("#clink").addEventListener("click", function () { TB.copyText(shareLink(), this); });
 

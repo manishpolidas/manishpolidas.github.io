@@ -1,4 +1,29 @@
 /* TaxBachat shared script: saved list, copy, countdowns, calendar files and sharing. */
+// Links that carry the visitor's own figures keep them after "#?" ("/emi-calculator/#?loan=500000"), the part of an
+// address a browser never sends to the web host. Old links with a plain "?" still work.
+// Here, before any other script runs, "#?a=1" becomes "?a=1" in the address bar only (nothing is requested), so every
+// page reads its figures as before; once the page has loaded, what is left there goes back behind the "#".
+(function () {
+  var L = location;
+  if (L.protocol === "about:" || !window.history || !history.replaceState) return;
+  var put = function (u) { try { history.replaceState(history.state, "", u); } catch (e) {} };
+  if (L.hash.slice(0, 2) === "#?") {
+    var h = L.hash.slice(1), i = h.indexOf("#"), q = i < 0 ? h : h.slice(0, i), was;
+    put(L.pathname + q + (i < 0 ? "" : h.slice(i)));
+    was = L.search;
+    window.addEventListener("load", function () { if (was && L.search === was) put(L.pathname + "#" + was + (L.hash.length > 1 ? L.hash : "")); });
+  }
+  // A link to the page already open changes only the "#" part, so read it by loading again.
+  window.addEventListener("hashchange", function () { if (L.hash.slice(0, 2) === "#?") L.reload(); });
+  // Links between pages: moved behind the "#" just before they are used.
+  function hide(e) {
+    var a = e.target && e.target.closest && e.target.closest("a[href]");
+    if (!a || !a.search || a.search.length < 2 || a.origin !== L.origin || a.pathname.slice(-1) !== "/") return;
+    a.setAttribute("href", a.pathname + "#" + a.search + (a.hash.length > 1 ? a.hash : ""));
+  }
+  ["pointerdown", "focusin", "click", "auxclick", "contextmenu", "dragstart"].forEach(function (t) { document.addEventListener(t, hide, true); });
+  window.addEventListener("click", hide);   // after the page's own click handlers (the language picker writes its link then)
+})();
 (function () {
   var root = document.documentElement;
   var TB = (window.TB = {

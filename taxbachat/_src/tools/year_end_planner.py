@@ -115,6 +115,7 @@ def tools(ui):
         ],
         related=["advance-tax-by-15-march", "section-80c"],
         next=[("advance-tax-payment-log", "Log your advance tax payments"),
+              ("paid-by-31-march-checker", "Paying near 31 March? See if it counts", "en"),
               ("tds-rest-of-year-calculator", "TDS on your January to March payslips"),
               ("updated-return-calculator", "Updated return: income left out of an earlier year")],
         data=_data(),

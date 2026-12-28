@@ -70,6 +70,7 @@ def tools(ui):
                "who owns the income or which accounting method you may use. Information, not advice.",
         next=[("tds-credit-in-other-name-helper", "Write the declaration that moves credit to a co-owner", "en"),
               ("missing-tds-chaser", "TDS not in Form 26AS at all? Chase it", "en"),
+              ("tax-year-of-this-money", "Not sure which year the money belongs to?", "en"),
               ("tds-reconciliation", "Match all your TDS with Form 26AS"),
               ("return-routes-2026-27", "Need to correct a return already filed?")],
         sections=[

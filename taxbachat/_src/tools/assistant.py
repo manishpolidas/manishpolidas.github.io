@@ -4518,6 +4518,20 @@ Q("minor-bank-account", "family", "Can my child open a bank account?",
   alt=["minor bank account rules", "bank account for 10 year old", "minor turned 18 bank account", "mother as guardian in bank account", "bacche ka bank account"],
   kw="child minor kid bank savings account open operate guardian mother age 18", s=["rbi"], ck="2026-12-28")
 # ---- END round-95 flat-gst-checker, minor-bank-account-rules
+# ---- BEGIN round-98 tax-year-of-this-money, paid-by-31-march-checker (Income-tax Act, 2025; RBI, SEBI, PFRDA and e-Pay Tax pages read 28 December 2026)
+Q("money-which-year", "filing", "My March salary was paid in April. Which tax year is it in?",
+  "Salary counts on the day it was due or the day it was paid, whichever came first. So pay due on 31 March belongs to the year ending that day, even if it "
+  "reaches you in April. Rent, interest, dividends and sales each have their own rule.",
+  tl=["tax-year-of-this-money", "tds-credit-year-mismatch-helper"],
+  alt=["march salary paid in april which year", "bonus paid in next financial year", "fd interest taxable in which year", "march ki salary april mein aayi", "rent for march received in april"],
+  kw="march salary april which year due paid arrears bonus rent interest dividend sale", s=["itd"], ck="2026-12-28")
+Q("paid-by-31-march", "deductions", "I gave a PPF cheque on 31 March. Does it count for this year?",
+  "Maybe not. RBI told banks in 2010, for the older PPF scheme, to use the day the cheque clears. We could not open today’s rules. For funds, NPS and "
+  "insurance it is not confirmed either. Pay early and keep proof of when it arrived.",
+  tl=["paid-by-31-march-checker", "march-tax-saver", "cheque-credit-time-checker"],
+  alt=["ppf cheque 31 march counts", "elss units allotted in april", "insurance premium paid on 31 march by card", "upi payment on 31 march for 80c", "31 march ko cheque diya to chalega"],
+  kw="cheque 31 march ppf elss nps premium upi card count cleared deadline last day", s=["rbi", "sebi", "pfrda"], ck="2026-12-28")
+# ---- END round-98 tax-year-of-this-money, paid-by-31-march-checker
 
 def pages(ui):
     E = ui.E

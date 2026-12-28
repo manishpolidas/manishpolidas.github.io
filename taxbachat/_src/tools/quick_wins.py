@@ -107,7 +107,8 @@ def tools(ui):
                       + fld("age", "Your age on 31 March 2027", "60 or more lifts your 80D (now section 126) limit to ₹50,000", "30", p="age"),
                       '<span lang="en-IN">HRA, home loan, health premium, NPS, age. Any of these can change the answer</span>')),
         script="t/qw-march.js", scripts=["t/qw-common.js"],
-        next=[("tds-rest-of-year-calculator", "TDS on your January to March payslips"),
+        next=[("paid-by-31-march-checker", "Paying near 31 March? See if it counts", "en"),
+              ("tds-rest-of-year-calculator", "TDS on your January to March payslips"),
               ("year-end-31-march-planner", "Year-end planner: your dated tax actions before 31 March", "en")],  # round-69 year-end-31-march-planner   # "en": that page is English only
         example={"sal": "1500000", "regime": "old", "age": "30", "basic": "600000", "c80": "20000", "par": "true"},
         css=css,

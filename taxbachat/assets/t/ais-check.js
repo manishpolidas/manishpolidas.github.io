@@ -56,8 +56,22 @@
       var planInc = (+p.sal || 0) + (+p.int || 0) + (+p.div || 0) + (+p.rent || 0) + (+p.oth || 0);
       var tdsNet = (+ai.tds || 0) + (+ai.tcs || 0);
 
+      // round-95 F33: what each gap could cost. A head of income: the plan again with only that head raised to the AIS figure. TDS: the
+      // amount not matched. Findings of the same level go biggest first; levels and counts are unchanged.
+      var H = { h_sal: ["sal", "sal"], h_int: ["int", "int"], h_div: ["div", "div"], h_rent: ["rent", "rent"], h_biz: ["oth", "biz"] };
+      F.forEach(function (x, i) {
+        var h = H[x.id], q = {};
+        x.i = i; x.eff = 0;
+        if (h) {
+          ["sal", "int", "div", "rent", "oth"].forEach(function (k) { q[k] = k === h[0] ? m(p[k], ai[h[1]]) : +p[k] || 0; });
+          x.eff = Math.max(0, taxOn(v, q.sal, q.int, q.div, q.rent, q.oth).total - t0.total);
+        } else if (x.id === "tds" && p.given.tds) x.eff = Math.abs((+ai.tds || 0) - (+p.tds || 0));
+      });
+      F.sort(function (x, y) { return y.lvl - x.lvl || y.eff - x.eff || x.i - y.i; });
+      var top = r.haveAny && F.length && F[0].lvl >= 2 ? F[0] : null, counts = n.high + " High, " + n.med + " Medium, " + n.low + " Low";
+
       var verdict = !r.haveAny ? "Enter what you plan to report"
-        : F.filter(function (x) { return x.lvl >= 2; }).length ? "<em>" + n.high + " High, " + n.med + " Medium, " + n.low + " Low</em>"
+        : top ? "<em>" + esc(top.title) + "</em>"
         : F.length ? "<em>No mismatch</em>, " + n.low + " note" + (n.low === 1 ? "" : "s")
         : "<em>No mismatch</em> found";
       var sub = !r.haveAny ? "Type your planned figures in step 2 to see the gaps against what the department holds."
@@ -74,6 +88,7 @@
 
       var fh = F.map(function (x) {
         return '<div class="ais-f ais-' + x.lvl + '"><p><span class="ais-l">' + L[x.lvl] + "</span><b>" + esc(x.title) + "</b></p><p>" + esc(x.why) + "</p>" +
+          (x.eff > 0 && r.haveAny ? "<p>" + (x.id === "tds" ? "Tax credit at stake: " : "Extra tax if you add it: about ") + money(x.eff) + "</p>" : "") +
           (x.next ? "<p><b>Next:</b> " + esc(x.next) + "</p>" : "") + "</div>";
       }).join("") || '<div class="ais-f ais-1"><p><b>Nothing to fix in what you entered.</b> That covers only the lines read from your file.</p></div>';
 
@@ -93,9 +108,9 @@
       csv.push([], ["Tax on your plan", t0.total], ["Tax with AIS income added", t1.total], ["Extra tax", extra]);
 
       return {
-        verdict: verdict, sub: sub,
-        rows: [["Income in the AIS (salary, interest, dividends, rent, fees)", aisInc], ["Income you plan to report (same heads)", planInc],
-          ["TDS and TCS in the statement", tdsNet], ["Tax on your plan", t0.total], ["Tax if the AIS income is added", t1.total], ["Extra tax from the gaps", extra]],
+        verdict: verdict, sub: top ? "<b>Do this first:</b> " + esc(top.next) : sub, hint: top ? sub : "",
+        rows: (top ? [["Mismatches", counts]] : []).concat([["Income in the AIS (salary, interest, dividends, rent, fees)", aisInc], ["Income you plan to report (same heads)", planInc],
+          ["TDS and TCS in the statement", tdsNet], ["Tax on your plan", t0.total], ["Tax if the AIS income is added", t1.total], ["Extra tax from the gaps", extra]]),
         table: { head: ["Head", "You plan", "AIS or 26AS", "AIS is higher by"], rows: rowsT },
         html: "<h3 class=\"small\">Mismatches, most serious first</h3>" + fh + dh,
         next: nx,
@@ -149,6 +164,9 @@
         var ta = q("#ded");
         if (ta) ta.value = res.rows.slice(0, ROWCAP).map(rowText).join("\n");
         setting = false;
+        // The rarer heads are folded in step 2: show them when the file holds one, so the plan for it can be typed.
+        var od = q("#p_rent") && q("#p_rent").closest("details");
+        if (od && (c.rent || c.business || c.sale)) od.open = true;
         fire();
         var m = "<b>Read " + res.used + " line" + (res.used === 1 ? "" : "s") + "</b> from " + esc(label) + ", with " + res.rows.length + " deductor" + (res.rows.length === 1 ? "" : "s") + ". ";
         if (res.pan) m += "PAN shown as " + esc(res.pan) + ". ";
@@ -168,7 +186,7 @@
       function fromText(text, label, skipped) {
         if (text.length > MAXTXT) { say("<b>That text is too large to read here</b> (" + mb(text.length) + "; the limit is " + mb(MAXTXT) + "). An AIS or Form 26AS is far smaller: check that you chose the right file, or paste only the part you need.", true); clearRead(); return null; }
         // A Form 16 holds salary lines too, and would be read as an AIS with wrong figures.
-        if (/certificate under section 203|\bform\s*(?:no\.?\s*)?(?:16|130)\b/i.test(text) && !/annual information statement|\bAIS\b|26AS|taxpayer information summary/i.test(text)) {
+        if (/certificate under section 203|\bform\s*(?:no\.?\s*)?(?:16|130)\b/i.test(text) && !/annual information statement|\bAIS\b|26AS|form\s*(?:no\.?\s*)?168\b|taxpayer information summary/i.test(text)) {
           say("<b>This looks like a Form 16, not an AIS or Form 26AS.</b> Reading it here would give wrong figures. Use the " + a("form-16-reader", "Form 16 reader") + " for it, and download the AIS or Form 26AS from the e-filing portal for this page. If it really is an AIS, paste its text below.", true);
           clearRead(); return null;
         }

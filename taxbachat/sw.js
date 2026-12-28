@@ -1,6 +1,6 @@
 /* TaxBachat service worker. Scope: /taxbachat/ only. Keeps pages and files on this device so they open without a network.
    Nothing here sends anything anywhere: it only reads from this site and the copies already in this browser. */
-var CACHE = "tb-fa6f8dfceb";
+var CACHE = "tb-486007a6a9";
 var BASE = "/taxbachat/";
 var SHELL = [
  "/taxbachat/",
@@ -57,7 +57,7 @@ var OFFLINE = BASE + "offline/";
 var LANGS = ["hi", "bn", "mr", "te", "ta", "gu", "kn", "ml", "or", "pa", "as", "ur", "mai", "kok", "ne", "doi", "brx", "sa", "sd", "ks", "mni", "sat"];   // the built languages: an unopened address under BASE + code + "/" gets offline/<code>/
 // Each language's common table (assets/i18n/<code>.js): not in SHELL; saved with the first page opened in that language.
 var LANG_TABLES = {
- "hi": "/taxbachat/assets/i18n/hi.js?v=382d1928",
+ "hi": "/taxbachat/assets/i18n/hi.js?v=03e49940",
  "bn": "/taxbachat/assets/i18n/bn.js?v=68146c4f",
  "mr": "/taxbachat/assets/i18n/mr.js?v=fab3886b",
  "te": "/taxbachat/assets/i18n/te.js?v=0c39b672",

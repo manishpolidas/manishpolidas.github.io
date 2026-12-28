@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 491,
+ "count": 498,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2650,6 +2650,35 @@
     "bq": "100"
    },
    "empty": "Enter the date you bought, the record date and the date you sold."
+  },
+  {
+   "slug": "flat-gst-checker",
+   "name": "Flat GST checker",
+   "group": "money",
+   "blurb": "See if GST is due on a flat, whether it is 1% or 5%, the amount, and what to ask the builder.",
+   "url": "https://manishpolidas.github.io/taxbachat/flat-gst-checker/",
+   "keywords": [
+    "gst on flat",
+    "gst on under construction flat",
+    "builder charging gst",
+    "gst on ready to move flat",
+    "affordable housing gst",
+    "gst on flat purchase",
+    "completion certificate gst",
+    "1 percent gst flat",
+    "5 percent gst flat",
+    "gst on resale flat"
+   ],
+   "example": {
+    "price": "6000000",
+    "extra": "200000",
+    "area": "800",
+    "unit": "ft",
+    "city": "metro",
+    "who": "bld",
+    "pay": "2026-11-10"
+   },
+   "empty": "Enter the price of the flat."
   },
   {
    "slug": "flat-area-price-comparer",
@@ -7178,6 +7207,33 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "investment-complaint-route",
+   "name": "Broker or mutual fund complaint: what next?",
+   "group": "invest",
+   "blurb": "Broker, mutual fund or demat company ignoring you? See your next step with SEBI, the dates that matter, and a complaint you can copy.",
+   "url": "https://manishpolidas.github.io/taxbachat/investment-complaint-route/",
+   "keywords": [
+    "broker not replying",
+    "mutual fund complaint",
+    "sebi complaint",
+    "scores complaint",
+    "smart odr",
+    "complaint against broker",
+    "demat complaint",
+    "sebi scores time limit",
+    "broker ki shikayat",
+    "mutual fund not giving money",
+    "scores review 15 days"
+   ],
+   "example": {
+    "co": "brk",
+    "st": "none",
+    "wd": "2026-10-20",
+    "cd": "2026-11-10"
+   },
+   "empty": "Enter the date you sent your complaint."
+  },
+  {
    "slug": "company-liquidation-shareholder-calculator",
    "name": "Company wound up: dividend and capital gain",
    "group": "invest",
@@ -7756,6 +7812,35 @@
     "years": "2"
    },
    "empty": "Enter your wedding costs to see the budget and the monthly saving."
+  },
+  {
+   "slug": "investor-kyc-on-hold",
+   "name": "Mutual fund KYC on hold: what to fix",
+   "group": "invest",
+   "blurb": "Fund or broker says your KYC is on hold? See what is blocked, whether you can still sell, what to fix first, and a message to copy.",
+   "url": "https://manishpolidas.github.io/taxbachat/investor-kyc-on-hold/",
+   "keywords": [
+    "mutual fund kyc on hold",
+    "kyc on hold",
+    "kyc registered not validated",
+    "kyc rejected mutual fund",
+    "kra validation",
+    "sip stopped kyc",
+    "cannot redeem mutual fund kyc",
+    "kyc validated meaning",
+    "demat kyc pending",
+    "mutual fund kyc kaise theek kare"
+   ],
+   "example": {
+    "ks": "hold",
+    "old": "yes",
+    "lnk": "no",
+    "nam": "yes",
+    "adr": "yes",
+    "mob": "yes",
+    "em": "no"
+   },
+   "empty": "Choose the KYC status you see."
   },
   {
    "slug": "no-pan-higher-tds-rate",
@@ -9206,6 +9291,31 @@
     "rg": "new"
    },
    "empty": "Enter your basic pension for one month."
+  },
+  {
+   "slug": "minor-bank-account-rules",
+   "name": "Child’s bank account rules",
+   "group": "family",
+   "blurb": "See who can run a child’s bank account at each age, what papers to take, and what must be done at 18.",
+   "url": "https://manishpolidas.github.io/taxbachat/minor-bank-account-rules/",
+   "keywords": [
+    "minor bank account",
+    "child bank account",
+    "can my child open bank account",
+    "minor account 10 years",
+    "minor savings account rules",
+    "minor turned 18 bank account",
+    "mother as guardian bank account",
+    "kids savings account",
+    "minor atm card",
+    "bacche ka bank account"
+   ],
+   "example": {
+    "age": "teen",
+    "run": "kid",
+    "acc": "new"
+   },
+   "empty": "Choose the child’s age."
   },
   {
    "slug": "credit-card-minimum-due-calculator",
@@ -11241,6 +11351,34 @@
    "empty": "Choose your statement CSV, paste it, or try the example."
   },
   {
+   "slug": "upi-wrong-transfer-help",
+   "name": "Sent money to the wrong person?",
+   "group": "money",
+   "blurb": "Paid the wrong UPI ID or account by mistake? See what to do in order, with a message and a complaint you can copy.",
+   "url": "https://manishpolidas.github.io/taxbachat/upi-wrong-transfer-help/",
+   "keywords": [
+    "sent money to wrong upi id",
+    "wrong upi transfer",
+    "wrong account transfer",
+    "money sent to wrong person",
+    "upi wrong payment refund",
+    "money transferred to wrong account number",
+    "paid twice by upi",
+    "reverse upi payment",
+    "galat upi pe paisa bhej diya",
+    "galat account me paisa chala gaya"
+   ],
+   "example": {
+    "what": "wrong",
+    "pd": "2026-12-20",
+    "amt": "5000",
+    "how": "upi",
+    "know": "no",
+    "st": "not"
+   },
+   "empty": "Enter the date you paid."
+  },
+  {
    "slug": "aop-boi-member-tax-calculator",
    "name": "AOP / BOI member tax calculator",
    "group": "business",
@@ -11304,6 +11442,36 @@
     "del": "ok"
    },
    "empty": "Enter the date the bank told you the cheque was returned."
+  },
+  {
+   "slug": "cheque-credit-time-checker",
+   "name": "Cheque put in but not credited?",
+   "group": "money",
+   "blurb": "Put a cheque in the bank and no money yet? See the day and time it should come, and a letter to send if it is late.",
+   "url": "https://manishpolidas.github.io/taxbachat/cheque-credit-time-checker/",
+   "keywords": [
+    "cheque deposited not credited",
+    "cheque clearing time",
+    "how long does a cheque take to clear",
+    "cheque clearance same day",
+    "cheque not cleared",
+    "check deposited not credited",
+    "cheque collection delay interest",
+    "cts clearing time",
+    "continuous clearing",
+    "cheque kab clear hoga",
+    "cheque jama kiya paisa nahi aaya"
+   ],
+   "example": {
+    "dd": "2026-12-07",
+    "tm": "early",
+    "own": "other",
+    "st": "yes",
+    "cr": "2026-12-10",
+    "amt": "100000",
+    "rate": "4"
+   },
+   "empty": "Enter the date you gave the cheque to the bank."
   },
   {
    "slug": "pro-scenario-compare",
@@ -12472,6 +12640,32 @@
     "all_2": "no"
    },
    "empty": "Add the company’s losses, or pick a firm and enter its loss."
+  },
+  {
+   "slug": "gold-loan-release-checker",
+   "name": "Gold loan paid but gold not returned: compensation calculator",
+   "group": "money",
+   "blurb": "Gold loan paid off and the gold is still not back? See the last day they had, the ₹5,000 a day after it, and a letter to send.",
+   "url": "https://manishpolidas.github.io/taxbachat/gold-loan-release-checker/",
+   "keywords": [
+    "gold not returned after loan repayment",
+    "bank not returning gold",
+    "gold loan closure release time",
+    "gold loan 7 working days",
+    "5000 per day gold loan",
+    "gold loan delay compensation",
+    "gold loan jewellery damaged",
+    "bank lost my gold",
+    "sona wapas nahi mila",
+    "gold loan band karne ke baad sona"
+   ],
+   "example": {
+    "paid": "2026-12-01",
+    "back": "2026-12-15",
+    "len": "bank",
+    "old": "new"
+   },
+   "empty": "Enter the date you paid the loan in full."
   },
   {
    "slug": "loan-closure-document-delay",
@@ -14070,8 +14264,7 @@
     "deduct tds on rent"
    ],
    "example": {
-    "rent": "60000",
-    "months": "12"
+    "rent": "60000"
    },
    "empty": "Enter the monthly rent to see whether you must deduct TDS."
   },

@@ -117,6 +117,7 @@ def tools(ui):
         related=["home-loan-principal-and-stamp-duty", "life-insurance-premium", "senior-citizens-savings-scheme",
                  "pension-plans-from-insurers", "section-54-new-house", "section-54f-house-from-any-asset", "section-80c"],
         next=[("lock-in-tracker", "When each tax saver unlocks"), ("home-loan-tax-calculator", "Home loan tax benefit"),
+              ("scss-maturity-choices", "SCSS maturing? Your choices and dates", "en"),  # round-108
               ("scss-calculator", "SCSS interest and tax")],
         assume="The deduction or exemption comes back as income of the tax year in which you sold, stopped or withdrew "
                "(Schedule XV, paragraphs 4 and 5; sections 82 and 86). The extra tax is your tax for that year with and "

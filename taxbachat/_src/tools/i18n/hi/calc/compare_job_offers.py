@@ -50,7 +50,12 @@ E = {
     "Fixed pay a year": "साल का तय वेतन",
     "The offer’s CTC without variable pay, including employer PF and gratuity": "परिवर्तनशील वेतन के बिना ऑफ़र का CTC, नियोक्ता के PF और ग्रेच्युटी समेत",
     "Variable pay a year, at target": "साल का परिवर्तनशील वेतन (variable pay), लक्ष्य पर",
-    "Bonus or incentive": "बोनस या इंसेंटिव",
+    # round-108 H31: the folded boxes
+    "Bonus or incentive. Counted in full unless you change that below": "बोनस या इंसेंटिव। नीचे न बदलें तो पूरा गिना जाता है",
+    "Joining bonus, stock, benefits and PF": "जॉइनिंग बोनस, स्टॉक, सुविधाएँ और PF",
+    "Also how much of the variable pay you expect": "परिवर्तनशील वेतन का कितना हिस्सा मिलेगा, यह भी यहीं",
+    "Basic pay, and what the CTC includes": "मूल वेतन, और CTC में क्या शामिल है",
+    "We take basic as 50%": "हम मूल वेतन 50% मानते हैं",
     "Share of variable pay you expect": "परिवर्तनशील वेतन का कितना हिस्सा मिलने की उम्मीद है",
     "A percentage. Blank means all of it": "प्रतिशत में। खाली छोड़ें तो पूरा",
     "Joining bonus": "जॉइनिंग बोनस",

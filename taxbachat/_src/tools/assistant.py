@@ -4641,6 +4641,13 @@ Q("gst-notice-received", "gst", "I got a GST notice. What does it mean and when 
   alt=["GST notice received DRC-01", "asmt-10 reply", "reg-17 reply time", "gstr-3a notice", "gst ka notice aaya"],
   kw="gst notice drc-01 drc asmt-10 reg-17 gstr-3a show cause reply", s=["cbic"], ck="2026-12-28")
 # ---- END round-105 change-tax-regime-when-filing, salary-not-paid-on-time, gst-notice-explainer
+# ---- BEGIN round-108 scss-maturity-choices (SCSS 2019 and its 2023 amendment, as reproduced; read 28 December 2026)
+Q("scss-after-5-years", "deductions", "My SCSS account is maturing. Can I extend it?",
+  "Yes, for 3 years at a time. Give Form 4 within one year of maturity. The rate is the SCSS rate on the maturity day. Closing in the first year of an extension costs 1% of the deposit. "
+  "The page gives your dates. Confirm them with your branch.",
+  tl=["scss-maturity-choices", "scss-calculator"], alt=["scss matured what to do", "scss extension form 4", "extend senior citizen savings scheme", "scss premature closure penalty", "scss 5 saal baad"],
+  kw="scss matured maturity extend extension three years form 4 close early premature penalty", s=["nsi"], ck="2026-12-28")
+# ---- END round-108 scss-maturity-choices
 
 def pages(ui):
     E = ui.E

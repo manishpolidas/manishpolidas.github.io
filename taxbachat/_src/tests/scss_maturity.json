@@ -1,0 +1,358 @@
+{
+ "page": "scss-maturity-choices/",
+ "fn": "scss-maturity-choices",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date you opened"
+   },
+   "tol": 0
+  },
+  {
+   "name": "No amount",
+   "in": {
+    "sm_od": "2021-12-20"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the amount"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Over 30 lakh",
+   "in": {
+    "sm_od": "2021-12-20",
+    "sm_amt": 3100000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~₹30 lakh or less"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Example: 20 Dec 2021 + 5 = 20 Dec 2026; form by 20 Dec 2027 (357 days from 28 Dec 2026); to 20 Dec 2029; 15,00,000 x 8.2% / 4 = 30,750, x 12 = 3,69,000; TDS 10% of 1,23,000",
+   "in": {
+    "sm_od": "2021-12-20",
+    "sm_amt": 1500000
+   },
+   "expect": {
+    "n.state": "window",
+    "n.mat": "2026-12-20",
+    "n.last": "2027-12-20",
+    "n.end": "2029-12-20",
+    "n.left": 357,
+    "n.rate": 8.2,
+    "n.q": 30750,
+    "n.q3": 369000,
+    "n.tds": 12300,
+    "verdict": "~20 Dec 2027"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Matures on the last day of the rates held",
+   "in": {
+    "sm_od": "2021-12-31",
+    "sm_amt": 1500000
+   },
+   "expect": {
+    "n.state": "running",
+    "n.mat": "2026-12-31",
+    "n.rate": 8.2,
+    "n.left": 3
+   },
+   "tol": 0
+  },
+  {
+   "name": "Matures the next day: no rate is guessed",
+   "in": {
+    "sm_od": "2022-01-01",
+    "sm_amt": 1500000
+   },
+   "expect": {
+    "n.state": "running",
+    "n.mat": "2027-01-01",
+    "n.rate": null,
+    "n.q": null,
+    "n.shown": 30750,
+    "notes": "~we do not guess"
+   },
+   "tol": 0
+  },
+  {
+   "name": "The visitor's rate is used then: 15,00,000 x 8% / 4 = 30,000",
+   "in": {
+    "sm_od": "2022-01-01",
+    "sm_amt": 1500000,
+    "sm_rate": 8
+   },
+   "expect": {
+    "n.rate": 8,
+    "n.q": 30000,
+    "n.q3": 360000
+   },
+   "tol": 0
+  },
+  {
+   "name": "Matured before the rates held (31 Mar 2025), and too late to extend",
+   "today": "2026-03-31",
+   "in": {
+    "sm_od": "2020-03-31",
+    "sm_amt": 1500000
+   },
+   "expect": {
+    "n.state": "window",
+    "n.rate": null
+   },
+   "tol": 0
+  },
+  {
+   "name": "On the maturity day the choice opens",
+   "today": "2027-01-10",
+   "in": {
+    "sm_od": "2022-01-10",
+    "sm_amt": 1500000
+   },
+   "expect": {
+    "n.state": "window",
+    "n.left": 365
+   },
+   "tol": 0
+  },
+  {
+   "name": "The day before",
+   "today": "2027-01-09",
+   "in": {
+    "sm_od": "2022-01-10",
+    "sm_amt": 1500000
+   },
+   "expect": {
+    "n.state": "running",
+    "n.left": 1,
+    "sub": "~1 day away"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Last day to extend",
+   "today": "2027-12-20",
+   "in": {
+    "sm_od": "2021-12-20",
+    "sm_amt": 1500000
+   },
+   "expect": {
+    "n.state": "window",
+    "n.left": 0,
+    "sub": "~Today is the last day"
+   },
+   "tol": 0
+  },
+  {
+   "name": "One day late",
+   "today": "2027-12-21",
+   "in": {
+    "sm_od": "2021-12-20",
+    "sm_amt": 1500000
+   },
+   "expect": {
+    "n.state": "over",
+    "n.q": null
+   },
+   "tol": 0
+  },
+  {
+   "name": "Extended once: 10 Jun 2020 + 8 = 10 Jun 2028; free to close since 10 Jun 2026",
+   "in": {
+    "sm_od": "2020-06-10",
+    "sm_amt": 1500000,
+    "sm_ext": "1"
+   },
+   "expect": {
+    "n.state": "extended",
+    "n.mat": "2028-06-10",
+    "n.last": "2029-06-10",
+    "n.end": "2031-06-10",
+    "next": "~over a year old"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Extended once, still in its first year: 1% of 15,00,000 = 15,000",
+   "in": {
+    "sm_od": "2021-06-10",
+    "sm_amt": 1500000,
+    "sm_ext": "1"
+   },
+   "expect": {
+    "n.state": "extended",
+    "n.mat": "2029-06-10",
+    "next": "~₹15,000"
+   },
+   "tol": 0
+  },
+  {
+   "name": "An extension that has not begun",
+   "in": {
+    "sm_od": "2022-06-10",
+    "sm_amt": 1500000,
+    "sm_ext": "1"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~fewer extensions"
+   },
+   "tol": 0
+  },
+  {
+   "name": "29 Feb 2024 matures on 28 Feb 2029",
+   "in": {
+    "sm_od": "2024-02-29",
+    "sm_amt": 1500000
+   },
+   "expect": {
+    "n.mat": "2029-02-28"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Close the day before 1 year: interest taken back",
+   "in": {
+    "sm_od": "2024-06-10",
+    "sm_amt": 1500000,
+    "sm_cl": "2025-06-09"
+   },
+   "expect": {
+    "n.cut": -1,
+    "hint": "~interest you were paid is taken back"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Close at exactly 1 year: 1.5% = 22,500",
+   "in": {
+    "sm_od": "2024-06-10",
+    "sm_amt": 1500000,
+    "sm_cl": "2025-06-10"
+   },
+   "expect": {
+    "n.cut": 22500,
+    "n.back": 1477500
+   },
+   "tol": 0
+  },
+  {
+   "name": "Close the day before 2 years: 1.5%",
+   "in": {
+    "sm_od": "2024-06-10",
+    "sm_amt": 1500000,
+    "sm_cl": "2026-06-09"
+   },
+   "expect": {
+    "n.cut": 22500
+   },
+   "tol": 0
+  },
+  {
+   "name": "Close at 2 years: 1% = 15,000",
+   "in": {
+    "sm_od": "2024-06-10",
+    "sm_amt": 1500000,
+    "sm_cl": "2026-06-10"
+   },
+   "expect": {
+    "n.cut": 15000,
+    "n.back": 1485000,
+    "hint": "~80C"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Close the day before 5 years: 1%",
+   "in": {
+    "sm_od": "2024-06-10",
+    "sm_amt": 1500000,
+    "sm_cl": "2029-06-09"
+   },
+   "expect": {
+    "n.cut": 15000
+   },
+   "tol": 0
+  },
+  {
+   "name": "Close at 5 years: nothing cut",
+   "in": {
+    "sm_od": "2024-06-10",
+    "sm_amt": 1500000,
+    "sm_cl": "2029-06-10"
+   },
+   "expect": {
+    "n.cut": 0,
+    "n.back": 1500000
+   },
+   "tol": 0
+  },
+  {
+   "name": "Extended: closed the day before a year of it: 1%",
+   "in": {
+    "sm_od": "2021-06-10",
+    "sm_amt": 1500000,
+    "sm_ext": "1",
+    "sm_cl": "2027-06-09"
+   },
+   "expect": {
+    "n.cut": 15000
+   },
+   "tol": 0
+  },
+  {
+   "name": "Extended: closed at a year of it: nothing",
+   "in": {
+    "sm_od": "2021-06-10",
+    "sm_amt": 1500000,
+    "sm_ext": "1",
+    "sm_cl": "2027-06-10"
+   },
+   "expect": {
+    "n.cut": 0
+   },
+   "tol": 0
+  },
+  {
+   "name": "Extended twice: first year of the second extension",
+   "in": {
+    "sm_od": "2018-06-10",
+    "sm_amt": 1500000,
+    "sm_ext": "2",
+    "sm_cl": "2027-01-10"
+   },
+   "expect": {
+    "n.cut": 15000,
+    "n.mat": "2029-06-10",
+    "notes": "~older scheme"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Old regime, 65, 6,00,000 pension, 30 lakh: tax 40,768 a year and TDS 24,600, as on scss-calculator",
+   "in": {
+    "sm_od": "2021-12-20",
+    "sm_amt": 3000000,
+    "age": 65,
+    "salary": 600000,
+    "regime": "old"
+   },
+   "expect": {
+    "n.tax": 40768,
+    "n.tds": 24600,
+    "n.q": 61500
+   },
+   "tol": 0
+  }
+ ]
+}

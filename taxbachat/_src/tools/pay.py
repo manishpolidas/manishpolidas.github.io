@@ -515,15 +515,19 @@ def tools(ui):
 
     # ================================================================== 4. Compare job offers
     offer_row = (
+        # round-108 H31: name, fixed and variable pay first, the rest folded. Every box keeps its name, default and words; a fold
+        # with a figure in it opens by itself (openFilled in static/tools.js).
         fld("name_{i}", "Name", "Company or role", "Company A", kind="text")
         + fld("fixed_{i}", "Fixed pay a year", "The offer’s CTC without variable pay, including employer PF and gratuity", "12,00,000")
-        + fld("vr_{i}", "Variable pay a year, at target", "Bonus or incentive", "0")
-        + fld("pay_{i}", "Share of variable pay you expect", "A percentage. Blank means all of it", "100", dec=True)
-        + fld("join_{i}", "Joining bonus", "Paid once, in your first year", "0")
-        + fld("claw_{i}", "Months you must stay or repay it", "Zero if there is no clawback", "0", dec=True)
-        + fld("stock_{i}", "Stock grants a year, as you value them", "What vests each year, at a value you believe, not the headline", "0")
-        + fld("ben_{i}", "Benefits a year", "Insurance, meal card, phone and similar: what they are worth to you", "0")
-        + seg("pf_{i}", "PF is worked on", [("full", "Full basic pay"), ("cap", "Wage ceiling only")])
+        + fld("vr_{i}", "Variable pay a year, at target", "Bonus or incentive. Counted in full unless you change that below", "0")
+        + opt("Joining bonus, stock, benefits and PF",
+              fld("pay_{i}", "Share of variable pay you expect", "A percentage. Blank means all of it", "100", dec=True)
+              + fld("join_{i}", "Joining bonus", "Paid once, in your first year", "0")
+              + fld("claw_{i}", "Months you must stay or repay it", "Zero if there is no clawback", "0", dec=True)
+              + fld("stock_{i}", "Stock grants a year, as you value them", "What vests each year, at a value you believe, not the headline", "0")
+              + fld("ben_{i}", "Benefits a year", "Insurance, meal card, phone and similar: what they are worth to you", "0")
+              + seg("pf_{i}", "PF is worked on", [("full", "Full basic pay"), ("cap", "Wage ceiling only")]),
+              "Also how much of the variable pay you expect")
         + opt("City, state and rent",
               sel("state_{i}", "State", state_opts, "For professional tax")
               + seg("city_{i}", "City", [("metro", "Big 8 city"), ("other", "Elsewhere")], "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad", pick=1)
@@ -544,9 +548,11 @@ def tools(ui):
         ui.rep("offers", "Your offers", offer_row, label="Offer", add="Add a third offer", least=2, most=3,
                note="Type each offer’s figures as a year. Leave out what an offer does not have.")
         + fs("How to compare",
-             seg("regime", "Regime", [("new", "New"), ("old", "Old")], "The tax is worked in this regime", p="regime")
-             + fld("basicPct", "Basic pay as a share of fixed pay", "A percentage. Blank means 50%", "50", dec=True)
-             + chk("incl", "Fixed pay is a CTC that includes employer PF and gratuity", "Untick if the offer’s fixed pay is what you are paid and PF comes on top", on=True))
+             seg("regime", "Regime", [("new", "New"), ("old", "Old")], "The tax is worked in this regime", p="regime"))
+        + opt("Basic pay, and what the CTC includes",
+              fld("basicPct", "Basic pay as a share of fixed pay", "A percentage. Blank means 50%", "50", dec=True)
+              + chk("incl", "Fixed pay is a CTC that includes employer PF and gratuity", "Untick if the offer’s fixed pay is what you are paid and PF comes on top", on=True),
+              "We take basic as 50%")
         + opt("Deductions in the old regime",
               fld("other80c", "Other 80C savings a year", "Your own PF already counts. 80C is now section 123")
               + fld("dedOther", "Other deductions a year", "80D, home-loan interest, NPS 80CCD(1B); now sections 126, 22 and 124"), "Optional")
@@ -559,8 +565,8 @@ def tools(ui):
              "pay, joining bonus, stock and benefits, year one and later.",
         keywords=["job offer", "compare offers", "offer letter", "joining bonus", "clawback", "stock", "rsu", "variable pay", "ctc", "which job"],
         h1="Compare job offers",
-        lede="Put two or three offers side by side. The calculator takes out PF, professional tax and income tax for each, counts variable pay at the payout you expect "
-             "and shows the first year, with any joining bonus, apart from the years after. It names the better offer and says why.",
+        lede="Type the fixed and variable pay of two or three offers to see which one leaves you more after PF and tax. Open the other "
+             "sections for a joining bonus, stock, benefits, rent or PF. The first year is shown apart from the years after.",
         form=offers_form, script="t/pay-offers.js", scripts=("t/pay-core.js",),
         example={"name_1": "Company A", "fixed_1": "3000000", "name_2": "Company B", "fixed_2": "2500000", "vr_2": "500000", "stock_2": "500000", "regime": "new"},
         data=data,

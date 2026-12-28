@@ -1,7 +1,7 @@
 {
  "files": {
   "calculators/index.html": {
-   "raw": 444416,
+   "raw": 445440,
    "gz": 125952
   },
   "index.html": {
@@ -229,7 +229,7 @@
    "gz": 20480
   },
   "assets/t/ask-index.js": {
-   "raw": 321536,
+   "raw": 322560,
    "gz": 96256
   },
   "assets/t/my-core.js": {
@@ -302,12 +302,12 @@
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 795648,
+   "raw": 796672,
    "gz": 253952,
    "why": "Ask TaxBachat: every question and answer once as readable HTML in the page, the rest of the search data (break index, other wordings, links) in ask-index.js, cached; the answers are the page"
   },
   "calculators/": {
-   "raw": 508928,
+   "raw": 509952,
    "gz": 148480,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
@@ -427,7 +427,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/compare-job-offers/": {
-   "raw": 933888,
+   "raw": 935936,
    "gz": 225280,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -833,7 +833,7 @@
   },
   "hi/pro-life-events-plan/": {
    "raw": 1086464,
-   "gz": 263168,
+   "gz": 264192,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/pro-monthly-tax-plan/": {
@@ -873,11 +873,11 @@
   },
   "hi/property-buyer-checklist/": {
    "raw": 984064,
-   "gz": 239616,
+   "gz": 240640,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/property-purchase-tds-calculator/": {
-   "raw": 920576,
+   "raw": 922624,
    "gz": 218112,
    "why": "set by --update: say why this page is heavier than its class"
   },

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 516,
+ "count": 517,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1816,11 +1816,9 @@
    "example": {
     "inc": "100000",
     "emis": "10000",
-    "foir": "50",
     "rate": "8.5",
     "ten": "20",
-    "dp": "1500000",
-    "ltv": "80"
+    "dp": "1500000"
    },
    "empty": "Enter your numbers to see the result."
   },
@@ -6173,6 +6171,30 @@
     "pe": "no"
    },
    "empty": "Choose the country you are tax resident in."
+  },
+  {
+   "slug": "scss-maturity-choices",
+   "name": "SCSS maturing: your choices",
+   "group": "schemes",
+   "blurb": "Senior Citizens’ Savings account maturing? See the date, the last day to extend, the rate that applies and what closing early costs.",
+   "url": "https://manishpolidas.github.io/taxbachat/scss-maturity-choices/",
+   "keywords": [
+    "scss maturity",
+    "scss extension",
+    "scss extend after 5 years",
+    "scss form 4",
+    "scss matured what to do",
+    "scss premature closure penalty",
+    "scss extension interest rate",
+    "senior citizen savings scheme extension",
+    "scss renewal",
+    "scss 5 saal baad"
+   ],
+   "example": {
+    "sm_od": "2021-12-20",
+    "sm_amt": "1500000"
+   },
+   "empty": "Enter the date you opened the account and the amount in it."
   },
   {
    "slug": "spouse-salary-from-family-business-checker",

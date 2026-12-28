@@ -117,7 +117,7 @@ const WIDTHS = [320, 360, 390, 640, 768, 1024, 1280];
     const before = await p.evaluate(() => (document.querySelector("#tv") || {}).textContent || "");
     await p.click("#tb-lang summary");
     const [nav] = await Promise.all([p.waitForNavigation(), p.click('#tb-lang a[data-lang="hi"]')]);
-    ok(nav.url() === base + HI + "?" + Q, "query not kept: " + nav.url());   // (the calculator then takes it off the address)
+    ok(nav.url().split("#")[0] === base + HI, "figures sent to the web host, or wrong page: " + nav.url());   // the figures go after "#?"; the checks below show they arrived
     await p.waitForTimeout(400);
     const after = await p.evaluate(() => ({ v: (document.querySelector("#tv") || {}).textContent || "", saved: localStorage.getItem("tb-lang"), basic: (document.getElementById("basic") || {}).value }));
     ok(after.saved === "hi", "localStorage tb-lang is " + after.saved);
@@ -131,7 +131,10 @@ const WIDTHS = [320, 360, 390, 640, 768, 1024, 1280];
     await p.waitForTimeout(200);
     await p.click("#tb-lang summary");
     const [nav2] = await Promise.all([p.waitForNavigation(), p.click('#tb-lang a[data-lang="en"]')]);
-    ok(/[?&]basic=700000\b/.test(nav2.url()) && /[?&]hra=300000\b/.test(nav2.url()), "an edited figure is not kept: " + nav2.url());
+    await p.waitForLoadState("load");
+    const v2 = await p.evaluate(() => ["basic", "hra"].map((k) => document.getElementById(k).value.replace(/\D/g, "")).join());
+    ok(v2 === "700000,300000", "an edited figure is not kept: " + v2);
+    ok(!nav2.url().includes("?") || nav2.url().includes("#?"), "figures sent to the web host: " + nav2.url());
     await p.evaluate(() => localStorage.setItem("tb-lang", "hi"));   // that click saved English; the offer test below needs हिन्दी
 
     // English page with हिन्दी saved: the offer, keeping the query; no redirect; the page does not move

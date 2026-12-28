@@ -51,7 +51,8 @@ const PAGES = [
     const link = await page.evaluate(() => window.__copied);
     n++;
     if (!link) { bad(tag + ": Copy link copied nothing"); await ctx.close(); continue; }
-    const q = new URL(link).searchParams;
+    if (new URL(link).search) bad(tag + ": figures would be sent to the web host: " + link);
+    const q = new URLSearchParams(new URL(link).hash.slice(2));
     for (const k in P.want) if (q.get(k) !== P.want[k]) bad(tag + ": link " + k + "=" + q.get(k) + ", want " + P.want[k] + " (" + link + ")");
     if (new URL(link).pathname !== new URL(base + P.rel).pathname) bad(tag + ": link path " + link);
     // Recent on the hub
@@ -108,7 +109,7 @@ const PAGES = [
     await p.click("#clink");
     await p.waitForTimeout(200);
     const link = await p.evaluate(() => window.__copied);
-    if (!link || link.indexOf("/hi/old-vs-new/?salary=1500000") < 0) bad("hi/old-vs-new: link " + link);
+    if (!link || link.indexOf("/hi/old-vs-new/#?salary=1500000") < 0) bad("hi/old-vs-new: link " + link);
     if (errs.length) bad("hi/old-vs-new: " + errs.join("; "));
     await ctx.close();
   }

@@ -221,7 +221,8 @@ function knownFor(key) {
       const want = new URL(base + J.rel).pathname;
       if (u.pathname !== want) add(J.tag, "*", "path", "link path " + u.pathname + ", want " + want);
       // open the same query on this page's own path, so the other checks still run when the path is wrong
-      const B = await load(base + J.rel + u.search);
+      if (u.search) add(J.tag, "*", "sent", "figures would be sent to the web host: " + link);
+      const B = await load(base + J.rel + u.search + u.hash);
       try {
         const s2 = await B.page.evaluate(snapshot);
         for (const k of Object.keys(s1.fields)) {

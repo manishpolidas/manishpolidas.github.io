@@ -53,17 +53,20 @@ def tools(ui):
         ns(fld("p_sal", "Salary", "Gross, a year", "0", p="salary")
            + fld("p_int", "Interest", "Savings, deposits, post office", "0")
            + fld("p_div", "Dividends", "", "0")
-           + fld("p_rent", "Rent received", "Before the 30% deduction", "0")
+           + fld("t_claim", "TDS you will claim", "From Form 16 or your own records", "0"))
+        # round-95 F33: four boxes first; the rest is folded with its old names and defaults. A saved figure opens its fold.
+        + ui.opt("Rent, capital gains or other income", ns(
+           fld("p_rent", "Rent received", "Before the 30% deduction", "0")
            + fld("p_cg", "Capital gains", "The gain, not the sale value", "0")
-           + fld("p_oth", "Fees, commission, business and other income", "", "0")
-           + fld("t_claim", "TDS you will claim", "From Form 16 or your own records", "0")
-           + seg("regime", "Regime you will file in", [("new", "New"), ("old", "Old")], p="regime")
+           + fld("p_oth", "Fees, commission, business and other income", "", "0")), "Only if you have them")
+        + ui.opt("Regime, deductions and age", ns(
+           seg("regime", "Regime you will file in", [("new", "New"), ("old", "Old")], p="regime")
            + fld("d_ded", "Deductions you will claim", "Old regime only: 80C, 80D and the rest (now sections 123 to 154), added up", "0")
-           + fld("age", "Your age on 31 March", "", "35", p="age")),
+           + fld("age", "Your age on 31 March", "", "35", p="age")), "New regime unless you change it"),
         "Type the figures as they will appear in your return, or press the button to bring in what you kept. Leave blank what you have none of.")
     plan += '<p class="doc-keep small"><button type="button" class="lnk ais-fill">Fill from my profile and Form 16 reader</button></p>'
-    ais = ui.fs(
-        "3. Check what was read",
+    ais = ui.opt("3. Check what was read", ui.fs(
+        "What the department holds",
         ns(fld("a_sal", "Salary", "AIS or 26AS, before exemptions", "0")
            + fld("a_int", "Interest", "Savings, deposits, recurring deposits", "0")
            + fld("a_div", "Dividends", "", "0")
@@ -80,7 +83,8 @@ def tools(ui):
                  "Filled from the file. Change any that is wrong.")
         + '<div class="fld ar"><label for="ded">Deductors found <small>One per line: TAN, name, section, amount paid, TDS</small></label>'
           '<textarea id="ded" rows="5" data-nosave data-noshare spellcheck="false" placeholder="ABCD12345E  Sample Employer Ltd  192  1800000  205170"></textarea></div>',
-        "Every figure can be changed. They are added up from the lines of your file by the words and section codes on each line.")
+        "Every figure can be changed. They are added up from the lines of your file by the words and section codes on each line."),
+        "Or type it here if you have no file")
     keep = ('<p class="doc-keep small"><button type="button" class="lnk doc-save">Keep these figures in this browser</button> '
             '<button type="button" class="lnk doc-load" hidden>Load the figures I kept</button> '
             '<button type="button" class="lnk doc-forget" hidden>Delete them</button></p>')
@@ -89,7 +93,7 @@ def tools(ui):
     srcs = [
         ("Income Tax Department: e-filing portal, where the AIS and Form 26AS are downloaded", "https://www.incometax.gov.in/iec/foportal/"),
         ("e-filing portal: AIS FAQs (formats, feedback, TIS, Form 26AS from AY 2023-24), read 17 December 2026", "https://www.incometax.gov.in/iec/foportal/ais-faq"),
-        ("Income-tax Rules, 2026, as notified on 20 March 2026 (PDF), rule 237",
+        ("Income-tax Rules, 2026, as notified on 20 March 2026 (PDF), rules 237 and 245",
          "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
     ]
     levels = ui.table(["Level", "Meaning"], [
@@ -120,9 +124,8 @@ def tools(ui):
         keywords=["ais", "26as", "annual information statement", "form 26as", "form 168", "tds mismatch", "ais pdf", "tis", "reconcile",
                   "high value transactions", "feedback", "mismatch"],
         h1="AIS and Form 26AS matcher",
-        lede="Choose the AIS or Form 26AS you downloaded from the e-filing portal, as a PDF, JSON or CSV file, or paste its text. Your browser "
-             "reads it on your device and sorts it into salary, interest, dividends, sales, rent, big transactions and TDS. Set it against what "
-             "you plan to report: you get a list of mismatches, ranked, with the next step for each. Nothing is uploaded.",
+        lede="Does the tax department’s record match your return? Open your AIS, Form 26AS or Form 168, then type what you plan to report. "
+             "You see what to fix first. Nothing is uploaded.",
         form=form,
         script="t/ais-check.js",
         scripts=["t/doc-parse.js", "t/ais-parse.js"],
@@ -146,6 +149,12 @@ def tools(ui):
                 ("Read the mismatches", "Each line says what the department holds, what you plan to report, how serious the gap is, and the next step: report the income, "
                  "or give feedback on the AIS if the entry is wrong. The report adds the tax the gaps would bring."),
             ])),
+            ("When you file for 2026-27", ui.bullets([  # round-95 F33
+                "From tax year 2026-27 the annual statement is <b>Form 168</b>. It carries TDS and TCS, reported transactions, taxes paid, demands and refunds "
+                "(rule 245 of the Income-tax Rules, 2026). For 2025-26 and earlier years it is still Form 26AS and the AIS.",
+                "<b>Something missing? Look again before you file.</b> The department has up to 90 days from the end of the month in which it gets the "
+                "information to put it in Form 168 (rule 245(1)). A deduction near March can show up late.",
+                "This page goes by the words on each line. It has not been tried on a real Form 168, so check each figure against your file."])),
             ("How to read the levels", f"<p>A line is a mismatch in the department’s records, not a forecast of a notice. Fixing it before you file costs less than answering a notice later.</p>{levels}"),
             ("If an AIS entry is wrong", ui.bullets([
                 "Give feedback on that entry in the AIS on the e-filing portal: choose the feedback option that fits, as listed on the portal (Optional button in the Feedback column), and attach proof where asked.",

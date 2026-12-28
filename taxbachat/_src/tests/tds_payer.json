@@ -185,6 +185,16 @@
     {"name": "months 13 from April: still the 'more months' note, 12 months counted", "in": {"rent": 60000, "months": 13}, "expect": {"n.months": 12, "n.tds": 14400, "notes": "~More months than remain"}},
     {"name": "rows with huge months (1e10 each): plan stops at 12 months of the first row; 12 x 60,000 x 2% = 14,400", "in": {"pm_1": 9999999999, "pr_1": 60000, "pm_2": 9999999999, "pr_2": 70000}, "expect": {"n.months": 12, "n.rent_total": 720000, "n.tds": 14400}},
     {"name": "6 months at 60,000 (3,60,000, under ₹6 lakh for the year): 2% = 7,200 on the monthly test, with the note that TDS applies although the year is under ₹6 lakh (VERIFY row 38; same figure as the TDS rate finder with 6 months)", "in": {"rent": 60000, "months": 6, "pan": "y"}, "expect": {"n.tds": 7200, "notes": "~TDS still applies"}},
-    {"name": "12 months at 60,000 (7,20,000, over ₹6 lakh): both readings give TDS, no monthly/yearly note", "in": {"rent": 60000, "months": 12, "pan": "y"}, "expect": {"n.tds": 14400, "n.applies": 1}}
-  ]
+    {"name": "12 months at 60,000 (7,20,000, over ₹6 lakh): both readings give TDS, no monthly/yearly note", "in": {"rent": 60000, "months": 12, "pan": "y"}, "expect": {"n.tds": 14400, "n.applies": 1}},
+  {"name": "round-95 F26: rent only, 60,000: April to March, 14,400 in March, due 30 April 2027", "in": {"rent": 60000}, "expect": {"n.tds": 14400, "n.months": 12, "n.last": 11, "n.due_d": 30, "n.due_m": 4, "n.due_y": 2027, "html": "~I will send you the certificate, Form 132"}},
+  {"name": "round-95 F26: moves out 15 Feb 2027: 11 months x 60,000 x 2% = 13,200 in February; 28 Feb + 30 days = 30 March", "in": {"rent": 60000, "mout": "2027-02-15"}, "expect": {"n.tds": 13200, "n.months": 11, "n.last": 10, "n.net": 46800, "n.due_d": 30, "n.due_m": 3, "hint": "~Form 132, by 14 Apr 2027"}},
+  {"name": "round-95 F26: moved in October, out 1 December: 3 months x 80,000 x 2% = 4,800; 31 Dec + 30 = 30 Jan 2027", "in": {"rent": 80000, "start": "6", "mout": "2026-12-01"}, "expect": {"n.tds": 4800, "n.months": 3, "n.last": 8, "n.due_d": 30, "n.due_m": 1, "n.due_y": 2027}},
+  {"name": "round-95 F26: moves out after the year: March 2027 is the last month", "in": {"rent": 60000, "mout": "2027-06-30"}, "expect": {"n.tds": 14400, "n.last": 11}},
+  {"name": "round-95 F26: moves out 31 March 2027: 12 months", "in": {"rent": 60000, "mout": "2027-03-31"}, "expect": {"n.tds": 14400, "n.months": 12}},
+  {"name": "round-95 F26: out before the first month: asks to check the date", "in": {"rent": 60000, "start": "6", "mout": "2026-08-01"}, "expect": {"verdict": "~Check the move-out date", "n.tds": 0}},
+  {"name": "round-95 F26: one month only, moves in and out in January: 60,000 x 2% = 1,200", "in": {"rent": 60000, "start": "9", "mout": "2027-01-20"}, "expect": {"n.tds": 1200, "n.months": 1, "n.last": 9}},
+  {"name": "round-95 F26: no PAN, out in February: 20% of 6,60,000 = 1,32,000, limited to 60,000", "in": {"rent": 60000, "mout": "2027-02-15", "pan": "n"}, "expect": {"n.tds": 60000, "n.capq": 1, "n.net": 0}},
+  {"name": "round-95 F26: rent changes 6 x 45,000 then 55,000, out in January: 2,70,000 + 4 x 55,000 = 4,90,000 x 2% = 9,800", "in": {"pm_1": 6, "pr_1": 45000, "pm_2": 1, "pr_2": 55000, "mout": "2027-01-10"}, "expect": {"n.rent_total": 490000, "n.tds": 9800, "notes": "~stop before the move-out month"}},
+  {"name": "round-95 F26: exactly 50,000 and leaving: no TDS", "in": {"rent": 50000, "mout": "2027-02-15"}, "expect": {"n.tds": 0, "n.applies": 0, "sub": "~Exactly ₹50,000 is not above the limit"}}
+ ]
 }

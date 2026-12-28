@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 508,
+ "count": 509,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1064,6 +1064,34 @@
     "regime": "new"
    },
    "empty": "Enter your lots, how many shares you want to sell and the price."
+  },
+  {
+   "slug": "salary-certificate-correction",
+   "name": "Form 130 or Form 16 wrong? What to ask",
+   "group": "filing",
+   "blurb": "Compare your salary TDS certificate with your payslips. See what only your employer can correct, and get a request to send.",
+   "url": "https://manishpolidas.github.io/taxbachat/salary-certificate-correction/",
+   "keywords": [
+    "form 130 wrong details",
+    "form 16 wrong",
+    "form 16 correction",
+    "form 16 not matching payslip",
+    "wrong pan in form 16",
+    "tds less in form 16",
+    "salary wrong in form 16",
+    "employer correct form 16",
+    "revised form 16",
+    "form 130 correction request",
+    "form 16 galat hai"
+   ],
+   "example": {
+    "cy": "2026",
+    "c_sal": "1200000",
+    "p_sal": "1200000",
+    "c_tds": "60000",
+    "p_tds": "72000"
+   },
+   "empty": "Choose the year, then enter the certificate and payslip figures."
   },
   {
    "slug": "freelancer-rate-calculator",

@@ -74,13 +74,24 @@
   // new regime's tax is already nil, or when the old regime wins with none. Anything already typed there stays in view.
   var DED = ["hra", "rent", "c80", "nps1b", "d80", "d80p", "lta", "home", "e80", "g80", "oth", "pt"], PAY = ["other", "basic", "enps"];
   function filled(a) { return a.some(function (id) { return F[id].value.trim() !== ""; }); }
+  // Round 102 G1: a choice changed from its first answer counts as filled in too, so it is never out of sight.
+  function dedFilled() { return filled(DED) || state.city !== "big" || state.parsen !== "no"; }
   function askDed(r) {
     var d = $("#cded");
-    if (d) d.hidden = !(r.income && r.newTax > 0 && r.be !== 0) && !filled(DED) && !d.contains(document.activeElement);
+    if (d) d.hidden = !(r.income && r.newTax > 0 && r.be !== 0) && !dedFilled() && !d.contains(document.activeElement);
+  }
+  // Round 102 G1: beside the closed deductions, how much the old regime needs. Figures are compute()'s own (r.be,
+  // r.oldClaim), the ones in the hint under the answer. In English on every language version (lang="en-IN" on #cbe).
+  function needLine(r) {
+    var p = $("#cbe");
+    if (!p) return;
+    p.hidden = !(r.income && r.newTax > 0 && r.be);
+    p.textContent = p.hidden ? "" : "The old regime wins only if your deductions pass " + TB.inr(r.be, true) + ", beyond the standard deduction. " +
+      (r.oldClaim ? "Yours come to " + TB.inr(r.oldClaim, true) + "." : "Not close? Skip this part.");
   }
   function openFilled() {
     var d = $("#cded"), p = $("#cpay");
-    if (d) d.open = filled(DED);
+    if (d) d.open = dedFilled();
     if (p) p.open = filled(PAY) || state.emp !== "pvt";
   }
   // ---- end round 96
@@ -113,6 +124,7 @@
     var v = read();
     var r = compute(v);
     askDed(r);
+    needLine(r);
     var diff = Math.abs(r.oldTax - r.newTax);
     var win = r.oldTax < r.newTax ? "old" : r.newTax < r.oldTax ? "new" : "";
     $("#verdict").innerHTML = !r.income ? "Enter your salary to compare."
@@ -235,6 +247,8 @@
           if (r.keep) r.keep = function () {
             Object.keys(r.want).forEach(function (f) { F[f].value = r.want[f].toLocaleString("en-IN"); });
             render();
+            // Round 102 G1: the fold that now holds the figure opens.
+            [["#cded", DED], ["#cpay", PAY]].forEach(function (x) { var d = $(x[0]); if (d && filled(x[1])) d.open = true; });
           };
           return r;
         }

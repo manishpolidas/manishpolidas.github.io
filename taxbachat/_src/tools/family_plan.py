@@ -117,8 +117,21 @@ def _couple(ui):
 # ------------------------------------------------------------------------------------------------ child
 def _child(ui):
     fld, seg, sel, chk = ui.fld, ui.seg, ui.sel, ui.chk
+    # round-96 F29: three quick questions first. "holder" starts blank, and blank leaves every older link and saved visit as
+    # it was. The boxes for the tax sum are under one closed line, which tools.js opens when a link or saved visit fills one.
     form = _w(
-        ui.fs("The parents",
+        '<div class="fc-q">' + ui.fs("Whose income is it?",
+              sel("holder", "Whose name is the money or property in?", [
+                  ("", "Choose"), ("child", "My child, under 18"), ("spouse", "My wife or husband"),
+                  ("adult", "My son or daughter, 18 or older"), ("sonwife", "My son’s wife"),
+                  ("other", "My parent, brother, sister or someone else"), ("huf", "Our Hindu undivided family (HUF)")], pick="")
+              + sel("giver", "Who gave it?", [
+                  ("me", "I did, as a gift"), ("sp", "My wife or husband did, as a gift"),
+                  ("rel", "A grandparent, relative or friend did"), ("own", "No one: it is their own money")], pick="me")
+              + sel("kind", "What does it earn?", [
+                  ("int", "Interest, dividends or profit on a sale"), ("rent", "Rent"),
+                  ("work", "Pay, fees or a prize they earned"), ("ppf", "PPF or Sukanya interest")], pick="int")) + "</div>"
+        + '<div id="fc-more">' + ui.opt("Child under 18: work out the extra tax", ui.fs("The parents",
               fld("p1inc", "Parent 1: income taxed at slab rates", "Taxable income before the child’s income is added", "12,00,000")
               + seg("p1reg", "Parent 1’s regime", [("new", "New"), ("old", "Old")], p="regime")
               + fld("p2inc", "Parent 2: income taxed at slab rates", "Blank if there is one parent", "6,00,000")
@@ -136,7 +149,7 @@ def _child(ui):
                 + fld("c_exempt", "PPF and Sukanya interest", "Shown only: tax-free whoever holds it", "0"))
         + ui.fs("Special cases",
                 chk("disab", "The child has a disability under section 154 (old 80U)", "None of the child’s income is clubbed")
-                + chk("adult", "The child is 18 or older all year", "Their income is theirs and goes in their own return")))
+                + chk("adult", "The child is 18 or older all year", "Their income is theirs and goes in their own return")), "Both parents’ income, and what the child’s money earned") + "</div>")
     return dict(
         slug="child-income-clubbing-calculator",
         group="family",
@@ -145,13 +158,21 @@ def _child(ui):
         blurb="Whose return a minor child’s interest and gains go in, the ₹1,500 per child, and the extra tax it costs.",
         keywords=["minor child", "clubbing", "64(1A)", "section 99", "child interest", "1500", "fd in child name"],
         h1="Child income clubbing calculator",
-        lede="Income from a bank deposit or shares in a minor child’s name is added to a parent’s income. Enter the child’s income and the parents’ incomes "
-             "to see whose return it belongs in, what is exempt and how much more tax it costs.",
-        form=form, script="t/fam-child.js", css=CSS,
+        lede="Money in your child’s or wife’s name can still be taxed as yours. Say whose name it is in, who gave it and what it earns, "
+             "and see who pays the tax. For a child under 18 you can also work out how much.",
+        form=form, script="t/fam-child.js",
+        css=CSS + ".fc-q .fld{grid-template-columns:minmax(0,1fr)}",
         example={"p1inc": "1200000", "p1reg": "old", "p2inc": "600000", "p2reg": "old", "kids": "1", "c_int": "30000", "c_stcg": "10000", "c_exempt": "50000"},
+        # ---- BEGIN round-96 F29
+        next=[("whose-income-is-it-clubbing-checker", "Gave it to your wife, husband, son’s wife or HUF? Work out the tax"),
+              ("minor-disabled-or-talent-income-checker", "Child who earns, has a disability or owns a house", "en"),
+              ("daughter-in-law-and-reinvested-gift-checker", "Gift put into a business", "en"),
+              ("spouse-salary-from-family-business-checker", "Your business pays your spouse", "en"),
+              ("gift-tax-calculator", "Is the gift itself taxed?")],
+        # ---- END round-96 F29
         who=["parent"],
         related=["minor-child-income-1500", "gifts-to-adult-children", "sukanya-samriddhi", "ppf", "own-disability-80u", "avoid-clubbing-with-your-spouse"],
-        empty="Enter the child’s income to see whose return it goes in.",
+        empty="Choose whose name the money is in to see who pays the tax.",
         assume="It assumes the parents are married and living together unless you pick a parent, that the child is a resident, and that the income is spread evenly across the children.",
         sections=[
             ("How it works", ui.steps([
@@ -159,6 +180,15 @@ def _child(ui):
                 ("Take off ₹1,500 for each child", "Old regime only. It is Schedule III item 17 of the Income-tax Act, 2025 (old section 10(32)), and the new regime does not allow it."),
                 ("Add the rest to one parent", "If the parents are married and together, the one whose own income is higher. If not, the parent who maintains the child. Once chosen, the same parent is used in later years unless the Assessing Officer agrees to change."),
                 ("Tax it at that parent’s rates", "Interest and dividends at slab rates; gains on shares at their special rates. The extra tax is the parent’s tax with it less without.")])),
+            ("Who pays, in short", ui.table(["In whose name", "Who pays tax on what it earns"], [
+                ["Child under 18", "The parent with the higher income, whoever gave the money"],
+                ["Wife or husband, by gift from you", "You"],
+                ["Son’s wife, by gift from you", "You"],
+                ["Your HUF, by gift from you", "You"],
+                ["Child of 18 or older, parent, brother, sister", "They do"],
+                ["Anyone’s own pay, or their own savings if 18 or older", "They do"],
+            ]) + "<p>Example: you put ₹1,00,000 in a fixed deposit in your wife’s name and it earns ₹7,000. You add the ₹7,000 to your own income. The "
+                 "₹1,00,000 itself is not taxed.</p>"),
             ("Rules to know", ui.bullets([
                 "<b>The law:</b> section 99(1)(c) of the Income-tax Act, 2025 (old section 64(1A)). “Minor” means under 18.",
                 "<b>Exempt anyway:</b> interest on PPF and Sukanya Samriddhi is tax-free, so it is not clubbed in any amount.",

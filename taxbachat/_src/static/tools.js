@@ -607,7 +607,7 @@
     // A fold that holds a figure opens, on arrival and when another tab's figures come in, so none is counted out of sight.
     function openFilled() {
       form.querySelectorAll("details").forEach(function (d) {
-        if (d.querySelector("input,select,textarea") && fields(d).some(function (f) { var x = raw(f); return x !== def(f); })) d.open = true;
+        if (d.querySelector("input,select,textarea,.seg") && fields(d).some(function (f) { var x = raw(f); return x !== def(f); })) d.open = true;
       });
     }
     openFilled();

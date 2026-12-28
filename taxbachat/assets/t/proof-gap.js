@@ -21,7 +21,7 @@
   }
 
   function calc(v) {
-    if (!v._given.salary) return { empty: true, emptySub: "Enter your gross salary and what you declared to see the gap." };
+    if (!v._given.salary) return { empty: true, emptySub: "Enter your gross salary to see the answer. Leave “You can prove” blank where you have nothing yet." };
     var year = TB.year(), y1 = parseInt(year, 10) + 1, end = y1 + "-03-31", today = v._today || TB.todayIST();
     var left = v._given.months ? v.months : monthsLeft(today);
     if (today > end && !v._given.months) left = 0;
@@ -124,5 +124,37 @@
   }
 
   TB.calc["proof-gap-rescue"] = calc;
-  TB.tool({ calc: calc });
+  // ---- BEGIN round-98 G4: only the boxes of the ticked items; G6: figures for the other two January pages. No sums here.
+  var J = TB.jan;
+  J.carry(function (slug, v, r) {
+    var g = v._given, o = {}, n = r.n || {};
+    if (slug === "march-tax-saver") {   // what is proven is what is already invested; HRA and leave travel are other deductions
+      if (g.salary) o.sal = v.salary;
+      if (g.age) o.age = v.age;
+      if (g.epf) o.epf = v.epf;
+      o.regime = v.regime; o.psen = v.srp;
+      o.c80 = v.p_c80 || ""; o.nps = v.p_nps || ""; o.d80s = v.p_d80 || ""; o.d80p = v.p_d80p || ""; o.home = v.p_home || "";
+      o.other = (v.p_hra || 0) + (v.p_lta || 0) || "";
+    } else {   // the year's tax if the gap stays, as worked out here
+      if (n.tP != null) o.tax = n.tP;
+      if (g.tds) o.tds = v.tds;
+      if (g.months) o.months = v.months;
+    }
+    return o;
+  });
+  TB.tool({
+    calc: calc,
+    init: function () {   // figures from a link or an earlier visit: tick what they belong to
+      ITEMS.forEach(function (it) {
+        var q = document.getElementById("q_" + it[0]);
+        if (J.holds(q.form.querySelector('.pg-i[data-if="' + it[0] + '"]'))) q.checked = true;
+      });
+    },
+    render: function (r, v) {
+      var on = v.regime === "new" ? [] : ["old"].concat(ITEMS.map(function (it) { return it[0]; }).filter(function (k) { return v["q_" + k]; }));
+      if (on.length > 1) on.push("any");
+      J.show(on); J.keep(r, v);
+    }
+  });
+  // ---- END round-98
 })();

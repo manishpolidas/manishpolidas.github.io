@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 498,
+ "count": 502,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -615,6 +615,32 @@
     "ais": "BLRS12345A  Sample Technologies Pvt Ltd  192  1800000  205170\nDELS12345C  Sample Bank Ltd  194A  42000  4200\nMUMS12345B  Sample Mutual Fund  194  8000  0\nSample Landlord Housing Co  194I  96000  9600"
    },
    "empty": "Add at least one line to the first list and one to Form 26AS or the AIS."
+  },
+  {
+   "slug": "tax-year-of-this-money",
+   "name": "Which tax year does this money belong to?",
+   "group": "filing",
+   "blurb": "Money due in March but paid in April? Pick what it is and the dates. See which tax year it goes in, and where in your return.",
+   "url": "https://manishpolidas.github.io/taxbachat/tax-year-of-this-money/",
+   "keywords": [
+    "march salary paid in april which year",
+    "salary due or paid basis",
+    "bonus paid next year tax year",
+    "arrears which financial year",
+    "rent received in april for march",
+    "fd interest which year",
+    "dividend which year taxable",
+    "property sale date tax year",
+    "income of last year received this year",
+    "march ki salary april mein"
+   ],
+   "example": {
+    "kind": "sal",
+    "due": "2026-03-31",
+    "paid": "2026-04-05",
+    "amt": "50000"
+   },
+   "empty": "Choose what the money is and enter its dates."
   },
   {
    "slug": "ais-matcher",
@@ -3703,7 +3729,7 @@
     "months": "3",
     "net": "110000"
    },
-   "empty": "Enter your gross salary and what you declared to see the gap."
+   "empty": "Pick what you declared, then enter the amounts and your salary to see the gap."
   },
   {
    "slug": "salary-tds-other-credits-form-122",
@@ -4190,6 +4216,33 @@
     "turn1": "1800000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "child-turns-18-checklist",
+   "name": "Child turning 18: what to do, and when",
+   "group": "family",
+   "blurb": "Your child turns 18. See from which day their income stops being yours, and a dated list for the bank, demat, funds, PPF and Sukanya.",
+   "url": "https://manishpolidas.github.io/taxbachat/child-turns-18-checklist/",
+   "keywords": [
+    "child turned 18 what to do",
+    "minor to major bank account",
+    "minor to major demat",
+    "minor to major mutual fund",
+    "clubbing when child turns 18",
+    "ppf minor turns 18",
+    "sukanya account after 18",
+    "pan card minor to major",
+    "child 18 years income tax",
+    "bachcha 18 saal ka hua"
+   ],
+   "example": {
+    "b18": "2027-01-15",
+    "bank": "true",
+    "inc": "true",
+    "inv": "true",
+    "ppf": "true"
+   },
+   "empty": "Enter the day your child turns 18."
   },
   {
    "slug": "co-owned-property-sale-splitter",
@@ -13022,6 +13075,34 @@
    "empty": "Choose whether you filed your 2026-27 return."
   },
   {
+   "slug": "senior-doorstep-banking",
+   "name": "Bank services at home for seniors",
+   "group": "money",
+   "blurb": "Parent can’t go to the bank? See if RBI’s rule on home visits covers them, what to ask the bank, and a letter to copy.",
+   "url": "https://manishpolidas.github.io/taxbachat/senior-doorstep-banking/",
+   "keywords": [
+    "doorstep banking",
+    "bank services at home for senior citizen",
+    "doorstep banking for senior citizens",
+    "bank home visit for old people",
+    "life certificate at home",
+    "cash delivery at home bank",
+    "bank refused doorstep banking",
+    "doorstep banking charges",
+    "bedridden bank account",
+    "ghar par bank seva"
+   ],
+   "example": {
+    "age": "over",
+    "ill": "none",
+    "bank": "com",
+    "st": "new",
+    "cout": "true",
+    "life": "true"
+   },
+   "empty": "Choose the person’s age."
+  },
+  {
    "slug": "loan-penal-charge-checker",
    "name": "Late EMI penalty checker",
    "group": "money",
@@ -15014,6 +15095,32 @@
     "oth": "true"
    },
    "empty": "Choose your regime and tick your income to see your dated actions."
+  },
+  {
+   "slug": "paid-by-31-march-checker",
+   "name": "Does my payment count by 31 March?",
+   "group": "tax",
+   "blurb": "Paying close to 31 March by cheque, card, UPI or a fund order? See which day matters, what is not certain, and what proof to keep.",
+   "url": "https://manishpolidas.github.io/taxbachat/paid-by-31-march-checker/",
+   "keywords": [
+    "ppf cheque 31 march counts",
+    "ppf deposit last date cheque clearing",
+    "elss units allotted in april",
+    "nps contribution 31 march",
+    "80c payment date 31 march",
+    "insurance premium paid 31 march",
+    "upi payment 31 march tax",
+    "sip 31 march 80c",
+    "credit card premium 31 march",
+    "tax challan cheque date"
+   ],
+   "example": {
+    "what": "ppf",
+    "how": "chq",
+    "pd": "2027-03-31",
+    "got": "2027-04-02"
+   },
+   "empty": "Choose what you are paying into and enter the date you pay."
   },
   {
    "slug": "pf-early-withdrawal-recompute",

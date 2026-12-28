@@ -1,3 +1,12 @@
 {
- "_about": "Known gaps found by tests/share_all.js. Key: slug|field|check (Hindi pages are hi/<slug>), '*' matches any part. A key listed here prints SKIP and doesn't fail the run; when it no longer matches, the test prints FIXED? and the entry should go."
+ "_about": "Known gaps found by tests/share_all.js. Key: slug|field|check (Hindi pages are hi/<slug>), '*' matches any part. A key listed here prints SKIP and doesn't fail the run; when it no longer matches, the test prints FIXED? and the entry should go.",
+ "document-redactor|*|disabled": "nothing to link until a file is added",
+ "proof-file-shrinker|*|disabled": "nothing to link until a file is added",
+ "my-saved-data|*|disabled": "nothing to link until this browser has saved something",
+ "nri-share-gain-currency-calculator|b1|lost": "83.0 comes back as 83: the same number",
+ "nri-share-gain-currency-calculator|b2|lost": "83.0 comes back as 83: the same number",
+ "nri-share-gain-currency-calculator|s1|lost": "83.0 comes back as 83: the same number",
+ "nri-share-gain-currency-calculator|s2|lost": "83.0 comes back as 83: the same number",
+ "proof-gap-rescue|q_c80|lost": "an unticked item whose box still holds an amount is ticked again, so a filled box is never hidden; same result",
+ "proof-gap-rescue|q_nps|lost": "an unticked item whose box still holds an amount is ticked again, so a filled box is never hidden; same result"
 }

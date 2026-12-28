@@ -25,7 +25,7 @@
   function lakh(s) { return s >= 1e7 ? "₹" + +(s / 1e7).toFixed(2) + " crore" : "₹" + +(s / 1e5).toFixed(2) + " lakh"; }
   function links(s) {
     document.querySelectorAll("a[data-spg-q]").forEach(function (a) {
-      a.href = a.href.split("?")[0] + "?" + a.getAttribute("data-spg-q") + "=" + s;
+      a.href = a.href.split(/#?\?/)[0] + "#?" + a.getAttribute("data-spg-q") + "=" + s;
     });
     if (cmp) cmp.textContent = "Compare old and new regime at " + lakh(s);
   }

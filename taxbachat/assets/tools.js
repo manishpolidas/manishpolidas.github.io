@@ -538,7 +538,7 @@
       // itself, not to the English page. Read from the page, not location, so a page opened offline or from a copy
       // still links to the site.
       var lp = TB.lang && TB.lang !== "en" ? TB.lang + "/" : "";
-      return TB.site + "/" + lp + slug + "/" + (p.length ? "?" + p.join("&") : "");
+      return TB.site + "/" + lp + slug + "/" + (p.length ? "#?" + p.join("&") : "");
     }
     T.link = link;
     // For the language picker (site.js): this page's inputs as a query ("?a=1&b=2", or "").

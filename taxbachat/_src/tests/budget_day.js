@@ -181,6 +181,45 @@ ok(/funds, 22%/.test(lab) && /13% over ₹1\.5 lakh/.test(lab) && /cess, 5%/.tes
     delete z.page; delete y.page; is(JSON.stringify(z), JSON.stringify(y), H + ": this year's answer moved");
   }
   // ---- END round-103 G23
+  // ---- BEGIN round-107 H20, H24: arrears received from April, and a senior's pension from April (static/t/next-year.js)
+  {
+    // Made-up rates. Arrears: 20,90,000 - 90,000 = 20L; 2L more at 33% = 66,000, x 1.05 = 69,300; in 2026-27, 10L to 12L is nil.
+    // Senior: 18,90,000 + 2,00,000 - 90,000 = 20L: 35,000 + 33% of 10L = 3,65,000; x 1.05 = 3,83,250. Old at 65: 20,90,000 - 60,000
+    // - 80TTB 50,000 (not in the made-up limits) = 19,80,000; 21% of (19,80,000 - 4,00,000) = 3,31,800; x 1.05 = 3,48,390.
+    const W = {
+      "salary-arrears-relief-calculator": { v: { sal: 2090000, regime: "new", age: 35, yr_1: "2026-27", arr_1: 200000, inc_1: 1000000, rg_1: "new" }, base: { yr_1: "2025-26" }, on: { recv: "2027-04-20" }, want: { relief: 66000, saving: 69300 } },
+      "senior-citizen-tax-calculator": { v: { age: 65, pen: 1890000, bint: 200000, res: "res" }, base: {}, on: { nyr: "next" }, want: { nw: 383250, od: 348390, exOld: 400000 } }
+    };
+    for (const H of Object.keys(W)) {
+      const c = W[H];
+      const day = async (iso, js, extra, pre) => {
+        const q = await open((pre || "") + H + "/", js); await q.clock.setFixedTime(new Date(iso + "T12:00:00+05:30"));
+        const v = { ...c.v, ...extra }, r = await calc(q, H, v);
+        r.page = await q.evaluate((v) => {
+          for (const k in v) {
+            const e = document.getElementById(k);
+            if (e) { e.value = v[k]; e.dispatchEvent(new Event("input", { bubbles: true })); }
+            else { const b = document.querySelector('.seg[data-seg="' + k + '"] button[data-v="' + v[k] + '"]'); if (b) b.click(); }
+          }
+          return { h: document.querySelector("#tout h2").textContent, n: (document.getElementById("ny27") || {}).textContent || "" };
+        }, v);
+        ok(!q.errs.length, H + ": " + q.errs.join("; ")); await q.close(); return r;
+      };
+      const text = (r) => r.verdict.replace(/<[^>]+>/g, "");
+      if (!LIVE) {
+        const a = await day("2027-01-31", null, c.on), b = await day("2027-02-01", null, c.on);
+        ok(/not settled until the Budget/.test(a.page.n) && /2027-28 \(estimate\)/.test(a.page.h) && /worked at 2026-27 rates/.test(text(a)), H + " on 31 January: " + a.page.n + a.page.h);
+        ok(/does not have those rates yet/.test(b.page.n), H + " on 1 February: " + b.page.n); is(JSON.stringify(b.n), JSON.stringify(a.n), H + ": figures must not move on 1 February");
+      }
+      const p = await day("2027-02-02", on, c.on), e = await day("2027-04-02", enacted, c.on), hi = await day("2027-02-02", on, c.on, "hi/");
+      const z = await day("2027-02-02", on, c.base), y = await day("2027-02-02", null, c.base);
+      for (const k in c.want) { is(p.n[k], c.want[k], H + " " + k + " on made-up rates"); is(hi.n[k], c.want[k], H + " Hindi " + k); is(e.n[k], c.want[k], H + " " + k + " once enacted"); }
+      ok(/not law yet/.test(p.page.n) && /proposed 2027-28 rates, not law/.test(text(p)), H + " proposed wording: " + p.page.n);
+      ok(!/proposed|not law|estimate/i.test(e.page.n + e.page.h + JSON.stringify(e)) && /2027-28/.test(e.page.h), H + " enacted wording: " + e.page.n + e.page.h + text(e));
+      ok(/2026-27/.test(z.page.h) && !z.page.n, H + ": this year's heading: " + z.page.h + z.page.n); delete z.page; delete y.page; is(JSON.stringify(z), JSON.stringify(y), H + ": this year's answer moved");
+    }
+  }
+  // ---- END round-107 H20, H24
   await br.close(); srv.close();
   console.log("budget_day.js: " + pass + " checks passed, " + fail + " failed (BUDGET block " + (LIVE ? "filled: " + A.NEXT.label : "empty") + ")");
   process.exit(fail ? 1 : 0);

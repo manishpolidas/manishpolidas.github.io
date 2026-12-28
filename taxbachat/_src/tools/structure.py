@@ -142,10 +142,16 @@ FORM122_FAQ = ("Form 122: questions and answers on the Income Tax Department sit
 EPAY = ("e-Pay Tax on the e-filing portal", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/e-pay-tax")
 
 
+# round-107, interest: Income-tax Act, 2025, section 423(1) (Gazette p. 443): "Where the return of income for any tax year is furnished
+# after the due date ... the assessee shall be liable to pay simple interest", with no link to advance tax; sections 424(1) and 425(1)
+# (pp. 445, 447) reach only one "liable to pay advance tax under section 404" (p. 432: "₹10000 or more"; 403(3): not at 60 or older).
 def two_employers(ui):
     fld, seg, chk = ui.fld, ui.seg, ui.chk
     form = (
-        ui.fs("Employer 1, the one you left",
+        # round-107 H28: "yes" hides the box for months still to come (t/struct-two.js). English on every language's page.
+        '<div lang="en-IN">' + ui.fs("The year", seg("over", "Is tax year 2026-27 over?", [("no", "Not yet"), ("yes", "Yes, it is over")],
+                                                      "It ends on 31 March 2027. After that, use the figures on your two Form 130s")) + "</div>"
+        + ui.fs("Employer 1, the one you left",
               fld("sal1", "Salary you were paid", "Gross, for the months you worked there this tax year", "8,00,000")
               + fld("tds1", "TDS it deducted", "From the last payslip or the Form 130 it gave you"))
         + ui.fs("Employer 2, the one you joined",
@@ -201,13 +207,13 @@ def two_employers(ui):
              "<b>Section 234C (now 425)</b>: for each advance-tax instalment you missed, on the part that was due, for three months "
              "(one month for the last instalment). <b>Section 234B (now 424)</b>: if you have paid less than 90% of your tax by "
              "31 March, on the unpaid tax from 1 April until you pay. <b>Section 234A (now 423)</b>: on tax still unpaid after the "
-             "return’s due date. None of it applies when the tax left after TDS is under ₹10,000, or to residents aged 60 or over "
-             "with no business income. The calculator shows what each payment date costs.</p>"),
+             "return’s due date. The first two do not apply when the tax left after TDS is under ₹10,000, or to residents aged 60 or over "
+             "with no business income. The third applies to anyone who files late with tax unpaid. The calculator shows what each payment date costs.</p>"),
             ("A worked example", "<p>You earn ₹8 lakh at each of two employers. Each takes the ₹75,000 standard deduction, finds "
              "income of ₹7.25 lakh, and the rebate makes its tax nil, so no TDS is deducted at all. Together it is ₹16 lakh: "
              "after one ₹75,000 deduction, ₹15.25 lakh. The slabs give ₹20,000 + ₹40,000 + ₹48,750 = ₹1,08,750, and 4% cess "
              "makes ₹1,13,100. TDS was nil, so the shortfall is ₹1,13,100. Paid on 31 July 2027 with nothing paid earlier, it "
-             "attracts ₹5,712 under 234C and ₹4,524 under 234B: about ₹10,236 of interest.</p>"),
+             "attracts ₹5,706 under 234C and ₹4,524 under 234B: about ₹10,230 of interest.</p>"),
             ("Mistakes to avoid", ui.bullets([
                 "<b>Assuming the new employer will sort it out.</b> It deducts on your pay with it only if you give it Form 122. "
                 "Without it, it knows nothing of the old pay.",
@@ -219,6 +225,9 @@ def two_employers(ui):
             ("Questions", ui.faq([
                 ("Was Form 12B replaced?", "Yes. Under the Income-tax Rules, 2026, Form 122 does the work of Forms 12B and 12BAA: "
                  "you give your current employer the pay and TDS from the other employer, and any income or loss from other sources."),
+                # round-107 H28
+                ("The year is over and I have two Form 130s. What now?", "Choose “Yes, it is over” at the top and copy the salary and the TDS from each form. The page then shows the gap to pay "
+                 "as self-assessment tax before you file, or the refund. It is too late for an employer to deduct it."),
                 ("Do I have to give the old salary to the new employer?", "The law lets you choose, and it is not "
                  "compulsory, but without it the new employer deducts too little and you pay the gap with interest."),
                 ("What if the old employer’s TDS was more than the tax?", "Then the extra comes back as a refund when you file."),

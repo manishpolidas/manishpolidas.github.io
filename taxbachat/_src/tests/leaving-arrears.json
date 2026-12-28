@@ -164,6 +164,11 @@
     "n.taxWithout": 192400,
     "n.taxWith": 240500
    }
-  }
+  },
+  {"name": "round-107 H20: a receipt date in 2026-27 (its last day) gives the usual answer, with no estimate label", "in": {"sal": 2000000, "regime": "new", "age": 35, "yr_1": "2025-26", "arr_1": 200000, "inc_1": 1000000, "rg_1": "new", "recv": "2027-03-31"}, "expect": {"n.A": 46250, "n.B": 0, "n.relief": 46250, "n.saving": 48100, "verdict": "Your relief: <em>₹46,250</em>"}},
+  {"name": "round-107 H20: received 1 April 2027 for 2026-27, before the Budget: tax rules of 2026-27, 46,250 as in the example, labelled", "today": "2027-01-10", "in": {"sal": 2000000, "regime": "new", "age": 35, "yr_1": "2026-27", "arr_1": 200000, "inc_1": 1000000, "rg_1": "new", "recv": "2027-04-01"}, "expect": {"n.A": 46250, "n.B": 0, "n.relief": 46250, "n.saving": 48100, "verdict": "~worked at 2026-27 rates"}},
+  {"name": "round-107 H20: received before 1 April 2026: old Form 10E, no answer", "in": {"sal": 2000000, "regime": "new", "age": 35, "yr_1": "2025-26", "arr_1": 200000, "inc_1": 1000000, "rg_1": "new", "recv": "2026-03-31"}, "expect": {"empty": true, "emptySub": "~Form 10E"}},
+  {"name": "round-107 H20: received after 31 March 2028: no answer", "in": {"sal": 2000000, "regime": "new", "age": 35, "yr_1": "2025-26", "arr_1": 200000, "inc_1": 1000000, "rg_1": "new", "recv": "2028-04-01"}, "expect": {"empty": true, "emptySub": "~31 March 2028"}},
+  {"name": "round-107 H20: arrears for 2026-27 received in 2026-27 are the year's own salary", "in": {"sal": 2000000, "regime": "new", "age": 35, "yr_1": "2026-27", "arr_1": 200000, "inc_1": 1000000, "rg_1": "new"}, "expect": {"empty": true, "emptySub": "~Choose an earlier year"}}
  ]
 }

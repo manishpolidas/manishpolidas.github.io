@@ -669,7 +669,7 @@ export function desk(root, tool, o) {
   let state = null, file = null;
   const name = el("span"), s1 = el("div.ed-file", { hidden: true }, name, el("button.btn.ghost.small", { type: "button", onclick: () => { dz.box.hidden = !dz.box.hidden; } }, "Open another file"));
   const host = el("div"), s2 = el("section.step", { hidden: true }, el("h2", {}, "2. " + o.title), host), m = meter(), res = el("div.plate.out", { hidden: true });
-  const go = el("button.btn", { type: "button", onclick: run }, o.action), s3 = el("section.step.run", { hidden: true }, el("h2", {}, "3. Save"), o.note && el("p.note", {}, o.note), el("p.acts", {}, go), m.box);
+  const go = el("button.btn", { type: "button", onclick: run }, o.action), s3 = el("section.sv", { hidden: true }, o.note && el("p.note", {}, o.note), el("div.run", {}, el("p.acts", {}, go), m.box));
   const dz = dropzone({ onfiles: async ([f]) => {
     if (state?.dirty && !(await dialog("Open another file?", el("p", {}, "What you added to this one has not been saved."), [{ label: "Open it", value: () => true }, { label: "Stay here", ghost: true, value: () => null }]))) { dz.box.hidden = true; return; }
     open(f);

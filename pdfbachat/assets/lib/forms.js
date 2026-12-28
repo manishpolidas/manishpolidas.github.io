@@ -142,7 +142,7 @@ const fill = { mount(root, tool) {
     if (calc) host.append(el("p.note", {}, "This form adds up some boxes by itself in Adobe Reader. That does not happen here, so check the totals."));
     if (other) host.append(el("p.small", {}, `${other === 1 ? "One button or signature box is" : other + " buttons or signature boxes are"} left as in the file.`));
     host.append(el("div.ff-g", {}, side, el("div.ed", {}, v.box)));
-    if (!s3.querySelector(".ff-flat")) s3.querySelector(".acts").before(el("label.ckl.ff-flat", {}, flat, el("span", {}, el("b", {}, "Make it final"), ": answers turn into normal page text, with no boxes left to fill")));
+    if (!s3.querySelector(".ff-flat")) s3.querySelector(".run").before(el("label.ckl.ff-flat", {}, flat, el("span", {}, el("b", {}, "Make it final"), ": answers turn into normal page text, with no boxes left to fill")));
     return { list, destroy: v.destroy, get dirty() { return changed; }, clean() { changed = false; } };
   }, async save({ list }, f) {
     const r = await writeForm(f.bytes, list, flat.checked), miss = list.filter((q) => q.req && !full(q.val));

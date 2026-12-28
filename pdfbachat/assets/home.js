@@ -1,0 +1,229 @@
+// The desk: papers you open or drop, tools you pick up. A tool and a paper together open the tool with the files in it.
+import { $, $$, el, L, openJs, render, size, plural, uid } from "./lib/core.js";
+import * as ui from "./lib/ui.js";
+const { handTo, handed, toast } = ui, store = ui.desk; // store is missing for a few minutes after an update, when an older ui.js is still cached
+const base = document.documentElement.dataset.base, desk = $("#desk"), paper = $("#paper"), pick = $("#pick"), say = $("#hand"), fine = matchMedia("(hover:hover) and (pointer:fine)").matches, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+let papers = [], held = null, ghost = null;
+
+/* What each tool can open, by kind of file. Kinds not named here go to any tool in ANY. */
+const EXT = { pdf: "pdf", jpg: "pic", jpeg: "pic", png: "pic", webp: "pic", gif: "pic", bmp: "pic", svg: "pic", heic: "pic", avif: "pic", docx: "word", xlsx: "excel", pptx: "slides", csv: "csv", tsv: "csv", html: "html", htm: "html", md: "md", txt: "txt", epub: "epub", mp3: "sound", m4a: "sound", wav: "sound", ogg: "sound", webm: "sound" };
+const NAME = { pdf: "PDFs", pic: "photos", word: "Word files", excel: "Excel files", slides: "PowerPoint files", csv: "CSV files", html: "HTML files", md: "Markdown files", txt: "text files", epub: "e-books", sound: "recordings", other: "that kind of file" };
+const FITS = { pic: ["image-to-pdf", "merge-pdf", "photo-fitter", "both-sides", "compress-image", "convert-image", "scan-to-pdf", "handwriting-to-pdf", "thumbmark-generator", "organize-pdf", "gst-filing-prep", "upload-pack"], word: ["word-to-pdf", "upload-pack"], excel: ["excel-to-pdf", "upload-pack"], slides: ["powerpoint-to-pdf", "upload-pack"], csv: ["csv-to-pdf"], html: ["html-to-pdf"], md: ["markdown-to-pdf"], txt: ["text-to-pdf", "upload-pack"], epub: ["epub-to-pdf"], sound: ["transcribe-audio"], other: [] };
+const ANY = ["pdf-to-zip", "pdf-fingerprint", "p2p-share"];
+/* Tools that start from nothing, or from something other than a PDF. */
+const NOPDF = /^(image|word|excel|powerpoint|html|markdown|text|csv|epub)-to-pdf$|^(scan-to-pdf|create-pdf|text-to-handwriting|compress-image|convert-image|photo-fitter|thumbmark-generator|transcribe-audio|gst-invoice|pos-billing|resume-builder|whiteboard)$/;
+const kind = (f) => EXT[f.name.split(".").pop().toLowerCase()] || (f.type.startsWith("image/") ? "pic" : f.type.startsWith("audio/") ? "sound" : f.type === "application/pdf" ? "pdf" : "other");
+const takes = (id, k) => ANY.includes(id) || (k === "pdf" ? !NOPDF.test(id) : FITS[k].includes(id));
+const names = () => tools.p ||= fetch(base + "tools.json").then((r) => r.json()); const tools = {};
+
+/* ---------- Papers ---------- */
+// p: {key, f, k: kind, off: not ticked, st: "" | kept | over | full | gone, pic, tips}
+const on = () => papers.filter((p) => !p.off), paperOf = (key, f) => ({ key, f, k: kind(f), off: offs().includes(key), st: "" });
+function put(list, quiet) {
+  const fs = [...list].filter((f) => f.size); if (!fs.length) return;
+  fs.forEach((f, i) => papers.push(paperOf(store?.key(i) || uid(), f))); keep();
+  if (held && !quiet) return use(held);
+  draw(); if (innerWidth < 760) paper.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+}
+const keepSay = el("p.small", { role: "status" }), keepBox = el("div.dk-keep", { hidden: true }, keepSay, el("button.lnk", { type: "button", onclick: () => { papers = []; draw(); $("#open").focus(); toast("The desk is clear."); later(() => store?.clear()); } }, "Clear the desk"));
+$("#fits").after(keepBox);
+function draw() {
+  const n = papers.length; if (n === 1) papers[0].off = false;
+  document.body.classList.toggle("has", !!n); paper.classList.toggle("full", !!n);
+  $("#papers").hidden = keepBox.hidden = !n; $("#open span").textContent = n ? "Add more" : "Open";
+  $("#papers").replaceChildren(...papers.map((p) => {
+    p.pic ||= el("em", {}, (p.f.name.split(".").pop() || "").slice(0, 4).toUpperCase()); if (!p.asked) { p.asked = 1; peeks = peeks.then(() => papers.includes(p) && Promise.race([peek(p), new Promise((r) => setTimeout(r, 15000))])); }
+    const name = el("span", {}, p.f.name, el("small", {}, size(p.f.size))), x = el("button.ib", { type: "button", "aria-label": "Remove " + p.f.name, onclick: () => { const i = papers.indexOf(p); papers.splice(i, 1); draw(); ($$("#papers .ib")[Math.min(i, papers.length - 1)] || $("#open")).focus(); later(() => store?.del(p.key)); } }, "×");
+    if (n < 2) return el("li", {}, p.pic, name, x);
+    return el("li", {}, el("label.dk-use", {}, el("input", { type: "checkbox", checked: !p.off, "aria-label": "Use " + p.f.name, onchange: (e) => { p.off = !e.target.checked; state(); } }), p.pic, name), x);
+  }));
+  state();
+}
+/** Everything that follows from which papers are out and ticked. */
+function state() {
+  const ps = on(); try { sessionStorage["pb-off"] = JSON.stringify(papers.filter((p) => p.off).map((p) => p.key)); } catch {}
+  for (const a of $$(".tools9 a")) a.classList.toggle("no", !!ps.length && !ps.some((p) => takes(a.dataset.t, p.k)));
+  fits(); hint(); said();
+}
+function offs() { try { return JSON.parse(sessionStorage["pb-off"] || "[]"); } catch { return []; } }
+
+/* The desk remembers its papers for an hour, in this browser. One step at a time, so that two quick changes cannot cross. */
+let line = Promise.resolve(), peeks = Promise.resolve();
+const later = (fn) => (line = line.then(fn).then(() => { try { localStorage["pb-desk"] = Date.now() + uid(); } catch {} }, (e) => console.warn(e?.message || e))); // the other tabs hear about it through localStorage
+function keep() {
+  if (!store) return;
+  later(async () => {
+    for (const p of [...papers]) if (papers.includes(p) && !/kept|gone/.test(p.st)) {
+      if (papers.reduce((a, x) => a + (x.st === "kept" ? x.f.size : 0), p.f.size) > store.cap) { p.st = "over"; continue; }
+      try { await store.put(p.key, p.f); p.st = "kept"; } catch { p.st = "full"; }
+    }
+    said();
+  });
+}
+function said() {
+  const by = (s) => papers.filter((p) => p.st === s), who = (l) => (l.length === 1 ? `“${l[0].f.name}”` : plural(l.length, "paper")), t = [], over = by("over"), full = by("full"), gone = by("gone");
+  if (over.length) t.push(`${who(over)} will not be remembered: the desk remembers up to 100 MB.`);
+  if (full.length) t.push(`${who(full)} will not be remembered: this browser has no room for it or does not allow it.`.replace("for it", full.length > 1 ? "for them" : "for it"));
+  if (gone.length) t.push(`${who(gone)} ${gone.length > 1 ? "are" : "is"} no longer remembered: the hour is over.`);
+  if (by("kept").length) t.push(`${t.length ? "The rest are kept" : "Kept"} in this browser for up to an hour, then deleted the next time this site is open.`);
+  if (keepSay.textContent !== t.join(" ")) keepSay.textContent = t.join(" ");
+}
+/** Make the desk match what is remembered: another tab may have added, removed or cleared papers. fresh: also let go of papers past their hour. */
+async function sync(fresh) {
+  if (!store) return;
+  if (fresh && papers.some((p) => store.expired(p.key))) { papers = papers.filter((p) => !store.expired(p.key)); draw(); }
+  const got = await store.all().catch(() => null); if (!got) return;
+  const have = new Set(got.map((x) => x[0])), n = papers.length; let ch = false;
+  papers = papers.filter((p) => { if (p.st !== "kept" || have.has(p.key)) return true; if (store.expired(p.key)) { p.st = "gone"; return true; } return false; }); ch = papers.length !== n;
+  for (const [key, f] of got) if (!papers.some((p) => p.key === key)) { papers.push({ ...paperOf(key, f), st: "kept" }); ch = true; }
+  if (ch) draw(); else said();
+}
+const quiet = (fn) => (line = line.then(fn).catch((e) => console.warn(e)));
+
+/* ---------- What a paper looks like, and what might help ---------- */
+/** Tools that fit the ticked papers: for PDFs only what was seen in the file, for the rest the tools made for them. */
+let fitKey = "";
+async function fits() {
+  const ps = on(), box = $("#fits"), pdf = ps.filter((p) => p.k === "pdf"), tip = [], add = (id, why, of) => of.length && tip.push({ id, why, of });
+  const saw = (t) => ps.filter((p) => p.tips?.includes(t)), pages = (l) => l.some((p) => p.pages > 1);
+  add("unlock-pdf", "Locked", saw("locked")); add("repair-pdf", "Did not open", saw("broken"));
+  const sc = saw("scan"), sw = saw("side"), up = saw("over"), big = pdf.filter((p) => p.f.size >= 5e6), join = ps.filter((p) => /pdf|pic/.test(p.k));
+  add("ocr-pdf", pages(sc) ? "Page 1 looks like a scan" : "Looks like a scan", sc);
+  add("rotate-pdf", sw.length ? "Sideways page" : "Upside-down page", sw.length ? sw.concat(up) : up);
+  if (pdf.length && join.length > 1) add("merge-pdf", plural(join.length, "paper"), join);
+  add("compress-pdf", big.length > 1 ? `${big.length} large files` : `Large file, ${Math.round((big[0]?.f.size || 0) / 1048576) + " MB"}`, big);
+  for (const p of ps) for (const id of FITS[p.k] || []) if (!tip.some((x) => x.id === id)) tip.push({ id });
+  const show = tip.slice(0, 4), key = JSON.stringify(show.map((x) => [x.id, x.why, x.of?.map((p) => p.key)])) + ps.length;
+  if (key === fitKey) return; fitKey = key;
+  if (!show.length) { box.hidden = true; return box.replaceChildren(); }
+  const ts = await names().catch(() => []); if (key !== fitKey) return;
+  box.hidden = false; box.replaceChildren(el("b", {}, show[0].why ? "These may help" : "Made for these"), ...show.map((x) => {
+    const n = ts.find((t) => t.id === x.id)?.name || x.id, a = el("a", { href: base + x.id + "/", "data-t": x.id, "data-n": n }, x.why ? el("span", {}, el("i.dk-why", {}, x.why + ": "), n, x.of.length < ps.length && el("small.dk-of", {}, x.of.length > 1 ? plural(x.of.length, "paper") : x.of[0].f.name)) : n);
+    if (x.of) a.only = x.of; return a;
+  }));
+}
+/** A small picture of the first page, and what can be said about it. Files of 40 MB and more are not opened. */
+async function peek(p) {
+  try {
+    let src;
+    if (p.k === "pic") src = URL.createObjectURL(p.f);
+    else if (p.k === "pdf" && p.f.size < 4e7) {
+      const b = new Uint8Array(await p.f.arrayBuffer()); let d;
+      try { d = await openJs(b); } catch (e) { p.tips = e?.name === "PasswordException" ? ["locked"] : e?.name === "InvalidPDFException" && new TextDecoder("latin1").decode(b.subarray(0, 1024)).includes("%PDF-") ? ["broken"] : []; fits(); return; }
+      try {
+        const pg = await d.getPage(1), v = pg.getViewport({ scale: 1 }); p.pages = d.numPages;
+        src = (await render(pg, { scale: 104 / Math.max(v.width, v.height) })).toDataURL("image/jpeg", 0.8);
+        p.tips = await look(pg, v).catch(() => []); fits();
+      } finally { d.loadingTask.destroy(); }
+    }
+    if (!src) return;
+    const im = el("img", { alt: "", src }); await im.decode(); p.pic.replaceWith(im); p.pic = im;
+  } catch { /* the letters stay */ }
+}
+/** Sideways: nearly all words on the page run up, down or upside down as shown. Scan: no words at all, and pictures of a scan's sharpness fill the page. */
+async function look(pg, v) {
+  const t = await pg.getTextContent(), M = v.transform, way = [0, 0, 0, 0]; let all = 0;
+  for (const i of t.items) {
+    const n = (i.str || "").replace(/\s/g, "").length; if (!n) continue; all += n; if (t.styles[i.fontName]?.vertical) continue;
+    const [a, b] = i.transform, q = Math.atan2(a * M[1] + b * M[3], a * M[0] + b * M[2]) / (Math.PI / 2), r = Math.round(q); if (Math.abs(q - r) < 0.12) way[(r + 4) % 4] += n;
+  }
+  if (all) return all < 30 ? [] : way[1] + way[3] > all * 0.9 ? ["side"] : way[2] > all * 0.9 ? ["over"] : [];
+  const { OPS: O } = await L.js(), ops = await pg.getOperatorList(), mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3]];
+  let m = [1, 0, 0, 1], area = 0, lines = 0; const st = [], pics = new Set([O.paintImageXObject, O.paintInlineImageXObject, O.paintImageMaskXObject]);
+  ops.fnArray.forEach((f, i) => {
+    const a = ops.argsArray[i];
+    if (f === O.save) st.push(m); else if (f === O.restore) m = st.pop() || [1, 0, 0, 1]; else if (f === O.transform) m = mul(m, a);
+    else if (f === O.paintFormXObjectBegin) { st.push(m); if (a?.[0]) m = mul(m, a[0]); } else if (f === O.paintFormXObjectEnd) m = st.pop() || m;
+    else if (f === O.constructPath) lines++;
+    else if (pics.has(f) && Math.max(a[1] || a[0]?.width || 0, a[2] || a[0]?.height || 0) >= 800) area += Math.abs(m[0] * m[3] - m[1] * m[2]);
+  });
+  const [x, y, X, Y] = pg.view; return area > 0.7 * (X - x) * (Y - y) && lines < 20 ? ["scan"] : [];
+}
+
+/* ---------- Tools ---------- */
+const nameOf = (a) => a.dataset.n || a.querySelector("b")?.textContent || a.textContent;
+async function use(a) {
+  const id = a.dataset.t, n = nameOf(a), ps = a.only || on();
+  if (!ps.length) { drop(); draw(); return toast("Tick at least one paper first."); }
+  if (!ps.some((p) => takes(id, p.k))) {
+    drop(); draw(); const k = [...new Set(ps.map((p) => NAME[p.k]))].join(" or ");
+    return toast(NOPDF.test(id) ? `${n} does not start from ${k}.` : `${n} works on PDFs, not on ${k}. Turn them into a PDF first.`);
+  }
+  await line; // let the desk finish remembering
+  try { await handTo(a.href, ps.map((p) => ({ name: p.f.name, blob: p.f }))); } catch { drop(); draw(); toast(`This browser could not pass the papers on. Choose them again in ${n}.`); setTimeout(() => (location.href = a.href), 1800); }
+}
+function hold(a, e) {
+  drop(); held = a; a.setAttribute("aria-pressed", "true"); document.body.classList.add("held");
+  if (fine && !calm && e?.clientX) { ghost = el("div.fly"); const s = a.querySelector(".art").cloneNode(true); s.style.setProperty("--t", a.style.getPropertyValue("--t")); ghost.append(s); document.body.append(ghost); document.body.classList.add("float"); follow(e); }
+  hint();
+}
+function drop() { held?.removeAttribute("aria-pressed"); held = null; ghost?.remove(); ghost = null; document.body.classList.remove("held", "float"); paper.classList.remove("over"); hint(); }
+const follow = (e) => { if (ghost) ghost.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; };
+function hint() {
+  const n = papers.length;
+  $("#pt").textContent = held ? "Now touch this paper" : n ? `${plural(n, "paper")} on the desk` : "Put your papers here";
+  $("#ps").textContent = held ? `${nameOf(held)} is in your hand. Choose the files for it.` : n && !on().length ? "Tick the ones to use." : n && on().length < n ? `${on().length} ticked. Now pick a tool below.` : n ? "Now pick a tool below." : "PDFs, photos, Word, Excel. They stay on this device.";
+  if (held) say.replaceChildren(`${nameOf(held)} is in your hand. Touch the paper to choose files. `, el("a", { href: held.href }, `Or just open ${nameOf(held)}`));
+  else say.textContent = papers.length ? "Pick a tool to use it on your papers." : "";
+}
+// Links work as plain links with Ctrl, middle click or no script. A plain click picks the tool up, or uses it when papers are out.
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[data-t]"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+  if (swallow) { swallow = false; e.preventDefault(); return; }
+  if (papers.length) { e.preventDefault(); use(a); }
+  else if (a.closest(".tools9") && a !== held) { e.preventDefault(); hold(a, e); if (!fine) paper.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && held) { const a = held; drop(); a.focus(); } });
+document.addEventListener("pointermove", (e) => { follow(e); if (drag) move(e); });
+paper.addEventListener("click", (e) => { if (held && !e.target.closest("a,button,input")) pick.click(); });
+$("#open").onclick = () => pick.click();
+pick.onchange = () => { put(pick.files); pick.value = ""; };
+
+/* Dragging a tool with the mouse. On touch screens a drag scrolls the page, so there it is tap and tap. */
+let drag = null, swallow = false;
+for (const a of $$(".tools9 a")) {
+  a.draggable = false;
+  a.addEventListener("pointerdown", (e) => { swallow = false; if (e.pointerType === "mouse" && !e.button) drag = { a, x: e.clientX, y: e.clientY, on: false }; });
+}
+const onPaper = (e) => { const r = paper.getBoundingClientRect(); return e.clientX > r.left - 20 && e.clientX < r.right + 20 && e.clientY > r.top - 20 && e.clientY < r.bottom + 20; };
+function move(e) { if (!drag.on) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return; drag.on = true; hold(drag.a, e); } paper.classList.toggle("over", onPaper(e)); }
+document.addEventListener("pointerup", (e) => {
+  const d = drag; drag = null; if (!d?.on) return;
+  swallow = true; setTimeout(() => (swallow = false), 50); paper.classList.remove("over");
+  if (!onPaper(e)) return drop();
+  papers.length ? use(d.a) : pick.click();
+});
+document.addEventListener("pointercancel", () => { if (drag?.on) drop(); drag = null; });
+
+/* Dropping and pasting papers anywhere */
+document.addEventListener("dragover", (e) => { if ([...e.dataTransfer.types].includes("Files")) { e.preventDefault(); paper.classList.add("over"); } });
+document.addEventListener("dragleave", (e) => { if (!e.relatedTarget) paper.classList.remove("over"); });
+document.addEventListener("drop", (e) => { paper.classList.remove("over"); if (e.dataTransfer.files.length) { e.preventDefault(); put(e.dataTransfer.files); } });
+document.addEventListener("paste", (e) => { if (e.clipboardData.files.length) put(e.clipboardData.files); });
+
+/* A made-up bill, so that anyone can try a tool without a file of their own */
+$("#sample").onclick = async (e) => {
+  e.target.disabled = true;
+  try {
+    const { PDFDocument, StandardFonts, rgb } = await L.lib(), d = await PDFDocument.create(), pg = d.addPage([595.28, 841.89]), f = await d.embedFont(StandardFonts.Helvetica), b = await d.embedFont(StandardFonts.HelveticaBold), ink = rgb(0.05, 0.1, 0.37), t = (s, x, y, z = 12, w = f) => pg.drawText(s, { x, y, size: z, font: w, color: ink });
+    pg.drawRectangle({ x: 0, y: 730, width: 595.28, height: 112, color: rgb(1, 0.42, 0.21) }); pg.drawText("Sample bill", { x: 48, y: 770, size: 34, font: b, color: rgb(1, 1, 1) });
+    t("This is a made-up bill for trying the tools.", 48, 690); t("Bill to: Asha Example, 12 Sample Road, Pune", 48, 670); t("Phone: 90000 00000    PAN: ABCDE1234F", 48, 652);
+    t("Item", 48, 610, 12, b); t("Amount (Rs)", 450, 610, 12, b); pg.drawLine({ start: { x: 48, y: 600 }, end: { x: 547, y: 600 }, thickness: 1.5, color: ink });
+    [["Notebook, 5 pieces", "250.00"], ["Blue pens, pack of 10", "120.00"], ["Desk lamp", "899.00"], ["Stapler", "175.00"]].forEach(([a, c], i) => { t(a, 48, 575 - i * 28); t(c, 450, 575 - i * 28); });
+    pg.drawLine({ start: { x: 48, y: 470 }, end: { x: 547, y: 470 }, thickness: 1.5, color: ink }); t("Total", 48, 446, 15, b); t("1,444.00", 450, 446, 15, b);
+    put([new File([await d.save()], "sample-bill.pdf", { type: "application/pdf" })]);
+  } catch (x) { console.error(x); toast("The sample did not open. Check your connection and try again."); }
+  e.target.disabled = false;
+};
+
+/* Drawers open from links such as #organise */
+const open = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d?.matches?.(".drawers details")) { d.open = true; d.scrollIntoView(); } };
+addEventListener("hashchange", open); open();
+
+/* Papers from last time, then anything a tool put on the desk. Its results are ticked, the papers from before are not. */
+quiet(() => sync(true)); quiet(async () => { const fs = await handed(); if (!fs.length) return; for (const p of papers) p.off = true; put(fs, true); });
+// Back to a page the browser had set aside: the tool in the hand goes back, the papers stay unless their hour is over.
+addEventListener("pageshow", (e) => { if (e.persisted) { drop(); quiet(() => sync(true)); } });
+addEventListener("pb-tidy", () => quiet(() => sync()));
+addEventListener("storage", (e) => { if (e.key === "pb-desk") quiet(() => sync()); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) quiet(() => sync()); });

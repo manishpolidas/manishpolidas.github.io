@@ -60,7 +60,7 @@ def _itax(ui):
               sel("year", "Tax year", years, "1 April to 31 March. Tax year 2026-27 is filed in 2027.", pick="2026-27")
               + fld("age", "Your age on 31 March", "60 and 80 change the old regime", "35", p="age")
               + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res"),
-              '<span lang="en-IN">Open if you are 60 or older, a non-resident, or want another year</span>')
+              "Open if you are 60 or older, a non-resident, or want another year")
         + ui.opt("Allowances, professional tax and employer NPS",
                  fld("hraex", "HRA exemption", f"The tax-free part of your HRA, old regime only. The {hra} works "
                      "it out.")

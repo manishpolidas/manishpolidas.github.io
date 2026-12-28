@@ -201,6 +201,7 @@ E = {
     "Any other income": "कोई और आय",
     "Taxed at your slab rate: gifts over ₹50,000 from non-relatives, interest on a refund and the like": "आपके स्लैब की दर से कर: रिश्तेदारों के अलावा लोगों से ₹50,000 से ऊपर के तोहफ़े, रिफंड पर ब्याज वग़ैरह",
     "Capital gains, crypto and winnings": "पूँजीगत लाभ, क्रिप्टो और जीती हुई रकम",
+    "Open if you are 60 or older, a non-resident, or want another year": "अगर आपकी उम्र 60 या उससे ज़्यादा है, आप अनिवासी हैं, या कोई और साल चाहिए, तो खोलें",
     "Optional. Enter gains after this year’s losses.": "वैकल्पिक। इस साल के घाटे घटाने के बाद का लाभ डालें।",
     "Short-term gains on listed shares and equity funds": "सूचीबद्ध शेयरों और इक्विटी फ़ंड पर अल्पकालिक लाभ",
     "Held 12 months or less: 20%": "12 महीने या कम रखे हुए: 20%",

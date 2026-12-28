@@ -97,7 +97,7 @@ def tools(ui):
                 ("I paid three years of premium before September 2025. Do I get GST back?", "If the bill and the payment were both before 22 September 2025, the old rate stands. The change was not made for earlier premiums."),
                 ("My premium did not fall by the full GST. Is that wrong?", "Not by itself. Insurers can no longer set off the GST on many of their own costs, so the base premium can change. Compare the premium before GST on both bills, and ask why it rose."),
                 (f"The GST on my old life policy bill was less than {old}%. Why?", "On policies that also save or invest, GST was often charged on only part of the premium."),
-                ("Can I get the wrong GST back?", "Ask the insurer first for a corrected bill and your money back. We have not confirmed a time limit for its answer. If it does not help, use its grievance office and then the Insurance Ombudsman."),
+                ("Can I get the wrong GST back?", "Ask the insurer first for a corrected bill and your money back. We have not confirmed a time limit for its answer. If it does not help, write to its grievance office, and ask it in writing whether the Insurance Ombudsman can take up a GST query and by when."),
                 ("My employer’s group cover lets me add my parents. Is that part free?", "Not confirmed. It is usually still part of the group policy. Ask the insurer in writing."),
                 ("Is anything I type sent or saved?", "Nothing is sent. Your entries stay in this browser until you press Start again."),
             ])),

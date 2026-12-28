@@ -95,6 +95,7 @@ def tools(ui):
               ("loan-rate-reset-checker", "Rate changed but the EMI is the same? Check the months left", "en"),  # round-93
               ("digital-loan-app-checker", "Loan from an app? Cancel it in the cooling-off time, or check it", "en"),  # round-93
               ("bank-mis-selling-refund", "Insurance forced on you with a loan? Check for a refund", "en"),  # round-93
+              ("investment-complaint-route", "Broker or mutual fund not replying? Go to SEBI", "en"),  # round-95
               ("torn-note-exchange-checker", "Bank refused a torn note? See the rule", "en")],  # round-91
         assume="Counts leave out the first day and include every day after it, holidays too. RBI’s questions page does not say how a day is counted, so do not wait for the last day.",
         small="Information, not advice. Not connected with the RBI or any bank. The Ombudsman decides what it will take up.",

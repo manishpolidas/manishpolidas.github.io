@@ -69,6 +69,8 @@ def tools(ui):
         empty="Enter the merger date, how units were swapped and at least one lot.",
         out_title="Your new units",
         next=[("mutual-fund-tax-calculator", "Selling the new units? Work out the tax"),
+              ("investor-kyc-on-hold", "KYC on hold? What is blocked and what to fix", "en"),  # round-95
+              ("investment-complaint-route", "Fund not replying? Your next step with SEBI", "en"),  # round-95
               ("convertible-to-shares-cost-calculator", "Debentures or preference shares turned into shares?", "en"),
               ("is-this-transfer-taxable", "Check another kind of transfer", "en")],
         related=["long-term-holding-periods"],

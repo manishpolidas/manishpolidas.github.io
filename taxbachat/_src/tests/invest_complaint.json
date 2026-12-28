@@ -1,0 +1,329 @@
+{
+ "page": "investment-complaint-route/",
+ "fn": "investment-complaint-route",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~date you sent"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Example: 20 Oct 2026 + 1 year less a day; 10 Nov + 21 = 1 Dec, over",
+   "in": {
+    "co": "brk",
+    "st": "none",
+    "wd": "2026-10-20",
+    "cd": "2026-11-10"
+   },
+   "expect": {
+    "n.state": "now",
+    "n.limit": "2027-10-19",
+    "n.due": "2026-12-01",
+    "n.events": 1
+   },
+   "tol": 0
+  },
+  {
+   "name": "SEBI's own example: 31 Jan 2024 gives 30 Jan 2025",
+   "in": {
+    "st": "none",
+    "wd": "2024-01-31",
+    "cd": "2024-03-01"
+   },
+   "expect": {
+    "n.state": "late",
+    "n.limit": "2025-01-30"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Day 21 is today (6 Dec): still wait",
+   "in": {
+    "st": "none",
+    "cd": "2026-12-06"
+   },
+   "expect": {
+    "n.state": "wait",
+    "n.due": "2026-12-27",
+    "notes": "~within one year"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Day 22 is today (5 Dec): file",
+   "in": {
+    "st": "none",
+    "cd": "2026-12-05"
+   },
+   "expect": {
+    "n.state": "now",
+    "n.due": "2026-12-26"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Mutual fund: no charter time, so says so",
+   "in": {
+    "co": "mf",
+    "st": "none",
+    "cd": "2026-12-20"
+   },
+   "expect": {
+    "n.state": "wait",
+    "sub": "~no waiting time"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Year ends before the 21 days do: file now",
+   "in": {
+    "st": "none",
+    "wd": "2026-01-01",
+    "cd": "2026-12-20"
+   },
+   "expect": {
+    "n.state": "now",
+    "n.limit": "2026-12-31",
+    "hint": "~Do not wait"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Year ends today",
+   "in": {
+    "st": "rep",
+    "wd": "2025-12-28",
+    "cd": "2026-01-10",
+    "rd": "2026-02-01"
+   },
+   "expect": {
+    "n.state": "now",
+    "n.limit": "2026-12-27"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Year ended yesterday",
+   "in": {
+    "st": "rep",
+    "wd": "2025-12-27",
+    "cd": "2026-01-10",
+    "rd": "2026-02-01"
+   },
+   "expect": {
+    "n.state": "late",
+    "n.limit": "2026-12-26"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Bad reply on day 3: file at once",
+   "in": {
+    "st": "rep",
+    "cd": "2026-12-20",
+    "rd": "2026-12-23"
+   },
+   "expect": {
+    "n.state": "now",
+    "n.draft": "~23 Dec 2026"
+   },
+   "tol": 0
+  },
+  {
+   "name": "On SCORES, day 21 is today",
+   "in": {
+    "st": "sc",
+    "cd": "2026-12-06"
+   },
+   "expect": {
+    "n.state": "waitsc",
+    "n.due": "2026-12-27"
+   },
+   "tol": 0
+  },
+  {
+   "name": "On SCORES, day 22: first review starts by itself",
+   "in": {
+    "co": "mf",
+    "st": "sc",
+    "cd": "2026-12-05"
+   },
+   "expect": {
+    "n.state": "auto",
+    "sub": "~AMFI"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Answer 12 Dec + 15 = today, last day",
+   "in": {
+    "st": "atr",
+    "rd": "2026-12-12"
+   },
+   "expect": {
+    "n.state": "review",
+    "n.last": "2026-12-27",
+    "sub": "~That is today"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Answer 11 Dec: closed yesterday",
+   "in": {
+    "st": "atr",
+    "rd": "2026-12-11"
+   },
+   "expect": {
+    "n.state": "closed",
+    "n.last": "2026-12-26"
+   },
+   "tol": 0
+  },
+  {
+   "name": "First review asked 17 Dec + 10 = today",
+   "in": {
+    "st": "rev",
+    "cd": "2026-12-17"
+   },
+   "expect": {
+    "n.state": "waitrev",
+    "n.due": "2026-12-27"
+   },
+   "tol": 0
+  },
+  {
+   "name": "First review asked 16 Dec: overdue",
+   "in": {
+    "st": "rev",
+    "cd": "2026-12-16"
+   },
+   "expect": {
+    "n.state": "over"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Second review goes to SEBI",
+   "in": {
+    "st": "atr2",
+    "rd": "2026-12-20"
+   },
+   "expect": {
+    "n.state": "second",
+    "n.last": "2027-01-04",
+    "sub": "~SEBI looks at it"
+   },
+   "tol": 0
+  },
+  {
+   "name": "KRA: first review by SEBI, no ODR",
+   "in": {
+    "co": "kra",
+    "st": "atr",
+    "rd": "2026-12-20"
+   },
+   "expect": {
+    "n.state": "review",
+    "sub": "~SEBI looks at it",
+    "notes": "~does not name KYC"
+   },
+   "tol": 0
+  },
+  {
+   "name": "SEBI closed it: ODR",
+   "in": {
+    "st": "done"
+   },
+   "expect": {
+    "n.state": "odr",
+    "verdict": "~dispute resolution"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Not complained yet",
+   "in": {
+    "st": "not",
+    "wd": "2026-12-01"
+   },
+   "expect": {
+    "n.state": "first",
+    "n.limit": "2027-11-30",
+    "n.draft": "~1 Dec 2026"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Bank goes to RBI",
+   "in": {
+    "co": "bank"
+   },
+   "expect": {
+    "n.state": "out",
+    "verdict": "~RBI"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Unregistered",
+   "in": {
+    "co": "un"
+   },
+   "expect": {
+    "n.state": "out"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Court case",
+   "in": {
+    "bar": "court"
+   },
+   "expect": {
+    "n.state": "barred"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Answer before complaint",
+   "in": {
+    "st": "rep",
+    "cd": "2026-12-20",
+    "rd": "2026-12-10"
+   },
+   "expect": {
+    "empty": true
+   },
+   "tol": 0
+  },
+  {
+   "name": "Future date",
+   "in": {
+    "st": "none",
+    "cd": "2026-12-28"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~future"
+   },
+   "tol": 0
+  },
+  {
+   "name": "29 February: 2024-02-29 + 12 months = 28 Feb 2025, less a day",
+   "in": {
+    "st": "none",
+    "wd": "2024-02-29",
+    "cd": "2024-03-10"
+   },
+   "expect": {
+    "n.limit": "2025-02-27"
+   },
+   "tol": 0
+  }
+ ]
+}

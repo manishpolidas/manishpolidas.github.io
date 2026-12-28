@@ -4468,6 +4468,20 @@ Q("shop-rent-gst", "business", "Do I pay GST on shop rent?",
   alt=["gst on shop rent who pays", "reverse charge on office rent", "landlord not registered gst rent", "dukan ke kiraye par gst", "composition dealer gst on rent"],
   kw="shop office godown commercial rent gst landlord tenant reverse charge rcm", s=["gst"], ck="2026-12-27")
 # ---- END round-94 society-maintenance-gst-checker, shop-rent-gst-checker
+# ---- BEGIN round-95 investment-complaint-route, investor-kyc-on-hold (SEBI circulars read 27 December 2026)
+Q("invest-complaint", "misc", "My broker or mutual fund is not replying. What can I do?",
+  "Write to the company first and keep proof. Then file free on SEBI’s SCORES site, within one year of the problem. The company has 21 days to answer there. Not happy? "
+  "Ask for a review within 15 days. Online dispute resolution is another way.",
+  tl=["investment-complaint-route", "bank-complaint-escalation"],
+  alt=["broker not replying to complaint", "complaint against mutual fund", "sebi scores complaint time limit", "broker ki shikayat kaha kare", "smart odr complaint"],
+  kw="broker mutual fund demat sebi scores odr complaint grievance not replying review", s=["sebi"], ck="2026-12-27")
+Q("invest-kyc-hold", "misc", "My mutual fund KYC is on hold. What is blocked?",
+  "New investments are blocked until it is fixed. If you were investing on or before 31 March 2024, SEBI says you should still be allowed to sell, after the company’s checks. "
+  "Ask which detail failed. Never use a KYC link from a message.",
+  tl=["investor-kyc-on-hold", "pan-aadhaar-link-guide"],
+  alt=["mutual fund kyc on hold", "kyc registered but not validated", "cannot redeem mutual fund kyc", "mutual fund kyc rejected", "sip stopped because of kyc"],
+  kw="mutual fund kyc hold rejected validated registered kra broker demat redeem sip", s=["sebi"], ck="2026-12-27")
+# ---- END round-95 investment-complaint-route, investor-kyc-on-hold
 
 def pages(ui):
     E = ui.E

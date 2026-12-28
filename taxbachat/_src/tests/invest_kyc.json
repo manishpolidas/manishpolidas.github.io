@@ -1,0 +1,220 @@
+{
+ "page": "investor-kyc-on-hold/",
+ "fn": "investor-kyc-on-hold",
+ "today": "2026-12-27",
+ "cases": [
+  {
+   "name": "Nothing chosen",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose the KYC status"
+   },
+   "tol": 0
+  },
+  {
+   "name": "On hold, old investor: selling allowed after checks",
+   "in": {
+    "lnk": "yes",
+    "nam": "yes",
+    "adr": "yes",
+    "mob": "yes",
+    "em": "yes",
+    "ks": "hold",
+    "old": "yes"
+   },
+   "expect": {
+    "n.sell": "check",
+    "n.add": "no",
+    "n.other": "no",
+    "n.draft": "~question 45"
+   },
+   "tol": 0
+  },
+  {
+   "name": "On hold, new investor: all blocked",
+   "in": {
+    "lnk": "yes",
+    "nam": "yes",
+    "adr": "yes",
+    "mob": "yes",
+    "em": "yes",
+    "ks": "hold",
+    "old": "no"
+   },
+   "expect": {
+    "n.sell": "no",
+    "n.add": "no",
+    "verdict": "~blocked"
+   },
+   "tol": 0
+  },
+  {
+   "name": "On hold, not sure when",
+   "in": {
+    "lnk": "yes",
+    "nam": "yes",
+    "adr": "yes",
+    "mob": "yes",
+    "em": "yes",
+    "ks": "hold",
+    "old": "un"
+   },
+   "expect": {
+    "n.sell": "ask"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Rejected, new investor",
+   "in": {
+    "lnk": "yes",
+    "nam": "yes",
+    "adr": "yes",
+    "mob": "yes",
+    "em": "yes",
+    "ks": "rej",
+    "old": "no"
+   },
+   "expect": {
+    "n.sell": "no",
+    "n.draft": "~Rejected"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Registered: go on, new fund wants papers",
+   "in": {
+    "lnk": "no",
+    "nam": "yes",
+    "adr": "yes",
+    "mob": "yes",
+    "em": "yes",
+    "ks": "reg"
+   },
+   "expect": {
+    "n.sell": "yes",
+    "n.add": "yes",
+    "n.other": "papers",
+    "n.what": "PAN not linked to Aadhaar",
+    "notes": "~stopped working"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Validated: all fine, no letter",
+   "in": {
+    "lnk": "yes",
+    "nam": "yes",
+    "adr": "yes",
+    "mob": "yes",
+    "em": "yes",
+    "ks": "val"
+   },
+   "expect": {
+    "n.sell": "yes",
+    "n.other": "yes",
+    "n.draft": ""
+   },
+   "tol": 0
+  },
+  {
+   "name": "No record",
+   "in": {
+    "lnk": "yes",
+    "nam": "yes",
+    "adr": "yes",
+    "mob": "yes",
+    "em": "yes",
+    "ks": "none",
+    "old": "no"
+   },
+   "expect": {
+    "n.sell": "ask",
+    "n.other": "papers"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Not checked: no table",
+   "in": {
+    "lnk": "yes",
+    "nam": "yes",
+    "adr": "yes",
+    "mob": "yes",
+    "em": "yes",
+    "ks": "un"
+   },
+   "expect": {
+    "n.sell": "",
+    "n.draft": ""
+   },
+   "tol": 0
+  },
+  {
+   "name": "Email missing, old investor: optional",
+   "in": {
+    "lnk": "yes",
+    "nam": "yes",
+    "adr": "yes",
+    "mob": "yes",
+    "em": "no",
+    "ks": "hold",
+    "old": "yes"
+   },
+   "expect": {
+    "n.what": "",
+    "notes": "~optional"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Email missing, new investor: fix it",
+   "in": {
+    "lnk": "yes",
+    "nam": "yes",
+    "adr": "yes",
+    "mob": "yes",
+    "em": "no",
+    "ks": "hold",
+    "old": "no"
+   },
+   "expect": {
+    "n.what": "email not checked"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Everything wrong",
+   "in": {
+    "ks": "hold",
+    "old": "no",
+    "lnk": "no",
+    "nam": "no",
+    "adr": "no",
+    "mob": "no",
+    "em": "no"
+   },
+   "expect": {
+    "n.fixes": 5
+   },
+   "tol": 0
+  },
+  {
+   "name": "Outside India",
+   "in": {
+    "lnk": "yes",
+    "nam": "yes",
+    "adr": "yes",
+    "mob": "yes",
+    "em": "yes",
+    "ks": "reg",
+    "nri": "out"
+   },
+   "expect": {
+    "notes": "~4 November 2026"
+   },
+   "tol": 0
+  }
+ ]
+}

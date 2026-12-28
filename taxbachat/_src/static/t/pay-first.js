@@ -66,7 +66,7 @@
       if (s.err) return { empty: true, emptySub: s.err };
       // round-103: nx is a job that starts from April 2027; Y1 is the calendar year its tax year ends in.
       var mi = +v.month || 0, nx = mi >= 12 && mi < 24, Y1 = nx ? 2028 : 2027, w = nx ? EN : function (x) { return x; }, est = nx ? rates() : null;
-      var due = "31 July " + Y1, late = nx ? later(LATE) : LATE, past = gone(Y1 + "-07-31");
+      var due = "31 July " + Y1, late = nx ? later(LATE) + " (going by the 2026-27 rules; check them again before you file)" : LATE, past = gone(Y1 + "-07-31");
       var m0 = nx ? mi - 12 : mi, months = 12 - m0, f = months / 12;
       var rg = v.regime === "old" ? "old" : "new", nm = rg === "new" ? "new regime" : "old regime";
       var earned = Math.round(s.gross * f), join = v.join || 0, other = v.other || 0;

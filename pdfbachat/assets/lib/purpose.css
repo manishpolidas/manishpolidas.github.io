@@ -1,0 +1,4 @@
+/* Who the copy is for: fields left and preview right, or the preview straight after the fields on a phone */
+.pl-in>.pv{background:none;padding:0;border:0}.pl-in>.pv>*{background-color:transparent}.pl-in>.pv .small{color:var(--muted);background:none}.pl-in>.pv>h2{font-size:18px;padding:16px 0 4px;border:0}.pl-in .plus{border-bottom:1px solid var(--hair);padding:4px 0}.pl-in .pv-pg canvas{max-height:52vh}
+@media(min-width:900px){.pl-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);grid-template-rows:auto 1fr;gap:0 32px}.pl-two>.pv{grid-column:2;grid-row:1/3}.pl-two>.plus{grid-column:1;grid-row:2;border:0}.pl-two .pv-pg canvas{max-height:60vh}}
+@media(pointer:coarse){.pl-in input[type=range],.pl-in input[type=color]{min-height:44px}}

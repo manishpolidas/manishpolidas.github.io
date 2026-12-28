@@ -1,6 +1,7 @@
 // Tools that move, stamp and describe pages.
-import { L, $, el, UserError, pages, rangeName, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, visual, visualSize, drawLine, measure, stdFont, encodable, embedPic, blocks, rgbOf, intake, out, tick } from "./core.js";
-import { runner, dropzone, fields, meter, results, toast, dialog, askPassword, field } from "./ui.js";
+import { L, $, el, UserError, pages, rangeName, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, visual, visualSize, drawLine, measure, stdFont, encodable, embedPic, blocks, rgbOf, intake, out, tick, loadImage, canvasOf } from "./core.js";
+import { runner, dropzone, fields, meter, results, toast, dialog, askPassword, field, errorText } from "./ui.js";
+import { partsOf, lineOf, inkOf, today, pageLine, writePicture } from "./purpose.js";
 
 export const MM = 72 / 25.4;
 export const SIZES = { A4: [595.28, 841.89], Letter: [612, 792], A3: [841.89, 1190.55], A5: [419.53, 595.28], Legal: [612, 1008] };
@@ -313,7 +314,8 @@ function marginsOf(c) {
 }
 
 /* ---------- Live preview on top of the standard page ---------- */
-/** def.paint(doc, ctx) stamps a document; ctx: {opts, file, total, index(i), files}. */
+/** def.paint(doc, ctx) stamps a document; ctx: {opts, file, total, index(i), files}.
+    Optional: picture(file, opts) -> canvas for a tool that takes pictures too, all(ctx) to run over all files at once, say(opts, files) a line under the preview, dress(root, preview) and onopen(files) to arrange the page. */
 function live(def) {
   const run = def.run || (async ({ file, opts, progress }) => {
     const doc = await openLib(file.bytes); progress(0.3, "Writing on the pages");
@@ -328,18 +330,21 @@ function live(def) {
       const step = (d) => { k = Math.min(files[0].pages - 1, Math.max(0, k + d)); draw(); };
       const prev = el("button.ib", { type: "button", "aria-label": "Previous page", onclick: () => step(-1) }, "‹"), next = el("button.ib", { type: "button", "aria-label": "Next page", onclick: () => step(1) }, "›");
       const sec = el("section.step.pv", { hidden: true }, el("h2", {}, "Preview"), el("div.tools", {}, prev, at, next), el("div.pv-pg", {}, cv), msg);
-      const api = runner(root, { ...def, each: def.each ?? true, run, onfiles(fs, f) { const ch = fs[0] !== files[0]; files = [...fs]; F = f; if (ch) k = 0; sec.hidden = !fs[0]?.pdf; if (fs[0]?.pdf) draw(); } }, tool);
-      $(".step.run", root).before(sec);
+      const shows = (x) => !!(x?.pdf || (x && def.picture));
+      const api = runner(root, { ...def, each: !def.all && (def.each ?? true), run: def.all || run, onfiles(fs, f) { const ch = fs[0] !== files[0]; files = [...fs]; F = f; if (ch) k = 0; sec.hidden = !shows(fs[0]); if (shows(fs[0])) draw(); def.onopen?.(files); } }, tool);
+      $(".step.run", root).before(sec); def.dress?.(root, sec);
       async function draw() {
         const me = ++turn, file = files[0]; if (!file) return;
-        at.textContent = `Page ${k + 1} of ${file.pages}`; prev.disabled = !k; next.disabled = k >= file.pages - 1;
+        at.textContent = file.pdf ? `Page ${k + 1} of ${file.pages}` : file.name; prev.disabled = !k; next.disabled = k >= file.pages - 1; prev.hidden = next.hidden = !file.pdf;
+        const show = (c) => { cv.width = c.width; cv.height = c.height; cv.getContext("2d").drawImage(c, 0, 0); msg.textContent = def.say?.(F.val, files) || ""; };
         try {
+          if (!file.pdf) { const c = await def.picture(file, { ...F.val }, true); if (me === turn) show(canvasOf(c, c.width * Math.min(1, 1000 / c.width), c.height * Math.min(1, 1000 / c.width))); return; }
           if (!opened.has(file)) opened.set(file, openLib(file.bytes));
           const one = await part(await opened.get(file), [k], { marks: false });
           await def.paint(one, { opts: { ...F.val }, file, files, total: file.pages, index: () => k, preview: true });
           const d = await openJs(await savePdf(one)); if (me !== turn) return d.loadingTask.destroy();
           const c = await render(await d.getPage(1), { width: 560 }); await d.loadingTask.destroy();
-          if (me === turn) { cv.width = c.width; cv.height = c.height; cv.getContext("2d").drawImage(c, 0, 0); msg.textContent = ""; }
+          if (me === turn) show(c);
         } catch (e) { if (me === turn) msg.textContent = e instanceof UserError ? e.message : "No preview for this page."; if (!(e instanceof UserError)) console.warn(e); }
       }
       const later = (e) => { if (!files.length || e.target.closest(".drop")) return; clearTimeout(timer); timer = setTimeout(draw, 350); };
@@ -687,35 +692,93 @@ const removeBlank = {
 };
 
 /* ---------- Stamps ---------- */
-const watermark = live({
-  action: "Add watermark", tag: "watermark",
+const who = (o) => o.kind === "who", WHO = "Type who the copy is for.", HONEST = "This makes the copy awkward to use elsewhere. It cannot prevent misuse. Your original is unchanged.";
+/** The purpose line painted into the pages. Comments and filled boxes become part of the page first, so that nothing lies over the line. */
+async function purposeLine(doc, { opts: o, total, index, preview }) {
+  if (!o.who?.trim()) { if (preview) return ""; throw new UserError(WHO); }
+  const st = await stamper(doc), ps = doc.getPages(), on = new Set(range(o.wpages, total)), parts = partsOf({ ...o, day: o.day || today() }), ink = inkOf(o.wcol || "#14143C", o.wop ?? 60), made = new Map(); let flat = 0, over = 0;
+  for (const [i, p] of ps.entries()) {
+    if (!on.has(index(i))) continue;
+    const a = flattenAnnots(doc, p, { links: true }); flat += a.done; over += a.left; const { w, h } = visualSize(p), key = `who ${w.toFixed(1)} ${h.toFixed(1)}`;
+    if (!made.has(key)) { const l = pageLine(w, h, parts, ink), im = await doc.embedPng(await toBytes(l.canvas)); made.set(key, { at: l.at, f: await st.make(key, im.width, im.height, (pg) => pg.drawImage(im, { x: 0, y: 0, width: im.width, height: im.height })) }); }
+    const l = made.get(key); await onPage(p, () => { for (const m of l.at) put(p, l.f, m, { name: "Wm" }); });
+  }
+  if (flat) pruneFields(doc);
+  return [on.size < total && `Written on ${on.size} of ${plural(total, "page")}. The other pages have no line.`, flat && "Filled boxes and comments are now part of the page.", over && `${plural(over, "comment")} could not be made part of the page and may lie over the line. Check the copy.`].filter(Boolean).join(" ");
+}
+/** A picture with the watermark in its pixels. Very large ones come down to what every browser can draw. */
+async function markPicture(x, o, preview) {
+  const im = await loadImage(x.file || new Blob([x.bytes], { type: x.type })), W = im.naturalWidth, H = im.naturalHeight; if (!W || !H) throw new UserError(`“${x.name}” has no size, so it cannot be used here.`);
+  const k = Math.min(1, Math.sqrt(16e6 / (W * H))), c = canvasOf(im, W * k, H * k, x.bytes[0] === 0x89 ? null : "#fff"); URL.revokeObjectURL(im.src); c.cut = k < 1 && `Made smaller, from ${W} × ${H} to ${c.width} × ${c.height} pixels.`;
+  if (who(o)) { if (o.who?.trim()) writePicture(c, partsOf({ ...o, day: o.day || today() }), inkOf(o.wcol || "#14143C", o.wop ?? 60), Math.min(W, H)); else if (!preview) throw new UserError(WHO); return c; }
+  // The other two kinds are drawn on an empty page of the same shape, which then goes over the picture.
+  const P = await L.lib(), doc = await P.PDFDocument.create(), z = 595 / Math.min(W, H); doc.addPage([W * z, H * z]); await stampAll(doc, { opts: { ...o, layer: "over", pages: "" }, total: 1, index: (i) => i });
+  const js = await openJs(await savePdf(doc)), r = await render(await js.getPage(1), { width: c.width, bg: "rgba(0,0,0,0)" }); await js.loadingTask.destroy(); c.getContext("2d").drawImage(r, 0, 0, c.width, c.height); return c;
+}
+/** One file in, one out: a PDF stays a PDF, a picture stays a picture. */
+async function markFile({ file: x, opts: o, progress }) {
+  progress?.(0.3, x.pdf ? "Writing on the pages" : "Writing on the picture"); const tag = who(o) ? "copy" : "watermark";
+  if (x.pdf) { const doc = await openLib(x.bytes), n = doc.getPageCount(), note = await (who(o) ? purposeLine : stampAll)(doc, { opts: o, total: n, index: (i) => i }); return { outs: [await pdfOut(`${stem(x.name)}-${tag}.pdf`, doc)], note: note || "" }; }
+  const c = await markPicture(x, o), png = x.bytes[0] === 0x89; return { outs: [out(`${stem(x.name)}-${tag}.${png ? "png" : "jpg"}`, await toBytes(c, png ? "image/png" : "image/jpeg", 0.92))], note: c.cut || "" };
+}
+/** kind: what is chosen at the start. day: the date shown at the start; empty (in a saved workflow) means the day it runs. */
+const watermarkTool = (kind = "text", day = "") => { let running = false, sync; return live({
+  action: "Add watermark", tag: "watermark", accept: ".pdf,image/*,.heic,.heif",
   opts: [
-    { id: "kind", label: "Watermark", type: "select", options: [["text", "Text"], ["image", "Picture"]] },
+    { id: "kind", label: "Watermark", type: "select", def: kind, options: [["text", "Text"], ["image", "Picture"], ["who", "Who the copy is for"]] },
+    { id: "who", label: "Who is the copy for?", type: "text", placeholder: "Name of the bank, office or person", show: who }, { id: "why", label: "What is it for?", type: "text", placeholder: "Opening an account", show: who }, { id: "day", label: "Date", type: "date", def: day, hint: "Empty means today.", show: who },
     { id: "text", label: "Text", type: "text", def: "CONFIDENTIAL", hint: "Any language works.", show: (o) => o.kind === "text" },
     { id: "img", label: "Picture", type: "file", accept: "image/*", hint: "A PNG with a clear background looks best.", show: (o) => o.kind === "image" },
-    { id: "layout", label: "Layout", type: "select", options: [["one", "Once on each page"], ["tile", "Repeated all over"]] },
-    { id: "pos", label: "Place", type: "select", def: "mc", options: POS, show: (o) => o.layout === "one" },
-    { id: "ang", label: "Angle", type: "range", def: 45, min: -90, max: 90, step: 5, unit: "°" },
-    { id: "size", label: "Size", hint: "Share of the page width.", type: "range", def: 60, min: 5, max: 100, step: 1, unit: "%" },
-    { id: "op", label: "Strength", type: "range", def: 20, min: 3, max: 100, step: 1, unit: "%" },
+    { id: "layout", label: "Layout", type: "select", options: [["one", "Once on each page"], ["tile", "Repeated all over"]], show: (o) => !who(o) },
+    { id: "pos", label: "Place", type: "select", def: "mc", options: POS, show: (o) => !who(o) && o.layout === "one" },
+    { id: "ang", label: "Angle", type: "range", def: 45, min: -90, max: 90, step: 5, unit: "°", show: (o) => !who(o) },
+    { id: "size", label: "Size", hint: "Share of the page width.", type: "range", def: 60, min: 5, max: 100, step: 1, unit: "%", show: (o) => !who(o) },
+    { id: "op", label: "Strength", type: "range", def: 20, min: 3, max: 100, step: 1, unit: "%", show: (o) => !who(o) },
     { id: "color", label: "Colour", type: "color", def: "#C62828", show: (o) => o.kind === "text" },
     { id: "fam", label: "Font", type: "select", options: FONTS, show: (o) => o.kind === "text" }, { id: "bold", label: "Bold", type: "check", def: true, show: (o) => o.kind === "text" },
-    { id: "layer", label: "Layer", type: "select", options: [["over", "Over the page"], ["under", "Under the page"]], hint: "Under does not show on scans or pages with a filled background." }, rangeOpt,
+    { id: "layer", label: "Layer", type: "select", options: [["over", "Over the page"], ["under", "Under the page"]], hint: "Under does not show on scans or pages with a filled background.", show: (o) => !who(o) }, { ...rangeOpt, show: (o) => !who(o) },
+    { id: "wcol", label: "Colour", type: "color", def: "#14143C", show: who }, { id: "wop", label: "Strength", type: "range", def: 60, min: 30, max: 100, step: 5, unit: "%", show: who }, { ...rangeOpt, id: "wpages", show: who },
   ],
-  async paint(doc, { opts: o, total, index }) {
-    const st = await stamper(doc), ps = doc.getPages(), on = new Set(range(o.pages, total)); let f;
-    if (o.kind === "image") { if (!o.img) throw new UserError("Choose a picture for the watermark."); const im = await embedPic(doc, new Uint8Array(await o.img.arrayBuffer())); f = await st.make("img", im.width, im.height, (pg) => pg.drawImage(im, { x: 0, y: 0, width: im.width, height: im.height })); }
-    else { if (!o.text.trim()) throw new UserError("Type the watermark text."); f = await st.text(o.text.trim(), { size: 48, fam: o.fam, bold: o.bold, color: o.color }); }
-    const a = (o.ang * Math.PI) / 180, co = Math.cos(a), si = Math.sin(a), ow = f.w * Math.abs(co) + f.h * Math.abs(si), oh = f.w * Math.abs(si) + f.h * Math.abs(co);
-    for (const [i, p] of ps.entries()) if (on.has(index(i))) await onPage(p, ({ w, h }) => {
-      const one = o.layout === "one", s = Math.min(((o.size / 100) * w) / (one ? ow : f.w * 1.6), one ? (h * 0.96) / oh : Infinity), bw = ow * s, bh = oh * s, M = Math.min(w, h) * 0.03;
-      const at = (cx, cy) => put(p, f, [s * co, s * si, -s * si, s * co, cx - (s * (co * f.w - si * f.h)) / 2, cy - (s * (si * f.w + co * f.h)) / 2], { opacity: o.op / 100, name: "Wm" });
-      if (one) { const q = corner(o.pos, w, h, bw, bh, o.pos === "mc" ? 0 : M); return at(q.x + bw / 2, q.y + bh / 2); }
-      const sx = f.w * s * 1.35 + 12, sy = f.h * s * 2.6 + 26, D = Math.hypot(w, h) / 2, nx = Math.min(40, Math.ceil(D / sx) + 1), ny = Math.min(60, Math.ceil(D / sy) + 1);
-      for (let y = -ny; y <= ny; y++) for (let x = -nx; x <= nx; x++) { const u = (x + (y % 2 ? 0.5 : 0)) * sx, v = y * sy, cx = w / 2 + u * co - v * si, cy = h / 2 + u * si + v * co; if (cx > -bw / 2 && cx < w + bw / 2 && cy > -bh / 2 && cy < h + bh / 2) at(cx, cy); }
-    }, o.layer === "under");
+  paint: (doc, x) => (who(x.opts) ? purposeLine : stampAll)(doc, x), picture: markPicture,
+  async run(x) { const r = await markFile(x); return { ...r, note: [r.note, who(x.opts) && HONEST].filter(Boolean).join(" ") }; },
+  /** Every file by itself: one that fails is named and the rest go on. */
+  async all({ files, opts, progress }) {
+    const o = { ...opts }, outs = [], notes = [], bad = [], many = files.length > 1; running = true;
+    try {
+      for (const [i, x] of files.entries()) try { const r = await markFile({ file: x, opts: o, progress: (p, t) => progress((i + p) / files.length, many ? `${x.name}: ${t}` : t) }); outs.push(...r.outs); if (r.note) notes.push(many ? `${x.name}: ${r.note}` : r.note); } catch (e) { bad.push([x, e, errorText(e)]); }
+      if (!outs.length) throw many && new Set(bad.map((b) => b[2])).size > 1 ? new UserError(bad.map(([x, , t]) => (t.includes(x.name) ? t : `“${x.name}”: ${t}`)).join(" ")) : bad[0][1];
+      return { outs, note: [...bad.map(([x, , t]) => `“${x.name}” was left out. ${t}`), ...notes, who(o) && HONEST].filter(Boolean).join(" ") };
+    } finally { running = false; setTimeout(() => sync?.()); }
   },
-});
+  say: (o, files) => (!who(o) ? "" : !o.who.trim() ? "Nothing is written yet. Type who the copy is for." : `It reads: ${lineOf({ ...o, day: o.day || today() })}.${files.length > 1 ? ` The same line goes on all ${files.length} files.` : ""}`),
+  onopen: (files) => sync?.(files),
+  /** With "Who the copy is for" the preview stands beside the fields, or right after them on a phone. */
+  dress(root, sec) {
+    const q = (id) => $(`[id^=o-${id}-]`, root), row = (id) => q(id).closest(".fld"), go = $(".run .btn", root), res = $(".out", root), more = el("details.plus", {}, el("summary", {}, "More ways to adjust"), row("wcol"), row("wop"), row("wpages")), top = el("div", {}, row("who"), row("why"), row("day")), box = el("div.pl-in", {}, top, more); let n = 0;
+    row("kind").after(box); q("who").maxLength = q("why").maxLength = 80;
+    sync = (files) => {
+      if (files) n = files.length; const on = q("kind").value === "who", none = on && !q("who").value.trim(); box.hidden = !on; row("kind").classList.toggle("wide", on); if (q("wpages").value) more.open = true;
+      if (on !== box.contains(sec)) on ? top.after(sec) : $(".step.run", root).before(sec); box.classList.toggle("pl-two", !sec.hidden);
+      if (!running) { go.disabled = !n || none; go.textContent = !on ? "Add watermark" : n && none ? "Type who it is for" : "Write it on the copy"; }
+    };
+    const turn = (e) => { if (e.target.closest(".flds")) { sync(); if (q("kind").value === "who" || e.target === q("kind")) res.hidden = true; } }; root.addEventListener("input", turn); root.addEventListener("change", turn); sync();
+  },
+}); };
+/** Text or a picture, once or all over. */
+async function stampAll(doc, { opts: o, total, index }) {
+  const st = await stamper(doc), ps = doc.getPages(), on = new Set(range(o.pages, total)); let f;
+  if (o.kind === "image") { if (!o.img) throw new UserError("Choose a picture for the watermark."); const im = await embedPic(doc, new Uint8Array(await o.img.arrayBuffer())); f = await st.make("img", im.width, im.height, (pg) => pg.drawImage(im, { x: 0, y: 0, width: im.width, height: im.height })); }
+  else { if (!o.text.trim()) throw new UserError("Type the watermark text."); f = await st.text(o.text.trim(), { size: 48, fam: o.fam, bold: o.bold, color: o.color }); }
+  const a = (o.ang * Math.PI) / 180, co = Math.cos(a), si = Math.sin(a), ow = f.w * Math.abs(co) + f.h * Math.abs(si), oh = f.w * Math.abs(si) + f.h * Math.abs(co);
+  for (const [i, p] of ps.entries()) if (on.has(index(i))) await onPage(p, ({ w, h }) => {
+    const one = o.layout === "one", s = Math.min(((o.size / 100) * w) / (one ? ow : f.w * 1.6), one ? (h * 0.96) / oh : Infinity), bw = ow * s, bh = oh * s, M = Math.min(w, h) * 0.03;
+    const at = (cx, cy) => put(p, f, [s * co, s * si, -s * si, s * co, cx - (s * (co * f.w - si * f.h)) / 2, cy - (s * (si * f.w + co * f.h)) / 2], { opacity: o.op / 100, name: "Wm" });
+    if (one) { const q = corner(o.pos, w, h, bw, bh, o.pos === "mc" ? 0 : M); return at(q.x + bw / 2, q.y + bh / 2); }
+    const sx = f.w * s * 1.35 + 12, sy = f.h * s * 2.6 + 26, D = Math.hypot(w, h) / 2, nx = Math.min(40, Math.ceil(D / sx) + 1), ny = Math.min(60, Math.ceil(D / sy) + 1);
+    for (let y = -ny; y <= ny; y++) for (let x = -nx; x <= nx; x++) { const u = (x + (y % 2 ? 0.5 : 0)) * sx, v = y * sy, cx = w / 2 + u * co - v * si, cy = h / 2 + u * si + v * co; if (cx > -bw / 2 && cx < w + bw / 2 && cy > -bh / 2 && cy < h + bh / 2) at(cx, cy); }
+  }, o.layer === "under");
+}
+const watermark = { ...watermarkTool(), mount: (root, tool) => watermarkTool($("#tool")?.dataset.preset === "who" ? "who" : "text", today()).mount(root, tool) };
 const roman = (n) => { if (n < 1 || n > 3999) return String(n); let s = ""; for (const [v, r] of [[1000, "m"], [900, "cm"], [500, "d"], [400, "cd"], [100, "c"], [90, "xc"], [50, "l"], [40, "xl"], [10, "x"], [9, "ix"], [5, "v"], [4, "iv"], [1, "i"]]) while (n >= v) { s += r; n -= v; } return s; };
 const textLook = [{ id: "size", label: "Font size", type: "number", def: 11, min: 4, max: 72 }, { id: "fam", label: "Font", type: "select", options: FONTS }, { id: "bold", label: "Bold", type: "check" }, { id: "color", label: "Colour", type: "color", def: "#222222" }, { id: "margin", label: "Distance from the edge (mm)", type: "number", def: 10, min: 0, max: 100 }];
 const look = (o) => ({ size: o.size || 11, fam: o.fam, bold: o.bold, color: o.color });

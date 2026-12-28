@@ -1,8 +1,9 @@
 // Both sides on one page: photos of the front and back of a card, straightened and set on one A4 page at the card's real size.
-import { L, el, out, savePdf, toBytes, loadImage, canvasOf, openJs, render, embedPic, UserError, tick, FAM } from "./core.js";
+import { L, el, out, savePdf, toBytes, loadImage, canvasOf, openJs, render, embedPic, UserError, tick } from "./core.js";
 import { dropzone, fields, results, meter, toast, busy } from "./ui.js";
 import { button, put, job } from "./kit.js";
 import { develop } from "./scan.js";
+import { partsOf, lineOf, write, today as now } from "./purpose.js";
 
 const A4 = [210, 297], GAP = 12, EDGE = 10, ID1 = [85.6, 53.98]; // mm. ID1 is the bank card size in ISO/IEC 7810
 const SIDES = ["Front", "Back"], FULL = [[0, 0], [1, 0], [1, 1], [0, 1]], long = (w, h) => Math.max(w, h) / Math.min(w, h);
@@ -98,25 +99,13 @@ function layout(shapes, size) {
   if (all > A4[1] - 2 * EDGE) throw new UserError("Both sides at this size do not fit above each other on one A4 page. Turn the sides so that they lie flat, or check the size.");
   let y = (A4[1] - all) / 2; for (const r of at) { r.x = (A4[0] - r.w) / 2; r.y = y; y += r.h + GAP; } return at;
 }
-/** The line over the pictures, from what was typed, in up to two parts. */
-const partsOf = (o) => { const t = (s) => (s || "").replace(/\s+/g, " ").trim(), who = t(o.who), why = t(o.why), day = o.day && new Date(o.day + "T12:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); return [who ? `Copy for ${who} only` : "Copy", [why && "For: " + why, day].filter(Boolean).join(". ")].filter(Boolean); };
 const lined = (o) => o.line && !!o.who?.trim(); // no name, no line: a bare date only covers the card
-const lineOf = (o) => partsOf(o).join(". ");
 /** One side ready for the page: k pixels a mm, grey and the line put into the picture itself. */
 function face(s, r, k, o) {
   const d = develop({ src: s.src, quad: s.quad, rot: s.rot, filter: "photo" }, Math.round(Math.max(r.w, r.h) * k * 1.15)), c = el("canvas"); c.width = Math.round(r.w * k); c.height = Math.round(r.h * k);
   const g = c.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; g.drawImage(d, 0, 0, c.width, c.height);
   if (o.look === "grey") { const im = g.getImageData(0, 0, c.width, c.height), p = im.data; for (let i = 0; i < p.length; i += 4) p[i] = p[i + 1] = p[i + 2] = p[i] * 0.3 + p[i + 1] * 0.59 + p[i + 2] * 0.11; g.putImageData(im, 0, 0); }
   if (lined(o)) write(g, r, k, partsOf(o)); return c;
-}
-/** The line on a slant from edge to edge, repeated. The browser draws it, so Hindi and other scripts come out right. */
-function write(g, { w, h }, k, parts) {
-  const a = Math.atan2(h, w) * 0.62, room = Math.min(w / Math.cos(a), h / Math.sin(a)) * 0.88, wide = (t, z) => { g.font = `bold ${z * k}px ${FAM.sans[4]}`; return g.measureText(t).width / k; };
-  const fit = (l) => Math.min(4.6, ...l.map((t) => (4 * room) / wide(t, 4))), wrap = (t, n) => { const l = [""], most = t.length / n + 6; for (const v of t.split(" ")) { const j = l.length - 1; if (l[j] && l[j].length + v.length > most) l.push(v); else l[j] = (l[j] + " " + v).trim(); } return l; };
-  let rows = [parts.join(". ")]; if (fit(rows) < 3) rows = parts; for (let n = 2; fit(rows) < 2.4 && n < 4; n++) rows = parts.flatMap((t) => (fit([t]) < 2.4 ? wrap(t, n) : [t])); const z = fit(rows);
-  wide("", z); g.save(); g.translate((w * k) / 2, (h * k) / 2); g.rotate(-a); g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = z * k * 0.2; g.strokeStyle = "rgba(255,255,255,.42)"; g.fillStyle = "rgba(20,20,60,.6)";
-  const lead = z * 1.25, step = rows.length * lead + Math.max(8, h / 5), far = Math.ceil(Math.hypot(w, h) / 2 / step);
-  for (let n = -far; n <= far; n++) rows.forEach((t, i) => { const y = (n * step + (i - (rows.length - 1) / 2) * lead) * k; g.strokeText(t, 0, y); g.fillText(t, 0, y); }); g.restore();
 }
 const upright = (s) => { const { w, h } = shape(s.quad, s.src.width, s.src.height); return s.rot % 2 ? w > h : h > w; };
 async function makePdf(list, o, progress) {
@@ -130,7 +119,7 @@ async function makePdf(list, o, progress) {
 
 /* ---------- The tool ---------- */
 const card = { mount(root) {
-  const side = [null, null], slots = SIDES.map((n) => el("section.cd-side", { "aria-label": n })), m = meter(), work = meter(), res = el("div.plate.out", { hidden: true }), d = new Date(), today = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+  const side = [null, null], slots = SIDES.map((n) => el("section.cd-side", { "aria-label": n })), m = meter(), work = meter(), res = el("div.plate.out", { hidden: true }), today = now();
   const open = [false, false]; let want = null, stream = null, camFor = 0, wait, wait2;
   const f = fields([
     { id: "size", label: "Card size", type: "select", options: [["id1", "Standard card"], ["own", "Type the size"]], hint: "Bank cards and most plastic cards are standard: 85.60 × 53.98 mm." },

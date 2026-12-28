@@ -162,3 +162,13 @@ P = [
      "रीण घेवपी आशिल्लो आनी आपल्या पयशांनी भरपी दर एक सह-मालक आपल्या रिटर्नांत आपलो वांटो मागता, आपल्या $1 आनी $2 च्या मर्यादां सयत."),
     (r"^My home loan saves me " + A + r" in tax this year\.$", "म्हजें घर रीण ह्या वर्सा म्हजो $1 कर वाचयता."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA, EPF, 80C; हेर उत्पन्न आनी पिरायय",
+    "Joint loan, or a loan for repairs":
+        "संयुक्त रीण, वा दुरुस्ती खातीर रीण",
+    "Can lower what you can claim":
+        "तुमी जितली वजावट मागूं शकतात ती हाका लागून उणी जावंक शकता",
+})

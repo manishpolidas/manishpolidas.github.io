@@ -29,3 +29,13 @@ E = {}
 W = {}
 
 P = []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "About this much TDS a month, if your employer spreads it over 12 months":
+        "ᱢᱟᱞᱤᱠ ᱱᱚᱣᱟ 12 ᱪᱟᱸᱫᱚ ᱨᱮ ᱦᱟᱹᱴᱤᱧ ᱠᱷᱟᱱ, ᱢᱤᱫ ᱪᱟᱸᱫᱚ ᱨᱮ ᱱᱚᱸᱠᱟᱱ ᱜᱟᱱ TDS",
+    "About this much TDS a month, if your employer spreads it over 12 months and you have told them you want the old regime":
+        "ᱢᱟᱞᱤᱠ ᱱᱚᱣᱟ 12 ᱪᱟᱸᱫᱚ ᱨᱮ ᱦᱟᱹᱴᱤᱧ ᱠᱷᱟᱱ, ᱢᱤᱫ ᱪᱟᱸᱫᱚ ᱨᱮ ᱱᱚᱸᱠᱟᱱ ᱜᱟᱱ TDS (ᱟᱨ ᱟᱢ ᱢᱟᱨᱮ ᱨᱤᱡᱤᱢ ᱞᱟᱹᱜᱤᱫ ᱮᱢ ᱞᱟᱹᱭ ᱟᱠᱟᱫᱮᱭᱟ)",
+    "Open if you are 60 or older, a non-resident, or want another year":
+        "ᱟᱢᱟᱜ ᱩᱢᱮᱨ 60 ᱥᱮ ᱵᱟᱹᱲᱛᱤ ᱠᱷᱟᱱ, ᱟᱢ ᱱᱟᱱ-ᱨᱮᱡᱤᱰᱮᱱᱴ ᱠᱷᱟᱱ, ᱥᱮ ᱮᱴᱟᱜ ᱥᱮᱨᱢᱟ ᱡᱚᱨᱩᱨᱤ ᱠᱷᱟᱱ ᱡᱷᱤᱡ ᱢᱮ",
+})

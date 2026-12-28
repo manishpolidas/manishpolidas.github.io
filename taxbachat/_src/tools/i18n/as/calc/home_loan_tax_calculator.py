@@ -162,3 +162,13 @@ P = [
      "সহ-ঋণগ্ৰহীতাও হোৱা আৰু নিজৰ ধনেৰে পৰিশোধ কৰা প্ৰতিজন সহ-গৰাকীয়ে নিজৰ ৰিটাৰ্ণত নিজৰ অংশ দাবী কৰে, নিজৰ $1 আৰু $2 ৰ সীমাৰ সৈতে।"),
     (r"^My home loan saves me " + A + r" in tax this year\.$", "মোৰ গৃহ ঋণে এই বছৰ মোৰ $1 কৰ বচায়।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA, EPF, 80C; অন্য আয় আৰু বয়সো",
+    "Joint loan, or a loan for repairs":
+        "যুটীয়া ঋণ, বা মেৰামতিৰ ঋণ",
+    "Can lower what you can claim":
+        "আপুনি দাবী কৰিব পৰা পৰিমাণ ইয়াৰ ফলত কমিব পাৰে",
+})

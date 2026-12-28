@@ -22,3 +22,9 @@ PAGE = dict(
         "निमणें उतर तुमच्या पगार पावतीचें (payslip): मालक कांय म्हयन्यांनी चड TDS कापूं शकता."])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
+        "बदलपी पगार, मूळ पगार, PF, भाडें वा पोरणी पद्दत. हातूंतलें कांय लागू जाता जाल्यार उगडात",
+})

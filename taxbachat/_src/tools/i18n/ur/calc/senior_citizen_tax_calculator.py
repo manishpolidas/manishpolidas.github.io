@@ -133,3 +133,11 @@ P = [
      "$1 سال کی عمر میں آپ $2 والے گروپ میں ہیں: پرانے نظام میں آمدنی کے پہلے $3 صرف مقیم افراد کے لیے ٹیکس سے مستثنیٰ ہیں، اس لیے غیر مقیم افراد پر ٹیکس ₹2.5 لاکھ سے اوپر شروع ہوتا ہے۔"),
     (r"^My tax as a senior citizen for (\d{4}-\d{2}): " + A + r" in the (new|old) regime\.$", "بزرگ شہری کے طور پر $1 کے لیے میرا ٹیکس: $2 ($3 نظام)۔"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "SCSS, annuity or rent":
+        "SCSS، اینوئٹی یا کرایہ",
+    "Open if you have any other income":
+        "کوئی اور آمدنی ہو تو کھولیں",
+})

@@ -194,3 +194,13 @@ P = [
     ('^My home loan saves me (−?₹[\\d,.]+) in tax this year\\.$',
      'ᱤᱧᱟᱜ ᱚᱲᱟᱜ ᱨᱤᱱ ᱱᱚᱣᱟ ᱥᱮᱨᱢᱟ ᱤᱧᱟᱜ $1 ᱴᱮᱠᱥ ᱵᱟᱧᱪᱟᱣ ᱮᱟ᱾'),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA, EPF, 80C; ᱮᱴᱟᱜ ᱟᱨᱡᱟᱣ ᱟᱨ ᱩᱢᱮᱨ ᱦᱚ",
+    "Joint loan, or a loan for repairs":
+        "ᱢᱤᱫ ᱥᱟᱶᱛᱮ ᱞᱚᱱ, ᱥᱮ ᱵᱮᱱᱟᱣ ᱥᱟᱯᱲᱟᱣ ᱞᱟᱹᱜᱤᱫ ᱞᱚᱱ",
+    "Can lower what you can claim":
+        "ᱟᱢ ᱛᱤᱱᱟᱹᱜ ᱮᱢ ᱫᱟᱵᱤ ᱫᱟᱨᱮᱟᱜᱼᱟ ᱚᱱᱟ ᱱᱚᱣᱟ ᱛᱮ ᱠᱟᱹᱢ ᱫᱟᱨᱮᱟᱜᱼᱟ",
+})

@@ -194,3 +194,9 @@ P = [
      "$1 ପାଇଁ ମୋ ଧରାଯାଇଥିବା ଲାଭ $2। ମୋ ଆୟକର: $4 ବ୍ୟବସ୍ଥାରେ $3।"),
     (r"^My income tax: " + A + r" in the (new|old) regime\.$", "ମୋ ଆୟକର: $2 ବ୍ୟବସ୍ଥାରେ $1।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "A shop, trading, a workshop, a food stall or contract work: choose Business. Your own trucks or tempos: choose Vehicles.":
+        "ଦୋକାନ, କାରବାର, ୱାର୍କସପ୍, ଖାଦ୍ୟ ଦୋକାନ ବା ଠିକା କାମ: ବ୍ୟବସାୟ ବାଛନ୍ତୁ। ଆପଣଙ୍କ ନିଜ ଟ୍ରକ ବା ଟେମ୍ପୋ: ମାଲ ଗାଡ଼ି ବାଛନ୍ତୁ।",
+})

@@ -178,3 +178,33 @@ P = [
     (r"^My gratuity works out at " + A + r", of which " + A + r" is tax-free\.$", "মোৰ গ্ৰেচুইটি $1 হয়, যাৰ $2 কৰমুক্ত।"),
     (r"^My gratuity paid while still in the job is " + A + r", all of it taxable\.$", "চাকৰিৰ সময়ত পোৱা মোৰ গ্ৰেচুইটি $1, সম্পূৰ্ণ কৰযোগ্য।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "<b>Less than one year is not settled.</b> Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "<b>এবছৰতকৈ কমৰ কথা নিশ্চিত নহয়।</b> নিৰ্দিষ্ট ম্যাদ শেষ হ’লে ধাৰা 53এ পাঁচ বছৰৰ চৰ্ত আঁতৰায় আৰু এবছৰৰ কোনো নিম্নতম সীমা নিদিয়ে। কিন্তু চৰকাৰী প্ৰেছ নোটে কয় যে গ্ৰেচুইটি “এবছৰৰ একেৰাহে সেৱাৰ পিছত” আৰম্ভ হয়। নিয়োগকৰ্তাই নিদিব পাৰে; কাৰণ লিখিতভাৱে বিচাৰক।",
+    "This is for a written contract that ran to its end date. If you resigned early, the five-year wait may still apply.":
+        "এইটো শেষ তাৰিখলৈকে চলা লিখিত চুক্তিৰ বাবে। আপুনি আগতেই পদত্যাগ কৰিলে, পাঁচ বছৰৰ চৰ্ত তথাপি লাগিব পাৰে।",
+    "The Code does not spell out how to count part of a year, so treat this as an estimate. The tax shown on this page is on the main result, not on this figure.":
+        "আধা বছৰ কেনেকৈ গণিব সংহিতাই স্পষ্টকৈ নকয়, সেয়েহে ইয়াক অনুমান বুলি ধৰক। এই পৃষ্ঠাত দেখুওৱা কৰ মূল ফলাফলৰ ওপৰত, এই অংকৰ ওপৰত নহয়।",
+    "Contract ended, death, still working, government job":
+        "চুক্তি শেষ, মৃত্যু, এতিয়াও চাকৰিত, চৰকাৰী চাকৰি",
+    "DA and total pay. Can raise your gratuity":
+        "DA আৰু মুঠ দৰমহা। ইয়াৰ ফলত গ্ৰেচুইটি বাঢ়িব পাৰে",
+    "Salary, regime and age":
+        "দৰমহা, ব্যৱস্থা আৰু বয়স",
+    "Less than one year is not settled. Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "এবছৰতকৈ কমৰ কথা নিশ্চিত নহয়। নিৰ্দিষ্ট ম্যাদ শেষ হ’লে ধাৰা 53এ পাঁচ বছৰৰ চৰ্ত আঁতৰায় আৰু এবছৰৰ কোনো নিম্নতম সীমা নিদিয়ে। কিন্তু চৰকাৰী প্ৰেছ নোটে কয় যে গ্ৰেচুইটি “এবছৰৰ একেৰাহে সেৱাৰ পিছত” আৰম্ভ হয়। নিয়োগকৰ্তাই নিদিব পাৰে; কাৰণ লিখিতভাৱে বিচাৰক।",
+})
+P += [
+    (r"^By exact time served: about (−?₹[\d,.]+)$",
+     "সেৱাৰ সঠিক সময় ধৰি: প্ৰায় $1"),
+    (r"^The Code on Social Security, 2020 says gratuity for a fixed-term contract is paid “on pro rata basis”: in step with the time you worked\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "সামাজিক সুৰক্ষা সংহিতা, 2020 অনুসৰি নিৰ্দিষ্ট ম্যাদৰ চুক্তিৰ গ্ৰেচুইটি “আনুপাতিক ভিত্তিত” দিয়া হয়: আপুনি যিমান সময় কাম কৰিছে, সেই অনুপাতে। সঠিকভাৱে $1 গণিলে: $2 × 15 ÷ 26 × $3 বছৰ = $4$5।"),
+    (r"^If the employee died, the Code on Social Security, 2020 says gratuity is paid “on pro rata basis”: in step with the time worked\. For disablement it does not say this\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "কৰ্মচাৰীৰ মৃত্যু হ’লে, সামাজিক সুৰক্ষা সংহিতা, 2020 অনুসৰি গ্ৰেচুইটি “আনুপাতিক ভিত্তিত” দিয়া হয়: যিমান সময় কাম কৰিছে, সেই অনুপাতে। অক্ষমতাৰ বাবে ইয়াত তেনেকৈ কোৱা নাই। সঠিকভাৱে $1 গণিলে: $2 × 15 ÷ 26 × $3 বছৰ = $4$5।"),
+    (r"^, held to the (−?₹[\d,.]+) ceiling$",
+     ", $1 ৰ সৰ্বোচ্চ সীমাত ৰখা"),
+    (r"^The main result on this page shows (−?₹[\d,.]+), because it counts whole years only\.$",
+     "এই পৃষ্ঠাৰ মূল ফলাফলে $1 দেখুৱায়, কাৰণ ই কেৱল সম্পূৰ্ণ বছৰ গণে।"),
+]

@@ -22,3 +22,23 @@ PAGE = dict(
         "अनुमानित (presumptive) आमदनी आह्ले पूरा अग्रिम टैक्स 15 मार्च तगर इक बारी च भरी सकदे न।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Open e-Pay Tax on the income tax e-filing portal.":
+        "आयकर दे ई-फाइलिंग पोर्टल पर ई-पे टैक्स (e-Pay Tax) खोह्‌लो।",
+    "Pay, then keep the challan: you enter it in your return.":
+        "भरो, फ्ही चालान संभालियै रक्खो: ओह् तुसें रिटर्न च भरना ऐ।",
+    "300, self-assessment tax":
+        "300, स्व-आकलन टैक्स (self-assessment tax)",
+    "100, advance tax":
+        "100, अग्रिम टैक्स (advance tax)",
+})
+P += [
+    (r"^How to pay (−?₹[\d,.]+)$",
+     "$1 कि’यां भरचै"),
+    (r"^Choose challan ITNS 280N, tax year (\d{4}-\d{2}) and minor head (300, self-assessment tax|100, advance tax)\.$",
+     "चालान ITNS 280N, टैक्स साल $1 ते माइनर हेड (minor head) $2 चुनो।"),
+    (r"^Choose challan ITNS 280N, tax year (\d{4}-\d{2}) and minor head (300, self-assessment tax|100, advance tax)\. Add the interest, (−?₹[\d,.]+): (−?₹[\d,.]+) in all\.$",
+     "चालान ITNS 280N, टैक्स साल $1 ते माइनर हेड (minor head) $2 चुनो। ब्याज दे $3 जोड़ो: कुल $4।"),
+]

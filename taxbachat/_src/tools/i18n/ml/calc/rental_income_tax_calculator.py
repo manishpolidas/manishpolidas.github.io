@@ -152,3 +152,29 @@ P = [
     (r"^My income from a let-out house this year is " + A + r" after the 30% deduction and interest\.$",
      "30% കിഴിവിനും പലിശയ്ക്കും ശേഷം ഈ വർഷം വാടകയ്ക്ക് കൊടുത്ത വീട്ടിൽ നിന്നുള്ള എന്റെ വരുമാനം $1 ആണ്."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.":
+        "വൈകി ഫയൽ ചെയ്തതുകൊണ്ട് മാത്രം വീടിന്റെ നഷ്ടം റദ്ദാകില്ല (വകുപ്പ് 121-ൽ അത് പറയുന്നില്ല). എന്നാൽ വൈകി ഫയൽ ചെയ്യുന്ന ശമ്പളക്കാരന് പുതിയ രീതിയിലാണ് നികുതി; അവിടെ നഷ്ടം മുന്നോട്ട് കൊണ്ടുപോകില്ലെന്ന് ഈ പേജ് കണക്കാക്കുന്നു.",
+    "<b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "<b>മുൻ നഷ്ടം എവിടെ നിന്ന് വന്നെന്ന് നോക്കുക.</b> നിങ്ങൾ താമസിക്കുന്ന വീടിന്റെ വായ്പാപ്പലിശയിൽ നിന്നുള്ള നഷ്ടം പുതിയ രീതി അനുവദിക്കുന്നില്ല (വകുപ്പ് 202(2)(b)). നിങ്ങളുടേത് അങ്ങനെയെങ്കിൽ, പുതിയ രീതിയിലെ നികുതി ഇവിടെ കാണിക്കുന്നതിനേക്കാൾ കൂടുതലായിരിക്കും.",
+    "Empty months, co-owners or unpaid rent":
+        "ഒഴിഞ്ഞ മാസങ്ങൾ, സഹ ഉടമകൾ അല്ലെങ്കിൽ കിട്ടാത്ത വാടക",
+    "Also a rent below the market":
+        "വിപണിയേക്കാൾ കുറഞ്ഞ വാടകയും",
+    "Earlier interest or loss":
+        "മുൻ പലിശ അല്ലെങ്കിൽ നഷ്ടം",
+    "Before it was finished":
+        "വീട് പൂർത്തിയാകുന്നതിന് മുമ്പുള്ളത്",
+    "Matters above ₹50,000 a month":
+        "മാസം ₹50,000-ന് മുകളിലെങ്കിൽ പ്രധാനം",
+    "Check where the earlier loss came from. The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "മുൻ നഷ്ടം എവിടെ നിന്ന് വന്നെന്ന് നോക്കുക. നിങ്ങൾ താമസിക്കുന്ന വീടിന്റെ വായ്പാപ്പലിശയിൽ നിന്നുള്ള നഷ്ടം പുതിയ രീതി അനുവദിക്കുന്നില്ല (വകുപ്പ് 202(2)(b)). നിങ്ങളുടേത് അങ്ങനെയെങ്കിൽ, പുതിയ രീതിയിലെ നികുതി ഇവിടെ കാണിക്കുന്നതിനേക്കാൾ കൂടുതലായിരിക്കും.",
+})
+P += [
+    (r"^<b>Another reading\.</b> Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the (<a [^>]+>)vacancy and unpaid rent checker</a> shows both\.$",
+     "<b>മറ്റൊരു വ്യാഖ്യാനം.</b> വാടക “അങ്ങനെ ഒഴിഞ്ഞുകിടന്നതുകൊണ്ട്” കുറഞ്ഞാലാണ് വകുപ്പ് 21(2) ഈ ആശ്വാസം നൽകുന്നത്. ഒഴിഞ്ഞ മാസങ്ങൾ ഇല്ലെങ്കിലും നിങ്ങളുടെ വാടക $1-ൽ താഴെയാകുമായിരുന്നു, അതിനാൽ ഒഴിഞ്ഞുകിടന്നതല്ല കാരണമെന്ന് ഉദ്യോഗസ്ഥൻ പറഞ്ഞ് $2 വാർഷിക മൂല്യമായി എടുക്കാം. ഈ പേജ് നിങ്ങൾക്ക് ലഭിച്ച വാടക ഉപയോഗിക്കുന്നു; $3ഒഴിഞ്ഞുകിടന്നതും കിട്ടാത്തതുമായ വാടകയുടെ പരിശോധന</a> രണ്ടും കാണിക്കുന്നു."),
+    (r"^(−?₹[\d,.]+)nother reading\. Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the vacancy and unpaid rent checker shows both\.$",
+     "മറ്റൊരു വ്യാഖ്യാനം. വാടക “അങ്ങനെ ഒഴിഞ്ഞുകിടന്നതുകൊണ്ട്” കുറഞ്ഞാലാണ് വകുപ്പ് 21(2) ഈ ആശ്വാസം നൽകുന്നത്. ഒഴിഞ്ഞ മാസങ്ങൾ ഇല്ലെങ്കിലും നിങ്ങളുടെ വാടക $1-ൽ താഴെയാകുമായിരുന്നു, അതിനാൽ ഒഴിഞ്ഞുകിടന്നതല്ല കാരണമെന്ന് ഉദ്യോഗസ്ഥൻ പറഞ്ഞ് $2 വാർഷിക മൂല്യമായി എടുക്കാം. ഈ പേജ് നിങ്ങൾക്ക് ലഭിച്ച വാടക ഉപയോഗിക്കുന്നു; ഒഴിഞ്ഞുകിടന്നതും കിട്ടാത്തതുമായ വാടകയുടെ പരിശോധന രണ്ടും കാണിക്കുന്നു."),
+]

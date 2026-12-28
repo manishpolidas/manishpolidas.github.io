@@ -133,3 +133,11 @@ P = [
      "$1 साल की उम्र में आप $2 वाले समूह में हैं: पुरानी व्यवस्था में आय के पहले $3 सिर्फ़ निवासियों के लिए कर-मुक्त हैं, इसलिए अनिवासियों पर कर ₹2.5 लाख से ऊपर शुरू होता है।"),
     (r"^My tax as a senior citizen for (\d{4}-\d{2}): " + A + r" in the (new|old) regime\.$", "वरिष्ठ नागरिक के रूप में $1 के लिए मेरा कर: $3 व्यवस्था में $2।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "SCSS, annuity or rent":
+        "SCSS, एन्युटी या किराया",
+    "Open if you have any other income":
+        "कोई और आय हो तो खोलें",
+})

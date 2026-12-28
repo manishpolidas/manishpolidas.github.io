@@ -184,3 +184,33 @@ P = [
     (r"^My gratuity works out at " + A + r", of which " + A + r" is tax-free\.$", "आंनि ग्रेच्युइटि $1 जायो, बेनिफ्राय $2 खाजना-गैयि।"),
     (r"^My gratuity paid while still in the job is " + A + r", all of it taxable\.$", "हाबानि समाव मोननाय आंनि ग्रेच्युइटि $1, गासैबो खाजना गोनां।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "<b>Less than one year is not settled.</b> Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "<b>मोनसे बोसोरनिख्रुइ खमनि खोथाया थि जायाखै।</b> थिक खालामनाय समा जोबोब्ला धारा 53 आ बा बोसोरनि सर्तखौ बोखारो आरो मोनसे बोसोरनि खमैबो सीमा बुङा। नाथाय सरकारि प्रेस नटफोरा बुङो दि ग्रेच्युइटिया “मोनसे बोसोरनि लगातार हाबानि उनाव” जागायो। हाबा होग्राया नङा बुंनो हायो; जाहोनखौ लिरनानै हो होन।",
+    "This is for a written contract that ran to its end date. If you resigned early, the five-year wait may still apply.":
+        "बेयो जोबथा तारिखसिम सोलिनाय लिरनाय गावजानायनि थाखाय। नोंथाङा सिगाङाव इस्तफा होबाय जाब्ला, बा बोसोरनि सर्ता तेवबो गोनांनो हायो।",
+    "The Code does not spell out how to count part of a year, so treat this as an estimate. The tax shown on this page is on the main result, not on this figure.":
+        "आबुं नङै बोसोरखौ माबोरै साननो नांगौ, बेखौ क'डआ रोखायै बुङा, बेनिखायनो बेखौ आन्दाज होनना हमदो। बे बिलाइआव दिन्थिनाय खाजनाया गाहाइ फिथायनि सायाव, बे अनजिमानि सायाव नङा।",
+    "Contract ended, death, still working, government job":
+        "गावजानाय जोबबाय, थैनाय, दासिमबो हाबायाव, सरकारि हाबा",
+    "DA and total pay. Can raise your gratuity":
+        "DA आरो गासै दरमाहा। बेनिफ्राय नोंथांनि ग्रेच्युइटि बांनो हायो",
+    "Salary, regime and age":
+        "दरमाहा, बेबस्था आरो बैसो",
+    "Less than one year is not settled. Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "मोनसे बोसोरनिख्रुइ खमनि खोथाया थि जायाखै। थिक खालामनाय समा जोबोब्ला धारा 53 आ बा बोसोरनि सर्तखौ बोखारो आरो मोनसे बोसोरनि खमैबो सीमा बुङा। नाथाय सरकारि प्रेस नटफोरा बुङो दि ग्रेच्युइटिया “मोनसे बोसोरनि लगातार हाबानि उनाव” जागायो। हाबा होग्राया नङा बुंनो हायो; जाहोनखौ लिरनानै हो होन।",
+})
+P += [
+    (r"^By exact time served: about (−?₹[\d,.]+)$",
+     "हाबानि थि सम बादियै: एसेबां $1"),
+    (r"^The Code on Social Security, 2020 says gratuity for a fixed-term contract is paid “on pro rata basis”: in step with the time you worked\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "सोसियेल सिकुरिटि क'ड, 2020 आ बुङो दि थिक खालामनाय समनि गावजानायनि ग्रेच्युइटिखौ “अनुपातनि बिथायै” होनाय जायो: नोंथाङा जेसेबां सम हाबा मावदों, बेनि अनुपातआव। थि $1 सानोब्ला: $2 × 15 ÷ 26 × $3 बोसोर = $4$5।"),
+    (r"^If the employee died, the Code on Social Security, 2020 says gratuity is paid “on pro rata basis”: in step with the time worked\. For disablement it does not say this\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "हाबाग्राया थैबाय जाब्ला, सोसियेल सिकुरिटि क'ड, 2020 आ बुङो दि ग्रेच्युइटिखौ “अनुपातनि बिथायै” होनाय जायो: जेसेबां सम हाबा मावदों, बेनि अनुपातआव। देहा हायै जानायनि थाखाय बेयो बेबादि बुङा। थि $1 सानोब्ला: $2 × 15 ÷ 26 × $3 बोसोर = $4$5।"),
+    (r"^, held to the (−?₹[\d,.]+) ceiling$",
+     ", जाय $1 नि बांसिनथार सीमानि सिङाव लाखिबाय"),
+    (r"^The main result on this page shows (−?₹[\d,.]+), because it counts whole years only\.$",
+     "बे बिलाइनि गाहाइ फिथाया $1 दिन्थियो, मानोना बेयो आबुं बोसोरखौल' सानो।"),
+]

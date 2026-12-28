@@ -21,3 +21,9 @@ PAGE = dict(
         "صرف ٹیکس کے لیے ایسی سرمایہ کاری نہ کریں جس کا لاک اِن آپ برداشت نہ کر سکیں۔"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, home loan, health premium, NPS, age. Any of these can change the answer":
+        "HRA، ہوم لون، ہیلتھ پریمیم، NPS، عمر۔ ان میں سے کوئی بھی جواب بدل سکتا ہے",
+})

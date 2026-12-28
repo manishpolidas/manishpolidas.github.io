@@ -22,3 +22,23 @@ PAGE = dict(
         "اندازٕ (presumptive) آمدنی وٲلۍ ہیٚکن پوٗرٕ اؠڈوانس ٹیکس 15 مارٕچ تام اَکہِ لٹہِ بٔرِتھ۔"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Open e-Pay Tax on the income tax e-filing portal.":
+        "اِنکم ٹیکسٕکِس ای فائلنگ پورٹلس پؠٹھ کھولِو e-Pay Tax۔",
+    "Pay, then keep the challan: you enter it in your return.":
+        "بَرِو، پتہٕ تھٲوِو چالان: یہِ چھُ توٚہہِ رِٹَرنس منٛز دِیُن۔",
+    "300, self-assessment tax":
+        "300، سیلف اسیسمنٹ ٹیکس (self-assessment tax)",
+    "100, advance tax":
+        "100، اؠڈوانس ٹیکس (advance tax)",
+})
+P += [
+    (r"^How to pay (−?₹[\d,.]+)$",
+     "$1 کِتھہٕ پٲٹھۍ بَرُن"),
+    (r"^Choose challan ITNS 280N, tax year (\d{4}-\d{2}) and minor head (300, self-assessment tax|100, advance tax)\.$",
+     "چالان ITNS 280N، ٹیکس ؤری $1 تہٕ مائنر ہیڈ (minor head) $2 ژٲرِو۔"),
+    (r"^Choose challan ITNS 280N, tax year (\d{4}-\d{2}) and minor head (300, self-assessment tax|100, advance tax)\. Add the interest, (−?₹[\d,.]+): (−?₹[\d,.]+) in all\.$",
+     "چالان ITNS 280N، ٹیکس ؤری $1 تہٕ مائنر ہیڈ (minor head) $2 ژٲرِو۔ سوٗد $3 جمع کٔرِو: کُل $4۔"),
+]

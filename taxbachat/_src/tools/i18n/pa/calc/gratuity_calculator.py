@@ -184,3 +184,33 @@ P = [
     (r"^My gratuity works out at " + A + r", of which " + A + r" is tax-free\.$", "ਮੇਰੀ ਗ੍ਰੈਚੁਇਟੀ $1 ਬਣਦੀ ਹੈ, ਜਿਸ ਵਿੱਚੋਂ $2 ਟੈਕਸ-ਮੁਕਤ ਹੈ।"),
     (r"^My gratuity paid while still in the job is " + A + r", all of it taxable\.$", "ਨੌਕਰੀ ਦੌਰਾਨ ਮਿਲੀ ਮੇਰੀ ਗ੍ਰੈਚੁਇਟੀ $1 ਹੈ, ਪੂਰੀ ਟੈਕਸਯੋਗ।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "<b>Less than one year is not settled.</b> Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "<b>ਇੱਕ ਸਾਲ ਤੋਂ ਘੱਟ ਦੀ ਗੱਲ ਤੈਅ ਨਹੀਂ।</b> ਨਿਸ਼ਚਿਤ ਮਿਆਦ ਪੂਰੀ ਹੋਣ 'ਤੇ ਧਾਰਾ 53 ਪੰਜ ਸਾਲ ਦੀ ਸ਼ਰਤ ਹਟਾਉਂਦੀ ਹੈ ਅਤੇ ਇੱਕ ਸਾਲ ਦੀ ਕੋਈ ਘੱਟੋ-ਘੱਟ ਮਿਆਦ ਨਹੀਂ ਦੱਸਦੀ। ਪਰ ਸਰਕਾਰੀ ਪ੍ਰੈੱਸ ਨੋਟ ਕਹਿੰਦੇ ਹਨ ਕਿ ਗ੍ਰੈਚੁਇਟੀ “ਇੱਕ ਸਾਲ ਦੀ ਲਗਾਤਾਰ ਸੇਵਾ ਤੋਂ ਬਾਅਦ” ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ। ਰੁਜ਼ਗਾਰਦਾਤਾ ਨਾਂਹ ਕਰ ਸਕਦਾ ਹੈ; ਉਸ ਤੋਂ ਕਾਰਨ ਲਿਖਤੀ ਮੰਗੋ।",
+    "This is for a written contract that ran to its end date. If you resigned early, the five-year wait may still apply.":
+        "ਇਹ ਉਸ ਲਿਖਤੀ ਇਕਰਾਰਨਾਮੇ ਲਈ ਹੈ ਜੋ ਆਪਣੀ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਤੱਕ ਚੱਲਿਆ। ਤੁਸੀਂ ਪਹਿਲਾਂ ਅਸਤੀਫ਼ਾ ਦਿੱਤਾ ਹੋਵੇ, ਤਾਂ ਪੰਜ ਸਾਲ ਦੀ ਸ਼ਰਤ ਫਿਰ ਵੀ ਲੱਗ ਸਕਦੀ ਹੈ।",
+    "The Code does not spell out how to count part of a year, so treat this as an estimate. The tax shown on this page is on the main result, not on this figure.":
+        "ਕੋਡ ਸਾਫ਼ ਨਹੀਂ ਦੱਸਦਾ ਕਿ ਅਧੂਰਾ ਸਾਲ ਕਿਵੇਂ ਗਿਣੀਏ, ਇਸ ਲਈ ਇਸ ਨੂੰ ਅੰਦਾਜ਼ਾ ਮੰਨੋ। ਇਸ ਪੰਨੇ 'ਤੇ ਦਿਖਾਇਆ ਟੈਕਸ ਮੁੱਖ ਨਤੀਜੇ 'ਤੇ ਹੈ, ਇਸ ਅੰਕੜੇ 'ਤੇ ਨਹੀਂ।",
+    "Contract ended, death, still working, government job":
+        "ਇਕਰਾਰਨਾਮਾ ਖ਼ਤਮ, ਮੌਤ, ਹਾਲੇ ਨੌਕਰੀ ਵਿੱਚ, ਸਰਕਾਰੀ ਨੌਕਰੀ",
+    "DA and total pay. Can raise your gratuity":
+        "DA ਅਤੇ ਕੁੱਲ ਤਨਖਾਹ। ਇਸ ਨਾਲ ਗ੍ਰੈਚੁਇਟੀ ਵਧ ਸਕਦੀ ਹੈ",
+    "Salary, regime and age":
+        "ਤਨਖਾਹ, ਪ੍ਰਣਾਲੀ ਅਤੇ ਉਮਰ",
+    "Less than one year is not settled. Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "ਇੱਕ ਸਾਲ ਤੋਂ ਘੱਟ ਦੀ ਗੱਲ ਤੈਅ ਨਹੀਂ। ਨਿਸ਼ਚਿਤ ਮਿਆਦ ਪੂਰੀ ਹੋਣ 'ਤੇ ਧਾਰਾ 53 ਪੰਜ ਸਾਲ ਦੀ ਸ਼ਰਤ ਹਟਾਉਂਦੀ ਹੈ ਅਤੇ ਇੱਕ ਸਾਲ ਦੀ ਕੋਈ ਘੱਟੋ-ਘੱਟ ਮਿਆਦ ਨਹੀਂ ਦੱਸਦੀ। ਪਰ ਸਰਕਾਰੀ ਪ੍ਰੈੱਸ ਨੋਟ ਕਹਿੰਦੇ ਹਨ ਕਿ ਗ੍ਰੈਚੁਇਟੀ “ਇੱਕ ਸਾਲ ਦੀ ਲਗਾਤਾਰ ਸੇਵਾ ਤੋਂ ਬਾਅਦ” ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ। ਰੁਜ਼ਗਾਰਦਾਤਾ ਨਾਂਹ ਕਰ ਸਕਦਾ ਹੈ; ਉਸ ਤੋਂ ਕਾਰਨ ਲਿਖਤੀ ਮੰਗੋ।",
+})
+P += [
+    (r"^By exact time served: about (−?₹[\d,.]+)$",
+     "ਸੇਵਾ ਦੇ ਠੀਕ ਸਮੇਂ ਮੁਤਾਬਕ: ਲਗਭਗ $1"),
+    (r"^The Code on Social Security, 2020 says gratuity for a fixed-term contract is paid “on pro rata basis”: in step with the time you worked\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "ਸਮਾਜਿਕ ਸੁਰੱਖਿਆ ਕੋਡ, 2020 ਕਹਿੰਦਾ ਹੈ ਕਿ ਨਿਸ਼ਚਿਤ ਮਿਆਦ ਦੇ ਇਕਰਾਰਨਾਮੇ ਦੀ ਗ੍ਰੈਚੁਇਟੀ “ਅਨੁਪਾਤਕ ਆਧਾਰ 'ਤੇ” ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ: ਜਿੰਨਾ ਸਮਾਂ ਤੁਸੀਂ ਕੰਮ ਕੀਤਾ, ਉਸੇ ਹਿਸਾਬ ਨਾਲ। ਠੀਕ $1 ਗਿਣਨ 'ਤੇ: $2 × 15 ÷ 26 × $3 ਸਾਲ = $4$5।"),
+    (r"^If the employee died, the Code on Social Security, 2020 says gratuity is paid “on pro rata basis”: in step with the time worked\. For disablement it does not say this\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "ਕਰਮਚਾਰੀ ਦੀ ਮੌਤ ਹੋਈ ਹੋਵੇ, ਤਾਂ ਸਮਾਜਿਕ ਸੁਰੱਖਿਆ ਕੋਡ, 2020 ਕਹਿੰਦਾ ਹੈ ਕਿ ਗ੍ਰੈਚੁਇਟੀ “ਅਨੁਪਾਤਕ ਆਧਾਰ 'ਤੇ” ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ: ਜਿੰਨਾ ਸਮਾਂ ਕੰਮ ਕੀਤਾ, ਉਸੇ ਹਿਸਾਬ ਨਾਲ। ਅਪੰਗਤਾ ਲਈ ਉਹ ਅਜਿਹਾ ਨਹੀਂ ਕਹਿੰਦਾ। ਠੀਕ $1 ਗਿਣਨ 'ਤੇ: $2 × 15 ÷ 26 × $3 ਸਾਲ = $4$5।"),
+    (r"^, held to the (−?₹[\d,.]+) ceiling$",
+     ", ਜੋ $1 ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਹੱਦ ਤੱਕ ਸੀਮਤ ਹੈ"),
+    (r"^The main result on this page shows (−?₹[\d,.]+), because it counts whole years only\.$",
+     "ਇਸ ਪੰਨੇ ਦਾ ਮੁੱਖ ਨਤੀਜਾ $1 ਦਿਖਾਉਂਦਾ ਹੈ, ਕਿਉਂਕਿ ਉਹ ਸਿਰਫ਼ ਪੂਰੇ ਸਾਲ ਗਿਣਦਾ ਹੈ।"),
+]

@@ -86,7 +86,7 @@ E = {
     "Deductions in the old regime": "पुरातनव्यवस्थायां कर्तनानि",
     "80C, 80D and the rest; ignored in the new regime": "80C, 80D अन्यानि च; नूतनव्यवस्थायाम् एतानि न गण्यन्ते",
     "80C, 80D and the rest (now sections 123 to 154); ignored in the new regime": "80C, 80D अन्यानि च (अधुना धारा 123 तः 154); नूतनव्यवस्थायाम् एतानि न गण्यन्ते",  # R62 section numbers: add-only
-    "Work out your full and final settlement": "स्वं पूर्णान्तिमनिपटानं (full and final settlement) गणयतु",
+    "Work out your full and final settlement": "स्वं पूर्णान्तिमनिपटानं गणयतु",
     "Leave encashment calculator": "अवकाशनगदीकरण-(leave encashment)-गणकम्",
     # gratuity-calculator: what static/t/leave-gratuity.js writes
     "Enter your joining date and last day to see your gratuity.": "उपदानं द्रष्टुं सेवारम्भतिथिम् अन्तिमदिनं च लिखतु।",
@@ -183,4 +183,34 @@ P = [
      "सूत्रेण $1 भवति, किन्तु विधौ उपदानं ₹20 लक्षपर्यन्तं सीमितम्। नियोक्ता ततः उपरि यत् ददाति तत् तस्य इच्छा, तस्मिन् करः भवति।"),
     (r"^My gratuity works out at " + A + r", of which " + A + r" is tax-free\.$", "मम उपदानं $1 भवति, यस्मात् $2 करमुक्तम्।"),
     (r"^My gratuity paid while still in the job is " + A + r", all of it taxable\.$", "सेवाकाले प्राप्तं मम उपदानं $1, सम्पूर्णं करयोग्यम्।"),
+]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "<b>Less than one year is not settled.</b> Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "<b>एकवर्षात् न्यूनस्य विषयः न निर्णीतः।</b> नियतावधौ समाप्ते धारा 53 पञ्चवर्षाणां नियमम् अपनयति, एकवर्षस्य न्यूनतमं च न वदति। किन्तु सर्वकारीयाः प्रेस-नोट वदन्ति यत् उपदानम् “एकवर्षस्य निरन्तरसेवायाः अनन्तरम्” आरभते। नियोक्ता निराकर्तुं शक्नोति; कारणं लिखितरूपेण याचतु।",
+    "This is for a written contract that ran to its end date. If you resigned early, the five-year wait may still apply.":
+        "एतत् तस्य लिखितानुबन्धस्य कृते यः अन्तिमतिथिपर्यन्तं प्राचलत्। भवता पूर्वमेव त्यागपत्रं दत्तं चेत्, पञ्चवर्षाणां नियमः तथापि प्रवर्तितुं शक्नोति।",
+    "The Code does not spell out how to count part of a year, so treat this as an estimate. The tax shown on this page is on the main result, not on this figure.":
+        "अपूर्णवर्षं कथं गणनीयम् इति संहिता स्पष्टं न वदति, अतः एतत् अनुमानं मन्यताम्। अस्मिन् पृष्ठे दर्शितः करः मुख्यफले अस्ति, न अस्मिन् अङ्के।",
+    "Contract ended, death, still working, government job":
+        "अनुबन्धः समाप्तः, मृत्युः, अधुना सेवायाम्, सर्वकारीयसेवा",
+    "DA and total pay. Can raise your gratuity":
+        "DA सकलवेतनं च। अनेन उपदानं वर्धितुं शक्नोति",
+    "Salary, regime and age":
+        "वेतनं, व्यवस्था, वयः च",
+    "Less than one year is not settled. Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "एकवर्षात् न्यूनस्य विषयः न निर्णीतः। नियतावधौ समाप्ते धारा 53 पञ्चवर्षाणां नियमम् अपनयति, एकवर्षस्य न्यूनतमं च न वदति। किन्तु सर्वकारीयाः प्रेस-नोट वदन्ति यत् उपदानम् “एकवर्षस्य निरन्तरसेवायाः अनन्तरम्” आरभते। नियोक्ता निराकर्तुं शक्नोति; कारणं लिखितरूपेण याचतु।",
+})
+P += [
+    (r"^By exact time served: about (−?₹[\d,.]+)$",
+     "सेवायाः यथार्थकालेन: प्रायः $1"),
+    (r"^The Code on Social Security, 2020 says gratuity for a fixed-term contract is paid “on pro rata basis”: in step with the time you worked\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "सामाजिकसुरक्षासंहिता, 2020 वदति यत् नियतावधि-अनुबन्धस्य उपदानम् “आनुपातिकरूपेण” दीयते: भवान् यावन्तं कालं कार्यम् अकरोत् तदनुपातेन। यथार्थतः $1 गणयित्वा: $2 × 15 ÷ 26 × $3 वर्षाणि = $4$5।"),
+    (r"^If the employee died, the Code on Social Security, 2020 says gratuity is paid “on pro rata basis”: in step with the time worked\. For disablement it does not say this\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "कर्मचारी मृतः चेत्, सामाजिकसुरक्षासंहिता, 2020 वदति यत् उपदानम् “आनुपातिकरूपेण” दीयते: यावन्तं कालं कार्यं कृतं तदनुपातेन। विकलाङ्गतायाः विषये सा एवं न वदति। यथार्थतः $1 गणयित्वा: $2 × 15 ÷ 26 × $3 वर्षाणि = $4$5।"),
+    (r"^, held to the (−?₹[\d,.]+) ceiling$",
+     ", यत् $1 इति अधिकतमसीमायां नियन्त्रितम्"),
+    (r"^The main result on this page shows (−?₹[\d,.]+), because it counts whole years only\.$",
+     "अस्य पृष्ठस्य मुख्यफलं $1 दर्शयति, यतः तत् केवलं पूर्णवर्षाणि गणयति।"),
 ]

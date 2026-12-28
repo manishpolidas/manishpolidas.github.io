@@ -156,3 +156,29 @@ P = [
     (r"^My income from a let-out house this year is " + A + r" after the 30% deduction and interest\.$",
      "30% दी कटौती ते ब्याज दे बाद इस साल कराए दे मकान थमां मेरी आमदनी $1 ऐ।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.":
+        "सिर्फ चिरें रिटर्न भरने कन्नै मकान दा घाटा रद्द नेईं होंदा (धारा 121 च इसदा जिकर नेईं ऐ)। पर चिरें भरने आह्ले वेतनभोगी पर नमीं व्यवस्था च टैक्स लगदा ऐ, जित्थै एह् सफा घाटे गी अग्गें जंदा नेईं मनदा।",
+    "<b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "<b>दिक्खो जे पैह्लें दा घाटा कुत्थुआं आया।</b> जिस घरै च तुस आपूं रौंह्दे ओ, उसदे कर्जे दे ब्याज थमां होए दा घाटा नमीं व्यवस्था च नेईं घटदा (धारा 202(2)(b))। तुंदा घाटा ऐसा होऐ, तां नमीं व्यवस्था दा टैक्स इत्थै दस्से दे थमां बद्ध होग।",
+    "Empty months, co-owners or unpaid rent":
+        "खाल्ली म्हीने, सांझे मालक जां नेईं मिलेआ कराया",
+    "Also a rent below the market":
+        "बजार थमां घट्ट कराया बी",
+    "Earlier interest or loss":
+        "पैह्लें दा ब्याज जां घाटा",
+    "Before it was finished":
+        "घर पूरा होने शा पैह्लें दा",
+    "Matters above ₹50,000 a month":
+        "म्हीने च ₹50,000 थमां उप्पर होऐ तां जरूरी",
+    "Check where the earlier loss came from. The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "दिक्खो जे पैह्लें दा घाटा कुत्थुआं आया। जिस घरै च तुस आपूं रौंह्दे ओ, उसदे कर्जे दे ब्याज थमां होए दा घाटा नमीं व्यवस्था च नेईं घटदा (धारा 202(2)(b))। तुंदा घाटा ऐसा होऐ, तां नमीं व्यवस्था दा टैक्स इत्थै दस्से दे थमां बद्ध होग।",
+})
+P += [
+    (r"^<b>Another reading\.</b> Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the (<a [^>]+>)vacancy and unpaid rent checker</a> shows both\.$",
+     "<b>इक होर व्याख्या।</b> धारा 21(2) एह् राहत उसलै दिंदी ऐ जिसलै कराया “इस चाल्ली खाल्ली रौह्ने करी” घट्ट होऐ। खाल्ली म्हीनें दे बिना बी तुंदा कराया $1 थमां घट्ट रौंह्दा, इस करी अधिकारी आखी सकदा ऐ जे खाल्ली रौह्ना वजह नेईं ऐ, ते $2 गी सालाना मूल्य मन्नी सकदा ऐ। एह् सफा तुसें गी मिलेआ कराया लैंदा ऐ; $3खाल्ली घर ते नेईं मिले दे कराए दी जांच</a> दोऐ दसदी ऐ।"),
+    (r"^(−?₹[\d,.]+)nother reading\. Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the vacancy and unpaid rent checker shows both\.$",
+     "इक होर व्याख्या। धारा 21(2) एह् राहत उसलै दिंदी ऐ जिसलै कराया “इस चाल्ली खाल्ली रौह्ने करी” घट्ट होऐ। खाल्ली म्हीनें दे बिना बी तुंदा कराया $1 थमां घट्ट रौंह्दा, इस करी अधिकारी आखी सकदा ऐ जे खाल्ली रौह्ना वजह नेईं ऐ, ते $2 गी सालाना मूल्य मन्नी सकदा ऐ। एह् सफा तुसें गी मिलेआ कराया लैंदा ऐ; खाल्ली घर ते नेईं मिले दे कराए दी जांच दोऐ दसदी ऐ।"),
+]

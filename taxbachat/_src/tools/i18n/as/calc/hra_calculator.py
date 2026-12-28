@@ -22,3 +22,13 @@ PAGE = dict(
         "ভাড়াৰ চুক্তি (rent agreement) আৰু ভাড়াৰ ৰচিদ বা বেংকৰ ৰেকৰ্ড সাঁচি ৰাখক।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Compare the old and new regime":
+        "পুৰণি আৰু নতুন ব্যৱস্থা তুলনা কৰক",
+    "Needs your gross salary":
+        "আপোনাৰ মুঠ দৰমহা লাগিব",
+    "DA, rent that changed or part of the year, and who your landlord is, for a proof list":
+        "DA, সলনি হোৱা বা বছৰৰ কিছু অংশৰ ভাড়া, আৰু ঘৰৰ মালিক কোন, প্ৰমাণৰ তালিকাৰ বাবে",
+})

@@ -167,3 +167,13 @@ P = [
      "هر گڏيل مالڪ جيڪو قرضدار به آهي ۽ پنهنجي پئسن سان ڀري ٿو، پنهنجي ريٽرن ۾ پنهنجو حصو گهري ٿو، پنهنجي $1 ۽ $2 جي حدن سان."),
     (r"^My home loan saves me " + A + r" in tax this year\.$", "منهنجو گهر جو قرض هن سال منهنجو $1 ٽيڪس بچائي ٿو."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA، EPF، 80C؛ ٻي آمدني ۽ عمر به",
+    "Joint loan, or a loan for repairs":
+        "گڏيل قرض، يا مرمت لاءِ قرض",
+    "Can lower what you can claim":
+        "توهان جيترو گهٽائي سگهو ٿا، اهو ان سان گهٽجي سگهي ٿو",
+})

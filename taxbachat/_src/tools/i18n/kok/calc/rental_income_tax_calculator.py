@@ -152,3 +152,29 @@ P = [
     (r"^My income from a let-out house this year is " + A + r" after the 30% deduction and interest\.$",
      "30% वजावट आनी व्याजा उपरांत ह्या वर्सा भाड्याच्या घरा वयल्यान म्हजें उत्पन्न $1."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.":
+        "फकत उसरां रिटर्न भरिल्ल्यान घराचें लुकसाण रद्द जायना (कलम 121 त ताचो उल्लेख ना). पूण उसरां भरपी पगारदाराचेर नवे पद्दतींत कर लागता, थंय हें पान लुकसाण फुडें वचना अशें मानता.",
+    "<b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "<b>आदलें लुकसाण खंयच्यान आयलां तें पळयात.</b> तुमी स्वता रावतात त्या घराच्या रिणाच्या व्याजाक लागून जाल्लें लुकसाण नवे पद्दतींत वजा जायना (कलम 202(2)(b)). तुमचें लुकसाण अशें आसल्यार, नवे पद्दतीचो कर हांगा दाखयल्ल्या परस चड आसतलो.",
+    "Empty months, co-owners or unpaid rent":
+        "रितें म्हयने, सह-मालक वा मेळूंक नाशिल्लें भाडें",
+    "Also a rent below the market":
+        "बाजारा परस उणें भाडेंय",
+    "Earlier interest or loss":
+        "आदलें व्याज वा लुकसाण",
+    "Before it was finished":
+        "घर पुराय जावचे आदलें",
+    "Matters above ₹50,000 a month":
+        "म्हयन्याक ₹50,000 परस चड आसल्यार म्हत्वाचें",
+    "Check where the earlier loss came from. The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "आदलें लुकसाण खंयच्यान आयलां तें पळयात. तुमी स्वता रावतात त्या घराच्या रिणाच्या व्याजाक लागून जाल्लें लुकसाण नवे पद्दतींत वजा जायना (कलम 202(2)(b)). तुमचें लुकसाण अशें आसल्यार, नवे पद्दतीचो कर हांगा दाखयल्ल्या परस चड आसतलो.",
+})
+P += [
+    (r"^<b>Another reading\.</b> Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the (<a [^>]+>)vacancy and unpaid rent checker</a> shows both\.$",
+     "<b>आनीक एक अर्थ.</b> भाडें “अशें रितें आशिल्ल्यान” उणें आसता तेन्ना कलम 21(2) ही सवलत दिता. रितें म्हयने नासले तरी तुमचें भाडें $1 परस उणेंच आसतलें, देखून अधिकारी म्हणूं शकता की रितें आसप हें कारण न्हय, आनी $2 हें वर्सुकी मोल मानूं शकता. हें पान तुमकां मेळिल्लें भाडें घेता; $3रितें घर आनी मेळूंक नाशिल्ल्या भाड्याची तपासणी</a> दोनूय दाखयता."),
+    (r"^(−?₹[\d,.]+)nother reading\. Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the vacancy and unpaid rent checker shows both\.$",
+     "आनीक एक अर्थ. भाडें “अशें रितें आशिल्ल्यान” उणें आसता तेन्ना कलम 21(2) ही सवलत दिता. रितें म्हयने नासले तरी तुमचें भाडें $1 परस उणेंच आसतलें, देखून अधिकारी म्हणूं शकता की रितें आसप हें कारण न्हय, आनी $2 हें वर्सुकी मोल मानूं शकता. हें पान तुमकां मेळिल्लें भाडें घेता; रितें घर आनी मेळूंक नाशिल्ल्या भाड्याची तपासणी दोनूय दाखयता."),
+]

@@ -22,3 +22,9 @@ PAGE = dict(
         "చివరి మాట మీ పేస్లిప్‌దే: యజమానులు కొన్ని నెలల్లో ఎక్కువ TDS కట్ చేయవచ్చు."])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
+        "వేరియబుల్ జీతం, మూల వేతనం, PF, అద్దె లేదా పాత విధానం. వీటిలో ఏదైనా వర్తిస్తే తెరవండి",
+})

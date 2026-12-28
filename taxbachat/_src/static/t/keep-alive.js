@@ -45,7 +45,7 @@
     var pp = r.ppf, ss = r.ssy, eng = false, en = function (s) { return '<span lang="en-IN">' + s + "</span>"; };
     if (pp) {
       rows.push(["PPF: minimum for " + r.ty, pp.min]);
-      if (pp.paid != null) rows.push([en("PPF: paid in so far"), pp.paid], [en("PPF: still due"), pp.due]);
+      if (pp.paid != null) rows.push(["PPF: paid in so far", pp.paid], ["PPF: still due", pp.due]);
       if (pp.n) {
         rows.push(["PPF: missed deposits, " + pp.n + " × " + money(P.min), pp.arrears]);
         rows.push(["PPF: revival fee", money(P.fee) + (P.feeSure ? "" : ", once or for each year missed: check with your post office or bank")]);
@@ -63,7 +63,7 @@
     if (ss) {
       if (ss.open) {
         rows.push(["Sukanya: minimum for " + r.ty, ss.min]);
-        if (ss.paid != null) rows.push([en("Sukanya: paid in so far"), ss.paid], [en("Sukanya: still due"), ss.due]);
+        if (ss.paid != null) rows.push(["Sukanya: paid in so far", ss.paid], ["Sukanya: still due", ss.due]);
         if (ss.n) {
           rows.push(["Sukanya: missed deposits, " + ss.n + " × " + money(S.min), ss.arrears]);
           rows.push(["Sukanya: penalty, " + ss.n + " × " + money(S.penalty), ss.penalty]);

@@ -22,3 +22,13 @@ PAGE = dict(
         "তলৰ হিচাপত প্ৰতিটো খোজ দেখা যায়, যাতে আপুনি আপোনাৰ Form 16 ৰ সৈতে মিলাব পাৰে।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "About this much TDS a month, if your employer spreads it over 12 months":
+        "নিয়োগকৰ্তাই 12 মাহত ভাগ কৰিলে, প্ৰতি মাহে প্ৰায় ইমান TDS",
+    "About this much TDS a month, if your employer spreads it over 12 months and you have told them you want the old regime":
+        "নিয়োগকৰ্তাই 12 মাহত ভাগ কৰিলে, প্ৰতি মাহে প্ৰায় ইমান TDS (আৰু আপুনি তেওঁক পুৰণি ব্যৱস্থা বিচাৰে বুলি জনাইছে)",
+    "Open if you are 60 or older, a non-resident, or want another year":
+        "আপোনাৰ বয়স 60 বা তাতকৈ বেছি, আপুনি অনিবাসী, বা আন বছৰ লাগিলে খোলক",
+})

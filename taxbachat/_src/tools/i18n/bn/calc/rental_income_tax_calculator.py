@@ -156,3 +156,29 @@ P = [
     (r"^My income from a let-out house this year is " + A + r" after the 30% deduction and interest\.$",
      "30% ছাড় আর সুদের পরে এ বছর ভাড়া দেওয়া বাড়ি থেকে আমার আয় $1।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.":
+        "শুধু দেরিতে রিটার্ন জমা দিলেই বাড়ির লোকসান বাতিল হয় না (ধারা 121-এ এর উল্লেখ নেই)। কিন্তু দেরিতে জমা দেওয়া বেতনভোগীর কর নতুন ব্যবস্থায় হয়, যেখানে এই পাতা লোকসান এগিয়ে যায় না বলে ধরে।",
+    "<b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "<b>আগের লোকসান কোথা থেকে এসেছে দেখুন।</b> আপনি নিজে যে বাড়িতে থাকেন, তার ঋণের সুদ থেকে হওয়া লোকসান নতুন ব্যবস্থায় বাদ যায় না (ধারা 202(2)(b))। আপনারটা তেমন হলে, নতুন ব্যবস্থার কর এখানে দেখানোর চেয়ে বেশি হবে।",
+    "Empty months, co-owners or unpaid rent":
+        "খালি মাস, সহ-মালিক বা না পাওয়া ভাড়া",
+    "Also a rent below the market":
+        "বাজারের চেয়ে কম ভাড়াও",
+    "Earlier interest or loss":
+        "আগের সুদ বা লোকসান",
+    "Before it was finished":
+        "বাড়ি শেষ হওয়ার আগের",
+    "Matters above ₹50,000 a month":
+        "মাসে ₹50,000-এর বেশি হলে দরকারি",
+    "Check where the earlier loss came from. The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "আগের লোকসান কোথা থেকে এসেছে দেখুন। আপনি নিজে যে বাড়িতে থাকেন, তার ঋণের সুদ থেকে হওয়া লোকসান নতুন ব্যবস্থায় বাদ যায় না (ধারা 202(2)(b))। আপনারটা তেমন হলে, নতুন ব্যবস্থার কর এখানে দেখানোর চেয়ে বেশি হবে।",
+})
+P += [
+    (r"^<b>Another reading\.</b> Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the (<a [^>]+>)vacancy and unpaid rent checker</a> shows both\.$",
+     "<b>আরেকটি ব্যাখ্যা।</b> ধারা 21(2) এই ছাড় দেয় যখন ভাড়া “এমন খালি থাকার কারণে” কম হয়। খালি মাস না থাকলেও আপনার ভাড়া $1-এর কম হত, তাই আধিকারিক বলতে পারেন যে খালি থাকাটা কারণ নয়, আর $2-কে বার্ষিক মূল্য ধরতে পারেন। এই পাতা আপনার পাওয়া ভাড়া ধরে; $3খালি থাকা আর অনাদায়ী ভাড়ার যাচাই</a> দুটোই দেখায়।"),
+    (r"^(−?₹[\d,.]+)nother reading\. Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the vacancy and unpaid rent checker shows both\.$",
+     "আরেকটি ব্যাখ্যা। ধারা 21(2) এই ছাড় দেয় যখন ভাড়া “এমন খালি থাকার কারণে” কম হয়। খালি মাস না থাকলেও আপনার ভাড়া $1-এর কম হত, তাই আধিকারিক বলতে পারেন যে খালি থাকাটা কারণ নয়, আর $2-কে বার্ষিক মূল্য ধরতে পারেন। এই পাতা আপনার পাওয়া ভাড়া ধরে; খালি থাকা আর অনাদায়ী ভাড়ার যাচাই দুটোই দেখায়।"),
+]

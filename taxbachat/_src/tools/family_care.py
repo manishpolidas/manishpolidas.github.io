@@ -224,11 +224,11 @@ def _senior(ui):
                 + '<div lang="en-IN">'
                 + seg("nyr", "Which year’s income?", [("now", "2026-27, up to March 2027"), ("next", "2027-28, from April 2027")])
                 + '<p class="small" id="nyrt" hidden>Enter what you expect from April 2027 to March 2028, and your age on 31 March 2028.</p></div>')
-        + ui.opt('<span lang="en-IN">SCSS, annuity or rent</span>',
+        + ui.opt('SCSS, annuity or rent',
                  fld("scss", "Senior Citizens Savings Scheme interest", "Taxable; counts for 80TTB with your deposit interest")
                  + fld("ann", "Annuity and other income", "Annuity from an insurer, dividends and the like")
                  + fld("rent", "Rent received a year", "30% comes off automatically"),
-                 '<span lang="en-IN">Open if you have any other income</span>')
+                 'Open if you have any other income')
         + ui.opt("Deductions and other facts",
                  fld("ded", "Other old-regime deductions", "80C, 80D, 80DDB and the like (now sections 123 to 154)")
                  + chk("biz", "I have business or professional income", "No advance tax exemption then")

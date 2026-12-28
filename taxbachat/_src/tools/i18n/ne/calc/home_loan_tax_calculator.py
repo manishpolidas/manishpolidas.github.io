@@ -167,3 +167,13 @@ P = [
      "ऋणी पनि भएका र आफ्नै पैसाले तिर्ने हरेक सह-मालिकले आफ्नो रिटर्नमा आफ्नो भाग दाबी गर्छन्, आफ्नै $1 र $2 का सीमासहित।"),
     (r"^My home loan saves me " + A + r" in tax this year\.$", "मेरो घर ऋणले यस वर्ष मेरो $1 कर बचाउँछ।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA, EPF, 80C; अन्य आय र उमेर पनि",
+    "Joint loan, or a loan for repairs":
+        "संयुक्त ऋण, वा मर्मतका लागि ऋण",
+    "Can lower what you can claim":
+        "तपाईंले दाबी गर्न सक्ने रकम यसले घटाउन सक्छ",
+})

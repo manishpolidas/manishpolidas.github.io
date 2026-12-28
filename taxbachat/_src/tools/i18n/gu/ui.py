@@ -716,3 +716,38 @@ E.update({
     "Made with TaxBachat on {day}; figures for tax year {year}.": "TaxBachat પર {day}ના રોજ બનાવ્યું; આંકડા ટેક્સ વર્ષ {year} માટે.",
 })
 # ==== end A4 ====
+# The offline page (offline/gu/): its title, description and text.
+E.update({
+    "Works offline and installable | TaxBachat":
+        "ઑફલાઇન ચાલે છે, ઇન્સ્ટૉલ કરી શકાય છે | TaxBachat",
+    "TaxBachat keeps the pages you open on your own device, so they open without a network. How it works, and how to install it or clear it.":
+        "તમે ખોલેલાં પેજ TaxBachat તમારા પોતાના ડિવાઇસ પર સાચવે છે, એટલે નેટવર્ક વિના પણ તે ખૂલે છે. આ કેવી રીતે ચાલે છે, અને ઇન્સ્ટૉલ કે ક્લિયર કેવી રીતે કરવું.",
+    "Working offline":
+        "ઑફલાઇન ઉપયોગ",
+    "You are offline, or this page has not been opened here before":
+        "તમે ઑફલાઇન છો, અથવા આ પેજ અહીં પહેલાં ખોલ્યું નથી",
+    "TaxBachat keeps the pages you have already opened on this device, so they still open when the network is gone. This one has not been opened here yet, so there is no copy to show. Connect and open it once, and it will be there next time.":
+        "તમે પહેલેથી ખોલેલાં પેજ TaxBachat આ ડિવાઇસ પર સાચવે છે, એટલે નેટવર્ક ન હોય ત્યારે પણ તે ખૂલે છે. આ પેજ અહીં હજી ખોલ્યું નથી, એટલે બતાવવા માટે કૉપી નથી. નેટવર્ક સાથે જોડાઈને એક વાર ખોલો, પછી આગલી વખતે તે અહીં હશે.",
+    "Figures and dates on a saved page are as they were when you last opened it. Check the home page when you are back online.":
+        "સાચવેલા પેજ પરના આંકડા અને તારીખો તમે છેલ્લે ખોલ્યું ત્યારનાં છે. ફરી ઑનલાઇન થાઓ ત્યારે હોમ પેજ જુઓ.",
+    "Go to the home page":
+        "હોમ પેજ પર જાઓ",
+    "How offline use works":
+        "ઑફલાઇન ઉપયોગ કેવી રીતે ચાલે છે",
+    "The first time you open a page, your browser keeps a copy of it, and of the scripts and styles it needs, on this device only.":
+        "તમે કોઈ પેજ પહેલી વાર ખોલો ત્યારે તમારું બ્રાઉઝર તેની અને તેને જોઈતી સ્ક્રિપ્ટ અને સ્ટાઇલની કૉપી ફક્ત આ ડિવાઇસ પર રાખે છે.",
+    "With a network, you always get the latest page. Without one, you get the saved copy, and the page says “Available offline”.":
+        "નેટવર્ક હોય તો હંમેશાં તાજું પેજ મળે છે. ન હોય તો સાચવેલી કૉપી મળે છે, અને પેજ પર “ઑફલાઇન ઉપલબ્ધ” લખેલું દેખાય છે.",
+    "The calculators work the same offline: they run in your browser, and what you type is never sent anywhere.":
+        "કૅલ્ક્યુલેટર ઑફલાઇન પણ એ જ રીતે ચાલે છે: તે તમારા બ્રાઉઝરમાં જ ચાલે છે, અને તમે જે લખો તે ક્યાંય મોકલાતું નથી.",
+    "The PDF reader and the photo reader (OCR) are large. They are saved only after you have used them once.":
+        "PDF રીડર અને ફોટો રીડર (OCR) મોટાં છે. તમે એક વાર વાપરો પછી જ તે સચવાય છે.",
+    "Install it like an app":
+        "ઍપની જેમ ઇન્સ્ટૉલ કરો",
+    "On a phone or computer where your browser allows it, an “Install app” button appears at the bottom of the page. It adds a TaxBachat icon to your home screen or desktop. It is the same site, opened in its own window, and it is not an official app of any government body.":
+        "જે ફોન કે કમ્પ્યુટર પર તમારું બ્રાઉઝર મંજૂરી આપે, ત્યાં પેજની નીચે “ઍપ ઇન્સ્ટૉલ કરો” બટન દેખાય છે. તે તમારી હોમ સ્ક્રીન કે ડેસ્કટૉપ પર TaxBachatનું આઇકન ઉમેરે છે. આ એ જ સાઇટ છે, પોતાની અલગ વિન્ડોમાં ખૂલે છે, અને તે કોઈ સરકારી સંસ્થાની સત્તાવાર ઍપ નથી.",
+    "Remove the saved copy":
+        "સાચવેલી કૉપી કાઢી નાખો",
+    "Clear this site’s data in your browser. <a href=\"/taxbachat/privacy/\">Privacy</a> explains what is kept and how to clear it. Information, not advice.":
+        "તમારા બ્રાઉઝરમાં આ સાઇટનો ડેટા ક્લિયર કરો. શું સાચવાય છે અને તે કેવી રીતે ક્લિયર કરવું તે <a href=\"/taxbachat/privacy/\">ગોપનીયતા</a> પેજ સમજાવે છે. આ માહિતી છે, સલાહ નથી.",
+})

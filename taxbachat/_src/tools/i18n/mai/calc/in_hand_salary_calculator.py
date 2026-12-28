@@ -22,3 +22,9 @@ PAGE = dict(
         "अंतिम बात अहाँक दरमाहा पर्ची (payslip) क अछि: नियोक्ता किछु मासमे बेसी TDS काटि सकैत छथि।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
+        "परिवर्तनशील दरमाहा, मूल दरमाहा, PF, भाड़ा वा पुरान व्यवस्था। एहिमे सँ किछुओ लागू हो तँ खोलू",
+})

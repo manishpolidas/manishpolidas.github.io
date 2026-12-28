@@ -22,3 +22,23 @@ PAGE = dict(
         "اندازي واري (presumptive) آمدني وارا سڄو اڳواٽ ٽيڪس 15 مارچ تائين هڪ ئي ڀيري ڀري سگهن ٿا."])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Open e-Pay Tax on the income tax e-filing portal.":
+        "انڪم ٽيڪس جي اي فائلنگ پورٽل تي e-Pay Tax کوليو.",
+    "Pay, then keep the challan: you enter it in your return.":
+        "ڀريو، پوءِ چالان سنڀالي رکو: اهو توهان ريٽرن ۾ داخل ڪندا.",
+    "300, self-assessment tax":
+        "300، سيلف اسيسمينٽ ٽيڪس (self-assessment tax)",
+    "100, advance tax":
+        "100، اڳواٽ ٽيڪس (advance tax)",
+})
+P += [
+    (r"^How to pay (−?₹[\d,.]+)$",
+     "$1 ڪيئن ڀريو"),
+    (r"^Choose challan ITNS 280N, tax year (\d{4}-\d{2}) and minor head (300, self-assessment tax|100, advance tax)\.$",
+     "چالان ITNS 280N، ٽيڪس سال $1 ۽ مائنر هيڊ (minor head) $2 چونڊيو."),
+    (r"^Choose challan ITNS 280N, tax year (\d{4}-\d{2}) and minor head (300, self-assessment tax|100, advance tax)\. Add the interest, (−?₹[\d,.]+): (−?₹[\d,.]+) in all\.$",
+     "چالان ITNS 280N، ٽيڪس سال $1 ۽ مائنر هيڊ (minor head) $2 چونڊيو. وياج جا $3 جوڙيو: ڪل $4."),
+]

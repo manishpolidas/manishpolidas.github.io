@@ -22,3 +22,13 @@ PAGE = dict(
         "വാടക കരാറും (rent agreement) വാടക രസീതുകളോ ബാങ്ക് രേഖകളോ സൂക്ഷിച്ചുവയ്ക്കുക."])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Compare the old and new regime":
+        "പഴയതും പുതിയതുമായ രീതി താരതമ്യം ചെയ്യുക",
+    "Needs your gross salary":
+        "നിങ്ങളുടെ മൊത്ത ശമ്പളം വേണം",
+    "DA, rent that changed or part of the year, and who your landlord is, for a proof list":
+        "DA, മാറിയതോ വർഷത്തിന്റെ ഒരു ഭാഗത്തേക്കുള്ളതോ ആയ വാടക, വീട്ടുടമ ആര് എന്നത്, തെളിവുകളുടെ പട്ടികയ്ക്ക്",
+})

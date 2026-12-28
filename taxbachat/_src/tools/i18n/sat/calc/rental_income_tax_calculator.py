@@ -211,3 +211,29 @@ P = [
     ('^My income from a let-out house this year is (−?₹[\\d,.]+) after the 30% deduction and interest\\.$',
      '30% ᱠᱟᱴᱟᱣ ᱟᱨ ᱥᱩᱫ ᱛᱟᱭᱚᱢ ᱱᱚᱣᱟ ᱥᱮᱨᱢᱟ ᱵᱷᱟᱲᱟ ᱚᱲᱟᱜ ᱠᱷᱚᱱ ᱤᱧᱟᱜ ᱟᱨᱡᱟᱣ $1.'),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.":
+        "ᱠᱷᱟᱹᱞᱤ ᱵᱤᱞᱚᱢ ᱛᱮ ᱨᱤᱴᱟᱨᱱ ᱚᱞ ᱤᱫᱤ ᱛᱮ ᱚᱲᱟᱜ ᱞᱚᱥ ᱵᱟᱝ ᱪᱟᱵᱟᱜᱼᱟ (ᱥᱮᱠᱥᱚᱱ 121 ᱨᱮ ᱱᱚᱣᱟ ᱵᱟᱹᱱᱩᱜᱼᱟ)᱾ ᱢᱮᱱᱠᱷᱟᱱ ᱵᱤᱞᱚᱢ ᱛᱮ ᱚᱞ ᱫᱚᱨᱢᱟᱦᱟ ᱦᱚᱲ ᱱᱟᱣᱟ ᱨᱤᱡᱤᱢ ᱨᱮ ᱴᱮᱠᱥ ᱞᱟᱜᱟᱜᱼᱟ, ᱚᱸᱰᱮ ᱱᱚᱣᱟ ᱥᱟᱦᱴᱟ ᱞᱚᱥ ᱥᱟᱢᱟᱝ ᱵᱟᱝ ᱤᱫᱤᱚᱜ ᱞᱮᱠᱟ ᱞᱮᱠᱷᱟ ᱮᱟ᱾",
+    "<b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "<b>ᱞᱟᱦᱟ ᱨᱮᱭᱟᱜ ᱞᱚᱥ ᱚᱠᱟ ᱠᱷᱚᱱ ᱦᱮᱡ ᱮᱱᱟ ᱧᱮᱞ ᱢᱮ᱾</b> ᱟᱢ ᱟᱪ ᱛᱟᱦᱮᱸ ᱚᱲᱟᱜ ᱨᱮᱭᱟᱜ ᱞᱚᱱ ᱥᱩᱫ ᱠᱷᱚᱱ ᱦᱩᱭᱟᱠᱟᱱ ᱞᱚᱥ ᱱᱟᱣᱟ ᱨᱤᱡᱤᱢ ᱨᱮ ᱵᱟᱝ ᱠᱟᱴᱟᱣ ᱚᱜᱼᱟ (ᱥᱮᱠᱥᱚᱱ 202(2)(b))᱾ ᱟᱢᱟᱜ ᱚᱱᱟ ᱞᱮᱠᱟ ᱠᱷᱟᱱ, ᱱᱟᱣᱟ ᱨᱤᱡᱤᱢ ᱨᱮᱭᱟᱜ ᱴᱮᱠᱥ ᱱᱚᱸᱰᱮ ᱫᱮᱠᱷᱟᱣ ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ ᱦᱩᱭᱩᱜᱼᱟ᱾",
+    "Empty months, co-owners or unpaid rent":
+        "ᱯᱷᱟᱸᱠᱟ ᱪᱟᱸᱫᱚ, ᱥᱟᱶᱛᱮ ᱢᱟᱞᱤᱠ ᱥᱮ ᱵᱟᱝ ᱧᱟᱢ ᱵᱷᱟᱲᱟ",
+    "Also a rent below the market":
+        "ᱵᱟᱡᱟᱨ ᱠᱷᱚᱱ ᱠᱟᱹᱢ ᱵᱷᱟᱲᱟ ᱦᱚ",
+    "Earlier interest or loss":
+        "ᱞᱟᱦᱟ ᱨᱮᱭᱟᱜ ᱥᱩᱫ ᱥᱮ ᱞᱚᱥ",
+    "Before it was finished":
+        "ᱚᱲᱟᱜ ᱯᱩᱨᱟ ᱞᱟᱦᱟ ᱨᱮᱭᱟᱜ",
+    "Matters above ₹50,000 a month":
+        "ᱪᱟᱸᱫᱚ ᱨᱮ ₹50,000 ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ ᱠᱷᱟᱱ ᱡᱚᱨᱩᱨᱤ",
+    "Check where the earlier loss came from. The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "ᱞᱟᱦᱟ ᱨᱮᱭᱟᱜ ᱞᱚᱥ ᱚᱠᱟ ᱠᱷᱚᱱ ᱦᱮᱡ ᱮᱱᱟ ᱧᱮᱞ ᱢᱮ᱾ ᱟᱢ ᱟᱪ ᱛᱟᱦᱮᱸ ᱚᱲᱟᱜ ᱨᱮᱭᱟᱜ ᱞᱚᱱ ᱥᱩᱫ ᱠᱷᱚᱱ ᱦᱩᱭᱟᱠᱟᱱ ᱞᱚᱥ ᱱᱟᱣᱟ ᱨᱤᱡᱤᱢ ᱨᱮ ᱵᱟᱝ ᱠᱟᱴᱟᱣ ᱚᱜᱼᱟ (ᱥᱮᱠᱥᱚᱱ 202(2)(b))᱾ ᱟᱢᱟᱜ ᱚᱱᱟ ᱞᱮᱠᱟ ᱠᱷᱟᱱ, ᱱᱟᱣᱟ ᱨᱤᱡᱤᱢ ᱨᱮᱭᱟᱜ ᱴᱮᱠᱥ ᱱᱚᱸᱰᱮ ᱫᱮᱠᱷᱟᱣ ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ ᱦᱩᱭᱩᱜᱼᱟ᱾",
+})
+P += [
+    (r"^<b>Another reading\.</b> Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the (<a [^>]+>)vacancy and unpaid rent checker</a> shows both\.$",
+     "<b>ᱮᱴᱟᱜ ᱢᱤᱛ ᱢᱮᱱᱮᱛ᱾</b> ᱵᱷᱟᱲᱟ “ᱚᱱᱟ ᱞᱮᱠᱟ ᱯᱷᱟᱸᱠᱟ ᱛᱟᱦᱮᱸ ᱤᱫᱤ ᱛᱮ” ᱠᱟᱹᱢ ᱠᱷᱟᱱ ᱥᱮᱠᱥᱚᱱ 21(2) ᱱᱚᱣᱟ ᱚᱞᱚᱢ ᱮᱢᱚᱜᱼᱟ᱾ ᱯᱷᱟᱸᱠᱟ ᱪᱟᱸᱫᱚ ᱵᱟᱹᱱᱩᱜ ᱨᱮ ᱦᱚ ᱟᱢᱟᱜ ᱵᱷᱟᱲᱟ $1 ᱠᱷᱚᱱ ᱠᱟᱹᱢ ᱛᱟᱦᱮᱸ ᱠᱚᱜᱼᱟ, ᱚᱱᱟ ᱞᱟᱹᱜᱤᱫ ᱚᱯᱷᱤᱥᱟᱨ ᱢᱮᱱ ᱫᱟᱨᱮᱟᱜᱼᱟᱭ ᱡᱮ ᱯᱷᱟᱸᱠᱟ ᱛᱟᱦᱮᱸ ᱫᱳ ᱠᱟᱨᱚᱱ ᱵᱟᱝ ᱠᱟᱱᱟ, ᱟᱨ $2 ᱥᱮᱨᱢᱟ ᱨᱮᱭᱟᱜ ᱫᱟᱢ ᱞᱮᱠᱷᱟ ᱫᱟᱨᱮᱟᱜᱼᱟᱭ᱾ ᱱᱚᱣᱟ ᱥᱟᱦᱴᱟ ᱟᱢ ᱧᱟᱢᱟᱠᱟᱱ ᱵᱷᱟᱲᱟ ᱮ ᱵᱮᱵᱷᱟᱨᱟ; $3ᱯᱷᱟᱸᱠᱟ ᱚᱲᱟᱜ ᱟᱨ ᱵᱟᱝ ᱧᱟᱢ ᱵᱷᱟᱲᱟ ᱧᱮᱞ ᱵᱤᱰᱟᱹᱣ</a> ᱵᱟᱱᱟᱨ ᱮ ᱫᱮᱠᱷᱟᱣᱟ᱾"),
+    (r"^(−?₹[\d,.]+)nother reading\. Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the vacancy and unpaid rent checker shows both\.$",
+     "ᱮᱴᱟᱜ ᱢᱤᱛ ᱢᱮᱱᱮᱛ᱾ ᱵᱷᱟᱲᱟ “ᱚᱱᱟ ᱞᱮᱠᱟ ᱯᱷᱟᱸᱠᱟ ᱛᱟᱦᱮᱸ ᱤᱫᱤ ᱛᱮ” ᱠᱟᱹᱢ ᱠᱷᱟᱱ ᱥᱮᱠᱥᱚᱱ 21(2) ᱱᱚᱣᱟ ᱚᱞᱚᱢ ᱮᱢᱚᱜᱼᱟ᱾ ᱯᱷᱟᱸᱠᱟ ᱪᱟᱸᱫᱚ ᱵᱟᱹᱱᱩᱜ ᱨᱮ ᱦᱚ ᱟᱢᱟᱜ ᱵᱷᱟᱲᱟ $1 ᱠᱷᱚᱱ ᱠᱟᱹᱢ ᱛᱟᱦᱮᱸ ᱠᱚᱜᱼᱟ, ᱚᱱᱟ ᱞᱟᱹᱜᱤᱫ ᱚᱯᱷᱤᱥᱟᱨ ᱢᱮᱱ ᱫᱟᱨᱮᱟᱜᱼᱟᱭ ᱡᱮ ᱯᱷᱟᱸᱠᱟ ᱛᱟᱦᱮᱸ ᱫᱳ ᱠᱟᱨᱚᱱ ᱵᱟᱝ ᱠᱟᱱᱟ, ᱟᱨ $2 ᱥᱮᱨᱢᱟ ᱨᱮᱭᱟᱜ ᱫᱟᱢ ᱞᱮᱠᱷᱟ ᱫᱟᱨᱮᱟᱜᱼᱟᱭ᱾ ᱱᱚᱣᱟ ᱥᱟᱦᱴᱟ ᱟᱢ ᱧᱟᱢᱟᱠᱟᱱ ᱵᱷᱟᱲᱟ ᱮ ᱵᱮᱵᱷᱟᱨᱟ; ᱯᱷᱟᱸᱠᱟ ᱚᱲᱟᱜ ᱟᱨ ᱵᱟᱝ ᱧᱟᱢ ᱵᱷᱟᱲᱟ ᱧᱮᱞ ᱵᱤᱰᱟᱹᱣ ᱵᱟᱱᱟᱨ ᱮ ᱫᱮᱠᱷᱟᱣᱟ᱾"),
+]

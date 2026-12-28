@@ -126,7 +126,7 @@ E = {
     'Slabs, special rates, rebate, surcharge and cess, worked out by the same engine as the slab calculator': 'ᱥᱞᱟᱵ, ᱠᱷᱟᱥ ᱨᱮᱴ, ᱨᱤᱵᱮᱴ, ᱥᱚᱨᱪᱟᱨᱡ ᱟᱨ ᱥᱮᱥ, ᱥᱞᱟᱵ ᱠᱮᱞᱠᱩᱞᱮᱴᱚᱨ ᱞᱮᱠᱟ ᱢᱤᱛ ᱤᱱᱡᱤᱱ ᱨᱮ ᱞᱮᱠᱷᱟᱟᱠᱟᱱᱟ',
     'Less tax without them': 'ᱱᱚᱣᱟ ᱵᱟᱹᱱᱩᱜ ᱴᱮᱠᱥ ᱠᱟᱴᱟᱣ',
     'Your other income, and any other gains you entered': 'ᱟᱢᱟᱜ ᱮᱴᱟᱜ ᱟᱨᱡᱟᱣ, ᱟᱨ ᱟᱢ ᱚᱞᱟᱠᱟᱱ ᱮᱴᱟᱜ ᱞᱟᱵᱷ',
-    'STT (securities transaction tax) is not deducted from the gain. Short-term gains need STT on the sale; long-term gains on listed shares need it on the purchase as well, with exceptions the government has notified. Rates are for sales from 23 July 2024.': 'STT (securities transaction tax) ᱞᱟᱵᱷ ᱠᱷᱚᱱ ᱵᱟᱝ ᱠᱟᱴᱟᱣ ᱚᱜᱼᱟ᱾ ᱦᱩᱰᱤᱧ ᱚᱠᱛᱮ ᱞᱟᱵᱷ ᱞᱟᱹᱜᱤᱫ ᱟᱠᱷᱨᱤᱧ ᱨᱮ STT ᱡᱚᱨᱩᱨᱤ; ᱞᱤᱥᱴᱮᱰ ᱥᱮᱭᱟᱨ ᱨᱮᱭᱟᱜ ᱡᱤᱞᱤᱧ ᱚᱠᱛᱮ ᱞᱟᱵᱷ ᱞᱟᱹᱜᱤᱫ ᱠᱤᱨᱤᱧ ᱨᱮ ᱦᱚ ᱡᱚᱨᱩᱨᱤ, ᱥᱚᱨᱠᱟᱨ ᱱᱚᱴᱤᱯᱷᱟᱤ ᱟᱠᱟᱱ ᱪᱷᱩᱴ ᱵᱟᱦᱨᱮ᱾ ᱨᱮᱴ 23 ᱡᱩᱞᱟᱭ 2024 ᱠᱷᱚᱱ ᱟᱠᱷᱨᱤᱧ ᱞᱟᱹᱜᱤᱫ ᱠᱟᱱᱟ᱾',
+    'STT (securities transaction tax) is not deducted from the gain. Short-term gains need STT on the sale; long-term gains on listed shares need it on the purchase as well, with exceptions the government has notified. Rates are for sales from 23 July 2024.': 'STT (ᱥᱤᱠᱭᱳᱨᱤᱴᱤ ᱞᱮᱱᱫᱮᱱ ᱴᱮᱠᱥ) ᱞᱟᱵᱷ ᱠᱷᱚᱱ ᱵᱟᱝ ᱠᱟᱴᱟᱣ ᱚᱜᱼᱟ᱾ ᱦᱩᱰᱤᱧ ᱚᱠᱛᱮ ᱞᱟᱵᱷ ᱞᱟᱹᱜᱤᱫ ᱟᱠᱷᱨᱤᱧ ᱨᱮ STT ᱡᱚᱨᱩᱨᱤ; ᱞᱤᱥᱴᱮᱰ ᱥᱮᱭᱟᱨ ᱨᱮᱭᱟᱜ ᱡᱤᱞᱤᱧ ᱚᱠᱛᱮ ᱞᱟᱵᱷ ᱞᱟᱹᱜᱤᱫ ᱠᱤᱨᱤᱧ ᱨᱮ ᱦᱚ ᱡᱚᱨᱩᱨᱤ, ᱥᱚᱨᱠᱟᱨ ᱱᱚᱴᱤᱯᱷᱟᱤ ᱟᱠᱟᱱ ᱪᱷᱩᱴ ᱵᱟᱦᱨᱮ᱾ ᱨᱮᱴ 23 ᱡᱩᱞᱟᱭ 2024 ᱠᱷᱚᱱ ᱟᱠᱷᱨᱤᱧ ᱞᱟᱹᱜᱤᱫ ᱠᱟᱱᱟ᱾',
     'Bought': 'ᱠᱤᱨᱤᱧ',
     'Sold': 'ᱟᱠᱷᱨᱤᱧ',
 }
@@ -244,3 +244,15 @@ P = [
     ('^Tax on my share sales for (\\d{4}-\\d{2}): (−?₹[\\d,.]+) on gains of (−?₹[\\d,.]+)\\.$',
      '$1 ᱨᱮ ᱤᱧᱟᱜ ᱥᱮᱭᱟᱨ ᱟᱠᱷᱨᱤᱧ ᱨᱮ ᱴᱮᱠᱥ: $3 ᱞᱟᱵᱷ ᱨᱮ $2.'),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Taken as listed":
+        "ᱞᱤᱥᱴᱮᱰ ᱞᱮᱠᱟ ᱞᱮᱠᱷᱟᱟᱠᱟᱱ",
+    "Regime and residence":
+        "ᱨᱤᱡᱤᱢ ᱟᱨ ᱛᱟᱦᱮᱸ ᱡᱟᱭᱜᱟ",
+    "New, resident":
+        "ᱱᱟᱣᱟ, ᱨᱮᱡᱤᱰᱮᱱᱴ",
+    "Inherited, a gift?":
+        "ᱣᱟᱨᱤᱥ ᱛᱮ ᱧᱟᱢᱟᱠᱟᱱ, ᱥᱮ ᱫᱟᱱ?",
+})

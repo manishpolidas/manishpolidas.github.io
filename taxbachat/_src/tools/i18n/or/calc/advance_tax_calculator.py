@@ -22,3 +22,23 @@ PAGE = dict(
         "ଅନୁମାନିତ (presumptive) ଆୟ ଥିବା ଲୋକେ ପୂରା ଅଗ୍ରିମ ଟିକସ 15 ମାର୍ଚ୍ଚ ସୁଦ୍ଧା ଥରକେ ଦେଇପାରନ୍ତି।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Open e-Pay Tax on the income tax e-filing portal.":
+        "ଆୟକର ଇ-ଫାଇଲିଂ ପୋର୍ଟାଲରେ ଇ-ପେ ଟ୍ୟାକ୍ସ (e-Pay Tax) ଖୋଲନ୍ତୁ।",
+    "Pay, then keep the challan: you enter it in your return.":
+        "ଦିଅନ୍ତୁ, ପରେ ଚାଲାଣ ରଖନ୍ତୁ: ତାହା ଆପଣଙ୍କୁ ରିଟର୍ନରେ ଦେବାକୁ ହେବ।",
+    "300, self-assessment tax":
+        "300, ସ୍ୱ-ମୂଲ୍ୟାଙ୍କନ ଟିକସ (self-assessment tax)",
+    "100, advance tax":
+        "100, ଅଗ୍ରିମ ଟିକସ (advance tax)",
+})
+P += [
+    (r"^How to pay (−?₹[\d,.]+)$",
+     "$1 କିପରି ଦେବେ"),
+    (r"^Choose challan ITNS 280N, tax year (\d{4}-\d{2}) and minor head (300, self-assessment tax|100, advance tax)\.$",
+     "ଚାଲାଣ ITNS 280N, ଟିକସ ବର୍ଷ $1 ଓ ମାଇନର ହେଡ୍ (minor head) $2 ବାଛନ୍ତୁ।"),
+    (r"^Choose challan ITNS 280N, tax year (\d{4}-\d{2}) and minor head (300, self-assessment tax|100, advance tax)\. Add the interest, (−?₹[\d,.]+): (−?₹[\d,.]+) in all\.$",
+     "ଚାଲାଣ ITNS 280N, ଟିକସ ବର୍ଷ $1 ଓ ମାଇନର ହେଡ୍ (minor head) $2 ବାଛନ୍ତୁ। ସୁଧ $3 ଯୋଡ଼ନ୍ତୁ: ମୋଟ $4।"),
+]

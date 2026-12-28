@@ -42,7 +42,7 @@ PAGE = dict(
         "असहमत हों तो पोर्टल पर जवाब दें।",
         "<b>रिटर्न में कमी है या जाँच के लिए चुना गया।</b> नोटिस का जवाब उसकी तारीख़ तक दें।"]),
           ("रिफंड की स्थिति देखें", [
-        "अपने PAN और पासवर्ड से ई-फ़ाइलिंग पोर्टल पर लॉग इन करें, फिर e-File, Income Tax Returns, View Filed Returns में जाकर रिटर्न "
+        "अपने PAN और पासवर्ड से ई-फ़ाइलिंग पोर्टल पर लॉग इन करें, फिर <span lang=\"en-IN\">e-File, Income Tax Returns, View Filed Returns</span> में जाकर रिटर्न "
         "खोलें। वहाँ दिखता है कि रिटर्न सत्यापित और प्रोसेस हुआ या नहीं, और रिफंड जारी हुआ या अटक गया।",
         "रिफंड के नाम पर फ़ोन करने वाले किसी को भी अपना पासवर्ड या OTP कभी न बताएँ।",
         "रिफंड नहीं पहुँचा तो पोर्टल पर Services, Refund Reissue में Create Refund Reissue Request से फिर से माँगें: सत्यापित खाता चुनें, "
@@ -141,8 +141,8 @@ P = [
     (r"^0\.5% × (\d+) months × " + A + r"$", "0.5% × $1 महीने × $2"),
     (r"^Paid less tax; the " + A + r" of interest comes on top$", "भरी रकम में से कर घटाकर; $1 का ब्याज इसके ऊपर आता है"),
     (r"^Interest on a refund is taxable in the year you receive it\. Check your refund status on the " + LNK + r"e-filing portal</a> under e-File, Income Tax Returns, View Filed Returns; never share your password or OTP with anyone who calls about a refund\.$",
-     "रिफंड पर मिला ब्याज उसी साल की आय है जिसमें वह मिलता है, और उस पर कर लगता है। रिफंड की स्थिति $1ई-फ़ाइलिंग पोर्टल</a> पर e-File, "
-     "Income Tax Returns, View Filed Returns में देखें; रिफंड के नाम पर फ़ोन करने वाले किसी को भी अपना पासवर्ड या OTP कभी न बताएँ।"),
+     "रिफंड पर मिला ब्याज उसी साल की आय है जिसमें वह मिलता है, और उस पर कर लगता है। रिफंड की स्थिति $1ई-फ़ाइलिंग पोर्टल</a> पर "
+     "<span lang=\"en-IN\">e-File, Income Tax Returns, View Filed Returns</span> में देखें; रिफंड के नाम पर फ़ोन करने वाले किसी को भी अपना पासवर्ड या OTP कभी न बताएँ।"),
     (r"^Interest on a refund is taxable in the year you receive it\. Check your refund status on the$",
      "रिफंड पर मिला ब्याज उसी साल की आय है जिसमें वह मिलता है, और उस पर कर लगता है। रिफंड की स्थिति यहाँ देखें:"),
     (r"^under e-File, Income Tax Returns, View Filed Returns; never share your password or OTP with anyone who calls about a refund\.$",

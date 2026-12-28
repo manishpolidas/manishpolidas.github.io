@@ -123,3 +123,11 @@ P = [
      "$1 ವರ್ಷ ವಯಸ್ಸಿನಲ್ಲಿ ನೀವು $2 ಗುಂಪಿನಲ್ಲಿದ್ದೀರಿ: ಹಳೆಯ ಪದ್ಧತಿಯಲ್ಲಿ ಆದಾಯದ ಮೊದಲ $3 ನಿವಾಸಿಗಳಿಗೆ ಮಾತ್ರ ತೆರಿಗೆ-ಮುಕ್ತ, ಆದ್ದರಿಂದ ಅನಿವಾಸಿಗಳಿಗೆ ತೆರಿಗೆ ₹2.5 ಲಕ್ಷದಿಂದ ಶುರುವಾಗುತ್ತದೆ."),
     (r"^My tax as a senior citizen for (\d{4}-\d{2}): " + A + r" in the (new|old) regime\.$", "ಹಿರಿಯ ನಾಗರಿಕನಾಗಿ $1ಕ್ಕೆ ನನ್ನ ತೆರಿಗೆ: $3 ಪದ್ಧತಿಯಲ್ಲಿ $2."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "SCSS, annuity or rent":
+        "SCSS, ಆನ್ಯುಟಿ ಅಥವಾ ಬಾಡಿಗೆ",
+    "Open if you have any other income":
+        "ಬೇರೆ ಆದಾಯವಿದ್ದರೆ ತೆರೆಯಿರಿ",
+})

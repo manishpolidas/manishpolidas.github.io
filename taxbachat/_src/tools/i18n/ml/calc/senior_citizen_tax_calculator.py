@@ -123,3 +123,11 @@ P = [
      "$1 വയസ്സ് നിങ്ങളെ $2 വിഭാഗത്തിലാക്കുന്നു: പഴയ രീതിയിൽ വരുമാനത്തിന്റെ ആദ്യ $3 റസിഡന്റുകൾക്ക് മാത്രം നികുതിയില്ലാത്തതാണ്, അതിനാൽ നോൺ-റസിഡന്റുകൾക്ക് ₹2.5 ലക്ഷത്തിൽ തുടങ്ങും."),
     (r"^My tax as a senior citizen for (\d{4}-\d{2}): " + A + r" in the (new|old) regime\.$", "$1-ൽ മുതിർന്ന പൗരൻ എന്ന നിലയിൽ എന്റെ നികുതി: $3 രീതിയിൽ $2."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "SCSS, annuity or rent":
+        "SCSS, ആന്വിറ്റി അല്ലെങ്കിൽ വാടക",
+    "Open if you have any other income":
+        "മറ്റ് വരുമാനം ഉണ്ടെങ്കിൽ തുറക്കുക",
+})

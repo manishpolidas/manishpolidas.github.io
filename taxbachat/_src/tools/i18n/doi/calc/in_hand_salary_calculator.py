@@ -22,3 +22,9 @@ PAGE = dict(
         "आखरी गल्ल तुंदी तनखाह पर्ची (payslip) कीती ऐ: नियोक्ता किश म्हीनें च मता TDS कट्टी सकदे न।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
+        "बदलदी तनखाह, मूल तनखाह, PF, कराया जां परानी व्यवस्था। इंदे चा किश बी लागू होऐ तां खोह्‌लो",
+})

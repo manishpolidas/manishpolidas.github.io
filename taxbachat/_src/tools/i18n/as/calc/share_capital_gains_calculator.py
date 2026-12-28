@@ -174,3 +174,15 @@ P = [
     (r"^The first " + A + r" a year \(section 198 of the Income-tax Act, 2025; 112A before\)$", "বছৰৰ প্ৰথম $1 (আয়কৰ আইন, 2025 ৰ ধাৰা 198; আগতে 112A)"),
     (r"^Tax on my share sales for (\d{4}-\d{2}): " + A + r" on gains of " + A + r"\.$", "$1 ত মোৰ শ্বেয়াৰ বিক্ৰীৰ কৰ: $3 লাভত $2।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Taken as listed":
+        "লিষ্টেড বুলি ধৰা হৈছে",
+    "Regime and residence":
+        "ব্যৱস্থা আৰু নিবাস",
+    "New, resident":
+        "নতুন, নিবাসী",
+    "Inherited, a gift?":
+        "উত্তৰাধিকাৰত পোৱা, বা উপহাৰ?",
+})

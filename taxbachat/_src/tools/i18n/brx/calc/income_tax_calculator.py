@@ -22,3 +22,13 @@ PAGE = dict(
         "गाहायनि हिसाबआव आगान फ्रोमबो दिन्थियो, जाहाते नोंथांनि Form 16 जों रुजु खालामनो हायो।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "About this much TDS a month, if your employer spreads it over 12 months":
+        "हाबा होग्राया बेखौ 12 दानाव रानोब्ला, मोनफ्रोम दानाव एसेबां TDS",
+    "About this much TDS a month, if your employer spreads it over 12 months and you have told them you want the old regime":
+        "हाबा होग्राया बेखौ 12 दानाव रानोब्ला, मोनफ्रोम दानाव एसेबां TDS (आरो नोंथाङा गोजाम बेबस्था नागिरो होनना बिथांखौ खोन्थाबाय)",
+    "Open if you are 60 or older, a non-resident, or want another year":
+        "नोंथांनि बैसोआ 60 एबा बांसिन जाब्ला, नोंथाङा थाग्रा नङा (non-resident) जाब्ला, एबा गुबुन बोसोर नांगौब्ला खुलि",
+})

@@ -21,3 +21,9 @@ PAGE = dict(
         "താങ്ങാനാവാത്ത ലോക്ക്-ഇൻ ഉള്ള നിക്ഷേപം നികുതിക്കുവേണ്ടി മാത്രം ചെയ്യരുത്."])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, home loan, health premium, NPS, age. Any of these can change the answer":
+        "HRA, ഭവന വായ്പ, ആരോഗ്യ പ്രീമിയം, NPS, പ്രായം. ഇവയിൽ ഏതും ഉത്തരം മാറ്റിയേക്കാം",
+})

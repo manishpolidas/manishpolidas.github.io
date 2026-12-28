@@ -184,3 +184,33 @@ P = [
     (r"^My gratuity works out at " + A + r", of which " + A + r" is tax-free\.$", "నా గ్రాట్యుటీ $1 అవుతుంది, అందులో $2 పన్ను లేనిది."),
     (r"^My gratuity paid while still in the job is " + A + r", all of it taxable\.$", "ఉద్యోగంలో ఉండగా వచ్చిన నా గ్రాట్యుటీ $1, మొత్తంపై పన్ను."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "<b>Less than one year is not settled.</b> Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "<b>ఏడాది కంటే తక్కువ విషయం తేలలేదు.</b> నిర్ణీత కాలం ముగిసినప్పుడు సెక్షన్ 53 ఐదేళ్ల షరతును తీసేస్తుంది, ఏడాది కనీస కాలాన్ని చెప్పదు. కానీ గ్రాట్యుటీ “ఏడాది నిరంతర సర్వీసు తర్వాత” మొదలవుతుందని ప్రభుత్వ ప్రెస్ నోట్లు చెబుతున్నాయి. యజమాని నిరాకరించవచ్చు; కారణాన్ని రాతపూర్వకంగా అడగండి.",
+    "This is for a written contract that ran to its end date. If you resigned early, the five-year wait may still apply.":
+        "ఇది చివరి తేదీ వరకు సాగిన రాతపూర్వక కాంట్రాక్ట్‌కు. మీరు ముందే రాజీనామా చేసి ఉంటే, ఐదేళ్ల షరతు ఇంకా వర్తించవచ్చు.",
+    "The Code does not spell out how to count part of a year, so treat this as an estimate. The tax shown on this page is on the main result, not on this figure.":
+        "సంవత్సరంలో కొంత భాగాన్ని ఎలా లెక్కించాలో కోడ్ స్పష్టంగా చెప్పదు, కాబట్టి దీన్ని అంచనాగా తీసుకోండి. ఈ పేజీలో చూపిన పన్ను ప్రధాన ఫలితంపై, ఈ మొత్తంపై కాదు.",
+    "Contract ended, death, still working, government job":
+        "కాంట్రాక్ట్ ముగిసింది, మరణం, ఇంకా ఉద్యోగంలో, ప్రభుత్వ ఉద్యోగం",
+    "DA and total pay. Can raise your gratuity":
+        "DA, మొత్తం జీతం. దీనివల్ల గ్రాట్యుటీ పెరగవచ్చు",
+    "Salary, regime and age":
+        "జీతం, విధానం, వయసు",
+    "Less than one year is not settled. Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "ఏడాది కంటే తక్కువ విషయం తేలలేదు. నిర్ణీత కాలం ముగిసినప్పుడు సెక్షన్ 53 ఐదేళ్ల షరతును తీసేస్తుంది, ఏడాది కనీస కాలాన్ని చెప్పదు. కానీ గ్రాట్యుటీ “ఏడాది నిరంతర సర్వీసు తర్వాత” మొదలవుతుందని ప్రభుత్వ ప్రెస్ నోట్లు చెబుతున్నాయి. యజమాని నిరాకరించవచ్చు; కారణాన్ని రాతపూర్వకంగా అడగండి.",
+})
+P += [
+    (r"^By exact time served: about (−?₹[\d,.]+)$",
+     "సర్వీసు కచ్చితమైన సమయం ప్రకారం: సుమారు $1"),
+    (r"^The Code on Social Security, 2020 says gratuity for a fixed-term contract is paid “on pro rata basis”: in step with the time you worked\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "నిర్ణీత కాల కాంట్రాక్ట్ గ్రాట్యుటీని “అనుపాత ప్రాతిపదికన” చెల్లించాలని సామాజిక భద్రతా కోడ్, 2020 చెబుతుంది: మీరు పనిచేసిన సమయానికి తగ్గట్టు. కచ్చితంగా $1 లెక్కిస్తే: $2 × 15 ÷ 26 × $3 సంవత్సరాలు = $4$5."),
+    (r"^If the employee died, the Code on Social Security, 2020 says gratuity is paid “on pro rata basis”: in step with the time worked\. For disablement it does not say this\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "ఉద్యోగి మరణిస్తే, గ్రాట్యుటీని “అనుపాత ప్రాతిపదికన” చెల్లించాలని సామాజిక భద్రతా కోడ్, 2020 చెబుతుంది: పనిచేసిన సమయానికి తగ్గట్టు. వైకల్యం విషయంలో అది ఇలా చెప్పదు. కచ్చితంగా $1 లెక్కిస్తే: $2 × 15 ÷ 26 × $3 సంవత్సరాలు = $4$5."),
+    (r"^, held to the (−?₹[\d,.]+) ceiling$",
+     ", $1 గరిష్ఠ పరిమితికి కుదించినది"),
+    (r"^The main result on this page shows (−?₹[\d,.]+), because it counts whole years only\.$",
+     "ఈ పేజీ ప్రధాన ఫలితం $1 చూపిస్తుంది, ఎందుకంటే అది పూర్తి సంవత్సరాలనే లెక్కిస్తుంది."),
+]

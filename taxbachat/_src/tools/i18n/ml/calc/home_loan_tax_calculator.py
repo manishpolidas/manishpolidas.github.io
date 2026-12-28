@@ -162,3 +162,13 @@ P = [
      "സ്വന്തം പണത്തിൽ നിന്ന് അടയ്ക്കുന്ന, വായ്പക്കാരൻ കൂടിയായ ഓരോ സഹ ഉടമയും സ്വന്തം വിഹിതം സ്വന്തം റിട്ടേണിൽ, സ്വന്തം $1, $2 പരിധികളോടെ ക്ലെയിം ചെയ്യുന്നു."),
     (r"^My home loan saves me " + A + r" in tax this year\.$", "എന്റെ ഭവന വായ്പ ഈ വർഷം എനിക്ക് $1 നികുതി ലാഭിക്കുന്നു."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA, EPF, 80C; മറ്റ് വരുമാനവും പ്രായവും",
+    "Joint loan, or a loan for repairs":
+        "സംയുക്ത വായ്പ, അല്ലെങ്കിൽ അറ്റകുറ്റപ്പണിക്കുള്ള വായ്പ",
+    "Can lower what you can claim":
+        "നിങ്ങൾക്ക് അവകാശപ്പെടാവുന്നത് ഇത് കുറച്ചേക്കാം",
+})

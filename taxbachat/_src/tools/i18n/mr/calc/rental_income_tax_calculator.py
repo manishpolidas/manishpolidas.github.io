@@ -156,3 +156,29 @@ P = [
     (r"^My income from a let-out house this year is " + A + r" after the 30% deduction and interest\.$",
      "30% वजावट आणि व्याजानंतर या वर्षी भाड्याच्या घरापासून माझे उत्पन्न $1 आहे."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.":
+        "केवळ उशिरा रिटर्न भरल्याने घराचा तोटा रद्द होत नाही (कलम 121 मध्ये त्याचा उल्लेख नाही). पण उशिरा भरणाऱ्या पगारदारावर नवीन करप्रणालीत कर लागतो, जिथे हे पान तोटा पुढे जात नाही असे धरते.",
+    "<b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "<b>आधीचा तोटा कुठून आला ते पाहा.</b> तुम्ही स्वतः राहता त्या घराच्या कर्जाच्या व्याजातून झालेला तोटा नवीन करप्रणालीत वजा होत नाही (कलम 202(2)(b)). तुमचा तोटा तसा असेल, तर नवीन करप्रणालीचा कर इथे दाखवल्यापेक्षा जास्त असेल.",
+    "Empty months, co-owners or unpaid rent":
+        "रिकामे महिने, सह-मालक किंवा न मिळालेले भाडे",
+    "Also a rent below the market":
+        "बाजारापेक्षा कमी भाडेही",
+    "Earlier interest or loss":
+        "आधीचे व्याज किंवा तोटा",
+    "Before it was finished":
+        "घर पूर्ण होण्यापूर्वीचे",
+    "Matters above ₹50,000 a month":
+        "महिन्याला ₹50,000 पेक्षा जास्त असेल तर महत्त्वाचे",
+    "Check where the earlier loss came from. The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "आधीचा तोटा कुठून आला ते पाहा. तुम्ही स्वतः राहता त्या घराच्या कर्जाच्या व्याजातून झालेला तोटा नवीन करप्रणालीत वजा होत नाही (कलम 202(2)(b)). तुमचा तोटा तसा असेल, तर नवीन करप्रणालीचा कर इथे दाखवल्यापेक्षा जास्त असेल.",
+})
+P += [
+    (r"^<b>Another reading\.</b> Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the (<a [^>]+>)vacancy and unpaid rent checker</a> shows both\.$",
+     "<b>आणखी एक अर्थ.</b> भाडे “अशा रिकामे राहण्यामुळे” कमी असेल तेव्हा कलम 21(2) हा दिलासा देते. रिकामे महिने नसते तरी तुमचे भाडे $1 पेक्षा कमीच असते, म्हणून अधिकारी म्हणू शकतो की रिकामे राहणे हे कारण नाही, आणि $2 हे वार्षिक मूल्य धरू शकतो. हे पान तुम्हाला मिळालेले भाडे घेते; $3रिकामे घर आणि न मिळालेल्या भाड्याची तपासणी</a> दोन्ही दाखवते."),
+    (r"^(−?₹[\d,.]+)nother reading\. Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the vacancy and unpaid rent checker shows both\.$",
+     "आणखी एक अर्थ. भाडे “अशा रिकामे राहण्यामुळे” कमी असेल तेव्हा कलम 21(2) हा दिलासा देते. रिकामे महिने नसते तरी तुमचे भाडे $1 पेक्षा कमीच असते, म्हणून अधिकारी म्हणू शकतो की रिकामे राहणे हे कारण नाही, आणि $2 हे वार्षिक मूल्य धरू शकतो. हे पान तुम्हाला मिळालेले भाडे घेते; रिकामे घर आणि न मिळालेल्या भाड्याची तपासणी दोन्ही दाखवते."),
+]

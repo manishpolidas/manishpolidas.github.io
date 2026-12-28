@@ -178,3 +178,33 @@ P = [
     (r"^My gratuity works out at " + A + r", of which " + A + r" is tax-free\.$", "ನನ್ನ ಗ್ರಾಚ್ಯುಟಿ $1 ಆಗುತ್ತದೆ, ಅದರಲ್ಲಿ $2 ತೆರಿಗೆ-ಮುಕ್ತ."),
     (r"^My gratuity paid while still in the job is " + A + r", all of it taxable\.$", "ಕೆಲಸದಲ್ಲಿರುವಾಗ ಸಿಕ್ಕ ನನ್ನ ಗ್ರಾಚ್ಯುಟಿ $1, ಪೂರ್ತಿ ತೆರಿಗೆಗೆ ಒಳಪಡುತ್ತದೆ."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "<b>Less than one year is not settled.</b> Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "<b>ಒಂದು ವರ್ಷಕ್ಕಿಂತ ಕಡಿಮೆ ಇದ್ದರೆ ವಿಷಯ ಇತ್ಯರ್ಥವಾಗಿಲ್ಲ.</b> ನಿಗದಿತ ಅವಧಿ ಮುಗಿದಾಗ ಸೆಕ್ಷನ್ 53 ಐದು ವರ್ಷದ ಷರತ್ತನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ ಮತ್ತು ಒಂದು ವರ್ಷದ ಕನಿಷ್ಠ ಅವಧಿಯನ್ನು ಹೇಳುವುದಿಲ್ಲ. ಆದರೆ ಗ್ರಾಚ್ಯುಟಿ “ಒಂದು ವರ್ಷದ ನಿರಂತರ ಸೇವೆಯ ನಂತರ” ಶುರುವಾಗುತ್ತದೆ ಎಂದು ಸರ್ಕಾರದ ಪತ್ರಿಕಾ ಟಿಪ್ಪಣಿಗಳು ಹೇಳುತ್ತವೆ. ಉದ್ಯೋಗದಾತರು ನಿರಾಕರಿಸಬಹುದು; ಕಾರಣವನ್ನು ಬರಹದಲ್ಲಿ ಕೇಳಿ.",
+    "This is for a written contract that ran to its end date. If you resigned early, the five-year wait may still apply.":
+        "ಇದು ಕೊನೆಯ ದಿನಾಂಕದವರೆಗೆ ನಡೆದ ಲಿಖಿತ ಒಪ್ಪಂದಕ್ಕೆ. ನೀವು ಮೊದಲೇ ರಾಜೀನಾಮೆ ಕೊಟ್ಟಿದ್ದರೆ, ಐದು ವರ್ಷದ ಷರತ್ತು ಇನ್ನೂ ಅನ್ವಯಿಸಬಹುದು.",
+    "The Code does not spell out how to count part of a year, so treat this as an estimate. The tax shown on this page is on the main result, not on this figure.":
+        "ಅಪೂರ್ಣ ವರ್ಷವನ್ನು ಹೇಗೆ ಎಣಿಸಬೇಕು ಎಂದು ಸಂಹಿತೆ ಸ್ಪಷ್ಟವಾಗಿ ಹೇಳುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಇದನ್ನು ಅಂದಾಜು ಎಂದು ಪರಿಗಣಿಸಿ. ಈ ಪುಟದಲ್ಲಿ ತೋರಿಸಿದ ತೆರಿಗೆ ಮುಖ್ಯ ಫಲಿತಾಂಶದ ಮೇಲೆ, ಈ ಅಂಕಿಯ ಮೇಲೆ ಅಲ್ಲ.",
+    "Contract ended, death, still working, government job":
+        "ಒಪ್ಪಂದ ಮುಗಿದಿದೆ, ಮರಣ, ಇನ್ನೂ ಕೆಲಸದಲ್ಲಿದ್ದೇನೆ, ಸರ್ಕಾರಿ ಕೆಲಸ",
+    "DA and total pay. Can raise your gratuity":
+        "DA ಮತ್ತು ಒಟ್ಟು ಸಂಬಳ. ಇದರಿಂದ ಗ್ರಾಚ್ಯುಟಿ ಹೆಚ್ಚಾಗಬಹುದು",
+    "Salary, regime and age":
+        "ಸಂಬಳ, ಪದ್ಧತಿ ಮತ್ತು ವಯಸ್ಸು",
+    "Less than one year is not settled. Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "ಒಂದು ವರ್ಷಕ್ಕಿಂತ ಕಡಿಮೆ ಇದ್ದರೆ ವಿಷಯ ಇತ್ಯರ್ಥವಾಗಿಲ್ಲ. ನಿಗದಿತ ಅವಧಿ ಮುಗಿದಾಗ ಸೆಕ್ಷನ್ 53 ಐದು ವರ್ಷದ ಷರತ್ತನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ ಮತ್ತು ಒಂದು ವರ್ಷದ ಕನಿಷ್ಠ ಅವಧಿಯನ್ನು ಹೇಳುವುದಿಲ್ಲ. ಆದರೆ ಗ್ರಾಚ್ಯುಟಿ “ಒಂದು ವರ್ಷದ ನಿರಂತರ ಸೇವೆಯ ನಂತರ” ಶುರುವಾಗುತ್ತದೆ ಎಂದು ಸರ್ಕಾರದ ಪತ್ರಿಕಾ ಟಿಪ್ಪಣಿಗಳು ಹೇಳುತ್ತವೆ. ಉದ್ಯೋಗದಾತರು ನಿರಾಕರಿಸಬಹುದು; ಕಾರಣವನ್ನು ಬರಹದಲ್ಲಿ ಕೇಳಿ.",
+})
+P += [
+    (r"^By exact time served: about (−?₹[\d,.]+)$",
+     "ಸೇವೆಯ ನಿಖರ ಅವಧಿಯ ಪ್ರಕಾರ: ಸುಮಾರು $1"),
+    (r"^The Code on Social Security, 2020 says gratuity for a fixed-term contract is paid “on pro rata basis”: in step with the time you worked\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "ನಿಗದಿತ ಅವಧಿಯ ಒಪ್ಪಂದಕ್ಕೆ ಗ್ರಾಚ್ಯುಟಿಯನ್ನು “ಅನುಪಾತದ ಆಧಾರದ ಮೇಲೆ” ಕೊಡಬೇಕು ಎಂದು ಸಾಮಾಜಿಕ ಭದ್ರತಾ ಸಂಹಿತೆ, 2020 ಹೇಳುತ್ತದೆ: ನೀವು ಕೆಲಸ ಮಾಡಿದ ಸಮಯಕ್ಕೆ ತಕ್ಕಂತೆ. ನಿಖರವಾಗಿ $1 ಎಣಿಸಿದರೆ: $2 × 15 ÷ 26 × $3 ವರ್ಷ = $4$5."),
+    (r"^If the employee died, the Code on Social Security, 2020 says gratuity is paid “on pro rata basis”: in step with the time worked\. For disablement it does not say this\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "ಉದ್ಯೋಗಿ ಮೃತಪಟ್ಟಿದ್ದರೆ, ಗ್ರಾಚ್ಯುಟಿಯನ್ನು “ಅನುಪಾತದ ಆಧಾರದ ಮೇಲೆ” ಕೊಡಬೇಕು ಎಂದು ಸಾಮಾಜಿಕ ಭದ್ರತಾ ಸಂಹಿತೆ, 2020 ಹೇಳುತ್ತದೆ: ಕೆಲಸ ಮಾಡಿದ ಸಮಯಕ್ಕೆ ತಕ್ಕಂತೆ. ಅಂಗವೈಕಲ್ಯಕ್ಕೆ ಅದು ಹೀಗೆ ಹೇಳುವುದಿಲ್ಲ. ನಿಖರವಾಗಿ $1 ಎಣಿಸಿದರೆ: $2 × 15 ÷ 26 × $3 ವರ್ಷ = $4$5."),
+    (r"^, held to the (−?₹[\d,.]+) ceiling$",
+     ", $1ರ ಗರಿಷ್ಠ ಮಿತಿಗೆ ಸೀಮಿತ"),
+    (r"^The main result on this page shows (−?₹[\d,.]+), because it counts whole years only\.$",
+     "ಈ ಪುಟದ ಮುಖ್ಯ ಫಲಿತಾಂಶ $1 ತೋರಿಸುತ್ತದೆ, ಏಕೆಂದರೆ ಅದು ಪೂರ್ಣ ವರ್ಷಗಳನ್ನು ಮಾತ್ರ ಎಣಿಸುತ್ತದೆ."),
+]

@@ -22,3 +22,9 @@ PAGE = dict(
         "अन्तिमं प्रमाणं भवतः वेतनपत्रम् (payslip): नियोक्तारः केषुचित् मासेषु अधिकं TDS कर्तयितुं शक्नुवन्ति।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
+        "परिवर्तनशीलवेतनं, मूलवेतनं, PF, भाटकं, पुरातनव्यवस्था वा। एतेषु किमपि प्रवर्तते चेत् उद्घाटयतु",
+})

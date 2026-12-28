@@ -5,7 +5,7 @@
   // ---- BEGIN round-88 gratuity-calculator (pro rata)
   // Code on Social Security, 2020, section 53: no five-year wait when a fixed term expires or on death (1), and "the employer
   // shall pay gratuity on pro rata basis" (2). How to count part years is this site's reading: years, months and days served.
-  // English on every language page. o: how, s (service), wages (after the 50% rule), shown (the page's own amount).
+  // o: how, s (service), wages (after the 50% rule), shown (the page's own amount).
   function proRata(o) {
     var yrs = LV.decimal(o.s), full = o.wages * 15 / 26 * yrs, amt = Math.round(Math.min(full, CEIL)), fixed = o.how === "fixed", under = o.s.y < 1;
     var p = [(fixed ? "The Code on Social Security, 2020 says gratuity for a fixed-term contract is paid “on pro rata basis”: in step with the time you worked." :
@@ -15,7 +15,7 @@
     if (fixed && under) p.push("<b>Less than one year is not settled.</b> Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.");
     if (fixed) p.push("This is for a written contract that ran to its end date. If you resigned early, the five-year wait may still apply.");
     p.push("The Code does not spell out how to count part of a year, so treat this as an estimate. The tax shown on this page is on the main result, not on this figure.");
-    return { amt: amt, html: '<div lang="en-IN"><h3>By exact time served: about ' + T.money(amt) + "</h3><ul class=\"bullets\">" + p.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>" };
+    return { amt: amt, html: '<div><h3>By exact time served: about ' + T.money(amt) + "</h3><ul class=\"bullets\">" + p.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>" };
   }
   // ---- END round-88 gratuity-calculator
 

@@ -22,3 +22,13 @@ PAGE = dict(
         "थल्लै दे हिसाब च हर कदम लभदा ऐ, तां जे तुस अपने Form 16 थमां मिलान करी सकन।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "About this much TDS a month, if your employer spreads it over 12 months":
+        "जेकर नियोक्ता इसगी 12 म्हीनें च बंडै, तां हर म्हीनै लगभग इन्ना TDS",
+    "About this much TDS a month, if your employer spreads it over 12 months and you have told them you want the old regime":
+        "जेकर नियोक्ता इसगी 12 म्हीनें च बंडै, तां हर म्हीनै लगभग इन्ना TDS (ते तुसें उ’नेंगी दस्सेआ ऐ जे तुसें गी परानी व्यवस्था चाहिदी ऐ)",
+    "Open if you are 60 or older, a non-resident, or want another year":
+        "जेकर तुंदी उमर 60 जां बद्ध ऐ, तुस अनिवासी ओ, जां कोई होर साल चाहिदा ऐ, तां खोह्‌लो",
+})

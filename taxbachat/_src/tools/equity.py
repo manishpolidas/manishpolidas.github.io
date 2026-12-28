@@ -488,22 +488,36 @@ def tools(ui):
         + fld("ug_{i}", "Gain or loss on it now", "₹. A loss with a minus, like -40,000", "-40,000", neg=True)
         + fld("vl_{i}", "Its value now", "₹. Optional: used to estimate trading costs", "1,00,000")
     )
+    # round-110 I8: the year's gains, one total of each kind of loss and the income; single holdings, dates and costs are folded.
+    # Every older box keeps its name and default, and a fold that holds a figure opens by itself (openFilled in static/tools.js).
     hv_form = (
-        ui.fs("Booked so far this year",
-              fld("g_st", "Short-term gains on listed shares and equity funds", "A net loss with a minus", "0", neg=True)
-              + fld("g_lt", "Long-term gains on listed shares and equity funds", "A net loss with a minus", "0", neg=True)
-              + ui.opt("Other gains and losses carried in",
+        ui.fs("Gains you have booked this year",
+              fld("g_st", "Short-term gains on listed shares and equity funds", "Held 12 months or less. A net loss with a minus", "0", neg=True)
+              + fld("g_lt", "Long-term gains on listed shares and equity funds", "Held over 12 months. A net loss with a minus", "0", neg=True),
+              "Your capital gains statement or broker’s profit and loss report shows these for the year to date.")
+        + ui.fs("Losses you could book",
+                fld("tl_st", "Short-term losses, in all", "Shares and equity funds you still hold, now below cost, held 12 months or less", "60,000", neg=True)
+                + fld("tl_lt", "Long-term losses, in all", "The same, held over 12 months", "0", neg=True),
+                "One total of each is enough. Your broker’s holdings report shows them as unrealised losses.")
+        + person(ui, fold=True)
+        + ui.opt("List your holdings one by one",
+            ui.rep("p", "Holdings you could sell", hrow, label="Holding", add="Add another holding", most=20,
+                 note="Shows which to sell, and which gains fit the free limit. Leave out any loss you have counted in the totals above."),
+            "Optional. For which to sell, and gains to book tax-free")
+        + ui.opt("Is there still time?",
+                 ui.date("sdt", "The day you plan to sell")
+                 + ui.date("ltd", "Last trading day on or before 31 March", "From your stock exchange’s holiday list. We don’t give this date: look it up."),
+                 "Optional. Check your sale date")
+        + ui.opt("Cost of trading", fld("cp", "Cost of selling and buying back, as a % of the value",
+                                       "About 0.25% for shares at a discount broker: STT on both sides, stamp duty, GST, charges. Mutual funds cost less.",
+                                       "0.25", dec=True, val="0.25")
+                 + fld("tl_vl", "What the holdings in your two totals are worth now", "₹. Used only to estimate the cost of selling them", "1,00,000"),
+                 "0.25% of the value unless you change it")
+        + ui.opt("Other gains, and losses from earlier years",
                        fld("g_sto", "Short-term gains on other assets", "Debt funds, unlisted shares: taxed at your slab rate", neg=True)
                        + fld("g_lto", "Long-term gains on other assets", "Taxed at 12.5%", neg=True)
                        + fld("bf_st", "Short-term losses brought forward", "Filed on time in earlier years")
-                       + fld("bf_lt", "Long-term losses brought forward", "Filed on time in earlier years")),
-              "Your capital gains statement or broker’s profit and loss report shows these for the year to date.")
-        + ui.rep("p", "Holdings you could sell", hrow, label="Holding", add="Add another holding", most=20,
-                 note="Your broker’s holdings report shows each one’s unrealised gain or loss.")
-        + person(ui)
-        + ui.fs("Cost of trading", fld("cp", "Cost of selling and buying back, as a % of the value",
-                                       "About 0.25% for shares at a discount broker: STT on both sides, stamp duty, GST, charges. Mutual funds cost less.",
-                                       "0.25", dec=True, val="0.25"))
+                       + fld("bf_lt", "Long-term losses brought forward", "Filed on time in earlier years"))
     )
     out.append(dict(
         slug="tax-loss-harvesting-calculator",
@@ -518,16 +532,15 @@ def tools(ui):
         keywords=["tax loss harvesting", "book losses", "set off", "carry forward", "loss", "1.25 lakh", "ltcg harvesting",
                   "march", "wash sale", "stcg", "unrealised"],
         h1="Tax-loss harvesting calculator",
-        lede="Enter the gains you have booked so far this year and the holdings you could sell. You see which losses are worth "
-             "booking to cut this year’s tax, which long-term gains you can book inside the ₹1.25 lakh free limit, "
-             "and what trading costs would eat.",
+        lede="Enter this year’s gains, the losses you could book and your income. See if selling at a loss before 31 March is worth "
+             "it, how much tax it saves, and how late you can leave it.",
         form=hv_form,
         script="t/eq-harvest.js",
         scripts=("t/eq-common.js",),
         example={"g_st": "100000", "g_lt": "50000", "nm_1": "Loss-making fund", "ak_1": "eq", "tm_1": "st", "ug_1": "-60000",
                  "vl_1": "100000", "nm_2": "Long-held shares", "ak_2": "eq", "tm_2": "lt", "ug_2": "300000", "vl_2": "500000",
                  "inc": "2000000", "regime": "new", "cp": "0.25"},
-        empty="Enter your gains so far and the holdings you could sell.",
+        empty="Enter your gains so far and the losses you could book.",
         related=["tax-loss-harvesting", "harvest-long-term-gains", "ltcg-exemption-on-shares", "carry-forward-losses",
                  "set-off-fo-losses", "long-term-holding-periods"],
         assume="Assumes tax year 2026-27 (to 31 March 2027), that you keep your other income as entered, and that the holdings are "
@@ -567,7 +580,9 @@ def tools(ui):
             ("Mistakes people make", ui.bullets([
                 "<b>Booking a long-term loss to cut short-term tax.</b> A long-term loss cannot reduce a short-term gain.",
                 "<b>Booking a long-term loss when long-term gains are under ₹1.25 lakh.</b> It would be wasted: those gains were not taxed anyway. It may still be worth carrying forward.",
-                "<b>Leaving it to the last day.</b> Sell a few trading days before 31 March, so settlement and holidays do not push the sale into the next year.",
+                "<b>Leaving it to the last day.</b> Shares settle the next trading day, and 31 March can be a market holiday. "
+                "So sell at the latest on the trading day before the year’s last trading day, and earlier if you can. Your stock exchange’s "
+                "holiday list has the date. For a mutual fund, ask the fund house which day’s price and date your order gets.",
                 "<b>Ignoring costs.</b> STT is paid on both the sale and the purchase of shares, and it is not allowed as a cost against the gain.",
                 "<b>Forgetting to file on time.</b> Losses carry forward only if the return that shows them is filed by the due date."])),
             ("Questions", ui.faq([

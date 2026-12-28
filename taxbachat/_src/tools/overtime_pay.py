@@ -57,7 +57,8 @@ def tools(ui):
         empty="Enter your monthly pay.",
         out_title="Your pay",
         rbar=True,
-        next=[("minimum-wage-checker", "Check if you are paid below the minimum wage", "en"),  # round-87 minimum-wage-checker
+        next=[("salary-not-paid-on-time", "Salary not paid at all? See how late it is and what to do", "en"),  # round-105
+              ("minimum-wage-checker", "Check if you are paid below the minimum wage", "en"),  # round-87 minimum-wage-checker
               ("statutory-bonus-calculator", "Check the yearly bonus the law gives you", "en"),
               ("full-and-final-settlement-calculator", "Leaving? Work out your final settlement"),
               ("in-hand-salary-calculator", "In-hand salary after unpaid leave, PF and tax")],

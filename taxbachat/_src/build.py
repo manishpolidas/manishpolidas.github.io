@@ -2187,6 +2187,9 @@ GUIDE_CALC.update({"co-own-a-rental": ("let-out-coowner-rent-splitter", "what ea
 # ---- BEGIN round-77 home-loan-2-lakh-eligibility (GUIDE_CALC addition: sections 21(7) and 22(2) of the 2025 Act)
 GUIDE_CALC.update({"two-self-occupied-homes": ("home-loan-2-lakh-eligibility", "the interest limit for both homes together")})
 # ---- END round-77 home-loan-2-lakh-eligibility
+# ---- BEGIN round-105 change-tax-regime-when-filing (GUIDE_CALC addition: section 202(4) of the 2025 Act)
+GUIDE_CALC.update({"file-on-time-to-keep-old-regime": ("change-tax-regime-when-filing", "refund or tax if you switch regime")})
+# ---- END round-105 change-tax-regime-when-filing
 
 
 def guide_calc(b):

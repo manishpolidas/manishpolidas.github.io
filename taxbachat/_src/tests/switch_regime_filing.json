@@ -1,0 +1,249 @@
+{
+ "page": "change-tax-regime-when-filing/",
+ "fn": "change-tax-regime-when-filing",
+ "today": "2026-12-28",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Nothing typed",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Page example. New: 18L-75k=17.25L: 20k+40k+60k+25k=1.45L x1.04=1,50,800. Old: 18L-50k-3L-1.5L-25k-50k-2L=10.25L: 1.12L+7,500=1.2L x1.04=1,24,800",
+   "in": {
+    "sal": 1800000,
+    "emp": "new",
+    "when": "time",
+    "biz": "no",
+    "age": 35,
+    "hra": 300000,
+    "c80": 150000,
+    "d80": 25000,
+    "nps": 50000,
+    "hl": 200000,
+    "tds": 150800
+   },
+   "expect": {
+    "n.taxNew": 150800,
+    "n.taxOld": 124800,
+    "n.save": 26000,
+    "n.bal": 26000,
+    "n.state": "switch",
+    "sub": "~Refund: about ₹26,000"
+   }
+  },
+  {
+   "name": "Same, filed late: new regime, nothing back",
+   "in": {
+    "sal": 1800000,
+    "emp": "new",
+    "when": "late",
+    "biz": "no",
+    "age": 35,
+    "hra": 300000,
+    "c80": 150000,
+    "d80": 25000,
+    "nps": 50000,
+    "hl": 200000,
+    "tds": 150800
+   },
+   "expect": {
+    "n.state": "lost",
+    "n.bal": 0,
+    "verdict": "~Filing late"
+   }
+  },
+  {
+   "name": "Clock past the due date closes it too",
+   "in": {
+    "sal": 1800000,
+    "emp": "new",
+    "when": "time",
+    "biz": "no",
+    "age": 35,
+    "hra": 300000,
+    "c80": 150000,
+    "d80": 25000,
+    "nps": 50000,
+    "hl": 200000,
+    "tds": 150800
+   },
+   "expect": {
+    "n.state": "lost",
+    "n.late": 1
+   },
+   "today": "2027-08-01"
+  },
+  {
+   "name": "On the due date it is still open",
+   "in": {
+    "sal": 1800000,
+    "emp": "new",
+    "when": "time",
+    "biz": "no",
+    "age": 35,
+    "hra": 300000,
+    "c80": 150000,
+    "d80": 25000,
+    "nps": 50000,
+    "hl": 200000,
+    "tds": 150800
+   },
+   "expect": {
+    "n.state": "switch"
+   },
+   "today": "2027-07-31"
+  },
+  {
+   "name": "Employer old, new is cheaper, late is fine: old 17.5L = 1.125L+2.25L=3.375L x1.04=3,51,000; back 2,00,200",
+   "in": {
+    "sal": 1800000,
+    "emp": "old",
+    "when": "late",
+    "biz": "no",
+    "age": 35,
+    "tds": 351000
+   },
+   "expect": {
+    "n.taxOld": 351000,
+    "n.bal": 200200,
+    "n.state": "switch"
+   }
+  },
+  {
+   "name": "Employer old and cheaper: stay",
+   "in": {
+    "sal": 1800000,
+    "emp": "old",
+    "when": "time",
+    "biz": "no",
+    "age": 35,
+    "hra": 300000,
+    "c80": 150000,
+    "d80": 25000,
+    "nps": 50000,
+    "hl": 200000,
+    "tds": 124800
+   },
+   "expect": {
+    "n.state": "stay",
+    "n.bal": 0
+   }
+  },
+  {
+   "name": "Employer old and cheaper, but filed late: pay 26,000",
+   "in": {
+    "sal": 1800000,
+    "emp": "old",
+    "when": "late",
+    "biz": "no",
+    "age": 35,
+    "hra": 300000,
+    "c80": 150000,
+    "d80": 25000,
+    "nps": 50000,
+    "hl": 200000,
+    "tds": 124800
+   },
+   "expect": {
+    "n.state": "lost",
+    "n.bal": -26000,
+    "sub": "~Tax still to pay"
+   }
+  },
+  {
+   "name": "Both nil at 5 lakh",
+   "in": {
+    "sal": 500000,
+    "emp": "new",
+    "when": "time",
+    "biz": "no",
+    "age": 35
+   },
+   "expect": {
+    "n.state": "same",
+    "n.save": 0,
+    "n.bal": null
+   }
+  },
+  {
+   "name": "Caps: 80C 2 lakh counts as 1.5 lakh, NPS 70,000 as 50,000, interest 3 lakh as 2 lakh",
+   "in": {
+    "sal": 1800000,
+    "emp": "new",
+    "when": "time",
+    "biz": "no",
+    "age": 35,
+    "hra": 300000,
+    "c80": 200000,
+    "d80": 25000,
+    "nps": 70000,
+    "hl": 300000
+   },
+   "expect": {
+    "n.taxOld": 124800
+   }
+  },
+  {
+   "name": "Employer NPS comes off both: new 16.25L = 1.25L x1.04 = 1,30,000; old 9.25L = 97,500 x1.04 = 1,01,400",
+   "in": {
+    "sal": 1800000,
+    "emp": "new",
+    "when": "time",
+    "biz": "no",
+    "age": 35,
+    "hra": 300000,
+    "c80": 150000,
+    "d80": 25000,
+    "nps": 50000,
+    "hl": 200000,
+    "enps": 100000
+   },
+   "expect": {
+    "n.taxNew": 130000,
+    "n.taxOld": 101400
+   }
+  },
+  {
+   "name": "Business income goes to the other page",
+   "in": {
+    "sal": 1800000,
+    "emp": "new",
+    "when": "time",
+    "biz": "yes",
+    "age": 35,
+    "hra": 300000,
+    "c80": 150000,
+    "d80": 25000,
+    "nps": 50000,
+    "hl": 200000
+   },
+   "expect": {
+    "n.state": "biz",
+    "verdict": "~different rules"
+   }
+  },
+  {
+   "name": "TDS of zero typed counts as given",
+   "in": {
+    "sal": 1800000,
+    "emp": "new",
+    "when": "time",
+    "biz": "no",
+    "age": 35,
+    "hra": 300000,
+    "c80": 150000,
+    "d80": 25000,
+    "nps": 50000,
+    "hl": 200000,
+    "tds": 0
+   },
+   "expect": {
+    "n.bal": -124800
+   }
+  }
+ ]
+}

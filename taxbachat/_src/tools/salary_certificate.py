@@ -82,7 +82,8 @@ def tools(ui):
         example={"cy": "2026", "c_sal": "1200000", "p_sal": "1200000", "c_tds": "60000", "p_tds": "72000"},
         empty="Choose the year, then enter the certificate and payslip figures.",
         out_title="What to correct",
-        next=[("missing-tds-chaser", "TDS is on the payslip, but not in Form 26AS", "en"),
+        next=[("change-tax-regime-when-filing", "Employer used the other tax regime? See if you can switch", "en"),  # round-105
+              ("missing-tds-chaser", "TDS is on the payslip, but not in Form 26AS", "en"),
               ("form-16-reader", "Work out your tax from the certificate"),
               ("form-123-perquisite-statement-checker", "Check the value of each perk", "en"),
               ("itr-without-form-130", "No certificate at all? File without it", "en"),  # round-103 itr-without-form-130

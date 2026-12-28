@@ -4621,6 +4621,26 @@ Q("pf-claim-rejected", "salary", "My PF claim was rejected. What should I do?",
   tl=["pf-claim-rejected", "name-mismatch-checker"], alt=["pf claim rejected reason", "epf withdrawal rejected", "date of exit missing pf", "pf bank account not verified", "pf claim reject ho gaya"],
   kw="pf epf claim rejected reject mismatch date of exit kyc grievance", s=["pib"], ck="2026-12-28")
 # ---- END round-104 itr-e-verification-checker, ppf-maturity-choices, pf-claim-rejected
+# ---- BEGIN round-105 change-tax-regime-when-filing, salary-not-paid-on-time, gst-notice-explainer (section 202(4) of the 2025 Act; Code on Wages sections 17, 45; CGST Act and Rules; read 28 December 2026)
+Q("switch-regime-at-filing", "regime", "My employer used the new regime. Can I claim the old one when I file?",
+  "Yes, if you have no business income and file by the due date. You pick the regime in the return, whatever your employer used (section 202(4)(b), old 115BAC). A late return is taxed in "
+  "the new regime. The page shows your saving, refund and the papers to keep.",
+  tl=["change-tax-regime-when-filing", "form-16-reader"], br=["file-on-time-to-keep-old-regime"],
+  alt=["employer deducted new regime can i claim old", "change regime while filing itr", "form 16 new regime want old", "forgot to tell employer old regime", "regime badalna itr"],
+  kw="employer used deducted new regime claim old switch change filing return", s=["itd"], ck="2026-12-28")
+Q("company-not-paying-salary", "salary", "My company has not paid my salary. What can I do?",
+  "Monthly pay is due by the 7th of the next month. After leaving, it is due within two working days. Write to the employer first, then claim at the labour office, normally within "
+  "three years. The page counts the days and gives a letter.",
+  tl=["salary-not-paid-on-time", "full-and-final-settlement-calculator"],
+  alt=["company not paying salary", "salary not paid on time", "salary delay complaint", "unpaid wages labour office", "salary nahi mili"],
+  kw="company employer not paying paid salary unpaid late wages complaint labour", s=["indiacode"], ck="2026-12-28")
+Q("gst-notice-received", "gst", "I got a GST notice. What does it mean and when must I reply?",
+  "Look for the form number. ASMT-10 asks about a mismatch, GSTR-3A means a missed return, REG-17 may cancel your registration, DRC-01 proposes a tax demand. Each has its own last date, and "
+  "a late reply can cost you. The page explains twelve of them.",
+  tl=["gst-notice-explainer", "gst-late-fee-interest-calculator"],
+  alt=["GST notice received DRC-01", "asmt-10 reply", "reg-17 reply time", "gstr-3a notice", "gst ka notice aaya"],
+  kw="gst notice drc-01 drc asmt-10 reg-17 gstr-3a show cause reply", s=["cbic"], ck="2026-12-28")
+# ---- END round-105 change-tax-regime-when-filing, salary-not-paid-on-time, gst-notice-explainer
 
 def pages(ui):
     E = ui.E

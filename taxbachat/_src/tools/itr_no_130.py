@@ -66,7 +66,8 @@ def tools(ui):
         example={"yr": "2025", "pn_1": "12", "pg_1": "100000", "pt_1": "6000", "ss": "1200000", "st": "54000"},
         empty="Choose the year, then add the pay and TDS from your payslips.",
         out_title="Your figures without the certificate",
-        next=[("income-tax-calculator", "Work out your tax on this salary"),
+        next=[("change-tax-regime-when-filing", "Employer used the other tax regime? See if you can switch", "en"),  # round-105
+              ("income-tax-calculator", "Work out your tax on this salary"),
               ("itr-e-verification-checker", "Not verified the return yet? See the last day", "en"),  # round-104
               ("missing-tds-chaser", "TDS still missing? Follow it up in steps", "en"),
               ("two-employers-tax-calculator", "Two jobs in one year? Add both"),

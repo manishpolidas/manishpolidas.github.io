@@ -34,7 +34,7 @@
         else if (k.head === "biz") biz += amt - exp;
         else oth += Math.max(0, amt - (k.id === "other" ? exp : 0));
         var under = k.thr > 0 && amt <= k.thr && k.mode !== "none";
-        if (under && !seen.thr) { seen.thr = 1; notes.push("A receipt at or below its yearly TDS limit is shown with no TDS. Check the limit on the " + a("tds-rate-finder", "TDS rate finder") + "."); }
+        if (under && !seen.thr) { seen.thr = 1; notes.push("A receipt at or below its yearly TDS limit is shown with no TDS. A single contract payment above ₹30,000 has TDS even if the year’s total is within ₹1 lakh. Check the limit on the " + a("tds-rate-finder", "TDS rate finder") + "."); }
         var r = under ? 0 : rate, t = amt * r;
         tdsAll += t; tdsBefore += t * before; tdsAfter += t * after;
         if (r > 0) baseAfter += amt * after;

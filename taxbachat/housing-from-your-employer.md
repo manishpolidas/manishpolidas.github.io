@@ -23,7 +23,7 @@ A house your employer owns and gives you is taxed on only 10% of your salary in 
 
 ## Watch out for
 
-- If the employer rents the flat for you, the value can be the rent it pays where that is lower; ask payroll.
+- If the employer rents the flat for you, the city bands don’t apply: the value is the lower of the rent it pays and 10% of your salary, in any city.
 - Furniture supplied with the house adds its own perk value.
 - Government employees are valued on the licence fee instead.
 

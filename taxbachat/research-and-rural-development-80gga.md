@@ -27,6 +27,6 @@ If you have no business or professional income, donations to approved scientific
 ## Watch out for
 
 - Old regime only.
-- Businesses that give to research claim under section 35 instead.
+- Businesses that give to research claim under section 45 (old section 35) instead.
 
 Page: https://manishpolidas.github.io/taxbachat/research-and-rural-development-80gga/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

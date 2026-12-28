@@ -49,6 +49,12 @@
     var phase = today > end ? "over" : cut ? (today <= cut ? "before" : "after") : "unknown";
     var endW = "31 March " + y1;
 
+    // round-110 I1: how much of the extra tax the return can still give back: everything short but leave travel, and after
+    // 31 March only what was already paid (rent, home-loan interest).
+    var fil = {};
+    ITEMS.forEach(function (it) { var k = it[0]; fil[k] = it[2] === "proof" || it[2] === "buy" && phase !== "over" ? Math.max(D[k], proven[k]) : proven[k]; });
+    var claim = extra ? Math.max(0, tP - tax(fil)) : 0;
+
     var acts = [], trows = [];
     ITEMS.forEach(function (it) {
       var k = it[0], gap = Math.max(0, D[k] - P[k]);
@@ -81,10 +87,16 @@
       acts.push("<li>" + a + "</li>");
     });
 
-    var o = { n: { tD: tD, tP: tP, extra: extra, left: left, planned: planned, after: after, extraM: extraM, gap: gapAll } };
+    var o = { n: { tD: tD, tP: tP, extra: extra, left: left, planned: planned, after: after, extraM: extraM, gap: gapAll, claim: claim } };
+    var back = !extra ? "" : claim ? " You can still get back about " + M(claim) + " of it when you file, if you " +
+      (phase === "over" ? "have the papers for the rent or loan interest you already paid." : "have paid, or pay by " + endW + ", and keep the proofs.")
+      : " Little of it can be claimed back when you file, on these figures.";
     if (!old) {
       o.verdict = "In the new regime, these proofs don’t change your TDS";
       o.sub = "The new regime doesn’t allow 80C (now section 123), 80D (now section 126), HRA, LTA or home-loan interest on a home you live in. Check the old regime only if you told payroll you chose it.";
+    } else if (!acts.length && !trows.length) {
+      o.verdict = "Now add what you declared";
+      o.sub = "Tick what you told payroll you would claim, then type what you declared and what you can prove.";
     } else if (!gapAll) {
       o.verdict = "Your proofs cover what you declared";
       o.sub = "Nothing more to buy or prove on these figures. Send the proofs to payroll by its date.";
@@ -93,12 +105,13 @@
       o.sub = "On these figures the items you can’t prove change no tax, for example because the 80C limit is already full.";
     } else if (left) {
       o.verdict = "About <em>" + M(extraM) + "</em> more TDS a payslip if the gap stays";
-      o.sub = M(extra) + " more tax for the year, over " + left + " payslip" + (left === 1 ? "" : "s") + " left. Typical; your employer’s payroll may differ.";
+      o.sub = M(extra) + " more tax for the year, over " + left + " payslip" + (left === 1 ? "" : "s") + " left." + back + " Typical; your employer’s payroll may differ.";
     } else {
       o.verdict = "<em>" + M(extra) + "</em> more tax for the year";
-      o.sub = "No payslips are left this year: pay it yourself before you file, or claim what you can prove in your return.";
+      o.sub = "No payslips are left this year: pay it yourself before you file, or claim what you can prove in your return." + back;
     }
     o.rows = [["Tax for the year on what you declared", tD], ["Tax for the year on what you have proven", tP], ["More tax if the gap stays", extra]];
+    if (extra) o.rows.push(["Of that, you can still claim back when you file", claim]);
     if (left) {
       if (given) o.rows.push(["TDS a payslip on what you declared", planned], ["TDS a payslip on what you have proven", after]);
       o.rows.push(["Extra TDS on each payslip left", extraM]);

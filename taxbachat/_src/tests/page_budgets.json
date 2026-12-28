@@ -1,15 +1,15 @@
 {
  "files": {
   "calculators/index.html": {
-   "raw": 448512,
-   "gz": 126976
+   "raw": 449536,
+   "gz": 128000
   },
   "index.html": {
    "raw": 367616,
    "gz": 72704
   },
   "ask/index.html": {
-   "raw": 301056,
+   "raw": 302080,
    "gz": 98304
   },
   "tax-saving-plan/index.html": {
@@ -230,7 +230,7 @@
   },
   "assets/t/ask-index.js": {
    "raw": 323584,
-   "gz": 96256
+   "gz": 97280
   },
   "assets/t/my-core.js": {
    "raw": 58368,
@@ -298,16 +298,16 @@
  "pages": {
   "./": {
    "raw": 476160,
-   "gz": 108544,
+   "gz": 109568,
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 798720,
-   "gz": 254976,
+   "raw": 799744,
+   "gz": 256000,
    "why": "Ask TaxBachat: every question and answer once as readable HTML in the page, the rest of the search data (break index, other wordings, links) in ask-index.js, cached; the answers are the page"
   },
   "calculators/": {
-   "raw": 513024,
+   "raw": 514048,
    "gz": 149504,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
@@ -1043,7 +1043,7 @@
   },
   "hi/tax-audit-limit-with-digital-payments/": {
    "raw": 768000,
-   "gz": 174080,
+   "gz": 175104,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/tax-demand-interest-calculator/": {
@@ -1162,7 +1162,7 @@
    "why": "every break with an amount (tb-data b, about 65 KB) and the search list (about 53 KB); the plan is worked out in the browser"
   },
   "whats-new/": {
-   "raw": 230400,
+   "raw": 231424,
    "gz": 70656,
    "why": "set by --update: say why this page is heavier than its class"
   }

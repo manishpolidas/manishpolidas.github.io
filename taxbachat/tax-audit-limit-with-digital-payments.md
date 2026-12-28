@@ -7,9 +7,9 @@ A business needs a tax audit once turnover passes ₹1 crore, but the limit beco
 - Regime: Works in both regimes.
 - Kind: Saves interest or a penalty. Done by: A CA.
 - For: The self-employed and business owners.
-- Law: Under the Income-tax Act, 1961 it was sections 44AB and 271B. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 63 and 446.
+- Law: Under the Income-tax Act, 1961 it was sections 44AB and 271B. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 63 and 428.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
-- Sources: Income-tax Act, 2025: section 63, tax audit (Gazette page 97), section 58(3) and (10), and section 446, penalty, https://egazette.gov.in/WriteReadData/2025/265620.pdf; Form 26, the tax audit report (Income Tax Department), https://www.incometaxindia.gov.in/documents/d/guest/form-no-26-1 (checked 2026-12-22)
+- Sources: Income-tax Act, 2025: section 63, tax audit (Gazette page 97), section 58(3) and (10), https://egazette.gov.in/WriteReadData/2025/265620.pdf; Form 26, the tax audit report (Income Tax Department), https://www.incometaxindia.gov.in/documents/d/guest/form-no-26-1 (checked 2026-12-22)
 
 ## How to do it
 
@@ -25,6 +25,6 @@ A business needs a tax audit once turnover passes ₹1 crore, but the limit beco
 ## Watch out for
 
 - Declare less than the presumptive profit with income above the basic exemption and you need an audit at any turnover.
-- Missing the audit can cost 0.5% of turnover or receipts, up to ₹1.5 lakh (section 446).
+- Missing the audit costs a fee: ₹75,000 for a delay up to one month, ₹1.5 lakh after that (section 428(c)). For years up to 2025-26 the old penalty was 0.5% of turnover, up to ₹1.5 lakh.
 
 Page: https://manishpolidas.github.io/taxbachat/tax-audit-limit-with-digital-payments/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

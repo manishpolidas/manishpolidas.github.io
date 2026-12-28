@@ -22,7 +22,7 @@
       var T0 = v.promo;
       if (T0) {
         return { verdict: "Promoter rules are different", sub: "The Finance Act, 2026 has extra rules for promoters who tender shares in a buyback. " +
-          "This site has not checked those rates, so no figure is shown. Please read the Finance Act, 2026 (clause 34) and check with a chartered accountant.",
+          "On top of the normal tax on the gain, a promoter that is a domestic company pays 2% on short-term and 9.5% on long-term gains; any other promoter pays 10% and 17.5% (section 69(2)). No figure is worked out here: check with a chartered accountant.",
           rows: [], work: [], notes: [], n: { promoter: 1 } };
       }
       if (!Q.valid(v.bd)) return { empty: true, emptySub: "Enter the date of the buyback, the shares and the prices." };

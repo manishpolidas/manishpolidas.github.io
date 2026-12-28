@@ -5311,7 +5311,7 @@
     "Your employer’s housing or lease policy"
    ],
    "watch_out": [
-    "If the employer rents the flat for you, the value can be the rent it pays where that is lower; ask payroll.",
+    "If the employer rents the flat for you, the city bands don’t apply: the value is the lower of the rent it pays and 10% of your salary, in any city.",
     "Furniture supplied with the house adds its own perk value.",
     "Government employees are valued on the licence fee instead."
    ],
@@ -9122,7 +9122,7 @@
    ],
    "watch_out": [
     "Old regime only.",
-    "Businesses that give to research claim under section 35 instead."
+    "Businesses that give to research claim under section 45 (old section 35) instead."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/research-and-rural-development-80gga/",
    "markdown": "https://manishpolidas.github.io/taxbachat/research-and-rural-development-80gga.md"
@@ -10872,9 +10872,9 @@
    ],
    "law": {
     "income_tax_act_1961": "44AB, 271B",
-    "income_tax_act_2025": "63, 446",
+    "income_tax_act_2025": "63, 428",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 44AB and 271B. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 63 and 446."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 44AB and 271B. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 63 and 428."
    },
    "source": {
     "name": "Income Tax Department",
@@ -10882,7 +10882,7 @@
    },
    "sources": [
     {
-     "name": "Income-tax Act, 2025: section 63, tax audit (Gazette page 97), section 58(3) and (10), and section 446, penalty",
+     "name": "Income-tax Act, 2025: section 63, tax audit (Gazette page 97), section 58(3) and (10)",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
     },
     {
@@ -10916,7 +10916,7 @@
    ],
    "watch_out": [
     "Declare less than the presumptive profit with income above the basic exemption and you need an audit at any turnover.",
-    "Missing the audit can cost 0.5% of turnover or receipts, up to ₹1.5 lakh (section 446)."
+    "Missing the audit costs a fee: ₹75,000 for a delay up to one month, ₹1.5 lakh after that (section 428(c)). For years up to 2025-26 the old penalty was 0.5% of turnover, up to ₹1.5 lakh."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/tax-audit-limit-with-digital-payments/",
    "markdown": "https://manishpolidas.github.io/taxbachat/tax-audit-limit-with-digital-payments.md"

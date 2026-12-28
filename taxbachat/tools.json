@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 520,
+ "count": 522,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2008,7 +2008,7 @@
     "regime": "new",
     "cp": "0.25"
    },
-   "empty": "Enter your gains so far and the holdings you could sell."
+   "empty": "Enter your gains so far and the losses you could book."
   },
   {
    "slug": "pf-taxable-interest-calculator",
@@ -3913,6 +3913,8 @@
     "declared vs actual",
     "tds jump january",
     "form 12bb proof",
+    "investment proof submission last date",
+    "form 124",
     "missed proof deadline",
     "80c gap",
     "rent receipts",
@@ -7787,6 +7789,36 @@
     "hc_ded": "0"
    },
    "empty": "Enter the hospital bill and what the insurer paid."
+  },
+  {
+   "slug": "refund-not-received",
+   "name": "Income tax refund not received",
+   "group": "filing",
+   "blurb": "Refund still not in your bank? Pick what the portal says and your dates: see if it is late yet, the next step, and a grievance note to copy.",
+   "url": "https://manishpolidas.github.io/taxbachat/refund-not-received/",
+   "keywords": [
+    "income tax refund not received",
+    "refund not credited",
+    "itr refund delay",
+    "refund failed",
+    "refund reissue",
+    "refund issued but not received",
+    "itr processed refund not received",
+    "refund grievance",
+    "e-nivaran",
+    "refund kab aayega",
+    "itr refund nahi aaya",
+    "bank validation refund"
+   ],
+   "example": {
+    "st": "proc",
+    "fd": "2026-07-20",
+    "ev": "2026-07-22",
+    "amt": "25000",
+    "yr": "2025-26",
+    "filed": "on"
+   },
+   "empty": "Enter the date you filed the return."
   },
   {
    "slug": "intimation-143-1-checker",
@@ -15795,6 +15827,34 @@
     "st_gd": "2027-01-04"
    },
    "empty": "Choose whose names are on it."
+  },
+  {
+   "slug": "pmjjby-pmsby-cover-checker",
+   "name": "PMJJBY and PMSBY cover checker",
+   "group": "family",
+   "blurb": "₹436 or ₹20 taken by the bank? See what it covers at your age, what the family can claim, and what to do if two banks took it.",
+   "url": "https://manishpolidas.github.io/taxbachat/pmjjby-pmsby-cover-checker/",
+   "keywords": [
+    "pmjjby premium deducted from account",
+    "pmjjby claim",
+    "pmsby claim",
+    "pmjjby age limit",
+    "pmjjby 436 benefits",
+    "pmsby 20 rupees benefits",
+    "2 lakh insurance bank account",
+    "pmjjby two bank accounts",
+    "stop pmjjby",
+    "pmjjby claim after death",
+    "jeevan jyoti bima yojana",
+    "suraksha bima yojana",
+    "436 bima kya hai"
+   ],
+   "example": {
+    "need": "see",
+    "has": "both",
+    "yrs": "42"
+   },
+   "empty": "Enter the age of the person covered."
   },
   {
    "slug": "ews-obc-creamy-layer-checker",

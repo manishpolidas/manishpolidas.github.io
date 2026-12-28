@@ -1,0 +1,159 @@
+{
+ "page": "pf-claim-rejected/",
+ "fn": "pf-claim-rejected",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing chosen",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose the reason"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Leaving date, Aadhaar verified, newer number: member",
+   "in": {
+    "why": "exit",
+    "kyc": "yes",
+    "old": "no"
+   },
+   "expect": {
+    "n.who": "me",
+    "n.draft": "~my date of leaving"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Same, older number: employer",
+   "in": {
+    "why": "exit",
+    "kyc": "yes",
+    "old": "yes"
+   },
+   "expect": {
+    "n.who": "emp",
+    "n.draft": "~Please approve my correction request"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Older number, employer closed: PF office",
+   "in": {
+    "why": "exit",
+    "kyc": "yes",
+    "old": "yes",
+    "emp": "no"
+   },
+   "expect": {
+    "n.who": "epfo",
+    "n.draft": "~has closed"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Name, number age not known: member, with a caution",
+   "in": {
+    "why": "name",
+    "kyc": "yes",
+    "old": "ns"
+   },
+   "expect": {
+    "n.who": "me",
+    "notes": "~before October 2017"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Name, Aadhaar not known: check first",
+   "in": {
+    "why": "name"
+   },
+   "expect": {
+    "n.who": "look"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Birth date, Aadhaar not verified: employer",
+   "in": {
+    "why": "dob",
+    "kyc": "no"
+   },
+   "expect": {
+    "n.who": "emp",
+    "notes": "~Link and verify"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Bank: member, whatever the rest",
+   "in": {
+    "why": "bank",
+    "kyc": "no",
+    "emp": "no"
+   },
+   "expect": {
+    "n.who": "me",
+    "sub": "~no longer needed"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Aadhaar: employer",
+   "in": {
+    "why": "aad"
+   },
+   "expect": {
+    "n.who": "emp"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Aadhaar, employer gone: PF office",
+   "in": {
+    "why": "aad",
+    "emp": "no"
+   },
+   "expect": {
+    "n.who": "epfo",
+    "verdict": "~PF office"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Cheque image",
+   "in": {
+    "why": "img"
+   },
+   "expect": {
+    "n.who": "me",
+    "verdict": "~should not be needed"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Over the limit",
+   "in": {
+    "why": "amt"
+   },
+   "expect": {
+    "n.who": "me",
+    "next": "~PF withdrawal checker"
+   },
+   "tol": 0
+  },
+  {
+   "name": "No reason given",
+   "in": {
+    "why": "oth"
+   },
+   "expect": {
+    "n.who": "epfo",
+    "verdict": "~exact reason"
+   },
+   "tol": 0
+  }
+ ]
+}

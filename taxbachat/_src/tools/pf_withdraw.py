@@ -57,6 +57,7 @@ def tools(ui):
         out_title="What you can take out",
         small="Information, not advice. Not connected with EPFO or the government. EPFO decides each claim.",
         next=[("epf-withdrawal-tax-calculator", "Is the withdrawal taxed? TDS and tax"),
+              ("pf-claim-rejected", "PF claim rejected? What to fix first", "en"),  # round-104
               ("job-loss-path", "Lost your job? How long your money will last", "en"),  # round-90
               ("epf-passbook-reconciler", "Check your passbook balance", "en"),
               ("fd-break-or-loan-calculator", "Break an FD or take a loan instead", "en")],

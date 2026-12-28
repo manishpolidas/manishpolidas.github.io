@@ -1,0 +1,272 @@
+{
+ "page": "itr-e-verification-checker/",
+ "fn": "itr-e-verification-checker",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date you filed"
+   },
+   "tol": 0
+  },
+  {
+   "name": "20 Dec + 30 = 19 Jan; 22 days left; already late",
+   "in": {
+    "fd": "2026-12-20",
+    "typ": "sal"
+   },
+   "expect": {
+    "n.state": "open",
+    "n.by": "2027-01-19",
+    "n.left": 22,
+    "n.counts": "2026-12-20",
+    "n.late": "late",
+    "notes": "~already a late return"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Filed 28 Nov: day 30 is today",
+   "in": {
+    "fd": "2026-11-28"
+   },
+   "expect": {
+    "n.state": "open",
+    "n.by": "2026-12-28",
+    "n.left": 0,
+    "sub": "~That is today",
+    "hint": "~must reach"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Filed 27 Nov: one day late",
+   "in": {
+    "fd": "2026-11-27"
+   },
+   "expect": {
+    "n.state": "missed",
+    "n.by": "2026-12-27",
+    "n.left": -1,
+    "n.counts": "2026-12-28",
+    "hint": "~counts as filed on 28 Dec 2026"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Portal example, in time: 5 Jul 2025 to 10 Jul 2025",
+   "in": {
+    "fd": "2025-07-05",
+    "st": "yes",
+    "vd": "2025-07-10",
+    "yr": "old"
+   },
+   "expect": {
+    "n.state": "ok",
+    "n.by": "2025-08-04",
+    "n.counts": "2025-07-05"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Portal example, late: 10 Aug 2025 is 6 days late",
+   "in": {
+    "fd": "2025-07-05",
+    "st": "yes",
+    "vd": "2025-08-10",
+    "yr": "old"
+   },
+   "expect": {
+    "n.state": "oklate",
+    "n.counts": "2025-08-10",
+    "verdict": "~6 days late"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Verified on day 30 exactly is in time",
+   "in": {
+    "fd": "2025-07-05",
+    "st": "yes",
+    "vd": "2025-08-04",
+    "yr": "old"
+   },
+   "expect": {
+    "n.state": "ok"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Verified on day 31 is late",
+   "in": {
+    "fd": "2025-07-05",
+    "st": "yes",
+    "vd": "2025-08-05",
+    "yr": "old"
+   },
+   "expect": {
+    "n.state": "oklate",
+    "verdict": "~1 day late"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Filed 31 Jul 2022: 120 days = 28 Nov 2022",
+   "in": {
+    "fd": "2022-07-31",
+    "st": "yes",
+    "vd": "2022-11-28",
+    "yr": "old"
+   },
+   "expect": {
+    "n.state": "ok",
+    "n.by": "2022-11-28",
+    "notes": "~120 days"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Filed 1 Aug 2022: 30 days = 31 Aug 2022",
+   "in": {
+    "fd": "2022-08-01",
+    "st": "yes",
+    "vd": "2022-08-31",
+    "yr": "old"
+   },
+   "expect": {
+    "n.state": "ok",
+    "n.by": "2022-08-31"
+   },
+   "tol": 0
+  },
+  {
+   "name": "On time 31 Jul 2026, verified 31 Aug (day 31): becomes late",
+   "in": {
+    "fd": "2026-07-31",
+    "st": "yes",
+    "vd": "2026-08-31",
+    "typ": "sal"
+   },
+   "expect": {
+    "n.state": "oklate",
+    "n.late": "late",
+    "hint": "~now be a late return"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Same dates, business return due 31 Aug: still on time",
+   "in": {
+    "fd": "2026-07-31",
+    "st": "yes",
+    "vd": "2026-08-31",
+    "typ": "biz"
+   },
+   "expect": {
+    "n.state": "oklate",
+    "n.late": "ontime",
+    "hint": "~still within the due date"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Filed 1 Dec, verifying 2 Jan: after the late-return day",
+   "today": "2027-01-02",
+   "in": {
+    "fd": "2026-12-01",
+    "typ": "sal"
+   },
+   "expect": {
+    "n.state": "missed",
+    "n.by": "2026-12-31",
+    "n.late": "gone",
+    "hint": "~1800 103 0025"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Filed 31 Dec, verified 30 Jan: fine",
+   "today": "2027-01-30",
+   "in": {
+    "fd": "2026-12-31",
+    "st": "yes",
+    "vd": "2027-01-30",
+    "typ": "sal"
+   },
+   "expect": {
+    "n.state": "ok",
+    "n.by": "2027-01-30",
+    "n.late": "late"
+   },
+   "tol": 0
+  },
+  {
+   "name": "2026-27 return filed 1 Jul 2027, with the new-Act note",
+   "today": "2027-07-02",
+   "in": {
+    "fd": "2027-07-01",
+    "yr": "2026",
+    "typ": "sal"
+   },
+   "expect": {
+    "n.state": "open",
+    "n.by": "2027-07-31",
+    "n.late": "ontime",
+    "notes": "~Income-tax Act, 2025"
+   },
+   "tol": 0
+  },
+  {
+   "name": "2026-27 chosen too early",
+   "in": {
+    "fd": "2026-12-20",
+    "yr": "2026"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose an earlier year"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Revised return: date only",
+   "in": {
+    "fd": "2026-12-20",
+    "typ": "fix"
+   },
+   "expect": {
+    "n.state": "open",
+    "n.late": "",
+    "notes": "~revised or updated"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Filing date in the future",
+   "in": {
+    "fd": "2026-12-29"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~not in the future"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Verified before filing",
+   "in": {
+    "fd": "2026-12-20",
+    "st": "yes",
+    "vd": "2026-12-19"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~on or after"
+   },
+   "tol": 0
+  }
+ ]
+}

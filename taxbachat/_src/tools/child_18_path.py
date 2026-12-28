@@ -99,6 +99,7 @@ def tools(ui):
         assume="For a child who lives in India, with parents who have no business income. The return date is from the site’s tax calendar. Other dates are our suggestion.",
         small="Information, not advice. Each bank, broker, fund house and post office has its own forms.",
         next=[("nps-vatsalya-calculator", "Have NPS Vatsalya? See what happens at 18"),
+              ("ppf-maturity-choices", "PPF completing 15 years? Your choices and dates", "en"),  # round-104
               ("minor-disabled-or-talent-income-checker", "The child earned from work or talent before 18", "en"),
               ("first-job-path", "First job? What to do month by month", "en")],
         sections=[

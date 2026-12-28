@@ -1,0 +1,218 @@
+{
+ "page": "ppf-maturity-choices/",
+ "fn": "ppf-maturity-choices",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date you opened"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Opened 10 Jul 2011: 31 Mar 2012 + 15 = 31 Mar 2027; form by 31 Mar 2028",
+   "in": {
+    "od": "2011-07-10"
+   },
+   "expect": {
+    "n.state": "growing",
+    "n.mat": "2027-03-31",
+    "n.last": "2028-03-31",
+    "verdict": "~31 Mar 2027"
+   },
+   "tol": 0
+  },
+  {
+   "name": "31 Mar 2011 is in 2010-11: matured 31 Mar 2026, form by 31 Mar 2027, 93 days",
+   "in": {
+    "od": "2011-03-31"
+   },
+   "expect": {
+    "n.state": "window",
+    "n.mat": "2026-03-31",
+    "n.last": "2027-03-31",
+    "n.left": 93
+   },
+   "tol": 0
+  },
+  {
+   "name": "1 Apr 2011 is in 2011-12: a year later",
+   "in": {
+    "od": "2011-04-01"
+   },
+   "expect": {
+    "n.state": "growing",
+    "n.mat": "2027-03-31"
+   },
+   "tol": 0
+  },
+  {
+   "name": "On the maturity day it is still running",
+   "today": "2027-03-31",
+   "in": {
+    "od": "2011-07-10"
+   },
+   "expect": {
+    "n.state": "growing"
+   },
+   "tol": 0
+  },
+  {
+   "name": "The next day the choice opens",
+   "today": "2027-04-01",
+   "in": {
+    "od": "2011-07-10"
+   },
+   "expect": {
+    "n.state": "window",
+    "n.left": 365
+   },
+   "tol": 0
+  },
+  {
+   "name": "Last day for the form",
+   "today": "2028-03-31",
+   "in": {
+    "od": "2011-07-10"
+   },
+   "expect": {
+    "n.state": "window",
+    "n.left": 0,
+    "sub": "~Today is the last day"
+   },
+   "tol": 0
+  },
+  {
+   "name": "One day after: no more deposits",
+   "today": "2028-04-01",
+   "in": {
+    "od": "2011-07-10"
+   },
+   "expect": {
+    "n.state": "over",
+    "hint": "~without interest"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Extended once: 2010 opening, block to 31 Mar 2031; 60% of 20 lakh = 12 lakh",
+   "in": {
+    "od": "2010-06-01",
+    "ext": "dep",
+    "blk": "1",
+    "bal": 2000000
+   },
+   "expect": {
+    "n.state": "block",
+    "n.mat": "2026-03-31",
+    "n.end": "2031-03-31",
+    "n.last": "2032-03-31",
+    "n.cap": 1200000
+   },
+   "tol": 0
+  },
+  {
+   "name": "First block over on 31 Mar 2026: choose again by 31 Mar 2027",
+   "in": {
+    "od": "2005-06-01",
+    "ext": "dep",
+    "blk": "1"
+   },
+   "expect": {
+    "n.state": "window",
+    "n.end": "2026-03-31",
+    "n.last": "2027-03-31"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Second block running",
+   "in": {
+    "od": "2005-06-01",
+    "ext": "dep",
+    "blk": "2"
+   },
+   "expect": {
+    "n.state": "block",
+    "n.end": "2031-03-31"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Third block cannot have started",
+   "in": {
+    "od": "2005-06-01",
+    "ext": "dep",
+    "blk": "3"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose fewer times"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Left without deposits, within the year: may still change",
+   "in": {
+    "od": "2010-06-01",
+    "ext": "nod"
+   },
+   "expect": {
+    "n.state": "window",
+    "notes": "~still change"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Left without deposits for over a year",
+   "in": {
+    "od": "2009-06-01",
+    "ext": "nod"
+   },
+   "expect": {
+    "n.state": "nodep",
+    "n.last": "2026-03-31"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Extension chosen before 15 years are over",
+   "in": {
+    "od": "2015-06-01",
+    "ext": "dep"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~31 Mar 2031"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Missed year before maturity: revive first",
+   "in": {
+    "od": "2011-07-10",
+    "miss": true
+   },
+   "expect": {
+    "n.state": "growing",
+    "n.miss": 1,
+    "notes": "~Do that before 31 Mar 2027"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Opening date in the future",
+   "in": {
+    "od": "2027-01-01"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~not in the future"
+   },
+   "tol": 0
+  }
+ ]
+}

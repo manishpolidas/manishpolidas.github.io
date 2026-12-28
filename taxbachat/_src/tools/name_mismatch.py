@@ -88,6 +88,7 @@ def tools(ui):
             ])),
         ],
         next=[("pan-aadhaar-link-guide", "PAN-Aadhaar link guide: check the link and the fee"),
+              ("pf-claim-rejected", "PF claim rejected? What to fix first", "en"),  # round-104
               ("marriage-path", "Getting married? The money steps, in order", "en"),  # round-91
               ("strange-entry-on-my-pan", "A strange entry on your PAN in the AIS? Sort it", "en")],
         sources=SRC, verified=VERIFIED,

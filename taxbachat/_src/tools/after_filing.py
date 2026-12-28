@@ -130,6 +130,7 @@ def tools(ui):
             ])),
         ],
         next=[("revised-return-checker", "Fix it: revised, updated or rectification?"),
+              ("itr-e-verification-checker", "Not verified the return yet? See the last day", "en"),  # round-104
               ("missing-tds-chaser", "TDS cut but not in Form 26AS? Chase it", "en"),
               ("tax-message-scam-checker", "Got a message about your refund? Check it for scams", "en")],
         sources=SRC, verified=VERIFIED,

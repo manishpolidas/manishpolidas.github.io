@@ -220,23 +220,29 @@ def _epf(ui):
     fld, seg = ui.fld, ui.seg
     e = EPF
     r = e["rate"]
+    # round-109 H34: pay, age and balance first, the rest folded. Every box keeps its name and default; a fold with a figure in it
+    # opens by itself (openFilled in static/tools.js).
     form = (
-        ui.fs("Your pay",
+        ui.fs("Your PF today",
               fld("basic", "Basic pay and DA, a year", "From your payslip: monthly basic and DA × 12", "6,00,000", p="basic")
               + fld("age", "Your age", "", "30", dec=True, p="age")
-              + fld("ret", "Age you retire", "EPF retirement is usually at 58; some employers keep you to 60", "58",
+              + fld("bal", "EPF balance now", "Optional: yours and your employer’s, from the EPF passbook"))
+        + ui.opt("Retirement age, pay rise and interest rate",
+              fld("ret", "Age you retire", "EPF retirement is usually at 58; some employers keep you to 60", "58",
                     dec=True, val="58")
               + fld("grow", "Pay rise each year, %", "Average over your career", "5", dec=True, val="5")
-              + fld("bal", "EPF balance now", "Optional: yours and your employer’s, from the EPF passbook"))
-        + ui.fs("Contributions",
+              + fld("rate", f"EPF interest rate, % (declared for {e['rate_for']})",
+                    f"The latest declared rate we know of. The rate for {C.TAX_YEAR} is not on this site yet. Change it to try another", str(r),
+                    dec=True, val=str(r)),
+              f"We assume 58, 5% and {r}%")
+        + ui.opt("How PF is paid, and extra PF (VPF)",
                 seg("base", "Your employer pays PF on", [("full", "Full basic"), ("cap", "Capped wages")],
                     f"Capped: wages up to ₹{e['ceil']:,} a month, the ceiling from {e['ceil_from']}")
                 + seg("eps", "In the pension scheme (EPS)?", [("yes", "Yes"), ("no", "No")],
                       "No if you first joined PF after 1 September 2014 earning above ₹15,000 a month and still earn "
                       f"above ₹{e['ceil']:,}")
-                + fld("vpf", "Voluntary PF (VPF), % of basic", "Extra you choose to put in through payroll", "0", dec=True)
-                + fld("rate", "EPF interest rate, %", f"{r}% for {e['rate_for']}, the latest declared", str(r),
-                      dec=True, val=str(r)))
+                + fld("vpf", "Voluntary PF (VPF), % of basic", "Extra you choose to put in through payroll", "0", dec=True),
+                "We assume PF on full basic, no VPF")
         + ui.opt("EPS pension",
                  fld("epsy", "Years in EPS so far", "Your service in the pension scheme, across jobs", "0", dec=True))
         # ---- BEGIN round-88 epf-calculator: before and after the ceiling (static/t/sret-epf.js ceilDiff)
@@ -270,7 +276,7 @@ def _epf(ui):
         keywords=["provident fund", "pf", "epf", "vpf", "eps", "pension", "uan", "epf interest", "8.25%",
                   "wage ceiling", "25000", "employer contribution", "7.5 lakh"],
         h1="EPF calculator",
-        lede="Type your basic pay and age to see what your Employees’ Provident Fund grows to by retirement, year by "
+        lede="Enter your basic pay and age to see what your Employees’ Provident Fund grows to by retirement, year by "
              "year, the pension the Employees’ Pension Scheme should pay, and whether any of the interest is taxed.",
         form=form,
         scripts=("t/grow-lib.js",),
@@ -279,7 +285,7 @@ def _epf(ui):
         out_title="Your EPF and pension",
         empty="Enter your basic pay and age.",
         assume=f"Assumes {r}% interest every year, the same pay rise each year and the ₹{e['ceil']:,} wage ceiling "
-               "from now on.",
+               f"from now on. The rate is the one declared for {e['rate_for']}.",
         related=["epf-and-vpf", "employer-pf-contribution", "epf-withdrawal-after-five-years",
                  "transfer-epf-when-changing-jobs", "section-80c", "gratuity"],
         who=["salaried", "govt"],

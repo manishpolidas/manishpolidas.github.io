@@ -260,6 +260,8 @@
   {"name": "Round-88 ceiling: 20,000, not in PF before: 2,400 own, 734 + 1,666 employer; pension 214 to 286", "in": {"basic": 240000, "age": 30, "ret": 31, "grow": 0, "cwas": "none"}, "expect": {"n.cCut": 2400, "n.cPf": 3134, "n.cEps": 1666, "n.cPenLo": 214, "n.cPenHi": 286}},
   {"name": "Round-88 ceiling: exactly 25,000, not in PF before: brought in, 3,000 own", "in": {"basic": 300000, "age": 30, "ret": 31, "grow": 0, "cwas": "none"}, "expect": {"n.cCut": 3000, "n.cEps": 2083}},
   {"name": "Round-88 ceiling: 25,001, not in PF before: not brought in", "in": {"basic": 300012, "age": 30, "ret": 31, "grow": 0, "cwas": "none"}, "expect": {"n.cCut": 0, "html": "~does not bring you into PF"}},
-  {"name": "Round-88 ceiling: aged 58: no EPS, all to PF: +2,400", "in": {"basic": 360000, "age": 58, "ret": 60, "grow": 0, "cwas": "cap"}, "expect": {"n.cEps": 0, "n.cPf": 2400, "n.cPenHi": 0}}
+  {"name": "Round-88 ceiling: aged 58: no EPS, all to PF: +2,400", "in": {"basic": 360000, "age": 58, "ret": 60, "grow": 0, "cwas": "cap"}, "expect": {"n.cEps": 0, "n.cPf": 2400, "n.cPenHi": 0}},
+  {"name": "Round 109: the answer names the rate and the year it was declared for", "in": {"basic": 600000, "age": 57, "ret": 58, "grow": 0}, "expect": {"n.corpus": 123504, "sub": "~the rate declared for 2025-26"}},
+  {"name": "Round 109: a changed rate is not called declared", "in": {"basic": 600000, "age": 57, "ret": 58, "grow": 0, "rate": 8}, "expect": {"sub": "~as you entered"}}
  ]
 }

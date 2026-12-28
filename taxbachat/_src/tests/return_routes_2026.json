@@ -60,6 +60,19 @@
    "in": {"kind": "sal", "filed": "yes", "fix": "no", "when": "2027-08-10"},
    "expect": {"n.route": "none", "sub": "~31 March 2028"}},
   {"name": "15 Jan 2028, filed, to fix: the updated-return row carries the hedge for a filed return (VERIFY row 51)",
-   "eval": "(function(){var v=TB.T.read(document.getElementById('tf'));v.filed='yes';v.fix='yes';v.when='2028-01-15';var r=TB.calc['return-routes-2026-27'](v);var c=r.table.rows[3].cells[1];return /^Open until 31 March 2032 \\(after a filed return, possibly only from the day after 31 March 2028/.test(c)||c})()"}
+   "eval": "(function(){var v=TB.T.read(document.getElementById('tf'));v.filed='yes';v.fix='yes';v.when='2028-01-15';var r=TB.calc['return-routes-2026-27'](v);var c=r.table.rows[3].cells[1];return /^Open until 31 March 2032 \\(after a filed return, possibly only from the day after 31 March 2028/.test(c)||c})()"},
+  {"name": "round-94 F16: 2025-26 not filed, 27 Dec 2026: late return, 4 days", "in": {"kind": "sal", "filed": "no", "fix": "no", "yr": "2025-26", "when": "2026-12-27"}, "expect": {"n.route": "belated", "n.last": "2026-12-31", "verdict": "~4 days left"}},
+  {"name": "round-94 F16: 2025-26 not filed on 31 Dec 2026", "in": {"kind": "sal", "filed": "no", "fix": "no", "yr": "2025-26", "when": "2026-12-31"}, "expect": {"n.route": "belated", "verdict": "~today is the last day"}},
+  {"name": "round-94 F16: 2025-26 not filed, 1 Jan 2027: updated to 31 March 2031, 25%", "in": {"kind": "sal", "filed": "no", "fix": "no", "yr": "2025-26", "when": "2027-01-01"}, "expect": {"n.route": "closed", "n.last": "2031-03-31", "n.pct": 25}},
+  {"name": "round-94 F16: 2025-26 mistake, 31 Dec 2026: revise, still free", "in": {"kind": "sal", "filed": "yes", "fix": "yes", "yr": "2025-26", "when": "2026-12-31"}, "expect": {"n.route": "revise", "n.last": "2027-03-31", "sub": "~free up to 31 December 2026"}},
+  {"name": "round-94 F16: 2025-26 mistake, 1 Jan 2027: revise with a fee", "in": {"kind": "sal", "filed": "yes", "fix": "yes", "yr": "2025-26", "when": "2027-01-01"}, "expect": {"n.route": "revise", "sub": "~The fee is now"}},
+  {"name": "round-94 F16: 2025-26 mistake, 1 April 2027: updated only", "in": {"kind": "sal", "filed": "yes", "fix": "yes", "yr": "2025-26", "when": "2027-04-01"}, "expect": {"n.route": "update", "n.last": "2031-03-31", "n.pct": 25}},
+  {"name": "round-94 F16: 2024-25 mistake, 27 Dec 2026: updated to 31 March 2030, 25%", "in": {"kind": "sal", "filed": "yes", "fix": "yes", "yr": "2024-25", "when": "2026-12-27"}, "expect": {"n.route": "update", "n.last": "2030-03-31", "n.pct": 25}},
+  {"name": "round-94 F16: 2021-22 not filed, 27 Dec 2026: last band, 70%, to 31 March 2027", "in": {"kind": "sal", "filed": "no", "fix": "no", "yr": "2021-22", "when": "2026-12-27"}, "expect": {"n.route": "closed", "n.last": "2027-03-31", "n.pct": 70}},
+  {"name": "round-94 F16: 2021-22, 1 April 2027: closed", "in": {"kind": "sal", "filed": "no", "fix": "no", "yr": "2021-22", "when": "2027-04-01"}, "expect": {"n.route": "gone"}},
+  {"name": "round-94 F16: 2020-21 ended 31 March 2026", "in": {"kind": "sal", "filed": "no", "fix": "no", "yr": "2020-21", "when": "2026-12-27"}, "expect": {"n.route": "gone", "verdict": "~31 March 2026"}},
+  {"name": "round-94 F16: 2025-26 filed, no change", "in": {"kind": "sal", "filed": "yes", "fix": "no", "yr": "2025-26", "when": "2026-12-27"}, "expect": {"n.route": "none"}},
+  {"name": "round-94 F16: 2025-26 due date, audited, 21 Nov 2026", "in": {"kind": "aud", "filed": "no", "fix": "no", "yr": "2025-26", "when": "2026-11-21"}, "expect": {"n.route": "original", "n.last": "2026-11-21"}},
+  {"name": "round-94 F16: 2026-27 chosen gives the old answer", "in": {"kind": "sal", "filed": "no", "fix": "no", "yr": "2026-27", "when": "2026-12-25"}, "expect": {"n.route": "early", "n.due": "2027-07-31"}}
  ]
 }

@@ -56,18 +56,24 @@ def tools(ui):
         "config.DEADLINES and the late fee calculator disagree on the 2026-27 due dates"
     data = {"fee": fee, "feeB": fee_b, "pct": pct[0]}
 
+    # round-94 F16: the year comes first (English on every language version; 2026-27 leaves the result as it was). Only the
+    # question that matters is shown: the kind of income if not filed, the mistake if filed (static/t/ret-routes-2026.js).
+    years = [("2026-27", "2026-27"), ("2025-26", "2025-26"), ("2024-25", "2024-25"), ("2023-24", "2023-24"), ("2022-23", "2022-23"),
+             ("2021-22", "2021-22"), ("2020-21", "2020-21 or earlier")]
+    when = lambda cond, inner, off=False: f'<div class="rr-if" data-if="{cond}"{" hidden" if off else ""}>{inner}</div>'
     form = ui.fs("Your 2026-27 return",
-                 seg("kind", "Your income", [("sal", "Salary, pension or other income"),
-                                             ("biz", "Business, no audit"), ("aud", "Accounts audited")])
+                 '<div lang="en-IN">' + ui.sel("yr", "Which year’s return?", years, "AY 2026-27 on a paper means 2025-26", pick="2026-27") + "</div>"
                  + seg("filed", "Filed your 2026-27 return?", [("no", "Not yet"), ("yes", "Yes")])
-                 + seg("fix", "If filed: need to change something?",
-                       [("no", "No"), ("yes", "Correct a mistake or add income")])
-                 + ui.opt("Fee and interest",
+                 + when("filed=no", seg("kind", "Your income", [("sal", "Salary, pension or other income"),
+                                             ("biz", "Business, no audit"), ("aud", "Accounts audited")]))
+                 + when("filed=yes", seg("fix", "If filed: need to change something?",
+                       [("no", "No"), ("yes", "Correct a mistake or add income")]), off=True)
+                 + when("yr=2026-27", ui.opt("Fee and interest",
                           ui.fld("inc", "Total income for 2026-27", "Decides whether a fee is ₹1,000 or ₹5,000",
                                  "9,00,000")
                           + ui.fld("unpaid", "Tax unpaid at the due date", "Your tax less TDS and advance tax",
-                                   "40,000"), "Optional")
-                 + date("when", "Check another date", "Blank is today; pick a date to plan ahead"))
+                                   "40,000"), "Optional"))
+                 + ui.opt("Check another date", date("when", "Check another date", "Blank is today; pick a date to plan ahead"), "Optional"))
     cond = f'<a href="{ui.BASE}itr-filing-guide/#after-condonation">filing after condonation</a>'
     page = dict(
         slug=SLUG,
@@ -81,9 +87,8 @@ def tools(ui):
                   "section 428", "section 263", "section 423", "missed itr deadline", "2026-27", "234f", "139(4)",
                   "139(5)"],
         h1="Missed or wrong 2026-27 return? Your routes, fees and interest",
-        lede="Tax year 2026-27 is the first under the Income-tax Act, 2025, and its return can be filed from April "
-             "2027. Say what kind of income you have, whether you filed and whether the return needs a change. You "
-             "get the route open on that date, its last day, the fee and the interest on unpaid tax.",
+        lede="Say which year, and whether you filed. You get the one way to put it right and its last date. A 2026-27 "
+             "return can go in only from April 2027. Fixing an older one? Change the year.",
         form=form,
         script="t/ret-routes-2026.js", scripts=["t/itax-lib.js", "t/ret-core.js"],
         css=".ret-note{font-size:13px;color:var(--muted)}", layout="stack",

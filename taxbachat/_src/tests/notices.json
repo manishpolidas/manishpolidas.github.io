@@ -14,6 +14,17 @@
     {"name": "AIS mismatch words find the e-campaign", "in": {"q": "ais mismatch"}, "expect": {"n.matched": 13}},
     {"name": "Nonsense gives the empty state", "in": {"q": "zzzz"}, "expect": {"empty": true}},
     {"name": "Section line shows both Acts for 156", "in": {"n": "demand-156"}, "expect": {"sub": "~289 (2025 Act)"}},
-    {"name": "Catalogue entries all have steps and a deadline", "eval": "TB.T.data().notices.every(function(n){return n.steps.length>2&&n.deadline&&n.docs.length&&n.ca&&n.ignore&&n.level>0})||'incomplete entry'"}
-  ]
+    {"name": "Catalogue entries all have steps and a deadline", "eval": "TB.T.data().notices.every(function(n){return n.steps.length>2&&n.deadline&&n.docs.length&&n.ca&&n.ignore&&n.level>0})||'incomplete entry'"},
+  {"name": "round-94 F12: defective, 20 Dec 2026 + 15 days = 4 Jan 2027", "today": "2026-12-27", "in": {"n": "defective", "nd": "2026-12-20"}, "expect": {"n.last": "2027-01-04", "n.left": 8, "verdict": "~Reply by 4 January 2027"}},
+  {"name": "round-94 F12: demand, 1 Dec + 30 days = 31 Dec", "today": "2026-12-27", "in": {"n": "demand-156", "nd": "2026-12-01"}, "expect": {"n.last": "2026-12-31", "n.left": 4, "verdict": "~Pay or reply by 31 December 2026"}},
+  {"name": "round-94 F12: last day itself", "today": "2026-12-27", "in": {"n": "adj-143-1-a", "nd": "2026-11-27"}, "expect": {"n.last": "2026-12-27", "n.left": 0, "verdict": "~Reply by 27 December 2026"}},
+  {"name": "round-94 F12: one day past", "today": "2026-12-27", "in": {"n": "adj-143-1-a", "nd": "2026-11-26"}, "expect": {"n.left": -1, "verdict": "~The last date was 26 December 2026"}},
+  {"name": "round-94 F12: dated today", "today": "2026-12-27", "in": {"n": "int-demand", "nd": "2026-12-27"}, "expect": {"n.last": "2027-01-26", "n.left": 30}},
+  {"name": "round-94 F12: future date: no last date, old answer kept", "today": "2026-12-27", "in": {"n": "defective", "nd": "2026-12-28"}, "expect": {"verdict": "~Defective return notice", "hint": "~after today"}},
+  {"name": "round-94 F12: scrutiny has its own date", "today": "2026-12-27", "in": {"n": "scrutiny-143-2", "nd": "2026-12-01"}, "expect": {"n.last": "", "verdict": "~the date printed in it"}},
+  {"name": "round-94 F12: refund set-off: the Act gives no days (438(2))", "today": "2026-12-27", "in": {"n": "setoff-245", "nd": "2026-12-01"}, "expect": {"n.last": "", "verdict": "~the date printed in it"}},
+  {"name": "round-94 F12: processed with a refund: no reply", "today": "2026-12-27", "in": {"n": "int-refund", "nd": "2026-12-01"}, "expect": {"verdict": "~No reply needed"}},
+  {"name": "round-94 F12: words work with a date too, leap year: 14 Feb 2028 + 15 = 29 Feb", "today": "2028-02-20", "in": {"q": "139(9)", "nd": "2028-02-14"}, "expect": {"n.last": "2028-02-29"}},
+  {"name": "round-94 F12: no date: the old answer", "today": "2026-12-27", "in": {"n": "demand-156"}, "expect": {"verdict": "~Notice of demand under 156"}}
+ ]
 }

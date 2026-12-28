@@ -617,6 +617,8 @@ def tools(ui):
         fs("Your first job",
            fld("ctc", "Yearly CTC from your offer letter", "The total for a full year", "6,00,000", p="salary")
            + sel("month", "Month you joined, in tax year 2026-27", month_opts, "April 2026 to March 2027", pick="3")
+           # round-103: April 2027 to March 2028 are added by pay-first.js months(), below these twelve
+           + '<p class="small" lang="en-IN">Joining from April 2027? Those months are at the end of the list. The answer says which year’s rates it uses.</p>'
            + fld("join", "Joining bonus", "Paid in this tax year, if any", "0")
            + fld("other", "Other income this year", "An internship stipend or interest, before or alongside the job", "0")
            + sel("state", "Your state", state_opts, "For professional tax", p="state")

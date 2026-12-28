@@ -71,6 +71,33 @@
       '<p class="eg-warn">Use only for rent you actually paid. The landlord must sign. False receipts are an offence.</p></div>';
   }
 
+  // ---- BEGIN round-103 rent-receipt-generator: the month lists run to the March that ends today's tax year. The page is built
+  // with April 2025 to March 2027; from 1 April 2027 the next twelve months are added (and so on each April). Older months stay.
+  // A new month's name is copied from the same month a year before, so it is in the page's own language.
+  // A fresh visit then starts on the new tax year. A link that names no month still means April 2026 to March 2027, and links
+  // made from then on always name both months (data-dated).
+  function roll(today) {
+    var a = document.getElementById("from"), b = document.getElementById("to"), end = +today.slice(0, 4) + (+today.slice(5, 7) >= 4 ? 1 : 0), n = 0;
+    if (!a || !b || !a.options.length) return;
+    [a, b].forEach(function (s) {
+      while (s.options.length < 240 && s.options[s.options.length - 1].value < end + "-03") {
+        var o = s.options[s.options.length - 12].cloneNode(true), y = o.value.slice(0, 4);
+        o.value = +y + 1 + o.value.slice(4); o.removeAttribute("selected"); o.textContent = o.textContent.replace(y, +y + 1);
+        s.appendChild(o); n++;
+      }
+    });
+    if (!n) return;
+    var q = location.search, old = /[?&](rent|mode|style|when|from|to)=/.test(q);
+    [[a, end - 1 + "-04"], [b, end + "-03"]].forEach(function (x) {
+      x[0].setAttribute("data-dated", "");
+      if (old) return;
+      [].forEach.call(x[0].options, function (o) { if (o.value === x[1]) o.setAttribute("selected", ""); else o.removeAttribute("selected"); });
+      x[0].value = x[1];
+    });
+  }
+  roll(TB.todayIST());
+  // ---- END round-103 rent-receipt-generator
+
   TB.eg = TB.eg || {};
   TB.eg.rent = { words: words, months: months, receipts: receipts, panState: panState, LIMIT: LIMIT };
 

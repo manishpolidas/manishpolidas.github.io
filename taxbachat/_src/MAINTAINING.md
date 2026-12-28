@@ -47,6 +47,8 @@ site offers no 2027-28 anywhere. Filled, the income tax calculator, the income t
 me" offer 2027-28, marked "(proposed)" until you set it to enacted. 2026-27 stays the default, and no other calculator changes,
 except that the April lines under the answer on `salary-hike-calculator` are worked again on the 2027-28 rates (`april()` in
 `static/t/pay-hike.js`). From 1 February 2027 until the block is filled, those lines say the page does not have the rates yet.
+Also, months from April 2027 on `first-job-tax-calculator` (`rates()` in `static/t/pay-first.js`) are an estimate on 2026-27 rates
+until then, and use the block once it is filled.
 The translated income tax pages offer it too, with the "proposed" wording and any note in English.
 
 **Before the day** (any time in January): `python3 tests/budget_day.py --build` does a whole trial build with made-up
@@ -78,7 +80,7 @@ figures in a temporary folder. It takes several minutes and changes nothing here
    has its own example, try that. Check that "Proposed, not law" shows, and that a fresh visit still opens on 2026-27.
 7. Update the wording that says the rates are not known: `grep -rnE "2027-28|February( 2027)? Budget" tools static/t`.
    On 28 December 2026 that was `tools/april_path.py`, `static/t/april-path.js` and `tools/assistant.py`.
-   `tools/pay.py` and `static/t/pay-hike.js` turn up too, but switch by themselves. Then remove the `budget-day` row from `STALE_TEXT`, and publish as usual.
+   `tools/pay.py`, `static/t/pay-hike.js` and `static/t/pay-first.js` turn up too, but switch by themselves. Then remove the `budget-day` row from `STALE_TEXT`, and publish as usual.
 
 **What the block does not cover.** Limits outside `NEXT_LIMITS` in `taxjs.py` (employer NPS, family pension, professional
 tax) and new kinds of rule, such as a new deduction or a changed test for the rebate. If the Bill changes one, those two
@@ -180,6 +182,7 @@ What expires when (from `STALE_TEXT` as of this writing; the list in `build.py` 
 | 2027-12-31 | season | build.py season_strip(): 2026-27 filing-season strip; add 2027-28 slabs, then set NEXT_YEAR_RATES |
 | 2027-12-31 | fguide-lib.js | static/t/fguide-lib.js, biz-common.js, pay-first.js, trade-lib.js, adv-core.js: late-return wording 'until 31 December 2027' |
 | 2027-12-31 | calendar | tools/tax_calendar.py: the 2027 rows run to the late return on 31 December 2027; add 2028 rows; lint only |
+| 2028-03-31 | first-job-tax-calculator | static/t/pay-first.js months(): the month list ends at March 2028; move the page on to the next tax year |
 
 ## VERIFY.md
 

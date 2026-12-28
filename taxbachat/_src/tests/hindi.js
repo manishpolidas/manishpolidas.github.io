@@ -139,6 +139,7 @@ const nums = (s) => (s.match(/[−-]?₹\d(?:[\d,]*\d)?(?:\.\d+)?|\d+(?:\.\d+)?%
           // The footnote of assumptions is worded differently on each page, so the figures are compared without it.
           const c = o.cloneNode(true);
           [...c.children].filter((x) => x.matches("p.small:not([id])")).forEach((x) => x.remove());
+      c.querySelectorAll("[data-en-only]").forEach((x) => x.remove());   // round-100: an extra panel the English page alone shows
           document.body.appendChild(c);
           const text = c.innerText;
           c.remove();

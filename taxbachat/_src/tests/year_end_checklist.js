@@ -20,14 +20,21 @@ const EXPECT = {
 // The order the page lists them in.
 const ORDER = [["adv-last", "adv-presumptive", "adv-salary", "adv-senior"],
   ["deductions", "payroll-proofs", "health-80d", "keep-alive", "loss-harvest", "gain-harvest", "adv-late", "msme", "revised", "form121"]];
+// From 1 April 2027 (round-100 G22) the same lists show a year on, ids with -n, after the dates that come before March.
+const NEAR = { sal: ["ret"], biz: ["adv1", "ret-biz", "adv2", "adv3"], inv: ["adv1", "ret", "adv2", "adv3"], senior: ["ret"] };
+const NEAR_ORDER = [["adv1", "2027-06-15"], ["ret", "2027-07-31"], ["ret-biz", "2027-08-31"], ["adv2", "2027-09-15"], ["adv3", "2027-12-15"]];
 // Moments: [label, IST time, 15 March items still listed, 31 March items still listed]
 const MOMENTS = [
   ["today, December", "2026-12-18T12:00:00", true, true],
   ["15 March, 23:59", "2027-03-15T23:59:00", true, true],
   ["16 March, 00:00", "2027-03-16T00:00:00", false, true],
   ["31 March, 23:59", "2027-03-31T23:59:00", false, true],
-  ["1 April, 00:00", "2027-04-01T00:00:00", false, false]
+  ["1 April, 00:00", "2027-04-01T00:00:00", false, false],
+  ["1 August 2027", "2027-08-01T12:00:00", false, false],
+  ["16 March 2028, 00:00", "2028-03-16T00:00:00", false, false],
+  ["31 March 2028, 23:59", "2028-03-31T23:59:00", false, false]
 ];
+const ROLL = "2027-04-01";
 const PICKS = [["sal"], ["biz"], ["inv"], ["senior"], ["sal", "inv"], ["biz", "senior"], ["sal", "biz", "inv", "senior"]];
 
 function expected(who, m15, m31) {
@@ -42,8 +49,10 @@ async function snap(page) {
     const sec = (k) => [...document.querySelectorAll("#ye-" + k + " .ye-it")].filter(vis).map((li) => li.id.replace(/^ye-/, ""));
     return {
       m15: sec("mar15"), m31: sec("mar31"),
-      past15: vis(document.querySelector("#ye-mar15 .ye-past")), past31: vis(document.querySelector("#ye-mar31 .ye-past")),
-      ended: [...document.querySelectorAll("article > .hint[data-from]")].some(vis),
+      n15: sec("mar15-n"), n31: sec("mar31-n"), near: sec("near-n"),
+      past15: vis(document.querySelector("#ye-mar15 .ye-past")),
+      ended: [...document.querySelectorAll("article > .hint[data-from]")].filter(vis).map((e) => e.innerText).join(" "),
+      h1: document.querySelector("h1").innerText, outText: document.querySelector(".ye-out").innerText,
       ask: vis(document.querySelector(".ye-ask")),
       none: [...document.querySelectorAll(".ye-none")].filter(vis).length,
       search: location.search,
@@ -69,15 +78,24 @@ async function snap(page) {
     await page.goto(base + REL, { waitUntil: "load" });
     let i = await snap(page);
     ok(i.ask && !i.m15.length && !i.m31.length, `${tag}: with nothing picked, expected only the prompt: ${JSON.stringify(i)}`);
-    ok(i.ended === !m31, `${tag}: tax-year-ended note ${i.ended ? "shown" : "hidden"}`);
+    const day = when.slice(0, 10), rolled = day >= ROLL;
+    ok(rolled ? i.ended.includes("This list is now for 2027-28") && i.ended.includes("gives no rates or limits") : !i.ended, `${tag}: new-year note: ${i.ended}`);
+    ok(i.h1 === `Before 31 March ${rolled ? 2028 : 2027}: a checklist by situation`, `${tag}: heading ${i.h1}`);
     for (const who of PICKS) {
       await page.goto(base + REL + "?who=" + who.join(","), { waitUntil: "load" });
       i = await snap(page);
       const [e15, e31] = expected(who, m15, m31);
       ok(JSON.stringify(i.m15) === JSON.stringify(e15), `${tag} ${who}: by 15 March ${JSON.stringify(i.m15)}, expected ${JSON.stringify(e15)}`);
       ok(JSON.stringify(i.m31) === JSON.stringify(e31), `${tag} ${who}: by 31 March ${JSON.stringify(i.m31)}, expected ${JSON.stringify(e31)}`);
-      ok(i.past15 === !m15 && i.past31 === !m31, `${tag} ${who}: passed notes 15 March ${i.past15}, 31 March ${i.past31}`);
-      ok(!i.ask && !i.none && !i.broken, `${tag} ${who}: prompt ${i.ask}, empty notes ${i.none}, outside links ${i.broken}`);
+      ok(i.past15 === (!m15 && !rolled), `${tag} ${who}: 15 March passed note ${i.past15}`);
+      const [x15, x31] = expected(who, true, true), nx = (a) => JSON.stringify(a.map((x) => x + "-n"));
+      const near = NEAR_ORDER.filter(([x, iso]) => iso >= day && who.some((w) => NEAR[w].includes(x))).map((x) => x[0]);
+      ok(nx(rolled && day <= "2028-03-15" ? x15 : []) === JSON.stringify(i.n15), `${tag} ${who}: next 15 March ${i.n15}`);
+      ok(nx(rolled ? x31 : []) === JSON.stringify(i.n31), `${tag} ${who}: next 31 March ${i.n31}`);
+      ok(nx(rolled ? near : []) === JSON.stringify(i.near), `${tag} ${who}: before March ${i.near}`);
+      ok(!rolled || !/[₹%]/.test(i.outText), `${tag} ${who}: a rate or amount is given for the next year`);
+      const none = rolled && day <= "2027-12-15" && !NEAR_ORDER.some(([x, iso]) => iso >= day && who.some((w) => NEAR[w].includes(x))) ? 1 : 0;
+      ok(!i.ask && i.none === none && !i.broken, `${tag} ${who}: prompt ${i.ask}, empty notes ${i.none}, outside links ${i.broken}`);
     }
     // ticking a box shows that list and puts it in the address; unticking all brings the prompt back
     await page.goto(base + REL, { waitUntil: "load" });

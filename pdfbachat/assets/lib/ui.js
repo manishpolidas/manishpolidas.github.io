@@ -1,4 +1,4 @@
-// The parts every tool page is made of. Look: TaxBachat's ledger (assets/site.css).
+// The parts every tool page is made of. Look: assets/site.css.
 import { $, el, intake, size, download, zipAll, plural, UserError, stem, uid } from "./core.js";
 
 /* ---------- Messages and progress ---------- */
@@ -30,6 +30,8 @@ export function meter() {
 }
 
 /* ---------- Files ---------- */
+/** While a file is open the action bar sticks to the bottom and the phone menu steps aside. */
+export const busy = (on) => document.body.classList.toggle("busy", !!on);
 /** Drop zone. onfiles gets intake()'d files; locked PDFs have been asked about and opened. */
 export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small = false, raw = false }) {
   const inp = el("input.vh", { type: "file", accept, multiple: multi, "aria-label": label || "Choose files" });
@@ -43,13 +45,13 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
     err.hidden = true;
     const bad = fs.filter((f) => !ok(f)); fs = fs.filter(ok);
     const msgs = bad.length ? [`Left out ${bad.map((f) => "“" + f.name + "”").join(", ")}: this tool takes ${accept.replace(/image\/\*/, "pictures").replace(/audio\/\*/, "sound files").replace(/,\s*/g, ", ")}.`] : [];
-    if (!multi) fs = fs.slice(0, 1);
+    if (!multi && fs.length > 1) { toast(`This tool opens one file at a time, so only “${fs[0].name}” was opened.`); fs = fs.slice(0, 1); }
     box.classList.add("busy"); btn.disabled = true; btn.textContent = "Opening…";
     const got = [];
     for (const f of fs) try { got.push(raw ? { id: uid(), name: f.name, type: f.type, size: f.size, file: f } : await intake(f, askPassword)); } catch (e) { msgs.push(errorText(e)); if (e.damaged && api.takeDamaged) got.push(e.damaged); }
     box.classList.remove("busy"); btn.disabled = false; btn.textContent = lab; inp.value = "";
-    if (msgs.length) { err.textContent = msgs.join(" "); err.hidden = false; }
-    if (got.length) onfiles(got);
+    if (msgs.length) { err.textContent = msgs.join(" "); err.hidden = false; if (!err.offsetParent) toast(err.textContent); }
+    if (got.length) { busy(true); onfiles(got); }
   }
   inp.onchange = () => take(inp.files);
   for (const e of ["dragenter", "dragover"]) box.addEventListener(e, (x) => { x.preventDefault(); box.classList.add("over"); });
@@ -58,7 +60,7 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
   document.addEventListener("dragover", (e) => { if (box.isConnected) e.preventDefault(); });
   document.addEventListener("drop", (e) => { if (box.isConnected && !e.defaultPrevented) { e.preventDefault(); take(e.dataTransfer.files); } });
   document.addEventListener("paste", (e) => { if (box.isConnected && !box.closest("[hidden]") && e.clipboardData.files.length && !/INPUT|TEXTAREA/.test(e.target.tagName)) take(e.clipboardData.files); });
-  const api = { box, take, inp };
+  const api = { box, take, inp, err };
   return api;
 }
 
@@ -136,7 +138,7 @@ export function runner(root, def, tool) {
       li.ondrop = (e) => { const a = e.dataTransfer.getData("text/x-i"); if (a !== "") { e.preventDefault(); e.stopPropagation(); move(+a, i - a); } };
       return li;
     }));
-    go.disabled = files.length < (def.min || 1); res.hidden = true;
+    go.disabled = files.length < (def.min || 1); res.hidden = true; busy(files.length);
     def.onfiles?.(files, f);
   }
   async function run() {

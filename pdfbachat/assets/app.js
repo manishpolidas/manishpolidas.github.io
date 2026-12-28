@@ -14,7 +14,7 @@
   if (q) {
     const res = $("#hres"), say = $("#hsay"); let at = -1;
     const find = async () => {
-      const w = q.value.toLowerCase().trim().split(/\s+/).filter((x) => x && !/^(a|an|the|to|my|i|want|how|pdf|from|in|of)$/.test(x)), raw = q.value.trim();
+      const w = q.value.toLowerCase().trim().split(/\s+/).filter((x) => x && !/^(a|an|the|to|my|i|want|how|pdf|pdfs|from|in|of|do|me|please|hai|h|ko|ka|ki|ke|se|mein|main|mujhe|mera|meri|karo|karna|karne|kare|karein|kaise|chahiye|को|का|की|के|से|में|है|करें|करो|करना|कैसे|मुझे|पीडीएफ)$/.test(x)), raw = q.value.trim();
       if (!raw) { res.hidden = true; return; }
       const ts = await all(), use = w.length ? w : [raw.toLowerCase()];
       const hits = ts.map((t, i) => { const n = t.name.toLowerCase(), k = (t.kw + " " + t.desc).toLowerCase(); let s = 0; for (const x of use) { const c = (" " + n).includes(" " + x) ? 5 : n.includes(x) ? 3 : (" " + k).includes(" " + x) ? 2 : k.includes(x) ? 1 : 0; if (!c) return null; s += c; } if (n.startsWith(raw.toLowerCase())) s += 4; return { t, s: s - i / 1000 }; }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 8);

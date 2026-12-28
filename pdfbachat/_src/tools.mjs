@@ -13,13 +13,13 @@ export const cats = [
 const T = (id, cat, mod, icon, name, desc, kw, how, faq) => ({ id, cat, mod, icon, name, desc, kw, how, faq });
 const O = "organise", E = "edit", P = "optimise", I = "to-pdf", F = "from-pdf", S = "security", A = "ai", Z = "business", H = "share";
 export const tools = [
-  T("merge-pdf", O, "organizer", "merge", "Merge PDF", "Join PDFs and photos into one file, down to single pages.", "combine join append", ["Add your PDFs or pictures.", "Drag files or single pages into order. Rotate or remove any page.", "Press Save and download the joined file."], [["How many files can I add?", "There is no set limit. Very large jobs depend on the memory of your phone or computer."], ["Can I join only some pages?", "Yes. Every page is shown, so remove the ones you do not want before saving."]]),
+  T("merge-pdf", O, "organizer", "merge", "Merge PDF", "Join PDFs and photos into one file, down to single pages.", "combine join append", ["Add your PDFs or pictures.", "Tap a page to pick it up, then move, turn or remove it. Or drag it to its place.", "Press the yellow button and download the joined file."], [["How many files can I add?", "There is no set limit. Very large jobs depend on the memory of your phone or computer."], ["Can I join only some pages?", "Yes. Every page is shown, so remove the ones you do not want before saving."]]),
   T("split-pdf", O, "ops-pages", "split", "Split PDF", "Cut by pages, ranges, file size, bookmarks or blank pages.", "separate cut divide", ["Add a PDF.", "Choose how to cut it: every page, every few pages, your own ranges, a size limit, bookmarks, blank pages or a word.", "Download the parts one by one or as a ZIP."]),
   T("split-pdf-in-half", O, "ops-pages", "half", "Split in half", "Two halves, or cut scanned book pages down the middle.", "book spread two pages middle cut", ["Add a PDF.", "Choose two files, or cut every page in two.", "Download."]),
-  T("organize-pdf", O, "organizer", "grid", "Organise pages", "Reorder, rotate, copy, delete and insert pages by eye.", "organize reorder rearrange move sort pages insert blank duplicate", ["Add a PDF.", "Drag pages into order. Select several to move, rotate, copy or delete them together.", "Press Save."]),
+  T("organize-pdf", O, "organizer", "grid", "Organise pages", "Reorder, rotate, copy, delete and insert pages by eye.", "organize reorder rearrange move sort pages insert blank duplicate", ["Add a PDF.", "Drag pages into order. Or tap one or more to pick them up, then move, turn, copy or remove them.", "Press the yellow button to save."]),
   T("extract-pages", O, "ops-pages", "extract", "Extract pages", "Pull chosen pages out into their own PDF.", "take out pages select", ["Add a PDF.", "Type the pages, such as 1-3, 7.", "Download one PDF, or one for each page."]),
-  T("delete-pages", O, "organizer", "trash", "Delete pages", "Remove pages you do not want.", "remove pages", ["Add a PDF.", "Click the pages to remove, then press Delete.", "Press Save."]),
-  T("rotate-pdf", O, "organizer", "rotate", "Rotate PDF", "Turn all pages, or only the sideways ones.", "turn orientation landscape portrait", ["Add a PDF.", "Select pages, or none to turn them all, and press the rotate button.", "Press Save. The turn is kept in the file."]),
+  T("delete-pages", O, "organizer", "trash", "Delete pages", "Remove pages you do not want.", "remove pages", ["Add a PDF.", "Tap the pages you do not want, then press Remove.", "Press the yellow button to save."]),
+  T("rotate-pdf", O, "organizer", "rotate", "Rotate PDF", "Turn all pages, or only the sideways ones.", "turn orientation landscape portrait", ["Add a PDF.", "Tap the sideways pages and press Turn. Or press Turn all.", "Press the yellow button. The turn is kept in the file."]),
   T("crop-pdf", O, "ops-pages", "crop", "Crop PDF", "Trim margins by dragging, or automatically.", "trim margins cut white space", ["Add a PDF.", "Drag the box over the page, or let it find the margins.", "Choose which pages it applies to and save."], [["Is the cropped part deleted?", "A normal crop only hides it. Choose the option to remove it for good if it is private."]]),
   T("resize-pdf", O, "ops-pages", "resize", "Resize pages", "Change page size to A4, Letter, A3 or your own.", "page size a4 letter scale", ["Add PDFs.", "Pick a page size.", "Download the resized files."]),
   T("n-up-pdf", O, "ops-pages", "nup", "Pages per sheet", "Put 2 to 16 pages on each sheet to save paper.", "n-up 2 up 4 up handout print", ["Add a PDF.", "Choose how many pages go on a sheet.", "Print the result."]),
@@ -113,7 +113,6 @@ export const tools = [
   T("p2p-share", H, "share", "share", "Send files directly", "From your browser to theirs, with no upload.", "p2p peer transfer send large file", ["Choose files and copy the invite code.", "Send the code to the other person and paste back their reply.", "Keep both tabs open until it finishes."], [["Why are there two codes?", "There is no server in the middle to introduce the two browsers, so you pass the codes yourself by any chat app."]]),
   T("whiteboard", H, "board", "board", "Whiteboard", "Draw together, browser to browser.", "draw collaborate canvas sketch", ["Draw, type or drop in a PDF page.", "Send an invite code to draw together.", "Export as PNG, SVG or PDF."]),
 ];
-export const start = ["merge-pdf", "compress-pdf", "edit-pdf", "sign-pdf", "pdf-to-word", "image-to-pdf", "redact-pdf", "unlock-pdf"];
 
 /** Extra pages for common searches: same tool, own words. preset is read by the tool. */
 export const aliases = [
@@ -123,3 +122,15 @@ export const aliases = [
   ...[["png", "PNG"], ["jpg", "JPG"], ["webp", "WebP"], ["tiff", "TIFF"], ["jfif", "JFIF"], ["svg", "SVG"]].map(([i, n]) => ({ id: `${i}-to-pdf`, of: "image-to-pdf", name: `${n} to PDF`, desc: `Join ${n} pictures together as a single PDF, top to bottom.` })),
   { id: "crop-resize-pdf", of: "crop-pdf", name: "Crop PDF margins", desc: "Trim margins by dragging or automatically. Resize pages has its own tool." },
 ];
+
+/** Search words people type in Hindi, in Roman and Devanagari letters. Added to kw when the site is built. */
+export const hindi = {
+  "merge-pdf": "jod jodo jodna jodne milao milana ek saath ikattha जोड़ना जोड़ें जोड़ो मिलाना", "split-pdf": "tod todo todna kaat kaato kaatna alag tukde baanto काटना अलग तोड़ना", "organize-pdf": "page kram badlo badalna aage peeche क्रम पेज", "extract-pages": "page nikalo nikalna पेज निकालना",
+  "delete-pages": "page hatao hatana mitao mitana nikalo हटाना हटाएं मिटाना", "rotate-pdf": "ghumao ghumana seedha ulta tedha घुमाना सीधा", "crop-pdf": "kinara kaato किनारा काटना", "compress-pdf": "chhota chota chhoti choti kam size ghatao ghatana halka kamm छोटा कम साइज घटाना",
+  "compress-image": "photo chhota chota kam size फोटो छोटा", "edit-pdf": "badlo badalna likho likhna sudharo sudhar बदलना लिखना सुधारना", "sign-pdf": "sahi dastakhat hastakshar naam signature हस्ताक्षर साइन दस्तखत", "thumbmark-generator": "angutha anguthe nishan अंगूठा निशान",
+  "fill-pdf-form": "form bharo bharna फॉर्म भरना भरें", "watermark-pdf": "mohar chhaap मोहर", "page-numbers": "page ginti number lagao पेज नंबर", "ocr-pdf": "padho padhna text nikalo hindi पढ़ना", "repair-pdf": "kharab theek thik खराब ठीक", "image-to-pdf": "photo tasveer फोटो तस्वीर",
+  "scan-to-pdf": "scan kaagaz kagaz camera स्कैन कागज", "word-to-pdf": "word वर्ड", "pdf-to-word": "word badlo वर्ड", "pdf-to-excel": "excel khata एक्सेल", "pdf-to-jpg": "photo banao फोटो", "protect-pdf": "tala lock band password lagao ताला पासवर्ड लगाना", "unlock-pdf": "kholo kholna khol password hatao खोलना पासवर्ड हटाना",
+  "redact-pdf": "chhupao chupao chhupana kaala kala छुपाना छिपाना काला", "translate-pdf": "anuvad hindi mein अनुवाद हिंदी", "read-pdf-aloud": "suno sunna sunao padhkar सुनना", "transcribe-audio": "awaaz awaz likho आवाज", "gst-invoice": "bill banao chalan बिल", "pos-billing": "dukaan dukan bill raseed rasid दुकान बिल रसीद", "resume-builder": "naukri biodata bayodata नौकरी बायोडाटा",
+  "p2p-share": "bhejo bhejna भेजना", "compare-pdf": "farak antar milan फर्क अंतर", "summarize-pdf": "saar saransh सारांश", "text-to-handwriting": "haath likhai लिखाई", "view-pdf": "dekho kholo padho देखना खोलना",
+};
+for (const t of tools) if (hindi[t.id]) t.kw += " " + hindi[t.id];

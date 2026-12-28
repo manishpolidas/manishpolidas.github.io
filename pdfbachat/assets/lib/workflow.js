@@ -23,7 +23,7 @@ function mount(root, tool, all) {
   const dz = dropzone({ accept: ".pdf," + Object.keys(toPdf).map((x) => "." + x).join(","), multi: true, onfiles: (f) => { files.push(...f); draw(); } });
   const go = el("button.btn", { type: "button", onclick: run }, "Run workflow");
   const saveB = el("button.lnk", { type: "button", onclick: keep }, "Save this recipe");
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Steps"), el("p.small", {}, "Start from a recipe, or add your own steps."), rec, ol, el("p.acts", {}, add), el("p", {}, saveB)), el("section.step", {}, el("h2", {}, "2. Your files"), el("p.small", {}, "Word, Excel, pictures and text files are turned into PDF first."), dz.box, fl), el("section.step", {}, el("p.acts", {}, go), m.box)), res);
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Steps"), el("p.small", {}, "Start from a recipe, or add your own steps."), rec, ol, el("p.acts", {}, add), el("p", {}, saveB)), el("section.step", {}, el("h2", {}, "2. Your files"), el("p.small", {}, "Word, Excel, pictures and text files are turned into PDF first."), dz.box, fl), el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
   async function push(id, val) {
     let d; try { d = await def(id); } catch { d = null; }
     if (!d?.run) return toast(`${nm(id)} cannot run in a workflow.`);

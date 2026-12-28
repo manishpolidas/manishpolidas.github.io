@@ -542,7 +542,7 @@ const protect = {
     ins[0].addEventListener("input", () => { const [k, t] = strength(ins[0].value); box.hidden = !k; txt.textContent = t; bar.style.width = k * 25 + "%"; bar.style.background = `var(--${k < 2 ? "red" : k < 3 ? "warn" : "green"})`; });
     const see = el("input", { type: "checkbox", id: "see-pw", onchange: () => ins.forEach((i) => (i.type = see.checked ? "text" : "password")) });
     ins[1].closest(".fld").after(el("div.fld.ck", {}, el("label", { for: "see-pw" }, "Show the passwords"), see));
-    $(".step.run", root).prepend(el("p.note", {}, "Write the password down. Nobody can recover it, not even this site: it never leaves your device."));
+    $(".step.run", root).before(el("p.note", {}, "Write the password down. Nobody can recover it, not even this site: it never leaves your device."));
     return api;
   },
   async run({ file, opts: o }) {

@@ -1,29 +1,41 @@
-// Merge, organise, rotate and delete: one board of page thumbnails.
-import { $$, el, L, openJs, openLib, render, savePdf, out, stem, plural, embedPic, UserError, uid } from "./core.js";
-import { dropzone, results, meter, toast } from "./ui.js";
+// Merge, organise, rotate and delete: the pages lie on the desk as papers, the ones you tap are "in your hand".
+import { $, $$, el, L, openJs, openLib, render, savePdf, out, stem, plural, embedPic, UserError, uid } from "./core.js";
+import { dropzone, results, meter, toast, busy } from "./ui.js";
 import { carry } from "./ops-pages.js";
+
+const HUE = ["#FFD23F", "#7BE0B8", "#FF9EC4", "#FFB08A", "#BFD0FF", "#D9F06B"], letter = (k) => (k > 25 ? letter(Math.floor(k / 26) - 1) : "") + String.fromCharCode(65 + (k % 26));
+// Shadow offset inside a turned picture, so that it always falls to the lower right.
+const SHADE = { 0: ["3px", "4px"], 90: ["4px", "-3px"], 180: ["-3px", "-4px"], 270: ["-4px", "3px"] };
+const PIC = { left: "M20 12H5M11 5l-7 7 7 7", right: "M4 12h15M13 5l7 7-7 7", turn: "M19 12a7 7 0 1 1-2-5M19 3v5h-5", copy: "M4 4h11v11H4zM9 9h11v11H9z", bin: "M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14", all: "M4 12l5 5L20 6", plus: "M12 4v16M4 12h16", more: "M5 12h.01M12 12h.01M19 12h.01", blank: "M6 3h12v18H6z", swap: "M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4" };
+const svg = (d) => { const b = el("i"); b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`; return b.firstChild; };
+const CLIP = "M88 44v42a27 27 0 0 1-54 0V30a19 19 0 0 1 38 0v52a10 10 0 0 1-20 0V44";
 
 function mount(root, tool) {
   const merge = tool.id === "merge-pdf", srcs = new Map();
-  let list = [], sel = new Set(), last = -1, undo = [], drag = null, before = 0;
-  const grid = el("ol.thumbs", { "aria-label": "Pages" }), m = meter(), res = el("div.plate.out", { hidden: true }), info = el("span.small", { role: "status" });
-  const dz = dropzone({ accept: ".pdf,image/*", multi: true, label: merge ? "Choose PDFs or pictures" : "Choose a PDF", onfiles: add });
-  const B = (label, fn, title) => el("button.btn.ghost.small", { type: "button", onclick: fn, title }, label);
-  const pick = () => (sel.size ? list.filter((p) => sel.has(p.id)) : null);
-  const need = () => pick() || (toast("Select pages first: click them, or use Select all."), null);
-  const files = el("ol.files", { hidden: true });
-  const del = () => { const p = need(); if (!p) return; keep(); list = list.filter((x) => !sel.has(x.id)); sel.clear(); draw(); };
-  const turn = (d) => { keep(); for (const p of pick() || list) p.rot = (p.rot + d + 360) % 360; draw(); };
-  const bar = el("div.tools", {},
-    B("Select all", () => { sel = new Set(sel.size === list.length ? [] : list.map((p) => p.id)); draw(); }), B("Odd", () => { sel = new Set(list.filter((_, i) => i % 2 === 0).map((p) => p.id)); draw(); }), B("Even", () => { sel = new Set(list.filter((_, i) => i % 2).map((p) => p.id)); draw(); }), el("i.sep"),
-    B("Turn left", () => turn(-90)), B("Turn right", () => turn(90)), B("Delete", del),
-    B("Copy", () => { const p = need(); if (!p) return; keep(); for (const x of p) list.splice(list.indexOf(x) + 1, 0, { ...x, id: uid() }); draw(); }),
-    B("Add blank", () => { keep(); const at = sel.size ? Math.max(...list.map((p, i) => (sel.has(p.id) ? i : -1))) : list.length - 1, r = list[at]; list.splice(at + 1, 0, { id: uid(), blank: true, w: r?.w || 595.28, h: r?.h || 841.89, rot: 0, name: "Blank" }); draw(); }),
-    B("Reverse", () => { keep(); list.reverse(); draw(); }), el("i.sep"), B("Undo", () => { const u = undo.pop(); if (u) { list = u; sel.clear(); draw(); } }));
-  const go = el("button.btn", { type: "button", onclick: save }, "Save PDF");
-  const s2 = el("section.step", { hidden: true }, el("h2", {}, "2. Your pages"), files, bar, el("p.small", {}, "Drag to move. Click to select, with Shift for a range. Arrow keys move the focused page; Delete removes it."), info, grid);
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, merge ? "1. Your files" : "1. Your file"), dz.box), s2, el("section.step", {}, el("p.acts", {}, go), m.box)), res);
-  go.disabled = true;
+  let list = [], sel = new Set(), last = -1, undo = [], drag = null, before = 0, order = [], more = false;
+  const grid = el("ol.thumbs", { "aria-label": "Pages", role: "listbox", "aria-multiselectable": "true" }), m = meter(), res = el("div.plate.out", { hidden: true }), info = el("span", { role: "status" });
+  const dz = dropzone({ accept: ".pdf,image/*", multi: true, label: merge ? "Choose PDFs or photos" : "Choose a PDF", onfiles: add });
+  const B = (label, pic, fn, off) => el("button", { type: "button", onclick: fn, disabled: !!off }, svg(PIC[pic]), label);
+  const held = () => list.filter((p) => sel.has(p.id));
+  const files = el("ol.legend", { "aria-label": "Files, in order" });
+  const del = () => { keep(); list = list.filter((x) => !sel.has(x.id)); sel.clear(); draw(); };
+  const turn = (d) => { keep(); for (const p of sel.size ? held() : list) p.rot = (p.rot + d + 360) % 360; draw(); };
+  const copy = () => { keep(); for (const x of held()) list.splice(list.indexOf(x) + 1, 0, { ...x, id: uid() }); draw(); };
+  const step = (d) => { keep(); const ix = list.map((_, i) => i); if (d > 0) ix.reverse(); for (const i of ix) { const j = i + d; if (sel.has(list[i].id) && list[j] && !sel.has(list[j].id)) [list[i], list[j]] = [list[j], list[i]]; } draw(); grid.querySelector(".on")?.scrollIntoView({ block: "nearest" }); };
+  const blank = () => { keep(); const at = sel.size ? Math.max(...list.map((p, i) => (sel.has(p.id) ? i : -1))) : list.length - 1, r = list[at]; list.splice(at + 1, 0, { id: uid(), blank: true, w: r?.w || 595.28, h: r?.h || 841.89, rot: 0, name: "Blank" }); draw(); };
+  const pickBy = (f) => { sel = new Set(list.filter(f).map((p) => p.id)); mark(); };
+  const back = el("button.lnk", { type: "button", onclick: () => { const u = undo.pop(); if (u) { list = u; sel.clear(); draw(); } } }, "Undo"), down = el("button.lnk", { type: "button", onclick: () => { sel.clear(); mark(); } }, "Put down");
+  const hb = el("div.hb", { role: "group", "aria-label": "What to do with the pages" }), go = el("button.go", { type: "button", onclick: save }), goText = el("span");
+  go.append(goText); go.insertAdjacentHTML("beforeend", `<svg class="art" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke-width="11" stroke-linecap="round" style="overflow:visible"><path d="${CLIP}" stroke="#B93A0C" transform="translate(3 3)"/><path d="${CLIP}" stroke="#FF6B35"/></svg>`);
+  const tile = el("button.addp", { type: "button", onclick: () => dz.inp.click() }, svg(PIC.plus), "Add paper");
+  const first = el("div.plate.start", {}, dz.box), dock = el("div.dock", {}, el("div.dockin", {}, el("div", {}, el("div.line", {}, info, down, back)), hb, go, m.box));
+  const s2 = el("div.desk2", { hidden: true }, files, el("div.pages", {}, grid, tile), dock);
+  root.append(first, s2, res);
+  tile.ondragover = (e) => { if (drag) { e.preventDefault(); aim(tile); } };
+  tile.ondrop = (e) => { if (drag) { e.preventDefault(); e.stopPropagation(); place(drag); } };
+  const aim = (n) => { $$(".to", s2).forEach((x) => x.classList.remove("to")); n?.classList.add("to"); };
+  /** Move pages before another page, or to the end. */
+  const place = (mv, tgt) => { drag = null; if (tgt && mv.includes(tgt)) return draw(); keep(); list = list.filter((x) => !mv.includes(x)); list.splice(tgt ? list.indexOf(tgt) : list.length, 0, ...mv); draw(); };
   const keep = () => { undo.push(list.map((p) => ({ ...p }))); if (undo.length > 40) undo.shift(); };
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); paint(e.target); } }), { rootMargin: "300px" });
 
@@ -46,44 +58,61 @@ function mount(root, tool) {
     if (p.blank) { c = el("canvas"); c.width = 106; c.height = Math.round((106 * p.h) / p.w); }
     else {
       const s = srcs.get(p.src), k = p.i ?? 0;
-      if (!s.pics.has(k)) s.pics.set(k, s.pdf ? s.js.getPage(k + 1).then(async (pg) => { const v = pg.getViewport({ scale: 1 }); const c = await render(pg, { scale: 220 / Math.max(v.width, v.height) }); return c.toDataURL("image/jpeg", 0.8); }) : Promise.resolve(URL.createObjectURL(new Blob([s.bytes], { type: "image/*" }))));
+      if (!s.pics.has(k)) s.pics.set(k, s.pdf ? s.js.getPage(k + 1).then(async (pg) => { const v = pg.getViewport({ scale: 1 }); const c = await render(pg, { scale: 300 / Math.max(v.width, v.height) }); return c.toDataURL("image/jpeg", 0.8); }) : Promise.resolve(URL.createObjectURL(new Blob([s.bytes], { type: "image/*" }))));
       c = el("img", { src: await s.pics.get(k), alt: "" });
     }
-    c.style.transform = `rotate(${p.rot}deg)`; if (p.rot % 180) c.style.maxHeight = "106px";
-    box.replaceChildren(c);
+    if (p.rot % 180) c.style.maxHeight = matchMedia("(max-width:760px)").matches ? "100px" : "140px";
+    box.replaceChildren(c); if (p.rot) { await c.decode?.().catch(() => {}); c.style.transform = `translateY(${p.rot % 180 ? (c.offsetWidth - c.offsetHeight) / 2 : 0}px) rotate(${p.rot}deg)`; }
   }
   function draw() {
     io.disconnect(); res.hidden = true;
     const foc = document.activeElement?.dataset?.id;
+    order = [...new Set(list.map((p) => p.src).filter(Boolean))];
     grid.replaceChildren(...list.map((p, i) => {
-      const li = el("li" + (sel.has(p.id) ? ".on" : ""), { "data-id": p.id, draggable: true, tabindex: "0", role: "option", "aria-selected": String(sel.has(p.id)), "aria-label": `Page ${i + 1}, ${p.name}${p.i != null ? " page " + (p.i + 1) : ""}` }, el("div.pg"), el("small", { title: p.name }, `${i + 1}` + (srcs.size > 1 ? " · " + p.name : "")));
+      const k = order.indexOf(p.src), [sx, sy] = SHADE[p.rot];
+      p.tag = p.blank ? "Blank" : p.img ? letter(k) : order.length > 1 ? letter(k) + (p.i + 1) : String(p.i + 1);
+      const li = el("li", { "data-id": p.id, draggable: true, tabindex: "0", role: "option", "aria-label": `${p.tag}, place ${i + 1}: ${p.name}${p.i != null ? " page " + (p.i + 1) : ""}`, style: `--sx:${sx};--sy:${sy};--tc:${p.blank ? "#fff" : HUE[k % HUE.length]}` }, el("div.pg"), el("small", {}, p.tag));
       li.onclick = (e) => { if (e.shiftKey && last >= 0) for (let k = Math.min(last, i); k <= Math.max(last, i); k++) sel.add(list[k].id); else sel.has(p.id) ? sel.delete(p.id) : sel.add(p.id); last = i; mark(); };
       li.onkeydown = (e) => {
         const d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
         if (d) { e.preventDefault(); if (i + d < 0 || i + d >= list.length) return; keep(); list.splice(i, 1); list.splice(i + d, 0, p); draw(); grid.querySelector(`[data-id="${p.id}"]`).focus(); }
         else if (e.key === " " || e.key === "Enter") { e.preventDefault(); li.onclick(e); }
         else if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); if (!sel.size) sel.add(p.id); del(); }
+        else if (e.key === "Escape") { sel.clear(); mark(); }
       };
-      li.ondragstart = (e) => { drag = sel.has(p.id) ? list.filter((x) => sel.has(x.id)) : [p]; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", ""); };
-      li.ondragover = (e) => { if (drag) { e.preventDefault(); $$(".to", grid).forEach((x) => x.classList.remove("to")); li.classList.add("to"); } };
-      li.ondragend = () => { drag = null; $$(".to", grid).forEach((x) => x.classList.remove("to")); };
-      li.ondrop = (e) => { if (!drag) return; e.preventDefault(); e.stopPropagation(); if (!drag.includes(p)) { keep(); list = list.filter((x) => !drag.includes(x)); const after = e.offsetX > li.clientWidth / 2 && i === list.length + drag.length - 1; list.splice(list.indexOf(p) + (after ? 1 : 0), 0, ...drag); } drag = null; draw(); };
+      li.ondragstart = (e) => { drag = sel.has(p.id) ? held() : [p]; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", ""); };
+      li.ondragover = (e) => { if (drag) { e.preventDefault(); aim(li); } };
+      li.ondragend = () => { drag = null; aim(); };
+      li.ondrop = (e) => { if (!drag) return; e.preventDefault(); e.stopPropagation(); place(drag, p); };
       touch(li, p);
       io.observe(li); return li;
     }));
     if (foc) grid.querySelector(`[data-id="${foc}"]`)?.focus();
-    const order = [...new Set(list.map((p) => p.src).filter(Boolean))];
     files.hidden = order.length < 2;
-    files.replaceChildren(...order.map((id, k) => { const mv = (d) => { keep(); const o = [...order]; o.splice(k, 1); o.splice(k + d, 0, id); list = o.flatMap((s) => list.filter((p) => p.src === s)).concat(list.filter((p) => !p.src)); draw(); }; const s = srcs.get(id); return el("li", {}, el("span", {}, el("b", {}, s.name), el("i", {}, plural(list.filter((p) => p.src === id).length, "page"))), el("button.ib", { type: "button", "aria-label": `Move ${s.name} up`, disabled: !k, onclick: () => mv(-1) }, "↑"), el("button.ib", { type: "button", "aria-label": `Move ${s.name} down`, disabled: k === order.length - 1, onclick: () => mv(1) }, "↓"), el("button.ib", { type: "button", "aria-label": `Remove ${s.name}`, onclick: () => { keep(); list = list.filter((p) => p.src !== id); draw(); } }, "×")); }));
+    files.replaceChildren(...order.map((id, k) => { const mv = (d) => { keep(); const o = [...order]; o.splice(k, 1); o.splice(k + d, 0, id); list = o.flatMap((s) => list.filter((p) => p.src === s)).concat(list.filter((p) => !p.src)); draw(); }; const s = srcs.get(id), n = el("li", { style: `--tc:${HUE[k % HUE.length]}` }, el("em", {}, letter(k)), el("span", {}, el("b", { title: s.name }, s.name), el("i", {}, plural(list.filter((p) => p.src === id).length, "page"))), el("button.ib", { type: "button", "aria-label": `Move ${s.name} earlier`, disabled: !k, onclick: () => mv(-1) }, "↑"), el("button.ib", { type: "button", "aria-label": `Move ${s.name} later`, disabled: k === order.length - 1, onclick: () => mv(1) }, "↓"), el("button.ib", { type: "button", "aria-label": `Remove ${s.name}`, onclick: () => { keep(); list = list.filter((p) => p.src !== id); draw(); } }, "×")); return n; }));
     mark();
   }
-  const mark = () => { $$("li", grid).forEach((n) => { const on = sel.has(n.dataset.id); n.classList.toggle("on", on); n.setAttribute("aria-selected", on); }); info.textContent = plural(list.length, "page") + (sel.size ? `, ${sel.size} selected` : ""); s2.hidden = !list.length && !undo.length; go.disabled = !list.length; };
+  const mark = () => {
+    for (const id of sel) if (!list.some((p) => p.id === id)) sel.delete(id);
+    $$("li", grid).forEach((n) => { const on = sel.has(n.dataset.id); n.classList.toggle("on", on); n.setAttribute("aria-selected", on); });
+    const n = sel.size, h = held();
+    info.textContent = n === 1 ? (h[0].blank ? "A blank page is in your hand" : `Page ${h[0].tag} is in your hand`) : n ? `${n} pages are in your hand` : list.length ? "Tap a page to pick it up" : "The desk is empty";
+    down.hidden = !n; back.disabled = !undo.length;
+    const was = [...hb.children].indexOf(document.activeElement);
+    hb.replaceChildren(...(n
+      ? [B("Earlier", "left", () => step(-1), sel.has(list[0].id) && list.slice(0, n).every((p) => sel.has(p.id))), B("Later", "right", () => step(1), list.slice(-n).every((p) => sel.has(p.id))), B("Turn", "turn", () => turn(90)), B("Copy", "copy", copy), B("Remove", "bin", del)]
+      : more ? [B("Odd", "all", () => pickBy((_, i) => i % 2 === 0)), B("Even", "all", () => pickBy((_, i) => i % 2)), B("Blank", "blank", blank), B("Reverse", "swap", () => { keep(); list.reverse(); draw(); }), B("Back", "left", () => { more = false; mark(); })]
+        : [B("Pick all", "all", () => pickBy(() => true)), B("Turn all", "turn", () => turn(90)), B("More", "more", () => { more = true; mark(); })]).map((b) => (list.length ? b : ((b.disabled = true), b))));
+    if (was >= 0) (hb.children[was]?.disabled ? hb.querySelector("button:not(:disabled)") : hb.children[was] || hb.lastChild)?.focus();
+    goText.textContent = !list.length ? "Add paper to start" : merge ? `Clip ${plural(list.length, "page")} into one PDF` : `Save ${plural(list.length, "page")} as a PDF`;
+    const open = list.length || undo.length; first.classList.toggle("gone", !!open); s2.hidden = !open; go.disabled = !list.length; busy(open);
+  };
   /** Touch: press and hold, then drag. */
   function touch(li, p) {
     let t, on = false;
     li.addEventListener("touchstart", () => { t = setTimeout(() => { on = true; li.style.opacity = 0.5; navigator.vibrate?.(15); }, 350); }, { passive: true });
-    li.addEventListener("touchmove", (e) => { if (!on) return clearTimeout(t); e.preventDefault(); const q = e.touches[0], o = document.elementFromPoint(q.clientX, q.clientY)?.closest(".thumbs li"); $$(".to", grid).forEach((x) => x.classList.remove("to")); if (o && o !== li) o.classList.add("to"); if (q.clientY < 90) scrollBy(0, -14); else if (q.clientY > innerHeight - 90) scrollBy(0, 14); }, { passive: false });
-    const end = () => { clearTimeout(t); if (!on) return; on = false; li.style.opacity = ""; const o = grid.querySelector(".to"); if (o) { const mv = sel.has(p.id) ? list.filter((x) => sel.has(x.id)) : [p], tgt = list.find((x) => x.id === o.dataset.id); if (!mv.includes(tgt)) { keep(); list = list.filter((x) => !mv.includes(x)); list.splice(list.indexOf(tgt), 0, ...mv); } } draw(); };
+    li.addEventListener("touchmove", (e) => { if (!on) return clearTimeout(t); e.preventDefault(); const q = e.touches[0], o = document.elementFromPoint(q.clientX, q.clientY)?.closest(".thumbs li, .addp"); aim(o !== li && o); if (q.clientY < 90) scrollBy(0, -14); else if (q.clientY > dock.getBoundingClientRect().top - 40) scrollBy(0, 14); }, { passive: false });
+    const end = () => { clearTimeout(t); if (!on) return; on = false; li.style.opacity = ""; const o = $(".to", s2); o ? place(sel.has(p.id) ? held() : [p], list.find((x) => x.id === o.dataset.id)) : draw(); };
     li.addEventListener("touchend", (e) => { if (on) e.preventDefault(); end(); }); li.addEventListener("touchcancel", end);
     li.addEventListener("contextmenu", (e) => { if (matchMedia("(pointer:coarse)").matches) e.preventDefault(); });
   }

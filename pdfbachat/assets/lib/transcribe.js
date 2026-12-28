@@ -40,7 +40,7 @@ function mount(root, tool) {
     } catch { toast("The microphone is not available. Allow it in your browser, or choose a file."); }
   } }, "Record now");
   const go = el("button.btn", { type: "button", disabled: true, onclick: run }, "Write it down");
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your recording"), dz.box, el("p.acts", {}, mic), name, play), el("section.step", {}, el("h2", {}, "2. Options"), f.box, el("p.note", {}, "The recording stays on this device. The speech model is downloaded from huggingface.co the first time and kept by your browser. Long recordings take a while, so keep this tab open.")), el("section.step", {}, el("p.acts", {}, go), m.box)), res);
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your recording"), dz.box, el("p.acts", {}, mic), name, play), el("section.step", {}, el("h2", {}, "2. Options"), f.box, el("p.note", {}, "The recording stays on this device. The speech model is downloaded from huggingface.co the first time and kept by your browser. Long recordings take a while, so keep this tab open.")), el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
   async function run() {
     go.disabled = true; res.hidden = true;
     try {

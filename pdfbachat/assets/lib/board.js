@@ -141,7 +141,7 @@ const board = { mount(root) {
     g.setTransform(r * V.k, 0, 0, r * V.k, -V.x * V.k * r, -V.y * V.k * r); const a = [V.x, V.y, V.x + w / V.k, V.y + h / V.k];
     for (const q of sorted(S)) { if (q.id === ed?.id) continue; const o = live?.map?.get(q.id) || q, b = bounds(o); if (b[2] >= a[0] && b[3] >= a[1] && b[0] <= a[2] && b[1] <= a[3]) paint(g, o, redraw); }
     if (live?.o) paint(g, live.o);
-    g.setTransform(r, 0, 0, r, 0, 0); g.strokeStyle = "#A93B00"; g.lineWidth = 1.5; const os = picked();
+    g.setTransform(r, 0, 0, r, 0, 0); g.strokeStyle = "#E0480F"; g.lineWidth = 1.5; const os = picked();
     if (os.length) { const b = scr(union(os)); g.setLineDash([5, 4]); g.strokeRect(b[0] - 4, b[1] - 4, b[2] - b[0] + 8, b[3] - b[1] + 8); g.setLineDash([]); g.fillStyle = "#fff"; g.fillRect(b[2] - 3, b[3] - 3, 13, 13); g.strokeRect(b[2] - 3, b[3] - 3, 13, 13); }
     if (box) { g.fillStyle = "rgba(169,59,0,.08)"; g.fillRect(box[0], box[1], box[2] - box[0], box[3] - box[1]); g.strokeRect(box[0], box[1], box[2] - box[0], box[3] - box[1]); }
     for (const [id, c] of curs) {

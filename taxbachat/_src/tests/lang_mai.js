@@ -5,6 +5,7 @@
 // holds the built taxbachat/> tests a build made elsewhere (build.py with TB_OUT=<that folder>/taxbachat).
 const fs = require("fs"), path = require("path"), http = require("http");
 const { chromium } = require("playwright");
+const EN = require("./en_cache")(__filename);   // shared English readings (off unless TB_EN_CACHE is set)
 require("./clock");
 const LANG = "mai", NATIVE = /[\u0900-\u097F]/, NAME = "Maithili";
 const SITE = path.resolve(process.env.TB_SITE || path.resolve(__dirname, "../../.."));
@@ -146,6 +147,7 @@ const nums = (s) => (s.match(/[−-]?₹\d(?:[\d,]*\d)?(?:\.\d+)?|\d+(?:\.\d+)?%
     for (const q of qs) {
       const res = {};
       for (const [k, rel] of [["en", slug + "/"], ["hi", LANG + "/" + slug + "/"]]) {
+        if (k === "en" && (res.en = EN.get(slug, q))) continue;
         const p = await browser.newPage();
         const errs = [];
         p.on("pageerror", (e) => errs.push(e.message));
@@ -165,6 +167,7 @@ const nums = (s) => (s.match(/[−-]?₹\d(?:[\d,]*\d)?(?:\.\d+)?|\d+(?:\.\d+)?%
           return { text, nodes: english.filter(Boolean) };
         });
         res[k].errs = errs;
+        if (k === "en") EN.put(slug, q, res.en);
         if (k === "hi") res[k].share = await p.evaluate(() => {
           const out = {};
           if (!window.TB) return out;

@@ -5,6 +5,7 @@
 // TB_OUT=<dir>/taxbachat instead of the repository's own taxbachat/.
 const fs = require("fs"), path = require("path"), http = require("http");
 const { chromium } = require("playwright");
+const EN = require("./en_cache")(__filename);   // shared English readings (off unless TB_EN_CACHE is set)
 require("./clock");
 const CODE = "gu", NATIVE = /[\u0A80-\u0AFF]/;
 const SITE = process.env.TB_SITE ? path.resolve(process.env.TB_SITE) : path.resolve(__dirname, "../..");
@@ -147,6 +148,7 @@ function serve() {
     for (const q of qs) {
       const res = {};
       for (const [k, rel] of [["en", slug + "/"], [CODE, CODE + "/" + slug + "/"]]) {
+        if (k === "en" && (res.en = EN.get(slug, q))) continue;
         const p = await browser.newPage();
         const errs = [];
         p.on("pageerror", (e) => errs.push(e.message));
@@ -170,6 +172,7 @@ function serve() {
           return { text, nodes: nodes.filter(Boolean), sent };
         });
         res[k].errs = errs;
+        if (k === "en") EN.put(slug, q, res.en);
         await p.close();
       }
       n++;

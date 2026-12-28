@@ -4,6 +4,7 @@
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
 const serve = require("./serve");
+const EN = require("./en_cache")(__filename);   // shared English readings (off unless TB_EN_CACHE is set)
 const tools = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../tools.json"), "utf8")).tools;
 const ex = (s) => { const t = tools.find((x) => x.slug === s); return Object.entries((t && t.example) || {}).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&"); };
 // The same input sets as tests/hindi.js (read from that file, so the two stay in step).
@@ -60,6 +61,7 @@ const nums = (s) => (s.match(/[−-]?₹\d(?:[\d,]*\d)?(?:\.\d+)?|\d+(?:\.\d+)?%
     for (const q of qs) {
       const res = {};
       for (const [k, rel] of [["en", slug + "/"], ["te", "te/" + slug + "/"]]) {
+        if (k === "en" && (res.en = EN.get(slug, q))) continue;
         const p = await browser.newPage();
         const errs = [];
         p.on("pageerror", (e) => errs.push(e.message));
@@ -79,6 +81,7 @@ const nums = (s) => (s.match(/[−-]?₹\d(?:[\d,]*\d)?(?:\.\d+)?|\d+(?:\.\d+)?%
           return { text, nodes: english.filter(Boolean) };
         });
         res[k].errs = errs;
+        if (k === "en") EN.put(slug, q, res.en);
         // Copy result and WhatsApp: catch the text they would send (TB.copyText and TB.whatsapp are looked up at click time).
         if (k === "te") res.te.share = await p.evaluate(() => {
           const got = [];

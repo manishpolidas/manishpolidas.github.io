@@ -31,6 +31,7 @@ import time
 TESTS = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.dirname(TESTS)
 HELPERS = {"serve.js", "clock.js"}
+HELPERS.add("en_cache.js")  # shared English readings for lang_*.js, not a test
 HELPERS.add("i18n_lib.js")  # i18n A4: shared helpers of the language tests, not a test (add-only)
 # fast-mode smoke pages (smoke.js matches part of a path): the main calculators, the tools most people open, Hindi
 SMOKE_KEY = ["income-tax-slab-calculator/", "hra-calculator/", "which-regime-quiz/", "capital-gains-calculator/",

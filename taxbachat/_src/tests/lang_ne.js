@@ -7,6 +7,7 @@ const L = "ne", NAME = "Nepali";
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
 const serve = require("./serve");
+const EN = require("./en_cache")(__filename);   // shared English readings (off unless TB_EN_CACHE is set)
 const tools = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../tools.json"), "utf8")).tools;
 const ex = (s) => { const t = tools.find((x) => x.slug === s); return Object.entries((t && t.example) || {}).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&"); };
 const CASES = {
@@ -129,6 +130,7 @@ const englishLines = (s) => s.split(/\n/).map((t) => t.replace(/https?:\/\/\S+/g
     for (const q of qs) {
       const res = {};
       for (const [k, rel] of [["en", slug + "/"], [L, L + "/" + slug + "/"]]) {
+        if (k === "en" && (res.en = EN.get(slug, q))) continue;
         const p = await browser.newPage();
         const errs = [];
         p.on("pageerror", (e) => errs.push(e.message));
@@ -152,6 +154,7 @@ const englishLines = (s) => s.split(/\n/).map((t) => t.replace(/https?:\/\/\S+/g
           return { text, nodes: english.filter(Boolean), copy: sent.copy || "", wa: sent.wa || "" };
         });
         res[k].errs = errs;
+        if (k === "en") EN.put(slug, q, res.en);
         await p.close();
       }
       n++;

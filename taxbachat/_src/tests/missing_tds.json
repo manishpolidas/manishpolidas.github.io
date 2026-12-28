@@ -35,6 +35,14 @@
    "in": {"amt": 0},
    "expect": {"empty": true}
   },
-  {"name": "Round 83: TDS of 2025-26 asks for Form 16A", "in": {"who": "client", "amt": 12000, "yr": "2025-26"}, "expect": {"rows": "~Form 16A", "html": "~section 199 of the Income-tax Act, 1961"}}
+  {"name": "Round 83: TDS of 2025-26 asks for Form 16A", "in": {"who": "client", "amt": 12000, "yr": "2025-26"}, "expect": {"rows": "~Form 16A", "html": "~section 199 of the Income-tax Act, 1961"}},
+  {"name": "Round 96: nothing chosen -> empty, asks what you see", "in": {}, "expect": {"empty": true, "emptySub": "~Choose what you see"}},
+  {"name": "Round 96: not there, no amount yet -> asks for it", "in": {"sym": "miss"}, "expect": {"empty": true, "emptySub": "~Enter the TDS"}},
+  {"name": "Round 96: not there -> same gap and cause as without the question, plus who to write to", "in": {"sym": "miss", "who": "emp", "amt": 50000, "pan": "no", "yr": "2026-27", "start": "2027-02-20"}, "expect": {"n.cause": "pan", "n.gap": 50000, "n.d2": "2027-03-07", "rows.0.1": "~payroll or HR", "rows.1.0": "Try to get it fixed before"}},
+  {"name": "Round 96: 2025-26 TDS names no 2027 return date", "in": {"sym": "miss", "who": "client", "amt": 12000, "yr": "2025-26"}, "expect": {"n.gap": 12000, "rows.1.0": "TDS cut"}},
+  {"name": "Round 96: different year -> year helper", "in": {"sym": "year"}, "expect": {"n.cause": "year", "next": "~See which year’s return takes it"}},
+  {"name": "Round 96: someone else's income -> other name helper", "in": {"sym": "name"}, "expect": {"next": "~Split the credit"}},
+  {"name": "Round 96: unknown entry -> strange entry page", "in": {"sym": "alien"}, "expect": {"next": "~Sort out the entry"}},
+  {"name": "Round 96: several or not sure -> reconciliation, even with an amount left over", "in": {"sym": "many", "amt": 5000}, "expect": {"next": "~Match all your TDS"}}
  ]
 }

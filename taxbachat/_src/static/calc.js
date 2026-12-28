@@ -70,6 +70,20 @@
     return { oldDed: oldDed, newDed: newDed, oldTI: oldTI, newTI: newTI, oldTax: oldTax, newTax: newTax,
       oldClaim: sum(oldDed) - fixedOld, be: be, income: income };
   }
+  // ---- round 96 F8: deductions are asked for only when they can change which regime is cheaper. They can't when the
+  // new regime's tax is already nil, or when the old regime wins with none. Anything already typed there stays in view.
+  var DED = ["hra", "rent", "c80", "nps1b", "d80", "d80p", "lta", "home", "e80", "g80", "oth", "pt"], PAY = ["other", "basic", "enps"];
+  function filled(a) { return a.some(function (id) { return F[id].value.trim() !== ""; }); }
+  function askDed(r) {
+    var d = $("#cded");
+    if (d) d.hidden = !(r.income && r.newTax > 0 && r.be !== 0) && !filled(DED) && !d.contains(document.activeElement);
+  }
+  function openFilled() {
+    var d = $("#cded"), p = $("#cpay");
+    if (d) d.open = filled(DED);
+    if (p) p.open = filled(PAY) || state.emp !== "pvt";
+  }
+  // ---- end round 96
   function dl(o) {
     return Object.keys(o).filter(function (k) { return o[k]; }).map(function (k) {
       return "<dt>" + TB.esc(k) + "</dt><dd>" + TB.inr(o[k], true) + "</dd>";
@@ -98,6 +112,7 @@
   function render() {
     var v = read();
     var r = compute(v);
+    askDed(r);
     var diff = Math.abs(r.oldTax - r.newTax);
     var win = r.oldTax < r.newTax ? "old" : r.newTax < r.oldTax ? "new" : "";
     $("#verdict").innerHTML = !r.income ? "Enter your salary to compare."
@@ -117,7 +132,9 @@
     $("#newDl").innerHTML = !r.income ? "" : dl(r.newDed) + "<dt><b>Taxable income</b></dt><dd><b>" + TB.inr(r.newTI, true) + "</b></dd>";
     var hint = "";
     if (r.income) {
-      if (r.be === null) hint = "<b>At this income the new regime wins whatever you claim.</b> Even deductions as large as your income would not make the old regime cheaper.";
+      // Round 96: with no tax in the new regime the old one can only match it, so there is no break-even to name.
+      if (!r.newTax && r.be !== 0 && !win) hint = "";
+      else if (r.be === null || !r.newTax && r.be !== 0) hint = "<b>At this income the new regime wins whatever you claim.</b> Even deductions as large as your income would not make the old regime cheaper.";
       else if (r.be === 0) hint = "<b>The old regime is no dearer even with no deductions</b> at this income.";
       else if (win === "old") hint = "<b>Your old-regime deductions of " + TB.inr(r.oldClaim, true) + " beat the break-even point of " + TB.inr(r.be, true) + ".</b> Choose the old regime when you file, by the due date.";
       else hint = "<b>The old regime wins once your deductions pass " + TB.inr(r.be, true) + "</b> (beyond the standard deduction). You claim " + TB.inr(r.oldClaim, true) +
@@ -270,6 +287,7 @@
     ids.forEach(function (id) { F[id].value = ""; badNote(F[id]); });
     seg("age", 0); seg("emp", "pvt"); seg("city", "big"); seg("parsen", "no");
     render();
+    openFilled();
     try { localStorage.removeItem("tb-calc"); savedStr = lastRec = null; } catch (x) {}
     TB.recent("old-vs-new", null);
   });
@@ -295,6 +313,7 @@
   }
   document.addEventListener("tb-year", render);
   render();
+  openFilled();
   TB.printWire($("#cf"), $("#verdict").parentNode, $("#cprint"));
   // "How we worked it out" prints open, as on the tools.js calculators; it closes again after if it was closed.
   var wasOpen = null;

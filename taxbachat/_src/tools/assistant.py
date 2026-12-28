@@ -4721,12 +4721,12 @@ Q("home-loan-transfer", "money", "Should I move my home loan to another bank?",
 Q("domestic-help-pay", "money", "How do I work out my maid’s salary after leave?",
   "Divide the monthly pay by 30 (or 26). Multiply by the unpaid days off and take that away. Take back an advance a little at a time, and keep a signed note or UPI record of each payment.",
   tl=["domestic-help-salary-planner", "minimum-wage-checker"], alt=["maid salary calculator", "maid salary leave cut", "house help salary slip", "domestic help bonus", "bai ki salary"],
-  kw="maid cook driver nanny servant domestic help salary leave cut advance bonus slip", ck="2026-12-27")
+  kw="maid cook driver nanny servant domestic help salary leave cut advance bonus slip", s=["indiacode"], ck="2026-12-27")
 Q("leave-carry-forward", "salary", "Can my company lapse my unused leave?",
   "If the labour code covers you, not simply. Up to 30 days of earned leave carry forward, refused leave carries with no limit, and you can ask for cash at the end of the year. "
   "It covers workers in places with 10 or more, not mainly managers.",
   tl=["leave-carry-forward-checker", "leave-encashment-calculator"], alt=["can company lapse my leave", "leave carry forward rule", "earned leave lapse", "unused leave at year end", "company refused leave encashment"],
-  kw="leave lapse carry forward unused earned privilege year end encash company policy", ck="2026-12-27")
+  kw="leave lapse carry forward unused earned privilege year end encash company policy", s=["indiacode"], ck="2026-12-27")
 # ---- END round 114 home-loan-balance-transfer-calculator, domestic-help-salary-planner, leave-carry-forward-checker
 
 def pages(ui):

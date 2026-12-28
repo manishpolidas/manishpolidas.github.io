@@ -112,16 +112,21 @@ def tools(ui):
 
     # ------------------------------------------------------------------ due dates
     states = [("", "Pick your state")] + sorted(ui.C.STATES.items(), key=lambda x: x[1])
+    # round-96 F38: turnover, scheme and (quarterly filers only) state; gstx-due.js shows each box to the kinds that need
+    # it. Job work and "Count from" keep their names in a fold, which tools.js opens when a link or saved figures use them.
     due_form = fs("Your GST registration",
-                  sel("kind", "Which kind of taxpayer", [("reg", "Regular, files every month"), ("qrmp", "Regular, files quarterly (QRMP)"),
+                  '<div data-gst-for="reg qrmp">'
+                  + seg("size", "Turnover last year", [("small", "Up to ₹5 crore"), ("big", "Above ₹5 crore")])
+                  + "</div>"
+                  + sel("kind", "Which kind of taxpayer", [("reg", "Regular, files every month"), ("qrmp", "Regular, files quarterly (QRMP)"),
                                                           ("comp", "Composition taxpayer"), ("tds", "Deducts tax at source (GSTR-7)"),
                                                           ("ecom", "E-commerce operator (GSTR-8)"), ("isd", "Input service distributor (GSTR-6)"),
                                                           ("nonres", "Non-resident taxable person (GSTR-5)")], pick="reg")
-                  + sel("state", "Your state", states, "Decides the quarterly GSTR-3B date", p="state")
-                  + seg("size", "Turnover last year", [("small", "Up to ₹5 crore"), ("big", "Above ₹5 crore")],
-                        "₹5 crore decides GSTR-9C and how often ITC-04 is filed")
-                  + chk("jw", "I send goods for job work", "Adds Form ITC-04")
-                  + ui.date("asof", "Count from", "Leave blank to use today"))
+                  + '<div data-gst-for="qrmp" hidden>'
+                  + sel("state", "Your state", states, "Decides the quarterly GSTR-3B date", p="state") + "</div>")
+    due_form += ui.opt("Job work, or another day",
+                       '<div data-gst-for="reg qrmp">' + chk("jw", "I send goods for job work", "Adds Form ITC-04") + "</div>"
+                       + ui.date("asof", "Count from", "Leave blank to use today"))
     late = ui.table(
         ["Return", "Late fee a day", "No tax to pay", "Most you pay"],
         [["GSTR-1 and GSTR-3B", "₹50 (₹25 CGST + ₹25 SGST)", "₹20 a day", "₹2,000 up to ₹1.5 crore turnover; ₹5,000 above that to ₹5 crore; ₹10,000 above ₹5 crore. Nil returns: ₹500"],
@@ -136,7 +141,7 @@ def tools(ui):
         blurb="Your GST return calendar for tax year 2026-27 by taxpayer type and state, the next due date, late fees and a calendar file.",
         keywords=["gstr-1", "gstr-3b", "qrmp", "iff", "cmp-08", "gstr-4", "gstr-9", "gstr-9c", "itc-04", "gstr-7", "gstr-8", "late fee", "due date"],
         h1="GST due dates 2026-27",
-        lede="Pick the kind of taxpayer you are and see every GST return you owe for April 2026 to March 2027, with the next one picked out. " + notgst,
+        lede="See your next three GST dates, and save the rest of the year to your phone’s calendar. " + notgst,
         form=due_form, script="t/gstx-due.js", scripts=("t/gstb-lib.js",),
         example={"kind": "reg", "size": "small", "asof": "2026-12-09"},
         related=["gst-input-tax-credit", "gst-composition-scheme", "gst-registration-threshold"], layout="stack", out_title="Your GST calendar",

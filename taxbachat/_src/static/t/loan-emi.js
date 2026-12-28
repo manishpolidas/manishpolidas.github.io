@@ -79,6 +79,26 @@
   }
   // ---- END round-87 emi-calculator
 
+  // ---- BEGIN round-96 emi-calculator (F20): the kind of loan picks the notes; one line if the rate was a flat rate
+  var KIND = {
+    home: function () { return "Interest on a loan for the home you live in cuts your tax in the old regime: see the " + link("home-loan-tax-calculator", "home loan tax calculator") +
+      ". To weigh prepaying against investing, try the " + link("home-loan-prepayment-calculator", "home loan prepayment calculator") + "."; },
+    car: function () { return "To start from the on-road price and down payment, use the " + link("vehicle-loan-emi-calculator", "vehicle loan EMI calculator") +
+      ". For tax, see the " + link("car-loan-tax-calculator", "car loan tax calculator") + " or, for an electric vehicle, the " + link("ev-tax-benefit-calculator", "EV tax benefit calculator") + "."; },
+    pers: function () { return "Fees make a loan cost more than its rate: see the " + link("personal-loan-true-cost-calculator", "personal loan true cost calculator") + "."; },
+    edu: function () { return "If EMIs start only after the course, use the " + link("education-loan-emi-calculator", "education loan EMI calculator") +
+      ". For the tax deduction on the interest in the old regime, see the " + link("education-loan-80e-calculator", "education loan (80E) calculator") + "."; }
+  };
+  // Flat rates are quoted on vehicle and personal loans; the page linked to takes up to 120 months.
+  function flat(v, n) {
+    if (v.loan === "home" || v.loan === "edu" || !(v.rate > 0) || n < 2 || n > 120) return null;
+    var e = v.amt * (1 + (v.rate / 100) * (n / 12)) / n, real = rateOf(v.amt, e, n);
+    return { emi: Math.round(e), real: Math.round(real * 100) / 100,
+      html: '<p class="small">Told ' + rt(v.rate) + " is a <b>flat</b> rate? Then the EMI is " + T.money(e) + " and you really pay about " + rt(real) + ' a year. <a href="' + TB.base +
+        "flat-vs-reducing-rate-calculator/?mode=flat&amp;amt=" + v.amt + "&amp;rate=" + v.rate + "&amp;ten=" + n + '&amp;unit=m">Compare flat and reducing</a></p>' };
+  }
+  // ---- END round-96 emi-calculator
+
   TB.tool({
     calc: function (v) {
       if (v._given.rbal || v._given.remi || v._given.rleft || v._given.rnew) return running(v); // round-87
@@ -136,7 +156,7 @@
         work: work,
         notes: [
           "Your lender may round the EMI or charge interest by the day, so its figures can differ by a few rupees.",
-          "Interest on a loan for the home you live in cuts your tax in the old regime: see the " + link("home-loan-tax-calculator", "home loan tax calculator") +
+          KIND[v.loan] ? KIND[v.loan]() : "Interest on a loan for the home you live in cuts your tax in the old regime: see the " + link("home-loan-tax-calculator", "home loan tax calculator") +
           ". Education loans: the " + link("education-loan-80e-calculator", "education loan (80E) calculator") + ". Electric vehicles: the " +
           link("ev-tax-benefit-calculator", "EV tax benefit calculator") + ". Cars: the " + link("car-loan-tax-calculator", "car loan tax calculator") +
           ". To weigh prepaying against investing, try the " + link("home-loan-prepayment-calculator", "home loan prepayment calculator") + "."
@@ -146,6 +166,8 @@
           emiEnd: Math.round(lastFull) },
         share: "My EMI on a " + lk(P) + " loan at " + rt(v.rate) + " over " + L.span(n) + ": " + T.money(s.emi) + "."
       };
+      var fl = flat(v, n);   // round-96
+      if (fl) { r.html = fl.html + r.html; r.n.flatEmi = fl.emi; r.n.flatReal = fl.real; }
       r.sub = i ? "You repay " + lk(P + s.interest) + " in all, and " + lk(s.interest) + " of it is interest." :
         "At 0% you repay exactly what you borrow, " + lk(P) + ", in " + n + (n === 1 ? " EMI." : " EMIs.");
 

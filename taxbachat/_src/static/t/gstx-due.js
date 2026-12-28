@@ -1,5 +1,5 @@
-/* GST return calendar for tax year 2026-27 (returns for April 2026 to March 2027), filtered by taxpayer type and state,
-   with the next due date picked out and a calendar file. Dates are the ones in the CGST Rules; an extension notified
+/* GST return calendar for tax year 2026-27 (returns for April 2026 to March 2027), filtered by taxpayer type and state:
+   the next three due dates, the whole year under a closed line, and one calendar file. Dates are the ones in the CGST Rules; an extension notified
    for a particular month is not known to this page. */
 (function () {
   var T = TB.T, G = TB.gstb;
@@ -8,6 +8,7 @@
   var p2 = function (n) { return (n < 10 ? "0" : "") + n; };
   var iso = function (y, mo, d) { return y + "-" + p2(mo) + "-" + p2(d); };
   var words = function (s) { var a = s.split("-"); return +a[2] + " " + MON[+a[1] - 1] + " " + a[0]; };
+  var short = function (s) { var a = s.split("-"); return +a[2] + "\u00a0" + MON[+a[1] - 1].slice(0, 3) + "\u00a0" + a[0]; };
   var today = function () { var d = new Date(Date.now() + 5.5 * 36e5); return d.toISOString().slice(0, 10); };
   var days = function (a, b) { return Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 864e5); };
   // The month after (y, m) as [year, month 1-12].
@@ -65,6 +66,14 @@
       var rows = ev.map(function (e, i) {
         return { cls: i === nextI ? "hi" : e.left < 0 ? "mu" : "", cells: [words(e.iso), e.form, e.period, e.left < 0 ? "Passed" : e.left === 0 ? "Today" : e.left + (e.left === 1 ? " day" : " days")] };
       });
+      // round-96 F38: the table holds the next three days something is due (two returns can share a day).
+      var on3 = [], soon = [];
+      ev.forEach(function (e, i) {
+        if (e.left < 0) return;
+        if (on3.indexOf(e.iso) < 0) { if (on3.length === 3) return; on3.push(e.iso); }
+        soon.push({ cls: rows[i].cls, cells: [short(e.iso), e.form, e.period, rows[i].cells[3]] });
+      });
+      var head = ["Due date", "Return", "For", "From " + words(now)];
       var nx = nextI >= 0 ? ev[nextI] : null, same = nx ? ev.filter(function (e) { return e.iso === nx.iso; }) : [];
       var ics = ev.filter(function (e) { return e.left >= 0; }).map(function (e) {
         return { iso: e.iso, slug: "gst-due-dates", name: e.form + " for " + e.period, line: e.what + "." };
@@ -73,17 +82,25 @@
         "No more dates in the 2026-27 calendar after " + words(now);
       var sub = nx ? (nx.left === 0 ? "That is today." : nx.left === 1 ? "That is tomorrow." : "That is " + nx.left + " days away.") +
         " Late filing costs a fee for every day and 18% a year interest on tax paid late." : "";
+      if (same.some(function (e) { return e.form === "GSTR-9"; }) && v.size !== "big") sub += " GSTR-9 is optional up to ₹2 crore turnover.";
+      if (same.some(function (e) { return e.form === "IFF"; })) sub += " IFF is optional.";
       var q2 = k === "qrmp" ? "Quarterly GSTR-3B for your state falls on the " + (grp === 1 ? "22nd" : "24th") + " (" + (grp === 1 ? "group 1" : "group 2") + " states)." : "";
       return {
         verdict: verdict, sub: sub + (q2 ? " " + q2 : ""),
-        table: { head: ["Due date", "Return", "For", "From " + words(now)], rows: rows },
-        html: ics.length ? '<p><button type="button" class="btn" data-gstx-ics="1">Add ' + ics.length + ' dates to my calendar</button></p>' : "",
+        table: soon.length ? { head: ["Due date", "Return", "For", "Left"], rows: soon } : null,
+        html: (ics.length ? '<p><button type="button" class="btn" data-gstx-ics="1">Add ' + (ics.length === 1 ? "this date" : "all " + ics.length + " dates") + ' to my calendar</button></p>' : "") +
+          '<details class="opt2"><summary>All ' + ev.length + " dates for 2026-27</summary>" + T.table({ head: head, rows: rows }) + "</details>",
         notes: ["Dates are the statutory ones. If a due date is a holiday the portal doesn’t move it by itself, so file before it. The government sometimes extends a date for a month by notification; check the GST portal news before relying on a late date."],
         ics: ics,
-        n: { count: ev.length, left: nx ? nx.left : -1, group: grp, next: nx ? nx.iso : "", first: ev.length ? ev[0].iso : "", last: ev.length ? ev[ev.length - 1].iso : "" },
+        n: { count: ev.length, left: nx ? nx.left : -1, group: grp, next: nx ? nx.iso : "", shown: on3.length, third: on3[on3.length - 1] || "", first: ev.length ? ev[0].iso : "", last: ev.length ? ev[ev.length - 1].iso : "" },
         csv: [["Due date", "Return", "For", "What"]].concat(ev.map(function (e) { return [e.iso, e.form, e.period, e.what]; })),
         share: nx ? "My next GST due date: " + nx.form + " on " + words(nx.iso) + "." : ""
       };
+    },
+    render: function (r, v, ctx) {
+      [].forEach.call(ctx.form.querySelectorAll("[data-gst-for]"), function (el) {
+        el.hidden = (" " + el.getAttribute("data-gst-for") + " ").indexOf(" " + (v.kind || "reg") + " ") < 0;
+      });
     }
   });
 })();

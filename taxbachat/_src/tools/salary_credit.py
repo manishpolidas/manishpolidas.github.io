@@ -16,7 +16,7 @@ VERIFIED = "2026-12-27"
 SRC = [("Income Tax Department e-filing portal (Form 16 and Form 26AS details)", BS.PORTAL)]
 
 CSS = (".sc-t{width:100%;border-collapse:collapse;font-size:.92em}.sc-t td,.sc-t th{padding:4px 6px;border-bottom:1px solid "
-       "var(--line,#ddd);text-align:start;vertical-align:top}.sc-t td.n{text-align:end;white-space:nowrap}.sc-w{overflow-x:auto}"
+       "var(--line);text-align:start;vertical-align:top}.sc-t td.n{text-align:end;white-space:nowrap}.sc-w{overflow-x:auto}"
        ".sc-l{margin:6px 0 0;padding-inline-start:20px}")
 
 SAMPLE = "\n".join(["Txn Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance"] + [

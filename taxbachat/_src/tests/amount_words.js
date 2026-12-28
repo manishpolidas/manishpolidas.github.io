@@ -28,7 +28,7 @@ const PAGES = [
   ["old-vs-new"], ["income-tax-on-15-lakh-salary"]
 ];
 const HINDI = ["hi/income-tax-calculator", "hi/hra-calculator", "hi/gratuity-calculator"];
-const LOOKS = ["classic", "calm", "editorial", "soft"];
+const LOOKS = ["classic"];  // Ledger: one look only
 
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) passes++; else { fails++; console.log("FAIL " + m); } };

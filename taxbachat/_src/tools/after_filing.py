@@ -43,8 +43,8 @@ INC_OPTS = [("none", "I did not have this"), ("shown", "I had it, and the return
             ("ns", "Not sure")]
 WHOSE = [("mine", "Mine"), ("filer", "The filer’s or someone else’s"), ("ns", "Not sure / can’t see it")]
 
-CSS = (".af-l{margin:8px 0 0;padding-inline-start:20px}.af-l li{margin:4px 0}.af-r{color:var(--bad,#b3261e)}"
-       ".af-a{color:var(--warn,#8a5300)}.af-m{width:100%;font:inherit;min-height:12em}")
+CSS = (".af-l{margin:8px 0 0;padding-inline-start:20px}.af-l li{margin:4px 0}.af-r{color:var(--bad)}"
+       ".af-a{color:var(--warn)}.af-m{width:100%;font:inherit;min-height:12em}")
 
 
 def tools(ui):

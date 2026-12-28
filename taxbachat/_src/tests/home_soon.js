@@ -105,7 +105,7 @@ const CASES = [
     const m = c.match(/[\d.]+/g).map(Number).slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
     return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2];
   };
-  for (const skin of ["classic", "calm", "editorial", "soft"]) {
+  for (const skin of ["classic"]) {
     for (const scheme of ["light", "dark"]) {
       const { ctx, page, errs } = await open("2027-03-01T10:00:00+05:30", { skin, scheme, rm: "reduce" }), tag = `${skin}/${scheme}`;
       const r = await read(page);

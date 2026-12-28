@@ -2,13 +2,13 @@
 
 static/site.js runs on every page; the look/theme picker's actions, the save-refused notice, the "Available offline" note,
 the "Install app" button and drawing the share card are in static/site-extra.js, loaded by TB.extra() on first use of
-the menu, the look picker or the theme switch, or once the page is idle. Checks:
+the menu or the theme switch, or once the page is idle. Checks:
 - static/site.js does not hold the moved code, and static/site-extra.js does;
 - the built assets/site.js names site-extra.js once, with the version (md5) of the built assets/site-extra.js;
 - sw.js saves site-extra.js with the shell (a page's own save, from its HTML, would miss a script added by a script),
-  so the look picker and the offline note work offline;
-- the head script still applies a saved theme and look before paint (no move of THEME_JS or the skin stylesheet).
-Browser checks of the same: tests/skins.js (picker), tests/offline.js (the offline note), tests/run.js engage (card).
+  so the theme switch and the offline note work offline;
+- the head script still applies a saved theme before paint (no move of THEME_JS), and nothing loads an old look.
+Browser checks of the same: tests/skins.js (theme switch), tests/offline.js (the offline note), tests/run.js engage (card).
 """
 import hashlib
 import re
@@ -20,7 +20,6 @@ SITE = SRC.parent
 
 # (what, a pattern that marks it) for each piece that moved
 MOVED = [
-    ("TB.setSkin saving the look", r'localStorage\.setItem\("tb-skin"'),
     ("TB.setTheme saving the theme", r'localStorage\.setItem\("tb-theme"'),
     ("the save-refused notice", r'n\.id = "tb-notice"'),
     ("the Available offline note", r"Available offline: this page is saved"),
@@ -53,8 +52,8 @@ def main():
         errs.append(f"assets/site.js must name site-extra.js once with ?v={v}; found {refs}")
     if not re.search(r'"[^"]*assets/site-extra\.js\?v=' + v + '"', sw):
         errs.append("sw.js does not save assets/site-extra.js (current version) with the shell")
-    if 'localStorage.getItem("tb-theme")' not in head or 'localStorage.getItem("tb-skin")' not in head or "TB_SKINV" not in head:
-        errs.append("the home page <head> no longer applies a saved theme and look before paint")
+    if 'localStorage.getItem("tb-theme")' not in head or "tb-skin" in head or "TB_SKINV" in head:
+        errs.append("the home page <head> no longer applies a saved theme before paint, or still loads an old look")
     print(f"seo_px9: site.js {len(core.encode())} bytes, site-extra.js {len(extra.encode())} bytes (lazy)")
     if errs:
         print("FAIL seo_px9\n  " + "\n  ".join(errs))

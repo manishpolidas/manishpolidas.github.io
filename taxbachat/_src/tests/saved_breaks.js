@@ -3,7 +3,7 @@
 //   node taxbachat/_src/tests/saved_breaks.js      (build first)
 const { chromium } = require("playwright");
 const serve = require("./serve");
-const SKINS = ["classic", "calm", "editorial", "soft"];
+const SKINS = ["classic"];  // Ledger: one look only
 
 (async () => {
   const { srv, base } = await serve();

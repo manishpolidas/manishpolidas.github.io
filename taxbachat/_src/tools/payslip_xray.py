@@ -42,7 +42,7 @@ FA = ("Finance Act, 2026, section 56: section 202(2)(a)(iii) omitted; the clause
 MONTHS = ["April", "May", "June", "July", "August", "September", "October", "November", "December", "January",
           "February", "March"]
 
-CSS = (".px-mail{white-space:pre-wrap;font:inherit;background:var(--tint);padding:10px 12px;border-radius:8px;"
+CSS = (".px-mail{white-space:pre-wrap;font:inherit;background:var(--tint);padding:10px 12px;border-radius:var(--r);"
        "text-align:start}.px-copy{margin:8px 0 0}.px-l{margin:6px 0;padding-inline-start:22px}.px-l li{margin:6px 0}")
 
 

@@ -6,7 +6,7 @@ const { chromium } = require("playwright");
 const serve = require("./serve");
 const PAGES = ["old-vs-new/", "salary-simulator/", "advance-tax-calculator/", "hra-calculator/", "gratuity-calculator/",
   "which-itr-form/", "vehicle-loan-emi-calculator/", "winnings-tax-calculator/", "what-changed-for-me/", "hi/old-vs-new/"];
-const LOOKS = ["classic", "calm", "editorial", "soft"];
+const LOOKS = ["classic"];  // Ledger: one look only
 
 (async () => {
   const { srv, base } = await serve();

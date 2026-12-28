@@ -30,9 +30,9 @@ ACT = ("Income-tax Act, 2025 (Gazette of India, 21 August 2025), section 393(1) 
        "threshold ₹50,000 for a month or part of a month", "https://egazette.gov.in/WriteReadData/2025/265620.pdf")
 
 CSS = (".hp-t{width:100%;border-collapse:collapse;font-size:.92em}.hp-t td,.hp-t th{padding:4px 6px;border-bottom:1px solid "
-       "var(--line,#ddd);text-align:start;vertical-align:top}.hp-t td.n{text-align:end;white-space:nowrap}"
+       "var(--line);text-align:start;vertical-align:top}.hp-t td.n{text-align:end;white-space:nowrap}"
        ".hp-t select{max-width:12em}.hp-w{overflow-x:auto}.hp-l{margin:6px 0 0;padding-inline-start:20px}"
-       ".hp-ok{color:var(--ok,#1a7f37)}.hp-no{color:var(--bad,#b42318)}")
+       ".hp-ok{color:var(--ok)}.hp-no{color:var(--bad)}")
 
 SAMPLE = "\n".join([
     "Txn Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance",

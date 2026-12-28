@@ -62,7 +62,7 @@ def tools(ui):
            ".blm{display:grid;gap:12px;margin:12px 0}"
            ".blm-t{display:flex;justify-content:space-between;gap:8px}"
            ".blm-r small{display:block;margin-block-start:4px}"
-           ".blm-2 i{background:var(--red,#b3261e)}.blm-1 i{background:var(--amber,#b26a00)}.blm-0 i{background:var(--green)}"
+           ".blm-2 i{background:var(--red)}.blm-1 i{background:var(--amber)}.blm-0 i{background:var(--green)}"
            ".blm-txt th,.blm-txt td{text-align:start;white-space:normal;padding-inline-end:12px}")
 
     meter = dict(

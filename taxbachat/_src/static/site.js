@@ -105,48 +105,22 @@
     paintMeta();
     try { document.dispatchEvent(new CustomEvent("tb-theme", { detail: { dark: d } })); } catch (e) {}
   }
-  // Browser bar colour: the page background of the current look and mode (read from --bg, so a skin needs no list here).
+  // Browser bar colour: the page background of the mode in use (site.css --bg).
   function paintMeta() {
-    // both metas (light and dark media): whichever the system matches shows the look and mode in use
-    var m = document.querySelectorAll('meta[name="theme-color"]'), d = TB.isDark(), c = "", i;
-    // seo-perf PX5: classic in light (most visitors) is the colour the page is built with: no style read at startup
-    if (!d && !root.hasAttribute("data-skin")) { for (i = 0; i < m.length; i++) m[i].setAttribute("content", "#E4E6E9"); return; }
-    try { c = getComputedStyle(root).getPropertyValue("--bg").trim(); } catch (e) {}
-    for (i = 0; i < m.length; i++) m[i].setAttribute("content", /^#[0-9a-f]{3,8}$/i.test(c) ? c : (d ? "#121417" : "#E4E6E9"));
+    // both metas (light and dark media): whichever the system matches shows the mode in use
+    var m = document.querySelectorAll('meta[name="theme-color"]'), c = TB.isDark() ? "#14120F" : "#F5F0E6", i;
+    for (i = 0; i < m.length; i++) m[i].setAttribute("content", c);
   }
-  // Look (skin): classic has no data-skin; the others set <html data-skin>. A head script applies a saved one before paint.
-  var SKINS = ["classic", "calm", "editorial", "soft"], memSkin = null;
-  TB.skins = SKINS;
-  TB.skin = function () {
-    var a = root.getAttribute("data-skin");
-    return SKINS.indexOf(a) > 0 ? a : "classic";
-  };
-  // seo-perf PX2: each look's rules are in assets/skins/<name>.css (not site.css). The head loads the saved one before
-  // paint; a look picked or changed later is added here, last in <head> so it comes after site.css.
-  function skinCss(k) {
-    var u = window.TB_SKINV && TB.base + "assets/skins/" + k + ".css?v=" + TB_SKINV;
-    if (!u || document.querySelector('link[data-skin="' + k + '"]')) return;
-    var l = document.createElement("link");
-    l.rel = "stylesheet"; l.href = u; l.setAttribute("data-skin", k);
-    document.head.appendChild(l);
+  // The site once had other colour themes (saved as tb-skin): forget the choice. Dark or light (tb-theme) is kept.
+  function dropSkin() {
+    root.removeAttribute("data-skin");
+    try { localStorage.removeItem("tb-skin"); } catch (e) {}
   }
-  function readSkin() {
-    var k = null;
-    try { k = localStorage.getItem("tb-skin"); } catch (e) { k = memSkin; }
-    if (SKINS.indexOf(k) > 0) { skinCss(k); root.setAttribute("data-skin", k); }
-    else root.removeAttribute("data-skin");
-  }
-  function paintSkin() {
-    var k = TB.skin();
-    if (TB.x) TB.x.tick(k);   // seo-perf PX9: the look picker's radios are ticked by site-extra.js (also when it loads)
-    paintMeta();
-    try { document.dispatchEvent(new CustomEvent("tb-skin", { detail: { skin: k } })); } catch (e) {}
-  }
-  // ---- BEGIN seo-perf PX9: the look/theme picker's actions (TB.setSkin, TB.setTheme), the save-refused notice
+  // ---- BEGIN seo-perf PX9: the theme switch's action (TB.setTheme), the save-refused notice
   // (TB.notice, TB.fullNotice) and the "Available offline" note and "Install app" button are in assets/site-extra.js.
-  // It is loaded on first use of the menu, the look picker or the theme switch, or once the page has loaded and is idle.
+  // It is loaded on first use of the menu or the theme switch, or once the page has loaded and is idle.
   // TB.extra(fn) runs fn once it is in (at once if it already is); until then these TB functions wait for it.
-  // Applying a saved theme or look before paint stays in the <head> script (build.py THEME_JS, skin_css_js).
+  // Applying a saved theme before paint stays in the <head> script (build.py THEME_JS).
   var XQ = [], XS = null;
   TB.x = null;
   TB.extra = function (fn) {
@@ -160,22 +134,19 @@
     document.head.appendChild(XS);
   };
   // What site-extra.js needs from here; it calls TB._xready(x) when it has run.
-  TB._xc = { root: root, skins: SKINS, skinCss: skinCss, paintSkin: paintSkin, paintTheme: paintTheme,
-    mem: function (k) { memSkin = k; } };
+  TB._xc = { root: root, paintTheme: paintTheme };
   TB._xready = function (x) {
     TB.x = x;
-    x.tick(TB.skin());
     var q = XQ; XQ = [];
     q.forEach(function (f) { f(); });
   };
-  TB.setSkin = function (k) { TB.extra(function () { TB.setSkin(k); }); };
   TB.notice = function (msg) { TB.extra(function () { TB.notice(msg); }); };
   document.addEventListener("toggle", function (e) {
-    if (e.target && e.target.matches && e.target.matches("details.menu,details.look") && e.target.open) TB.extra();
+    if (e.target && e.target.matches && e.target.matches("details.menu") && e.target.open) TB.extra();
   }, true);
   ["pointerdown", "focusin"].forEach(function (ev) {
     document.addEventListener(ev, function (e) {
-      if (e.target && e.target.closest && e.target.closest("details.menu,details.look,#theme,.lklist")) TB.extra();
+      if (e.target && e.target.closest && e.target.closest("details.menu,#theme")) TB.extra();
     }, true);
   });
   addEventListener("load", function () {
@@ -245,7 +216,6 @@
   };
   document.addEventListener("change", function (e) {
     if (e.target && e.target.id === "tb-yr") TB.setYear(e.target.value);
-    if (e.target && /^tb-look/.test(e.target.name || "") && e.target.checked) TB.setSkin(e.target.value);
   });
   document.addEventListener("click", function (e) { if (e.target && e.target.id === "yrkeep") TB.setYear(TB.year()); });
   document.addEventListener("tb-i18n", function () { paintYear(false); });   // assets/i18n.js is ready: TB.t now translates
@@ -258,17 +228,17 @@
 
   // The menu in the header closes on a click outside it and on Escape.
   function closeMenus(except) {
-    document.querySelectorAll("details.menu[open],details.look[open],details.lng[open]").forEach(function (d) {
+    document.querySelectorAll("details.menu[open],details.lng[open]").forEach(function (d) {
       if (d !== except) d.removeAttribute("open");
     });
   }
   document.addEventListener("click", function (e) {
-    closeMenus(e.target.closest && e.target.closest("details.menu,details.look,details.lng"));
+    closeMenus(e.target.closest && e.target.closest("details.menu,details.lng"));
     if (e.target.closest && e.target.closest("#theme")) TB.setTheme(TB.isDark() ? "light" : "dark");
   });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    var d = document.querySelector("details.menu[open],details.look[open],details.lng[open]");
+    var d = document.querySelector("details.menu[open],details.lng[open]");
     if (!d) return;
     d.removeAttribute("open");
     d.querySelector("summary").focus();
@@ -559,15 +529,12 @@
     refresh();
     closeMenus();
     readTheme();
-    readSkin();
     paintTheme();
-    paintSkin();
     paintYear(true);
   });
   addEventListener("storage", function (e) {
     if (e.key === "tb-list") refresh();
     if (e.key === "tb-theme") { readTheme(); paintTheme(); }
-    if (e.key === "tb-skin" || e.key === null) { readSkin(); paintSkin(); }
     if (e.key === "tb-year" || e.key === null) paintYear(true);
   });
 
@@ -918,8 +885,7 @@
   TB.showMine();
   privacy();
   paintTheme();
-  readSkin();
-  paintSkin();
+  dropSkin();
   paintYear(false);
   atnext();
   dated();

@@ -11,7 +11,7 @@ const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
 const serve = require("./serve");
 const SITE = path.resolve(__dirname, "../..");
-const SKINS = ["classic", "calm", "editorial", "soft"];
+const SKINS = ["classic"];  // Ledger: one look only
 const WIDTHS = [[360, 780, true], [390, 844, true], [768, 1024, true], [1024, 768, true], [1366, 768, false], [1920, 1080, false]];
 const QUICK = ["", "calculators/", "income-tax-calculator/", "hi/income-tax-calculator/", "old-vs-new/", "my/", "ask/", "calendar/",
   "salary/", "hi/", "family-return-tracker/", "tds-deductor-ledger/", "80c/", "states/", "all/"];

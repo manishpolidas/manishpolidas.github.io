@@ -13,7 +13,7 @@ const serve = require("./serve");
 
 const EN = "hra-calculator/", HI = "hi/hra-calculator/", ONE = "calendar/";
 const Q = "basic=600000&hra=300000&rent=360000";
-const SKINS = ["classic", "calm", "editorial", "soft"];
+const SKINS = ["classic"];  // Ledger: one look only
 const WIDTHS = [320, 360, 390, 640, 768, 1024, 1280];
 
 (async () => {

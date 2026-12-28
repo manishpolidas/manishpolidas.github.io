@@ -591,7 +591,7 @@ def copy_assets():
     lazy = {"t/dg-whatif.js": hashlib.md5((src / "t/dg-whatif.js").read_bytes()).hexdigest()[:8]}
     for f in sorted(src.rglob("*")):
         rel = f.relative_to(src).as_posix()
-        if not f.is_file() or rel.startswith(("fonts/", "skins/")) or rel == "i18n.css" or f.name.startswith("."):
+        if not f.is_file() or rel.startswith("fonts/") or rel == "i18n.css" or f.name.startswith("."):
             continue
         if rel == "hi.js":  # seo-perf PX10: the old Hindi-only runtime (2.7 MB with its table) is not published;
             continue        # tests/i18n_runtime.js puts it together from static/hi.js and assets/i18n/hi*.
@@ -599,10 +599,7 @@ def copy_assets():
         data = f.read_bytes()
         if rel == "site.css":
             t = data.decode("utf-8")
-            # ---- BEGIN seo-perf PX2: skins are their own files (assets/skins/<name>.css, written below), loaded by
-            # SKIN_CSS_JS only when a look is saved, so the render-blocking site.css carries the classic design only.
             t += "\n" + (src / "i18n.css").read_text("utf-8")  # script fonts, the language picker, rtl (tools/i18n/README.md)
-            # ---- END
             for n, v in FONTS.items():
                 t = t.replace(f"url(fonts/{n})", f"url(fonts/{v})")
             data = t.encode("utf-8")
@@ -617,7 +614,7 @@ def copy_assets():
         elif rel in ("calc.js", "sim.js"):
             for k, h in lazy.items():
                 data = data.replace(f'"{k}"'.encode(), f'"{k}?v={h}"'.encode())
-        # ---- BEGIN seo-perf PX9: site.js loads assets/site-extra.js (the look/theme actions, notices, offline/install
+        # ---- BEGIN seo-perf PX9: site.js loads assets/site-extra.js (the theme action, notices, offline/install
         # notes, the share card's drawing) on first use or when idle (TB.extra), by this name with its version added.
         elif rel == "site.js":
             xh = hashlib.md5((src / "site-extra.js").read_bytes()).hexdigest()[:8]
@@ -645,21 +642,6 @@ def copy_assets():
                     f'(window.TB_I18N.table,{I18N.runtime_json(part)});\n').encode("utf-8")
             (dst / "i18n" / code / f"{key}.js").write_bytes(data)
             ASSETS[f"i18n/{code}/{key}.js"] = f"{C.BASE}assets/i18n/{code}/{key}.js?v={hashlib.md5(data).hexdigest()[:8]}"
-    # ---- BEGIN seo-perf PX2: one stylesheet per skin, after site.css in the cascade. i18n.css follows the skin again
-    # so the order of the rules a visitor with that look gets is exactly the old site.css order (base, skin, i18n).
-    # All skins share one version (any skin changing changes it), so the head script names one: skin_css_js().
-    (dst / "skins").mkdir(exist_ok=True)
-    skins, h = {}, hashlib.md5()
-    for sk in sorted((src / "skins").glob("*.css")):
-        t = sk.read_text("utf-8") + "\n" + (src / "i18n.css").read_text("utf-8")
-        for n, v in FONTS.items():
-            t = t.replace(f"url(fonts/{n})", f"url(../fonts/{v})")
-        skins[sk.name] = t.encode("utf-8")
-        h.update(sk.name.encode() + skins[sk.name])
-    for name, data in skins.items():
-        (dst / "skins" / name).write_bytes(data)
-        ASSETS[f"skins/{name}"] = f"{C.BASE}assets/skins/{name}?v={h.hexdigest()[:8]}"
-    # ---- END
     (dst / "favicon.svg").write_text(FAVICON)
     for name, px, mask in (("icon-192.png", 192, False), ("icon-512.png", 512, False), ("icon-maskable-512.png", 512, True),
                            ("apple-touch-icon.png", 180, True)):  # seo-schema S9: iOS rounds the corners itself, so full bleed
@@ -745,7 +727,7 @@ def header():
         f'<select class="yr" id="tb-yr" aria-label="Tax year for the calculators" title="Tax year for the calculators">'
         f'<option value="2026-27">2026-27</option><option value="2025-26">2025-26</option>'
         f'<option value="2024-25">2024-25</option></select>'
-        f'{look_menu()}<button class="theme" id="theme" type="button" aria-label="Dark theme" aria-pressed="false"></button>'
+        f'<button class="theme" id="theme" type="button" aria-label="Dark theme" aria-pressed="false"></button>'
         f'</nav></div></div></header>')
     return _HEADER[0]
 
@@ -820,38 +802,8 @@ def footer():
 
 
 # Runs before the page paints, so a saved dark or light choice never flashes the other theme.
-# A saved look (tb-skin: calm, editorial or soft) is applied the same way; anything else means the classic design.
 THEME_JS = ('<script>try{var t=localStorage.getItem("tb-theme");if(t==="dark"||t==="light")'
-            'document.documentElement.setAttribute("data-theme",t)}catch(e){}'
-            'try{var k=localStorage.getItem("tb-skin");if(k==="calm"||k==="editorial"||k==="soft")'
-            'document.documentElement.setAttribute("data-skin",k)}catch(e){}</script>')
-
-# ---- BEGIN seo-perf PX2: right after the site.css link (so a skin's rules come after the base ones), the saved look's
-# stylesheet (THEME_JS has set data-skin only to a known look) is written in as a parser-inserted, render-blocking link:
-# no flash of the classic design. TB_SKINV (one version for the skin files) also lets static/site.js load a look picked later.
-def skin_css_js():
-    v = next(v for k, v in sorted(ASSETS.items()) if k.startswith("skins/")).split("?v=")[1]
-    return (f'<script>var TB_SKINV="{v}";(function(s){{s&&document.write(\'<link rel="stylesheet" data-skin="\'+s+\'" '
-            f'href=\\x22{C.BASE}assets/skins/\'+s+\'.css?v=\'+TB_SKINV+\'\\x22>\')}})(document.documentElement.getAttribute("data-skin"))</script>')
-# ---- END
-
-
-LOOKS = [("classic", "Classic", ("#E4E6E9", "#FF4A00", "#000000")), ("calm", "Calm fintech", ("#F5F7FA", "#0B6B5F", "#0F1B2D")),
-         ("editorial", "Bold editorial", ("#FFF4EC", "#FF4A00", "#111111")), ("soft", "Soft cards", ("#F6F3FF", "#6D4AFF", "#2A2250"))]
-
-
-def look_list(group):
-    """The four looks as radio buttons with a three-colour swatch; site.js ticks the one in use and saves a change."""
-    opts = "".join(
-        f'<label class="lk"><input type="radio" name="tb-look-{group}" value="{k}"><span class="sw" aria-hidden="true">'
-        + "".join(f'<i style="background:{c}"></i>' for c in cs) + f'</span><span class="lkn">{E(n)}</span></label>'
-        for k, n, cs in LOOKS)
-    return f'<div class="lklist" role="radiogroup" aria-label="Look">{opts}</div>'
-
-
-def look_menu():
-    return (f'<details class="look" id="look"><summary aria-label="Look" title="Choose a look"><span class="lkg" aria-hidden="true">'
-            f'<i></i><i></i><i></i></span></summary><div class="lp">{look_list("m")}</div></details>')
+            'document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>')
 
 
 # ---- BEGIN seo-links helpers: links added to an English page only (its language versions are built from the body
@@ -1252,7 +1204,7 @@ def _render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, cod
         f'{SHARE_META}{THEME_META}{THEME_JS}'
         f'<link rel="icon" href="{ASSETS["favicon.svg"]}" type="image/svg+xml">'
         f'<link rel="manifest" href="{C.BASE}manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="{C.BASE}assets/apple-touch-icon.png">{pre}'
-        f'<link rel="stylesheet" href="{ASSETS["site.css"]}">{skin_css_js()}',
+        f'<link rel="stylesheet" href="{ASSETS["site.css"]}">',
         f'{head}{ldj}</head>'
         f'<body>{inner}{js}</body></html>\n'))
 
@@ -1263,9 +1215,9 @@ SHARE_META = (f'<meta property="og:image" content="{seo.OG_IMAGE}"><meta propert
               f'<meta property="og:image:width" content="{seo.OG_W}"><meta property="og:image:height" content="{seo.OG_H}">'
               f'<meta property="og:image:alt" content="{E(seo.OG_ALT)}"><meta name="twitter:card" content="summary_large_image">')
 # The browser bar before site.js runs: the light or dark page background by the system setting; site.js paintMeta()
-# then sets both to the look and mode in use.
-THEME_META = ('<meta name="theme-color" content="#E4E6E9" media="(prefers-color-scheme: light)">'
-              '<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">')
+# then sets both to the mode in use.
+THEME_META = ('<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">'
+              '<meta name="theme-color" content="#14120F" media="(prefers-color-scheme: dark)">')
 PUBLISHED_FILE = HERE / "data" / "published.json"
 # rel -> the date a page was first built: seeded once from each page's dateModified, new pages get their first build's
 # date; dateModified stays the page's checked date (seo.graph() keeps datePublished at or before it).
@@ -3562,7 +3514,6 @@ class UI:
     nw = staticmethod(nw)
     hl = staticmethod(hl)
     jdump = staticmethod(jdump)
-    look_list = staticmethod(look_list)
     C = C
     BR = BR
     DEADLINES = C.DEADLINES
@@ -4065,7 +4016,7 @@ def build_pwa():
         "id": B, "name": C.SITE_NAME, "short_name": C.SITE_NAME,
         "description": "Income-tax breaks and calculators for India. Runs in your browser; nothing you type leaves your device.",
         "start_url": B, "scope": B, "display": "standalone", "lang": "en-IN",
-        "background_color": "#E4E6E9", "theme_color": "#E4E6E9",
+        "background_color": "#F5F0E6", "theme_color": "#F5F0E6",
         "icons": [
             {"src": f"{B}assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
             {"src": f"{B}assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
@@ -4083,7 +4034,6 @@ def build_pwa():
     # ---- END
     # Every font site.css names (the latin-ext faces; the condensed face the headings), not only the preloaded three.
     shell += [f"{B}assets/fonts/{v}" for k, v in sorted(FONTS.items()) if k.endswith(".woff2")]
-    shell += [v for k, v in sorted(ASSETS.items()) if k.startswith("skins/")]  # seo-perf PX2: a saved look works offline
     shell += [ASSETS["site-extra.js"]]  # seo-perf PX9: loaded by site.js from a script, so a page's own save misses it
     assert all("vendor/" not in u for u in shell)
     sw = (HERE / "sw.template.js").read_text(encoding="utf-8")

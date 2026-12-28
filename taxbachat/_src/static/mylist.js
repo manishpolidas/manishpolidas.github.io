@@ -72,7 +72,7 @@
   // ---------------------------------------------------------------- the buttons and filters on break rows
 
   var CSS = ".au{display:flex;flex-wrap:wrap;gap:6px;align-items:center}" +
-    ".au button{font:500 13px var(--f);line-height:1;color:var(--muted);background:none;border:1px solid var(--rule);border-radius:99px;" +
+    ".au button{font:500 13px var(--f);line-height:1;color:var(--muted);background:none;border:1px solid var(--rule);border-radius:var(--r);" +
     "padding:0 11px;min-height:30px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}" +
     ".au button:hover{color:var(--ink);border-color:var(--ink)}" +
     ".au button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}" +

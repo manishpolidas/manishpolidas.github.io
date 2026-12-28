@@ -242,7 +242,8 @@ calculator or a page. A page in another language sets `lang` ("hi", "ta", ...). 
 - Extra CSS goes in the tool's or page's `css` field, with class names that start with your own prefix
   (`.cg-...`). Never edit `site.css`.
 - Colours only from the variables: `--bg`, `--face`, `--paper` (input background), `--ink`, `--onInk` (text on
-  ink), `--muted`, `--rule`, `--hair`, `--acc`, `--accText` (orange text), `--green`, `--red`. A dark theme swaps
+  ink), `--muted`, `--rule`, `--hair`, `--acc` (burnt orange button fill), `--onAcc` (text on it),
+  `--accText` (orange text), `--green` (savings), `--red`, `--warn`. A dark theme swaps
   them, so a literal colour will look wrong.
 - Phones first: check at 390px wide. Nothing may scroll sideways; wide tables go through `T.table` / `ui.table`,
   which scroll inside themselves. Tap targets at least 40px high.

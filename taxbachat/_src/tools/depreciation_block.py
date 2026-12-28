@@ -44,7 +44,7 @@ RULE = dict(halfDays=CAPEX["halfDays"], halfPct=CAPEX["halfPct"], addFull=CAPEX[
 DEP_BLOCKS = [dict(k=b["k"], rate=b["rate"], pm=b["pm"], name=b["name"]) for b in BLOCKS if b["rate"]]
 
 CSS = (".dbr-t{width:100%;border-collapse:collapse;margin:6px 0}.dbr-t th,.dbr-t td{padding:4px 6px;text-align:start;"
-       "border-bottom:1px solid var(--line,#ddd);vertical-align:top}.dbr-t td.n{text-align:end;white-space:nowrap}"
+       "border-bottom:1px solid var(--line);vertical-align:top}.dbr-t td.n{text-align:end;white-space:nowrap}"
        ".dbr-l{margin:6px 0 0;padding-inline-start:20px}.dbr-c{margin:4px 0 0}")
 
 

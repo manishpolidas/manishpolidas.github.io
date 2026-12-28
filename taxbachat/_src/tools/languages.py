@@ -26,7 +26,7 @@ CSS = """
 .lang-g li{margin:8px 0}
 .lang-g section{margin-top:34px}
 .lang-sw{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.lang-sw a,.lang-sw span{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:1px solid var(--rule);border-radius:22px;text-decoration:none;color:var(--ink);font-size:17px;line-height:1.4}
+.lang-sw a,.lang-sw span{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:1px solid var(--rule);border-radius:var(--r);text-decoration:none;color:var(--ink);font-size:17px;line-height:1.4}
 .lang-sw span{background:var(--ink);color:var(--onInk);border-color:var(--ink)}
 .lang-note{border-left:4px solid var(--acc);background:var(--face);padding:12px 16px;margin:16px 0}
 .lang-note p{margin:6px 0}

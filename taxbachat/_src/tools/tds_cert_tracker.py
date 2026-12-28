@@ -39,7 +39,7 @@ GOT = [("0", "None yet"), ("1", "April to June only"), ("2", "Up to July to Sept
 FORM = dict(sal="Form No. 130", tds="Form No. 131", tcs="Form No. 133")
 
 CSS = (".tc-t{width:100%;border-collapse:collapse;margin:8px 0}.tc-t th,.tc-t td{text-align:start;padding:4px 6px;"
-       "border-block-end:1px solid var(--line,#ddd);vertical-align:top}.tc-o{font-weight:600}"
+       "border-block-end:1px solid var(--line);vertical-align:top}.tc-o{font-weight:600}"
        ".tc-m{width:100%;font:inherit;min-height:11em}.tc-k{margin:6px 0 12px}.tc-l{margin:8px 0 0;"
        "padding-inline-start:20px}.tc-l li{margin:4px 0}")
 

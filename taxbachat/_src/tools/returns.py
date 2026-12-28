@@ -280,7 +280,7 @@ def tools(ui):
              "20 December 2026, against a due date of 31 July 2026. The fee is ₹5,000. The months from 1 August to 20 "
              "December 2026 are five (August to December), so the interest is ₹40,000 × 1% × 5 = ₹2,000. The total is "
              "₹7,000. Had he filed on the last date, 31 December 2026, it would be the same ₹7,000, because December "
-             "is already counted. A day later it is 31 December, and after that no belated return is possible.</p>"),
+             "is already counted. After 31 December 2026 no belated return is possible.</p>"),
             ("Questions", faq([
                 ("Is there a fee if I have no tax to pay?", "The fee is for filing late, whether or not you owe tax. If your "
                  "income is below the exemption limit and you weren’t required to file, there is no fee. Other reasons can "

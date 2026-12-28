@@ -75,7 +75,7 @@ figures in a temporary folder. It takes several minutes and changes nothing here
 6. Open the three pages. Pick 2027-28 on the first two. Work one salary by hand from the Bill and compare. If the Bill
    has its own example, try that. Check that "Proposed, not law" shows, and that a fresh visit still opens on 2026-27.
 7. Update the wording that says the rates are not known: `grep -rnE "2027-28|February( 2027)? Budget" tools static/t`.
-   On 28 December 2026 that was `tools/pay.py`, `static/t/pay-hike.js`, `tools/april_path.py` and `tools/assistant.py`.
+   On 28 December 2026 that was `tools/pay.py`, `static/t/pay-hike.js`, `tools/april_path.py`, `static/t/april-path.js` and `tools/assistant.py`.
    Then remove the `budget-day` row from `STALE_TEXT`, and publish as usual.
 
 **What the block does not cover.** Limits outside `NEXT_LIMITS` in `taxjs.py` (employer NPS, family pension, professional

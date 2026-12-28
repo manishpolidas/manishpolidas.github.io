@@ -96,8 +96,15 @@
   }
   // ---- end round-90 E17
 
+  var asked = false;   // round-99 G8
   TB.tool({
-    render: function (r, v) { A.toggle(v); },
+    render: function (r, v) {
+      A.toggle(v);
+      // round-99 G8: rent but no HRA asks for the salary (80GG), which is in the "Compare" fold: open it, once each time it is asked
+      var ask = !!r.empty && v.how !== "rows" && v.rent > 0 && !v.hra && !v.salary && !v.other, e = document.getElementById("salary"), d = e && e.closest("details");
+      if (ask && !asked && d) d.open = true;
+      asked = ask;
+    },
     calc: function (v) {
       var r = work0(v);
       if (REL[v.rel] && !r.empty) r.html = proofs(v, r);

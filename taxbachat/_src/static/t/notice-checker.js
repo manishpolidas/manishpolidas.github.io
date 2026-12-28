@@ -5,10 +5,9 @@
   var sg = function (n) { return (n > 0 ? "+" : n < 0 ? "-" : "") + T.money(Math.abs(n)); };
 
   // ---- round-107 H10: only the lines that differ. A tick (pk_...) opens the boxes of one line. With no tick, as in every older
-  // link or saved copy, the sums and words are exactly as before. New words are in English on every language page.
+  // link or saved copy, the sums and words are exactly as before.
   var LINES = { paid: ["paid"], int: ["int", "fee"], ded: ["ded"], inc: ["gi", "ti"], tax: ["tax"] };
   var NAMES = { gi: "Gross total income", ded: "Deductions", ti: "Total income", tax: "Tax", paid: "Taxes paid" };
-  var en = function (s) { return '<span lang="en-IN">' + s + "</span>"; };
   // The part view: which lines are filled in on both sides. Interest and fee are often blank on one side, which counts as 0.
   function partOf(v) {
     var g = v._given || {}, any = Object.keys(LINES).some(function (h) { return v["pk_" + h]; });
@@ -50,10 +49,10 @@
     render: function (r, v) { show(v); },
     calc: function (v) {
       var part = partOf(v), ok = part && part.ok;
-      if (part && !part.some) return { empty: true, emptySub: en("Fill in both boxes for each line you ticked: one from your return, one from the intimation. Type 0 for nothing.") };
+      if (part && !part.some) return { empty: true, emptySub: "Fill in both boxes for each line you ticked: one from your return, one from the intimation. Type 0 for nothing." };
       if (part) v = part.v;
       var keys = ["gi", "ded", "ti", "tax", "int", "fee", "paid"];
-      if (!part && v.amt && !keys.some(function (k) { return v[k + "_r"] || v[k + "_i"]; })) return { empty: true, emptySub: en("Now tick the lines that look different, and type the two figures for each.") };
+      if (!part && v.amt && !keys.some(function (k) { return v[k + "_r"] || v[k + "_i"]; })) return { empty: true, emptySub: "Now tick the lines that look different, and type the two figures for each." };
       if (!part && !keys.some(function (k) { return v[k + "_r"] || v[k + "_i"]; })) return { empty: true, emptySub: "Enter the figures from your return and the intimation." };
       var d = {}, f = [];
       keys.forEach(function (k) { d[k] = (v[k + "_i"] || 0) - (v[k + "_r"] || 0); });
@@ -71,8 +70,8 @@
       if ((!part || (ok.gi && ok.ded)) && v.ti_i && ne(v.ti_i, v.gi_i - v.ded_i)) add("Total income on the intimation is not income minus deductions", "Brought-forward losses may have been set off, or it is an arithmetic slip.", "If no loss was claimed, " + RECT + ".");
       if ((!part || (ok.gi && ok.ded)) && v.ti_r && ne(v.ti_r, v.gi_r - v.ded_r)) add("Your own total income is not income minus deductions", "Check the figures you typed. A loss set-off can explain it.", "No action if you set off a loss.");
       // Total income differs and no income or deduction line filled in explains it (only when lines are ticked).
-      if (part && ne(v.ti_i, v.ti_r) && !ne(v.gi_i, v.gi_r) && !ne(v.ded_i, v.ded_r)) add(en("Total income is " + T.money(Math.abs(d.ti)) + (d.ti > 0 ? " higher" : " lower")), en("Income was added or left out, a deduction was changed, or a loss was treated differently."), en("Compare gross total income and deductions on both papers, and fill them in here to see which one moved."));
-      if (part && !ok.ti) { if (ne(v.tax_i, v.tax_r)) add(en("Tax is " + T.money(Math.abs(d.tax)) + (d.tax > 0 ? " higher" : " lower")), en("Tax moves with total income and the regime. A rebate not given, a special rate or an arithmetic slip can also change it."), en("Tick Income and fill in total income on both sides. If it is the same, the tax itself was worked out differently.")); }
+      if (part && ne(v.ti_i, v.ti_r) && !ne(v.gi_i, v.gi_r) && !ne(v.ded_i, v.ded_r)) add("Total income is " + T.money(Math.abs(d.ti)) + (d.ti > 0 ? " higher" : " lower"), "Income was added or left out, a deduction was changed, or a loss was treated differently.", "Compare gross total income and deductions on both papers, and fill them in here to see which one moved.");
+      if (part && !ok.ti) { if (ne(v.tax_i, v.tax_r)) add("Tax is " + T.money(Math.abs(d.tax)) + (d.tax > 0 ? " higher" : " lower"), "Tax moves with total income and the regime. A rebate not given, a special rate or an arithmetic slip can also change it.", "Tick Income and fill in total income on both sides. If it is the same, the tax itself was worked out differently."); }
       else if (ne(v.tax_i, v.tax_r) && !ne(v.ti_i, v.ti_r)) add("Tax is " + T.money(Math.abs(d.tax)) + (d.tax > 0 ? " higher" : " lower") + " on the same total income", "A different regime, a rebate not given, a special rate (capital gains) or surcharge, or an arithmetic slip.", "Recompute with the income tax calculator. If the department is wrong, " + RECT + ".");
       if (d.int > TOL) add("Interest is " + T.money(d.int) + " higher", "Section 234A for a late return, 234B or 234C for advance tax paid short or late. These follow a formula.", "Recompute with the interest calculator. If the dates or payments are wrong in the intimation, " + RECT + ".");
       if (d.fee > TOL) add("A late fee of " + T.money(d.fee) + " was added", "Section 234F: the return was filed after the due date (₹1,000 if income is up to ₹5 lakh, else ₹5,000).", "Unavoidable if it was late. If it was filed on time, " + RECT + ".");
@@ -100,25 +99,25 @@
         share: "Checked my intimation: " + f.length + " difference(s) found."
       };
 
-      function waiting() { return en("Not compared yet: " + part.wait.join(", ") + ". Fill in both boxes, and type 0 for nothing."); }
+      function waiting() { return "Not compared yet: " + ["gi", "ded", "ti", "tax", "paid"].map(function (k) { return NAMES[k]; }).filter(function (n) { return part.wait.indexOf(n) >= 0; }).join(", ") + ". Fill in both boxes, and type 0 for nothing."; }
       // Some lines only: no demand or refund is worked out, just what these lines change.
       function partial() {
         var pays = ok.tax || ok.int || ok.fee || ok.paid;
         var eff = d.tax + d.int + d.fee - d.paid, s;
         var rs = rows.slice(0, 7).filter(function (r, i) { return keep[i]; });
-        if (pays) rs.push({ cls: "hi", cells: [en("Change in what you pay"), "", "", sg(eff)] });
+        if (pays) rs.push({ cls: "hi", cells: ["Change in what you pay", "", "", sg(eff)] });
         if (!pays) s = "A change in income or deductions changes your tax. Tick the tax line too, to see by how much.";
         else if (Math.abs(eff) <= TOL) s = "These lines do not change what you pay.";
         else {
-          s = "On these lines you are <b>" + T.money(Math.abs(eff)) + (eff > 0 ? " worse off" : " better off") + "</b> than in your return.";
+          s = "On these lines you are " + T.money(Math.abs(eff)) + (eff > 0 ? " worse off" : " better off") + " than in your return.";
           if (v.res === "demand" && v.amt) s += ne(eff, v.amt) ? " The demand is " + T.money(v.amt) + ", so look for other lines that differ, or for a refund or tax due in your own return." : " That matches the demand of " + T.money(v.amt) + ".";
         }
         return {
           verdict: f.length ? "<em>" + f.length + (f.length === 1 ? " difference" : " differences") + "</em> found" : "The figures <em>agree</em>",
-          sub: en(s),
+          sub: s,
           table: { head: ["Line", "Your return", "Intimation", "Difference"], rows: rs },
           html: html,
-          hint: part.wait.length ? waiting() : en("Only the lines you filled in are compared. For the full demand or refund, tick and fill in tax, interest and taxes paid."),
+          hint: part.wait.length ? waiting() : "Only the lines you filled in are compared. For the full demand or refund, tick and fill in tax, interest and taxes paid.",
           n: { part: 1, found: f.length, dGross: d.gi, dDed: d.ded, dTi: d.ti, dTax: d.tax, dInt: d.int, dFee: d.fee, dPaid: d.paid, effect: eff, waiting: part.wait.length },
           share: "Checked my intimation: " + f.length + " difference(s) found."
         };

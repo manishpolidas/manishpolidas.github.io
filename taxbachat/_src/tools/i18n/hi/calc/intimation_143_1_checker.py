@@ -1,6 +1,8 @@
 """Hindi page hi/intimation-143-1-checker/: PAGE, and the words (E, W) and patterns (P) only this calculator writes.
 Sources of the English: tools/notices.py (the form, form2), static/t/notice-checker.js. Amounts come through the
 patterns (A), never typed here."""
+from itertools import combinations
+
 import config as C
 
 from tools.i18n.hi.ui import SHORT
@@ -12,7 +14,7 @@ PAGE = dict(
     desc="अपने रिटर्न और सूचना (intimation) के आँकड़े डालें, और हर फ़र्क़, उसकी संभावित वजह और उसे ठीक करने का तरीक़ा देखें।",
     blurb="रिटर्न और सूचना के आँकड़े डालें: हर फ़र्क़, उसकी संभावित वजह और ठीक करने का तरीक़ा।",
     h1="143(1) सूचना (intimation) जाँच",
-    lede="अपने रिटर्न के और सूचना (2025 के अधिनियम की धारा 270(1), पुरानी 143(1)) के आँकड़े डालें। जाँच हर फ़र्क़, उसकी आम वजह और अगला क़दम "
+    lede="सूचना (2025 के अधिनियम की धारा 270(1), पुरानी 143(1)) की माँग या रिफंड डालें, जो पंक्तियाँ आपके रिटर्न से अलग हों उन पर निशान लगाएँ, और दोनों आँकड़े भरें। जाँच हर फ़र्क़, उसकी आम वजह और अगला क़दम "
          "बताती है: सुधार (rectification), संशोधित या अपडेटेड रिटर्न, माँग का जवाब, या शिकायत। कुछ भी आपके ब्राउज़र से बाहर नहीं जाता।",
     small="₹10 तक का पूर्णांकन का फ़र्क़ अनदेखा किया जाता है। यह आपका कर दोबारा नहीं निकालता; सिर्फ़ आपके आँकड़ों को मिलाता है। फ़र्क़ एक "
           "इशारा है, फ़ैसला नहीं। " + SHORT,
@@ -118,10 +120,43 @@ E = {
     "Unavoidable if it was late. If it was filed on time, " + _RECT + ".": "देर हुई थी तो इससे बचा नहीं जा सकता। समय पर भरा था तो " + _RECT_HI + "।",
     "Ask the deductor to correct their TDS return, then " + _RECT + ". For a challan, give its CIN with the request.":
         "काटने वाले से उसका TDS रिटर्न ठीक करवाएँ, फिर " + _RECT_HI + "। चालान के लिए अनुरोध के साथ उसका CIN दें।",
+    # round-107: only the lines that differ
+    "What the intimation asks for": "सूचना में क्या माँगा गया है", "Which lines look different?": "कौन-सी पंक्तियाँ अलग दिखती हैं?",
+    "Interest or late fee": "ब्याज या लेट फ़ीस", "Income": "आय", "Regime, late return": "व्यवस्था, देर से भरा रिटर्न",
+    "Compare the intimation with your return, line by line. Tick the ones that differ, and boxes for them open below.":
+        "सूचना को अपने रिटर्न से एक-एक पंक्ति मिलाएँ। जो अलग हों उन पर निशान लगाएँ, उनके खाने नीचे खुल जाएँगे।",
+    "Fill in both boxes for each line you ticked: one from your return, one from the intimation. Type 0 for nothing.":
+        "जिन पंक्तियों पर निशान लगाया है, उनके दोनों खाने भरें: एक आपके रिटर्न से, एक सूचना से। कुछ न हो तो 0 लिखें।",
+    "Now tick the lines that look different, and type the two figures for each.": "अब जो पंक्तियाँ अलग दिखती हैं उन पर निशान लगाएँ, और हर एक के दोनों आँकड़े डालें।",
+    "Income was added or left out, a deduction was changed, or a loss was treated differently.": "कोई आय जोड़ी गई या छूट गई, कोई कटौती बदली गई, या घाटे को अलग तरह से लिया गया।",
+    "Compare gross total income and deductions on both papers, and fill them in here to see which one moved.":
+        "दोनों काग़ज़ों पर सकल कुल आय और कटौतियाँ मिलाएँ, और यहाँ भरें, ताकि दिखे कि क्या बदला।",
+    "Tax moves with total income and the regime. A rebate not given, a special rate or an arithmetic slip can also change it.":
+        "कर कुल आय और व्यवस्था के साथ बदलता है। छूट (rebate) न मिलना, विशेष दर या हिसाब की चूक भी इसे बदल सकती है।",
+    "Tick Income and fill in total income on both sides. If it is the same, the tax itself was worked out differently.":
+        "“आय” पर निशान लगाएँ और दोनों तरफ़ की कुल आय भरें। वह एक जैसी हो, तो कर का हिसाब ही अलग तरह से हुआ है।",
+    "Change in what you pay": "आपके भुगतान में बदलाव",
+    "A change in income or deductions changes your tax. Tick the tax line too, to see by how much.": "आय या कटौतियाँ बदलने से कर बदलता है। कितना, यह देखने के लिए कर वाली पंक्ति पर भी निशान लगाएँ।",
+    "These lines do not change what you pay.": "इन पंक्तियों से आपका भुगतान नहीं बदलता।",
+    "Only the lines you filled in are compared. For the full demand or refund, tick and fill in tax, interest and taxes paid.":
+        "सिर्फ़ आपकी भरी पंक्तियाँ मिलाई गई हैं। पूरी माँग या रिफंड के लिए कर, ब्याज और भरे गए कर पर निशान लगाकर भरें।",
     "The demand or refund does not equal the sum of its parts": "माँग या रिफंड उसके हिस्सों के जोड़ के बराबर नहीं",
 }
 
+_NAMES = [("Gross total income", "सकल कुल आय"), ("Deductions", "कटौतियाँ"), ("Total income", "कुल आय"), ("Tax", "कर"), ("Taxes paid", "भरे गए कर")]
+for _n in range(1, 6):
+    for _c in combinations(_NAMES, _n):
+        E["Not compared yet: " + ", ".join(x[0] for x in _c) + ". Fill in both boxes, and type 0 for nothing."] = (
+            "अभी नहीं मिलाया: " + ", ".join(x[1] for x in _c) + "। दोनों खाने भरें, और कुछ न हो तो 0 लिखें।")
+
+_ON = r"^On these lines you are " + A
+_TAIL = [(r"$", ""), (r" The demand is " + A + r", so look for other lines that differ, or for a refund or tax due in your own return\.$",
+                      " माँग $2 की है, इसलिए दूसरी अलग पंक्तियाँ देखें, या अपने रिटर्न में रिफंड या बाक़ी कर।"),
+         (r" That matches the demand of " + A + r"\.$", " यह $2 की माँग से मेल खाता है।")]
+
 P = [
+    (r"^Total income is " + A + r" higher$", "कुल आय $1 ज़्यादा है"), (r"^Total income is " + A + r" lower$", "कुल आय $1 कम है"),
+    (r"^Tax is " + A + r" higher$", "कर $1 ज़्यादा है"), (r"^Tax is " + A + r" lower$", "कर $1 कम है"),
     # intimation-143-1-checker (static/t/notice-checker.js)
     (r"^Income is " + A + r" higher$", "आय $1 ज़्यादा है"), (r"^Income is " + A + r" lower$", "आय $1 कम है"),
     (r"^Deductions are " + A + r" lower$", "कटौतियाँ $1 कम हैं"), (r"^Deductions are " + A + r" higher$", "कटौतियाँ $1 ज़्यादा हैं"),
@@ -142,4 +177,5 @@ P = [
     (r"^The intimation’s figures give a refund of " + A + r"\.$", "सूचना के आँकड़ों से $1 का रिफंड बनता है।"),
     (r"^Checked my intimation: (\d+) difference\(s\) found\.$", "मैंने अपनी सूचना जाँची: $1 फ़र्क़ मिले।"),
 ]
+P += [(_ON + " " + w + r" off than in your return\." + rx, hi + tpl) for w, hi in (("worse", "इन पंक्तियों पर आप अपने रिटर्न से $1 घाटे में हैं।"), ("better", "इन पंक्तियों पर आप अपने रिटर्न से $1 फ़ायदे में हैं।")) for rx, tpl in _TAIL]
 W.update({"demand": "माँग", "refund": "रिफंड"})

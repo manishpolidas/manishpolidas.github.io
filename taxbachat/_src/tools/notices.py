@@ -333,26 +333,22 @@ def tools(ui):
         return fld(f"{i}_r", label, small, "0")
 
     # round-107 H10: the demand or refund first, then a tick for each line that looks different; only ticked lines, and lines that
-    # already hold a figure, show their boxes (static/t/notice-checker.js). Every old box keeps its name, default and words. New words
-    # are in English on every language page.
-    def en(text):
-        return f'<span lang="en-IN">{text}</span>'
-
+    # already hold a figure, show their boxes (static/t/notice-checker.js). Every old box keeps its name, default and words.
     def line(head, inner):
         return f'<div class="nc-line" data-line="{head}" hidden>{inner}</div>'
 
     form2 = (
-        ui.fs(en("What the intimation asks for"),
+        ui.fs("What the intimation asks for",
               seg("res", "The intimation shows", [("demand", "A demand"), ("refund", "A refund"), ("nil", "Nothing")], pick=0)
               + fld("amt", "Amount of the demand or refund", "As printed, without any interest on refund", "0")
               + line("i244", fld("i244", "Interest on refund (244A)", "Leave at 0 if none", "0")))
-        + ui.fs(en("Which lines look different?"),
+        + ui.fs("Which lines look different?",
                 ui.chk("pk_paid", "Taxes paid", "TDS, TCS, advance tax and self-assessment tax")
-                + ui.chk("pk_int", en("Interest or late fee"))
+                + ui.chk("pk_int", "Interest or late fee")
                 + ui.chk("pk_ded", "Deductions")
-                + ui.chk("pk_inc", en("Income"))
+                + ui.chk("pk_inc", "Income")
                 + ui.chk("pk_tax", "Tax with surcharge and cess"),
-                en("Compare the intimation with your return, line by line. Tick the ones that differ, and boxes for them open below."))
+                "Compare the intimation with your return, line by line. Tick the ones that differ, and boxes for them open below.")
         + '<div class="nc-side" hidden>'
         + ui.fs("From your return", line("inc", fld("gi_r", "Gross total income", "", "0"))
                 + line("ded", fld("ded_r", "Deductions (Chapter VI-A)", "80C, 80D and the rest (now sections 123 to 154)", "0"))
@@ -367,7 +363,7 @@ def tools(ui):
         + "</div>"
         + ui.opt("What else you know", seg("rg", "Regime in the intimation", [("same", "Same as my return"), ("diff", "Different"), ("na", "Not sure")], pick=0)
                  + seg("late", "Was the return filed late?", [("n", "No"), ("y", "Yes"), ("na", "Not sure")], pick=2),
-                 en("Regime, late return")))
+                 "Regime, late return"))
 
     checker = dict(
         slug="intimation-143-1-checker", group="filing", order=41,

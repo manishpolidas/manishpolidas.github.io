@@ -1,0 +1,241 @@
+{
+ "page": "upi-wrong-transfer-help/",
+ "fn": "upi-wrong-transfer-help",
+ "today": "2026-12-28",
+ "tol": 0.01,
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date"
+   }
+  },
+  {
+   "name": "Example: 5,000 on 20 Dec, not told yet",
+   "in": {
+    "what": "wrong",
+    "how": "upi",
+    "know": "no",
+    "st": "not",
+    "pd": "2026-12-20",
+    "amt": 5000
+   },
+   "expect": {
+    "n.state": "mistake",
+    "n.out": 5000,
+    "n.events": 0,
+    "verdict": "~not certain",
+    "sub": "~no RBI rule",
+    "n.draft": "~This was my mistake"
+   }
+  },
+  {
+   "name": "Worked example: 3,000 back, told 21 Dec: from 21 Jan, last 20 Apr",
+   "in": {
+    "what": "wrong",
+    "how": "upi",
+    "know": "no",
+    "st": "none",
+    "pd": "2026-12-20",
+    "amt": 5000,
+    "back": 3000,
+    "td": "2026-12-21"
+   },
+   "expect": {
+    "n.out": 2000,
+    "n.from": "2027-01-21",
+    "n.till": "2027-04-20",
+    "n.events": 1
+   }
+  },
+  {
+   "name": "All returned",
+   "in": {
+    "what": "wrong",
+    "how": "upi",
+    "know": "no",
+    "st": "not",
+    "pd": "2026-12-20",
+    "amt": 5000,
+    "back": 5000
+   },
+   "expect": {
+    "n.state": "done",
+    "n.out": 0
+   }
+  },
+  {
+   "name": "More back than sent",
+   "in": {
+    "what": "wrong",
+    "how": "upi",
+    "know": "no",
+    "st": "not",
+    "pd": "2026-12-20",
+    "amt": 5000,
+    "back": 5001
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Fraud needs no date and goes to 1930 and the fraud page",
+   "in": {
+    "what": "trick",
+    "how": "upi",
+    "know": "no",
+    "st": "not"
+   },
+   "expect": {
+    "n.state": "fraud",
+    "next": "~what the bank may have to return"
+   }
+  },
+  {
+   "name": "Not my payment: fraud",
+   "in": {
+    "what": "notme",
+    "how": "upi",
+    "know": "no",
+    "st": "not"
+   },
+   "expect": {
+    "n.state": "fraud",
+    "next": "~1930"
+   }
+  },
+  {
+   "name": "Reached nobody: failed payment page",
+   "in": {
+    "what": "fail",
+    "how": "upi",
+    "know": "no",
+    "st": "not"
+   },
+   "expect": {
+    "n.state": "failed",
+    "next": "~the day it must come back"
+   }
+  },
+  {
+   "name": "Told 27 Nov: day 31 is 28 Dec, can go today",
+   "in": {
+    "what": "wrong",
+    "how": "upi",
+    "know": "no",
+    "st": "none",
+    "pd": "2026-11-26",
+    "td": "2026-11-27"
+   },
+   "expect": {
+    "n.from": "2026-12-28",
+    "next": "~Ombudsman now"
+   }
+  },
+  {
+   "name": "Told 28 Nov: one more day to wait",
+   "in": {
+    "what": "wrong",
+    "how": "upi",
+    "know": "no",
+    "st": "none",
+    "pd": "2026-11-26",
+    "td": "2026-11-28"
+   },
+   "expect": {
+    "n.from": "2026-12-29",
+    "next": "~No answer by 28 Dec 2026"
+   }
+  },
+  {
+   "name": "Told 30 Aug: last day is 28 Dec",
+   "in": {
+    "what": "wrong",
+    "how": "upi",
+    "know": "no",
+    "st": "none",
+    "pd": "2026-08-29",
+    "td": "2026-08-30"
+   },
+   "expect": {
+    "n.till": "2026-12-28",
+    "next": "~Ombudsman now"
+   }
+  },
+  {
+   "name": "Told 29 Aug: usual time ended yesterday",
+   "in": {
+    "what": "wrong",
+    "how": "upi",
+    "know": "no",
+    "st": "none",
+    "pd": "2026-08-29",
+    "td": "2026-08-29"
+   },
+   "expect": {
+    "n.till": "2026-12-27",
+    "next": "~ended on 27 Dec 2026"
+   }
+  },
+  {
+   "name": "NEFT: account number is the sender's duty",
+   "in": {
+    "what": "wrong",
+    "how": "neft",
+    "know": "no",
+    "st": "not",
+    "pd": "2026-12-20"
+   },
+   "expect": {
+    "notes": "~account number alone"
+   }
+  },
+  {
+   "name": "Extra sent to a known person: a message too",
+   "in": {
+    "what": "extra",
+    "how": "upi",
+    "know": "yes",
+    "st": "said",
+    "pd": "2026-12-20",
+    "amt": 700,
+    "td": "2026-12-21"
+   },
+   "expect": {
+    "n.out": 700,
+    "n.msg": "~more than I owed",
+    "n.draft": "~could not help"
+   }
+  },
+  {
+   "name": "Told before paying",
+   "in": {
+    "what": "wrong",
+    "how": "upi",
+    "know": "no",
+    "st": "none",
+    "pd": "2026-12-20",
+    "td": "2026-12-19"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Future payment",
+   "in": {
+    "what": "wrong",
+    "how": "upi",
+    "know": "no",
+    "st": "not",
+    "pd": "2026-12-29"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

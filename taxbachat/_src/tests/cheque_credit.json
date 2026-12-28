@@ -1,0 +1,261 @@
+{
+ "page": "cheque-credit-time-checker/",
+ "fn": "cheque-credit-time-checker",
+ "today": "2026-12-28",
+ "tol": 0.01,
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the date"
+   }
+  },
+  {
+   "name": "Worked example: Mon 7 Dec, credited 10 Dec, 1 lakh at 4%: 3 days, 32.88",
+   "in": {
+    "tm": "early",
+    "own": "other",
+    "st": "yes",
+    "dd": "2026-12-07",
+    "cr": "2026-12-10",
+    "amt": 100000,
+    "rate": 4
+   },
+   "expect": {
+    "n.due": "2026-12-07",
+    "n.late": 3,
+    "n.interest": 32.8767,
+    "n.state": "came",
+    "n.letter": "~₹33"
+   }
+  },
+  {
+   "name": "Credited the same day: in time",
+   "in": {
+    "tm": "early",
+    "own": "other",
+    "st": "yes",
+    "dd": "2026-12-07",
+    "cr": "2026-12-07"
+   },
+   "expect": {
+    "n.late": 0,
+    "n.state": "ontime"
+   }
+  },
+  {
+   "name": "Credited next day: 1 day late",
+   "in": {
+    "tm": "early",
+    "own": "other",
+    "st": "yes",
+    "dd": "2026-12-07",
+    "cr": "2026-12-08"
+   },
+   "expect": {
+    "n.late": 1,
+    "verdict": "~1 day late"
+   }
+  },
+  {
+   "name": "Today, before 3: due 8 pm today",
+   "in": {
+    "tm": "early",
+    "own": "other",
+    "st": "no",
+    "dd": "2026-12-28"
+   },
+   "expect": {
+    "n.state": "wait",
+    "n.due": "2026-12-28",
+    "n.late": 0,
+    "verdict": "~8 pm on 28 Dec 2026",
+    "n.events": 1
+   }
+  },
+  {
+   "name": "Today, after 3: tomorrow",
+   "in": {
+    "tm": "late",
+    "own": "other",
+    "st": "no",
+    "dd": "2026-12-28"
+   },
+   "expect": {
+    "n.state": "wait",
+    "n.due": "2026-12-29"
+   }
+  },
+  {
+   "name": "Thu 24 Dec after 3, bank holiday 25 Dec, then 4th Saturday and Sunday: Mon 28",
+   "in": {
+    "tm": "late",
+    "own": "other",
+    "st": "no",
+    "dd": "2026-12-24",
+    "hol": 1
+   },
+   "expect": {
+    "n.due": "2026-12-28",
+    "n.state": "wait"
+   }
+  },
+  {
+   "name": "Fri 11 Dec after 3: 2nd Saturday 12 and Sunday 13 skipped",
+   "in": {
+    "tm": "late",
+    "own": "other",
+    "st": "no",
+    "dd": "2026-12-11"
+   },
+   "expect": {
+    "n.due": "2026-12-14",
+    "n.late": 14,
+    "n.state": "late",
+    "n.letter": "~treated as approved"
+   }
+  },
+  {
+   "name": "Fri 18 Dec after 3: 3rd Saturday is a working day",
+   "in": {
+    "tm": "late",
+    "own": "other",
+    "st": "no",
+    "dd": "2026-12-18"
+   },
+   "expect": {
+    "n.due": "2026-12-19"
+   }
+  },
+  {
+   "name": "Drop box on Sunday 20 Dec: Monday",
+   "in": {
+    "tm": "box",
+    "own": "other",
+    "st": "no",
+    "dd": "2026-12-20"
+   },
+   "expect": {
+    "n.due": "2026-12-21",
+    "notes": "~not certain"
+   }
+  },
+  {
+   "name": "5th Saturday (31 Oct 2026) is a working day",
+   "in": {
+    "tm": "early",
+    "own": "other",
+    "st": "no",
+    "dd": "2026-10-31"
+   },
+   "expect": {
+    "n.due": "2026-10-31"
+   }
+  },
+  {
+   "name": "First day of the new hours, old 4 pm note",
+   "in": {
+    "tm": "early",
+    "own": "other",
+    "st": "no",
+    "dd": "2025-10-04"
+   },
+   "expect": {
+    "n.due": "2025-10-04",
+    "notes": "~4 pm"
+   }
+  },
+  {
+   "name": "24 Dec 2025: no old-hours note, due that day",
+   "in": {
+    "tm": "early",
+    "own": "other",
+    "st": "no",
+    "dd": "2025-12-24"
+   },
+   "expect": {
+    "n.due": "2025-12-24",
+    "n.state": "late"
+   }
+  },
+  {
+   "name": "Before the new hours",
+   "in": {
+    "tm": "early",
+    "own": "other",
+    "st": "no",
+    "dd": "2025-10-03"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~4 Oct 2025"
+   }
+  },
+  {
+   "name": "Future date",
+   "in": {
+    "tm": "early",
+    "own": "other",
+    "st": "no",
+    "dd": "2026-12-29"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Credited before deposit",
+   "in": {
+    "tm": "early",
+    "own": "other",
+    "st": "yes",
+    "dd": "2026-12-07",
+    "cr": "2026-12-06"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Credited but no date",
+   "in": {
+    "tm": "early",
+    "own": "other",
+    "st": "yes",
+    "dd": "2026-12-07"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~credited"
+   }
+  },
+  {
+   "name": "Same bank: no RBI hours",
+   "in": {
+    "tm": "early",
+    "own": "same",
+    "st": "no",
+    "dd": "2026-12-07"
+   },
+   "expect": {
+    "n.state": "same",
+    "n.due": ""
+   }
+  },
+  {
+   "name": "Returned unpaid goes to the bounce page",
+   "in": {
+    "tm": "early",
+    "own": "other",
+    "st": "ret",
+    "dd": "2026-12-07"
+   },
+   "expect": {
+    "n.state": "returned",
+    "next": "~written notice"
+   }
+  }
+ ]
+}

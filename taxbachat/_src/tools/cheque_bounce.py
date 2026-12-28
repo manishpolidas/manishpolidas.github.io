@@ -59,7 +59,8 @@ def tools(ui):
         example={"side": "got", "md": f"{y0 + 1}-06-10", "cd": f"{y0 + 1}-06-01", "why": "ins", "ns": f"{y0 + 1}-06-15", "nr": f"{y0 + 1}-06-18", "del": "ok"},
         empty="Enter the date the bank told you the cheque was returned.",
         out_title="Your dates",
-        next=[("family-loan-note-generator", "Lending to family? Write a loan note", "en"),
+        next=[("cheque-credit-time-checker", "Cheque put in but not credited? When it should come", "en"),  # round-95
+              ("family-loan-note-generator", "Lending to family? Write a loan note", "en"),
               ("notice-served-date-and-reply-clock", "Got a tax notice instead? Its reply date", "en"),
               ("online-fraud-money-back-checker", "Cheated online? What the bank may return", "en")],
         assume="Leaves out the first day of each count and includes weekends and holidays. The safer dates are one day earlier.",

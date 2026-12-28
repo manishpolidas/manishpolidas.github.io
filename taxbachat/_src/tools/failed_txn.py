@@ -73,7 +73,9 @@ def tools(ui):
         empty="Enter the date of the payment that failed.",
         out_title="What is due to you",
         small="Information, not advice. Not connected with the RBI, NPCI or any bank. Your bank’s records decide the dates.",
-        next=[("household-budget-planner", "Money stuck this month? Rework your budget"),
+        next=[("upi-wrong-transfer-help", "Sent money to the wrong person? What to do", "en"),  # round-95
+              ("cheque-credit-time-checker", "Cheque put in but not credited? When it should come", "en"),  # round-95
+              ("household-budget-planner", "Money stuck this month? Rework your budget"),
               ("tax-message-scam-checker", "Got a message offering a refund? Check it first"),
               ("unclaimed-money-checklist", "Look for other money lying unclaimed"),
               ("autopay-mandate-checker", "Autopay took money without an OTP? Check it", "en"),  # round-91

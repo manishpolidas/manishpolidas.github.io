@@ -73,7 +73,8 @@ def tools(ui):
         example={"last": "2023-06-10", "typ": "sav", "said": "inop", "asked": "2026-12-21", "pen": "500", "fee": "100"},
         empty="Enter the date you last used the account.",
         out_title="Your account",
-        next=[("kyc-update-due-checker", "Stopped for KYC? See when it is due", "en"),
+        next=[("bank-debit-hold-helper", "Frozen by the police, a court or the bank? What to do", "en"),  # round-99
+              ("kyc-update-due-checker", "Stopped for KYC? See when it is due", "en"),
               ("unclaimed-money-checklist", "Do not know which bank? Search for old money", "en"),
               ("bank-complaint-escalation", "Bank not replying? Your next step", "en"),
               ("bank-claim-after-death", "The account holder has died? What to give the bank", "en")],

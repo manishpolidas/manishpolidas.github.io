@@ -4546,6 +4546,20 @@ Q("doorstep-banking", "misc", "Can the bank give services at home to a senior ci
   alt=["bank services at home for senior citizen", "doorstep banking", "bank home visit for old parents", "life certificate at home", "bank refused doorstep banking"],
   kw="doorstep home visit bank senior citizen elderly disabled bedridden cash delivery life certificate", s=["rbi"], ck="2026-12-28")
 # ---- END round-98 child-turns-18-checklist, senior-doorstep-banking
+# ---- BEGIN round-99 budget-proposal-or-law, bank-debit-hold-helper (Finance Act, 2026; RBI KYC directions, paragraph 68, read 28 December 2026)
+Q("budget-law-yet", "filing", "Is a Budget change applicable now?",
+  "Not from the speech or the Bill alone. An income-tax change is law only after Parliament passes the Finance Act and the President signs it. Even then each change has "
+  "its own start date. The page helps you check one change.",
+  tl=["budget-proposal-or-law", "what-changed-for-me"],
+  alt=["is budget 2027 change applicable now", "finance bill or finance act", "new budget slab from when", "budget kab se lagu hoga", "budget proposal or law"],
+  kw="budget proposed enacted law finance bill act assent president applicable start date", s=["itd"], ck="2026-12-28")
+Q("bank-account-hold", "misc", "My bank froze my account. What should I do?",
+  "Ask the bank in writing who asked for the hold: the bank itself, police, a tax office, a court, or pending KYC. That decides who can lift it. If the bank did it, explain "
+  "the payment with proof quickly. The page gives your next step and a letter.",
+  tl=["bank-debit-hold-helper", "bank-complaint-escalation"],
+  alt=["bank froze my account suspicious transaction", "account frozen by cyber crime", "lien on my bank account", "bank account freeze ho gaya", "how to unfreeze bank account"],
+  kw="bank account frozen freeze hold lien debit police cyber crime attached suspicious", s=["rbi"], ck="2026-12-28")
+# ---- END round-99 budget-proposal-or-law, bank-debit-hold-helper
 
 def pages(ui):
     E = ui.E

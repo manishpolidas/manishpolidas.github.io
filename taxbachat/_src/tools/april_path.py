@@ -95,7 +95,8 @@ def tools(ui):
         out_title="Your new-year list",
         assume="Form numbers are those in the Income-tax Rules, 2026 as first notified. For a resident individual with a business that needs no tax audit.",
         small="Information, not advice. Not connected with the Income Tax Department. Check a form’s number on the e-filing portal before you use it.",
-        next=[("year-end-31-march-planner", "First, plan before 31 March", "en"),
+        next=[("budget-proposal-or-law", "Heard about a Budget change? See if it is law yet", "en"),  # round-99
+              ("year-end-31-march-planner", "First, plan before 31 March", "en"),
               ("parents-tax-concierge", "Doing this for your parents too?", "en")],
         sections=[
             ("What we do not know yet", "<p>We wrote this on 27 December 2026. The Budget usually comes in February, so the one for 2027-28 was still to come.</p>" + ui.bullets([

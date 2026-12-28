@@ -72,7 +72,8 @@ def tools(ui):
         example={"kd": "2016-09-15", "risk": "low", "who": "me", "chg": "no", "lim": "no"},
         empty="Enter the date you last did KYC.",
         out_title="Your KYC date",
-        next=[("inoperative-account-reactivation", "Account stopped because you did not use it? Restart it free", "en"),  # round-93
+        next=[("bank-debit-hold-helper", "Account on hold for a suspicious payment? What to do", "en"),  # round-99
+              ("inoperative-account-reactivation", "Account stopped because you did not use it? Restart it free", "en"),  # round-93
               ("tax-message-scam-checker", "Got a suspicious message? Check it", "en"),
               ("online-fraud-money-back-checker", "Lost money to a KYC scam? What the bank must return", "en"),
               ("bank-complaint-escalation", "Bank will not unblock the account? Your next step", "en"),

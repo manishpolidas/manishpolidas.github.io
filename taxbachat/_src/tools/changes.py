@@ -217,7 +217,8 @@ def pages(ui):
         ("Is the Income-tax Act, 2025 already in force?", "Yes, from 1 April 2026. It applies to income of tax year 2026-27 onwards. "
          "Returns for 2025-26 and earlier years, which you file or revise in 2026 and 2027, are still under the Income-tax Act, 1961."),
         ("What does each label mean?", "In force: the law applies now. Enacted, starts later: Parliament has passed it but it applies from a later date. "
-         "Proposed, not yet law: announced in a Budget speech or a Bill but not passed. No proposals are listed now, because the next Budget has not been presented."),
+         "Proposed, not yet law: announced in a Budget speech or a Bill but not passed. No proposals are listed now, because the next Budget has not been presented. "
+         f"Heard about one? {ui.tool('budget-proposal-or-law', 'See if it is law yet')}."),
         ("Where are the old section numbers?", f"Each break page gives both. See also the {ui.tool('sections', 'section number finder')}."),
     ])
     body = (

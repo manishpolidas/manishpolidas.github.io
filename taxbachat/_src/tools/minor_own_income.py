@@ -88,7 +88,8 @@ def tools(ui):
         next=[("child-income-clubbing-calculator", "Several children? Child income clubbing calculator"),
               ("divorce-separation-asset-income-checker", "Assets moved between separated or divorced spouses", "en"),
               ("disability-deduction-calculator", "Disability deduction for the child or the parent"),
-              ("education-cost-planner", "Saving the money for the child’s education")],
+              ("education-cost-planner", "Saving the money for the child’s education"),
+              ("minor-bank-account-rules", "Open a bank account for the child: who can run it", "en")],  # round-95 minor-bank-account-rules
         related=["minor-child-income-1500", "minor-child-with-disability", "own-disability-80u"],
         assume=f"Information, not advice. Tax year {C.TAX_YEAR}, one child at a time, everyone resident and under 60, amounts taxed at "
                "slab rates except the share gains. The child’s own tax is worked out in the new regime. Lottery and game winnings, "

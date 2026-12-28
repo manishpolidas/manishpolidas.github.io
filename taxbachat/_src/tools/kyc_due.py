@@ -77,6 +77,7 @@ def tools(ui):
               ("online-fraud-money-back-checker", "Lost money to a KYC scam? What the bank must return", "en"),
               ("bank-complaint-escalation", "Bank will not unblock the account? Your next step", "en"),
               ("investor-kyc-on-hold", "Mutual fund or broker KYC on hold? What to fix", "en"),  # round-95
+              ("minor-bank-account-rules", "Account opened as a child? What to do at 18", "en"),  # round-95
               ("torn-note-exchange-checker", "Have a torn or burnt note? See where to change it", "en")],
         assume="Uses the longest gaps RBI allows. Your bank’s own policy can ask sooner, so its letter decides. RBI’s rule does not say how the last day is counted, so do not wait for it.",
         small="Information, not advice. Not connected with the RBI or any bank.",

@@ -184,7 +184,7 @@ function mount(root) {
   const from = el("input", { type: "date" }), to = el("input", { type: "date" }), cross = el("input", { type: "checkbox" }), prB = ghost("Print statement", () => make("print")), shB = ghost("Share statement", () => make("share"));
   for (const i of [from, to, cross]) i.addEventListener("change", () => { res.hidden = true; });
   const ck = field("Show crossed-out entries", cross); ck.classList.add("ck"); acts.append(prB, shB);
-  const adj = el("details.plus", {}, el("summary", {}, "More ways to adjust"), field("Statement from", from, "Empty means from the start"), field("Statement up to", to, "Empty means today"), ck);
+  const adj = el("details.plus", {}, el("summary", {}, "Statement dates and details"), field("Statement from", from, "Empty means from the start"), field("Statement up to", to, "Empty means today"), ck);
   const full = el("div", {}, el("button.lnk.du-backto", { type: "button", onclick: () => leave() }, "‹ All customers"), name, phone, bal, acts, adj, el("h3", {}, "Entries"), log, old, el("p.acts.du-end", {}, small("Edit name or phone", () => person(cur().p)), small("Delete customer", remove))), right = el("section.step.du-right", {}, full, blank);
   const go = el("button.btn", { type: "button", onclick: () => (B.v.people.length ? entry({ who: cur()?.p }) : person()) }), plate = el("div.plate.work.du", {}, alert, el("div.du-two", {}, left, right), el("section.step.run", {}, el("p.acts", {}, go), m.box));
   root.append(plate, res);

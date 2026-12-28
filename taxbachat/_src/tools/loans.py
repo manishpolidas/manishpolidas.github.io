@@ -204,28 +204,33 @@ def _prepay(ui):
            fld("out", "What you still owe", "The outstanding principal on your latest loan statement", "30,00,000")
            + fld("rate", "Interest rate, % a year", "", "8.5", dec=True)
            + fld("left", "Years left", "From your statement: 14.5 for 14 years 6 months", "18", dec=True))
+        # round-107 H22: the four loan boxes first, the rest folded. Every box keeps its name, default and words; a fold with a
+        # figure in it opens by itself (openFilled in static/tools.js).
         + fs("Your prepayment",
-             fld("once", "Prepay now", "A one-time amount, paid before your next EMI", "5,00,000")
-             + fld("yearly", "Extra every year", "Paid after every 12th EMI from now", "1,00,000")
-             + seg("mode", "Use it to", [("ten", "Cut the tenure"), ("emi", "Cut the EMI")],
-                   "Lenders cut the tenure unless you ask")
-             + fld("fee", "Prepayment charge, %", "Nil on a floating-rate home loan to an individual; a fixed-rate loan can "
-                   "carry one", "0", dec=True))
+             fld("once", "Prepay now", "A one-time amount, paid before your next EMI", "5,00,000"))
         # ---- BEGIN round-87 home-loan-prepayment-calculator (regular extras)
         + ui.opt("Pay a little extra regularly",
-                 ui.chk("xemi", "One extra EMI every year", "Paid with every 12th EMI, at today’s EMI")
+                 fld("yearly", "Extra every year", "Paid after every 12th EMI from now", "1,00,000")
+                 + ui.chk("xemi", "One extra EMI every year", "Paid with every 12th EMI, at today’s EMI")
                  + fld("xmon", "Extra every month", "On top of each EMI", "2,000")
                  + fld("xup", "Raise the extras each year by, %", "10 turns ₹2,000 a month into ₹2,200 in the second year. It also raises "
-                       "“Extra every year” and the extra EMI, not “Prepay now”", "10", dec=True))
+                       "“Extra every year” and the extra EMI, not “Prepay now”", "10", dec=True),
+                 "Every month or year")
         # ---- END round-87 home-loan-prepayment-calculator
-        + fs("Tax and investing",
-             seg("regime", "Your tax regime", [("new", "New"), ("old", "Old")], p="regime")
-             + fld("salary", "Your salary a year", "Needed for the old regime: gross, before the standard deduction",
-                   "18,00,000", p="salary")
-             + fld("oded", "Your other old-regime deductions", "80C, 80D, NPS and the rest (now sections 123 to 154), without the home loan",
-                   "1,50,000")
-             + fld("ret", "What investing would earn, % a year after tax", "An assumption, not a forecast; blank means 8",
-                   "8", dec=True, val="8"))
+        + ui.opt("Cut the EMI instead, or a charge to prepay",
+                 seg("mode", "Use it to", [("ten", "Cut the tenure"), ("emi", "Cut the EMI")],
+                     "Lenders cut the tenure unless you ask")
+                 + fld("fee", "Prepayment charge, %", "Nil on a floating-rate home loan to an individual; a fixed-rate loan can "
+                       "carry one", "0", dec=True))
+        + ui.opt("Tax, and prepay or invest",
+                 fld("ret", "What investing would earn, % a year after tax", "An assumption, not a forecast; blank means 8",
+                     "8", dec=True, val="8")
+                 + seg("regime", "Your tax regime", [("new", "New"), ("old", "Old")], p="regime")
+                 + fld("salary", "Your salary a year", "Needed for the old regime: gross, before the standard deduction",
+                       "18,00,000", p="salary")
+                 + fld("oded", "Your other old-regime deductions", "80C, 80D, NPS and the rest (now sections 123 to 154), without the home loan",
+                       "1,50,000"),
+                 "Old regime, or your own return")
     )
     return dict(
         slug="home-loan-prepayment-calculator",
@@ -237,8 +242,8 @@ def _prepay(ui):
         keywords=["prepay", "prepayment", "part payment", "foreclose", "foreclosure", "home loan", "reduce emi",
                   "reduce tenure", "invest or prepay", "24b", "one extra emi every year", "step up"],
         h1="Home loan prepayment calculator",
-        lede="Type what you owe and what you could prepay to see the interest and months you save. In the old regime it "
-             "also works out the tax deduction you give up, and it compares prepaying with investing the same money.",
+        lede="Type what you owe, the rate, the years left and what you could prepay to see the interest and months you save. Open the "
+             "other sections for the tax deduction you give up in the old regime, or to change the return used to compare with investing.",
         form=form,
         script="t/loan-prepay.js",
         scripts=("t/loan-lib.js",),

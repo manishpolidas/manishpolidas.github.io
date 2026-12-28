@@ -144,7 +144,7 @@
         "Expected returns are assumptions, not forecasts. Prepaying earns a sure return equal to the loan’s rate; investments can do better or worse.",
         "We treat each 12 EMIs from now as one tax year and assume your salary, deductions and the loan’s rate stay as they are."
       ];
-      if (old) notes.push("For a home you live in. On a let-out home all the interest is deductible in both regimes, so prepaying gives up more deduction.");
+      if (old) notes.push("For a home you live in. On a let-out home the ₹2 lakh limit does not apply, so prepaying can give up more deduction. In the new regime, a loss from interest above the rent can’t be set off against your salary or other income (section 202(2)(b)(ii)).");
       notes.push("A prepayment also counts as principal under section 80C (now 123), but only if you have room in its ₹1.5 lakh limit after EPF and other savings, so we leave it out.");
       notes.push("See your whole home-loan tax picture in the " + link("home-loan-tax-calculator", "home loan tax calculator") + ", or try other changes in the " + link("emi-calculator", "EMI calculator") + ".");
 

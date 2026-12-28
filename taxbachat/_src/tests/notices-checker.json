@@ -23,6 +23,19 @@
     {"name": "Total income not equal to income minus deductions on the intimation: 9L - 1L = 8L but 8.5L shown; one arithmetic finding",
      "in": {"gi_r": 900000, "ded_r": 100000, "ti_r": 800000, "gi_i": 900000, "ded_i": 100000, "ti_i": 850000, "res": "nil", "amt": 0},
      "expect": {"n.found": 1, "n.dTi": 50000}},
-    {"name": "Nothing entered is the empty state", "in": {}, "expect": {"empty": true}}
+    {"name": "Nothing entered is the empty state", "in": {}, "expect": {"empty": true}},
+    {"name": "Only taxes paid ticked: 60,000 claimed, 40,000 credited; 20,000 worse off, the same as the demand", "in": {"pk_paid": true, "paid_r": 60000, "paid_i": 40000, "res": "demand", "amt": 20000}, "expect": {"n.part": 1, "n.found": 1, "n.dPaid": -20000, "n.effect": 20000, "sub": "~matches the demand of ₹20,000"}},
+    {"name": "Same credit gap, demand 26,000: 6,000 is still unexplained, so no match is claimed", "in": {"pk_paid": true, "paid_r": 60000, "paid_i": 40000, "res": "demand", "amt": 26000}, "expect": {"n.effect": 20000, "sub": "~look for other lines"}},
+    {"name": "Interest and fee ticked, return side blank counts as 0: 2,000 + 1,000 = 3,000 more", "in": {"pk_int": true, "int_i": 2000, "fee_i": 1000, "res": "demand", "amt": 3000}, "expect": {"n.found": 2, "n.effect": 3000, "sub": "~matches the demand of ₹3,000"}},
+    {"name": "Only deductions ticked: 50,000 lower, no figure for what it costs", "in": {"pk_ded": true, "ded_r": 150000, "ded_i": 100000, "res": "demand", "amt": 10400}, "expect": {"n.found": 1, "n.dDed": -50000, "n.effect": 0, "sub": "~Tick the tax line too"}},
+    {"name": "Only total income ticked: 50,000 higher, and no false finding that it is not income less deductions", "in": {"pk_inc": true, "ti_r": 1050000, "ti_i": 1100000, "res": "demand", "amt": 10400}, "expect": {"n.found": 1, "n.dTi": 50000}},
+    {"name": "Tax ticked without income: 10,400 higher, with a pointer to total income", "in": {"pk_tax": true, "tax_r": 50000, "tax_i": 60400, "res": "demand", "amt": 10400}, "expect": {"n.found": 1, "n.effect": 10400, "sub": "~matches the demand"}},
+    {"name": "One side only: taxes paid credited is blank, so nothing is compared yet", "in": {"pk_paid": true, "paid_r": 60000, "res": "demand", "amt": 20000}, "expect": {"empty": true}},
+    {"name": "No TDS credited at all, 0 typed: the whole 60,000 is the demand", "in": {"pk_paid": true, "paid_r": 60000, "paid_i": 0, "res": "demand", "amt": 60000}, "expect": {"n.effect": 60000, "n.found": 1}},
+    {"name": "Credit higher than claimed: 5,000 better off", "in": {"pk_paid": true, "paid_r": 40000, "paid_i": 45000, "res": "refund", "amt": 5000}, "expect": {"n.effect": -5000, "sub": "~₹5,000 better off"}},
+    {"name": "Tax, interest and taxes paid all ticked: full result, 54,600 + 1,000 - 40,000 = 15,600, stated 15,600", "in": {"pk_paid": true, "pk_int": true, "pk_tax": true, "tax_r": 0, "tax_i": 54600, "int_i": 1000, "paid_r": 60000, "paid_i": 40000, "res": "demand", "amt": 15600}, "expect": {"n.netInt": 15600, "n.gap": 0, "n.found": 3}},
+    {"name": "Full result, demand 20,600: 5,000 more than its parts, one more finding", "in": {"pk_paid": true, "pk_int": true, "pk_tax": true, "tax_r": 0, "tax_i": 54600, "int_i": 1000, "paid_r": 60000, "paid_i": 40000, "res": "demand", "amt": 20600}, "expect": {"n.gap": -5000, "n.found": 4}},
+    {"name": "Demand typed but no line ticked: asks for the lines", "in": {"res": "demand", "amt": 14600}, "expect": {"empty": true}},
+    {"name": "Two ticked, one half filled: the full pair is compared and the other waits", "in": {"pk_paid": true, "pk_ded": true, "paid_r": 60000, "paid_i": 40000, "ded_r": 150000, "res": "demand", "amt": 20000}, "expect": {"n.found": 1, "n.waiting": 1, "hint": "~Deductions"}}
   ]
 }

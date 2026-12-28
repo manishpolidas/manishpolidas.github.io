@@ -3498,9 +3498,9 @@ STALE_TEXT = [
     ("biz-audit.js", "static/t/biz-audit.js, biz-common.js, trade-lib.js: '31 October 2027' (audit cases) switches to 'was due'", "2027-10-31"),
     ("fguide-lib.js", "static/t/fguide-lib.js, biz-common.js, pay-first.js, trade-lib.js, adv-core.js: late-return wording 'until 31 December 2027'", "2027-12-31"),
     ("calendar", "tools/tax_calendar.py: the 2027 rows run to the late return on 31 December 2027; add 2028 rows; lint only", "2027-12-31"),
-    # The year-end checklist: its items drop off by themselves after 15 and 31 March 2027 (India time); after 31 March
-    # it shows only the ended note. Move config.DEADLINES mar15 / mar31 and the calendar rows it reads on to 2027-28.
-    ("before-31-march-checklist", "tools/year_end_checklist.py: tax year 2026-27 checklist, dates from config.DEADLINES mar15 / mar31 and tools/tax_calendar.py", "2027-03-31"),
+    # The year-end checklist: its items drop off by themselves after 15 and 31 March 2027 (India time); from 1 April 2027 it
+    # shows its 2027-28 list (round-100 G22). Moving config.DEADLINES mar15 / mar31 on rolls it again: check it then.
+    ("before-31-march-checklist", "tools/year_end_checklist.py: rolls to the 2027-28 list by itself; tax year 2026-27 checklist, dates from config.DEADLINES mar15 / mar31 and tools/tax_calendar.py", "2027-03-31"),
 ]
 
 

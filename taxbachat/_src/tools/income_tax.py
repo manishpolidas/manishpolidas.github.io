@@ -1,6 +1,8 @@
 """Core income-tax calculators: the full income tax calculator (both regimes, every head of income), the advance
 tax calculator and the interest calculator for 234A, 234B and 234C. Scripts: static/t/itax-*.js."""
 
+import datetime
+
 import config as C
 from tools import _next_year as NY  # Budget day: next year's option and table; nothing until the block is filled
 
@@ -290,13 +292,40 @@ def _late_gain(ui):
           "shortfall from capital gains, winnings under section 2(49)(n), dividends or new business income if the tax on "
           "it is paid “in any of the remaining instalments of advance tax, if any, or by the 31st day of March of the tax "
           "year” (Gazette of India, p. 448).</p>",
-        "Optional: what to pay by 15 March") + "</div>"
+        # round-100 G9: the date moves on by itself after 15 March and after 31 March
+        "Optional" + ui.until(C.DEADLINES["mar15"]["iso"], ": what to pay by 15 March")
+        + f'<span data-from="{_after(C.DEADLINES["mar15"]["iso"])}" data-until="{C.DEADLINES["mar31"]["iso"]}" hidden>: what to pay by 31 March</span>') + "</div>"
+
+
+# ---- BEGIN round-100 G9: one easy question first. It only picks which boxes show (static/t/itax-advance.js show()); no sum
+# reads it. In English only: a page in another language hides it and keeps every box in view, as before. A box that holds a
+# figure always shows. The dates: section 408(1), "The whole amount of such advance tax" on or before 15 March; 408(3), an
+# amount paid "on or before the 31st March, shall be treated as advance tax paid during the financial year" (Gazette p. 434).
+def _after(iso):
+    return (datetime.date.fromisoformat(iso) + datetime.timedelta(days=1)).isoformat()
+
+
+def _aim(ui):
+    m15, m31 = C.DEADLINES["mar15"], C.DEADLINES["mar31"]
+    small = (ui.until(m15["iso"], f"All of the year’s advance tax is due by {m15['long']}")
+             + f'<span data-from="{_after(m15["iso"])}" data-until="{m31["iso"]}" hidden>15 March has passed. Tax paid by {m31["long"]} still counts as advance tax</span>'
+             + f'<span data-from="{_after(m31["iso"])}" hidden>Tax year {C.TAX_YEAR} has ended. What is left is now paid as self-assessment tax</span>')
+    return ('<div data-aim-q lang="en-IN">'
+            + ui.seg("aim", "What do you want to know?", [("pay", "What to pay now"), ("late", "I missed a date"), ("gain", "I made a late gain")],
+                     small).replace(' data-seg=', ' data-nosave data-seg=')  # asked afresh each visit
+            + "</div>")
+
+
+def _if(when, inner):
+    return f'<div data-aim="{when}">{inner}</div>'
+# ---- END round-100 G9
 
 
 def _advance(ui):
     fld, seg = ui.fld, ui.seg
     form = (
-        ui.fs("Your tax for the year",
+        _aim(ui)  # round-100 G9
+        + ui.fs("Your tax for the year",
               seg("how", "Your tax", [("tax", "I know it"), ("inc", "From my income")])
               + '<div id="itax-tq">'
               + fld("tax", "Your tax for the year", "With surcharge and 4% cess, before TDS. The income tax calculator "
@@ -322,17 +351,17 @@ def _advance(ui):
                 fld("tds", "TDS and TCS for the whole year", "What your employer, bank and others deduct or collect. "
                     "It comes off before advance tax."))
         # round 89: one total is enough for the next payment; the dated boxes, folded, win over it when filled.
-        + ui.fs("Advance tax you’ve paid",
+        + _if("pay|gain", ui.fs("Advance tax you’ve paid",
                 fld("paid", "Paid so far", '<span lang="en-IN">All your advance tax payments for 2026-27, added up. '
-                    "Blank: none</span>"))
+                    "Blank: none</span>")))
         + ui.opt("You", _you(ui), "Residents 60 or older with no business income pay no advance tax")
-        + ui.opt("Advance tax you’ve paid", '<p class="small" lang="en-IN">Optional: gives the exact interest for a late '
+        + _if("late", ui.opt("Advance tax you’ve paid", '<p class="small" lang="en-IN">Optional: gives the exact interest for a late '
                  "payment. If you fill any box here, these are used in place of the total above.</p>"
                 + fld("p1", "By 15 June 2026") + fld("p2", "16 June to 15 September 2026")
                 + fld("p3", "16 September to 15 December 2026") + fld("p4", "16 December 2026 to 15 March 2027")
                 + fld("p5", "16 to 31 March 2027"),
-                "Put each payment in the window you made it in. Leave the rest blank.")
-        + _late_gain(ui)
+                "Put each payment in the window you made it in. Leave the rest blank."))
+        + _if("gain", _late_gain(ui))
     )
     sched = ui.table(["Pay by", "Share of the year’s advance tax, in all", "No interest if you’ve paid at least",
                       "Interest on a shortfall"], INSTALMENTS)

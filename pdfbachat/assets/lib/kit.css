@@ -1,0 +1,6 @@
+.kpage canvas{width:100%;height:auto;display:block;border:1px solid var(--hair);background:#fff}.dlg .kpage{max-height:66vh;overflow:auto;margin-top:10px}
+.md{overflow-wrap:anywhere}.md h1,.md h2,.md h3,.md h4{font-size:20px;margin:16px 0 4px}.md p{margin:8px 0}.md ul,.md ol{padding-inline-start:22px;margin:8px 0}.md li{margin:5px 0}.md table{display:block;overflow:auto}.md pre{overflow:auto;background:var(--bg);padding:10px}.md blockquote{margin:8px 0;border-inline-start:3px solid var(--rule);padding-inline-start:12px}
+.kcite{font:inherit;font-size:13px;min-height:28px;padding:0 8px;margin:2px 0 2px 4px;border:1px solid var(--rule);border-radius:2px;background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}.kcite:hover{border-color:var(--ink)}
+.kbox{margin-top:14px;border:1px solid var(--hair);padding:4px 14px 12px;background:var(--face)}
+@media(pointer:coarse){.kcite{min-height:36px}}
+.btn.ghost[aria-pressed=true]:hover{background:var(--ink)}

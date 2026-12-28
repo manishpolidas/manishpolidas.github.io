@@ -1,0 +1,17 @@
+{"page": "minor-bank-account-rules/", "fn": "minor-bank-account-rules", "today": "2026-12-27",
+ "cases": [
+  {"name": "Nothing chosen", "in": {"age": "pick"}, "expect": {"empty": true, "emptySub": "~Choose the child"}},
+  {"name": "Under 10, parent", "in": {"age": "u10", "run": "par", "acc": "new"}, "expect": {"n.stage": "young", "n.who": "guardian", "n.draft": "~run it as guardian"}},
+  {"name": "Under 10, child alone: not allowed", "in": {"age": "u10", "run": "kid", "acc": "new"}, "expect": {"n.who": "guardian", "sub": "~can’t run an account alone"}},
+  {"name": "10 to 17 alone: if the bank agrees", "in": {"age": "teen", "run": "kid", "acc": "new"}, "expect": {"n.who": "maybe", "verdict": "~if the bank agrees", "n.draft": "~the age from which"}},
+  {"name": "10 to 17, parent runs it", "in": {"age": "teen", "run": "par", "acc": "par"}, "expect": {"n.who": "guardian", "n.draft": ""}},
+  {"name": "18 with an old account", "in": {"age": "adult", "acc": "par"}, "expect": {"n.who": "self", "verdict": "~update the account", "n.draft": "~I have turned 18"}},
+  {"name": "Day before the 10th birthday", "in": {"dob": "2016-12-28", "run": "kid"}, "expect": {"n.stage": "young", "n.ten": "2026-12-28"}},
+  {"name": "10th birthday today", "in": {"dob": "2016-12-27", "run": "kid"}, "expect": {"n.stage": "teen", "n.who": "maybe"}},
+  {"name": "Day before the 18th birthday", "in": {"dob": "2008-12-28"}, "expect": {"n.stage": "teen", "n.adult": "2026-12-28"}},
+  {"name": "18th birthday today: adult from the start of the day", "in": {"dob": "2008-12-27"}, "expect": {"n.stage": "adult", "n.adult": "2026-12-27"}},
+  {"name": "Born 29 February 2008: 1 March 2026", "in": {"dob": "2008-02-29"}, "expect": {"n.stage": "adult", "n.adult": "2026-03-01"}},
+  {"name": "Date of birth wins over the age chosen", "in": {"age": "u10", "dob": "2012-05-05", "run": "kid"}, "expect": {"n.stage": "teen", "n.adult": "2030-05-05"}},
+  {"name": "Born after today", "in": {"dob": "2026-12-28"}, "expect": {"empty": true, "emptySub": "~after today"}}
+ ]
+}

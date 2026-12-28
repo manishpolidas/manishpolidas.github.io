@@ -4504,6 +4504,20 @@ Q("invest-kyc-hold", "misc", "My mutual fund KYC is on hold. What is blocked?",
   alt=["mutual fund kyc on hold", "kyc registered but not validated", "cannot redeem mutual fund kyc", "mutual fund kyc rejected", "sip stopped because of kyc"],
   kw="mutual fund kyc hold rejected validated registered kra broker demat redeem sip", s=["sebi"], ck="2026-12-27")
 # ---- END round-95 investment-complaint-route, investor-kyc-on-hold
+# ---- BEGIN round-95 flat-gst-checker, minor-bank-account-rules (GST rate table, RBI directions read 27 and 28 December 2026)
+Q("flat-gst", "misc", "The builder is charging GST on my flat. Is it right?",
+  "While the flat is being built, GST is usually 5% of the price, or 1% for a small flat costing ₹45 lakh or less. There is none if you pay everything after the "
+  "completion certificate. The page works out yours.",
+  tl=["flat-gst-checker", "home-purchase-path", "property-buyer-checklist"],
+  alt=["builder charging gst on flat", "gst on under construction flat", "gst on ready to move flat", "affordable flat 1 percent gst", "flat kharidne par gst"],
+  kw="gst flat apartment builder under construction ready completion certificate affordable carpet area", s=["gst"], ck="2026-12-28")
+Q("minor-bank-account", "family", "Can my child open a bank account?",
+  "Yes, at any age, with a parent or guardian running it. From age 10 a bank may let the child run it alone, within its own limits. At 18 the bank needs a new signature, photo and "
+  "KYC papers.",
+  tl=["minor-bank-account-rules", "child-income-clubbing-calculator"],
+  alt=["minor bank account rules", "bank account for 10 year old", "minor turned 18 bank account", "mother as guardian in bank account", "bacche ka bank account"],
+  kw="child minor kid bank savings account open operate guardian mother age 18", s=["rbi"], ck="2026-12-28")
+# ---- END round-95 flat-gst-checker, minor-bank-account-rules
 
 def pages(ui):
     E = ui.E

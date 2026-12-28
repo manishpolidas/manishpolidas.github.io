@@ -6,7 +6,7 @@ calculator's own sum (static/t/tdsp-prop.js). The tax checks are property-buyer-
 Read on cbic-gst.gov.in on 27 December 2026 (CGST Act, updated 30 September 2020, PDF page 199), Schedule II, para 5(b): construction of a
   building intended for sale is a supply of services, "except where the entire consideration has been received after issuance of completion
   certificate, where required, by the competent authority or after its first occupation, whichever is earlier".
-NOT confirmed: the GST rate on flats today, and any state's stamp duty or registration rate, so the page asks for them."""
+The GST rates on flats were read later (round 95, tools/flat_gst.py); this page still asks for the rate. NOT confirmed: any state's stamp duty or registration rate, so the page asks for it."""
 from tools.life_path import path, step
 from tools.stamp_duty import STAMP, ACT
 
@@ -83,7 +83,8 @@ def tools(ui):
         assume="Total cost is the price plus the state charge and GST, each worked on the price at the rates you enter. Brokerage, lawyer, interiors, moving and loan fees are left out.",
         small="Information, not advice. The registrar, the lender and the builder’s papers decide the final amounts.",
         next=[("rent-vs-buy-calculator", "Not sure yet? Rent or buy"),
-              ("home-loan-2-lakh-eligibility", "Which home loan interest limit applies to you", "en")],
+              ("home-loan-2-lakh-eligibility", "Which home loan interest limit applies to you", "en"),
+              ("flat-gst-checker", "Is the builder charging the right GST?", "en")],  # round-95 flat-gst-checker
         sections=[
             ("A worked example", "<p>Meena books a flat for ₹80,00,000 with a ₹60,00,000 loan. She has ₹25,00,000 saved. The rates here are made up: 7% to the state and 5% GST.</p>" + ui.bullets([
                 "Stamp duty and registration: 7% of ₹80,00,000 = ₹5,60,000.",
@@ -97,7 +98,7 @@ def tools(ui):
                 "Society deposit and the first months of upkeep.",
                 "Rent and part of the EMI at the same time, if the home is not ready."])),
             ("Questions", ui.faq([
-                ("Why don’t you fill in the stamp duty and GST rates?", "We could not check every state’s rate, or today’s GST rate for flats. A wrong rate can leave you short, so use the one on your state’s website and on the builder’s cost sheet."),
+                ("Why don’t you fill in the stamp duty and GST rates?", "We could not check every state’s rate, and GST depends on the flat’s size, price, city and completion date. Use the rate on your state’s website and on the builder’s cost sheet. Check the GST with the " + ui.tool("flat-gst-checker", "flat GST checker") + "."),
                 ("Is there GST on a ready flat?", "The GST law leaves out a sale where the whole price is paid after the completion certificate, or after the home is first lived in, whichever is earlier. If you pay any part before that, ask the builder for the GST in writing."),
                 ("Does the TDS add to my cost?", "No. It is a part of the price that you send to the tax office instead of the seller. The seller gets credit for it."),
                 ("Can I borrow the stamp duty too?", "Do not count on it. Ask your bank before you book, and plan to pay it yourself unless it says yes in writing."),

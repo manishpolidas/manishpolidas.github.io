@@ -119,7 +119,8 @@ def tools(ui):
         related=["sell-within-10-percent-of-circle-rate", "lower-tds-when-an-nri-sells-property"],
         # Only translated pages here: an English-only page's label would stay English on the 22 language versions
         # (the gap, NRI TDS and cash rules pages are linked from the English sections instead).
-        next=[("property-purchase-tds-calculator", "TDS on each payment, with joint buyers or sellers")],
+        next=[("property-purchase-tds-calculator", "TDS on each payment, with joint buyers or sellers"),
+              ("flat-gst-checker", "Is the builder charging the right GST?", "en")],  # round-95 flat-gst-checker
         sections=[
             ("How the checklist is worked out", ui.steps([
                 ("The seller’s PAN", "Get it before the first payment. With no PAN, TDS is at least 20% (section 397(2), "

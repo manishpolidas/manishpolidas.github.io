@@ -1955,6 +1955,8 @@
   {"name": "Round-95 cheque-credit-time-checker: Reach", "eval": "TLR(\"cheque deposited not credited\",\"cheque-not-credited\",\"cheque-credit-time-checker\")"},
   {"name": "Round-95 gold-loan-release-checker: Reach", "eval": "TLR(\"bank not returning gold after repayment\",\"gold-loan-release\",\"gold-loan-release-checker\")"},
   {"name": "Round-95 investment-complaint-route: Reach", "eval": "TLR(\"broker not replying to complaint\",\"invest-complaint\",\"investment-complaint-route\")"},
-  {"name": "Round-95 investor-kyc-on-hold: Reach", "eval": "TLR(\"mutual fund kyc on hold\",\"invest-kyc-hold\",\"investor-kyc-on-hold\")"}
+  {"name": "Round-95 investor-kyc-on-hold: Reach", "eval": "TLR(\"mutual fund kyc on hold\",\"invest-kyc-hold\",\"investor-kyc-on-hold\")"},
+  {"name": "Round-95 flat-gst-checker: Reach", "eval": "TLR(\"builder charging gst on flat\",\"flat-gst\",\"flat-gst-checker\")"},
+  {"name": "Round-95 minor-bank-account-rules: Reach", "eval": "TLR(\"can my child open bank account\",\"minor-bank-account\",\"minor-bank-account-rules\")"}
  ]
 }

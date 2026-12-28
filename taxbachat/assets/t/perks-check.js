@@ -5,7 +5,40 @@
   var GIFT = 15000, LOAN = 200000, MEAL = 200, EDU = 3000, HOST = 9000, KIDS = 2;
   var a = function (s, t) { return "<a href=\"../" + s + "/\">" + t + "</a>"; };
 
+  // round-96 F31: perks with a page of their own (o_*, the taxable value typed in) and a laptop or phone lent for use.
+  // English on every language version. Nothing typed or ticked: the result is what it always was.
+  var EN = function (s) { return '<span lang="en-IN">' + s + "</span>"; };
+  var OTHER = [["car", "Company car"], ["house", "House or flat"], ["buy", "Bought or borrowed company goods"], ["bills", "Home help, club or card"],
+    ["trip", "Holiday or tour"], ["school", "Free school"], ["med", "Medical bill"], ["ride", "Free travel"]];
+
+  // Show the boxes of a tapped perk only. A box that already holds a figure (a link, a saved visit) ticks its own perk.
+  var stash = {};
+  var each = function (fn) { [].forEach.call(document.querySelectorAll("#tf .pk-g"), function (g) { fn(g, document.getElementById("pk_" + g.getAttribute("data-pk"))); }); };
+  var boxes = function (g) { return [].slice.call(g.querySelectorAll("input[id],select[id]")); };
+  var filled = function (el) { return el.type === "checkbox" ? el.checked : el.tagName !== "SELECT" && !/^[\s0,.₹]*$/.test(el.value); };
+  function show() {
+    each(function (g, c) {
+      if (!c.checked && boxes(g).some(filled)) c.checked = true;
+      g.hidden = !c.checked;
+    });
+  }
+  // Untapping a perk takes its figures out of the total; tapping it again brings them back.
+  each(function (g, c) {
+    c.addEventListener("input", function () {
+      if (c.checked) boxes(g).forEach(function (el) {
+        var x = stash[el.id]; if (x === undefined) return;
+        if (el.type === "checkbox") el.checked = x; else el.value = x;
+      });
+      else boxes(g).forEach(function (el) {
+        if (el.type === "checkbox") { stash[el.id] = el.checked; el.checked = false; }
+        else if (el.tagName !== "SELECT") { stash[el.id] = el.value; el.value = ""; }
+      });
+    });
+  });
+
   TB.tool({
+    render: show,
+    reset: function () { stash = {}; },
     calc: function (v) {
       var old = v.regime === "old";
       var gifts = Math.max(0, v.gifts || 0), cash = Math.max(0, v.cash || 0);
@@ -13,13 +46,14 @@
       var edu = Math.max(0, v.edu || 0), kids = Math.max(0, Math.floor(v.kids || 0));
       var host = Math.max(0, v.host || 0), hkids = Math.max(0, Math.floor(v.hkids || 0));
       var phone = Math.max(0, v.phone || 0), bench = v.bench || 0;
+      var others = OTHER.map(function (o) { return [o[1], Math.max(0, v["o_" + o[0]] || 0)]; }).filter(function (o) { return o[1]; });
       var loans = T.list(v, "ln").map(function (r) {
         return { dis: r.pu === "d", bal: Math.max(0, r.bal || 0), rt: r.rt || 0, mo: r.mo > 0 ? Math.min(12, r.mo) : 12 };
       }).filter(function (r) { return r.bal > 0; });
       var mealTotal = R(meals * 12 * mealv);
       var ordBal = 0, disBal = 0;
       loans.forEach(function (l) { if (l.dis) disBal += l.bal; else ordBal += l.bal; });
-      if (!gifts && !cash && !ordBal && !disBal && !mealTotal && !edu && !host && !phone)
+      if (!gifts && !cash && !ordBal && !disBal && !mealTotal && !edu && !host && !phone && !others.length && !v.lap)
         return { empty: true, emptySub: "Enter the perks you receive to see what is taxable.", n: { total: 0, extra: 0 } };
 
       var rows = [], work = [], notes = [], hedge = [];
@@ -70,7 +104,11 @@
       if (phone) rows.push(["Phone bills", "Repaid against bills for official use", M(phone), M(phone - pT), pT,
         pT ? "A flat allowance without bills is taxed" : "Repaid against the bills: not a perk. Ask payroll about an internet bill"]);
 
-      var total = gT + cash + loanT + mT + eT + hT + pT;
+      if (v.lap) rows.push([EN("Company laptop or phone to use"), EN("No taxable value"), "", "", 0, EN("Rule 15 leaves out the use of a laptop, computer, tablet or mobile phone the company owns")]);
+      var oT = 0;
+      others.forEach(function (o) { oT += o[1]; rows.push([EN(o[0]), EN("Has its own calculator"), M(o[1]), M(0), o[1], EN("The taxable value you typed")]); });
+
+      var total = gT + cash + loanT + mT + eT + hT + pT + oT;
 
       var rg = old ? "old" : "new", extra = 0, t0 = null, t1 = null, byRate = false;
       if (v.salary > 0) {
@@ -94,8 +132,8 @@
       var work2 = [["Gifts and vouchers", gifts >= GIFT ? "At or over " + M(GIFT) + ": all taxed" : "Under " + M(GIFT) + ": tax-free", gT],
         ["Cash gifts", "Always taxed", cash], ["Employer loans", ordBal > LOAN ? "Interest saved over the benchmark" : "At or under " + M(LOAN) + ", or a listed disease: no perk", loanT],
         ["Meals", "Above " + M(MEAL) + " a meal", mT], ["Education allowance", old ? "Over the limit for two children" : "New regime: all taxable", eT],
-        ["Hostel allowance", old ? "Over the limit for two children" : "New regime: all taxable", hT], ["Phone bills", "Flat allowance without bills", pT],
-        ["Total taxable perks", "", total]];
+        ["Hostel allowance", old ? "Over the limit for two children" : "New regime: all taxable", hT], ["Phone bills", "Flat allowance without bills", pT]].concat(others.map(function (o) { return [EN(o[0]), EN("The taxable value you typed"), o[1]]; }), [
+        ["Total taxable perks", "", total]]);
       if (t0 !== null) work2.push(["Your tax without the perks", rg === "old" ? "Old regime" : "New regime", t0], ["Your tax with them", "", t1]);
       work2.push(["Extra tax", byRate ? "Total × your rate" : "The difference", extra]);
 
@@ -109,10 +147,10 @@
         notes: notes,
         hint: "Information, not advice. Check each figure with your payroll team.",
         n: { total: total, extra: extra, gifts: gT, cash: cash, loan: loanT, loanHedge: loanHedge, loanNeedsBench: loanNeedsBench, meals: mT, mealHedge: mealHedge,
-          edu: eT, eduFree: eFree, hostel: hT, hostelFree: hFree, phone: pT, loanBal: ordBal, hedge: hedge.length > 0, taxWith: t1 || 0, taxWithout: t0 || 0 },
+          edu: eT, eduFree: eFree, hostel: hT, hostelFree: hFree, phone: pT, others: oT, loanBal: ordBal, hedge: hedge.length > 0, taxWith: t1 || 0, taxWithout: t0 || 0 },
         share: total ? "My employer perks add " + M(total) + " to my taxable income." : "My employer perks are within the tax-free limits.",
         text: "Taxable perks " + M(total) + "; extra tax " + M(extra) + ".",
-        csv: [["Item", "Limit", "Yours", "Tax-free", "Taxable perk"]].concat(rows.map(function (r) { return [r[0], T.strip(r[1]), T.strip(r[2]), T.strip(r[3]), r[4]]; }),
+        csv: [["Item", "Limit", "Yours", "Tax-free", "Taxable perk"]].concat(rows.map(function (r) { return [T.strip(r[0]), T.strip(r[1]), T.strip(r[2]), T.strip(r[3]), r[4]]; }),
           [["Total", "", "", "", total], ["Extra tax", "", "", "", extra]])
       };
     }

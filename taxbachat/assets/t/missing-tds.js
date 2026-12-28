@@ -14,10 +14,27 @@
     return +p[2] + " " + M[+p[1] - 1] + " " + p[0];
   }
 
+  // ---- round 96: the first question. Every answer but "miss" is another page's job: say why, and link to it.
+  var HELP = {
+    year: ["The TDS is <em>in another year</em>", "The credit usually goes in the return of the year the income is taxed, which may not be the year it was cut.",
+      "tds-credit-year-mismatch-helper", "See which year’s return takes it"],
+    name: ["The credit belongs with <em>whoever owes tax on the income</em>", "You can tell the deductor in writing whose income it is, so the TDS is reported in that person’s name.",
+      "tds-credit-in-other-name-helper", "Split the credit and write the declaration"],
+    alien: ["It may <em>not be your entry</em>", "Someone may have quoted your PAN by mistake. Check what it is before you claim the TDS or ignore the income.",
+      "strange-entry-on-my-pan", "Sort out the entry"],
+    many: ["Match <em>everything first</em>", "Put your TDS certificates next to Form 26AS and the AIS. Then chase only what is really missing.",
+      "tds-reconciliation", "Match all your TDS"]
+  };
+  var WRITE = { emp: "Your employer’s payroll or HR team", bank: "Your branch or the bank’s customer care", client: "The client’s accounts team",
+    tenant: "Your tenant", buyer: "The buyer", other: "Whoever cut the TDS" };
+  // ---- end round 96
+
   var cfg = {
     calc: function (v) {
-      var amt = +v.amt > 0 ? +v.amt : 0, shown = +v.shown > 0 ? +v.shown : 0;
-      if (!amt) return { empty: true, emptySub: "Enter the TDS they cut." };
+      var amt = +v.amt > 0 ? +v.amt : 0, shown = +v.shown > 0 ? +v.shown : 0, H = HELP[v.sym];
+      if (H) return { n: { cause: v.sym }, verdict: H[0], sub: H[1], share: H[0].replace(/<[^>]+>/g, "") + ".",
+        next: '<p class="nx"><b>Next:</b> <a href="' + TB.base + H[2] + '/">' + H[3] + "</a></p>" };
+      if (!amt) return { empty: true, emptySub: v.sym === "miss" ? "Enter the TDS they cut." : "Choose what you see in Form 26AS or the AIS." };
       var gap = Math.max(0, amt - shown), who = v.who || "other";
       var n = { gap: gap, cause: "" };
       if (!gap) {
@@ -61,6 +78,11 @@
       o.sub = "Most likely: " + { pan: "your PAN was missing or wrong", early: "their statement for the quarter is not filed yet", part: "part of it was reported or paid", notpaid: "it was not paid or not reported" }[n.cause] + ". Start with letter 1.";
       o.rows = [["TDS cut", R(amt)], ["Shown in Form 26AS / AIS", R(shown)], ["Missing", R(gap)], ["Certificate to ask for", cert],
         ["Letter 2 on", words(d2)], ["Letter 3 on", words(d3)]];
+      // round 96: only when the first question was answered, so an older link shows the rows it always did
+      if (v.sym === "miss") {
+        o.rows.unshift(["Write to", WRITE[who] || WRITE.other]);
+        if (D.due && v.yr === D.due[0] && TB.todayIST() <= D.due[1]) o.rows.splice(1, 0, ["Try to get it fixed before", D.due[2]]);
+      }
       var ul = function (a) { return '<ul class="mt-l">' + a.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"; };
       var box = function (id, title, txt) {
         return "<p><b>" + title + "</b></p><textarea id=\"" + id + "\" class=\"mt-m\" readonly>" + esc(txt) + "</textarea>" +
@@ -76,9 +98,14 @@
         "<p><b>If nothing changes</b>: raise a grievance on the e-filing portal with your proof, and keep claiming the TDS with that proof. Whether credit follows when the deductor never paid the tax is for the department.</p>";
       o.html = h;
       o.notes = ["Check Form 26AS again before each letter: a statement filed late can show up at any time."];
+      if (v.sym === "miss" && D.due && v.yr === D.due[0] && TB.todayIST() <= D.due[1]) o.notes.push("Most returns for " + D.due[0] + " are due by " + D.due[2] + " (" + D.due[3] + " with business income and no audit). Write early, so the deductor can fix its statement before you file.");
       if (!have) o.notes.push("You ticked no proof. Get the certificate or at least a payslip, invoice or bank statement showing the cut before letter 2.");
       o.share = R(gap) + " of TDS missing from Form 26AS";
       return o;
+    },
+    render: function (r, v) {
+      var q = document.getElementById("mt-q");
+      if (q) q.hidden = !(v.sym === "miss" || !v.sym && (+v.amt > 0 || q.contains(document.activeElement)));
     }
   };
   TB.calc["missing-tds-chaser"] = cfg.calc;

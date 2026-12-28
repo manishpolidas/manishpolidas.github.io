@@ -3174,7 +3174,7 @@
     "c_stcg": "10000",
     "c_exempt": "50000"
    },
-   "empty": "Enter the child’s income to see whose return it goes in."
+   "empty": "Choose whose name the money is in to see who pays the tax."
   },
   {
    "slug": "ev-tax-benefit-calculator",
@@ -11169,6 +11169,7 @@
     "buyer tds"
    ],
    "example": {
+    "sym": "miss",
     "who": "client",
     "dname": "ABC Pvt Ltd",
     "amt": 18000,
@@ -11180,7 +11181,7 @@
     "e_slip": "1",
     "e_bank": "1"
    },
-   "empty": "Enter the TDS they cut."
+   "empty": "Choose what you see in Form 26AS or the AIS."
   },
   {
    "slug": "online-fraud-money-back-checker",
@@ -14904,7 +14905,11 @@
     "startup",
     "192(1c)",
     "esop deferral",
-    "esop capital gains"
+    "esop capital gains",
+    "us company shares",
+    "granted",
+    "vested",
+    "schedule fa"
    ],
    "example": {
     "shares": "1000",
@@ -14914,7 +14919,8 @@
     "list": "un",
     "salary": "2000000",
     "sp": "800",
-    "sd": "2027-08-01"
+    "sd": "2027-08-01",
+    "stage": "sold"
    },
    "empty": "Enter your exercise to see the tax."
   },

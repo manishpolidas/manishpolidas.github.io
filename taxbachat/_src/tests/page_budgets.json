@@ -307,7 +307,7 @@
    "why": "Ask TaxBachat: every question and answer once as readable HTML in the page, the rest of the search data (break index, other wordings, links) in ask-index.js, cached; the answers are the page"
   },
   "calculators/": {
-   "raw": 487424,
+   "raw": 488448,
    "gz": 142336,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
@@ -337,7 +337,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/appeal-deadline-and-fee-calculator/": {
-   "raw": 902144,
+   "raw": 903168,
    "gz": 214016,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -387,7 +387,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/business-structure-tax-comparison/": {
-   "raw": 917504,
+   "raw": 918528,
    "gz": 219136,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -437,8 +437,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/crypto-tax-calculator/": {
-   "raw": 900096,
-   "gz": 212992,
+   "raw": 905216,
+   "gz": 215040,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/defective-return-checker/": {
@@ -472,8 +472,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/employer-perks-tax-checker/": {
-   "raw": 885760,
-   "gz": 209920,
+   "raw": 897024,
+   "gz": 211968,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/epf-and-vpf/": {
@@ -622,8 +622,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/late-filing-fee-calculator/": {
-   "raw": 1002496,
-   "gz": 238592,
+   "raw": 1003520,
+   "gz": 239616,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/leave-encashment-calculator/": {
@@ -712,8 +712,8 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/old-vs-new/": {
-   "raw": 834560,
-   "gz": 192512,
+   "raw": 836608,
+   "gz": 193536,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/one-advance-tax-payment-for-presumptive-tax/": {
@@ -777,7 +777,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/ppf-ssy-keep-alive-checker/": {
-   "raw": 889856,
+   "raw": 890880,
    "gz": 210944,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -993,7 +993,7 @@
   },
   "hi/senior-citizen-tax-calculator/": {
    "raw": 908288,
-   "gz": 214016,
+   "gz": 215040,
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/senior-citizens-savings-scheme/": {
@@ -1002,7 +1002,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/share-capital-gains-calculator/": {
-   "raw": 925696,
+   "raw": 926720,
    "gz": 221184,
    "why": "set by --update: say why this page is heavier than its class"
   },
@@ -1157,7 +1157,7 @@
    "why": "every break with an amount (tb-data b, about 65 KB) and the search list (about 53 KB); the plan is worked out in the browser"
   },
   "whats-new/": {
-   "raw": 222208,
+   "raw": 223232,
    "gz": 67584,
    "why": "set by --update: say why this page is heavier than its class"
   }

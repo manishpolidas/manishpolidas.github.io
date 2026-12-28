@@ -943,5 +943,6 @@
   "figure": "₹2.75 lakh",
   "count": 1,
   "reason": "round-92 Ask answers: worked example: unused nil band plus the ₹1.25 lakh"
- }
+ },
+ {"page": "mutual-fund-tax-calculator/", "topic": "long-term gains", "figure": "₹5 lakh", "count": 1, "reason": "the old regime's rebate income limit (section 156), next to a mention of long-term gains"}
 ]

@@ -1,0 +1,22 @@
+{
+ "page": "gig-social-security-checker/",
+ "fn": "gig-social-security-checker",
+ "tol": 0,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true}},
+  {"name": "Page example: can register", "in": {"work": "app", "myage": 28, "tax": "no", "mem": "no", "reg": "no", "st": "oth"}, "expect": {"n.state": "yes", "rows.0.1": "Open to you now", "n.letter": "~I work through your app"}},
+  {"name": "Exactly 16", "in": {"work": "app", "myage": 16, "tax": "no", "mem": "no", "reg": "no", "st": "oth"}, "expect": {"n.state": "yes"}},
+  {"name": "15: too young, and no letter to the app", "in": {"work": "app", "myage": 15, "tax": "no", "mem": "no", "reg": "no", "st": "oth"}, "expect": {"n.state": "young", "n.letter": ""}},
+  {"name": "Pays income tax", "in": {"work": "app", "myage": 28, "tax": "yes", "mem": "no", "reg": "no", "st": "oth"}, "expect": {"n.state": "ask", "sub": "~pay income tax."}},
+  {"name": "PF from another job", "in": {"work": "app", "myage": 28, "tax": "no", "mem": "yes", "reg": "no", "st": "oth"}, "expect": {"n.state": "ask", "sub": "~have PF or ESI."}},
+  {"name": "On a payroll", "in": {"work": "pay", "myage": 28, "tax": "no", "mem": "no", "reg": "no", "st": "oth"}, "expect": {"n.state": "out", "n.letter": "", "rows.length": 0}},
+  {"name": "Payroll comes before age", "in": {"work": "pay", "myage": 15, "tax": "no", "mem": "no", "reg": "no", "st": "oth"}, "expect": {"n.state": "out"}},
+  {"name": "Already registered, and pays tax", "in": {"work": "app", "myage": 28, "tax": "yes", "mem": "no", "reg": "yes", "st": "oth"}, "expect": {"n.state": "done"}},
+  {"name": "Not sure of the work", "in": {"work": "dk", "myage": 28, "tax": "no", "mem": "no", "reg": "no", "st": "oth"}, "expect": {"n.state": "maybe"}},
+  {"name": "Own jobs, no app: can register, no app letter", "in": {"work": "own", "myage": 28, "tax": "no", "mem": "no", "reg": "no", "st": "oth"}, "expect": {"n.state": "yes", "n.letter": ""}},
+  {"name": "80 days of 90 told: 10 short", "in": {"work": "app", "myage": 28, "tax": "no", "mem": "no", "reg": "no", "st": "oth", "days": 80, "need": 90}, "expect": {"n.gap": 10, "rows.4.1": "90: 10 short"}},
+  {"name": "90 of 90: enough", "in": {"work": "app", "myage": 28, "tax": "no", "mem": "no", "reg": "no", "st": "oth", "days": 90, "need": 90}, "expect": {"n.gap": 0, "rows.4.1": "90: you have enough"}},
+  {"name": "Karnataka: the state board is in the rows and the letter", "in": {"work": "app", "myage": 28, "tax": "no", "mem": "no", "reg": "no", "st": "KA"}, "expect": {"rows.3.0": "Karnataka’s own law", "n.letter": "~Karnataka gig workers’ board"}},
+  {"name": "367 days", "in": {"work": "app", "myage": 28, "tax": "no", "mem": "no", "reg": "no", "st": "oth", "days": 367}, "expect": {"empty": true}}
+ ]
+}

@@ -61,6 +61,7 @@ def tools(ui):
         out_title="Pass or pay each time",
         next=[("train-ticket-refund-calculator", "Going by train and cancelled? Your refund", "en"),  # round-111
               ("vehicle-total-cost-of-ownership", "What your car costs you in all", "en"),
+              ("vehicle-scrappage-benefit-checker", "Old vehicle? Scrap it or sell it", "en"),  # round-115
               ("ev-vs-petrol-cost-calculator", "Electric or petrol: which costs less?", "en"),
               ("restaurant-bill-gst-checker", "Eating on the way? Check the restaurant bill", "en"),
               ("household-budget-planner", "Plan your monthly spending", "en")],

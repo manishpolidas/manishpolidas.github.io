@@ -67,6 +67,7 @@ def tools(ui):
         next=[("health-insurance-80d-calculator", "Income tax deduction for the health premium"),
               ("life-premium-80c-cap-checker", "How much of the life premium counts for tax", "en"),
               ("bank-mis-selling-refund", "Did a bank force this policy on you?", "en"),
+              ("motor-insurance-renewal-check", "Car insurance due? Claim, or keep the bonus", "en"),  # round-115
               ("health-insurance-cover-calculator", "Is your health cover enough?"),
               ("gst-calculator", "Work out GST on any amount")],
         assume="Your answers are taken as true. The page uses the dates you give, and the start of cover as the day the insurance was supplied.",

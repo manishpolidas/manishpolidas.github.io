@@ -1,0 +1,23 @@
+{
+ "page": "labour-code-salary-impact/",
+ "fn": "labour-code-salary-impact",
+ "tol": 2,
+ "cases": [
+  {"name": "Nothing entered", "in": {}, "expect": {"empty": true}},
+  {"name": "CTC only", "in": {"ctc": 1200000}, "expect": {"empty": true, "emptySub": "~basic pay"}},
+  {"name": "Monthly basic typed above the CTC", "in": {"ctc": 600000, "basic": 600000}, "expect": {"empty": true, "emptySub": "~less than the CTC"}},
+  {"name": "Page example: wages = 12,00,000 / 2.0481 = 5,85,909; gross now 12,00,000 - 43,200 - 17,316 = 11,39,484, after 12,00,000 - 70,309 - 28,182 = 11,01,509; no tax; in hand 91,357 and 85,933", "in": {"ctc": 1200000, "basic": 360000, "pf": "full"}, "expect": {"n.wages": 585909, "n.short": 225909, "n.now": 91357, "n.after": 85933, "n.drop": 5424, "n.pfUp": 54218, "n.gratUp": 10866, "verdict": "~fall by about ₹5,42"}},
+  {"name": "Basic exactly half: gratuity outside, 6,00,000 of 12,00,000", "in": {"ctc": 1200000, "basic": 600000, "pf": "full", "gratIn": false}, "expect": {"n.short": 0, "verdict": "~passes the 50% test", "rows.0.1": "50%"}},
+  {"name": "Rs 1,000 below half: 5,99,000, wages 6,00,000", "in": {"ctc": 1200000, "basic": 599000, "pf": "full", "gratIn": false}, "expect": {"n.short": 1000, "n.wages": 600000, "n.pfUp": 240}},
+  {"name": "Basic 60%: passes", "in": {"ctc": 1200000, "basic": 720000, "pf": "full"}, "expect": {"n.short": 0, "n.drop": 0}},
+  {"name": "Ceiling, basic 30,000 a month: PF 36,000 a year both times; only gratuity moves, 10,866 / 12 = 905.5", "in": {"ctc": 1200000, "basic": 360000, "pf": "cap"}, "expect": {"n.wages": 585909, "n.pfUp": 0, "n.gratUp": 10866, "n.drop": 906, "notes.0": "~does not go up"}},
+  {"name": "Ceiling, basic 20,000 a month: PF rises from 28,800 to 36,000 a share. wages 5,85,909; gratuity 11,544 to 28,182", "in": {"ctc": 1200000, "basic": 240000, "pf": "cap"}, "expect": {"n.pfUp": 14400, "n.gratUp": 16638, "n.drop": 2587}},
+  {"name": "No PF: only gratuity moves", "in": {"ctc": 1200000, "basic": 360000, "pf": "none"}, "expect": {"n.pfUp": 0, "n.drop": 906, "n.now": 98557}},
+  {"name": "Employer PF on top: wages = 12,00,000 / (2 + 0.0481 - 0.12) = 6,22,375; PF 74,685 each, was 43,200; gratuity 29,936, was 17,316; in hand falls (31,485 + 12,620) / 12", "in": {"ctc": 1200000, "basic": 360000, "pf": "full", "pfIn": false}, "expect": {"n.wages": 622375, "n.pfUp": 62970, "n.gratUp": 12620, "n.drop": 3675}},
+  {"name": "Gratuity outside: wages 6,00,000, PF 72,000 each; in hand falls 2 x 28,800 / 12 = 4,800", "in": {"ctc": 1200000, "basic": 360000, "pf": "full", "gratIn": false}, "expect": {"n.wages": 600000, "n.drop": 4800}},
+  {"name": "Special allowance 3,00,000: strict wages 6,60,000; PF 79,200 x 2, gratuity 31,746; (12,00,000 - 1,58,400 - 31,746) / 12 = 84,155", "in": {"ctc": 1200000, "basic": 360000, "pf": "full", "other": 300000}, "expect": {"n.wages": 585909, "n.wages2": 660000, "n.after2": 84155}},
+  {"name": "Special allowance too large for the CTC", "in": {"ctc": 1200000, "basic": 360000, "pf": "full", "other": 900000}, "expect": {"empty": true, "emptySub": "~lower special allowance"}},
+  {"name": "Professional tax 2,400: both figures 200 lower, same fall", "in": {"ctc": 1200000, "basic": 360000, "pf": "full", "ptx": 2400}, "expect": {"n.now": 91157, "n.drop": 5424}},
+  {"name": "Taxed pay: CTC 24,00,000, basic 7,20,000. Wages 11,71,818. Gross 22,78,968 then 22,03,018, both in the 25% slab, so tax falls 26% x 75,950 = 19,747. Own PF up 54,218. (54,218 + 75,950 - 19,747) / 12 = 9,202", "in": {"ctc": 2400000, "basic": 720000, "pf": "full"}, "expect": {"n.wages": 1171818, "n.drop": 9202}}
+ ]
+}

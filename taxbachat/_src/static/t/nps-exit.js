@@ -53,7 +53,7 @@
         else work.push(["Used to buy an annuity", "Same tax year: not received (section 124(9))", ann]);
       }
       if (ev === "ups") notes.push("Money moved from the individual corpus to the pool corpus is not counted as received (section 124(12)).");
-      if (ev === "early") notes.push("The tax rule for an early exit is the same; PFRDA decides how much you may take in cash and how much must buy an annuity.");
+      if (ev === "early") notes.push("The tax rule for an early exit is the same (outside government, leaving after 15 years in NPS counts as a normal exit, not an early one); PFRDA decides how much you may take in cash and how much must buy an annuity.");
       why = taxable ? "Cash above " + Math.round(EXIT * 100) + "% of the " + (ev === "ups" ? "individual corpus" : "total") + " is taxed as your income."
         : "Your cash is within " + Math.round(EXIT * 100) + "% of the " + (ev === "ups" ? "individual corpus" : "total") + ", so none of it is taxed.";
     }

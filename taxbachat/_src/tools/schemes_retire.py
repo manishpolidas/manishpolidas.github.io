@@ -545,14 +545,16 @@ def _nps(ui):
                  "for any employer. It is one of the few deductions the new regime keeps."),
                 ("What return should I assume?", "Nobody knows, and this page can’t tell you. The boxes start at 10% for shares and "
                  "7% for bonds only to show how the sum works. Put in your own figures, try lower ones, and plan on the low end of the range."),
-                ("Can I leave before 60?", "Yes, after a minimum period, but the rules are stricter: most of the "
-                 "money must buy an annuity. This calculator works out exit at 60 or later."),
+                ("Can I leave before 60?", "Yes. If you are not a government subscriber, a normal exit is open after 15 years in "
+                 "NPS or at 60, whichever comes first (PFRDA’s change of December 2025). "
+                 "Leave before that and the rules are stricter: at least 80% of the money must buy an annuity, unless the account is "
+                 "small. This calculator works out exit at 60 or later."),
                 ("Can I keep contributing after 60?", "Yes, you can stay in NPS and keep investing up to 85."),
             ])),
         ],
         sources=[
             ("Ministry of Finance (PIB), 19 December 2025: key amendments in the PFRDA (Exits and Withdrawals under the "
-             "NPS) Regulations, 2015, as copied on TaxGuru", "https://taxguru.in/?p=1012127"),
+             "NPS) Regulations, 2015", GOV + "2206763"),
             ("Finance Bill, 2026 as introduced: no change to the NPS exemption in the Income-tax Act; Schedule XI "
              "changes for provident funds", "https://www.indiabudget.gov.in/doc/finance_bill.pdf"),
             ("PFRDA: Unified Pension Scheme", "https://www.pfrda.org.in/schemes/national-pension-system/unified-pension-scheme"),

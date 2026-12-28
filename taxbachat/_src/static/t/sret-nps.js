@@ -14,7 +14,7 @@
       if (!own && !emp && !bal) return { empty: true, emptySub: (v._given.age ? "Now enter " : "Enter ") + (who === "self" ? "what you put into NPS each month." : "what you put into NPS each month, or your employer’s share.") };
       if (!v._given.age || v.age < 18 || v.age > 84) return { empty: true, emptySub: "Enter your age: NPS is for people from 18." };
       var ex = v._given.exit ? v.exit : 60;
-      if (ex < 60) return { empty: true, emptySub: "This works out NPS at 60 or later. Leaving before 60 has stricter rules, with most of the money going into an annuity." };
+      if (ex < 60) return { empty: true, emptySub: "This works out NPS at 60 or later. Outside government you can also leave after 15 years in NPS; before both, most of the money goes into an annuity." };
       if (ex > 85) return { empty: true, emptySub: "NPS lets you stay invested up to 85." };
       if (ex <= v.age) return { empty: true, emptySub: "The age you leave NPS has to be more than your age now." };
       if (v.eq < 0 || v.eq > 100) return { empty: true, emptySub: "The equity share is a percentage from 0 to 100." };

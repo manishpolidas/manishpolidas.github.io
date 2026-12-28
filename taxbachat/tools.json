@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 522,
+ "count": 525,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2294,10 +2294,9 @@
    ],
    "example": {
     "age": "30",
-    "own": "50000",
-    "emp": "100000"
+    "mon": "5000"
    },
-   "empty": "Enter your age and what goes into NPS each year."
+   "empty": "Enter your age and what you put into NPS each month."
   },
   {
    "slug": "rent-vs-buy-calculator",
@@ -13355,6 +13354,35 @@
    "empty": "Enter the CTC from your offer letter."
   },
   {
+   "slug": "consumer-complaint-route",
+   "name": "Consumer complaint: where do I go?",
+   "group": "money",
+   "blurb": "Seller not fixing it or refunding you? See the next step, which consumer commission, the fee, your last day, and a note to copy.",
+   "url": "https://manishpolidas.github.io/taxbachat/consumer-complaint-route/",
+   "keywords": [
+    "how to file consumer complaint online",
+    "consumer court complaint",
+    "consumer helpline 1915",
+    "e-jagriti",
+    "edaakhil",
+    "consumer commission fee",
+    "consumer court time limit",
+    "refund not given by seller",
+    "defective product complaint",
+    "consumer forum",
+    "grahak shikayat kaise kare",
+    "national consumer helpline"
+   ],
+   "example": {
+    "kind": "goods",
+    "paid": "18000",
+    "d": "2026-10-05",
+    "use": "me",
+    "stage": "told"
+   },
+   "empty": "Enter the price you paid."
+  },
+  {
    "slug": "credit-card-closure-compensation",
    "name": "Credit card not closed: compensation calculator",
    "group": "money",
@@ -13702,6 +13730,36 @@
    "empty": "Enter the date you last did KYC."
   },
   {
+   "slug": "life-certificate-due-checker",
+   "name": "Life certificate: when is it due?",
+   "group": "money",
+   "blurb": "See when a pensioner’s life certificate is due, the easiest way to give it, and what to do if the pension has stopped.",
+   "url": "https://manishpolidas.github.io/taxbachat/life-certificate-due-checker/",
+   "keywords": [
+    "life certificate for pensioners online",
+    "jeevan pramaan",
+    "digital life certificate",
+    "life certificate last date",
+    "life certificate due date",
+    "jeevan praman patra",
+    "eps pension life certificate",
+    "pension stopped life certificate",
+    "life certificate above 80",
+    "life certificate at home",
+    "jeevit praman patra",
+    "life certificate scam"
+   ],
+   "example": {
+    "kind": "cen",
+    "a80": "no",
+    "last": "2025-11-12",
+    "om": "0",
+    "how": "bed",
+    "stop": "no"
+   },
+   "empty": "Enter the date of the last life certificate."
+  },
+  {
    "slug": "loan-rate-reset-checker",
    "name": "Loan rate change: EMI or months?",
    "group": "money",
@@ -13925,6 +13983,37 @@
     "regime": "new"
    },
    "empty": "Enter the dates, the price and the net worth to see the gain."
+  },
+  {
+   "slug": "train-ticket-refund-calculator",
+   "name": "Train ticket refund calculator",
+   "group": "money",
+   "blurb": "Cancelling a train ticket? See the charge, what comes back, and the last time to cancel before you lose more.",
+   "url": "https://manishpolidas.github.io/taxbachat/train-ticket-refund-calculator/",
+   "keywords": [
+    "train ticket cancellation charges",
+    "railway refund rules",
+    "irctc refund calculator",
+    "train ticket refund",
+    "waiting list ticket refund",
+    "rac ticket cancellation",
+    "tatkal ticket refund",
+    "train late refund",
+    "tdr refund",
+    "train cancelled refund",
+    "72 hours cancellation railway",
+    "ticket cancel karne par kitna paisa"
+   ],
+   "example": {
+    "why": "me",
+    "st": "conf",
+    "cls": "a3",
+    "fare": "3000",
+    "pax": "2",
+    "band": "b24",
+    "tk": "e"
+   },
+   "empty": "Enter the total fare on the ticket."
   },
   {
    "slug": "ayushman-70-checker",

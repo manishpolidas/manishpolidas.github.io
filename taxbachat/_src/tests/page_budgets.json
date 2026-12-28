@@ -1,15 +1,15 @@
 {
  "files": {
   "calculators/index.html": {
-   "raw": 449536,
-   "gz": 128000
+   "raw": 453632,
+   "gz": 129024
   },
   "index.html": {
    "raw": 367616,
    "gz": 72704
   },
   "ask/index.html": {
-   "raw": 302080,
+   "raw": 303104,
    "gz": 98304
   },
   "tax-saving-plan/index.html": {
@@ -17,8 +17,8 @@
    "gz": 56320
   },
   "whats-new/index.html": {
-   "raw": 172032,
-   "gz": 50176
+   "raw": 173056,
+   "gz": 51200
   },
   "hi/income-heads-finder/index.html": {
    "raw": 142336,
@@ -45,7 +45,7 @@
    "gz": 25600
   },
   "calculators/planning/index.html": {
-   "raw": 105472,
+   "raw": 107520,
    "gz": 32768
   },
   "assets/i18n/as.js": {
@@ -229,7 +229,7 @@
    "gz": 20480
   },
   "assets/t/ask-index.js": {
-   "raw": 323584,
+   "raw": 324608,
    "gz": 97280
   },
   "assets/t/my-core.js": {
@@ -302,13 +302,13 @@
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 799744,
+   "raw": 802816,
    "gz": 256000,
    "why": "Ask TaxBachat: every question and answer once as readable HTML in the page, the rest of the search data (break index, other wordings, links) in ask-index.js, cached; the answers are the page"
   },
   "calculators/": {
-   "raw": 514048,
-   "gz": 149504,
+   "raw": 518144,
+   "gz": 150528,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
   "chit-fund-tax-guide/": {
@@ -802,7 +802,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/presumptive-tax-calculator/": {
-   "raw": 924672,
+   "raw": 925696,
    "gz": 221184,
    "why": "set by --update: say why this page is heavier than its class"
   },

@@ -32,3 +32,21 @@ E.update({
     "Open if you are 60 or older, a non-resident, or want another year":
         "यदि भवतः वयः 60 अधिकं वा, भवान् अनिवासी, अन्यत् वर्षं वा अपेक्षितम्, तर्हि उद्घाटयतु",
 })
+
+# ---- Round 116: boxes worked out on another calculator (static/t/give-back.js), and the one next action (static/t/itax-income.js)
+E.update({
+    "Work it out from your share sales":
+        "स्वस्य शेयर-विक्रयेभ्यः गणयतु",
+    "Use this in the income tax calculator":
+        "एतत् आयकरगणके उपयुञ्जताम्",
+    "Filled in from the other calculator.":
+        "अन्यस्मात् गणकात् पूरितम्।",
+    "This box already had a figure, so we left it. Add this gain yourself:":
+        "अस्मिन् कोष्ठे पूर्वमेव अङ्कः आसीत्, अतः सः तथैव रक्षितः। एतं लाभं स्वयं योजयतु:",
+})
+from tools.i18n.rx import A, D  # noqa: E402
+
+P += [
+    (r"^File your return by " + D + r" to get " + A + r" back\.$", "$2 प्रतिप्राप्तुं $1 पर्यन्तं विवरणपत्रं पूरयतु।"),
+    (r"^Nothing more to pay\. File your return by " + D + r"\.$", "इतः परं किमपि देयं नास्ति। $1 पर्यन्तं विवरणपत्रं पूरयतु।"),
+]

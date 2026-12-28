@@ -23,3 +23,21 @@ PAGE = dict(
 
 E, W, P = {'About this much TDS a month, if your employer spreads it over 12 months': 'अगर नियोक्ता इसे 12 महीनों में बाँटे, तो हर महीने लगभग इतना TDS',
            'About this much TDS a month, if your employer spreads it over 12 months and you have told them you want the old regime': 'अगर नियोक्ता इसे 12 महीनों में बाँटे, तो हर महीने लगभग इतना TDS (और आपने उन्हें बताया है कि आप पुरानी व्यवस्था चाहते हैं)'}, {}, []
+
+# ---- Round 116: boxes worked out on another calculator (static/t/give-back.js), and the one next action (static/t/itax-income.js)
+E.update({
+    "Work it out from your share sales":
+        "अपनी शेयर बिक्री से निकालें",
+    "Use this in the income tax calculator":
+        "इसे आयकर कैलकुलेटर में इस्तेमाल करें",
+    "Filled in from the other calculator.":
+        "दूसरे कैलकुलेटर से भरा गया।",
+    "This box already had a figure, so we left it. Add this gain yourself:":
+        "इस खाने में पहले से एक आँकड़ा था, इसलिए हमने उसे रहने दिया। यह लाभ ख़ुद जोड़ें:",
+})
+from tools.i18n.rx import A, D  # noqa: E402
+
+P += [
+    (r"^File your return by " + D + r" to get " + A + r" back\.$", "$2 वापस पाने के लिए $1 तक रिटर्न भरें।"),
+    (r"^Nothing more to pay\. File your return by " + D + r"\.$", "अब और कुछ नहीं भरना है। $1 तक रिटर्न भरें।"),
+]

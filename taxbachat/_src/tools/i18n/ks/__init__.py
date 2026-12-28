@@ -125,6 +125,7 @@ P_ORDER.insert(0, "bond-debenture-tax-calculator")
 # ---- END round-64 bond-debenture-tax-calculator
 # ---- the payment steps (itax-advance.js)
 P_ORDER.insert(0, "advance-tax-calculator")
+P_ORDER.insert(0, "income-tax-calculator")  # round 116
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}

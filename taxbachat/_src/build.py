@@ -3938,10 +3938,39 @@ def hub_icon(g):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{HUB_ICONS[g]}</svg>')
 
 
+# ---- BEGIN round 116 J7: the same eight tiles for a busy month. Built hidden; static/hub.js shows the set whose months
+# (data-mo) hold today's month in India and hides HUB_START, which every other month and a visitor without a script gets.
+HUB_SEASONS = [
+    ("1", "January: proofs for your employer", [
+        ("payroll-investment-declaration", "Proofs to give"), ("hra-proof-reconciler", "Rent proofs"),
+        ("rent-receipt-generator", "Rent receipts"), ("health-deduction-proof-checker", "Health insurance proofs"),
+        ("home-loan-certificate-reader", "Home loan certificate"), ("proof-gap-rescue", "Invested less than declared?"),
+        ("tds-rest-of-year-calculator", "TDS left to March"), ("income-tax-calculator", "Income tax")]),
+    ("3", "March: what to pay by the 31st", [
+        ("year-end-31-march-planner", "My 31 March list"), ("march-tax-saver", "Room left in 80C and 80D"),
+        ("paid-by-31-march-checker", "Will my payment count?"), ("advance-tax-calculator", "Advance tax"),
+        ("capital-gain-advance-tax-catchup", "Advance tax on a gain"), ("ppf-ssy-keep-alive-checker", "Keep PPF and SSY alive"),
+        ("tax-free-gain-room", "Tax-free gains"), ("income-tax-calculator", "Income tax")]),
+    ("4", "April: tell your employer your plan", [
+        ("payroll-investment-declaration", "What to declare"), ("old-vs-new", "Old vs new regime"),
+        ("regime-breakeven-finder", "When the old regime wins"), ("hra-calculator", "HRA"),
+        ("home-loan-tax-calculator", "Home loan tax"), ("salary-structure-optimiser", "A better pay structure"),
+        ("in-hand-salary-calculator", "In-hand salary"), ("income-tax-calculator", "Income tax")]),
+    ("6 7", "June and July: file your return", [
+        ("must-i-file-itr-checker", "Must I file?"), ("which-itr-form", "Which ITR form"),
+        ("pre-filing-checklist", "Papers to gather"), ("form-16-reader", "Read your Form 16"),
+        ("ais-matcher", "Match your AIS"), ("itr-filing-guide", "Filing, step by step"),
+        ("refund-estimator", "Refund"), ("income-tax-calculator", "Income tax")]),
+]
+
+
 def hub_start():
-    names = "".join(f'<a href="{C.BASE}{s}/">{E(n)}</a>' for s, n in HUB_START)
-    assert all(s in UI.HUB_SLUGS for s, _ in HUB_START), "HUB_START names an unknown calculator"
-    return f'<section id="tstart"><h2>Start with these</h2><div class="hstart">{names}</div></section>'
+    def tiles(rows):
+        assert all(s in UI.HUB_SLUGS for s, _ in rows), "Start with these: names an unknown calculator"
+        return '<div class="hstart">' + "".join(f'<a href="{C.BASE}{s}/">{E(n)}</a>' for s, n in rows) + "</div>"
+    sets = "".join(f'<div data-mo="{mo}" hidden><p class="small">{E(line)}</p>{tiles(rows)}</div>' for mo, line, rows in HUB_SEASONS)
+    return f'<section id="tstart"><h2>Start with these</h2><div data-mo="">{tiles(HUB_START)}</div>{sets}</section>'
+# ---- END round 116 J7
 
 
 def hub_cat(g, es, fresh):

@@ -28,3 +28,8 @@ E.update({
     "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
         "بدلوُن تنخواہ، بنیٲدی تنخواہ، PF، کرایہٕ یا پرون نظام۔ یِمو منٛزٕ کینٛہہ لاگوٗ آسہِ تیٚلہِ کھولِو",
 })
+
+# ---- Round 116: the month's figures, taken to the payslip checker
+E.update({
+    "Compare with my payslip": "مؠنہِ تنخواہ پرچی (payslip) سٟتۍ مِلٲوِو",
+})

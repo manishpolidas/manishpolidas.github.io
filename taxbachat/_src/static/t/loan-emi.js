@@ -99,6 +99,25 @@
   }
   // ---- END round-96 emi-calculator
 
+  // ---- BEGIN round 116 J25: after the EMI, three choices that carry this loan (behind "#?", see static/site.js)
+  function choices(v, P, n, s0) {
+    var k = v.loan, R = Math.round, emi = R(s0.emi), yrs = +(n / 12).toFixed(4), int = 0, prin = 0, ten = { rate: v.rate, ten: n, unit: "m" };
+    s0.rows.slice(0, 12).forEach(function (x) { int += x.interest; prin += x.principal; });
+    var go = function (slug, text, q) {
+      return '<a href="' + TB.base + slug + "/#?" + Object.keys(q).map(function (i) { return i + "=" + encodeURIComponent(q[i]); }).join("&amp;") + '">' + text + "</a>";
+    };
+    var debt = function (kind) { return go("debt-payoff-planner", "Pay it off early", { kind_1: kind, bal_1: P, rate_1: v.rate, emi_1: emi }); };
+    var fits = go("household-budget-planner", "Can I afford it?", { b_emi: emi }), a;
+    if (k === "car") a = [go("vehicle-loan-eligibility-calculator", "Can I afford it?", ten), go("vehicle-loan-prepayment-calculator", "Pay it off early", { out: P, left: n, rate: v.rate }),
+      go("car-loan-tax-calculator", "Any tax benefit?", { rate: v.rate, ten: yrs })];
+    else if (k === "pers") a = [fits, debt("pl"), go("personal-loan-true-cost-calculator", "No tax benefit: see its true cost", { kind: "loan", amt: P, quo: v.rate, emi: emi, mon: n })];
+    else if (k === "edu") a = [fits, debt("edu"), go("education-loan-80e-calculator", "Tax benefit", { loan: P, rate: v.rate, years: yrs })];
+    else a = [go("home-loan-eligibility-calculator", "Can I afford it?", ten), go("home-loan-prepayment-calculator", "Pay it off early", { out: P, rate: v.rate, left: yrs }),
+      go("home-loan-tax-calculator", k === "home" ? "Tax benefit" : "Tax benefit on a home loan", { home: R(int), prin: R(prin) })];
+    return '<p class="nx"><b>What next:</b> ' + a.join(" · ") + "</p>";
+  }
+  // ---- END round 116 J25
+
   TB.tool({
     calc: function (v) {
       if (v._given.rbal || v._given.remi || v._given.rleft || v._given.rnew) return running(v); // round-87
@@ -166,6 +185,7 @@
           emiEnd: Math.round(lastFull) },
         share: "My EMI on a " + lk(P) + " loan at " + rt(v.rate) + " over " + L.span(n) + ": " + T.money(s.emi) + "."
       };
+      r.next = choices(v, P, n, s0);   // round 116 J25
       var fl = flat(v, n);   // round-96
       if (fl) { r.html = fl.html + r.html; r.n.flatEmi = fl.emi; r.n.flatReal = fl.real; }
       r.sub = i ? "You repay " + lk(P + s.interest) + " in all, and " + lk(s.interest) + " of it is interest." :

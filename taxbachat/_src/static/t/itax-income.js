@@ -9,7 +9,22 @@
   };
   var SP = ["stcg111a", "ltcg112a", "ltcg112", "ltcg112idx", "vda", "lottery"];
 
-  TB.tool({
+  // ---- BEGIN round 116 J6: one next action, only once some tax paid is typed (0 counts). TB.itax.nextStep decides.
+  function nextHtml(s, biz) {
+    var by = TB.itax.words(s.by), pay = "<b>Pay <em>" + money(s.amt) + "</em> by " + by + "</b>";
+    var adv = '<br><a href="../advance-tax-calculator/">Work out your advance tax</a>', p = "";
+    if (s.k === "refund") p = "<b>File your return by " + by + " to get " + money(s.amt) + " back.</b>";
+    else if (s.k === "done") p = "<b>Nothing more to pay. File your return by " + by + ".</b>";
+    else if (s.k === "senior") p = "<span>Residents aged 60 or more with no business or professional income don’t pay advance tax. Pay the " + money(s.amt) + " as self-assessment tax before you file, by " + by + ", and no interest runs.</span>";
+    else if (s.k === "adv") p = pay + adv;
+    else if (s.k === "late") p = pay + "<br><span>The last instalment was due on 15 March, but tax paid by 31 March still counts as advance tax, which keeps interest under 234B away.</span>";
+    else p = pay + "<br><span>Pay it as self-assessment tax before you file</span>";
+    return "<p>" + p + "</p>" + (s.k === "adv" && biz && s.by.slice(5) !== "03-15" ?
+      '<p class="small">Presumptive means 44AD or 44ADA (now section 58): all of it is paid in one go by 15 March</p>' : "");
+  }
+  // ---- END round 116 J6
+
+  var ctx = TB.tool({
     followYear: true,
     calc: function (v) {
       var g = function (k) { return Math.max(0, +v[k] || 0); };
@@ -206,8 +221,10 @@
       // ---- END round-90
       var csv = [["", "New regime", "Old regime"]].concat(trows.map(function (x) { return [T.strip(x[0]), x[1], x[2]]; }), [foot]);
       if (nx) { verdict = "<span>" + verdict + "</span>" + X.mark; sub = X.note + " <span>" + sub + "</span>"; csv.unshift(["Tax year " + X.label, "", ""]); }
+      var gv = v._given || {}, step = paid || gv.tds || gv.tcs || gv.adv ? TB.itax.nextStep({ year: year, total: W.total, tds: g("tds"), tcs: g("tcs"), adv: g("adv"),
+        res: res, age: age, biz: biz > 0 }) : null;   // round 116 J6
       return {
-        verdict: verdict, sub: sub, hint: hint,
+        verdict: verdict, sub: sub, hint: hint, step: step, next: step ? nextHtml(step, biz > 0) : "",
         cmp: [box(N, "new"), box(O, "old")],
         rows: tdsMonth ? [["About this much TDS a month, if your employer spreads it over 12 months" +
           (best === "old" ? " and you have told them you want the old regime" : ""), tdsMonth]] : null,
@@ -221,4 +238,6 @@
       };
     }
   });
+  // round 116 J3: "Work it out" on the HRA and share gains boxes, and the result that comes back
+  if (ctx && TB.giveBack) TB.giveBack.home(ctx, ["hra-calculator", "share-capital-gains-calculator"]);
 })();

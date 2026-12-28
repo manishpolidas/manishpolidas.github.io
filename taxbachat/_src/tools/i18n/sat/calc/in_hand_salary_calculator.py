@@ -35,3 +35,8 @@ E.update({
     "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
         "ᱵᱚᱫᱚᱞᱚᱜ ᱫᱚᱨᱢᱟᱦᱟ, ᱢᱩᱞ ᱫᱚᱨᱢᱟᱦᱟ, PF, ᱵᱷᱟᱲᱟ ᱥᱮ ᱢᱟᱨᱮ ᱨᱤᱡᱤᱢ᱾ ᱱᱚᱣᱟ ᱠᱷᱚᱱ ᱡᱟᱦᱟᱱ ᱞᱟᱜᱟᱜ ᱠᱷᱟᱱ ᱡᱷᱤᱡ ᱢᱮ",
 })
+
+# ---- Round 116: the month's figures, taken to the payslip checker
+E.update({
+    "Compare with my payslip": "ᱤᱧᱟᱜ ᱯᱮᱥᱞᱤᱯ ᱥᱟᱶ ᱢᱤᱞᱟᱣ ᱢᱮ",
+})

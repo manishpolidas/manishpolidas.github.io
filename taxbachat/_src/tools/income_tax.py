@@ -92,6 +92,8 @@ def _itax(ui):
                  fld("stcg111a", "Short-term gains on listed shares and equity funds", "Held 12 months or less: 20%")
                  + fld("ltcg112a", "Long-term gains on listed shares and equity funds", "Held longer: ₹1.25 lakh a year "
                        "is tax-free, then 12.5%")
+                 # round 116 J3: static/t/give-back.js brings the gains back into the boxes (as it does for HRA, whose hint has the link)
+                 + '<p class="small">' + ui.tool("share-capital-gains-calculator", "Work it out from your share sales") + "</p>"
                  + fld("ltcg112", "Other long-term gains", "Property, gold, unlisted shares: 12.5% without indexation")
                  + fld("ltcg112idx", "Long-term gains with indexation", "Land or buildings bought before 23 July 2024, "
                        "if 20% on the indexed gain is less (residents only)")
@@ -172,7 +174,7 @@ def _itax(ui):
         lede="Add your salary and any other income, and see your tax for the year in the new and old regimes side by "
              "side: which one costs less, why, and what you still owe after TDS. Covers 2023-24 to 2026-27.",
         form=form,
-        scripts=["t/itax-lib.js"],
+        scripts=["t/itax-lib.js", "t/give-back.js"],
         script="t/itax-income.js",
         example={"salary": "1800000", "hraex": "120000", "pt": "2500", "home": "200000", "fd": "40000",
                  "c80": "150000", "d80": "25000", "tds": "140000"},

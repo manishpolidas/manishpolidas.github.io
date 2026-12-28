@@ -28,3 +28,8 @@ E.update({
     "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
         "सोलायनाय दरमाहा, गुदि दरमाहा, PF, भारा एबा गोजाम बेबस्था। बेफोरनि जायखि जाया गोनांब्ला खुलि",
 })
+
+# ---- Round 116: the month's figures, taken to the payslip checker
+E.update({
+    "Compare with my payslip": "आंनि दरमाहा सिलिप (payslip) जों रुजु खालाम",
+})

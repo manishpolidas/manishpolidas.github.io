@@ -1,0 +1,10 @@
+{
+ "page": "calculators/",
+ "today": "2026-12-29",
+ "cases": [
+  {
+   "name": "Round 116 J7: 2026-12-29 shows the usual eight tiles",
+   "eval": "(function(){var s=[].filter.call(document.querySelectorAll('#tstart [data-mo]'),function(x){return !x.hidden}),m=s.map(function(x){return x.getAttribute('data-mo')}).join('|'),n=s[0]?s[0].querySelectorAll('a').length:0;return m===''&&n===8||m+' / '+n})()"
+  }
+ ]
+}

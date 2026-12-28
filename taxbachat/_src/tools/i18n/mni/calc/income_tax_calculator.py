@@ -32,3 +32,21 @@ E.update({
     "Open if you are 60 or older, a non-resident, or want another year":
         "ꯅꯍꯥꯛ ꯆꯍꯤ 60 ꯅꯠꯇ꯭ꯔꯒ ꯍꯦꯟꯅ ꯑꯣꯏꯔꯕꯗꯤ, ꯅꯣꯟ-ꯔꯦꯁꯤꯗꯦꯟꯠ ꯑꯣꯏꯔꯕꯗꯤ, ꯅꯠꯇ꯭ꯔꯒ ꯑꯇꯣꯞꯄ ꯆꯍꯤ ꯃꯊꯧ ꯇꯥꯔꯕꯗꯤ ꯍꯥꯡꯗꯣꯛꯎ",
 })
+
+# ---- Round 116: boxes worked out on another calculator (static/t/give-back.js), and the one next action (static/t/itax-income.js)
+E.update({
+    "Work it out from your share sales":
+        "ꯅꯍꯥꯛꯀꯤ ꯁꯦꯌꯔ ꯌꯣꯟꯕꯗꯒꯤ ꯍꯤꯁꯥꯕ ꯇꯧꯕꯤꯌꯨ",
+    "Use this in the income tax calculator":
+        "ꯃꯁꯤ ꯏꯟꯀꯝ ꯇꯦꯛꯁ ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔꯗ ꯁꯤꯖꯤꯟꯅꯕꯤꯌꯨ",
+    "Filled in from the other calculator.":
+        "ꯑꯇꯣꯞꯄ ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔꯗꯒꯤ ꯍꯥꯞꯆꯤꯟꯈ꯭ꯔꯦ꯫",
+    "This box already had a figure, so we left it. Add this gain yourself:":
+        "ꯕꯣꯛꯁ ꯑꯁꯤꯗ ꯍꯥꯟꯅꯗꯒꯤ ꯃꯁꯤꯡ ꯑꯃ ꯂꯩꯔꯝꯃꯤ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯑꯩꯈꯣꯌꯅ ꯃꯗꯨ ꯊꯝꯈ꯭ꯔꯦ꯫ ꯒꯦꯟ ꯑꯁꯤ ꯅꯍꯥꯛꯅ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ:",
+})
+from tools.i18n.rx import A, D  # noqa: E402
+
+P += [
+    (r"^File your return by " + D + r" to get " + A + r" back\.$", "$2 ꯍꯟꯅ ꯐꯪꯅꯕ $1 ꯐꯥꯎꯕ ꯔꯤꯇꯔꯟ ꯐꯥꯏꯜ ꯇꯧꯕꯤꯌꯨ꯫"),
+    (r"^Nothing more to pay\. File your return by " + D + r"\.$", "ꯍꯧꯖꯤꯛ ꯄꯤꯅꯕ ꯂꯦꯝꯍꯧꯗꯦ꯫ $1 ꯐꯥꯎꯕ ꯔꯤꯇꯔꯟ ꯐꯥꯏꯜ ꯇꯧꯕꯤꯌꯨ꯫"),
+]

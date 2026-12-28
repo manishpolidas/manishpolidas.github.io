@@ -28,3 +28,8 @@ E.update({
     "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
         "परिवर्तनशील वेतन, मूल वेतन, PF, किराया या पुरानी व्यवस्था। इनमें से कुछ भी लागू हो तो खोलें",
 })
+
+# ---- Round 116: the month's figures, taken to the payslip checker
+E.update({
+    "Compare with my payslip": "मेरी वेतन पर्ची (payslip) से मिलाएँ",
+})

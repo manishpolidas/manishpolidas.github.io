@@ -332,20 +332,42 @@ def tools(ui):
     def row(i, label, small=""):
         return fld(f"{i}_r", label, small, "0")
 
+    # round-107 H10: the demand or refund first, then a tick for each line that looks different; only ticked lines, and lines that
+    # already hold a figure, show their boxes (static/t/notice-checker.js). Every old box keeps its name, default and words. New words
+    # are in English on every language page.
+    def en(text):
+        return f'<span lang="en-IN">{text}</span>'
+
+    def line(head, inner):
+        return f'<div class="nc-line" data-line="{head}" hidden>{inner}</div>'
+
     form2 = (
-        ui.fs("From your return", fld("gi_r", "Gross total income", "", "0") + fld("ded_r", "Deductions (Chapter VI-A)", "80C, 80D and the rest (now sections 123 to 154)", "0")
-               + fld("ti_r", "Total income", "", "0") + fld("tax_r", "Tax with surcharge and cess", "", "0")
-               + fld("int_r", "Interest 234A, 234B and 234C", "Total. Now sections 423, 424 and 425", "0") + fld("fee_r", "Late fee 234F", "Now section 428", "0")
-               + fld("paid_r", "Taxes paid", "TDS, TCS, advance tax and self-assessment tax", "0"))
-        + ui.fs("From the intimation", fld("gi_i", "Gross total income", "", "0") + fld("ded_i", "Deductions", "", "0")
-                 + fld("ti_i", "Total income", "", "0") + fld("tax_i", "Tax with surcharge and cess", "", "0")
-                 + fld("int_i", "Interest 234A, 234B and 234C", "Total", "0") + fld("fee_i", "Late fee 234F", "", "0")
-                 + fld("paid_i", "Taxes paid credited", "TDS, TCS, advance tax and self-assessment tax", "0")
-                 + seg("res", "The intimation shows", [("demand", "A demand"), ("refund", "A refund"), ("nil", "Nothing")], pick=0)
-                 + fld("amt", "Amount of the demand or refund", "As printed, without any interest on refund", "0")
-                 + fld("i244", "Interest on refund (244A)", "Leave at 0 if none", "0"))
-        + ui.fs("What else you know", seg("rg", "Regime in the intimation", [("same", "Same as my return"), ("diff", "Different"), ("na", "Not sure")], pick=0)
-                 + seg("late", "Was the return filed late?", [("n", "No"), ("y", "Yes"), ("na", "Not sure")], pick=2)))
+        ui.fs(en("What the intimation asks for"),
+              seg("res", "The intimation shows", [("demand", "A demand"), ("refund", "A refund"), ("nil", "Nothing")], pick=0)
+              + fld("amt", "Amount of the demand or refund", "As printed, without any interest on refund", "0")
+              + line("i244", fld("i244", "Interest on refund (244A)", "Leave at 0 if none", "0")))
+        + ui.fs(en("Which lines look different?"),
+                ui.chk("pk_paid", "Taxes paid", "TDS, TCS, advance tax and self-assessment tax")
+                + ui.chk("pk_int", en("Interest or late fee"))
+                + ui.chk("pk_ded", "Deductions")
+                + ui.chk("pk_inc", en("Income"))
+                + ui.chk("pk_tax", "Tax with surcharge and cess"),
+                en("Compare the intimation with your return, line by line. Tick the ones that differ, and boxes for them open below."))
+        + '<div class="nc-side" hidden>'
+        + ui.fs("From your return", line("inc", fld("gi_r", "Gross total income", "", "0"))
+                + line("ded", fld("ded_r", "Deductions (Chapter VI-A)", "80C, 80D and the rest (now sections 123 to 154)", "0"))
+                + line("inc", fld("ti_r", "Total income", "", "0")) + line("tax", fld("tax_r", "Tax with surcharge and cess", "", "0"))
+                + line("int", fld("int_r", "Interest 234A, 234B and 234C", "Total. Now sections 423, 424 and 425", "0")
+                       + fld("fee_r", "Late fee 234F", "Now section 428", "0"))
+                + line("paid", fld("paid_r", "Taxes paid", "TDS, TCS, advance tax and self-assessment tax", "0")))
+        + ui.fs("From the intimation", line("inc", fld("gi_i", "Gross total income", "", "0")) + line("ded", fld("ded_i", "Deductions", "", "0"))
+                + line("inc", fld("ti_i", "Total income", "", "0")) + line("tax", fld("tax_i", "Tax with surcharge and cess", "", "0"))
+                + line("int", fld("int_i", "Interest 234A, 234B and 234C", "Total", "0") + fld("fee_i", "Late fee 234F", "", "0"))
+                + line("paid", fld("paid_i", "Taxes paid credited", "TDS, TCS, advance tax and self-assessment tax", "0")))
+        + "</div>"
+        + ui.opt("What else you know", seg("rg", "Regime in the intimation", [("same", "Same as my return"), ("diff", "Different"), ("na", "Not sure")], pick=0)
+                 + seg("late", "Was the return filed late?", [("n", "No"), ("y", "Yes"), ("na", "Not sure")], pick=2),
+                 en("Regime, late return")))
 
     checker = dict(
         slug="intimation-143-1-checker", group="filing", order=41,
@@ -353,7 +375,7 @@ def tools(ui):
         blurb="Enter the figures from your return and from the intimation to see each difference, the likely reason and the fix.",
         keywords=["intimation", "143(1)", "refund lower", "demand", "tds not credited", "deduction disallowed", "rectification", "outstanding demand", "cpc"],
         h1="Intimation 143(1) checker",
-        lede="Type the figures from your return and from the intimation (section 270(1) of the 2025 Act, old 143(1)). The checker lists every difference, the usual reason, and the step to take: "
+        lede="Enter the demand or refund on your intimation (section 270(1) of the 2025 Act, old 143(1)), tick the lines that differ from your return and type both figures. The checker gives the usual reason for each difference and the step to take: "
              "rectification, a revised or updated return, a reply to a demand, or a grievance. Nothing leaves your browser.",
         form=form2,
         script="t/notice-checker.js",

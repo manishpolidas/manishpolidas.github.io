@@ -36,23 +36,29 @@ CMP = [("q", "Quarterly (most banks)"), ("m", "Monthly"), ("h", "Half-yearly"), 
 def tools(ui):
     fld, seg, sel, fs = ui.fld, ui.seg, ui.sel, ui.fs
     form = (
+        # round-107 H23: amount, rate and years first, the rest folded. Every box keeps its name, default and words; a fold with a
+        # figure in it opens by itself (openFilled in static/tools.js).
         fs("The deposit",
            seg("mode", "Deposit", [("fd", "Fixed deposit (FD)"), ("rd", "Recurring deposit (RD)")])
            + fld("amt", "Amount, or the monthly instalment for an RD", "₹ you put in once, or each month for an RD", "1,00,000")
            + fld("rate", "Interest rate, % a year", "The rate your bank quotes for this tenure", "", dec=True)
-           + fld("yrs", "Tenure: years", "", "1")
-           + fld("mon", "Tenure: months", "", "0")
-           + fld("days", "Tenure: days (FD only)", "An RD runs in whole months", "0")
-           + ui.date("start", "Date you open it", "Sets the split into tax years. Blank: 1 April of the tax year in the header")
-           + sel("cmp", "Compounding", CMP, "Quarterly is the common bank method for FDs and RDs. Change it if your bank says otherwise", pick="q")
-           + seg("pay", "FD interest", [("cum", "Added to the deposit (cumulative)"), ("out", "Paid out to you (payout)")],
-                 "A payout FD pays simple interest as often as the compounding choice above: monthly, quarterly and so on"))
-        + fs("You and your tax",
-             seg("sen", "Your age on 31 March", [("n", "Under 60"), ("y", "60 to 79"), ("y80", "80 or over")],
-                 "60 or over raises the bank’s TDS limit and, in the old regime, brings the 80TTB deduction")
-             + fld("inc", "Your other taxable income in a year", "Salary after the standard deduction, pension, rent and so on. 0 if none.", "6,00,000")
-             + seg("regime", "Tax regime", [("new", "New"), ("old", "Old")], p="regime")
-             + seg("pan", "PAN given to the bank", [("y", "Yes, a valid PAN"), ("n", "No")], "Without a valid PAN the bank deducts TDS at a higher rate"))
+           + fld("yrs", "Tenure: years", "For a tenure in months or days, open the next section", "1"))
+        + ui.opt("Months, days, opening date or payout",
+                 fld("mon", "Tenure: months", "", "0")
+                 + fld("days", "Tenure: days (FD only)", "An RD runs in whole months", "0")
+                 + ui.date("start", "Date you open it", "Sets the split into tax years. Blank: 1 April of the tax year in the header")
+                 + seg("pay", "FD interest", [("cum", "Added to the deposit (cumulative)"), ("out", "Paid out to you (payout)")],
+                       "A payout FD pays simple interest as often as the compounding choice below: monthly, quarterly and so on")
+                 + sel("cmp", "Compounding", CMP, "Quarterly is the common bank method for FDs and RDs. Change it if your bank says otherwise", pick="q"),
+                 "Also compounding")
+        + ui.opt("Your tax and the bank’s TDS",
+                 fld("inc", "Your other taxable income in a year", "Salary after the standard deduction, pension, rent and so on. 0 if none.", "6,00,000")
+                 + seg("sen", "Your age on 31 March", [("n", "Under 60"), ("y", "60 to 79"), ("y80", "80 or over")],
+                       "60 or over raises the bank’s TDS limit and, in the old regime, brings the 80TTB deduction")
+                 + seg("regime", "Tax regime", [("new", "New"), ("old", "Old")], p="regime")
+                 + seg("pan", "PAN given to the bank", [("y", "Yes, a valid PAN"), ("n", "No")], "Without a valid PAN the bank deducts TDS at a higher rate"),
+                 "Income, age, regime, PAN")
+        + '<p class="small" id="fr-tip" hidden></p>'
     )
     srcs = [
         ("Income-tax Act, 2025 (Gazette): section 393(1), Table serial 5(ii), page 400, TDS on bank and post office interest and its "
@@ -72,11 +78,11 @@ def tools(ui):
         keywords=["fd calculator", "rd calculator", "fixed deposit calculator", "recurring deposit calculator", "fd maturity",
                   "rd maturity", "fd interest tax", "tds on fd", "quarterly compounding", "fd payout", "post tax return", "form 121", "15g", "15h"],
         h1="FD and RD calculator: maturity, TDS and tax",
-        lede="Enter the deposit, the rate and the tenure. You see the maturity value, the interest that falls in each tax year, "
-             "the TDS the bank deducts, the tax on the interest at your slab and the yearly return you keep after tax.",
+        lede="Enter the deposit, the rate and the years to see the maturity value and the interest. Add your income and age to see the "
+             "bank’s TDS, the tax at your slab and the yearly return you keep after tax.",
         form=form,
         script="t/fd-rd.js", scripts=("t/dep-common.js",), data=dict(tds=T),
-        example={"mode": "fd", "amt": "500000", "rate": "7", "yrs": "2", "mon": "0", "days": "0", "start": "2026-10-01", "cmp": "q",
+        example={"mode": "fd", "amt": "500000", "rate": "7", "yrs": "2", "start": "2026-10-01", "cmp": "q",
                  "pay": "cum", "sen": "n", "inc": "1200000", "regime": "new", "pan": "y"},
         empty="Enter the amount, the rate and the tenure to see the maturity and the tax.",
         out_title="Maturity and tax",
@@ -117,7 +123,8 @@ def tools(ui):
             ("Form 121: stopping TDS when your tax is nil", ui.bullets([
                 "If your tax for the whole year, the interest included, will be nil, you can give the bank a declaration under section "
                 "393(6) so it does not deduct TDS. From tax year 2026-27 that declaration is Form 121, which replaces Form 15G (under 60) "
-                "and Form 15H (60 or over).",
+                "and Form 15H (60 or over). Under 60, there is a second test: the interest and similar income it covers must also be within the "
+                "basic exemption limit, even if the rebate makes your tax nil.",
                 "This page marks each tax year in which your total tax works out to nil. Eligibility has more conditions than that: "
                 f"check them in the {ui.tool('form-15g-15h-checker', 'Form 121 checker')}.",
                 "A false declaration is an offence. If tax is due, let TDS be deducted, or pay the rest as advance tax or with your return.",

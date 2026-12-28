@@ -40,13 +40,65 @@ The rates (PPF, Sukanya, SCSS, NSC, KVP, the 5-year post-office deposit and the 
    A grep such as `grep -rnE "\b(7\.1|8\.2|7\.7|7\.5)\b" tools static/t data` (with the old rates) finds strays.
 4. Move the `STALE_TEXT` rows for the quarter (small-savings-rates, ppf-calculator, rbi-floating-rate-bonds-calculator).
 
+## Budget day
+
+One block holds next year's figures: `BUDGET` in `static/tax.js`, between the `budget-day` markers. While it is empty the
+site offers no 2027-28 anywhere. Filled, the income tax calculator, the income tax slab calculator and "What changed for
+me" offer 2027-28, marked "(proposed)" until you set it to enacted. 2026-27 stays the default, and no other calculator changes.
+The translated income tax pages offer it too, with the "proposed" wording and any note in English.
+
+**Before the day** (any time in January): `python3 tests/budget_day.py --build` does a whole trial build with made-up
+figures in a temporary folder. It takes several minutes and changes nothing here. Fix whatever it lists.
+
+**On the day (1 February 2027)**
+
+1. Open the Finance Bill, 2027 and its Memorandum on indiabudget.gov.in. Use only these, not the speech, news or notes.
+   The rates are in the First Schedule and the clause on rates of income-tax; the rebate and the standard deduction are
+   in clauses that amend the 2025 Act. Take the rates for tax year 2027-28: the Bill also prints other years' rates.
+2. Fill every line of `BUDGET`. Rates are fractions (`0.05`), money is in rupees, the last band ends at `Infinity`.
+   - `status: "proposed"`, `date: "2027-02-01"`, `source` (the document's name) and `url` (its own page).
+   - New regime: `slabs`, `std`, `rebateUpto`, `rebateMax`. Old regime: `oldSlabs`, for ages 0, 60 and 80.
+   - `surcharge` (both regimes, and `cap`, the most on gains and dividends) and `cess`.
+   - `special`: capital-gains, crypto and winnings rates that changed. `limits`: deduction limits that changed.
+   - Read a figure and found it unchanged? Write `"same"`. Never leave one blank and never guess: a blank or a
+     mistyped figure stops the build and says which line.
+3. Read the block against the Bill once more, line by line. Better, ask someone else to.
+4. `python3 build.py`. Read any "Warning: BUDGET block" line: the rebate is smaller than the tax it should cancel.
+5. Run the checks:
+
+   ```
+   python3 tests/budget_day.py               # the block is complete and the pages are marked
+   node tests/budget_day.js                  # 2026-27 answers have not moved; 2027-28 is offered
+   node tests/run.js slab; node tests/run.js income_tax; node tests/run.js what_changed
+   python3 tests/page_figures.py; python3 validate.py; python3 tests/links.py; node tests/hindi.js
+   ```
+6. Open the three pages. Pick 2027-28 on the first two. Work one salary by hand from the Bill and compare. If the Bill
+   has its own example, try that. Check that "Proposed, not law" shows, and that a fresh visit still opens on 2026-27.
+7. Update the wording that says the rates are not known: `grep -rnE "2027-28|February( 2027)? Budget" tools static/t`.
+   On 28 December 2026 that was `tools/pay.py`, `static/t/pay-hike.js`, `tools/april_path.py` and `tools/assistant.py`.
+   Then remove the `budget-day` row from `STALE_TEXT`, and publish as usual.
+
+**What the block does not cover.** Limits outside `NEXT_LIMITS` in `taxjs.py` (employer NPS, family pension, professional
+tax) and new kinds of rule, such as a new deduction or a changed test for the rebate. If the Bill changes one, those two
+calculators would be wrong for 2027-28: change `static/t/itax-income.js`, or do not switch 2027-28 on until you have.
+
+**When the Bill changes, or becomes the Act** (usually by the end of March): read the Finance Act in the Gazette, correct any
+figure, set `status: "enacted"`, and set `date` (the assent), `source` and `url`. Rebuild and repeat steps 5 and 6. "Proposed"
+goes from every page by itself.
+
+**To switch it off again**, set `status`, `date`, `source` and `url` back to `""` and every figure to `null`, then rebuild.
+
+Leave `NEXT_YEAR_RATES` in `config.py` False: it is for when every calculator has moved. Until then the strip shown from
+1 April says which three pages have the new rates. Moving the whole site to 2027-28 is the next section.
+
 ## Every year: the new tax year
 
 What exists today (2026-27 is the current year):
 
 - `TAX_YEAR` in `config.py`.
 - New-regime slabs by year: `YEARS` in `static/tax.js` (slabs, standard deduction, rebate). Add the new year's entry
-  only from the Finance Act or an official source, and add cases to the tax tests.
+  only from the Finance Act or an official source, and add cases to the tax tests. If the Budget-day block is enacted,
+  copy its figures from there, then empty `BUDGET` and move its `year` on by one.
 - The header year picker: the `tb-yr` select in `build.py` (its options are written out by hand) and `YRS` in
   `static/site.js`. Both must list the same years, newest first.
 - The season strip: `season_strip()` in `build.py` shows "Tax year 2026-27 has ended" between `SEASON_FROM` and
@@ -95,6 +147,7 @@ What expires when (from `STALE_TEXT` as of this writing; the list in `build.py` 
 |---|---|---|
 | 2026-12-31 | small-savings-rates | config.RATE_QTR, October to December 2026 |
 | 2026-12-31 | rbi-floating-rate-bonds-calculator | tools/schemes_more.py RFRB coupon for 1 July to 31 December 2026 |
+| 2027-01-31 | budget-day | static/tax.js BUDGET block: fill it from the Finance Bill ("Budget day" above) |
 | 2026-12-31 | ppf-calculator | tools/schemes_retire.py PPF next: rate for January to March 2027 due by 31 December 2026 |
 | 2027-03-15 | guides | build.py year_end_note(): 15 March 2027 guides switch to the 2027-28 note |
 | 2027-03-15 | biz-freelancer.js | static/t/biz-freelancer.js: 'Advance tax, all by 15 March 2027' switches to 'was due by 15 March 2027' |

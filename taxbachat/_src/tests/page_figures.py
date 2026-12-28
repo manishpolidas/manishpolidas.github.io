@@ -52,6 +52,8 @@ import break_figures as BF  # noqa: E402
 
 OK_FILE = os.path.join(SRC, "tests", "page_figures_ok.json")
 SKIP_TOP = {"_src", "assets", "embed", "offline", "fonts"}
+# budget-day: next year's figures (tools/_next_year.py), not config.TAX_YEAR's; tests/budget_day.py checks them
+NEXT_BLOCK = re.compile(r'<div lang="en-IN" data-budget>.*?<p data-budget-end>.*?</p></div>', re.S)
 BLOCK = {"p", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "dt", "dd", "div", "section", "summary",
          "details", "label", "legend", "option", "caption", "figcaption", "blockquote", "br", "table", "ul", "ol",
          "button", "small", "article", "aside", "header", "footer", "nav", "fieldset", "select"}
@@ -269,7 +271,7 @@ def pages():
         if "index.html" not in fns or rel.rstrip("/") in breaks or rel == "":
             continue
         with open(os.path.join(dp, "index.html"), encoding="utf-8") as fh:
-            h = fh.read()
+            h = NEXT_BLOCK.sub("", fh.read())
         if '<html lang="en-IN"' not in h:
             continue
         p = Text()
@@ -416,7 +418,7 @@ def year_pages(T):
             bad.append("%s is not built" % rel)
             continue
         with open(f, encoding="utf-8") as fh:
-            h = fh.read()
+            h = NEXT_BLOCK.sub("", fh.read())
         m = re.search(r"<main.*?</main>", h, re.S)
         main = m.group(0) if m else h
         for t in re.findall(r"<table.*?</table>", main, re.S):

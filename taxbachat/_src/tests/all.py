@@ -91,6 +91,11 @@ def main():
         results.append(run(os.path.basename(f), [py, f], env))
         print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
     # --- end page_figures block ---
+    # --- add-only block (budget-day): next year's figures stay off until filled, and are marked when filled (budget_day.js is found by name) ---
+    for f in ["tests/budget_day.py"]:
+        results.append(run(os.path.basename(f), [py, f], env))
+        print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
+    # --- end budget-day block ---
 
     # --- add-only block (seo_perf): fonts, skins out of site.css, i18n first pass, SW shell, no assets/hi.js ---
     for f in ["tests/seo_perf.py"]:

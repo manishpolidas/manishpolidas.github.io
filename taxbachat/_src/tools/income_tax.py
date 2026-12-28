@@ -2,6 +2,7 @@
 tax calculator and the interest calculator for 234A, 234B and 234C. Scripts: static/t/itax-*.js."""
 
 import config as C
+from tools import _next_year as NY  # Budget day: next year's option and table; nothing until the block is filled
 
 VERIFIED = "2026-12-09"
 
@@ -47,7 +48,7 @@ def _itax(ui):
     E, fld, seg, sel, chk = ui.E, ui.fld, ui.seg, ui.sel, ui.chk
     years = [("2026-27", "2026-27"), ("2025-26", "2025-26"), ("2024-25", "2024-25"), ("2023-24", "2023-24")]
     hra = ui.tool("hra-calculator", "HRA calculator")
-    form = (
+    form = NY.with_year(
         # round 90: salary alone gives the answer. The year, age and residence are folded after it (tools.js opens a
         # fold that holds a saved, shared or profile figure); ids and defaults are unchanged.
         ui.fs("Salary",
@@ -195,6 +196,7 @@ def _itax(ui):
                 ("Take off what you’ve paid", "TDS, TCS and advance tax. What’s left is due before you file; if "
                  "you’ve paid more, the rest comes back as a refund."),
             ])),
+        ] + NY.section(ui) + [
             ("A worked example", example),
             ("What each regime allows", f"<p>Section numbers are from the Income-tax Act, 1961, with the new numbers "
              f"in the Income-tax Act, 2025 where they help.</p>{rules}"),

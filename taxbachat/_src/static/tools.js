@@ -393,6 +393,10 @@
           if (cfg.followYear && ys) h.textContent = "Tax year " + ys.value;
           else if (yearUsed && !ys && TB.year) h.textContent = "Tax year " + TB.year();
         }
+        // ---- BEGIN budget-day: a heading already in the page's language must not keep this year over next year's answer
+        var nxY = cfg.followYear && ys && TB.tax && TB.tax.NEXT && TB.tax.NEXT.year;
+        if (h && nxY && (ys.value === nxY || h.textContent.indexOf(nxY) >= 0)) h.textContent = h.textContent.replace(/\d{4}-\d{2}/, ys.value);
+        // ---- END budget-day
         // A tax figure worked on the picked year, under a heading that doesn't name it: say which year.
         var tyl = $("tyl"), showYr = h && !r.empty && (TB.tyc || 0) > tyc && TB.year && !/20\d\d-\d\d/.test(h.textContent);
         if (showYr && !tyl) { tyl = D.createElement("p"); tyl.id = "tyl"; tyl.className = "small"; h.parentNode.insertBefore(tyl, h.nextSibling); }

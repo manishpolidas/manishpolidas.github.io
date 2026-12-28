@@ -22,6 +22,7 @@ The build needs node already (tools/salary_pages.py runs the engine), and fails 
 tax.js does not run. Change tax.js at a Budget, rebuild, and every page that reads these follows.
 """
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -163,3 +164,104 @@ def years():
         _years = d
     return _years
 # --- end page_figures block ---
+
+
+# ---- BEGIN budget-day: next year's figures, from the BUDGET block of static/tax.js (MAINTAINING.md, "Budget day")
+NEXT_NODE = r"""
+const fs = require("fs"), vm = require("vm");
+const ctx = { window: { TB: {} } }; ctx.window.window = ctx.window;
+vm.runInNewContext(fs.readFileSync(process.env.TAX_JS, "utf8"), ctx);
+const T = ctx.window.TB.tax, B = T.BUDGET, Y = T.YEAR;
+const fig = function (k) {
+  const sl = function (r, a) { return T.slabsFor(r, a, true, k).map(function (b) { return [b.from, b.to === Infinity ? null : b.to, b.rate]; }); };
+  return { slabs: sl("new", 30), old: { 0: sl("old", 30), 60: sl("old", 60), 80: sl("old", 80) }, std: T.stdFor(k), rebate: T.rebateFor(k), L: T.limitsFor(k) };
+};
+const last = function (a) { return Array.isArray(a) && a.length ? a[a.length - 1][0] === Infinity : null; };
+console.log(JSON.stringify({ raw: B, keys: Object.keys(T.L), special: T.SPECIAL,
+  open: { slabs: last(B.slabs), old: B.oldSlabs && typeof B.oldSlabs === "object" ? ["0", "60", "80"].map(function (a) { return last(B.oldSlabs[a]); }) : null },
+  next: T.NEXT, now: fig(Y), then: T.NEXT ? fig("next") : null }));
+"""
+# TB.tax.L keys the three pages read for next year. Any other limit needs its page looked at (MAINTAINING.md).
+NEXT_LIMITS = {"stdOld", "c80", "nps1b", "d80", "d80Senior", "home24b", "hpLoss", "ltcgExempt", "tta", "ttb", "rebateOld", "rebateOldMax"}
+_next = 0
+
+
+def next_problems(d):
+    """What is wrong with the BUDGET block, as sentences; [] when it is empty, or filled and usable."""
+    B, out = d["raw"], []
+    facts = [k for k in B if k not in ("year", "status")]
+    filled = [k for k in facts if B[k] not in (None, "")]
+    if B["status"] == "":
+        return [f"{', '.join(filled)} filled, but status is empty: set it to proposed or enacted"] if filled else []
+    if B["status"] not in ("proposed", "enacted"):
+        return [f"status is {B['status']!r}: use proposed or enacted"]
+    a = int(C.TAX_YEAR[:4]) + 1
+    if B["year"] != f"{a}-{(a + 1) % 100:02d}":
+        out.append(f"year {B['year']} is not the year after {C.TAX_YEAR}")
+    out += [f"{k} is empty: every figure is needed (\"same\" if it did not change)" for k in facts if k not in filled]
+    if out:
+        return out
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", str(B["date"])):
+        out.append("date must be YYYY-MM-DD")
+    if not re.match(r"https://([\w-]+\.)*gov\.in/", str(B["url"])):
+        out.append("url must be an https page on a .gov.in site")
+    num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
+    rate = lambda x: num(x) and 0 <= x < 1
+
+    def bands(name, s, open_top):
+        if not (isinstance(s, list) and s and all(isinstance(b, list) and len(b) == 2 and rate(b[1]) for b in s)):
+            out.append(f"{name}: write [[end, rate], ...] with each rate a fraction below 1 (0.05, not 5)")
+        elif not open_top or any(not num(b[0]) for b in s[:-1]) or [b[0] for b in s[:-1]] != sorted({b[0] for b in s[:-1]}):
+            out.append(f"{name}: ends must rise, and the last must be Infinity")
+
+    if B["slabs"] != "same":
+        bands("slabs", B["slabs"], d["open"]["slabs"])
+    if B["oldSlabs"] != "same":
+        if not (isinstance(B["oldSlabs"], dict) and set(B["oldSlabs"]) == {"0", "60", "80"}):
+            out.append('oldSlabs: give all three ages, { 0: ..., 60: ..., 80: ... }, or "same"')
+        else:
+            for age, top in zip(("0", "60", "80"), d["open"]["old"]):
+                bands(f"oldSlabs {age}", B["oldSlabs"][age], top)
+    for k in ("std", "rebateUpto", "rebateMax"):
+        if B[k] != "same" and not (num(B[k]) and B[k] >= 0):
+            out.append(f"{k}: a number of rupees, or \"same\"")
+    if B["cess"] != "same" and not rate(B["cess"]):
+        out.append("cess: a fraction (0.04, not 4), or \"same\"")
+    S = B["surcharge"]
+    if S != "same":
+        ok = isinstance(S, dict) and set(S) == {"new", "old", "cap"} and rate(S["cap"]) and all(
+            isinstance(S[r], list) and all(isinstance(x, list) and len(x) == 2 and num(x[0]) and rate(x[1]) for x in S[r])
+            and [x[0] for x in S[r]] == sorted({x[0] for x in S[r]}) for r in ("new", "old"))
+        if not ok:
+            out.append('surcharge: { "new": [[income over, rate], ...], old: [...], cap: rate }, lines rising, or "same"')
+    sp = {s["key"] for s in d["special"]}
+    if B["special"] != "same" and not (isinstance(B["special"], dict) and set(B["special"]) <= sp and all(map(rate, B["special"].values()))):
+        out.append(f"special: rates (fractions) by key, one of {', '.join(sorted(sp))}, or \"same\"")
+    if B["limits"] != "same" and not (isinstance(B["limits"], dict) and set(B["limits"]) <= NEXT_LIMITS and all(map(num, B["limits"].values()))):
+        out.append(f"limits: rupees by key, one of {', '.join(sorted(NEXT_LIMITS))}, or \"same\"")
+    return out
+
+
+def next_year():
+    """None while the BUDGET block is empty; else {"raw": the block, "next": TB.tax.NEXT, "now", "then": figures of this
+    and next year}. Stops the build when the block is half filled or mistyped. Read once per build."""
+    global _next
+    if _next == 0:
+        node = shutil.which("node")
+        if not node:
+            raise RuntimeError("taxjs: node is required at build time but was not found")
+        r = subprocess.run([node, "-e", NEXT_NODE], env={"PATH": "", "TAX_JS": str(TAX_JS)}, capture_output=True, text=True, timeout=60)
+        if r.returncode != 0:
+            raise RuntimeError("taxjs: node failed reading the BUDGET block of static/tax.js:\n" + r.stderr)
+        d = json.loads(r.stdout)
+        bad = next_problems(d)
+        if bad:
+            raise RuntimeError("static/tax.js BUDGET block:\n  - " + "\n  - ".join(bad))
+        _next = d if d["next"] else None
+        if _next:
+            t = d["then"]
+            tax = sum((min(hi or 1e18, t["rebate"]["upto"]) - lo) * r for lo, hi, r in t["slabs"] if lo < t["rebate"]["upto"])
+            if t["rebate"]["max"] < tax:
+                print(f"Warning: BUDGET block: rebateMax {t['rebate']['max']} is below the slab tax {tax:.0f} at rebateUpto: read both again")
+    return _next
+# ---- END budget-day

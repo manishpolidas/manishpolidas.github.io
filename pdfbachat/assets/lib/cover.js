@@ -36,7 +36,8 @@ export function findNumbers(text, seen = false) {
     if (/[+]\s?$/.test(before) || /^2,(10|5,5|3,3,4|4,6|6,4|5,3,2)$/.test(g)) continue; // a phone number with its country code
     const v = val(at), n = at.length, vid = /v\W?[i1l]\W?d|virtual/i.test(before), stuck = /[A-Za-z]$/.test(before) || /[A-Za-z]/.test(t[at[n - 1] + 1] || "");
     if (vid && n < 16 && !good(v)) { add(at, 16, false); continue; } // a virtual ID that was not read in full
-    if (n === 12) { const shape = /^(4,4,4|12)$/.test(g); if (good(v)) add(at, 12, !stuck && (shape || seen)); else if (shape && !stuck) add(at, 12, false); continue; }
+    if (n === 12) { // A narrow gap between groups is easily lost when a picture is read, and a digit can come loose, so there it is enough that no group runs across a gap in a wrong place.
+      let sum = 0; const ends = g.map((q) => (sum += q)), shape = /^(4,4,4|12)$/.test(g) || (seen && g.length < 5 && (ends.includes(4) || ends.includes(8))); if (good(v)) add(at, 12, !stuck && (shape || seen)); else if (shape && !stuck) add(at, 12, false); continue; }
     if (n === 16 && (/^(4,4,4,4|16)$/.test(g) || seen)) { const own = checks(v) || vid, w = [0, 4].find((k) => good(v.slice(k, k + 12))); if (own || w == null || g.length === 1) add(at, 16, false); else add(at.slice(w, w + 12), 12, false); continue; }
     // A longer row of numbers: look for groups of 4, 4 and 4 that pass the check.
     for (let k = 0, p = 0; k < g.length - 2; p += g[k++]) if (g[k] === 4 && g[k + 1] === 4 && g[k + 2] === 4 && good(v.slice(p, p + 12))) { add(at.slice(p, p + 12), 12, false); p += 8; k += 2; }
@@ -47,6 +48,16 @@ export function findNumbers(text, seen = false) {
 }
 
 /* ---------- Pixels ---------- */
+/** The same picture in grey with shadows, waves and dark surroundings evened out. */
+function even(c) {
+  const { g, w, h } = grey(c), S = sums(g, w, h), r = Math.max(16, Math.round(Math.max(w, h) / 40)), o = el("canvas"); o.width = w; o.height = h; const q = o.getContext("2d"), m = q.createImageData(w, h);
+  for (let y = 0, j = 0; y < h; y++) for (let x = 0; x < w; x++, j += 4) { m.data[j] = m.data[j + 1] = m.data[j + 2] = clamp(((g[y * w + x] + 8) / (S(x, y, r) + 8)) * 215, 0, 255); m.data[j + 3] = 255; } q.putImageData(m, 0, 0); return o;
+}
+/** Average brightness around any pixel, up to r away. */
+function sums(g, w, h) {
+  const S = new Float64Array((w + 1) * (h + 1)); for (let y = 0; y < h; y++) for (let x = 0, s = 0; x < w; x++) S[(y + 1) * (w + 1) + x + 1] = S[y * (w + 1) + x + 1] + (s += g[y * w + x]);
+  return (x, y, r) => { const y0 = Math.max(0, y - r) * (w + 1), y1 = Math.min(h, y + r) * (w + 1), x0 = Math.max(0, x - r), x1 = Math.min(w, x + r); return (S[y1 + x1] - S[y0 + x1] - S[y1 + x0] + S[y0 + x0]) / ((x1 - x0) * ((y1 - y0) / (w + 1))); };
+}
 /** Any canvas turned by a (degrees) and scaled by k, on white. M maps the first onto the second. */
 function turn(c, a, k) {
   const s = Math.abs(Math.sin(a * RAD)), q = Math.abs(Math.cos(a * RAD)), W = Math.max(1, Math.round((c.width * q + c.height * s) * k)), H = Math.max(1, Math.round((c.width * s + c.height * q) * k)), o = el("canvas"), M = new DOMMatrix().translateSelf(W / 2, H / 2).rotateSelf(a).scaleSelf(k).translateSelf(-c.width / 2, -c.height / 2);
@@ -55,23 +66,39 @@ function turn(c, a, k) {
 function grey(c) { const { width: w, height: h } = c, d = c.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, w, h).data, g = new Uint8Array(w * h); for (let i = 0, j = 0; i < g.length; i++, j += 4) g[i] = (d[j] * 77 + d[j + 1] * 150 + d[j + 2] * 29) >> 8; return { g, w, h }; }
 /** How far the lines of writing lean, in degrees (-45 to 45), and whether they run up the page. */
 function lean(c) {
-  const k = Math.min(1, 700 / Math.max(c.width, c.height)), { g, w, h } = grey(turn(c, 0, k).c), hist = new Uint32Array(256), pts = []; let lim = 255, n = 0;
+  const k = Math.min(1, 700 / Math.max(c.width, c.height)), { g, w, h } = grey(turn(c, 0, k).c), hist = new Uint32Array(256); let lim = 255, n = 0;
   const e = (x, y) => Math.min(255, Math.abs(g[y * w + x] - g[y * w + x + 1]) + Math.abs(g[y * w + x] - g[(y + 1) * w + x]));
   for (let y = 4; y < h - 5; y++) for (let x = 4; x < w - 5; x++) hist[e(x, y)]++;
   while (lim > 12 && (n += hist[lim]) < w * h * 0.12) lim--;
-  for (let y = 4; y < h - 5; y++) for (let x = 4; x < w - 5; x++) if (e(x, y) >= lim) pts.push(x, y);
-  const step = 2 * Math.max(1, Math.ceil(pts.length / 60000)), R = Math.ceil(Math.hypot(w, h)), bins = new Float64Array(2 * R + 2);
-  const score = (a, up) => { const s = Math.sin(a * RAD), q = Math.cos(a * RAD); bins.fill(0); for (let i = 0; i < pts.length; i += step) { const v = (up ? pts[i] * q + pts[i + 1] * s : pts[i + 1] * q - pts[i] * s) + R, j = Math.floor(v), f = v - j; bins[j] += 1 - f; bins[j + 1] += f; } let t = 0; for (let i = 3; i < bins.length; i++) t += (bins[i] + bins[i - 1] - bins[i - 2] - bins[i - 3]) ** 2; return t; };
-  let best = { a: 0, up: false, s: score(0, false) * 1.08 }; const at0 = score(0, true); if (at0 > best.s * 1.4) best = { a: 0, up: true, s: at0 };
-  for (const [from, to, by] of [[-45, 45, 1.5], [-1.5, 1.5, 0.25]]) { const c0 = by < 1 ? best.a : 0; for (let a = c0 + from; a <= c0 + to; a += by) for (const up of [false, true]) { const s = score(a, up); if (s > best.s * (up === best.up ? 1 : 1.2)) best = { a, up, s }; } }
+  // Square by square. Writing is ragged across its lines and smooth along them. Woven cloth, tiles and noise look alike both ways inside a square, so taking the difference leaves them out.
+  const Z = Math.max(60, Math.round(Math.max(w, h) / 5)), sq = [], R = Math.ceil(Z * 1.5), bins = new Float64Array(2 * R + 2);
+  for (let y0 = 4; y0 < h - Z / 2; y0 += Z >> 1) for (let x0 = 4; x0 < w - Z / 2; x0 += Z >> 1) { const pts = []; for (let y = y0; y < Math.min(h - 5, y0 + Z); y++) for (let x = x0; x < Math.min(w - 5, x0 + Z); x++) if (e(x, y) >= lim) pts.push(x - x0, y - y0); if (pts.length > Z * 2) sq.push(pts); }
+  const rough = (pts, u, v) => { bins.fill(0); for (let i = 0; i < pts.length; i += 2) { const d = pts[i] * u + pts[i + 1] * v + R, j = Math.floor(d), f = d - j; bins[j] += 1 - f; bins[j + 1] += f; } let t = 0; for (let i = 3; i < bins.length; i++) t += (bins[i] + bins[i - 1] - bins[i - 2] - bins[i - 3]) ** 2; return t; };
+  const diff = (a) => { const s = Math.sin(a * RAD), q = Math.cos(a * RAD); let t = 0; for (const pts of sq) t += (rough(pts, -s, q) - rough(pts, q, s)) / pts.length; return t; }; let best = { a: 0, s: diff(0) * 1.05 };
+  for (const [from, to, by] of [[-45, 45, 1.5], [-1.5, 1.5, 0.25]]) { const c0 = by < 1 ? best.a : 0; for (let a = c0 + from; a <= c0 + to; a += by) { const s = diff(a); if (Math.abs(s) > Math.abs(best.s)) best = { a, s }; } }
+  best.up = best.s < 0;
   return best;
 }
 /** Dark or light for every pixel, against the brightness around it. */
 function ink({ g, w, h }) {
-  const S = new Float64Array((w + 1) * (h + 1)), r = Math.max(12, Math.round(Math.max(w, h) / 22)), b = new Uint8Array(w * h);
-  for (let y = 0; y < h; y++) for (let x = 0, s = 0; x < w; x++) S[(y + 1) * (w + 1) + x + 1] = S[y * (w + 1) + x + 1] + (s += g[y * w + x]);
-  for (let y = 0; y < h; y++) { const y0 = Math.max(0, y - r), y1 = Math.min(h, y + r); for (let x = 0; x < w; x++) { const x0 = Math.max(0, x - r), x1 = Math.min(w, x + r); b[y * w + x] = g[y * w + x] < ((S[y1 * (w + 1) + x1] - S[y0 * (w + 1) + x1] - S[y1 * (w + 1) + x0] + S[y0 * (w + 1) + x0]) / ((x1 - x0) * (y1 - y0))) * 0.9 ? 1 : 0; } }
+  const S = sums(g, w, h), r = Math.max(12, Math.round(Math.max(w, h) / 22)), b = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) b[y * w + x] = g[y * w + x] < S(x, y, r) * 0.9 ? 1 : 0;
   return b;
+}
+/** Rows of 8 to 20 separate marks of one height standing side by side, as printed digits do: [[{x0,y0,x1,y1}]]. */
+function rowsOf(px) {
+  const { w, h } = px, b = ink(px), st = new Int32Array(w * h), ms = [];
+  for (let i = 0; i < b.length; i++) if (b[i] === 1) {
+    let n = 1, x0 = w, x1 = 0, y0 = h, y1 = 0, area = 0; st[0] = i; b[i] = 2;
+    while (n) { const p = st[--n], x = p % w, y = (p - x) / w; area++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const q = Y * w + X; if (b[q] === 1) { b[q] = 2; st[n++] = q; } } }
+    const W = x1 - x0 + 1, H = y1 - y0 + 1; if (H > 9 && H < h / 4 && W < H * 1.25 && W > H * 0.06 && area > H * 1.2) ms.push({ x0, y0, x1: x1 + 1, y1: y1 + 1, h: H, x: (x0 + x1) / 2, y: (y0 + y1) / 2 });
+  }
+  ms.sort((p, q) => p.x - q.x); const res = [];
+  for (const m of ms) {
+    let best = null; for (const r of res) { const e = r[r.length - 1], gap = m.x0 - e.x1, H = r.H; if (gap < -H * 0.2 || gap > H * 1.7 || Math.abs(m.h - H) > H * 0.14 + 1 || Math.abs(m.y - e.y) > H * 0.12 + Math.abs(m.x - e.x) * 0.2) continue; if (!best || gap < m.x0 - best[best.length - 1].x1) best = r; }
+    if (best) { best.push(m); best.H = mid(best.map((q) => q.h)); } else { const r = [m]; r.H = m.h; res.push(r); }
+  }
+  return res.filter((r) => r.length > 7 && r.length < 21);
 }
 /** QR codes, found by the three square eyes in their corners: dark, light, dark, light, dark in the widths 1 1 3 1 1. */
 function findQr(px) {
@@ -137,30 +164,51 @@ function wordsOf(data, lift) {
 }
 /** Everything found on one page picture. src: canvas, k pixels to a page unit. */
 async function readPicture(src, k, px, W, say, single) {
-  const found = [], s0 = Math.min(READ / Math.max(src.width, src.height), 2.5), ln = lean(src), base = -ln.a + (ln.up ? -90 : 0); let mode = "";
+  const found = [], s0 = Math.min(READ / Math.max(src.width, src.height), 2.5), way = (c) => { const l = lean(c); return -l.a + (l.up ? -90 : 0); }, base = way(src), late = []; let mode = "";
   const set = async (m) => { if (mode !== m) await W.setParameters({ tessedit_pageseg_mode: m === "line" ? "7" : m, tessedit_char_whitelist: m === "line" ? "0123456789 " : "" }); mode = m; };
   const keep = (hits, chars, back) => { for (const h of hits) { const cs = toCovers(h, chars, back, px, k), old = found.find((f) => cs.some((c) => f.covers.some((o) => over(o, c)))); if (!old) found.push({ ...h, covers: cs }); else if (h.kind === 12 && h.sure && !old.sure) Object.assign(old, h, { covers: cs }); } };
-  async function pass(a, m, scale) {
-    await set(m); const { c, M } = turn(src, a, scale), back = { M: new DOMMatrix().scaleSelf(1 / k).multiplySelf(M.inverse()), k: scale * k, a: -a }, { data } = await W.recognize(c, {}, { blocks: true, text: false }); c.width = c.height = 0;
+  async function pass(a, m, scale, from = src) {
+    await set(m); const { c, M } = turn(from, a, scale), back = { M: new DOMMatrix().scaleSelf(1 / k).multiplySelf(M.inverse()), k: scale * k, a: -a }, { data } = await W.recognize(c, {}, { blocks: true, text: false }); c.width = c.height = 0;
     const its = wordsOf(data), { text, chars } = lay(its), hits = findNumbers(text, true); keep(hits, chars, back);
-    const w = its.filter((i) => /[A-Za-z0-9]{3}/.test(i.s)), n = w.reduce((t, i) => t + i.s.length, 0), sure = n ? w.reduce((t, i) => t + i.conf * i.s.length, 0) / n : 0; return { a, scale, text, chars, hits, back, n, sure, score: n * Math.max(0, sure - 35) };
+    const w = its.filter((i) => /[A-Za-z0-9]{3}/.test(i.s)), n = w.reduce((t, i) => t + i.s.length, 0), sure = n ? w.reduce((t, i) => t + i.conf * i.s.length, 0) / n : 0; return { a, M, scale, from, text, chars, hits, back, n, sure, score: n * Math.max(0, sure - 35) };
   }
   /** Lines with enough digits for a number but no good reading: once more, larger, looking for digits only. */
   async function closer(r) {
     let p = 0, tries = 0; for (const line of r.text.split("\n")) {
       const a = p; p += line.length + 1; const n = plain(line, true).replace(/\D/g, "").length; if (n < 7 || n > 24 || tries > 5 || /\bv\W?[i1l]\W?d\b|virtual/i.test(line) || r.hits.some((h) => h.sure && h.at[0] >= a && h.at[0] < p)) continue; tries++;
-      const sy = [], all = []; for (let i = a; i < p - 1; i++) { const q = r.chars[i]; if (!q) continue; const s = q[0].sym[q[1]]; all.push(s); if (/\d/.test(line[i - a])) sy.push(s); } if (!sy.length) continue; const h = mid(sy.map((s) => s.y1 - s.y0)), x0 = Math.min(...all.map((s) => s.x0)) - h, x1 = Math.max(...all.map((s) => s.x1)) + h, y0 = mid(sy.map((s) => s.y0)) - h * 0.6, y1 = mid(sy.map((s) => s.y1)) + h * 0.6, z = clamp(42 / h, 0.5, 4), c = el("canvas"); c.width = Math.round((x1 - x0) * z); c.height = Math.round((y1 - y0) * z); if (c.width > 4000 || c.width < 20) continue;
-      const g = c.getContext("2d"), t = turn(src, r.a, r.scale * Math.min(z, 2)), q = Math.min(z, 2); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = "high"; g.drawImage(t.c, x0 * q, y0 * q, (x1 - x0) * q, (y1 - y0) * q, 0, 0, c.width, c.height); t.c.width = 0;
-      await set("line"); const { data } = await W.recognize(c, {}, { blocks: true, text: false }), l = lay(wordsOf(data)); keep(findNumbers(l.text, true).filter((x) => x.sure), l.chars, { M: r.back.M.multiply(new DOMMatrix().translateSelf(x0, y0).scaleSelf(1 / z)), k: r.scale * k * z, a: -r.a });
+      const sy = [], all = []; for (let i = a; i < p - 1; i++) { const q = r.chars[i]; if (!q) continue; const s = q[0].sym[q[1]]; all.push(s); if (/\d/.test(line[i - a])) sy.push(s); } if (!sy.length) continue;
+      const h = mid(sy.map((s) => s.y1 - s.y0)), x0 = Math.min(...all.map((s) => s.x0)), x1 = Math.max(...all.map((s) => s.x1)), y0 = mid(sy.map((s) => s.y0)), y1 = mid(sy.map((s) => s.y1)), { hits, chars, back } = await strip(r, (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, h, 0, "line");
+      for (const x of hits) if (x.sure) keep([x], chars, back); else if (n > 9) late.push([[x], chars, back]);
     }
   }
-  const good12 = () => found.some((f) => f.sure); say(0);
+  /** One line cut out of the picture, set straight, large and alone, and read. x, y, w, h in the frame of pass r; lean of the line in degrees. */
+  async function strip(r, x, y, w, h, a, m) {
+    const z = clamp(42 / h, 0.3, 4), c = el("canvas"); c.width = clamp(Math.round((w + h * 2) * z), 20, 4000); c.height = Math.round(h * 2.1 * z); const T = new DOMMatrix().translateSelf(c.width / 2, c.height / 2).scaleSelf(z).rotateSelf(-a).translateSelf(-x, -y).multiplySelf(r.M), g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = "high"; g.setTransform(T); g.drawImage(r.from, 0, 0);
+    await set(m); const { data } = await W.recognize(c, {}, { blocks: true, text: false }), l = lay(wordsOf(data)), n = l.text.replace(/\s/g, "").length; return { hits: findNumbers(l.text, true), chars: l.chars, back: { M: new DOMMatrix().scaleSelf(1 / k).multiplySelf(T.inverse()), k: r.scale * k * z, a: a - r.a }, part: n ? plain(l.text, true).replace(/\D/g, "").length / n : 0, text: l.text };
+  }
+  /** When reading the whole picture finds nothing: pick out rows of marks that stand like digits, and read each one alone. */
+  async function rows(r) {
+    const z = Math.min(1, 1700 / Math.max(r.from.width, r.from.height)), t = turn(r.from, r.a, z), q = { ...r, M: t.M, scale: z }, rs = rowsOf(grey(t.c)); t.c.width = t.c.height = 0; let tries = 0;
+    for (const row of rs.sort((a, b) => Math.abs(a.length - 12) - Math.abs(b.length - 12) || b.H - a.H).slice(0, 8)) {
+      const f = row[0], e = row[row.length - 1], a = Math.atan2(e.y - f.y, e.x - f.x) / RAD, l = await strip(q, (f.x0 + e.x1) / 2, (f.y + e.y) / 2, e.x1 - f.x0, row.H, a, "7"); let hit = l.hits; if (l.part < 0.5) continue;
+      if (hit.some((x) => x.sure || x.kind === 16)) { keep(hit, l.chars, l.back); continue; } if (row.length < 10) continue;
+      const d = await strip(q, (f.x0 + e.x1) / 2, (f.y + e.y) / 2, e.x1 - f.x0, row.H, a, "line"); if (d.hits.some((x) => x.sure)) { keep(d.hits, d.chars, d.back); continue; } if (hit.length) { keep(hit, l.chars, l.back); continue; } if (d.hits.length) { keep(d.hits, d.chars, d.back); continue; }
+      // Not readable for certain, but twelve marks in three groups of four: show it, marked as not sure.
+      const gaps = row.slice(1).map((m, i) => m.x0 - row[i].x1), wide = gaps.map((g, i) => [g, i + 1]).sort((p, q) => q[0] - p[0]); if (row.length === 12 && wide[0][1] + wide[1][1] === 12 && Math.abs(wide[0][1] - wide[1][1]) === 4 && wide[1][0] > wide[2][0] * 1.5) keep([{ at: row.map((_, i) => i), kind: 12, sure: false, cut: 8, val: "" }], row.map((_, i) => [{ sym: row }, i]), { M: new DOMMatrix().scaleSelf(1 / k).multiplySelf(t.M.inverse()), k: z * k, a: -r.a });
+    }
+  }
+  const good12 = () => found.some((f) => f.sure), any = () => found.some((f) => f.kind === 12); say(0);
   let r = await pass(base, "11", s0), best = r;
+  const better = (q) => { if (q.score > best.score * 1.25 || q.hits.some((h) => h.kind === 12)) best = q; }, poor = () => !any() && (best.sure < 72 || best.n < 40);
+  if (!any()) { say(0.15); await rows(r); }
+  // Uneven light or a dark table can drown the writing. Even it out, look again at how it leans, and read once more.
+  if (poor()) { say(0.2); const e = even(src), a = way(e); if (Math.abs(a - base) > 1) { r = { ...r, a, from: e }; await rows(r); } if (!any()) better(await pass(a, "11", s0, e)); if (best.from !== e) e.width = e.height = 0; }
   // Little that reads like words: the page may be lying on its side or upside down.
-  if (!good12() && (r.sure < 72 || r.n < 40)) for (const t of ln.up ? [180, 90, 270] : [180, 90, 270]) { say(0.2 + t / 900); const q = await pass(base + t, "11", Math.min(s0, 1700 / Math.max(src.width, src.height))); if (q.score > best.score * 1.25) best = q; if (good12()) { best = q; break; } }
+  if (poor()) for (const t of [180, 90, 270]) { say(0.3 + t / 1200); better(await pass(best.a + t, "11", Math.min(s0, 1700 / Math.max(src.width, src.height)), best.from)); if (any()) break; }
   say(0.6); await closer(best);
   // A second way of reading often finds what the first one skipped.
-  if (single || !good12()) { say(0.75); const q = await pass(best.a, "3", s0); if (!good12()) await closer(q); }
+  if (good12()) { if (single) await rows(best); } else { say(0.75); const q = await pass(best.a, "3", s0, best.from); if (!good12()) await closer(q); }
+  if (!any()) for (const x of late) keep(...x);
   return found;
 }
 /** The same place on the page, read twice. */
@@ -244,7 +292,7 @@ function mount(root) {
   const ok = el("input", { type: "checkbox", id: "nc-ok", onchange: () => { gate(); unseen(); } }), okT = el("small", { role: "status" }), okL = el("label.nc-ok", { for: "nc-ok" }, ok, el("span", {}, "I have checked every page", okT)), saveB = el("button.btn", { type: "button", disabled: true, onclick: doSave }, "Save covered copy"), m = meter(), res = el("div.plate.out", { hidden: true });
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your picture or PDF"), dz.box, open.box, info), s2, el("section.step.run", {}, okL, el("p.acts", {}, saveB), m.box)), res);
 
-  const p = () => f.pages[cur], covers = () => (f ? f.pages.flatMap((q) => q.covers) : []), label = (c) => (c.kind === "qr" ? "QR code" : `Cover ${c.n}`), tell = (c) => (c.kind === "qr" ? "" : c.val ? `Ends in ${c.val.slice(-4)}` : "Added by you");
+  const p = () => f.pages[cur], covers = () => (f ? f.pages.flatMap((q) => q.covers) : []), label = (c) => (c.kind === "qr" ? "QR code" : `Cover ${c.n}`), tell = (c) => (c.kind === "qr" ? "" : c.val ? `Ends in ${c.val.slice(-4)}` : c.hit ? "Not read in full" : "Added by you");
   const make = (q, x) => ({ n: ++seq, kind: 12, sure: true, val: "", ...x, x: q.x, y: q.y, w: q.w, h: q.h, a: q.a || 0 });
   function gate() { okL.hidden = !f; ok.disabled = !f || searching || saving; saveB.disabled = !f || !ok.checked || searching || saving; }
   function unseen() { const u = ok.checked && f ? f.pages.map((q, i) => (q.seen ? 0 : i + 1)).filter(Boolean) : []; okT.textContent = u.length ? `You have not opened page ${u.length > 6 ? u.slice(0, 6).join(", ") + " and others" : u.join(", ")} yet.` : ""; }
@@ -320,7 +368,7 @@ function mount(root) {
   /* Words and lists */
   function side() { selBox.classList.toggle("none", !sel); selT.textContent = sel ? [label(sel), tell(sel)].filter(Boolean).join(". ") : "Tap a cover to move, resize or remove it."; more.hidden = selBox.querySelector(".btn").hidden = !sel; for (const li of list.children) li.classList.toggle("on", li.cover === sel); }
   function all() {
-    if (!f) return; const cs = covers(), nums = cs.filter((c) => c.kind === 12 && c.val), may = f.pages.flatMap((q) => q.maybe), n = new Set(nums.map((c) => c.hit)).size, many = f.pages.length > 1, row = (c, head, text, unsure, ...bs) => { const li = el("li", {}, el("span", {}, el("b", {}, head), text && el("i", {}, text), unsure && el("em", {}, "Not sure"), many && el("i", {}, `Page ${f.pages.findIndex((q) => q.covers.includes(c) || q.maybe.includes(c)) + 1}`)), el("div", {}, bs)); li.cover = c; return li; };
+    if (!f) return; const cs = covers(), nums = cs.filter((c) => c.kind === 12 && c.hit), may = f.pages.flatMap((q) => q.maybe), n = new Set(nums.map((c) => c.hit)).size, many = f.pages.length > 1, row = (c, head, text, unsure, ...bs) => { const li = el("li", {}, el("span", {}, el("b", {}, head), text && el("i", {}, text), unsure && el("em", {}, "Not sure"), many && el("i", {}, `Page ${f.pages.findIndex((q) => q.covers.includes(c) || q.maybe.includes(c)) + 1}`)), el("div", {}, bs)); li.cover = c; return li; };
     lead.hidden = searching; stop.parentNode.hidden = !searching; lead.textContent = f.stopped && !nums.length ? "The search was stopped. Look at every page and add covers by hand." : nums.length ? `${plural(n, "number")} found. Look at every page. Some may be missed.` : "We did not find a 12-digit number. Add a cover by hand.";
     put(list, ...cs.map((c) => row(c, label(c), tell(c), !c.sure, button("Show", () => reach(c), ".ghost.small", { "aria-label": `Show ${label(c)}` }), button("Remove", () => remove(c), ".ghost.small", { "aria-label": `Remove ${label(c)}` }))), ...may.map((c) => row(c, c.val.length === 16 ? "16-digit number" : "Longer number", `${c.val.length === 16 ? `Ends in ${c.val.slice(-4)}.` : "It was not read in full."} This may be a virtual ID or a card number, so it is not covered.`, true, button("Show", () => reach(c), ".ghost.small", { "aria-label": `Show the 16-digit number ending in ${c.val.slice(-4)}` }), button("Cover it", () => coverIt(c), ".ghost.small", { "aria-label": `Cover the 16-digit number ending in ${c.val.slice(-4)}` }))));
     if (!list.children.length) list.append(el("li.none", {}, searching ? "Looking for numbers." : "No covers yet."));

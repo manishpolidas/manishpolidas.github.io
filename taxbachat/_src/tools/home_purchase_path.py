@@ -83,6 +83,7 @@ def tools(ui):
         assume="Total cost is the price plus the state charge and GST, each worked on the price at the rates you enter. Brokerage, lawyer, interiors, moving and loan fees are left out.",
         small="Information, not advice. The registrar, the lender and the builder’s papers decide the final amounts.",
         next=[("rent-vs-buy-calculator", "Not sure yet? Rent or buy"),
+              ("pmay-interest-subsidy-checker", "First home? See if the PM Awas subsidy may fit", "en"),  # round-109
               ("home-loan-2-lakh-eligibility", "Which home loan interest limit applies to you", "en"),
               ("flat-gst-checker", "Is the builder charging the right GST?", "en")],  # round-95 flat-gst-checker
         sections=[

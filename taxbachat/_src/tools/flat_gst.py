@@ -72,7 +72,8 @@ def tools(ui):
         next=[("home-purchase-path", "The full cash you need, and the steps in order", "en"),
               ("property-buyer-checklist", "Tax checks before you buy", "en"),
               ("property-purchase-tds-calculator", "Income tax to cut from each payment (TDS)", "en"),
-              ("society-maintenance-gst-checker", "GST on society maintenance", "en")],
+              ("society-maintenance-gst-checker", "GST on society maintenance", "en"),
+              ("pmay-interest-subsidy-checker", "First home? See if the PM Awas subsidy may fit", "en")],  # round-109
         assume="A home in a building project, bought in rupees. The same rate is used for the flat and the builder’s other charges. Not for shops, plots of land, building on your own land, or flats given to old residents in redevelopment.",
         small="Information, not advice. Not connected with the GST department or any builder.",
         sections=[

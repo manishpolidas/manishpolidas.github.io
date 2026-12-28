@@ -1,0 +1,324 @@
+{
+ "page": "pm-vidyalaxmi-checker/",
+ "fn": "pm-vidyalaxmi-checker",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose"
+   },
+   "tol": 0
+  },
+  {
+   "name": "No income",
+   "in": {
+    "inst": "yes",
+    "seat": "merit",
+    "ploan": 800000,
+    "yrs": "4"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the family income"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Example: 2+4+6+8+8 = 28 lakh-years x 3% = 84,000",
+   "in": {
+    "inst": "yes",
+    "seat": "merit",
+    "faminc": 600000,
+    "ploan": 800000,
+    "yrs": "4"
+   },
+   "expect": {
+    "n.state": "part",
+    "n.about": 84000,
+    "n.guar": false,
+    "n.counts": 800000,
+    "verdict": "~₹84,000"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Income 7,99,999: in",
+   "in": {
+    "inst": "yes",
+    "seat": "merit",
+    "faminc": 799999,
+    "ploan": 800000,
+    "yrs": "4"
+   },
+   "expect": {
+    "n.state": "part"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Income exactly 8,00,000: ask",
+   "in": {
+    "inst": "yes",
+    "seat": "merit",
+    "faminc": 800000,
+    "ploan": 800000,
+    "yrs": "4"
+   },
+   "expect": {
+    "n.state": "edge",
+    "n.about": 84000,
+    "sub": "~less than"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Income 8,00,001: loan only",
+   "in": {
+    "inst": "yes",
+    "seat": "merit",
+    "faminc": 800001,
+    "ploan": 800000,
+    "yrs": "4"
+   },
+   "expect": {
+    "n.state": "loan",
+    "n.about": null
+   },
+   "tol": 0
+  },
+  {
+   "name": "Loan 12 lakh, capped at 10: 3+6+9+10+10 = 38 x 3% = 1,14,000",
+   "in": {
+    "inst": "yes",
+    "seat": "merit",
+    "faminc": 600000,
+    "ploan": 1200000,
+    "yrs": "4"
+   },
+   "expect": {
+    "n.state": "part",
+    "n.about": 114000,
+    "n.counts": 1000000,
+    "notes": "~₹10,00,000 only"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Loan exactly 7.5 lakh: guarantee",
+   "in": {
+    "inst": "yes",
+    "seat": "merit",
+    "faminc": 600000,
+    "ploan": 750000,
+    "yrs": "4"
+   },
+   "expect": {
+    "n.state": "part",
+    "n.guar": true
+   },
+   "tol": 0
+  },
+  {
+   "name": "Loan 7,50,001: no guarantee",
+   "in": {
+    "inst": "yes",
+    "seat": "merit",
+    "faminc": 600000,
+    "ploan": 750001,
+    "yrs": "4"
+   },
+   "expect": {
+    "n.state": "part",
+    "n.guar": false
+   },
+   "tol": 0
+  },
+  {
+   "name": "One-year course, 3 lakh: 3+3 = 6 x 3% = 18,000",
+   "in": {
+    "inst": "yes",
+    "seat": "merit",
+    "faminc": 600000,
+    "ploan": 300000,
+    "yrs": "1"
+   },
+   "expect": {
+    "n.state": "part",
+    "n.about": 18000
+   },
+   "tol": 0
+  },
+  {
+   "name": "CSIS at exactly 4.5 lakh, technical",
+   "in": {
+    "inst": "yes",
+    "seat": "merit",
+    "faminc": 450000,
+    "ploan": 800000,
+    "yrs": "4",
+    "tech": true
+   },
+   "expect": {
+    "n.state": "full",
+    "n.about": null,
+    "notes": "~only one of the two"
+   },
+   "tol": 0
+  },
+  {
+   "name": "4,50,001, technical: 3% only",
+   "in": {
+    "inst": "yes",
+    "seat": "merit",
+    "faminc": 450001,
+    "ploan": 800000,
+    "yrs": "4",
+    "tech": true
+   },
+   "expect": {
+    "n.state": "part"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Not listed, 4 lakh, technical: CSIS",
+   "in": {
+    "inst": "no",
+    "seat": "merit",
+    "faminc": 400000,
+    "ploan": 800000,
+    "yrs": "4",
+    "tech": true
+   },
+   "expect": {
+    "n.state": "full"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Not listed, 4 lakh, not technical: a hint",
+   "in": {
+    "inst": "no",
+    "seat": "merit",
+    "faminc": 400000,
+    "ploan": 800000,
+    "yrs": "4"
+   },
+   "expect": {
+    "n.state": "no",
+    "next": "~CSIS"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Quota seat",
+   "in": {
+    "inst": "yes",
+    "seat": "quota",
+    "faminc": 600000,
+    "ploan": 800000,
+    "yrs": "4"
+   },
+   "expect": {
+    "n.state": "no",
+    "sub": "~quota"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Abroad, even at 4 lakh and technical",
+   "in": {
+    "inst": "abroad",
+    "seat": "merit",
+    "faminc": 400000,
+    "ploan": 800000,
+    "yrs": "4",
+    "tech": true
+   },
+   "expect": {
+    "n.state": "no",
+    "sub": "~abroad"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Other scholarship: loan only",
+   "in": {
+    "inst": "yes",
+    "seat": "merit",
+    "faminc": 600000,
+    "ploan": 800000,
+    "yrs": "4",
+    "aid": true
+   },
+   "expect": {
+    "n.state": "loan",
+    "sub": "~scholarship"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Used before: loan only, no guarantee",
+   "in": {
+    "inst": "yes",
+    "seat": "merit",
+    "faminc": 600000,
+    "ploan": 500000,
+    "yrs": "4",
+    "used": true
+   },
+   "expect": {
+    "n.state": "loan",
+    "n.guar": false
+   },
+   "tol": 0
+  },
+  {
+   "name": "List not sure",
+   "in": {
+    "inst": "ns",
+    "seat": "merit",
+    "faminc": 600000,
+    "ploan": 800000,
+    "yrs": "4"
+   },
+   "expect": {
+    "n.state": "part",
+    "verdict": "~If the college is on the list"
+   },
+   "tol": 0
+  },
+  {
+   "name": "No loan entered",
+   "in": {
+    "inst": "yes",
+    "seat": "merit",
+    "faminc": 600000,
+    "yrs": "4"
+   },
+   "expect": {
+    "n.state": "part",
+    "n.about": null,
+    "verdict": "~3%"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Income 0",
+   "in": {
+    "inst": "yes",
+    "seat": "merit",
+    "faminc": 0,
+    "ploan": 800000,
+    "yrs": "4"
+   },
+   "expect": {
+    "n.state": "part"
+   },
+   "tol": 0
+  }
+ ]
+}

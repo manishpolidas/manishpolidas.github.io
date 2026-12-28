@@ -1976,6 +1976,9 @@
   {"name": "Round-105 change-tax-regime-when-filing: Reach", "eval": "TLR(\"employer deducted new regime can i claim old\",\"switch-regime-at-filing\",\"change-tax-regime-when-filing\")"},
   {"name": "Round-105 salary-not-paid-on-time: Reach", "eval": "TLR(\"company not paying salary\",\"company-not-paying-salary\",\"salary-not-paid-on-time\")"},
   {"name": "Round-105 gst-notice-explainer: Reach", "eval": "TLR(\"GST notice received DRC-01\",\"gst-notice-received\",\"gst-notice-explainer\")"},
-  {"name": "Round-108 scss-maturity-choices: Reach", "eval": "TLR(\"scss matured what to do\",\"scss-after-5-years\",\"scss-maturity-choices\")"}
+  {"name": "Round-108 scss-maturity-choices: Reach", "eval": "TLR(\"scss matured what to do\",\"scss-after-5-years\",\"scss-maturity-choices\")"},
+  {"name": "Round-109 pm-vidyalaxmi-checker: Reach", "eval": "TLR(\"pm vidyalaxmi eligibility\",\"pm-vidyalaxmi-interest-help\",\"pm-vidyalaxmi-checker\")"},
+  {"name": "Round-109 pmay-interest-subsidy-checker: Reach", "eval": "TLR(\"pmay home loan subsidy\",\"pm-awas-home-loan-subsidy\",\"pmay-interest-subsidy-checker\")"},
+  {"name": "Round-109 ayushman-70-checker: Reach", "eval": "TLR(\"ayushman card above 70\",\"ayushman-card-at-70\",\"ayushman-70-checker\")"}
  ]
 }

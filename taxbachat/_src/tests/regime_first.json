@@ -37,6 +37,18 @@
   {
    "name": "Other income only, 15,00,000 (no standard deduction): new ₹1,09,200, asked",
    "eval": "(function(){document.querySelectorAll('#cf input').forEach(function(e){e.value='';});document.getElementById('reset').click();if(document.activeElement)document.activeElement.blur();var f=function(i,v){var e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input'))},T=function(i){return document.getElementById(i).textContent},D=document.getElementById('cded');f('other','1500000');return !D.hidden&&T('newTax')==='₹1,09,200'?true:D.hidden+T('newTax');})()"
+  },
+  {
+   "name": "Round 102 G1: 15,00,000: the line by the closed deductions gives the same break-even as the hint, and what is entered so far",
+   "eval": "(function(){document.querySelectorAll('#cf input').forEach(function(e){e.value='';});document.getElementById('reset').click();if(document.activeElement)document.activeElement.blur();var f=function(i,v){var e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input'))},T=function(i){return document.getElementById(i).textContent},D=document.getElementById('cded');f('gross','1500000');var p=T('cbe'),b=(T('hint').match(/₹[\\d,]+/)||[])[0],ok=p.indexOf('pass '+b+',')>0&&/Skip this part/.test(p);f('c80','150000');return ok&&/Yours come to ₹1,50,000/.test(T('cbe'))&&document.getElementById('cbe').lang==='en-IN'?true:p+T('cbe')+b;})()"
+  },
+  {
+   "name": "Round 102 G1: 12,00,000: no new-regime tax to beat, so no such line",
+   "eval": "(function(){document.querySelectorAll('#cf input').forEach(function(e){e.value='';});document.getElementById('reset').click();if(document.activeElement)document.activeElement.blur();var f=function(i,v){var e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input'))},T=function(i){return document.getElementById(i).textContent},D=document.getElementById('cded');f('gross','1200000');return document.getElementById('cbe').hidden&&!T('cbe')?true:T('cbe');})()"
+  },
+  {
+   "name": "Round 102 G1: a parent’s age picked with no amounts keeps the deductions in view at 12,00,000",
+   "eval": "(function(){document.querySelectorAll('#cf input').forEach(function(e){e.value='';});document.getElementById('reset').click();if(document.activeElement)document.activeElement.blur();var f=function(i,v){var e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input'))},T=function(i){return document.getElementById(i).textContent},D=document.getElementById('cded');f('gross','1200000');var a=D.hidden;document.querySelector('[data-seg=parsen] [data-v=yes]').click();var b=D.hidden;document.getElementById('reset').click();return a&&!b&&D.hidden?true:[a,b,D.hidden].join();})()"
   }
  ]
 }

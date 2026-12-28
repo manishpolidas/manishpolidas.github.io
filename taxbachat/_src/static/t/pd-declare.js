@@ -33,6 +33,24 @@
     std: "None: it is given automatically."
   };
 
+  // ---- BEGIN round-102 G16. No sums here.
+  // The tax year a date falls in: "2027-28" from 1 April 2027.
+  function yearOf(iso) { var y = +iso.slice(0, 4) - (+iso.slice(5, 7) < 4 ? 1 : 0); return y + "-" + String(y + 1).slice(2); }
+  // Show the boxes for the regime picked. A block holding anything (a link, a saved visit, the profile) always stays in view.
+  function typed(el) {
+    if (el.type === "checkbox") return el.checked !== el.defaultChecked;
+    if (el.classList.contains("seg")) return el.querySelector("button").getAttribute("aria-pressed") !== "true";
+    return el.value.trim() !== el.defaultValue && el.value !== "";
+  }
+  function only(v) {
+    var on = [v.regime === "old" ? "old" : "new", v.enps ? "nps" : ""];
+    document.querySelectorAll("#tf .pd-if").forEach(function (d) {
+      d.hidden = !d.getAttribute("data-if").split("|").some(function (w) { return on.indexOf(w) >= 0; }) &&
+        ![].some.call(d.querySelectorAll("input,select,.seg"), typed) && !d.contains(document.activeElement);
+    });
+  }
+  // ---- END round-102 G16
+
   function tax(base, regime, extra) {
     return TB.tax.compute(Object.assign({ year: TB.year(), regime: regime }, base, extra)).total;
   }
@@ -125,7 +143,11 @@
     var salary = v.salary;
     if (!salary) return { empty: true, emptySub: "Enter your gross salary to see the sheet." };
     var year = TB.year(), left;
-    if (v._given.months) left = v.months; else left = monthsLeft(TB.todayIST(), year);
+    // Round 102 G16: once the newest year on the site is over (from 1 April 2027), a declaration is for the year that has begun.
+    // Its rates are not known here, so the sums stay on `year` and the result says so.
+    var now = v._today || TB.todayIST(), roll = year === TB.years[0] && yearOf(now) > year ? yearOf(now) : "";
+    if (v._given.months) left = v.months; else left = monthsLeft(now, roll || year);
+    if (!left) roll = "";
     // A minus sign is read as 0 by the number parser, so look at what was typed.
     var raw = typeof document !== "undefined" && document.getElementById("months"), neg = !!(raw && v._given.months && /^\s*[-\u2212(]/.test(raw.value));
     if (neg || v._negMonths || !(left >= 0) || left > 12) return { verdict: "Check the months left", sub: "Months left should be from 0 to 12. Leave it blank to count from today’s date." };
@@ -240,6 +262,8 @@
         (old ? "" : "In the new regime nearly nothing counts beyond the standard deduction and employer NPS, so declaring changes little. ") +
         (afterOld === afterNew ? "For the full year the two regimes cost the same on these figures." : "For the full year the " + (best === "old" ? "old" : "new") + " regime costs less, by " + M(Math.abs(afterOld - afterNew)) + " on these figures.");
     }
+    var rollText = !roll ? "" : "This is for tax year " + roll + ", worked on " + year + " rates and limits: this page does not have those for " + roll + " yet, so your TDS may differ." +
+      (v._given.months || v._given.paid ? " Check that the months left and TDS you typed are for " + roll + "." : "");
     var hint = "";
     if (old && v.rent > 100000 && v.hra) hint += "<b>Rent over ₹1 lakh a year:</b> give your landlord’s name, address and PAN with the rent receipts. ";
     if (v.hra && !v.rent && old) hint += "<b>HRA with no rent:</b> without rent you get no HRA exemption. ";
@@ -275,7 +299,7 @@
         ["TDS assumed paid so far", paid]],
       hint: hint,
       html: "<p class=\"small\">Months left in the tax year: <b>" + left + "</b>.</p>" + (ws ? ws.html : "") + phtml + html,
-      proofs: { text: pText, date: pDate }, ws: ws,
+      proofs: { text: pText, date: pDate }, ws: ws, roll: rollText,
       work: [
         ["HRA exemption", old ? "Least of HRA " + M(v.hra) + ", rent less 10% of basic " + M(R(Math.max(0, v.rent - 0.1 * basic))) + ", " + (v.city === "other" ? "40%" : "50%") + " of basic " + M(R(basic * (v.city === "other" ? 0.4 : 0.5))) : "Not in the new regime", old ? hraEx : 0],
         ["Old regime deductions", "80C " + M(c80d) + " + NPS " + M(nps) + " + 80D " + M(d80 + d80p) + " + employer NPS " + M(enpsFor("old")), c80d + nps + d80 + d80p + enpsFor("old")],
@@ -307,6 +331,7 @@
       if (!el || !n || el.value.trim()) return;
       el.value = TB.inr ? n.toLocaleString("en-IN") : String(n);
       el.dispatchEvent(new Event("input", { bubbles: true })); changed = true;
+      var fold = el.closest("details"); if (fold) fold.open = true;   // round 102 G16: a filled box is never out of sight
     };
     var epf = TB.tax.parse((TB.profile.get() || {}).epf) || 0, prin = TB.tax.parse((TB.profile.get() || {}).prin) || 0;
     set("c80x", Math.max(0, get("c80") - epf - prin));
@@ -317,6 +342,11 @@
   // Ticks and the date are saved as they change; the page's Reset clears them.
   function render(r, v, ctx) {
     var box = document.getElementById("tx");
+    only(v);   // round 102 G16
+    // Which year this is for, under the answer. English on every language version, so it has its own element.
+    var rl = document.getElementById("pd-roll"), ts = document.getElementById("tsub");
+    if (!rl && r.roll && ts) { rl = document.createElement("p"); rl.id = "pd-roll"; rl.className = "small"; rl.lang = "en-IN"; ts.parentNode.insertBefore(rl, ts.nextSibling); }
+    if (rl) { rl.textContent = r.roll || ""; rl.hidden = !r.roll; }
     // round-90 E3. The print button sits in the form: leaving a field redraws the result, which would lose a click on a button there.
     var go = document.getElementById("pd-go"); if (go) go.hidden = !r.ws;
     if (r.ws) fillSheet(v);

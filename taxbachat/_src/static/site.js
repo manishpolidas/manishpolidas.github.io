@@ -347,7 +347,7 @@
       var c = cur.cloneNode(true), h = document.createElement("span");
       c.className = "lgc"; h.className = "vh"; h.setAttribute("lang", "en-IN"); h.textContent = "Language: ";
       s.appendChild(h); s.appendChild(c); w.appendChild(ul); d.appendChild(s); d.appendChild(w);
-      nav.appendChild(d);
+      nav.insertBefore(d, document.getElementById("theme"));   // ledger P5: where page() puts it
       nav.parentNode.classList.add("has-lng");
       return d;
     }
@@ -930,3 +930,44 @@
 })();
 // A tool page whose script never started: say so once everything has loaded (tools.js removes the note when it starts).
 window.addEventListener("load", function () { var n = document.getElementById("tnoload"); if (n) n.className += " on"; });
+/* ---- BEGIN ledger P5 ---- the phone's bottom bar (tools/_botbar.py) and the tax year's place on phones */
+(function () {
+  var D = document, root = D.documentElement;
+  // The tax year is in the header bar on wide screens and in the menu's first row under 760px. site.css already hides
+  // it in the bar there, so nothing on the page moves.
+  var yr = D.getElementById("tb-yr"), row = D.getElementById("yrow"), next = yr && yr.nextSibling;
+  if (yr && row && window.matchMedia) {
+    var phone = matchMedia("(max-width:760px)");
+    var place = function () {
+      if (phone.matches) row.appendChild(yr); else if (yr.parentNode === row) next.parentNode.insertBefore(yr, next);
+      row.hidden = !phone.matches;
+    };
+    place();
+    if (phone.addEventListener) phone.addEventListener("change", place); else if (phone.addListener) phone.addListener(place);
+  }
+  if (!D.getElementById("botbar")) return;
+  // While a text field has the focus (an on-screen keyboard is open), the bar is out of the way. The short wait before it
+  // comes back keeps it still when the focus goes from one field to the next.
+  var typing = function (e) {
+    return !!e && e.nodeType === 1 && (e.isContentEditable || e.nodeName === "TEXTAREA" ||
+      e.nodeName === "INPUT" && !/^(checkbox|radio|range|button|submit|reset|file|color|image)$/.test(e.type));
+  };
+  var sync = function () { root.classList.toggle("typing", typing(D.activeElement)); };
+  D.addEventListener("focusin", function (e) { if (typing(e.target)) sync(); });
+  D.addEventListener("focusout", function () { setTimeout(sync, 150); });
+  sync();
+  // Search: /#search puts the cursor in the home page's search box.
+  var find = function () {
+    var t = D.getElementById("search");
+    if (t && !typing(t)) t = t.querySelector("input");
+    if (t) t.focus();
+  };
+  var asked = function () { if (location.hash === "#search") find(); };
+  addEventListener("hashchange", asked);
+  D.getElementById("botbar").addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href$='#search']");
+    if (a && location.hash === "#search" && a.pathname === location.pathname) setTimeout(find, 0);   // no hashchange then
+  });
+  if (D.readyState === "complete") asked(); else addEventListener("load", asked);
+})();
+/* ---- END ledger P5 ---- */

@@ -1,5 +1,5 @@
 """The language picker in the site header: <details id="tb-lang">, a link to the same page in each language it is
-built in. build.py page() puts html(versions, current) last in the header bar (marked has-lng) of every page of a
+built in. build.py page() puts html(versions, current) before the dark-mode button in the header bar (marked has-lng) of every page of a
 cluster (tools/i18n/site.py cluster(): the same versions as the page's data-langs); site.js adds the rest
 (remembers the choice in localStorage "tb-lang", keeps the ?query of a calculator when switching, offers a saved
 language's version on an English page). With JS off it is plain links. Nothing is shown when the page exists

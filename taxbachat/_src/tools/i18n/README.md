@@ -137,7 +137,7 @@ write down exactly what you need instead of editing it.
   without `#tb-langs` is in English only; the picker can then offer `languages/` (the language pages) instead.
 - **Picker data.** The same list, as Python, is what `picker.html(versions, current)` renders: `versions` is
   `[{"code", "native", "url"}]` (`site.picker_versions()`, built from the cluster's members), `current` the page's
-  code. build.py `page()` puts it last in the header bar of every page of the cluster and marks the bar
+  code. build.py `page()` puts it before the dark-mode button in the header bar of every page of the cluster and marks the bar
   `has-lng` (static/i18n.css makes room for it). Nothing is rendered for a page in one language only. The markup:
   `<details class="lng" id="tb-lang">`, a `<summary>` with a visually hidden "Language: " (the table's entry for
   `Language`, else English marked `lang="en-IN"`) and the current native name, then `<ul class="lgl" lang="en-IN">`

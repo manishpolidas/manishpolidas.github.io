@@ -109,7 +109,7 @@ const pageText = (rel) => {
     check("hedge 37 no-PAN rent cap|tds-rate-finder/", /last month/i.test(fnp.text) && fnp.n.capq === 1 && fnp.n.tdsLow === np.n.cap, "finder, rent-ind, no PAN, " + inr((mLim + 10000) * 12) + ": TDS " + inr(fnp.n.tds) + ", no mention of the old cap at the last month's rent");
     same("rent|rent-tds-calculator/", "no PAN, limited figure", np.n.tds, fnp.n.tds, "rent page", "finder");
     const at = got[0];
-    check("hedge 38 rent limit|rent-tds-calculator/", /check the wording/i.test(at.text), "rent page at exactly " + inr(mLim) + " a month says nothing about the wording of the limit");
+    check("hedge 38 rent limit|rent-tds-calculator/", /is not above the limit/i.test(at.text), "rent page at exactly " + inr(mLim) + " a month does not say it is not above the limit"); // 393(1)(a): TDS only where it "exceeds the threshold limit"
     const biz = (await runCalc(p, "rent-tds-calculator", [{ payer: "biz", res: "res", start: "0", rent: mLim, months: 12 }]))[0];
     check("hedge 38 rent limit|rent-tds-calculator/ business", /part of a month/.test(biz.text) && /check/i.test(biz.text), "rent page, business payer: no note on the monthly wording");
     for (const id of ["rent-ind", "rent-bld", "rent-mach"]) check("38 rent limit|tds-rate-finder/ " + id, R[id] && /part of a month/.test(R[id].tt) && /Check/.test(R[id].tt), "finder row " + id + " does not give the monthly limit: " + (R[id] && R[id].tt));

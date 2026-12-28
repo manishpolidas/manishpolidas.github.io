@@ -24,7 +24,7 @@ C25 = ("SEBI: enhancing the Facility for Basic Services Demat Account, circular 
        "https://www.sebi.gov.in/legal/circulars/dec-2025/ease-of-investments-and-ease-of-doing-business-measures-enhancing-the-facility-for-basic-services-demat-account-bsda-_98667.html")
 
 CSS = (".bd-s{border:1px solid var(--rule);padding:14px;margin:12px 0;background:var(--paper);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;text-align:start}"
-       "@media screen{:root[data-skin=editorial] .out .bd-s{--ink:var(--e-ink);--rule:var(--e-ink);background:var(--e-face);color:var(--e-ink)}}"
+       ""
        ".tt.bd-t th,.tt.bd-t td{text-align:start;white-space:normal}.bd-l{margin:6px 0 0;padding-inline-start:20px}.bd-l li{margin:4px 0}")
 
 

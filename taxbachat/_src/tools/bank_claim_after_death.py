@@ -36,7 +36,7 @@ RATE = ("Reserve Bank of India: change in Bank Rate, December 2026", "https://ww
 OMB = ("Reserve Bank of India: questions on the Integrated Ombudsman Scheme, 2026", "https://www.rbi.org.in/Scripts/FAQDisplay.aspx?Id=153")
 
 CSS = (".bc-s{border:1px solid var(--rule);padding:14px;margin:12px 0;background:var(--paper);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;text-align:start}"
-       "@media screen{:root[data-skin=editorial] .out .bc-s{--ink:var(--e-ink);--rule:var(--e-ink);background:var(--e-face);color:var(--e-ink)}}"
+       ""
        ".bc-l{margin:6px 0 0;padding-inline-start:20px}.bc-l li{margin:4px 0}.tt.bc-t th,.tt.bc-t td{text-align:start;white-space:normal}")
 
 

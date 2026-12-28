@@ -51,7 +51,7 @@ PIB = ("Press Information Bureau: cyber fraud complaints and frozen accounts, 12
 CSS = (".dh-w{border:2px solid var(--red);padding:12px 14px;margin:0 0 16px;color:var(--ink)}.dh-w p{margin:0}.dh-w p+p{margin-top:8px}"
        ".dh-s{border:1px solid var(--rule);padding:14px;margin:12px 0;background:var(--paper);color:var(--ink);white-space:pre-wrap;"
        "overflow-wrap:anywhere;text-align:start}"
-       "@media screen{:root[data-skin=editorial] .out .dh-s{--ink:var(--e-ink);--rule:var(--e-ink);background:var(--e-face);color:var(--e-ink)}}"
+       ""
        ".tt.dh-t th,.tt.dh-t td{text-align:start;white-space:normal}"
        ".dh-l{margin:6px 0 0;padding-inline-start:20px}.dh-l li{margin:4px 0}")
 

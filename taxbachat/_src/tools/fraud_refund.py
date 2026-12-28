@@ -49,7 +49,7 @@ CSS = (".fr-now{border:2px solid var(--red);padding:12px 14px;margin:0 0 16px;co
        ".fr-now li{margin:6px 0}.fr-now p{margin:0}"
        ".fr-s{border:1px solid var(--rule);padding:14px;margin:12px 0;background:var(--paper);color:var(--ink);white-space:pre-wrap;"
        "overflow-wrap:anywhere;text-align:start}"
-       "@media screen{:root[data-skin=editorial] .out .fr-s{--ink:var(--e-ink);--rule:var(--e-ink);background:var(--e-face);color:var(--e-ink)}}"
+       ""
        ".tt.fr-t th,.tt.fr-t td{text-align:start;white-space:normal}"
        ".fr-l{margin:6px 0 0;padding-inline-start:20px}.fr-l li{margin:4px 0}")
 

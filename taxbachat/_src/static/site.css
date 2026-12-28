@@ -65,8 +65,6 @@ button,select,input,textarea{font:inherit;color:inherit}
 .links{align-items:center}
 .menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;user-select:none;-webkit-user-select:none}
 .menu summary::-webkit-details-marker{display:none}
-.menu summary:after{content:"";width:10px;height:7px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .15s}
-.menu[open] summary:after{transform:rotate(180deg)}
 .menu summary:hover{text-decoration:underline;text-underline-offset:4px}
 .mp{position:absolute;inset-inline-end:0;top:100%;z-index:30;width:min(940px,100%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 24px;padding:22px 24px;background:var(--face);border:1px solid var(--rule);border-radius:var(--r);box-shadow:0 14px 36px rgba(0,0,0,.16)}
 .mp b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
@@ -87,7 +85,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .theme[aria-pressed=true]:before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Cpath d='M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Cpath d='M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13'/%3E%3C/svg%3E")}
 
 /* Type */
-h1{font-weight:700;font-size:clamp(44px,7.4vw,96px);line-height:.92;letter-spacing:-.035em;margin:0;max-width:14ch}
+h1{font-weight:600;font-family:var(--c);font-size:clamp(40px,5.6vw,72px);line-height:1.04;letter-spacing:-.005em;margin:0;max-width:20ch}
 .lede{font-size:clamp(17px,1.6vw,20px);line-height:1.45;max-width:640px;margin:18px 0 0}
 .plate{background:var(--face);border:1px solid var(--edge);border-radius:var(--r)}
 p.small{font-size:13.5px;color:var(--muted);margin-top:8px}
@@ -265,7 +263,7 @@ footer{border-top:1px solid var(--rule);padding:26px 0 60px;font-size:14px;color
 /* Inner pages */
 .crumb{font-size:15px;padding:8px 0 0;display:flex;gap:8px;flex-wrap:wrap;color:var(--muted)}
 .crumb a{color:var(--ink)}
-.bp h1{font-size:clamp(38px,5.6vw,72px);max-width:17ch;margin-top:14px;line-height:.98}
+.bp h1{font-size:clamp(34px,4.2vw,52px);max-width:26ch;margin-top:14px;line-height:1.08}
 .bp .lede{max-width:700px}
 .answer{font-size:16.5px;max-width:700px;margin:10px 0 0}
 .flags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
@@ -546,20 +544,14 @@ footer{border-top:1px solid var(--rule);padding:26px 0 60px;font-size:14px;color
   .cols{grid-template-columns:minmax(0,1fr);gap:36px}
   .upto b{font-size:22px}
   .sitemap{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .links>a.m1{display:none}
   .mp{grid-template-columns:repeat(3,minmax(0,1fr))}
   .calc{grid-template-columns:minmax(0,1fr)}
   .out{position:static}
   .vs .grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){
-  .links>a.m2{display:none}
-  .links{gap:10px;flex-wrap:nowrap}
-  .yr{height:32px;max-width:70px;padding:0 2px;font-size:12px}
-  .links>a,.menu summary{padding:10px 0}
   .mp{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;padding:18px;max-height:calc(100vh - 80px);overflow:auto}
   .mp a{padding:7px 0}
-  .bar{padding:8px 0}
   .who{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px));padding:46px max(4vw,16px) 4px;position:relative}
   .who::-webkit-scrollbar{display:none}
   .who>b{position:absolute;top:18px;inset-inline-start:max(4vw,16px);width:auto}
@@ -673,8 +665,6 @@ label:has(>input[type=checkbox]){min-height:44px;display:inline-flex;align-items
   select,.yr,input,textarea,.fld input[type=text],.fld input[type=date],.fld select,.fld textarea,.fx select,.eg-scen-form input{font-size:16px}
   main select,main input:not([type=checkbox]):not([type=radio]),main textarea,#ask-lng,#my-file{font-size:16px!important}
   .fld textarea{font-family:ui-monospace,Menlo,monospace;line-height:1.45}
-  .yr{height:44px;max-width:96px;padding:0 6px}
-  .links{gap:6px}
   .lnk,.tacts .lnk,.faq summary,.myths summary{min-height:32px}
   .lnk{display:inline-flex;align-items:center}
 }
@@ -688,8 +678,6 @@ h1{overflow-wrap:anywhere;hyphens:auto}
   .seg{flex-wrap:wrap}
 }
 @media(max-width:380px){
-  .links>a.m3{display:none}
-  .logo{font-size:17px;gap:8px}
   h1{font-size:clamp(30px,10vw,44px)}
   .bp h1{font-size:clamp(28px,9vw,38px)}
 }
@@ -767,11 +755,6 @@ body>footer{content-visibility:auto;contain-intrinsic-size:auto 1100px}
    links move into Menu as the screen narrows (hence !important). Every link hidden here is also in Menu. */
 .bar>*,.links>*,.links .menu summary{flex-shrink:0}
 @media(max-width:960px){.links>a.m1{display:none!important}}
-@media(max-width:760px){.links>a.m2{display:none!important}}
-@media(max-width:640px){.bar{gap:10px}.links{gap:4px}}
-@media(min-width:400px) and (max-width:640px){.links{gap:10px}}
-@media(max-width:460px){.links>a.m3{display:none!important}.logo{font-size:17px;gap:8px}}
-@media(max-width:365px){.logo .ln{display:none}}
 /* Tablets: the amount column of a break row must not grow with a long note and squeeze the name column away. */
 @media(max-width:960px){.it .upto{max-width:240px}}
 /* Dropdowns in the page always show their arrow: some rules set the background shorthand, which wiped the arrow image. */
@@ -1001,6 +984,82 @@ footer{border-top:2px solid var(--ink)}
 }
 @media print{.hf,.hres,.all220>summary{display:none!important}}
 /* ---- END ledger P2 ---- */
+/* ---- BEGIN ledger P5 ---- */
+/* Headings: the condensed face for Latin. Small panel titles (.out h2) keep the text face. */
+h2{font-family:var(--c);font-weight:600;line-height:1.15}
+h1{hyphens:manual}
+:is(.cols,.sp,.agent section,.prose,.sec) h2{font-size:25px;font-weight:600;letter-spacing:0;line-height:1.15}
+.side h2{font-size:20px;font-weight:600}
+.out h2,.tps h2{font-family:var(--f)}
+/* Every other script: its own face at its natural width (--f), with room for marks above and below the line, and no
+   letter-spacing, which breaks the headline of Devanagari and Bengali and the joins of Arabic script. */
+:root :not(:lang(en)){letter-spacing:0}
+:root body :is(h1,h2):not(:lang(en)){font-family:var(--f);font-weight:700;line-height:1.35;letter-spacing:0;hyphens:manual}
+:root body h1:not(:lang(en)){font-size:clamp(27px,3.6vw,46px);max-width:36ch}
+:root body h1:is(:lang(ta),:lang(ml),:lang(te),:lang(kn),:lang(or),:lang(mni),:lang(sat)){font-size:clamp(24px,3.2vw,40px);line-height:1.42}
+:root body h1:is(:lang(sd),:lang(ks)){line-height:1.6}
+:root body h1:lang(ur){font-size:clamp(25px,3.2vw,40px);line-height:2}
+:root body h2:is(:lang(sd),:lang(ks)){line-height:1.6}
+:root body h2:lang(ur){line-height:1.9}
+:root body :is(.cols,.sp,.agent section,.prose,.sec) h2:not(:lang(en)){font-size:21px}
+html:root .bp.calcp h1:not(:lang(en)){font-family:var(--f);font-weight:700}
+html:root .bp.calcp h1:lang(ur){margin-top:12px;line-height:2}
+html:root .calcp:lang(ur) .ldw .lede{padding-inline:5px;line-height:2.1}
+:root:root .calcp .fs legend:not(:lang(en)){font-family:var(--f);font-size:18px}
+:root body .side h2:not(:lang(en)){font-size:18px}
+
+/* Header (its band is in ledger P4): square buttons 44px high; the menu is a button with three lines. */
+.bar{padding:10px 0}
+.links{gap:10px 20px}
+.links>a{padding:10px 0 8px;border-bottom:3px solid transparent}
+.links>a[aria-current]{font-weight:600;border-bottom-color:var(--accText)}
+.links>a[aria-current]:hover{text-decoration:none}
+.links>.yr,.links>.theme,.links>.lng>summary,.links>.menu>summary{height:44px;border:1px solid var(--ink);border-radius:4px;background-color:var(--paper)}
+.links>.theme{width:44px}
+.links>.menu>summary{width:44px;justify-content:center;padding:0;gap:0}
+.links>.menu[open]>summary{background:var(--ink);color:var(--onInk)}
+.mp span.yr{height:auto;max-width:none;padding:0;border:0;font:inherit}
+.mt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.yrow{display:flex;align-items:center;justify-content:space-between;gap:12px;grid-column:1/-1;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.mp .yrow b{flex:1;min-width:0;overflow-wrap:anywhere;margin:0;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
+.skip:not(:focus){top:-200px}
+.yrow .yr{flex:none;height:44px;max-width:150px;padding:0 12px;border:1px solid var(--ink);border-radius:4px}
+
+/* The phone's bottom bar. --botbar is the height it takes from the screen: 0px on wide screens, in print and while a
+   text field has the focus. --botbar-h keeps the room at the end of the page, so typing never moves the page. */
+:root{--botbar:0px;--botbar-h:0px}
+.botbar{display:none}
+@media screen and (max-width:760px){
+  :root{--botbar-h:calc(58px + env(safe-area-inset-bottom,0px));--botbar:var(--botbar-h);scroll-padding-bottom:calc(var(--botbar) + 12px)}
+  :root.typing{--botbar:0px}
+  body{padding-bottom:var(--botbar-h)}
+  .botbar{position:fixed;inset-inline:0;bottom:0;z-index:42;display:flex;height:var(--botbar-h);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--band);color:var(--band-ink);box-shadow:0 -1px 0 var(--band-rule)}
+  :root.typing .botbar{display:none}
+  /* four equal parts, unless a long word (Tamil, Malayalam) needs more than its quarter */
+  .botbar a{flex:1 0 21%;min-width:min-content;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px 0;border-top:4px solid transparent;text-decoration:none;font-size:12px;font-weight:500;line-height:1.35}
+  .botbar a[aria-current]{border-top-color:var(--band-acc);font-weight:700}
+  .botbar svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .botbar span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .botbar:is(:lang(ta),:lang(ml)) a{font-size:11px}
+  .botbar:lang(ur) a{gap:0;line-height:1.75}
+  html:root .botbar a:focus-visible{outline:2px solid var(--band-ink);outline-offset:-5px}
+  /* The result bar's own room for the safe area is needed only when it is the lowest bar. */
+  :root:not(.typing) .rbar{padding-bottom:8px}
+  html:not(.rbar-on) #tb-notice{bottom:calc(var(--botbar) + 12px)!important}
+  body>.lgb{bottom:calc(var(--botbar) + 12px)}
+
+  .links>a,.links>.yr{display:none!important}
+  .bar,.has-lng .links{gap:8px}
+  .links,.has-lng .links{flex-wrap:nowrap!important;gap:8px}
+  .logo{font-size:18px;gap:8px}
+  .bar .logo .ln{display:inline!important}
+  .links>.lng>summary{padding:0 10px}
+  .lgc{max-width:5.2em}
+  .mp{max-height:calc(100vh - 84px - var(--botbar));max-height:calc(100dvh - 84px - var(--botbar));overflow:auto}
+}
+@media(max-width:340px){.bar .logo .ln{display:none!important}}
+@media print{.botbar{display:none!important}}
+/* ---- END ledger P5 ---- */
 /* ---- BEGIN ledger P3 ---- calculators list and its category pages */
 .hubp h1{font-family:var(--c);font-weight:600;font-size:clamp(32px,4vw,46px);line-height:1.1;letter-spacing:0;margin-top:8px;max-width:none}
 .hubp .lede{font-size:16px;margin-top:4px;color:var(--muted)}

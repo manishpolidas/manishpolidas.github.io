@@ -24,7 +24,7 @@ RULES = ("Income-tax Rules, 2026 as first notified: rule 230, Form No. 160; rule
          "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf")
 CSS = (".tp-s{border:1px solid var(--rule);padding:14px;margin:12px 0;background:var(--paper);color:var(--ink);white-space:pre-wrap;"
        "overflow-wrap:anywhere}"
-       "@media screen{:root[data-skin=editorial] .out .tp-s{--ink:var(--e-ink);--rule:var(--e-ink);background:var(--e-face);color:var(--e-ink)}}"
+       ""
        ".tp-l{margin:6px 0 0;padding-inline-start:20px}.tp-l li{margin:4px 0}")
 
 

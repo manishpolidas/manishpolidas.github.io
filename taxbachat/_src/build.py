@@ -32,6 +32,7 @@ from tools import _next_year as NEXTY  # noqa: E402
 from tools import i18n  # noqa: E402
 from tools.i18n import site as I18N  # noqa: E402
 from tools.i18n import picker as PICK  # noqa: E402
+from tools import _botbar as BOTBAR  # noqa: E402
 from validate import BREAK_MODULES  # noqa: E402
 
 RESERVED = {"all", "deadlines", "topics", "for", "states", "my-list", "agent", "old-vs-new",
@@ -707,6 +708,22 @@ def menu_links():
 
 
 _HEADER = []
+MENU_ICON = ('<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">'
+             '<path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>')
+
+
+def here_link(hd, rel, code, version_of):
+    """ledger P5: marks the header's link for the page being built, or for the part of the site it is in."""
+    en, inline = rel if version_of is None else version_of, hd.partition('<select class="yr"')
+    key, how = BOTBAR.current(rel, code, version_of, TOOLBY)
+    if f'href="{C.BASE}{en}"' in inline[0].partition('<nav')[2]:
+        to, how = en, "true" if code else "page"
+    elif key == "calc" or key == "saved":
+        to = {"calc": "calculators/", "saved": "my/"}[key]
+    else:
+        return hd
+    bar = inline[0].partition("<nav")
+    return bar[0] + bar[1] + bar[2].replace(f'href="{C.BASE}{to}"', f'aria-current="{how}" href="{C.BASE}{to}"', 1) + inline[1] + inline[2]
 
 
 def header():
@@ -725,11 +742,14 @@ def header():
     _HEADER.append(
         f'<a class="skip" href="#main">Skip to content</a><header><div class="w"><div class="bar"><a class="logo" href="{B}" aria-label="{C.SITE_NAME}">{LOGO}<span class="ln">{C.SITE_NAME}</span></a>'
         f'<nav class="links" aria-label="Site">{links}{mine}'
-        f'<details class="menu"><summary>Menu</summary><div class="mp">{cols}</div></details>'
         f'<select class="yr" id="tb-yr" aria-label="Tax year for the calculators" title="Tax year for the calculators">'
         f'<option value="2026-27">2026-27</option><option value="2025-26">2025-26</option>'
         f'<option value="2024-25">2024-25</option></select>'
         f'<button class="theme" id="theme" type="button" aria-label="Dark theme" aria-pressed="false"></button>'
+        # ledger P5: the menu last (the language picker goes before the dark-mode button, page()); on phones site.js
+        # moves the tax year into its first row
+        f'<details class="menu"><summary>{MENU_ICON}<span class="mt">Menu</span></summary><div class="mp">'
+        f'<div class="yrow" id="yrow" hidden><b>Tax year for the calculators</b></div>{cols}</div></details>'
         f'</nav></div></div></header>')
     return _HEADER[0]
 
@@ -1142,10 +1162,10 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
     members = [(d["code"] or "en", d["rel"]) for d in docs]
     alts, langs = I18N.cluster(members) if len(docs) > 1 else ("", "")
     for d in docs:
-        if langs:  # the language picker, last in the header bar, which then makes room for it (has-lng, static/i18n.css)
+        if langs:  # the language picker, before the dark-mode button in the header bar, which then makes room for it (has-lng, static/i18n.css)
             pick = PICK.html(I18N.picker_versions(members), d["code"] or "en")
             a, b, c = d["parts"]
-            c = c.replace('<div class="bar">', '<div class="bar has-lng">', 1).replace('</nav></div></div></header>', pick + '</nav></div></div></header>', 1)
+            c = c.replace('<div class="bar">', '<div class="bar has-lng">', 1).replace('<button class="theme"', pick + '<button class="theme"', 1)
             d["parts"] = (a, b, c)
         # seo-multilingual L8: the picker's list goes in <head> as JSON (site.js reads #tb-langs), not as a data-langs
         # attribute on <html>, which pushed <meta charset> past the first 1024 bytes
@@ -1177,7 +1197,7 @@ def _render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, cod
     js = "".join(f'<script src="{ASSETS[s]}" defer></script>' for s in ("site.js",) + tuple(scripts))
     ldj = (f'<script type="application/ld+json">{jdump(ld)}</script>' if ld else "")
     body_m = re.sub(r"<main(?![^>]*\bid=)", '<main id="main" tabindex="-1"', body, count=1)
-    hd, ft = header() + season_strip(), footer()
+    hd, ft = here_link(header(), rel, code, version_of) + season_strip(), footer()
     # A page in a language (its versions of English pages, and offline/<code>/) is in that language throughout: the
     # header, menu and footer too, and <html lang> is the language's BCP 47 tag. So are the language guides and homes
     # of tools/languages.py at /<code>/ (page() gives them their code).
@@ -1193,6 +1213,9 @@ def _render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, cod
             return None
     elif code:
         inner = I18N.mark(code, inner)
+    # ---- BEGIN ledger P5: the phone's bottom bar
+    inner += BOTBAR.html(rel, code, version_of, TOOLBY)
+    # ---- END ledger P5
     sm = code or next((c for c in I18N.codes() if i18n.get(c)["tag"] == lang), "en")
     PUBLISHED_SEEN[rel] = first_pub  # ---- seo-schema S4: only pages that are written
     return dict(rel=rel, url=url, code=code, sitemap=sm, modified=modified, title=title, desc=desc, listed=listed,

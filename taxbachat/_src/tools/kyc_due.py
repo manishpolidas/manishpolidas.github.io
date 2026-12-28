@@ -36,7 +36,7 @@ SCAM = ("Reserve Bank of India: caution against frauds in the name of KYC updati
 CSS = (".ky-w{border:2px solid var(--red);padding:12px 14px;margin:0 0 16px;color:var(--ink)}.ky-w p{margin:0}.ky-w p+p{margin-top:8px}"
        ".ky-s{border:1px solid var(--rule);padding:14px;margin:12px 0;background:var(--paper);color:var(--ink);white-space:pre-wrap;"
        "overflow-wrap:anywhere;text-align:start}"
-       "@media screen{:root[data-skin=editorial] .out .ky-s{--ink:var(--e-ink);--rule:var(--e-ink);background:var(--e-face);color:var(--e-ink)}}"
+       ""
        ".tt.ky-t th,.tt.ky-t td{text-align:start;white-space:normal}"
        ".ky-l{margin:6px 0 0;padding-inline-start:20px}.ky-l li{margin:4px 0}")
 

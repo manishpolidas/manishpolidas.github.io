@@ -51,7 +51,7 @@ SRC = [
 CSS = (".ra-now{border:2px solid var(--red);padding:12px 14px;margin:0 0 16px;color:var(--ink)}.ra-now p{margin:0 0 6px}.ra-now p:last-child{margin:0}"
        ".ra-s{border:1px solid var(--rule);padding:14px;margin:12px 0;background:var(--paper);color:var(--ink);white-space:pre-wrap;"
        "overflow-wrap:anywhere;text-align:start}"
-       "@media screen{:root[data-skin=editorial] .out .ra-s{--ink:var(--e-ink);--rule:var(--e-ink);background:var(--e-face);color:var(--e-ink)}}"
+       ""
        ".tt.ra-t th,.tt.ra-t td{text-align:start;white-space:normal}"
        ".ra-l{margin:6px 0 0;padding-inline-start:20px}.ra-l li{margin:4px 0}")
 

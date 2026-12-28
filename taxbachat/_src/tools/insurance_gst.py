@@ -33,7 +33,7 @@ BG = ("Press Information Bureau: Insurance for All, 23 April 2026: the exemption
 S14 = ("CGST Act, 2017, as on 1 November 2026 (India Code): section 14, change in rate of tax", "https://indiacode.gov.in/items/1f98f6d0-ec9d-42f0-bd50-dc34d25998e1")
 
 CSS = (".ig-s{border:1px solid var(--rule);padding:14px;margin:12px 0;background:var(--paper);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;text-align:start}"
-       "@media screen{:root[data-skin=editorial] .out .ig-s{--ink:var(--e-ink);--rule:var(--e-ink);background:var(--e-face);color:var(--e-ink)}}"
+       ""
        ".tt.ig-t th,.tt.ig-t td{text-align:start;white-space:normal}.ig-l{margin:6px 0 0;padding-inline-start:20px}.ig-l li{margin:4px 0}")
 
 

@@ -316,10 +316,11 @@ def tools(ui):
               sel("yr", "Tax year to correct", [("2021-22", "2021-22"), ("2022-23", "2022-23"),
                                                 ("2023-24", "2023-24"), ("2024-25", "2024-25"), ("2025-26", "2025-26")],
                   pick="2021-22")
+              + seg("filed", "Did you file a return for that year?", [("yes", "Yes"), ("no", "No")])
               + fld("extra", "Income you left out", "Taxed at your slab rates. For capital gains, use the box below to "
                     "type the tax", "2,00,000")
               + fld("base", "Your taxable income in that return", "Used to find the tax rate on the extra income; "
-                    "2023-24 and later", "15,00,000")
+                    "2023-24 and later. If you never filed, any other taxable income of that year", "15,00,000")
               + seg("regime", "Regime you used", [("new", "New"), ("old", "Old")], p="regime")
               + fld("age", "Your age on 31 March of that year", "Old regime only", "30", p="age")
               + date("when", "Date you will file", "Blank is today"))
@@ -354,7 +355,7 @@ def tools(ui):
         empty="Enter the income you left out to see the cost.",
         example={"yr": "2023-24", "regime": "new", "base": "1500000", "extra": "200000", "when": "2026-12-09"},
         assume="Interest is 1% a month or part of a month under sections 234A (now 423; from the day after the original due date) and "
-               "234B (from 1 April of the assessment year) on the extra tax rounded down to ₹100 (rule 269(c) of the "
+               "234B (from 1 April of the assessment year; 234A only if you never filed a return for the year) on the extra tax rounded down to ₹100 (rule 269(c) of the "
                "Income-tax Rules, 2026, as on the interest calculator), to the day you file. Section 234C (now 425) is left out. The "
                "portal works out the exact figure. If you filed a return for 2025-26 or later, the updated return may "
                "open only after the revised window closes (see the note under the table).",
@@ -363,9 +364,9 @@ def tools(ui):
             ("How an updated return works", steps([
                 ("Who can file", "Anyone, whether or not they filed a return for the year, within 48 months from the end of "
                  "the financial year after the tax year (section 263(6) of the Income-tax Act, 2025; 139(8A) of the 1961 Act)."),
-                ("What you pay first", "The tax on the income you left out, interest under sections 234A, 234B and 234C, and "
+                ("What you pay first", "The tax on the income you left out, interest under sections 234B and 234C, and "
                  "additional tax of 25%, 50%, 60% or 70% of that tax plus interest, depending on how late you are (section "
-                 "267(5), once 140B). The challan goes in the return."),
+                 "267(5), once 140B). If you never filed for that year, also interest under 234A and the late fee. The challan goes in the return."),
                 ("What it must show", "More tax. An updated return can’t show a loss, lower your tax or raise your refund."),
                 ("After a reassessment notice", "Since the Finance Act, 2026, an updated return can be filed in reply to a "
                  "section 280 notice (148 in the 1961 Act) within the time in the notice, with a further 10%. It does not end "
@@ -392,12 +393,12 @@ def tools(ui):
              "and interest, which keeps running. An updated return costs 25% to 70% of the tax plus interest. The extra tax is additional tax, not a penalty. Early in the window (25%) it is cheaper than the 50% penalty; late in it (60% or 70%) it can cost more, but it is certain, while a penalty can be 200% and misreporting can lead to prosecution. Whether the penalty is waived for income you declare in an updated return is not settled here: ask a chartered accountant.</p>"),
             ("Worked example", "<p>Rani left ₹2 lakh of freelance income out of her 2023-24 return (taxable income ₹15 "
              "lakh, new regime). The tax on ₹17 lakh is ₹2,18,400 with cess, against ₹1,56,000 on ₹15 lakh: ₹62,400 more. "
-             "She files on 9 December 2026, in the second year (50%). Interest: 29 months of 234A from 1 August 2024, and "
-             "33 months of 234B from 1 April 2024, at 1% of ₹62,400 a month: 62 × ₹624 = ₹38,688. The extra tax is 50% × "
-             "(₹62,400 + ₹38,688) = ₹50,544. She pays ₹1,51,632 in all. If the department finds it first, the tax and interest come to ₹1,01,088 and a 50% penalty adds ₹31,200: ₹1,32,288 at least, and ₹2,25,888 or more at 200%. So at 50% the updated return costs more than the under-reporting penalty would, but it is certain, and it removes the risk of a 200% misreporting penalty and of prosecution. Had she filed in the first year, at 25%, it would have been cheaper than the penalty.</p>"),
+             "She files on 9 December 2026, in the second year (50%). She had filed on time, so there is no 234A. Interest: "
+             "33 months of 234B from 1 April 2024, at 1% of ₹62,400 a month: 33 × ₹624 = ₹20,592. The extra tax is 50% × "
+             "(₹62,400 + ₹20,592) = ₹41,496. She pays ₹1,24,488 in all. If the department finds it first, the tax and interest come to ₹82,992 and a 50% penalty adds ₹31,200: ₹1,14,192 at least, and ₹2,07,792 or more at 200%. So at 50% the updated return costs more than the under-reporting penalty would, but it is certain, and it removes the risk of a 200% misreporting penalty and of prosecution. Had she filed in the first year, at 25%, it would have been cheaper than the penalty.</p>"),
             ("Questions", faq([
                 ("What if I haven’t filed the return for that year at all?", "You can still file an updated return, "
-                 "once the belated window has ended, with the same extra tax. Before then, file a belated return, which costs "
+                 "once the belated window has ended, with the same extra tax, plus interest for filing late (234A, now 423) and the late fee of ₹1,000 or ₹5,000. Before then, file a belated return, which costs "
                  f"less: see the {tool('late-filing-fee-calculator', 'late filing fee calculator')}."),
                 ("Can I fix a deduction I forgot?", "Not with an updated return, which can’t lower tax. If the revised "
                  f"return window is still open, revise. See the {tool('revised-return-checker', 'revised return checker')}."),

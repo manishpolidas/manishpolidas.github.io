@@ -359,7 +359,7 @@ GUIDES = [
              "service in all and the employer’s share and the interest are taxed, with TDS of 10% on ₹50,000 or "
              "more. See [[transfer-epf-when-changing-jobs]] and [[epf-withdrawal-after-five-years]]."),
             ("Know the tax-free parts of the settlement", "Gratuity ₹20 lakh, leave ₹25 lakh",
-             "Gratuity, usually after five years of service, is tax-free up to ₹20 lakh over your career. Leave "
+             "Gratuity, usually after five years of service, is tax-free up to a formula amount, at most ₹20 lakh over your career. Leave "
              "encashed when you resign is tax-free up to ₹25 lakh over your career, within four limits. Pay for the "
              "last days, notice pay you receive and any bonus are taxed as salary. See [[gratuity]] and "
              "[[leave-encashment]]."),
@@ -1406,7 +1406,7 @@ GUIDES = [
         ],
         plan=year(
             ["Start a log of every sale: buy date, cost and sale price.",
-             "Tax will be nil? One Form 121 to your depository covers dividends on demat holdings. See "
+             "Tax will be nil? Give Form 121 to each company or its registrar; from 1 April 2027 one to your depository can cover listed holdings. See "
              "[[form-15g-15h]]."],
             ["Download last year’s capital gains statements from every broker and fund house."],
             ["15 June: 15% of the year’s expected tax, or pay after a gain in the next instalment."],

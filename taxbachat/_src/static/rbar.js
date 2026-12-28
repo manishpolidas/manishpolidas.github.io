@@ -70,7 +70,8 @@
 
   // A field that gets focus under the bar is moved clear of it (scroll-padding-bottom covers most cases already).
   D.addEventListener("focusin", function (e) {
-    if (!shown || bar.contains(e.target)) return;
+    // round 96: not the panel itself ("See result" focuses it): when its top already shows, this would scroll past the headline
+    if (!shown || bar.contains(e.target) || e.target === out) return;
     requestAnimationFrame(function () {
       if (!shown) return;
       var r = e.target.getBoundingClientRect(), top = bar.getBoundingClientRect().top;

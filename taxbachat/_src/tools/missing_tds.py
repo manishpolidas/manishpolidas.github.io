@@ -17,6 +17,8 @@ What is read, and where (Gazette text of the Income-tax Act, 2025; Income-tax Ru
 """
 import re
 
+import config as C
+
 VERIFIED = "2026-12-26"
 ACT = ("Income-tax Act, 2025 as published in the Gazette of India (Extraordinary, Part II, Section 1): sections 390(5) "
        "and 401 (e-Gazette)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf")
@@ -38,32 +40,42 @@ EVID = [("e_cert", "TDS certificate from them"), ("e_slip", "Payslip, interest s
         ("e_bank", "Bank statement showing the net amount received"), ("e_deal", "Contract, rent or sale agreement"),
         ("e_mail", "An email or letter from them about the TDS")]
 
-CSS = (".mt-l{margin:8px 0 0;padding-inline-start:20px}.mt-l li{margin:4px 0}.mt-m{width:100%;font:inherit;min-height:13em}"
+# round-96: the first question, and where each answer other than "not there" goes (static/t/missing-tds.js HELP)
+SYM = [("", "Choose what you see"), ("miss", "Not there, or less than they cut"), ("year", "There, but in a different year"),
+       ("name", "On my PAN, but someone else’s income"), ("alien", "An entry I don’t recognise"),
+       ("many", "Several don’t match, or I’m not sure")]
+
+CSS = (".mt-s .fld{display:block}.mt-s label{display:block;margin-bottom:8px}.mt-s select{width:100%}"
+       ".mt-l{margin:8px 0 0;padding-inline-start:20px}.mt-l li{margin:4px 0}.mt-m{width:100%;font:inherit;min-height:13em}"
        ".mt-k{margin:6px 0 12px}")
 
 
 def tools(ui):
     fs, sel, fld, chk, tool = ui.fs, ui.sel, ui.fld, ui.chk, ui.tool
+    # Round 96 F6: what you see comes first; the chaser's own boxes (#mt-q) open for "not there", or when a link fills them.
     form = (
-        fs("Who deducted it",
-           sel("who", "They are", WHO, pick="client")
-           + fld("dname", "Their name (optional)", "Goes into the letters only. Not saved or shared", "e.g. ABC Pvt Ltd",
-                 kind="text")
-           + fld("tan", "Their TAN, if you know it (optional)", "On a TDS certificate or invoice", "e.g. MUMA12345B",
-                 kind="text")
-           + fld("you", "Your name for the letters (optional)", "", "e.g. Priya Sharma", kind="text"))
-        + fs("The TDS",
+        fs("What is wrong", '<div class="mt-s">' + sel("sym", "What do you see in Form 26AS or the AIS?", SYM, pick="") + "</div>")
+        + '<div id="mt-q" hidden>'
+        + fs("The missing TDS",
              fld("amt", "TDS they cut")
              + fld("shown", "TDS from them in Form 26AS or AIS", "0 if it is not there at all")
+             + sel("who", "They are", WHO, pick="client")
+             + sel("yr", "Tax year", [("2026-27", "2026-27"), ("2025-26", "2025-26")], pick="2026-27")
              + sel("q", "Quarter it was cut in", [("q1", "April to June"), ("q2", "July to September"),
                                                    ("q3", "October to December"), ("q4", "January to March")], pick="q2")
-             + sel("yr", "Tax year", [("2026-27", "2026-27"), ("2025-26", "2025-26")], pick="2026-27")
-             + sel("pan", "Did they have your correct PAN?", [("yes", "Yes"), ("no", "No, or they had a wrong one"),
-                                                             ("ns", "Not sure")], pick="yes")
              + sel("age", "How long since the quarter ended?", [("lt2", "Under two months"), ("gt2", "Two months or more")],
-                   pick="gt2"))
-        + fs("Proof you hold", "".join(chk(k, lab) for k, lab in EVID))
-        + fs("Follow-ups", ui.date("start", "Letter 1 sent on", "Blank is today; reminders are 15 and 30 days later"))
+                   pick="gt2")
+             + sel("pan", "Did they have your correct PAN?", [("yes", "Yes"), ("no", "No, or they had a wrong one"),
+                                                             ("ns", "Not sure")], pick="yes"))
+        + ui.opt("Names for the letters",
+                 fld("dname", "Their name (optional)", "Goes into the letters only. Not saved or shared", "e.g. ABC Pvt Ltd",
+                     kind="text")
+                 + fld("tan", "Their TAN, if you know it (optional)", "On a TDS certificate or invoice", "e.g. MUMA12345B",
+                       kind="text")
+                 + fld("you", "Your name for the letters (optional)", "", "e.g. Priya Sharma", kind="text"))
+        + ui.opt("Proof you hold, and the date of letter 1", "".join(chk(k, lab) for k, lab in EVID)
+                 + ui.date("start", "Letter 1 sent on", "Blank is today; reminders are 15 and 30 days later"))
+        + "</div>"
     )
     form = re.sub(r"<(input|select|textarea)\b", r"<\1 data-nosave", form)
 
@@ -77,16 +89,16 @@ def tools(ui):
                   "tds not showing in ais", "section 401", "tenant tds", "buyer tds"],
         h1="Missing TDS chaser: tax cut but not in Form 26AS",
         lede="Your employer, bank, client, tenant or buyer cut tax from what they paid you, but it is not in your Form "
-             "26AS or AIS, so you cannot get credit for it. Tell the page who, how much and when. You get the likely "
-             "cause, three polite letters that step up, the proof to keep and calendar reminders. Nothing leaves your "
-             "browser.",
+             "26AS or AIS. Say what you see. If the TDS is missing, you get the likely cause, three polite letters, the "
+             "proof to keep and reminders. If it is something else, you get the right page. Nothing leaves your browser.",
         desc="TDS cut but missing from Form 26AS or AIS? See the likely cause, get polite letters that step up, an "
              "evidence list and follow-up reminders.",
         form=form, script="t/missing-tds.js", css=CSS, layout="stack",
-        data=dict(who=dict(WHO), cert=CERT, certOld=CERT_OLD, evid=[[k, lab] for k, lab in EVID]),
-        example={"who": "client", "dname": "ABC Pvt Ltd", "amt": 18000, "shown": 0, "q": "q2", "yr": "2026-27",
+        data=dict(who=dict(WHO), cert=CERT, certOld=CERT_OLD, evid=[[k, lab] for k, lab in EVID],
+                  due=[C.TAX_YEAR, C.DEADLINES["itr"]["iso"], C.DEADLINES["itr"]["long"], C.DEADLINES["itrbiz"]["long"]]),
+        example={"sym": "miss", "who": "client", "dname": "ABC Pvt Ltd", "amt": 18000, "shown": 0, "q": "q2", "yr": "2026-27",
                  "pan": "yes", "age": "gt2", "e_slip": "1", "e_bank": "1"},
-        empty="Enter the TDS they cut.",
+        empty="Choose what you see in Form 26AS or the AIS.",
         out_title="Why it may be missing, and what to send",
         assume="The causes are the usual ones, not a finding about your deductor. The 15 and 30 day gaps between letters "
                "are a suggestion, not a rule. The page does not see your Form 26AS, TRACES or the deductor’s records.",

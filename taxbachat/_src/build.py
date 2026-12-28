@@ -155,7 +155,7 @@ def be_rows():
     for s in BE_SALARIES:
         t, be = breakeven(s)
         out.append(f"<tr><td>{lakh(s)}</td><td class=\"n\">{inr(t) if t else 'Nil'}</td>"
-                   f"<td><b>{inr(be) if be else '—'}</b></td></tr>")
+                   f"<td><b>{inr(be) if be and t else '—'}</b></td></tr>")   # nil new-regime tax: the old can only tie
     return "".join(out)
 
 
@@ -2768,17 +2768,21 @@ def rep(key, legend, inner, *, label="Row", add="Add another", least=1, most=30,
 
 
 def calc_body():
+    # Round 96 F8: salary and age first; the deductions row (#cded) stays hidden until calc.js finds that a deduction
+    # could make the old regime cheaper, or one is already filled in (a link, or figures saved earlier).
     form = (
         '<form class="plate" id="cf" autocomplete="off" onsubmit="return false">'
-        '<fieldset class="fs"><legend>You</legend>'
-        + seg("age", "Your age", [("0", "Under 60"), ("60", "60 to 79"), ("80", "80+")], "On 31 March 2027")
-        + seg("emp", "Your employer", [("pvt", "Private"), ("govt", "Government")])
-        + '</fieldset><fieldset class="fs"><legend>Income for the year</legend>'
+        '<fieldset class="fs"><legend>Your pay</legend>'
         + fld("gross", "Gross salary", "A year, before tax. Type 15l, 15 lakh or 15,00,000", "15,00,000")
-        + fld("basic", "Basic pay plus DA", "Blank: half your salary, the floor under the labour codes", "auto")
+        + seg("age", "Your age", [("0", "Under 60"), ("60", "60 to 79"), ("80", "80+")], "On 31 March 2027")
+        + '</fieldset><details class="opt2" id="cpay"><summary><span>Other income</span> <small><span>Basic pay</span>, NPS</small></summary>'
+        '<fieldset class="fs"><legend>Income for the year</legend>'
         + fld("other", "Other income", "Interest, and rent after its 30% deduction")
+        + fld("basic", "Basic pay plus DA", "Blank: half your salary, the floor under the labour codes", "auto")
         + fld("enps", "Your employer’s NPS contribution", "Counts in both regimes, up to a share of basic")
-        + '</fieldset><fieldset class="fs"><legend>Old-regime deductions</legend>'
+        + seg("emp", "Your employer", [("pvt", "Private"), ("govt", "Government")])
+        + '</fieldset></details><details class="opt2" id="cded" hidden><summary><span>Old-regime deductions</span> <small>Optional</small></summary>'
+        '<fieldset class="fs">'
         + '<p>Only the old regime lets you take these off. Enter what you will actually pay or invest this year.</p>'
         + fld("hra", "HRA in your salary", "For the year")
         + fld("rent", "Rent you pay", "For the year")
@@ -2795,7 +2799,7 @@ def calc_body():
         + fld("g80", "Donations you can deduct, 80G", "After the 50% or 100% rule")
         + fld("oth", "Other deductions", "80DD, 80DDB, 80U, 80TTA and the rest (now sections 123 to 154)")
         + fld("pt", "Professional tax", "Up to ₹2,500")
-        + '</fieldset><p class="small"><button class="lnk" id="reset" type="button">Start again</button></p></form>'
+        + '</fieldset></details><p class="small"><button class="lnk" id="reset" type="button">Start again</button></p></form>'
     )
     out = (
         '<div class="plate out" aria-live="polite"><h2>Tax year 2026-27</h2><p class="verdict" id="verdict">Enter your salary to compare.</p>'
@@ -2835,7 +2839,8 @@ def calc_body():
         f'<section class="vs"><div class="sec"><h2>Where the old regime starts to win</h2><span>Under 60, salary only</span></div>'
         f'<table class="be" style="margin-top:12px"><thead><tr><th>Salary</th><th>Tax, new regime</th>'
         f'<th>Old regime wins once deductions pass</th></tr></thead><tbody>{be_rows()}</tbody></table>'
-        f'<p class="small">Deductions are those beyond the standard deduction. Includes 4% cess.</p></section>'
+        f'<p class="small">Deductions are those beyond the standard deduction. Includes 4% cess.</p>'
+        f'<p class="small" lang="en-IN">A dash means the new regime has no tax at that salary, so the old regime can at best match it.</p></section>'
         f'<section class="prose"><section><h2>How to choose</h2><p>With salary and no business income, you choose in the '
         f'return each year: tell your employer at the start of the year so TDS is right, and if you change your mind, '
         f'choose the other regime when you file by the due date.</p><p>With business or professional income, you can leave '
@@ -2849,6 +2854,10 @@ def build_calc():
     body = calc_body().replace("<h1>Old regime or new?</h1>", "<h1>Old regime or new?</h1>" + HIU.switch_en("old-vs-new"), 1)
     body = body.replace("</h1>", "</h1>" + f'<p class="go2"><a href="{C.BASE}professional-tax-planning/">Salaried? Plan your whole year in depth</a></p>', 1)
     body = body.replace("<h1>Old regime or new?</h1>", f"<h1>Old vs new tax regime calculator, {C.FY_LABEL}</h1>{year_line()}", 1)  # seo-titles OP-7, English only
+    # Round 96 F8, English only: the two lighter ways in.
+    body = body.replace('<div class="vs" style="margin-top:48px">', f'<p class="small">Don’t have the figures? Answer the <a href="{C.BASE}which-regime-quiz/">which '
+                        f'regime quiz</a>. Want to see what could make up the break-even amount? Use the <a href="{C.BASE}regime-breakeven-finder/">breakeven '
+                        f'finder</a>.</p><div class="vs" style="margin-top:48px">', 1)
     page("old-vs-new/", f"Old vs new tax regime calculator, {C.TAX_YEAR} | {C.SITE_NAME}",
          f"Which tax regime costs you less in {C.TAX_YEAR}, by how much, and the deductions at which the old regime wins.",
          body, scripts=rbar_scripts(True) + ("tax.js", "calc.js"), kind="tool")

@@ -73,6 +73,7 @@ const SKINS = ["classic", "editorial"];
         await page.goto(base + rel, { waitUntil: "load" });
         n++;
         if (!(await page.isVisible(btn))) bad(tag + ": print button not shown");
+        await page.evaluate(() => document.querySelectorAll("#cf details").forEach((d) => { d.hidden = false; d.open = true; }));   // round 96: deductions sit in a closed row, asked only when they matter
         if (empty) { for (const k in fill) await page.fill(k, ""); }
         else for (const k in fill) await page.fill(k, fill[k]);
         await page.waitForTimeout(250);

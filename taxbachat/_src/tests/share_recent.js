@@ -41,6 +41,7 @@ const PAGES = [
     const ctx = await fresh();
     const page = await open(ctx, base + P.rel, errs);
     await page.fill(P.salary, "15,00,000");
+    await page.evaluate(() => document.querySelectorAll("#cf details").forEach((d) => { d.open = true; }));   // round 96: deductions sit in a closed row
     for (const k in P.more) await page.fill(k, P.more[k]);
     await page.waitForTimeout(300);
     const verdict = (await page.textContent(P.verdict)).trim();

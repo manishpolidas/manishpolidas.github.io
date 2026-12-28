@@ -1,0 +1,42 @@
+{
+ "page": "old-vs-new/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "Nothing typed: deductions not asked, two boxes in view",
+   "eval": "(function(){document.querySelectorAll('#cf input').forEach(function(e){e.value='';});document.getElementById('reset').click();if(document.activeElement)document.activeElement.blur();var f=function(i,v){var e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input'))},T=function(i){return document.getElementById(i).textContent},D=document.getElementById('cded');var n=[].filter.call(document.querySelectorAll('#cf .fld'),function(x){return !x.closest('details')}).length;return D.hidden&&n===2?true:'hidden '+D.hidden+', boxes '+n;})()"
+  },
+  {
+   "name": "12,00,000: taxable 11,25,000, new tax nil by the rebate, so deductions are not asked and no break-even is named; old: 11.5L -> 12,500+1,00,000+45,000 = 1,57,500 x 1.04 = 1,63,800",
+   "eval": "(function(){document.querySelectorAll('#cf input').forEach(function(e){e.value='';});document.getElementById('reset').click();if(document.activeElement)document.activeElement.blur();var f=function(i,v){var e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input'))},T=function(i){return document.getElementById(i).textContent},D=document.getElementById('cded');f('gross','1200000');return D.hidden&&T('newTax')==='₹0'&&T('oldTax')==='₹1,63,800'&&/wins whatever you claim/.test(T('hint'))&&!/pass ₹/.test(T('hint'))?true:D.hidden+T('newTax')+T('oldTax')+T('hint');})()"
+  },
+  {
+   "name": "12,75,000: on the nil line, still not asked",
+   "eval": "(function(){document.querySelectorAll('#cf input').forEach(function(e){e.value='';});document.getElementById('reset').click();if(document.activeElement)document.activeElement.blur();var f=function(i,v){var e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input'))},T=function(i){return document.getElementById(i).textContent},D=document.getElementById('cded');f('gross','1275000');return D.hidden&&T('newTax')==='₹0'?true:D.hidden+T('newTax');})()"
+  },
+  {
+   "name": "12,75,001: ₹1 of new tax, so the old regime could win: asked",
+   "eval": "(function(){document.querySelectorAll('#cf input').forEach(function(e){e.value='';});document.getElementById('reset').click();if(document.activeElement)document.activeElement.blur();var f=function(i,v){var e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input'))},T=function(i){return document.getElementById(i).textContent},D=document.getElementById('cded');f('gross','1275001');return !D.hidden&&/wins once your deductions pass/.test(T('hint'))?true:D.hidden+T('hint');})()"
+  },
+  {
+   "name": "15,00,000: asked, closed until opened; new 60,000+... = ₹97,500 (14.25L), old 14.5L ₹2,57,400; break-even ₹5,43,748-ish as on the breakeven finder",
+   "eval": "(function(){document.querySelectorAll('#cf input').forEach(function(e){e.value='';});document.getElementById('reset').click();if(document.activeElement)document.activeElement.blur();var f=function(i,v){var e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input'))},T=function(i){return document.getElementById(i).textContent},D=document.getElementById('cded');f('gross','1500000');return !D.hidden&&!D.open&&T('newTax')==='₹97,500'&&T('oldTax')==='₹2,57,400'&&/pass ₹5,4\\d,\\d{3}/.test(T('hint'))?true:D.hidden+T('newTax')+T('oldTax')+T('hint');})()"
+  },
+  {
+   "name": "5,00,000: nil in both, not asked",
+   "eval": "(function(){document.querySelectorAll('#cf input').forEach(function(e){e.value='';});document.getElementById('reset').click();if(document.activeElement)document.activeElement.blur();var f=function(i,v){var e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input'))},T=function(i){return document.getElementById(i).textContent},D=document.getElementById('cded');f('gross','500000');return D.hidden&&/cost the same/.test(T('verdict'))?true:D.hidden+T('verdict');})()"
+  },
+  {
+   "name": "12,00,000 with 80C 1,50,000 typed: a typed deduction stays in view and still counts (10L -> 1,12,500 x 1.04 = 1,17,000)",
+   "eval": "(function(){document.querySelectorAll('#cf input').forEach(function(e){e.value='';});document.getElementById('reset').click();if(document.activeElement)document.activeElement.blur();var f=function(i,v){var e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input'))},T=function(i){return document.getElementById(i).textContent},D=document.getElementById('cded');f('gross','1200000');f('c80','150000');return !D.hidden&&T('oldTax')==='₹1,17,000'?true:D.hidden+T('oldTax');})()"
+  },
+  {
+   "name": "12,00,000 with 6,50,000 of other deductions: old 5,00,000 taxable is nil too, a tie with no claim that either wins",
+   "eval": "(function(){document.querySelectorAll('#cf input').forEach(function(e){e.value='';});document.getElementById('reset').click();if(document.activeElement)document.activeElement.blur();var f=function(i,v){var e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input'))},T=function(i){return document.getElementById(i).textContent},D=document.getElementById('cded');f('gross','1200000');f('oth','650000');return /cost the same/.test(T('verdict'))&&document.getElementById('hint').hidden?true:T('verdict')+T('hint');})()"
+  },
+  {
+   "name": "Other income only, 15,00,000 (no standard deduction): new ₹1,09,200, asked",
+   "eval": "(function(){document.querySelectorAll('#cf input').forEach(function(e){e.value='';});document.getElementById('reset').click();if(document.activeElement)document.activeElement.blur();var f=function(i,v){var e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input'))},T=function(i){return document.getElementById(i).textContent},D=document.getElementById('cded');f('other','1500000');return !D.hidden&&T('newTax')==='₹1,09,200'?true:D.hidden+T('newTax');})()"
+  }
+ ]
+}

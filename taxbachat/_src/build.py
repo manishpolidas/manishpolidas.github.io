@@ -3841,9 +3841,65 @@ def hub_recent(entries, added, n=6):
         d = datetime.date.fromisoformat(added[e["slug"]])
         return (f'<a href="{e["url"]}"><b>{E(e["name"])}</b><span>{E(e["blurb"])}</span>'
                 f'<i>Added <time datetime="{d.isoformat()}">{d.day} {d.strftime("%B %Y")}</time></i></a>')
-    return (f'<section id="tnew"><div class="sec"><h2>Recently added</h2><span><a href="{C.BASE}whats-new/">What’s new</a></span></div>'
-            f'<div class="tcards">{"".join(one(e) for e in rows[:n])}</div></section>')
+    return (f'<section id="tnew"><details class="hfold"><summary><h2>Recently added</h2></summary>'
+            f'<div class="tcards">{"".join(one(e) for e in rows[:n])}</div>'
+            f'<p class="small"><a href="{C.BASE}whats-new/">What’s new</a></p></details></section>')
 # ---- end Round 62 block ----
+
+
+# ---- BEGIN ledger P3 (calculators list: start tiles, one-line deadline, category cards) ----
+# "Start with these" on the calculators list: picked by hand (we keep no usage counts, so never call them "most used").
+HUB_START = [("income-tax-calculator", "Income tax"), ("old-vs-new", "Old vs new regime"),
+             ("in-hand-salary-calculator", "In-hand salary"), ("hra-calculator", "HRA"),
+             ("home-loan-tax-calculator", "Home loan tax"), ("share-capital-gains-calculator", "Gains on shares"),
+             ("which-itr-form", "Which ITR form"), ("advance-tax-calculator", "Advance tax")]
+# One icon per GROUPS key: the inside of a 24 x 24 outline drawing.
+HUB_ICONS = {
+    "tax": '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 14l2 2 4-4"/>',
+    "salary": '<path d="M3 6h18v12H3z"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.1M17.5 14.5v.1"/>',
+    "invest": '<path d="M4 4v16h16M8 15l4-4 3 2 5-6M16 7h4v4"/>',
+    "schemes": '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 11.5l2 2 4-4"/>',
+    "filing": '<path d="M4 5h16v14H4zM4 6.5l8 6.5 8-6.5"/>',
+    "business": '<path d="M3 8h18v11H3zM9 8V5h6v3M3 13h18"/>',
+    "nri": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/>',
+    "family": '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2c0-3 2-5 6-5s6 2 6 5v2M16 5.5a3 3 0 0 1 0 5.5M17.5 14c2.5.6 3.5 2.2 3.5 4v2"/>',
+    "money": '<path d="M3 11l9-7 9 7M5.5 9.5V20h13V9.5M10 20v-6h4v6"/>',
+    "vehicle": '<path d="M3 17v-5l2-1 2-4h9l3 4 2 1v5zM5 11h14"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/>',
+}
+
+
+def hub_icon(g):
+    return ('<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{HUB_ICONS[g]}</svg>')
+
+
+def hub_deadline():
+    """deadline_card() on one line: the date and the days left stay in view, the rest opens on a tap."""
+    card = deadline_card()
+    m = re.fullmatch(r'(<aside class="hint dlcard)("[^>]*>)<p>(<b>.*?</b>, <span data-left="[^"]*"></span>)\. (.*)</p></aside>', card, re.S)
+    if not m or "<details" in card:
+        return card
+    # "31 December 2026" is "31 Dec" on the line, so it fits a phone; the full date is in the text that opens.
+    line = re.sub(r"(\d{1,2} [A-Z][a-z]{2})[a-z]* \d{4}</b>", r"\1</b>", m[3])
+    return f'{m[1]} dlone{m[2]}<details><summary>{line}</summary><p>{m[4]}</p></details></aside>'
+
+
+def hub_start():
+    names = "".join(f'<a href="{C.BASE}{s}/">{E(n)}</a>' for s, n in HUB_START)
+    assert all(s in UI.HUB_SLUGS for s, _ in HUB_START), "HUB_START names an unknown calculator"
+    return f'<section id="tstart"><h2>Start with these</h2><div class="hstart">{names}</div></section>'
+
+
+def hub_cat(g, es, fresh):
+    """One category: a <details> that shares its name with the others, so the browser keeps one open at a time without
+    a script. The id sits inside it, so a link to #salary opens the category by itself."""
+    name, slug, _line = GROUPS[g]
+    cnt = f'{len(es)} {"calculator" if len(es) == 1 else "calculators"}'
+    return (f'<details class="tgrp" name="calc-subject"><summary class="sec">{hub_icon(g)}'
+            f'<h2>{E(name)} <span class="vh">({cnt})</span></h2>'
+            f'<span aria-hidden="true" data-n="{len(es)}">{cnt}</span></summary><div class="tin" id="{slug}">{cards(es, fresh)}'
+            f'<p class="tall"><a href="{group_url(g)}">{E(name)} on its own page</a></p></div></details>')
+# ---- END ledger P3 ----
 
 
 def build_tools():
@@ -3857,16 +3913,11 @@ def build_tools():
     for g, (name, slug, line) in GROUPS.items():
         es = [e for e in E_ if e["group"] == g or g in e.get("also", [])]
         if es:
-            cnt = f'{len(es)} {"calculator" if len(es) == 1 else "calculators"}'
-            secs.append(f'<section class="tgrp" id="{slug}"><div class="sec"><h2>'
-                        f'<a href="{group_url(g)}">{E(name)}</a> <span class="vh">({cnt})</span></h2>'
-                        f'<span aria-hidden="true" data-n="{len(es)}">{cnt}</span></div>{cards(es, fresh)}</section>')
+            secs.append(hub_cat(g, es, fresh))
     body = (
-        f'<main class="w"><article class="bp">{crumb((None, "Calculators"))}<h1>Tax calculators</h1>'
-        f'<p class="lede">{n} calculators and checkers for tax year {C.TAX_YEAR}, from your take-home pay to capital gains, '
-        f'GST and NRI rules. Each shows how it worked out the answer. Your numbers stay in this browser. '
-        f'Want a quick answer for one salary? See <a href="{C.BASE}income-tax-on-salary/">income tax by salary, from ₹5 lakh to ₹1 crore</a>.</p>'
-        f'{deadline_card()}'
+        f'<main class="w"><article class="bp hubp">{crumb((None, "Calculators"))}<h1>Tax calculators</h1>'
+        f'<p class="lede">{n} calculators and checkers for tax year <span class="ny">{C.TAX_YEAR}</span>.</p>'
+        f'{hub_deadline()}'
         f'{HUB_CSS}<div class="fx2"><label class="vh" for="tq">Find a calculator</label>'
         f'<input id="tq" type="search" placeholder="Find a calculator: HRA, gratuity, crypto, GST…" autocomplete="off" '
         f'aria-keyshortcuts="/" aria-describedby="tcount">'
@@ -3876,9 +3927,13 @@ def build_tools():
         f'<div class="tcards" id="tfavl"></div></section>'
         f'<section id="trec" hidden><div class="sec"><h2>Pick up where you left off</h2><span>Saved in this browser</span></div>'
         f'<div class="tcards" id="trecl"></div></section>'
-        f'{hub_recent(E_, added)}'
+        f'{hub_start()}'
         f'<p class="none" id="tnone" hidden>No calculator matches that. Try fewer words.</p>'
-        f'{"".join(secs)}{seo_more(WIDGET_LINE)}</article></main>'
+        f'<div class="hcats"><h2 id="tpick">Pick a subject</h2>{"".join(secs)}</div>{hub_recent(E_, added)}'
+        f'<p class="small hnote">From your take-home pay to capital gains, GST and NRI rules. Each shows how it worked out '
+        f'the answer. Your numbers stay in this browser. '
+        f'Want a quick answer for one salary? See <a href="{C.BASE}income-tax-on-salary/">income tax by salary, from ₹5 lakh to ₹1 crore</a>.</p>'
+        f'{seo_more(WIDGET_LINE)}</article></main>'
     )
     page("calculators/", f"Tax calculators for India, {C.TAX_YEAR} | {C.SITE_NAME}",
          f"{n} free income-tax, GST and money calculators for tax year {C.TAX_YEAR}: salary, HRA, capital gains, "
@@ -3887,10 +3942,15 @@ def build_tools():
         es = [e for e in E_ if e["group"] == g or g in e.get("also", [])]
         if not es:
             continue
-        body = (f'<main class="w"><article class="bp">{crumb((C.BASE + "calculators/", "Calculators"), (None, name))}'
-                f'<h1>{nw(name)}</h1><p class="lede">{E(line)}</p>{deadline_card() if g == "filing" else ""}{cards(es)}{GROUP_HUBS.get(g, "")}'
+        find = ('<div class="fx2"><label class="vh" for="tq">Find a calculator</label>'
+                f'<input id="tq" type="search" placeholder="Search these {len(es)}" autocomplete="off" aria-keyshortcuts="/" aria-describedby="tcount">'
+                '<p class="tcount" id="tcount" role="status" aria-live="polite" aria-atomic="true"></p></div>'
+                f'<p class="none" id="tnone" hidden>No calculator matches that. <a href="{C.BASE}calculators/">Search all {n}</a>.</p>'
+                if len(es) >= 20 else "")   # ledger P3: a search box on the longer category pages
+        body = (f'<main class="w"><article class="bp hubp">{crumb((C.BASE + "calculators/", "Calculators"), (None, name))}'
+                f'<h1>{nw(name)}</h1><p class="lede">{E(line)}</p>{hub_deadline() if g == "filing" else ""}{find}<section class="tgrp">{cards(es)}</section>{GROUP_HUBS.get(g, "")}'
                 f'<p class="small" style="margin-top:28px"><a href="{C.BASE}calculators/">All {n} calculators</a></p></article></main>')
-        page(f"calculators/{slug}/", f"{name} calculators, {C.TAX_YEAR} | {C.SITE_NAME}", line, body)
+        page(f"calculators/{slug}/", f"{name} calculators, {C.TAX_YEAR} | {C.SITE_NAME}", line, body, scripts=("hub.js",) if find else ())
     write("tools.json", json.dumps({"tax_year": C.TAX_YEAR, "count": n, "tools": [
         dict(slug=e["slug"], name=e["name"], group=e["group"], blurb=e["blurb"], url=C.SITE + "/" + e["slug"] + "/",
              keywords=e.get("keywords", []), example=TOOLBY[e["slug"]].get("example", {}) if e["slug"] in TOOLBY else {},

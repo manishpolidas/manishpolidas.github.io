@@ -847,3 +847,50 @@ html:root .seg button:focus-visible{outline:2px solid var(--accText);outline-off
    not only on phones (there .lnk is 32px). Built this way, so nothing moves after load. ---- */
 .doit .lnk{min-height:24px;display:inline-flex;align-items:center}
 /* ---- end go-live sweep ---- */
+/* ---- BEGIN ledger P3 ---- calculators list and its category pages */
+.hubp h1{font-family:var(--c);font-weight:600;font-size:clamp(32px,4vw,46px);line-height:1.1;letter-spacing:0;margin-top:8px;max-width:none}
+.hubp .lede{font-size:16px;margin-top:4px;color:var(--muted)}
+.hubp .fx2{margin-top:16px}
+.hubp .fx2 input{background:var(--paper);border-color:var(--ink)}
+.hubp .ny{white-space:nowrap}
+.hubp .fx2 input::placeholder{color:var(--muted);opacity:1}
+.hubp .tcount{margin:10px 0}
+.hubp .tcount:empty{margin:0;min-height:0}
+.hubp .none{padding:24px 0}
+.dlone{margin-top:12px}
+.dlone summary{cursor:pointer;font-size:14px;padding:12px 0;line-height:20px}
+.dlone p{margin:0 0 8px}
+#tstart h2,.hcats>h2,.hfold h2{font-family:var(--c);font-weight:600;font-size:24px;line-height:1.25;letter-spacing:0;margin:0}
+#tstart h2,.hcats>h2{margin:24px 0 10px}
+.hstart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hstart a{display:flex;align-items:center;min-height:48px;padding:8px 12px;background:var(--paper);border:1px solid var(--ink);border-block-end-width:3px;border-radius:2px;font-weight:600;font-size:15px;line-height:1.25;text-decoration:none}
+.hstart a:hover{text-decoration:underline;text-underline-offset:3px}
+#tfavs .tcards a,#trec .tcards a{padding:11px 0}
+#tfavs .tcards span,#trec .tcards span{display:none}
+details.tgrp{background:var(--paper);border:1px solid var(--ink)}
+details.tgrp+details.tgrp{border-block-start-width:0}
+:root .hubp details.tgrp>.sec{display:grid;grid-template-columns:24px minmax(0,1fr) 14px;gap:0 14px;align-items:center;padding:10px 14px;border:0;cursor:pointer;list-style:none;background:var(--paper);color:var(--ink)}
+.tgrp>.sec::-webkit-details-marker,.hfold>summary::-webkit-details-marker{display:none}
+.tgrp>.sec svg{grid-row:1/3;color:var(--accText)}
+:root .hubp details.tgrp>.sec h2{grid-column:2;font-family:var(--c);font-weight:600;font-size:21px;line-height:1.2;letter-spacing:0;color:inherit}
+:root .hubp details.tgrp>.sec>span{grid-column:2;font-size:14px;line-height:1.35}
+.tgrp>.sec:after,.hfold>summary:after{content:"+";content:"+" / "";font-size:22px;line-height:1;text-align:center}
+.tgrp>.sec:after{grid-column:3;grid-row:1/3}
+.tgrp[open]>.sec:after,.hfold[open]>summary:after{content:"\2212";content:"\2212" / ""}
+.tgrp>.sec:hover h2{text-decoration:underline;text-underline-offset:4px}
+:root .hubp details.tgrp[open]>.sec{position:sticky;top:0;z-index:2;background:var(--ink);color:var(--onInk)}
+:root .hubp details.tgrp[open]>.sec :is(svg,span){color:inherit}
+.tin{padding:0 14px;scroll-margin-top:72px}
+.tin .tcards a{scroll-margin-top:72px}
+.hubp .tgrp .tcards a{padding:12px 0}
+.tall{margin:0}
+.tall a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px;color:var(--accText)}
+#tnew{margin-top:24px}
+.hfold{border-block:1px solid var(--ink)}
+.hfold>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:0 14px 0 0;cursor:pointer;list-style:none}
+.hfold h2{font-size:21px}
+.hnote{margin-top:20px}
+@media(max-width:380px){.hubp .lede{font-size:15px}.dlone summary{font-size:13px}.dlone{padding-inline-start:8px}}
+@media(max-width:640px){.hstart{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.tgrp::details-content{content-visibility:visible;height:auto}.tgrp>.sec:after{display:none}:root .hubp details.tgrp[open]>.sec{position:static}}
+/* ---- END ledger P3 ---- */

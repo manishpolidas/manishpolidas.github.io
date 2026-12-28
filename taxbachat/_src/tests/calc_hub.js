@@ -108,6 +108,43 @@ const addDays = (d, n) => new Date(Date.parse(d + "T00:00:00Z") + n * 864e5).toI
   ok(cleared.t === "" && !cleared.tnew && cleared.grp, "after clearing the search: " + JSON.stringify(cleared));
   await p.context().close();
 
+  // Categories (ledger P3): closed at first, one open at a time, opened by a search and by a link to them, with or
+  // without JavaScript; every calculator's link is in the HTML; a closed page is short on a phone.
+  const tools = JSON.parse(fs.readFileSync(path.join(SITE, "tools.json"), "utf8")).tools;
+  const gone = tools.filter((t) => !html.includes('data-s="' + t.slug + '"'));
+  ok(!gone.length, "calculators with no link on the list: " + gone.map((t) => t.slug));
+  const openIds = (p) => p.evaluate(() => [...document.querySelectorAll("details.tgrp[open] .tin")].map((x) => x.id).join());
+  for (const js of [true, false]) {
+    const tag = js ? "" : " (no JavaScript)";
+    const c = await open(null, { viewport: { width: 390, height: 844 }, javaScriptEnabled: js });
+    ok((await openIds(c)) === "", "a category is open at first" + tag);
+    const h = await c.evaluate(() => document.documentElement.scrollHeight / innerHeight);
+    ok(h < 6, "the closed list is " + h.toFixed(1) + " phone screens long" + tag);
+    const sums = c.locator("details.tgrp > summary");
+    await sums.nth(1).click();
+    await sums.nth(4).click();
+    ok((await openIds(c)) === "filing", "one category open at a time: " + (await openIds(c)) + tag);
+    if (js) {
+      await c.waitForTimeout(100);
+      const top = await sums.nth(4).evaluate((s) => s.getBoundingClientRect().top);
+      ok(top >= -1 && top < 844, "the tapped heading left the screen: " + top);
+      await c.fill("#tq", "crypto tax");
+      ok(await c.evaluate(() => [...document.querySelectorAll("details.tgrp:not([hidden])")].every((d) => d.open)), "a match is inside a closed category");
+      await c.fill("#tq", "");
+      ok((await openIds(c)) === "filing", "clearing the search did not put back the open category: " + (await openIds(c)));
+    }
+    await c.goto(base + "calculators/?x#nri", { waitUntil: "load" });
+    await c.waitForTimeout(100);
+    ok((await openIds(c)) === "nri", "a link to #nri did not open it" + tag);
+    await c.context().close();
+  }
+  const cp = await open(null);
+  await cp.goto(base + "calculators/salary/", { waitUntil: "load" });
+  await cp.fill("#tq", "gratuity");
+  const cn = await cp.evaluate(() => [document.querySelectorAll(".tcards a:not([hidden])").length, document.querySelectorAll(".tcards a").length]);
+  ok(cn[0] > 0 && cn[0] < cn[1], "search on a category page: " + cn);
+  await cp.context().close();
+
   // On a touch phone the hint stays hidden.
   const ph = await open(null, { viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
   ok(await ph.evaluate(() => document.getElementById("tkh").hidden), "the / hint shows on a touch phone");

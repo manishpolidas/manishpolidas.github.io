@@ -45,9 +45,36 @@
     $("trec").hidden = false;
   }
 
+  // ---- BEGIN ledger P3: categories are <details> that share a name (one open at a time)
+  var cats = [].slice.call(D.querySelectorAll("details.tgrp")), was = null, finding = false;
+  // Closing a long category above the one you tap must not move the tapped heading out of view.
+  cats.forEach(function (d) {
+    d.querySelector("summary").addEventListener("click", function () {
+      var s = this, top = s.getBoundingClientRect().top;
+      requestAnimationFrame(function () {
+        var by = s.getBoundingClientRect().top - top;
+        if (Math.abs(by) > 1) window.scrollBy({ top: by, behavior: "instant" });
+      });
+    });
+  });
+  // While you search, every category with a match is open; clearing the search puts back the one you had open.
+  function openAll(on) {
+    if (on && !finding) was = cats.filter(function (d) { return d.open; })[0] || null;
+    if (on) cats.forEach(function (d) { d.removeAttribute("name"); d.open = !d.hidden; });
+    else if (finding) cats.forEach(function (d) { d.open = d === was; d.setAttribute("name", "calc-subject"); });
+    finding = on;
+  }
+  // A link to #salary opens that category (newer browsers do this by themselves, as the id is inside the <details>).
+  function openHash() {
+    var t = location.hash.length > 1 && $(location.hash.slice(1)), d = t && t.closest("details.tgrp");
+    if (d && !d.open) { d.open = true; t.scrollIntoView(); }
+  }
+  openHash();
+  window.addEventListener("hashchange", openHash);
+  // ---- END ledger P3
   var q = $("tq");
   if (!q) return;
-  var mine = ["tfavs", "trec", "tnew"].filter(function (id) { return $(id) && !$(id).hidden; });
+  var mine = ["tfavs", "trec", "tstart", "tpick", "tnew"].filter(function (id) { return $(id) && !$(id).hidden; });
   var cnt = $("tcount"), timer = 0;
   var plural = function (n) { return n === 1 ? "calculator" : "calculators"; };
   var norm = function (s) {
@@ -77,13 +104,15 @@
       if (c) c.textContent = t;
       if (v) v.textContent = "(" + t + ")";
     });
+    openAll(!!words.length);
     $("tnone").hidden = any;
     mine.forEach(function (id) { $(id).hidden = !!words.length; });
     // The number of calculators found, shown under the box and read out politely once typing pauses.
     if (cnt) {
       clearTimeout(timer);
       var msg = !words.length ? "" : total ? total + " " + plural(total) + (total === 1 ? " matches" : " match") : "No calculators match";
-      timer = setTimeout(function () { cnt.textContent = msg; }, words.length ? 350 : 0);
+      if (words.length) timer = setTimeout(function () { cnt.textContent = msg; }, 350);
+      else cnt.textContent = "";
     }
   }
   // "/" jumps to the search, unless you are typing in another box. The hint shows only where there is a keyboard.

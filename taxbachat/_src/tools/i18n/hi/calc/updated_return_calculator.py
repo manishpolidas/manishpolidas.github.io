@@ -70,7 +70,7 @@ E = {
     "Taxed at your slab rates. For capital gains, use the box below to type the tax":
         "आपके स्लैब की दरों पर कर। पूँजीगत लाभ के लिए नीचे वाले खाने में कर डालें",
     "Your taxable income in that return": "उस रिटर्न में आपकी कर योग्य आय",
-    "Used to find the tax rate on the extra income; 2023-24 and later": "अतिरिक्त आय पर कर की दर निकालने के लिए; 2023-24 और उसके बाद",
+    "Used to find the tax rate on the extra income; 2023-24 and later. If you never filed, any other taxable income of that year": "अतिरिक्त आय पर कर की दर निकालने के लिए; 2023-24 और उसके बाद। रिटर्न भरा ही न हो तो उस साल की बाकी कर योग्य आय",
     "Regime you used": "आपने जो व्यवस्था चुनी थी", "Your age on 31 March of that year": "उस साल 31 मार्च को आपकी उम्र",
     "Old regime only": "सिर्फ़ पुरानी व्यवस्था", "Date you will file": "जिस दिन आप रिटर्न भरेंगे", "Blank is today": "खाली छोड़ें तो आज की तारीख़",
     "If you know the tax or the rate": "अगर आपको कर या दर पता है", "Extra tax on the income left out": "छूटी आय पर अतिरिक्त कर",

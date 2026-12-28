@@ -320,7 +320,7 @@ def tools(ui):
               + fld("extra", "Income you left out", "Taxed at your slab rates. For capital gains, use the box below to "
                     "type the tax", "2,00,000")
               + fld("base", "Your taxable income in that return", "Used to find the tax rate on the extra income; "
-                    "2023-24 and later", "15,00,000")
+                    "2023-24 and later. If you never filed, any other taxable income of that year", "15,00,000")
               + seg("regime", "Regime you used", [("new", "New"), ("old", "Old")], p="regime")
               + fld("age", "Your age on 31 March of that year", "Old regime only", "30", p="age")
               + date("when", "Date you will file", "Blank is today"))

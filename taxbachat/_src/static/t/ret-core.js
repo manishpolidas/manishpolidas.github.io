@@ -258,7 +258,7 @@
     }
     var pct = R.TIERS[tier - 1] + (v.notice ? 0.1 : 0);
     // Section 267(1)(a): no earlier return, interest and fee for the late return too. Section 267(3)(a): earlier return filed, only advance-tax interest.
-    var filed = v.filed !== "no", fee = filed || !(tax > 0) ? 0 : v._given.extra && v.base + v.extra <= 5e5 ? 1000 : 5000;
+    var filed = v.filed !== "no", fee = filed || !(tax > 0) ? 0 : v._given.extra && v.extra > 0 && v.base + v.extra <= 5e5 ? 1000 : 5000;
     var m234a = filed ? 0 : R.months(Date.UTC(Y, 7, 1), fd), m234b = v.nob ? 0 : R.months(Date.UTC(Y, 3, 1), fd);
     // Interest on the extra tax rounded down to ₹100 (rule 269(c)), as on the interest and late-fee calculators.
     var on = R.down100(tax), i234a = round(on * 0.01 * m234a), i234b = round(on * 0.01 * m234b);

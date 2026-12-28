@@ -687,9 +687,10 @@ function scanRules(c) {
 }
 let shared = null;
 /** One text reader for the whole tab, kept while it is in use and let go after a quiet minute. */
+/** English first: the Indian language files alone misread digits, above all 1. */
+const engFirst = (langs) => (/\beng\b/.test(langs) ? ["eng", ...langs.split("+").filter((l) => l !== "eng")].join("+") : langs);
 async function sharedOcr(langs, onProgress) {
-  // English first: the Indian language files alone misread digits, above all 1.
-  if (/\beng\b/.test(langs)) langs = ["eng", ...langs.split("+").filter((l) => l !== "eng")].join("+");
+  langs = engFirst(langs);
   if (shared?.langs !== langs) { const old = shared; shared = { langs, w: ocr(langs, (p) => shared?.tell?.(p)) }; old?.w.then((w) => w.terminate(), () => {}); shared.w.catch(() => (shared = null)); }
   const s = shared; s.tell = onProgress; clearTimeout(s.t); s.t = setTimeout(() => { if (shared === s && !s.busy) { shared = null; s.w.then((w) => w.terminate()); } }, 60000); return s.w;
 }
@@ -784,6 +785,7 @@ export async function allText(bytes, progress, o = {}) {
 /* ---------- OCR ---------- */
 export const LANGS = { eng: "English", hin: "Hindi", mar: "Marathi", ben: "Bengali", guj: "Gujarati", tam: "Tamil", tel: "Telugu", kan: "Kannada" };
 export async function ocr(langs, onProgress) {
+  langs = engFirst(langs);
   if (!window.Tesseract) await new Promise((r, j) => document.head.append(el("script", { src: V + "tesseract/tesseract.min.js", onload: r, onerror: () => j(new UserError("The text reader did not load. Check your connection.")) })));
   const w = await window.Tesseract.createWorker(langs, 1, { workerPath: V + "tesseract/worker.min.js", corePath: V + "tesseract/core/", langPath: V + "tesseract/lang", workerBlobURL: false, cacheMethod: "none", logger: (m) => m.status === "recognizing text" && onProgress?.(m.progress) });
   return w;

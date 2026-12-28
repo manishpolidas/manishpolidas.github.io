@@ -37,7 +37,7 @@ const createPdf = { mount(root, tool) {
   let timer, warned = false; const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, was = read();
   const page = el("div.doc-page", { contenteditable: "true", role: "textbox", "aria-multiline": "true", "aria-label": "Your document", spellcheck: true }), state = el("span.small", { role: "status" }), words = el("span.small");
   const style = el("style", {}, CSS.replace(/([^{}]+)\{/g, (m, s) => s.split(/,(?![^(]*\))/).map((x) => (x.trim() === "body" ? ".doc-page" : ".doc-page " + x.trim())).join(",") + "{") + ".doc-page h1,.doc-page h2,.doc-page h3{font-family:inherit;font-weight:bold}");
-  const f = fields([{ id: "name", label: "File name", type: "text", def: was?.opts?.name || "document" }, ...pageOpts({ numbers: false }), { id: "head", label: "Line at the top of every page", type: "text", placeholder: "Nothing" }], () => { frame(); later(); });
+  const f = fields([{ id: "name", label: "File name", type: "text", def: was?.opts?.name || "document" }, ...pageOpts({ numbers: false }), { id: "head", label: "Heading line repeated on each page", type: "text", placeholder: "Nothing" }], () => { frame(); later(); });
   for (const k in was?.opts || {}) if (k in f.val && k !== "name") f.set(k, was.opts[k]);
   const exec = (c, v = null) => { page.focus(); document.execCommand("styleWithCSS", false, true); document.execCommand(c, false, v); marks(); later(); };
   const insert = (h) => exec("insertHTML", h);

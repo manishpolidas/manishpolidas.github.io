@@ -52,7 +52,7 @@ const share = { mount(root) {
     try {
       for (let p = 0; p < f.size; ) { const b = new Uint8Array(await f.file.slice(p, p + 2097152).arrayBuffer()); sha.add(b); for (let k = 0; k < b.length; k += max) { await room(L.ch, 4194304); if (L.ch.readyState !== "open" || f.st !== "run") return; L.ch.send(b.subarray(k, k + max)); f.p += Math.min(max, b.length - k); soon(); } p += b.length; }
       f.st = "check"; say?.({ t: "end", id: f.id, sha: sha.hex() });
-    } catch (e) { console.warn(e); f.st = "stop"; f.why = "This file could not be read"; say?.({ t: "stop", id: f.id }); }
+    } catch (e) { console.warn(e); f.st = "stop"; f.why = "The file did not open"; say?.({ t: "stop", id: f.id }); }
     draw();
   }
   const accept = (f) => { f.st = "get"; say?.({ t: "get", id: f.id }); draw(); };

@@ -5,7 +5,7 @@ const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }, M
 const kind = (b, t) => (b[0] === 0xff && b[1] === 0xd8 ? "image/jpeg" : b[0] === 0x89 && b[1] === 0x50 ? "image/png" : b[0] === 0x52 && b[8] === 0x57 ? "image/webp" : t || "");
 async function open(f) {
   const t = kind(f.bytes, f.type); let im;
-  try { im = await loadImage(new Blob([f.bytes], { type: t })); } catch { throw new UserError(/hei[cf]/i.test(t + f.name) ? `This browser cannot read “${f.name}”. HEIC photos open in Safari. On an iPhone you can also set the camera to “Most compatible”.` : `This browser cannot read “${f.name}”.`); }
+  try { im = await loadImage(new Blob([f.bytes], { type: t })); } catch { throw new UserError(/hei[cf]/i.test(t + f.name) ? `This browser cannot read “${f.name}”. HEIC photos open in Safari. iPhones can save photos as JPG instead: look under Settings, Camera, Formats.` : `This browser cannot read “${f.name}”.`); }
   const w = im.naturalWidth || 1000, h = im.naturalHeight || Math.round(1000 * (im.height / im.width || 1)); return { im, w, h, t };
 }
 /** Shrinks in halves, so fine lines stay clean. */

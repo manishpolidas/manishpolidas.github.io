@@ -164,7 +164,7 @@ const epubToPdf = {
     { id: "cover", label: "Cover page", type: "check", def: true }, { id: "toc", label: "Contents page with links", type: "check", def: true }, { id: "breaks", label: "Start each chapter on a new page", type: "check", def: true }, { id: "justify", label: "Straight right edge", type: "check", def: true },
   ],
   async run({ file, opts: o, progress }) {
-    const O = await office(), name = stem(file.name), zip = file.bytes[0] === 0x50 && file.bytes[1] === 0x4b, b = zip ? await O.epub(file.bytes) : /\.epub$/i.test(file.name) ? (() => { throw new UserError("This EPUB is damaged and could not be opened."); })() : (/\.txt$/i.test(file.name) ? textBook : htmlBook)(O.decode(file.bytes), name);
+    const O = await office(), name = stem(file.name), zip = file.bytes[0] === 0x50 && file.bytes[1] === 0x4b, b = zip ? await O.epub(file.bytes) : /\.epub$/i.test(file.name) ? (() => { throw new UserError("This EPUB will not open. It may be damaged."); })() : (/\.txt$/i.test(file.name) ? textBook : htmlBook)(O.decode(file.bytes), name);
     try {
       const pg = pageOf(o), title = b.title || name, H = pg.size[1] - pg.margin[0] - pg.margin[2] - 2; let html = "";
       if (o.cover) html += b.cover ? `<div style="height:${H}pt;text-align:center;break-after:page"><img src="${b.cover}" style="width:100%;height:${H}pt;object-fit:contain"></div>` : `<div style="height:${H * 0.9}pt;break-after:page;text-align:center;padding-top:${H * 0.3}pt;box-sizing:border-box"><p style="font-size:2.1em;line-height:1.2;font-weight:bold;text-align:center;text-indent:0;margin:0 0 .6em">${esc(title)}</p>${b.author ? `<p style="font-size:1.2em;text-align:center;text-indent:0">${esc(b.author)}</p>` : ""}</div>`;

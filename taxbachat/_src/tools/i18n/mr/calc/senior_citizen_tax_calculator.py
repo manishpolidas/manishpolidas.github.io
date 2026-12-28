@@ -133,3 +133,11 @@ P = [
      "$1 वर्षे वयात तुम्ही $2 गटात आहात: जुन्या करप्रणालीत उत्पन्नाचे पहिले $3 फक्त रहिवाशांसाठी करमुक्त आहेत, म्हणून अनिवासींवर कर ₹2.5 लाखांपेक्षा जास्त उत्पन्नावर सुरू होतो."),
     (r"^My tax as a senior citizen for (\d{4}-\d{2}): " + A + r" in the (new|old) regime\.$", "ज्येष्ठ नागरिक म्हणून $1 साठी माझा कर: $3 करप्रणालीत $2."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "SCSS, annuity or rent":
+        "SCSS, अॅन्युइटी किंवा भाडे",
+    "Open if you have any other income":
+        "दुसरे काही उत्पन्न असेल तर उघडा",
+})

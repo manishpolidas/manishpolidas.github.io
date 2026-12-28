@@ -21,3 +21,9 @@ PAGE = dict(
         "কেৱল কৰৰ বাবে এনে বিনিয়োগ নকৰিব যাৰ লক-ইন আপুনি সহিব নোৱাৰে।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, home loan, health premium, NPS, age. Any of these can change the answer":
+        "HRA, গৃহঋণ, স্বাস্থ্য প্ৰিমিয়াম, NPS, বয়স। ইয়াৰ যিকোনো এটাই উত্তৰ সলাব পাৰে",
+})

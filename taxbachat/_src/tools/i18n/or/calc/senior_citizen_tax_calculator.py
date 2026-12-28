@@ -133,3 +133,11 @@ P = [
      "$1 ବର୍ଷ ବୟସରେ ଆପଣ $2 ଗୋଷ୍ଠୀରେ ଅଛନ୍ତି: ପୁରୁଣା ବ୍ୟବସ୍ଥାରେ ଆୟର ପ୍ରଥମ $3 କେବଳ ବାସିନ୍ଦାଙ୍କ ପାଇଁ ଟିକସମୁକ୍ତ, ତେଣୁ ଅଣବାସିନ୍ଦାଙ୍କ ଉପରେ ଟିକସ ₹2.5 ଲକ୍ଷରୁ ଅଧିକରେ ଆରମ୍ଭ ହୁଏ।"),
     (r"^My tax as a senior citizen for (\d{4}-\d{2}): " + A + r" in the (new|old) regime\.$", "ବରିଷ୍ଠ ନାଗରିକ ଭାବେ $1 ପାଇଁ ମୋ ଟିକସ: $3 ବ୍ୟବସ୍ଥାରେ $2।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "SCSS, annuity or rent":
+        "SCSS, ଆନ୍ୟୁଇଟି ବା ଭଡ଼ା",
+    "Open if you have any other income":
+        "ଅନ୍ୟ କୌଣସି ଆୟ ଥିଲେ ଖୋଲନ୍ତୁ",
+})

@@ -133,3 +133,11 @@ P = [
      "$1 ఏళ్ల వయసులో మీరు $2 గ్రూపులో ఉన్నారు: పాత విధానంలో ఆదాయంలో మొదటి $3 నివాసులకు మాత్రమే పన్ను లేనిది, కాబట్టి ప్రవాసులకు పన్ను ₹2.5 లక్షల పైన మొదలవుతుంది."),
     (r"^My tax as a senior citizen for (\d{4}-\d{2}): " + A + r" in the (new|old) regime\.$", "సీనియర్ సిటిజన్‌గా $1 కి నా పన్ను: $3 విధానంలో $2."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "SCSS, annuity or rent":
+        "SCSS, యాన్యుటీ లేదా అద్దె",
+    "Open if you have any other income":
+        "వేరే ఆదాయం ఉంటే తెరవండి",
+})

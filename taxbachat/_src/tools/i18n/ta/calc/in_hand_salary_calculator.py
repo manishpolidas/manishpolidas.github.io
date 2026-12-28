@@ -22,3 +22,9 @@ PAGE = dict(
         'இறுதியான கணக்கு உங்கள் சம்பளச் சீட்டு (payslip) தான்: சில மாதங்களில் முதலாளிகள் அதிக TDS பிடிக்கலாம்.'])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
+        "மாறும் சம்பளம், அடிப்படைச் சம்பளம், PF, வாடகை அல்லது பழைய முறை. இவற்றில் ஏதாவது பொருந்தினால் திறக்கவும்",
+})

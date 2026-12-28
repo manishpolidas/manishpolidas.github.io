@@ -184,3 +184,33 @@ P = [
     (r"^My gratuity works out at " + A + r", of which " + A + r" is tax-free\.$", "میری گریجویٹی $1 بنتی ہے، جس میں سے $2 ٹیکس سے مستثنیٰ ہے۔"),
     (r"^My gratuity paid while still in the job is " + A + r", all of it taxable\.$", "نوکری کے دوران ملی میری گریجویٹی $1 ہے، پوری قابلِ ٹیکس۔"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "<b>Less than one year is not settled.</b> Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "<b>ایک سال سے کم کی بات طے نہیں ہے۔</b> مقررہ مدت پوری ہونے پر دفعہ 53 پانچ سال کی شرط ہٹاتی ہے اور ایک سال کی کوئی کم از کم مدت نہیں بتاتی۔ مگر سرکاری پریس نوٹ کہتے ہیں کہ گریجویٹی “ایک سال کی مسلسل سروس کے بعد” شروع ہوتی ہے۔ آجر انکار کر سکتا ہے؛ اس سے وجہ تحریری طور پر مانگیں۔",
+    "This is for a written contract that ran to its end date. If you resigned early, the five-year wait may still apply.":
+        "یہ اس تحریری معاہدے کے لیے ہے جو اپنی آخری تاریخ تک چلا۔ آپ نے پہلے استعفیٰ دیا ہو، تو پانچ سال کی شرط پھر بھی لگ سکتی ہے۔",
+    "The Code does not spell out how to count part of a year, so treat this as an estimate. The tax shown on this page is on the main result, not on this figure.":
+        "کوڈ صاف نہیں بتاتا کہ ادھورا سال کیسے گنیں، اس لیے اسے اندازہ مانیں۔ اس صفحے پر دکھایا ٹیکس اصل نتیجے پر ہے، اس رقم پر نہیں۔",
+    "Contract ended, death, still working, government job":
+        "معاہدہ ختم، موت، ابھی نوکری میں، سرکاری نوکری",
+    "DA and total pay. Can raise your gratuity":
+        "DA اور کل تنخواہ۔ اس سے آپ کی گریجویٹی بڑھ سکتی ہے",
+    "Salary, regime and age":
+        "تنخواہ، نظام اور عمر",
+    "Less than one year is not settled. Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "ایک سال سے کم کی بات طے نہیں ہے۔ مقررہ مدت پوری ہونے پر دفعہ 53 پانچ سال کی شرط ہٹاتی ہے اور ایک سال کی کوئی کم از کم مدت نہیں بتاتی۔ مگر سرکاری پریس نوٹ کہتے ہیں کہ گریجویٹی “ایک سال کی مسلسل سروس کے بعد” شروع ہوتی ہے۔ آجر انکار کر سکتا ہے؛ اس سے وجہ تحریری طور پر مانگیں۔",
+})
+P += [
+    (r"^By exact time served: about (−?₹[\d,.]+)$",
+     "سروس کے ٹھیک ٹھیک وقت سے: تقریباً $1"),
+    (r"^The Code on Social Security, 2020 says gratuity for a fixed-term contract is paid “on pro rata basis”: in step with the time you worked\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "سوشل سکیورٹی کوڈ، 2020 کہتا ہے کہ مقررہ مدت کے معاہدے کی گریجویٹی “تناسب کی بنیاد پر” دی جاتی ہے: جتنے وقت آپ نے کام کیا، اسی حساب سے۔ ٹھیک $1 گننے پر: $2 × 15 ÷ 26 × $3 سال = $4$5۔"),
+    (r"^If the employee died, the Code on Social Security, 2020 says gratuity is paid “on pro rata basis”: in step with the time worked\. For disablement it does not say this\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "ملازم کی موت ہوئی ہو، تو سوشل سکیورٹی کوڈ، 2020 کہتا ہے کہ گریجویٹی “تناسب کی بنیاد پر” دی جاتی ہے: جتنے وقت کام کیا، اسی حساب سے۔ معذوری کے لیے وہ ایسا نہیں کہتا۔ ٹھیک $1 گننے پر: $2 × 15 ÷ 26 × $3 سال = $4$5۔"),
+    (r"^, held to the (−?₹[\d,.]+) ceiling$",
+     "، جو $1 کی زیادہ سے زیادہ حد تک محدود ہے"),
+    (r"^The main result on this page shows (−?₹[\d,.]+), because it counts whole years only\.$",
+     "اس صفحے کا اصل نتیجہ $1 دکھاتا ہے، کیونکہ وہ صرف پورے سال گنتا ہے۔"),
+]

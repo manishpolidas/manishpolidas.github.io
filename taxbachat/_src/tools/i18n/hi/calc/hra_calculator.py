@@ -22,3 +22,13 @@ PAGE = dict(
         "किराया समझौता (rent agreement) और किराए की रसीदें या बैंक रिकॉर्ड संभालकर रखें।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Compare the old and new regime":
+        "पुरानी और नई व्यवस्था की तुलना करें",
+    "Needs your gross salary":
+        "आपका सकल वेतन चाहिए",
+    "DA, rent that changed or part of the year, and who your landlord is, for a proof list":
+        "DA, बदला हुआ या साल के कुछ हिस्से का किराया, और मकान मालिक कौन है, सबूतों की सूची के लिए",
+})

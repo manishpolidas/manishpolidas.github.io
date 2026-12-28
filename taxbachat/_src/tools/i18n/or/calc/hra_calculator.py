@@ -22,3 +22,13 @@ PAGE = dict(
         "ଭଡ଼ା ଚୁକ୍ତିନାମା (rent agreement) ଓ ଭଡ଼ା ରସିଦ ବା ବ୍ୟାଙ୍କ ରେକର୍ଡ ସାଇତି ରଖନ୍ତୁ।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Compare the old and new regime":
+        "ପୁରୁଣା ଓ ନୂଆ ବ୍ୟବସ୍ଥା ତୁଳନା କରନ୍ତୁ",
+    "Needs your gross salary":
+        "ଆପଣଙ୍କ ମୋଟ ଦରମା ଦରକାର",
+    "DA, rent that changed or part of the year, and who your landlord is, for a proof list":
+        "DA, ବଦଳିଥିବା ବା ବର୍ଷର କିଛି ଅଂଶର ଭଡ଼ା, ଓ ଘର ମାଲିକ କିଏ, ପ୍ରମାଣ ତାଲିକା ପାଇଁ",
+})

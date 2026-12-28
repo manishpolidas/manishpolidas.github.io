@@ -117,6 +117,8 @@ P_ORDER.insert(0, "bonus-dividend-stripping-checker")
 SLUGS.append("bond-debenture-tax-calculator")
 P_ORDER.insert(0, "bond-debenture-tax-calculator")
 # ---- END round-64 bond-debenture-tax-calculator
+# ---- the payment steps (itax-advance.js)
+P_ORDER.insert(0, "advance-tax-calculator")
 CALC = {s: load(s) for s in SLUGS}
 
 

@@ -188,3 +188,9 @@ P = [
      "$1ಕ್ಕೆ ನನ್ನ ಪರಿಗಣಿತ ಲಾಭ $2. ನನ್ನ ಆದಾಯ ತೆರಿಗೆ: $4 ಪದ್ಧತಿಯಲ್ಲಿ $3."),
     (r"^My income tax: " + A + r" in the (new|old) regime\.$", "ನನ್ನ ಆದಾಯ ತೆರಿಗೆ: $2 ಪದ್ಧತಿಯಲ್ಲಿ $1."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "A shop, trading, a workshop, a food stall or contract work: choose Business. Your own trucks or tempos: choose Vehicles.":
+        "ಅಂಗಡಿ, ವಹಿವಾಟು, ವರ್ಕ್‌ಶಾಪ್, ತಿಂಡಿ ಅಂಗಡಿ ಅಥವಾ ಗುತ್ತಿಗೆ ಕೆಲಸ: ವ್ಯಾಪಾರ ಆರಿಸಿ. ನಿಮ್ಮ ಸ್ವಂತ ಟ್ರಕ್ ಅಥವಾ ಟೆಂಪೋ: ವಾಹನಗಳು ಆರಿಸಿ.",
+})

@@ -139,7 +139,7 @@ P = [
      "दूसरा ऑफ़र हर महीने ज़्यादा तय वेतन देता है ($1, जबकि $2), इसलिए $3 तभी आगे है जब आपको अपेक्षित परिवर्तनशील वेतन और स्टॉक सच में मिले।"),
     (r"^In the first year (.+?) is ahead by " + A + r" because of its joining bonus\.$", "पहले साल में जॉइनिंग बोनस की वजह से $1 $2 से आगे है।"),
     (r"^<b>Joining bonus\.</b> (.+)$", "<b>जॉइनिंग बोनस।</b> $1"),
-    (r"^(.+?): you repay " + A + r" if you leave within (\d+) months; (.+)$", "$1: $3 महीने के अंदर छोड़ने पर आपको $2 लौटाने होंगे; $4"),
+    (r"^(.+?): you repay " + A + r" if you leave within ([\d.]+) months; (.+)$", "$1: $3 महीने के अंदर छोड़ने पर आपको $2 लौटाने होंगे; $4"),
     (r"^<b>PF\.</b> (.+)$", "<b>PF।</b> $1"),
     (r"^(.+?) pays? PF on the wage ceiling only, which puts more cash in hand and less into your PF account\. The money in your PF account is not counted here\.$",
      "$1 PF सिर्फ़ वेतन सीमा (wage ceiling) पर देता है, जिससे हाथ में ज़्यादा नक़द आता है और PF खाते में कम जाता है। PF खाते का पैसा यहाँ नहीं गिना गया है।"),
@@ -156,5 +156,5 @@ P = [
     (r"^Comparing job offers: (.+?) is worth " + A + r" a year more after tax\.$", "नौकरी के ऑफ़र की तुलना: कर के बाद $1 की क़ीमत साल में $2 ज़्यादा है।"),
     (r"^(.+?): ((?:Enter your CTC to start|After employer PF, gratuity|Basic pay of ).+)$", "$1: $2"),
 ]
-P += _s(r"(.+?): you repay " + A + r" if you leave within (\d+) months\. The first-year figures assume you stay\.",
+P += _s(r"(.+?): you repay " + A + r" if you leave within ([\d.]+) months\. The first-year figures assume you stay\.",
         "$1: $3 महीने के अंदर छोड़ने पर आपको $2 लौटाने होंगे। पहले साल के आँकड़े यह मानते हैं कि आप टिके रहते हैं।")

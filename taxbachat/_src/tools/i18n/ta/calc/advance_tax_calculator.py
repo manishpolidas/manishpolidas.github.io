@@ -22,3 +22,23 @@ PAGE = dict(
         'அனுமான (presumptive) வருமானம் உள்ளவர்கள் முழு முன்கூட்டிய வரியையும் மார்ச் 15-க்குள் ஒரே தவணையில் கட்டலாம்.'])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Open e-Pay Tax on the income tax e-filing portal.":
+        "வருமான வரி e-filing போர்ட்டலில் e-Pay Tax-ஐத் திறக்கவும்.",
+    "Pay, then keep the challan: you enter it in your return.":
+        "கட்டிவிட்டு, சலானை வைத்திருங்கள்: அதை உங்கள் வருமான வரிக் கணக்கில் குறிப்பிட வேண்டும்.",
+    "300, self-assessment tax":
+        "300, சுய மதிப்பீட்டு வரி (self-assessment tax)",
+    "100, advance tax":
+        "100, முன்கூட்டிய வரி (advance tax)",
+})
+P += [
+    (r"^How to pay (−?₹[\d,.]+)$",
+     "$1 கட்டுவது எப்படி"),
+    (r"^Choose challan ITNS 280N, tax year (\d{4}-\d{2}) and minor head (300, self-assessment tax|100, advance tax)\.$",
+     "சலான் ITNS 280N, வரி ஆண்டு $1, மைனர் ஹெட் (minor head) $2 ஆகியவற்றைத் தேர்ந்தெடுக்கவும்."),
+    (r"^Choose challan ITNS 280N, tax year (\d{4}-\d{2}) and minor head (300, self-assessment tax|100, advance tax)\. Add the interest, (−?₹[\d,.]+): (−?₹[\d,.]+) in all\.$",
+     "சலான் ITNS 280N, வரி ஆண்டு $1, மைனர் ஹெட் (minor head) $2 ஆகியவற்றைத் தேர்ந்தெடுக்கவும். வட்டி $3 சேர்க்கவும்: மொத்தம் $4."),
+]

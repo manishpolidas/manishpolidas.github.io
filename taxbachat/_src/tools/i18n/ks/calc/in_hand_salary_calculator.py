@@ -22,3 +22,9 @@ PAGE = dict(
         "آخری کتھ چھےٚ تُہٕنٛزِ تنخواہ پرچی (payslip) ہٕنٛز: آجِر ہیٚکن کینٛہہ رٮ۪تن زیادٕ TDS کٹِتھ۔"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
+        "بدلوُن تنخواہ، بنیٲدی تنخواہ، PF، کرایہٕ یا پرون نظام۔ یِمو منٛزٕ کینٛہہ لاگوٗ آسہِ تیٚلہِ کھولِو",
+})

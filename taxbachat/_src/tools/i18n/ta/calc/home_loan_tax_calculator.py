@@ -162,3 +162,13 @@ P = [
      'கடன் வாங்கியவராகவும் இருந்து தன் சொந்தப் பணத்திலிருந்து கட்டும் ஒவ்வொரு இணை உரிமையாளரும், தன் சொந்த ரிட்டர்னில் தன் பங்கைக் கோருகிறார், தன் சொந்த $1, $2 வரம்புகளுடன்.'),
     (r"^My home loan saves me " + A + r" in tax this year\.$", 'என் வீட்டுக் கடன் இந்த ஆண்டு எனக்கு $1 வரியை மிச்சப்படுத்துகிறது.'),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA, EPF, 80C; பிற வருமானமும் வயதும்",
+    "Joint loan, or a loan for repairs":
+        "கூட்டுக் கடன், அல்லது பழுதுபார்ப்புக்கான கடன்",
+    "Can lower what you can claim":
+        "நீங்கள் கோரக்கூடியதை இது குறைக்கலாம்",
+})

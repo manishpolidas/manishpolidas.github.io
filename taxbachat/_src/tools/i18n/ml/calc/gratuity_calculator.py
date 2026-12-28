@@ -178,3 +178,33 @@ P = [
     (r"^My gratuity works out at " + A + r", of which " + A + r" is tax-free\.$", "എന്റെ ഗ്രാറ്റുവിറ്റി $1 ആണ്, അതിൽ $2 നികുതിയില്ലാത്തതാണ്."),
     (r"^My gratuity paid while still in the job is " + A + r", all of it taxable\.$", "ജോലിയിലിരിക്കെ ലഭിച്ച എന്റെ ഗ്രാറ്റുവിറ്റി $1 ആണ്, മുഴുവനും നികുതി ബാധകം."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "<b>Less than one year is not settled.</b> Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "<b>ഒരു വർഷത്തിൽ താഴെയുള്ളത് തീർപ്പായിട്ടില്ല.</b> നിശ്ചിത കാലാവധി തീരുമ്പോൾ വകുപ്പ് 53 അഞ്ച് വർഷത്തെ നിബന്ധന ഒഴിവാക്കുന്നു, ഒരു വർഷത്തെ കുറഞ്ഞ കാലാവധി പറയുന്നുമില്ല. എന്നാൽ ഗ്രാറ്റുവിറ്റി “ഒരു വർഷത്തെ തുടർച്ചയായ സേവനത്തിന് ശേഷം” തുടങ്ങുമെന്ന് സർക്കാർ പത്രക്കുറിപ്പുകൾ പറയുന്നു. തൊഴിലുടമ നിരസിച്ചേക്കാം; കാരണം എഴുതി ചോദിക്കുക.",
+    "This is for a written contract that ran to its end date. If you resigned early, the five-year wait may still apply.":
+        "അവസാന തീയതി വരെ നീണ്ട എഴുതപ്പെട്ട കരാറിനാണ് ഇത്. നിങ്ങൾ നേരത്തേ രാജിവച്ചെങ്കിൽ, അഞ്ച് വർഷത്തെ നിബന്ധന തുടർന്നും ബാധകമായേക്കാം.",
+    "The Code does not spell out how to count part of a year, so treat this as an estimate. The tax shown on this page is on the main result, not on this figure.":
+        "വർഷത്തിന്റെ ഭാഗം എങ്ങനെ എണ്ണണമെന്ന് കോഡ് വ്യക്തമായി പറയുന്നില്ല, അതിനാൽ ഇത് ഏകദേശ കണക്കായി കാണുക. ഈ പേജിൽ കാണിക്കുന്ന നികുതി പ്രധാന ഫലത്തിന്മേലാണ്, ഈ തുകയ്ക്കല്ല.",
+    "Contract ended, death, still working, government job":
+        "കരാർ അവസാനിച്ചു, മരണം, ഇപ്പോഴും ജോലിയിൽ, സർക്കാർ ജോലി",
+    "DA and total pay. Can raise your gratuity":
+        "DA-യും ആകെ ശമ്പളവും. ഇത് ഗ്രാറ്റുവിറ്റി കൂട്ടിയേക്കാം",
+    "Salary, regime and age":
+        "ശമ്പളം, രീതി, പ്രായം",
+    "Less than one year is not settled. Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "ഒരു വർഷത്തിൽ താഴെയുള്ളത് തീർപ്പായിട്ടില്ല. നിശ്ചിത കാലാവധി തീരുമ്പോൾ വകുപ്പ് 53 അഞ്ച് വർഷത്തെ നിബന്ധന ഒഴിവാക്കുന്നു, ഒരു വർഷത്തെ കുറഞ്ഞ കാലാവധി പറയുന്നുമില്ല. എന്നാൽ ഗ്രാറ്റുവിറ്റി “ഒരു വർഷത്തെ തുടർച്ചയായ സേവനത്തിന് ശേഷം” തുടങ്ങുമെന്ന് സർക്കാർ പത്രക്കുറിപ്പുകൾ പറയുന്നു. തൊഴിലുടമ നിരസിച്ചേക്കാം; കാരണം എഴുതി ചോദിക്കുക.",
+})
+P += [
+    (r"^By exact time served: about (−?₹[\d,.]+)$",
+     "സേവനത്തിന്റെ കൃത്യമായ സമയം അനുസരിച്ച്: ഏകദേശം $1"),
+    (r"^The Code on Social Security, 2020 says gratuity for a fixed-term contract is paid “on pro rata basis”: in step with the time you worked\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "നിശ്ചിത കാലാവധി കരാറിന്റെ ഗ്രാറ്റുവിറ്റി “ആനുപാതിക അടിസ്ഥാനത്തിൽ” നൽകണമെന്ന് സാമൂഹിക സുരക്ഷാ കോഡ്, 2020 പറയുന്നു: നിങ്ങൾ ജോലി ചെയ്ത സമയത്തിന് അനുസരിച്ച്. കൃത്യം $1 കണക്കാക്കിയാൽ: $2 × 15 ÷ 26 × $3 വർഷം = $4$5."),
+    (r"^If the employee died, the Code on Social Security, 2020 says gratuity is paid “on pro rata basis”: in step with the time worked\. For disablement it does not say this\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "ജീവനക്കാരൻ മരിച്ചാൽ, ഗ്രാറ്റുവിറ്റി “ആനുപാതിക അടിസ്ഥാനത്തിൽ” നൽകണമെന്ന് സാമൂഹിക സുരക്ഷാ കോഡ്, 2020 പറയുന്നു: ജോലി ചെയ്ത സമയത്തിന് അനുസരിച്ച്. വൈകല്യത്തിന്റെ കാര്യത്തിൽ അത് ഇങ്ങനെ പറയുന്നില്ല. കൃത്യം $1 കണക്കാക്കിയാൽ: $2 × 15 ÷ 26 × $3 വർഷം = $4$5."),
+    (r"^, held to the (−?₹[\d,.]+) ceiling$",
+     ", $1 എന്ന പരമാവധി പരിധിയിൽ ഒതുക്കിയത്"),
+    (r"^The main result on this page shows (−?₹[\d,.]+), because it counts whole years only\.$",
+     "ഈ പേജിലെ പ്രധാന ഫലം $1 കാണിക്കുന്നു, കാരണം അത് പൂർണ വർഷങ്ങൾ മാത്രം എണ്ണുന്നു."),
+]

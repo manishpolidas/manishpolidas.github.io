@@ -184,3 +184,33 @@ P = [
     (r"^My gratuity works out at " + A + r", of which " + A + r" is tax-free\.$", "منهنجي گريچوئٽي $1 بڻجي ٿي، جنهن مان $2 ٽيڪس کان آزاد آهي."),
     (r"^My gratuity paid while still in the job is " + A + r", all of it taxable\.$", "نوڪري دوران مليل منهنجي گريچوئٽي $1 آهي، سڄي ٽيڪس لائق."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "<b>Less than one year is not settled.</b> Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "<b>هڪ سال کان گهٽ جي ڳالهه طئي ناهي.</b> مقرر مدو پورو ٿيڻ تي دفعه 53 پنجن سالن جو شرط هٽائي ٿو ۽ هڪ سال جو ڪو گهٽ ۾ گهٽ مدو نٿو ٻڌائي. پر سرڪاري پريس نوٽ چون ٿا ته گريچوئٽي “هڪ سال جي لاڳيتي سروس کان پوءِ” شروع ٿئي ٿي. آجر انڪار ڪري سگهي ٿو؛ کانئس سبب لکت ۾ گهرو.",
+    "This is for a written contract that ran to its end date. If you resigned early, the five-year wait may still apply.":
+        "هي ان لکت واري معاهدي لاءِ آهي جيڪو پنهنجي آخري تاريخ تائين هليو. توهان اڳ ۾ استعيفا ڏني هجي، ته پنجن سالن جو شرط پوءِ به لڳي سگهي ٿو.",
+    "The Code does not spell out how to count part of a year, so treat this as an estimate. The tax shown on this page is on the main result, not on this figure.":
+        "ڪوڊ صاف نٿو ٻڌائي ته اڻپورو سال ڪيئن ڳڻجي، تنهنڪري ان کي اندازو سمجهو. هن صفحي تي ڏيکاريل ٽيڪس مکيه نتيجي تي آهي، هن رقم تي نه.",
+    "Contract ended, death, still working, government job":
+        "معاهدو ختم، موت، اڃا نوڪري ۾، سرڪاري نوڪري",
+    "DA and total pay. Can raise your gratuity":
+        "DA ۽ ڪل پگهار. ان سان گريچوئٽي وڌي سگهي ٿي",
+    "Salary, regime and age":
+        "پگهار، نظام ۽ عمر",
+    "Less than one year is not settled. Section 53 drops the five-year wait when a fixed term runs out and names no one-year minimum. But government press notes say gratuity starts “after one year of continuous service”. Your employer may refuse; ask for its reason in writing.":
+        "هڪ سال کان گهٽ جي ڳالهه طئي ناهي. مقرر مدو پورو ٿيڻ تي دفعه 53 پنجن سالن جو شرط هٽائي ٿو ۽ هڪ سال جو ڪو گهٽ ۾ گهٽ مدو نٿو ٻڌائي. پر سرڪاري پريس نوٽ چون ٿا ته گريچوئٽي “هڪ سال جي لاڳيتي سروس کان پوءِ” شروع ٿئي ٿي. آجر انڪار ڪري سگهي ٿو؛ کانئس سبب لکت ۾ گهرو.",
+})
+P += [
+    (r"^By exact time served: about (−?₹[\d,.]+)$",
+     "سروس جي بلڪل صحيح وقت مطابق: لڳ ڀڳ $1"),
+    (r"^The Code on Social Security, 2020 says gratuity for a fixed-term contract is paid “on pro rata basis”: in step with the time you worked\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "سوشل سيڪيورٽي ڪوڊ، 2020 چوي ٿو ته مقرر مدي جي معاهدي جي گريچوئٽي “تناسب جي بنياد تي” ڏني ويندي آهي: جيترو وقت توهان ڪم ڪيو، ان ئي حساب سان. بلڪل $1 ڳڻڻ تي: $2 × 15 ÷ 26 × $3 سال = $4$5."),
+    (r"^If the employee died, the Code on Social Security, 2020 says gratuity is paid “on pro rata basis”: in step with the time worked\. For disablement it does not say this\. Counting (.+?) exactly: (−?₹[\d,.]+) × 15 ÷ 26 × ([\d.]+) years = (−?₹[\d,.]+)((?:, held to the ₹[\d,.]+ ceiling)?)\.$",
+     "ملازم جو موت ٿيو هجي، ته سوشل سيڪيورٽي ڪوڊ، 2020 چوي ٿو ته گريچوئٽي “تناسب جي بنياد تي” ڏني ويندي آهي: جيترو وقت ڪم ڪيو، ان ئي حساب سان. معذوري لاءِ اهو ائين نٿو چوي. بلڪل $1 ڳڻڻ تي: $2 × 15 ÷ 26 × $3 سال = $4$5."),
+    (r"^, held to the (−?₹[\d,.]+) ceiling$",
+     "، جيڪا $1 جي وڌ ۾ وڌ حد تائين محدود آهي"),
+    (r"^The main result on this page shows (−?₹[\d,.]+), because it counts whole years only\.$",
+     "هن صفحي جو مکيه نتيجو $1 ڏيکاري ٿو، ڇاڪاڻ ته اهو رڳو پورا سال ڳڻي ٿو."),
+]

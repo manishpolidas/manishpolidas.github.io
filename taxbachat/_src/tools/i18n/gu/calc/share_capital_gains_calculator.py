@@ -134,7 +134,7 @@ E = {
         "સ્લેબ, ખાસ દર, રિબેટ, સરચાર્જ અને સેસ, સ્લેબ કેલ્ક્યુલેટર જેવી જ રીતે ગણેલા",
     "Less tax without them": "બાદ: એના વિનાનો ટેક્સ", "Your other income, and any other gains you entered": "તમારી બીજી આવક, અને તમે નાખેલો બીજો કોઈ નફો",
     "STT (securities transaction tax) is not deducted from the gain. Short-term gains need STT on the sale; long-term gains on listed shares need it on the purchase as well, with exceptions the government has notified. Rates are for sales from 23 July 2024.":
-        "STT (securities transaction tax) નફામાંથી બાદ થતો નથી. ટૂંકા ગાળાના નફા માટે વેચાણ પર STT જોઈએ; લિસ્ટેડ શેરના લાંબા ગાળાના નફા માટે ખરીદી પર પણ, "
+        "STT (સિક્યોરિટીઝ લેવડદેવડ ટેક્સ) નફામાંથી બાદ થતો નથી. ટૂંકા ગાળાના નફા માટે વેચાણ પર STT જોઈએ; લિસ્ટેડ શેરના લાંબા ગાળાના નફા માટે ખરીદી પર પણ, "
         "સરકારે જાહેર કરેલા અપવાદો સાથે. દર 23 જુલાઈ 2024થી થયેલા વેચાણ માટે છે.",
     "Bought": "ખરીદ્યા", "Sold": "વેચ્યા",
 }
@@ -187,3 +187,15 @@ P = [
     (r"^The first " + A + r" a year \(section 198 of the Income-tax Act, 2025; 112A before\)$", "વર્ષના પહેલા $1 (આવકવેરા અધિનિયમ, 2025ની કલમ 198; પહેલાં 112A)"),
     (r"^Tax on my share sales for (\d{4}-\d{2}): " + A + r" on gains of " + A + r"\.$", "$1માં મારા શેર વેચાણ પર ટેક્સ: $3ના નફા પર $2."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Taken as listed":
+        "લિસ્ટેડ ગણેલું",
+    "Regime and residence":
+        "વ્યવસ્થા અને નિવાસ",
+    "New, resident":
+        "નવી, નિવાસી",
+    "Inherited, a gift?":
+        "વારસામાં મળ્યું, કે ભેટ?",
+})

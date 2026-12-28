@@ -167,3 +167,13 @@ P = [
      "कर्जदार असलेला आणि स्वतःच्या पैशांतून भरणारा प्रत्येक सह-मालक आपल्या रिटर्नमध्ये स्वतःचा वाटा मागतो, स्वतःच्या $1 आणि $2 च्या मर्यादांसह."),
     (r"^My home loan saves me " + A + r" in tax this year\.$", "माझे गृहकर्ज या वर्षी माझा $1 कर वाचवते."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA, EPF, 80C; इतर उत्पन्न आणि वयही",
+    "Joint loan, or a loan for repairs":
+        "संयुक्त कर्ज, किंवा दुरुस्तीसाठी कर्ज",
+    "Can lower what you can claim":
+        "तुम्ही जितकी वजावट मागू शकता ती यामुळे कमी होऊ शकते",
+})

@@ -156,3 +156,29 @@ P = [
     (r"^My income from a let-out house this year is " + A + r" after the 30% deduction and interest\.$",
      "30% को कटौती र ब्याजपछि यस वर्ष भाडाको घरबाट मेरो आय $1 छ।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.":
+        "ढिलो रिटर्न भर्दैमा घरको घाटा रद्द हुँदैन (धारा 121 मा यसको उल्लेख छैन)। तर ढिलो भर्ने जागिरेमाथि नयाँ व्यवस्थामा कर लाग्छ, जहाँ यो पृष्ठले घाटा अगाडि नसर्ने मान्छ।",
+    "<b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "<b>पहिलेको घाटा कहाँबाट आयो हेर्नुहोस्।</b> तपाईं आफैं बस्ने घरको ऋणको ब्याजबाट भएको घाटा नयाँ व्यवस्थामा घट्दैन (धारा 202(2)(b))। तपाईंको घाटा त्यस्तो हो भने, नयाँ व्यवस्थाको कर यहाँ देखाएभन्दा बढी हुनेछ।",
+    "Empty months, co-owners or unpaid rent":
+        "खाली महिना, सह-मालिक वा नपाएको भाडा",
+    "Also a rent below the market":
+        "बजारभन्दा कम भाडा पनि",
+    "Earlier interest or loss":
+        "पहिलेको ब्याज वा घाटा",
+    "Before it was finished":
+        "घर पूरा हुनुअघिको",
+    "Matters above ₹50,000 a month":
+        "महिनाको ₹50,000 भन्दा बढी भए महत्त्वपूर्ण",
+    "Check where the earlier loss came from. The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "पहिलेको घाटा कहाँबाट आयो हेर्नुहोस्। तपाईं आफैं बस्ने घरको ऋणको ब्याजबाट भएको घाटा नयाँ व्यवस्थामा घट्दैन (धारा 202(2)(b))। तपाईंको घाटा त्यस्तो हो भने, नयाँ व्यवस्थाको कर यहाँ देखाएभन्दा बढी हुनेछ।",
+})
+P += [
+    (r"^<b>Another reading\.</b> Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the (<a [^>]+>)vacancy and unpaid rent checker</a> shows both\.$",
+     "<b>अर्को व्याख्या।</b> भाडा “यसरी खाली रहेको कारणले” कम हुँदा धारा 21(2) ले यो राहत दिन्छ। खाली महिना नभए पनि तपाईंको भाडा $1 भन्दा कम हुन्थ्यो, त्यसैले अधिकारीले खाली रहनु कारण होइन भनेर $2 लाई वार्षिक मूल्य मान्न सक्छन्। यो पृष्ठले तपाईंले पाएको भाडा लिन्छ; $3खाली घर र नपाएको भाडाको जाँच</a> ले दुवै देखाउँछ।"),
+    (r"^(−?₹[\d,.]+)nother reading\. Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the vacancy and unpaid rent checker shows both\.$",
+     "अर्को व्याख्या। भाडा “यसरी खाली रहेको कारणले” कम हुँदा धारा 21(2) ले यो राहत दिन्छ। खाली महिना नभए पनि तपाईंको भाडा $1 भन्दा कम हुन्थ्यो, त्यसैले अधिकारीले खाली रहनु कारण होइन भनेर $2 लाई वार्षिक मूल्य मान्न सक्छन्। यो पृष्ठले तपाईंले पाएको भाडा लिन्छ; खाली घर र नपाएको भाडाको जाँच ले दुवै देखाउँछ।"),
+]

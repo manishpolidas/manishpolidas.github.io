@@ -22,3 +22,9 @@ PAGE = dict(
         "آخري ڳالهه توهان جي پگهار سلپ (payslip) جي آهي: آجر ڪجهه مهينن ۾ وڌيڪ TDS ڪٽي سگهن ٿا."])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
+        "بدلجندڙ پگهار، بنيادي پگهار، PF، ڪرايو يا پراڻو نظام. انهن مان ڪجهه به لاڳو هجي ته کوليو",
+})

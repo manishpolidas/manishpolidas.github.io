@@ -22,3 +22,13 @@ PAGE = dict(
         "کرایہٕ ایگریمنٹ (rent agreement) تہٕ کرایہٕ رسیدہٕ یا بینک ریکارڈ تھٲوِو سنبھٲلِتھ۔"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Compare the old and new regime":
+        "پرون تہٕ نۆو نظام کٔرِو مُقابلہٕ",
+    "Needs your gross salary":
+        "تُہٕنٛز کُل تنخواہ چھےٚ ضروری",
+    "DA, rent that changed or part of the year, and who your landlord is, for a proof list":
+        "DA، بدلیوٚومُت یا ؤرِیہِ کِس کینٛہہ حِصس ہُنٛد کرایہٕ، تہٕ مکان مٲلِک کُس چھُ، ثبوتن ہٕنٛزِ فہرستہِ خٲطرٕ",
+})

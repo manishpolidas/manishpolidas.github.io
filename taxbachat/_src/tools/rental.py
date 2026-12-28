@@ -20,11 +20,6 @@ CSS = (".rent-w .fld.sg{grid-template-columns:minmax(0,1fr)}"
        ".rent-w .seg button{white-space:normal;height:auto;min-height:40px;padding:6px 8px;line-height:1.25}")
 
 
-def _en(text):   # round-105
-    """New words, in English on every language page."""
-    return f'<span lang="en-IN">{text}</span>'
-
-
 def _w(inner):
     return f'<div class="rent-w">{inner}</div>'
 
@@ -52,23 +47,23 @@ def _let(ui):
                  + fld("other", "Other income a year", "Interest and other income taxed at slab rates")
                  + fld("ded", "Old-regime deductions", "80C, 80D, NPS and the rest (now sections 123 to 154), for the old regime only")
                  + fld("age", "Your age on 31 March 2027", "", "30", p="age"))
-        + ui.opt(_en("Empty months, co-owners or unpaid rent"),
+        + ui.opt("Empty months, co-owners or unpaid rent",
                  fld("months", "Months the home was let out", "Blank means all 12. Fewer means it stood empty for part of the year", "12", dec=True)
                  + fld("share", "Your share of the home, %", "Co-owners each report their own share. Blank means you own all of it", "100", dec=True)
                  + fld("unreal", "Rent you could not recover this year", "Rent a tenant never paid, which you tried to recover. See the rules below")
                  + fld("exp", "Rent it could fetch each month", "Only if it is more than the rent you get, for example a rent below the market. Blank: the rent you get"),
-                 _en("Also a rent below the market"))
-        + ui.opt(_en("Earlier interest or loss"),
+                 "Also a rent below the market")
+        + ui.opt("Earlier interest or loss",
                  sel("prey", "Interest paid before the home was finished", [("0", "None"), ("1", "Home finished this year: part 1 of 5"),
                                                                               ("2", "Finished last year: part 2 of 5"), ("3", "Finished 2 years ago: part 3 of 5"),
                                                                               ("4", "Finished 3 years ago: part 4 of 5"), ("5", "Finished 4 years ago: part 5 of 5")],
                      "It is claimed in five equal parts from the year the home is finished", pick="0")
                  + fld("pre", "Total interest paid before it was finished", "All of it, from your lender’s certificates")
                  + fld("bf", "House property loss brought forward", "From earlier tax years, up to 8 years back; used against this year’s rent first"),
-                 _en("Before it was finished"))
+                 "Before it was finished")
         + ui.opt("Your tenant", _w(seg("tenant", "Who pays you rent", [("ind", "An individual or HUF"), ("co", "A company, firm or audited business")],
                                        "Decides the TDS rate, if any")),
-                 _en("Matters above ₹50,000 a month"))
+                 "Matters above ₹50,000 a month")
     )
     example_tbl = ui.table(["Step", "Amount"], [
         ["Rent: ₹30,000 × 12 months", "₹3,60,000"], ["Less property tax paid", "−₹20,000"], ["Net annual value", "₹3,40,000"],

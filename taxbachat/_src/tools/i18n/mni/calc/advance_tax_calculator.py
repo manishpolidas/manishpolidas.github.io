@@ -22,3 +22,23 @@ PAGE = dict(
         "ꯄ꯭ꯔꯦꯁꯝꯄꯇꯤꯚ ꯏꯟꯀꯝ ꯂꯩꯕꯁꯤꯡꯅ ꯑꯦꯗꯚꯥꯟꯁ ꯇꯦꯛꯁ ꯄꯨꯝꯅꯃꯛ 15 ꯃꯥꯔꯆ ꯐꯥꯎꯕ ꯑꯃꯨꯛ ꯑꯃꯗ ꯄꯤꯕ ꯌꯥꯏ꯫"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Open e-Pay Tax on the income tax e-filing portal.":
+        "ꯏꯟꯀꯝ ꯇꯦꯛꯁꯀꯤ ꯏ-ꯐꯥꯏꯂꯤꯡ ꯄꯣꯔꯇꯜꯗ e-Pay Tax ꯍꯥꯡꯗꯣꯛꯎ꯫",
+    "Pay, then keep the challan: you enter it in your return.":
+        "ꯄꯤꯕꯤꯌꯨ, ꯑꯗꯨꯒ ꯆꯂꯥꯟ ꯊꯝꯕꯤꯌꯨ: ꯃꯁꯤ ꯔꯤꯇꯔꯟꯗ ꯏꯁꯤꯟꯒꯗꯕꯅꯤ꯫",
+    "300, self-assessment tax":
+        "300, ꯁꯦꯜꯐ-ꯑꯦꯁꯦꯁꯃꯦꯟꯠ ꯇꯦꯛꯁ (self-assessment tax)",
+    "100, advance tax":
+        "100, ꯑꯦꯗꯚꯥꯟꯁ ꯇꯦꯛꯁ (advance tax)",
+})
+P += [
+    (r"^How to pay (−?₹[\d,.]+)$",
+     "$1 ꯀꯔꯝꯅ ꯄꯤꯒꯗꯒꯦ"),
+    (r"^Choose challan ITNS 280N, tax year (\d{4}-\d{2}) and minor head (300, self-assessment tax|100, advance tax)\.$",
+     "ꯆꯂꯥꯟ ITNS 280N, ꯇꯦꯛꯁ ꯆꯍꯤ $1 ꯑꯃꯁꯨꯡ ꯃꯥꯏꯅꯔ ꯍꯦꯗ (minor head) $2 ꯈꯟꯕꯤꯌꯨ꯫"),
+    (r"^Choose challan ITNS 280N, tax year (\d{4}-\d{2}) and minor head (300, self-assessment tax|100, advance tax)\. Add the interest, (−?₹[\d,.]+): (−?₹[\d,.]+) in all\.$",
+     "ꯆꯂꯥꯟ ITNS 280N, ꯇꯦꯛꯁ ꯆꯍꯤ $1 ꯑꯃꯁꯨꯡ ꯃꯥꯏꯅꯔ ꯍꯦꯗ (minor head) $2 ꯈꯟꯕꯤꯌꯨ꯫ ꯏꯟꯇꯔꯦꯁꯠ $3 ꯍꯥꯞꯄꯤꯌꯨ: ꯑꯄꯨꯟꯕ $4꯫"),
+]

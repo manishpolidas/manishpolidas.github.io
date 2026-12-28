@@ -22,3 +22,23 @@ PAGE = dict(
         "प्रेजाम्पटिभ (presumptive) आय दंनाय मानसिफोरा गासै एडभान्स खाजनाखौ 15 मार्स सिम खेबसेयाव होनो हायो।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Open e-Pay Tax on the income tax e-filing portal.":
+        "आयखाजना इ-फाइलिं पर्टेलआव इ-पे टेक्स (e-Pay Tax) खुलि।",
+    "Pay, then keep the challan: you enter it in your return.":
+        "हो, बेनि उनाव चालानखौ लाखि: बेखौ रिटार्नआव सोनांगोन।",
+    "300, self-assessment tax":
+        "300, सेल्फ-एसेसमेन्ट खाजना (self-assessment tax)",
+    "100, advance tax":
+        "100, एडभान्स खाजना (advance tax)",
+})
+P += [
+    (r"^How to pay (−?₹[\d,.]+)$",
+     "$1 खौ माबोरै होनो"),
+    (r"^Choose challan ITNS 280N, tax year (\d{4}-\d{2}) and minor head (300, self-assessment tax|100, advance tax)\.$",
+     "चालान ITNS 280N, खाजना बोसोर $1 आरो माइनर हेड (minor head) $2 सायख।"),
+    (r"^Choose challan ITNS 280N, tax year (\d{4}-\d{2}) and minor head (300, self-assessment tax|100, advance tax)\. Add the interest, (−?₹[\d,.]+): (−?₹[\d,.]+) in all\.$",
+     "चालान ITNS 280N, खाजना बोसोर $1 आरो माइनर हेड (minor head) $2 सायख। सुद $3 दाजाब: गासै $4।"),
+]

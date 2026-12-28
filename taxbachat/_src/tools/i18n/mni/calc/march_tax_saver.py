@@ -21,3 +21,9 @@ PAGE = dict(
         "ꯅꯍꯥꯛꯅ ꯈꯥꯡꯕ ꯉꯝꯗꯕ ꯂꯣꯛ-ꯏꯟ ꯂꯩꯕ ꯏꯟꯚꯦꯁꯠꯃꯦꯟꯠ ꯇꯦꯛꯁ ꯈꯛꯀꯤꯗꯃꯛ ꯇꯧꯒꯅꯨ꯫"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, home loan, health premium, NPS, age. Any of these can change the answer":
+        "HRA, ꯌꯨꯝꯒꯤ ꯂꯣꯟ, ꯍꯦꯜꯊ ꯄ꯭ꯔꯤꯃꯤꯌꯝ, NPS, ꯆꯍꯤ꯫ ꯃꯁꯤꯁꯤꯡ ꯑꯁꯤꯒꯤ ꯑꯃꯍꯦꯛꯇꯅ ꯄꯥꯎꯈꯨꯝ ꯍꯣꯡꯍꯟꯕ ꯌꯥꯏ",
+})

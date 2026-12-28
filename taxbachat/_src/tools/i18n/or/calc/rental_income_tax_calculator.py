@@ -156,3 +156,29 @@ P = [
     (r"^My income from a let-out house this year is " + A + r" after the 30% deduction and interest\.$",
      "30% କଟାଣ ଓ ସୁଧ ପରେ ଏ ବର୍ଷ ଭଡ଼ା ଘରୁ ମୋ ଆୟ $1।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.":
+        "କେବଳ ବିଳମ୍ବରେ ରିଟର୍ନ ଦାଖଲ କଲେ ଘରର କ୍ଷତି ବାତିଲ ହୁଏ ନାହିଁ (ଧାରା 121 ରେ ଏହାର ଉଲ୍ଲେଖ ନାହିଁ)। କିନ୍ତୁ ବିଳମ୍ବରେ ଦାଖଲ କରୁଥିବା ଦରମାଭୋଗୀଙ୍କ ଉପରେ ନୂଆ ବ୍ୟବସ୍ଥାରେ ଟିକସ ଲାଗେ, ଯେଉଁଠି ଏହି ପୃଷ୍ଠା କ୍ଷତି ଆଗକୁ ଯାଏ ନାହିଁ ବୋଲି ଧରେ।",
+    "<b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "<b>ଆଗର କ୍ଷତି କେଉଁଠୁ ଆସିଲା ଦେଖନ୍ତୁ।</b> ଆପଣ ନିଜେ ରହୁଥିବା ଘରର ଋଣ ସୁଧରୁ ହୋଇଥିବା କ୍ଷତି ନୂଆ ବ୍ୟବସ୍ଥାରେ କମେ ନାହିଁ (ଧାରା 202(2)(b))। ଆପଣଙ୍କର ସେପରି ହେଲେ, ନୂଆ ବ୍ୟବସ୍ଥାର ଟିକସ ଏଠାରେ ଦେଖାଯାଇଥିବାଠାରୁ ଅଧିକ ହେବ।",
+    "Empty months, co-owners or unpaid rent":
+        "ଖାଲି ମାସ, ସହ-ମାଲିକ ବା ନମିଳିଥିବା ଭଡ଼ା",
+    "Also a rent below the market":
+        "ବଜାରଠାରୁ କମ୍ ଭଡ଼ା ମଧ୍ୟ",
+    "Earlier interest or loss":
+        "ଆଗର ସୁଧ ବା କ୍ଷତି",
+    "Before it was finished":
+        "ଘର ସମ୍ପୂର୍ଣ୍ଣ ହେବା ପୂର୍ବର",
+    "Matters above ₹50,000 a month":
+        "ମାସକୁ ₹50,000 ରୁ ଅଧିକ ହେଲେ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ",
+    "Check where the earlier loss came from. The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "ଆଗର କ୍ଷତି କେଉଁଠୁ ଆସିଲା ଦେଖନ୍ତୁ। ଆପଣ ନିଜେ ରହୁଥିବା ଘରର ଋଣ ସୁଧରୁ ହୋଇଥିବା କ୍ଷତି ନୂଆ ବ୍ୟବସ୍ଥାରେ କମେ ନାହିଁ (ଧାରା 202(2)(b))। ଆପଣଙ୍କର ସେପରି ହେଲେ, ନୂଆ ବ୍ୟବସ୍ଥାର ଟିକସ ଏଠାରେ ଦେଖାଯାଇଥିବାଠାରୁ ଅଧିକ ହେବ।",
+})
+P += [
+    (r"^<b>Another reading\.</b> Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the (<a [^>]+>)vacancy and unpaid rent checker</a> shows both\.$",
+     "<b>ଅନ୍ୟ ଏକ ବ୍ୟାଖ୍ୟା।</b> ଭଡ଼ା “ଏପରି ଖାଲି ରହିବା ଯୋଗୁଁ” କମ୍ ହେଲେ ଧାରା 21(2) ଏହି ରିଲିଫ୍ ଦିଏ। ଖାଲି ମାସ ନଥିଲେ ମଧ୍ୟ ଆପଣଙ୍କ ଭଡ଼ା $1 ରୁ କମ୍ ହୋଇଥାଆନ୍ତା, ତେଣୁ ଅଧିକାରୀ କହିପାରନ୍ତି ଯେ ଖାଲି ରହିବା କାରଣ ନୁହେଁ, ଏବଂ $2 କୁ ବାର୍ଷିକ ମୂଲ୍ୟ ଧରିପାରନ୍ତି। ଏହି ପୃଷ୍ଠା ଆପଣ ପାଇଥିବା ଭଡ଼ା ନିଏ; $3ଖାଲି ଘର ଓ ନମିଳିଥିବା ଭଡ଼ା ଯାଞ୍ଚ</a> ଦୁଇଟି ଯାକ ଦେଖାଏ।"),
+    (r"^(−?₹[\d,.]+)nother reading\. Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the vacancy and unpaid rent checker shows both\.$",
+     "ଅନ୍ୟ ଏକ ବ୍ୟାଖ୍ୟା। ଭଡ଼ା “ଏପରି ଖାଲି ରହିବା ଯୋଗୁଁ” କମ୍ ହେଲେ ଧାରା 21(2) ଏହି ରିଲିଫ୍ ଦିଏ। ଖାଲି ମାସ ନଥିଲେ ମଧ୍ୟ ଆପଣଙ୍କ ଭଡ଼ା $1 ରୁ କମ୍ ହୋଇଥାଆନ୍ତା, ତେଣୁ ଅଧିକାରୀ କହିପାରନ୍ତି ଯେ ଖାଲି ରହିବା କାରଣ ନୁହେଁ, ଏବଂ $2 କୁ ବାର୍ଷିକ ମୂଲ୍ୟ ଧରିପାରନ୍ତି। ଏହି ପୃଷ୍ଠା ଆପଣ ପାଇଥିବା ଭଡ଼ା ନିଏ; ଖାଲି ଘର ଓ ନମିଳିଥିବା ଭଡ଼ା ଯାଞ୍ଚ ଦୁଇଟି ଯାକ ଦେଖାଏ।"),
+]

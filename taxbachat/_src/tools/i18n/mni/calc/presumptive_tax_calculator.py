@@ -194,3 +194,9 @@ P = [
      "$1ꯒꯤꯗꯃꯛ ꯑꯩꯒꯤ ꯂꯧꯕ ꯄ꯭ꯔꯐꯤꯠ $2 ꯑꯣꯏꯔꯦ꯫ ꯑꯩꯒꯤ ꯏꯟꯀꯝ ꯇꯦꯛꯁ: $4 ꯔꯦꯖꯤꯝꯗ $3."),
     (r"^My income tax: " + A + r" in the (new|old) regime\.$", "ꯑꯩꯒꯤ ꯏꯟꯀꯝ ꯇꯦꯛꯁ: $2 ꯔꯦꯖꯤꯝꯗ $1."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "A shop, trading, a workshop, a food stall or contract work: choose Business. Your own trucks or tempos: choose Vehicles.":
+        "ꯗꯨꯀꯥꯟ, ꯂꯜꯂꯣꯟ, ꯋꯥꯔꯛꯁꯣꯞ, ꯆꯥꯛꯀꯤ ꯗꯨꯀꯥꯟ ꯅꯠꯇ꯭ꯔꯒ ꯊꯤꯀꯥ ꯊꯕꯛ: ꯕꯤꯖꯤꯅꯦꯁ ꯈꯟꯕꯤꯌꯨ꯫ ꯅꯍꯥꯛ ꯃꯁꯥꯒꯤ ꯇ꯭ꯔꯛ ꯅꯠꯇ꯭ꯔꯒ ꯇꯦꯝꯄꯣ: ꯒꯨꯗꯖ ꯒꯥꯗꯤ ꯈꯟꯕꯤꯌꯨ꯫",
+})

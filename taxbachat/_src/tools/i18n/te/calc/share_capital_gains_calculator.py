@@ -187,3 +187,15 @@ P = [
     (r"^The first " + A + r" a year \(section 198 of the Income-tax Act, 2025; 112A before\)$", "సంవత్సరంలో మొదటి $1 (ఆదాయపు పన్ను చట్టం, 2025 లోని సెక్షన్ 198; ఇంతకు ముందు 112A)"),
     (r"^Tax on my share sales for (\d{4}-\d{2}): " + A + r" on gains of " + A + r"\.$", "$1 లో నా షేర్ల అమ్మకాలపై పన్ను: $3 లాభంపై $2."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Taken as listed":
+        "లిస్టెడ్‌గా తీసుకున్నాం",
+    "Regime and residence":
+        "విధానం, నివాసం",
+    "New, resident":
+        "కొత్తది, నివాసి",
+    "Inherited, a gift?":
+        "వారసత్వంగా వచ్చిందా, బహుమతా?",
+})

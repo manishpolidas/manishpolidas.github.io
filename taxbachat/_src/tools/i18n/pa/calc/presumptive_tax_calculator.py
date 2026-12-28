@@ -194,3 +194,9 @@ P = [
      "$1 ਲਈ ਮੇਰਾ ਮੰਨਿਆ ਗਿਆ ਮੁਨਾਫ਼ਾ $2 ਹੈ। ਮੇਰਾ ਇਨਕਮ ਟੈਕਸ: $4 ਪ੍ਰਣਾਲੀ ਵਿੱਚ $3।"),
     (r"^My income tax: " + A + r" in the (new|old) regime\.$", "ਮੇਰਾ ਇਨਕਮ ਟੈਕਸ: $2 ਪ੍ਰਣਾਲੀ ਵਿੱਚ $1।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "A shop, trading, a workshop, a food stall or contract work: choose Business. Your own trucks or tempos: choose Vehicles.":
+        "ਦੁਕਾਨ, ਵਪਾਰ, ਵਰਕਸ਼ਾਪ, ਖਾਣ-ਪੀਣ ਦੀ ਰੇੜ੍ਹੀ ਜਾਂ ਠੇਕੇ ਦਾ ਕੰਮ: ਕਾਰੋਬਾਰ ਚੁਣੋ। ਤੁਹਾਡੇ ਆਪਣੇ ਟਰੱਕ ਜਾਂ ਟੈਂਪੂ: ਮਾਲ ਗੱਡੀਆਂ ਚੁਣੋ।",
+})

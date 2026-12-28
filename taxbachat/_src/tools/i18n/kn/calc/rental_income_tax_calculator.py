@@ -152,3 +152,29 @@ P = [
     (r"^My income from a let-out house this year is " + A + r" after the 30% deduction and interest\.$",
      "30% ಕಡಿತ ಮತ್ತು ಬಡ್ಡಿಯ ನಂತರ ಈ ವರ್ಷ ಬಾಡಿಗೆ ಮನೆಯಿಂದ ನನ್ನ ಆದಾಯ $1."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.":
+        "ತಡವಾಗಿ ಸಲ್ಲಿಸಿದ ಮಾತ್ರಕ್ಕೆ ಮನೆಯ ನಷ್ಟ ರದ್ದಾಗುವುದಿಲ್ಲ (ಸೆಕ್ಷನ್ 121 ಅದನ್ನು ಪಟ್ಟಿ ಮಾಡಿಲ್ಲ). ಆದರೆ ತಡವಾಗಿ ಸಲ್ಲಿಸುವ ಸಂಬಳದಾರರಿಗೆ ಹೊಸ ಪದ್ಧತಿಯಲ್ಲಿ ತೆರಿಗೆ ಹಾಕಲಾಗುತ್ತದೆ; ಅಲ್ಲಿ ನಷ್ಟ ಮುಂದಕ್ಕೆ ಹೋಗುವುದಿಲ್ಲ ಎಂದು ಈ ಪುಟ ಪರಿಗಣಿಸುತ್ತದೆ.",
+    "<b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "<b>ಹಿಂದಿನ ನಷ್ಟ ಎಲ್ಲಿಂದ ಬಂತು ಎಂದು ನೋಡಿ.</b> ನೀವು ವಾಸಿಸುವ ಮನೆಯ ಸಾಲದ ಬಡ್ಡಿಯಿಂದ ಆದ ನಷ್ಟವನ್ನು ಹೊಸ ಪದ್ಧತಿ ಅನುಮತಿಸುವುದಿಲ್ಲ (ಸೆಕ್ಷನ್ 202(2)(b)). ನಿಮ್ಮದು ಹಾಗಿದ್ದರೆ, ಹೊಸ ಪದ್ಧತಿಯ ತೆರಿಗೆ ಇಲ್ಲಿ ತೋರಿಸಿದ್ದಕ್ಕಿಂತ ಹೆಚ್ಚಾಗುತ್ತದೆ.",
+    "Empty months, co-owners or unpaid rent":
+        "ಖಾಲಿ ತಿಂಗಳುಗಳು, ಸಹ-ಮಾಲೀಕರು ಅಥವಾ ಸಿಗದ ಬಾಡಿಗೆ",
+    "Also a rent below the market":
+        "ಮಾರುಕಟ್ಟೆಗಿಂತ ಕಡಿಮೆ ಬಾಡಿಗೆ ಕೂಡ",
+    "Earlier interest or loss":
+        "ಹಿಂದಿನ ಬಡ್ಡಿ ಅಥವಾ ನಷ್ಟ",
+    "Before it was finished":
+        "ಮನೆ ಪೂರ್ಣಗೊಳ್ಳುವ ಮೊದಲಿನದು",
+    "Matters above ₹50,000 a month":
+        "ತಿಂಗಳಿಗೆ ₹50,000ಕ್ಕಿಂತ ಹೆಚ್ಚಿದ್ದರೆ ಮುಖ್ಯ",
+    "Check where the earlier loss came from. The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.":
+        "ಹಿಂದಿನ ನಷ್ಟ ಎಲ್ಲಿಂದ ಬಂತು ಎಂದು ನೋಡಿ. ನೀವು ವಾಸಿಸುವ ಮನೆಯ ಸಾಲದ ಬಡ್ಡಿಯಿಂದ ಆದ ನಷ್ಟವನ್ನು ಹೊಸ ಪದ್ಧತಿ ಅನುಮತಿಸುವುದಿಲ್ಲ (ಸೆಕ್ಷನ್ 202(2)(b)). ನಿಮ್ಮದು ಹಾಗಿದ್ದರೆ, ಹೊಸ ಪದ್ಧತಿಯ ತೆರಿಗೆ ಇಲ್ಲಿ ತೋರಿಸಿದ್ದಕ್ಕಿಂತ ಹೆಚ್ಚಾಗುತ್ತದೆ.",
+})
+P += [
+    (r"^<b>Another reading\.</b> Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the (<a [^>]+>)vacancy and unpaid rent checker</a> shows both\.$",
+     "<b>ಇನ್ನೊಂದು ವ್ಯಾಖ್ಯಾನ.</b> ಬಾಡಿಗೆ “ಹಾಗೆ ಖಾಲಿ ಇದ್ದ ಕಾರಣ” ಕಡಿಮೆಯಾದಾಗ ಸೆಕ್ಷನ್ 21(2) ಈ ರಿಯಾಯಿತಿ ಕೊಡುತ್ತದೆ. ಖಾಲಿ ತಿಂಗಳುಗಳಿಲ್ಲದಿದ್ದರೂ ನಿಮ್ಮ ಬಾಡಿಗೆ $1ಕ್ಕಿಂತ ಕಡಿಮೆ ಇರುತ್ತಿತ್ತು, ಆದ್ದರಿಂದ ಖಾಲಿ ಇದ್ದದ್ದು ಕಾರಣವಲ್ಲ ಎಂದು ಅಧಿಕಾರಿ ಹೇಳಿ $2 ಅನ್ನು ವಾರ್ಷಿಕ ಮೌಲ್ಯವಾಗಿ ತೆಗೆದುಕೊಳ್ಳಬಹುದು. ಈ ಪುಟ ನಿಮಗೆ ಸಿಕ್ಕ ಬಾಡಿಗೆಯನ್ನು ಬಳಸುತ್ತದೆ; $3ಖಾಲಿ ಮನೆ ಮತ್ತು ಸಿಗದ ಬಾಡಿಗೆ ಪರಿಶೀಲಕ</a> ಎರಡನ್ನೂ ತೋರಿಸುತ್ತದೆ."),
+    (r"^(−?₹[\d,.]+)nother reading\. Section 21\(2\) gives the relief when the rent is lower “owing to such vacancy”\. Your rent would be below (−?₹[\d,.]+) even with no empty months, so an officer could say vacancy isn’t the reason and use (−?₹[\d,.]+) as the annual value\. This page uses the rent you got; the vacancy and unpaid rent checker shows both\.$",
+     "ಇನ್ನೊಂದು ವ್ಯಾಖ್ಯಾನ. ಬಾಡಿಗೆ “ಹಾಗೆ ಖಾಲಿ ಇದ್ದ ಕಾರಣ” ಕಡಿಮೆಯಾದಾಗ ಸೆಕ್ಷನ್ 21(2) ಈ ರಿಯಾಯಿತಿ ಕೊಡುತ್ತದೆ. ಖಾಲಿ ತಿಂಗಳುಗಳಿಲ್ಲದಿದ್ದರೂ ನಿಮ್ಮ ಬಾಡಿಗೆ $1ಕ್ಕಿಂತ ಕಡಿಮೆ ಇರುತ್ತಿತ್ತು, ಆದ್ದರಿಂದ ಖಾಲಿ ಇದ್ದದ್ದು ಕಾರಣವಲ್ಲ ಎಂದು ಅಧಿಕಾರಿ ಹೇಳಿ $2 ಅನ್ನು ವಾರ್ಷಿಕ ಮೌಲ್ಯವಾಗಿ ತೆಗೆದುಕೊಳ್ಳಬಹುದು. ಈ ಪುಟ ನಿಮಗೆ ಸಿಕ್ಕ ಬಾಡಿಗೆಯನ್ನು ಬಳಸುತ್ತದೆ; ಖಾಲಿ ಮನೆ ಮತ್ತು ಸಿಗದ ಬಾಡಿಗೆ ಪರಿಶೀಲಕ ಎರಡನ್ನೂ ತೋರಿಸುತ್ತದೆ."),
+]

@@ -133,3 +133,11 @@ P = [
      "$1 बोसोर बैसोयाव नोंथां $2 नि दलआव दं: गोजाम बेबस्थायाव आयनि गिबि $3 थाग्राफोरनि थाखायल' खाजना-गैयि, बेनिखायनो थाग्रा नङै मानसिफोराव खाजना ₹2.5 लाखनिख्रुइ बांसिनआव जागायो।"),
     (r"^My tax as a senior citizen for (\d{4}-\d{2}): " + A + r" in the (new|old) regime\.$", "सिनियर सिटिजेन बादि $1 नि थाखाय आंनि खाजना: $3 बेबस्थायाव $2।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "SCSS, annuity or rent":
+        "SCSS, एन्युइटि एबा भारा",
+    "Open if you have any other income":
+        "गुबुन आय थाब्ला खुलि",
+})

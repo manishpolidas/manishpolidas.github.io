@@ -22,3 +22,13 @@ PAGE = dict(
         "भारा गावजानाय (rent agreement) आरो भारानि रसिद एबा बेंक रेकर्डफोर रैखा खालामना दोन।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Compare the old and new regime":
+        "गोजाम आरो गोदान बेबस्थाखौ रुजु",
+    "Needs your gross salary":
+        "नोंथांनि गासै दरमाहा नांगौ",
+    "DA, rent that changed or part of the year, and who your landlord is, for a proof list":
+        "DA, सोलायनाय एबा बोसोरनि मोनसे बाहागोनि भारा, आरो ननि मालिका सोर, फोरमाननि फारिलाइनि थाखाय",
+})

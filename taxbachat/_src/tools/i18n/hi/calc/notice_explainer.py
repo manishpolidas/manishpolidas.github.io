@@ -37,7 +37,7 @@ PAGE = dict(
         "से पहले माँगें, बाद में नहीं।"]),
           ("नक़ली नोटिस कैसे पहचानें", [
         "<b>दस्तावेज़ पहचान संख्या (DIN) जाँचें।</b> विभाग के हर असली नोटिस, आदेश या पत्र पर DIN होता है। ई-फ़ाइलिंग पोर्टल के होम पेज पर "
-        "Authenticate notice/order issued by ITD खोलकर DIN, तारीख़ और PAN डालें। पोर्टल को न मिले तो नोटिस असली नहीं।",
+        "<span lang=\"en-IN\">Authenticate notice/order issued by ITD</span> खोलकर DIN, तारीख़ और PAN डालें। पोर्टल को न मिले तो नोटिस असली नहीं।",
         "<b>भेजने वाले को देखें।</b> असली ईमेल incometax.gov.in या incometaxindia.gov.in पर ख़त्म होने वाले पतों से आते हैं। OTP माँगने वाले "
         "फ़ोन, या कोई ऐप डालने को कहने वाले संदेश विभाग के नहीं होते।",
         "<b>संदेश के लिंक से कभी भुगतान न करें।</b> सिर्फ़ ख़ुद ई-फ़ाइलिंग पोर्टल पर लॉग इन करके (पता ख़ुद टाइप करें) e-Pay Tax से भरें। "
@@ -96,7 +96,7 @@ _HI = {
                  "पर ब्याज चुकता होने तक चलता है।",
         steps=["वजह पता करें: सूचना को अपने रिटर्न, Form 26AS और AIS से मिलाएँ (इस साइट का सूचना जाँच यही करता है)।",
                "माँग सही हो तो e-Pay Tax से भरें और उसे भरा हुआ दर्ज करें।",
-               "ग़लत हो तो Pending Actions, फिर Response to Outstanding Demand में जाकर Disagree with demand (पूरी या आंशिक) चुनें। सूची से "
+               "ग़लत हो तो Pending Actions, फिर <span lang=\"en-IN\">Response to Outstanding Demand</span> में जाकर Disagree with demand (पूरी या आंशिक) चुनें। सूची से "
                "वजहें चुनें, या Others चुनकर अपनी वजह लिखें।",
                "माँग के सिर्फ़ एक हिस्से से असहमत हों तो जिस हिस्से पर विवाद नहीं, उसे भर दें।",
                "जवाब न दें तो माँग पक्की मानी जाती है: आपके किसी रिफंड से समायोजित होती है, या आपके PAN पर देय दिखती है।",
@@ -191,7 +191,7 @@ _HI = {
         what="कर, ब्याज, फ़ीस या जुर्माने का औपचारिक बिल, जो सूचना, कर निर्धारण या जुर्माने के आदेश के बाद जारी होता है। इसमें रकम और वजह दिखती है।",
         why="न भरी रकम पर हर महीने 1% ब्याज चलता है।",
         deadline="नोटिस से 30 दिन के भीतर भरें, या पोर्टल पर जवाब दें। कुछ मामलों में अपील लंबित रहने तक रोक (stay) मिल सकती है; CA से पूछें।",
-        steps=["लॉग इन करके माँग को Pending Actions, फिर Response to Outstanding Demand में खोलें।",
+        steps=["लॉग इन करके माँग को Pending Actions, फिर <span lang=\"en-IN\">Response to Outstanding Demand</span> में खोलें।",
                "सहमत हों तो भरें, या Disagree with demand (पूरी या आंशिक) चुनें और सूची से वजहें चुनें (आपकी वजह न हो तो Others), जैसे पहले ही "
                "भर दिया।",
                "माँग के सिर्फ़ एक हिस्से से असहमत हों तो बिना विवाद वाला हिस्सा भर दें।",
@@ -324,7 +324,7 @@ _NM = "(" + "|".join(re.escape(n["name"]) for n in NOTICES) + ")"
 P = [
     # notice-explainer (static/t/notice-explain.js)
     (r"^Check the Document Identification Number on the notice using Authenticate notice/order issued by ITD on the (<a [^>]+>)e-filing portal</a>\. Never pay through a link in a message\.$",
-     "नोटिस पर लिखी दस्तावेज़ पहचान संख्या (DIN) $1ई-फ़ाइलिंग पोर्टल</a> पर Authenticate notice/order issued by ITD से जाँचें। किसी संदेश के "
+     "नोटिस पर लिखी दस्तावेज़ पहचान संख्या (DIN) $1ई-फ़ाइलिंग पोर्टल</a> पर <span lang=\"en-IN\">Authenticate notice/order issued by ITD</span> से जाँचें। किसी संदेश के "
      "लिंक से कभी भुगतान न करें।"),
     (r"^Section ([^ ]+(?: [^ ]+)?) \(1961 Act\), now ([^ ]+(?: [^ ]+)?) \(2025 Act\)\.$", "धारा $1 (1961 का अधिनियम), अब $2 (2025 का अधिनियम)।"),
     (r"^Section e-campaign\.$", "धारा: लागू नहीं (ई-कैंपेन)।"),

@@ -178,8 +178,8 @@ P = [
      "हर महीने $1 साल में $2 बनेगा, ₹2,500 की सीमा से ऊपर। $3"),
     (r"^" + A + r" is deducted, within the ₹2,500 a year limit\.$", "$1 कटा है, साल की ₹2,500 की सीमा के भीतर।"),
     # TDS
-    (r"^Your TDS of " + A + r" is close to " + A + r" a month, your projected tax of " + A + r" for the year over (\d+) months in the (new|old) regime\.$",
-     "आपका $1 का TDS महीने के $2 के क़रीब है, जो $6 व्यवस्था में साल के आपके $3 के अनुमानित कर को $4 महीनों में बाँटकर बनता है।"),
+    (r"^Your TDS of " + A + r" is close to " + A + r" a month, your projected tax of " + A + r" for the year over ([\d.]+) months in the (new|old) regime\.$",
+     "आपका $1 का TDS महीने के $2 के क़रीब है, जो $5 व्यवस्था में साल के आपके $3 के अनुमानित कर को $4 महीनों में बाँटकर बनता है।"),
     # HRA
     (r"^Your TDS of " + A + r" matches a calculation with no HRA exemption \(" + A + r"\)\. With your rent about " + A + r" a year of HRA should be tax-free, which gives " + A + r"\.$",
      "आपका $1 का TDS बिना HRA छूट वाली गणना ($2) से मेल खाता है। आपके किराये पर साल में लगभग $3 HRA कर-मुक्त होना चाहिए, जिससे $4 बनता है।"),

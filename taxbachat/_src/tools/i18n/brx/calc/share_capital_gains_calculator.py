@@ -187,3 +187,15 @@ P = [
     (r"^The first " + A + r" a year \(section 198 of the Income-tax Act, 2025; 112A before\)$", "बोसोरनि गिबि $1 (आय खाजना आइन, 2025 नि दफा 198; सिगां 112A)"),
     (r"^Tax on my share sales for (\d{4}-\d{2}): " + A + r" on gains of " + A + r"\.$", "$1 आव आंनि शेयार फाननायाव खाजना: $3 नि मुनाफायाव $2।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Taken as listed":
+        "लिस्टेड होनना हमनाय",
+    "Regime and residence":
+        "बेबस्था आरो थाग्रा",
+    "New, resident":
+        "गोदान, थाग्रा (resident)",
+    "Inherited, a gift?":
+        "वारिसै मोननाय, एबा बिसान?",
+})

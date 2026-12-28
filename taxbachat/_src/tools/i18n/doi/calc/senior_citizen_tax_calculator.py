@@ -133,3 +133,11 @@ P = [
      "$1 साल दी उमर च तुस $2 आह्ले समूह च ओ: परानी व्यवस्था च आमदनी दे पैह्लें $3 सिर्फ निवासियें आस्तै टैक्स-मुक्त न, इस करी अनिवासियें पर टैक्स ₹2.5 लाख शा उप्पर शुरू होंदा ऐ।"),
     (r"^My tax as a senior citizen for (\d{4}-\d{2}): " + A + r" in the (new|old) regime\.$", "वरिष्ठ नागरिक दे रूपै च $1 आस्तै मेरा टैक्स: $3 व्यवस्था च $2।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "SCSS, annuity or rent":
+        "SCSS, एन्युटी जां कराया",
+    "Open if you have any other income":
+        "कोई होर आमदनी होऐ तां खोह्‌लो",
+})

@@ -22,3 +22,13 @@ PAGE = dict(
         "भाडें करार (rent agreement) आनी भाड्याच्यो पावत्यो वा बँक रेकॉर्ड सांबाळून दवरात."])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Compare the old and new regime":
+        "पोरणी आनी नवी पद्दत तुळा करात",
+    "Needs your gross salary":
+        "तुमचो एकूण पगार जाय",
+    "DA, rent that changed or part of the year, and who your landlord is, for a proof list":
+        "DA, बदलिल्लें वा वर्साच्या कांय भागाचें भाडें, आनी घराचो मालक कोण, पुराव्यांचे वळेरे खातीर",
+})

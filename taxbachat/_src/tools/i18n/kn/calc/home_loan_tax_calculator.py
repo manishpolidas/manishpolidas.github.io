@@ -162,3 +162,13 @@ P = [
      "ಸಾಲಗಾರರೂ ಆಗಿರುವ ಮತ್ತು ತಮ್ಮ ಹಣದಿಂದ ಕಟ್ಟುವ ಪ್ರತಿ ಸಹ-ಮಾಲೀಕರು ತಮ್ಮ ರಿಟರ್ನ್‌ನಲ್ಲಿ ತಮ್ಮ ಪಾಲನ್ನು ಕ್ಲೈಮ್ ಮಾಡುತ್ತಾರೆ, ತಮ್ಮದೇ $1 ಮತ್ತು $2 ಮಿತಿಗಳೊಂದಿಗೆ."),
     (r"^My home loan saves me " + A + r" in tax this year\.$", "ನನ್ನ ಗೃಹ ಸಾಲ ಈ ವರ್ಷ ನನಗೆ $1 ತೆರಿಗೆ ಉಳಿಸುತ್ತದೆ."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "HRA, EPF, 80C; also other income and age":
+        "HRA, EPF, 80C; ಇತರ ಆದಾಯ ಮತ್ತು ವಯಸ್ಸು ಕೂಡ",
+    "Joint loan, or a loan for repairs":
+        "ಜಂಟಿ ಸಾಲ, ಅಥವಾ ದುರಸ್ತಿಗಾಗಿ ಸಾಲ",
+    "Can lower what you can claim":
+        "ನೀವು ಕೇಳಬಹುದಾದ ಮೊತ್ತವನ್ನು ಇದು ಕಡಿಮೆ ಮಾಡಬಹುದು",
+})

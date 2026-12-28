@@ -123,3 +123,11 @@ P = [
      "عمر $1 چھےٚ توٚہۍ $2 گروپس منٛز تھاوان: پرٲنِس نظامس منٛز چھُ آمدنی ہُنٛد گۄڈنیُک $3 صرف رہائشیَن خٲطرٕ ٹیکس فری، امہِ کِنۍ چھِ غٲر رہائشی ₹2.5 لَچھ پؠٹھٕ شروٗع کران۔"),
     (r"^My tax as a senior citizen for (\d{4}-\d{2}): " + A + r" in the (new|old) regime\.$", "$1 خٲطرٕ بُزٕرگ شہری بٔنِتھ میٲنۍ ٹیکس: $3 نظامس منٛز $2۔"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "SCSS, annuity or rent":
+        "SCSS، اینوئٹی یا کرایہٕ",
+    "Open if you have any other income":
+        "اگر بیٚیہِ کانٛہہ آمدنی چھےٚ تیٚلہِ کھولِو",
+})

@@ -34,7 +34,7 @@ PAGE = dict(
         "पास फ़ैसले के लिए छह महीने हैं। समय सीमा: आदेश के वित्त वर्ष के अंत से चार साल।",
         "<b>संशोधित रिटर्न:</b> जब आप ख़ुद आँकड़े बदलना चाहें और संशोधन का समय न निकला हो।",
         "<b>अपडेटेड रिटर्न:</b> छूटी आय जोड़ने के लिए, अतिरिक्त कर के साथ। यह रिफंड माँगने के लिए नहीं है।",
-        "<b>बकाया माँग का जवाब:</b> Pending Actions, फिर Response to Outstanding Demand: सहमत होकर भरें, या सूची की वजहों के साथ पूरी या आंशिक "
+        "<b>बकाया माँग का जवाब:</b> <span lang=\"en-IN\">Pending Actions</span>, फिर <span lang=\"en-IN\">Response to Outstanding Demand</span>: सहमत होकर भरें, या सूची की वजहों के साथ पूरी या आंशिक "
         "असहमति दें (Others भी चलता है)। बिना विवाद वाला हिस्सा भरें। जवाब न दें तो माँग पक्की मानी जाती है।",
         "<b>शिकायत:</b> कुछ आगे न बढ़े तो पोर्टल की शिकायत (grievance) सेवा इस्तेमाल करें।"]),
           ("सवाल", [
@@ -96,7 +96,7 @@ E = {
     "Check Outstanding Demand on the portal and your earlier years.": "पोर्टल पर Outstanding Demand और अपने पिछले साल जाँचें।",
     "What to do:": "क्या करें:",
     "If the department is right, pay through e-Pay Tax. If you disagree with a demand, respond under Pending Actions, then Response to Outstanding Demand. If nothing helps, use the portal’s grievance service. The notice explainer has the steps.":
-        "विभाग सही है तो e-Pay Tax से भरें। माँग से असहमत हों तो Pending Actions, फिर Response to Outstanding Demand में जवाब दें। कुछ काम न "
+        "विभाग सही है तो e-Pay Tax से भरें। माँग से असहमत हों तो <span lang=\"en-IN\">Pending Actions</span>, फिर <span lang=\"en-IN\">Response to Outstanding Demand</span> में जवाब दें। कुछ काम न "
         "आए तो पोर्टल की शिकायत (grievance) सेवा इस्तेमाल करें। क़दम “आयकर नोटिस को समझें” पन्ने पर हैं।",
     "Line": "पंक्ति", "Your return": "आपका रिटर्न", "Intimation": "सूचना", "Difference": "फ़र्क़",
     "Tax": "कर", "Interest 234A, B, C": "ब्याज 234A, B, C", "Payable (tax + interest + fee − taxes paid)": "देय (कर + ब्याज + फ़ीस − भरे गए कर)",

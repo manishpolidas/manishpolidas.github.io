@@ -187,3 +187,15 @@ P = [
     (r"^The first " + A + r" a year \(section 198 of the Income-tax Act, 2025; 112A before\)$", "ꯆꯍꯤꯒꯤ ꯑꯍꯟꯕ $1 (Income-tax Act, 2025ꯒꯤ ꯁꯦꯛꯁꯟ 198; ꯃꯃꯡꯗ 112A)"),
     (r"^Tax on my share sales for (\d{4}-\d{2}): " + A + r" on gains of " + A + r"\.$", "$1ꯗ ꯑꯩꯒꯤ ꯁꯦꯌꯔ ꯌꯣꯟꯕꯒꯤ ꯇꯦꯛꯁ: $3ꯒꯤ ꯒꯦꯟꯗ $2."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Taken as listed":
+        "ꯂꯤꯁ꯭ꯇꯦꯗ ꯑꯣꯏꯅ ꯂꯧꯕ",
+    "Regime and residence":
+        "ꯔꯦꯖꯤꯝ ꯑꯃꯁꯨꯡ ꯔꯦꯁꯤꯗꯦꯟꯁ",
+    "New, resident":
+        "ꯑꯅꯧꯕ, ꯔꯦꯁꯤꯗꯦꯟꯠ",
+    "Inherited, a gift?":
+        "ꯂꯟ ꯁꯦꯡꯗꯣꯛꯅ ꯐꯡꯕ, ꯅꯠꯇ꯭ꯔꯒ ꯈꯨꯗꯣꯜ?",
+})

@@ -188,3 +188,9 @@ P = [
      "$1-ലെ എന്റെ അനുമാനിത ലാഭം $2 ആണ്. എന്റെ ആദായനികുതി: $4 രീതിയിൽ $3."),
     (r"^My income tax: " + A + r" in the (new|old) regime\.$", "എന്റെ ആദായനികുതി: $2 രീതിയിൽ $1."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "A shop, trading, a workshop, a food stall or contract work: choose Business. Your own trucks or tempos: choose Vehicles.":
+        "കട, കച്ചവടം, വർക്ക്ഷോപ്പ്, ഭക്ഷണക്കട അല്ലെങ്കിൽ കരാർ പണി: ബിസിനസ് തിരഞ്ഞെടുക്കുക. നിങ്ങളുടെ സ്വന്തം ട്രക്കോ ടെമ്പോയോ: വാഹനങ്ങൾ തിരഞ്ഞെടുക്കുക.",
+})

@@ -22,3 +22,13 @@ PAGE = dict(
         "ڪرائي جو معاهدو (rent agreement) ۽ ڪرائي جون رسيدون يا بئنڪ رڪارڊ سنڀالي رکو."])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Compare the old and new regime":
+        "پراڻي ۽ نئين نظام جي ڀيٽ ڪريو",
+    "Needs your gross salary":
+        "توهان جي ڪل پگهار گهرجي",
+    "DA, rent that changed or part of the year, and who your landlord is, for a proof list":
+        "DA، بدليل يا سال جي ڪجهه حصي جو ڪرايو، ۽ مڪان مالڪ ڪير آهي، ثبوتن جي فهرست لاءِ",
+})

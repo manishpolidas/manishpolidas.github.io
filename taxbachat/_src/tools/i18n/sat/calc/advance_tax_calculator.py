@@ -29,3 +29,23 @@ E = {}
 W = {}
 
 P = []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Open e-Pay Tax on the income tax e-filing portal.":
+        "ᱤᱱᱠᱟᱢ ᱴᱮᱠᱥ ᱤ-ᱯᱷᱟᱤᱞᱤᱝ ᱯᱚᱨᱴᱟᱞ ᱨᱮ e-Pay Tax ᱡᱷᱤᱡ ᱢᱮ᱾",
+    "Pay, then keep the challan: you enter it in your return.":
+        "ᱮᱢᱟ ᱢᱮ, ᱛᱟᱭᱚᱢ ᱪᱟᱞᱟᱱ ᱫᱚᱦᱚ ᱢᱮ: ᱚᱱᱟ ᱨᱤᱴᱟᱨᱱ ᱨᱮ ᱮᱢ ᱚᱞᱟ᱾",
+    "300, self-assessment tax":
+        "300, ᱟᱪᱛᱮ ᱞᱮᱠᱷᱟ ᱴᱮᱠᱥ (self-assessment tax)",
+    "100, advance tax":
+        "100, ᱞᱟᱦᱟ ᱴᱮᱠᱥ (advance tax)",
+})
+P += [
+    (r"^How to pay (−?₹[\d,.]+)$",
+     "$1 ᱪᱮᱫ ᱞᱮᱠᱟ ᱮᱢᱟ"),
+    (r"^Choose challan ITNS 280N, tax year (\d{4}-\d{2}) and minor head (300, self-assessment tax|100, advance tax)\.$",
+     "ᱪᱟᱞᱟᱱ ITNS 280N, ᱴᱮᱠᱥ ᱥᱮᱨᱢᱟ $1 ᱟᱨ ᱢᱟᱤᱱᱚᱨ ᱦᱮᱰ (minor head) $2 ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾"),
+    (r"^Choose challan ITNS 280N, tax year (\d{4}-\d{2}) and minor head (300, self-assessment tax|100, advance tax)\. Add the interest, (−?₹[\d,.]+): (−?₹[\d,.]+) in all\.$",
+     "ᱪᱟᱞᱟᱱ ITNS 280N, ᱴᱮᱠᱥ ᱥᱮᱨᱢᱟ $1 ᱟᱨ ᱢᱟᱤᱱᱚᱨ ᱦᱮᱰ (minor head) $2 ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾ ᱥᱩᱫ $3 ᱡᱚᱲᱟᱣ ᱢᱮ: ᱡᱚᱛᱚ $4᱾"),
+]

@@ -132,3 +132,11 @@ P = [
     ('^My tax as a senior citizen for (\\d{4}-\\d{2}): (−?₹[\\d,.]+) in the (new|old) regime\\.$',
      'ᱦᱟᱲᱟᱢ ᱦᱚᱲ ᱞᱮᱠᱟ $1 ᱞᱟᱹᱜᱤᱫ ᱤᱧᱟᱜ ᱴᱮᱠᱥ: $3 ᱨᱤᱡᱤᱢ ᱨᱮ $2.'),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "SCSS, annuity or rent":
+        "SCSS, ᱮᱱᱭᱩᱤᱴᱤ ᱥᱮ ᱵᱷᱟᱲᱟ",
+    "Open if you have any other income":
+        "ᱮᱴᱟᱜ ᱟᱨᱡᱟᱣ ᱢᱮᱱᱟᱜ ᱠᱷᱟᱱ ᱡᱷᱤᱡ ᱢᱮ",
+})

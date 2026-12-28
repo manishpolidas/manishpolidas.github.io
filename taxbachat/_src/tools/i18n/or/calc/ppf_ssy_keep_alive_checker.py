@@ -119,3 +119,15 @@ P = [
     (r"^Sukanya: enter the full years since the account was opened\. A missed year can be put right only within (\d+) years of opening\.$",
      "ସୁକନ୍ୟା: ଖାତା ଖୋଲିବା ପରର ପୂରା ବର୍ଷ ଲେଖନ୍ତୁ। ଛୁଟିଯାଇଥିବା ବର୍ଷ ଖାତା ଖୋଲିବାର $1 ବର୍ଷ ଭିତରେ ହିଁ ଠିକ୍ ହୋଇପାରେ।"),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "PPF: paid in so far":
+        "PPF: ଏପର୍ଯ୍ୟନ୍ତ ଜମା",
+    "PPF: still due":
+        "PPF: ଏବେ ବି ଜମା କରିବାକୁ ବାକି",
+    "Sukanya: paid in so far":
+        "ସୁକନ୍ୟା: ଏପର୍ଯ୍ୟନ୍ତ ଜମା",
+    "Sukanya: still due":
+        "ସୁକନ୍ୟା: ଏବେ ବି ଜମା କରିବାକୁ ବାକି",
+})

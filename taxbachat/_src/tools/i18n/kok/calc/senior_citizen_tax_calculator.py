@@ -124,3 +124,11 @@ P = [
      "$1 वर्सांच्या पिरायेक तुमी $2 गटांत आसात: पोरणे पद्दतींत उत्पन्नाचे पयले $3 फकत निवासीं खातीर करमुक्त, देखून अनिवासींचेर कर ₹2.5 लाखां वयर सुरू जाता."),
     (r"^My tax as a senior citizen for (\d{4}-\d{2}): " + A + r" in the (new|old) regime\.$", "ज्येश्ठ नागरीक म्हूण $1 खातीर म्हजो कर: $2 ($3 पद्दत)."),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "SCSS, annuity or rent":
+        "SCSS, अॅन्युइटी वा भाडें",
+    "Open if you have any other income":
+        "हेर कांय उत्पन्न आसल्यार उगडात",
+})

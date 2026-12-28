@@ -31,10 +31,6 @@ HOW_HINT = ("<b>Bought them</b>: enter your own purchase date and price. "
 
 # round-106 H14, H15 (mutual funds, shares): the sale and the other income first, the rest folded. Every box keeps its name, default,
 # words and sums; a fold with a figure in it opens by itself (openFilled in static/tools.js). New words are in English on every language page.
-def _en(text):
-    return f'<span lang="en-IN">{text}</span>'
-
-
 def statement_first(ui, what, who):
     """The line above the form for someone with many sales."""
     return (f'<p class="small" lang="en-IN"><b>Many {what}?</b> Open the CSV from {who} in the '
@@ -44,7 +40,7 @@ def statement_first(ui, what, who):
 
 def how(ui, what="shares you sold"):
     return ui.opt("How you got them", ui.sel("how", f"Did you buy the {what}, or inherit them?", HOW, HOW_HINT, pick="bought"),
-                  _en("Inherited, a gift?"))
+                  "Inherited, a gift?")
 
 
 def person(ui, note="", fold=False):
@@ -56,7 +52,7 @@ def person(ui, note="", fold=False):
             + fld("age", "Your age on 31 March", "Over 60 or 80 changes the old regime only", "30", p="age")
             + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res"))
     if fold:
-        return ui.fs("Your income", inc, note) + ui.opt(_en("Regime and residence"), rest, _en("New, resident"))
+        return ui.fs("Your income", inc, note) + ui.opt("Regime and residence", rest, "New, resident")
     return ui.fs("Your income", inc + rest, note)
 
 
@@ -90,7 +86,7 @@ def tools(ui):
                                                  ("offmkt", "Listed share, STT not paid when you bought it"),
                                                  ("unlisted", "Unlisted share")], pick="listed")
                  + fld("nm_{i}", "Share name", "Optional, to tell the sales apart", "Infosys", kind="text"),
-                 _en("Taken as listed"))
+                 "Taken as listed")
         + ui.opt("Charges and the 2018 price",
                  fld("bc_{i}", "Charges when buying", "Brokerage, stamp duty, GST on them. Leave out STT.", dec=True)
                  + fld("sc_{i}", "Charges when selling", "Brokerage, DP charges, GST on them. Leave out STT.", dec=True)

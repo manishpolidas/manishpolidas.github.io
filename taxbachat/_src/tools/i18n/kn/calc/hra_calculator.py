@@ -22,3 +22,13 @@ PAGE = dict(
         "ಬಾಡಿಗೆ ಒಪ್ಪಂದ (rent agreement) ಮತ್ತು ಬಾಡಿಗೆ ರಸೀದಿಗಳು ಅಥವಾ ಬ್ಯಾಂಕ್ ದಾಖಲೆಗಳನ್ನು ಜೋಪಾನವಾಗಿ ಇಟ್ಟುಕೊಳ್ಳಿ."])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Compare the old and new regime":
+        "ಹಳೆಯ ಮತ್ತು ಹೊಸ ಪದ್ಧತಿ ಹೋಲಿಸಿ",
+    "Needs your gross salary":
+        "ನಿಮ್ಮ ಒಟ್ಟು ಸಂಬಳ ಬೇಕು",
+    "DA, rent that changed or part of the year, and who your landlord is, for a proof list":
+        "DA, ಬದಲಾದ ಅಥವಾ ವರ್ಷದ ಸ್ವಲ್ಪ ಭಾಗದ ಬಾಡಿಗೆ, ಮತ್ತು ಮನೆ ಮಾಲೀಕರು ಯಾರು, ಪುರಾವೆಗಳ ಪಟ್ಟಿಗಾಗಿ",
+})

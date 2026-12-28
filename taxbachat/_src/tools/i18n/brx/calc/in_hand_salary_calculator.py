@@ -22,3 +22,9 @@ PAGE = dict(
         "जोबथा खौथाया नोंथांनि दरमाहा सिलिप (payslip) नि: हाबा होग्राफोरा माखासे दानाव बांसिन TDS खावनो हायो।"])])
 
 E, W, P = {}, {}, []
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Variable pay, basic pay, PF, rent or the old regime. Open it if any of these apply":
+        "सोलायनाय दरमाहा, गुदि दरमाहा, PF, भारा एबा गोजाम बेबस्था। बेफोरनि जायखि जाया गोनांब्ला खुलि",
+})

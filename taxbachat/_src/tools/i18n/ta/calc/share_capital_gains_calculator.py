@@ -174,3 +174,15 @@ P = [
     (r"^The first " + A + r" a year \(section 198 of the Income-tax Act, 2025; 112A before\)$", 'ஆண்டுக்கு முதல் $1 (வருமான வரிச் சட்டம், 2025-இன் பிரிவு 198; முன்பு 112A)'),
     (r"^Tax on my share sales for (\d{4}-\d{2}): " + A + r" on gains of " + A + r"\.$", '$1-க்கான என் பங்கு விற்பனைகளுக்கு வரி: $3 ஆதாயத்துக்கு $2.'),
 ]
+
+# ---- Lines the calculator once kept in English on every language page
+E.update({
+    "Taken as listed":
+        "பட்டியலிடப்பட்டதாகக் கொள்ளப்பட்டது",
+    "Regime and residence":
+        "முறை, வசிப்பிடம்",
+    "New, resident":
+        "புதியது, குடியிருப்பாளர்",
+    "Inherited, a gift?":
+        "வாரிசாகக் கிடைத்ததா, பரிசா?",
+})

@@ -56,7 +56,8 @@ def tools(ui):
         next=[("life-insurance-cover-calculator", "How much life cover does your family need?"),
               ("life-insurance-maturity-tax-calculator", "Is the payout taxed?"),
               ("lock-in-break-tax-checker", "Stopping early? Tax that may come back", "en"),
-              ("cagr-xirr-calculator", "Exact return from your own premium dates")],
+              ("cagr-xirr-calculator", "Exact return from your own premium dates"),
+              ("insurance-premium-gst-checker", "Is there GST on your premium?", "en")],
         assume="For traditional policies that pay one amount at maturity. Not for ULIPs. Premiums are yearly, the next one is due today, and if you stop, "
                "you invest each premium at the return you entered.",
         sections=[

@@ -1,0 +1,342 @@
+{
+ "page": "home-loan-certificate-reader/",
+ "fn": "home-loan-certificate-reader",
+ "today": "2026-12-28",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Nothing typed",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Example: half of 3,00,000 = 1,50,000; half of 4,00,000 / 5 = 40,000; half of 1,60,000 = 80,000, room 1,50,000 - 1,00,000 = 50,000. New regime: nothing",
+   "in": {
+    "pin": 300000,
+    "ppr": 160000,
+    "lcu": "self",
+    "lcr": "1",
+    "lcb": 400000,
+    "bsh_1": 50,
+    "bow_1": "yes",
+    "brg_1": "old",
+    "bcc_1": 100000,
+    "bsh_2": 50,
+    "bow_2": "yes",
+    "brg_2": "new"
+   },
+   "expect": {
+    "n.b1i": 150000,
+    "n.b1e": 40000,
+    "n.b1p": 50000,
+    "n.b2i": 0,
+    "n.b2e": 0,
+    "n.b2p": 0,
+    "verdict": "~₹1,90,000",
+    "sub": "~final certificate"
+   }
+  },
+  {
+   "name": "One borrower, 2,50,000 interest: capped at 2,00,000; principal 2,00,000 capped at 1,50,000",
+   "in": {
+    "pin": 250000,
+    "ppr": 200000,
+    "lcu": "self",
+    "lcr": "0",
+    "brg_1": "old",
+    "bow_1": "yes"
+   },
+   "expect": {
+    "n.b1i": 200000,
+    "n.b1p": 150000,
+    "hint": "~above the limit"
+   }
+  },
+  {
+   "name": "Exactly at the limit: no hint about it",
+   "in": {
+    "pin": 200000,
+    "ppr": 150000,
+    "lcu": "self",
+    "lcr": "0",
+    "brg_1": "old",
+    "bow_1": "yes"
+   },
+   "expect": {
+    "n.b1i": 200000,
+    "n.b1p": 150000,
+    "hint": ""
+   }
+  },
+  {
+   "name": "Interest 1,80,000 and earlier 2,00,000 / 5 = 40,000: only 20,000 fits",
+   "in": {
+    "pin": 180000,
+    "ppr": 200000,
+    "lcu": "self",
+    "lcr": "5",
+    "brg_1": "old",
+    "bow_1": "yes",
+    "lcb": 200000
+   },
+   "expect": {
+    "n.b1i": 180000,
+    "n.b1e": 20000
+   }
+  },
+  {
+   "name": "Ready before the five years: earlier interest not counted",
+   "in": {
+    "pin": 100000,
+    "ppr": 200000,
+    "lcu": "self",
+    "lcr": "0",
+    "brg_1": "old",
+    "bow_1": "yes",
+    "lcb": 200000
+   },
+   "expect": {
+    "n.b1e": 0,
+    "n.b1i": 100000
+   }
+  },
+  {
+   "name": "Late completion: 30,000",
+   "in": {
+    "pin": 250000,
+    "ppr": 200000,
+    "lcu": "self",
+    "lcr": "0",
+    "brg_1": "old",
+    "bow_1": "yes",
+    "lcl": true
+   },
+   "expect": {
+    "n.b1i": 30000,
+    "n.b1p": 150000
+   }
+  },
+  {
+   "name": "Repair loan: 30,000 and no principal",
+   "in": {
+    "pin": 250000,
+    "ppr": 200000,
+    "lcu": "self",
+    "lcr": "0",
+    "brg_1": "old",
+    "bow_1": "yes",
+    "lcf": "fix"
+   },
+   "expect": {
+    "n.b1i": 30000,
+    "n.b1p": 0
+   }
+  },
+  {
+   "name": "Let out, new regime: all the interest and the part of five, no principal",
+   "in": {
+    "pin": 250000,
+    "ppr": 200000,
+    "lcu": "let",
+    "lcr": "2",
+    "brg_1": "new",
+    "bow_1": "yes",
+    "lcb": 100000
+   },
+   "expect": {
+    "n.b1i": 250000,
+    "n.b1e": 20000,
+    "n.b1p": 0,
+    "hint": "~can’t reduce salary"
+   }
+  },
+  {
+   "name": "Let out, old regime: all the interest",
+   "in": {
+    "pin": 250000,
+    "ppr": 200000,
+    "lcu": "let",
+    "lcr": "0",
+    "brg_1": "old",
+    "bow_1": "yes"
+   },
+   "expect": {
+    "n.b1i": 250000,
+    "n.b1p": 150000,
+    "hint": "~Form No. 122"
+   }
+  },
+  {
+   "name": "Own home, new regime: nothing",
+   "in": {
+    "pin": 250000,
+    "ppr": 200000,
+    "lcu": "self",
+    "lcr": "0",
+    "brg_1": "new",
+    "bow_1": "yes"
+   },
+   "expect": {
+    "n.b1i": 0,
+    "n.b1p": 0,
+    "verdict": "~nothing to claim"
+   }
+  },
+  {
+   "name": "Not ready: nothing yet",
+   "in": {
+    "pin": 250000,
+    "ppr": 200000,
+    "lcu": "self",
+    "lcr": "no",
+    "brg_1": "old",
+    "bow_1": "yes",
+    "lcb": 100000
+   },
+   "expect": {
+    "n.b1i": 0,
+    "n.b1p": 0,
+    "verdict": "~not ready"
+   }
+  },
+  {
+   "name": "Borrower who is not an owner",
+   "in": {
+    "pin": 250000,
+    "ppr": 200000,
+    "lcu": "self",
+    "lcr": "0",
+    "brg_1": "old",
+    "bow_1": "no"
+   },
+   "expect": {
+    "n.b1i": 0,
+    "verdict": "~not an owner"
+   }
+  },
+  {
+   "name": "Final differs: employer 1,80,000, return 1,70,000; principal 1,00,000 then 1,05,000",
+   "in": {
+    "pin": 180000,
+    "ppr": 100000,
+    "lcu": "self",
+    "lcr": "0",
+    "brg_1": "old",
+    "bow_1": "yes",
+    "fin": 170000,
+    "fpr": 105000
+   },
+   "expect": {
+    "n.b1i": 180000,
+    "n.b1ri": 170000,
+    "n.b1p": 100000,
+    "n.b1rp": 105000,
+    "hint": "~₹10,000 less"
+   }
+  },
+  {
+   "name": "Shares blank for two: equal",
+   "in": {
+    "pin": 300000,
+    "ppr": 160000,
+    "lcu": "self",
+    "lcr": "1",
+    "lcb": 400000,
+    "bsh_1": "",
+    "bow_1": "yes",
+    "brg_1": "old",
+    "bcc_1": 100000,
+    "bsh_2": "",
+    "bow_2": "yes",
+    "brg_2": "new"
+   },
+   "expect": {
+    "n.b1i": 150000,
+    "n.share": 50
+   }
+  },
+  {
+   "name": "Shares above 100",
+   "in": {
+    "pin": 300000,
+    "ppr": 160000,
+    "lcu": "self",
+    "lcr": "1",
+    "lcb": 400000,
+    "bsh_1": 60,
+    "bow_1": "yes",
+    "brg_1": "old",
+    "bcc_1": 100000,
+    "bsh_2": 50,
+    "bow_2": "yes",
+    "brg_2": "new"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~110%"
+   }
+  },
+  {
+   "name": "One share missing",
+   "in": {
+    "pin": 300000,
+    "ppr": 160000,
+    "lcu": "self",
+    "lcr": "1",
+    "lcb": 400000,
+    "bsh_1": 50,
+    "bow_1": "yes",
+    "brg_1": "old",
+    "bcc_1": 100000,
+    "bsh_2": "",
+    "bow_2": "yes",
+    "brg_2": "new"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~every borrower"
+   }
+  },
+  {
+   "name": "60 and 40, both old: 1,80,000 and 1,20,000",
+   "in": {
+    "pin": 300000,
+    "ppr": 160000,
+    "lcu": "self",
+    "lcr": "1",
+    "lcb": 0,
+    "bsh_1": 60,
+    "bow_1": "yes",
+    "brg_1": "old",
+    "bcc_1": 100000,
+    "bsh_2": 40,
+    "bow_2": "yes",
+    "brg_2": "old"
+   },
+   "expect": {
+    "n.b1i": 180000,
+    "n.b2i": 120000,
+    "n.b1p": 50000,
+    "n.b2p": 64000
+   }
+  },
+  {
+   "name": "80C already full: no principal",
+   "in": {
+    "pin": 250000,
+    "ppr": 200000,
+    "lcu": "self",
+    "lcr": "0",
+    "brg_1": "old",
+    "bow_1": "yes",
+    "bcc_1": 150000
+   },
+   "expect": {
+    "n.b1p": 0,
+    "hint": "~does not fit"
+   }
+  }
+ ]
+}

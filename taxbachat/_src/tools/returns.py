@@ -66,7 +66,9 @@ def tools(ui):
     E, fld, seg, sel, chk, date = ui.E, ui.fld, ui.seg, ui.sel, ui.chk, ui.date
     tool, faq, steps, bullets, table = ui.tool, ui.faq, ui.steps, ui.bullets, ui.table
     css = (".ret-note{font-size:13px;color:var(--muted)}"
-           ".ret-wait{margin:10px 0 14px}.ret-wait h2{font-size:17px;margin:0 0 4px}.ret-wait .bullets{margin:0}")
+           ".ret-wait{margin:10px 0 14px}.ret-wait h2{font-size:17px;margin:0 0 4px}.ret-wait .bullets{margin:0}"
+           ".ret-ask{margin:10px 0 14px}.ret-ask p{margin:0 0 6px}"
+           "@media (scripting:none){.ret-wait[hidden]{display:block!important}.ret-ask{display:none}}")
 
     # ------------------------------------------------------------------ refund estimator
     refund_form = (
@@ -83,10 +85,13 @@ def tools(ui):
                        "Optional"))
         + ui.fs("What has already been paid",
                 fld("tds", "TDS on your salary", "Form 130 (Form 16) and Form 26AS show it", "1,10,000")
-                + fld("tds2", "TDS on interest, rent and other income", "Banks, tenants, payers of dividends: see Form 26AS and the AIS")
+                # round-101 refund-estimator: the other four are folded; tools.js opens the fold when one holds a figure
+                + ui.opt('<span lang="en-IN">Other tax already paid</span>',
+                fld("tds2", "TDS on interest, rent and other income", "Banks, tenants, payers of dividends: see Form 26AS and the AIS")
                 + fld("tcs", "TCS", "Tax collected at source, on foreign remittances or an overseas tour package")
                 + fld("adv", "Advance tax", "Paid in instalments during the year")
-                + fld("sat", "Self-assessment tax", "Paid when you filed, with the challan"))
+                + fld("sat", "Self-assessment tax", "Paid when you filed, with the challan"),
+                '<span lang="en-IN">TDS by a bank or tenant, TCS, advance tax, self-assessment tax</span>'))
         + ui.opt("Dates, for the interest on a refund",
                  seg("filed", "Your return was filed", [("on", "By the due date"), ("late", "After the due date")],
                      "Due dates: 31 July for salaried people, 31 August for non-audit business income")
@@ -112,7 +117,14 @@ def tools(ui):
         h1="Income tax refund estimator",
         lede="Put your tax for the year against what has already been paid. You see the refund or the tax still due, "
              "the interest a refund earns, and what usually holds a refund up.",
-        pre=('<section class="ret-wait" id="waiting"><h2>Already filed and waiting for your refund?</h2>' + bullets([
+        # ---- BEGIN round-101 refund-estimator: two buttons (ret-refund.js), so only one of the two jobs is in view. Without a script
+        # the waiting block shows and the buttons do not. Links to #waiting open it. (pre is on the English page only.)
+        pre=('<div class="ret-ask"><p id="ret-askq"><b>What do you need?</b></p><div class="seg" role="group" aria-labelledby="ret-askq">'
+             '<button type="button" data-ret="est" aria-pressed="true">Estimate my refund</button>'
+             '<button type="button" data-ret="filed" aria-pressed="false">I have already filed</button></div></div>'
+             '<section class="ret-wait" id="waiting" hidden><h2>Already filed and waiting for your refund?</h2>'
+             "<p>A refund is not certain until the department has processed your return. It can come out lower, or nil.</p>"
+             + refund_status(ui) + "<details><summary><b>Five things that hold up a refund</b></summary>" + bullets([
             "<b>Not e-verified?</b> A return that is not e-verified within 30 days is treated as not filed. "
             "<a href=\"#status\">Check your refund status</a>.",
             "<b>Bank account not pre-validated?</b> Refunds go only to an account in your name, linked to your PAN and "
@@ -123,7 +135,8 @@ def tools(ui):
             f"writing to you. Reply on the portal if you disagree; the {tool('notice-explainer', 'notice explainer')} "
             "covers it.",
             "<b>Refund failed?</b> Ask for it again through Refund Reissue. "
-            "<a href=\"#reissue\">Refund Reissue steps</a>."]) + refund_status(ui) + "</section>"),
+            "<a href=\"#reissue\">Refund Reissue steps</a>."]) + "</details></section>"),
+        # ---- END round-101 refund-estimator
         ids={"Check your refund status": "status", "Refund failed? Steps": "reissue"},
         form=refund_form,
         script="t/ret-refund.js", scripts=["t/itax-lib.js", "t/ret-core.js"],

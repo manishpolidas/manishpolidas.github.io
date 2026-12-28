@@ -1,3 +1,4 @@
+// Round 101: the block opens with the button "I have already filed", or a link to #waiting.
 // The "already filed and waiting" block on the refund estimator: before the form, near the top on a phone, links that
 // resolve, and the TDS refund guide pointing to it. Build first. Run: node taxbachat/_src/tests/refund_waiting.js
 const { chromium } = require("playwright");
@@ -10,6 +11,9 @@ const serve = require("./serve");
   const page = await ctx.newPage();
   const bad = [];
   await page.goto(base + "refund-estimator/", { waitUntil: "load" });
+  if (await page.isVisible("#waiting")) bad.push("#waiting in view before it is asked for");
+  await page.click('.ret-ask [data-ret="filed"]');
+  await page.evaluate(() => scrollTo(0, 0));
   const info = await page.evaluate(() => {
     const w = document.getElementById("waiting"), inp = document.querySelector("main input, main select");
     if (!w) return null;
@@ -42,6 +46,9 @@ const serve = require("./serve");
     await a.click();
     await page.waitForLoadState("load");
     if (!page.url().endsWith("refund-estimator/#waiting")) bad.push("link went to " + page.url());
+    if (!(await page.isVisible("#waiting"))) bad.push("#waiting link: block not open");
+    await page.click('.ret-ask [data-ret="est"]');
+    if (await page.isVisible("#waiting")) bad.push("Estimate: block still open");
   }
   await browser.close();
   srv.close();

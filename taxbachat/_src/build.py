@@ -1372,6 +1372,53 @@ def state_slug(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
+# ---- BEGIN ledger P2: the home page's search band, six icon cards and the common tax breaks
+# Shown first on the home page: breaks most people can use, most common first (not the biggest amounts). Name, regime
+# and figure come from each break's own data; this list only picks and orders them.
+TOP_BREAKS = ("section-80c", "health-insurance-80d", "home-loan-interest-24b", "nps-extra-50000", "hra-exemption",
+              "standard-deduction", "rebate-87a-new-regime", "employer-nps-contribution", "parents-health-insurance-80d",
+              "ltcg-exemption-on-shares")
+# Line drawings for the icon cards here and on each language's own page (tools/languages.py), by calculators group.
+CARD_ICONS = {
+    "salary": '<rect x="2.5" y="6" width="19" height="12" rx="1.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>',
+    "filing": '<path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14 2.5V7.5h5M9.5 14l2 2 3.8-4"/>',
+    "invest": '<path d="M3.5 3.5v17h17"/><path d="m7 15 4-4.5 3 3 5.5-6.5M15.5 7h4v4"/>',
+    "money": '<path d="m3 11.5 9-8 9 8M5.5 9.5v11h13v-11"/><path d="M10 20.5v-6h4v6"/>',
+    "business": '<rect x="2.5" y="7.5" width="19" height="12.5" rx="1.5"/><path d="M8.5 7.5v-3h7v3M2.5 13h19M12 11.5v3"/>',
+    "family": '<circle cx="8.5" cy="7.5" r="3"/><circle cx="17" cy="10" r="2.3"/><path d="M2.5 20v-2.5a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4V20M17.5 15.2h.8a3.2 3.2 0 0 1 3.2 3.2V20"/>',
+}
+FIND_ICON = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
+             '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>')
+
+
+def icon_card(group, href, name, line=""):
+    """One icon card. name and line are HTML."""
+    return (f'<a href="{href}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{CARD_ICONS[group]}</svg><b>{name}</b>'
+            + (f'<span>{line}</span>' if line else "") + '</a>')
+
+
+def home_cards():
+    six = (("salary", "Salary", "Pay, HRA, in-hand"), ("filing", "Tax filing", "Returns and notices"),
+           ("invest", "Investments", "Shares, funds, gains"), ("money", "Home loan", "EMI, interest, rent"),
+           ("business", "Business", "Freelance and GST"), ("family", "Family", "Seniors, retirement"))
+    return ('<nav class="hcards" aria-label="Calculators by subject">'
+            + "".join(icon_card(g, f"{C.BASE}calculators/{GROUPS[g][1]}/", E(n), E(d)) for g, n, d in six) + '</nav>')
+
+
+def top_breaks():
+    li = ""
+    for slug in TOP_BREAKS:
+        b = BYSLUG[slug]
+        assert not b["ended"], f"TOP_BREAKS: {slug} has ended"
+        amt = f'<i>up to</i><strong>{inr(b["upto"])}</strong>' if b["upto"] else f'<em>{E(re.sub("<[^>]*>", "", short_amount(b)))}</em>'
+        li += (f'<li><a href="{b["url"]}"><span><b>{E(b["name"])}</b><i>{E(C.REGIMES[b["regime"]][0])}</i></span>'
+               f'<span class="ta">{amt}</span></a></li>')
+    return (f'<section class="top10" aria-labelledby="top10h"><h2 id="top10h">Top {len(TOP_BREAKS)} tax breaks</h2>'
+            f'<p class="sub">The common ones, with the most each can save in a year at the 30% slab plus cess.</p><ol>{li}</ol></section>')
+# ---- END ledger P2
+
+
 def build_home():
     n_open = len(OPEN)
     counts = {k: sum(1 for b in OPEN if b["dl"] == k) for k in C.DEADLINES}
@@ -1474,30 +1521,7 @@ def build_home():
     ]
     faq_html = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in faq)
 
-    prompt = home_prompt()
-    body = (
-        f'<main><div class="w"><section class="hero"><h1>Every way to save income tax in India, {C.FY_LABEL}</h1>'
-        f'<p class="lede">All {n_open} ways to pay less income tax in India for tax year {C.TAX_YEAR}, each with what it can '
-        f'save, its deadline, whether it works in the new regime and the law it comes from. Pick your state for its own, '
-        f'and use the <a href="{C.BASE}calculators/">{len(hub_entries())} free calculators</a> to work out your own figures. '
-        f'<span{MAR31_UNTIL}>{counts["mar31"]} have to be done by 31 March.</span>'
-        f'<span{MAR31_FROM}>Tax year 2026-27 ended on 31 March 2027. The same steps apply for 2027-28, by 31 March 2028.</span></p>'
-        f'<p class="hctas"><a class="btn small" href="{C.BASE}tax-saving-plan/">Plan my tax saving</a>'
-        f'<a class="btn small" href="{C.BASE}march-tax-saver/"{MAR31_UNTIL}>How much room is left before 31 March</a>'
-        f'<a class="btn small" href="{C.BASE}tax-saving-plan/"{MAR31_FROM}>Plan next year’s tax saving</a></p>'
-        f'<section id="hcont" hidden><div class="sec"><h2>Pick up where you left off</h2>'
-        f'<span><a href="{C.BASE}my/">All your saved calculators</a></span></div>'
-        f'<div class="tcards" id="hcontl"></div></section>'
-        f'{deadline_card()}'
-        f'<p class="go2"><a href="{C.BASE}salary-simulator/">Salaried? See the most you can save on your salary</a>'
-        f' <span aria-hidden="true">&middot;</span> <a href="{C.BASE}professional-tax-planning/">Plan the whole year in depth</a>'
-        + (f' <span aria-hidden="true">&middot;</span> <a href="{C.BASE}i-just/">Something changed? What to do about tax</a>'
-           if "i-just/" in EXTRA_RELS else "")  # R60 F15 i-just: add-only
-        + f'</p>'
-        f'<div class="plate scale"><header><b>What each can save in a year, at the 30% slab plus cess</b>'
-        f'<span id="rcount">{len(FIG)} breaks with a figure.</span></header>'
-        f'<div class="ruler"><svg id="rsvg" role="img" aria-label="Every break with a figure, on one rupee scale"></svg></div></div>'
-        f'<div class="rail" role="group" aria-label="Deadlines">{"".join(rail)}</div></section>{soon}</div>'
+    full_list = (  # ledger P2: folded under "See all", open for a link or saved filters that point into it (home.js)
         f'<div class="stick"><div class="fx" id="fx"><div class="w"><div class="row">'
         f'<label class="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
         f'aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'
@@ -1520,6 +1544,43 @@ def build_home():
         f'<p class="none" id="nothing" hidden>Nothing matches. Try fewer filters, a section like 80C, or a plainer word.</p>'
         f'<p class="tags" style="margin-top:16px">Figures are for tax year {C.TAX_YEAR} under the Income-tax Act, 2025, at the '
         f'30% slab plus 4% cess unless the row says otherwise, before surcharge. Information, not advice.</p></div></div>'
+    )
+    prompt = home_prompt()
+    body = (
+        # ---- BEGIN ledger P2: search, deadline line, cards, common breaks, then the full list folded in <details>
+        f'<main><section class="hband dark" id="find"><div class="w"><form class="hf" action="{C.BASE}calculators/" method="get" role="search">'
+        f'<label for="hq">What do you want to work out?</label><div class="hfb">{FIND_ICON}'
+        f'<input id="hq" name="q" type="search" placeholder="Try HRA, 80C, gratuity, GST" autocomplete="off" enterkeyhint="search">'
+        f'</div></form>'
+        f'<div id="hres" class="hres" hidden></div><p id="hsay" class="vh" role="status"></p>'
+        f'<h1>Every way to save income tax in India, <span>{C.FY_LABEL}</span></h1>'
+        f'<p>{n_open} tax breaks and <a href="{C.BASE}calculators/">{len(hub_entries())} free calculators</a> for tax year {C.TAX_YEAR}.</p></div></section>'
+        f'<div class="w">{deadline_card(short=True)}{home_cards()}{top_breaks()}</div>'
+        f'<details class="all220" id="all220"><summary><span class="btn"><span class="so">See all {n_open}</span>'
+        f'<span class="sc">Hide the full list</span></span></summary>{full_list}</details>'
+        f'<div class="w"><section class="hplan"><h2 class="h2p">Plan your own tax saving</h2>'
+        f'<p class="lede">All {n_open} ways to pay less income tax in India for tax year {C.TAX_YEAR}, each with what it can '
+        f'save, its deadline, whether it works in the new regime and the law it comes from. Pick your state for its own, '
+        f'and use the <a href="{C.BASE}calculators/">{len(hub_entries())} free calculators</a> to work out your own figures. '
+        f'<span{MAR31_UNTIL}>{counts["mar31"]} have to be done by 31 March.</span>'
+        f'<span{MAR31_FROM}>Tax year 2026-27 ended on 31 March 2027. The same steps apply for 2027-28, by 31 March 2028.</span></p>'
+        f'<p class="hctas"><a class="btn small" href="{C.BASE}tax-saving-plan/">Plan my tax saving</a>'
+        f'<a class="btn small" href="{C.BASE}march-tax-saver/"{MAR31_UNTIL}>How much room is left before 31 March</a>'
+        f'<a class="btn small" href="{C.BASE}tax-saving-plan/"{MAR31_FROM}>Plan next year’s tax saving</a></p>'
+        f'<p class="go2"><a href="{C.BASE}salary-simulator/">Salaried? See the most you can save on your salary</a>'
+        f' <span aria-hidden="true">&middot;</span> <a href="{C.BASE}professional-tax-planning/">Plan the whole year in depth</a>'
+        + (f' <span aria-hidden="true">&middot;</span> <a href="{C.BASE}i-just/">Something changed? What to do about tax</a>'
+           if "i-just/" in EXTRA_RELS else "")  # R60 F15 i-just: add-only
+        + f'</p>'
+        f'<section id="hcont" hidden><div class="sec"><h2>Pick up where you left off</h2>'
+        f'<span><a href="{C.BASE}my/">All your saved calculators</a></span></div>'
+        f'<div class="tcards" id="hcontl"></div></section>'
+        f'{soon}'
+        # ---- END ledger P2
+        f'<div class="plate scale"><header><b>What each can save in a year, at the 30% slab plus cess</b>'
+        f'<span id="rcount">{len(FIG)} breaks with a figure.</span></header>'
+        f'<div class="ruler"><svg id="rsvg" role="img" aria-label="Every break with a figure, on one rupee scale"></svg></div></div>'
+        f'<div class="rail" role="group" aria-label="Deadlines">{"".join(rail)}</div></section></div>'
         f'<div class="w"><section class="vs" id="regime"><div class="sec"><h2>Old regime or new?</h2>'
         f'<span><a href="{C.BASE}old-vs-new/">Work it out on your salary</a></span></div><div class="grid"><div>'
         f'<p class="sub">The new regime is the default, with lower rates and no tax up to ₹12 lakh of taxable income. Most '
@@ -1552,7 +1613,7 @@ def build_home():
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": C.SITE_NAME, "url": C.SITE + "/",
           "description": f"Every income-tax break in India for tax year {C.TAX_YEAR}.", "inLanguage": "en-IN"}
     # ---- BEGIN seo-eeat OP-8: the home page links the about page (how figures are checked), English home only
-    en_only("", '</p></div></div><div class="w"><section class="vs" id="regime">',
+    en_only("", '</p></div></div></details><div class="w"><section class="hplan">',
             f' <a href="{C.BASE}about/">How we check these figures</a>.')
     # ---- END
     page("", f"Save income tax: all {n_open} tax breaks, {C.FY_LABEL} | {C.SITE_NAME}",  # seo-titles OP-11
@@ -2439,7 +2500,7 @@ def advance_next(calc=True):
             f'{calc_attr} data-until="{y + 1}-03-31" hidden aria-label="Next advance tax date"><p></p></aside>')
 
 
-def deadline_card():
+def deadline_card(short=False):
     """A short dated card for the 31 December belated-return deadline. Built hidden: site.js shows it only up to and
     including the date (India time) and removes it after, so with scripts off nothing out of date can show."""
     D, R = C.DEADLINES["dec31"], C.DEADLINES["mar31"]
@@ -2452,6 +2513,15 @@ def deadline_card():
              ("updated-return-calculator", "Updated return calculator"),
              ("return-routes-2025-26", "Your 2025-26 options today")]
     links = [(s, n) for s, n in links if s in BYSLUG or s in tslugs]
+    # ---- BEGIN ledger P2: the home page's one line, linked to the main page; the rest under "More"
+    if short:
+        return (f'<aside class="hint dlcard dl1" data-until="{D["iso"]}" hidden aria-label="Deadline"><details><summary>'
+                f'<span><b>Belated 2025-26 return: last day {E(D["long"])}</b>, <span data-left="{D["iso"]}"></span>.</span></summary>'
+                f'<p>A revised return can still go in until {E(R["long"])}, with a fee after {E(D["long"])}. '
+                f'Per the dates on those pages: '
+                + ", ".join(f'<a href="{C.BASE}{s}/">{E(n)}</a>' for s, n in links[1:]) + '.</p></details>'
+                f'<a href="{C.BASE}{links[0][0]}/">What to do</a></aside>')
+    # ---- END ledger P2
     return (f'<aside class="hint dlcard" data-until="{D["iso"]}" hidden aria-label="Deadline"><p>'
             f'<b>Belated 2025-26 return: last day {E(D["long"])}</b>, <span data-left="{D["iso"]}"></span>. '
             f'A revised return can still go in until {E(R["long"])}, with a fee after {E(D["long"])}. '
@@ -3909,6 +3979,8 @@ UI.calc_body, UI.tool_out, UI.group_url, UI.GROUPS = (staticmethod(calc_body), s
                                                        staticmethod(group_url), GROUPS)
 UI.rbar_attr, UI.rbar_scripts, UI.calc_lay = staticmethod(rbar_attr), staticmethod(rbar_scripts), staticmethod(calc_lay)
 UI.MORE_BTN, UI.FAV_BTN, UI.NOJS_CSS = MORE_BTN, FAV_BTN, NOJS_CSS
+UI.icon_card, UI.FIND_ICON = staticmethod(icon_card), FIND_ICON  # ledger P2
+UI.rbar_attr, UI.rbar_scripts = staticmethod(rbar_attr), staticmethod(rbar_scripts)
 EXTRA_PAGES, EXTRA_FILES = load_extra()
 EXTRA_RELS = {pg["rel"] for pg in EXTRA_PAGES}
 
@@ -4049,7 +4121,7 @@ def build_pwa():
     # Shell: pages and the files they need. The big engines (vendor/tesseract, vendor/pdfjs) are saved only when used.
     shell = [B, f"{B}calculators/", f"{B}offline/", *(f"{B}offline/{c}/" for c in I18N.codes()), f"{B}tools.json", f"{B}privacy/", f"{B}assets/favicon.svg", f"{B}assets/icon-192.png"]
     # t/dg-whatif.js is loaded by calc.js/sim.js from a script, so a page's first-visit save (which reads its HTML) misses it.
-    shell += [v for k, v in sorted(ASSETS.items()) if k in ("site.css", "site.js", "tax.js", "tools.js", "hub.js", "home.js", "i18n.js", "t/dg-whatif.js")]
+    shell += [v for k, v in sorted(ASSETS.items()) if k in ("site.css", "site.js", "tax.js", "tools.js", "hub.js", "home.js", "langhome.js", "i18n.js", "t/dg-whatif.js")]
     # ---- BEGIN seo-perf PX7: a language's common table is not in the shell (22 of them were about 2 MB gzipped on
     # every install): sw.js saves the table of the language a visitor opens (__LANG_TABLES__), with that page.
     lang_tables = {c: ASSETS[f"i18n/{c}.js"] for c in I18N.codes() if f"i18n/{c}.js" in ASSETS}

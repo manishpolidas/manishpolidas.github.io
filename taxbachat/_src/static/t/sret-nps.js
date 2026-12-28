@@ -10,11 +10,11 @@
   TB.tool({
     calc: function (v) {
       var who = v.who === "govt" || v.who === "self" ? v.who : "pvt";
-      var emp = who === "self" ? 0 : Math.max(0, v.emp), own = Math.max(0, v.own), bal = Math.max(0, v.bal || 0);
-      if (!own && !emp && !bal) return { empty: true, emptySub: (v._given.age ? "Now enter " : "Enter ") + (who === "self" ? "what you put into NPS each year." : "what you and your employer put into NPS each year.") };
+      var emp = who === "self" ? 0 : Math.max(0, v.emp), own = Math.max(0, v.own || 0) + 12 * Math.max(0, v.mon || 0), bal = Math.max(0, v.bal || 0);
+      if (!own && !emp && !bal) return { empty: true, emptySub: (v._given.age ? "Now enter " : "Enter ") + (who === "self" ? "what you put into NPS each month." : "what you put into NPS each month, or your employer’s share.") };
       if (!v._given.age || v.age < 18 || v.age > 84) return { empty: true, emptySub: "Enter your age: NPS is for people from 18." };
       var ex = v._given.exit ? v.exit : 60;
-      if (ex < 60) return { empty: true, emptySub: "This works out NPS at 60 or later. Leaving before 60 has stricter rules, with most of the money going into an annuity." };
+      if (ex < 60) return { empty: true, emptySub: "This works out NPS at 60 or later. Outside government you can also leave after 15 years in NPS; before both, most of the money goes into an annuity." };
       if (ex > 85) return { empty: true, emptySub: "NPS lets you stay invested up to 85." };
       if (ex <= v.age) return { empty: true, emptySub: "The age you leave NPS has to be more than your age now." };
       if (v.eq < 0 || v.eq > 100) return { empty: true, emptySub: "The equity share is a percentage from 0 to 100." };
@@ -37,6 +37,17 @@
       var want = (parseInt(v.lump, 10) || 0) / 100, share = small ? want : Math.min(want, maxL);
       var L = P * share, A = P - L, ann = v._given.ann ? v.ann / 100 : 0.06, pen = A * ann / 12;
       var freeL = Math.min(L, P * FREE), taxL = L - freeL, inf = v.inf / 100, real = pen / Math.pow(1 + inf, n);
+
+      // round-111 I37: the pension as a range: the same years and split with both returns `band` points lower and higher.
+      var band = v._given.band ? Math.min(10, Math.max(0, v.band)) / 100 : 0.02, capR = function (x) { return Math.min(0.3, Math.max(-0.5, x)); };
+      var at = function (q) {
+        var b = bal;
+        for (var k = 0; k < n; k++) b = TB.grow.npsYear(b, (own + emp) * Math.pow(1 + s, k), q);
+        var w = b <= SMALL ? want : Math.min(want, maxL);
+        return { P: b, pen: b * (1 - w) * ann / 12 };
+      };
+      var rLo = capR(rate - band), rHi = capR(rate + band), lo = at(rLo), hi = at(rHi), defl = Math.pow(1 + inf, n);
+      var ranged = band > 0 && hi.pen >= 1, span = function (a, b) { return a >= 1 ? T.money(a) + " to " + T.money(b) : "Up to " + T.money(b); };
 
       // Tax this year.
       var rg = v.regime === "old" ? "old" : "new", tax = null;
@@ -93,15 +104,19 @@
       // The last step is the headline figure, so the working ends where the result starts.
       work.push(["Your NPS at " + ageTxt(ex), "Lump sum plus annuity: the corpus above", Math.round(P)]);
 
+      if (ranged) work.push(["Pension a month, as a range", "The same sums at " + T.pct(rLo, 2) + " and at " + T.pct(rHi, 2) + " a year", span(lo.pen, hi.pen)]);
+
       return {
-        verdict: "Your NPS at " + ageTxt(ex) + ": <em>" + big(Math.round(P)) + "</em>",
-        sub: (L ? "Take " + big(Math.round(L)) + " as a lump sum" + (taxL > 0 ? " (" + big(Math.round(freeL)) + " of it tax-free)" : ", tax-free") + "; " : "") +
+        verdict: ranged ? "Your pension could be <em>" + span(lo.pen, hi.pen).replace("Up", "up") + "</em> a month" :
+          "Your NPS at " + ageTxt(ex) + ": <em>" + big(Math.round(P)) + "</em>",
+        sub: (ranged ? "That is if the money grows " + T.pct(rLo, 1) + " to " + T.pct(rHi, 1) + " a year, not a promise; in today’s money, " + span(lo.pen / defl, hi.pen / defl).replace("Up", "up") + ". At " +
+          T.pct(rate, 1) + ", your NPS at " + ageTxt(ex) + " is " + big(Math.round(P)) + ". " : "") + (L ? "Take " + big(Math.round(L)) + " as a lump sum" + (taxL > 0 ? " (" + big(Math.round(freeL)) + " of it tax-free)" : ", tax-free") + "; " : "") +
           (A > 0 ? (L ? "the other " : "all ") + big(Math.round(A)) + " buys a pension of about " + T.money(pen) + " a month." : "no annuity."),
         cmp: [
-          { label: "Lump sum, " + T.pct(share), value: Math.round(L), rows: [["Tax-free", Math.round(freeL)], ["Taxed at your slab rate", Math.round(taxL)]] },
-          { label: "Pension a month", value: Math.round(pen), rows: [["Annuity bought", Math.round(A)], ["Annuity rate", T.pct(ann, 2)], ["In today’s money", Math.round(real)]] }
+          { label: "Pension a month" + (ranged ? ", at " + T.pct(rate, 1) : ""), value: Math.round(pen), rows: [["Annuity bought", Math.round(A)], ["Annuity rate", T.pct(ann, 2)], ["In today’s money", Math.round(real)]] },
+          { label: "Lump sum, " + T.pct(share), value: Math.round(L), rows: [["Tax-free", Math.round(freeL)], ["Taxed at your slab rate", Math.round(taxL)]] }
         ],
-        rows: [["You put in", Math.round(ownT)], emp ? ["Your employer puts in", Math.round(empT)] : null, bal ? ["Balance now", bal] : null, ["Growth", Math.round(gain)]].concat(trows,
+        rows: [ranged ? ["NPS at " + ageTxt(ex), Math.round(P)] : null, ["You put in", Math.round(ownT)], emp ? ["Your employer puts in", Math.round(empT)] : null, bal ? ["Balance now", bal] : null, ["Growth", Math.round(gain)]].concat(trows,
           [capEx ? ["Employer’s money above ₹7.5 lakh, taxed", capEx] : null]),
         table: { head: ["Age", "You put in", "Employer", "Growth", "Balance"], rows: rows },
         hint: hint,
@@ -112,7 +127,8 @@
             ", unless the corpus is ₹8 lakh or less. From ₹8 lakh to ₹12 lakh you can instead take ₹6 lakh and draw the rest in instalments over at least six years, or buy an annuity."],
         n: { corpus: Math.round(P), own: Math.round(ownT), emp: Math.round(empT), gain: Math.round(gain), lump: Math.round(L), free: Math.round(freeL),
           taxable: Math.round(taxL), annuity: Math.round(A), pension: Math.round(pen), real: Math.round(real), share: share, rate: Math.round(rate * 1e6) / 1e6,
-          saved: tax ? tax.saved : -1, ccd2: tax ? Math.round(tax.ccd2) : -1, ccd1: tax ? Math.round(tax.ccd1) : -1, b1: tax ? tax.b1 : -1, capEx: capEx, years: n },
+          saved: tax ? tax.saved : -1, ccd2: tax ? Math.round(tax.ccd2) : -1, ccd1: tax ? Math.round(tax.ccd1) : -1, b1: tax ? tax.b1 : -1, capEx: capEx, years: n,
+          penLo: Math.round(lo.pen), penHi: Math.round(hi.pen), corpusLo: Math.round(lo.P), corpusHi: Math.round(hi.P) },
         share: "My NPS at " + ageTxt(ex) + ": about " + big(Math.round(P)) + ", with a pension of about " + T.money(pen) + " a month.",
         csv: [["Age", "You put in", "Employer", "Growth", "Balance"]].concat(rows)
       };

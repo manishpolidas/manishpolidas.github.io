@@ -42,6 +42,10 @@ E = {
     "Tax with cess": "उपकर (cess) समेत कर", "new regime": "नई व्यवस्था", "old regime": "पुरानी व्यवस्था",
     "Step": "क़दम", "How": "कैसे", "Share": "हिस्सा", "All of it": "पूरा", "Advance tax": "अग्रिम कर",
     # presumptive-tax-calculator: the form (tools/business_tax.py)
+    # round-111 I36
+    "A shop, trading, a workshop, a food stall or contract work: choose Business. Your own trucks or tempos: choose Vehicles.":
+        "दुकान, ख़रीद-बिक्री, वर्कशॉप, खाने का ठेला या ठेके का काम: कारोबार चुनें। अपने ट्रक या टेम्पो: माल गाड़ियाँ चुनें।",
+    "Limit for presumptive tax": "अनुमानित कर की सीमा",
     "Your work": "आपका काम", "What you do": "आप क्या करते हैं",
     "Profession: doctors, lawyers, engineers, architects, accountants, technical consultants, interior decorators, IT professionals, film artists, company secretaries":
         "पेशा: डॉक्टर, वकील, इंजीनियर, आर्किटेक्ट, अकाउंटेंट, तकनीकी सलाहकार, इंटीरियर डेकोरेटर, IT पेशेवर, फ़िल्म कलाकार, कंपनी सचिव",

@@ -52,12 +52,14 @@ def tools(ui):
         + fld("wt_{i}", "Gross vehicle weight in tonnes", "Heavy vehicles only, for example 16.2", "16.2", dec=True)
         + fld("mo_{i}", "Months you owned it in 2026-27", "A part of a month counts as a whole month", "12", dec=True)
     )
+    # round-111 I36: the kind of work and the receipts; residence, the books' profit and other income are folded. Every box keeps
+    # its name, default and (translated) words, and a fold that holds a figure opens by itself (openFilled in static/tools.js).
     p_form = (
         fs("Your work",
            seg("kind", "What you do", [("biz", "Business"), ("prof", "Profession"), ("veh", "Vehicles")],
                "Profession: doctors, lawyers, engineers, architects, accountants, technical consultants, interior "
-               "decorators, IT professionals, film artists, company secretaries")
-           + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res"))
+               "decorators, IT professionals, film artists, company secretaries"),
+           "A shop, trading, a workshop, a food stall or contract work: choose Business. Your own trucks or tempos: choose Vehicles.")
         + k("biz prof", fs("Receipts for tax year 2026-27",
                            fld("dig", "Received by bank, UPI or card", "Bank transfers, UPI, cards and account-payee "
                                "cheques, received in the year or by the return’s due date", "45,00,000")
@@ -66,15 +68,17 @@ def tools(ui):
         + k("veh", ui.rep("veh", "Your goods vehicles", veh_row, label="Vehicle", add="Add a vehicle", least=1,
                           most=15, note="Trucks, tempos and other goods carriages you own, hire out or lease. "
                                         "Not taxis or buses."))
-        + fs("Your actual profit",
-             fld("actual", "Profit from your books, if you keep them", "Receipts less real business expenses. A loss "
-                 "is a negative number. Leave blank if you don’t know", "", neg=True))
+        + opt("Your actual profit",
+              fld("actual", "Profit from your books, if you keep them", "Receipts less real business expenses. A loss "
+                  "is a negative number. Leave blank if you don’t know", "", neg=True))
         + opt("Your other income, deductions and tax paid",
               fld("sal", "Salary for the year", "Gross salary, before the standard deduction", p="salary")
               + fld("oth", "Other income", "Interest, rent after its 30% deduction, and the rest")
               + fld("ded", "Deductions, old regime only", "80C, 80D and the rest (now sections 123 to 154)")
               + fld("age", "Your age on 31 March 2027", "Over 60 or 80 changes the old regime only", "30", p="age")
               + fld("tds", "TDS and advance tax already paid", "From your AIS or Form 26AS"))
+        + opt("Where you live for tax",
+              seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res"), "Resident")
     )
     p_rates = ui.table(
         ["Scheme", "Who can use it", "Limit", "Profit taken"],
@@ -98,8 +102,8 @@ def tools(ui):
         who=["biz"],
         h1="Presumptive tax calculator",
         lede="Small businesses, listed professionals and owners of up to 10 goods vehicles can pay tax on a fixed share "
-             "of their receipts instead of keeping books. Enter yours to see the profit the law takes, your tax in both "
-             "regimes, and whether declaring your actual profit would cost you less.",
+             "of their receipts instead of keeping books. Choose your work and enter what came in by bank and in cash. See the "
+             "profit the law takes, your tax in both regimes, and then the limits.",
         form=p_form,
         script="t/biz-presumptive.js",
         scripts=("t/biz-common.js",),
@@ -152,9 +156,11 @@ def tools(ui):
                 "in any of the next five, you can’t use it again for the five years after that, and you need books and "
                 "an audit in those years if your income is above the basic exemption (section 58(7) and (8), the old "
                 "44AD(4) and (5)).",
-                "<b>Who can’t use it.</b> LLPs and companies; non-residents (except for goods vehicles); people earning "
-                "commission or brokerage or running an agency business; and listed professionals, who use the 50% "
-                "scheme instead of 6% or 8%.",
+                "<b>Who can’t use it.</b> The business and profession schemes are not for LLPs, companies or non-residents, and "
+                "the profession scheme is not for an HUF. The business scheme is also closed to anyone earning commission or brokerage, "
+                "running an agency business or claiming a deduction under Chapter VIII-C (for certain incomes), and to listed "
+                "professionals, who use the 50% scheme (section 58(11)(a) and (b)). The goods vehicle scheme is open to any owner of up "
+                "to 10, LLPs and companies too.",
                 "<b>Goods vehicles.</b> Own more than 10 at any time in the year and the scheme is off for that year. "
                 "A heavy goods vehicle is one over 12,000 kg gross vehicle weight; a part of a month counts as a "
                 "full month.",
@@ -174,9 +180,9 @@ def tools(ui):
                 "Using presumptive tax for one part of a business and books for another part of the same business.",
             ])),
             ("Questions", ui.faq([
-                ("My real profit is higher than 6%, 8% or 50%. Must I declare it?", "The law takes the presumptive "
-                 "share as your profit; you may declare more if you choose. Most people with low costs use the scheme "
-                 "for exactly this reason. Keep your bank statements and invoices in case of questions."),
+                ("My real profit is higher than 6%, 8% or 50%. Must I declare it?", "The law takes the "
+                 "presumptive share or the profit you claim to have actually earned, whichever is higher (section 58(2), table, "
+                 "column E). It does not ask you to work out your real profit if you claim the presumptive share. Keep your bank statements and invoices in case of questions."),
                 ("Can I claim 80C, 80D or home-loan interest on top?", "Yes, in the old regime, as deductions from "
                  "total income. What you can’t claim is business expenses or depreciation, which the scheme treats as "
                  "already allowed."),

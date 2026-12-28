@@ -23,21 +23,29 @@ def tools(ui):
     def count(*a):   # a count, so no "₹36" readout under it
         return ui.fld(*a).replace('<input type="text"', '<input type="text" data-nowords', 1)
 
+    # round-111 I32: the amount, the years, the visitor's own return and the price rise; the rest is folded, each fold saying what
+    # a blank means. Every older box keeps its name and default, and a fold that holds a figure opens by itself (openFilled in tools.js).
     form = (
         ui.fs("Your SIP",
               fld("amt", "Monthly SIP", "What you put in each month, in rupees", "10,000")
-              + fld("su", "Yearly step-up, %", "How much the monthly amount rises each year. 0 for a flat SIP.", "0", dec=True)
-              + fld("ret", "Assumed return a year, %",
-                    "An assumption, not a forecast: fund values rise and fall. 0 is allowed; above 50 is capped.", "12", dec=True)
               + fld("yrs", "For how many years", "Whole years, 1 to 40", "10")
-              + sel("ty", "Type of fund", FUNDS, "Check the fund’s factsheet: the law goes by what it holds, not its name",
-                    pick="eq"))
-        + person(ui, "Used only for the tax if you redeem everything at the end.")
-        + ui.opt("Price rise and start date",
-                 fld("infl", "Price rise (inflation) a year, %",
-                     "Shows what the money at the end would buy in today’s prices", "6", dec=True)
+              + fld("ret", "Return a year you want to try, %",
+                    "Your own guess: nobody knows the return, and a fund can lose money. 0 is allowed; above 50 is capped.", "12", dec=True)
+              + fld("infl", "Price rise (inflation) a year, %",
+                    "Also your guess. Shows what the money at the end would buy in today’s prices. Blank: not shown", "6", dec=True))
+        + ui.opt("Compare two other returns",
+                 fld("ret2", "Second return to try, %", "Blank: 4 points below yours", dec=True)
+                 + fld("ret3", "Third return to try, %", "Blank: 4 points above yours", dec=True),
+                 "We show 4 points below and above yours")
+        + ui.opt("Raise the SIP each year, or set the start date",
+                 fld("su", "Yearly step-up, %", "How much the monthly amount rises each year. 0 for a flat SIP.", "0", dec=True)
                  + date("sd", "First instalment on", "Blank: the 1st of next month. Sets the redemption date and its tax year."),
-                 "Optional")
+                 "Same amount each month, from the 1st of next month")
+        + ui.opt("Type of fund, and your income for the tax",
+                 sel("ty", "Type of fund", FUNDS, "Check the fund’s factsheet: the law goes by what it holds, not its name",
+                     pick="eq")
+                 + person(ui, "Used only for the tax if you redeem everything at the end."),
+                 "We count an equity fund, the new regime and no other income")
         # round 88: skip or stop the SIP (blank = no change to the result)
         + ui.opt("What if I skip or stop the SIP?",
                  count("pz_n", "Months you would skip", "12 for a year. Blank: no pause", "12")
@@ -59,8 +67,8 @@ def tools(ui):
                   "sip returns", "sip maturity", "sip after tax", "inflation", "monthly investment", "corpus",
                   "pause sip", "stop sip", "skip sip"],
         h1="SIP calculator with step-up and tax",
-        lede="Enter a monthly SIP, how much it rises each year and a return you assume. See what it could grow to, year "
-             "by year, and what you would keep after tax if you redeemed it all at the end.",
+        lede="Enter a monthly SIP, the years and a return you want to try. See what you put in and what it could become at three "
+             "returns, in today’s money too, and what you would keep after tax.",
         form=form,
         script="t/sip-calc.js",
         scripts=("t/eq-common.js", "t/grow-lib.js"),
@@ -70,10 +78,10 @@ def tools(ui):
                  "infl": "6", "sd": "2027-01-01"},
         empty="Enter the monthly amount, the return you assume and the years to see the result.",
         out_title="Your SIP, year by year",
-        next=[("sip-capital-gains-calculator", "Tax on a SIP you have already redeemed"),
+        next=[("goal-savings-calculator", "The SIP a goal needs"),
               ("swp-tax-calculator", "Take it out monthly: SWP tax"),
+              ("sip-capital-gains-calculator", "Tax on a SIP you have already redeemed"),
               ("tax-loss-harvesting-calculator", "Use the ₹1.25 lakh limit every year"),
-              ("goal-savings-calculator", "The SIP a goal needs"),
               ("cagr-xirr-calculator", "The return your SIP really made: XIRR")],
         related=["ltcg-exemption-on-shares", "long-term-holding-periods", "indexation-on-debt-funds", "elss"],
         assume="Assumes the same return every month, each instalment at the start of a month, the value read at the end "
@@ -111,6 +119,12 @@ def tools(ui):
                   ["Tax", "20% of ₹7,665, plus 12.5% of ₹9,07,694 (above ₹1.25 lakh), plus 4% cess", "₹1,19,595"],
                   ["After tax", "", "₹21,20,764"]])
              + "<p>At 6% a year price rise, ₹22,40,359 in ten years buys what about ₹12,51,005 buys today.</p>"),
+            ("Why three returns", "<p>No one can tell you what a fund will earn. So the result shows the return you typed and two "
+             "others: 4 points below and 4 points above, unless you choose your own. None of the three is a forecast, and a fund can "
+             "do worse than the lowest.</p>" + ui.table(
+                 ["₹10,000 a month for 10 years", "Put in", "Value at the end", "In today’s money, prices rising 6% a year"],
+                 [["At 8% a year", "₹12,00,000", "₹18,12,832", "₹10,12,276"], ["At 12% a year", "₹12,00,000", "₹22,40,359", "₹12,51,005"],
+                  ["At 16% a year", "₹12,00,000", "₹27,75,293", "₹15,49,709"]])),
             ("If you skip a year, or stop", "<p>Take the same SIP. You pay for three years, skip 12 months, then carry on to the end "
              "of year 10.</p>" + ui.table(
                  ["What changes", "Amount"],

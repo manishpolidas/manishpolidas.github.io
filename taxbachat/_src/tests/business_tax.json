@@ -326,6 +326,7 @@
    "expect": {
     "n.eligible": 0
    }
-  }
- ]
+  },
+    {"name": "Round-111: the profit and tax come first; turnover and limit last", "in": {"kind": "biz", "dig": 25000000, "cash": 500000}, "expect": {"rows.0.0": "Presumptive profit", "rows.1.0": "Tax, new regime", "rows.4.0": "Limit for presumptive tax", "rows.4.1": 30000000}}
+  ]
 }

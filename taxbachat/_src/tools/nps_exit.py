@@ -44,7 +44,7 @@ def tools(ui):
         fs("The exit",
            sel("ev", "What is happening", [
                ("exit", "Closing NPS at retirement (60 or superannuation)"),
-               ("early", "Leaving NPS early, before 60"),
+               ("early", "Leaving NPS early, before 60 (or before 15 years, outside government)"),
                ("nominee", "A nominee or heir claiming on the subscriber's death"),
                ("minor", "Parent or guardian: a minor's account closed on the child's death"),
                ("ups", "Unified Pension Scheme: retirement or voluntary retirement"),

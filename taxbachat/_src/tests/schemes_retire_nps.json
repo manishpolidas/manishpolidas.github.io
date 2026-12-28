@@ -302,6 +302,12 @@
   {
    "name": "The page says when in the month the money goes in",
    "eval": "(/end of each month/.test(document.querySelector('main').textContent.replace(/\\s+/g,' ')))||'no month-end timing on the page'"
-  }
- ]
+  },
+    {"name": "Round-111: ₹5,000 a month is ₹60,000 a year, up 5% a year for 30 years at 6.5%, 8.5% and 10.5%; 40% at 6% ÷ 12 is the pension", "in": {"age": 30, "mon": 5000}, "expect": {"n.own": 3986331, "n.corpus": 12881266, "n.pension": 25763, "n.penLo": 18880, "n.penHi": 35806, "verdict": "~Your pension could be"}},
+    {"name": "Round-111: the yearly box alone gives the same as before", "in": {"age": 30, "own": 60000}, "expect": {"n.corpus": 12881266, "n.own": 3986331}},
+    {"name": "Round-111: monthly and yearly together are added: 5,000 × 12 + 60,000", "in": {"age": 30, "mon": 5000, "own": 60000}, "expect": {"n.corpus": 25762532}},
+    {"name": "Round-111: range width 0: one figure, the old headline", "in": {"age": 30, "mon": 5000, "band": 0}, "expect": {"verdict": "~Your NPS at 60"}},
+    {"name": "Round-111: all of a small corpus as a lump sum: no pension, the old headline", "in": {"age": 59, "bal": 100000, "lump": "100", "step": 0}, "expect": {"verdict": "~Your NPS at 60", "n.pension": 0}},
+    {"name": "Round-111: ₹8 lakh line inside the range: at the low end all of it comes out, at the high end 20% buys a pension", "in": {"age": 59, "bal": 740000, "lump": "100", "eq": 100, "req": 10}, "expect": {"n.penLo": 0, "n.corpusHi": 828800, "n.penHi": 829, "verdict": "~up to ₹829"}}
+  ]
 }

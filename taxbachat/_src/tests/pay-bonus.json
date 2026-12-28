@@ -204,6 +204,10 @@
     "n.inHand": 26600,
     "hint": "~₹5 lakh line"
    }
-  }
+  },
+  {"name": "G23: paid by March, the usual answer, with no estimate wording", "in": {"salary": 1500000, "bonus": 200000, "regime": "new", "paid": "now"}, "expect": {"n.extra": 32500, "verdict": "You keep <em>₹1,67,500</em> of your ₹2,00,000 bonus", "rows.0": null}},
+  {"name": "G23: paid from April, before the Budget: the same 2026-27 sum (32,500), marked an estimate for 2027-28", "today": "2027-01-31", "in": {"salary": 1500000, "bonus": 200000, "regime": "new", "paid": "next"}, "expect": {"n.extra": 32500, "n.inHand": 167500, "n.tdsMonth": 40625, "verdict": "~keep about", "rows.0": "~2027-28, estimate on 2026-27 rates", "share": "~estimate on 2026-27 rates", "ty": "2026-27"}},
+  {"name": "G23: paid from April, old regime over the surcharge line gives the same figures as this year's page", "today": "2027-01-31", "in": {"salary": 4900000, "bonus": 500000, "regime": "new", "paid": "next"}, "expect": {"n.extra": 278460, "n.bands": 3, "hint": "~surcharge"}},
+  {"name": "G23: nothing typed still asks for the salary", "in": {"paid": "next"}, "expect": {"empty": true, "emptySub": "~yearly salary"}}
  ]
 }

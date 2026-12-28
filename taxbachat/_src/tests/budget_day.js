@@ -148,6 +148,39 @@ ok(/funds, 22%/.test(lab) && /13% over ₹1\.5 lakh/.test(lab) && /cess, 5%/.tes
     if (!LIVE) is(main(p), main(z), H + ": this year's answer moved");
   }
   // ---- END round-99 G15
+  // ---- BEGIN round-103 G23: a bonus paid from April on the bonus tax page, before the Budget, after it with the block empty, and filled
+  {
+    // 15L + 2L on the made-up rates: 14,10,000 taxable = 35,000 + 33% of 4,10,000 = 1,70,300; x 1.05 = 1,78,815. With the bonus
+    // 16,10,000 = 35,000 + 2,01,300 = 2,36,300; x 1.05 = 2,48,115. Tax on the bonus 69,300, kept 1,30,700.
+    const H = "bonus-tax-calculator", V = { salary: 1500000, bonus: 200000, regime: "new" };
+    const day = async (iso, js, paid, pre) => {
+      const q = await open((pre || "") + H + "/", js); await q.clock.setFixedTime(new Date(iso + "T12:00:00+05:30"));
+      const r = await calc(q, H, { ...V, paid });
+      r.page = await q.evaluate((v) => {
+        for (const k of ["salary", "bonus"]) { const e = document.getElementById(k); e.value = v[k]; e.dispatchEvent(new Event("input", { bubbles: true })); }
+        document.querySelector('.seg[data-seg=paid] button[data-v="' + v.paid + '"]').click();
+        return { h: document.querySelector("#tout h2").textContent, n: (document.getElementById("bx27") || {}).textContent || "" };
+      }, { ...V, paid });
+      if (paid === "next") {   // and back again: this year's heading, no note
+        const b = await q.evaluate(() => { document.querySelector(".seg[data-seg=paid] button").click(); return [document.querySelector("#tout h2").textContent, document.getElementById("bx27").hidden, document.getElementById("bx27t").hidden]; });
+        ok(/2026-27/.test(b[0]) && !/estimate/.test(b[0]) && b[1] && b[2], H + ": back to March: " + b);
+      }
+      ok(!q.errs.length, H + ": " + q.errs.join("; ")); await q.close(); return r;
+    };
+    if (!LIVE) {
+      const a = await day("2027-01-31", null, "next"), b = await day("2027-02-01", null, "next");
+      ok(/^Estimate\. .*not known until the Budget is law/.test(a.page.n) && /2027-28 \(estimate\)/.test(a.page.h), H + " on 31 January: " + a.page.n + a.page.h);
+      ok(/does not have those rates yet/.test(b.page.n), H + " on 1 February: " + b.page.n);
+      is(JSON.stringify(b.n), JSON.stringify(a.n), H + ": figures must not move on 1 February");
+    }
+    const p = await day("2027-02-02", on, "next"), e = await day("2027-04-02", enacted, "next"), z = await day("2027-02-02", on, "now"), y = await day("2027-02-02", null, "now"), hi = await day("2027-02-02", on, "next", "hi/");
+    is(p.n.extra, 69300, H + " on made-up rates"); is(p.n.inHand, 130700, H + " kept, on made-up rates"); is(e.n.extra, 69300, H + " once enacted"); is(hi.n.extra, 69300, H + " Hindi");
+    ok(/proposed 2027-28 rates/.test(p.page.n) && /not law yet/.test(p.page.n) && /estimate on the proposed/.test(JSON.stringify(p.rows)), H + " proposed wording: " + p.page.n);
+    ok(!/proposed|not law|estimate/i.test(e.page.n + e.page.h + JSON.stringify(e.rows) + e.verdict) && /2027-28/.test(e.page.h), H + " enacted wording: " + e.page.n + e.page.h);
+    ok(/2027-28/.test(hi.page.h) && /not law yet/.test(hi.page.n), H + " Hindi page: " + hi.page.h + hi.page.n);
+    delete z.page; delete y.page; is(JSON.stringify(z), JSON.stringify(y), H + ": this year's answer moved");
+  }
+  // ---- END round-103 G23
   await br.close(); srv.close();
   console.log("budget_day.js: " + pass + " checks passed, " + fail + " failed (BUDGET block " + (LIVE ? "filled: " + A.NEXT.label : "empty") + ")");
   process.exit(fail ? 1 : 0);

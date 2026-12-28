@@ -133,11 +133,12 @@
   };
 
   // A plain label for a band of extra income: which slab it sits in, and what else is going on.
-  P.bandWhy = function (rg, base, from, to, rate, age) {
-    var slabs = TB.tax.slabsFor(rg, age || 0, true, TB.year()), mid = base + (from + to) / 2, sr = 0, i;
+  P.bandWhy = function (rg, base, from, to, rate, age, year) {   // round-103 bonus-tax-calculator: year, blank for the picked one
+    var slabs = TB.tax.slabsFor(rg, age || 0, true, year || TB.year()), mid = base + (from + to) / 2, sr = 0, i;
     for (i = 0; i < slabs.length; i++) if (mid > slabs[i].from && mid <= slabs[i].to) sr = slabs[i].rate;
     var sur = mid > 2e7 ? (mid > 5e7 && rg === "old" ? 0.37 : 0.25) : mid > 1e7 ? 0.15 : mid > 5e6 ? 0.1 : 0;
-    var exp = sr * (1 + sur) * 1.04;
+    if (year === "next" && TB.tax.BUDGET.surcharge !== "same") sur = TB.tax.BUDGET.surcharge[rg].reduce(function (r, x) { return mid > x[0] ? x[1] : r; }, 0);   // round-103
+    var exp = sr * (1 + sur) * (1 + (year ? TB.tax.limitsFor(year) : TB.tax.L).cess);
     if (rate < 0.002 && sr > 0) return "Covered by the rebate";
     if (rate > exp + 0.012) return rg === "new" && mid < 1.4e6 ? "Rebate fading out (marginal relief)" : "Surcharge starting (marginal relief)";
     if (!sr) return "Below the slabs: no tax";

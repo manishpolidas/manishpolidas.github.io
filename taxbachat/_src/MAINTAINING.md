@@ -49,6 +49,8 @@ except that the April lines under the answer on `salary-hike-calculator` are wor
 `static/t/pay-hike.js`). From 1 February 2027 until the block is filled, those lines say the page does not have the rates yet.
 Also, months from April 2027 on `first-job-tax-calculator` (`rates()` in `static/t/pay-first.js`) are an estimate on 2026-27 rates
 until then, and use the block once it is filled.
+`static/t/pay-hike.js`), and `bonus-tax-calculator` works a bonus paid from April on them (`later()` in `static/t/pay-bonus.js`).
+From 1 February 2027 until the block is filled, both say the page does not have the rates yet.
 The translated income tax pages offer it too, with the "proposed" wording and any note in English.
 
 **Before the day** (any time in January): `python3 tests/budget_day.py --build` does a whole trial build with made-up
@@ -81,6 +83,7 @@ figures in a temporary folder. It takes several minutes and changes nothing here
 7. Update the wording that says the rates are not known: `grep -rnE "2027-28|February( 2027)? Budget" tools static/t`.
    On 28 December 2026 that was `tools/april_path.py`, `static/t/april-path.js` and `tools/assistant.py`.
    `tools/pay.py`, `static/t/pay-hike.js` and `static/t/pay-first.js` turn up too, but switch by themselves. Then remove the `budget-day` row from `STALE_TEXT`, and publish as usual.
+   `tools/pay.py`, `static/t/pay-hike.js` and `static/t/pay-bonus.js` turn up too, but switch by themselves. Then remove the `budget-day` row from `STALE_TEXT`, and publish as usual.
 
 **What the block does not cover.** Limits outside `NEXT_LIMITS` in `taxjs.py` (employer NPS, family pension, professional
 tax) and new kinds of rule, such as a new deduction or a changed test for the rebate. If the Bill changes one, those two

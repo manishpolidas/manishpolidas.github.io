@@ -8,7 +8,15 @@
   var STEP = { "2026": 1, "2025": 2, "2024": 3, "2023": 4, "2022": 5 };
 
   TB.tool({
-    render: function (r, v) { A.toggle(v); },
+    render: function (r, v) {
+      A.toggle(v);
+      // round-105 H9: the other old-regime boxes are folded, so say when none is filled in. English on every page.
+      var p = document.getElementById("hl-tip"), g = v._given || {}, on = !r.empty && !!v.salary && v.pos !== "no" && !g.hrax && !g.epf && !g.c80 && !g.dedx;
+      if (p) {
+        p.hidden = !on;
+        p.textContent = on ? "The old-regime tax here counts no EPF, HRA or other deductions yet. Add yours in the section above: EPF shares the 80C limit with the principal, so the saving can change." : "";
+      }
+    },
     calc: function (v) {
       var let_ = v.use === "let", fix = v.purpose === "fix", notYet = v.pos === "no";
       var s = v._given.share ? v.share / 100 : 1;

@@ -5,7 +5,13 @@
   var T = TB.T, R = Math.round, M = T.money, TL = TB.tax.L;
   var LIMIT = 50000;
 
+  var tdsAsked = false;   // round-105 H26
   var cfg = {
+    render: function (r) {   // round-105 H26: "Your tenant" is folded; open it when the rent passes the TDS limit. It can be shut again.
+      var on = !r.empty && r.n.tds > 0, e = document.querySelector('#tf [data-seg="tenant"]'), d = e && e.closest("details");
+      if (on && !tdsAsked && d) d.open = true;
+      tdsAsked = on;
+    },
     calc: function (v) {
       var gv = function (k) { return v._given[k]; };
       var s = gv("share") ? v.share / 100 : 1;
@@ -95,8 +101,10 @@
       if (tdsOn) work.push(["TDS", M(R(gross)) + " × " + (co ? "10%" : "2%") + "; the rent is more than ₹50,000 a month", tds]);
 
       var notes = ["Rent from a shop or office you own is house property income too, unless you run a business from it yourself.",
-        "To use the old regime a salaried person must file by the due date. A loss can be carried forward only if the return is filed on time.",
+        "To use the old regime a salaried person must file by the due date.",
         "Co-owners each report their own share, if the deed shows the shares and each paid from their own money."];
+      if (loss) notes.push("<span lang=\"en-IN\">Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.</span>");
+      if (bfUsed) notes.push("<span lang=\"en-IN\"><b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.</span>");
       // round-83: the stricter reading of "owing to such vacancy", as on vacancy-and-unpaid-rent (vacancy-unpaid.js)
       if (relief && gv("exp") && v.rent * 12 - v.unreal < E) notes.push("<span lang=\"en-IN\"><b>Another reading.</b> Section 21(2) gives the relief when the rent is lower “owing to such vacancy”. Your rent would be below " + M(R(E)) + " even with no empty months, so an officer could say vacancy isn’t the reason and use " + M(R(E)) + " as the annual value. This page uses the rent you got; the <a href=\"" + TB.base + "vacancy-and-unpaid-rent-checker/\">vacancy and unpaid rent checker</a> shows both.</span>");
       if (tdsOn) notes.push("TDS is tax paid in advance: it is credited against your tax and shows in Form 26AS and your AIS. It is cut on the whole rent, so with co-owners it is split between you.");

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 513,
+ "count": 516,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3171,6 +3171,39 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "change-tax-regime-when-filing",
+   "name": "Change tax regime when filing",
+   "group": "salary",
+   "blurb": "Employer cut tax in one regime and you want the other? See if you can switch in your return, your refund, the last date and the papers to keep.",
+   "url": "https://manishpolidas.github.io/taxbachat/change-tax-regime-when-filing/",
+   "keywords": [
+    "employer deducted new regime can i claim old",
+    "change regime while filing itr",
+    "switch regime at filing",
+    "form 16 new regime want old regime",
+    "forgot to declare old regime",
+    "employer used old regime",
+    "choose regime in itr",
+    "regime change last date",
+    "new regime tds refund",
+    "regime badalna itr"
+   ],
+   "example": {
+    "sal": "1800000",
+    "emp": "new",
+    "tds": "150800",
+    "hra": "300000",
+    "c80": "150000",
+    "d80": "25000",
+    "hl": "200000",
+    "nps": "50000",
+    "when": "time",
+    "biz": "no",
+    "age": "35"
+   },
+   "empty": "Enter your salary for the year."
+  },
+  {
    "slug": "first-job-tax-calculator",
    "name": "First job tax calculator",
    "group": "salary",
@@ -3252,6 +3285,38 @@
     "months": "6"
    },
    "empty": "Enter the minimum wage for your work."
+  },
+  {
+   "slug": "salary-not-paid-on-time",
+   "name": "Salary not paid on time",
+   "group": "salary",
+   "blurb": "Company not paying your salary? See the last day it was due, how late it is, what you are owed, a letter to send and where to go next.",
+   "url": "https://manishpolidas.github.io/taxbachat/salary-not-paid-on-time/",
+   "keywords": [
+    "salary not paid",
+    "company not paying salary",
+    "salary delay",
+    "late salary",
+    "unpaid wages",
+    "salary due date",
+    "salary by 7th",
+    "full and final not paid",
+    "labour court salary",
+    "labour complaint",
+    "salary nahi mili",
+    "salary pending letter"
+   ],
+   "example": {
+    "cyc": "month",
+    "left": "no",
+    "m_1": "2026-10-31",
+    "a_1": "30000",
+    "m_2": "2026-11-30",
+    "a_2": "30000",
+    "who": "emp",
+    "sec": "st"
+   },
+   "empty": "Enter the last day of the month you worked."
   },
   {
    "slug": "car-buy-lease-or-cash-calculator",
@@ -4221,8 +4286,7 @@
     "rent": "30000",
     "mtax": "20000",
     "int": "200000",
-    "salary": "1500000",
-    "months": "12"
+    "salary": "1500000"
    },
    "empty": "Enter the rent you get each month."
   },
@@ -13848,6 +13912,37 @@
     "td_2": "200"
    },
    "empty": "Enter each month’s gross sales and the TDS shown to see the match."
+  },
+  {
+   "slug": "gst-notice-explainer",
+   "name": "GST notice explainer",
+   "group": "business",
+   "blurb": "Got a GST notice? Pick its form number to see what it means in plain words, the last day to act, the reply form and what to gather.",
+   "url": "https://manishpolidas.github.io/taxbachat/gst-notice-explainer/",
+   "keywords": [
+    "gst notice",
+    "drc-01",
+    "drc 01",
+    "drc-01a",
+    "drc-01b",
+    "drc-01c",
+    "asmt-10",
+    "gstr-3a",
+    "reg-17",
+    "reg-19",
+    "drc-07",
+    "gst show cause notice",
+    "gst notice reply",
+    "gst registration cancel notice",
+    "gst notice time limit",
+    "gst ka notice aaya"
+   ],
+   "example": {
+    "n": "10",
+    "got": "2026-12-14",
+    "by": "2027-01-08"
+   },
+   "empty": "Choose the notice you got."
   },
   {
    "slug": "pension-scheme-exit-tax-checker",

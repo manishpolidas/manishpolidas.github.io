@@ -42,6 +42,16 @@
      "expect": {"n.saved": 0, "n.plans": 0, "verdict": "~No harvest"}},
     {"name": "Only gains typed, no holdings: asks for holdings",
      "in": {"g_st": 100000},
-     "expect": {"empty": true, "emptySub": "~holdings"}}
-  ]
+     "expect": {"empty": true, "emptySub": "~holdings"}},
+  {"name": "Round 110 I8: easy question first: gains, two totals and income in view, the rest folded", "eval": "var V=function(i){var e=document.getElementById(i)||document.querySelector('[data-seg='+i+']');return !!e&&e.checkVisibility()},bad='',W=function(on,off){on.split(' ').forEach(function(i){if(!V(i))bad+=' hidden '+i});off.split(' ').forEach(function(i){if(V(i))bad+=' open '+i})};W('g_st g_lt tl_st tl_lt inc','ug_1 vl_1 cp tl_vl sdt ltd g_sto bf_st regime age');bad||true"},
+  {"name": "One total: 60,000 short-term loss against a 1,00,000 short-term gain saves 60,000 x 20% x 1.04 = 12,480, the same as a listed holding", "in": {"g_st": 100000, "tl_st": 60000, "inc": 2000000}, "expect": {"n.saved": 12480, "n.lossBooked": 60000, "verdict": "~Worth doing", "sub": "~before trading costs"}},
+  {"name": "The total typed with a minus counts the same; worth 1,00,000 costs 250 to trade", "in": {"g_st": 100000, "tl_st": -60000, "tl_vl": 100000, "inc": 2000000}, "expect": {"n.saved": 12480, "n.costLoss": 250}},
+  {"name": "A long-term loss total cannot meet a short-term gain: not worth it", "in": {"g_st": 100000, "tl_lt": 60000, "inc": 2000000}, "expect": {"n.saved": 0, "verdict": "~No harvest"}},
+  {"name": "Both totals, 1,00,000 short gain and 2,00,000 long gain: short 60,000 x 20.8% = 12,480; long 50,000 of the 75,000 over the limit x 13% = 6,500", "in": {"g_st": 100000, "g_lt": 200000, "tl_st": 60000, "tl_lt": 50000, "inc": 2000000}, "expect": {"n.saved": 18980}},
+  {"name": "Sale date: no last trading day typed, so none is named", "in": {"g_st": 100000, "tl_st": 60000, "inc": 2000000}, "expect": {"hint": "~Your stock exchange’s holiday list has the date"}},
+  {"name": "Sale date: the last trading day itself is too close", "in": {"g_st": 100000, "tl_st": 60000, "inc": 2000000, "sdt": "2027-03-30", "ltd": "2027-03-30"}, "expect": {"hint": "~Cutting it close"}},
+  {"name": "Sale date: the day before is in time", "in": {"g_st": 100000, "tl_st": 60000, "inc": 2000000, "sdt": "2027-03-29", "ltd": "2027-03-30"}, "expect": {"hint": "~Your date is in time"}},
+  {"name": "Sale date: after the last trading day is too late", "in": {"g_st": 100000, "tl_st": 60000, "inc": 2000000, "sdt": "2027-03-31", "ltd": "2027-03-30"}, "expect": {"hint": "~Too late for this year"}},
+  {"name": "Sale date: a last trading day outside the year is queried", "in": {"g_st": 100000, "tl_st": 60000, "inc": 2000000, "ltd": "2027-04-02"}, "expect": {"hint": "~Check the last trading day"}}
+ ]
 }

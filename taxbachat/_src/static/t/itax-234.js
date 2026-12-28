@@ -59,27 +59,41 @@
       else if (a.months) hint = "<b>Filing late costs a fee too.</b> On top of this interest there’s a late fee under 234F: see the " +
         '<a href="' + TB.base + 'late-filing-fee-calculator/">late filing fee calculator</a>.';
       else if (!total && liable) hint = "<b>No interest.</b> You paid enough by each date and filed on time.";
+      // ---- BEGIN round-110 I23: how to stop it growing. Same sums (itax-lib.js) with the balance paid today; no figure above changes.
+      var today = v._today || TB.todayIST(), need90 = Math.ceil(0.9 * net - adv), save = 0;
+      if (liable && need90 > 0 && !sat && today <= pl.last && today >= pl.start) hint = "<b>You can still stop 234B.</b> Pay at least " + money(need90) + " more by " + X.words(pl.last) +
+        " and none is charged. If you don’t, it adds about " + money(X.down100(left) * 0.01) + " for each month or part of a month from " + X.words(pl.april) + ".";
+      else if (left >= 100 && !sat && today >= pl.april && today < filed) {
+        var b2 = liable ? X.i234b({ year: year, assessed: net, adv: adv, sat: left, satDate: today, end: filed }).total : 0;
+        var a2 = X.i234a({ tax: owed, satBefore: today <= due ? left : 0, due: due, filed: filed, paid: today > due ? left : 0, paidOn: today > due ? today : "" }).total;
+        save = a.total + b.total - a2 - b2;
+        if (save > 0) hint = (hint ? hint + " " : "") + "Pay it today, " + X.words(today) + ", instead of on " + X.words(filed) + " and you save about " + money(save) + ".";
+      }
+      if (a.months && a.rem) hint += (hint ? " " : "") + "The late-return interest (234A) grows by about " + money(a.rem * 0.01) + " a month until you file.";
+      // ---- END round-110 I23
       var notes = fix.map(function (f) { return "<b>Note.</b> " + f; }).concat([
         "Interest is 1% a month, and part of a month counts as a whole one. Each amount is rounded down to a multiple of ₹100 first.",
         "We take the self-assessment tax you enter as tax alone. The interest and any fee paid with it don’t reduce the tax still due.",
         "The department works out the final figure when it processes your return; if tax is still unpaid then, 234B runs to that date."
       ]);
       if (business && !given) notes.unshift("We took " + X.words(due) + " as the due date of your return: the date for business or professional income without an audit. With an audit it is 31 October (21 November 2026 for 2025-26). Enter your own due date to change it.");
+      if (liable && !adv && ![1, 2, 3, 4, 5].some(function (i) { return v._given["p" + i]; })) notes.unshift("We counted no advance tax. If you paid any, add it above: the interest comes down.");
+      if (!X.ok(v.filed) && due < today) notes.unshift("We counted to " + X.words(due) + ", the due date, and that has passed. Not filed yet? Type the date you will file.");
       if (single) notes.unshift("With presumptive income under 44AD or 44ADA, only the 15 March instalment counts for 234C.");
       if (a.months && !hint) notes.unshift("A late return also costs a fee under 234F: see the <a href=\"" + TB.base + "late-filing-fee-calculator/\">late filing fee calculator</a>.");
 
       var box = function (label, amt, rows) { return { label: label, value: amt, rows: rows }; };
-      var n = { total: total, a: a.total, b: b.total, c: c.total, net: net, adv: adv, aMonths: a.months, left: left };
+      var n = { total: total, a: a.total, b: b.total, c: c.total, net: net, adv: adv, aMonths: a.months, left: left, save: save };
       c.rows.forEach(function (x) { n["c" + (x.k + 1)] = x.interest; });
       b.parts.forEach(function (p, i) { n["bMonths" + (i + 1)] = p.months; });
       return {
         verdict: total ? "Interest you owe: <em>" + money(total) + "</em>" : "No interest <em>to pay</em>",
-        sub: total ? [a.total ? money(a.total) + " for filing late" : "", b.total ? money(b.total) + " for paying under 90% as advance tax" : "",
-          c.total ? money(c.total) + " for short instalments" : ""].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1") + ", for tax year " + year + "." :
+        sub: total ? [a.total ? money(a.total) + " for filing late under " + sec("234A", "423") : "", b.total ? money(b.total) + " for too little advance tax under " + sec("234B", "424") : "",
+          c.total ? money(c.total) + " for late instalments under " + sec("234C", "425") : ""].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1") + ", for tax year " + year + "." :
           "For tax year " + year + ", on these dates and payments.",
-        cmp: [box("Late return, " + sec("234A", "423"), a.total, [["Months", a.months ? String(a.months) : "None"]]),
-          box("Advance tax under 90%, " + sec("234B", "424"), b.total, [["Months", b.parts.length ? b.parts.map(function (p) { return p.months; }).join(" + ") : "None"]]),
-          box("Short instalments, " + sec("234C", "425"), c.total, [["Instalments short", String(c.rows.filter(function (x) { return x.interest; }).length)]])],
+        cmp: [box("Filing late, " + sec("234A", "423"), a.total, [["Months", a.months ? String(a.months) : "None"]]),
+          box("Too little advance tax, " + sec("234B", "424"), b.total, [["Months", b.parts.length ? b.parts.map(function (p) { return p.months; }).join(" + ") : "None"]]),
+          box("Late instalments, " + sec("234C", "425"), c.total, [["Instalments short", String(c.rows.filter(function (x) { return x.interest; }).length)]])],
         table: c.rows.length ? { head: ["Instalment", "Due by then", "Paid by then", "Short", "Interest"], rows: c.rows.map(function (x) {
           return { cls: x.interest ? "" : "mu", cells: [X.words(x.iso) + " (" + T.pct(x.pct) + ")", Math.round(x.need), x.paid, x.free ? "None (" + T.pct(x.tol) + " rule)" : Math.round(x.short), x.interest] };
         }), foot: ["234C in all", "", "", "", c.total] } : null,

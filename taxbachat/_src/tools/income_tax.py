@@ -456,27 +456,31 @@ def _advance(ui):
 def _interest(ui):
     fld, seg, sel, date = ui.fld, ui.seg, ui.sel, ui.date
     later = lambda i, w: fld(f"g{i}", f"Tax on those that came {w}")
+    # round-110 I23: the tax, the TDS and the filing date; what was paid, and when, is folded with what we assume. Every box keeps
+    # its name and default, and a fold that holds a figure opens by itself (openFilled in static/tools.js).
     form = (
         ui.fs("Your tax",
               sel("year", "Tax year", [("2026-27", "2026-27"), ("2025-26", "2025-26")], "Tax year 2026-27 is filed in 2027",
                   pick="2026-27")
-              + fld("tax", "Tax on your income for the year", "After the rebate, with surcharge and 4% cess: the total "
-                    "tax in your return, or from the income tax calculator", "1,50,000")
-              + fld("tds", "TDS, TCS and tax relief", "All the TDS and TCS in Form 26AS or the AIS, and any relief for "
-                    "salary arrears or foreign tax"))
-        + ui.fs("Advance tax you paid",
-                fld("p1", "By 15 June") + fld("p2", "16 June to 15 September") + fld("p3", "16 September to 15 December")
+              + fld("tax", "Total tax for the year", "The total tax in your return, or from the income tax calculator: after the "
+                    "rebate, with surcharge and 4% cess", "1,50,000")
+              + fld("tds", "Tax already deducted (TDS and TCS)", "From Form 26AS or the AIS. Add any relief for "
+                    "salary arrears or foreign tax")
+              + date("filed", "Date you filed, or will file", "Blank: on the due date"))
+        + ui.opt("Advance tax you paid, by date",
+                "<p>Put each payment in the window you made it in. Leave the rest blank.</p>"
+                + fld("p1", "By 15 June") + fld("p2", "16 June to 15 September") + fld("p3", "16 September to 15 December")
                 + fld("p4", "16 December to 15 March") + fld("p5", "16 to 31 March"),
-                "Put each payment in the window you made it in. Leave the rest blank.")
-        + ui.fs("Self-assessment tax and your return",
+                "We count none unless you add it")
+        + ui.opt("Tax you paid after 31 March, and your due date",
                 fld("sat", "Self-assessment tax you paid", "The tax part only, not interest or fee")
                 + date("satd", "Date you paid it", "Blank: the day you file")
                 + date("due", "Due date of your return", "Blank: 31 July after the year, or 31 August if you have "
-                       "business income (set under You, below) and no audit. With an audit, 31 October (21 November 2026 "
-                       "for 2025-26).")
-                + date("filed", "Date you filed, or will file", "Blank: on the due date"))
-        + ui.opt("You", _you(ui, "Residents 60 or older with no business income owe no 234B or 234C"),
-                 "Optional: seniors and presumptive income")
+                       "business income (set under Age, residence and business, below) and no audit. With an audit, 31 October "
+                       "(21 November 2026 for 2025-26)."),
+                "We count none, and the usual due date")
+        + ui.opt("Age, residence and business", _you(ui, "Residents 60 or older with no business income owe no 234B or 234C"),
+                 "Seniors and presumptive income pay less")
         + ui.opt("Gains, dividends or winnings later in the year",
                  later(2, "16 June to 15 September") + later(3, "16 September to 15 December")
                  + later(4, "16 December to 15 March") + later(5, "16 to 31 March"),
@@ -484,12 +488,12 @@ def _interest(ui):
                  "business income, for the instalments before it came, if you paid it in a later one or by 31 March.")
     )
     kinds = ui.table(
-        ["Section", "When it applies", "On what", "For how long"],
-        [["234A, now 423", "You file after the due date", "Tax still unpaid on the due date",
+        ["Interest for", "When it applies", "On what", "For how long"],
+        [["Filing late: 234A, now 423", "You file after the due date", "Tax still unpaid on the due date",
           "From the day after the due date to the day you file"],
-         ["234B, now 424", "Advance tax paid by 31 March is under 90% of the tax after TDS and TCS",
+         ["Too little advance tax: 234B, now 424", "Advance tax paid by 31 March is under 90% of the tax after TDS and TCS",
           "The tax after TDS, TCS and advance tax", "From 1 April to the day you pay it"],
-         ["234C, now 425", "Paid less than 12%, 36%, 75% or 100% of the tax after TDS and TCS by 15 June, "
+         ["Late instalments: 234C, now 425", "Paid less than 12%, 36%, 75% or 100% of the tax after TDS and TCS by 15 June, "
           "September, December or March", "The shortfall against 15%, 45%, 75% or 100%",
           "Three months for each of the first three dates, one for March"]])
     return dict(
@@ -501,9 +505,9 @@ def _interest(ui):
         blurb="The interest for filing late, paying under 90% as advance tax and short instalments, from your dates.",
         keywords=["234a", "234b", "234c", "423", "424", "425", "interest", "late return", "belated return",
                   "advance tax", "self assessment tax", "penalty"],
-        h1="Interest on late tax: 234A, 234B and 234C",
-        lede="Enter your tax, what you paid and when, and the day you filed. See the interest for filing late, for "
-             "paying less than 90% as advance tax, and for each short instalment, worked out month by month.",
+        h1="Interest on late tax: 234A, 234B and 234C (now 423, 424 and 425)",
+        lede="Enter your tax, your TDS and the day you file. See the interest for filing late, for too little advance tax and "
+             "for late instalments, and how to stop it growing.",
         form=form,
         scripts=["t/itax-lib.js"],
         script="t/itax-234.js",
@@ -523,7 +527,8 @@ def _interest(ui):
                 "<b>Amounts are rounded down to ₹100</b> before the 1% is worked out, so ₹22,599 counts as ₹22,500.",
                 "<b>The 12% and 36% rule.</b> If you paid at least 12% by 15 June, or 36% by 15 September, there’s no "
                 "interest for that date. Below it, interest is on the full gap to 15% or 45%.",
-                "<b>Tax paid by the due date</b> stops 234A, even if you file late. 234B stops on the day you pay.",
+                "<b>Tax paid by the due date</b> stops 234A here, even if you file late. 234B stops on the day you pay. Section 423(4)(d) lists "
+                "advance tax, TDS, TCS and tax reliefs as tax paid, and does not name self-assessment tax, so the department’s 234A could be higher.",
             ])),
             ("A worked example", ui.steps([
                 ("The tax", "Arjun’s tax for 2026-27 is ₹1,00,000, with no TDS and no advance tax. He pays ₹60,000 on "
@@ -535,9 +540,9 @@ def _interest(ui):
                 ("234A", "₹40,000 was still unpaid on 31 July, the due date. ₹40,000 × 1% × 5 months (August to December) = ₹2,000."),
                 ("In all", "₹13,050 of interest, plus the late fee under 234F (now section 428)."),
             ])),
-            ("How to cut the interest", ui.bullets([
+            ("How to stop the interest growing", ui.bullets([
                 "Pay what’s left as soon as you know it: 234B grows every month until you do.",
-                "Pay in full by the due date even if you can’t file yet: that stops 234A.",
+                "Pay in full by the due date even if you can’t file yet: that should stop 234A.",
                 "Catch up a missed instalment by the next date, so the next one isn’t short too.",
                 "Check the TDS and TCS in Form 26AS and the AIS: credit you’ve missed lowers all three.",
                 "Seniors without business income owe no 234B or 234C: tell the department your age in the return.",

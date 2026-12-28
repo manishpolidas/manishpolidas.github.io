@@ -348,6 +348,10 @@
    "expect": {
     "n.b": 3997
    }
-  }
+  },
+  {"name": "Round 110 I23: easy question first: year, tax, TDS and filing date in view; a filled payment opens its fold on arrival", "eval": "var V=function(i){var e=document.getElementById(i)||document.querySelector('[data-seg='+i+']');return !!e&&e.checkVisibility()},bad='',W=function(on,off){on.split(' ').forEach(function(i){if(!V(i))bad+=' hidden '+i});off.split(' ').forEach(function(i){if(V(i))bad+=' open '+i})};W('year tax tds filed','p1 p2 p3 p4 p5 sat satd due age res bt g2 g5');bad||true"},
+  {"name": "Paying today: 2025-26, 1,00,000, filing 5 Jan 2027, today 28 Dec 2026. 234B 10 months (Apr to part Jan) against 9; 234A 6 (Aug to part Jan) against 5: 2,000 saved", "today": "2026-12-28", "in": {"year": "2025-26", "tax": 100000, "filed": "2027-01-05"}, "expect": {"n.b": 10000, "n.a": 6000, "n.save": 2000, "hint": "~Pay it today, 28 December 2026"}},
+  {"name": "During the year: 90% of 1,50,000 is 1,35,000; 20,000 paid, so 1,15,000 more by 31 March stops 234B", "today": "2026-12-28", "in": {"tax": 200000, "tds": 50000, "p1": 20000}, "expect": {"n.save": 0, "hint": "~Pay at least ₹1,15,000 more by 31 March 2027"}},
+  {"name": "Not filed and the due date has passed: says so", "today": "2026-12-28", "in": {"year": "2025-26", "tax": 100000}, "expect": {"n.a": 0, "notes": "~that has passed"}}
  ]
 }

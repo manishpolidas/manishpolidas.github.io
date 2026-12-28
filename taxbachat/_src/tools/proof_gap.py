@@ -12,7 +12,8 @@ and regime (e-filing portal TDS compliance FAQ, questions 19 and 20, checked for
 Section 123 (the old 80C) checked in the Gazette text of the Act: "123. An individual or a Hindu undivided family, shall be
 allowed a ... Deduction for life insurance premia ..." (act.txt line 8612).
 That a deduction the employer did not count can still be claimed in the return is the e-filing portal's general guidance;
-LTA is hedged (usually only through the employer)."""
+LTA is hedged (usually only through the employer).
+Proofs: Income-tax Rules, 2026, rule 205 (Form No. 124), as first notified on 20 March 2026."""
 import config as C
 
 VERIFIED = "2026-12-27"
@@ -20,6 +21,9 @@ FAQ = ("e-Filing portal: TDS compliance FAQ, questions 19 and 20 (TDS on salary 
        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tds-compliance")
 EFILE = ("e-Filing portal: salaried individuals, deductions you can claim in your return",
          "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1")
+
+RULE = ("Income-tax Rules, 2026: rule 205 and Form No. 124, proofs an employee gives the employer (G.S.R. 198(E), 20 March 2026)",
+        "https://egazette.gov.in/")
 
 # round-98 G4: the first question. key -> the short name on its tick box.
 SHORT = {"c80": "80C savings", "nps": "NPS", "d80": "Health cover", "d80p": "Parents’ health cover",
@@ -59,23 +63,27 @@ def tools(ui):
         + '<div class="pg-2">' + fld(f"d_{k}", "You declared", "", "0") + fld(f"p_{k}", "You can prove", "", "0") + "</div>"
         + more.get(k, "") + "</div>"
         for k, label, note in ITEMS)
+    # round-110 I1: the employer's date, what was declared and proven, the pay and the regime; the rest is folded. A fold that
+    # holds a figure opens by itself (openFilled in static/tools.js). Every box keeps its name and default.
     form = (
-        ui.fs("What did you tell payroll you would claim?",
+        '<div class="jp-if" data-if="old">'
+        + ui.fs("When does your employer want the proofs?",
+                ui.date("cutoff", "Your employer’s last date for proofs", "From the payroll email or portal. Leave it blank if you don’t know: "
+                        "each employer sets its own, often in January or February")) + "</div>"
+        + ui.fs("What did you tell payroll you would claim?",
               f'<div class="pg-q" role="group" aria-label="What did you tell payroll you would claim?">{ticks}</div>'
               + '<div class="jp-if" data-if="any" hidden><p>“You can prove” means already paid or invested, with the receipt in hand.</p></div>'
               + pairs, "Tick each one. You fill in only those.")
         + ui.fs("Your pay",
               fld("salary", "Gross salary a year", "Before any deduction", "18,00,000", p="salary")
-              + ui.seg("regime", "Regime you told your employer", [("old", "Old"), ("new", "New")])
-              + '<div class="jp-if" data-if="old">'
-              + fld("tds", "TDS deducted so far this year", "From your last payslip, or add them up from April", "1,50,000") + "</div>")
-        + '<div class="jp-if" data-if="old">' + ui.opt("Age, take-home, last date for proofs",
-                fld("age", "Your age on 31 March", "", "30", p="age")
+              + ui.seg("regime", "Regime you told your employer", [("old", "Old"), ("new", "New")]))
+        + '<div class="jp-if" data-if="old">' + ui.opt("TDS so far, take-home, payslips left, age",
+                fld("tds", "TDS deducted so far this year", "From your last payslip, or add them up from April", "1,50,000")
+                + fld("net", "Take-home pay a month now", "The net pay on your last payslip", "1,10,000")
                 + fld("months", "Payslips left, this month included", "Blank counts from today’s date in India: January 3, "
                       "February 2, March 1", "", dec=True)
-                + fld("net", "Take-home pay a month now", "Optional: the net pay on your last payslip", "1,10,000")
-                + ui.date("cutoff", "Your employer’s last date for proofs", "Optional. Your employer sets it; often in January "
-                          "or February")) + "</div>"
+                + fld("age", "Your age on 31 March", "", "30", p="age"),
+                "Optional. Shows your new TDS and take-home") + "</div>"
     )
     t = dict(
         slug="proof-gap-rescue", group="salary", also=["invest"], order=28,
@@ -83,10 +91,10 @@ def tools(ui):
         title="Proof-gap rescue: declared investments against proofs, January to March",
         blurb="Declared more than you invested? See the extra TDS on each payslip left, your take-home, and what you can "
               "still buy before 31 March.",
-        keywords=["investment proof", "proof submission", "declared vs actual", "tds jump january", "form 12bb proof",
+        keywords=["investment proof", "proof submission", "declared vs actual", "tds jump january", "form 12bb proof", "investment proof submission last date", "form 124",
                   "missed proof deadline", "80c gap", "rent receipts", "claim in return", "take-home march"],
         h1="Proof-gap rescue: declared against proven, January to March",
-        lede="Told payroll you would invest more than you have? See the extra TDS on each payslip left, and what you can still fix.",
+        lede="Told payroll you would invest more than you have? See the extra TDS a month, and what you can still claim when you file.",
         desc=f"FY {C.TAX_YEAR} proof-gap rescue: declared investments against proofs, the extra TDS on each payslip left, "
              "take-home, and what you can still buy by 31 March.",
         form=form, script="t/proof-gap.js", scripts=["t/jan-path.js"], css=CSS, layout="stack", who=["salaried"],
@@ -103,6 +111,9 @@ def tools(ui):
                 ("Declared", "Payroll plans TDS on the deductions you declared at the start of the year."),
                 ("Proven", "In January to March it asks for proofs. What you can’t prove by its date is usually dropped, "
                            "so the tax for the year goes up and the payslips left take the extra."),
+                ("The form", "Payroll takes the details in Form 124 (the old Form 12BB): rent, with the landlord’s name, address and PAN if "
+                             "the year’s rent is over ₹1,00,000, and how you are related, if you are; the home-loan lender’s name, address "
+                             "and PAN; and proof of what you spent or invested (rule 205 of the Income-tax Rules, 2026, as first notified)."),
                 ("Two ways back", "Invest or pay before 31 March and give the proof to payroll in time; or, after its "
                                   "date, still invest by 31 March and claim it in your return, where the extra TDS comes "
                                   "back as a refund."),
@@ -126,6 +137,6 @@ def tools(ui):
               ("payroll-investment-declaration", "Check your declaration and proofs"),
               ("march-tax-saver", "Cut the tax before 31 March"),
               ("year-end-31-march-planner", "Your dated tax actions before 31 March")],  # round-69 year-end-31-march-planner
-        sources=[FAQ, EFILE], verified=VERIFIED,
+        sources=[FAQ, EFILE, RULE], verified=VERIFIED,
     )
     return [t]

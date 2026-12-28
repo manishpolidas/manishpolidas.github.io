@@ -1,0 +1,179 @@
+{
+ "page": "ayushman-70-checker/",
+ "fn": "ayushman-70-checker",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the person"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Not a full year",
+   "in": {
+    "sr_age": 70.5,
+    "has": "none"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~full years"
+   },
+   "tol": 0
+  },
+  {
+   "name": "72, no cover",
+   "in": {
+    "sr_age": 72,
+    "has": "none"
+   },
+   "expect": {
+    "n.state": "yes",
+    "n.cover": 500000,
+    "verdict": "~₹5,00,000",
+    "hint": "~OTP"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Exactly 70",
+   "in": {
+    "sr_age": 70,
+    "has": "none"
+   },
+   "expect": {
+    "n.state": "yes",
+    "n.cover": 500000
+   },
+   "tol": 0
+  },
+  {
+   "name": "69: one year to go",
+   "in": {
+    "sr_age": 69,
+    "has": "none"
+   },
+   "expect": {
+    "n.state": "under",
+    "n.wait": 1,
+    "n.cover": null,
+    "hint": "~1930"
+   },
+   "tol": 0
+  },
+  {
+   "name": "69, family card covers any age",
+   "in": {
+    "sr_age": 69,
+    "has": "pmjay"
+   },
+   "expect": {
+    "n.state": "under",
+    "sub": "~any age"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Family card: extra cover",
+   "in": {
+    "sr_age": 72,
+    "has": "pmjay"
+   },
+   "expect": {
+    "n.state": "top",
+    "verdict": "~extra ₹5,00,000",
+    "n.share": false
+   },
+   "tol": 0
+  },
+  {
+   "name": "Family card, two over 70: ask",
+   "in": {
+    "sr_age": 72,
+    "has": "pmjay",
+    "two": true
+   },
+   "expect": {
+    "n.state": "top",
+    "notes": "~Ask at 14555"
+   },
+   "tol": 0
+  },
+  {
+   "name": "CGHS: choose",
+   "in": {
+    "sr_age": 72,
+    "has": "cghs"
+   },
+   "expect": {
+    "n.state": "choose",
+    "sub": "~cannot have both"
+   },
+   "tol": 0
+  },
+  {
+   "name": "ECHS: choose",
+   "in": {
+    "sr_age": 72,
+    "has": "echs"
+   },
+   "expect": {
+    "n.state": "choose",
+    "sub": "~ECHS"
+   },
+   "tol": 0
+  },
+  {
+   "name": "CAPF: choose",
+   "in": {
+    "sr_age": 72,
+    "has": "capf"
+   },
+   "expect": {
+    "n.state": "choose"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Another government scheme",
+   "in": {
+    "sr_age": 72,
+    "has": "oth"
+   },
+   "expect": {
+    "n.state": "choose",
+    "notes": "~state one"
+   },
+   "tol": 0
+  },
+  {
+   "name": "ESI: both",
+   "in": {
+    "sr_age": 72,
+    "has": "esi"
+   },
+   "expect": {
+    "n.state": "both",
+    "verdict": "~ESI"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Page example: private, husband 74",
+   "in": {
+    "sr_age": 72,
+    "has": "priv",
+    "two": true
+   },
+   "expect": {
+    "n.state": "both",
+    "n.share": true,
+    "notes": "~not for each"
+   },
+   "tol": 0
+  }
+ ]
+}

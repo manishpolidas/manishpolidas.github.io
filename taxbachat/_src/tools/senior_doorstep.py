@@ -85,7 +85,8 @@ def tools(ui):
         next=[("bank-complaint-escalation", "Bank not replying? When to go to the RBI Ombudsman", "en"),
               ("kyc-update-due-checker", "When is KYC due?", "en"),
               ("nomination-planner", "Check the nominees while you are at it", "en"),
-              ("parents-tax-concierge", "Handle a parent’s taxes", "en")],
+              ("parents-tax-concierge", "Handle a parent’s taxes", "en"),
+              ("ayushman-70-checker", "Ayushman hospital card at 70: who gets it", "en")],  # round-109
         assume="Based on RBI’s rules in force on 28 December 2026. Each bank has its own policy, list of branches and charges, which we have not read.",
         small="Information, not advice. Not connected with RBI or any bank.",
         sections=[

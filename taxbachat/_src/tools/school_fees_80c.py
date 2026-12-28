@@ -67,7 +67,8 @@ def tools(ui):
         next=[("life-premium-80c-cap-checker", "Life insurance premiums: how much counts?", "en"),
               ("couple-tax-split-optimiser", "Split the home loan, rent and other items too", "en"),
               ("employer-school-perk-calculator", "Your employer pays the school? The taxable perk", "en"),
-              ("education-cost-planner", "Plan for the cost of college")],
+              ("education-cost-planner", "Plan for the cost of college"),
+              ("pm-vidyalaxmi-checker", "College loan? See if the government may pay part of the interest", "en")],  # round-109
         related=["childrens-tuition-fees", "section-80c", "choose-the-cheaper-regime"],
         assume=f"Tax year {ui.TAX_YEAR}. Every child entered is a child of both parents, and each parent pays from their own money. "
                "Splits are tried in steps of ₹5,000.",

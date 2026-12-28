@@ -4648,6 +4648,23 @@ Q("scss-after-5-years", "deductions", "My SCSS account is maturing. Can I extend
   tl=["scss-maturity-choices", "scss-calculator"], alt=["scss matured what to do", "scss extension form 4", "extend senior citizen savings scheme", "scss premature closure penalty", "scss 5 saal baad"],
   kw="scss matured maturity extend extension three years form 4 close early premature penalty", s=["nsi"], ck="2026-12-28")
 # ---- END round-108 scss-maturity-choices
+# ---- BEGIN round-109 pm-vidyalaxmi-checker, pmay-interest-subsidy-checker, ayushman-70-checker (PIB notes, read 28 December 2026)
+Q("pm-vidyalaxmi-interest-help", "misc", "Can I get the PM-Vidyalaxmi interest subsidy on my education loan?",
+  "Maybe, if you have a merit seat at a listed college and the family earns less than ₹8 lakh a year. It pays 3 points of the rate, on up to ₹10 lakh, during the course and one more year. "
+  "Places are limited. The bank and the scheme decide.",
+  tl=["pm-vidyalaxmi-checker", "education-loan-emi-calculator"], alt=["pm vidyalaxmi eligibility", "education loan interest subsidy", "csis education loan", "education loan subsidy income limit"],
+  kw="vidyalaxmi vidyalakshmi csis subvention subsidy education loan college", s=["pib"], ck="2026-12-28")
+Q("pm-awas-home-loan-subsidy", "misc", "Can I get the PM Awas subsidy on my home loan?",
+  "Maybe, for a first home in a town: family income up to ₹9 lakh, home up to ₹35 lakh and 120 square metres, loan up to ₹25 lakh. It pays at most ₹1.80 lakh over five years. "
+  "The lender and the scheme decide.",
+  tl=["pmay-interest-subsidy-checker", "home-purchase-path"], alt=["pmay home loan subsidy", "pmay urban 2.0 eligibility", "pm awas yojana income limit", "home loan interest subsidy scheme"],
+  kw="pmay awas yojana subsidy home loan urban clss iss", s=["pib"], ck="2026-12-28")
+Q("ayushman-card-at-70", "misc", "Can my parent get the Ayushman card at 70?",
+  "Yes, at any income. It gives up to ₹5 lakh of hospital cover a year. People with CGHS, ECHS or another government scheme must choose one. ESI or a private policy can stay. "
+  "Never share an OTP with a caller. Confirm at 14555.",
+  tl=["ayushman-70-checker", "senior-doorstep-banking"], alt=["ayushman card above 70", "vay vandana card", "ayushman card with cghs", "70 saal ayushman card"],
+  kw="ayushman vay vandana pmjay senior 70 hospital card cghs echs", s=["pib"], ck="2026-12-28")
+# ---- END round-109 pm-vidyalaxmi-checker, pmay-interest-subsidy-checker, ayushman-70-checker
 
 def pages(ui):
     E = ui.E

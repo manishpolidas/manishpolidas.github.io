@@ -61,7 +61,8 @@ def tools(ui):
         next=[("health-insurance-cover-calculator", "Is your health cover enough?"),
               ("health-deduction-proof-checker", "Which health costs lower your tax", "en"),
               ("household-budget-planner", "Fit the part you paid into your budget", "en"),
-              ("insurance-premium-gst-checker", "Is there GST on your health premium?", "en")],
+              ("insurance-premium-gst-checker", "Is there GST on your health premium?", "en"),
+              ("ayushman-70-checker", "Parent 70 or older? The Ayushman hospital card", "en")],  # round-109
         assume="Cuts are made in this order: items not covered, room rent, linked charges, the limit for the treatment, the deductible, the "
                "co-pay, then the cover left. If another order gives you less, the result says so.",
         sections=[

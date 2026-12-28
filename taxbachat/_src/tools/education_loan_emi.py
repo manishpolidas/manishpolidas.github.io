@@ -54,6 +54,7 @@ def tools(ui):
         empty="Enter each amount the lender paid out, with its date.",
         out_title="Your loan when EMIs begin",
         next=[("education-loan-80e-calculator", "Tax saved on the interest you pay"),
+              ("pm-vidyalaxmi-checker", "Can the government pay part of the interest?", "en"),  # round-109
               ("personal-loan-true-cost-calculator", "Fees and insurance too? See the true cost of the loan"),
               ("loan-prepayment-charge-checker", "Paying the loan off early? Check the charge", "en"),
               ("debt-payoff-planner", "Several loans? See which to clear first", "en")],

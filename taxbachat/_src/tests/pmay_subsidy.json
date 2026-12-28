@@ -1,0 +1,305 @@
+{
+ "page": "pmay-interest-subsidy-checker/",
+ "fn": "pmay-interest-subsidy-checker",
+ "today": "2026-12-28",
+ "cases": [
+  {
+   "name": "Nothing entered",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter the family income"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Ownership not chosen",
+   "in": {
+    "faminc": 700000,
+    "own": "pick",
+    "past": "no",
+    "town": "yes",
+    "price": 3000000,
+    "area": 650,
+    "unit": "ft",
+    "loan": 2000000,
+    "ten": 15,
+    "when": "not"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Choose"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Loan over the price",
+   "in": {
+    "faminc": 700000,
+    "own": "no",
+    "past": "no",
+    "town": "yes",
+    "price": 3000000,
+    "area": 650,
+    "unit": "ft",
+    "loan": 3100000,
+    "ten": 15,
+    "when": "not"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~not more than"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Example: 650 / 10.7639 = 60.4 sq m; all fit; 1,80,000 / 5 = 36,000",
+   "in": {
+    "faminc": 700000,
+    "own": "no",
+    "past": "no",
+    "town": "yes",
+    "price": 3000000,
+    "area": 650,
+    "unit": "ft",
+    "loan": 2000000,
+    "ten": 15,
+    "when": "not"
+   },
+   "expect": {
+    "n.state": "yes",
+    "n.sqm": 60.4,
+    "n.counts": 800000,
+    "n.most": 180000,
+    "rows": "~36000",
+    "html": "~₹20,00,000"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Every limit exactly met",
+   "in": {
+    "faminc": 900000,
+    "own": "no",
+    "past": "no",
+    "town": "yes",
+    "price": 3500000,
+    "area": 120,
+    "unit": "m",
+    "loan": 2500000,
+    "ten": 5.5,
+    "when": "not"
+   },
+   "expect": {
+    "n.state": "yes",
+    "n.bad": 0
+   },
+   "tol": 0
+  },
+  {
+   "name": "Every limit just passed, tenure exactly 5",
+   "in": {
+    "faminc": 900001,
+    "own": "no",
+    "past": "no",
+    "town": "yes",
+    "price": 3500001,
+    "area": 120.1,
+    "unit": "m",
+    "loan": 2500001,
+    "ten": 5,
+    "when": "not"
+   },
+   "expect": {
+    "n.state": "no",
+    "n.bad": 5,
+    "n.most": null,
+    "n.draft": ""
+   },
+   "tol": 0
+  },
+  {
+   "name": "1,291 sq ft is 119.9 sq m: in",
+   "in": {
+    "faminc": 700000,
+    "own": "no",
+    "past": "no",
+    "town": "yes",
+    "price": 3000000,
+    "area": 1291,
+    "unit": "ft",
+    "loan": 2000000,
+    "ten": 15,
+    "when": "not"
+   },
+   "expect": {
+    "n.state": "yes",
+    "n.sqm": 119.9
+   },
+   "tol": 0
+  },
+  {
+   "name": "1,292 sq ft is 120.03: out",
+   "in": {
+    "faminc": 700000,
+    "own": "no",
+    "past": "no",
+    "town": "yes",
+    "price": 3000000,
+    "area": 1292,
+    "unit": "ft",
+    "loan": 2000000,
+    "ten": 15,
+    "when": "not"
+   },
+   "expect": {
+    "n.state": "no",
+    "n.bad": 1
+   },
+   "tol": 0
+  },
+  {
+   "name": "Owns a pucca house",
+   "in": {
+    "faminc": 700000,
+    "own": "yes",
+    "past": "no",
+    "town": "yes",
+    "price": 3000000,
+    "area": 650,
+    "unit": "ft",
+    "loan": 2000000,
+    "ten": 15,
+    "when": "not"
+   },
+   "expect": {
+    "n.state": "no",
+    "sub": "~already owns"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Village",
+   "in": {
+    "faminc": 700000,
+    "own": "no",
+    "past": "no",
+    "town": "no",
+    "price": 3000000,
+    "area": 650,
+    "unit": "ft",
+    "loan": 2000000,
+    "ten": 15,
+    "when": "not"
+   },
+   "expect": {
+    "n.state": "no",
+    "next": "~villages"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Town not sure",
+   "in": {
+    "faminc": 700000,
+    "own": "no",
+    "past": "no",
+    "town": "ns",
+    "price": 3000000,
+    "area": 650,
+    "unit": "ft",
+    "loan": 2000000,
+    "ten": 15,
+    "when": "not"
+   },
+   "expect": {
+    "n.state": "ask",
+    "n.ask": 1,
+    "n.draft": "~inside the scheme"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Earlier help",
+   "in": {
+    "faminc": 700000,
+    "own": "no",
+    "past": "yes",
+    "town": "yes",
+    "price": 3000000,
+    "area": 650,
+    "unit": "ft",
+    "loan": 2000000,
+    "ten": 15,
+    "when": "not"
+   },
+   "expect": {
+    "n.state": "ask",
+    "n.ask": 1,
+    "n.draft": "~rule us out"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Old loan",
+   "in": {
+    "faminc": 700000,
+    "own": "no",
+    "past": "no",
+    "town": "yes",
+    "price": 3000000,
+    "area": 650,
+    "unit": "ft",
+    "loan": 2000000,
+    "ten": 15,
+    "when": "no"
+   },
+   "expect": {
+    "n.state": "no",
+    "next": "~older subsidy is closed"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Loan already paid out",
+   "in": {
+    "faminc": 700000,
+    "own": "no",
+    "past": "no",
+    "town": "yes",
+    "price": 3000000,
+    "area": 650,
+    "unit": "ft",
+    "loan": 2000000,
+    "ten": 15,
+    "when": "yes"
+   },
+   "expect": {
+    "n.state": "yes",
+    "n.draft": "~I have a home loan"
+   },
+   "tol": 0
+  },
+  {
+   "name": "Small, short loan: may be less",
+   "in": {
+    "faminc": 700000,
+    "own": "no",
+    "past": "no",
+    "town": "yes",
+    "price": 3000000,
+    "area": 650,
+    "unit": "ft",
+    "loan": 600000,
+    "ten": 10,
+    "when": "not"
+   },
+   "expect": {
+    "n.state": "yes",
+    "n.counts": 600000,
+    "notes": "~less than the full"
+   },
+   "tol": 0
+  }
+ ]
+}

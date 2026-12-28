@@ -5,7 +5,13 @@
   var T = TB.T, R = Math.round, M = T.money, TL = TB.tax.L;
   var LIMIT = 50000;
 
+  var tdsAsked = false;   // round-105 H26
   var cfg = {
+    render: function (r) {   // round-105 H26: "Your tenant" is folded; open it when the rent passes the TDS limit. It can be shut again.
+      var on = !r.empty && r.n.tds > 0, e = document.querySelector('#tf [data-seg="tenant"]'), d = e && e.closest("details");
+      if (on && !tdsAsked && d) d.open = true;
+      tdsAsked = on;
+    },
     calc: function (v) {
       var gv = function (k) { return v._given[k]; };
       var s = gv("share") ? v.share / 100 : 1;

@@ -70,6 +70,13 @@ E = {
     "I trade futures and options, or intraday": "मैं फ़्यूचर्स और ऑप्शंस, या इंट्राडे ट्रेडिंग करता हूँ",
     "I own more than ten goods vehicles (trucks or lorries) that I ply, hire or lease": "मेरे दस से ज़्यादा माल वाहन (ट्रक या लॉरी) हैं जिन्हें मैं चलाता, भाड़े या लीज़ पर देता हूँ",
     "Section 44AE covers up to ten at any time in the year": "Section 44AE साल में किसी भी समय दस वाहनों तक लागू है",
+    # round-112 I19: the folds
+    "Income over ₹50 lakh, or filing for an HUF": "₹50 lakh से ज़्यादा आय, या HUF के लिए रिटर्न",
+    "Open it if either is true": "इनमें से कोई बात सही हो तो खोलें",
+    "Any other income": "कोई और आय",
+    "Property, gold, crypto, lottery, farming, family": "संपत्ति, सोना, क्रिप्टो, लॉटरी, खेती, परिवार",
+    "F&O or intraday trading, or many trucks": "F&O या इंट्राडे ट्रेडिंग, या बहुत सारे ट्रक",
+    "Assets abroad, director, losses, ESOPs, cash": "विदेश में संपत्ति, डायरेक्टर, घाटे, ESOP, नक़द",
     "Other things that decide it": "और बातें जो इसे तय करती हैं",
     "Tick any that apply": "जो लागू हों उन पर टिक करें",
     "I hold assets or earn income abroad": "मेरी विदेश में संपत्ति या आय है",

@@ -22,11 +22,13 @@ def tools(ui):
         + ui.seg("how", "Do you know your tax for the whole year?", [("tax", "Yes"), ("sal", "No, use my salary")])
         + '<div class="jp-if" data-if="sal" hidden>'
         + fld("salary", "Gross salary for the year", "All 12 months, before any deduction. Not one month", "15,00,000")
-        + ui.seg("regime", "Regime your employer uses", [("new", "New"), ("old", "Old")], "Not sure? New is the usual one unless you chose old")
+        # round-112 I2: the salary, then the TDS so far; the regime and what only the old one uses are folded
+        + ui.opt("Old regime, deductions and age", ui.seg("regime", "Regime your employer uses", [("new", "New"), ("old", "Old")], "Not sure? New is the usual one unless you chose old")
         + '<div class="jp-if" data-if="old" hidden>'
         + fld("ded", "Deductions payroll has accepted", "80C (now section 123), health insurance, HRA, home loan, added up. Leave out the standard deduction", "0")
         + fld("age", "Your age on 31 March", "", "30")
-        + '</div></div><p class="small" id="jp-both" hidden></p></div>'
+        + '</div>', "New regime unless you change it")
+        + '</div><p class="small" id="jp-both" hidden></p></div>'
         + ui.fs("Your tax and TDS",
               '<div class="jp-if" data-if="tax"><p class="jp-off">Don’t know your tax for the year? Work it out on the '
               + ui.tool("income-tax-calculator", "income tax calculator") + " and come back.</p>"
@@ -45,7 +47,7 @@ def tools(ui):
         keywords=["tds january", "tds february", "tds march", "remaining tds", "monthly tds", "tds rest of year", "tds on salary",
                   "payslip tds", "tax left", "tds over deducted", "refund", "months left"],
         h1="TDS for the rest of the year",
-        lede="Is your January pay lower? See the tax still to come off your pay, month by month to March.",
+        lede="Is your pay lower in January, February or March? Enter your salary or your tax for the year, and the TDS cut so far. See what each payslip to March will likely lose, and why.",
         form=form, script="t/tds-rest.js", scripts=["t/jan-path.js"], css="html[lang^=en] .jp-off{display:none}",
         example={"tax": "120000", "tds": "80000", "months": "3"},
         related=["choose-the-cheaper-regime", "section-80c"],
@@ -72,6 +74,10 @@ def tools(ui):
              "₹40,000 ÷ 3 = ₹13,333.33, so about ₹13,333 a month, with ₹13,334 in March. Nine months have gone, so the average so far was "
              "₹80,000 ÷ 9 = ₹8,889 a month: each of the last three payslips takes about ₹4,444 more.</p>"),
             ("Questions", ui.faq([
+                ("Why is my salary less in March?", "Often because tax that was not cut earlier is cut now. Say your tax for the year is "
+                 "₹1,20,000. Spread over 12 months that is ₹10,000 a month. If only ₹80,000 was cut in the first nine months, ₹40,000 has to come "
+                 "out of three payslips: about ₹13,333 each. Your salary did not fall; the tax was catching up. The fewer the months left, the bigger "
+                 "each cut."),
                 ("Why does my TDS jump in January?", "Often because proofs were not accepted, a bonus was paid or the regime changed. The tax for the "
                  "year went up and fewer months are left to spread it over."),
                 ("I don’t know my tax for the year. What then?", "Choose “No, use my salary”. The page works out the tax from your salary "

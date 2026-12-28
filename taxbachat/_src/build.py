@@ -3488,6 +3488,7 @@ STALE_TEXT = [
     ("sim.js", "static/sim.js: 'choose it when you file by 31 July 2027' switches to the past form", "2027-07-31"),
     ("adv-core.js", "static/t/adv-core.js nextDate(): 'Your 2026-27 return is due' switches to 'was due on 31 July 2027'", "2027-07-31"),
     ("pay-first.js", "static/t/pay-first.js: 'The deadline is 31 July 2027' and 'File your return by 31 July 2027' switch to the late-return form", "2027-07-31"),
+    ("first-job-tax-calculator", "static/t/pay-first.js months(): the month list ends at March 2028; move the page on to the next tax year", "2028-03-31"),  # round-103
     ("qw-march.js", "static/t/qw-march.js: '(usually due 31 July 2027)' switches to the late-return form", "2027-07-31"),
     ("itax-advance.js", "static/t/itax-advance.js: 'by 31 July 2027, and no interest runs' and 'by the time you file on 31 July/August 2027' switch", "2027-07-31"),
     ("struct-two.js", "static/t/struct-two.js: pay-date table row '31 July 2027, the due date' and 234A row (labels of fact; no switch)", "2027-07-31"),

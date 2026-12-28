@@ -4596,6 +4596,14 @@ Q("salary-certificate-wrong", "filing", "My Form 130 or Form 16 is wrong. What s
   alt=["form 130 wrong details", "form 16 correction request", "form 16 not matching payslip", "wrong pan in form 16", "form 16 galat hai"],
   kw="form 130 form 16 wrong correct employer payslip mismatch certificate revised", s=["itd"], ck="2026-12-28")
 # ---- END round-102 salary-certificate-correction
+# ---- BEGIN round-103 itr-without-form-130 (section 395(4); rules 203, 215 and 245 as first notified, read 28 December 2026)
+Q("file-without-salary-certificate", "filing", "My employer has not given me Form 16 or Form 130. Can I still file?",
+  "Yes. Add up salary and TDS from your payslips, then check both with Form 26AS (Form 168 from 2026-27). You do not send the certificate with an online return. The page shows "
+  "what is missing and writes a request to your employer.",
+  tl=["itr-without-form-130", "missing-tds-chaser", "tds-certificate-tracker"],
+  alt=["file itr without form 16", "employer not giving form 16", "no form 130 from old employer", "company closed no form 16", "form 16 nahi mila"],
+  kw="file itr without form 16 form 130 not received payslips employer closed", s=["itd"], ck="2026-12-28")
+# ---- END round-103 itr-without-form-130
 
 def pages(ui):
     E = ui.E

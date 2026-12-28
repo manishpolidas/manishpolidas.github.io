@@ -23,7 +23,7 @@ const CHECKS = [
     "2027-08-05": ["The due date, 31 July 2027, has passed; a late return is taxed in the new regime."], "!2027-08-05": ["when you file by"] }],
   ["missing-tax-benefits/", "(function(){var v=TB.T.read(document.getElementById('tf'));v.salary=1800000;v.asof=TB.todayIST();v._given.salary=v._given.asof=true;return JSON.stringify(TB.calc['missing-tax-benefits'](v));})()", {
     "2027-07-20": ["Your 2026-27 return is due"], "2027-08-05": ["Your 2026-27 return was due on 31 July 2027", "A late return is possible until 31 December 2027"] }],
-  ["first-job-tax-calculator/", "(function(){var v=TB.T.read(document.getElementById('tf'));v.ctc=1500000;v._given.ctc=true;return JSON.stringify(TB.calc['first-job-tax-calculator'](v));})()", {
+  ["first-job-tax-calculator/", "(function(){var v=TB.T.read(document.getElementById('tf'));v.month='3';v.ctc=1500000;v._given.ctc=true;return JSON.stringify(TB.calc['first-job-tax-calculator'](v));})()", {
     "2027-07-20": ["by 31 July 2027"], "2027-08-05": ["The due date, 31 July 2027, has passed"] }],
   ["freelancer-tax-calculator/", "(function(){var v=TB.T.read(document.getElementById('tf'));v.ind=2700000;v._given.ind=true;return JSON.stringify(TB.calc['freelancer-tax-calculator'](v));})()", {
     "2027-07-20": ["31 August 2027"], "2027-08-05": ["by 31 August 2027"], "!2027-08-05": ["due date has passed"],

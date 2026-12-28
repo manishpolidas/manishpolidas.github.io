@@ -53,17 +53,37 @@
     return oldYearTax(year, rg, age, inc);
   }
 
+  // ---- BEGIN round-107 H20: the date of receipt picks the tax year. Section 15(1)(c) of the 2025 Act taxes arrears in the year
+  // they are "paid or allowed". Blank, or a date in 2026-27: this page's usual answer. A date in 2027-28: worked by
+  // t/next-year.js, which labels it. Earlier: the 1961 Act and Form 10E, not worked here.
+  var N = TB.nextYear, y0 = +N.YR.slice(0, 4);
+  function when(v) {
+    var d = /^\d{4}-\d{2}-\d{2}$/.test(v.recv || "") ? v.recv : "";
+    if (d && d < y0 + "-04-01") return { stop: "Choose a date from 1 April " + y0 + ". Arrears received before that belong to an earlier year, when the old Form 10E (section 89 of the 1961 Act) applied. This page does not work out those years." };
+    if (d > (y0 + 2) + "-03-31") return { stop: "Choose a date up to 31 March " + (y0 + 2) + ". This page does not go further ahead." };
+    return { nx: d > (y0 + 1) + "-03-31" ? N.at("Arrears received from April " + (y0 + 1) + " count in tax year " + N.NY + ".") : null };
+  }
+  // ---- END round-107 H20
+
   TB.tool({
+    render: function (r, v) {   // round-107 H20
+      var L = when(v).nx || null, tip = document.getElementById("recvt");
+      if (tip) tip.hidden = !L;
+      N.paint(r, L);
+    },
     calc: function (v) {
+      var W = when(v), nx = W.nx, YL = nx ? nx.label : "2026-27";   // round-107 H20
+      if (W.stop) return { empty: true, emptySub: N.mark(W.stop) };
       var rows = T.list(v, "yr");
       var list = rows.map(function (r) { return { year: r.yr, arr: r.arr || 0, inc: r.inc || 0, rg: r.rg === "old" ? "old" : "new" }; })
         .filter(function (r) { return r.arr > 0; });
       var total = list.reduce(function (a, r) { return a + r.arr; }, 0);
       if (!total) return { empty: true, emptySub: "Enter the arrears you received and the year each part belongs to." };
-      if (!v.sal) return { empty: true, emptySub: "Enter your salary for 2026-27, without the arrears." };
+      if (list.some(function (r) { return r.year >= YL; })) return { empty: true, emptySub: N.mark("Choose an earlier year in each row. Pay for " + YL + " that you got in " + YL + " is ordinary salary for the year: add it to your salary instead. Got it after March " + (y0 + 1) + "? Put that date in the first box.") };   // round-107 H20
+      if (!v.sal) return { empty: true, emptySub: nx ? N.mark("Enter your salary for " + YL + ", without the arrears.") : "Enter your salary for 2026-27, without the arrears." };
       var rg = v.regime === "old" ? "old" : "new", age = v.age || 0;
       // Deductions are typed as old-regime ones ("ignored in the new regime"): dedOld only, as TB.tax.compute applies a plain `ded` in both.
-      var o = { regime: rg, year: "2026-27", age: age, salary: v.sal, dedOld: v.ded || 0, dedNew: 0 };
+      var o = { regime: rg, year: nx ? nx.year : "2026-27", age: age, salary: v.sal, dedOld: v.ded || 0, dedNew: 0 };
       var w0 = TB.tax.compute(o), w1 = TB.tax.compute(Object.assign({}, o, { salary: v.sal + total }));
       var p0 = w0.total - w0.cess, p1 = w1.total - w1.cess;
       var A = p1 - p0;
@@ -74,20 +94,20 @@
         B += d;
         lines.push({ cells: [r.year + (r.year < "2020-21" && r.rg === "new" ? " (old regime)" : ""), r.arr, r.inc, Math.round(a), Math.round(b), Math.round(d)] });
       });
-      var relief = Math.max(0, A - B);
-      var saving = Math.round(relief * 1.04);
+      var relief = Math.max(0, A - B), cess = nx ? nx.L.cess : 0.04;
+      var saving = Math.round(relief * (1 + cess));
       var after = w1.total - saving;
 
-      var work = [["Salary for 2026-27 with the arrears", T.money(v.sal) + " + " + T.money(total), v.sal + total],
+      var work = [["Salary for " + YL + " with the arrears", T.money(v.sal) + " + " + T.money(total), v.sal + total],
         ["Tax with the arrears", "Before cess", Math.round(p1)], ["Tax without the arrears", "Before cess", Math.round(p0)],
         ["A: extra tax this year because of the arrears", "", Math.round(A)]];
       lines.forEach(function (l) { work.push(["Extra tax in " + l.cells[0], "Tax on " + T.money(l.cells[2] + l.cells[1]) + " less tax on " + T.money(l.cells[2]), l.cells[5]]); });
       work.push(["B: extra tax in the earlier years", "Total of the years above", Math.round(B)],
         ["Relief", "A less B, never below nil", Math.round(relief)],
-        ["Saving with cess", "Relief plus 4% cess on it", saving]);
+        ["Saving with cess", "Relief plus " + T.pct(cess) + " cess on it", saving]);
 
       return {
-        verdict: relief > 0 ? "Your relief: <em>" + T.money(Math.round(relief)) + "</em>" : "No relief: <em>nil</em>",
+        verdict: (nx ? nx.wrap : String)(relief > 0 ? "Your relief: <em>" + T.money(Math.round(relief)) + "</em>" : "No relief: <em>nil</em>"),
         sub: relief > 0 ? "Claim it with Form 39 and it cuts your tax by about " + T.money(saving) + " with cess, from " + T.money(w1.total) + " to " + T.money(after) + "." :
           "Spreading the arrears over the earlier years would not lower your tax, so Form 39 will not help here.",
         cmp: [{ label: "Tax this year with the arrears", value: w1.total, rows: [["Without the arrears", w0.total], ["Extra tax from the arrears", w1.total - w0.total]] },
@@ -99,7 +119,7 @@
         notes: ["Tax for years before 2023-24 uses slab tables built into this page, checked against the Finance Acts of those years. Your age today is used for every year.",
           "The relief is the tax this year on the arrears less the tax the same arrears would have caused in the earlier years, as Rule 21AA’s method did; the new Rule 73 of the Income-tax Rules, 2026 carries it on."],
         n: { A: Math.round(A), B: Math.round(B), relief: Math.round(relief), saving: saving, taxWith: w1.total, taxWithout: w0.total, total: total },
-        csv: [["Year", "Arrears", "Income that year", "Tax without", "Tax with", "Extra tax"]].concat(lines.map(function (l) { return l.cells; }))
+        csv: (nx ? [["Received in tax year " + YL + nx.plain, "", "", "", "", ""]] : []).concat([["Year", "Arrears", "Income that year", "Tax without", "Tax with", "Extra tax"]], lines.map(function (l) { return l.cells; }))
       };
     }
   });

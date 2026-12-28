@@ -27,6 +27,12 @@
   }
 
   TB.tool({
+    render: function (r, v) {   // round-107 H23: the income box is folded, so say what the tax assumes when it is blank
+      var p = document.getElementById("fr-tip"), on = !r.empty && !v._given.inc;
+      if (!p) return;
+      p.hidden = !on;
+      p.textContent = on ? "The tax shown counts no other income, so it may be too low for you. Add your income under “Your tax and the bank’s TDS”." : "";
+    },
     calc: function (v) {
       var rd = v.mode === "rd", amt = v.amt || 0, r = (v.rate || 0) / 100, cmp = NPY[v.cmp] != null ? v.cmp : "q", n = NPY[cmp];
       var months = Math.round((v.yrs || 0) * 12 + (v.mon || 0)), days = rd ? 0 : Math.round(v.days || 0);
@@ -101,7 +107,7 @@
       if (totTds > 0) notes.push("TDS: " + (noPan ? T.pct(rule.rate, 0) + " (no valid PAN)" : T.pct(rule.rate, 0)) + " of a tax year’s interest once it is above " + M(rule.limit) +
         " at one bank (section 393(1) of the Income-tax Act, 2025). The limit counts all your deposits at that bank, so the bank may deduct even when this deposit alone is under it.");
       else notes.push("No TDS on this deposit alone: a tax year’s interest stays at or under " + M(rule.limit) + ". With other deposits at the same bank, the total counts.");
-      if (nilYears.length) notes.push("Your total tax works out to nil in " + nilYears.join(", ") + ": a Form 121 declaration (old 15G/15H) under section 393(6) can ask the bank not to deduct TDS. Check you qualify in the " + a("form-15g-15h-checker", "Form 121 checker") + ".");
+      if (nilYears.length) notes.push("Your total tax works out to nil in " + nilYears.join(", ") + ": a Form 121 declaration (old 15G/15H) under section 393(6) can ask the bank not to deduct TDS." + (senior ? "" : " Under 60, the interest it covers must also be within the basic exemption limit, even if the rebate makes your tax nil.") + " Check you qualify in the " + a("form-15g-15h-checker", "Form 121 checker") + ".");
       else if (totTds > 0) notes.push("Your tax is not nil, so Form 121 (old 15G/15H) is not for you; TDS counts towards your tax and you pay any rest with advance tax or your return.");
       if (old && senior) notes.push("Old regime, 60 or over: up to " + M(TB.tax.L.ttb) + " a year of deposit interest is deducted (80TTB, now section 153), counting all your bank and post office interest.");
       if (!old && senior) notes.push("The new regime has no 80TTB deduction, so all the interest is taxed.");

@@ -235,6 +235,14 @@
    "expect": {
     "n.total": 20000
    }
-  }
- ]
+  },
+    {"name": "F31: company laptop only: no taxable value", "in": {"lap": true}, "expect": {"n.total": 0, "n.others": 0, "verdict": "~No taxable perk"}},
+    {"name": "F31: car value typed from its own page: 60,000 added", "in": {"o_car": 60000}, "expect": {"n.others": 60000, "n.total": 60000}},
+    {"name": "F31: car 60,000 + gifts 15,000 (whole) = 75,000; at 31.2% = 23,400", "in": {"o_car": 60000, "gifts": 15000, "mrate": 31.2}, "expect": {"n.total": 75000, "n.extra": 23400}},
+    {"name": "F31: gifts 14,999 free + holiday 40,000 = 40,000", "in": {"gifts": 14999, "o_trip": 40000}, "expect": {"n.gifts": 0, "n.total": 40000}},
+    {"name": "F31: all eight other perks at 1,000 each = 8,000", "in": {"o_car": 1000, "o_house": 1000, "o_buy": 1000, "o_bills": 1000, "o_trip": 1000, "o_school": 1000, "o_med": 1000, "o_ride": 1000}, "expect": {"n.others": 8000, "n.total": 8000}},
+    {"name": "F31: laptop does not change another perk", "in": {"lap": true, "cash": 2000}, "expect": {"n.total": 2000}},
+    {"name": "F31: salary 20L new regime (19,25,000 after 75,000, 20% band) + house 50,000 = 10,000 + 4% = 10,400", "in": {"salary": 2000000, "regime": "new", "o_house": 50000}, "expect": {"n.extra": 10400}},
+    {"name": "F31: a zero in every new box is still empty", "in": {"o_car": 0, "o_med": 0}, "expect": {"empty": true}}
+  ]
 }

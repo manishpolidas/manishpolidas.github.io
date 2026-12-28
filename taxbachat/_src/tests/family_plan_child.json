@@ -27,6 +27,25 @@
      "expect": {"n.extra": 33800, "n.parent": "p2"}},
     {"name": "Own-work income is never clubbed: only the ₹40,000 of interest is, in the new regime at 25% above ₹20L→₹24L band (parent ₹22L: tax rate 25%): 40,000 × 25% = 10,000, +4% = 10,400",
      "in": {"p1inc": 2200000, "p1reg": "new", "p2inc": 0, "kids": 1, "c_int": 40000, "c_work": 300000},
-     "expect": {"n.clubbed": 40000, "n.extra": 10400, "n.own": 0}}
+     "expect": {"n.clubbed": 40000, "n.extra": 10400, "n.own": 0}},
+    {"name": "F29: nobody chosen: empty", "in": {"holder": "", "giver": "me", "kind": "int"}, "expect": {"empty": true}},
+    {"name": "F29: child's deposit, given by a parent: a parent pays", "in": {"holder": "child", "giver": "me", "kind": "int"}, "expect": {"n.payer": "parent"}},
+    {"name": "F29: child's deposit, given by a grandparent: still a parent", "in": {"holder": "child", "giver": "rel", "kind": "int"}, "expect": {"n.payer": "parent"}},
+    {"name": "F29: child's own savings: a parent, cautious", "in": {"holder": "child", "giver": "own", "kind": "int"}, "expect": {"n.payer": "parent"}},
+    {"name": "F29: child's acting fees: the child", "in": {"holder": "child", "giver": "own", "kind": "work"}, "expect": {"n.payer": "holder"}},
+    {"name": "F29: house given to the child by a parent: the giver, section 25(a)", "in": {"holder": "child", "giver": "me", "kind": "rent"}, "expect": {"n.payer": "giver"}},
+    {"name": "F29: house given to the child by a grandparent: a parent", "in": {"holder": "child", "giver": "rel", "kind": "rent"}, "expect": {"n.payer": "parent"}},
+    {"name": "F29: child's PPF: no one", "in": {"holder": "child", "giver": "me", "kind": "ppf"}, "expect": {"n.payer": "none"}},
+    {"name": "F29: child with a disability ticked: the child", "in": {"holder": "child", "giver": "me", "kind": "int", "disab": true}, "expect": {"n.payer": "holder"}},
+    {"name": "F29: wife's deposit from my gift: me", "in": {"holder": "spouse", "giver": "me", "kind": "int"}, "expect": {"n.payer": "giver", "verdict": "~You"}},
+    {"name": "F29: wife's deposit from her own money: her", "in": {"holder": "spouse", "giver": "own", "kind": "int"}, "expect": {"n.payer": "holder"}},
+    {"name": "F29: wife's deposit from her father's gift: her", "in": {"holder": "spouse", "giver": "rel", "kind": "int"}, "expect": {"n.payer": "holder"}},
+    {"name": "F29: wife's salary: her", "in": {"holder": "spouse", "giver": "me", "kind": "work"}, "expect": {"n.payer": "holder"}},
+    {"name": "F29: son's wife, my gift: me", "in": {"holder": "sonwife", "giver": "me", "kind": "int"}, "expect": {"n.payer": "giver"}},
+    {"name": "F29: son's wife, my spouse's gift: my spouse", "in": {"holder": "sonwife", "giver": "sp", "kind": "rent"}, "expect": {"n.payer": "giver", "verdict": "~Your wife or husband"}},
+    {"name": "F29: adult son, my gift: him", "in": {"holder": "adult", "giver": "me", "kind": "int"}, "expect": {"n.payer": "holder"}},
+    {"name": "F29: parent, my gift: the parent", "in": {"holder": "other", "giver": "me", "kind": "int"}, "expect": {"n.payer": "holder"}},
+    {"name": "F29: HUF, my property: me", "in": {"holder": "huf", "giver": "me", "kind": "rent"}, "expect": {"n.payer": "giver"}},
+    {"name": "F29: child chosen with amounts: the same sum as before, 5,200", "in": {"holder": "child", "giver": "me", "kind": "int", "p1inc": 2000000, "p1reg": "new", "p2inc": 1000000, "p2reg": "new", "kids": 1, "c_int": 20000}, "expect": {"n.clubbed": 20000, "n.extra": 5200, "n.parent": "p1"}}
   ]
 }

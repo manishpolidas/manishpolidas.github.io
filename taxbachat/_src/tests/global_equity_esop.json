@@ -231,6 +231,11 @@
     "n.perq": 1700000,
     "n.taxEx": 130000
    }
-  }
+  },
+  {"name": "Round 96: options given, no figures: no tax yet", "in": {"stage": "grant"}, "expect": {"verdict": "~No tax yet", "n.stage": 0}},
+  {"name": "Round 96: options given, figures typed: the same 1,00,100 if used now", "in": {"shares": 1000, "exp": 100, "fmv": 500, "salary": 2000000, "stage": "grant"}, "expect": {"n.taxEx": 100100, "sub": "~Nothing is due until you use the options"}},
+  {"name": "Round 96: RSUs: sent to the RSU calculator, no sum here", "in": {"stage": "rsu"}, "expect": {"verdict": "~vest", "next": "~Work out the tax on your RSUs", "html": "~Schedule FA"}},
+  {"name": "Round 96: sold, listed abroad, 14 months: short-term 74,100, the same as before the question; Schedule FA named", "in": {"shares": 1000, "exp": 100, "fmv": 500, "salary": 2000000, "stage": "sold", "list": "fo", "exd": "2026-06-01", "sp": 800, "sd": "2027-08-01"}, "expect": {"n.taxSale": 74100, "n.taxTotal": 174200, "html": "~Schedule FA"}},
+  {"name": "Round 96: sold but no sale price: tax at exercise only, and it says what is missing", "in": {"shares": 1000, "exp": 100, "fmv": 500, "salary": 2000000, "stage": "sold"}, "expect": {"n.taxTotal": 100100, "sub": "~Enter the sale price"}}
  ]
 }

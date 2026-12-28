@@ -143,5 +143,10 @@
     {"name": "₹10,000 limit, sales exactly 10,000: no TDS", "in": {"thr": "10000", "buy_1": 5000, "sell_1": 10000}, "expect": {"n.tds": 0}},
     {"name": "₹10,000 limit, sales 10,001: 1% = 100", "in": {"thr": "10000", "buy_1": 5000, "sell_1": 10001}, "expect": {"n.tds": 100}},
     {"name": "TDS entered as 0 overrides the 1,500 estimate: net = tax 15,600", "in": {"buy_1": 100000, "sell_1": 150000, "tds": 0}, "expect": {"n.tds": 0, "n.net": 15600}}
-  ]
+,
+  {"name": "Round 96: answer 'swapped' changes no sum: gain 50,000 = 15,600", "in": {"did": "swap", "buy_1": 100000, "sell_1": 150000}, "expect": {"n.gains": 50000, "n.vdaTax": 15600, "n.net": 14100}},
+  {"name": "Round 96: answer 'gift' with a sale typed earlier: both counted, 15,600 + gift 60,000 at 15% + cess 9,360 = 24,960", "in": {"did": "gift", "salary": 1500000, "buy_1": 100000, "sell_1": 150000, "gifts": 60000}, "expect": {"n.vdaTax": 15600, "n.recvTax": 9360, "n.total": 24960}},
+  {"name": "Round 96: answer 'earned', staking 1,00,000 on salary 15L = 15,600", "in": {"did": "earn", "salary": 1500000, "stake": 100000}, "expect": {"n.total": 15600}},
+  {"name": "Round 96: gift of exactly 50,000 is not above the limit: nothing to tax", "in": {"did": "gift", "salary": 1500000, "gifts": 50000}, "expect": {"empty": true}}
+ ]
 }

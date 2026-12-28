@@ -2786,6 +2786,7 @@ def rep(key, legend, inner, *, label="Row", add="Add another", least=1, most=30,
 def calc_body():
     # Round 96 F8: salary and age first; the deductions row (#cded) stays hidden until calc.js finds that a deduction
     # could make the old regime cheaper, or one is already filled in (a link, or figures saved earlier).
+    # Round 102 G1: #cbe, just above that row, says how much the old regime needs (calc.js needLine; English only).
     form = (
         '<form class="plate" id="cf" autocomplete="off" onsubmit="return false">'
         '<fieldset class="fs"><legend>Your pay</legend>'
@@ -2795,9 +2796,12 @@ def calc_body():
         '<fieldset class="fs"><legend>Income for the year</legend>'
         + fld("other", "Other income", "Interest, and rent after its 30% deduction")
         + fld("basic", "Basic pay plus DA", "Blank: half your salary, the floor under the labour codes", "auto")
+        # round 102 G17: the payroll page's blank means something else; neither default may change (results would).
+        + '<p class="small" lang="en-IN">If you leave basic pay blank, this page takes it as half your salary but our payroll declaration page takes it as 40%, '
+          'so type the figure from your payslip to get matching answers.</p>'
         + fld("enps", "Your employer’s NPS contribution", "Counts in both regimes, up to a share of basic")
         + seg("emp", "Your employer", [("pvt", "Private"), ("govt", "Government")])
-        + '</fieldset></details><details class="opt2" id="cded" hidden><summary><span>Old-regime deductions</span> <small>Optional</small></summary>'
+        + '</fieldset></details><p class="small" id="cbe" lang="en-IN" hidden></p><details class="opt2" id="cded" hidden><summary><span>Old-regime deductions</span> <small>Optional</small></summary>'
         '<fieldset class="fs">'
         + '<p>Only the old regime lets you take these off. Enter what you will actually pay or invest this year.</p>'
         + fld("hra", "HRA in your salary", "For the year")

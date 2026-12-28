@@ -46,35 +46,47 @@ def _sheet(ui):
 # ---- end round-90 E3
 
 
+def _when(cond, inner):
+    return f'<div class="pd-if" data-if="{cond}">{inner}</div>'
+
+
 def tools(ui):
     fld, seg, chk = ui.fld, ui.seg, ui.chk
+    # Round 102 G16: the regime first, then only what that answer needs. _when() blocks show for their answer, or when a box in
+    # them holds something (pd-declare.js only()). Labels are the old ones, so the translated page follows the same order.
+    # G17: a blank basic pay stays 40% here and half in old-vs-new (changing either would change results); each page says so.
     form = (
         ui.fs("Your pay and regime",
-              fld("salary", "Gross salary a year", "Before any deduction", "18,00,000", p="salary")
-              + fld("basic", "Basic pay and DA a year", "Blank means 40% of gross salary. Sets the HRA and employer NPS limits", "7,20,000", p="basic")
-              + fld("age", "Your age on 31 March", "", "30", p="age")
-              + seg("regime", "Regime you will tell your employer", [("new", "New"), ("old", "Old")], p="regime"))
-        + ui.fs("Rent and HRA",
+              seg("regime", "Regime you will tell your employer", [("new", "New"), ("old", "Old")], p="regime")
+              + _when("new", '<p class="small" lang="en-IN">In the new regime rent, 80C, health insurance and home-loan interest do not count, so you can leave them out. '
+                      "Not sure which to pick? " + ui.tool("old-vs-new", "Compare old and new") + ".</p>")
+              + _when("old", '<p class="small" lang="en-IN">Open only the parts you will claim.</p>')
+              + fld("salary", "Gross salary a year", "Before any deduction", "18,00,000", p="salary")
+              + fld("enps", "Employer’s NPS a year", "Paid by your employer through payroll", "0")
+              + _when("old|nps", fld("basic", "Basic pay and DA a year", "Blank means 40% of gross salary. Sets the HRA and employer NPS limits", "7,20,000", p="basic")
+                      + '<p class="small" lang="en-IN">If you leave basic pay blank, this page takes it as 40% of your salary but our old vs new regime calculator takes it as half, '
+                        "so type the figure from your payslip to get matching answers.</p>")
+              + _when("old", fld("age", "Your age on 31 March", "", "30", p="age")))
+        + _when("old", ui.opt("Rent and HRA",
                 fld("hra", "HRA in your salary a year", "", "3,00,000", p="hra")
                 + fld("rent", "Rent you will pay in the year", "", "3,60,000", p="rent")
-                + seg("city", "City", [("metro", "One of the eight big cities"), ("other", "Elsewhere")], "Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad: 50% of basic; elsewhere 40%", p="city"))
-        + ui.fs("80C (now section 123): the usual items",
+                + seg("city", "City", [("metro", "One of the eight big cities"), ("other", "Elsewhere")], "Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad: 50% of basic; elsewhere 40%", p="city")))
+        + _when("old", ui.opt("80C (now section 123): the usual items",
                 fld("epf", "Your PF (EPF and VPF) a year", "", "86,400", p="epf")
                 + fld("prin", "Home-loan principal you repay in the year", "", "0", p="prin")
-                + fld("c80x", "Other 80C: PPF, ELSS, life insurance, tuition fees", "Blank means none", "50,000"))
-        + ui.fs("Other deductions",
+                + fld("c80x", "Other 80C: PPF, ELSS, life insurance, tuition fees", "Blank means none", "50,000"), small=""))
+        + _when("old", ui.opt("Other deductions",
                 fld("nps", "Your own NPS, 80CCD(1B)", "Up to ₹50,000 over and above 80C; more counts under 80CCD(1), within the 80C limit (now sections 124 and 123)", "50,000")
-                + fld("enps", "Employer’s NPS a year", "Paid by your employer through payroll", "0")
                 + fld("d80", "Health insurance for you, spouse, children", "80D", "25,000")
                 + chk("sr", "You or your spouse is 60 or older", "Raises the limit")
                 + fld("d80p", "Health insurance for your parents", "80D", "0")
                 + chk("srp", "A parent is 60 or older", "Raises the limit")
                 + fld("home", "Home-loan interest you will pay", "A home you live in; old regime only", "0", p="home")
-                + fld("lta", "Leave travel allowance you will claim", "Actual fare for a trip inside India, old regime only", "0"))
-        + ui.fs("For the monthly estimate",
+                + fld("lta", "Leave travel allowance you will claim", "Actual fare for a trip inside India, old regime only", "0")))
+        + ui.opt("For the monthly estimate",
                 fld("months", "Months of the tax year left", "Blank counts from today’s date in India, this month included", "", dec=True)
                 + fld("paid", "TDS deducted from you so far this year", "Blank assumes it was spread evenly at the no-declaration rate", ""))
-        + _sheet(ui)
+        + _when("old", _sheet(ui))
     )
     plan = dict(
         slug="payroll-investment-declaration", group="salary", also=["invest"], order=26,

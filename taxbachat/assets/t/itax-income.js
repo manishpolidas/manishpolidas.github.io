@@ -200,8 +200,8 @@
         : "With ₹10,000 or more still to pay after TDS, advance tax may be due: see the <a href=\"" + TB.base + "advance-tax-calculator/\">advance tax calculator</a>.");
       if (lint > L.hpLoss && letOut < -L.hpLoss && best === "old") notes.push("In the old regime only " + T.lakh(L.hpLoss) + " of a house property loss comes off other income this year. The rest can be carried forward for eight years if you file on time.");
 
-      // ---- BEGIN round-90: salary is the only income and no tax is entered as paid: the tax spread over 12 months, in
-      // English on every language version. Shown beside the answer; nothing above changes.
+      // ---- BEGIN round-90: salary is the only income and no tax is entered as paid: the tax spread over 12 months.
+      // Shown beside the answer; nothing above changes.
       var tdsMonth = sal && income === sal && !paid && W.total && year === TB.tax.YEAR ? Math.round(W.total / 12) : 0;
       // ---- END round-90
       var csv = [["", "New regime", "Old regime"]].concat(trows.map(function (x) { return [T.strip(x[0]), x[1], x[2]]; }), [foot]);
@@ -209,8 +209,8 @@
       return {
         verdict: verdict, sub: sub, hint: hint,
         cmp: [box(N, "new"), box(O, "old")],
-        rows: tdsMonth ? [[(/^(en|hi)/i.test(document.documentElement.lang || "en") ? "<span>" : '<span lang="en-IN">') + 'About this much TDS a month, if your employer spreads it over 12 months' +
-          (best === "old" ? " and you have told them you want the old regime" : "") + "</span>", tdsMonth]] : null,
+        rows: tdsMonth ? [["About this much TDS a month, if your employer spreads it over 12 months" +
+          (best === "old" ? " and you have told them you want the old regime" : ""), tdsMonth]] : null,
         table: { head: ["", "New regime", "Old regime"], rows: trows, foot: foot },
         work: steps, notes: notes,
         n: { newTax: N.total, oldTax: O.total, bestOld: best === "old" ? 1 : 0, diff: diff, due: due, tiNew: N.ti, tiOld: O.ti,

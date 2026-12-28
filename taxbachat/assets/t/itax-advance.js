@@ -321,11 +321,11 @@
       if (pn) { base.n.nowAll = pn.rows[0].all; base.n.nowInterest = pn.rows[0].interest; pn.rows.forEach(function (x, i) { base.n["now" + (i + 1)] = x.all; }); }
       // round-100 G9: the last date is next and tax is left
       if (next && next.k === 3 && left > 0) base.wait = waitCost({ pl: pl, net: net, paid: paid, have: have, rest: left, single: single, due: business ? pl.dueBiz : pl.due });
-      // Round 89: the payment steps with the answer, in English on every language version.
+      // Round 89: the payment steps with the answer.
       var steps = "";
       if (base.n.payNext) {
         var self = today > pl.last;
-        steps = '<div lang="en-IN"><h3>How to pay ' + money(base.n.payNext) + '</h3><ol class="itax-pay"><li>Open e-Pay Tax on the income tax e-filing portal.</li><li>Choose challan ITNS 280N, tax year ' + YEAR +
+        steps = '<div><h3>How to pay ' + money(base.n.payNext) + '</h3><ol class="itax-pay"><li>Open e-Pay Tax on the income tax e-filing portal.</li><li>Choose challan ITNS 280N, tax year ' + YEAR +
           " and minor head " + (self ? "300, self-assessment tax" : "100, advance tax") + "." +
           (self && pn && pn.rows[0].interest ? " Add the interest, " + money(pn.rows[0].interest) + ": " + money(pn.rows[0].all) + " in all." : "") + "</li><li>Pay, then keep the challan: you enter it in your return.</li></ol></div>";
       }

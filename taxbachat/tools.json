@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 531,
+ "count": 535,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3589,6 +3589,31 @@
     "p2reg": "new"
    },
    "empty": "Enter the child’s income to see whose return it goes in."
+  },
+  {
+   "slug": "labour-code-salary-impact",
+   "name": "Labour code salary check",
+   "group": "salary",
+   "blurb": "Is your basic pay less than half of your total pay? See what the labour code’s 50% rule can do to your PF, gratuity and monthly take-home.",
+   "url": "https://manishpolidas.github.io/taxbachat/labour-code-salary-impact/",
+   "keywords": [
+    "new labour code take home salary",
+    "labour code salary calculator",
+    "50% basic pay rule",
+    "new wage code salary",
+    "labour code pf impact",
+    "basic pay half of ctc",
+    "take home salary reduce labour code",
+    "wage definition 50 percent",
+    "new labour law salary structure",
+    "naya labour code salary"
+   ],
+   "example": {
+    "ctc": "1200000",
+    "basic": "360000",
+    "pf": "full"
+   },
+   "empty": "Enter your fixed CTC and basic pay for a year."
   },
   {
    "slug": "relocation-allowance-calculator",
@@ -10646,6 +10671,35 @@
    "empty": "Enter the amount, the rate and the tenure to see the maturity and the tax."
   },
   {
+   "slug": "gig-social-security-checker",
+   "name": "Gig worker social security check",
+   "group": "business",
+   "blurb": "Deliver, drive or work through an app? See if you can register for social security, what papers you need, and which benefits are not ready yet.",
+   "url": "https://manishpolidas.github.io/taxbachat/gig-social-security-checker/",
+   "keywords": [
+    "gig worker social security registration",
+    "e-shram for delivery boy",
+    "gig worker benefits",
+    "platform worker registration",
+    "eshram card gig worker",
+    "gig worker labour code",
+    "delivery partner insurance government",
+    "cab driver e-shram",
+    "aggregator contribution gig workers",
+    "karnataka gig worker act",
+    "gig worker yojana"
+   ],
+   "example": {
+    "work": "app",
+    "myage": "28",
+    "tax": "no",
+    "mem": "no",
+    "reg": "no",
+    "st": "oth"
+   },
+   "empty": "Enter your age."
+  },
+  {
    "slug": "efiling-login-recovery",
    "name": "Income tax login help",
    "group": "filing",
@@ -16275,6 +16329,35 @@
    "empty": "Choose at least one kind of money you think is there."
   },
   {
+   "slug": "motor-insurance-renewal-check",
+   "name": "Motor insurance renewal check",
+   "group": "money",
+   "blurb": "Renewing car or bike insurance? See what your no-claim bonus is worth, if a small repair is worth claiming, and what to question in the quote.",
+   "url": "https://manishpolidas.github.io/taxbachat/motor-insurance-renewal-check/",
+   "keywords": [
+    "car insurance renewal no claim bonus",
+    "ncb calculator",
+    "should i claim car insurance",
+    "no claim bonus loss",
+    "small repair claim or not",
+    "bike insurance renewal",
+    "idv meaning",
+    "zero depreciation worth it",
+    "car insurance expired",
+    "two wheeler insurance renewal",
+    "gaadi insurance renewal"
+   ],
+   "example": {
+    "od": "10000",
+    "ncb": "50",
+    "after": "0",
+    "bill": "9000",
+    "own": "2000",
+    "yrs": "3"
+   },
+   "empty": "Enter the own-damage premium and your bonus."
+  },
+  {
    "slug": "physical-share-transfer-window",
    "name": "Old paper shares: transfer window",
    "group": "family",
@@ -16337,6 +16420,37 @@
     "purpose": "inv"
    },
    "empty": "Enter the shares you sold, your dividends or money you sent abroad."
+  },
+  {
+   "slug": "vehicle-scrappage-benefit-checker",
+   "name": "Vehicle scrappage benefit check",
+   "group": "money",
+   "blurb": "Old car, bike or truck? Compare the scrap offer and the road tax cut on a new vehicle with what a buyer would pay you.",
+   "url": "https://manishpolidas.github.io/taxbachat/vehicle-scrappage-benefit-checker/",
+   "keywords": [
+    "old car scrappage benefit",
+    "vehicle scrapping policy",
+    "scrap value of car",
+    "certificate of deposit vehicle",
+    "road tax rebate scrapping",
+    "15 year old car scrap",
+    "scrap or sell old car",
+    "rvsf near me",
+    "vehicle scrap certificate",
+    "purani gaadi scrap",
+    "bike scrap value"
+   ],
+   "example": {
+    "kind": "nt",
+    "vyrs": "16",
+    "scrap": "25000",
+    "sell": "40000",
+    "buy": "yes",
+    "tax": "90000",
+    "conc": "25",
+    "fee": "600"
+   },
+   "empty": "Enter the scrap centre’s offer."
   },
   {
    "slug": "employer-pf-nps-excess-calculator",

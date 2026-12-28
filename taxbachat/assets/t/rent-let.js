@@ -103,10 +103,10 @@
       var notes = ["Rent from a shop or office you own is house property income too, unless you run a business from it yourself.",
         "To use the old regime a salaried person must file by the due date.",
         "Co-owners each report their own share, if the deed shows the shares and each paid from their own money."];
-      if (loss) notes.push("<span lang=\"en-IN\">Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.</span>");
-      if (bfUsed) notes.push("<span lang=\"en-IN\"><b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.</span>");
+      if (loss) notes.push("Filing late does not by itself cancel a house loss (section 121 does not list it). But a salaried person who files late is taxed in the new regime, where this page treats the loss as not carried forward.");
+      if (bfUsed) notes.push("<b>Check where the earlier loss came from.</b> The new regime does not allow a loss that came from loan interest on a home you live in (section 202(2)(b)). If yours did, the new-regime tax will be higher than shown here.");
       // round-83: the stricter reading of "owing to such vacancy", as on vacancy-and-unpaid-rent (vacancy-unpaid.js)
-      if (relief && gv("exp") && v.rent * 12 - v.unreal < E) notes.push("<span lang=\"en-IN\"><b>Another reading.</b> Section 21(2) gives the relief when the rent is lower “owing to such vacancy”. Your rent would be below " + M(R(E)) + " even with no empty months, so an officer could say vacancy isn’t the reason and use " + M(R(E)) + " as the annual value. This page uses the rent you got; the <a href=\"" + TB.base + "vacancy-and-unpaid-rent-checker/\">vacancy and unpaid rent checker</a> shows both.</span>");
+      if (relief && gv("exp") && v.rent * 12 - v.unreal < E) notes.push("<b>Another reading.</b> Section 21(2) gives the relief when the rent is lower “owing to such vacancy”. Your rent would be below " + M(R(E)) + " even with no empty months, so an officer could say vacancy isn’t the reason and use " + M(R(E)) + " as the annual value. This page uses the rent you got; the <a href=\"" + TB.base + "vacancy-and-unpaid-rent-checker/\">vacancy and unpaid rent checker</a> shows both.");
       if (tdsOn) notes.push("TDS is tax paid in advance: it is credited against your tax and shows in Form 26AS and your AIS. It is cut on the whole rent, so with co-owners it is split between you.");
 
       return {

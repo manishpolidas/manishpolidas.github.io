@@ -1,6 +1,6 @@
 # TaxBachat
 
-> Every income-tax break in India for tax year 2026-27, the first year under the Income-tax Act, 2025: what each saves, its deadline, whether it works in the new regime, and its section in the 1961 and 2025 Acts; and 531 calculators that run in the browser. Information, not advice.
+> Every income-tax break in India for tax year 2026-27, the first year under the Income-tax Act, 2025: what each saves, its deadline, whether it works in the new regime, and its section in the 1961 and 2025 Acts; and 535 calculators that run in the browser. Information, not advice.
 
 This is the short map. The full one, every page with a one-line summary, is llms-full.txt (first under Files).
 

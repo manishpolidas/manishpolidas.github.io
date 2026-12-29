@@ -207,7 +207,7 @@ class Work {
   /** The folders of the ZIP. A folder that holds everything is not shown as one. Without folders: by what the files are, as far as their names, kinds and form boxes say. */
   groups() {
     const root = this.#root(), cut = (f) => (root && (f === root || f.startsWith(root + "/")) ? f.slice(root.length + 1) : f), m = new Map(), put = (k, f) => (m.has(k) ? m.get(k).push(f) : m.set(k, [f])), l = this.items, ids = (a) => a.map((f) => f.id);
-    if (l.some((f) => cut(f.folder))) { for (const f of l) put(cut(f.folder), f); return [...m].map(([k, a]) => ({ name: k ? k.split("/").join(" / ") : "Not in a folder", ids: ids(a), folder: a[0].folder })); }
+    if (l.some((f) => cut(f.folder))) { for (const f of l) put(cut(f.folder), f); return [...m].map(([k, a]) => ({ name: k ? k.split("/").join(" / ") : "Loose files", ids: ids(a), folder: a[0].folder })); }
     for (const f of l) { const w = words(f.name), can = !/^(zip|other)$/.test(f.kind); put(f.form > 0 || (can && f.kind !== "pic" && FORM.test(w)) ? "Forms" : can && BILL.test(w) ? "Bills" : f.kind === "pic" ? "Photos" : can && LETTER.test(w) ? "Letters" : "Other", f); }
     const g = ["Forms", "Bills", "Photos", "Letters", "Other"].filter((k) => m.has(k)).map((name) => ({ name, ids: ids(m.get(name)), folder: root })); if (g.length === 1 && g[0].name === "Other") g[0].name = "All files"; return g;
   }

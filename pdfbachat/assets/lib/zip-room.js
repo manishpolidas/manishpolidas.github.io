@@ -124,6 +124,7 @@ export function inside(root, host) {
     // The honest line, always beside a signature
     if ((id === "sign-pdf" || $('.ob[aria-label^="Signature"],.ob[aria-label^="Initials"]', root)) && !$(".rm-sign", root)) { const n = $(".ed", root)?.closest(".step"), old = id === "sign-pdf" && $(".sv > .note", root); if (n) { n.append(el("p.rm-sign", {}, "This is a picture of your signature. It is not a DSC, the certificate some offices ask for.")); old && old.classList.add("rm-off"); } }
     if (!told && $('.ob[aria-label^="Signature"],.ob[aria-label^="Initials"]', root)) { told = true; host.tell("Drag it to where you sign."); }
+    if (!told && $('.ob[aria-label^="Picture"]', root)) { told = true; host.tell("Drag it to its place. Pull a corner to resize it."); }
     if (id === "redact-pdf") for (const n of $$(".rd-side > p.small", root)) if (n.textContent.includes("Remove for good and save")) n.textContent = n.textContent.replace("Remove for good and save", "Put it back");
     const m = $$(".meter", root).find((n) => seen(n)); if (m !== meterOn) { meterOn = m; m?.scrollIntoView({ block: "nearest" }); }
   }

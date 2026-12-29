@@ -20,7 +20,8 @@ export async function wrongKind(files, { id, takes, want }) {
   }
   for (const [k, fs] of by) {
     const one = fs.length === 1, is = `${names(fs)} ${one ? "is" : "are"} ${WHAT[k]?.[one ? 0 : 1]}`, to = pdf || maker ? CONV[k] : pic && k === "pdf" ? "pdf-to-jpg" : "";
-    if (k === "pdf" && maker) res.push({ say: `${names(fs)} ${one ? "is already a PDF" : "are already PDFs"}.` });
+    if (k === "pic" && id === "redact-pdf") res.push({ say: `${is}. Photos have their own page.`, label: `Hide parts of the ${one ? "photo" : "photos"}`, to: "hide-in-photo", files: fs, back: false });
+    else if (k === "pdf" && maker) res.push({ say: `${names(fs)} ${one ? "is already a PDF" : "are already PDFs"}.` });
     else if (k === "heic") res.push({ say: `${names(fs)} ${one ? "is an iPhone photo" : "are iPhone photos"} (HEIC) this browser cannot open. Open this page in Safari, or save the photo as JPG first.` });
     else if (NEW[k] && (pdf || maker)) res.push({ say: `${names(fs)} ${one ? "is" : "are"} in the old ${NEW[k][0]} format. Open ${one ? "it" : "them"} in ${NEW[k][0]} and save as PDF or ${NEW[k][1]}.` });
     else if (to && to !== id) res.push({ say: `${is}. This tool takes ${want}.`, label: to === "pdf-to-jpg" ? `Turn ${one ? "its" : "the"} pages into pictures` : `Turn ${one ? "it" : "them"} into a PDF`, to, files: fs, back: !maker });

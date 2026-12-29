@@ -59,7 +59,7 @@ export async function make(p, name) {
   burn(g, W, H, k === 1 ? p.spots : p.spots.map((m) => ({ ...m, x: m.x * k, y: m.y * k, w: m.w * k, h: m.h * k }))); await tick();
   let type = p.type === "image/jpeg" ? p.type : p.type === "image/png" ? p.type : seeThrough(g, W, H) ? (p.type === "image/webp" ? p.type : "image/png") : p.type === "image/webp" ? p.type : "image/jpeg";
   let b = await toBlob(c, type, 0.92); if (b.type !== type) { type = seeThrough(g, W, H) ? "image/png" : "image/jpeg"; b = await toBlob(c, type, 0.92); } c.width = c.height = 0;
-  return out(`${name}.${{ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }[type]}`, b, { note: `${num(W)} × ${num(H)} pixels${k < 1 ? `, made smaller from ${num(p.W)} × ${num(p.H)} because this device cannot hold all of it` : ""}` });
+  return out(`${name}.${{ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }[type]}`, b, { of: [], note: `${num(W)} × ${num(H)} pixels${k < 1 ? `, made smaller from ${num(p.W)} × ${num(p.H)} because this device cannot hold all of it` : ""}` });
 }
 
 function mount(root) {

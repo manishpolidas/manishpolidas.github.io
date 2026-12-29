@@ -11,6 +11,7 @@ const ICONS = {
   select: "M5 3l14 8-6 1.5L10 19z", edittext: "M4 6h9M4 11h7M4 16h5M13 18l6.5-6.5 2 2L15 20h-2z", text: "M5 6V4h14v2M12 4v16M9 20h6", image: "M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01", sign: "M3 16c3-8 6-12 7.500-10S6 18 9 16s3-5 5-5-1 5 1 5 2-3 6-3M3 20h18",
   initials: "M4 18L8 6l4 12M5.500 14h5M15 18V6h2.500a3 3 0 010 6H15M15 12h3a3 3 0 010 6h-3", date: "M4 5h16v15H4zM4 10h16M8 3v4M16 3v4", tick: "M4 13l5 5L20 6", cross: "M6 6l12 12M18 6L6 18", dot: "M12 8a4 4 0 100 8 4 4 0 000-8z", stamp: "M9 13c1-3-1-4-1-6a4 4 0 018 0c0 2-2 3-1 6h4v4H5v-4zM5 20h14",
   whiteout: "M4 15L14 5l6 6-8 8H8zM9 10l6 6M8 19h12", rect: "M4 6h16v12H4z", ellipse: "M12 5c5 0 9 3 9 7s-4 7-9 7-9-3-9-7 4-7 9-7z", line: "M5 19L19 5", arrow: "M5 19L19 5M10 5h9v9", pen: "M4 20l1-5L16 4l4 4L9 19z", hl: "M8 14l8-10 4 3-7 10zM8 14l5 3-2 2H7zM4 21h16", ul: "M7 4v7a5 5 0 0010 0V4M5 20h14", st: "M17 6c-2-3-10-3-10 1 0 5 10 3 10 8 0 5-9 5-11 1M3 12h18",
+  flag: "M3 12l5-6h13v12H8zM12 12h6",
   link: "M10 14a4 4 0 006 0l4-4a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-4 4a4 4 0 006 6l1-1", note: "M4 4h16v12h-9l-5 4v-4H4zM8 8h8M8 12h5", undo: "M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3", redo: "M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3", more: "M5 12h.01M12 12h.01M19 12h.01", box: "M4 7h16v10H4zM7 12h10", check: "M4 4h16v16H4zM8 12l3 3 5-6", drop: "M3 6h18v12H3zM14 11l2.500 2.500L19 11", radio: "M12 4a8 8 0 100 16 8 8 0 000-16zM12 10a2 2 0 100 4 2 2 0 000-4z",
 };
 export const icon = (id) => { const s = svg("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": id === "more" ? 3 : 1.7, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }); s.append(svg("path", { d: ICONS[id] || "" })); return s; };
@@ -96,7 +97,7 @@ export async function viewer(bytes, { thumbs = true } = {}) {
   v.fitZ = () => clamp((stage.clientWidth - 22) / Math.max(...v.pages.slice(0, 400).map((p) => p.w)), 0.1, 1.5);
   v.setZoom = (z, keep = true) => {
     const p = v.pages[v.cur], f = keep ? (stage.scrollTop - p.el.offsetTop) / (p.h * v.z || 1) : 0;
-    v.fit = z === "fit"; v.z = r2(v.fit ? v.fitZ() : clamp(z, 0.1, 5)) || 0.1;
+    v.fit = z === "fit"; v.z = r2(v.fit ? v.fitZ() : clamp(z, 0.1, 5)) || 0.1; stage.style.setProperty("--edz", v.z);
     for (const q of v.pages) { Object.assign(q.el.style, { width: q.w * v.z + "px", height: q.h * v.z + "px" }); for (const l of [q.under, q.ov, q.hl, q.tmp]) Object.assign(l.style, { width: q.w + "px", height: q.h + "px", transform: `scale(${v.z})` }); if (q.near) want(q); }
     if (keep) stage.scrollTop = p.el.offsetTop + f * p.h * v.z;
     pct.textContent = Math.round(v.z * 100) + "%"; emit("zoom");
@@ -227,10 +228,10 @@ const DEF = {
   hl: { stroke: "#ffe14d", op: 1 }, ul: { stroke: "#0b6638", op: 1 }, st: { stroke: "#b42318", op: 1 }, note: { stroke: "#ffd84d", text: "" }, link: { url: "", page: null },
 };
 const STAMPS = ["APPROVED", "DRAFT", "PAID", "CONFIDENTIAL", "RECEIVED", "REJECTED", "COPY", "ORIGINAL"];
-/** cfg: {tools: [ids], more: [ids], own: {tools, types: {t: {name, view, props, fit, min, handles}}, defs}} */
+/** cfg: {objs: what is there already, tools: [ids], more: [ids], own: {tools, types: {t: {name, view, props, fit, min, handles}}, defs}} */
 export function editor(v, cfg) {
   const own = cfg.own || {}, tools = { ...TOOLS, ...own.tools }, types = own.types || {}, def = structuredClone({ ...DEF, ...own.defs });
-  const ed = { v, objs: [], assets: {}, tool: "select", sel: null, def, tools };
+  const ed = { v, objs: cfg.objs || [], assets: {}, tool: "select", sel: null, def, tools };
   let hist = [ed.objs], hi = 0, saved = ed.objs, clip = null, editing = null, drag = null;
   const get = (id = ed.sel) => ed.objs.find((o) => o.id === id), fires = [];
   ed.get = get; ed.onchange = (f) => fires.push(f);
@@ -475,16 +476,17 @@ export function editor(v, cfg) {
   /** Drop a new object in the middle of what is on screen. */
   function put1(o) {
     const p = v.pages[v.cur], r = p.el.getBoundingClientRect(), s = S.getBoundingClientRect(), y0 = Math.max(0, (s.top - r.top) / v.z), y1 = Math.min(p.h, (s.bottom - r.top) / v.z), x0 = Math.max(0, (s.left - r.left) / v.z), x1 = Math.min(p.w, (s.right - r.left) / v.z);
-    ed.setTool("select"); const n = ed.add({ p: p.i, x: clamp((x0 + x1) / 2 - o.w / 2, 0, Math.max(0, p.w - o.w)), y: clamp((y0 + y1) / 2 - o.h / 2, 0, Math.max(0, p.h - o.h)), ...o }); els.get(n.id)?.focus({ preventScroll: true });
+    ed.setTool("select"); const at = ed.aim?.(o), n = ed.add({ p: p.i, x: clamp((x0 + x1) / 2 - o.w / 2, 0, Math.max(0, p.w - o.w)), y: clamp((y0 + y1) / 2 - o.h / 2, 0, Math.max(0, p.h - o.h)), ...o, ...at }); els.get(n.id)?.focus({ preventScroll: true });
   }
   const file = el("input.vh", { type: "file", accept: "image/*", "aria-label": "Choose a picture", tabindex: "-1", onchange: async () => { const f = file.files[0]; file.value = ""; if (f) try { await addPic(f); } catch (e) { toast(e.message); } } });
-  async function now(id) {
+  async function now(id, again) {
     if (id === "image") return file.click();
-    const s = await signDialog(id, ed.last?.[id], () => ed.last && delete ed.last[id]); if (!s) return; (ed.last ||= {})[id] = s;
+    const s = (again && ed.last?.[id]) || await signDialog(id, ed.last?.[id], () => ed.last && delete ed.last[id]); if (!s) return; (ed.last ||= {})[id] = s;
     const nm = id === "sign" ? "Signature" : "Initials", p = v.pages[v.cur], W = Math.min(p.w * 0.35, id === "sign" ? 170 : 60), H = id === "sign" ? 70 : 40;
     if (s.d) { const k = Math.min(W / s.w, H / s.h); put1({ t: "ink", solid: true, nm, d: s.d, bw: s.w, bh: s.h, w: s.w * k, h: s.h * k, stroke: s.color, op: 1 }); }
     else { const b = await (await fetch(s.png)).blob(), im = await loadImage(b); await addPic(b, nm, Math.min(W, (H * im.naturalWidth) / im.naturalHeight)); }
   }
+  Object.assign(ed, { put1, place: (p, a) => place(p, a), now });
   v.box.addEventListener("dragover", (e) => e.preventDefault());
   v.box.addEventListener("drop", async (e) => { const f = [...e.dataTransfer.files].find((x) => x.type.startsWith("image/")); if (f && tools.image && !cfg.noPics) { e.preventDefault(); e.stopPropagation(); v.box.closest(".drop")?.classList.remove("over"); try { await addPic(f); } catch (x) { toast(x.message); } } });
 
@@ -560,7 +562,7 @@ export function editor(v, cfg) {
   document.addEventListener("keydown", key); document.addEventListener("paste", paste);
   v.listen("end", () => { document.removeEventListener("keydown", key); document.removeEventListener("paste", paste); for (const a of Object.values(ed.assets)) URL.revokeObjectURL(a.url); });
   ed.box = el("div.ed", {}, el("div.ed-tools", {}, top, extra, prop, file), v.box);
-  bar(); panel();
+  bar(); draw(); panel();
   return ed;
 }
 
@@ -621,8 +623,8 @@ const svgOf = (s) => { const n = svg("svg", { viewBox: `0 0 ${s.w} ${s.h}` }); n
 /** Write the objects into the PDF as real content. */
 export async function burn(bytes, objs, assets, progress) {
   const P = await L.lib(), doc = await openLib(bytes), notes = [], pgs = doc.getPages(), pics = {}, ctx = doc.context;
-  const root = doc.catalog.lookup(P.PDFName.of("AcroForm")), solid = objs.filter((o) => o.t !== "link" && o.t !== "note");
-  if (root instanceof P.PDFDict && solid.length) {
+  const root = doc.catalog.lookup(P.PDFName.of("AcroForm")), flags = objs.some((o) => o.t === "flag") && (await import("./sign-flags.js")), solid = objs.filter((o) => o.t !== "link" && o.t !== "note" && o.t !== "flag");
+  if (root instanceof P.PDFDict && (solid.length || flags)) {
     const form = doc.getForm(), flds = form.getFields(), signed = flds.some((f) => f.acroField.dict.lookup(P.PDFName.of("V")) && f instanceof P.PDFSignature);
     if (signed) notes.push("This file carried a certificate signature. It stops being valid once the file is changed.");
     const js = solid.some((o) => { const a = pgs[o.p].node.Annots(); if (!a) return false; for (let i = 0; i < a.size(); i++) { const d = a.lookup(i); if (d instanceof P.PDFDict && d.lookup(P.PDFName.of("Subtype")) === P.PDFName.of("Widget")) return true; } return false; });
@@ -638,6 +640,7 @@ export async function burn(bytes, objs, assets, progress) {
       for (const o of [...list].sort((a, b) => (a.k === "hl") - (b.k === "hl"))) {
         if (o.t === "link") { annots.push(o.url ? { Type: "Annot", Subtype: "Link", Rect: rect(o), Border: [0, 0, 0], F: 4, A: { Type: "Action", S: "URI", URI: P.PDFString.of(encodeURI(decodeURISafe(o.url)).replace(/[()\\]/g, (c) => "%" + c.charCodeAt(0).toString(16))) } } : { Type: "Annot", Subtype: "Link", Rect: rect(o), Border: [0, 0, 0], F: 4, Dest: [pgs[o.page - 1].ref, "Fit"] }); continue; }
         if (o.t === "note") { annots.push({ Type: "Annot", Subtype: "Text", Rect: rect(o), Contents: P.PDFHexString.fromText(o.text), Name: "Comment", C: rgbOf(o.stroke), F: 28, Open: false, M: P.PDFString.fromDate(new Date()), NM: P.PDFString.of("pb-" + o.id) }); continue; }
+        if (o.t === "flag") { annots.push(await flags.flagAnnot(doc, o, rect(o), m)); continue; }
         if (o.cov) page.pushOperators(P.pushGraphicsState(), P.setFillingRgbColor(...rgbOf(o.cov.c)), P.rectangle(o.cov.x, H - o.cov.y - o.cov.h, o.cov.w, o.cov.h), P.fill(), P.popGraphicsState());
         const a = (-(o.r || 0) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), X = o.x + o.w / 2, Y = H - o.y - o.h / 2;
         page.pushOperators(P.pushGraphicsState(), P.concatTransformationMatrix(c, s, -s, c, X - (c * o.w) / 2 - (s * o.h) / 2, Y - (s * o.w) / 2 + (c * o.h) / 2)); // now (0,0) is the top left of the object, y up
@@ -665,7 +668,7 @@ export async function burn(bytes, objs, assets, progress) {
 const decodeURISafe = (u) => { try { return decodeURI(u); } catch { return u; } };
 
 /* ---------- The page around it ---------- */
-/** o: {title, action, build(file, host) -> state {destroy, dirty, clean}, save(state, file, progress) -> {outs, note, html}, blank, note} */
+/** o: {title, action, build(file, host) -> state {destroy, dirty, clean}, save(state, file, progress) -> {outs, note, html}, or null when the person went back, blank, note} */
 export function desk(root, tool, o) {
   let state = null, file = null;
   const name = el("span"), s1 = el("div.ed-file", { hidden: true }, name, el("button.btn.ghost.small", { type: "button", onclick: () => { dz.box.hidden = !dz.box.hidden; } }, "Open another file"));
@@ -686,26 +689,31 @@ export function desk(root, tool, o) {
   }
   async function run() {
     go.disabled = true; res.hidden = true; m.set(0.02, "Working…"); res.used = sig();
-    try { const r = await o.save(state, file, (p, t) => m.set(p, t)); m.done(); state.clean?.(); results(res, r.outs, { note: r.note, html: r.html }); } catch (e) { m.fail(e); }
+    try { const r = await o.save(state, file, (p, t) => m.set(p, t)); m.done(); if (r) state.clean?.(), results(res, r.outs, { note: r.note, html: r.html }); } catch (e) { m.fail(e); }
     go.disabled = false;
   }
   const leave = (e) => { if (!root.isConnected) return removeEventListener("beforeunload", leave); if (state?.dirty) e.preventDefault(); }; addEventListener("beforeunload", leave);
   return dz.take;
 }
-const ALL = ["edittext", "text", "image", "sign", "initials", "date", "tick", "cross", "dot", "stamp", "whiteout", "hl", "ul", "st", "pen", "rect", "ellipse", "line", "arrow", "link", "note"];
+const ALL = ["edittext", "text", "image", "sign", "initials", "date", "tick", "cross", "dot", "stamp", "whiteout", "hl", "ul", "st", "pen", "rect", "ellipse", "line", "arrow", "link", "note", "flag"];
 const tool = (first, title, action, tail, note, extra = {}) => ({ mount(root, t) {
-  const take = desk(root, t, { title, action, note, ...extra, async build(f, host) {
-    const v = await viewer(f.bytes), ed = editor(v, { tools: ["select", ...first], more: ALL.filter((x) => !first.includes(x)) }); host.append(ed.box);
+  const take = desk(root, t, { title, action, note, ...extra, async build(f, host, { s3 }) {
+    const F = await import("./sign-flags.js"), sign = extra.places; let v = await viewer(f.bytes); const had = await F.findFlags(v.doc, f.bytes);
+    if (had.flags.length) { v.destroy(); v = await viewer(had.bytes); } // the marks lie on top as things of their own
+    const ed = editor(v, { tools: ["select", ...first], more: ALL.filter((x) => !first.includes(x) && !(sign && x === "flag")), ...(!sign && { own: F.flagTool(v), objs: had.flags }) }), start = ed.objs; host.append(ed.box);
+    const guide = sign && had.flags.length + had.boxes.length > 0 && F.flagGuide(ed, v, had, s3); if (guide) ed.box.firstChild.prepend(guide.bar); else if (!sign) host.append(F.flagList(ed, v));
     if (extra.start) ed.setTool(extra.start);
-    return { ed, v, destroy: v.destroy, get dirty() { return ed.dirty; }, clean: ed.clean };
-  }, async save({ ed, v }, f, progress) {
-    ed.stopEdit(); if (!ed.objs.length) throw new UserError("Nothing has been added yet. Choose a tool above the page first.");
-    const r = await burn(f.bytes, ed.objs, ed.assets, progress); return { outs: [out(`${stem(f.name)}-${tail}.pdf`, r.bytes, { seen: seen(ed.objs.map((x) => ({ ...x, W: v.pages[x.p].w, H: v.pages[x.p].h }))) })], note: r.notes.join(" ") };
+    return { ed, v, F, had, guide, start, destroy: () => { guide && guide.destroy(); v.destroy(); }, get dirty() { return ed.dirty; }, clean: ed.clean };
+  }, async save({ ed, v, F, had, guide, start }, f, progress) {
+    ed.stopEdit(); if (ed.objs === start || (!ed.objs.length && !start.length)) throw new UserError("Nothing has been added yet. Choose a tool above the page first.");
+    if (guide && !(await guide.ask())) return null;
+    if (had.certified && ed.objs.some((o) => o.t === "flag") && !(await F.askCertified())) return null;
+    const r = await burn(had.bytes, guide ? [...ed.objs, ...guide.kept()] : ed.objs, ed.assets, progress), notes = guide ? [guide.note(), ...r.notes] : r.notes; return { outs: [out(`${stem(f.name)}-${tail}.pdf`, r.bytes, { seen: seen(ed.objs.map((x) => ({ ...x, W: v.pages[x.p].w, H: v.pages[x.p].h }))) })], note: notes.filter(Boolean).join(" ") };
   } });
   return { take };
 } });
 export default {
   "edit-pdf": tool(["edittext", "text", "image", "sign", "whiteout", "hl", "pen"], "Edit the pages", "Save PDF", "edited", "Edited lines and whiteout cover the old words. They do not remove them from the file. If something must be gone for good, use Redact.", { blank: true }),
-  "sign-pdf": tool(["sign", "initials", "date", "text", "tick", "stamp"], "Place your signature", "Save signed PDF", "signed", "This is a drawn e-signature, the kind used on everyday forms and letters. It is not a certificate-based digital signature (DSC), and it does not lock the file."),
-  "annotate-pdf": tool(["hl", "ul", "st", "note", "pen", "text", "arrow", "rect", "ellipse"], "Mark up the pages", "Save PDF", "annotated", "Notes are saved as real PDF comments. Everything else becomes part of the page.", { start: "hl" }),
+  "sign-pdf": tool(["sign", "initials", "date", "text", "tick", "stamp"], "Place your signature", "Save signed PDF", "signed", "This is a drawn e-signature, the kind used on everyday forms and letters. It is not a certificate-based digital signature (DSC), and it does not lock the file.", { places: true }),
+  "annotate-pdf": tool(["hl", "flag", "ul", "st", "note", "pen", "text", "arrow", "rect", "ellipse"], "Mark up the pages", "Save PDF", "annotated", "Notes and “Sign here” marks are saved as real PDF comments. Everything else becomes part of the page.", { start: "hl" }),
 };

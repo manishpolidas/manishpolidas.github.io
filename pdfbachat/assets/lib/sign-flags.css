@@ -1,0 +1,13 @@
+/* "Sign here" marks (sign-flags.js) */
+.sf-w{position:absolute;top:0;bottom:0;display:grid;place-items:center;font-weight:700;line-height:1;white-space:nowrap;color:#17130F}
+.ob-flag:before,.sf-f:before{content:"";position:absolute;inset:calc((26px - 44px/var(--edz,1))/2) 0}
+.ob-flag svg,.sf-f svg{position:relative;display:block;overflow:visible}
+.sf-f{position:absolute;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer}.sf-b{position:absolute;border:1.5px dashed #1a3fb0}
+:is(.sf-f,.sf-b).on:after{content:"✓";content:"✓"/"";position:absolute;top:-7px;right:-5px;width:18px;height:18px;border-radius:50%;background:#0b6638;color:#fff;border:1.5px solid #fff;font:700 12px/18px Arial,sans-serif;text-align:center}
+.sf-f.sf-r.on:after{right:auto;left:-5px}
+.sf-ring{position:absolute;border:1.5px dashed #1a3fb0;background:rgba(26,63,176,.08);border-radius:3px}.sf-ring.ok{border-style:solid;border-color:#0b6638;background:none}
+.sf-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--hair)}.sf-bar p{margin:0}.sf-bar>p:first-child{flex:1 1 220px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}.sf-bar span{color:var(--muted)}.sf-a{display:flex;flex-wrap:wrap;gap:8px}
+.sf-list{margin-top:14px}.sf-list p{margin:0 0 8px}.sf-list ul{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-height:220px;overflow:auto}.sf-list .btn{min-height:44px;text-align:start;overflow-wrap:anywhere}
+.sf-t{min-height:44px;margin:0 0 10px}.sf-e{margin:8px 0 0;padding-inline-start:22px}
+@media(max-width:640px){.sf-bar{padding:6px 8px;gap:6px}.sf-a{width:100%}.sf-a .btn{flex:1 1 auto;padding-inline:8px}.ed:has(.sf-bar) .ed-prop{min-height:0}.ed:has(.sf-bar) .ed-prop .pr:empty{display:none}.ed:has(.sf-bar) .ed-main{height:clamp(290px,calc(100dvh - 400px),60dvh)}}
+html .ed-bar .sp,html .ed-prop .sp{margin:0;padding:0;background:none;border:0;border-radius:0} /* the empty gap in the rows; ".sp" of say-pass.css drew a box there */

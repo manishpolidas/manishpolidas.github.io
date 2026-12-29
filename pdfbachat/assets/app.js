@@ -6,6 +6,27 @@
   const sun = () => { th.setAttribute("aria-pressed", dark()); };
   h.dataset.theme ||= dark() ? "dark" : "light"; sun();
   th.onclick = () => { h.dataset.theme = dark() ? "light" : "dark"; try { localStorage["pb-theme"] = h.dataset.theme; } catch {} sun(); };
+  /* Larger text (size.js, size.css). What was touched, or read, stays where it was on the screen. */
+  const SZ = ["Normal", "Large", "Very large"], sizeAt = () => +h.dataset.size || 0, src = d.currentScript.src.replace("app.js", "size.js"), kept = () => { try { return localStorage["pb-size"]; } catch {} };
+  const names = () => { const i = sizeAt(), n = (i + 1) % 3; for (const b of d.querySelectorAll("[data-aa]")) if (b.dataset.aa) b.setAttribute("aria-pressed", +b.dataset.aa === i); else if (b.classList.contains("sq")) b.setAttribute("aria-label", `Text size: ${SZ[i].toLowerCase()}. Change to ${SZ[n].toLowerCase()}`); else b.textContent = n ? "Larger text" : "Normal text"; };
+  const load = () => (load.p ||= window.pbSize ? Promise.resolve() : new Promise((ok, no) => { const s = d.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { load.p = null; s.remove(); no(); }; d.head.append(s); }));
+  const tell = (m) => { let t = $("#toast"); if (!t) { t = d.createElement("div"); t.id = "toast"; t.setAttribute("role", "status"); d.body.append(t); } setTimeout(() => { t.textContent = m; t.classList.add("on"); clearTimeout(tell.t); tell.t = setTimeout(() => t.textContent === m && t.classList.remove("on"), 3000); }, 30); };
+  const size = (i, by) => load().then(() => {
+    const seen = by || d.elementsFromPoint(innerWidth / 2, innerHeight * 0.3).find((n) => !n.closest(".aa-ask")), y = seen?.getBoundingClientRect().top;
+    pbSize(i); names(); if (seen?.isConnected) scrollBy({ top: seen.getBoundingClientRect().top - y, behavior: "instant" }); dispatchEvent(new Event("resize"));
+  }, () => tell("The text size did not load. Check your connection and try again."));
+  const pickSize = (i, by) => { try { localStorage["pb-size"] = i; } catch {} return size(i, by).then(() => load.p && tell(SZ[i] + " text. Your PDF stays the same.")); };
+  names(); d.addEventListener("click", (e) => { const b = e.target.closest("[data-aa]"); if (b) pickSize(b.dataset.aa ? +b.dataset.aa : (sizeAt() + 1) % 3, b); });
+  const same = () => { const i = +kept() || 0; if (i !== sizeAt()) size(i); }; addEventListener("storage", (e) => e.key === "pb-size" && same()); addEventListener("pageshow", (e) => e.persisted && same());
+  // Three zooms with two fingers on one visit: ask once, and never again.
+  const vv = window.visualViewport; let near = false;
+  vv?.addEventListener("resize", () => {
+    if (vv.scale < 1.05) near = false; if (near || vv.scale < 1.15 || kept() != null || $(".aa-ask")) return; near = true;
+    try { const n = (+sessionStorage["pb-zooms"] || 0) + 1; sessionStorage["pb-zooms"] = n; if (n < 3) return; localStorage["pb-size"] = 0; } catch { return; }
+    const box = d.createElement("div"), b = (t, f) => { const x = d.createElement("button"); x.type = "button"; x.className = "btn"; x.textContent = t; x.onclick = () => { vv.removeEventListener("resize", put); vv.removeEventListener("scroll", put); box.remove(); f?.(); }; return x; };
+    const put = () => { box.style.maxWidth = vv.width * vv.scale - 24 + "px"; box.style.transform = `translate(${vv.offsetLeft + 12 / vv.scale}px,${vv.offsetTop + vv.height - (box.offsetHeight + 80) / vv.scale}px) scale(${1 / vv.scale})`; };
+    box.className = "aa-ask"; box.setAttribute("role", "status"); const say = d.createElement("span"); say.textContent = "Make all text larger?"; box.append(say, b("Yes", () => pickSize(1)), b("No")); d.body.append(box); put(); vv.addEventListener("resize", put); vv.addEventListener("scroll", put);
+  });
   const menu = $(".menu");
   d.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   d.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.firstElementChild.focus(); } if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(d.activeElement.tagName) && !d.activeElement.isContentEditable && q) { e.preventDefault(); q.focus(); } });

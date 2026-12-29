@@ -1,0 +1,16 @@
+/* Text size: "Aa" in the header, the three words in the menu, the line in the footer. The rest is what assets/size.js cannot work out from the numbers. */
+.sq.aa{font-weight:800;font-size:19px;line-height:1;border:0}
+.aa-m{grid-column:1/-1}.aa-m>div{display:flex;flex-wrap:wrap;gap:8px}.aa-m button{flex:0 1 auto;min-height:44px;padding:0 16px;border:1.5px solid var(--rule);border-radius:var(--br);background:var(--face);cursor:pointer;font-weight:600;font-size:16px}.aa-m button:hover{background:var(--bg)}
+.aa-m button[aria-pressed=true]{background:var(--ink);color:var(--onInk);border-color:var(--ink)}.aa-m button[aria-pressed=true]:before{content:"✓ "}
+.aa-m p{margin:8px 0 0;font-size:15px;color:var(--muted)}.fl button{background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.aa-ask{position:fixed;left:0;top:0;z-index:95;transform-origin:0 0;padding:14px 18px;background:var(--sun);color:var(--navy);border-radius:14px;font-weight:600;font-size:17px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.aa-ask span{flex:1 0 100%}.aa-ask .btn{background:var(--navy);color:#fff}
+/* With larger text on (size.js widens the phone layout, so 760px here is 950 or 1140) */
+html[data-size] body{font-size:calc(16px*var(--z))}html[data-size] .logo svg{flex:none}html[data-size] .legend b{white-space:normal;overflow-wrap:anywhere}
+html[data-size] :is(h1,h2,h3,label,summary,.btn,.lede){overflow-wrap:break-word}
+@media(max-width:760px){html[data-size]{--bb:calc(60px*var(--z))}html[data-size] .botbar{height:calc(60px*var(--z))}html[data-size] .botbar a{font-size:min(4.7vw,calc(13.5px*var(--z)))}html[data-size] footer{padding-bottom:calc(60px*var(--z) + 36px)}
+html[data-size] .pile{width:min(calc(270px*var(--z)),88%)}html[data-size] .bar{gap:10px}html[data-size] .logo{font-size:min(5.8vw,27px);gap:8px}
+html[data-size="2"] .acts>.btn:not(.small){flex:1 1 100%}}
+html[data-size] #sample{font-size:calc(17px*var(--z))!important}
+html[data-size] .btn{padding-block:6px}html[data-size] .plus>summary:before{flex:none}html[data-size] .fld:not(.wide,.ck,.ar){grid-template-columns:minmax(0,1fr) calc(200px*var(--z))}html[data-size] .work textarea[style*=monospace]{font-size:calc(14px*var(--z))!important}
+html[data-size] .ed-nav output{width:auto;min-width:42px}html[data-size] .nc-pager b{white-space:normal}html[data-size] .hb button{min-width:calc(62px*var(--z))}
+@media(max-width:760px){html[data-size] .fld:not(.ck,.ar){grid-template-columns:minmax(0,1fr)}html[data-size] select{font-size:min(5.5vw,calc(16px*var(--z)));padding-inline:10px 28px}html[data-size] .md-photo .tools{flex-wrap:wrap}html[data-size] .md-photo .tools .btn{flex:1 1 40%}html[data-size] .pk-spec{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}}

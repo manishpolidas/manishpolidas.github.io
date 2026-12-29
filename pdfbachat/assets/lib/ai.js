@@ -2,6 +2,7 @@
 import { L, el, out, download, stem, plural, pages, UserError, esc } from "./core.js";
 import { fields, toast } from "./ui.js";
 import { shell, choice, button, readDoc, sentences, terms, isStop, stemWord, WORD, showPage, copy, job, meter, safeMarkdown, put, reader, ocrNote } from "./kit.js";
+import { keeper } from "./revise.js";
 
 /* ---------- Gemini ---------- */
 const API = "https://generativelanguage.googleapis.com/v1beta/models/", K = "pb-gemini-key", MAX = 900000;
@@ -310,15 +311,16 @@ const flash = { mount(root) {
     } }).sh.dz;
 } };
 function deck(res, f, cards) {
-  let i = 0, back = false, quiz = null;
+  let i = 0, back = false, quiz = null; const hard = new Set(); // hard: missed in a quiz since the deck was made
   const face = el("button.aicard", { type: "button", onclick: () => { back = !back; draw(); } }), pos = el("span.small", { role: "status" }), nav = el("div.tools"), list = el("ol.aideck"), name = stem(f.name) + "-cards";
   const cur = () => (quiz ? quiz.q[0] : cards[i]);
   const go = (d) => { i = (i + d + cards.length) % cards.length; back = false; draw(); };
   const csv = (s) => `"${(/^[=+@-]/.test(s) ? "'" : "") + s.replace(/"/g, '""')}"`, tsv = (s) => esc(s).replace(/\t/g, " ").replace(/\n/g, "<br>");
   const save = (n, t) => { const o = out(n, t); download(o.blob, o.name); };
-  const mode = choice("Mode", [["look", "Flip through"], ["quiz", "Quiz"]], "look", (v) => { back = false; quiz = v === "quiz" ? start() : null; draw(); });
+  const mode = choice("Mode", [["look", "Flip through"], ["quiz", "Quiz"], ["learn", "Learn for a date"]], "look", (v) => { back = false; quiz = v === "quiz" ? start() : null; const on = v === "learn"; face.hidden = under.hidden = on; if (on) kept.open(); else kept.shut(); draw(); });
+  const under = el("div.tools", {}, nav, pos), kept = keeper({ f, cards, missed: () => hard, changed: () => { i = Math.min(i, Math.max(0, cards.length - 1)); if (quiz) { quiz = null; mode.set("look"); } draw(); rows(); }, back: () => mode.value === "learn" && mode.set("look") });
   const start = () => ({ q: [...cards].sort(() => Math.random() - 0.5), n: cards.length, first: 0, missed: new Set() });
-  const grade = (ok) => { const c = quiz.q.shift(); if (ok) { if (!quiz.missed.has(c)) quiz.first++; } else { quiz.missed.add(c); quiz.q.splice(Math.min(3, quiz.q.length), 0, c); } back = false; draw(); };
+  const grade = (ok) => { const c = quiz.q.shift(); if (ok) { if (!quiz.missed.has(c)) quiz.first++; } else { quiz.missed.add(c); hard.add(c); quiz.q.splice(Math.min(3, quiz.q.length), 0, c); } back = false; draw(); };
   function draw() {
     if (!cards.length) return res.replaceChildren(el("p", {}, "All cards are deleted."));
     const c = cur();
@@ -329,9 +331,9 @@ function deck(res, f, cards) {
     nav.replaceChildren(...(quiz ? (back ? [button("I knew it", () => grade(true), ".small"), button("Not yet", () => grade(false))] : [button("Show answer", () => { back = true; draw(); }, ".small")]) : [button("Previous", () => go(-1)), button("Next", () => go(1)), button("Shuffle", () => { cards.sort(() => Math.random() - 0.5); i = 0; back = false; draw(); rows(); })]), ...(c.n ? [button("Show page", () => showPage(f, c.n))] : []));
   }
   function rows() {
-    list.replaceChildren(...cards.map((c, k) => { const q = el("textarea", { rows: "2", "aria-label": `Question ${k + 1}`, oninput: () => { c.q = q.value; draw(); } }), a = el("textarea", { rows: "2", "aria-label": `Answer ${k + 1}`, oninput: () => { c.a = a.value; draw(); } }); q.value = c.q; a.value = c.a; return el("li", {}, q, a, el("button.ib", { type: "button", "aria-label": `Delete card ${k + 1}`, onclick: () => { cards.splice(k, 1); i = Math.min(i, Math.max(0, cards.length - 1)); if (quiz) { mode.set("look", true); quiz = null; } draw(); rows(); } }, "×")); }));
+    list.replaceChildren(...cards.map((c, k) => { const q = el("textarea", { rows: "2", "aria-label": `Question ${k + 1}`, oninput: () => { c.q = q.value; draw(); kept.edited(); } }), a = el("textarea", { rows: "2", "aria-label": `Answer ${k + 1}`, oninput: () => { c.a = a.value; draw(); kept.edited(); } }); q.value = c.q; a.value = c.a; return el("li", {}, q, a, el("button.ib", { type: "button", "aria-label": `Delete card ${k + 1}`, onclick: () => { cards.splice(k, 1); i = Math.min(i, Math.max(0, cards.length - 1)); if (quiz) { mode.set("look", true); quiz = null; } draw(); rows(); kept.edited(); } }, "×")); }));
   }
-  res.replaceChildren(verdict(plural(cards.length, "card"), "Flip, quiz yourself or take them to Anki"), mode.box, face, el("div.tools", {}, nav, pos),
+  res.replaceChildren(verdict(plural(cards.length, "card"), "Flip, quiz yourself or take them to Anki"), mode.box, face, under, kept.box, kept.bar,
     el("p.acts", {}, button("Anki file", () => save(name + ".txt", "#separator:tab\n#html:true\n#columns:Front\tBack\tSource\n" + cards.map((c) => [c.q, c.a, c.n ? `${f.name}, page ${c.n}` : f.name].map(tsv).join("\t")).join("\n") + "\n")), button("CSV", () => save(name + ".csv", "\ufeffQuestion,Answer,Page\r\n" + cards.map((c) => [csv(c.q), csv(c.a), c.n || ""].join(",")).join("\r\n") + "\r\n"))), el("p.small", {}, "In Anki, choose File, Import and pick the Anki file."),
     el("details", {}, el("summary", {}, "Edit the cards"), list));
   draw(); rows();

@@ -680,7 +680,7 @@ export function desk(root, tool, o) {
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your file"), s1, dz.box, blank), s2, s3), res);
   async function open(f) {
     state?.destroy(); state = null; file = f; res.hidden = true; m.done(); host.replaceChildren(el("p.muted", {}, "Opening…")); s2.hidden = false; s3.hidden = true;
-    name.replaceChildren(el("b", {}, f.name), ` ${bytesText(f.size)} · ${plural(f.pages, "page")}${f.wasLocked ? " · opened with its password, the saved copy has none" : ""}`); s1.hidden = false; dz.box.hidden = true; if (blank) blank.hidden = true; if (o.blank) import("./copyable.js").then((m) => m.hint([f], dz.box)).catch(() => {});
+    name.replaceChildren(el("b", {}, f.name), ` ${bytesText(f.size)} · ${plural(f.pages, "page")}${f.wasLocked ? " · opened with its password, the saved copy has none" : ""}`); s1.hidden = false; dz.box.hidden = true; if (blank) blank.hidden = true; if (o.blank) import("./copyable.js").then((m) => m.hint([f], host)).catch(() => {});
     try { host.replaceChildren(); state = await o.build(f, host, { go, res, s3 }); s3.hidden = !!state.nosave; } catch (e) { s2.hidden = true; s3.hidden = false; go.hidden = true; m.fail(e); return; }
     go.hidden = false; s2.scrollIntoView({ block: "start" });
   }

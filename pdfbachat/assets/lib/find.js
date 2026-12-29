@@ -14,7 +14,7 @@ const SLOW = 90000; // a file that gives no page for this long is left out
 export function join(its, scanned) {
   let s = "", prev = null; const at = [];
   for (const x of its) {
-    if (prev && s && !/\s$/.test(s) && !/^\s/.test(x.s) && !/[\u0590-\u08FF]/.test(x.s)) {
+    if (prev && s && !/\s$/.test(s) && !/^\s/.test(x.s) && (scanned || !/[\u0590-\u08FF]/.test(x.s))) {
       const r = (prev.ang * Math.PI) / 180, c = Math.cos(r), n = Math.sin(r), dx = x.x - prev.x, dy = x.y - prev.y, gap = dx * c + dy * n - prev.w, off = Math.abs(dy * c - dx * n), z = Math.max(prev.size, x.size);
       if (scanned) s += gap > z * 1.2 ? "\t" : glue(prev.s, x.s); else if (x.ang !== prev.ang || off > z * 0.6 || gap > z * 0.25 || gap < -z * 0.6) s += "\t";
     }
@@ -25,7 +25,7 @@ export function join(its, scanned) {
 const FOLD = { "\u2018": "'", "\u2019": "'", "\u201B": "'", "\u201C": '"', "\u201D": '"', "\u201E": '"', "\u2212": "-", "\u00A0": " " };
 const one = (c) => FOLD[c] ?? (/[\u200B-\u200F\u2028-\u202E\u2060\uFEFF\u0000-\u0008\u000E-\u001F]/.test(c) ? "" : /[\u2010-\u2015]/.test(c) ? "-" : /[\u0966-\u096F]/.test(c) ? String(c.charCodeAt(0) - 0x966) : /[\t\n]/.test(c) ? c : /\s/.test(c) ? " " : /[\uFB00-\uFB06\uFF01-\uFF5E]/.test(c) ? c.normalize("NFKC").toLowerCase() : c.toLowerCase());
 /** Small letters, plain quotes and digits, letters and their signs in one agreed order (NFC). from and to say where each character came from. */
-function plain(s) {
+export function plain(s) {
   let t = ""; const from = [], to = [];
   // A space drawn between a letter and its vowel sign is dropped.
   for (const m of s.matchAll(/[ \t]+(?=\p{M})|\P{M}\p{M}*|\p{M}+/gu)) {
@@ -90,12 +90,25 @@ async function typedIn(pg) {
   return res;
 }
 /** The same page always gives the same text, so a place found while reading is right again when the page is shown. */
-async function textOf(pg) { const a = (await items(pg)).items, b = await typedIn(pg); if (b.length && a.length) a[a.length - 1].eol = true; return a.concat(b); }
+export async function textOf(pg) { const a = (await items(pg)).items, b = await typedIn(pg); if (b.length && a.length) a[a.length - 1].eol = true; return a.concat(b); }
 /** Is this page a picture, or text that cannot be read? Only pages with little or odd text are looked at closely. */
-async function isPicture(pg, its) {
+export async function isPicture(pg, its) {
   const s = its.map((x) => x.s).join("").replace(/\s/g, ""), odd = /[\uFFFD\uE000-\uF8FF\u0000-\u001F\u007F-\u009F]|[\u0900-\u0DFF][!"#$%&*+<=>@^~]/.test(s); if (s.length >= 120 && !odd) return false;
   const r = await readPage(pg, { ocr: "off" }); if (r.needs) return true;
   return s.length < 120 && r.draw.pics.reduce((n, p) => n + (p.x2 - p.x) * (p.y2 - p.y), 0) > r.w * r.h * 0.55;
+}
+
+const FF = { sans: "Arial, sans-serif", serif: "'Times New Roman', serif", mono: "'Courier New', monospace" }; let ruler;
+/** Where the characters a to b of a page stand: [{x, y: base line, w, size, ang}]. its and at as from textOf() and join(). Pieces that touch on one line are one. */
+export function spots(its, at, a, b) {
+  ruler ||= document.createElement("canvas").getContext("2d"); const res = []; let was = null;
+  its.forEach((t, q) => {
+    const s = Math.max(0, a - at[q]), e = Math.min(b - at[q], t.s.length); if (e <= s || !t.s.slice(s, e).trim()) return;
+    ruler.font = `100px ${FF[t.fam] || FF.sans}`; const w = (k) => (ruler.measureText(t.s.slice(0, k)).width / (ruler.measureText(t.s).width || 1)) * t.w, x0 = w(s), c = Math.cos((t.ang * Math.PI) / 180), v = Math.sin((t.ang * Math.PI) / 180), r = { x: t.x + x0 * c, y: t.y + x0 * v, w: w(e) - x0, size: t.size, ang: t.ang };
+    const dx = was && r.x - was.x, dy = was && r.y - was.y; if (was && was.ang === r.ang && Math.abs(dy * c - dx * v) < r.size * 0.3 && Math.abs(dx * c + dy * v - was.w) < r.size) { was.w = Math.max(was.w, dx * c + dy * v + r.w); was.size = Math.max(was.size, r.size); return; }
+    res.push((was = r));
+  });
+  return res;
 }
 
 /* ---------- Files from a dropped folder ---------- */
@@ -354,20 +367,12 @@ const mount = (root) => {
       mark(d, i);
     } catch (e) { if (me !== vs) return; on = null; console.warn(e); vscr.replaceChildren(el("p.bad", {}, "This page could not be shown. " + reason(e))); }
   }
-  const FF = { sans: "Arial, sans-serif", serif: "'Times New Roman', serif", mono: "'Courier New', monospace" }, ruler = document.createElement("canvas").getContext("2d");
   function mark(d, i) {
     const n = d.hits[i].n, l = []; let now;
     // Pieces that touch on one line get one outline.
     const paint = (r, cur) => { const k = on.k, n = el("i" + (cur ? ".now" : ""), { style: { width: r.w * k + "px", height: r.size * 1.2 * k + "px", transform: `translate(${r.x * k}px,${r.y * k}px) rotate(${r.ang}deg) translate(0,${-r.size * 0.93 * k}px)` } }); l.push(n); if (cur) now ||= n; };
     d.hits.forEach((h, x) => {
-      if (h.n !== n) return; const [a, b] = range(d.pages[n], h); let was = null;
-      on.its.forEach((t, q) => {
-        const s = Math.max(0, a - on.at[q]), e = Math.min(b - on.at[q], t.s.length); if (e <= s || !t.s.slice(s, e).trim()) return;
-        ruler.font = `100px ${FF[t.fam] || FF.sans}`; const w = (k) => (ruler.measureText(t.s.slice(0, k)).width / (ruler.measureText(t.s).width || 1)) * t.w, x0 = w(s), c = Math.cos((t.ang * Math.PI) / 180), v = Math.sin((t.ang * Math.PI) / 180), r = { x: t.x + x0 * c, y: t.y + x0 * v, w: w(e) - x0, size: t.size, ang: t.ang };
-        const dx = was && r.x - was.x, dy = was && r.y - was.y; if (was && was.ang === r.ang && Math.abs(dy * c - dx * v) < r.size * 0.3 && Math.abs(dx * c + dy * v - was.w) < r.size) { was.w = Math.max(was.w, dx * c + dy * v + r.w); was.size = Math.max(was.size, r.size); return; }
-        if (was) paint(was, x === i); was = r;
-      });
-      if (was) paint(was, x === i);
+      if (h.n !== n) return; for (const r of spots(on.its, on.at, ...range(d.pages[n], h))) paint(r, x === i);
     });
     on.hl.replaceChildren(...l); if (!now) return;
     const a = now.getBoundingClientRect(), b = vscr.getBoundingClientRect(); vscr.scrollTop += a.top - b.top - b.height / 3; if (a.left < b.left + 10 || a.right > b.right - 10) vscr.scrollLeft += a.left - b.left - b.width / 4;

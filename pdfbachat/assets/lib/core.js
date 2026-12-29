@@ -836,7 +836,7 @@ async function ocrPage(pg, w, scale = 2.8) {
   const res = [], sizes = {}; let sure = 0;
   for (const { l, ws } of lines) {
     const hs = ws.map((x) => x.bbox.y1 - x.bbox.y0).sort((a, b) => a - b), ra = l.rowAttributes, raw = Math.max(4, (ra?.rowHeight > 4 ? ra.rowHeight * 1.06 : hs[hs.length >> 1] * 1.3) / k), run = Math.max(1, l.baseline.x1 - l.baseline.x0), sp = Math.abs((l.baseline.y1 - l.baseline.y0) / run) < 0.12 ? (l.baseline.y1 - l.baseline.y0) / run : tilt, m = (ws[0].bbox.x0 + ws[ws.length - 1].bbox.x1) / 2, y = (l.baseline.y0 + (m - l.baseline.x0) * sp) / k - tilt * (m / k - X);
-    for (const x of ws) { sure += x.confidence * x.text.length; res.push({ s: x.text, x: x.bbox.x0 / k + tilt * (x.bbox.y0 / k - Y), y, w: (x.bbox.x1 - x.bbox.x0) / k, size: raw, ang: 0, eol: x === ws[ws.length - 1], bold: false, italic: false, fam: "sans", color: "#000000", conf: Math.round(x.confidence) }); }
+    for (const x of ws) { sure += x.confidence * x.text.length; res.push({ s: x.text, x: x.bbox.x0 / k + tilt * (x.bbox.y0 / k - Y), y, w: (x.bbox.x1 - x.bbox.x0) / k, size: raw, ang: 0, eol: x === ws[ws.length - 1], bold: false, italic: false, fam: "sans", color: "#000000", conf: Math.round(x.confidence), at: [x.bbox.x0, x.bbox.y0, x.bbox.x1, x.bbox.y1].map((v) => v / k) }); }
     const r = Math.round(raw); sizes[r] = (sizes[r] || 0) + ws.reduce((n, x) => n + x.text.length, 0);
   }
   // Measured heights wobble from line to line: those near the usual size take it.
@@ -852,7 +852,7 @@ async function sideways(pg) {
 }
 /**
  * Words of a page whatever it is made of. ocr: "auto" (only pages without usable text), "always" or "off"; langs: "eng", "hin+eng" ...
- * -> {items, w, h, scanned, needs, page, draw}: items as from items(); scanned = read by OCR; needs = a scan that was left unread (ocr off); page = the page turned upright, to be used for drawing.
+ * -> {items, w, h, scanned, needs, page, draw}: items as from items(), those read by OCR also with conf and at: [x0, y0, x1, y1] on the page as it lies; scanned = read by OCR; needs = a scan that was left unread (ocr off); page = the page turned upright, to be used for drawing.
  * worker: from ocr(); without one a shared worker is used and closed by itself.
  */
 export async function readPage(pg, { ocr: how = "auto", langs = "eng", worker, onProgress, all } = {}) {

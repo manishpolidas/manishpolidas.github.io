@@ -12,42 +12,48 @@ const safe = (s) => s.replace(/[\\/:*?"<>|\u0000-\u001F]+/g, " ").replace(/\s+/g
 
 /**
  * k: {docs(): the pile, words(): what was asked for, every(): all words on one page, busy(), missed(): [{d, name, pages or null for all of it, why}], guessed(): [{name, pages}] read with OCR,
- *     searched(): pages that were searched, name(d), key(d): its password, spots(d, pages): Map page -> corners of the words, first(): reads the pictures, again(): a tick has changed}
+ *     searched(): pages that were searched, name(d), key(d): its password, spots(d, pages): Map page -> corners of the words, gaps(): goes to what was not searched}
  * Of each file in the pile: hits [{n: page from 0, w: which word, like}], by: [Set of pages for each word], off: Set of pages without their tick.
  */
 export function gather(k) {
-  const m = meter({ stop: true }), res = el("div.result", { hidden: true }), say = el("b", { role: "status" }), more = el("span"), warn = el("p.gth-warn", { hidden: true }), warnT = el("span"), warnB = button("Read them first", () => k.first(), ".ghost.small"); warn.append(warnT, warnB);
-  const go = button("Collect these pages", () => job(m, go, make).then(() => look()), ""), bar = el("div.gth-bar", { hidden: true }, el("p.gth-say", {}, say, more), go, warn, m.box);
-  const likeB = button("", () => { const on = !likes().some(([d, n]) => !d.off.has(n)); for (const [d, n] of likes()) on ? d.off.delete(n) : d.off.add(n); changed(); }), likeBox = el("p.gth-like", { hidden: true }, el("span"), likeB);
+  const m = meter({ stop: true }), res = el("div.result", { hidden: true }), say = el("b", { role: "status" }), more = el("span"), warn = el("button.gth-warn", { type: "button", hidden: true, onclick: () => k.gaps() }); let news = "";
+  const goT = el("span", {}, "these pages"), go = button("Collect", () => job(m, go, make).then(() => look()), ""), bar = el("div.gth-bar", { hidden: true }, el("p.gth-say", {}, say, more), go, warn, m.box); go.append(goT);
+  // Above the list, where one decides: how many pages each word gives, and those with another spelling.
+  const byWord = el("p", { hidden: true }), likeI = el("input", { type: "checkbox", onchange: () => { for (const [d, n] of likes()) likeI.checked ? d.off.delete(n) : d.off.add(n); changed(); } }), likeT = el("span"), likeW = el("span"), likeBox = el("div", { hidden: true }, likeT, el("label.gth-all", {}, likeI, likeW)), top = el("div.gth-top", { hidden: true }, byWord, likeBox);
   const f = fields([
     { id: "one", label: "What you get", type: "select", options: [["one", "One PDF"], ["each", "One PDF for each file"]] },
     { id: "note", label: "Where it came from, at the foot of each page", hint: "Such as: contract.pdf, page 7", type: "check" },
     { id: "marks", label: "Mark the words in yellow", hint: "The front page says that the marks were added.", type: "check" },
     { id: "round", label: "With the page before and after", hint: "For a sentence that goes on over the page.", type: "check" },
-  ], () => clear());
-  const opts = el("details.plus.gth-opts", { hidden: true }, el("summary", {}, "How the pages come out"), likeBox, f.box, el("p.small", {}, "A front page is always added. It lists the pages of each file and what was not searched.")), box = el("section.step.gth-res", { hidden: true }, el("h2", { tabindex: "-1" }, "3. Your PDF"), res);
+  ], () => changed());
+  const opts = el("details.plus.gth-opts", { hidden: true }, el("summary", {}, "How the pages come out"), f.box, el("p.small", {}, "A front page is always added. It lists the pages of each file and what was not searched.")), box = el("section.step.gth-res", { hidden: true }, el("h2", { tabindex: "-1" }, "3. Your PDF"), res);
 
   /* ---------- Ticks ---------- */
   const found = (d) => [...new Set(d.hits.map((h) => h.n))].sort((a, b) => a - b), kept = (d) => found(d).filter((n) => !d.off.has(n)), only = (d) => { const sure = new Set(d.hits.filter((h) => !h.like).map((h) => h.n)); return found(d).filter((n) => !sure.has(n)); };
   const likes = () => k.docs().flatMap((d) => only(d).map((n) => [d, n]));
   const clear = () => { if (!box.hidden) { box.hidden = true; res.hidden = true; res.replaceChildren(); } };
-  const changed = () => { clear(); look(); };
-  /** The tick of a match. Matches on one page share it. */
+  const changed = () => { news = ""; clear(); look(); };
+  /** After more was read: how many pages came to it. */
+  const tell = (n) => { news = n > 0 ? `${plural(n, "more page")} found` : "No more pages found"; look(); return news; };
+  /** The tick of a page. */
   function one(d, n) { const i = el("input", { type: "checkbox", "data-n": String(n), "aria-label": `Take page ${n + 1} of ${d.name}`, onchange: () => { i.checked ? d.off.delete(n) : d.off.add(n); changed(); } }); i.checked = !d.off.has(n); return el("label.gth-t", {}, i); }
   function all(d) { const i = el("input", { type: "checkbox", "data-n": "all", onchange: () => { for (const n of found(d)) i.checked ? d.off.delete(n) : d.off.add(n); changed(); } }), w = el("span"); i.word = w; const r = el("label.gth-all", {}, i, w); sync(d, r); return r; }
   function sync(d, root = d.node) {
-    for (const i of root?.querySelectorAll(".gth-t input,.gth-all input") || []) if (i.dataset.n !== "all") i.checked = !d.off.has(+i.dataset.n); else { const a = found(d).length, b = kept(d).length; i.checked = b > 0; i.indeterminate = b > 0 && b < a; i.word.textContent = b === a ? (a === 1 ? "This page is taken" : `All ${num(a)} pages are taken`) : b ? `${num(b)} of ${num(a)} pages are taken` : "No page of this file is taken"; i.setAttribute("aria-label", `${i.word.textContent}: ${d.name}`); }
+    for (const i of root?.querySelectorAll(".gth-t input,.gth-all input") || []) if (i.dataset.n !== "all") i.checked = !d.off.has(+i.dataset.n); else { const a = found(d).length, b = kept(d).length; i.checked = b > 0; i.indeterminate = b > 0 && b < a; i.word.textContent = b === a ? (a === 1 ? "This page goes in" : `All ${num(a)} pages go in`) : b ? `${num(b)} of ${num(a)} pages go in` : "No page goes in"; i.setAttribute("aria-label", `${i.word.textContent}: ${d.name}`); }
   }
   /** What may be missing: pages nobody could search, unless they are taken anyway. */
   const gaps = () => k.missed().map((x) => (x.pages && x.d.hits.length ? { ...x, pages: x.pages.filter((p) => !kept(x.d).includes(p - 1)) } : x)).filter((x) => !x.pages || x.pages.length);
   const gapSay = (l) => { const p = l.reduce((n, x) => n + (x.pages?.length || 0), 0), w = l.filter((x) => !x.pages).length; return listed([p && plural(p, "page"), w && plural(w, "whole file")].filter(Boolean)) + (p + w === 1 ? " was" : " were") + " not searched"; };
   function look() {
     const ds = k.docs().filter((d) => d.hits.length), n = ds.reduce((a, d) => a + kept(d).length, 0), inn = ds.filter((d) => kept(d).length).length, all = ds.reduce((a, d) => a + found(d).length, 0), ws = k.words(), busy = k.busy(), l = likes(), left = gaps();
-    for (const d of ds) sync(d); bar.hidden = opts.hidden = !all; if (!all) return clear();
-    say.textContent = n ? `${plural(n, "page")} in ${plural(inn, "file")}` : "No page is ticked"; go.textContent = n === 1 ? "Collect this page" : "Collect these pages"; if (m.box.hidden) go.disabled = !n || busy;
-    more.textContent = [ws.length > 1 && !k.every() && n && ws.map((w, i) => `${num(ds.reduce((a, d) => a + kept(d).filter((p) => d.by[i]?.has(p)).length, 0))} by ${quote(w)}`).join(", "), n >= LOT && "That is a lot. Is the word too short?"].filter(Boolean).join(". ");
-    warn.hidden = busy || !left.length; warnT.textContent = left.length ? `${gapSay(left)}. This may not be every page.` : ""; warnB.hidden = !k.docs().some((d) => d.scans.length);
-    likeBox.hidden = !l.length; if (l.length) { const on = l.some(([d, p]) => !d.off.has(p)); likeBox.firstChild.textContent = `On ${plural(l.length, "page")} the word is only written a little differently.`; likeB.textContent = on ? (l.length === 1 ? "Leave it out" : "Leave them out") : l.length === 1 ? "Take it too" : "Take them too"; }
+    for (const d of ds) sync(d); opts.hidden = top.hidden = !all; if (!all) clear();
+    bar.hidden = !all || !box.hidden; if (!all) return; // with the PDF ready, only the search field stays
+    say.textContent = n ? `${plural(n, "page")} in ${plural(inn, "file")}` : "No page is ticked"; goT.textContent = n === 1 ? "this page" : "these pages"; go.setAttribute("aria-label", "Collect " + goT.textContent); if (m.box.hidden) go.disabled = !n || busy;
+    const soft = l.filter(([d, p]) => !d.off.has(p)).length;
+    byWord.hidden = !(ws.length > 1 && !k.every() && n); byWord.textContent = byWord.hidden ? "" : "Pages: " + ws.map((w, i) => `${num(ds.reduce((a, d) => a + kept(d).filter((p) => d.by[i]?.has(p)).length, 0))} by ${quote(w)}`).join(", ") + ".";
+    more.textContent = [news, soft > 0 && `${num(soft)} with another spelling`, n >= LOT && "That is a lot. Is the word too short?"].filter(Boolean).join(". ");
+    warn.hidden = busy || !left.length; if (left.length) { const c = new Set(left.map((x) => x.d)).size; warn.replaceChildren(el("b", {}, `${plural(c, "file")} not fully searched`), el("span", {}, ". This may not be every page")); }
+    likeBox.hidden = !l.length; if (l.length) { const sure = all - l.length, w = ws.length === 1 ? quote(ws[0]) : "the words as typed"; likeT.textContent = `${sure ? plural(sure, "page") : "No page"} with ${w}, ${num(l.length)} with another spelling.`; likeW.textContent = l.length === 1 ? "Take the other spelling too" : "Take the other spellings too"; likeI.checked = soft > 0; likeI.indeterminate = soft > 0 && soft < l.length; }
   }
 
   /* ---------- Making the PDF ---------- */
@@ -85,11 +91,11 @@ export function gather(k) {
     const skipped = k.docs().filter((d) => d.hits.length && !kept(d).length).map((d) => ({ name: k.name(d), own: [], near: [], like: [], out: found(d).map((n) => n + 1) }));
     if (v.one === "one") await seal([...done, ...skipped], `Pages with ${base}.pdf`);
     const n = done.reduce((a, r) => a + r.own.length, 0), near = done.reduce((a, r) => a + r.near.length, 0), like = done.reduce((a, r) => a + r.like.length, 0), twins = twice && document.querySelector('a[href$="/repeated-pages/"]')?.getAttribute("href");
-    const html = el("div.gth-done", {}, left.length > 0 && el("div.gth-miss", {}, el("p", {}, el("b", {}, `${gapSay(left)}, so this may not be every page.`)), gapList(left)), failed.length > 0 && el("div.gth-miss", {}, el("p", {}, el("b", {}, "These pages were found but could not be taken out:")), el("ul", {}, failed.map((x) => el("li", {}, el("bdi", {}, x.name), `: ${pagesOf(x.pages)}`)))),
+    const html = el("div.gth-done", {}, left.length > 0 && el("div.gth-miss", {}, el("p", {}, el("b", {}, `${gapSay(left)}, so this may not be every page.`)), gapList(left)), failed.length > 0 && el("div.gth-miss", {}, el("p", {}, el("b", {}, "These pages were found but could not be taken out:")), el("ul", {}, failed.map((x) => el("li", {}, el("bdi", {}, x.name), `: ${pagesOf(x.pages)}`))))), also = el("div.gth-done", {},
       el("ul.gth-from", {}, done.slice(0, 200).map((r) => el("li", {}, "From ", el("bdi", {}, r.name), `: ${pagesOf(r.own)}`, r.near.length > 0 && `, with ${pagesOf(r.near)} beside`, r.like.length > 0 && `. Written a little differently: ${pagesOf(r.like)}`))),
-      twice > 0 && el("p.small", {}, `${plural(twice, "page")} ${twice === 1 ? "has" : "have"} the same words as a page of another file. Both were taken. `, twins && el("a", { href: twins }, "Look for pages that are there twice")));
-    box.hidden = false; const notes = [`${plural(n, "page")} where the word was found${near ? `, and ${num(near)} before or after them` : ""}, from ${plural(done.length, "file")}.`, like && `On ${num(like)} of them it is only written a little differently.`, !left.length && `All ${plural(k.searched(), "page")} in the pile were searched.`, guessed.length > 0 && `${plural(guessed.reduce((a, g) => a + g.pages.length, 0), "picture page")} in the pile ${guessed.length === 1 && guessed[0].pages.length === 1 ? "was" : "were"} read with OCR, which can miss words.`, v.marks && "The yellow marks were added.", signed && "A signature in a file does not come along with single pages.", "Pages with “he” or “she” in place of a name are not found."];
-    results(res, outs, { note: notes.filter(Boolean).join(" "), html, zip: `Pages with ${base}`, ...(left.length || failed.length ? { warn: "Done, but some pages were not searched" } : {}) });
+      twice > 0 && el("p.small", {}, `${plural(twice, "page")} ${twice === 1 ? "has" : "have"} the same words as a page of another file. Both were taken. `, twins && el("a", { href: twins }, "Look for pages that are there twice")), el("p.small", {}, [guessed.length > 0 && `${plural(guessed.reduce((a, g) => a + g.pages.length, 0), "picture page")} in the pile ${guessed.length === 1 && guessed[0].pages.length === 1 ? "was" : "were"} read with OCR, which can miss words.`, v.marks && "The yellow marks were added.", signed && "A signature in a file does not come along with single pages.", "Pages with “he” or “she” in place of a name are not found."].filter(Boolean).join(" ")));
+    box.hidden = false; const notes = [`${plural(n, "page")} where the word was found${near ? `, and ${num(near)} before or after them` : ""}, from ${plural(done.length, "file")}.`, like && `On ${num(like)} of them it is only written a little differently.`, !left.length && `All ${plural(k.searched(), "page")} in the pile were searched.`];
+    results(res, outs, { note: notes.filter(Boolean).join(" "), html, more: also, saveFirst: true, zip: `Pages with ${base}`, ...(left.length || failed.length ? { warn: "Done, but some pages were not searched" } : {}) });
     if (failed.length && !left.length) res.querySelector(".verdict b").textContent = "Done, but some pages could not be taken";
   }
   const gapList = (l) => { const u = el("ul", {}, l.map((x) => el("li", {}, el("bdi", {}, x.name), x.pages ? `: ${pagesOf(x.pages)}, ` : ": all of it, ", x.why))); return l.length > 12 ? el("details", {}, el("summary", {}, "Show them"), u) : u; };
@@ -117,5 +123,5 @@ export function gather(k) {
       `<p class="end">${v.marks ? "The yellow marks were added. " : ""}${v.note ? "The small line at the foot of each page was added. " : ""}Only pages with the word itself were looked for. A page that says “he” or “she” is not found.</p>`;
     return htmlToPdf(html, { size: us ? [612, 792] : [595.28, 841.89], margin: 54, title: "Where the pages came from", css: "body{font-size:11pt;line-height:1.5}h1{font-size:19pt;margin:0 0 6pt;overflow-wrap:anywhere}h2{font-size:13pt;margin:16pt 0 4pt}ul{margin:4pt 0;padding-left:16pt}li{overflow-wrap:anywhere}.miss{border:1.5pt solid #111;padding:4pt 10pt;margin:10pt 0}.miss p{margin:4pt 0}.end{margin-top:18pt;color:#444;font-size:9.5pt}" });
   }
-  return { bar, opts, box, one, all, look, clear };
+  return { bar, top, opts, box, one, all, look, tell, clear: () => { news = ""; clear(); } };
 }

@@ -213,7 +213,7 @@ const mount = (root) => {
     d.say.textContent = { wait: "Waiting", reading: "Reading", locked: "Locked, not searched", failed: "Not searched. " + (why || ""), done: plural(n, "page") + (d.scans.length ? `, ${d.scans.length === n && !d.odd.size ? (n === 1 ? "a picture" : "all pictures") : [d.scans.length > d.odd.size && plural(d.scans.length - d.odd.size, "picture page"), d.odd.size && `${plural(d.odd.size, "page")} that cannot be searched`].filter(Boolean).join(", ")}` : "") }[st];
     d.say.className = st === "failed" ? "bad" : ""; d.act.replaceChildren(...(st === "locked" ? [passButton(d)] : []));
   }
-  const passButton = (d) => button("Enter password", () => unlock(d), ".ghost.small", { "aria-label": "Enter password for " + d.name });
+  const passButton = (d) => button("Enter the password", () => unlock(d), ".ghost.small", { "aria-label": "Enter the password for " + d.name });
   async function unlock(d) {
     for (let bad = false; ; bad = true) {
       const pw = await askPassword(d.name, bad); if (pw == null || d.gone) return;
@@ -221,7 +221,7 @@ const mount = (root) => {
       t.loadingTask.destroy(); known.add(pw); break;
     }
     // The other locked files get a try with the same password, because people often use one for all.
-    for (const x of docs) if (x.st === "locked") state(x, "wait"); pump(); look();
+    for (const x of docs) if (x.st === "locked") state(x, "wait"); const n = grown(); pump().then(n); look(); if (!document.activeElement || document.activeElement === document.body) why.focus({ preventScroll: true });
   }
   const reason = (e) => (e?.name === "UserError" || e instanceof UserError ? e.message : /NotReadable|NotFound/.test(e?.name) ? "It could not be read. If it was moved or changed, add it again." : /InvalidPDF|MissingPDF|FormatError/.test(e?.name) ? "It is damaged or is not a PDF." : errorText(e));
 
@@ -271,8 +271,10 @@ const mount = (root) => {
   }
 
   /* ---------- Pages that are pictures ---------- */
+  /** Call it before more is read, and what it gives back afterwards: it says how many pages came to it. */
+  const grown = () => { const all = () => docs.reduce((n, d) => n + new Set(d.hits.map((h) => h.n)).size, 0), was = all(), id = seq; return () => { if (re && id === seq && docs.length && G) live.textContent = `${headline()} ${G.tell(all() - was)}`; }; };
   const lang = langSelect({ "aria-label": "Language of the pictures", onchange: () => { lang.used = true; keepLang(lang.value); } });
-  const readB = button("Read them", () => { const again = !docs.some((d) => d.scans.length); for (const d of docs) d.todo = (again ? d.read.map((x) => x.i) : [...d.scans]); pump(); look(); results.focus(); }, ".ghost.small");
+  const readB = button("Read them", () => { const again = !docs.some((d) => d.scans.length); for (const d of docs) d.todo = (again ? d.read.map((x) => x.i) : [...d.scans]); const n = grown(); pump().then(n); look(); why.focus({ preventScroll: true }); }, ".ghost.small");
   async function readPictures(d, h) {
     let j; const langs = lang.value;
     try {
@@ -291,7 +293,7 @@ const mount = (root) => {
   readPictures.done = 0;
 
   /* ---------- Searching ---------- */
-  const box = el("input", { type: "search", id: "sm-q", autocomplete: "off", spellcheck: false, enterkeyhint: "search", maxlength: "200", oninput: () => { clearTimeout(wait); wait = setTimeout(search, 140); }, onkeydown: (e) => { if (e.key !== "Enter") return; e.preventDefault(); clearTimeout(wait); search(); if (docs.length && re) results.focus(), results.scrollIntoView({ block: "start", behavior: still.matches ? "auto" : "smooth" }); } });
+  const box = el("input", { type: "search", id: "sm-q", autocomplete: "off", spellcheck: false, enterkeyhint: "search", maxlength: "200", placeholder: "Find a word or number", oninput: () => { clearTimeout(wait); wait = setTimeout(search, 140); }, onkeydown: (e) => { if (e.key !== "Enter") return; e.preventDefault(); clearTimeout(wait); search(); if (docs.length && re) results.focus(), results.scrollIntoView({ block: "start", behavior: still.matches ? "auto" : "smooth" }); } });
   const whole = el("input", { type: "checkbox", id: "sm-w", onchange: () => search(true) });
   /* More words: a second spelling, a file number. Any of them, or all on one page. */
   const extras = [], more1 = el("div.gth-ws"), tooShort = el("p.small", { hidden: true }), asked = () => [...new Set([box, ...extras].map((i) => i.value.trim().normalize("NFC")).filter(Boolean))], MOST = 5;
@@ -304,14 +306,14 @@ const mount = (root) => {
   /** Matches of one file for the words asked for now. A file is never matched against older words. */
   function match(d) {
     if (d.seq === seq) return; d.seq = seq; d.hits = []; if (!re || d.st !== "done") return;
-    const like = []; d.by = re.map(() => new Set());
+    const like = []; d.by = re.map(() => new Set()); let sure, soft; const put = () => { (sure.length ? d.hits : like).push(...sure, ...soft); };
     d.pages.forEach((p, n) => {
-      const got = re.map((q) => seek(p.fs, q)); if (every && got.some((l) => !l.length)) return; got.forEach((l, w) => l.length && d.by[w].add(n));
-      if (got.length === 1) { for (const h of got[0]) (h.like ? like : d.hits).push({ n, w: 0, ...h }); return; }
+      sure = []; soft = []; const got = re.map((q) => seek(p.fs, q)); if (every && got.some((l) => !l.length)) return; got.forEach((l, w) => l.length && d.by[w].add(n));
+      if (got.length === 1) { for (const h of got[0]) (h.like ? soft : sure).push({ n, w: 0, ...h }); return put(); }
       // Several words may stand at one place, such as two spellings of a name: it is listed once, and as exact if it is so for one of them.
-      const l = []; for (const soft of [false, true]) got.forEach((hs, w) => { for (const h of hs) if (!!h.like === soft && !l.some((x) => meet(x, h))) l.push({ n, w, ...h }); });
-      l.sort((x, y) => (parts(x)[0]?.[0] ?? 0) - (parts(y)[0]?.[0] ?? 0)); for (const h of l) (h.like ? like : d.hits).push(h);
-    }); d.hits.push(...like); // what is only similar comes last
+      const l = []; for (const kind of [false, true]) got.forEach((hs, w) => { for (const h of hs) if (!!h.like === kind && !l.some((x) => meet(x, h))) l.push({ n, w, ...h }); });
+      l.sort((x, y) => (parts(x)[0]?.[0] ?? 0) - (parts(y)[0]?.[0] ?? 0)); for (const h of l) (h.like ? soft : sure).push(h); put();
+    }); d.hits.push(...like); // pages where all is only similar come last, so a page stands in the list once
   }
   async function search(force) {
     const ws = asked(), q = ws.join(" "), id = JSON.stringify([ws, how.value]); if (force !== true && id === asks) return; asks = id;
@@ -339,13 +341,18 @@ const mount = (root) => {
     const say = (x) => x.replace(/[\u0000-\u0008]/g, "").replace(/ *\t\s*/g, "\u2003").replace(/[ \n]+/g, " ");
     return [(i > 0 ? "… " : "") + say(S.slice(i, a)).replace(/^\s/, ""), el("mark", {}, say(S.slice(a, b))), say(S.slice(b, j)).replace(/\s$/, "") + (j < S.length ? " …" : "")];
   }
+  /** The matches in a list, page by page, each with its place in the file's list and how many its page has. */
+  function byPage(d, hits) {
+    const r = [], n = new Map(); for (const h of d.hits) n.set(h.n, (n.get(h.n) || 0) + 1);
+    hits.forEach((h, at) => { if (r.at(-1)?.[0].n !== h.n) r.push([]); r.at(-1).push({ ...h, at, all: n.get(h.n) }); }); return r;
+  }
   function place(d) {
     const ds = docs.filter((x) => x.hits.length), rank = ds.indexOf(d); if (d.gone || rank < 0 || rank >= limit) { if (rank < 0) { d.node?.remove(); d.node = null; } return; }
     const had = d.node?.contains(document.activeElement) ? [...d.node.querySelectorAll("button,input")].indexOf(document.activeElement) : -1;
     if (!d.node) { d.node = el("section.sm-file", { "aria-label": d.name }); const nx = ds.slice(rank + 1).find((x) => x.node?.isConnected); list.insertBefore(d.node, nx?.node || null); }
     const on = new Set(d.hits.map((h) => h.n)).size, like = alike(d), left = d.hits.length - d.shown, next = Math.min(left, 50);
     d.node.replaceChildren(el("h3", { dir: "auto" }, d.name), el("p.small", {}, `${d.path ? d.path + " · " : ""}${counted(d.hits.length - like, like)}${like ? "," : ""} on ${plural(on, "page")}`), G?.all(d) || "",
-      el("ol", {}, d.hits.slice(0, d.shown).map((h, i) => el(G ? "li.gth-li" : "li", {}, G?.one(d, h.n), el("button.sm-row", { type: "button", "aria-current": cur?.d === d && cur.i === i ? "true" : "false", onclick: () => view(d, i, true) }, el("b", {}, `Page ${h.n + 1}`, d.pages[h.n].its && el("small", {}, "from a picture"), h.like && el("small", {}, "a little different")), el("span", { dir: "auto" }, snippet(d.pages[h.n], h)))))),
+      el("ol", {}, byPage(d, d.hits.slice(0, d.shown)).map((l) => el(G ? "li.gth-li" : "li", {}, G?.one(d, l[0].n), el("div", {}, l.map((h, x) => el("button.sm-row", { type: "button", "aria-current": cur?.d === d && cur.i === h.at ? "true" : "false", onclick: () => view(d, h.at, true) }, el("b", {}, el(x ? "span.vh" : "span", {}, `Page ${h.n + 1}`), !x && h.all > 1 && el("small", {}, matches(h.all)), !x && d.pages[h.n].its && el("small", {}, "from a picture"), h.like && el("small", {}, "a little different")), el("span", { dir: "auto" }, snippet(d.pages[h.n], h)))))))),
       left > 0 ? button(next < left ? `Show ${next} more of ${left.toLocaleString("en-IN")}` : `Show ${next} more`, () => { const from = d.shown; d.shown += next; place(d); d.node.querySelectorAll(".sm-row")[from]?.focus(); }, ".ghost.small") : "");
     if (had >= 0) d.node.querySelectorAll("button,input")[had]?.focus();
     if (running && !cur) preview();
@@ -377,9 +384,9 @@ const mount = (root) => {
     const key = JSON.stringify([lock.map((d) => d.id), fail.map((d) => d.id), all.length, part.length, np, no, odd.length, read.length, none, bad.map((d) => d.id), ocr, running ? 0 : waiting]); if (key === gapKey) return; gapKey = key;
     const k = [];
     if (some.length || read.length) {
-      const t = [all.length && `${plural(all.length, "file")} ${all.length === 1 ? "is a picture, so it was" : "are pictures, so they were"} not searched.`, np && `${plural(np, "page")} in ${plural(part.length, all.length ? "other file" : "file")} ${np === 1 ? "is a picture and was" : "are pictures and were"} not searched.`, no && `${odd.length === 1 && no === odd[0].pages.length ? "The words in one file are" : `The words on ${plural(no, "page")} in ${plural(odd.length, "file")} are`} stored in a way that cannot be searched. They can be read from the picture of the page.`, read.length && `${plural(read.length, "picture page")} ${wasWere(read.length)} read with OCR, which makes mistakes, so check names and numbers.${none ? ` No words were found on ${none} of them.` : ""}`].filter(Boolean);
+      const t = [all.length && `${all.length === 1 ? `“${all[0].name}”` : plural(all.length, "file")} ${all.length === 1 ? "is a picture, so it was" : "are pictures, so they were"} not searched.`, np && `${plural(np, "page")} in ${part.length === 1 ? `“${part[0].name}”` : plural(part.length, all.length ? "other file" : "file")} ${np === 1 ? "is a picture and was" : "are pictures and were"} not searched.`, no && `${odd.length === 1 && no === odd[0].pages.length ? "The words in one file are" : `The words on ${plural(no, "page")} in ${plural(odd.length, "file")} are`} stored in a way that cannot be searched. They can be read from the picture of the page.`, read.length && `${plural(read.length, "picture page")} ${wasWere(read.length)} read with OCR, which makes mistakes, so check names and numbers.${none ? ` No words were found on ${none} of them.` : ""}`].filter(Boolean);
       if (!lang.used && odd.some((d) => d.lang === "Hindi" || [...d.odd.values()].includes("old"))) { const o = [...lang.options].find((x) => /\bhin\b/.test(x.value)); if (o && !/\bhin\b/.test(lang.value)) lang.value = o.value; }
-      readB.textContent = some.length ? (all.length + np + no === 1 ? "Read it" : "Read them") : read.length === 1 ? "Read it again" : "Read them again";
+      readB.textContent = some.length ? (no ? (np + all.length + no === 1 ? "Read it" : "Read them") : np + all.reduce((n, d) => n + d.pages.length, 0) === 1 ? "Read the scan" : "Read the scans") : read.length === 1 ? "Read it again" : "Read them again";
       k.push(el("div", {}, el("p", {}, t.join(" ")), !ocr && el("div.sm-ocr", {}, lang, readB), !ocr && some.length > 0 && el("p.small", {}, "This happens on your device and takes some seconds a page.")));
     }
     const rows = (ds, max, fn) => { const u = el("ul", {}, ds.map(fn)); return ds.length > max ? el("details", {}, el("summary", {}, "Show them"), u) : u; };
@@ -459,16 +466,16 @@ const mount = (root) => {
       }
     } finally { j.loadingTask.destroy(); } return res;
   }
-  const spot1 = el("div"), spot2 = el("div"), spot3 = el("div", { style: { display: "contents" } });
+  const spot0 = el("div"), spot1 = el("div"), spot2 = el("div"), spot3 = el("div", { style: { display: "contents" } });
   import("./gather.js").then((m) => {
-    G = m.gather({ docs: () => docs, words: () => used, every: () => every, busy: () => running, missed, guessed: () => docs.filter((d) => d.read.some((r) => r.got === "words")).map((d) => ({ name: full1(d), pages: plus1(d.read.filter((r) => r.got === "words").map((r) => r.i)) })), searched: () => docs.reduce((n, d) => n + d.pages.length, 0), name: full1, key: (d) => d.pw, spots: corners, first: () => readB.click() });
-    spot1.replaceWith(G.opts); spot2.replaceWith(G.box); spot3.replaceWith(G.bar); docs.forEach((d) => d.hits.length && place(d)); look();
+    G = m.gather({ docs: () => docs, words: () => used, every: () => every, busy: () => running, missed, guessed: () => docs.filter((d) => d.read.some((r) => r.got === "words")).map((d) => ({ name: full1(d), pages: plus1(d.read.filter((r) => r.got === "words").map((r) => r.i)) })), searched: () => docs.reduce((n, d) => n + d.pages.length, 0), name: full1, key: (d) => d.pw, spots: corners, gaps: () => { gaps.open = true; gaps.scrollIntoView({ block: "start", behavior: still.matches ? "auto" : "smooth" }); why.focus({ preventScroll: true }); } });
+    spot0.replaceWith(G.top); spot1.replaceWith(G.opts); spot2.replaceWith(G.box); spot3.replaceWith(G.bar); docs.forEach((d) => d.hits.length && place(d)); look();
   }).catch((e) => console.warn(e)); // the search works without it
 
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (cur && !pane.hidden && on && !on.key.includes(`,${vscr.clientWidth},`)) view(cur.d, cur.i); }, 200); });
 
   /* ---------- The page ---------- */
-  const step2 = el("section.step", { hidden: true }, results, sum, el("div.fld.ck.sm-whole", {}, el("label", { for: "sm-w" }, "Whole words and numbers only", el("small", {}, "Off: 500 also finds 1,500, and tax also finds taxes.")), whole), more1, el("div.gth-how", {}, addB, howBox), tooShort, hint, gaps, spot1, two), first = el("p.sm-first", { role: "status" });
+  const step2 = el("section.step", { hidden: true }, results, sum, el("div.fld.ck.sm-whole", {}, el("label", { for: "sm-w" }, "Whole words and numbers only", el("small", {}, "Off: 500 also finds 1,500, and tax also finds taxes.")), whole), more1, el("div.gth-how", {}, addB, howBox), tooShort, hint, gaps, spot0, two, spot1), first = el("p.sm-first", { role: "status" });
   root.append(el("div.plate.work.sm", {}, el("section.step", {}, el("h2", {}, "1. Your PDFs"), dz.box, added, pile), step2, spot2,
     el("section.step.run", {}, el("div.sm-bar", {}, el("label", { for: "sm-q" }, "Find a word or number"), box, el("div.sm-now", {}, m.box, stopB, restB), first, live, spot3))), full);
   look();

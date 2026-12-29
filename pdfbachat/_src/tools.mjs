@@ -70,7 +70,7 @@ export const tools = [
   T("powerpoint-to-pdf", I, "ops-to", "slides", "PowerPoint to PDF", "One page for each slide.", "pptx ppt slides", ["Add PPTX files.", "Press Convert.", "Download and check the slides."], [["Does it keep animations and charts?", "No. Text, pictures, tables and backgrounds are kept. Charts, SmartArt and effects may be missing."]]),
   T("html-to-pdf", I, "ops-to", "code", "HTML to PDF", "From an HTML file or pasted code.", "webpage website html", ["Add an HTML file or paste code.", "Pick page size.", "Download."]),
   T("markdown-to-pdf", I, "ops-to", "md", "Markdown to PDF", "Write or paste Markdown, get a clean PDF.", "md readme", ["Add an MD file or type.", "Check the preview.", "Download."]),
-  T("create-pdf", I, "ops-to", "docpen", "Write a PDF", "A simple editor with letter and report templates.", "create new blank document write letter application", ["Start blank or from a template.", "Write, add pictures and tables.", "Save as PDF. Your draft stays in this browser."]),
+  T("create-pdf", I, "ops-to", "docpen", "Write a PDF", "A simple editor with templates, and letters to offices in English and Hindi.", "create new blank document write letter application complaint office authority municipal corporation street light not working no water supply garbage not collected road broken pothole wrong electricity bill bank passbook statement ask certificate request reminder", ["Start blank or from a template.", "Write, add pictures and tables.", "Save as PDF. Your draft stays in this browser."]),
   T("text-to-pdf", I, "ops-to", "txt", "Text to PDF", "Notes and code to PDF, with line numbers.", "txt code notes", ["Add a text file or paste text.", "Pick the font and size.", "Download."]),
   T("text-to-handwriting", I, "hand", "sign", "Text to handwriting", "Typed text on ruled paper, even in your own letters.", "handwritten notes assignment notebook", ["Type or paste your text.", "Pick paper, ink and hand, or draw your own letters.", "Download."]),
   T("handwriting-to-pdf", I, "hand", "scan", "Handwriting to PDF", "Read handwritten pages into typed text.", "ocr handwritten notes digital text", ["Add photos or a scanned PDF.", "Choose same layout, paragraphs or a clean scan.", "Check every line, then download."], [["Will it read joined writing?", "Often not. The reader is made for print, so neat and separate letters work best. The clean scan option keeps your own writing."]]),
@@ -154,7 +154,11 @@ export const aliases = [
 
 /** Search words people type in Hindi, in Roman and Devanagari letters. Added to kw when the site is built. */
 export const hindi = {
+<<<<<<< ours
   "medicine-chart": "dawai dawa dava davai goli tablet ka time chart samay subah dopahar shaam raat khane se pehle khane ke baad parcha parche mummy papa bujurg दवा दवाई गोली का चार्ट समय सारणी सुबह दोपहर शाम रात पर्चा खाने से पहले खाने के बाद बुजुर्ग",
+=======
+  "create-pdf": "shikayat shikayati patra chitthi arzi batti bijli pani paani nal kachra kooda safai sadak gaddha praman patra nagar nigam panchayat शिकायत पत्र अर्ज़ी आवेदन स्ट्रीट लाइट बत्ती बिजली बिल पानी नल कचरा कूड़ा सफाई सड़क गड्ढा बैंक पासबुक प्रमाण पत्र नगर निगम पंचायत",
+>>>>>>> theirs
   "open-zip": "zip kholna kholo zip file kaise khole zip me sign zip file me sign zip ke andar badlo badalna form bharo zip me photo jodo zip chhota karo wapas zip banao ज़िप जिप खोलना खोलो फाइल अंदर साइन बदलना भरना",
   "receipt-book": "raseed rasid rasid book raseed book paisa mila paise mile fees ki raseed kiraya raseed bhugtan paavti pavti chanda tuition fees shabdon mein रसीद रसीद बुक पावती भुगतान फीस किराया चंदा पैसे मिले शब्दों में",
   "household-papers": "ghar ke kagaz kagaj kagzat dastavej dastavez almari kahan rakha hai bima parivar aadhar adhar insurance khatam tareekh घर के काग़ज़ कागज दस्तावेज़ अलमारी कहाँ रखा है बीमा परिवार आधार पासपोर्ट तारीख yaad dilana reminder calendar naveenikaran renew kab khatam bima licence puc याद दिलाना रिमाइंडर कैलेंडर नवीनीकरण रिन्यू लाइसेंस पीयूसी",

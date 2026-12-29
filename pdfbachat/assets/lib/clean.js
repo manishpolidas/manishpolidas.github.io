@@ -42,6 +42,7 @@ const NAMES = {
   "pb-cv": [() => "resume", ["resume-builder"]], "pdfbachat-doc": [() => "document draft", ["create-pdf"]], "pb-hand": [(v) => (many(v) ? plural(many(v), "letter") + " in your handwriting" : "an empty list of handwritten letters"), ["text-to-handwriting", "pdf-to-handwriting"]],
   "pdfbachat.signature": [(v) => [v?.sign && "signature", Object.keys(v || {}).some((k) => k !== "sign") && "initials"].filter(Boolean).join(" and ") || "signature", ["sign-pdf", "edit-pdf"]],
   "pb-upi": [() => "UPI ID and name for a counter card", ["upi-card"]],
+  "pb-office-letters": [() => "letters to offices, with your name and address", ["create-pdf"]],
   "pb-sos": [() => "emergency card with health facts", ["emergency-card"]],
   "pb-bubble": [() => "answer sheet draft with its key", ["answer-sheet"]],
   "pb-paper": [() => "your last practice paper", ["practice-paper"]],
@@ -63,7 +64,7 @@ const named = (list, tab = [], more) => ({
   read() { const got = keysOf(list, more), here = tab.filter((k) => { try { return session()?.getItem(k) != null; } catch { return false; } }), n = more ? got.filter((k) => more.test(k)).length : 0; return [...saidOf([...new Set([...got, ...here])]), ...(n ? ["your place in " + plural(n, "file")] : [])]; },
   wipe() { for (const k of keysOf(list, more)) box().removeItem(k); for (const k of tab) try { session()?.removeItem(k); } catch {} },
 });
-const desk = named(["pb-desk", "pb-tabs"], ["pb-off", "pb-versions"]), drafts = named(["pb-cv", "pdfbachat-doc", "pb-hand", "pb-cert", "pb-letters", "pb-bubble", "pb-front", "pb-cover"]), sign = named(["pdfbachat.signature"]), sos = named(["pb-sos"]), prefs = named(["pb-upi", "pb-packs", "pb-paper", "pb-limits", "pb-slides", "pb-labels", "pb-recipes", "pb-gemini-key", "pb-fav", "pb-rec", "pb-task", "pb-last", "pb-ocr-lang", "pb-marks", "pb-theme"], ["pb-gemini-key"], PLACE);
+const desk = named(["pb-desk", "pb-tabs"], ["pb-off", "pb-versions"]), drafts = named(["pb-cv", "pdfbachat-doc", "pb-hand", "pb-cert", "pb-letters", "pb-bubble", "pb-front", "pb-cover", "pb-office-letters"]), sign = named(["pdfbachat.signature"]), sos = named(["pb-sos"]), prefs = named(["pb-upi", "pb-packs", "pb-paper", "pb-limits", "pb-slides", "pb-labels", "pb-recipes", "pb-gemini-key", "pb-fav", "pb-rec", "pb-task", "pb-last", "pb-ocr-lang", "pb-marks", "pb-theme"], ["pb-gemini-key"], PLACE);
 /** Bills and invoices: count is what has to be typed to remove them without a backup. */
 const book = (key, file, screen, what, fits) => ({
   key, file, screen, fits, keep: true, named: { list: [key], tab: [] },

@@ -10,7 +10,7 @@
   d.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   d.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.firstElementChild.focus(); } if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(d.activeElement.tagName) && !d.activeElement.isContentEditable && q) { e.preventDefault(); q.focus(); } });
   const q = $("#q"), all = () => (all.p ||= fetch(base + "tools.json").then((r) => r.json()));
-  const row = (t) => { const a = d.createElement("a"); a.href = base + t.id + "/"; const b = d.createElement("b"), s = d.createElement("span"); b.textContent = t.name; s.textContent = t.desc; a.append(b, s); return a; };
+  const row = (t) => { const a = d.createElement("a"); a.href = base + t.id + "/" + (t.id === "create-pdf" && q?.value ? "#find=" + encodeURIComponent(q.value.trim()) : ""); const b = d.createElement("b"), s = d.createElement("span"); b.textContent = t.name; s.textContent = t.desc; a.append(b, s); return a; };
   if (q) {
     const res = $("#hres"), say = $("#hsay"); let at = -1;
     const find = async () => {

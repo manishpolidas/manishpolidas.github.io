@@ -419,6 +419,15 @@ textarea.bded{position:absolute;border:0;border-radius:0;box-shadow:0 0 0 1.5px 
 .olds{display:flex;gap:12px;align-items:center;font-size:14px;padding:8px;border:1px solid var(--hair)}.oldp{background:#fff;padding:4px}.oldp svg,.oldp img{display:block;height:40px;max-width:150px}
 @media(max-width:640px){.ed-bar,.ed-more{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tb{flex:none}.ed-bar .sp{display:none}.ed-prop{min-height:92px;padding:6px 8px}.ed-prop .pr{flex-wrap:nowrap;overflow-x:auto;padding:3px 2px}.ed-prop .pr>*{flex:none}.ed-prop .sp{display:none}.ed-prop .ph{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.ed-nav{gap:5px}.ed-nav output{display:none}.ed-th{display:none}.ed-main{height:66vh;height:clamp(290px,calc(100dvh - 316px),66dvh)}.ed{margin-inline:-8px}}
 
+/* Emergency card. The two columns and messages are shared with certificates (.ct-) and the price list (.mn-). */
+.sos-call{margin:18px 0 0;padding:6px 14px 10px;border:1.5px solid var(--rule);border-radius:var(--br);min-width:0}.sos-call legend{padding:0 8px;margin-inline-start:-8px;font-size:18px;font-weight:800}.sos-call>.small{margin:4px 0}.sos-call .fld:last-child{border-bottom:0}
+.sos-work .fld input[type=text],.sos-work .fld input[type=tel]{min-height:48px;width:100%}.sos-work .fld textarea{width:100%}.sos-work input[type=tel]{font-size:20px;font-weight:700}.sos-msg{grid-column:1/-1;margin:2px 0 0;font-size:15px;font-weight:600;border-inline-start:4px solid var(--acc);padding-inline-start:10px}
+.sos-bg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.sos-bg .btn{min-height:58px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.15}.sos-bg .btn:first-child,.sos-bg .btn:last-child{grid-column:1/-1;min-height:48px}.sos-bg b{font-size:21px}.sos-bg small{font-size:14px;font-weight:400}
+.sos-paper figure{margin:0;max-width:100%}.sos-paper figure+figure{margin-top:14px}.sos-paper canvas{border-radius:4px}.sos-paper figcaption{margin-top:6px;font-size:14px;color:var(--muted);text-align:center}.sos-fit .acts{margin-top:6px}.sos-fit p{margin:4px 0 0}.sos-side .sos-turn{display:none;margin-top:10px}
+.sos-pics{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0}.sos-pics canvas{max-width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 0 0 1px var(--rule)}.sos-read h3{margin:16px 0 4px;font-size:20px}.sos-looks{margin:10px 0;padding-inline-start:20px;overflow-wrap:anywhere}
+@media(max-width:899px){.sos-side .sos-turn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sos-paper figure.off,.sos-paper figcaption{display:none}.sos-paper figure+figure{margin-top:0}}
+@media(min-width:900px){.sos-work .ct-side{grid-row:1/2}.sos-work .ct-a{grid-row:1/2}}
+
 /* Search many PDFs: the list of matches, the page beside it, and the search box in the action bar */
 .sm .drop>.btn+.btn{margin-inline-start:10px}.sm .drop:not(.small)>.btn.ghost{font-size:18px}.sm .sm-ask{font-size:14px}.busy .sm .drop p.sm-ask{display:none}
 .sm details{border:0;padding:0}.sm-pile{margin-top:12px}.sm summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0;font-weight:600}.sm-files{max-height:330px;overflow:auto;margin:0}.sm-files i.bad{color:var(--red)}.files .sm-act{flex:none}
@@ -879,6 +888,12 @@ input.rad{appearance:none;-webkit-appearance:none;border:1px solid var(--rule);b
 /* Phone: the empty paper and the gaps give back the height this row takes. */
 @media(max-width:760px){.task{margin-top:28px}.task summary,.task a{scroll-margin-bottom:76px}.task>div{grid-template-columns:minmax(0,1fr);padding-inline:8px}.desk{padding-bottom:44px}body:not(.has) .paper{min-height:234px}.home #find{padding-top:26px}.tray{padding-bottom:26px}}
 @media(max-width:760px){body.has .task{margin-top:52px}}
+
+/* UPI counter card. The two columns and the paper tray are shared with certificates (.ct-). */
+.uc-f>.bad{grid-column:1/-1;margin:2px 0 0;overflow-wrap:anywhere}.uc-f input[aria-invalid=true]{border-color:var(--red)}.uc-lab{margin:16px 0 0;font-size:16px;font-weight:600}.uc-work .tools{padding:8px 0 0}.uc-work .tools .btn{min-height:44px}.uc-keep{margin-top:12px}
+.uc-work .note p{margin:0 0 6px;overflow-wrap:anywhere}.uc-work .note .btn{height:auto;padding-block:8px;white-space:normal;overflow-wrap:anywhere;text-align:start}
+.uc-res .note p{margin:0 0 6px}.uc-id{overflow-wrap:anywhere}.uc-ok{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+.uc-paper canvas{cursor:auto}.uc-print{position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0}
 
 /* Rotate PDF: pages that were turned for you, and the ones to check (upright.js) */
 .up-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:3px;font-weight:700;font-size:14px;line-height:1.2;background:#fff;color:#0D1B5E;box-shadow:0 0 0 1.5px #0D1B5E}.up-tag.turned{background:#FFD23F}.up-tag.ok{background:#7BE0B8}.up-tag svg{width:14px;height:14px;flex:none}

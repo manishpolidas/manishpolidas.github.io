@@ -41,6 +41,8 @@ const NAMES = {
   "pb-desk": [() => "small notes about the desk"], "pb-versions": [() => "a list of earlier versions"], "pb-tabs": [() => "small notes about the desk"], "pb-off": [() => "which desk papers were ticked"],
   "pb-cv": [() => "resume", ["resume-builder"]], "pdfbachat-doc": [() => "document draft", ["create-pdf"]], "pb-hand": [(v) => (many(v) ? plural(many(v), "letter") + " in your handwriting" : "an empty list of handwritten letters"), ["text-to-handwriting", "pdf-to-handwriting"]],
   "pdfbachat.signature": [(v) => [v?.sign && "signature", Object.keys(v || {}).some((k) => k !== "sign") && "initials"].filter(Boolean).join(" and ") || "signature", ["sign-pdf", "edit-pdf"]],
+  "pb-upi": [() => "UPI ID and name for a counter card", ["upi-card"]],
+  "pb-sos": [() => "emergency card with health facts", ["emergency-card"]],
   "pb-bubble": [() => "answer sheet draft with its key", ["answer-sheet"]],
   "pb-paper": [() => "your last practice paper", ["practice-paper"]],
   "pb-front": [(v) => "front page details" + (many(v?.subjects) ? " and " + plural(many(v.subjects), "subject") : ""), ["front-page"]],
@@ -61,7 +63,7 @@ const named = (list, tab = [], more) => ({
   read() { const got = keysOf(list, more), here = tab.filter((k) => { try { return session()?.getItem(k) != null; } catch { return false; } }), n = more ? got.filter((k) => more.test(k)).length : 0; return [...saidOf([...new Set([...got, ...here])]), ...(n ? ["your place in " + plural(n, "file")] : [])]; },
   wipe() { for (const k of keysOf(list, more)) box().removeItem(k); for (const k of tab) try { session()?.removeItem(k); } catch {} },
 });
-const desk = named(["pb-desk", "pb-tabs"], ["pb-off", "pb-versions"]), drafts = named(["pb-cv", "pdfbachat-doc", "pb-hand", "pb-cert", "pb-letters", "pb-bubble", "pb-front", "pb-cover"]), sign = named(["pdfbachat.signature"]), prefs = named(["pb-packs", "pb-paper", "pb-limits", "pb-slides", "pb-labels", "pb-recipes", "pb-gemini-key", "pb-fav", "pb-rec", "pb-task", "pb-last", "pb-ocr-lang", "pb-marks", "pb-theme"], ["pb-gemini-key"], PLACE);
+const desk = named(["pb-desk", "pb-tabs"], ["pb-off", "pb-versions"]), drafts = named(["pb-cv", "pdfbachat-doc", "pb-hand", "pb-cert", "pb-letters", "pb-bubble", "pb-front", "pb-cover"]), sign = named(["pdfbachat.signature"]), sos = named(["pb-sos"]), prefs = named(["pb-upi", "pb-packs", "pb-paper", "pb-limits", "pb-slides", "pb-labels", "pb-recipes", "pb-gemini-key", "pb-fav", "pb-rec", "pb-task", "pb-last", "pb-ocr-lang", "pb-marks", "pb-theme"], ["pb-gemini-key"], PLACE);
 /** Bills and invoices: count is what has to be typed to remove them without a backup. */
 const book = (key, file, screen, what, fits) => ({
   key, file, screen, fits, keep: true, named: { list: [key], tab: [] },
@@ -92,6 +94,7 @@ const GROUPS = [
     const v = await rows(["pdfbachat-claim", "kv"]), c = parse(v.find(([k]) => k === "claim")?.[1]), f = v.filter(([k]) => String(k).startsWith("file:")); return v.length ? [`${plural(c?.bills?.length || 0, "bill")} with ${plural(f.length, "file")} (${size(f.reduce((a, [, x]) => a + (x?.size || 0), 0))})`] : [];
   }, wipe: () => dropDb(["pdfbachat-claim", "kv"]) },
   { id: "sign", name: "Signature", on: true, named: sign, read: async () => sign.read(), wipe: async () => sign.wipe() },
+  { id: "sos", name: "Emergency card", on: true, named: sos, read: async () => sos.read(), wipe: async () => sos.wipe() },
   { id: "prefs", name: "Saved lists, settings and keys", on: true, named: prefs, read: async () => prefs.read(), wipe: async () => prefs.wipe() },
   { id: "bills", name: "Shop bills", pages: ["pos-billing"], ...book("pb-pos", "shop-backup.json", "Shop billing", (v) => [[v.bills.length, "bill"], [v.items.length, "item"]], (v) => row(v) && list(v.items, v.bills) && [...v.items, ...v.bills].every(row)) },
   { id: "invoices", name: "Invoices, challans and orders", pages: ["gst-invoice"], ...book("pb-inv", "invoice-backup.json", "this page", (v) => [[v.reg.length, "invoice"], [v.chal?.length || 0, "delivery challan"], [v.ord?.length || 0, "purchase order"], [v.rem?.length || 0, "reminder note"], [v.buyers.length, "saved customer"]], (v) => row(v) && row(v.seller) && list(v.reg, v.buyers, v.chal || [], v.ord || []) && [...v.buyers, ...(v.chal || []), ...(v.ord || [])].every(row) && v.reg.every((r) => row(r) && typeof r.no === "string" && Array.isArray(r.rates))) },

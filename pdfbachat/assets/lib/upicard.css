@@ -1,0 +1,5 @@
+/* UPI counter card. The two columns and the paper tray are shared with certificates (.ct-). */
+.uc-f>.bad{grid-column:1/-1;margin:2px 0 0;overflow-wrap:anywhere}.uc-f input[aria-invalid=true]{border-color:var(--red)}.uc-lab{margin:16px 0 0;font-size:16px;font-weight:600}.uc-work .tools{padding:8px 0 0}.uc-work .tools .btn{min-height:44px}.uc-keep{margin-top:12px}
+.uc-work .note p{margin:0 0 6px;overflow-wrap:anywhere}.uc-work .note .btn{height:auto;padding-block:8px;white-space:normal;overflow-wrap:anywhere;text-align:start}
+.uc-res .note p{margin:0 0 6px}.uc-id{overflow-wrap:anywhere}.uc-ok{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+.uc-paper canvas{cursor:auto}.uc-print{position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0}

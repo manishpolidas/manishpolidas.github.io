@@ -320,7 +320,8 @@ function deck(res, f, cards) {
   const mode = choice("Mode", [["look", "Flip through"], ["quiz", "Quiz"], ["learn", "Learn for a date"]], "look", (v) => { back = false; quiz = v === "quiz" ? start() : null; const on = v === "learn"; face.hidden = under.hidden = on; if (on) kept.open(); else kept.shut(); draw(); });
   const under = el("div.tools", {}, nav, pos), kept = keeper({ f, cards, missed: () => hard, changed: () => { i = Math.min(i, Math.max(0, cards.length - 1)); if (quiz) { quiz = null; mode.set("look"); } draw(); rows(); }, back: () => mode.value === "learn" && mode.set("look") });
   const start = () => ({ q: [...cards].sort(() => Math.random() - 0.5), n: cards.length, first: 0, missed: new Set() });
-  const grade = (ok) => { const c = quiz.q.shift(); if (ok) { if (!quiz.missed.has(c)) quiz.first++; } else { quiz.missed.add(c); hard.add(c); quiz.q.splice(Math.min(3, quiz.q.length), 0, c); } back = false; draw(); };
+  let shown = 0; // the second of two quick taps on "Show answer" is no answer
+  const grade = (ok, e) => { if (e?.detail && performance.now() - shown < 400) return; const c = quiz.q.shift(); if (ok) { if (!quiz.missed.has(c)) quiz.first++; } else { quiz.missed.add(c); hard.add(c); quiz.q.splice(Math.min(3, quiz.q.length), 0, c); } back = false; draw(); };
   function draw() {
     if (!cards.length) return res.replaceChildren(el("p", {}, "All cards are deleted."));
     const c = cur();
@@ -328,7 +329,7 @@ function deck(res, f, cards) {
     face.disabled = false; face.classList.toggle("back", back);
     face.replaceChildren(el("small", {}, back ? "Answer" : "Question"), el("b", { dir: "auto" }, back ? c.a : c.q), el("small", {}, back ? (c.n ? `Page ${c.n}` : "") : "Press to see the answer"));
     pos.textContent = quiz ? `${plural(quiz.q.length, "card")} left` : `Card ${i + 1} of ${cards.length}`;
-    nav.replaceChildren(...(quiz ? (back ? [button("I knew it", () => grade(true), ".small"), button("Not yet", () => grade(false))] : [button("Show answer", () => { back = true; draw(); }, ".small")]) : [button("Previous", () => go(-1)), button("Next", () => go(1)), button("Shuffle", () => { cards.sort(() => Math.random() - 0.5); i = 0; back = false; draw(); rows(); })]), ...(c.n ? [button("Show page", () => showPage(f, c.n))] : []));
+    nav.replaceChildren(...(quiz ? (back ? [button("I knew it", (e) => grade(true, e), ".small"), button("Not yet", (e) => grade(false, e))] : [button("Show answer", () => { back = true; shown = performance.now(); draw(); }, ".small")]) : [button("Previous", () => go(-1)), button("Next", () => go(1)), button("Shuffle", () => { cards.sort(() => Math.random() - 0.5); i = 0; back = false; draw(); rows(); })]), ...(c.n ? [button("Show page", () => showPage(f, c.n))] : []));
   }
   function rows() {
     list.replaceChildren(...cards.map((c, k) => { const q = el("textarea", { rows: "2", "aria-label": `Question ${k + 1}`, oninput: () => { c.q = q.value; draw(); kept.edited(); } }), a = el("textarea", { rows: "2", "aria-label": `Answer ${k + 1}`, oninput: () => { c.a = a.value; draw(); kept.edited(); } }); q.value = c.q; a.value = c.a; return el("li", {}, q, a, el("button.ib", { type: "button", "aria-label": `Delete card ${k + 1}`, onclick: () => { cards.splice(k, 1); i = Math.min(i, Math.max(0, cards.length - 1)); if (quiz) { mode.set("look", true); quiz = null; } draw(); rows(); kept.edited(); } }, "×")); }));

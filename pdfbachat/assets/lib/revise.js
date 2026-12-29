@@ -92,19 +92,27 @@ async function nameOf(title, go, def, id) {
 }
 /** There is one view. It stands above the tool or in the deck, wherever it was opened last. */
 const view = (() => {
-  const box = el("div.rv", { hidden: true }); let id = null, run = null, open = false, edit = false, ask = false, more = false, note = "", shut = null; // run: {day, q, n} the cards of this sitting
+  const box = el("div.rv", { hidden: true }); let id = null, run = null, open = false, edit = false, ask = false, more = false, note = "", shut = null, prev = null, at = 0; // prev: the last answer, to take it back. at: when the last tap changed the card. run: {day, q, n} the cards of this sitting
   const b = (t, fn, cls = ".ghost.small", at) => button(t, fn, cls, at), wrong = (t) => { note = t === "gone" ? "This set is no longer here. It was removed in another tab." : t; return !!t; };
-  const home = () => { run = null; edit = false; draw(true); }, focus = (n) => n?.focus({ preventScroll: true });
+  const home = () => { run = prev = null; edit = false; draw(true); }, focus = (n) => n?.focus({ preventScroll: true });
   const remove = () => { let was; if (wrong(change((l) => { const i = l.findIndex((x) => x.id === id); if (i < 0) return false; was = l.splice(i, 1)[0]; gone.push(was); }))) return draw(); close(); $(".rv-gone button:last-of-type")?.focus(); };
-  function close() { const f = shut; id = null; run = null; box.hidden = true; shut = null; f?.(); tellAll(); }
+  function close() { const f = shut; id = null; run = prev = null; box.hidden = true; shut = null; f?.(); tellAll(); }
   function begin(all) {
     note = ""; const t = dayNo(), s = get(id); if (!s) return draw(true); if (wrong(inSet(id, () => {}, s.cards.length * 60))) return draw(true); // is there room for the answers? Better said before than after
-    const q = today(s, t, all).ids; if (!q.length) return draw(true); run = { day: t, q, n: q.length }; open = edit = false; draw(true); box.scrollIntoView({ block: "start" });
+    const q = today(s, t, all).ids; if (!q.length) return draw(true); run = { day: t, q, n: q.length }; prev = null; open = edit = false; draw(true); box.scrollIntoView({ block: "start" });
   }
+  const PLACE = ["b", "f", "l", "d", "w", "m", "o"]; // where a card stands in the plan
+  /** The second of two quick taps would answer a card nobody has read, so a tap counts only when the new buttons have stood for a moment. Keys (detail 0) count at once. */
+  const calm = (fn) => (e) => { if (e?.detail) { const t = performance.now(); if (t - at < 400) return; at = t; } fn(); };
   function grade(g) {
-    const cid = run.q[0]; if (wrong(inSet(id, (s) => { const c = s.cards.find((x) => x.id === cid); if (c) answer(s, c, g, run.day); }))) return draw(true);
-    note = ""; run.q.shift(); if (!g) run.q.splice(Math.min(4, run.q.length), 0, cid); open = false; draw(true);
+    const cid = run.q[0], was = { id: cid, run: { ...run, q: [...run.q] } }; if (wrong(inSet(id, (s) => { const c = s.cards.find((x) => x.id === cid); if (c) { was.c = Object.fromEntries(PLACE.map((k) => [k, c[k]])); answer(s, c, g, run.day); } }))) return draw(true);
+    note = ""; prev = was.c ? was : null; run.q.shift(); if (!g) run.q.splice(Math.min(4, run.q.length), 0, cid); open = false; draw(true);
   }
+  function takeBack() {
+    const p = prev; prev = null; if (wrong(inSet(id, (s) => { const c = s.cards.find((x) => x.id === p.id); if (!c) return false; Object.assign(c, p.c); }))) return draw(true);
+    const there = new Set(get(id).cards.map((c) => c.id)); note = ""; run = { ...p.run, q: p.run.q.filter((x) => there.has(x)) }; open = edit = false; draw(true);
+  }
+  const lastCard = () => prev && b("Back to the last card", takeBack);
   function keys(e) {
     if (!run || edit || box.hidden || !box.isConnected || !box.getClientRects().length || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || $("dialog[open]") || e.target.closest?.("input,textarea,select,[contenteditable]")) return;
     if (!open && e.key === " " && !e.target.closest?.("button,a,summary")) { e.preventDefault(); show(); } else if (open && /^[123]$/.test(e.key)) { e.preventDefault(); grade(e.key - 1); }
@@ -113,10 +121,10 @@ const view = (() => {
   /* A card */
   function drawCard(s, c) {
     const [q, a] = s.rev ? [c.a, c.q] : [c.q, c.a], t = run.day, f = files.get(id), when = (g) => { const x = next(s, c, g, t); return !g ? "in a few minutes" : x.d == null ? "done till the exam" : inDays(x.d - t); };
-    const face = el("div.rv-face" + (open ? ".back" : ""), { tabindex: "0", role: "group", "aria-label": open ? "Question and answer" : "Question", onclick: () => { if (!open && !String(getSelection())) show(); } }, el("div", {}, el("small", {}, "Question"), el(open ? "p" : "b", { dir: "auto" }, q)), open && el("div", {}, el("small", {}, "Answer"), el("b", { dir: "auto" }, a)));
-    const three = [["Again", ".ghost"], ["Good", ""], ["Easy", ".ghost"]].map(([w, k], g) => b(el("span", {}, el("b", {}, w), el("small", {}, when(g))), () => grade(g), k, { "aria-keyshortcuts": String(g + 1) })), first = b("Show answer", show, "");
+    const face = el("div.rv-face" + (open ? ".back" : ""), { tabindex: "0", role: "group", "aria-label": open ? "Question and answer" : "Question", onclick: calm(() => { if (!open && !String(getSelection())) show(); }) }, el("div", {}, el("small", {}, "Question"), el(open ? "p" : "b", { dir: "auto" }, q)), open && el("div", {}, el("small", {}, "Answer"), el("b", { dir: "auto" }, a)));
+    const three = ["Again", "Good", "Easy"].map((w, g) => b(el("span", {}, el("b", {}, w), el("small", {}, when(g))), calm(() => grade(g)), ".ghost", { "aria-keyshortcuts": String(g + 1) })), first = b("Show answer", calm(show), "");
     box.replaceChildren(el("p.rv-top", {}, el("b", { dir: "auto" }, s.name), el("span", { role: "status" }, `${plural(run.q.length, "card")} left`)), ...said(), face, el("div.rv-3", {}, open ? three : first),
-      el("p.acts", {}, b("Change this card", () => { edit = true; draw(true); }), c.n && f ? b("Show page", () => showPage(f, c.n)) : null, b("Stop for now", home)), ...(c.n || s.file ? [el("p.small", { dir: "auto" }, [c.n && `Page ${say(c.n)}`, s.file].filter(Boolean).join(" in "))] : []), el("p.small.rv-keys", {}, "Keys: space shows the answer, then 1, 2 or 3."));
+      el("p.acts", {}, b("Change this card", () => { edit = true; draw(true); }), lastCard(), c.n && f ? b("Show page", () => showPage(f, c.n)) : null, b("Stop for now", home)), ...(c.n || s.file ? [el("p.small", { dir: "auto" }, [c.n && `Page ${say(c.n)}`, s.file].filter(Boolean).join(" in "))] : []), el("p.small.rv-keys", {}, "Keys: space shows the answer, then 1, 2 or 3."));
     return open ? face : first;
   }
   function drawEdit(s, c) {
@@ -159,7 +167,7 @@ const view = (() => {
     else {
       const d = today(s, t), seen = s.cards.filter((c) => c.l === t && !d.ids.includes(c.id)), ok = seen.filter((c) => c.m !== t).length; kids.push(...plan(s, t));
       if (d.ids.length) kids.push(...(d.waiting ? [el("p", {}, `${plural(d.total, "card")} are waiting. Do ${say(d.ids.length)} today? The rest is spread over the next days.`)] : d.end && d.total > d.ids.length ? [el("p", {}, "The last two days: every card comes once, the hard ones first.")] : []), el("p.acts", {}, b(d.waiting ? `Do ${say(d.ids.length)} today` : `${seen.length ? "Go on" : "Start"}: ${plural(d.ids.length, "card")}`, () => begin(), ""), d.waiting > 0 && b(`Do all ${say(d.total)}`, () => begin(true), ".ghost")));
-      else kids.push(el("p.rv-done", { role: "status" }, el("b", {}, "Done for today."), ` ${seen.length ? `${plural(seen.length, "card")}, ${say(ok)} known. ` : ""}${d.end && !d.total ? "Every card is done for the exam." : later(s, t)}`), ...(d.waiting ? [el("p.acts", {}, b(`Do ${say(d.waiting)} more that are waiting`, () => begin(true)))] : []));
+      else kids.push(el("p.rv-done", { role: "status" }, el("b", {}, "Done for today."), ` ${seen.length ? `${plural(seen.length, "card")}, ${say(ok)} known. ` : ""}${d.end && !d.total ? "Every card is done for the exam." : later(s, t)}`), ...(prev ? [el("p.acts", {}, lastCard())] : []), ...(d.waiting ? [el("p.acts", {}, b(`Do ${say(d.waiting)} more that are waiting`, () => begin(true)))] : []));
       const v = ahead(s, t, 8).slice(1); if (v.some(Boolean)) kids.push(el("ol.rv-week", { "aria-label": "Cards on the next seven days" }, v.map((n, i) => { const x = new Date((t + 1 + i) * 864e5); return el("li", {}, el("b", {}, say(n)), el("span", {}, `${x.getUTCDate()} ${MON[x.getUTCMonth()]}`)); })));
       if (aside) kids.push(el("p", {}, `${plural(aside, "card")} put aside. `, el("button.lnk", { type: "button", onclick: () => { wrong(inSet(id, (x) => { for (const c of x.cards) delete c.p; })); draw(true); } }, "Bring them in")));
     }
@@ -176,7 +184,7 @@ const view = (() => {
   // A change from elsewhere: a card on screen stays, unless it is gone. What is being typed stays too.
   ears.add(() => { if (!id || box.hidden) return; const s = get(id); if (!s || (run ? !s.cards.some((c) => c.id === run.q[0]) : !box.contains(document.activeElement))) draw(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (id && !run && !box.contains(document.activeElement)) draw(); tellAll(); } });
-  return { box, close, get id() { return box.isConnected ? id : null; }, show(to, host, { start, onclose } = {}) { if (id !== to || shut !== onclose) { const f = shut; shut = null; if (id && f && f !== onclose) f(); } if (id !== to) { run = null; ask = more = false; note = ""; } id = to; shut = onclose || null; host.append(box); box.hidden = false; tellAll(); if (start && !run) begin(); else draw(true); } };
+  return { box, close, get id() { return box.isConnected ? id : null; }, show(to, host, { start, onclose } = {}) { if (id !== to || shut !== onclose) { const f = shut; shut = null; if (id && f && f !== onclose) f(); } if (id !== to) { run = prev = null; ask = more = false; note = ""; } id = to; shut = onclose || null; host.append(box); box.hidden = false; tellAll(); if (start && !run) begin(); else draw(true); } };
 })();
 
 /* ---------- For the deck in ai.js ---------- */
@@ -192,7 +200,7 @@ export function keeper(d) {
   const pull = () => { if (!bar.isConnected) return ears.delete(pull); const s = id && get(id); if (s) { let n = 0; for (const c of d.cards) { const k = s.cards.find((x) => x.id === c.id); if (k && (k.q !== c.q || k.a !== c.a)) { c.q = k.q; c.a = k.a; n++; } } for (let i = d.cards.length; i--; ) if (!s.cards.some((x) => x.id === d.cards[i].id)) { d.cards.splice(i, 1); n++; } if (n) d.changed(); } draw(); };
   setTimeout(() => { ears.add(pull); tellAll(); }); draw();
   return { box, bar: el("div", {}, bar, msg),
-    open() { if (!id) { const n = store(stem(d.f.name).slice(0, 80)); if (!n) return d.back(); toast(`These cards are now kept in this browser as ${quo(n)}.`); } else if (d.missed().size) inSet(id, (s) => { for (const c of d.missed()) { const k = s.cards.find((x) => x.id === c.id); if (k && k.l == null) k.w = 1; } }); box.hidden = false; view.show(id, box, { onclose: d.back }); },
+    open() { if (!id) { const n = store(stem(d.f.name).slice(0, 80)); if (!n) return d.back(); } else if (d.missed().size) inSet(id, (s) => { for (const c of d.missed()) { const k = s.cards.find((x) => x.id === c.id); if (k && k.l == null) k.w = 1; } }); box.hidden = false; view.show(id, box, { onclose: d.back }); },
     shut() { box.hidden = true; if (box.contains(view.box)) view.close(); },
     edited() { if (!id) return; if (!d.cards.length) return this.shut(); const e = inSet(id, (s) => { const by = new Map(d.cards.map((c) => [c.id, c])); s.cards = s.cards.filter((c) => by.has(c.id)); for (const c of s.cards) { c.q = by.get(c.id).q; c.a = by.get(c.id).a; } }); if (e && e !== "gone") { msg.className = "bad"; msg.textContent = e; } } };
 }

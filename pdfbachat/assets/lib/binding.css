@@ -6,5 +6,5 @@
 .bnd p{margin:12px 0 0}.bnd h3{margin:24px 0 10px}.bnd-q:first-child h3{margin-top:0}.bnd div.note{margin-top:12px}.bnd div.note p{margin:0 0 10px}.bnd-see>div>.tools{margin-top:10px}.bnd p.bnd-lab{margin:14px 0 8px;font-weight:600}
 .bnd-num{margin-top:14px}.bnd-num .fld{border:0;padding:0 0 10px}.bnd-num input{font-size:20px;font-weight:700}.bnd .plus{margin-top:20px}.run p.bnd-pc{margin:8px 0 0;color:#fff;font-size:15px}
 @media(min-width:900px){.bnd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 32px;align-items:start}.bnd-see{order:2;position:sticky;top:12px}.bnd-set{order:1}}
-html[data-size="2"] .bnd-set .tools .btn{flex:1 1 100%}html[data-size="2"] .bnd-num .fld,html[data-size="2"] .bnd-cap{grid-template-columns:minmax(0,1fr)}html[data-size="2"] .bnd .bnd-turn{flex-wrap:wrap}
+html[data-size="2"] .bnd-set .tools .btn{flex:1 1 100%}html[data-size="2"] .bnd-num .tools .btn{flex:1 1 40%}html[data-size="2"] .bnd-num .fld,html[data-size="2"] .bnd-cap{grid-template-columns:minmax(0,1fr)}html[data-size="2"] .bnd .bnd-turn{flex-wrap:wrap}
 html[data-look=strong] .bnd .btn[aria-pressed=true]:before{content:"✓"}html[data-look=strong] .bnd .btn[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}html[data-look=strong] .bnd-book{border-width:2px;border-color:var(--ink)}

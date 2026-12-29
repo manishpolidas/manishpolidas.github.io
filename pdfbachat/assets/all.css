@@ -224,7 +224,7 @@ html[data-size] .ad-cols li{display:block}html[data-size] .ad-cols .acts{flex-wr
 .bnd p{margin:12px 0 0}.bnd h3{margin:24px 0 10px}.bnd-q:first-child h3{margin-top:0}.bnd div.note{margin-top:12px}.bnd div.note p{margin:0 0 10px}.bnd-see>div>.tools{margin-top:10px}.bnd p.bnd-lab{margin:14px 0 8px;font-weight:600}
 .bnd-num{margin-top:14px}.bnd-num .fld{border:0;padding:0 0 10px}.bnd-num input{font-size:20px;font-weight:700}.bnd .plus{margin-top:20px}.run p.bnd-pc{margin:8px 0 0;color:#fff;font-size:15px}
 @media(min-width:900px){.bnd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 32px;align-items:start}.bnd-see{order:2;position:sticky;top:12px}.bnd-set{order:1}}
-html[data-size="2"] .bnd-set .tools .btn{flex:1 1 100%}html[data-size="2"] .bnd-num .fld,html[data-size="2"] .bnd-cap{grid-template-columns:minmax(0,1fr)}html[data-size="2"] .bnd .bnd-turn{flex-wrap:wrap}
+html[data-size="2"] .bnd-set .tools .btn{flex:1 1 100%}html[data-size="2"] .bnd-num .tools .btn{flex:1 1 40%}html[data-size="2"] .bnd-num .fld,html[data-size="2"] .bnd-cap{grid-template-columns:minmax(0,1fr)}html[data-size="2"] .bnd .bnd-turn{flex-wrap:wrap}
 html[data-look=strong] .bnd .btn[aria-pressed=true]:before{content:"✓"}html[data-look=strong] .bnd .btn[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}html[data-look=strong] .bnd-book{border-width:2px;border-color:var(--ink)}
 
 /* Biodata. The two columns, the paper and the design buttons are shared with certificates (.ct-). */
@@ -1167,7 +1167,7 @@ html[data-size="2"] .rs-ad .btn{flex:1 1 100%}
 .rs-ex{margin-bottom:8px;font-size:16px;color:var(--ink)}.rs-ex .btn{display:flex;margin-top:8px}.rs-ex .btn,.rs-made .btn{min-height:44px}.rs-made p{margin:0;overflow-wrap:anywhere}.rs-made .note{margin:10px 0 0}.rs-made .acts{margin:8px 0 0}
 
 /* Spaced revision (revise.js): the sets above Flashcards from PDF, and one card at a time. */
-.rv-shelf{margin-bottom:22px;padding-bottom:20px}.rv-shelf h2{margin:0;padding:18px 0 9px;font-size:22px;border-bottom:2px solid var(--hair)}.rv-shelf .btn,.rv .btn,.rv .lnk,.rv-shelf .lnk,.rv-below .lnk{min-height:44px}
+.rv-shelf{margin-bottom:22px;padding-bottom:20px}.rv-shelf h2{margin:0;padding:18px 0 9px;font-size:22px;border-bottom:2px solid var(--hair)}.rv-shelf .btn,.rv .btn,.aicard~:is(.fld,.tools,.acts) .btn,.out:has(.aicard) .seg .btn,.out:has(.aicard) .btn.small,.rv .lnk,.rv-shelf .lnk,.rv-below .lnk{min-height:44px}
 .rv-sets{list-style:none;margin:0;padding:0}.rv-sets li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--hair)}.rv-sets li>div{flex:1 1 calc(180px*var(--z,1));min-width:0}.rv-sets b{display:block;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rv-sets div>span{font-size:15px;color:var(--muted)}.rv-sets em{font-style:normal;font-weight:700;color:var(--green)}.rv-do{display:flex;gap:8px;flex-wrap:wrap}
 .rv-gone{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;margin:10px 0 0;padding-inline-start:14px;border-inline-start:4px solid var(--acc);overflow-wrap:anywhere}.rv-gone .lnk{font-size:16px}.rv-below{margin:18px 0 0;color:var(--on);font-size:16px}.rv-below .lnk{font-size:16px}
 .rv{max-width:640px;margin:14px auto 0;scroll-margin-top:12px}.rv h3{margin:10px 0 4px;font-size:22px;overflow-wrap:anywhere}.rv h3:focus{outline:0}.rv p{overflow-wrap:anywhere}.rv>p:not(.acts,.small){margin:8px 0 0;font-size:17px}.rv .note p{margin:0}.rv .note .acts{margin:8px 0 4px}

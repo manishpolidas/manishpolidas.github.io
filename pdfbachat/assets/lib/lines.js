@@ -20,7 +20,7 @@ export function amount(s) {
 }
 const partsIn = (p) => { p = Math.abs(p); return Math.floor(p / 100).toLocaleString("en-IN") + "." + String(p % 100).padStart(2, "0"); };
 export const inr = (p) => (p < 0 ? "-" : "") + "₹" + partsIn(p);
-const inrIn = inr;
+const inrIn = inr, RUPEE = /₹|\brs\b|\binr\b|\brupees?\b|\bifsc\b|\bupi\b/i, LAKH = /(?<![\d.,])\d{1,2}(,\d\d)+,\d{3}(?!\d)/;
 const MON = "jan feb mar apr may jun jul aug sep oct nov dec".split(" "), M = "(jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)[a-z]*";
 const D1 = /^(\d{1,2})([-/.])(\d{1,2})\2(\d{4}|\d{2})$/, D2 = new RegExp(`^(\\d{1,2})(?:st|nd|rd|th)?[-/. ,']*${M}\\.?[-/. ,']*(\\d{4}|\\d{2})?$`, "i"), D3 = new RegExp(`^${M}\\.?[- ]*(\\d{1,2})(?:st|nd|rd|th)?(?:[-, ]+(\\d{4}))?$`, "i"), D4 = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/, D5 = /^(\d{1,2})[/-](\d{1,2})$/, D6 = /^(\d{1,2}) (\d{1,2}) (\d{4})$/;
 const CUTDATE = new RegExp(`^\\d{1,2}[-/. ](?:\\d{1,2}|${M})[-/.]$`, "i"), TIME = /^\(?\d{1,2}:\d{2}(?::\d{2})?\)?$|^[ap]\.?m\.?$/i;
@@ -277,7 +277,7 @@ function common(tx) { const n = new Map(); for (const t of tx) for (const w of n
 const lineN = (n) => plural(n, "line"), STEP = 60;
 const mount = (root) => {
   // Texts whose numbers are not written as 1,234.50 are rewritten before they are read, and shown again in their own way, without a sign for money.
-  let sty = null, alien = false; const parts = (p) => (alien ? show(Math.abs(p), sty) : partsIn(p)), inr = (p) => (alien ? (p < 0 ? "-" : "") + parts(p) : inrIn(p)), typedAmount = (s) => amount(alien ? plain(s.trim(), sty) : s.trim());
+  let sty = null, alien = false, bare = false; const parts = (p) => (bare ? show(Math.abs(p), sty) : partsIn(p)), inr = (p) => (bare ? (p < 0 ? "-" : "") + parts(p) : inrIn(p)), typedAmount = (s) => amount(alien ? plain(s.trim(), sty) : s.trim());
   let f = null, doc = null, seq = 0, pgs = [], data = null, tx = [], shown = [], limit = STEP, query = "", only = false, cur = null, wait;
   const wide = matchMedia("(min-width:900px)"), node = new Map();
 
@@ -307,7 +307,8 @@ const mount = (root) => {
   const keep = (no, r) => { const vis = r.items.reduce((n, i) => n + i.s.trim().length, 0), pic = r.draw.pics.reduce((n, p) => n + (p.x2 - p.x) * (p.y2 - p.y), 0); return { no, items: r.items, h: r.draw.h, w: r.w, ht: r.h, scanned: r.scanned, pic: !r.scanned && (r.needs || (vis < 120 && pic > r.w * r.h * 0.55)), turn: r.page.getViewport({ scale: 1 }).rotation }; };
   function work() {
     const old = new Map(tx.map((t) => [t.page + "|" + t.desc + "|" + t.was, t]));
-    const read = pgs.filter((p) => !p.pic), moved = []; sty = styleOf(read.flatMap((p) => p.items.map((i) => i.s))); alien = other(sty);
+    const read = pgs.filter((p) => !p.pic), moved = []; sty = styleOf(read.flatMap((p) => p.items.map((i) => i.s))); alien = other(sty); const all = pgs.flatMap((p) => p.items.map((i) => i.s)).join("\n"); bare = alien || !RUPEE.test(all); // the sign of the rupee stands only where the file is in rupees
+    if (bare && !alien) sty = { ...sty, lakh: sty.lakh || LAKH.test(all) };
     data = statement(alien ? read.map((p) => ({ ...p, items: p.items.map((i) => ({ ...i, s: plain(i.s, sty) })) })) : read); tx = data.tx; first = null; for (const t of tx) { const o = old.get(t.page + "|" + t.desc + "|" + t.was); t.on = !!o?.on; t.said = o?.said || null; t.sure = o?.sure || false; if (o) moved.push([o, t]); if (o?.typed) { t.typed = true; t.amt = o.amt; } t.hay = searchable([t.desc, t.raw, t.amt != null ? parts(t.amt) : ""].join(" \t")); }
     cur = null; unview(); node.clear(); draw(); if (!tx.length) { B.reset(); return; }
     B.carry(moved); B.put({ kind: "pdf", name: f.name, st: sty, make: entriesNow, pics: pgs.filter((p) => p.pic).map((p) => p.no), scanned: pgs.some((p) => p.scanned), typed: () => tx.filter((t) => t.typed).length, keep, clear: () => { for (const t of tx) if (t.typed) { t.typed = t.sure = false; t.amt = t.was; } } }); B.box.scrollIntoView({ block: "start" });
@@ -451,12 +452,12 @@ const mount = (root) => {
     try {
       const base = stem(f.name) + "-total", why = "Check each line. This is not tax advice.", about = [query && !only && `Last search: ${query}`, (from.value || to.value) && `Dates: ${from.value ? nice(from.value) : "start"} to ${to.value ? nice(to.value) : "end"}`].filter(Boolean).join(". "), foot = s.left.length ? `${lineN(s.left.length)} with a tick ${s.left.length === 1 ? "is" : "are"} not in the total, because ${s.left.length === 1 ? "it was" : "they were"} not clear.` : ""; let o;
       if (kind === "xlsx") {
-        const { xlsxOf } = await import("./office-out.js"), T = (t, x = {}) => ({ t: String(t), table: true, text: true, ...x }), N = (p, x = {}) => ({ t: parts(p), table: true, align: "right", ...(alien && { val: { v: p / 100, fmt: "#,##0.00" } }), ...x }), H = (...a) => a.map((t) => T(t, { bold: true })), row = (t) => [T(dateText(t)), T(t.desc), dirOf(t) === "in" ? N(t.amt) : null, dirOf(t) === "out" ? N(t.amt) : null, { t: String(t.page), table: true }, T(proof(t))];
+        const { xlsxOf } = await import("./office-out.js"), T = (t, x = {}) => ({ t: String(t), table: true, text: true, ...x }), N = (p, x = {}) => ({ t: parts(p), table: true, align: "right", ...(bare && { val: { v: p / 100, fmt: "#,##0.00" } }), ...x }), H = (...a) => a.map((t) => T(t, { bold: true })), row = (t) => [T(dateText(t)), T(t.desc), dirOf(t) === "in" ? N(t.amt) : null, dirOf(t) === "out" ? N(t.amt) : null, { t: String(t.page), table: true }, T(proof(t))];
         const rs = [H("Date", "Description", "Money in", "Money out", "Page", "Check"), ...s.l.map(row), [null, T(`Total of ${lineN(s.l.length)}`, { bold: true }), s.nIn ? N(s.in, { bold: true }) : null, s.nOut ? N(s.out, { bold: true }) : null], [], [null, T(`From ${f.name}`)], [null, T(why)]]; if (about) rs.push([null, T(about)]);
         if (s.left.length) rs.push([], [null, T("Ticked, but not in the total because they were not clear", { bold: true })], ...s.left.map((t) => [T(dateText(t)), T(t.desc), null, null, { t: String(t.page), table: true }, T(t.amt == null ? "Amount not clear" : `${parts(t.amt)}, ${dirOf(t) ? "money " + dirOf(t) + ", amount not confirmed" : "in or out not clear"}`)]));
         o = out(base + ".xlsx", await xlsxOf([{ name: "Lines", rows: rs }]));
       } else {
-        const { htmlToPdf, DOC_CSS } = await import("./html2pdf.js"), td = (t, r) => `<td${r ? ' class="r"' : ""}>${esc(t)}</td>`, both = s.nIn && s.nOut, rs = (p) => (alien ? "" : "Rs. ") + parts(p), big = both ? `Money in ${rs(s.in)}, money out ${rs(s.out)}` : `${rs(s.in + s.out)} money ${s.nIn ? "in" : "out"}`;
+        const { htmlToPdf, DOC_CSS } = await import("./html2pdf.js"), td = (t, r) => `<td${r ? ' class="r"' : ""}>${esc(t)}</td>`, both = s.nIn && s.nOut, rs = (p) => (bare ? "" : "Rs. ") + parts(p), big = both ? `Money in ${rs(s.in)}, money out ${rs(s.out)}` : `${rs(s.in + s.out)} money ${s.nIn ? "in" : "out"}`;
         const html = `<h1>Total of ${lineN(s.l.length)}</h1><p class="big">${esc(big)}</p><p>From ${esc(f.name)}${about ? `<br>${esc(about)}` : ""}</p><table><thead><tr><th class="d">Date</th><th>Description</th><th class="m r">Money in</th><th class="m r">Money out</th><th class="p">Page</th><th class="c">Check</th></tr></thead><tbody>${s.l.map((t) => `<tr>${td(dateText(t))}${td(t.desc)}${td(dirOf(t) === "in" ? parts(t.amt) : "", 1)}${td(dirOf(t) === "out" ? parts(t.amt) : "", 1)}${td(t.page)}${td(proof(t))}</tr>`).join("")}<tr class="t"><td></td><td>Total</td>${td(s.nIn ? parts(s.in) : "", 1)}${td(s.nOut ? parts(s.out) : "", 1)}<td></td><td></td></tr></tbody></table>${foot ? `<p>${foot}</p><ul>${s.left.map((t) => `<li>${esc(dateText(t))}, ${esc(t.desc)}, page ${t.page}</li>`).join("")}</ul>` : ""}<p>${why}</p>`;
         o = out(base + ".pdf", await htmlToPdf(html, { title: "Total of statement lines", margin: 40, footer: "{page} / {pages}", css: DOC_CSS + "body{font-size:9.5pt}h1{font-size:17pt;margin-top:0}.big{font-size:14pt;font-weight:bold}table{width:100%;table-layout:fixed}.d{width:78px}.m{width:82px}.p{width:38px}.c{width:96px}.r{text-align:right}.t td{font-weight:bold}" }));
       }

@@ -30,11 +30,19 @@ function mount(root, tool) {
   const hb = el("div.hb", { role: "group", "aria-label": "What to do with the pages" }), go = el("button.go", { type: "button", onclick: save }), goText = el("span");
   go.append(goText); go.insertAdjacentHTML("beforeend", `<svg class="art" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke-width="11" stroke-linecap="round" style="overflow:visible"><path d="${CLIP}" stroke="#B93A0C" transform="translate(3 3)"/><path d="${CLIP}" stroke="#FF6B35"/></svg>`);
   const tile = el("button.addp", { type: "button", onclick: () => dz.inp.click() }, svg(PIC.plus), "Add paper");
-  const first = el("div.plate.start", {}, dz.box), dock = el("div.dock", {}, el("div.dockin", {}, el("div", {}, el("div.line", {}, info, down, back)), hb, go, m.box));
+  const first = el("div.plate.start", {}, dz.box), line = el("div.line", {}, info, down, back), lines = el("div", {}, line), dockin = el("div.dockin", {}, lines, hb, go, m.box), dock = el("div.dock", {}, dockin);
   const fck = el("input", { type: "checkbox", id: "fs-ck", "aria-describedby": "fs-say", onchange: () => { keep(); front = fck.checked; off = new Set(); draw(); if (front) grid.querySelector(".fs-e")?.scrollIntoView({ block: "center" }); } });
   const fname = el("b"), fsay = el("span", { id: "fs-say", role: "status" }), again = el("button.lnk", { type: "button", onclick: () => { keep(); off = new Set(); draw(); fck.focus(); } }, "Add them again"), fnote = el("p.note.fs-n", { hidden: true });
-  const fs = el("div.fs", { hidden: true }, el("label", { for: "fs-ck" }, fck, fname), el("div", {}, fsay, again)); if (merge) dock.prepend(fs);
-  const s2 = el("div.desk2", { hidden: true }, files, el("div.pages", {}, grid, tile), merge && fnote, dock);
+  const fs = el("div.fs", { hidden: true }, el("label", { for: "fs-ck" }, fck, fname), el("div", {}, fsay, again)), tray = el("div.fs-tray", { hidden: true });
+  /** Merge on a small screen: only the yellow button and Undo stay in sight, the rest scrolls with the page above them. With a page in the hand its buttons are in the bar, as on a large screen. */
+  const settleBar = () => {
+    const small = matchMedia("(max-width:760px)").matches, now = small ? (sel.size ? "hand" : "slim") : "wide"; if (!merge || dock.dataset.bar === now) return;
+    const a = document.activeElement, slim = now === "slim"; dock.dataset.bar = now; tray.hidden = !small;
+    (small ? tray : dock).prepend(fs); if (slim) { tray.append(lines, hb); go.after(back); } else { dockin.prepend(lines, hb); line.append(back); }
+    if (a !== document.activeElement && s2.contains(a)) a.focus({ preventScroll: true });
+  };
+  const s2 = el("div.desk2", { hidden: true }, files, el("div.pages", {}, grid, tile), merge && fnote, merge && tray, dock);
+  if (merge) new ResizeObserver(settleBar).observe(dock);
   root.append(first, s2, res);
   tile.ondragover = (e) => { if (drag) { e.preventDefault(); aim(tile); } };
   tile.ondrop = (e) => { if (drag) { e.preventDefault(); e.stopPropagation(); place(drag); } };
@@ -143,7 +151,7 @@ function mount(root, tool) {
         : [B("Pick all", "all", () => pickBy(() => true)), B("Turn all", "turn", () => turn(90)), B("More", "more", () => { more = true; mark(); })]).map((b) => (list.length ? b : ((b.disabled = true), b))));
     if (was >= 0) (hb.children[was]?.disabled ? hb.querySelector("button:not(:disabled)") : hb.children[was] || hb.lastChild)?.focus();
     goText.textContent = !list.length ? "Add paper to start" : merge ? `Clip ${plural(list.length, "page")} into one PDF` : `Save ${plural(list.length, "page")} as a PDF`;
-    const open = list.length || undo.length; first.classList.toggle("gone", !!open); s2.hidden = !open; go.disabled = !list.length; busy(open); tell(); up?.();
+    const open = list.length || undo.length; first.classList.toggle("gone", !!open); s2.hidden = !open; go.disabled = !list.length; busy(open); tell(); settleBar(); up?.();
   };
   /** Touch: press and hold, then drag. */
   function touch(li, p) {

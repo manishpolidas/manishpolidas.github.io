@@ -151,7 +151,8 @@ export async function flatten(v, { boxes, gone, dpi, text, color, label, progres
 }
 
 /* ---------- Tool ---------- */
-const BOX = { t: "box" };
+const BOX = { t: "box" }, CALL = { email: "email address/email addresses", upi: "UPI ID/UPI IDs", gstin: "GSTIN/GSTINs", pan: "PAN/PANs", iban: "IBAN/IBANs", ifsc: "IFSC/IFSCs", voter: "voter ID/voter IDs", passport: "passport number/passport numbers", account: "bank account number/bank account numbers", card: "card number/card numbers", aadhaar: "Aadhaar number/Aadhaar numbers", ssn: "US SSN/US SSNs", mobile: "mobile number/mobile numbers", dob: "date of birth/dates of birth" };
+const andList = (l) => (l.length > 1 ? l.slice(0, -1).join(", ") + " and " : "") + l.at(-1);
 export default {
   "redact-pdf": { mount(root, tool) {
     const opts = fields([{ id: "text", label: "Keep the rest of the text selectable", hint: "Words under a box are always left out. Turn off to save pictures only.", type: "check", def: true }, { id: "dpi", label: "Picture quality", type: "select", def: "200", options: [["150", "Small file (150 dpi)"], ["200", "Good (200 dpi)"], ["300", "Print (300 dpi)"]] }, { id: "color", label: "Box colour", type: "color", def: "#000000" }, { id: "label", label: "Words on the box", type: "text", placeholder: "None. Such as REDACTED" }]);
@@ -213,9 +214,11 @@ export default {
           } catch (e) { m.fail(e); } finally { w?.terminate(); scanB.disabled = false; busy = false; show(); }
         }
         (async () => { busy = true; for (const p of v.pages) { if (dead) return; try { await readPage(v, p); scanPage(p); } catch (e) { console.warn(e); p.lay = { text: "", chars: [] }; p.its = []; p.scan = true; } st.textContent = `Reading page ${p.i + 1} of ${v.n}`; if (p.i % 25 === 24) show(), (st.textContent = `Reading page ${p.i + 1} of ${v.n}`); } busy = false; show(); ready(); })(); let ready; const done = new Promise((r) => (ready = r));
-        return { v, ed, hits, done, opts, destroy() { dead = true; opts.box.remove(); v.destroy(); }, get dirty() { return ed.dirty || [...hits.values()].some((h) => h.on && !h.saved); }, clean() { ed.clean(); hits.forEach((h) => (h.saved = true)); } };
+        const rest = () => [...hits.values()].filter((h) => !h.on && !h.rects.every((r) => [...ed.objs.filter((x) => x.p === h.p), ...[...hits.values()].filter((x) => x.on && x.p === h.p).flatMap((x) => x.rects)].some((b) => r.x > b.x - 2 && r.y > b.y - 2 && r.x + r.w < b.x + b.w + 2 && r.y + r.h < b.y + b.h + 2)));
+        const markRest = () => { rest().forEach((h) => (h.on = true)); show(); st.textContent = "They are marked now. Look through the list, then press “Remove for good and save” again."; const h = side.querySelector(".rd-h h3"); h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ block: "center" }); };
+        return { v, ed, hits, done, opts, rest, markRest, sig: () => [...hits.values()].filter((h) => h.on).map((h) => h.k).sort().join() + JSON.stringify(opts.val), destroy() { dead = true; opts.box.remove(); v.destroy(); }, get dirty() { return ed.dirty || [...hits.values()].some((h) => h.on && !h.saved); }, clean() { ed.clean(); hits.forEach((h) => (h.saved = true)); } };
       },
-      async save({ v, ed, hits, done, opts }, f, progress) {
+      async save({ v, ed, hits, done, opts, rest, markRest }, f, progress) {
         await done; const on = [...hits.values()].filter((h) => h.on); if (!on.length && !ed.objs.length) throw new UserError("Nothing is marked yet. Draw a box, or tick something that was found.");
         const o = opts.val, bytes = await flatten(v, { dpi: +o.dpi, text: o.text, color: o.color, label: o.label.trim(), progress: (p, t) => progress(p * 0.94, t), boxes: (p) => [...on.filter((h) => h.p === p.i).flatMap((h) => h.rects), ...ed.objs.filter((x) => x.p === p.i)], gone: (p) => on.filter((h) => h.p === p.i).map((h) => [h.a, h.b]) });
         progress(0.95, "Checking the new file"); const sq = (s) => s.replace(/\s+/g, "").toLowerCase(), d = await openJs(bytes), left = new Map();
@@ -223,8 +226,11 @@ export default {
         for (let i = 1; i <= d.numPages; i++) { const s = sq((await (await d.getPage(i)).getTextContent()).items.map((x) => x.str).join("")); for (const x of vals) if (s.includes(x)) left.set(x, [...(left.get(x) || []), i]); }
         await d.loadingTask.destroy();
         const base = stem(f.name), leak = detect(base.replace(/[_-]+/g, " ")).length || vals.some((x) => x.length > 3 && sq(base.replace(/[_-]+/g, "")).includes(x));
-        const say = [left.size ? `Still readable elsewhere in the file, because it was not marked there: ${[...left].map(([x, p]) => `“${on.find((h) => sq(h.value) === x).value}” (page ${p.join(", ")})`).join(", ")}.` : on.length && o.text ? `Checked: none of the ${plural(vals.length, "marked value")} can be found in the text of the new file.` : o.text ? "" : "The new file holds pictures only, with no text.", leak ? "The old file name held private details, so the new one has a plain name." : "", "Keep the original somewhere safe: this cannot be undone in the new file."].filter(Boolean).join(" ");
-        return { outs: [out(leak ? "redacted.pdf" : base + "-redacted.pdf", bytes, { seen: seen([...on.flatMap((h) => h.rects.map((r) => ({ ...r, p: h.p }))), ...ed.objs].map((x) => ({ p: x.p, x: x.x, y: x.y, w: x.w, h: x.h, W: v.pages[x.p].w, H: v.pages[x.p].h }))) })], note: say };
+        const byType = new Map(); for (const h of rest()) byType.set(h.type, [...(byType.get(h.type) || []), h]);
+        const known = [...byType].map(([t, l]) => (CALL[t] ? `${l.length} ${CALL[t].split("/")[+(l.length > 1)]}` : `${l.length} ${l.length > 1 ? "places" : "place"} with ${l[0].label}`)), n = [...byType.values()].flat().length, unread = v.pages.filter((p) => p.scan && !p.read).length;
+        const warn = [known.length ? `Still readable: ${andList(known)} that you did not mark.` : "", left.size ? `Still readable elsewhere in the file, because it was not marked there: ${[...left].map(([x, p]) => `“${on.find((h) => sq(h.value) === x).value}” (page ${p.join(", ")})`).join(", ")}.` : ""].filter(Boolean);
+        const say = [left.size || !on.length || !o.text ? (o.text ? "" : "The new file holds pictures only, with no text.") : vals.length === 1 ? "The value you marked cannot be found in the text of the new file." : `None of the ${vals.length} values you marked can be found in the text of the new file.`, "Only what you marked was removed. Look at every page for anything you missed.", unread ? `${unread === 1 ? "1 page is a picture that was" : `${unread} pages are pictures that were`} not read here, so nothing on ${unread === 1 ? "it was" : "them was"} searched.` : "", leak ? "The old file name held private details, so the new one has a plain name." : "", "Keep the original somewhere safe: this cannot be undone in the new file."].filter(Boolean).join(" ");
+        return { outs: [out(leak ? "redacted.pdf" : base + "-redacted.pdf", bytes, { seen: seen([...on.flatMap((h) => h.rects.map((r) => ({ ...r, p: h.p }))), ...ed.objs].map((x) => ({ p: x.p, x: x.x, y: x.y, w: x.w, h: x.h, W: v.pages[x.p].w, H: v.pages[x.p].h })), "Hidden") })], html: el("div", {}, warn.map((t, i) => el("div.rd-warn", {}, el("p", {}, t), i === 0 && n > 0 && el("p.acts", {}, el("button.btn.ghost.small", { type: "button", onclick: markRest }, n === 1 ? "Mark it" : "Mark them")))), el("p.small", {}, say)) };
       } });
     return { take };
   } },

@@ -1,7 +1,7 @@
 // One visual page editor: a pdf.js viewer with movable objects on top, saved as real PDF content.
 // viewer, editor and desk are also used by redact.js and forms.js.
 import { $$, el, uid, L, FAM, UserError, openJs, openLib, savePdf, render, items, rows, visual, rgbOf, drawLine, measure, embedPic, loadImage, canvasOf, toBytes, pages as pageList, plural, size as bytesText, stem, out, tick, content, seen } from "./core.js";
-import { dropzone, dialog, meter, results, toast, field, pickPages } from "./ui.js";
+import { dropzone, dialog, meter, results, toast, field, pickPages, trackLate } from "./ui.js";
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const r2 = (n) => Math.round(n * 100) / 100;
@@ -676,6 +676,7 @@ export function desk(root, tool, o) {
     open(f);
   } });
   const blank = o.blank && el("p.acts", { style: { justifyContent: "center" } }, el("button.lnk", { type: "button", onclick: async () => { const { PDFDocument } = await L.lib(), d = await PDFDocument.create(); d.addPage([595.28, 841.89]); dz.take([new File([await d.save()], "blank.pdf", { type: "application/pdf" })]); } }, "Or start with a blank A4 page"));
+  const sig = () => state?.sig?.() ?? ""; trackLate(res, document, () => (state?.dirty ? "x" : "") + sig());
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your file"), s1, dz.box, blank), s2, s3), res);
   async function open(f) {
     state?.destroy(); state = null; file = f; res.hidden = true; m.done(); host.replaceChildren(el("p.muted", {}, "Opening…")); s2.hidden = false; s3.hidden = true;
@@ -684,7 +685,7 @@ export function desk(root, tool, o) {
     go.hidden = false; s2.scrollIntoView({ block: "start" });
   }
   async function run() {
-    go.disabled = true; res.hidden = true; m.set(0.02, "Working…");
+    go.disabled = true; res.hidden = true; m.set(0.02, "Working…"); res.used = sig();
     try { const r = await o.save(state, file, (p, t) => m.set(p, t)); m.done(); state.clean?.(); results(res, r.outs, { note: r.note, html: r.html }); } catch (e) { m.fail(e); }
     go.disabled = false;
   }

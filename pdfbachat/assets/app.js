@@ -39,7 +39,7 @@
   d.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   d.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.firstElementChild.focus(); } if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(d.activeElement.tagName) && !d.activeElement.isContentEditable && q) { e.preventDefault(); q.focus(); } });
   const q = $("#q"), all = () => (all.p ||= fetch(base + "tools.json").then((r) => r.json()));
-  const row = (t) => { const a = d.createElement("a"); a.href = base + t.id + "/" + (t.id === "create-pdf" && q?.value ? "#find=" + encodeURIComponent(q.value.trim()) : t.id === "view-pdf" && /dyslex|eas(y|ier)|spacing|cream|tint|ruler|adhd|aasan|आसान/i.test(q?.value) ? "#easy" : ""); const b = d.createElement("b"), s = d.createElement("span"); b.textContent = t.name; s.textContent = t.desc; a.append(b, s); return a; };
+  const row = (t) => { const a = d.createElement("a"), easy = t.id === "view-pdf" && /dyslex|eas(y|ier)|spacing|cream|tint|ruler|adhd|aasan|आसान/i.test(q?.value); a.href = base + t.id + "/" + (t.id === "create-pdf" && q?.value ? "#find=" + encodeURIComponent(q.value.trim()) : easy ? "#easy" : ""); a.dataset.t = t.id; a.dataset.n = easy ? "Easier to read" : t.name; const b = d.createElement("b"), s = d.createElement("span"); b.textContent = a.dataset.n; s.textContent = easy ? "Read a PDF with more space, a calm background and one line at a time." : t.desc; a.append(b, s); return a; };
   if (q) {
     const res = $("#hres"), say = $("#hsay"); let at = -1;
     const find = async () => {
@@ -55,13 +55,13 @@
       res.hidden = false; at = -1; say.textContent = hits.length + " tools found";
     };
     q.oninput = find; q.onfocus = () => q.value && find();
-    q.form.onsubmit = (e) => { e.preventDefault(); const a = res.querySelectorAll("a")[Math.max(0, at)]; if (a) location.href = a.href; };
+    q.form.onsubmit = (e) => { e.preventDefault(); const a = res.querySelectorAll("a")[Math.max(0, at)]; if (a) a.click(); };
     q.onkeydown = (e) => { const as = [...res.querySelectorAll("a")]; if (e.key === "Escape") res.hidden = true; if (/^Arrow(Up|Down)$/.test(e.key) && as.length) { e.preventDefault(); at = (at + (e.key === "ArrowDown" ? 1 : -1) + as.length) % as.length; as.forEach((a, i) => a.classList.toggle("on", i === at)); as[at].scrollIntoView({ block: "nearest" }); say.textContent = as[at].firstChild.textContent; } };
     d.addEventListener("click", (e) => { if (!e.target.closest(".find")) res.hidden = true; });
     const p = new URLSearchParams(location.search).get("q"); if (p) { q.value = p; find(); }
   }
   const mine = $("#mine");
-  if (mine) all().then((ts) => { const f = get("pb-fav"), r = get("pb-rec").filter((x) => !f.includes(x)), ids = [...f, ...r].slice(0, 8), hit = ids.map((i) => ts.find((t) => t.id === i)).filter(Boolean); if (!hit.length) return; mine.hidden = false; mine.querySelector(".hstart").replaceChildren(...hit.map((t) => { const a = d.createElement("a"); a.href = base + t.id + "/"; a.textContent = (f.includes(t.id) ? "★ " : "") + t.name; return a; })); });
+  if (mine) all().then((ts) => { const f = get("pb-fav"), r = get("pb-rec").filter((x) => !f.includes(x)), ids = [...f, ...r].slice(0, 8), hit = ids.map((i) => ts.find((t) => t.id === i)).filter(Boolean); if (!hit.length) return; mine.hidden = false; mine.querySelector(".hstart").replaceChildren(...hit.map((t) => { const a = d.createElement("a"); a.href = base + t.id + "/"; a.dataset.t = t.id; a.dataset.n = t.name; a.textContent = (f.includes(t.id) ? "★ " : "") + t.name; return a; })); });
   const tool = $("#tool")?.dataset.tool, fav = $("#fav");
   if (tool) {
     set("pb-rec", [tool, ...get("pb-rec").filter((x) => x !== tool)].slice(0, 8));

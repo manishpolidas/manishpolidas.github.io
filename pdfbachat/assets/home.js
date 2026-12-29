@@ -191,7 +191,7 @@ function hint() {
 document.addEventListener("click", (e) => {
   const a = e.target.closest("a[data-t]"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
   if (swallow) { swallow = false; e.preventDefault(); return; }
-  if (papers.length) { e.preventDefault(); use(a); }
+  if (papers.length && !(a.closest("#hres,#mine") && !on().some((p) => takes(a.dataset.t, p.k)))) { e.preventDefault(); use(a); } // a tool that was searched for by name opens even when it cannot use the papers
   else if (a.closest(".tools9") && a !== held) { e.preventDefault(); hold(a, e); if (!fine) paper.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); }
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && held) { const a = held; drop(); a.focus(); } });

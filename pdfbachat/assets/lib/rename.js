@@ -103,9 +103,9 @@ function mount(root) {
   /* ---------- Undo ---------- */
   const past = []; let lastKey = "", lastAt = 0;
   /** Before each change. Typing in one field is one step. */
-  function snap(key) { const t = Date.now(), again = key && key === lastKey && t - lastAt < 3000; lastKey = key || ""; lastAt = t; changed = true; saved = false; if (again) return; past.push({ docs: [...docs], hands: docs.map((d) => d.hand), blocks: blocks.map((b) => ({ ...b })), sep, by, short }); if (past.length > 80) past.shift(); }
+  function snap(key) { toast.off?.(); const t = Date.now(), again = key && key === lastKey && t - lastAt < 3000; lastKey = key || ""; lastAt = t; changed = true; saved = false; if (again) return; past.push({ docs: [...docs], hands: docs.map((d) => d.hand), blocks: blocks.map((b) => ({ ...b })), sep, by, short }); if (past.length > 80) past.shift(); }
   function undo() {
-    const p = past.pop(); if (!p) return; lastKey = ""; p.docs.forEach((d, i) => { d.hand = p.hands[i]; d.open = false; }); ({ docs, blocks, sep, by, short } = p); docs = [...docs]; busy(docs.length > 0); between.set(sep, true); drawBlocks(); draw(); pump(); if (undoB.disabled) sortSel.focus();
+    const p = past.pop(); if (!p) return; toast.off?.(); lastKey = ""; p.docs.forEach((d, i) => { d.hand = p.hands[i]; d.open = false; }); ({ docs, blocks, sep, by, short } = p); docs = [...docs]; busy(docs.length > 0); between.set(sep, true); drawBlocks(); draw(); pump(); if (undoB.disabled) sortSel.focus();
   }
   const undoToast = (t) => { const at = past.length; toast(t, { label: "Undo", run: () => { if (past.length >= at) undo(); } }); };
 

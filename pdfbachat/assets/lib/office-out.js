@@ -152,12 +152,12 @@ export function numberOf(s) {
   const fmt = pct ? "0" + z + "%" : lakh && !neg ? `[>=10000000]${pre}##\\,##\\,##\\,##0${z}${post};[>=100000]${pre}##\\,##\\,##0${z}${post};${pre}#,##0${z}${post}` : paren ? `${pre}${std}${z}${post};(${pre}${std}${z}${post})` : pre + std + z + post;
   return { v, fmt: fmt === "0" ? "" : fmt };
 }
-/** sheets: [{name, rows: [[{t, bold, align, cs, rs, table, text} | null]]}] */
+/** sheets: [{name, rows: [[{t, bold, align, cs, rs, table, text, val, mark} | null]]}]. val: {v, fmt}, for a number numberOf() does not read, such as 1.234,50. mark: a yellow cell. */
 export async function xlsxOf(sheets, { numbers = true } = {}) {
   const Z = await L.zip(), z = new Z(), fmts = [], xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'], names = new Set();
-  const style = (fmt, bold, al, wrap) => {
+  let yellow = false; const style = (fmt, bold, al, wrap, mark) => {
     let id = 0; if (fmt) { let i = fmts.indexOf(fmt); if (i < 0) i = fmts.push(fmt) - 1; id = 164 + i; }
-    const x = `<xf numFmtId="${id}" fontId="${bold ? 1 : 0}" fillId="0" borderId="0" xfId="0"${id ? ' applyNumberFormat="1"' : ""}${bold ? ' applyFont="1"' : ""} applyAlignment="1"><alignment${al && al !== "left" && al !== "justify" ? ` horizontal="${al}"` : ""} vertical="top"${wrap ? ' wrapText="1"' : ""}/></xf>`;
+    const x = `<xf numFmtId="${id}" fontId="${bold ? 1 : 0}" fillId="${mark ? 2 : 0}" borderId="0" xfId="0"${id ? ' applyNumberFormat="1"' : ""}${bold ? ' applyFont="1"' : ""}${mark ? ' applyFill="1"' : ""} applyAlignment="1"><alignment${al && al !== "left" && al !== "justify" ? ` horizontal="${al}"` : ""} vertical="top"${wrap ? ' wrapText="1"' : ""}/></xf>`;
     let i = xfs.indexOf(x); if (i < 0) i = xfs.push(x) - 1; return i;
   };
   const strs = new Map(), si = (s) => { if (!strs.has(s)) strs.set(s, strs.size); return strs.get(s); }; let uses = 0;
@@ -168,10 +168,10 @@ export async function xlsxOf(sheets, { numbers = true } = {}) {
       const cs = r.map((c, i) => {
         if (c && (c.cs > 1 || c.rs > 1)) merges.push([i, ri, c]);
         if (!c?.t) return "";
-        const ref = colName(i) + (ri + 1), num = numbers && !c.text ? numberOf(c.t) : null, t = c.t.slice(0, 32000), wrap = c.table && t.length > 44;
+        const ref = colName(i) + (ri + 1), num = numbers && !c.text ? c.val || numberOf(c.t) : null, t = c.t.slice(0, 32000), wrap = c.table && t.length > 44; yellow ||= !!c.mark;
         if (c.table && !(c.cs > 1)) w[i] = Math.max(w[i] || 0, wrap ? 46 : t.length + 3);
-        if (num) return `<c r="${ref}" s="${style(num.fmt, c.bold, null)}"><v>${num.v}</v></c>`;
-        uses++; return `<c r="${ref}" s="${style("", c.bold, c.align, wrap)}" t="s"><v>${si(t)}</v></c>`;
+        if (num) return `<c r="${ref}" s="${style(num.fmt, c.bold, null, false, c.mark)}"><v>${num.v}</v></c>`;
+        uses++; return `<c r="${ref}" s="${style("", c.bold, c.align, wrap, c.mark)}" t="s"><v>${si(t)}</v></c>`;
       }).join("");
       return cs && `<row r="${ri + 1}">${cs}</row>`;
     }).join("");
@@ -184,7 +184,7 @@ export async function xlsxOf(sheets, { numbers = true } = {}) {
   z.file("xl/workbook.xml", `${XML}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><sheets>${sheets.map((s, i) => `<sheet name="${clean(s.nm)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`);
   z.file("xl/_rels/workbook.xml.rels", `${XML}<Relationships xmlns="${P}relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${R}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="${R}/styles" Target="styles.xml"/><Relationship Id="rId${sheets.length + 2}" Type="${R}/sharedStrings" Target="sharedStrings.xml"/></Relationships>`);
   z.file("xl/sharedStrings.xml", `${XML}<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="${uses}" uniqueCount="${strs.size}">${[...strs.keys()].map((s) => `<si><t xml:space="preserve">${clean(s)}</t></si>`).join("")}</sst>`);
-  z.file("xl/styles.xml", `${XML}<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${fmts.length ? `<numFmts count="${fmts.length}">${fmts.map((f, i) => `<numFmt numFmtId="${164 + i}" formatCode="${clean(f)}"/>`).join("")}</numFmts>` : ""}<fonts count="2"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`);
+  z.file("xl/styles.xml", `${XML}<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${fmts.length ? `<numFmts count="${fmts.length}">${fmts.map((f, i) => `<numFmt numFmtId="${164 + i}" formatCode="${clean(f)}"/>`).join("")}</numFmts>` : ""}<fonts count="2"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font></fonts><fills count="${yellow ? 3 : 2}"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${yellow ? '<fill><patternFill patternType="solid"><fgColor rgb="FFFFE58A"/><bgColor indexed="64"/></patternFill></fill>' : ""}</fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`);
   return z.generateAsync({ type: "blob", compression: "DEFLATE", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
 }
 

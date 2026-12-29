@@ -1,6 +1,6 @@
 // Size, repair, OCR, colour, locks and cleaning.
-import { L, $, el, UserError, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, canvasOf, items, out, tick, LANGS, ocr, ocrWords, shape } from "./core.js";
-import { runner } from "./ui.js";
+import { L, $, el, UserError, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, rows, toBytes, canvasOf, items, out, tick, LANGS, ocr, ocrWords, shape } from "./core.js";
+import { runner, handTo, toast } from "./ui.js";
 import { flattenAnnots, pruneFields, pictureOf, onPage, stamper, saveBare, readInfo, weigh } from "./ops-pages.js";
 
 const lib = async () => (gc.P = await L.lib());
@@ -368,6 +368,8 @@ async function ghostText(doc, page, font, words, scale) {
   const all = page.node.Contents(), ref = all.get(all.size() - 1);
   return (words) => C.assign(ref, C.flateStream([P.pushGraphicsState(), P.concatTransformationMatrix(...m), ...draw(words, H), P.popGraphicsState()].join("\n")));
 }
+/** Do some lines of this page read like rows of a table? At least three with three parts, one of them a number. */
+const tabled = (p) => rows(p.words.map((w) => ({ s: w.s, x: w.x0, y: w.base ? (w.base.y0 + w.base.y1) / 2 : w.y1, w: w.x1 - w.x0, size: w.line ? Math.min(w.line.y1 - w.line.y0, (w.y1 - w.y0) * 1.6) : w.y1 - w.y0, ang: 0 }))).filter((r) => r.segs.length > 2 && r.segs.some((s) => /^\D{0,4}\d[\d.,\s]*\D{0,4}$/.test(s.text.trim()))).length > 2;
 const ocrPdf = {
   each: true, action: "Make searchable",
   opts: [
@@ -391,7 +393,9 @@ const ocrPdf = {
     const outs = [out(`${stem(file.name)}-searchable.pdf`, await savePdf(doc))]; if (o.txt) outs.push(out(`${stem(file.name)}.txt`, "\uFEFF" + all.join("\n\n")));
     // The check of doubtful words, only where a person sees the result. The workflow has no place for it.
     const html = of && words && (await import("./doubt.js").then((d) => d.check({ file, doc, pages: seen, texts: all, outs }), (e) => { console.warn(e); }));
-    return { outs, html, note: words ? `Read ${plural(words, "word")} on ${plural(done, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. The pages look the same as before. ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some." : "Read through names and figures, since OCR can slip."}` : "No words were found. Check that the pages are upright and the right language is ticked." };
+    // A table among the words: its numbers can be checked in PDF to Excel. That page reads the scan again by itself, because it takes the lines of a table out first and so reads numbers better.
+    const t = of === 1 && html ? seen.find((p) => tabled(p)) : null, more = t && el("p.note", {}, `There is a table on page ${t.i + 1}. `, el("button.lnk", { type: "button", onclick: () => handTo(document.documentElement.dataset.base + "pdf-to-excel/", [{ name: file.name, blob: file.file || new Blob([file.bytes], { type: "application/pdf" }) }]).catch(() => toast("This browser could not pass the file on. Download it, then open it in PDF to Excel.")) }, "Check its numbers and save it as Excel"), ". The page is read again there.");
+    return { outs, html: more ? el("div", {}, html, more) : html, note: words ? `Read ${plural(words, "word")} on ${plural(done, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. The pages look the same as before. ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some." : "Read through names and figures, since OCR can slip."}` : "No words were found. Check that the pages are upright and the right language is ticked." };
   },
 };
 

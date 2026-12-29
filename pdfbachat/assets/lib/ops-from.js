@@ -4,6 +4,8 @@ import { PROSE, cut, docxOf, docxPics, epubOf, htmlOf, merged, numberLists, numb
 import { Tiff } from "./tiff-out.js";
 
 /* ---------- Shared options ---------- */
+/** One line above the options when the letters of a file come out wrong. */
+const oddText = (files, f) => import("./copyable.js").then((m) => m.hint(files, f.box)).catch(() => {});
 const PAGES = { id: "pages", label: "Pages", type: "text", placeholder: "All, or 1-3, 5, 8-last", pick: "order" };
 const ALLDPI = [72, 100, 150, 200, 300, 400, 600];
 const DPI = (def, list, show) => ({ id: "dpi", label: "Sharpness", hint: "150 for screens, 300 for print", type: "select", def: String(def), options: list.map((d) => [String(d), d + " dpi"]), show });
@@ -196,7 +198,7 @@ const infoOf = (d) => d.getMetadata().then((m) => m.info || {}, () => ({})), tit
 const edit = (o) => o.mode === "edit";
 const wordEdit = using(async ({ pages: ps, doc, file: f, opts: o }) => [out(stem(f.name) + ".docx", await docxOf(ps, { breaks: o.breaks, title: await titleOf(doc, f) }))], (o) => ({ pics: o.pics, empty: o.pics }));
 const word = {
-  each: true, action: "Convert to Word",
+  each: true, action: "Convert to Word", onfiles: oddText,
   opts: [{ id: "mode", label: "Result", type: "select", def: "edit", options: [["edit", "Text you can edit"], ["look", "Exact look, as pictures"]] }, PAGES,
     ...within([{ id: "pics", label: "Keep pictures and drawings", type: "check", def: true }, { id: "breaks", label: "Start each page on a new page", type: "check", def: true }, { ...HEADS, def: false }, ...OCR], edit)],
   run: (x) => (edit(x.opts) ? wordEdit(x) : open(x.file, async (d) => {
@@ -317,7 +319,7 @@ const md = {
   }, (o) => ({ pics: o.pics })),
 };
 const text = {
-  each: true, action: "Convert to text",
+  each: true, action: "Convert to text", onfiles: oddText,
   opts: [{ id: "mode", label: "Layout", type: "select", def: "read", options: [["read", "Reading order"], ["keep", "Keep the layout with spaces"]] }, PAGES, MARKS, { ...HEADS, def: false }, ...OCR],
   run: using(async ({ pages: ps, file: f, opts: o }) => {
     const ts = []; for (const p of ps) ts.push((o.mark ? `----- Page ${p.no} -----\n\n` : "") + (await pageText(p.pg, o.mode === "keep", { its: p.items, draw: p.draw })));

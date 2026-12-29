@@ -342,7 +342,7 @@ function emptyFont() {
   return new Uint8Array(all);
 }
 /** Type0 font whose codes are plain UTF-16, so any script can be searched and copied. */
-function ghostFont(doc) {
+export function ghostFont(doc) {
   const P = gc.P, C = doc.context, hx = (n) => n.toString(16).padStart(2, "0").toUpperCase(), gid = new Uint8Array(131072); for (let i = 1; i < gid.length; i += 2) gid[i] = 1;
   let cm = "/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n";
   for (let i = 0; i < 256; i += 100) { const k = Math.min(100, 256 - i); cm += `${k} beginbfrange\n`; for (let j = i; j < i + k; j++) cm += `<${hx(j)}00> <${hx(j)}FF> <${hx(j)}00>\n`; cm += "endbfrange\n"; }
@@ -353,7 +353,7 @@ function ghostFont(doc) {
   return reg(C.obj({ Type: "Font", Subtype: "Type0", BaseFont: "GlyphLessFont", Encoding: "Identity-H", DescendantFonts: [cid], ToUnicode: reg(C.flateStream(cm)) }));
 }
 /** Invisible words over a page. words: ocrWords() output in canvas pixels at the given scale. -> put(words): the same layer again with other words. */
-async function ghostText(doc, page, font, words, scale) {
+export async function ghostText(doc, page, font, words, scale) {
   const P = gc.P, C = doc.context, key = page.node.newFontDictionary("Ghost", font), op = (n, ...a) => P.PDFOperator.of(n, a), nm = (x) => P.PDFNumber.of(+x.toFixed(3)); let H, m;
   const draw = (words, h) => {
     const ops = [P.beginText(), op("Tr", P.PDFNumber.of(3))];

@@ -6,3 +6,4 @@
 .sos-pics{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0}.sos-pics canvas{max-width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 0 0 1px var(--rule)}.sos-read h3{margin:16px 0 4px;font-size:20px}.sos-looks{margin:10px 0;padding-inline-start:20px;overflow-wrap:anywhere}
 @media(max-width:899px){.sos-side .sos-turn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sos-paper figure.off,.sos-paper figcaption{display:none}.sos-paper figure+figure{margin-top:0}}
 @media(min-width:900px){.sos-work .ct-side{grid-row:1/2}.sos-work .ct-a{grid-row:1/2}}
+.sos-work .seg button,.sos-work [role=group]:not(.sos-bg) button{min-width:44px}

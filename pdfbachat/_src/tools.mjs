@@ -154,11 +154,8 @@ export const aliases = [
 
 /** Search words people type in Hindi, in Roman and Devanagari letters. Added to kw when the site is built. */
 export const hindi = {
-<<<<<<< ours
   "medicine-chart": "dawai dawa dava davai goli tablet ka time chart samay subah dopahar shaam raat khane se pehle khane ke baad parcha parche mummy papa bujurg दवा दवाई गोली का चार्ट समय सारणी सुबह दोपहर शाम रात पर्चा खाने से पहले खाने के बाद बुजुर्ग",
-=======
   "create-pdf": "shikayat shikayati patra chitthi arzi batti bijli pani paani nal kachra kooda safai sadak gaddha praman patra nagar nigam panchayat शिकायत पत्र अर्ज़ी आवेदन स्ट्रीट लाइट बत्ती बिजली बिल पानी नल कचरा कूड़ा सफाई सड़क गड्ढा बैंक पासबुक प्रमाण पत्र नगर निगम पंचायत",
->>>>>>> theirs
   "open-zip": "zip kholna kholo zip file kaise khole zip me sign zip file me sign zip ke andar badlo badalna form bharo zip me photo jodo zip chhota karo wapas zip banao ज़िप जिप खोलना खोलो फाइल अंदर साइन बदलना भरना",
   "receipt-book": "raseed rasid rasid book raseed book paisa mila paise mile fees ki raseed kiraya raseed bhugtan paavti pavti chanda tuition fees shabdon mein रसीद रसीद बुक पावती भुगतान फीस किराया चंदा पैसे मिले शब्दों में",
   "household-papers": "ghar ke kagaz kagaj kagzat dastavej dastavez almari kahan rakha hai bima parivar aadhar adhar insurance khatam tareekh घर के काग़ज़ कागज दस्तावेज़ अलमारी कहाँ रखा है बीमा परिवार आधार पासपोर्ट तारीख yaad dilana reminder calendar naveenikaran renew kab khatam bima licence puc याद दिलाना रिमाइंडर कैलेंडर नवीनीकरण रिन्यू लाइसेंस पीयूसी",

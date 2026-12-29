@@ -154,6 +154,16 @@ footer{background:var(--tray);color:#DCE3FF;margin-top:64px;padding:22px 0 40px;
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{body{background:#fff}body>header,.botbar,footer,.crumb,.prose{display:none}}
 
+/* Address labels (addresses.js). The columns, the paper card and the label paper are shared with certificates (.ct-) and price labels (.lb-). */
+.ad-work textarea{width:100%;unicode-bidi:plaintext;text-align:start;line-height:1.5;min-height:200px;overflow:auto}.ad-work textarea+.small{margin:8px 0 14px}
+.ad-as{margin:8px 0 0;overflow-wrap:anywhere}.ad-keep{margin-top:14px}.ad-nav{flex-wrap:wrap}
+.ad-cols{list-style:none;margin:10px 0;padding:0}.ad-cols li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--hair)}.ad-cols .ad-join{border-top:0;padding-inline-start:22px}
+.ad-cols label{display:flex;gap:10px;align-items:center;min-height:44px;flex:1 1 130px;min-width:0;cursor:pointer}.ad-cols label input{flex:none}.ad-cols label span{min-width:0}.ad-cols b,.ad-cols i{display:block;overflow-wrap:anywhere}.ad-cols i{font-style:normal;font-size:14px;color:var(--muted)}.ad-cols .acts{margin:0;gap:6px;flex-wrap:nowrap}
+.ad-work .ad-fold{border:0;margin:0;padding:0}.ad-work .lb-grid{align-items:end}
+@media(min-width:900px){.ad-work .ad-fold>summary{display:none}}
+@media(max-width:899px){.ad-work .ct-side>h2{display:none}}
+html[data-size] .ad-cols li{display:block}html[data-size] .ad-cols .acts{flex-wrap:wrap}html[data-size="2"] .ad-nav .btn{width:100%}
+
 .aup{width:320px;flex:none;overflow:auto;border-inline-start:1px solid var(--ink);padding:14px;background:var(--face);color:var(--ink)}.aup[hidden]{display:none}.aup p{margin:8px 0;font-size:15px;line-height:1.4}.aup .ausum{font-weight:800;font-size:21px;line-height:1.25;margin:0;overflow-wrap:anywhere}
 .auacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.auacts[hidden]{display:none}.aup .btn.small{min-height:44px}.auacts select,.audr select{width:auto;flex:1 1 150px;min-width:0}.aup .auok{border-inline-start:4px solid var(--green);padding-inline-start:10px}.aup .auno{border-inline-start:4px solid var(--warn);padding-inline-start:10px}
 .audr{display:grid;gap:4px;margin:10px 0}.audr label{font-weight:600;font-size:15px}.audr select{width:100%}.aufew{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.aufew dt{font-size:14px;color:var(--muted)}.aufew dd{margin:0;font-weight:700;overflow-wrap:anywhere}

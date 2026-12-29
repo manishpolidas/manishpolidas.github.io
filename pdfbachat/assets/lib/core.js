@@ -54,6 +54,7 @@ export const tick = () => new Promise((r) => setTimeout(r)).then(check);
 export const uid = () => Math.random().toString(36).slice(2, 9);
 export class UserError extends Error {}
 export function download(blob, name) {
+  if (download.room?.(blob, name)) return; // inside a ZIP it goes back there, see zip-room.js
   const a = el("a", { href: URL.createObjectURL(blob), download: name });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);

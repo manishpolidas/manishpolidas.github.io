@@ -24,7 +24,7 @@ export function papers(blob) {
  * o: {open(cell, button), rtl, label, wide: pages as large as there is room}. Gives the list; .stop() lets the pictures go.
  */
 export function strip(cells, { open, rtl, label, wide } = {}) {
-  const box = el("ol.stp" + (wide ? ".stp-wide" : ""), { dir: rtl ? "rtl" : null, "aria-label": label, style: { "--n": String(cells.length) } }), near = new Set();
+  const box = el("ol.stp" + (wide ? ".stp-wide" : ""), { dir: rtl ? "rtl" : null, "aria-label": label, style: `--c:${cells.length < 3 ? 3 : Math.min(4, cells.length)}` }), near = new Set();
   const free = (x) => { if (x.c) { x.c.width = x.c.height = 0; x.c.remove(); x.c = null; } };
   async function draw(x) {
     if (x.c || x.busy || x.bad) return; x.busy = true;

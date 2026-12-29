@@ -1338,6 +1338,13 @@ html[data-look=strong] [aria-invalid=true]{border:4px solid var(--red)}
 @media(min-width:761px){.meter.tl-on{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-content:center}.meter.tl-on[hidden]{display:none}.meter.tl-on.st-run{grid-template-columns:minmax(0,1fr) auto auto}
 .meter.tl-on>.tl{grid-column:2;grid-row:1;align-self:end;text-align:end;max-width:24em}.meter.tl-on>span:first-child{grid-column:1;grid-row:1}.meter.tl-on>s{grid-column:1/3;grid-row:2}.meter.tl-on>.st-at{grid-column:3}.meter.tl-on.st-run>.awake{grid-column:1/3}}
 
+/* "Save to a folder" beside a result (to-folder.js) */
+.tf-b{max-width:100%}.tf-b>span{min-width:0;overflow-wrap:anywhere}.tf-g{white-space:nowrap}.tf-g bdi{display:inline-block;max-width:16em;max-width:min(16em,56vw);overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.tf-b[aria-disabled=true]{cursor:default}.tf-b[aria-disabled=true]:hover{background:var(--face)}.tf-b.tf-done{border-color:var(--green);color:var(--green)}.tf-done>span:before{content:"✓ ";content:"✓ "/""}
+.tf-o{min-height:44px;text-align:start}.tf-o[hidden]{display:none}
+.tf-m{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}.tf-m .meter{flex:1 1 240px;min-width:0}.tf-m .btn{min-height:44px;min-width:96px;margin-top:14px}
+.tf-say{margin:12px 0 0;font-size:16px;overflow-wrap:anywhere}.tf-say:empty{margin:0}
+
 /* UPI counter card. The two columns and the paper tray are shared with certificates (.ct-). */
 .uc-f>.bad{grid-column:1/-1;margin:2px 0 0;overflow-wrap:anywhere}.uc-f input[aria-invalid=true]{border-color:var(--red)}.uc-lab{margin:16px 0 0;font-size:16px;font-weight:600}.uc-work .tools{padding:8px 0 0}.uc-work .tools .btn{min-height:44px}.uc-keep{margin-top:12px}
 .uc-work .note p{margin:0 0 6px;overflow-wrap:anywhere}.uc-work .note .btn{height:auto;padding-block:8px;white-space:normal;overflow-wrap:anywhere;text-align:start}

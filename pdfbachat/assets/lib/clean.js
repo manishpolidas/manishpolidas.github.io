@@ -105,6 +105,9 @@ const GROUPS = [
   { id: "letterhead", name: "Your letterhead", on: true, named: { list: ["pb-letterhead"], tab: [] }, dbs: ["pdfbachat-letterhead"], pages: ["overlay-pdf"], async read() {
     const v = (await rows(["pdfbachat-letterhead", "kv"])).flatMap(([, x]) => (Array.isArray(x) ? x : [])), k = keysOf(["pb-letterhead"]); return v.length ? v.map((x) => `“${String(x.name || "letterhead").replace(/\.[^.]+$/, "")}” (${size(x.blob?.size || 0)})`) : k.length ? ["how your letterhead is placed"] : [];
   }, async wipe() { for (const k of keysOf(["pb-letterhead"])) box().removeItem(k); await dropDb(["pdfbachat-letterhead", "kv"]); } },
+  { id: "folder", name: "The folder you save to", on: true, named: { list: [], tab: [] }, dbs: ["pdfbachat-folder"], async read() {
+    const v = (await rows(["pdfbachat-folder", "kv"])).filter(([k]) => k === "folder"); return v.length ? [`“${v[0][1]?.name || "a folder"}”, only where it is. The files in it stay`] : [];
+  }, wipe: () => dropDb(["pdfbachat-folder", "kv"]) },
   { id: "sos", name: "Emergency card", on: true, named: sos, read: async () => sos.read(), wipe: async () => sos.wipe() },
   { id: "prefs", name: "Saved lists, settings and keys", on: true, named: prefs, read: async () => prefs.read(), wipe: async () => prefs.wipe() },
   { id: "bills", name: "Shop bills", pages: ["pos-billing"], ...book("pb-pos", "shop-backup.json", "Shop billing", (v) => [[v.bills.length, "bill"], [v.items.length, "item"]], (v) => row(v) && list(v.items, v.bills) && [...v.items, ...v.bills].every(row)) },

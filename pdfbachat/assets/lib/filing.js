@@ -1,5 +1,6 @@
 // GST filing prep: number and label annexures, index page, merge, stay under the portal's size cap.
-import { L, openLib, savePdf, visual, drawLine, measure, out, stem, plural, size, esc, embedPic, UserError } from "./core.js";
+import { el, L, openLib, savePdf, visual, drawLine, measure, out, stem, plural, size, esc, embedPic, UserError } from "./core.js";
+import { runner } from "./ui.js";
 const roman = (n) => [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].reduce((s, [v, r]) => { while (n >= v) { s += r; n -= v; } return s; }, "");
 const def = {
   accept: ".pdf,image/*", multi: true, order: true, action: "Prepare the files",
@@ -41,4 +42,4 @@ const def = {
     return { bytes: new Uint8Array(await (r.outs || r)[0].blob.arrayBuffer()) };
   },
 };
-export default { "gst-filing-prep": def };
+export default { "gst-filing-prep": { ...def, mount: (root, tool) => { const u = runner(root, def, tool); root.querySelector(".step").append(el("p.small", {}, el("a", { href: document.documentElement.dataset.base + "exhibit-covers/" }, "Make a cover sheet for each exhibit"))); return u; } } };

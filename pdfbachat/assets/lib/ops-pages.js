@@ -828,7 +828,7 @@ const headFoot = live({
 });
 const batesText = (o, n) => `${o.prefix || ""}${String(n).padStart(Math.round(o.digits || 6), "0")}${o.suffix || ""}`;
 const bates = live({
-  action: "Stamp numbers", tag: "bates", each: false, order: true,
+  action: "Stamp numbers", tag: "bates", each: false, order: true, dress: (root) => root.querySelector(".step").append(el("p.small", {}, el("a", { href: document.documentElement.dataset.base + "exhibit-covers/" }, "Make a cover sheet for each exhibit"))),
   opts: [
     { id: "prefix", label: "Before the number", type: "text", placeholder: "ABC-" }, { id: "suffix", label: "After the number", type: "text" },
     { id: "digits", label: "Digits", type: "number", def: 6, min: 1, max: 12, step: 1 }, { id: "start", label: "First number", type: "number", def: 1, min: 0, step: 1 },

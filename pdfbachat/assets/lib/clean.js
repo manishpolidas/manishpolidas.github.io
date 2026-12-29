@@ -54,6 +54,7 @@ const NAMES = {
   "pb-letterhead": [() => "how your letterhead is placed", ["overlay-pdf"]],
   "pb-slides": [() => "choices for notes beside slides", ["slide-notes"]],
   "pb-cover": [() => "cover letter draft", ["resume-builder"]],
+  "pb-covers": [() => "word and count for exhibit cover sheets", ["exhibit-covers"]],
   "pb-labels": [() => "label papers and last printed prices", ["price-labels"]],
   "pb-letters": [(v) => (v?.list ? "form letter draft with its list" : "form letter draft"), ["form-letters"]],
   "pb-cert": [() => "certificate draft with its names", ["certificates"]],
@@ -68,7 +69,7 @@ const named = (list, tab = [], more) => ({
   read() { const got = keysOf(list, more), here = tab.filter((k) => { try { return session()?.getItem(k) != null; } catch { return false; } }), n = more ? got.filter((k) => more.test(k)).length : 0; return [...saidOf([...new Set([...got, ...here])]), ...(n ? ["your place in " + plural(n, "file")] : [])]; },
   wipe() { for (const k of keysOf(list, more)) box().removeItem(k); for (const k of tab) try { session()?.removeItem(k); } catch {} },
 });
-const desk = named(["pb-desk", "pb-tabs"], ["pb-off", "pb-versions"]), drafts = named(["pb-cv", "pdfbachat-doc", "pb-hand", "pb-cert", "pb-letters", "pb-bubble", "pb-front", "pb-cover", "pb-office-letters"]), sign = named(["pdfbachat.signature"]), sos = named(["pb-sos"]), prefs = named(["pb-print-shop", "pb-say", "pb-upi", "pb-scan", "pb-packs", "pb-paper", "pb-limits", "pb-rules", "pb-steps", "pb-slides", "pb-labels", "pb-recipes", "pb-gemini-key", "pb-fav", "pb-rec", "pb-task", "pb-last", "pb-ocr-lang", "pb-marks", "pb-theme", "pb-look", "pb-ease", "pb-size"], ["pb-gemini-key", "pb-zooms"], PLACE);
+const desk = named(["pb-desk", "pb-tabs"], ["pb-off", "pb-versions"]), drafts = named(["pb-cv", "pdfbachat-doc", "pb-hand", "pb-cert", "pb-letters", "pb-bubble", "pb-front", "pb-cover", "pb-office-letters"]), sign = named(["pdfbachat.signature"]), sos = named(["pb-sos"]), prefs = named(["pb-covers", "pb-print-shop", "pb-say", "pb-upi", "pb-scan", "pb-packs", "pb-paper", "pb-limits", "pb-rules", "pb-steps", "pb-slides", "pb-labels", "pb-recipes", "pb-gemini-key", "pb-fav", "pb-rec", "pb-task", "pb-last", "pb-ocr-lang", "pb-marks", "pb-theme", "pb-look", "pb-ease", "pb-size"], ["pb-gemini-key", "pb-zooms"], PLACE);
 /** Bills and invoices: count is what has to be typed to remove them without a backup. */
 const book = (key, file, screen, what, fits) => ({
   key, file, screen, fits, keep: true, named: { list: [key], tab: [] },

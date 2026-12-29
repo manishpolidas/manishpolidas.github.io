@@ -1,0 +1,10 @@
+/* How many are left, in Shop billing: a line in the item button, and the list above the sales. Wide pages put the open list beside the sales */
+.posg .stk-tag{color:var(--ink)}.posg .stk-tag.low,.stk-left.low,.stk-head.low{font-weight:700}
+.stk-sign{display:inline-grid;place-items:center;width:1.25em;height:1.25em;margin-inline-end:5px;border-radius:50%;background:var(--red);color:var(--face);font-style:normal;font-weight:800;font-size:.85em;line-height:1}
+.stk{border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:16px}.stk h3{margin-top:14px}.stk .btn,.stk-rows .btn,.stk-over .btn,.stk-picks .btn{min-height:44px}.stk-head{margin:4px 0;font-size:18px}
+.stk .tools{margin:14px 0 0}.stk-rows{list-style:none;margin:8px 0 12px;padding:0}.stk-rows>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair)}.stk-rows b{overflow-wrap:anywhere}.stk-rows small{color:var(--muted);font-size:14px}.stk-rows div>small:last-child,.stk-left{display:block}.stk-rows .acts{margin:0}
+.work .stk-cat{margin-top:4px}h3:has(~.stk-cat){margin:22px 0 8px}
+.stk-over{border-inline-start:4px solid var(--red);padding:2px 0 2px 14px;margin-top:16px}.stk-over p{margin:8px 0}.stk-over .btn{margin-inline-start:4px}
+.stk-picks{display:grid;gap:8px;margin:12px 0}.stk-picks .btn{justify-content:flex-start;text-align:start;overflow-wrap:anywhere}.stk-picks small{font-weight:400;color:var(--muted)}.stk-dlg input,.stk-dlg select{width:100%;min-height:44px}.stk-who{overflow-wrap:anywhere}
+@media(max-width:600px){.stk-rows:not(.stk-cat)>li{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:900px){.step:has(>.stk.open){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0 36px;align-content:start}.step:has(>.stk.open)>div:not(.stk)>h3{margin-top:14px}.step:has(>.stk.open)>h2{grid-column:1/-1}.stk.open{grid-column:2;grid-row:2/9;border-bottom:0;border-inline-start:1px solid var(--hair);padding-inline-start:28px}.step:has(>.stk.open)>:not(h2,.stk){grid-column:1}}

@@ -101,8 +101,9 @@ function seenPart(g) { const c = g.getCropBox(), b = g.getMediaBox(), x = max(c.
 /** The PDF. The page is kept once in it as it was made, so letters stay sharp and can be marked. */
 export async function posterPdf(p, bytes, n, name, { plan = true, words = WORDS } = {}, say) {
   const P = await L.lib(), src = await openLib(bytes), d = await P.PDFDocument.create({ updateMetadata: false }); seenPart(src.getPage(n)); const [f] = await asForms(d, src, [n]); d.setTitle(name);
+  if (plan && p.n > 1) await page(P, d, p.W, p.H, planItems(p, name, words), f); // first, because its line is measured before the rest is printed
   for (let r = 0, i = 0; r < p.R; r++) for (let c = 0; c < p.C; c++) { say?.(0.1 + (0.8 * i++) / p.n, `Sheet ${num(i)} of ${num(p.n)}`); await page(P, d, p.W, p.H, sheetItems(p, r, c, words), f); }
-  if (plan && p.n > 1) await page(P, d, p.W, p.H, planItems(p, name, words), f); return saveBare(d);
+  return saveBare(d);
 }
 /** A picture as a PDF of one page, the right way up. */
 async function picPdf(b) {
@@ -143,7 +144,7 @@ function mount(root) {
   let turn = 0;
   async function look(i) {
     const my = me, t = ++turn; at = i; const r = await job(m, null, async (say) => { say(0.5, "Drawing the page"); const g = await js.getPage(i + 1), v = g.getViewport({ scale: 1 }), c = await render(g, v.width > v.height ? { width: 2200 } : { height: 2200 }); return { c, v }; });
-    if (!r || my !== me || t !== turn) return; pic = r.c; size = [r.v.width, r.v.height]; if (how.value === "own" && lastSize) fields({ w: lastSize, h: lastSize / q() }); ans.hidden = go.hidden = false; draw1();
+    if (!r || my !== me || t !== turn) return; pic = r.c; size = [r.v.width, r.v.height]; if (how.value === "own" && lastSize) fields({ w: lastSize, h: lastSize / q() }); const firstLook = ans.hidden; ans.hidden = go.hidden = false; draw1(); if (firstLook && matchMedia("(max-width:760px)").matches) big.scrollIntoView();
   }
   const opts = () => ({ paper: paper.value, margin: edge.value * MM, overlap: over.value * MM });
   function step(d) { if (!p) return; const was = p.n, o = opts(); let v = how.value === "own" ? was : n; const N = (k) => bySheets(k, q(), { ...o, fill: fillOn() }).n; if (how.value === "own") v += d; else do v += d; while (v > 0 && v <= ASK && N(v) === was); if (v < 1 || v > ASK) return; n = d < 0 && !fillOn() ? N(v) : v; how.set([4, 6, 9, 16].includes(n) ? n : undefined, true); draw1(); }
@@ -175,7 +176,7 @@ function mount(root) {
     const my = me, z = p, x = f, s = sig(), i = at, pl = plan.checked && z.n > 1, w = { ...words }; if (z.n > ASK && !(await dialog(`Print ${many(z.n, "sheet")}?`, el("p", {}, "That is a lot of paper. You can also choose a smaller size."), [{ label: `Make ${many(z.n, "sheet")}`, value: () => true }, { label: "Go back", ghost: true, value: () => null }]))) return;
     out1.hidden = true; const name = stem(x.name) + (pages > 1 ? `, ${num(i + 1)}` : ""), b = await job(m, go, (say) => posterPdf(z, src, i, name, { plan: pl, words: w }, say)); if (!b || my !== me) return; out1.used = s;
     const d = (v) => String(round(v / (first === "in" ? IN : 10 * MM))), file = `${stem(x.name)}${pages > 1 ? `-page-${i + 1}` : ""}-poster-${d(min(z.w, z.S))}x${d(min(z.h, z.T))}${first}-${PAPER[z.paper][0]}.pdf`;
-    results(out1, [out(file, b)], { did: "Poster on many sheets", note: `${many(z.n, "sheet")}${pl ? " and a plan" : ""}, ${PAPER[z.paper][0]}. Print on one side of the paper only. In the print window choose 100%, not Fit.${pl ? " Print the plan first and measure its line." : ""}` });
+    results(out1, [out(file, b)], { did: "Poster on many sheets", note: `${many(z.n, "sheet")}${pl ? " and a plan" : ""}, ${PAPER[z.paper][0]}. Print on one side of the paper only. In the print window choose 100%, not Fit.${pl ? " Print page 1 first, it is the plan, and measure its line." : ""}` });
   }
   let raf; new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paintWall); }).observe(wall); new MutationObserver(paintWall).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-look", "data-size"] });
   return sh.dz;

@@ -76,9 +76,11 @@ function lay(v, d, s, rtl) {
   const side = D === "two", X = side ? 224 : M, cw = W - X - M, extra = v.foot || v.made ? 20 : 0, bottom = H - (D === "frame" ? 50 : 44) - extra, gap = (D === "quiet" ? 1.5 : 1.15) * Z;
   const flow = (x, w, y) => ({ x, w, y, p: 0, notch: 0, get now() { return this.p === 0 && this.y < this.notch ? this.w - 124 : this.w; }, need(h) { if (this.y + h > bottom && this.y > M + 1) { this.p++; this.y = M; } on(this.p); } });
   const add = (f, b, c, mid, room = f.now, dx = 0) => { b.put(0, 0).forEach((_, i) => { f.need(b.line); const it = b.put(f.x + dx, f.y - i * b.line, c, room, mid)[i]; on(f.p).push(it); f.y += b.line; }); };
+  // One width for the words on the left on the whole page, so that all values stand under each other.
+  const LW = max(0, ...v.parts.filter((p) => !side || !own(p)).flatMap((p) => p.rows.filter((r) => r.l).map((r) => wide(R, r.l) * Z)));
   function section(f, p, stack) {
     const h = piece(B, p.head, Z * 1.12, f.now), one = p.rows[0]; if (p.head) { f.need(h.h + Z * 2.6); add(f, h, D === "quiet" ? SOFT : col); if (D !== "quiet") { on(f.p).push({ d: rect(f.x, f.y + 1, f.now, 0.7), f: tint(col, 0.55) }); f.y += 4; } f.y += Z * 0.35; } if (!one) return;
-    const words = p.rows.filter((r) => r.l), lw = stack ? 0 : min(max(0, ...words.map((r) => wide(R, r.l) * Z)) + Z * 1.4, f.w * 0.36);
+    const words = p.rows.filter((r) => r.l), lw = stack ? 0 : min(LW + Z * 1.4, f.w * 0.36);
     for (const r of p.rows) {
       const w = f.now, l = r.l && piece(R, r.l, stack ? Z * 0.88 : Z, stack ? w : lw - Z * 0.8), b = piece(R, r.v, Z, stack || !words.length ? w : w - lw);
       if (stack || !l) { if (l) { f.need(l.h + b.line); add(f, l, SOFT); } add(f, b, INK, 0, w, stack || !words.length ? 0 : lw); }

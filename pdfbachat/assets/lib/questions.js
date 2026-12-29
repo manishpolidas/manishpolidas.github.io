@@ -110,12 +110,18 @@ async function mount(root) {
   const W = () => ({ marks: d.words.marks, or: d.words.or, section: d.words.section });
   function read() { items = parse(d.text, W()); c = count(items, { restart: d.restart, words: d.words, want: d.want }); }
   function store() { d.text = write(items, W()); box.value = d.text; touch(); }
-  function turn(v) { how = v; typing.hidden = v !== "text"; cards.hidden = v !== "cards"; picB.hidden = v !== "text"; if (v === "cards") { read(); store(); read(); if (!items.length) { items.push(blank()); open = 0; } deal(); } else on = null; show(); }
+  function turn(v) { how = v; typing.hidden = v !== "text"; cards.hidden = v !== "cards"; picB.hidden = v !== "text"; if (v === "cards") { read(); store(); read(); if (!items.length) { items.push(blank()); open = 0; recount(); } deal(); } else on = null; show(); }
   const blank = () => { const p = items.filter((x) => x.type === "q").at(-1); return { type: "q", text: "", items: p && !p.parts ? p.items.map(() => ({ t: "", ok: false, marks: null })) : [], parts: "", marks: p?.given ? null : p?.marks ?? null, pics: [], space: p?.space ? { ...p.space } : null, or: false, ans: "" }; };
   function insert(x) { const at = open >= 0 && open < items.length ? open + 1 : items.length; items.splice(at, 0, x); open = at; changed("first"); }
   /** After a change of order or kind the text is written and the cards are dealt again. The empty question stays, though its text can not be read back. */
   function changed(focus) { store(); recount(); deal(focus); }
   function recount() { c = count(items, { restart: d.restart, words: d.words, want: d.want }); }
+  /** A whole paper pasted into one card is read as in "Type it all". */
+  cards.addEventListener("paste", (e) => {
+    if (e.target.tagName !== "TEXTAREA" || open < 0) return; const t = e.clipboardData?.getData("text/plain") || ""; if (t.split("\n").filter((l) => /^\s*(q(uestion)?\s*)?\p{Nd}{1,3}\s*[.):]/iu.test(l)).length < 2) return;
+    const more = parse(t, W()), n = more.filter((x) => x.type === "q").length; if (n < 2) return; e.preventDefault(); const was = [...items], x = items[open], empty = x.type === "q" && !x.text.trim() && !x.items.some((q) => q.t) && !x.pics?.length; items.splice(empty ? open : open + 1, empty ? 1 : 0, ...more); open = -1; changed();
+    const s = more.filter((y) => y.type === "head").length; toast(`Read as ${n} questions${s ? ` in ${s} section${s === 1 ? "" : "s"}` : ""}.`, { label: "Undo", run: () => { items = was; open = was.indexOf(x); changed(); } }); cards.querySelector(".qp-top")?.focus();
+  });
   function drop(i) { const was = [...items]; items.splice(i, 1); open = -1; changed(); toast("Removed.", { label: "Undo", run: () => { items = was; changed(); } }); (cards.querySelectorAll(".qp-top")[min(i, items.length - 1)] || cards.querySelector(".btn"))?.focus(); }
   function move(i, by) { const j = i + by; if (j < 0 || j >= items.length) return; [items[i], items[j]] = [items[j], items[i]]; if (open === i) open = j; else if (open === j) open = i; changed(); const b = cards.querySelectorAll(".qp-card")[j]; (b?.querySelector(by < 0 ? ".qp-up:not(:disabled)" : ".qp-dn:not(:disabled)") || b?.querySelector(".qp-top"))?.focus(); }
   const title = (x) => (x.type === "q" ? x.text.replace(/\s+/g, " ") || "New question" : x.type === "head" ? x.text || "New section" : x.type === "read" ? x.text || "Text to read" : x.text), tag = (x) => (x.type === "q" ? `${x.or ? "Or, " : ""}${x.no}.` : x.type === "head" ? "Section" : x.type === "read" ? "Text" : "Note");

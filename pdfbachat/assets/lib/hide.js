@@ -228,25 +228,35 @@ function mount(root) {
     P?.spots.forEach((x, i) => els.get(x.id)?.setAttribute("aria-label", `Hidden spot ${i + 1} of ${n}, ${x.oval ? "oval" : "box"}, ${x.blocks ? "large blocks" : "solid colour"}`));
   }
 
+  const blurry = (l) => l.reduce((a, p) => a + p.spots.filter((s) => s.blocks).length, 0);
+  /** Solid colour is gone for good. Of blocks we never say that: a face can still be made out in them. */
+  function how(l, sum) {
+    const b = blurry(l), a = sum - b, to = `in the new ${l.length > 1 ? "files" : "file"}`, tip = "can sometimes be guessed", plates = "For number plates and papers use solid colour.";
+    return !b ? `${sum === 1 ? "The spot you marked is" : `The ${sum} spots you marked are`} painted over for good ${to}.` : !a ? `${sum === 1 ? "The spot you marked is" : `The ${sum} spots you marked are`} covered with large blocks ${to}. Blocks ${tip}. ${plates}` : `${plural(a, "spot")} ${a === 1 ? "is" : "are"} painted over for good ${to}. ${b} ${b === 1 ? "is" : "are"} covered with large blocks, which ${tip}. ${plates}`;
+  }
+  /** Every spot of blocks becomes solid. One Undo for each photo takes it back. */
+  function solid(l) { for (const p of l) if (p.spots.some((s) => s.blocks)) { p.past.push(JSON.stringify(p.spots)); for (const s of p.spots) s.blocks = false; p.why = null; p.dirty = true; } next.blocks = false; draw(); }
+
   /** Makes the new files first, then shows exactly those for a last look. Nothing is saved before that. */
   async function save() {
     if (saving) return; const l = [...photos], sum = l.reduce((a, p) => a + p.spots.length, 0); if (!sum) { m.fail(new UserError("Nothing is hidden yet. Draw over a face or a plate first."), false); return; } saving = true; state(); stale(); work.inert = true;
     try {
       const outs = []; for (const [i, p] of l.entries()) { m.set((i + 0.4) / l.length, l.length > 1 ? `Hiding, photo ${i + 1} of ${l.length}` : "Hiding"); await tick(); try { outs.push(await make(p, l.length > 1 ? `photo-${i + 1}-hidden` : "photo-hidden")); } catch (e) { throw e instanceof UserError && l.length > 1 ? new UserError(`Photo ${i + 1}: ${e.message}`) : e; } }
-      m.done(); work.inert = false; const go = await look(l, outs); if (go !== true) { if (typeof go === "number") await show(go); return; }
+      m.done(); work.inert = false; const go = await look(l, outs); if (go === "solid") { solid(l); saving = false; return save(); } if (go !== true) { if (typeof go === "number") await show(go); return; }
       for (const p of l) p.dirty = false; const small = outs.some((o) => /made smaller/.test(o.note));
-      results(res, outs, { did: `Hid ${plural(sum, "spot")}`, zip: "photos-hidden", note: `${sum === 1 ? "The spot you marked is" : `The ${sum} spots you marked are`} painted over for good in the new ${l.length > 1 ? "files" : "file"}. Place, time and camera details were not carried over, and the new name is plain because names often hold a date. Your old ${l.length > 1 ? "photos on this device are" : "photo on this device is"} not changed, so share the new ${l.length > 1 ? "ones" : "one"}.${small ? " Some detail was lost because this device could not hold the full size." : ""}` });
+      results(res, outs, { did: `Hid ${plural(sum, "spot")}`, zip: "photos-hidden", note: `${how(l, sum)} Place, time and camera details were not carried over, and the new name is plain because names often hold a date. Your old ${l.length > 1 ? "photos on this device are" : "photo on this device is"} not changed, so share the new ${l.length > 1 ? "ones" : "one"}.${small ? " Some detail was lost because this device could not hold the full size." : ""}` });
+      if (blurry(l)) res.querySelector(".acts")?.after(el("p.acts", {}, button("Make all solid", () => { solid(l); save(); })));
       [...res.querySelectorAll(".acts .btn")].find((b) => /^Download/.test(b.textContent))?.click();
     } catch (e) { m.fail(e, false); } finally { saving = false; work.inert = false; state(); }
   }
   /** "Look once more": the new files themselves, at full size. Gives true to save, a number to go back to that photo. */
   async function look(l, outs) {
-    let i = 0, whole = false, jump = null; const urls = outs.map((o) => URL.createObjectURL(o.blob)), im = el("img", { alt: "The new photo, with your spots hidden" }), pane = el("div.hp-big", { tabindex: "0", role: "region", "aria-label": "The new photo. Scroll to look around." }, im), many = l.length > 1, bare = l.map((p, n) => (p.spots.length ? 0 : n + 1)).filter(Boolean);
+    let i = 0, whole = false, jump = null, all = false; const urls = outs.map((o) => URL.createObjectURL(o.blob)), im = el("img", { alt: "The new photo, with your spots hidden" }), pane = el("div.hp-big", { tabindex: "0", role: "region", "aria-label": "The new photo. Scroll to look around." }, im), many = l.length > 1, bare = l.map((p, n) => (p.spots.length ? 0 : n + 1)).filter(Boolean);
     const name = el("b", { role: "status" }), a = button("Previous", () => put(i - 1)), b = button("Next", () => put(i + 1)), full = button("", () => { whole = !whole; place(); });
     const place = () => { full.textContent = whole ? "Full size" : "Whole photo"; pane.classList.toggle("whole", whole); im.style.width = whole ? "" : im.naturalWidth / (devicePixelRatio || 1) + "px"; if (!whole) { pane.scrollLeft = (pane.scrollWidth - pane.clientWidth) / 2; pane.scrollTop = (pane.scrollHeight - pane.clientHeight) / 2; } };
     const put = (n) => { i = clamp(n, 0, l.length - 1); name.textContent = `Photo ${i + 1} of ${l.length}, ${l[i].spots.length}\u00a0hidden`; a.disabled = !i; b.disabled = i === l.length - 1; im.onload = place; im.src = urls[i]; };
-    const body = el("div.hp-look", {}, el("p", {}, "Faces and numbers also hide in mirrors, windows, name boards and screens. Look at all of it before you share."), bare.length > 0 && el("p.bad", {}, `Nothing is hidden on ${bare.length === 1 ? "photo" : "photos"} ${bare.slice(0, 12).join(", ")}${bare.length > 12 ? " and more" : ""}.`), many && el("div.hp-nav", {}, a, name, b), el("div.hp-full", {}, full), pane); put(bare.length && many ? bare[0] - 1 : 0);
-    const go = await dialog("Look once more", body, [{ label: many ? `Save ${l.length} photos` : "Save photo", value: () => true }, { label: "Hide more", ghost: true, value: () => ((jump = i), "back") }]); im.onload = null; for (const u of urls) URL.revokeObjectURL(u); return go === true ? true : jump;
+    const body = el("div.hp-look", {}, el("p", {}, "Faces and numbers also hide in mirrors, windows, name boards and screens. Look at all of it before you share."), bare.length > 0 && el("p.bad", {}, `Nothing is hidden on ${bare.length === 1 ? "photo" : "photos"} ${bare.slice(0, 12).join(", ")}${bare.length > 12 ? " and more" : ""}.`), blurry(l) > 0 && el("p", {}, "Blocks can sometimes be guessed. ", button("Make all solid", (e) => { all = true; e.currentTarget.closest("form").querySelector(".acts .btn").click(); }, ".ghost.small")), many && el("div.hp-nav", {}, a, name, b), el("div.hp-full", {}, full), pane); put(bare.length && many ? bare[0] - 1 : 0);
+    const go = await dialog("Look once more", body, [{ label: many ? `Save ${l.length} photos` : "Save photo", value: () => true }, { label: "Hide more", ghost: true, value: () => ((jump = i), "back") }]); im.onload = null; for (const u of urls) URL.revokeObjectURL(u); return all ? "solid" : go === true ? true : jump;
   }
   return { take: dz.take };
 }

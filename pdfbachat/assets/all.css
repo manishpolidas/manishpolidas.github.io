@@ -451,6 +451,11 @@ html[data-look=strong] .cs-c .cs-p{box-shadow:inset 0 0 0 5px var(--acc)}html[da
 @media(max-width:999px){.cmt-dock{display:none}}
 @media(max-width:480px){.cmt-body{padding-inline-start:0}.cmt-state{display:flex;width:100%}.cmt-state button{flex:1 1 auto;padding:0 6px}.cmt-ask .acts .btn{flex:1 1 100%}}
 @media(max-width:640px){.cmt .run .acts{flex-wrap:nowrap;gap:8px}.cmt .run .btn{padding:0 10px;flex:1}}
+.cmt .run .acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.cmt .run .acts .btn{padding:0 10px}
+.cmt-bar{display:flex;gap:8px;align-items:center;margin-top:8px}.cmt-row{flex:1;padding:0}.cmt-only:not(:empty){display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.cmt-only .btn{min-height:44px;max-width:100%}.cmt-only bdi{overflow-wrap:anywhere}
+@media(min-width:641px){.cmt-sb,.cmt-only,.cmt-only:not(:empty){display:none}}
+@media(max-width:640px){.cmt-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px;margin:-4px 0 -4px -4px}.cmt-row .btn{flex:none;padding:0 14px}.cmt-sb{flex:none;min-height:44px;padding:0 14px}.cmt-sift:not(.cmt-up){display:none}.cmt-sift.cmt-up{margin-top:8px;padding:2px 12px 10px;border:1px solid var(--rule);border-radius:var(--br)}}
+.cmt-list button,.cmt-list input,.cmt-bare button{scroll-margin:20px 0 120px}
 
 .verdict.cmdiff{background:var(--band);color:#fff}.cmstage.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cmpane{border:1px solid var(--ink);background:var(--bg);max-height:min(76vh,820px);overflow:auto;margin-top:4px;position:relative}.cmpane>p{padding:14px}.cmpane canvas{width:100%;height:auto;display:block;background:#fff}
 .cmpg{position:relative}.cmpg i{position:absolute;mix-blend-mode:multiply;cursor:pointer}.cmpg i.del,.cmkey i.del{background:#FFB4A8}.cmpg i.ins,.cmkey i.ins{background:#A9CBFF}.cmpg i.now{outline:2px solid #17130F;outline-offset:1px}.cmkey i{display:inline-block;width:14px;height:14px;vertical-align:-2px;border:1px solid var(--rule)}.cmkey i.del{background:#D72814}.cmkey i.ins{background:#005ADC}

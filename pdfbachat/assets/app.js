@@ -69,5 +69,8 @@
     fav.onclick = () => { const f = get("pb-fav"); set("pb-fav", f.includes(tool) ? f.filter((x) => x !== tool) : [...f, tool]); show(); }; show();
   }
   if ("BroadcastChannel" in window) new BroadcastChannel("pdfbachat-clear").onmessage = (e) => import(base + "assets/lib/clean.js").then((m) => m.stop(e.data)); // "Clear this browser" in another tab
-  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register(base + "sw.js", { scope: base });
+  if ("serviceWorker" in navigator) {
+    const sw = navigator.serviceWorker, v = new URL(src).searchParams.get("v"), tell = () => sw.controller?.postMessage({ v }); // which version this page is, so that it never gets parts of another one
+    tell(); sw.addEventListener("controllerchange", tell); if (location.protocol === "https:") sw.register(base + "sw.js", { scope: base });
+  }
 })();

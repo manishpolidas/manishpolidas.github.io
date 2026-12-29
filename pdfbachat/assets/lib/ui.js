@@ -28,7 +28,23 @@ export async function askPassword(name, bad) {
   const i = el("input", { type: "password", autocomplete: "off", "aria-label": "Password", placeholder: "Password" });
   return dialog("This PDF is locked", el("div", {}, el("p", {}, `Enter the password for “${name}”. It is used on this device only.`), bad && el("p.bad", {}, "That password did not work."), i), [{ label: "Open", value: () => i.value }, { label: "Leave it out", ghost: true, value: () => null }]);
 }
+/** A part of the site did not load: the file is not to blame. parts.online: set by offline.js, says whether the site answers. */
+export const parts = { text: "A part of this tool could not be loaded. Your file is fine. Connect to the internet and try again.", online: null, last: null };
+const OWNNET = /did(?: not|n’t|n't) (?:load|start)\b.*connection/i, lost = (e) => (e instanceof UserError ? OWNNET.test(e.message) : /dynamically imported module|importing a module script|module script failed|fake worker failed|^Failed to fetch|^NetworkError when|^Load failed$/i.test(e?.message || ""));
+addEventListener("click", (e) => { const b = e.isTrusted && e.target.closest?.("#tool button"); if (b && !b.closest(".fx,.ofl")) parts.last = b; }, true);
+/** "Try again" for a part that did not load. again: what to do, else the last button of the tool is pressed once more. */
+function retry(again, before) {
+  if (before) { const n = retry(again); parts.online?.().then((on) => on && n.replaceChildren(el("span.small", { role: "status" }, "There is internet now, but the part is still missing. Reload the page and choose your file again."), el("button.btn.ghost.small.fx-b", { type: "button", onclick: () => location.reload() }, "Reload the page"))); return n; } // the browser remembers that the part was missing, and only a fresh page helps
+  const say = el("span.small", { role: "status" }), b = el("button.btn.ghost.small.fx-b", { type: "button", onclick: async () => {
+    b.disabled = true; say.textContent = "Looking for the internet"; const on = !parts.online || (await parts.online()); b.disabled = false;
+    if (!on) { say.textContent = "Still no internet."; return b.focus(); }
+    if (again?.isConnected === false || again?.disabled) { say.textContent = "There is internet now. Do the last step again."; return; }
+    retry.at = Date.now(); again?.click ? again.click() : again ? again() : (say.textContent = "There is internet now. Do the last step again.");
+  } }, "Try again"); return el("div.fx", {}, b, say);
+}
+const again2 = () => Date.now() - (retry.at || 0) < 90000;
 export function errorText(e) {
+  if (lost(e) && !(e instanceof UserError)) { console.warn(e); return parts.text; }
   if (e instanceof UserError || e?.name === "UserError") return e.message;
   console.error(e);
   if (/memory|allocation|too large/i.test(e?.message)) return "This device ran out of memory. Try fewer pages or a lower quality.";
@@ -113,7 +129,7 @@ export function meter({ stop: can = false } = {}) {
   };
   if (st) st.pressed = () => left?.off();
   return { box, get stopping() { return !!st?.off; }, set(p, t, end) { if (st?.off) throw new Stopped(); st?.start(); clear(); work(box); if (box.hidden) over(); note(p, t, end); box.hidden = false; box.classList.remove("bad"); bar.style.width = Math.round(Math.min(1, Math.max(0.02, p || 0)) * 100) + "%"; if (t) txt.textContent = t; }, done() { if (st?.off) throw new Stopped(); st?.end(); over(); clear(); stop(box); box.hidden = true; }, async fail(e, x, o = {}) {
-    const off = st?.end(); over(); clear(); stop(box); if (off || e?.name === "Stopped") { box.hidden = false; box.classList.remove("bad"); box.classList.add("st-end"); txt.textContent = o.say || STILL; if (o.acts) txt.after(el("div.fx.st-more", {}, o.acts)); st?.focus(); return; } const me = n; box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e);
+    const off = st?.end(); over(); clear(); stop(box); if (off || e?.name === "Stopped") { box.hidden = false; box.classList.remove("bad"); box.classList.add("st-end"); txt.textContent = o.say || STILL; if (o.acts) txt.after(el("div.fx.st-more", {}, o.acts)); st?.focus(); return; } const me = n; box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e); if (lost(e)) { txt.after(retry(parts.last, again2())); return; }
     const odd = /^That did not work/.test(txt.textContent), here = x === false ? null : x || pageNow(e), h = await help(); if (me !== n) return;
     const r = here && (await h?.remedy(e, here).catch(() => null)); if (me !== n) return;
     const bk = !r?.label && wayBack(); if (r) txt.textContent = r.say; else if (odd) txt.textContent = "That did not work on this file. Try it on another device or browser.";
@@ -146,11 +162,11 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
   async function take(list) {
     let fs = [...list]; if (!fs.length) return;
     err.hidden = true; fixes.replaceChildren(); strip.remove();
-    const bad = fs.filter((f) => !ok(f)), rows = [], slots = [], locked = [], out = []; fs = fs.filter(ok);
+    const bad = fs.filter((f) => !ok(f)), rows = [], slots = [], locked = [], out = [], away = []; fs = fs.filter(ok);
     if (!multi && fs.length > 1) { toast(`This tool opens one file at a time, so only “${fs[0].name}” was opened.`); fs = fs.slice(0, 1); }
     box.classList.add("busy"); btn.disabled = true; btn.textContent = "Opening…";
     const held = () => (api.others ? api.others() : multi ? mine.map((x) => x.file) : []), had = held().length, unsaved = () => api.others || !used || !document.body.classList.contains("busy") ? "" : multi ? "The files that are open here can come back with you. Changes made on this page are not kept." : "What is open on this page is not kept. Save it first if you need it.";
-    const fail = async (e, f, i) => { const r = await (await help())?.remedy(e, { id: HERE(), file: f, mended: mended[f.name], ...along(held, 0, { multi, accept }) }).catch(() => null); out.push([i, r?.say || errorText(e), r?.label && r]); };
+    const fail = async (e, f, i) => { if (lost(e)) return void away.push([e, f]); const r = await (await help())?.remedy(e, { id: HERE(), file: f, mended: mended[f.name], ...along(held, 0, { multi, accept }) }).catch(() => null); out.push([i, r?.say || errorText(e), r?.label && r]); };
     if (bad.length) { const h = await help(); rows.push(...((await h?.wrongKind(bad, { id: HERE(), takes: ok, want }).catch(() => null)) || [{ say: `Left out ${bad.map((f) => "“" + f.name + "”").join(", ")}: this tool takes ${want}.` }])); }
     for (const [i, f] of fs.entries()) try {
       if (fs.length > 2) btn.textContent = `Opening ${i + 1} of ${fs.length}…`;
@@ -170,6 +186,8 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
     const plain = rows.filter((r) => !r.label).map((r) => r.say); if (plain.length) { err.textContent = plain.join(" "); err.hidden = false; }
     const way = (r) => ({ ...along(held, r.at, { multi, accept }), get unsaved() { return unsaved(); } });
     fixes.replaceChildren(...rows.filter((r) => r.label).map((r) => el("div.fx", {}, el("span.bad", {}, r.say), wayOut(r, way(r)))));
+    // Nothing is wrong with these files, so they are taken again as they are.
+    if (away.length) { const f = away.map((x) => x[1]), n = retry(() => take(f), again2()); n.prepend(el("span.bad", {}, errorText(away[0][0]))); fixes.append(n); }
     if (got.length) { used = true; mine = multi ? mine.concat(got) : got; open = { list: mine, multi, accept }; opens.set(api, mine); busy(true); loading = onfiles(got); }
     face();
     // Some tools put this box away once a file is open. The message then stays at the top of the page's work.

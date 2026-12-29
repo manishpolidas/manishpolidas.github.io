@@ -1,5 +1,5 @@
-// node pdfbachat/_src/build.mjs : writes the pages, tools.json, sitemap, manifest and sw.js. Tools and helpers in assets/ are hand-written.
-import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import { fileURLToPath } from "node:url";
+// node pdfbachat/_src/build.mjs : writes the pages, tools.json, sitemap, manifest, offline.json and sw.js. Tools and helpers in assets/ are hand-written.
+import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url";
 import { cats, tools, aliases } from "./tools.mjs"; import { icon } from "./icons.mjs"; import { art, tray, bill, photo } from "./art.mjs";
 const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), B = "/pdfbachat/", U = "https://manishpolidas.github.io/pdfbachat/", N = tools.length;
 const e = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -12,7 +12,7 @@ const css = [path.join(A, "site.css"), ...fs.readdirSync(path.join(A, "lib")).fi
   for (const f of fs.readdirSync(path.join(A, "lib")).filter((f) => f.endsWith(".css"))) for (const r of fs.readFileSync(path.join(A, "lib", f), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/@[^{};]*\{/g, "}").matchAll(/([^{}]+)\{[^{}]*\}/g)) for (const q of r[1].split(",")) { const c = q.trim().match(/^\.([a-z]{2,3})(?=$|[\s>:.[])/)?.[1]; if (c && !shared.has(c)) (own[c] ??= new Set()).add(f); }
   for (const [c, l] of Object.entries(own)) if (l.size > 1) throw new Error(`The style name .${c} is used by ${[...l].join(" and ")}. Give one of them another name.`); }
 fs.writeFileSync(path.join(A, "all.css"), css);
-const ver = crypto.createHash("sha256"); for (const f of walk(A).filter((f) => !f.includes("/vendor/")).sort()) ver.update(fs.readFileSync(f)); ver.update(JSON.stringify(tools)); const v = ver.digest("hex").slice(0, 8);
+const ver = crypto.createHash("sha256"); for (const f of walk(A).filter((f) => !f.includes("/vendor/")).sort()) ver.update(fs.readFileSync(f)); ver.update(JSON.stringify(tools)); for (const f of ["build", "tools", "icons", "art"]) ver.update(fs.readFileSync(path.join(R, "_src", f + ".mjs"))); const v = ver.digest("hex").slice(0, 8);
 const logo = `<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="5" fill="#0D1B5E"/><path d="M7 5.500h7.500l4 4v5M7 5.500v15h6M14.500 5.500v4h4" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 14.500v6M16.400 18.400l2.600 2.600 2.600-2.600" fill="none" stroke="#FFD23F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const by = (c) => tools.filter((t) => t.cat === c), link = (t) => `<a href="${B}${t.id}/">${e(t.name)}</a>`;
 // The two looks, chosen by eye. assets/strong.js and lib/strong.css do the rest.
@@ -59,14 +59,78 @@ w("tools.json", JSON.stringify(tools.map(({ id, cat, mod, name, desc, kw }) => (
 w("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", ...tools.map((t) => t.id + "/"), ...aliases.map((a) => a.id + "/"), "about/"].map((u) => `<url><loc>${U}${u}</loc></url>`).join("")}</urlset>\n`);
 w("manifest.webmanifest", JSON.stringify({ name: "PDFBachat", short_name: "PDFBachat", description: `${N} PDF tools that run on your device`, start_url: B, scope: B, display: "standalone", background_color: "#2546E8", theme_color: "#2546E8", icons: [{ src: B + "assets/icon-192.png", sizes: "192x192", type: "image/png" }, { src: B + "assets/icon-512.png", sizes: "512x512", type: "image/png" }, { src: B + "assets/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }] }));
 w("assets/favicon.svg", logo.replace('width="26" height="26" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""));
-const core = ["", "tools.json", "assets/all.css?v=" + v, "assets/app.js?v=" + v, "assets/size.js?v=" + v, "assets/strong.js?v=" + v, "assets/tool.js", "assets/lib/core.js", "assets/lib/langs.js", "assets/lib/ui.js", "assets/lib/awake.js", "assets/lib/stop.js", "assets/lib/unsaved.js", "assets/lib/time-left.js", "assets/lib/fix.js", "assets/home.js", "assets/tasks.js", "assets/lib/steps.js", "assets/fonts/gabarito-latin-wght-normal.woff2", "assets/favicon.svg"];
-w("sw.js", `// Built by _src/build.mjs. Pages and scripts: network first, saved copy when offline. Engines and fonts: saved copy first.
-const C="pdfbachat-${v}",VEN="pdfbachat-engines-1",B="${B}";
-self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(${JSON.stringify(core)}.map(u=>B+u))))});
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("pdfbachat-")&&x!==C&&x!==VEN).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);if(r.method!=="GET"||u.origin!==location.origin||!u.pathname.startsWith(B))return;
-const ven=/\\/assets\\/(vendor|fonts)\\//.test(u.pathname),put=(n,x)=>{if(x.ok&&x.status===200){const k=x.clone();e.waitUntil(caches.open(n).then(c=>c.put(r,k)))}return x};
-if(ven)e.respondWith(caches.match(r).then(h=>h||fetch(r).then(x=>put(VEN,x))));
-else e.respondWith(fetch(r).then(x=>put(C,x)).catch(()=>caches.match(r,{ignoreSearch:true}).then(h=>h||(r.mode==="navigate"?caches.match(B):Response.error()))))});
+const core = ["", "tools.json", "assets/all.css", "assets/app.js", "assets/size.js", "assets/strong.js", "assets/tool.js", "assets/lib/core.js", "assets/lib/langs.js", "assets/lib/ui.js", "assets/lib/awake.js", "assets/lib/stop.js", "assets/lib/offline.js", "assets/lib/unsaved.js", "assets/lib/time-left.js", "assets/lib/fix.js", "assets/home.js", "assets/tasks.js", "assets/lib/steps.js", "assets/fonts/gabarito-latin-wght-normal.woff2", "assets/favicon.svg"];
+
+/* ---------- offline.json: what each tool needs without internet. The imports are followed here; what no import names is in the lists by hand below. ---------- */
+/** How a tool reads pictures of text: "pick" the languages chosen on its page, "turn" those and Hindi, or fixed codes. A new tool that reads scans has to be added, _src/check-offline.mjs finds a forgotten one. */
+const READS = Object.fromEntries([["pick", "ocr-pdf words-from-picture handwriting-to-pdf pdf-to-handwriting redact-pdf scan-to-pdf compare-pdf search-pdfs right-person statement-total broken-letters view-pdf read-pdf-aloud pdf-word-count pdf-to-word pdf-to-excel pdf-to-powerpoint pdf-to-text pdf-to-html pdf-to-markdown pdf-to-csv pdf-to-json pdf-to-epub summarize-pdf chat-with-pdf flashcards-from-pdf workflow open-zip"], ["turn", "rotate-pdf"], ["eng", "number-cover expense-claim pdf-to-audio"]].flatMap(([how, l]) => l.split(" ").map((id) => [id, how])));
+/** Tools with a model from another site, which this site can neither store nor check. */
+const MODEL = { "transcribe-audio": "speech model", "pdf-to-audio": "voice model" };
+/** These run other tools by name. */
+const RUNS = { workflow: ["workflow"], "upload-pack": ["pack"], "open-zip": ["zipdesk", "zip-acts"], "gst-filing-prep": ["filing"] };
+const files = [], place = new Map(), GZ = /\.(m?js|css|html|json|webmanifest|svg|wasm|ttf|md|txt)$/;
+const no = (p) => { if (place.has(p)) return place.get(p); const b = fs.readFileSync(path.join(R, p || "index.html")); files.push([p, p ? crypto.createHash("sha256").update(b).digest("hex").slice(0, 12) : "", GZ.test(p || "x.html") ? zlib.gzipSync(b).length : b.length, b.length]); place.set(p, files.length - 1); return files.length - 1; };
+const under = (d, skip = /LICENSE|\.txt$/) => fs.readdirSync(path.join(R, d)).sort().map((f) => d + "/" + f).filter((f) => !skip.test(f) && fs.statSync(path.join(R, f)).isFile());
+const seen = {}, uses = (f) => (seen[f] ||= [...new Set([...fs.readFileSync(path.join(R, f), "utf8").matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*|\bnew URL\(\s*)"(\.{1,2}\/[^"]+)"/g)].flatMap(([, u]) => {
+  const p = path.posix.normalize(path.posix.dirname(f) + "/" + u), at = path.join(R, p); if (/^assets\/vendor\/(pdf|tess)/.test(p) || u === "../vendor/") return []; // the PDF engines and the text reader are listed whole
+  if (/^assets\/vendor\/speech/.test(p)) return under("assets/vendor/speech"); if (p === "assets/fonts/hand/") return under("assets/fonts/hand"); if (!fs.existsSync(at) || fs.statSync(at).isDirectory()) throw new Error(`${f} asks for ${u}, which is not there`); return [p];
+}))]);
+const follow = (l) => { const s = new Set(l); for (const f of s) if (/\.js$/.test(f) && !/\/vendor\//.test(f)) uses(f).forEach((x) => s.add(x)); return [...s]; };
+const base = follow([...core, "manifest.webmanifest", "assets/fonts/gabarito-latin-ext-wght-normal.woff2"].filter((f) => !/home\.js|tasks\.js|steps\.js/.test(f))), lib = (m) => `assets/lib/${m}.js`, ids = new Map(tools.map((t) => [t.id, t]));
+const partsOf = (t) => follow([lib(t.mod), ...(RUNS[t.id] || []).flatMap((m) => [...fs.readFileSync(path.join(R, lib(m)), "utf8").matchAll(/"([a-z0-9-]+)"/g)].map((x) => ids.get(x[1])).filter((x) => x && !["ai", "clean", "transcribe"].includes(x.mod)).map((x) => lib(x.mod)))]).filter((f) => !base.includes(f));
+for (const id of [...Object.keys(READS), ...Object.keys(MODEL), ...Object.keys(RUNS)]) if (!ids.has(id)) throw new Error("No such tool: " + id);
+const T5 = "assets/vendor/tesseract/", pdf = ["assets/vendor/pdf-lib.js", ...["", "/cmaps", "/standard_fonts", "/wasm", "/iccs"].flatMap((d) => under("assets/vendor/pdfjs" + d))];
+const offline = { v, base: base.map(no), pdf: pdf.map(no), core: core.map(no), tools: Object.fromEntries(tools.map((t) => [t.id, { parts: partsOf(t).map(no), ...(READS[t.id] && { ocr: READS[t.id] }), ...(MODEL[t.id] && { model: MODEL[t.id] }) }])),
+  ocr: { all: ["tesseract.min.js", "worker.min.js"].map((f) => no(T5 + f)), simd: [no(T5 + "core/tesseract-core-simd-lstm.wasm.js")], relaxed: [no(T5 + "core/tesseract-core-relaxedsimd-lstm.wasm.js")], lang: Object.fromEntries(under(T5 + "lang").map((f) => [path.basename(f).split(".")[0], no(f)])) } };
+for (const f of walk(A)) { const p = path.relative(R, f).split(path.sep).join("/"); if (/\.js$/.test(p) && !/\/vendor\//.test(p)) no(p); } // every script has its fingerprint, also those that no tool page uses
+w("offline.json", JSON.stringify({ ...offline, files }));
+
+w("sw.js", `// Built by _src/build.mjs. Each version of the site has a store of its own, and only files with the right fingerprint go in, so old and new parts never mix. Engines and fonts have one store for all versions.
+// Pages: network first, saved copy when nothing answers. Scripts and styles: from the store of the version the page belongs to. The third store holds notes: which tools were made ready, and which open page has another version than this one.
+const V="${v}",C="pdfbachat-"+V,VEN="pdfbachat-engines-1",NOTE="pdfbachat-engines-0",B="${B}",LIST="${crypto.createHash("sha256").update(fs.readFileSync(path.join(R, "offline.json"))).digest("hex").slice(0, 12)}",HEX=/^pdfbachat-([0-9a-f]{8})$/;
+const isVen=p=>/^assets\\/(vendor|fonts)\\//.test(p),at=(n,p)=>caches.match(B+p,{cacheName:n,ignoreVary:true}),json=async(n,p,d)=>{try{const r=await at(n,p);return r?await r.json():d}catch{return d}};
+const put=async(n,p,b,t)=>(await caches.open(n)).put(B+p,new Response(b,{headers:{"content-type":t||"","content-length":String(b.byteLength)}}));
+const hash=async b=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",b))].slice(0,6).map(x=>x.toString(16).padStart(2,"0")).join("");
+const verOf=t=>/app\\.js\\?v=([0-9a-f]{8})/.exec(t)?.[1],right=async(b,h)=>h?await hash(b)===h:verOf(new TextDecoder().decode(b))===V;
+// Gives up when no answer has begun after a while: some networks say nothing at all.
+const net=(r,o={},ms=20000)=>{const a=new AbortController,t=setTimeout(()=>a.abort(),ms);return fetch(r,{...o,signal:a.signal}).finally(()=>clearTimeout(t))};
+async function got(p,h){for(const cache of["default","reload"]){const x=await net(B+p,{cache});if(!x.ok)throw new Error(p+" "+x.status);const b=await x.arrayBuffer();if(await right(b,h))return[b,x.headers.get("content-type")]}throw new Error(p+" is of another version")}
+let M;const list=()=>M||=(async()=>{let m=await json(C,"offline.json");if(!m){const[b,t]=await got("offline.json",LIST);await put(C,"offline.json",b,t);m=JSON.parse(new TextDecoder().decode(b))}m.by=new Map(m.files.map(f=>[f[0],f[1]]));return m})().catch(e=>{M=null;throw e});
+/* Which page has which version. A page that is not listed has this one. */
+let T;const tabs=()=>T||=json(NOTE,"offline-tabs",{}),keep=t=>put(NOTE,"offline-tabs",new TextEncoder().encode(JSON.stringify(t)),"application/json");
+const young=new Map,mark=async(id,v)=>{if(!id)return;young.set(id,Date.now());const t=await tabs();if((t[id]||V)===v)return;if(v===V)delete t[id];else t[id]=v;await keep(t)};
+/* A new version: its own parts, and those of every tool that was made ready, are fetched before the old ones go. If one is missing, the old version stays whole and in charge. */
+self.addEventListener("install",e=>e.waitUntil((async()=>{
+const m=await list(),want=new Map,add=(p,h)=>want.set(p,h);for(const i of m.core)add(m.files[i][0],m.files[i][1]);
+if(await caches.has(NOTE))for(const r of await(await caches.open(NOTE)).keys()){if(!r.url.includes("/offline-ready/"))continue;const n=await json(NOTE,new URL(r.url).pathname.slice(B.length)),t=n&&m.tools[n.id];if(!t)continue;
+for(const i of[...m.base,...m.pdf,...t.parts])add(m.files[i][0],m.files[i][1]);for(const p of n.more)if(m.by.has(p))add(p,m.by.get(p));add(n.page,"")}
+const olds=(await caches.keys()).filter(k=>HEX.test(k)&&k!==C),q=[...want];
+await Promise.all(Array.from({length:6},async()=>{while(q.length){const[p,h]=q.shift(),n=isVen(p)?VEN:C;if(await at(n,p))continue;let ok=false;
+if(h&&n===C)for(const o of olds){const r=await at(o,p);if(!r)continue;const b=await r.arrayBuffer();if(await hash(b)===h){await put(C,p,b,r.headers.get("content-type"));ok=true;break}}
+if(!ok){const[b,t]=await got(p,h).catch(e=>{q.length=0;throw e});await put(n,p,b,t)}}}));
+self.skipWaiting()})()));
+/* Pages that are still open keep the store of their version. */
+async function sweep(all){const t=await tabs(),live=new Set((await self.clients.matchAll({type:"window",includeUncontrolled:true})).map(w=>w.id)),n=Object.keys(t).length;for(const id in t)if(!live.has(id)&&!(Date.now()-young.get(id)<60000))delete t[id];if(Object.keys(t).length<n)await keep(t);const use=new Set(Object.values(t)),was=await json(NOTE,"offline-versions",[]);for(const k of await caches.keys()){const v=HEX.exec(k)?.[1];if(v&&v!==V&&!use.has(v)&&(all||was.includes(v)))await caches.delete(k)}}
+self.addEventListener("activate",e=>e.waitUntil((async()=>{
+const was=await json(NOTE,"offline-versions",[]),old=was.filter(v=>v!==V).at(-1),any=(await caches.keys()).some(k=>HEX.test(k)&&k!==C),t=await tabs(),live=await self.clients.matchAll({type:"window",includeUncontrolled:true}),n={};
+for(const w of live){const v=t[w.id]||(old||(any?"net":V));if(v!==V)n[w.id]=v}T=n;await keep(n);
+await put(NOTE,"offline-versions",new TextEncoder().encode(JSON.stringify([...was.filter(v=>v!==V),V].slice(-6))),"application/json");
+for(const k of await caches.keys())if(/^pdfbachat-engines-\\d+$/.test(k)&&k!==VEN&&k!==NOTE)await caches.delete(k);
+await sweep(true);await self.clients.claim()})()));
+self.addEventListener("message",e=>{const d=e.data||{};if(d.v)e.waitUntil(mark(e.source?.id,d.v).then(async()=>{const p=new URL(e.source.url).pathname.slice(B.length).replace(/index\\.html$/,"");if(d.v===V&&!await at(C,p)){const[b,t]=await got(p,"");await put(C,p,b,t)}}).catch(()=>{}));if(d.ask&&e.ports[0]){e.ports[0].postMessage(V);if(d.take)self.clients.claim().catch(()=>{})}});
+async function page(e,p){
+const saved=await at(C,p),x=fetch(e.request).then(async r=>{if(!r.ok||!/html/.test(r.headers.get("content-type")||""))return r;const b=await r.clone().arrayBuffer(),v=verOf(new TextDecoder().decode(b));if(v)await mark(e.resultingClientId,v);if(v===V)e.waitUntil(put(C,p,b,r.headers.get("content-type")));return r});
+try{return await(saved?Promise.race([x,new Promise((_,no)=>setTimeout(()=>no(new Error("slow")),6000))]):x)}catch{x.catch(()=>{});await mark(e.resultingClientId,V);return saved||await at(C,"")||Response.error()}}
+async function part(e,p,v){
+const id=e.clientId,own=v||(id&&(await tabs())[id])||V;
+if(own!==V)return(own!=="net"&&await at("pdfbachat-"+own,p))||net(e.request,{cache:"no-cache"}); // the browser may still hold the file of another version
+const h=await at(C,p);if(h)return h;let m;try{m=await list()}catch{return net(e.request)}
+const f=m.by.get(p),r=await net(e.request);if(!f||!r.ok)return r;const b=await r.clone().arrayBuffer();if(await right(b,f)){e.waitUntil(put(C,p,b,r.headers.get("content-type")));return r}
+return got(p,f).then(([b,t])=>{e.waitUntil(put(C,p,b,t));return new Response(b,{headers:{"content-type":t||""}})},()=>r)}
+self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);if(r.method!=="GET"||u.origin!==location.origin||!u.pathname.startsWith(B)||r.headers.has("x-part"))return;
+const p=u.pathname.slice(B.length).replace(/(^|\\/)index\\.html$/,"$1");
+if(r.mode==="navigate"){e.respondWith(page(e,p));e.waitUntil(sweep())}
+else if(isVen(p))e.respondWith(at(VEN,p).then(h=>h||net(r).then(x=>{if(x.status===200){const k=x.clone();e.waitUntil(caches.open(VEN).then(c=>c.put(B+p,k)))}return x})));
+else e.respondWith(part(e,p,/^[0-9a-f]{8}$/.test(u.searchParams.get("v")||"")?u.searchParams.get("v"):""))});
 `);
 console.log(N + " tools, version " + v);

@@ -1,6 +1,6 @@
 // Bubble answer sheets for practice tests: questions, choices, roll number and set code on A4, one, two or four sheets on a page, and a key sheet with the right bubbles filled.
 // A sheet is a list of plain drawing items in mm, y down. The preview (canvas) and the PDF draw the same list, so they agree. Every place is a whole tenth of a mm.
-// Each sheet carries its own layout in a small QR code. readCode() below turns that text back into the place of every bubble, for a later tool that reads a photo.
+// CODE below puts each sheet's own layout on it as a small QR code. It is off, because nothing reads it yet. readCode() turns that text back into the place of every bubble, for a later tool that reads a photo.
 import { L, FAM, el, out, savePdf, UserError } from "./core.js";
 import { fields, meter, results, busy, toast, dialog } from "./ui.js";
 import { button } from "./kit.js";
@@ -8,15 +8,18 @@ import { button } from "./kit.js";
 const { min, max, round, floor, ceil, abs } = Math, PT = 72 / 25.4, KEY = "pb-bubble", MOST = 200, SUBS = 8, tenth = (v) => round(v * 10) / 10, clean = (s) => String(s ?? "").normalize("NFC").replace(/[\s\u00a0]+/g, " ").trim();
 const SIGNS = { A: [..."ABCDEF"], 1: [..."123456"], H: ["क", "ख", "ग", "घ", "ङ", "च"] }, SETS = [..."ABCDEF"];
 
+/** true: the QR code is printed and the same layout goes into the PDF's Info, for a tool that reads a photo of a filled sheet. */
+const CODE = false;
+
 /* ---------- Sizes in mm ---------- */
-// m: corner mark to paper edge, mk: side of a corner mark, q: QR code, fh: height of a line to write on.
-const CARD = { 1: { W: 210, H: 297, m: 8, mk: 6, q: 28, fh: 9, z: [15, 12] }, 2: { W: 148.5, H: 210, m: 7, mk: 5, q: 23, fh: 8.5, z: [13, 11] }, 4: { W: 105, H: 148.5, m: 6, mk: 5, q: 22, fh: 8, z: [11, 9.5] } };
-// d: bubble, px and py: steps across and down, g: extra gap after every fifth row, z: size of the question number in points. A bubble is never under 5 mm.
-const SIZES = [{ d: 6, px: 7.4, py: 7.4, g: 1.6, z: 10.5 }, { d: 5.5, px: 6.8, py: 6.7, g: 1.4, z: 10 }, { d: 5, px: 6.2, py: 6, g: 1.2, z: 9 }], HEAD = { d: 5, px: 6, py: 5.8 };
+// m: corner mark to paper edge, mk: side of a corner mark, q: QR code, fh: height of a line to write on, t: sizes in points for the directions, best first.
+const CARD = { 1: { W: 210, H: 297, m: 8, mk: 6, q: 28, fh: 9, z: [15, 12], t: [11] }, 2: { W: 148.5, H: 210, m: 7, mk: 5, q: 23, fh: 8.5, z: [13, 11], t: [11, 10, 9] }, 4: { W: 105, H: 148.5, m: 6, mk: 5, q: 22, fh: 8, z: [11, 9.5], t: [10, 9] } };
+// d: bubble, px and py: steps across and down, g: extra gap after every fifth row, z: size of the question number in points. SMALL is used only when the person asks for it.
+const SIZES = [{ d: 6, px: 7.4, py: 7.4, g: 1.6, z: 10.5 }, { d: 5.5, px: 6.8, py: 6.7, g: 1.4, z: 10 }, { d: 5, px: 6.2, py: 6, g: 1.2, z: 9 }], SMALL = { d: 4.5, px: 5.6, py: 5.4, g: 1, z: 9 }, HEAD = { d: 5, px: 6, py: 5.8 };
 const NUM = 8.5, BETWEEN = 4, SUBH = 7, SUBGAP = 3, INK = 0.25;
 const SAYS = {
-  en: { sheet: "Answer sheet", name: "Name", cls: "Class", date: "Date", sign: "Signature", roll: "Roll number", set: "Set", part: "Part", how: "Fill one bubble for each question, fully and in dark ink.", yes: "Like this", no: "Not like this", key: "ANSWER KEY", foot: "For a practice test", page: (a, b) => `Page ${a} of ${b}` },
-  hi: { sheet: "उत्तर पत्र", name: "नाम", cls: "कक्षा", date: "दिनांक", sign: "हस्ताक्षर", roll: "अनुक्रमांक", set: "सेट", part: "भाग", how: "हर प्रश्न का एक ही गोला, गहरे रंग के पेन से पूरा भरें।", yes: "ऐसे", no: "ऐसे नहीं", key: "उत्तर कुंजी", foot: "अभ्यास परीक्षा के लिए", page: (a, b) => `पृष्ठ ${a} / ${b}` },
+  en: { sheet: "Answer sheet", name: "Name", cls: "Class", date: "Date", sign: "Signature", roll: "Roll number", set: "Set", part: "Part", inV: "Write your roll number in the boxes. Fill the same digit below each box.", inH: "Write your roll number in the boxes. Fill each digit beside its box.", pick: "Fill the set written on your question paper.", how: "Fill one bubble for each question, fully and in dark ink.", yes: "Like this", no: "Not like this", key: "ANSWER KEY", got: (n, k) => `${n} question${n === 1 ? "" : "s"}. ${k} answer${k === 1 ? "" : "s"} given.`, lay: "Lay this beside a filled sheet.", foot: "For a practice test", page: (a, b) => `Page ${a} of ${b}` },
+  hi: { sheet: "उत्तर पत्र", name: "नाम", cls: "कक्षा", date: "दिनांक", sign: "हस्ताक्षर", roll: "अनुक्रमांक", set: "सेट", part: "भाग", inV: "खानों में अनुक्रमांक लिखें। हर खाने के नीचे वही अंक भरें।", inH: "खानों में अनुक्रमांक लिखें। हर खाने के सामने वही अंक भरें।", pick: "प्रश्नपत्र पर लिखा सेट भरें।", how: "हर प्रश्न का एक ही गोला, गहरे रंग के पेन से पूरा भरें।", yes: "ऐसे", no: "ऐसे नहीं", key: "उत्तर कुंजी", got: (n, k) => `${n} प्रश्न। ${k} के उत्तर दिए गए हैं।`, lay: "इसे भरी हुई शीट के बगल में रखें।", foot: "अभ्यास परीक्षा के लिए", page: (a, b) => `पृष्ठ ${a} / ${b}` },
 };
 
 /* ---------- Letters: real text where the PDF fonts have it, otherwise the browser's own shapes traced into outlines ---------- */
@@ -84,50 +87,64 @@ function title(t, z, b, w) {
 }
 const wrap = (t, z, w) => { const r = []; let l = ""; for (const x of t.split(" ")) { const j = l ? l + " " + x : x; if (l && wide(j, z) > w) { r.push(l); l = x; } else l = j; } return l ? [...r, l] : r; };
 
-/** Everything above the questions. way: roll number digits side by side ("V") or one below the other ("H"). */
-function header(o, c, way, how) {
-  const T = SAYS[o.lang], it = [], own = [], L0 = c.m, R = c.W - c.m, CW = R - L0, N = o.roll, S = o.sets, X = c.m + c.mk + 3; let y = c.m;
-  const text = (t, x, y, z, more) => (it.push({ t, x, y, z, ...more }), wide(t, z, more?.b)), line = (x1, y1, x2, y2, w = INK) => it.push({ l: [x1, y1, x2, y2], w });
+/** Everything above the questions. way: roll number digits side by side ("V") or one below the other ("H"). lv: how much of the directions is left out, 0 nothing to 4 everything. dz: their size in points.
+ *  it: on the sheet and on the key. own: only on the sheet. key: the free place on the key. */
+function header(o, c, way, lv, dz) {
+  const T = SAYS[o.lang], it = [], own = [], L0 = c.m, R = c.W - c.m, CW = R - L0, N = o.roll, S = o.sets, X = c.m + c.mk + 3, q = CODE ? c.q : 0, pad = q && q + 5; let y = c.m;
   const names = [[words(o.school), c.z[0], true], [words(o.test), words(o.school) ? c.z[1] : c.z[0], !words(o.school)]].filter((x) => x[0]); if (!names.length) names.push([T.sheet, c.z[0], true]);
-  for (const [t, z, b] of names) for (const [s, k] of title(t, z, b, c.W - 2 * X)) { y += k * 0.36; text(s, c.W / 2, y, k, { b, a: "c" }); y += k * 0.08; }
+  for (const [t, z, b] of names) for (const [s, k] of title(t, z, b, c.W - 2 * X)) { y += k * 0.36; it.push({ t: s, x: c.W / 2, y, z: k, b, a: "c" }); y += k * 0.08; }
   const y0 = tenth(max(y + 3, c.m + c.mk + 2.5));
-  // Lines to write on. They stay off the key, which has its name in that place, so some room is kept even without lines.
+  // Lines to write on
   const rows = []; { const more = [o.cls && "cls", o.date && "date", o.sign && "sign", !N && "roll"].filter(Boolean); if (o.name) rows.push(["name"]); while (more.length) rows.push(more.splice(0, 2)); }
-  const write = (x, y, w, fh = c.fh) => { const put = (t, x, y, z, more) => (own.push({ t, x, y, z, ...more }), wide(t, z)); rows.forEach((r, i) => { const each = (w - (r.length - 1) * 4) / r.length; r.forEach((k, j) => { const a = x + j * (each + 4), b = y + (i + 1) * fh - 1.6, lw = put(T[k], a, b, 9); own.push({ l: [a + lw + 1.5, b + 0.6, a + each, b + 0.6], w: INK }); }); }); keyAt = [x, y, w, max(rows.length * fh, 10.5)]; return keyAt[3]; }; let keyAt;
-  const demo = (x, y, w, brief) => { // one bubble filled well, three filled badly
-    let h = 0; if (!brief) for (const l of wrap(T.how, 8, w)) { text(l, x, y + h + 2.8, 8); h += 3.7; } if (!brief) h += 1.2;
-    const cy = y + h + 2.6, r = 2.5; let a = x + text(T.yes, x, cy + 1, 8) + 1.5 + r; it.push({ o: [a, cy, r], f: 0 }); a += r + 5; if (a + wide(T.no, 8) + 1.5 + 3 * 6 > x + w) return h + 5.4; a += text(T.no, a, cy + 1, 8) + 1.5 + r;
-    for (const k of [0, 1, 2]) { it.push({ o: [a, cy, r], w: INK }); if (!k) it.push({ l: [a - 1.4, cy, a - 0.3, cy + 1.3], w: 0.4 }, { l: [a - 0.3, cy + 1.3, a + 1.6, cy - 1.5], w: 0.4 }); else if (k < 2) it.push({ l: [a - 1.2, cy - 1.2, a + 1.2, cy + 1.2], w: 0.4 }, { l: [a - 1.2, cy + 1.2, a + 1.2, cy - 1.2], w: 0.4 }); else it.push({ o: [a, cy, 1], f: 0 }); a += 6; } return h + 5.4;
+  const write = (x, y, w, fh = c.fh) => { rows.forEach((r, i) => { const each = (w - (r.length - 1) * 4) / r.length; r.forEach((k, j) => { const a = x + j * (each + 4), b = y + (i + 1) * fh - 1.6; own.push({ t: T[k], x: a, y: b, z: 9 }, { l: [a + wide(T[k], 9) + 1.5, b + 0.6, a + each, b + 0.6], w: INK }); }); }); return rows.length * fh; };
+  // Directions: numbered lines, then one bubble filled well and three filled badly. Both give back their height, and draw only when told.
+  const orders = [lv < 2 && N && T["in" + way], lv < 1 && S && T.pick, lv < 4 && T.how].filter(Boolean), demo = lv < 3;
+  const lines = (x, y, w, draw) => { let h = 0; const ind = orders.length > 1 ? wide("3.", dz) + 1.5 : 0; orders.forEach((t, i) => { if (i) h += dz * 0.1; wrap(t, dz, w - ind).forEach((l, j) => { const b = y + h + dz * 0.34; if (draw) { if (ind && !j) own.push({ t: i + 1 + ".", x, y: b, z: dz }); own.push({ t: l, x: x + ind, y: b, z: dz }); } h += dz * 0.46; }); }); return h; };
+  const show = (x, y, w, draw) => {
+    const r = 2.5, a = wide(T.yes, dz) + 1.5, b = wide(T.no, dz) + 1.5, one = a + 5 + 7 + b + 17 <= w, two = one || b + 17 <= w; if (!two && max(a + 5, b, 17) > w) return Infinity;
+    if (draw) {
+      const say = (t, x, cy) => own.push({ t, x, y: cy + dz * 0.127, z: dz }); let cy = y + r; say(T.yes, x, cy); own.push({ o: [x + a + r, cy, r], f: 0 }); let bx = one ? x + a + 12 : x; if (!one) cy += 6.2; say(T.no, bx, cy); if (two) bx += b; else cy += 6.2; bx += r;
+      own.push({ l: [bx - 1.4, cy, bx - 0.3, cy + 1.3], w: 0.4 }, { l: [bx - 0.3, cy + 1.3, bx + 1.6, cy - 1.5], w: 0.4 }, { l: [bx + 4.8, cy - 1.2, bx + 7.2, cy + 1.2], w: 0.4 }, { l: [bx + 4.8, cy + 1.2, bx + 7.2, cy - 1.2], w: 0.4 }, { o: [bx + 12, cy, 1], f: 0 }); for (const k of [0, 6, 12]) own.push({ o: [bx + k, cy, r - INK / 2], w: INK });
+    } return one ? 5 : two ? 11.2 : 17.4;
   };
-  const rw = wide(T.roll, 8, true), step = HEAD; let roll = null, set = null, qr, bottom;
+  const both = (x, y, w, draw) => { const h = lines(x, y, w, draw), g = h && demo ? 1.8 : 0; return h + (demo ? g + show(x, y + h + g, w, draw) : 0); };
+  const step = HEAD; let roll = null, set = null, qr = null, bottom, kw = CW - pad;
   if (N && way === "V") {
-    const gw = max(N * step.px, rw), RW = gw + (S ? 13 : 0), gx = R - gw, w = CW - RW - 6; if (w < 52) return null;
-    text(T.roll, gx + gw / 2, y0 + 2.8, 8, { b: true, a: "c" }); const x0 = tenth(gx + (gw - N * step.px) / 2 + step.px / 2), yb = tenth(y0 + 15.6);
-    for (let i = 0; i < N; i++) it.push({ r: [x0 + i * step.px - 3, y0 + 4.5, 6, 7.5], w: INK }); roll = { way, n: N, x: x0, y: yb }; bottom = yb + 9 * step.py + step.d / 2;
-    if (S) { set = { way: "V", n: S, x: tenth(gx - 8), y: yb }; text(T.set, set.x, yb - 4.6, 8, { b: true, a: "c" }); }
-    const free = bottom - y0 - c.q - 3; if (rows.length * c.fh > free) return null; write(L0, y0 - 1.5, w, max(c.fh, min(12, free / rows.length))); qr = [L0, tenth(bottom - c.q)]; const hx = L0 + c.q + 5; demo(hx, bottom - (w - c.q > 60 ? 10.5 : 14.5), w - c.q - 5);
+    const gw = max(N * step.px, wide(T.roll, 9, true)), RW = gw + (S ? 13 : 0), gx = R - gw, w = CW - RW - 6; if (w < 52) return null;
+    own.push({ t: T.roll, x: gx + gw / 2, y: y0 + 2.8, z: 9, b: true, a: "c" }); const x0 = tenth(gx + (gw - N * step.px) / 2 + step.px / 2), yb = tenth(y0 + 15.6);
+    for (let i = 0; i < N; i++) own.push({ r: [x0 + i * step.px - 3, y0 + 4.5, 6, 7.5], w: INK }); roll = { way, n: N, x: x0, y: yb }; bottom = yb + 9 * step.py + step.d / 2;
+    if (S) { set = { way: "V", n: S, x: tenth(gx - 8), y: yb }; it.push({ t: T.set, x: set.x, y: yb - 4.6, z: 9, b: true, a: "c" }); kw = set.x - 7 - L0; }
+    const free = bottom - y0 + 1.5, dh = both(0, 0, w - pad), gap = dh && rows.length ? 3 : 0, need = max(q && q + 3, dh + gap); if (rows.length * c.fh + need > free) return null;
+    const fh = write(L0, y0 - 1.5, w, min(12, (free - need) / max(1, rows.length))); both(L0 + pad, y0 - 1.5 + fh + gap, w - pad, true); if (q) qr = [L0, tenth(bottom - q)];
   } else {
-    const big = CW > 150, qx = R - c.q; let y = y0, fh = 0, ry; qr = [qx, y0];
-    const RW = N ? 66.5 : S ? 10 + S * step.px : 0; if (N > 0 && !big) { y += write(L0, y0 - 1.5, CW); y += 0.5; if (how && CW - RW - c.q < 40) y += demo(L0, y, CW, true) + 1.5; qr[1] = tenth(y); } ry = y;
-    if (N) { text(T.roll, L0, ry + 2.8, 8, { b: true }); const yb = tenth(ry + 7.4), x0 = tenth(L0 + 10); for (let i = 0; i < N; i++) it.push({ r: [L0, yb + i * step.py - step.py / 2, 6, step.py], w: INK }); roll = { way: "H", n: N, x: x0, y: yb }; ry = yb + (N - 1) * step.py + step.d / 2; }
-    if (N && big) { fh = write(L0 + 73, y0 - 1.5, qx - L0 - 78); if (how) fh += demo(L0 + 73, y0 + fh + 0.5, qx - L0 - 78) + 1; } else if (N && how && CW - RW - c.q >= 40) demo(L0 + RW + 5, y + 1, CW - RW - c.q - 9);
-    if (!N) { fh = write(L0, y0 - 1.5, qx - L0 - 6); if (how) fh += demo(L0, y0 + fh + 0.5, qx - L0 - 6) + 1; ry = y0 + fh; }
-    if (S) { const yb = tenth(ry + (N ? step.py - step.d / 2 + 1 : 4)); set = { way: "H", n: S, x: tenth(L0 + 10), y: yb }; text(T.set, L0, yb + 1, 8, { b: true }); ry = yb + step.d / 2; }
-    bottom = max(ry, y0 + fh, qr[1] + c.q);
+    const big = CW > 150, side = N && big ? 73 : 0, w = CW - side - (big || !N ? pad : 0), wh = write(L0 + side, y0 - 1.5, w), rh = N ? 7.4 + (N - 1) * step.py + step.d / 2 : 0; let ry = y0, end = y0;
+    if (N && !big) { // the roll number is below the lines, with the directions beside it, or above it when that takes less height
+      ry = y0 + (wh ? wh + 0.5 : 0); const bx = L0 + 66.5 + 5, bw = R - pad - bx, tail = S ? 8 : 0, a = bw < 45 ? Infinity : max(rh + tail, both(0, 0, bw) + 1), sh = pad ? Infinity : show(0, 0, bw), aside = demo && orders.length && sh < Infinity && bw < 45, b = aside ? lines(0, 0, CW) + 2 + max(rh + tail, sh + 2) : both(0, 0, CW) + 2 + rh + tail;
+      if (a <= b) { both(bx, ry + 1, bw, true); end = ry + 1 + both(0, 0, bw); } else if (lv < 4) { if (aside) { ry += lines(L0, ry, CW, true) + 2; show(bx, ry + 2, bw, true); end = ry + 2 + sh; } else ry += both(L0, ry, CW, true) + 2; } else if (bw < 45 && sh + 1 <= rh + tail) show(bx, ry + 1, bw, true); // the picture stays where it takes no height
+      if (q) { qr = [R - q, tenth(ry)]; end = max(end, qr[1] + q); }
+    } else { const dy = y0 - 1.5 + wh + (wh && lv < 4 ? 3 : 1.5), dh = both(L0 + side, dy, w, true); end = dh ? dy + dh : y0 + wh - 1.5; if (q) { qr = [R - q, y0]; end = max(end, y0 + q); } }
+    if (N) { own.push({ t: T.roll, x: L0, y: ry + 2.8, z: 9, b: true }); const yb = tenth(ry + 7.4), x0 = tenth(L0 + 10); for (let i = 0; i < N; i++) own.push({ r: [L0, yb + i * step.py - step.py / 2, 6, step.py], w: INK }); roll = { way: "H", n: N, x: x0, y: yb }; ry = yb + (N - 1) * step.py + step.d / 2; } else ry = max(end, y0 + 10.5);
+    if (S) { const yb = tenth(ry + (N ? step.py - step.d / 2 + 1 : 4)); set = { way: "H", n: S, x: tenth(L0 + 10), y: yb }; it.push({ t: T.set, x: L0, y: yb + 1.1, z: 9, b: true }); ry = yb + step.d / 2; }
+    bottom = max(ry, end);
   }
-  return { it, own, keyAt, roll, set, qr, bottom };
+  return { it, own, key: [L0, y0, kw, (set && way === "H" ? set.y - step.d / 2 : q && way === "V" ? qr[1] : bottom) - y0 - 1], roll, set, qr, bottom, lv, dz };
+}
+/** Every useful top part, best first: all directions, then smaller ones, then fewer. */
+let tops = new Map(); function headers(o, c) {
+  const id = JSON.stringify([o.up, o.lang, o.school, o.test, o.roll, o.sets, o.name, o.cls, o.date, o.sign]); if (tops.has(id)) return tops.get(id); if (tops.size > 20) tops.clear();
+  const all = []; for (const lv of [0, 1, 2, 3, 4]) { if ((lv === 1 && !(o.sets && o.roll)) || (lv === 2 && !o.sets && !o.roll)) continue; for (const z of lv > 3 ? c.t.slice(0, 1) : c.t) for (const way of o.roll ? ["V", "H"] : ["H"]) { const h = header(o, c, way, lv, z); if (h) all.push(h); } } tops.set(id, all); return all;
 }
 /** The best way to fit a test on sheets of this size, or null when it takes more than most pages. */
 function plan(o, most = 12) {
-  const c = CARD[o.up], ps = parts(o), CW = c.W - 2 * c.m, ways = (o.roll ? ["V", "H", "h"] : ["H", "h"]).map((w) => [w, header(o, c, w.toUpperCase(), w !== "h")]).filter((w) => w[1]);
-  for (let P = 1; P <= most; P++) for (const [, h] of ways) for (const s of SIZES) {
-    const top = tenth(h.bottom + 4), room = c.H - c.m - c.mk - 2 - top, w = colW(s, o.c); let best = null; if (room < s.py + SUBH) continue;
+  const c = CARD[o.up], ps = parts(o), CW = c.W - 2 * c.m, ways = headers(o, c);
+  for (let P = 1; P <= most; P++) for (const s of o.small ? [...SIZES, SMALL] : SIZES) { let dead = 0; for (const h of ways) { // directions are left out before the bubbles get smaller
+    const top = tenth(h.bottom + 4), room = c.H - c.m - c.mk - 2 - top, w = colW(s, o.c); let best = null; if (room < s.py + SUBH || room <= dead) continue;
     for (let k = floor((CW + BETWEEN) / (w + BETWEEN) + 1e-6); k > 0; k--) {
       const runs = even(ps, k * P, room, s, k); if (!runs || floor(max(...runs.map((r) => r.c)) / k) + 1 < P) continue; const long = max(...Array.from({ length: k * P }, (_, i) => runs.reduce((a, r) => a + (r.c === i && r.n ? r.n : 0), 0))), used = max(...runs.map((r) => r.c)) + 1, all = ps.reduce((a, p) => a + p.n, 0);
       const cost = (1 - all / (long * k * P)) * 1.5 + (k * P - used) * 0.4 + abs((k * w + (k - 1) * 8) / CW - tall(runs, s) / room) * 0.6; if (!best || cost < best.cost) best = { cost, runs, k };
     }
-    if (best) { const step = floor(min(CW / best.k, w + 22) * 10) / 10, x0 = tenth(c.W / 2 - ((best.k - 1) * step + w) / 2 + NUM + s.d / 2); return { o: { ...o }, c, s, ps, h, top, room, P, k: best.k, x0, step, runs: best.runs.map((r) => ({ ...r, y: r.n ? tenth(top + r.y + s.py / 2) - s.py / 2 : tenth(top + r.y), p: floor(r.c / best.k), c: r.c % best.k })), all: ps.reduce((a, p) => a + p.n, 0), id: mark(JSON.stringify([ps, o.c, o.let, o.sets, clean(o.test)])) }; }
-  }
+    if (best) { const step = floor(min(CW / best.k, w + 22) * 10) / 10, x0 = tenth(c.W / 2 - ((best.k - 1) * step + w) / 2 + NUM + s.d / 2); return { o: { ...o }, c, s, ps, h, top, room, P, k: best.k, x0, step, runs: best.runs.map((r) => ({ ...r, y: r.n ? tenth(top + r.y + s.py / 2) - s.py / 2 : tenth(top + r.y), p: floor(r.c / best.k), c: r.c % best.k })), all: ps.reduce((a, p) => a + p.n, 0), id: mark(JSON.stringify([ps, o.c, o.let, o.sets, clean(o.test)])) }; } dead = room;
+  } }
   return null;
 }
 
@@ -154,20 +171,23 @@ export function readCode(t) {
 /* ---------- Drawing one sheet ---------- */
 /** Items of page p. key: {ans: choice or -1 for each question, set} makes the filled key instead. */
 async function sheetOf(pl, p, key) {
-  const { c, s, o, h } = pl, T = SAYS[o.lang], it = [...h.it], code = codeOf(pl, p, !!key), signs = SIGNS[o.let];
+  const { c, s, o, h } = pl, T = SAYS[o.lang], it = [...h.it], code = CODE ? codeOf(pl, p, !!key) : null, signs = SIGNS[o.let];
   for (const [x, y] of [[c.m, c.m], [c.W - c.m - c.mk, c.m], [c.W - c.m - c.mk, c.H - c.m - c.mk], [c.m, c.H - c.m - c.mk]]) it.push({ r: [x, y, c.mk, c.mk], f: 0 });
-  if (key) { const [x, y, w, H] = h.keyAt, bh = min(H - 2.5, 12), z = min(15, (13 * w * 0.8) / wide(T.key, 13, true)); it.push({ r: [x, y + 1.5, w, bh], f: 0 }, { t: T.key + (key.set == null ? "" : ` · ${T.set} ${SETS[key.set]}`), x: x + w / 2, y: y + 1.5 + bh / 2 + z * 0.127, z: min(z, (z * (w - 4)) / wide(T.key + ` · ${T.set} A`, z, true)), b: true, a: "c", c: 1 }); } else it.push(...h.own);
-  const Q = (await L.qr())(0, "M"); Q.addData(code); Q.make(); const n = Q.getModuleCount(), u = c.q / n, [qx, qy] = h.qr; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (Q.isDark(y, x)) { let e = x; while (e < n && Q.isDark(y, e)) e++; it.push({ r: [qx + x * u, qy + y * u, (e - x) * u, u], f: 0 }); x = e; }
+  if (key) { // a black bar, and under it what the key holds
+    const [x, y, w, H] = h.key, A = T.got(pl.all, key.ans.filter((v) => v >= 0).length), tall = H >= 20 && max(wide(A, 11), wide(T.lay, 11)) <= w, ls = tall ? [A, T.lay] : [A + " " + T.lay, A].filter((t) => wide(t, 9) <= w).slice(0, 1), z = tall ? 11 : 9, bh = min(12, H - (tall ? 11.5 : 4.8)), name = T.key + (key.set == null ? "" : ` · ${T.set} ${SETS[key.set]}`), bz = min(15, bh * 1.7, (15 * (w - 4)) / wide(name, 15, true));
+    it.push({ r: [x, y, w, bh], f: 0 }, { t: name, x: x + w / 2, y: y + bh / 2 + bz * 0.127, z: bz, b: true, a: "c", c: 1 }, ...ls.map((t, i) => ({ t, x, y: y + bh + (tall ? 2 : 0.8) + z * 0.34 + i * 5.2, z })));
+  } else it.push(...h.own);
+  if (CODE) { const Q = (await L.qr())(0, "M"); Q.addData(code); Q.make(); const n = Q.getModuleCount(), u = c.q / n, [qx, qy] = h.qr; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (Q.isDark(y, x)) { let e = x; while (e < n && Q.isDark(y, e)) e++; it.push({ r: [qx + x * u, qy + y * u, (e - x) * u, u], f: 0 }); x = e; } }
   const bubble = (x, y, d, t, on) => { it.push(on ? { o: [x, y, d / 2], f: 0 } : { o: [x, y, d / 2 - INK / 2], w: INK }, { t, x, y, z: HINDI.test(t) ? d * 1.75 : d * 1.5, mid: true, c: on ? 1 : 0 }); };
   const V = (g, k, d) => (g.way === "V" ? [g.x + k * HEAD.px, g.y + d * HEAD.py] : [g.x + d * HEAD.px, g.y + k * HEAD.py]);
-  if (h.roll) for (let k = 0; k < h.roll.n; k++) for (let d = 0; d < 10; d++) bubble(...V(h.roll, k, d), HEAD.d, String(d)); if (h.set) for (let k = 0; k < h.set.n; k++) bubble(...V(h.set, 0, k), HEAD.d, SETS[k], key?.set === k);
+  if (h.roll && !key) for (let k = 0; k < h.roll.n; k++) for (let d = 0; d < 10; d++) bubble(...V(h.roll, k, d), HEAD.d, String(d)); if (h.set) for (let k = 0; k < h.set.n; k++) bubble(...V(h.set, 0, k), HEAD.d, SETS[k], key?.set === k);
   it.push({ l: [c.m, pl.top - 1, c.W - c.m, pl.top - 1], w: INK }); const here = pl.runs.filter((r) => r.p === p), cols = max(...here.map((r) => r.c)) + 1, low = max(...here.map((r) => (r.n ? r.y + r.n * s.py + floor((r.n - 1) / 5) * s.g : 0)));
   for (let k = 1; k < cols; k++) { const x = pl.x0 + k * pl.step - s.d / 2 - NUM - (pl.step - colW(s, o.c)) / 2 + 0.6; it.push({ l: [x, pl.top, x, low], w: 0.15 }); }
   for (const r of here) {
     const x = pl.x0 + r.c * pl.step; if (!r.n) { const t = pl.ps[r.head].name, w = colW(s, o.c), z = min(10, (10 * w) / wide(t, 10, true)), X = x - s.d / 2 - NUM + 1; let show = t; if (z < 6.5) { while (show && wide(show + "…", 6.5, true) > w) show = show.slice(0, -1); show = clean(show) + "…"; } it.push({ t: show, x: X, y: r.y + 4.6, z: max(z, 6.5), b: true }, { l: [X, r.y + 6, x + (o.c - 1) * s.px + s.d / 2, r.y + 6], w: INK }); continue; }
     for (let j = 0; j < r.n; j++) { const y = r.y + s.py / 2 + j * s.py + floor(j / 5) * s.g; it.push({ t: String(r.first + j), x: x - s.d / 2 - 1.7, y: y + (0.36 * s.z) / PT, z: s.z, b: true, a: "r" }); for (let a = 0; a < o.c; a++) bubble(x + a * s.px, y, s.d, signs[a], key?.ans[r.q + j] === a); }
   }
-  it.push({ t: T.foot + (pl.P > 1 ? " · " + T.page(p + 1, pl.P) : ""), x: c.W / 2, y: c.H - c.m - 1.2, z: pl.P > 1 ? 9 : 8, a: "c" }); return { it, code };
+  it.push({ t: T.foot + (pl.P > 1 ? " · " + T.page(p + 1, pl.P) : ""), x: c.W / 2, y: c.H - c.m - 1.2, z: 9, a: "c" }); return { it, code };
 }
 /** Where the sheets go on an A4 page. */
 const PAGE = { 1: { W: 210, H: 297, at: [[0, 0]], cut: [] }, 2: { W: 297, H: 210, at: [[0, 0], [148.5, 0]], cut: [[148.5, 0, 148.5, 210]] }, 4: { W: 210, H: 297, at: [[0, 0], [105, 0], [0, 148.5], [105, 148.5]], cut: [[105, 0, 105, 297], [0, 148.5, 210, 148.5]] } };
@@ -205,9 +225,9 @@ async function makePdf(pl, pages, isKey, name) {
     const page = doc.addPage([N(S.W), N(S.H)]), xo = {}, cut = S.cut.map(([a, b, c, d]) => `q [${N(2)}] 0 d ${N(0.2)} w ${N(a)} ${N(S.H - b)} m ${N(c)} ${N(S.H - d)} l S Q`); const s = pg.cards.map((c, i) => { xo["S" + i] = card(c); const [dx, dy] = S.at[i]; return `q 1 0 0 1 ${N(dx)} ${N(S.H - dy - pl.c.H)} cm /S${i} Do Q`; });
     page.node.set(P.PDFName.of("Contents"), x.register(x.flateStream([...cut, ...s].join("\n")))); page.node.set(P.PDFName.of("Resources"), dict({ XObject: xo }));
   }
-  doc.setTitle(name); doc.setCreator("PDFBachat"); // The same layout as in the QR codes, with the names of the subjects, for a tool that has the file.
+  doc.setTitle(name); doc.setCreator("PDFBachat"); if (CODE) { // The same layout as in the QR codes, with the names of the subjects, for a tool that has the file.
   const about = { v: 1, kind: isKey ? "key" : "sheet", id: pl.id, sheetsOnPage: S.at.map(([a, b]) => [a, b, pl.c.W, pl.c.H]), parts: pl.ps.map(({ name, n, first }) => ({ name, questions: n, first })), choices: SIGNS[pl.o.let].slice(0, pl.o.c), pages: pages.map((p) => ({ page: p.p + 1, codes: p.cards.map((c) => c.code), ...(p.sets && { sets: p.sets.map((s) => (s == null ? null : SETS[s])) }) })) };
-  x.lookup(x.trailerInfo.Info).set(P.PDFName.of("AnswerSheetLayout"), P.PDFHexString.fromText(JSON.stringify(about)));
+  x.lookup(x.trailerInfo.Info).set(P.PDFName.of("AnswerSheetLayout"), P.PDFHexString.fromText(JSON.stringify(about))); }
   const v = doc.catalog.getOrCreateViewerPreferences(); v.setPrintScaling(P.PrintScaling.None); if (pl.P > 1) v.setDuplex(up === 2 ? P.Duplex.DuplexFlipShortEdge : P.Duplex.DuplexFlipLongEdge); return savePdf(doc);
 }
 
@@ -225,10 +245,10 @@ export function readKey(text, ps, C, signs) {
 }
 
 /* ---------- What was typed, kept in this browser ---------- */
-const fresh = () => ({ school: "", test: "", n: 50, c: 4, let: "A", roll: 4, name: true, cls: true, date: true, sign: false, sets: 0, first: 1, lang: "en", up: 1, subs: [], keys: {} });
+const fresh = () => ({ school: "", test: "", n: 50, c: 4, let: "A", roll: 4, name: true, cls: true, date: true, sign: false, sets: 0, first: 1, lang: "en", up: 1, small: false, subs: [], keys: {} });
 function kept() {
   const d = fresh(); try {
-    const v = JSON.parse(localStorage.getItem(KEY)); if (!v || typeof v !== "object") return d; const int = (x, a, b) => Number.isInteger(x) && x >= a && x <= b; for (const k of ["school", "test"]) if (typeof v[k] === "string") d[k] = v[k].slice(0, 90); for (const k of ["name", "cls", "date", "sign"]) if (typeof v[k] === "boolean") d[k] = v[k];
+    const v = JSON.parse(localStorage.getItem(KEY)); if (!v || typeof v !== "object") return d; const int = (x, a, b) => Number.isInteger(x) && x >= a && x <= b; for (const k of ["school", "test"]) if (typeof v[k] === "string") d[k] = v[k].slice(0, 90); for (const k of ["name", "cls", "date", "sign", "small"]) if (typeof v[k] === "boolean") d[k] = v[k];
     if (int(v.n, 1, MOST)) d.n = v.n; if (int(v.c, 2, 6)) d.c = v.c; if (SIGNS[v.let]) d.let = v.let; if (int(v.roll, 0, 10) && v.roll !== 1) d.roll = v.roll; if (int(v.sets, 2, 6)) d.sets = v.sets; if (int(v.first, 1, 999)) d.first = v.first; if (SAYS[v.lang]) d.lang = v.lang; if (CARD[v.up]) d.up = v.up;
     if (Array.isArray(v.subs)) d.subs = v.subs.slice(0, SUBS).filter((s) => s && typeof s === "object").map((s) => ({ name: String(s.name || "").slice(0, 40), n: int(s.n, 1, MOST) ? s.n : null, first: int(s.first, 1, 999) ? s.first : null })); if (v.keys && typeof v.keys === "object") for (const k of ["", ...SETS]) if (typeof v.keys[k] === "string") d.keys[k] = v.keys[k].slice(0, 5000); d.was = true;
   } catch { /* nothing kept, or storage is blocked */ } return d;
@@ -259,8 +279,10 @@ async function mount(root) {
   const more = el("details.plus", { open: !!(d.subs.length || d.sets || d.up > 1) }, el("summary", {}, "More: sheets on a page, set code, subjects"), g.box, el("h3.bs-h", {}, "Subjects"), subSay, subBox, el("p.acts", {}, addB));
   const bad = el("p.bad", { role: "alert", hidden: true }), fix = el("p.acts", { hidden: true });
   const kSet = el("select", { id: "bs-kset", onchange: () => { setNow = kSet.value; kText.value = d.keys[setNow] || ""; change(); if (keys.some((k) => SETS[k.set] === setNow)) { view = "k" + SETS.indexOf(setNow) + "-0"; draw(); } } }), kSetRow = el("div.fld", {}, el("label", { for: "bs-kset" }, "Key for set"), kSet), kText = el("textarea", { id: "bs-key", rows: "4", spellcheck: false, autocomplete: "off", autocapitalize: "characters", oninput: () => { d.keys[setNow] = kText.value; change(); } }), kSay = el("p.small", { role: "status" }), kBad = el("p.bad", { role: "alert", hidden: true }), kHint = el("small");
-  const form = el("div.bs-form", {}, el("section.step", {}, el("h2", {}, "1. Your test"), el("p.note", {}, "For practice tests and checking by hand. A marking machine needs its own sheet."), f.box, bad, fix, el("h3.bs-h", {}, "Space to write"), ticks.box, more), el("section.step", {}, el("h2", {}, "2. Answer key, if you have it"), kSetRow, el("div.fld.ar", {}, el("label", { for: "bs-key" }, "Right answers in order", kHint), kText), kBad, kSay), el("div.bs-keep", {}, el("p.small", {}, "What you type stays in this browser until you clear it."), small("Clear this sheet", wipe)));
-  side.append(count, tip, tips); const go = el("button.btn", { type: "button", onclick: run }), plate = el("div.plate.work.bs-work", {}, el("div.bs-two", {}, side, form), el("section.step.run", {}, el("p.acts", {}, go), m.box)); root.append(plate, res); busy(true);
+  // A set without a key: said under the box with a way to it, and once more above the button
+  const kNone = el("p.small", { role: "status", hidden: true }), kAdd = small("", () => { setNow = kAdd.to; kSet.value = setNow; kText.value = d.keys[setNow] || ""; change(); kText.focus(); }), kActs = el("p.acts", { hidden: true }, kAdd), runNone = el("p.bs-none", { hidden: true }), list = (v) => (v.length > 1 ? `sets ${v.slice(0, -1).join(", ")} and ${v.at(-1)}` : `set ${v[0]}`);
+  const form = el("div.bs-form", {}, el("section.step", {}, el("h2", {}, "1. Your test"), el("p.note", {}, "For practice tests and checking by hand. A marking machine needs its own sheet."), f.box, bad, fix, el("h3.bs-h", {}, "Space to write"), ticks.box, more), el("section.step", {}, el("h2", {}, "2. Answer key, if you have it"), kSetRow, el("div.fld.ar", {}, el("label", { for: "bs-key" }, "Right answers in order", kHint), kText), kBad, kSay, kNone, kActs), el("div.bs-keep", {}, el("p.small", {}, "What you type stays in this browser until you clear it."), small("Clear this sheet", wipe)));
+  side.append(count, tip, tips); const go = el("button.btn", { type: "button", onclick: run }), plate = el("div.plate.work.bs-work", {}, el("div.bs-two", {}, side, form), el("section.step.run", {}, runNone, el("p.acts", {}, go), m.box)); root.append(plate, res); busy(true);
 
   /* Working it out */
   const opts = (more) => ({ ...d, ...more }), whole = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
@@ -278,18 +300,20 @@ async function mount(root) {
 
   function show() {
     let w = wrong(), fixes = []; const n = total(), ch = SIGNS[d.let].slice(0, d.c); if (!w) {
-      const q = plan(d, d.up > 1 ? 2 : 12); if (q) pl = q; else { const size = d.up === 2 ? "half a page" : "a quarter page", cap = d.subs.length ? 0 : holds({}, 1); w = { ask: "Choose what fits", bad: `${n} question${n === 1 ? "" : "s"} do${n === 1 ? "es" : ""} not fit on ${size}, not even on both sides.` + (cap ? ` ${cap} fit on one side.` : "") }; if (d.up === 4 && plan(opts({ up: 2 }), 2)) fixes.push(["Put 2 on a page", () => g.set("up", 2)]); fixes.push(["Use a full page", () => g.set("up", 1)]); if (cap) fixes.push([`Keep to ${cap}`, () => few(cap)]); }
+      const q = plan(d, d.up > 1 ? 2 : 12); if (q) pl = q; else { const size = d.up === 2 ? "half a page" : "a quarter page", cap = d.subs.length ? 0 : holds({}, 1); w = { ask: "Choose what fits", bad: `${n} question${n === 1 ? "" : "s"} do${n === 1 ? "es" : ""} not fit on ${size}, not even on both sides.` + (cap ? ` ${cap} fit on one side.` : "") }; if (d.up === 4 && plan(opts({ up: 2 }), 2)) fixes.push(["Put 2 on a page", () => g.set("up", 2)]); if (!d.small && plan(opts({ small: true }), 2)) fixes.push(["Use smaller bubbles", () => tiny(true)]); fixes.push(["Use a full page", () => g.set("up", 1)]); if (cap) fixes.push([`Keep to ${cap}`, () => few(cap)]); }
     }
     const few = (v) => { const was = d.n; f.set("n", v); toast(`Now ${v} questions.`, { label: "Undo", run: () => f.set("n", was) }); };
+    const tiny = (v) => { d.small = v; change(); toast(v ? "Now with smaller bubbles." : "Now with larger bubbles.", { label: "Undo", run: () => { d.small = !v; change(); } }); };
     clearTimeout(late); if (!w?.bad) { say(bad); fix.hidden = true; } else late = setTimeout(() => { say(bad, w.bad); fix.replaceChildren(...fixes.map(([t, fn]) => small(t, fn))); fix.hidden = !fixes.length; }, 600);
     // The key
     if (d.sets) { const l = SETS.slice(0, d.sets); if (!l.includes(setNow)) setNow = "A"; if (kSet.length !== l.length) kSet.replaceChildren(...l.map((s) => el("option", { value: s }, s))); kSet.value = setNow; } else setNow = ""; kSetRow.hidden = !d.sets; if (kText.value !== (d.keys[setNow] || "")) kText.value = d.keys[setNow] || "";
     say(kHint, `Such as ${ch.slice(0, 4).join(" ")}, or one on each line with its number. Type - where there is no answer.`); keys = []; let kw = null; if (!w || pl) for (const s of d.sets ? SETS.slice(0, d.sets) : [""]) { if (!clean(d.keys[s])) continue; const r = readKey(d.keys[s], parts(d), d.c, d.let), have = r.ans.filter((v) => v >= 0).length; if (!w && !r.bad && have) keys.push({ set: s ? SETS.indexOf(s) : null, ans: r.ans, have }); if (r.bad && !w) kw ||= { s, bad: (d.sets ? `Set ${s}. ` : "") + r.bad }; }
     clearTimeout(show.k); if (!kw) say(kBad); else show.k = setTimeout(() => say(kBad, kw.bad), 600); const mine = keys.find((k) => (k.set == null ? "" : SETS[k.set]) === setNow), nos = mine && parts(d).flatMap((p) => Array.from({ length: p.n }, (_, i) => p.first + i)), left = mine ? nos.filter((_, i) => mine.ans[i] < 0) : [];
     say(kSay, mine ? `${mine.have} of ${n} answers read.` + (left.length ? ` None for question ${left.slice(0, 6).join(", ")}${left.length > 6 ? ` and ${left.length - 6} more` : ""}.` : "") : ""); w ||= kw && { ask: "Check the answer key", soft: true };
+    const none = !w && d.sets && keys.length ? SETS.slice(0, d.sets).filter((s) => !keys.some((k) => SETS[k.set] === s)) : [], noneSay = none.length ? `S${list(none).slice(1)} ha${none.length > 1 ? "ve" : "s"} no key yet.` : ""; say(kNone, noneSay); say(runNone, noneSay); kActs.hidden = !none.length || none.includes(setNow); if (!kActs.hidden) say(kAdd, `Add the key for set ${(kAdd.to = none[0])}`);
     // What the button says, and what is worth knowing
     go.disabled = working || !!w; go.textContent = w?.ask || (keys.length ? `Make the sheet and the ${keys.length > 1 ? `${keys.length} keys` : "key"}` : "Make the answer sheet"); go.dataset.ok = w ? "" : "1"; tips.hidden = true; tips.replaceChildren(); say(tip); if (!w || w.soft) {
-      const list = []; if (pl) { say(count, `${pl.all} question${pl.all === 1 ? "" : "s"}, ${pl.o.up > 1 ? `${pl.o.up} sheets on a page` : pl.P > 1 ? `${pl.P} pages` : "one page"}`); let t = ""; if (pl.P > 1) { t = `${pl.all} questions need ${pl.P} pages. ${pl.P === 2 ? "Print them on both sides of one paper." : "Print on both sides to save paper."} Each page has its own place for the ${d.roll || !d.name ? "roll number" : "name"}.`; const cap = d.subs.length || w ? 0 : holds({}, 1); if (cap) list.push([`Fit ${cap} on one`, () => few(cap)]); } else if (!w && pl.o.up < 4) { const u = [4, 2].find((u) => u > d.up && plan(opts({ up: u }), 1)); if (u) { t = `This test also fits ${u === 4 ? "4 times" : "twice"} on a page.`; list.push([`Put ${u} on a page`, () => { more.open = true; g.set("up", u); toast(`Now ${u} sheets on each page.`, { label: "Undo", run: () => g.set("up", 1) }); }]); } } say(tip, t); } tips.replaceChildren(...list.map(([t, fn]) => small(t, fn))); tips.hidden = !list.length;
+      const offers = []; if (pl) { say(count, `${pl.all} question${pl.all === 1 ? "" : "s"}, ${pl.o.up > 1 ? `${pl.o.up} sheets on a page` : pl.P > 1 ? `${pl.P} pages` : "one page"}`); let t = ""; if (pl.P > 1) { t = `${pl.all} questions need ${pl.P} pages. ${pl.P === 2 ? "Print them on both sides of one paper." : "Print on both sides to save paper."} Each page has its own place for the ${d.roll || !d.name ? "roll number" : "name"}.`; if (!w && !d.small && plan(opts({ small: true }), 1)) { t += ` Smaller bubbles, ${SMALL.d} mm, fit it on one${pl.o.up > 1 ? " side" : " page"}.`; offers.push(["Use smaller bubbles", () => tiny(true)]); } const cap = d.subs.length || w ? 0 : holds({}, 1); if (cap) offers.push([`Fit ${cap} on one`, () => few(cap)]); } else if (!w && pl.o.up < 4) { const u = [4, 2].find((u) => u > d.up && plan(opts({ up: u }), 1)); if (u) { t = `This test also fits ${u === 4 ? "4 times" : "twice"} on a page.`; offers.push([`Put ${u} on a page`, () => { more.open = true; g.set("up", u); toast(`Now ${u} sheets on each page.`, { label: "Undo", run: () => g.set("up", 1) }); }]); } } if (pl.s === SMALL) { t = `The bubbles are ${SMALL.d} mm, so that it fits. ` + t; offers.unshift(["Use larger bubbles", () => tiny(false)]); } say(tip, t.trim()); } tips.replaceChildren(...offers.map(([t, fn]) => small(t, fn))); tips.hidden = !offers.length;
     } else say(count, w.ask + ", and the sheet is drawn again.");
     if (pl) { const vs = []; for (let p = 0; p < pl.P; p++) vs.push(["s" + p, pl.P > 1 ? `Page ${p + 1}` : "Answer sheet"]); for (const k of keys) for (let p = 0; p < pl.P; p++) vs.push([`k${k.set ?? 0}-${p}`, `Key${k.set == null ? "" : " " + SETS[k.set]}${pl.P > 1 ? `, page ${p + 1}` : ""}`]); if (!vs.some((v) => v[0] === view)) view = "s0"; const sig = JSON.stringify(vs); if (which.sig !== sig) { which.sig = sig; which.replaceChildren(...vs.map(([v, t]) => el("option", { value: v }, t))); } which.value = view; which.hidden = vs.length < 2; }
     draw();
@@ -305,7 +329,7 @@ async function mount(root) {
     show(); if (working || go.disabled) return; const q = pl, ks = keys.slice(), base = safe(words(d.test) || words(d.school)) || "Test"; let e, outs; working = true; plate.inert = true; go.disabled = true; m.set(0.3, "Drawing the sheet…"); await new Promise((r) => setTimeout(r, 30));
     try { outs = [out(`${base} - answer sheet.pdf`, await makePdf(q, await pagesOf(q), false, `${base} - answer sheet`))]; if (ks.length) { m.set(0.7, "Drawing the key…"); outs.push(out(`${base} - answer key.pdf`, await makePdf(q, await pagesOf(q, ks), true, `${base} - answer key`))); } } catch (err) { console.error(err); e = err instanceof UserError ? err : new UserError("The sheet could not be made on this device. Your choices are still here. Reload the page and try again."); }
     working = false; plate.inert = false; show(); if (e) { m.fail(e, false); go.focus(); return; } m.done(); const up = q.o.up;
-    results(res, outs, { zip: base + " - answer sheet and key", note: `${q.all} question${q.all === 1 ? "" : "s"}, ${q.o.c} choices each, bubbles of ${q.s.d} mm. ${up > 1 ? `${up} sheets on each A4 page. Cut along the dashed line${up > 2 ? "s" : ""}.` : q.P > 1 ? `${q.P} A4 pages.` : "One A4 page."}`, html: el("div", {}, el("p.note", {}, el("b", {}, "Print on A4 at 100%, or Actual size."), ` Turn off Fit to page. ${q.P > 1 ? "Choose both sides, so that all pages of a sheet stay together. " : ""}Print one and look at it before you make copies.`), ks.length > 0 && el("p.small", {}, "The key has the same layout as the sheet. Lay it beside a filled sheet to check it, and keep it away from the students."), ks.some((k) => k.have < q.all) && el("p.bad", {}, "Some questions have no answer in the key. Their bubbles are left empty.")) });
+    results(res, outs, { zip: base + " - answer sheet and key", note: `${q.all} question${q.all === 1 ? "" : "s"}, ${q.o.c} choices each, bubbles of ${q.s.d} mm. ${up > 1 ? `${up} sheets on each A4 page. Cut along the dashed line${up > 2 ? "s" : ""}.` : q.P > 1 ? `${q.P} A4 pages.` : "One A4 page."}`, html: el("div", {}, el("p.note", {}, el("b", {}, "Print on A4 at 100%, or Actual size."), ` Turn off Fit to page. ${q.P > 1 ? "Choose both sides, so that all pages of a sheet stay together. " : ""}Print one and look at it before you make copies.`), ks.length > 0 && el("p.small", {}, "The key has the same layout as the sheet. Lay it beside a filled sheet to check it, and keep it away from the students."), ks.length > 0 && ks.length < q.o.sets && el("p", {}, el("b", {}, `The key${ks.length > 1 ? "s are" : " is"} for ${list(ks.map((k) => SETS[k.set]))} only.`)), ks.some((k) => k.have < q.all) && el("p.bad", {}, "Some questions have no answer in the key. Their bubbles are left empty.")) });
     const head = res.querySelector(".verdict"); head.tabIndex = -1; head.focus({ preventScroll: true }); res.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
   }
   subs(); show(); return {};

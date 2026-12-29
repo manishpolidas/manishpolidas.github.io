@@ -8,3 +8,5 @@
 /* Phone: the paper stays in sight while the fields move under it. It lets go while something is typed, so the keyboard does not cover the field. */
 @media(max-width:899px){.bs-side{display:contents}.bs-side>h2{font-size:22px;padding:18px 0 9px}.bs-stage{position:sticky;top:0;z-index:5;max-height:42vh;min-height:0;margin-inline:-16px;border-radius:0;border-bottom:2px solid var(--rule)}.bs-two:has(input:not([type=checkbox]):focus,textarea:focus) .bs-stage{position:static}}
 @media(max-width:640px){.bs-sub{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.bs-name{grid-column:1/-1}}
+/* Above the button: which sets still have no key */
+.bs-none{margin:0 0 10px;font-size:15px;font-weight:600}.bs-none+.acts{margin:0}

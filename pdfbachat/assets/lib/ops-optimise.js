@@ -391,7 +391,7 @@ const ocrPdf = {
     const outs = [out(`${stem(file.name)}-searchable.pdf`, await savePdf(doc))]; if (o.txt) outs.push(out(`${stem(file.name)}.txt`, "\uFEFF" + all.join("\n\n")));
     // The check of doubtful words, only where a person sees the result. The workflow has no place for it.
     const html = of && words && (await import("./doubt.js").then((d) => d.check({ file, doc, pages: seen, texts: all, outs }), (e) => { console.warn(e); }));
-    return { outs, html, note: words ? `Read ${plural(words, "word")} on ${plural(done, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. The pages look the same as before. ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some. A sharper or straighter scan helps." : "Read through names and figures, since OCR can slip."}` : "No words were found. Check that the pages are upright and the right language is ticked." };
+    return { outs, html, note: words ? `Read ${plural(words, "word")} on ${plural(done, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. The pages look the same as before. ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some." : "Read through names and figures, since OCR can slip."}` : "No words were found. Check that the pages are upright and the right language is ticked." };
   },
 };
 

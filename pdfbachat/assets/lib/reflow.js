@@ -303,7 +303,7 @@ export function reading({ box, at, go, night, langs }) {
     try { const h = new Uint8Array(await crypto.subtle.digest("SHA-256", file.bytes)); if (me !== run) return; key = "pb-view-" + [...h.slice(0, 8)].map((b) => b.toString(16).padStart(2, "0")).join(""); } catch { return; }
     const v = store.get(key); if (v?.p > 0 && v.p <= doc.numPages) { size = STEPS.includes(v.s) ? v.s : FIRST; offer(v); }
   }
-  const offer = (v) => { carry.hidden = !(v && (v.p > 1 || v.b > 0)); if (v) carry.textContent = `Carry on from page ${v.p}`; };
+  const offer = (v) => { carry.hidden = !(v && v.p > 1); if (v) carry.textContent = `Carry on from page ${v.p}`; };
   const save = () => { if (!key || !place) return; const v = { p: place.i + 1, b: place.b, s: size }; store.set(key, v.p === 1 && !v.b && size === FIRST ? null : v); };
   function build() {
     if (secs.length) return;

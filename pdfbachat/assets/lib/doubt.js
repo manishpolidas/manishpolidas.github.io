@@ -59,11 +59,12 @@ function make() {
 
   function add(job) {
     Object.assign(job, { now: 0, saved: 0 }); jobs.push(job); for (const p of job.pages) { mark(p.words); for (const w of p.words) { w.was = w.s = w.s.trim(); w.page = p; w.job = job; } }
-    all = words(); const d = all.filter((w) => w.doubt), hard = d.length > MANY, bad = hard && d.length > all.length * 0.3; most = hard ? FEW : Infinity; pickFirst(d);
+    all = words(); const d = all.filter((w) => w.doubt), hard = d.length > MANY, lost = all.length > 5 && d.length > all.length / 2, bad = !lost && hard && d.length > all.length * 0.3;  most = hard ? FEW : Infinity; pickFirst(d);
     box.replaceChildren(...[el("h3", { id }, d.length ? `${plural(d.length, "word")} to check` : "No word stood out as doubtful"),
       el("p.small", {}, d.length ? "The reader was not sure of these. Other words can be wrong too, so read names and figures through." : "The reader can still be wrong without knowing it. Read names and figures through."),
+      lost && el("div.note", {}, el("p", {}, el("b", {}, "Most words were not read well. Is the page in another language?")), el("p", {}, "If the language is right, a sharper photo will help more than checking.")),
       bad && el("p.note", {}, "This scan is hard to read. A sharper photo will help more than checking."),
-      el("p.acts", {}, button(!d.length ? "Correct a word" : hard ? `Check the ${FEW} most doubtful` : "Check them now", start))].filter(Boolean)); box.setAttribute("aria-labelledby", id);
+      el("p.acts", {}, lost && button("Choose the language", () => { const t = document.querySelector('#tool .work input[id^="o-l_"]'); if (!t) return; t.focus({ preventScroll: true }); t.scrollIntoView({ block: "center" }); }, ".small"), button(lost ? "Check the words anyway" : !d.length ? "Correct a word" : hard ? `Check the ${FEW} most doubtful` : "Check them now", start))].filter(Boolean)); box.setAttribute("aria-labelledby", id);
   }
   /** Numbers first, then words, each in the order of the pages. When there are many, only the most doubtful. */
   function pickFirst(d) { const place = new Map(all.map((w, i) => [w, i])); todo = (d.length > most ? [...d].sort(worst).slice(0, most) : d).sort((a, b) => b.num - a.num || place.get(a) - place.get(b)); }
@@ -119,7 +120,7 @@ function make() {
   function tell() {
     const o = open().length, n = changed(), part = (name, l) => (l.length ? [el("h4", {}, name), el("div.wd-words", {}, l.map((w) => { const b = button(w.s || w.was, () => { go(w); if (!wide.matches) card.scrollIntoView({ block: "nearest" }); }, ".ghost.small" + (w.done ? ".dw-ok" : ""), { "aria-pressed": String(w === cur) }); if (w.done) b.append(el("span.vh", {}, w.s ? ", checked" : ", left out")); return b; }))] : []);
     list.replaceChildren(...part("Amounts, dates and numbers", todo.filter((w) => w.num)), ...part("Words", todo.filter((w) => !w.num)));
-    if (left) left.textContent = [o && `${plural(o, "word")} not checked yet.`, n && `${plural(n, "changed word")} will be in the file you download.`].filter(Boolean).join(" ");
+    if (left) left.textContent = [o && (todo.length < all.filter((w) => w.doubt).length ? `${o.toLocaleString("en-IN")} of these not checked yet. ${(all.filter((w) => w.doubt && !w.done).length - o).toLocaleString("en-IN")} more were doubtful.` : `${plural(o, "word")} not checked yet.`), n && `${plural(n, "changed word")} will be in the file you download.`].filter(Boolean).join(" ");
   }
   function search() { const v = find.value.trim().toLowerCase(), l = v ? all.filter((w) => w.s.toLowerCase().includes(v)) : []; hits.replaceChildren(...(v && !l.length ? [el("p.small", {}, "No word was read like that. Try a part of it, or tap the word on the page.")] : l.slice(0, 12).map((w) => button(`${w.s} · ${where(w)}`, () => { go(w); card.scrollIntoView({ block: "nearest" }); inp.focus({ preventScroll: true }); }, ".ghost.small"))), ...(l.length > 12 ? [el("p.small", {}, `${l.length - 12} more. Type more of the word.`)] : [])); }
 

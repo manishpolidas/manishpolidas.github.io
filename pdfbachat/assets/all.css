@@ -420,7 +420,7 @@ input.rad{appearance:none;-webkit-appearance:none;border:1px solid var(--rule);b
 @media(min-width:900px){.stm-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:28px}.stm-dock .stm-view{position:sticky;top:12px;height:calc(100vh - 170px);min-height:380px;margin-top:10px}.stm-dock .stm-hint{position:sticky;top:12px}.stm-dock .stm-vf .btn:last-child{display:none}}
 @media(max-width:899px){.stm-dock{display:none}}
 @media(max-width:640px){.stm-lock>div{grid-template-columns:minmax(0,1fr) auto}.stm-lock .btn[type=submit]{grid-column:1/-1}.stm .tools{gap:6px}.stm .tools .btn{flex:1;padding:0 6px}.stm-list li{grid-template-columns:44px minmax(0,1fr)}.stm-go{grid-template-columns:minmax(0,1fr) auto;padding-inline-end:0}.stm-desc{grid-column:1;grid-row:1}.stm-money{grid-column:2;grid-row:1}.stm-date{grid-column:1;grid-row:2}.stm-page{grid-column:2;grid-row:2;text-align:end;font-size:15px}.stm-bar{grid-template-columns:minmax(0,1fr);gap:8px}.stm-total{font-size:16px}.stm-total b{font-size:20px}.stm-tax,.stm-wait2{font-size:14px}.stm .run .stm-bar .btn{min-height:50px;font-size:16px;padding:0 10px;flex:1}}
-.stm-wait2 .lnk{color:inherit}.stm-bar{scroll-margin-top:16px}
+.stm-wait2 .lnk{color:inherit;min-height:44px;display:inline-flex;align-items:center}@media(max-width:640px){.stm-list li{padding-inline-end:10px}}.stm-bar{scroll-margin-top:16px}
 
 /* Highlights to study sheet: tick rows on the left, the page with the mark outlined on the right */
 .mk-say{margin:14px 0 4px;font-size:22px;font-weight:800;line-height:1.2}.mk-say:empty{display:none}.mk .step>h2:focus{outline:0}

@@ -99,7 +99,7 @@ function look(A, B, s) {
   const list = []; for (const o of patches) {
     if (o.n <= (strict ? 2 : 5)) continue; const x0 = o.x0 * 4, x1 = Math.min(w, o.x1 * 4), y0 = p + o.y0 * 8, y1 = Math.min(q, p + o.y1 * 8), area = (x1 - x0) * (y1 - y0);
     // A round button or a date that floats above the page: near the misfit something stands at the same height in both pictures, and does not go along.
-    const floats = (at, to) => { if (x1 - x0 > w * 0.5 || y1 - y0 > B.H * 0.12) return false; let n = 0; for (let y = Math.max(0, at - 48); y < Math.min(A.H, B.H, at + y1 - y0 + 48); y++) for (let c = Math.max(1, x0 - 12); c < Math.min(w, x1 + 12); c++) { const i = y * w + c; if (abs(A.g[i] - A.g[i - 1]) > INK && abs(A.g[i] - B.g[i]) <= 14 && (y + to < 0 || y + to >= (to < 0 ? B.H : A.H) || abs(A.g[i] - (to < 0 ? B : A).g[i + to * w]) > 14)) n++; } return n > 24; };
+    const floats = (at, to) => { if (x1 - x0 > w * 0.3 || y1 - y0 > B.H * 0.12) return false; let n = 0; for (let y = Math.max(t, at - 48); y < Math.min(f, B.H, at + y1 - y0 + 48); y++) for (let c = Math.max(1, x0 - 12); c < Math.min(w, x1 + 12); c++) { const i = y * w + c; if (abs(A.g[i] - A.g[i - 1]) > INK && abs(A.g[i] - B.g[i]) <= 14 && (y + to < 0 || y + to >= (to < 0 ? B.H : A.H) || abs(A.g[i] - (to < 0 ? B : A).g[i + to * w]) > 14)) n++; } return n > 24; };
     if (floats(y0 + s, -s)) list.push({ kind: "low", n: o.n, y0, y1, x0, x1 }); else if (floats(y0, s)) list.push({ kind: "high", n: o.n, y0, y1, x0, x1 });
     else list.push({ n: o.n, kind: x1 - x0 >= w * 0.12 && y1 - y0 >= w * 0.08 && o.n >= area * 0.55 ? "picture" : "words", y0, y1, x0, x1 });
   }
@@ -115,7 +115,7 @@ function look(A, B, s) {
   if (ends.length) for (let y = Math.min(...ends.map((x) => x.y0)), z = Math.min(q, y + 10); y < z; y++) if (A.H - y - s <= A.H * 0.45 && standing(A, B, y + s, A.H, dh, 0)) { cutTo(p, y); break; }
   if (starts.length) for (let y = Math.max(...starts.map((x) => x.y1)), z = Math.max(p, y - 10); y > z; y--) if (y <= B.H * 0.3 && standing(B, A, 0, y, 0, B.H * 0.07)) { cutTo(y, q); break; }
   const H = Math.min(A.H, B.H), top = p <= H * 0.3 && standing(B, A, 0, p, 0, H * 0.07), foot = A.H - q - s <= H * 0.45 && standing(A, B, q + s, A.H, B.H - A.H, 0), rows = bands({ ink: moved.map((v, y) => (v > 1 && B.ink[y] ? 1 : 0)) }, p, q, 4), lines = rows.filter(([a, z]) => z - a > 4).length, inked = rows.reduce((t, [a, z]) => t + z - a, 0);
-  const d = lines > 1 || inked > H * 0.1 ? again(B, p, q, loose) : 0, why = !lines || (lines < 2 && inked < H * 0.1) ? "little" : d ? "again" : list.some((x) => x.kind === "words") ? "words" : !top || !foot ? "edge" : list.some((x) => x.kind === "picture") ? "picture" : "";
+  const d = lines > 1 || inked > H * 0.1 ? again(B, p, q, loose) : 0, why = inked < Math.min(B.W, H) * 0.09 || (lines < 2 && inked < H * 0.1) || inked < list.reduce((k, x) => k + x.y1 - x.y0, 0) ? "little" : d ? "again" : list.some((x) => x.kind === "words") ? "words" : !top || !foot ? "edge" : list.some((x) => x.kind === "picture") ? "picture" : "";
   return { s, p, q, why, d, top, foot, lines, inked, list, strict, score: r.score };
 }
 /** How B goes on from A. null: nothing repeats. why "": sure. "picture": sure of the place, but a picture in it is not the same in both. Anything else is only a guess, and nothing is taken out for it. quick: only exact rows. */

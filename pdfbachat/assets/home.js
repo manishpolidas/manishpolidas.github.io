@@ -3,6 +3,8 @@ import { $, $$, el, L, openJs, render, size, plural, uid } from "./lib/core.js";
 import * as ui from "./lib/ui.js";
 const { handTo, handed, toast } = ui, store = ui.desk; // store is missing for a few minutes after an update, when an older ui.js is still cached
 const base = document.documentElement.dataset.base, desk = $("#desk"), paper = $("#paper"), pick = $("#pick"), say = $("#hand"), fine = matchMedia("(hover:hover) and (pointer:fine)").matches, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* PDFs opened from the computer: only where the browser can hand files to an installed site. This listens at once, because the browser says early that the site can be installed. */
+let O = null; const opener = "launchQueue" in window ? import("./lib/opened.js").then((m) => (O = m)).catch((e) => console.warn(e?.message || e)) : Promise.resolve(), canAdd = new Promise((r) => { if (fine) addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); r(e); }); });
 let V = null, papers = [], held = null, ghost = null, tasks, steps;
 
 /* What each tool can open, by kind of file. Kinds not named here go to any tool in ANY. */
@@ -21,7 +23,7 @@ const names = () => tools.p ||= fetch(base + "tools.json").then((r) => r.json())
 const on = () => papers.filter((p) => !p.off), paperOf = (key, f) => (V?.know(key, f), { key, f, k: kind(f), off: offs().includes(key), st: "" });
 function put(list, quiet) {
   const fs = [...list].filter((f) => f.size); if (!fs.length) return;
-  fs.forEach((f, i) => papers.push(paperOf(store?.key(i) || uid(), f))); keep();
+  fs.forEach((f, i) => papers.push(paperOf(store?.key(i) || uid(), f))); keep(); if (fs.some((f) => kind(f) === "pdf")) opener.then(() => O?.visit());
   if (held && !quiet) return use(held);
   draw(); if (innerWidth < 760) paper.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
 }
@@ -59,7 +61,7 @@ let all = false;
 function state() {
   const ps = on(); try { sessionStorage["pb-off"] = JSON.stringify(papers.filter((p) => p.off).map((p) => p.key)); } catch {}
   for (const a of $$(".tools9 a")) a.classList.toggle("no", !!ps.length && !ps.some((p) => takes(a.dataset.t, p.k)));
-  fits(); hint(); said(); tasks?.(ps.map((p) => p.k)); steps?.(ps, papers.length);
+  fits(); hint(); said(); O?.show(ps, papers, takes, names); tasks?.(ps.map((p) => p.k)); steps?.(ps, papers.length);
 }
 function offs() { try { return JSON.parse(sessionStorage["pb-off"] || "[]"); } catch { return []; } }
 
@@ -170,6 +172,7 @@ async function use(a) {
     drop(); draw(); const k = kinds(ps);
     return toast(NOPDF.test(id) ? `${n} does not start from ${k}.` : `${n} works on PDFs, not on ${k}. Turn them into a PDF first.`);
   }
+  if (ps.some((p) => p.k === "pdf")) O?.used(id);
   await line; // let the desk finish remembering
   try { await handTo(a.href, ps.map((p) => ({ name: p.f.name, blob: p.f }))); } catch { drop(); draw(); toast(`This browser could not pass the papers on. Choose them again in ${n}.`); setTimeout(() => (location.href = a.href), 1800); }
 }
@@ -215,6 +218,21 @@ document.addEventListener("pointerup", (e) => {
   papers.length ? use(d.a) : pick.click();
 });
 document.addEventListener("pointercancel", () => { if (drag?.on) drop(); drag = null; });
+
+/* ---------- PDFs opened from the computer ---------- */
+/** The opened papers are ticked, the others are not. A file that is on the desk already does not come twice. again: the page was loaded again, and what was taken away since stays away. */
+async function opened(o, again) {
+  const mine = [], add = [], twin = async (f) => { for (const p of papers) if (!mine.includes(p) && (await same(p.f, f)) && (await O.equal(p.f, f))) return p; };
+  for (const [i, f] of o.files.entries()) { const q = await twin(f); if (q) mine.push(q); else if (!again) { const p = paperOf(store?.key(i) || uid(), f); add.push(p); mine.push(p); } }
+  stand(mine, again ? "" : O.wrong(o)); papers.push(...add); drop(); draw(); if (add.length) { keep(); O.visit(); }
+}
+const stand = (mine, note = "") => { if (!mine.length && !note) return; if (mine.length) for (const p of [...papers, ...mine]) p.off = !mine.includes(p); O.set({ ps: mine, note }); paper.scrollIntoView({ block: "nearest" }); };
+opener.then(() => {
+  if (!O) return; paper.prepend(O.box); O.start(canAdd, keepBox);
+  const q = new URLSearchParams(location.search).get("opened"); // another page has put them on the desk
+  if (q) { history.replaceState(history.state, "", location.pathname + location.hash); quiet(() => { const ks = q.split(","); stand(papers.filter((p) => ks.includes(p.key))); draw(); }); }
+  O.listen((o, again) => quiet(() => opened(o, again)));
+});
 
 /* Dropping and pasting papers anywhere */
 document.addEventListener("dragover", (e) => { if ([...e.dataTransfer.types].includes("Files")) { e.preventDefault(); paper.classList.add("over"); } });

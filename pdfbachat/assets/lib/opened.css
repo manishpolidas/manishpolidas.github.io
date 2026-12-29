@@ -1,0 +1,7 @@
+/* PDFs opened from the computer: the line on the paper with three tools, the tip about installing, and the message on other pages */
+.op-box{margin-bottom:14px}.op-box[hidden],.op-tip[hidden]{display:none}
+.paper .op-say{margin:0;font-size:22px;line-height:1.25;overflow-wrap:anywhere}.op-say b{font-weight:800}.op-say .bad{display:block}
+.op-row{display:flex;flex-direction:column;gap:8px;margin-top:12px}.op-row:empty{display:none}.op-row .btn{min-height:56px;font-size:19px}.op-row p.small{margin:2px 0 0;font-size:14px}
+.op-only #pt,.op-only #ps{display:none}.held .op-only #pt,.held .op-only #ps{display:block}
+.op-tip{margin-top:12px;padding-top:6px;border-top:1px solid var(--hair);display:flex;flex-flow:row wrap;gap:0 18px;align-items:center}.op-tip>p{flex-basis:100%}.paper .op-tip p{margin:6px 0 0;font-size:15px}.op-tip .lnk{min-height:44px}.op-tip>div{flex-basis:100%;font-size:15px}.op-tip ol{margin:4px 0 0;padding-inline-start:20px}.op-tip li{margin:4px 0}.op-tip .btn{margin-top:10px}
+.op-came{position:fixed;inset-inline-start:12px;bottom:12px;z-index:40;box-sizing:border-box;width:min(440px,calc(100vw - 24px));padding:16px;background:var(--face);color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:6px 8px 0 var(--sh);display:flex;flex-wrap:wrap;gap:10px}.op-came p{flex-basis:100%;margin:0;font-size:17px;overflow-wrap:anywhere}

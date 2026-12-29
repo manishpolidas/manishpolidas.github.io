@@ -205,7 +205,7 @@ const VIEW = {
 const TYPES = ["rect", "ellipse", "line", "ink", "sym", "mark"];
 
 /* ---------- Editor ---------- */
-const today = (f) => { const d = new Date(), p = (n) => String(n).padStart(2, "0"), M = d.toLocaleString("en-GB", { month: "long" }); return { dmy: `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`, dash: `${p(d.getDate())}-${p(d.getMonth() + 1)}-${d.getFullYear()}`, long: `${d.getDate()} ${M} ${d.getFullYear()}`, iso: `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`, mdy: `${p(d.getMonth() + 1)}/${p(d.getDate())}/${d.getFullYear()}` }[f]; };
+const today = (f) => { const d = new Date(), p = (n) => String(n).padStart(2, "0"), M = d.toLocaleString("en-GB", { month: "long" }); return { dmy: `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`, dash: `${p(d.getDate())}-${p(d.getMonth() + 1)}-${d.getFullYear()}`, mon: `${d.getDate()} ${d.toLocaleString("en-US", { month: "short" })} ${d.getFullYear()}`, long: `${d.getDate()} ${M} ${d.getFullYear()}`, iso: `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`, mdy: `${p(d.getMonth() + 1)}/${p(d.getDate())}/${d.getFullYear()}` }[f]; };
 const TOOLS = {
   select: { name: "Select", hint: "Click something you added to move, resize or change it. Drag an empty part to scroll." },
   edittext: { name: "Edit text", stay: true, hint: "Click a line of the page to replace it. The old words are covered, but stay underneath in the file. To remove them for good, use Redact." },
@@ -519,7 +519,7 @@ export function editor(v, cfg) {
     const k = o ? o.t : { date: "text", whiteout: "white", arrow: "line", pen: "ink", tick: "sym", cross: "sym", dot: "sym", hl: "mark", ul: "mark", st: "mark" }[id] || id, res = [];
     if (o || (d && id !== "edittext")) {
       if (types[k]?.props || tools[id]?.props) res.push(...(types[k]?.props || tools[id].props)(d, C, o, ed));
-      else if (k === "text") { res.push(...C.font()); if (d.fmt) res.push(C.pickOne("fmt", "Date", ["dmy", "dash", "long", "iso", "mdy"].map((f) => [f, today(f)]), (f) => { def.date.fmt = f; if (o) { ed.put(o.id, { fmt: f, text: today(f) }); ed.commit(); } })); if (o) res.push(C.op()); }
+      else if (k === "text") { res.push(...C.font()); if (d.fmt) res.push(C.pickOne("fmt", "Date", ["mon", "dmy", "dash", "long", "iso", "mdy"].map((f) => [f, today(f)]), (f) => { def.date.fmt = f; if (o) { ed.put(o.id, { fmt: f, text: today(f) }); ed.commit(); } })); if (o) res.push(C.op()); }
       else if (k === "rect" && (id === "whiteout" || o?.nm === "Whiteout")) res.push(C.colour("fill", "Cover colour")); else if (k === "white") res.push(C.colour("fill", "Cover colour"));
       else if (k === "rect" || k === "ellipse") res.push(C.colour("stroke", "Line"), C.num("sw", "Width", 0.5, 40, 0.5), ...C.fill(), C.op());
       else if (k === "line" || (k === "ink" && !d.solid)) res.push(C.colour("stroke", "Colour"), C.num("sw", "Width", 0.5, 40, 0.5), C.op());
@@ -639,7 +639,7 @@ export async function burn(bytes, objs, assets, progress) {
       const onPage = (x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]], rect = (o) => { const [a, b] = onPage(o.x, H - o.y - o.h), [c, d] = onPage(o.x + o.w, H - o.y); return [Math.min(a, c), Math.min(b, d), Math.max(a, c), Math.max(b, d)]; };
       for (const o of [...list].sort((a, b) => (a.k === "hl") - (b.k === "hl"))) {
         if (o.t === "link") { annots.push(o.url ? { Type: "Annot", Subtype: "Link", Rect: rect(o), Border: [0, 0, 0], F: 4, A: { Type: "Action", S: "URI", URI: P.PDFString.of(encodeURI(decodeURISafe(o.url)).replace(/[()\\]/g, (c) => "%" + c.charCodeAt(0).toString(16))) } } : { Type: "Annot", Subtype: "Link", Rect: rect(o), Border: [0, 0, 0], F: 4, Dest: [pgs[o.page - 1].ref, "Fit"] }); continue; }
-        if (o.t === "note") { annots.push({ Type: "Annot", Subtype: "Text", Rect: rect(o), Contents: P.PDFHexString.fromText(o.text), Name: "Comment", C: rgbOf(o.stroke), F: 28, Open: false, M: P.PDFString.fromDate(new Date()), NM: P.PDFString.of("pb-" + o.id) }); continue; }
+        if (o.t === "note") { annots.push({ Type: "Annot", Subtype: "Text", Rect: rect(o), Contents: P.PDFHexString.fromText(o.text), ...(o.by && { T: P.PDFHexString.fromText(o.by) }), Name: "Comment", C: rgbOf(o.stroke), F: 28, Open: false, M: P.PDFString.fromDate(new Date()), NM: P.PDFString.of("pb-" + o.id) }); continue; }
         if (o.t === "flag") { annots.push(await flags.flagAnnot(doc, o, rect(o), m)); continue; }
         if (o.cov) page.pushOperators(P.pushGraphicsState(), P.setFillingRgbColor(...rgbOf(o.cov.c)), P.rectangle(o.cov.x, H - o.cov.y - o.cov.h, o.cov.w, o.cov.h), P.fill(), P.popGraphicsState());
         const a = (-(o.r || 0) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), X = o.x + o.w / 2, Y = H - o.y - o.h / 2;
@@ -700,15 +700,15 @@ const tool = (first, title, action, tail, note, extra = {}) => ({ mount(root, t)
   const take = desk(root, t, { title, action, note, ...extra, async build(f, host, { s3 }) {
     const F = await import("./sign-flags.js"), sign = extra.places; let v = await viewer(f.bytes); const had = await F.findFlags(v.doc, f.bytes);
     if (had.flags.length) { v.destroy(); v = await viewer(had.bytes); } // the marks lie on top as things of their own
-    const ed = editor(v, { tools: ["select", ...first], more: ALL.filter((x) => !first.includes(x) && !(sign && x === "flag")), ...(!sign && { own: F.flagTool(v), objs: had.flags }) }), start = ed.objs; host.append(ed.box);
+    const ed = editor(v, { tools: ["select", ...first], more: ALL.filter((x) => !first.includes(x) && !(sign && x === "flag")), ...(sign ? { own: { defs: { date: { ...DEF.date, fmt: "mon" } } } } : { own: F.flagTool(v), objs: had.flags }) }), start = ed.objs; host.append(ed.box);
     const guide = sign && had.flags.length + had.boxes.length > 0 && F.flagGuide(ed, v, had, s3); if (guide) ed.box.firstChild.prepend(guide.bar); else if (!sign) host.append(F.flagList(ed, v));
     if (extra.start) ed.setTool(extra.start);
     return { ed, v, F, had, guide, start, destroy: () => { guide && guide.destroy(); v.destroy(); }, get dirty() { return ed.dirty; }, clean: ed.clean };
   }, async save({ ed, v, F, had, guide, start }, f, progress) {
     ed.stopEdit(); if (ed.objs === start || (!ed.objs.length && !start.length)) throw new UserError("Nothing has been added yet. Choose a tool above the page first.");
-    if (guide && !(await guide.ask())) return null;
+    const ask = guide && (await guide.ask()); if (guide && !ask) return null;
     if (had.certified && ed.objs.some((o) => o.t === "flag") && !(await F.askCertified())) return null;
-    const r = await burn(had.bytes, guide ? [...ed.objs, ...guide.kept()] : ed.objs, ed.assets, progress), notes = guide ? [guide.note(), ...r.notes] : r.notes; return { outs: [out(`${stem(f.name)}-${tail}.pdf`, r.bytes, { seen: seen(ed.objs.map((x) => ({ ...x, W: v.pages[x.p].w, H: v.pages[x.p].h }))) })], note: notes.filter(Boolean).join(" ") };
+    const r = await burn(had.bytes, ask ? [...ed.objs, ...ask.add] : ed.objs, ed.assets, progress), notes = ask ? [ask.note, ...r.notes] : r.notes; return { outs: [out(`${stem(f.name)}-${tail}.pdf`, r.bytes, { seen: seen(ed.objs.map((x) => ({ ...x, W: v.pages[x.p].w, H: v.pages[x.p].h }))) })], note: notes.filter(Boolean).join(" ") };
   } });
   return { take };
 } });

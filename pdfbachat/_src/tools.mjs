@@ -11,7 +11,7 @@ export const cats = [
   { id: "print", name: "Print", sub: "Less paper, less ink", icon: "print", has: "print-shop n-up-pdf booklet-pdf split-colour-pages grayscale-pdf resize-pdf" },
   { id: "office", name: "Many files and office work", sub: "Search, rename, ZIP, letters", icon: "brief", was: "share", has: "open-zip pdf-to-zip compare-pdf search-pdfs quick-facts rename-files workflow upload-pack form-letters overlay-pdf bates-numbering exhibit-covers transcribe-audio whiteboard" },
   { id: "shop", name: "Shop and money", sub: "Bills, prices, receipts", icon: "shop", was: "business", has: "receipt-book pos-billing price-list price-labels dues-book expense-claim statement-total gst-invoice upi-card gst-filing-prep" },
-  { id: "study", name: "Study and teach", sub: "Notes, summaries, worksheets", icon: "spark", was: "ai", has: "summarize-pdf chat-with-pdf flashcards-from-pdf highlights-to-notes slide-notes front-page practice-paper answer-sheet certificates pdf-word-count text-to-handwriting pdf-to-handwriting" },
+  { id: "study", name: "Study and teach", sub: "Notes, summaries, tests", icon: "spark", was: "ai", has: "summarize-pdf chat-with-pdf flashcards-from-pdf highlights-to-notes slide-notes front-page practice-paper answer-sheet certificates pdf-word-count text-to-handwriting pdf-to-handwriting" },
   { id: "family", name: "Home and family", sub: "Health, papers, jobs", icon: "home", has: "resume-builder household-papers medicine-chart emergency-card photo-sheet p2p-share" },
 ];
 const T = (id, mod, icon, name, desc, kw, how, faq) => ({ id, cat: "", mod, icon, name, desc, kw, how, faq });

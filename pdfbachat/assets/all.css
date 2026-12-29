@@ -858,6 +858,19 @@ html[data-size="2"] .lkl-card .btn{width:100%}html[data-look=strong] .lkl-odd{bo
 @media(max-width:899px){.po-its li:not(.now){grid-template-columns:minmax(0,1fr) 112px}.po-its li:not(.now)>.ib,.po-its li:not(.now)>label:not(.po-qty),.po-its li.now>.ch-line,.po-its li:not(.now) .po-qty span{display:none}.po-its .po-qty input{min-height:56px;font-size:24px;text-align:end}
 .po-its li.now{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;padding:12px;margin:8px 0;border:1.5px solid var(--acc);border-radius:var(--br);position:relative}.po-its li.now .po-name{grid-column:1/-1;margin-inline-end:54px}.po-its li.now .po-qty{grid-column:1/-1}.po-its li.now>.ib{position:absolute;top:35px;inset-inline-end:12px}}
 
+/* Merge PDF: the tick for front sides, and the empty sides on the desk (organizer.js) */
+.fs{display:grid;gap:0 18px;margin-bottom:6px;--ck:var(--sun);--ckt:#0D1B5E}.fs[hidden]{display:none}
+.fs label{display:flex;align-items:center;gap:12px;min-height:44px;font-size:17px;line-height:1.2;cursor:pointer}.fs>div{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;font-size:15px;line-height:1.3}.fs .lnk{min-height:44px;font-size:16px}.fs .lnk[hidden]{display:none}
+.fs input:indeterminate{background:var(--ck);border-color:var(--ck)}.fs input:indeterminate:before{transform:none;height:4px;clip-path:none}
+.pages .thumbs .fs-e{cursor:pointer}.pages .thumbs .fs-e img{outline:3px dashed #5B6BB5;outline-offset:-8px}.pages .thumbs .fs-e small{font-size:14px;padding-inline:7px}
+.fs-n{margin:0 0 16px}.fs-n[hidden]{display:none}
+@media(min-width:760px){.fs{grid-template-columns:auto minmax(0,1fr);align-items:center}}
+/* Small screens: what scrolls lies in the tray, the bar below it keeps the yellow button */
+.fs-tray{display:flow-root;background:var(--tray);color:#fff;margin-inline:-16px;padding:8px 14px 0}.fs-tray[hidden]{display:none}.fs-tray .line{display:flex;align-items:center;gap:4px 18px;min-height:44px;font-size:17px;font-weight:700}.fs-tray .line span{flex:1}.fs-tray .line .lnk{min-height:44px;font-size:16px}.fs-tray :focus-visible{outline-color:#fff}
+.dock[data-bar=slim] .dockin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center}.dock[data-bar=slim] .meter{grid-column:1/-1}.dock[data-bar=slim] .lnk{min-height:44px;font-size:16px}
+.dock[data-bar=slim] .go{padding-inline:16px 62px}.dock[data-bar=slim] .go .art{width:46px;height:46px;margin-top:-23px;inset-inline-end:10px}
+html[data-size] .dock[data-bar=slim] .go{padding-inline-end:16px;font-size:23px}html[data-size] .dock[data-bar=slim] .go .art{display:none}
+
 /* Upload pack: one ruled line for each paper */
 .pk-list{list-style:none;margin:16px 0 0;padding:0;border-top:2px solid var(--hair)}
 .pk-row{display:grid;grid-template-columns:34px minmax(0,1fr) 340px 44px;gap:8px 12px;align-items:end;padding:16px 0 18px;border-bottom:2px solid var(--hair);scroll-margin:20px 0 180px}

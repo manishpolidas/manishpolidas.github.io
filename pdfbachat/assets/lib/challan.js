@@ -2,31 +2,40 @@
 // Part of the GST invoice page (business.js), which lends its business details, customers, tax sums and saving. Challans are kept beside the invoices as "chal", which is only there once one was made.
 import { el, out, esc, plural, tick, uid, UserError } from "./core.js";
 import { fields, results, meter, busy, dialog } from "./ui.js";
-import { nextNo, taken } from "./repeat.js";
+import { nextNo, taken } from "./repeat.js"; // what is exported besides NAME, fits and challans is for order.js
 
 export const NAME = "Delivery challan";
 const COPIES = ["Copy for the receiver", "Copy for the transporter", "Copy for us"], BILLS = /^(Tax invoice|Bill of supply|Export invoice)$/, WHY = ["Sale", "Job work", "On approval", "Return", "Other"];
-const real = (d) => /^\d{4}-\d\d-\d\d$/.test(d || "") && !isNaN(Date.parse(d)), str = (v) => (v == null ? "" : String(v)), low = (v) => str(v).trim().toLowerCase();
+export const real = (d) => /^\d{4}-\d\d-\d\d$/.test(d || "") && !isNaN(Date.parse(d)), str = (v) => (v == null ? "" : String(v)), low = (v) => str(v).trim().toLowerCase();
 /** What was typed as a number. NaN when it is not one, so that "12 boxes" is asked about and never read as 12. */
-const num = (v) => { const t = str(v).replace(/[,\s]/g, ""); return /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; }, val0 = (v) => num(v) || 0;
+export const num = (v) => { const t = str(v).replace(/[,\s]/g, ""); return /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; }, val0 = (v) => num(v) || 0;
 export const fits = (l) => Array.isArray(l) && l.every((c) => c && typeof c === "object" && typeof c.no === "string" && real(c.date) && Array.isArray(c.items) && c.items.every((i) => i && typeof i === "object"));
 
 /* ---------- The paper ---------- */
-const CSS = `.pg{font:13px/1.45 Arial,Helvetica,sans-serif;color:#17130F;overflow-wrap:anywhere}.pg *{box-sizing:border-box}.pg h1{font-size:21px;line-height:1.2;margin:4px 0}.pg h2{font-size:20px;line-height:1.2;margin:0 0 6px}.pg p{margin:10px 0 0}.pg table{width:100%;border-collapse:collapse}.pg td,.pg th{vertical-align:top;text-align:left}.pg .n{text-align:right}.top td{width:50%;padding:0}.cp{margin:0 0 8px;font-weight:bold;text-align:right}.to{border-top:2px solid #17130F;margin:14px 0;padding-top:8px}.to td{padding:0 12px 0 0}
+export const CSS = `.pg{font:13px/1.45 Arial,Helvetica,sans-serif;color:#17130F;overflow-wrap:anywhere}.pg *{box-sizing:border-box}.pg h1{font-size:21px;line-height:1.2;margin:4px 0}.pg h2{font-size:20px;line-height:1.2;margin:0 0 6px}.pg p{margin:10px 0 0}.pg table{width:100%;border-collapse:collapse}.pg td,.pg th{vertical-align:top;text-align:left}.pg .n{text-align:right}.top td{width:50%;padding:0}.cp{margin:0 0 8px;font-weight:bold;text-align:right}.to{border-top:2px solid #17130F;margin:14px 0;padding-top:8px}.to td{padding:0 12px 0 0}
 .it{font-size:15px}.it th{border-bottom:2px solid #17130F;padding:7px 6px}.it td{border-bottom:1px solid #D9D0C0;padding:9px 6px}.it.v{font-size:13px}.it.v td{padding:7px 6px}.pg .tot{width:270px;margin:10px 0 0 auto}.tot td{padding:3px 6px}.g td{border-top:2px solid #17130F}.end{break-inside:avoid;padding-top:20px}.bx td{border:1.5px solid #17130F;padding:6px 8px;font-weight:bold}.sg{margin-top:18px;text-align:right}`;
 const boxes = `<table class="bx"><tr><td style="width:66%;height:78px">Received by</td><td style="height:78px">Date</td></tr><tr><td colspan="2" style="height:92px">Items short or damaged</td></tr></table>`;
 
+/** The next number of a list's own series: it follows the last one made. Invoice numbers are never looked at. */
+export function series(all, date, pre, k) {
+  const l = all.filter((c) => real(c.date)), last = l.at(-1), day = real(date) ? date : k.today(), x = last && nextNo(last, day, l);
+  if (x && !x.none) return x.no || (/(20)?\d\d[-/]?(20)?\d\d/.test(last.no) && x.ask.anew) || x.ask.on;
+  let n = 1, no; do no = `${pre}/${k.fy(day)}/${String(n++).padStart(4, "0")}`; while (taken(no, day, l)); return no;
+}
+/** The paper beside the form: what is put in sheet shows as an A4 page at the size there is room for. */
+export function stand(label, css) {
+  const wide = matchMedia("(min-width:900px)"), host = el("div.ch-host", { role: "img", "aria-label": label }), paper = el("div.ch-paper", {}, host), fold = el("details.plus.ch-side", { open: wide.matches }, el("summary", {}, "See the paper"), paper), sh = host.attachShadow({ mode: "open" });
+  sh.innerHTML = `<style>:host{all:initial;display:block}.sheet{width:794px;min-height:1123px;padding:48px;box-sizing:border-box;background:#fff;transform-origin:0 0}${css}</style><div class="sheet"></div>`; const sheet = sh.lastChild;
+  const fit = () => { const w = paper.clientWidth - 24; if (w < 1) return; const z = Math.min(1, w / 794, wide.matches ? Math.max(0.35, (innerHeight - 150) / 1123) : 1); sheet.style.transform = `scale(${z})`; host.style.width = 794 * z + "px"; host.style.height = sheet.offsetHeight * z + "px"; };
+  new ResizeObserver(fit).observe(paper); wide.addEventListener?.("change", () => { fold.open = wide.matches; }); return { fold, sheet, fit };
+}
+
 /** k: everything business.js lends. Gives back { box, run, res, list, strip, due, open, close, refresh, look, ok, on, mark }. */
 export function challans(k) {
-  const { s, inr, dmy } = k, all = () => (Array.isArray(s.chal) ? s.chal : []), wide = matchMedia("(min-width:900px)");
+  const { s, inr, dmy } = k, all = () => (Array.isArray(s.chal) ? s.chal : []);
   let shown = false, own = false, its = [], cur = 0, auto = "", made = "", pend = null, working = false, more = false, mute = false, pic = null, picUrl = "";
   const blankItem = () => ({ name: "", hsn: "", qty: "1", unit: "Nos", price: "", disc: "", rate: its.at(-1)?.rate ?? 18 });
-  /** The next number of the challans' own series: it follows the last one made. Invoice numbers are never looked at. */
-  function next(date) {
-    const l = all().filter((c) => real(c.date)), last = l.at(-1), day = real(date) ? date : k.today(), x = last && nextNo(last, day, l);
-    if (x && !x.none) return x.no || (/(20)?\d\d[-/]?(20)?\d\d/.test(last.no) && x.ask.anew) || x.ask.on;
-    let n = 1, no; do no = `DC/${k.fy(day)}/${String(n++).padStart(4, "0")}`; while (taken(no, day, l)); return no;
-  }
+  const next = (date) => series(all(), date, "DC", k);
 
   /* The form */
   const F = (o) => fields(o, (v, id) => !mute && changed(id)), T = (id, label, o = {}) => ({ id, label, type: "text", ...o });
@@ -44,10 +53,7 @@ export function challans(k) {
   const head = el("h2", { tabindex: "-1" }), from = el("p.ch-from"), anew = el("button.btn.ghost.small", { type: "button", onclick: () => { swap(empty(), "The form is empty again."); input(f2, 0).focus({ preventScroll: true }); } }, "Start a new one");
   const ul = el("ol.ch-its"), sum = el("p.ch-sum", { "aria-live": "polite" }), addTo = () => { if (its.at(-1)?.name.trim()) its.push(blankItem()); show(its.length - 1, 0); }, add = (c) => el("button.btn.ghost" + c, { type: "button", onclick: addTo }, "Add an item");
   const plus = (t, ...n) => el("details.plus", {}, el("summary", {}, t), ...n), who = plus("Their GSTIN and place of supply", f3.box, e2), car = plus("Vehicle and driver", f6.box);
-  const host = el("div.ch-host", { role: "img", "aria-label": "How the challan will look" }), paper = el("div.ch-paper", {}, host), fold = el("details.plus.ch-side", { open: wide.matches }, el("summary", {}, "See the paper"), paper), sh = host.attachShadow({ mode: "open" });
-  sh.innerHTML = `<style>:host{all:initial;display:block}.sheet{width:794px;min-height:1123px;padding:48px;box-sizing:border-box;background:#fff;transform-origin:0 0}${CSS}</style><div class="sheet"></div>`; const sheet = sh.lastChild;
-  const fit = () => { const w = paper.clientWidth - 24; if (w < 1) return; const z = Math.min(1, w / 794, wide.matches ? Math.max(0.35, (innerHeight - 150) / 1123) : 1); sheet.style.transform = `scale(${z})`; host.style.width = 794 * z + "px"; host.style.height = sheet.offsetHeight * z + "px"; };
-  new ResizeObserver(fit).observe(paper); wide.addEventListener?.("change", () => { fold.open = wide.matches; });
+  const { fold, sheet, fit } = stand("How the challan will look", CSS);
   const form = el("div.ch-form", {}, f1.box, pick, f2.box, who, f4.box, el("h3", {}, "Items"), ul, el("p.acts.ch-wide", {}, add(".small")), f5.box, sum, car, f7.box, el("p.note", {}, "Check with your accountant what your goods need. This is not an e-way bill."));
   const box = el("section.step.ch", { hidden: true }, head, from, saidBox, el("div.ch-two", {}, form, fold)), go = el("button.btn", { type: "button", onclick: make }, "Make the challan"), m = meter({ stop: true });
   const run = el("section.step.run", { hidden: true }, el("p.acts", {}, add(".ch-phone"), go), m.box), res = el("div.plate.out", { hidden: true }), list = el("div.plate.work.ch-all", { hidden: true }), strip = el("div.ch-say", { hidden: true, role: "status" }), due = el("div.ch-say", { hidden: true });
@@ -212,7 +218,7 @@ ${lines.length ? `<p><b>${plural(lines.length, "item")}. Total quantity: ${Objec
     list.replaceChildren(el("section.step", {}, el("h2", { tabindex: "-1" }, "Challans made in this browser"), lsaid, l.length ? el("p.small", {}, `${plural(l.length, "challan")}, ${n ? `${n} not billed` : l.length > 1 ? "all billed" : "billed"}. Clearing browser data removes this list, so back it up often.`) : el("p.small", {}, "None yet. Each one you make is listed here, and can become an invoice later."),
       ...groups().map((g) => { const x = g.filter(sold).length; return el("div.ch-say", {}, el("span", {}, `${g[0].bname} has ${x} challans to bill.`), el("button.btn.ghost.small", { type: "button", onclick: () => together(g) }, `Bill these ${x} together`)); }),
       l.length > 0 && el("ul.ch-list", {}, l.slice(-cap).reverse().map(row)), l.length > cap && el("p.acts", {}, el("button.btn.ghost.small", { type: "button", onclick: () => { more = true; refresh(); list.querySelectorAll(".ch-list>li")[8]?.querySelector("button").focus({ preventScroll: true }); } }, `Show all ${l.length}`)),
-      l.length > 0 && el("p.small", {}, "The backup holds your invoices, challans and customers."), el("p.acts", {}, l.length > 0 && k.backB(), k.restB())));
+      l.length > 0 && el("p.small", {}, `The backup holds your invoices, challans${s.ord?.length ? ", orders" : ""} and customers.`), el("p.acts", {}, l.length > 0 && k.backB(), k.restB())));
     paint();
   }
   addEventListener("storage", (e) => { if (e.key === k.KEY && e.newValue && !working) { k.fresh(); refresh(); } });

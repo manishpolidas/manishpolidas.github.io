@@ -193,16 +193,30 @@ export async function look(doc, set) {
   for (const p of pages) if (p.state === "good") { const bad = p.its.filter((x) => fonts.by[x.id].bad), k = letters(bad.map((x) => x.s).join("")) + count(bad.map((x) => x.s).join(""), new RegExp(BAD, "gu")); p.bad = new Set(bad.map((x) => x.f)); if (k > 3) p.state = "bad";
     // Where most of a page is wrong, its few words in other fonts are not trusted either, unless the picture said the same.
     if (k > 3 && k > p.n * 0.6) for (const x of p.its) if (!fonts.by[x.id].ok && !PICS.test(x.f)) p.bad.add(x.f); }
+  for (const p of pages) if (p.state === "bad") p.fix = known(p);
   const isBad = Object.values(fonts.by).filter((f) => f.bad), good = Object.values(fonts.by).filter((f) => !f.bad).map((f) => f.text).join(" "), info = (await doc.getMetadata().catch(() => null))?.info?.Language || "";
   for (const p of pages) p.lines.sort((a, b) => worth(b, p) - worth(a, p));
   return { pages, blind, lang: info.split("-")[0].toLowerCase(), langs: guess(isBad, good, info) };
+}
+/** A page whose wrong text is a mix-up that can be undone in the text itself, without its picture. -> what read() in retext.js gives, or null */
+function known(p) {
+  const wrong = (x) => p.bad.has(x.f), words = []; let n = 0, gone = 0;
+  for (const l of p.lines) {
+    const q = l.its.filter(wrong), s = q.map((x) => x.s).join(""); if (!s.trim()) continue; if (l.ang) return null; const r = mend(s, false), t = (r?.text || s).normalize("NFC").replace(/([\u00c2-\u00df]|[\u00e0-\u00ef][\u0080-\u00bf\u0152-\u017e\u02c6\u02dc\u2013-\u2122])\uFFFD/g, () => { gone++; return "\uFFFD"; }); n += r?.n || 0;
+    if (BAD.test(t.replace(/\uFFFD/g, "")) || /[ÃÂâÄÅ][\u0080-\u00bf\u0152-\u017e\u02c6\u02dc\u2013-\u2122]/.test(t)) return null; // some of it is lost for good
+    const box = [...s], at = []; let k = 0; for (const x of q) { const c = [...x.s]; c.forEach((_, i) => at.push([x.x + (x.w * i) / c.length, x.x + (x.w * (i + 1)) / c.length])); } if (!box.length) continue;
+    const line = { x0: l.x, x1: l.x2, y0: l.y - l.size * 0.8, y1: l.y + l.size * 0.22 }, len = [...t].length, own = []; for (const m of t.matchAll(/\S+/g)) { k = [...t.slice(0, m.index)].length; const a = Math.min(at.length - 1, Math.floor((k / len) * at.length)), b = Math.min(at.length - 1, Math.max(a, Math.ceil(((k + [...m[0]].length) / len) * at.length) - 1)); own.push({ s: m[0], x0: at[a][0], x1: Math.max(at[a][0] + 1, at[b][1]), y0: line.y0, y1: line.y1, line, conf: 100 }); }
+    if (own.length) own.at(-1).last = true; words.push(...own);
+  }
+  // A few letters may be lost for good. They stay a \uFFFD, and the person is told. With many of them the picture is the better way.
+  return n > 1 && gone < n * 0.15 && words.length ? { rot: p.rot, scale: 1, words, n: letters(words.map((w) => w.s).join("")), conf: 100, ok: true, fix: true, gone } : null;
 }
 const worth = (l, p) => { const s = l.its.filter((x) => p.bad?.has(x.f) || !p.bad?.size).map((x) => x.s).join(""), n = s.replace(/\s/g, "").length; return l.ang ? -1 : Math.min(n, 40) - (n > 90 ? 20 : 0) + (BAD.test(s) ? 5 : 0); };
 const ISO = { en: "eng", hi: "hin", mr: "mar", bn: "ben", gu: "guj", ta: "tam", te: "tel", kn: "kan" };
 function guess(bad, good, info) {
   const s = new Set(), sc = READS[script(good + bad.map((f) => f.text).join(" ").replace(/\p{Script=Latin}/gu, ""))], add = (l) => l && s.add(l), short = (x) => ISO[x.split("-")[0].toLowerCase()];
   add(short(info)); if (sc !== "eng" && !(sc === "hin" && s.has("mar"))) add(sc); for (const f of bad) add(/krut|devlys|chanakya|shusha|shivaji|mangal|nirmala|devanagari/i.test(f.name) ? "hin" : /bamini|tamil|latha/i.test(f.name) ? "tam" : null);
-  if (!s.size) add(bad.some((f) => f.latin) ? "eng" : short(navigator.language || "")); s.add("eng"); return s;
+  if (!s.size) { if (bad.some((f) => f.latin)) add("eng"); else if (bad.length) return s; else add(short(navigator.language || "")); } s.add("eng"); return s; // wrong letters of an unknown language: the person has to say which one it is
 }
 
 /* ---------- The line on other pages ---------- */

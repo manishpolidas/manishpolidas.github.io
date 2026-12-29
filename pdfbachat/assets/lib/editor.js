@@ -195,6 +195,8 @@ function drawing(o) {
   }
   return s;
 }
+/** The name for new notes, kept for this visit only. */
+const byName = (v) => { try { if (v == null) return sessionStorage.getItem("pb-note-name") || ""; if (v) sessionStorage.setItem("pb-note-name", v); else sessionStorage.removeItem("pb-note-name"); } catch { /* not remembered */ } return v || ""; };
 const NAMES = { text: "Text", img: "Picture", rect: "Rectangle", ellipse: "Ellipse", line: "Line", ink: "Drawing", sym: "Mark", mark: "Text mark", stamp: "Stamp", link: "Link", note: "Note" };
 const VIEW = {
   text(o) { const a = el("div.tx", { style: { font: cssFont(o), lineHeight: LH, color: o.color, textAlign: o.align || "left", opacity: o.op ?? 1, width: o.w / (o.sx || 1) + "px", transform: o.sx ? `scaleX(${o.sx})` : "" } }, wrap(o).map((l) => el("div", {}, l || "\u200b"))); return o.bg ? [el("i.bgc", { style: { background: o.bg } }), a] : [a]; },
@@ -479,9 +481,9 @@ export function editor(v, cfg) {
   }
   S.addEventListener("dblclick", (e) => { const id = e.target.closest(".ob")?.oid, o = id && get(id); if (o?.t === "note") askNote(id); else if (o?.t === "link") askLink(id); });
   async function askNote(id) {
-    const o = get(id), t = el("textarea", { rows: "5", "aria-label": "Note" }); t.value = o.text; setTimeout(() => t.focus());
-    const s = await dialog("Note", t, calm([{ label: "Save", value: () => t.value.trim() }, { label: "Cancel", ghost: true, value: () => null }]));
-    if (s == null ? !o.text : !s) return ed.del(id); if (s != null) { ed.put(id, { text: s }); ed.commit(); panel(); }
+    const o = get(id), t = el("textarea", { rows: "5", "aria-label": "Note" }), by = el("input", { type: "text", maxlength: "80", autocomplete: "off", dir: "auto" }); t.value = o.text; by.value = o.text ? o.by || "" : byName(); setTimeout(() => t.focus());
+    const s = await dialog("Note", el("div.nt-w", {}, t, field("Your name (goes into the file)", by, "Leave it empty if you like. It is remembered until you close this tab.")), calm([{ label: "Save", value: () => t.value.trim() }, { label: "Cancel", ghost: true, value: () => null }]));
+    if (s == null ? !o.text : !s) return ed.del(id); if (s != null) { const n = by.value.trim(); byName(n); ed.put(id, { text: s, by: n || null }); ed.commit(); panel(); }
   }
   async function askLink(id) {
     const o = get(id), u = el("input", { type: "text", inputmode: "url", placeholder: "https://", value: o.url || "", autocomplete: "off" }), g = el("input", { type: "number", min: "1", max: String(v.n), value: o.page ? String(o.page) : "" }), bad = el("p.bad", { hidden: true, role: "alert" });

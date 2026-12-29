@@ -22,7 +22,7 @@ export function words(n) {
   const a = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"], b = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
   const two = (x) => (x < 20 ? a[x] : b[Math.floor(x / 10)] + (x % 10 ? " " + a[x % 10] : "")), three = (x) => (x > 99 ? a[Math.floor(x / 100)] + " Hundred" + (x % 100 ? " " + two(x % 100) : "") : two(x));
   const all = (x) => { let s = ""; const c = Math.floor(x / 1e7); if (c) s += all(c) + " Crore "; x %= 1e7; const l = Math.floor(x / 1e5); if (l) s += two(l) + " Lakh "; x %= 1e5; const t = Math.floor(x / 1e3); if (t) s += two(t) + " Thousand "; return (s + three(x % 1e3)).trim(); };
-  n = r2(Math.abs(n)); const p = Math.round((n % 1) * 100), w = Math.floor(n); return `Rupees ${all(w) || "Zero"}${p ? ` and ${two(p)} Paise` : ""} Only`;
+  n = r2(Math.abs(n)); const p = Math.round((n % 1) * 100), w = Math.floor(n); const q = p ? `Paise ${two(p)}` : ""; return `${w || !p ? `Rupees ${all(w) || "Zero"}${p ? " and " : ""}` : ""}${q} Only`;
 }
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const dmy = (s) => (s ? s.split("-").reverse().join("-") : ""), fy = (s) => { const [y, m] = (s || today()).split("-").map(Number), a = m > 3 ? y : y - 1; return `${String(a).slice(2)}-${String(a + 1).slice(2)}`; };

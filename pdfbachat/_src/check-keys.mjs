@@ -22,7 +22,7 @@ const seen = new Set(), at = (t, i) => t.slice(0, i).split("\n").length, isPlace
 for (const f of files) {
   const t = code(fs.readFileSync(f, "utf8")), name = path.relative(root, f), say = (i, m) => bad.push(`${name}:${at(t, i)}  ${m}`);
   for (const m of t.matchAll(/["'`]((?:pb-|pdfbachat)[\w.-]*)/g)) {
-    const k = m[1].replace(/-$/, ""), rest = t.slice(m.index + 1), made = isPlace(m[1]); if (/^pdfbachat-?$|^pdfbachat-engines-\d+$/.test(m[1]) && name === "_src/build.mjs") continue; // the offline copy, see COPY
+    const k = m[1].replace(/-$/, ""), rest = t.slice(m.index + 1), made = isPlace(m[1]); if (/^pdfbachat-?$|^pdfbachat-engines-\d+$/.test(m[1]) && /^_src\/build\.mjs$|\/offline\.js$/.test(name)) continue; // the offline copy, see COPY
     if (/editor\.js$/.test(name) && /NM: P\.PDFString\.of\($/.test(t.slice(m.index - 20, m.index))) continue; // the name of a mark inside a PDF
     if (/^pb-?$/.test(m[1])) { say(m.index, `a key is put together from parts: "${rest.slice(0, 30)}". Write it out`); continue; }
     if (made || knows(k)) { seen.add(k); continue; } if (NOT[k]) continue; if (/rtc\.js$/.test(name) && k === "pdfbachat") continue;
@@ -30,11 +30,11 @@ for (const f of files) {
     say(m.index, `"${k}" is not in clean.js. Give it a line in NAMES and put it in a list, or name the reason in NOT here`);
   }
   // What a constant or a first argument holds
-  const holds = (x) => { const m = new RegExp(`\\b${x.replace(/\$/g, "\\$")}\\s*=\\s*(["'\`])([^"'\`]*)\\1`).exec(t); return m ? m[2] : null; };
-  const writes = [...t.matchAll(/\b(?:localStorage|sessionStorage)\s*(?:\.setItem\(\s*|\[)([^\],)]+)|\bindexedDB\.open\(\s*([^,)]+)|\bcaches\.open\(\s*([^,)]+)|\)\.setItem\(\s*([^,)]+)/g)];
-  for (const m of writes) {
-    const x = (m[1] || m[2] || m[3] || m[4]).trim(), lit = /^(["'`])([^"'`$]*)/.exec(x), v = lit ? lit[2] : /^[a-z]$/.test(x) ? null : holds(x); if (/^(C|VEN)$/.test(x) && name === "_src/build.mjs") continue;
-    if (v == null) { if (/^[a-z]$|^key$/.test(x)) continue; // a helper: its key is a text elsewhere, and rule 1 finds it
+  const holds = (x) => { const m = new RegExp(`\\b${x.replace(/[^\w]/g, "\\$&")}\\s*=\\s*(["'\`])([^"'\`]*)\\1`).exec(t); return m ? m[2] : null; };
+  const writes = [...t.matchAll(/\b(?:localStorage|sessionStorage)\s*(?:\.setItem\(\s*|\[)([^\],)]+)|\bindexedDB\.open\(\s*([^,)]+)|\bcaches\.open\(\s*((?:[^,()]|\([^()]*\))+)|\)\.setItem\(\s*([^,)]+)/g)];
+  for (const m of writes) for (const x of (m[1] || m[2] || m[3] || m[4]).trim().replace(/^[^?]*\? /, "").split(" : ")) { // "a ? B : C" is two names
+    const lit = /^(["'`])([^"'`$]*)/.exec(x), v = lit ? lit[2] : /^[a-z]$/.test(x) ? null : holds(x); if (/^(C|VEN)$/.test(x) && name === "_src/build.mjs") continue;
+    if (v == null) { if (/^[a-z]$|^(key|name)$/.test(x)) continue; // a helper: its key is a text elsewhere, and rule 1 finds it
       const from = new RegExp(`import\\s*\\{[^}]*\\b${x}\\b`).test(t); if (!from) say(m.index, `writes under ${x}, and this check cannot tell which name that is`); continue; }
     if (!/^(pb-|pdfbachat)/.test(v)) say(m.index, `writes under "${v}". Names of this site start with pb- or pdfbachat, so that other sites on this address are left alone`);
   }

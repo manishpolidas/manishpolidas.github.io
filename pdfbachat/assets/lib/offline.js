@@ -115,7 +115,7 @@ async function keep(files) {
 async function tap() {
   if (job) return; if (btn.dataset.go) return location.reload();
   draw({ text: off ? "Looking for the internet" : "Getting ready", steps: !off }); const turn = (job = {}), end = async () => { if (job === turn) job = null; await look(); };
-  if (!(await online())) { off = true; return end(); } off = false; wallOf(false); if (said.textContent !== "Getting ready") said.textContent = "Getting ready"; how.hidden = false;
+  if (!(await online())) { off = true; await end(); const t = said.textContent; if (off && t.startsWith("No internet")) said.textContent = t.replace("No internet", "Still no internet"); return; } off = false; wallOf(false); if (said.textContent !== "Getting ready") said.textContent = "Getting ready"; how.hidden = false;
   try {
     // "Clear this browser" may have taken the helper away.
     if (!(await SW.getRegistration(BASE))) await SW.register(BASE + "sw.js", { scope: BASE });

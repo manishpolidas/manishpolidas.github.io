@@ -2,6 +2,7 @@
 import { L, $, el, UserError, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, rows, toBytes, canvasOf, items, out, tick, LANGS, ocr, ocrWords, shape } from "./core.js";
 import { runner, handTo, toast } from "./ui.js";
 import { flattenAnnots, pruneFields, pictureOf, onPage, stamper, saveBare, readInfo, weigh } from "./ops-pages.js";
+import { suggest, keepsake, made, CHANCE } from "./say-pass.js";
 
 const lib = async () => (gc.P = await L.lib());
 const table = (heads, rows) => el("table.t", {}, el("thead", {}, el("tr", {}, heads.map((h) => el("th", { scope: "col" }, h)))), el("tbody", {}, rows.map((r) => el("tr", {}, r.map((c) => el("td", { style: { overflowWrap: "anywhere" } }, c))))));
@@ -554,7 +555,7 @@ export async function lockPdf(doc, { user = "", owner, permissions }) {
 }
 /** Rough strength of a password: 0 to 4 and a word. */
 export function strength(p) {
-  if (!p) return [0, ""]; const kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((r) => r.test(p)).length, few = new Set(p).size; let bits = few < 5 ? few * 4 : p.length * Math.log2([0, 26, 40, 64, 90][kinds]);
+  if (!p) return [0, ""]; if (made.has(p)) return [4, CHANCE]; const kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((r) => r.test(p)).length, few = new Set(p).size; let bits = few < 5 ? few * 4 : p.length * Math.log2([0, 26, 40, 64, 90][kinds]);
   if (/^(password|admin|welcome|qwerty|india|1234|abcd|iloveyou)/i.test(p) || /^\d+$/.test(p)) bits = Math.min(bits, 34); if (/^[A-Za-z]+[@#]?\d{1,4}$/.test(p)) bits *= 0.75;
   const k = bits < 30 ? 1 : bits < 50 ? 2 : bits < 70 ? 3 : 4; return [k, ["", "Weak: a computer guesses it quickly", "Fair: add a few more letters", "Good", "Strong"][k]];
 }
@@ -566,22 +567,26 @@ const protect = {
     { id: "owner", label: "Separate password to lift these limits", hint: "Honest PDF readers follow the limits, but they are a request, not a lock.", type: "password", show: (o) => !o.print || !o.copy || !o.edit || !o.note },
   ],
   mount(root, tool) {
-    const api = runner(root, protect, tool), ins = [...root.querySelectorAll("input[type=password]")], bar = el("i"), txt = el("span"), box = el("div.meter", { hidden: true, role: "status" }, txt, el("s", {}, bar));
+    let n = 1; const tips = [], api = runner(root, { ...protect, onfiles: (l) => { n = l.length; tips.forEach((t) => t.count()); } }, tool), ins = [...root.querySelectorAll("input[type=password]")], bar = el("i"), txt = el("span"), box = el("div.meter", { hidden: true, role: "status" }, txt, el("s", {}, bar));
     ins.forEach((i) => i.setAttribute("autocomplete", "new-password")); ins[0].closest(".fld").after(box);
     ins[0].addEventListener("input", () => { const [k, t] = strength(ins[0].value); box.hidden = !k; txt.textContent = t; bar.style.width = k * 25 + "%"; bar.style.background = `var(--${k < 2 ? "red" : k < 3 ? "warn" : "green"})`; });
     const see = el("input", { type: "checkbox", id: "see-pw", onchange: () => ins.forEach((i) => (i.type = see.checked ? "text" : "password")) });
     ins[1].closest(".fld").after(el("div.fld.ck", {}, el("label", { for: "see-pw" }, "Show the passwords"), see));
+    const show = () => { const was = see.checked, set = (on) => { see.checked = on; see.dispatchEvent(new Event("change")); }; set(true); return () => set(was); }, go = $(".run .btn", root);
+    const next = () => { const to = go.disabled ? $(".drop .btn", root) : go; to.focus(); };
+    for (const [fields, at] of [[ins.slice(0, 2), box], [[ins[2]], ins[2].closest(".fld")]]) suggest({ fields, show, next, files: () => n, not: () => ins.filter((i) => !fields.includes(i)).map((i) => i.value) }).then((t) => { if (!t) return; tips.push(t); at.after(t.box); if (at !== box) { const hide = () => (t.box.hidden = at.hidden); new MutationObserver(hide).observe(at, { attributes: true, attributeFilter: ["hidden"] }); hide(); } }, (e) => console.warn(e));
     $(".step.run", root).before(el("p.note", {}, "Write the password down. Nobody can recover it, not even this site: it never leaves your device."));
     return api;
   },
-  async run({ file, opts: o }) {
+  async run({ file, of, opts: o }) {
     const limits = !(o.print && o.copy && o.edit && o.note), big = (s) => new TextEncoder().encode(s || "").length > 127;
     if (!o.pw && !limits) throw new UserError("Type a password to open the file, or untick something readers may not do.");
     if (o.pw && o.pw !== o.pw2) throw new UserError("The two passwords are not the same."); if (big(o.pw) || big(o.owner)) throw new UserError("The password is too long. Use at most 127 characters.");
     if (limits && !o.owner) throw new UserError("Type a separate password for the limits, or tick everything again."); if (limits && o.owner === o.pw) throw new UserError("The password for the limits must differ from the one that opens the file.");
     const { bytes, pdfa } = await lockPdf(await openLib(file.bytes), { user: o.pw || "", owner: limits ? o.owner : undefined, permissions: { printing: o.print ? "highResolution" : false, copying: !!o.copy, modifying: !!o.edit, documentAssembly: !!o.edit, annotating: !!o.note, fillingForms: !!o.note, contentAccessibility: true } });
+    const known = [["Password to open", o.pw], ["Password to lift the limits", limits && o.owner]].filter(([, p]) => p && made.has(p)); // only the ones suggested here
     const back = await openJs(bytes, o.pw || "").catch(() => null); if (!back || (file.pages && back.numPages !== file.pages)) throw new Error("the locked file did not pass its check"); await back.loadingTask.destroy();
-    return { outs: [out(`${stem(file.name)}-protected.pdf`, bytes)], note: `${o.pw ? "Locked with AES-256. Keep the password safe: it cannot be recovered." : "Anyone can open this file. Only the limits are set, and some programs ignore them."}${file.wasLocked ? " The old password no longer applies." : ""}${pdfa ? " The PDF/A mark was removed, because an archive PDF may not be locked." : ""}` };
+    return { outs: [out(`${stem(file.name)}-protected.pdf`, bytes)], note: `${o.pw ? "Locked with AES-256. Keep the password safe: it cannot be recovered." : "Anyone can open this file. Only the limits are set, and some programs ignore them."}${file.wasLocked ? " The old password no longer applies." : ""}${pdfa ? " The PDF/A mark was removed, because an archive PDF may not be locked." : ""}`, html: known.length ? keepsake(known, of) : null };
   },
 };
 const unlock = {

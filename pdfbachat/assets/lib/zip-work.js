@@ -213,7 +213,7 @@ class Work {
   }
   /** At most three good next steps, only from what is known. A step that was done is not shown again. */
   ideas() {
-    const l = this.items.filter((f) => f.state === "ok"), out = [], did = (f, w) => f.did.includes(w), stem = (f) => split(f.name)[0], ids = (a) => a.map((f) => f.id), forms = l.filter((f) => f.kind === "pdf" && f.form > 0 && !did(f, "Filled")), big = l.filter((f) => /^(pdf|pic)$/.test(f.kind) && f.size > BIG && !did(f, "Smaller"));
+    const l = this.items.filter((f) => f.state === "ok"), out = [], did = (f, w) => f.did.includes(w), stem = (f) => split(f.name)[0], ids = (a) => a.map((f) => f.id), forms = l.filter((f) => f.kind === "pdf" && f.form > 0 && !did(f, "Filled")), big = l.filter((f) => /^(pdf|pic)$/.test(f.kind) && !/\.(gif|svg|tiff?)$/i.test(f.name) && f.size > BIG && !did(f, "Smaller"));
     if (forms.length) out.push({ title: forms.length > 1 ? `Fill in ${forms.length} forms` : "Fill in the form", sub: (forms.length > 1 ? "Starts with " : "") + stem(forms[0]), icon: "fill", act: "fill", ids: ids(forms) });
     if (big.length) out.push({ title: big.length > 1 ? `Make ${big.length} big files smaller` : "Make it smaller", sub: big.length > 1 ? `${inWords(big.reduce((a, f) => a + f.size, 0))} together` : `${stem(big[0])} is ${inWords(big[0].size)}`, icon: "compress-pdf", act: "small", ids: ids(big) });
     const by = new Map(); for (const f of l) if (f.kind === "pic" && !/\.svg$/i.test(f.name)) by.has(f.folder) ? by.get(f.folder).push(f) : by.set(f.folder, [f]);

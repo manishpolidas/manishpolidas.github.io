@@ -23,23 +23,23 @@ export function listen(fn) {
 export async function equal(a, b) { if (a.size > 4e7) return true; try { const [x, y] = (await Promise.all([a.arrayBuffer(), b.arrayBuffer()])).map((v) => new Uint8Array(v)); return x.length === y.length && x.every((v, i) => v === y[i]); } catch { return false; } }
 
 /* ---------- The line on the paper ---------- */
-const FIRST = { "view-pdf": "Read", "sign-pdf": "Sign", "compress-pdf": "Make smaller" }, MANY = { "merge-pdf": "Join them", "compress-pdf": "Make them smaller", "quick-facts": "Look at all" }, NOT = /^(unlock-pdf|repair-pdf|merge-pdf|workflow)$/;
+const FIRST = { "view-pdf": "Read", "sign-pdf": "Sign", "compress-pdf": "Make smaller" }, MANY = { "merge-pdf": "Join them", "compress-pdf": "Make them smaller", "quick-facts": "Pages and sizes" }, NOT = /^(unlock-pdf|repair-pdf|merge-pdf|workflow)$/;
 export function used(id) { if (!NOT.test(id)) write({ t: [id, ...(read().t || []).filter((x) => x !== id)].slice(0, 3) }); }
-export const box = el("div.op-box", { hidden: true }), say = el("p.op-say", { role: "status" }), row = el("div.op-row");
+export const box = el("div.op-box", { hidden: true }), say = el("p.op-say", { role: "status" }), row = el("div.op-row"), also = el("p.small.op-also");
 let now = null; // {ps, note}: the papers that were opened, and what went wrong
 export const set = (o) => { now = o; };
 /** ps: ticked papers, all: papers on the desk. The line stays as long as the opened papers, and only these, are ticked. */
 export async function show(ps, all, takes, names) {
   const mine = now?.ps || [], on = mine.length > 0 && mine.length === ps.length && mine.every((p) => ps.includes(p)); if (now && !on) now = now.note ? { ps: [], note: now.note } : null;
-  box.hidden = !now; box.parentNode?.classList.toggle("op-only", on && all.length === mine.length); if (!now) { say.replaceChildren(); return row.replaceChildren(); }
+  box.hidden = !now; box.parentNode?.classList.toggle("op-on", on); const n = all.length - mine.length; also.textContent = on && n ? `Also on the desk: ${plural(n, "paper")}, not ticked.` : ""; if (!now) { say.replaceChildren(); return row.replaceChildren(); }
   const it = now, note = it.note && el("span.bad", {}, it.note + " ");
   const ids = mine.length > 1 ? Object.keys(MANY) : [...(read().t || []).filter((id) => takes(id, "pdf") && !NOT.test(id)), ...Object.keys(FIRST)].filter((x, i, l) => l.indexOf(x) === i).slice(0, 3);
   const ts = on && ids.some((id) => !FIRST[id] && !MANY[id]) ? await names().catch(() => []) : []; if (now !== it) return;
   const name = mine[0] && el("bdi", {}, mine[0].f.name), text = !on ? [note] : [note, el("b", {}, mine.length > 1 ? `${plural(mine.length, "paper")} are open here.` : [name, " is open here."]), " What do you want to do?"];
   if (say.key !== it) { say.key = it; say.replaceChildren(...text.flat().filter(Boolean)); }
-  row.replaceChildren(...(on ? [...ids.map((id) => { const n = (mine.length > 1 ? MANY : FIRST)[id] || ts.find((t) => t.id === id)?.name || id, a = el("a.btn", { href: base + id + "/", "data-t": id, "data-n": ts.find((t) => t.id === id)?.name || n }, n); a.only = mine; return a; }), el("p.small", {}, `Tools make a new file. ${mine.length > 1 ? "The files you opened stay" : "The file you opened stays"} as ${mine.length > 1 ? "they are" : "it is"}.`)] : []));
+  row.replaceChildren(...(on ? [...ids.map((id, i) => { const n = (mine.length > 1 ? MANY : FIRST)[id] || ts.find((t) => t.id === id)?.name || id, a = el("a.btn" + (i ? ".ghost" : ""), { href: base + id + "/", "data-t": id, "data-n": ts.find((t) => t.id === id)?.name || n }, n); a.only = mine; return a; }), el("p.small", {}, `Tools make a new file. ${mine.length > 1 ? "The files you opened stay" : "The file you opened stays"} as ${mine.length > 1 ? "they are" : "it is"}.`)] : []));
 }
-box.append(say, row);
+box.append(say, row, also);
 /** In words, what did not come. */
 export function wrong({ lost, empty }) {
   return [lost.length && (lost.length > 1 ? `${plural(lost.length, "file")} could not be opened. Were they moved?` : `${lost[0] ? `“${lost[0]}”` : "The file"} could not be opened. Was it moved?`), empty.length && `${empty.map((n) => `“${n}”`).join(", ")} ${empty.length > 1 ? "are" : "is"} empty.`].filter(Boolean).join(" ");

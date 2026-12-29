@@ -26,3 +26,6 @@ Home page: at about 120 tools, replace the file-type drawers with jobs (Forms an
 
 ## Open a ZIP (the owner's own idea, before round 10)
 Live. Left for later: 12 tools in "All tools" have no drawing; two names that differ only in capitals are renamed without telling; "Keep them" system files are not counted on the "Zipped up" card; an added picture could start smaller and in an empty place. Not tested on a real phone or in Safari.
+
+## More languages for reading scans (needed for an international site, not one of the 200)
+Reading knows only English and seven Indian languages. The same source and kind of data (npm `@tesseract.js-data/<code>`, folder 4.0.0_best_int) exists for spa fra deu por ita nld pol tur rus ukr ara ind vie chi_sim jpn kor, 0.7 to 3 MB each, loaded only when chosen. To build: `LANGS` in core.js and every list that uses it, the hidden text layer for non-Latin letters, right-to-left, a sensible first choice from the browser's language.

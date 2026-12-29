@@ -1,26 +1,27 @@
-// A paper of the desk, large: the picture in its row opens it. Pages by scrolling, the paper before and after, and three buttons. It is a look, nothing is changed. Look: peek.css.
+// A paper of the desk, large: the picture in its row opens it. Pages by scrolling, the paper before and after, its tick, Remove and Close. It is a look, nothing in the paper is changed. Look: peek.css.
 // p: a paper of home.js: {key, f, k, t, off, pic, pages, pw: a password that worked, kept in memory only}
 import { $, el, openBlob, plural, render, size } from "./core.js";
 
 const KIND = { zip: "ZIP", word: "Word file", excel: "Excel file", slides: "PowerPoint file", csv: "CSV file", html: "HTML file", md: "Markdown file", txt: "Text file", epub: "E-book", sound: "Recording", pic: "Picture", pdf: "PDF", other: "File" };
 const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches, rtl = () => getComputedStyle(document.documentElement).direction === "rtl", MOST = 5; // times larger
 let now = null; // the open window
-/** k: {list(): papers in their order, from(p): the button of its row, use(p), remove(p), tool(id, name, p)} */
+/** k: {list(): papers in their order, from(p): the button of its row, use(p, on): its tick, name(text): a name that keeps its end, remove(p), tool(id, name, p)} */
 export function peek(first, k) {
   if (now) return; const back = k.from(first), B = document.body;
-  const name = el("bdi"), at = el("span"), said = el("p.vh", { role: "status" }), view = el("div.pki-view", { tabIndex: 0, role: "document" }), more = el("button.lnk.pki-more", { type: "button", onclick: () => away("view-pdf", "PDF reader") }, "Open in the PDF reader");
-  const side = (d) => el("button.pki-to" + (d < 0 ? ".pki-prev" : ".pki-next"), { type: "button", onclick: () => step(d) }, el("i", { "aria-hidden": "true" }), el("span", {}, el("bdi"))), prev = side(-1), next = side(1);
-  const useB = el("button.btn", { type: "button", onclick: () => { if (!p.off) return; k.use(p); used(); said.textContent = `${p.f.name} is ticked.`; } }), foot = el("div.pki-foot", {}, useB, el("button.btn.ghost", { type: "button", onclick: remove }, "Remove"), el("button.btn.ghost", { type: "button", onclick: () => shut() }, "Close"));
-  const d = el("dialog.pki", { oncancel: (e) => { e.preventDefault(); shut(); }, onclose: () => now && shut() }, el("div.pki-head", {}, el("h2", {}, name), el("p", {}, at, more)), prev, view, next, foot, said);
+  const name = el("span"), which = el("span.pki-which"), at = el("span.pki-page"), said = el("p.vh", { role: "status" }), view = el("div.pki-view", { tabIndex: 0, role: "document" }), more = el("button.lnk.pki-more", { type: "button", onclick: () => away("view-pdf", "PDF reader") }, "Open in the PDF reader");
+  const side = (d) => el("button.pki-to" + (d < 0 ? ".pki-prev" : ".pki-next"), { type: "button", onclick: () => step(d) }, el("i", { "aria-hidden": "true" }), el("span")), prev = side(-1), next = side(1);
+  const tick = el("input", { type: "checkbox", onchange: () => { k.use(p, tick.checked); used(); } }), word = el("span"), tickB = el("label.pki-on", {}, tick, word), foot = el("div.pki-foot", {}, el("button.lnk.pki-out", { type: "button", onclick: remove }, "Remove"), tickB, el("button.btn", { type: "button", onclick: () => shut() }, "Close"));
+  const d = el("dialog.pki", { oncancel: (e) => { e.preventDefault(); shut(); }, onclose: () => now && shut() }, el("div.pki-head", {}, el("h2", {}, name), el("p", {}, el("span.pki-at", {}, which, at), more)), prev, view, next, foot, said);
   let p = null, job = 0, page = 1, z = 1, end = () => {};
   B.append(d); const toast = $("#toast"); if (toast) d.append(toast); B.classList.add("pki-open"); d.showModal(); history.pushState({ ...history.state, pki: 1 }, ""); addEventListener("popstate", popped);
   now = { fresh() { if (!k.list().includes(p)) return; sides(); used(); } };
 
-  const used = () => { useB.textContent = p.off ? "Use this paper" : "Used"; useB.classList.toggle("pki-used", !p.off); useB.setAttribute("aria-disabled", String(!p.off)); };
+  const used = () => { tick.checked = !p.off; tick.setAttribute("aria-label", "Use " + p.f.name); word.textContent = p.off ? "Not ticked" : "Ticked"; };
   function sides() {
-    const l = k.list(), i = l.indexOf(p), one = l.length < 2; d.classList.toggle("pki-one", one);
-    for (const [b, q, t] of [[prev, l[i - 1], "Paper before: "], [next, l[i + 1], "Next paper: "]]) { b.classList.toggle("pki-no", !q); b.disabled = !q; b.querySelector("bdi").textContent = q?.f.name || ""; b.setAttribute("aria-label", q ? t + q.f.name : t + "none"); }
+    const l = k.list(), i = l.indexOf(p), one = l.length < 2; d.classList.toggle("pki-one", one); tickB.hidden = one; which.textContent = one ? "" : `Paper ${i + 1} of ${l.length}`;
+    for (const [b, q, t] of [[prev, l[i - 1], "Paper before: "], [next, l[i + 1], "Next paper: "]]) { b.classList.toggle("pki-no", !q); b.disabled = !q; b.querySelector("span").replaceChildren(q ? k.name(q.f.name) : ""); b.title = q?.f.name || ""; b.setAttribute("aria-label", q ? t + q.f.name : t + "none"); }
   }
+  const where = (q) => q.f.name + (which.textContent ? ", " + which.textContent.toLowerCase() : "");
   const step = (n) => { const l = k.list(), q = l[l.indexOf(p) + n]; if (!q) return; const b = document.activeElement; show(q, page); if (b.disabled || b === document.body) view.focus({ preventScroll: true }); };
   function remove() {
     const l = k.list(), i = l.indexOf(p), q = l[i + 1] || l[i - 1], gone = p; k.remove(gone); const t = $("#toast"); if (t && q) d.append(t); if (!q) return shut(); show(q, page); view.focus({ preventScroll: true });
@@ -30,7 +31,7 @@ export function peek(first, k) {
   /* ---------- One paper ---------- */
   function show(q, to = 1) {
     end(); const me = ++job; let bin = []; end = () => { for (const f of bin) try { f(); } catch { /* gone already */ } bin = []; view.replaceChildren(); }; const live = () => me === job, keep = (f) => (live() ? bin.push(f) : f());
-    p = q; z = 1; zoom(); page = to; name.textContent = q.f.name; d.setAttribute("aria-label", q.f.name); at.textContent = size(q.f.size); more.hidden = q.k !== "pdf"; used(); sides(); view.scrollTop = 0; d.style.removeProperty("--pw"); said.textContent = "";
+    p = q; z = 1; zoom(); page = to; name.replaceChildren(k.name(q.f.name)); name.parentNode.classList.toggle("pki-long", q.f.name.length > 60); name.title = q.f.name; d.setAttribute("aria-label", q.f.name); at.textContent = size(q.f.size); more.hidden = q.k !== "pdf"; used(); sides(); view.scrollTop = 0; d.style.removeProperty("--pw"); said.textContent = "";
     const note = (t, ...x) => { if (live()) { view.replaceChildren(el("div.pki-note", {}, ...[].concat(t).map((s) => el("p", {}, s)), ...x)); said.textContent = `${q.f.name}. ${[].concat(t).join(" ")}`; } };
     if (q.k === "pdf") return pdf(q, to, { live, keep, note }).catch((e) => { console.warn(e); if (!live()) return; end(); note(/NotReadable|NotFound/.test(e?.name) ? "This file could not be read. If it was moved or changed, add it again." : "This file could not be opened. It may be damaged.", q.k === "pdf" && !/NotReadable|NotFound/.test(e?.name) && el("p", {}, el("button.btn", { type: "button", onclick: () => away("repair-pdf", "Repair PDF") }, "Repair PDF"))); });
     if (q.k === "pic") return picture(q, { live, keep, note });
@@ -40,7 +41,7 @@ export function peek(first, k) {
   async function picture(q, { live, keep, note }) {
     const src = URL.createObjectURL(q.f), im = el("img", { alt: "", src, draggable: false }); keep(() => { im.src = ""; URL.revokeObjectURL(src); });
     try { await im.decode(); } catch { return note([`${KIND.pic}, ${size(q.f.size)}`, "This kind cannot be shown here. Tools can still use it."]); } if (!live()) return;
-    wide(im.naturalWidth / im.naturalHeight || 1); at.textContent = `${im.naturalWidth} × ${im.naturalHeight} pixels`; view.replaceChildren(el("div.pki-col", {}, el("div.pki-p", { style: { aspectRatio: `${im.naturalWidth || 1} / ${im.naturalHeight || 1}` } }, im))); said.textContent = `${q.f.name}, picture`;
+    wide(im.naturalWidth / im.naturalHeight || 1); at.textContent = `${im.naturalWidth} × ${im.naturalHeight} pixels`; view.replaceChildren(el("div.pki-col", {}, el("div.pki-p", { style: { aspectRatio: `${im.naturalWidth || 1} / ${im.naturalHeight || 1}` } }, im))); said.textContent = `${where(q)}, picture`;
   }
   async function other(q, { live, note }) {
     const day = q.t ? new Date(q.t).toLocaleDateString(undefined, { dateStyle: "long" }) : "", say = [[KIND[q.k] || KIND.other, size(q.f.size), day].filter(Boolean).join(", "), "This kind cannot be shown here. Tools can still use it."]; note(say); if (q.k !== "zip") return;
@@ -57,7 +58,7 @@ export function peek(first, k) {
     const doc = await task.promise; if (!live()) return; const n = (q.pages = doc.numPages), p1 = await doc.getPage(1), v1 = p1.getViewport({ scale: 1 }); if (!live()) return;
     wide(v1.width / v1.height); to = Math.min(to, n);
     const col = el("div.pki-col"), ps = Array.from({ length: n }, (_, i) => { const x = el("div.pki-p", { style: { aspectRatio: `${v1.width} / ${v1.height}` } }, el("s", {}, String(i + 1))); x.n = i + 1; return x; }); if (n > 1) col.classList.add("pki-many"); col.append(...ps); view.replaceChildren(col);
-    if (to > 1) view.scrollTop = ps[to - 1].offsetTop - col.offsetTop; page = to; tell(); said.textContent = `${q.f.name}, page ${to} of ${n}`;
+    if (to > 1) view.scrollTop = ps[to - 1].offsetTop - col.offsetTop; page = to; tell(); said.textContent = `${where(q)}, page ${to} of ${n}`;
     /* Only pages near the screen are drawn, one at a time, the nearest first. Those further away give their memory back. */
     const near = new Set(); let busy = false, off = false, t = 0;
     const sharp = (x) => { const w = x.clientWidth * Math.min(devicePixelRatio || 1, 2.5); return x.c && x.c.w >= w * 0.9; }, letGo = (x) => { if (x.c) { x.c.width = x.c.height = 0; x.c.remove(); x.c = null; } };
@@ -99,7 +100,7 @@ export function peek(first, k) {
   view.addEventListener("dblclick", (e) => { if (!e.target.closest(".pki-note")) zoom(z > 1 ? 1 : 2.5, e.clientX, e.clientY); });
   view.addEventListener("wheel", (e) => { if (e.ctrlKey) { e.preventDefault(); zoom(z * Math.exp(-e.deltaY / 200), e.clientX, e.clientY); } }, { passive: false });
   d.addEventListener("keydown", (e) => {
-    if (e.target.matches("input") || e.ctrlKey || e.metaKey || e.altKey) return; const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (e.target.matches("input:not([type=checkbox])") || e.ctrlKey || e.metaKey || e.altKey) return; const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (s) { if (z > 1 && e.target === view) return; e.preventDefault(); step(rtl() ? -s : s); } else if (e.key === "+" || e.key === "=") zoom(z * 1.4); else if (e.key === "-") zoom(z / 1.4);
   });
   d.addEventListener("click", (e) => { if (e.target !== d) return; const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) shut(); });

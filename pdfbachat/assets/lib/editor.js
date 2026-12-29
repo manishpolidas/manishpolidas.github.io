@@ -1,6 +1,6 @@
 // One visual page editor: a pdf.js viewer with movable objects on top, saved as real PDF content.
 // viewer, editor and desk are also used by redact.js and forms.js.
-import { $$, el, uid, L, FAM, UserError, openJs, openLib, savePdf, render, items, rows, visual, rgbOf, drawLine, measure, embedPic, loadImage, canvasOf, toBytes, pages as pageList, plural, size as bytesText, stem, out, tick } from "./core.js";
+import { $$, el, uid, L, FAM, UserError, openJs, openLib, savePdf, render, items, rows, visual, rgbOf, drawLine, measure, embedPic, loadImage, canvasOf, toBytes, pages as pageList, plural, size as bytesText, stem, out, tick, content } from "./core.js";
 import { dropzone, dialog, meter, results, toast, field } from "./ui.js";
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -47,7 +47,7 @@ export function offsets(i) {
 /** Give items (from core items()) the real letter widths of their fonts, read from the drawing commands. */
 export async function exact(pg, its) {
   try {
-    const { OPS } = await L.js(), [t, q] = [await pg.getTextContent(), await pg.getOperatorList()], by = {}; let f = null; const st = [];
+    const { OPS } = await L.js(), [t, q] = [await content(pg), await pg.getOperatorList()], by = {}; let f = null; const st = [];
     q.fnArray.forEach((fn, n) => {
       const a = q.argsArray[n];
       if (fn === OPS.setFont) f = by[a[0]] ||= {}; else if (fn === OPS.save) st.push(f); else if (fn === OPS.restore) f = st.pop() ?? f;

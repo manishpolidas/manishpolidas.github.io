@@ -1,5 +1,5 @@
 // Tools that move, stamp and describe pages.
-import { L, $, el, UserError, pages, rangeName, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, visual, visualSize, drawLine, measure, stdFont, encodable, embedPic, blocks, rgbOf, intake, out, tick, loadImage, canvasOf } from "./core.js";
+import { L, $, el, UserError, pages, rangeName, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, visual, visualSize, drawLine, measure, stdFont, encodable, embedPic, blocks, rgbOf, intake, out, tick, loadImage, canvasOf, content } from "./core.js";
 import { runner, dropzone, fields, meter, results, toast, dialog, askPassword, field, errorText } from "./ui.js";
 import { partsOf, lineOf, inkOf, today, pageLine, writePicture } from "./purpose.js";
 
@@ -408,7 +408,7 @@ const split = {
     } else if (o.mode === "text") {
       const q = o.text.toLowerCase().replace(/\s+/g, ""); if (!q) throw new UserError("Type the text to look for.");
       const d = await openJs(file.bytes), hit = []; let any = false;
-      for (let i = 1; i <= n; i++) { const t = (await (await d.getPage(i)).getTextContent()).items.map((x) => x.str).join("").replace(/\s+/g, "").toLowerCase(); any ||= !!t; if (t.includes(q)) hit.push(i - 1); progress((0.5 * i) / n, `Reading page ${i} of ${n}`); }
+      for (let i = 1; i <= n; i++) { const t = (await content(await d.getPage(i))).items.map((x) => x.str).join("").replace(/\s+/g, "").toLowerCase(); any ||= !!t; if (t.includes(q)) hit.push(i - 1); progress((0.5 * i) / n, `Reading page ${i} of ${n}`); }
       await d.loadingTask.destroy();
       if (!hit.length) throw new UserError(any ? `“${o.text}” was not found on any page.` : "This PDF has no text to search: it looks like a scan. Run OCR on it first.");
       sets = cut(hit); note = `Found on ${plural(hit.length, "page")}.`;

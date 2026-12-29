@@ -360,9 +360,76 @@ export async function upright(pg) {
 }
 const FONTS = /^(arial|helvetica|times|courier|calibri|cambria|georgia|verdana|tahoma|garamond|trebuchet|consolas|segoe|nirmala|mangal|aptos|candara|constantia|corbel|century|bookman|palatino|kokila|utsaah|aparajita|roboto|lato|open ?sans|noto|montserrat|poppins|inter|liberation|dejavu)/i;
 const fontName = (n) => { const s = n.replace(/^[A-Z]{6}\+/, "").replace(/[-,](bold|italic|oblique|regular|roman|medium|light|semi|black|book|ital|bd|mt).*$/i, "").replace(/(PS)?MT$/, "").replace(/PS$/, "").replace(/([a-z])([A-Z])/g, "$1 $2").trim(); return FONTS.test(s) ? s : ""; };
+/* Some makers (browsers and office programs among them) draw joined letters, above all Indian ones, as shapes and note the real text beside them. The PDF engine passes over that note, so letters would go missing: read it here and put it in place. */
+const SPACE = /\s/;
+function notesIn(code) {
+  const out = []; let next = null;
+  for (const m of code.matchAll(/\/ActualText\s*(<[0-9A-Fa-f\s]*>|\((?:\\[\s\S]|[^\\)])*\))|(?<![\w\/])(BDC|BMC)(?!\w)|\((?:\\[\s\S]|[^\\()])*\)/g)) {
+    if (m[2]) { out.push(next); next = null; } else if (m[1]) {
+      let b = m[1][0] === "<" ? (m[1].replace(/[^0-9A-Fa-f]/g, "").match(/../g) || []).map((x) => parseInt(x, 16)) : [...m[1].slice(1, -1).replace(/\\([0-7]{1,3}|[\s\S])/g, (_, c) => (/[0-7]/.test(c) ? String.fromCharCode(parseInt(c, 8)) : { n: "\n", r: "\r", t: "\t", b: "\b", f: "\f" }[c] ?? c))].map((c) => c.charCodeAt(0) & 255);
+      if (b[0] === 0xfe && b[1] === 0xff) { let s = ""; for (let i = 2; i + 1 < b.length; i += 2) s += String.fromCharCode(b[i] * 256 + b[i + 1]); next = s; } else next = String.fromCharCode(...b);
+    }
+  }
+  return out;
+}
+const files = new WeakMap(), told = new WeakMap(), IND = /[\u0900-\u0DFF]/;
+/** The drawing orders of a page, as written in the file. */
+async function orders(pg) {
+  const f = pg._transport; if (!files.has(f)) files.set(f, f.getData().then((b) => openLib(b)));
+  const P = await L.lib(), doc = await files.get(f), c = doc.getPage(pg.pageNumber - 1).node.Contents(), l = c instanceof P.PDFArray ? c.asArray().map((x) => doc.context.lookup(x)) : [c];
+  return l.map((q) => { const b = P.decodePDFRawStream(q).decode(); let s = ""; for (let k = 0; k < b.length; k += 8192) s += String.fromCharCode(...b.subarray(k, k + 8192)); return s; }).join("\n");
+}
+/** getTextContent() of a page with no Indian letter missing. A page without Indian letters comes as the engine gives it, unless all is set. Use this, not pg.getTextContent(), for text that people will read or search. */
+export function content(pg, all = false) {
+  let k = told.get(pg); if (!k) told.set(pg, (k = {}));
+  return (k[all] ||= (async () => {
+    let t = await pg.getTextContent(); const ind = t.items.some((i) => IND.test(i.str)); if (!pg._transport || !(ind || all)) return t;
+    try { t = await spelled(pg, t); } catch (e) { console.warn(e); }
+    if (ind) { const l = t.items.map((i) => ({ ...i, s: i.str || "" })); unswap(l); t = { ...t, items: l.map(({ s, ...i }) => ({ ...i, str: s })) }; }
+    return t;
+  })());
+}
+/** The text of a page with those notes written in. Items that changed have n: for each letter, how many drawn ones come before it, and at the end how many there are. */
+async function spelled(pg, was) {
+  const { OPS: O, normalizeUnicode: plain } = await L.js(), ol = await pg.getOperatorList(), marks = [], lone = [], real = new Map(); let n = 0, form = 0, open = [], all = "";
+  for (let i = 0; i < ol.fnArray.length; i++) {
+    const f = ol.fnArray[i], a = ol.argsArray[i];
+    if (f === O.paintFormXObjectBegin || f === O.beginAnnotation) form++; else if (f === O.paintFormXObjectEnd || f === O.endAnnotation) form--;
+    else if (f === O.beginMarkedContent || f === O.beginMarkedContentProps) { const m = { a: all.length, gap: false, pre: real.get(all.length) || 0 }; if (!form) marks[n++] = m; m.own = !form && f === O.beginMarkedContentProps && a[0] === "Span" && a[1] == null; open.push(m); }
+    else if (f === O.endMarkedContent) { const m = open.pop(); if (m) { m.b = all.length; m.end = real.get(m.b) || 0; } }
+    else if (f === O.showText || f === O.showSpacedText || f === O.nextLineShowText || f === O.nextLineSetSpacingShowText) for (const g of a[a.length - 1] || []) if (g?.unicode != null) { if (/^[ \u00A0\u2000-\u200A\u3000]$/.test(g.unicode) || (/^\s$/.test(g.unicode) && !open.some((m) => m.own))) { real.set(all.length, (real.get(all.length) || 0) + 1); const m = open[open.length - 1]; if (m?.own) (m.in ||= []).push(all.length); } const t = g.unicode.replace(/\s/g, ""); if (/^\p{Cf}$/u.test(t)) { if (g.width > 0 || t !== "\u00AD") lone.push({ a: all.length, b: all.length, t: t === "\u00AD" ? "-" : t }); continue; } all += t; if (!t && open.length) open[open.length - 1].gap = true; }
+  }
+  // The engine also drops hyphens that the file calls "soft" though they are drawn, and the signs that join or part Indian letters.
+  const own = marks.some((m) => m.own);
+  if (!own && !lone.length) return was;
+  let said = own ? await orders(pg).then(notesIn, () => []) : []; if (said.length !== marks.length) said = [];
+  const t = await pg.getTextContent({ disableNormalization: true }), bare = t.items.map((x) => (x.str || "").replace(/\s/g, "")); if (bare.join("") !== all) return was;
+  const cuts = marks.map((m, i) => ({ ...m, t: said[i] })).filter((m) => m.t != null && m.b != null && all.slice(m.a, m.b) !== m.t.replace(/\s/g, "") && (m.t.trim() || m.a === m.b)); for (const m of lone) if (!cuts.some((q) => q.a < m.a && q.b > m.a)) cuts.push(m); cuts.sort((p, q) => p.a - q.a || p.b - q.b); let k = 0, at = 0;
+  // A joined letter can be coded as a space.
+  marks.forEach((m, i) => { if (m.in && said[i] && !SPACE.test(said[i])) for (const p of m.in) { const c = real.get(p) - 1; c > 0 ? real.set(p, c) : real.delete(p); } });
+  // Where the file writes its spaces out, a gap inside an Indian word is only a gap.
+  // Some files draw all the spaces of a line before its words: there the gaps are all we have.
+  const lines = marks.filter((m) => !m.own && real.get(m.a) > m.pre && m.b > m.a && ![...real.keys()].some((p) => p > m.a && p < m.b));
+  const hole = new Set(marks.flatMap((m) => (m.own && m.gap ? [m.a, m.b] : []))), strict = real.size > all.length * 0.02, tight = (p) => strict && !real.has(p) && (hole.has(p) || !lines.some((m) => p > m.a && p < m.b)) && IND.test((all[p - 1] || "") + (all[p] || "")), from = [];
+  const list = t.items.map((x, i) => {
+    from[i] = at; if (x.str && !bare[i] && tight(at) && (hole.has(at) || x.width < Math.hypot(x.transform[2], x.transform[3]) * 0.45)) return { ...x, str: "" };
+    const from0 = at, to = (at += bare[i].length); const soft = () => cuts[k]?.gap && cuts[k].a === cuts[k].b && cuts[k].a === at; if (!bare[i] || !x.str) { if (x.str && soft()) { const m = cuts[k++]; return { ...x, str: m.put || !m.t.trim() ? "" : (m.pre ? " " : "") + m.t + (real.get(m.b) > m.end && t.items[i + 1]?.str && bare[i + 1] && !SPACE.test(t.items[i + 1].str[0]) ? " " : "") }; } return x; } let s = "", p = from0, done = false; const n = [], put = (q) => { s += q; while (n.length < s.length) n.push(p - from0); };
+    for (let q = 0; q <= x.str.length; q++) {
+      const c = x.str[q];
+      while (k < cuts.length && cuts[k].a === p && !(c == null && soft()) && (p < to || cuts[k].a === cuts[k].b) && !cuts[k].put && (c == null || !SPACE.test(c) || cuts[k].a === cuts[k].b)) { const m = cuts[k]; m.put = true; if (m.a === m.b && /^\s?$/.test(m.t)) { k++; continue; } put(m.t); if (m.a === m.b) { k++; if (m.gap && c != null && SPACE.test(c)) { done = true; break; } } else break; }
+      if (done) { done = false; continue; } if (c == null) break; if (SPACE.test(c)) { if (!tight(p)) put(c); continue; }
+      const m = cuts[k]; if (m?.put && p >= m.a && p < m.b) { if (++p >= m.b) k++; } else { put(c); p++; while (k < cuts.length && cuts[k].b < p) k++; }
+    }
+    if (s === x.str) return { ...x, str: plain(s) };
+    const fit = (q) => plain(q).normalize("NFC"), str = fit(s), m = []; for (let q = 0; q < s.length; q++) m[str.length === s.length ? q : fit(s.slice(0, q)).length] ??= n[q]; m.length = str.length; for (let q = 1; q < m.length; q++) m[q] ??= m[q - 1]; m.push(to - from0);
+    return { ...x, str, n: m };
+  });
+  list.forEach((x, i) => { if (!x.str?.trim() || Math.abs(x.transform[1]) > 0.01) return; let j = i + 1; while (list[j] && !list[j].str && !list[j].hasEOL) j++; const y = list[j]; if (y?.str && !y.str.trim() && real.has(from[j]) && !y.hasEOL && Math.abs(y.transform[5] - x.transform[5]) < 0.1) { const w = y.transform[4] - x.transform[4]; if (w > x.width * 0.7 && w < x.width) x.width = w; } if (!y?.str?.trim() || !tight(from[j]) || Math.abs(y.transform[5] - x.transform[5]) > x.height * 0.1) return; const w = y.transform[4] - x.transform[4]; if (w > 0 && w < t.items.slice(i, j).reduce((n, q, k) => n + (bare[i + k] ? q.width : Math.min(q.width, x.height * 0.4)), x.height * 0.6)) x.width = w; });
+  return { ...t, items: list };
+}
 /** Words on a page, in view coordinates at scale 1 (y down, y is the baseline). With fontsInfo each also has bold, italic, fam, font, color, href. */
-export async function items(pg, { fontsInfo = false, draw } = {}) {
-  const vp = pg.getViewport({ scale: 1 }), t = await pg.getTextContent();
+export async function items(pg, { fontsInfo = false, draw, all } = {}) {
+  const vp = pg.getViewport({ scale: 1 }), t = await content(pg, all), drew = new Map();
   const d = fontsInfo ? draw || (await drawn(pg)) : null, fi = {};
   const font = (n) => {
     if (fi[n]) return fi[n];
@@ -379,7 +446,7 @@ export async function items(pg, { fontsInfo = false, draw } = {}) {
     const [x, y] = at(v, m[4], m[5]);
     let ang = Math.round((Math.atan2(b, a) * 180) / Math.PI); if (Math.abs(ang) < 4) ang = 0;
     if (x < -20 || y < -5 || x > vp.width + 5 || y > vp.height + 20) continue;
-    res.push({ s: i.str, x, y, w: i.width, size: Math.hypot(c, e) || i.height || 10, ang, eol: i.hasEOL, ...font(i.fontName) });
+    res.push({ s: i.str, x, y, w: i.width, size: Math.hypot(c, e) || i.height || 10, ang, eol: i.hasEOL, ...font(i.fontName) }); if (i.n) drew.set(res[res.length - 1], i.n);
   }
   unswap(res);
   // The same words drawn twice to look bold.
@@ -391,12 +458,13 @@ export async function items(pg, { fontsInfo = false, draw } = {}) {
     res = res.flatMap((i) => {
       if (i.ang || !i.s.trim()) return [i];
       const on = [-1, 0, 1].flatMap((q) => by.get(Math.round(i.y) + q) || []).filter((k) => Math.abs(k.y - i.y) < 1.2 && k.x > i.x - 1.5 && k.x < i.x + i.w - 0.2).sort((a, b) => a.x - b.x);
-      const first = on[0]; if (!first) return [i];
-      if (on.every((k) => k.c === first.c) || on.reduce((n, k) => n + bare(k.s), 0) !== bare(i.s)) return [{ ...i, color: first.c }];
+      const first = on[0], n = drew.get(i); let sum = 0; if (!first) return [i];
+      if (on.every((k) => k.c === first.c) || on.reduce((n, k) => n + bare(k.s), 0) !== (n ? n[n.length - 1] : bare(i.s))) return [{ ...i, color: first.c }];
       const parts = []; let p = 0;
-      on.forEach((k, n) => {
+      on.forEach((k, o) => {
         let q = p, left = bare(k.s); while (q < i.s.length && left > 0) { if (/\S/.test(i.s[q])) left--; q++; }
-        if (n === on.length - 1) q = i.s.length;
+        if (n) { sum += bare(k.s); q = p; while (q < i.s.length && n[q] < sum) q++; }
+        if (o === on.length - 1) q = i.s.length;
         const l = parts[parts.length - 1], s = i.s.slice(p, q); p = q;
         if (l && l.color === k.c) { l.s += s; l.w = k.x2 - l.x; } else parts.push({ ...i, s, x: k.x, w: k.x2 - k.x, color: k.c });
       });
@@ -747,9 +815,9 @@ async function sideways(pg) {
  * -> {items, w, h, scanned, needs, page, draw}: items as from items(); scanned = read by OCR; needs = a scan that was left unread (ocr off); page = the page turned upright, to be used for drawing.
  * worker: from ocr(); without one a shared worker is used and closed by itself.
  */
-export async function readPage(pg, { ocr: how = "auto", langs = "eng", worker, onProgress } = {}) {
+export async function readPage(pg, { ocr: how = "auto", langs = "eng", worker, onProgress, all } = {}) {
   pg = await upright(pg);
-  const draw = await drawn(pg), got = await items(pg, { fontsInfo: true, draw }), txt = got.items.map((i) => i.s).join(""), n = txt.replace(/\s/g, "").length, A = got.w * got.h, cover = Math.max(0, ...draw.pics.map((p) => ((p.x2 - p.x) * (p.y2 - p.y)) / A), draw.pics.reduce((s, p) => s + (p.x2 - p.x) * (p.y2 - p.y), 0) / A), junk = garbage(txt);
+  const draw = await drawn(pg), got = await items(pg, { fontsInfo: true, draw, all }), txt = got.items.map((i) => i.s).join(""), n = txt.replace(/\s/g, "").length, A = got.w * got.h, cover = Math.max(0, ...draw.pics.map((p) => ((p.x2 - p.x) * (p.y2 - p.y)) / A), draw.pics.reduce((s, p) => s + (p.x2 - p.x) * (p.y2 - p.y), 0) / A), junk = garbage(txt);
   const scan = junk || (n < 4 && (cover > 0.2 || draw.shapes.length > 30)) || (n < 120 && cover > 0.55), base = { ...got, scanned: false, needs: false, page: pg, draw };
   if (how === "off" || (how === "auto" && !scan)) return { ...base, needs: scan && (junk || n < 4) };
   if (langs === "eng" && junk && /[\u0900-\u097F]/.test(txt)) langs = "hin+eng";

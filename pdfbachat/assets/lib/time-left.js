@@ -31,9 +31,9 @@ export function guess() {
   }
   /** Seconds left, or null when that cannot be said. */
   function left(t, hid) {
-    if (!now || n < 3) return null; const own = now.n > 2 ? speed(now.l) : 0, all = files.length ? speed(files) : own; if (!own && !files.length) return null;
-    const v = own || all, m = own ? now : file, end = file ? Math.max(m.p, file.end) : 1, typical = (own ? now.dp : end - m.p) * v, idle = t - at; if (idle > GAP && (hid || idle > 4 * typical)) return null;
-    return Math.max(0, (end - m.p) * v - Math.min(t - m.t, typical) + (1 - end) * all) / 1000;
+    if (!now || n < 3) return null; const own = now.n > (files.length ? 1 : 2) ? speed(now.l) : 0, all = files.length ? speed(files) : own; if (!own && !files.length) return null;
+    const v = own || all, m = own ? now : file, end = file ? Math.max(m.p, file.end) : 1, typical = (own ? now.dp : end - m.p) * v, idle = t - at; if (idle > GAP && (hid || idle > 4 * typical)) return null; if (!own && t - m.t > typical) return null; // this file is larger than those before
+    return Math.max(p < 0.8 ? 5000 : 0, (end - m.p) * v - Math.min(t - m.t, typical) + (1 - end) * all) / 1000; // "Nearly done" is for the end only
   }
   function look(t, hid) {
     let s = mute || from == null || t - from < FIRST ? null : left(t, hid), say = false; if (s != null) last = s; else if (last < 60 && first && !mute && p >= 0.9) s = 0;

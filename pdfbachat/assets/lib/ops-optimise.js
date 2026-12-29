@@ -1,5 +1,5 @@
 // Size, repair, OCR, colour, locks and cleaning.
-import { L, $, el, UserError, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, rows, toBytes, canvasOf, items, out, tick, LANGS, langName, sorted, startLangs, keepLang, laidOut, breadth, unspace, ocr, ocrWords, ready, shape } from "./core.js";
+import { L, $, el, UserError, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, rows, toBytes, canvasOf, items, out, tick, LANGS, langName, sorted, startLangs, keepLang, laidOut, breadth, unspace, langOrder, ocr, ocrWords, ready, shape } from "./core.js";
 import { runner, handTo, toast } from "./ui.js";
 import { flattenAnnots, pruneFields, pictureOf, onPage, stamper, saveBare, readInfo, weigh } from "./ops-pages.js";
 import { suggest, keepsake, made, CHANCE } from "./say-pass.js";
@@ -435,24 +435,41 @@ const ocrPdf = {
   ],
   async run({ file, of, opts: o, progress }) {
     const langs = Object.keys(LANGS).filter((k) => o["l_" + k]); if (!langs.length) throw new UserError("Tick at least one language.");
-    await lib(); const doc = await openLib(file.bytes), js = await openJs(file.bytes), ps = doc.getPages(), n = ps.length, all = []; let font, w, now = 0, done = 0, had = 0, words = 0, conf = 0; const seen = [];
+    await lib(); const doc = await openLib(file.bytes), js = await openJs(file.bytes), ps = doc.getPages(), n = ps.length, all = []; let font, w, now = 0, done = 0, had = 0, words = 0, conf = 0, fresh = true, S; const seen = [], odd = [], left = [], bits = [], fits = {}, name = (l) => l.map((i) => i + 1).join(", ").replace(/, (\d+)$/, " and $1"), pageNo = (l) => `${l.length > 1 ? "Pages" : "Page"} ${name(l)}`;
     progress(0.01, "Getting the reader ready");
+    /* Pages whose writing is not that of the chosen language are never filled with wrong words. The first one is asked about at once, the others together at the end. Without a person to ask they stay pictures. */
+    const load = async () => (S ||= await import("./script.js")), waits = () => progress(Math.max(0.02, now / n), "Waiting for your answer");
+    // tried: this is the second language. bit: only what was read well, from a page where the rest was not. Gives what judge() has against the page, or nothing once its words are written.
+    const read = async (i, c, { tried, bit } = {}) => {
+      const { data } = await w.recognize(c, {}, { blocks: true, text: true }), ws = ocrWords(data).map((x, k) => ({ ...x, k })).filter((x) => x.s.trim() && x.x1 > x.x0 && x.y1 > x.y0 && x.conf > (bit ? 45 : 10)), j = !bit && w.lgs !== "kept" && (await load()).poor(ws) && (await S.judge(c, w, { words: ws }));
+      if (j && !(tried && j.part)) return j; all[i] = (bit ? ws.map((x) => x.s + (x.last ? "\n" : " ")).join("") : data.text || "").trim(); if (bit) bits.push(i); fits[w.langs] = (fits[w.langs] || 0) + 1; if (ws.length) { font ||= ghostFont(doc); const put = await ghostText(doc, ps[i], font, ws, c.scale); seen.push({ i, words: ws, scale: c.scale, put, at: i }); words += ws.length; conf += ws.reduce((a, x) => a + x.conf, 0); }
+    };
+    const page = async (i, say, fn) => { if (say) progress(i / n, say); const pg = await js.getPage(i + 1), c = await render(pg, { scale: +o.dpi / 72 }); await ready(c, w); try { return await fn(c); } finally { c.width = 0; } };
+    const leave = (i, j) => (j.part ? page(i, null, (c) => read(i, c, { bit: true })) : left.push(i));
     try {
       for (let i = 0; i < n; i++) {
         now = i; const pg = await js.getPage(i + 1), txt = (await items(pg)).items.map((x) => x.s).join(" ").trim();
-        if (o.skip !== "all" && breadth(txt.replace(/\s/g, "")) > 25) { had++; all.push(txt); continue; }
-        w ||= await ocr(langs.join("+"), (p) => progress((now + p) / n, `Reading page ${now + 1} of ${n}`)); progress(i / n, `Reading page ${i + 1} of ${n}`);
-        const c = await render(pg, { scale: +o.dpi / 72 }); await ready(c, w); const { data } = await w.recognize(c, {}, { blocks: true, text: true }), ws = ocrWords(data).map((x, k) => ({ ...x, k })).filter((x) => x.s.trim() && x.x1 > x.x0 && x.y1 > x.y0 && x.conf > 10);
-        all.push((data.text || "").trim()); if (ws.length) { font ||= ghostFont(doc); const put = await ghostText(doc, ps[i], font, ws, c.scale); seen.push({ i, words: ws, scale: c.scale, put, at: all.length - 1 }); words += ws.length; conf += ws.reduce((a, x) => a + x.conf, 0); } done++; c.width = 0; pg.cleanup();
+        if (o.skip !== "all" && breadth(txt.replace(/\s/g, "")) > 25) { had++; all[i] = txt; continue; }
+        all[i] = ""; const start = fresh && of, say = `Reading page ${i + 1} of ${n}`; w ||= await ocr(langs.join("+"), (p) => progress((now + p) / n, `Reading page ${now + 1} of ${n}`)); progress(i / n, say);
+        let r = "same", j; await page(i, say, async (c) => { if (start) r = await (await load()).settle(c, w, { early: true, batch: of > 1, wait: waits }); if (r === "same") j = await read(i, c); });
+        if (r === "new") j = await page(i, say, (c) => read(i, c, { tried: true })); else if (j && start) { r = await S.settle(null, w, { j, batch: of > 1, wait: waits }); if (r !== "none") j = await page(i, say, (c) => read(i, c, { tried: true })); }
+        if (j) !start && of ? odd.push({ i, j }) : await leave(i, j); else if (r === "none") left.push(i);
+        if (all[i] || j || r !== "same") fresh = false; // an empty page or a photo tells nothing, so the next one is asked about
+        done++; pg.cleanup();
       }
+      if (odd.length && w.lgs !== "kept") {
+        // The same question for all of them: they are read again with the language that is picked.
+        const r = await S.settle(null, w, { j: odd[0].j, batch: of > 1, pages: pageNo(odd.map((x) => x.i)), keep: "The language is right, read on", wait: waits });
+        for (const { i, j } of odd) { now = i; const bad = r === "none" ? j : await page(i, `Reading page ${i + 1} again`, (c) => read(i, c, { tried: true })); if (bad) await leave(i, bad); }
+      } else for (const { i } of odd) await page(i, `Reading page ${i + 1} again`, (c) => read(i, c)); seen.sort((a, b) => a.i - b.i); left.sort((a, b) => a - b); bits.sort((a, b) => a - b);
     } finally { await w?.terminate(); await js.loadingTask.destroy(); }
     if (!done) throw new UserError(`Every page of “${file.name}” already has text, so there is nothing to read. Choose “Read them too” to do it anyway.`);
-    const outs = [out(`${stem(file.name)}-searchable.pdf`, await savePdf(doc))]; if (o.txt) outs.push(out(`${stem(file.name)}.txt`, "\uFEFF" + unspace(all.join("\n\n")))); keepLang(langs.join("+"));
+    const outs = [out(`${stem(file.name)}-searchable.pdf`, await savePdf(doc))]; if (o.txt) outs.push(out(`${stem(file.name)}.txt`, "\uFEFF" + unspace(all.join("\n\n")))); const most = Object.entries(fits).sort((a, b) => b[1] - a[1])[0]?.[0]; keepLang(most && most !== langOrder(langs.join("+")) ? most : langs.join("+")); // a language that was only right for a page or two is not the start for the next file
     // The check of doubtful words, only where a person sees the result. The workflow has no place for it.
     const html = of && words && (await import("./doubt.js").then((d) => d.check({ file, doc, pages: seen, texts: all, outs }), (e) => { console.warn(e); }));
     // A table among the words: its numbers can be checked in PDF to Excel. That page reads the scan again by itself, because it takes the lines of a table out first and so reads numbers better.
     const t = of === 1 && html ? seen.find((p) => tabled(p)) : null, more = t && el("p.note", {}, `There is a table on page ${t.i + 1}. `, el("button.lnk", { type: "button", onclick: () => handTo(document.documentElement.dataset.base + "pdf-to-excel/", [{ name: file.name, blob: file.file || new Blob([file.bytes], { type: "application/pdf" }) }]).catch(() => toast("This browser could not pass the file on. Download it, then open it in PDF to Excel.")) }, "Check its numbers and save it as Excel"), ". The page is read again there.");
-    return { outs, html: more ? el("div", {}, html, more) : html, note: words ? `Read ${plural(words, "word")} on ${plural(done, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. The pages look the same as before. ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some." : "Read through names and figures, since OCR can slip."}` : "No words were found. Check that the pages are upright and the right language is ticked." };
+    return { outs, html: more ? el("div", {}, html, more) : html, note: (words ? `Read ${plural(words, "word")} on ${plural(done - left.length, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. The pages look the same as before. ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some." : "Read through names and figures, since OCR can slip."}` : left.length ? "Nothing was written into the file." : "No words were found. Check that the pages are upright and the right language is ticked.") + (left.length ? ` ${pageNo(left)} ${left.length > 1 ? "stay pictures" : "stays a picture"}, because the writing was not read well. ${of ? "Nothing is lost." : "Tick the right language in OCR PDF to read it."}` : "") + (bits.length ? ` ${pageNo(bits)} ${bits.length > 1 ? "were" : "was"} read only in part.` : "") };
   },
 };
 

@@ -948,6 +948,8 @@ const got = new Set();
 export async function langFiles(langs) {
   await Promise.all(langs.split("+").filter((l) => !got.has(l)).map(async (l) => { try { const r = await fetch(`${V}tesseract/lang/${l}.traineddata.gz`); if (!r.ok) throw 0; await r.arrayBuffer(); got.add(l); } catch { throw new UserError(`The reading file for ${langName(l)} did not load. Check your connection and try again.`); } }));
 }
+/** Is the reading file of this language on the device already? */
+export const hasLang = async (l) => got.has(l) || (await globalThis.caches?.match(`${V}tesseract/lang/${l}.traineddata.gz`).catch(() => null)) != null;
 /** A list of languages to choose from. o as for langOptions(). */
 export const langSelect = (attrs = {}, o) => el("select", attrs, choices(langOptions(o), langStart(o)));
 /** Options for a select: [[value, label, group]]. Those of one group stand together under its name. */

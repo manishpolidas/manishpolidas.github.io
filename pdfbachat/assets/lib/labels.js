@@ -308,4 +308,6 @@ function mount(root) {
   /** From the desk: a list opens as the goods. */
   return { take: dz.take };
 }
+/** The label papers and the places on a sheet, for address labels (addresses.js): one store, so a paper saved on one page is there on the other. */
+export { KEY, MM, SPOT, KS, WHOLE, num, mm, sheetOf, spot, box, cuts, obj, stored, keep, typed, papersIn };
 export default { "price-labels": { mount } };

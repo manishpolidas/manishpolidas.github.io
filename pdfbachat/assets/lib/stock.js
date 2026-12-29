@@ -11,6 +11,8 @@ export const counted = (x) => real(x?.left);
 export const isLow = (x) => counted(x) && (x.left <= 0 || x.left <= low(x));
 /** "12 left", "2 left, low", "None left" */
 export const leftText = (x) => (x.left <= 0 ? "None left" : `${much(x.left, x)} left${isLow(x) ? ", low" : ""}`);
+/** For the window where an item is changed: "3 left, low at 5." */
+export const countText = (x) => (counted(x) ? `${x.left <= 0 ? "None left" : much(x.left, x) + " left"}, low at ${num(low(x))}.${x.left < 0 ? " " + over(x) : ""}` : "This item is not counted.");
 const over = (x) => (x.left < 0 ? `Sold ${much(-x.left, x)} more than counted.` : ""), sign = (x) => isLow(x) && el("i.stk-sign", { "aria-hidden": "true" }, "!");
 export const leftTag = (x) => counted(x) && el("small.stk-tag" + (isLow(x) ? ".low" : ""), {}, sign(x), leftText(x));
 /** Fields for a new item. Only the first is seen until a number is typed. */
@@ -76,7 +78,9 @@ export function stock(k) {
     b = body.closest("dialog").querySelector(".acts .btn"); if (x) use(x); else face(); const v = await done;
     if (v) {
       const was = counted(find(x.id)) ? find(x.id).left : null, old = keep(x); change(x.id, (y) => { if (counted(y)) y.left = r3(y.left + v); else Object.assign(y, { left: v, low: low(y), unit: unit.value, at: k.today() }); }); const y = find(x.id);
-      if (y) toast(was == null ? `${x.name}: the count starts at ${much(v, y)}.` : `${much(v, y)} added to ${x.name}. ${leftText(y)}.${was < 0 ? ` ${much(-was, y)} sold before were taken off.` : ""}`, { label: "Undo", run: () => change(x.id, (z) => { if (was == null) put(z, old); else if (counted(z)) z.left = r3(z.left - v); }) });
+      if (y) toast(was == null ? `${x.name}: the count starts at ${much(v, y)}.` : `${much(v, y)} added to ${x.name}. ${leftText(y)}.${was < 0 ? ` ${much(-was, y)} sold before ${was === -1 ? "was" : "were"} taken off.` : ""}`, { label: "Undo", run: () => change(x.id, (z) => { if (was == null) put(z, old); else if (counted(z)) z.left = r3(z.left - v); }) });
+      // What was sold too much may have been there all along, so the count is one press away
+      if (y && was < 0) document.querySelector("#toast").append(el("button.lnk", { type: "button", onclick: () => { toast.off(); count(find(x.id) || x); } }, "Count again"));
     }
     back(at);
   }
@@ -97,5 +101,5 @@ export function stock(k) {
     const l = late.map((n) => find(n)).filter((x) => counted(x) && x.left < 0); notice.hidden = !l.length;
     notice.replaceChildren(...l.map((x) => el("p", {}, el("b", {}, x.name), ` The count says none left. Billed anyway. ${over(x)} `, act("Count again", x, () => count(find(x.id) || x)))));
   }
-  return { box, notice, refresh, goods, billed(lines) { late = [...new Set(lines.map((y) => y.id))]; tell(); } };
+  return { box, notice, refresh, goods, count, billed(lines) { late = [...new Set(lines.map((y) => y.id))]; tell(); } };
 }

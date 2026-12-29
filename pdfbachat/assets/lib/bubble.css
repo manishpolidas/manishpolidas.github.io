@@ -1,0 +1,10 @@
+.bs-stage{margin-top:14px;padding:12px;max-height:calc(100vh - 370px);min-height:200px;background:var(--bg);border-radius:var(--br);overflow:auto}.bs-stage>div{display:grid;place-items:center;min-width:100%;width:max-content}.bs-stage canvas{display:block;background:#fff;box-shadow:0 0 0 1px var(--rule),4px 5px 0 var(--hair)}
+.bs-bar{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.bs-bar select{flex:1;min-width:0}.bs-work .btn.small{min-height:44px}.bs-work .ib{width:44px;height:44px}
+.bs-count{margin:12px 0 0;font-size:22px;font-weight:800;line-height:1.2}.bs-count+.small{margin:4px 0 0}.bs-side>.acts{margin-top:10px}
+.bs-h{font-size:18px;margin:20px 0 2px}.bs-ticks{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.bs-ticks label{min-height:44px;display:flex;align-items:center}.bs-ticks .fld{padding:2px 0}
+.bs-sub{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:end;padding:12px 0;border-bottom:1px solid var(--hair)}.bs-in label{display:block;font-size:15px;font-weight:600;margin-bottom:4px}.bs-in input{width:100%}
+.bs-keep{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:16px}.bs-keep p{margin:0;flex:1 1 200px}
+@media(min-width:900px){.bs-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 32px;align-items:start}.bs-form{grid-column:1;grid-row:1}.bs-side{grid-column:2;grid-row:1;position:sticky;top:12px}}
+/* Phone: the paper stays in sight while the fields move under it. It lets go while something is typed, so the keyboard does not cover the field. */
+@media(max-width:899px){.bs-side{display:contents}.bs-side>h2{font-size:22px;padding:18px 0 9px}.bs-stage{position:sticky;top:0;z-index:5;max-height:42vh;min-height:0;margin-inline:-16px;border-radius:0;border-bottom:2px solid var(--rule)}.bs-two:has(input:not([type=checkbox]):focus,textarea:focus) .bs-stage{position:static}}
+@media(max-width:640px){.bs-sub{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.bs-name{grid-column:1/-1}}

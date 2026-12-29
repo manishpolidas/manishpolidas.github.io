@@ -34,7 +34,7 @@ async function cached(name, ours = () => true) {
 const sum = (l) => l.reduce((a, x) => a + x[1], 0);
 
 /* ---------- Everything this site keeps ---------- */
-const DESK = ["pdfbachat", "hand"], BOARD = ["pdfbachat-board", "kv"], PLACE = /^pb-read-[0-9a-f]{16}$/;
+const DESK = ["pdfbachat", "hand"], BOARD = ["pdfbachat-board", "kv"], PLACE = /^pb-(?:read|view)-[0-9a-f]{16}$/;
 /** key: [what to call it, the pages that hold it in memory and could write it back] */
 const NAMES = {
   "pb-desk": [() => "the time you last used the desk"], "pb-off": [() => "which desk papers were ticked"],
@@ -49,7 +49,7 @@ const saidOf = (keys) => [...new Set(keys.filter((k) => NAMES[k]).map((k) => { l
 /** Kept under a name: in this browser, and for some also in this tab only. */
 const named = (list, tab = [], more) => ({
   list, tab, more,
-  read() { const got = keysOf(list, more), here = tab.filter((k) => { try { return session()?.getItem(k) != null; } catch { return false; } }), n = more ? got.filter((k) => more.test(k)).length : 0; return [...saidOf([...new Set([...got, ...here])]), ...(n ? ["your place in " + plural(n, "file") + " read aloud"] : [])]; },
+  read() { const got = keysOf(list, more), here = tab.filter((k) => { try { return session()?.getItem(k) != null; } catch { return false; } }), n = more ? got.filter((k) => more.test(k)).length : 0; return [...saidOf([...new Set([...got, ...here])]), ...(n ? ["your place in " + plural(n, "file")] : [])]; },
   wipe() { for (const k of keysOf(list, more)) box().removeItem(k); for (const k of tab) try { session()?.removeItem(k); } catch {} },
 });
 const desk = named(["pb-desk"], ["pb-off"]), drafts = named(["pb-cv", "pdfbachat-doc", "pb-hand", "pb-cert"]), sign = named(["pdfbachat.signature"]), prefs = named(["pb-packs", "pb-recipes", "pb-gemini-key", "pb-fav", "pb-rec", "pb-task", "pb-last", "pb-ocr-lang", "pb-marks", "pb-theme"], ["pb-gemini-key"], PLACE);

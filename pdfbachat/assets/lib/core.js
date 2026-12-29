@@ -444,7 +444,9 @@ async function spelled(pg, was) {
   const own = marks.some((m) => m.own);
   if (!own && !lone.length) return was;
   let said = own ? await orders(pg).then(notesIn, () => []) : []; if (said.length !== marks.length) said = [];
-  const t = await pg.getTextContent({ disableNormalization: true }), bare = t.items.map((x) => (x.str || "").replace(/\s/g, "")); if (bare.join("") !== all) return was;
+  const t = await pg.getTextContent({ disableNormalization: true }), bare = t.items.map((x) => (x.str || "").replace(/\s/g, "")); let sum = 0; const kin = (q) => [...q].sort().join("");
+  // The engine turns Arabic and Hebrew pieces round, so there only the letters have to be the same, not their order. Such a piece stays as it is.
+  const back = bare.map((b) => { const q = all.slice(sum, (sum += b.length)); return b === q ? 0 : hasRtl(b) && kin(b) === kin(q) ? 1 : 2; }); if (sum !== all.length || back.includes(2)) return was;
   const cuts = marks.map((m, i) => ({ ...m, t: said[i] })).filter((m) => m.t != null && m.b != null && all.slice(m.a, m.b) !== m.t.replace(/\s/g, "") && (m.t.trim() || m.a === m.b)); for (const m of lone) if (!cuts.some((q) => q.a < m.a && q.b > m.a)) cuts.push(m); cuts.sort((p, q) => p.a - q.a || p.b - q.b); let k = 0, at = 0;
   // A joined letter can be coded as a space.
   marks.forEach((m, i) => { if (m.in && said[i] && !SPACE.test(said[i])) for (const p of m.in) { const c = real.get(p) - 1; c > 0 ? real.set(p, c) : real.delete(p); } });
@@ -453,7 +455,7 @@ async function spelled(pg, was) {
   const lines = marks.filter((m) => !m.own && real.get(m.a) > m.pre && m.b > m.a && ![...real.keys()].some((p) => p > m.a && p < m.b));
   const hole = new Set(marks.flatMap((m) => (m.own && m.gap ? [m.a, m.b] : []))), strict = real.size > all.length * 0.02, tight = (p) => strict && !real.has(p) && (hole.has(p) || !lines.some((m) => p > m.a && p < m.b)) && IND.test((all[p - 1] || "") + (all[p] || "")), from = [];
   const list = t.items.map((x, i) => {
-    from[i] = at; if (x.str && !bare[i] && tight(at) && (hole.has(at) || x.width < Math.hypot(x.transform[2], x.transform[3]) * 0.45)) return { ...x, str: "" };
+    from[i] = at; if (back[i]) { at += bare[i].length; while (cuts[k] && cuts[k].a < at) k++; return { ...x, str: plain(x.str) }; } if (x.str && !bare[i] && tight(at) && (hole.has(at) || x.width < Math.hypot(x.transform[2], x.transform[3]) * 0.45)) return { ...x, str: "" };
     const from0 = at, to = (at += bare[i].length); const soft = () => cuts[k]?.gap && cuts[k].a === cuts[k].b && cuts[k].a === at; if (!bare[i] || !x.str) { if (x.str && soft()) { const m = cuts[k++]; return { ...x, str: m.put || !m.t.trim() ? "" : (m.pre ? " " : "") + m.t + (real.get(m.b) > m.end && t.items[i + 1]?.str && bare[i + 1] && !SPACE.test(t.items[i + 1].str[0]) ? " " : "") }; } return x; } let s = "", p = from0, done = false; const n = [], put = (q) => { s += q; while (n.length < s.length) n.push(p - from0); };
     for (let q = 0; q <= x.str.length; q++) {
       const c = x.str[q];

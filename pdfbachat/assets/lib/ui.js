@@ -361,6 +361,7 @@ export function results(box, outs, o = {}) {
   box.replaceChildren(...[o.miss ? el("div.verdict.ph-no.sb-no", { role: "alert" }, el("b", {}, o.miss.name), el("span", {}, o.miss.say)) : el("div.verdict" + (o.warn ? ".ph-no.sb-no" : ""), o.warn ? { role: "alert" } : {}, el("b", {}, o.warn ? o.warn : o.name ? `Done: ${o.name}` : one ? "Done" : `Done: ${plural(outs.length, "file")}`), el("span", {}, saved > 0 ? `${size(o.before)} → ${size(total)}, ${saved > 99 ? "over 99" : saved}% smaller` : size(total))),
     o.left?.length && leftOut(o.left), o.note && el("p.small", {}, o.note), o.html, pdfs.length > 0 && !own && pictures(box, pdfs), el("p.acts", {}, back && back.btn, dl, toDesk(outs), view, older, share), back?.note && el("p.small", {}, back.note), (!one || !isPdf) && list, next, o.foot].filter(Boolean));
   box.hidden = false; if (!own && !o.name && (box.sig || (pdfs.length && choices(box)))) { box.late = lateMark(box, dl); box.sig ? box.late() : byFields(box); }
+  if (!one && !room && "showDirectoryPicker" in window && !matchMedia("(pointer:coarse)").matches) import("./to-folder.js").then((m) => m.beside(dl, outs, wasSaved)).catch((e) => console.warn(e)); // "Save to a folder", where the browser can
   bringUp(box);
   if (room) document.dispatchEvent(new CustomEvent("pb-result", { detail: { box, outs, o } }));
 }

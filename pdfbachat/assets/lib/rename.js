@@ -1,10 +1,11 @@
 // Rename files by pattern: blocks in a row (words, number, date, old name, first line) make the new names, seen at once beside the old ones.
 // The files themselves are never opened for saving: the same bytes go under a new name into a ZIP or a folder. Look: rename.css.
 import { el, download, items, openBlob, rows, tick, UserError } from "./core.js";
-import { dropzone, meter, busy, toast, dialog, room } from "./ui.js";
+import { dropzone, meter, busy, toast, room } from "./ui.js";
 import { onStop, until } from "./stop.js";
 import { cleanPath, packZip } from "./own/unzip.js";
 import { button, choice } from "./kit.js";
+import { askNew, canFolder, taken, writeAll } from "./to-folder.js";
 
 const num = (n) => n.toLocaleString("en"), many = (n, w) => `${num(n)} ${w}${n === 1 ? "" : "s"}`, byName = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
 
@@ -216,19 +217,15 @@ function mount(root) {
   }, "");
   /** Into a folder of the computer. Nothing there is ever written over. */
   const into = button("Save into a folder", async () => {
-    const l = docs.map((d, i) => [d, names[i]]); let to; try { to = await window.showDirectoryPicker({ id: "renamed", mode: "readwrite" }); } catch (e) { if (e?.name !== "AbortError") m.fail(new UserError("This browser cannot save into that folder. Choose another one, or save a ZIP."), false); return; }
-    const there = async (h, kind, name) => { try { await h[kind === "dir" ? "getDirectoryHandle" : "getFileHandle"](name); return true; } catch (e) { return e?.name !== "NotFoundError"; } }, sub = async (path, create) => { let h = to; for (const s of path.split("/").filter(Boolean)) h = await h.getDirectoryHandle(s, { create }); return h; };
-    let hit = 0; for (const [d, r] of l) { let h; try { h = await sub(d.path); } catch { continue; } if (await there(h, "file", r.name)) hit++; }
-    if (hit) {
-      let name = `Renamed ${dateText(Date.now())}`; for (let k = 2; (await there(to, "dir", name)) ; k++) name = `Renamed ${dateText(Date.now())} (${k})`;
-      if (!(await dialog("Some names are already there", el("p", {}, `“${to.name}” already has ${hit === 1 ? "a file" : `${num(hit)} files`} with ${hit === 1 ? "one of these names" : "these names"}. Nothing will be written over. The files can go into a new folder inside it, “${name}”.`), [{ label: "Use a new folder", value: () => true }, { label: "Cancel", ghost: true, value: () => null }]))) return; to = await to.getDirectoryHandle(name, { create: true });
-    }
+    const l = docs.map((d, i) => ({ path: d.path, name: names[i].name, blob: d.file })), all = l.length; let to; try { to = await window.showDirectoryPicker({ id: "renamed", mode: "readwrite" }); } catch (e) { if (e?.name !== "AbortError") m.fail(new UserError("This browser cannot save into that folder. Choose another one, or save a ZIP."), false); return; }
+    try { const hit = await taken(to, l); if (hit && !(to = await askNew(to, hit, `Renamed ${dateText(Date.now())}`))) return; } catch (e) { console.warn(e); return m.fail(new UserError(`The browser may not write into “${to.name}”. ${many(0, "file")} saved.`), false); }
     job(async () => {
-      let n = 0; const left = [];
-      try { for (const [d, r] of l) { m.set(n / l.length, `Saving file ${num(n + 1)} of ${num(l.length)}`); let h, w; try { h = await sub(d.path, true); w = await (await h.getFileHandle(r.name, { create: true })).createWritable(); const c = new AbortController(), back = onStop(() => c.abort()); try { await d.file.stream().pipeTo(w, { signal: c.signal }); } finally { back(); } n++; } catch (e) { if (w) await h.removeEntry(r.name).catch(() => {}); if (m.stopping || /NotAllowed|Quota/.test(e?.name)) throw e; left.push(r.name); } } if (m.stopping) m.set(1); } catch (e) { if (m.stopping || e?.name === "Stopped") throw Object.assign(new Error(), { name: "Stopped", said: `Stopped. ${many(n, "file")} of ${num(l.length)} ${n === 1 ? "is" : "are"} saved in “${to.name}”.` }); throw new UserError(/Quota/.test(e?.name) ? `The disk is full. ${many(n, "file")} of ${num(l.length)} ${n === 1 ? "is" : "are"} saved.` : `The browser may not write into “${to.name}”. ${many(n, "file")} saved.`); }
+      const c = new AbortController(), back = onStop(() => c.abort()); let r; try { r = await writeAll(to, l, { signal: c.signal, step: (i) => m.set(i / all, `Saving file ${num(i + 1)} of ${num(all)}`) }); } finally { back(); }
+      const n = r.done.length, left = r.left.map((x) => x.name), of = `${many(n, "file")} of ${num(all)} ${n === 1 ? "is" : "are"} saved`; if (r.end === "stopped" || m.stopping) throw Object.assign(new Error(), { name: "Stopped", said: `Stopped. ${of} in “${to.name}”.` });
+      if (r.end === "full") throw new UserError(`The disk is full. ${of}.`); if (r.end === "denied") throw new UserError(`The browser may not write into “${to.name}”. ${many(n, "file")} saved.`);
       if (left.length) throw new UserError(`${many(n, "file")} saved in “${to.name}”. ${left.length === 1 ? "1 was" : `${num(left.length)} were`} not: ${left.slice(0, 3).join(", ")}${left.length > 3 ? " and more" : ""}. Save a ZIP to get ${left.length === 1 ? "it" : "them"}.`); return `Saved: ${many(n, "file")} in “${to.name}”. Your old files stay as they are.`;
     });
-  }, ".ghost"); into.hidden = !!room || matchMedia("(pointer:coarse)").matches || !("showDirectoryPicker" in window);
+  }, ".ghost"); into.hidden = !canFolder();
 
   const m = meter({ stop: "Stopping after this file." }), say = el("span.vh", { role: "status" }), sum = el("p.rn-sum"), warn = el("b", { role: "status" }), addNum = button("Add a number", addNumber), cut = button("Shorten them", () => { snap(); short = true; draw(); (save.disabled ? undoB : save).focus(); undoToast("Long names are shortened. The numbers stay."); });
   const trouble = el("div.rn-warn", { hidden: true }, warn, addNum, cut, button("Show me", () => { const d = docs[names.findIndex((r) => r.bad)]; if (!d) return; d.tr.scrollIntoView({ block: "center" }); d.go.focus({ preventScroll: true }); })), foot = el("p.rn-foot", { role: "status" }, COPIES), egName = el("bdi"), eg = el("p.rn-eg", { "aria-hidden": "true" }, "First: ", egName);

@@ -27,14 +27,14 @@ const get = (k) => { try { return localStorage.getItem(k); } catch { return null
 const good = (v) => row(v) && v.v === 1 && Array.isArray(v.list) && v.list.length > 0 && v.list.every((x) => row(x) && typeof x.id === "string" && typeof x.name === "string" && row(x.d));
 export const free = (list, name) => { let n = name, i = 2; while (list.some((x) => same(x.name, n))) n = `${name} ${i++}`; return n; };
 const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
-/** Reads, never writes. -> {list: [{id, name, at, d}], open: id, set: names are kept, bad: they are there but cannot be read}. The made-up example does not count. */
+/** Reads, never writes. -> {list: [{id, name, at, d}], open: id, set: names are kept, bad: they are there but cannot be read, stale: the list is behind the open one}. The made-up example does not count. */
 export function load() {
   const raw = get(SET), set = raw == null ? null : parse(raw), ok = good(set), v = parse(get(KEY)), cv = row(v) ? v : null, s = { list: ok ? set.list.map((x) => ({ ...x })) : [], open: ok ? set.open : FIRST, set: ok, bad: raw != null && !ok };
   if (cv) {
     const { id, at, ...d } = cv; let it = s.list.find((x) => x.id === id);
-    if (it) Object.assign(it, { d, at }); else if (typeof id === "string" || !ok) { if (id || !example(cv)) s.list.push((it = { id: typeof id === "string" ? id : FIRST, name: free(s.list, MINE), at, d })); }
+    if (it) { s.stale = body(it.d) !== body(d); Object.assign(it, { d, at }); } else if (typeof id === "string" || !ok) { if (id || !example(cv)) s.list.push((it = { id: typeof id === "string" ? id : FIRST, name: free(s.list, MINE), at, d })); }
     // An older copy of this page wrote it, and does not know of the others. It never takes the place of one of them.
-    else if (!(it = s.list.find((x) => body(x.d) === body(cv))) && !example(cv) && !empty(cv)) { let n = 0, k = FIRST; while (s.list.some((x) => x.id === k)) k = `old${n++ || ""}`; s.list.push((it = { id: k, name: free(s.list, MINE), at, d })); }
+    else if (!(it = s.list.find((x) => body(x.d) === body(cv))) && !example(cv) && !empty(cv)) { let n = 0, k = FIRST; while (s.list.some((x) => x.id === k)) k = `old${n++ || ""}`; s.list.push((it = { id: k, name: free(s.list, MINE), at, d })); s.stale = true; }
     if (it) s.open = it.id;
   }
   if (!s.list.some((x) => x.id === s.open)) s.open = s.list[0]?.id || FIRST; return s;

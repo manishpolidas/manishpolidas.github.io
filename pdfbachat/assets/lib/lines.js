@@ -115,7 +115,7 @@ function build(lines, named) {
   // First look: the date of a line, and what could be an amount.
   let lay = null; const lays = [];
   for (const l of lines) {
-    if (l.head?.cols) { const c = l.head.cols, same = lays.find((q) => q.cols.length === c.length && q.cols.every((x, i) => x.k === c[i].k && Math.abs(x.a - c[i].a) < 3 && Math.abs(x.b - c[i].b) < 3)); lay = same || { cols: c, cs: [] }; if (!same) lays.push(lay); }
+    if (l.head?.cols) { const c = l.head.cols, same = lays.find((q) => q.cols?.length === c.length && q.cols.every((x, i) => x.k === c[i].k && Math.abs(x.a - c[i].a) < 3 && Math.abs(x.b - c[i].b) < 3)); lay = same || { cols: c, cs: [] }; if (!same) lays.push(lay); }
     if (!named && !lay) lays.push((lay = { cols: null, cs: [] }));
     l.lay = lay; l.nums = []; l.date = null; l.used = new Set(); if (l.head || !lay) continue;
     const { ws } = l, dc = lay.cols?.filter((c) => c.k === "date") || [], near = (w) => dc[0] && w.x < dc[0].b + 14 && w.x2 > dc[0].a - 14;

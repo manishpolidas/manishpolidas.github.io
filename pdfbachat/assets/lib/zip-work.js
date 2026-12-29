@@ -138,7 +138,7 @@ class Work {
   /** The ZIP on the device may have been moved or deleted since. Then the copy that is kept here is used. */
   async #firm() {
     try { await this.#file.slice(0, 1).arrayBuffer(); } catch {
-      const v = this.kept && (await get(this.#tab + ":zip").catch(() => null)); if (!v?.blob) throw new UserError("The ZIP on your device was moved, changed or deleted, so it cannot be read any more. Open it again.");
+      const v = this.kept && (await get(this.#tab + ":zip").then(async (v) => (await v.blob.slice(0, 1).arrayBuffer(), v)).catch(() => null)); if (!v) throw new UserError("The ZIP on your device was moved, changed or deleted, so it cannot be read any more. Open it again.");
       this.#zips.set("", await (await engine()).openZip(v.blob)); this.#file = v.blob;
     }
   }

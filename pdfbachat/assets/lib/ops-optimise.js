@@ -428,14 +428,14 @@ const tabled = (p) => rows(p.words.map((w) => ({ s: w.s, x: w.x0, y: w.base ? (w
 /** Languages to tick: the last ones used, those of the browser and English in sight, the others in a fold. */
 const [LFIRST, LREST] = sorted(), LON = startLangs(), tickOf = (id) => ({ id: "l_" + id, label: langName(id), type: "check", def: LON.includes(id), hint: id === LFIRST[0] ? "Tick only the ones you need. Each one makes reading slower." : undefined });
 const ocrPdf = {
-  each: true, action: "Make searchable",
+  each: true, action: "Make searchable", after: (did) => (did.length === 1 && did[0].r.miss ? { miss: did[0].r.miss, note: "" } : null),
   opts: [
     { type: "head", id: "lh", label: "Languages in the document" }, ...LFIRST.map(tickOf), { type: "more", id: "lm", label: "More languages" }, ...LREST.map(tickOf),
     { type: "head", id: "oh", label: "Reading" }, { id: "skip", label: "Pages that already have text", type: "select", options: [["skip", "Leave as they are"], ["all", "Read them too"]] }, { id: "dpi", label: "Care", type: "select", options: [["300", "Careful"], ["200", "Faster, for large print"]] }, { id: "txt", label: "Also save the text as a file", type: "check" },
   ],
   async run({ file, of, opts: o, progress }) {
     const langs = Object.keys(LANGS).filter((k) => o["l_" + k]); if (!langs.length) throw new UserError("Tick at least one language.");
-    await lib(); const doc = await openLib(file.bytes), js = await openJs(file.bytes), ps = doc.getPages(), n = ps.length, all = []; let font, w, now = 0, done = 0, had = 0, words = 0, conf = 0, fresh = true, S; const seen = [], odd = [], left = [], bits = [], fits = {}, name = (l) => l.map((i) => i + 1).join(", ").replace(/, (\d+)$/, " and $1"), pageNo = (l) => `${l.length > 1 ? "Pages" : "Page"} ${name(l)}`;
+    await lib(); const doc = await openLib(file.bytes), js = await openJs(file.bytes), ps = doc.getPages(), n = ps.length, all = []; let font, w, now = 0, done = 0, had = 0, words = 0, conf = 0, fresh = true, S; const seen = [], odd = [], left = [], bits = [], fits = {}, why = {}, name = (l) => l.map((i) => i + 1).reduce((r, i) => (i === r.at(-1)?.[1] + 1 ? (r.at(-1)[1] = i) : r.push([i, i]), r), []).flatMap(([a, b]) => (b - a > 1 ? [`${a} to ${b}`] : b > a ? [a, b] : [a])).join(", ").replace(/, ([^,]+)$/, " and $1"), pageNo = (l) => `${l.length > 1 ? "Pages" : "Page"} ${name(l)}`;
     progress(0.01, "Getting the reader ready");
     /* Pages whose writing is not that of the chosen language are never filled with wrong words. The first one is asked about at once, the others together at the end. Without a person to ask they stay pictures. */
     const load = async () => (S ||= await import("./script.js")), waits = () => progress(Math.max(0.02, now / n), "Waiting for your answer");
@@ -445,7 +445,7 @@ const ocrPdf = {
       if (j && !(tried && j.part)) return j; all[i] = (bit ? ws.map((x) => x.s + (x.last ? "\n" : " ")).join("") : data.text || "").trim(); if (bit) bits.push(i); fits[w.langs] = (fits[w.langs] || 0) + 1; if (ws.length) { font ||= ghostFont(doc); const put = await ghostText(doc, ps[i], font, ws, c.scale); seen.push({ i, words: ws, scale: c.scale, put, at: i }); words += ws.length; conf += ws.reduce((a, x) => a + x.conf, 0); }
     };
     const page = async (i, say, fn) => { if (say) progress(i / n, say); const pg = await js.getPage(i + 1), c = await render(pg, { scale: +o.dpi / 72 }); await ready(c, w); try { return await fn(c); } finally { c.width = 0; } };
-    const leave = (i, j) => (j.part ? page(i, null, (c) => read(i, c, { bit: true })) : left.push(i));
+    const leave = (i, j) => (j.part ? page(i, null, (c) => read(i, c, { bit: true })) : (left.push(i), (why[i] = w.lgsWhy === "strange")));
     try {
       for (let i = 0; i < n; i++) {
         now = i; const pg = await js.getPage(i + 1), txt = (await items(pg)).items.map((x) => x.s).join(" ").trim();
@@ -453,23 +453,26 @@ const ocrPdf = {
         all[i] = ""; const start = fresh && of, say = `Reading page ${i + 1} of ${n}`; w ||= await ocr(langs.join("+"), (p) => progress((now + p) / n, `Reading page ${now + 1} of ${n}`)); progress(i / n, say);
         let r = "same", j; await page(i, say, async (c) => { if (start) r = await (await load()).settle(c, w, { early: true, batch: of > 1, wait: waits }); if (r === "same") j = await read(i, c); });
         if (r === "new") j = await page(i, say, (c) => read(i, c, { tried: true })); else if (j && start) { r = await S.settle(null, w, { j, batch: of > 1, wait: waits }); if (r !== "none") j = await page(i, say, (c) => read(i, c, { tried: true })); }
-        if (j) !start && of ? odd.push({ i, j }) : await leave(i, j); else if (r === "none") left.push(i);
+        if (j) !start && of ? odd.push({ i, j }) : await leave(i, j); else if (r === "none") { left.push(i); why[i] = w.lgsWhy === "strange"; }
         if (all[i] || j || r !== "same") fresh = false; // an empty page or a photo tells nothing, so the next one is asked about
         done++; pg.cleanup();
       }
       if (odd.length && w.lgs !== "kept") {
         // The same question for all of them: they are read again with the language that is picked.
-        const r = await S.settle(null, w, { j: odd[0].j, batch: of > 1, pages: pageNo(odd.map((x) => x.i)), keep: "The language is right, read on", wait: waits });
+        const r = await S.settle(null, w, { j: odd[0].j, batch: of > 1, pages: pageNo(odd.map((x) => x.i)), done: seen.length > 0 && `${pageNo(seen.map((x) => x.i))} ${seen.length > 1 ? "are" : "is"} read.`, wait: waits });
         for (const { i, j } of odd) { now = i; const bad = r === "none" ? j : await page(i, `Reading page ${i + 1} again`, (c) => read(i, c, { tried: true })); if (bad) await leave(i, bad); }
       } else for (const { i } of odd) await page(i, `Reading page ${i + 1} again`, (c) => read(i, c)); seen.sort((a, b) => a.i - b.i); left.sort((a, b) => a - b); bits.sort((a, b) => a - b);
     } finally { await w?.terminate(); await js.loadingTask.destroy(); }
     if (!done) throw new UserError(`Every page of “${file.name}” already has text, so there is nothing to read. Choose “Read them too” to do it anyway.`);
-    const outs = [out(`${stem(file.name)}-searchable.pdf`, await savePdf(doc))]; if (o.txt) outs.push(out(`${stem(file.name)}.txt`, "\uFEFF" + unspace(all.join("\n\n")))); const most = Object.entries(fits).sort((a, b) => b[1] - a[1])[0]?.[0]; keepLang(most && most !== langOrder(langs.join("+")) ? most : langs.join("+")); // a language that was only right for a page or two is not the start for the next file
+    const outs = [out(`${stem(file.name)}-searchable.pdf`, await savePdf(doc))]; if (o.txt && (words || !left.length || had)) outs.push(out(`${stem(file.name)}.txt`, "\uFEFF" + unspace(all.join("\n\n")))); const most = Object.entries(fits).sort((a, b) => b[1] - a[1])[0]?.[0]; keepLang(most && most !== langOrder(langs.join("+")) ? most : langs.join("+")); // a language that was only right for a page or two is not the start for the next file
     // The check of doubtful words, only where a person sees the result. The workflow has no place for it.
     const html = of && words && (await import("./doubt.js").then((d) => d.check({ file, doc, pages: seen, texts: all, outs }), (e) => { console.warn(e); }));
     // A table among the words: its numbers can be checked in PDF to Excel. That page reads the scan again by itself, because it takes the lines of a table out first and so reads numbers better.
     const t = of === 1 && html ? seen.find((p) => tabled(p)) : null, more = t && el("p.note", {}, `There is a table on page ${t.i + 1}. `, el("button.lnk", { type: "button", onclick: () => handTo(document.documentElement.dataset.base + "pdf-to-excel/", [{ name: file.name, blob: file.file || new Blob([file.bytes], { type: "application/pdf" }) }]).catch(() => toast("This browser could not pass the file on. Download it, then open it in PDF to Excel.")) }, "Check its numbers and save it as Excel"), ". The page is read again there.");
-    return { outs, html: more ? el("div", {}, html, more) : html, note: (words ? `Read ${plural(words, "word")} on ${plural(done - left.length, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. The pages look the same as before. ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some." : "Read through names and figures, since OCR can slip."}` : left.length ? "Nothing was written into the file." : "No words were found. Check that the pages are upright and the right language is ticked.") + (left.length ? ` ${pageNo(left)} ${left.length > 1 ? "stay pictures" : "stays a picture"}, because the writing was not read well. ${of ? "Nothing is lost." : "Tick the right language in OCR PDF to read it."}` : "") + (bits.length ? ` ${pageNo(bits)} ${bits.length > 1 ? "were" : "was"} read only in part.` : "") };
+    const odds = (l, text) => (l.length ? ` ${pageNo(l)} ${l.length > 1 ? "stay pictures" : "stays a picture"}, because ${text}` : ""), weird = left.filter((i) => why[i]), vague = left.filter((i) => !why[i]);
+    // Nothing new in the file: said in the head of the result, not under a green "Done".
+    const miss = !words && left.length && { name: "Not made searchable", say: `${weird.length ? "We can not read this writing yet." : "The writing was not read well."} Your file is as it was.`, save: "Download it anyway" };
+    return { miss, outs, html: more ? el("div", {}, html, more) : html, note: miss ? `${miss.name}. ${miss.say}` : (words ? `Read ${plural(words, "word")} on ${plural(done - left.length, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. The pages look the same as before. ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some." : "Read through names and figures, since OCR can slip."}` : "No words were found. Check that the pages are upright and the right language is ticked.") + odds(weird, "we can not read this writing yet.") + odds(vague, `the writing was not read well.${of ? "" : " Tick the right language in OCR PDF to read it."}`) + (bits.length ? ` ${pageNo(bits)} ${bits.length > 1 ? "were" : "was"} read only in part.` : "") };
   },
 };
 

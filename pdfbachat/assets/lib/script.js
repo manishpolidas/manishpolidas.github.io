@@ -188,42 +188,53 @@ export function likely(k, own, langs) {
 /* ---------- The question ---------- */
 const names = (langs) => { const l = String(langs).split("+").map((k) => LANGS[k]); return l.length > 2 ? "the languages you chose" : l.join(" or "); };
 const button = (label, fn, cls = ".ghost", at = {}) => el("button.btn" + cls, { type: "button", onclick: fn, ...at }, ...[label].flat());
-/**
- * The question as a box: {box, picked: a promise}. The promise gives a language code, "keep" (read on as it is) or "none" (this writing can not be read).
- * j: from judge(). langs: what it was read with. o.pages: "Page 4". o.keep: words of the button to read on. o.none: what happens when the language is not among those here.
- */
-export function question(j, langs, o = {}) {
-  let done; const picked = new Promise((r) => (done = r)), id = "lgs-" + Math.random().toString(36).slice(2, 8), one = j.lead && KIND[j.lead].split(" ").filter(Boolean), sure = one?.length === 1 ? one[0] : null, what = j.part ? `Part of ${o.pages ? o.pages[0].toLowerCase() + o.pages.slice(1) : "this page"}` : o.pages || "This", many = / and |, /.test(what);
-  const head = el("h2.lgs-h", { id, tabindex: "-1" }, j.lead ? `${what} ${many ? "do" : "does"} not look like ${names(langs)}.` : `${o.pages ? `${j.part ? "Some of the writing" : "The writing"} on ${o.pages[0].toLowerCase() + o.pages.slice(1)}` : j.part ? "Some of the writing" : "The writing"} was not read well as ${names(langs)}.`), ask = el("p.lgs-q", {}, sure ? `${many ? "They look" : "It looks"} like ${LANGS[sure]}. Read ${many ? "them" : "it"} as ${LANGS[sure]}?` : many ? "Which looks like your pages?" : "Which looks like your page?");
-  const say = el("p.lgs-say", { role: "status" }), grid = el("div.lgs-all"), rest = el("div.lgs-all", { hidden: true }), rtl = /arab|hebr/.test(j.lead), here = new Set();
-  const pic = el("canvas", { role: "img", "aria-label": "A few lines of the page" }); pic.width = j.strip.width; pic.height = j.strip.height; pic.getContext("2d").drawImage(j.strip, 0, 0);
-  const all = [], lock = (on) => { for (const b of box.querySelectorAll("button")) b.disabled = on; };
-  const choose = async (l, b) => {
-    lock(true); say.textContent = here.has(l) ? "" : `Getting ${LANGS[l]}, ${langSize(l)}.`;
+export const STRANGE = "We can not read this writing yet.";
+/** The language that is clearly ahead, when there is just one, and has not been tried. */
+const ahead = (j, tried = []) => { const l = (j.lead ? KIND[j.lead] : "").split(" ").filter(Boolean); return l.length === 1 && !tried.includes(l[0]) ? l[0] : null; };
+const lower = (s) => s[0].toLowerCase() + s.slice(1), calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+/** The frame both boxes share: a few lines of the page, a headline, then what is given. get(l, b): fetches a language and answers with it. */
+function frame(j, title) {
+  let done; const picked = new Promise((r) => (done = r)), id = "lgs-" + Math.random().toString(36).slice(2, 8), head = el("h2.lgs-h", { id, tabindex: "-1" }, title), say = el("p.lgs-say", { role: "status" }), here = new Set(), pic = el("canvas", { role: "img", "aria-label": "A few lines of the page" });
+  pic.width = j.strip.width; pic.height = j.strip.height; pic.getContext("2d").drawImage(j.strip, 0, 0); const box = el("section.lgs", { role: "group", "aria-labelledby": id }, el("div.lgs-pic" + (/arab|hebr/.test(j.lead) ? ".lgs-rtl" : ""), {}, pic), head);
+  const get = async (l, b, not = "") => {
+    const all = [...box.querySelectorAll("button:not(:disabled)")]; for (const x of all) x.disabled = true; say.textContent = (await hasLang(l)) ? "" : `Getting ${LANGS[l]}, ${langSize(l)}.`;
     try { await langFiles(l); done(l); } catch (e) {
-      if (!box.isConnected) return; lock(false); const ready = Object.keys(LANGS).filter((k) => here.has(k) && !langs.split("+").includes(k));
+      if (!box.isConnected) return; for (const x of all) x.disabled = false; const ready = Object.keys(LANGS).filter((k) => here.has(k) && !not.split("+").includes(k));
       say.textContent = (e instanceof UserError ? `${LANGS[l]} did not load. It is not on this device yet, and the connection failed.` : "That did not work. Try again.") + (ready.length ? ` On this device now: ${ready.map((k) => LANGS[k]).join(", ")}.` : ""); b.focus({ preventScroll: true });
     }
   };
-  const make = (l) => { const size = el("small", {}, ""), b = button([el("b", { dir: "auto", lang: CODE[l] }, langOwn(l)), langOwn(l) === LANGS[l] ? "" : el("span", {}, LANGS[l]), size], () => choose(l, b), l === sure ? ".lgs-b.lgs-top" : ".ghost.lgs-b"); all.push([l, size]); return b; };
-  const few = j.order.slice(0, 6), more = j.order.slice(6), foot = el("p.acts.lgs-foot"), strange = j.lead && !one.length;
-  const out = button("Mine is not here", () => { grid.hidden = rest.hidden = ask.hidden = once.hidden = true; say.textContent = o.none || "We can not read this writing yet. The scan stays a picture, and nothing is lost."; foot.replaceChildren(button("Go on", () => done("none"), ""), button("Back to the list", () => { grid.hidden = ask.hidden = false; say.textContent = ""; feet(); head.focus({ preventScroll: true }); })); foot.firstChild.focus({ preventScroll: true }); }), open = button("More languages", () => { rest.hidden = false; rest.append(...more.filter((l) => !all.some((x) => x[0] === l)).map(make)); sizes(); feet(); rest.querySelector("button")?.focus({ preventScroll: true }); }), keep = button(o.keep || (langs.includes("+") ? "The language is right, read on" : `It is ${names(langs)}, read on`), () => done("keep"));
-  const feet = () => foot.replaceChildren(...[keep, rest.hidden && open, (!rest.hidden || strange) && out].filter(Boolean));
-  const sizes = () => Promise.all(all.map(async ([l, s]) => { if (await hasLang(l)) here.add(l); s.textContent = here.has(l) ? "" : langSize(l); s.hidden = here.has(l); }));
-  grid.append(...few.map(make)); feet(); sizes().then(() => { if (few.some((l) => !here.has(l))) once.hidden = false; });
-  const once = el("p.small.lgs-once", { hidden: true }, "A language is fetched once, when you tap it."), box = el("section.lgs", { role: "group", "aria-labelledby": id }, el("div.lgs-pic" + (rtl ? ".lgs-rtl" : ""), {}, pic), head, ask, grid, rest, say, once, foot);
-  return { box, picked, focus() { box.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); head.focus({ preventScroll: true }); } };
+  return { box, picked, done, head, say, here, get, focus() { box.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); head.focus({ preventScroll: true }); } };
 }
-/** Said when the second language did not read it either. The promise gives "keep" or "none". */
-export function unread(j, langs, leave = "Leave it as a picture") {
-  let done; const picked = new Promise((r) => (done = r)), id = "lgs-" + Math.random().toString(36).slice(2, 8), pic = el("canvas", { role: "img", "aria-label": "A few lines of the page" }); pic.width = j.strip.width; pic.height = j.strip.height; pic.getContext("2d").drawImage(j.strip, 0, 0); const head = el("h2.lgs-h", { id, tabindex: "-1" }, `It was not read well as ${names(langs.replace(/^eng\+|\+eng/, ""))} either.`), box = el("section.lgs", { role: "group", "aria-labelledby": id }, el("div.lgs-pic", {}, pic), head, el("p.lgs-q", {}, "It may be handwriting, or not sharp enough."), el("p.acts.lgs-foot", {}, button(leave, () => done("none"), ""), button("Read it anyway", () => done("keep"))));
-  return { box, picked, focus() { box.scrollIntoView({ block: "start" }); head.focus({ preventScroll: true }); } };
+/**
+ * The question as a box: {box, picked: a promise}. The promise gives a language code, "keep" (read on as it is) or "none" (this writing can not be read).
+ * j: from judge(). langs: what it was read with. o.pages: "Page 4". o.done: which pages are finished. o.tried: languages that did not read it either. o.none: said when the language is not among those here.
+ */
+export function question(j, langs, o = {}) {
+  const sure = ahead(j, o.tried), what = j.part ? `Part of ${o.pages ? lower(o.pages) : "this page"}` : o.pages || "This", many = /^Pages/.test(what), who = names(langs);
+  const f = frame(j, j.lead ? `${what} ${many ? "do" : "does"} not look like ${who}.` : `${j.part ? "Some of the writing" : "The writing"}${o.pages ? ` on ${lower(o.pages)}` : ""} was not read well as ${who}.`), { box, done, head, say, here } = f;
+  const ask = el("p.lgs-q", {}, sure ? `${many ? "They look" : "It looks"} like ${LANGS[sure]}. Read ${many ? "them" : "it"} as ${LANGS[sure]}?` : many ? "Which looks like your pages?" : "Which looks like your page?", o.done && el("small.lgs-done", {}, o.done)), grid = el("div.lgs-all"), rest = el("div.lgs-all", { hidden: true }), all = [];
+  // Its own writing on the first line, its name and size on the second, so all of them are equally high.
+  const make = (l) => { const size = el("small"), no = o.tried?.includes(l), b = button([el("b", { dir: "auto", lang: CODE[l] }, langOwn(l)), size], () => f.get(l, b, langs), l === sure ? ".lgs-b.lgs-top" : ".ghost.lgs-b", { disabled: no }); all.push([l, size, no]); return b; };
+  const sizes = () => Promise.all(all.map(async ([l, s, no]) => { if (await hasLang(l)) here.add(l); s.textContent = [langOwn(l) === LANGS[l] ? "" : LANGS[l].split(",")[0], no ? "tried" : here.has(l) ? "" : langSize(l)].filter(Boolean).join(", "); }));
+  const few = j.order.slice(0, 6), more = j.order.slice(6), foot = el("p.acts.lgs-foot"), once = el("p.small.lgs-once", { hidden: true }, "A language is fetched once, when you tap it.");
+  const keep = button(langs.split("+").length > 2 ? "It is in the languages I chose, read on" : `${many ? "They are in" : "It is"} ${who}, read on`, () => done("keep"), ".ghost.lgs-one"), open = button("More languages", () => { rest.hidden = false; rest.append(...more.map(make)); sizes(); feet(); rest.querySelector("button:not(:disabled)")?.focus({ preventScroll: true }); });
+  const out = el("button.lnk", { type: "button", onclick: () => { const was = rest.hidden; grid.hidden = rest.hidden = ask.hidden = once.hidden = true; say.textContent = o.none || `${STRANGE} The scan stays a picture, and nothing is lost.`; foot.replaceChildren(button("Go on", () => done("none"), ""), button("Back to the list", () => { grid.hidden = ask.hidden = false; rest.hidden = was; say.textContent = ""; feet(); head.focus({ preventScroll: true }); })); foot.firstChild.focus({ preventScroll: true }); } }, "Mine is not here");
+  const feet = () => foot.replaceChildren(...[keep, rest.hidden && more.length > 0 && open, out].filter(Boolean));
+  grid.append(...few.map(make)); feet(); sizes().then(() => { once.hidden = grid.hidden || few.every((l) => here.has(l)); }); box.append(ask, grid, rest, say, once, foot); return f;
 }
-/** Shows a box where the work is going on, in place of the choices, and waits for the answer. A stopped job takes it away. */
+/**
+ * Said when the picked language did not read it either. tried: all that were picked so far. The promise gives "again" (back to the list), a language code, "keep" or "none".
+ * leave: {label, run}: the last button does run() and the box stays.
+ */
+export function unread(j, langs, tried, leave) {
+  const f = frame(j, `It was not read well as ${names(langs.replace(/^eng\+|\+eng/, ""))} either.`), sure = ahead(j, tried), hand = tried.length > 1 && "It may be handwriting, or not sharp enough.", b = sure && button(`Read it as ${LANGS[sure]}`, () => f.get(sure, b, langs));
+  f.box.classList.add("lgs-un"); f.box.append(el("p.lgs-q", {}, [sure && `It looked like ${LANGS[sure]}.`, hand].filter(Boolean).join(" ") || "Another language may fit."), f.say, el("p.acts.lgs-foot", {}, ...[button("Choose another language", () => f.done("again"), ""), b, button("Read it anyway", () => f.done("keep")), button(leave?.label || "Leave it as a picture", leave?.run || (() => f.done("none")))].filter(Boolean))); return f;
+}
+/** Shows a box where the work is going on, in place of the choices, and waits for the answer. A stopped job takes it away. Of the bar at the foot only Stop is left, so that it does not cover the answers. */
 async function put(q, at) {
-  const line = [...document.querySelectorAll(".st-run")].find((x) => x.offsetParent), host = at || line?.closest(".step.run") || line || document.querySelector(".plate.work .step:last-child"), was = document.activeElement, opts = host?.matches(".step.run") && host.previousElementSibling?.querySelector(".flds") ? host.previousElementSibling : null, hid = opts?.hidden;
-  host ? (at ? host.append(q.box) : host.before(q.box)) : document.body.append(q.box); if (opts) opts.hidden = true; q.focus();
-  const away = () => { q.box.remove(); if (opts) opts.hidden = hid; }; try { return await until(q.picked, away); } finally { const mine = q.box.contains(document.activeElement); away(); if (mine && was?.isConnected && !was.disabled) was.focus({ preventScroll: true }); }
+  const line = [...document.querySelectorAll(".st-run")].find((x) => x.offsetParent), run = line?.closest(".step.run"), host = at || run || line || document.querySelector(".plate.work .step:last-child"), was = document.activeElement, opts = host?.matches(".step.run") && host.previousElementSibling?.querySelector(".flds") ? host.previousElementSibling : null, hid = opts?.hidden;
+  host ? (at ? host.append(q.box) : host.before(q.box)) : document.body.append(q.box); if (opts) opts.hidden = true; run?.classList.add("lgs-wait"); q.focus();
+  const away = () => { q.box.remove(); run?.classList.remove("lgs-wait"); if (opts) opts.hidden = hid; }; try { return await until(q.picked, away); } finally { const mine = q.box.contains(document.activeElement); away(); if (mine && was?.isConnected && !was.disabled) was.focus({ preventScroll: true }); }
 }
 /** Gives worker w another language. */
 export async function change(w, langs) { langs = langOrder(langs); if (w.langs === langs) return; await until(langFiles(langs)); await until(w.reinitialize(langs)); w.langs = langs; }
@@ -231,16 +242,22 @@ export async function change(w, langs) { langs = langOrder(langs); if (w.langs =
 export const withEnglish = (l) => (l === "eng" ? l : langOrder(l + "+eng"));
 let picked = null; // the language that was tapped last
 /**
- * The whole of it for one page: asks when the language of w does not fit page c, gives w the one that is picked, and tries it on the same lines. -> "same", "new" (w has another language now) or "none" (leave this page as a picture)
+ * The whole of it for one page: asks when the language of w does not fit page c, gives w the one that is picked, and tries it on the same lines. -> "same", "new" (w has another language now) or "none" (leave this page as a picture; w.lgsWhy: "strange" when the person said that the language is not here, else "unread")
  * o: early as in judge(), j: what judge() found already, box: where the question goes (without it, beside the progress line), batch: one of several files, wait: called when an answer is awaited, and those of question().
  */
 export async function settle(c, w, o = {}) {
   if (w.lgs === "kept") return "same"; const j = o.j || (await judge(c, w, o)); if (!j) return "same";
+  // A page was left as a picture before: not asked again for each page, only once more when a page clearly shows another writing.
+  const no = (w.lgsNo ||= {}), kind = j.lead || "", old = no[kind] || (!kind && Object.values(no)[0]); if (old) { w.lgsWhy = old; return "none"; }
   // The next file of a batch: what was picked for the one before it is tried first, and only kept when it reads well.
   const from = w.langs; if (o.batch && picked && picked !== from) { await change(w, picked); if (good(await wordsIn(w, j.strip))) return "new"; await change(w, from); }
-  o.wait?.(); const l = await put(question(j, from, o), o.box); if (l === "keep") { w.lgs = "kept"; return "same"; } if (l === "none") return "none";
-  await change(w, withEnglish(l)); if (j.side || good(await wordsIn(w, j.strip))) { picked = w.langs; return "new"; }
-  const r = await put(unread(j, w.langs), o.box); if (r === "keep") { w.lgs = "kept"; return "new"; } await change(w, from); return "none";
+  const tried = [], ask = () => put(question(j, from, { ...o, tried }), o.box); o.wait?.(); let l = await ask();
+  for (;;) {
+    if (l === "again") l = await ask(); // back to the list, with what was tried marked
+    if (l === "keep") { await change(w, from); w.lgs = "kept"; return "same"; } if (l === "none") { await change(w, from); w.lgsWhy = no[kind] = "strange"; return "none"; }
+    tried.push(l); await change(w, withEnglish(l)); if (good(await wordsIn(w, j.strip)) || (j.side && good(await wordsIn(w, turned(j.strip, 180))))) { picked = w.langs; return "new"; }
+    l = await put(unread(j, w.langs, tried), o.box); if (l === "keep") { w.lgs = "kept"; return "new"; } if (l === "none") { await change(w, from); w.lgsWhy = no[kind] = "unread"; return "none"; }
+  }
 }
 /**
  * For a tool that reads page after page with its own worker: one line before a page is read. box: where the question goes, or null. page: its picture. w: the worker.

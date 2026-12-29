@@ -3,6 +3,9 @@ import { work, stop } from "./awake.js";
 import { stopper, Stopped } from "./stop.js";
 import { $, el, intake, tryKey, size, download, zipAll, plural, UserError, stem, uid, shape } from "./core.js";
 
+/** Set when this page is a tool inside a ZIP: the host object of zip-room.js. Files then come and go as objects, not through storage. */
+export const room = (() => { try { return (typeof window !== "undefined" && window.frameElement?.dataset.room && window.frameElement.room) || null; } catch { return null; } })();
+
 /* ---------- Messages and progress ---------- */
 /** act: {label, run} adds one button, and the message then stays for eight seconds. */
 export function toast(msg, act) {
@@ -64,7 +67,7 @@ const wasSaved = (outs) => { for (const x of outs) { const g = tag.get(x.blob); 
 
 /* ---------- A way out of an error ---------- */
 const HERE = () => $("#tool")?.dataset.tool || "", BASE = () => document.documentElement.dataset.base || "/", help = () => import("./fix.js").catch(() => null);
-const takesKind = (accept, f) => accept === "*" || accept.split(",").some((a) => { a = a.trim(); return a.startsWith(".") ? f.name.toLowerCase().endsWith(a) : a.endsWith("/*") ? !!f.type?.startsWith(a.slice(0, -1)) : f.type === a; });
+export const takesKind = (accept, f) => accept === "*" || accept.split(",").some((a) => { a = a.trim(); return a.startsWith(".") ? f.name.toLowerCase().endsWith(a) : a.endsWith("/*") ? !!f.type?.startsWith(a.slice(0, -1)) : f.type === a; });
 // open: what the page holds now, for messages that name no file. from: the tool that sent a file here to be mended. mended: file name -> tools that already worked on it.
 let open = null, from = null; const mended = {};
 /** The button of an answer from fix.js. x: {others() Files that go along, at: place among them, multi, takes, unsaved: text to agree to first, set(id, value)} */
@@ -217,13 +220,14 @@ const db = () => new Promise((r, j) => { const q = indexedDB.open("pdfbachat", 1
 export const tx = async (mode, fn) => { const d = await db(); try { return await new Promise((r, j) => { const t = d.transaction("hand", mode), q = fn(t.objectStore("hand")); t.oncomplete = () => r(q?.result); t.onabort = t.onerror = () => j(t.error || new Error("storage is full or blocked")); }); } finally { d.close(); } };
 /** more: {back: where the files came from and what waits there} or {mended: {by, names}} on the way back. */
 export async function handTo(href, outs, more = {}) {
+  if (room) { room.pass({ at: Date.now(), files: outs.map((o) => ({ name: o.name, blob: o.blob })), ...more }); return location.replace(href); }
   const put = (refs) => tx("readwrite", (s) => s.put({ at: Date.now(), to: new URL(href, location.href).pathname, files: outs.map((o, i) => ({ name: o.name, blob: o.blob, ref: refs[i] })), ...more }, "next"));
   for (const o of outs) if (!tag.has(o.blob)) { const x = open?.list.find((x) => x.name === o.name && tag.get(x.file)?.ref); if (x) tag.set(o.blob, tag.get(x.file)); } // the same file, passed on as bytes
   const V = outs.some((o) => tag.has(o.blob)) && (await vers(true)); await (V ? V.send(outs, put) : put([])); location.href = href;
 }
 /** Files another page passed to this one, once. Anything older than ten minutes is dropped. */
 export async function handed() {
-  try { const v = await tx("readonly", (s) => s.get("next")); if (!v || (v.to && v.to !== location.pathname)) { vers().then((V) => V?.offer()); return []; } await tx("readwrite", (s) => s.delete("next")); if (Date.now() - v.at >= 6e5) return []; if (v.back) from = v.back; for (const n of v.mended?.names || []) (mended[n] ||= []).push(v.mended.by); const refs = v.files.map((f) => f.ref).filter(Boolean); if (refs.length) { known = true; vers().then((V) => V?.arrived(refs)); } return v.files.map((f) => { const x = new File([f.blob], f.name, { type: f.blob.type }); if (f.ref) tag.set(x, { ref: f.ref }); return x; }); } catch { return []; }
+  try { const v = room ? room.take() : await tx("readonly", (s) => s.get("next")); if (room && !v) return []; if (!v || (v.to && v.to !== location.pathname)) { vers().then((V) => V?.offer()); return []; } if (!room) await tx("readwrite", (s) => s.delete("next")); if (Date.now() - v.at >= 6e5) return []; if (v.back) from = v.back; for (const n of v.mended?.names || []) (mended[n] ||= []).push(v.mended.by); const refs = v.files.map((f) => f.ref).filter(Boolean); if (refs.length) { known = true; vers().then((V) => V?.arrived(refs)); } return v.files.map((f) => { const x = new File([f.blob], f.name, { type: f.blob.type }); if (f.ref) tag.set(x, { ref: f.ref }); return x; }); } catch { return []; }
 }
 
 /* ---------- Papers the home desk remembers ---------- */
@@ -338,6 +342,7 @@ export function results(box, outs, o = {}) {
     o.left?.length && leftOut(o.left), o.note && el("p.small", {}, o.note), o.html, pdfs.length > 0 && !own && pictures(box, pdfs), el("p.acts", {}, back && back.btn, dl, toDesk(outs), view, older, share), back?.note && el("p.small", {}, back.note), (!one || !isPdf) && list, next].filter(Boolean));
   box.hidden = false; if (!own && !o.name && (box.sig || (pdfs.length && choices(box)))) { box.late = lateMark(box, dl); box.sig ? box.late() : byFields(box); }
   box.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+  if (room) document.dispatchEvent(new CustomEvent("pb-result", { detail: { box, outs, o } }));
 }
 
 /* ---------- The standard page: files, options, run, result ---------- */

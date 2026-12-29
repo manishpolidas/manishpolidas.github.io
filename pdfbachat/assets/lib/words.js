@@ -2,6 +2,7 @@
 // Every word keeps its place in the text and its corners on the picture, so a doubtful word can be shown in both.
 import { el, out, download, loadImage, canvasOf, tick, stem, plural, UserError, ocr, size, apart, wordsOf, langOptions, langStart, langFiles, langOrder, keepLang, glue, isRtl, undirected } from "./core.js";
 import { dropzone, fields, meter, busy, toast, dialog } from "./ui.js";
+import { judge, poor, question, unread } from "./script.js";
 
 const KEEP = 3200, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 export const letters = (s) => (s.match(/[\p{L}\p{N}]/gu) || []).length;
@@ -88,11 +89,11 @@ function textOf(lines) {
   });
   return { text, words };
 }
-/** Reads src (a canvas). lang: both (English and Hindi), or codes of the reader such as "hin" or "spa+eng". worker: from ocr(). say(text) names each look. Tries the plain picture, or another way up, when the first look is poor. */
+/** Reads src (a canvas). lang: both (English and Hindi), or codes of the reader such as "hin" or "spa+eng". worker: from ocr(). ask: gives odd, what judge() in script.js has against the language. say(text) names each look. Tries the plain picture, or another way up, when the first look is poor. */
 const codes = (lang) => (lang === "both" ? "eng+hin" : langOrder(lang));
-export async function readPicture(src, { worker, lang = "both", turn = 0, free = true, say = () => {} }) {
+export async function readPicture(src, { worker, lang = "both", turn = 0, free = true, ask = false, say = () => {} }) {
   const k = clamp(1800 / Math.max(src.width, src.height), 1, 3) * Math.min(1, 3000 / Math.max(src.width, src.height)), main = codes(lang); let now = worker.pbLangs;
-  const use = async (l, mode) => { if (now !== l) { await langFiles(l); await worker.reinitialize(l); worker.pbLangs = now = l; } await worker.setParameters({ tessedit_pageseg_mode: mode, user_defined_dpi: "200" }); };
+  const use = async (l, mode) => { if (now !== l) { await langFiles(l); await worker.reinitialize(l); worker.langs = worker.pbLangs = now = l; } await worker.setParameters({ tessedit_pageseg_mode: mode, user_defined_dpi: "200" }); };
   const read = async (c, l, mode = "3") => { await use(l, mode); return rawLines((await worker.recognize(c, {}, { blocks: true, text: false })).data.blocks); };
   const scored = (raw, o) => {
     const ws = raw.flatMap((l) => l.ws), n = ws.reduce((x, w) => x + letters(w.s), 0), long = ws.filter((w) => letters(w.s) > 2);
@@ -108,11 +109,14 @@ export async function readPicture(src, { worker, lang = "both", turn = 0, free =
     const two = scored(await read(c, main, "6"), { c, m, turn: tn, tilt, plain, block: true }); return two.mark > one.mark * 1.03 ? two : one;
   };
   let best = await look(turn, false, "Reading"); const more = async (...a) => { const r = await look(...a); if (r.mark > best.mark * 1.1) best = r; };
-  if (best.sure < 80 || best.n < 8) await more(turn, true, "Taking a second look");
+  // Writing of another kind is told by its letters. Then more looks in the same language would only take time.
+  let odd = ask && poor(best.raw.flatMap((l) => l.ws)) ? await judge(best.c, worker, { early: true }) : null; const quick = !!odd; if (odd) free = false;
+  if (!quick && (best.sure < 80 || best.n < 8)) await more(turn, true, "Taking a second look");
   if (free && (best.sure < 70 || best.n < 8)) for (const t of [1, 3, 2]) { await more((turn + t) % 4, false, "Trying it another way up"); if (best.turn !== turn && best.sure > 82) break; }
   const ws = best.raw.flatMap((l) => l.ws), hindi = ws.some((w) => DEV.test(w.s) && w.conf > 60);
+  if (ask && !quick && poor(ws)) { await use(main, "3"); odd = await judge(best.c, worker, { words: ws }); }
   if (hindi && (lang === "hin" || (lang === "both" && ws.some((w) => /^\d+$/.test(w.s))))) { say("Checking the numbers"); figures(best.raw, await read(best.c, lang === "hin" ? "eng" : "hin"), lang === "hin"); }
-  const t = tidy(best.raw, best.m); return { turn: best.turn, tilt: best.tilt, plain: best.plain, sure: best.sure, left: t.left, ...textOf(t.lines) };
+  const t = tidy(best.raw, best.m); return { turn: best.turn, tilt: best.tilt, plain: best.plain, sure: best.sure, odd, left: t.left, ...textOf(t.lines) };
 }
 
 /* ---------- The engine: one at a time, shared by every reading ---------- */
@@ -139,6 +143,7 @@ export function finds(text) {
 /** Hindi keeps its own ways here: with English, where each reads its own numbers, or alone. In India both are the start, elsewhere the language of the browser is. */
 const CHOICES = langOptions().flatMap(([v, l, g]) => (v === "hin+eng" ? [["both", l, g], ["hin", l.replace(" + English", ""), g]] : [[v, l, g]]));
 const START = (() => { const v = langStart(); let old; try { old = localStorage.getItem("pb-ocr-lang"); } catch { /* blocked */ } if (old === "hin") return "hin"; return v === "hin+eng" || (v === "eng" && !old && (navigator.languages || []).some((l) => /-IN$|^hi/i.test(l))) ? "both" : v; })();
+const NONE = "We could not find words here. Try a closer, brighter photo.";
 const PLAIN = /^[-–—&+/:•*=?!.,;।]+$/;
 /** Was the reader unsure of this word? Shared with doubt.js. */
 export const unsure = (w) => w.conf < 87 || (!letters(w.s) && !PLAIN.test(w.s));
@@ -149,7 +154,7 @@ async function open(f) {
   const w = im.naturalWidth || 1200, h = im.naturalHeight || 1200, k = Math.min(1, KEEP / Math.max(w, h)); await tick(); return { name: f.name, W: w, H: h, src: canvasOf(im, w * k, h * k, "#fff") };
 }
 function mount(root) {
-  let pic, turn = 0, free = true, cur = null, stash = [], sel = null, run = 0, halt = null, wait, first = false, stream;
+  let pic, turn = 0, free = true, cur = null, stash = [], sel = null, run = 0, halt = null, wait, first = false, stream, asked = null, lgs = null; // asked: the language that was picked in answer to the question about this picture, or "keep"
   const file = el("p.small", { style: { margin: "10px 0 0", overflowWrap: "anywhere" } }), m = meter(), h2 = el("h2", { tabindex: "-1" }, "2. The words"), say = el("p.small", { role: "status" }), told = el("span.vh", { role: "status" });
 
   /* 1. The picture */
@@ -164,9 +169,9 @@ function mount(root) {
   /* 2. The words */
   const cv = el("canvas"), frame = el("button.wd-frame", { type: "button", "aria-label": "Enlarge the picture", onclick: enlarge }, cv), box = el("textarea.wd-text", { spellcheck: false, dir: "auto", "aria-label": "The words, ready to edit", oninput: edited });
   const turnB = el("button.lnk", { type: "button", onclick: turnIt }, "Turn the picture"), whole = el("button.lnk", { type: "button", hidden: true, onclick: () => { sel = null; draw(); list(); turnB.focus(); } }, "Show all of it"), back = el("button.lnk", { type: "button", hidden: true, onclick: bring }), right1 = el("button.lnk", { type: "button", hidden: true, onclick: agree }, "This one is right");
-  const none = el("div.wd-none", { hidden: true }, el("p", {}, "We could not find words here. Try a closer, brighter photo."), el("p.acts", {}, button("Turn the picture", turnIt), button("Choose another", () => dz.inp.click())));
-  const right = el("div.wd-side", {}, el("p.wd-lab", {}, el("b", {}, "Text"), right1, back), box, none), check = el("div.wd-check"), quick = el("div.wd-quick");
-  const two = el("section.step", { hidden: true }, h2, el("div.wd-two", {}, el("div.wd-side", {}, el("p.wd-lab", {}, el("b", {}, "Picture"), whole, turnB), frame), right), say, check, quick);
+  const none = el("div.wd-none", { hidden: true }, el("p", {}, NONE), el("p.acts", {}, button("Turn the picture", turnIt), button("Choose another", () => dz.inp.click())));
+  const right = el("div.wd-side", {}, el("p.wd-lab", {}, el("b", {}, "Text"), right1, back), box, none), odd = el("div"), check = el("div.wd-check"), quick = el("div.wd-quick");
+  const two = el("section.step", { hidden: true }, h2, el("div.wd-two", {}, el("div.wd-side", {}, el("p.wd-lab", {}, el("b", {}, "Picture"), whole, turnB), frame), right), odd, say, check, quick);
   const main = button("Copy the words", () => copy(0, box.value.length, main), "", { disabled: true }), save = button("Save as text file", () => download(out("x.txt", box.value).blob, stem(cur?.pic.name || "picture") + "-words.txt"), ".ghost", { hidden: true }), again = button("Read again", () => go(), "", { hidden: true });
   const share = navigator.share && button("Share", () => navigator.share({ text: box.value }).catch((e) => { if (e.name !== "AbortError") toast("The words could not be shared. Copy them instead."); }), ".ghost", { hidden: true });
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your picture"), dz.box, file, cam, el("div.wd-lang", {}, f.box)), two, el("section.step.run", {}, el("p.acts.wd-run", {}, again, main, save, share), m.box, told)));
@@ -176,7 +181,7 @@ function mount(root) {
 
   async function add(x) {
     let p; try { p = await open(x); } catch (e) { dz.err.textContent = e.message; dz.err.hidden = false; busy(!!pic); return; }
-    closeCam(); pic = p; turn = 0; free = true; first = true; pick.textContent = "Choose another"; pick.classList.add("ghost"); two.hidden = false;
+    closeCam(); pic = p; turn = 0; free = true; asked = null; first = true; pick.textContent = "Choose another"; pick.classList.add("ghost"); two.hidden = false;
     // The words of the picture before must not sit under this one. Only words the person typed are kept, behind "Bring back my text".
     stash = cur && cur.text !== cur.read ? [cur] : []; cur = null; box.value = ""; file.textContent = `${p.name} · ${size(x.size)} · ${p.W.toLocaleString("en-IN")} × ${p.H.toLocaleString("en-IN")} pixels`; go();
   }
@@ -186,26 +191,36 @@ function mount(root) {
     sel = null; none.hidden = true; again.hidden = true; main.hidden = false; let label = "Reading"; m.set(0.02, "Getting the reader ready"); show();
     tell = (p) => { if (me === run) m.set(0.05 + p * 0.95, `${label}, ${Math.round(p * 20) * 5}%`); };
     try {
-      const r = await Promise.race([(async () => readPicture(pic.src, { worker: await ready(f.val.lang), lang: f.val.lang, turn, free, say: (t) => { label = t; tell(0); } }))(), stopped]);
+      const r = await Promise.race([(async () => readPicture(pic.src, { worker: await ready(f.val.lang), lang: f.val.lang, turn, free, ask: asked !== "keep", say: (t) => { label = t; tell(0); } }))(), stopped]);
       halt = null; const auto = r.turn !== turn, old = cur; turn = r.turn; m.done();
       if (old && (old.text !== old.read || (!r.text && old.text && old.pic === pic))) stash.push(old);
-      cur = { text: r.text, read: r.text, words: r.words, pic, note: [auto && "We turned the picture so the words stand upright.", r.left && "Some marks could not be read and were left out."].filter(Boolean) }; put();
-      if (first) { first = false; const a = document.activeElement; if (!a || a === document.body || dz.box.contains(a)) h2.focus({ preventScroll: true }); two.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); }
+      cur = { text: r.text, read: r.text, words: r.words, pic, odd: r.odd, note: [auto && "We turned the picture so the words stand upright.", r.left && "Some marks could not be read and were left out."].filter(Boolean) }; put();
+      if (r.odd) return (first = false, askLang()); if (first) { first = false; const a = document.activeElement; if (!a || a === document.body || dz.box.contains(a)) h2.focus({ preventScroll: true }); two.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); }
     } catch (e) { if (me !== run) return; halt = null; if (!(e instanceof UserError)) dropEngine(); m.fail(e); again.hidden = false; main.hidden = true; show(); }
   }
   /** Puts cur on the page. */
-  function put() { box.value = cur.text; box.scrollTop = 0; sel = null; show(); }
+  function put() { box.value = cur.odd ? "" : cur.text; box.scrollTop = 0; sel = null; show(); }
+  /** The picture does not look like the chosen language: ask before any words are shown. */
+  function askLang() {
+    const mine = cur, langs = codes(f.val.lang), again = asked && asked !== "keep", q = again ? unread(cur.odd, langs, "Choose another picture") : question(cur.odd, langs, { keep: cur.odd.part ? "Show what was read" : undefined, none: "We can not read this writing yet. Your picture is as it was, and nothing is lost." });
+    lgs = q; odd.replaceChildren(q.box); q.focus();
+    q.picked.then((l) => {
+      if (cur !== mine || lgs !== q) return; lgs = null; odd.replaceChildren(); if (l === "none") { if (again) dz.inp.click(); cur.odd = null; cur.text = cur.read = ""; cur.words = []; cur.away = true; put(); return h2.focus({ preventScroll: true }); }
+      if (l === "keep") { cur.odd = null; const part = mine.odd?.part; asked = "keep"; if (part || cur.text) { put(); return h2.focus({ preventScroll: true }); } return go(); }
+      asked = l; const v = CHOICES.map((x) => x[0]); f.set("lang", l === "hin" ? "both" : l === "eng" ? "eng" : v.includes(l + "+eng") ? l + "+eng" : l); h2.focus({ preventScroll: true });
+    });
+  }
   function show() {
-    const reading = !!halt, any = !!cur?.text || !!box.value, here = cur?.pic === pic;
-    box.hidden = !any && !reading && !!cur; none.hidden = !(cur && !any && !reading && here); box.placeholder = reading ? "Reading the picture. The words will be here in a moment." : "";
+    const reading = !!halt, held = !!cur?.odd && cur.pic === pic && !reading, any = !held && (!!cur?.text || !!box.value), here = cur?.pic === pic; if (!held) { lgs = null; odd.replaceChildren(); } two.querySelector(".wd-two").style.display = held ? "none" : "";
+    box.hidden = !any && !reading && !!cur; none.hidden = !(cur && !any && !reading && here && !held); none.firstChild.textContent = cur?.away ? "Nothing was read from this picture." : NONE; box.placeholder = reading ? "Reading the picture. The words will be here in a moment." : "";
     usable(); main.textContent = "Copy the words";
     back.hidden = !stash.length || reading; if (stash.length) { const s = stash.at(-1); back.textContent = s.text !== s.read ? "Bring back my text" : "Show the other text"; }
     draw(); list();
   }
   function usable() { const no = !box.value.trim(); main.disabled = no; save.hidden = no; if (share) share.hidden = no; }
-  const doubts = () => (cur && cur.pic === pic && !halt ? cur.words.filter(unsure) : []);
+  const doubts = () => (cur && cur.pic === pic && !halt && !cur.odd ? cur.words.filter(unsure) : []);
   function list() {
-    const d = doubts(), n = cur && !halt ? (cur.text.match(/[^\s]*[\p{L}\p{N}][^\s]*/gu) || []).length : 0, most = list.all ? d.length : 18;
+    const d = doubts(), n = cur && !halt && !cur.odd ? (cur.text.match(/[^\s]*[\p{L}\p{N}][^\s]*/gu) || []).length : 0, most = list.all ? d.length : 18;
     say.textContent = halt || !n ? "" : [`${plural(n, "word")}.`, "Read it through before you use it. Mistakes can hide anywhere.", ...(cur.pic === pic ? cur.note : [])].filter(Boolean).join(" ");
     check.replaceChildren(...(d.length ? [el("h3", {}, "Check these words"), el("p.small", {}, "The reader was not sure of them. Tap one to see it in the picture and in the text."), el("div.wd-words", {}, d.slice(0, most).map((w) => button(w.s, () => choose(w), ".ghost.small", { "aria-pressed": String(w === sel) })), d.length > most && button(`Show ${d.length - most} more`, () => { list.all = true; list(); check.querySelectorAll("button")[most]?.focus(); }, ".ghost.small"))] : []));
     const fs = halt ? [] : finds(box.value);

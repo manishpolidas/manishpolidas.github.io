@@ -9,6 +9,11 @@ export const LANGS = pick(2), CODE = pick(1), ISO = Object.fromEntries(ALL.map((
 const OWN = pick(3), INDIA = /^(hin|mar|ben|guj|tam|tel|kan)$/;
 /** "Español (Spanish)" */
 export const langName = (k) => (OWN[k] === LANGS[k] ? OWN[k] : `${OWN[k]} (${LANGS[k]})`);
+/** The name in its own writing. */
+export const langOwn = (k) => OWN[k];
+/** What the reading file of a language weighs, for people who pay for data. */
+const MB = { ar: 1.7, be: 1.4, chi_si: 1.7, de: 1.3, en: 3.0, fr: 0.7, gu: 1.2, hi: 1.4, in: 1.2, it: 1.7, jp: 2.0, ka: 1.9, ko: 1.6, ma: 2.0, nl: 3.0, po: 1.4, ru: 2.7, sp: 2.1, ta: 1.4, te: 1.7, tu: 2.1, uk: 2.1, vi: 1.4 };
+export const langSize = (k) => `${MB[k]} MB`;
 /** Where English is read as well, it is often taken for these letters. So these can also be chosen alone. */
 const ALONE = ["ara", "kor"];
 

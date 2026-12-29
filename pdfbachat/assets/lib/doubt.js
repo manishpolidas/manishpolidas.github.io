@@ -4,8 +4,19 @@ import { el, openJs, render, savePdf, plural, uid } from "./core.js";
 import { toast } from "./ui.js";
 import { unsure, letters } from "./words.js";
 
-const FEW = 30, MANY = 100, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), bare = (s) => s.replace(/^[("'[₹]+|[)\]"',;:!?।|]+$/g, "");
-const button = (label, fn, cls = ".ghost", at = {}) => el("button.btn" + cls, { type: "button", onclick: fn, ...at }, label);
+export const clamp = (v, a, b) => Math.min(b, Math.max(a, v)); const FEW = 30, MANY = 100, bare = (s) => s.replace(/^[("'[₹]+|[)\]"',;:!?।|]+$/g, "");
+export const button = (label, fn, cls = ".ghost", at = {}) => el("button.btn" + cls, { type: "button", onclick: fn, ...at }, label);
+
+/* ---------- Pictures of a place, shared with numcheck.js ---------- */
+/** The mark around the place that is looked at: yellow on dark blue. */
+export function ring(g, x, y, w, h, r) { for (const [c, l] of [["#0D1B5E", 6], ["#FFD23F", 3]]) { g.strokeStyle = c; g.lineWidth = l * r; g.strokeRect(x, y, w, h); } }
+/** Draws the part of page picture c around at: [x0, y0, x1, y1] in line, large, with a ring. r: dots for each pixel. */
+export function closeUp(line, c, at, r) {
+  const W = line.parentNode.clientWidth, [x0, y0, x1, y1] = at, lh = Math.max(y1 - y0, 8), k = Math.min(clamp(W / c.width, 38 / lh, 38 / lh), (W * 0.86) / (x1 - x0)), H = clamp(lh * k * 2.9, 84, 130);
+  line.width = W * r; line.height = H * r; line.style.height = H + "px"; const g = line.getContext("2d"), cx = c.width * k <= W ? c.width / 2 : clamp((x0 + x1) / 2, W / 2 / k, c.width - W / 2 / k), cy = (y0 + y1) / 2;
+  g.fillStyle = "#fff"; g.fillRect(0, 0, line.width, line.height); g.setTransform(r * k, 0, 0, r * k, (r * W) / 2 - cx * k * r, (r * H) / 2 - cy * k * r); g.imageSmoothingQuality = "high"; g.drawImage(c, 0, 0); g.resetTransform();
+  ring(g, (r * W) / 2 + (x0 - cx) * k * r - 6 * r, (r * H) / 2 + (y0 - cy) * k * r - 6 * r, (x1 - x0) * k * r + 12 * r, (y1 - y0) * k * r + 12 * r, r);
+}
 
 /* ---------- Which words to ask about ---------- */
 /** A number whose own shape says that a sign was misread: 93.825 for 93,825, 1,23,45, O5/12, %1,200, or a day that does not exist. */
@@ -132,14 +143,10 @@ function make() {
   const turn = (d) => { const ps = jobs.flatMap((x) => x.pages), p = ps[ps.indexOf(view) + d]; if (p) show(p); };
   async function picture(j, p) { j.js ||= openJs(j.file.bytes); const pg = await (await j.js).getPage(p.i + 1), c = await render(pg, { scale: Math.min(p.scale, 2.8), max: 6e6 }); pg.cleanup(); c.k = c.scale / p.scale; return c; }
   const edge = (w) => [w.x0, w.y0, w.x1, w.y1];
-  function ring(g, x, y, w, h, r) { for (const [c, l] of [["#0D1B5E", 6], ["#FFD23F", 3]]) { g.strokeStyle = c; g.lineWidth = l * r; g.strokeRect(x, y, w, h); } }
   function draw() {
     const c = show.p === view ? show.c : null, r = Math.min(3, devicePixelRatio || 1); if (!c || off) return;
     if (cur && cur.page === view && !card.hidden) {
-      const W = line.parentNode.clientWidth, [x0, y0, x1, y1] = edge(cur).map((v) => v * c.k), lh = Math.max(y1 - y0, 8), k = Math.min(clamp(W / c.width, 38 / lh, 38 / lh), (W * 0.86) / (x1 - x0)), H = clamp(lh * k * 2.9, 84, 130);
-      line.width = W * r; line.height = H * r; line.style.height = H + "px"; const g = line.getContext("2d"), cx = c.width * k <= W ? c.width / 2 : clamp((x0 + x1) / 2, W / 2 / k, c.width - W / 2 / k), cy = (y0 + y1) / 2;
-      g.fillStyle = "#fff"; g.fillRect(0, 0, line.width, line.height); g.setTransform(r * k, 0, 0, r * k, (r * W) / 2 - cx * k * r, (r * H) / 2 - cy * k * r); g.imageSmoothingQuality = "high"; g.drawImage(c, 0, 0); g.resetTransform();
-      ring(g, (r * W) / 2 + (x0 - cx) * k * r - 6 * r, (r * H) / 2 + (y0 - cy) * k * r - 6 * r, (x1 - x0) * k * r + 12 * r, (y1 - y0) * k * r + 12 * r, r);
+      closeUp(line, c, edge(cur).map((v) => v * c.k), r);
     }
     const W = page.parentNode.clientWidth; if (!side.open || !W) return; const k = W / c.width; page.width = W * r; page.height = c.height * k * r; page.style.height = c.height * k + "px"; page.setAttribute("aria-label", `Page ${view.i + 1} of the scan`);
     const g = page.getContext("2d"), q = k * c.k * r; g.imageSmoothingQuality = "high"; g.drawImage(c, 0, 0, page.width, page.height);

@@ -13,7 +13,7 @@ const CLIP = "M88 44v42a27 27 0 0 1-54 0V30a19 19 0 0 1 38 0v52a10 10 0 0 1-20 0
 function mount(root, tool) {
   const merge = tool.id === "merge-pdf", srcs = new Map();
   let list = [], sel = new Set(), last = -1, undo = [], drag = null, before = 0, order = [], more = false, up;
-  const grid = el("ol.thumbs", { "aria-label": "Pages", role: "listbox", "aria-multiselectable": "true" }), m = meter(), res = el("div.plate.out", { hidden: true }), info = el("span", { role: "status" });
+  const grid = el("ol.thumbs", { "aria-label": "Pages", role: "listbox", "aria-multiselectable": "true" }), m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), info = el("span", { role: "status" });
   const dz = dropzone({ accept: ".pdf,image/*", multi: true, label: merge ? "Choose PDFs or photos" : "Choose a PDF", onfiles: add });
   const B = (label, pic, fn, off) => el("button", { type: "button", onclick: fn, disabled: !!off }, svg(PIC[pic]), label);
   const held = () => list.filter((p) => sel.has(p.id));

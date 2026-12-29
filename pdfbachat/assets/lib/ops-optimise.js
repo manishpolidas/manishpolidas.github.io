@@ -352,18 +352,21 @@ function ghostFont(doc) {
   const cid = reg(C.obj({ Type: "Font", Subtype: "CIDFontType2", BaseFont: "GlyphLessFont", CIDSystemInfo: { Registry: P.PDFString.of("Adobe"), Ordering: P.PDFString.of("Identity"), Supplement: 0 }, FontDescriptor: desc, DW: 500, CIDToGIDMap: reg(C.flateStream(gid)) }));
   return reg(C.obj({ Type: "Font", Subtype: "Type0", BaseFont: "GlyphLessFont", Encoding: "Identity-H", DescendantFonts: [cid], ToUnicode: reg(C.flateStream(cm)) }));
 }
-/** Invisible words over a page. words: ocrWords() output in canvas pixels at the given scale. */
+/** Invisible words over a page. words: ocrWords() output in canvas pixels at the given scale. -> put(words): the same layer again with other words. */
 async function ghostText(doc, page, font, words, scale) {
-  const P = gc.P, key = page.node.newFontDictionary("Ghost", font), op = (n, ...a) => P.PDFOperator.of(n, a), nm = (x) => P.PDFNumber.of(+x.toFixed(3));
-  await onPage(page, ({ h }) => {
+  const P = gc.P, C = doc.context, key = page.node.newFontDictionary("Ghost", font), op = (n, ...a) => P.PDFOperator.of(n, a), nm = (x) => P.PDFNumber.of(+x.toFixed(3)); let H, m;
+  const draw = (words, h) => {
     const ops = [P.beginText(), op("Tr", P.PDFNumber.of(3))];
     for (const w of words) {
       const s = w.s.normalize("NFC").trim(), t = s + (w.last ? "" : " "), b = w.base && w.base.x1 !== w.base.x0 ? w.base : null, k = b ? (b.y1 - b.y0) / (b.x1 - b.x0) : 0, a = Math.atan(k), y = b ? b.y0 + (w.x0 - b.x0) * k : w.y1;
       const tall = Math.max(w.y1 - w.y0, w.line ? w.line.y1 - w.line.y0 - Math.abs(k) * (w.line.x1 - w.line.x0) : 0), sz = Math.max(2, tall / scale); let codes = ""; for (let i = 0; i < t.length; i++) codes += t.charCodeAt(i).toString(16).padStart(4, "0");
       ops.push(op("Tf", key, nm(sz)), op("Tz", nm((100 * (w.x1 - w.x0)) / scale / (s.length * 0.5 * sz))), op("Tm", ...[Math.cos(a), -Math.sin(a), Math.sin(a), Math.cos(a), w.x0 / scale, h - y / scale].map(nm)), op("Tj", P.PDFHexString.of(codes.toUpperCase())));
     }
-    page.pushOperators(...ops, P.endText());
-  });
+    return [...ops, P.endText()];
+  };
+  await onPage(page, (v) => { H = v.h; m = v.m; page.pushOperators(...draw(words, H)); });
+  const all = page.node.Contents(), ref = all.get(all.size() - 1);
+  return (words) => C.assign(ref, C.flateStream([P.pushGraphicsState(), P.concatTransformationMatrix(...m), ...draw(words, H), P.popGraphicsState()].join("\n")));
 }
 const ocrPdf = {
   each: true, action: "Make searchable",
@@ -371,22 +374,24 @@ const ocrPdf = {
     { type: "head", id: "lh", label: "Languages in the document" }, ...Object.entries(LANGS).map(([id, label]) => ({ id: "l_" + id, label, type: "check", def: id === "eng", hint: id === "eng" ? "Tick only the ones you need. Each one makes reading slower." : undefined })),
     { type: "head", id: "oh", label: "Reading" }, { id: "skip", label: "Pages that already have text", type: "select", options: [["skip", "Leave as they are"], ["all", "Read them too"]] }, { id: "dpi", label: "Care", type: "select", options: [["300", "Careful"], ["200", "Faster, for large print"]] }, { id: "txt", label: "Also save the text as a file", type: "check" },
   ],
-  async run({ file, opts: o, progress }) {
+  async run({ file, of, opts: o, progress }) {
     const langs = Object.keys(LANGS).filter((k) => o["l_" + k]); if (!langs.length) throw new UserError("Tick at least one language.");
-    await lib(); const doc = await openLib(file.bytes), js = await openJs(file.bytes), ps = doc.getPages(), n = ps.length, all = []; let font, w, now = 0, done = 0, had = 0, words = 0, conf = 0;
+    await lib(); const doc = await openLib(file.bytes), js = await openJs(file.bytes), ps = doc.getPages(), n = ps.length, all = []; let font, w, now = 0, done = 0, had = 0, words = 0, conf = 0; const seen = [];
     progress(0.01, "Getting the reader ready");
     try {
       for (let i = 0; i < n; i++) {
         now = i; const pg = await js.getPage(i + 1), txt = (await items(pg)).items.map((x) => x.s).join(" ").trim();
         if (o.skip !== "all" && txt.replace(/\s/g, "").length > 25) { had++; all.push(txt); continue; }
         w ||= await ocr(langs.join("+"), (p) => progress((now + p) / n, `Reading page ${now + 1} of ${n}`)); progress(i / n, `Reading page ${i + 1} of ${n}`);
-        const c = await render(pg, { scale: +o.dpi / 72 }), { data } = await w.recognize(c, {}, { blocks: true, text: true }), ws = ocrWords(data).filter((x) => x.s.trim() && x.x1 > x.x0 && x.y1 > x.y0 && x.conf > 10);
-        all.push((data.text || "").trim()); if (ws.length) { font ||= ghostFont(doc); await ghostText(doc, ps[i], font, ws, c.scale); words += ws.length; conf += ws.reduce((a, x) => a + x.conf, 0); } done++; c.width = 0; pg.cleanup();
+        const c = await render(pg, { scale: +o.dpi / 72 }), { data } = await w.recognize(c, {}, { blocks: true, text: true }), ws = ocrWords(data).map((x, k) => ({ ...x, k })).filter((x) => x.s.trim() && x.x1 > x.x0 && x.y1 > x.y0 && x.conf > 10);
+        all.push((data.text || "").trim()); if (ws.length) { font ||= ghostFont(doc); const put = await ghostText(doc, ps[i], font, ws, c.scale); seen.push({ i, words: ws, scale: c.scale, put, at: all.length - 1 }); words += ws.length; conf += ws.reduce((a, x) => a + x.conf, 0); } done++; c.width = 0; pg.cleanup();
       }
     } finally { await w?.terminate(); await js.loadingTask.destroy(); }
     if (!done) throw new UserError(`Every page of “${file.name}” already has text, so there is nothing to read. Choose “Read them too” to do it anyway.`);
     const outs = [out(`${stem(file.name)}-searchable.pdf`, await savePdf(doc))]; if (o.txt) outs.push(out(`${stem(file.name)}.txt`, "\uFEFF" + all.join("\n\n")));
-    return { outs, note: words ? `Read ${plural(words, "word")} on ${plural(done, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. The pages look the same as before. ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some. A sharper or straighter scan helps." : "Read through names and figures, since OCR can slip."}` : "No words were found. Check that the pages are upright and the right language is ticked." };
+    // The check of doubtful words, only where a person sees the result. The workflow has no place for it.
+    const html = of && words && (await import("./doubt.js").then((d) => d.check({ file, doc, pages: seen, texts: all, outs }), (e) => { console.warn(e); }));
+    return { outs, html, note: words ? `Read ${plural(words, "word")} on ${plural(done, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. The pages look the same as before. ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some. A sharper or straighter scan helps." : "Read through names and figures, since OCR can slip."}` : "No words were found. Check that the pages are upright and the right language is ticked." };
   },
 };
 

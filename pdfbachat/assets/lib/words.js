@@ -4,7 +4,7 @@ import { el, out, download, loadImage, canvasOf, tick, stem, plural, UserError, 
 import { dropzone, fields, meter, busy, toast, dialog } from "./ui.js";
 
 const KEEP = 3200, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
-const letters = (s) => (s.match(/[\p{L}\p{N}]/gu) || []).length;
+export const letters = (s) => (s.match(/[\p{L}\p{N}]/gu) || []).length;
 
 /* ---------- Getting the picture ready to read ---------- */
 const canvas = (w, h) => { const c = el("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
@@ -134,7 +134,9 @@ export function finds(text) {
 }
 
 /* ---------- The page ---------- */
-const PLAIN = /^[-–—&+/:•*=?!.,;।]+$/, unsure = (w) => w.conf < 87 || (!letters(w.s) && !PLAIN.test(w.s));
+const PLAIN = /^[-–—&+/:•*=?!.,;।]+$/;
+/** Was the reader unsure of this word? Shared with doubt.js. */
+export const unsure = (w) => w.conf < 87 || (!letters(w.s) && !PLAIN.test(w.s));
 const button = (label, fn, cls = ".ghost", at = {}) => el("button.btn" + cls, { type: "button", onclick: fn, ...at }, label);
 async function open(f) {
   if (/pdf$/i.test(f.type) || /\.pdf$/i.test(f.name)) throw new UserError(`“${f.name}” is a PDF. This tool reads pictures. For a scanned PDF, use OCR PDF.`);

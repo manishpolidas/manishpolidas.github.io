@@ -712,6 +712,8 @@ input.rad{appearance:none;-webkit-appearance:none;border:1px solid var(--rule);b
 .nk .dw-card label{margin-top:12px}
 @media(min-width:761px){.nk-t>summary{display:none}.nk .nk-t{border:0;padding:0}}
 @media(max-width:760px){.nk .dw-card .acts:not(.nk-one){flex-wrap:nowrap}.nk .nk-t{margin:12px 0 0}}
+.nk .dw-card .nk-go .btn{flex:1 1 40%}
+.nk .dw-card .acts.nk-one{flex-wrap:wrap}
 
 /* Letters to offices, the second view of "Write a PDF". The paper stays white in both themes. */
 .ol-start{margin-top:16px;scroll-margin-top:12px}.ol-start h3{font-size:18px;margin:0}.ol-start .small{margin:4px 0 0}

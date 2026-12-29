@@ -152,8 +152,8 @@ function make() {
 
   const head = el("h3", { id, tabindex: "-1", role: "status" }), way = el("div.nk-way"), hard = el("p.note", { hidden: true }, "The scan is hard to read. A new scan in better light may save time."), told = el("div.dw-same", { role: "status" });
   const pos = el("p.dw-pos", { role: "status" }), why = el("p.nk-why"), line = el("canvas", { role: "img" }), inp = el("input", { type: "text", id: id + "n", autocomplete: "off", autocapitalize: "none", autocorrect: "off", spellcheck: "false", inputmode: "text", enterkeyhint: "next", oninput: face, onkeydown: (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); use(); } } });
-  const yes = button("Right", use, ""), next = button("Next", () => step(1)), prev = button("Back", () => step(-1)), one = button("", () => { inp.value = cur.fix; use(); }), many = el("div.nk-many"), added = el("details.plus.nk-add"), undo = el("button.lnk", { type: "button", onclick: () => { const c = cur; set(c, c.was); c.done = false; go(c); inp.focus({ preventScroll: true }); } });
-  const card = el("div.dw-card", {}, pos, why, el("div.dw-line", {}, line), el("label", { for: inp.id }, "We read"), inp, el("p.acts", {}, yes, next, prev), el("p.acts.nk-one", {}, one), undo, many, added);
+  const yes = button("Keep it", use), next = button("Next", () => step(1)), prev = button("Back", () => step(-1)), one = button("", () => { inp.value = cur.fix; use(); }), many = el("div.nk-many"), added = el("details.plus.nk-add"), undo = el("button.lnk", { type: "button", onclick: () => { const c = cur; set(c, c.was); c.done = false; go(c); inp.focus({ preventScroll: true }); } });
+  const card = el("div.dw-card", {}, pos, why, el("div.dw-line", {}, line), el("label", { for: inp.id }, "We read"), inp, el("p.acts.nk-one", {}, one, yes), el("p.acts.nk-go", {}, prev, next), undo, many, added);
   const save = button("Save Excel", () => out?.querySelector(".nk-save")?.click(), ""), end = el("div.dw-end", { hidden: true }, el("p", {}, "You can still tap any number in the table to correct it."), el("p.acts", {}, save));
   const tabT = el("b"), pb = (s, l, fn) => button(s, fn, ".ghost.small", { "aria-label": l }), tb = pb("‹", "Table before", () => turnTab(-1)), tf = pb("›", "Next table", () => turnTab(1)), cells = el("div.nk-cells", { onkeydown: arrows }), table = el("details.plus.nk-t", { ontoggle: () => center() }, el("summary", {}, "See the table"), el("div.dw-bar", {}, tb, tabT, tf), cells);
   const pic = el("canvas", { role: "img", onclick: tap }), picT = el("b"), side = el("details.dw-page", { ontoggle: () => draw() }, el("summary", {}, "See the whole page"), el("div.dw-bar", {}, picT), el("div.dw-sheet", {}, pic));
@@ -199,7 +199,7 @@ function make() {
   function summed(c) { const l = c.on && !c.done && c.why.some((w) => /^These add up/.test(w)) ? c.sum : null; added.hidden = !l; if (l) { added.open = false; added.replaceChildren(el("summary", {}, `The ${l.length} numbers that were added`), el("div.wd-words", {}, l.map((x) => button(x.s, () => { go(x); inp.focus({ preventScroll: true }); }, ".ghost.small")))); } }
   const typed = () => inp.value.replace(/\s+/g, " ").trim();
   /** The words on the button follow what is typed. */
-  function face() { const v = typed(), same = v === cur.s; yes.textContent = v ? (same ? "Right" : "Use this") : "Leave it empty"; yes.setAttribute("aria-label", !v ? "Leave it empty" : same ? `Right, keep ${v}` : `Use this: ${v}`); const n = open().filter((c) => c !== cur).length; next.hidden = !n; prev.hidden = marked().length < 2; }
+  function face() { const v = typed(), same = v === cur.s; yes.textContent = v ? (same ? `Keep ${v}` : "Use this") : "Leave it empty"; yes.classList.toggle("ghost", same); yes.setAttribute("aria-label", !v ? "Leave it empty" : same ? `Keep ${v}` : `Use this: ${v}`); const n = open().filter((c) => c !== cur).length; next.hidden = !n; prev.hidden = marked().length < 2; }
   function set(c, v, more) { if (c.s === v) return; c.s = v; c.table.job.now++; later(); if (!more) again([c]); }
   /** Totals are added up again after every change. */
   function again(l) {
@@ -214,7 +214,7 @@ function make() {
   }
   function finish(had) { cur = null; card.hidden = true; end.hidden = false; tab ||= jobs.find((j) => j.tables.length)?.tables[0]; end.querySelector("p").hidden = !tab; tell(); grid(); if (tab?.all[0]) show(tab.all[0].page, tab.job); if (had) head.focus({ preventScroll: true }); }
   function tell() {
-    const n = open().length, m = marked().length, ch = all().filter((c) => c.s !== c.was).length; head.textContent = n ? `Look at ${plural(n, "number")}` : m ? "Every marked number was looked at" : "Nothing found"; hard.hidden = m <= MANY; extra.hidden = !m && !ch;
+    const n = open().length, m = marked().length, ch = all().filter((c) => c.s !== c.was).length; head.textContent = n ? `Look at ${plural(n, "number")}` : m ? "Every marked number was looked at" : "No odd numbers found"; hard.hidden = m <= MANY; extra.hidden = !m && !ch;
     rest.textContent = [n && `${plural(n, "marked number")} not looked at yet. ${n === 1 ? "It is" : "They are"} yellow in the file.`, ch && `${plural(ch, "changed number")} in the file.`].filter(Boolean).join(" ");
   }
 

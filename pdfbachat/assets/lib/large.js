@@ -283,8 +283,8 @@ function mount(root) {
       w && none.length > 0 && note(`${Cap(none)} ${none.length > 1 ? "go" : "goes"} in as a picture, and the words there stay small.`));
   }
   /** The button that makes only the pages with a small table larger, where that helps. */
-  function instead(l) { const on = [...new Set(l.map((s) => s.page))], p = (i) => R.pages.find((q) => q.i === i), helps = on.every((i) => { const b = p(i).box, m = min(...l.filter((s) => s.page === i).map((s) => s.z)), was = min(...R.parts.flatMap((q) => { const c = q.k === "pic" ? q : q.asPic; return c && c.page === i && c.z ? [c.z] : []; })); return grid(b.w, b.h, 4, paper.value).k * was > m * 1.1; });
-    return helps && el("p.acts", {}, button(on.length > 1 ? "Make those pages larger instead" : "Make that page larger instead", safe(() => { only = on.length < ix.length ? on : null; way = "page"; parts = 4; fresh(); ans.scrollIntoView({ block: "start" }); cards.querySelector("input:checked")?.focus({ preventScroll: true }); }), ".ghost")); }
+  function instead(l) { const on = [...new Set(l.map((s) => s.page))], p = (i) => R.pages.find((q) => q.i === i), got = [], helps = on.every((i) => { const b = p(i).box, m = min(...l.filter((s) => s.page === i).map((s) => s.z)), was = min(...R.parts.flatMap((q) => { const c = q.k === "pic" ? q : q.asPic; return c && c.page === i && c.z ? [c.z] : []; })); const n = grid(b.w, b.h, 4, paper.value).k * was; got.push(n); return n > m * 1.1; });
+    return helps && el("p.acts", {}, button(`${on.length > 1 ? "Make those pages" : "Make that page"} larger instead, about ${Math.round(min(...got))} pt`, safe(() => { only = on.length < ix.length ? on : null; way = "page"; parts = 4; fresh(); ans.scrollIntoView({ block: "start" }); cards.querySelector("input:checked")?.focus({ preventScroll: true }); }), ".ghost")); }
   function warnSmall() {
     if (way !== "words") return put(stay); const l = pts(R.script).map((p) => stays(R, p, paper.value)), now = l[z]; if (!now.length) return put(stay);
     put(stay, [...new Set(now.map((s) => s.what))].map((t) => { const m = now.filter((s) => s.what === t), pp = [...new Set(m.map((s) => s.page))], every = l.every((q) => pp.every((i) => q.some((s) => s.page === i && s.what === t))); return el("p.lgp-note", {}, `The ${m.length > 1 ? t + "s" : t} on ${onPages(pp)} ${m.length > 1 ? "stay" : "stays"} small, about ${max(1, Math.floor(min(...m.map((s) => s.z))))} pt, in ${every ? "all three sizes" : "this size"}.`); }), instead(now));
@@ -347,7 +347,7 @@ function mount(root) {
   /** This ends on paper: Print stands beside Download, and the links to other tools are left out. */
   function paperFirst(o) {
     res.querySelector(".next")?.remove(); const dl = [...res.querySelectorAll(".acts .btn")].find((b) => b.textContent === "Download"), hand = navigator.pdfViewerEnabled === false || /Android|iPhone|iPad/i.test(navigator.userAgent), no = () => toast("No print window opened. Download the file and print it from there.");
-    dl?.after(button("Print", () => {
+    dl?.classList.add("ghost"); dl?.after(button("Print", () => {
       const u = URL.createObjectURL(o.blob); if (hand) { if (!window.open(u, "_blank")) no(); return; } document.querySelector(".lgp-print")?.remove(); const fr = el("iframe.lgp-print", { src: u, title: "Large copy to print", tabindex: "-1" });
       fr.onload = () => setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch { no(); } }, 300); document.body.append(fr);
     }, ""));

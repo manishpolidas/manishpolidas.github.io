@@ -35,7 +35,7 @@ const nice = (iso) => { const [y, m, d] = iso.split("-"); return `${d} ${MON[m -
 
 /* ---------- Words of a line, with their places ---------- */
 let ruler; const FF = { sans: "Arial, sans-serif", serif: "'Times New Roman', serif", mono: "'Courier New', monospace" };
-function wordsOf(r) {
+export function wordsOf(r, join = true) {
   const ws = []; let last = null;
   for (const i of r.its) {
     if (/\S\s+\S/.test(i.s.trim())) { ruler ||= document.createElement("canvas").getContext("2d"); ruler.font = `100px ${FF[i.fam] || FF.sans}`; }
@@ -47,11 +47,12 @@ function wordsOf(r) {
       ws.push(w); last = { w, end: m.index + m[0].length === i.s.length };
     }
   }
+  if (!join) return ws;
   const o = []; for (const w of ws) { const p = o[o.length - 1]; if (p && /^\(?[-−–+]?(?:₹|rs\.?|inr|(?<=[-−–+]))$/i.test(p.s) && /^\(?[-−+]?\d/.test(w.s) && w.x - p.x2 < w.z * (/[a-z₹]/i.test(p.s) ? 1 : 0.4)) { p.s += w.s; p.x2 = w.x2; } else o.push(w); }
   return o;
 }
 /** A date that starts at word i: {n: words used, ...}. */
-function dateAt(ws, i) {
+export function dateAt(ws, i) {
   let n = 1; while (n < 4 && ws[i + n] && ws[i + n].x - ws[i + n - 1].x2 < ws[i].z * 0.95) n++;
   for (; n; n--) { const d = dateOf(ws.slice(i, i + n).map((w) => w.s).join(" ")); if (d) return { ...d, n }; }
   return null;

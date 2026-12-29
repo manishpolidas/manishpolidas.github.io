@@ -138,23 +138,33 @@ const view = { mount(root) {
   const thumbs = button("Pages", () => { side.hidden = !side.hidden; press(thumbs, !side.hidden); if (fit) layout(); drawSide(); }, ".ghost.small", { "aria-pressed": "false" });
   const nb = button("Night", () => { night = !night; press(nb, night); box.classList.toggle("night", night); }, ".ghost.small", { "aria-pressed": "false" });
   const fs = button("Full screen", async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await box.requestFullscreen(); } catch { box.classList.toggle("fill"); layout(); } });
-  const bar = el("div.tools", {}, thumbs, ib("‹", "Previous page", () => goto(cur - 1)), num, of, ib("›", "Next page", () => goto(cur + 1)), el("span.sep"), ib("−", "Zoom out", () => zoom(1 / 1.2)), pct, ib("+", "Zoom in", () => zoom(1.2)), button("Fit width", () => { fit = "width"; layout(); }), button("Fit page", () => { fit = "page"; layout(); }), ib("↻", "Turn pages", () => { rot = (rot + 90) % 360; layout(); if (!side.hidden) drawSide(true); }), el("span.sep"), nb, fs, button("Print", print));
+  const ab = button("Add up numbers", () => sum(!adding), ".ghost.small.aubtn", { "aria-pressed": "false" });
+  const bar = el("div.tools", {}, thumbs, ib("‹", "Previous page", () => goto(cur - 1)), num, of, ib("›", "Next page", () => goto(cur + 1)), el("span.sep"), ib("−", "Zoom out", () => zoom(1 / 1.2)), pct, ib("+", "Zoom in", () => zoom(1.2)), button("Fit width", () => { fit = "width"; layout(); }), button("Fit page", () => { fit = "page"; layout(); }), ib("↻", "Turn pages", () => { rot = (rot + 90) % 360; layout(); if (!side.hidden) drawSide(true); }), el("span.sep"), ab, nb, fs, button("Print", print));
   const bar2 = el("div.tools.vwfind", {}, find, button("Find", () => search()), ib("↑", "Previous match", () => step(-1)), ib("↓", "Next match", () => step(1)), fnote);
   const lg = el("select", { "aria-label": "Language of the scan", onchange: () => keepLang(lg.value) }, ocrOpts()[1].options.map(([v, l]) => el("option", { value: v, selected: v === ocrOpts()[1].def }, l))), ocrBox = el("div.tools.vwfind", { hidden: true }, el("span.small", {}, "Some pages are scans."), lg, button("Read them with OCR and search", () => { scans = true; texts = []; ocrBox.hidden = true; gen2++; search(); }));
   const box = el("div.vw", { hidden: true }, bar, bar2, ocrBox, el("div.vwbody", {}, side, scr)), m = meter();
   sh.plate.append(m.box, box);
   const rf = reading({ box, langs: lg, night: () => nb.click(), at: () => { const p = pgs[cur - 1]; return [cur, Math.max(0, (scr.scrollTop - p.el.offsetTop) / (p.el.offsetHeight || 1))]; }, go: (n, y) => { layout(); goto(n); scr.scrollTop += y * pgs[cur - 1].el.offsetHeight; } });
   bar.prepend(rf.button, rf.more);
+  /* Add up numbers: its code comes only when asked for. /view-pdf/#sum asks for it at once. */
+  let adding = false, add, coming;
+  async function sum(on) {
+    adding = on; press(ab, on); if (!on) return add?.stop(); if (!d) return;
+    try { add = await (coming ||= import("./addup.js").then((m) => m.addup({ box, scr, langs: lg, textOf, goto, layout, at: () => ({ d, pgs, rot, cur, scans }), leave: () => { sum(false); ab.focus(); } }))); } catch (e) { console.warn(e); coming = null; if (adding) sum(false); return m.fail(new UserError("Add up numbers did not load. Check your connection and press it again.")); }
+    if (adding) add.start();
+  }
+  const asked = () => { if (location.hash === "#sum" && !adding) { if (!d) sh.info.textContent = "Open the PDF, then draw a box round the numbers to add."; sum(true); } }; asked(); addEventListener("hashchange", asked);
+  const fill = (p, ...l) => { for (const n of [...p.el.children]) if (!n.matches(".aulay")) n.remove(); p.el.prepend(...l); };
   const seen = new IntersectionObserver((es) => { for (const e of es) { const p = pgs[e.target.i]; if (p) { p.near = e.isIntersecting; e.isIntersecting ? paint(p) : drop(p); } } }, { root: scr, rootMargin: "120% 0px" });
   const seenT = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting && !e.target.done) { e.target.done = true; thumb(e.target); } }, { root: side, rootMargin: "300px" });
   async function open(x) {
     const g = ++gen; m.set(0.2, "Opening…"); const old = d;
     try { const nd = await openJs(x.bytes); if (g !== gen) return; f = x; d = nd; old?.loadingTask.destroy(); } catch (e) { return m.fail(e); }
-    pgs = []; texts = []; scans = false; ocrBox.hidden = true; hits = []; hit = -1; rot = 0; cur = 1; fit = "width"; fnote.textContent = ""; find.value = ""; scr.replaceChildren(); side.replaceChildren(); seen.disconnect(); seenT.disconnect();
+    add?.reset(); pgs = []; texts = []; scans = false; ocrBox.hidden = true; hits = []; hit = -1; rot = 0; cur = 1; fit = "width"; fnote.textContent = ""; find.value = ""; scr.replaceChildren(); side.replaceChildren(); seen.disconnect(); seenT.disconnect();
     const one = await d.getPage(1); of.textContent = `of ${d.numPages}`; num.max = String(d.numPages);
     const base = one.view, vis = one.rotate % 180;
     for (let i = 0; i < d.numPages; i++) { const n = el("div.vwpg", { "aria-label": `Page ${i + 1}` }); n.i = i; pgs.push({ i, el: n, w: vis ? base[3] - base[1] : base[2] - base[0], h: vis ? base[2] - base[0] : base[3] - base[1], r: 0 }); scr.append(n); }
-    rf.open(d, x); box.hidden = false; m.done(); layout(); pgs.forEach((p) => seen.observe(p.el)); num.value = "1"; scr.scrollTop = 0;
+    rf.open(d, x); box.hidden = false; m.done(); layout(); pgs.forEach((p) => seen.observe(p.el)); num.value = "1"; scr.scrollTop = 0; if (adding) sum(true);
     for (const p of pgs) { if (g !== gen) return; if (p.pg) continue; const pg = p.pg = await d.getPage(p.i + 1).catch(() => null); if (!pg) continue; const v = pg.getViewport({ scale: 1 }); if (Math.abs(v.width - p.w) > 1 || Math.abs(v.height - p.h) > 1) { p.w = v.width; p.h = v.height; place(p); } if (p.i % 40 === 39) await new Promise((r) => setTimeout(r)); }
     if (!side.hidden) drawSide(true);
   }
@@ -167,12 +177,13 @@ const view = { mount(root) {
     pct.textContent = Math.round(k * 100) + "%"; pgs.forEach(place); gen2++;
     scr.scrollTop = p0.el.offsetTop + frac * p0.el.offsetHeight;
     for (const p of pgs) { if (p.near) paint(p); }
+    add?.draw();
   }
   let gen2 = 0, wait, scans = false;
   const zoom = (x) => { fit = null; k = Math.min(6, Math.max(0.15, k * x)); layout(); };
-  function drop(p) { p.g = -1; p.el.replaceChildren(); p.tl = null; }
+  function drop(p) { p.g = -1; fill(p); p.tl = null; }
   async function paint(p) {
-    if (p.g === gen2 && p.el.firstChild) return; const g = (p.g = gen2);
+    if (p.g === gen2 && p.el.firstChild && !p.el.firstChild.matches(".aulay")) return; const g = (p.g = gen2);
     await new Promise((r) => setTimeout(r, 60)); if (p.g !== g || !p.near) return;
     try {
       const pg = (p.pg ||= await d.getPage(p.i + 1)), R = (pg.rotate + rot) % 360, vp = pg.getViewport({ scale: k, rotation: R });
@@ -182,8 +193,8 @@ const view = { mount(root) {
       p.vp = vp; p.tl = tl; const links = el("div.vwlinks");
       for (const a of await pg.getAnnotations().catch(() => [])) if (a.subtype === "Link" && (a.url || a.dest)) { const r = viewRect(vp, a.rect), st = { left: r[0] + "px", top: r[1] + "px", width: r[2] + "px", height: r[3] + "px" }; links.append(a.url ? el("a", { href: a.url, target: "_blank", rel: "noopener noreferrer", title: a.url, "aria-label": a.url, style: st }) : el("a", { href: "#", "aria-label": "Link inside the file", style: st, onclick: async (e) => { e.preventDefault(); const ds = typeof a.dest === "string" ? await d.getDestination(a.dest) : a.dest; if (ds?.[0]) goto((await d.getPageIndex(ds[0]).catch(() => ds[0])) + 1); } })); }
       if (p.g !== g) return;
-      p.el.replaceChildren(c, el("div.vwhl"), tl, links); mark(p);
-    } catch (e) { if (p.g === g) { console.warn(e); p.el.replaceChildren(el("p.bad", {}, `Page ${p.i + 1} could not be drawn.`)); } }
+      fill(p, c, el("div.vwhl"), tl, links); mark(p);
+    } catch (e) { if (p.g === g) { console.warn(e); fill(p, el("p.bad", {}, `Page ${p.i + 1} could not be drawn.`)); } }
   }
   scr.addEventListener("scroll", () => { clearTimeout(wait); wait = setTimeout(() => { const y = scr.scrollTop + scr.clientHeight / 3; let n = 1; for (const p of pgs) { if (p.el.offsetTop <= y) n = p.i + 1; else break; } setCur(n); }, 60); });
   function setCur(n) { cur = n; if (document.activeElement !== num) num.value = String(n); for (const x of side.children) x.setAttribute("aria-current", x.i === n - 1 ? "page" : "false"); if (!side.hidden) { const t = side.children[n - 1]; if (t && (t.offsetTop < side.scrollTop || t.offsetTop + t.offsetHeight > side.scrollTop + side.clientHeight)) side.scrollTop = t.offsetTop - 40; } }

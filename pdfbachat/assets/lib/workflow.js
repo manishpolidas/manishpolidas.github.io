@@ -17,7 +17,7 @@ function mount(root, tool, all) {
   let steps = [], files = [];
   const nm = (id) => own[id]?.name || all.find((t) => t.id === id)?.name || id;
   const def = async (id) => own[id] || load(id);
-  const ol = el("ol.files"), fl = el("ol.files"), m = meter(), res = el("div.plate.out", { hidden: true }), rec = el("div.tools");
+  const ol = el("ol.files"), fl = el("ol.files"), m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), rec = el("div.tools");
   const add = el("select", { "aria-label": "Add a step" }, el("option", { value: "" }, "Add a step…"), el("optgroup", { label: "Change the PDF" }, [...Object.keys(own), ...mid].map((i) => el("option", { value: i }, nm(i)))), el("optgroup", { label: "Finish with" }, end.map((i) => el("option", { value: i }, nm(i)))));
   add.onchange = () => { const v = add.value; add.value = ""; if (v) push(v); };
   const dz = dropzone({ accept: ".pdf," + Object.keys(toPdf).map((x) => "." + x).join(","), multi: true, onfiles: (f) => { files.push(...f); draw(); } });

@@ -618,7 +618,7 @@ export async function cropPdf(file, cuts, real, progress) {
 }
 function cropMount(root) {
   let file, js, k = 0, W = 1, H = 1, cut = { l: 0, t: 0, r: 0, b: 0 }, turn = 0;
-  const m = meter(), res = el("div.plate.out", { hidden: true }), name = el("p.small"), cv = el("canvas"), box = el("div.cr-box", { tabindex: "0", role: "group", "aria-label": "Part to keep. Arrow keys move it, Shift with arrow keys changes its size." });
+  const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), name = el("p.small"), cv = el("canvas"), box = el("div.cr-box", { tabindex: "0", role: "group", "aria-label": "Part to keep. Arrow keys move it, Shift with arrow keys changes its size." });
   for (const h of ["nw", "n", "ne", "e", "se", "s", "sw", "w"]) box.append(el("i", { "data-h": h }));
   const stage = el("div.cr-stage", {}, cv, box), at = el("span.small"), inp = {};
   const mmIn = (id, label) => { inp[id] = el("input", { type: "number", min: "0", step: "0.5", value: "0", oninput: () => { cut[id] = Math.max(0, +inp[id].value || 0) * MM; paint(id); } }); return field(label, inp[id]); };
@@ -907,7 +907,7 @@ export async function findHeadings(bytes, progress) {
 const flat = (t, level = 0) => t.flatMap((b) => [{ ...b, level }, ...flat(b.kids, level + 1)]);
 export const nest = (list) => { const root = [], st = [{ level: -1, kids: root }]; for (const b of list) { const n = { ...b, kids: [] }; while (st[st.length - 1].level >= b.level) st.pop(); st[st.length - 1].kids.push(n); st.push(n); } return root; };
 function marksMount(root) {
-  let file, list = []; const m = meter(), res = el("div.plate.out", { hidden: true }), name = el("p.small"), ol = el("ol.bm"), none = el("p.small", {}, "No bookmarks yet. Add one, or make them from the headings.");
+  let file, list = []; const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), name = el("p.small"), ol = el("ol.bm"), none = el("p.small", {}, "No bookmarks yet. Add one, or make them from the headings.");
   const b = (label, t, on, dis) => el("button.ib", { type: "button", "aria-label": label, disabled: !!dis, onclick: on }, t);
   const end = (i) => { let j = i + 1; while (j < list.length && list[j].level > list[i].level) j++; return j; };
   const shift = (i, d) => { for (let j = i, e = end(i); j < e; j++) list[j].level += d; draw(i); };

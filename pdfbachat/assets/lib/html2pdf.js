@@ -217,10 +217,10 @@ async function settle(idoc, win, stats) {
   for (const i of imgs) if (!i.naturalWidth) { stats.missing = (stats.missing || 0) + 1; if (!i.alt) i.style.display = "none"; }
   await Promise.race([idoc.fonts?.ready, new Promise((r) => setTimeout(r, 3000))]);
   pseudo(idoc, win);
-  for (const e of [idoc.documentElement, ...idoc.querySelectorAll("body,body *")]) {
-    const fam = win.getComputedStyle(e).fontFamily, up = e.parentElement?.famWas; e.famWas = fam;
-    if (fam !== up && !ICON.test(fam) && e.style) e.style.setProperty("font-family", `${FAM[family(fam)][4].replace(/,[^,]*$/, "")}, ${fam}`, "important");
-  }
+  // All fonts are read before the first is changed: a change makes the browser work out the whole page again.
+  const all = [idoc.documentElement, ...idoc.querySelectorAll("body,body *")], own = []; let t0 = performance.now();
+  for (const e of all) { const fam = win.getComputedStyle(e).fontFamily, up = e.parentElement?.famWas; e.famWas = fam; if (fam !== up && !ICON.test(fam) && e.style) own.push([e, fam]); if (performance.now() - t0 > 100) { await tick(); t0 = performance.now(); } }
+  for (const [e, fam] of own) e.style.setProperty("font-family", `${FAM[family(fam)][4].replace(/,[^,]*$/, "")}, ${fam}`, "important");
   return imgs;
 }
 /** A page header or footer: laid out once, drawn on every page by finish(). */

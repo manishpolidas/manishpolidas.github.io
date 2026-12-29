@@ -169,7 +169,7 @@ async function statement(o, progress) {
 
 /* ---------- The page ---------- */
 function mount(root) {
-  let at = null, all = false, older = false, working = false; const B = keeper(draw), m = meter(), res = el("div.plate.out", { hidden: true });
+  let at = null, all = false, older = false, working = false; const B = keeper(draw), m = meter({ stop: true }), res = el("div.plate.out", { hidden: true });
   const ghost = (t, fn, at) => button(t, fn, ".ghost", at), small = (t, fn, at) => button(t, fn, ".ghost.small", at), wideScreen = matchMedia("(min-width:900px)");
   /* Left: everyone */
   const sum = el("p.du-sum", { role: "status" }), also = el("p.small.du-also"), safe = el("span"), backB = small("Back up", backup), alert = el("div.du-alert", { role: "alert", hidden: true }), warn = el("p.note.du-warn", { hidden: true });

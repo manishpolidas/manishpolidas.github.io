@@ -1,12 +1,13 @@
 // PDF to audio file: Kokoro voices run on this device. The voice model comes from Hugging Face once; the text is never sent.
+import { until } from "./stop.js";
 import { el, out, stem, size, allText, LANGS, UserError, plural } from "./core.js";
 const ID = "onnx-community/Kokoro-82M-v1.0-ONNX";
 let ready;
 /** Loads the voices in a worker once; returns say(text, voice, speed) -> samples at 24 kHz. */
 async function voice(onp) {
   if (ready) return ready;
-  const w = new Worker(new URL("./own/voice-worker.js", import.meta.url), { type: "module" }), ask = (m) => new Promise((ok, no) => { w.onmessage = ({ data: d }) => (d.total ? onp(d.loaded / d.total, `Getting the voices, ${size(d.loaded)} of ${size(d.total)}. This happens once.`) : d.error ? no(new Error(d.error)) : ok(d.audio)); w.onerror = (e) => no(new Error(e.message || "The voice stopped")); w.postMessage(m); });
-  try { await ask({ load: ID }); } catch (e) { w.terminate(); console.error(e); throw new UserError("The voice model could not be downloaded from huggingface.co. Check your connection, or use Read aloud, which uses your device's own voices."); }
+  const w = new Worker(new URL("./own/voice-worker.js", import.meta.url), { type: "module" }), ask = (m) => until(new Promise((ok, no) => { w.onmessage = ({ data: d }) => (d.total ? onp(d.loaded / d.total, `Getting the voices, ${size(d.loaded)} of ${size(d.total)}. This happens once.`) : d.error ? no(new Error(d.error)) : ok(d.audio)); w.onerror = (e) => no(new Error(e.message || "The voice stopped")); w.postMessage(m); }), () => { w.terminate(); ready = null; }); // a stop ends the voice in the middle of a sentence
+  try { await ask({ load: ID }); } catch (e) { w.terminate(); if (e?.name === "Stopped") throw e; console.error(e); throw new UserError("The voice model could not be downloaded from huggingface.co. Check your connection, or use Read aloud, which uses your device's own voices."); }
   return (ready = (text, voice, speed) => ask({ text, voice, speed }));
 }
 /** Sentences of at most ~300 letters: longer ones are cut off by the model. */

@@ -1,5 +1,6 @@
 // The parts every tool page is made of. Look: assets/site.css.
 import { work, stop } from "./awake.js";
+import { stopper, Stopped } from "./stop.js";
 import { $, el, intake, tryKey, size, download, zipAll, plural, UserError, stem, uid } from "./core.js";
 
 /* ---------- Messages and progress ---------- */
@@ -79,12 +80,14 @@ function wayBack(outs = []) {
 /** Files that were not done, each with its reason and, where there is one, its way out. */
 const leftOut = (rows) => el("div.fx-left", { role: "alert" }, el("h3", {}, `${plural(rows.length, "file")} not changed`), el("ul", {}, rows.map((r) => el("li", {}, el("span" + (r.calm ? "" : ".bad"), {}, r.text.includes(r.name) ? r.text : `“${r.name}”: ${r.text}`), r.fix && wayOut(r.fix, r.x)))));
 
-/** Progress line. set(0..1, "text"), done(), fail(err, what helps to find a way out). */
-export function meter() {
-  const bar = el("i"), txt = el("span"), box = el("div.meter", { hidden: true, role: "status", "aria-live": "polite" }, txt, el("s", {}, bar)); let n = 0;
-  const clear = () => { n++; txt.nextSibling.matches?.(".fx") && txt.nextSibling.remove(); };
-  return { box, set(p, t) { clear(); work(box); box.hidden = false; box.classList.remove("bad"); bar.style.width = Math.round(Math.min(1, Math.max(0.02, p || 0)) * 100) + "%"; if (t) txt.textContent = t; }, done() { clear(); stop(box); box.hidden = true; }, async fail(e, x) {
-    clear(); stop(box); const me = n; box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e);
+const STILL = "Stopped. Your files and choices are still here.";
+/** Progress line. set(0..1, "text"), done(), fail(err, what helps to find a way out).
+    stop: true gives long jobs a Stop button (or the words for a step that cannot be cut short). Once it is pressed, set() and done() throw Stopped, which has to reach fail(): that says so calmly and shows no error. Words of its own: fail(e, x, {say, acts}). */
+export function meter({ stop: can = false } = {}) {
+  const bar = el("i"), txt = el("span"), box = el("div.meter", { hidden: true, role: "status", "aria-live": "polite" }, txt, el("s", {}, bar)), st = can ? stopper(box, txt, can === true ? undefined : can) : null; let n = 0;
+  const clear = () => { n++; box.classList.remove("st-end"); txt.nextSibling.matches?.(".fx") && txt.nextSibling.remove(); };
+  return { box, get stopping() { return !!st?.off; }, set(p, t) { if (st?.off) throw new Stopped(); st?.start(); clear(); work(box); box.hidden = false; box.classList.remove("bad"); bar.style.width = Math.round(Math.min(1, Math.max(0.02, p || 0)) * 100) + "%"; if (t) txt.textContent = t; }, done() { if (st?.off) throw new Stopped(); st?.end(); clear(); stop(box); box.hidden = true; }, async fail(e, x, o = {}) {
+    const off = st?.end(); clear(); stop(box); if (off || e?.name === "Stopped") { box.hidden = false; box.classList.remove("bad"); box.classList.add("st-end"); txt.textContent = o.say || STILL; if (o.acts) txt.after(el("div.fx.st-more", {}, o.acts)); st?.focus(); return; } const me = n; box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e);
     const odd = /^That did not work/.test(txt.textContent), here = x === false ? null : x || pageNow(e), h = await help(); if (me !== n) return;
     const r = here && (await h?.remedy(e, here).catch(() => null)); if (me !== n) return;
     const bk = !r?.label && wayBack(); if (r) txt.textContent = r.say; else if (odd) txt.textContent = "That did not work on this file. Try it on another device or browser.";
@@ -268,12 +271,13 @@ export function results(box, outs, o = {}) {
 /* ---------- The standard page: files, options, run, result ---------- */
 /** def: {accept, multi, min, opts, action, run({files, file, opts, progress}) -> outs | {outs, note, html}, each: true to run once per file, damaged} */
 export function runner(root, def, tool) {
-  let files = [];
-  const list = el("ol.files"), m = meter(), res = el("div.plate.out", { hidden: true });
-  let last; const f = fields(def.opts || [], () => last?.show());
+  let files = [], running = false;
+  const list = el("ol.files"), m = meter({ stop: def.stop !== false }), res = el("div.plate.out", { hidden: true });
+  let last, same; // same(): the choices or files are no longer those of a stopped batch, so it cannot be carried on
+  const f = fields(def.opts || [], () => { last?.show(); same?.(); });
   // Pages with a limit of their own, such as "to 200 KB", always start from that limit.
   if ((def.opts || []).some(canKeep) && !$("#tool")?.dataset.preset) last = lastSettings(tool.id, def.opts, f);
-  const go = el("button.btn", { type: "button", disabled: true, onclick: run }, def.action || tool.name);
+  const go = el("button.btn", { type: "button", disabled: true, onclick: () => run() }, def.action || tool.name);
   const dz = dropzone({ accept: def.accept || ".pdf", multi: def.multi !== false, raw: def.raw, onfiles: (x) => { files = def.multi === false ? x : files.concat(x); draw(); } });
   if (def.damaged) dz.takeDamaged = true; dz.others = () => files.map((x) => x.file);
   const s2 = el("section.step", { hidden: !(def.opts || []).length }, el("h2", {}, "2. Options"), last?.box, f.box);
@@ -289,26 +293,40 @@ export function runner(root, def, tool) {
       li.ondrop = (e) => { const a = e.dataTransfer.getData("text/x-i"); if (a !== "") { e.preventDefault(); e.stopPropagation(); move(+a, i - a); } };
       return li;
     }));
-    go.disabled = files.length < (def.min || 1); res.hidden = true; busy(files.length);
+    go.disabled = running || files.length < (def.min || 1); res.hidden = true; same?.(); busy(files.length);
     def.onfiles?.(files, f);
   }
-  async function run() {
-    go.disabled = true; res.hidden = true; m.set(0.02, "Working…"); let about = files.length === 1 ? files[0] : null; const left = [];
+  /** on: a batch that was stopped, to be carried on: {at: next file, outs, notes, left, html}. */
+  async function run(on) {
+    if (running) return; running = true; same = null; go.disabled = true; res.hidden = true; const todo = [...files]; let about = todo.length === 1 ? todo[0] : null, i = on?.at || 0, html = on?.html; const left = on?.left || [], outs = on?.outs || [], notes = on?.notes || [];
+    const end = () => { running = false; go.disabled = files.length < (def.min || 1); };
     const ways = (x, unsaved) => ({ id: tool.id, file: x, opts: def.opts, val: f.val, mended: mended[x.name], ...along(() => (unsaved ? [] : files.filter((y) => y !== x).map((y) => y.file)), unsaved ? 0 : files.indexOf(x), { multi: def.multi !== false, accept: def.accept || ".pdf" }), unsaved, set: (id, v) => { f.set(id, v); run(); } });
     const reasons = async (unsaved) => { const h = await help(); for (const x of left) { const way = ways(x.f, unsaved), r = await h?.remedy(x.e, way).catch(() => null); Object.assign(x, { name: x.f.name, text: r?.say || errorText(x.e), fix: r?.label && !r.set && r, x: way, calm: x.e.kind === "same" }); } };
     // Files that never opened are named beside the result too, because the message about them can be far above.
     const shut = () => (dz.shut || []).map((x) => ({ name: x.name, text: `“${x.name}” is still locked.`, fix: { label: "Enter the password", run: () => dz.take([x]) } }));
+    // What the finished files of a batch have to say, and how they are shown.
+    const batch = (n) => { const same = notes.length === n - left.length && new Set(notes.map((x) => x[1])).size === 1; return { outs, html, note: todo.length > 1 && !same ? notes.map((x) => x.join(": ")).join(" ") : notes[0]?.[1] || "" }; };
+    const show = (r) => results(res, r.outs, { before: def.saves && todo.length === 1 ? todo[0].size : 0, note: r.note, html: r.html, left: def.each ? [...left, ...shut()] : left, zip: stem(todo[0].name) + "-" + tool.id });
+    const LOST = "The files made here are not kept. Download them first.";
     try {
-      let r;
-      if (def.each) { const outs = [], notes = []; for (let i = 0; i < files.length; i++) try { const x = await def.run({ files: [files[i]], file: files[i], of: files.length, opts: f.val, progress: (p, t) => m.set((i + (p || 0)) / files.length, files.length > 1 ? `${files[i].name}: ${t || ""}` : t) }); outs.push(...(x.outs || x)); if (x.note) notes.push([files[i].name, x.note]); if (x.html) r = { html: x.html }; } catch (e) { if (files.length === 1) throw e; left.push({ e, f: files[i] }); }
+      m.set(Math.max(0.02, i / todo.length), "Working…"); let r;
+      if (def.each) { for (; i < todo.length; i++) try { const x = await def.run({ files: [todo[i]], file: todo[i], of: todo.length, opts: f.val, progress: (p, t) => m.set((i + (p || 0)) / todo.length, todo.length > 1 ? `${todo[i].name}: ${t || ""}` : t) }); if (m.stopping) throw new Stopped(); outs.push(...(x.outs || x)); if (x.note) notes.push([todo[i].name, x.note]); if (x.html) html = x.html; } catch (e) { if (m.stopping || todo.length === 1) throw e; left.push({ e, f: todo[i] }); }
         // One bad file does not stop the others. When nothing at all came out, a reason they share is said once.
-        if (left.length && !outs.length) { if (new Set(left.map((x) => errorText(x.e))).size === 1) { if (left.length === 1) about = left[0].f; throw left[0].e; } await reasons(""); m.fail(new UserError("None of these files could be done. The reasons are below."), false); res.replaceChildren(leftOut([...left, ...shut()])); res.hidden = false; go.disabled = false; return; }
-        const shared = notes.length === files.length - left.length && new Set(notes.map((x) => x[1])).size === 1; r = { ...r, outs, note: files.length > 1 && !shared ? notes.map((x) => x.join(": ")).join(" ") : notes[0]?.[1] || "" }; if (left.length) await reasons("The files made here are not kept. Download them first."); }
-      else r = await def.run({ files, file: files[0], opts: f.val, progress: (p, t) => m.set(p, t) });
-      const outs = r.outs || r; if (!outs.length) throw new UserError(r.note || "There was nothing to save.");
-      last?.keep(); m.done(); results(res, outs, { before: def.saves && files.length === 1 ? files[0].size : 0, note: r.note, html: r.html, left: def.each ? [...left, ...shut()] : left, zip: stem(files[0].name) + "-" + tool.id });
-    } catch (e) { about ||= files.find((x) => String(e?.message).includes(`“${x.name}”`)); m.fail(e, about && !(e.file && e.file !== about.file) ? ways(about) : false); }
-    go.disabled = files.length < (def.min || 1);
+        if (left.length && !outs.length) { if (new Set(left.map((x) => errorText(x.e))).size === 1) { if (left.length === 1) about = left[0].f; throw left[0].e; } await reasons(""); m.fail(new UserError("None of these files could be done. The reasons are below."), false); res.replaceChildren(leftOut([...left, ...shut()])); res.hidden = false; return end(); }
+        r = batch(todo.length); if (left.length) await reasons(LOST); }
+      else r = await def.run({ files: todo, file: todo[0], opts: f.val, progress: (p, t) => m.set(p, t) });
+      m.done(); r.outs ||= r; if (!r.outs.length) throw new UserError(r.note || "There was nothing to save.");
+      last?.keep(); show(r);
+    } catch (e) {
+      const good = i - left.length;
+      // Stopped part way through a batch: whole files can be kept, the one that was being made cannot.
+      if (m.stopping && def.each && i && outs.length) {
+        const keep = el("button.btn.ghost.small", { type: "button", onclick: async () => { m.done(); if (left.length) await reasons(LOST); const r = batch(i); r.note = [`Stopped after ${i} of ${todo.length}, so ${plural(todo.length - i, "file")} ${todo.length - i === 1 ? "was" : "were"} not done.`, r.note].filter(Boolean).join(" "); show(r); } }, good === 1 ? "Keep this file" : `Keep these ${good}`);
+        const more = el("button.btn.ghost.small", { type: "button", onclick: () => run({ at: i, outs, notes, left, html }) }, `Carry on from ${i + 1}`); same = () => more.remove();
+        m.fail(e, false, { say: `Stopped after ${i} of ${todo.length}.`, acts: [keep, more] });
+      } else { about ||= todo.find((x) => String(e?.message).includes(`“${x.name}”`)); m.fail(e, about && !(e.file && e.file !== about.file) ? ways(about) : false); }
+    }
+    end();
   }
   return { take: dz.take };
 }

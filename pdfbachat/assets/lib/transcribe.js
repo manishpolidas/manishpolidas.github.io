@@ -27,7 +27,7 @@ const ts = (s, c = ",") => { const t = Math.max(0, s || 0), p = (n, l = 2) => St
 function mount(root, tool) {
   let file, rec;
   const f = fields([{ id: "model", label: "Model", type: "select", options: MODELS, wide: true }, { id: "lang", label: "Language spoken", type: "select", options: LANG }, { id: "task", label: "Write in English", hint: "Translate the speech to English", type: "check" }, { id: "times", label: "Show times", type: "check", def: true }]);
-  const m = meter(), res = el("div.plate.out", { hidden: true }), name = el("p.small"), play = el("audio", { controls: true, hidden: true, style: { width: "100%" } });
+  const m = meter({ stop: "Stopping after this part." }), res = el("div.plate.out", { hidden: true }), name = el("p.small"), play = el("audio", { controls: true, hidden: true, style: { width: "100%" } });
   const have = (x) => { file = x; name.textContent = `${x.name}, ${size(x.size)}`; play.src = URL.createObjectURL(new Blob([x.bytes], { type: x.type })); play.hidden = false; go.disabled = false; res.hidden = true; };
   const dz = dropzone({ accept: "audio/*,video/mp4,video/webm,.mp3,.wav,.m4a,.ogg,.opus,.flac,.aac", label: "Choose a recording", onfiles: ([x]) => have(x) });
   const mic = el("button.btn.ghost", { type: "button", onclick: async () => {

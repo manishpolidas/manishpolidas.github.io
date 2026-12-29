@@ -277,7 +277,7 @@ const mount = (root) => {
   const wide = matchMedia("(min-width:900px)"), node = new Map();
 
   /* ---------- 1. The statement ---------- */
-  const dz = dropzone({ label: "Choose a statement", raw: true, onfiles: (x) => openFile(x[0].file) }), m = meter(), name = el("p.stm-file", { hidden: true });
+  const dz = dropzone({ label: "Choose a statement", raw: true, onfiles: (x) => openFile(x[0].file) }), m = meter({ stop: true }), name = el("p.stm-file", { hidden: true });
   const pw = el("input", { type: "password", id: "stm-pw", autocomplete: "off", autocapitalize: "none", spellcheck: "false" }), pwSay = el("p.bad", { role: "alert", hidden: true });
   const eye = button("Show", () => { const on = pw.type === "password"; pw.type = on ? "text" : "password"; eye.setAttribute("aria-pressed", String(on)); }, ".ghost.small", { "aria-pressed": "false", "aria-label": "Show password" });
   let locked = null; const lockBox = el("form.stm-lock", { hidden: true, onsubmit: async (e) => {
@@ -296,7 +296,7 @@ const mount = (root) => {
       const d = await openJs(x.bytes); if (me !== seq) return void d.loadingTask.destroy(); doc = d; const got = [];
       for (let i = 1; i <= d.numPages; i++) { m.set((i - 1) / d.numPages, `Reading page ${i} of ${d.numPages}`); const pg = await d.getPage(i), r = await readPage(pg, { ocr: "off" }); if (me !== seq) return; got.push(keep(i, r)); pg.cleanup(); if (!(i % 5)) await tick(); }
       pgs = got; m.done(); work();
-    } catch (e) { if (me === seq) m.fail(e); }
+    } catch (e) { if (me === seq) m.fail(e, undefined, { acts: [button("Read the file again", () => read(x, ++seq))] }); }
   }
   const keep = (no, r) => { const vis = r.items.reduce((n, i) => n + i.s.trim().length, 0), pic = r.draw.pics.reduce((n, p) => n + (p.x2 - p.x) * (p.y2 - p.y), 0); return { no, items: r.items, h: r.draw.h, w: r.w, ht: r.h, scanned: r.scanned, pic: !r.scanned && (r.needs || (vis < 120 && pic > r.w * r.h * 0.55)), turn: r.page.getViewport({ scale: 1 }).rotation }; };
   function work() {
@@ -312,7 +312,7 @@ const mount = (root) => {
     try {
       for (const [i, p] of todo.entries()) { const say = (x) => me === seq && m.set((i + (x || 0)) / todo.length, `Reading the words on page ${p.no}, ${i + 1} of ${todo.length}`); say(0); const pg = await doc.getPage(p.no), r = await readPage(pg, { langs: lang.value, onProgress: say }); if (me !== seq) return; Object.assign(p, keep(p.no, r), { pic: false, tried: true, scanned: true }); }
       m.done(); work(); toast(tx.length ? `${lineN(tx.length)} found. Check the amounts against the page.` : "The words were read, but no statement lines were found in them.");
-    } catch (e) { if (me === seq) m.fail(/import|fetch|network/i.test(e?.message) ? new UserError("The text reader did not load. Check your connection and try again.") : e); } finally { readB.disabled = false; }
+    } catch (e) { const some = m.stopping && todo.some((p) => !p.pic); if (me === seq) m.fail(/import|fetch|network/i.test(e?.message) ? new UserError("The text reader did not load. Check your connection and try again.") : e); if (some && me === seq) work(); } finally { readB.disabled = false; }
   }
 
   /* ---------- 2. Find lines ---------- */

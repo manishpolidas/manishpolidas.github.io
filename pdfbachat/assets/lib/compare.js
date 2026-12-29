@@ -68,7 +68,7 @@ export function pixels(ca, cb, thr) {
 }
 const compare = { mount(root) {
   let F = [], D = [], W = null, R = null, at = 0, sel = -1, mode = "text", gen = 0, vis = [], only = false;
-  const slots = el("ul.files"), m = meter(), go = button("Compare", () => start(), "", { disabled: true });
+  const slots = el("ul.files"), m = meter({ stop: true }), go = button("Compare", () => start(), "", { disabled: true });
   const dz = dropzone({ multi: true, label: "Choose two files", onfiles: (x) => { const p = x.filter((f) => f.pdf); F = [...F, ...p].slice(-2); draw(); } });
   const f = fields([...ocrOpts(), { id: "cs", label: "Ignore capital letters", type: "check" }, { id: "punct", label: "Ignore punctuation", type: "check" }, { id: "thr", label: "Sensitivity to small colour differences", type: "range", min: 1, max: 10, def: 6, hint: "For the picture view." }]);
   const res = el("div.plate.out", { hidden: true });

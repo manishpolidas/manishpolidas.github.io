@@ -138,7 +138,7 @@ async function makePdf(list, o, progress) {
 const FILTERS = [["colour", "Clean colour"], ["grey", "Clean grey"], ["bw", "Black and white"], ["photo", "Original"]];
 const scan = { mount(root) {
   let list = [], cur = null, cam = null, last = "colour", name = "scan", tm, redo = null; // redo: the page the next photo replaces
-  const m = meter(), res = el("div.plate.out", { hidden: true }), strip = el("ol.thumbs.scstrip"), ed = el("div", { hidden: true }), go = button("Make PDF", make, "", { disabled: true });
+  const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), strip = el("ol.thumbs.scstrip"), ed = el("div", { hidden: true }), go = button("Make PDF", make, "", { disabled: true });
   const dz = dropzone({ accept: "image/*", multi: true, label: "Choose photos", onfiles: async (fs) => { if (!list.length) name = stem(fs[0].name); await job(m, null, async (p) => { for (const [i, f] of fs.entries()) { p(i / fs.length, `Looking for the page in “${f.name}”`); await tick(); const im = await loadImage(new Blob([f.bytes], { type: f.type })); add(im, im.naturalWidth, im.naturalHeight); } }); } });
   const video = el("video", { playsinline: true, muted: true, autoplay: true }), mask = svg("polygon"), over = svg("svg"); over.append(mask); over.setAttribute("preserveAspectRatio", "none"); over.setAttribute("viewBox", "0 0 1 1");
   const cams = el("select", { "aria-label": "Camera", hidden: true, onchange: () => openCam(cams.value) }), cnote = el("p.small", { role: "status" }), snap = button("Take photo", shoot, ""), ask = el("div", { role: "status" }), camBox = el("div.sccam", { hidden: true }, el("div.scview", {}, video, over), cnote, ask, el("p.acts", {}, snap, cams, button("Close camera", closeCam, ".ghost")));

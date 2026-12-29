@@ -136,7 +136,7 @@ const clean = (s) => s.normalize("NFC").replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").re
 /* ---------- The page ---------- */
 function mount(root) {
   let rows = [], opening = 0, running = false, listName = "";
-  const list = el("ol.pk-list"), chips = el("div.pk-saved", { hidden: true }), said = el("p.note", { role: "status", hidden: true }), m = meter(), sum = el("p.pk-sum", { role: "status" });
+  const list = el("ol.pk-list"), chips = el("div.pk-saved", { hidden: true }), said = el("p.note", { role: "status", hidden: true }), m = meter({ stop: true }), sum = el("p.pk-sum", { role: "status" });
   const say = (t) => { said.textContent = t; said.hidden = !t; };
   const area = el("textarea", { id: "pk-text", rows: "5", placeholder: "Marksheet, PDF, 300 KB\nPhoto, JPG, 50 KB\nResume, PDF, 2 MB" });
   const panel = el("div.pk-paste", { hidden: true, id: "pk-paste" }, el("label", { for: "pk-text" }, "One paper on each line", el("small", {}, "Name, type and largest size, in any order. Copy it from the form if you can.")), area, el("p.acts", {}, el("button.btn.small", { type: "button", onclick: () => { if (!area.value.trim()) { say("There is nothing in the box yet."); area.focus(); } else if (addText(area.value)) { area.value = ""; toggle(false); } } }, "Add these lines"), el("button.btn.ghost.small", { type: "button", onclick: () => toggle(false) }, "Close")));
@@ -233,13 +233,13 @@ function mount(root) {
     const todo = asked().filter((r) => !r.st?.ok); running = true; list.inert = true; for (const b of [addB, pasteB]) b.disabled = true; panel.hidden = true; pasteB.setAttribute("aria-expanded", "false"); chips.inert = true;
     for (const r of todo) { r.st = null; if (r.files.length) { r.warn = r.msg; r.msg = ""; } } after(); saveB.disabled = true;
     for (const [k, r] of todo.entries()) {
-      if (!r.files.length) { r.st = { bad: r.msg || "There is no file on this line. Add one, or remove the line if you do not need it." }; paint(r); continue; }
+      if (m.stopping) break; if (!r.files.length) { r.st = { bad: r.msg || "There is no file on this line. Add one, or remove the line if you do not need it." }; paint(r); continue; }
       if (Number.isNaN(figure(r.size))) { paint(r); continue; }
       r.st = { work: true }; paint(r); const at = (p, t) => m.set((k + Math.min(1, p || 0)) / todo.length, `${k + 1} of ${todo.length}, ${label(r)}${t ? ": " + t : ""}`); at(0.02);
-      try { r.st = await fit(r, at); if (r.warn) r.st.note = `Something was left out of this file. ${r.warn} ${r.st.note}`; } catch (e) { r.st = { bad: errorText(e) }; }
-      paint(r);
+      try { r.st = await fit(r, at); if (r.warn) r.st.note = `Something was left out of this file. ${r.warn} ${r.st.note}`; } catch (e) { if (!m.stopping) r.st = { bad: errorText(e) }; }
+      if (m.stopping) r.st = null; paint(r); // the file being made when it was stopped is not one of the finished ones
     }
-    running = false; list.inert = chips.inert = false; for (const b of [addB, pasteB]) b.disabled = false; m.done(); after();
+    running = false; list.inert = chips.inert = false; for (const b of [addB, pasteB]) b.disabled = false; if (m.stopping) { const n = todo.filter((r) => r.st?.ok).length; after(); return m.fail(null, false, n && { say: `Stopped after ${n} of ${todo.length}. The finished files are still here.` }); } m.done(); after();
     (zip.hidden ? go : zip).focus({ preventScroll: true });
   }
   async function saveAll() {

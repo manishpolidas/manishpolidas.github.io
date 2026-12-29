@@ -55,8 +55,8 @@ export const ocrOpts = () => [
 export const keepLang = (v) => { try { localStorage.setItem(LK, v); } catch {} };
 /** Runs read(opts, progress) for the open file, again when the OCR choice changes. A newer run stops an older one. */
 export function reader(read) {
-  let run = 0; const m = meter(); const f = fields(ocrOpts(), (v, id) => { if (id === "langs") keepLang(v.langs); if (api.file && (id === "ocr" || api.scans)) go(); });
-  async function go() { const me = ++run, x = api.file; await job(m, null, async (p) => { const r = await read(x, { ocr: f.val.ocr, langs: f.val.langs }, (a, t) => { if (me !== run) throw new DOMException("", "AbortError"); p(a, t); }); if (me === run) api.done?.(x, r); }); }
+  let run = 0; const m = meter({ stop: true }); const f = fields(ocrOpts(), (v, id) => { if (id === "langs") keepLang(v.langs); if (api.file && (id === "ocr" || api.scans)) go(); });
+  async function go() { const me = ++run, x = api.file; await job(m, null, async (p) => { const r = await read(x, { ocr: f.val.ocr, langs: f.val.langs }, (a, t) => { if (me !== run) throw Object.assign(new DOMException("", "AbortError"), { old: true }); p(a, t); }); if (me === run) api.done?.(x, r); }, { acts: [button("Read the file again", go)] }); }
   const api = { box: f.box, meter: m.box, file: null, scans: false, get langs() { return f.val.langs; }, open(x) { api.file = x; api.scans = false; return go(); } };
   return api;
 }
@@ -129,9 +129,10 @@ export async function showPage(f, n, title) {
 }
 export async function copy(text) { try { await navigator.clipboard.writeText(text); return true; } catch { const t = el("textarea", { style: { position: "fixed", opacity: 0 } }); t.value = text; document.body.append(t); t.select(); const ok = document.execCommand("copy"); t.remove(); return ok; } }
 /** Lets a mount show progress and friendly errors around an async job. */
-export async function job(m, btn, fn) {
+/** o: what m.fail() adds to a stop. A run that a newer one took over leaves the line to that one. */
+export async function job(m, btn, fn, o) {
   if (btn) btn.disabled = true; m.set(0.02, "Working…");
-  try { const r = await fn((p, t) => m.set(p, t)); m.done(); return r; } catch (e) { if (e?.name === "AbortError") m.done(); else m.fail(e); } finally { if (btn) btn.disabled = false; }
+  try { const r = await fn((p, t) => m.set(p, t)); m.done(); return r; } catch (e) { if (e?.old) return; if (e?.name === "AbortError" && !m.stopping) m.done(); else m.fail(e, undefined, o); } finally { if (btn) btn.disabled = false; }
 }
 /** Markdown from outside, made safe: known tags only, no attributes, no pictures, http links only. */
 const OK = new Set("P H1 H2 H3 H4 H5 H6 UL OL LI STRONG EM B I CODE PRE BLOCKQUOTE TABLE THEAD TBODY TR TH TD BR HR DEL A".split(" "));

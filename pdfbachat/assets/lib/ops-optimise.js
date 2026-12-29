@@ -614,18 +614,18 @@ const sanitize = {
 };
 
 /* ---------- Fingerprint ---------- */
-/** MD5, which browsers do not offer. */
-export function md5(b) {
+/** MD5, which browsers do not offer. Told how far it is every 4 MB, so the page stays alive. */
+export async function md5(b, say) {
   const K = Int32Array.from({ length: 64 }, (_, i) => Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296)), R = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21], n = b.length, full = n - (n % 64), tail = new Uint8Array(n % 64 < 56 ? 64 : 128), M = new Int32Array(16), H = Int32Array.of(0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476), tv = new DataView(tail.buffer);
   tail.set(b.subarray(full)); tail[n % 64] = 128; tv.setUint32(tail.length - 8, (n * 8) >>> 0, true); tv.setUint32(tail.length - 4, Math.floor(n / 536870912), true);
-  const eat = (v, end) => {
-    for (let o = 0; o < end; o += 64) {
+  const eat = (v, from, end) => {
+    for (let o = from; o < end; o += 64) {
       for (let i = 0; i < 16; i++) M[i] = v.getInt32(o + i * 4, true); let [A, B, C, D] = H;
       for (let i = 0; i < 64; i++) { const q = i >> 4, f = q === 0 ? (B & C) | (~B & D) : q === 1 ? (D & B) | (~D & C) : q === 2 ? B ^ C ^ D : C ^ (B | ~D), g = (q === 0 ? i : q === 1 ? 5 * i + 1 : q === 2 ? 3 * i + 5 : 7 * i) & 15, x = (f + A + K[i] + M[g]) | 0, r = R[q * 4 + (i & 3)]; A = D; D = C; C = B; B = (B + ((x << r) | (x >>> (32 - r)))) | 0; }
       H[0] += A; H[1] += B; H[2] += C; H[3] += D;
     }
   };
-  eat(new DataView(b.buffer, b.byteOffset, n), full); eat(tv, tail.length);
+  const all = new DataView(b.buffer, b.byteOffset, n), step = 4194304; for (let o = 0; o < full; o += step) { eat(all, o, Math.min(full, o + step)); if (full > step) { say?.(o / full); await tick(); } } eat(tv, 0, tail.length);
   const r = new DataView(new ArrayBuffer(16)); H.forEach((x, i) => r.setInt32(i * 4, x, true)); return hex(new Uint8Array(r.buffer));
 }
 const print = {
@@ -635,7 +635,7 @@ const print = {
     const want = o.want.toLowerCase().replace(/^\s*(sha-?\d+|md5)\s*[:=]?\s*(?=[0-9a-f]{8})/, "").replace(/[^0-9a-f]/g, ""), rows = [], text = []; let hit = null;
     if (o.want.trim() && ![32, 40, 64, 128].includes(want.length)) throw new UserError("The code to compare is not complete. It should have 32, 40, 64 or 128 characters.");
     for (const [i, f] of files.entries()) {
-      progress(i / files.length, f.name); const b = new Uint8Array(await f.file.arrayBuffer()), h = []; for (const k of ["SHA-256", "SHA-1", "SHA-512"]) h.push([k, hex(new Uint8Array(await crypto.subtle.digest(k, b)))]); h.push(["MD5", md5(b)]);
+      progress(i / files.length, f.name); const b = new Uint8Array(await f.file.arrayBuffer()), h = []; for (const k of ["SHA-256", "SHA-1", "SHA-512"]) h.push([k, hex(new Uint8Array(await crypto.subtle.digest(k, b)))]); h.push(["MD5", await md5(b, (p) => progress((i + 0.2 + p * 0.8) / files.length, f.name))]);
       text.push(`${f.name} (${b.length} bytes)`, ...h.map(([k, v]) => `${k}: ${v}`), "");
       for (const [k, v] of h) { const same = want && v === want; if (same) hit = [f.name, k]; rows.push([files.length > 1 ? `${f.name}, ${k}` : k, el("code", {}, v, same && el("b.good", {}, " matches"))]); }
     }

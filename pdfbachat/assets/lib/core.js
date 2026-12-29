@@ -1,8 +1,9 @@
 // Shared helpers. Everything runs in the tab: no file ever leaves the device.
+import { check, inJob, onStop, stopping, until } from "./stop.js";
 const V = new URL("../vendor/", import.meta.url).href;
 const once = (f) => { let p; return () => (p ||= f()); };
 export const L = {
-  lib: once(() => import("../vendor/pdf-lib.js")),
+  lib: once(async () => (L.pdf = await import("../vendor/pdf-lib.js"))),
   zip: once(async () => (await import("./own/zip.js")).default),
   marked: once(async () => (await import("./own/md.js")).marked),
   qr: once(async () => (await import("./own/qr.js")).default),
@@ -35,7 +36,8 @@ export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", 
 export const size = (n) => (n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(n < 10240 ? 1 : 0) + " KB" : (n / 1048576).toFixed(n < 104857600 ? 2 : 0) + " MB");
 export const stem = (n) => n.replace(/\.[^.]+$/, "") || "file";
 export const plural = (n, w) => `${n.toLocaleString("en-IN")} ${w}${n === 1 ? "" : "s"}`;
-export const tick = () => new Promise((r) => setTimeout(r));
+/** Lets the page breathe. In a job that is being stopped it throws. */
+export const tick = () => new Promise((r) => setTimeout(r)).then(check);
 export const uid = () => Math.random().toString(36).slice(2, 9);
 export class UserError extends Error {}
 export function download(blob, name) {
@@ -82,7 +84,19 @@ const jsTask = async (bytes, password) => {
   const m = await L.js();
   return m.getDocument({ fontExtraProperties: true, data: bytes.slice(), password, cMapUrl: V + "pdfjs/cmaps/", cMapPacked: true, standardFontDataUrl: V + "pdfjs/standard_fonts/", wasmUrl: V + "pdfjs/wasm/", iccUrl: V + "pdfjs/iccs/", isEvalSupported: false, enableXfa: false, verbosity: 0 });
 };
-export const openJs = async (bytes, password) => (await jsTask(bytes, password)).promise;
+/* pdf.js never answers a question that was still open when its file is closed, so in a job each question also ends with the job. */
+const cut = (o, ks) => { for (const k of ks) { const f = o[k]; if (f && !Object.hasOwn(o, k)) o[k] = (...a) => until(f.apply(o, a)); } return o; };
+/** Closes a file of a stopped job at once. An engine that is still busy with a page a second later is ended the hard way. */
+function shut(t) {
+  const bye = t.destroy(), end = setTimeout(() => { try { t._transport?.commonObjs.clear(); t._transport?.fontLoader.clear(); t._rendererWorker?.destroy(); t._worker?.destroy(); } catch (e) { console.warn(e); } }, 1000);
+  bye.catch(() => {}).then(() => clearTimeout(end)); t.destroy = async () => {};
+}
+/** A file opened for a job is closed when the job is stopped, which ends whatever was being read or drawn from it. */
+export async function openJs(bytes, password) {
+  const t = await jsTask(bytes, password); if (!inJob()) return t.promise;
+  onStop(() => shut(t)); const d = cut(await until(t.promise), ["getMetadata", "getOutline", "getDestination", "getPageIndex", "getPageLabels", "getAttachments", "getFieldObjects", "getPermissions"]), get = d.getPage;
+  d.getPage = async (n) => cut(await until(get.call(d, n)), ["getTextContent", "getOperatorList", "getAnnotations"]); return d;
+}
 export async function openLib(bytes, o = {}) {
   const { PDFDocument } = await L.lib();
   return PDFDocument.load(bytes, { updateMetadata: false, ...o });
@@ -106,13 +120,13 @@ async function openWith(bytes, tries) {
   const task = await jsTask(bytes), left = [...new Set(tries)]; let pw = null, no;
   const none = new Promise((_, j) => (no = j)); none.catch(() => {});
   task.onPassword = (again) => { if (left.length) again((pw = left.shift())); else no(new DOMException("locked", "PasswordException")); };
-  try { return { d: await Promise.race([task.promise, none]), pw }; } catch (e) { task.destroy().catch(() => {}); throw e; }
+  try { return { d: await until(Promise.race([task.promise, none])), pw }; } catch (e) { task.destroy().catch(() => {}); throw e; }
 }
 /** Opens f with one of the passwords and takes the lock off in memory. False when none fits. */
 async function open(f, tries) {
   let r; const { bytes } = f; await L.js();
   try { r = await openWith(bytes, tries); } catch (e) {
-    if (e?.name === "PasswordException") return false; if (e instanceof RangeError || /memory|allocation|worker/i.test(e?.message)) throw e;
+    if (e?.name === "PasswordException") return false; if (e?.name === "Stopped" || e instanceof RangeError || /memory|allocation|worker/i.test(e?.message)) throw e;
     const is = has(bytes, "%PDF-", 1024) ? "" : sniff(bytes), more = { file: f.file, damaged: f, really: is };
     if (is === "empty") throw trouble(`“${f.name}” is empty. Save or download it again, then add it.`, "gone", more);
     if (is === "html") throw trouble(`“${f.name}” is a web page, not a PDF. The download may not have worked, so get the file again.`, "gone", more);
@@ -122,7 +136,7 @@ async function open(f, tries) {
   }
   const { d, pw } = r; f.pages = d.numPages; keepKey(pw);
   try {
-    if (pw == null && (await d.getPermissions().catch(() => null)) == null) return f;
+    if (pw == null && (await until(d.getPermissions()).catch(() => null)) == null) return f;
     f.wasLocked = true; f.password = pw || "";
     try { const { PDFDocument } = await L.lib(), src = await PDFDocument.load(bytes, { password: pw || "", updateMetadata: false }); f.bytes = await savePdf(src); f.size = f.bytes.length; } catch (e) { console.warn(e); throw new UserError(`“${f.name}” uses a kind of encryption this tool cannot remove.`); }
     return f;
@@ -186,7 +200,8 @@ export async function render(jsPage, { scale = 1, width, height, max = 16e6, can
   const c = canvas || document.createElement("canvas");
   c.width = Math.max(1, Math.round(vp.width)); c.height = Math.max(1, Math.round(vp.height));
   const g = c.getContext("2d", { willReadFrequently: false });
-  await jsPage.render({ canvas: c, canvasContext: g, viewport: vp, background: bg, annotationMode: 1, ...(noText && { operationsFilter: (i, ol) => !(ol.fnArray[i] >= 44 && ol.fnArray[i] <= 47) }) }).promise;
+  const t = jsPage.render({ canvas: c, canvasContext: g, viewport: vp, background: bg, annotationMode: 1, ...(noText && { operationsFilter: (i, ol) => !(ol.fnArray[i] >= 44 && ol.fnArray[i] <= 47) }) });
+  try { await until(t.promise, () => t.cancel()); } catch (e) { if (stopping()) c.width = c.height = 0; throw e; }
   c.scale = s;
   return c;
 }
@@ -782,10 +797,11 @@ let shared = null;
 /** One text reader for the whole tab, kept while it is in use and let go after a quiet minute. */
 /** English first: the Indian language files alone misread digits, above all 1. */
 const engFirst = (langs) => (/\beng\b/.test(langs) ? ["eng", ...langs.split("+").filter((l) => l !== "eng")].join("+") : langs);
+const dropOcr = () => { const s = shared; shared = null; s?.w.then((w) => w.terminate(), () => {}); };
 async function sharedOcr(langs, onProgress) {
   langs = engFirst(langs);
   if (shared?.langs !== langs) { const old = shared; shared = { langs, w: ocr(langs, (p) => shared?.tell?.(p)) }; old?.w.then((w) => w.terminate(), () => {}); shared.w.catch(() => (shared = null)); }
-  const s = shared; s.tell = onProgress; clearTimeout(s.t); s.t = setTimeout(() => { if (shared === s && !s.busy) { shared = null; s.w.then((w) => w.terminate()); } }, 60000); return s.w;
+  onStop(dropOcr); const s = shared; s.tell = onProgress; clearTimeout(s.t); s.t = setTimeout(() => { if (shared === s && !s.busy) { shared = null; s.w.then((w) => w.terminate()); } }, 60000); return s.w;
 }
 async function ocrPage(pg, w, scale = 2.8) {
   const c = await render(pg, { scale, max: 14e6 }), k = c.scale, vp = pg.getViewport({ scale: 1 }), rule = scanRules(c), { data } = await w.recognize(c, {}, { blocks: true }); c.width = c.height = 0;
@@ -880,7 +896,8 @@ export const LANGS = { eng: "English", hin: "Hindi", mar: "Marathi", ben: "Benga
 export async function ocr(langs, onProgress) {
   langs = engFirst(langs);
   if (!window.Tesseract) await new Promise((r, j) => document.head.append(el("script", { src: V + "tesseract/tesseract.min.js", onload: r, onerror: () => j(new UserError("The text reader did not load. Check your connection.")) })));
-  const w = await window.Tesseract.createWorker(langs, 1, { workerPath: V + "tesseract/worker.min.js", corePath: V + "tesseract/core/", langPath: V + "tesseract/lang", workerBlobURL: false, cacheMethod: "none", logger: (m) => m.status === "recognizing text" && onProgress?.(m.progress) });
+  const end = (w) => w.terminate(), w = await until(window.Tesseract.createWorker(langs, 1, { workerPath: V + "tesseract/worker.min.js", corePath: V + "tesseract/core/", langPath: V + "tesseract/lang", workerBlobURL: false, cacheMethod: "none", logger: (m) => m.status === "recognizing text" && !stopping() && onProgress?.(m.progress) }), null, end), read = w.recognize;
+  w.recognize = (...a) => until(read(...a), () => end(w)); // a stopped job does not wait for the page being read
   return w;
 }
 /** Tesseract page -> words with boxes in canvas pixels. */

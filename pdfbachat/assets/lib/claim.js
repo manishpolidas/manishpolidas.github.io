@@ -235,7 +235,7 @@ async function claimXlsx(s) {
 const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches, WIDE = matchMedia("(min-width:900px)");
 async function mount(root) {
   let s = blank(), files = new Map(), keeps = false, stored = new Set(), thumbs = new Map(), working = false, saveT, zoom = 1, pageNo = 0, view = 0, made = false;
-  const m = meter(), res = el("div.plate.out", { hidden: true });
+  const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true });
   const now = () => s.bills.find((b) => b.id === s.cur) || null, amt = (b) => paise(b.amt), good = (b) => isDate(b.date) && amt(b) > 0 && !!b.type, todo = () => s.bills.filter((b) => !good(b)), num = (b) => s.bills.indexOf(b) + 1, weight = () => [...used()].reduce((a, f) => a + (files.get(f)?.blob.size || 0), 0), used = () => new Set(s.bills.flatMap((b) => b.parts.flatMap((p) => [p.f, p.was])).filter(Boolean));
 
   /* 1. Bills */
@@ -264,6 +264,7 @@ async function mount(root) {
   const cf = fields([{ id: "name", label: "Your name", type: "text" }, { id: "why", label: "Trip or reason", type: "text" }, { id: "from", label: "First day", type: "date" }, { id: "to", label: "Last day", type: "date" }, { id: "adv", label: "Advance taken, in rupees", hint: "Leave empty if there was none", type: "text" }], (v) => { Object.assign(s.claim, v); changed(true); });
   const [nameI, , fromI, , advI] = cf.box.querySelectorAll("input"); nameI.maxLength = 80; advI.inputMode = "decimal"; const advE = el("p.bad", { hidden: true, role: "alert" }), tripE = el("p.note", { hidden: true, role: "status" }), three = el("section.step", { hidden: true }, el("h2", { tabindex: "-1" }, "3. The claim"), cf.box, advE, tripE);
   const goB = el("button.btn", { type: "button", onclick: run }), runS = el("section.step.run", { hidden: true }, el("p.acts", {}, goB), m.box);
+  const still = (on) => { for (const x of plate.children) if (x !== runS) x.inert = on; }; // all but the line with the Stop button
   const plate = el("div.plate.work.cm", {}, el("section.step", {}, el("h2", {}, "1. Your bills"), dz.box, bad, cam, el("div.cm-keep", {}, kept, clearB), more1), two, three, runS); root.append(plate, res);
 
   /* Showing */
@@ -339,14 +340,14 @@ async function mount(root) {
   /* Adding */
   async function add(fs) {
     if (working || !fs.length) return; working = true; plate.classList.add("cm-busy"); res.hidden = true; say(bad, ""); runS.hidden = false; const msgs = [], first = s.bills.length, same = [];
-    try { for (const [i, f] of fs.entries()) {
+    try { for (const [i, f] of fs.entries()) { let b;
       m.set((i + 0.3) / fs.length, fs.length > 1 ? `Adding bill ${i + 1} of ${fs.length}` : "Adding the bill"); await tick();
       try {
         const start = new Uint8Array(await f.slice(0, 1024).arrayBuffer()), pdf = /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name) || new TextDecoder("latin1").decode(start).includes("%PDF-"), h = await hash(await f.arrayBuffer()), id = uid(); let parts;
         if (pdf) { const x = await intake(f, askPassword); files.set(id, { kind: "pdf", blob: new Blob([x.bytes], { type: "application/pdf" }), hash: h }); parts = Array.from({ length: x.pages }, (_, p) => ({ f: id, p, turn: 0 })); } else { files.set(id, { ...(await openPic(f)), hash: h }); parts = [{ f: id, p: 0, turn: 0 }]; }
-        const b = { id: uid(), name: f.name || "Photo", parts, date: "", amt: "", type: "", note: "", read: null }, twin = h && s.bills.find((q) => files.get(q.parts[0].was || q.parts[0].f)?.hash === h); s.bills.push(b); if (twin) same.push(num(b)); await thumb(b); if (!s.cur) s.cur = b.id; if (s.bills.length === first + 1) { fill(); show(); draw(); } else drawStrip();
-      } catch (e) { msgs.push(errorText(e)); }
-    } } finally { working = false; plate.classList.remove("cm-busy"); m.done(); }
+        b = { id: uid(), name: f.name || "Photo", parts, date: "", amt: "", type: "", note: "", read: null }; const twin = h && s.bills.find((q) => files.get(q.parts[0].was || q.parts[0].f)?.hash === h); s.bills.push(b); if (twin) same.push(num(b)); await thumb(b); if (!s.cur) s.cur = b.id; if (s.bills.length === first + 1) { fill(); show(); draw(); } else drawStrip();
+      } catch (e) { if (!m.stopping) msgs.push(errorText(e)); else if (s.bills.at(-1) === b) { s.bills.pop(); files.delete(b.parts[0].f); if (s.cur === b.id) s.cur = s.bills[0]?.id; } }
+    } } catch (e) { if (!m.stopping) throw e; } finally { working = false; plate.classList.remove("cm-busy"); const n = s.bills.length - first; if (m.stopping) { drawStrip(); m.fail(null, false, n && { say: `Stopped after ${n} of ${fs.length}. The bills added so far are here.` }); } else m.done(); }
     say(bad, msgs.join(" ")); if (!s.bills.length) { show(); return; } const n = s.bills.length - first; if (n && first) toast(`${plural(n, "bill")} added.${same.length ? " Some look the same as before." : ""}`); if (n && first && good(now())) s.cur = s.bills[first].id; pick(now() || s.bills[0]);
   }
   async function openCam() {
@@ -412,9 +413,9 @@ async function mount(root) {
   async function run() {
     if (working) return; const un = todo(); if (un.length) { const b = un.includes(now()) ? now() : un[0]; asked.add(b.id); pick(b); check(true); if (WIDE.matches) { two.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); land(); } else { top.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); head.focus({ preventScroll: true }); } return; }
     if (Number.isNaN(paise(s.claim.adv))) { show(false); advI.focus(); return say(advE, "Type the advance as a plain amount, such as 2000 or 2000.50."); }
-    working = true; goB.disabled = true; plate.inert = true; res.hidden = true; closeCam(); let e, r, x; const t = JSON.parse(JSON.stringify(s)); m.set(0.02, "Making the claim sheet"); await tick();
-    try { r = await claimPdf(t, files, (p, w) => m.set(p, w)); x = await claimXlsx(t); } catch (err) { e = err; }
-    working = false; plate.inert = false; goB.disabled = false; if (e) { m.fail(e); goB.focus(); return; } m.done(); made = true;
+    working = true; goB.disabled = true; still(true); res.hidden = true; closeCam(); let e, r, x; const t = JSON.parse(JSON.stringify(s)); m.set(0.02, "Making the claim sheet");
+    try { await tick(); r = await claimPdf(t, files, (p, w) => m.set(p, w)); x = await claimXlsx(t); m.done(); } catch (err) { e = err; }
+    working = false; still(false); goB.disabled = false; if (e) { m.fail(e); goB.focus(); return; } made = true;
     const total = t.bills.reduce((a, b) => a + paise(b.amt), 0), adv = paise(t.claim.adv) || 0, [word, left] = lastLine(total - adv, t.claim.name.trim()), who = [t.claim.name, t.claim.why].map((q) => q.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 30)).filter(Boolean).join("-"), name = `expense-claim-${who || t.bills.map((b) => b.date).sort()[0]}`, two_ = pairs();
     results(res, [out(name + ".pdf", r.bytes, { note: plural(r.pages, "page") }), out(name + ".xlsx", x, { note: `${plural(t.bills.length, "row")} and the total` })], { zip: name, note: `${plural(t.bills.length, "bill")}, total ₹${rupees(total)}.` + (adv ? ` ${word}: ₹${rupees(left)}.` : "") + (two_.length ? ` Bills ${num(two_[0].a)} and ${num(two_[0].b)} ${two_[0].copy ? "are the same file" : "have the same date and amount"}. Check that you want both.` : ""), html: el("div", {}, el("p.note", {}, "To print, choose A4 and Fit to page. Sign on the lines under the table. Whoever pays the claim decides what they accept."), keeps && el("p.small", {}, "The claim is still kept in this browser. ", el("button.lnk.cm-clr", { type: "button", onclick: clear }, "Clear this claim"), " once your files are saved.")) });
     const h = $(".verdict", res); h.tabIndex = -1; h.focus({ preventScroll: true }); res.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });

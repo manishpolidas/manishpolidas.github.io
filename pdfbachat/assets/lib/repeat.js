@@ -71,7 +71,7 @@ const num = (v) => Math.max(0, parseFloat(String(v ?? "").replace(/,/g, "")) || 
 export function repeater(k) {
   const { s, inr, dmy } = k, wide = matchMedia("(min-width:900px)");
   let open = false, rows = [], src = "", to = "", how = "same", choice = {}, cur = null, ed = null, working = false, outs = [], logo = null, asks = [];
-  const box = el("div.plate.work.rp", { hidden: true }), res = el("div.plate.out", { hidden: true }), m = meter(), tag = el("small"), body = el("div.rp-in", { hidden: true, id: "rp-in" });
+  const box = el("div.plate.work.rp", { hidden: true }), res = el("div.plate.out", { hidden: true }), m = meter({ stop: true }), tag = el("small"), body = el("div.rp-in", { hidden: true, id: "rp-in" });
   const door = el("button.rp-door", { type: "button", "aria-expanded": "false", "aria-controls": "rp-in", onclick: () => flip(!open) }, el("span", {}, el("b", {}, "Repeat last month’s invoices"), tag), el("i", { "aria-hidden": "true" }));
   const h = el("h2", { tabindex: "-1" }), top = el("div"), tell = el("div"), ul = el("ul.rp-list"), side = el("div.rp-side"), go = el("button.btn", { type: "button", onclick: make }), left = el("p.rp-left", { hidden: true, "aria-live": "polite" });
   body.append(h, top, tell, el("div.rp-two", {}, el("div", {}, el("div.rp-head", { "aria-hidden": "true" }, ["", "Customer and items", "Total", "New number", "New date"].map((t) => el("span", {}, t))), ul), side));
@@ -259,14 +259,16 @@ export function repeater(k) {
     const A = { ...k.seller() }; if (logo) A.logo = logo; const list = rows.filter(ready); if (!list.length) return;
     working = true; body.inert = true; door.disabled = true; go.disabled = true; left.hidden = true; res.hidden = true; const made = []; let fail = 0;
     for (const [i, w] of list.entries()) {
-      m.set((i + 0.3) / list.length, `Making ${i + 1} of ${list.length}: ${w.o.bname || w.no}`); await tick(); w.err = "";
+      try { m.set((i + 0.3) / list.length, `Making ${i + 1} of ${list.length}: ${w.o.bname || w.no}`); await tick(); } catch { break; } w.err = "";
       // Numbers follow the invoices really made, so a failed one leaves no gap.
       if (fail && !w.own) { const x = nextNo(w.r, w.date, s.reg, made.map((x) => x.row), list.filter((y) => y.own).map((y) => y.own), choice); if (x.no) w.no = x.no; }
       try {
         const o = { ...w.o, no: w.no, date: w.date }, use = w.items.filter((x) => x.name.trim()), r = await k.pdfOf(A, o, use);
         made.push({ w, pdf: r.pdf, row: k.rowOf(A, o, use, r, { kind: w.r.kind, no: w.r.no, date: w.r.date }) });
-      } catch (e) { fail++; w.err = errorText(e); }
+      } catch (e) { if (m.stopping) break; fail++; w.err = errorText(e); }
     }
+    // Stopped: no invoice is kept and no number is used up.
+    if (m.stopping) { working = false; body.inert = false; door.disabled = false; k.fresh(); paint(); return m.fail(null); }
     const said = made.length ? k.keep(A, made.map((x) => x.row)) : "";
     for (const { w, pdf } of made) { w.made = true; outs.push(out(`${w.no.replace(/\//g, "-")} ${w.o.bname}`.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").trim().slice(0, 80).trim() + ".pdf", pdf, { note: `${w.o.bname || w.o.kind}, ₹${inr(w.t.total)}` })); }
     working = false; body.inert = false; door.disabled = false; if (cur?.made) { cur = null; ed = null; side.replaceChildren(el("p.small.rp-end", {}, "The invoices are below.")); for (const w of rows) w.slot?.replaceChildren(); }

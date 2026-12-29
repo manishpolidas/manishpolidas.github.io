@@ -91,9 +91,9 @@ export async function checkRedaction(f, progress) {
 const verdict = (ok, a, b) => el("div.verdict" + (ok ? "" : ".pvbad"), {}, el("b", {}, a), el("span", {}, b));
 const fixes = () => el("p.acts", {}, Object.assign(tool("redact-pdf", "Redact properly"), { className: "btn" }), Object.assign(tool("sanitize-pdf", "Remove hidden data"), { className: "btn ghost" }));
 const checker = { mount(root) {
-  const m = meter(), res = el("div.plate.out", { hidden: true });
-  const sh = shell(root, { onfile: async (f) => {
-    res.hidden = true; const r = await job(m, null, (p) => checkRedaction(f, p)); if (!r) return;
+  const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true });
+  const look = async (f) => {
+    res.hidden = true; const r = await job(m, null, (p) => checkRedaction(f, p), { acts: [button("Check it again", () => look(f))] }); if (!r) return;
     const bad = r.pages.filter((p) => p.fails.length), oldBad = r.old.res.length, ok = !bad.length && !oldBad, words = r.pages.some((p) => p.text);
     put(res, verdict(ok, ok ? "Pass" : "Fail", ok ? "No text was found under boxes or hidden on the page" : [bad.length && `${plural(bad.length, "page")} with hidden or covered text`, oldBad && "an earlier version holds removed text"].filter(Boolean).join(", ")),
       !words && el("p.note", {}, "This file has no text at all, so there is nothing to copy from under a box. That is what a properly redacted, flattened file looks like."),
@@ -102,7 +102,7 @@ const checker = { mount(root) {
       el("ol.pvpages", {}, r.pages.map((p) => el("li", {}, el("div", {}, el("b", {}, `Page ${p.n}`), el("span." + (p.fails.length ? "bad" : "good"), {}, p.fails.length ? "Fail" : "Pass"), p.fails.length ? button("Show page", () => showPage(f, p.n)) : ""), p.fails.map((x) => el("div", {}, el("p", {}, x.why), x.lines.length ? el("ul", {}, x.lines.slice(0, 60).map((s) => el("li", {}, secret(s)))) : ""))))),
       !ok && fixes(), el("p.small", {}, "This checks text. It cannot tell whether a picture, or writing inside a scanned picture, sits under a box. Dark boxes are found by looking at the drawn page, so unusual designs with text on patterns may be missed."));
     res.hidden = false;
-  } });
+  }, sh = shell(root, { onfile: look });
   sh.plate.append(m.box); root.append(res);
   return sh.dz;
 } };

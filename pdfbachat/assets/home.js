@@ -32,7 +32,7 @@ const keepSay = el("p.small", { role: "status" }), keepBox = el("div.dk-keep", {
 /* Clearing deletes at once. Undo puts the papers back from this page's memory, so leaving the page leaves nothing behind. */
 function clear() { const l = papers; papers = []; draw(); $("#open").focus(); const back = V?.forget(l, true); later(() => store?.clear()); toast("The desk is clear.", { label: "Undo", run: async () => { (await (await back)?.());  for (const p of l) if (p.st === "kept") p.st = ""; papers = l.concat(papers); draw(); keep(); $("#papers input, #papers button")?.focus(); } }); }
 $("#paper .pb").after(keepBox);
-const sorter = el("div.ds-open", { hidden: true }, el("button.lnk", { type: "button", onclick: () => { sorting = true; draw(); $("#papers button").focus({ preventScroll: true }); } }, "Put in order")); $("#papers").before(sorter);
+const sorter = el("div.ds-open", { hidden: true }, el("button.lnk", { type: "button", onclick: () => { sorting = true; draw(); S.begin(); $("#papers button").focus({ preventScroll: true }); if ($(".ds-end").getBoundingClientRect().bottom > innerHeight - 70) paper.scrollIntoView({ block: "start", behavior: "instant" }); } }, "Put in order")); $("#papers").before(sorter);
 /** A new order counts at once, in every tab. */
 const inOrder = (l) => { papers = l; if (synced) K?.note(papers); later(() => {}); state(); };
 /** Off the desk. Undo puts it back in its place. */
@@ -46,7 +46,7 @@ function draw() {
   if (synced) K?.note(papers); if (n < 2 || !S) sorting = false; $("#papers").classList.toggle("ds-list", sorting); sorter.hidden = n < 2 || sorting || !S; if (S) S.top.hidden = S.end.hidden = !sorting;
   $("#papers").hidden = keepBox.hidden = !n; $("#open span").textContent = n ? "Add more" : "Open";
   for (const p of papers) { p.pic ||= el("em", {}, (p.f.name.split(".").pop() || "").slice(0, 4).toUpperCase()); if (!p.asked) { p.asked = 1; peeks = peeks.then(() => papers.includes(p) && Promise.race([peek(p), new Promise((r) => setTimeout(r, 15000))])); } }
-  if (sorting) { S.draw(); return state(); }
+  if (sorting) { $("#papers").before(sorter); S.draw(); return state(); }
   $("#papers").replaceChildren(...(n > 2 && !all && innerWidth < 760 ? [...papers].sort((a, b) => !!a.off - !!b.off) : papers).map((p) => { // the ticked ones first, when only two show
     const name = el("span", {}, p.f.name, el("small", {}, size(p.f.size))), x = el("button.ib", { type: "button", "aria-label": "Remove " + p.f.name, onclick: () => away(p) }, "×"), old = V?.has(p.f) && el("button.lnk.vr-p", { type: "button", "aria-label": "Earlier versions of " + p.f.name, onclick: () => older(p) }, "Earlier versions");
     if (n < 2) return el("li", {}, p.pic, name, old, x);
@@ -54,6 +54,7 @@ function draw() {
   }));
   // On a phone two papers show, so that the tools stay near.
   $("#papers").classList.toggle("dk-all", all); if (n > 2) $("#papers").append(el("li.dk-more", {}, el("button.lnk", { type: "button", "aria-expanded": String(all), onclick: () => { all = !all; draw(); $("#papers .dk-more button").focus({ preventScroll: true }); } }, all ? "Show less" : `and ${n - 2} more`)));
+  if (n > 2 && small.matches) $("#papers .dk-more").append(sorter); else $("#papers").before(sorter); // on a phone it needs no line of its own
   state();
 }
 /** The same file: its name, size, start and end. */
@@ -67,7 +68,7 @@ async function older(p) {
   papers.splice(got.more ? i + 1 : i, got.more ? 0 : 1, ...l); draw(); keep(); if (!got.more) later(() => store?.del(p.key)); ($$("#papers .vr-p")[0] || $("#papers input, #papers button"))?.focus();
   toast(!many ? got.say : `Went back to ${got.files.length === 2 ? got.files.map((f) => f.name).join(" and ") : `the ${got.files.length} files`}.`, { label: "Undo", run: () => { if (p.st === "kept" && !got.more) p.st = ""; const at = l.length ? papers.indexOf(l[0]) : i; papers = papers.filter((x) => !l.includes(x)); for (const [q, off] of ticks) q.off = off; if (!got.more) papers.splice(Math.max(0, at), 0, p); draw(); keep(); later(async () => { for (const x of l) await store?.del(x.key); }); } });
 }
-let all = false;
+let all = false; const small = matchMedia("(max-width:759px)"); small.addEventListener("change", () => papers.length && draw());
 /** Everything that follows from which papers are out and ticked. */
 function state() {
   const ps = on(); try { sessionStorage["pb-off"] = JSON.stringify(papers.filter((p) => p.off).map((p) => p.key)); } catch {}
@@ -198,7 +199,7 @@ const follow = (e) => { if (ghost) ghost.style.transform = `translate(${e.client
 function hint() {
   const n = papers.length;
   $("#pt").textContent = held ? "Now touch this paper" : n ? `${plural(n, "paper")} on the desk` : "Put your papers here";
-  $("#ps").textContent = held ? `${nameOf(held)} is in your hand. Choose the files for it.` : n && !on().length ? "Tick the ones to use." : n && on().length < n ? `${on().length} ticked. Now pick a tool below.` : n ? "Now pick a tool below." : "PDFs, photos, Word, Excel. They stay on this device.";
+  $("#ps").textContent = held ? `${nameOf(held)} is in your hand. Choose the files for it.` : n && !on().length ? "Tick the ones to use." : sorting ? "Put them in order. Drag by the lines, or use the arrows." : n && on().length < n ? `${on().length} ticked. Now pick a tool below.` : n ? "Now pick a tool below." : "PDFs, photos, Word, Excel. They stay on this device.";
   if (held) say.replaceChildren(`${nameOf(held)} is in your hand. Touch the paper to choose files. `, el("a", { href: held.href }, `Or just open ${nameOf(held)}`));
   else say.textContent = papers.length ? "Pick a tool to use it on your papers." : "";
 }
@@ -236,7 +237,7 @@ document.addEventListener("pointercancel", () => { if (drag?.on) drop(); drag = 
 async function opened(o, again) {
   const mine = [], add = [], twin = async (f) => { for (const p of papers) if (!mine.includes(p) && (await same(p.f, f)) && (await O.equal(p.f, f))) return p; };
   for (const [i, f] of o.files.entries()) { const q = await twin(f); if (q) mine.push(q); else if (!again) { const p = paperOf(store?.key(i) || uid(), f); add.push(p); mine.push(p); } }
-  stand(mine, again ? "" : O.wrong(o)); papers.push(...add); drop(); draw(); if (add.length) { keep(); O.visit(); }
+  stand(mine, again ? "" : O.wrong(o)); papers.push(...add); drop(); sorting = false; draw(); if (add.length) { keep(); O.visit(); }
 }
 const stand = (mine, note = "") => { if (!mine.length && !note) return; if (mine.length) for (const p of [...papers, ...mine]) p.off = !mine.includes(p); O.set({ ps: mine, note }); paper.scrollIntoView({ block: "nearest" }); };
 opener.then(() => {
@@ -290,7 +291,7 @@ addEventListener("hashchange", open); open();
 
 quiet(async () => { V = await ui.vers?.(); });
 /* The order comes before the papers. Without it the desk works as ever. */
-quiet(async () => { K = await import("./lib/stack.js"); S = K.stack({ ul: $("#papers"), papers: () => papers, set: inOrder, undo: (t, run) => toast(t, run && { label: "Undo", run }), done: () => { sorting = false; draw(); sorter.firstChild.focus(); } }); S.top.hidden = S.end.hidden = true; $("#papers").before(S.top); $("#papers").after(S.end); if (papers.length) draw(); });
+quiet(async () => { K = await import("./lib/stack.js"); S = K.stack({ ul: $("#papers"), papers: () => papers, set: inOrder, undo: (t, run) => toast(t, run && { label: "Undo", run }), done: () => { sorting = false; draw(); paper.scrollIntoView({ block: "nearest", behavior: "instant" }); sorter.firstChild.focus(); } }); S.top.hidden = S.end.hidden = true; $("#papers").before(S.top); $("#papers").after(S.end); if (papers.length) draw(); });
 /* Papers from last time, then anything a tool put on the desk. Its results are ticked, the papers from before are not. */
 quiet(() => sync(true)); quiet(async () => { const fs = await handed(); if (!fs.length) return; for (const p of papers) p.off = true; put(fs, true); });
 // Back to a page the browser had set aside: the tool in the hand goes back, the papers stay unless their hour is over.

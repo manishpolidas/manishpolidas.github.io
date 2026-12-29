@@ -1,5 +1,5 @@
 // Reading view: a PDF page as one column of text, in the size the reader likes. book() works out the order, reading() is the screen, used by the PDF reader in study.js.
-import { el, L, openLib, items, rows, blocks, readPage, upright } from "./core.js";
+import { el, items, rows, blocks, readPage, upright } from "./core.js";
 import { dialog } from "./ui.js";
 import { button, ocrOpts, keepLang } from "./kit.js";
 import { merged } from "./office-out.js";
@@ -12,49 +12,6 @@ const digit = (c) => { let n = c.codePointAt(0), k = 0; while (k < 9 && /\p{Nd}/
 function lineKey(t) {
   t = t.trim().replace(/\s+/g, " "); if (/^[ivxlc]{1,7}$/.test(t)) return { k: "@", n: [roman(t)] };
   const n = []; return { k: t.replace(/\p{Nd}+/gu, (m) => { n.push([...m].reduce((a, c) => a * 10 + digit(c), 0)); return "#"; }), n };
-}
-/* Some makers (browsers and office programs among them) draw joined letters, above all Indian ones, as shapes and note the real text beside them. The PDF engine passes over that note, so letters would go missing: read it here and put it in place. */
-const SPACE = /\s/;
-function notesIn(code) {
-  const out = []; let next = null;
-  for (const m of code.matchAll(/\/ActualText\s*(<[0-9A-Fa-f\s]*>|\((?:\\[\s\S]|[^\\)])*\))|(?<![\w\/])(BDC|BMC)(?!\w)|\((?:\\[\s\S]|[^\\()])*\)/g)) {
-    if (m[2]) { out.push(next); next = null; } else if (m[1]) {
-      let b = m[1][0] === "<" ? (m[1].replace(/[^0-9A-Fa-f]/g, "").match(/../g) || []).map((x) => parseInt(x, 16)) : [...m[1].slice(1, -1).replace(/\\([0-7]{1,3}|[\s\S])/g, (_, c) => (/[0-7]/.test(c) ? String.fromCharCode(parseInt(c, 8)) : { n: "\n", r: "\r", t: "\t", b: "\b", f: "\f" }[c] ?? c))].map((c) => c.charCodeAt(0) & 255);
-      if (b[0] === 0xfe && b[1] === 0xff) { let s = ""; for (let i = 2; i + 1 < b.length; i += 2) s += String.fromCharCode(b[i] * 256 + b[i + 1]); next = s; } else next = String.fromCharCode(...b);
-    }
-  }
-  return out;
-}
-/** The page with those notes written into its text. code() gives the drawing orders of the page. */
-async function spelled(pg, code) {
-  const { OPS: O } = await L.js(), ol = await pg.getOperatorList(), marks = [], lone = [], real = new Set(); let n = 0, form = 0, open = [], all = "";
-  for (let i = 0; i < ol.fnArray.length; i++) {
-    const f = ol.fnArray[i], a = ol.argsArray[i];
-    if (f === O.paintFormXObjectBegin || f === O.beginAnnotation) form++; else if (f === O.paintFormXObjectEnd || f === O.endAnnotation) form--;
-    else if (f === O.beginMarkedContent || f === O.beginMarkedContentProps) { const m = { a: all.length, gap: false }; if (!form) marks[n++] = m; m.own = !form && f === O.beginMarkedContentProps && a[0] === "Span" && a[1] == null; open.push(m); }
-    else if (f === O.endMarkedContent) { const m = open.pop(); if (m) m.b = all.length; }
-    else if (f === O.showText || f === O.showSpacedText || f === O.nextLineShowText || f === O.nextLineSetSpacingShowText) for (const g of a[a.length - 1] || []) if (g?.unicode != null) { if (/^[ \u00A0\u2000-\u200A\u3000]$/.test(g.unicode)) real.add(all.length); const t = g.unicode.replace(/\s/g, ""); if (/^\p{Cf}$/u.test(t)) { if (g.width > 0 || t !== "\u00AD") lone.push({ a: all.length, b: all.length, t: t === "\u00AD" ? "-" : t }); continue; } all += t; if (!t && open.length) open[open.length - 1].gap = true; }
-  }
-  // The engine also drops hyphens that the file calls "soft" though they are drawn, and the signs that join or part Indian letters.
-  const own = marks.some((m) => m.own); if (!own && !lone.length) return pg;
-  let said = own ? await code().then(notesIn, () => []) : []; if (said.length !== marks.length) said = [];
-  const t = await pg.getTextContent({ disableNormalization: true }), bare = t.items.map((x) => (x.str || "").replace(/\s/g, "")); if (bare.join("") !== all) return pg;
-  const cuts = marks.map((m, i) => ({ ...m, t: said[i] })).filter((m) => m.t != null && m.b != null && all.slice(m.a, m.b) !== m.t.replace(/\s/g, "") && (m.t.trim() || m.a === m.b)); for (const m of lone) if (!cuts.some((q) => q.a < m.a && q.b > m.a)) cuts.push(m); cuts.sort((p, q) => p.a - q.a || p.b - q.b); let k = 0, at = 0;
-  // Where the file writes its spaces out, a gap inside an Indian word is only a gap.
-  const strict = real.size > all.length * 0.02, IND = /[\u0900-\u0DFF]/, tight = (p) => strict && !real.has(p) && IND.test((all[p - 1] || "") + (all[p] || "")), from = [];
-  const list = t.items.map((x, i) => {
-    from[i] = at; if (x.str && !bare[i] && tight(at)) return { ...x, str: "" };
-    const from0 = at, to = (at += bare[i].length); const soft = () => cuts[k]?.gap && cuts[k].a === cuts[k].b && cuts[k].a === at; if (!bare[i] || !x.str) { if (x.str && soft()) { k++; return { ...x, str: "" }; } return x; } let s = "", p = from0, done = false;
-    for (let q = 0; q <= x.str.length; q++) {
-      const c = x.str[q];
-      while (k < cuts.length && cuts[k].a === p && !(c == null && soft()) && (p < to || cuts[k].a === cuts[k].b) && !cuts[k].put && (c == null || !SPACE.test(c) || cuts[k].a === cuts[k].b)) { const m = cuts[k]; m.put = true; if (m.a === m.b && /^\s?$/.test(m.t)) { k++; continue; } s += m.t; if (m.a === m.b) { k++; if (m.gap && c != null && SPACE.test(c)) { done = true; break; } } else break; }
-      if (done) { done = false; continue; } if (c == null) break; if (SPACE.test(c)) { if (!tight(p)) s += c; continue; }
-      const m = cuts[k]; if (m?.put && p >= m.a && p < m.b) { if (++p >= m.b) k++; } else { s += c; p++; while (k < cuts.length && cuts[k].b < p) k++; }
-    }
-    return { ...x, str: s.normalize("NFC") };
-  });
-  list.forEach((x, i) => { if (!x.str?.trim() || Math.abs(x.transform[1]) > 0.01) return; let j = i + 1; while (list[j] && !list[j].str && !list[j].hasEOL) j++; const y = list[j]; if (!y?.str?.trim() || !tight(from[j]) || Math.abs(y.transform[5] - x.transform[5]) > x.height * 0.1) return; const w = y.transform[4] - x.transform[4]; if (w > 0 && w < x.width + x.height) x.width = w; });
-  return new Proxy(pg, { get: (o, key) => { if (key === "getTextContent") return async () => ({ ...t, items: list }); const v = o[key]; return typeof v === "function" ? v.bind(o) : v; } });
 }
 /** Letters of old Hindi fonts are stored as Latin ones: only the picture of such a page can be read. */
 const OLDFONT = /kruti|devlys|chanakya|shusha|walkman|4c ?gandhi|shivaji|akruti/i;
@@ -199,11 +156,7 @@ function mend(list, body, hs) {
 const flip = (its, d, w) => [its.map((i) => (i.ang ? i : { ...i, x: w - i.x - i.w })), { ...d, h: d.h.map((l) => ({ ...l, a: w - l.b, b: w - l.a })), v: d.v.map((l) => ({ ...l, p: w - l.p })), shapes: d.shapes.map((s) => ({ ...s, x: w - s.x2, x2: w - s.x })), pics: d.pics.map((s) => ({ ...s, x: w - s.x2, x2: w - s.x })) }];
 
 /** Pages of an open file in reading order. page(i, ocr) -> {list: blocks, gone: words of running heads left out, its: all words, pg, h, needs: a scan} */
-export function book(d, bytes) {
-  let lib; const code = async (i) => {
-    lib ||= openLib(bytes || (await d.getData())); const P = await L.lib(), doc = await lib, c = doc.getPage(i).node.Contents(), l = c instanceof P.PDFArray ? c.asArray().map((r) => doc.context.lookup(r)) : [c];
-    return l.map((q) => { const b = P.decodePDFRawStream(q).decode(); let s = ""; for (let k = 0; k < b.length; k += 8192) s += String.fromCharCode(...b.subarray(k, k + 8192)); return s; }).join("\n");
-  };
+export function book(d) {
   const ends = [], banners = {};
   /** Lines at the top and the foot of a page, for finding those that repeat. */
   const edges = (i) => (ends[i] ||= (async () => {
@@ -223,7 +176,7 @@ export function book(d, bytes) {
     return mine.filter((m) => { let step = false; const n = by.filter(([k, l]) => l.some((o) => { if (o.k !== m.k || o.ang !== m.ang || Math.abs(o.y - m.y) > 4 || !(Math.abs(o.x - m.x) < 4 || Math.abs(o.x2 - m.x2) < 4 || Math.abs(o.x + o.x2 - m.x - m.x2) < 8)) return false; const up = o.n.some((v, q) => v !== m.n[q] && v - m.n[q] === k); if (!o.n.every((v, q) => v === m.n[q] || v - m.n[q] === k)) return false; step ||= up; return true; })).length; return n >= 2 && (m.far || step) && (step || !/^[#@]$/.test(m.k)); });
   }
   async function page(i, ocr) {
-    let raw = await d.getPage(i + 1); try { raw = await spelled(raw, () => code(i)); } catch (e) { console.warn(e); } let r = await readPage(raw, ocr ? { ocr: "auto", ...ocr } : { ocr: "off" }), old = false;
+    const raw = await d.getPage(i + 1); let r = await readPage(raw, ocr ? { ocr: "auto", all: true, ...ocr } : { ocr: "off", all: true }), old = false;
     if (!r.scanned) { const has = Object.keys((await raw.getTextContent()).styles); try { old = has.some((n) => raw.commonObjs.has(n) && OLDFONT.test(raw.commonObjs.get(n).name || "")); } catch {} if (old && ocr) r = await readPage(raw, { ...ocr, ocr: "always" }); }
     const { page: pg, w, h } = r, out = { pg, w, h, its: r.items, gone: [], list: [], scanned: r.scanned, needs: false };
     if (r.needs || (old && !r.scanned)) { out.needs = true; out.old = old; out.list = [{ type: "pic", x: 0, y: 0, x2: w, y2: h, page: true }]; raw.cleanup(); return out; }
@@ -299,7 +252,7 @@ export function reading({ box, at, go, night, langs }) {
   const near = new IntersectionObserver((es) => { for (const e of es) { const s = secs[e.target.i]; if (s) s.near = e.isIntersecting; } pump(); }, { root: sc, rootMargin: "150% 0px" });
   const seen = new IntersectionObserver((es) => { for (const e of es) { e.target.near = e.isIntersecting; e.isIntersecting ? draw(e.target) : e.target.firstChild?.replaceChildren(); if (!e.isIntersecting) e.target.done = 0; } }, { root: sc, rootMargin: "100% 0px" });
   async function open(doc, file) {
-    const me = ++run; leave(true); d = doc; f = file; bk = book(doc, file.bytes); key = ""; size = FIRST; secs = []; place = null; scans = null; carry.hidden = true; near.disconnect(); seen.disconnect(); sc.replaceChildren();
+    const me = ++run; leave(true); d = doc; f = file; bk = book(doc); key = ""; size = FIRST; secs = []; place = null; scans = null; carry.hidden = true; near.disconnect(); seen.disconnect(); sc.replaceChildren();
     try { const h = new Uint8Array(await crypto.subtle.digest("SHA-256", file.bytes)); if (me !== run) return; key = "pb-view-" + [...h.slice(0, 8)].map((b) => b.toString(16).padStart(2, "0")).join(""); } catch { return; }
     const v = store.get(key); if (v?.p > 0 && v.p <= doc.numPages) { size = STEPS.includes(v.s) ? v.s : FIRST; offer(v); }
   }

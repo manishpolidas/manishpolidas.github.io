@@ -1,0 +1,11 @@
+/* Notes beside the slides. The two columns, the paper and the labels are shared with certificates (.ct-). */
+.sn-done p{margin:0}.sn-done p+p{margin-top:8px}
+.sn-row .tools{padding:0 0 4px}.sn-row .btn{min-width:64px}.sn-ticks{margin-top:12px}.sn-ticks .fld:first-child{border-top:1px solid var(--hair)}.sn-info:empty{display:none}.sn-info{overflow-wrap:anywhere}
+.sn-under{margin:8px 0 0}.sn-both .small{margin:6px 0 0}
+.sn-nav{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}.sn-nav[hidden]{display:none}.sn-at{font-weight:600;text-align:center}
+.sn-grow,.sn-ink{margin-top:14px;padding:12px 14px;background:var(--bg);border-radius:var(--br)}.sn-grow[hidden],.sn-ink[hidden]{display:none}.sn-grow h3{margin:0;font-size:18px;line-height:1.3}.sn-grow .small{margin:4px 0 0}.sn-ink p{margin:0}.sn-ink .fld{border:0;padding:10px 0 0}
+.sn-strip,.sn-two{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;align-items:center;margin-top:10px}.sn-strip{max-width:460px}.sn-strip span{text-align:center}.sn-strip:has(span){grid-auto-columns:auto;grid-template-columns:1fr 1fr 20px 1fr}
+.sn-strip figure,.sn-two figure{margin:0;text-align:center}.sn-strip canvas,.sn-two canvas{display:block;width:100%;height:auto;background:#fff;box-shadow:0 0 0 1px var(--rule)}.sn-strip figcaption,.sn-two figcaption{margin-top:5px;font-size:14px;color:var(--muted)}
+.sn-g+.sn-g{margin-top:14px;padding-top:2px;border-top:1px solid var(--hair)}
+@media(min-width:900px){.sn-work .ct-two{grid-template-rows:auto 1fr}}
+@media(max-width:640px){.sn-paper{padding:8px}}

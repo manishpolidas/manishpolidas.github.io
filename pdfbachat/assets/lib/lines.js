@@ -302,7 +302,7 @@ const mount = (root) => {
   function work() {
     const old = new Map(tx.map((t) => [t.page + "|" + t.desc + "|" + t.was, t]));
     data = statement(pgs.filter((p) => !p.pic)); tx = data.tx; for (const t of tx) { const o = old.get(t.page + "|" + t.desc + "|" + t.was); t.on = !!o?.on; t.said = o?.said || null; t.sure = o?.sure || false; if (o?.typed) { t.typed = true; t.amt = o.amt; } t.hay = searchable([t.desc, t.raw, t.amt != null ? parts(t.amt) : ""].join(" \t")); }
-    cur = null; unview(); node.clear(); draw(); if (!shown.length || innerWidth > 640) return; step2.scrollIntoView({ block: "start" });
+    cur = null; unview(); node.clear(); draw(); if (!shown.length) return; step2.scrollIntoView({ block: "start" });
   }
 
   /* ---------- Pages that are pictures ---------- */
@@ -326,10 +326,11 @@ const mount = (root) => {
   function pick(q) { const res = asked(q), bad = res.some((r) => !r); return tx.filter((t) => (!q || (!bad && any(res, t.hay))) && (!way.value || !dirOf(t) || dirOf(t) === way.value) && inDates(t)); }
 
   /* ---------- 3. Check the lines ---------- */
-  const sum = el("p.stm-sum", { role: "status" }), facts = el("p.small.stm-facts"), allB = button("", tickAll), mine = button("", () => { only = !only; limit = STEP; draw(); step3.scrollIntoView({ block: "start" }); }), ask2 = el("div.stm-note", { hidden: true }), list = el("ol.stm-list"), more = button("", () => { const at = limit; limit += STEP; rowsNow(); list.children[at]?.querySelector("input")?.focus(); }), left = el("details.plus.stm-left", { hidden: true });
+  const sum = el("p.stm-sum", { role: "status" }), facts = el("p.small.stm-facts"), allB = button("", tickAll), askB = button("", () => showAsk(tx.filter(open))), mine = button("", () => { only = !only; limit = STEP; draw(); step3.scrollIntoView({ block: "start" }); }), ask2 = el("div.stm-note", { hidden: true }), list = el("ol.stm-list"), more = button("", () => { const at = limit; limit += STEP; rowsNow(); list.children[at]?.querySelector("input")?.focus(); }), left = el("details.plus.stm-left", { hidden: true });
+  /** Only the lines with a question. They stay in view while they are answered. */
+  let asks = []; function showAsk(l) { asks = l; only = "ask"; limit = STEP; draw(); step3.scrollIntoView({ block: "start" }); (list.querySelector(".stm-ask button") || list.querySelector("input"))?.focus({ preventScroll: true }); }
   function tickAll() {
     const was = shown.filter((t) => !t.on), on = was.length > 0, set = on ? was : [...shown]; for (const t of set) t.on = on; changed(); set.forEach(paint);
-    toast(on ? `${lineN(set.length)} ticked. Check each one.` : `${lineN(set.length)} unticked.`, { label: "Undo", run: () => { for (const t of set) t.on = !on; changed(); set.forEach(paint); } });
   }
   const changed = () => { res.hidden = true; total(); };
   /** The words that were asked for, marked in the text of the line. */
@@ -360,12 +361,12 @@ const mount = (root) => {
   function rowsNow() { list.replaceChildren(...shown.slice(0, limit).map(rowOf)); more.hidden = shown.length <= limit; more.textContent = `Show ${Math.min(STEP, shown.length - limit)} more of ${shown.length.toLocaleString("en-IN")}`; }
 
   function draw() {
-    const on = tx.filter((t) => t.on); if (only && !on.length) only = false; shown = only ? on : pick(query);
+    const on = tx.filter((t) => t.on); if (only === true && !on.length) only = false; shown = only === "ask" ? asks.filter((t) => tx.includes(t)) : only ? on : pick(query);
     // The short form of a word is often how the bank prints it.
     const ql = query.toLowerCase().split(",").map((s) => s.trim()), have = new Set(shown), offers = only ? [] : SHORT.filter(([w]) => ql.some((x) => x.length > 2 && (w.startsWith(x) || x.startsWith(w)))).flatMap(([, ...s]) => s).filter((s) => !ql.includes(s)).map((s) => [s, pick(s).filter((t) => !have.has(t)).length]).filter(([, n]) => n);
     also.replaceChildren(...offers.map(([s, n]) => button(`Also find “${s}”: ${n} more ${n === 1 ? "line" : "lines"}`, () => { box.value = query + ", " + s; find(); box.focus(); }))); also.hidden = !offers.length;
     for (const b of words.children) b.setAttribute("aria-pressed", String(ql.includes(b.dataset.w)));
-    const short = asked(query).some((r) => !r); sum.textContent = only ? `Your ${lineN(on.length)} with a tick` : short ? "Type at least two letters or digits." : query || way.value || from.value || to.value ? (shown.length ? `${lineN(shown.length)} found` : "No line found") : `All ${lineN(tx.length)}`;
+    const short = asked(query).some((r) => !r); sum.textContent = only === "ask" ? `${lineN(shown.length)} with a question` : only ? `Your ${lineN(on.length)} with a tick` : short ? "Type at least two letters or digits." : query || way.value || from.value || to.value ? (shown.length ? `${lineN(shown.length)} found` : "No line found") : `All ${lineN(tx.length)}`;
     rowsNow(); look(); total(); if (wide.matches && cur && !shown.includes(cur)) unview();
   }
   function look() {
@@ -373,8 +374,8 @@ const mount = (root) => {
     noneBox.hidden = !data || n > 0 || (pic.length && pic.length === pgs.length); noneSay.textContent = pgs.some((p) => p.tried) ? "No statement lines were found in the words of this picture. A sharper or straighter scan can help." : "No statement lines were found in this file. This tool looks for lines with a date and an amount, as in a bank statement.";
     step2.hidden = step3.hidden = bar.hidden = !n; if (!n) return;
     if (!words.children.length) words.append(...common(tx).map(([w, c]) => button(`${w} (${c})`, () => { box.value = query.toLowerCase() === w ? "" : w; find(); }, ".ghost.small", { "data-w": w, "aria-pressed": "false" })));
-    const ds = tx.map((t) => t.iso).filter(Boolean).sort(), fit = tx.filter((t) => t.fit && !t.ask).length, op = tx.filter(open).length, un = tx.filter((t) => !t.iso).length;
-    facts.textContent = [`${lineN(n)} on ${plural(pgs.length, "page")}${ds.length ? `, ${nice(ds[0])} to ${nice(ds[ds.length - 1])}` : ""}.`, fit ? `${fit === n ? "All of them match" : `${fit} match`} the running balance.` : tx.some((t) => t.bal != null) ? "" : "This statement has no running balance, so amounts could not be checked against one.", op && `${op === 1 ? "1 needs" : op + " need"} an answer from you.`, data.empty.length && `No lines were found on page ${data.empty.join(", ")}.`, pgs.some((p) => p.scanned) && "Words read from a picture can be wrong, so a search can miss a line. Look through all the lines too."].filter(Boolean).join(" ");
+    const ds = tx.map((t) => t.iso).filter(Boolean).sort(), fit = tx.filter((t) => t.fit && !t.ask).length, un = tx.filter((t) => !t.iso).length;
+    facts.textContent = [`${lineN(n)} on ${plural(pgs.length, "page")}${ds.length ? `, ${nice(ds[0])} to ${nice(ds[ds.length - 1])}` : ""}.`, fit ? `${fit === n ? "All of them match" : `${fit} match`} the running balance.` : tx.some((t) => t.bal != null) ? "" : "This statement has no running balance, so amounts could not be checked against one.", data.empty.length && `No lines were found on page ${data.empty.join(", ")}.`, pgs.some((p) => p.scanned) && "Words read from a picture can be wrong, so a search can miss a line. Look through all the lines too."].filter(Boolean).join(" ");
     none.textContent = un ? `${lineN(un)} ${un === 1 ? "has" : "have"} no full date and always ${un === 1 ? "stays" : "stay"} in the list.` : "";
     left.hidden = !data.skips.length; const was = left.open; left.replaceChildren(el("summary", {}, `${lineN(data.skips.length)} left out, such as balances and totals`), el("ul", {}, data.skips.map((s) => el("li", {}, el("span", {}, el("b", {}, s.why), " ", s.text), button(`Page ${s.page}`, () => view(s, true), ".ghost.small", { "aria-label": `Show page ${s.page}` }), s.nums.some((x) => !x.bad && x.p) && button("Put in the list", () => putBack(s), ".ghost.small"))))); left.open = was;
   }
@@ -412,8 +413,9 @@ const mount = (root) => {
   function total() {
     const s = sums(), n = s.l.length, on = n + s.left.length;
     say.replaceChildren(...(s.nIn && s.nOut ? [`${lineN(n)}. Money in `, el("b", {}, inr(s.in)), ", money out ", el("b", {}, inr(s.out))] : n ? [`Total of ${lineN(n)}: `, el("b", {}, inr(s.in + s.out)), s.nIn ? " money in" : " money out"] : [s.left.length ? "Nothing in the total yet" : "Tick the lines you want to add up"]));
-    wait2.textContent = s.left.length ? `${s.left.length === 1 ? "1 ticked line is" : s.left.length + " ticked lines are"} not in the total until you answer.` : ""; wait2.hidden = !s.left.length; xl.disabled = pdf.disabled = !n;
-    const all = shown.length > 0 && shown.every((t) => t.on); allB.textContent = all ? (shown.length === 1 ? "Untick it" : `Untick all ${shown.length}`) : shown.length === 1 ? "Tick it" : `Tick all ${shown.length}`; allB.hidden = !shown.length || only; mine.hidden = !on; mine.textContent = only ? "Back to the search" : `Show my ${on} ticked`;
+    wait2.textContent = s.left.length ? `${s.left.length === 1 ? "1 ticked line is" : s.left.length + " ticked lines are"} not in the total until you answer.` : ""; wait2.hidden = !s.left.length; if (s.left.length) wait2.append(" ", el("button.lnk", { type: "button", onclick: () => showAsk(s.left) }, s.left.length === 1 ? "Show it" : `Show the ${s.left.length}`));
+    const op = tx.filter(open).length; askB.hidden = !op || only === "ask"; askB.textContent = op === 1 ? "Show the 1 that needs an answer" : `Show the ${op} that need an answer`; xl.disabled = pdf.disabled = !n;
+    const all = shown.length > 0 && shown.every((t) => t.on); allB.textContent = all ? (shown.length === 1 ? "Untick it" : `Untick all ${shown.length}`) : shown.length === 1 ? "Tick it" : `Tick all ${shown.length}`; allB.hidden = !shown.length || only; mine.hidden = !on && !only; mine.textContent = only ? (query ? "Back to the search" : "Show all lines") : `Show my ${on} ticked`;
     const un = s.left.filter((t) => t.amt != null && !dirOf(t)); ask2.hidden = un.length < 2; if (un.length > 1) ask2.replaceChildren(el("p", {}, `${un.length} ticked lines do not say clearly if they are money in or out.`), el("div.acts", {}, ["in", "out"].map((k) => button(`All ${un.length} are ${says[k].toLowerCase()}`, () => { for (const t of un) t.said = k; changed(); un.forEach(paint); toast("Answered for all of them.", { label: "Undo", run: () => { for (const t of un) t.said = null; changed(); un.forEach(paint); } }); }))));
   }
   const proof = (t) => (t.typed ? `Amount typed by you${t.was != null ? `, read as ${parts(t.was)}` : ""}` : t.ask ? "Checked by you" : t.said ? `Money ${t.said} chosen by you` : t.fit ? "Matches the balance" : "No balance to check it with");
@@ -437,7 +439,7 @@ const mount = (root) => {
 
   /* ---------- Putting it together ---------- */
   const noneSay = el("p"), noneBox = el("div.stm-note", { hidden: true, role: "alert" }, noneSay);
-  const step2 = el("section.step", { hidden: true }, el("h2", {}, "2. Find lines"), el("div.stm-find", {}, el("label", { for: "stm-q" }, "Word on the line, such as interest"), box), words, also, way.box, plusBox), step3 = el("section.step", { hidden: true }, el("h2", {}, "3. Check the lines"), sum, facts, el("p.acts.stm-acts", {}, allB, mine), ask2, el("div.stm-two", {}, el("div", {}, list, more, left), dock));
+  const step2 = el("section.step", { hidden: true }, el("h2", {}, "2. Find lines"), el("div.stm-find", {}, el("label", { for: "stm-q" }, "Word on the line, such as interest"), box), words, also, way.box, plusBox), step3 = el("section.step", { hidden: true }, el("h2", {}, "3. Check the lines"), sum, facts, el("p.acts.stm-acts", {}, allB, mine, askB), ask2, el("div.stm-two", {}, el("div", {}, list, more, left), dock));
   const bar = el("div.stm-bar", { hidden: true }, el("div", {}, say, wait2, el("p.stm-tax", {}, "Check each line. This is not tax advice.")), el("p.acts", {}, xl, pdf));
   root.append(el("div.plate.work.stm", {}, el("section.step", {}, el("h2", {}, "1. Your statement"), dz.box, name, lockBox, noneBox, pics), step2, step3, el("section.step.run", {}, bar, m.box)), res, full);
   return { take: dz.take };

@@ -250,13 +250,14 @@ async function mount(root) {
   const top = el("p.cm-top", { role: "status" }), twins = el("div.cm-twins", { role: "status", hidden: true }), strip = el("ol.cm-strip", { "aria-label": "Your bills" });
   const paper = el("div.cm-paper", { tabindex: "0", role: "region", "aria-label": "Picture of the bill. Use the arrow keys to move around when it is large." }), ib = (t, n, fn) => el("button.ib", { type: "button", "aria-label": n, title: n, onclick: fn }, t);
   const out1 = ib("−", "Smaller", () => zoomTo(zoom / 1.6)), in1 = ib("+", "Larger", () => zoomTo(zoom * 1.6)), turnB = button("Turn", turn), flatB = button("Crop to the paper", straighten), back1 = ib("‹", "Earlier page of this bill", () => leaf(-1)), on1 = ib("›", "Next page of this bill", () => leaf(1)), leafN = el("span.small"), leaves = el("span.cm-leaf", {}, back1, leafN, on1), auto = el("p.small.cm-auto", { role: "status" });
-  const head = el("h3.cm-head", { tabindex: "-1" }), fname = el("p.small.cm-file"), read = el("p.small.cm-read", { role: "status" });
+  const head = el("h3.cm-head", { tabindex: "-1" }), fname = el("p.small.cm-file"), read = el("p.small.cm-read", { role: "status" }), lack = el("p.bad.cm-lack", { hidden: true, role: "status" }), asked = new Set(); // bills that "Finish" stopped at
+  const lacking = () => { const b = now(), l = b && asked.has(b.id) ? [!isDate(b.date) && "date", !(amt(b) > 0) && "amount", !b.type && "what for"].filter(Boolean) : []; say(lack, l.length ? `Still needed: ${l.join(", ")}.` : ""); };
   const dateI = el("input", { type: "date", min: "2000-01-01", max: "2099-12-31" }), amtI = el("input", { type: "text", inputmode: "decimal", autocomplete: "off", maxlength: "20", enterkeyhint: "next" }), noteI = el("input", { type: "text", autocomplete: "off", maxlength: "200", placeholder: "Not needed" }), dateO = el("div.cm-offer"), amtO = el("div.cm-offer"), dateE = el("p.bad", { hidden: true, role: "alert" }), amtE = el("p.bad", { hidden: true, role: "alert" });
   const kind = choice("What for", KINDS, "", (v) => { now().type = v; changed(); }), kindH = el("b", { id: "cm-kind" }, "What for"); kind.box.removeAttribute("aria-label"); kind.box.setAttribute("aria-labelledby", "cm-kind");
   const prevB = button("Previous", () => go(-1), ".ghost"), nextB = button("Next bill", () => go(1), ".ghost.cm-next");
   const earlier = button("Move earlier", () => shift(-1)), later = button("Move later", () => shift(1)), joinB = button("", join), splitB = button("", split), sortB = button("Put all in date order", sort), more2 = el("details.plus", {}, el("summary", {}, "More for this bill"), el("p.acts", {}, earlier, later, sortB, joinB, splitB));
   const removeB = button("Remove this bill", () => remove(now()));
-  const form = el("div.cm-form", {}, head, fname, read, field("Date", dateI), dateO, dateE, field("Amount in rupees", amtI), amtO, amtE, el("div.fld.cm-kind", {}, kindH, kind.box), field("Note", noteI), el("p.acts.cm-go", {}, prevB, nextB), more2, el("p.acts", {}, removeB));
+  const form = el("div.cm-form", {}, head, lack, fname, read, field("Date", dateI), dateO, dateE, field("Amount in rupees", amtI), amtO, amtE, el("div.fld.cm-kind", {}, kindH, kind.box), field("Note", noteI), el("p.acts.cm-go", {}, prevB, nextB), more2, el("p.acts", {}, removeB));
   const two = el("section.step", { hidden: true }, el("h2", {}, "2. Check each bill"), top, twins, el("div.cm-desk", {}, strip, el("div.cm-view", {}, paper, el("div.cm-tools", {}, out1, in1, turnB, flatB, leaves), auto), form));
 
   /* 3. Claim */
@@ -274,12 +275,12 @@ async function mount(root) {
     say(top, n ? `${n - un} of ${n} done. Total ₹${short(total)}` : ""); goB.textContent = un ? `Finish ${plural(un, "bill")}` : "Make the claim"; goB.disabled = working;
     advI.setAttribute("aria-invalid", String(badAdv)); say(advE, badAdv && document.activeElement !== advI ? "Type the advance as a plain amount, such as 2000 or 2000.50." : "");
     const { from, to } = s.claim, off = s.bills.filter((b) => isDate(b.date) && ((from && b.date < from) || (to && b.date > to))); say(tripE, from && to && from > to ? "The last day is before the first day." : off.length ? `${off.length > 1 ? "Bills" : "Bill"} ${list(off.map(num))} ${off.length > 1 ? "are" : "is"} dated outside these days. That may be right, so nothing was changed.` : "");
-    twinBox(); if (all) drawStrip();
+    lacking(); twinBox(); if (all) drawStrip();
   }
   const list = (a) => (a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a.at(-1) : String(a[0]));
   function drawStrip() {
     const at = document.activeElement?.closest?.(".cm-strip") && s.cur;
-    strip.replaceChildren(...s.bills.map((b, i) => { const on = b.id === s.cur, ok = good(b), t = thumbs.get(b.id); return el("li", {}, el("button" + (on ? ".on" : "") + (ok ? ".ok" : ""), { type: "button", tabindex: on ? "0" : "-1", "aria-current": String(on), "aria-label": `Bill ${i + 1}, ${ok ? `${rupees(amt(b))} rupees, done` : "not finished"}`, onclick: () => pick(b, true), onkeydown: (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key], q = d && s.bills[i + d]; if (!d) return; e.preventDefault(); if (q) { pick(q); $(".on", strip)?.focus(); } } }, el("span.cm-pic", {}, t || ""), el("b", {}, String(i + 1)), el("small", {}, ok ? short(amt(b)) : "To do"))); }));
+    strip.replaceChildren(...s.bills.map((b, i) => { const on = b.id === s.cur, ok = good(b), t = thumbs.get(b.id); return el("li", {}, el("button" + (on ? ".on" : "") + (ok ? ".ok" : ""), { type: "button", tabindex: on ? "0" : "-1", "aria-current": String(on), "aria-label": `Bill ${i + 1}, ${ok ? `${rupees(amt(b))} rupees, done` : "not finished"}`, onclick: () => pick(b, true), onkeydown: (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key], q = d && s.bills[i + d]; if (!d) return; e.preventDefault(); if (q) { pick(q); $(".on", strip)?.focus(); } } }, el("span.cm-pic", {}, t || ""), el("b", {}, String(i + 1)), el("small", {}, ok ? "₹" + short(amt(b)) : "To do"))); }));
     const on = $(".on", strip); if (at) on?.focus({ preventScroll: true }); if (on) { const l = on.parentElement; strip.scrollLeft = l.offsetLeft - strip.clientWidth / 2 + l.offsetWidth / 2; if (WIDE.matches) strip.scrollTop = l.offsetTop - strip.clientHeight / 2 + l.offsetHeight / 2; }
   }
   function pick(b, focus) { s.cur = b?.id || null; pageNo = 0; zoom = 1; fill(); show(); save(); draw(); pump(); if (focus) land(); }
@@ -409,7 +410,7 @@ async function mount(root) {
 
   /* Making it */
   async function run() {
-    if (working) return; const un = todo(); if (un.length) { const b = un.includes(now()) ? now() : un[0]; pick(b); check(true); if (WIDE.matches) { two.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); land(); } else { top.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); head.focus({ preventScroll: true }); } const need = [!isDate(b.date) && "a date", !(amt(b) > 0) && "an amount", !b.type && "what it was for"].filter(Boolean); return toast(`Bill ${num(b)} needs ${list(need)}.`); }
+    if (working) return; const un = todo(); if (un.length) { const b = un.includes(now()) ? now() : un[0]; asked.add(b.id); pick(b); check(true); if (WIDE.matches) { two.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); land(); } else { top.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); head.focus({ preventScroll: true }); } return; }
     if (Number.isNaN(paise(s.claim.adv))) { show(false); advI.focus(); return say(advE, "Type the advance as a plain amount, such as 2000 or 2000.50."); }
     working = true; goB.disabled = true; plate.inert = true; res.hidden = true; closeCam(); let e, r, x; const t = JSON.parse(JSON.stringify(s)); m.set(0.02, "Making the claim sheet"); await tick();
     try { r = await claimPdf(t, files, (p, w) => m.set(p, w)); x = await claimXlsx(t); } catch (err) { e = err; }

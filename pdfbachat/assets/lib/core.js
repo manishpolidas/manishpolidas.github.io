@@ -921,6 +921,7 @@ export async function ocr(langs, onProgress) {
   langs = engFirst(langs);
   if (!window.Tesseract) await new Promise((r, j) => document.head.append(el("script", { src: V + "tesseract/tesseract.min.js", onload: r, onerror: () => j(new UserError("The text reader did not load. Check your connection.")) })));
   const end = (w) => w.terminate(), w = await until(window.Tesseract.createWorker(langs, 1, { workerPath: V + "tesseract/worker.min.js", corePath: V + "tesseract/core/", langPath: V + "tesseract/lang", workerBlobURL: false, cacheMethod: "none", logger: (m) => m.status === "recognizing text" && !stopping() && onProgress?.(m.progress) }), null, end), read = w.recognize;
+  w.terminate = async () => w.worker.terminate(); // its own way forgets the worker, and a page that is just being handed over then fails with an error nobody can catch
   w.recognize = (...a) => until(read(...a), () => end(w)); // a stopped job does not wait for the page being read
   return w;
 }

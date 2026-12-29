@@ -1,5 +1,4 @@
 /* How long is left, on the progress line (time-left.js). On a phone a line of its own above the bar, on a computer at the end of the row. It is there only once a job is known to be long, and then keeps its room. */
 .tl{display:block;min-height:1.5em;line-height:1.5;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.meter.st-run>.tl{grid-column:1}
-@media(max-width:760px){.meter.st-run.tl-on>.st-at{grid-row:auto}}
 @media(min-width:761px){.meter.tl-on{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-content:center}.meter.tl-on[hidden]{display:none}.meter.tl-on.st-run{grid-template-columns:minmax(0,1fr) auto auto}
-.meter.tl-on>.tl{grid-column:2;grid-row:1;align-self:end;text-align:end;max-width:24em}.meter.tl-on>span:first-child{grid-column:1;grid-row:1}.meter.tl-on>s{grid-column:1/3;grid-row:2}.meter.tl-on>.st-at{grid-column:3}.meter.tl-on>.awake{grid-column:1/-1}}
+.meter.tl-on>.tl{grid-column:2;grid-row:1;align-self:end;text-align:end;max-width:24em}.meter.tl-on>span:first-child{grid-column:1;grid-row:1}.meter.tl-on>s{grid-column:1/3;grid-row:2}.meter.tl-on>.st-at{grid-column:3}.meter.tl-on.st-run>.awake{grid-column:1/3}}

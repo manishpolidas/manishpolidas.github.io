@@ -98,18 +98,18 @@ function wayBack(outs = []) {
 const leftOut = (rows) => el("div.fx-left", { role: "alert" }, el("h3", {}, `${plural(rows.length, "file")} not changed`), el("ul", {}, rows.map((r) => el("li", {}, el("span" + (r.calm ? "" : ".bad"), {}, r.text.includes(r.name) ? r.text : `“${r.name}”: ${r.text}`), r.fix && wayOut(r.fix, r.x)))));
 
 const STILL = "Stopped. Your files and choices are still here.";
-/** Progress line. set(0..1, "text"), done(), fail(err, what helps to find a way out).
+/** Progress line. set(0..1, "text", where the file being done ends when they are not all alike), done(), fail(err, what helps to find a way out).
     stop: true gives long jobs a Stop button (or the words for a step that cannot be cut short). Once it is pressed, set() and done() throw Stopped, which has to reach fail(): that says so calmly and shows no error. Words of its own: fail(e, x, {say, acts}). */
 export function meter({ stop: can = false } = {}) {
   const bar = el("i"), txt = el("span"), box = el("div.meter", { hidden: true, role: "status", "aria-live": "polite" }, txt, el("s", {}, bar)), st = can ? stopper(box, txt, can === true ? undefined : can) : null; let n = 0, log = null, wait = 0, left = null;
   const clear = () => { n++; box.classList.remove("st-end"); txt.nextSibling.matches?.(".fx") && txt.nextSibling.remove(); };
   // How long is left (time-left.js): it is fetched when a job has lasted three seconds, and hears of the steps before. Without it, or when it fails, the job goes on as ever.
-  const over = () => { clearTimeout(wait); left?.end(); log = left = null; }, note = (p, t) => {
-    const x = [performance.now(), p, t]; if (left) try { left.step(...x); } catch (e) { console.warn(e); over(); log = []; } else if (log) log.push(x);
+  const over = () => { clearTimeout(wait); left?.end(); log = left = null; }, note = (p, t, end) => {
+    const x = [performance.now(), p, t, end]; if (left) try { left.step(...x); } catch (e) { console.warn(e); over(); log = []; } else if (log) log.push(x);
     else { const mine = (log = [x]); wait = setTimeout(() => import("./time-left.js").then((m) => { if (log === mine) { left = m.line(box, txt, log); log = []; } }).catch(() => {}), 3000); }
   };
   if (st) st.pressed = () => left?.off();
-  return { box, get stopping() { return !!st?.off; }, set(p, t) { if (st?.off) throw new Stopped(); st?.start(); clear(); work(box); if (box.hidden) over(); note(p, t); box.hidden = false; box.classList.remove("bad"); bar.style.width = Math.round(Math.min(1, Math.max(0.02, p || 0)) * 100) + "%"; if (t) txt.textContent = t; }, done() { if (st?.off) throw new Stopped(); st?.end(); over(); clear(); stop(box); box.hidden = true; }, async fail(e, x, o = {}) {
+  return { box, get stopping() { return !!st?.off; }, set(p, t, end) { if (st?.off) throw new Stopped(); st?.start(); clear(); work(box); if (box.hidden) over(); note(p, t, end); box.hidden = false; box.classList.remove("bad"); bar.style.width = Math.round(Math.min(1, Math.max(0.02, p || 0)) * 100) + "%"; if (t) txt.textContent = t; }, done() { if (st?.off) throw new Stopped(); st?.end(); over(); clear(); stop(box); box.hidden = true; }, async fail(e, x, o = {}) {
     const off = st?.end(); over(); clear(); stop(box); if (off || e?.name === "Stopped") { box.hidden = false; box.classList.remove("bad"); box.classList.add("st-end"); txt.textContent = o.say || STILL; if (o.acts) txt.after(el("div.fx.st-more", {}, o.acts)); st?.focus(); return; } const me = n; box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e);
     const odd = /^That did not work/.test(txt.textContent), here = x === false ? null : x || pageNow(e), h = await help(); if (me !== n) return;
     const r = here && (await h?.remedy(e, here).catch(() => null)); if (me !== n) return;
@@ -410,9 +410,11 @@ export function runner(root, def, tool) {
     const fill = (d) => { for (const y of d.r.outs || d.r) y.of ||= [d.file.file]; outs.push(...(d.r.outs || d.r)); if (d.r.note) notes.push([d.file.name, d.r.note]); };
     const more = (r) => { const x = def.after?.(did, () => { outs.length = notes.length = 0; did.forEach(fill); show(batch(did.length + left.length)); }) || {}; return { ...x, html: x.html || r.html, note: x.note ?? r.note }; };
     const LOST = "The files made here are not kept. Download them first.";
+    // A file counts by its pages, so that the time left is right for files of different length. Where one does not tell them, all count the same.
+    const heft = todo.every((x) => x.pages > 0) ? todo.map((x) => x.pages) : todo.map(() => 1), sum = heft.reduce((a, b) => a + b, 0), part = (k, p = 0) => (heft.slice(0, k).reduce((a, b) => a + b, 0) + (p && heft[k] * p)) / sum;
     try {
-      m.set(Math.max(0.02, i / todo.length), "Working…"); let r;
-      if (def.each) { for (; i < todo.length; i++) try { const x = await def.run({ files: [todo[i]], file: todo[i], of: todo.length, opts: f.val, progress: (p, t) => m.set((i + (p || 0)) / todo.length, todo.length > 1 ? `File ${i + 1} of ${todo.length}: ${t || todo[i].name}` : t) }); if (m.stopping) throw new Stopped(); did.push({ file: todo[i], r: x, opts: { ...f.val } }); fill(did.at(-1)); if (x.html) html = x.html; } catch (e) { if (m.stopping || todo.length === 1) throw e; left.push({ e, f: todo[i] }); }
+      m.set(Math.max(0.02, part(i)), "Working…"); let r;
+      if (def.each) { for (; i < todo.length; i++) try { const x = await def.run({ files: [todo[i]], file: todo[i], of: todo.length, opts: f.val, progress: (p, t) => m.set(part(i, p || 0), todo.length > 1 ? `File ${i + 1} of ${todo.length}: ${t || todo[i].name}` : t, part(i + 1)) }); if (m.stopping) throw new Stopped(); did.push({ file: todo[i], r: x, opts: { ...f.val } }); fill(did.at(-1)); if (x.html) html = x.html; } catch (e) { if (m.stopping || todo.length === 1) throw e; left.push({ e, f: todo[i] }); }
         // One bad file does not stop the others. When nothing at all came out, a reason they share is said once.
         if (left.length && !outs.length) { if (new Set(left.map((x) => errorText(x.e))).size === 1) { if (left.length === 1) about = left[0].f; throw left[0].e; } await reasons(""); m.fail(new UserError("None of these files could be done. The reasons are below."), false); res.replaceChildren(leftOut([...left, ...shut()])); res.hidden = false; return end(); }
         r = batch(todo.length); if (left.length) await reasons(LOST); }

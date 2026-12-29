@@ -146,7 +146,8 @@ export function dropSkill(text, w, was) {
 }
 
 /* ---------- On the page ---------- */
-const SHORT = "Paste the whole advert, with its list of skills.", FIRST = 10, MOST = 20000;
+export const MOST = 20000; // letters of an advert that are read
+const SHORT = "Paste the whole advert, with its list of skills.", FIRST = 10;
 const share = (t, r) => (t.match(r) || []).length / ((t.match(/\p{L}/gu) || []).length || 1);
 /** The part of the advert round the word, with the word marked. */
 function quote(w) { let [a, b] = w.at, t = w.line; const from = a > 70 ? t.indexOf(" ", a - 60) + 1 : 0, to = t.length > b + 80 ? t.lastIndexOf(" ", b + 70) : t.length; return el("span.av-q", {}, from ? "…" : "", t.slice(from, a), el("mark", {}, t.slice(a, b)), t.slice(b, Math.max(b, to)), to < t.length ? "…" : ""); }

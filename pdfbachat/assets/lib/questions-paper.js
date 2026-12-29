@@ -1,6 +1,7 @@
 // Question paper, the part without a page: reads typed questions, counts marks, mixes sets, and lays out the paper.
+// Also here: opening a test that exists as PDF, Word or text, and spreading the right answers so that neighbours seldom have the same letter.
 // The picture on the page and the PDF are drawn from one list of items in points, y down. Right answers never enter the list of the pupils' paper: layout() leaves them out, answers() has them.
-import { L, FAM, el, savePdf, encodable, isRtl, cjk, UserError } from "./core.js";
+import { L, FAM, el, savePdf, encodable, isRtl, cjk, UserError, openJs, readPage, blocks, rows, render } from "./core.js";
 
 const { min, max, ceil, floor, round } = Math, f2 = (v) => String(round(v * 100) / 100);
 
@@ -128,6 +129,36 @@ export function mix(c, k, seed, { qs = true, choices = true } = {}) {
   if (choices) for (const q of out) if (q.type === "q" && q.items.length > 1 && !q.parts && !q.items.some((x) => LETTERS.test(x.t)) && !q.items.every((x) => YES.test(x.t))) { const n = q.items.length, stay = q.items.map((x) => LAST.test(x.t)), go = q.items.filter((_, i) => !stay[i]), end = q.items.filter((_, i) => stay[i]); if (n) q.items = [...shuffled(go, r), ...end]; }
   return out;
 }
+/** The place of the one right choice, or -1. */
+const rightOf = (q) => { if (q.parts || q.items.length < 2) return -1; const r = q.items.flatMap((x, i) => (x.ok ? [i] : [])); return r.length === 1 ? r[0] : -1; };
+/** All sets at once, each made with a look at those before it: as few numbers as possible with the same letter in two sets, no question at the same number where that can be, and the letters used evenly.
+ * The same paper and the same seed must give the same sets next week, or keys that were printed are worth nothing. So never change what this gives; a better way gets a number of its own, as mix() above is still there for drafts from before (mx 1). */
+export function mixAll(c, n, seed, { qs = true, choices = true } = {}) {
+  const seq = [], units = [], groups = []; let free = [], tied = false;
+  const flush = () => { const kind = (i) => units[i].map((q) => (q.items.length && !q.parts ? "c" : "t")).join(""); if (qs) for (const k of new Set(free.map(kind))) { const l = free.filter((i) => kind(i) === k); if (l.length > 1) groups.push(l); } free = []; tied = false; };
+  for (const x of c.items) { if (x.type === "head" || x.type === "note") { flush(); seq.push({ x }); } else if (x.type === "read") { tied = true; seq.push({ x }); } else if (x.or && seq.at(-1)?.u != null) units.at(-1).push(x); else { units.push([x]); seq.push({ u: units.length - 1 }); if (!tied) free.push(units.length - 1); } } flush();
+  const still = (q) => !choices || q.parts || q.items.length < 2 || q.items.some((x) => LETTERS.test(x.t)) || q.items.every((x) => YES.test(x.t)), split = (q) => { const go = [], end = []; for (const x of q.items) (LAST.test(x.t) ? end : go).push(x); return { go, end }; };
+  /** Where the right one must stand (a number), or how many places it can have: {n}. -1: not one right choice. */
+  const may = units.map(([q]) => { const k = rightOf(q); if (k < 0 || still(q)) return k; const { go, end } = split(q), e = end.indexOf(q.items[k]); return e >= 0 ? go.length + e : { n: go.length }; });
+  const copy = (q, items) => ({ ...q, was: q.no, items: items.map((x) => ({ ...x })) }), before = [{ at: units.map((_, i) => i), let: units.map(([q]) => rightOf(q)) }], res = [seq.flatMap((s) => (s.x ? { ...s.x } : units[s.u].map((q) => copy(q, q.items))))];
+  for (let k = 1; k < n; k++) {
+    const r = dice(seed * 31 + k * 7919), at = units.map((_, i) => i); for (const g of groups) { const l = shuffled(g.map((i) => at[i]), r); g.forEach((p, j) => (at[p] = l[j])); }
+    const cost = (p, u) => { let v = 0; for (const b of before) { if (b.at[p] === u) v += 3; if (typeof may[u] === "number" && may[u] >= 0 && b.let[p] === may[u]) v += 2; } return v; };
+    for (const g of groups) for (let turn = 0, better = true; better && turn < 12; turn++) { better = false; for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) { const p = g[i], q = g[j], a = at[p], b = at[q], now = cost(p, a) + cost(q, b); if (now && cost(p, b) + cost(q, a) < now) { at[p] = b; at[q] = a; better = true; } } }
+    const lt = at.map((u) => (typeof may[u] === "number" ? may[u] : -1)), used = []; for (const v of lt) if (v >= 0) used[v] = (used[v] || 0) + 1; const open = shuffled(at.flatMap((u, p) => (typeof may[u] === "object" ? [p] : [])), r);
+    for (let turn = 0; turn < 4; turn++) for (const p of open) { const u = at[p]; if (lt[p] >= 0) used[lt[p]]--; let best = 0, low = Infinity; for (let t = 0; t < may[u].n; t++) { let v = (used[t] || 0) + r() * 0.3; for (const b of before) { if (b.let[p] === t) v += 100; if (b.let[b.at.indexOf(u)] === t) v += 0.6; } if (v < low) { low = v; best = t; } } lt[p] = best; used[best] = (used[best] || 0) + 1; }
+    before.push({ at, let: lt });
+    const mixed = (q, to) => { if (still(q)) return copy(q, q.items); const { go, end } = split(q), k = rightOf(q); if (to == null || k < 0 || !go.includes(q.items[k])) return copy(q, [...shuffled(go, r), ...end]); const l = shuffled(go.filter((x) => x !== q.items[k]), r); l.splice(to, 0, q.items[k]); return copy(q, [...l, ...end]); };
+    let p = 0; res.push(seq.flatMap((s) => { if (s.x) return { ...s.x }; const here = p++; return units[at[here]].map((q, i) => mixed(q, i ? null : lt[here])); }));
+  } return res;
+}
+const firsts = (c) => c.items.filter((x) => x.type === "q" && !x.or);
+/** Two sets beside each other: at how many numbers the right letter is the same, of how many, and how many it would be by chance. */
+export function alike(a, b) { const A = firsts(a), B = firsts(b); let same = 0, of = 0, luck = 0; A.forEach((q, i) => { const x = rightOf(q), y = B[i] ? rightOf(B[i]) : -1; if (x < 0 || y < 0) return; of++; luck += 1 / Math.max(q.items.length, B[i].items.length); if (x === y) same++; }); return { same, of, luck }; }
+/** The letter that is right most often: {k: its place, n, of}. */
+export function often(c) { const l = firsts(c).map(rightOf).filter((k) => k >= 0), n = []; for (const k of l) n[k] = (n[k] || 0) + 1; const top = max(0, ...n.filter(Boolean)); return { k: n.indexOf(top), n: top, of: l.length }; }
+/** Three signs made from what the pupils see in this set. The paper and its key have the same ones, also after an answer was mended. */
+export function codeOf(c) { let h = 0x811c9dc5; for (const b of new TextEncoder().encode(JSON.stringify(c.items.map((x) => [x.type, x.text, x.sub, x.parts, x.or, x.marks, x.items?.map((i) => [i.t, i.marks]), x.pics?.map((p) => [p.id, p.size])])))) h = Math.imul(h ^ b, 0x01000193) >>> 0; return ((h ^ (h >>> 12) ^ (h >>> 24)) & 0xfff).toString(16).toUpperCase().padStart(3, "0"); }
 /** Questions that name another question by its number, which is another one in a mixed set. */
 export const pointing = (c) => c.items.filter((x) => x.type === "q" && /\b(?:questions?|q)\s*\.?\s*(?:no\.?\s*)?\d|\b(previous|last|above|next)\s+(?:question|answer|sum)|प्रश्न\s*\d/i.test(dig(x.text))).map((q) => q.no);
 
@@ -166,7 +197,7 @@ function wrap(text, S, z, b, w) {
 /* ---------- The layout ---------- */
 export const PAPER = { a4: [595.28, 841.89], letter: [612, 792] }, LINE = 23;
 export const SIGNS = { A: [..."ABCDEFGHIJ"], a: [..."abcdefghij"], 1: "1 2 3 4 5 6 7 8 9 10".split(" "), H: [..."कखगघङच"] };
-export const WORDS = { subject: "Subject", cls: "Class", date: "Date", time: "Time", max: "Maximum marks", name: "Name", roll: "Roll number", note: "Instructions", marks: "marks", or: "Or", set: "Set", teacher: "For the teacher", answers: "Answers" };
+export const WORDS = { subject: "Subject", cls: "Class", date: "Date", time: "Time", max: "Maximum marks", name: "Name", roll: "Roll number", note: "Instructions", marks: "marks", or: "Or", set: "Set", teacher: "For the teacher", answers: "Answers", where: "The same question in each set" };
 /** Sheets are built from chunks: {h, it, stick: not alone at the foot of a page}. x is counted from the side where reading starts, so that a paper from right to left is the same list, mirrored. */
 function sheets(S) {
   const [W, H] = S.page, M = 48, top = 42, bottom = H - 44, pages = []; let pg, y; const open = () => { pages.push((pg = { W, H, it: [], areas: [] })); y = top; }; open();
@@ -185,7 +216,7 @@ function sheets(S) {
     if (blocks.length > 1) { const k = blocks.length - 1; place(blocks.slice(0, k)); return place(blocks.slice(k)); }
     const [b] = blocks; b.cs.forEach((c, i) => { const n = c.stick && b.cs[i + 1]; if (y + c.h + (n ? n.h : 0) > bottom + 0.5 && y > top) { if (c.loose) return; open(); } if (!(c.loose && y === top)) put(c, b.src); });
   }
-  return { pages, place, W, M, H, room: bottom - top, cw: W - 2 * M };
+  return { pages, place, open, W, M, H, room: bottom - top, cw: W - 2 * M };
 }
 const text = (S, t, { x, w, z = S.z, b, a, c }) => String(t).split("\n").flatMap((p) => wrap(p, S, z, b, w)).map((line) => ({ h: z * 1.36, it: [{ line, x, y: z * 1.02, z, b, a, c }] }));
 const line1 = (S, t, z, b) => wrap(t, S, z, b, 1e6)[0], loose = (h) => ({ h, it: [], loose: true });
@@ -194,7 +225,7 @@ export const markText = (v, S) => { const w = S.words.marks || WORDS.marks; retu
 function head(S, sh, set, teacher) {
   const { M, W, cw } = sh, cs = [], w = S.words, z = S.z;
   if (teacher) { const l = line1(S, w.teacher || WORDS.teacher, min(24, (24 * (cw - 20)) / max(1, width(w.teacher || WORDS.teacher, S, true, "ltr") * 24)), true), hz = l.runs.length ? min(24, (24 * (cw - 20)) / max(1, width(l.runs[0].t, S, true, l.dir) * 24)) : 24; cs.push({ h: 48, it: [{ r: [M, 0, cw, 38], fill: 0 }, { line: line1(S, w.teacher || WORDS.teacher, hz, true), x: W / 2, y: 27, z: hz, b: true, a: "c", c: 1 }] }); }
-  const lab = set == null ? null : line1(S, `${w.set || WORDS.set} ${"ABCD"[set]}`, 14, true), side = lab ? lab.w + 24 : 0, t0 = cs.length;
+  const lab = set == null ? null : line1(S, `${w.set || WORDS.set} ${setSign(S, set)}`, 14, true), side = lab ? lab.w + 24 : 0, t0 = cs.length;
   if (teacher) cs.push(...text(S, w.answers || WORDS.answers, { x: W / 2, w: cw - 2 * side, z: 15, b: true, a: "c" })); if (S.school) cs.push(...text(S, S.school, { x: W / 2, w: cw - 2 * side, z: teacher ? 13 : 16, b: true, a: "c" })); if (S.test) cs.push(...text(S, S.test, { x: W / 2, w: cw - 2 * side, z: 13, b: true, a: "c" }));
   if (lab) { if (cs.length === t0) cs.push({ h: 24, it: [] }); cs[t0].it.push({ r: [W - M - lab.w - 14, 0, lab.w + 14, 22], w: 1.2 }, { line: lab, x: W - M - 7, y: 16, z: 14, b: true, a: "e" }); if (cs.slice(t0).reduce((a, c) => a + c.h, 0) < 24) cs.at(-1).h += 8; }
   if (cs.length) cs.push({ h: 5, it: [] }); const half = cw / 2 - 8; let row = []; const info = S.info.filter((x) => x[1]); // short ones stand two on a line
@@ -205,7 +236,9 @@ function head(S, sh, set, teacher) {
     if (S.note) { cs.push(...text(S, (w.note || WORDS.note) + ":", { x: M, w: cw, b: true }), ...text(S, S.note, { x: M, w: cw })); cs.push({ h: 8, it: [{ l: [M, 5, W - M, 5] }] }); }
   } if (cs.length) { cs.push({ h: 4, it: [] }); sh.place([{ cs }]); }
 }
-const foot = (S, sh, set) => sh.pages.forEach((p, i) => { const t = `${set == null ? "" : "ABCD"[set] + " · "}${i + 1} / ${sh.pages.length}`, w = width(t, S) * 9; p.it.push({ t, x: (p.W - w) / 2, y: p.H - 24, z: 9, dir: "ltr", w }); });
+/** Letter of a set. */
+export const setSign = (S, k) => S.sets?.[k] || "ABCD"[k];
+const foot = (S, sh, set, code) => sh.pages.forEach((p, i) => { const t = `${set == null ? "" : `${setSign(S, set)}${code ? " " + code : ""} · `}${i + 1} / ${sh.pages.length}`, w = width(t, S) * 9; p.it.push({ t, x: (p.W - w) / 2, y: p.H - 24, z: 9, dir: "ltr", w }); });
 /** The word that was typed between the two questions, unless the page has another one. */
 const orWord = (S, x) => (S.own.or || (x.orw && !/^or$/i.test(x.orw) ? x.orw : "")) || WORDS.or;
 /** Letter of choice i. */
@@ -229,15 +262,33 @@ export function layout(c, S, set = null) {
     const sp = x.space || S.space; if (sp && sp.k !== "none" && (x.space || !x.items.length || x.parts)) { if (sp.k === "box") { const h = min(sh.room - 40, sp.n * LINE); cs.push({ h: h + 8, it: [{ r: [tx, 5, W - M - tx, h], w: 0.8 }] }); } else for (let i = 0; i < sp.n; i++) cs.push({ h: LINE, it: [{ l: [tx, LINE - 2, W - M, LINE - 2], w: 0.5 }] }); }
     cs.push(loose(z * 0.75)); wait.push({ cs, src: x }); sh.place(wait); wait = [];
   }
-  if (wait.length) sh.place(wait); foot(S, sh, set); return sh.pages;
+  if (wait.length) sh.place(wait); foot(S, sh, set, set == null ? "" : codeOf(c)); return sh.pages;
 }
 /** The teacher's pages: what was marked as right, question by question. */
 export function answers(c, S, set = null) {
   const sh = sheets(S), { M, W, cw } = sh, z = S.z; head(S, sh, set, true); let hd = null; const secOf = new Map(c.secs.filter((s) => s.head).map((s) => [s.head, s]));
   for (const x of c.items) {
     if (x.type === "head") { const s = secOf.get(x), cs = [loose(z * 0.5), ...text(S, x.show ?? x.text, { x: M, w: cw - 90, z: z + 1, b: true })]; if (s?.line) cs[1].it.push({ line: line1(S, s.line, z, true), x: W - M, y: (z + 1) * 1.02, z, b: true, a: "e" }); hd = { cs, src: x }; continue; } if (x.type !== "q") continue;
-    const right = x.items.map((i, k) => (i.ok ? `${sign(S, k)}) ${i.t}` : "")).filter(Boolean), from = set ? `${S.words.set || WORDS.set} A: ${x.was}` : "", fl = from && line1(S, from, z - 1.5), t = [...right, x.ans].filter(Boolean).join("\n") || "–", cs = text(S, t, { x: M + 58, w: cw - 58 - 60 - (fl ? fl.w + 12 : 0), b: right.length > 0 }), no = line1(S, `${x.or ? orWord(S, x) + " " : ""}${x.no}.`, z, true); cs[0].it.push({ line: no, x: M + 48, y: z * 1.02, z, b: true, a: "e" }); if (x.sum != null) cs[0].it.push({ line: line1(S, markText(x.sum, S), z), x: W - M, y: z * 1.02, z, a: "e" }); if (fl) cs[0].it.push({ line: fl, x: W - M - 60, y: z * 1.02, z: z - 1.5, a: "e" }); cs.push({ h: 5, it: [{ l: [M, 2, W - M, 2], w: 0.25 }] }); sh.place([hd, { cs, src: x }].filter(Boolean)); hd = null;
-  } foot(S, sh, set); return sh.pages;
+    const right = x.items.map((i, k) => (i.ok ? `${sign(S, k)}) ${i.t}` : "")).filter(Boolean), from = set ? `${S.words.set || WORDS.set} ${setSign(S, 0)}: ${x.was}` : "", fl = from && line1(S, from, z - 1.5), t = [...right, x.ans].filter(Boolean).join("\n") || "–", cs = text(S, t, { x: M + 58, w: cw - 58 - 60 - (fl ? fl.w + 12 : 0), b: right.length > 0 }), no = line1(S, `${x.or ? orWord(S, x) + " " : ""}${x.no}.`, z, true); cs[0].it.push({ line: no, x: M + 48, y: z * 1.02, z, b: true, a: "e" }); if (x.sum != null) cs[0].it.push({ line: line1(S, markText(x.sum, S), z), x: W - M, y: z * 1.02, z, a: "e" }); if (fl) cs[0].it.push({ line: fl, x: W - M - 60, y: z * 1.02, z: z - 1.5, a: "e" }); cs.push({ h: 5, it: [{ l: [M, 2, W - M, 2], w: 0.25 }] }); sh.place([hd, { cs, src: x }].filter(Boolean)); hd = null;
+  } foot(S, sh, set, set == null ? "" : codeOf(c)); return sh.pages;
+}
+
+/** One page for marking: all sets beside each other. After it, small, at which number each question of the first set stands in the others. all: the counted sets. */
+export function keySheet(all, S, restart) {
+  const sh = sheets(S), { M, cw } = sh, z = 11, rh = 17, n = all.length, most = floor((sh.room - 190) / rh), name = (k) => setSign(S, k);
+  const mid = (t, x, y, b, zz = z) => { const line = line1(S, String(t), zz, b); return { line, x, y, z: zz, b, a: "c" }; };
+  function table(rows, title, nw = 36) { // rows: [number, one word for each set]
+    const bw = nw + n * max(28, 100 / n), per = max(1, floor((cw + 18) / (bw + 18))), col = (bw - nw) / n, page = per * most; for (let i = 0; i < rows.length; i += page) {
+      const l = rows.slice(i, i + page), deep = max(min(l.length, 10), ceil(l.length / per)), cs = title && !i ? text(S, title, { x: M, w: cw, z: 12, b: true }) : [], blocks = ceil(l.length / deep), x0 = (b) => M + b * (bw + 18), row = (fn, line) => { const it = []; for (let b = 0; b < blocks; b++) { fn(b, it); it.push({ l: [x0(b), rh, x0(b) + bw, rh], w: line }); } return { h: rh, it }; };
+      cs.push(row((b, it) => { for (let k = 0; k < n; k++) it.push(mid(name(k), x0(b) + nw + col * (k + 0.5), 12, true)); }, 1)); for (let r = 0; r < deep; r++) cs.push(row((b, it) => { const v = l[b * deep + r]; if (!v) return; if (nw) it.push(mid(v[0], x0(b) + nw / 2, 12.5, true)); v[1].forEach((t, k) => it.push(mid(t, x0(b) + nw + col * (k + 0.5), 12.5, false, t.length > 5 ? 8 : z))); }, 0.3)); cs.push({ h: 14, it: [] }); sh.place([{ cs }]);
+    }
+  }
+  const parts = (c) => (restart ? c.secs.map((s) => ({ qs: s.qs, t: s.head?.show ?? "" })) : [{ qs: c.items.filter((x) => x.type === "q"), t: "" }]), P = all.map(parts), says = (q) => q.items.flatMap((i, k) => (i.ok ? [sign(S, k)] : [])).join(" ") || "–", choice = (q) => q.items.length > 0 && !q.parts;
+  head(S, sh, null, true); sh.place([{ cs: [...text(S, all.map((c, k) => `${S.words.set || WORDS.set} ${name(k)}: ${codeOf(c)}`).join("  ·  "), { x: M, w: cw, z: 11 }), { h: 8, it: [] }] }]);
+  P[0].forEach((s, i) => { const l = s.qs.flatMap((q, j) => (choice(q) ? [[`${q.no}.`, P.map((x) => says(x[i].qs[j]))]] : [])); if (l.length) table(l, s.t); });
+  sh.open(); sh.place([{ cs: [...text(S, S.words.where || WORDS.where, { x: M, w: cw, z: 13, b: true }), { h: 8, it: [] }] }]);
+  P[0].forEach((s, i) => { const l = s.qs.filter((q) => !q.or).map((q) => ["", P.map((x) => String(x[i].qs.find((y) => y.s === q.s)?.no ?? "–"))]); if (l.length) table(l, s.t, 0); });
+  foot(S, sh, null); return sh.pages;
 }
 
 /* ---------- Picture and PDF ---------- */
@@ -249,20 +300,119 @@ export function paint(cv, page, k, S, pics, on) {
 const hex = (s) => { let h = "FEFF"; for (let i = 0; i < s.length; i++) h += s.charCodeAt(i).toString(16).padStart(4, "0"); return `<${h}>`; }, bare = (s) => s.replace(/[\u2066-\u2069]/g, "").replace(/\u00a0/g, " ");
 /** Text is text where the PDF fonts have the letters. Other scripts are drawn at 600 dots per inch, with their letters behind them, so that they too can be searched and copied. */
 export async function makePdf(groups, S, title, step = () => {}) {
-  const P = await L.lib(), doc = await P.PDFDocument.create(), x = doc.context, N = P.PDFName.of, F = [await doc.embedFont(P.StandardFonts[FAM[S.fam][0]]), await doc.embedFont(P.StandardFonts[FAM[S.fam][1]])], masks = new Map(), ims = new Map(), pages = groups.flat();
+  const P = await L.lib(), doc = await P.PDFDocument.create({ updateMetadata: false }), x = doc.context, N = P.PDFName.of, F = [await doc.embedFont(P.StandardFonts[FAM[S.fam][0]]), await doc.embedFont(P.StandardFonts[FAM[S.fam][1]])], masks = new Map(), ims = new Map(), pages = groups.flat(), done = new Map(); // no date is written, so the same paper gives the same bytes again; a page that comes again is kept once
   const mask = (i) => {
     const key = [i.t, i.b, i.dir, i.z].join("\u0001"); let m = masks.get(key); if (m) return m; const px = (i.z * 600) / 72, pad = ceil(px * 0.4), w = min(9000, ceil((i.w / i.z) * px) + 2 * pad), up = ceil(px * 1.35), h = up + ceil(px * 0.6), c = el("canvas", { width: w, height: h }), g = c.getContext("2d", { willReadFrequently: true }); g.font = css(S, i.b, px); calm(g); g.direction = i.dir; g.textAlign = "left"; g.fillText(i.t, pad, up);
     const a = g.getImageData(0, 0, w, h).data, bw = ceil(w / 8), bits = new Uint8Array(bw * h); for (let y = 0; y < h; y++) for (let q = 0; q < w; q++) if (a[(y * w + q) * 4 + 3] > 127) bits[y * bw + (q >> 3)] |= 128 >> (q & 7); const u = 72 / 600;
     m = { id: "T" + masks.size, ref: x.register(x.flateStream(bits, { Type: "XObject", Subtype: "Image", Width: w, Height: h, ImageMask: true, BitsPerComponent: 1, Decode: [1, 0] })), w: w * u, h: h * u, dx: pad * u, dy: (h - up) * u }; masks.set(key, m); return m;
   };
   for (const [n, pg] of pages.entries()) {
-    if (n % 3 === 0) { step(n / pages.length); await new Promise((r) => setTimeout(r)); } const page = doc.addPage([pg.W, pg.H]), Y = (v) => f2(pg.H - v), xo = {}, ops = [];
+    if (n % 3 === 0) { step(n / pages.length); await new Promise((r) => setTimeout(r)); } const page = doc.addPage([pg.W, pg.H]), had = done.get(pg); if (had) { page.node.set(N("Contents"), had[0]); page.node.set(N("Resources"), had[1]); continue; } const Y = (v) => f2(pg.H - v), xo = {}, ops = [];
     for (const i of pg.it) {
       if (i.l) ops.push(`${f2(i.w)} w ${f2(i.l[0])} ${Y(i.l[1])} m ${f2(i.l[2])} ${Y(i.l[3])} l S`);
       else if (i.r) { const [a, b, w, h] = i.r; if (i.im != null) { const g = S.pics[i.im]; if (!ims.has(i.im)) { const b = Uint8Array.from(atob(g.d.split(",")[1]), (c) => c.charCodeAt(0)); ims.set(i.im, b[0] === 0xff ? await doc.embedJpg(b) : await doc.embedPng(b)); } xo["P" + i.im] = ims.get(i.im).ref; ops.push(`q ${f2(w)} 0 0 ${f2(h)} ${f2(a)} ${Y(b + h)} cm /P${i.im} Do Q`); } else ops.push(i.fill != null ? `0 g ${f2(a)} ${Y(b + h)} ${f2(w)} ${f2(h)} re f` : `${f2(i.w)} w ${f2(a)} ${Y(b + h)} ${f2(w)} ${f2(h)} re S`); }
       else { const col = i.c ? "1 g" : "0 g"; if (plain(i.t, S, i.b)) { const t = `${col} BT /F${+!!i.b} ${f2(i.z)} Tf ${f2(i.x)} ${Y(i.y)} Td ${F[+!!i.b].encodeText(i.t)} Tj ET`; ops.push(i.say ? `/Span <</ActualText ${hex(i.say)}>> BDC ${t} EMC` : t); } else { const m = mask(i); xo[m.id] = m.ref; ops.push(`/Span <</ActualText ${hex(bare(i.t))}>> BDC q ${col} ${f2(m.w)} 0 0 ${f2(m.h)} ${f2(i.x - m.dx)} ${f2(pg.H - i.y - m.dy)} cm /${m.id} Do Q BT 3 Tr /F0 ${f2(i.z)} Tf ${f2((i.w / i.z / width("x", S)) * 100)} Tz ${f2(i.x)} ${Y(i.y)} Td (x) Tj 100 Tz 0 Tr ET EMC`); } }
     }
-    page.node.set(N("Contents"), x.register(x.flateStream(ops.join("\n")))); page.node.set(N("Resources"), x.obj({ Font: { F0: F[0].ref, F1: F[1].ref }, XObject: xo }));
+    const body = [x.register(x.flateStream(ops.join("\n"))), x.register(x.obj({ Font: { F0: F[0].ref, F1: F[1].ref }, XObject: xo }))]; done.set(pg, body); page.node.set(N("Contents"), body[0]); page.node.set(N("Resources"), body[1]);
   }
   doc.setTitle(title); doc.catalog.getOrCreateViewerPreferences().setPrintScaling(P.PrintScaling.None); try { return await savePdf(doc); } catch (e) { throw e instanceof UserError ? e : new UserError("The paper could not be made on this device. Your questions are still here."); }
+}
+
+/* ---------- A test that exists already ---------- */
+const BUL = /^[○◯❍◦☐□▢◻▫●▪■•]\s*/, NTOK = /^(\*?)\s*([(\[]?)\s*(\d{1,3})\s*([.):\]．、])\s*(?!\d)/, QTOK = /^q(?:ues(?:tion)?)?\s*\.?\s*(?:no\s*\.?\s*)?(\d{1,3})(?!\d)/i, INSTR = /^(general\s+)?(instructions?|notes?|directions?|rules)\b[^?]*$/i;
+/** Raised and lowered letters come as ^{2} and _{2}; short ones are written as people type them. */
+const powers = (s) => s.replace(/([\^_])\{([^}]*)\}(?=(.?))/gu, (m, a, t, next) => (t = t.trim(), !t ? "" : /^[\p{L}\p{N}]+$/u.test(t) && (a === "^" ? !/[\p{L}\p{N}]/u.test(next) : /^\d{1,2}$/.test(t) && !/[\p{Ll}\p{N}_]/u.test(next)) ? a + t : `${a}{${t}}`));
+/** Lines of a Word document. pic(img): keeps a picture and gives its line. */
+export function wordLines(html, pic) {
+  const n = new DOMParser().parseFromString(html, "text/html").body, B = "p,h1,h2,h3,h4,h5,h6,li,div,table,tr,td,th";
+  for (const b of n.querySelectorAll("br")) b.replaceWith("\n"); for (const s of n.querySelectorAll("[data-pg]")) s.remove(); for (const i of n.querySelectorAll("img")) { const l = pic(i); i.replaceWith(l ? `\n${l}\n` : ""); }
+  for (const s of n.querySelectorAll("span")) { const st = s.getAttribute("style") || "", t = s.textContent; if (/^display:inline-block;text-indent:0;white-space:pre;/.test(st)) s.append(" "); else if (/vertical-align:\s*(super|sub)/.test(st) && t.trim() && t.trim().length < 9 && !/\s/.test(t.trim())) s.textContent = `${/super/.test(st) ? "^" : "_"}{${t.trim()}}`; }
+  const lines = (e) => {
+    if (e.tagName === "TR") { const c = [...e.children].map(lines).filter((l) => l.length); return c.every((l) => l.length === 1) ? [c.map((l) => l[0]).join("\t")] : c.flat(); } const r = []; let buf = ""; const flush = (end) => { if (buf.trim()) r.push(...buf.split("\n").map((s) => s.trim()).filter(Boolean)); else if (end && !r.length && /^(P|H\d|DIV)$/.test(e.tagName) && !e.closest("td,th")) r.push(""); buf = ""; };
+    const walk = (x) => { for (const c of x.childNodes) if (c.nodeType === 3) buf += c.data; else if (c.nodeType !== 1) continue; else if (c.matches(B) || /^(TBODY|THEAD)$/.test(c.tagName)) { flush(); r.push(...lines(c)); } else if (c.querySelector(B)) walk(c); else buf += c.textContent; }; walk(e); flush(true); return r;
+  }; return lines(n).map((s) => powers(s.replace(/\u00a0/g, " ")));
+}
+const starts = (t) => /^\*?\s*[(\[]?(?:\p{L}|\d{1,2})[.)\]:]\s*\S/u.test(dig(t.trim()));
+/** Lines of a PDF, column by column, and its pictures. scans: pages without words. */
+export async function pdfLines(bytes, step = () => {}) {
+  const d = await openJs(bytes), pages = [], scans = [], pics = []; let lost = 0;
+  try {
+    for (let i = 1; i <= d.numPages; i++) {
+      step(i, d.numPages); const raw = await d.getPage(i), r = await readPage(raw, { ocr: "off" }); if (r.needs) { scans.push(i); raw.cleanup(); continue; }
+      const art = r.draw.pics.length || r.draw.shapes.length > 1 ? (await blocks(r.page, { its: r.items, draw: r.draw, pics: true })).blocks.filter((b) => b.type === "pic" && b.x2 - b.x > 18 && b.y2 - b.y > 14) : [], within = (t) => art.some((a) => a.words && t.x + t.w / 2 > a.x && t.x + t.w / 2 < a.x2 && t.y - t.size * 0.3 > a.y && t.y - t.size * 0.3 < a.y2);
+      // Raised and lowered letters are brought down to the line of the letter before them.
+      const lift = (t) => { const w = t.s.trim(); if (!w || w.length > 8 || /\s/.test(w) || t.ang) return t; const o = r.items.find((o) => o !== t && o.size > t.size * 1.15 && o.s.trim() && Math.abs(o.x + o.w - t.x) < o.size * 0.35 && Math.abs(o.y - t.y) < o.size * 0.62 && Math.abs(o.y - t.y) > o.size * 0.05); return o && !isRtl(o.s) ? { ...t, y: o.y, s: `${t.y < o.y ? "^" : "_"}{${w}}${/\s$/.test(t.s) ? " " : ""}` } : t; };
+      const its = r.items.filter((t) => !within(t)).map(lift), right = isRtl(its.map((t) => t.s).join(" ")), rs = rows(its, 1.1).map((q) => ({ y: q.y, z: q.size, segs: q.segs.map((g) => ({ x: g.x, x2: g.x2, t: (right || !g.runs.some((k) => k.sup || k.sub) ? g.text : g.runs.map((k, j) => { const s = k.s.trim(); return (k.sup || k.sub) && j && s && s.length < 9 && !/\s/.test(s) ? `${k.sup ? "^" : "_"}{${s}}` : k.s; }).join("")).trim() })).filter((g) => g.t) })).filter((q) => q.segs.length);
+      // Two columns: the numbers that stand at one place right of the middle go on one by one.
+      const N = rs.flatMap((q) => q.segs.flatMap((g) => { const m = QTOK.exec(g.t) || NTOK.exec(dig(g.t)); return m ? [{ x: g.x, n: +(m.length > 2 ? m[3] : m[1]), k: m.length > 2 ? m[2] + m[4] : "q" }] : []; })); let cut = 0;
+      for (const k of right ? [] : new Set(N.map((q) => q.k))) { const l = N.filter((q) => q.k === k && q.x > r.w * 0.4 && q.x < r.w * 0.72), x = min(...l.map((q) => q.x)), c = l.filter((q) => q.x < x + 14).map((q) => q.n), left = N.filter((q) => q.k === k && q.x < x - 60).map((q) => q.n); if (c.length > 1 ? c.every((n, i) => !i || n === c[i - 1] + 1) : c.length === 1 && left.length && c[0] === left.at(-1) + 1) if (!left.includes(c[0])) cut = cut ? min(cut, x - 5) : x - 5; }
+      const out = []; let a = [], b = []; const flush = () => { out.push(...a, ...b); a = []; b = []; }; for (const q of rs) { if (!cut || q.segs.some((g) => g.x < cut - 4 && g.x2 > cut + 6)) { flush(); out.push({ ...q, c: 0 }); continue; } const l = q.segs.filter((g) => g.x < cut), m = q.segs.filter((g) => g.x >= cut); if (l.length) a.push({ ...q, segs: l, c: 1 }); if (m.length) b.push({ ...q, segs: m, c: 2 }); } flush();
+      const lines = []; let open = null, was = null;
+      for (const q of out) {
+        const g = right ? [...q.segs].reverse() : q.segs, gap = was && was.c === q.c && q.y - was.y > max(q.z, was.z) * 2.1; was = q;
+        if (open && !gap && !g.some((s) => starts(s.t)) && (g.length > 1 || (!right && g[0].x > open[1].s.x - 4)) && g.every((s) => open.some((o) => Math.abs(o.s.x - s.x) < 42))) { for (const s of g) { const o = open.filter((o) => Math.abs(o.s.x - s.x) < 42).sort((a, b) => Math.abs(a.s.x - s.x) - Math.abs(b.s.x - s.x))[0]; o.l.t += " " + s.t; } continue; }
+        if (g.length > 1 && g.every((s) => starts(s.t))) { open = g.map((s) => { const l = { t: s.t, y: q.y, c: q.c }; lines.push(l); return { s, l }; }); if (gap) open[0].l.gap = true; } else { open = null; lines.push({ t: g.map((s) => s.t).join("   "), y: q.y, c: q.c, gap }); }
+      }
+      if (art.length) { const pg = await render(r.page, { scale: 2.4 }); for (const p of art) { if (pics.length >= 40) { lost++; continue; } const k = pg.scale, c = el("canvas", { width: max(1, round((p.x2 - p.x) * k)), height: max(1, round((p.y2 - p.y) * k)) }); c.getContext("2d").drawImage(pg, -p.x * k, -p.y * k); const col = cut ? ((p.x + p.x2) / 2 < cut ? 1 : 2) : 0, at = lines.findLastIndex((l) => l.y != null && (l.c === col || !l.c) && l.y <= p.y + 10); pics.push(c); lines.splice(at + 1, 0, { t: `[[pic ${pics.length}]]`, y: p.y, c: col }); } pg.width = pg.height = 0; }
+      pages.push(lines); raw.cleanup();
+    }
+  } finally { await d.loadingTask.destroy(); }
+  // The same line at the top or foot of the pages, and page numbers.
+  const edge = (l) => new Set([0, 1, l.length - 2, l.length - 1].filter((i) => l[i])), bare = (t) => dig(t).replace(/\d+/g, "#").toLowerCase().trim(), seen = {}; for (const l of pages) for (const t of new Set([...edge(l)].map((i) => bare(l[i].t)))) seen[t] = (seen[t] || 0) + 1;
+  pages.forEach((l, i) => { const e = edge(l); pages[i] = l.filter((x, j) => { if (!e.has(j) || /^\[\[/.test(x.t)) return true; const t = bare(x.t); if (/^([-–—|(\s]*(page|p\.|pg\.?|seite|página|पृष्ठ|صفحة)?[\s:|]*#(\s*(of|\/|von|de)\s*#)?[-–—|)\s]*|p\.?\s*t\.?\s*o\.?)$/.test(t)) return false; return !(seen[t] > 1 && seen[t] > pages.length / 2 && !starts(x.t) && i > 0); }); });
+  return { lines: pages.flatMap((l) => l.flatMap((x) => (x.gap ? ["", powers(x.t)] : [powers(x.t)]))), pics, scans, lost, pages: d.numPages };
+}
+
+const KEYH = /^[\s#*]*(?:the\s+)?(?:answers?\s*(?:key|sheet|list|to\b.*)|key(?:\s+to\b.*)?|marking\s+(?:scheme|key)|correct\s+answers?|उत्तर\s*(?:कुंजी|माला)|مفتاح\s+الإجابات?|(answers?|solutions?|उत्तर|الإجابات|respuestas|réponses|lösungen|ответы))\s*[:\-–.]*\s*/i;
+const letterAt = (t) => max(...SETS.map((A) => A.indexOf(t))), LET = `[A-Ha-h${SETS[2].join("")}أبجدهواабвгдеАБВГДЕ]`, PAIR = new RegExp(`(?:^|[\\s,;|])q?\\.?\\s*(\\d{1,3})\\s*[.):\\-–=]*\\s*[(\\[]?(?:(${LET})|(?<=[.):\\-–=(\\[]\\s*)([1-8]))[)\\]]?(?=$|[\\s,;.|])\\.?`, "gu");
+function pairs(line) { const s = dig(line.trim()); if (!s) return null; const r = []; let rest = s; for (const m of s.matchAll(PAIR)) { r.push({ n: +m[1], k: m[2] ? letterAt(m[2]) : m[3] - 1, num: !m[2] }); rest = rest.replace(m[0], " "); } return r.length && !rest.replace(/[\s,;.|]/g, "") ? r : null; }
+/** A list of answers at the end of a test: {from: its first line, list: [{n, k: which choice, or t: words}]}, or null. */
+export function findKey(lines) {
+  const no = (s) => { const m = QTOK.exec(s) || NTOK.exec(dig(s)); return m ? +(m.length > 2 ? m[3] : m[1]) : 0; };
+  let head = -1; for (let i = lines.length - 1; i > 0; i--) { const m = KEYH.exec(lines[i]); if (m && (m[0].length === lines[i].length || pairs(lines[i].slice(m[0].length)))) { head = i; break; } }
+  const list = [], from = (i0, first, loose) => {
+    list.length = 0; for (let i = i0; i < lines.length; i++) {
+      const s = i === i0 && first != null ? first : lines[i].trim(); if (!s || /^\[\[pic/.test(s)) continue; const p = pairs(s); if (p) { list.push(...p); continue; }
+      const a = dig(s).split(/[\s,|]+/).filter(Boolean), nums = a.filter((x) => /^\d{1,3}$/.test(x)).map(Number), j1 = lines.findIndex((x, j) => j > i && x.trim()), next = (lines[j1] || "").trim().split(/[\s,|]+/).filter((x) => new RegExp(`^[(]?${LET}[).]?$`, "u").test(x)); if (nums.length > 1 && a.length - nums.length < 3 && next.length === nums.length) { nums.forEach((n, j) => list.push({ n, k: letterAt(next[j].replace(/[().]/g, "")) })); i = j1; continue; }
+      if (!loose) return false; const m = QTOK.exec(s) || NTOK.exec(dig(s)); if (m) list.push({ n: no(s), t: one(s.slice(m[0].length).replace(/^[\s.):\-–]+/, "")) }); else if (list.at(-1)?.t != null && !isHead(s)) list.at(-1).t += "\n" + one(s);
+    } return true;
+  };
+  if (head > 0) { const m = KEYH.exec(lines[head]), before = lines.slice(0, head).map(no).filter(Boolean); if (from(head, lines[head].slice(m[0].length), true) && list.length && before.length && list[0].n <= before.at(-1) && (!m[1] || /s$/i.test(m[1].trim()) || list.filter((x) => x.k != null).length > list.length / 2)) return { from: head, list: [...list] }; }
+  let i = lines.length; while (i > 0 && (!lines[i - 1].trim() || pairs(lines[i - 1]))) i--; while (i < lines.length && !lines[i].trim()) i++; if (i > 2 && i < lines.length && from(i, null, false) && list.length >= 4 && list.every((x, j) => !x.num && (!j || x.n > list[j - 1].n))) { const before = lines.slice(0, i).map(no).filter(Boolean); if (before.length > 1 && list[0].n < before.at(-1)) return { from: i, list: [...list] }; } return null;
+}
+/** Writes choices in the way this page reads them, each on a line of its own: 1) 2) 3) under a question, [A], A:, A. without a space, several on one line, a) c) b) d) in two columns. -> {lines, nos: [[line, number in the file]], signs} */
+export function tidyTest(input) {
+  let L = input.flatMap((s) => { s = s.replace(/^\s+|\s+$/g, "").replace(BUL, "- "); const p = s.split(/\t+| {3,}/); return p.length > 1 && p.slice(1).every((t) => starts(t) && !/^[(\[]\d+[)\]]$/.test(t.trim())) ? p.map((t) => t.trim()) : [s]; }), signs = "";
+  /** Cuts a line at each next sign of a row: abc, or 1 2 3. */
+  const inline = (s, A, least) => { const d = dig(s), P = []; let k = 0, at = 0, sty = null; while (k < A.length) { const re = new RegExp(`(^|\\s)(\\*?)([(\\[]?)${A[k]}([.)\\]])\\s*(?=\\S)(?!\\d*[.,]\\d)`, "g"); re.lastIndex = max(0, at - 1); let m; while ((m = re.exec(d)) && sty && m[3] + m[4] !== sty); if (!m) break; sty ??= m[3] + m[4]; P.push({ i: m.index + m[1].length, e: re.lastIndex, star: m[2] }); at = re.lastIndex; k++; } return P.length < least ? null : { lead: s.slice(0, P[0].i).trim(), l: P.map((p, i) => `${p.star}${"abcdefgh"[i]}) ${s.slice(p.e, P[i + 1]?.i).trim()}`) }; };
+  const DIG = [..."12345678"], tok = (s) => { let m = QTOK.exec(s); if (m) return { q: true, n: +m[1], s: "q" }; m = NTOK.exec(dig(s)); return m && { n: +m[3], s: m[2] + m[4], len: m[0].length, star: m[1] }; }, T = L.map(tok), Q = T.filter((t) => t?.q).length > 1 ? "q" : T.find((t) => t)?.s, res = [], nos = []; let last = 0, c = 0, cs = "", usual = 0, headed = true;
+  // Rules at the top that are numbered as well are no questions.
+  { const i = L.findIndex((s) => INSTR.test(s)), n = i >= 0 ? T.findIndex((t, j) => j > i && t?.n === 1) : -1, again = n >= 0 ? T.findIndex((t, j) => j > n && t?.n === 1) : -1; if (n >= 0 && again > n && L.slice(i + 1, n).every((s) => !s) && !T.slice(0, i).some(Boolean) && !L.slice(n, again).some((s) => lettered(one(s)) || /[?؟]/.test(s)) && T.slice(n, again).filter(Boolean).every((t, j) => t.n === j + 1)) for (let j = n; j < again; j++) if (T[j]) { L[j] = "– " + L[j].slice(T[j].len || 0).trim(); T[j] = null; } }
+  const runs = (i) => { let k = 0, j = i; for (; j < L.length; j++) { const t = T[j]; if (isHead(L[j])) return k > 1 && k < 9 ? k : 0; if (!t || t.s !== Q) continue; if (t.n === k + 1) k++; else break; } return (k > 1 && k < 9 && (j >= L.length || T[j].n === last + 1)) || (k > last && T[j]?.n === 1) ? k : 0; };
+  L.forEach((s, i) => {
+    const t = T[i], quest = (n) => { last = n; if (c > 1) usual ||= c; c = 0; headed = false; nos.push([res.length, n]); let l = null, rest = s; for (const A of ["abcdefgh", "ABCDEFGH"]) if ((l = inline(s, [...A], 3))) break; if (!l) { const m = QTOK.exec(s) || NTOK.exec(dig(s)), len = m ? m[0].length : 0; l = inline(s.slice(len), DIG, 3); if (l) { l.lead = s.slice(0, len) + " " + l.lead; signs ||= "1"; } } if (l && l.lead.length > 3) res.push(l.lead, ...l.l); else res.push(rest); };
+    const pick = () => { signs ||= "1"; const l = inline(s, DIG.slice(t.n - 1), 1), put = (x, j) => `${x.replace(/^(\*?)\w\)/, (m, a) => `${a || ""}${"abcdefgh"[t.n - 1 + j]})`)}`; if (l && !l.lead && l.l.length) { res.push(...l.l.map(put)); c = t.n - 1 + l.l.length; } else { res.push(`${t.star || ""}${"abcdefgh"[t.n - 1]}) ${s.slice(t.len).trim()}`); c = t.n; } cs = t.s; };
+    if (!s) return res.push(s); if (!t) { if (isHead(s)) { headed = true; c = 0; } return res.push(s); }
+    if (t.s !== Q) { if (!t.q && last && !headed && t.n < 9 && (t.n === 1 || (c && t.n === c + 1 && t.s === cs))) return pick(); return t.n === last + 1 || t.q ? quest(t.n) : res.push(s); }
+    if (c && cs === t.s && t.n === c + 1 && t.n < 9 && !(t.n === last + 1 && usual && c >= usual)) return pick(); if (t.n === 1 && last && !headed && runs(i)) return pick(); quest(t.n);
+  });
+  // A. without a space, [A], A: and A - are only taken where the next letter follows in the same way.
+  const odd = (s) => { const m = /^(\*?)([(\[]?)([A-Ha-h])([.\]:)]|\s[-–])\s*(?=\S)/.exec(s); return m && { k: m[3].toLowerCase().charCodeAt(0) - 97, s: m[2] + m[4].trim(), up: m[3] < "a", len: m[0].length, star: m[1] }; }, O = res.map(odd), near = (i, by) => { for (let j = i + by, n = 0; res[j] != null && n < 4; j += by) { if (!res[j]) continue; n++; if (O[j] && O[j].s === O[i].s && O[j].up === O[i].up && O[j].k === O[i].k + by) return true; } return false; };
+  let l2 = res.map((s, i) => { const o = O[i]; if (!o || lettered(one(s))) return s; const same = new RegExp(`\\s${o.s[0] === "[" ? "\\[" : ""}${String.fromCharCode((o.up ? 65 : 97) + o.k + 1)}${o.s.at(-1).replace(/[.\])]/, "\\$&")}`).test(s); if (!(near(i, 1) || near(i, -1) || same)) return s; let t = s; if (o.s !== "." || same) t = t.replace(/(^|\s)(\*?)\[?([A-Ha-h])(?:[\]:.]|\s[-–])\s*(?=\S)/g, (m, a, b, c) => `${a}${b}${c}) `); return t === s ? `${o.star}${s[o.star.length + (o.s.length > 1 ? 1 : 0)]}) ${s.slice(o.len)}` : t; });
+  // a) c) b) d), as they come from two columns. Empty lines before choices go.
+  const isC = (s) => s && /^\*?\(?(\p{L})[.)]/u.test(s) && !!lettered(one(s)), keepL = l2.map((s, i) => { if (s) return true; let a = i - 1, b = i + 1; while (a >= 0 && !l2[a]) a--; while (b < l2.length && !l2[b]) b++; return !(a >= 0 && isC(l2[b])); }), to = []; { let k = 0; keepL.forEach((v, i) => { to[i] = k; if (v) k++; }); } l2 = l2.filter((_, i) => keepL[i]); for (const x of nos) x[0] = to[x[0]];
+  for (let i = 0; i < l2.length; i++) { const g = []; while (l2[i + g.length]) { const s = l2[i + g.length], m = /^(\*?)([(]?)(\p{L})([.)])/u.exec(s), k = m ? letterAt(m[3]) : -1; if (k < 0 || (g.length && g[0].y !== m[2] + m[4])) break; g.push({ s, k, y: m[2] + m[4] }); } if (g.length > 2 && new Set(g.map((x) => x.k)).size === g.length && g.every((x) => x.k < g.length) && g.some((x, j) => x.k !== j)) { g.sort((a, b) => a.k - b.k); g.forEach((x, j) => (l2[i + j] = x.s)); } if (g.length) i += g.length - 1; }
+  return { lines: l2, nos, signs };
+}
+/** Numbers of the questions whose choices are not clear: one alone, an empty one, two the same, one fewer than all others have, or letters left in the text. */
+export function unclear(items) {
+  const q = items.filter((x) => x.type === "q" && !x.parts), m = q.filter((x) => x.items.length > 1), n = {}; for (const x of m) n[x.items.length] = (n[x.items.length] || 0) + 1; const [usual, times] = Object.entries(n).sort((a, b) => b[1] - a[1])[0] || [0, 0], sure = m.length > 3 && times > m.length * 0.6, most = m.length > 4 && m.length > q.length * 0.85;
+  return [...new Set(q.filter((x) => { const l = x.items.map((i) => i.t.toLowerCase().trim()); return l.length === 1 || l.some((t, i) => !t && !x.pics.length) || new Set(l.filter(Boolean)).size < l.filter(Boolean).length || (l.length > 1 && sure && l.length < usual && !l.every((t) => YES.test(t))) || (!l.length && most && !x.ans) || [x.text, ...x.items.map((i) => i.t)].some((t) => /(^|\s)[(\[]?[b-dB-D][)\]]\s*\S/.test(t)); }).map((x) => x.no))];
+}
+/** The numbers the questions had in the file: [[text, number]], so that they are found again after changes. nos: [[line, number]] */
+export const oldNumbers = (items, nos) => items.filter((x) => x.type === "q" && !x.or).map((q) => [q.text, nos.find(([l]) => l >= q.s && l <= q.e)?.[1] ?? q.no]);
+/** Puts a list of answers to the questions. was: from oldNumbers(). -> {n: how many, left: numbers that did not fit} */
+export function useKey(items, list, was) {
+  const qs = items.filter((x) => x.type === "q" && !x.or), old = qs.map((q, i) => (was[i]?.[0] === q.text ? was[i] : was.find((x) => x[0] === q.text) || (was.length === qs.length && was[i]))?.[1] ?? q.no), left = []; let at = -1, n = 0;
+  for (const a of list) { let i = old.findIndex((v, j) => j > at && v === a.n); if (i < 0) i = old.indexOf(a.n); const q = qs[i]; if (!q) { left.push(a.n); continue; } at = i; const c = q.items.length > 0 && !q.parts; let k = a.k; if (c && a.t != null) { k = q.items.findIndex((x) => x.t.toLowerCase() === a.t.toLowerCase()); if (k < 0) { const m = /^\(?(\p{L}|\d)[).:]/u.exec(dig(a.t)); k = m ? (/\d/.test(m[1]) ? m[1] - 1 : letterAt(m[1])) : -1; } } if (c) { if (!q.items[k]) { left.push(a.n); continue; } q.items.forEach((x, j) => (x.ok = j === k)); } else { const t = a.t ?? (a.num ? String(a.k + 1) : "abcdefgh"[a.k]); if (!t) { left.push(a.n); continue; } q.ans = t; } n++; } return { n, left };
 }

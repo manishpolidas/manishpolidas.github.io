@@ -1,7 +1,7 @@
 // One visual page editor: a pdf.js viewer with movable objects on top, saved as real PDF content.
 // viewer, editor and desk are also used by redact.js and forms.js.
 import { $$, el, uid, L, FAM, UserError, openJs, openLib, savePdf, render, items, rows, visual, rgbOf, drawLine, measure, embedPic, loadImage, canvasOf, toBytes, pages as pageList, plural, size as bytesText, stem, out, tick, content } from "./core.js";
-import { dropzone, dialog, meter, results, toast, field } from "./ui.js";
+import { dropzone, dialog, meter, results, toast, field, pickPages } from "./ui.js";
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const r2 = (n) => Math.round(n * 100) / 100;
@@ -251,7 +251,8 @@ export function editor(v, cfg) {
   ed.spread = async () => {
     const o = get(); if (!o) return; stopEdit();
     const inp = el("input", { type: "text", placeholder: "all", "aria-label": "Pages", autocomplete: "off" }), bad = el("p.bad", { hidden: true, role: "alert" });
-    const ix = await dialog("Copy to other pages", el("div", {}, field("Pages", inp, "Such as 2-5, 8, last. Leave empty for every page."), bad), [{ label: "Copy", value: () => { try { return pageList(inp.value, v.n); } catch (e) { bad.textContent = e.message; bad.hidden = false; return false; } } }, { label: "Cancel", ghost: true, value: () => null }]);
+    const row = field("Pages", inp, "Such as 2-5, 8, last. Leave empty for every page."), pk = pickPages(inp, true); row.append(pk.box); pk.files([{ pdf: true, name: "this file", pages: v.n, js: v.doc }]);
+    const ix = await dialog("Copy to other pages", el("div", {}, row, bad), [{ label: "Copy", value: () => { try { return pageList(inp.value, v.n); } catch (e) { bad.textContent = e.message; bad.hidden = false; return false; } } }, { label: "Cancel", ghost: true, value: () => null }]);
     if (!ix) return; const to = [...new Set(ix)].filter((i) => i !== o.p);
     ed.objs = [...ed.objs, ...to.map((p) => ed.copyOf(o, p, 0))]; draw(); ed.commit(); toast(`Copied to ${plural(to.length, "page")}.`);
   };

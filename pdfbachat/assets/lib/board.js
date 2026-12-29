@@ -1,6 +1,6 @@
 // Whiteboard: an endless canvas kept in this browser, with optional direct sharing (rtc.js).
 import { L, el, uid, out, download, esc, openJs, render, pages, loadImage, toBytes, drawLine, savePdf, rgbOf, plural, UserError, intake } from "./core.js";
-import { toast, dialog, askPassword, errorText } from "./ui.js";
+import { toast, dialog, askPassword, errorText, pickPages } from "./ui.js";
 import { button, put } from "./kit.js";
 import { connector, talker } from "./rtc.js";
 
@@ -224,8 +224,8 @@ const board = { mount(root) {
   }
   async function which(p) {
     if (p.pages === 1) return [0];
-    const i = el("input", { type: "text", value: `1-${Math.min(10, p.pages)}`, "aria-label": "Pages" }), bad = el("p.bad", { hidden: true });
-    return dialog("Which pages?", el("div", {}, el("p", {}, `“${p.name}” has ${plural(p.pages, "page")}. They are placed as pictures, up to 40 at a time.`), i, bad), [{ label: "Add pages", value: () => { try { const r = [...new Set(pages(i.value, p.pages))]; if (r.length > 40) throw new UserError("Choose up to 40 pages."); return r; } catch (e) { bad.hidden = false; bad.textContent = errorText(e); return false; } } }, { label: "Cancel", ghost: true, value: () => null }]);
+    const i = el("input", { type: "text", value: `1-${Math.min(10, p.pages)}`, "aria-label": "Pages" }), bad = el("p.bad", { hidden: true }), pk = pickPages(i, true); pk.files([p]);
+    return dialog("Which pages?", el("div", {}, el("p", {}, `“${p.name}” has ${plural(p.pages, "page")}. They are placed as pictures, up to 40 at a time.`), pk.box, bad), [{ label: "Add pages", value: () => { try { const r = [...new Set(pages(i.value, p.pages))]; if (r.length > 40) throw new UserError("Choose up to 40 pages."); return r; } catch (e) { bad.hidden = false; bad.textContent = errorText(e); return false; } } }, { label: "Cancel", ghost: true, value: () => null }]);
   }
   async function take(list) {
     const add = []; let [x, y] = mid(); x -= 260; y -= 200; info.textContent = "Adding…";

@@ -9,7 +9,7 @@ const sizeOpts = Object.keys(SIZES).map((k) => [k, k]);
 const POS = [["tl", "Top left"], ["tc", "Top centre"], ["tr", "Top right"], ["ml", "Middle left"], ["mc", "Centre"], ["mr", "Middle right"], ["bl", "Bottom left"], ["bc", "Bottom centre"], ["br", "Bottom right"]];
 const EDGE = POS.filter(([k]) => k[0] !== "m");
 const FONTS = [["sans", "Sans (Helvetica)"], ["serif", "Serif (Times)"], ["mono", "Typewriter (Courier)"]];
-const rangeOpt = { id: "pages", label: "Pages", type: "text", placeholder: "All", hint: "For example 1-3, 5, 8-last, odd or even. Empty means every page." };
+const rangeOpt = { id: "pages", label: "Pages", type: "text", placeholder: "All", hint: "For example 1-3, 5, 8-last, odd or even. Empty means every page.", pick: true };
 const range = (s, n) => pages(String(s || "").replace(/\s*([-–])\s*/g, "$1"), n);
 const pdfOut = async (name, doc, extra) => out(name, await savePdf(doc), extra);
 const clean = (s) => String(s).replace(/[\\/:*?"<>|\x00-\x1f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 80) || "untitled";
@@ -377,7 +377,7 @@ const split = {
   opts: [
     { id: "mode", label: "Split", type: "select", options: [["every", "Every page on its own"], ["n", "Every few pages"], ["ranges", "Page ranges I type"], ["size", "By file size"], ["marks", "At bookmarks"], ["blank", "At blank pages"], ["text", "Where a text appears"]] },
     { id: "n", label: "Pages in each file", type: "number", def: 2, min: 1, step: 1, show: (o) => o.mode === "n" },
-    { id: "ranges", label: "Ranges", type: "text", placeholder: "1-3; 4-6; 7, 9", hint: "A semicolon starts a new file. 7, 9 puts both pages in one file.", show: (o) => o.mode === "ranges" },
+    { id: "ranges", label: "Ranges", type: "text", placeholder: "1-3; 4-6; 7, 9", hint: "A semicolon starts a new file. 7, 9 puts both pages in one file.", pick: "groups", show: (o) => o.mode === "ranges" },
     { id: "mb", label: "Largest size (MB)", type: "number", def: 5, min: 0.05, step: 0.05, show: (o) => o.mode === "size" },
     { ...blankOpt, show: (o) => o.mode === "blank" },
     { id: "drop", label: "Leave the blank pages out", type: "check", def: true, show: (o) => o.mode === "blank" },
@@ -452,7 +452,7 @@ const half = {
 };
 const extract = {
   each: true, action: "Extract pages",
-  opts: [{ ...rangeOpt, placeholder: "1-3, 5, 8-last", hint: "Pages come out in the order you type them. odd and even also work." }, { id: "each", label: "Save as", type: "select", options: [["one", "One PDF"], ["many", "One PDF for each page"]] }],
+  opts: [{ ...rangeOpt, placeholder: "1-3, 5, 8-last", hint: "Pages come out in the order you type them. odd and even also work.", pick: "order" }, { id: "each", label: "Save as", type: "select", options: [["one", "One PDF"], ["many", "One PDF for each page"]] }],
   async run({ file, opts: o, progress }) {
     if (!o.pages.trim()) throw new UserError("Type which pages to take, for example 2-4, 7.");
     const src = await openLib(file.bytes), n = src.getPageCount(), ix = range(o.pages, n);

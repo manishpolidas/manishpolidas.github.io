@@ -116,9 +116,9 @@ function frame(root, { tool, action, local, only, opts = [], md, extraChars, run
   let ctl;
   const rd = reader((x, o, p) => { text = null; go.disabled = true; res.hidden = true; return readDoc(x, p, { md, ...o }); }), said = el("p.note", { hidden: true });
   rd.done = (x, t) => { f = x; text = t; rd.scans = t.scanned.length > 0; said.textContent = ocrNote(t, rd.langs); said.hidden = !said.textContent; go.disabled = false; eng.draw(); };
-  const sh = shell(root, { onfile: (x) => { said.hidden = true; rd.open(x); } });
+  const sh = shell(root, { onfile: (x) => { said.hidden = true; fl.files([x]); rd.open(x); } });
   const what = () => { if (!text) return null; try { return measured(picked(text, fl.val.range), extraChars?.()); } catch { return { pages: 0, chars: 0 }; } };
-  const fl = fields([{ id: "range", label: "Pages", type: "text", placeholder: "All pages", hint: "Example: 1-5, 8, 12-last" }, ...opts.map((o) => ({ ...o, show: o.on ? () => eng?.kind === o.on : o.show }))], () => eng.draw());
+  const fl = fields([{ id: "range", label: "Pages", type: "text", placeholder: "All pages", hint: "Example: 1-5, 8, 12-last", pick: true }, ...opts.map((o) => ({ ...o, show: o.on ? () => eng?.kind === o.on : o.show }))], () => eng.draw());
   eng = engine({ local, only, verb: action, what, onchange: () => eng && refresh() });
   const refresh = () => { fl.set("range", fl.val.range); };
   let busy = false; const once = eng.draw; eng.draw = () => { if (busy) return; busy = true; once(); busy = false; };

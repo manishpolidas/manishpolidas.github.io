@@ -4,7 +4,7 @@ import { PROSE, cut, docxOf, docxPics, epubOf, htmlOf, merged, numberLists, numb
 import { Tiff } from "./tiff-out.js";
 
 /* ---------- Shared options ---------- */
-const PAGES = { id: "pages", label: "Pages", type: "text", placeholder: "All, or 1-3, 5, 8-last" };
+const PAGES = { id: "pages", label: "Pages", type: "text", placeholder: "All, or 1-3, 5, 8-last", pick: "order" };
 const ALLDPI = [72, 100, 150, 200, 300, 400, 600];
 const DPI = (def, list, show) => ({ id: "dpi", label: "Sharpness", hint: "150 for screens, 300 for print", type: "select", def: String(def), options: list.map((d) => [String(d), d + " dpi"]), show });
 const OCR = [
@@ -30,7 +30,7 @@ const open = async (f, fn) => { const d = await openJs(f.bytes); try { return aw
 
 /* ---------- Pictures of pages ---------- */
 const picTool = (ext, opts) => ({
-  each: true, opts: [PAGES, DPI(150, ALLDPI), ...opts], action: "Make pictures",
+  each: true, opts: [{ ...PAGES, pick: true }, DPI(150, ALLDPI), ...opts], action: "Make pictures",
   run: ({ file: f, opts: o, progress }) => open(f, async (d) => {
     const ix = pages(o.pages, d.numPages), res = [];
     for (const [k, i] of ix.entries()) {
@@ -106,7 +106,7 @@ function canvasFrom(g) {
 }
 const extract = {
   each: true, action: "Find pictures",
-  opts: [PAGES, { id: "min", label: "Skip small pictures", hint: "Icons, lines and bullets", type: "select", def: "40", options: [["0", "Keep all"], ["40", "Under 40 px"], ["100", "Under 100 px"], ["300", "Under 300 px"]] }, { id: "fmt", label: "Pictures that are not JPG", hint: "JPG photos come out exactly as stored", type: "select", def: "png", options: [["png", "Save as PNG"], ["jpg", "Save as JPG"]] }],
+  opts: [{ ...PAGES, pick: true }, { id: "min", label: "Skip small pictures", hint: "Icons, lines and bullets", type: "select", def: "40", options: [["0", "Keep all"], ["40", "Under 40 px"], ["100", "Under 100 px"], ["300", "Under 300 px"]] }, { id: "fmt", label: "Pictures that are not JPG", hint: "JPG photos come out exactly as stored", type: "select", def: "png", options: [["png", "Save as PNG"], ["jpg", "Save as JPG"]] }],
   async run({ file: f, opts: o, progress }) {
     const P = await L.lib(), doc = await openLib(f.bytes), np = doc.getPageCount(), ix = pages(o.pages, np), N = (s) => P.PDFName.of(s), ctx = doc.context, found = [], seen = new Set(), dims = new Set(), min = +o.min; let small = 0, big = 0;
     const text = (v) => (v instanceof P.PDFName ? v.decodeText() : ""), num = (v) => v?.asNumber?.() || 0;

@@ -168,9 +168,9 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
 }
 
 /* ---------- Options ---------- */
-/** opts: [{id,label,hint,type:select|number|text|area|check|color|range|file|date|password,def,options:[[v,label]],min,max,step,unit,placeholder,accept,show:(o)=>bool}] */
+/** opts: [{id,label,hint,type:select|number|text|area|check|color|range|file|date|password,def,options:[[v,label]],min,max,step,unit,placeholder,accept,show:(o)=>bool,pick: page numbers, so "Pick pages" stands beside it: true, "order" or "groups", see pick.js}] */
 export function fields(opts, onchange) {
-  const val = {}, rows = [], box = el("div.flds");
+  const val = {}, rows = [], picks = [], box = el("div.flds");
   for (const o of opts) {
     if (o.type === "head") { const h = el("h3", {}, o.label); box.append(h); rows.push([o, h]); continue; }
     const id = "o-" + o.id + "-" + uid(); let i;
@@ -182,14 +182,22 @@ export function fields(opts, onchange) {
     const ro = o.type === "range" && el("output", {}, val[o.id] + (o.unit || ""));
     const read = () => { val[o.id] = o.type === "check" ? i.checked : o.type === "file" ? i.files[0] || null : o.type === "number" || o.type === "range" ? (i.value === "" ? null : Math.min(o.max ?? Infinity, Math.max(o.min ?? -Infinity, +i.value))) : i.value; if (ro) ro.textContent = i.value + (o.unit || ""); upd(); onchange?.(val, o.id); };
     i.addEventListener(o.type === "select" || o.type === "check" || o.type === "file" ? "change" : "input", read);
-    const r = el("div.fld" + (o.type === "check" ? ".ck" : o.type === "area" ? ".ar" : o.wide || o.type === "file" || o.type === "text" || o.type === "password" ? ".wide" : ""), {}, el("label", { for: id }, o.label, ro && " ", ro, o.hint && el("small", {}, o.hint)), i);
+    const p = o.pick && pickPages(i, o.pick); if (p) picks.push(p);
+    const r = el("div.fld" + (o.type === "check" ? ".ck" : o.type === "area" ? ".ar" : o.wide || o.type === "file" || o.type === "text" || o.type === "password" ? ".wide" : ""), {}, el("label", { for: id }, o.label, ro && " ", ro, o.hint && el("small", {}, o.hint)), p ? p.box : i);
     box.append(r); rows.push([o, r, i, ro]);
   }
   const upd = () => { for (const [o, r] of rows) r.hidden = o.show ? !o.show(val) : false; };
   upd();
-  return { box, val, set(id, v) { const r = rows.find((x) => x[0].id === id); val[id] = v; if (r[0].type === "check") r[2].checked = v; else r[2].value = v; if (r[3]) r[3].textContent = v + (r[0].unit || ""); upd(); onchange?.(val, id); } };
+  return { box, val, files(list) { for (const p of picks) p.files(list); }, set(id, v) { const r = rows.find((x) => x[0].id === id); val[id] = v; if (r[0].type === "check") r[2].checked = v; else r[2].value = v; if (r[3]) r[3].textContent = v + (r[0].unit || ""); upd(); onchange?.(val, id); } };
 }
 export const field = (label, input, hint) => { input.id ||= "f-" + uid(); return el("div.fld", {}, el("label", { for: input.id }, label, hint && el("small", {}, hint)), input); };
+
+/** A field for page numbers with "Pick pages" beside it, once a PDF is open. The field stays the only place the numbers are kept. how: true, "order" or "groups", see pick.js. */
+export function pickPages(i, how) {
+  let list = [], mod; const no = el("p.bad", { hidden: true, role: "alert" }, "The page pictures did not load. Check your connection, or type the numbers.");
+  const b = el("button.btn.ghost.small", { type: "button", hidden: true, onclick: async () => { try { mod = await import("./pick.js"); no.hidden = true; mod.pick({ b, i, box, how }, list); } catch (e) { console.warn(e); no.hidden = false; } } }, "Pick pages"), box = el("div.pk-in", {}, i, b, no);
+  return { box, files(l) { list = l.filter((x) => x.pdf && x.pages); b.hidden = !list.length; mod?.changed(b, list); } };
+}
 
 /* ---------- Handing a file to the next tool ---------- */
 // One store, still version 1, so a tab left open on an older copy of the site keeps working. Key "next" is a handover, "desk:<time>:<id>" is a paper on the home desk.
@@ -295,7 +303,7 @@ export function runner(root, def, tool) {
       return li;
     }));
     go.disabled = running || files.length < (def.min || 1); res.hidden = true; same?.(); busy(files.length);
-    def.onfiles?.(files, f);
+    f.files(files); def.onfiles?.(files, f);
   }
   /** on: a batch that was stopped, to be carried on: {at: next file, outs, notes, left, html}. */
   async function run(on) {

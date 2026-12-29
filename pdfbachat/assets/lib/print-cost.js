@@ -47,7 +47,7 @@ export function writer(list) {
 }
 
 /* ---------- Counting what plan() laid out ---------- */
-/** P: what plan() gives. -> {all, black, colour, unknown, little, empty, odd}, sides or sheets of all copies. */
+/** P: what plan() gives. -> {all, black, colour, unknown, little, empty}, sides or sheets of all copies. */
 export function tally(P, o, sheets) {
   const t = { all: 0, black: 0, colour: 0, unknown: 0, little: 0, empty: 0 }, step = sheets && o.sides === 2 ? 2 : 1; if (!P.pages) return t;
   for (let i = 0; i < P.sides.length; i += step) {
@@ -56,9 +56,9 @@ export function tally(P, o, sheets) {
   }
   return t;
 }
-/** -> {n: the sum, part: some of it has no price yet, miss: which} */
+/** -> {n: the sum, miss: the kind that has sides but no price}. A side not looked at yet costs at least the lower price; with one price only, nothing can be said about it. */
 function worth(t, r, copies) {
-  const { b, c, x } = r, u = b == null ? c : c == null || b < c ? b : c, N = BigInt;
+  const { b, c, x } = r, u = b == null || c == null ? null : b < c ? b : c, N = BigInt;
   return { black: N(t.black) * (b ?? 0n), colour: N(t.colour) * (c ?? 0n), unknown: N(t.unknown) * (u ?? 0n), other: N(copies) * (x ?? 0n), get n() { return this.black + this.colour + this.unknown + this.other; }, miss: t.black && b == null ? "black" : t.colour && c == null ? "colour" : "" };
 }
 
@@ -76,7 +76,8 @@ export function printCost({ set, again }) {
   const tid = "pc-" + uid(), tickBox = el("input", { type: "checkbox", id: tid, checked: st.sheets, onchange: () => { st.sheets = tickBox.checked; save(); show(); } });
   const big = el("b"), sub = el("span"), sum = el("p.pc-sum", { role: "status", tabindex: "-1" }, big, sub), peek = el("span.pc-peek"), read = el("div"), rows = el("tbody"), foot = el("tfoot"), table = el("table.pc-t", { hidden: true }, el("caption.vh", {}, "How the sum is made"), el("thead.vh", {}, el("tr", {}, ["What", "Price of one", "Together"].map((t) => el("th", { scope: "col" }, t)))), rows, foot), says = el("div.pc-says"), tips = el("div.pc-tips");
   const box = el("details.plus.pc", {}, el("summary", {}, el("span", {}, "What will it cost?"), peek), sum, el("div.pc-two", {}, F.black.box, F.colour.box), hint, read, el("div.fld.ck", {}, el("label", { for: tid }, "The shop counts sheets, not sides"), tickBox), F.other.box, table, says, tips, el("p.small", {}, "The shop’s own count is the one that matters. Prices you type stay in this browser."));
-  const put = (n, ...k) => n.replaceChildren(...k.flat().filter(Boolean)), text = (n, t) => { if (n.textContent !== t) n.textContent = t; };
+  /** New content only when it reads otherwise: a button that is replaced while it is pressed never hears the click. */
+  const put = (n, ...k) => { const f = document.createDocumentFragment(); f.append(...k.flat().filter(Boolean)); if (f.textContent !== n.textContent) n.replaceChildren(f); }, text = (n, t) => { if (n.textContent !== t) n.textContent = t; };
 
   function tip(words, label, id, v, old, said) {
     return el("div", {}, el("p", {}, words), button(label, () => { set(id, v); toast(said, { label: "Undo", run: () => set(id, old) }); sum.focus({ preventScroll: true }); }));
@@ -94,8 +95,8 @@ export function printCost({ set, again }) {
     if (!P.pages) return blank("Every page is left out, so there is nothing to print."); if (wrong) return blank(bad || "The sum comes here when the prices can be read."); if (!pb && !pc) return blank("Type what the shop asks. The sum comes here.");
     if (w.miss && !(w.miss === "black" ? t.colour : t.black) && !t.unknown) return blank(`${w.miss === "black" ? "No page has colour" : one(t.colour, `The ${unit} has colour`, `All ${m(t.colour)} have colour`)}. Type the price for ${w.miss}.`);
     const lead = looking ? "At least " : "About "; if (big.textContent !== lead + W.sum(w.n)) put(big, lead, B(W.sum(w.n))); text(sub, looking ? `Still looking at page ${W.count(Math.min(look.n, look.done + 1))} of ${W.count(look.n)}.` : w.miss ? `${m(t[w.miss], w.miss)} ${one(t[w.miss], "is", "are")} not in this sum. Type the price for ${w.miss}.` : `For ${m(t.all)}, ${W.count(o.copies)} ${one(o.copies, "copy", "copies")}.`); sum.classList.add("pc-on"); put(peek, lead, B(W.sum(w.n)));
-    const row = (a, p, v) => el("tr", {}, el("th", { scope: "row" }, a), el("td", {}, p && [B(W.each(p)), " each"]), el("td", {}, B(W.sum(v))));
-    const rs = [t.black > 0 && pb && row(m(t.black, "black"), pb, w.black), t.colour > 0 && pc && row(m(t.colour, "colour"), pc, w.colour), t.unknown > 0 && row(`${m(t.unknown)} not looked at yet, at least`, r.b == null ? pc : r.c == null || r.b < r.c ? pb : pc, w.unknown), px && w.other > 0n && row(`Other costs, ${W.count(o.copies)} ${one(o.copies, "copy", "copies")}`, px, w.other)].filter(Boolean);
+    const row = (a, p, v) => el("tr", {}, el("th", { scope: "row" }, a), el("td", {}, p && [B(W.each(p)), " each"]), el("td", {}, v != null && B(W.sum(v))));
+    const rs = [t.black > 0 && pb && row(m(t.black, "black"), pb, w.black), t.colour > 0 && pc && row(m(t.colour, "colour"), pc, w.colour), t.unknown > 0 && (r.b != null && r.c != null ? row(`${m(t.unknown)} not looked at yet, at least`, r.b < r.c ? pb : pc, w.unknown) : row(`${m(t.unknown)} not looked at yet`, null, null)), px && w.other > 0n && row(`Other costs, ${W.count(o.copies)} ${one(o.copies, "copy", "copies")}`, px, w.other)].filter(Boolean);
     put(rows, rs); put(foot, rs.length > 1 && el("tr", {}, el("th", { scope: "row", colspan: "2" }, "Together"), el("td", {}, B(W.sum(w.n))))); table.hidden = !rs.length;
     const gap = r.b != null && r.c != null ? r.c - r.b : 0n, odd = !o.grey && new Set(P.sides.flatMap((s) => s.cells.map((c) => c.p)).filter((p) => p.odd)).size;
     put(says, by && o.sides === 2 && t.colour > 0 && el("p", {}, "A sheet with colour on one side is counted as a colour sheet."),

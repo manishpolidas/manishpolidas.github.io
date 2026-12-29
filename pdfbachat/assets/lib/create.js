@@ -97,7 +97,7 @@ const createPdf = { mount(root, tool) {
     try { localStorage.setItem(KEY, JSON.stringify({ html: page.innerHTML, opts: f.val })); state.textContent = "Draft kept in this browser"; warned = false; } catch { state.textContent = "Draft not kept: it is too large"; if (!warned) toast("This document is too large to keep as a draft. Save the PDF before you leave."); warned = true; }
   }
   const used = () => page.innerText.replace(/\s/g, "").length > 0 || !!$("img", page);
-  async function load(html, name) { if (used() && page.innerHTML !== load.last && !(await dialog("Replace what is on the page?", el("p", {}, "The text you have now will be lost."), [{ label: "Replace", value: () => true }, { label: "Keep it", ghost: true }]))) return; page.innerHTML = html; load.last = page.innerHTML; if (name) f.set("name", name); store(); if (letter) toEditor(); page.focus(); }
+  async function load(html, name, size) { if (used() && page.innerHTML !== load.last && !(await dialog("Replace what is on the page?", el("p", {}, "The text you have now will be lost."), [{ label: "Replace", value: () => true }, { label: "Keep it", ghost: true }]))) return; page.innerHTML = html; load.last = page.innerHTML; if (name) f.set("name", name); if (size) { f.set("size", size); frame(); } store(); if (letter) toEditor(); page.focus(); }
   const open = dropzone({ accept: ".docx,.html,.htm,.txt,.md", small: true, label: "Open a document", onfiles: async ([x]) => {
     try {
       const O = await import("./office-in.js"), nm = x.name.replace(/\.[^.]+$/, ""); let h;

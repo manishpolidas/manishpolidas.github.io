@@ -1,6 +1,7 @@
 // One visual page editor: a pdf.js viewer with movable objects on top, saved as real PDF content.
 // viewer, editor and desk are also used by redact.js and forms.js.
 import { $$, el, uid, L, FAM, UserError, openJs, openLib, savePdf, render, items, rows, visual, rgbOf, drawLine, measure, embedPic, loadImage, canvasOf, toBytes, pages as pageList, plural, size as bytesText, stem, out, tick, content, seen } from "./core.js";
+import { stepsBy, touched, again, calm, fromRight } from "./steps-by.js";
 import { dropzone, dialog, meter, results, toast, field, pickPages, trackLate } from "./ui.js";
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -12,7 +13,7 @@ const ICONS = {
   initials: "M4 18L8 6l4 12M5.500 14h5M15 18V6h2.500a3 3 0 010 6H15M15 12h3a3 3 0 010 6h-3", date: "M4 5h16v15H4zM4 10h16M8 3v4M16 3v4", tick: "M4 13l5 5L20 6", cross: "M6 6l12 12M18 6L6 18", dot: "M12 8a4 4 0 100 8 4 4 0 000-8z", stamp: "M9 13c1-3-1-4-1-6a4 4 0 018 0c0 2-2 3-1 6h4v4H5v-4zM5 20h14",
   whiteout: "M4 15L14 5l6 6-8 8H8zM9 10l6 6M8 19h12", rect: "M4 6h16v12H4z", ellipse: "M12 5c5 0 9 3 9 7s-4 7-9 7-9-3-9-7 4-7 9-7z", line: "M5 19L19 5", arrow: "M5 19L19 5M10 5h9v9", pen: "M4 20l1-5L16 4l4 4L9 19z", hl: "M8 14l8-10 4 3-7 10zM8 14l5 3-2 2H7zM4 21h16", ul: "M7 4v7a5 5 0 0010 0V4M5 20h14", st: "M17 6c-2-3-10-3-10 1 0 5 10 3 10 8 0 5-9 5-11 1M3 12h18",
   flag: "M3 12l5-6h13v12H8zM12 12h6",
-  link: "M10 14a4 4 0 006 0l4-4a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-4 4a4 4 0 006 6l1-1", note: "M4 4h16v12h-9l-5 4v-4H4zM8 8h8M8 12h5", undo: "M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3", redo: "M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3", more: "M5 12h.01M12 12h.01M19 12h.01", box: "M4 7h16v10H4zM7 12h10", check: "M4 4h16v16H4zM8 12l3 3 5-6", drop: "M3 6h18v12H3zM14 11l2.500 2.500L19 11", radio: "M12 4a8 8 0 100 16 8 8 0 000-16zM12 10a2 2 0 100 4 2 2 0 000-4z",
+  link: "M10 14a4 4 0 006 0l4-4a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-4 4a4 4 0 006 6l1-1", note: "M4 4h16v12h-9l-5 4v-4H4zM8 8h8M8 12h5", undo: "M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3", redo: "M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3", more: "M5 12h.01M12 12h.01M19 12h.01", left: "M20 12H5M11 6l-6 6 6 6", right: "M4 12h15M13 6l6 6-6 6", up: "M12 20V5M6 11l6-6 6 6", down: "M12 4v15M6 13l6 6 6-6", minus: "M5 12h14", plus: "M5 12h14M12 5v14", box: "M4 7h16v10H4zM7 12h10", check: "M4 4h16v16H4zM8 12l3 3 5-6", drop: "M3 6h18v12H3zM14 11l2.500 2.500L19 11", radio: "M12 4a8 8 0 100 16 8 8 0 000-16zM12 10a2 2 0 100 4 2 2 0 000-4z",
 };
 export const icon = (id) => { const s = svg("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": id === "more" ? 3 : 1.7, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }); s.append(svg("path", { d: ICONS[id] || "" })); return s; };
 
@@ -215,10 +216,10 @@ const TOOLS = {
   tick: { name: "Tick", how: "click", stay: true, hint: "Click each box to tick." }, cross: { name: "Cross", how: "click", stay: true, hint: "Click each box to cross." }, dot: { name: "Dot", how: "click", stay: true, hint: "Click each circle to fill." },
   stamp: { name: "Stamp", how: "click", hint: "Choose the words, then click the page." },
   whiteout: { name: "Whiteout", how: "drag", stay: true, hint: "Drag over what should be covered. It is hidden, not removed: anyone can still copy it from the file. To remove it, use Redact." },
-  rect: { name: "Rectangle", how: "drag", hint: "Drag on the page. Hold Shift for a square." }, ellipse: { name: "Ellipse", how: "drag", hint: "Drag on the page. Hold Shift for a circle." },
-  line: { name: "Line", how: "line", hint: "Drag from one end to the other. Hold Shift to keep it straight." }, arrow: { name: "Arrow", how: "line", hint: "Drag towards what the arrow points at." },
+  rect: { name: "Rectangle", how: "drag", hint: "Drag on the page, or tap for a small one. Hold Shift for a square." }, ellipse: { name: "Ellipse", how: "drag", hint: "Drag on the page, or tap for a small one. Hold Shift for a circle." },
+  line: { name: "Line", how: "line", hint: "Drag from one end to the other, or tap for a short one. Hold Shift to keep it straight." }, arrow: { name: "Arrow", how: "line", hint: "Drag towards what the arrow points at, or tap for a short one." },
   pen: { name: "Pen", how: "pen", stay: true, hint: "Draw on the page." },
-  hl: { name: "Highlight", how: "mark", stay: true, hint: "Drag across the words. Where there is no text, a box is highlighted." }, ul: { name: "Underline", how: "mark", stay: true, hint: "Drag across the words to underline." }, st: { name: "Strike out", how: "mark", stay: true, hint: "Drag across the words to strike out." },
+  hl: { name: "Highlight", how: "mark", stay: true, hint: "Drag across the words, or tap one word. Where there is no text, a box is highlighted." }, ul: { name: "Underline", how: "mark", stay: true, hint: "Drag across the words to underline, or tap one word." }, st: { name: "Strike out", how: "mark", stay: true, hint: "Drag across the words to strike out, or tap one word." },
   link: { name: "Link", how: "drag", hint: "Drag over the area that should open a web page or another page." }, note: { name: "Note", how: "click", hint: "Click where the note goes. Readers open it by clicking the icon." },
 };
 const DEF = {
@@ -232,16 +233,19 @@ const STAMPS = ["APPROVED", "DRAFT", "PAID", "CONFIDENTIAL", "RECEIVED", "REJECT
 export function editor(v, cfg) {
   const own = cfg.own || {}, tools = { ...TOOLS, ...own.tools }, types = own.types || {}, def = structuredClone({ ...DEF, ...own.defs });
   const ed = { v, objs: cfg.objs || [], assets: {}, tool: "select", sel: null, def, tools };
-  let hist = [ed.objs], hi = 0, saved = ed.objs, clip = null, editing = null, drag = null;
+  let hist = [ed.objs], hi = 0, saved = ed.objs, clip = null, editing = null, drag = null, loose = null, run = null, made = null; // loose: what a tool that stays in hand has just put down
   const get = (id = ed.sel) => ed.objs.find((o) => o.id === id), fires = [];
+  const held = () => get() || (loose && get(loose)) || null, free = () => { loose = null; if (ed.sel) ed.pick(null); else frame(), panel(); };
   ed.get = get; ed.onchange = (f) => fires.push(f);
   Object.defineProperty(ed, "dirty", { get: () => ed.objs !== saved }); ed.clean = () => (saved = ed.objs);
   const fit = (o) => { const T = types[o.t]; if (T?.fit) return T.fit(o); if (o.t !== "text") return o; const ls = wrap(o); const w = o.fix ? o.w : Math.max(4, ...ls.map((l) => wide(l, o))) * (o.sx || 1) + 1; return { ...o, w, h: ls.length * LH * o.size }; };
   ed.put = (id, patch) => { ed.objs = ed.objs.map((o) => (o.id === id ? fit({ ...o, ...patch }) : o)); draw(); };
   ed.commit = () => { if (ed.objs === hist[hi]) return; hist = hist.slice(0, hi + 1); hist.push(ed.objs); if (hist.length > 200) hist.shift(); hi = hist.length - 1; bar(); fires.forEach((f) => f()); };
-  ed.add = (o, { pick = true, commit = true } = {}) => { o = fit({ id: uid(), r: 0, ...o }); ed.objs = [...ed.objs, o]; if (pick) ed.sel = o.id; draw(); if (commit) ed.commit(); if (pick) panel(); return o; };
-  ed.del = (id = ed.sel) => { if (!id) return; ed.objs = ed.objs.filter((o) => o.id !== id); if (ed.sel === id) ed.sel = null; draw(); ed.commit(); panel(); };
-  ed.pick = (id) => { if (ed.sel === id) return; ed.sel = id; frame(); panel(); };
+  /** Like commit, but steps of one kind within two seconds are one undo. */
+  const group = (k) => { if (ed.objs === hist[hi]) return; const t = performance.now(); if (run && run.k === k && t - run.t < 2000 && hist[hi] === run.objs && hi === hist.length - 1 && saved !== run.objs) { hist[hi] = ed.objs; bar(); fires.forEach((f) => f()); } else ed.commit(); run = { k, t, objs: ed.objs }; };
+  ed.add = (o, { pick = true, commit = true } = {}) => { o = fit({ id: uid(), r: 0, ...o }); ed.objs = [...ed.objs, o]; made = touched(); if (pick) ed.sel = o.id; else { ed.sel = null; loose = o.t === "ink" ? null : o.id; } draw(); if (commit) ed.commit(); panel(); return o; };
+  ed.del = (id = held()?.id) => { if (!id) return; ed.objs = ed.objs.filter((o) => o.id !== id); if (ed.sel === id) ed.sel = null; draw(); ed.commit(); panel(); };
+  ed.pick = (id) => { if (ed.sel === id && !loose) return; loose = null; ed.sel = id; frame(); panel(); };
   const travel = (d) => { stopEdit(); if (!hist[hi + d]) return; hi += d; ed.objs = hist[hi]; if (!get()) ed.sel = null; draw(); bar(); panel(); fires.forEach((f) => f()); };
   ed.undo = () => travel(-1); ed.redo = () => travel(1);
   const nameOf = (o) => o.nm || types[o.t]?.name || NAMES[o.t] || "Object";
@@ -264,7 +268,7 @@ export function editor(v, cfg) {
     const live = new Set();
     ed.objs.forEach((o, z) => {
       live.add(o.id); let n = els.get(o.id);
-      if (!n) { n = el("div.ob", { tabindex: "0", role: "button", onfocus: () => ed.tool === "select" && ed.pick(o.id) }); n.oid = o.id; els.set(o.id, n); }
+      if (!n) { n = el("div.ob", { tabindex: "0", role: "button", onfocus: () => ed.tool === "select" && !by.aiming && ed.pick(o.id) }); n.oid = o.id; els.set(o.id, n); }
       if (n.o !== o && editing !== o.id) {
         n.o = o; n.className = "ob ob-" + o.t; n.setAttribute("aria-label", `${nameOf(o)}${o.text ? ": " + o.text.slice(0, 40) : ""}, page ${o.p + 1}`);
         Object.assign(n.style, { left: o.x + "px", top: o.y + "px", width: o.w + "px", height: o.h + "px", transform: o.r ? `rotate(${o.r}deg)` : "" });
@@ -283,15 +287,17 @@ export function editor(v, cfg) {
   const handlesOf = (o) => types[o.t]?.handles || (o.t === "line" ? ["p0", "p1"] : o.t === "note" ? [] : o.t === "text" ? ["nw", "ne", "se", "sw", "e", "w", "rot"] : o.t === "sym" || o.t === "img" || o.t === "ink" ? ["nw", "ne", "se", "sw", "rot"] : o.t === "mark" || o.t === "link" ? ["nw", "n", "ne", "e", "se", "s", "sw", "w"] : ["nw", "n", "ne", "e", "se", "s", "sw", "w", "rot"]);
   const HN = { nw: [-1, -1], n: [0, -1], ne: [1, -1], e: [1, 0], se: [1, 1], s: [0, 1], sw: [-1, 1], w: [-1, 0] };
   function frame() {
-    const o = get(); for (const [id, n] of els) n.classList.toggle("on", id === ed.sel);
+    const o = held(); for (const [id, n] of els) n.classList.toggle("on", id === ed.sel); by.sync();
     if (!o) return fr.remove();
     const z = v.z, p = v.pages[o.p]; if (fr.parentNode !== p.top) p.top.append(fr);
     Object.assign(fr.style, { left: o.x * z + "px", top: o.y * z + "px", width: o.w * z + "px", height: o.h * z + "px", transform: o.r ? `rotate(${o.r}deg)` : "" });
     const hs = handlesOf(o), small = Math.min(o.w, o.h) * z < 34, key = o.t + small;
     if (cache.key !== key) { cache.key = key; fr.replaceChildren(...hs.filter((h) => !small || /^(se|rot|p.)$/.test(h) || (h === "e" && o.t === "text")).map((h) => { const n = el("i.h.h-" + h); n.dataset.h = h; if (HN[h]) Object.assign(n.style, { left: (HN[h][0] + 1) * 50 + "%", top: (HN[h][1] + 1) * 50 + "%" }); return n; })); }
+    fr.classList.toggle("ndg-l", !get()); // only just put down: a frame, but no handles in the way of the next tap
     if (o.t === "line") [...fr.children].forEach((n, i) => Object.assign(n.style, { left: o.pts[i][0] * z + "px", top: o.pts[i][1] * z + "px" }));
     fr.classList.toggle("seg", o.t === "line"); fr.classList.toggle("sm", small && o.t !== "line");
   }
+  const by = stepsBy(ed, v, { held, free, fit, group, commit: ed.commit, refresh: () => panel(), icon, handles: handlesOf, min: (o) => types[o.t]?.min || (o.t === "text" ? 6 : 3), base: (o) => BASE[o.fam || "sans"], lineBox: (a, b) => lineBox(a, b), frameOf: () => (held() && fr.isConnected ? fr : null) });
   v.listen("zoom", frame);
 
   /* typing in place */
@@ -373,23 +379,25 @@ export function editor(v, cfg) {
     return { x: o.x + (best.x?.d || 0), y: o.y + (best.y?.d || 0) };
   }
   function guide(p, x, y) { if (!p) return guides.forEach((g) => g.remove()); if (x != null) { p.top.append(guides[0]); guides[0].style.left = x * v.z + "px"; } else guides[0].remove(); if (y != null) { p.top.append(guides[1]); guides[1].style.top = y * v.z + "px"; } else guides[1].remove(); }
-  const S = v.stage;
+  const S = v.stage, SLIP = 8; // a hand that shakes: less than this is a tap, not a drag
   let lastTap = 0, lastId = null;
   S.addEventListener("pointerdown", (e) => {
     if (e.button || drag) return; const p = e.target.closest(".pg")?.page; if (!p) { if (e.target === S || e.target.classList.contains("ed-pages")) { stopEdit(); ed.pick(null); } return; }
     if (editing && els.get(editing)?.contains(e.target)) return;
+    if (again(made) && ed.tool !== "pen") return e.preventDefault(); // the second tap of a double tap puts nothing down, and lets go of nothing
     stopEdit();
     const T = tools[ed.tool], a = v.at(e, p), h = e.target.dataset?.h, oid = e.target.closest(".ob")?.oid, base = { id: e.pointerId, p, a };
-    if (h) { const o = get(); drag = { ...base, kind: "size", h, o }; }
+    if (h) { const o = get(); drag = { ...base, kind: "size", h, o, cx: e.clientX, cy: e.clientY }; }
     else if (ed.tool === "edittext" && e.target.seg) { e.preventDefault(); return swap(p, e.target.seg); }
     else if (oid && (ed.tool === "select" || ed.tool === "edittext" || (T.how === "click" && !T.stay))) {
       const o = get(oid); if (ed.tool !== "select" && ed.tool !== "edittext") ed.setTool("select"); ed.pick(oid);
       if (lastId === oid && e.timeStamp - lastTap < 380 && o.t === "text") { e.preventDefault(); lastId = null; return edit(oid); }
       lastTap = e.timeStamp; lastId = oid; els.get(oid).focus({ preventScroll: true }); drag = { ...base, kind: "move", o, off: { x: a.x - o.x, y: a.y - o.y } };
     } else if (!T.how || T.how === "now") {
-      ed.pick(null); if (ed.tool === "edittext") v.text(p).then((t) => { if (!t.rows.length) toast("This page has no text to click: it is a picture. Use Whiteout and Add text instead."); }); if (e.pointerType === "mouse" && ed.tool === "select") drag = { ...base, kind: "pan", sx: S.scrollLeft, sy: S.scrollTop, cx: e.clientX, cy: e.clientY }; else return;
+      if (ed.tool === "select") { drag = { ...base, kind: e.pointerType === "mouse" ? "pan" : "tap", sx: S.scrollLeft, sy: S.scrollTop, cx: e.clientX, cy: e.clientY, on: !e.target.closest(".hit,.ln") }; if (drag.kind === "tap") return; e.preventDefault(); S.focus({ preventScroll: true }); return S.setPointerCapture(e.pointerId); }
+      ed.pick(null); if (ed.tool === "edittext") v.text(p).then((t) => { if (!t.rows.length) toast("This page has no text to click: it is a picture. Use Whiteout and Add text instead."); }); return;
     } else if (T.how === "click") { drag = { ...base, kind: "click", cx: e.clientX, cy: e.clientY }; if (e.pointerType === "touch") return; }
-    else { drag = { ...base, kind: T.how, pts: [{ ...a, p: e.pointerType === "pen" ? e.pressure : 0, t: e.timeStamp }] }; if (T.how === "mark") v.text(p).then((t) => drag && (drag.t = t)); }
+    else { drag = { ...base, kind: T.how, cx: e.clientX, cy: e.clientY, pts: [{ ...a, p: e.pointerType === "pen" ? e.pressure : 0, t: e.timeStamp }] }; if (T.how === "mark") v.text(p).then((t) => drag && (drag.t = t)); }
     e.preventDefault(); if (drag.kind !== "size" && drag.kind !== "move") S.focus({ preventScroll: true }); S.setPointerCapture(e.pointerId);
   });
   const box2 = (a, b, sq) => { let w = b.x - a.x, h = b.y - a.y; if (sq) { const m = Math.max(Math.abs(w), Math.abs(h)); w = Math.sign(w || 1) * m; h = Math.sign(h || 1) * m; } return { x: Math.min(a.x, a.x + w), y: Math.min(a.y, a.y + h), w: Math.abs(w), h: Math.abs(h) }; };
@@ -397,14 +405,14 @@ export function editor(v, cfg) {
   S.addEventListener("pointermove", (e) => {
     if (!drag || e.pointerId !== drag.id) return; const g = drag, p = g.p;
     if (g.kind === "pan") { S.scrollLeft = g.sx - (e.clientX - g.cx); S.scrollTop = g.sy - (e.clientY - g.cy); return; }
-    if (g.kind === "click") return;
+    if (g.kind === "click" || g.kind === "tap") return;
     if (g.kind === "move") {
-      const q = v.over(e) || v.pages[get().p], b = v.at(e, q); if (!g.moved && Math.hypot(b.x - g.a.x, b.y - g.a.y) * v.z < 3 && q === p) return; g.moved = true;
+      const q = v.over(e) || v.pages[get().p], b = v.at(e, q); if (!g.moved && Math.hypot(b.x - g.a.x, b.y - g.a.y) * v.z < SLIP && q === p) return; g.moved = true;
       let n = { ...get(), p: q.i, x: b.x - g.off.x, y: b.y - g.off.y }; if (q.i !== g.o.p && g.o.cov) n.p = g.o.p, Object.assign(n, { x: v.at(e, p).x - g.off.x, y: v.at(e, p).y - g.off.y });
       Object.assign(n, spot(n)); if (!e.altKey) Object.assign(n, snap(n, v.pages[n.p])); ed.put(n.id, { p: n.p, x: n.x, y: n.y }); return;
     }
     const b = v.at(e, p);
-    if (g.kind === "size") return resize(g, b, e);
+    if (g.kind === "size") { if (!g.moved && Math.hypot(e.clientX - g.cx, e.clientY - g.cy) < SLIP) return; g.moved = true; return resize(g, b, e); }
     const i = inside(b, p), T = tools[ed.tool], d = def[ed.tool] || {};
     if (g.kind === "pen") { for (const c of e.getCoalescedEvents?.() || [e]) { const q = inside(v.at(c, p), p); g.pts.push({ ...q, p: 0, t: c.timeStamp }); } ghost(p, [{ d: strokePath(g.pts), stroke: d.stroke, sw: d.sw, op: d.op }]); }
     else if (g.kind === "line") { let q = b; if (e.shiftKey) { const an = Math.round(Math.atan2(b.y - g.a.y, b.x - g.a.x) / (Math.PI / 4)) * (Math.PI / 4), l = Math.hypot(b.x - g.a.x, b.y - g.a.y); q = { x: g.a.x + Math.cos(an) * l, y: g.a.y + Math.sin(an) * l }; } g.b = q; ghost(p, parts({ t: "line", arrow: ed.tool === "arrow", pts: [[g.a.x, g.a.y], [q.x, q.y]], ...d })); }
@@ -430,16 +438,34 @@ export function editor(v, cfg) {
   const up = (e) => {
     if (!drag || e.pointerId !== drag.id) return; const g = drag, p = g.p, T = tools[ed.tool]; drag = null; guide(); p.tmp.replaceChildren();
     if (e.type === "pointercancel") { if (g.kind === "move" || g.kind === "size") ed.commit(); return; }
-    if (g.kind === "pan") return;
-    if (g.kind === "move" || g.kind === "size") { ed.commit(); return panel(); }
-    if (g.kind === "click") { if (Math.hypot(e.clientX - g.cx, e.clientY - g.cy) < 12) place(p, g.a); return; }
+    const far = Math.hypot(e.clientX - g.cx, e.clientY - g.cy);
+    if (g.kind === "pan" || g.kind === "tap") { if (far < 12) ed.pick(g.on ? beside(p, g.a) : null); return by.see(); }
+    if (g.kind === "move" || g.kind === "size") { const slip = ed.objs !== hist[hi]; ed.commit(); panel(); if (slip) return by.hint(g.kind === "move" ? "Moved." : g.h === "rot" ? "Turned." : "Size changed.", 6000, true); return by.see(); }
+    if (g.kind === "click") { if (far < 16) place(p, g.a); return by.see(); }
     const d = { ...(def[ed.tool] || {}) };
     if (g.kind === "pen") { const s = spanOf(g.pts); ed.add({ t: "ink", nm: "Pen", p: p.i, x: s.x, y: s.y, w: Math.max(s.w, 1), h: Math.max(s.h, 1), bw: Math.max(s.w, 1), bh: Math.max(s.h, 1), d: shiftPath(strokePath(g.pts), s.x, s.y), ...d }, { pick: false }); }
-    else if (g.kind === "line") { const b = g.b && Math.hypot(g.b.x - g.a.x, g.b.y - g.a.y) > 4 ? g.b : { x: Math.min(p.w, g.a.x + 90), y: g.a.y }; ed.add({ t: "line", nm: T.name, arrow: ed.tool === "arrow", p: p.i, ...lineBox(g.a, b), ...d }); }
-    else if (g.kind === "drag") { let r = g.r && g.r.w > 4 && g.r.h > 4 ? g.r : null; if (!r && T.noclick) return; const c = T.click || [120, 60]; r ||= { x: clamp(g.a.x - (T.click ? 0 : c[0] / 2), 0, Math.max(0, p.w - c[0])), y: clamp(g.a.y - c[1] / 2, 0, Math.max(0, p.h - c[1])), w: c[0], h: c[1] }; const o = ed.add(T.make ? T.make({ p: p.i, ...r, ...d }, ed) : { t: ed.tool === "whiteout" ? "rect" : ed.tool, nm: T.name, p: p.i, ...r, ...d }, { pick: !T.stay || T.keep }); if (o.t === "link") return ed.setTool("select"), askLink(o.id); }
-    else if (g.kind === "mark") { const rs = g.rects || (g.r && g.r.w > 4 ? [[g.r.x, ed.tool === "hl" ? g.r.y : g.a.y - 12, g.r.w, ed.tool === "hl" ? Math.max(g.r.h, 8) : 13]] : null); if (!rs) return; const x = Math.min(...rs.map((q) => q[0])), y = Math.min(...rs.map((q) => q[1])), w = Math.max(...rs.map((q) => q[0] + q[2])) - x, h = Math.max(...rs.map((q) => q[1] + q[3])) - y; ed.add({ t: "mark", k: ed.tool, nm: T.name, p: p.i, x, y, w, h, bw: w, bh: h, rects: rs.map((q) => [q[0] - x, q[1] - y, q[2], q[3]]), ...d }, { pick: false }); }
-    if (!T.stay) ed.setTool("select", true);
+    else if (g.kind === "line") { const b = g.b && far >= SLIP ? g.b : { x: Math.min(p.w, g.a.x + 90), y: g.a.y }; ed.add({ t: "line", nm: T.name, arrow: ed.tool === "arrow", p: p.i, ...lineBox(g.a, b), ...d }); }
+    else if (g.kind === "drag") { let r = g.r && g.r.w > 4 && g.r.h > 4 && (T.noclick || far >= SLIP) ? g.r : null; if (!r && T.noclick && !g.mid) return; const c = T.click || [120, 60]; r ||= { x: clamp(g.a.x - (T.click ? 0 : c[0] / 2), 0, Math.max(0, p.w - c[0])), y: clamp(g.a.y - c[1] / 2, 0, Math.max(0, p.h - c[1])), w: c[0], h: c[1] }; const o = ed.add(T.make ? T.make({ p: p.i, ...r, ...d }, ed) : { t: ed.tool === "whiteout" ? "rect" : ed.tool, nm: T.name, p: p.i, ...r, ...d }, { pick: !T.stay || T.keep }); if (o.t === "link") return ed.setTool("select"), askLink(o.id); }
+    else if (g.kind === "mark") { if (far < SLIP) return void word(p, g.a, d); const rs = g.rects || (g.r && g.r.w > 4 ? [[g.r.x, ed.tool === "hl" ? g.r.y : g.a.y - 12, g.r.w, ed.tool === "hl" ? Math.max(g.r.h, 8) : 13]] : null); if (rs) mark(p, rs, d); }
+    if (!T.stay) ed.setTool("select", true); by.see();
   };
+  function mark(p, rs, d, more) { const x = Math.min(...rs.map((q) => q[0])), y = Math.min(...rs.map((q) => q[1])), w = Math.max(...rs.map((q) => q[0] + q[2])) - x, h = Math.max(...rs.map((q) => q[1] + q[3])) - y; ed.add({ t: "mark", k: ed.tool, nm: tools[ed.tool].name, p: p.i, x, y, w, h, bw: w, bh: h, rects: rs.map((q) => [q[0] - x, q[1] - y, q[2], q[3]]), ...more, ...d }, { pick: false }); }
+  /** A tap with a text marker: the word there, or on a page without text a short piece. */
+  async function word(p, a, d) {
+    const id = ed.tool, t = await v.text(p); if (ed.tool !== id) return; const m = marked(t, a, a);
+    if (m) mark(p, m, d, { rtl: fromRight(t.rows.flatMap((r) => r.segs).filter((s) => { const [y0, y1] = band(s); return a.y >= y0 - 3 && a.y <= y1 + 3 && a.x >= s.x - 12 && a.x <= s.x2 + 12; }).map((s) => s.text).join(" ")) });
+    else if (!t.rows.length) mark(p, [[clamp(a.x - 40, 0, Math.max(0, p.w - 80)), id === "hl" ? a.y - 8 : a.y - 12, 80, id === "hl" ? 16 : 13]], d); else return; by.see();
+  }
+  /** The thing nearest to a tap that just missed it: within 24 pixels, and only small things are easy to miss. */
+  function beside(p, a) {
+    let best = null, d0 = 24 / v.z; for (const o of ed.objs) { if (o.p !== p.i || Math.min(o.w, o.h) * v.z > 60) continue; const c = turn(a.x - o.x - o.w / 2, a.y - o.y - o.h / 2, -(o.r || 0)), d = Math.hypot(Math.max(0, Math.abs(c[0]) - o.w / 2), Math.max(0, Math.abs(c[1]) - o.h / 2)); if (d <= d0) { d0 = d; best = o.id; } }
+    return best;
+  }
+  /** "Put one in the middle": the same as a tap in the middle of what is on screen. */
+  function middle() {
+    if (again(made)) return; const T = tools[ed.tool], { p, x, y } = centre(), a = { x, y }; while (ed.objs.some((o) => o.p === p.i && Math.hypot(o.x + o.w / 2 - a.x, o.y + o.h / 2 - a.y) < 6)) { a.x += 12; a.y += 12; }
+    if (T.how === "click") place(p, a); else { drag = { id: -1, p, a, kind: T.how, cx: 0, cy: 0, pts: [], mid: true }; up({ type: "pointerup", pointerId: -1, clientX: 0, clientY: 0 }); } by.see();
+  }
   S.addEventListener("pointerup", up); S.addEventListener("pointercancel", up);
   function place(p, a) {
     const id = ed.tool, T = tools[id], d = { ...(def[id] || {}) };
@@ -454,14 +480,14 @@ export function editor(v, cfg) {
   S.addEventListener("dblclick", (e) => { const id = e.target.closest(".ob")?.oid, o = id && get(id); if (o?.t === "note") askNote(id); else if (o?.t === "link") askLink(id); });
   async function askNote(id) {
     const o = get(id), t = el("textarea", { rows: "5", "aria-label": "Note" }); t.value = o.text; setTimeout(() => t.focus());
-    const s = await dialog("Note", t, [{ label: "Save", value: () => t.value.trim() }, { label: "Cancel", ghost: true, value: () => null }]);
+    const s = await dialog("Note", t, calm([{ label: "Save", value: () => t.value.trim() }, { label: "Cancel", ghost: true, value: () => null }]));
     if (s == null ? !o.text : !s) return ed.del(id); if (s != null) { ed.put(id, { text: s }); ed.commit(); panel(); }
   }
   async function askLink(id) {
     const o = get(id), u = el("input", { type: "text", inputmode: "url", placeholder: "https://", value: o.url || "", autocomplete: "off" }), g = el("input", { type: "number", min: "1", max: String(v.n), value: o.page ? String(o.page) : "" }), bad = el("p.bad", { hidden: true, role: "alert" });
-    const r = await dialog("Where should this link go?", el("div", {}, field("Web address, email or phone", u), v.n > 1 && field("Or a page in this file", g), bad), [{ label: "Save", value: () => {
+    const r = await dialog("Where should this link go?", el("div", {}, field("Web address, email or phone", u), v.n > 1 && field("Or a page in this file", g), bad), calm([{ label: "Save", value: () => {
       const s = u.value.trim(), n = +g.value; if (g.value && !s) { if (n >= 1 && n <= v.n) return { url: "", page: n }; bad.textContent = `This file has ${plural(v.n, "page")}.`; bad.hidden = false; return false; }
-      const x = /^(https?:\/\/|mailto:|tel:)\S+$/i.test(s) ? s : /^\S+@\S+\.\S+$/.test(s) ? "mailto:" + s : /^\+?[\d ()-]{7,}$/.test(s) ? "tel:" + s.replace(/[^\d+]/g, "") : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(s) ? "https://" + s : ""; if (x) return { url: x, page: null }; bad.textContent = "Type a web address such as example.com."; bad.hidden = false; return false; } }, { label: "Cancel", ghost: true, value: () => null }]);
+      const x = /^(https?:\/\/|mailto:|tel:)\S+$/i.test(s) ? s : /^\S+@\S+\.\S+$/.test(s) ? "mailto:" + s : /^\+?[\d ()-]{7,}$/.test(s) ? "tel:" + s.replace(/[^\d+]/g, "") : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(s) ? "https://" + s : ""; if (x) return { url: x, page: null }; bad.textContent = "Type a web address such as example.com."; bad.hidden = false; return false; } }, { label: "Cancel", ghost: true, value: () => null }]));
     if (!r) { if (!o.url && !o.page) ed.del(id); return; } ed.put(id, r); ed.commit(); panel();
   }
 
@@ -475,8 +501,12 @@ export function editor(v, cfg) {
   }
   /** Drop a new object in the middle of what is on screen. */
   function put1(o) {
+    const { p, x, y } = centre();
+    ed.setTool("select"); const at = ed.aim?.(o), n = ed.add({ p: p.i, x: clamp(x - o.w / 2, 0, Math.max(0, p.w - o.w)), y: clamp(y - o.h / 2, 0, Math.max(0, p.h - o.h)), ...o, ...at }); els.get(n.id)?.focus({ preventScroll: true }); by.see();
+  }
+  function centre() {
     const p = v.pages[v.cur], r = p.el.getBoundingClientRect(), s = S.getBoundingClientRect(), y0 = Math.max(0, (s.top - r.top) / v.z), y1 = Math.min(p.h, (s.bottom - r.top) / v.z), x0 = Math.max(0, (s.left - r.left) / v.z), x1 = Math.min(p.w, (s.right - r.left) / v.z);
-    ed.setTool("select"); const at = ed.aim?.(o), n = ed.add({ p: p.i, x: clamp((x0 + x1) / 2 - o.w / 2, 0, Math.max(0, p.w - o.w)), y: clamp((y0 + y1) / 2 - o.h / 2, 0, Math.max(0, p.h - o.h)), ...o, ...at }); els.get(n.id)?.focus({ preventScroll: true });
+    return { p, x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
   }
   const file = el("input.vh", { type: "file", accept: "image/*", "aria-label": "Choose a picture", tabindex: "-1", onchange: async () => { const f = file.files[0]; file.value = ""; if (f) try { await addPic(f); } catch (e) { toast(e.message); } } });
   async function now(id, again) {
@@ -486,19 +516,19 @@ export function editor(v, cfg) {
     if (s.d) { const k = Math.min(W / s.w, H / s.h); put1({ t: "ink", solid: true, nm, d: s.d, bw: s.w, bh: s.h, w: s.w * k, h: s.h * k, stroke: s.color, op: 1 }); }
     else { const b = await (await fetch(s.png)).blob(), im = await loadImage(b); await addPic(b, nm, Math.min(W, (H * im.naturalWidth) / im.naturalHeight)); }
   }
-  Object.assign(ed, { put1, place: (p, a) => place(p, a), now });
+  Object.assign(ed, { steps: by, middle, put1, place: (p, a) => place(p, a), now });
   v.box.addEventListener("dragover", (e) => e.preventDefault());
   v.box.addEventListener("drop", async (e) => { const f = [...e.dataTransfer.files].find((x) => x.type.startsWith("image/")); if (f && tools.image && !cfg.noPics) { e.preventDefault(); e.stopPropagation(); v.box.closest(".drop")?.classList.remove("over"); try { await addPic(f); } catch (x) { toast(x.message); } } });
 
   /* toolbar */
-  const top = el("div.ed-bar", { role: "toolbar", "aria-label": "Tools" }), prop = el("div.ed-prop"), tb = {}, all = cfg.tools.concat(cfg.more || []);
+  const top = el("div.ed-bar", { role: "toolbar", "aria-label": "Tools" }), ph = el("p.ph"), pr = el("div.pr"), prop = el("div.ed-prop", {}, (by.head.append(ph), by.head), pr, by.voice), tb = {}, all = cfg.tools.concat(cfg.more || []);
   const mk = (id) => (tb[id] = el("button.tb", { type: "button", "aria-pressed": "false", title: tools[id].name, onclick: () => (tools[id].how === "now" ? now(id) : ed.setTool(id)) }, icon(tools[id].icon || id), el("span", {}, tools[id].name)));
   const extra = el("div.ed-more", { hidden: true }, (cfg.more || []).map(mk));
   const moreB = cfg.more?.length && el("button.tb.mo", { type: "button", "aria-expanded": "false", onclick: () => { extra.hidden = !extra.hidden; moreB.setAttribute("aria-expanded", String(!extra.hidden)); moreB.lastChild.textContent = extra.hidden ? "More" : "Less"; } }, icon("more"), el("span", {}, "More"));
   const ub = el("button.tb", { type: "button", title: "Undo (Ctrl+Z)", onclick: () => ed.undo() }, icon("undo"), el("span", {}, "Undo")), rb = el("button.tb", { type: "button", title: "Redo (Ctrl+Y)", onclick: () => ed.redo() }, icon("redo"), el("span", {}, "Redo"));
   top.append(...cfg.tools.map(mk), ...(moreB ? [moreB] : []), el("i.sp"), ub, rb);
   const bar = () => { ub.disabled = hi === 0; rb.disabled = hi === hist.length - 1; for (const id of all) tb[id]?.setAttribute("aria-pressed", String(ed.tool === id)); S.dataset.tool = tools[ed.tool].how || ed.tool; };
-  ed.setTool = (id, keep) => { stopEdit(); const was = ed.tool; ed.tool = id; if (!keep) ed.sel = null; if (cfg.more?.includes(id) && extra.hidden) moreB.click(); bar(); frame(); panel(); if (was !== id) refreshLines(); };
+  ed.setTool = (id, keep) => { stopEdit(); const was = ed.tool; ed.tool = id; loose = null; if (!keep) ed.sel = null; if (cfg.more?.includes(id) && extra.hidden) moreB.click(); bar(); frame(); panel(); if (was !== id) refreshLines(); };
 
   /* the settings of the picked object, or of the tool in hand */
   function panel() {
@@ -529,11 +559,13 @@ export function editor(v, cfg) {
       else if (k === "link" && o) res.push(el("button.btn.ghost.small", { type: "button", onclick: () => askLink(o.id) }, "Change address"), el("span.small", {}, o.url || (o.page ? "Page " + o.page : "")));
       else if (k === "note") { if (o) res.push(el("button.btn.ghost.small", { type: "button", onclick: () => askNote(o.id) }, "Edit note")); res.push(C.colour("stroke", "Colour")); }
     }
+    if (!o && /^(click|drag|line)$/.test(tools[id].how) && id !== "flag") res.push(el("button.btn.ghost.small", { type: "button", onclick: middle }, "Put one in the middle"));
     if (o) {
       const b = (l, t, f) => el("button.ib", { type: "button", "aria-label": l, title: l, onclick: f }, t);
       res.push(el("i.sp"), o.t === "text" && el("button.btn.ghost.small", { type: "button", onclick: () => edit(o.id) }, "Type"), !o.cov && b("Duplicate", "⧉", ed.dup), v.n > 1 && !o.cov && el("button.btn.ghost.small", { type: "button", onclick: ed.spread }, "Copy to pages"), !cfg.flat && b("Bring forward", "▲", () => order(1)), !cfg.flat && b("Send back", "▼", () => order(-1)), b("Delete", "✕", () => ed.del()));
     }
-    prop.replaceChildren(el("p.ph", {}, el("b", {}, o ? nameOf(o) : tools[id].name), " ", o ? "" : tools[id].hint || ""), el("div.pr", {}, ...res.flat(2).filter(Boolean)));
+    const sub = o ? o.id : id; if (sub !== panel.sub) { panel.sub = sub; panel.at = touched(); }
+    ph.replaceChildren(el("b", {}, o ? nameOf(o) : tools[id].name), " ", o ? "" : tools[id].hint || ""); pr.replaceChildren(...res.flat(2).filter(Boolean)); by.show();
   }
   const toolOf = (o) => (o.nm === "Date" ? "date" : o.t === "line" ? (o.arrow ? "arrow" : "line") : o.t === "sym" || o.t === "mark" ? o.k : o.t === "ink" ? (o.solid ? "" : "pen") : o.nm === "Whiteout" ? "whiteout" : o.nm === "Replaced text" ? "" : o.t);
 
@@ -546,12 +578,12 @@ export function editor(v, cfg) {
     const go = (f) => { e.preventDefault(); f(); };
     if (m && k === "z") return go(e.shiftKey ? ed.redo : ed.undo); if (m && k === "y") return go(ed.redo);
     if (m && k === "c" && o) { clip = o; return; } if (m && k === "x" && o) { clip = o; return go(() => ed.del()); } if (m && k === "d" && o) return go(ed.dup);
-    if (k === "escape") return o ? go(() => ed.pick(null)) : ed.tool !== "select" && go(() => ed.setTool("select"));
-    if (!o || m || e.target.closest(".ed-bar,.ed-prop,.ed-nav,.ed-th")) return;
+    if (k === "escape" && by.aiming) return go(by.cancel); if (k === "escape") return o ? go(() => ed.pick(null)) : ed.tool !== "select" && go(() => ed.setTool("select"));
+    const h = held(); if (!h || m || e.target.closest(".ed-bar,.ed-prop,.ed-nav,.ed-th")) return;
     if (k === "delete" || k === "backspace") return go(() => { ed.del(); S.focus({ preventScroll: true }); });
-    if (k === "enter" && o.t === "text") return go(() => edit(o.id)); if (k === "enter" && o.t === "note") return go(() => askNote(o.id)); if (k === "enter" && o.t === "link") return go(() => askLink(o.id));
+    if (k === "enter" && h.t === "text") return go(() => edit(h.id)); if (k === "enter" && h.t === "note") return go(() => askNote(h.id)); if (k === "enter" && h.t === "link") return go(() => askLink(h.id));
     const s = e.shiftKey ? 10 : 1, d = { arrowleft: [-s, 0], arrowright: [s, 0], arrowup: [0, -s], arrowdown: [0, s] }[k];
-    if (d) go(() => { ed.put(o.id, spot(o, ...d)); clearTimeout(key.t); key.t = setTimeout(ed.commit, 350); });
+    if (d) go(() => { ed.put(h.id, spot(h, ...d)); clearTimeout(key.t); key.t = setTimeout(ed.commit, 350); });
   }
   function paste(e) {
     if (!v.box.isConnected || /INPUT|TEXTAREA/.test(e.target.tagName) || e.target.isContentEditable || document.querySelector("dialog[open]")) return;
@@ -562,7 +594,8 @@ export function editor(v, cfg) {
   document.addEventListener("keydown", key); document.addEventListener("paste", paste);
   v.listen("end", () => { document.removeEventListener("keydown", key); document.removeEventListener("paste", paste); for (const a of Object.values(ed.assets)) URL.revokeObjectURL(a.url); });
   ed.box = el("div.ed", {}, el("div.ed-tools", {}, top, extra, prop, file), v.box);
-  bar(); draw(); panel();
+  prop.addEventListener("click", (e) => { if (e.detail && again(panel.at)) { e.preventDefault(); e.stopPropagation(); } else by.guard(e); }, true);
+  bar(); draw(); panel(); by.start();
   return ed;
 }
 
@@ -614,7 +647,7 @@ async function signDialog(kind, last, onforget) {
     return pic ? { png: pic.toDataURL() } : say("Choose a picture first.");
   };
   setTimeout(() => show("draw"));
-  const r = await dialog(kind === "sign" ? "Your signature" : "Your initials", el("div.sgd", {}, oldRow, tabs, col, panes.draw, panes.type, panes.upload, el("label.ckl", {}, rem, el("span", {}, `Remember this ${what} in this browser`)), bad, el("p.small", {}, "This puts a drawn e-signature on the page. It is not a certificate-based digital signature (DSC).")), [{ label: "Use it", value: () => { const s = make(); if (s && rem.checked && !keep.set(kind, s)) toast("It could not be stored in this browser."); return s; } }, ...(old ? [{ label: stored ? "Use the remembered one" : "Use the last one", ghost: true, value: () => old }] : []), { label: "Cancel", ghost: true, value: () => null }]);
+  const r = await dialog(kind === "sign" ? "Your signature" : "Your initials", el("div.sgd", {}, oldRow, tabs, col, panes.draw, panes.type, panes.upload, el("label.ckl", {}, rem, el("span", {}, `Remember this ${what} in this browser`)), bad, el("p.small", {}, "This puts a drawn e-signature on the page. It is not a certificate-based digital signature (DSC).")), calm([{ label: "Use it", value: () => { const s = make(); if (s && rem.checked && !keep.set(kind, s)) toast("It could not be stored in this browser."); return s; } }, ...(old ? [{ label: stored ? "Use the remembered one" : "Use the last one", ghost: true, value: () => old }] : []), { label: "Cancel", ghost: true, value: () => null }]));
   return r;
 }
 const svgOf = (s) => { const n = svg("svg", { viewBox: `0 0 ${s.w} ${s.h}` }); n.append(svg("path", { d: s.d, fill: s.color })); return n; };

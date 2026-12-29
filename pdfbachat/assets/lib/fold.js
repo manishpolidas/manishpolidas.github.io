@@ -46,15 +46,15 @@ export function findFold(src, quad, flat, loose) {
   const [l, r] = slope, lineAt = max(L[0], R[0]) - core, cusp = lineAt > 0.2 * (max(L[4], R[4]) - core), bent = (d) => d.known && abs(d.y) < 0.045 && d.d > 0.0018 && d.d < 0.03 && d.bow < d.d * 1.5, both = dip.every(bent), dips = min(dip[0].d, dip[1].d);
   const why = loose && share(deep, 0.03) >= 0.8 && share(thin, 0.012) >= 0.8 && max(l, r) > 0.09 && l + r > 0.14 && min(l, r) > 0 && cusp && clear > 0.85 ? "shadow" : share(deep, 0.03) >= 0.7 && ends(deep, 0.03) && share(thin, 0.012) >= 0.75 && max(l, r) >= 0.045 && l + r >= 0.065 && min(l, r) > -0.01 && cusp ? "shadow" : both && clear > 0.9 && share(thin, 0.012) >= 0.75 && ends(thin, 0.012) ? "line" : both && dips > 0.0035 && clear > 0.93 ? "bend" : "";
   const yy = [dip[0].known && abs(dip[0].y) < 0.06 ? dip[0].y : 0, dip[1].known && abs(dip[1].y) < 0.06 ? 1 - dip[1].y : 1], xAt = (v) => U(best.a + ((best.z - best.a) * (Yv(v) - y0)) / (y1 - y0));
-  return { fold: yy.map((v) => to([xAt(v), v])), sure: { shadow: 1, line: 0.8, bend: 0.6 }[why] || (clear > 0.93 ? 0.3 : 0.1), why, info: { slope, share: share(deep, 0.03), thin: share(thin, 0.012), clear, dip: dip.map((e) => [e.d, e.bow, e.y]), lineAt, az: [U(best.a), U(best.z)], s: best.s } };
+  return { fold: yy.map((v) => to([xAt(v), v])), sure: { shadow: 1, line: 0.8, bend: 0.6 }[why] || (clear > 0.93 ? 0.3 : 0.1), why };
 }
 const turned = (q, n) => [0, 1, 2, 3].map((i) => q[(i + 4 - (n % 4)) % 4]), long = (a, b, w, h) => hypot((a[0] - b[0]) * w, (a[1] - b[1]) * h);
 /** Is this photo an open book? quad: the page that was found, or the whole picture. rot: quarter turns the reader gave it. tools: {flat(quad, size), find(canvas) -> quad or null}
  *  -> {pts: [upper left, fold on top, upper right, lower right, fold below, lower left], sure, wide, aside}. aside: the book lies on its side, so it may have to be turned by around(). The points stand in the order of someone who reads the book, however it lies in the photo. */
 export function findBook(src, quad, rot, found, { flat, find }) {
   const w = src.width, h = src.height, shape = (q) => (long(q[0], q[1], w, h) + long(q[3], q[2], w, h)) / (long(q[0], q[3], w, h) + long(q[1], q[2], w, h)), q = turned(quad, rot), r = shape(q), tries = [];
-  const look = (q, k, loose) => { const f = findFold(src, q, flat, loose); tries.push({ pts: [q[0], f.fold[0], q[1], q[2], f.fold[1], q[3]], q, side: k, sure: f.sure, why: f.why, info: f.info }); return f.sure >= 0.5; };
-  const done = () => { const t = tries.reduce((a, b) => (b.sure > a.sure ? b : a)); return { pts: t.pts, sure: t.sure, why: t.why, wide: r > 1.02, aside: !!t.side && t.sure >= 0.5, info: t.info }; };
+  const look = (q, k, loose) => { const f = findFold(src, q, flat, loose); tries.push({ pts: [q[0], f.fold[0], q[1], q[2], f.fold[1], q[3]], q, side: k, sure: f.sure, why: f.why }); return f.sure >= 0.5; };
+  const done = () => { const t = tries.reduce((a, b) => (b.sure > a.sure ? b : a)); return { pts: t.pts, sure: t.sure, why: t.why, wide: r > 1.02, aside: !!t.side && t.sure >= 0.5 }; };
   if (r > 1.02 && look(q, 0, !found)) return done();
   if (r < 0.98 && !rot && look(turned(q, 1), 1, !found)) return done();
   if (found) { // a deep shadow can end the page at the fold: then the other page lies beside it
@@ -119,9 +119,12 @@ export function lighten(g, W, H, side) {
   g.putImageData(im, x0, 0);
 }
 
-/** Each page is a little askew in its own way. page: the page laid flat, as a canvas. -> {turn: degrees clockwise that make its lines level, 0 when it is straight or not clear, bent: the lines bend strongly near the fold} */
+const strip = (page, x, y, w, h) => { const c = el("canvas"), W = page.width, H = page.height; c.width = round(W * w); c.height = round(H * h); c.getContext("2d", { willReadFrequently: true }).drawImage(page, -round(W * x), -round(H * y)); const l = lean(c, { most: 14 }); c.width = c.height = 0; return l; };
+/** Each page is a little askew in its own way. page: the page laid flat, as a canvas. -> the degrees clockwise that make its lines level, 0 when it is straight or not clear */
 export function levelOf(page, side) {
-  const a = lean(page, { most: 10 }), W = page.width, H = page.height, part = (x) => { const c = el("canvas"); c.width = round(W * 0.42); c.height = H; c.getContext("2d", { willReadFrequently: true }).drawImage(page, -round(x), 0); const l = lean(c, { most: 14 }); c.width = c.height = 0; return l; };
-  const turn = a.sure >= 0.5 && abs(a.angle) >= 0.3 && abs(a.angle) <= 8 ? -a.angle : 0; if (a.down) return { turn, bent: false };
-  const l = part(0), r = part(W * 0.58); return { turn, bent: l.sure >= 0.4 && r.sure >= 0.4 && abs(l.angle - r.angle) > 2.2, parts: [l, r].map((x) => [x.angle, x.sure]) };
+  const a = lean(page, { most: 10 }); let by = a.sure >= 0.5 ? a.angle : 0;
+  if (a.sure < 0.5 && !a.down) { const o = strip(page, side ? 0.5 : 0, 0, 0.5, 1); if (o.sure >= 0.9 && abs(o.angle) > 1.2 && !o.down) by = o.angle; } // the half away from the fold may tell it alone
+  return abs(by) >= 0.3 && abs(by) <= 8 ? -by : 0;
 }
+/** Do the lines bend strongly? The fold lies deeper than the page: near it the upper lines run down and the lower ones up. */
+export function isBent(page, side) { const x = side ? 0 : 0.4, up = strip(page, x, 0.05, 0.6, 0.35), low = strip(page, x, 0.6, 0.6, 0.35); return !up.down && !low.down && max(up.sure, low.sure) > 0.8 && !!up.angle && !!low.angle && (low.angle - up.angle) * (side ? -1 : 1) > 1.15; }

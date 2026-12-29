@@ -19,13 +19,14 @@ Rules: our own code only, no outside service, no other PDF site named, no pull r
 - Round 13: 89, 108, 121, 142, 145 are live. 126 tools, 67 ideas.
 - Round 14: 119, 139, 147, 156, 162 are live. 127 tools, 72 ideas.
 - Round 15: 126, 158, 164, 167, 174 are live. 130 tools, 77 ideas.
-- Round 16: notes ready. 176 built, 172 and 9 being built, then 175, 128 and the new home drawers. More languages for reading scans being built.
+- Round 16: 9, 128, 172, 175, 176 are live, with 24 languages for reading scans and 12 home page groups by job. 131 tools, 82 ideas.
+- Round 17: 12, 15, 146, 177, 178 are being built.
 - 29 Dec 2026: the owner wants a new name (Foldzi, Papoodle, Fixapage, Foldadoc, Docmuffin were offered, .com free that day) and an international market. No choice yet. New designs must work in every country.
 - Rounds 7 to 12: designer notes in notes/.
 
 Designer ideas outside the 200, waiting for the owner: read my form's rules, what changed on my form, signature size check, two-person check, paper to calendar, call-out mode, hand-over slip, explain this file name, mixed photo sheet, words to message, saved searches, matches as a table, leaving reminder, doubtful numbers first, one total across several statements, one saved list of people, roll-call sheet, printed collection round.
 Small designer extras not done yet: Repair starts by itself when opened from a fix button, study sheet colour buttons in one scrolling row on phones, month and year side by side in repeat invoice.
-Home page: at about 120 tools, replace the file-type drawers with jobs (Forms and ID, Shop and bills, Study, Print, Home papers, Fix a PDF).
+Home page: the groups by job are live since round 16. A new tool goes into one group's list in tools.mjs.
 
 ## Open a ZIP (the owner's own idea, before round 10)
 Live. Left for later: 12 tools in "All tools" have no drawing; two names that differ only in capitals are renamed without telling; "Keep them" system files are not counted on the "Zipped up" card; an added picture could start smaller and in an empty place. Not tested on a real phone or in Safari.

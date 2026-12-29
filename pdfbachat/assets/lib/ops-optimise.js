@@ -198,7 +198,7 @@ async function tidy(doc) {
   for (const [, o] of C.enumerateIndirectObjects()) fix(o);
 }
 /** Every page as one JPEG. edit(canvas, doc, page, index) may repaint it first. */
-async function raster(bytes, { dpi, q }, progress, edit) {
+export async function raster(bytes, { dpi, q }, progress, edit) {
   await lib(); const doc = await openLib(bytes), js = await openJs(bytes), ps = doc.getPages(), n = ps.length;
   for (let i = 0; i < n; i++) { const pg = await js.getPage(i + 1), v = pg.getViewport({ scale: 1 }); let c = await render(pg, { scale: dpi / 72 }); if (edit) c = await edit(c, doc, ps[i], i); await pictureOf(doc, ps[i], await toBytes(c, "image/jpeg", q), v.width, v.height); c.width = 0; pg.cleanup(); progress?.((i + 1) / n, `Page ${i + 1} of ${n}`); }
   await js.loadingTask.destroy(); pruneFields(doc);
@@ -206,17 +206,19 @@ async function raster(bytes, { dpi, q }, progress, edit) {
 }
 
 /* ---------- Compress ---------- */
-const LEVEL = { light: { dpi: 220, q: 0.85 }, balanced: { dpi: 150, q: 0.7 }, strong: { dpi: 100, q: 0.5 } };
+export const LEVEL = { light: { dpi: 220, q: 0.85 }, balanced: { dpi: 150, q: 0.7 }, strong: { dpi: 100, q: 0.5 } };
 const ladder = (a) => a.map(([dpi, q]) => ({ dpi, q }));
 const STEPS = ladder([[220, 0.85], [180, 0.78], [150, 0.7], [130, 0.62], [115, 0.55], [100, 0.5], [90, 0.43], [80, 0.37], [72, 0.31], [60, 0.27], [50, 0.22], [40, 0.18], [30, 0.12]]);
-const FLAT = ladder([[170, 0.6], [150, 0.5], [130, 0.45], [110, 0.4], [96, 0.35], [84, 0.3], [72, 0.25], [60, 0.2], [50, 0.15], [40, 0.1]]);
-async function smaller(bytes, set, progress) { await lib(); const d = await openLib(bytes); let r = { done: 0, why: {} }; if (set) r = await squeezePics(d, await places(d), set, progress); await tidy(d); return { ...r, bytes: await savePdf(d) }; }
+export const FLAT = ladder([[170, 0.6], [150, 0.5], [130, 0.45], [110, 0.4], [96, 0.35], [84, 0.3], [72, 0.25], [60, 0.2], [50, 0.15], [40, 0.1]]);
+export async function smaller(bytes, set, progress) { await lib(); const d = await openLib(bytes); let r = { done: 0, why: {} }; if (set) r = await squeezePics(d, await places(d), set, progress); await tidy(d); return { ...r, bytes: await savePdf(d) }; }
 /** Gentlest step that fits the limit, found by halving. */
 async function search(steps, limit, make, progress) {
   let lo = 0, hi = steps.length - 1, best = null, least = null, k = 0; const tries = Math.ceil(Math.log2(steps.length + 1));
   while (lo <= hi) { const mid = (lo + hi) >> 1, r = await make(steps[mid], (p, t) => progress(Math.min(0.97, (k + p) / tries), `Try ${k + 1}: ${t}`)); k++; r.step = steps[mid]; if (!least || r.bytes.length < least.bytes.length) least = r; if (r.bytes.length <= limit) { best = r; hi = mid - 1; } else lo = mid + 1; }
   return { best, least };
 }
+/** Bytes in the units of a limit: 1 KB is 1,000 bytes. up: rounded up, so that a file over the limit never reads as the limit itself. */
+export const dec = (n, up) => { const [u, w] = n < 1e3 ? [1, "bytes"] : n < 999950 ? [1e3, "KB"] : [1e6, "MB"], k = u === 1 ? 1 : u === 1e6 && n < 1e8 ? 100 : n < 1e5 || up ? 10 : 1; return `${((up ? Math.ceil((n / u) * k - 1e-9) : Math.round((n / u) * k)) / k).toLocaleString()} ${w}`; };
 const leftNote = (r) => { const k = Object.entries(r.why || {}).filter(([w]) => WHY[w]); return k.length ? ` ${plural(k.reduce((a, [, n]) => a + n, 0), "picture")} left as before (${[...new Set(k.map(([w]) => WHY[w]))].join(", ")}).` : ""; };
 const compress = {
   each: true, saves: true, action: "Compress PDF",
@@ -233,47 +235,65 @@ const compress = {
     return runner(root, set ? { ...compress, opts: compress.opts.map((o) => (o.id in set ? { ...o, def: set[o.id] } : o)) } : compress, tool);
   },
   async run({ file, opts: o, progress }) {
-    await lib(); const src = file.bytes, was = src.length, name = `${stem(file.name)}-compressed.pdf`, done = (b, note) => ({ outs: [out(name, b, { note: b.length < was ? `${size(was)} → ${size(b.length)}` : "" })], note });
+    await lib(); const src = file.bytes, was = src.length, name = `${stem(file.name)}-compressed.pdf`, done = (b, note, how) => ({ outs: [out(name, b, { note: b.length < was ? `${size(was)} → ${size(b.length)}` : "" })], note, fact: { was, got: b.length, how } }); // how: the step its pictures went through, flat for pages that became pictures
     if (o.mode === "target") {
       // 1 KB is counted as 1,000 bytes, so the result passes upload limits whichever way they count.
-      const v = o.size || 200, want = Math.floor(v * (o.unit === "MB" ? 1e6 : 1e3)), label = `${+v.toFixed(2)} ${o.unit}`; if (was <= want) return done(src, `The file is already under ${label}, so it is unchanged.`);
-      progress(0.03, "Looking at the file"); const plain = await smaller(src); if (plain.bytes.length <= want) return done(plain.bytes, `Under ${label} without touching a single picture.`);
-      const { best, least } = await search(STEPS, want, (s, p) => smaller(src, s, p), (p, t) => progress(p * 0.6, t)); if (best) return done(best.bytes, `Under ${label} with text kept. Pictures are at most ${best.step.dpi} dpi.${best.step.dpi < 80 ? " They will look soft: check small print in them." : ""}${leftNote(best)}`);
-      let low = least; if (plain.bytes.length < low.bytes.length) low = plain;
-      if (o.raster) { const r = await search(FLAT, want, async (s, p) => ({ bytes: await savePdf(await raster(src, s, p)) }), (p, t) => progress(0.6 + p * 0.4, t)); if (r.best) return done(r.best.bytes, `Under ${label}, but only by turning the pages into pictures at ${r.best.step.dpi} dpi. Text can no longer be selected.${r.best.step.dpi < 80 ? " Check that it can still be read." : ""}`); if (r.least.bytes.length < low.bytes.length) low = r.least; }
+      const v = o.size || 200, want = Math.floor(v * (o.unit === "MB" ? 1e6 : 1e3)), label = `${+v.toFixed(2)} ${o.unit}`; const aim = (x) => { Object.assign(x.fact, { want, label }); if (x.fact.got > want) Object.assign(x.outs[0], { said: dec(x.fact.got, true), note: "still too big" }); return x; }; if (was <= want) return aim(done(src, `The file is already under ${label}, so it is unchanged.`));
+      progress(0.03, "Looking at the file"); const plain = await smaller(src); if (plain.bytes.length <= want) return aim(done(plain.bytes, `Under ${label} without touching a single picture.`));
+      const { best, least } = await search(STEPS, want, (s, p) => smaller(src, s, p), (p, t) => progress(p * 0.6, t)); if (best) return aim(done(best.bytes, `Under ${label} with text kept. Pictures are at most ${best.step.dpi} dpi.${best.step.dpi < 80 ? " They will look soft: check small print in them." : ""}${leftNote(best)}`, best.step));
+      let low = least, how = least.step; if (plain.bytes.length < low.bytes.length) low = plain, how = null;
+      if (o.raster) { const r = await search(FLAT, want, async (s, p) => ({ bytes: await savePdf(await raster(src, s, p)) }), (p, t) => progress(0.6 + p * 0.4, t)); if (r.best) return aim(done(r.best.bytes, `Under ${label}, but only by turning the pages into pictures at ${r.best.step.dpi} dpi. Text can no longer be selected.${r.best.step.dpi < 80 ? " Check that it can still be read." : ""}`, { ...r.best.step, flat: true })); if (r.least.bytes.length < low.bytes.length) low = r.least, how = { ...low.step, flat: true }; }
       const b = low.bytes.length < was ? low.bytes : src;
-      return done(b, `${label} could not be reached. The smallest possible here is ${size(b.length)}.${o.raster ? " Split the PDF or remove pages to go lower." : " Allow pages to become pictures, split the PDF or remove pages to go lower."}`);
+      return aim(done(b, `${label} could not be reached. The smallest possible here is ${dec(b.length, true)}.${o.raster ? " Split the PDF or remove pages to go lower." : " Allow pages to become pictures, split the PDF or remove pages to go lower."}`, b === src ? null : how));
     }
-    if (o.mode === "pictures") { const b = await savePdf(await raster(src, { dpi: +o.dpi || 120, q: (o.q || 50) / 100 }, progress)); return b.length < was ? done(b, "Every page is now a picture, so text cannot be selected or searched. OCR can bring that back.") : done(src, "Pictures of the pages would be larger than the file itself, so you get it back unchanged. Try Balanced instead."); }
+    if (o.mode === "pictures") { const b = await savePdf(await raster(src, { dpi: +o.dpi || 120, q: (o.q || 50) / 100 }, progress)); return b.length < was ? done(b, "Every page is now a picture, so text cannot be selected or searched. OCR can bring that back.", { dpi: +o.dpi || 120, q: (o.q || 50) / 100, flat: true }) : done(src, "Pictures of the pages would be larger than the file itself, so you get it back unchanged. Try Balanced instead."); }
     const r = await smaller(src, LEVEL[o.mode] || LEVEL.balanced, progress);
     if (r.bytes.length >= was) return done(src, `This PDF is already as small as this setting can make it, so you get it back unchanged.${leftNote(r)}`);
-    return done(r.bytes, `${r.done ? `${plural(r.done, "picture")} made smaller, text kept.` : "No picture could be made smaller. The gain comes from tidier storage."}${leftNote(r)}`);
+    return done(r.bytes, `${r.done ? `${plural(r.done, "picture")} made smaller, text kept.` : "No picture could be made smaller. The gain comes from tidier storage."}${leftNote(r)}`, LEVEL[o.mode] || LEVEL.balanced);
+  },
+  /** Under the result: a limit that was missed is said first, and still-big.js says why. done: [{file, r: what run() gave, opts}], again(): shows the result anew after one of them was changed. */
+  after(done, again) {
+    const over = (d) => d.r.fact.want && d.r.fact.got > d.r.fact.want, little = (d) => !d.r.fact.want && d.r.fact.got > d.r.fact.was * 0.9, miss = done.filter(over), show = done.filter((d) => over(d) || little(d)), one = done.length === 1;
+    if (!show.length && (!one || done[0].r.fact.parts)) return {}; const box = el("div.sb"), l = show.length ? show : done;
+    import("./still-big.js").then((m) => m.why(box, l, { again, one, over, open: show.length > 0 })).catch((e) => { console.warn(e); box.append(el("p.small", {}, "The reasons did not load. Check your connection and try again.")); });
+    return { [show.length ? "html" : "foot"]: box, note: one && miss.length ? "" : undefined, miss: miss.length ? { name: one ? "Still too big" : `${miss.length} of ${plural(done.length, "file")} ${miss.length === 1 ? "is" : "are"} still too big`, say: `${one ? dec(miss[0].r.fact.got, true) + ". " : ""}You asked for ${miss[0].r.fact.label}.`, save: one ? "Save it anyway" : "Save them all anyway (ZIP)" } : null };
+  },
+  /** A certificate signature does not survive any change, so it is said before the work starts. */
+  async onfiles(files, f) {
+    const me = (f.sealed = {}), l = []; try { const { sealed } = await import("./zip-acts.js"); for (const x of files) if (await sealed(x.file)) l.push(x.name); } catch (e) { console.warn(e); } if (f.sealed !== me) return;
+    f.seal?.remove(); if (l.length) f.box.before((f.seal = el("p.note", { role: "status" }, `Making it smaller breaks the digital signature in ${l.length === 1 ? (files.length === 1 ? "this file" : `“${l[0]}”`) : plural(l.length, "file")}. Keep the original.`)));
   },
 };
 
 /* ---------- Size analyser ---------- */
+/** What the bytes of an open PDF are used for: {cat: bytes of each kind, big: single items, largest first, sharp: bytes of pictures finer than print needs, files: attached ones, load: bytes only one page needs, for each page}. */
+export async function spaceOf(d, total) {
+  const P = await lib(), N = P.PDFName.of, C = d.context, at = await places(d), { uses, kg } = weigh(d), on = new Map(), live = new Set(), st = [C.trailerInfo.Root, C.trailerInfo.Info], fonts = new Map();
+  uses.forEach((s, i) => s.forEach((t) => { if (!on.has(t)) on.set(t, []); on.get(t).push(i + 1); }));
+  while (st.length) { const o = st.pop(); if (o instanceof P.PDFRef) { if (live.has(o.tag)) continue; live.add(o.tag); const v = C.lookup(o); if (v) st.push(v); } else if (o instanceof P.PDFDict) st.push(...o.values()); else if (o instanceof P.PDFArray) st.push(...o.asArray()); else if (o?.dict) st.push(...o.dict.values()); }
+  const objs = C.enumerateIndirectObjects(), nameOf = (x) => C.lookup(x)?.decodeText?.() || "";
+  for (const [, o] of objs) if (o instanceof P.PDFDict) for (const k of ["FontFile", "FontFile2", "FontFile3"]) if (o.get(N(k)) instanceof P.PDFRef) fonts.set(o.get(N(k)).tag, nameOf(o.get(N("FontName"))).replace(/^[A-Z]{6}\+/, ""));
+  const content = new Set(d.getPages().flatMap((p) => { const r = p.node.get(N("Contents")), c = C.lookup(r); return (c instanceof P.PDFArray ? c.asArray() : [r]).map((x) => x?.tag); }));
+  const cat = { Pictures: 0, Fonts: 0, "Page content": 0, "Hidden details (metadata)": 0, Attachments: 0, "Unused leftovers": 0 }, big = []; let sharp = 0;
+  for (const [ref, s] of objs) {
+    if (!(s instanceof P.PDFStream)) continue; const t = nameOf(s.dict.get(N("Type"))), sub = nameOf(s.dict.get(N("Subtype"))), n = s.getContentsSize() + 60; if (t === "ObjStm" || t === "XRef") continue;
+    let k, what;
+    if (!live.has(ref.tag)) [k, what] = ["Unused leftovers", "Leftover data nothing uses"];
+    else if (sub === "Image") { const w = num(s.dict, "Width", 0), pl = at.get(ref.tag), dpi = pl?.w ? Math.round((w / pl.w) * 72) : 0; [k, what] = ["Pictures", `Picture, ${w} × ${num(s.dict, "Height", 0)} pixels${dpi ? `, ${dpi} dpi as placed` : ""}`]; if (dpi > 170) sharp += n; }
+    else if (fonts.has(ref.tag)) [k, what] = ["Fonts", `Font ${fonts.get(ref.tag)}`];
+    else if (t === "Metadata") [k, what] = ["Hidden details (metadata)", "Metadata"];
+    else if (t === "EmbeddedFile") [k, what] = ["Attachments", "Attached file"];
+    else if (content.has(ref.tag) || sub === "Form") [k, what] = ["Page content", sub === "Form" ? "Reused drawing" : "Text and drawing of a page"];
+    if (k) { cat[k] += n; big.push({ n, what, pages: on.get(ref.tag) || [] }); }
+  }
+  cat["Structure and the rest"] = Math.max(0, total - Object.values(cat).reduce((a, b) => a + b, 0)); big.sort((a, b) => b.n - a.n);
+  const files = []; for (const [, o] of objs) { const e = o instanceof P.PDFDict && C.lookup(o.get(N("EF"))), r = e instanceof P.PDFDict && (e.get(N("F")) || e.get(N("UF"))), s = r && C.lookup(r), nm = s instanceof P.PDFStream && C.lookup(o.get(N("UF")) || o.get(N("F"))); if (nm?.decodeText) files.push({ name: nm.decodeText(), n: s.getContentsSize() + 60 }); }
+  return { cat, big, sharp, files, load: uses.map((s) => [...s].reduce((a, t) => a + (on.get(t).length === 1 ? kg.get(t) || 0 : 0), 0)) };
+}
 const analyse = {
   multi: false, action: "Show what takes the space",
   async run({ file }) {
-    const P = await lib(), N = P.PDFName.of, d = await openLib(file.bytes), C = d.context, total = file.bytes.length, at = await places(d), { uses } = weigh(d), on = new Map(), live = new Set(), st = [C.trailerInfo.Root, C.trailerInfo.Info], fonts = new Map();
-    uses.forEach((s, i) => s.forEach((t) => { if (!on.has(t)) on.set(t, []); on.get(t).push(i + 1); }));
-    while (st.length) { const o = st.pop(); if (o instanceof P.PDFRef) { if (live.has(o.tag)) continue; live.add(o.tag); const v = C.lookup(o); if (v) st.push(v); } else if (o instanceof P.PDFDict) st.push(...o.values()); else if (o instanceof P.PDFArray) st.push(...o.asArray()); else if (o?.dict) st.push(...o.dict.values()); }
-    const objs = C.enumerateIndirectObjects(), nameOf = (x) => C.lookup(x)?.decodeText?.() || "";
-    for (const [, o] of objs) if (o instanceof P.PDFDict) for (const k of ["FontFile", "FontFile2", "FontFile3"]) if (o.get(N(k)) instanceof P.PDFRef) fonts.set(o.get(N(k)).tag, nameOf(o.get(N("FontName"))).replace(/^[A-Z]{6}\+/, ""));
-    const content = new Set(d.getPages().flatMap((p) => { const r = p.node.get(N("Contents")), c = C.lookup(r); return (c instanceof P.PDFArray ? c.asArray() : [r]).map((x) => x?.tag); }));
-    const cat = { Pictures: 0, Fonts: 0, "Page content": 0, "Hidden details (metadata)": 0, Attachments: 0, "Unused leftovers": 0 }, big = []; let sharp = 0;
-    for (const [ref, s] of objs) {
-      if (!(s instanceof P.PDFStream)) continue; const t = nameOf(s.dict.get(N("Type"))), sub = nameOf(s.dict.get(N("Subtype"))), n = s.getContentsSize() + 60; if (t === "ObjStm" || t === "XRef") continue;
-      let k, what;
-      if (!live.has(ref.tag)) [k, what] = ["Unused leftovers", "Leftover data nothing uses"];
-      else if (sub === "Image") { const w = num(s.dict, "Width", 0), pl = at.get(ref.tag), dpi = pl?.w ? Math.round((w / pl.w) * 72) : 0; [k, what] = ["Pictures", `Picture, ${w} × ${num(s.dict, "Height", 0)} pixels${dpi ? `, ${dpi} dpi as placed` : ""}`]; if (dpi > 170) sharp += n; }
-      else if (fonts.has(ref.tag)) [k, what] = ["Fonts", `Font ${fonts.get(ref.tag)}`];
-      else if (t === "Metadata") [k, what] = ["Hidden details (metadata)", "Metadata"];
-      else if (t === "EmbeddedFile") [k, what] = ["Attachments", "Attached file"];
-      else if (content.has(ref.tag) || sub === "Form") [k, what] = ["Page content", sub === "Form" ? "Reused drawing" : "Text and drawing of a page"];
-      if (k) { cat[k] += n; big.push({ n, what, pages: on.get(ref.tag) || [] }); }
-    }
-    cat["Structure and the rest"] = Math.max(0, total - Object.values(cat).reduce((a, b) => a + b, 0)); big.sort((a, b) => b.n - a.n);
+    const d = await openLib(file.bytes), total = file.bytes.length, { cat, big, sharp } = await spaceOf(d, total);
     const pct = (n) => `${((n / total) * 100).toFixed(n / total < 0.1 ? 1 : 0)}%`, clean = (await savePdf(await openLib(file.bytes))).length, tips = [], link = (id, t) => el("a", { href: `${document.documentElement.dataset.base || "/"}${id}/` }, t), tip = (...x) => tips.push(el("li", {}, x));
     if (cat.Pictures > total * 0.4) tip(sharp > cat.Pictures * 0.3 ? "Most of the size is pictures sharper than a screen or office printer needs. " : "Most of the size is pictures. ", link("compress-pdf", "Compress PDF"), " makes them smaller and keeps the text.");
     if (cat.Fonts > total * 0.3) tip("Fonts take a large part. Export the original document again with “embed only used characters” if your program offers it. The tools here do not cut fonts.");
@@ -417,9 +437,9 @@ function greyOps(b, csOf) {
 const blend = (doc, page, mode) => page.node.newExtGState("GSb", doc.context.obj({ Type: "ExtGState", BM: mode, ca: 1, CA: 1 }));
 /** Cover the whole page with one colour in a blend mode; under: a plain backdrop. */
 const wash = (doc, page, mode, rgb, under) => onPage(page, ({ w, h }) => { const P = gc.P; page.pushOperators(...(mode ? [P.setGraphicsState(blend(doc, page, mode))] : []), P.setFillingRgbColor(...rgb), P.rectangle(-1, -1, w + 2, h + 2), P.fill()); }, under);
-const colourful = (c) => { const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 14) n++; return n > 2; };
+export const colourful = (c) => { const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 14) n++; return n > 2; };
 const RASTER = [{ id: "how", label: "Method", type: "select", options: [["text", "Keep text selectable"], ["pictures", "Pictures of the pages"]], hint: "Pictures look the same in every reader but are larger and cannot be searched." }, { id: "dpi", label: "Sharpness of the pictures", type: "select", def: "150", options: [["110", "110 dpi"], ["150", "150 dpi"], ["220", "220 dpi"]], show: (o) => o.how === "pictures" }];
-const greyCanvas = (c) => { const o = el("canvas"); o.width = c.width; o.height = c.height; const s = c.getContext("2d").getImageData(0, 0, c.width, c.height), d = s.data; for (let i = 0; i < d.length; i += 4) d[i] = d[i + 1] = d[i + 2] = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8; o.getContext("2d").putImageData(s, 0, 0); return o; };
+export const greyCanvas = (c) => { const o = el("canvas"); o.width = c.width; o.height = c.height; const s = c.getContext("2d").getImageData(0, 0, c.width, c.height), d = s.data; for (let i = 0; i < d.length; i += 4) d[i] = d[i + 1] = d[i + 2] = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8; o.getContext("2d").putImageData(s, 0, 0); return o; };
 const greyscale = {
   each: true, action: "Make it grey", opts: RASTER,
   async run({ file, opts: o, progress }) {

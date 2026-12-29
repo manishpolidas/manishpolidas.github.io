@@ -39,7 +39,7 @@ export function steps(st) {
   const R = st.runs, res = [], same = (a, b) => a && b && a.sheets === b.sheets && a.colour === b.colour, name = (r) => (r.colour ? "colour" : "black"), sheets = (r) => `${many(r.sheets, "sheet")} of `; let pile = 0, no = 0, last = 0;
   for (let i = 0; i < R.length;) {
     let n = 1; while (same(R[i], R[i + 2 * n]) && same(R[i + 1], R[i + 2 * n + 1])) n++;
-    if (n > 3) { const e = R[i + 2 * n - 1]; res.push({ box: true, t: [`${num(++no)}. Take ${sheets(R[i])}`, name(R[i]), `, then ${sheets(R[i + 1])}`, name(R[i + 1]), "."] }, { t: ["", `Do this ${num(n)} times`, `, up to page ${num(e.to + 1)}.`] }); pile += n * (R[i].sheets + R[i + 1].sheets); i += 2 * n; }
+    if (n > 3) { const e = R[i + 2 * n - 1]; res.push({ box: true, t: [`${num(++no)}. Take ${sheets(R[i])}`, name(R[i]), `, then ${sheets(R[i + 1])}`, name(R[i + 1]), "."] }, { t: ["", `Do this ${num(n)} times`, i + 2 * n === R.length ? ", until both stacks are used up." : `, up to page ${num(e.to + 1)}.`] }); pile += n * (R[i].sheets + R[i + 1].sheets); i += 2 * n; }
     else { const x = R[i++]; res.push({ box: true, t: [`${num(++no)}. Take ${sheets(x)}`, name(x), `, ${span(x.from, x.to)}`] }); pile += x.sheets; }
     if (no - last >= 10 && i < R.length - 2) { last = no; res.push({ t: [`Check: ${many(pile, "sheet")} so far, up to page ${num(R[i - 1].to + 1)}.`] }); }
   }
@@ -50,7 +50,8 @@ export async function slip(st, o) {
   const P = await L.lib(), d = await P.PDFDocument.create({ updateMetadata: false }), [W, H] = SIZES[o.paper === "letter" ? "Letter" : "A4"], M = 46, grey = "#444444", wide = (t, s) => measure(d, t, s);
   const fit = async (t, max, s) => { if ((await wide(t, s)) <= max) return t; const c = [...t]; let a = 0, b = c.length; const cut = (n) => c.slice(0, Math.ceil(n * 0.6)).join("") + "…" + c.slice(c.length - Math.floor(n * 0.4)).join(""); while (b - a > 1) { const m = (a + b) >> 1; if ((await wide(cut(m), s)) <= max) a = m; else b = m; } return cut(a); };
   const count = (c) => st.sheets.filter((s) => s.colour === c).length, rows = steps(st);
-  const step = async (pg, t, max, x, y, size) => { const w = []; for (let k = 0; k < t.length; k++) w.push(await wide(t[k], { size, bold: k % 2 === 1 }) + (/ $/.test(t[k]) ? size * 0.278 : 0)); if (w.reduce((a, b) => a + b, 0) > max) return drawLine(d, pg, await fit(t.join(""), max, { size }), { x, y, size }); for (let k = 0; k < t.length; k++) { if (t[k]) await drawLine(d, pg, t[k], { x, y, size, bold: k % 2 === 1 }); x += w[k]; } };
+  // Measured letter by letter, as the PDF draws them: the width of a whole text counts pairs such as "Ta" closer together.
+  const step = async (pg, t, max, x, y, size) => { const w = []; for (let k = 0; k < t.length; k++) { const s = { size, bold: k % 2 === 1 }; let sum = 0; for (const c of t[k]) sum += await wide(c, s); w.push(sum); } if (w.reduce((a, b) => a + b, 0) > max) return drawLine(d, pg, await fit(t.join(""), max, { size }), { x, y, size }); for (let k = 0; k < t.length; k++) { if (t[k]) await drawLine(d, pg, t[k], { x, y, size, bold: k % 2 === 1 }); x += w[k]; } };
   const gap = 22, foot = 78, headH = 202 + (o.back ? 15 : 0), lines = (y) => Math.floor((y - foot) / 15), cols = rows.length > lines(H - headH) ? 2 : 1, cw = (W - 2 * M - gap * (cols - 1)) / cols, seat = (y) => lines(y) * cols; let i = 0, n = 0, top = 0, total = 1; { let left = rows.length - seat(H - headH); while (left > 0) { left -= seat(H - 74); total++; } }
   while (i < rows.length) {
     const pg = d.addPage([W, H]); n++; const say = (t, y, s) => drawLine(d, pg, t, { x: M, y, ...s });

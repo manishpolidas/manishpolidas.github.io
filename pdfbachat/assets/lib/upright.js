@@ -201,7 +201,7 @@ export default function (d) {
       if (r.by == null) { if (!seen.get(p.id)?.ok) seen.set(p.id, { st: "check", was: p.rot }); } else if (r.by !== p.rot) { seen.set(p.id, { st: "turned", was: p.rot }); p.rot = r.by; n++; }
     }
     known = d.srcs.size; const t = by("turned").length, c = by("check").length, own = d.list.filter((p) => done.has(p.id) && seen.get(p.id)?.no && got.get(key(p))?.by !== p.rot).length; mode = "said"; unread = R.bad;
-    note = [stop && `Stopped at page ${k} of ${total}.`, own && `${plural(own, "page")} you put back ${own === 1 ? "was" : "were"} left alone.`, !t && !own && (stop || c ? `No ${c && !stop ? "other " : ""}sideways pages found${stop ? " so far" : ""}.` : blank === plan.length && blank ? "Only blank pages here." : "All pages look the right way up."), done.bad && R.bad && "The text reader did not load, so some scans could not be checked. They are marked. Check your connection."].filter(Boolean).join(" ");
+    note = [stop && `Stopped at page ${k} of ${total}.`, own && `${plural(own, "page")} you put back ${own === 1 ? "was" : "were"} left alone.`, !t && !own && (stop || c ? `No ${c && !stop ? "other " : ""}sideways pages found${stop ? " so far" : ""}.` : blank === plan.length && blank ? "Only blank pages here." : "All pages look the right way up. Do they lean a little? Straighten scans turns them level."), done.bad && R.bad && "The text reader did not load, so some scans could not be checked. They are marked. Check your connection."].filter(Boolean).join(" ");
     if (!n) d.mark(); else d.draw(); d.hb.querySelector("button")?.focus();
   }
   const unturn = (ps) => { d.keep(); for (const p of ps) { const s = seen.get(p.id); p.rot = s.was; s.no = true; } };

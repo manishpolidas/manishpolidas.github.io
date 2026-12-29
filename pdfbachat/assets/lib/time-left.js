@@ -10,12 +10,12 @@ export function inWords(s) {
 function speed(l) { const a = [...l].sort((x, y) => x.t / x.p - y.t / y.p), c = a.length < 3 ? 0 : Math.round(a.length / 4) || 1, k = a.slice(c, a.length - c); return k.reduce((s, x) => s + x.t, 0) / k.reduce((s, x) => s + x.p, 0); }
 /** Very short steps are put together, so that the last eight always cover some seconds. */
 function keep(l, t, p) { const e = l.at(-1); if (e && e.t < SHORT) { e.t += t; e.p += p; } else { l.push({ t, p }); if (l.length > LAST) l.shift(); } }
-/** step(now, share 0..1, words, was the page hidden) at each word of progress; look(now, hidden) gives {text, say: speak it}. Times in ms. */
+/** step(now, share 0..1, words, was the page hidden, share at the end of this file when known) at each word of progress; look(now, hidden) gives {text, say: speak it}. Times in ms. */
 export function guess() {
   let from = null, at = 0, p = 0, words = "", kinds, now = null, files, file, n, backs = 0, mute = false; // kinds: "Reading" -> its last steps; file: the one of several that is being done
   let shown = null, text = "", changed = -1e9, up = null, first = 0, half = false, last = 1e9;
   const forget = () => { kinds = new Map(); now = null; files = []; file = null; n = 0; shown = up = null; }; forget();
-  function step(t, share, say, hid) {
+  function step(t, share, say, hid, stop) {
     from ??= t; const was = p, gap = t - at; p = Math.min(1, Math.max(0, share || 0)); words = say || words; const seen = at; at = t;
     // Tries end when one is good enough, and the steps of a workflow have speeds of their own and start again for each file: their share says nothing about time.
     if (/(^|: )Try \d|^Step \d+, /.test(words)) mute = true; if (mute) return;
@@ -25,7 +25,7 @@ export function guess() {
     if (!k) kinds.set(kind, (k = { l: [], n: 0, t, p, key, dp: 0, wait })); else if (p > k.p && (key !== k.key || (!/\d/.test(key) && p - k.p >= 0.04))) { if (!wait) { keep(k.l, t - k.t, p - k.p); k.n++; n++; } Object.assign(k, { dp: p - k.p, t, p, key }); } else if (key !== k.key) k.key = key;
     if (f && f[1] !== file?.no) {
       const of = +f[2].replace(/\D/g, ""), c = +f[1].replace(/\D/g, "") / of; if (file && p > file.p) { files.push({ t: t - file.t, p: p - file.p }); if (files.length > LAST) files.shift(); if (!k.n) n++; }
-      file = { no: f[1], t, p, end: p < c && p > c - 1 / of - 0.03 ? c : Math.min(1, p + 1 / of) }; kinds = new Map([[kind, (k = { l: [], n: 0, t, p, key, dp: 0, wait })]]); // the pages of another file are another share of the job
+      file = { no: f[1], t, p, end: stop || (p < c && p > c - 1 / of - 0.03 ? c : Math.min(1, p + 1 / of)) }; kinds = new Map([[kind, (k = { l: [], n: 0, t, p, key, dp: 0, wait })]]); // the pages of another file are another share of the job
     }
     now = k;
   }
@@ -52,7 +52,7 @@ if (typeof document !== "undefined") document.addEventListener("visibilitychange
 /** The line for one job, under its words. log: the steps so far. Gives {step, off: gone at once but its room stays, end}. */
 export function line(box, txt, log) {
   const g = guess(), row = document.createElement("span"), voice = document.createElement("span"); let at = 0, dead = false; row.className = "tl"; row.setAttribute("aria-live", "off"); voice.className = "vh";
-  const hid = () => document.hidden || turned > at, step = (t, p, s, h = hid()) => { g.step(t, p, s, h); at = t; }; for (const [t, p, s] of log) step(t, p, s, true);
+  const hid = () => document.hidden || turned > at, step = (t, p, s, end, h = hid()) => { g.step(t, p, s, h, end); at = t; }; for (const [t, p, s, end] of log) step(t, p, s, end, true);
   const tick = () => {
     if (dead || box.hidden) return; if (!box.isConnected) return off(); const { text, say } = g.look(performance.now(), hid()); voice.textContent = say ? text : "";
     if (text && !row.isConnected) { txt.after(row, voice); box.classList.add("tl-on"); box.setAttribute("aria-atomic", "false"); } // from here on only what changes is spoken, not the whole line

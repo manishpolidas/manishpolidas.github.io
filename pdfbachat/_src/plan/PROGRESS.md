@@ -9,11 +9,10 @@ The owner wants all 200 built, five a round (rounds.json), without waiting for a
 
 Rules: our own code only, no outside service, no other PDF site named, no pull requests, files stay on the device.
 
-- Rounds 1 to 7: live (d836b68e). 111 tools, 38 ideas.
+- Rounds 1 to 8: live (47179361). 113 tools, 43 ideas.
 - Hindi letters fix went live on its own (f3f5ec62).
-- Round 8: all five joined (11, 29, 33, 36, 134). 134 and 11 with the designer.
-- Purchase order (37) is built and waits for round 9.
-- Round 9: 37 and 54 being built.
+- Round 9: 37, 38, 54 and 62 joined, with the designer. 135 being built.
+- Round 10: 40 (month report) is built and waits. 63, 65 and 188 being built. 42 to do.
 - Rounds 7 to 12: designer notes in notes/.
 
 Designer ideas outside the 200, waiting for the owner: read my form's rules, what changed on my form, signature size check, two-person check, paper to calendar, call-out mode, hand-over slip, explain this file name, mixed photo sheet, words to message, saved searches, matches as a table, leaving reminder, doubtful numbers first, one total across several statements, one saved list of people, roll-call sheet, printed collection round.

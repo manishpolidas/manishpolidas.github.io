@@ -1,5 +1,5 @@
 // Read aloud, count words, and a plain reader.
-import { el, $$, out, download, openJs, render, items, readPage, pages, plural, stem, esc, uid, UserError } from "./core.js";
+import { el, $, $$, out, download, openJs, render, items, readPage, pages, plural, stem, esc, uid, UserError } from "./core.js";
 import { fields, toast } from "./ui.js";
 import { shell, button, readDoc, plainText, sentences, job, meter, WORD, isStop, viewRect, reader, ocrOpts, ocrNote, keepLang } from "./kit.js";
 import { reading } from "./reflow.js";
@@ -153,7 +153,7 @@ const view = { mount(root) {
     try { add = await (coming ||= import("./addup.js").then((m) => m.addup({ box, scr, langs: lg, textOf, goto, layout, at: () => ({ d, pgs, rot, cur, scans }), leave: () => { sum(false); ab.focus(); } }))); } catch (e) { console.warn(e); coming = null; if (adding) sum(false); return m.fail(new UserError("Add up numbers did not load. Check your connection and press it again.")); }
     if (adding) add.start();
   }
-  const asked = () => { if (location.hash === "#sum" && !adding) { if (!d) sh.info.textContent = "Open the PDF, then draw a box round the numbers to add."; sum(true); } }; asked(); addEventListener("hashchange", asked);
+  const page = $("#tool")?.dataset.preset === "sum", asked = (e) => { if ((location.hash === "#sum" || (page && !e)) && !adding) { if (!d) sh.info.textContent = "Open the PDF, then draw a box round the numbers to add."; sum(true); } }; asked(); addEventListener("hashchange", asked);
   const fill = (p, ...l) => { for (const n of [...p.el.children]) if (!n.matches(".aulay")) n.remove(); p.el.prepend(...l); };
   const seen = new IntersectionObserver((es) => { for (const e of es) { const p = pgs[e.target.i]; if (p) { p.near = e.isIntersecting; e.isIntersecting ? paint(p) : drop(p); } } }, { root: scr, rootMargin: "120% 0px" });
   const seenT = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting && !e.target.done) { e.target.done = true; thumb(e.target); } }, { root: side, rootMargin: "300px" });

@@ -90,9 +90,10 @@ const GROUPS = [
   { id: "sign", name: "Signature", on: true, named: sign, read: async () => sign.read(), wipe: async () => sign.wipe() },
   { id: "prefs", name: "Saved lists, settings and keys", on: true, named: prefs, read: async () => prefs.read(), wipe: async () => prefs.wipe() },
   { id: "bills", name: "Shop bills", pages: ["pos-billing"], ...book("pb-pos", "shop-backup.json", "Shop billing", (v) => [[v.bills.length, "bill"], [v.items.length, "item"]], (v) => row(v) && list(v.items, v.bills) && [...v.items, ...v.bills].every(row)) },
-  { id: "invoices", name: "GST invoices", pages: ["gst-invoice"], ...book("pb-inv", "invoice-backup.json", "this page", (v) => [[v.reg.length, "invoice"], [v.chal?.length || 0, "delivery challan"], [v.buyers.length, "saved customer"]], (v) => row(v) && row(v.seller) && list(v.reg, v.buyers, v.chal || []) && [...v.buyers, ...(v.chal || [])].every(row) && v.reg.every((r) => row(r) && typeof r.no === "string" && Array.isArray(r.rates))) },
-  { id: "dues", name: "Dues book", pages: ["dues-book"], ...book("pb-dues", "dues-backup.json", "Customer dues book", (v) => [[v.people?.length || 0, "customer"], [v.log?.length || 0, "record"]], duesFit) },
+  { id: "invoices", name: "GST invoices", pages: ["gst-invoice"], ...book("pb-inv", "invoice-backup.json", "this page", (v) => [[v.reg.length, "invoice"], [v.chal?.length || 0, "delivery challan"], [v.ord?.length || 0, "purchase order"], [v.buyers.length, "saved customer"]], (v) => row(v) && row(v.seller) && list(v.reg, v.buyers, v.chal || [], v.ord || []) && [...v.buyers, ...(v.chal || []), ...(v.ord || [])].every(row) && v.reg.every((r) => row(r) && typeof r.no === "string" && Array.isArray(r.rates))) },
+  { id: "dues", name: "Dues and receipt book", pages: ["dues-book", "receipt-book"], ...book("pb-dues", "dues-backup.json", "Customer dues book", (v) => [[v.people?.length || 0, "customer"], [v.log?.length || 0, "record"], [v.rec?.length || 0, "receipt"]], duesFit) },
   { id: "menu", name: "Shop price list", pages: ["price-list"], ...book("pb-menu", "price-list-backup.json", "Price list and menu maker", (v) => [[(v.rows || []).filter((r) => r.p).length, "price"]], (v) => row(v) && v.app === "pb-menu" && list(v.rows) && v.rows.every((r) => row(r) && typeof r.t === "string" && typeof r.p === "string")) },
+  { id: "papers", name: "Household papers list", pages: ["household-papers"], ...book("pb-papers", "papers-list-backup.json", "Household papers index", (v) => [[v.papers?.length || 0, "paper"]], (v) => row(v) && v.app === "pb-papers" && v.v === 1 && list(v.papers) && v.papers.every(row)) },
   { id: "ai", name: "Downloaded speech files", big: "Big files from huggingface.co that turn speech into text and text into speech. Nothing of yours is in them. Without them, those tools download them again.", async read() {
     if (!window.caches) return []; const by = {}; for (const [r, n] of await aiFiles()) { const k = modelOf(r.url)?.[1] || "the program that runs them"; by[k] = (by[k] || 0) + n; } return Object.entries(by).map(([k, n]) => `${k} ${size(n)}`);
   }, async wipe() { for (const [r, , n] of await aiFiles()) await (await caches.open(n)).delete(r, { ignoreVary: true }); } },
@@ -133,7 +134,7 @@ function mount(root) {
   const h = el("h2", { tabindex: "-1" }, "What this site kept here"), body = el("div", {}, el("p", { role: "status" }, "Looking…")), m = meter(), res = el("div.plate.out", { hidden: true }), warn = el("p.cl-undo", {}, "There is no undo."), go = el("button.btn", { type: "button", disabled: true, onclick: run }, "Remove");
   const runBox = el("section.step.run", { hidden: true }, warn, el("p.acts", {}, go), m.box);
   const dz = dropzone({ accept: ".json", raw: true, small: true, label: "Choose a backup file", onfiles: ([x]) => restore(x.file) }), said = el("p.note", { role: "status", hidden: true });
-  const back = el("details.cl-back", {}, el("summary", {}, "Put a bills, invoices, dues or price list backup back"), dz.box, said);
+  const back = el("details.cl-back", {}, el("summary", {}, "Put back a backup of bills, invoices, dues, prices or papers"), dz.box, said);
   root.append(el("div.plate.work.cl", {}, el("section.step", {}, h, body), el("section.step", {}, back), runBox), res);
 
   const has = (id) => state[id]?.parts.length || state[id]?.err === HELD, chosen = () => GROUPS.filter((g) => ticks[g.id] && has(g.id));
@@ -148,7 +149,7 @@ function mount(root) {
       shut.length && el("p.bad", { role: "alert" }, shut.length === GROUPS.length || !any ? "This browser does not let this page look at what is kept, so nothing can be shown or removed here. A private window or a setting that blocks site data can cause this. You can clear site data in the browser’s own settings." : `This browser did not let this page look at: ${shut.map(low).join(", ")}. Something may still be there.`),
       !any && !shut.length && el("p.cl-none", {}, "This site has kept nothing here."),
       mine.length && el("p.small", {}, "Untick what you want to keep."), mine.length && el("ul.cl-list", {}, mine),
-      keep.length && el("h3", {}, "Bills, invoices, dues and prices"), keep.length && el("p.small", {}, "Not ticked, because this browser may have the only copy. Ticking one offers a backup first."), keep.length && el("ul.cl-list", {}, keep),
+      keep.length && el("h3", {}, "Bills, books and lists"), keep.length && el("p.small", {}, "Not ticked, because this browser may have the only copy. Ticking one offers a backup first."), keep.length && el("ul.cl-list", {}, keep),
       big.length && el("h3", {}, "Downloads that belong to the site"), big.length && el("ul.cl-list", {}, big),
     ].filter(Boolean));
     if (at) body.querySelector(`[data-g="${at}"]`)?.focus();
@@ -177,7 +178,7 @@ function mount(root) {
   async function restore(f) {
     const say = (t, bad) => { said.textContent = t; said.hidden = false; said.classList.toggle("bad", !!bad); };
     try {
-      const v = parse((await f.text()).replace(/^\ufeff/, "")), g = GROUPS.find((x) => x.keep && x.fits(v)); if (!g) throw new UserError("That is not a backup of shop bills, invoices, dues or a price list from this site.");
+      const v = parse((await f.text()).replace(/^\ufeff/, "")), g = GROUPS.find((x) => x.keep && x.fits(v)); if (!g) throw new UserError("That is not a backup of bills, invoices, dues, a price list or a papers list from this site.");
       const old = g.raw(); if (old != null && g.about(old).parts.length && !(await dialog("Replace what is here?", el("p", {}, `${g.name} in this browser: ${g.about(old).parts.join(", ")}. The backup has ${g.about(JSON.stringify(v)).parts.join(", ") || "only your details"}, and takes their place.`), [{ label: "Replace", value: () => true }, { label: "Cancel", ghost: true, value: () => null }]))) return;
       const raw = JSON.stringify(v); try { box().setItem(g.key, raw); } catch { throw new UserError("This browser did not let the backup be saved. Its storage may be full or turned off."); }
       if (g.raw() !== raw) throw new UserError("The backup could not be put back."); gone.delete(g.id); await refresh(); say(`${g.name} put back: ${g.about(raw).parts.join(", ") || "your details"}.`);

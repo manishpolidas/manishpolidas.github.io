@@ -11,7 +11,8 @@ Rules: our own code only, no outside service, no other PDF site named, no pull r
 
 - Rounds 1 to 7: live (d836b68e). 111 tools, 38 ideas.
 - Hindi letters fix went live on its own (f3f5ec62).
-- Round 8: 29 (graph paper) and 33 (price list) joined, waiting for the designer. 134, 11 and 36 being built.
+- Round 8: 29, 33 and 36 (delivery challan) joined, with the designer. 134 and 11 being built.
+- Round 9: 37 and 54 being built.
 - Rounds 7 to 10: designer notes in notes/.
 
 Designer ideas outside the 200, waiting for the owner: read my form's rules, what changed on my form, signature size check, two-person check, paper to calendar, call-out mode, hand-over slip, explain this file name, mixed photo sheet, words to message, saved searches, matches as a table, leaving reminder, doubtful numbers first, one total across several statements, one saved list of people, roll-call sheet, printed collection round.

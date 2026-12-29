@@ -131,6 +131,8 @@ function mount(root) {
   const go = el("button.btn", { type: "button", onclick: () => make() }, "Make the file"), say = el("p.small.mf-say"), run = el("section.step.run", { hidden: true }, el("h2", {}, "Save"), el("p.acts", {}, go), say, m.box), out1 = el("section.plate.out", { hidden: true, "aria-label": "Result" });
   const plate = el("div.plate.work.mf", {}, el("section.step", {}, el("h2", {}, "1. The papers"), dz.box, odd, el("p.small", {}, "PDFs and photos, all at once. To go on with a medical file you made here, add that file too: its list comes back and new papers go to their place."), el("p.small", {}, "This page puts papers in order. It does not read what is in them for you, and it does not replace the doctor's own file. Nothing is kept in this browser.")), s2, s3, run); root.append(plate, out1);
   const sig = () => JSON.stringify([order().map((p) => [p.id, p.d, p.k, p.w, p.pages.map((q) => q.t)]), name.value, born.value, ask.value, leave.checked]); trackLate(out1, plate, sig);
+  // Dates and words given here are nowhere else until the file is made, so leaving asks first. Papers that were only added can be added again.
+  let kept = null; const given = () => all.length > 0 && kept !== sig(); addEventListener("beforeunload", (e) => { if (given()) { e.preventDefault(); e.returnValue = ""; } });
   const wipe = () => { out1.hidden = true; out1.replaceChildren(); }, order = () => [...all].sort((a, b) => (a.d && b.d ? (a.d < b.d ? 1 : a.d > b.d ? -1 : a.no - b.no) : (a.d ? 0 : 1) - (b.d ? 0 : 1) || a.no - b.no)), title = (p) => [p.d ? nice(p.d) : "No date", p.k, p.w].filter(Boolean).join(", ");
 
   /* One thing after the other is drawn, and only a few files are open at once: forty photos would not fit in a phone. */
@@ -139,7 +141,7 @@ function mount(root) {
   const draw1 = (q, o) => inLine(async () => { const p = await (await jsOf(q.s)).getPage(q.i + 1); return render(p, { ...o, rotation: (p.rotate + q.t) % 360 }); });
 
   async function take() {
-    if (reading) return; reading = true; wipe(); odd.hidden = true; const bad = [], fresh = []; let k = 0, names = 0; s2.hidden = false; show();
+    if (reading) return; reading = true; const mine = given(); wipe(); odd.hidden = true; const bad = [], fresh = []; let k = 0, names = 0; s2.hidden = false; show();
     try {
       while (queue.length) {
         const f = queue[0]; rm.set(k / (k + queue.length), `Opening paper ${k + 1} of ${k + queue.length}`); await tick(); const b = f.bytes;
@@ -162,7 +164,7 @@ function mount(root) {
       rm.done();
     } catch (e) { queue = []; rm.fail(e, false, { say: "Stopped. The papers opened so far are here." }); }
     for (const p of fresh) { p.id ||= uid(); p.no = added++; p.d ||= null; p.k ||= ""; p.w ||= ""; p.finds ||= []; p.txt ||= ""; } all.push(...fresh); reading = false; if (bad.length) { odd.textContent = bad.join(" "); odd.hidden = false; }
-    if (!all.length) { s2.hidden = s3.hidden = run.hidden = true; return; } busy(true); if (names) toast("Your medical file is open. New papers go to their place."); const twins = fresh.filter(twinOf); if (twins.length || !all.includes(cur)) go2(twins.find((p) => !p.d) || twins.at(-1) || order().find((p) => !p.d) || order()[0], false); else { show(); twin(); }
+    if (!mine) kept = sig(); if (!all.length) { s2.hidden = s3.hidden = run.hidden = true; return; } busy(true); if (names) toast("Your medical file is open. New papers go to their place."); const twins = fresh.filter(twinOf); if (twins.length || !all.includes(cur)) go2(twins.find((p) => !p.d) || twins.at(-1) || order().find((p) => !p.d) || order()[0], false); else { show(); twin(); }
   }
   /** Looks for dates in the first pages of a paper. ocr: pictures are read too. */
   async function look(p, ocr) {
@@ -242,7 +244,7 @@ function mount(root) {
       for (const [i, f] of fronts.entries()) { const t = String(i + 1), w = await measure(d, t, { size: 10, bold: true }); await drawLine(d, f, t, { x: (S[0] - w) / 2, y: 24, size: 10, bold: true, color: "#111111" }); }
       outline(d, [["First page", fronts[0].ref], ...list1.map((p) => [title(p) === "No date" ? "No date, paper" : title(p), p.ref])]); d.setTitle("Medical file"); m.set(0.95, "Writing the file"); const bytes = await savePdf(d); m.done();
       const safe = me.name.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").trim(), file = ["Medical file", !leave.checked && safe, nice(today())].filter(Boolean).join(", ") + ".pdf";
-      results(out1, [out(file, bytes, { of: [...new Set(l.map((p) => p.f.file))], note: `${plural(l.length, "paper")}, ${plural(n + c, "page")}` })], { did: "Put medical papers in order of date", note: ["Keep this file. Next time, add it here together with the new papers.", me.name && (leave.checked ? "The name is not in the file name. It is on the first page." : "The name is in the file name and on the first page."), "These papers say a lot about a person. On a shared computer, delete the download afterwards.", signed && "Joining takes away a digital signature, so keep the original papers too.", grown && `${plural(grown, "page")} got a narrow strip below for the page number, so that nothing is covered.`, bytes.length > 1e7 && "Is it too large to send? Compress makes it smaller, but fine letters may suffer."].filter(Boolean).join(" ") });
+      results(out1, [out(file, bytes, { of: [...new Set(l.map((p) => p.f.file))], note: `${plural(l.length, "paper")}, ${plural(n + c, "page")}` })], { did: "Put medical papers in order of date", note: ["Keep this file. Next time, add it here together with the new papers.", me.name && (leave.checked ? "The name is not in the file name. It is on the first page." : "The name is in the file name and on the first page."), "These papers say a lot about a person. On a shared computer, delete the download afterwards.", signed && "Joining takes away a digital signature, so keep the original papers too.", grown && `${plural(grown, "page")} got a narrow strip below for the page number, so that nothing is covered.`, bytes.length > 1e7 && "Is it too large to send? Compress makes it smaller, but fine letters may suffer."].filter(Boolean).join(" ") }); kept = out1.used;
     } catch (e) { await m.fail(e, false, { say: "Stopped. Nothing was saved. Your papers are still here." }); } finally { go.disabled = false; }
   }
   return dz;

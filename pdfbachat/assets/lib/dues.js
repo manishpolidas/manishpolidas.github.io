@@ -1,13 +1,15 @@
 // Customer dues book: what each customer took and paid, with a statement for any of them. Kept in localStorage under pb-dues, on this device only.
 // Money is whole paise. Entries are only ever added: a correction is a new entry that names the old one, which then shows crossed out and no longer counts.
+// The receipt book (receipt.js) keeps its receipts in the same book as "rec", so one backup holds both. "rec" is only there once a receipt was given.
 import { L, FAM, el, out, savePdf, stdFont, encodable, textPic, toBytes, download, plural, tick, UserError } from "./core.js";
 import { field, meter, results, dialog, toast, busy } from "./ui.js";
-import { button } from "./kit.js";
+import { button, BASE } from "./kit.js";
 
-const KEY = "pb-dues", APP = "pb-dues", MAX = 1e11, REMIND = 20, SHOW = 100, ROWS = 30, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+export const REMIND = 20;
+const KEY = "pb-dues", APP = "pb-dues", MAX = 1e11, SHOW = 100, ROWS = 30, wait = (ms) => new Promise((r) => setTimeout(r, ms));
 /** kind: [name, what it does to the due]. x only crosses out. */
 const KIND = { g: ["Took goods", 1], p: ["Paid", -1], o: ["Old balance", 1], a: ["Paid in advance", -1], x: ["Crossed out", 0] };
-const [ID, WHO, DATE, SORT, PAISE, NOTE, FIX] = [0, 1, 2, 3, 4, 5, 6]; // an entry is a short list, so that 20,000 of them stay small
+export const [ID, WHO, DATE, SORT, PAISE, NOTE, FIX] = [0, 1, 2, 3, 4, 5, 6]; // an entry is a short list, so that 20,000 of them stay small
 
 /* ---------- Money, dates and names ---------- */
 /** What was typed -> {n: paise} or {bad: why}. Nothing is guessed: odd commas and a third decimal are asked about. */
@@ -21,20 +23,24 @@ export function money(s) {
   const n = +(r || 0) * 100 + +(m[2] || "").padEnd(2, "0"); return n > 0 ? { n } : { bad: "The amount should be more than zero." };
 }
 const parts = (p) => { p = Math.abs(p); return [Math.floor(p / 100).toLocaleString("en-IN"), String(p % 100).padStart(2, "0")]; };
-const inr = (p) => { const [r, q] = parts(p); return "₹" + r + (q === "00" ? "" : "." + q); }, plain = (p) => (p < 0 ? "-" : "") + parts(p).join(".");
-const typed = (p) => (p % 100 ? (p / 100).toFixed(2) : String(p / 100));
-const iso = (d) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), today = () => iso(new Date());
+export const inr = (p) => { const [r, q] = parts(p); return "₹" + r + (q === "00" ? "" : "." + q); }, plain = (p) => (p < 0 ? "-" : "") + parts(p).join(".");
+export const typed = (p) => (p % 100 ? (p / 100).toFixed(2) : String(p / 100));
+export const iso = (d) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), today = () => iso(new Date());
 const real = (s) => typeof s === "string" && /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(new Date(s)) && new Date(s).toISOString().slice(0, 10) === s;
-const MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), nice = (s) => { const [y, m, d] = s.split("-"); return `${+d} ${MON[m - 1]} ${y}`; };
-const dateBad = (s) => (!s ? "Choose the date." : !real(s) || s < "1950" ? "Check the date." : s > today() ? "That date is after today." : "");
-const flat = (s) => String(s).normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim(), tidy = (s, n) => String(s).replace(/\s+/g, " ").trim().slice(0, n);
+export const MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), nice = (s) => { const [y, m, d] = s.split("-"); return `${+d} ${MON[m - 1]} ${y}`; };
+export const dateBad = (s) => (!s ? "Choose the date." : !real(s) || s < "1950" ? "Check the date." : s > today() ? "That date is after today." : "");
+export const flat = (s) => String(s).normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim(), tidy = (s, n) => String(s).replace(/\s+/g, " ").trim().slice(0, n);
 const owes = (name, b) => (b > 0 ? `${name} owes ${inr(b)}` : b < 0 ? `You owe ${name} ${inr(b)}` : `${name} owes nothing`);
 /** Ids carry the time they were made, so they also sort by it. */
-let last = 0; const stamp = (after = 0) => (last = Math.max(Date.now(), last + 1, after + 1)).toString(36).padStart(8, "0") + Math.random().toString(36).slice(2, 7).padEnd(5, "0"), when = (id) => parseInt(id.slice(0, 8), 36);
+let last = 0; export const stamp = (after = 0) => (last = Math.max(Date.now(), last + 1, after + 1)).toString(36).padStart(8, "0") + Math.random().toString(36).slice(2, 7).padEnd(5, "0"), when = (id) => parseInt(id.slice(0, 8), 36);
 
 /* ---------- The book ---------- */
 const empty = () => ({ app: APP, v: 1, shop: { name: "", addr: "" }, people: [], log: [], back: 0 });
-const total = (v) => [v.people.length, v.log.length, v.log.reduce((a, e) => (a + e[PAISE]) % 1e12, 0)];
+const total = (v) => [v.people.length, v.log.length, v.log.reduce((a, e) => (a + e[PAISE]) % 1e12, 0), ...(v.rec ? [v.rec.length, v.rec.reduce((a, r) => (a + r.n) % 1e12, 0)] : [])];
+/** Receipts of two copies of the book as one list, oldest first. A receipt is never lost here: its number was given to somebody. */
+const join = (a, b) => { const m = new Map(); for (const r of [...(a || []), ...(b || [])]) if (!(m.get(r.id)?.at > r.at)) m.set(r.id, r); return [...m.values()].sort((x, y) => (x.id < y.id ? -1 : 1)); };
+/** How many receipts cannot be read. x: when it was cancelled. due: the payment in the log it was given for. */
+const oddRec = (l) => { const s = (...x) => x.every((t) => typeof t === "string"), had = new Set(); return l.filter((r) => { const ok = r && s(r.id, r.name, r.why, r.by, r.ref, r.date) && /^[0-9a-z]{13}$/.test(r.id) && !had.has(r.id) && Number.isSafeInteger(r.no) && r.no > 0 && r.name.trim() && Number.isSafeInteger(r.n) && r.n > 0 && r.n < MAX && real(r.date) && r.from && s(r.from.name, r.from.addr) && Number.isFinite(r.at) && (r.x == null || Number.isFinite(r.x)) && (r.due == null || s(r.due)); if (ok) had.add(r.id); return !ok; }).length; };
 /** Why this is not a sound book, or "". Used on storage, on backups, and by “Clear this browser”. */
 export function wrong(v) {
   if (!v || typeof v !== "object" || v.app !== APP || !Array.isArray(v.people) || !Array.isArray(v.log)) return "This is not a backup of a dues book.";
@@ -47,6 +53,7 @@ export function wrong(v) {
     const ok = Array.isArray(e) && str(e[ID]) && /^[0-9a-z]{13}$/.test(e[ID]) && !seen.has(e[ID]) && who.has(e[WHO]) && real(e[DATE]) && Object.hasOwn(KIND, e[SORT]) && Number.isSafeInteger(e[PAISE]) && (e[SORT] === "x" ? e[PAISE] === 0 && e[FIX] : e[PAISE] > 0 && e[PAISE] < MAX) && str(e[NOTE]) && (e[FIX] == null || seen.get(e[FIX]) === e[WHO]);
     if (ok) seen.set(e[ID], e[WHO]); else n++;
   }
+  if (!n && v.rec !== undefined) { const k = Array.isArray(v.rec) ? oddRec(v.rec) : 1; if (k) return `This backup is damaged: ${plural(k, "receipt")} cannot be read.`; }
   return n ? `This backup is damaged: ${n === 1 ? "1 entry" : n.toLocaleString("en-IN") + " entries"} cannot be read.` : "";
 }
 export const fits = (v) => !wrong(v);
@@ -61,26 +68,26 @@ export function tally(v) {
   const lines = (id) => { let b = 0; return (per.get(id)?.list || []).filter((e) => e[SORT] !== "x").map((e) => [key(e), e]).sort((x, y) => (x[0] < y[0] ? -1 : 1)).map(([, e]) => { const l = live(e); if (l) b += KIND[e[SORT]][1] * e[PAISE]; return { e, live: l, bal: b, newest: newest(e) }; }); };
   return { ids, per, live, lines, due, owed, extra };
 }
-/* A change is {people, log, drop, shop, back} or {book}. It is put on top of whatever is stored at that moment, never saved as a whole old copy. */
+/* A change is {people, log, rec, drop, shop, back} or {book}. It is put on top of whatever is stored at that moment, never saved as a whole old copy. */
 function apply(v, c) {
-  if (c.book) return c.book; const r = { ...v };
+  if (c.book) return c.exact || !v.rec ? c.book : { ...c.book, rec: join(v.rec, c.book.rec) }; const r = { ...v }; if (c.rec) r.rec = join(v.rec, c.rec);
   if (c.drop) { r.people = r.people.filter((p) => p.id !== c.drop); r.log = r.log.filter((e) => e[WHO] !== c.drop); }
   if (c.people) { const m = new Map(r.people.map((p) => [p.id, p])); for (const p of c.people) if (!(m.get(p.id)?.at > p.at)) m.set(p.id, p); r.people = [...m.values()]; }
   if (c.log) { const has = new Set(r.log.map((e) => e[ID])); r.log = r.log.concat(c.log.filter((e) => !has.has(e[ID]))); }
   if (c.shop) r.shop = c.shop; if (c.back) r.back = Math.max(r.back, c.back); return r;
 }
-const holds = (v, t, c) => c.book || c.shop || ((!c.people || c.people.every((p) => t.per.get(p.id)?.p.at >= p.at)) && (!c.log || c.log.every((e) => t.ids.has(e[ID]))) && (!c.drop || !t.per.has(c.drop)) && (!c.back || v.back >= c.back));
+const holds = (v, t, c) => c.book || ((!c.people || c.people.every((p) => t.per.get(p.id)?.p.at >= p.at)) && (!c.log || c.log.every((e) => t.ids.has(e[ID]))) && (!c.drop || !t.per.has(c.drop)) && (!c.back || v.back >= c.back) && (!c.rec || c.rec.every((r) => v.rec?.some((q) => q.id === r.id && q.at >= r.at))));
 const homeless = (t, c) => c.log?.some((e) => (!t.per.has(e[WHO]) && !c.people?.some((p) => p.id === e[WHO])) || (e[FIX] && !t.ids.has(e[FIX]) && !c.log.some((x) => x[ID] === e[FIX])));
 
 /** Keeps the book in step with storage. changed(why) runs after anything moved. */
-function keeper(changed) {
+export function keeper(changed) {
   let S = empty(), T = tally(S), raw = null, held = [], mine = [], state = ""; // state: "" | unread | lost | blocked. held: changes storage would not take, still on the screen
   const set = (v) => { S = v; T = tally(v); }, read = () => localStorage.getItem(KEY);
   /** Takes in what another tab saved. */
   function sync() {
     let now; try { now = read(); } catch { if (state !== "blocked") { state = "blocked"; return true; } return false; }
     if (now === raw && state !== "blocked") return false; if (state === "blocked") state = "";
-    if (now == null) { if (raw != null && S.people.length) state = "lost"; raw = null; return true; }
+    if (now == null) { if (raw != null && (S.people.length || S.rec)) state = "lost"; raw = null; return true; }
     let v; try { v = JSON.parse(now); } catch {} raw = now;
     if (wrong(v)) { state = "unread"; return true; }
     state = ""; for (const c of held) { if (!homeless(tally(v), c)) v = apply(v, c); } set(v); return true;
@@ -117,6 +124,41 @@ function keeper(changed) {
     retry: () => alone(() => { sync(); if (state === "unread" || !write(S)) return false; held = []; state = ""; return true; }).then((r) => { changed(); return r; }),
     fresh() { held = []; mine = []; state = ""; set(empty()); changed(); },
   };
+}
+
+/* ---------- Backup, restore and trouble, for the dues book and the receipt book ---------- */
+/** o: {file: what a backup is called, no: says why a restore was refused, done: after one, box: where trouble is told, what: "dues book", pick: asks for a backup file, empty: before starting empty, words: how unsaved changes are named} */
+export function vault(B, o) {
+  const small = (t, fn) => button(t, fn);
+  async function backup() {
+    await B.commit({ back: Date.now() }, () => B.state === "unread" && "The book could not be read, so there is nothing to back up."); if (B.state === "unread") return;
+    const name = `${o.file}-${today()}.json`; download(new Blob([JSON.stringify({ ...B.v, chk: total(B.v) })], { type: "application/json" }), name); toast(`Backup made: ${name}. Check that it is in your Downloads, and keep a copy on another device.`);
+  }
+  const tell = (v) => { const t = tally(v), d = v.log.length ? v.log.reduce((a, e) => (e[ID] > a ? e[ID] : a), "") : ""; return `${plural(v.people.length, "customer")}, ${v.log.length === 1 ? "1 entry" : v.log.length.toLocaleString("en-IN") + " entries"}, ${inr(t.due)} to collect` + (d ? `, last entry made on ${nice(iso(new Date(when(d))))}` : "") + (v.rec ? `, ${plural(v.rec.length, "receipt")}` : ""); };
+  async function restore(f) {
+    o.no(""); let v; try { v = JSON.parse((await f.text()).replace(/^\ufeff/, "")); } catch { return o.no(`“${f.name}” is not a backup, or it is cut short. Nothing was changed.`); }
+    const why = wrong(v); if (why) return o.no(why + " Nothing was changed."); B.look();
+    const here = B.v, any = B.state === "unread" || here.people.length > 0 || !!here.rec, odd = v.chk && String(v.chk) !== String(total(v)), less = any && (v.log.length < here.log.length || v.people.length < here.people.length), has = new Set((v.rec || []).map((r) => r.id)), stay = (here.rec || []).filter((r) => !has.has(r.id)).length;
+    delete v.chk;
+    if (any || odd) { const y = await dialog("Replace the book in this browser?", el("div", {}, el("p", {}, el("b", {}, "In this browser: "), B.state === "unread" ? "a book that could not be read" : tell(here) + "."), el("p", {}, el("b", {}, "In the backup: "), tell(v) + "."), less && el("p.bad", {}, "The backup has less in it than this browser."), odd && el("p.bad", {}, "The totals in this file do not match its entries. It may have been changed after it was saved."), any && el("p", {}, "The backup takes the place of everything here. The two are not joined."), stay > 0 && el("p", {}, `Receipts are the exception. ${stay === 1 ? "1 receipt here is not in the backup, and it stays" : `${stay} receipts here are not in the backup, and they stay`}, so that no number is given twice.`)), [{ label: "Replace", value: () => "yes" }, ...(any && B.state !== "unread" ? [{ label: "Back up this one first", ghost: true, value: () => "first" }] : []), { label: "Cancel", ghost: true }]); if (!y) return; if (y === "first") { await backup(); return restore(f); } }
+    const was = B.v, r = await B.commit({ book: { ...empty(), ...v } }), now = B.v; if (r && r !== "held") return o.no(r); o.done(); toast(`${r ? "Opened, but not saved" : "Backup restored"}: ${tell(B.v)}.`, any && { label: "Undo", run: async () => { if (B.v !== now) return toast("The book has changed since, so this cannot be undone."); await B.commit({ book: was, exact: true }); toast("Your earlier book is back."); } });
+  }
+  /** Says it on top of the page when the book cannot be read, was removed, or is not being saved. */
+  function alarm() {
+    const has = B.v.people.length > 0 || !!B.v.rec, h = B.held.reduce((a, c) => a + (c[o.key]?.length || 0), 0), [one, many] = o.words;
+    const [t, ...bs] = B.state === "unread" ? [`The ${o.what} kept in this browser could not be read. Nothing in it was changed, and nothing can be added until it is replaced.`, small("Save what is there as a file", () => download(new Blob([B.raw], { type: "application/json" }), "dues-book-unread.json")), small("Restore a backup", o.pick)]
+      : B.state === "lost" ? [`The ${o.what} was removed from this browser in another tab. What you see is now only on this page.`, small("Save a backup", backup), small("Keep this book", async () => { if (!(await B.retry())) toast("This page has stopped saving. Save a backup, then reload the page."); }), small("Start empty", () => { o.empty?.(); B.fresh(); })]
+      : B.held.length || B.state === "blocked" ? [B.held.length ? `Not saved. This browser’s storage is full or turned off. ${h ? `The last ${h === 1 ? `${one} is` : `${h} ${many} are`}` : "Your last change is"} only on this page and will be lost when you close it.` : "This browser is not keeping data, so a book made here will be lost when you close the page.", has && small("Save a backup", backup), small("Try again", async () => { if (await B.retry()) toast("Saved."); else toast("Still not saved."); })] : [""];
+    o.box.hidden = !t; if (o.box.dataset.t !== t) { o.box.dataset.t = t; o.box.replaceChildren(...(t ? [el("p", {}, t), el("p.acts", {}, bs.filter(Boolean))] : [])); }
+  }
+  addEventListener("beforeunload", (e) => { if (B.held.length || (B.state === "lost" && (B.v.people.length || B.v.rec))) e.preventDefault(); });
+  return { backup, restore, alarm };
+}
+export const ago = (t) => { const d = Math.round((new Date(today()) - new Date(iso(new Date(t)))) / 864e5); return d <= 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`; };
+/** Can this device print a PDF from inside the page? If not, the person opens it and prints from there. */
+export const byHand = () => navigator.pdfViewerEnabled === false || /Android|iPhone|iPad/i.test(navigator.userAgent);
+export function printPdf(blob, title) {
+  const u = URL.createObjectURL(blob), fr = el("iframe.du-print", { src: u, title, tabindex: "-1" }); document.querySelector(".du-print")?.remove(); fr.onload = () => setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch { toast("Press Preview below, then print from there."); } }, 300); document.body.append(fr);
 }
 
 /* ---------- The statement ---------- */
@@ -169,10 +211,10 @@ async function statement(o, progress) {
 
 /* ---------- The page ---------- */
 function mount(root) {
-  let at = null, all = false, older = false, working = false; const B = keeper(draw), m = meter({ stop: true }), res = el("div.plate.out", { hidden: true });
+  let at = null, paid = null, all = false, older = false, working = false; const B = keeper(draw), m = meter({ stop: true }), res = el("div.plate.out", { hidden: true });
   const ghost = (t, fn, at) => button(t, fn, ".ghost", at), small = (t, fn, at) => button(t, fn, ".ghost.small", at), wideScreen = matchMedia("(min-width:900px)");
   /* Left: everyone */
-  const sum = el("p.du-sum", { role: "status" }), also = el("p.small.du-also"), safe = el("span"), backB = small("Back up", backup), alert = el("div.du-alert", { role: "alert", hidden: true }), warn = el("p.note.du-warn", { hidden: true });
+  const sum = el("p.du-sum", { role: "status" }), also = el("p.small.du-also"), safe = el("span"), backB = small("Back up", () => backup()), alert = el("div.du-alert", { role: "alert", hidden: true }), warn = el("p.note.du-warn", { hidden: true });
   const q = el("input", { type: "search", "aria-label": "Find a customer", placeholder: "Find a customer", autocomplete: "off", oninput: () => { all = false; people(); } }), hint = el("p.small.du-also"), offer = el("div.du-offer"), list = el("ul.du-list"), more = el("p.acts"), none = el("p.du-none", { role: "status" });
   const sName = el("input", { type: "text", autocomplete: "off", maxlength: "80" }), sAddr = el("textarea", { rows: "2", maxlength: "300" }), put = () => { clearTimeout(put.t); const v = { name: tidy(sName.value, 80), addr: sAddr.value.trim() }; if (v.name !== B.v.shop.name || v.addr !== B.v.shop.addr) B.commit({ shop: v }); };
   for (const i of [sName, sAddr]) { i.addEventListener("input", () => { clearTimeout(put.t); put.t = setTimeout(put, 500); }); i.addEventListener("change", put); }
@@ -186,25 +228,28 @@ function mount(root) {
   const ck = field("Show crossed-out entries", cross); ck.classList.add("ck"); acts.append(prB, shB);
   const adj = el("details.plus", {}, el("summary", {}, "Statement options"), field("Statement from", from, "Empty means from the start"), field("Statement up to", to, "Empty means today"), ck);
   const full = el("div", {}, el("button.lnk.du-backto", { type: "button", onclick: () => leave() }, "‹ All customers"), name, phone, bal, acts, adj, el("h3", {}, "Entries"), log, old, el("p.acts.du-end", {}, small("Edit name or phone", () => person(cur().p)), small("Delete customer", remove))), right = el("section.step.du-right", {}, full, blank);
-  const go = el("button.btn", { type: "button", onclick: () => (B.v.people.length ? entry({ who: cur()?.p }) : person()) }), plate = el("div.plate.work.du", {}, alert, el("div.du-two", {}, left, right), el("section.step.run", {}, el("p.acts", {}, go), m.box));
+  const go = el("button.btn", { type: "button", onclick: () => (B.v.people.length ? entry({ who: cur()?.p }) : person()) }), bar = el("div.du-paid", { role: "status", hidden: true }), plate = el("div.plate.work.du", {}, alert, el("div.du-two", {}, left, right), el("section.step.run", {}, bar, el("p.acts", {}, go), m.box));
   root.append(plate, res);
+  const { backup, restore, alarm } = vault(B, { file: "dues-backup", what: "dues book", key: "log", words: ["entry", "entries"], box: alert, pick: () => file.click(), empty: () => { at = null; }, done: () => { at = null; draw(); }, no: (t) => { said.textContent = t; said.hidden = !t; if (t) { shop.open = true; said.scrollIntoView({ block: "center" }); } } });
   const cur = () => at && B.t.per.get(at);
+  /* Receipts for payments. The receipt page reads the payment from this book by its id, so nothing about the customer is in the link. */
+  const given = (id) => B.v.rec?.find((r) => r.due === id && !r.x), toReceipt = (e, cls) => { const g = given(e[ID]); return el("a" + cls, { href: `${BASE()}receipt-book/#${e[ID]}`, "aria-label": g ? `Receipt ${g.no}, given for ${inr(e[PAISE])}` : `Give a receipt for ${inr(e[PAISE])}, ${nice(e[DATE])}` }, g ? `Receipt ${g.no}` : "Give a receipt"); };
+  function paidBar() {
+    const e = paid && B.t.ids.get(paid), c = e && B.t.live(e) && B.t.per.get(e[WHO]); if (!c) paid = null; bar.hidden = !c; if (!c) return bar.replaceChildren(); const held = B.held.some((x) => x.log?.some((l) => l[ID] === paid));
+    bar.replaceChildren(el("span", {}, `${c.p.name}: paid, ${inr(e[PAISE])}. ${owes(c.p.name, c.bal)}.${held ? " Not saved yet." : ""}`), ...[!held && toReceipt(e, ".btn.ghost.small"), small("Correct", () => { open(c.p.id); correct(e); }), small("Close", () => { paid = null; paidBar(); go.focus(); })].filter(Boolean));
+  }
 
   /* Drawing */
-  const ago = (t) => { const d = Math.round((new Date(today()) - new Date(iso(new Date(t)))) / 864e5); return d <= 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`; };
   function draw() {
     if (at && !B.t.per.has(at)) { at = null; toast("This customer is no longer in the book."); }
-    const v = B.v, n = v.people.length, since = v.log.reduce((a, e) => a + (when(e[ID]) > v.back), 0), h = B.held.reduce((a, c) => a + (c.log?.length || 0), 0);
+    const v = B.v, n = v.people.length, since = v.log.reduce((a, e) => a + (when(e[ID]) > v.back), 0);
     busy(n > 0); plate.classList.toggle("du-one", !!at); plate.classList.toggle("du-new", !n); go.textContent = n ? "Add an entry" : "Add your first customer";
     say(sum, `To collect ${inr(B.t.due)}`); say(also, B.t.extra ? `You owe ${inr(B.t.owed)} to ${plural(B.t.extra, "customer")} who paid extra.` : n ? "" : "Write down who took goods and who paid. The book adds it up.");
-    say(safe, "Kept only in this browser. " + (v.back ? `Last backup: ${ago(v.back)}.` : n ? "No backup yet." : "")); backB.hidden = !n; say(warn, since >= REMIND ? `${since.toLocaleString("en-IN")} new entries ${v.back ? "since the last backup" : "and no backup yet"}. A browser can clear its data, so save a backup now.` : "");
+    say(safe, "Kept only in this browser. " + (v.back ? `Last backup: ${ago(v.back)}.` : n ? "No backup yet." : "")); backB.hidden = !n && !v.rec; say(warn, since >= REMIND ? `${since.toLocaleString("en-IN")} new entries ${v.back ? "since the last backup" : "and no backup yet"}. A browser can clear its data, so save a backup now.` : "");
     say(hint, n && v.log.length < REMIND ? "Quick way: type a name and an amount here, such as asha 200." : "");
     backB.classList.toggle("du-now", since >= REMIND);
     for (const [i, x] of [[sName, v.shop.name], [sAddr, v.shop.addr]]) if (document.activeElement !== i && i.value.trim() !== x) i.value = x;
-    const [t, ...bs] = B.state === "unread" ? ["The dues book kept in this browser could not be read. Nothing in it was changed, and nothing can be added until it is replaced.", small("Save what is there as a file", () => download(new Blob([B.raw], { type: "application/json" }), "dues-book-unread.json")), small("Restore a backup", () => file.click())]
-      : B.state === "lost" ? ["The dues book was removed from this browser in another tab. What you see is now only on this page.", small("Save a backup", backup), small("Keep this book", async () => { if (!(await B.retry())) toast("This page has stopped saving. Save a backup, then reload the page."); }), small("Start empty", () => { at = null; B.fresh(); })]
-      : B.held.length || B.state === "blocked" ? [B.held.length ? `Not saved. This browser’s storage is full or turned off. ${h ? `The last ${h === 1 ? "entry is" : h + " entries are"}` : "Your last change is"} only on this page and will be lost when you close it.` : "This browser is not keeping data, so a book made here will be lost when you close the page.", n > 0 && small("Save a backup", backup), small("Try again", async () => { if (await B.retry()) toast("Saved."); else toast("Still not saved."); })] : [""];
-    alert.hidden = !t; if (alert.dataset.t !== t) { alert.dataset.t = t; alert.replaceChildren(...(t ? [el("p", {}, t), el("p.acts", {}, bs)] : [])); }
+    alarm(); paidBar();
     people(); one(); res.hidden = true;
   }
   const say = (p, t) => { p.hidden = !t; if (p.textContent !== t) p.textContent = t; };
@@ -222,7 +267,7 @@ function mount(root) {
   function one() {
     const c = cur(); full.hidden = !c; blank.hidden = !!c || !B.v.people.length; if (!c) return; const l = B.t.lines(at).reverse(), top = older ? l : l.slice(0, SHOW), held = new Set(B.held.flatMap((x) => (x.log || []).map((e) => e[ID])));
     say(name, c.p.name); say(phone, c.p.phone); say(bal, c.bal > 0 ? `Owes ${inr(c.bal)}` : c.bal < 0 ? `You owe ${inr(c.bal)}` : "Owes nothing"); bal.className = "du-sum" + (c.bal < 0 ? " du-min" : "");
-    log.replaceChildren(...top.map(({ e, live, bal, newest }) => { const [k, s] = KIND[e[SORT]]; return el("li" + (live ? "" : ".du-x"), {}, el("span", {}, el("b", {}, live ? k : el("s", {}, k)), el("i", {}, [nice(e[DATE]), e[NOTE]].filter(Boolean).join(" · ")), !live && el("i", {}, `Crossed out on ${nice(iso(new Date(when(newest[ID]))))}`), live && e[FIX] && el("i", {}, "Correction"), held.has(e[ID]) && el("i.bad", {}, "Not saved yet")),
+    log.replaceChildren(...top.map(({ e, live, bal, newest }) => { const [k, s] = KIND[e[SORT]]; return el("li" + (live ? "" : ".du-x"), {}, el("span", {}, el("b", {}, live ? k : el("s", {}, k)), el("i", {}, [nice(e[DATE]), e[NOTE]].filter(Boolean).join(" · ")), !live && el("i", {}, `Crossed out on ${nice(iso(new Date(when(newest[ID]))))}`), live && e[FIX] && el("i", {}, "Correction"), ((live && e[SORT] === "p" && !held.has(e[ID])) || given(e[ID])) && toReceipt(e, ".lnk.du-rc"), held.has(e[ID]) && el("i.bad", {}, "Not saved yet")),
       el("span.du-amt", {}, el("b", {}, live ? `${s > 0 ? "+" : "−"}${inr(e[PAISE])}` : el("s", {}, inr(e[PAISE]))), live && el("i", {}, bal < 0 ? `You owe ${inr(bal)}` : `Balance ${inr(bal)}`)), live ? small("Correct", () => correct(e), { "aria-label": `Correct ${k}, ${inr(e[PAISE])}, ${nice(e[DATE])}` }) : el("span")); }));
     if (!l.length) log.append(el("li", {}, el("span", {}, "No entries yet."))); old.replaceChildren(...(l.length > top.length ? [small(`Show all ${l.length.toLocaleString("en-IN")} entries`, () => { older = true; one(); })] : [])); old.hidden = !old.firstChild;
   }
@@ -233,7 +278,7 @@ function mount(root) {
 
   /* Adding */
   async function add(p, kind, n, date, note, fresh) {
-    const e = [stamp(), p.id, date, kind, n, note], r = await B.commit({ log: [e], ...(fresh && { people: [p] }) }); if (r && r !== "held") return toast(r);
+    const e = [stamp(), p.id, date, kind, n, note], r = await B.commit({ log: [e], ...(fresh && { people: [p] }) }); if (r && r !== "held") return toast(r); paid = kind === "p" ? e[ID] : null; paidBar(); if (paid) return toast.off?.();
     toast(`${p.name}: ${KIND[kind][0].toLowerCase()}, ${inr(n)}. ${owes(p.name, B.t.per.get(p.id).bal)}.${r ? " Not saved yet." : ""}`, { label: "Correct", run: () => { const x = B.t.ids.get(e[ID]); if (x && B.t.live(x)) { open(p.id); correct(x); } } });
   }
   const box = (label, i, hint) => field(label, i, hint), when_ = (v = today()) => el("input", { type: "date", value: v, max: today() }), cash = (v = "") => el("input", { type: "text", inputmode: "decimal", autocomplete: "off", value: v }), note_ = (v = "") => el("input", { type: "text", maxlength: "120", autocomplete: "off", value: v });
@@ -285,22 +330,6 @@ function mount(root) {
     toast(`${p.name} deleted.${r ? " Not saved yet." : ""}`, { label: "Undo", run: async () => { const x = await B.commit({ people: [{ ...p, at: Date.now() }], log: had }); if (!x || x === "held") { open(p.id); toast(`${p.name} is back.`); } } });
   }
 
-  /* Backup */
-  async function backup() {
-    await B.commit({ back: Date.now() }, () => B.state === "unread" && "The book could not be read, so there is nothing to back up."); if (B.state === "unread") return;
-    const name = `dues-backup-${today()}.json`; download(new Blob([JSON.stringify({ ...B.v, chk: total(B.v) })], { type: "application/json" }), name); toast(`Backup made: ${name}. Check that it is in your Downloads, and keep a copy on another device.`);
-  }
-  const tell = (v) => { const t = tally(v), d = v.log.length ? v.log.reduce((a, e) => (e[ID] > a ? e[ID] : a), "") : ""; return `${plural(v.people.length, "customer")}, ${v.log.length === 1 ? "1 entry" : v.log.length.toLocaleString("en-IN") + " entries"}, ${inr(t.due)} to collect` + (d ? `, last entry made on ${nice(iso(new Date(when(d))))}` : ""); };
-  async function restore(f) {
-    said.hidden = true; const no = (t) => { said.textContent = t; said.hidden = false; shop.open = true; said.scrollIntoView({ block: "center" }); };
-    let v; try { v = JSON.parse((await f.text()).replace(/^\ufeff/, "")); } catch { return no(`“${f.name}” is not a backup, or it is cut short. Nothing was changed.`); }
-    const why = wrong(v); if (why) return no(why + " Nothing was changed."); B.look();
-    const here = B.v, any = B.state === "unread" || here.people.length > 0, odd = v.chk && String(v.chk) !== String(total(v)), less = any && (v.log.length < here.log.length || v.people.length < here.people.length);
-    delete v.chk;
-    if (any || odd) { const y = await dialog("Replace the book in this browser?", el("div", {}, el("p", {}, el("b", {}, "In this browser: "), B.state === "unread" ? "a book that could not be read" : tell(here) + "."), el("p", {}, el("b", {}, "In the backup: "), tell(v) + "."), less && el("p.bad", {}, "The backup has less in it than this browser."), odd && el("p.bad", {}, "The totals in this file do not match its entries. It may have been changed after it was saved."), any && el("p", {}, "The backup takes the place of everything here. The two are not joined.")), [{ label: "Replace", value: () => "yes" }, ...(any && B.state !== "unread" ? [{ label: "Back up this one first", ghost: true, value: () => "first" }] : []), { label: "Cancel", ghost: true }]); if (!y) return; if (y === "first") { await backup(); return restore(f); } }
-    const was = B.v, r = await B.commit({ book: { ...empty(), ...v } }), now = B.v; if (r && r !== "held") return no(r); at = null; draw(); toast(`${r ? "Opened, but not saved" : "Backup restored"}: ${tell(v)}.`, any && { label: "Undo", run: async () => { if (B.v !== now) return toast("The book has changed since, so this cannot be undone."); await B.commit({ book: was }); toast("Your earlier book is back."); } });
-  }
-
   /* Statement */
   async function make(how) {
     const c = cur(); if (working || !c) return; working = true; prB.disabled = shB.disabled = true; res.hidden = true; let pdf;
@@ -308,15 +337,11 @@ function mount(root) {
       await B.look(); const f = from.value, t = to.value; if (f && t && f > t) { adj.open = true; throw new UserError("“Statement from” is after “Statement up to”. Change one of them."); }
       m.set(0.05, "Making the statement…"); await tick(); const id = c.p.id, snap = B.v.log, crossed = cross.checked, ls = B.t.lines(id), now = cur(), hid = crossed ? 0 : ls.filter((l) => !l.live && (!f || l.e[DATE] >= f) && (!t || l.e[DATE] <= t)).length;
       const r = await statement({ shop: B.v.shop, person: now.p, lines: ls, from: f, to: t, crossed }, (p, s) => m.set(p, s)); pdf = out(`statement-${now.p.name.replace(/[\\/:*?"<>|\u0000-\u001f.]+/g, " ").trim().replace(/\s+/g, "-").slice(0, 60) || "customer"}-${r.last}.pdf`, r.bytes);
-      if (at !== id) return m.done(); if (B.v.log !== snap) throw new UserError("The book changed while this was being made. Press the button again."); m.done(); const fl = new File([pdf.blob], pdf.name, { type: "application/pdf" }), can = navigator.canShare?.({ files: [fl] }), byHand = how === "print" && (navigator.pdfViewerEnabled === false || /Android|iPhone|iPad/i.test(navigator.userAgent));
-      results(res, [pdf], { note: [byHand ? "Your statement is ready. Press Preview, then print from there." : how !== "print" && !can && "This browser cannot share a file. Download it, then attach it to your message.", `${plural(r.pages, "page")}, ${r.shown === 1 ? "1 entry" : r.shown.toLocaleString("en-IN") + " entries"}. ${r.bal > 0 ? `${now.p.name} owes ${inr(r.bal)}` : r.bal < 0 ? `${now.p.name} has paid ${inr(r.bal)} extra` : `${now.p.name} owes nothing`} as of ${nice(r.last)}.`, hid && `${plural(hid, "crossed-out entry").replace(/entrys$/, "entries")} not shown.`, !B.v.shop.name && "Your shop name is not on it. Add it under Shop details.", "Print on A4 at 100%."].filter(Boolean).join(" ") });
-      if (how === "print") { const [dl, pv] = ["Download", "Preview"].map((t) => [...res.querySelectorAll(".acts .btn")].find((b) => b.textContent === t)); if (dl && pv) { dl.classList.add("ghost"); pv.classList.remove("ghost"); dl.before(pv); } if (!byHand) print(pdf.blob); } else if (can) await navigator.share({ files: [fl] }).catch((e) => { if (e.name !== "AbortError") toast("Press Share below to send it."); });
+      if (at !== id) return m.done(); if (B.v.log !== snap) throw new UserError("The book changed while this was being made. Press the button again."); m.done(); const fl = new File([pdf.blob], pdf.name, { type: "application/pdf" }), can = navigator.canShare?.({ files: [fl] }), hand = how === "print" && byHand();
+      results(res, [pdf], { note: [hand ? "Your statement is ready. Press Preview, then print from there." : how !== "print" && !can && "This browser cannot share a file. Download it, then attach it to your message.", `${plural(r.pages, "page")}, ${r.shown === 1 ? "1 entry" : r.shown.toLocaleString("en-IN") + " entries"}. ${r.bal > 0 ? `${now.p.name} owes ${inr(r.bal)}` : r.bal < 0 ? `${now.p.name} has paid ${inr(r.bal)} extra` : `${now.p.name} owes nothing`} as of ${nice(r.last)}.`, hid && `${plural(hid, "crossed-out entry").replace(/entrys$/, "entries")} not shown.`, !B.v.shop.name && "Your shop name is not on it. Add it under Shop details.", "Print on A4 at 100%."].filter(Boolean).join(" ") });
+      if (how === "print") { const [dl, pv] = ["Download", "Preview"].map((t) => [...res.querySelectorAll(".acts .btn")].find((b) => b.textContent === t)); if (dl && pv) { dl.classList.add("ghost"); pv.classList.remove("ghost"); dl.before(pv); } if (!hand) printPdf(pdf.blob, "Statement to print"); } else if (can) await navigator.share({ files: [fl] }).catch((e) => { if (e.name !== "AbortError") toast("Press Share below to send it."); });
     } catch (e) { m.fail(e); } finally { working = false; prB.disabled = shB.disabled = false; }
   }
-  function print(blob) {
-    const u = URL.createObjectURL(blob), fr = el("iframe.du-print", { src: u, title: "Statement to print", tabindex: "-1" }); document.querySelector(".du-print")?.remove(); fr.onload = () => setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch { toast("Press Preview below, then print from there."); } }, 300); document.body.append(fr);
-  }
-  addEventListener("beforeunload", (e) => { if (B.held.length || (B.state === "lost" && B.v.people.length)) e.preventDefault(); });
   draw();
 }
 export default { "dues-book": { mount } };

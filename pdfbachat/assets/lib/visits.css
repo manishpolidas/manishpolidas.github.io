@@ -11,3 +11,4 @@
 @media(min-width:900px){.mf-desk{grid-template-columns:270px minmax(0,1fr);gap:26px;align-items:start}.mf-row{flex-direction:column;overflow:hidden auto;max-height:86vh;position:sticky;top:12px}.mf-row li,.mf-row .mf-cut{width:auto}.mf-row .mf-cut{border:0;border-top:3px dashed var(--rule);place-items:start;padding:10px 4px 0}.mf-one{flex-direction:row;gap:12px}.mf-one canvas{flex:none;width:62px;height:80px}.mf-one span{align-self:center}.mf-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:0 24px}.mf-form{grid-row:1/3;grid-column:2}.mf-form .fld{grid-template-columns:minmax(0,1fr)}.mf-turn{align-self:start}}
 html[data-size="2"] .mf-row li{width:158px}html[data-size="2"] .mf-nav .btn,html[data-size="2"] .mf-chips .btn{flex:1 1 100%}
 @media(min-width:900px){html[data-size="2"] .mf-row li{width:auto}}
+.mf-say .lnk{min-height:44px;padding:0 4px;font-size:inherit}

@@ -4,7 +4,7 @@ import { fields, results, meter, toast, dialog } from "./ui.js";
 import { repeater } from "./repeat.js";
 import { challans, fits as chalFit, NAME as CHALLAN } from "./challan.js";
 import { orders, fits as ordFit, NAME as ORDER } from "./order.js";
-import { stock, sell, counted, leftTag, askCount, startCount, clearCount, UNITS } from "./stock.js";
+import { stock, sell, counted, leftTag, askCount, startCount, clearCount, countText, UNITS } from "./stock.js";
 
 export const STATES = { "01": "Jammu and Kashmir", "02": "Himachal Pradesh", "03": "Punjab", "04": "Chandigarh", "05": "Uttarakhand", "06": "Haryana", "07": "Delhi", "08": "Rajasthan", "09": "Uttar Pradesh", 10: "Bihar", 11: "Sikkim", 12: "Arunachal Pradesh", 13: "Nagaland", 14: "Manipur", 15: "Mizoram", 16: "Tripura", 17: "Meghalaya", 18: "Assam", 19: "West Bengal", 20: "Jharkhand", 21: "Odisha", 22: "Chhattisgarh", 23: "Madhya Pradesh", 24: "Gujarat", 26: "Dadra and Nagar Haveli and Daman and Diu", 27: "Maharashtra", 29: "Karnataka", 30: "Goa", 31: "Lakshadweep", 32: "Kerala", 33: "Tamil Nadu", 34: "Puducherry", 35: "Andaman and Nicobar Islands", 36: "Telangana", 37: "Andhra Pradesh", 38: "Ladakh", 97: "Other territory" };
 const UTGST = ["04", "26", "31", "35", "38"], stOpts = Object.entries(STATES).sort((a, b) => a[1].localeCompare(b[1])).map(([k, v]) => [k, `${v} (${k})`]);
@@ -209,11 +209,12 @@ function pos(root) {
   const found = () => { const v = q.value.trim().toLowerCase(); return s.items.filter((x) => !v || (x.name + " " + (x.code || "")).toLowerCase().includes(v)); };
   const calc = () => tally(cart.map((c) => ({ ...c, disc: bill.val.disc || 0 })), { inter: false, inc: true, round: true, noTax: !s.shop.gstin });
   const drop = (x) => {
-    const at = s.items.findIndex((y) => y.id === x.id), kept = s.items[at]; change((d) => { d.items = d.items.filter((y) => y.id !== x.id); }); const near = grid.querySelectorAll(".ib"), n = near[Math.min(found().findIndex((y) => s.items.indexOf(y) >= at) >>> 0, near.length - 1)]; (n || q).focus({ preventScroll: true });
-    toast(`${x.name} is removed from the catalogue.`, { label: "Undo", run: () => { change((d) => { if (!d.items.some((y) => y.id === x.id)) d.items.splice(Math.min(at, d.items.length), 0, { ...kept }); }); grid.querySelectorAll(".ib")[found().findIndex((y) => y.id === x.id)]?.focus({ preventScroll: true }); } });
-  };
+    const at = s.items.findIndex((y) => y.id === x.id), kept = s.items[at], bs = () => [...rows.querySelectorAll("[data-at]")], n = bs().findIndex((b) => b.dataset.at === x.id), focus = (b) => (b || cq).focus({ preventScroll: true }); if (!kept) return toast(gone(x));
+    change((d) => { d.items = d.items.filter((y) => y.id !== x.id); }); focus(bs()[Math.min(Math.max(n, 0), bs().length - 1)]);
+    toast(`${x.name} is removed from the catalogue.`, { label: "Undo", run: () => { change((d) => { if (!d.items.some((y) => y.id === x.id)) d.items.splice(Math.min(at, d.items.length), 0, { ...kept }); }); focus(bs().find((b) => b.dataset.at === x.id)); } });
+  }, gone = (x) => `${x.name} is not in the catalogue any more.`;
   /** The items in the catalogue, each with "Change". */
-  const cq = el("input", { type: "search", autocomplete: "off", placeholder: "Search by name or code", "aria-label": "Find an item to change" }), rows = el("ul.stk-rows.stk-cat"), rest = el("p.small"), cat = el("div", {}, el("h3", {}, "Change an item"), cq, rows, rest); cq.oninput = () => listed();
+  const cq = el("input", { type: "search", autocomplete: "off", placeholder: "Search by name or code", "aria-label": "Find an item to change" }), rows = el("ul.stk-rows.stk-cat"), rest = el("p.small"), cat = el("div", {}, el("h3", {}, "Change or remove an item"), cq, rows, rest); cq.oninput = () => listed();
   function listed() {
     const v = cq.value.trim().toLowerCase(), h = s.items.filter((x) => !v || `${x.name} ${x.code || ""}`.toLowerCase().includes(v)); cat.hidden = !s.items.length;
     rows.replaceChildren(...h.slice(0, 6).map((x) => { const b = el("button.btn.ghost.small", { type: "button", "aria-label": `Change ${x.name}`, onclick: () => edit(x) }, "Change"); b.dataset.at = x.id; return el("li", {}, el("div", {}, el("b", {}, x.name), " ", el("small", {}, `₹${inr(x.price)}`)), b); }));
@@ -221,20 +222,22 @@ function pos(root) {
   }
   /** Only what was changed is written, so the id, the count and a change from another tab stay. */
   async function edit(x) {
-    const rates = NEW.includes(+x.rate) ? NEW : [...NEW, +x.rate], bad = el("p.bad", { role: "alert", hidden: true });
-    const f = fields([{ id: "name", label: "Item", type: "text", def: x.name }, { id: "price", label: "Price, tax included", type: "number", min: 0, step: 0.01, def: x.price }, { id: "rate", label: "GST rate", type: "select", options: rates.map((r) => [r, r + "%"]), def: +x.rate }, { id: "code", label: "Barcode or short code", type: "text", def: x.code || "" }, ...(counted(x) ? [{ id: "unit", label: "Counted in", type: "select", options: UNITS, def: x.unit || "" }] : [])], () => (bad.hidden = true));
-    const v = await dialog("Change an item", el("div.stk-dlg", {}, f.box, el("p.small", {}, "Bills already made stay as they are."), bad), [{ label: "Save", value: () => { const o = f.val, name = o.name.trim(); if (!name || !(o.price > 0)) { bad.textContent = "Enter a name and a price."; bad.hidden = false; return false; } return { name, price: +o.price, rate: +o.rate, code: o.code.trim(), ...(counted(x) && { unit: o.unit }) }; } }, { label: "Cancel", ghost: true, value: () => null }]);
+    const rates = NEW.includes(+x.rate) ? NEW : [...NEW, +x.rate], REMOVE = {}, now = () => s.items.find((y) => y.id === x.id), bad = el("p.bad", { role: "alert", hidden: true });
+    const f = fields([{ id: "name", label: "Item", type: "text", def: x.name }, { id: "price", label: "Price, tax included", type: "number", min: 0, step: 0.01, def: x.price }, { id: "rate", label: "GST rate", type: "select", options: rates.map((r) => [r, r + "%"]), def: +x.rate }, { id: "code", label: "Barcode or short code", type: "text", def: x.code || "" }, { id: "unit", label: "Counted in", type: "select", options: UNITS, def: x.unit || "", show: () => counted(now()) }], () => (bad.hidden = true));
+    // The number itself is changed in the window for counting, which opens over this one. What was typed here stays
+    const left = el("span"), more = el("button.btn.ghost.small", { type: "button", onclick: async () => { const y = now(); if (!y) return; await (counted(y) ? st.count(y) : st.goods(y, "Count an item")); x = { ...x, unit: now()?.unit }; f.set("unit", x.unit || ""); told(); } }), told = () => { const y = now(); left.textContent = countText(y); more.textContent = counted(y) ? "Count again" : "Start the count"; }; told();
+    const v = await dialog("Change an item", el("div.stk-dlg", {}, f.box, el("p.stk-now", {}, left, more), el("p.small", {}, "Bills already made stay as they are."), bad), [{ label: "Save", value: () => { const o = f.val, name = o.name.trim(); if (!name || !(o.price > 0)) { bad.textContent = "Enter a name and a price."; bad.hidden = false; return false; } return { name, price: +o.price, rate: +o.rate, code: o.code.trim(), ...(counted(now()) && { unit: o.unit }) }; } }, { label: "Cancel", ghost: true, value: () => null }, { label: "Remove this item", ghost: true, value: () => REMOVE }]); if (v === REMOVE) return drop(x);
     const keys = v ? Object.keys(v).filter((k) => v[k] !== (k === "rate" ? +x.rate : x[k] ?? "")) : [];
     if (keys.length) {
       const set = (fn) => { change((d) => { const y = d.items.find((z) => z.id === x.id); if (y) fn(y); }); draw(); }, old = {}; let was, there = false;
       set((y) => { there = true; for (const k of keys) old[k] = y[k]; was = y.was; if (y.name !== v.name || y.price !== v.price) y.was = [[y.name, y.price], ...(y.was || [])].slice(0, 10); for (const k of keys) y[k] = v[k]; });
-      if (there) toast(`${v.name} is changed.`, { label: "Undo", run: () => { set((y) => { for (const k of keys) if (old[k] === undefined) delete y[k]; else y[k] = old[k]; if (was) y.was = was; else delete y.was; }); back(); } }); else toast(`${x.name} is not in the catalogue any more.`);
+      if (there) toast(`${v.name} is changed.`, { label: "Undo", run: () => { set((y) => { for (const k of keys) if (old[k] === undefined) delete y[k]; else y[k] = old[k]; if (was) y.was = was; else delete y.was; }); back(); } }); else toast(gone(x));
     }
     const back = () => { if (!document.activeElement || document.activeElement === document.body) ([...rows.querySelectorAll("[data-at]")].find((b) => b.dataset.at === x.id) || cq).focus({ preventScroll: true }); }; back();
   }
   /** Everything that comes from the stored shop. draw() adds the bill being made. */
   function face() {
-    grid.replaceChildren(...found().slice(0, 60).map((x) => el("span", {}, el("button.btn.ghost", { type: "button", onclick: () => addTo(x) }, x.name, el("small", {}, "₹" + inr(x.price)), leftTag(x)), el("button.ib", { type: "button", "aria-label": `Delete ${x.name} from the catalogue`, onclick: () => drop(x) }, "×"))));
+    grid.replaceChildren(...found().slice(0, 60).map((x) => el("button.btn.ghost", { type: "button", onclick: () => addTo(x) }, x.name, el("small", {}, "₹" + inr(x.price)), leftTag(x))));
     if (!s.items.length) grid.append(el("p.small", {}, "Add your first item under “Catalogue”."));
     listed(); old.hidden = !s.items.length || s.items.some(counted);
     const d = s.bills.filter((b) => b.date === today()), by = {}; d.forEach((b) => (by[b.pay] = (by[b.pay] || 0) + b.total));

@@ -1,4 +1,5 @@
 /* How many are left, in Shop billing: a line in the item button, and the list above the sales. Wide pages put the open list beside the sales */
+.posg small,.stk-picks small{font-size:14px}.stk-now{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0}.stk-now .btn{min-height:44px}#toast .lnk+.lnk{margin-inline-start:16px}
 .posg .stk-tag{color:var(--ink)}.posg .stk-tag.low,.stk-left.low,.stk-head.low{font-weight:700}
 .stk-sign{display:inline-grid;place-items:center;width:1.25em;height:1.25em;margin-inline-end:5px;border-radius:50%;background:var(--red);color:var(--face);font-style:normal;font-weight:800;font-size:.85em;line-height:1}
 .stk{border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:16px}.stk h3{margin-top:14px}.stk .btn,.stk-rows .btn,.stk-over .btn,.stk-picks .btn{min-height:44px}.stk-head{margin:4px 0;font-size:18px}

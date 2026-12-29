@@ -12,10 +12,12 @@ None of the five is there already. Three are smaller than they sound, one is lar
 
 ## Shared rules
 
-Rules 1 to 15 of rounds 16 to 18 stay. New:
+Rules 1 to 15 of rounds 16 to 18 stay. New, 16 to 18:
 
 16. **The page never blames the file for something that is not the file.** If a part of the site could not be loaded: "A part of this tool could not be loaded. Your file is fine. Connect to the internet and try again." With "Try again". The builder of 152 does this once for all tools.
 17. **"Complete", "correct" and "ready" are promises.** Say them only for what was checked, and say what was checked.
+
+18. **Each tool has its own first name in the styles.** All styles end up in one file. In round 18 two tools took `.bd-` and broke each other. Fixed for this round: `off-` (152), `vc-` (183), `tp-` (25), `sk-` (39), `jm-` (50). Search all css files before you start; if the name is taken, choose another and say so.
 
 **Who touches what.** No two builders share a file.
 

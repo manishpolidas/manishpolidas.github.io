@@ -2,6 +2,7 @@
 // KB: some sites count 1000 bytes, others 1024. The largest limit uses 1000 and the smallest 1024, the stricter side each time, so the file passes either way.
 import { el, out, download, loadImage, canvasOf, toBytes, tick, UserError } from "./core.js";
 import { dropzone, fields, meter, busy, toDesk } from "./ui.js";
+import { limitsBar } from "./limits.js";
 
 const FULL = 12e6, VIEW = 1200, ZOOM = 10, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), num = (n) => n.toLocaleString("en-IN"), size = (n) => `${num(Math.round(n / 102.4) / 10)} KB`;
 const join = (...p) => { const r = new Uint8Array(p.reduce((a, x) => a + x.length, 0)); let i = 0; for (const x of p) { r.set(x, i); i += x.length; } return r; };
@@ -34,7 +35,7 @@ function readDpi(b) { if (kindOf(b) === "jpg") return isJfif(b) && b[13] === 1 ?
 
 /* ---------- The picture ---------- */
 /** Image() turns a phone photo upright by its rotation tag. Only copies of a safe size are kept: one to save from, one to show. */
-async function open(f) {
+export async function open(f) {
   let im;
   try { im = await loadImage(f.file); } catch { throw new UserError(/hei[cf]/i.test(f.type + f.name) ? `This browser cannot read “${f.name}”. HEIC photos open in Safari. iPhones can save photos as JPG instead: look under Settings, Camera, Formats.` : `“${f.name}” could not be opened. It is damaged or is not a picture this browser can read.`); }
   const W = im.naturalWidth || 1000, H = im.naturalHeight || 1000, k = Math.min(1, Math.sqrt(FULL / (W * H)));
@@ -117,9 +118,16 @@ async function check(b, o, blob) {
   return rows;
 }
 
+/** Saves the finished pixels inside the limits and checks the saved file. */
+export async function finish(c, o, name, progress) {
+  const r = await fit(c, o, progress), file = out(name, r.b), rows = await check(r.b, o, file.blob), n = r.b.length;
+  if (o.max && n > o.max * 1000) r.notes.push(o.type === "png" ? `A PNG keeps every pixel, so it cannot be squeezed further. Choose JPG if the form takes it, or raise the largest size to ${Math.ceil(n / 1000)} KB or more.` : `This is as small as it gets at ${o.W} × ${o.H} pixels. Raise the largest size to ${Math.ceil(n / 1000)} KB or more, or use fewer pixels if the form allows it.`);
+  return { ...file, rows, notes: r.notes, met: rows.every((x) => x[2]) };
+}
+
 /* ---------- What the form asks for ---------- */
 const PER = { px: 0, cm: 2.54, mm: 25.4, in: 1 };
-const ask = (d) => [
+export const ask = (d) => [
   { id: "w", label: "Width", type: "number", step: "any" }, { id: "h", label: "Height", type: "number", step: "any" },
   { id: "unit", label: "Measured in", type: "select", options: [["px", "Pixels"], ["cm", "Centimetres"], ["mm", "Millimetres"], ["in", "Inches"]] },
   { id: "dpi", label: "Dpi", type: "number", step: "1", hint: "Dots per inch. For pixels, only if the form asks." },
@@ -128,8 +136,8 @@ const ask = (d) => [
   ...(d.sign ? [{ id: "clean", label: "Clean the paper", type: "check", def: true, hint: "Turns the paper white and the ink darker." }, { id: "power", label: "Paper to remove", type: "range", min: 0, max: 100, step: 5, def: 35, unit: "%", hint: "Less keeps thin strokes. More clears marks and shadows.", show: (o) => o.clean }] : []),
 ];
 /** Pixels asked for, or null while the numbers are not there yet. */
-function pixels(v) { const k = PER[v.unit]; if (!(v.w > 0 && v.h > 0) || (k && !(v.dpi > 0))) return null; const f = k ? Math.round(v.dpi) / k : 1; return [Math.round(v.w * f), Math.round(v.h * f)]; }
-function wanted(all) {
+export function pixels(v) { const k = PER[v.unit]; if (!(v.w > 0 && v.h > 0) || (k && !(v.dpi > 0))) return null; const f = k ? Math.round(v.dpi) / k : 1; return [Math.round(v.w * f), Math.round(v.h * f)]; }
+export function wanted(all) {
   const v = Object.fromEntries(Object.entries(all).map(([k, x]) => [k, x === "" ? null : x]));
   if (!(v.w > 0) || !(v.h > 0)) throw new UserError("Type the width and the height the form asks for.");
   if (v.dpi != null && (v.dpi < 1 || v.dpi > 5000)) throw new UserError("Dpi should be a number from 1 to 5000.");
@@ -153,9 +161,10 @@ function slot(d, changed) {
   const ib = (t, n, f) => el("button.ib", { type: "button", "aria-label": n, title: n, onclick: f }, t), bt = (t, f) => el("button.btn.ghost.small", { type: "button", onclick: f }, t);
   const tools = el("div", {}, el("div.ph-zoom", {}, ib("−", "Zoom out", () => by(1 / 1.15)), zoom, ib("+", "Zoom in", () => by(1.15))),
     el("div.ph-tools", {}, ib("←", "Move picture left", () => move(-0.03, 0)), ib("↑", "Move picture up", () => move(0, -0.03)), ib("↓", "Move picture down", () => move(0, 0.03)), ib("→", "Move picture right", () => move(0.03, 0)), bt("Quarter turn", turn), bt("Fill the frame", () => { at.k = 1; touch(); }), bt("Show it all", () => { at.k = 0; touch(); })));
-  const f = fields(ask(d), (v, id) => { if (id === "unit" && PER[v.unit]) extra.open = true; if (/clean|power/.test(id)) cleanView(); touch(); });
+  const f = fields(ask(d), (v, id) => { if (id === "unit" && PER[v.unit]) extra.open = true; if (/clean|power/.test(id)) cleanView(); touch(); me.limits.sync(); });
+  me.limits = limitsBar({ get: () => f.val, set: (l) => { for (const k of ["w", "h", "unit", "dpi", "min", "max", "type"]) f.set(k, l[k]); if (l.dpi || l.type === "png") extra.open = true; } });
   const place = el("section.step", { hidden: true }, el("h2", {}, "2. Place it in the frame"), stage, hint, tools);
-  me.f = f; me.file = file; me.box = el("div.ph-two", { hidden: true }, place, el("section.step", {}, el("h2", {}, "3. What the form asks for"), f.box, px));
+  me.f = f; me.file = file; me.box = el("div.ph-two", { hidden: true }, place, el("section.step", {}, el("h2", {}, "3. What the form asks for"), me.limits.box, f.box, px));
   // Dpi and the kind of file are rarely needed, so they wait under More until the unit calls for dpi.
   const few = ["dpi", "type"].map((n) => [...f.box.children].find((r) => r.querySelector("label").textContent.startsWith({ dpi: "Dpi", type: "Save as" }[n]))), extra = el("details.plus", {}, el("summary", {}, "More: dpi and file type"), few); f.box.append(extra);
   const ar = () => { const p = pixels(f.val); if (p && p[0] > 0 && p[1] > 0) return clamp(p[0] / p[1], 0.05, 20); if (f.val.w > 0 && f.val.h > 0) return clamp(f.val.w / f.val.h, 0.05, 20); const [w, h] = turned(me.pic, at); return clamp(w / h, 0.05, 20); };
@@ -194,9 +203,7 @@ function slot(d, changed) {
   me.set = (p) => { me.pic = p; at.turn = 0; at.k = 1; at.x = p.w / 2; at.y = p.h / 2; cleanView(); place.hidden = false; file.textContent = `${p.name} · ${size(p.bytes)} · ${num(p.W)} × ${num(p.H)} pixels`; touch(); };
   me.make = async (progress) => {
     const v = f.val, o = wanted(v), name = `${d.id}-${o.W}x${o.H}.${o.type}`; progress(0.1, "Drawing…"); await tick();
-    const c = await draw(me.pic, at, o.W, o.H, v.clean ? Math.max(0.01, v.power / 100) : 0), r = await fit(c, o, progress), file = out(name, r.b), rows = await check(r.b, o, file.blob), n = r.b.length;
-    if (o.max && n > o.max * 1000) r.notes.push(o.type === "png" ? `A PNG keeps every pixel, so it cannot be squeezed further. Choose JPG if the form takes it, or raise the largest size to ${Math.ceil(n / 1000)} KB or more.` : `This is as small as it gets at ${o.W} × ${o.H} pixels. Raise the largest size to ${Math.ceil(n / 1000)} KB or more, or use fewer pixels if the form allows it.`);
-    return { ...file, rows, notes: r.notes, met: rows.every((x) => x[2]) };
+    return finish(await draw(me.pic, at, o.W, o.H, v.clean ? Math.max(0.01, v.power / 100) : 0), o, name, progress);
   };
   return me;
 }
@@ -237,7 +244,7 @@ function mount(root) {
     const r = s.done, other = all.find((x) => x !== s), url = URL.createObjectURL(r.blob), file = new File([r.blob], r.name, { type: r.blob.type });
     return el("section.ph-card", {}, el("div.ph-pic", {}, el("img", { src: url, alt: "Finished " + s.id })), el("div", {}, el("h3", {}, r.name), el("p.ph-size", {}, `${r.rows[0][1]} pixels, ${size(r.blob.size)} (${num(r.blob.size)} bytes)`),
       el("ul.ph-rules", {}, r.rows.map(([a, b, ok]) => el("li" + (ok ? ".good" : ".bad"), {}, el("b", {}, ok ? "Met" : "Not met"), el("span", {}, a), !ok && el("i", {}, "It is " + b)))), r.notes.map((n) => el("p.note", {}, n)),
-      el("p.acts", {}, el("button.btn", { type: "button", onclick: () => download(r.blob, r.name) }, r.met ? "Download " + s.id : "Download anyway"), toDesk([r]), navigator.canShare?.({ files: [file] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: [file] }).catch(() => {}) }, "Share"),
+      s === cur && s.limits.offer(), el("p.acts", {}, el("button.btn", { type: "button", onclick: () => download(r.blob, r.name) }, r.met ? "Download " + s.id : "Download anyway"), toDesk([r]), navigator.canShare?.({ files: [file] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: [file] }).catch(() => {}) }, "Share"),
         s === cur && !other.done && el("button.btn.ghost", { type: "button", onclick: () => { pick(other); root.scrollIntoView({ block: "start" }); (other.pic ? go : dz.box.querySelector("button")).focus({ preventScroll: true }); } }, `Now do the ${other.id}`))));
   }
   sync(); return { take: dz.take };

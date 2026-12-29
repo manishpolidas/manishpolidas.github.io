@@ -1,5 +1,6 @@
 // Pictures: make smaller, change format. Drawing them again also drops EXIF (place, camera, date).
 import { out, stem, size, loadImage, canvasOf, toBlob, UserError } from "./core.js";
+import { compressPage } from "./limits.js";
 
 const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }, MIME = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
 const kind = (b, t) => (b[0] === 0xff && b[1] === 0xd8 ? "image/jpeg" : b[0] === 0x89 && b[1] === 0x50 ? "image/png" : b[0] === 0x52 && b[8] === 0x57 ? "image/webp" : t || "");
@@ -28,7 +29,7 @@ const compress = { accept: "image/*", each: true, saves: true, action: "Compress
     let [W, H] = limit(w, h, opts.max), blob, note = ""; const bg = type === "image/jpeg" ? opts.bg || "#ffffff" : null; let c = fit(im, w, h, W, H, bg);
     if (opts.mode === "quality") { progress(0.5, "Compressing…"); blob = await encode(c, type, (opts.q || 75) / 100); }
     else {
-      const most = (opts.kb || 200) * 1024, goal = Math.min(most, Math.max(2048, file.size));
+      const most = (opts.kb || 200) * (opts.unit || 1024), goal = Math.min(most, Math.max(2048, file.size));
       for (let r = 0; r < 14; r++) {
         progress((r + 1) / 15, `Trying ${W} × ${H}`); let lo = 0.35, hi = 0.95, ok = null, b = await encode(c, type, lo);
         if (b.size <= goal) { ok = b; const top = await encode(c, type, hi); if (top.size <= goal) ok = top; else for (let k = 0; k < 6; k++) { const q = (lo + hi) / 2; b = await encode(c, type, q); if (b.size <= goal) { lo = q; ok = b; } else hi = q; } }
@@ -50,4 +51,4 @@ const convert = { accept: "image/*", each: true, action: "Convert",
     progress(0.4, "Converting…"); const { im, w, h } = await open(file), [W, H] = limit(w, h, opts.max), type = MIME[opts.to], b = await encode(fit(im, w, h, W, H, opts.to === "jpg" ? opts.bg || "#ffffff" : null), type, (opts.q || 90) / 100);
     return { outs: [out(`${stem(file.name)}.${opts.to}`, b, { note: `${W} × ${H}` })], note: /gif/i.test(file.type) ? "Only the first frame of an animation is kept." : "" };
   } };
-export default { "compress-image": compress, "convert-image": convert };
+export default { "compress-image": { ...compress, mount: (root, tool) => compressPage(root, tool, compress) }, "convert-image": convert };

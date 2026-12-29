@@ -10,7 +10,9 @@ export const room = (() => { try { return (typeof window !== "undefined" && wind
 /** act: {label, run} adds one button, and the message then stays for eight seconds. */
 export function toast(msg, act) {
   let t = $("#toast"); if (!t) document.body.append((t = el("div", { id: "toast", role: "status" })));
-  const off = () => t.classList.remove("on"); t.replaceChildren(...[msg, act && el("button.lnk", { type: "button", onclick: () => { off(); act.run(); } }, act.label)].filter(Boolean));
+  const off = () => { t.classList.remove("on"); t.style.bottom = ""; }; t.replaceChildren(...[msg, act && el("button.lnk", { type: "button", onclick: () => { off(); act.run(); } }, act.label)].filter(Boolean));
+  // Above the bar with the main button, however high that bar is now
+  const b = [...document.querySelectorAll("#tool .run")].map((n) => n.getBoundingClientRect()).find((r) => r.height && r.height < innerHeight / 2 && r.top < innerHeight && r.bottom > innerHeight - 90); t.style.bottom = b ? `${Math.round(innerHeight - b.top) + 8}px` : "";
   toast.off = off; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(off, act ? 8000 : 4000);
 }
 export function dialog(title, body, buttons = [{ label: "Close" }]) {

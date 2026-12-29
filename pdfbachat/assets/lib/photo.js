@@ -213,7 +213,7 @@ function mount(root) {
   const m = meter(), res = el("div.plate.out", { hidden: true }), all = [{ id: "photo", name: "Photo" }, { id: "signature", name: "Signature", sign: true }].map((d) => slot(d, (s) => { if (s === cur) sync(); }));
   let cur = all[0], working = false, shown = "";
   const name = () => cur.name.toLowerCase(), seg = all.map((s) => el("button.btn.ghost", { type: "button", onclick: () => pick(s) }, s.name)), head = el("p.small.ph-file", { role: "status" });
-  const go = el("button.btn", { type: "button", onclick: run }), first = el("button.lnk", { type: "button", hidden: true, onclick: () => handTo(document.documentElement.dataset.base + "crop-picture/", [{ name: cur.src.name, blob: cur.src }]).catch(() => m.fail(new UserError("This browser could not pass the picture on. Open Crop and straighten a picture and add it there."))) }, "Crop or level this picture first");
+  const go = el("button.btn", { type: "button", onclick: run }), first = el("button.lnk", { style: { minHeight: "44px" }, type: "button", hidden: true, onclick: () => handTo(document.documentElement.dataset.base + "crop-picture/", [{ name: cur.src.name, blob: cur.src }]).catch(() => m.fail(new UserError("This browser could not pass the picture on. Open Crop and straighten a picture and add it there."))) }, "Crop or level this picture first");
   const dz = dropzone({ accept: "image/*,.heic,.heif", label: "Choose a picture", raw: true, onfiles: ([f]) => add(f) });
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your picture"), el("div.ph-seg", { role: "group", "aria-label": "What are you fitting?" }, seg), dz.box, head, first), ...all.map((s) => s.box), el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
   function sync() {

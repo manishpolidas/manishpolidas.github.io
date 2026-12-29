@@ -142,6 +142,7 @@ function mount(root) {
   trackLate(res, work, () => asWords(all.map((p) => [p.f.name, keep(p)])));
   new ResizeObserver(() => draw()).observe(stage);
 
+  for (const t of ["pointerdown", "keydown"]) root.addEventListener(t, () => toast.off?.()); // the message about the last change goes at the next one
   function touch() { draw(); text(); }
   function text() {
     const p = cur; if (!p) return; const o = cut(p), few = Math.max(o.w, o.h) < SMALL, n = all.length, i = all.indexOf(p);

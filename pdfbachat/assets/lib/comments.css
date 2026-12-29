@@ -30,3 +30,8 @@
 @media(max-width:999px){.cmt-dock{display:none}}
 @media(max-width:480px){.cmt-body{padding-inline-start:0}.cmt-state{display:flex;width:100%}.cmt-state button{flex:1 1 auto;padding:0 6px}.cmt-ask .acts .btn{flex:1 1 100%}}
 @media(max-width:640px){.cmt .run .acts{flex-wrap:nowrap;gap:8px}.cmt .run .btn{padding:0 10px;flex:1}}
+.cmt .run .acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.cmt .run .acts .btn{padding:0 10px}
+.cmt-bar{display:flex;gap:8px;align-items:center;margin-top:8px}.cmt-row{flex:1;padding:0}.cmt-only:not(:empty){display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.cmt-only .btn{min-height:44px;max-width:100%}.cmt-only bdi{overflow-wrap:anywhere}
+@media(min-width:641px){.cmt-sb,.cmt-only,.cmt-only:not(:empty){display:none}}
+@media(max-width:640px){.cmt-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px;margin:-4px 0 -4px -4px}.cmt-row .btn{flex:none;padding:0 14px}.cmt-sb{flex:none;min-height:44px;padding:0 14px}.cmt-sift:not(.cmt-up){display:none}.cmt-sift.cmt-up{margin-top:8px;padding:2px 12px 10px;border:1px solid var(--rule);border-radius:var(--br)}}
+.cmt-list button,.cmt-list input,.cmt-bare button{scroll-margin:20px 0 120px}

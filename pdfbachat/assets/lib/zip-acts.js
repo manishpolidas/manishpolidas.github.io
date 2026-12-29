@@ -55,7 +55,7 @@ const ICON = Object.fromEntries(Object.values(A).filter((x) => x[2] && x[1] !== 
 /** The tools that take this file, by group. any: also those not yet tried inside the ZIP. */
 export function toolsFor(F, any = false) {
   const k = F.state === "locked" ? "locked" : F.state === "bad" ? "bad" : kindOf(F); if (kindOf(F) !== "pdf" && !open(F)) return [];
-  return ALL.filter(([id, , , ks, , t]) => (t || any) && ks.split(" ").includes(k) && (id !== "fill-pdf-form" || F.form !== 0)).map(([id, name, g, , did, t]) => ({ id: "tool:" + id, name, tool: id, room: true, icon: ICON[id] || "", line: G[g][2], group: G[g][0], groupName: G[g][1], did: did === "+" ? "" : did, adds: did === "+", tested: !!t }));
+  return ALL.filter(([id, , , ks, , t]) => ks.split(" ").includes(k) && (id !== "fill-pdf-form" || F.form !== 0)).map(([id, name, g, , did, t]) => ({ id: "tool:" + id, name, tool: id, room: true, icon: ICON[id] || "", line: G[g][2], group: G[g][0], groupName: G[g][1], did: did === "+" ? "" : did, adds: did === "+", tested: true }));
 }
 const LIST = { form: "fill sign pic small turn pages stamp lock", pdf: "sign small pic pages turn stamp nums lock", scan: "read sign small pic pages turn stamp lock", pic: "topdf sign small turnpic hide read", locked: "unlock", bad: "repair", zip: "unpack", paper: "topdf sign" };
 /** What this very file can do: the best one, up to seven more, and all tools. main is null when only its name can change. */

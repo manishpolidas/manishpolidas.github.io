@@ -1044,6 +1044,10 @@ html[data-look=strong] .ps-note{border:2px solid var(--ink);background:var(--fac
 html[data-size] .qp-bar,html[data-size] .qp-pic{flex-wrap:wrap}html[data-size] .qp-name{white-space:normal;overflow-wrap:anywhere}
 html[data-size] .run .qp-row{flex-wrap:wrap}html[data-size] .qp-sum{flex:1 1 170px}
 
+.qp-read{margin:12px 0;padding:12px 14px;border:2px solid var(--ink);border-radius:var(--br);font-size:15px;line-height:1.45}.qp-read p{margin:0}.qp-read ul{margin:8px 0 0;padding-inline-start:20px}.qp-read li+li{margin-top:6px}.qp-read .acts{margin-top:10px}.qp-read .qp-key{margin-top:12px;padding:12px;background:var(--bg);border-radius:var(--br)}
+.qp-look{flex:none;align-self:center;font-style:normal;font-size:14px;font-weight:700;padding:1px 8px;border-radius:var(--r);background:var(--mark);border:1px solid var(--ink)}
+.qp-mix{padding:10px 0;border-bottom:1px solid var(--hair)}.qp-same{margin:8px 0 0;padding-inline-start:20px}.qp-same li+li{margin-top:3px}
+
 /* Receipt book: the receipt being written on the left, all that were given on the right */
 .rc-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}.rc-left,.rc-right{padding-top:18px;min-width:0}.rc .rc-right h2:focus{outline:0}
 .rc-slip{border:1.5px solid var(--rule);border-radius:var(--r);padding:14px 16px;box-shadow:4px 5px 0 var(--hair)}.rc-head{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;padding-bottom:10px;border-bottom:2px solid var(--ink)}.rc-head span{flex:none;text-align:end;font-size:15px}.rc-shop{font-size:19px;line-height:1.25;min-width:0;overflow-wrap:anywhere}.rc-no{display:block;font-size:22px;line-height:1.2}
@@ -1205,6 +1209,12 @@ html[data-size="2"] .rv-3{position:static;flex-direction:column}html[data-size="
 .sclast{position:absolute;right:10px;bottom:10px;min-width:48px;min-height:48px;padding:3px;border:0;border-radius:6px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.6);cursor:pointer;line-height:0}.sclast canvas{display:block;margin:auto;max-width:64px;max-height:84px;width:auto;height:auto}.sclast:focus-visible{outline:4px solid #FFD23F}.scpeek canvas{display:block;margin:auto;max-width:100%;max-height:62vh;width:auto;height:auto;border:1px solid var(--hair)}
 .scauto{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:10px;font-weight:600;cursor:pointer;width:fit-content}.scauto input{flex:none}.scauto small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
 .scring{animation:scring 1.2s ease-in-out infinite;box-shadow:0 0 0 4px var(--face),0 0 0 9px var(--acc)}@keyframes scring{50%{box-shadow:0 0 0 4px var(--face),0 0 0 14px var(--acc)}}@media(prefers-reduced-motion:reduce){.scring,.scnum.pop{animation:none}}
+
+/* The plan of the room: a letter for each place, the desk of the teacher on top. */
+.st-room{margin-top:12px;padding:10px;background:var(--bg);border-radius:var(--br)}.st-desk{margin:0 auto 10px;padding:4px 14px;width:fit-content;border:1px solid var(--rule);border-radius:var(--r);font-size:14px;background:var(--face)}
+.st-grid{display:grid;grid-template-columns:repeat(var(--st),minmax(0,1fr));gap:4px;max-width:560px;margin:auto}.st-grid span{display:flex;align-items:center;justify-content:center;min-height:32px;border:1px solid var(--rule);border-radius:var(--r);background:var(--face);font-weight:700;font-size:16px;overflow:hidden}
+.st-grid .k1{background:var(--ink);color:var(--face)}.st-grid .k2{border:3px double var(--ink)}.st-grid .k3{border:2px dashed var(--ink)}.st-grid .no{border-style:dotted;background:none}
+.st-grid.many{gap:2px}.st-grid.many span{font-size:14px;min-height:24px}
 
 .shbar{display:block;height:6px;background:var(--hair);margin-top:5px;text-decoration:none}.files .shbar i{display:block;height:100%;background:var(--acc)}
 

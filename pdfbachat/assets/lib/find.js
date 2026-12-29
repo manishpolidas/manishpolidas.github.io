@@ -3,6 +3,7 @@
 import { L, langSelect, glue, el, items, readPage, render, plural, tick, uid, UserError } from "./core.js";
 import { dropzone, meter, busy, toast, askPassword, errorText } from "./ui.js";
 import { button, keepLang } from "./kit.js";
+import { share, mend, mends, starts, guess, doubts, loose, varied, whole as syllables, turned, hidden, lettersOf, latin } from "./indic.js";
 
 const matches = (n) => `${n.toLocaleString("en-IN")} ${n === 1 ? "match" : "matches"}`;
 const isAre = (n) => (n === 1 ? "is" : "are"), wasWere = (n) => (n === 1 ? "was" : "were");
@@ -23,15 +24,18 @@ export function join(its, scanned) {
   return { s, at };
 }
 const FOLD = { "\u2018": "'", "\u2019": "'", "\u201B": "'", "\u201C": '"', "\u201D": '"', "\u201E": '"', "\u2212": "-", "\u00A0": " " };
-const one = (c) => FOLD[c] ?? (/[\u200B-\u200F\u2028-\u202E\u2060\uFEFF\u0000-\u0008\u000E-\u001F]/.test(c) ? "" : /[\u2010-\u2015]/.test(c) ? "-" : /[\u0966-\u096F]/.test(c) ? String(c.charCodeAt(0) - 0x966) : /[\t\n]/.test(c) ? c : /\s/.test(c) ? " " : /[\uFB00-\uFB06\uFF01-\uFF5E]/.test(c) ? c.normalize("NFKC").toLowerCase() : c.toLowerCase());
+/** A digit of any script as 0 to 9. The ten digits of a script stand together, zero first. */
+const digit = (c) => { const n = c.codePointAt(0); let z = n; while (n - z < 9 && /\p{Nd}/u.test(String.fromCodePoint(z - 1))) z--; return String(n - z); };
+const one = (c) => FOLD[c] ?? (/[\u200B-\u200F\u2028-\u202E\u2060\uFEFF\u0000-\u0008\u000E-\u001F]/.test(c) ? "" : /[\u2010-\u2015]/.test(c) ? "-" : c > "\u007F" && /\p{Nd}/u.test(c) ? digit(c) : /[\t\n]/.test(c) ? c : /\s/.test(c) ? " " : /[\uFB00-\uFB06\uFB1D-\uFDFF\uFE70-\uFEFC\uFF01-\uFF5E]/.test(c) ? c.normalize("NFKC").toLowerCase() : c.toLowerCase());
 /** Small letters, plain quotes and digits, letters and their signs in one agreed order (NFC). from and to say where each character came from. */
-export function plain(s) {
+export function plain(s, map = true) {
   let t = ""; const from = [], to = [];
   // A space drawn between a letter and its vowel sign is dropped.
-  for (const m of s.matchAll(/[ \t]+(?=\p{M})|\P{M}\p{M}*|\p{M}+/gu)) {
-    const g = m[0]; if (/^[ \t]+$/.test(g) && /^\p{M}/u.test(s.slice(m.index + g.length, m.index + g.length + 2))) continue;
+  for (const m of s.matchAll(/[\t\n -~]*[\n!-~](?![ \t]*\p{M})|[ \t]+(?=\p{M})|\P{M}\p{M}*|\p{M}+/gu)) {
+    const g = m[0]; if (g.length > 1 && g[0] < "\u0080" && !/^[ \t]+$/.test(g) && !/[^\t\n -~]/.test(g)) { t += g.toLowerCase(); if (map) for (let k = 0; k < g.length; k++) { from.push(m.index + k); to.push(m.index + k + 1); } continue; }
+    if (/^[ \t]+$/.test(g) && /^\p{M}/u.test(s.slice(m.index + g.length, m.index + g.length + 2)) && !starts(s, m.index + g.length)) continue;
     const o = g.length === 1 && g < "\u0300" ? one(g) : [...g.normalize("NFC")].map(one).join("");
-    t += o; for (let k = 0; k < o.length; k++) { from.push(m.index); to.push(m.index + g.length); }
+    t += o; if (map) for (let k = 0; k < o.length; k++) { from.push(m.index); to.push(m.index + g.length); }
   }
   return { t, from, to };
 }
@@ -39,7 +43,7 @@ export function plain(s) {
 const CUTS = /(?<!\d[,.]?)\d{1,3}(?:(?:,\d{2})*,\d{3}|(?:,\d{3})+)(?!\d|,\d)|(?<=[\p{L}\p{M}])[-\u00AD] *\n\s*(?=\p{L})|\u00AD/gu, CUT = "\u0001";
 /** The text that is searched. With map it also says where each character came from. */
 export function searchable(s, map) {
-  const p = plain(s); let t = "", last = 0; const from = [], to = [];
+  const p = plain(s, map); let t = "", last = 0; const from = [], to = [];
   const keep = (a, b) => { t += p.t.slice(a, b); if (map) for (let k = a; k < b; k++) { from.push(p.from[k]); to.push(p.to[k]); } };
   for (const m of p.t.matchAll(CUTS)) {
     const a = m.index, b = a + m[0].length; keep(last, a); last = b;
@@ -57,12 +61,14 @@ function spaced(d) {
   if (d.length === 10) all.push(cut(5)); if (d.length === 12 || d.length === 16) all.push(cut(4)); if (d.length === 12 && d.startsWith("91")) all.push(cut(5), cut(10));
   return [...new Set(all)].filter((x) => x.includes(" "));
 }
-/** What was typed -> a pattern for searchable text, or null when it is too short. */
-export function pattern(typed, whole) {
-  const q = plain(typed).t.replace(/\u00AD/g, "").trim().replace(/\s+/g, " ").replace(/(\d)[, ]+$/, "$1");
+/** What was typed -> a pattern for searchable text, or null when it is too short. alike: for text in which several spellings are the same. */
+export function pattern(typed, whole, alike) {
+  let q = plain(typed).t.replace(/\u00AD/g, "").trim().replace(/\s+/g, " ").replace(/(\d)[, ]+$/, "$1"); if (alike) q = loose(q);
   if ([...q].length < 2) return null;
   let r = "", last = 0;
-  const words = (t) => { const cs = [...t]; cs.forEach((c, i) => { r += c === " " ? "\\s+" : c === "-" ? `[-${CUT}]` : c === "₹" ? "₹\\s*" : re1(c) + (/[\p{L}\p{M}]/u.test(c) && cs[i + 1] && /[\p{L}\p{M}]/u.test(cs[i + 1]) ? CUT + "?" : ""); }); };
+  // An Indian word may go on in the next line without a hyphen. It has to be a long one, and two letters stand on each side.
+  const next = (cs, i) => alike && /[\u0900-\u0DFF]/.test(cs[i]) && !/\p{M}/u.test(cs[i + 1]) && cs.slice(0, i + 1).join("").split(" ").pop().length > 1 && cs.slice(i + 1).join("").split(" ")[0].length > 1 && cs.length > 5;
+  const words = (t) => { const cs = [...t]; cs.forEach((c, i) => { r += c === " " ? "\\s+" : c === "-" ? `[-${CUT}]` : c === "₹" ? "₹\\s*" : re1(c) + (/[\p{L}\p{M}]/u.test(c) && cs[i + 1] && /[\p{L}\p{M}]/u.test(cs[i + 1]) ? (next(cs, i) ? `(?:${CUT}| ?\\n)?` : CUT + "?") : ""); }); };
   for (const m of q.matchAll(/\d+(?:[, ]\d+)*/g)) {
     words(q.slice(last, m.index)); last = m.index + m[0].length;
     const n = m[0], d = n.replace(/[, ]/g, ""), grouped = /^\d{1,3}(,\d{2,3})*,\d{1,3}$/;
@@ -77,6 +83,49 @@ export function pattern(typed, whole) {
   const edge = `[\\p{L}\\p{M}\\p{N}${CUT}]`;
   return new RegExp(whole ? `(?<!${edge})(?:${r})(?!${edge})` : r, "gu");
 }
+
+/* ---------- A page in every form in which it is searched ---------- */
+/**
+ * its: pieces of a page; s, at: from join(). -> [{t: text to search, like: finds only what is similar, own: text to show (when it is not s), map(): where the letters of t stand, back: from own to s}]
+ * The first is the page as it always was. The others are there only when the page needs them: right-to-left lines in the order they are read, signs put in their place, several spellings as one.
+ */
+export function forms(s, its, at) {
+  const res = [], of = (own, back) => {
+    const add = (t, like, map) => res.push({ t, like, map, own, back }), first = searchable(own); add(first, false, () => searchable(own, true));
+    const via = (fix, more) => () => { const a = fix ? fix(own, true) : null, b = searchable(a ? a.t : own, true), c = more ? loose(b.t, true) : null, on = (x, y) => (y ? { from: y.from.map((k) => x.from[k]), to: y.to.map((k) => x.to[k - 1]) } : x); let m = c ? on(b, c) : b; if (a) m = { from: m.from.map((k) => a.from[k]), to: m.to.map((k) => a.to[k - 1]) }; return m; };
+    const fixed = mends(own) ? searchable(mend(own)) : first; if (fixed !== first) add(fixed, false, via(mend));
+    if (varied(own)) add(loose(fixed), true, via(fixed !== first ? mend : null, true));
+    if (doubts(own)) { const g = loose(searchable(guess(own))); if (!res.some((f) => f.t === g)) add(g, true, via(guess, true)); }
+  };
+  of(s); const l = turned(its || []);
+  if (l) { const r = join(l.map((q) => q.x)), back = new Int32Array(r.s.length).fill(-1); l.forEach((q, k) => { for (let j = 0; j < q.x.s.length; j++) back[r.at[k] + j] = at[q.i] + j; }); of(r.s, back); }
+  return res;
+}
+/** What was typed -> what seek() needs, or null when it is too short. */
+export function wantedIn(typed, whole) {
+  const re = pattern(typed, whole); if (!re) return null; const m = mend(typed);
+  return { re, res: m === typed ? [re] : [re, pattern(m, whole)].filter(Boolean), like: varied(typed) ? pattern(m, whole, true) : null };
+}
+const maps = new Map();
+function mapOf(f) { let m = maps.get(f); if (!m) { m = f.map(); if (maps.size > 300) maps.delete(maps.keys().next().value); maps.set(f, m); } return m; }
+/** The stretches [[a, b]] of the page's own text that a match covers. */
+export function parts(h) {
+  if (h.p) return h.p; const m = mapOf(h.f), a = m.from[h.a], b = m.to[h.b - 1], back = h.f.back; if (!back) return (h.p = [[a, b]]);
+  const r = []; for (let k = a; k < b; k++) { const i = back[k]; if (i < 0) continue; const l = r.at(-1); if (l && l[1] === i) l[1]++; else if (l && l[0] === i + 1) l[0]--; else r.push([i, i + 1]); }
+  return (h.p = r);
+}
+export const meet = (x, y) => parts(x).some(([a, b]) => parts(y).some(([c, d]) => a < d && c < b));
+/** All matches on a page, in the order of the page: [{f, a, b, like}]. One that is only similar is given only where nothing exact stands. */
+export function seek(fs, q) {
+  const res = [];
+  for (const f of fs) for (const re of f.like ? (q.like ? [q.like] : []) : q.res) {
+    const had = res.length; for (const x of f.t.matchAll(re)) { const h = { f, a: x.index, b: x.index + x[0].length, like: f.like }; if (!had || !res.slice(0, had).some((y) => meet(y, h))) res.push(h); }
+  }
+  if (new Set(res.map((h) => h.f)).size > 1) res.sort((x, y) => (parts(x)[0]?.[0] ?? 0) - (parts(y)[0]?.[0] ?? 0));
+  return res;
+}
+/** "3 matches, and 2 written a little differently" */
+export function counted(n, like, word = matches) { return !like ? word(n) : n ? `${word(n)}, and ${like.toLocaleString("en-IN")} written a little differently` : `No exact match, ${like.toLocaleString("en-IN")} written a little differently`; }
 
 /** What people typed in form fields and text boxes is not part of the page's own text, so it is added here. */
 async function typedIn(pg) {
@@ -104,7 +153,7 @@ export function spots(its, at, a, b) {
   ruler ||= document.createElement("canvas").getContext("2d"); const res = []; let was = null;
   its.forEach((t, q) => {
     const s = Math.max(0, a - at[q]), e = Math.min(b - at[q], t.s.length); if (e <= s || !t.s.slice(s, e).trim()) return;
-    ruler.font = `100px ${FF[t.fam] || FF.sans}`; const w = (k) => (ruler.measureText(t.s.slice(0, k)).width / (ruler.measureText(t.s).width || 1)) * t.w, x0 = w(s), c = Math.cos((t.ang * Math.PI) / 180), v = Math.sin((t.ang * Math.PI) / 180), r = { x: t.x + x0 * c, y: t.y + x0 * v, w: w(e) - x0, size: t.size, ang: t.ang };
+    ruler.font = `100px ${FF[t.fam] || FF.sans}`; const [l, z] = share(t.s, s, e, (x) => ruler.measureText(x).width), x0 = l * t.w, c = Math.cos((t.ang * Math.PI) / 180), v = Math.sin((t.ang * Math.PI) / 180), r = { x: t.x + x0 * c, y: t.y + x0 * v, w: (z - l) * t.w, size: t.size, ang: t.ang };
     const dx = was && r.x - was.x, dy = was && r.y - was.y; if (was && was.ang === r.ang && Math.abs(dy * c - dx * v) < r.size * 0.3 && Math.abs(dx * c + dy * v - was.w) < r.size) { was.w = Math.max(was.w, dx * c + dy * v + r.w); was.size = Math.max(was.size, r.size); return; }
     res.push((was = r));
   });
@@ -145,7 +194,7 @@ const mount = (root) => {
     const have = new Map(); for (const d of docs) have.set(d.key, (have.get(d.key) || new Set()).add(d.from));
     for (const [f, path] of pdfs) {
       const key = [f.name, f.size, f.lastModified].join("|"), at = have.get(key); if (at && (!path || at.has("") || at.has(path))) { twice++; continue; } have.set(key, (at || new Set()).add(path));
-      const d = { id: uid(), key, from: path, file: f, name: f.name, path: path.replace(/\/$/, ""), st: "wait", tries: 0, pages: [], scans: [], todo: [], read: [], bad: [], hits: [], shown: 3 };
+      const d = { id: uid(), key, from: path, file: f, name: f.name, path: path.replace(/\/$/, ""), st: "wait", tries: 0, pages: [], scans: [], todo: [], read: [], bad: [], odd: new Map(), hits: [], shown: 3 };
       d.say = el("i"); d.act = el("span.sm-act"); d.li = el("li", {}, el("span", {}, el("b", { dir: "auto" }, d.name), d.path && el("i", {}, d.path + " · "), d.say), d.act, el("button.ib", { type: "button", "aria-label": "Remove " + d.name, onclick: () => remove(d) }, "×"));
       docs.push(d); files.append(d.li); state(d, "wait");
     }
@@ -161,7 +210,7 @@ const mount = (root) => {
   function clear() { for (const d of docs) d.gone = true; halt?.stop(); docs = []; known.clear(); files.replaceChildren(); list.replaceChildren(); unview(); shut(); busy(false); dz.err.hidden = added.hidden = true; look(); }
   function state(d, st, why) {
     d.st = st; d.why = why; const n = d.pages.length;
-    d.say.textContent = { wait: "Waiting", reading: "Reading", locked: "Locked, not searched", failed: "Not searched. " + (why || ""), done: plural(n, "page") + (d.scans.length ? `, ${d.scans.length === n ? (n === 1 ? "a picture" : "all pictures") : plural(d.scans.length, "picture page")}` : "") }[st];
+    d.say.textContent = { wait: "Waiting", reading: "Reading", locked: "Locked, not searched", failed: "Not searched. " + (why || ""), done: plural(n, "page") + (d.scans.length ? `, ${d.scans.length === n && !d.odd.size ? (n === 1 ? "a picture" : "all pictures") : [d.scans.length > d.odd.size && plural(d.scans.length - d.odd.size, "picture page"), d.odd.size && `${plural(d.odd.size, "page")} that cannot be searched`].filter(Boolean).join(", ")}` : "") }[st];
     d.say.className = st === "failed" ? "bad" : ""; d.act.replaceChildren(...(st === "locked" ? [passButton(d)] : []));
   }
   const passButton = (d) => button("Enter password", () => unlock(d), ".ghost.small", { "aria-label": "Enter password for " + d.name });
@@ -206,23 +255,23 @@ const mount = (root) => {
   }
   const soFar = () => (re ? `${matches(total())} so far. ` : "");
   async function read(d, h) {
-    state(d, "reading"); d.tries++; let j, n = docs.filter((x) => x.st !== "wait").length; const pages = [], scans = [], bad = [];
+    state(d, "reading"); d.tries++; let j, n = docs.filter((x) => x.st !== "wait").length; const pages = [], scans = [], bad = [], odd = new Map();
     const show = (p) => m.set((n - 1 + p) / docs.length, `${soFar()}Reading file ${n} of ${docs.length}`); show(0); look();
     try {
       j = await open(d, h.until);
       for (let i = 0; i < j.numPages; i++) {
-        let pg, s = ""; try { pg = await h.until(j.getPage(i + 1)); const its = await h.until(textOf(pg)); s = join(its).s; if (await h.until(isPicture(pg, its))) scans.push(i); } catch (e) { if (e?.name === "AbortError") throw e; if (/took too long/.test(e?.message)) throw e; console.warn(e); bad.push(i); }
-        pages.push({ s, t: searchable(s) }); pg?.cleanup(); show((i + 1) / j.numPages);
+        let pg, s = "", fs; try { pg = await h.until(j.getPage(i + 1)); const its = await h.until(textOf(pg)); const jo = join(its); s = jo.s; fs = forms(s, its, jo.at); const no = await h.until(hidden(pg, its)); if (no) odd.set(i, no); if (no || await h.until(isPicture(pg, its))) scans.push(i); } catch (e) { if (e?.name === "AbortError") throw e; if (/took too long/.test(e?.message)) throw e; console.warn(e); bad.push(i); }
+        pages.push({ s, fs: fs || forms(s) }); pg?.cleanup(); show((i + 1) / j.numPages);
       }
       if (bad.length && bad.length === pages.length) throw new UserError("Its pages could not be read.");
-      Object.assign(d, { pages, scans, bad, read: [], hits: [], seq: 0 }); state(d, "done"); match(d); place(d);
+      Object.assign(d, { pages, scans, bad, odd, read: [], hits: [], seq: 0, lang: lettersOf(pages.slice(0, 40).map((p) => p.s).join("\n")) }); state(d, "done"); match(d); place(d);
     } catch (e) {
       if (d.gone) return; if (e?.name === "AbortError") state(d, "wait"); else if (e?.name === "PasswordException") state(d, "locked"); else state(d, "failed", reason(e));
     } finally { j?.loadingTask.destroy(); }
   }
 
   /* ---------- Pages that are pictures ---------- */
-  const lang = langSelect({ "aria-label": "Language of the pictures", onchange: () => keepLang(lang.value) });
+  const lang = langSelect({ "aria-label": "Language of the pictures", onchange: () => { lang.used = true; keepLang(lang.value); } });
   const readB = button("Read them", () => { const again = !docs.some((d) => d.scans.length); for (const d of docs) d.todo = (again ? d.read.map((x) => x.i) : [...d.scans]); pump(); look(); results.focus(); }, ".ghost.small");
   async function readPictures(d, h) {
     let j; const langs = lang.value;
@@ -232,10 +281,10 @@ const mount = (root) => {
         const left = docs.reduce((n, x) => n + x.todo.length, 0), i = d.todo[0], tell = (p) => { if (!h.on && !d.gone) m.set((readPictures.done + p) / (readPictures.done + left), `${soFar()}Reading picture page ${readPictures.done + 1} of ${readPictures.done + left}`); }; tell(0);
         let got = "none";
         try {
-          const pg = await h.until(j.getPage(i + 1)), r = await h.until(readPage(pg, { ocr: "auto", langs, onProgress: tell }), SLOW * 3);
-          if (r.scanned) { const its = r.items.map(({ s, x, y, w, size, ang, eol, fam }) => ({ s, x, y, w, size, ang, eol, fam })), s = join(its, true).s; d.pages[i] = { s, t: searchable(s), its, turn: r.page.getViewport({ scale: 1 }).rotation }; got = "words"; }
+          const pg = await h.until(j.getPage(i + 1)), r = await h.until(readPage(pg, { ocr: d.odd.has(i) || d.read.some((x) => x.i === i && x.odd) ? "always" : "auto", langs, onProgress: tell }), SLOW * 3);
+          if (r.scanned) { const its = r.items.map(({ s, x, y, w, size, ang, eol, fam }) => ({ s, x, y, w, size, ang, eol, fam })), jo = join(its, true), s = jo.s; d.pages[i] = { s, fs: forms(s, its, jo.at), its, turn: r.page.getViewport({ scale: 1 }).rotation }; got = "words"; }
         } catch (e) { if (e?.name === "AbortError") throw e; console.warn(e); if (/text reader did not load/.test(e?.message) || /network|fetch|import/i.test(e?.message)) { for (const x of docs) x.todo = []; toast("The text reader did not load. Check your connection and try again."); return; } got = "failed"; }
-        d.todo.shift(); readPictures.done++; d.scans = d.scans.filter((x) => x !== i); d.read = d.read.filter((x) => x.i !== i).concat({ i, got }); state(d, "done"); const was = cur?.d === d && d.hits[cur.i]; d.seq = 0; match(d); if (was) { const k = d.hits.findIndex((x) => x.n === was.n && x.a === was.a); if (k < 0) unview(); else cur.i = k; } place(d); look();
+        d.todo.shift(); readPictures.done++; d.scans = d.scans.filter((x) => x !== i); const odd = d.odd.has(i) || d.read.some((x) => x.i === i && x.odd); d.odd.delete(i); d.read = d.read.filter((x) => x.i !== i).concat({ i, got, odd }); state(d, "done"); const was = cur?.d === d && d.hits[cur.i]; d.seq = 0; match(d); if (was) { const k = d.hits.findIndex((x) => x.n === was.n && x.f === was.f && x.a === was.a); if (k < 0) unview(); else cur.i = k; } place(d); look();
       }
     } catch (e) { if (e?.name !== "AbortError") { d.todo = []; toast(`“${d.name}” could not be opened again. ${reason(e)}`); } } finally { j?.loadingTask.destroy(); if (!docs.some((x) => x.todo.length)) readPictures.done = 0; }
   }
@@ -244,15 +293,15 @@ const mount = (root) => {
   /* ---------- Searching ---------- */
   const box = el("input", { type: "search", id: "sm-q", autocomplete: "off", spellcheck: false, enterkeyhint: "search", maxlength: "200", oninput: () => { clearTimeout(wait); wait = setTimeout(search, 140); }, onkeydown: (e) => { if (e.key !== "Enter") return; e.preventDefault(); clearTimeout(wait); search(); if (docs.length && re) results.focus(), results.scrollIntoView({ block: "start", behavior: still.matches ? "auto" : "smooth" }); } });
   const whole = el("input", { type: "checkbox", id: "sm-w", onchange: () => search(true) });
-  const total = () => docs.reduce((n, d) => n + d.hits.length, 0);
+  const total = () => docs.reduce((n, d) => n + d.hits.length, 0), alike = (d) => d.hits.filter((h) => h.like).length, allAlike = () => docs.reduce((n, d) => n + alike(d), 0);
   /** Matches of one file for the words asked for now. A file is never matched against older words. */
   function match(d) {
     if (d.seq === seq) return; d.seq = seq; d.hits = []; if (!re || d.st !== "done") return;
-    d.pages.forEach((p, n) => { re.lastIndex = 0; for (const x of p.t.matchAll(re)) d.hits.push({ n, a: x.index, b: x.index + x[0].length }); });
+    const like = []; d.pages.forEach((p, n) => { for (const h of seek(p.fs, re)) (h.like ? like : d.hits).push({ n, ...h }); }); d.hits.push(...like); // what is only similar comes last
   }
   async function search(force) {
     const q = box.value.trim().normalize("NFC"); if (force !== true && q === query) return;
-    query = q; const me = ++seq; re = pattern(q, whole.checked); limit = 60; clearTimeout(auto); unview(); let t = performance.now();
+    query = q; const me = ++seq; re = wantedIn(q, whole.checked); limit = 60; clearTimeout(auto); unview(); let t = performance.now();
     for (const d of docs) { d.hits = []; d.shown = 3; }
     let drawn = false; const wipe = () => { if (!drawn) { drawn = true; list.replaceChildren(); for (const d of docs) d.node = null; } };
     for (const d of [...docs]) {
@@ -264,15 +313,12 @@ const mount = (root) => {
     if (total() && document.activeElement === box) { const a = list.getBoundingClientRect().top, b = box.getBoundingClientRect().top; if (a > b - 120 || a < 0) results.scrollIntoView({ block: "start", behavior: still.matches ? "auto" : "smooth" }); }
   }
   /** On a wide screen the first match opens by itself beside the list. */
-  const preview = () => { clearTimeout(auto); if (wide.matches && !cur) auto = setTimeout(() => { const d = docs.find((x) => x.hits.length); if (d && !cur && wide.matches) view(d, 0); }, 450); };
+  const preview = () => { clearTimeout(auto); if (wide.matches && !cur) auto = setTimeout(() => { const d = docs.find((x) => x.hits.length && !x.hits[0].like) || docs.find((x) => x.hits.length); if (d && !cur && wide.matches) view(d, 0); }, 450); };
 
   /* ---------- 2. Matches ---------- */
   const results = el("h2", { tabindex: "-1" }, "2. Matches"), sum = el("p.sm-sum"), why = el("summary"), gapIn = el("div"), gaps = el("details.sm-gaps", { open: true }, why, gapIn), hint = el("p.small.sm-hint"), list = el("div.sm-list"), more = button("Show more files", () => { const from = limit; limit += 60; const ds = docs.filter((d) => d.hits.length); ds.slice(from, limit).forEach(place); look(); ds[from]?.node?.querySelector("button")?.focus(); });
-  let last = {};
-  /** Where a match is in the page's own text. */
-  function range(p, h) { if (last.p !== p) last = { p, k: searchable(p.s, true) }; return [last.k.from[h.a], last.k.to[h.b - 1]]; }
   function snippet(p, h) {
-    const [a, b] = range(p, h), S = p.s;
+    const k = mapOf(h.f), S = h.f.own, [a, b] = syllables(S, k.from[h.a], k.to[h.b - 1]);
     let i = Math.max(0, a - 44), j = Math.min(S.length, b + 110);
     if (i > 0) { const c = S.slice(i, a).search(/\s/); if (c >= 0) i += c + 1; } if (j < S.length) { const c = S.slice(b, j).search(/\s\S*$/); if (c > 0) j = b + c; }
     const say = (x) => x.replace(/[\u0000-\u0008]/g, "").replace(/ *\t\s*/g, "\u2003").replace(/[ \n]+/g, " ");
@@ -282,18 +328,18 @@ const mount = (root) => {
     const ds = docs.filter((x) => x.hits.length), rank = ds.indexOf(d); if (d.gone || rank < 0 || rank >= limit) { if (rank < 0) { d.node?.remove(); d.node = null; } return; }
     const had = d.node?.contains(document.activeElement) ? [...d.node.querySelectorAll("button")].indexOf(document.activeElement) : -1;
     if (!d.node) { d.node = el("section.sm-file", { "aria-label": d.name }); const nx = ds.slice(rank + 1).find((x) => x.node?.isConnected); list.insertBefore(d.node, nx?.node || null); }
-    const on = new Set(d.hits.map((h) => h.n)).size, left = d.hits.length - d.shown, next = Math.min(left, 50);
-    d.node.replaceChildren(el("h3", { dir: "auto" }, d.name), el("p.small", {}, `${d.path ? d.path + " · " : ""}${matches(d.hits.length)} on ${plural(on, "page")}`),
-      el("ol", {}, d.hits.slice(0, d.shown).map((h, i) => el("li", {}, el("button.sm-row", { type: "button", "aria-current": cur?.d === d && cur.i === i ? "true" : "false", onclick: () => view(d, i, true) }, el("b", {}, `Page ${h.n + 1}`, d.pages[h.n].its && el("small", {}, "from a picture")), el("span", { dir: "auto" }, snippet(d.pages[h.n], h)))))),
+    const on = new Set(d.hits.map((h) => h.n)).size, like = alike(d), left = d.hits.length - d.shown, next = Math.min(left, 50);
+    d.node.replaceChildren(el("h3", { dir: "auto" }, d.name), el("p.small", {}, `${d.path ? d.path + " · " : ""}${counted(d.hits.length - like, like)}${like ? "," : ""} on ${plural(on, "page")}`),
+      el("ol", {}, d.hits.slice(0, d.shown).map((h, i) => el("li", {}, el("button.sm-row", { type: "button", "aria-current": cur?.d === d && cur.i === i ? "true" : "false", onclick: () => view(d, i, true) }, el("b", {}, `Page ${h.n + 1}`, d.pages[h.n].its && el("small", {}, "from a picture"), h.like && el("small", {}, "a little different")), el("span", { dir: "auto" }, snippet(d.pages[h.n], h)))))),
       left > 0 ? button(next < left ? `Show ${next} more of ${left.toLocaleString("en-IN")}` : `Show ${next} more`, () => { const from = d.shown; d.shown += next; place(d); d.node.querySelectorAll(".sm-row")[from]?.focus(); }, ".ghost.small") : "");
     if (had >= 0) d.node.querySelectorAll("button")[had]?.focus();
     if (running && !cur) preview();
   }
   const row = (d, i) => d.node?.querySelectorAll(".sm-row")[i];
   function headline() {
-    const done = docs.filter((d) => d.st === "done" && d.scans.length < d.pages.length).length, n = total(), inn = docs.filter((d) => d.hits.length).length;
+    const done = docs.filter((d) => d.st === "done" && d.scans.length < d.pages.length).length, n = total(), like = allAlike(), part = docs.some((d) => d.st === "done" && d.scans.length), inn = docs.filter((d) => d.hits.length).length;
     if (!re) return query ? "Type at least two letters or digits." : docs.length ? (running ? "You can start typing now. Matches show as files are read." : done ? `${plural(done, "file")} ready to search.` : "Nothing to search yet.") : "";
-    return n ? (running ? `${matches(n)} so far` : `${matches(n)} in ${inn} of ${plural(done, "file")}`) : running ? "No match so far" : done ? `No match in ${plural(done, "file")}` : "Nothing to search yet.";
+    return n ? (running ? `${counted(n - like, like)} so far` : `${counted(n - like, like)}${like ? "," : ""} in ${inn} of ${plural(done, "file")}`) : running ? "No match so far" : done ? `No match in ${part ? "the pages that can be read" : plural(done, "file")}` : "Nothing to search yet.";
   }
   /** Brings every label on the page up to date. */
   function look() {
@@ -305,19 +351,21 @@ const mount = (root) => {
     first.textContent = query ? "Add your PDFs first. Matches then show here." : "";
     // One line while there are matches to look at, all of it when there are none.
     const calm = !!re && total() > 0; if (calm !== look.calm) { look.calm = calm; gaps.open = !calm; }
-    hint.hidden = running || calm || !re || !/[\u0900-\u0DFF]/.test(query); hint.textContent = "Some PDFs store joined letters wrongly, so a word you can see may not be found. Try a shorter part of the word.";
+    const far = !calm && latin(query) ? docs.filter((d) => d.lang) : [], tongues = [...new Set(far.map((d) => d.lang))];
+    hint.hidden = running || calm || !re || !(far.length || /[\u0900-\u0DFF]/.test(query)); hint.textContent = far.length ? `${docs.length === 1 ? "This file is" : `${plural(far.length, "file")} ${isAre(far.length)}`} in ${tongues.join(" or ")}. Try the word in ${tongues.join(" or ")} letters.` : "Some PDFs store joined letters wrongly, so a word you can see may not be found. Try a shorter part of the word.";
     drawGaps(waiting);
   }
   /** What was not searched, and why. Nothing is left out silently. */
   let gapKey = "";
   function drawGaps(waiting) {
-    const lock = docs.filter((d) => d.st === "locked"), fail = docs.filter((d) => d.st === "failed"), pics = docs.filter((d) => d.scans.length), all = pics.filter((d) => d.scans.length === d.pages.length), part = pics.filter((d) => d.scans.length < d.pages.length), np = part.reduce((n, d) => n + d.scans.length, 0), read = docs.flatMap((d) => d.read), none = read.filter((x) => x.got !== "words").length, bad = docs.filter((d) => d.bad.length), ocr = docs.some((d) => d.todo.length);
-    const key = JSON.stringify([lock.map((d) => d.id), fail.map((d) => d.id), all.length, part.length, np, read.length, none, bad.map((d) => d.id), ocr, running ? 0 : waiting]); if (key === gapKey) return; gapKey = key;
+    const lock = docs.filter((d) => d.st === "locked"), fail = docs.filter((d) => d.st === "failed"), some = docs.filter((d) => d.scans.length), drawn = (d) => d.scans.length - d.odd.size, pics = some.filter(drawn), all = pics.filter((d) => drawn(d) === d.pages.length), part = pics.filter((d) => drawn(d) < d.pages.length), np = part.reduce((n, d) => n + drawn(d), 0), odd = some.filter((d) => d.odd.size), no = odd.reduce((n, d) => n + d.odd.size, 0), read = docs.flatMap((d) => d.read), none = read.filter((x) => x.got !== "words").length, bad = docs.filter((d) => d.bad.length), ocr = docs.some((d) => d.todo.length);
+    const key = JSON.stringify([lock.map((d) => d.id), fail.map((d) => d.id), all.length, part.length, np, no, odd.length, read.length, none, bad.map((d) => d.id), ocr, running ? 0 : waiting]); if (key === gapKey) return; gapKey = key;
     const k = [];
-    if (pics.length || read.length) {
-      const t = [all.length && `${plural(all.length, "file")} ${all.length === 1 ? "is a picture, so it was" : "are pictures, so they were"} not searched.`, np && `${plural(np, "page")} in ${plural(part.length, all.length ? "other file" : "file")} ${np === 1 ? "is a picture and was" : "are pictures and were"} not searched.`, read.length && `${plural(read.length, "picture page")} ${wasWere(read.length)} read with OCR, which makes mistakes, so check names and numbers.${none ? ` No words were found on ${none} of them.` : ""}`].filter(Boolean);
-      readB.textContent = pics.length ? (all.length + np === 1 ? "Read it" : "Read them") : read.length === 1 ? "Read it again" : "Read them again";
-      k.push(el("div", {}, el("p", {}, t.join(" ")), !ocr && el("div.sm-ocr", {}, lang, readB), !ocr && pics.length > 0 && el("p.small", {}, "This happens on your device and takes some seconds a page.")));
+    if (some.length || read.length) {
+      const t = [all.length && `${plural(all.length, "file")} ${all.length === 1 ? "is a picture, so it was" : "are pictures, so they were"} not searched.`, np && `${plural(np, "page")} in ${plural(part.length, all.length ? "other file" : "file")} ${np === 1 ? "is a picture and was" : "are pictures and were"} not searched.`, no && `${odd.length === 1 && no === odd[0].pages.length ? "The words in one file are" : `The words on ${plural(no, "page")} in ${plural(odd.length, "file")} are`} stored in a way that cannot be searched. They can be read from the picture of the page.`, read.length && `${plural(read.length, "picture page")} ${wasWere(read.length)} read with OCR, which makes mistakes, so check names and numbers.${none ? ` No words were found on ${none} of them.` : ""}`].filter(Boolean);
+      if (!lang.used && odd.some((d) => d.lang === "Hindi" || [...d.odd.values()].includes("old"))) { const o = [...lang.options].find((x) => /\bhin\b/.test(x.value)); if (o && !/\bhin\b/.test(lang.value)) lang.value = o.value; }
+      readB.textContent = some.length ? (all.length + np + no === 1 ? "Read it" : "Read them") : read.length === 1 ? "Read it again" : "Read them again";
+      k.push(el("div", {}, el("p", {}, t.join(" ")), !ocr && el("div.sm-ocr", {}, lang, readB), !ocr && some.length > 0 && el("p.small", {}, "This happens on your device and takes some seconds a page.")));
     }
     const rows = (ds, max, fn) => { const u = el("ul", {}, ds.map(fn)); return ds.length > max ? el("details", {}, el("summary", {}, "Show them"), u) : u; };
     if (lock.length) k.push(el("div", {}, el("p", {}, `${plural(lock.length, "file")} ${isAre(lock.length)} locked and ${wasWere(lock.length)} not searched.`), rows(lock, 2, (d) => el("li", {}, el("span", { dir: "auto" }, d.name), passButton(d)))));
@@ -325,7 +373,7 @@ const mount = (root) => {
     if (bad.length) k.push(el("div", {}, el("p", {}, `Some pages could not be read: ${bad.map((d) => `page ${d.bad.map((x) => x + 1).join(", ")} of “${d.name}”`).join("; ")}.`)));
     if (!running && waiting) k.push(el("div", {}, el("p", {}, `You stopped the reading. ${plural(waiting, "file")} ${wasWere(waiting)} not searched yet.`)));
     gapIn.replaceChildren(...k); gaps.hidden = !k.length;
-    const n = new Set([...lock, ...fail, ...pics, ...bad, ...(running ? [] : docs.filter((d) => d.st === "wait"))]).size; why.textContent = n ? `${n} of ${plural(docs.length, "file")} ${wasWere(n)} not fully searched` : "Picture pages were read with OCR";
+    const n = new Set([...lock, ...fail, ...some, ...bad, ...(running ? [] : docs.filter((d) => d.st === "wait"))]).size; why.textContent = n ? `${n} of ${plural(docs.length, "file")} ${wasWere(n)} not fully searched` : "Picture pages were read with OCR";
   }
 
   /* ---------- The page with its match ---------- */
@@ -350,7 +398,7 @@ const mount = (root) => {
     list.querySelectorAll("[aria-current=true]").forEach((x) => x.setAttribute("aria-current", "false")); const r = row(d, i); r?.setAttribute("aria-current", "true");
     if (asked && wide.matches && r && r !== document.activeElement) r.scrollIntoView({ block: "nearest" });
     const ds = docs.filter((x) => x.hits.length), before = ds.slice(0, ds.indexOf(d)).reduce((n, x) => n + x.hits.length, 0) + i;
-    vname.textContent = d.name; vpos.textContent = `Page ${h.n + 1} of ${d.pages.length}. Match ${(before + 1).toLocaleString("en-IN")} of ${total().toLocaleString("en-IN")}`; prev.disabled = !before; nextB.disabled = before + 1 >= total();
+    vname.textContent = d.name; vpos.textContent = `Page ${h.n + 1} of ${d.pages.length}. Match ${(before + 1).toLocaleString("en-IN")} of ${total().toLocaleString("en-IN")}${h.like ? ". Written a little differently" : ""}`; prev.disabled = !before; nextB.disabled = before + 1 >= total();
     pane.hidden = false; if (!wide.matches && !full.open) { full.append(pane); full.showModal(); vscr.focus(); }
     less.disabled = zoom <= 1; plus.disabled = zoom >= 4;
     try {
@@ -372,7 +420,7 @@ const mount = (root) => {
     // Pieces that touch on one line get one outline.
     const paint = (r, cur) => { const k = on.k, n = el("i" + (cur ? ".now" : ""), { style: { width: r.w * k + "px", height: r.size * 1.2 * k + "px", transform: `translate(${r.x * k}px,${r.y * k}px) rotate(${r.ang}deg) translate(0,${-r.size * 0.93 * k}px)` } }); l.push(n); if (cur) now ||= n; };
     d.hits.forEach((h, x) => {
-      if (h.n !== n) return; for (const r of spots(on.its, on.at, ...range(d.pages[n], h))) paint(r, x === i);
+      if (h.n !== n) return; for (const [a, b] of parts(h)) for (const r of spots(on.its, on.at, ...syllables(d.pages[n].s, a, b))) paint(r, x === i);
     });
     on.hl.replaceChildren(...l); if (!now) return;
     const a = now.getBoundingClientRect(), b = vscr.getBoundingClientRect(); vscr.scrollTop += a.top - b.top - b.height / 3; if (a.left < b.left + 10 || a.right > b.right - 10) vscr.scrollLeft += a.left - b.left - b.width / 4;

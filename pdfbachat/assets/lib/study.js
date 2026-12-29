@@ -3,6 +3,8 @@ import { langSelect, glue, el, $, $$, out, download, openJs, render, items, read
 import { fields, toast } from "./ui.js";
 import { shell, button, readDoc, plainText, sentences, job, meter, WORD, isStop, viewRect, reader, ocrOpts, ocrNote, keepLang } from "./kit.js";
 import { reading } from "./reflow.js";
+import { join, forms, wantedIn, seek, parts, meet, counted } from "./find.js";
+import { share, hidden, whole, lettersOf, latin } from "./indic.js";
 
 /* ---------- Read aloud ---------- */
 const mem = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
@@ -141,7 +143,7 @@ const view = { mount(root) {
   const ab = button("Add up numbers", () => sum(!adding), ".ghost.small.aubtn", { "aria-pressed": "false" });
   const bar = el("div.tools", {}, thumbs, ib("‹", "Previous page", () => goto(cur - 1)), num, of, ib("›", "Next page", () => goto(cur + 1)), el("span.sep"), ib("−", "Zoom out", () => zoom(1 / 1.2)), pct, ib("+", "Zoom in", () => zoom(1.2)), button("Fit width", () => { fit = "width"; layout(); }), button("Fit page", () => { fit = "page"; layout(); }), ib("↻", "Turn pages", () => { rot = (rot + 90) % 360; layout(); if (!side.hidden) drawSide(true); }), el("span.sep"), ab, nb, fs, button("Print", print));
   const bar2 = el("div.tools.vwfind", {}, find, button("Find", () => search()), ib("↑", "Previous match", () => step(-1)), ib("↓", "Next match", () => step(1)), fnote);
-  const lg = langSelect({ "aria-label": "Language of the scan", onchange: () => keepLang(lg.value) }), ocrBox = el("div.tools.vwfind", { hidden: true }, el("span.small", {}, "Some pages are scans."), lg, button("Read them with OCR and search", () => { scans = true; texts = []; ocrBox.hidden = true; gen2++; search(); }));
+  const lg = langSelect({ "aria-label": "Language of the scan", style: { minHeight: "44px" }, onchange: () => { lg.used = true; keepLang(lg.value); } }), ocrSay = el("span.small"), ocrBox = el("div.tools.vwfind", { hidden: true }, ocrSay, lg, button("Read them with OCR and search", () => { scans = true; texts = []; ocrBox.hidden = true; gen2++; search(); }));
   const box = el("div.vw", { hidden: true }, bar, bar2, ocrBox, el("div.vwbody", {}, side, scr)), m = meter();
   sh.plate.append(m.box, box);
   const rf = reading({ box, langs: lg, night: () => nb.click(), start: () => (adding ? "no" : easy() ? "easy" : ""), at: () => { const p = pgs[cur - 1]; return [cur, Math.max(0, (scr.scrollTop - p.el.offsetTop) / (p.el.offsetHeight || 1))]; }, go: (n, y) => { layout(); goto(n); scr.scrollTop += y * pgs[cur - 1].el.offsetHeight; } });
@@ -162,7 +164,7 @@ const view = { mount(root) {
   async function open(x) {
     const g = ++gen; m.set(0.2, "Opening…"); const old = d;
     try { const nd = await openJs(x.bytes); if (g !== gen) return; f = x; d = nd; old?.loadingTask.destroy(); } catch (e) { return m.fail(e); }
-    add?.reset(); pgs = []; texts = []; scans = false; ocrBox.hidden = true; hits = []; hit = -1; rot = 0; cur = 1; fit = "width"; fnote.textContent = ""; find.value = ""; scr.replaceChildren(); side.replaceChildren(); seen.disconnect(); seenT.disconnect();
+    add?.reset(); pgs = []; texts = []; scans = false; odd.clear(); ocrBox.hidden = true; hits = []; hit = -1; rot = 0; cur = 1; fit = "width"; fnote.textContent = ""; find.value = ""; scr.replaceChildren(); side.replaceChildren(); seen.disconnect(); seenT.disconnect();
     const one = await d.getPage(1); of.textContent = `of ${d.numPages}`; num.max = String(d.numPages);
     const base = one.view, vis = one.rotate % 180;
     for (let i = 0; i < d.numPages; i++) { const n = el("div.vwpg", { "aria-label": `Page ${i + 1}` }); n.i = i; pgs.push({ i, el: n, w: vis ? base[3] - base[1] : base[2] - base[0], h: vis ? base[2] - base[0] : base[3] - base[1], r: 0 }); scr.append(n); }
@@ -181,7 +183,7 @@ const view = { mount(root) {
     for (const p of pgs) { if (p.near) paint(p); }
     add?.draw();
   }
-  let gen2 = 0, wait, scans = false;
+  let gen2 = 0, wait, scans = false; const odd = new Map(); // pages whose letters are not what they look like
   const zoom = (x) => { fit = null; k = Math.min(6, Math.max(0.15, k * x)); layout(); };
   function drop(p) { p.g = -1; fill(p); p.tl = null; }
   async function paint(p) {
@@ -210,36 +212,62 @@ const view = { mount(root) {
   const FF = { sans: "Arial, sans-serif", serif: "'Times New Roman', serif", mono: "'Courier New', monospace" }, ruler = document.createElement("canvas").getContext("2d"), wide = (s, fam) => { ruler.font = `100px ${FF[fam] || FF.sans}`; return ruler.measureText(s).width / 100; };
   function textOf(i) {
     return (texts[i] ||= (async () => {
-      const r = scans ? await readPage(await d.getPage(i + 1), { ocr: "auto", langs: lg.value, onProgress: (x) => (fnote.textContent = `Reading page ${i + 1} with OCR, ${Math.round(x * 100)}%`) }) : await d.getPage(i + 1).then(async (pg) => ({ ...(await items(pg)), page: pg }));
+      const r = scans ? await readPage(await d.getPage(i + 1), { ocr: odd.has(i) ? "always" : "auto", langs: lg.value, onProgress: (x) => (fnote.textContent = `Reading page ${i + 1} with OCR, ${Math.round(x * 100)}%`) }) : await d.getPage(i + 1).then(async (pg) => ({ ...(await items(pg)), page: pg }));
       let s = ""; const at = []; r.items.forEach((x, k) => { at.push(s.length); s += x.s + (x.eol || r.scanned ? glue(x.s, r.items[k + 1]?.s || "") : ""); });
-      return { its: r.items, s: s.toLowerCase(), at, vp: r.page.getViewport({ scale: 1 }), scanned: r.scanned };
+      const j = join(r.items, r.scanned); return { its: r.items, s: s.toLowerCase(), at, j, fs: forms(j.s, r.items, j.at), vp: r.page.getViewport({ scale: 1 }), scanned: r.scanned, page: r.page };
     })());
   }
   /** Where a piece of text sits in the current view, which may be zoomed or turned. */
   function spot(t, x, vp) { const p = vp.convertToViewportPoint(...t.vp.convertToPdfPoint(x.x, x.y)); return { x: p[0], y: p[1], a: x.ang + vp.rotation - t.vp.rotation, size: x.size * vp.scale, w: x.w * vp.scale }; }
+  /** [1, 3, 4, 5] -> "Pages 1 and 3 to 5" */
+  function named(l) {
+    const r = []; for (let i = 0, j; i < l.length; i = j + 1) { j = i; while (l[j + 1] === l[j] + 1) j++; r.push(j > i + 1 ? `${l[i]} to ${l[j]}` : l.slice(i, j + 1).join(" and ")); }
+    return (l.length === 1 ? "Page " : "Pages ") + (r.length > 6 ? r.slice(0, 5).join(", ") + ` and ${r.length - 5} more groups` : r.length > 1 ? r.slice(0, -1).join(", ") + (/and/.test(r.at(-1)) ? ", " : " and ") + r.at(-1) : r[0]);
+  }
   async function search() {
-    const q = find.value.trim().toLowerCase(), g = gen; find.last = find.value.trim(); hits = []; hit = -1;
+    const q = find.value.trim().toLowerCase(), g = gen; find.last = find.value.trim(); hits = []; hit = -1; ocrBox.hidden = true;
     if (!q || !d) { fnote.textContent = ""; return pgs.forEach(mark); }
-    const re = new RegExp(q.split(/\s+/).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s+"), "g"), sc = scans; let any = 0, blank = 0;
-    for (let i = 0; i < pgs.length; i++) { const t = await textOf(i); if (g !== gen || find.last.toLowerCase() !== q || sc !== scans) return; any += t.s.trim().length; if (!t.s.trim()) blank++; for (const x of t.s.matchAll(re)) hits.push({ i, a: x.index, b: x.index + x[0].length }); if (i % 20 === 19) fnote.textContent = `Searching page ${i + 1}…`; }
-    pgs.forEach(mark);
-    ocrBox.hidden = !(blank && !scans);
-    if (!hits.length) return void (fnote.textContent = any ? "No match" : scans ? "OCR found no text either." : "This file has no text to search. It may be a scan.");
-    hit = Math.max(0, hits.findIndex((h) => h.i >= cur - 1)); show();
+    // The letters just as they were typed, and then every form that find.js knows. Where only the first finds something it counts as well.
+    const re = new RegExp(q.split(/\s+/).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s+"), "g"), want = wantedIn(find.last), sc = scans, like = [], shut = []; let any = 0, blank = 0, some = "", late = performance.now();
+    for (let i = 0; i < pgs.length; i++) {
+      const t = await textOf(i); if (g !== gen || find.last.toLowerCase() !== q || sc !== scans) return;
+      if (t.odd == null) { t.odd = t.scanned ? "" : await hidden(t.page, t.its).catch(() => ""); if (g !== gen || find.last.toLowerCase() !== q || sc !== scans) return; if (t.odd) odd.set(i, t.odd); }
+      any += t.s.trim().length; if (!t.s.trim()) blank++; if (!t.s.trim() || t.odd) shut.push(i + 1); if (some.length < 20000) some += t.j.s + "\n";
+      const got = want ? seek(t.fs, want) : [], plain = [...t.s.matchAll(re)], sure = got.filter((h) => !h.like).length;
+      const old = plain.map((x) => { const to = (p, end) => { let k = 0; while (k + 1 < t.at.length && t.at[k + 1] < p + (end ? 0 : 1)) k++; return t.j.at[k] + Math.min(p - t.at[k], t.its[k].s.length); }, a = to(x.index), b = to(x.index + x[0].length, true); return { p: [[a, Math.max(b, a + 1)]] }; }).filter((h) => !got.some((x) => !x.like && meet(x, h)));
+      const here = !old.length ? got : got.filter((x) => !x.like || !old.some((h) => meet(x, h))).concat(old).sort((x, y) => parts(x)[0][0] - parts(y)[0][0]);
+      for (const h of here) (h.like ? like : hits).push({ i, h, like: h.like });
+      if (i % 20 === 19) fnote.textContent = `Searching page ${i + 1}…`; if (performance.now() - late > 40) { await new Promise((r) => setTimeout(r)); late = performance.now(); if (g !== gen || find.last.toLowerCase() !== q || sc !== scans) return; }
+    }
+    hits.like = like.length; hits.push(...like); pgs.forEach(mark);
+    if (!scans && shut.length) {
+      ocrSay.textContent = !odd.size ? "Some pages are scans." : `The words ${odd.size === pgs.length ? "in this file" : `on ${named([...odd.keys()].map((i) => i + 1)).replace("P", "p")}`} are stored in a way that cannot be searched.${blank ? " Some pages are scans." : ""} Read the pages from their picture?`;
+      if (!lg.used && ([...odd.values()].includes("old") || (odd.size && /[\u0900-\u097F]/.test(some))) && !/\bhin\b/.test(lg.value)) { const o = [...lg.options].find((x) => /\bhin\b/.test(x.value)); if (o) lg.value = o.value; }
+      ocrBox.hidden = false;
+    }
+    if (!hits.length) {
+      const far = latin(find.last) && lettersOf(some);
+      return void (fnote.textContent = !any ? (scans ? "OCR found no text either." : "This file has no text to search. It may be a scan.") : (shut.length === pgs.length ? "Nothing could be searched." : shut.length ? `No match in the pages that can be read. ${named(shut)} cannot be searched.` : "No match") + (far ? `${shut.length ? "" : "."} This file is in ${far}. Try the word in ${far} letters.` : ""));
+    }
+    hit = Math.max(0, hits.findIndex((h) => !h.like && h.i >= cur - 1)); show();
   }
   const step = (n) => { if (!hits.length) return search(); hit = (hit + n + hits.length) % hits.length; show(); };
   async function show() {
-    const h = hits[hit]; fnote.textContent = `${hit + 1} of ${plural(hits.length, "match").replace("matchs", "matches")}, page ${h.i + 1}`;
+    const h = hits[hit]; fnote.textContent = `${hit + 1} of ${hits.like ? hits.length : plural(hits.length, "match").replace("matchs", "matches")}, page ${h.i + 1}${h.like ? ", a little different" : ""}${hits.like ? `. ${counted(hits.length - hits.like, hits.like)}` : ""}`;
     const p = pgs[h.i]; if (!p.tl) goto(h.i + 1);
     for (let t = 0; t < 60 && !p.tl; t++) await new Promise((r) => setTimeout(r, 50));
-    await Promise.all(pgs.map(mark)); const b = p.el.querySelector(".vwhl .now"); if (b) scr.scrollTop += b.getBoundingClientRect().top - scr.getBoundingClientRect().top - scr.clientHeight / 3;
+    await Promise.all(pgs.map(mark)); const b = p.el.querySelector(".vwhl .now"); if (!b) return;
+    // On a phone the keyboard covers the lower half: the match goes into the upper third of what is left to see.
+    const v = window.visualViewport, low = v ? v.offsetTop + v.height : innerHeight, top = () => scr.getBoundingClientRect().top;
+    if (innerWidth <= 640 && !document.fullscreenElement && low - top() < (v?.height || innerHeight) * 0.45) scrollBy(0, bar2.getBoundingClientRect().top - (v?.offsetTop || 0) - 8);
+    const y = top(), end = innerWidth <= 640 ? low : Infinity; scr.scrollTop += b.getBoundingClientRect().top - y - Math.max(20, Math.min(scr.clientHeight, end - y) / 3);
   }
   async function mark(p) {
     const lay = p.el.querySelector(".vwhl"); if (!lay || !p.tl) return; const mine = hits.map((h, n) => [h, n]).filter(([h]) => h.i === p.i); if (!mine.length) return lay.replaceChildren();
     const t = await textOf(p.i), l = [];
-    for (const [h, n] of mine) for (let j = 0; j < t.at.length && t.at[j] < h.b; j++) {
-      const x = t.its[j], a = Math.max(0, h.a - t.at[j]), b = Math.min(h.b - t.at[j], x.s.length); if (b <= a) continue;
-      const q = spot(t, x, p.vp), all = wide(x.s, x.fam) || 1, x0 = (wide(x.s.slice(0, a), x.fam) / all) * q.w, x1 = (wide(x.s.slice(0, b), x.fam) / all) * q.w;
+    for (const [{ h }, n] of mine) for (const [from, to] of parts(h).map(([a, b]) => whole(t.j.s, a, b))) for (let j = 0; j < t.j.at.length && t.j.at[j] < to; j++) {
+      const x = t.its[j], a = Math.max(0, from - t.j.at[j]), b = Math.min(to - t.j.at[j], x.s.length); if (b <= a) continue;
+      const q = spot(t, x, p.vp), [x0, x1] = share(x.s, a, b, (s) => wide(s, x.fam)).map((v) => v * q.w);
       l.push(el("i" + (n === hit ? ".now" : ""), { style: { width: x1 - x0 + "px", height: q.size * 1.15 + "px", transform: `translate(${q.x}px,${q.y}px) rotate(${q.a}deg) translate(${x0}px,${-q.size * 0.9}px)` } }));
     }
     lay.replaceChildren(...l);

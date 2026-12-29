@@ -203,10 +203,10 @@ async function readList(raw, o = {}) {
   const idx = [...Array(N).keys()].filter((i) => (head && h[i]) || col(i, body).some(Boolean)), counted = (i) => { const v = col(i, body).filter(Boolean); return v.length > 1 && v.every((x, k) => +x.replace(/[^\d]/g, "") === k + 1 && /^[\d.)( ]+$/.test(x)); };
   const wordy = (i) => col(i, body).filter((x) => LET.test(bare(x)) && !CLASS.test(x) && !PRIZE.test(x)).length; let ni = head ? idx.find((i) => NAMED.test(h[i])) : undefined, li; if (ni == null && head) { ni = idx.find((i) => FIRST.test(h[i])); if (ni != null) li = idx.find((i) => LAST.test(h[i])); }
   if (ni == null) ni = idx.find((i) => wordy(i) * 2 > body.length) ?? idx.find((i) => wordy(i)) ?? idx[0]; if (o.name != null && idx.includes(o.name)) { ni = o.name; li = undefined; }
-  const used = new Set(["name"]), cols = []; for (const i of idx) { const v = col(i, body).filter(Boolean); if (i === ni || i === li || (head && SNO.test(h[i])) || !v.length || (!(head && h[i]) && i < ni && counted(i))) continue; let n = (head && h[i].replace(/[[\]]/g, "")) || (v.filter((x) => CLASS.test(x)).length * 2 > v.length ? "Class" : v.filter((x) => PRIZE.test(x)).length * 2 > v.length ? "Prize" : "Column " + (i + 1)); while (used.has(n.toLowerCase())) n += " 2"; used.add(n.toLowerCase()); cols.push({ i, n }); }
+  const used = new Set(["name"]), cols = []; for (const i of idx) { const v = col(i, body).filter(Boolean); if (i === ni || i === li || (head && SNO.test(h[i])) || !v.length || (!(head && h[i]) && i < ni && counted(i))) continue; let n = (head && h[i]?.replace(/[[\]]/g, "")) || (v.filter((x) => CLASS.test(x)).length * 2 > v.length ? "Class" : v.filter((x) => PRIZE.test(x)).length * 2 > v.length ? "Prize" : "Column " + (i + 1)); while (used.has(n.toLowerCase())) n += " 2"; used.add(n.toLowerCase()); cols.push({ i, n }); }
   const people = [], none = []; for (const r of body) { const name = clean([bare(r.c[ni] || ""), li != null && r.c[li]].filter(Boolean).join(" ")); if (!LET.test(name)) { none.push(r.row); continue; } people.push({ name, row: r.row, v: Object.fromEntries(cols.map((c) => [c.n.toLowerCase(), r.c[c.i] || ""])) }); }
   if (none.length) notes.push(`${none.length === 1 ? "Line " + none[0] + " has" : "Lines " + (none.length > 5 ? none.slice(0, 5).join(", ") + " and more" : none.slice(0, -1).join(", ") + " and " + none.at(-1)) + " have"} no name, so ${none.length === 1 ? "it was" : "they were"} left out.`);
-  return { people, cols, notes, head, ni, multi: N > 1, all: idx.map((i) => [i, (head && h[i]) || `Column ${i + 1}: ${(col(i, body).find(Boolean) || "").slice(0, 24)}`]) };
+  return { people, cols, notes, head, ni, sep: split, multi: N > 1, all: idx.map((i) => [i, (head && h[i]) || `Column ${i + 1}: ${(col(i, body).find(Boolean) || "").slice(0, 24)}`]) };
 }
 /** Same name twice. Only rows that are the same in every column can be taken out by the button. */
 function repeats(people) {
@@ -303,10 +303,10 @@ async function makePdf(d, pl, people, shared, progress) {
   }
   const sheet = { Font: {}, XObject: {} }, base = await stream("0 J 1 j\n" + (await write(fixed, sheet)), { Type: "XObject", Subtype: "Form", BBox: [0, 0, W, H].map(n2), Resources: sheet }, true); let t = Date.now();
   for (const [i, p] of people.entries()) { const res = { Font: {}, XObject: { Base: base } }, s = `q 1 0 0 -1 0 ${n2(H)} cm\n/Base Do\n${await write(each(p), res)}\nQ`, page = doc.addPage([W, H].map(n2)); page.node.set(N("Contents"), await stream(s, {})); page.node.set(N("Resources"), x.obj(res)); if (progress && Date.now() - t > 60) { progress(i + 1); await tick(); t = Date.now(); } }
-  doc.setTitle(people.length === 1 ? "Certificate - " + people[0].name : "Certificates"); doc.setCreator("PDFBachat"); return savePdf(doc);
+  doc.setTitle(pl.title || (people.length === 1 ? "Certificate - " + people[0].name : "Certificates")); doc.setCreator("PDFBachat"); return savePdf(doc);
 }
 /** A file name every system can keep. */
-const safe = (s) => { s = clean(s).replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").replace(/^[. ]+/, ""); s = cut(s).slice(0, 60).join("").replace(/[. ]+$/, ""); return !s || /^(con|prn|aux|nul|com\d|lpt\d)$/i.test(s) ? "certificate " + s : s; };
+const safe = (s, what = "certificate") => { s = clean(s).replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").replace(/^[. ]+/, ""); s = cut(s).slice(0, 60).join("").replace(/[. ]+$/, ""); return !s || /^(con|prn|aux|nul|com\d|lpt\d)$/i.test(s) ? what + " " + s : s; };
 
 /* ---------- Pictures ---------- */
 const shot = (im, most) => { const w = im.naturalWidth || im.width || 600, h = im.naturalHeight || im.height || 600, k = min(1, most / max(w, h)), c = el("canvas", { width: max(1, round(w * k)), height: max(1, round(h * k)) }), g = c.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, c.width, c.height); return c; };
@@ -484,4 +484,6 @@ function mount(root) {
 }
 /** Rows of a sheet as plain words, read from the table our Excel reader makes. */
 function gridOf(s) { if (s.grid) return s.grid; const t = new DOMParser().parseFromString(s.html({})[0].html, "text/html"); return (s.grid = [...t.querySelectorAll("tr")].map((r) => [...r.cells].flatMap((c) => [c.textContent, ...Array(c.colSpan - 1).fill("")]))); }
+/** Shared with letters.js: reading a list, the letters and pictures, and drawing on screen and in the PDF. */
+export { A4, FONT, TALL, RTL, HINDI, NAMED, FIRST, clean, cut, bare, start, needHindi, plain, wide, lacks, readList, repeats, gridOf, picOf, shot, lift, paint, makePdf, safe };
 export default { certificates: { mount } };

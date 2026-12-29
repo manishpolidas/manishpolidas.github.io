@@ -119,8 +119,8 @@ let busy = 0;
  *  {done, added, left: [{id, name, why}], notes: [{id, name, note}], saved: bytes less, stopped, rest: ids not reached}. anyway: also change files with a certificate signature.
  *  progress(0..1, name, "Shrinking 3 of 6") */
 export async function runMany(work, a, ids, { opts = {}, progress, signal, anyway = false } = {}) {
-  const T = { ...A[a.id]?.[5], ...a }, n = ids.length, F = (id) => work.items.find((x) => x.id === id), res = { done: [], added: [], left: [], notes: [], saved: 0, stopped: false, rest: [] }, put = [], taken = new Set(), out = (id, why) => res.left.push({ id, name: F(id)?.name || "", why });
   if (!A[a.id]) throw new Error("not an action: " + a.id);
+  const T = { ...act(a.id), ...a }, n = ids.length, F = (id) => work.items.find((x) => x.id === id), res = { done: [], added: [], left: [], notes: [], saved: 0, stopped: false, rest: [] }, put = [], taken = new Set(), out = (id, why) => res.left.push({ id, name: F(id)?.name || "", why });
   if (a.id === "lock") { if (!opts.pw) throw new UserError("Type a password first."); if (opts.pw !== opts.pw2) throw new UserError("The two passwords are not the same."); }
   if (a.id === "stamp" && opts.text !== undefined && !String(opts.text).trim()) throw new UserError("Type what the stamp should say.");
   // The same stop as on the tool pages: whatever is being read or drawn ends at once.
@@ -138,7 +138,7 @@ export async function runMany(work, a, ids, { opts = {}, progress, signal, anywa
     let r;
     if (a.id === "topdf") r = await toPdf(k, x, tell);
     else if (a.id === "turnpic") r = await turnPic(x, opts.deg || 90);
-    else { const def = await load(a.id === "small" && k === "pic" ? "compress-image" : a.tool); r = await def.run({ files: [x], file: x, of: n, opts: { ...normal(def.opts), ...opts }, progress: tell }); }
+    else { const def = await load(a.id === "small" ? (k === "pic" ? "compress-image" : "compress-pdf") : T.tool); r = await def.run({ files: [x], file: x, of: n, opts: { ...normal(def.opts), ...opts }, progress: tell }); }
     live(); const o = (r.outs || r)[0]; if (!o) return out(id, "Nothing came out of it.");
     if (a.id === "small") { if (o.blob.size >= file.size) return out(id, "It is already as small as this can make it."); res.saved += file.size - o.blob.size; }
     const end = extOf(o.name), name = same(extOf(f.name), end) ? f.name : free(work, f.folder, `${stem(f.name)}.${end}`, id, taken); if (r.note && a.id !== "small" && a.id !== "lock") res.notes.push({ id, name: f.name, note: r.note });

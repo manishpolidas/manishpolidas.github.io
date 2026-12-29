@@ -7,6 +7,7 @@ import { join, plain, searchable, textOf, isPicture, spots } from "./find.js";
 import { ring } from "./doubt.js";
 import { unseen } from "./privacy.js";
 import { see } from "./look.js";
+import { look as letters, toCheck, drop } from "./copyable.js";
 
 const CUT = "\u0001", num = (n) => n.toLocaleString(), many = (n, w) => `${num(n)} ${w}${n === 1 ? "" : "s"}`;
 
@@ -87,7 +88,7 @@ function names(P, q, list, res) {
     const left = want.filter((_, k) => !used.has(k)); if (left.length) { if (!left.every((x) => SMALL.has(x.f)) || got.length < 2) continue; bad += 2; why ||= "part"; }
     if (extra) { bad += 2; why ||= "apart"; }
     if (!extra) for (let g = 1; g < got.length; g++) if (between(P, got[g - 1].w, got[g].w, got[g].k < got[g - 1].k)) { bad += 2; why ||= "two"; break; }
-    if (bad <= 2) res.push({ a: got[0].w.a, b: got.at(-1).w.b, bad, why, odd });
+    if (bad <= 2) res.push({ a: got[0].w.a, b: got.at(-1).w.b, bad, why, odd, ws: got.map((g) => g.w) });
   }
 }
 /** Chinese, Japanese, Korean, Thai: letter after letter, spaces and line ends do not count. */
@@ -109,7 +110,12 @@ function codes(P, q, G, res) {
     let cat = "", space = false;
     for (let j = i; j < G.length; j++) {
       if (j > i) { const s = on(j - 1); if (s == null) break; space ||= /\s/.test(s); } cat += G[j].f; if (cat.length > n + 14) break; if (cat.length < n - 4) continue;
-      const L = on(i - 1), R = on(j), cents = R != null && /^[.,]$/.test(R) && /^0{1,2}$/.test(G[j + 1].f), whole = !tight(L) && (!tight(R) || cents), put = (bad, why, x = i, y = j, o = {}) => res.push({ a: G[x].a, b: G[y].b, bad, why, odd: [{ s: q.text }, null], ...o });
+      const L = on(i - 1), R = on(j), cents = R != null && /^[.,]$/.test(R) && G[j + 1].f.length < 3 && !tight(on(j + 1)), whole = !tight(L) && (!tight(R) || cents), put = (bad, why, x = i, y = j, o = {}) => res.push({ a: G[x].a, b: G[y].b, bad, why, odd: [{ s: q.text }, null], ...o });
+      if (cat === q.f && whole) {
+        // 12345.00, $12345 and 123.45 are amounts, not the number of a person. Typed with its own dot or sign it was meant so.
+        const last = j > i && on(j - 1), sum = cents || (/^\p{Nd}+$/u.test(q.text) && last && /^[.,]$/.test(last) && G[j].f.length === 2 && (j - i < 2 || on(j - 2) !== last)), b = G[cents ? j + 1 : j].b, pre = /\p{Sc} ?$/u.exec(t.slice(0, G[i].a)), post = /^ ?\p{Sc}/u.exec(t.slice(b));
+        if (sum || ((pre || post) && !/\p{Sc}/u.test(q.text))) { res.push({ a: G[i].a - (pre?.[0].length || 0), b: b + (post?.[0].length || 0), bad: 1, why: "sum", odd: [{ s: q.text }, null] }); continue; }
+      }
       if (cat === q.f) { const long = oneOf(i, j); if (whole && !long) put(0, ""); else { let [a, b] = long || [i, j]; while (tight(on(a - 1))) a--; while (tight(on(b))) b++; put(1, "long", a, b); } continue; }
       if (!whole || (space && oneOf(i, j))) continue; if (n >= 6 && near(cat, q.f)) { put(1, "digit"); continue; }
       if (q.code || !/^\d+$/.test(cat)) continue; let e = 0; while (e < Math.min(n, cat.length) && cat[cat.length - 1 - e] === q.f[n - 1 - e]) e++;
@@ -135,9 +141,14 @@ export function look(P, q) {
     if (out.some((o) => h.a < o.kb && h.b > o.ka)) continue; let [a, b] = orig(h); if (q.kind === "number" && a > 0 && /[(+]/.test(s[a - 1])) a--; const key = a + "-" + b; if (seen.has(key)) continue; seen.add(key);
     // A number with letters around it, such as AB12345, is shown with them.
     let x = a, y = b; if (q.kind === "number" && !q.code) { while (x > 0 && /[\p{L}\p{M}]/u.test(s[x - 1])) x--; while (y < s.length && /[\p{L}\p{M}]/u.test(s[y])) y++; }
-    out.push({ a, b, ka: h.a, kb: h.b, says: clean(s.slice(x, y)), bad: h.bad, why: h.why, e: h.e, solid: h.solid, odd: h.odd && [h.odd[0].s, h.odd[1] ? clean(s.slice(...orig(h.odd[1]))) : null] });
+    out.push({ a, b, ka: h.a, kb: h.b, says: clean(s.slice(x, y)), rows: h.why === "two" && s.slice(a, b).includes("\n") && rows(s, h.ws.map(orig)), bad: h.bad, why: h.why, e: h.e, solid: h.solid, odd: h.odd && [h.odd[0].s, h.odd[1] ? clean(s.slice(...orig(h.odd[1]))) : null] });
   }
   return out.sort((x, y) => x.a - y.a);
+}
+/** The lines on which the words ws stand, with the words marked: [[text, <b>, text], ...] */
+function rows(s, ws) {
+  const by = new Map(); for (const w of ws.sort((x, y) => x[0] - y[0])) { const a = s.lastIndexOf("\n", w[0] - 1) + 1; (by.get(a) || by.set(a, []).get(a)).push(w); }
+  const flat = (x) => x.replace(/\s+/g, " "); return [...by].map(([a, l]) => { const e = s.indexOf("\n", l.at(-1)[1]), r = []; let i = Math.max(a, l[0][0] - 40); if (i > a) r.push("…"); for (const [x, y] of l) { r.push(flat(s.slice(i, x)), ["b", s.slice(x, y)]); i = y; } const z = Math.min(e < 0 ? s.length : e, i + 40); r.push(flat(s.slice(i, z)), z < (e < 0 ? s.length : e) ? "…" : ""); return r.filter(Boolean); });
 }
 /** a and b with the letters that differ marked in each. */
 function differ(a, b) {
@@ -182,13 +193,13 @@ const mount = (root) => {
   async function pump() {
     if (running) return; running = true; draw(); let d;
     try {
-      while ((d = docs.find((x) => x.st === "wait" || x.todo?.length))) {
-        const at = docs.length > 1 ? `file ${num(docs.indexOf(d) + 1)} of ${num(docs.length)}` : "the file", ocr = d.st !== "wait"; m.set((docs.indexOf(d) + 0.02) / docs.length, `Reading ${at}`);
-        try { await (ocr ? readPictures(d) : read(d, at)); } catch (e) { if (m.stopping) throw e; if (d.gone) continue; d.todo = []; if (ocr) toast(`“${d.name}” could not be read again. ${errorText(e)}`); else { d.st = "failed"; d.say = errorText(e); } } list();
+      while ((d = docs.find((x) => x.st === "wait" || x.todo?.length || x.ask))) {
+        const at = docs.length > 1 ? `file ${num(docs.indexOf(d) + 1)} of ${num(docs.length)}` : "the file", ocr = !!d.todo?.length, ask = !ocr && d.ask; m.set((docs.indexOf(d) + 0.02) / docs.length, `${ask ? "Checking" : "Reading"} ${at}`);
+        try { await (ocr ? readPictures(d) : ask ? compared(d, at) : read(d, at)); } catch (e) { if (m.stopping) throw e; if (d.gone) continue; d.todo = []; if (ask) { console.warn(e); d.ask = false; d.sure = "no"; } else if (ocr) toast(`“${d.name}” could not be read again. ${errorText(e)}`); else { d.st = "failed"; d.say = errorText(e); } } list();
       }
       m.done();
-    } catch (e) { stopped = true; for (const x of docs) x.todo = []; m.fail(e, false, { say: "Stopped. What was not read is marked.", acts: docs.some((x) => x.st === "wait") ? [button("Read the rest", () => { stopped = false; pump(); })] : [] }); }
-    running = false; const shut = docs.filter((x) => x.st === "locked"); await change(); if (shut.length === 1 && !shut[0].asked) { shut[0].asked = true; unlock(shut[0]); }
+    } catch (e) { stopped = true; for (const x of docs) { x.todo = []; if (x.ask) { x.ask = false; x.sure = "no"; } } m.fail(e, false, { say: "Stopped. What was not read is marked.", acts: docs.some((x) => x.st === "wait") ? [button("Read the rest", () => { stopped = false; pump(); })] : [] }); }
+    running = false; drop(); const shut = docs.filter((x) => x.st === "locked"); await change(); if (shut.length === 1 && !shut[0].asked) { shut[0].asked = true; unlock(shut[0]); }
   }
   async function read(d, at) {
     let f; try { f = await intake(d.file); } catch (e) { if (e.kind !== "locked") throw e; d.st = "locked"; d.lock = e.locked; return; } if (d.gone) return;
@@ -202,6 +213,14 @@ const mount = (root) => {
     } finally { j.loadingTask.destroy(); }
     d.pages = pages; d.st = "done";
   }
+  /** Before a file is said not to have a name: are its letters the ones that are seen? Pages where they are not have to be read from their picture. Done once a file. */
+  async function compared(d, at) {
+    await using(d, async (j) => {
+      const r = await letters(j, (p, say) => { if (d.gone) throw new Error("gone"); m.set((docs.indexOf(d) + p) / docs.length, docs.length > 1 ? `Checking the letters of ${at}` : say); }); d.ask = false; d.sure = r.blind ? "no" : "yes"; let bad = false;
+      for (const p of r.pages) { const q = d.pages[p.i]; if (p.state === "bad" && !q.no && !q.pic && !q.ocr) { q.no = "odd"; bad = true; } }
+      if (bad) { const l = [...r.langs].filter((x) => x !== "eng"), o = [...langs.options].find((o) => { const v = o.value.split("+"); return l.length ? v.includes(l[0]) : o.value === "eng"; }); if (o) langs.value = o.value; }
+    });
+  }
   async function unlock(d) {
     for (let no = false; ; no = true) { const pw = await askPassword(d.name, no); if (pw == null || d.gone) return; try { if (await tryKey(d.lock, pw)) break; } catch (e) { d.st = "failed"; d.say = errorText(e); return change(); } }
     for (const x of docs) if (x.st === "locked") { x.st = "wait"; x.asked = false; } d.asked = true; pump(); // people often use one password for all
@@ -213,8 +232,8 @@ const mount = (root) => {
       for (const all = d.todo.length; d.todo.length; ) {
         const i = d.todo[0], n = all - d.todo.length, tell = (p) => { if (!m.stopping) m.set((n + (p || 0)) / all, `Reading page ${num(n + 1)} of ${num(all)} from its picture`); }; tell(0); if (d.gone) return;
         try {
-          const pg = await j.getPage(i + 1), r = await readPage(pg, { ocr: d.anew ? "always" : "auto", langs: langs.value, onProgress: tell }), p = d.pages[i];
-          if (r.scanned) { const its = r.items.map(({ s, x, y, w, size, ang, eol, fam }) => ({ s, x, y, w, size, ang, eol, fam })); const o = { s: join(its, true).s, its, turn: r.page.getViewport({ scale: 1 }).rotation, no: "", pic: true }; if (d.anew) p.ocr = o; else d.pages[i] = o; } else if (!d.anew) d.pages[i] = p.no === "odd" || !p.s.trim() ? { ...p, no: "none" } : { ...p, no: "", pic: true };
+          const pg = await j.getPage(i + 1), r = await readPage(pg, { ocr: d.anew || d.pages[i].no === "odd" ? "always" : "auto", langs: langs.value, onProgress: tell }), p = d.pages[i];
+          if (r.scanned) { const its = r.items.map(({ s, x, y, w, size, ang, eol, fam }) => ({ s, x, y, w, size, ang, eol, fam })); const o = { s: join(its, true).s, its, turn: r.page.getViewport({ scale: 1 }).rotation, no: "", pic: true }; if (d.anew || p.no === "odd") { p.ocr = o; p.no = ""; } else d.pages[i] = o; } else if (!d.anew) d.pages[i] = p.no === "odd" || !p.s.trim() ? { ...p, no: "none" } : { ...p, no: "", pic: true };
         } catch (e) { if (m.stopping || /text reader did not load/.test(e?.message)) throw e; console.warn(e); if (!d.anew) d.pages[i] = { ...d.pages[i], no: "none" }; }
         d.todo.shift();
       } d.read ||= d.anew;
@@ -229,7 +248,7 @@ const mount = (root) => {
 
   /* ---------- Looking ---------- */
   /** Takes the old answer away at once. Its place stays, so that nothing jumps. */
-  const dim = () => { two.classList.add("old"); now.replaceChildren("Looking…"); };
+  const dim = () => { two.classList.add("old"); aim(); now.replaceChildren("Looking…"); };
   /** The answers for what is typed now: d.res[i] = {hits, close, name, info}. */
   async function change() {
     clearTimeout(wait); const me = ++job; if (docs.length) dim(); qs = typed().map(wanted).filter(Boolean); qs = qs.filter((q, i) => qs.findIndex((x) => fold(x.text) === fold(q.text)) === i); for (const d of docs) d.res = null; shown = 24; if (running) return draw(); let t = performance.now();
@@ -239,8 +258,9 @@ const mount = (root) => {
         qs.forEach((q, i) => { let l = look(p.k, q); if (p.ocr && l.every((h) => h.bad)) { const o = look(p.ocr.k, q).map((h) => ({ ...h, from: p.ocr })); if (!l.length || o.some((h) => !h.bad)) l = o; } for (const h of l) res[i][h.bad ? "close" : "hits"].push({ n, ...h }); }); if (performance.now() - t > 24) { await tick(); if (me !== job) return; t = performance.now(); } }
       const fname = parse(d.name.replace(/\.pdf$/i, "").replace(/[_+]/g, " ")); qs.forEach((q, i) => { const r = res[i], ok = (P) => look(P, q).some((h) => !h.bad); r.name = ok(fname); r.info = d.info?.filter(([, v]) => ok(parse(v))).map(([k]) => k); });
       d.res = res; try { await visible(d, me); } catch (e) { console.warn(e); } if (me !== job) return;
+      if (!d.sure && d.res.some((r) => !r.hits.length) && d.pages.some((p) => !p.no && !p.pic && !p.ocr && p.s.trim())) d.ask = true;
     }
-    draw();
+    if (docs.some((d) => d.ask)) return pump(); draw();
   }
   /** Words under a black box, or that cannot be seen, are not "found". Each page with a hit is looked at once. */
   async function visible(d, me) {
@@ -261,6 +281,7 @@ const mount = (root) => {
     if (r.close.length) return { k: "near", rank: 4, say: un ? "Not found so far, but this is close" : "Not found, but this is close" };
     if (r.under?.length) return { k: "no", rank: 1, say: r.under[0].out === "box" ? "Only under a black box" : "Only in text that cannot be seen" };
     if (un) return { k: "ask", rank: 5, say: un === d.pages.length ? "Not read yet" : "Not on the pages that were read" };
+    if (d.sure === "no" && !d.read) return { k: "ask", rank: 5, say: "Not found so far" };
     if (r.name || r.info?.length) return { k: "no", rank: 2, say: r.name ? "Only in the file name" : "Only in the hidden details" };
     return { k: "no", rank: 0, say: "Not found in this file" };
   }
@@ -272,7 +293,7 @@ const mount = (root) => {
   const NOTHING = () => (typed().some((v) => v.trim()) ? "Type at least 2 letters or digits." : "Type a name or number to look for.");
   /** The top line over everything: for one file its own answer, for many how many do not mention it. */
   function headline() {
-    if (!docs.length) return null; if (running) return { say: docs.some((d) => d.todo?.length) ? "Reading the pictures" : `Reading ${docs.length > 1 ? "the files" : "the file"}` }; if (docs.length === 1) return sum(docs[0]) || { say: NOTHING() }; if (!qs.length) return { say: NOTHING() };
+    if (!docs.length) return null; if (running) return { say: docs.some((d) => d.todo?.length) ? "Reading the pictures" : docs.some((d) => d.ask) && !docs.some((d) => d.st === "wait") ? "Checking the letters" : `Reading ${docs.length > 1 ? "the files" : "the file"}` }; if (docs.length === 1) return sum(docs[0]) || { say: NOTHING() }; if (!qs.length) return { say: NOTHING() };
     const l = docs.map(sum), n = docs.length, full = l.filter((x) => x.k === "yes").length, ask = l.filter((x) => x.k === "ask").length, not = n - full - ask, what = qs.length > 1 ? "everything you typed" : "it", rest = ask ? ` ${many(ask, "file")} could not be checked fully.` : "";
     return not ? { k: "no", say: `${num(not)} of ${num(n)} files ${not === 1 ? "does" : "do"} not mention ${what}.${rest}` } : ask ? { k: "ask", say: `${full ? `${num(full)} of ${num(n)} files ${full === 1 ? "mentions" : "mention"} ${what}.` : ""}${rest}`.trim() } : { k: "yes", say: `All ${num(n)} files mention ${what}` };
   }
@@ -292,7 +313,7 @@ const mount = (root) => {
   const wide = () => matchMedia("(min-width:900px)").matches, jump = () => { title.focus({ preventScroll: true }); ans.scrollIntoView({ block: "start", behavior: still.matches ? "auto" : "smooth" }); };
   const title = el("h2", { tabindex: "-1" }, "3. What was found"), body = el("div");
   function draw() {
-    const n = docs.length, multi = n > 1, h = headline(), hand = document.activeElement, at = files.contains(hand) && docs.find((d) => d.li?.contains(hand)); two.classList.remove("old"); busy(n > 0); two.classList.toggle("on", n > 0); two.classList.toggle("many", multi); go.textContent = multi ? "Check these files" : "Check this file"; clearB.hidden = !n; if (!n) m.done();
+    const n = docs.length, multi = n > 1, h = headline(), hand = document.activeElement, at = files.contains(hand) && docs.find((d) => d.li?.contains(hand)); two.classList.remove("old"); busy(n > 0); two.classList.toggle("on", n > 0); two.classList.toggle("many", multi); aim(); clearB.hidden = !n; if (!n) m.done();
     if (!docs.includes(cur) || !picked) { cur = null; } list(); if (!cur) { cur = docs[0] || null; list(); }
     if (multi !== (files.parentNode === listBox)) (multi ? listBox : one).append(files); listBox.hidden = !multi; if (multi) put(top, h.k && sign(h.k), el("p", {}, h.say));
     ans.hidden = !n; put(now, h?.k && sign(h.k), el("span", {}, h?.say || "")); now.hidden = !n || running; if (h && !running && voice.textContent !== h.say) voice.textContent = h.say; hold(!running && cur?.st === "done" ? cur : null); if (n) detail(); lift();
@@ -309,13 +330,19 @@ const mount = (root) => {
     else {
       const l = d.res.map((r) => state(d, r)), all = l.every((s) => s.k === "yes"), s = sum(d); kids.push(big(s.k, s.say));
       d.res.forEach((r, i) => { const x = part(d, qs[i], r, l[i], fig); kids.push(l.length > 1 ? el("section.whx-part", {}, el("h3", {}, bdi(qs[i].text)), el("p.whx-row", {}, sign(l[i].k), el("b", {}, l[i].say)), x) : el("div", {}, x)); });
-      kids.push(pictures(d)); const f = d.file.type ? d.file : new File([d.file], d.name, { type: "application/pdf" });
-      if (all && navigator.canShare?.({ files: [f] })) kids.push(el("p.acts", {}, button("Send this file", () => navigator.share({ files: [f] }).catch((e) => { if (e?.name !== "AbortError") toast("The share window did not open. Attach the file yourself."); }), "")), el("p.small", {}, "Opens the share window of this device with exactly this file.", d.wasLocked && " It still needs its password."));
+      kids.push(pictures(d)); const one = docs.length < 2;
+      if (all && sendable(d)) kids.push(!one && el("p.acts", {}, button("Send this file", () => send(d), "")), el("p.small", {}, one ? "“Send this file” opens the share window of this device with exactly this file." : "Opens the share window of this device with exactly this file.", d.wasLocked && " It still needs its password."));
       kids.push(el("p.note", {}, "This looks for the words you typed. It cannot know who should get the file. Check the address you send it to.")); kids.push(strip(d, me));
     }
-    put(body, kids); for (const f of fig) f();
+    aim(); put(body, kids); for (const f of fig) f();
   }
   detail.n = 0;
+  const asFile = (d) => (d.file.type ? d.file : new File([d.file], d.name, { type: "application/pdf" })), sendable = (d) => !!navigator.canShare?.({ files: [asFile(d)] }), send = (d) => navigator.share({ files: [asFile(d)] }).catch((e) => { if (e?.name !== "AbortError") toast("The share window did not open. Attach the file yourself."); });
+  /** The button in the bar: the next step. With the answer there it steps back, or sends the file that was looked for and found. */
+  function aim() {
+    const d = docs[0], there = !running && !two.classList.contains("old") && d?.res, yes = there && docs.length === 1 && d.res.every((r) => r.hits.length) && sendable(d);
+    go.sends = yes ? d : null; go.textContent = yes ? "Send this file" : docs.length > 1 ? "Check these files" : "Check this file"; go.classList.toggle("ghost", !!there && !yes);
+  }
   const big = (k, say) => el("div.whx-big", {}, sign(k), el("p", {}, say));
   /** Pages without text that can be read, and the button that reads them. */
   function pictures(d) {
@@ -324,10 +351,10 @@ const mount = (root) => {
       if (d.read || !d.res?.some((x) => state(d, x).rank < 3)) return ""; const n = d.pages.length;
       return el("details.plus", {}, el("summary", {}, "I can see it on the page"), el("p", {}, "Then read the pages from their picture."), el("div.whx-ocr", {}, el("label", { for: id }, "Language on the pages"), langs), el("p.acts", {}, button(`Read ${many(n, "page")}`, () => { d.anew = true; d.todo = d.pages.map((_, i) => i); change(); pump(); go.focus(); }, "")), el("p.small", {}, "This happens on your device and takes some seconds a page."));
     }
-    return (l.length > 0 || none.length > 0) && el("div.whx-pics", {}, l.length > 0 && el("p", {}, odd ? `The letters of this file cannot be read well. ${all ? "Read the pages from their picture first." : `Look at ${onPages(l)}.`}` : all ? (one ? "This page is a picture. Read it first." : "These pages are pictures. Read them first.") : `${pg(l)} ${one ? "is a picture. Read it" : "are pictures. Read them"} too.`), none.length > 0 && el("p", {}, `${pg(none)} could not be read. Look at ${none.length === 1 ? "it" : "them"} yourself.`),
-      l.length > 0 && [el("div.whx-ocr", {}, el("label", { for: id }, "Language on the pages"), langs), el("p.acts", {}, button(`Read ${many(l.length, "page")}`, () => { d.todo = l; change(); pump(); go.focus(); }, "")), el("p.small", {}, "This happens on your device and takes some seconds a page.")]);
+    return (l.length > 0 || none.length > 0) && el("div.whx-pics", {}, l.length > 0 && el("p", {}, odd ? `The letters stored in this file are not the ones you see. ${all ? `Read the ${one ? "page from its" : "pages from their"} picture first.` : `Read ${onPages(l)} from the picture too.`}` : all ? (one ? "This page is a picture. Read it first." : "These pages are pictures. Read them first.") : `${pg(l)} ${one ? "is a picture. Read it" : "are pictures. Read them"} too.`), none.length > 0 && el("p", {}, `${pg(none)} could not be read. Look at ${none.length === 1 ? "it" : "them"} yourself.`),
+      l.length > 0 && [el("div.whx-ocr", {}, el("label", { for: id }, "Language on the pages"), langs), el("p.acts", {}, button(`Read ${many(l.length, "page")}`, () => { d.todo = l; change(); pump(); go.focus(); }, "")), el("p.small", {}, "This happens on your device and takes some seconds a page."), odd && el("p.small.whx-fix", {}, "To repair the letters for good, use ", toCheck(d.name, () => bytesOf(d), "Can the text be copied?"))]);
   }
-  const WHY = { letter: "", first: "Only the first letter of a name is the same.", part: "One small word is missing.", apart: "Other words stand between them.", two: "These may be two people.", digit: "", long: "It is part of a longer number.", tail: "" };
+  const WHY = { letter: "", first: "Only the first letter of a name is the same.", part: "One small word is missing.", apart: "Other words stand between them.", two: "These may be two people.", digit: "", sum: "This is an amount.", long: "It is part of a longer number.", tail: "" };
   /** The words and the cut-out for one name or number. */
   function part(d, q, r, s, fig) {
     const k = [];
@@ -337,10 +364,10 @@ const mount = (root) => {
       if (n > 50 && (q.words?.length || 1) < 2) k.push(el("p", {}, `Found ${num(n)} times. Type the full name or a number for a better check.`)); if (r.hits[0].solid) k.push(el("p.small", {}, "This writing has no spaces between words. Look if more letters belong to the name.")); k.push(cut(d, r.hits, fig));
     } else if (r.close.length) {
       const seen = new Set(), l = [...r.close].sort((a, b) => a.bad - b.bad).filter((h) => !seen.has(fold(h.says)) && seen.add(fold(h.says))).slice(0, 3);
-      for (const h of l) { const [w, f] = h.odd || [q.text, null], [x, y] = h.why === "tail" || h.why === "two" || h.why === "apart" || h.why === "part" ? [[q.text], [h.says]] : f ? (([a, b]) => [inside(q.text, w, a), inside(h.says, f, b)])(differ(w, f)) : differ(q.text, h.says); const line = (a, b) => el("p", {}, el("span", {}, a), el("bdi", { dir: "auto" }, b)); k.push(el("div.whx-two", {}, line("You typed", x), line(`Page ${num(h.n + 1)} says`, y)), (WHY[h.why] || h.why === "tail") && el("p.small", {}, h.why === "tail" ? `The last ${num(h.e)} digits are the same.` : WHY[h.why]), cut(d, r.close.filter((o) => fold(o.says) === fold(h.says)), fig)); }
+      for (const h of l) { const [w, f] = h.odd || [q.text, null], [x, y] = h.why === "tail" || h.why === "two" || h.why === "apart" || h.why === "part" ? [[q.text], [h.says]] : f ? (([a, b]) => [inside(q.text, w, a), inside(h.says, f, b)])(differ(w, f)) : differ(q.text, h.says); const line = (a, ...l) => el("p", {}, el("span", {}, a), l.map((b) => el("bdi", { dir: "auto" }, b))); k.push(el("div.whx-two", {}, line("You typed", x), line(`Page ${num(h.n + 1)} says`, ...(h.rows ? h.rows.map((l) => l.map((x) => (Array.isArray(x) ? el("b.whx-odd", {}, x[1]) : x))) : [y]))), (WHY[h.why] || h.why === "tail") && el("p.small", {}, h.why === "tail" ? `The last ${num(h.e)} digits are the same.` : h.rows?.length > 1 ? "The names are on different lines and may be two people." : WHY[h.why]), cut(d, r.close.filter((o) => fold(o.says) === fold(h.says)), fig)); }
     } else {
       if (r.under?.length) k.push(el("p", {}, r.under[0].out === "box" ? `It is covered on ${onPages([...new Set(r.under.map((h) => h.n))])}, but it is still in the file and can be copied. ` : `It is in the file on ${onPages([...new Set(r.under.map((h) => h.n))])}, but it does not show on the page. `, tool("redaction-checker", "Redaction checker")));
-      else if (s.k === "ask") k.push(el("p", {}, s.say === "Not read yet" ? "" : "Some pages were not read, so it may stand there."));
+      else if (s.k === "ask") k.push(el("p", {}, s.say === "Not read yet" ? "" : s.say === "Not found so far" ? "The letters in this file were not compared with what you see, so it may stand there." : "Some pages were not read, so it may stand there."), s.say === "Not found so far" && el("p.acts", {}, button("Check the letters", () => { d.sure = ""; change(); go.focus(); })));
       else { if (r.name || r.info?.length) k.push(el("p", {}, `The pages do not mention it.${r.name && r.info?.length ? " It is also in the hidden details." : ""}`)); k.push(el("p", {}, "Look again before you send it.")); if (d.pages.some((p) => p.pic || p.ocr)) k.push(el("p.small", {}, "Some pages were read from a picture. This makes mistakes, so look at them yourself.")); else k.push(el("p.small", {}, "Words in a photo or logo are not read, and in some files the letters inside are not the ones you see.")); }
       if (/[\u0590-\u08FF\u0900-\u0DFF]/.test(q.text) && s.rank < 1) k.push(el("p.small", {}, "Some PDFs store joined letters wrongly, so a word you can see may not be found. Try a shorter part of it."));
     }
@@ -370,7 +397,7 @@ const mount = (root) => {
   }
 
   /* ---------- The bar ---------- */
-  const go = button("Check this file", () => check(), "");
+  const go = button("Check this file", () => (go.sends ? send(go.sends) : check()), "");
   function check() {
     clearTimeout(wait); if (!docs.length) { dz.err.hidden = false; dz.err.textContent = "Choose a PDF first."; dz.box.querySelector(".btn").focus(); return; }
     const f = rows.find((r) => !wanted(r.i.value)); if (!typed().some(wanted)) { change(); f.i.focus(); toast(NOTHING()); return; }

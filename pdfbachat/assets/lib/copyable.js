@@ -220,12 +220,14 @@ function guess(bad, good, info) {
 }
 
 /* ---------- The line on other pages ---------- */
+/** A button that passes a file on to that page. bytes: () => its bytes */
+export const toCheck = (name, bytes, label) => el("button.lnk", { type: "button", onclick: async (e) => { const b = e.currentTarget; b.disabled = true; const { handTo, toast } = await import("./ui.js"); try { await handTo(document.documentElement.dataset.base + "broken-letters/", [{ name, blob: new Blob([await bytes()], { type: "application/pdf" }) }]); } catch { toast("This browser could not pass the file on. Open “Can the text be copied?” and add it there."); b.disabled = false; } } }, label);
 let turn = 0;
 /** Says so before `at` when the text of the first of these PDFs looks broken. Quiet in every other case. */
 export async function hint(files, at) {
   const me = ++turn, host = at.parentNode; host?.querySelectorAll(".bl-hint").forEach((n) => n.remove()); const l = files.filter((f) => f.pdf).slice(0, 5);
   for (const f of l) {
-    if (f.odd == null) f.odd = await quick(f.bytes).catch(() => false); if (me !== turn) return; if (!f.odd) continue; const { handTo, toast } = await import("./ui.js"); if (me !== turn || !at.isConnected) return;
-    at.before(el("p.note.bl-hint", { role: "status" }, `Some letters of “${f.name}” come out wrong when copied. `, el("button.lnk", { type: "button", onclick: async (e) => { const b = e.currentTarget; b.disabled = true; try { await handTo(document.documentElement.dataset.base + "broken-letters/", [{ name: f.name, blob: new Blob([f.bytes], { type: "application/pdf" }) }]); } catch { toast("This browser could not pass the file on. Open “Can the text be copied?” and add it there."); b.disabled = false; } } }, "Check the letters"))); return;
+    if (f.odd == null) f.odd = await quick(f.bytes).catch(() => false); if (me !== turn) return; if (!f.odd) continue; if (!at.isConnected) return;
+    at.before(el("p.note.bl-hint", { role: "status" }, `Some letters of “${f.name}” come out wrong when copied. `, toCheck(f.name, () => f.bytes, "Check the letters"))); return;
   }
 }

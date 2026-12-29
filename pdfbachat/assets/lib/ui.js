@@ -101,10 +101,16 @@ const STILL = "Stopped. Your files and choices are still here.";
 /** Progress line. set(0..1, "text"), done(), fail(err, what helps to find a way out).
     stop: true gives long jobs a Stop button (or the words for a step that cannot be cut short). Once it is pressed, set() and done() throw Stopped, which has to reach fail(): that says so calmly and shows no error. Words of its own: fail(e, x, {say, acts}). */
 export function meter({ stop: can = false } = {}) {
-  const bar = el("i"), txt = el("span"), box = el("div.meter", { hidden: true, role: "status", "aria-live": "polite" }, txt, el("s", {}, bar)), st = can ? stopper(box, txt, can === true ? undefined : can) : null; let n = 0;
+  const bar = el("i"), txt = el("span"), box = el("div.meter", { hidden: true, role: "status", "aria-live": "polite" }, txt, el("s", {}, bar)), st = can ? stopper(box, txt, can === true ? undefined : can) : null; let n = 0, log = null, wait = 0, left = null;
   const clear = () => { n++; box.classList.remove("st-end"); txt.nextSibling.matches?.(".fx") && txt.nextSibling.remove(); };
-  return { box, get stopping() { return !!st?.off; }, set(p, t) { if (st?.off) throw new Stopped(); st?.start(); clear(); work(box); box.hidden = false; box.classList.remove("bad"); bar.style.width = Math.round(Math.min(1, Math.max(0.02, p || 0)) * 100) + "%"; if (t) txt.textContent = t; }, done() { if (st?.off) throw new Stopped(); st?.end(); clear(); stop(box); box.hidden = true; }, async fail(e, x, o = {}) {
-    const off = st?.end(); clear(); stop(box); if (off || e?.name === "Stopped") { box.hidden = false; box.classList.remove("bad"); box.classList.add("st-end"); txt.textContent = o.say || STILL; if (o.acts) txt.after(el("div.fx.st-more", {}, o.acts)); st?.focus(); return; } const me = n; box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e);
+  // How long is left (time-left.js): it is fetched when a job has lasted three seconds, and hears of the steps before. Without it, or when it fails, the job goes on as ever.
+  const over = () => { clearTimeout(wait); left?.end(); log = left = null; }, note = (p, t) => {
+    const x = [performance.now(), p, t]; if (left) try { left.step(...x); } catch (e) { console.warn(e); over(); log = []; } else if (log) log.push(x);
+    else { const mine = (log = [x]); wait = setTimeout(() => import("./time-left.js").then((m) => { if (log === mine) { left = m.line(box, txt, log); log = []; } }).catch(() => {}), 3000); }
+  };
+  if (st) st.pressed = () => left?.off();
+  return { box, get stopping() { return !!st?.off; }, set(p, t) { if (st?.off) throw new Stopped(); st?.start(); clear(); work(box); if (box.hidden) over(); note(p, t); box.hidden = false; box.classList.remove("bad"); bar.style.width = Math.round(Math.min(1, Math.max(0.02, p || 0)) * 100) + "%"; if (t) txt.textContent = t; }, done() { if (st?.off) throw new Stopped(); st?.end(); over(); clear(); stop(box); box.hidden = true; }, async fail(e, x, o = {}) {
+    const off = st?.end(); over(); clear(); stop(box); if (off || e?.name === "Stopped") { box.hidden = false; box.classList.remove("bad"); box.classList.add("st-end"); txt.textContent = o.say || STILL; if (o.acts) txt.after(el("div.fx.st-more", {}, o.acts)); st?.focus(); return; } const me = n; box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e);
     const odd = /^That did not work/.test(txt.textContent), here = x === false ? null : x || pageNow(e), h = await help(); if (me !== n) return;
     const r = here && (await h?.remedy(e, here).catch(() => null)); if (me !== n) return;
     const bk = !r?.label && wayBack(); if (r) txt.textContent = r.say; else if (odd) txt.textContent = "That did not work on this file. Try it on another device or browser.";
@@ -322,6 +328,15 @@ function lateMark(box, dl) {
 }
 
 /* ---------- Results ---------- */
+/** Scrolls to the result. A smooth scroll ends where the result was at the start: when the page above it grew or shrank on the way, as with pictures drawn late, it goes there again. Not once the person took over. */
+function bringUp(box, block = "nearest", again = 2) {
+  const calm = matchMedia("(prefers-reduced-motion:reduce)").matches; box.scrollIntoView({ block, behavior: calm ? "auto" : "smooth" }); if (calm || !again) return;
+  const top = () => box.getBoundingClientRect().top, at = top() + scrollY, hands = ["wheel", "touchstart", "pointerdown", "keydown"], off = () => { clearInterval(t); for (const h of hands) removeEventListener(h, off, true); }; for (const h of hands) addEventListener(h, off, true);
+  let was = -1, still = 0, n = 0; const t = setInterval(() => { // not every browser tells when a scroll has ended
+    if (!box.isConnected || box.hidden || n++ > 40) return off(); still = scrollY === was ? still + 1 : 0; was = scrollY; if (still < 3) return; off();
+    const y = top(); if (Math.abs(y + scrollY - at) > 40 && (y < 0 || y > innerHeight - 60)) bringUp(box, y < 0 ? "start" : "nearest", again - 1);
+  }, 100);
+}
 const pass = async (href, fs, b) => { b.disabled = true; try { await handTo(href, fs); } catch { toast("This browser could not pass the file on. Download it, then open it from there."); } b.disabled = false; };
 /** "Put on the desk", for what the desk has tools for: PDFs and pictures, and not a whole stack of them. */
 export function toDesk(outs) { const l = outs.filter((x) => x.blob.size && /^(application\/pdf|image\/(jpeg|png|webp))$/.test(x.blob.type)); made(l); return l.length > 0 && l.length <= 30 && el("button.btn.ghost", { type: "button", onclick: (e) => pass(document.documentElement.dataset.base, l, e.currentTarget) }, "Put on the desk"); }
@@ -344,7 +359,7 @@ export function results(box, outs, o = {}) {
   box.replaceChildren(...[o.miss ? el("div.verdict.ph-no.sb-no", { role: "alert" }, el("b", {}, o.miss.name), el("span", {}, o.miss.say)) : el("div.verdict" + (o.warn ? ".ph-no.sb-no" : ""), o.warn ? { role: "alert" } : {}, el("b", {}, o.warn ? o.warn : o.name ? `Done: ${o.name}` : one ? "Done" : `Done: ${plural(outs.length, "file")}`), el("span", {}, saved > 0 ? `${size(o.before)} → ${size(total)}, ${saved > 99 ? "over 99" : saved}% smaller` : size(total))),
     o.left?.length && leftOut(o.left), o.note && el("p.small", {}, o.note), o.html, pdfs.length > 0 && !own && pictures(box, pdfs), el("p.acts", {}, back && back.btn, dl, toDesk(outs), view, older, share), back?.note && el("p.small", {}, back.note), (!one || !isPdf) && list, next, o.foot].filter(Boolean));
   box.hidden = false; if (!own && !o.name && (box.sig || (pdfs.length && choices(box)))) { box.late = lateMark(box, dl); box.sig ? box.late() : byFields(box); }
-  box.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+  bringUp(box);
   if (room) document.dispatchEvent(new CustomEvent("pb-result", { detail: { box, outs, o } }));
 }
 

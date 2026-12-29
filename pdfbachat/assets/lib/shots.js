@@ -81,7 +81,7 @@ function again(B, p, q, bad) {
 /** Looks closely at one distance. p..q: the rows of B that repeat. why: what speaks against taking them out, or "". */
 function look(A, B, s) {
   const w = A.w, edge = Math.ceil(w * 0.02);
-  const loose = (P, y, Q, z, c) => { const i = y * w + c, j = z * w + c; return !near(P.g, i, w, Q.g[j], 14) || !near(Q.g, j, w, P.g[i], 14); }, sharp = (P, y, Q, z, c) => abs(P.g[y * w + c] - Q.g[z * w + c]) > 7;
+  const loose = (P, y, Q, z, c, t = 14) => { const i = y * w + c, j = z * w + c; return !near(P.g, i, w, Q.g[j], t) || !near(Q.g, j, w, P.g[i], t); }, sharp = (P, y, Q, z, c) => abs(P.g[y * w + c] - Q.g[z * w + c]) > 7;
   if (s < 1 || s >= A.H - 8) return null; const n = Math.min(B.H, A.H - s); let fit = 0, all = 0;
   for (let y = 0; y < n; y += 3) { if (!B.ink[y]) continue; all++; let ok = true; for (let c = edge; c < w - edge && ok; c++) ok = !sharp(B, y, A, y + s, c); if (ok) fit++; }
   const strict = fit > all * 0.4 && fit > 12, off = strict ? sharp : loose, u = new Uint16Array(n), moved = new Uint16Array(n), wrong = (y, c) => off(B, y, A, y + s, c) && !(y + s < B.H && y < A.H && !off(A, y + s, B, y + s, c) && !off(A, y, B, y, c)); // the last part: a wallpaper that stands still behind the chat
@@ -94,10 +94,10 @@ function look(A, B, s) {
   // What differs inside, put together to patches on a coarse grid.
   const patchesOf = () => {
   const gw = Math.ceil(w / 4), gh = Math.ceil((q - p) / 8), grid = new Uint16Array(gw * gh), patches = [];
-  for (let y = p; y < q; y++) if (u[y]) for (let c = edge; c < w - edge; c++) if (wrong(y, c)) grid[(((y - p) / 8) | 0) * gw + ((c / 4) | 0)]++;
+  for (let y = p; y < q; y++) if (u[y]) for (let c = edge; c < w - edge; c++) if (wrong(y, c) && (strict || loose(B, y, A, y + s, c, 28))) grid[(((y - p) / 8) | 0) * gw + ((c / 4) | 0)]++;
   for (let i = 0; i < grid.length; i++) if (grid[i]) { const st = [i], o = { n: 0, x0: gw, x1: 0, y0: gh, y1: 0 }; o.n += grid[i]; grid[i] = 0; while (st.length) { const j = st.pop(), x = j % gw, y = (j / gw) | 0; o.x0 = Math.min(o.x0, x); o.x1 = Math.max(o.x1, x + 1); o.y0 = Math.min(o.y0, y); o.y1 = Math.max(o.y1, y + 1); for (let b = -2; b < 3; b++) for (let a = -2; a < 3; a++) { const X = x + a, Y = y + b, k = Y * gw + X; if (X >= 0 && X < gw && Y >= 0 && Y < gh && grid[k]) { o.n += grid[k]; grid[k] = 0; st.push(k); } } } patches.push(o); }
   const list = []; for (const o of patches) {
-    if (o.n <= (strict ? 2 : 5)) continue; const x0 = o.x0 * 4, x1 = Math.min(w, o.x1 * 4), y0 = p + o.y0 * 8, y1 = Math.min(q, p + o.y1 * 8), area = (x1 - x0) * (y1 - y0);
+    if (o.n <= (strict ? 2 : 3)) continue; const x0 = o.x0 * 4, x1 = Math.min(w, o.x1 * 4), y0 = p + o.y0 * 8, y1 = Math.min(q, p + o.y1 * 8), area = (x1 - x0) * (y1 - y0);
     // A round button or a date that floats above the page: near the misfit something stands at the same height in both pictures, and does not go along.
     const floats = (at, to) => { if (x1 - x0 > w * 0.3 || y1 - y0 > B.H * 0.12) return false; let n = 0; for (let y = Math.max(t, at - 48); y < Math.min(f, B.H, at + y1 - y0 + 48); y++) for (let c = Math.max(1, x0 - 12); c < Math.min(w, x1 + 12); c++) { const i = y * w + c; if (abs(A.g[i] - A.g[i - 1]) > INK && abs(A.g[i] - B.g[i]) <= 14 && (y + to < 0 || y + to >= (to < 0 ? B.H : A.H) || abs(A.g[i] - (to < 0 ? B : A).g[i + to * w]) > 14)) n++; } return n > 24; };
     if (floats(y0 + s, -s)) list.push({ kind: "low", n: o.n, y0, y1, x0, x1 }); else if (floats(y0, s)) list.push({ kind: "high", n: o.n, y0, y1, x0, x1 });
@@ -115,8 +115,9 @@ function look(A, B, s) {
   if (ends.length) for (let y = Math.min(...ends.map((x) => x.y0)), z = Math.min(q, y + 10); y < z; y++) if (A.H - y - s <= A.H * 0.45 && standing(A, B, y + s, A.H, dh, 0)) { cutTo(p, y); break; }
   if (starts.length) for (let y = Math.max(...starts.map((x) => x.y1)), z = Math.max(p, y - 10); y > z; y--) if (y <= B.H * 0.3 && standing(B, A, 0, y, 0, B.H * 0.07)) { cutTo(y, q); break; }
   const H = Math.min(A.H, B.H), top = p <= H * 0.3 && standing(B, A, 0, p, 0, H * 0.07), foot = A.H - q - s <= H * 0.45 && standing(A, B, q + s, A.H, B.H - A.H, 0), rows = bands({ ink: moved.map((v, y) => (v > 1 && B.ink[y] ? 1 : 0)) }, p, q, 4), lines = rows.filter(([a, z]) => z - a > 4).length, inked = rows.reduce((t, [a, z]) => t + z - a, 0);
-  const d = lines > 1 || inked > H * 0.1 ? again(B, p, q, loose) : 0, why = inked < Math.min(B.W, H) * 0.09 || (lines < 2 && inked < H * 0.1) || inked < list.reduce((k, x) => k + x.y1 - x.y0, 0) ? "little" : d ? "again" : list.some((x) => x.kind === "words") ? "words" : !top || !foot ? "edge" : list.some((x) => x.kind === "picture") ? "picture" : "";
-  return { s, p, q, why, d, top, foot, lines, inked, list, strict, score: r.score };
+  let mass = 0; for (const [a, z] of rows) for (let y = a; y < z; y++) for (let c = 1; c < w; c++) { const i = y * w + c; if (abs(B.g[i] - B.g[i - 1]) > INK && !off(B, y, A, y + s, c) && (y >= A.H || off(A, y, B, y, c))) mass++; }
+  const d = lines > 1 || inked > H * 0.1 ? again(B, p, q, loose) : 0, why = (inked < Math.min(B.W, H) * 0.09 && mass < 1200) || (lines < 2 && inked < H * 0.1) || inked < list.reduce((k, x) => k + (x.kind === "words" ? 0 : x.y1 - x.y0), 0) ? "little" : d ? "again" : list.some((x) => x.kind === "words") ? "words" : !top || !foot ? "edge" : list.some((x) => x.kind === "picture") ? "picture" : "";
+  return { s, p, q, why, mass, d, top, foot, lines, inked, list, strict, score: r.score };
 }
 /** How B goes on from A. null: nothing repeats. why "": sure. "picture": sure of the place, but a picture in it is not the same in both. Anything else is only a guess, and nothing is taken out for it. quick: only exact rows. */
 export function match(A, B, quick) {
@@ -159,7 +160,7 @@ function mount(root) {
   function barsOf() { const l = live(), top = [], foot = []; l.forEach((b, i) => { const a = l[i - 1], x = a && pairs.get(a.id + ">" + b.id); if (sure(x)) { top[i] = Math.max(top[i] || 0, x.p); top[i - 1] = Math.max(top[i - 1] || 0, x.p); foot[i - 1] = Math.max(foot[i - 1] || 0, a.H - x.q - x.s); foot[i] = Math.max(foot[i] || 0, a.H - x.q - x.s); } }); return { top, foot, known: [...top, ...foot].some((v) => v > 12) }; }
 
   const dz = dropzone({ accept: "image/*", multi: true, raw: true, label: "Add screenshots", onfiles: add }); dz.others = () => pics.map((p) => p.file); const odd = el("div", { role: "alert" });
-  const say = el("p.sts-say", { role: "status" }), note = el("div.sts-note", { hidden: true }), long = el("div.sts-long"), rows = el("ol.sts-list"), sum = el("summary"), order = el("details.sts-order", {}, sum, rows), told = el("span.vh", { role: "status" });
+  const say = el("p.sts-say", { role: "status" }), note = el("div.sts-note", { hidden: true }), long = el("div.sts-long"), rows = el("ol.sts-list"), sum = el("summary"), order = el("details.plus.sts-order", {}, sum, rows), told = el("span.vh", { role: "status" });
   const panel = el("div.sts-panel", { role: "group", "aria-label": "The place where two pictures meet" }), aside = el("div.sts-side", {}, panel), dlg = el("dialog.dlg.plate.sts-dlg", { "aria-label": "The place where two pictures meet", onclose: () => { const j = open; open = null; aside.append(panel); draw(); if (j) long.querySelector(`[data-j="${j.key}"]`)?.focus({ preventScroll: true }); } });
   const US = /-(US|CA|MX|PH|CO|CL|VE)\b/i.test(navigator.language || "");
   const opts = fields([

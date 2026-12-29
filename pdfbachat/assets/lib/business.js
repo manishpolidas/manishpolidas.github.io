@@ -4,7 +4,7 @@ import { fields, results, meter, toast, dialog } from "./ui.js";
 import { repeater } from "./repeat.js";
 import { challans, fits as chalFit, NAME as CHALLAN } from "./challan.js";
 import { orders, fits as ordFit, NAME as ORDER } from "./order.js";
-import { stock, sell, counted, leftTag, askCount, startCount, clearCount } from "./stock.js";
+import { stock, sell, counted, leftTag, askCount, startCount, clearCount, UNITS } from "./stock.js";
 
 export const STATES = { "01": "Jammu and Kashmir", "02": "Himachal Pradesh", "03": "Punjab", "04": "Chandigarh", "05": "Uttarakhand", "06": "Haryana", "07": "Delhi", "08": "Rajasthan", "09": "Uttar Pradesh", 10: "Bihar", 11: "Sikkim", 12: "Arunachal Pradesh", 13: "Nagaland", 14: "Manipur", 15: "Mizoram", 16: "Tripura", 17: "Meghalaya", 18: "Assam", 19: "West Bengal", 20: "Jharkhand", 21: "Odisha", 22: "Chhattisgarh", 23: "Madhya Pradesh", 24: "Gujarat", 26: "Dadra and Nagar Haveli and Daman and Diu", 27: "Maharashtra", 29: "Karnataka", 30: "Goa", 31: "Lakshadweep", 32: "Kerala", 33: "Tamil Nadu", 34: "Puducherry", 35: "Andaman and Nicobar Islands", 36: "Telangana", 37: "Andhra Pradesh", 38: "Ladakh", 97: "Other territory" };
 const UTGST = ["04", "26", "31", "35", "38"], stOpts = Object.entries(STATES).sort((a, b) => a[1].localeCompare(b[1])).map(([k, v]) => [k, `${v} (${k})`]);
@@ -212,16 +212,38 @@ function pos(root) {
     const at = s.items.findIndex((y) => y.id === x.id), kept = s.items[at]; change((d) => { d.items = d.items.filter((y) => y.id !== x.id); }); const near = grid.querySelectorAll(".ib"), n = near[Math.min(found().findIndex((y) => s.items.indexOf(y) >= at) >>> 0, near.length - 1)]; (n || q).focus({ preventScroll: true });
     toast(`${x.name} is removed from the catalogue.`, { label: "Undo", run: () => { change((d) => { if (!d.items.some((y) => y.id === x.id)) d.items.splice(Math.min(at, d.items.length), 0, { ...kept }); }); grid.querySelectorAll(".ib")[found().findIndex((y) => y.id === x.id)]?.focus({ preventScroll: true }); } });
   };
+  /** The items in the catalogue, each with "Change". */
+  const cq = el("input", { type: "search", autocomplete: "off", placeholder: "Search by name or code", "aria-label": "Find an item to change" }), rows = el("ul.stk-rows.stk-cat"), rest = el("p.small"), cat = el("div", {}, el("h3", {}, "Change an item"), cq, rows, rest); cq.oninput = () => listed();
+  function listed() {
+    const v = cq.value.trim().toLowerCase(), h = s.items.filter((x) => !v || `${x.name} ${x.code || ""}`.toLowerCase().includes(v)); cat.hidden = !s.items.length;
+    rows.replaceChildren(...h.slice(0, 6).map((x) => { const b = el("button.btn.ghost.small", { type: "button", "aria-label": `Change ${x.name}`, onclick: () => edit(x) }, "Change"); b.dataset.at = x.id; return el("li", {}, el("div", {}, el("b", {}, x.name), " ", el("small", {}, `₹${inr(x.price)}`)), b); }));
+    rest.textContent = h.length > 6 ? `${plural(h.length - 6, "more item")}. Type more of the name.` : h.length ? "" : "No item matches that."; rest.hidden = !rest.textContent;
+  }
+  /** Only what was changed is written, so the id, the count and a change from another tab stay. */
+  async function edit(x) {
+    const rates = NEW.includes(+x.rate) ? NEW : [...NEW, +x.rate], bad = el("p.bad", { role: "alert", hidden: true });
+    const f = fields([{ id: "name", label: "Item", type: "text", def: x.name }, { id: "price", label: "Price, tax included", type: "number", min: 0, step: 0.01, def: x.price }, { id: "rate", label: "GST rate", type: "select", options: rates.map((r) => [r, r + "%"]), def: +x.rate }, { id: "code", label: "Barcode or short code", type: "text", def: x.code || "" }, ...(counted(x) ? [{ id: "unit", label: "Counted in", type: "select", options: UNITS, def: x.unit || "" }] : [])], () => (bad.hidden = true));
+    const v = await dialog("Change an item", el("div.stk-dlg", {}, f.box, el("p.small", {}, "Bills already made stay as they are."), bad), [{ label: "Save", value: () => { const o = f.val, name = o.name.trim(); if (!name || !(o.price > 0)) { bad.textContent = "Enter a name and a price."; bad.hidden = false; return false; } return { name, price: +o.price, rate: +o.rate, code: o.code.trim(), ...(counted(x) && { unit: o.unit }) }; } }, { label: "Cancel", ghost: true, value: () => null }]);
+    const keys = v ? Object.keys(v).filter((k) => v[k] !== (k === "rate" ? +x.rate : x[k] ?? "")) : [];
+    if (keys.length) {
+      const set = (fn) => { change((d) => { const y = d.items.find((z) => z.id === x.id); if (y) fn(y); }); draw(); }, old = {}; let was, there = false;
+      set((y) => { there = true; for (const k of keys) old[k] = y[k]; was = y.was; if (y.name !== v.name || y.price !== v.price) y.was = [[y.name, y.price], ...(y.was || [])].slice(0, 10); for (const k of keys) y[k] = v[k]; });
+      if (there) toast(`${v.name} is changed.`, { label: "Undo", run: () => { set((y) => { for (const k of keys) if (old[k] === undefined) delete y[k]; else y[k] = old[k]; if (was) y.was = was; else delete y.was; }); back(); } }); else toast(`${x.name} is not in the catalogue any more.`);
+    }
+    const back = () => { if (!document.activeElement || document.activeElement === document.body) ([...rows.querySelectorAll("[data-at]")].find((b) => b.dataset.at === x.id) || cq).focus({ preventScroll: true }); }; back();
+  }
   /** Everything that comes from the stored shop. draw() adds the bill being made. */
   function face() {
     grid.replaceChildren(...found().slice(0, 60).map((x) => el("span", {}, el("button.btn.ghost", { type: "button", onclick: () => addTo(x) }, x.name, el("small", {}, "₹" + inr(x.price)), leftTag(x)), el("button.ib", { type: "button", "aria-label": `Delete ${x.name} from the catalogue`, onclick: () => drop(x) }, "×"))));
     if (!s.items.length) grid.append(el("p.small", {}, "Add your first item under “Catalogue”."));
-    old.hidden = !s.items.length || s.items.some(counted);
+    listed(); old.hidden = !s.items.length || s.items.some(counted);
     const d = s.bills.filter((b) => b.date === today()), by = {}; d.forEach((b) => (by[b.pay] = (by[b.pay] || 0) + b.total));
     day.replaceChildren(el("h3", {}, "Today"), el("p", {}, d.length ? `${plural(d.length, "bill")}, ₹${inr(d.reduce((a, b) => a + b.total, 0))}. ` + Object.entries(by).map(([k, v]) => `${k} ₹${inr(v)}`).join(", ") : "No bills yet."), el("p.acts", {}, s.bills.length > 0 && el("button.btn.ghost.small", { type: "button", onclick: () => { const x = out("bills.csv", csv([["Bill", "Date", "Time", "Customer", "Paid by", "Taxable", "CGST", "SGST", "Total"], ...s.bills.map((b) => [b.no, dmy(b.date), b.time, b.cust, b.pay, b.taxable, b.cgst, b.sgst, b.total])])); download(x.blob, x.name); } }, "All bills (CSV)"), el("button.btn.ghost.small", { type: "button", onclick: () => { const x = out("shop-backup.json", JSON.stringify(s)); download(x.blob, x.name); } }, "Back up"), el("button.btn.ghost.small", { type: "button", onclick: restore }, "Restore")));
   }
+  const stays = el("p.small", { role: "status", hidden: true });
   function draw() {
     face();
+    const o = cart.filter((c) => s.items.some((x) => x.id === c.id && x.price !== c.price)); stays.hidden = !o.length; stays.textContent = o.map((c) => `${c.name} stays at ₹${inr(c.price)} in this bill. The catalogue now says ₹${inr(s.items.find((x) => x.id === c.id).price)}.`).join(" ");
     cl.replaceChildren(...cart.map((c) => el("li", {}, el("span", {}, el("b", {}, c.name), el("i", {}, `₹${inr(c.price)} each`)), el("button.ib", { type: "button", "aria-label": `One less ${c.name}`, onclick: () => { c.qty = r2(c.qty - 1); if (c.qty <= 0) cart = cart.filter((x) => x !== c); draw(); } }, "−"), (() => { const n = el("input", { type: "text", inputmode: "decimal", value: String(c.qty), "aria-label": `Quantity of ${c.name}`, style: { width: "64px", textAlign: "center" } }); n.onchange = () => { c.qty = Math.max(0, parseFloat(n.value) || 0); if (!c.qty) cart = cart.filter((x) => x !== c); draw(); }; return n; })(), el("button.ib", { type: "button", "aria-label": `One more ${c.name}`, onclick: () => { c.qty = r2(c.qty + 1); draw(); } }, "+"), el("b", { style: { width: "84px", textAlign: "end" } }, "₹" + inr(c.qty * c.price)))));
     const { t } = calc(); tot.replaceChildren(el("b", { style: { font: "600 28px var(--c)" } }, "₹" + inr(t.total)), bill.val.pay === "Cash" && bill.val.got > t.total ? `  Change ₹${inr(bill.val.got - t.total)}` : "");
     go.disabled = !cart.length;
@@ -235,7 +257,7 @@ function pos(root) {
   const again = () => { const n = s.bills.length; load(); quiet = true; for (const k of ["name", "addr", "gstin", "upi", "w", "foot"]) if (s.shop[k] != null && s.shop[k] !== shop.val[k]) shop.set(k, s.shop[k]); quiet = false; draw(); st.refresh(); if (s.bills.length !== n) rep?.refresh(); };
   addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) again(); }); addEventListener("pageshow", (e) => { if (e.persisted) again(); });
   const see = el("button.btn.ghost", { type: "button", onclick: async () => { try { if (!rep) { const M = await import("./shopreport.js"); if (!rep) rh.append((rep = M.report({ data: () => s, today, closed: () => { see.focus({ preventScroll: true }); see.scrollIntoView({ block: "center" }); } })).box); } rep.open(); } catch (e) { console.warn(e); toast("The report did not load. Check your connection and try again."); } } }, "See a month");
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Pick items"), q, grid, el("details", {}, el("summary", {}, "Catalogue: add an item"), it.box, el("p.acts", {}, addB), old), el("details", { open: !s.shop.name }, el("summary", {}, "Shop details"), shop.box)), el("section.step", {}, el("h2", {}, "2. Bill"), cl, bill.box, tot, el("p.acts", {}, go, el("button.btn.ghost", { type: "button", onclick: () => { cart = []; draw(); } }, "Clear")), m.box, st.notice), el("section.step", {}, el("h2", {}, "3. Sales"), st.box, day, el("p.acts", {}, see), el("p.small", {}, "Items and bills are kept in this browser on this device only. Clearing browser data removes them, so back up often."))), res, rh);
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Pick items"), q, grid, el("details", {}, el("summary", {}, "Catalogue: add or change an item"), it.box, el("p.acts", {}, addB), old, cat), el("details", { open: !s.shop.name }, el("summary", {}, "Shop details"), shop.box)), el("section.step", {}, el("h2", {}, "2. Bill"), cl, stays, bill.box, tot, el("p.acts", {}, go, el("button.btn.ghost", { type: "button", onclick: () => { cart = []; draw(); } }, "Clear")), m.box, st.notice), el("section.step", {}, el("h2", {}, "3. Sales"), st.box, day, el("p.acts", {}, see), el("p.small", {}, "Items and bills are kept in this browser on this device only. Clearing browser data removes them, so back up often."))), res, rh);
   /** One bill at a time, also over two tabs, so that no number is given twice. */
   function make() { return navigator.locks ? navigator.locks.request(KEY, oneBill) : oneBill(); }
   async function oneBill() {

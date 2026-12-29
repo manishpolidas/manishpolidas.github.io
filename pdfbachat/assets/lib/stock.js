@@ -4,7 +4,8 @@ import { el } from "./core.js";
 import { dialog, field, toast } from "./ui.js";
 import { button, choice } from "./kit.js";
 
-const LOW = 5, SPAN = 30, OFTEN = 5, ROWS = 100, PICKS = 6, KEYS = ["left", "low", "unit", "at"], UNITS = [["", "Pieces"], ["kg", "kg"], ["g", "g"], ["litre", "Litre"], ["ml", "ml"], ["metre", "Metre"]];
+const LOW = 5, SPAN = 30, OFTEN = 5, ROWS = 100, PICKS = 6, KEYS = ["left", "low", "unit", "at"];
+export const UNITS = [["", "Pieces"], ["kg", "kg"], ["g", "g"], ["litre", "Litre"], ["ml", "ml"], ["metre", "Metre"]];
 const r3 = (n) => Math.round(n * 1000) / 1000, num = (n) => n.toLocaleString("en-IN", { maximumFractionDigits: 3 }), real = (n) => typeof n === "number" && isFinite(n), low = (x) => (real(x.low) ? x.low : LOW), much = (n, x) => num(n) + (x.unit ? " " + x.unit : "");
 export const counted = (x) => real(x?.left);
 export const isLow = (x) => counted(x) && (x.left <= 0 || x.left <= low(x));
@@ -21,9 +22,10 @@ export const clearCount = (f) => { f.set("left", ""); f.val.left = null; f.set("
 export function sell(items, lines) { for (const l of lines) { const x = items.find((y) => y.id === l.id); if (counted(x)) x.left = r3(x.left - (+l.qty || 0)); } }
 
 const dayBefore = (day, n) => { const [y, m, d] = day.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d - n)).toISOString().slice(0, 10); }, between = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
-/** What the bills of the last 30 days say: {of: item id -> {q, days, first}, bare: bills without a list of items}. A bill line is [name, how many, price, amount, id]; without an id it goes by name and price. */
+/** What the bills of the last 30 days say: {of: item id -> {q, days, first}, bare: bills without a list of items}. A bill line is [name, how many, price, amount, id]; without an id it goes by name and price, also by those the item had before ("was": [[name, price]]). */
 export function soldLately(items, bills, day) {
   const from = dayBefore(day, SPAN - 1), of = new Map(), ids = new Set(items.map((x) => x.id)), names = new Map(), key = (n, p) => `${n}\n${+p}`; let bare = 0; for (const x of items) { const k = key(x.name, x.price), h = names.get(k); if (!h || (!counted(h) && counted(x))) names.set(k, x); }
+  for (const x of items) for (const [n, p] of Array.isArray(x.was) ? x.was : []) if (!names.has(key(n, p))) names.set(key(n, p), x);
   for (const b of bills) {
     if (!b || typeof b.date !== "string" || b.date < from || b.date > day) continue; if (!Array.isArray(b.its)) { bare++; continue; }
     for (const l of b.its) { if (!Array.isArray(l) || !isFinite(+l[1])) continue; const id = ids.has(l[4]) ? l[4] : names.get(key(l[0], l[2]))?.id; if (id == null) continue; let v = of.get(id); if (!v) of.set(id, (v = { q: 0, days: new Set(), first: b.date })); v.q += +l[1]; v.days.add(b.date); if (b.date < v.first) v.first = b.date; }

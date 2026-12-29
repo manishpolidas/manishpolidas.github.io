@@ -134,17 +134,17 @@ const GROUPS = [
   }, async wipe() { for (const r of await helper()) await r.unregister(); for (const k of await copies()) await caches.delete(k); } },
 ];
 /** Sizes, the single things of each kind, and what an older version left: stored.js. Last in the list, so that it knows all the others. */
-let KIT; const shelf = () => { if (!KIT) { KIT = stored({ local, session, parse, rows, inDb, keysOf, PLACE, NAMES, GROUPS, aiFiles, modelOf, base }); GROUPS.push(KIT.old); } return KIT; };
+let KIT; const shelf = () => { if (!KIT) { KIT = stored({ local, session, parse, rows, inDb, keysOf, PLACE, NAMES, GROUPS, aiFiles, modelOf, base }); GROUPS.push(KIT.old); KIT.groups = GROUPS; } return KIT; };
 
 /* ---------- Other open tabs ---------- */
 const LINE = "pdfbachat-clear", used = (g) => [...(g.pages || []), ...g.named.list.flatMap((k) => NAMES[k]?.[1] || [])];
 const phone = () => { try { return new BroadcastChannel(LINE); } catch { return null; } };
 let off;
 /** Runs in another tab that is told of a removal: it can no longer write what was removed, so an old draft cannot come back. assets/app.js calls it. */
-export function stop({ keys = [], tab = [], dbs = [], pages = [], ask, here } = {}) {
+export function stop({ keys = [], tab = [], dbs = [], pages = [], ask, here, moved } = {}) {
   if (here) return; if (ask) { const p = phone(), t = $("#tool")?.dataset.tool; if (p && t) p.postMessage({ here: t }); return p?.close(); } // only asked which tool is open here, nothing was removed
   for (const k of tab) try { session()?.removeItem(k); } catch {}
-  if ($("#tool")?.dataset.tool === "clear-browser") return; // this page hears itself, and has to be able to put a backup back
+  if (/^(clear-browser|move-device)$/.test($("#tool")?.dataset.tool)) return; // these two hear themselves, and have to be able to put things back
   if (!off) {
     off = { keys: new Set(), dbs: new Set() }; const no = () => { throw new DOMException("Cleared from another tab", "QuotaExceededError"); }, shut = (k) => off.keys.has(k) || (PLACE.test(k) && off.keys.has("pb-read"));
     const real = local(), set = (k, v) => (shut(String(k)) ? no() : real.setItem(k, v));
@@ -152,14 +152,14 @@ export function stop({ keys = [], tab = [], dbs = [], pages = [], ask, here } = 
     if (window.IDBFactory) { const o = IDBFactory.prototype.open; IDBFactory.prototype.open = function (n, ...a) { return off.dbs.has(n) ? no() : o.call(this, n, ...a); }; }
   }
   keys.forEach((k) => off.keys.add(k)); dbs.forEach((k) => off.dbs.add(k));
-  if (pages.includes($("#tool")?.dataset.tool) && !$(".cl-bar")) document.body.append(el("div.cl-bar", { role: "alert" }, el("p", {}, "What this page kept was cleared from another tab, so it has stopped saving. Finish here, then reload to start fresh."), el("button.btn.ghost.small", { type: "button", onclick: () => location.reload() }, "Reload")));
+  if (pages.includes($("#tool")?.dataset.tool) && !$(".cl-bar")) document.body.append(el("div.cl-bar", { role: "alert" }, el("p", {}, moved ? "What this page kept was changed from another tab, so it has stopped saving. Reload to see what is kept now." : "What this page kept was cleared from another tab, so it has stopped saving. Finish here, then reload to start fresh."), el("button.btn.ghost.small", { type: "button", onclick: () => location.reload() }, "Reload")));
 }
 /** Tells the other tabs, and gives them a moment to stop. */
-async function hush(gs) {
+async function hush(gs, moved) {
   const p = phone(), ns = gs.filter((g) => g.named); if (!p || !ns.length) return;
   // The desk needs no stopping: it reads again by itself, and new papers put there are new work.
   const keys = ns.filter((g) => g.id !== "desk").flatMap((g) => g.named.list.filter((k) => NAMES[k]?.[1] || g.keep).concat(g.named.more ? "pb-read" : []));
-  p.postMessage({ keys, tab: ns.flatMap((g) => g.named.tab), dbs: ns.flatMap((g) => g.dbs || []), pages: ns.flatMap(used) }); await wait(500); p.close();
+  p.postMessage({ keys, tab: ns.flatMap((g) => g.named.tab), dbs: ns.flatMap((g) => g.dbs || []), pages: ns.flatMap(used), moved }); await wait(500); p.close();
 }
 
 /* ---------- The page ---------- */
@@ -282,4 +282,6 @@ function mount(root) {
    document.addEventListener("visibilitychange", () => { if (!document.hidden) again(); });
   ring(); return refresh();
 }
+// Move to another device (move.js) works from the same list of what is kept.
+export { BLOCKED, NAMES, PLACE, hush, rows, shelf };
 export default { "clear-browser": { mount } };

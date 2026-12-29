@@ -2,7 +2,7 @@
 // Every word keeps its place in the text and its corners on the picture, so a doubtful word can be shown in both.
 import { el, out, download, loadImage, canvasOf, tick, stem, plural, UserError, ocr, size, apart, wordsOf, langOptions, langStart, langFiles, langOrder, keepLang, glue, isRtl, undirected } from "./core.js";
 import { dropzone, fields, meter, busy, toast, dialog } from "./ui.js";
-import { judge, poor, question, unread } from "./script.js";
+import { STRANGE, judge, poor, question, unread } from "./script.js";
 
 const KEEP = 3200, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 export const letters = (s) => (s.match(/[\p{L}\p{N}]/gu) || []).length;
@@ -154,11 +154,11 @@ async function open(f) {
   const w = im.naturalWidth || 1200, h = im.naturalHeight || 1200, k = Math.min(1, KEEP / Math.max(w, h)); await tick(); return { name: f.name, W: w, H: h, src: canvasOf(im, w * k, h * k, "#fff") };
 }
 function mount(root) {
-  let pic, turn = 0, free = true, cur = null, stash = [], sel = null, run = 0, halt = null, wait, first = false, stream, asked = null, lgs = null; // asked: the language that was picked in answer to the question about this picture, or "keep"
+  let pic, turn = 0, free = true, cur = null, stash = [], sel = null, run = 0, halt = null, wait, first = false, stream, asked = null, lgs = null, still = false; // asked: the question about this picture {j, from: the first choice, tried: languages picked since} or "keep". still: the choice is set without reading
   const file = el("p.small", { style: { margin: "10px 0 0", overflowWrap: "anywhere" } }), m = meter(), h2 = el("h2", { tabindex: "-1" }, "2. The words"), say = el("p.small", { role: "status" }), told = el("span.vh", { role: "status" });
 
   /* 1. The picture */
-  const f = fields([{ id: "lang", label: "Language in the picture", type: "select", options: CHOICES, def: START }], (v) => { keepLang(v.lang === "both" ? "hin+eng" : v.lang); if (pic) go(); });
+  const f = fields([{ id: "lang", label: "Language in the picture", type: "select", options: CHOICES, def: START }], (v) => { keepLang(v.lang === "both" ? "hin+eng" : v.lang); if (pic && !still) go(); });
   // Every kind of file is let in, so that this tool can say in plain words what is wrong with it.
   const dz = dropzone({ accept: "*", label: "Choose a picture", raw: true, onfiles: ([x]) => add(x) }); dz.inp.accept = "image/*";
   const pick = dz.box.querySelector("button"), snap = el("input.vh", { type: "file", accept: "image/*", capture: "environment", tabindex: "-1", "aria-hidden": "true", onchange: () => { dz.take(snap.files); snap.value = ""; } });
@@ -202,17 +202,23 @@ function mount(root) {
   function put() { box.value = cur.odd ? "" : cur.text; box.scrollTop = 0; sel = null; show(); }
   /** The picture does not look like the chosen language: ask before any words are shown. */
   function askLang() {
-    const mine = cur, langs = codes(f.val.lang), again = asked && asked !== "keep", q = again ? unread(cur.odd, langs, "Choose another") : question(cur.odd, langs, { keep: cur.odd.part ? "Show what was read" : undefined, none: "We can not read this writing yet. Your picture is as it was, and nothing is lost." });
-    lgs = q; odd.replaceChildren(q.box); q.focus();
-    q.picked.then((l) => {
-      if (cur !== mine || lgs !== q) return; lgs = null; odd.replaceChildren(); if (l === "none") { if (again) dz.inp.click(); cur.odd = null; cur.text = cur.read = ""; cur.words = []; cur.away = true; put(); return h2.focus({ preventScroll: true }); }
-      if (l === "keep") { cur.odd = null; const part = mine.odd?.part; asked = "keep"; if (part || cur.text) { put(); return h2.focus({ preventScroll: true }); } return go(); }
-      asked = l; const v = CHOICES.map((x) => x[0]); f.set("lang", l === "hin" ? "both" : l === "eng" ? "eng" : v.includes(l + "+eng") ? l + "+eng" : l); h2.focus({ preventScroll: true });
-    });
+    const top = () => { h2.scrollIntoView({ block: "start" }); h2.focus({ preventScroll: true }); }, mine = cur, now = f.val.lang, set = (v, quiet) => { still = quiet; f.set("lang", v); still = false; }, own = (l) => { const v = CHOICES.map((x) => x[0]); return l === "hin" ? "both" : v.includes(l + "+eng") ? l + "+eng" : l; }; if (!asked || asked === "keep") asked = { j: cur.odd, from: now, tried: [] };
+    const { j, from, tried } = asked, last = codes(now).split("+").find((k) => k !== "eng") || "eng"; if (now !== from && !tried.includes(last)) tried.push(last); // it may also have been changed in the list above
+    const ask = (q) => {
+      lgs = q; odd.replaceChildren(q.box); q.focus();
+      q.picked.then((l) => {
+        if (cur !== mine || lgs !== q) return; if (l === "again") return ask(list1()); lgs = null; odd.replaceChildren(); const back = now !== from;
+        if (l === "none") { set(from, true); cur.odd = null; cur.text = cur.read = ""; cur.words = []; cur.away = true; put(); return top(); }
+        if (l === "keep") { const other = back && q.list; asked = "keep"; top(); if (other) return set(from); const part = cur.odd.part; cur.odd = null; return part || cur.text ? put() : go(); }
+        tried.push(l); set(own(l)); top();
+      });
+    };
+    const list1 = () => Object.assign(question(j, codes(from), { tried, none: `${STRANGE} Your picture is as it was, and nothing is lost.` }), { list: true }); ask(now === from ? list1() : unread(j, codes(now), tried, { label: "Choose another picture", run: () => dz.inp.click() }));
   }
   function show() {
-    const reading = !!halt, held = !!cur?.odd && cur.pic === pic && !reading, any = !held && (!!cur?.text || !!box.value), here = cur?.pic === pic; if (!held) { lgs = null; odd.replaceChildren(); } two.querySelector(".wd-two").style.display = held ? "none" : "";
-    box.hidden = !any && !reading && !!cur; none.hidden = !(cur && !any && !reading && here && !held); none.firstChild.textContent = cur?.away ? "Nothing was read from this picture." : NONE; box.placeholder = reading ? "Reading the picture. The words will be here in a moment." : "";
+    const reading = !!halt, held = !!cur?.odd && cur.pic === pic && !reading, any = !held && (!!cur?.text || !!box.value), here = cur?.pic === pic; if (!held) { lgs = null; odd.replaceChildren(); } two.querySelector(".wd-two").style.display = held ? "none" : ""; main.closest(".run").hidden = held; // the bar at the foot must not cover the answers
+    const away = !!cur?.away && here && !reading; turnB.hidden = none.querySelector(".btn").hidden = away;
+    box.hidden = !any && !reading && !!cur; none.hidden = !(cur && !any && !reading && here && !held); none.firstChild.textContent = away ? `${STRANGE} Your picture is as it was.` : NONE; box.placeholder = reading ? "Reading the picture. The words will be here in a moment." : "";
     usable(); main.textContent = "Copy the words";
     back.hidden = !stash.length || reading; if (stash.length) { const s = stash.at(-1); back.textContent = s.text !== s.read ? "Bring back my text" : "Show the other text"; }
     draw(); list();

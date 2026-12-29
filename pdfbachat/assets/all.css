@@ -941,7 +941,8 @@ html[data-look=strong] .jm .btn[aria-pressed=true]:before{content:"✓"}html[dat
 .op-box{margin-bottom:14px}.op-box[hidden],.op-tip[hidden]{display:none}
 .paper .op-say{margin:0;font-size:22px;line-height:1.25;overflow-wrap:anywhere}.op-say b{font-weight:800}.op-say .bad{display:block}
 .op-row{display:flex;flex-direction:column;gap:8px;margin-top:12px}.op-row:empty{display:none}.op-row .btn{min-height:56px;font-size:19px}.op-row p.small{margin:2px 0 0;font-size:14px}
-.op-only #pt,.op-only #ps{display:none}.held .op-only #pt,.held .op-only #ps{display:block}
+.op-on #pt,.op-on #ps{display:none}.held .op-on #pt,.held .op-on #ps{display:block}.paper .op-also{margin:14px 0 0;font-size:15px}.op-also:empty{display:none}
+.op-on .pb button{background:var(--face);color:var(--ink);border:1.5px solid var(--ink);font-weight:600}.op-on .pb a{background:var(--bg);color:var(--ink)}
 .op-tip{margin-top:12px;padding-top:6px;border-top:1px solid var(--hair);display:flex;flex-flow:row wrap;gap:0 18px;align-items:center}.op-tip>p{flex-basis:100%}.paper .op-tip p{margin:6px 0 0;font-size:15px}.op-tip .lnk{min-height:44px}.op-tip>div{flex-basis:100%;font-size:15px}.op-tip ol{margin:4px 0 0;padding-inline-start:20px}.op-tip li{margin:4px 0}.op-tip .btn{margin-top:10px}
 .op-came{position:fixed;inset-inline-start:12px;bottom:12px;z-index:40;box-sizing:border-box;width:min(440px,calc(100vw - 24px));padding:16px;background:var(--face);color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:6px 8px 0 var(--sh);display:flex;flex-wrap:wrap;gap:10px}.op-came p{flex-basis:100%;margin:0;font-size:17px;overflow-wrap:anywhere}
 
@@ -1408,16 +1409,19 @@ html[data-size] .ed-nav output{width:auto;min-width:42px}html[data-size] .nc-pag
 
 /* "Put in order" on the desk: the list for sorting */
 .ds-open{display:flex;margin-top:4px}.ds-open[hidden]{display:none}.ds-open .lnk{min-height:44px}
-.ds-top{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ds-top .btn{min-height:44px;flex:1 1 110px}.paper .ds-top p.small{flex-basis:100%;margin:0;font-size:14px}.ds-end{margin-top:12px}.ds-end .btn{width:100%;min-height:52px;font-size:19px}
-.papers.ds-list{max-height:none;overflow:visible}.papers li.ds-li{display:flex!important;gap:6px;padding:4px 0;background:var(--face);position:relative}
-.ds-grip{flex:none;width:44px;min-height:60px;margin-inline-start:-10px;padding:0;border:0;background:none;color:inherit;border-radius:var(--br);display:grid;place-items:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.ds-grip:hover{background:var(--bg)}
+.ds-top{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ds-top .btn{min-height:44px;flex:1 1 110px}.paper .ds-top p.small{flex-basis:100%;margin:0;font-size:14px}.ds-end{margin-top:12px}.ds-end .btn{width:100%;min-height:52px;font-size:19px}
+.papers.ds-list{max-height:clamp(200px,calc(100dvh - 370px),560px);overflow:auto;padding-inline:3px;margin-inline:-3px}.papers li.ds-li{display:flex!important;gap:6px;padding:4px 0;background:var(--face);position:relative}
+.ds-grip{flex:none;width:44px;min-height:60px;margin-inline-start:-8px;padding:0;border:0;background:none;color:inherit;border-radius:var(--br);display:grid;place-items:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.ds-grip:hover{background:var(--bg)}
 .ds-grip i{width:18px;height:12px;background:linear-gradient(currentColor 0 0) 0 0/100% 2.5px no-repeat,linear-gradient(currentColor 0 0) 0 50%/100% 2.5px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 2.5px no-repeat}
 .ds-n{flex:none;min-width:20px;text-align:center;font-size:17px;font-variant-numeric:tabular-nums}
 .papers .ds-li :is(img,em){width:52px;height:68px}.ds-mid{flex:1;min-width:0}.papers .ds-mid>span{-webkit-line-clamp:3}.papers .ds-li small{display:block}.papers .ds-off :is(img,em){opacity:.62}
-.ds-ud{flex:none;display:grid;gap:4px}.ds-ud .ib{width:44px;height:44px;font-size:20px}.ds-ud .ib[aria-disabled=true]{opacity:.35;cursor:default}.ds-up{min-height:44px;font-size:14px}
+.ds-ud{flex:none;display:grid}.ds-ud .ib{width:44px;height:44px;font-size:22px;border-color:transparent;background:none;color:var(--ink)}.ds-ud .ib:hover:not([aria-disabled=true]){border-color:transparent;background:var(--bg)}.papers.ds-list button:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}.ds-ud .ib[aria-disabled=true]{opacity:.35;cursor:default}.ds-up{min-height:44px;font-size:14px}.ds-li:not(.ds-last,:focus-within) .ds-up{position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)}
 .ds-drag .ds-li{transition:transform .14s}.ds-drag .ds-on{transition:none;z-index:2;box-shadow:0 6px 18px var(--sh);outline:2px solid var(--acc);cursor:grabbing}.ds-drag .ds-on .ds-grip{cursor:grabbing}
 @media(prefers-reduced-motion:reduce){.ds-drag .ds-li{transition:none}}
 .ds-top[hidden],.ds-end[hidden]{display:none}
+.dk-more:has(.ds-open){display:flex;justify-content:space-between;gap:12px}.dk-more .ds-open{margin:0}
+@media(max-width:759px){.papers.ds-list{max-height:max(200px,calc(100dvh - 330px))}}
+.papers.ds-list~:not(.ds-end,.pb){display:none!important}
 
 /* Saved steps: buttons on the paper of the home desk, and the list of own recipes on the Workflow page. */
 .ys{margin-top:14px}.ys h3{margin:0 0 8px;font-size:15px;line-height:1.3}

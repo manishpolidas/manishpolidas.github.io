@@ -5,6 +5,7 @@ const { handTo, handed, toast } = ui, store = ui.desk; // store is missing for a
 const base = document.documentElement.dataset.base, desk = $("#desk"), paper = $("#paper"), pick = $("#pick"), say = $("#hand"), fine = matchMedia("(hover:hover) and (pointer:fine)").matches, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 /* PDFs opened from the computer: only where the browser can hand files to an installed site. This listens at once, because the browser says early that the site can be installed. */
 let O = null; const opener = "launchQueue" in window ? import("./lib/opened.js").then((m) => (O = m)).catch((e) => console.warn(e?.message || e)) : Promise.resolve(), canAdd = new Promise((r) => { if (fine) addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); r(e); }); });
+let K = null, S = null, sorting = false, synced = false; // stack.js: the order of the papers, and the list to change it
 let V = null, papers = [], held = null, ghost = null, tasks, steps;
 
 /* What each tool can open, by kind of file. Kinds not named here go to any tool in ANY. */
@@ -20,7 +21,7 @@ const names = () => tools.p ||= fetch(base + "tools.json").then((r) => r.json())
 
 /* ---------- Papers ---------- */
 // p: {key, f, k: kind, off: not ticked, st: "" | kept | over | full | gone, pic, tips}
-const on = () => papers.filter((p) => !p.off), paperOf = (key, f) => (V?.know(key, f), { key, f, k: kind(f), off: offs().includes(key), st: "" });
+const on = () => papers.filter((p) => !p.off), paperOf = (key, f) => (V?.know(key, f), { key, f, k: kind(f), off: offs().includes(key), st: "", t: f.lastModified });
 function put(list, quiet) {
   const fs = [...list].filter((f) => f.size); if (!fs.length) return;
   fs.forEach((f, i) => papers.push(paperOf(store?.key(i) || uid(), f))); keep(); if (fs.some((f) => kind(f) === "pdf")) opener.then(() => O?.visit());
@@ -31,13 +32,23 @@ const keepSay = el("p.small", { role: "status" }), keepBox = el("div.dk-keep", {
 /* Clearing deletes at once. Undo puts the papers back from this page's memory, so leaving the page leaves nothing behind. */
 function clear() { const l = papers; papers = []; draw(); $("#open").focus(); const back = V?.forget(l, true); later(() => store?.clear()); toast("The desk is clear.", { label: "Undo", run: async () => { (await (await back)?.());  for (const p of l) if (p.st === "kept") p.st = ""; papers = l.concat(papers); draw(); keep(); $("#papers input, #papers button")?.focus(); } }); }
 $("#paper .pb").after(keepBox);
+const sorter = el("div.ds-open", { hidden: true }, el("button.lnk", { type: "button", onclick: () => { sorting = true; draw(); $("#papers button").focus({ preventScroll: true }); } }, "Put in order")); $("#papers").before(sorter);
+/** A new order counts at once, in every tab. */
+const inOrder = (l) => { papers = l; if (synced) K?.note(papers); later(() => {}); state(); };
+/** Off the desk. Undo puts it back in its place. */
+function away(p) {
+  const i = papers.indexOf(p); if (i < 0) return; papers.splice(i, 1); draw(); ($$("#papers .ib")[Math.min(i, papers.length - 1)] || $("#open")).focus(); const back = V?.forget([p]); later(() => store?.del(p.key));
+  toast(`“${p.f.name}” is off the desk.`, { label: "Undo", run: async () => { (await (await back)?.()); if (p.st === "kept") p.st = ""; papers.splice(Math.min(i, papers.length), 0, p); draw(); keep(); ($$("#papers .ib")[i] || $("#papers button"))?.focus(); } });
+}
 function draw() {
   const n = papers.length; if (n === 1) papers[0].off = false;
   document.body.classList.toggle("has", !!n); paper.classList.toggle("full", !!n);
+  if (synced) K?.note(papers); if (n < 2 || !S) sorting = false; $("#papers").classList.toggle("ds-list", sorting); sorter.hidden = n < 2 || sorting || !S; if (S) S.top.hidden = S.end.hidden = !sorting;
   $("#papers").hidden = keepBox.hidden = !n; $("#open span").textContent = n ? "Add more" : "Open";
+  for (const p of papers) { p.pic ||= el("em", {}, (p.f.name.split(".").pop() || "").slice(0, 4).toUpperCase()); if (!p.asked) { p.asked = 1; peeks = peeks.then(() => papers.includes(p) && Promise.race([peek(p), new Promise((r) => setTimeout(r, 15000))])); } }
+  if (sorting) { S.draw(); return state(); }
   $("#papers").replaceChildren(...(n > 2 && !all && innerWidth < 760 ? [...papers].sort((a, b) => !!a.off - !!b.off) : papers).map((p) => { // the ticked ones first, when only two show
-    p.pic ||= el("em", {}, (p.f.name.split(".").pop() || "").slice(0, 4).toUpperCase()); if (!p.asked) { p.asked = 1; peeks = peeks.then(() => papers.includes(p) && Promise.race([peek(p), new Promise((r) => setTimeout(r, 15000))])); }
-    const name = el("span", {}, p.f.name, el("small", {}, size(p.f.size))), x = el("button.ib", { type: "button", "aria-label": "Remove " + p.f.name, onclick: () => { const i = papers.indexOf(p); papers.splice(i, 1); draw(); ($$("#papers .ib")[Math.min(i, papers.length - 1)] || $("#open")).focus(); V?.forget([p]); later(() => store?.del(p.key)); } }, "×"), old = V?.has(p.f) && el("button.lnk.vr-p", { type: "button", "aria-label": "Earlier versions of " + p.f.name, onclick: () => older(p) }, "Earlier versions");
+    const name = el("span", {}, p.f.name, el("small", {}, size(p.f.size))), x = el("button.ib", { type: "button", "aria-label": "Remove " + p.f.name, onclick: () => away(p) }, "×"), old = V?.has(p.f) && el("button.lnk.vr-p", { type: "button", "aria-label": "Earlier versions of " + p.f.name, onclick: () => older(p) }, "Earlier versions");
     if (n < 2) return el("li", {}, p.pic, name, old, x);
     return el("li", {}, el("label.dk-use", {}, el("input", { type: "checkbox", checked: !p.off, "aria-label": "Use " + p.f.name, onchange: (e) => { p.off = !e.target.checked; state(); } }), p.pic, name), old, x);
   }));
@@ -93,7 +104,8 @@ async function sync(fresh) {
   const got = await store.all().catch(() => null); if (!got) return;
   const have = new Set(got.map((x) => x[0])), n = papers.length; let ch = false;
   papers = papers.filter((p) => { if (p.st !== "kept" || have.has(p.key)) return true; if (store.expired(p.key)) { p.st = "gone"; return true; } return false; }); ch = papers.length !== n;
-  for (const [key, f] of got) if (!papers.some((p) => p.key === key)) { papers.push({ ...paperOf(key, f), st: "kept" }); ch = true; }
+  for (const [key, f] of got) if (!papers.some((p) => p.key === key)) { papers.push({ ...paperOf(key, f), st: "kept", t: 0 }); ch = true; }
+  if (K) { const l = K.arrange(papers); if (l.some((p, i) => p !== papers[i])) { papers = l; ch = true; } } synced = true;
   if (ch) draw(); else said();
 }
 const quiet = (fn) => (line = line.then(fn).catch((e) => console.warn(e)));
@@ -108,14 +120,14 @@ async function fits() { // of: the papers this tool would get
   const sc = saw("scan"), sw = saw("side"), up = saw("over"), big = pdf.filter((p) => p.f.size >= 5e6), join = ps.filter((p) => /pdf|pic/.test(p.k));
   add("ocr-pdf", pages(sc) ? "Page 1 looks like a scan" : "Looks like a scan", sc);
   add("rotate-pdf", sw.length ? "Sideways page" : "Upside-down page", sw.length ? sw.concat(up) : up);
-  if (pdf.length && join.length > 1) add("merge-pdf", plural(join.length, "paper"), join);
+  if (pdf.length && join.length > 1) add("merge-pdf", plural(join.length, "paper") + " in this order", join);
   add("compress-pdf", big.length > 1 ? `${big.length} large files` : `Large file, ${Math.round((big[0]?.f.size || 0) / 1048576) + " MB"}`, big);
   if (pdf.length > 3) add("quick-facts", `Look at all ${pdf.length}`, pdf);
   if (pdf.length > 2) add("search-pdfs", `Find a word in ${pdf.length} PDFs`, pdf);
   if (ps.length > 3) add("rename-files", `New names for ${ps.length} files`, ps);
   const pics = ps.filter((p) => p.k === "pic"); if (pics.length === 2) add("both-sides", "Front and back of a card", pics);
   add("watermark-pdf", "Say who this copy is for", pdf.filter((p) => /^card-copy/.test(p.f.name)));
-  for (const p of ps) for (const id of FITS[p.k] || []) if (!tip.some((x) => x.id === id)) tip.push({ id, of: ps.filter((q) => takes(id, q.k)) });
+  for (const p of ps) for (const id of FITS[p.k] || []) if (!tip.some((x) => x.id === id)) { const of = ps.filter((q) => takes(id, q.k)); tip.push({ id, of, why: id === "image-to-pdf" && of.length > 1 ? plural(of.length, "picture") + " in this order" : undefined }); }
   const show = tip.slice(0, 4), key = JSON.stringify(show.map((x) => [x.id, x.why, x.of?.map((p) => p.key)])) + ps.length;
   if (key === fitKey) return; fitKey = key;
   if (!show.length) { box.hidden = true; return box.replaceChildren(); }
@@ -140,7 +152,7 @@ async function peek(p) {
       } finally { d.loadingTask.destroy(); }
     }
     if (!src) return;
-    const im = el("img", { alt: "", src }); await im.decode(); p.pic.replaceWith(im); p.pic = im;
+    const im = el("img", { alt: "", src, draggable: false }); await im.decode(); p.pic.replaceWith(im); p.pic = im;
   } catch { /* the letters stay */ }
 }
 /** Sideways: nearly all words on the page run up, down or upside down as shown. Scan: no words at all, and pictures of a scan's sharpness fill the page. */
@@ -166,7 +178,7 @@ async function look(pg, v) {
 /* ---------- Tools ---------- */
 const nameOf = (a) => a.dataset.n || a.querySelector("b")?.textContent || a.textContent;
 async function use(a) {
-  const id = a.dataset.t, n = nameOf(a), ps = a.only || on();
+  const id = a.dataset.t, n = nameOf(a), got = a.only || on(), ps = got.every((p) => papers.includes(p)) ? papers.filter((p) => got.includes(p)) : got; // always in the order of the desk
   if (!ps.length) { drop(); draw(); return toast("Tick at least one paper first."); }
   if (!ps.some((p) => takes(id, p.k))) {
     drop(); draw(); const k = kinds(ps);
@@ -277,6 +289,8 @@ for (const d of drawers) d.querySelector("summary").addEventListener("click", ()
 addEventListener("hashchange", open); open();
 
 quiet(async () => { V = await ui.vers?.(); });
+/* The order comes before the papers. Without it the desk works as ever. */
+quiet(async () => { K = await import("./lib/stack.js"); S = K.stack({ ul: $("#papers"), papers: () => papers, set: inOrder, undo: (t, run) => toast(t, run && { label: "Undo", run }), done: () => { sorting = false; draw(); sorter.firstChild.focus(); } }); S.top.hidden = S.end.hidden = true; $("#papers").before(S.top); $("#papers").after(S.end); if (papers.length) draw(); });
 /* Papers from last time, then anything a tool put on the desk. Its results are ticked, the papers from before are not. */
 quiet(() => sync(true)); quiet(async () => { const fs = await handed(); if (!fs.length) return; for (const p of papers) p.off = true; put(fs, true); });
 // Back to a page the browser had set aside: the tool in the hand goes back, the papers stay unless their hour is over.

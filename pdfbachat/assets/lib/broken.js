@@ -1,10 +1,8 @@
 // Can the text be copied? Shows one line of each page beside what comes out when it is copied, reads wrong pages again from their picture, and repairs pasted text. The looking is in copyable.js, the new file in retext.js.
-import { el, openJs, render, out, stem, size, plural, tick, UserError, LANGS } from "./core.js";
+import { el, openJs, render, out, stem, size, plural, tick, UserError, LANGS, CODE, langName, sorted, keepLang, glue } from "./core.js";
 import { dropzone, meter, busy, results, toast, field } from "./ui.js";
 import { look, cut, reader, drop, mend, letters, BAD, script } from "./copyable.js";
 
-/** The languages of the reader, in their own letters. */
-const OWN = { eng: "English", hin: "हिन्दी", mar: "मराठी", ben: "বাংলা", guj: "ગુજરાતી", tam: "தமிழ்", tel: "తెలుగు", kan: "ಕನ್ನಡ" }, CODE = { eng: "en", hin: "hi", mar: "mr", ben: "bn", guj: "gu", tam: "ta", tel: "te", kan: "kn" };
 const MARK = { good: ["✓", "Good"], bad: ["!", "Wrong"], pic: ["▢", "Picture"], empty: ["–", "Empty"], fresh: ["✓", "New text"], hard: ["?", "Not readable"] };
 const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches, many = (n) => (n === 1 ? "1 page" : `${n} pages`);
 /** Text with every sign that has no letter drawn as a box. */
@@ -39,7 +37,10 @@ function mount(root) {
   const title = el("h3"), see = el("div.bl-see", { role: "img" }), get = el("p.bl-text", { dir: "auto" }), getT = el("h4"), again = bt("Show another line", () => { at++; draw(); }, ".ghost.small"), tick1 = el("input", { type: "checkbox", id: "bl-this", onchange: () => { cur.on = tick1.checked; show(); } }), tickL = el("label", { for: "bl-this" }, "Read this page again"), pick = el("div.fld.ck", {}, tickL, tick1), why = el("p.small.bl-why");
   const boxes = el("div.bl-boxes", { "aria-live": "polite" }, title, el("div.bl-box", {}, el("h4", {}, "What you see"), see), el("div.bl-box", {}, getT, get), why, again, pick);
   const work = el("section.step", { hidden: true }, answer, sub, lock, el("div.bl-two", {}, side, boxes), el("p.note", {}, "We compare the text with the picture of the page. A few wrong letters can stay unseen."));
-  const lang = el("fieldset.bl-langs", {}, el("legend", {}, "Which language is on the page?"), el("p.small", {}, "Choose only what is there. Each one makes reading slower."), el("div", {}, Object.keys(LANGS).map((k) => el("label", {}, el("input", { type: "checkbox", value: k, onchange: (e) => { e.target.checked ? langs.add(k) : langs.delete(k); show(); } }), el("span", { lang: CODE[k] || "" }, OWN[k] || LANGS[k]))))), no = el("p.small"), ask = el("section.step", { hidden: true }, el("h2", {}, "Read it again"), lang, no);
+  const near = el("div"), far = el("div"), box1 = (k) => el("label", {}, el("input", { type: "checkbox", value: k, onchange: (e) => { e.target.checked ? langs.add(k) : langs.delete(k); show(); } }), el("span", { lang: CODE[k] }, langName(k)));
+  /** The languages of the file and of the browser stand first, the others wait in a fold. */
+  const deal = () => { const [a, b] = sorted(), first = [...new Set([...langs, ...a])]; near.replaceChildren(...first.map(box1)); far.replaceChildren(...b.filter((k) => !first.includes(k)).map(box1)); };
+  const lang = el("fieldset.bl-langs", {}, el("legend", {}, "Which language is on the page?"), el("p.small", {}, "Choose only what is there. Each one makes reading slower."), near, el("details.plus", {}, el("summary", {}, "More languages"), far)), no = el("p.small"), ask = el("section.step", { hidden: true }, el("h2", {}, "Read it again"), lang, no);
   const go = bt("", () => act(), ""), half = bt("", save, ".ghost"), end = el("section.step.run", { hidden: true }, el("p.acts", {}, go, half), m.box);
   root.append(el("div.plate.work.bl", {}, el("section.step", {}, el("h2", {}, "1. Your file"), dz.box, file), pasted, work, ask, end), res);
 
@@ -67,7 +68,7 @@ function mount(root) {
   function linesOf(p) {
     const st = state(p); if (st === "fresh") {
       const r = p.r, k = r.scale, by = new Map(); for (const w of r.words) (by.get(w.line) || by.set(w.line, []).get(w.line)).push(w);
-      const ls = [...by.values()].map((ws) => ({ text: ws.map((w) => w.s).join(" "), n: letters(ws.map((w) => w.s).join("")), rot: r.rot, box: { x: Math.min(...ws.map((w) => w.x0)) / k, x2: Math.max(...ws.map((w) => w.x1)) / k, y: Math.max(...ws.map((w) => w.y1)) / k - ((ws[0].line.y1 - ws[0].line.y0) / k) * 0.22, size: Math.max(6, (ws[0].line.y1 - ws[0].line.y0) / k) } }));
+      const ls = [...by.values()].map((ws) => ({ text: ws.map((w, i) => w.s + (ws[i + 1] ? glue(w.s, ws[i + 1].s) : "")).join(""), n: letters(ws.map((w) => w.s).join("")), rot: r.rot, box: { x: Math.min(...ws.map((w) => w.x0)) / k, x2: Math.max(...ws.map((w) => w.x1)) / k, y: Math.max(...ws.map((w) => w.y1)) / k - ((ws[0].line.y1 - ws[0].line.y0) / k) * 0.22, size: Math.max(6, (ws[0].line.y1 - ws[0].line.y0) / k) } }));
       const old = p.lines.filter((l) => letters(l.s) || BAD.test(l.s)), place = (l) => { const i = old.findIndex((o) => Math.abs(o.y - l.box.y) < o.size && o.x < l.box.x2 && o.x2 > l.box.x); return i < 0 ? 999 - Math.min(l.n, 45) : i; }; return ls.sort((a, b) => place(a) - place(b));
     }
     return p.lines.filter((l) => !l.ang).map((l) => ({ text: l.s.trim(), rot: p.rot, box: l }));
@@ -94,7 +95,7 @@ function mount(root) {
     for (const q of ps) { const s = state(q), [a, b] = MARK[s]; q.b.dataset.s = s; q.mark.replaceChildren(el("i", { "aria-hidden": "true" }, a), b); q.b.setAttribute("aria-label", `Page ${q.i + 1}, ${b}${q.on && s !== "fresh" && s !== "hard" ? ", will be read again" : ""}`); q.b.classList.toggle("on", q.on); }
     const st = state(p); tick1.checked = p.on; pick.hidden = st === "empty"; tickL.textContent = p.state === "pic" ? "Read this page" : "Read this page again"; why.hidden = !(st === "hard" || (st === "good" && p.on) || (st === "bad" && p.bad.size && p.its.some((x) => letters(x.s) && !p.bad.has(x.f)))); why.textContent = st === "hard" ? "This cannot be read well." : st === "good" ? "The text of this page will be replaced by what is read from the picture." : "Only part of this page is wrong. The good text on it stays.";
     ask.hidden = !ps.some((q) => q.on); for (const i of lang.querySelectorAll("input")) i.checked = langs.has(i.value); const name = L.lang && !Object.values(CODE).includes(L.lang) && own(L.lang);
-    no.textContent = [name && `The file says that its language is ${name}. This page cannot read ${name} yet.`, "Not in the list? Then it cannot be read here yet. Languages in Latin letters, such as Spanish or French, can be read as English, but accents may be lost."].filter(Boolean).join(" ");
+    no.textContent = [name && `The file says that its language is ${name}. This page cannot read ${name} yet.`, "Not in the list? Then it cannot be read here yet. Other languages in Latin letters can be read as English, but accents may be lost."].filter(Boolean).join(" ");
     const all = left.length, wrong = left.every((q) => q.state === "bad") && all === ps.filter((q) => q.state === "bad").length;
     go.textContent = halted ? "Check again" : all ? (left.every((q) => q.state === "pic") ? (all === 1 ? "Read the picture" : `Read the ${all} pictures`) : ps.length < 2 ? "Read the page again" : wrong ? (all === 1 ? "Read the wrong page again" : "Read the wrong pages again") : `Read ${many(all)} again`) : "Save the PDF"; go.disabled = working || (all > 0 && !langs.size) || (!all && !done.length);
     half.hidden = !(all && done.length); half.disabled = working; half.textContent = `Save with ${many(done.length)}`; end.hidden = !(all || done.length || working); late();
@@ -113,13 +114,13 @@ function mount(root) {
     const f = F, me = ++run; halted = false; end.hidden = false; half.hidden = true; go.textContent = "Read again"; lockUp(true);
     try {
       m.set(0.02, "Opening"); if (f.wasLocked) { const o = await openJs(new Uint8Array(await f.file.arrayBuffer()), f.password); try { const p = await o.getPermissions(); shut = !!p && ![...p].includes(16); } finally { await o.loadingTask.destroy(); } }
-      doc = await openJs(f.bytes); const r = await look(doc, (p, t) => m.set(p, t)); m.done(); if (me !== run) return; L = r; langs = new Set([...r.langs].filter((k) => LANGS[k])); for (const p of L.pages) { p.on = p.state === "bad" || p.state === "pic"; p.lines = p.lines.filter((l) => l.s.trim()); }
+      doc = await openJs(f.bytes); const r = await look(doc, (p, t) => m.set(p, t)); m.done(); if (me !== run) return; L = r; langs = new Set([...r.langs].filter((k) => LANGS[k])); deal(); for (const p of L.pages) { p.on = p.state === "bad" || p.state === "pic"; p.lines = p.lines.filter((l) => l.s.trim()); }
       lockUp(false); work.hidden = false; rowOf(); choose(L.pages.find((p) => p.state === "bad") || L.pages.find((p) => p.state === "pic") || L.pages.find((p) => p.state === "good") || L.pages[0]); answer.focus({ preventScroll: true }); work.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
     } catch (e) { if (me !== run) return; if (m.stopping) { drop(); halted = true; } lockUp(false); doc = null; m.fail(e, f); go.textContent = "Check again"; halted = true; go.disabled = false; }
   }
   async function act() { if (working) return; if (halted) return check(); if (todo().length) return readAll(); return save(); }
   async function readAll() {
-    const list = todo(), k = key(), codes = Object.keys(LANGS).filter((x) => langs.has(x)), t0 = []; let i = 0; res.hidden = true; lockUp(true); const line = () => (list.length > 1 ? `Reading page ${list[i].i + 1}, ${i + 1} of ${list.length}` : "Reading the page") + (i > 1 ? `. ${ago((t0.reduce((a, b) => a + b, 0) / t0.length) * (list.length - i))[0].toUpperCase()}${ago((t0.reduce((a, b) => a + b, 0) / t0.length) * (list.length - i)).slice(1)}` : "");
+    const list = todo(), k = key(), codes = Object.keys(LANGS).filter((x) => langs.has(x)), t0 = []; let i = 0; keepLang(codes.join("+")); res.hidden = true; lockUp(true); const line = () => (list.length > 1 ? `Reading page ${list[i].i + 1}, ${i + 1} of ${list.length}` : "Reading the page") + (i > 1 ? `. ${ago((t0.reduce((a, b) => a + b, 0) / t0.length) * (list.length - i))[0].toUpperCase()}${ago((t0.reduce((a, b) => a + b, 0) / t0.length) * (list.length - i)).slice(1)}` : "");
     try {
       m.set(0.02, "Getting the text reader ready"); const { read } = await import("./retext.js"), w = await reader(codes.join("+"), (p) => { if (working && !m.stopping && i < list.length) m.set((i + p) / list.length, line()); });
       for (; i < list.length; i++) { const p = list[i], t = Date.now(); m.set(Math.max(0.02, i / list.length), line()); const r = await read(await doc.getPage(p.i + 1), p, w, p.state === "good"); p.r = { ...r, key: k }; t0.push(Date.now() - t); show(); lockUp(true); }

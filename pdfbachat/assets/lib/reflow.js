@@ -1,8 +1,8 @@
 // Reading view: a PDF page as one column of text, in the size the reader likes. book() works out the order, reading() is the screen, used by the PDF reader in study.js.
-import { el, items, rows, blocks, readPage, upright } from "./core.js";
+import { choices, langOptions, glue, el, items, rows, mirror, blocks, readPage, upright } from "./core.js";
 import { dialog, toast } from "./ui.js";
 import { ease, spaced } from "./ease.js";
-import { button, ocrOpts, keepLang } from "./kit.js";
+import { button, keepLang } from "./kit.js";
 import { merged } from "./office-out.js";
 
 /* ---------- From page to reading order ---------- */
@@ -150,11 +150,10 @@ function mend(list, body, hs) {
     let j = i + 1; while (j < main.length && (isPic(main[j]) || (main[j].runs && !main[j].head && main[j].size < a.size - 0.4))) j++;
     const b = main[j]; if (!flat(b) || b.bullet || b.align === "center" || Math.abs(b.size - a.size) > 0.6 || !(b.y < a.y2 || b.z !== a.z || (j > i + 1 && main.slice(i + 1, j).every(isPic)) || (b.y - a.y2 < a.size * 1.5 && (a.soft || b.soft || a.align === "right" || /[\p{L}\p{M}][-\u2010\u00AD]+\s*$/u.test(a.text))))) continue;
     if (!(/^["'“‘(\u00AD]?\p{Ll}/u.test(b.text) || (/^\p{Lo}/u.test(b.text) && /[\p{L}\p{M},]$/u.test(a.text) && a.n > 1))) continue;
-    const l = a.runs[a.runs.length - 1]; if (!/\s$/.test(l.s)) l.s += " "; b.runs[0].s = b.runs[0].s.trimStart(); a.runs.push(...b.runs); a.text += " " + b.text; a.y2 = b.y2; a.z = b.z; a.n += b.n; a.soft = b.soft; main.splice(j, 1); i--; o.pop();
+    const l = a.runs[a.runs.length - 1]; if (!/\s$/.test(l.s)) l.s += glue(l.s, b.text); b.runs[0].s = b.runs[0].s.trimStart(); a.runs.push(...b.runs); a.text += glue(a.text, b.text) + b.text; a.y2 = b.y2; a.z = b.z; a.n += b.n; a.soft = b.soft; main.splice(j, 1); i--; o.pop();
   }
   return o.concat(notes);
 }
-const flip = (its, d, w) => [its.map((i) => (i.ang ? i : { ...i, x: w - i.x - i.w })), { ...d, h: d.h.map((l) => ({ ...l, a: w - l.b, b: w - l.a })), v: d.v.map((l) => ({ ...l, p: w - l.p })), shapes: d.shapes.map((s) => ({ ...s, x: w - s.x2, x2: w - s.x })), pics: d.pics.map((s) => ({ ...s, x: w - s.x2, x2: w - s.x })) }];
 
 /** "Page 2", "2 of 9", "- 2 -": the number of this very page, alone at its edge. For files too short to compare pages. */
 const PAGE = new Set("page pg p of seite von página pagina pág de sur di sida side av af strona z стр страница из sayfa halaman dari trang पृष्ठ पेज का صفحة الصفحة صفحه من".split(" "));
@@ -187,14 +186,14 @@ export function book(d) {
     let its = r.items, draw = r.draw; const run = r.scanned ? [] : await running(i);
     if (run.length) { const gone = (t) => run.some((m) => (m.ang ? t.ang === m.ang && t.s === m.k && Math.abs(t.y - m.y) < 3 && Math.abs(t.x - m.x) < 3 : !t.ang && Math.abs(t.y - m.y) < 3 && t.x > m.x - 2 && t.x + t.w < m.x2 + 2)); out.gone = its.filter(gone); its = its.filter((t) => !gone(t)); }
     // Arabic and Urdu run from right to left: read the page as in a mirror, and turn the places back at the end.
-    const text = its.map((t) => t.s).join(""), rtl = (text.match(/[\u0590-\u08FF\uFB1D-\uFEFC]/g) || []).length > chars(text) * 0.4; if (rtl) [its, draw] = flip(its, draw, w);
+    const text = its.map((t) => t.s).join(""), rtl = (text.match(/[\u0590-\u08FF\uFB1D-\uFEFC]/g) || []).length > chars(text) * 0.4; if (rtl) [its, draw] = mirror(its, draw, w);
     its = attach(its);
     const sizes = {}; for (const t of its) if (t.s.trim()) sizes[t.size.toFixed(1)] = (sizes[t.size.toFixed(1)] || 0) + t.s.length;
     const body = +(Object.entries(sizes).sort((p, q) => q[1] - p[1])[0]?.[0] || 11);
     its = dropCap(its, body);
     // Words that lie unseen under a scan come in uneven sizes: those near the usual size take it.
     const under = draw.ink.length && draw.ink.filter((k) => k.hidden).length > draw.ink.length * 0.6 || draw.pics.reduce((n, p) => n + (p.x2 - p.x) * (p.y2 - p.y), 0) > w * h * 0.7; if (under) its = its.map((t) => (t.size > body * 0.62 && t.size < body * 1.45 ? { ...t, size: body, bold: false } : { ...t, bold: false }));
-    let list = (await blocks(pg, { its, draw, pics: true })).blocks;
+    let list = (await blocks(pg, { its, draw, pics: true, mirrored: true })).blocks;
     const atoms = list.filter((b) => b.type === "pic" || b.ruled != null), rest = its.filter((t) => !t.ang && t.s.trim() && !atoms.some((q) => holds(q, t))), zs = zones(rest, atoms, 0, w);
     if (zs.length > 1) {
       // Each column on its own. One far word in the usual size tells blocks() what is a heading here.
@@ -204,11 +203,11 @@ export function book(d) {
       const at = { h: draw.h.map((s) => home((s.a + s.b) / 2, s.p)), v: draw.v.map((s) => home(s.p, (s.a + s.b) / 2)), shapes: draw.shapes.map((s) => home((s.x + s.x2) / 2, (s.y + s.y2) / 2)), pics: draw.pics.map((s) => home((s.x + s.x2) / 2, (s.y + s.y2) / 2)) };
       for (let n = 0; n < zs.length; n++) {
         const z = zs[n], dz = { ...draw }; z.its = z.its.map((t) => ({ ...t })); closeGaps(z.its); for (const k in at) dz[k] = draw[k].filter((_, m) => at[k][m] === n);
-        l.push(...(await blocks(pg, { its: [...z.its, ...its.filter((t) => !t.ang && z.atoms.some((q) => holds(q, t))), mark], draw: dz, pics: true })).blocks.filter((b) => !b.turned).map((b) => ({ ...b, z: n })));
+        l.push(...(await blocks(pg, { its: [...z.its, ...its.filter((t) => !t.ang && z.atoms.some((q) => holds(q, t))), mark], draw: dz, pics: true, mirrored: true })).blocks.filter((b) => !b.turned).map((b) => ({ ...b, z: n })));
       }
       list = l.concat(side);
     }
-    else { const l = its.map((t) => ({ ...t })); if (closeGaps(l)) list = (await blocks(pg, { its: l, draw, pics: true })).blocks; }
+    else { const l = its.map((t) => ({ ...t })); if (closeGaps(l)) list = (await blocks(pg, { its: l, draw, pics: true, mirrored: true })).blocks; }
     // The same banner on page after page is shown the first two times only.
     const far = (b) => b.type === "pic" && !b.words && (b.y2 < h * 0.16 || b.y > h * 0.84), box = (b) => [b.x, b.y, b.x2, b.y2].map((v) => Math.round(v / 3)).join(); const seen = [...new Set(list.filter(far).map(box))].filter((k) => { const l = (banners[k] ||= new Set()); l.add(i); return l.size > 2; });
     list = list.filter((b) => b.type !== "pic" || !list.some((q) => q !== b && isPic(q) && b.x > q.x - 2 && b.x2 < q.x2 + 2 && b.y > q.y - 2 && b.y2 < q.y2 + 2 && (q.type === "table" || (q.x2 - q.x) * (q.y2 - q.y) > (b.x2 - b.x) * (b.y2 - b.y))));
@@ -335,7 +334,7 @@ export function reading({ box, at, go, night, langs, start: how = () => "" }) {
   }
   /** A page that is only a picture. */
   function scan(s, r, tried) {
-    const pic = figure(s, r, r.list[0]), lang = el("select", { "aria-label": "Language of the scan", onchange: () => keepLang(lang.value) }, [...langs.options].map((o) => el("option", { value: o.value, selected: o.value === (r.old && langs.value === "eng" ? "hin+eng" : langs.value) }, o.textContent))), m = el("span.small", { role: "status" });
+    const pic = figure(s, r, r.list[0]), lang = el("select", { "aria-label": "Language of the scan", onchange: () => keepLang(lang.value) }, choices(langOptions(), r.old && langs.value === "eng" ? "hin+eng" : langs.value)), m = el("span.small", { role: "status" });
     const b = button("Read the words", async () => { b.disabled = lang.disabled = true; const me = run, l = lang.value; m.textContent = "Reading…"; await make(s, { langs: l, onProgress: (x) => (m.textContent = `Reading, ${Math.round(x * 100)}%`) }); if (me === run && !s.body.querySelector(".rfask")) { scans = l; for (const q of secs) if (q !== s && q.body.querySelector(".rfask")) { q.job = null; q.el.classList.add("rfwait"); } sc.focus({ preventScroll: true }); pump(); } }, "");
     return [el("div.rfask", {}, el("p", {}, tried ? "No words could be read on this page." : r.old ? "This page uses an old font whose letters cannot be read. Read its words from the picture." : "This page is a picture. Read its words first."), el("div.acts", {}, lang, b), m, el("p.small", {}, `${[...langs.options].length > 1 ? "Only the languages in this list can be read from a picture. " : ""}Until then it is shown as it is.`)), pic];
   }

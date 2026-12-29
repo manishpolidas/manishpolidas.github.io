@@ -1,5 +1,5 @@
 // Read aloud, count words, and a plain reader.
-import { el, $, $$, out, download, openJs, render, items, readPage, pages, plural, stem, esc, uid, UserError } from "./core.js";
+import { langSelect, glue, el, $, $$, out, download, openJs, render, items, readPage, pages, plural, stem, esc, uid, UserError } from "./core.js";
 import { fields, toast } from "./ui.js";
 import { shell, button, readDoc, plainText, sentences, job, meter, WORD, isStop, viewRect, reader, ocrOpts, ocrNote, keepLang } from "./kit.js";
 import { reading } from "./reflow.js";
@@ -141,7 +141,7 @@ const view = { mount(root) {
   const ab = button("Add up numbers", () => sum(!adding), ".ghost.small.aubtn", { "aria-pressed": "false" });
   const bar = el("div.tools", {}, thumbs, ib("‹", "Previous page", () => goto(cur - 1)), num, of, ib("›", "Next page", () => goto(cur + 1)), el("span.sep"), ib("−", "Zoom out", () => zoom(1 / 1.2)), pct, ib("+", "Zoom in", () => zoom(1.2)), button("Fit width", () => { fit = "width"; layout(); }), button("Fit page", () => { fit = "page"; layout(); }), ib("↻", "Turn pages", () => { rot = (rot + 90) % 360; layout(); if (!side.hidden) drawSide(true); }), el("span.sep"), ab, nb, fs, button("Print", print));
   const bar2 = el("div.tools.vwfind", {}, find, button("Find", () => search()), ib("↑", "Previous match", () => step(-1)), ib("↓", "Next match", () => step(1)), fnote);
-  const lg = el("select", { "aria-label": "Language of the scan", onchange: () => keepLang(lg.value) }, ocrOpts()[1].options.map(([v, l]) => el("option", { value: v, selected: v === ocrOpts()[1].def }, l))), ocrBox = el("div.tools.vwfind", { hidden: true }, el("span.small", {}, "Some pages are scans."), lg, button("Read them with OCR and search", () => { scans = true; texts = []; ocrBox.hidden = true; gen2++; search(); }));
+  const lg = langSelect({ "aria-label": "Language of the scan", onchange: () => keepLang(lg.value) }), ocrBox = el("div.tools.vwfind", { hidden: true }, el("span.small", {}, "Some pages are scans."), lg, button("Read them with OCR and search", () => { scans = true; texts = []; ocrBox.hidden = true; gen2++; search(); }));
   const box = el("div.vw", { hidden: true }, bar, bar2, ocrBox, el("div.vwbody", {}, side, scr)), m = meter();
   sh.plate.append(m.box, box);
   const rf = reading({ box, langs: lg, night: () => nb.click(), start: () => (adding ? "no" : easy() ? "easy" : ""), at: () => { const p = pgs[cur - 1]; return [cur, Math.max(0, (scr.scrollTop - p.el.offsetTop) / (p.el.offsetHeight || 1))]; }, go: (n, y) => { layout(); goto(n); scr.scrollTop += y * pgs[cur - 1].el.offsetHeight; } });
@@ -211,7 +211,7 @@ const view = { mount(root) {
   function textOf(i) {
     return (texts[i] ||= (async () => {
       const r = scans ? await readPage(await d.getPage(i + 1), { ocr: "auto", langs: lg.value, onProgress: (x) => (fnote.textContent = `Reading page ${i + 1} with OCR, ${Math.round(x * 100)}%`) }) : await d.getPage(i + 1).then(async (pg) => ({ ...(await items(pg)), page: pg }));
-      let s = ""; const at = []; for (const x of r.items) { at.push(s.length); s += x.s + (x.eol || r.scanned ? " " : ""); }
+      let s = ""; const at = []; r.items.forEach((x, k) => { at.push(s.length); s += x.s + (x.eol || r.scanned ? glue(x.s, r.items[k + 1]?.s || "") : ""); });
       return { its: r.items, s: s.toLowerCase(), at, vp: r.page.getViewport({ scale: 1 }), scanned: r.scanned };
     })());
   }

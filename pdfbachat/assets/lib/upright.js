@@ -1,5 +1,5 @@
 // Rotate PDF: finds the pages that lie sideways or upside down. Pages with real text are told by their text, scans by the look of their lines, and the text reader is only asked when that is not enough.
-import { $$, el, render, canvasOf, loadImage, drawn, ocr, plural, tick } from "./core.js";
+import { $$, el, render, canvasOf, loadImage, drawn, ocr, breadth, startLangs, plural, tick } from "./core.js";
 import { toast } from "./ui.js";
 
 /* ---------- What the page looks like ---------- */
@@ -124,7 +124,7 @@ function wipe(c, across, down) {
 /** Reads the same lines each way: real words come out one way only. */
 async function read(shot, r, reader) {
   const c = await shot(2200), late = () => performance.now() > t0 + 10000, W = c.width, H = c.height, up = r.ask[0] % 180; wipe(c, up ? 90 : 300, up ? 300 : 90);
-  const score = async (w, by, box) => { const data = await w(spin(c, by, box)); if (!data) return null; let n = 0, s = 0; for (const b of data.blocks || []) for (const p of b.paragraphs) for (const l of p.lines) for (const x of l.words) { const t = x.text.replace(/[^\p{L}\p{M}]/gu, ""); if (/^[\d.,/-]{6,}$/.test(x.text) && x.confidence > 80) { n++; s += 4; } else if (t.length > 2 && x.confidence > 60 && t.length > x.text.length * 0.6) { n++; s += ((x.confidence - 50) / 50) * Math.min(10, t.length); } } return { by, n, s }; };
+  const score = async (w, by, box) => { const data = await w(spin(c, by, box)); if (!data) return null; let n = 0, s = 0; for (const b of data.blocks || []) for (const p of b.paragraphs) for (const l of p.lines) for (const x of l.words) { const t = x.text.replace(/[^\p{L}\p{M}]/gu, ""); if (/^[\d.,/-]{6,}$/.test(x.text) && x.confidence > 80) { n++; s += 4; } else if (breadth(t) > 2 && x.confidence > 60 && t.length > x.text.length * 0.6) { n++; s += ((x.confidence - 50) / 50) * Math.min(10, t.length); } } return { by, n, s }; };
   let t0 = Infinity; const band = r.band.map((v, i) => Math.round(v * (i % 2 ? H : W)));
   // The busiest lines first, then the same in the other script, then the whole page.
   for (const [hi, box] of [[r.hindi, band], [!r.hindi, band], [r.hindi, undefined]]) {
@@ -133,10 +133,12 @@ async function read(shot, r, reader) {
   }
   return null;
 }
+/** Letters without the bar of Hindi: English, with the language that is read most here. */
+const other = () => [...startLangs().filter((k) => !/^(eng|hin|mar|ben|guj|tam|tel|kan)$/.test(k)).slice(0, 1), "eng"].join("+");
 /** The text reader, loaded when first asked for. A picture full of noise can keep it busy for a minute, so each reading has a limit; then, or on stop, it is let go and the answer is null. */
 export function readers(limit = 12000) {
   const w = {}; let halt = () => {}; const me = { bad: false, off: false,
-    async get(hi) { const k = hi ? 1 : 0; let q; if (me.bad) throw new Error("no text reader"); try { q = await (w[k] ||= ocr(hi ? "hin+eng" : "eng")); } catch (e) { delete w[k]; me.bad = true; throw e; }
+    async get(hi) { const k = hi ? 1 : 0; let q; if (me.bad) throw new Error("no text reader"); try { q = await (w[k] ||= ocr(hi ? "hin+eng" : other())); } catch (e) { delete w[k]; me.bad = true; throw e; }
       return async (c) => { if (me.off) return null; let t; const r = await Promise.race([q.recognize(c, {}, { blocks: true }).then((x) => x.data, () => null), new Promise((ok) => { halt = () => ok(null); t = setTimeout(halt, limit); })]); clearTimeout(t); if (!r) { delete w[k]; q.terminate().catch(() => {}); } return r; }; },
     end() { me.off = true; halt(); for (const k in w) { w[k].then((q) => q.terminate(), () => {}); delete w[k]; } } }; return me;
 }

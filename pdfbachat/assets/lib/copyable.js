@@ -1,5 +1,5 @@
 // Can the text of a PDF be copied? Finds letters that come out wrong, by their signs and by reading a few lines of the picture, and repairs known mix-ups in pasted text. The page: broken.js.
-import { L, el, openJs, content, upright, drawn, render, canvasOf, ocr, UserError } from "./core.js";
+import { L, el, openJs, content, upright, drawn, render, canvasOf, ocr, UserError, ISO, langFiles, langOrder, startLangs, undrawn } from "./core.js";
 import { clean } from "./words.js";
 
 const count = (s, re) => (s.match(re) || []).length, norm = (n) => String(n || "").replace(/[^A-Za-z0-9]/g, "");
@@ -60,8 +60,19 @@ export function mend(s, all = true) {
 /* ---------- Signs of wrong letters ---------- */
 const SCRIPTS = ["Latin", "Greek", "Coptic", "Cyrillic", "Armenian", "Hebrew", "Arabic", "Devanagari", "Bengali", "Gurmukhi", "Gujarati", "Oriya", "Tamil", "Telugu", "Kannada", "Malayalam", "Sinhala", "Georgian", "Ethiopic"].map((n) => [n, new RegExp(`\\p{Script=${n}}`, "u"), new RegExp(`\\p{Script=${n}}`, "gu")]);
 /** Languages the reader has, by script. */
-export const READS = { Latin: "eng", Devanagari: "hin", Bengali: "ben", Gujarati: "guj", Tamil: "tam", Telugu: "tel", Kannada: "kan" };
-export const script = (s) => SCRIPTS.map(([n, , g]) => [count(s, g), n]).sort((a, b) => b[0] - a[0]).filter((x) => x[0])[0]?.[1] || "";
+export const READS = { Latin: "eng", Cyrillic: "rus", Arabic: "ara", Han: "chi_sim", Japanese: "jpn", Hangul: "kor", Devanagari: "hin", Bengali: "ben", Gujarati: "guj", Tamil: "tam", Telugu: "tel", Kannada: "kan" };
+export const script = (s) => {
+  const han = count(s, /\p{Script=Han}/gu), kana = count(s, /[\p{Script=Hiragana}\p{Script=Katakana}]/gu); // Japanese mixes its own letters with Chinese ones
+  return [...SCRIPTS.map(([n, , g]) => [count(s, g), n]), [han + kana, kana * 8 > han ? "Japanese" : "Han"], [count(s, /\p{Script=Hangul}/gu), "Hangul"]].sort((a, b) => b[0] - a[0]).filter((x) => x[0])[0]?.[1] || "";
+};
+/** Short words that stand in nearly every sentence of a language in Latin letters. */
+const OFTEN = Object.entries({ eng: "the and of to in is that for", spa: "el los las del una por con que en y se", fra: "le les des est une dans pour que et du la au", deu: "der die und das ist nicht ein mit den von zu", por: "os uma não para com do da em que as no ao", ita: "il che della di per non sono gli una del e", nld: "het een van en dat niet de is op te", pol: "i w na się nie jest z do oraz są", tur: "ve bir bu için ile olarak de da olan", ind: "yang dan di untuk dengan ini dari pada adalah", vie: "và của là cho không các có được một trong" }).map(([k, w]) => [k, new Set(w.split(" "))]);
+/** The language of a text, as a code of the reader. "" when it cannot be told. */
+export function tongue(s) {
+  const sc = script(s); if (sc === "Cyrillic") return count(s, /[іїєґ]/gi) > letters(s) * 0.01 ? "ukr" : "rus"; if (sc !== "Latin") return READS[sc] || "";
+  const own = (re) => count(s.normalize("NFC"), re) > letters(s) * 0.02; if (own(/[ơưăđ\u1EA0-\u1EF9]/gi)) return "vie"; if (own(/[ğşıİ]/g)) return "tur"; if (own(/[ąęłśżźń]/gi)) return "pol";
+  const w = s.toLowerCase().normalize("NFC").match(/[\p{L}\p{M}]+/gu) || [], l = OFTEN.map(([k, set]) => [w.filter((x) => set.has(x)).length, k]).sort((a, b) => b[0] - a[0]); return w.length > 7 && l[0][0] > w.length * 0.08 && l[0][0] > l[1][0] * 1.2 ? l[0][1] : "";
+}
 /** Latin letters that hardly look like any language. Only a hint: codes and short names look like this too. 0 to 1 */
 export function odd(s) {
   const all = (s.match(/\S+/g) || []).filter((w) => !/:\/\/|@|www\./.test(w)), ws = all.flatMap((w) => w.match(/\p{Script=Latin}[\p{Script=Latin}\p{M}]{3,}/gu) || []).filter((w) => w !== w.toUpperCase() || all.length > 12); if (count(s, /\p{Script=Latin}/gu) < 12) return 0;
@@ -94,9 +105,8 @@ export function alike(a, b) {
 let eng = null;
 export const drop = () => { const e = eng; eng = null; e?.w.then((w) => w.terminate(), () => {}); };
 export async function reader(langs, tell) {
-  if (eng) eng.tell = tell; if (eng?.langs === langs) return eng.w; const no = new UserError("The text reader did not load. Check your connection and try again.");
-  for (const l of langs.split("+")) { const r = await fetch(new URL(`../vendor/tesseract/lang/${l}.traineddata.gz`, import.meta.url)).catch(() => null); if (!r?.ok) throw no; await r.arrayBuffer().catch(() => { throw no; }); }
-  const old = eng, e = (eng = { langs, tell }); e.w = old ? old.w.then(async (w) => { await w.reinitialize(langs); return w; }) : ocr(langs, (p) => e.tell?.(p)); e.w.catch(() => { if (eng === e) eng = null; }); return e.w;
+  langs = langOrder(langs); if (eng) eng.tell = tell; if (eng?.langs === langs) return eng.w; await langFiles(langs);
+  const old = eng, e = (eng = { langs, tell }); e.w = old ? old.w.then(async (w) => { await w.reinitialize(langs); w.langs = langs; return w; }) : ocr(langs, (p) => e.tell?.(p)); e.w.catch(() => { if (eng === e) eng = null; }); return e.w;
 }
 
 /* ---------- Looking at a file ---------- */
@@ -132,7 +142,7 @@ async function page(raw, i, fonts) {
   for (const x of its) {
     x.f = fonts.names[x.id];
     // Arabic and Hebrew kept as drawn shapes come in the order of drawing. Other readers turn them round, so this one does too.
-    if (/[\uFB1D-\uFDFF\uFE70-\uFEFC]/.test(x.s) && !/[\u0590-\u06FF]/.test(x.s)) x.s = [...x.s].reverse().join("").normalize("NFKC").replace(/\d[\d.,/]*\d/g, (d) => [...d].reverse().join(""));
+    x.s = undrawn(x.s);
   }
   const p = { i, w: vp.width, h: vp.height, rot: vp.rotation, its, lines: linesOf(its), n: letters(its.map((x) => x.s).join("")), state: "good" };
   for (const l of p.lines) for (const x of l.its) { const f = (fonts.by[x.id] ||= { name: x.f, s: [], at: [] }); f.s.push(x.s, x.eol ? "\n" : ""); }
@@ -159,17 +169,17 @@ export async function cut(pg, rot, { x, x2, y, size }, scale) {
 async function compare(doc, fonts, set) {
   const todo = [], twins = new Map();
   for (const f of Object.values(fonts.by)) {
-    if (f.bad || PICS.test(f.name)) continue; const key = f.name + "|" + f.text; if (twins.has(key)) { twins.get(key).push(f); continue; } twins.set(key, []); const sc = script(f.text), lang = READS[sc]; if (!lang || letters(f.text) < 6) continue; const l = f.at.filter((a) => script(a.s) === sc).sort((a, b) => b.n - a.n), one = l[0], two = l.find((a) => a.i !== one.i && a.n > 14) || l[1]; if (one) todo.push({ f, lang, odd: Math.max(odd(f.text), sc !== "Latin" ? 0 : moved(f.text) ? 0.6 : like(f.text) < 0.2 ? 0.35 : 0), at: [one, two].filter(Boolean), key });
+    if (f.bad || PICS.test(f.name)) continue; const key = f.name + "|" + f.text; if (twins.has(key)) { twins.get(key).push(f); continue; } twins.set(key, []); const sc = script(f.text), lang = sc === "Cyrillic" ? tongue(f.text) : READS[sc]; if (!lang || letters(f.text) < 6) continue; const l = f.at.filter((a) => script(a.s) === sc).sort((a, b) => b.n - a.n), one = l[0], two = l.find((a) => a.i !== one.i && a.n > 14) || l[1]; if (one) todo.push({ f, lang, odd: Math.max(odd(f.text), sc !== "Latin" ? 0 : moved(f.text) ? 0.6 : like(f.text) < 0.2 ? 0.35 : 0), at: [one, two].filter(Boolean), key });
   }
   todo.sort((a, b) => b.odd - a.odd || letters(b.f.text) - letters(a.f.text)); const sure = todo.filter((t) => t.odd > 0.3).length, list = [...todo.slice(0, Math.min(40, sure)), ...todo.slice(sure, sure + 20)].sort((a, b) => (a.lang < b.lang ? -1 : a.lang > b.lang ? 1 : 0)); let done = 0;
   for (const t of list) {
     set(done++ / list.length); let wrong = 0, right = false;
-    const w = await reader(t.lang === "eng" ? "eng" : t.lang); await w.setParameters({ tessedit_pageseg_mode: "7", user_defined_dpi: "200" });
+    const w = await reader(t.lang); await w.setParameters({ tessedit_pageseg_mode: "7", user_defined_dpi: "200" });
     for (const a of t.at) {
       const pg = await doc.getPage(a.i + 1), rot = (await upright(pg)).getViewport({ scale: 1 }).rotation, c = clean(await cut(pg, rot, a.box, Math.min(6, Math.max(2, 34 / a.box.size)))), { data } = await w.recognize(c, {}, { text: true }), read = data.text || "", n = letters(read), conf = data.confidence || 0; c.width = 0;
       const same = alike(a.s, read), fixed = mend(a.s, false); if (fixed?.n > 1 && alike(fixed.text, read) > same && conf > 50) { wrong = 2; break; }
       if (same >= 0.6) { right = true; t.f.ok = same > 0.85 && !BAD.test(t.f.text); break; }
-      if (n >= letters(a.s) * 0.35 && conf > 62) { wrong++; t.f.latin = true; } else if (t.odd > 0.3) wrong++; else right = true;
+      if (n >= letters(a.s) * 0.35 && conf > 62) { wrong++; t.f.latin = true; t.f.read = (t.f.read || "") + " " + read; } else if (t.odd > 0.3) wrong++; else right = true;
     }
     if (!right && wrong) t.f.bad = true;
   }
@@ -198,11 +208,14 @@ export async function look(doc, set) {
   return { pages, blind, lang: info.split("-")[0].toLowerCase(), langs: guess(isBad, good, info) };
 }
 const worth = (l, p) => { const s = l.its.filter((x) => p.bad?.has(x.f) || !p.bad?.size).map((x) => x.s).join(""), n = s.replace(/\s/g, "").length; return l.ang ? -1 : Math.min(n, 40) - (n > 90 ? 20 : 0) + (BAD.test(s) ? 5 : 0); };
-const ISO = { en: "eng", hi: "hin", mr: "mar", bn: "ben", gu: "guj", ta: "tam", te: "tel", kn: "kan" };
 function guess(bad, good, info) {
-  const s = new Set(), sc = READS[script(good + bad.map((f) => f.text).join(" ").replace(/\p{Script=Latin}/gu, ""))], add = (l) => l && s.add(l), short = (x) => ISO[x.split("-")[0].toLowerCase()];
+  const s = new Set(), rest = (good + bad.map((f) => f.text).join(" ")).replace(/\p{Script=Latin}/gu, ""), sc = READS[script(rest)] === "rus" ? tongue(rest) : READS[script(rest)], add = (l) => l && s.add(l), short = (x) => ISO[x.split("-")[0].toLowerCase()];
   add(short(info)); if (sc !== "eng" && !(sc === "hin" && s.has("mar"))) add(sc); for (const f of bad) add(/krut|devlys|chanakya|shusha|shivaji|mangal|nirmala|devanagari/i.test(f.name) ? "hin" : /bamini|tamil|latha/i.test(f.name) ? "tam" : null);
-  if (!s.size) add(bad.some((f) => f.latin) ? "eng" : short(navigator.language || "")); s.add("eng"); return s;
+  // A known mix-up, such as Russian kept in an old way, tells the language once it is put right.
+  for (const f of bad) { const m = mend(f.text.slice(0, 1500)), k = m && tongue(m.text); if (k && k !== "eng" && m.text !== f.text) add(k); }
+  // Latin letters: the words say which language it is, else the languages of the browser do.
+  const words = tongue(good + " " + bad.map((f) => f.read || "").join(" ")), mine = startLangs().filter((k) => k !== "eng"), latin = (k) => OFTEN.some((x) => x[0] === k);
+  if (!s.size) { if (latin(words)) add(words); else if (bad.some((f) => f.latin)) add(mine.find(latin)); else mine.forEach(add); } s.add("eng"); return s;
 }
 
 /* ---------- The line on other pages ---------- */

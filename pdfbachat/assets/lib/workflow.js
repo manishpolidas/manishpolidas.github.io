@@ -27,7 +27,7 @@ function mount(root, tool, all) {
   async function push(id, val) {
     let d; try { d = await def(id); } catch { d = null; }
     if (!d?.run) return toast(`${nm(id)} cannot run in a workflow.`);
-    const f = fields((d.opts || []).filter((o) => o.id !== "files")); for (const k in val || {}) try { f.set(k, val[k]); } catch {}
+    const f = fields((d.opts || []).filter((o) => o.id !== "files")); for (const k in val || {}) try { f.set(k, val[k]); } catch {} if (val && "l_eng" in val) for (const o of d.opts) if (/^l_/.test(o.id) && !(o.id in val)) f.set(o.id, false); // languages that came later stay off in an old workflow
     steps.push({ id, d, f }); draw();
   }
   function draw() {

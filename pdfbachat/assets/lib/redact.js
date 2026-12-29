@@ -1,5 +1,5 @@
 // Redact: find private details, then rebuild every page as a flat picture with the boxes burned in.
-import { el, uid, L, UserError, openJs, items, render, toBytes, rgbOf, plural, stem, out, tick, seen, ocr, ocrWords, LANGS } from "./core.js";
+import { el, uid, L, UserError, openJs, items, render, toBytes, rgbOf, plural, stem, out, tick, seen, ocr, ocrWords, langSelect, keepLang, glue } from "./core.js";
 import { fields, meter, errorText } from "./ui.js";
 import { viewer, editor, desk, offsets, exact } from "./editor.js";
 
@@ -67,7 +67,7 @@ export function lay(its) {
       let end = null, last = null;
       for (const i of r.its.sort((p, q) => p.u - q.u)) {
         if (last && last.s === i.s && Math.abs(last.u - i.u) < 1.5) continue; // printed twice for a bold look
-        if (last) { const g = i.u - end, gap = g > 1.3 * Math.max(6, Math.min(i.size, last.size)) ? "\t" : g > i.size * 0.16 || g < -i.size * 0.4 || i.ocr ? " " : ""; text += gap; for (const _ of gap) chars.push(null); }
+        if (last) { const g = i.u - end, gap = g > 1.3 * Math.max(6, Math.min(i.size, last.size)) ? "\t" : g > i.size * 0.16 || g < -i.size * 0.4 || i.ocr ? (i.ocr && g < i.size * 0.9 ? glue(text, i.s) : " ") : ""; text += gap; for (const _ of gap) chars.push(null); }
         i.off ||= offsets(i); for (let k = 0; k < i.s.length; k++) chars.push([i, k]); text += i.s; end = Math.max(end ?? -1e9, i.u + i.w); last = i;
       }
       text += "\n"; chars.push(null);
@@ -163,7 +163,7 @@ export default {
           tools: { select: { name: "Move", hint: "Move or resize the boxes you drew. Click a found item to mark or unmark it." }, box: { name: "Draw box", how: "drag", stay: true, keep: true, noclick: true, hint: "Drag over anything to hide it. Click a found item to mark or unmark it.", make: (o) => ({ ...o, ...BOX }) } },
           types: { box: { name: "Box", min: 3, handles: ["nw", "n", "ne", "e", "se", "s", "sw", "w"], props: () => [], view: () => [el("i.rb")] } } } });
         const wordsIn = el("textarea", { rows: "3", placeholder: "One per line, such as a name", "aria-label": "Words to find" }), whole = el("input", { type: "checkbox" }), rx = el("input", { type: "checkbox" }), bad = el("p.bad", { hidden: true, role: "alert" }), found = el("div.rd-list"), st = el("p.small", { role: "status" }), m = meter({ stop: true });
-        const langs = el("select", { "aria-label": "Language on the page" }, [["eng", "English"], ["eng+hin", "English and Hindi"], ...Object.entries(LANGS).filter(([k]) => !/eng|hin/.test(k)).map(([k, n]) => ["eng+" + k, "English and " + n])].map(([k, n]) => el("option", { value: k }, n))), scanB = el("button.btn.ghost.small", { type: "button", onclick: readScans }, "Read the scanned pages"), scanT = el("p.small"), scan = el("div.rd-scan", { hidden: true }, scanT, el("p.acts", {}, langs, scanB), m.box);
+        const langs = langSelect({ "aria-label": "Language on the page", onchange: () => keepLang(langs.value) }, { before: true }), scanB = el("button.btn.ghost.small", { type: "button", onclick: readScans }, "Read the scanned pages"), scanT = el("p.small"), scan = el("div.rd-scan", { hidden: true }, scanT, el("p.acts", {}, langs, scanB), m.box);
         const all = el("button.btn.ghost.small", { type: "button", hidden: true, onclick: () => { const on = [...hits.values()].some((h) => !h.on); hits.forEach((h) => (h.on = on)); show(); } });
         const side = el("aside.rd-side", {}, el("h3", {}, "Find words"), wordsIn, el("label.ckl", {}, whole, el("span", {}, "Whole words only")), el("label.ckl", {}, rx, el("span", {}, "Each line is a pattern (regular expression)")), bad, el("p.acts", {}, el("button.btn.small", { type: "button", onclick: find }, "Find and mark")), el("div.rd-h", {}, el("h3", {}, "Found on the pages"), all), st, scan, found);
         host.append(el("div.rd", {}, side, ed.box)); ed.setTool(matchMedia("(pointer:coarse)").matches ? "select" : "box"); s3.querySelector(".note").after(opts.box);

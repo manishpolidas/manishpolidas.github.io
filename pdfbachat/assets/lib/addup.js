@@ -1,7 +1,7 @@
 // Add up numbers, inside the PDF reader: a box drawn on the page, the amounts in it, and their exact total in whole paise.
 // A number counts when its middle is inside the box. Dates, phone numbers, serial numbers and the like are shown but left out,
 // and what cannot be read for sure is asked about and stays out until it is answered.
-import { el, rows, readPage, plural, UserError } from "./core.js";
+import { choices, langOptions, el, rows, readPage, plural, UserError } from "./core.js";
 import { button, copy, job, meter, keepLang } from "./kit.js";
 import { amount, wordsOf, dateAt } from "./lines.js";
 
@@ -209,7 +209,7 @@ export function addup({ box, scr, langs, textOf, goto, layout, at, leave }) {
     try { const c = t.pic || el("canvas", { width: Math.round(w * s), height: Math.round(h * s) }); n.append(c); if (!t.pic) { t.pic = c; await pg.render({ canvas: c, canvasContext: c.getContext("2d"), viewport: pg.getViewport({ scale: s, offsetX: -x * s, offsetY: -y * s }), background: "#fff", annotationMode: 1 }).promise; } } catch (e) { console.warn(e); n.remove(); }
   }
   function scan() {
-    const lang = el("select", { "aria-label": "Language of the scan", onchange: () => { langs.value = lang.value; keepLang(lang.value); } }, [...langs.options].map((o) => el("option", { value: o.value, selected: o.value === langs.value }, o.textContent))), i = sel.i;
+    const lang = el("select", { "aria-label": "Language of the scan", onchange: () => { langs.value = lang.value; keepLang(lang.value); } }, choices(langOptions(), langs.value)), i = sel.i;
     const b = button(now.r.tried ? "Read it again" : "Read its words", async () => { const me = run; await job(m, b, async (say) => { if (await numbersOf(i, "always", (x) => say(x, `Reading page ${i + 1}, ${Math.round(x * 100)}%`)) && me === run) await work(); }); }, ".small", { "data-k": "ocr" }); return el("div.auacts", {}, lang, b);
   }
 

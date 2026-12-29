@@ -1,5 +1,5 @@
 // Handwriting: text or PDF to handwriting, handwriting to typed PDF, and a clean thumbmark.
-import { $, el, L, openJs, openLib, render, savePdf, out, stem, items, rows, allText, rgbOf, toBytes, toBlob, loadImage, canvasOf, drawLine, measure, ocr, ocrWords, LANGS, textPic, visual, visualSize, embedPic, UserError, plural, tick } from "./core.js";
+import { $, el, L, openJs, openLib, render, savePdf, out, stem, items, rows, allText, rgbOf, toBytes, toBlob, loadImage, canvasOf, drawLine, measure, ocr, ocrWords, langOptions, langStart, keepLang, unspace, textPic, visual, visualSize, embedPic, UserError, plural, tick } from "./core.js";
 import { dropzone, fields, results, meter, toast } from "./ui.js";
 const F = new URL("../fonts/hand/", import.meta.url).href, KEY = "pb-hand";
 const CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,?!'-:;()&₹";
@@ -109,9 +109,11 @@ function lettersUI(onchange) {
   draw();
   return el("div", {}, el("p.note", {}, "Letters you leave out use the Casual hand. The letters you draw are saved on this device."), lab, pad, el("div.tools", {}, el("button.btn.small", { type: "button", onclick: save }, "Save and next"), el("button.btn.ghost.small", { type: "button", onclick: () => { strokes = []; redraw(); } }, "Clear"), el("button.btn.ghost.small", { type: "button", onclick: () => { got = {}; keep(); strokes = []; draw(); } }, "Forget all my letters")), grid, el("h3", {}, "Or use a photo of your writing"), el("p", {}, el("button.lnk", { type: "button", onclick: sheet }, "Download the sheet to print")), photo.box, cut);
 }
+/** Scans that can be written by hand again: languages whose letters the pens have. */
+const HANDS = ["eng", "spa", "fra", "deu", "por", "ita", "nld", "ind", "hin", "mar", "ben", "guj", "tam", "tel", "kan"];
 function mountHand(root, tool) {
   const pdf = tool.id === "pdf-to-handwriting"; let file; const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), ta = el("textarea", { rows: "9", "aria-label": "Your text", placeholder: "Type or paste your text" }), nm = el("p.small"), book = (o) => !pdf || o.mode === "book";
-  const f = fields([...(pdf ? [{ id: "mode", label: "Pages", type: "select", wide: true, options: [["keep", "Keep the design, change the typed text"], ["book", "Write it on notebook paper"]] }, { id: "lang", label: "Language of scanned pages", hint: "Pages without text are read with OCR", type: "select", options: Object.entries(LANGS).concat([["eng+hin", "English and Hindi"]]), show: book }] : []), ...handOpts, ...pageOpts(book)], () => (own.hidden = f.val.hand !== "own")), own = el("section.step", { hidden: true }, el("h2", {}, "Your letters"), lettersUI());
+  const f = fields([...(pdf ? [{ id: "mode", label: "Pages", type: "select", wide: true, options: [["keep", "Keep the design, change the typed text"], ["book", "Write it on notebook paper"]] }, { id: "lang", label: "Language of scanned pages", hint: "Pages without text are read with OCR", type: "select", def: langStart({ before: true, only: HANDS }), options: langOptions({ before: true, only: HANDS }), show: book }] : []), ...handOpts, ...pageOpts(book)], () => (own.hidden = f.val.hand !== "own")), own = el("section.step", { hidden: true }, el("h2", {}, "Your letters"), lettersUI());
   const dz = pdf && dropzone({ onfiles: ([x]) => { file = x; nm.textContent = `${x.name}, ${plural(x.pages, "page")}`; } });
   const go = el("button.btn", { type: "button", onclick: async () => { go.disabled = true; res.hidden = true; try { const o = norm(f.val); let b, n = "handwriting"; if (pdf) { if (!file) throw new UserError("Choose a PDF first."); n = stem(file.name) + "-handwriting"; if (o.mode === "keep") b = await inPlace(file, o, m.set); else { const t = await allText(file.bytes, (p, s) => m.set(p * 0.6, s), { ocr: "auto", langs: o.lang }); if (!t.join("").trim()) throw new UserError("No text was found in this PDF."); b = await write(t.join("\n\n"), o, n, m.set); } } else { if (!ta.value.trim()) throw new UserError("Type or paste some text first."); b = await write(ta.value, o, n, m.set); } m.done(); results(res, [out(n + ".pdf", b)], { note: "For your own notes and designs. Do not use it to copy another person's writing or signature." }); } catch (e) { m.fail(e); } go.disabled = false; } }, "Write it by hand");
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, pdf ? "1. Your file" : "1. Your text"), pdf ? dz.box : el("p", {}, ta), nm), el("section.step", {}, el("h2", {}, "2. Style"), f.box), own, el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
@@ -126,24 +128,24 @@ export function flatten(c) {
 }
 const typed = {
   accept: ".pdf,image/*", multi: true, each: true, action: "Turn into text",
-  opts: [{ id: "mode", label: "Result", type: "select", wide: true, options: [["place", "Typed text, same layout"], ["flow", "Typed text in paragraphs"], ["scan", "Clean scan, keep my handwriting"]] }, { id: "lang", label: "Language", type: "select", options: Object.entries(LANGS).concat([["eng+hin", "English and Hindi"]]), show: (o) => o.mode !== "scan" }, { id: "fam", label: "Font", type: "select", options: [["sans", "Sans"], ["serif", "Serif"], ["mono", "Typewriter"]], show: (o) => o.mode !== "scan" }],
+  opts: [{ id: "mode", label: "Result", type: "select", wide: true, options: [["place", "Typed text, same layout"], ["flow", "Typed text in paragraphs"], ["scan", "Clean scan, keep my handwriting"]] }, { id: "lang", label: "Language", type: "select", def: langStart({ before: true }), options: langOptions({ before: true }), show: (o) => o.mode !== "scan" }, { id: "fam", label: "Font", type: "select", options: [["sans", "Sans"], ["serif", "Serif"], ["mono", "Typewriter"]], show: (o) => o.mode !== "scan" }],
   async run({ file, opts: o, progress }) {
     const { PDFDocument } = await L.lib(), d = await PDFDocument.create({ updateMetadata: false }), js = file.pdf ? await openJs(file.bytes) : null, N = js?.numPages || 1; let w, text = [], conf = [], i = 1;
-    if (o.mode !== "scan") w = await ocr(o.lang, (p) => progress((i - 1 + p) / N, `Reading page ${i} of ${N}`));
+    if (o.mode !== "scan") keepLang(o.lang), w = await ocr(o.lang, (p) => progress((i - 1 + p) / N, `Reading page ${i} of ${N}`));
     try {
       for (; i <= N; i++) {
         progress((i - 1) / N, `Page ${i} of ${N}`); let c, pw, ph;
         if (js) { const p = await js.getPage(i), v = p.getViewport({ scale: 1 }); pw = v.width; ph = v.height; c = await render(p, { scale: 2200 / Math.max(pw, ph) }); } else { const im = await loadImage(new Blob([file.bytes], { type: file.type })), k = Math.min(1, 2400 / Math.max(im.naturalWidth, im.naturalHeight)); c = canvasOf(im, im.naturalWidth * k, im.naturalHeight * k, "#fff"); const z = 841.89 / Math.max(c.width, c.height); pw = c.width * z; ph = c.height * z; }
         const f = flatten(c); for (let a = 0, k = 0; k < f.g.length; a += 4, k++) { const v = Math.max(0, Math.min(255, (f.g[k] - 95) * 1.9)); f.I.data[a] = f.I.data[a + 1] = f.I.data[a + 2] = v; f.I.data[a + 3] = 255; } c.getContext("2d").putImageData(f.I, 0, 0);
         if (o.mode === "scan") { d.addPage([pw, ph]).drawImage(await d.embedJpg(await toBytes(c, "image/jpeg", 0.8)), { x: 0, y: 0, width: pw, height: ph }); continue; }
-        const { data } = await w.recognize(c, {}, { blocks: true, text: true }), ws = ocrWords(data).filter((x) => x.s.trim() && x.conf > 20), k = pw / c.width; text.push(data.text.trim()); conf.push(...ws.map((x) => x.conf));
+        const { data } = await w.recognize(c, {}, { blocks: true, text: true }), ws = ocrWords(data).filter((x) => x.s.trim() && x.conf > 20), k = pw / c.width; text.push(unspace(data.text.trim())); conf.push(...ws.map((x) => x.conf));
         if (o.mode === "place") { const pg = d.addPage([pw, ph]); for (const x of ws) { const lh = (x.line.y1 - x.line.y0) * k; let z = Math.min(24, Math.max(7, lh * 0.72)); const m = await measure(d, x.s, { size: z, fam: o.fam }), room = (x.x1 - x.x0) * k * 1.08; if (m > room) z = Math.max(5, (z * room) / m); await drawLine(d, pg, x.s, { x: x.x0 * k, y: ph - x.line.y1 * k + lh * 0.22, size: z, fam: o.fam }); } }
       }
     } finally { js?.loadingTask.destroy(); await w?.terminate(); }
     const n = stem(file.name); if (o.mode === "scan") return { outs: [out(n + "-clean.pdf", await savePdf(d))] };
-    const all = text.join("\n\n"); if (!all.trim()) throw new UserError("No words could be read. Try a sharper photo in even light.");
+    const all = text.join("\n\n"); if (!all.trim()) throw new UserError("No words could be read. Try a sharper photo in even light, and check the language.");
     const sure = Math.round(conf.reduce((a, b) => a + b, 0) / Math.max(1, conf.length)); let pdf;
-    if (o.mode === "flow") { const { htmlToPdf } = await import("./html2pdf.js"), { esc } = await import("./core.js"); pdf = await htmlToPdf(all.split(/\n\s*\n/).map((p) => `<p>${esc(p.replace(/\n/g, " "))}</p>`).join(""), { size: SIZES.A4, margin: 56, title: n, css: `body{font:15px/1.6 ${{ sans: "Arial", serif: "'Times New Roman'", mono: "'Courier New'" }[o.fam]}}` }); } else pdf = await savePdf(d);
+    if (o.mode === "flow") { const { htmlToPdf } = await import("./html2pdf.js"), { esc } = await import("./core.js"); pdf = await htmlToPdf(all.split(/\n\s*\n/).map((p) => `<p dir="auto">${esc(unspace(p.replace(/\n/g, " ")))}</p>`).join(""), { size: SIZES.A4, margin: 56, title: n, css: `body{font:15px/1.6 ${{ sans: "Arial", serif: "'Times New Roman'", mono: "'Courier New'" }[o.fam]}}` }); } else pdf = await savePdf(d);
     return { outs: [out(n + "-typed.pdf", pdf), out(n + ".txt", all)], note: `The reader was ${sure}% sure on average. It is made for print, so neat, separate letters work best and joined writing often fails. Check every line.` };
   },
 };

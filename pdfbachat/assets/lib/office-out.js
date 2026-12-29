@@ -1,5 +1,5 @@
 // Writers for the formats PDFs are turned into: Word, Excel, PowerPoint, EPUB and HTML.
-import { L, el, esc, NUM, MARK, rows, toBytes } from "./core.js";
+import { L, el, esc, hasRtl, isRtl, NUM, MARK, rows, toBytes } from "./core.js";
 
 const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
 const clean = (s) => esc(String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]|[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g, ""));
@@ -39,8 +39,12 @@ export function numberLists(blocks) {
 }
 
 /* ---------- Word ---------- */
+/** Chinese, Japanese and Korean letters need a font of their own. Arabic is shown in Arial. */
+const east = (s, f) => (/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(s) ? "Yu Gothic" : /\p{Script=Hangul}/u.test(s) ? "Malgun Gothic" : /\p{Script=Han}/u.test(s) ? "Microsoft YaHei" : f), complex = (s) => (hasRtl(s) ? "Arial" : "Nirmala UI");
 const FONT = { sans: "Arial", serif: "Times New Roman", mono: "Courier New" };
 const REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", PKG = "http://schemas.openxmlformats.org/package/2006/";
+/** In a block from right to left, "left" means where the lines start. Word counts that way too, the others want the real side. */
+const side = (b, a) => (!b.rtl ? a : a === "center" || a === "justify" ? a : a === "right" ? "left" : "right");
 const tw = (pt) => Math.round(pt * 20), emu = (pt) => Math.round(pt * 12700);
 /** Collects the parts of a .docx: pictures and links get their numbers here. */
 class Docx {
@@ -74,12 +78,12 @@ class Docx {
 }
 const sect = (w, h, [t, r, b, l]) => `<w:sectPr><w:type w:val="nextPage"/><w:pgSz w:w="${tw(w)}" w:h="${tw(h)}"${w > h ? ' w:orient="landscape"' : ""}/><w:pgMar w:top="${tw(t)}" w:right="${tw(r)}" w:bottom="${tw(b)}" w:left="${tw(l)}" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr>`;
 /** Paragraph. Word wants these properties in exactly this order. */
-const para = (kids, { style, keep, brk, num, tabs, before = 0, line, exact, left, right, hang, first, align, sectPr } = {}) => `<w:p><w:pPr>${style ? `<w:pStyle w:val="${style}"/>` : ""}${keep ? "<w:keepNext/>" : ""}${brk ? "<w:pageBreakBefore/>" : ""}${num ? `<w:numPr><w:ilvl w:val="${num[1]}"/><w:numId w:val="${num[0]}"/></w:numPr>` : ""}${tabs?.length ? `<w:tabs>${tabs.map((t) => `<w:tab w:val="${t.type}"${t.dots ? ' w:leader="dot"' : ""} w:pos="${t.pos}"/>`).join("")}</w:tabs>` : ""}<w:spacing w:before="${tw(before)}" w:after="0"${line ? ` w:line="${Math.max(20, tw(line))}" w:lineRule="${exact ? "exact" : "atLeast"}"` : ""}/>${left || right || hang || first ? `<w:ind w:left="${tw(left || 0)}"${right ? ` w:right="${tw(right)}"` : ""}${hang ? ` w:hanging="${tw(hang)}"` : first ? ` w:firstLine="${tw(first)}"` : ""}/>` : ""}${align && align !== "left" ? `<w:jc w:val="${align === "justify" ? "both" : align}"/>` : ""}${sectPr || ""}</w:pPr>${kids}</w:p>`;
+const para = (kids, { style, keep, brk, num, tabs, rtl, before = 0, line, exact, left, right, hang, first, align, sectPr } = {}) => `<w:p><w:pPr>${style ? `<w:pStyle w:val="${style}"/>` : ""}${keep ? "<w:keepNext/>" : ""}${brk ? "<w:pageBreakBefore/>" : ""}${num ? `<w:numPr><w:ilvl w:val="${num[1]}"/><w:numId w:val="${num[0]}"/></w:numPr>` : ""}${tabs?.length ? `<w:tabs>${tabs.map((t) => `<w:tab w:val="${t.type}"${t.dots ? ' w:leader="dot"' : ""} w:pos="${t.pos}"/>`).join("")}</w:tabs>` : ""}${rtl ? "<w:bidi/>" : ""}<w:spacing w:before="${tw(before)}" w:after="0"${line ? ` w:line="${Math.max(20, tw(line))}" w:lineRule="${exact ? "exact" : "atLeast"}"` : ""}/>${left || right || hang || first ? `<w:ind w:left="${tw(left || 0)}"${right ? ` w:right="${tw(right)}"` : ""}${hang ? ` w:hanging="${tw(hang)}"` : first ? ` w:firstLine="${tw(first)}"` : ""}/>` : ""}${align && align !== "left" ? `<w:jc w:val="${align === "justify" ? "both" : align}"/>` : ""}${sectPr || ""}</w:pPr>${kids}</w:p>`;
 export async function docxOf(pages, { breaks = true, title = "" } = {}) {
-  const D = new Docx(), lists = [], listNo = new Map(), blocks = numberLists(pages.flatMap((p) => p.blocks));
+  const D = new Docx(), lists = [], listNo = new Map(), blocks = numberLists(pages.flatMap((p) => p.blocks)), said = blocks.map((b) => b.text || b.rows?.flat().join(" ") || "").join(" "), all = /[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(said) ? "あ" : "";
   const run = (r, big) => {
     const f = clean(r.font || FONT[r.fam] || "Arial"), col = /^#[0-9a-f]{6}$/i.test(r.color) && !light(r.color) && r.color !== "#000000" ? r.color.slice(1).toUpperCase() : r.href ? "0563C1" : "", sz = Math.max(2, Math.round(((r.sup || r.sub) && big ? big : r.size) * 2)), b = r.bold ? 1 : 0, i = r.italic ? 1 : 0;
-    const t = `<w:r><w:rPr><w:rFonts w:ascii="${f}" w:hAnsi="${f}" w:eastAsia="${f}" w:cs="Nirmala UI"/><w:b w:val="${b}"/><w:bCs w:val="${b}"/>${i ? "<w:i/><w:iCs/>" : ""}${col ? `<w:color w:val="${col}"/>` : ""}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>${r.href ? '<w:u w:val="single"/>' : ""}${r.sup || r.sub ? `<w:vertAlign w:val="${r.sup ? "superscript" : "subscript"}"/>` : ""}</w:rPr>${r.s.split(/(\t|\n)/).map((s) => (s === "\t" ? "<w:tab/>" : s === "\n" ? "<w:br/>" : s && `<w:t xml:space="preserve">${clean(s)}</w:t>`)).join("")}</w:r>`;
+    const t = `<w:r><w:rPr><w:rFonts w:ascii="${f}" w:hAnsi="${f}" w:eastAsia="${east(r.s + all, f)}" w:cs="${complex(r.s)}"/><w:b w:val="${b}"/><w:bCs w:val="${b}"/>${i ? "<w:i/><w:iCs/>" : ""}${col ? `<w:color w:val="${col}"/>` : ""}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>${r.href ? '<w:u w:val="single"/>' : ""}${r.sup || r.sub ? `<w:vertAlign w:val="${r.sup ? "superscript" : "subscript"}"/>` : ""}${hasRtl(r.s) ? "<w:rtl/>" : ""}</w:rPr>${r.s.split(/(\t|\n)/).map((s) => (s === "\t" ? "<w:tab/>" : s === "\n" ? "<w:br/>" : s && `<w:t xml:space="preserve">${clean(s)}</w:t>`)).join("")}</w:r>`;
     return r.href ? `<w:hyperlink r:id="${D.link(r.href)}">${t}</w:hyperlink>` : t;
   };
   const kids = (runs, big) => merged(runs).map((r) => run(r, big)).join(""), secs = [];
@@ -95,30 +99,32 @@ export async function docxOf(pages, { breaks = true, title = "" } = {}) {
         const topY = b.runs ? b.y - b.size : b.y, gap = prev && topY > prev.y2 ? Math.max(0, Math.min(60, topY - prev.y2 - (prev.runs ? prev.size * 0.25 : 0))) : prev ? 6 : 0, L0 = b.col ? b.left : ml;
         if (b.type === "table") {
           if (brk || prev?.type === "table") pad(Math.max(2, Math.min(24, gap || 2)));
-          const n = b.cols.length, grid = b.ruled !== undefined, ed = b.cols.map((c, i) => (grid ? c.a : i ? (b.cols[i - 1].b + c.a) / 2 : c.a - 4)); ed.push(b.cols[n - 1].b + (grid ? 0 : 4));
+          const cols = b.rtl ? b.cols.map((c) => ({ a: s.w - c.b, b: s.w - c.a })) : b.cols, n = cols.length, grid = b.ruled !== undefined, ed = cols.map((c, i) => (grid ? c.a : i ? (cols[i - 1].b + c.a) / 2 : c.a - 4)); ed.push(cols[n - 1].b + (grid ? 0 : 4));
           const k = Math.min(1, (cw + 12) / (ed[n] - ed[0])), wd = b.cols.map((_, i) => Math.max(200, tw((ed[i + 1] - ed[i]) * k))), sum = (a, z) => wd.slice(a, z).reduce((x, y) => x + y, 0), down = Array(n).fill(null);
           const rowsX = b.cells.map((r, ri) => {
             let tr = "";
             for (let i = 0; i < n;) {
               const c = r[i], up = down[i]; let cs = 1, merge = "", inner = "<w:p/>", al = "";
-              if (c) { cs = c.cs; if (c.rs > 1) { merge = '<w:vMerge w:val="restart"/>'; down[i] = { cs, left: c.rs - 1 }; } inner = para(kids(c.runs), { align: c.align }); }
+              if (c) { cs = c.cs; if (c.rs > 1) { merge = '<w:vMerge w:val="restart"/>'; down[i] = { cs, left: c.rs - 1 }; } inner = para(kids(c.runs), { align: c.align, rtl: b.rtl }); }
               else if (up?.left) { cs = up.cs; merge = "<w:vMerge/>"; if (!--up.left) down[i] = null; }
               tr += `<w:tc><w:tcPr><w:tcW w:w="${sum(i, i + cs)}" w:type="dxa"/>${cs > 1 ? `<w:gridSpan w:val="${cs}"/>` : ""}${merge}${al}<w:vAlign w:val="center"/></w:tcPr>${inner}</w:tc>`; i += cs;
             }
             return `<w:tr><w:trPr><w:cantSplit/>${ri === 0 && b.head && b.cells.length > 3 ? "<w:tblHeader/>" : ""}</w:trPr>${tr}</w:tr>`;
           }).join("");
-          o += `<w:tbl><w:tblPr><w:tblW w:w="${sum(0, n)}" w:type="dxa"/><w:tblInd w:w="${Math.max(0, tw(Math.min(ed[0] - ml, cw - (ed[n] - ed[0]) * k)))}" w:type="dxa"/>${b.ruled ? `<w:tblBorders>${["top", "left", "bottom", "right", "insideH", "insideV"].map((e) => `<w:${e} w:val="single" w:sz="4" w:space="0" w:color="808080"/>`).join("")}</w:tblBorders>` : ""}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="60" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${wd.map((x) => `<w:gridCol w:w="${x}"/>`).join("")}</w:tblGrid>${rowsX}</w:tbl>`;
+          o += `<w:tbl><w:tblPr>${b.rtl ? "<w:bidiVisual/>" : ""}<w:tblW w:w="${sum(0, n)}" w:type="dxa"/><w:tblInd w:w="${Math.max(0, tw(Math.min(ed[0] - (b.rtl ? mr : ml), cw - (ed[n] - ed[0]) * k)))}" w:type="dxa"/>${b.ruled ? `<w:tblBorders>${["top", "left", "bottom", "right", "insideH", "insideV"].map((e) => `<w:${e} w:val="single" w:sz="4" w:space="0" w:color="808080"/>`).join("")}</w:tblBorders>` : ""}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="60" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${wd.map((x) => `<w:gridCol w:w="${x}"/>`).join("")}</w:tblGrid>${rowsX}</w:tbl>`;
         } else if (b.type === "pic") {
           if (!b.png) continue;
           const pw = b.x2 - b.x, ph = b.y2 - b.y, k = Math.min(1, cw / pw, (s.h - mt - mb - 10) / ph), mid = Math.abs((b.x + b.x2) / 2 - s.w / 2) < 8 && pw < cw * 0.9;
           o += para(D.pic(b.png, "png", pw * k, ph * k), { brk, align: mid ? "center" : "left", left: mid ? 0 : Math.max(0, Math.min(b.x - L0, cw - pw * k)), before: gap }); brk = false;
         } else {
-          const lead = b.n > 1 && b.lead ? b.lead : b.size * 1.18, x = Math.max(0, Math.min(cw * 0.7, b.x - L0)), q = { brk, style: b.head ? "Heading" + b.head : "", keep: !!b.head, before: Math.max(0, gap - (lead - b.size) * 0.7), line: lead, exact: b.n > 1, align: b.align }; brk = false;
-          q.tabs = b.toc ? [{ type: "right", pos: tw(cw), dots: true }] : b.runs.filter((r) => r.s === "\t").map((r) => ({ type: "left", pos: Math.max(1, tw(r.x - L0)) }));
+          // Right to left: the start of a line is on the right, so every distance is taken from there.
+          const R0 = b.col ? b.right : s.w - mr, from = (v) => (b.rtl ? R0 - v : v - L0);
+          const lead = b.n > 1 && b.lead ? b.lead : b.size * 1.18, x = Math.max(0, Math.min(cw * 0.7, from(b.rtl ? b.x2 : b.x))), q = { rtl: b.rtl, brk, style: b.head ? "Heading" + b.head : "", keep: !!b.head, before: Math.max(0, gap - (lead - b.size) * 0.7), line: lead, exact: b.n > 1, align: b.align }; brk = false;
+          q.tabs = b.toc ? [{ type: "right", pos: tw(cw), dots: true }] : b.runs.filter((r) => r.s === "\t").map((r) => ({ type: "left", pos: Math.max(1, tw(from(b.rtl ? r.x + r.w : r.x))) }));
           if (b.bullet) {
             if (b.num && !listNo.has(b.num.list)) { lists.push(b.num); listNo.set(b.num.list, lists.length + 1); }
-            q.hang = Math.max(10, Math.min(48, (b.tx || b.x + b.size * 1.5) - b.x)); q.left = x + q.hang; q.num = b.num ? [listNo.get(b.num.list), 0] : [1, Math.min(3, b.level)];
-          } else if (b.align === "left" || b.align === "justify") { q.left = x; q.first = b.first > 0 ? b.first : 0; q.right = b.col || b.n < 2 ? 0 : Math.max(0, Math.min(cw * 0.5, s.w - mr - b.x2 - 6)); }
+            q.hang = Math.max(10, Math.min(48, b.tx ? Math.abs(b.tx - (b.rtl ? b.x2 : b.x)) : b.size * 1.5)); q.left = x + q.hang; q.num = b.num ? [listNo.get(b.num.list), 0] : [1, Math.min(3, b.level)];
+          } else if (b.align === "left" || b.align === "justify") { q.left = x; q.first = b.first > 0 ? b.first : 0; q.right = b.col || b.n < 2 ? 0 : Math.max(0, Math.min(cw * 0.5, (b.rtl ? b.x - ml : s.w - mr - b.x2) - 6)); }
           o += para(kids(unmarked(b), b.size), q);
         }
         prev = b;
@@ -152,7 +158,7 @@ export function numberOf(s) {
   const fmt = pct ? "0" + z + "%" : lakh && !neg ? `[>=10000000]${pre}##\\,##\\,##\\,##0${z}${post};[>=100000]${pre}##\\,##\\,##0${z}${post};${pre}#,##0${z}${post}` : paren ? `${pre}${std}${z}${post};(${pre}${std}${z}${post})` : pre + std + z + post;
   return { v, fmt: fmt === "0" ? "" : fmt };
 }
-/** sheets: [{name, rows: [[{t, bold, align, cs, rs, table, text, val, mark} | null]]}]. val: {v, fmt}, for a number numberOf() does not read, such as 1.234,50. mark: a yellow cell. */
+/** sheets: [{name, rtl: columns from right to left, rows: [[{t, bold, align, cs, rs, table, text, val, mark} | null]]}]. val: {v, fmt}, for a number numberOf() does not read, such as 1.234,50. mark: a yellow cell. */
 export async function xlsxOf(sheets, { numbers = true } = {}) {
   const Z = await L.zip(), z = new Z(), fmts = [], xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'], names = new Set();
   let yellow = false; const style = (fmt, bold, al, wrap, mark) => {
@@ -176,7 +182,7 @@ export async function xlsxOf(sheets, { numbers = true } = {}) {
       return cs && `<row r="${ri + 1}">${cs}</row>`;
     }).join("");
     const wide = w.length ? `<cols>${Array.from(w, (x, i) => `<col min="${i + 1}" max="${i + 1}" width="${Math.max(6, x || 9)}" customWidth="1"/>`).join("")}</cols>` : "";
-    z.file(`xl/worksheets/sheet${n + 1}.xml`, `${XML}<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${wide}<sheetData>${body}</sheetData>${merges.length ? `<mergeCells count="${merges.length}">${merges.map(([i, r, c]) => `<mergeCell ref="${colName(i)}${r + 1}:${colName(i + c.cs - 1)}${r + c.rs}"/>`).join("")}</mergeCells>` : ""}<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/></worksheet>`);
+    z.file(`xl/worksheets/sheet${n + 1}.xml`, `${XML}<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${s.rtl ? '<sheetViews><sheetView rightToLeft="1" workbookViewId="0"/></sheetViews>' : ""}${wide}<sheetData>${body}</sheetData>${merges.length ? `<mergeCells count="${merges.length}">${merges.map(([i, r, c]) => `<mergeCell ref="${colName(i)}${r + 1}:${colName(i + c.cs - 1)}${r + c.rs}"/>`).join("")}</mergeCells>` : ""}<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/></worksheet>`);
   });
   const M = "application/vnd.openxmlformats-officedocument.spreadsheetml.", R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", P = "http://schemas.openxmlformats.org/package/2006/";
   z.file("[Content_Types].xml", `${XML}<Types xmlns="${P}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${M}sheet.main+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${M}worksheet+xml"/>`).join("")}<Override PartName="/xl/styles.xml" ContentType="${M}styles+xml"/><Override PartName="/xl/sharedStrings.xml" ContentType="${M}sharedStrings+xml"/></Types>`);
@@ -195,9 +201,9 @@ export function textBoxes(its) {
   its = its.filter((i) => !(i.field && /^\[[x ]\]$/.test(i.s))); // tick boxes are already in the picture
   for (const r of rows(its, 0.9)) for (const s of r.segs) {
     let b = null;
-    for (let i = boxes.length - 1; i >= 0 && !b; i--) { const q = boxes[i], l = q.lines[q.lines.length - 1], g = r.y - l.y; if (g > 0 && g < 1.45 * r.size && Math.abs(l.size - r.size) < 0.6 && (q.lead == null || Math.abs(g - q.lead) < 1) && l.text.length > 18 && (Math.abs(l.x - s.x) < 2 || Math.abs(l.x + l.x2 - s.x - s.x2) < 3)) b = q; }
+    for (let i = boxes.length - 1; i >= 0 && !b; i--) { const q = boxes[i], l = q.lines[q.lines.length - 1], g = r.y - l.y; if (g > 0 && g < 1.45 * r.size && Math.abs(l.size - r.size) < 0.6 && (q.lead == null || Math.abs(g - q.lead) < 1) && l.text.length > 18 && (Math.abs(l.x - s.x) < 2 || (isRtl(s.text) && Math.abs(l.x2 - s.x2) < 2) || Math.abs(l.x + l.x2 - s.x - s.x2) < 3)) b = q; }
     const ln = { x: s.x, x2: s.x2, y: r.y, size: r.size, text: s.text, runs: s.runs };
-    if (b) { b.lead ??= r.y - b.lines[b.lines.length - 1].y; b.lines.push(ln); if (Math.abs(ln.x - b.lines[0].x) > 2) b.center = true; } else boxes.push({ lines: [ln], lead: null });
+    if (b) { b.lead ??= r.y - b.lines[b.lines.length - 1].y; b.lines.push(ln); if (Math.abs(ln.x - b.lines[0].x) > 2 && !(isRtl(ln.text) && Math.abs(ln.x2 - b.lines[0].x2) < 2)) b.center = true; } else boxes.push({ lines: [ln], lead: null });
   }
   for (const i of its) if (i.ang && i.s.trim()) boxes.push({ turn: i.ang, lines: [{ x: i.x, x2: i.x + i.w, y: i.y, size: i.size, text: i.s, runs: [i] }] });
   return boxes;
@@ -215,9 +221,9 @@ export async function pptxOf(slides, { title = "" } = {}) {
     for (const b of s.boxes || []) {
       const l = b.lines, sz = l[0].size, lead = b.lead || sz * 1.2, x = Math.min(...l.map((q) => q.x)), w = Math.max(...l.map((q) => q.x2)) - x + 1, h = lead * l.length; let ox = x, oy = l[0].y - sz * 0.72 - lead * 0.2, rot = "";
       if (b.turn) { const t = (b.turn * Math.PI) / 180, c = [l[0].x + (w / 2) * Math.cos(t) + sz * 0.3 * Math.sin(t), l[0].y + (w / 2) * Math.sin(t) - sz * 0.3 * Math.cos(t)]; ox = c[0] - w / 2; oy = c[1] - h / 2; rot = ` rot="${((b.turn + 360) % 360) * 60000}"`; }
-      const paras = l.map((q) => `<a:p><a:pPr algn="${b.center ? "ctr" : "l"}"><a:lnSpc><a:spcPts val="${Math.max(100, Math.round(lead * k * 100))}"/></a:lnSpc><a:spcBef><a:spcPts val="0"/></a:spcBef></a:pPr>${merged(q.runs).map((r) => {
+      const paras = l.map((q) => `<a:p><a:pPr algn="${b.center ? "ctr" : isRtl(q.text) ? "r" : "l"}"${isRtl(q.text) ? ' rtl="1"' : ""}><a:lnSpc><a:spcPts val="${Math.max(100, Math.round(lead * k * 100))}"/></a:lnSpc><a:spcBef><a:spcPts val="0"/></a:spcBef></a:pPr>${merged(q.runs).map((r) => {
         const f = clean(r.font || FONT[r.fam] || "Arial"); let href = ""; if (r.href) { let e = rl.find((q) => q[2] === r.href); if (!e) rl.push((e = ["rId" + (rl.length + 2), "hyperlink", r.href, true])); href = `<a:hlinkClick r:id="${e[0]}"/>`; }
-        return `<a:r><a:rPr lang="en-IN" sz="${Math.max(100, Math.round((r.sup || r.sub ? sz : r.size) * k * 100))}"${r.bold ? ' b="1"' : ""}${r.italic ? ' i="1"' : ""}${r.sup ? ' baseline="30000"' : r.sub ? ' baseline="-25000"' : ""} dirty="0"><a:solidFill><a:srgbClr val="${(/^#[0-9a-f]{6}$/i.test(r.color) ? r.color : "#000000").slice(1).toUpperCase()}"/></a:solidFill><a:latin typeface="${f}"/><a:cs typeface="Nirmala UI"/>${href}</a:rPr><a:t>${clean(r.s.replace(/[\t\n]/g, " "))}</a:t></a:r>`; }).join("")}</a:p>`).join("");
+        return `<a:r><a:rPr lang="en-IN" sz="${Math.max(100, Math.round((r.sup || r.sub ? sz : r.size) * k * 100))}"${r.bold ? ' b="1"' : ""}${r.italic ? ' i="1"' : ""}${r.sup ? ' baseline="30000"' : r.sub ? ' baseline="-25000"' : ""} dirty="0"><a:solidFill><a:srgbClr val="${(/^#[0-9a-f]{6}$/i.test(r.color) ? r.color : "#000000").slice(1).toUpperCase()}"/></a:solidFill><a:latin typeface="${f}"/>${east(r.s, "") && `<a:ea typeface="${east(r.s, "")}"/>`}<a:cs typeface="${complex(r.s)}"/>${href}</a:rPr><a:t>${clean(r.s.replace(/[\t\n]/g, " "))}</a:t></a:r>`; }).join("")}</a:p>`).join("");
       sp += `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="Text ${id++}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm${rot}><a:off x="${E(dx + ox * k)}" y="${E(dy + oy * k)}"/><a:ext cx="${E(w * k)}" cy="${E(h * k)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>${s.cover ? '<a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill>' : "<a:noFill/>"}</p:spPr><p:txBody><a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="0" anchor="t"><a:noAutofit/></a:bodyPr><a:lstStyle/>${paras}</p:txBody></p:sp>`;
     }
     z.file(`ppt/slides/slide${n + 1}.xml`, `${XML}<p:sld ${A}><p:cSld><p:spTree>${root}${sp}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`);
@@ -246,6 +252,7 @@ export function inline(runs, { bold = true } = {}) {
     return lead + (r.href ? `<a href="${clean(r.href)}">${s}</a>` : s) + end;
   }).join("").trim();
 }
+const dir = (b) => (b.rtl ? ' dir="rtl"' : "");
 /** Blocks as clean XHTML. src(b) gives the address of a picture. */
 export function htmlOf(blocks, src) {
   numberLists(blocks); let o = "", st = [];
@@ -254,20 +261,20 @@ export function htmlOf(blocks, src) {
     if (b.bullet) {
       const tag = b.num ? "ol" : "ul", key = tag + (b.num?.list || ""), lv = Math.min(b.level, st.length);
       close(lv + 1); if (st[lv] && st[lv].key !== key) close(lv);
-      if (st[lv]) o += "</li>\n"; else { const ty = { lowerLetter: "a", upperLetter: "A", lowerRoman: "i" }[b.num?.kind]; o += `\n<${tag}${ty ? ` type="${ty}"` : ""}${b.num && b.num.no > 1 ? ` start="${b.num.no}"` : ""}>\n`; st.push({ tag, key }); }
+      if (st[lv]) o += "</li>\n"; else { const ty = { lowerLetter: "a", upperLetter: "A", lowerRoman: "i" }[b.num?.kind]; o += `\n<${tag}${ty ? ` type="${ty}"` : ""}${b.num && b.num.no > 1 ? ` start="${b.num.no}"` : ""}${dir(b)}>\n`; st.push({ tag, key }); }
       o += `<li>${inline(unmarked(b))}`; continue;
     }
     close(0);
     if (b.type === "table") {
-      const row = (r, t) => `<tr>${r.map((c) => c && `<${t}${c.cs > 1 ? ` colspan="${c.cs}"` : ""}${c.rs > 1 ? ` rowspan="${c.rs}"` : ""}${c.align && c.align !== "left" ? ` style="text-align:${c.align}"` : ""}>${inline(c.runs, { bold: t === "td" })}</${t}>`).filter(Boolean).join("")}</tr>\n`;
+      const row = (r, t) => `<tr>${r.map((c) => c && `<${t}${c.cs > 1 ? ` colspan="${c.cs}"` : ""}${c.rs > 1 ? ` rowspan="${c.rs}"` : ""}${c.align && c.align !== "left" ? ` style="text-align:${side(b, c.align)}"` : ""}>${inline(c.runs, { bold: t === "td" })}</${t}>`).filter(Boolean).join("")}</tr>\n`;
       const hd = b.head && !b.cells[0].some((c) => !c || c.rs > 1);
-      o += `<div class="tbl"><table${b.ruled ? ' class="ruled"' : ""}>\n${hd ? `<thead>${row(b.cells[0], "th")}</thead>\n` : ""}<tbody>${b.cells.slice(hd ? 1 : 0).map((r) => row(r, "td")).join("")}</tbody></table></div>\n`;
+      o += `<div class="tbl"><table${b.ruled ? ' class="ruled"' : ""}${dir(b)}>\n${hd ? `<thead>${row(b.cells[0], "th")}</thead>\n` : ""}<tbody>${b.cells.slice(hd ? 1 : 0).map((r) => row(r, "td")).join("")}</tbody></table></div>\n`;
     } else if (b.type === "pic") { const u = src?.(b); if (u) o += `<p class="pic"><img src="${clean(u)}" alt="" style="width:${Math.round((b.x2 - b.x) * 1.33)}px"/></p>\n`; }
-    else { const t = b.head ? "h" + b.head : "p"; o += `<${t}${b.align === "center" || b.align === "right" ? ` style="text-align:${b.align}"` : ""}>${inline(b.runs, { bold: !b.head })}</${t}>\n`; }
+    else { const t = b.head ? "h" + b.head : "p"; o += `<${t}${b.align === "center" || b.align === "right" ? ` style="text-align:${side(b, b.align)}"` : ""}${dir(b)}>${inline(b.runs, { bold: !b.head })}</${t}>\n`; }
   }
   close(0); return o;
 }
-export const PROSE = "h1,h2,h3{line-height:1.25;margin:1.4em 0 .5em}p{margin:0 0 .9em}img{max-width:100%;height:auto}.tbl{overflow-x:auto;margin:1em 0}table{border-collapse:collapse}th,td{padding:.35em .7em;text-align:left;vertical-align:top;border-bottom:1px solid #bbb}.ruled th,.ruled td{border:1px solid #999}li{margin:.25em 0}";
+export const PROSE = "h1,h2,h3{line-height:1.25;margin:1.4em 0 .5em}p{margin:0 0 .9em}img{max-width:100%;height:auto}.tbl{overflow-x:auto;margin:1em 0}table{border-collapse:collapse}th,td{padding:.35em .7em;text-align:start;vertical-align:top;border-bottom:1px solid #bbb}.ruled th,.ruled td{border:1px solid #999}li{margin:.25em 0}";
 
 /* ---------- EPUB ---------- */
 /** chapters: [{title, html}]; pics: [{name, bytes}] */

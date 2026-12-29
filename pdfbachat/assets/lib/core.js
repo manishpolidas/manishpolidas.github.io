@@ -1,5 +1,7 @@
 // Shared helpers. Everything runs in the tab: no file ever leaves the device.
 import { check, inJob, onStop, stopping, until } from "./stop.js";
+import { LANGS, asDrawn, breadth, cjk, glue, hasRtl, isRtl, langName, langOrder, langStart, readOrder, undirected, undrawn, unspace } from "./langs.js";
+export * from "./langs.js";
 const V = new URL("../vendor/", import.meta.url).href;
 const once = (f) => { let p; return () => (p ||= f()); };
 /** Pages often share one list of fonts and pictures. Drawing on a page would add to that one list and then write all of it into every page, so a long file grew a hundred times. Each page gets a list of its own first. */
@@ -526,7 +528,28 @@ export async function items(pg, { fontsInfo = false, draw, all } = {}) {
       }
     }
   }
+  for (const i of res) i.s = undrawn(i.s);
   return { items: res, w: vp.width, h: vp.height };
+}
+/** The space between two pieces of a line, where the file has none. Chinese and Japanese letters stand apart without meaning a space. */
+const gapOf = (a, i, g) => (g > i.size * 0.16 && !/\s$/.test(a) && !/^\s/.test(i.s) && (g > i.size * 0.9 || glue(a, i.s)) ? " " : "");
+/** Puts the pieces of a segment in the order they are read, when that is not from left to right on the paper. mir: seen as in a mirror, see mirror(). */
+function reread(g) {
+  const m = !!g.runs[0].mir, rtl = isRtl(g.text); if (rtl === m && !(rtl && g.runs.some((i) => !hasRtl(i.s) && /\p{L}/u.test(i.s)))) return;
+  const cut = g.runs.map((i) => (/^ \S/.test(i.s) && i.conf != null ? { ...i, s: i.s.slice(1) } : i)); let l = rtl === m ? cut : [...cut].reverse(); if (rtl) l = l.every((i) => i.seq != null) ? l.sort((a, b) => a.seq - b.seq) : readOrder(l);
+  g.text = ""; g.runs = l.map((i, k) => { const p = l[k - 1], sp = p ? gapOf(g.text, i, Math.max(i.x - p.x - p.w, p.x - i.x - i.w)) : ""; g.text += sp + i.s; return sp ? { ...i, s: sp + i.s } : i; });
+}
+/** A page seen as in a mirror. Arabic and Urdu run from right to left: laid out that way, all the rules for left to right hold. */
+export const mirror = (its, d, w) => [its.map((i) => (i.ang ? i : { ...i, x: w - i.x - i.w, mir: !i.mir })), { ...d, h: d.h.map((l) => ({ ...l, a: w - l.b, b: w - l.a })), v: d.v.map((l) => ({ ...l, p: w - l.p })), shapes: d.shapes.map((s) => ({ ...s, x: w - s.x2, x2: w - s.x })), pics: d.pics.map((s) => ({ ...s, x: w - s.x2, x2: w - s.x })) }];
+/** Turns the places in finished blocks back again, and says which blocks run from right to left. */
+function unmirror(res, w) {
+  const done = new Set(), run = (i) => { if (done.has(i)) return; done.add(i); if (i.mir) { i.x = w - i.x - i.w; delete i.mir; } }, box = (b) => { if (done.has(b)) return; done.add(b); if (b.x2 != null) [b.x, b.x2] = [w - b.x2, w - b.x]; };
+  for (const b of res) {
+    if (b.turned != null) continue; box(b); b.runs?.forEach(run); if (b.tx != null) b.tx = w - b.tx; if (b.left != null) [b.left, b.right] = [w - b.right, w - b.left]; b.rtl = b.type === "table" || (b.type !== "pic" && (isRtl(b.text) || !/\p{L}/u.test(b.text)));
+    if (b.cols) for (const c of b.cols) if (!done.has(c)) { done.add(c); [c.a, c.b] = [w - c.b, w - c.a]; }
+    for (const c of b.cells?.flat() || []) if (c) { box(c); c.runs?.forEach(run); for (const l of c.lines || []) { box(l); l.runs.forEach(run); } }
+    if (b.type !== "table" && b.type !== "pic" && !b.rtl) b.align = { left: "right", right: "left" }[b.align] || b.align;
+  }
 }
 /** Rows from top to bottom, each split in segments wherever there is a wide gap. */
 export function rows(its, gap = 1.3) {
@@ -553,8 +576,9 @@ export function rows(its, gap = 1.3) {
     for (const i of r.its) {
       const g = s ? i.x - s.x2 : 0;
       if (!s || g > gap * Math.max(6, Math.min(i.size, s.size))) r.segs.push((s = { x: i.x, x2: i.x + i.w, y: r.y, size: i.size, text: i.s, runs: [i] }));
-      else { const sp = g > i.size * 0.16 && !/\s$/.test(s.text) && !/^\s/.test(i.s) ? " " : ""; s.text += sp + i.s; s.runs.push(sp ? { ...i, s: sp + i.s } : i); s.x2 = Math.max(s.x2, i.x + i.w); s.size = Math.max(s.size, i.size); }
+      else { const sp = gapOf(s.text, i, g); s.text += sp + i.s; s.runs.push(sp ? { ...i, s: sp + i.s } : i); s.x2 = Math.max(s.x2, i.x + i.w); s.size = Math.max(s.size, i.size); }
     }
+    for (const g of r.segs) if (g.runs[0].mir || hasRtl(g.text)) reread(g);
     r.size = main;
   }
   return rs.sort((a, b) => a.y - b.y);
@@ -577,8 +601,8 @@ function columns(rs) {
 const cellOf = (segs) => {
   // A line that stops short was broken on purpose; the others only ran out of room.
   const runs = [], far = Math.max(...segs.map((s) => s.x2)); let p = null;
-  for (const s of segs) { s.runs.forEach((r, i) => { const n = { ...r }; if (!i && p) n.s = (p.y !== s.y && p.x2 + (s.text.trim().match(/^\S+/)?.[0].length || 1) * s.size * 0.5 < far - 2 ? "\n" : " ") + n.s.trimStart(); runs.push(n); }); p = s; }
-  return { runs, text: runs.map((r) => r.s).join("").replace(/\n/g, " ").replace(/ {2,}/g, " ").trim(), cs: 1, rs: 1, x: Math.min(...segs.map((s) => s.x)), x2: Math.max(...segs.map((s) => s.x2)) };
+  for (const s of segs) { s.runs.forEach((r, i) => { const n = { ...r }; if (!i && p) n.s = (p.y !== s.y && p.x2 + (cjk(s.text) ? 2 : s.text.trim().match(/^\S+/)?.[0].length || 1) * s.size * 0.5 < far - 2 ? "\n" : glue(p.text, n.s)) + n.s.trimStart(); runs.push(n); }); p = s; }
+  return { runs, text: unspace(runs.map((r) => r.s).join("").replace(/\n/g, " ").replace(/ {2,}/g, " ").trim()), cs: 1, rs: 1, x: Math.min(...segs.map((s) => s.x)), x2: Math.max(...segs.map((s) => s.x2)) };
 };
 const blank = () => ({ runs: [], text: "", cs: 1, rs: 1 });
 function gridOf(rs, cols) {
@@ -593,7 +617,7 @@ function gridOf(rs, cols) {
   });
 }
 export const tableOf = (rs) => gridOf(rs, columns(rs)).map((r) => r.map((c) => c.text));
-const joinCell = (a, b) => (!b.text ? a : !a.text ? { ...b } : { ...a, runs: a.runs.concat(b.runs.map((r, i) => (i ? r : { ...r, s: "\n" + r.s.trimStart() }))), text: a.text + " " + b.text, x: Math.min(a.x, b.x), x2: Math.max(a.x2, b.x2) });
+const joinCell = (a, b) => (!b.text ? a : !a.text ? { ...b } : { ...a, runs: a.runs.concat(b.runs.map((r, i) => (i ? r : { ...r, s: "\n" + r.s.trimStart() }))), text: a.text + glue(a.text, b.text) + b.text, x: Math.min(a.x, b.x), x2: Math.max(a.x2, b.x2) });
 const table = (cells, o) => {
   const cols = o.cols || [];
   cols.forEach((c, k) => { const full = cells.map((r) => r[k]).filter((x) => x?.text && x.cs === 1), num = full.filter((x) => NUM.test(x.text)).length; if (num && num >= full.length * 0.6) c.num = true; const lo = Math.min(...full.map((x) => x.x)), hi = Math.max(...full.map((x) => x.x2)); const dl = full.reduce((s, x) => s + x.x - lo, 0), dr = full.reduce((s, x) => s + hi - x.x2, 0), n = full.length || 1; c.align = n > 1 && ((dr / n < 1.5 && dl / n > 3) || (c.num && k && dr <= dl && dr / n < 1.5)) ? "right" : n > 1 && dl / n > 3 && Math.abs(dl - dr) / n < 2 ? "center" : "left"; });
@@ -684,7 +708,7 @@ function regions(its, atoms, a, b, depth = 0) {
     for (const k of bands) if (!k.cross) {
       const l = k.r.flatMap((r) => r.segs.filter((s) => s.x2 <= x + 1 && !r.atom)), r = k.r.flatMap((q) => q.segs.filter((s) => s.x >= x - 1 && !q.atom));
       const lx = Math.min(...l.map((s) => s.x)), lb = Math.max(...l.map((s) => s.x2)), rx = Math.min(...r.map((s) => s.x)), rb = Math.max(...r.map((s) => s.x2));
-      if (l.length > 2 && r.length > 2 && med(l.map((s) => s.text.length)) > 19 && med(r.map((s) => s.text.length)) > 19 && med(l.map((s) => (s.x2 - s.x) / (lb - lx))) > 0.62 && med(r.map((s) => (s.x2 - s.x) / (rb - rx))) > 0.62 && rx - lb > 5) { k.two = true; score += l.length + r.length; }
+      if (l.length > 2 && r.length > 2 && med(l.map((s) => breadth(s.text))) > 19 && med(r.map((s) => breadth(s.text))) > 19 && med(l.map((s) => (s.x2 - s.x) / (lb - lx))) > 0.62 && med(r.map((s) => (s.x2 - s.x) / (rb - rx))) > 0.62 && rx - lb > 5) { k.two = true; score += l.length + r.length; }
     }
     if (score > (best?.score || 7)) best = { score, x, x2: x, bands }; else if (best && score === best.score && best.x2 === x - 2) best.x2 = x;
   }
@@ -767,14 +791,14 @@ function linear(its, atoms, { w, body, hs, dots = [], ext }) {
     const head = !toc && segs.length === 1 && /[\p{L}\p{N}]/u.test(text) && text.length < 160 ? (big && (big < 3 || bold || text.length < 90) ? big : bold && text.length < 90 && !/[.,;:]$/.test(text) && !segs[0].mark && !NUM.test(text) ? 3 : 0) : 0;
     const bullet = !!mk && !(head && !/^[•◦▪●○■\uE000-\uF8FF]/.test(mk));
     const mid0 = L0 > w * 0.4 || R0 < w * 0.6 ? (L0 + R0) / 2 : w / 2, align = x0 > L0 + 14 && R0 - x1 > 8 && (Math.abs(mid - mid0) < 6 || Math.abs(mid - (L0 + R0) / 2) < 4) ? "center" : x0 > L0 + (R0 - L0) * 0.4 && R0 - x1 < 4 && x0 > L0 + 60 ? "right" : "left";
-    const gap = prev ? r.y - prev.y : 0, word = (text.match(/^\S+/)?.[0].length || 1) * sz * 0.5, room = right - (prev?.x1 ?? 0);
-    const same = para && prev && !toc && !para.toc && segs.length === 1 && !bullet && gap > 0 && head === para.head && Math.abs(sz - para.size) < 1.1 && gap < sz * (para.head ? 1.6 : 1.95) && (para.n < 2 || gap < para.lead * 1.25 + 0.5) && !wall(prev.y, r.y);
+    const gap = prev ? r.y - prev.y : 0, word = (cjk(text.slice(0, 2)) ? 3 : text.match(/^\S+/)?.[0].length || 1) * sz * 0.5, room = right - (prev?.x1 ?? 0);
+    const same = para && prev && !toc && !para.toc && segs.length === 1 && !bullet && gap > 0 && head === para.head && Math.abs(sz - para.size) < 1.1 && gap < sz * (para.head ? 1.6 : hasRtl(text) || cjk(text) ? 2.2 : 1.95) && (para.n < 2 || gap < para.lead * 1.25 + 0.5) && !wall(prev.y, r.y);
     const full = align === "center" && para?.align === "center" ? room + (prev?.x0 - left) < word * 1.6 + 30 : para?.bullet || para?.head ? room < word + (right - left) * 0.25 : room < word + (right - left) * 0.12;
     const indent = para && !para.bullet && para.n > 1 && x0 > para.x + sz * 0.9 && prev.x0 < para.x + 4, under = para && (!para.bullet || x0 > para.x + 3 || (x0 > para.x - 2 && full && gap < para.size * 1.5));
     const fits2 = same && full && !indent && under && (align === para.align || (!head && (para.align !== "center" || para.n > 1 || para.x - x0 < sz * 4) && para.align !== "right" && align !== "right" && (para.n > 1 || x0 <= para.x + 2 || para.bullet)));
     if (fits2) {
       const last = para.runs[para.runs.length - 1];
-      if (/[a-z]-$/.test(last.s) && /^[a-z]/.test(text)) { last.s = last.s.slice(0, -1); last.hy = true; } else if (!/\s$/.test(last.s)) last.s += " ";
+      if (/[a-z]-$/.test(last.s) && /^[a-z]/.test(text)) { last.s = last.s.slice(0, -1); last.hy = true; } else if (!/\s$/.test(last.s)) last.s += glue(last.s, text);
       para.runs.push(...runs.map((x) => ({ ...x }))); if (align === "left" || para.align !== "center") para.align = para.align === "center" && x0 > L0 + 14 ? "center" : align === "right" ? para.align : "left";
       para.lead = para.n > 1 ? Math.max(para.lead, gap) : gap; para.n++; para.y2 = r.y; para.x2 = Math.max(para.x2, x1); if (para.n === 2 && !para.bullet && x0 < para.x - 6) { para.first = para.x - x0; para.x = x0; } if (para.bullet && para.n === 2) para.tx = x0; para.edge.push([x0, x1]);
     } else {
@@ -819,29 +843,32 @@ function scanRules(c) {
 }
 let shared = null;
 /** One text reader for the whole tab, kept while it is in use and let go after a quiet minute. */
-/** English first: the Indian language files alone misread digits, above all 1. */
-const engFirst = (langs) => (/\beng\b/.test(langs) ? ["eng", ...langs.split("+").filter((l) => l !== "eng")].join("+") : langs);
 const dropOcr = () => { const s = shared; shared = null; s?.w.then((w) => w.terminate(), () => {}); };
 async function sharedOcr(langs, onProgress) {
-  langs = engFirst(langs);
+  langs = langOrder(langs);
   if (shared?.langs !== langs) { const old = shared; shared = { langs, w: ocr(langs, (p) => shared?.tell?.(p)) }; old?.w.then((w) => w.terminate(), () => {}); shared.w.catch(() => (shared = null)); }
   onStop(dropOcr); const s = shared; s.tell = onProgress; clearTimeout(s.t); s.t = setTimeout(() => { if (shared === s && !s.busy) { shared = null; s.w.then((w) => w.terminate()); } }, 60000); return s.w;
 }
-async function ocrPage(pg, w, scale = 2.8) {
-  const c = await render(pg, { scale, max: 14e6 }), k = c.scale, vp = pg.getViewport({ scale: 1 }), rule = scanRules(c), { data } = await w.recognize(c, {}, { blocks: true }); c.width = c.height = 0;
-  const lines = (data.blocks || []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines)).map((l) => ({ l, ws: l.words.map((x) => ({ ...x, text: x.text.replace(/¥(?=\s?[\d-])/g, "₹").replace(/^[|\[\]]+(?=.)|(?<=.)[|\[\]]+$/g, "").trim() })).filter((x) => x.text && (x.confidence > 40 || /[\p{L}\p{N}₹]/u.test(x.text)) && !/^[|_~]+$/.test(x.text)) })).filter((x) => { const q = x.ws.filter((y) => /[\p{L}\p{N}]/u.test(y.text)); return q.length && q.reduce((n, y) => n + y.confidence, 0) / q.length > 28; });
+/** Makes the paper even and white where the reader needs it: the small dots of Arabic letters get lost among specks. */
+export async function ready(c, w) { if (/ara/.test(w.langs || "")) (await import("./words.js")).clean(c); }
+async function ocrPage(pg, w, scale = /ara/.test(w.langs || "") ? 300 / 72 : 2.8) {
+  const c = await render(pg, { scale, max: 14e6 }), k = c.scale, vp = pg.getViewport({ scale: 1 }), rule = scanRules(c); await ready(c, w); const { data } = await w.recognize(c, {}, { blocks: true }); c.width = c.height = 0;
+  const yen = /chi_sim|jpn/.test(w.langs || ""); (data.blocks || []).forEach((b) => b.paragraphs.forEach((p) => p.lines.forEach((l) => apart(l.words.map((x) => x.bbox), l.words.map((x) => x.text)))));
+  const lines = (data.blocks || []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines)).map((l) => ({ l, ws: wordsOf(l).map((x) => ({ ...x, text: undirected(yen ? x.text : x.text.replace(/¥(?=\s?[\d-])/g, "₹")).replace(/^[|\[\]]+(?=.)|(?<=.)[|\[\]]+$/g, "").trim() })).filter((x) => x.text && (x.confidence > 40 || /[\p{L}\p{N}₹]/u.test(x.text)) && !/^[|_~]+$/.test(x.text)) })).filter((x) => { const q = x.ws.filter((y) => /[\p{L}\p{N}]/u.test(y.text)); return q.length && q.reduce((n, y) => n + y.confidence, 0) / q.length > 28; });
   for (const { ws } of lines) if (ws.length > 1 && /^[«*¢°+»©®]$/.test(ws[0].text)) ws[0].text = "•";
   // A page laid slightly askew: straighten it, or lines and columns fall apart.
   const sl = lines.filter(({ l }) => l.baseline.x1 - l.baseline.x0 > c.width * 0.2 + 150).map(({ l }) => (l.baseline.y1 - l.baseline.y0) / (l.baseline.x1 - l.baseline.x0)).filter((q) => Math.abs(q) < 0.1).sort((a, b) => a - b), tilt = sl.length ? sl[sl.length >> 1] : 0, X = vp.width / 2, Y = vp.height / 2;
   const res = [], sizes = {}; let sure = 0;
   for (const { l, ws } of lines) {
-    const hs = ws.map((x) => x.bbox.y1 - x.bbox.y0).sort((a, b) => a - b), ra = l.rowAttributes, raw = Math.max(4, (ra?.rowHeight > 4 ? ra.rowHeight * 1.06 : hs[hs.length >> 1] * 1.3) / k), run = Math.max(1, l.baseline.x1 - l.baseline.x0), sp = Math.abs((l.baseline.y1 - l.baseline.y0) / run) < 0.12 ? (l.baseline.y1 - l.baseline.y0) / run : tilt, m = (ws[0].bbox.x0 + ws[ws.length - 1].bbox.x1) / 2, y = (l.baseline.y0 + (m - l.baseline.x0) * sp) / k - tilt * (m / k - X);
-    for (const x of ws) { sure += x.confidence * x.text.length; res.push({ s: x.text, x: x.bbox.x0 / k + tilt * (x.bbox.y0 / k - Y), y, w: (x.bbox.x1 - x.bbox.x0) / k, size: raw, ang: 0, eol: x === ws[ws.length - 1], bold: false, italic: false, fam: "sans", color: "#000000", conf: Math.round(x.confidence), at: [x.bbox.x0, x.bbox.y0, x.bbox.x1, x.bbox.y1].map((v) => v / k) }); }
+    const hs = ws.map((x) => x.bbox.y1 - x.bbox.y0).sort((a, b) => a - b), ra = l.rowAttributes, run = Math.max(1, l.baseline.x1 - l.baseline.x0), said = ws.map((x) => x.text).join(""), wide = Math.max(...ws.map((x) => x.bbox.x1)) - Math.min(...ws.map((x) => x.bbox.x0)),
+      // The row height the reader gives is far off for Arabic, Chinese, Japanese and Korean. There the ink tells the size.
+      ink = hasRtl(said) ? (Math.max(...ws.map((x) => x.bbox.y1)) - Math.min(...ws.map((x) => x.bbox.y0)) - Math.abs(tilt) * wide) / 1.22 : breadth(said) > said.length ? Math.min(hs[hs.length >> 1], l.bbox.y1 - l.bbox.y0) * 1.06 : 0, raw = Math.max(4, (ink || (ra?.rowHeight > 4 ? ra.rowHeight * 1.06 : hs[hs.length >> 1] * 1.3)) / k), sp = Math.abs((l.baseline.y1 - l.baseline.y0) / run) < 0.12 ? (l.baseline.y1 - l.baseline.y0) / run : tilt, m = (Math.min(ws[0].bbox.x0, ws[ws.length - 1].bbox.x0) + Math.max(ws[0].bbox.x1, ws[ws.length - 1].bbox.x1)) / 2, y = (l.baseline.y0 + (m - l.baseline.x0) * sp) / k - tilt * (m / k - X);
+    for (const x of ws) { sure += x.confidence * x.text.length; res.push({ s: x.text, x: x.bbox.x0 / k + tilt * (x.bbox.y0 / k - Y), y, w: (x.bbox.x1 - x.bbox.x0) / k, size: raw, ang: 0, eol: x === ws[ws.length - 1], bold: false, italic: false, fam: "sans", color: "#000000", conf: Math.round(x.confidence), at: [x.bbox.x0, x.bbox.y0, x.bbox.x1, x.bbox.y1].map((v) => v / k), seq: res.length }); }
     const r = Math.round(raw); sizes[r] = (sizes[r] || 0) + ws.reduce((n, x) => n + x.text.length, 0);
   }
   // Measured heights wobble from line to line: those near the usual size take it.
   const body = +(Object.entries(sizes).sort((a, b) => b[1] - a[1])[0]?.[0] || 11); for (const i of res) i.size = i.size > body * 0.62 && i.size < body * 1.26 ? body : Math.round(i.size);
-  return { items: res, sure, chars: res.reduce((n, i) => n + i.s.length, 0), h: rule.h.map((q) => ({ p: q.p - tilt * ((q.a + q.b) / 2 - X), a: q.a, b: q.b })), v: rule.v.map((q) => ({ p: q.p + tilt * ((q.a + q.b) / 2 - Y), a: q.a, b: q.b })) };
+  return { items: res, sure, chars: res.reduce((n, i) => n + i.s.length, 0), wide: res.reduce((n, i) => n + breadth(i.s), 0), h: rule.h.map((q) => ({ p: q.p - tilt * ((q.a + q.b) / 2 - X), a: q.a, b: q.b })), v: rule.v.map((q) => ({ p: q.p + tilt * ((q.a + q.b) / 2 - Y), a: q.a, b: q.b })) };
 }
 /** Lines of writing leave stripes: do they run up the page? */
 async function sideways(pg) {
@@ -857,29 +884,29 @@ async function sideways(pg) {
  */
 export async function readPage(pg, { ocr: how = "auto", langs = "eng", worker, onProgress, all } = {}) {
   pg = await upright(pg);
-  const draw = await drawn(pg), got = await items(pg, { fontsInfo: true, draw, all }), txt = got.items.map((i) => i.s).join(""), n = txt.replace(/\s/g, "").length, A = got.w * got.h, cover = Math.max(0, ...draw.pics.map((p) => ((p.x2 - p.x) * (p.y2 - p.y)) / A), draw.pics.reduce((s, p) => s + (p.x2 - p.x) * (p.y2 - p.y), 0) / A), junk = garbage(txt);
+  const draw = await drawn(pg), got = await items(pg, { fontsInfo: true, draw, all }), txt = got.items.map((i) => i.s).join(""), n = breadth(txt.replace(/\s/g, "")), A = got.w * got.h, cover = Math.max(0, ...draw.pics.map((p) => ((p.x2 - p.x) * (p.y2 - p.y)) / A), draw.pics.reduce((s, p) => s + (p.x2 - p.x) * (p.y2 - p.y), 0) / A), junk = garbage(txt);
   const scan = junk || (n < 4 && (cover > 0.2 || draw.shapes.length > 30)) || (n < 120 && cover > 0.55), base = { ...got, scanned: false, needs: false, page: pg, draw };
   if (how === "off" || (how === "auto" && !scan)) return { ...base, needs: scan && (junk || n < 4) };
   if (langs === "eng" && junk && /[\u0900-\u097F]/.test(txt)) langs = "hin+eng";
   const w = worker || (await sharedOcr(langs, onProgress)); if (!worker) shared.busy = true;
   try {
     let by0 = (await sideways(pg)) ? 90 : 0, page = turned(pg, by0), r = await ocrPage(page, w), avg = (q) => q.sure / Math.max(1, q.chars);
-    if (r.chars < 12 || avg(r) < 62) { // Perhaps the paper lay sideways or upside down.
+    if (r.wide < 12 || avg(r) < 62) { // Perhaps the paper lay sideways or upside down.
       let best = { by: by0, score: r.sure * avg(r) }; for (const by of by0 ? [270, 0] : [180, 90, 270]) { const q = await ocrPage(turned(pg, by), w, 1.8), score = q.sure * avg(q); if (score > best.score * 1.3 && avg(q) > 50) best = { by, score }; if (best.by !== by0 && avg(q) > 75) break; }
       if (best.by !== by0) { page = turned(pg, best.by); r = await ocrPage(page, w); }
     }
-    if (!junk && how === "auto" && r.chars < n * 1.3) return base;
+    if (!junk && how === "auto" && r.wide < n * 1.3) return base;
     if (!r.chars) return { ...base, needs: false };
     const vp = page.getViewport({ scale: 1 }), small = page === pg ? draw.pics.filter((p) => (p.x2 - p.x) * (p.y2 - p.y) < A * 0.3) : [];
     return { items: r.items, w: vp.width, h: vp.height, scanned: true, needs: false, page, draw: { h: r.h, v: r.v, shapes: [], pics: small, ink: [], w: vp.width, h_: vp.height } };
   } finally { if (!worker && shared) shared.busy = false; }
 }
 /** Page -> blocks in reading order: headings, paragraphs, list items, tables and pictures ({pics:true}). its/draw may be given (from readPage, or with repeated lines taken out); with ocr, langs ... scans are read too. */
-export async function blocks(pg, { its, draw, pics = false, ...o } = {}) {
+export async function blocks(pg, { its, draw, pics = false, mirrored = false, ...o } = {}) {
   let scanned = false;
   if (!its && o.ocr) ({ items: its, draw, page: pg, scanned } = await readPage(pg, o)); else if (!its && !draw) pg = await upright(pg);
-  const d = draw || (await drawn(pg)), vp = pg.getViewport({ scale: 1 }), w = vp.width, h = vp.height;
-  its ||= (await items(pg, { fontsInfo: true, draw: d })).items;
+  let d = draw || (await drawn(pg)); const vp = pg.getViewport({ scale: 1 }), w = vp.width, h = vp.height;
+  its ||= (await items(pg, { fontsInfo: true, draw: d })).items; const real = its, rtl = !mirrored && isRtl(its.map((i) => i.s).join(" ")); if (rtl) [its, d] = mirror(its, d, w);
   const { tables, hs } = ruled(its, d), art = artOf(its, d, tables).filter((a) => pics || a.words), used = new Set();
   for (const t of tables) { for (const i of t.its) used.add(i); delete t.its; }
   for (const a of art) { if (pics) for (const i of a.words || []) used.add(i); if (a.words) a.words = true; }
@@ -895,14 +922,14 @@ export async function blocks(pg, { its, draw, pics = false, ...o } = {}) {
     for (const b of linear(o, [], { w: 1e4, body, hs: [] })) res.push({ ...b, turned: +a, align: "left", x: 40, x2: w - 40, y: h, y2: h });
   }
   for (const b of res) if (b.runs) b.text = strip(b).replace(/ {2,}/g, " ").trim();
-  return { blocks: res, w, h, body, items: its, scanned, page: pg };
+  if (rtl) unmirror(res, w); return { blocks: res, w, h, body, items: real, scanned, page: pg };
 }
 export async function pageText(pg, layout, o = {}) {
   if (layout) {
     if (!o.its && o.ocr) { const r = await readPage(pg, o); o = { its: r.items }; pg = r.page; }
     const { items: its, w } = o.its ? { items: o.its, w: pg.getViewport({ scale: 1 }).width } : await items(pg, { fontsInfo: true }); const rs = rows(its, 0.9); let last = 0;
-    const cw = its.filter((i) => !i.ang && i.s.trim().length > 3).map((i) => i.w / i.s.length).sort((a, b) => a - b), u = Math.max(w / 160, cw[cw.length >> 1] || w / 110), x0 = Math.min(...rs.map((r) => r.segs[0].x));
-    return rs.map((r) => { let s = ""; for (const g of r.segs) s = s.padEnd(Math.max(s ? s.length + 2 : 0, Math.round((g.x - x0) / u))) + g.text.trim(); const gap = last && r.y - last > r.size * 2 ? "\n" : ""; last = r.y; return gap + s; }).join("\n");
+    const cw = its.filter((i) => !i.ang && i.s.trim().length > 3).map((i) => i.w / breadth(i.s)).sort((a, b) => a - b), u = Math.max(w / 160, cw[cw.length >> 1] || w / 110), x0 = Math.min(...rs.map((r) => r.segs[0].x));
+    return rs.map((r) => { let s = ""; for (const g of r.segs) s += " ".repeat(Math.max(s ? 2 : 0, Math.round((g.x - x0) / u) - breadth(s))) + g.text.trim(); const gap = last && r.y - last > r.size * 2 ? "\n" : ""; last = r.y; return gap + s; }).join("\n");
   }
   const { blocks: b } = await blocks(pg, o);
   return b.filter((x) => x.type !== "pic").map((x, i, a) => (x.type === "table" ? x.rows.map((r) => r.join("\t")).join("\n") : x.text) + (x.bullet && a[i + 1]?.bullet ? "\n" : "\n\n")).join("").trim();
@@ -916,13 +943,33 @@ export async function allText(bytes, progress, o = {}) {
 }
 
 /* ---------- OCR ---------- */
-export const LANGS = { eng: "English", hin: "Hindi", mar: "Marathi", ben: "Bengali", guj: "Gujarati", tam: "Tamil", tel: "Telugu", kan: "Kannada" };
+/** Fetches language files before the engine asks for them: it would wait for ever for one that did not load. The browser keeps them, so the engine gets them from there. */
+const got = new Set();
+export async function langFiles(langs) {
+  await Promise.all(langs.split("+").filter((l) => !got.has(l)).map(async (l) => { try { const r = await fetch(`${V}tesseract/lang/${l}.traineddata.gz`); if (!r.ok) throw 0; await r.arrayBuffer(); got.add(l); } catch { throw new UserError(`The reading file for ${langName(l)} did not load. Check your connection and try again.`); } }));
+}
+/** A list of languages to choose from. o as for langOptions(). */
+export const langSelect = (attrs = {}, o) => el("select", attrs, choices(langOptions(o), langStart(o)));
+/** Options for a select: [[value, label, group]]. Those of one group stand together under its name. */
+export function choices(list, value) {
+  const r = []; let g = null; for (const [v, l, name] of list) { const o = el("option", { value: String(v), selected: String(v) === String(value) }, l); if (!name) r.push(o); else { if (g?.label !== name) r.push((g = el("optgroup", { label: name }))); g.append(o); } } return r;
+}
 export async function ocr(langs, onProgress) {
-  langs = engFirst(langs);
+  langs = langOrder(langs);
   if (!window.Tesseract) await new Promise((r, j) => document.head.append(el("script", { src: V + "tesseract/tesseract.min.js", onload: r, onerror: () => j(new UserError("The text reader did not load. Check your connection.")) })));
-  const end = (w) => w.terminate(), w = await until(window.Tesseract.createWorker(langs, 1, { workerPath: V + "tesseract/worker.min.js", corePath: V + "tesseract/core/", langPath: V + "tesseract/lang", workerBlobURL: false, cacheMethod: "none", logger: (m) => m.status === "recognizing text" && !stopping() && onProgress?.(m.progress) }), null, end), read = w.recognize;
-  w.recognize = (...a) => until(read(...a), () => end(w)); // a stopped job does not wait for the page being read
+  await until(langFiles(langs)); const end = (w) => w.terminate(), w = await until(window.Tesseract.createWorker(langs, 1, { workerPath: V + "tesseract/worker.min.js", corePath: V + "tesseract/core/", langPath: V + "tesseract/lang", workerBlobURL: false, cacheMethod: "none", logger: (m) => m.status === "recognizing text" && !stopping() && onProgress?.(m.progress) }), null, end), read = w.recognize;
+  w.recognize = (...a) => until(read(...a), () => end(w)); w.langs = langs; // a stopped job does not wait for the page being read
   return w;
 }
+/** The words of a line. The reader cuts Korean words into syllables, and only the text of the line says where the spaces are, so those pieces are put together again. */
+export function wordsOf(l) {
+  if (!/\p{Script=Hangul}/u.test(l.text || "")) return l.words; const o = []; let at = 0;
+  for (const w of l.words) {
+    const i = l.text.indexOf(w.text, at), p = o.at(-1), near = i >= 0 && !/\s/.test(l.text.slice(at, i)); if (i >= 0) at = i + w.text.length;
+    if (p && near) { const a = p.bbox, b = w.bbox, n = p.text.length, m = w.text.length; Object.assign(p, { text: p.text + w.text, confidence: (p.confidence * n + w.confidence * m) / (n + m), bbox: { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) } }); } else o.push({ ...w, bbox: { ...w.bbox } });
+  } return o;
+}
+/** The reader draws the boxes of Chinese and Japanese words far too wide: each ends where the next begins. */
+export function apart(boxes, texts) { if (texts.some(cjk)) for (let i = 1; i < boxes.length; i++) { const a = boxes[i - 1], b = boxes[i]; if (b.x0 > a.x0 + 1 && a.x1 > b.x0) a.x1 = b.x0; } }
 /** Tesseract page -> words with boxes in canvas pixels. */
-export const ocrWords = (data) => (data.blocks || []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines.flatMap((l) => l.words.map((w, i, a) => ({ s: w.text, ...w.bbox, base: l.baseline, last: i === a.length - 1, line: l.bbox, conf: w.confidence })))));
+export const ocrWords = (data) => (data.blocks || []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines.flatMap((l) => { const r = wordsOf(l).map((w, i, a) => ({ s: undirected(w.text), ...w.bbox, base: l.baseline, last: i === a.length - 1, line: l.bbox, conf: w.confidence })); apart(r, r.map((w) => w.s)); return r; })));

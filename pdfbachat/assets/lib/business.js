@@ -4,6 +4,7 @@ import { fields, results, meter, toast, dialog } from "./ui.js";
 import { repeater } from "./repeat.js";
 import { challans, fits as chalFit, NAME as CHALLAN } from "./challan.js";
 import { orders, fits as ordFit, NAME as ORDER } from "./order.js";
+import { stock, sell, counted, leftTag, askCount, startCount, clearCount } from "./stock.js";
 
 export const STATES = { "01": "Jammu and Kashmir", "02": "Himachal Pradesh", "03": "Punjab", "04": "Chandigarh", "05": "Uttarakhand", "06": "Haryana", "07": "Delhi", "08": "Rajasthan", "09": "Uttar Pradesh", 10: "Bihar", 11: "Sikkim", 12: "Arunachal Pradesh", 13: "Nagaland", 14: "Manipur", 15: "Mizoram", 16: "Tripura", 17: "Meghalaya", 18: "Assam", 19: "West Bengal", 20: "Jharkhand", 21: "Odisha", 22: "Chhattisgarh", 23: "Madhya Pradesh", 24: "Gujarat", 26: "Dadra and Nagar Haveli and Daman and Diu", 27: "Maharashtra", 29: "Karnataka", 30: "Goa", 31: "Lakshadweep", 32: "Kerala", 33: "Tamil Nadu", 34: "Puducherry", 35: "Andaman and Nicobar Islands", 36: "Telangana", 37: "Andhra Pradesh", 38: "Ladakh", 97: "Other territory" };
 const UTGST = ["04", "26", "31", "35", "38"], stOpts = Object.entries(STATES).sort((a, b) => a[1].localeCompare(b[1])).map(([k, v]) => [k, `${v} (${k})`]);
@@ -176,7 +177,7 @@ function invoice(root) {
 const dataUrl = (f) => new Promise((r, j) => { const x = new FileReader(); x.onload = () => r(x.result); x.onerror = j; x.readAsDataURL(f); });
 
 /* ---------- Shop billing ---------- */
-/* A bill has its totals. Since the month report (shopreport.js) was added a new one also has "its": [[name, how many, price, amount with tax after discount]]. Older bills do not, and are never changed. */
+/* A bill has its totals. Since the month report (shopreport.js) was added a new one also has "its": [[name, how many, price, amount with tax after discount]], and for a counted item (stock.js) its id as the fifth. Older bills do not, and are never changed. */
 const SHOPROOM = 3e6;
 /** Saves the shop. When it does not fit, the item lists of the oldest bills go first, never a bill or a total. Gives back what the person should know, or "". false: nothing was saved. */
 function keepShop(KEY, s) {
@@ -190,32 +191,56 @@ function keepShop(KEY, s) {
   return day && `Space for this list ran out, so the item lists of bills up to ${dmy(day)} were let go. Every bill and its total is kept.`;
 }
 function pos(root) {
-  const KEY = "pb-pos", s = get(KEY, { shop: {}, items: [], bills: [], n: 0 });
-  let cart = [];
-  const shop = fields([{ id: "name", label: "Shop name", type: "text", def: s.shop.name }, { id: "addr", label: "Address and phone", type: "area", rows: 2, def: s.shop.addr }, { id: "gstin", label: "GSTIN", type: "text", def: s.shop.gstin, hint: "Leave empty if not registered; no tax is then shown" }, { id: "upi", label: "UPI id for a pay QR", type: "text", def: s.shop.upi }, { id: "w", label: "Paper", type: "select", options: [["80", "80 mm roll"], ["58", "58 mm roll"]], def: s.shop.w || "80" }, { id: "foot", label: "Line at the end", type: "text", def: s.shop.foot || "Thank you. Visit again." }], (v) => { s.shop = { ...v }; put(KEY, s); draw(); });
-  const it = fields([{ id: "name", label: "Item", type: "text" }, { id: "price", label: "Price, tax included", type: "number", min: 0, step: 0.01 }, { id: "rate", label: "GST rate", type: "select", options: NEW.map((r) => [r, r + "%"]), def: 5 }, { id: "hsn", label: "HSN", type: "text" }, { id: "code", label: "Barcode or short code", type: "text" }]);
+  const KEY = "pb-pos", s = { shop: {}, items: [], bills: [], n: 0 };
+  let cart = [], wait = [], quiet = false, st;
+  // The page may be open twice, and each copy writes the whole shop. So what is stored is read again before every change, and "wait" keeps the changes that could not be saved, to make them again.
+  function load() {
+    let v; try { v = localStorage[KEY]; } catch { return; } try { v = JSON.parse(v); } catch { v = null; } v = { shop: {}, items: [], bills: [], n: 0, ...v }; v.items.forEach((x, i) => (x.id ??= "i" + i));
+    for (const k of Object.keys(s)) delete s[k]; Object.assign(s, v); for (const f of wait) f(s);
+  }
+  function change(fn, save = () => put(KEY, s)) { load(); fn(s); const r = save(); if (r == null || r === false) wait.push(fn); else wait = []; face(); st.refresh(); return r; }
+  load();
+  const shop = fields([{ id: "name", label: "Shop name", type: "text", def: s.shop.name }, { id: "addr", label: "Address and phone", type: "area", rows: 2, def: s.shop.addr }, { id: "gstin", label: "GSTIN", type: "text", def: s.shop.gstin, hint: "Leave empty if not registered; no tax is then shown" }, { id: "upi", label: "UPI id for a pay QR", type: "text", def: s.shop.upi }, { id: "w", label: "Paper", type: "select", options: [["80", "80 mm roll"], ["58", "58 mm roll"]], def: s.shop.w || "80" }, { id: "foot", label: "Line at the end", type: "text", def: s.shop.foot || "Thank you. Visit again." }], (v, id) => { if (quiet) return; const now = v[id]; change((d) => { d.shop = { ...v, ...d.shop, [id]: now }; }); draw(); });
+  const it = fields([{ id: "name", label: "Item", type: "text" }, { id: "price", label: "Price, tax included", type: "number", min: 0, step: 0.01 }, { id: "rate", label: "GST rate", type: "select", options: NEW.map((r) => [r, r + "%"]), def: 5 }, { id: "hsn", label: "HSN", type: "text" }, { id: "code", label: "Barcode or short code", type: "text" }, ...askCount]);
   const bill = fields([{ id: "disc", label: "Discount on the bill, %", type: "number", min: 0, max: 100 }, { id: "cust", label: "Customer name or phone", type: "text" }, { id: "pay", label: "Paid by", type: "select", options: ["Cash", "UPI", "Card", "Credit"].map((x) => [x, x]) }, { id: "got", label: "Cash received", type: "number", min: 0, show: (o) => o.pay === "Cash" }], () => draw());
   const q = el("input", { type: "search", placeholder: "Search an item, or scan a barcode and press Enter", "aria-label": "Find an item" }), grid = el("div.posg"), cl = el("ol.files"), tot = el("p", { "aria-live": "polite" }), m = meter(), res = el("div.plate.out", { hidden: true }), day = el("div"), rh = el("div"); let rep;
   const addTo = (x) => { const c = cart.find((y) => y.id === x.id); if (c) c.qty++; else cart.push({ ...x, qty: 1 }); draw(); };
   q.oninput = () => draw(); q.onkeydown = (e) => { if (e.key !== "Enter") return; e.preventDefault(); const v = q.value.trim().toLowerCase(), h = s.items.find((x) => x.code && x.code.toLowerCase() === v) || found()[0]; if (h) { addTo(h); q.value = ""; draw(); } else toast("No item matches that."); };
   const found = () => { const v = q.value.trim().toLowerCase(); return s.items.filter((x) => !v || (x.name + " " + (x.code || "")).toLowerCase().includes(v)); };
   const calc = () => tally(cart.map((c) => ({ ...c, disc: bill.val.disc || 0 })), { inter: false, inc: true, round: true, noTax: !s.shop.gstin });
-  function draw() {
-    grid.replaceChildren(...found().slice(0, 60).map((x) => el("span", {}, el("button.btn.ghost", { type: "button", onclick: () => addTo(x) }, x.name, el("small", {}, "₹" + inr(x.price))), el("button.ib", { type: "button", "aria-label": `Delete ${x.name} from the catalogue`, onclick: () => { s.items = s.items.filter((y) => y !== x); put(KEY, s); draw(); } }, "×"))));
+  const drop = (x) => {
+    const at = s.items.findIndex((y) => y.id === x.id), kept = s.items[at]; change((d) => { d.items = d.items.filter((y) => y.id !== x.id); }); const near = grid.querySelectorAll(".ib"), n = near[Math.min(found().findIndex((y) => s.items.indexOf(y) >= at) >>> 0, near.length - 1)]; (n || q).focus({ preventScroll: true });
+    toast(`${x.name} is removed from the catalogue.`, { label: "Undo", run: () => { change((d) => { if (!d.items.some((y) => y.id === x.id)) d.items.splice(Math.min(at, d.items.length), 0, { ...kept }); }); grid.querySelectorAll(".ib")[found().findIndex((y) => y.id === x.id)]?.focus({ preventScroll: true }); } });
+  };
+  /** Everything that comes from the stored shop. draw() adds the bill being made. */
+  function face() {
+    grid.replaceChildren(...found().slice(0, 60).map((x) => el("span", {}, el("button.btn.ghost", { type: "button", onclick: () => addTo(x) }, x.name, el("small", {}, "₹" + inr(x.price)), leftTag(x)), el("button.ib", { type: "button", "aria-label": `Delete ${x.name} from the catalogue`, onclick: () => drop(x) }, "×"))));
     if (!s.items.length) grid.append(el("p.small", {}, "Add your first item under “Catalogue”."));
-    cl.replaceChildren(...cart.map((c) => el("li", {}, el("span", {}, el("b", {}, c.name), el("i", {}, `₹${inr(c.price)} each`)), el("button.ib", { type: "button", "aria-label": `One less ${c.name}`, onclick: () => { c.qty = r2(c.qty - 1); if (c.qty <= 0) cart = cart.filter((x) => x !== c); draw(); } }, "−"), (() => { const n = el("input", { type: "text", inputmode: "decimal", value: String(c.qty), "aria-label": `Quantity of ${c.name}`, style: { width: "64px", textAlign: "center" } }); n.onchange = () => { c.qty = Math.max(0, parseFloat(n.value) || 0); if (!c.qty) cart = cart.filter((x) => x !== c); draw(); }; return n; })(), el("button.ib", { type: "button", "aria-label": `One more ${c.name}`, onclick: () => { c.qty = r2(c.qty + 1); draw(); } }, "+"), el("b", { style: { width: "84px", textAlign: "end" } }, "₹" + inr(c.qty * c.price)))));
-    const { t } = calc(); tot.replaceChildren(el("b", { style: { font: "600 28px var(--c)" } }, "₹" + inr(t.total)), bill.val.pay === "Cash" && bill.val.got > t.total ? `  Change ₹${inr(bill.val.got - t.total)}` : "");
-    go.disabled = !cart.length;
+    old.hidden = !s.items.length || s.items.some(counted);
     const d = s.bills.filter((b) => b.date === today()), by = {}; d.forEach((b) => (by[b.pay] = (by[b.pay] || 0) + b.total));
     day.replaceChildren(el("h3", {}, "Today"), el("p", {}, d.length ? `${plural(d.length, "bill")}, ₹${inr(d.reduce((a, b) => a + b.total, 0))}. ` + Object.entries(by).map(([k, v]) => `${k} ₹${inr(v)}`).join(", ") : "No bills yet."), el("p.acts", {}, s.bills.length > 0 && el("button.btn.ghost.small", { type: "button", onclick: () => { const x = out("bills.csv", csv([["Bill", "Date", "Time", "Customer", "Paid by", "Taxable", "CGST", "SGST", "Total"], ...s.bills.map((b) => [b.no, dmy(b.date), b.time, b.cust, b.pay, b.taxable, b.cgst, b.sgst, b.total])])); download(x.blob, x.name); } }, "All bills (CSV)"), el("button.btn.ghost.small", { type: "button", onclick: () => { const x = out("shop-backup.json", JSON.stringify(s)); download(x.blob, x.name); } }, "Back up"), el("button.btn.ghost.small", { type: "button", onclick: restore }, "Restore")));
   }
-  function restore() { const i = el("input", { type: "file", accept: ".json" }); i.onchange = async () => { try { const v = JSON.parse(await i.files[0].text()); if (!Array.isArray(v.items) || !Array.isArray(v.bills)) throw 0; if (s.items.length + s.bills.length && !(await dialog("Replace what is here?", el("p", {}, "The items and bills in this browser will be replaced by the backup."), [{ label: "Replace", value: () => true }, { label: "Cancel", ghost: true, value: () => null }]))) return; Object.assign(s, { shop: v.shop || {}, items: v.items, bills: v.bills, n: +v.n || 0 }); put(KEY, s); location.reload(); } catch { toast("That is not a backup from this page."); } }; i.click(); }
-  const addB = el("button.btn.ghost", { type: "button", onclick: () => { const v = it.val; if (!v.name.trim() || !(v.price > 0)) return toast("Enter a name and a price."); s.items.push({ id: Date.now() + "" + Math.random(), name: v.name.trim(), price: +v.price, rate: +v.rate, hsn: v.hsn, code: v.code.trim() }); put(KEY, s); for (const k of ["name", "price", "hsn", "code"]) it.set(k, ""); it.val.price = null; draw(); toast("Added."); } }, "Add item");
+  function draw() {
+    face();
+    cl.replaceChildren(...cart.map((c) => el("li", {}, el("span", {}, el("b", {}, c.name), el("i", {}, `₹${inr(c.price)} each`)), el("button.ib", { type: "button", "aria-label": `One less ${c.name}`, onclick: () => { c.qty = r2(c.qty - 1); if (c.qty <= 0) cart = cart.filter((x) => x !== c); draw(); } }, "−"), (() => { const n = el("input", { type: "text", inputmode: "decimal", value: String(c.qty), "aria-label": `Quantity of ${c.name}`, style: { width: "64px", textAlign: "center" } }); n.onchange = () => { c.qty = Math.max(0, parseFloat(n.value) || 0); if (!c.qty) cart = cart.filter((x) => x !== c); draw(); }; return n; })(), el("button.ib", { type: "button", "aria-label": `One more ${c.name}`, onclick: () => { c.qty = r2(c.qty + 1); draw(); } }, "+"), el("b", { style: { width: "84px", textAlign: "end" } }, "₹" + inr(c.qty * c.price)))));
+    const { t } = calc(); tot.replaceChildren(el("b", { style: { font: "600 28px var(--c)" } }, "₹" + inr(t.total)), bill.val.pay === "Cash" && bill.val.got > t.total ? `  Change ₹${inr(bill.val.got - t.total)}` : "");
+    go.disabled = !cart.length;
+  }
+  function restore() { const i = el("input", { type: "file", accept: ".json" }); i.onchange = async () => { try { const v = JSON.parse(await i.files[0].text()); if (!Array.isArray(v.items) || !Array.isArray(v.bills)) throw 0; if (s.items.length + s.bills.length && !(await dialog("Replace what is here?", el("p", {}, "The items and bills in this browser will be replaced by the backup."), [{ label: "Replace", value: () => true }, { label: "Cancel", ghost: true, value: () => null }]))) return; wait = []; change((d) => Object.assign(d, { shop: v.shop || {}, items: v.items, bills: v.bills, n: +v.n || 0 })); location.reload(); } catch { toast("That is not a backup from this page."); } }; i.click(); }
+  const addB = el("button.btn.ghost", { type: "button", onclick: () => { const v = it.val; if (!v.name.trim() || !(v.price > 0)) return toast("Enter a name and a price."); const x = { id: Date.now() + "" + Math.random(), name: v.name.trim(), price: +v.price, rate: +v.rate, hsn: v.hsn, code: v.code.trim(), ...startCount(v, today()) }; change((d) => d.items.push({ ...x })); for (const k of ["name", "price", "hsn", "code"]) it.set(k, ""); it.val.price = null; clearCount(it); draw(); toast("Added."); } }, "Add item");
   const go = el("button.btn", { type: "button", onclick: make }, "Generate bill");
+  st = stock({ data: () => s, change, today, date: dmy, about: (x) => "₹" + inr(x.price) });
+  const old = el("p.acts", {}, el("button.btn.ghost.small", { type: "button", onclick: () => st.goods(null, "Count an item") }, "Count an item you already have"));
+  // Another tab made a bill or changed something
+  const again = () => { const n = s.bills.length; load(); quiet = true; for (const k of ["name", "addr", "gstin", "upi", "w", "foot"]) if (s.shop[k] != null && s.shop[k] !== shop.val[k]) shop.set(k, s.shop[k]); quiet = false; draw(); st.refresh(); if (s.bills.length !== n) rep?.refresh(); };
+  addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) again(); }); addEventListener("pageshow", (e) => { if (e.persisted) again(); });
   const see = el("button.btn.ghost", { type: "button", onclick: async () => { try { if (!rep) { const M = await import("./shopreport.js"); if (!rep) rh.append((rep = M.report({ data: () => s, today, closed: () => { see.focus({ preventScroll: true }); see.scrollIntoView({ block: "center" }); } })).box); } rep.open(); } catch (e) { console.warn(e); toast("The report did not load. Check your connection and try again."); } } }, "See a month");
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Pick items"), q, grid, el("details", {}, el("summary", {}, "Catalogue: add an item"), it.box, el("p.acts", {}, addB)), el("details", { open: !s.shop.name }, el("summary", {}, "Shop details"), shop.box)), el("section.step", {}, el("h2", {}, "2. Bill"), cl, bill.box, tot, el("p.acts", {}, go, el("button.btn.ghost", { type: "button", onclick: () => { cart = []; draw(); } }, "Clear")), m.box), el("section.step", {}, el("h2", {}, "3. Sales"), day, el("p.acts", {}, see), el("p.small", {}, "Items and bills are kept in this browser on this device only. Clearing browser data removes them, so back up often."))), res, rh);
-  async function make() {
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Pick items"), q, grid, el("details", {}, el("summary", {}, "Catalogue: add an item"), it.box, el("p.acts", {}, addB), old), el("details", { open: !s.shop.name }, el("summary", {}, "Shop details"), shop.box)), el("section.step", {}, el("h2", {}, "2. Bill"), cl, bill.box, tot, el("p.acts", {}, go, el("button.btn.ghost", { type: "button", onclick: () => { cart = []; draw(); } }, "Clear")), m.box, st.notice), el("section.step", {}, el("h2", {}, "3. Sales"), st.box, day, el("p.acts", {}, see), el("p.small", {}, "Items and bills are kept in this browser on this device only. Clearing browser data removes them, so back up often."))), res, rh);
+  /** One bill at a time, also over two tabs, so that no number is given twice. */
+  function make() { return navigator.locks ? navigator.locks.request(KEY, oneBill) : oneBill(); }
+  async function oneBill() {
     try {
+      if (!cart.length) return; load();
       if (!s.shop.name) throw new UserError("Enter your shop name under “Shop details”."); const g = gstin(s.shop.gstin); if (g) throw new UserError("GSTIN: " + g);
       const { lines, t } = calc(), P = await L.lib(), d = await P.PDFDocument.create({ updateMetadata: false }), W = +s.shop.w * 2.8346, pad = 8, z = W < 180 ? 7.5 : 9, no = `${fy(today())}/${String(s.n + 1).padStart(5, "0")}`, time = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
       const rows = [], C = (x, b, k = 1) => rows.push({ c: x, b, k }), LR = (a, b, bold) => rows.push({ l: a, r: b, b: bold }), HR = () => rows.push({ hr: 1 });
@@ -232,10 +257,11 @@ function pos(root) {
         const sz = z * (r.k || 1); y -= sz * 1.4; const o = { y: y + sz * 0.3, size: sz, bold: !!r.b };
         if (r.c != null) await drawLine(d, p, r.c, { ...o, x: (W - (await measure(d, r.c, o))) / 2 }); else { await drawLine(d, p, r.l, { ...o, x: pad }); if (r.r) await drawLine(d, p, r.r, { ...o, x: W - pad - (await measure(d, r.r, o)) }); }
       }
-      d.setTitle("Bill " + no); const pdf = await savePdf(d); s.n++; s.bills.push({ no, date: today(), time, cust: bill.val.cust, pay: bill.val.pay, taxable: t.taxable, cgst: t.cgst, sgst: t.sgst, total: t.total, its: lines.map((x) => [x.name, x.qty, x.price, r2(x.taxable + x.cgst + x.sgst)]) }); const said = keepShop(KEY, s);
+      d.setTitle("Bill " + no); const pdf = await savePdf(d); const n = s.n + 1, b = { no, date: today(), time, cust: bill.val.cust, pay: bill.val.pay, taxable: t.taxable, cgst: t.cgst, sgst: t.sgst, total: t.total, its: lines.map((x) => [x.name, x.qty, x.price, r2(x.taxable + x.cgst + x.sgst), ...(counted(s.items.find((y) => y.id === x.id)) ? [x.id] : [])]) };
+      const said = change((v) => { v.n = Math.max(+v.n || 0, n); v.bills.push(b); sell(v.items, lines); }, () => keepShop(KEY, s)); st.billed(lines);
       results(res, [out(`bill-${no.replace("/", "-")}.pdf`, pdf)], { note: ["Use Preview to print on a receipt printer.", said === false ? "This browser did not save this bill, because its storage is full or turned off. Download the bill and note the total yourself." : said].filter(Boolean).join(" ") }); cart = []; bill.set("got", ""); bill.val.got = null; draw(); rep?.refresh(); res.hidden = false; m.done();
     } catch (e) { m.fail(e); }
   }
-  draw();
+  draw(); st.refresh();
 }
 export default { "gst-invoice": { mount: invoice }, "pos-billing": { mount: pos } };

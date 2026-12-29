@@ -68,6 +68,7 @@
     const show = () => { const on = get("pb-fav").includes(tool); fav.setAttribute("aria-pressed", on); fav.textContent = on ? "In favourites" : "Add to favourites"; };
     fav.onclick = () => { const f = get("pb-fav"); set("pb-fav", f.includes(tool) ? f.filter((x) => x !== tool) : [...f, tool]); show(); }; show();
   }
+  if ("launchQueue" in window && !$("#desk") && matchMedia("(display-mode:standalone),(display-mode:window-controls-overlay),(display-mode:minimal-ui)").matches) import(base + "assets/lib/opened.js").then((m) => m.elsewhere()).catch((e) => console.warn(e?.message || e)); // a PDF opened from the computer while this page is open
   if ("BroadcastChannel" in window) new BroadcastChannel("pdfbachat-clear").onmessage = (e) => import(base + "assets/lib/clean.js").then((m) => m.stop(e.data)); // "Clear this browser" in another tab
   if ("serviceWorker" in navigator) {
     const sw = navigator.serviceWorker, v = new URL(src).searchParams.get("v"), tell = () => sw.controller?.postMessage({ v }); // which version this page is, so that it never gets parts of another one

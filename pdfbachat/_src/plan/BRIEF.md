@@ -18,7 +18,7 @@ PDFBachat is a live site of 100+ PDF tools that run fully in the browser. Code: 
 
 ## Files
 - Edit only the files your task names. Never edit `site.css`, `build.mjs`, or anything outside `pdfbachat/`.
-- Builders of new tools: you need a `T(...)` line in `_src/tools.mjs` and Hindi/Hinglish words in its `hindi` map to test. Add them in your worktree but do NOT commit `_src/tools.mjs`; give the exact lines in your report. Use icon names that exist in `_src/icons.mjs`.
+- Builders of new tools: you need a `T(...)` line in `_src/tools.mjs` and Hindi/Hinglish words in its `hindi` map to test. Add them in your worktree but do NOT commit `_src/tools.mjs`; give the exact lines in your report. Put its id also into one group's `has` list at the top of that file, or the build stops (say in the report which group and place). In an answer, `[[tool-id]]` becomes a link to that tool. Use icon names that exist in `_src/icons.mjs`.
 - Run `node pdfbachat/_src/build.mjs` to test. Do NOT commit what it generates. Commit only your own source files (`git add` by name), on your worktree's branch. Never push, never merge, no pull request.
 - Commit message ends with:
   `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`

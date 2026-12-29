@@ -3,6 +3,7 @@ import { L, el, out, savePdf, toBytes, loadImage, canvasOf, openJs, render, embe
 import { dropzone, fields, results, meter, toast, busy } from "./ui.js";
 import { button, put, job } from "./kit.js";
 import { develop } from "./scan.js";
+import { checkPhoto, LOOKS, photoNote } from "./sharp.js";
 import { partsOf, lineOf, write, today as now } from "./purpose.js";
 
 const A4 = [210, 297], GAP = 12, EDGE = 10, ID1 = [85.6, 53.98]; // mm. ID1 is the bank card size in ISO/IEC 7810
@@ -137,7 +138,7 @@ const card = { mount(root) {
   /* Adding a side */
   const size = () => { try { return sizeOf(f.val); } catch { return ID1; } };
   function seek(s) { const q = findCard(s.src, size()); s.found = !!q; s.quad = q || guess(s.src, size()); s.moved = false; }
-  function add(i, im, w, h) { const k = Math.min(1, 3200 / Math.max(w, h)), c = el("canvas"); c.width = Math.max(8, Math.round(w * k)); c.height = Math.max(8, Math.round(h * k)); const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, c.width, c.height); const s = { src: c, rot: 0 }; seek(s); side[i] = s; }
+  function add(i, im, w, h) { const k = Math.min(1, 3200 / Math.max(w, h)), c = el("canvas"); c.width = Math.max(8, Math.round(w * k)); c.height = Math.max(8, Math.round(h * k)); const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, c.width, c.height); const s = { src: c, rot: 0 }; seek(s); try { s.why = checkPhoto(c, s.quad).why; } catch { /* no opinion */ } side[i] = s; }
   async function take(files) {
     const to = want == null ? [0, 1].filter((i) => !side[i]) : [want, ...[0, 1].filter((i) => i !== want && !side[i])]; want = null; if (!to.length) return toast("Both sides have a photo already. Use Replace photo on the side you want to change.");
     let left = 0; await job(m, null, async (p) => {
@@ -179,7 +180,7 @@ const card = { mount(root) {
       onpointerdown: (e) => { e.preventDefault(); const h = e.currentTarget, r = box.getBoundingClientRect(), dx = e.clientX - r.left - s.quad[j][0] * r.width, dy = e.clientY - r.top - s.quad[j][1] * r.height; h.focus(); h.setPointerCapture(e.pointerId); zoom(j); h.onpointermove = (v) => { const r = box.getBoundingClientRect(); set(j, (v.clientX - r.left - dx) / r.width, (v.clientY - r.top - dy) / r.height); zoom(j); }; h.onpointerup = h.onpointercancel = () => { h.onpointermove = null; lens.hidden = true; }; },
       onkeydown: (e) => { const v = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!v) return; e.preventDefault(); const u = e.shiftKey ? 0.03 : 0.003; set(j, s.quad[j][0] + v[0] * u, s.quad[j][1] + v[1] * u); zoom(j); } })), box = el("div.cd-edit", {}, view, svg, hs, lens);
     const b = (label, fn) => button(label, fn, ".ghost.small", { "aria-label": `${label}: ${n.toLowerCase()}` }), turn = (r) => { s.rot = (s.rot + r) % 4; fresh(); };
-    slots[i].classList.remove("none"); put(slots[i], el("h3", {}, n), box, note, shot, el("div.tools", {}, b("Turn", () => turn(1)), b("Replace photo", () => pick(i))), el("details.plus", { open: open[i], ontoggle: (e) => (open[i] = e.currentTarget.open) }, el("summary", {}, "More ways to adjust"), el("div.tools", {}, b("Turn left", () => turn(3)), b("Find edges", () => { seek(s); fresh(); }), b("Whole photo", () => { s.quad = FULL; s.moved = true; fresh(); }), b("Swap sides", () => { side.reverse(); open.reverse(); draw(); slots[1 - i].querySelector(".cd-swap")?.focus(); }), b("Remove", () => { side[i] = null; draw(); slots[i].querySelector("button").focus(); }))));
+    slots[i].classList.remove("none"); put(slots[i], el("h3", {}, n), box, note, s.why && photoNote(`This photo ${LOOKS[s.why][1]}.`, "You can replace it, or keep it."), shot, el("div.tools", {}, b("Turn", () => turn(1)), b("Replace photo", () => pick(i))), el("details.plus", { open: open[i], ontoggle: (e) => (open[i] = e.currentTarget.open) }, el("summary", {}, "More ways to adjust"), el("div.tools", {}, b("Turn left", () => turn(3)), b("Find edges", () => { seek(s); fresh(); }), b("Whole photo", () => { s.quad = FULL; s.moved = true; fresh(); }), b("Swap sides", () => { side.reverse(); open.reverse(); draw(); slots[1 - i].querySelector(".cd-swap")?.focus(); }), b("Remove", () => { side[i] = null; draw(); slots[i].querySelector("button").focus(); }))));
     [...slots[i].querySelectorAll("button")].find((x) => x.textContent === "Swap sides").classList.add("cd-swap"); fresh();
   }
 

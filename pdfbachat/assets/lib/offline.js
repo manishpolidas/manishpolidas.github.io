@@ -91,7 +91,8 @@ function place() {
 
 /** Looks at what is really stored, and says so. */
 async function look() {
-  if (job) return; const me = (look.n = (look.n || 0) + 1), late = () => me !== look.n || job;
+  if (job || btn.dataset.go) return; // "Reload the page first" stays until that is done
+  const me = (look.n = (look.n || 0) + 1), late = () => me !== look.n || job;
   if (TOOL === "p2p-share" || TOOL === "translate-pdf" || $$('#tool input[type="password"]').some((i) => i.offsetParent && /^AIza|key/i.test(i.placeholder))) return draw({ text: NET[TOOL === "p2p-share" ? "peer" : "gemini"], tone: off ? "no" : "" });
   let m = null; try { m = await manifest(); } catch { /* neither saved nor reached */ } if (late()) return; const gone = off ? "No internet, and this tool is not ready." : "";
   if (!m) return draw(off ? { text: gone, label: "Connect once and tap here", wall: true, tone: "no" } : { label: "Use it without internet" });

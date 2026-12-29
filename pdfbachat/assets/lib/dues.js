@@ -1,6 +1,7 @@
 // Customer dues book: what each customer took and paid, with a statement for any of them. Kept in localStorage under pb-dues, on this device only.
 // Money is whole paise. Entries are only ever added: a correction is a new entry that names the old one, which then shows crossed out and no longer counts.
 // The receipt book (receipt.js) keeps its receipts in the same book as "rec", so one backup holds both. "rec" is only there once a receipt was given.
+// "rem" is only there once the person noted that a payment reminder (remind.js) was sent: [{id, who, d: day, t: 1 first, 2 second, 3 last, of: entries, or nothing for the balance}].
 import { L, FAM, el, out, savePdf, stdFont, encodable, textPic, toBytes, download, plural, tick, UserError } from "./core.js";
 import { field, meter, results, dialog, toast, busy } from "./ui.js";
 import { button, BASE } from "./kit.js";
@@ -39,6 +40,8 @@ const empty = () => ({ app: APP, v: 1, shop: { name: "", addr: "" }, people: [],
 const total = (v) => [v.people.length, v.log.length, v.log.reduce((a, e) => (a + e[PAISE]) % 1e12, 0), ...(v.rec ? [v.rec.length, v.rec.reduce((a, r) => (a + r.n) % 1e12, 0)] : [])];
 /** Receipts of two copies of the book as one list, oldest first. A receipt is never lost here: its number was given to somebody. */
 const join = (a, b) => { const m = new Map(); for (const r of [...(a || []), ...(b || [])]) if (!(m.get(r.id)?.at > r.at)) m.set(r.id, r); return [...m.values()].sort((x, y) => (x.id < y.id ? -1 : 1)); };
+/** Notes of reminders that were sent. One that cannot be read is passed over: it is no reason to refuse the book. */
+export const rems = (v) => (Array.isArray(v.rem) ? v.rem.filter((x) => x && typeof x.id === "string" && typeof x.who === "string" && real(x.d) && [1, 2, 3].includes(x.t) && (x.of === undefined || Array.isArray(x.of))) : []);
 /** How many receipts cannot be read. x: when it was cancelled. due: the payment in the log it was given for. */
 const oddRec = (l) => { const s = (...x) => x.every((t) => typeof t === "string"), had = new Set(); return l.filter((r) => { const ok = r && s(r.id, r.name, r.why, r.by, r.ref, r.date) && /^[0-9a-z]{13}$/.test(r.id) && !had.has(r.id) && Number.isSafeInteger(r.no) && r.no > 0 && r.name.trim() && Number.isSafeInteger(r.n) && r.n > 0 && r.n < MAX && real(r.date) && r.from && s(r.from.name, r.from.addr) && Number.isFinite(r.at) && (r.x == null || Number.isFinite(r.x)) && (r.due == null || s(r.due)); if (ok) had.add(r.id); return !ok; }).length; };
 /** Why this is not a sound book, or "". Used on storage, on backups, and by “Clear this browser”. */
@@ -68,16 +71,17 @@ export function tally(v) {
   const lines = (id) => { let b = 0; return (per.get(id)?.list || []).filter((e) => e[SORT] !== "x").map((e) => [key(e), e]).sort((x, y) => (x[0] < y[0] ? -1 : 1)).map(([, e]) => { const l = live(e); if (l) b += KIND[e[SORT]][1] * e[PAISE]; return { e, live: l, bal: b, newest: newest(e) }; }); };
   return { ids, per, live, lines, due, owed, extra };
 }
-/* A change is {people, log, rec, drop, shop, back} or {book}. It is put on top of whatever is stored at that moment, never saved as a whole old copy. */
+/* A change is {people, log, rec, rem, unrem, drop, shop, back} or {book}. It is put on top of whatever is stored at that moment, never saved as a whole old copy. */
 function apply(v, c) {
   if (c.book) return c.exact || !v.rec ? c.book : { ...c.book, rec: join(v.rec, c.book.rec) }; const r = { ...v }; if (c.rec) r.rec = join(v.rec, c.rec);
   if (c.drop) { r.people = r.people.filter((p) => p.id !== c.drop); r.log = r.log.filter((e) => e[WHO] !== c.drop); }
+  if (c.rem || c.unrem || (c.drop && r.rem)) { const l = rems(v).filter((x) => x.id !== c.unrem && x.who !== c.drop), has = new Set(l.map((x) => x.id)); r.rem = l.concat((c.rem || []).filter((x) => !has.has(x.id))); if (!r.rem.length) delete r.rem; }
   if (c.people) { const m = new Map(r.people.map((p) => [p.id, p])); for (const p of c.people) if (!(m.get(p.id)?.at > p.at)) m.set(p.id, p); r.people = [...m.values()]; }
   if (c.log) { const has = new Set(r.log.map((e) => e[ID])); r.log = r.log.concat(c.log.filter((e) => !has.has(e[ID]))); }
   if (c.shop) r.shop = c.shop; if (c.back) r.back = Math.max(r.back, c.back); return r;
 }
-const holds = (v, t, c) => c.book || ((!c.people || c.people.every((p) => t.per.get(p.id)?.p.at >= p.at)) && (!c.log || c.log.every((e) => t.ids.has(e[ID]))) && (!c.drop || !t.per.has(c.drop)) && (!c.back || v.back >= c.back) && (!c.rec || c.rec.every((r) => v.rec?.some((q) => q.id === r.id && q.at >= r.at))));
-const homeless = (t, c) => c.log?.some((e) => (!t.per.has(e[WHO]) && !c.people?.some((p) => p.id === e[WHO])) || (e[FIX] && !t.ids.has(e[FIX]) && !c.log.some((x) => x[ID] === e[FIX])));
+const holds = (v, t, c) => c.book || ((!c.people || c.people.every((p) => t.per.get(p.id)?.p.at >= p.at)) && (!c.log || c.log.every((e) => t.ids.has(e[ID]))) && (!c.drop || !t.per.has(c.drop)) && (!c.back || v.back >= c.back) && (!c.rem || c.rem.every((x) => rems(v).some((y) => y.id === x.id))) && (!c.rec || c.rec.every((r) => v.rec?.some((q) => q.id === r.id && q.at >= r.at))));
+const homeless = (t, c) => c.rem?.some((x) => !t.per.has(x.who) && !c.people?.some((p) => p.id === x.who)) || c.log?.some((e) => (!t.per.has(e[WHO]) && !c.people?.some((p) => p.id === e[WHO])) || (e[FIX] && !t.ids.has(e[FIX]) && !c.log.some((x) => x[ID] === e[FIX])));
 
 /** Keeps the book in step with storage. changed(why) runs after anything moved. */
 export function keeper(changed) {
@@ -102,6 +106,7 @@ export function keeper(changed) {
   }
   /** Returns "" when saved, "held" when it is only on this page, or a sentence when it was refused and nothing changed. */
   async function commit(c, guard) {
+    if (c.unrem && held.some((h) => h.rem?.some((x) => x.id === c.unrem))) { held = held.filter((h) => !h.rem?.some((x) => x.id === c.unrem)); set(apply(S, c)); changed(); return ""; } // it was never saved
     const r = await alone(() => {
       sync(); if (state === "unread" && !c.book) return "The book kept in this browser could not be read, so nothing was added.";
       if (homeless(T, c)) return "This customer was deleted in another tab, so nothing was added."; const why = guard?.(S, T); if (why) return why;
@@ -109,7 +114,8 @@ export function keeper(changed) {
       if (c.book) held = [{ ...c }]; else held.push(c); return "held";
     });
     if (r && r !== "held") { changed(); return r; }
-    const ids = new Set([c.drop, ...(c.people || []).map((p) => p.id)].filter(Boolean)); mine = c.book ? [] : mine.filter((x) => !(c.drop || c.people) || !(ids.has(x.c.drop) || x.c.people?.some((p) => ids.has(p.id)) || x.c.log?.some((e) => ids.has(e[WHO]))));
+    const ids = new Set([c.drop, ...(c.people || []).map((p) => p.id)].filter(Boolean)); mine = c.book ? [] : mine.filter((x) => !(c.drop || c.people) || !(ids.has(x.c.drop) || x.c.people?.some((p) => ids.has(p.id)) || x.c.log?.some((e) => ids.has(e[WHO])) || x.c.rem?.some((e) => ids.has(e.who))));
+    if (c.unrem) mine = mine.filter((x) => !x.c.rem?.some((y) => y.id === c.unrem)); // taken back, so it is not put back again
     if (!r) { mine.push({ c, t: Date.now() }); setTimeout(look, 700); } changed(); return r;
   }
   /** After a change elsewhere: takes it in, and puts back anything of ours that the other tab wrote over in the same moment. */
@@ -223,11 +229,11 @@ function mount(root) {
   const left = el("section.step.du-left", {}, el("h2.vh", {}, "All customers"), sum, also, warn, el("p.du-safe", {}, safe, backB), el("div.du-find", {}, q, small("New customer", () => person())), hint, offer, list, more, none, shop);
   /* Right: one customer */
   const name = el("h2", { tabindex: "-1" }), phone = el("p.small"), bal = el("p.du-sum"), acts = el("p.acts.du-acts"), log = el("ol.du-log"), old = el("p.acts"), blank = el("p.du-none", {}, "Choose a customer to see their entries.");
-  const from = el("input", { type: "date" }), to = el("input", { type: "date" }), cross = el("input", { type: "checkbox" }), prB = ghost("Print statement", () => make("print")), shB = ghost("Share statement", () => make("share"));
+  const from = el("input", { type: "date" }), to = el("input", { type: "date" }), cross = el("input", { type: "checkbox" }), prB = ghost("Print statement", () => make("print")), shB = ghost("Share statement", () => make("share")), rdB = ghost("Remind about payment", remind), told = el("p.small", { hidden: true }); rdB.classList.add("rmd-ask");
   for (const i of [from, to, cross]) i.addEventListener("change", () => { res.hidden = true; });
-  const ck = field("Show crossed-out entries", cross); ck.classList.add("ck"); acts.append(prB, shB);
+  const ck = field("Show crossed-out entries", cross); ck.classList.add("ck"); acts.append(prB, shB, rdB);
   const adj = el("details.plus", {}, el("summary", {}, "Statement options"), field("Statement from", from, "Empty means from the start"), field("Statement up to", to, "Empty means today"), ck);
-  const full = el("div", {}, el("button.lnk.du-backto", { type: "button", onclick: () => leave() }, "‹ All customers"), name, phone, bal, acts, adj, el("h3", {}, "Entries"), log, old, el("p.acts.du-end", {}, small("Edit name or phone", () => person(cur().p)), small("Delete customer", remove))), right = el("section.step.du-right", {}, full, blank);
+  const full = el("div", {}, el("button.lnk.du-backto", { type: "button", onclick: () => leave() }, "‹ All customers"), name, phone, bal, told, acts, adj, el("h3", {}, "Entries"), log, old, el("p.acts.du-end", {}, small("Edit name or phone", () => person(cur().p)), small("Delete customer", remove))), right = el("section.step.du-right", {}, full, blank);
   const go = el("button.btn", { type: "button", onclick: () => (B.v.people.length ? entry({ who: cur()?.p }) : person()) }), bar = el("div.du-paid", { role: "status", hidden: true }), plate = el("div.plate.work.du", {}, alert, el("div.du-two", {}, left, right), el("section.step.run", {}, bar, el("p.acts", {}, go), m.box));
   root.append(plate, res);
   const { backup, restore, alarm } = vault(B, { file: "dues-backup", what: "dues book", key: "log", words: ["entry", "entries"], box: alert, pick: () => file.click(), empty: () => { at = null; }, done: () => { at = null; draw(); }, no: (t) => { said.textContent = t; said.hidden = !t; if (t) { shop.open = true; said.scrollIntoView({ block: "center" }); } } });
@@ -266,7 +272,7 @@ function mount(root) {
   }
   function one() {
     const c = cur(); full.hidden = !c; blank.hidden = !!c || !B.v.people.length; if (!c) return; const l = B.t.lines(at).reverse(), top = older ? l : l.slice(0, SHOW), held = new Set(B.held.flatMap((x) => (x.log || []).map((e) => e[ID])));
-    say(name, c.p.name); say(phone, c.p.phone); say(bal, c.bal > 0 ? `Owes ${inr(c.bal)}` : c.bal < 0 ? `You owe ${inr(c.bal)}` : "Owes nothing"); bal.className = "du-sum" + (c.bal < 0 ? " du-min" : "");
+    say(name, c.p.name); say(phone, c.p.phone); say(bal, c.bal > 0 ? `Owes ${inr(c.bal)}` : c.bal < 0 ? `You owe ${inr(c.bal)}` : "Owes nothing"); bal.className = "du-sum" + (c.bal < 0 ? " du-min" : ""); const rd = sentTo(at).at(-1); rdB.hidden = !(c.bal > 0); say(told, rd && c.bal > 0 ? `Reminded ${nice(rd.d)}` : "");
     log.replaceChildren(...top.map(({ e, live, bal, newest }) => { const [k, s] = KIND[e[SORT]]; return el("li" + (live ? "" : ".du-x"), {}, el("span", {}, el("b", {}, live ? k : el("s", {}, k)), el("i", {}, [nice(e[DATE]), e[NOTE]].filter(Boolean).join(" · ")), !live && el("i", {}, `Crossed out on ${nice(iso(new Date(when(newest[ID]))))}`), live && e[FIX] && el("i", {}, "Correction"), ((live && e[SORT] === "p" && !held.has(e[ID])) || given(e[ID])) && toReceipt(e, ".lnk.du-rc"), held.has(e[ID]) && el("i.bad", {}, "Not saved yet")),
       el("span.du-amt", {}, el("b", {}, live ? `${s > 0 ? "+" : "−"}${inr(e[PAISE])}` : el("s", {}, inr(e[PAISE]))), live && el("i", {}, bal < 0 ? `You owe ${inr(bal)}` : `Balance ${inr(bal)}`)), live ? small("Correct", () => correct(e), { "aria-label": `Correct ${k}, ${inr(e[PAISE])}, ${nice(e[DATE])}` }) : el("span")); }));
     if (!l.length) log.append(el("li", {}, el("span", {}, "No entries yet."))); old.replaceChildren(...(l.length > top.length ? [small(`Show all ${l.length.toLocaleString("en-IN")} entries`, () => { older = true; one(); })] : [])); old.hidden = !old.firstChild;
@@ -274,7 +280,7 @@ function mount(root) {
   /* On a phone the customer is a screen of its own, so the back button of the phone returns to the list. */
   function open(id) { const was = at; at = id; if (was !== id) { from.value = to.value = ""; cross.checked = false; older = false; res.hidden = true; m.done(); } plate.classList.add("du-one"); people(); one(); if (!wideScreen.matches) { if (!was) { open.y = scrollY; history.pushState({ du: 1 }, ""); } plate.scrollIntoView({ block: "start" }); } name.focus({ preventScroll: true }); }
   function leave(back) { if (!at) return; const id = at; at = null; res.hidden = true; m.done(); plate.classList.remove("du-one"); people(); one(); if (!back && history.state?.du) history.back(); if (!wideScreen.matches) scrollTo(0, open.y || 0); (list.querySelector(`[data-id="${id}"]`) || q).focus({ preventScroll: true }); }
-  addEventListener("popstate", () => { if (at && !wideScreen.matches) leave(true); });
+  addEventListener("popstate", () => { if (!root.classList.contains("rmd-on") && at && !wideScreen.matches) leave(true); });
 
   /* Adding */
   async function add(p, kind, n, date, note, fresh) {
@@ -324,10 +330,20 @@ function mount(root) {
     if (r && r !== "held") return toast(r); toast(`${k === "x" ? "Crossed out" : "Corrected"}. ${owes(c.p.name, B.t.per.get(e[WHO]).bal)}.${r ? " Not saved yet." : ""}`); name.focus({ preventScroll: true });
   }
   async function remove() {
-    const c = cur(), i = el("input", { type: "text", autocomplete: "off" }), err = Bad(), n = c.list.length, had = c.list.slice(), p = c.p, must = c.bal !== 0;
+    const c = cur(), i = el("input", { type: "text", autocomplete: "off" }), err = Bad(), n = c.list.length, had = c.list.slice(), sent = rems(B.v).filter((x) => x.who === c.p.id), p = c.p, must = c.bal !== 0;
     const w = dialog(`Delete ${p.name}?`, el("div", {}, el("p", {}, `${must ? owes(p.name, c.bal) + ". " : ""}${n ? `${n === 1 ? "1 entry goes" : n.toLocaleString("en-IN") + " entries go"} too. ` : ""}Print or back up first if you may need this later.`), must && box(`Type ${p.name} to delete`, i), err.p), [{ label: "Delete", value: () => (must && flat(i.value) !== flat(p.name) ? err.no("The name does not match.", i) : true) }, { label: "Keep", ghost: true }]);
     if (!(await w)) return; const r = await B.commit({ drop: p.id }, (s, t) => t.per.get(p.id)?.list.length !== n && "This customer has changed in another tab, so nothing was deleted. Look again."); if (r && r !== "held") return toast(r);
-    toast(`${p.name} deleted.${r ? " Not saved yet." : ""}`, { label: "Undo", run: async () => { const x = await B.commit({ people: [{ ...p, at: Date.now() }], log: had }); if (!x || x === "held") { open(p.id); toast(`${p.name} is back.`); } } });
+    toast(`${p.name} deleted.${r ? " Not saved yet." : ""}`, { label: "Undo", run: async () => { const x = await B.commit({ people: [{ ...p, at: Date.now() }], log: had, ...(sent.length && { rem: sent }) }); if (!x || x === "held") { open(p.id); toast(`${p.name} is back.`); } } });
+  }
+
+  /* A reminder about payment, for one customer who owes something. The entries are only read. */
+  /** Reminders since this customer last owed nothing. Older ones were about money that has come. */
+  const sentTo = (id) => { const l = rems(B.v).filter((x) => x.who === id); if (!l.length) return l; const z = B.t.lines(id).findLast((x) => x.live && x.bal <= 0)?.e[DATE] || ""; return l.filter((x) => x.d > z).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0)); };
+  async function remind() {
+    const id = at; let R; try { R = await import("./remind.js"); } catch { return toast("This part did not load. Check your connection and try again."); } if (at !== id) return;
+    R.open({ root, back: "Back to the customer", about: "The book does not know which payment was for which entry, so type what was received for an entry you tick.", from: () => ({ name: B.v.shop.name, addr: B.v.shop.addr }), fresh: () => B.look(),
+      people: () => { const c = B.t.per.get(id); return c && c.bal > 0 ? [{ id, name: c.p.name, addr: "", bal: c.bal, notes: sentTo(id), rows: B.t.lines(id).filter((x) => x.live && /[go]/.test(x.e[SORT])).map(({ e }) => ({ id: e[ID], kind: e[SORT], text: e[NOTE], date: e[DATE], n: e[PAISE] })) }] : []; },
+      async note(n) { const x = { id: stamp(), ...n }, r = await B.commit({ rem: [x] }); return r ? (r === "held" && (await B.commit({ unrem: x.id })), "") : x.id; }, unnote: (x) => B.commit({ unrem: x }), closed: () => { draw(); (rdB.hidden ? name : rdB).focus({ preventScroll: true }); } });
   }
 
   /* Statement */

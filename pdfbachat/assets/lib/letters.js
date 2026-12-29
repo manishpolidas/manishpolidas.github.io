@@ -50,6 +50,7 @@ function label(R) {
 const FACE = { serif: ["times", "timesB"], sans: ["helv", "helvB"] }, NONE = Symbol();
 /** Runs of text with the details of p put in. p null: a sample, with the labels shown. show: mark what is missing instead of throwing. */
 function runsOf(t, p, d, show, b) {
+  if (d.raw) return t ? [{ t, b }] : [];
   const r = []; let at = 0, drop = false; const add = (t, o) => t && r.push({ t, b, ...o });
   for (const m of t.matchAll(TOKEN)) {
     add(t.slice(at, m.index)); at = m.index + m[0].length; const k = key(m[1]), v = p && valueOf(p, k);
@@ -77,7 +78,7 @@ function wrap(runs, w, z, face, tall) {
   }
   end(); return res;
 }
-/** One person's letter -> {pages: [items, ...], over: pages}. For the cover letter (cover-letter.js) also: t.to, who it goes to; hang: points marked with • keep their own margin; blank: {detail: words}, drawn as a yellow gap while it is empty. */
+/** One person's letter -> {pages: [items, ...], over: pages}. For the cover letter (cover-letter.js) also: t.to, who it goes to; hang: points marked with • keep their own margin; blank: {detail: words}, drawn as a yellow gap while it is empty. For the payment reminder (remind.js): raw, no details in square brackets; table: gives the lines that stand where the body has a \f. */
 function layout(d, p, show) {
   const { t, look, pics } = d, z = +look.size, face = look.face, tw = W - SIDE * 2, v = Object.values(t).join() + (p ? p.name + Object.values(p.v).join() : ""), tall = TALL.test(v), hi = HINDI.test(t.body), L = []; let one = null;
   const text = (s, o = {}) => { const out = []; for (const l of String(s).normalize("NFC").replace(/[\u200b\u2060\ufeff]/g, "").replace(/\u00a0/g, " ").split("\n")) { if (!l.trim()) { if (o.gaps !== false) out.push({ gap: true, h: z * 0.72, items: [] }); continue; } const r = runsOf(l.trimEnd(), p, d, show, o.b); if (r === NONE) continue; const dot = d.hang && /^•\s+/.exec(l), ws = dot ? points(runsOf(l.slice(dot[0].length).trimEnd(), p, d, show, o.b)) : wrap(r, tw, o.z || z, face, tall); if (ws.length > 1) ws[0].stick = ws.at(-2).stick = true; out.push(...ws); } return out; };
@@ -88,16 +89,16 @@ function layout(d, p, show) {
   if (clean(t.date)) L.push(...side(text(t.date, { gaps: false }), "right"), gap(0.7));
   if (t.to && clean(t.to)) L.push(...text(t.to, { gaps: false }), gap(0.9));
   if (clean(t.subject)) { const s = text((HINDI.test(t.subject) ? "विषय: " : "Subject: ") + t.subject.trim(), { b: true }); s.forEach((l) => (l.stick = true)); L.push(...s, gap(0.9, { stick: true })); }
-  const body = text(t.body.replace(/^\s*\n|\s+$/g, "")); L.push(...body);
+  const words = t.body.replace(/^\s*\n|\s+$/g, ""), body = d.table ? words.split("\f").flatMap((s, i) => [...(i ? d.table({ tw, z, face }) : []), ...text(s)]) : text(words); L.push(...body);
   // The end of the letter stays together, and never stands alone on a page.
   const foot = [], close = clean(t.close) ? text(t.close, { gaps: false }) : [], sign = [...(clean(t.sname) ? text(t.sname, { b: true, gaps: false }) : []), ...(clean(t.spost) ? text(t.spost.trim(), { gaps: false }) : [])];
   if (close.length) foot.push(gap(1), ...close); if (pics.sign) { const q = pics.sign, a = min(44 / q.h, 170 / q.w); foot.push({ h: q.h * a + 8, asc: 4, w: q.w * a, items: [{ pic: q, x: 0, y: 0, w: q.w * a, h: q.h * a }] }); } else if (sign.length) foot.push(gap(close.length ? 3 : 4)); foot.push(...sign);
   if (foot.length) { if (look.sign === "right") { const w = max(...foot.map((l) => l.w || 0)); for (const l of foot) for (const i of l.items) i.x += tw - w; } let n = 2; for (let i = L.length - 1; i >= 0 && n; i--) { L[i].stick = true; if (!L[i].gap) n--; } foot.forEach((l, i) => (l.stick = i < foot.length - 1)); L.push(...foot); }
   const pages = [[]], bottom = H - BOTTOM; let y = max(TOP, (look.room || 0) * 2.8346), fresh = true;
-  const set = (l) => { if (fresh && l.gap) return; for (const i of l.items) { const q = { ...i, x: i.x + SIDE, y: y + l.asc }; if (i.mark) pages.at(-1).push({ d: [["M", q.x - 1.5, y + l.h * 0.06], ["L", q.x + i.w + 1.5, y + l.h * 0.06], ["L", q.x + i.w + 1.5, y + l.h * 0.96], ["L", q.x - 1.5, y + l.h * 0.96], ["Z"]], f: i.mark === "bad" ? "#FFDCE1" : i.mark === "chip" ? "#DFE6FF" : "#FFE58A" }); pages.at(-1).push(q); } y += l.h; fresh = false; }, turn = () => { pages.push([]); y = TOP + 6; fresh = true; };
+  const set = (l) => { if (fresh && l.gap) return; if (l.rule) pages.at(-1).push({ d: [["M", SIDE, y + l.h / 2], ["L", W - SIDE, y + l.h / 2]], s: INK, w: l.rule }); for (const i of l.items) { const q = { ...i, x: i.x + SIDE, y: y + l.asc }; if (i.mark) pages.at(-1).push({ d: [["M", q.x - 1.5, y + l.h * 0.06], ["L", q.x + i.w + 1.5, y + l.h * 0.06], ["L", q.x + i.w + 1.5, y + l.h * 0.96], ["L", q.x - 1.5, y + l.h * 0.96], ["Z"]], f: i.mark === "bad" ? "#FFDCE1" : i.mark === "chip" ? "#DFE6FF" : "#FFE58A" }); pages.at(-1).push(q); } y += l.h; fresh = false; }, turn = (l) => { pages.push([]); y = TOP + 6; fresh = true; l.top?.forEach(set); }; // top: the head of a table, once more
   for (let i = 0; i < L.length; ) {
     let j = i; while (j < L.length - 1 && L[j].stick) j++; const part = L.slice(i, j + 1), h = part.reduce((a, l) => a + l.h, 0), room = part.at(-1).gap ? h - part.at(-1).h : h; i = j + 1;
-    if (y + room > bottom && !fresh) { if (room < (bottom - TOP) * 0.6) turn(); } for (const l of part) { if (y + l.h > bottom && !l.gap) turn(); set(l); }
+    if (y + room > bottom && !fresh) { if (room < (bottom - TOP) * 0.6) turn(part[0]); } for (const l of part) { if (y + l.h > bottom && !l.gap) turn(l); set(l); }
   }
   while (pages.length > 1 && !pages.at(-1).length) pages.pop();
   if (pages.length > 1) { const f = FONT[FACE[face][0]], s = 9.5; pages.forEach((q, i) => { if (!i) return; const r = wrap([{ t: `${p ? p.name : "Name"} · ${hi ? `पृष्ठ ${i + 1} / ${pages.length}` : `Page ${i + 1} of ${pages.length}`}` }], tw, s, face, tall); for (const k of r[0].items) q.push({ ...k, x: k.x + SIDE, y: 40, c: "#555555", f: k.f || f }); }); }
@@ -302,5 +303,5 @@ function mount(root) {
   /** From the desk: a list fills the table, a picture becomes the letterhead. */
   return { take(fs) { for (const x of [...fs]) if (/\.(csv|tsv|txt|xls[xm]?)$/i.test(x.name)) dz.take([x]); else if (x.type.startsWith("image/")) logo.take(x); else toast("Only a list or a picture can be opened here."); } };
 }
-export { layout, EMPTY, TOKEN, tokensIn };
+export { layout, wrap, EMPTY, TOKEN, tokensIn };
 export default { "form-letters": { mount } };

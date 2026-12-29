@@ -152,7 +152,7 @@ footer{background:var(--tray);color:#DCE3FF;margin-top:64px;padding:22px 0 40px;
 @media print{body{background:#fff}body>header,.botbar,footer,.crumb,.prose{display:none}}
 
 /* Job advert word match, step 3 of the resume builder. Phone: missing words first. Desktop: advert words in two columns. */
-.av>.small{margin:12px 0 0}.av>label{display:block;margin:12px 0 6px;font-weight:600}.av textarea{width:100%}.av .lnk{min-height:44px}
+.av>.small{margin:12px 0 0}.av>label{display:block;margin:12px 0 6px;font-weight:600}.av textarea{width:100%}.av .lnk{min-height:44px}.av .btn.small{min-height:44px}
 .av-res{margin-top:10px;padding-top:12px;border-top:1px solid var(--hair)}.av-say{margin:0;font-size:19px;font-weight:700;line-height:1.3}.av-notes p{margin:6px 0 0}.av-n{padding:8px 12px;background:var(--bg);border-radius:var(--br);color:var(--ink)}
 .av-two h3{margin:20px 0 4px;font-size:18px}.av-two ul{list-style:none;margin:0;padding:0}.av-two li{position:relative;padding:12px 0 12px 28px;border-bottom:1px solid var(--hair);overflow-wrap:anywhere}.av-two li:before{position:absolute;left:2px;top:11px;font-weight:700;font-size:18px;line-height:1.3}.av-l li:before{content:"+";color:var(--acc)}.av-b li:before,.av-l li.on:before{content:"✓";color:var(--green)}
 .av-two li b{display:block;font-size:17px;line-height:1.35}.av-q{display:block;margin-top:3px;font-size:15px;line-height:1.45;color:var(--muted)}.av-q mark{background:var(--mark);color:var(--ink);border-radius:3px;padding:0 2px}.av-do{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:8px}

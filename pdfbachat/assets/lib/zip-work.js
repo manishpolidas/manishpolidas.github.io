@@ -187,6 +187,12 @@ class Work {
     const n = b + end; if (n === r.name) return ""; if (this.#unique(r.folder, n, r.id) !== n) return "There is already a file with this name here.";
     this.#commit(`Renamed ${r.name}`, [[r.id, { ...r, name: n }]]); return "";
   }
+  /** New names for many at once, one step to undo. list: [[id, name with its ending]]. A name that another file has gets a number. */
+  renameAll(list) {
+    const mine = new Set(list.map(([id]) => +id)), used = new Set([...this.#now.values()].filter((r) => !r.gone && !mine.has(r.id)).map((r) => low(join(r.folder, r.name)))), edits = [];
+    for (const [id, name] of list) { const r = this.#rec(id), [b, end] = split(clean(name)); let n = b + end; for (let k = 2; used.has(low(join(r.folder, n))); k++) n = `${b} (${k})${end}`; used.add(low(join(r.folder, n))); if (n !== r.name) edits.push([r.id, { ...r, name: n }]); }
+    this.#commit(`Renamed ${plural(edits.length, "file")}`, edits);
+  }
   /** Back to how the file was in the ZIP, or how it came in when it was added. Also puts back a removed file. */
   original(id) { const r = this.#now.get(+id), b = this.#base.get(+id) || r?.o; if (!r || !(r.gone || r.src !== b.src || r.name !== b.name || r.did.length)) return; this.#commit(`Back to the original: ${b.name}`, [[r.id, { ...b, ...(r.o && { o: r.o }), name: this.#unique(b.folder, b.name, r.id) }]]); }
   /** Puts a removed file back as it was when it was removed. */

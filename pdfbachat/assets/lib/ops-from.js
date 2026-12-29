@@ -175,7 +175,7 @@ const using = (fn, how = {}) => (x) => open(x.file, async (d) => {
   }
   if (!h.empty && !ps.some((p) => p.items.some((i) => i.s.trim()))) throw new UserError(left.length ? `“${f.name}” is a scan: its pages are pictures without text. Set “Read scanned pages (OCR)” to Automatic.` : `No text was found in “${f.name}”.`);
   const y = await fn({ ...x, pages: ps, doc: d }), read = ps.filter((p) => p.scan).map((p) => p.no);
-  return { outs: y.outs || y, note: [y.note, read.length && `Read with OCR: page ${list(read)}. Check names and figures.`, left.length && `Left out, because OCR is off: page ${list(left)}.`].filter(Boolean).join(" ") };
+  return { outs: y.outs || y, html: y.html, note: [y.note, read.length && `Read with OCR: page ${list(read)}. Check names and figures.`, left.length && `Left out, because OCR is off: page ${list(left)}.`].filter(Boolean).join(" ") };
 });
 const same = (a, b) => a.length === b.length && a.every((c, i) => (c?.text || "") === (b[i]?.text || ""));
 /** Does table t go on where p stopped? 1: yes, 2: yes, and its first row repeats the header. */
@@ -220,17 +220,21 @@ function tablesOf(ps) {
   }
   return all;
 }
-const cellX = (c) => c && { t: c.text, bold: c.runs.length > 0 && c.runs.every((r) => r.bold || !r.s.trim()), align: c.align, cs: c.cs, rs: c.rs, table: true };
+const cellX = (c, put) => c && { t: c.text, bold: c.runs.length > 0 && c.runs.every((r) => r.bold || !r.s.trim()), align: c.align, cs: c.cs, rs: c.rs, table: true, ...put?.(c) };
 const lineX = (b) => b.runs.map((r) => r.s).join("").split("\t").map((t) => ({ t: t.replace(/ {2,}/g, " ").trim(), bold: !!b.head }));
 const noTables = (f) => new UserError(`No tables were found in “${f.name}”. Choose “Everything” to get all of its text.`);
 const excel = {
   each: true, action: "Convert to Excel",
   opts: [{ id: "what", label: "Take", type: "select", def: "tables", options: [["tables", "Tables only"], ["all", "Everything, text as well"]] }, { id: "sheets", label: "Sheets", type: "select", def: "page", options: [["page", "One for each page"], ["table", "One for each table"], ["one", "All in one"]] }, { id: "nums", label: "Turn figures into numbers", hint: "1,23,456.78, (500) and 12% can then be added up. Dates and codes stay as text", type: "check", def: true }, PAGES, ...within([HEADS], (o) => o.what === "all"), ...OCR],
-  run: using(async ({ pages: ps, file: f, opts: o }) => {
+  run: using(async ({ pages: ps, file: f, opts: o, of }) => {
     const every = o.what === "all" && o.sheets !== "table", ts = tablesOf(ps); if (!every && !ts.length) throw noTables(f);
-    const grid = (t) => t.cells.map((r) => r.map(cellX)), all = (bs) => bs.flatMap((b, i) => (b.type === "table" ? [...(i ? [[]] : []), ...grid(b), ...(i < bs.length - 1 && bs[i + 1].type !== "table" ? [[]] : [])] : b.type === "pic" ? [] : [lineX(b)]));
-    const sheets = o.sheets === "table" ? ts.map((t) => ({ name: t.from === t.to ? `Page ${t.from}` : `Page ${t.from}-${t.to}`, rows: grid(t) })) : o.sheets === "one" ? [{ name: "All pages", rows: all(every ? ps.flatMap((p) => p.blocks) : ts) }] : ps.map((p) => ({ name: `Page ${p.no}`, rows: all(p.blocks.filter((b) => every || b.type === "table")) })).filter((s) => s.rows.length);
-    return { outs: [out(stem(f.name) + ".xlsx", await xlsxOf(sheets, { numbers: o.nums }))], note: `${plural(ts.length, "table")} found.` };
+    const sheets = (put) => {
+      const grid = (t) => t.cells.map((r) => r.map((c) => cellX(c, put))), all = (bs) => bs.flatMap((b, i) => (b.type === "table" ? [...(i ? [[]] : []), ...grid(b), ...(i < bs.length - 1 && bs[i + 1].type !== "table" ? [[]] : [])] : b.type === "pic" ? [] : [lineX(b)]));
+      return o.sheets === "table" ? ts.map((t) => ({ name: t.from === t.to ? `Page ${t.from}` : `Page ${t.from}-${t.to}`, rows: grid(t) })) : o.sheets === "one" ? [{ name: "All pages", rows: all(every ? ps.flatMap((p) => p.blocks) : ts) }] : ps.map((p) => ({ name: `Page ${p.no}`, rows: all(p.blocks.filter((b) => every || b.type === "table")) })).filter((s) => s.rows.length);
+    };
+    // Numbers that look misread are marked, only where a person sees the result. Without that part of the page the file is still made.
+    const N = ts.length && (await import("./numcheck.js").catch((e) => { console.warn(e); })), job = N && N.read({ file: f, pages: ps, tables: ts, nums: o.nums, sheets }), x = out(stem(f.name) + ".xlsx", job ? await job.build(!!of) : await xlsxOf(sheets(), { numbers: o.nums }));
+    if (job) job.out = x; return { outs: [x], html: job && of && N.check(job), note: `${plural(ts.length, "table")} found.` };
   }, (o) => ({ heads: o.what !== "all" || o.heads })),
 };
 const csv = {

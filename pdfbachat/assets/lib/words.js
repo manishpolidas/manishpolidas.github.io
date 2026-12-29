@@ -202,7 +202,7 @@ function mount(root) {
   function put() { box.value = cur.odd ? "" : cur.text; box.scrollTop = 0; sel = null; show(); }
   /** The picture does not look like the chosen language: ask before any words are shown. */
   function askLang() {
-    const mine = cur, langs = codes(f.val.lang), again = asked && asked !== "keep", q = again ? unread(cur.odd, langs, "Choose another picture") : question(cur.odd, langs, { keep: cur.odd.part ? "Show what was read" : undefined, none: "We can not read this writing yet. Your picture is as it was, and nothing is lost." });
+    const mine = cur, langs = codes(f.val.lang), again = asked && asked !== "keep", q = again ? unread(cur.odd, langs, "Choose another") : question(cur.odd, langs, { keep: cur.odd.part ? "Show what was read" : undefined, none: "We can not read this writing yet. Your picture is as it was, and nothing is lost." });
     lgs = q; odd.replaceChildren(q.box); q.focus();
     q.picked.then((l) => {
       if (cur !== mine || lgs !== q) return; lgs = null; odd.replaceChildren(); if (l === "none") { if (again) dz.inp.click(); cur.odd = null; cur.text = cur.read = ""; cur.words = []; cur.away = true; put(); return h2.focus({ preventScroll: true }); }

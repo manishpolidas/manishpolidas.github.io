@@ -12,7 +12,7 @@ export const langName = (k) => (OWN[k] === LANGS[k] ? OWN[k] : `${OWN[k]} (${LAN
 /** The name in its own writing. */
 export const langOwn = (k) => OWN[k];
 /** What the reading file of a language weighs, for people who pay for data. */
-const MB = { ar: 1.7, be: 1.4, chi_si: 1.7, de: 1.3, en: 3.0, fr: 0.7, gu: 1.2, hi: 1.4, in: 1.2, it: 1.7, jp: 2.0, ka: 1.9, ko: 1.6, ma: 2.0, nl: 3.0, po: 1.4, ru: 2.7, sp: 2.1, ta: 1.4, te: 1.7, tu: 2.1, uk: 2.1, vi: 1.4 };
+const MB = { ara: 1.7, ben: 1.4, chi_sim: 1.7, deu: 1.3, eng: 3.0, fra: 0.7, guj: 1.2, hin: 1.4, ind: 1.2, ita: 1.7, jpn: 2.0, kan: 1.9, kor: 1.6, mar: 2.0, nld: 3.0, pol: 2.6, por: 1.4, rus: 2.7, spa: 2.1, tam: 1.4, tel: 1.7, tur: 2.1, ukr: 2.1, vie: 1.4 };
 export const langSize = (k) => `${MB[k]} MB`;
 /** Where English is read as well, it is often taken for these letters. So these can also be chosen alone. */
 const ALONE = ["ara", "kor"];

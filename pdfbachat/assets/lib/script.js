@@ -2,7 +2,7 @@
 // A guess is never acted on: only the language that is tapped is fetched. Where nothing is clear it stays quiet. Look: script.css.
 import { el, canvasOf, langFiles, hasLang, tick, UserError } from "./core.js";
 import { until } from "./stop.js";
-import { CODE, LANGS, langOrder, langOwn, langSize, sorted } from "./langs.js";
+import { CODE, LANGS, keepLang, langOrder, langOwn, langSize, sorted } from "./langs.js";
 import { placed, clean, lean } from "./words.js";
 
 /* ---------- The lines of writing ---------- */
@@ -144,11 +144,16 @@ function badRows(L, words) {
   const ws = words.filter((w) => abc(w.s)).map((w) => ({ ...w, p: L.m.transformPoint({ x: (w.x0 + w.x1) / 2, y: (w.y0 + w.y1) / 2 }) }));
   return L.rows.filter((r) => { const { n, sure } = certainty(ws.filter((w) => w.p.y > r.y0 && w.p.y < r.y1 && w.p.x > r.x0 - L.tall && w.p.x < r.x1 + L.tall)); return n > 2 && sure < LOW; });
 }
-/** Four lines from the thick of the writing. */
-function strip({ c, rows, tall, W }) {
+/** Four lines from the thick of the writing, cut from src, the picture that L was made from. */
+function strip({ c, m, rows, tall, W }, src) {
   let best = -1, at = null; for (const r of rows) { const end = r.y0 + tall * 6.2, l = rows.filter((q) => q.y0 >= r.y0 && q.y1 <= end), v = l.reduce((n, q) => n + q.x1 - q.x0, 0); if (v > best * 1.02) { best = v; at = l; } }
-  const p = tall * 0.35, y0 = Math.max(0, Math.min(...at.map((r) => r.y0)) - p), y1 = Math.min(c.height, Math.max(...at.map((r) => r.y1)) + p), x0 = Math.max(0, Math.min(...at.map((r) => r.x0)) - p), x1 = Math.min(W, Math.max(...at.map((r) => r.x1)) + p), k = clamp(38 / tall, 1, 3), o = el("canvas"); o.width = Math.round((x1 - x0) * k); o.height = Math.round((y1 - y0) * k);
-  const g = o.getContext("2d", { willReadFrequently: true }); g.fillStyle = "#fff"; g.fillRect(0, 0, o.width, o.height); g.imageSmoothingQuality = "high"; g.drawImage(c, x0, y0, x1 - x0, y1 - y0, 0, 0, o.width, o.height); return o;
+  const p = tall * 0.35, y0 = Math.max(0, Math.min(...at.map((r) => r.y0)) - p), y1 = Math.min(c.height, Math.max(...at.map((r) => r.y1)) + p * 0.6), x0 = Math.max(0, Math.min(...at.map((r) => r.x0)) - p), x1 = Math.min(W, Math.max(...at.map((r) => r.x1)) + p), k = clamp(38 / tall, 1, 3), o = el("canvas"); o.width = Math.round((x1 - x0) * k); o.height = Math.round((y1 - y0) * k);
+  const g = o.getContext("2d", { willReadFrequently: true }); g.fillStyle = "#fff"; g.fillRect(0, 0, o.width, o.height); g.imageSmoothingQuality = "high"; g.setTransform(new DOMMatrix().scale(k).translate(-x0, -y0).multiply(m)); g.drawImage(src, 0, 0); g.resetTransform(); return o;
+}
+/** How steep the edges of the letters are, 0 to 1, on lines of the height that strip() gives. Writing that is blurred can not be judged by its letters. */
+function crisp(s) {
+  const W = s.width, d = s.getContext("2d").getImageData(0, 0, W, s.height).data, v = new Uint32Array(256), e = new Uint32Array(256), at = (h, part) => { let n = 0, i = 255; for (const all = h.reduce((a, b) => a + b, 0); i > 0 && (n += h[i]) < all * part; ) i--; return i; };
+  for (let i = 0; i < W * s.height; i++) { v[d[i * 4 + 1]]++; if (i % W > 1) e[Math.abs(d[i * 4 + 1] - d[i * 4 - 7])]++; } return at(e, 0.03) / Math.max(20, at(v, 0.05) - at(v, 0.98));
 }
 const wordsIn = async (w, c) => { const { data } = await w.recognize(c, {}, { blocks: true }); return (data.blocks || []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines.flatMap((l) => l.words.map((x) => ({ s: x.text, conf: x.confidence }))))); };
 const good = (words) => { const { n, sure } = certainty(words); return n > 11 && sure >= POOR; }, turned = (c, by) => placed(c, by, 1).c;
@@ -161,13 +166,15 @@ export async function judge(c, w, { early, words } = {}) {
   if (words && good(words)) { const rows = badRows(L, words); if (rows.length < 4) return null; part = true; L = { ...L, rows, some: rows.filter((r) => r.x1 - r.x0 > L.tall * 7).length > 2 }; }
   // The letters look right, or there are no lines of writing: nothing to ask.
   const on = L.rows.length > 2; let k = on && kinds(L); const fits = k && own.has(k[0][0]) && k[0][1] >= 0.6; if (early ? !on || !k || k[0][1] < CLEAR || own.has(k[0][0]) : fits && !words) return null;
-  let s = on && strip(L), side = 0; if (s && good(await wordsIn(w, s))) return null; if (fits) return null; // the right writing, only hard to read
+  let s = on && strip(L, c), side = 0, seen = 0; // way: turned from how it was given. Then a handful of lucky letters is not enough.
+  const reads = async (x, way) => { const ws = await wordsIn(w, x), { n, sure } = certainty(ws); seen = Math.max(seen, n); return way ? n > 23 && sure >= 70 : good(ws); }; if (s && (await reads(s))) return null; if (fits) return null; // the right writing, only hard to read
   // Before a question: perhaps the page only lies on its side or on its head.
-  const long = (l) => l.rows.reduce((n, r) => n + r.x1 - r.x0, 0), T = part ? null : linesOf(turned(c, 90)); if (T && T.rows.length > 3 && long(T) > long(L) * 1.5) { L = T; side = 1; s = strip(L); k = kinds(L); if (good(await wordsIn(w, s))) return null; }
-  if (!s || (!side && !k && L.rows.length < 4) || good(await wordsIn(w, turned(s, 180)))) return null;
+  const head = (x) => reads(turned(x, 180), true); if (s && (await head(s))) return null;
+  const lie = part ? null : turned(c, 90), long = (l) => l.rows.reduce((n, r) => n + r.x1 - r.x0, 0), T = lie && linesOf(lie); if (T && T.rows.length > 3) { const x = strip(T, lie); if ((await reads(x, true)) || (await head(x))) return null; if (long(T) > long(L) * 1.5) { L = T; side = 1; s = x; k = kinds(L); } }
+  if (!s || (!side && !k && L.rows.length < 4) || crisp(s) < 0.24) return null; // blurred: a sharper photo is what helps
   // The letters are looked at both ways up. Where the two disagree, nothing is claimed.
   const over = part ? null : kinds(linesOf(turned(L.c, 180))), p = (x, l) => l?.find((q) => q[0] === x)?.[1] || 0, claims = (l) => l && l[0][1] >= CLEAR; const lead = claims(k) && !own.has(k[0][0]) && !side && !(claims(over) && over[0][0] !== k[0][0]) ? k[0][0] : null;
-  const all = KEYS.map((x) => [x, Math.max(p(x, k), p(x, over) * (side ? 1 : 0.5))]).sort((a, b) => b[1] - a[1]); if (early && !lead) return null;
+  const all = KEYS.map((x) => [x, Math.max(p(x, k), p(x, over) * (side ? 1 : 0.5))]).sort((a, b) => b[1] - a[1]); if (!lead && (early || seen < 12)) return null; // bricks, grass and the like give rows too, but hardly any letters
   return { strip: s, lead, order: likely(all, own, w.langs || ""), side, part };
 }
 /** Languages to offer: those of the likely kinds first, then one of each kind. The languages of the browser lead within a kind. */
@@ -187,7 +194,7 @@ const button = (label, fn, cls = ".ghost", at = {}) => el("button.btn" + cls, { 
  */
 export function question(j, langs, o = {}) {
   let done; const picked = new Promise((r) => (done = r)), id = "lgs-" + Math.random().toString(36).slice(2, 8), one = j.lead && KIND[j.lead].split(" ").filter(Boolean), sure = one?.length === 1 ? one[0] : null, what = j.part ? `Part of ${o.pages ? o.pages[0].toLowerCase() + o.pages.slice(1) : "this page"}` : o.pages || "This", many = / and |, /.test(what);
-  const head = el("h2.lgs-h", { id, tabindex: "-1" }, j.lead ? `${what} ${many ? "do" : "does"} not look like ${names(langs)}.` : `${o.pages ? `${j.part ? "Some of the writing" : "The writing"} on ${o.pages[0].toLowerCase() + o.pages.slice(1)}` : j.part ? "Some of the writing" : "The writing"} was not read well as ${names(langs)}.`), ask = el("p.lgs-q", {}, sure ? `It looks like ${LANGS[sure]}. Read it as ${LANGS[sure]}?` : "Which looks like your page?");
+  const head = el("h2.lgs-h", { id, tabindex: "-1" }, j.lead ? `${what} ${many ? "do" : "does"} not look like ${names(langs)}.` : `${o.pages ? `${j.part ? "Some of the writing" : "The writing"} on ${o.pages[0].toLowerCase() + o.pages.slice(1)}` : j.part ? "Some of the writing" : "The writing"} was not read well as ${names(langs)}.`), ask = el("p.lgs-q", {}, sure ? `${many ? "They look" : "It looks"} like ${LANGS[sure]}. Read ${many ? "them" : "it"} as ${LANGS[sure]}?` : many ? "Which looks like your pages?" : "Which looks like your page?");
   const say = el("p.lgs-say", { role: "status" }), grid = el("div.lgs-all"), rest = el("div.lgs-all", { hidden: true }), rtl = /arab|hebr/.test(j.lead), here = new Set();
   const pic = el("canvas", { role: "img", "aria-label": "A few lines of the page" }); pic.width = j.strip.width; pic.height = j.strip.height; pic.getContext("2d").drawImage(j.strip, 0, 0);
   const all = [], lock = (on) => { for (const b of box.querySelectorAll("button")) b.disabled = on; };
@@ -200,17 +207,17 @@ export function question(j, langs, o = {}) {
   };
   const make = (l) => { const size = el("small", {}, ""), b = button([el("b", { dir: "auto", lang: CODE[l] }, langOwn(l)), langOwn(l) === LANGS[l] ? "" : el("span", {}, LANGS[l]), size], () => choose(l, b), l === sure ? ".lgs-b.lgs-top" : ".ghost.lgs-b"); all.push([l, size]); return b; };
   const few = j.order.slice(0, 6), more = j.order.slice(6), foot = el("p.acts.lgs-foot"), strange = j.lead && !one.length;
-  const out = button("Mine is not here", () => { grid.hidden = rest.hidden = ask.hidden = true; say.textContent = o.none || "We can not read this writing yet. The scan stays a picture, and nothing is lost."; foot.replaceChildren(button("Go on", () => done("none"), ""), button("Back to the list", () => { grid.hidden = ask.hidden = false; say.textContent = ""; feet(); head.focus({ preventScroll: true }); })); foot.firstChild.focus({ preventScroll: true }); }), open = button("More languages", () => { rest.hidden = false; rest.append(...more.filter((l) => !all.some((x) => x[0] === l)).map(make)); sizes(); feet(); rest.querySelector("button")?.focus({ preventScroll: true }); }), keep = button(o.keep || (langs.includes("+") ? "The language is right, read on" : `It is ${names(langs)}, read on`), () => done("keep"));
+  const out = button("Mine is not here", () => { grid.hidden = rest.hidden = ask.hidden = once.hidden = true; say.textContent = o.none || "We can not read this writing yet. The scan stays a picture, and nothing is lost."; foot.replaceChildren(button("Go on", () => done("none"), ""), button("Back to the list", () => { grid.hidden = ask.hidden = false; say.textContent = ""; feet(); head.focus({ preventScroll: true }); })); foot.firstChild.focus({ preventScroll: true }); }), open = button("More languages", () => { rest.hidden = false; rest.append(...more.filter((l) => !all.some((x) => x[0] === l)).map(make)); sizes(); feet(); rest.querySelector("button")?.focus({ preventScroll: true }); }), keep = button(o.keep || (langs.includes("+") ? "The language is right, read on" : `It is ${names(langs)}, read on`), () => done("keep"));
   const feet = () => foot.replaceChildren(...[keep, rest.hidden && open, (!rest.hidden || strange) && out].filter(Boolean));
   const sizes = () => Promise.all(all.map(async ([l, s]) => { if (await hasLang(l)) here.add(l); s.textContent = here.has(l) ? "" : langSize(l); s.hidden = here.has(l); }));
   grid.append(...few.map(make)); feet(); sizes().then(() => { if (few.some((l) => !here.has(l))) once.hidden = false; });
   const once = el("p.small.lgs-once", { hidden: true }, "A language is fetched once, when you tap it."), box = el("section.lgs", { role: "group", "aria-labelledby": id }, el("div.lgs-pic" + (rtl ? ".lgs-rtl" : ""), {}, pic), head, ask, grid, rest, say, once, foot);
-  return { box, picked, focus() { box.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); head.focus({ preventScroll: true }); } };
+  return { box, picked, focus() { box.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); head.focus({ preventScroll: true }); } };
 }
 /** Said when the second language did not read it either. The promise gives "keep" or "none". */
 export function unread(j, langs, leave = "Leave it as a picture") {
-  let done; const picked = new Promise((r) => (done = r)), id = "lgs-" + Math.random().toString(36).slice(2, 8), pic = el("canvas", { role: "img", "aria-label": "A few lines of the page" }); pic.width = j.strip.width; pic.height = j.strip.height; pic.getContext("2d").drawImage(j.strip, 0, 0); const head = el("h2.lgs-h", { id, tabindex: "-1" }, `It was not read well as ${names(langs)} either.`), box = el("section.lgs", { role: "group", "aria-labelledby": id }, el("div.lgs-pic", {}, pic), head, el("p.lgs-q", {}, "It may be handwriting, or not sharp enough."), el("p.acts.lgs-foot", {}, button(leave, () => done("none"), ""), button("Read it anyway", () => done("keep"))));
-  return { box, picked, focus() { box.scrollIntoView({ block: "center" }); head.focus({ preventScroll: true }); } };
+  let done; const picked = new Promise((r) => (done = r)), id = "lgs-" + Math.random().toString(36).slice(2, 8), pic = el("canvas", { role: "img", "aria-label": "A few lines of the page" }); pic.width = j.strip.width; pic.height = j.strip.height; pic.getContext("2d").drawImage(j.strip, 0, 0); const head = el("h2.lgs-h", { id, tabindex: "-1" }, `It was not read well as ${names(langs.replace(/^eng\+|\+eng/, ""))} either.`), box = el("section.lgs", { role: "group", "aria-labelledby": id }, el("div.lgs-pic", {}, pic), head, el("p.lgs-q", {}, "It may be handwriting, or not sharp enough."), el("p.acts.lgs-foot", {}, button(leave, () => done("none"), ""), button("Read it anyway", () => done("keep"))));
+  return { box, picked, focus() { box.scrollIntoView({ block: "start" }); head.focus({ preventScroll: true }); } };
 }
 /** Shows a box where the work is going on, in place of the choices, and waits for the answer. A stopped job takes it away. */
 async function put(q, at) {
@@ -240,5 +247,7 @@ export async function settle(c, w, o = {}) {
  * A page that is to stay a picture is then read as empty.
  */
 export async function offer(box, page, w) {
-  if (!w) return; w.lgsRead ||= w.recognize; w.recognize = w.lgsRead; const r = await settle(page, w, { box, early: true }).catch((e) => { if (e?.name === "Stopped" || e instanceof UserError) throw e; console.warn(e); return "same"; }); if (r === "none") w.recognize = async () => ({ data: { blocks: [], text: "" } }); return r;
+  if (!w) return; w.lgsRead ||= w.recognize; w.recognize = w.lgsRead; const r = await settle(page, w, { box, early: true }).catch((e) => { if (e?.name === "Stopped" || e instanceof UserError) throw e; console.warn(e); return "same"; }); if (r === "none") w.recognize = async () => ({ data: { blocks: [], text: "" } });
+  // Remembered for next time only where most pages were read with it.
+  else { const n = (w.lgsPages ||= {}); n[w.langs] = (n[w.langs] || 0) + 1; if (r === "new") w.lgsNew = true; if (w.lgsNew && n[w.langs] * 2 > Object.values(n).reduce((a, b) => a + b, 0)) keepLang(w.langs); } return r;
 }

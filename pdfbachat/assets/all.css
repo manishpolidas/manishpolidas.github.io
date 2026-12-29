@@ -786,6 +786,22 @@ input.rad{appearance:none;-webkit-appearance:none;border:1px solid var(--rule);b
 .pk-sum{margin:0 0 10px;font-weight:600}.pk-sum .lnk{min-height:44px;padding:0 6px;font-size:16px}
 @media(max-width:760px){.pk-row{grid-template-columns:34px minmax(0,1fr) 44px;gap:10px}.pk-row>.pk-spec{grid-column:1/-1;grid-row:2}.pk-row>.ib{grid-column:3}.pk-body{grid-column:1/-1}.pk .run .acts{gap:8px}}
 
+/* Court paper layout, a part of "Write a PDF". Code: paper-rules.js. The chips of saved rules look like the saved limits (limits.css). */
+.pr{margin-top:12px}.pr-first{margin:4px 0 12px;font-weight:600}.pr-two{display:grid;gap:14px}.pr-flds{min-width:0}.pr-paper{margin:0;padding:10px 0;border-bottom:1px solid var(--hair);font-weight:600}.pr-paper .lnk{min-height:44px}
+.pr-four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.pr-four .fld{grid-template-columns:minmax(0,1fr)}.pr-set{margin:0;padding:12px 0;border-bottom:1px solid var(--hair);font-weight:600}.pr-say{margin:8px 0}
+.pr-bad{margin:8px 0}.pr-bad:before{content:"! ";content:"! "/""}.pr-bad.pr-wait{color:var(--ink)}.pr-bad.pr-wait:before{content:"→ ";content:"→ "/""}.pr-mix p{margin:0 0 8px}.pr-acts{margin-top:14px}.pr .btn.small{min-height:44px}
+.pr-sk{margin:0;min-width:0}.pr-sk figcaption{font-size:14px;font-weight:600;margin-bottom:4px}
+/* The measures stand around the page, each at its own margin */
+.pr-draw{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px 8px;align-items:center;text-align:center;font-size:14px;font-weight:600}.pr-top,.pr-bottom{grid-column:1/-1}.pr-top{grid-row:1}.pr-bottom{grid-row:3}.pr-left{grid-area:2/1;text-align:right}.pr-right{grid-area:2/3;text-align:left}
+.pr-draw svg{grid-area:2/2;display:block;height:120px;width:auto;aspect-ratio:var(--r);max-width:100%;border:1px solid var(--rule)}
+/* A picture of paper: the same in light and dark */
+.pr-pg{fill:#fff}.pr-area{fill:none;stroke:#2546e8;stroke-width:1.500;stroke-dasharray:6 5}.pr-ln{fill:#c3c7d6}.pr-no{fill:#111;font-family:Arial,sans-serif}.pr-ru{stroke:#111;stroke-width:1.500}
+[data-look=strong] .pr-ln{fill:#777}[data-look=strong] .pr-area{stroke:#000;stroke-width:3}
+.pr-run{margin:10px 0 0;font-size:15px;color:var(--on)}.pr-run:empty{display:none}
+.doc-page.pr-on :is(h1,h2,h3,h4,h5,h6){font-size:inherit;line-height:inherit}.doc-page.pr-on :is(p,h1,h2,h3,h4,h5,h6,ul,ol,blockquote,pre,table,figure){margin-top:0;margin-bottom:var(--pr-gap,0)}.doc-page.pr-on li{margin-top:0;margin-bottom:0}
+@media(min-width:900px){.pr-two{grid-template-columns:minmax(0,1fr) 300px;gap:28px}.pr-sk{order:2;position:sticky;top:12px;align-self:start}.pr-draw svg{height:auto;width:170px}.pr-draw{grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr)}}
+@media(max-width:420px){[data-size] .pr .fld:not(.ck){grid-template-columns:minmax(0,1fr)}.pr-acts .btn{width:100%}[data-size="2"] .pr .lm-list .btn{flex:1 1 100%}}
+
 /* Household papers index. The two columns, paper and messages are shared with certificates (.ct-) and the price list (.mn-). */
 .pp-soon{margin-top:14px;display:grid;gap:8px}.pp-soon p{margin:0;padding:8px 14px;background:var(--bg);border-inline-start:5px solid var(--acc);border-radius:var(--br);line-height:1.4;overflow-wrap:anywhere}.pp-soon .pp-g{border-color:var(--red)}.pp-soon b{display:block;font-size:17px}.pp-soon .lnk{min-height:44px;min-width:44px;margin-inline-end:16px;text-align:start}
 .pp-list h3{margin:18px 0 0;padding-bottom:6px;font-size:18px;line-height:1.3;border-bottom:2px solid var(--rule);overflow-wrap:anywhere}.pp-list ul{list-style:none;margin:0;padding:0}.pp-list li{border-bottom:1px solid var(--hair);scroll-margin:12px 0 110px}.pp-list>.small{margin:10px 0 0}

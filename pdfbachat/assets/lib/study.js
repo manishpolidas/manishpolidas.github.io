@@ -144,7 +144,7 @@ const view = { mount(root) {
   const lg = el("select", { "aria-label": "Language of the scan", onchange: () => keepLang(lg.value) }, ocrOpts()[1].options.map(([v, l]) => el("option", { value: v, selected: v === ocrOpts()[1].def }, l))), ocrBox = el("div.tools.vwfind", { hidden: true }, el("span.small", {}, "Some pages are scans."), lg, button("Read them with OCR and search", () => { scans = true; texts = []; ocrBox.hidden = true; gen2++; search(); }));
   const box = el("div.vw", { hidden: true }, bar, bar2, ocrBox, el("div.vwbody", {}, side, scr)), m = meter();
   sh.plate.append(m.box, box);
-  const rf = reading({ box, langs: lg, night: () => nb.click(), at: () => { const p = pgs[cur - 1]; return [cur, Math.max(0, (scr.scrollTop - p.el.offsetTop) / (p.el.offsetHeight || 1))]; }, go: (n, y) => { layout(); goto(n); scr.scrollTop += y * pgs[cur - 1].el.offsetHeight; } });
+  const rf = reading({ box, langs: lg, night: () => nb.click(), start: () => (adding ? "no" : easy() ? "easy" : ""), at: () => { const p = pgs[cur - 1]; return [cur, Math.max(0, (scr.scrollTop - p.el.offsetTop) / (p.el.offsetHeight || 1))]; }, go: (n, y) => { layout(); goto(n); scr.scrollTop += y * pgs[cur - 1].el.offsetHeight; } });
   bar.prepend(rf.button, rf.more);
   /* Add up numbers: its code comes only when asked for. /view-pdf/#sum asks for it at once. */
   let adding = false, add, coming;
@@ -153,6 +153,8 @@ const view = { mount(root) {
     try { add = await (coming ||= import("./addup.js").then((m) => m.addup({ box, scr, langs: lg, textOf, goto, layout, at: () => ({ d, pgs, rot, cur, scans }), leave: () => { sum(false); ab.focus(); } }))); } catch (e) { console.warn(e); coming = null; if (adding) sum(false); return m.fail(new UserError("Add up numbers did not load. Check your connection and press it again.")); }
     if (adding) add.start();
   }
+  /* /view-pdf/#easy opens the file in the reading view with the easy settings. */
+  const easy = () => location.hash === "#easy" || $("#tool")?.dataset.preset === "easy"; if (easy()) sh.info.textContent = "Open the PDF. Its text then comes with more space and a calm background.";
   const page = $("#tool")?.dataset.preset === "sum", asked = (e) => { if ((location.hash === "#sum" || (page && !e)) && !adding) { if (!d) sh.info.textContent = "Open the PDF, then draw a box round the numbers to add."; sum(true); } }; asked(); addEventListener("hashchange", asked);
   const fill = (p, ...l) => { for (const n of [...p.el.children]) if (!n.matches(".aulay")) n.remove(); p.el.prepend(...l); };
   const seen = new IntersectionObserver((es) => { for (const e of es) { const p = pgs[e.target.i]; if (p) { p.near = e.isIntersecting; e.isIntersecting ? paint(p) : drop(p); } } }, { root: scr, rootMargin: "120% 0px" });

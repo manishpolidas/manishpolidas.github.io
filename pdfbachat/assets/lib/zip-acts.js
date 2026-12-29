@@ -33,6 +33,7 @@ const A = {
   unpack: ["Take its files out", "zip", "", 0, "", { can: (F) => kindOf(F) === "zip" && open(F), doing: "Opening", cannot: "opened" }],
   turnpic: ["Turn", "turn", "", 0, "Turned", { can: still, opts: WAY, doing: "Turning", cannot: "turned" }],
   join: ["Join", "merge-pdf", "merge-pdf", 0, "Joined", { can: (F) => isPdf(F) || isPic(F), doing: "Joining", cannot: "joined", one: true }],
+  rename: ["Rename", "tag", "rename-files", 1, "Renamed", { can: () => true, cannot: "renamed" }],
   photos: ["In one PDF", "merge-pdf", "image-to-pdf", 0, "Joined", { can: isPic, doing: "Adding", cannot: "put in it", one: true }],
 };
 const act = (id, x) => { const [name, icon, tool, room, did, o] = A[id]; return { id, name, icon, tool, room: !!room, did, ...o, ...x }; };
@@ -70,11 +71,11 @@ export function actsFor(F) {
 }
 
 /* ---------- Many files ---------- */
-const MANY = { join: (n) => `Join ${n}`, photos: () => "Join in one PDF", small: (n) => `Shrink ${n}`, stamp: (n) => `Stamp ${n}`, lock: (n) => `Lock ${n}`, nums: (n) => `Number ${n}`, topdf: (n, pics) => (pics ? `${n} single PDFs` : `${n} to PDF`), turnpic: (n) => `Turn ${n}`, unpack: (n) => `Open ${n}` };
+const MANY = { join: (n) => `Join ${n}`, photos: () => "Join in one PDF", small: (n) => `Shrink ${n}`, stamp: (n) => `Stamp ${n}`, lock: (n) => `Lock ${n}`, nums: (n) => `Number ${n}`, topdf: (n, pics) => (pics ? `${n} single PDFs` : `${n} to PDF`), turnpic: (n) => `Turn ${n}`, unpack: (n) => `Open ${n}`, rename: (n) => `Rename ${n}` };
 /** What makes sense for most of these files. Each says how many it works on: {n, ids, note: "2 of them cannot be joined."} */
 export function actsForMany(Fs) {
-  const N = Fs.length, l = [], pics = Fs.filter(isPic).length; if (!N) return l; const order = pics === N ? ["photos", "small", "topdf", "turnpic"] : ["join", "small", "stamp", "lock", "nums", "topdf", "unpack"];
-  for (const id of order) { const a = act(id), ok = Fs.filter(a.can), n = ok.length, no = N - n; if (n < (a.one ? 2 : 1)) continue; l.push({ ...a, room: false, name: MANY[id](n, pics === N), n, ids: ok.map((F) => F.id), note: no ? `${no} of them cannot be ${a.cannot}.` : "" }); }
+  const N = Fs.length, l = [], pics = Fs.filter(isPic).length; if (!N) return l; const order = pics === N ? ["photos", "small", "topdf", "turnpic", "rename"] : ["join", "small", "stamp", "lock", "nums", "topdf", "unpack", "rename"];
+  for (const id of order) { const a = act(id), ok = Fs.filter(a.can), n = ok.length, no = N - n; if (n < (a.one || id === "rename" ? 2 : 1)) continue; l.push({ ...a, room: id === "rename", name: MANY[id](n, pics === N), n, ids: ok.map((F) => F.id), note: no ? `${no} of them cannot be ${a.cannot}.` : "" }); }
   const most = l.filter((a) => a.n * 2 >= N); return most.length ? most : l;
 }
 

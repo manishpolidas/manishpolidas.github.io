@@ -7,7 +7,7 @@ import { dialog, takesKind, toast } from "./ui.js";
 // id: [short name, the sticker afterwards]. Every other tool goes by its own name.
 const ACT = {
   "sign-pdf": ["Sign", "Signed"], "fill-pdf-form": ["Fill in the form", "Filled"], "edit-pdf": ["Edit", "Edited"], "annotate-pdf": ["Mark up", "Marked up"], "create-pdf-form": ["Make a form", "Form boxes added"], "redact-pdf": ["Hide parts", "Parts hidden"], "number-cover": ["Hide parts", "Parts hidden"],
-  "rotate-pdf": ["Turn", "Turned"], "delete-pages": ["Remove pages", "Pages removed"], "organize-pdf": ["Arrange pages", "Pages arranged"], "merge-pdf": ["Join", "Joined"], "split-pdf": ["Split", "Split"], "crop-pdf": ["Crop", "Cropped"],
+  "rename-files": ["Rename", "Renamed"], "rotate-pdf": ["Turn", "Turned"], "delete-pages": ["Remove pages", "Pages removed"], "organize-pdf": ["Arrange pages", "Pages arranged"], "merge-pdf": ["Join", "Joined"], "split-pdf": ["Split", "Split"], "crop-pdf": ["Crop", "Cropped"],
   "compress-pdf": ["Make smaller", "Smaller"], "compress-image": ["Make smaller", "Smaller"], "watermark-pdf": ["Stamp", "Stamped"], "page-numbers": ["Page numbers", "Numbered"], "protect-pdf": ["Lock", "Locked"], "unlock-pdf": ["Unlock", "Unlocked"], "ocr-pdf": ["Read words", "Words added"], "photo-fitter": ["Fit the photo", "Fitted"], "convert-image": ["Change the format", "New format"], "repair-pdf": ["Repair", "Repaired"],
 };
 const didOf = (id) => ACT[id]?.[1] || (/-to-pdf$/.test(id) ? "Now a PDF" : /^pdf-to-/.test(id) ? "Converted" : "Changed");
@@ -16,7 +16,7 @@ const ONE = new Set("sign-pdf edit-pdf annotate-pdf fill-pdf-form create-pdf-for
 // Tools that work on two or more files keep their box for files.
 const MANY = new Set("mix-pdf compare-pdf overlay-pdf".split(" "));
 // These leave the file as it is, so a certificate signature in it is not broken.
-const READS = /^(pdf-to-|view-|read-|extract-|split-|compare-|search-|pdf-(word|size|finger|privacy)|redaction-|summarize|chat-|flashcards|highlights|translate-|words-|statement-)/;
+const READS = /^(rename-|pdf-to-|view-|read-|extract-|split-|compare-|search-|pdf-(word|size|finger|privacy)|redaction-|summarize|chat-|flashcards|highlights|translate-|words-|statement-)/;
 const SIGNED = /\/ByteRange\s*\[\s*\d/;
 /** Is this PDF signed with a certificate? Looks at the bytes, a piece at a time. */
 async function signed(f) {
@@ -132,7 +132,7 @@ export function inside(root, host) {
     timer = 0; if (going) return; tidy(); const go = goOf(), r = result(), s = { act: host.title || ACT[id]?.[0] || own, off: !!ask() };
     if (go && open && !began) { began = true; base = pages(); scrollTo(0, 0); first(); }
     if (r) { const n = r.press ? r.n : r.outs.length; Object.assign(s, { label: "Put it back", sub: r.warn ? "Read the note first" : n > 1 ? `${plural(n, "file")} go into the ZIP` : /^(pdf-to-|extract-|split-|words-|pdf-word|pdf-size)/.test(id) ? "Goes into the ZIP" : "Goes back to its place" }); }
-    else if (go) { const busy = go.disabled && meterOn && !meterOn.classList.contains("bad"); s.off ||= go.disabled; if (id === "words-from-picture" && !$("textarea", root)?.value.trim()) { s.off = true; clearTimeout(timer); timer = setTimeout(look, 500); } s.label = one ? (busy ? "Saving…" : "Put it back") : busy ? "Working…" : text(go).replace(/^\+ /, "") || "Start"; s.quiet = one && id !== "merge-pdf" && !busy && !dirty(); s.sub = one ? "Goes back to its place" : "You see the result first"; }
+    else if (go) { const busy = go.disabled && meterOn && !meterOn.classList.contains("bad"); s.off ||= go.disabled; if (id === "words-from-picture" && !$("textarea", root)?.value.trim()) { s.off = true; clearTimeout(timer); timer = setTimeout(look, 500); } s.label = one ? (busy ? "Saving…" : "Put it back") : busy ? "Working…" : text(go).replace(/^\+ /, "") || "Start"; s.quiet = one && id !== "merge-pdf" && !busy && !dirty(); s.sub = one || id === "rename-files" ? "Goes back to its place" : "You see the result first"; }
     else if (one ? open && Date.now() - moved > 1500 && !$(".step:not([hidden]) .muted", root) : Date.now() - moved > 1200) { Object.assign(s, { label: "Back", view: true, sub: "Nothing in the ZIP changes" }); }
     else { Object.assign(s, { label: "Put it back", off: true, sub: "Opening…" }); timer = setTimeout(look, 400); }
     host.show(s);

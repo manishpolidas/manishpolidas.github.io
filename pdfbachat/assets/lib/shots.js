@@ -69,10 +69,13 @@ function standing(P, Q, from, to, off, clock) {
   if (same < all * 0.7) return false;
   return bands(P, from, to, 3).every(([a, z]) => { let ink = 0, ok = 0; for (let y = a; y < z; y++) for (let c = 1; c < w; c++) { const i = y * w + c; if (abs(P.g[i] - P.g[i - 1]) <= INK && (y === 0 || abs(P.g[i] - P.g[i - w]) <= INK)) continue; ink++; if (abs(P.g[i] - Q.g[i + off * w]) <= 14) ok++; } return ink < 4 || ok >= ink * (z <= clock ? 0.3 : 0.5); });
 }
-/** Is the overlap the same thing again and again, as in "ok, ok, ok"? Then its place can not be known. */
+/** Is the overlap the same thing again and again, as in "ok, ok, ok"? Then its place can not be known. One line in seven may be another. */
 function again(B, p, q, bad) {
-  for (let d = 12; d <= (q - p) * 0.62; d++) { let ok = true, n = 0; for (let y = p; y < q - d && ok; y += 4) { const i = y * BINS, j = (y + d) * BINS; for (let k = 0; k < BINS; k++) if (abs(B.sig[i + k] - B.sig[j + k]) > 6 && !near(B.sig, j + k, BINS, B.sig[i + k], 6)) { ok = false; break; } }
-    if (!ok) continue; const most = 12 + (q - p) * 0.01; for (let y = p; y < q - d && n < most; y++) for (let c = 0; c < B.w; c++) if (bad(B, y, B, y + d, c)) n++; if (n < most && bands(B, p, q - d).some(([a, z]) => z - a > 5)) return d; }
+  for (let d = 12; d <= (q - p) * 0.62; d++) {
+    let n = 0, no = 0; const most = (q - d - p) * 0.05; for (let y = p; y < q - d && no <= most; y += 4) { if (!B.ink[y] && !B.ink[y + d]) continue; n++; const i = y * BINS, j = (y + d) * BINS; for (let k = 0; k < BINS; k++) if (abs(B.sig[i + k] - B.sig[j + k]) > 6 && !near(B.sig, j + k, BINS, B.sig[i + k], 6)) { no++; break; } }
+    if (no > n * 0.15) continue; n = no = 0; for (let y = p; y < q - d; y++) { if (!B.ink[y] && !B.ink[y + d]) continue; n++; let k = 0; for (let c = 0; c < B.w && k < 2; c++) if (bad(B, y, B, y + d, c)) k++; if (k > 1) no++; }
+    if (no <= n * 0.15 && bands(B, p, q - d).some(([a, z]) => z - a > 5)) return d;
+  }
   return 0;
 }
 /** Looks closely at one distance. p..q: the rows of B that repeat. why: what speaks against taking them out, or "". */
@@ -84,6 +87,10 @@ function look(A, B, s) {
   const strict = fit > all * 0.4 && fit > 12, off = strict ? sharp : loose, u = new Uint16Array(n), moved = new Uint16Array(n), wrong = (y, c) => off(B, y, A, y + s, c) && !(y + s < B.H && y < A.H && !off(A, y + s, B, y + s, c) && !off(A, y, B, y, c)); // the last part: a wallpaper that stands still behind the chat
   for (let y = 0; y < n; y++) { let k = 0, still = 0; for (let c = edge; c < w - edge; c++) { if (off(B, y, A, y + s, c)) { if (wrong(y, c)) k++; else still++; } else if (y >= A.H || off(A, y, B, y, c)) moved[y]++; } u[y] = still > w * 0.5 ? w : k; } // a row that nearly all stands still is a part of a bar
   const r = stretch(n, (y) => (u[y] > 1 ? -0.6 : B.ink[y] && moved[y] > 1 ? 1 : 0.01)); let { p, q } = r; if (q - p < 8) return null; while (p > 0 && u[p - 1] < 2) p--; while (q < n && u[q] < 2) q++;
+  // The bars: rows that are the same at the same height, from the top down and from the foot up. The stretch never goes on into them, also when they have the colour of the page.
+  const dh = B.H - A.H, still = (P, Q, y, z) => { let n = 0; for (let c = 0; c < w && n < 3; c++) if (abs(P.g[y * w + c] - Q.g[z * w + c]) > 14) n++; return n < 3; };
+  let t = Math.round(B.H * 0.07), f = A.H; while (t < Math.min(A.H, B.H) * 0.3 && still(B, A, t, t)) t++; if (dh > -A.H * 0.3) while (f > A.H * 0.55 && still(A, B, f - 1, f - 1 + dh)) f--;
+  if (B.ink.subarray(0, t).some((v) => v) && standing(B, A, 0, t, 0, B.H * 0.07)) p = Math.max(p, t); if (f < A.H && A.ink.subarray(f).some((v) => v)) q = Math.min(q, f - s); if (q - p < 8) return null;
   // What differs inside, put together to patches on a coarse grid.
   const patchesOf = () => {
   const gw = Math.ceil(w / 4), gh = Math.ceil((q - p) / 8), grid = new Uint16Array(gw * gh), patches = [];
@@ -92,8 +99,8 @@ function look(A, B, s) {
   const list = []; for (const o of patches) {
     if (o.n <= (strict ? 2 : 5)) continue; const x0 = o.x0 * 4, x1 = Math.min(w, o.x1 * 4), y0 = p + o.y0 * 8, y1 = Math.min(q, p + o.y1 * 8), area = (x1 - x0) * (y1 - y0);
     // A round button or a date that floats above the page: near the misfit something stands at the same height in both pictures, and does not go along.
-    const floats = (at) => { if (x1 - x0 > w * 0.5 || y1 - y0 > B.H * 0.12) return false; let n = 0; for (let y = Math.max(0, at - 24); y < Math.min(A.H, B.H, at + y1 - y0 + 24); y++) for (let c = Math.max(1, x0 - 12); c < Math.min(w, x1 + 12); c++) { const i = y * w + c; if (abs(A.g[i] - A.g[i - 1]) > INK && abs(A.g[i] - B.g[i]) <= 14) n++; } return n > 24; };
-    if (floats(y0 + s)) list.push({ kind: "low", n: o.n, y0, y1, x0, x1 }); else if (floats(y0)) list.push({ kind: "high", n: o.n, y0, y1, x0, x1 });
+    const floats = (at, to) => { if (x1 - x0 > w * 0.5 || y1 - y0 > B.H * 0.12) return false; let n = 0; for (let y = Math.max(0, at - 48); y < Math.min(A.H, B.H, at + y1 - y0 + 48); y++) for (let c = Math.max(1, x0 - 12); c < Math.min(w, x1 + 12); c++) { const i = y * w + c; if (abs(A.g[i] - A.g[i - 1]) > INK && abs(A.g[i] - B.g[i]) <= 14 && (y + to < 0 || y + to >= (to < 0 ? B.H : A.H) || abs(A.g[i] - (to < 0 ? B : A).g[i + to * w]) > 14)) n++; } return n > 24; };
+    if (floats(y0 + s, -s)) list.push({ kind: "low", n: o.n, y0, y1, x0, x1 }); else if (floats(y0, s)) list.push({ kind: "high", n: o.n, y0, y1, x0, x1 });
     else list.push({ n: o.n, kind: x1 - x0 >= w * 0.12 && y1 - y0 >= w * 0.08 && o.n >= area * 0.55 ? "picture" : "words", y0, y1, x0, x1 });
   }
   // Not more than one place for each: in a table of rows that look alike, every number that differs has something still beside it.
@@ -101,12 +108,12 @@ function look(A, B, s) {
   return list; };
   let list = patchesOf();
   // Where a floating thing lies close to a bar, the stretch ends too soon. Then it is taken up to the bar, if nothing but that thing is in between.
-  const still = (P, Q, y, z) => { let n = 0; for (let c = 0; c < w; c++) if (abs(P.g[y * w + c] - Q.g[z * w + c]) <= 14) n++; return n >= w * 0.95; }, dh = B.H - A.H;
-  { const was = [p, q, list]; let t = Math.round(B.H * 0.07); while (t < p && still(B, A, t, t)) t++; let f = A.H; while (f > q + s && still(A, B, f - 1, f - 1 + dh)) f--; if (t < p && p - t < B.H * 0.15 && !standing(B, A, 0, p, 0, B.H * 0.07)) p = t; if (f - s > q && f - s <= n && f - s - q < B.H * 0.15 && !standing(A, B, q + s, A.H, dh, 0)) q = f - s; if (p !== was[0] || q !== was[1]) { list = patchesOf(); if (list.some((x) => x.kind === "words" || x.kind === "picture")) [p, q, list] = was; } }
+  { const was = [p, q, list]; if (t < p && p - t < B.H * 0.15 && !standing(B, A, 0, p, 0, B.H * 0.07)) p = t; if (f - s > q && f - s <= n && f - s - q < B.H * 0.15 && !standing(A, B, q + s, A.H, dh, 0)) q = f - s; if (p !== was[0] || q !== was[1]) { list = patchesOf(); if (list.some((x) => x.kind === "words" || x.kind === "picture")) [p, q, list] = was; } }
   // A bar can have the colour of the page, and then the stretch runs on into it. Where all from the first misfit on stands still, that is the bar.
-  const end = Math.min(q, ...list.filter((x) => x.kind === "words" && x.y0 > p + (q - p) * 0.6).map((x) => x.y0)), start = Math.max(p, ...list.filter((x) => x.kind === "words" && x.y1 < p + (q - p) * 0.4).map((x) => x.y1));
+  const ends = list.filter((x) => x.kind === "words" && x.y0 > p + (q - p) * 0.6), starts = list.filter((x) => x.kind === "words" && x.y1 < p + (q - p) * 0.4);
   const cutTo = (from, to) => { while (from < to && u[from]) from++; while (to > from && u[to - 1]) to--; list = list.filter((x) => x.y1 > from && x.y0 < to); p = from; q = to; };
-  if (end < q && A.H - end - s <= A.H * 0.45 && standing(A, B, end + s, A.H, B.H - A.H, 0)) cutTo(p, end); if (start > p && start <= B.H * 0.3 && standing(B, A, 0, start, 0, B.H * 0.07)) cutTo(start, q);
+  if (ends.length) for (let y = Math.min(...ends.map((x) => x.y0)), z = Math.min(q, y + 10); y < z; y++) if (A.H - y - s <= A.H * 0.45 && standing(A, B, y + s, A.H, dh, 0)) { cutTo(p, y); break; }
+  if (starts.length) for (let y = Math.max(...starts.map((x) => x.y1)), z = Math.max(p, y - 10); y > z; y--) if (y <= B.H * 0.3 && standing(B, A, 0, y, 0, B.H * 0.07)) { cutTo(y, q); break; }
   const H = Math.min(A.H, B.H), top = p <= H * 0.3 && standing(B, A, 0, p, 0, H * 0.07), foot = A.H - q - s <= H * 0.45 && standing(A, B, q + s, A.H, B.H - A.H, 0), rows = bands({ ink: moved.map((v, y) => (v > 1 && B.ink[y] ? 1 : 0)) }, p, q, 4), lines = rows.filter(([a, z]) => z - a > 4).length, inked = rows.reduce((t, [a, z]) => t + z - a, 0);
   const d = lines > 1 || inked > H * 0.1 ? again(B, p, q, loose) : 0, why = !lines || (lines < 2 && inked < H * 0.1) ? "little" : d ? "again" : list.some((x) => x.kind === "words") ? "words" : !top || !foot ? "edge" : list.some((x) => x.kind === "picture") ? "picture" : "";
   return { s, p, q, why, d, top, foot, lines, inked, list, strict, score: r.score };
@@ -189,10 +196,12 @@ function mount(root) {
     const look = async (l, part, of) => { for (let i = 1; i < l.length; i++) { m.set(part + (of * i) / l.length, `Looking for repeats, ${i} of ${l.length - 1}`); await tick(); pair(l[i - 1], l[i]); } };
     let l = live(); await look(l, 0.5, 0.3); turned = "";
     if (free && l.length > 1 && l.length < 61 && l.some((b, i) => i && !sure(pair(l[i - 1], b)))) {
-      const was = l.map((p) => p.id).join(), next = new Map(), prev = new Map(), found = [], end = Date.now() + 8000; l.forEach((b, i) => { if (i && sure(pair(l[i - 1], b))) { next.set(l[i - 1], b); prev.set(b, l[i - 1]); } });
+      const was = l.map((p) => p.id).join(), next = new Map(), prev = new Map(), found = [], end = Date.now() + 15000; l.forEach((b, i) => { if (i && sure(pair(l[i - 1], b))) { next.set(l[i - 1], b); prev.set(b, l[i - 1]); } });
       const tails = l.filter((p) => !next.has(p)), heads = l.filter((p) => !prev.has(p)), all = tails.flatMap((a) => heads.map((b) => [a, b])).filter(([a, b]) => a !== b && a.W === b.W).sort(([a, b], [c, d]) => abs(l.indexOf(a) - l.indexOf(b)) - abs(l.indexOf(c) - l.indexOf(d)));
       let done = 0; for (const quick of [true, false]) for (const [a, b] of all) { if (next.has(a) || prev.has(b) || Date.now() > end) continue; if (done++ % 4 === 0) { m.set(0.8 + (0.18 * done) / (all.length * 2), "Trying another order"); await tick(); } const x = pair(a, b, quick); if (!sure(x)) continue; let t = b; while (next.has(t)) t = next.get(t); if (t === a) continue; next.set(a, b); prev.set(b, a); found.push(x); }
-      if (found.length) { const chain = [], used = new Set(); for (const p of l) { if (used.has(p)) continue; let h = p; while (prev.has(h)) h = prev.get(h); for (let q = h; q; q = next.get(q)) { used.add(q); chain.push(q); } } if (chain.map((p) => p.id).join() !== was) { turned = JSON.stringify(pics.map((p) => p.id)); pics = [...chain, ...pics.filter((p) => p.like)]; } for (let i = 1; i < chain.length; i++) pair(chain[i - 1], chain[i]); }
+        // What is left is put where it seems to go on, though the place itself stays a question.
+      if (found.length) for (const [a, b] of all.filter(([a, b]) => { const x = pairs.get(a.id + ">" + b.id); return x?.why && x.why !== "little" && x.why !== "again" && x.lines > 1 && x.inked > 150; }).sort(([a, b], [c, d]) => pairs.get(c.id + ">" + d.id).score - pairs.get(a.id + ">" + b.id).score)) { if (next.has(a) || prev.has(b)) continue; let t = b; while (next.has(t)) t = next.get(t); if (t !== a) { next.set(a, b); prev.set(b, a); } }
+    if (found.length) { const chain = [], used = new Set(); for (const p of l) { if (used.has(p)) continue; let h = p; while (prev.has(h)) h = prev.get(h); for (let q = h; q; q = next.get(q)) { used.add(q); chain.push(q); } } if (chain.map((p) => p.id).join() !== was) { turned = JSON.stringify(pics.map((p) => p.id)); pics = [...chain, ...pics.filter((p) => p.like)]; } for (let i = 1; i < chain.length; i++) pair(chain[i - 1], chain[i]); }
     }
     settle();
   }

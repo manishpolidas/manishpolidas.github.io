@@ -486,5 +486,5 @@ function mount(root) {
 /** Rows of a sheet as plain words, read from the table our Excel reader makes. */
 function gridOf(s) { if (s.grid) return s.grid; const t = new DOMParser().parseFromString(s.html({})[0].html, "text/html"); return (s.grid = [...t.querySelectorAll("tr")].map((r) => [...r.cells].flatMap((c) => [c.textContent, ...Array(c.colSpan - 1).fill("")]))); }
 /** Shared with letters.js and practice.js: reading a list, the letters and pictures, and drawing on screen and in the PDF. */
-export { A4, FONT, TALL, RTL, HINDI, NAMED, FIRST, clean, cut, bare, start, needHindi, glyph, plain, wide, lacks, readList, repeats, gridOf, picOf, shot, lift, paint, makePdf, safe };
+export { A4, FONT, TALL, RTL, HINDI, NAMED, FIRST, clean, cut, bare, css, start, needHindi, glyph, plain, wide, lacks, readList, repeats, gridOf, picOf, shot, lift, paint, makePdf, safe };
 export default { certificates: { mount } };

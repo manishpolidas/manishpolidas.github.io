@@ -103,7 +103,7 @@ function clean(g, W, H, how) {
 /** Chinese, Japanese and Korean letters are twice as wide, as breadth() counts them. */
 const WIDE = [0x3001, 0x30ff, 1000, 0x3400, 0x9fff, 1000, 0xac00, 0xd7a3, 1000, 0xff01, 0xff60, 1000];
 /** A font that draws nothing and whose codes are the characters themselves, for text that can be found and copied. */
-function ghostFont(doc, P) {
+export function ghostFont(doc, P) {
   const x = doc.context, h = (n) => n.toString(16).padStart(4, "0"); let rows = ""; for (let b = 0; b < 256; b++) rows += (b % 100 ? "" : (b ? "endbfrange\n" : "") + Math.min(100, 256 - b) + " beginbfrange\n") + `<${h(b << 8)}> <${h((b << 8) | 255)}> <${h(b << 8)}>\n`;
   const cmap = x.register(x.flateStream(`/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CMapName /Ghost def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n${rows}endbfrange\nendcmap\nend\nend`));
   const desc = x.register(x.obj({ Type: "FontDescriptor", FontName: "Ghost", Flags: 4, FontBBox: [0, -200, 500, 800], ItalicAngle: 0, Ascent: 800, Descent: -200, CapHeight: 700, StemV: 80 }));

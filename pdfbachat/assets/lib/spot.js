@@ -230,13 +230,13 @@ async function snip(d, g, W) {
 /* ---------- Answers only to what was there to be seen ---------- */
 const seenAt = { list: 0, card: 0 }, CALM = 500;
 /** Something new came up in the list, on the card of the page, or in both. For a moment no tap there counts as an answer, so the second tap of a double tap says nothing. */
-const moved = (...l) => { for (const k of l.length ? l : ["list", "card"]) seenAt[k] = performance.now(); }, early = (k = "list") => performance.now() - seenAt[k] < CALM, sure = (fn, k) => (...a) => { if (!early(k)) return fn(...a); };
+const moved = (...l) => { for (const k of l.length ? l : ["list", "card"]) seenAt[k] = performance.now(); }, early = (k = "list") => performance.now() - seenAt[k] < CALM, sure = (fn, k) => (...a) => { if (!early(k) && !(a[0]?.detail > 1)) return fn(...a); };
 
 const MONTH = "January February March April May June July August September October November December".split(" "), longDate = ({ y, m, d }) => `${d} ${MONTH[m - 1]} ${y}`;
 const quoted = (r) => (r.how === "place" ? "At this place on the page" : `${r.how === "under" ? "Under" : "After"} ${/\s/.test(r.raw) ? "the words" : "the word"} “${r.raw}”`);
 
 /* ---------- On the page of Rename ---------- */
-/** api: {docs(), blocks(), snap(), draw(), put(block, d, fix): a new or changed block, meter, tell(words), focus(d), text(date, form), working()} */
+/** api: {docs(), blocks(), snap(), draw(), put(block, d, fix): a new or changed block, meter, tell(words), focus(d), text(date, form), working(), next(d): the next name to check, left(): how many, unsure(d), okay(list)} */
 export function spots(api) {
   const big = matchMedia("(min-width:1000px)"), docs = api.docs, mine = () => api.blocks().filter((b) => b.type === "spot"), on = () => mine().length > 0; let want = null, reading = false;
   const pagesOf = () => [...new Set([...mine().map((b) => b.page), ...(want != null ? [want] : [])])], unread = () => { for (const n of pagesOf()) for (const d of docs()) if (!d.pg?.[n]) return [d, n]; return null; };
@@ -251,18 +251,21 @@ export function spots(api) {
   const fit = () => { sheet.style.width = SIZES[zoom - 1] * 100 + "%"; less.disabled = zoom === 1; plus.disabled = zoom === SIZES.length; };
   const page = () => v && v.d.pg?.[v.page];
   /** Shows a file. fresh: words for a new block, or for b anew. */
-  async function open(d, { b = null, fresh = false, page: n, quiet } = {}) {
-    if (api.working()) return; const was = v; b = mine().find((x) => x.id === b?.id) || (fresh ? null : mine().find((x) => !d.got?.[x.id]?.s) || mine()[0] || null); v = { d, b, fresh, page: n ?? (fresh ? 0 : d.fix?.[b?.id]?.page ?? b?.page ?? 0), sel: null, ways: [], way: 0, from: quiet ? null : document.activeElement }; if (quiet && was) v.from = was.from; if (fresh) want = v.page; zoom = 1; fit(); seat(); moved(); await look(); if (!quiet && v?.d === d) { sheet.focus({ preventScroll: true }); if (big.matches) aside.parentNode.scrollIntoView({ block: "start" }); }
+  async function open(d, { b = null, fresh = false, page: n, quiet, step } = {}) {
+    if (api.working()) return; const was = v; b = mine().find((x) => x.id === b?.id) || (fresh ? null : mine().find((x) => !d.got?.[x.id]?.s) || mine().find((x) => d.got[x.id].why?.length) || mine()[0] || null); v = { d, b, fresh, page: n ?? (fresh ? 0 : d.fix?.[b?.id]?.page ?? b?.page ?? 0), sel: null, ways: [], way: 0, step: step || (quiet && was?.step), from: quiet ? null : document.activeElement }; if (quiet && was) v.from = was.from; if (fresh) want = v.page; zoom = 1; fit(); seat(); moved(); await look(); if (v?.d === d && step && !view.contains(document.activeElement)) sheet.focus({ preventScroll: true }); if (!quiet && v?.d === d) { sheet.focus({ preventScroll: true }); if (big.matches) aside.parentNode.scrollIntoView({ block: "start" }); }
   }
-  function close() { const f = v?.from; v = null; turn++; want = null; if (box.open) box.close(); aside.hidden = true; for (const c of [pic]) c.width = c.height = 1; moved(); api.draw(); if (f?.isConnected && !f.disabled) f.focus({ preventScroll: true }); else api.focus?.(); }
+  function close() { const f = !v?.step && v?.from, at = v?.step && v.d; v = null; turn++; over(); want = null; if (box.open) box.close(); aside.hidden = true; for (const c of [pic]) c.width = c.height = 1; moved(); api.draw(); if (f?.isConnected && !f.disabled) f.focus({ preventScroll: true }); else api.focus?.(at); }
+  /** On a wide screen the choices stand beside the page, over the list, so the page keeps its size. */
+  const over = () => { const o = !!v?.sel && big.matches; aside.classList.toggle("spt-over", o); if (aside.nextElementSibling) aside.nextElementSibling.inert = o; };
   async function leaf(by) { if (!v) return; v.page = Math.min((v.d.sheets || 1) - 1, Math.max(0, v.page + by)); v.sel = null; if (v.fresh) want = v.page; await look(); const l = by < 0 ? back : forth; if (l.disabled && document.activeElement === document.body) sheet.focus(); }
   async function look() {
-    const me = ++turn, { d, page: n } = v; marks.replaceChildren(); pic.style.opacity = "0"; draw(); let pg = d.pg?.[n]; if (!pg) { hint.textContent = "Opening the page…"; try { pg = await lane(3, () => readOne(d, n)); } catch { pg = d.pg?.[n]; } } if (me !== turn) return;
-    sheet.style.aspectRatio = pg?.w ? `${pg.w}/${pg.h}` : "3/2"; draw(); paint(); if (v.fresh && !on()) pump(); else api.draw();
+    const me = ++turn, { d, page: n } = v; v.shown = false; marks.replaceChildren(); pic.style.opacity = "0"; draw(); let pg = d.pg?.[n]; if (!pg) { hint.textContent = "Opening the page…"; try { pg = await lane(3, () => readOne(d, n)); } catch { pg = d.pg?.[n]; } } if (me !== turn) return;
+    sheet.style.aspectRatio = pg?.w ? `${pg.w}/${pg.h}` : "3/2"; if (!pg?.w) v.shown = true; draw(); paint(); if (v.fresh && !on()) pump(); else api.draw();
   }
   async function paint() {
     const me = turn, { d, page: n } = v, pg = page(); if (!pg?.w) return; const W = Math.min(2600, Math.max(280, sheet.clientWidth) * Math.min(2.5, devicePixelRatio || 1));
-    for (let k = 0; k < 2; k++) try { await lane(3, async () => { if (me !== turn) return; const c = await render(await (await opened(d)).getPage(n + 1), { width: W, rotation: pg.rot }); if (me !== turn) return; pic.width = c.width; pic.height = c.height; pic.getContext("2d").drawImage(c, 0, 0); pic.style.opacity = ""; c.width = c.height = 0; }); return; } catch (e) { if (k) console.warn(e); }
+    for (let k = 0; k < 2; k++) try { await lane(3, async () => { if (me !== turn) return; const c = await render(await (await opened(d)).getPage(n + 1), { width: W, rotation: pg.rot }); if (me !== turn) return; pic.width = c.width; pic.height = c.height; pic.getContext("2d").drawImage(c, 0, 0); pic.style.opacity = ""; c.width = c.height = 0; if (!v.shown) { v.shown = true; if (v.step) moved("card"); } }); return; } catch (e) { if (k) console.warn(e); }
+    if (me === turn) v.shown = true;
   }
   /** The pieces of the page that can be tapped, in the order they are read. */
   const piecesOf = (pg) => (pg.tap ||= pg.rows.flatMap((R, r) => (isRtl(say(R.ps.flatMap((p) => p.ws))) ? [...R.ps].reverse() : R.ps).flatMap((P) => { const l = []; for (let k = 0; k < P.ws.length; ) { const g = group(P.ws, k), b = Math.max(k, g.b), a = Math.max(k, g.a); if (/[\p{L}\p{N}]/u.test(say(P.ws.slice(a, b + 1)))) l.push({ r, p: P.ws[0].p, a, b, date: a === g.a ? g.date : dateIn(P.ws.slice(a, b + 1)), box: boxOf(P.ws.slice(a, b + 1)) }); k = b + 1; } return l; })));
@@ -276,9 +279,9 @@ export function spots(api) {
       l.forEach((s, i) => { const o = put(el("div.spt-w", { id: "spt-w" + i, role: "option", "aria-selected": String(!!sel && s.r === sel.r && s.p === sel.p && s.a <= sel.b && s.b >= sel.a), "aria-label": say(pg.rows[s.r].ps[s.p].ws.slice(s.a, s.b + 1)) }), s.box, pg, 1); if (i === cur) o.classList.add("spt-cur"); shown.push(o); }); const tag = sel ? v.ways[v.way]?.tag : v.page === g?.page && g.tag, done = sel ? wordsOf(sel) : v.page === g?.page && g?.ws;
       if (tag?.length) shown.push(put(el("i.spt-tag"), boxOf(tag), pg)); if (done?.length) shown.push(put(el("i.spt-on"), g && !sel ? g.box || boxOf(done) : boxOf(done), pg, 3)); marks.append(...shown); sheet.setAttribute("aria-activedescendant", "spt-w" + cur);
     }
-    card.replaceChildren(...(sel ? choose() : [])); card.hidden = !card.children.length; if (at) [...view.querySelectorAll("[data-k]")].find((x) => x.dataset.k === at)?.focus({ preventScroll: true });
+    over(); card.replaceChildren(...(sel ? choose() : fresh ? [] : state())); card.hidden = !card.children.length; if (at) [...view.querySelectorAll("[data-k]")].find((x) => x.dataset.k === at)?.focus({ preventScroll: true });
   }
-  function pick(s) { const same = v.sel && s.r === v.sel.r && s.p === v.sel.p && s.a === v.sel.a && s.b === v.sel.b; if (same) return; v.sel = s; const pg = page(); v.ways = waysOf(pg, s).map((r) => ({ ...r, tag: r.how === "place" ? null : find(pg, r).clean[0].tag })); v.way = 0; moved("card"); draw(); api.tell(`Taken: ${say(wordsOf(s))}`); if (!big.matches) requestAnimationFrame(() => { const m = marks.querySelector(".spt-on"), a = m?.getBoundingClientRect(), z = scroller.getBoundingClientRect(); if (a && (a.bottom > z.bottom - 8 || a.top < z.top)) scroller.scrollTop += a.top - z.top - z.height / 2; }); }
+  function pick(s) { const same = v.sel && s.r === v.sel.r && s.p === v.sel.p && s.a === v.sel.a && s.b === v.sel.b; if (same) return; v.sel = s; v.done = false; const pg = page(); v.ways = waysOf(pg, s).map((r) => ({ ...r, tag: r.how === "place" ? null : find(pg, r).clean[0].tag })); v.way = 0; moved("card"); draw(); api.tell(`Taken: ${say(wordsOf(s))}`); if (!big.matches) requestAnimationFrame(() => { const m = marks.querySelector(".spt-on"), a = m?.getBoundingClientRect(), z = scroller.getBoundingClientRect(); if (a && (a.bottom > z.bottom - 8 || a.top < z.top)) scroller.scrollTop += a.top - z.top - z.height / 2; }); }
   sheet.addEventListener("click", (e) => {
     const pg = page(); if (!pg || pg.no || early("card")) return; const r = sheet.getBoundingClientRect(), k = r.width / pg.w, x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k; let best = null, far = 26 / k;
     piecesOf(pg).forEach((s, i) => { const [a, b, c, q] = s.box, n = Math.hypot(Math.max(a - x, 0, x - c), Math.max(b - y, 0, y - q) * 1.4); if (n < far) { far = n; best = i; } }); if (best != null) { cur = best; pick(piecesOf(pg)[best]); }
@@ -289,6 +292,15 @@ export function spots(api) {
     else if (/^Arrow(Up|Down)$/.test(e.key)) { const s = e.key === "ArrowUp" ? -1 : 1, rs = l.map((q) => q.r).filter((r) => (r - at.r) * s > 0), r = s < 0 ? Math.max(...rs) : Math.min(...rs), c = (at.box[0] + at.box[2]) / 2; let n = 1e9; l.forEach((q, i) => { const w = Math.max(q.box[0] - c, 0, c - q.box[2]); if (q.r === r && w < n) { n = w; to = i; } }); if (to == null) to = cur; } else return;
     e.preventDefault(); if (to < 0 || to >= l.length) return; marks.children[cur]?.classList.remove("spt-cur"); cur = to; const o = marks.children[cur]; o.classList.add("spt-cur"); sheet.setAttribute("aria-activedescendant", o.id); o.scrollIntoView({ block: "nearest", inline: "nearest" });
   });
+  /** Nothing is tapped: is this name right, and on to the next one. The answer counts only when the page was there to be seen. */
+  function state() {
+    const { d, b } = v, r = api.nameOf(d), open = r && api.unsure(d), n = api.left(); if (!r || !on() || reading || r.wait || (!open && !n)) return [];
+    const whole = mine().every((x) => d.got?.[x.id]?.s), asked = mine().some((x) => d.got?.[x.id]?.ask), next = api.next(d);
+    return [el("p.spt-t", {}, v.done ? "New name: " : "Name now: ", el("bdi", {}, r.name), open && el("small", {}, `${r.check[0]}.`)), el("p.acts", {}, open && !asked && button(whole ? "It is right" : "Keep this name", sure(() => { if (!v?.shown) return; api.okay([d]); if (api.left()) go2(); else { api.tell("All names are checked."); if (big.matches) { draw(); sheet.focus({ preventScroll: true }); } else close(); } }, "card"), ".ghost", { "data-k": "right" }), next && next !== d && button(open ? `Skip, ${many(n - 1, "other")} left` : `Next one, ${n} left`, sure(go2, "card"), open ? ".ghost" : "", { "data-k": "next" }))];
+  }
+  const go2 = () => { const x = v && api.next(v.d); if (x) { const wide = big.matches; open(x, { quiet: true, step: true }); if (wide) bring(x, 0); } };
+  /** The next name to check comes to the place of the one just answered. */
+  const bring = (x, y) => requestAnimationFrame(() => { const top = x.tr.getBoundingClientRect().top; if (y || top < 180 || top > innerHeight * 0.55) scrollBy(0, top - (y || innerHeight * 0.3)); });
   /** What a rule would do for all files: how many it finds. */
   const reach = (rule, n) => { let hit = 0, all = 0; for (const d of docs()) { const pg = d.pg?.[n]; if (!pg) continue; all++; if (!pg.no && find(pg, rule).clean.length) hit++; } return { hit, all }; };
   function choose() {
@@ -303,13 +315,13 @@ export function spots(api) {
     } else {
       const more = ways.map((r) => ({ r: { ...r, kind: b.kind }, n: docs().filter((x) => { const g = x.got?.[b.id], q = x.pg?.[v.page]; return x !== d && v.page === b.page && g && !g.s && !g.by && q && !q.no; }).filter((x) => find(x.pg[v.page], r).clean.length).length })).sort((x, y) => y.n - x.n)[0], fits = more?.n > 0 && kindOf(V, date) === b.kind && b.rules.length < 5;
       if (b.kind === "date" && !date) res.push(el("p.small", {}, "The other files have a date here. These words are used as they are."));
-      res.push(el("p.acts", {}, button("Use for this file", sure(() => use(false), "card"), "", { "data-k": "ok" }), fits && button(`Use it, and for ${many(more.n, "more file")} like it`, sure(() => use(false, more.r), "card"), ".ghost", { "data-k": "all" }), button("Cancel", () => { v.sel = null; moved(); if (big.matches) { draw(); sheet.focus(); } else close(); }, ".ghost", { "data-k": "no" })), fits && el("p.small", {}, `“For ${many(more.n, "more file")}” means: ${quoted(more.r).replace(/^./, (c) => c.toLowerCase())}, where nothing was found before.`));
-    } return res;
+      res.push(el("p.acts", {}, fits && button(`Use it, and for ${many(more.n, "more file")} like it`, sure(() => use(false, more.r), "card"), "", { "data-k": "all" }), button(fits ? "Only for this file" : "Use for this file", sure(() => use(false), "card"), fits ? ".ghost" : "", { "data-k": "ok" }), button("Cancel", () => { v.sel = null; moved(); if (big.matches) { draw(); sheet.focus(); } else close(); }, ".ghost", { "data-k": "no" })), fits && el("p.small", {}, `“For ${many(more.n, "more file")}” means: ${quoted(more.r).replace(/^./, (c) => c.toLowerCase())}, where nothing was found before.`));
+    } return res.filter(Boolean);
   }
   function use(all, extra) {
     const { d, sel, ways, way, page: n } = v, b = mine().find((x) => x.id === v.b?.id), V = wordsOf(sel), date = dateIn(V) || undefined, got = { id: b?.id, s: clean(V), ws: V, date, box: boxOf(V), page: n, tag: ways[way]?.tag || null }, rule = all ? ways[way] : extra; const rest = rule && Object.fromEntries(Object.entries(rule).filter(([k]) => k !== "tag"));
     want = null; moved(); const block = all ? { type: "spot", page: n, kind: kindOf(V, date), rules: [rest], form: "iso", order: "", ...(b && { old: b.id }) } : extra && { ...b, rules: [...b.rules, rest], old: b.id }; const keepOpen = big.matches; v.sel = null; v.fresh = false;
-    api.put(block, d, got, all); if (!keepOpen) { close(); return; } if (v) { v.b = mine().find((x) => (all && !b ? x === mine().at(-1) : x.id === (b?.id))) || mine()[0]; draw(); sheet.focus({ preventScroll: true }); }
+    api.put(block, d, got, all); if (!keepOpen && (all || !api.left())) { close(); return; } if (v && !all) { v.done = v.step = true; moved("card"); } if (v) { v.b = mine().find((x) => (all && !b ? x === mine().at(-1) : x.id === (b?.id))) || mine()[0]; draw(); (card.querySelector("[data-k=next]") || sheet).focus({ preventScroll: true }); }
   }
 
   /* ----- reading them all ----- */
@@ -320,10 +332,10 @@ export function spots(api) {
   }
   const rest = () => { for (const d of docs()) for (const n in d.pg) if (d.pg[n].later) delete d.pg[n]; pump(); };
   /** Which files come first in the list. Only set anew when something was read or chosen, so that no line runs away under a finger. */
-  const order = () => { for (const d of docs()) d.front = false; moved("list"); };
+  const order = () => { for (const d of docs()) d.front = d.smp = false; smp = true; moved("list"); }; let smp = false; // smp: some good names are to be shown first
 
   /* ----- questions for all files at once ----- */
-  const asks = el("div.spt-asks"), lang = langSelect({ id: "spt-lang", onchange: () => keepLang(lang.value) }); let askKey = "";
+  const asks = el("div.spt-asks"), side = el("div.spt-asks"), lang = langSelect({ id: "spt-lang", onchange: () => keepLang(lang.value) }); let askKey = "", sideKey = "", wide = false;
   const pics = () => mine().flatMap((b) => docs().filter((d) => d.pg?.[b.page]?.needs).map((d) => [d, b.page])).filter(([d, n], i, l) => l.findIndex((x) => x[0] === d && x[1] === n) === i), locked = () => docs().filter((d) => pagesOf().some((n) => d.pg?.[n]?.locked));
   async function readPics() {
     const l = pics(), m = api.meter; reading = true; api.draw(); let k = 0;
@@ -337,13 +349,15 @@ export function spots(api) {
     }
   }
   function drawAsks() {
-    const l = [], p = pics(), k = locked(); if (!reading) { if (p.length) l.push(["pic" + p.length, () => el("div.spt-ask", {}, el("b", {}, `${p.length} of ${docs().length} ${p.length === 1 ? "is a picture" : "are pictures"}. Read ${p.length === 1 ? "it" : "them"} first?`), el("p.small", {}, "It happens on this device and takes a few seconds for each. A picture can be misread, so each of these names stays marked until you have looked at it."), el("div.spt-row", {}, el("label", { for: "spt-lang" }, "Language"), lang, button("Read the pictures", sure(readPics), "")))]); if (k.length) l.push(["lock" + k.length, () => el("div.spt-ask", {}, el("b", {}, `${k.length} ${k.length === 1 ? "file is" : "files are"} locked.`), el("p.small", {}, "One password is tried on all of them. The copies stay locked."), el("div.spt-row", {}, button("Enter the password", sure(unlock), "")))]); }
+    const l = [], z = [], p = pics(), k = locked(), n = p.length; if (!n) wide = false;
+    if (!reading && n) z.push(["pic" + n + wide, () => (wide ? el("div.spt-ask", {}, el("b", {}, `Read ${n === 1 ? "the picture" : `the ${n} pictures`}`), el("p.small", {}, "It happens on this device and takes a few seconds for each. A picture can be misread, so each of these names stays marked until you have looked at it."), el("div.spt-row", {}, el("label", { for: "spt-lang" }, "Language"), lang, button("Read the pictures", sure(readPics), "", { "data-a": "read" }))) : el("div.spt-line", {}, el("b", {}, `${n} ${n === 1 ? "is a picture" : "are pictures"}, not read yet.`), button(n === 1 ? "Read it" : "Read them", sure(() => { wide = true; drawAsks(); lang.focus({ preventScroll: true }); }), ".ghost.small", { "aria-expanded": "false" })))]);
+    if (!reading && k.length) z.push(["lock" + k.length, () => el("div.spt-line", {}, el("b", {}, `${k.length} ${k.length === 1 ? "is" : "are"} locked.`), button("Enter the password", sure(unlock), ".ghost.small"), k.length > 1 && el("span.small", {}, "One password is tried on all of them."))]);
     for (const b of mine()) { const all = docs().filter((d) => d.got?.[b.id]?.ask), a = all[0]?.got[b.id]; if (!a || reading) continue; l.push(["ask" + b.id + a.s + all.length, () => el("div.spt-ask", { role: "group", "aria-label": "Day or month first" }, el("b", {}, "What does ", el("bdi", {}, a.s), " mean?"), el("p.small", {}, `The answer is used for ${many(all.length, "file")} where day and month could be mixed up.`), el("div.spt-row", {}, Object.entries(a.ask).filter(([, x], i, z) => z.findIndex(([, y]) => same(x, y)) === i).map(([o, x]) => button(longDate(x), sure(() => { api.snap(); const now = mine().find((q) => q.id === b.id); now.order = o; order(); api.draw(); api.tell("Dates are set."); api.focus?.(); }), "")))) ]); }
-    const key = l.map((x) => x[0]).join(); if (key === askKey) return; askKey = key; const had = asks.contains(document.activeElement); asks.replaceChildren(...l.map((x) => x[1]())); moved("list"); if (had && !l.length) api.focus?.();
+    const key2 = z.map((x) => x[0]).join(); if (key2 !== sideKey) { sideKey = key2; side.replaceChildren(...z.map((x) => x[1]())); moved("list"); } const key = l.map((x) => x[0]).join(); if (key === askKey) return; askKey = key; const had = asks.contains(document.activeElement); asks.replaceChildren(...l.map((x) => x[1]())); moved("list"); if (had && !l.length) api.focus?.();
   }
 
   /* ----- the rows of the list ----- */
-  const eye = new IntersectionObserver((l) => { for (const e of l) { const d = e.target.spt; if (d) { d.near = e.isIntersecting; if (d.near) cuts(d); } } }, { rootMargin: "300px" }), cache = new WeakMap();
+  const eye = new IntersectionObserver((l) => { for (const e of l) { const d = e.target.spt; if (d) { d.near = e.isIntersecting; if (d.near) { d.met = true; cuts(d); } } } }, { rootMargin: "300px" }), cache = new WeakMap();
   /** The small cuts of the page beside a name. They are drawn when the row comes near. */
   function cuts(d) {
     for (const b of mine()) {
@@ -358,12 +372,19 @@ export function spots(api) {
       d.tr.addEventListener("keydown", (e) => { const by = { ArrowUp: "previousElementSibling", ArrowDown: "nextElementSibling" }[e.key], f = e.target; if (!by || !on() || e.altKey || e.ctrlKey || e.metaKey || f.matches("input,.rn-grip")) return; const c = f.classList.contains("spt-cut") ? ".spt-cut:not([hidden])" : f.dataset.a ? `[data-a=${f.dataset.a}]` : ".rn-new"; let n = d.tr[by]; const g = d.tr.parentNode[by]; if (!n) { let t = g; while (t && !t.querySelector(".rn-new")) t = t[by]; n = t && (e.key === "ArrowUp" ? t.lastElementChild : t.firstElementChild); } if (!n) return; e.preventDefault(); (n.querySelector(c) || n.querySelector(".rn-new"))?.focus(); }); }
     const l = mine(), ids = l.map((b) => b.id).join(); if (d.spt.ids !== ids) { for (const k of Object.keys(d.spt)) if (/^\d+$/.test(k)) delete d.spt[k]; d.spt.ids = ids; d.spt.box.replaceChildren(...l.map((b) => { const btn = el("button.spt-cut", { type: "button", hidden: true, onclick: () => { if (!early()) open(d, { b: mine().find((x) => x.id === b.id) }); } }); d.spt[b.id] = { btn }; return btn; })); } d.spt.box.hidden = !l.length; cuts(d);
     const check = r.check?.length > 0, done = check && d.ok === r.base, key = [check, done, !!l.length, r.wait, d.hand != null, l.every((b) => d.got?.[b.id]?.s), l.some((b) => d.got?.[b.id]?.shut), l.some((b) => d.got?.[b.id]?.ask)].join(); if (check && !done && !r.wait) d.front = true; if (d.spt.key === key) return; d.spt.key = key; const had = d.spt.acts.contains(document.activeElement) && document.activeElement.dataset.a;
-    d.spt.acts.replaceChildren(...(!l.length || r.wait || (!check && !d.fix) ? [] : [check && !l.some((b) => d.got?.[b.id]?.ask) && button(done ? "Checked by you" : l.every((b) => d.got?.[b.id]?.s) ? "It is right" : "Keep this name", sure(() => { api.snap(); d.ok = done ? null : names(d).base; moved("list"); api.draw(); api.tell(d.ok ? "Checked." : "Not checked."); }), done ? ".small" : ".ghost.small", { "aria-pressed": String(done), "data-a": "ok", "aria-label": `${done ? "Checked by you" : "It is right"}: ${r.name}` }), isPdf(d) && !l.some((b) => d.got?.[b.id]?.shut) && button("Tap other words", () => { if (!early()) open(d); }, ".ghost.small", { "data-a": "tap", "aria-label": `Tap other words on the page of ${d.name}` })].filter(Boolean))); if (had) d.spt.acts.querySelector(`[data-a=${had}]`)?.focus({ preventScroll: true });
+    d.spt.acts.replaceChildren(...(!l.length || r.wait || (!check && !d.fix) ? [] : [check && !l.some((b) => d.got?.[b.id]?.ask) && button(done ? "Checked by you" : l.every((b) => d.got?.[b.id]?.s) ? "It is right" : "Keep this name", sure(() => (done ? unsay(d) : right(d))), done ? ".small" : ".ghost.small", { "aria-pressed": String(done), "data-a": "ok", "aria-label": `${done ? "Checked by you" : "It is right"}: ${r.name}` }), isPdf(d) && !l.some((b) => d.got?.[b.id]?.shut) && button("Tap other words", () => { if (!early()) open(d); }, ".ghost.small", { "data-a": "tap", "aria-label": `Tap other words on the page of ${d.name}` })].filter(Boolean))); if (had) d.spt.acts.querySelector(`[data-a=${had}]`)?.focus({ preventScroll: true });
   }
-  const names = (d) => api.nameOf(d);
+  const unsay = (d) => { api.snap(); d.ok = null; moved("list"); api.draw(); api.tell("Not checked."); };
+  /** "It is right" in the list. The cut has to be there, and the next one comes up in the same place. */
+  function right(d) {
+    if (d.spt.box.querySelector(".spt-cut:not([hidden]) .spt-wait")) return; const y = d.tr.getBoundingClientRect().top; api.okay([d]); const x = api.next(d); if (!x) return api.tell("All names are checked.");
+    if (v && big.matches) open(x, { quiet: true, step: true }); (x.spt?.acts.querySelector("button") || x.go).focus({ preventScroll: true }); bring(x, Math.max(y, 90)); api.tell(`Checked. ${api.left()} left. Next: ${x.name}`);
+  }
+  /** Names whose only doubt is the place on the page, and which are no numbers, can be answered together. */
+  const far = (d) => { const l = mine().map((b) => [b, d.got?.[b.id]]); return l.every(([b, g]) => g?.s && !g.ask && (!g.why.length || (b.kind !== "code" && g.why.every((w) => w === WHY.far)))); };
   addEventListener("pagehide", letGo);
   return {
-    aside, asks, on, open, pump, cuts: () => docs().forEach(cuts), row, get reading() { return reading; }, order,
+    aside, asks, side, on, far, early, moved, get wants() { return smp; }, set wants(x) { smp = x; }, good: (d) => mine().every((b) => d.got?.[b.id]?.s), open, pump, cuts: () => docs().forEach(cuts), row, get reading() { return reading; }, order,
     /** Before the names are made. */
     settle() { for (const b of mine()) settle(docs(), b); },
     after() { drawAsks(); if (v && !docs().includes(v.d)) close(); else if (v && !v.fresh && !on()) close(); },

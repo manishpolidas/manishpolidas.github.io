@@ -54,7 +54,7 @@ function runsOf(t, p, d, show, b) {
   for (const m of t.matchAll(TOKEN)) {
     add(t.slice(at, m.index)); at = m.index + m[0].length; const k = key(m[1]), v = p && valueOf(p, k);
     if (!p) add(m[0], { mark: "chip" }); else if (v === undefined) { if (!d.lit.includes(k) && !show) throw new Error("a detail is not in the list"); add(m[0], d.lit.includes(k) ? {} : { mark: "bad" }); }
-    else if (!EMPTY.test(v)) add(v, { b: b || d.look.bold }); else if (d.skip.includes(k) && alone(d, k)) drop = true; else if (show) add(`no ${k}`, { mark: "bad" }); else throw new Error("a detail is empty");
+    else if (!EMPTY.test(v)) add(v, { b: b || d.look.bold }); else if (d.skip.includes(k) && alone(d, k)) drop = true; else if (show) add(d.blank?.[k] || `no ${k}`, { mark: d.blank?.[k] ? "gap:" + k : "bad" }); else throw new Error("a detail is empty");
   }
   add(t.slice(at)); return drop ? NONE : r;
 }
@@ -77,14 +77,16 @@ function wrap(runs, w, z, face, tall) {
   }
   end(); return res;
 }
-/** One person's letter -> {pages: [items, ...], over: pages}. */
+/** One person's letter -> {pages: [items, ...], over: pages}. For the cover letter (cover-letter.js) also: t.to, who it goes to; hang: points marked with • keep their own margin; blank: {detail: words}, drawn as a yellow gap while it is empty. */
 function layout(d, p, show) {
   const { t, look, pics } = d, z = +look.size, face = look.face, tw = W - SIDE * 2, v = Object.values(t).join() + (p ? p.name + Object.values(p.v).join() : ""), tall = TALL.test(v), hi = HINDI.test(t.body), L = []; let one = null;
-  const text = (s, o = {}) => { const out = []; for (const l of String(s).normalize("NFC").replace(/[\u200b\u2060\ufeff]/g, "").replace(/\u00a0/g, " ").split("\n")) { if (!l.trim()) { if (o.gaps !== false) out.push({ gap: true, h: z * 0.72, items: [] }); continue; } const r = runsOf(l.trimEnd(), p, d, show, o.b); if (r === NONE) continue; const ws = wrap(r, tw, o.z || z, face, tall); if (ws.length > 1) ws[0].stick = ws.at(-2).stick = true; out.push(...ws); } return out; };
+  const text = (s, o = {}) => { const out = []; for (const l of String(s).normalize("NFC").replace(/[\u200b\u2060\ufeff]/g, "").replace(/\u00a0/g, " ").split("\n")) { if (!l.trim()) { if (o.gaps !== false) out.push({ gap: true, h: z * 0.72, items: [] }); continue; } const r = runsOf(l.trimEnd(), p, d, show, o.b); if (r === NONE) continue; const dot = d.hang && /^•\s+/.exec(l), ws = dot ? points(runsOf(l.slice(dot[0].length).trimEnd(), p, d, show, o.b)) : wrap(r, tw, o.z || z, face, tall); if (ws.length > 1) ws[0].stick = ws.at(-2).stick = true; out.push(...ws); } return out; };
+  const points = (r) => { const ws = wrap(r, tw - 15, z, face, tall); for (const w of ws) { w.w += 15; for (const i of w.items) i.x += 15; } ws[0]?.items.unshift({ t: "•", f: FONT[FACE[face][0]], z, ls: 0, x: 3, y: 0, c: INK }); return ws; };
   const side = (ls, a) => { for (const l of ls) { const dx = a === "right" ? tw - l.w : a === "center" ? (tw - l.w) / 2 : 0; for (const i of l.items) i.x += dx; } return ls; }, gap = (k, o) => ({ gap: true, h: z * k, items: [], ...o });
   if (pics.logo) { const q = pics.logo, strip = q.w / q.h > 3, a = strip ? min(tw / q.w, 120 / q.h) : min(66 / q.h, 220 / q.w), w = q.w * a, x = look.top === "right" ? tw - w : look.top === "center" ? (tw - w) / 2 : 0; L.push({ h: q.h * a + 8, asc: 0, w: tw, items: [{ pic: q, x, y: 0, w, h: q.h * a }] }); }
   const from = clean(t.from) ? text(t.from.trim().split("\n")[0], { b: true, z: z + 2 }).concat(t.from.trim().includes("\n") ? text(t.from.trim().split("\n").slice(1).join("\n")) : []) : []; if (from.length) L.push(...side(from, look.top)); if (L.length) L.push(gap(1.1));
   if (clean(t.date)) L.push(...side(text(t.date, { gaps: false }), "right"), gap(0.7));
+  if (t.to && clean(t.to)) L.push(...text(t.to, { gaps: false }), gap(0.9));
   if (clean(t.subject)) { const s = text((HINDI.test(t.subject) ? "विषय: " : "Subject: ") + t.subject.trim(), { b: true }); s.forEach((l) => (l.stick = true)); L.push(...s, gap(0.9, { stick: true })); }
   const body = text(t.body.replace(/^\s*\n|\s+$/g, "")); L.push(...body);
   // The end of the letter stays together, and never stands alone on a page.
@@ -92,7 +94,7 @@ function layout(d, p, show) {
   if (close.length) foot.push(gap(1), ...close); if (pics.sign) { const q = pics.sign, a = min(44 / q.h, 170 / q.w); foot.push({ h: q.h * a + 8, asc: 4, w: q.w * a, items: [{ pic: q, x: 0, y: 0, w: q.w * a, h: q.h * a }] }); } else if (sign.length) foot.push(gap(close.length ? 3 : 4)); foot.push(...sign);
   if (foot.length) { if (look.sign === "right") { const w = max(...foot.map((l) => l.w || 0)); for (const l of foot) for (const i of l.items) i.x += tw - w; } let n = 2; for (let i = L.length - 1; i >= 0 && n; i--) { L[i].stick = true; if (!L[i].gap) n--; } foot.forEach((l, i) => (l.stick = i < foot.length - 1)); L.push(...foot); }
   const pages = [[]], bottom = H - BOTTOM; let y = max(TOP, (look.room || 0) * 2.8346), fresh = true;
-  const set = (l) => { if (fresh && l.gap) return; for (const i of l.items) { const q = { ...i, x: i.x + SIDE, y: y + l.asc }; if (i.mark) pages.at(-1).push({ d: [["M", q.x - 1.5, y + l.h * 0.06], ["L", q.x + i.w + 1.5, y + l.h * 0.06], ["L", q.x + i.w + 1.5, y + l.h * 0.96], ["L", q.x - 1.5, y + l.h * 0.96], ["Z"]], f: i.mark === "bad" ? "#FFDCE1" : "#DFE6FF" }); pages.at(-1).push(q); } y += l.h; fresh = false; }, turn = () => { pages.push([]); y = TOP + 6; fresh = true; };
+  const set = (l) => { if (fresh && l.gap) return; for (const i of l.items) { const q = { ...i, x: i.x + SIDE, y: y + l.asc }; if (i.mark) pages.at(-1).push({ d: [["M", q.x - 1.5, y + l.h * 0.06], ["L", q.x + i.w + 1.5, y + l.h * 0.06], ["L", q.x + i.w + 1.5, y + l.h * 0.96], ["L", q.x - 1.5, y + l.h * 0.96], ["Z"]], f: i.mark === "bad" ? "#FFDCE1" : i.mark === "chip" ? "#DFE6FF" : "#FFE58A" }); pages.at(-1).push(q); } y += l.h; fresh = false; }, turn = () => { pages.push([]); y = TOP + 6; fresh = true; };
   for (let i = 0; i < L.length; ) {
     let j = i; while (j < L.length - 1 && L[j].stick) j++; const part = L.slice(i, j + 1), h = part.reduce((a, l) => a + l.h, 0), room = part.at(-1).gap ? h - part.at(-1).h : h; i = j + 1;
     if (y + room > bottom && !fresh) { if (room < (bottom - TOP) * 0.6) turn(); } for (const l of part) { if (y + l.h > bottom && !l.gap) turn(); set(l); }
@@ -300,4 +302,5 @@ function mount(root) {
   /** From the desk: a list fills the table, a picture becomes the letterhead. */
   return { take(fs) { for (const x of [...fs]) if (/\.(csv|tsv|txt|xls[xm]?)$/i.test(x.name)) dz.take([x]); else if (x.type.startsWith("image/")) logo.take(x); else toast("Only a list or a picture can be opened here."); } };
 }
+export { layout, EMPTY, TOKEN, tokensIn };
 export default { "form-letters": { mount } };

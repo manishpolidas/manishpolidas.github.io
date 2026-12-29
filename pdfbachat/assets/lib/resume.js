@@ -1,8 +1,8 @@
-// Resume builder: one form, four templates, PDF with real text, LaTeX source.
+// Resume builder: one form, four templates, PDF with real text, LaTeX source. The same page has a second view, #letter: a cover letter that starts from this resume (cover-letter.js).
 import { el, esc, out, UserError } from "./core.js";
-import { fields, results, meter, dialog, toast } from "./ui.js";
-const KEY = "pb-cv";
-const sample = { name: "Asha Verma", role: "Data Analyst", contact: "asha.verma@example.com | +91 90000 00000 | Pune | linkedin.com/in/example", summary: "Analyst with 4 years of experience turning sales and supply data into decisions. Strong in SQL, Python and clear writing.",
+import { fields, results, meter, dialog, busy } from "./ui.js";
+export const KEY = "pb-cv";
+export const sample = { name: "Asha Verma", role: "Data Analyst", contact: "asha.verma@example.com | +91 90000 00000 | Pune | linkedin.com/in/example", summary: "Analyst with 4 years of experience turning sales and supply data into decisions. Strong in SQL, Python and clear writing.",
   jobs: [{ a: "Data Analyst", b: "Northwind Retail", c: "Pune", d: "Jun 2023 - Present", p: "Built a stock forecast used by 40 stores, cutting out-of-stock days by 18%\nMoved 12 weekly reports to one dashboard, saving 9 hours a week" }, { a: "Junior Analyst", b: "Blue River Logistics", c: "Mumbai", d: "Jul 2021 - May 2023", p: "Cleaned 3 years of delivery data and found routes that cost 11% too much\nTrained 6 colleagues in SQL" }],
   edu: [{ a: "B.Sc. Statistics", b: "Savitribai Phule Pune University", c: "Pune", d: "2018 - 2021", p: "CGPA 8.6 of 10" }], proj: [{ a: "Monsoon and vegetable prices", b: "Personal project", c: "", d: "2024", p: "Studied 10 years of mandi prices for 5 crops and published the method" }], skills: "Languages: SQL, Python, R\nTools: Power BI, Excel, Git\nSpoken: English, Hindi, Marathi", extra: "Google Data Analytics Certificate, 2022" };
 const T = [["classic", "Classic"], ["modern", "Modern"], ["sidebar", "Sidebar"], ["academic", "Academic CV"]];
@@ -32,11 +32,11 @@ function checks(d, t) {
   if (t === "sidebar") w.push("Some screening software reads two columns badly. Classic is safer for online portals."); if (d.summary.length > 450) w.push("The summary is long. Two or three sentences are enough.");
   return w;
 }
-function mount(root) {
+function resume(root) {
   let d; try { d = { ...structuredClone(sample), ...JSON.parse(localStorage[KEY] || "{}") }; } catch { d = structuredClone(sample); }
   let t = d.t || "classic", timer;
   const fr = el("iframe", { title: "Resume preview", sandbox: "", style: { width: "100%", height: "900px", border: "1px solid var(--hair)", background: "#fff" } }), warn = el("ul.small"), m = meter(), res = el("div.plate.out", { hidden: true }), form = el("div");
-  const save = () => { clearTimeout(timer); timer = setTimeout(() => { try { localStorage[KEY] = JSON.stringify({ ...d, t }); } catch {} show(); }, 250); };
+  const put = () => { timer = 0; try { localStorage[KEY] = JSON.stringify({ ...d, t }); } catch {} }, save = () => { clearTimeout(timer); timer = setTimeout(() => { put(); show(); }, 250); };
   function show() { fr.srcdoc = `<!DOCTYPE html><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline'"><style>${css[t]}body{padding:28px!important}</style>${html(d, t)}`; const w = checks(d, t); warn.replaceChildren(...(w.length ? w : ["Nothing obvious to fix."]).map((x) => el("li", {}, x))); }
   function draw() {
     const top = fields([{ id: "name", label: "Name", type: "text", def: d.name }, { id: "role", label: "Headline", type: "text", def: d.role }, { id: "contact", label: "Contact", hint: "Separate with |", type: "text", def: d.contact }, { id: "summary", label: "Summary", type: "area", rows: 3, def: d.summary }], (v) => { Object.assign(d, v); save(); });
@@ -45,9 +45,22 @@ function mount(root) {
     save();
   }
   const tb = el("div.tools", { role: "group", "aria-label": "Template" }), tabs = () => tb.replaceChildren(...T.map(([v, l]) => el("button.btn.ghost.small", { type: "button", "aria-pressed": String(v === t), onclick: () => { t = v; tabs(); save(); } }, l)));
-  const go = el("button.btn", { type: "button", onclick: async () => { go.disabled = true; try { if (!d.name.trim()) throw new UserError("Enter your name."); m.set(0.3, "Making the PDF…"); const { htmlToPdf } = await import("./html2pdf.js"), n = d.name.trim().replace(/[\\/:*?"<>|]/g, "") + " resume", pdf = await htmlToPdf(html(d, t), { size: [595.28, 841.89], margin: 42, title: d.name + ", resume", css: css[t] }); const pages = (await (await import("./core.js")).openLib(pdf)).getPageCount(); m.done(); results(res, [out(n + ".pdf", pdf, { note: pages + (pages > 1 ? " pages" : " page") }), out(n + ".tex", tex(d), { note: "LaTeX source" })], { note: pages > 2 ? "This is more than two pages. Most employers want one or two." : "" }); } catch (e) { m.fail(e); } go.disabled = false; } }, "Make resume");
+  const go = el("button.btn", { type: "button", onclick: async () => { go.disabled = true; try { if (!d.name.trim()) throw new UserError("Enter your name."); m.set(0.3, "Making the PDF…"); const { htmlToPdf } = await import("./html2pdf.js"), n = d.name.trim().replace(/[\\/:*?"<>|]/g, "") + " resume", pdf = await htmlToPdf(html(d, t), { size: [595.28, 841.89], margin: 42, title: d.name + ", resume", css: css[t] }); const pages = (await (await import("./core.js")).openLib(pdf)).getPageCount(); m.done(); results(res, [out(n + ".pdf", pdf, { note: pages + (pages > 1 ? " pages" : " page") }), out(n + ".tex", tex(d), { note: "LaTeX source" })], { note: pages > 2 ? "This is more than two pages. Most employers want one or two." : "" }); res.querySelector(".acts").append(el("a.btn.ghost", { href: "#letter" }, "Write a letter for it")); } catch (e) { m.fail(e); } go.disabled = false; } }, "Make resume");
   const clear = async (v) => { if (await dialog("Start again?", el("p", {}, "This replaces the draft kept in this browser."), [{ label: "Start again", value: () => true }, { label: "Cancel", ghost: true, value: () => null }])) { d = structuredClone(v); draw(); } };
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Template"), tb), el("section.step", {}, el("h2", {}, "2. Your details"), el("p.small", {}, "This is a made-up example to edit. Your draft is saved on this device. "), el("p", {}, el("button.lnk", { type: "button", onclick: () => clear({ name: "", role: "", contact: "", summary: "", jobs: [{ a: "", b: "", c: "", d: "", p: "" }], edu: [{ a: "", b: "", c: "", d: "", p: "" }], proj: [], skills: "", extra: "" }) }, "Empty the form"), "  ", el("button.lnk", { type: "button", onclick: () => clear(sample) }, "Load the example")), form), el("section.step", {}, el("h2", {}, "3. Check and save"), warn, el("p.acts", {}, go), m.box, el("details", { open: true, style: { marginTop: "16px" } }, el("summary", {}, "Preview"), fr))), res);
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Template"), tb), el("section.step", {}, el("h2", {}, "2. Your details"), el("p.small", {}, "This is a made-up example to edit. Your draft is saved on this device. "), el("p", {}, el("button.lnk", { type: "button", onclick: () => clear({ name: "", role: "", contact: "", summary: "", jobs: [{ a: "", b: "", c: "", d: "", p: "" }], edu: [{ a: "", b: "", c: "", d: "", p: "" }], proj: [], skills: "", extra: "" }) }, "Empty the form"), "  ", el("button.lnk", { type: "button", onclick: () => clear(sample) }, "Load the example")), form), el("section.step", {}, el("h2", {}, "3. Check and save"), warn, el("p.acts", {}, go, el("a.btn.ghost", { href: "#letter" }, "Write a letter for it")), m.box, el("details", { open: true, style: { marginTop: "16px" } }, el("summary", {}, "Preview"), fr))), res);
   tabs(); draw();
+  return { keep() { if (timer) { clearTimeout(timer); put(); show(); } } };
+}
+/** Two views on one page. The resume is not opened for #letter alone, so the letter never writes to it. */
+async function mount(root) {
+  const a = (h, t) => el("a", { href: h }, t), nav = el("nav.cl-tabs", { "aria-label": "Resume or letter" }, a("#resume", "Resume"), a("#letter", "Cover letter")), cv = el("div", { hidden: true }), lt = el("div", { hidden: true }), h1 = document.querySelector("h1"), sub = h1?.parentElement.querySelector("p"), how = [...document.querySelectorAll("h2")].find((x) => x.textContent === "How to use it")?.parentElement.querySelector("ol"), old = how && [...how.children], title = document.title, was = [h1?.textContent, sub?.textContent]; let mine, letter, now;
+  async function show(first) {
+    const h = location.hash, L = h === "#letter"; if (!first && (L === now || !/^(|#letter|#resume)$/.test(h))) return; now = L; mine?.keep(); letter?.keep(); letter = null;
+    [...nav.children].forEach((x, i) => (!!i === L ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current"))); if (h1) h1.textContent = L ? "Cover letter from resume" : was[0]; if (sub) sub.textContent = L ? "One page for each company, in your own words." : was[1]; document.title = L ? "Cover letter from resume - PDFBachat" : title;
+    how?.replaceChildren(...(L ? ["Type the job, the company and why you want it.", "Tick up to three points from your resume.", "Finish the words, then make the letter."].map((x) => el("li", {}, x)) : old));
+    cv.hidden = L; lt.hidden = !L; lt.replaceChildren(); busy(false); if (L) { const m = await import("./cover-letter.js"); if (now) letter = m.default(lt); } else mine ||= resume(cv);
+    if (!first) { nav.scrollIntoView({ block: "start" }); nav.children[+L].focus({ preventScroll: true }); }
+  }
+  root.append(nav, cv, lt); addEventListener("hashchange", () => show()); addEventListener("pagehide", () => { mine?.keep(); letter?.keep(); }); await show(true);
 }
 export default { "resume-builder": { mount } };

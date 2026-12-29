@@ -108,7 +108,7 @@ const createPdf = { mount(root, tool) {
   const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), go = el("button.btn", { type: "button", onclick: run }, "Make PDF");
   const wipe = el("button.btn.ghost", { type: "button", onclick: async () => { if (!(await dialog("Clear this document?", el("p", {}, "The page and the draft kept in this browser are both removed."), [{ label: "Clear", value: () => true }, { label: "Keep it", ghost: true }]))) return; page.innerHTML = "<p><br></p>"; clearTimeout(timer); store(); localStorage.removeItem(KEY); state.textContent = "Draft removed"; } }, "Clear draft");
   root.append(style, el("div.plate.work", {},
-    el("section.step", {}, el("h2", {}, "1. Start from"), el("p.acts", {}, Object.entries(TEMPLATES).map(([n, h]) => el("button.btn.ghost.small", { type: "button", onclick: () => load(h(), n === "Blank page" ? "document" : n.toLowerCase()) }, n))), open.box),
+    el("section.step", {}, el("h2", {}, "1. Start from"), el("p.acts", {}, Object.entries(TEMPLATES).map(([n, h]) => el("button.btn.ghost.small", { type: "button", onclick: () => load(h(), n === "Blank page" ? "document" : n.toLowerCase()) }, n)), el("a.btn.ghost.small", { href: document.documentElement.dataset.base + "resume-builder/#letter", onclick: () => used() && store() }, "Cover letter from your resume")), open.box),
     el("section.step", {}, el("h2", {}, "2. Write"), bar, el("div.doc-desk", {}, page), el("p.acts", { style: "margin-top:6px;gap:16px" }, words, state)),
     el("section.step", {}, el("h2", {}, "3. Page"), f.box), el("section.step.run", {}, el("p.acts", {}, go, wipe), m.box)), res);
   document.execCommand("defaultParagraphSeparator", false, "p");

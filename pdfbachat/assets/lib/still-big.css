@@ -1,6 +1,6 @@
 /* "Why it is still big" (still-big.js), inside the result of Compress PDF */
 .verdict.sb-no b:before{content:"!";content:"!"/"";display:inline-grid;place-items:center;width:1.15em;height:1.15em;margin-inline-end:.35em;border-radius:50%;background:var(--navy);color:var(--sun);font-size:.85em;line-height:1}.verdict.sb-no.old{background:none}.verdict.sb-no.old b:before{content:none}
-.sb{margin:14px 0 22px}.sb:empty{display:none}.sb p{margin:8px 0 0}.sb h3{margin:0 0 4px}.sb h3:focus{outline:0}
+.sb{margin:14px 0 22px;display:flow-root}.sb:empty{display:none}.sb p{margin:8px 0 0}.sb h3{margin:0 0 4px}.sb h3:focus{outline:0}
 .sb-why{font-size:20px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}.sb p.sb-why{margin-top:0}.sb-low{font-weight:600}.sb-low+h3{margin-top:16px}
 .sb-bars{list-style:none;margin:14px 0 0;padding:0}.sb-bars li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:6px 0;font-size:16px}.sb-bars .pvbar{flex:1 0 100%}
 html[data-look=strong] .sb-bars .pvbar{height:14px;border:2px solid var(--ink);background:var(--face)}

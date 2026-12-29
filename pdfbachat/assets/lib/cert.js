@@ -406,7 +406,7 @@ function mount(root) {
   let added = null; function unusedCols(n) {
     const u = used(), left = R.cols.filter((c) => !u.includes(c.n.toLowerCase())).map((c) => c.n), k = d.design === "own" ? "ownWords" : "words", had = also.contains(document.activeElement);
     if (added && !(n && d.t[k] === added.now && added.k === k)) added = null;
-    also.hidden = !(n && R.cols.length); also.replaceChildren(el("p", {}, `Also read: ${R.cols.map((c) => c.n).join(", ")}.${added ? ` ${added.n} is in the words.` : ""}`), el("p.acts", {}, added && kb("Undo", () => put(added.was)), left.slice(0, 4).map((c) => kb(`Put the ${c.toLowerCase()} in the words`, () => { const was = d.t[k], now = (was.trim() ? was.trimEnd() + "\n" : "") + `${c}: [${c}]`; added = { n: c, was, now, k }; put(now); }))));
+    also.hidden = !(n && R.cols.length); also.replaceChildren(el("p", {}, `Also read: ${R.cols.map((c) => c.n).join(", ")}.${((v) => (v.length ? ` ${list(v.map((c, i) => (i ? c.toLowerCase() : c)))} ${v.length > 1 ? "are" : "is"} in the words.` : ""))(R.cols.map((c) => c.n).filter((c) => !left.includes(c)))}`), el("p.acts", {}, added && kb("Undo", () => put(added.was)), left.slice(0, 4).map((c) => kb(`Put the ${c.toLowerCase()} in the words`, () => { const was = d.t[k], now = (was.trim() ? was.trimEnd() + "\n" : "") + `${c}: [${c}]`; added = { n: c, was, now, k }; put(now); }))));
     if (had) (also.querySelector("button") || box).focus();
     const l = left.map((c, i) => (i ? c.toLowerCase() : c)); say(unused, n && left.length ? `${list(l)} ${left.length > 1 ? "are" : "is"} not on the certificates.` : "");
     function put(v) { const i = inputs[k]; i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); }

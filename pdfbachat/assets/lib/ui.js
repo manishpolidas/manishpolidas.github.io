@@ -130,6 +130,7 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
       const test = async (x, pw) => { try { if (!(await tryKey(x.f, pw))) return false; slots[x.i] = x.f; } catch (e) { await fail(e, x.f.file, x.i); x.odd = true; return null; } };
       if (locked.length > 1) await askMany(locked, test); else for (let no = false; ; no = true) { const pw = await askPassword(locked[0].f.name, no); if (pw == null || (await test(locked[0], pw)) !== false) break; }
       const shut = locked.filter((x) => !slots[x.i] && !x.odd).map((x) => x.f.file);
+      api.shut = (api.shut || []).filter((f) => !list.includes(f)).concat(shut);
       if (shut.length) rows.push({ say: shut.length === 1 ? `“${shut[0].name}” is locked, so it was left out.` : `${shut.length} files are locked, so they were left out: ${shut.slice(0, 3).map((f) => `“${f.name}”`).join(", ")}${shut.length > 3 ? ` and ${shut.length - 3} more` : ""}.`, label: "Enter the password", run: () => take(shut) });
     }
     box.classList.remove("busy"); btn.disabled = false; inp.value = "";
@@ -293,15 +294,17 @@ export function runner(root, def, tool) {
     go.disabled = true; res.hidden = true; m.set(0.02, "Working…"); let about = files.length === 1 ? files[0] : null; const left = [];
     const ways = (x, unsaved) => ({ id: tool.id, file: x, opts: def.opts, val: f.val, mended: mended[x.name], ...along(() => (unsaved ? [] : files.filter((y) => y !== x).map((y) => y.file)), unsaved ? 0 : files.indexOf(x), { multi: def.multi !== false, accept: def.accept || ".pdf" }), unsaved, set: (id, v) => { f.set(id, v); run(); } });
     const reasons = async (unsaved) => { const h = await help(); for (const x of left) { const way = ways(x.f, unsaved), r = await h?.remedy(x.e, way).catch(() => null); Object.assign(x, { name: x.f.name, text: r?.say || errorText(x.e), fix: r?.label && !r.set && r, x: way, calm: x.e.kind === "same" }); } };
+    // Files that never opened are named beside the result too, because the message about them can be far above.
+    const shut = () => (dz.shut || []).map((x) => ({ name: x.name, text: `“${x.name}” is still locked.`, fix: { label: "Enter the password", run: () => dz.take([x]) } }));
     try {
       let r;
       if (def.each) { const outs = [], notes = []; for (let i = 0; i < files.length; i++) try { const x = await def.run({ files: [files[i]], file: files[i], of: files.length, opts: f.val, progress: (p, t) => m.set((i + (p || 0)) / files.length, files.length > 1 ? `${files[i].name}: ${t || ""}` : t) }); outs.push(...(x.outs || x)); if (x.note) notes.push([files[i].name, x.note]); if (x.html) r = { html: x.html }; } catch (e) { if (files.length === 1) throw e; left.push({ e, f: files[i] }); }
         // One bad file does not stop the others. When nothing at all came out, a reason they share is said once.
-        if (left.length && !outs.length) { if (new Set(left.map((x) => errorText(x.e))).size === 1) { if (left.length === 1) about = left[0].f; throw left[0].e; } await reasons(""); m.fail(new UserError("None of these files could be done. The reasons are below."), false); res.replaceChildren(leftOut(left)); res.hidden = false; go.disabled = false; return; }
+        if (left.length && !outs.length) { if (new Set(left.map((x) => errorText(x.e))).size === 1) { if (left.length === 1) about = left[0].f; throw left[0].e; } await reasons(""); m.fail(new UserError("None of these files could be done. The reasons are below."), false); res.replaceChildren(leftOut([...left, ...shut()])); res.hidden = false; go.disabled = false; return; }
         const shared = notes.length === files.length - left.length && new Set(notes.map((x) => x[1])).size === 1; r = { ...r, outs, note: files.length > 1 && !shared ? notes.map((x) => x.join(": ")).join(" ") : notes[0]?.[1] || "" }; if (left.length) await reasons("The files made here are not kept. Download them first."); }
       else r = await def.run({ files, file: files[0], opts: f.val, progress: (p, t) => m.set(p, t) });
       const outs = r.outs || r; if (!outs.length) throw new UserError(r.note || "There was nothing to save.");
-      last?.keep(); m.done(); results(res, outs, { before: def.saves && files.length === 1 ? files[0].size : 0, note: r.note, html: r.html, left, zip: stem(files[0].name) + "-" + tool.id });
+      last?.keep(); m.done(); results(res, outs, { before: def.saves && files.length === 1 ? files[0].size : 0, note: r.note, html: r.html, left: def.each ? [...left, ...shut()] : left, zip: stem(files[0].name) + "-" + tool.id });
     } catch (e) { about ||= files.find((x) => String(e?.message).includes(`“${x.name}”`)); m.fail(e, about && !(e.file && e.file !== about.file) ? ways(about) : false); }
     go.disabled = files.length < (def.min || 1);
   }

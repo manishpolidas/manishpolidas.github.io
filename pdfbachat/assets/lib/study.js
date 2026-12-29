@@ -2,6 +2,7 @@
 import { el, $$, out, download, openJs, render, items, readPage, pages, plural, stem, esc, uid, UserError } from "./core.js";
 import { fields, toast } from "./ui.js";
 import { shell, button, readDoc, plainText, sentences, job, meter, WORD, isStop, viewRect, reader, ocrOpts, ocrNote, keepLang } from "./kit.js";
+import { reading } from "./reflow.js";
 
 /* ---------- Read aloud ---------- */
 const mem = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
@@ -142,6 +143,8 @@ const view = { mount(root) {
   const lg = el("select", { "aria-label": "Language of the scan", onchange: () => keepLang(lg.value) }, ocrOpts()[1].options.map(([v, l]) => el("option", { value: v, selected: v === ocrOpts()[1].def }, l))), ocrBox = el("div.tools.vwfind", { hidden: true }, el("span.small", {}, "Some pages are scans."), lg, button("Read them with OCR and search", () => { scans = true; texts = []; ocrBox.hidden = true; gen2++; search(); }));
   const box = el("div.vw", { hidden: true }, bar, bar2, ocrBox, el("div.vwbody", {}, side, scr)), m = meter();
   sh.plate.append(m.box, box);
+  const rf = reading({ box, langs: lg, night: () => nb.click(), at: () => { const p = pgs[cur - 1]; return [cur, Math.max(0, (scr.scrollTop - p.el.offsetTop) / (p.el.offsetHeight || 1))]; }, go: (n, y) => { layout(); goto(n); scr.scrollTop += y * pgs[cur - 1].el.offsetHeight; } });
+  bar.prepend(rf.button, rf.more);
   const seen = new IntersectionObserver((es) => { for (const e of es) { const p = pgs[e.target.i]; if (p) { p.near = e.isIntersecting; e.isIntersecting ? paint(p) : drop(p); } } }, { root: scr, rootMargin: "120% 0px" });
   const seenT = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting && !e.target.done) { e.target.done = true; thumb(e.target); } }, { root: side, rootMargin: "300px" });
   async function open(x) {
@@ -151,7 +154,7 @@ const view = { mount(root) {
     const one = await d.getPage(1); of.textContent = `of ${d.numPages}`; num.max = String(d.numPages);
     const base = one.view, vis = one.rotate % 180;
     for (let i = 0; i < d.numPages; i++) { const n = el("div.vwpg", { "aria-label": `Page ${i + 1}` }); n.i = i; pgs.push({ i, el: n, w: vis ? base[3] - base[1] : base[2] - base[0], h: vis ? base[2] - base[0] : base[3] - base[1], r: 0 }); scr.append(n); }
-    box.hidden = false; m.done(); layout(); pgs.forEach((p) => seen.observe(p.el)); num.value = "1"; scr.scrollTop = 0;
+    rf.open(d, x); box.hidden = false; m.done(); layout(); pgs.forEach((p) => seen.observe(p.el)); num.value = "1"; scr.scrollTop = 0;
     for (const p of pgs) { if (g !== gen) return; if (p.pg) continue; const pg = p.pg = await d.getPage(p.i + 1).catch(() => null); if (!pg) continue; const v = pg.getViewport({ scale: 1 }); if (Math.abs(v.width - p.w) > 1 || Math.abs(v.height - p.h) > 1) { p.w = v.width; p.h = v.height; place(p); } if (p.i % 40 === 39) await new Promise((r) => setTimeout(r)); }
     if (!side.hidden) drawSide(true);
   }
@@ -234,8 +237,8 @@ const view = { mount(root) {
     fr.onload = () => setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch { window.open(u, "_blank"); } }, 300);
     document.body.append(fr); setTimeout(() => { fr.remove(); URL.revokeObjectURL(u); }, 600000);
   }
-  document.addEventListener("fullscreenchange", () => { fs.textContent = document.fullscreenElement === box ? "Leave full screen" : "Full screen"; layout(); });
-  let rz; new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(() => fit && layout(), 150); }).observe(box);
+  document.addEventListener("fullscreenchange", () => { fs.textContent = document.fullscreenElement === box ? "Leave full screen" : "Full screen"; if (!rf.on) layout(); });
+  let rz; new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(() => fit && !rf.on && layout(), 150); }).observe(box);
   scr.addEventListener("keydown", (e) => { const a = { ArrowRight: () => goto(cur + 1), ArrowLeft: () => goto(cur - 1), Home: () => goto(1), End: () => goto(pgs.length), "+": () => zoom(1.2), "=": () => zoom(1.2), "-": () => zoom(1 / 1.2) }[e.key]; if (a && !e.ctrlKey && !e.metaKey) { e.preventDefault(); a(); } });
   scr.addEventListener("wheel", (e) => { if (e.ctrlKey) { e.preventDefault(); zoom(e.deltaY < 0 ? 1.1 : 1 / 1.1); } }, { passive: false });
   return sh.dz;

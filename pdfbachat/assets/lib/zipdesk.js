@@ -304,7 +304,7 @@ async function mount(root) {
   /* ---------- What changed ---------- */
   function changes() {
     const l = changed(); if (!l.length) { if (tray.open) tray.close(); return; }
-    const act = (c) => async () => { try { if (c.added) await W.remove([c.id]); else await (c.removed ? W.putBack(c.id) : W.original(c.id)); draw(); changes(); } catch (e) { tell(errorText(e)); } };
+    const act = (c) => async () => { try { if (c.added) await W.remove([c.id]); else await (c.removed ? W.putBack(c.id) : W.original(c.id)); draw(); tell(c.removed ? `${c.name} is back.` : c.added ? `${c.name} taken out.` : "Back to the original.", undo()); changes(); } catch (e) { tell(errorText(e)); } };
     sheet("What changed", [el("div.zd-top", {}, el("div", {}, el("h2", {}, "What changed"), el("p.zd-quiet", {}, "The old ZIP on your device is not touched.")), ib("Close", X(), () => tray.close())), el("ul.zd-changes", {}, l.map((c) => el("li", {}, el("span", {}, el("b", {}, c.name), el("small", {}, [c.removed && "Removed", c.added && "New", c.was && !c.added && `Was ${c.was}`, ...(c.what || []).filter((w) => w !== "New")].filter(Boolean).join(", "))), lnk(c.removed ? "Put back" : c.added ? "Take out" : "Back to the original", act(c), { "aria-label": `${c.removed ? "Put back" : c.added ? "Take out" : "Back to the original:"} ${c.name}` }))))], "plate");
   }
 

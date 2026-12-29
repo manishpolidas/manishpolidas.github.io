@@ -2,6 +2,7 @@
 import { el, $, size, plural, download, UserError } from "./core.js";
 import { dialog, dropzone, meter, busy, toast } from "./ui.js";
 import { fits as duesFit } from "./dues.js";
+import { stored, inKb } from "./stored.js";
 
 /* ---------- Reading storage. A part the browser will not open is BLOCKED; a database another tab holds is HELD. Neither may pass for empty. ---------- */
 const BLOCKED = "blocked", HELD = "held", base = () => document.documentElement.dataset.base, wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -121,19 +122,22 @@ const GROUPS = [
   { id: "papers", name: "Household papers list", pages: ["household-papers"], ...book("pb-papers", "papers-list-backup.json", "Household papers index", (v) => [[v.papers?.length || 0, "paper"]], (v) => row(v) && v.app === "pb-papers" && v.v === 1 && list(v.papers) && v.papers.every(row)) },
   { id: "revise", name: "Card sets you are learning", pages: ["flashcards-from-pdf"], ...book("pb-revise", "card-sets-backup.json", "Flashcards from PDF", (v) => [[v.sets?.length || 0, "card set"], [(v.sets || []).reduce((n, s) => n + s.cards.length, 0), "card"]], (v) => row(v) && v.app === "pb-revise" && list(v.sets) && v.sets.every((s) => row(s) && list(s.cards) && s.cards.every(row))) },
   { id: "ai", name: "Downloaded speech files", big: "Big files from huggingface.co that turn speech into text and text into speech. Nothing of yours is in them. Without them, those tools download them again.", async read() {
-    if (!window.caches) return []; const by = {}; for (const [r, n] of await aiFiles()) { const k = modelOf(r.url)?.[1] || "the program that runs them"; by[k] = (by[k] || 0) + n; } return Object.entries(by).map(([k, n]) => `${k} ${size(n)}`);
+    if (!window.caches) return []; const by = {}; this.n = 0; for (const [r, n] of await aiFiles()) { this.n += n; const k = modelOf(r.url)?.[1] || "the program that runs them"; by[k] = (by[k] || 0) + n; } return Object.entries(by).map(([k, n]) => `${k} ${size(n)}`);
   }, async wipe() { for (const [r, , n] of await aiFiles()) await (await caches.open(n)).delete(r, { ignoreVary: true }); } },
   { id: "copy", name: "Offline copy of this site", big: "The site’s own pages and tools, so they open without internet. Nothing of yours is in it. Opening the site again saves a new copy.", async read() {
-    const all = (await Promise.all((await copies()).map((k) => cached(k)))).flat(); return all.length ? [`${plural(all.length, "file")}, ${size(sum(all))}`] : (await helper()).length ? ["the small program that saves the copy"] : [];
+    const all = (await Promise.all((await copies()).map((k) => cached(k)))).flat(); this.n = sum(all); return all.length ? [`${plural(all.length, "file")}, ${size(sum(all))}`] : (await helper()).length ? ["the small program that saves the copy"] : [];
   }, async wipe() { for (const r of await helper()) await r.unregister(); for (const k of await copies()) await caches.delete(k); } },
 ];
+/** Sizes, the single things of each kind, and what an older version left: stored.js. Last in the list, so that it knows all the others. */
+let KIT; const shelf = () => { if (!KIT) { KIT = stored({ local, session, parse, rows, inDb, keysOf, PLACE, NAMES, GROUPS, aiFiles, modelOf, base }); GROUPS.push(KIT.old); } return KIT; };
 
 /* ---------- Other open tabs ---------- */
 const LINE = "pdfbachat-clear", used = (g) => [...(g.pages || []), ...g.named.list.flatMap((k) => NAMES[k]?.[1] || [])];
 const phone = () => { try { return new BroadcastChannel(LINE); } catch { return null; } };
 let off;
 /** Runs in another tab that is told of a removal: it can no longer write what was removed, so an old draft cannot come back. assets/app.js calls it. */
-export function stop({ keys = [], tab = [], dbs = [], pages = [] } = {}) {
+export function stop({ keys = [], tab = [], dbs = [], pages = [], ask, here } = {}) {
+  if (here) return; if (ask) { const p = phone(), t = $("#tool")?.dataset.tool; if (p && t) p.postMessage({ here: t }); return p?.close(); } // only asked which tool is open here, nothing was removed
   for (const k of tab) try { session()?.removeItem(k); } catch {}
   if ($("#tool")?.dataset.tool === "clear-browser") return; // this page hears itself, and has to be able to put a backup back
   if (!off) {
@@ -155,37 +159,59 @@ async function hush(gs) {
 
 /* ---------- The page ---------- */
 function mount(root) {
+  const K = shelf();
   try { const s = local(), r = parse(s?.getItem("pb-rec")); if (Array.isArray(r) && r.includes("clear-browser")) { const k = r.filter((x) => x !== "clear-browser"); k.length ? s.setItem("pb-rec", JSON.stringify(k)) : s.removeItem("pb-rec"); } } catch {} // looking here is not something to keep
-  const ticks = Object.fromEntries(GROUPS.map((g) => [g.id, !!g.on && !g.wait])), okd = {}, gone = new Map(); let state = {}, working = false, turn = 0;
-  const h = el("h2", { tabindex: "-1" }, "What this site kept here"), body = el("div", {}, el("p", { role: "status" }, "Looking…")), m = meter(), res = el("div.plate.out", { hidden: true }), warn = el("p.cl-undo", {}, "There is no undo."), go = el("button.btn", { type: "button", disabled: true, onclick: run }, "Remove");
+  const ticks = Object.fromEntries(GROUPS.map((g) => [g.id, !!g.on && !g.wait])), okd = {}, gone = new Map(); let state = {}, working = false, turn = 0, open = null, all = false; const near = new Set(), bin = {};
+  const h = el("h2", { tabindex: "-1" }, "What this site kept here"), sumP = el("p.cl-sum", { role: "status" }, "Looking…"), body = el("div"), m = meter(), res = el("div.plate.out", { hidden: true }), warn = el("p.cl-undo", {}, "There is no undo."), go = el("button.btn", { type: "button", disabled: true, onclick: run }, "Remove");
   const runBox = el("section.step.run", { hidden: true }, warn, el("p.acts", {}, go), m.box);
   const dz = dropzone({ accept: ".json", raw: true, small: true, label: "Choose a backup file", onfiles: ([x]) => restore(x.file) }), said = el("p.note", { role: "status", hidden: true });
   const back = el("details.cl-back", {}, el("summary", {}, "Put back a backup of bills, invoices, dues, prices, papers or medicines"), dz.box, said);
-  root.append(el("div.plate.work.cl", {}, el("section.step", {}, h, body), el("section.step", {}, back), runBox), res);
+  root.append(el("div.plate.work.cl", {}, el("section.step", {}, h, sumP, body), el("section.step", {}, back), runBox), res);
 
   const has = (id) => state[id]?.parts.length || state[id]?.err === HELD, chosen = () => GROUPS.filter((g) => ticks[g.id] && has(g.id));
-  async function look() { const v = {}; await Promise.all(GROUPS.map(async (g) => { try { v[g.id] = { parts: await g.read() }; } catch (e) { if (typeof e !== "string") console.error(e); v[g.id] = { parts: [], err: e === HELD ? HELD : BLOCKED }; } })); return v; }
+  async function look() { const v = {}; await Promise.all(GROUPS.map(async (g) => { try { const parts = await g.read(); v[g.id] = { parts, n: parts.length ? await K.weigh(g) : 0 }; } catch (e) { if (typeof e !== "string") console.error(e); v[g.id] = { parts: [], err: e === HELD ? HELD : BLOCKED }; } })); return v; }
   const count = () => { const n = chosen().length; go.textContent = n ? `Remove ${plural(n, "thing")}` : "Tick what to remove"; go.disabled = !n || working; };
   /** Reads everything again and draws the list. Ticks stay, except on bills that changed since they were backed up. */
   async function refresh() {
-    const me = ++turn, v = await look(); if (me !== turn) return; state = v;
+    const me = ++turn, v = await look(); if (me !== turn) return; const g0 = GROUPS.find((g) => g.id === open), in0 = g0 && (v[open].parts.length ? await K.thingsOf(g0).catch((e) => { console.error(e); return null; }) : []); if (me !== turn) return; state = v;
     for (const g of GROUPS) if (g.keep && okd[g.id] && !same(g)) { delete okd[g.id]; ticks[g.id] = false; }
-    const at = document.activeElement?.dataset?.g, any = GROUPS.some((g) => has(g.id)), shut = GROUPS.filter((g) => state[g.id].err === BLOCKED), part = (f) => GROUPS.filter((g) => f(g) && has(g.id)).map(line), mine = part((g) => g.on), keep = part((g) => g.keep), big = part((g) => g.big);
+    const on = document.activeElement?.dataset || {}, any = GROUPS.some((g) => has(g.id)), shut = GROUPS.filter((g) => state[g.id].err === BLOCKED), part = (f) => GROUPS.filter((g) => f(g) && (has(g.id) || bin[g.id]?.length)).map((g) => line(g, in0)), mine = part((g) => g.on), keep = part((g) => g.keep), big = part((g) => g.big);
+    const kinds = GROUPS.filter((g) => has(g.id)), some = kinds.some((g) => state[g.id].err) || shut.length, sumN = kinds.reduce((a, g) => a + (state[g.id].n || 0), 0); sumP.hidden = !any;
+    if (any) sumP.replaceChildren(el("b", {}, `${kinds.length === 1 ? "1 kind of thing" : `${kinds.length} kinds of things`}, ${!sumN ? "size not known" : (some ? "at least " : "") + inKb(sumN)}.`), " Only in this browser. Nobody else can see it from another device.");
     body.replaceChildren(...[
       shut.length && el("p.bad", { role: "alert" }, shut.length === GROUPS.length || !any ? "This browser does not let this page look at what is kept, so nothing can be shown or removed here. A private window or a setting that blocks site data can cause this. You can clear site data in the browser’s own settings." : `This browser did not let this page look at: ${shut.map(low).join(", ")}. Something may still be there.`),
       !any && !shut.length && el("p.cl-none", {}, "This site has kept nothing here."),
       mine.length && el("p.small", {}, "Untick what you want to keep."), mine.length && el("ul.cl-list", {}, mine),
       keep.length && el("h3", {}, "Bills, books and lists"), keep.length && el("p.small", {}, "Not ticked, because this browser may have the only copy. Ticking one offers a backup first."), keep.length && el("ul.cl-list", {}, keep),
       big.length && el("h3", {}, "Downloads that belong to the site"), big.length && el("ul.cl-list", {}, big),
+      any && el("p.small.cl-not", {}, "This is what this site kept. Files in Downloads and the history of the browser are not in this list."),
     ].filter(Boolean));
-    if (at) body.querySelector(`[data-g="${at}"]`)?.focus();
+    if (on.g) body.querySelector(`[data-g="${on.g}"]`)?.focus(); else if (on.f) to(on.f);
     runBox.hidden = !any; busy(any); count();
   }
+  /* Look: one row open at a time. Taking one thing away has an Undo for as long as this page is open. */
+  const to = (...fs) => fs.some((f) => { const n = body.querySelector(`[data-f="${CSS.escape(f)}"]`); n?.focus(); return n; });
+  /** Which tools are open in other tabs. They answer through stop(). */
+  async function ring() { const p = phone(); if (!p) return; const got = new Set(); p.onmessage = (e) => e.data?.here && got.add(e.data.here); p.postMessage({ ask: 1 }); await wait(400); p.close(); near.clear(); for (const t of got) near.add(t); }
+  async function see(g) { all = false; open = open === g.id ? null : g.id; if (open) await ring(); await refresh(); }
+  async function drop(g, t, i) {
+    if (working) return; working = true; count(); let r; const say = (x) => { toast(x); };
+    try { await ring(); r = t.pages?.some((p) => near.has(p)) ? 0 : await t.drop(); } catch (e) { if (typeof e !== "string") console.error(e); r = false; }
+    if (typeof r === "function") (bin[g.id] ||= []).push([t.name, r]); working = false; await refresh(); // the tick of the row stays as it was
+    if (r === 0) say("It is open in another tab. Close that tab first."); else if (r === false) say("This browser did not let it be removed. Close other tabs of this site and try again."); else if (r == null) say("It was already gone."); else if (typeof r === "string") say(`${t.name} removed. ${r}`);
+    if (typeof r === "function") to(`undo:${g.id}:${bin[g.id].length - 1}`); else to(`rm:${g.id}:${i}`, "look:" + g.id) || h.focus();
+  }
+  async function undo(g, i) {
+    if (working) return; working = true; const [name, back] = bin[g.id][i]; let ok = false; try { ok = await back(); } catch (e) { console.error(e); } if (ok) bin[g.id].splice(i, 1); working = false; await refresh();
+    toast(ok ? `${name} is back.` : "It could not be put back. There may be no room, or something newer has its place."); to(ok ? "look:" + g.id : `undo:${g.id}:${i}`);
+  }
   const same = (g) => { try { return g.raw() === okd[g.id].raw; } catch { return false; } };
-  function line(g) {
+  function line(g, inside) {
     const s = state[g.id], note = el("small.cl-note", { hidden: true }), tell = () => { const o = okd[g.id]; note.hidden = !o; note.textContent = o ? (o.file ? `Backup saved as ${o.file}. Check that it is in your Downloads before you remove.` : "No backup was saved.") : ""; };
-    const i = el("input", { type: "checkbox", checked: ticks[g.id], "data-g": g.id, onchange: async () => { if (i.checked && g.keep && !(okd[g.id] && same(g))) { i.checked = false; const ok = await ask(g); tell(); i.checked = ok; i.focus(); } ticks[g.id] = i.checked; count(); } });
-    tell(); return el("li", {}, el("label", {}, i, el("span", {}, el("b", {}, g.name), el("i", {}, s.err === HELD ? "In use by another open tab, so it could not be counted" : cap(s.parts.join(", "))), (g.big || g.wait) && el("small", {}, g.big || g.wait), note)));
+    const i = el("input", { type: "checkbox", checked: ticks[g.id] && !!has(g.id), disabled: !has(g.id), "data-g": g.id, onchange: async () => { if (i.checked && g.keep && !(okd[g.id] && same(g))) { i.checked = false; const ok = await ask(g); tell(); i.checked = ok; i.focus(); } ticks[g.id] = i.checked; count(); } });
+    const mine = open === g.id, kb = s.parts.length ? inKb(s.n) : "", lookB = (s.parts.length || bin[g.id]?.length) && el("button.btn.ghost.small", { type: "button", "aria-expanded": String(mine), "aria-controls": mine && "cl-in-" + g.id, "aria-label": [mine ? "Close" : "Look", g.name, kb].filter(Boolean).join(", "), "data-f": "look:" + g.id, onclick: () => see(g) }, mine ? "Close" : "Look");
+    tell(); return el("li" + (mine ? ".on" : ""), {}, el("label", {}, i, el("b", {}, g.name), kb && el("em", {}, kb), el("i", {}, s.err === HELD ? "In use by another open tab, so it could not be counted" : cap(s.parts.join(", ")) || "Nothing left"), (g.big || g.wait) && el("small", {}, g.big || g.wait), note), lookB,
+      mine && (inside ? K.panel(g, { things: inside, bin: bin[g.id] || [], all, near, showAll: async () => { all = true; await refresh(); to(`rm:${g.id}:10`); }, drop: (t, i) => drop(g, t, i), undo: (i) => undo(g, i) }) : el("p.bad", {}, "Could not be read.")));
   }
   const low = (g) => g.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()), cap = (t) => t.replace(/^\p{L}/u, (c) => c.toUpperCase());
   /** Before bills are ticked: a backup, or the count typed by hand. */
@@ -212,7 +238,7 @@ function mount(root) {
   }
   async function run() {
     const gs = chosen(); if (!gs.length || working) return;
-    working = true; count(); res.hidden = true; body.inert = true; const had = state, why = {};
+    working = true; open = null; count(); res.hidden = true; body.inert = true; const had = state, why = {};
     m.set(0.1, "Asking other tabs to stop saving…"); await hush(gs.filter((g) => !g.keep || (okd[g.id] && same(g))));
     for (const [i, g] of gs.entries()) {
       m.set(0.2 + (0.6 * i) / gs.length, `Removing: ${g.name}`);
@@ -221,7 +247,7 @@ function mount(root) {
     }
     m.set(0.9, "Reading again…"); await wait(400); await refresh();
     const went = [], left = [];
-    for (const g of gs) { const s = state[g.id]; if (!why[g.id] && !s.err && !s.parts.length) { went.push(g); gone.set(g.id, 1); ticks[g.id] = !!g.on && !g.wait; delete okd[g.id]; } else left.push(el("li", {}, el("b", {}, g.name), el("i", {}, trouble(g, why[g.id] || s.err, s)))); }
+    for (const g of gs) { const s = state[g.id]; if (!why[g.id] && !s.err && !s.parts.length) { went.push(g); delete bin[g.id]; gone.set(g.id, 1); ticks[g.id] = !!g.on && !g.wait; delete okd[g.id]; } else left.push(el("li", {}, el("b", {}, g.name), el("i", {}, trouble(g, why[g.id] || s.err, s)))); }
     const rest = GROUPS.filter((g) => !gs.includes(g) && has(g.id)), blind = GROUPS.filter((g) => !gs.includes(g) && state[g.id].err === BLOCKED), hd = el("b", { tabindex: "-1", role: "heading", "aria-level": "2" }, !left.length ? "Removed" : went.length ? "Not everything was removed" : "Nothing was fully removed");
     res.replaceChildren(...[
       el("div.verdict" + (left.length ? ".cl-no" : ""), {}, hd, !left.length && el("span", {}, "Checked by reading this browser again")),
@@ -243,8 +269,8 @@ function mount(root) {
   /* Something of ours changed in another tab: show it, and say so if it is a thing that had just been removed. */
   let soon; const wrote = new Set(), again = () => { clearTimeout(soon); soon = setTimeout(async () => { if (working) return again(); await refresh(); const b = GROUPS.filter((g) => gone.has(g.id) && has(g.id) && g.named?.list.some((k) => wrote.has(k))); wrote.clear(); if (!b.length) return; b.forEach((g) => gone.delete(g.id)); toast(`${b.map((g) => g.name).join(", ")}: saved again by another open tab. Close that tab, then remove again.`); res.hidden = true; }, 300); };
   const KEEP = new Set(GROUPS.filter((g) => g.keep).map((g) => g.key)), OURS = new Set(GROUPS.flatMap((g) => g.named?.list || []));
-  addEventListener("storage", (e) => { if (e.newValue != null && (NAMES[e.key]?.[1] || KEEP.has(e.key))) wrote.add(e.key); if (OURS.has(e.key) || PLACE.test(e.key)) again(); }); // a visit to any page notes a recent tool, which is not worth a warning
+  addEventListener("storage", (e) => { if (e.newValue != null && (NAMES[e.key]?.[1] || KEEP.has(e.key))) wrote.add(e.key); if (OURS.has(e.key) || PLACE.test(e.key) || e.key === null) again(); }); // a visit to any page notes a recent tool, which is not worth a warning
    document.addEventListener("visibilitychange", () => { if (!document.hidden) again(); });
-  return refresh();
+  ring(); return refresh();
 }
 export default { "clear-browser": { mount } };

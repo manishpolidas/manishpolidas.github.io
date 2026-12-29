@@ -36,6 +36,7 @@ const TOOL = {
   bag: `<path fill="#A9B8FF" d="M16 14h88v92H16z"/><path fill="${Y}" d="M20 52h10v9H20zM38 52h10v9H38zM29 62h10v9H29zM47 62h10v9H47zM74 44h10v9H74zM90 38h10v9H90zM74 70h10v9H74zM90 77h10v9H90z"/><rect x="52" y="48" width="20" height="26" rx="5" fill="${O}"/>`,
 };
 const SAME = { fill: "fill-pdf-form", pic: "edit-pdf", turn: "rotate-pdf", pages: "delete-pages", nums: "page-numbers", topdf: "image-to-pdf", unlock: "unlock-pdf", repair: "repair-pdf", zip: "bag", "compress-image": "compress-pdf", "word-to-pdf": "image-to-pdf", "excel-to-pdf": "image-to-pdf", "powerpoint-to-pdf": "image-to-pdf", "text-to-pdf": "image-to-pdf", "csv-to-pdf": "image-to-pdf", "html-to-pdf": "image-to-pdf", "markdown-to-pdf": "image-to-pdf", "epub-to-pdf": "image-to-pdf", "add-page-numbers": "page-numbers", "words-from-picture": "ocr-pdf", "number-cover": "redact-pdf", "pdf-to-png": "pdf-to-jpg", "extract-images": "pdf-to-jpg", "pdf-to-csv": "pdf-to-excel", "pdf-to-html": "pdf-to-text" };
+export const hasArt = (id) => !!(TOOL[id] || TOOL[SAME[id]]);
 /** A tool as a drawing, by tool id. */
 export const art = (id) => `<svg class="zd-art" viewBox="0 0 120 120" aria-hidden="true">${TOOL[id] || TOOL[SAME[id]] || TOOL.more}</svg>`;
 const line = (y, w, x = 12) => `<path d="M${x} ${y}h${w}" stroke="#A9B1D6" stroke-width="3"/>`, page = (b) => `<svg viewBox="0 0 100 128" aria-hidden="true"><path fill="#fff" d="M0 0h100v128H0z"/>${b}</svg>`, head = (c, b) => `<path fill="${c}" d="M0 0h100v24H0z"/>${b}`;

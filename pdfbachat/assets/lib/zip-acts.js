@@ -21,7 +21,7 @@ const SAY = [{ id: "text", label: "What should it say?", type: "text", def: "COP
 const WAY = [{ id: "deg", label: "Which way?", type: "select", options: [["90", "Right"], ["270", "Left"], ["180", "Upside down"]] }];
 // id: [name, drawing, tool, room, sticker, more]. can: the files it works on when many are picked. asPdf: the tool wants a PDF, so fileFor() makes one first.
 const A = {
-  fill: ["Fill in the form", "fill", "fill-pdf-form", 1, "Filled"], sign: ["Sign", "sign-pdf", "sign-pdf", 1, "Signed"], pic: ["Add a picture", "pic", "edit-pdf", 1, "Picture added"],
+  fill: ["Fill in the form", "fill", "fill-pdf-form", 1, "Filled"], sign: ["Sign", "sign-pdf", "sign-pdf", 1, "Signed", { start: "sign", title: "Sign" }], pic: ["Add a picture", "pic", "edit-pdf", 1, "Picture added", { start: "image", title: "Add a picture" }],
   small: ["Make smaller", "compress-pdf", "compress-pdf", 1, "Smaller", { can: (F) => isPdf(F) || still(F), doing: "Shrinking", cannot: "made smaller" }],
   turn: ["Turn", "turn", "rotate-pdf", 1, "Turned"], pages: ["Remove pages", "pages", "delete-pages", 1, "Pages removed"],
   stamp: ["Stamp", "watermark-pdf", "watermark-pdf", 1, "Stamped", { can: isPdf, opts: SAY, doing: "Stamping", cannot: "stamped" }],
@@ -33,19 +33,19 @@ const A = {
   unpack: ["Take its files out", "zip", "", 0, "", { can: (F) => kindOf(F) === "zip" && open(F), doing: "Opening", cannot: "opened" }],
   turnpic: ["Turn", "turn", "", 0, "Turned", { can: still, opts: WAY, doing: "Turning", cannot: "turned" }],
   join: ["Join", "merge-pdf", "merge-pdf", 0, "Joined", { can: (F) => isPdf(F) || isPic(F), doing: "Joining", cannot: "joined", one: true }],
-  photos: ["In one PDF", "topdf", "image-to-pdf", 0, "Joined", { can: isPic, doing: "Adding", cannot: "put in it", one: true }],
+  photos: ["In one PDF", "merge-pdf", "image-to-pdf", 0, "Joined", { can: isPic, doing: "Adding", cannot: "put in it", one: true }],
 };
 const act = (id, x) => { const [name, icon, tool, room, did, o] = A[id]; return { id, name, icon, tool, room: !!room, did, ...o, ...x }; };
 const pictureTool = { small: { tool: "compress-image" }, hide: { tool: "number-cover" }, read: { tool: "words-from-picture", did: "", adds: true }, sign: { asPdf: true } };
 
 /* Every tool that takes one file of a kind and gives one back or a new one beside it. 0: not tried inside the ZIP yet. "+": the result is a new file. */
-const G = [["organise", "Organise", "stack"], ["edit", "Edit and sign", "pen"], ["optimise", "Smaller and clearer", "bolt"], ["to-pdf", "To PDF", "in"], ["from-pdf", "To another kind", "out"], ["security", "Private", "shield"]];
+const G = [["organise", "Pages", "stack"], ["edit", "Sign and write", "pen"], ["optimise", "Smaller and clearer", "bolt"], ["to-pdf", "To PDF", "in"], ["from-pdf", "To another kind", "out"], ["security", "Private", "shield"]], ORDER = [1, 0, 2, 4, 3, 5];
 const ALL = [
   ["rotate-pdf", "Turn pages", 0, "pdf", "Turned", 1], ["delete-pages", "Remove pages", 0, "pdf", "Pages removed", 1], ["organize-pdf", "Put pages in order", 0, "pdf", "Pages moved", 1], ["extract-pages", "Take pages out", 0, "pdf", "+", 1], ["split-pdf", "Split", 0, "pdf", "+", 1], ["crop-pdf", "Crop", 0, "pdf", "Cropped", 1], ["resize-pdf", "Change page size", 0, "pdf", "Resized", 1],
   ["n-up-pdf", "Pages per sheet", 0, "pdf", "Changed", 0], ["booklet-pdf", "Booklet", 0, "pdf", "+", 0], ["reverse-pdf", "Last page first", 0, "pdf", "Pages moved", 0], ["remove-blank-pages", "Remove empty pages", 0, "pdf", "Pages removed", 0], ["split-pdf-in-half", "Split in half", 0, "pdf", "+", 0], ["flip-pdf", "Mirror pages", 0, "pdf", "Changed", 0],
   ["sign-pdf", "Sign", 1, "pdf", "Signed", 1], ["edit-pdf", "Add words or a picture", 1, "pdf", "Edited", 1], ["fill-pdf-form", "Fill in the form", 1, "pdf", "Filled", 1], ["annotate-pdf", "Highlight and note", 1, "pdf", "Marked", 1], ["watermark-pdf", "Stamp", 1, "pdf", "Stamped", 1], ["page-numbers", "Page numbers", 1, "pdf", "Numbered", 1], ["header-footer", "Header and footer", 1, "pdf", "Edited", 1],
   ["qr-on-pdf", "Add a QR code", 1, "pdf", "QR added", 0], ["create-pdf-form", "Make it a form", 1, "pdf", "Edited", 0], ["pdf-bookmarks", "Bookmarks", 1, "pdf", "Edited", 0], ["pdf-metadata", "Title and author", 1, "pdf", "Edited", 0],
-  ["compress-pdf", "Make smaller", 2, "pdf", "Smaller", 1], ["ocr-pdf", "Read words in a scan", 2, "pdf", "Words added", 1], ["repair-pdf", "Repair", 2, "pdf bad", "Repaired", 1], ["grayscale-pdf", "Make it grey", 2, "pdf", "Now grey", 1], ["flatten-pdf", "Fix answers in place", 2, "pdf", "Fixed", 1], ["dark-mode-pdf", "Dark pages", 2, "pdf", "Changed", 0],
+  ["compress-pdf", "Make smaller", 2, "pdf", "Smaller", 1], ["ocr-pdf", "Read words in a scan", 2, "pdf", "Words added", 1], ["repair-pdf", "Repair", 2, "pdf bad", "Repaired", 1], ["grayscale-pdf", "Make it grey", 2, "pdf", "Now grey", 1], ["flatten-pdf", "Fix answers in place", 1, "pdf", "Fixed", 1], ["dark-mode-pdf", "Dark pages", 2, "pdf", "Changed", 0],
   ["compress-image", "Make smaller", 2, "pic", "Smaller", 1], ["photo-fitter", "Crop to a size", 2, "pic", "Cropped", 0], ["signature-cleaner", "Clean a signature", 2, "pic", "+", 0],
   ["image-to-pdf", "Make a PDF", 3, "pic", "Now a PDF", 1], ["word-to-pdf", "Make a PDF", 3, "word", "Now a PDF", 1], ["excel-to-pdf", "Make a PDF", 3, "excel", "Now a PDF", 1], ["powerpoint-to-pdf", "Make a PDF", 3, "slides", "Now a PDF", 1], ["csv-to-pdf", "Make a PDF", 3, "csv", "Now a PDF", 1], ["html-to-pdf", "Make a PDF", 3, "html", "Now a PDF", 1], ["markdown-to-pdf", "Make a PDF", 3, "md", "Now a PDF", 1], ["text-to-pdf", "Make a PDF", 3, "txt", "Now a PDF", 1], ["epub-to-pdf", "Make a PDF", 3, "epub", "Now a PDF", 1], ["slide-notes", "Lines beside the slides", 3, "slides", "+", 0],
   ["convert-image", "Change to JPG, PNG or WebP", 4, "pic", "Changed", 1], ["words-from-picture", "Copy the words", 4, "pic", "+", 0], ["pdf-to-word", "To Word", 4, "pdf", "+", 1], ["pdf-to-excel", "To Excel", 4, "pdf", "+", 1], ["pdf-to-powerpoint", "To PowerPoint", 4, "pdf", "+", 0], ["pdf-to-jpg", "To JPG pictures", 4, "pdf", "+", 1], ["pdf-to-png", "To PNG pictures", 4, "pdf", "+", 0], ["pdf-to-text", "To plain text", 4, "pdf", "+", 1], ["pdf-to-html", "To a web page", 4, "pdf", "+", 0], ["pdf-to-csv", "Tables to CSV", 4, "pdf", "+", 0], ["extract-images", "Take the pictures out", 4, "pdf", "+", 0],
@@ -55,7 +55,7 @@ const ICON = Object.fromEntries(Object.values(A).filter((x) => x[2] && x[1] !== 
 /** The tools that take this file, by group. any: also those not yet tried inside the ZIP. */
 export function toolsFor(F, any = false) {
   const k = F.state === "locked" ? "locked" : F.state === "bad" ? "bad" : kindOf(F); if (kindOf(F) !== "pdf" && !open(F)) return [];
-  return ALL.filter(([id, , , ks, , t]) => ks.split(" ").includes(k) && (id !== "fill-pdf-form" || F.form !== 0)).map(([id, name, g, , did, t]) => ({ id: "tool:" + id, name, tool: id, room: true, icon: ICON[id] || "", line: G[g][2], group: G[g][0], groupName: G[g][1], did: did === "+" ? "" : did, adds: did === "+", tested: true }));
+  return ALL.filter(([id, , , ks, , t]) => ks.split(" ").includes(k) && (id !== "fill-pdf-form" || F.form !== 0)).sort((a, b) => ORDER.indexOf(a[2]) - ORDER.indexOf(b[2])).map(([id, name, g, , did, t]) => ({ id: "tool:" + id, name, tool: id, room: true, icon: ICON[id] || "", line: G[g][2], group: G[g][0], groupName: G[g][1], did: did === "+" ? "" : did, adds: did === "+", tested: true, ...(id === "sign-pdf" && { start: "sign", title: "Sign" }) }));
 }
 const LIST = { form: "fill sign pic small turn pages stamp lock", pdf: "sign small pic pages turn stamp nums lock", scan: "read sign small pic pages turn stamp lock", pic: "topdf sign small turnpic hide read", locked: "unlock", bad: "repair", zip: "unpack", paper: "topdf sign" };
 /** What this very file can do: the best one, up to seven more, and all tools. main is null when only its name can change. */
@@ -70,11 +70,11 @@ export function actsFor(F) {
 }
 
 /* ---------- Many files ---------- */
-const MANY = { join: (n) => `Join ${n}`, photos: (n) => `${n} in one PDF`, small: (n) => `Shrink ${n}`, stamp: (n) => `Stamp ${n}`, lock: (n) => `Lock ${n}`, nums: (n) => `Number ${n}`, topdf: (n) => `${n} to PDF`, turnpic: (n) => `Turn ${n}`, unpack: (n) => `Open ${n}` };
+const MANY = { join: (n) => `Join ${n}`, photos: () => "Join in one PDF", small: (n) => `Shrink ${n}`, stamp: (n) => `Stamp ${n}`, lock: (n) => `Lock ${n}`, nums: (n) => `Number ${n}`, topdf: (n, pics) => (pics ? `${n} single PDFs` : `${n} to PDF`), turnpic: (n) => `Turn ${n}`, unpack: (n) => `Open ${n}` };
 /** What makes sense for most of these files. Each says how many it works on: {n, ids, note: "2 of them cannot be joined."} */
 export function actsForMany(Fs) {
   const N = Fs.length, l = [], pics = Fs.filter(isPic).length; if (!N) return l; const order = pics === N ? ["photos", "small", "topdf", "turnpic"] : ["join", "small", "stamp", "lock", "nums", "topdf", "unpack"];
-  for (const id of order) { const a = act(id), ok = Fs.filter(a.can), n = ok.length, no = N - n; if (n < (a.one ? 2 : 1)) continue; l.push({ ...a, room: false, name: MANY[id](n), n, ids: ok.map((F) => F.id), note: no ? `${no} of them cannot be ${a.cannot}.` : "" }); }
+  for (const id of order) { const a = act(id), ok = Fs.filter(a.can), n = ok.length, no = N - n; if (n < (a.one ? 2 : 1)) continue; l.push({ ...a, room: false, name: MANY[id](n, pics === N), n, ids: ok.map((F) => F.id), note: no ? `${no} of them cannot be ${a.cannot}.` : "" }); }
   const most = l.filter((a) => a.n * 2 >= N); return most.length ? most : l;
 }
 

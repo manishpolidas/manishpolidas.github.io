@@ -160,6 +160,9 @@ function gradient(s, w, h) {
   return c;
 }
 
+/** The part of a line of letters that is above the base line, 0..1. */
+const ascent = (g, css) => { g.font = css; const m = g.measureText("x"); return m.fontBoundingBoxAscent / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) || 0.8; };
+
 /* ---------- Layout -> drawing operations ---------- */
 const DOCS = new WeakMap();
 async function kit(doc) {
@@ -175,37 +178,40 @@ async function kit(doc) {
 
 /**
  * Lay html out and append it to doc as pages. o: {size:[w,h] pt, margin: pt | [top,right,bottom,left], css, width: layout width in CSS px,
- * scale, fit: shrink when wider than the page (default true), progress, stats:{missing}}
+ * scale, fit: shrink when wider than the page (default true), progress, stats:{missing}, grid: text on lines at a fixed distance, see gridOf}
  */
 export async function addHtml(doc, html, o = {}) {
   const [PW, PH] = o.size || [595.28, 841.89], mg = Array.isArray(o.margin) ? [...o.margin] : Array(4).fill(o.margin ?? 42), prog = o.progress || (() => {});
   const cw = PW - mg[1] - mg[3];
   if (cw < 30 || PH - mg[0] - mg[2] < 30) throw new UserError("The margins leave no room on the page. Use a smaller margin.");
-  const K = await kit(doc), stats = o.stats || {}, bands = {};
+  const K = await kit(doc), stats = o.stats || {}, bands = {}, G = o.grid ? gridOf(o) : null;
   for (const w of ["header", "footer"]) for (const p of ["all", "first"]) if (o[w] && o[w][p] !== undefined) {
     if (!o[w][p]) { bands[w + p] = null; continue; }
     const b = (bands[w + p] = await band(doc, K, o[w][p], cw / PX, o.css)); b.x = mg[3]; b.y = w === "header" ? o.header.at : PH - o.footer.at - b.h * PX;
     if (b.h * PX > PH * 0.4) { delete bands[w + p]; continue; }
+    if (G && (w === "header" ? o.header.at + b.h * PX + 4 > mg[0] : o.footer.at + b.h * PX + 4 > mg[2])) throw new UserError(w === "header" ? "The heading line does not fit in the top margin. Make the line shorter or the margin larger." : "The line at the foot does not fit in the bottom margin.");
     if (w === "header") mg[0] = Math.max(mg[0], o.header.at + b.h * PX + 4); else mg[2] = Math.max(mg[2], o.footer.at + b.h * PX + 4);
   }
   const chh = PH - mg[0] - mg[2];
   let k = PX * (o.scale || 1); if (o.width) k = cw / o.width;
-  let W = cw / k, H = chh / k;
+  if (G) { G.N = Math.max(8, Math.round((G.pitch / PX) * 4) / 4); k = G.pitch / G.N; G.k = k; } // quarters of a pixel are exact in every browser, so lines do not drift
+  let W = cw / k, H = G ? G.lines * G.N : chh / k;
   prog(0.02, "Laying out");
   const frame = await sealedFrame(sealed(html, o.css, "*{hyphens:manual!important;animation:none!important;transition:none!important}"), W, H);
   try {
     const win = frame.contentWindow, idoc = frame.contentDocument, body = idoc.body, root = idoc.documentElement;
     const imgs = await settle(idoc, win, stats);
     const fixImg = () => { for (const i of imgs) if (i.offsetHeight > H) { i.style.setProperty("max-height", H - 1 + "px", "important"); i.style.setProperty("object-fit", "contain"); } };
-    if (o.fit !== false && root.scrollWidth > W + 1) {
+    if (G) toGrid(idoc, win, G, W); else if (o.fit !== false && root.scrollWidth > W + 1) {
       const want = Math.min(root.scrollWidth, W * 5); k *= W / want; W = want; H = chh / k;
       frame.style.width = W + "px"; frame.style.height = H + "px";
     }
-    fixImg();
-    const r = await collect(idoc, win, body, root, K, H, prog);
-    const pages = paginate(r, H);
+    if (!G) fixImg();
+    const r = await collect(idoc, win, body, root, K, H, prog, G);
+    const pages = G ? gridPages(r, G) : paginate(r, H);
+    if (G) { mg[0] -= G.t0 * k; stats.lines = G.lines; stats.pages = pages.length; } // the letters of the first line start at the margin, not the space above them
     await resolvePics(doc, K, idoc, r.pics, prog);
-    await emit(doc, K, r, pages, { k, PW, PH, mg, W, H, prog, bands });
+    await emit(doc, K, r, pages, { k, PW, PH, mg, W, H, prog, bands, G });
   } finally { frame.remove(); }
   return doc;
 }
@@ -250,7 +256,7 @@ function pseudo(d, win) {
   for (const [e, w, s] of add) w === "before" ? e.prepend(s) : e.append(s);
 }
 
-async function collect(idoc, win, body, root, K, H, prog) {
+async function collect(idoc, win, body, root, K, H, prog, G) {
   const res = { ops: [], atoms: [], forced: [], tables: [], links: [], ids: new Map(), pics: new Map(), bg: null };
   const range = idoc.createRange(), g = idoc.createElement("canvas").getContext("2d"), asc = new Map();
   let t0 = performance.now(), done = 0, keep = null, run = null, zUsed = false;
@@ -260,7 +266,7 @@ async function collect(idoc, win, body, root, K, H, prog) {
   const box = (c, x, y, w, h, fill, r) => push(c, { a: y, b: y + h, x0: x, x1: x + w, al: fill[3], d: (oy) => rgb(fill, "rg") + (r ? roundPath(x, y - oy, w, h, r) : `${f2(x)} ${f2(y - oy)} ${f2(w)} ${f2(h)} re `) + "f\n" });
   const line = (c, x1, y1, x2, y2, w, col, style, edge) => {
     const dash = style === "dashed" ? `[${f2(w * 3)} ${f2(w * 2)}] 0 d ` : style === "dotted" ? `[0 ${f2(w * 2)}] 0 d 1 J ` : "", one = (dx, dy, lw) => (oy) => `q ${rgb(col, "RG")}${f2(lw)} w ${dash}${f2(x1 + dx)} ${f2(y1 + dy - oy)} m ${f2(x2 + dx)} ${f2(y2 + dy - oy)} l S Q\n`;
-    const o = { a: Math.min(y1, y2) - (y1 === y2 ? w / 2 : 0), b: Math.max(y1, y2) + (y1 === y2 ? w / 2 : 0), x0: Math.min(x1, x2) - w / 2, x1: Math.max(x1, x2) + w / 2, al: col[3], edge };
+    const o = { hy: y1 === y2 ? y1 : null, a: Math.min(y1, y2) - (y1 === y2 ? w / 2 : 0), b: Math.max(y1, y2) + (y1 === y2 ? w / 2 : 0), x0: Math.min(x1, x2) - w / 2, x1: Math.max(x1, x2) + w / 2, al: col[3], edge };
     if (style === "double" && w >= 3) { const q = w / 3, v = x1 === x2; for (const s of [-q, q]) push(c, { ...o, d: one(v ? s : 0, v ? 0 : s, q) }); } else push(c, { ...o, d: one(0, 0, w) });
   };
   function borders(c, cs, x, y, w, h, collapse, first = true, last = true) {
@@ -282,7 +288,7 @@ async function collect(idoc, win, body, root, K, H, prog) {
 
   function styleOf(cs) {
     const b = +cs.fontWeight >= 600, i = cs.fontStyle !== "normal", size = parseFloat(cs.fontSize), css = `${i ? "italic " : ""}${cs.fontWeight} ${size}px ${cs.fontFamily}`;
-    let a = asc.get(css); if (a == null) { g.font = css; const m = g.measureText("x"); asc.set(css, (a = m.fontBoundingBoxAscent / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) || 0.8)); }
+    let a = asc.get(css); if (a == null) asc.set(css, (a = ascent(g, css)));
     return { font: K.fonts[family(cs.fontFamily) + ((b ? 1 : 0) + (i ? 2 : 0))], size, css, asc: a, col: color(cs.color), cs: cs.color, tt: cs.textTransform, ls: parseFloat(cs.letterSpacing) || 0 };
   }
   const deco = (c, o) => { for (const d of c.deco) for (const [k, at] of [["underline", 0.11], ["line-through", -0.28], ["overline", -0.85]]) if (d.l.includes(k)) { const w = Math.max(0.6, o.st.size * 0.055), y = o.y + o.st.size * at; line(c, o.x, y, o.x2, y, w, d.c, "solid"); } };
@@ -292,7 +298,7 @@ async function collect(idoc, win, body, root, K, H, prog) {
     flush();
     const words = [{ s, x, w, pg: c.pg }]; run = { st, c, x, x2: x + w, y, words };
     atom(top, bot);
-    run.op = push(c, { a: top, b: bot, x0: x, x1: x + w, al: st.col[3], c: true, text: true, font: st.font, d: (oy) => textOp(st, words, x, y - oy) });
+    run.op = push(c, { a: top, b: bot, x0: x, x1: x + w, al: st.col[3], c: true, text: true, y, font: st.font, d: (oy) => textOp(st, words, x, y - oy) });
   }
   function textOp(st, words, x0, y) {
     const F = st.font, adv = (s) => { let t = 0; for (const ch of s) { let w = F.w.get(ch); if (w == null) F.w.set(ch, (w = F.f.widthOfTextAtSize(ch, 1000) / 1000)); t += w * st.size + st.ls; } return t; };
@@ -311,7 +317,7 @@ async function collect(idoc, win, body, root, K, H, prog) {
   function textPic(c, st, s, x, y, w, top, bot) {
     const key = `t|${s}|${st.css}|${st.cs}|${st.ls}`, z = st.size, F = K.fonts.sans0; atom(top, bot); flush();
     if (!res.pics.has(key)) res.pics.set(key, { text: s, st });
-    push(c, { a: top, b: bot, x0: x, x1: x + w, pic: key, font: F, c: true, text: true, d(oy) { const p = K.pics.get(key); if (!p) return ""; return `/Span <</ActualText ${hex16(s)}>> BDC q ${f2(p.w)} 0 0 ${f2(-p.h)} ${f2(x - p.dx)} ${f2(y - p.dy + p.h - oy)} cm /${p.name} Do Q BT 3 Tr /${F.name} ${f2(z)} Tf ${f2((w / (z * 0.556)) * 100)} Tz 1 0 0 -1 ${f2(x)} ${f2(y - oy)} Tm (x) Tj 0 Tr 100 Tz ET EMC\n`; } });
+    push(c, { a: top, b: bot, x0: x, x1: x + w, pic: key, font: F, c: true, text: true, y, d(oy) { const p = K.pics.get(key); if (!p) return ""; return `/Span <</ActualText ${hex16(s)}>> BDC q ${f2(p.w)} 0 0 ${f2(-p.h)} ${f2(x - p.dx)} ${f2(y - p.dy + p.h - oy)} cm /${p.name} Do Q BT 3 Tr /${F.name} ${f2(z)} Tf ${f2((w / (z * 0.556)) * 100)} Tz 1 0 0 -1 ${f2(x)} ${f2(y - oy)} Tm (x) Tj 0 Tr 100 Tz ET EMC\n`; } });
     for (const d of c.deco) deco(c, { st, y, x, x2: x + w });
   }
   /** One piece on one line, split where the built-in fonts lack a letter. */
@@ -349,17 +355,17 @@ async function collect(idoc, win, body, root, K, H, prog) {
     const type = cs.listStyleType; if (type === "none") return;
     const f = c.ops.slice(ops0).find((o) => o.text), z = parseFloat(cs.fontSize), st = styleOf(win.getComputedStyle(li, "::marker").fontSize ? cs : cs);
     const lh = parseFloat(cs.lineHeight) || z * 1.2, top = rect.top + parseFloat(cs.paddingTop) + (lh - z * 1.15) / 2;
-    const y = f && f.a - rect.top < lh * 3 ? f.a + (f.b - f.a) * st.asc : top + z * 0.93, x = rect.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth), inside = cs.listStylePosition === "inside", col = st.col;
+    const y = f && f.a - rect.top < lh * 3 ? f.a + (f.b - f.a) * st.asc : top + z * 0.93, x = rect.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth), inside = cs.listStylePosition === "inside", col = st.col, right = G?.rtl ? rect.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth) : 0;
     if (/^(disc|circle|square|disclosure)/.test(type)) {
-      const d = z * 0.34, bx = inside ? x + z * 0.1 : x - z * 0.55 - d, by = y - z * 0.34 - d / 2, r = Array(8).fill(d / 2);
+      const d = z * 0.34, bx = right ? right + z * 0.55 : inside ? x + z * 0.1 : x - z * 0.55 - d, by = y - z * 0.34 - d / 2, r = Array(8).fill(d / 2);
       if (type === "circle") return push(c, { a: by, b: by + d, x0: bx, x1: bx + d, d: (oy) => `q ${rgb(col, "RG")}${f2(z * 0.05)} w ${roundPath(bx, by - oy, d, d, r)}S Q\n` });
       return box(c, bx, by, d, d, col, type === "disc" ? r : null);
     }
     let v = 1; const L = li.parentElement;
     if (L?.localName === "ol") { const all = [...L.children].filter((e) => e.localName === "li"); if (!L.vals) { L.vals = new Map(); const step = L.reversed ? -1 : 1; let q = L.hasAttribute("start") ? L.start : L.reversed ? all.length : 1; for (const e of all) { if (e.hasAttribute("value")) q = e.value; L.vals.set(e, q); q += step; } } v = L.vals.get(li) ?? 1; }
     const s = (type.startsWith('"') ? type.slice(1, -1) : (type === "decimal-leading-zero" ? String(v).padStart(2, "0") : /alpha|latin/.test(type) ? alpha(v) : /roman/.test(type) ? roman(v) : String(v))) + (type.startsWith('"') ? "" : "."), txt = /^upper/.test(type) ? s.toUpperCase() : s;
-    g.font = st.css; const w = g.measureText(txt).width, mx = inside ? x : x - w - z * 0.35;
-    if ([...txt].every((q) => K.set.has(q.codePointAt(0)))) { flush(); push(c, { a: y - z * 0.8, b: y + z * 0.2, x0: mx, x1: mx + w, al: col[3], text: true, c: true, font: st.font, d: (oy) => textOp(st, [{ s: txt + " ", x: mx, w }], mx, y - oy) }); } else textPic(c, st, txt, mx, y, w, y - z * 0.8, y + z * 0.2);
+    g.font = st.css; const w = g.measureText(txt).width, mx = right ? right + z * 0.35 : inside ? x : x - w - z * 0.35;
+    if ([...txt].every((q) => K.set.has(q.codePointAt(0)))) { flush(); push(c, { a: y - z * 0.8, b: y + z * 0.2, x0: mx, x1: mx + w, al: col[3], text: true, c: true, y, font: st.font, d: (oy) => textOp(st, [{ s: txt + " ", x: mx, w }], mx, y - oy) }); } else textPic(c, st, txt, mx, y, w, y - z * 0.8, y + z * 0.2);
   }
   function control(e, cs, c, r) {
     const type = e.type, z = parseFloat(cs.fontSize);
@@ -437,7 +443,7 @@ async function collect(idoc, win, body, root, K, H, prog) {
           if (/^(page|always|left|right|recto|verso|all)$/.test(cs.breakAfter)) res.forced.push(r.bottom);
           if ((tag === "tr" && r.height < H * 0.5) || (/^avoid/.test(cs.breakInside) && r.height <= H)) atom(r.top, r.bottom);
           if (disp === "table") { const h = e.tHead; if (h) { const q = h.getBoundingClientRect(); if (q.height < H / 3 && q.height) { e.head = { a: r.top, b: r.bottom, ht: q.top, hb: q.bottom, h: q.height }; res.tables.push(e.head); } } }
-          if (/^(p|li)$/.test(tag)) { const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2; if (r.height > lh * 2.5 && r.height < H * 3) { res.atoms.push([r.top, r.top + lh * 1.9 + parseFloat(cs.paddingTop)], [r.bottom - lh * 1.9 - parseFloat(cs.paddingBottom), r.bottom]); } }
+          if (/^(p|li)$/.test(tag)) { const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2; if (r.height > lh * 2.5 && r.height < H * 3) { res.atoms.push([r.top, r.top + lh * 1.9 + parseFloat(cs.paddingTop), 1], [r.bottom - lh * 1.9 - parseFloat(cs.paddingBottom), r.bottom, 1]); } }
         }
       }
       if (disp === "table-header-group" && e.parentElement?.head) c = { ...c, th: e.parentElement.head };
@@ -457,6 +463,8 @@ async function collect(idoc, win, body, root, K, H, prog) {
         });
       }
     }
+    // On a grid the lines of a table lie on the edges of its cells and take no room, see toGrid.
+    if (e.rims && shown) { const [t, rr, b, l] = e.rims; flush(); for (const [q, x1, y1, x2, y2] of [[t, r.left, r.top, r.right, r.top], [b, r.left, r.bottom, r.right, r.bottom], [l, r.left, r.top, r.left, r.bottom], [rr, r.right, r.top, r.right, r.bottom]]) if (q) line(c, x1, y1, x2, y2, q.w, color(q.c), q.st, true); }
     if (tag === "a" && !c.grp) {
       const h = (e.getAttribute("href") || "").trim();
       if (/^(https?:|mailto:|tel:)/i.test(h) || /^#./.test(h)) { const one = e.querySelector("img,svg"); for (const q of one ? [one.getBoundingClientRect(), ...e.getClientRects()] : e.getClientRects()) if (q.width && q.height) res.links.push({ h, x: q.left, y: q.top, w: q.width, b: q.bottom }); }
@@ -545,6 +553,82 @@ function paginate(r, H) {
   return pages;
 }
 
+/* ---------- Text on lines at a fixed distance (o.grid). Off unless a tool asks for it, then every line of the page has its place. ---------- */
+/**
+ * grid: {size: pt, font: "serif" | "sans" | "mono", pitch: pt from base line to base line, or count: lines that fill the page, gap: an empty line between paragraphs, rtl,
+ * numbers: null | {fixed: every place on the page has one, every: 1 | 5 | 10, restart: on each page, rule: 0 | 1 | 2 lines beside the text}}
+ * -> the same with the pitch and the lines of a page. The letters of the first line touch the top margin, with a count those of the last line touch the bottom one.
+ */
+export function gridOf({ size, margin, grid }) {
+  const room = size[1] - margin[0] - margin[2], tall = grid.size * 1.15, pitch = grid.count ? (grid.count > 1 ? (room - tall) / (grid.count - 1) : room) : grid.pitch;
+  return { ...grid, tall, pitch, lines: grid.count || Math.max(1, Math.floor((room - tall) / pitch + 1.0001)) };
+}
+/** Gives every block a height of full lines. Sizes in the frame are px at 0.75 pt, on the grid a px is G.k pt. */
+function toGrid(d, win, G, W) {
+  const { N } = G, z = G.size / G.k, q = PX / G.k, fam = FAM[G.font][4], body = d.body, put = (e, o) => { for (const k in o) e.style.setProperty(k, o[k], "important"); };
+  const texts = [], w = d.createTreeWalker(body, 4);
+  for (const h of d.querySelectorAll("h1,h2,h3,h4,h5,h6")) put(h, { "font-size": G.size + "pt", "font-weight": "bold" }); put(body, { "font-size": G.size + "pt", "font-family": fam });
+  while (w.nextNode()) { const n = w.currentNode, p = n.parentElement; if (/\S/.test(n.data) && !p.closest("style,script,title")) { const cs = win.getComputedStyle(p); texts.push([n, parseFloat(cs.fontSize) * q, cs.fontFamily, p]); } }
+  const base = { "font-size": z + "px", "font-family": fam, "line-height": N + "px" }, none = { "margin-top": "0", "padding-top": "0", "padding-bottom": "0", "border-top-width": "0", "border-bottom-width": "0", "min-height": "0", height: "auto" }, blocks = new Set([body]), pics = [];
+  put(d.documentElement, { ...base, overflow: "hidden" }); put(body, { ...base, ...none, color: "#000", "overflow-wrap": "anywhere" }); if (G.rtl) { d.documentElement.dir = body.dir = "rtl"; }
+  const probe = d.createElement("div"); probe.textContent = "x"; put(probe, { position: "absolute", top: "0", left: "0", ...base }); body.append(probe);
+  { const r = d.createRange(); r.selectNodeContents(probe); const b = r.getBoundingClientRect(), cs = win.getComputedStyle(probe); G.t0 = b.top; G.h0 = b.height; G.base = b.top + b.height * ascent(d.createElement("canvas").getContext("2d"), `${cs.fontWeight} ${parseFloat(cs.fontSize)}px ${cs.fontFamily}`); } probe.remove();
+  const air = Math.max(0, G.t0), flow = /^(p|h[1-6]|ul|ol|dl|blockquote|pre|table|figure)$/;
+  for (const e of body.querySelectorAll("*")) {
+    const t = e.localName, cs = win.getComputedStyle(e), disp = cs.display; if (disp === "none" || disp === "contents") continue;
+    if (t === "img" || t === "svg") { pics.push(e); continue; }
+    if (t === "hr") { put(e, cs.breakAfter === "page" ? none : { ...none, "border-top-width": "1px", height: N - 1 + "px", "margin-bottom": "0", position: "relative", top: Math.round(N / 2) + "px" }); continue; }
+    if (disp.startsWith("inline")) { put(e, { "line-height": "0" }); continue; }
+    blocks.add(e); const up = e.parentElement, cell = disp === "table-cell";
+    if (cell) e.rims = ["Top", "Right", "Bottom", "Left"].map((s) => { const v = parseFloat(cs[`border${s}Width`]); return v && !/none|hidden/.test(cs[`border${s}Style`]) ? { w: v, c: cs[`border${s}Color`], st: cs[`border${s}Style`] } : null; });
+    if (G.rtl && !cell) { const m = [cs.marginLeft, cs.marginRight], p = [cs.paddingLeft, cs.paddingRight], b = ["Left", "Right"].map((s) => [cs[`border${s}Width`], cs[`border${s}Style`], cs[`border${s}Color`]].join(" ")); if (/^(ul|ol|blockquote|dd)$/.test(t)) put(e, { "margin-left": m[1], "margin-right": m[0], "padding-left": p[1], "padding-right": p[0], "border-left": b[1], "border-right": b[0] }); }
+    const last = !e.nextElementSibling && /^(li|td|th|blockquote|dd|figure)$/.test(up.localName);
+    put(e, { ...base, ...none, "margin-bottom": G.gap && flow.test(t) && !last && !/^(li|td|th)$/.test(up.localName) ? N + "px" : "0", ...(cell && { "border-width": "0", "vertical-align": "top", "overflow-wrap": "break-word" }), ...(t === "blockquote" && !e.style.color && { color: "inherit" }), ...(disp === "table" && { "border-collapse": "separate", "border-spacing": "0" }) });
+  }
+  // Text with a size or letters of its own keeps them, in a wrapper that does not move the lines. Larger text takes two lines or more and stands on the last of them.
+  const big = new Map(), home = (p) => { while (!blocks.has(p)) p = p.parentElement; return p; };
+  for (const [n, size, f, p] of texts) { const b = home(p); if (size > z * 1.02) big.set(b, Math.max(big.get(b) || 0, size)); }
+  for (const [b, size] of big) { const m = Math.max(1, Math.ceil(size / N - 0.02)), low = Math.ceil((size * 0.22 - (N - G.base)) / N - 0.15); put(b, { "line-height": m * N + "px", ...(low > 0 && { "padding-bottom": low * N + "px" }) }); big.set(b, m); }
+  for (const [n, size, f, p] of texts) {
+    const cs = win.getComputedStyle(p), m = big.get(home(p)) || 1; if (m === 1 && Math.abs(parseFloat(cs.fontSize) - size) < 0.05 && family(cs.fontFamily) === family(f)) continue;
+    const s = d.createElement("span"); put(s, { "font-size": size + "px", "font-family": f, "line-height": "0", ...(m > 1 && { position: "relative", top: ((m - 1) * N) / 2 + "px" }) }); n.replaceWith(s); s.append(n);
+  }
+  for (const i of pics) { put(i, { display: i.style.display === "none" ? "none" : "inline-block", "vertical-align": "top", "max-height": Math.max(1, G.lines * N - 2 * air) + "px", "object-fit": "contain", "margin-top": air + "px", "margin-bottom": "0" }); const h = i.getBoundingClientRect().height; if (h) put(i, { "margin-bottom": Math.ceil((h + 2 * air) / N - 0.02) * N - h - air + "px" }); }
+  for (const t of d.querySelectorAll("table")) if (t.offsetWidth > W + 1) { for (const c of t.querySelectorAll("td,th")) put(c, { "padding-left": "2px", "padding-right": "2px", "overflow-wrap": "anywhere" }); if (t.offsetWidth > W + 1) throw new UserError("A table is wider than the text on the page. Take out a column, or make the side margins smaller."); }
+}
+/** The line of the grid a text stands on. */
+const lineOf = (o, G) => Math.floor((o.b - o.a > G.h0 * 1.3 ? o.y - 1 : (o.a + o.b) / 2) / G.N);
+/** Page breaks between full lines. */
+function gridPages(r, G) {
+  const { N, lines: n } = G, dn = (v) => Math.max(0, Math.floor(v / N + 0.1)), up = (v) => Math.ceil(v / N - 0.1), full = [], at = [...new Set(r.forced.map((v) => Math.round(v / N)))].sort((a, b) => a - b), pages = [];
+  for (const o of r.ops) if (o.text) { const l = Math.max(0, lineOf(o, G)); for (let i = Math.min(l, dn(o.b - o.a > G.h0 * 1.3 ? o.a : l * N)); i <= l; i++) full[i] = true; } else if (o.hy != null) { if (!o.edge) full[Math.max(0, Math.floor(o.hy / N - 0.05))] = true; } else for (let i = dn(o.a + N * 0.1), j = Math.max(i + 1, up(o.b - N * 0.1)); i < j; i++) full[i] = true;
+  // One line needs no care. What is taller stays together where it fits. With fixed numbers a page is filled to its last line.
+  const whole = r.atoms.filter((a) => a[1] - a[0] > G.h0 + EPS && !(a[2] && G.count)).map((a) => [dn(a[0]), up(a[1])]).filter((a) => a[1] - a[0] > 1 && a[1] - a[0] <= n), end = full.length;
+  for (let y = 0, clean = true; ; ) {
+    while (at.length && (at[0] < y || (at[0] === y && clean))) at.shift();
+    if (!clean) { while (y < end && !full[y] && at[0] !== y) y++; if (at[0] === y) { clean = true; continue; } }
+    if (pages.length && y >= end) break;
+    if (clean && at.length && !full.slice(y, at[0]).some(Boolean)) { y = at[0]; continue; }
+    const head = r.tables.find((t) => up(t.hb) <= y && dn(t.b) > y && dn(t.a) < y) || null, sh = head ? Math.min(n - 1, Math.round(head.h / N)) : 0, lim = y + n - sh; let y1 = lim; clean = at.length > 0 && at[0] <= lim;
+    if (clean) y1 = at[0]; else if (lim < end) for (let again = true; again; ) { again = false; for (const [a, b] of whole) if (a > y && a < y1 && b > y1) { y1 = a; again = true; } }
+    pages.push({ y: y * N, y1: y1 * N, sh: sh * N, head }); y = y1;
+  }
+  return pages;
+}
+/** What is drawn on a page of the grid: nothing but letters may pass its edges, and a table cut there gets its line at the edge. */
+function onGrid(o, oy, lo, hi, G, left, wide) {
+  if (o.text) return wrap(o, oy); const top = lo || G.t0, end = Math.min(hi, G.lines * G.N - G.t0);
+  if (o.edge && o.hy != null) { const y = o.hy - oy; return wrap(o, oy - Math.max(0, top - y) + Math.max(0, y - end)); }
+  return wrap(o, oy, o.a - oy < top - EPS || o.b - oy > end + EPS ? `${f2(left)} ${f2(top)} ${f2(wide)} ${f2(end - top)} re W n ` : "");
+}
+/** The numbers beside the lines, in points from the corner of the page. count: the number before the first one of this page. */
+function lineNumbers(F, G, { PW, PH, mg, low }, set, count) {
+  const v = G.numbers, z = G.size, out = [], top = PH - mg[0], x = G.rtl ? PW - mg[1] : mg[3], away = v.rule ? 12 : 9, list = v.fixed ? Array.from({ length: G.lines }, (_, i) => [i, i + 1]) : [...set].sort((a, b) => a - b).map((i, j) => [i, count + j + 1]).filter((p) => p[1] % (v.every || 1) === 0);
+  for (const [i, t] of list) { const s = String(t), w = F.f.widthOfTextAtSize(s, z); out.push(`BT /${F.name} ${f2(z)} Tf 1 0 0 1 ${f2(G.rtl ? x + away : x - away - w)} ${f2(top - (i * G.N + G.base) * G.k)} Tm ${F.f.encodeText(s)} Tj ET\n`); }
+  const bars = v.rule ? [5, 7.5].slice(0, v.rule).map((q) => { const p = f2(G.rtl ? x + q : x - q); return `${p} ${f2(top - G.t0 * G.k)} m ${p} ${f2(low)} l S `; }).join("") : "";
+  return `/Artifact <</Type /Pagination>> BDC q 0 g 0 G 0.75 w ${bars}\n${out.join("")}Q EMC\n`;
+}
+
 async function resolvePics(doc, K, idoc, pics, prog) {
   const { P } = K; let i = 0, t0 = performance.now();
   for (const [key, s] of pics) {
@@ -593,15 +677,15 @@ export async function finish(doc) {
   return doc;
 }
 
-async function emit(doc, K, r, pages, { k, PW, PH, mg, prog, bands }) {
+async function emit(doc, K, r, pages, { k, PW, PH, mg, prog, bands, G }) {
   const { P } = K, base = doc.getPageCount(), ctx = doc.context, buckets = pages.map(() => []), at = (y) => { let lo = 0, hi = pages.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (pages[m].y <= y + EPS) lo = m; else hi = m - 1; } return lo; };
   const heads = new Map();
   for (const o of r.ops) {
     if (o.th) { if (!heads.has(o.th)) heads.set(o.th, []); heads.get(o.th).push(o); }
-    if (o.text) buckets[at((o.a + o.b) / 2)].push(o); else for (let i = at(o.edge ? o.a - EPS : o.a), j = Math.max(i, at(o.b - EPS * 2)); i <= j; i++) buckets[i].push(o);
+    if (o.text) buckets[at((o.a + o.b) / 2)].push(o); else if (G) for (let c = o.edge && o.hy != null ? -EPS * 2 : G.N * 0.1, i = at(o.a + c), j = Math.max(i, at(o.b - c - EPS)); i <= j; i++) buckets[i].push(o); else for (let i = at(o.edge ? o.a - EPS : o.a), j = Math.max(i, at(o.b - EPS * 2)); i <= j; i++) buckets[i].push(o);
   }
   for (const f of Object.values(K.fonts)) f.f ||= await f.get();
-  const refs = []; let t0 = performance.now();
+  const refs = []; let t0 = performance.now(), told = 0;
   K.pageOf = (id) => { const y = r.ids.get(id); return y == null ? "" : base + at(y) + 1; };
   for (let i = 0; i < pages.length; i++) {
     const pg = pages[i], used = fresh(), oy = pg.y - pg.sh;
@@ -609,9 +693,10 @@ async function emit(doc, K, r, pages, { k, PW, PH, mg, prog, bands }) {
     const L0 = -mg[3] / k, band = `${f2(L0)} ${f2(pg.sh - 0.5)} ${f2(PW / k)} ${f2(pg.y1 - pg.y + 1)} re W n `, parts = [];
     if (r.bg && r.bg.slice(0, 3).some((v) => v < 1)) parts.push(`${rgb(r.bg, "rg")}0 0 ${f2(PW)} ${f2(PH)} re f\n`);
     parts.push(`q ${f4(k)} 0 0 ${f4(-k)} ${f2(mg[3])} ${f2(PH - mg[0])} cm\n`);
-    if (pg.head) for (const o of heads.get(pg.head) || []) { note(o); parts.push(wrap(o, pg.head.ht)); }
-    for (const o of buckets[i]) { note(o); parts.push(wrap(o, oy, !o.text && (o.a < pg.y - EPS || o.b > pg.y1 + EPS) ? band : "")); }
+    if (pg.head) for (const o of heads.get(pg.head) || []) { note(o); parts.push(G ? onGrid(o, pg.head.ht, 0, pg.sh, G, L0, PW / k) : wrap(o, pg.head.ht)); }
+    for (const o of buckets[i]) { note(o); parts.push(G ? onGrid(o, oy, pg.sh, pg.y1 - oy, G, L0, PW / k) : wrap(o, oy, !o.text && (o.a < pg.y - EPS || o.b > pg.y1 + EPS) ? band : "")); }
     parts.push("Q\n");
+    if (G?.numbers) { const F = K.fonts[G.font + 0], set = new Set(buckets[i].filter((o) => o.text).map((o) => lineOf(o, G) - Math.round(oy / G.N))); used.F.set(F.name, F.f.ref); parts.push(lineNumbers(F, G, { PW, PH, mg, low: mg[2] }, set, G.numbers.restart ? 0 : told)); told += set.size; }
     const page = doc.addPage([PW, PH]), first = !i;
     page.node.set(P.PDFName.of("Resources"), resources(P, ctx, used));
     page.node.set(P.PDFName.of("Contents"), ctx.register(ctx.flateStream(parts.join(""))));

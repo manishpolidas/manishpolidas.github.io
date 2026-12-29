@@ -242,9 +242,10 @@ export async function asForms(dst, src, ix) {
   return forms.map((f, i) => ({ ref: f.ref, w: rot[i] % 180 ? bx[i].height : bx[i].width, h: rot[i] % 180 ? bx[i].width : bx[i].height }));
 }
 /** Paint a form with matrix m on a page. */
-export function put(page, f, m, { opacity, name = "Fm" } = {}) {
+export function put(page, f, m, { opacity, clear, name = "Fm" } = {}) {
   const P = gc.P, ops = [P.pushGraphicsState()];
   if (opacity != null && opacity < 1) ops.push(P.setGraphicsState(page.node.newExtGState("GSo", page.doc.context.obj({ Type: "ExtGState", ca: opacity, CA: opacity }))));
+  if (clear) ops.push(P.setGraphicsState(page.node.newExtGState("GSc", page.doc.context.obj({ Type: "ExtGState", BM: "Multiply" })))); // its white lets the page show
   ops.push(P.concatTransformationMatrix(...m), P.drawObject(page.node.newXObject(name, f.ref)), P.popGraphicsState());
   page.pushOperators(...ops);
 }
@@ -287,7 +288,7 @@ const corner = (pos, W, H, w, h, m) => ({ x: pos[1] === "l" ? m : pos[1] === "r"
 
 /* ---------- Looking at pages ---------- */
 /** Pixels that differ from the paper colour, lone specks removed. */
-function ink(c, thr = 36, specks = true) {
+export function ink(c, thr = 36, specks = true) {
   const w = c.width, h = c.height, d = c.getContext("2d").getImageData(0, 0, w, h).data, hist = [0, 1, 2].map(() => new Uint32Array(256)), m = new Uint8Array(w * h);
   for (let i = 0; i < d.length; i += 4 * 7) for (let k = 0; k < 3; k++) hist[k][d[i + k]]++;
   const bg = hist.map((a) => { const n = a.reduce((x, y) => x + y, 0) / 2; let s = 0, i = 0; while (i < 255 && (s += a[i]) < n) i++; return i; });
@@ -847,23 +848,46 @@ const bates = live({
     return { outs, note: `Numbers ${batesText(o, first)} to ${batesText(o, n - 1)}. The next free number is ${batesText(o, n)}.` };
   },
 });
+/** The letterhead, opened once: {pages, bytes, pic: true when it came as a picture}. A picture becomes a page of its own shape. */
+export function openLay(file) {
+  if (overlay.kept?.file !== file) { const k = (overlay.kept = { file, lay: intake(file, askPassword).then(async (l) => {
+    if (l.pdf) return l; const { outs, 0: one } = await (await import("./ops-to.js")).default["image-to-pdf"].run({ files: [l], file: l, opts: { size: "fit", per: "1", margin: 0, quality: "keep" }, progress() {} }), b = (outs?.[0] || one).blob;
+    return { ...l, bytes: new Uint8Array(await b.arrayBuffer()), pages: 1, pic: true };
+  }) }); k.lay.catch(() => { if (overlay.kept === k) overlay.kept = null; }); }
+  return overlay.kept.lay;
+}
+/** Which page of an n page letterhead goes on the k-th chosen page, or -1. */
+export const layPage = (o, n, k) => (o.rest === "first" ? 0 : k < n ? k : o.rest === "last" ? n - 1 : o.rest === "loop" ? k % n : -1);
+/** Where it lies on a page of w by h: {s, x, y}. A wide picture goes along the top edge, a small mark to the top, all else in the middle. */
+export function layAt(o, x, w, h, pic) {
+  const r = x.w / x.h; if (pic && r >= 2) return { s: w / x.w, x: 0, y: h - (x.h * w) / x.w };
+  if (pic && r >= 0.9) { const s = (w * 0.3) / x.w; return { s, x: (w - x.w * s) / 2, y: h - 10 * MM - x.h * s }; }
+  const s = o.fit === "fit" ? Math.min(w / x.w, h / x.h) : 1; return { s, x: (w - x.w * s) / 2, y: (h - x.h * s) / 2 };
+}
+/** Scale and move what a page shows, in the space the reader sees: s about the middle, then up by dy points. */
+function shift(doc, p, { s, dy }) {
+  const b = p.getCropBox(), R = turnOf(p), { w } = visualSize(p), t = [(w * (1 - s)) / 2, dy];
+  const [m, c] = R === 90 ? [[0, 1, -1, 0], [b.x + b.width, b.y]] : R === 180 ? [[-1, 0, 0, -1], [b.x + b.width, b.y + b.height]] : R === 270 ? [[0, -1, 1, 0], [b.x, b.y + b.height]] : [[1, 0, 0, 1], [b.x, b.y]];
+  transformPage(doc, p, [s, s, c[0] * (1 - s) + m[0] * t[0] + m[2] * t[1], c[1] * (1 - s) + m[1] * t[0] + m[3] * t[1]], b);
+}
 const overlay = live({
   action: "Add the letterhead", tag: "overlay",
   opts: [
-    { id: "pdf", label: "Letterhead or background PDF", type: "file", accept: ".pdf,application/pdf" },
-    { id: "layer", label: "Put it", type: "select", options: [["under", "Under the pages"], ["over", "Over the pages"]], hint: "Use over for scans, which cover what is under them." },
-    { id: "rest", label: "When it has fewer pages", type: "select", options: [["last", "Repeat its last page"], ["loop", "Start again from its first page"], ["stop", "Leave the other pages as they are"]] },
+    { id: "pdf", label: "Letterhead or background: a PDF or a picture", type: "file", accept: ".pdf,application/pdf,image/*" },
+    { id: "layer", label: "Put it", type: "select", options: [["under", "Under the pages"], ["over", "Over the pages"], ["clear", "Over, white see-through"]], hint: "Scans cover what is under them, so put it over them." },
+    { id: "rest", label: "When it has fewer pages", type: "select", options: [["last", "Repeat its last page"], ["loop", "Start again from its first page"], ["stop", "Leave the other pages as they are"], ["first", "Its first page on every page"]] },
     { id: "fit", label: "If the page sizes differ", type: "select", options: [["fit", "Scale it to fit"], ["none", "Keep its size, centred"]] },
-    { id: "op", label: "Strength", type: "range", def: 100, min: 5, max: 100, unit: "%" }, rangeOpt,
+    { id: "op", label: "Strength", type: "range", def: 100, min: 5, max: 100, unit: "%" }, { id: "room", label: "Move text that runs into it", type: "check" }, rangeOpt,
   ],
-  async paint(doc, { opts: o, total, index }) {
-    if (!o.pdf) throw new UserError("Choose the letterhead or background PDF.");
-    if (overlay.kept?.file !== o.pdf) overlay.kept = { file: o.pdf, lay: intake(o.pdf, askPassword) };
-    let lay; try { lay = await overlay.kept.lay; } catch (e) { overlay.kept = null; throw e; }
-    if (!lay.pdf) throw new UserError("The letterhead must be a PDF.");
-    const src = await openLib(lay.bytes), n = src.getPageCount(), list = [...new Set(range(o.pages, total))], pick = new Map(list.map((p, k) => [p, k < n ? k : o.rest === "last" ? n - 1 : o.rest === "loop" ? k % n : -1])), ps = doc.getPages();
+  dress(root, sec) { overlay.head = null; import("./letterhead.js").then((m) => { overlay.head = m.letterhead(root, sec); overlay.head.open(overlay.now || []); }).catch((e) => console.warn(e)); },
+  onopen(files) { overlay.now = files; overlay.head?.open(files); },
+  async paint(doc, { opts: o, total, index, file }) {
+    if (!o.pdf) throw new UserError("Choose the letterhead or background first.");
+    const lay = await openLay(o.pdf), src = await openLib(lay.bytes), n = src.getPageCount(), list = [...new Set(range(o.pages, total))], pick = new Map(list.map((p, k) => [p, layPage(o, n, k)])), ps = doc.getPages();
+    const moved = o.room ? await (await import("./letterhead.js")).room(file, lay, o, ps.map((_, i) => index(i))) : new Map(); for (const [i, p] of ps.entries()) { const m = moved.get(index(i)); if (m) shift(doc, p, m); }
     const need = [...new Set(ps.map((_, i) => pick.get(index(i)) ?? -1))].filter((x) => x >= 0), fs = need.length ? await asForms(doc, src, need) : [], f = new Map(fs.map((x, i) => [need[i], x]));
-    for (const [i, p] of ps.entries()) { const x = f.get(pick.get(index(i))); if (x) await onPage(p, ({ w, h }) => { const s = o.fit === "fit" ? Math.min(w / x.w, h / x.h) : 1; put(p, x, [s, 0, 0, s, (w - x.w * s) / 2, (h - x.h * s) / 2], { opacity: o.op / 100, name: "Ov" }); }, o.layer === "under"); }
+    for (const [i, p] of ps.entries()) { const x = f.get(pick.get(index(i))); if (x) await onPage(p, ({ w, h }) => { const q = layAt(o, x, w, h, lay.pic); put(p, x, [q.s, 0, 0, q.s, q.x, q.y], { opacity: o.op / 100, clear: o.layer === "clear", name: "Ov" }); }, o.layer === "under"); }
+    if (moved.size) return `The text on ${moved.size === 1 ? `page ${[...moved.keys()][0] + 1}` : plural(moved.size, "page")} was moved, or made smaller where there was no room, to keep clear of the letterhead.`;
   },
 });
 const qr = live({

@@ -1,7 +1,7 @@
 // The letterhead row of "Letterhead and overlay": one letterhead kept in this browser with its choices, and a look at whether the text of a letter runs into it. Look: letterhead.css.
 // The work itself is overlay in ops-pages.js. The hidden file field of that page stays the only place that holds the letterhead.
 import { $, el, openJs, render, stem, size, visualSize, openLib, loadImage, drawn, pages, uid, UserError } from "./core.js";
-import { toast, errorText } from "./ui.js";
+import { toast, errorText, dialog } from "./ui.js";
 import { button, choice } from "./kit.js";
 import { openLay, layPage, layAt, ink, MM } from "./ops-pages.js";
 import { paper, pageWords } from "./facts.js";
@@ -59,6 +59,14 @@ export async function room(file, lay, o, ix, on = () => {}) {
   return res;
 }
 
+/** What the finished files have to say: in which of them text runs into the letterhead, with a way to move it. l: [{d, pages, down, small}], run(d): makes that file again with its text moved. */
+export function ranInto(l, one, run) {
+  return el("div", {}, l.map(({ d, pages: ix, down }) => {
+    const b = button(one ? (down ? "Move the text down" : "Move the text up") : "Move the text in this file", async () => { b.disabled = true; b.textContent = "Moving the text"; try { await run(d); } catch (e) { b.disabled = false; b.textContent = "Try again"; say.textContent = errorText(e); } }, ".ghost"), say = el("p.small", { role: "status" });
+    return el("div.lh-hit", {}, el("p.note", {}, ...(one ? ["The"] : ["In ", el("bdi", {}, d.file.name), " the"]), ` text on ${pageWords(ix.map((i) => i + 1), 6)} runs into the letterhead.`), el("div.acts", {}, b), say);
+  }));
+}
+
 /** Is the letterhead a full page of paper, such as a scan or a picture, that would hide what is under it? */
 async function solid(lay) {
   const d = await openJs(lay.bytes); try { const c = await render(await d.getPage(1), { width: 120, bg: "rgba(0,0,0,0)" }), a = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < a.length; i += 4) if (a[i] > 200) n++; return !(lay.pic && c.width > c.height * 0.9) && n > (a.length / 4) * 0.6; } finally { await d.loadingTask.destroy(); }
@@ -76,7 +84,7 @@ export function letterhead(root, sec) {
   const line = el("div.lh"), bad = el("p.bad", { role: "alert", hidden: true }), weak = el("p.small", { hidden: true }), say = el("div.lh-say", { role: "status" });
   const how = choice("Letterhead on", [["one", "First page only"], ["two", "First page, then a plain one"], ["all", "All pages"]], null, (v) => { write(v === "one" ? { pages: "1" } : { pages: "", rest: v === "two" ? "last" : (cur?.lay.pages || 1) > 1 ? "first" : "last" }); }), which = el("div.lh-how", {}, el("b", {}, "Which pages"), how.box, el("p.small", {}));
   const more = el("details.plus", {}, el("summary", {}, "More ways to adjust"), el("div.flds", {}, ["rest", "fit", "op", "room", "pages"].map(row)));
-  box.prepend(el("div.lh-top", {}, line, pick, bad, weak), which); box.append(more); sec.querySelector(".tools").before(say);
+  box.prepend(el("div.lh-top", {}, line, pick, bad, weak, say), which); box.append(more);
 
   /** Hands the file to the field the page reads. A locked one goes on opened. */
   function hand(f) { const d = new DataTransfer(); if (f) d.items.add(f); inp.files = d.files; inp.dispatchEvent(new Event("change", { bubbles: true })); }
@@ -129,7 +137,7 @@ export function letterhead(root, sec) {
       if (old()) return; const hit = await room(f, c.lay, v, ix); if (old()) return;
       if (hit.size) {
         const l = [...hit.keys()].map((i) => i + 1), pg = pageWords(l, 6), down = [...hit.values()].some((x) => x.head), small = Math.min(...[...hit.values()].map((x) => x.s)), b = (t, on) => button(t, () => { write({ room: on }); clearTimeout(timer); look(); }, on ? "" : ".ghost");
-        notes.push(v.room ? el("p.lh-warn", {}, `The text on ${pg} keeps clear of the letterhead now${small < 0.995 ? `, at ${Math.round(small * 100)} percent of its size` : ""}.`) : el("p.lh-warn", {}, el("b", {}, `The text on ${pg} runs into the letterhead.`)), v.room ? el("div.acts", {}, b("Put the text back", false)) : passed.has("leave") ? "" : el("div.acts", {}, b(down ? "Move the text down" : "Move the text up", true), button("Leave it", () => { passed.add("leave"); look(); }, ".ghost")));
+        notes.push(v.room ? el("p.lh-warn", {}, `The text on ${pg} keeps clear of the letterhead now${small < 0.995 ? `, at ${Math.round(small * 100)} percent of its size` : ""}.`) : el("p.lh-warn", {}, el("b", {}, `The text on ${pg} runs into the letterhead.`)), v.room ? el("div.acts", {}, b("Put the text back", false)) : passed.has("leave") ? el("p", {}, "You left it so.", " ", el("button.lnk", { type: "button", onclick: () => { passed.delete("leave"); look(); } }, "Ask me again")) : el("div.acts", {}, b(down ? "Move the text down" : "Move the text up", true), button("Leave it", () => { passed.add("leave"); look(); }, ".ghost")));
       }
       if (f.pages > MOST) notes.push(el("p.small", {}, `The first ${MOST} pages were looked at.`)); if (files.length > 1) notes.push(el("p.small", {}, "Only the first file is shown and looked at here.", v.room ? "" : " To clear the text in all files, tick “Move text that runs into it” below “More ways to adjust”."));
     } catch (e) { if (old()) return; if (!(e instanceof UserError)) console.warn(e); }
@@ -138,7 +146,14 @@ export function letterhead(root, sec) {
   look.n = 0; const later = () => { clearTimeout(timer); timer = setTimeout(look, 450); };
   const heard = (e) => { if (e.target === inp) return later(); if (e.target !== box && !SET.some((id) => e.target === at(id))) return; if (e.target === at("layer") && !self) auto = null; mark(); later(); if (cur?.kept) store.note(mine()); };
   root.addEventListener("input", heard); root.addEventListener("change", heard);
-  const api = { open(fs) { if (auto && fs[0] !== files[0]) { const back = auto; auto = null; if (at("layer").value === back.to) write({ layer: back.from }); } files = [...fs]; if (!fs.length) { look.n++; say.replaceChildren(); return; } passed.delete("leave"); later(); } };
+  /** Before the letterhead is added: text that runs into it and was not decided on is asked about, because the notice can be out of sight. False: the person went back. */
+  async function ask() {
+    const c = cur, v = { ...read(), op: +at("op").value }, f = files[0]; if (!c || !f?.pdf || v.room || passed.has("leave")) return true; bar(true); let hit; try { hit = await room(f, c.lay, v, [...Array(Math.min(f.pages, MOST)).keys()]); } finally { bar(false); } if (!hit.size) return true;
+    const down = [...hit.values()].some((x) => x.head), act = await dialog(`The text on ${pageWords([...hit.keys()].map((i) => i + 1), 6)} runs into the letterhead`, el("p", {}, files.length > 1 ? "This is the first file. If you move the text, it is moved in the other files too, where it runs into the letterhead." : "Move it, or leave it as it is."), [{ label: down ? "Move the text down" : "Move the text up", value: () => "move" }, { label: "Leave it", ghost: true, value: () => "leave" }]);
+    if (!act) return false; if (act === "move") write({ room: true }); else passed.add("leave"); clearTimeout(timer); look(); return true;
+  }
+  const bar = (on) => { const b = $(".step.run .btn", root); if (b) b.disabled = on; };
+  const api = { ask, open(fs) { if (auto && fs[0] !== files[0]) { const back = auto; auto = null; if (at("layer").value === back.to) write({ layer: back.from }); } files = [...fs]; if (!fs.length) { look.n++; say.replaceChildren(); return; } passed.delete("leave"); later(); } };
   face(); store.get().then((k) => { if (k && !cur) choose(new File([k.blob], k.name, { type: k.type }), k.set, true); });
   return api;
 }

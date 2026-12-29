@@ -10,15 +10,15 @@ const num = (n) => n.toLocaleString("en"), many = (n, w) => `${num(n)} ${w}${n =
 /* ---------- Paper ---------- */
 const PAPER = [["A4", 595.3, 841.9], ["Letter", 612, 792], ["Legal", 612, 1008], ["A3", 841.9, 1190.6], ["A5", 419.5, 595.3], ["Tabloid", 792, 1224], ["Half letter", 396, 612], ["Executive", 522, 756], ["A6", 297.6, 419.5], ["A2", 1190.6, 1683.8], ["A1", 1683.8, 2383.9], ["A0", 2383.9, 3370.4], ["B5", 498.9, 708.7], ["B4", 708.7, 1000.6], ["B5 (Japan)", 515.9, 728.5], ["B4 (Japan)", 728.5, 1031.8]];
 const inches = /-(US|CA)$/i.test(navigator.language || "");
-/** Width and height in points, as the page is seen -> "A4", "Letter sideways", "21 × 10 cm". */
-export function paper(w, h) {
+/** Width and height in points, as the page is seen -> "A4", "Letter sideways", "21 × 10 cm". unit: in, cm or mm, else by the language of the browser. */
+export function paper(w, h, unit = inches ? "in" : "cm") {
   const a = Math.min(w, h), b = Math.max(w, h), p = PAPER.find(([, x, y]) => Math.abs(a - x) < 6 && Math.abs(b - y) < 6); if (p) return p[0] + (w > h ? " sideways" : "");
-  const n = (v) => String(+(inches ? v / 72 : v / 28.3465).toFixed(1)); return `${n(w)} × ${n(h)} ${inches ? "in" : "cm"}`;
+  const n = (v) => String(unit === "mm" ? Math.round(v / 2.83465) : +(unit === "in" ? v / 72 : v / 28.3465).toFixed(1)); return `${n(w)} × ${n(h)} ${unit}`;
 }
-/** [3, 4, 5, 9] -> "pages 3 to 5, 9". most: how many parts to name. */
+/** [3, 4, 5, 9] -> "pages 3 to 5 and 9". most: how many parts to name. */
 export function pageWords(l, most = Infinity) {
   const r = []; for (let i = 0; i < l.length; i++) { let j = i; while (l[j + 1] === l[j] + 1) j++; r.push([i, j]); i = j; }
-  const s = r.slice(0, most).map(([i, j]) => (i === j ? num(l[i]) : `${num(l[i])} ${j === i + 1 ? "and" : "to"} ${num(l[j])}`)), rest = r.slice(most).reduce((n, [i, j]) => n + j - i + 1, 0); return `page${l.length === 1 ? "" : "s"} ${s.join(", ")}${rest ? ` and ${num(rest)} more` : ""}`;
+  const s = r.slice(0, most).flatMap(([i, j]) => (i === j ? num(l[i]) : j === i + 1 ? [num(l[i]), num(l[j])] : `${num(l[i])} to ${num(l[j])}`)), rest = r.slice(most).reduce((n, [i, j]) => n + j - i + 1, 0); return `page${l.length === 1 ? "" : "s"} ${rest || s.length < 2 ? s.join(", ") : `${s.slice(0, -1).join(", ")} and ${s.at(-1)}`}${rest ? ` and ${num(rest)} more` : ""}`;
 }
 /** Which value most files share, or null when fewer than 60 in 100 do. */
 function usual(l) { const c = new Map(); for (const x of l) c.set(x, (c.get(x) || 0) + 1); const [v, n] = [...c].sort((a, b) => b[1] - a[1])[0] || []; return n >= 2 && n >= l.length * 0.6 ? v : null; }

@@ -881,15 +881,24 @@ const overlay = live({
   ],
   dress(root, sec) { overlay.head = null; import("./letterhead.js").then((m) => { overlay.head = m.letterhead(root, sec); overlay.head.open(overlay.now || []); }).catch((e) => console.warn(e)); },
   onopen(files) { overlay.now = files; overlay.head?.open(files); },
-  async paint(doc, { opts: o, total, index, file }) {
+  ask: () => overlay.head?.ask(),
+  /** Text that still runs into the letterhead is named in the result of each file, with a way to move it. */
+  after(done, again) {
+    const l = done.map((d) => ({ d, ...overlay.hits.get(d.file) })).filter((x) => x.pages); if (!l.length || !overlay.into) return {};
+    return { html: overlay.into(l, done.length === 1, async (d) => { d.opts = { ...d.opts, room: true }; d.r = await overlay.run({ file: d.file, opts: d.opts, progress() {} }); again(); }) };
+  },
+  async paint(doc, { opts: o, total, index, file, preview }) {
     if (!o.pdf) throw new UserError("Choose the letterhead or background first.");
     const lay = await openLay(o.pdf), src = await openLib(lay.bytes), n = src.getPageCount(), list = [...new Set(range(o.pages, total))], pick = new Map(list.map((p, k) => [p, layPage(o, n, k)])), ps = doc.getPages();
-    const moved = o.room ? await (await import("./letterhead.js")).room(file, lay, o, ps.map((_, i) => index(i))) : new Map(); for (const [i, p] of ps.entries()) { const m = moved.get(index(i)); if (m) shift(doc, p, m); }
+    const lh = o.room || (!preview && file) ? await import("./letterhead.js") : null, moved = o.room ? await lh.room(file, lay, o, ps.map((_, i) => index(i))) : new Map();
+    if (!preview && file) { overlay.hits.delete(file); overlay.into = lh.ranInto; if (!o.room) { const x = await lh.room(file, lay, o, seq(0, Math.min(ps.length, 40))); if (x.size) overlay.hits.set(file, { pages: [...x.keys()], down: [...x.values()].some((y) => y.head) }); } }
+    for (const [i, p] of ps.entries()) { const m = moved.get(index(i)); if (m) shift(doc, p, m); }
     const need = [...new Set(ps.map((_, i) => pick.get(index(i)) ?? -1))].filter((x) => x >= 0), fs = need.length ? await asForms(doc, src, need) : [], f = new Map(fs.map((x, i) => [need[i], x]));
     for (const [i, p] of ps.entries()) { const x = f.get(pick.get(index(i))); if (x) await onPage(p, ({ w, h }) => { const q = layAt(o, x, w, h, lay.pic); put(p, x, [q.s, 0, 0, q.s, q.x, q.y], { opacity: o.op / 100, clear: o.layer === "clear", name: "Ov" }); }, o.layer === "under"); }
     if (moved.size) return `The text on ${moved.size === 1 ? `page ${[...moved.keys()][0] + 1}` : plural(moved.size, "page")} was moved, or made smaller where there was no room, to keep clear of the letterhead.`;
   },
 });
+overlay.hits = new WeakMap(); // file -> where its text still runs into the letterhead
 const qr = live({
   action: "Add QR code", tag: "qr",
   opts: [

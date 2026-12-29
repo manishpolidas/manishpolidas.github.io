@@ -358,7 +358,7 @@ export function runner(root, def, tool) {
   const f = fields(def.opts || [], () => { last?.show(); same?.(); });
   // Pages with a limit of their own, such as "to 200 KB", always start from that limit.
   if ((def.opts || []).some(canKeep) && !$("#tool")?.dataset.preset) last = lastSettings(tool.id, def.opts, f);
-  const go = el("button.btn", { type: "button", disabled: true, onclick: () => (carry || run)() }, def.action || tool.name), goes = (t, fn) => { carry = fn; go.textContent = t || def.action || tool.name; };
+  const go = el("button.btn", { type: "button", disabled: true, onclick: () => (carry || (def.ask ? asked : run))() }, def.action || tool.name), goes = (t, fn) => { carry = fn; go.textContent = t || def.action || tool.name; };
   const dz = dropzone({ accept: def.accept || ".pdf", multi: def.multi !== false, raw: def.raw, onfiles: (x) => { files = def.multi === false ? x : files.concat(x); draw(); } });
   if (def.damaged) dz.takeDamaged = true; dz.others = () => files.map((x) => x.file);
   const s2 = el("section.step", { hidden: !(def.opts || []).length }, el("h2", {}, "2. Options"), last?.box, f.box);
@@ -379,6 +379,8 @@ export function runner(root, def, tool) {
     f.files(files); def.onfiles?.(files, f);
   }
   /** on: a batch that was stopped, to be carried on: {at: next file, outs, notes, left, html}. */
+  // ask(files): a question a tool has before it starts. False: nothing is done yet.
+  async function asked() { if (running || asked.on) return; asked.on = true; let ok = true; try { ok = await def.ask(files); } catch (e) { console.warn(e); } asked.on = false; if (ok !== false && files.length >= (def.min || 1)) run(); }
   async function run(on) {
     if (running) return; running = true; same = null; res.used = res.sig(); goes(); go.disabled = true; res.hidden = true; const todo = [...files]; let about = todo.length === 1 ? todo[0] : null, i = on?.at || 0, html = on?.html; const left = on?.left || [], outs = on?.outs || [], notes = on?.notes || [], did = on?.did || [];
     const end = () => { running = false; go.disabled = files.length < (def.min || 1); };

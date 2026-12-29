@@ -33,12 +33,16 @@ export function changed(b, files) { if (now?.b === b) now.files(files); }
 function open({ b, i: field, box, how }, files) {
   const order = how === "order", many = how === "groups", sheet = matchMedia("(max-width:760px)").matches || !!b.closest("dialog"), btn = (t, on, more = "") => el("button.btn.ghost.small" + more, { type: "button", onclick: on }, t);
   // sets: the picked pages, one list for each new file with "groups". word: all, odd or even, pressed as a whole, so it also fits files of another length.
+  const every = !many && /^all\b/i.test(field.placeholder || ""); // an empty field means the whole file here
   let f = null, n = 0, sets = [[]], g = 0, word = "", dirty = false, last = -1, run = false, cur = 0, tiles = [], done = false, mine = false, shift = false;
   const title = el("h3", { role: "status" }), about = el("p.small"), bad = el("p.bad", { role: "alert" }), say = el("p.pk-say", { role: "status" }), short = el("p.pk-short", { role: "status" });
   const chips = el("div.pk-sets", { role: "group", "aria-label": "New files", hidden: !many }), grid = el("div.pk-grid", { role: "group", "aria-label": "Pages" });
   const upTo = btn("Pick up to here", () => { run = !run; show(); }), sortB = btn("Use page order", () => { sets[g] = sorted(sets[g]); touch(); });
   const go = el("button.btn", { type: "button", onclick: () => use() }), tools = el("div.pk-tools", {}, btn("All", () => all("all", () => true)), btn("None", () => all("", () => false)), btn("Odd", () => all("odd", (x) => x % 2 === 0)), btn("Even", () => all("even", (x) => x % 2 === 1)), upTo, order && sortB);
-  const inner = [el("div.pk-head", {}, title, about, bad, short), chips, grid, say, tools, el("p.acts.pk-end", {}, go, btn("Cancel", () => close(true)))];
+  // Long files: a way to a page far away. It only goes there, and the first page of "Pick up to here" stays.
+  const to = el("input", { type: "text", inputmode: "numeric", id: "pk-to", autocomplete: "off", maxlength: "6" }), miss = el("span.pk-miss", { role: "status" }), jump = el("form.pk-to", { hidden: true, onsubmit: (e) => { e.preventDefault(); e.stopPropagation(); hop(); } }, el("label", { for: "pk-to" }, "Go to page"), to, el("button.btn.ghost.small", { type: "submit" }, "Go"), miss);
+  function hop() { const p = parseInt(to.value, 10); miss.textContent = !/^\s*\d+\s*$/.test(to.value) || p < 1 ? "Type a page number." : p > n ? `This PDF has ${plural(n, "page")}.` : ""; if (miss.textContent) return to.focus(); tiles[p - 1].scrollIntoView({ block: "center" }); aim(p - 1, true); to.value = ""; }
+  const inner = [el("div.pk-head", {}, title, about, bad, short), jump, chips, grid, say, tools, el("p.acts.pk-end", {}, go, btn("Cancel", () => close(true)))];
   const panel = sheet ? el("dialog.pk.pk-sheet", { "aria-label": "Pick pages", onclose: () => close(true) }, inner) : el("div.pk", { role: "group", "aria-label": "Pick pages" }, inner);
 
   /* ---------- Choosing ---------- */
@@ -56,7 +60,7 @@ function open({ b, i: field, box, how }, files) {
   function show() {
     const s = sets[g], full = sets.filter((x) => x.length), k = new Set(s).size, c = many ? full.length : k, t = text().trim(), where = new Map();
     if (many) sets.forEach((x, j) => new Set(x).forEach((p) => where.set(p, [...(where.get(p) || []), j + 1]))); else if (order) s.forEach((p, j) => where.set(p, [...(where.get(p) || []), j + 1])); else s.forEach((p) => where.set(p, []));
-    title.textContent = c ? `${plural(c, many ? "file" : "page")}: ${t}` : "No pages picked yet"; go.disabled = !c; go.textContent = !c ? "Pick a page first" : many ? (c === 1 ? "Use this file" : `Use these ${c} files`) : c === 1 ? "Use this page" : `Use these ${c} pages`;
+    title.textContent = c ? `${plural(c, many ? "file" : "page")}: ${t}` : every ? "Every page, until you pick some" : "No pages picked yet"; go.disabled = !c && !every; go.textContent = !c ? (every ? "Use every page" : "Pick a page first") : many ? (c === 1 ? "Use this file" : `Use these ${c} files`) : c === 1 ? "Use this page" : `Use these ${c} pages`;
     const on = new Set(s); tiles.forEach((x, i) => { const no = where.get(i)?.join(", ") || "", is = String(on.has(i)); if (x.no === no && x.getAttribute("aria-checked") === is) return; x.no = no; x.setAttribute("aria-checked", is); x.lastChild.textContent = no; x.lastChild.hidden = !no; x.setAttribute("aria-label", `Page ${i + 1}${!no ? "" : many ? `, in file ${no}` : `, place ${no}`}`); });
     upTo.disabled = last < 0; upTo.setAttribute("aria-pressed", String(run)); sortB.disabled = same(s, sorted(s)); say.textContent = run ? `From page ${last + 1}. Now tap the last page you want.` : "";
     if (many) chips.replaceChildren(...sets.map((x, j) => { const y = btn(`File ${j + 1}: ${textOf(x) || "no pages yet"}`, () => { g = j; last = -1; run = false; show(); chips.children[j].focus(); }, ".pk-set"); y.setAttribute("aria-pressed", String(j === g)); return y; }), el("button.lnk", { type: "button", disabled: sets.some((x) => !x.length), onclick: () => { sets.push([]); g = sets.length - 1; last = -1; run = false; show(); tiles[cur]?.focus({ preventScroll: true }); } }, "Start another file"));
@@ -92,7 +96,7 @@ function open({ b, i: field, box, how }, files) {
   function start(list) {
     files = list; const x = list[0], other = x !== f; f = x;
     about.replaceChildren(...(list.length > 1 ? [`These are the pages of “${f.name}”. The numbers you pick are used for ${list.length === 2 ? "both" : `all ${list.length}`} files.${list.some((y) => y.pages > f.pages) ? ` For pages after ${f.pages} in a longer file, type the numbers in the field.` : ""}`] : []));
-    if (!other) return show(); era++; drop(); want.clear(); drawn.clear(); tries.clear(); eye.disconnect(); n = f.pages; cur = 0;
+    if (!other) return show(); era++; drop(); want.clear(); drawn.clear(); tries.clear(); eye.disconnect(); n = f.pages; cur = 0; jump.hidden = n <= 30; miss.textContent = "";
     tiles = Array.from({ length: n }, (_, i) => el("button.pk-p", { type: "button", role: "checkbox", "aria-checked": "false", "aria-label": `Page ${i + 1}`, "data-i": i, tabindex: "-1" }, el("span.pk-pic"), el("b", {}, String(i + 1)), el("i.pk-no", { hidden: true })));
     grid.replaceChildren(...tiles); load(); cur = sets[g].length ? Math.min(...sets[g]) : 0; tiles[cur].tabIndex = 0; for (const t of tiles) eye.observe(t);
   }

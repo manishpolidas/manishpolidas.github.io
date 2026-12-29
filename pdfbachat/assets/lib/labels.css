@@ -9,3 +9,4 @@
 .lb-work [aria-invalid=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
 .lb-who{margin:10px 0 0;font-size:17px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.lb-save{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;margin-top:8px}.lb-save label{grid-column:1/-1}
 .lb-test{margin-top:14px}.lb-test p{margin:0 0 8px}.lb-side .small{margin:10px 0 0}.lb-sheet canvas{touch-action:manipulation}
+.lb-odd{margin:0;font-weight:600;grid-column:1/-1}

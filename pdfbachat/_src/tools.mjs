@@ -1,14 +1,18 @@
 // The catalogue. Order here is the order on the site. mod = file in assets/lib that holds the tool.
+// The groups go by the job, not by the kind of program. Each tool is in one of them only; the first three are the most used ones. was: the old addresses that open this group.
 export const cats = [
-  { id: "organise", name: "Organise", sub: "Merge, split, reorder", icon: "stack" },
-  { id: "edit", name: "Edit and sign", sub: "Text, forms, stamps", icon: "pen" },
-  { id: "optimise", name: "Optimise", sub: "Compress, OCR, repair", icon: "bolt" },
-  { id: "to-pdf", name: "To PDF", sub: "Word, Excel, photos", icon: "in" },
-  { id: "from-pdf", name: "From PDF", sub: "Word, Excel, JPG", icon: "out" },
-  { id: "security", name: "Security", sub: "Lock, redact, check", icon: "shield" },
-  { id: "business", name: "Business", sub: "Invoices, bills, resume", icon: "brief" },
-  { id: "share", name: "Share and draw", sub: "Browser to browser", icon: "share" },
-  { id: "ai", name: "AI and study", sub: "Summary, chat, listen", icon: "spark" },
+  { id: "pages", name: "Arrange pages", sub: "Merge, split, turn, number", icon: "stack", was: "organise", has: "merge-pdf split-pdf organize-pdf extract-pages delete-pages rotate-pdf crop-pdf split-pdf-in-half remove-blank-pages page-numbers header-footer mix-pdf reverse-pdf flip-pdf pdf-bookmarks" },
+  { id: "write", name: "Fill in, sign and mark", sub: "Text, forms, signature", icon: "pen", was: "edit", has: "edit-pdf fill-pdf-form sign-pdf annotate-pdf create-pdf create-pdf-form watermark-pdf qr-on-pdf pdf-metadata flatten-pdf" },
+  { id: "smaller", name: "Smaller and easier to read", sub: "Compress, read scans, repair", icon: "bolt", was: "optimise", has: "compress-pdf ocr-pdf view-pdf read-pdf-aloud translate-pdf repair-pdf pdf-size-analyzer broken-letters dark-mode-pdf" },
+  { id: "to-pdf", name: "Turn into PDF", sub: "Word, Excel, photos", icon: "in", has: "image-to-pdf scan-to-pdf word-to-pdf both-sides excel-to-pdf powerpoint-to-pdf html-to-pdf markdown-to-pdf text-to-pdf csv-to-pdf epub-to-pdf handwriting-to-pdf" },
+  { id: "from-pdf", name: "Turn PDF into", sub: "Word, Excel, pictures", icon: "out", has: "pdf-to-word pdf-to-excel pdf-to-jpg pdf-to-powerpoint pdf-to-text pdf-to-png extract-images pdf-to-long-image pdf-to-webp pdf-to-tiff pdf-to-html pdf-to-markdown pdf-to-csv pdf-to-json pdf-to-epub pdf-to-audio" },
+  { id: "photos", name: "Photos and signatures", sub: "Size, crop, words, arrows", icon: "camera", has: "photo-fitter compress-image convert-image crop-picture words-from-picture arrows-on-pictures signature-cleaner thumbmark-generator" },
+  { id: "private", name: "Keep it private", sub: "Lock, hide, check", icon: "shield", was: "security", has: "protect-pdf unlock-pdf redact-pdf hide-in-photo redaction-checker sanitize-pdf pdf-privacy-scanner photo-date-place right-person where-links-lead pdf-fingerprint clear-browser number-cover" },
+  { id: "print", name: "Print", sub: "Less paper, less ink", icon: "print", has: "print-shop n-up-pdf booklet-pdf split-colour-pages grayscale-pdf resize-pdf" },
+  { id: "office", name: "Many files and office work", sub: "Search, rename, ZIP, letters", icon: "brief", was: "share", has: "open-zip pdf-to-zip compare-pdf search-pdfs quick-facts rename-files workflow upload-pack form-letters overlay-pdf bates-numbering exhibit-covers transcribe-audio whiteboard" },
+  { id: "shop", name: "Shop and money", sub: "Bills, prices, receipts", icon: "shop", was: "business", has: "receipt-book pos-billing price-list price-labels dues-book expense-claim statement-total gst-invoice upi-card gst-filing-prep" },
+  { id: "study", name: "Study and teach", sub: "Notes, summaries, worksheets", icon: "spark", was: "ai", has: "summarize-pdf chat-with-pdf flashcards-from-pdf highlights-to-notes slide-notes front-page practice-paper answer-sheet certificates pdf-word-count text-to-handwriting pdf-to-handwriting" },
+  { id: "family", name: "Home and family", sub: "Health, papers, jobs", icon: "home", has: "resume-builder household-papers medicine-chart emergency-card photo-sheet p2p-share" },
 ];
 const T = (id, cat, mod, icon, name, desc, kw, how, faq) => ({ id, cat, mod, icon, name, desc, kw, how, faq });
 const O = "organise", E = "edit", P = "optimise", I = "to-pdf", F = "from-pdf", S = "security", A = "ai", Z = "business", H = "share";
@@ -217,3 +221,7 @@ export const hindi = {
   "p2p-share": "bhejo bhejna भेजना", "compare-pdf": "farak antar milan फर्क अंतर", "summarize-pdf": "saar saransh सारांश", "text-to-handwriting": "haath likhai लिखाई", "view-pdf": "aasan padhna akshar door आसान पढ़ना dekho kholo padho देखना खोलना dekho kholo padho jod jodo ginti kul देखना खोलना जोड़ जोड़ो कुल",
 };
 for (const t of tools) if (hindi[t.id]) t.kw += " " + hindi[t.id];
+// The group and the place of each tool come from the list at the top. A tool that is missing there, or stands there twice, stops the build.
+const at = new Map(); for (const c of cats) for (const id of c.has.split(" ")) { if (at.has(id)) throw new Error("In two groups: " + id); at.set(id, c.id); }
+for (const t of tools) { if (!at.has(t.id)) throw new Error("In no group: " + t.id); t.cat = at.get(t.id); }
+{ const o = [...at.keys()], no = o.filter((id) => !tools.some((t) => t.id === id)); if (no.length) throw new Error("No such tool: " + no); tools.sort((a, b) => o.indexOf(a.id) - o.indexOf(b.id)); }

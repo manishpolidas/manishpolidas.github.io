@@ -249,8 +249,11 @@ import("./lib/steps.js").then((m) => {
   steps(on(), papers.length);
 }).catch((e) => console.warn(e?.message || e));
 
-/* Drawers open from links such as #organise */
-const open = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d?.matches?.(".drawers details")) { d.open = true; d.scrollIntoView(); } };
+/* Drawers open from links such as #pages. The groups had other names once: those links open the group that holds most of the same tools. */
+const drawers = [...document.querySelectorAll(".drawers details")];
+const open = () => { const h = location.hash.slice(1), d = h && drawers.find((x) => x.id === h || x.dataset.was === h); if (d) { d.open = true; d.scrollIntoView(); } };
+// The head of an opened drawer goes to the top on a phone. Elsewhere only if it slipped out of view, because the one above it closed.
+for (const d of drawers) d.querySelector("summary").addEventListener("click", () => { if (!d.open) requestAnimationFrame(() => requestAnimationFrame(() => { if (d.open && (matchMedia("(max-width:640px)").matches || d.getBoundingClientRect().top < 0)) d.scrollIntoView(); })); });
 addEventListener("hashchange", open); open();
 
 quiet(async () => { V = await ui.vers?.(); });

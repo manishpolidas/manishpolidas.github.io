@@ -34,23 +34,36 @@ async function stackFile(bytes, ix, grey, back, say) {
   if (back) { const l = d.getPage(d.getPageCount() - 1), b = l.getCropBox(), p = d.addPage([b.width, b.height]); p.setRotation(l.getRotation()); }
   return saveBare(d);
 }
+/** The steps of the slip, one line each: {t: [words, bold words, words ...], box}. The same two steps many times over are said once, and a long list says now and then how high the pile is. */
+export function steps(st) {
+  const R = st.runs, res = [], same = (a, b) => a && b && a.sheets === b.sheets && a.colour === b.colour, name = (r) => (r.colour ? "colour" : "black"), sheets = (r) => `${many(r.sheets, "sheet")} of `; let pile = 0, no = 0, last = 0;
+  for (let i = 0; i < R.length;) {
+    let n = 1; while (same(R[i], R[i + 2 * n]) && same(R[i + 1], R[i + 2 * n + 1])) n++;
+    if (n > 3) { const e = R[i + 2 * n - 1]; res.push({ box: true, t: [`${num(++no)}. Take ${sheets(R[i])}`, name(R[i]), `, then ${sheets(R[i + 1])}`, name(R[i + 1]), "."] }, { t: ["", `Do this ${num(n)} times`, `, up to page ${num(e.to + 1)}.`] }); pile += n * (R[i].sheets + R[i + 1].sheets); i += 2 * n; }
+    else { const x = R[i++]; res.push({ box: true, t: [`${num(++no)}. Take ${sheets(x)}`, name(x), `, ${span(x.from, x.to)}`] }); pile += x.sheets; }
+    if (no - last >= 10 && i < R.length - 2) { last = no; res.push({ t: [`Check: ${many(pile, "sheet")} so far, up to page ${num(R[i - 1].to + 1)}.`] }); }
+  }
+  return res;
+}
 /** The slip. st: from stacks(), o: {name, both, paper, files: {colour, black}, back: page number whose back is empty}. Black ink only. */
 export async function slip(st, o) {
   const P = await L.lib(), d = await P.PDFDocument.create({ updateMetadata: false }), [W, H] = SIZES[o.paper === "letter" ? "Letter" : "A4"], M = 46, grey = "#444444", wide = (t, s) => measure(d, t, s);
   const fit = async (t, max, s) => { if ((await wide(t, s)) <= max) return t; const c = [...t]; let a = 0, b = c.length; const cut = (n) => c.slice(0, Math.ceil(n * 0.6)).join("") + "…" + c.slice(c.length - Math.floor(n * 0.4)).join(""); while (b - a > 1) { const m = (a + b) >> 1; if ((await wide(cut(m), s)) <= max) a = m; else b = m; } return cut(a); };
-  const count = (c) => st.sheets.filter((s) => s.colour === c).length, rows = st.runs.map((r, i) => `${num(i + 1)}. Take ${many(r.sheets, "sheet")} of ${r.colour ? "colour" : "black"}, ${span(r.from, r.to)}`);
-  const gap = 22, foot = 78, headH = 164 + (o.back ? 15 : 0), lines = (y) => Math.floor((y - foot) / 15), cols = rows.length > lines(H - headH) ? 2 : 1, cw = (W - 2 * M - gap * (cols - 1)) / cols, seat = (y) => lines(y) * cols; let i = 0, n = 0, top = 0, total = 1; { let left = rows.length - seat(H - headH); while (left > 0) { left -= seat(H - 74); total++; } }
+  const count = (c) => st.sheets.filter((s) => s.colour === c).length, rows = steps(st);
+  const step = async (pg, t, max, x, y, size) => { const w = []; for (let k = 0; k < t.length; k++) w.push(await wide(t[k], { size, bold: k % 2 === 1 }) + (/ $/.test(t[k]) ? size * 0.278 : 0)); if (w.reduce((a, b) => a + b, 0) > max) return drawLine(d, pg, await fit(t.join(""), max, { size }), { x, y, size }); for (let k = 0; k < t.length; k++) { if (t[k]) await drawLine(d, pg, t[k], { x, y, size, bold: k % 2 === 1 }); x += w[k]; } };
+  const gap = 22, foot = 78, headH = 202 + (o.back ? 15 : 0), lines = (y) => Math.floor((y - foot) / 15), cols = rows.length > lines(H - headH) ? 2 : 1, cw = (W - 2 * M - gap * (cols - 1)) / cols, seat = (y) => lines(y) * cols; let i = 0, n = 0, top = 0, total = 1; { let left = rows.length - seat(H - headH); while (left > 0) { left -= seat(H - 74); total++; } }
   while (i < rows.length) {
     const pg = d.addPage([W, H]); n++; const say = (t, y, s) => drawLine(d, pg, t, { x: M, y, ...s });
     if (n === 1) {
       await say("Put the pages together", H - 62, { size: 23, bold: true }); await say(await fit(o.name, W - 2 * M, { size: 13 }), H - 85, { size: 13 });
       await say(`${dateWords()}. Colour stack: ${many(count(true), "sheet")}. Black stack: ${many(count(false), "sheet")}. ${o.both ? "Both sides." : "One side."}`, H - 104, { size: 11, color: grey });
       await say(`Start with the ${st.runs[0].colour ? "colour" : "black"} stack.`, H - 130, { size: 14, bold: true });
-      await say("Lay both stacks face up, first page on top. Take from the top and put each part under the last one.", H - 147, { size: 10.5 }); if (o.back) await say(`The back of page ${num(o.back)} is empty.`, H - 162, { size: 10.5 });
+      await say("Lay both stacks face up, first page on top.", H - 149, { size: 13 }); await say("Take from the top and put each part under the last one.", H - 166, { size: 13 });
+      await say("Your pages may show other numbers, or none. Then count the sheets.", H - 184, { size: 10.5 }); if (o.back) await say(`The back of page ${num(o.back)} is empty.`, H - 199, { size: 10.5 });
       top = H - headH;
     } else { await say(await fit(`Put the pages together: ${o.name}`, W - 2 * M, { size: 11, bold: true }), H - 50, { size: 11, bold: true }); top = H - 74; }
     const here = Math.min(rows.length - i, seat(top)), per = Math.ceil(here / cols), lh = Math.min(cols === 2 ? 20 : 28, (top - foot) / per), sz = cols === 2 ? 10 : lh > 20 ? 13 : 11.5;
-    for (let k = 0; k < here; k++, i++) { const x = M + Math.floor(k / per) * (cw + gap), y = top - ((k % per) + 1) * lh + lh * 0.3, b = Math.min(12, lh * 0.7); pg.drawRectangle({ x, y: y - b * 0.18, width: b, height: b, borderWidth: 1, borderColor: P.rgb(0, 0, 0) }); await drawLine(d, pg, await fit(rows[i], cw - b - 8, { size: sz }), { x: x + b + 8, y, size: sz }); }
+    for (let k = 0; k < here; k++, i++) { const x = M + Math.floor(k / per) * (cw + gap), y = top - ((k % per) + 1) * lh + lh * 0.3, b = Math.min(12, lh * 0.7); if (rows[i].box) pg.drawRectangle({ x, y: y - b * 0.18, width: b, height: b, borderWidth: 1, borderColor: P.rgb(0, 0, 0) }); await step(pg, rows[i].t, cw - b - 8, x + b + 8, y, sz); }
     if (i === rows.length) await say(`When both stacks are used up, the pile has ${many(st.sheets.length, "sheet")}.`, 54, { size: 11, bold: true });
     await say("Page numbers count from the first page of the file. This slip is for one copy.", 38, { size: 9, color: grey }); if (total > 1) { const t = `${n} of ${total}`; await drawLine(d, pg, t, { x: W - M - (await wide(t, { size: 9 })), y: 38, size: 9, color: grey }); }
   }
@@ -69,7 +82,7 @@ function mount(root) {
   const howBox = el("div.cs-ask", {}, el("h3", {}, "How is it printed?"), how.box, warn);
   const paper = choice("Paper for the slip", [["a4", "A4"], ["letter", "Letter"]], paperHere()), all = el("input", { type: "checkbox", id: "cs-all" }), more = el("details.plus", {}, el("summary", {}, "More ways to adjust"), el("p.cs-lab", {}, "Paper for the slip"), paper.box, el("div.fld.ck", {}, el("label", { for: "cs-all" }, "Make the whole black file grey", el("small", {}, "For scans on yellowish paper, or when the machine still counts colour pages in it.")), all));
   const side = el("div.cs-side", {}, heads, sum, askLittle, howBox, more), right = el("div", {}, el("p.cs-tip", {}, "Tap a page to put it in the other stack."), list), ans = el("section.step.cs", { hidden: true, "aria-label": "Stacks" }, voice, side, right);
-  const go = button("Make two files", () => make(), ""), bar = el("section.step.run", { hidden: true }, el("p.acts", {}, go), m.box);
+  const go = button("Make the files", () => make(), ""), bar = el("section.step.run", { hidden: true }, el("p.acts", {}, go), m.box);
   const sh = shell(root, { label: "Choose a PDF", onfile: (x) => open(x) }); sh.plate.append(ans, bar); root.append(out1);
   trackLate(out1, ans, () => [ask.join(), both, paper.value, all.checked].join("|"));
 

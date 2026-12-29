@@ -10,7 +10,7 @@ The owner wants all 200 built, five a round (rounds.json), without waiting for a
 Rules: our own code only, no outside service, no other PDF site named, no pull requests, files stay on the device.
 
 - Rounds 1 to 5: live. 105 tools, 28 ideas.
-- Round 6: 165 (form letters) built, 127 (stop button), 4 and 6 (signature cleaner, saved limits) and 17 (bubble sheets) being built. Core text reading loses some Hindi letters in browser and LibreOffice PDFs: fix being made.
+- Round 6: 165 (form letters) joined, 127 (stop button), 4 and 6 (signature cleaner, saved limits) and 17 (bubble sheets) being built. Core text reading loses some Hindi letters in browser and LibreOffice PDFs: fix being made.
 - Rounds 7 and 8: designer notes written.
 
 Designer ideas outside the 200, waiting for the owner: read my form's rules, what changed on my form, signature size check, two-person check, paper to calendar, call-out mode, hand-over slip, explain this file name, mixed photo sheet, words to message, saved searches, matches as a table, leaving reminder, doubtful numbers first, one total across several statements, one saved list of people, roll-call sheet, printed collection round.

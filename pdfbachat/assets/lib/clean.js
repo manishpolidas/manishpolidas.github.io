@@ -37,7 +37,7 @@ const sum = (l) => l.reduce((a, x) => a + x[1], 0);
 const DESK = ["pdfbachat", "hand"], BOARD = ["pdfbachat-board", "kv"], PLACE = /^pb-(?:read|view)-[0-9a-f]{16}$/;
 /** key: [what to call it, the pages that hold it in memory and could write it back] */
 const NAMES = {
-  "pb-desk": [() => "the time you last used the desk"], "pb-versions": [() => "a list of earlier versions"], "pb-tabs": [() => "a note of when each tab was left"], "pb-off": [() => "which desk papers were ticked"],
+  "pb-desk": [() => "small notes about the desk"], "pb-versions": [() => "a list of earlier versions"], "pb-tabs": [() => "small notes about the desk"], "pb-off": [() => "which desk papers were ticked"],
   "pb-cv": [() => "resume", ["resume-builder"]], "pdfbachat-doc": [() => "document draft", ["create-pdf"]], "pb-hand": [(v) => (many(v) ? plural(many(v), "letter") + " in your handwriting" : "an empty list of handwritten letters"), ["text-to-handwriting", "pdf-to-handwriting"]],
   "pdfbachat.signature": [(v) => [v?.sign && "signature", Object.keys(v || {}).some((k) => k !== "sign") && "initials"].filter(Boolean).join(" and ") || "signature", ["sign-pdf", "edit-pdf"]],
   "pb-bubble": [() => "answer sheet draft with its key", ["answer-sheet"]],
@@ -50,10 +50,10 @@ const NAMES = {
   "pb-letters": [(v) => (v?.list ? "form letter draft with its list" : "form letter draft"), ["form-letters"]],
   "pb-cert": [() => "certificate draft with its names", ["certificates"]],
   "pb-packs": [(v) => plural(many(v), "upload list"), ["upload-pack"]], "pb-recipes": [(v) => plural(many(v), "workflow recipe"), ["workflow"]], "pb-gemini-key": [() => "Google Gemini key", ["summarize-pdf", "chat-with-pdf", "translate-pdf", "flashcards-from-pdf"]],
-  "pb-fav": [(v) => plural(many(v), "favourite")], "pb-rec": [(v) => plural(many(v), "recent tool")], "pb-task": [() => "the task you last started from"], "pb-last": [(v) => "last settings of " + plural(many(v), "tool")], "pb-ocr-lang": [() => "language of your scans"], "pb-marks": [() => "what your highlight colours mean"], "pb-theme": [() => "light or dark choice"],
+  "pb-fav": [(v) => plural(many(v), "favourite")], "pb-rec": [(v) => plural(many(v), "recent tool")], "pb-task": [() => "the task you last started from"], "pb-last": [(v) => many(v) > 0 && "last settings of " + plural(many(v), "tool")], "pb-ocr-lang": [() => "language of your scans"], "pb-marks": [() => "what your highlight colours mean"], "pb-theme": [() => "light or dark choice"],
 };
 const keysOf = (list, more) => { const s = box(), v = []; for (let i = 0; i < s.length; i++) if (list.includes(s.key(i)) || more?.test(s.key(i))) v.push(s.key(i)); return v; };
-const saidOf = (keys) => [...new Set(keys.filter((k) => NAMES[k]).map((k) => { let raw = null; try { raw = local()?.getItem(k) ?? session()?.getItem(k); } catch {} return NAMES[k][0](parse(raw)); }))];
+const saidOf = (keys) => [...new Set(keys.filter((k) => NAMES[k]).map((k) => { let raw = null; try { raw = local()?.getItem(k) ?? session()?.getItem(k); } catch {} return NAMES[k][0](parse(raw)); }))].filter(Boolean);
 /** Kept under a name: in this browser, and for some also in this tab only. */
 const named = (list, tab = [], more) => ({
   list, tab, more,

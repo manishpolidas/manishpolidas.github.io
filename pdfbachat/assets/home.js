@@ -33,7 +33,7 @@ function draw() {
   const n = papers.length; if (n === 1) papers[0].off = false;
   document.body.classList.toggle("has", !!n); paper.classList.toggle("full", !!n);
   $("#papers").hidden = keepBox.hidden = !n; $("#open span").textContent = n ? "Add more" : "Open";
-  $("#papers").replaceChildren(...papers.map((p) => {
+  $("#papers").replaceChildren(...(n > 2 && !all && innerWidth < 760 ? [...papers].sort((a, b) => !!a.off - !!b.off) : papers).map((p) => { // the ticked ones first, when only two show
     p.pic ||= el("em", {}, (p.f.name.split(".").pop() || "").slice(0, 4).toUpperCase()); if (!p.asked) { p.asked = 1; peeks = peeks.then(() => papers.includes(p) && Promise.race([peek(p), new Promise((r) => setTimeout(r, 15000))])); }
     const name = el("span", {}, p.f.name, el("small", {}, size(p.f.size))), x = el("button.ib", { type: "button", "aria-label": "Remove " + p.f.name, onclick: () => { const i = papers.indexOf(p); papers.splice(i, 1); draw(); ($$("#papers .ib")[Math.min(i, papers.length - 1)] || $("#open")).focus(); V?.forget([p]); later(() => store?.del(p.key)); } }, "×"), old = V?.has(p.f) && el("button.lnk.vr-p", { type: "button", "aria-label": "Earlier versions of " + p.f.name, onclick: () => older(p) }, "Earlier versions");
     if (n < 2) return el("li", {}, p.pic, name, old, x);
@@ -43,11 +43,16 @@ function draw() {
   $("#papers").classList.toggle("dk-all", all); if (n > 2) $("#papers").append(el("li.dk-more", {}, el("button.lnk", { type: "button", "aria-expanded": String(all), onclick: () => { all = !all; draw(); $("#papers .dk-more button").focus({ preventScroll: true }); } }, all ? "Show less" : `and ${n - 2} more`)));
   state();
 }
+/** The same file: its name, size, start and end. */
+async function same(a, b) { if (a.name !== b.name || a.size !== b.size) return false; const n = 65536, part = async (f) => new Uint8Array(await new Blob([f.slice(0, n), f.slice(-n)]).arrayBuffer()); try { const [x, y] = await Promise.all([part(a), part(b)]); return x.every((v, i) => v === y[i]); } catch { return false; } }
 /** The paper goes back to an earlier version, in its place. Undo brings the paper it was. */
 async function older(p) {
-  const got = await V.choose(p.f), i = papers.indexOf(p); if (!got || i < 0) return; const l = got.files.map((f, j) => ({ ...paperOf(store?.key(j) || uid(), f), off: p.off }));
-  papers.splice(got.more ? i + 1 : i, got.more ? 0 : 1, ...l); draw(); keep(); if (!got.more) later(() => store?.del(p.key)); $$("#papers .vr-p")[0]?.focus();
-  toast(got.say, { label: "Undo", run: () => { if (p.st === "kept" && !got.more) p.st = ""; const at = papers.indexOf(l[0]); papers = papers.filter((x) => !l.includes(x)); if (!got.more) papers.splice(Math.max(0, at), 0, p); draw(); keep(); later(async () => { for (const x of l) await store?.del(x.key); }); } });
+  const got = await V.choose(p.f); if (!got) return;
+  // A file that is still on the desk, such as one that was merged, is ticked there. It never comes a second time.
+  const there = new Map(), many = got.files.length > 1; if (many) for (const f of got.files) for (const q of papers) if (q !== p && ![...there.values()].includes(q) && (await same(q.f, f))) { there.set(f, q); break; }
+  const i = papers.indexOf(p); if (i < 0) return; const ticks = [...there.values()].map((q) => [q, q.off]), l = got.files.filter((f) => !there.has(f)).map((f, j) => ({ ...paperOf(store?.key(j) || uid(), f), off: p.off })); for (const [q] of ticks) q.off = false;
+  papers.splice(got.more ? i + 1 : i, got.more ? 0 : 1, ...l); draw(); keep(); if (!got.more) later(() => store?.del(p.key)); ($$("#papers .vr-p")[0] || $("#papers input, #papers button"))?.focus();
+  toast(!many ? got.say : `Went back to ${got.files.length === 2 ? got.files.map((f) => f.name).join(" and ") : `the ${got.files.length} files`}.`, { label: "Undo", run: () => { if (p.st === "kept" && !got.more) p.st = ""; const at = l.length ? papers.indexOf(l[0]) : i; papers = papers.filter((x) => !l.includes(x)); for (const [q, off] of ticks) q.off = off; if (!got.more) papers.splice(Math.max(0, at), 0, p); draw(); keep(); later(async () => { for (const x of l) await store?.del(x.key); }); } });
 }
 let all = false;
 /** Everything that follows from which papers are out and ticked. */

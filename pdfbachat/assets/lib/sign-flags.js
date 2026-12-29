@@ -94,13 +94,15 @@ export function flagTool(v) {
     types: { flag: { name: "Sign mark", view: look, fit, handles: [], props } }, defs: { flag: { k: "sign", text: wordFor("sign") } },
   };
 }
+/** The pages may be scrolled out of the window, above or below. */
+const bring = (ed) => { const t = ed.box.getBoundingClientRect().top; if (t < -4 || t > (innerWidth < 641 ? 8 : innerHeight * 0.4)) ed.box.scrollIntoView({ block: "start" }); };
 /** The list below the pages. */
 export function flagList(ed, v) {
   const box = el("section.sf-list", { hidden: true, "aria-label": "Sign marks" }); let was;
   const paint = () => {
     const l = ed.objs.filter((o) => o.t === "flag").sort((a, b) => a.p - b.p || a.y - b.y || a.x - b.x), key = l.map((o) => o.id + o.p + o.text).join(); if (key === was) return; was = key; box.hidden = !l.length; if (!l.length) return box.replaceChildren();
     box.replaceChildren(el("p.sf-n", { role: "status" }, el("b", {}, `${plural(l.length, "mark")} on ${plural(new Set(l.map((o) => o.p)).size, "page")}`)),
-      el("ul", {}, l.map((o) => el("li", {}, el("button.btn.ghost.small", { type: "button", onclick: () => { ed.setTool("select"); v.goto(o.p, o.y, o.x + o.w / 2); ed.pick(o.id); } }, el("bdi", {}, o.text), ` · page ${o.p + 1}`)))),
+      el("ul", {}, l.map((o) => el("li", {}, el("button.btn.ghost.small", { type: "button", onclick: () => { ed.setTool("select"); bring(ed); v.goto(o.p, o.y, o.x + o.w / 2); ed.pick(o.id); } }, el("span", {}, el("bdi", {}, o.text), ` · page ${o.p + 1}`))))),
       el("p.small", {}, "The marks show where to sign. They do not check who signs. Sign PDF takes them out of the signed copy. In other programs they are comments and can be deleted there."),
       el("p.acts", {}, el("button.btn.ghost.small", { type: "button", onclick: () => { ed.setTool("select"); ed.objs = ed.objs.filter((o) => o.t !== "flag"); ed.put(); ed.commit(); v.stage.focus({ preventScroll: true }); } }, l.length > 1 ? "Remove all marks" : "Remove the mark")));
   };
@@ -111,7 +113,7 @@ export const askCertified = () => dialog("This file is signed with a certificate
 
 /* ---------- Signing: from place to place ---------- */
 export function flagGuide(ed, v, { flags, boxes }, s3) {
-  const all = [...flags.map((f) => ({ ...f, ...spotOf(f), f })), ...boxes.map((b) => ({ ...b, bx: b, x: b.x + b.w / 2, y: b.y + b.h / 2 }))].sort((a, b) => a.p - b.p || a.y - b.y || a.x - b.x), n = all.length; let cur = -1, done = new Set(), forced = false;
+  const all = [...flags.map((f) => ({ ...f, ...spotOf(f), f })), ...boxes.map((b) => ({ ...b, bx: b, x: b.x + b.w / 2, y: b.y + b.h / 2 }))].sort((a, b) => a.p - b.p || a.y - b.y || a.x - b.x), n = all.length; let cur = -1, done = new Set(), forced = false, near = false;
   const room = (a) => (a.bx ? a.bx : { x: a.x - KINDS[a.k][2] / 2, y: a.y - 32, w: KINDS[a.k][2], h: 40 });
   /* what is on a place: each thing counts for the nearest one it touches */
   const check = () => {
@@ -142,7 +144,8 @@ export function flagGuide(ed, v, { flags, boxes }, s3) {
   };
   function goTo(i, move = true) {
     ed.stopEdit(); cur = i; const a = all[i]; paint(); if (!done.has(i)) ed.setTool({ date: "date", other: "text" }[a.k] || "select"); else ed.setTool("select");
-    if (move) { const p = v.pages[a.p], S = v.stage; S.scrollTo({ top: p.el.offsetTop + a.y * v.z - S.clientHeight / 2, left: Math.max(0, p.el.offsetLeft + a.x * v.z - S.clientWidth / 2) }); }
+    if (!move) return; bring(ed); if (!near && v.z < 0.6) v.setZoom(0.8); near = true; // on a phone the words are too small to read; "Fit" goes back
+    const p = v.pages[a.p], S = v.stage, t = S.getBoundingClientRect(), seen = Math.max(120, Math.min(t.bottom, innerHeight - 90) - Math.max(t.top, 0)), mid = a.f ? (a.x + a.f.x + a.f.w / 2) / 2 : a.x; S.scrollTo({ top: p.el.offsetTop + a.y * v.z - seen / 2, left: Math.max(0, p.el.offsetLeft + mid * v.z - S.clientWidth / 2) });
   }
   async function act() {
     const a = all[cur], r = room(a); if (!a || done.has(cur)) return;
@@ -165,7 +168,7 @@ export function flagGuide(ed, v, { flags, boxes }, s3) {
     async ask() {
       check(); const l = all.map((a, i) => [a, i]).filter(([, i]) => !done.has(i)); if (!l.length) return true; const one = l.length === 1;
       const go = await dialog(l.every(([a]) => a.k === "sign") ? `${plural(l.length, "place")} ${one ? "has" : "have"} no signature yet` : `${plural(l.length, "place")} ${one ? "is" : "are"} still empty`, el("ul.sf-e", {}, l.slice(0, 6).map(([a]) => el("li", {}, el("bdi", {}, a.text), `, page ${a.p + 1}`)), l.length > 6 && el("li", {}, `and ${l.length - 6} more`)), [{ label: "Save anyway", value: () => true }, { label: one ? "Go to it" : "Go to the first", ghost: true, value: () => 0 }]);
-      if (go === 0) { v.stage.scrollIntoView({ block: "center" }); goTo(l[0][1]); } return go === true;
+      if (go === 0) goTo(l[0][1]); return go === true;
     },
   };
 }

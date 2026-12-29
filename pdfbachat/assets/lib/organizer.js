@@ -1,5 +1,5 @@
 // Merge, organise, rotate and delete: the pages lie on the desk as papers, the ones you tap are "in your hand".
-import { $, $$, el, L, openJs, openLib, render, savePdf, out, stem, plural, embedPic, UserError, uid } from "./core.js";
+import { $, $$, el, L, openJs, openLib, render, savePdf, out, stem, plural, embedPic, UserError, uid, rangeName } from "./core.js";
 import { dropzone, results, meter, toast, busy } from "./ui.js";
 import { carry } from "./ops-pages.js";
 
@@ -120,9 +120,15 @@ function mount(root, tool) {
     go.disabled = true; m.set(0.05, "Saving…");
     try {
       const outs = await build();
-      m.done(); results(res, [outs], { note: `${plural(list.length, "page")} saved.` });
+      m.done(); results(res, [outs], { note: `${plural(list.length, "page")} saved.`, did: did() });
     } catch (e) { m.fail(e); }
     go.disabled = !list.length;
+  }
+  /** What was done, for the list of earlier versions: only when it was one plain thing, such as pages taken out. */
+  function did() {
+    const s = order.length === 1 && !list.some((p) => p.blank || p.img) && srcs.get(order[0]), ix = list.map((p) => p.i); if (!s || ix.some((x, k) => k && x <= ix[k - 1])) return;
+    const say = (l) => { const t = rangeName(l); return !t.endsWith("etc") && `${l.length > 1 ? "pages" : "page"} ${t.replaceAll("-", " to ").replaceAll("_", ", ")}`; }, out = Array.from({ length: s.js.numPages }, (_, i) => i).filter((i) => !ix.includes(i)), rot = list.filter((p) => p.rot).map((p) => p.i), t = !!out.length !== !!rot.length && say(out.length ? out : rot);
+    return t ? (out.length ? "Deleted " : rot.length === s.js.numPages ? "Turned all pages" : "Turned ") + (rot.length === s.js.numPages ? "" : t) : undefined;
   }
   async function build() {
     if (!list.length) throw new UserError("There are no pages left to save.");

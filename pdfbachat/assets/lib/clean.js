@@ -37,7 +37,7 @@ const sum = (l) => l.reduce((a, x) => a + x[1], 0);
 const DESK = ["pdfbachat", "hand"], BOARD = ["pdfbachat-board", "kv"], PLACE = /^pb-(?:read|view)-[0-9a-f]{16}$/;
 /** key: [what to call it, the pages that hold it in memory and could write it back] */
 const NAMES = {
-  "pb-desk": [() => "the time you last used the desk"], "pb-off": [() => "which desk papers were ticked"],
+  "pb-desk": [() => "the time you last used the desk"], "pb-versions": [() => "a list of earlier versions"], "pb-tabs": [() => "a note of when each tab was left"], "pb-off": [() => "which desk papers were ticked"],
   "pb-cv": [() => "resume", ["resume-builder"]], "pdfbachat-doc": [() => "document draft", ["create-pdf"]], "pb-hand": [(v) => (many(v) ? plural(many(v), "letter") + " in your handwriting" : "an empty list of handwritten letters"), ["text-to-handwriting", "pdf-to-handwriting"]],
   "pdfbachat.signature": [(v) => [v?.sign && "signature", Object.keys(v || {}).some((k) => k !== "sign") && "initials"].filter(Boolean).join(" and ") || "signature", ["sign-pdf", "edit-pdf"]],
   "pb-bubble": [() => "answer sheet draft with its key", ["answer-sheet"]],
@@ -60,7 +60,7 @@ const named = (list, tab = [], more) => ({
   read() { const got = keysOf(list, more), here = tab.filter((k) => { try { return session()?.getItem(k) != null; } catch { return false; } }), n = more ? got.filter((k) => more.test(k)).length : 0; return [...saidOf([...new Set([...got, ...here])]), ...(n ? ["your place in " + plural(n, "file")] : [])]; },
   wipe() { for (const k of keysOf(list, more)) box().removeItem(k); for (const k of tab) try { session()?.removeItem(k); } catch {} },
 });
-const desk = named(["pb-desk"], ["pb-off"]), drafts = named(["pb-cv", "pdfbachat-doc", "pb-hand", "pb-cert", "pb-letters", "pb-bubble", "pb-front", "pb-cover"]), sign = named(["pdfbachat.signature"]), prefs = named(["pb-packs", "pb-paper", "pb-limits", "pb-slides", "pb-labels", "pb-recipes", "pb-gemini-key", "pb-fav", "pb-rec", "pb-task", "pb-last", "pb-ocr-lang", "pb-marks", "pb-theme"], ["pb-gemini-key"], PLACE);
+const desk = named(["pb-desk", "pb-tabs"], ["pb-off", "pb-versions"]), drafts = named(["pb-cv", "pdfbachat-doc", "pb-hand", "pb-cert", "pb-letters", "pb-bubble", "pb-front", "pb-cover"]), sign = named(["pdfbachat.signature"]), prefs = named(["pb-packs", "pb-paper", "pb-limits", "pb-slides", "pb-labels", "pb-recipes", "pb-gemini-key", "pb-fav", "pb-rec", "pb-task", "pb-last", "pb-ocr-lang", "pb-marks", "pb-theme"], ["pb-gemini-key"], PLACE);
 /** Bills and invoices: count is what has to be typed to remove them without a backup. */
 const book = (key, file, screen, what, fits) => ({
   key, file, screen, fits, keep: true, named: { list: [key], tab: [] },
@@ -76,9 +76,9 @@ const aiFiles = async () => (await Promise.all(AI.map(async (n) => (await cached
 const COPY = /^pdfbachat-([0-9a-f]{8}|engines-\d+)$/, copies = async () => { if (!window.caches) return []; try { return (await caches.keys()).filter((k) => COPY.test(k)); } catch { throw BLOCKED; } };
 const helper = async () => { try { return (await navigator.serviceWorker?.getRegistrations())?.filter((r) => r.scope === location.origin + base()) || []; } catch { return []; } };
 const GROUPS = [
-  { id: "desk", name: "Desk papers", on: true, named: desk, async read() {
-    const v = await rows(DESK), p = v.filter(([k]) => String(k).startsWith("desk:")), next = v.filter(([k]) => k === "next").flatMap(([, x]) => x.files || []), odd = v.length - p.length - (v.some(([k]) => k === "next") ? 1 : 0);
-    return [p.length && `${plural(p.length, "paper")} (${size(p.reduce((a, [, x]) => a + (x.blob?.size || 0), 0))})`, next.length && `${plural(next.length, "file")} on the way to another tool`, odd && plural(odd, "other record"), ...desk.read()].filter(Boolean);
+  { id: "desk", name: "Desk papers and earlier versions", on: true, named: desk, async read() {
+    const v = await rows(DESK), p = v.filter(([k]) => String(k).startsWith("desk:")), next = v.filter(([k]) => k === "next").flatMap(([, x]) => x.files || []), old = v.filter(([k]) => String(k).startsWith("ver:")), odd = v.length - p.length - old.length - (v.some(([k]) => k === "next") ? 1 : 0);
+    return [p.length && `${plural(p.length, "paper")} (${size(p.reduce((a, [, x]) => a + (x.blob?.size || 0), 0))})`, old.length && `${plural(old.length, "file")} of earlier versions (${size(old.reduce((a, [, x]) => a + (x.blob?.size || 0), 0))})`, next.length && `${plural(next.length, "file")} on the way to another tool`, odd && plural(odd, "other record"), ...desk.read()].filter(Boolean);
   }, async wipe() { await dropDb(DESK); try { box().setItem("pb-desk", Date.now()); } catch {} desk.wipe(); } }, // the write tells a desk in another tab to look again
   { id: "drafts", name: "Drafts and drawings", on: true, named: drafts, dbs: [BOARD[0]], pages: ["whiteboard"], async read() {
     const v = await rows(BOARD), n = (k) => (v.find((x) => x[0] === k)?.[1]?.o || []).filter((o) => o && !o.del).length;

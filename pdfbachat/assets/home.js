@@ -3,7 +3,7 @@ import { $, $$, el, L, openJs, render, size, plural, uid } from "./lib/core.js";
 import * as ui from "./lib/ui.js";
 const { handTo, handed, toast } = ui, store = ui.desk; // store is missing for a few minutes after an update, when an older ui.js is still cached
 const base = document.documentElement.dataset.base, desk = $("#desk"), paper = $("#paper"), pick = $("#pick"), say = $("#hand"), fine = matchMedia("(hover:hover) and (pointer:fine)").matches, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-let papers = [], held = null, ghost = null, tasks;
+let V = null, papers = [], held = null, ghost = null, tasks;
 
 /* What each tool can open, by kind of file. Kinds not named here go to any tool in ANY. */
 const EXT = { pdf: "pdf", jpg: "pic", jpeg: "pic", png: "pic", webp: "pic", gif: "pic", bmp: "pic", svg: "pic", heic: "pic", avif: "pic", docx: "word", xlsx: "excel", pptx: "slides", csv: "csv", tsv: "csv", html: "html", htm: "html", md: "md", txt: "txt", epub: "epub", mp3: "sound", m4a: "sound", wav: "sound", ogg: "sound", webm: "sound" };
@@ -18,7 +18,7 @@ const names = () => tools.p ||= fetch(base + "tools.json").then((r) => r.json())
 
 /* ---------- Papers ---------- */
 // p: {key, f, k: kind, off: not ticked, st: "" | kept | over | full | gone, pic, tips}
-const on = () => papers.filter((p) => !p.off), paperOf = (key, f) => ({ key, f, k: kind(f), off: offs().includes(key), st: "" });
+const on = () => papers.filter((p) => !p.off), paperOf = (key, f) => (V?.know(key, f), { key, f, k: kind(f), off: offs().includes(key), st: "" });
 function put(list, quiet) {
   const fs = [...list].filter((f) => f.size); if (!fs.length) return;
   fs.forEach((f, i) => papers.push(paperOf(store?.key(i) || uid(), f))); keep();
@@ -27,7 +27,7 @@ function put(list, quiet) {
 }
 const keepSay = el("p.small", { role: "status" }), keepBox = el("div.dk-keep", { hidden: true }, keepSay, el("button.lnk", { type: "button", onclick: clear }, "Clear the desk"), el("a.small", { href: base + "clear-browser/" }, "On a shared computer? Clear everything"));
 /* Clearing deletes at once. Undo puts the papers back from this page's memory, so leaving the page leaves nothing behind. */
-function clear() { const l = papers; papers = []; draw(); $("#open").focus(); later(() => store?.clear()); toast("The desk is clear.", { label: "Undo", run: () => { for (const p of l) if (p.st === "kept") p.st = ""; papers = l.concat(papers); draw(); keep(); $("#papers input, #papers button")?.focus(); } }); }
+function clear() { const l = papers; papers = []; draw(); $("#open").focus(); const back = V?.forget(l, true); later(() => store?.clear()); toast("The desk is clear.", { label: "Undo", run: async () => { (await (await back)?.());  for (const p of l) if (p.st === "kept") p.st = ""; papers = l.concat(papers); draw(); keep(); $("#papers input, #papers button")?.focus(); } }); }
 $("#paper .pb").after(keepBox);
 function draw() {
   const n = papers.length; if (n === 1) papers[0].off = false;
@@ -35,13 +35,19 @@ function draw() {
   $("#papers").hidden = keepBox.hidden = !n; $("#open span").textContent = n ? "Add more" : "Open";
   $("#papers").replaceChildren(...papers.map((p) => {
     p.pic ||= el("em", {}, (p.f.name.split(".").pop() || "").slice(0, 4).toUpperCase()); if (!p.asked) { p.asked = 1; peeks = peeks.then(() => papers.includes(p) && Promise.race([peek(p), new Promise((r) => setTimeout(r, 15000))])); }
-    const name = el("span", {}, p.f.name, el("small", {}, size(p.f.size))), x = el("button.ib", { type: "button", "aria-label": "Remove " + p.f.name, onclick: () => { const i = papers.indexOf(p); papers.splice(i, 1); draw(); ($$("#papers .ib")[Math.min(i, papers.length - 1)] || $("#open")).focus(); later(() => store?.del(p.key)); } }, "×");
-    if (n < 2) return el("li", {}, p.pic, name, x);
-    return el("li", {}, el("label.dk-use", {}, el("input", { type: "checkbox", checked: !p.off, "aria-label": "Use " + p.f.name, onchange: (e) => { p.off = !e.target.checked; state(); } }), p.pic, name), x);
+    const name = el("span", {}, p.f.name, el("small", {}, size(p.f.size))), x = el("button.ib", { type: "button", "aria-label": "Remove " + p.f.name, onclick: () => { const i = papers.indexOf(p); papers.splice(i, 1); draw(); ($$("#papers .ib")[Math.min(i, papers.length - 1)] || $("#open")).focus(); V?.forget([p]); later(() => store?.del(p.key)); } }, "×"), old = V?.has(p.f) && el("button.lnk.vr-p", { type: "button", "aria-label": "Earlier versions of " + p.f.name, onclick: () => older(p) }, "Earlier versions");
+    if (n < 2) return el("li", {}, p.pic, name, old, x);
+    return el("li", {}, el("label.dk-use", {}, el("input", { type: "checkbox", checked: !p.off, "aria-label": "Use " + p.f.name, onchange: (e) => { p.off = !e.target.checked; state(); } }), p.pic, name), old, x);
   }));
   // On a phone two papers show, so that the tools stay near.
   $("#papers").classList.toggle("dk-all", all); if (n > 2) $("#papers").append(el("li.dk-more", {}, el("button.lnk", { type: "button", "aria-expanded": String(all), onclick: () => { all = !all; draw(); $("#papers .dk-more button").focus({ preventScroll: true }); } }, all ? "Show less" : `and ${n - 2} more`)));
   state();
+}
+/** The paper goes back to an earlier version, in its place. Undo brings the paper it was. */
+async function older(p) {
+  const got = await V.choose(p.f), i = papers.indexOf(p); if (!got || i < 0) return; const l = got.files.map((f, j) => ({ ...paperOf(store?.key(j) || uid(), f), off: p.off }));
+  papers.splice(got.more ? i + 1 : i, got.more ? 0 : 1, ...l); draw(); keep(); if (!got.more) later(() => store?.del(p.key)); $$("#papers .vr-p")[0]?.focus();
+  toast(got.say, { label: "Undo", run: () => { if (p.st === "kept" && !got.more) p.st = ""; const at = papers.indexOf(l[0]); papers = papers.filter((x) => !l.includes(x)); if (!got.more) papers.splice(Math.max(0, at), 0, p); draw(); keep(); later(async () => { for (const x of l) await store?.del(x.key); }); } });
 }
 let all = false;
 /** Everything that follows from which papers are out and ticked. */
@@ -231,10 +237,11 @@ import("./tasks.js").then((m) => { tasks = m.start(takes); tasks(on().map((p) =>
 const open = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d?.matches?.(".drawers details")) { d.open = true; d.scrollIntoView(); } };
 addEventListener("hashchange", open); open();
 
+quiet(async () => { V = await ui.vers?.(); });
 /* Papers from last time, then anything a tool put on the desk. Its results are ticked, the papers from before are not. */
 quiet(() => sync(true)); quiet(async () => { const fs = await handed(); if (!fs.length) return; for (const p of papers) p.off = true; put(fs, true); });
 // Back to a page the browser had set aside: the tool in the hand goes back, the papers stay unless their hour is over.
-addEventListener("pageshow", (e) => { if (e.persisted) { drop(); quiet(() => sync(true)); } });
+addEventListener("pageshow", (e) => { if (e.persisted) { drop(); quiet(async () => { V ||= await ui.vers?.(); }); quiet(() => sync(true)); } });
 addEventListener("pb-tidy", () => quiet(() => sync()));
 addEventListener("storage", (e) => { if (e.key === "pb-desk") quiet(() => sync()); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) quiet(() => sync()); });

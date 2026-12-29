@@ -1,0 +1,12 @@
+/* Graph and practice paper: pictures of the papers in one row, choices left and the whole sheet right. */
+.pp-kinds{display:flex;gap:10px;margin:12px -6px 0;padding:6px;overflow-x:auto;scrollbar-width:thin}
+.pp-kinds button{flex:1 0 96px;display:grid;justify-items:center;gap:8px;padding:10px 6px;border:1.5px solid var(--rule);border-radius:12px;background:var(--face);color:var(--ink);font:600 15px/1.2 var(--f);cursor:pointer}.pp-kinds button:hover{border-color:var(--ink)}.pp-kinds button[aria-pressed=true]{background:var(--ink);color:var(--onInk);border-color:var(--ink)}
+.pp-kinds svg{width:64px;height:48px;background:#fff;border-radius:3px;box-shadow:0 0 0 1px var(--hair)}
+.pp-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px;align-items:start;margin-top:14px}.pp-set{grid-area:1/1}.pp-see{grid-area:1/2;position:sticky;top:12px}
+.pp-tray{display:grid;place-items:safe center;height:min(600px,calc(100vh - 230px));min-height:320px;padding:16px;background:var(--tray);border-radius:var(--br);overflow:hidden}.pp-tray.near{overflow:auto;overscroll-behavior:contain}.pp-tray canvas{display:block;background:#fff}
+.pp-cap{display:flex;gap:4px 14px;align-items:center;justify-content:space-between;margin-top:8px}.pp-cap p{margin:0;flex:1;font-size:15px}
+.pp-set h3{font-size:18px;margin:4px 0 0}.pp-need{margin-bottom:12px;padding-bottom:14px;border-bottom:1px solid var(--hair)}.pp-need .small{margin:8px 0 0}
+.pp-num{padding:10px 0;border-bottom:1px solid var(--hair)}.pp-num .fld{padding:0;border:0}.pp-num .tools{padding:8px 0 0}.pp-num .bad{margin:6px 0 0}.pp-in{display:flex;gap:8px;align-items:center}.pp-in span{flex:none;color:var(--muted)}
+.pp-set details .flds .fld:last-child{border-bottom:0}.pp-weak{margin:10px 0 0}.pp .run p.small{margin:8px 0 0;color:#DCE3FF}
+@media(pointer:coarse){.pp .btn.small{min-height:44px}}
+@media(max-width:860px){.pp-two{grid-template-columns:minmax(0,1fr);gap:18px}.pp-set,.pp-see{grid-area:auto;position:static}.pp-tray{height:min(400px,60vh);min-height:260px;padding:10px}.pp-kinds button{flex-basis:88px}}

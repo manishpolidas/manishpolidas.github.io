@@ -41,6 +41,7 @@ const NAMES = {
   "pb-cv": [() => "resume", ["resume-builder"]], "pdfbachat-doc": [() => "document draft", ["create-pdf"]], "pb-hand": [(v) => (many(v) ? plural(many(v), "letter") + " in your handwriting" : "an empty list of handwritten letters"), ["text-to-handwriting", "pdf-to-handwriting"]],
   "pdfbachat.signature": [(v) => [v?.sign && "signature", Object.keys(v || {}).some((k) => k !== "sign") && "initials"].filter(Boolean).join(" and ") || "signature", ["sign-pdf", "edit-pdf"]],
   "pb-bubble": [() => "answer sheet draft with its key", ["answer-sheet"]],
+  "pb-paper": [() => "your last practice paper", ["practice-paper"]],
   "pb-front": [(v) => "front page details" + (many(v?.subjects) ? " and " + plural(many(v.subjects), "subject") : ""), ["front-page"]],
   "pb-limits": [(v) => plural(many(v), "set") + " of form limits", ["compress-image", "photo-fitter", "signature-cleaner"]],
   "pb-slides": [() => "choices for notes beside slides", ["slide-notes"]],
@@ -59,7 +60,7 @@ const named = (list, tab = [], more) => ({
   read() { const got = keysOf(list, more), here = tab.filter((k) => { try { return session()?.getItem(k) != null; } catch { return false; } }), n = more ? got.filter((k) => more.test(k)).length : 0; return [...saidOf([...new Set([...got, ...here])]), ...(n ? ["your place in " + plural(n, "file")] : [])]; },
   wipe() { for (const k of keysOf(list, more)) box().removeItem(k); for (const k of tab) try { session()?.removeItem(k); } catch {} },
 });
-const desk = named(["pb-desk"], ["pb-off"]), drafts = named(["pb-cv", "pdfbachat-doc", "pb-hand", "pb-cert", "pb-letters", "pb-bubble", "pb-front", "pb-cover"]), sign = named(["pdfbachat.signature"]), prefs = named(["pb-packs", "pb-limits", "pb-slides", "pb-labels", "pb-recipes", "pb-gemini-key", "pb-fav", "pb-rec", "pb-task", "pb-last", "pb-ocr-lang", "pb-marks", "pb-theme"], ["pb-gemini-key"], PLACE);
+const desk = named(["pb-desk"], ["pb-off"]), drafts = named(["pb-cv", "pdfbachat-doc", "pb-hand", "pb-cert", "pb-letters", "pb-bubble", "pb-front", "pb-cover"]), sign = named(["pdfbachat.signature"]), prefs = named(["pb-packs", "pb-paper", "pb-limits", "pb-slides", "pb-labels", "pb-recipes", "pb-gemini-key", "pb-fav", "pb-rec", "pb-task", "pb-last", "pb-ocr-lang", "pb-marks", "pb-theme"], ["pb-gemini-key"], PLACE);
 /** Bills and invoices: count is what has to be typed to remove them without a backup. */
 const book = (key, file, screen, what, fits) => ({
   key, file, screen, fits, keep: true, named: { list: [key], tab: [] },
@@ -91,6 +92,7 @@ const GROUPS = [
   { id: "bills", name: "Shop bills", pages: ["pos-billing"], ...book("pb-pos", "shop-backup.json", "Shop billing", (v) => [[v.bills.length, "bill"], [v.items.length, "item"]], (v) => row(v) && list(v.items, v.bills) && [...v.items, ...v.bills].every(row)) },
   { id: "invoices", name: "GST invoices", pages: ["gst-invoice"], ...book("pb-inv", "invoice-backup.json", "this page", (v) => [[v.reg.length, "invoice"], [v.buyers.length, "saved customer"]], (v) => row(v) && row(v.seller) && list(v.reg, v.buyers) && v.buyers.every(row) && v.reg.every((r) => row(r) && typeof r.no === "string" && Array.isArray(r.rates))) },
   { id: "dues", name: "Dues book", pages: ["dues-book"], ...book("pb-dues", "dues-backup.json", "Customer dues book", (v) => [[v.people?.length || 0, "customer"], [v.log?.length || 0, "record"]], duesFit) },
+  { id: "menu", name: "Shop price list", pages: ["price-list"], ...book("pb-menu", "price-list-backup.json", "Price list and menu maker", (v) => [[(v.rows || []).filter((r) => r.p).length, "price"]], (v) => row(v) && v.app === "pb-menu" && list(v.rows) && v.rows.every((r) => row(r) && typeof r.t === "string" && typeof r.p === "string")) },
   { id: "ai", name: "Downloaded speech files", big: "Big files from huggingface.co that turn speech into text and text into speech. Nothing of yours is in them. Without them, those tools download them again.", async read() {
     if (!window.caches) return []; const by = {}; for (const [r, n] of await aiFiles()) { const k = modelOf(r.url)?.[1] || "the program that runs them"; by[k] = (by[k] || 0) + n; } return Object.entries(by).map(([k, n]) => `${k} ${size(n)}`);
   }, async wipe() { for (const [r, , n] of await aiFiles()) await (await caches.open(n)).delete(r, { ignoreVary: true }); } },
@@ -131,7 +133,7 @@ function mount(root) {
   const h = el("h2", { tabindex: "-1" }, "What this site kept here"), body = el("div", {}, el("p", { role: "status" }, "Looking…")), m = meter(), res = el("div.plate.out", { hidden: true }), warn = el("p.cl-undo", {}, "There is no undo."), go = el("button.btn", { type: "button", disabled: true, onclick: run }, "Remove");
   const runBox = el("section.step.run", { hidden: true }, warn, el("p.acts", {}, go), m.box);
   const dz = dropzone({ accept: ".json", raw: true, small: true, label: "Choose a backup file", onfiles: ([x]) => restore(x.file) }), said = el("p.note", { role: "status", hidden: true });
-  const back = el("details.cl-back", {}, el("summary", {}, "Put a bills, invoices or dues backup back"), dz.box, said);
+  const back = el("details.cl-back", {}, el("summary", {}, "Put a bills, invoices, dues or price list backup back"), dz.box, said);
   root.append(el("div.plate.work.cl", {}, el("section.step", {}, h, body), el("section.step", {}, back), runBox), res);
 
   const has = (id) => state[id]?.parts.length || state[id]?.err === HELD, chosen = () => GROUPS.filter((g) => ticks[g.id] && has(g.id));
@@ -146,7 +148,7 @@ function mount(root) {
       shut.length && el("p.bad", { role: "alert" }, shut.length === GROUPS.length || !any ? "This browser does not let this page look at what is kept, so nothing can be shown or removed here. A private window or a setting that blocks site data can cause this. You can clear site data in the browser’s own settings." : `This browser did not let this page look at: ${shut.map(low).join(", ")}. Something may still be there.`),
       !any && !shut.length && el("p.cl-none", {}, "This site has kept nothing here."),
       mine.length && el("p.small", {}, "Untick what you want to keep."), mine.length && el("ul.cl-list", {}, mine),
-      keep.length && el("h3", {}, "Bills, invoices and dues"), keep.length && el("p.small", {}, "Not ticked, because this browser may have the only copy. Ticking one offers a backup first."), keep.length && el("ul.cl-list", {}, keep),
+      keep.length && el("h3", {}, "Bills, invoices, dues and prices"), keep.length && el("p.small", {}, "Not ticked, because this browser may have the only copy. Ticking one offers a backup first."), keep.length && el("ul.cl-list", {}, keep),
       big.length && el("h3", {}, "Downloads that belong to the site"), big.length && el("ul.cl-list", {}, big),
     ].filter(Boolean));
     if (at) body.querySelector(`[data-g="${at}"]`)?.focus();
@@ -175,7 +177,7 @@ function mount(root) {
   async function restore(f) {
     const say = (t, bad) => { said.textContent = t; said.hidden = false; said.classList.toggle("bad", !!bad); };
     try {
-      const v = parse((await f.text()).replace(/^\ufeff/, "")), g = GROUPS.find((x) => x.keep && x.fits(v)); if (!g) throw new UserError("That is not a backup of shop bills, invoices or dues from this site.");
+      const v = parse((await f.text()).replace(/^\ufeff/, "")), g = GROUPS.find((x) => x.keep && x.fits(v)); if (!g) throw new UserError("That is not a backup of shop bills, invoices, dues or a price list from this site.");
       const old = g.raw(); if (old != null && g.about(old).parts.length && !(await dialog("Replace what is here?", el("p", {}, `${g.name} in this browser: ${g.about(old).parts.join(", ")}. The backup has ${g.about(JSON.stringify(v)).parts.join(", ") || "only your details"}, and takes their place.`), [{ label: "Replace", value: () => true }, { label: "Cancel", ghost: true, value: () => null }]))) return;
       const raw = JSON.stringify(v); try { box().setItem(g.key, raw); } catch { throw new UserError("This browser did not let the backup be saved. Its storage may be full or turned off."); }
       if (g.raw() !== raw) throw new UserError("The backup could not be put back."); gone.delete(g.id); await refresh(); say(`${g.name} put back: ${g.about(raw).parts.join(", ") || "your details"}.`);

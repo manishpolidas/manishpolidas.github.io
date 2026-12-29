@@ -49,14 +49,20 @@ function draw() {
   if (sorting) { $("#papers").before(sorter); S.draw(); return state(); }
   $("#papers").replaceChildren(...(n > 2 && !all && innerWidth < 760 ? [...papers].sort((a, b) => !!a.off - !!b.off) : papers).map((p) => { // the ticked ones first, when only two show
     const name = el("span", {}, p.f.name, el("small", {}, size(p.f.size))), x = el("button.ib", { type: "button", "aria-label": "Remove " + p.f.name, onclick: () => away(p) }, "×"), old = V?.has(p.f) && el("button.lnk.vr-p", { type: "button", "aria-label": "Earlier versions of " + p.f.name, onclick: () => older(p) }, "Earlier versions");
-    if (n < 2) return el("li", {}, p.pic, name, old, x);
-    return el("li", {}, el("label.dk-use", {}, el("input", { type: "checkbox", checked: !p.off, "aria-label": "Use " + p.f.name, onchange: (e) => { p.off = !e.target.checked; state(); } }), p.pic, name), old, x);
+    if (n < 2) return el("li", {}, picOf(p), name, old, x); const id = "u" + p.key;
+    return el("li", {}, el("label.dk-use.pki-tick", {}, el("input", { type: "checkbox", id, checked: !p.off, "aria-label": "Use " + p.f.name, onchange: (e) => { p.off = !e.target.checked; state(); } })), picOf(p), el("label.dk-use.pki-name", { for: id }, name), old, x);
   }));
   // On a phone two papers show, so that the tools stay near.
   $("#papers").classList.toggle("dk-all", all); if (n > 2) $("#papers").append(el("li.dk-more", {}, el("button.lnk", { type: "button", "aria-expanded": String(all), onclick: () => { all = !all; draw(); $("#papers .dk-more button").focus({ preventScroll: true }); } }, all ? "Show less" : `and ${n - 2} more`)));
   if (n > 2 && small.matches) $("#papers .dk-more").append(sorter); else $("#papers").before(sorter); // on a phone it needs no line of its own
   state();
 }
+/* The picture in a row opens the paper large. */
+let Pk = null; const lookAt = (p) => `Look at ${p.f.name}` + (p.pages ? `, page 1 of ${p.pages}` : "");
+const picOf = (p) => (p.look = el("button.pki-pic", { type: "button", "aria-label": lookAt(p), "aria-haspopup": "dialog", onclick: async () => {
+  try { Pk ||= await import("./lib/peek.js"); } catch { return toast("This part did not load. Check your connection and try again."); }
+  Pk.peek(p, { list: () => papers, from: (q) => q.look, use: (q) => { q.off = false; draw(); }, remove: away, tool: (id, n, q) => use({ dataset: { t: id, n }, only: [q], href: base + id + "/" }) });
+} }, p.pic));
 /** The same file: its name, size, start and end. */
 async function same(a, b) { if (a.name !== b.name || a.size !== b.size) return false; const n = 65536, part = async (f) => new Uint8Array(await new Blob([f.slice(0, n), f.slice(-n)]).arrayBuffer()); try { const [x, y] = await Promise.all([part(a), part(b)]); return x.every((v, i) => v === y[i]); } catch { return false; } }
 /** The paper goes back to an earlier version, in its place. Undo brings the paper it was. */
@@ -73,7 +79,7 @@ let all = false; const small = matchMedia("(max-width:759px)"); small.addEventLi
 function state() {
   const ps = on(); try { sessionStorage["pb-off"] = JSON.stringify(papers.filter((p) => p.off).map((p) => p.key)); } catch {}
   for (const a of $$(".tools9 a")) a.classList.toggle("no", !!ps.length && !ps.some((p) => takes(a.dataset.t, p.k)));
-  fits(); hint(); said(); O?.show(ps, papers, takes, names); tasks?.(ps.map((p) => p.k)); steps?.(ps, papers.length);
+  fits(); hint(); said(); Pk?.fresh(); O?.show(ps, papers, takes, names); tasks?.(ps.map((p) => p.k)); steps?.(ps, papers.length);
 }
 function offs() { try { return JSON.parse(sessionStorage["pb-off"] || "[]"); } catch { return []; } }
 
@@ -145,9 +151,9 @@ async function peek(p) {
     if (p.k === "pic") src = URL.createObjectURL(p.f);
     else if (p.k === "pdf" && p.f.size < 4e7) {
       const b = new Uint8Array(await p.f.arrayBuffer()); let d;
-      try { d = await openJs(b); } catch (e) { p.tips = e?.name === "PasswordException" ? ["locked"] : e?.name === "InvalidPDFException" && new TextDecoder("latin1").decode(b.subarray(0, 1024)).includes("%PDF-") ? ["broken"] : []; fits(); return; }
+      try { d = await openJs(b); } catch (e) { p.tips = e?.name === "PasswordException" ? ["locked"] : e?.name === "InvalidPDFException" && new TextDecoder("latin1").decode(b.subarray(0, 1024)).includes("%PDF-") ? ["broken"] : []; if (p.tips[0] === "locked") p.pic.classList.add("pki-lock"); fits(); return; }
       try {
-        const pg = await d.getPage(1), v = pg.getViewport({ scale: 1 }); p.pages = d.numPages;
+        const pg = await d.getPage(1), v = pg.getViewport({ scale: 1 }); p.pages = d.numPages; p.look?.setAttribute("aria-label", lookAt(p));
         src = (await render(pg, { scale: 104 / Math.max(v.width, v.height) })).toDataURL("image/jpeg", 0.8);
         p.tips = await look(pg, v).catch(() => []); fits();
       } finally { d.loadingTask.destroy(); }
@@ -292,6 +298,7 @@ addEventListener("hashchange", open); open();
 quiet(async () => { V = await ui.vers?.(); });
 /* The order comes before the papers. Without it the desk works as ever. */
 quiet(async () => { K = await import("./lib/stack.js"); S = K.stack({ ul: $("#papers"), papers: () => papers, set: inOrder, undo: (t, run) => toast(t, run && { label: "Undo", run }), done: () => { sorting = false; draw(); paper.scrollIntoView({ block: "nearest", behavior: "instant" }); sorter.firstChild.focus(); } }); S.top.hidden = S.end.hidden = true; $("#papers").before(S.top); $("#papers").after(S.end); if (papers.length) draw(); });
+if (history.state?.pki) history.back(); // the page was loaded again while a paper was open
 /* Papers from last time, then anything a tool put on the desk. Its results are ticked, the papers from before are not. */
 quiet(() => sync(true)); quiet(async () => { const fs = await handed(); if (!fs.length) return; for (const p of papers) p.off = true; put(fs, true); });
 // Back to a page the browser had set aside: the tool in the hand goes back, the papers stay unless their hour is over.

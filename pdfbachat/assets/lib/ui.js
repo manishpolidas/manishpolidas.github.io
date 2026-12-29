@@ -7,9 +7,10 @@ import { $, el, intake, tryKey, size, download, zipAll, plural, UserError, stem,
 export function toast(msg, act) {
   let t = $("#toast"); if (!t) document.body.append((t = el("div", { id: "toast", role: "status" })));
   const off = () => t.classList.remove("on"); t.replaceChildren(...[msg, act && el("button.lnk", { type: "button", onclick: () => { off(); act.run(); } }, act.label)].filter(Boolean));
-  t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(off, act ? 8000 : 4000);
+  toast.off = off; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(off, act ? 8000 : 4000);
 }
 export function dialog(title, body, buttons = [{ label: "Close" }]) {
+  toast.off?.(); // it would lie over the question
   return new Promise((done) => {
     let val = null;
     const d = el("dialog.plate.dlg", { "aria-label": title, onclose: () => { d.remove(); done(val); } }, el("form", { method: "dialog", onsubmit: async (e) => { e.preventDefault(); const b = e.submitter?.b || buttons[0]; let v = b.value ? b.value() : null; if (v?.then) v = await v; if (v === false || !d.open) return; val = v; d.close(); } }, el("h2", {}, title), body, el("p.acts", {}, buttons.map((b) => { const n = el("button.btn" + (b.ghost ? ".ghost" : ""), { type: "submit" }, b.label); n.b = b; return n; }))));
@@ -247,6 +248,7 @@ const pass = async (href, fs, b) => { b.disabled = true; try { await handTo(href
 export function toDesk(outs) { const l = outs.filter((x) => x.blob.size && /^(application\/pdf|image\/(jpeg|png|webp))$/.test(x.blob.type)); return l.length > 0 && l.length <= 30 && el("button.btn.ghost", { type: "button", onclick: (e) => pass(document.documentElement.dataset.base, l, e.currentTarget) }, "Put on the desk"); }
 /** Show outputs. outs: [{name, blob, note}]; o: {before: bytes in, note, html: Node, left: files not done} */
 export function results(box, outs, o = {}) {
+  toast.off?.();
   const base = document.documentElement.dataset.base, total = outs.reduce((a, x) => a + x.blob.size, 0), one = outs.length === 1;
   const isPdf = one && outs[0].blob.type === "application/pdf";
   const saved = o.before && one && total < o.before ? Math.round((1 - total / o.before) * 100) : 0;

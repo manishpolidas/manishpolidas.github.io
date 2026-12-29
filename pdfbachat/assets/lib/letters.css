@@ -5,7 +5,7 @@
 .fl-chips .small{margin:0}.fl-chips .acts{margin:8px 0 12px;max-height:200px;overflow:auto}.fl-chips .btn{max-width:100%;overflow-wrap:anywhere}
 .fl-who{margin:14px 0 0;font-size:18px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
 .fl-paper{gap:14px}.fl-find{margin-top:14px}.fl-find label{display:block;font-weight:600;margin-bottom:6px}.fl-find>div{display:flex;gap:8px}.fl-find .btn{flex:none}
-.fl-gaps{margin:8px 0 6px;max-height:420px;overflow:auto;padding-inline-end:4px}.fl-check .note p{overflow-wrap:anywhere}
+.fl-gaps{margin:8px 0 6px;max-height:420px;overflow:auto;padding-inline-end:4px}.fl-said{margin:10px 0 0}.fl-like{grid-column:1/-1;margin:6px 0 0}.fl-check .note p{overflow-wrap:anywhere}
 .fl-work>.ct-two .ct-tip{font-size:16px}
 @media(min-width:900px){.fl-paper{max-height:calc(100vh - 440px);min-height:300px;overflow:auto;align-content:start}}
 @media(max-width:640px){.fl-gaps .fld{grid-template-columns:minmax(0,1fr) 130px}}

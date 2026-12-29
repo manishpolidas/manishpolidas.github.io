@@ -26,19 +26,22 @@ async function signed(f) {
 const back = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 
 /* ---------- The outer side ---------- */
-/** Opens a tool on files. {tool, files, name: shown at the top, from: name of the ZIP, others: () => [File]} -> {outs: [{name, blob}], what: "Signed", did: every step} or null when they went back.
+/** Opens a tool on files. {tool, files, name: shown at the top, from: name of the ZIP, others: () => [File], title: words for the lower bar, such as "Add a picture", start: "sign" or "image" opens that at once, "" does not}
+    -> {outs: [{name, blob}], what: "Signed", did: every step, flat: true when form boxes became part of the page} or null when they went back.
+    Without start: sign-pdf starts with the signature, and the title "Add a picture" with the picture.
     It adds one step to the browser's history while it is open, and takes it away again before the promise ends. */
-export function openRoom({ tool, files = [], name = files[0]?.name || "", from = "", others }) {
+export function openRoom({ tool, files = [], name = files[0]?.name || "", from = "", others, title: words = "", start = tool === "sign-pdf" ? "sign" : words === "Add a picture" ? "image" : "" }) {
   return new Promise((resolve) => {
     const h = document.documentElement, was = document.activeElement, scroll = h.style.overflow, did = [];
-    let api = null, st = { off: true }, next = files.length ? { at: Date.now(), files: files.map((f) => ({ name: f.name, blob: f })) } : null, carry = false, asking = false, over = false, undoing = null, late = 0;
+    let api = null, st = { off: true }, next = files.length ? { at: Date.now(), files: files.map((f) => ({ name: f.name, blob: f })) } : null, carry = false, asking = false, over = false, undoing = null, late = 0, flat = false, sure; const agreed = new Promise((r) => (sure = r)); // agreed: no certificate in the way, or "Change it anyway"
+   
     const arrow = el("button.zr-b", { type: "button", "aria-label": "Back to the ZIP", onclick: () => leave() }), title = el("h2", { id: "zr-t" }, name), act = el("b"), sub = el("span", { role: "status" }), main = el("button.zr-go", { type: "button", disabled: true, onclick: () => press() }, "Put it back"), cover = el("p.zr-wait", { role: "status" }, "Opening…");
     arrow.innerHTML = back;
-    const frame = el("iframe", { title: `${ACT[tool]?.[0] || "Tool"}: ${name}`, allow: "fullscreen; camera; clipboard-write", src: `${h.dataset.base}${tool}/`, "data-room": "1" });
+    const frame = el("iframe", { title: `${words || ACT[tool]?.[0] || "Tool"}: ${name}`, allow: "fullscreen; camera; clipboard-write", src: `${h.dataset.base}${tool}/`, "data-room": "1" });
     const d = el("dialog.zr", { "aria-labelledby": "zr-t", closedby: "none" }, el("div.zr-top", {}, arrow, el("div", {}, title, from && el("span", {}, "From " + from)), el("i.zr-teeth")), el("div.zr-in", {}, frame, cover), el("div.zr-bot", {}, el("i.zr-teeth"), el("div", {}, act, sub), main));
-    act.textContent = ACT[tool]?.[0] || "";
+    act.textContent = words || ACT[tool]?.[0] || "";
     const wait = (t) => { frame.classList.remove("on"); cover.hidden = false; cover.textContent = t; clearTimeout(late); late = setTimeout(() => { cover.textContent = "This tool did not open. Go back, check your connection and try again."; }, 25000); };
-    const show = (s) => { if (sub.hold && (s.sub !== st.sub || s.label !== st.label)) { clearTimeout(sub.hold); sub.hold = 0; sub.classList.remove("hot"); } st = s; if (s.act) act.textContent = s.act; if (main.textContent !== s.label) main.textContent = s.label; main.disabled = !!s.off; main.classList.toggle("quiet", !!s.view); if (!sub.hold && sub.textContent !== (s.sub || "")) sub.textContent = s.sub || ""; };
+    const show = (s) => { if (sub.hold && (s.sub !== st.sub || s.label !== st.label)) { clearTimeout(sub.hold); sub.hold = 0; sub.classList.remove("hot"); } st = s; if (s.act) act.textContent = s.act; if (main.textContent !== s.label) main.textContent = s.label; main.disabled = !!s.off; main.classList.toggle("quiet", !!(s.view || s.quiet)); if (!sub.hold && sub.textContent !== (s.sub || "")) sub.textContent = s.sub || ""; };
     const dirty = () => { try { return carry || !!api?.dirty(); } catch { return carry; } };
     const press = () => { if (st.off || over) return; st.view ? leave() : api?.press(); };
     async function leave() {
@@ -58,32 +61,33 @@ export function openRoom({ tool, files = [], name = files[0]?.name || "", from =
     // With the phone's keyboard up, the room takes the part that can be seen, and the lower bar steps aside.
     const vv = window.visualViewport, fit = () => { if (!vv || Math.abs(vv.scale - 1) > 0.02) return; const up = innerHeight - vv.height > 120; d.classList.toggle("keys", up); d.style.height = up ? vv.height + "px" : ""; d.style.top = up ? vv.offsetTop + "px" : ""; };
     frame.room = {
-      theme: h.dataset.theme, others, show, back: leave, give: (o) => next || o,
+      theme: h.dataset.theme, others, title: words, begin: () => agreed.then(() => { const s = start; start = ""; return s; }), show, back: leave, give: (o) => next || o,
       take() { const v = next; next = null; return v; },
       /** The tool hands over to another one by itself. Everything is copied, because its page is about to go. */
-      pass(v, said) { const c = (l) => (l || []).map((f) => ({ name: String(f.name), blob: new File([f.blob], f.name, { type: f.blob.type }) })); next = { at: Date.now(), files: c(v.files), ...(v.back && { back: { ...v.back, files: c(v.back.files) } }), ...(v.mended && { mended: { by: v.mended.by, names: [...v.mended.names] } }) }; carry ||= !!api?.dirty(); if (said || api?.said()) did.push(said || api.said()); api?.leaving(); api = null; wait("Opening…"); show({ label: "Put it back", off: true }); },
+      pass(v, said) { const c = (l) => (l || []).map((f) => ({ name: String(f.name), blob: new File([f.blob], f.name, { type: f.blob.type }) })); next = { at: Date.now(), files: c(v.files), ...(v.back && { back: { ...v.back, files: c(v.back.files) } }), ...(v.mended && { mended: { by: v.mended.by, names: [...v.mended.names] } }) }; carry ||= !!api?.dirty(); if (said || api?.said()) did.push(said || api.said()); api?.leaving(); api = null; this.title = start = ""; wait("Opening…"); show({ label: "Put it back", off: true }); },
       ready(a) { api = a; clearTimeout(late); cover.hidden = true; frame.classList.add("on"); if (!d.contains(document.activeElement) || document.activeElement === arrow) { frame.focus({ preventScroll: true }); a.focus(); } },
       tell(t) { clearTimeout(sub.hold); sub.textContent = t; sub.classList.add("hot"); sub.hold = setTimeout(() => { sub.hold = 0; sub.classList.remove("hot"); show(st); }, 5000); },
-      done(outs, what) { const l = outs.map((x) => ({ name: String(x.name), blob: new Blob([x.blob], { type: x.blob.type }) })), all = [...did, String(what)]; setTimeout(() => close({ outs: l, what: all.at(-1), did: all })); },
+      done(outs, what, boxes) { flat ||= !!boxes; const l = outs.map((x) => ({ name: String(x.name), blob: new Blob([x.blob], { type: x.blob.type }) })), all = [...did, String(what)]; setTimeout(() => close({ outs: l, what: all.at(-1), did: all, ...(flat && { flat }) })); },
     };
     d.addEventListener("cancel", (e) => { if (e.target === d) { e.preventDefault(); leave(); } });
     d.addEventListener("close", (e) => { if (e.target === d && !over) { d.showModal(); leave(); } }); // some browsers close it without asking
     d.addEventListener("keydown", (e) => { if (e.key === "Escape" && !e.defaultPrevented) { e.preventDefault(); leave(); } });
     document.body.append(d); h.style.overflow = "hidden"; wait("Opening…"); show({ label: "Put it back", off: true }); d.showModal(); mark(); addEventListener("popstate", pop, true); vv?.addEventListener("resize", fit); vv?.addEventListener("scroll", fit);
-    if (!READS.test(tool)) Promise.all(files.map(signed)).then(async (l) => {
-      if (!l.includes(true) || over) return; asking = true;
-      const go = await dialog("This PDF is signed with a certificate", el("p", {}, "Any change breaks that signature."), [{ label: "Leave it as it is", value: () => null }, { label: "Change it anyway", ghost: true, value: () => true }]); asking = false; if (!go) close(null);
-    }).catch(() => {});
+    if (READS.test(tool)) sure(); else Promise.all(files.map(signed)).then(async (l) => {
+      if (over) return; if (!l.includes(true)) return sure(); asking = true;
+      const go = await dialog("This PDF is signed with a certificate", el("p", {}, "Any change breaks that signature."), [{ label: "Leave it as it is", value: () => null }, { label: "Change it anyway", ghost: true, value: () => true }]); asking = false; go ? sure() : close(null);
+    }).catch(() => sure());
   });
 }
 
 /* ---------- Inside the frame ---------- */
+const FLAT = "The form boxes in this file were made part of the page, so that your additions sit on top of them."; // editor.js. The page of the ZIP says it, so it does not stop anyone
 const PLAIN = /^[\d,.]+ pages? saved\.$/; // says no more than that it was saved
 /** root: where the tool mounts. host: frame.room. Gives start(): called when the tool stands and its file is on the way. */
 export function inside(root, host) {
   const h = document.documentElement, id = root.dataset.tool, one = ONE.has(id), files = host.give()?.files || [], own = $("h1")?.textContent || "";
   h.dataset.room = "1"; if (host.theme) h.dataset.theme = host.theme;
-  let R = null, stale = false, touched = false, asked = false, going = false, open = false, got = null, catching = null, timer = 0, moved = Date.now(), meterOn = null, through = false, hot = false, began = false;
+  let R = null, stale = false, touched = false, asked = false, going = false, open = false, got = null, catching = null, timer = 0, moved = Date.now(), meterOn = null, through = false, hot = false, began = false, base = "", auto = false, told = false;
   const seen = (n) => n && !n.closest("[hidden]"), ask = () => $("dialog[open]"), text = (n) => n.textContent.trim();
 
   /* The button that does the tool's work */
@@ -94,8 +98,10 @@ export function inside(root, host) {
     if (R && R.box.isConnected && !R.box.hidden && !stale && !R.box.querySelector(".verdict.old")) return R;
     if (got) return got; const l = saves().filter((n) => !R?.box.contains(n)); return l.length ? { press: l, n: l.length } : null;
   };
-  const dirty = () => { const e = new Event("beforeunload", { cancelable: true }); dispatchEvent(e); const u = $$(".dock .lnk", root).find((n) => text(n) === "Undo"); return e.defaultPrevented || touched || !!(R && !R.box.hidden) || !!result() || !!(u && !u.disabled) || !!goOf()?.disabled && !!$(".meter:not([hidden]):not(.bad)", root); };
-  const give = (r) => { let outs = r.outs; if (r.press) { catching = []; for (const b of r.press) b.click(); outs = catching; catching = null; } if (outs?.length) host.done(outs, didOf(id)); };
+  /** The papers of the page tools: which, in what order, how they lie. The same again after Undo. */
+  const pages = () => $$(".pages .thumbs li", root).map((n) => n.dataset.id + n.style.getPropertyValue("--sx") + n.style.getPropertyValue("--sy")).join();
+  const dirty = () => { const e = new Event("beforeunload", { cancelable: true }); dispatchEvent(e); return e.defaultPrevented || touched || !!(R && !R.box.hidden) || !!result() || (began && pages() !== base) || !!goOf()?.disabled && !!$(".meter:not([hidden]):not(.bad)", root); };
+  const give = (r) => { let outs = r.outs; if (r.press) { catching = []; for (const b of r.press) b.click(); outs = catching; catching = null; } if (outs?.length) host.done(outs, didOf(id), r.flat); };
   function press() {
     if (ask()) return; const r = result(); if (r) return Date.now() - (r.at || 0) > 700 && give(r); // a double press must not skip a note
     const go = goOf(); if (!go || go.disabled) return; if (one && id !== "merge-pdf" && !dirty()) return host.tell("Nothing is changed yet.");
@@ -117,28 +123,34 @@ export function inside(root, host) {
     for (const n of $$(".run", root)) n.classList.toggle("rm-off", !n.querySelector(".meter:not([hidden])") && ![...n.children].some((c) => !c.hidden && !c.matches("h2,.meter") && (c.matches(".acts") ? [...c.children].some((x) => !x.hidden && !x.matches(".rm-go,.rm-off")) : text(c))));
     // The honest line, always beside a signature
     if ((id === "sign-pdf" || $('.ob[aria-label^="Signature"],.ob[aria-label^="Initials"]', root)) && !$(".rm-sign", root)) { const n = $(".ed", root)?.closest(".step"), old = id === "sign-pdf" && $(".sv > .note", root); if (n) { n.append(el("p.rm-sign", {}, "This is a picture of your signature. It is not a DSC, the certificate some offices ask for.")); old && old.classList.add("rm-off"); } }
+    if (!told && $('.ob[aria-label^="Signature"],.ob[aria-label^="Initials"]', root)) { told = true; host.tell("Drag it to where you sign."); }
     if (id === "redact-pdf") for (const n of $$(".rd-side > p.small", root)) if (n.textContent.includes("Remove for good and save")) n.textContent = n.textContent.replace("Remove for good and save", "Put it back");
     const m = $$(".meter", root).find((n) => seen(n)); if (m !== meterOn) { meterOn = m; m?.scrollIntoView({ block: "nearest" }); }
   }
   function look() {
-    timer = 0; if (going) return; tidy(); const go = goOf(), r = result(), s = { act: ACT[id]?.[0] || own, off: !!ask() };
-    if (go && open && !began) { began = true; scrollTo(0, 0); }
+    timer = 0; if (going) return; tidy(); const go = goOf(), r = result(), s = { act: host.title || ACT[id]?.[0] || own, off: !!ask() };
+    if (go && open && !began) { began = true; base = pages(); scrollTo(0, 0); first(); }
     if (r) { const n = r.press ? r.n : r.outs.length; Object.assign(s, { label: "Put it back", sub: r.warn ? "Read the note first" : n > 1 ? `${plural(n, "file")} go into the ZIP` : /^(pdf-to-|extract-|split-|words-|pdf-word|pdf-size)/.test(id) ? "Goes into the ZIP" : "Goes back to its place" }); }
-    else if (go) { const busy = go.disabled && meterOn && !meterOn.classList.contains("bad"); s.off ||= go.disabled; if (id === "words-from-picture" && !$("textarea", root)?.value.trim()) { s.off = true; clearTimeout(timer); timer = setTimeout(look, 500); } s.label = one ? (busy ? "Saving…" : "Put it back") : busy ? "Working…" : text(go).replace(/^\+ /, "") || "Start"; s.sub = one ? "Goes back to its place" : "You see the result first"; }
+    else if (go) { const busy = go.disabled && meterOn && !meterOn.classList.contains("bad"); s.off ||= go.disabled; if (id === "words-from-picture" && !$("textarea", root)?.value.trim()) { s.off = true; clearTimeout(timer); timer = setTimeout(look, 500); } s.label = one ? (busy ? "Saving…" : "Put it back") : busy ? "Working…" : text(go).replace(/^\+ /, "") || "Start"; s.quiet = one && id !== "merge-pdf" && !busy && !dirty(); s.sub = one ? "Goes back to its place" : "You see the result first"; }
     else if (one ? open && Date.now() - moved > 1500 && !$(".step:not([hidden]) .muted", root) : Date.now() - moved > 1200) { Object.assign(s, { label: "Back", view: true, sub: "Nothing in the ZIP changes" }); }
     else { Object.assign(s, { label: "Put it back", off: true, sub: "Opening…" }); timer = setTimeout(look, 400); }
     host.show(s);
   }
+  /** The job they came for starts by itself: the signature, or the picture. */
+  async function first() {
+    const b = { sign: "Signature", image: "Picture" }[await host.begin()], n = b && $$(".ed-bar .tb", root).find((x) => text(x) === b); if (!n || going || ask()) return;
+    auto = true; try { n.click(); } finally { auto = false; }
+  }
   const later = () => { moved = Date.now(); if (!timer) timer = setTimeout(look, 40); };
 
   document.addEventListener("pb-result", ({ detail: { box, outs, o } }) => {
-    const warn = !!((o.note && !PLAIN.test(o.note)) || o.html || o.left?.length); R = { box, outs, warn, at: Date.now() }; got = null; stale = false;
+    const flat = o.note === FLAT, warn = !!((o.note && !flat && !PLAIN.test(o.note)) || o.html || o.left?.length); R = { box, outs, warn, flat, at: Date.now() }; got = null; stale = false;
     if (asked && !warn) { asked = false; return give(R); } asked = false; look();
     box.scrollIntoView({ block: "start" }); const v = $(".verdict", box); if (v) { v.tabIndex = -1; v.focus({ preventScroll: true }); }
   });
   // A page that saves without the usual result: what it would download can go back. Extra downloads of the editing tools stay downloads.
   download.room = (blob, name) => { if (catching) return catching.push({ blob, name }); if (one || result()?.press) return false; got = { outs: [{ blob, name }], at: Date.now() }; toast("Ready. Press “Put it back” to keep it in the ZIP."); look(); return true; };
-  root.addEventListener("input", (e) => { if (e.isTrusted && open) touched = true; got = null; }, true);
+  root.addEventListener("input", (e) => { if (e.isTrusted && open) touched = true; got = null; later(); }, true);
   for (const k of ["click", "change", "keyup"]) root.addEventListener(k, (e) => {
     if (!e.isTrusted) return; if (k !== "change" && e.target.closest?.(".cr-stage")) touched = true;
     if (R && !R.box.sig && !stale && !R.box.contains(e.target) && !/^(Tab|Shift|Escape)$/.test(e.key || "") && !e.target.closest?.(".meter")) { stale = true; R.box.late?.(true); later(); }
@@ -156,15 +168,16 @@ export function inside(root, host) {
 
   /* A picture from the same ZIP, or from the device */
   function pick(e, i) {
-    if (through || !host.others) return; e.preventDefault(); e.stopPropagation();
+    const self = auto; if (through || (!host.others && !self)) return; e.preventDefault(); e.stopPropagation();
     const phone = matchMedia("(pointer:coarse)").matches ? "From this phone" : "From this computer", raw = () => { through = true; try { i.click(); } finally { through = false; } };
     const go = async (l) => {
-      l = [...l].filter((f) => takesKind(i.accept || "*", f)); if (!l.length) return raw(); const urls = [], pics = /image/.test(i.accept);
+      l = [...l].filter((f) => takesKind(i.accept || "*", f)); if (!l.length && !self && (navigator.userActivation?.isActive ?? true)) return raw(); // without a fresh tap the browser would not open its chooser
+      const urls = [], pics = /image/.test(i.accept);
       const list = el("ul.rm-pick", {}, l.slice(0, 200).map((f) => { const p = f.type.startsWith("image/") && l.length < 61; let u; if (p) urls.push((u = URL.createObjectURL(f))); const b = el("button", { type: "submit" }, p ? el("img", { src: u, alt: "", loading: "lazy" }) : el("i"), el("span", {}, f.name)); b.b = { value: () => f }; return el("li", {}, b); }));
-      const r = await dialog(pics ? "Which picture?" : "Which file?", el("div", {}, el("h3", {}, "From this ZIP"), list), [{ label: phone, value: () => "raw" }, { label: "Cancel", ghost: true, value: () => null }]); urls.forEach((u) => URL.revokeObjectURL(u));
+      const r = await dialog(pics ? "Which picture?" : "Which file?", el("div", {}, l.length ? [el("h3", {}, "From this ZIP"), list] : el("p", {}, pics ? "There is no picture in this ZIP." : "There is no such file in this ZIP.")), [{ label: phone, value: () => "raw" }, { label: "Cancel", ghost: true, value: () => null }]); urls.forEach((u) => URL.revokeObjectURL(u));
       if (r === "raw") return raw(); if (!r) return; const t = new DataTransfer(); t.items.add(new File([r], r.name, { type: r.type })); i.files = t.files; i.dispatchEvent(new Event("change", { bubbles: true }));
     };
-    let l; try { l = host.others(); } catch { l = []; } l?.then ? l.then(go, () => raw()) : go(l || []);
+    let l; try { l = host.others?.(); } catch { l = []; } l?.then ? l.then(go, () => go([])) : go(l || []);
   }
   // A file dropped or pasted beside the tool would take the place of the one from the ZIP.
   for (const k of ["drop", "dragover"]) document.body.addEventListener(k, (e) => { if ($(".drop", root)?.rm && [...(e.dataTransfer?.types || [])].includes("Files")) { e.preventDefault(); e.stopPropagation(); } });

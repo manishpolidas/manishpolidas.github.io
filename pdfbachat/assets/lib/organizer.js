@@ -119,8 +119,8 @@ function mount(root, tool) {
   async function save() {
     go.disabled = true; m.set(0.05, "Saving…");
     try {
-      const outs = await build();
-      m.done(); results(res, [outs], { note: `${plural(list.length, "page")} saved.`, did: did() });
+      const outs = await build(), what = did(); outs.seen = around(what);
+      m.done(); results(res, [outs], { note: `${plural(list.length, "page")} saved.`, did: what });
     } catch (e) { m.fail(e); }
     go.disabled = !list.length;
   }
@@ -129,6 +129,11 @@ function mount(root, tool) {
     const s = order.length === 1 && !list.some((p) => p.blank || p.img) && srcs.get(order[0]), ix = list.map((p) => p.i); if (!s || ix.some((x, k) => k && x <= ix[k - 1])) return;
     const say = (l) => { const t = rangeName(l); return !t.endsWith("etc") && `${l.length > 1 ? "pages" : "page"} ${t.replaceAll("-", " to ").replaceAll("_", ", ")}`; }, out = Array.from({ length: s.js.numPages }, (_, i) => i).filter((i) => !ix.includes(i)), rot = list.filter((p) => p.rot).map((p) => p.i), t = !!out.length !== !!rot.length && say(out.length ? out : rot);
     return t ? (out.length ? "Deleted " : rot.length === s.js.numPages ? "Turned all pages" : "Turned ") + (rot.length === s.js.numPages ? "" : t) : undefined;
+  }
+  /** What to show beside the result: the turned pages, or the pages that now follow a gap. */
+  function around(what) {
+    if (!what) return; if (what.startsWith("Turned")) return { pages: list.flatMap((p, k) => (p.rot ? k + 1 : [])) };
+    const l = list.map((p, k) => [k + 1, p.i + 1]).filter(([, was], k) => was !== (k ? list[k - 1].i + 2 : 1)); return { pages: l.map((x) => x[0]), say: what + (l.length ? ". See what comes after" : ""), tag: Object.fromEntries(l.map(([k, was]) => [k, "Was page " + was])) };
   }
   async function build() {
     if (!list.length) throw new UserError("There are no pages left to save.");

@@ -1,5 +1,5 @@
 // Redact: find private details, then rebuild every page as a flat picture with the boxes burned in.
-import { el, uid, L, UserError, openJs, items, render, toBytes, rgbOf, plural, stem, out, tick, ocr, ocrWords, LANGS } from "./core.js";
+import { el, uid, L, UserError, openJs, items, render, toBytes, rgbOf, plural, stem, out, tick, seen, ocr, ocrWords, LANGS } from "./core.js";
 import { fields, meter, errorText } from "./ui.js";
 import { viewer, editor, desk, offsets, exact } from "./editor.js";
 
@@ -224,7 +224,7 @@ export default {
         await d.loadingTask.destroy();
         const base = stem(f.name), leak = detect(base.replace(/[_-]+/g, " ")).length || vals.some((x) => x.length > 3 && sq(base.replace(/[_-]+/g, "")).includes(x));
         const say = [left.size ? `Still readable elsewhere in the file, because it was not marked there: ${[...left].map(([x, p]) => `“${on.find((h) => sq(h.value) === x).value}” (page ${p.join(", ")})`).join(", ")}.` : on.length && o.text ? `Checked: none of the ${plural(vals.length, "marked value")} can be found in the text of the new file.` : o.text ? "" : "The new file holds pictures only, with no text.", leak ? "The old file name held private details, so the new one has a plain name." : "", "Keep the original somewhere safe: this cannot be undone in the new file."].filter(Boolean).join(" ");
-        return { outs: [out(leak ? "redacted.pdf" : base + "-redacted.pdf", bytes)], note: say };
+        return { outs: [out(leak ? "redacted.pdf" : base + "-redacted.pdf", bytes, { seen: seen([...on.flatMap((h) => h.rects.map((r) => ({ ...r, p: h.p }))), ...ed.objs].map((x) => ({ p: x.p, x: x.x, y: x.y, w: x.w, h: x.h, W: v.pages[x.p].w, H: v.pages[x.p].h }))) })], note: say };
       } });
     return { take };
   } },

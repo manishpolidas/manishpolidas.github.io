@@ -1,5 +1,5 @@
 // Size, repair, OCR, colour, locks and cleaning.
-import { L, $, el, UserError, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, canvasOf, items, out, tick, LANGS, ocr, ocrWords } from "./core.js";
+import { L, $, el, UserError, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, canvasOf, items, out, tick, LANGS, ocr, ocrWords, shape } from "./core.js";
 import { runner } from "./ui.js";
 import { flattenAnnots, pruneFields, pictureOf, onPage, stamper, saveBare, readInfo, weigh } from "./ops-pages.js";
 
@@ -526,7 +526,7 @@ export async function lockPdf(doc, { user = "", owner, permissions }) {
   };
   const E = C.trailerInfo.Encrypt?.tag, loose = [P.PDFStream, P.PDFCatalog, P.PDFPageTree, P.PDFPageLeaf];
   for (const [ref, o] of C.enumerateIndirectObjects()) if (ref.tag !== E && (loose.some((k) => o instanceof k) || ref.generationNumber || (o instanceof P.PDFDict && o.get(N("Type")) === N("Sig")))) hide(C.security.getEncryptFn(ref.objectNumber, ref.generationNumber), o);
-  return { bytes: await doc.save({ useObjectStreams: true, updateFieldAppearances: false, addDefaultPage: false }), pdfa };
+  const bytes = await doc.save({ useObjectStreams: true, updateFieldAppearances: false, addDefaultPage: false }), s = shape.get(bytes); if (s && user) s.locked = true; return { bytes, pdfa };
 }
 /** Rough strength of a password: 0 to 4 and a word. */
 export function strength(p) {

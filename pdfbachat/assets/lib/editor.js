@@ -1,6 +1,6 @@
 // One visual page editor: a pdf.js viewer with movable objects on top, saved as real PDF content.
 // viewer, editor and desk are also used by redact.js and forms.js.
-import { $$, el, uid, L, FAM, UserError, openJs, openLib, savePdf, render, items, rows, visual, rgbOf, drawLine, measure, embedPic, loadImage, canvasOf, toBytes, pages as pageList, plural, size as bytesText, stem, out, tick, content } from "./core.js";
+import { $$, el, uid, L, FAM, UserError, openJs, openLib, savePdf, render, items, rows, visual, rgbOf, drawLine, measure, embedPic, loadImage, canvasOf, toBytes, pages as pageList, plural, size as bytesText, stem, out, tick, content, seen } from "./core.js";
 import { dropzone, dialog, meter, results, toast, field, pickPages } from "./ui.js";
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -697,9 +697,9 @@ const tool = (first, title, action, tail, note, extra = {}) => ({ mount(root, t)
     const v = await viewer(f.bytes), ed = editor(v, { tools: ["select", ...first], more: ALL.filter((x) => !first.includes(x)) }); host.append(ed.box);
     if (extra.start) ed.setTool(extra.start);
     return { ed, v, destroy: v.destroy, get dirty() { return ed.dirty; }, clean: ed.clean };
-  }, async save({ ed }, f, progress) {
+  }, async save({ ed, v }, f, progress) {
     ed.stopEdit(); if (!ed.objs.length) throw new UserError("Nothing has been added yet. Choose a tool above the page first.");
-    const r = await burn(f.bytes, ed.objs, ed.assets, progress); return { outs: [out(`${stem(f.name)}-${tail}.pdf`, r.bytes)], note: r.notes.join(" ") };
+    const r = await burn(f.bytes, ed.objs, ed.assets, progress); return { outs: [out(`${stem(f.name)}-${tail}.pdf`, r.bytes, { seen: seen(ed.objs.map((x) => ({ ...x, W: v.pages[x.p].w, H: v.pages[x.p].h }))) })], note: r.notes.join(" ") };
   } });
   return { take };
 } });

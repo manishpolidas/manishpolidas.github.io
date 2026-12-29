@@ -1,7 +1,7 @@
 // The parts every tool page is made of. Look: assets/site.css.
 import { work, stop } from "./awake.js";
 import { stopper, Stopped } from "./stop.js";
-import { $, el, intake, tryKey, size, download, zipAll, plural, UserError, stem, uid } from "./core.js";
+import { $, el, intake, tryKey, size, download, zipAll, plural, UserError, stem, uid, shape } from "./core.js";
 
 /* ---------- Messages and progress ---------- */
 /** act: {label, run} adds one button, and the message then stays for eight seconds. */
@@ -269,6 +269,34 @@ function lastSettings(id, opts, f) {
   return { box, show, keep() { const v = Object.fromEntries(os.map((o) => [o.id, f.val[o.id]])), all = lasts(); if (same(norm, v)) delete all[id]; else all[id] = v; try { localStorage.setItem(LAST, JSON.stringify(all)); was = read(); } catch { /* not remembered */ } show(); } };
 }
 
+/* ---------- Page pictures of a result: look.js draws them, after everything else ---------- */
+// These show the finished paper beside the form, or the pages as they will be, so the same again in the result would only push Download down.
+const OWN = new Set("gst-invoice pos-billing dues-book certificates form-letters price-list price-labels front-page practice-paper answer-sheet slide-notes photo-sheet number-cover both-sides resume-builder".split(" "));
+const see = (x, p) => import("./look.js").then((m) => m.see(x, p)).catch(() => tab(x)), tab = (x) => window.open(URL.createObjectURL(x.blob), "_blank");
+export const inTab = (x, name = "Open in a new tab") => el("button.btn.ghost", { type: "button", onclick: () => tab(x) }, name);
+export const SHUT = "Open it with the password to look.";
+/** Which pages to show: the changed ones first, otherwise first, middle and last. n: 0 when it is not known yet. */
+function three(n, s) {
+  if (!n) return ["First", "Middle", "Last"].map((b) => ({ b })); if (n === 1) return [{ p: 1, b: "1 page" }]; const l = [], put = (p, b) => l.length < 3 && !l.some((x) => x.p === p) && l.push({ p, b });
+  if (s && s.pages.length < n) for (const p of s.pages) put(p, s.tag?.[p] || "Changed"); const k = l.length; put(1, "First"); put(n, "Last"); put(Math.ceil(n / 2), "Middle"); return [...l.slice(0, k), ...l.slice(k).sort((a, b) => a.p - b.p)];
+}
+function changed(n, s) { if (!s || !n || (s.pages.length >= n && !s.say)) return ""; if (s.say) return s.say; const l = s.pages, k = l.length > 4 ? 3 : l.length - 1; return l.length < 2 ? `Page ${l[0]} changed` : `Pages ${l.slice(0, k).join(", ")} and ${l.length > 4 ? `${(l.length - 3).toLocaleString("en-IN")} more` : l[k]} changed`; }
+/** The places for the pictures of x, in their final size, so that nothing moves when they come. */
+export function places(lk, x, n = shape.get(x.blob)?.n || 0) {
+  const s = x.seen, [say, row, all] = lk.lkParts, shut = !!shape.get(x.blob)?.locked; lk.classList.toggle("shut", shut); all.hidden = shut; if (shut) { say.hidden = true; return row.replaceChildren(el("p.lo-no", {}, SHUT), inTab(x)); } lk.dataset.n = n; lk.style.setProperty("--r", Math.min(2.5, Math.max(0.4, shape.get(x.blob)?.r || 0.707)).toFixed(3)); say.textContent = changed(n, s); say.hidden = !say.textContent; all.textContent = n === 1 ? "See it large" : "See every page"; all.onclick = () => see(x, 1);
+  row.replaceChildren(...three(n, s).map((t) => el("button.lo-t", { type: "button", "data-p": t.p, "aria-label": `${n === 1 ? "The page" : `${t.b}, page ${t.p || ""}`}. See it large`, onclick: () => see(x, t.p || (t.b === "Last" ? Infinity : 1)) }, el("span.lo-p"), el("b", {}, t.b), n !== 1 && el("i", {}, t.p ? "Page " + t.p.toLocaleString("en-IN") : "\u00a0"))));
+}
+function pictures(box, pdfs) {
+  const lk = el("div.lo", { role: "group", "aria-label": "Page pictures" }), pick = pdfs.length > 1 && el("select", { "aria-label": "File to look at", onchange: () => { lk.style.minHeight = lk.offsetHeight + "px"; places(lk, pdfs[pick.value]); lk.redo?.(pdfs[pick.value]); } }, pdfs.slice(0, 500).map((x, i) => el("option", { value: String(i) }, x.name)));
+  lk.lkParts = [el("p.lo-say"), el("div.lo-row"), el("button.lnk", { type: "button" })]; lk.append(...[pick, ...lk.lkParts].filter(Boolean)); places(lk, pdfs[0]); lk.classList.toggle("one", lk.dataset.n === "1");
+  import("./look.js").then((m) => m.look(lk, box, pdfs[0])).catch(() => lk.replaceChildren(inTab(pdfs[0], "Preview"))); return lk;
+}
+/** The part of the page with the choices, when there is one to go back to. */
+function choices(box) {
+  const c = [...($("#tool")?.querySelectorAll(".work :is(select,input:not([type=file]),textarea,.ed),.desk2 .pages") || [])].find((n) => n.offsetParent && !box.contains(n) && !n.closest(".run,.drop,.files,dialog")); return c && (c.closest(".step,.desk2") || c.closest(".fld,.work"));
+}
+function goBack(box) { const s = choices(box); if (!s) return; const h = s.querySelector("h2,h3") || s; h.tabIndex = -1; h.focus({ preventScroll: true }); s.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }
+
 /* ---------- Results ---------- */
 const pass = async (href, fs, b) => { b.disabled = true; try { await handTo(href, fs); } catch { toast("This browser could not pass the file on. Download it, then open it from there."); } b.disabled = false; };
 /** "Put on the desk", for what the desk has tools for: PDFs and pictures, and not a whole stack of them. */
@@ -283,13 +311,13 @@ export function results(box, outs, o = {}) {
     const pic = x.blob.type.startsWith("image/") && x.blob.type !== "image/tiff" && outs.length <= 60;
     return el("li", {}, pic && el("img", { src: URL.createObjectURL(x.blob), alt: "", loading: "lazy" }), el("span", {}, el("b", {}, x.name), el("i", {}, size(x.blob.size) + (x.note ? " · " + x.note : ""))), el("button.btn.ghost.small", { type: "button", "aria-label": "Download " + x.name, onclick: () => { download(x.blob, x.name); wasSaved([x]); } }, "Download"));
   }));
-  const view = isPdf && el("button.btn.ghost", { type: "button", onclick: () => window.open(URL.createObjectURL(outs[0].blob), "_blank") }, "Preview");
   const share = navigator.canShare?.({ files: [new File([outs[0].blob], outs[0].name, { type: outs[0].blob.type })] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: outs.slice(0, 10).map((x) => new File([x.blob], x.name, { type: x.blob.type })) }).catch(() => {}) }, "Share");
   const older = tag.get(outs[0].blob)?.from?.length > 0 && el("button.btn.ghost", { type: "button", onclick: () => vers(true).then((V) => (V ? V.ofResult(outs, open?.accept) : toast("The list did not load. Check your connection and try again."))) }, "Earlier versions");
-  const pdfs = outs.filter((x) => x.blob.type === "application/pdf"), back = wayBack(outs);
+  const pdfs = outs.filter((x) => x.blob.type === "application/pdf"), back = wayBack(outs), own = OWN.has(HERE());
+  const view = own ? isPdf && inTab(outs[0], "Preview") : pdfs.length > 0 && choices(box) && el("button.btn.ghost", { type: "button", onclick: () => goBack(box) }, "Change something");
   const next = pdfs.length && el("p.next", {}, el("b", {}, "Next: "), (pdfs.length > 1 ? [["merge-pdf", "Merge"], ["compress-pdf", "Compress"], ["protect-pdf", "Protect"]] : [["compress-pdf", "Compress"], ["sign-pdf", "Sign"], ["protect-pdf", "Protect"], ["watermark-pdf", "Watermark"], ["pdf-to-jpg", "To JPG"]]).filter(([id]) => !location.pathname.includes("/" + id + "/")).map(([id, n]) => el("button.lnk", { type: "button", onclick: (e) => pass(base + id + "/", pdfs, e.currentTarget) }, n)));
   box.replaceChildren(...[el("div.verdict", {}, el("b", {}, o.name ? `Done: ${o.name}` : one ? "Done" : `Done: ${plural(outs.length, "file")}`), el("span", {}, saved > 0 ? `${size(o.before)} → ${size(total)}, ${saved}% smaller` : size(total))),
-    o.left?.length && leftOut(o.left), o.note && el("p.small", {}, o.note), o.html, el("p.acts", {}, back && back.btn, el("button.btn" + (back ? ".ghost" : ""), { type: "button", onclick: async (e) => { wasSaved(outs); if (one) return download(outs[0].blob, outs[0].name); e.target.disabled = true; const z = await zipAll(outs, (o.zip || "pdfbachat") + ".zip"); download(z.blob, z.name); e.target.disabled = false; } }, one ? "Download" : "Download all (ZIP)"), toDesk(outs), view, older, share), back?.note && el("p.small", {}, back.note), (!one || !isPdf) && list, next].filter(Boolean));
+    o.left?.length && leftOut(o.left), o.note && el("p.small", {}, o.note), o.html, pdfs.length > 0 && !own && pictures(box, pdfs), el("p.acts", {}, back && back.btn, el("button.btn" + (back ? ".ghost" : ""), { type: "button", onclick: async (e) => { wasSaved(outs); if (one) return download(outs[0].blob, outs[0].name); e.target.disabled = true; const z = await zipAll(outs, (o.zip || "pdfbachat") + ".zip"); download(z.blob, z.name); e.target.disabled = false; } }, one ? "Download" : "Download all (ZIP)"), toDesk(outs), view, older, share), back?.note && el("p.small", {}, back.note), (!one || !isPdf) && list, next].filter(Boolean));
   box.hidden = false; box.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
 

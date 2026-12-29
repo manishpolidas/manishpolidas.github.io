@@ -1,5 +1,5 @@
 // Tools that move, stamp and describe pages.
-import { L, $, el, UserError, pages, rangeName, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, visual, visualSize, drawLine, measure, stdFont, encodable, embedPic, blocks, rgbOf, intake, out, tick, loadImage, canvasOf, content } from "./core.js";
+import { L, $, el, UserError, pages, rangeName, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, visual, visualSize, drawLine, measure, stdFont, encodable, embedPic, blocks, rgbOf, intake, out, tick, loadImage, canvasOf, content, seen } from "./core.js";
 import { runner, dropzone, fields, meter, results, toast, dialog, askPassword, field, errorText } from "./ui.js";
 import { partsOf, lineOf, inkOf, today, pageLine, writePicture } from "./purpose.js";
 
@@ -11,7 +11,9 @@ const EDGE = POS.filter(([k]) => k[0] !== "m");
 const FONTS = [["sans", "Sans (Helvetica)"], ["serif", "Serif (Times)"], ["mono", "Typewriter (Courier)"]];
 const rangeOpt = { id: "pages", label: "Pages", type: "text", placeholder: "All", hint: "For example 1-3, 5, 8-last, odd or even. Empty means every page.", pick: true };
 const range = (s, n) => pages(String(s || "").replace(/\s*([-–])\s*/g, "$1"), n);
-const pdfOut = async (name, doc, extra) => out(name, await savePdf(doc), extra);
+// What was put where, for the pictures beside the result: doc -> [{page, x, y, w, h, W, H}], y from the top.
+const spots = new WeakMap(), spot = (page, o) => { let l = spots.get(page.doc); if (!l) spots.set(page.doc, (l = [])); l.push({ page, ...o }); };
+const pdfOut = async (name, doc, extra) => { const l = spots.get(doc), at = l && new Map(doc.getPages().map((p, i) => [p, i])); return out(name, await savePdf(doc), { ...(l && { seen: seen(l.map((o) => ({ ...o, p: at.get(o.page) }))) }), ...extra }); };
 const clean = (s) => String(s).replace(/[\\/:*?"<>|\x00-\x1f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 80) || "untitled";
 const pad = (n, max) => String(n).padStart(String(max).length, "0");
 const seq = (a, b) => Array.from({ length: b - a }, (_, i) => a + i);
@@ -701,7 +703,7 @@ async function purposeLine(doc, { opts: o, total, index, preview }) {
     if (!on.has(index(i))) continue;
     const a = flattenAnnots(doc, p, { links: true }); flat += a.done; over += a.left; const { w, h } = visualSize(p), key = `who ${w.toFixed(1)} ${h.toFixed(1)}`;
     if (!made.has(key)) { const l = pageLine(w, h, parts, ink), im = await doc.embedPng(await toBytes(l.canvas)); made.set(key, { at: l.at, f: await st.make(key, im.width, im.height, (pg) => pg.drawImage(im, { x: 0, y: 0, width: im.width, height: im.height })) }); }
-    const l = made.get(key); await onPage(p, () => { for (const m of l.at) put(p, l.f, m, { name: "Wm" }); });
+    const l = made.get(key); spot(p); await onPage(p, () => { for (const m of l.at) put(p, l.f, m, { name: "Wm" }); });
   }
   if (flat) pruneFields(doc);
   return [on.size < total && `Written on ${on.size} of ${plural(total, "page")}. The other pages have no line.`, flat && "Filled boxes and comments are now part of the page.", over && `${plural(over, "comment")} could not be made part of the page and may lie over the line. Check the copy.`].filter(Boolean).join(" ");
@@ -773,8 +775,8 @@ async function stampAll(doc, { opts: o, total, index }) {
   for (const [i, p] of ps.entries()) if (on.has(index(i))) await onPage(p, ({ w, h }) => {
     const one = o.layout === "one", s = Math.min(((o.size / 100) * w) / (one ? ow : f.w * 1.6), one ? (h * 0.96) / oh : Infinity), bw = ow * s, bh = oh * s, M = Math.min(w, h) * 0.03;
     const at = (cx, cy) => put(p, f, [s * co, s * si, -s * si, s * co, cx - (s * (co * f.w - si * f.h)) / 2, cy - (s * (si * f.w + co * f.h)) / 2], { opacity: o.op / 100, name: "Wm" });
-    if (one) { const q = corner(o.pos, w, h, bw, bh, o.pos === "mc" ? 0 : M); return at(q.x + bw / 2, q.y + bh / 2); }
-    const sx = f.w * s * 1.35 + 12, sy = f.h * s * 2.6 + 26, D = Math.hypot(w, h) / 2, nx = Math.min(40, Math.ceil(D / sx) + 1), ny = Math.min(60, Math.ceil(D / sy) + 1);
+    if (one) { const q = corner(o.pos, w, h, bw, bh, o.pos === "mc" ? 0 : M); spot(p, { x: q.x, y: h - q.y - bh, w: bw, h: bh, W: w, H: h }); return at(q.x + bw / 2, q.y + bh / 2); }
+    spot(p); const sx = f.w * s * 1.35 + 12, sy = f.h * s * 2.6 + 26, D = Math.hypot(w, h) / 2, nx = Math.min(40, Math.ceil(D / sx) + 1), ny = Math.min(60, Math.ceil(D / sy) + 1);
     for (let y = -ny; y <= ny; y++) for (let x = -nx; x <= nx; x++) { const u = (x + (y % 2 ? 0.5 : 0)) * sx, v = y * sy, cx = w / 2 + u * co - v * si, cy = h / 2 + u * si + v * co; if (cx > -bw / 2 && cx < w + bw / 2 && cy > -bh / 2 && cy < h + bh / 2) at(cx, cy); }
   }, o.layer === "under");
 }
@@ -783,7 +785,7 @@ const roman = (n) => { if (n < 1 || n > 3999) return String(n); let s = ""; for 
 const textLook = [{ id: "size", label: "Font size", type: "number", def: 11, min: 4, max: 72 }, { id: "fam", label: "Font", type: "select", options: FONTS }, { id: "bold", label: "Bold", type: "check" }, { id: "color", label: "Colour", type: "color", def: "#222222" }, { id: "margin", label: "Distance from the edge (mm)", type: "number", def: 10, min: 0, max: 100 }];
 const look = (o) => ({ size: o.size || 11, fam: o.fam, bold: o.bold, color: o.color });
 /** One line of text at a corner or edge. */
-async function edgeText(doc, st, p, pos, s, o) { const t = look(o), tw = await measure(doc, s, t); await onPage(p, async ({ w, h }) => { const q = corner(pos, w, h, tw, t.size * 0.75, (o.margin ?? 10) * MM); await st.line(p, s, t, q.x, q.y); }); }
+async function edgeText(doc, st, p, pos, s, o) { const t = look(o), tw = await measure(doc, s, t); await onPage(p, async ({ w, h }) => { const q = corner(pos, w, h, tw, t.size * 0.75, (o.margin ?? 10) * MM); spot(p, { x: q.x, y: h - q.y - t.size, w: tw, h: t.size * 1.2, W: w, H: h }); await st.line(p, s, t, q.x, q.y); }); }
 const numbers = live({
   action: "Add page numbers", tag: "numbered",
   opts: [

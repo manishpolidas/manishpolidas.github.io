@@ -1,5 +1,5 @@
 // Merge, organise, rotate and delete: the pages lie on the desk as papers, the ones you tap are "in your hand".
-// Merge can start each file (or each chapter of one file) on a front side: the empty sides are put in by settle() each time the desk is drawn, so they follow every move. Look: organizer.css.
+// Merge can start each file (or each chapter of one file) on a front side: the empty pages are put in by settle() each time the desk is drawn, so they follow every move. Look: organizer.css.
 import { $, $$, el, L, openJs, openLib, render, savePdf, out, stem, plural, embedPic, UserError, uid, rangeName } from "./core.js";
 import { dropzone, results, meter, toast, busy } from "./ui.js";
 import { carry, readOutline, writeOutline } from "./ops-pages.js";
@@ -14,7 +14,7 @@ const CLIP = "M88 44v42a27 27 0 0 1-54 0V30a19 19 0 0 1 38 0v52a10 10 0 0 1-20 0
 function mount(root, tool) {
   const merge = tool.id === "merge-pdf", srcs = new Map();
   let list = [], sel = new Set(), last = -1, undo = [], drag = null, before = 0, order = [], more = false, up;
-  let front = false, off = new Set(), lay = {}; // front sides: is it on, the parts whose empty side was taken away by hand, what settle() found
+  let front = false, off = new Set(), lay = {}; // front sides: is it on, the parts whose empty page was taken away by hand, what settle() found
   const grid = el("ol.thumbs", { "aria-label": "Pages", role: "listbox", "aria-multiselectable": "true" }), m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), info = el("span", { role: "status" });
   const dz = dropzone({ accept: ".pdf,image/*", multi: true, label: merge ? "Choose PDFs or photos" : "Choose a PDF", onfiles: add });
   const B = (label, pic, fn, off) => el("button", { type: "button", onclick: fn, disabled: !!off }, svg(PIC[pic]), label);
@@ -32,16 +32,16 @@ function mount(root, tool) {
   const tile = el("button.addp", { type: "button", onclick: () => dz.inp.click() }, svg(PIC.plus), "Add paper");
   const first = el("div.plate.start", {}, dz.box), line = el("div.line", {}, info, down, back), lines = el("div", {}, line), dockin = el("div.dockin", {}, lines, hb, go, m.box), dock = el("div.dock", {}, dockin);
   const fck = el("input", { type: "checkbox", id: "fs-ck", "aria-describedby": "fs-say", onchange: () => { keep(); front = fck.checked; off = new Set(); draw(); if (front) grid.querySelector(".fs-e")?.scrollIntoView({ block: "center" }); } });
-  const fname = el("b"), fsay = el("span", { id: "fs-say", role: "status" }), again = el("button.lnk", { type: "button", onclick: () => { keep(); off = new Set(); draw(); fck.focus(); } }, "Add them again"), fnote = el("p.note.fs-n", { hidden: true });
+  const fname = el("b"), fsay = el("span", { id: "fs-say", role: "status" }), again = el("button.lnk", { type: "button", onclick: () => { keep(); off = new Set(); draw(); fck.focus(); } }, "Add them again");
   const fs = el("div.fs", { hidden: true }, el("label", { for: "fs-ck" }, fck, fname), el("div", {}, fsay, again)), tray = el("div.fs-tray", { hidden: true });
-  /** Merge on a small screen: only the yellow button and Undo stay in sight, the rest scrolls with the page above them. With a page in the hand its buttons are in the bar, as on a large screen. */
+  /** Merge on a small screen: only the yellow button and Undo stay in sight, the rest scrolls with the page above them, and the tick stands before the first page, where a long file does not hide it. With a page in the hand its buttons are in the bar, as on a large screen. */
   const settleBar = () => {
     const small = matchMedia("(max-width:760px)").matches, now = small ? (sel.size ? "hand" : "slim") : "wide"; if (!merge || dock.dataset.bar === now) return;
     const a = document.activeElement, slim = now === "slim"; dock.dataset.bar = now; tray.hidden = !small;
-    (small ? tray : dock).prepend(fs); if (slim) { tray.append(lines, hb); go.after(back); } else { dockin.prepend(lines, hb); line.append(back); }
+    small ? files.after(fs) : dock.prepend(fs); fs.classList.toggle("fs-top", small); if (slim) { tray.append(lines, hb); go.after(back); } else { dockin.prepend(lines, hb); line.append(back); }
     if (a !== document.activeElement && s2.contains(a)) a.focus({ preventScroll: true });
   };
-  const s2 = el("div.desk2", { hidden: true }, files, el("div.pages", {}, grid, tile), merge && fnote, merge && tray, dock);
+  const s2 = el("div.desk2", { hidden: true }, files, el("div.pages", {}, grid, tile), merge && tray, dock);
   if (merge) new ResizeObserver(settleBar).observe(dock);
   root.append(first, s2, res);
   tile.ondragover = (e) => { if (drag) { e.preventDefault(); aim(tile); } };
@@ -60,7 +60,7 @@ function mount(root, tool) {
   }
   /** What can start on a front side: "file", "chapter" (one file with bookmarks) or nothing. */
   const kind = () => { if (!merge) return ""; const c = order.length === 1 && srcs.get(order[0]).chap; return order.length > 1 ? (order.some((id) => srcs.get(id).pdf) ? "file" : "") : c && c.length + (c[0] > 0) > 1 ? "chapter" : ""; };
-  /** Take the empty sides out and put them in again where a part would start on a back side. A part whose pages lie in several places has no start, so it is left alone. */
+  /** Take the empty pages out and put them in again where a part would start on a back side. A part whose pages lie in several places has no start, so it is left alone. */
   function settle() {
     list = real(); order = [...new Set(list.map((p) => p.src).filter(Boolean))]; const what = kind(); lay = { what, n: 0, gone: 0, mixed: false }; if (!front || !what) return;
     const part = (p) => (what === "file" ? p.src : p.src + ":" + srcs.get(p.src).chap.filter((c) => c <= p.i).length), runs = new Map(), res = []; let was;
@@ -68,17 +68,16 @@ function mount(root, tool) {
     lay.mixed = [...runs.values()].some((n) => n > 1); was = null;
     for (const p of list) {
       const k = p.src && part(p);
-      if (k && k !== was) { was = k; if (res.length % 2 && runs.get(k) < 2) { if (off.has(k)) lay.gone++; else { lay.n++; res.push({ id: "empty-" + k, auto: true, part: k, blank: true, rot: 0, name: "Empty side" }); } } }
+      if (k && k !== was) { was = k; if (res.length % 2 && runs.get(k) < 2) { if (off.has(k)) lay.gone++; else { lay.n++; res.push({ id: "empty-" + k, auto: true, part: k, blank: true, rot: 0, name: "Empty page" }); } } }
       res.push(p);
     }
     list = res;
   }
   /** The tick for front sides, and what it did. */
   function tell() {
-    const w = lay.what, n = list.length, some = front && lay.gone > 0; fs.hidden = !w || !list.length; fck.checked = front; fck.indeterminate = some; again.hidden = !some; fnote.hidden = fs.hidden || !front; if (fs.hidden) return;
+    const w = lay.what, n = list.length, some = front && lay.gone > 0; fs.hidden = !w || !list.length; fck.checked = front; fck.indeterminate = some; again.hidden = !some; if (fs.hidden) return;
     fname.textContent = w === "file" ? "Each file starts on a front side" : "Each chapter starts on a front side";
-    fsay.textContent = !front ? `For printing on both sides. Adds an empty page where one is needed.${w === "chapter" ? " Chapters come from the bookmarks." : ""}` : `${some ? `Partly: ${plural(lay.gone, "empty page")} taken away by hand. ` : ""}${lay.n ? `${plural(lay.n, "empty page")} added. ` : some ? "" : "No empty page is needed. "}${plural(n, "page")}, ${plural(Math.ceil(n / 2), "sheet")}.`;
-    fnote.textContent = `${lay.mixed ? `Pages of these ${w}s are mixed. An empty page is added only where a whole ${w} starts. ` : ""}For both sides. If you print on one side, leave it off. Printed page numbers stay as they are.`;
+    fsay.textContent = !front ? `For printing on both sides. Adds an empty page where one is needed.${w === "chapter" ? " Chapters come from the bookmarks." : ""}` : `${some ? `Partly: ${plural(lay.gone, "empty page")} taken away by hand. ` : ""}${lay.n ? `${plural(lay.n, "empty page")} added. ` : some ? "" : "No empty page is needed. "}${plural(n, "page")}, ${plural(Math.ceil(n / 2), "sheet")}. ${lay.mixed ? `Pages of these ${w}s are mixed: an empty page is added only where a whole ${w} starts. ` : ""}Leave it off if you print on one side.`;
   }
 
   async function add(fs) {
@@ -116,7 +115,7 @@ function mount(root, tool) {
     settle();
     grid.replaceChildren(...list.map((p, i) => {
       const k = order.indexOf(p.src), [sx, sy] = SHADE[p.rot];
-      p.tag = p.auto ? "Empty side" : p.blank ? "Blank" : p.img ? letter(k) : order.length > 1 ? letter(k) + (p.i + 1) : String(p.i + 1);
+      p.tag = p.auto ? "Empty page" : p.blank ? "Blank" : p.img ? letter(k) : order.length > 1 ? letter(k) + (p.i + 1) : String(p.i + 1);
       const li = el(p.auto ? "li.fs-e" : "li", { "data-id": p.id, draggable: !p.auto, tabindex: "0", role: "option", "aria-label": `${p.tag}, place ${i + 1}: ${p.auto ? `added so that the next ${lay.what} starts on a front side` : p.name}${p.i != null ? " page " + (p.i + 1) : ""}`, style: `--sx:${sx};--sy:${sy};--tc:${p.blank ? "#fff" : HUE[k % HUE.length]}` }, el("div.pg"), el("small", {}, p.tag));
       li.onclick = (e) => { if (e.shiftKey && last >= 0) for (let k = Math.min(last, i); k <= Math.max(last, i); k++) (k === i || !list[k]?.auto) && list[k] && sel.add(list[k].id); else sel.has(p.id) ? sel.delete(p.id) : sel.add(p.id); last = i; mark(); };
       li.onkeydown = (e) => {
@@ -141,8 +140,8 @@ function mount(root, tool) {
   const mark = () => {
     for (const id of sel) if (!list.some((p) => p.id === id)) sel.delete(id);
     $$("li", grid).forEach((n) => { const on = sel.has(n.dataset.id); n.classList.toggle("on", on); n.setAttribute("aria-selected", on); });
-    const n = sel.size, h = held(), l = real(), k = h.length; // k: without the empty sides, which can only be taken away
-    info.textContent = n === 1 ? (!k ? "An empty side is in your hand" : h[0].blank ? "A blank page is in your hand" : `Page ${h[0].tag} is in your hand`) : n ? `${n} pages are in your hand` : list.length ? "Tap a page to pick it up" : "The desk is empty";
+    const n = sel.size, h = held(), l = real(), k = h.length; // k: without the empty pages, which can only be taken away
+    info.textContent = n === 1 ? (!k ? "An empty page is in your hand" : h[0].blank ? "A blank page is in your hand" : `Page ${h[0].tag} is in your hand`) : n ? `${n} pages are in your hand` : list.length ? "Tap a page to pick it up" : "The desk is empty";
     down.hidden = !n; back.disabled = !undo.length;
     const was = [...hb.children].indexOf(document.activeElement);
     hb.replaceChildren(...(n

@@ -217,15 +217,15 @@ html[data-size] .ad-cols li{display:block}html[data-size] .ad-cols .acts{flex-wr
 @media(max-width:760px){html[data-size] .ar-tools:not([hidden]),html[data-size] .ar-colors div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}html[data-size] .ar-bar .acts{flex-wrap:wrap}html[data-size] .ar-bar .acts .btn.ghost{flex:1 1 40%}html[data-size] .ar-bar .acts .btn:not(.ghost){flex:1 1 100%}}
 
 /* Margin for binding: the open book first, the three questions below it or, on a wide screen, at its left (binding.js) */
-.bd-see,.bd-set{margin-top:16px;min-width:0}.bd-book{position:relative;padding:10px;border:1px solid var(--rule);border-radius:var(--br);background:var(--bg)}.bd-book canvas{display:block;margin:0 auto}
-.bd p.bd-hint{position:absolute;margin:0;display:grid;place-items:center;padding:8px;text-align:center;font-size:15px;font-weight:700;line-height:1.3;color:#111}.bd p.bd-hint[hidden]{display:none}
-.bd-cap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;direction:ltr;text-align:center;font-size:15px;line-height:1.35}.bd-cap b,.bd-cap span{display:block}.bd-cap.one{grid-template-columns:1fr;gap:6px}.bd-cap.one div:empty,.bd-cap.one div:has(span:only-child:empty){display:none}
-.bd .tools{padding:0}.bd .btn.small{min-height:46px}.bd .bd-turn{margin-top:10px;align-items:center;justify-content:space-between;flex-wrap:nowrap}.bd-turn[hidden]{display:none}.bd-turn .btn{flex:0 1 120px}.bd-where{font-weight:700;text-align:center}
-.bd p{margin:12px 0 0}.bd h3{margin:24px 0 10px}.bd-q:first-child h3{margin-top:0}.bd div.note{margin-top:12px}.bd div.note p{margin:0 0 10px}.bd-see>div>.tools{margin-top:10px}.bd p.bd-lab{margin:14px 0 8px;font-weight:600}
-.bd-num{margin-top:14px}.bd-num .fld{border:0;padding:0 0 10px}.bd-num input{font-size:20px;font-weight:700}.bd .plus{margin-top:20px}.run p.bd-pc{margin:8px 0 0;color:#fff;font-size:15px}
-@media(min-width:900px){.bd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 32px;align-items:start}.bd-see{order:2;position:sticky;top:12px}.bd-set{order:1}}
-html[data-size="2"] .bd-set .tools .btn{flex:1 1 100%}html[data-size="2"] .bd-num .fld,html[data-size="2"] .bd-cap{grid-template-columns:minmax(0,1fr)}html[data-size="2"] .bd .bd-turn{flex-wrap:wrap}
-html[data-look=strong] .bd .btn[aria-pressed=true]:before{content:"✓"}html[data-look=strong] .bd .btn[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}html[data-look=strong] .bd-book{border-width:2px;border-color:var(--ink)}
+.bnd-see,.bnd-set{margin-top:16px;min-width:0}.bnd-book{position:relative;padding:10px;border:1px solid var(--rule);border-radius:var(--br);background:var(--bg)}.bnd-book canvas{display:block;margin:0 auto}
+.bnd p.bnd-hint{position:absolute;margin:0;display:grid;place-items:center;padding:8px;text-align:center;font-size:15px;font-weight:700;line-height:1.3;color:#111}.bnd p.bnd-hint[hidden]{display:none}
+.bnd-cap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;direction:ltr;text-align:center;font-size:15px;line-height:1.35}.bnd-cap b,.bnd-cap span{display:block}.bnd-cap.one{grid-template-columns:1fr;gap:6px}.bnd-cap.one div:empty,.bnd-cap.one div:has(span:only-child:empty){display:none}
+.bnd .tools{padding:0}.bnd .btn.small{min-height:46px}.bnd .bnd-turn{margin-top:10px;align-items:center;justify-content:space-between;flex-wrap:nowrap}.bnd-turn[hidden]{display:none}.bnd-turn .btn{flex:0 1 120px}.bnd-where{font-weight:700;text-align:center}
+.bnd p{margin:12px 0 0}.bnd h3{margin:24px 0 10px}.bnd-q:first-child h3{margin-top:0}.bnd div.note{margin-top:12px}.bnd div.note p{margin:0 0 10px}.bnd-see>div>.tools{margin-top:10px}.bnd p.bnd-lab{margin:14px 0 8px;font-weight:600}
+.bnd-num{margin-top:14px}.bnd-num .fld{border:0;padding:0 0 10px}.bnd-num input{font-size:20px;font-weight:700}.bnd .plus{margin-top:20px}.run p.bnd-pc{margin:8px 0 0;color:#fff;font-size:15px}
+@media(min-width:900px){.bnd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 32px;align-items:start}.bnd-see{order:2;position:sticky;top:12px}.bnd-set{order:1}}
+html[data-size="2"] .bnd-set .tools .btn{flex:1 1 100%}html[data-size="2"] .bnd-num .fld,html[data-size="2"] .bnd-cap{grid-template-columns:minmax(0,1fr)}html[data-size="2"] .bnd .bnd-turn{flex-wrap:wrap}
+html[data-look=strong] .bnd .btn[aria-pressed=true]:before{content:"✓"}html[data-look=strong] .bnd .btn[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}html[data-look=strong] .bnd-book{border-width:2px;border-color:var(--ink)}
 
 /* Biodata. The two columns, the paper and the design buttons are shared with certificates (.ct-). */
 .bd h3{margin:18px 0 6px;font-size:18px}.bd .btn.small{min-height:44px}.bd-use{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.bd-use .btn{min-height:56px;font-size:16px;line-height:1.25;padding:8px 10px;white-space:normal}
@@ -245,12 +245,12 @@ html[data-look=strong] .bd .btn[aria-pressed=true]:before{content:"✓"}html[dat
 @media(max-width:560px){.bd-row,.bd-row.own{grid-template-columns:minmax(0,1fr) auto}.bd-row>.bd-l,.bd-row>.bd-lab{grid-column:1/-1}.bd-row:not(.own)>.bd-v{grid-column:1/-1}.run .bd-see,.run .bd-pic{flex:1 1 40%}}
 html[data-size="2"] .bd-use{grid-template-columns:1fr}
 
-.bdplate{padding:4px 14px 14px}.bd{background:var(--face)}.bd .tools{padding:6px 0}.bdstage{position:relative;height:min(68vh,760px);min-height:360px;border:1px solid var(--ink);overflow:hidden;touch-action:none;background:#fff;cursor:crosshair;user-select:none;-webkit-user-select:none}.bdstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.bdstage[data-tool=select]{cursor:default}.bdstage[data-tool=hand]{cursor:grab}.bdstage[data-tool=erase]{cursor:cell}.bdstage[data-tool=text]{cursor:text}
+.bdplate{padding:4px 14px 14px}.brd{background:var(--face)}.brd .tools{padding:6px 0}.bdstage{position:relative;height:min(68vh,760px);min-height:360px;border:1px solid var(--ink);overflow:hidden;touch-action:none;background:#fff;cursor:crosshair;user-select:none;-webkit-user-select:none}.bdstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.bdstage[data-tool=select]{cursor:default}.bdstage[data-tool=hand]{cursor:grab}.bdstage[data-tool=erase]{cursor:cell}.bdstage[data-tool=text]{cursor:text}
 .bdt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
-.bdsw{display:flex;gap:4px;flex-wrap:wrap}.bdc{width:36px;height:36px;border:1px solid var(--rule);border-radius:var(--br);cursor:pointer;padding:0}.bdc[aria-pressed=true]{box-shadow:0 0 0 2px var(--face),0 0 0 4px var(--ink)}.bd input[type=color]{width:44px;height:36px}.bd input[type=range]{width:110px}.bdf{display:flex;gap:6px;align-items:center;font-size:14.5px;min-height:36px}.bdsel{display:inline-flex;gap:6px;flex-wrap:wrap}
+.bdsw{display:flex;gap:4px;flex-wrap:wrap}.bdc{width:36px;height:36px;border:1px solid var(--rule);border-radius:var(--br);cursor:pointer;padding:0}.bdc[aria-pressed=true]{box-shadow:0 0 0 2px var(--face),0 0 0 4px var(--ink)}.brd input[type=color]{width:44px;height:36px}.brd input[type=range]{width:110px}.bdf{display:flex;gap:6px;align-items:center;font-size:14.5px;min-height:36px}.bdsel{display:inline-flex;gap:6px;flex-wrap:wrap}
 textarea.bded{position:absolute;border:0;border-radius:0;box-shadow:0 0 0 1.5px #E0480F!important;background:none;font-family:Arial,'Liberation Sans','Nirmala UI',sans-serif;resize:none;overflow:hidden;user-select:text;-webkit-user-select:text;margin:0;height:auto}
 .bdlive summary{cursor:pointer;padding:12px 0}.bdlive summary h2{display:inline;font-size:20px}
-.bd:fullscreen,.bd.fill{display:flex;flex-direction:column;padding:6px 10px}.bd:fullscreen .bdstage,.bd.fill .bdstage{flex:1;height:auto;min-height:0}.bd.fill{position:fixed;inset:0;z-index:70}
+.brd:fullscreen,.brd.fill{display:flex;flex-direction:column;padding:6px 10px}.brd:fullscreen .bdstage,.brd.fill .bdstage{flex:1;height:auto;min-height:0}.brd.fill{position:fixed;inset:0;z-index:70}
 @media(max-width:640px){.bdplate{padding-inline:8px}.bdstage{height:58vh;min-height:300px}}
 
 /* Can the text be copied? Pages with a mark, and two boxes: the picture of a line and what copying gives */
@@ -869,12 +869,12 @@ html[data-size="2"] .lkl-card .btn{width:100%}html[data-look=strong] .lkl-odd{bo
 @media(max-width:899px){.po-its li:not(.now){grid-template-columns:minmax(0,1fr) 112px}.po-its li:not(.now)>.ib,.po-its li:not(.now)>label:not(.po-qty),.po-its li.now>.ch-line,.po-its li:not(.now) .po-qty span{display:none}.po-its .po-qty input{min-height:56px;font-size:24px;text-align:end}
 .po-its li.now{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;padding:12px;margin:8px 0;border:1.5px solid var(--acc);border-radius:var(--br);position:relative}.po-its li.now .po-name{grid-column:1/-1;margin-inline-end:54px}.po-its li.now .po-qty{grid-column:1/-1}.po-its li.now>.ib{position:absolute;top:35px;inset-inline-end:12px}}
 
-/* Merge PDF: the tick for front sides, and the empty sides on the desk (organizer.js) */
+/* Merge PDF: the tick for front sides, and the empty pages on the desk (organizer.js) */
 .fs{display:grid;gap:0 18px;margin-bottom:6px;--ck:var(--sun);--ckt:#0D1B5E}.fs[hidden]{display:none}
 .fs label{display:flex;align-items:center;gap:12px;min-height:44px;font-size:17px;line-height:1.2;cursor:pointer}.fs>div{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;font-size:15px;line-height:1.3}.fs .lnk{min-height:44px;font-size:16px}.fs .lnk[hidden]{display:none}
 .fs input:indeterminate{background:var(--ck);border-color:var(--ck)}.fs input:indeterminate:before{transform:none;height:4px;clip-path:none}
 .pages .thumbs .fs-e{cursor:pointer}.pages .thumbs .fs-e img{outline:3px dashed #5B6BB5;outline-offset:-8px}.pages .thumbs .fs-e small{font-size:14px;padding-inline:7px}
-.fs-n{margin:0 0 16px}.fs-n[hidden]{display:none}
+.fs-top{margin:4px 0 14px}
 @media(min-width:760px){.fs{grid-template-columns:auto minmax(0,1fr);align-items:center}}
 /* Small screens: what scrolls lies in the tray, the bar below it keeps the yellow button */
 .fs-tray{display:flow-root;background:var(--tray);color:#fff;margin-inline:-16px;padding:8px 14px 0}.fs-tray[hidden]{display:none}.fs-tray .line{display:flex;align-items:center;gap:4px 18px;min-height:44px;font-size:17px;font-weight:700}.fs-tray .line span{flex:1}.fs-tray .line .lnk{min-height:44px;font-size:16px}.fs-tray :focus-visible{outline-color:#fff}

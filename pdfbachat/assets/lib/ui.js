@@ -248,7 +248,7 @@ export const desk = {
 };
 /** Deletes papers over an hour old and forgotten handovers. Runs on every page with a tool or the desk, and again when the next paper is due. */
 async function tidy() {
-  clearTimeout(tidy.t);
+  clearTimeout(tidy.t); try { if (localStorage["pb-zip"]) import("./zip-work.js").then((m) => m.tidyZip()).catch(() => {}); } catch { /* blocked */ }
   try {
     const now = Date.now(), keys = await tx("readwrite", (s) => { s.delete(span("desk:", oldest())); s.delete(span("desk:" + (now + 6e4))); const g = s.get("next"); g.onsuccess = () => { if (g.result && now - g.result.at > 6e5) s.delete("next"); }; s.getKey(span("ver:", "ver;")).onsuccess = (e) => { if (e.target.result) vers(true).then((V) => V?.sweep()); }; return s.getAllKeys(span()); });
     if (keys.length) tidy.t = setTimeout(() => tidy().then(() => dispatchEvent(new Event("pb-tidy"))), Math.max(1000, +keys[0].split(":")[1] + HOUR - now + 50));

@@ -11,7 +11,7 @@ Rules: our own code only, no outside service, no other PDF site named, no pull r
 
 - Rounds 1 to 6: live, with 22 and 27 of round 7. 110 tools, 35 ideas.
 - Hindi letters fix went live on its own (f3f5ec62).
-- Round 7: 132 (page picker) and 8 (cover letter) built, to be joined; 34 (price labels) being built.
+- Round 7: all joined (27, 22, 132, 8, 34); 132, 8 and 34 being reviewed.
 - Round 8: 29 (graph paper) and 33 (price list) being built.
 - Rounds 7 to 10: designer notes in notes/.
 

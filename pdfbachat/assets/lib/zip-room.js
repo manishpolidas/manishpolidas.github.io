@@ -83,18 +83,18 @@ const PLAIN = /^[\d,.]+ pages? saved\.$/; // says no more than that it was saved
 export function inside(root, host) {
   const h = document.documentElement, id = root.dataset.tool, one = ONE.has(id), files = host.give()?.files || [], own = $("h1")?.textContent || "";
   h.dataset.room = "1"; if (host.theme) h.dataset.theme = host.theme;
-  let R = null, stale = false, touched = false, asked = false, going = false, open = false, got = null, catching = null, timer = 0, moved = Date.now(), meterOn = null, through = false, hot = false;
+  let R = null, stale = false, touched = false, asked = false, going = false, open = false, got = null, catching = null, timer = 0, moved = Date.now(), meterOn = null, through = false, hot = false, began = false;
   const seen = (n) => n && !n.closest("[hidden]"), ask = () => $("dialog[open]"), text = (n) => n.textContent.trim();
 
   /* The button that does the tool's work */
-  const goOf = () => $$(".run .btn:not(.ghost), .dock .go", root).find((n) => seen(n) && !n.closest(".meter")) || (!one && $$(".work .step .acts > .btn:not(.ghost):not(.small)", root).filter((n) => seen(n) && !n.closest(".drop,.out,.meter,.fx")).at(-1)) || null;
+  const goOf = () => (id === "words-from-picture" && $$(".run .btn", root).find((n) => seen(n) && /^Save/.test(text(n)))) || $$(".run .btn:not(.ghost), .dock .go", root).find((n) => seen(n) && !n.closest(".meter")) || (!one && $$(".work .step .acts > .btn:not(.ghost):not(.small)", root).filter((n) => seen(n) && !n.closest(".drop,.out,.meter,.fx")).at(-1)) || null;
   const saves = () => $$(".out .btn", root).filter((n) => seen(n) && /^Download/.test(text(n)) && !n.closest(".outs"));
   /** What can go back now: {outs or buttons to press for it, warn}. */
   const result = () => {
     if (R && R.box.isConnected && !R.box.hidden && !stale && !R.box.querySelector(".verdict.old")) return R;
     if (got) return got; const l = saves().filter((n) => !R?.box.contains(n)); return l.length ? { press: l, n: l.length } : null;
   };
-  const dirty = () => { const e = new Event("beforeunload", { cancelable: true }); dispatchEvent(e); const u = $$(".dock .lnk", root).find((n) => text(n) === "Undo"); return e.defaultPrevented || touched || !!result() || !!(u && !u.disabled) || !!goOf()?.disabled && !!$(".meter:not([hidden]):not(.bad)", root); };
+  const dirty = () => { const e = new Event("beforeunload", { cancelable: true }); dispatchEvent(e); const u = $$(".dock .lnk", root).find((n) => text(n) === "Undo"); return e.defaultPrevented || touched || !!(R && !R.box.hidden) || !!result() || !!(u && !u.disabled) || !!goOf()?.disabled && !!$(".meter:not([hidden]):not(.bad)", root); };
   const give = (r) => { let outs = r.outs; if (r.press) { catching = []; for (const b of r.press) b.click(); outs = catching; catching = null; } if (outs?.length) host.done(outs, didOf(id)); };
   function press() {
     if (ask()) return; const r = result(); if (r) return Date.now() - (r.at || 0) > 700 && give(r); // a double press must not skip a note
@@ -117,12 +117,14 @@ export function inside(root, host) {
     for (const n of $$(".run", root)) n.classList.toggle("rm-off", !n.querySelector(".meter:not([hidden])") && ![...n.children].some((c) => !c.hidden && !c.matches("h2,.meter") && (c.matches(".acts") ? [...c.children].some((x) => !x.hidden && !x.matches(".rm-go,.rm-off")) : text(c))));
     // The honest line, always beside a signature
     if ((id === "sign-pdf" || $('.ob[aria-label^="Signature"],.ob[aria-label^="Initials"]', root)) && !$(".rm-sign", root)) { const n = $(".ed", root)?.closest(".step"), old = id === "sign-pdf" && $(".sv > .note", root); if (n) { n.append(el("p.rm-sign", {}, "This is a picture of your signature. It is not a DSC, the certificate some offices ask for.")); old && old.classList.add("rm-off"); } }
+    if (id === "redact-pdf") for (const n of $$(".rd-side > p.small", root)) if (n.textContent.includes("Remove for good and save")) n.textContent = n.textContent.replace("Remove for good and save", "Put it back");
     const m = $$(".meter", root).find((n) => seen(n)); if (m !== meterOn) { meterOn = m; m?.scrollIntoView({ block: "nearest" }); }
   }
   function look() {
     timer = 0; if (going) return; tidy(); const go = goOf(), r = result(), s = { act: ACT[id]?.[0] || own, off: !!ask() };
-    if (r) { const n = r.press ? r.n : r.outs.length; Object.assign(s, { label: "Put it back", sub: r.warn ? "Read the note, then put it back" : n > 1 ? `${plural(n, "file")} go into the ZIP` : /^pdf-to-|^extract-|^split-/.test(id) ? "Goes into the ZIP" : "Goes back to its place" }); }
-    else if (go) { const busy = go.disabled && meterOn && !meterOn.classList.contains("bad"); s.off ||= go.disabled; s.label = one ? (busy ? "Saving…" : "Put it back") : busy ? "Working…" : text(go).replace(/^\+ /, "") || "Start"; s.sub = one ? "Goes back to its place" : "You see the result first"; }
+    if (go && open && !began) { began = true; scrollTo(0, 0); }
+    if (r) { const n = r.press ? r.n : r.outs.length; Object.assign(s, { label: "Put it back", sub: r.warn ? "Read the note first" : n > 1 ? `${plural(n, "file")} go into the ZIP` : /^(pdf-to-|extract-|split-|words-|pdf-word|pdf-size)/.test(id) ? "Goes into the ZIP" : "Goes back to its place" }); }
+    else if (go) { const busy = go.disabled && meterOn && !meterOn.classList.contains("bad"); s.off ||= go.disabled; if (id === "words-from-picture" && !$("textarea", root)?.value.trim()) { s.off = true; clearTimeout(timer); timer = setTimeout(look, 500); } s.label = one ? (busy ? "Saving…" : "Put it back") : busy ? "Working…" : text(go).replace(/^\+ /, "") || "Start"; s.sub = one ? "Goes back to its place" : "You see the result first"; }
     else if (one ? open && Date.now() - moved > 1500 && !$(".step:not([hidden]) .muted", root) : Date.now() - moved > 1200) { Object.assign(s, { label: "Back", view: true, sub: "Nothing in the ZIP changes" }); }
     else { Object.assign(s, { label: "Put it back", off: true, sub: "Opening…" }); timer = setTimeout(look, 400); }
     host.show(s);

@@ -6,6 +6,7 @@ import { checkPhoto, LOOKS, tipFor, photoLabel, photoNote } from "./sharp.js";
 import { watcher, SAY } from "./autoshot.js";
 import { findBook, around, cutAt, sideOf, levelOf, isBent, lighten, foldEdit, foldAsk, foldPicture } from "./fold.js";
 import { findSheets, sheetsAsk, pack } from "./sheets.js";
+import { offer } from "./script.js";
 
 /* ---------- Finding the sheet ---------- */
 const FULL = [[0, 0], [1, 0], [1, 1], [0, 1]];
@@ -125,6 +126,7 @@ async function makePdf(list, o, progress) {
       if (w) {
         makePdf.tell = (p) => progress((i + p) / list.length, `Page ${i + 1} of ${list.length}: reading the text`);
         const look = async (rot) => { const k = rot === pg.rot ? c : develop({ ...pg, rot }, SIDE[o.quality]), l = ocrWords((await w.recognize(k, {}, { blocks: true })).data).filter((t) => t.s.trim() && t.conf > 30), n = l.reduce((a, t) => a + t.s.length, 0); return { c: k, l, n, sure: l.reduce((a, t) => a + t.conf * t.s.length, 0) / (n || 1) }; };
+        await offer(null, c, w); // asks when the writing is not that of the chosen language
         read = await look(pg.rot); if (read.n && read.sure < 65) for (const d of [1, 3, 2]) { const r = await look((pg.rot + d) % 4); if (r.sure > 70 && r.n * r.sure > read.n * read.sure) { read = r; turned++; break; } } c = read.c;
       }
       const W = c.width, H = c.height;

@@ -10,6 +10,8 @@ const WORDS = {
 export class ZipError extends Error { constructor(kind, words, more) { super(words || WORDS[kind] || kind); this.name = "ZipError"; this.kind = kind; Object.assign(this, more); } }
 const bad = (w) => new ZipError("damaged", w), stop = (s) => { if (s?.aborted) throw s.reason ?? new DOMException("Stopped", "AbortError"); };
 const bytes = async (b, p, end) => new Uint8Array(await b.slice(p, end).arrayBuffer()), view = (b) => new DataView(b.buffer, b.byteOffset, b.byteLength);
+// A breath for the page every 40 ms, so that Stop and the progress bar work. Not in a hidden tab, where timers are slow.
+let breath = 0; const rest = async () => { const t = performance.now(); if (t - breath < 40) return; if (!globalThis.document?.hidden) await new Promise((r) => setTimeout(r)); breath = performance.now(); };
 const u64 = (v, p) => v.getUint32(p, true) + v.getUint32(p + 4, true) * 2 ** 32;
 // An error of the disk or a Stop is not damage in the ZIP.
 const told = (e, signal) => (e instanceof ZipError || signal?.aborted || ["AbortError", "NotReadableError", "NotFoundError", "SecurityError"].includes(e?.name) ? e : bad("This file is damaged."));
@@ -182,7 +184,7 @@ class Zip {
   // True when the password opens a file. Tries the smallest first, and goes on to a few others in case that one is damaged.
   async check(password, { signal } = {}) {
     const all = this.list.filter((f) => f.locked && !f.dir && (f.ok || f.why === "huge")).sort((a, b) => !a.size - !b.size || a.packed - b.packed).slice(0, 5); if (!this.locked) return true;
-    for (const it of all) try { await this.#run(it, { password, signal, peek: it.size > 3e7 }); this.#good.add(password); return true; } catch (e) { if (!((e = told(e, signal)) instanceof ZipError)) throw e; }
+    for (const it of all) try { await this.#run(it, { password, signal, peek: it.size > 3e7 }); this.#good.add(password); return true; } catch (e) { if (!((e = told(e, signal)) instanceof ZipError)) throw e; if (it._.aes && this.#good.has(password)) return true; }
     return false;
   }
   async read(it, { password, signal, progress, big } = {}) {
@@ -196,7 +198,7 @@ class Zip {
     if (it.locked) {
       if (password == null || password === "") throw new ZipError("password", "This file has a password.");
       if (aes) {
-        const s = [0, 8, 12, 16][aes.bits], h = await bytes(this.#blob, p, p + s + 2), k = await aesKeys(password, h.slice(0, s), s * 2); if (h[s] !== k.test[0] || h[s + 1] !== k.test[1]) throw new ZipError("password");
+        const s = [0, 8, 12, 16][aes.bits], h = await bytes(this.#blob, p, p + s + 2), k = await aesKeys(password, h.slice(0, s), s * 2); if (h[s] !== k.test[0] || h[s + 1] !== k.test[1]) throw new ZipError("password"); this.#good.add(password); // two bytes fit: trouble after this is damage
         p += s + 2; end -= 10; sum = await bytes(this.#blob, end, end + 10); mac = hmac(k.mac); const f = aesStream(k.key); open = (d) => { mac.add(d); return f(d); };
       } else { open = oldLock(password); const h = open(await bytes(this.#blob, p, p + 12)); p += 12; if (h[11] !== crc >>> 24 && !(flag & 8 && h[11] === t >>> 8)) throw new ZipError("password"); }
     }
@@ -204,7 +206,7 @@ class Zip {
     const r = s.getReader(), pile = new Pile(), halt = () => { r.cancel().catch(() => {}); }; let c = 0; signal?.addEventListener("abort", halt, { once: true });
     try {
       for (;;) {
-        const { done, value } = await r.read(); stop(signal); if (done) break;
+        const { done, value } = await r.read(); await rest(); stop(signal); if (done) break;
         if (pile.at + value.length > it.size) throw bad("This file is damaged."); // more came out than was promised
         c = crc32(value, c); pile.add(value); progress?.(pile.at / it.size); if (peek && pile.at > 1e6) { halt(); return null; }
       }
@@ -221,14 +223,14 @@ async function press(path, blob, signal, tick) { // one new or changed file: pre
   let way = blob.size ? 8 : 0, crc = 0;
   if (way && TIGHT.test(path)) { const s = await bytes(blob, 0, 262144); if ((await deflate(s)).length > s.length * 0.98) way = 0; }
   const count = new TransformStream({ transform(d, k) { crc = crc32(d, crc); tick(d.length); k.enqueue(d); } }), pile = new Pile(); let s = blob.stream().pipeThrough(count); if (way) s = s.pipeThrough(new CompressionStream("deflate-raw"));
-  const r = s.getReader(); try { for (;;) { const { done, value } = await r.read(); stop(signal); if (done) break; if (way) pile.add(value); } } catch (e) { r.cancel().catch(() => {}); throw e; }
+  const r = s.getReader(); try { for (;;) { const { done, value } = await r.read(); await rest(); stop(signal); if (done) break; if (way) pile.add(value); } } catch (e) { r.cancel().catch(() => {}); throw e; }
   return way && pile.at < blob.size ? { way, crc, data: pile.blob() } : { way: 0, crc, data: blob };
 }
 export async function packZip(parts, { signal, progress } = {}) {
   const out = new Pile(), dir = new Pile(), left = [], name = namer(), cost = (p) => 200 + (p.blob ? p.blob.size : p.item?.locked ? p.item.size : 0), all = parts.reduce((n, p) => n + cost(p), 0); let done = 0, n = 0, last = 0, path = "";
   const tick = (x) => { done += x; const t = Date.now(); if (progress && t - last > 60) { last = t; progress(Math.min(0.999, done / all), path); } };
   for (const q of parts) {
-    stop(signal); const it = q.zip ? q.item : null, folder = it ? it.dir : !q.blob, goal = done + cost(q); path = cleanPath(q.path); if (enc.encode(path).length > 60000) path = path.slice(0, 15000) + extOf(path); path = name(path || "File", folder); if (!path) continue;
+    await rest(); stop(signal); const it = q.zip ? q.item : null, folder = it ? it.dir : !q.blob, goal = done + cost(q); path = cleanPath(q.path); if (enc.encode(path).length > 60000) path = path.slice(0, 15000) + extOf(path); path = name(path || "File", folder); if (!path) continue;
     let r, size = 0; const was = it?._, keep = it && !it.locked;
     try {
       if (folder) r = { way: 0, crc: 0, data: new Uint8Array() };

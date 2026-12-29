@@ -15,12 +15,12 @@ const line = (d) => `<path d="${d}" fill="none" stroke="#2F6BC9"/>`, steps = (n,
 const KIND = {
   graph: ["Graph", `<g stroke-width=".5" opacity=".7">${line(steps(15, 4).map((x) => `M${x} 0V48`).join("") + steps(11, 4).map((y) => `M0 ${y}H64`).join(""))}</g>${line("M12 0V48M32 0V48M52 0V48M0 4H64M0 24H64M0 44H64")}`, [["gap", "Small square", 1, 50, 1, [1, 2, 5, 10]]]],
   dots: ["Dots", steps(7, 8).map((x) => steps(5, 8).map((y) => `<circle cx="${x}" cy="${y}" r="1.3" fill="#2F6BC9"/>`).join("")).join(""), [["gap", "Space between dots", 2, 50, 5, [5, 7, 10]]]],
-  four: ["Four lines", line("M4 6H60M4 11H60M4 21H60M4 28H60M4 33H60M4 43H60") + `<g stroke-width="2">${line("M4 16H60M4 38H60")}</g>`, [["gap", "Space between the lines", 2, 30, 6, [4, 5, 6, 8]], ["space", "Space between rows", 0, 50, 6]]],
+  four: ["Four lines", line("M4 6H60M4 11H60M4 21H60M4 28H60M4 33H60M4 43H60") + `<g stroke-width="2">${line("M4 16H60M4 38H60")}</g>`, [["gap", "Space between the lines", 2, 30, 6, [4, 5, 6, 8]], ["space", "Space between rows", 0, 50, 12]]],
   hindi: ["Hindi lines", line("M4 5H60M4 20H60M4 25H60M4 30H60M4 45H60") + `<g stroke-width="2.4">${line("M4 10H60M4 35H60")}</g>`, [["gap", "Height of a letter", 3, 40, 10, [6, 8, 10, 12]], ["space", "Space between rows", 0, 50, 8]]],
   music: ["Music", line([6, 28].flatMap((y) => steps(5, 3.5, y).map((v) => `M4 ${v}H60`)).join("")), [["gap", "Space between the lines", 1, 10, 2, [1.5, 2, 3]], ["space", "Space between staves", 0, 60, 12]]],
   squares: ["Squares", line("M8 0V48M20 0V48M32 0V48M44 0V48M56 0V48M0 0H64M0 12H64M0 24H64M0 36H64M0 48H64"), [["gap", "Square", 2, 100, 10, [5, 7, 10, 20]]]],
 };
-const NEED = [["Class 1 to 2 writing", "four", { gap: 6, space: 8 }], ["Maths graph", "graph", { gap: 2, every: 5 }], ["Science graph", "graph", { gap: 1, every: 10 }]];
+const NEED = [["Class 1 to 2 writing", "four", { gap: 6, space: 12 }], ["Maths graph", "graph", { gap: 2, every: 5 }], ["Science graph", "graph", { gap: 1, every: 10 }]];
 const EVERY = [[5, "5 squares"], [10, "10 squares"], [0, "None"]], MARGIN = [5, 40];
 
 /* ---------- The last paper ---------- */
@@ -141,14 +141,18 @@ async function mount(root) {
   function face() {
     for (const b of kinds) b.setAttribute("aria-pressed", String(b.k === s.kind)); const on = kinds.find((b) => b.k === s.kind); if (row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
     for (const id of ["gap", "space"]) wrong.delete(id); const v = s[s.kind], dark = s.kind === "graph" && choice("A darker line every", EVERY, v.every, (n) => { v.every = n; touch(); });
-    put(own, ...KIND[s.kind][2].map(([id, label, a, b, , tap]) => number(id, label, a, b, tap, () => v[id], (n) => (v[id] = n))), dark && el("div.pp-num", {}, el("b", {}, "A darker line every"), dark.box), (s.kind === "four" || s.kind === "hindi") && words);
+    const four = s.kind === "four", twice = () => min(50, 2 * v.gap), flat = el("p.small", { role: "status" }), same = () => { flat.textContent = four && v.space === v.gap ? "The rows will look like one evenly ruled page." : ""; };
+    // On four lines the space between rows stays twice the line space, until the person sets it otherwise.
+    const change = (id) => (n) => { const follow = four && id === "gap" && v.space === twice(); v[id] = n; if (follow) { v.space = twice(); wrong.delete("space"); nums[1].querySelector("input").value = v.space; } same(); };
+    const nums = KIND[s.kind][2].map(([id, label, a, b, , tap]) => number(id, label, a, b, tap, () => v[id], change(id))); same();
+    put(own, (four || s.kind === "hindi") && words, ...nums, four && flat, dark && el("div.pp-num", {}, el("b", {}, "A darker line every"), dark.box));
     area.placeholder = s.kind === "hindi" ? "कमल\nनमक" : "cat\nThe sun is hot"; area.lang = s.kind === "hindi" ? "hi" : "en";
   }
 
   /* 2. Choices */
   const area = el("textarea", { rows: 3, spellcheck: false, oninput: () => { text = area.value; stale(); later(); } }), wordsBad = el("p.bad", { hidden: true, role: "alert" });
   const rowsOf = fields([{ id: "how", label: "Words on", type: "select", def: how, options: [["alt", "Every second row"], ["all", "Every row"], ["once", "Once, then empty rows"]] }], (v) => { how = v.how; stale(); later(); });
-  const words = el("details.plus", {}, el("summary", {}, "Words to trace"), field("Words", area, "Drawn pale, to write over. Each line starts a new row. They are not remembered."), wordsBad, rowsOf.box); words.querySelector(".fld").classList.add("ar");
+  const words = el("details.plus", { open: true }, el("summary", {}, "Words to trace"), field("Words", area, "Drawn pale, to write over. Each line starts a new row. They are not remembered."), wordsBad, rowsOf.box); words.querySelector(".fld").classList.add("ar");
   const opts = (o) => Object.entries(o).map(([k, v]) => [k, v[0]]), set = (v, id) => { s[id] = v[id]; touch(); };
   const main = fields([{ id: "ink", label: "Line colour", type: "select", def: s.ink, options: opts(INK) }, { id: "paper", label: "Paper size", type: "select", def: s.paper, options: opts(PAPER) }, { id: "side", label: "Direction", type: "select", def: s.side, options: [["up", "Upright"], ["wide", "Sideways"]] }, { id: "name", label: "Name and date line", type: "check", def: s.name }], set);
   const rest = fields([{ id: "weight", label: "Line strength", type: "select", def: s.weight, options: opts(WEIGHT) }, { id: "check", label: "5 cm line to check with a ruler", type: "check", def: s.check }], set);

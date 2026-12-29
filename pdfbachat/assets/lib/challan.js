@@ -49,7 +49,7 @@ export function challans(k) {
   const fit = () => { const w = paper.clientWidth - 24; if (w < 1) return; const z = Math.min(1, w / 794, wide.matches ? Math.max(0.35, (innerHeight - 150) / 1123) : 1); sheet.style.transform = `scale(${z})`; host.style.width = 794 * z + "px"; host.style.height = sheet.offsetHeight * z + "px"; };
   new ResizeObserver(fit).observe(paper); wide.addEventListener?.("change", () => { fold.open = wide.matches; });
   const form = el("div.ch-form", {}, f1.box, pick, f2.box, who, f4.box, el("h3", {}, "Items"), ul, el("p.acts.ch-wide", {}, add(".small")), f5.box, sum, car, f7.box, el("p.note", {}, "Check with your accountant what your goods need. This is not an e-way bill."));
-  const box = el("section.step.ch", { hidden: true }, head, from, saidBox, el("div.ch-two", {}, fold, form)), go = el("button.btn", { type: "button", onclick: make }, "Make the challan"), m = meter({ stop: true });
+  const box = el("section.step.ch", { hidden: true }, head, from, saidBox, el("div.ch-two", {}, form, fold)), go = el("button.btn", { type: "button", onclick: make }, "Make the challan"), m = meter({ stop: true });
   const run = el("section.step.run", { hidden: true }, el("p.acts", {}, add(".ch-phone"), go), m.box), res = el("div.plate.out", { hidden: true }), list = el("div.plate.work.ch-all", { hidden: true }), strip = el("div.ch-say", { hidden: true, role: "status" }), due = el("div.ch-say", { hidden: true });
 
   const tell = (where, text, act, bad) => { where.replaceChildren(...(text ? [el("p.ch-say" + (bad ? ".bad" : ""), {}, el("span", {}, text), act && el("button.btn.ghost.small", { type: "button", onclick: act.run }, act.label))] : [])); };
@@ -151,7 +151,7 @@ ${lines.length ? `<p><b>${plural(lines.length, "item")}. Total quantity: ${Objec
       s.chal = at < 0 ? [...l, c] : l.map((x, i) => (i === at ? c : x));
       const b = s.buyers.find((x) => x.bname === c.bname); k.keepWho(A, { bname: c.bname, baddr: c.baddr || str(b?.baddr), bgstin: c.bgstin || str(b?.bgstin), pos: c.bgstin || !b?.bgstin ? c.pos : b.pos, notes: s.seller.notes });
       const kept = k.save(); m.done(); made = core(raw()); tell(saidBox); own = false; stage(); k.saved(); refresh();
-      results(res, [out(v.no.replace(/\//g, "-") + ".pdf", pdf)], { note: (v.three ? "Three copies in one file, each with its name at the top. " : "") + (kept ? "Saved in the list of challans below." : LOST) });
+      results(res, [out(v.no.replace(/\//g, "-") + ".pdf", pdf)], { name: `challan ${v.no}`, note: (v.three ? "Three copies in one file, each with its name at the top. " : "") + (kept ? "Saved in the list of challans below." : LOST) });
       set("no", (auto = next(v.date))); paint();
     } catch (e) { m.fail(e, false, { say: "Stopped. Nothing was saved and no number was used up." }); } finally { working = false; go.disabled = box.inert = list.inert = false; }
   }
@@ -177,19 +177,20 @@ ${lines.length ? `<p><b>${plural(lines.length, "item")}. Total quantity: ${Objec
     if (mixed) extra.push("Some rates had GST in them and some did not, so the rates were left empty. Type them again."); if (new Set(l.map((c) => c.pos)).size > 1) extra.push("The challans had different places of supply. Check the one below.");
     const items = l.flatMap((c) => c.items).map((i) => ({ name: str(i.name), hsn: str(i.hsn), qty: +i.qty || 0, unit: str(i.unit), price: mixed ? 0 : +i.price || 0, disc: +i.disc || 0, rate: +i.rate || 0 }));
     if (k.seller().gstin && items.some((i) => !k.ratesFor(k.day()).includes(i.rate))) extra.push("A GST rate on the challan is not used on the date of the invoice. Check the rates.");
-    const went = await k.toInvoice({ bname: z[0].bname, baddr: z.find((c) => str(c.baddr).trim())?.baddr || "", bgstin: g?.bgstin || "", pos: (g || z[0]).pos, inc: !mixed && !!priced[0]?.inc }, items, () => { pend = { l, extra: extra.join(" ") }; close(); }); if (!went) return;
+    const went = await k.toInvoice({ bname: z[0].bname, baddr: z.find((c) => str(c.baddr).trim())?.baddr || "", bgstin: g?.bgstin || "", pos: (g || z[0]).pos, inc: !mixed && !!priced[0]?.inc }, items, () => { pend = { l, tax: l.some((c) => !c.val), extra: extra.join(" ") }; close(); }); if (!went) return;
   }
   /** Above the invoice form while it is filled from challans. */
   function look(items) {
-    strip.hidden = !pend; if (!pend) return strip.replaceChildren(); const n = items.filter((i) => i.name.trim() && !i.price).length, t = `Billing ${nos(pend.l)} for ${pend.l[0].bname}. The customer and items are copied. ${n ? `${plural(n, "item")} ${n === 1 ? "has" : "have"} no rate yet. ` : ""}${pend.extra}`.trim(); if (strip.said === t) return; strip.said = t;
-    strip.replaceChildren(el("span", {}, t), el("button.btn.ghost.small", { type: "button", onclick: () => { pend = null; strip.said = ""; look(items); refresh(); } }, "Make it without the challan"));
+    strip.hidden = !pend; if (!pend) return strip.replaceChildren(); const use = items.filter((i) => i.name.trim()), n = use.filter((i) => !i.price).length, gst = pend.tax && k.seller().gstin && use.length ? `GST is set to ${use.every((i) => +i.rate === +use[0].rate) ? use[0].rate + "%" : "different rates"}` : "", no = n && `${plural(n, "item")} ${n === 1 ? "has" : "have"} no rate yet`, t = `Billing ${nos(pend.l)} for ${pend.l[0].bname}. The customer and items are copied. ${no && gst ? `${no}, and ${gst}. Check both for each item. ` : no ? no + ". " : gst ? `${gst}. Check it for each item. ` : ""}${pend.extra}`.trim(); if (strip.said === t) return; strip.said = t;
+    strip.replaceChildren(el("span", {}, t), el("button.btn.ghost.small", { type: "button", onclick: () => { pend = null; strip.said = ""; look(items); refresh(); } }, `Do not link ${pend.l.length > 1 ? "these challans" : "this challan"}`));
   }
   const still = () => pend.l.map(byId).filter(Boolean);
   /** Before an invoice is made: asks about missing rates, and about a challan billed in the meantime. */
   async function ok(o, use) {
-    if (!pend || !BILLS.test(o.kind)) return true; const bad = still().filter((c) => c.bill), n = use.filter((i) => !i.price).length, ask = (t, p) => dialog(t, el("p", {}, p), [{ label: "Make it anyway", value: () => true }, { label: "Go back", ghost: true, value: () => null }]);
-    if (bad.length && !(await ask("Already billed", bad.map((c) => `${c.no} was billed in ${c.bill.no}.`).join(" ")))) return false;
-    return !n || ask("Some items have no rate", `${plural(n, "item")} will be on the invoice at ₹0.`);
+    if (!pend || !BILLS.test(o.kind)) return true; const bad = still().filter((c) => c.bill), n = use.filter((i) => !i.price).length, ask = (t, p, stay, go) => dialog(t, el("p", {}, p), [{ label: stay, value: () => null }, { label: go, ghost: true, value: () => true }]);
+    if (bad.length && !(await ask("Already billed", bad.map((c) => `${c.no} was billed in ${c.bill.no}.`).join(" "), "Go back", "Make it anyway"))) return false;
+    if (!n || (await ask("Some items have no rate", `${plural(n, "item")} would be on the invoice at ₹0.`, "Type the rates", "Make it at ₹0"))) return true;
+    k.toRate(); return false;
   }
   const on = (o) => { const l = pend && BILLS.test(o.kind) ? still() : []; return l.length ? l : null; };
   function mark(l, o) { const set = new Set(l.map((c) => c.id ?? c.no)); s.chal = all().map((c) => (set.has(c.id ?? c.no) ? { ...c, bill: { no: o.no, date: o.date, kind: o.kind } } : c)); pend = null; strip.said = ""; strip.hidden = true; }
@@ -208,7 +209,7 @@ ${lines.length ? `<p><b>${plural(lines.length, "item")}. Total quantity: ${Objec
     const l = all(), n = l.filter((c) => !c.bill).length, cap = more ? l.length : 8; due.hidden = !n || !!pend; due.replaceChildren(el("span", {}, `${plural(n, "delivery challan")} not billed yet.`), el("button.btn.ghost.small", { type: "button", onclick: () => { open(); list.scrollIntoView({ block: "start" }); list.querySelector("h2").focus({ preventScroll: true }); } }, "See the challans"));
     pick.hidden = !s.buyers.length; pick.replaceChildren(el("option", { value: "" }, "Fill from a saved customer…"), ...s.buyers.map((x, i) => el("option", { value: String(i) }, x.bname)));
     if (!shown) return; if (auto && vals().no === auto && auto !== next(vals().date)) set("no", (auto = next(vals().date)));
-    list.replaceChildren(el("section.step", {}, el("h2", { tabindex: "-1" }, "Challans made in this browser"), lsaid, l.length ? el("p.small", {}, `${plural(l.length, "challan")}, ${n || "none"} not billed. Clearing browser data removes this list, so back it up often.`) : el("p.small", {}, "None yet. Each one you make is listed here, and can become an invoice later."),
+    list.replaceChildren(el("section.step", {}, el("h2", { tabindex: "-1" }, "Challans made in this browser"), lsaid, l.length ? el("p.small", {}, `${plural(l.length, "challan")}, ${n ? `${n} not billed` : l.length > 1 ? "all billed" : "billed"}. Clearing browser data removes this list, so back it up often.`) : el("p.small", {}, "None yet. Each one you make is listed here, and can become an invoice later."),
       ...groups().map((g) => { const x = g.filter(sold).length; return el("div.ch-say", {}, el("span", {}, `${g[0].bname} has ${x} challans to bill.`), el("button.btn.ghost.small", { type: "button", onclick: () => together(g) }, `Bill these ${x} together`)); }),
       l.length > 0 && el("ul.ch-list", {}, l.slice(-cap).reverse().map(row)), l.length > cap && el("p.acts", {}, el("button.btn.ghost.small", { type: "button", onclick: () => { more = true; refresh(); list.querySelectorAll(".ch-list>li")[8]?.querySelector("button").focus({ preventScroll: true }); } }, `Show all ${l.length}`)),
       l.length > 0 && el("p.small", {}, "The backup holds your invoices, challans and customers."), el("p.acts", {}, l.length > 0 && k.backB(), k.restB())));

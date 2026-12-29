@@ -14,7 +14,9 @@ Rules: our own code only, no outside service, no other PDF site named, no pull r
 - Round 9: 37, 38, 54, 62 (e0f6278a) and 135 (39fcaa6f) are live. 115 tools, 48 ideas.
 - Round 10: 40, 42, 63, 65 are live. 117 tools, 52 ideas.
 - 188 (phone sharing) is built but HELD for the owner: held/188-phone-sharing.patch. If the service worker is gone while the app is installed, a shared file is sent to the web host, which breaks "nothing leaves this device". Do not join without a clear yes. Once live, sw.js must never be rolled back.
-- Round 11: 43 and 66 are built; 67, 79 and 85 are being built. Then join, design review, live.
+- Round 11: 43, 66, 67, 85 are live. 120 tools, 56 ideas. 79 (camera shot) is being built and goes with round 12.
+- Round 12: 86 and 88 are being built; 102, 104, 120 next. Round 13 notes are ready.
+- 29 Dec 2026: the owner wants a new name (Foldzi, Papoodle, Fixapage, Foldadoc, Docmuffin were offered, .com free that day) and an international market. No choice yet. New designs must work in every country.
 - Rounds 7 to 12: designer notes in notes/.
 
 Designer ideas outside the 200, waiting for the owner: read my form's rules, what changed on my form, signature size check, two-person check, paper to calendar, call-out mode, hand-over slip, explain this file name, mixed photo sheet, words to message, saved searches, matches as a table, leaving reminder, doubtful numbers first, one total across several statements, one saved list of people, roll-call sheet, printed collection round.

@@ -247,14 +247,16 @@ let picked = null; // the language that was tapped last
  */
 export async function settle(c, w, o = {}) {
   if (w.lgs === "kept") return "same"; const j = o.j || (await judge(c, w, o)); if (!j) return "same";
+  // A page was left as a picture before: not asked again for each page, only once more when a page clearly shows another writing.
+  const no = (w.lgsNo ||= {}), kind = j.lead || "", old = no[kind] || (!kind && Object.values(no)[0]); if (old) { w.lgsWhy = old; return "none"; }
   // The next file of a batch: what was picked for the one before it is tried first, and only kept when it reads well.
   const from = w.langs; if (o.batch && picked && picked !== from) { await change(w, picked); if (good(await wordsIn(w, j.strip))) return "new"; await change(w, from); }
   const tried = [], ask = () => put(question(j, from, { ...o, tried }), o.box); o.wait?.(); let l = await ask();
   for (;;) {
     if (l === "again") l = await ask(); // back to the list, with what was tried marked
-    if (l === "keep") { await change(w, from); w.lgs = "kept"; return "same"; } if (l === "none") { await change(w, from); w.lgsWhy = "strange"; return "none"; }
+    if (l === "keep") { await change(w, from); w.lgs = "kept"; return "same"; } if (l === "none") { await change(w, from); w.lgsWhy = no[kind] = "strange"; return "none"; }
     tried.push(l); await change(w, withEnglish(l)); if (good(await wordsIn(w, j.strip)) || (j.side && good(await wordsIn(w, turned(j.strip, 180))))) { picked = w.langs; return "new"; }
-    l = await put(unread(j, w.langs, tried), o.box); if (l === "keep") { w.lgs = "kept"; return "new"; } if (l === "none") { await change(w, from); w.lgsWhy = "unread"; return "none"; }
+    l = await put(unread(j, w.langs, tried), o.box); if (l === "keep") { w.lgs = "kept"; return "new"; } if (l === "none") { await change(w, from); w.lgsWhy = no[kind] = "unread"; return "none"; }
   }
 }
 /**

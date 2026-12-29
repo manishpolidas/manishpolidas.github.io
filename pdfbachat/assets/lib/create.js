@@ -1,7 +1,8 @@
 // Write a document in the browser and save it as PDF.
 import { $, $$, el, esc, out, loadImage, canvasOf, UserError } from "./core.js";
-import { fields, dropzone, meter, results, dialog, toast } from "./ui.js";
+import { fields, dropzone, meter, results, dialog, toast, busy } from "./ui.js";
 import { htmlToPdf, DOC_CSS, pageOpts, pageOf } from "./html2pdf.js";
+import { LETTERS, letterFor, openLetter } from "./office-letters.js";
 
 const KEY = "pdfbachat-doc", DAY = () => new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 const CSS = DOC_CSS + "h1:first-child,h2:first-child,h3:first-child{margin-top:0}td,th{min-width:24px}";
@@ -96,7 +97,7 @@ const createPdf = { mount(root, tool) {
     try { localStorage.setItem(KEY, JSON.stringify({ html: page.innerHTML, opts: f.val })); state.textContent = "Draft kept in this browser"; warned = false; } catch { state.textContent = "Draft not kept: it is too large"; if (!warned) toast("This document is too large to keep as a draft. Save the PDF before you leave."); warned = true; }
   }
   const used = () => page.innerText.replace(/\s/g, "").length > 0 || !!$("img", page);
-  async function load(html, name) { if (used() && page.innerHTML !== load.last && !(await dialog("Replace what is on the page?", el("p", {}, "The text you have now will be lost."), [{ label: "Replace", value: () => true }, { label: "Keep it", ghost: true }]))) return; page.innerHTML = html; load.last = page.innerHTML; if (name) f.set("name", name); store(); page.focus(); }
+  async function load(html, name) { if (used() && page.innerHTML !== load.last && !(await dialog("Replace what is on the page?", el("p", {}, "The text you have now will be lost."), [{ label: "Replace", value: () => true }, { label: "Keep it", ghost: true }]))) return; page.innerHTML = html; load.last = page.innerHTML; if (name) f.set("name", name); store(); if (letter) toEditor(); page.focus(); }
   const open = dropzone({ accept: ".docx,.html,.htm,.txt,.md", small: true, label: "Open a document", onfiles: async ([x]) => {
     try {
       const O = await import("./office-in.js"), nm = x.name.replace(/\.[^.]+$/, ""); let h;
@@ -107,8 +108,17 @@ const createPdf = { mount(root, tool) {
   } });
   const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), go = el("button.btn", { type: "button", onclick: run }, "Make PDF");
   const wipe = el("button.btn.ghost", { type: "button", onclick: async () => { if (!(await dialog("Clear this document?", el("p", {}, "The page and the draft kept in this browser are both removed."), [{ label: "Clear", value: () => true }, { label: "Keep it", ghost: true }]))) return; page.innerHTML = "<p><br></p>"; clearTimeout(timer); store(); localStorage.removeItem(KEY); state.textContent = "Draft removed"; } }, "Clear draft");
-  root.append(style, el("div.plate.work", {},
-    el("section.step", {}, el("h2", {}, "1. Start from"), el("p.acts", {}, Object.entries(TEMPLATES).map(([n, h]) => el("button.btn.ghost.small", { type: "button", onclick: () => load(h(), n === "Blank page" ? "document" : n.toLowerCase()) }, n)), el("a.btn.ghost.small", { href: document.documentElement.dataset.base + "resume-builder/#letter", onclick: () => used() && store() }, "Cover letter from your resume")), open.box),
+  // Letters to offices: a second view of this page, at #letter=street. Search sends its words along as #find=, and the letter that fits them opens.
+  let letter = null, sticky = false; const main = el("div"), office = el("div", { hidden: true }), letters = el("div.ol-start", {}, el("h3", {}, "Letters to offices"), el("p.small", {}, "Pick the problem and fill the yellow gaps. In English or Hindi."), el("p.acts", {}, Object.entries(LETTERS).map(([id, l]) => el("a.btn.ghost.small", { href: "#letter=" + id }, l.name))));
+  function close() { if (!letter) return false; letter.close(); letter = null; office.hidden = true; main.hidden = false; busy(sticky); return true; }
+  function toEditor() { history.pushState(null, "", location.pathname + location.search); close(); }
+  function route() {
+    let h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch { /* not ours */ } const [, how, what] = /^(letter|find)=(.*)$/.exec(h) || [], id = how === "find" ? letterFor(what) : Object.hasOwn(LETTERS, what || "") ? what : ""; if (how === "find") history.replaceState(null, "", id ? "#letter=" + id : location.pathname + location.search);
+    if (!id) return close(); if (letter) close(); else if (used()) store(); sticky = document.body.classList.contains("busy"); main.hidden = true; office.hidden = false;
+    letter = openLetter(id, { root: office, back: () => { toEditor(); letters.scrollIntoView(); letters.querySelector(`[href="#letter=${id}"]`).focus({ preventScroll: true }); }, edit: load });
+  }
+  root.append(main, office); main.append(style, el("div.plate.work", {},
+    el("section.step", {}, el("h2", {}, "1. Start from"), el("p.acts", {}, Object.entries(TEMPLATES).map(([n, h]) => el("button.btn.ghost.small", { type: "button", onclick: () => load(h(), n === "Blank page" ? "document" : n.toLowerCase()) }, n)), el("a.btn.ghost.small", { href: document.documentElement.dataset.base + "resume-builder/#letter", onclick: () => used() && store() }, "Cover letter from your resume")), letters, open.box),
     el("section.step", {}, el("h2", {}, "2. Write"), bar, el("div.doc-desk", {}, page), el("p.acts", { style: "margin-top:6px;gap:16px" }, words, state)),
     el("section.step", {}, el("h2", {}, "3. Page"), f.box), el("section.step.run", {}, el("p.acts", {}, go, wipe), m.box)), res);
   document.execCommand("defaultParagraphSeparator", false, "p");
@@ -122,6 +132,7 @@ const createPdf = { mount(root, tool) {
     } catch (e) { m.fail(e); }
     go.disabled = false;
   }
-  return { take: open.take };
+  addEventListener("hashchange", route); route();
+  return { take: (fs) => { if (letter) toEditor(); return open.take(fs); } };
 } };
 export default { "create-pdf": createPdf };

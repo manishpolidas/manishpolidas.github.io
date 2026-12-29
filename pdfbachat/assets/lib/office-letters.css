@@ -1,0 +1,17 @@
+/* Letters to offices, the second view of "Write a PDF". The paper stays white in both themes. */
+.ol-start{margin-top:16px;scroll-margin-top:12px}.ol-start h3{font-size:18px;margin:0}.ol-start .small{margin:4px 0 0}
+.ol-top{margin-top:12px}.ol-pick{display:flex;flex-wrap:wrap;gap:0 24px}.ol .btn.small{min-height:44px}.ol>.small{margin:12px 2px 0;color:var(--on)}
+.ol-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;font-size:18px}.ol-side>.small{margin:12px 0 0}
+.ol-paper{background:#fff;color:#111;color-scheme:light;padding:34px 38px;border:1px solid var(--rule);font:15.5px/1.75 Arial,"Nirmala UI","Noto Sans Devanagari",sans-serif;white-space:pre-line;overflow-wrap:anywhere}
+.ol-paper p{margin:0 0 12px}.ol-paper .ol-date{text-align:right}.ol-paper .ol-sub{font-weight:700}.ol-paper .ol-sign{margin:0;height:46px}.ol-hint{font-size:14px;color:#6b6b6b}
+.ol-g{cursor:pointer;padding:5px 3px;border-radius:4px;text-decoration:underline dotted #777;text-underline-offset:4px}.ol-g:hover{background:#eef1ff}
+.ol-g.empty{background:#FFE07A;color:#3b2f00;text-decoration:none;padding:4px 7px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.ol-g.add{color:#1c3fd0;font-weight:400;font-size:14.5px;text-decoration:none}
+.plate .ol-g.on,.plate .ol-g:focus-visible{outline:3px solid #2546E8;outline-offset:1px}
+.ol-f{padding:12px 0;border-bottom:1px solid var(--hair)}.ol-f label{display:block;font-weight:600;line-height:1.3;margin-bottom:7px;overflow-wrap:anywhere}.ol-f small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.ol-nav{display:none}.ol-after .acts{margin-top:4px}
+@media(min-width:900px){.ol-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:0 32px;align-items:start}.ol-side{position:sticky;top:8px;max-height:calc(100vh - 110px);overflow:auto;padding:0 4px 8px}}
+@media(max-width:899px){.ol-paper{padding:18px 16px;margin-inline:-8px;line-height:2}
+.ol-gaps{display:none}.typing .ol-gaps{display:block;position:fixed;inset-inline:0;bottom:var(--kb,0px);z-index:30;background:var(--face);border-top:3px solid var(--acc);padding:4px 16px calc(10px + env(safe-area-inset-bottom))}
+.ol-f{display:none;border:0;padding:8px 0}.ol-f.cur{display:block}.ol-f textarea{max-height:30vh}.ol-nav{display:flex;gap:8px;align-items:center}.ol-said{flex:1;margin:0;font-size:14px;text-align:center;color:var(--muted)}.ol-nav .btn{min-height:46px;padding:0 14px}
+.typing .run{display:none}.typing .ol-two{padding-bottom:45vh}}
+@media(max-width:640px){.ol .run .btn.ghost{flex:1;padding:0 10px}.ol .run .btn:not(.ghost){flex:1 1 100%}.ol .run .btn{min-height:46px}}

@@ -76,6 +76,9 @@ const GROUPS = [
     const v = await rows(BOARD), n = (k) => (v.find((x) => x[0] === k)?.[1]?.o || []).filter((o) => o && !o.del).length;
     return [...drafts.read(), ...v.map(([k]) => `${k === "shared" ? "shared whiteboard" : "whiteboard"} with ${n(k) ? plural(n(k), "drawn thing") : "nothing on it"}`)];
   }, async wipe() { drafts.wipe(); await dropDb(BOARD); } },
+  { id: "claim", name: "Unfinished expense claim", on: true, wait: "Not ticked, because the claim is not finished. To keep a copy first, open Bills to expense claim and save the unfinished claim.", named: { list: [], tab: [] }, dbs: ["pdfbachat-claim"], pages: ["expense-claim"], async read() {
+    const v = await rows(["pdfbachat-claim", "kv"]), c = parse(v.find(([k]) => k === "claim")?.[1]), f = v.filter(([k]) => String(k).startsWith("file:")); return v.length ? [`${plural(c?.bills?.length || 0, "bill")} with ${plural(f.length, "file")} (${size(f.reduce((a, [, x]) => a + (x?.size || 0), 0))})`] : [];
+  }, wipe: () => dropDb(["pdfbachat-claim", "kv"]) },
   { id: "sign", name: "Signature", on: true, named: sign, read: async () => sign.read(), wipe: async () => sign.wipe() },
   { id: "prefs", name: "Saved lists, settings and keys", on: true, named: prefs, read: async () => prefs.read(), wipe: async () => prefs.wipe() },
   { id: "bills", name: "Shop bills", pages: ["pos-billing"], ...book("pb-pos", "shop-backup.json", "Shop billing", (v) => [[v.bills.length, "bill"], [v.items.length, "item"]], (v) => row(v) && list(v.items, v.bills) && [...v.items, ...v.bills].every(row)) },
@@ -117,7 +120,7 @@ async function hush(gs) {
 /* ---------- The page ---------- */
 function mount(root) {
   try { const s = local(), r = parse(s?.getItem("pb-rec")); if (Array.isArray(r) && r.includes("clear-browser")) { const k = r.filter((x) => x !== "clear-browser"); k.length ? s.setItem("pb-rec", JSON.stringify(k)) : s.removeItem("pb-rec"); } } catch {} // looking here is not something to keep
-  const ticks = Object.fromEntries(GROUPS.map((g) => [g.id, !!g.on])), okd = {}, gone = new Map(); let state = {}, working = false, turn = 0;
+  const ticks = Object.fromEntries(GROUPS.map((g) => [g.id, !!g.on && !g.wait])), okd = {}, gone = new Map(); let state = {}, working = false, turn = 0;
   const h = el("h2", { tabindex: "-1" }, "What this site kept here"), body = el("div", {}, el("p", { role: "status" }, "Looking…")), m = meter(), res = el("div.plate.out", { hidden: true }), warn = el("p.cl-undo", {}, "There is no undo."), go = el("button.btn", { type: "button", disabled: true, onclick: run }, "Remove");
   const runBox = el("section.step.run", { hidden: true }, warn, el("p.acts", {}, go), m.box);
   const dz = dropzone({ accept: ".json", raw: true, small: true, label: "Choose a backup file", onfiles: ([x]) => restore(x.file) }), said = el("p.note", { role: "status", hidden: true });
@@ -146,7 +149,7 @@ function mount(root) {
   function line(g) {
     const s = state[g.id], note = el("small.cl-note", { hidden: true }), tell = () => { const o = okd[g.id]; note.hidden = !o; note.textContent = o ? (o.file ? `Backup saved as ${o.file}. Check that it is in your Downloads before you remove.` : "No backup was saved.") : ""; };
     const i = el("input", { type: "checkbox", checked: ticks[g.id], "data-g": g.id, onchange: async () => { if (i.checked && g.keep && !(okd[g.id] && same(g))) { i.checked = false; const ok = await ask(g); tell(); i.checked = ok; i.focus(); } ticks[g.id] = i.checked; count(); } });
-    tell(); return el("li", {}, el("label", {}, i, el("span", {}, el("b", {}, g.name), el("i", {}, s.err === HELD ? "In use by another open tab, so it could not be counted" : cap(s.parts.join(", "))), g.big && el("small", {}, g.big), note)));
+    tell(); return el("li", {}, el("label", {}, i, el("span", {}, el("b", {}, g.name), el("i", {}, s.err === HELD ? "In use by another open tab, so it could not be counted" : cap(s.parts.join(", "))), (g.big || g.wait) && el("small", {}, g.big || g.wait), note)));
   }
   const low = (g) => g.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()), cap = (t) => t.replace(/^\p{L}/u, (c) => c.toUpperCase());
   /** Before bills are ticked: a backup, or the count typed by hand. */
@@ -182,7 +185,7 @@ function mount(root) {
     }
     m.set(0.9, "Reading again…"); await wait(400); await refresh();
     const went = [], left = [];
-    for (const g of gs) { const s = state[g.id]; if (!why[g.id] && !s.err && !s.parts.length) { went.push(g); gone.set(g.id, 1); ticks[g.id] = !!g.on; delete okd[g.id]; } else left.push(el("li", {}, el("b", {}, g.name), el("i", {}, trouble(g, why[g.id] || s.err, s)))); }
+    for (const g of gs) { const s = state[g.id]; if (!why[g.id] && !s.err && !s.parts.length) { went.push(g); gone.set(g.id, 1); ticks[g.id] = !!g.on && !g.wait; delete okd[g.id]; } else left.push(el("li", {}, el("b", {}, g.name), el("i", {}, trouble(g, why[g.id] || s.err, s)))); }
     const rest = GROUPS.filter((g) => !gs.includes(g) && has(g.id)), blind = GROUPS.filter((g) => !gs.includes(g) && state[g.id].err === BLOCKED), hd = el("b", { tabindex: "-1", role: "heading", "aria-level": "2" }, !left.length ? "Removed" : went.length ? "Not everything was removed" : "Nothing was fully removed");
     res.replaceChildren(...[
       el("div.verdict" + (left.length ? ".cl-no" : ""), {}, hd, !left.length && el("span", {}, "Checked by reading this browser again")),

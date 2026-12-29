@@ -3,14 +3,16 @@
 import { $, $$, el, esc, out, shape } from "./core.js";
 import { meter, results, busy, dialog, toast } from "./ui.js";
 import { button, choice } from "./kit.js";
-import { htmlToPdf, DOC_CSS } from "./html2pdf.js";
+import { htmlToPdf, DOC_CSS, SIZES } from "./html2pdf.js";
 
 const KEY = "pb-office-letters", ME = ["name", "address", "phone"], ISO = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-/** gap: [English, Hindi, kind: text, area, date or a list of choices, hint] */
+/** A4, or US Letter where the browser says United States or Canada. Nothing is looked up. */
+const PAPERS = [["a4", "A4"], ["letter", "US Letter"]], paperHere = () => { try { return /^(US|CA)$/.test(new Intl.Locale(navigator.language).region || "") ? "letter" : "a4"; } catch { return "a4"; } };
+/** gap: [English, Hindi, kind: text, area, date or a list of choices, hint, hint in Hindi] */
 const G = {
   office: ["Name of the office", "कार्यालय का नाम", "text", "Check the name before you send it"], officeAt: ["Address of the office", "कार्यालय का पता", "area"], branch: ["Bank and branch", "बैंक और शाखा का नाम"], date: ["Date of the letter", "पत्र की तारीख", "date"], date2: ["Date of the reminder", "स्मरण पत्र की तारीख", "date"], first: ["Date of the first letter", "पहले पत्र की तारीख", "date"],
-  place: ["Place, with a landmark", "जगह, पास की पहचान के साथ"], area: ["Area or ward", "मोहल्ला या वार्ड"], since: ["Since which date", "किस तारीख से", "date"], pole: ["Pole number", "खंभे का नंबर"], conn: ["Water connection number", "पानी का कनेक्शन नंबर"], road: ["What is wrong with the road", "सड़क में क्या खराबी है", "area"],
-  month: ["Month of the bill", "बिल का महीना"], cons: ["Consumer number", "उपभोक्ता नंबर", "text", "It is printed on the bill"], amount: ["Amount of the bill in rupees", "बिल की रकम, रुपये में"], billno: ["Bill number", "बिल नंबर"], why: ["What looks wrong in the bill", "बिल में क्या गलत लगता है", "area"],
+  place: ["Place, with a landmark", "जगह, पास की पहचान के साथ", "text", "Such as Hill Road, near the bus stand", "जैसे हिल रोड, बस स्टैंड के पास"], area: ["Area or ward", "मोहल्ला या वार्ड"], since: ["Since which date", "किस तारीख से", "date"], pole: ["Pole number", "खंभे का नंबर"], conn: ["Water connection number", "पानी का कनेक्शन नंबर"], road: ["What is wrong with the road", "सड़क में क्या खराबी है", "area"],
+  month: ["Month of the bill", "बिल का महीना"], cons: ["Consumer number", "उपभोक्ता नंबर", "text", "It is printed on the bill"], amount: ["Amount of the bill", "बिल की रकम", "text", "With the currency, such as Rs 1,250 or $80", "मुद्रा के साथ, जैसे 1,250 रुपये"], billno: ["Bill number", "बिल नंबर"], why: ["What looks wrong in the bill", "बिल में क्या गलत लगता है", "area"],
   acct: ["Account number", "खाता संख्या"], need: ["What you need", "आपको क्या चाहिए", [["an updated passbook", "अपडेट की हुई पासबुक"], ["a new passbook", "नई पासबुक"], ["an account statement", "खाते का स्टेटमेंट"]]], from: ["Period from", "अवधि कब से", "date"], to: ["Period to", "अवधि कब तक", "date"],
   kind: ["Which certificate", "कौन सा प्रमाण पत्र"], who: ["Name to be on the certificate", "प्रमाण पत्र किस नाम से"], purpose: ["What it is needed for", "किस काम के लिए"], subject: ["What the letter is about", "पत्र का विषय"], facts: ["What happened, with dates", "क्या हुआ, तारीखों के साथ", "area"], ask: ["What you want them to do", "आप क्या चाहते हैं", "area"],
   ref: ["Earlier complaint number", "पहले की शिकायत का नंबर"], more: ["Anything else they should know", "और कोई ज़रूरी बात", "area"], encl: ["Papers sent with the letter", "पत्र के साथ लगे कागज़", "area", "One on each line"], name: ["Your name", "आपका नाम"], address: ["Your address", "आपका पता", "area"], phone: ["Your phone", "आपका फ़ोन"],
@@ -19,7 +21,7 @@ const REF = ["[[My earlier complaint number is {ref}.]]", "[[मेरी पह
 /** name: the problem, as on its button. to, sub, facts and ask are [English, Hindi]. find: words people may search with. */
 export const LETTERS = {
   street: { name: "Street light not working", file: "street-light", to: ["The Officer in charge (street lights)", "प्रभारी अधिकारी (स्ट्रीट लाइट)"], sub: ["Street light not working at {place}", "{place} पर स्ट्रीट लाइट बंद है"],
-    facts: ["The street light at {place}, {area}, has not been working since {since}. [[The number on the pole is {pole}.]]", "{area} में {place} के पास लगी स्ट्रीट लाइट {since} से बंद है। [[खंभे का नंबर {pole} है।]]"], ask: ["I request you to have the light repaired, and to let me know when the work will be done.", "निवेदन है कि इस लाइट को ठीक करवाया जाए और काम कब तक होगा, यह बताया जाए।"], find: "street light lights streetlight lamp pole dark batti bijli khamba स्ट्रीट लाइट बत्ती खंभा अंधेरा" },
+    facts: ["The street light at {place}, {area}, has not been working since {since}. [[The number on the pole is {pole}.]]", "{area} में {place} पर लगी स्ट्रीट लाइट {since} से बंद है। [[खंभे का नंबर {pole} है।]]"], ask: ["I request you to have the light repaired, and to let me know when the work will be done.", "निवेदन है कि इस लाइट को ठीक करवाया जाए और काम कब तक होगा, यह बताया जाए।"], find: "street light lights streetlight lamp pole dark batti bijli khamba स्ट्रीट लाइट बत्ती खंभा अंधेरा" },
   water: { name: "No water", file: "no-water", to: ["The Officer in charge (water supply)", "प्रभारी अधिकारी (जल आपूर्ति)"], sub: ["No water supply at {place}", "{place} पर पानी नहीं आ रहा है"],
     facts: ["There has been no water supply at {place}, {area}, since {since}. [[The water connection number is {conn}.]]", "{area} में {place} पर {since} से पानी नहीं आ रहा है। [[पानी का कनेक्शन नंबर {conn} है।]]"], ask: ["I request you to restore the supply, and to let me know the reason for the stoppage.", "निवेदन है कि पानी की आपूर्ति फिर से चालू करवाई जाए और रुकावट का कारण बताया जाए।"], find: "water supply tap jal paani pani nal पानी जल नल" },
   garbage: { name: "Garbage not collected", file: "garbage", to: ["The Officer in charge (cleaning)", "प्रभारी अधिकारी (सफ़ाई)"], sub: ["Garbage not collected at {place}", "{place} से कचरा नहीं उठाया गया है"],
@@ -27,7 +29,7 @@ export const LETTERS = {
   road: { name: "Road broken", file: "broken-road", to: ["The Officer in charge (roads)", "प्रभारी अधिकारी (सड़क)"], sub: ["Broken road at {place}", "{place} पर टूटी सड़क"],
     facts: ["The road at {place}, {area}, is broken. [[It has been like this since {since}.]]\n\nWhat is wrong: {road}", "{area} में {place} पर सड़क टूटी हुई है। [[यह हालत {since} से है।]]\n\nक्या खराबी है: {road}"], ask: ["I request you to have the road inspected and repaired, and to let me know when the work will be done.", "निवेदन है कि सड़क की जाँच करके मरम्मत करवाई जाए और काम कब तक होगा, यह बताया जाए।"], find: "road broken pothole potholes repair sadak gaddha gadda सड़क गड्ढा" },
   bill: { name: "Wrong electricity bill", file: "electricity-bill", to: ["The Officer in charge (billing)", "प्रभारी अधिकारी (बिल)"], sub: ["Please check my electricity bill for {month}", "{month} के बिजली बिल की जाँच के लिए निवेदन"],
-    facts: ["I believe there is a mistake in my electricity bill for {month}. My consumer number is {cons}. The amount of the bill is Rs {amount}. [[The bill number is {billno}.]]\n\nWhat looks wrong: {why}", "मुझे {month} के अपने बिजली बिल में गलती लगती है। उपभोक्ता नंबर {cons} है। बिल की रकम {amount} रुपये है। [[बिल नंबर {billno} है।]]\n\nक्या गलत लगता है: {why}"], ask: ["I request you to check the meter reading and the bill. If there is a mistake, please give me a corrected bill.", "निवेदन है कि मीटर की रीडिंग और बिल की जाँच की जाए। गलती मिले तो सही किया हुआ बिल दिया जाए।"], find: "electricity electric power bill meter reading bijli बिजली बिल मीटर" },
+    facts: ["I believe there is a mistake in my electricity bill for {month}. My consumer number is {cons}. The amount of the bill is {amount}. [[The bill number is {billno}.]]\n\nWhat looks wrong: {why}", "मुझे {month} के अपने बिजली बिल में गलती लगती है। उपभोक्ता नंबर {cons} है। बिल की रकम {amount} है। [[बिल नंबर {billno} है।]]\n\nक्या गलत लगता है: {why}"], ask: ["I request you to check the meter reading and the bill. If there is a mistake, please give me a corrected bill.", "निवेदन है कि मीटर की रीडिंग और बिल की जाँच की जाए। गलती मिले तो सही किया हुआ बिल दिया जाए।"], find: "electricity electric power bill meter reading bijli बिजली बिल मीटर" },
   bank: { name: "Bank passbook or statement", file: "bank-request", bank: true, asks: true, to: ["The Branch Manager", "शाखा प्रबंधक"], sub: ["Request for {need}", "निवेदन: {need}"],
     facts: ["I have an account in your branch. The account number is {acct}. I need {need}[[ for the period from {from} to {to}]].", "आपकी शाखा में मेरा खाता है। खाता संख्या {acct} है। मुझे {need} चाहिए। [[अवधि: {from} से {to} तक।]]"], ask: ["I request you to provide this. If a form or any other paper is needed, please let me know.", "निवेदन है कि यह उपलब्ध करवाया जाए। कोई फ़ॉर्म या कागज़ चाहिए तो कृपया बताएँ।"], find: "bank passbook statement branch account khata बैंक पासबुक खाता स्टेटमेंट शाखा" },
   certificate: { name: "Ask for a certificate", file: "certificate-request", asks: true, to: ["The Officer in charge (certificates)", "प्रभारी अधिकारी (प्रमाण पत्र)"], sub: ["Request for a certificate: {kind}", "प्रमाण पत्र के लिए निवेदन: {kind}"],
@@ -43,20 +45,31 @@ export function letterFor(q) {
 /* ---------- The letter ---------- */
 const T = { to: ["To,", "सेवा में,"], date: ["Date: ", "दिनांक: "], sub: ["Subject: ", "विषय: "], again: ["Reminder: ", "स्मरण पत्र: "], dear: ["Dear Sir or Madam,", "महोदय/महोदया,"], thanks: ["Thank you.", "धन्यवाद।"], close: ["Yours faithfully,", "सादर,"], phone: ["[[Phone: {phone}]]", "[[फ़ोन: {phone}]]"], encl: ["[[Sent with this letter:\n{encl}]]", "[[पत्र के साथ:\n{encl}]]"],
   wrote: ["I wrote to your office on {first} about the matter below. [[The complaint number is {ref}.]] As far as I know, it is still open.", "मैंने {first} को आपके कार्यालय को नीचे लिखे विषय में पत्र लिखा था। [[शिकायत का नंबर {ref} है।]] मेरी जानकारी में यह मामला अभी बाकी है।"],
-  copy: ["Copy for the office stamp", "कार्यालय की मुहर के लिए प्रति"], got: ["Received by (name, date and stamp):", "प्राप्तकर्ता (नाम, तारीख और मुहर):"] };
+  blank: { name: ["Name: ", "नाम: "], address: ["Address: ", "पता: "] }, copy: ["Copy for the office stamp", "कार्यालय की मुहर के लिए प्रति"], got: ["Received by (name, date and stamp):", "प्राप्तकर्ता (नाम, तारीख और मुहर):"] };
 /** -> [[class, text with gaps], ...] from the top of the page to the bottom */
 const script = (l, n, two) => [["to", `${T.to[n]}\n${l.to[n]}\n{${l.bank ? "branch" : "office"}}[[\n{officeAt}]]`], ["date", `${T.date[n]}{${two ? "date2" : "date"}}`], ["sub", T.sub[n] + (two ? T.again[n] : "") + l.sub[n]], ["", T.dear[n]], ...(two ? [["", l.asks ? T.wrote[n].replace(/\[\[.*?\]\] /, "") : T.wrote[n]]] : []), ...l.facts[n].split("\n\n").map((t) => ["", t]), ...(two || l.asks ? [] : [["", REF[n]]]), ["", "[[{more}]]"], ["", l.ask[n]], ["", T.thanks[n]], ["", T.close[n]], ["sign", ""], ["", `{name}\n{address}[[\n${T.phone[n].slice(2, -2)}]]`], ["encl", T.encl[n]]];
 const idsIn = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]), day = (v, n) => { const d = new Date(v + "T00:00"); return isNaN(d) ? v : d.toLocaleDateString(n ? "hi-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric" }); };
+/** Words that say where by themselves, so that the letter does not say "at near the bus stand" or "के पास पर". */
+const WHERE = /^(near|opposite|behind|beside|in front of|next to|outside|inside|between|along|at|in|on)(?=\s)/i, WHERE_HI = /(^|\s)(पास|सामने|पीछे|आगे|बगल में|में|पर|बाहर|अंदर|नीचे|ऊपर|किनारे)$/, low = (w) => w.toLowerCase();
+/** Makes what was typed fit the words around it: a word that would stand twice is written once, also a full stop. ps is changed and given back. */
+function join(ps, n) {
+  ps.forEach((x, i) => {
+    if (!x.v) return; const a = typeof ps[i - 1] === "string" ? ps[i - 1] : "", b = typeof ps[i + 1] === "string" ? ps[i + 1] : "", last = /(\S+) $/.exec(a)?.[1], w = !n && x.g === "place" && / at $/.test(a) && WHERE.exec(x.v)?.[0];
+    if (w) { ps[i - 1] = a.slice(0, -3); x.v = low(w) + x.v.slice(w.length); } else if (last && !/[:,]$/.test(last) && low(x.v).startsWith(low(last) + " ")) x.v = x.v.slice(last.length).trim();
+    if (n && x.g === "place" && b.startsWith(" पर ") && WHERE_HI.test(x.v)) ps[i + 1] = b.slice(3); else for (let k = 3; k; k--) { const m = new RegExp(`^(?: [^\\s.।,]+){${k}}(?=[\\s.।,]|$)`).exec(b); if (m && x.v.endsWith(m[0])) { ps[i + 1] = b.slice(m[0].length); break; } }
+    if (/^[.।]/.test(ps[i + 1] || "")) x.v = x.v.replace(/[.।]+$/, "");
+  }); return ps;
+}
 /** One text -> parts: a string, {g: gap, v: what is in it}, or {add: gaps} for a part that is left out while empty. */
 function parts(s, has, n) {
   const flat = (t) => t.split(/(\{\w+\})/).filter(Boolean).map((x) => { const id = /^\{(\w+)\}$/.exec(x)?.[1]; if (!id) return x; const v = has(id), k = G[id][2]; return { g: id, v: !v ? "" : Array.isArray(k) ? k[v][n] : k === "date" ? day(v, n) : v }; });
-  return s.split(/(\[\[[^]*?\]\])/).filter(Boolean).flatMap((x) => { if (!x.startsWith("[[")) return flat(x); const ids = idsIn(x); return ids.some(has) ? flat(x.slice(2, -2)) : [{ add: ids, own: x[2] === "\n" }]; });
+  return join(s.split(/(\[\[[^]*?\]\])/).filter(Boolean).flatMap((x) => { if (!x.startsWith("[[")) return flat(x); const ids = idsIn(x); return ids.some(has) ? flat(x.slice(2, -2)) : [{ add: ids, own: x[2] === "\n" }]; }), n);
 }
 const CSS = DOC_CSS + "p{margin:0 0 .85em}.date{text-align:right}.sub{font-weight:bold}.sign{height:40px;margin:0}.ln{white-space:nowrap}.rule{display:block;border-bottom:1px solid #555;height:27px}.copy{text-align:center;font-weight:bold;border-bottom:1px solid #555;padding-bottom:5px}.got{border:1px solid #555;padding:7px 10px;margin-top:14px;break-inside:avoid}";
 function asHtml(l, n, two, has, edit) {
   return script(l, n, two).map(([c, s]) => {
     if (c === "sign") return edit ? "<p><br></p>" : '<p class="sign"></p>';
-    const h = parts(s, has, n).map((x) => { if (typeof x === "string") return esc(x); if (x.add) return ""; if (x.v) return esc(x.v); if (edit) return `[${esc(G[x.g][n])}]`; const k = G[x.g][2]; return k === "area" ? '<span class="rule"></span><span class="rule"></span>' : `<span class="ln">${"_".repeat(k === "date" ? 18 : 26)}</span>`; }).join("").trim().replace(/\n/g, "<br>");
+    const h = parts(s, has, n).map((x) => { if (typeof x === "string") return esc(x); if (x.add) return ""; if (x.v) return esc(x.v); if (edit) return `[${esc(G[x.g][n])}]`; const k = G[x.g][2]; return (T.blank[x.g]?.[n] || "") + (k === "area" ? '<span class="rule"></span><span class="rule"></span>' : `<span class="ln">${"_".repeat(k === "date" ? 18 : 26)}</span>`); }).join("").trim().replace(/\n/g, "<br>");
     return h && (edit ? `<p${c === "date" ? ' style="text-align:right"' : ""}>${c === "sub" ? `<b>${h}</b>` : h}</p>` : `<p class="${c}">${h}</p>`);
   }).join("");
 }
@@ -64,7 +77,7 @@ function asHtml(l, n, two, has, edit) {
 /* ---------- What is kept ---------- */
 const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
 function read() {
-  let v; try { v = JSON.parse(localStorage.getItem(KEY)); } catch { /* damaged, or storage is blocked */ } v = obj(v); const d = { lang: v.lang === 1 ? 1 : 0, me: {}, of: {} }, take = (from, to, ids) => { for (const k of ids) if (typeof from[k] === "string") to[k] = from[k]; };
+  let v; try { v = JSON.parse(localStorage.getItem(KEY)); } catch { /* damaged, or storage is blocked */ } v = obj(v); const d = { lang: v.lang === 1 ? 1 : 0, paper: SIZES[v.paper] && PAPERS.some(([k]) => k === v.paper) ? v.paper : "", me: {}, of: {} }, take = (from, to, ids) => { for (const k of ids) if (typeof from[k] === "string") to[k] = from[k]; };
   take(obj(v.me), d.me, ME); for (const id in LETTERS) { const w = obj(obj(v.of)[id]); if (!Object.keys(w).length) continue; take(w, (d.of[id] = {}), [...Object.keys(G), "made", "two"]); const x = d.of[id]; if (x.need && !G.need[2][x.need]) delete x.need; } return d;
 }
 
@@ -74,21 +87,21 @@ export function openLetter(id, { root, back, edit }) {
   const has = (k) => { const v = ME.includes(k) ? d.me[k] : mine[k]; return v?.trim() ? v.trim() : ""; }, put = (k, v) => ((ME.includes(k) ? d.me : mine)[k] = v), nameOf = (k) => G[k][0];
   const needed = () => [...new Set(script(l, d.lang, two).flatMap(([, s]) => parts(s, has, d.lang)).filter((x) => x.g && !x.v).map((x) => x.g))];
   const paper = el("div.ol-paper", { role: "group", "aria-label": "The letter" }), left = el("b", { role: "status" }), form = el("div.ol-list"), kept = el("p.small", { role: "status" }), res = el("div.plate.out", { hidden: true }), m = meter(), go = button("Make the letter", () => make(), "");
-  const nextB = button("Next gap", () => next(), ".ghost.small"), lang = choice("Language of the letter", [[0, "English"], [1, "हिंदी (Hindi)"]], d.lang, (v) => { d.lang = v; changed(); build(); }), which = choice("First letter or reminder", [[false, "First letter"], [true, "Letter 2, a reminder"]], two, turn);
+  const nextB = button("Next gap", () => next(), ".ghost.small"), lang = choice("Language of the letter", [[0, "English"], [1, "हिंदी (Hindi)"]], d.lang, (v) => { d.lang = v; changed(); build(); }), which = choice("First letter or reminder", [[false, "First letter"], [true, "Letter 2, a reminder"]], two, turn), sheet = choice("Paper", PAPERS, d.paper || paperHere(), (v) => { d.paper = v; changed(); });
   const said = el("p.ol-said", { "aria-hidden": "true" }), panel = el("div.ol-gaps", { onkeydown: (e) => { if (e.key === "Escape") shut(true); } }, form, el("div.ol-nav", {}, button("Back", () => step(-1), ".ghost"), button("Done", () => shut(true), ".ghost"), said, button("Next", () => next(), "")));
   const side = el("div.ol-side", {}, el("div.ol-bar", {}, left, nextB), paper, el("p.small", {}, "A plain letter, not legal advice. Check the name of the office."));
-  const all = el("div.ol", {}, el("div.plate.work", {}, el("p.acts.ol-top", {}, button("All letters", back)), el("section.step", {}, el("h2", {}, l.name), el("div.ol-pick", {}, lang.box, which.box)), el("div.ol-two", {}, panel, side),
-    el("section.step.run", {}, el("p.acts", {}, go, button("Change the words", () => edit(asHtml(l, d.lang, two, has, true), l.file), ".ghost"), button("Clear", clear, ".ghost")), m.box)), kept, res);
+  const all = el("div.ol", {}, el("div.plate.work", {}, el("p.acts.ol-top", {}, button("All letters", back)), el("section.step", {}, el("h2", {}, l.name), el("div.ol-pick", {}, lang.box, sheet.box, which.box)), el("div.ol-two", {}, panel, side),
+    el("section.step.run", {}, el("p.acts", {}, go, button("Change the words", () => edit(asHtml(l, d.lang, two, has, true), l.file, sheet.value), ".ghost"), button("Clear", clear, ".ghost")), m.box)), kept, res);
   root.replaceChildren(all);
 
   /* The gaps, in the order of the letter */
   function build() {
     ids = [...new Set(script(l, d.lang, two).flatMap(([, s]) => idsIn(s)))]; const opt = new Set(script(l, d.lang, two).flatMap(([, s]) => [...s.matchAll(/\[\[[^]*?\]\]/g)].flatMap((x) => idsIn(x[0]))));
     form.replaceChildren(...ids.map((k) => {
-      const [en, hi, kind = "text", hint] = G[k], at = { id: "ol-" + k, "data-g": k, lang: d.lang && kind !== "date" ? "hi" : null, onfocus: () => mark(k), oninput: (e) => { put(k, e.target.value); changed(); } }, v = (ME.includes(k) ? d.me[k] : mine[k]) || "";
+      const [en, hi, kind = "text", tip, tipHi] = G[k], hint = (d.lang && tipHi) || tip, at = { id: "ol-" + k, "aria-describedby": hint ? "ol-h-" + k : null, "data-g": k, lang: d.lang && kind !== "date" ? "hi" : null, onfocus: () => mark(k), oninput: (e) => { put(k, e.target.value); changed(); } }, v = (ME.includes(k) ? d.me[k] : mine[k]) || "";
       const i = Array.isArray(kind) ? el("select", at, el("option", { value: "" }, "Choose"), kind.map((o, x) => el("option", { value: String(x), selected: v === String(x) }, d.lang ? `${o[1]} (${o[0]})` : o[0]))) : kind === "area" ? el("textarea", { ...at, rows: "2", maxlength: "900" }) : el("input", { ...at, type: kind, maxlength: kind === "text" ? "120" : null, autocomplete: { name: "name", phone: "tel" }[k] || "off", inputmode: k === "phone" ? "tel" : null, enterkeyhint: "next", onkeydown: (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); next(); } } });
       if (!Array.isArray(kind)) i.value = v;
-      return el("div.ol-f", { "data-f": k }, el("label", { for: "ol-" + k }, d.lang ? [el("span", { lang: "hi" }, hi), " · ", en] : en, el("small", {}, [opt.has(k) && "Only if you want it in the letter", hint].filter(Boolean).join(". "))), i);
+      return el("div.ol-f", { "data-f": k }, el("label", { for: "ol-" + k }, d.lang ? [el("span", { lang: "hi" }, hi), " · ", en] : en, el("small", {}, opt.has(k) && "Only if you want it in the letter")), i, hint && el("small", { id: "ol-h-" + k, lang: d.lang && tipHi ? "hi" : null }, hint));
     })); draw(); if (cur && ids.includes(cur)) mark(cur); else cur = "";
   }
   function draw() {
@@ -113,7 +126,7 @@ export function openLetter(id, { root, back, edit }) {
   function save() { clearTimeout(timer); mine.two = two ? "1" : ""; try { localStorage.setItem(KEY, JSON.stringify(d)); kept.textContent = "Kept in this browser, so you can write a reminder later."; } catch { kept.textContent = "This browser cannot keep the letter. Save the PDF before you leave."; if (!warned) toast(kept.textContent); warned = true; } }
   function turn(v) { two = v; if (which.value !== v) which.set(v, true); if (v) { mine.first ||= mine.made || mine.date || ""; if (!mine.date2 && mine.first !== ISO()) mine.date2 = ISO(); } cur = ""; changed(); build(); }
   function clear() { const was = structuredClone(d), wasTwo = two; d.of[id] = mine = { date: ISO() }; d.me = {}; two = false; which.set(false, true); cur = ""; changed(); build(); clearTimeout(timer); const o = Object.keys(d.of).filter((k) => k !== id); try { if (o.length) { const { [id]: _, ...rest } = d.of; localStorage.setItem(KEY, JSON.stringify({ ...d, of: rest })); } else localStorage.removeItem(KEY); } catch { /* storage is blocked */ } kept.textContent = "";
-    toast("Letter cleared, with your name, address and phone.", { label: "Undo", run: () => { Object.assign(d, was); mine = d.of[id]; two = wasTwo; which.set(two, true); lang.set(d.lang, true); changed(); build(); } }); }
+    toast("Letter cleared, with your name, address and phone.", { label: "Undo", run: () => { Object.assign(d, was); mine = d.of[id]; two = wasTwo; which.set(two, true); lang.set(d.lang, true); sheet.set(d.paper || paperHere(), true); changed(); build(); } }); }
 
   /** Makes the PDF on one page, with smaller letters if it has to. copy: a second page for the stamp. */
   async function make(copy = false) {
@@ -123,7 +136,7 @@ export function openLetter(id, { root, back, edit }) {
     go.disabled = true; res.hidden = true;
     try {
       const n = d.lang, one = asHtml(l, n, two, has), html = copy ? `${one}<div style="break-before:page"></div><p class="copy">${T.copy[n]}</p>${one}<div class="got">${T.got[n]}<br><br><br><br>${"_".repeat(26)}</div>` : one, want = copy ? 2 : 1, name = l.file + (two ? "-reminder" : "") + (copy ? "-with-copy" : "") + ".pdf"; let b, got;
-      for (const z of [12.5, 12, 11.5, 11, 10.5, 10, 9.5, 9]) { m.set(0.3, "Making the letter…"); b = await htmlToPdf(html, { size: [595.28, 841.89], margin: copy ? [48, 60, 44, 60] : [60, 60, 56, 60], title: `${l.name}${two ? ", reminder" : ""}`, css: CSS + `body{font-size:${z}pt}` }); got = shape.get(b)?.n; if (got <= want) break; }
+      for (const z of [12.5, 12, 11.5, 11, 10.5, 10, 9.5, 9, 8.5]) { m.set(0.3, "Making the letter…"); b = await htmlToPdf(html, { size: SIZES[sheet.value], margin: copy ? [48, 60, 44, 60] : [60, 60, 56, 60], title: `${l.name}${two ? ", reminder" : ""}`, css: CSS + `body{font-size:${z}pt${z < 10 ? ";line-height:1.3" : ""}}` }); got = shape.get(b)?.n; if (got <= want) break; }
       m.done(); if (!two) mine.made = mine.date || ""; save(); draw();
       const more = el("div.ol-after", {}, el("p.acts", {}, !copy && button("Add an office copy", () => make(true)), !two && mine.made && button("Letter 2, a reminder", () => { turn(true); all.scrollIntoView(); })), !copy && el("p.small", {}, "The office copy is a second page with a box for the stamp. Keep that page."));
       results(res, [out(name, b)], { html: more, note: [miss.length && `${miss.length === 1 ? "1 gap is a line" : miss.length + " gaps are lines"} to write on.`, got > want && `The text is long, so this file has ${got} pages.`, "Read it once and sign it before you send it."].filter(Boolean).join(" ") });

@@ -1,7 +1,8 @@
 // One script for every tool page: loads the tool's module and any file handed over by another tool.
 import { $, el } from "./lib/core.js";
-import { runner, handed, room } from "./lib/ui.js";
-let list; export const catalogue = () => (list ||= fetch(document.documentElement.dataset.base + "tools.json").then((r) => r.json()));
+import { runner, handed, parts, room } from "./lib/ui.js";
+import { online, start } from "./lib/offline.js";
+let list; export const catalogue = () => (list ||= fetch(document.documentElement.dataset.base + "tools.json").then((r) => r.json()).catch((e) => { list = null; throw e; }));
 export async function load(id) { const t = (await catalogue()).find((x) => x.id === id); const m = await import(`./lib/${t.mod}.js`); return m.default[id]; }
 const root = $("#tool");
 if (root) (async () => {
@@ -10,7 +11,7 @@ if (root) (async () => {
     const all = await catalogue(), tool = all.find((t) => t.id === id), def = await load(id);
     root.replaceChildren();
     const ui = def.mount ? await def.mount(root, tool, all) : runner(root, def, tool);
-    root.dataset.ready = "1";
+    root.dataset.ready = "1"; start().catch(console.warn);
     const fs = await handed(); const going = fs.length && ui?.take ? ui.take(fs) : null; inside?.start(going, fs.length > 0);
-  } catch (e) { inside?.start(); console.error(e); root.replaceChildren(el("p.plate.work", { role: "alert" }, "This tool did not load. Reload the page; if that does not help, check your connection or update your browser.")); }
+  } catch (e) { inside?.start(); console.error(e); const off = !(await online()), say = el("p", { role: "alert" }, off ? parts.text.replace("Your file is fine. ", "") : "This tool did not load. Try again. If that does not help, update your browser."); root.replaceChildren(el("div.plate.work", {}, say, el("p.acts", {}, el("button.btn", { type: "button", onclick: async () => { if (await online()) location.reload(); else say.textContent = "Still no internet. Connect and try again."; } }, "Try again")))); }
 })();

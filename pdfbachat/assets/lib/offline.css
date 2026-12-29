@@ -1,0 +1,8 @@
+/* The line that says whether a tool works without internet (offline.js). */
+.ofl{margin:0;font-size:15px;color:var(--muted);cursor:default}.drop .ofl p,.ofl p{margin:0;color:inherit;font-size:inherit}
+.ofl [role=status]:not(:empty){display:inline-block;margin-top:8px}.ofl [role=status]:focus,.ofl summary:focus-visible{outline-offset:-3px}
+.ofl .lnk{min-height:44px;color:var(--ink);text-align:inherit}.ofl [role=status]:not(:empty)~.lnk{margin-inline-start:8px}.ofl-n{font-variant-numeric:tabular-nums}
+.ofl[data-tone=ok] [role=status]{color:var(--ink);font-weight:600}.ofl[data-tone=ok] [role=status]::before{content:"✓ " / ""}.ofl[data-tone=no] [role=status]{color:var(--ink);font-weight:600}
+.ofl summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px}.ofl details{border:0;padding:0;margin:0;background:none}.ofl ol{margin:0 auto 8px;padding-inline-start:22px;max-width:440px;text-align:start;color:var(--ink)}.ofl li{margin:4px 0}
+.ofl-top{margin:6px 0 12px}.ofl.ofl-top,.ofl-top[data-tone] [role=status],.ofl-top .lnk,.ofl-top summary,.ofl-top ol{color:var(--on)}.ofl-top ol{margin-inline:0}.busy .work .drop .ofl-on p{display:block}.busy .drop .ofl:not(.ofl-on){display:none}
+.drop.ofl-shut{border-color:var(--rule);background:var(--face);cursor:default}.drop.ofl-shut>:not(.ofl){opacity:.45;filter:grayscale(1)}

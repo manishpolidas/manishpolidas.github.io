@@ -242,7 +242,7 @@ export async function asForms(dst, src, ix) {
   return forms.map((f, i) => ({ ref: f.ref, w: rot[i] % 180 ? bx[i].height : bx[i].width, h: rot[i] % 180 ? bx[i].width : bx[i].height }));
 }
 /** Paint a form with matrix m on a page. */
-function put(page, f, m, { opacity, name = "Fm" } = {}) {
+export function put(page, f, m, { opacity, name = "Fm" } = {}) {
   const P = gc.P, ops = [P.pushGraphicsState()];
   if (opacity != null && opacity < 1) ops.push(P.setGraphicsState(page.node.newExtGState("GSo", page.doc.context.obj({ Type: "ExtGState", ca: opacity, CA: opacity }))));
   ops.push(P.concatTransformationMatrix(...m), P.drawObject(page.node.newXObject(name, f.ref)), P.popGraphicsState());
@@ -297,7 +297,7 @@ function ink(c, thr = 36, specks = true) {
   for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const j = y * w + x; if (m[j] && m[j - 1] + m[j + 1] + m[j - w] + m[j + w] + m[j - w - 1] + m[j - w + 1] + m[j + w - 1] + m[j + w + 1] > 1) r[j] = 1; }
   return { m: r, w, h };
 }
-function isBlank(c, level) {
+export function isBlank(c, level) {
   const edge = level === "loose" ? 0.05 : level === "normal" ? 0.01 : 0, { m, w, h } = ink(c, level === "strict" ? 10 : level === "normal" ? 36 : 60, level !== "strict");
   const ex = Math.round(w * edge), ey = Math.round(h * edge); let n = 0;
   for (let y = ey; y < h - ey; y++) for (let x = ex; x < w - ex; x++) n += m[y * w + x];
@@ -309,7 +309,7 @@ async function blanks(bytes, level, progress) {
   await d.loadingTask.destroy(); return res;
 }
 /** Margins around the content, as fractions: {l, t, r, b}; null for an empty page. */
-function marginsOf(c) {
+export function marginsOf(c) {
   const { m, w, h } = ink(c, 24); let x0 = w, y0 = h, x1 = -1, y1 = -1;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (m[y * w + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   return x1 < 0 ? null : { l: x0 / w, t: y0 / h, r: 1 - (x1 + 1) / w, b: 1 - (y1 + 1) / h };

@@ -19,7 +19,7 @@ export function fit(name, max = 240) {
 /** Results as {path, name, blob, o}. A "/" in a name is a folder, as it is in the ZIP. Two names that a computer takes for the same get a number. */
 export function listOf(outs) {
   const used = new Set(), low = (s) => s.normalize("NFC").toLowerCase();
-  return outs.map((o) => { const l = o.name.split("/").filter(Boolean).map((s) => fit(s)), first = l.pop() || "file", path = l.join("/"), [a, end] = cut(first); let name = first; for (let i = 2; used.has(low(`${path}/${name}`)); i++) name = `${a} (${i})${end}`; used.add(low(`${path}/${name}`)); return { path, name, blob: o.blob, o }; });
+  return outs.map((o) => { const l = o.name.split("/").filter((s) => /[^. ]/.test(s)).map((s) => fit(s)), first = l.pop() || "file", path = l.join("/"), [a, end] = cut(first); let name = first; for (let i = 2; used.has(low(`${path}/${name}`)); i++) name = `${a} (${i})${end}`; used.add(low(`${path}/${name}`)); return { path, name, blob: o.blob, o }; });
 }
 
 /* ---------- The folder ---------- */
@@ -70,10 +70,10 @@ function baseOf(outs) {
 /** dl: the download button, outs: the results, which a tool may change in place. saved(list): told of what was written. */
 export async function beside(dl, outs, saved) {
   let kept = await last(), state = "idle", old = "", rest = null, to = null, shot = null, ctrl = null, watch = 0; const acts = dl.parentNode; if (!dl.isConnected || !acts) return;
-  const lead = el("span"), name = el("bdi"), main = el("button.btn.ghost.tf-b", { type: "button", onclick: press }, el("span", {}, lead, name)), other = el("button.lnk.tf-o", { type: "button", onclick: () => idle(pick) }, "Save to another folder"); // both begin with "Save": tools that hold a save back until the last correction is in the file go by that word
+  const lead = el("span"), name = el("bdi"), group = el("span.tf-g"), main = el("button.btn.ghost.tf-b", { type: "button", onclick: press }, el("span", {}, lead, group)), other = el("button.lnk.tf-o", { type: "button", onclick: () => idle(pick) }, "Save to another folder"); // both begin with "Save": tools that hold a save back until the last correction is in the file go by that word
   const m = meter(), halt = el("button.btn.ghost.small", { type: "button", hidden: true, onclick: () => ctrl?.abort() }, "Stop"), say = el("p.tf-say", { role: "status", id: "tf-" + uid() });
   const tell = (t = "", bad) => { say.textContent = t; say.classList.toggle("bad", !!bad); };
-  const label = (t, h) => { lead.textContent = h ? t + " “" : t; name.textContent = h ? h.name : ""; lead.parentNode.classList.toggle("tf-n", !!h); };
+  const label = (t, h) => { lead.textContent = h ? t + " " : t; name.textContent = h ? h.name : ""; group.replaceChildren(...(h ? ["“", name, "”"] : [])); };
   function draw() {
     const s = state === "ask" ? old : state, shut = state === "busy" || state === "done"; main.setAttribute("aria-disabled", String(shut)); main.classList.toggle("tf-done", s === "done"); // ask: a window is open, so the buttons keep their words
     if (s === "busy") { if (document.activeElement === other) main.focus({ preventScroll: true }); label("Saving…"); } else if (s === "done") label("Saved in", to); else if (rest) label(`Save the other ${num(rest.length)}`); else kept ? label("Save to", kept) : label("Save to a folder");
@@ -83,7 +83,7 @@ export async function beside(dl, outs, saved) {
   /** A tool can put a corrected file in the place of one that was saved. Then "Saved" is no longer true. */
   const differ = () => outs.length !== shot.length || outs.some((o, i) => o.blob !== shot[i]);
   function look() { if (!main.isConnected) return clearInterval(watch); if (!differ()) return; set("idle"); tell(`The files were changed after they were saved. The ones in “${to.name}” are the earlier ones.`); }
-  const idle = async (fn) => { if (state === "busy" || state === "ask") return; const was = [state, rest]; old = state; state = "ask"; clearInterval(watch); try { await fn(); } catch (e) { console.warn(e); tell(e?.name === "NotAllowedError" ? NO : "That did not work. Save a ZIP, or choose the folder again.", true); } if (state === "busy" || state === "ask") set(...was); };
+  const idle = async (fn) => { if (state === "busy" || state === "ask") return; const was = [state, rest]; old = state; state = "ask"; clearInterval(watch); if (was[0] !== "done") tell(); try { await fn(); } catch (e) { console.warn(e); tell(e?.name === "NotAllowedError" ? NO : "That did not work. Save a ZIP, or choose the folder again.", true); } if (state === "busy" || state === "ask") set(...was); };
   const NO = "The browser did not allow it. Save a ZIP, or choose the folder again.", late = (e) => e?.name === "SecurityError" && navigator.userActivation && !navigator.userActivation.isActive, ONCE = "The files are ready now. Press the button once more.";
   function press() { if (state === "done") return; idle(async () => (rest && !differ() ? go(to, rest, true) : kept ? use(kept) : pick())); }
   async function pick() {
@@ -96,7 +96,7 @@ export async function beside(dl, outs, saved) {
     kept = h; keep(h); await go(h, null);
   }
   async function go(h, part, more) {
-    const blobs = outs.map((o) => o.blob), list = part || listOf(outs); let into = h; if (!part) tell();
+    const blobs = outs.map((o) => o.blob), list = part || listOf(outs); let into = h;
     const hit = await taken(h, list); if (hit) { into = await askNew(h, hit, baseOf(outs)); if (!into) return; }
     shot = blobs; to = into; tell(); state = "busy"; draw(); ctrl = new AbortController(); let gone = false; const show = setTimeout(() => (halt.hidden = false), 700), stay = (e) => e.preventDefault(), esc = (e) => { if (e.key === "Escape" && !e.defaultPrevented && !e.isComposing && !halt.hidden && !$("dialog[open]")) { e.preventDefault(); ctrl.abort(); } };
     addEventListener("beforeunload", stay); document.addEventListener("keydown", esc); let r;

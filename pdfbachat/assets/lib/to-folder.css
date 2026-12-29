@@ -1,5 +1,5 @@
 /* "Save to a folder" beside a result (to-folder.js) */
-.tf-b{max-width:100%}.tf-b>span{min-width:0;overflow-wrap:anywhere}.tf-n:after{content:"”"}.tf-b bdi{display:inline-block;max-width:16em;max-width:min(16em,60vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.tf-b{max-width:100%}.tf-b>span{min-width:0;overflow-wrap:anywhere}.tf-g{display:inline-flex;max-width:100%;vertical-align:bottom}.tf-g bdi{min-width:0;max-width:16em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tf-b[aria-disabled=true]{cursor:default}.tf-b[aria-disabled=true]:hover{background:var(--face)}.tf-b.tf-done{border-color:var(--green);color:var(--green)}.tf-done>span:before{content:"✓ ";content:"✓ "/""}
 .tf-o{min-height:44px;text-align:start}.tf-o[hidden]{display:none}
 .tf-m{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}.tf-m .meter{flex:1 1 240px;min-width:0}.tf-m .btn{min-height:44px;min-width:96px;margin-top:14px}

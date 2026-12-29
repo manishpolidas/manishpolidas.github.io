@@ -11,7 +11,7 @@ Rules: our own code only, no outside service, no other PDF site named, no pull r
 
 - Rounds 1 to 7: live (d836b68e). 111 tools, 38 ideas.
 - Hindi letters fix went live on its own (f3f5ec62).
-- Round 8: 29, 33 and 36 (delivery challan) joined, with the designer. 134 and 11 being built.
+- Round 8: 29, 33, 36 and 11 (job advert words) joined, with the designer. 134 being built.
 - Round 9: 37 and 54 being built.
 - Rounds 7 to 10: designer notes in notes/.
 

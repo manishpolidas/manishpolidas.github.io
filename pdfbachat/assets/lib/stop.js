@@ -25,17 +25,17 @@ function release() { if (!held) return; for (const [o, k, f] of held) o[k] = f; 
 let hit = null, hitAt = 0; // the button pressed last: it starts the job, and is often switched off before the job says its first word
 document.addEventListener("click", (e) => { hit = e.target.closest?.("button"); hitAt = Date.now(); }, true);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
-/** Stop button for a progress line. Gives {on, off, start, end, focus}; box: the line, txt: its words, slow: said when a step cannot be cut short. */
+/** Stop button for a progress line. Gives {on, off, start, end, focus} and calls pressed(), when set, at the press; box: the line, txt: its words, slow: said when a step cannot be cut short. */
 export function stopper(box, txt, slow = "Stopping after this page.") {
   const b = el("button", "btn ghost st-b", "Stop"), side = el("span", "st-at"); b.type = "button"; b.disabled = true; side.setAttribute("aria-live", "off"); side.append(b);
   let me = null, t = 0, from = null;
   const press = () => {
-    if (!me || me.off) return; me.off = true; b.disabled = true; txt.textContent = "Stopping…"; clearTimeout(t); t = setTimeout(() => { if (me?.off) txt.textContent = slow; }, SLOW);
+    if (!me || me.off) return; me.off = true; b.disabled = true; api.pressed?.(); txt.textContent = "Stopping…"; clearTimeout(t); t = setTimeout(() => { if (me?.off) txt.textContent = slow; }, SLOW);
     const fns = [...me.fns]; me.fns.clear(); for (const f of fns) try { f(); } catch (e) { console.warn(e); } hold();
   };
   const key = (e) => { if (e.key !== "Escape" || e.defaultPrevented || e.isComposing || !box.classList.contains("st-on") || document.querySelector("dialog[open]")) return; e.preventDefault(); press(); };
   b.onclick = press;
-  return {
+  const api = {
     get on() { return !!me; }, get off() { return !!me?.off; },
     start() {
       if (me) return; me = job = { off: false, fns: new Set() }; from = Date.now() - hitAt < 1000 && hit !== b ? hit : null; b.disabled = true; box.append(side); box.classList.add("st-run");
@@ -52,5 +52,5 @@ export function stopper(box, txt, slow = "Stopping after this page.") {
       const main = ".btn:not(.ghost):not(.st-b)", to = from?.isConnected ? from : (!from && box.querySelector(".st-more .btn")) || box.closest(".run,.dock")?.querySelector(main) || box.closest(".step,.plate")?.querySelector(main); let n = 0;
       const go = () => { if (!to) return; if (to.disabled || to.closest("[inert]")) { if (n++ < 60) requestAnimationFrame(go); } else if (!document.activeElement || document.activeElement === document.body || document.activeElement === a) to.focus({ preventScroll: true }); }; requestAnimationFrame(go);
     },
-  };
+  }; return api;
 }

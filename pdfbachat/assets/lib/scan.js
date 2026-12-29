@@ -1,8 +1,9 @@
 // Paper to PDF: camera or photos, edges found and straightened, shadows removed, optional OCR text layer.
 import { L, LANGS, el, uid, out, plural, stem, savePdf, toBytes, loadImage, canvasOf, ocr, ocrWords, UserError, tick } from "./core.js";
-import { dropzone, fields, results, meter, toast } from "./ui.js";
+import { dropzone, fields, results, meter, toast, dialog } from "./ui.js";
 import { choice, button, put, job, keepLang } from "./kit.js";
 import { checkPhoto, LOOKS, tipFor, photoLabel, photoNote } from "./sharp.js";
+import { watcher, SAY } from "./autoshot.js";
 
 /* ---------- Finding the sheet ---------- */
 const FULL = [[0, 0], [1, 0], [1, 1], [0, 1]];
@@ -137,12 +138,16 @@ async function makePdf(list, o, progress) {
 /* ---------- The page ---------- */
 const FILTERS = [["colour", "Clean colour"], ["grey", "Clean grey"], ["bw", "Black and white"], ["photo", "Original"]];
 const scan = { mount(root) {
-  let list = [], cur = null, cam = null, last = "colour", name = "scan", tm, redo = null; // redo: the page the next photo replaces
+  let list = [], cur = null, cam = null, last = "colour", name = "scan", tm, redo = null, todo = [], row = false; // redo: the page the next photo replaces. todo: the ones after it. row: only those, then the camera closes
   const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), strip = el("ol.thumbs.scstrip"), ed = el("div", { hidden: true }), go = button("Make PDF", make, "", { disabled: true });
   const dz = dropzone({ accept: "image/*", multi: true, label: "Choose photos", onfiles: async (fs) => { if (!list.length) name = stem(fs[0].name); await job(m, null, async (p) => { for (const [i, f] of fs.entries()) { p(i / fs.length, `Looking for the page in “${f.name}”`); await tick(); const im = await loadImage(new Blob([f.bytes], { type: f.type })); add(im, im.naturalWidth, im.naturalHeight); } }); } });
-  const video = el("video", { playsinline: true, muted: true, autoplay: true }), mask = svg("polygon"), over = svg("svg"); over.append(mask); over.setAttribute("preserveAspectRatio", "none"); over.setAttribute("viewBox", "0 0 1 1");
-  const cams = el("select", { "aria-label": "Camera", hidden: true, onchange: () => openCam(cams.value) }), cnote = el("p.small", { role: "status" }), snap = button("Take photo", shoot, ""), ask = el("div", { role: "status" }), camBox = el("div.sccam", { hidden: true }, el("div.scview", {}, video, over), cnote, ask, el("p.acts", {}, snap, cams, button("Close camera", closeCam, ".ghost")));
-  const camBtn = button("Use the camera", () => openCam(), ".ghost");
+  /* Taking the picture by itself: autoshot.js decides, this part shows it. */
+  const PK = "pb-scan", pref = (() => { try { return JSON.parse(localStorage.getItem(PK)) || {}; } catch { return {}; } })(), save = () => { try { localStorage.setItem(PK, JSON.stringify(pref)); } catch {} };
+  const eye = watcher(findSheet), calmer = matchMedia("(prefers-reduced-motion: reduce)"), auto = el("input", { type: "checkbox", checked: !!pref.auto, onchange: () => { pref.auto = auto.checked; save(); sound(); mode(); look(); if (auto.checked) camBox.scrollIntoView({ block: "center" }); } }), said = el("p.scsay", { role: "status" }), num = el("b.scnum", { hidden: true, "aria-hidden": "true" }), corner = el("button.sclast", { type: "button", hidden: true, onclick: peek });
+  let newest = null, taken = 0, fill = 0, saidAt = 0, ac = null; // newest: the page that was photographed last. taken: pages this camera took by itself
+  const video = el("video", { playsinline: true, muted: true, autoplay: true }), mask = svg("polygon"), over = svg("svg"); over.append(mask); const under = svg("polyline"), line = svg("polyline"); under.setAttribute("class", "u"); line.setAttribute("class", "f"); over.append(under, line); over.setAttribute("preserveAspectRatio", "none"); over.setAttribute("viewBox", "0 0 1 1");
+  const cams = el("select", { "aria-label": "Camera", hidden: true, onchange: () => openCam(cams.value) }), cnote = el("p.small", { role: "status" }), snap = button("Take photo", () => shoot(), ""), ask = el("div", { role: "status" }), camBox = el("div.sccam", { hidden: true }, el("div.scview", {}, video, over, num, said, corner), cnote, el("label.scauto", {}, auto, el("span", {}, "Take by itself", el("small", {}, "Only while this camera is open. The button always works too."))), ask, el("p.acts", {}, snap, cams, button("Close camera", () => { closeCam(); sum(); }, ".ghost")));
+  const camBtn = button("Use the camera", () => { if (auto.checked) sound(); openCam(); }, ".ghost"); over.onclick = () => { if (auto.checked) document.activeElement?.blur(); };
   const f = fields([{ id: "paper", label: "Page size", type: "select", options: [["a4", "A4"], ["fit", "Shape of the scan"], ["letter", "US Letter"], ["legal", "US Legal"]] }, { id: "margin", label: "Margin", type: "range", min: 0, max: 25, def: 0, unit: " mm" }, { id: "quality", label: "Quality", type: "select", def: "normal", options: [["small", "Smaller file"], ["normal", "Normal"], ["high", "Sharper, larger file"]] }, { id: "ocr", label: "Make the text searchable (OCR)", type: "check", hint: "Reads the words on this device and puts them behind the picture. Pages that lie sideways are turned upright. Takes a few seconds a page." }, { id: "langs", label: "Language on the paper", type: "select", def: "eng", options: [["eng", "English"], ["hin+eng", "Hindi and English"], ...Object.entries(LANGS).filter(([k]) => !/eng|hin/.test(k)).map(([k, n]) => [k + "+eng", n + " and English"])], show: (o) => o.ocr }]);
   const doubt = el("div", { role: "status" }), other = el("input.vh", { type: "file", accept: "image/*", tabIndex: -1, "aria-hidden": "true", onchange: () => { const fl = other.files[0], p = other.for; other.value = ""; if (fl && list.includes(p)) job(m, null, async () => { const im = await loadImage(fl); swap(p, im, im.naturalWidth, im.naturalHeight); }); } });
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Photos of the paper"), dz.box, el("p.acts", {}, camBtn), camBox, m.box), el("section.step", {}, el("h2", {}, "2. Pages"), el("p.small.scnone", {}, "Lay the paper flat on a darker surface, with all four corners in view."), doubt, strip, ed, other), el("section.step", {}, el("h2", {}, "3. PDF"), f.box, el("p.acts", {}, go))), res);
@@ -155,29 +160,63 @@ const scan = { mount(root) {
   function check(p) { try { p.why = checkPhoto(p.src, p.quad).why; } catch { p.why = ""; } }
   const bad = (p) => p.why && !p.kept, looks = (p) => `Page ${list.indexOf(p) + 1} ${LOOKS[p.why][1]}.`, canCam = !!navigator.mediaDevices?.getUserMedia;
   function keep(p, back) { p.kept = true; if (redo === p) redo = null; const r = res.hidden; draw(); res.hidden = r; if (p === cur) warn(); askCam(); (back || strip.children[list.indexOf(p)]?.querySelector("button"))?.focus(); }
-  async function again(p) { redo = p; if (!cam) await openCam(); if (!cam) { redo = null; if (list.includes(p)) other.for = p, other.click(); return; } askCam(); snap.focus(); }
+  async function again(p, more = [], only = false) { if (p === newest) eye.forget(); if (!cam) { if (auto.checked) sound(); await openCam(); } redo = p; todo = more; row = only; if (!cam) { redo = null; todo = []; row = false; if (list.includes(p)) other.for = p, other.click(); return; } askCam(); snap.focus(); }
   function askCam(p) {
     if (redo && !list.includes(redo)) redo = null; const n = list.indexOf(redo) + 1; snap.textContent = redo ? `Take page ${n} again` : "Take photo";
-    ask.replaceChildren(...(redo ? [photoNote(`The next photo replaces page ${n}.`, tipFor(redo.why), button("Do not replace it", () => { redo = null; askCam(); snap.focus(); }))] : p && bad(p) ? [photoNote(looks(p), "", button("Take again", () => again(p), ".small"), button("Keep it", () => keep(p, snap)))] : []));
+    ask.replaceChildren(...(redo ? [photoNote(`The next photo replaces page ${n}.`, tipFor(redo.why), button("Do not replace it", () => { redo = todo.shift() || null; if (row && !redo) return closeCam(); askCam(); snap.focus(); }))] : p && bad(p) ? [photoNote(looks(p), "", button("Take again", () => again(p), ".small"), button("Keep it", () => keep(p, snap)))] : []));
   }
-  function thumb(p) { try { p.thumb = develop(p, 300); } catch { p.thumb = canvasOf(p.src, 60, 80); } }
+  function thumb(p) { try { p.thumb = develop(p, 300); } catch { p.thumb = canvasOf(p.src, 60, 80); } if (p === newest) small(); }
   async function openCam(id) {
     closeCam(); if (!navigator.mediaDevices?.getUserMedia) return toast("This browser gives no access to a camera here. Take photos with the camera app and choose them instead.");
     try { cam = await navigator.mediaDevices.getUserMedia({ audio: false, video: { ...(id ? { deviceId: { exact: id } } : { facingMode: { ideal: "environment" } }), width: { ideal: 3840 }, height: { ideal: 2160 } } }); } catch (e) { return toast(e.name === "NotAllowedError" ? "This site may not use the camera yet. Give permission from the address bar and try again." : e.name === "NotFoundError" ? "This device has no camera we can use." : "The camera could not be started. Another app may be using it."); }
-    video.srcObject = cam; camBox.hidden = false; camBtn.hidden = true; await video.play().catch(() => {}); camBox.scrollIntoView({ block: "nearest" });
+    video.srcObject = cam; camBox.hidden = false; camBtn.hidden = true; await video.play().catch(() => {}); camBox.scrollIntoView({ block: auto.checked ? "center" : "nearest" });
     const l = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput"), on = cam.getVideoTracks()[0].getSettings().deviceId; cams.hidden = l.length < 2; cams.replaceChildren(...l.map((d, i) => el("option", { value: d.deviceId, selected: d.deviceId === on }, d.label || `Camera ${i + 1}`)));
-    askCam(); look();
+    eye.reset(performance.now()); mode(); askCam(); look();
   }
-  function look() { clearTimeout(tm); if (!cam) return; if (!root.isConnected) return closeCam(); if (video.videoWidth) { const s = canvasOf(video, 400, (400 * video.videoHeight) / video.videoWidth), q = findSheet(s); mask.setAttribute("points", q ? q.map((p) => p.join(",")).join(" ") : ""); cnote.textContent = q ? "Page found. Hold still and take the photo." : "No page edges seen yet. You can still take the photo and set the corners yourself."; } tm = setTimeout(look, 450); }
-  function shoot() { if (!video.videoWidth) return; const c = canvasOf(video, video.videoWidth, video.videoHeight); if (redo && list.includes(redo)) { const p = redo; redo = null; swap(p, c, c.width, c.height); p.shot = true; warn(); askCam(p); } else { const p = add(c, c.width, c.height); p.shot = true; warn(); askCam(p); if (!p.why) toast(`Page ${list.length} taken.`); } }
-  function closeCam() { clearTimeout(tm); cam?.getTracks().forEach((t) => t.stop()); cam = null; video.srcObject = null; camBox.hidden = true; camBtn.hidden = false; redo = null; askCam(); }
+  function look() { clearTimeout(tm); if (!cam) return; if (!root.isConnected) return closeCam(); if (auto.checked) return watch(); if (video.videoWidth) { const s = canvasOf(video, 400, (400 * video.videoHeight) / video.videoWidth), q = findSheet(s); mask.setAttribute("points", q ? q.map((p) => p.join(",")).join(" ") : ""); cnote.textContent = q ? "Page found. Hold still and take the photo." : "No page edges seen yet. You can still take the photo and set the corners yourself."; } tm = setTimeout(look, 450); }
+  function shoot() {
+    if (!video.videoWidth) return; const c = canvasOf(video, video.videoWidth, video.videoHeight), by = auto.checked; if (by) eye.taken(c, performance.now()); let p;
+    if (redo && list.includes(redo)) { p = redo; do redo = todo.shift() || null; while (redo && !list.includes(redo)); swap(p, c, c.width, c.height); p.shot = true; warn(); askCam(p); if (row && !redo) { closeCam(); taken = 0; if (list.some(bad)) doubt.scrollIntoView({ block: "center" }); } }
+    else { p = add(c, c.width, c.height); p.shot = true; warn(); askCam(p); if (!p.why && !by) toast(`Page ${list.length} taken.`); }
+    newest = p; small(); if (by && cam) shown(p); return p;
+  }
+  function watch() {
+    const t = performance.now(); let wait = 250;
+    if (video.videoWidth) {
+      const why = idle();
+      if (why != null) { eye.reset(t); trace(); tell(why); snap.classList.remove("scring"); } else {
+        if (newest && !list.includes(newest)) { newest = null; eye.forget(); small(); }
+        const r = eye.look(video, t); trace(r.quad, r.hold, t); snap.classList.toggle("scring", r.lost);
+        if (r.shoot) { taken++; click(); const p = shoot(); if (p) p.auto = true; if (p && !pref.seen) { pref.seen = true; save(); } if (!cam) return; draw(); }
+        else tell(r.say === "again" ? `This looks like page ${list.indexOf(newest) + 1} again. Change the page or tap the button.` : r.say === "next" && redo ? `Now page ${list.indexOf(redo) + 1}` : r.say === "hold" && !calmer.matches ? SAY.still : !pref.seen && /look|found/.test(r.say) ? SAY.start : SAY[r.say], r.say === "hold");
+        wait = r.say === "next" ? 250 : Math.max(120, Math.min(600, (performance.now() - t) * 3)); // never more than a quarter of the time
+      }
+    }
+    clearTimeout(tm); tm = setTimeout(look, wait);
+  }
+  /** Why nothing is taken just now, or null. The camera has to be in view, and nobody busy with a page. */
+  function idle() { if (document.hidden || document.querySelector("dialog[open]")) return ""; const b = video.getBoundingClientRect(); if (Math.min(b.bottom, innerHeight) - Math.max(b.top, 0) < b.height / 2) return ""; return ed.contains(document.activeElement) || strip.contains(document.activeElement) ? "Paused while you work on a page. Tap the picture to go on." : null; }
+  function tell(t, now) { if (said.textContent === t || (!now && performance.now() - saidAt < 700)) return; said.textContent = t; saidAt = performance.now(); }
+  function trace(q, hold = 0, at = 0) {
+    cancelAnimationFrame(fill); mask.setAttribute("points", q ? q.map((p) => p.join(",")).join(" ") : ""); const part = (f) => { const o = q ? [q[0]] : []; f *= 4; for (let i = 0; q && i < 4 && f > 0; i++, f--) { const a = q[i], b = q[(i + 1) % 4], k = Math.min(1, f); o.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]); } const s = o.length > 1 ? o.map((p) => p.join(",")).join(" ") : ""; under.setAttribute("points", s); line.setAttribute("points", s); };
+    if (!hold || calmer.matches) return part(0); const step = () => { const f = Math.min(1, hold + (performance.now() - at) / 1000); part(f); if (f < 1) fill = requestAnimationFrame(step); }; step();
+  }
+  function mode() { const on = auto.checked; camBox.classList.toggle("by", on); cnote.hidden = on; said.hidden = !on; said.textContent = ""; num.hidden = true; snap.classList.remove("scring"); trace(); eye.reset(performance.now()); small(); }
+  function shown(p) { num.textContent = `Page ${list.indexOf(p) + 1}`; num.hidden = false; num.classList.remove("pop"); void num.offsetWidth; num.classList.add("pop"); trace(); said.textContent = `Page ${list.indexOf(p) + 1} taken. ` + (redo ? `Now page ${list.indexOf(redo) + 1}` : SAY.next); saidAt = performance.now() + 900; }
+  function small() { const n = list.indexOf(newest) + 1; corner.hidden = !n || !auto.checked; if (n) { corner.setAttribute("aria-label", `Look at page ${n} or take it again`); corner.replaceChildren(canvasOf(newest.thumb, newest.thumb.width, newest.thumb.height)); } }
+  async function peek() { const p = newest, c = develop(p, 1100); c.setAttribute("role", "img"); c.setAttribute("aria-label", "The page as it was taken"); if (await dialog(`Page ${list.indexOf(p) + 1}`, el("div.scpeek", {}, c), [{ label: "Take again", value: () => true }, { label: "Close", ghost: true }])) again(p); }
+  /** After the last page: what was taken, and what to look at. */
+  function sum() { if (!taken) return; taken = 0; if (list.some(bad)) doubt.scrollIntoView({ block: "center" }); else toast(`${plural(list.length, "page")}. Have a look below before you make the PDF.`); }
+  function sound() { try { ac ||= new AudioContext(); ac.resume(); } catch { ac = null; } }
+  function click() { navigator.vibrate?.(60); if (ac?.state !== "running") return; const n = Math.round(ac.sampleRate * 0.03), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0), s = ac.createBufferSource(); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * 0.35 * Math.exp(-i / (n / 6)); s.buffer = b; s.connect(ac.destination); s.start(); }
+  function closeCam() { clearTimeout(tm); cam?.getTracks().forEach((t) => t.stop()); cam = null; video.srcObject = null; camBox.hidden = true; camBtn.hidden = false; redo = null; todo = []; row = false; trace(); snap.classList.remove("scring"); askCam(); }
   addEventListener("pagehide", closeCam);
   let warn = () => {};
   function pick(p) { cur = p; draw(); edit(); }
   const shift = (p, d) => { const i = list.indexOf(p), j = i + d; if (j < 0 || j >= list.length) return; list.splice(i, 1); list.splice(j, 0, p); draw(); edit(); };
   function draw() {
     go.disabled = !list.length; res.hidden = true; root.querySelector(".scnone").hidden = !!list.length; const l = list.filter(bad);
-    doubt.replaceChildren(...(l.length ? [photoNote(`${l.length} of ${plural(list.length, "page")} may be hard to read.`, "", button(l.length > 1 ? "Show them" : "Show it", () => { pick(l[(l.indexOf(cur) + 1) % l.length]); ed.querySelector(".schint").scrollIntoView({ block: "center" }); ed.querySelector(".shp-a button")?.focus({ preventScroll: true }); }))] : []));
+    doubt.replaceChildren(...(l.length ? [photoNote(list.some((p) => p.auto) ? `${plural(list.length, "page")}. ${l.length} ${l.length > 1 ? "look" : "looks"} unclear: ${l.map((p) => list.indexOf(p) + 1).join(", ").replace(/, (\d+)$/, " and $1")}.` : `${l.length} of ${plural(list.length, "page")} may be hard to read.`, "", canCam && list.some((p) => p.auto) && button(l.length > 1 ? "Take only those again" : "Take it again", () => again(l[0], l.slice(1), true)), button(l.length > 1 ? "Show them" : "Show it", () => { pick(l[(l.indexOf(cur) + 1) % l.length]); ed.querySelector(".schint").scrollIntoView({ block: "center" }); ed.querySelector(".shp-a button")?.focus({ preventScroll: true }); }))] : []));
     strip.replaceChildren(...list.map((p, i) => { const li = el("li" + (p === cur ? ".on" : ""), { draggable: true }, el("button", { type: "button", "aria-label": `Edit page ${i + 1}` + (bad(p) ? `, ${LOOKS[p.why][1]}` : ""), "aria-current": String(p === cur), onclick: () => pick(p) }, el("span.pg", {}, p.thumb), el("small", {}, `Page ${i + 1}`), bad(p) && photoLabel(p.why))); li.ondragstart = (e) => e.dataTransfer.setData("text/x-i", String(i)); li.ondragover = (e) => { e.preventDefault(); li.classList.add("to"); }; li.ondragleave = () => li.classList.remove("to"); li.ondrop = (e) => { const a = e.dataTransfer.getData("text/x-i"); if (a === "") return; e.preventDefault(); e.stopPropagation(); const [q] = list.splice(+a, 1); list.splice(i, 0, q); draw(); edit(); }; return li; }));
   }
   function edit() {
@@ -191,7 +230,7 @@ const scan = { mount(root) {
     const fl = choice("Look", FILTERS, p.filter, (v) => { p.filter = last = v; show(); }), turn = (n) => { p.rot = (p.rot + n + 4) % 4; show(); };
     put(ed, el("div.tools", {}, el("b", {}, `Page ${i + 1} of ${list.length}`), button("Turn left", () => turn(-1)), button("Turn right", () => turn(1)), button("Find edges", () => { const q = findSheet(p.src); if (q) { p.quad = q; recheck(); } note.textContent = q ? "Page edges found." : "No clear edges were found. Drag the corners by hand."; show(); }), button("Whole picture", () => { p.quad = FULL; show(); recheck(); }), el("span.sep"), button("Earlier", () => shift(p, -1), ".ghost.small", { disabled: !i }), button("Later", () => shift(p, 1), ".ghost.small", { disabled: i === list.length - 1 }), button("Remove", () => { list.splice(i, 1); pick(list[Math.min(i, list.length - 1)] || null); })), fl.box, list.length > 1 && button("Use this look on every page", async () => { for (const q of list) { q.filter = p.filter; thumb(q); await tick(); } draw(); toast("Done."); }), note, el("div.scpair", {}, hint, el("div", {}, el("b.small", {}, "Photo"), box), el("div", {}, el("b.small", {}, "Result"), shot))); show();
   }
-  async function make() { await job(m, go, async (p) => { closeCam(); keepLang(f.val.langs); const r = await makePdf(list, { ...f.val, margin: f.val.margin || 0, name }, p); results(res, [out(name + ".pdf", r.bytes)], { note: `${plural(list.length, "page")}.` + (r.turned ? ` ${plural(r.turned, "page")} turned upright.` : "") + (f.val.ocr ? (r.words ? ` ${plural(r.words, "word")} can be searched and copied. OCR makes mistakes: check names and numbers.` : " No words were recognised on these pages.") : "") }); }); }
+  async function make() { await job(m, go, async (p) => { closeCam(); taken = 0; keepLang(f.val.langs); const r = await makePdf(list, { ...f.val, margin: f.val.margin || 0, name }, p); results(res, [out(name + ".pdf", r.bytes)], { note: `${plural(list.length, "page")}.` + (r.turned ? ` ${plural(r.turned, "page")} turned upright.` : "") + (f.val.ocr ? (r.words ? ` ${plural(r.words, "word")} can be searched and copied. OCR makes mistakes: check names and numbers.` : " No words were recognised on these pages.") : "") }); }); }
   return dz;
 } };
 export default { "scan-to-pdf": scan };

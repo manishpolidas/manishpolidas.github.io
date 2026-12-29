@@ -43,7 +43,7 @@ export async function paper(r, again) {
     for (const t of wrap(r.from.name, 330, 18 * k, true)) { v.push([t, M, y, 18 * k, true]); y -= 22 * k; } for (const t of wrap(lines.length > 5 ? lines.join(", ") : r.from.addr, 330, 10.5 * k)) { v.push([t, M, y, 10.5 * k]); y -= 14 * k; }
     y = Math.min(y, side) + 2; rules.push(y); y -= 28 * k;
     const row = (label, t, z, b) => { if (!t) return; v.push([label, M, y, 10.5, false, false, true]); for (const l of wrap(t, W - 2 * M - 110, z * k, b)) { v.push([l, M + 110, y, z * k, b]); y -= z * k * 1.35; } y -= Math.max(9 * k, 15 - z * k * 1.35); };
-    row("Received from", r.name, 15, true); row("Amount", `Rs ${rs(r.n)}`, 21, true); row("In words", inWords(r.n, r.hi), 12.5); row("For", r.why, 12.5); row("Paid by", r.by + (r.ref ? `, number ${r.ref}` : ""), 12.5);
+    row("Received from", r.name, 15, true); row("Amount", `Rs ${rs(r.n)}`, 21, true); row("In words", inWords(r.n, r.hi), 12.5); row("For", r.why, 12.5); row("Paid by", r.by && r.by + (r.ref ? `, number ${r.ref}` : ""), 12.5);
     return { v, rules, y };
   }
   const size = r.two ? [W, 841.89] : [W, HALF], slots = r.two ? [["Theirs", 841.89], ["Yours", HALF]] : [["", HALF]];
@@ -80,7 +80,7 @@ function mount(root) {
   const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), alert = el("div.du-alert", { role: "alert", hidden: true }), from = el("div", { role: "status" });
   const shopName = inp({ maxlength: "80" }, () => { touched = true; look(); }), addr = el("textarea", { rows: "2", maxlength: "300", oninput: () => { touched = true; look(); } }), mine = el("div.rc-mine", {}, field("Your name or shop", shopName, "Printed at the top"), field("Address and phone", addr, "If you like"));
   const head = el("b.rc-shop"), no = el("b.rc-no"), amt = inp({ inputmode: "decimal", enterkeyhint: "next", placeholder: "0" }, look), said = el("p.rc-words", { "aria-live": "polite" }), tongue = choice("Amount in words", [[false, "English"], [true, "हिन्दी"]], false, look);
-  const name = inp({ maxlength: "80", enterkeyhint: "next" }, () => { hint = true; look(); }), pick = el("div.du-pick"), again = el("div", { role: "status" }), why = inp({ maxlength: "120", placeholder: "Such as fee for December" }, look), by = choice("Paid by", BY.map((b) => [b, b]), BY[0], look), ref = inp({ maxlength: "40" }, look), refBox = field("Cheque or payment number", ref, "If you like"), date = el("input", { type: "date", value: today(), max: today(), oninput: look });
+  const name = inp({ maxlength: "80", enterkeyhint: "next" }, () => { hint = true; look(); }), pick = el("div.du-pick"), again = el("div", { role: "status" }), why = inp({ maxlength: "120", placeholder: "Such as fee for December" }, look), by = choice("Paid by", BY.map((b) => [b, b]), "", look), ref = inp({ maxlength: "40" }, look), refBox = field("Cheque or payment number", ref, "If you like"), date = el("input", { type: "date", value: today(), max: today(), oninput: look });
   const start = inp({ inputmode: "numeric", maxlength: "7" }, () => { const t = start.value.trim(); own = /^\d{1,7}$/.test(t) && +t && !taken(+t) ? +t : 0; const bad = t && !own; say(startBad, !bad ? "" : taken(+t) ? `Receipt ${+t} was already given, so its number cannot be used again.` : "Type a number, such as 48."); look(); }), startBad = el("p.bad", { role: "alert", hidden: true }), sheet = choice("Paper", [[false, "One on A5"], [true, "Two on A4, one to keep"]], false, look);
   const plus = el("details.plus", {}, el("summary", {}, "Your name, paper and next number"), el("div.rc-lab", {}, "Paper"), sheet.box, field("Next number", start, "To go on from your paper book"), startBad); let hint = false;
   tongue.box.classList.add("rc-lang"); const f = (l, i, h) => { const x = field(l, i, h); x.classList.add("ar"); return x; };
@@ -98,7 +98,7 @@ function mount(root) {
   function look() {
     if (!working && !m.box.hidden) m.done(); const a = money(amt.value), shop = tidy(shopName.value, 80);
     say(said, a.n ? inWords(a.n, tongue.value) : amt.value.trim() ? a.bad : "The amount in words comes here."); said.lang = a.n && tongue.value ? "hi" : "en"; said.classList.toggle("bad", !a.n && !!amt.value.trim());
-    head.textContent = shop || "Your name"; no.textContent = `No. ${num()}`; go.textContent = `Make receipt ${num()}`; refBox.hidden = by.value === BY[0]; start.placeholder = String(next()); people();
+    head.textContent = shop || "Your name"; no.textContent = `No. ${num()}`; go.textContent = `Make receipt ${num()}`; refBox.hidden = !by.value || by.value === BY[0]; start.placeholder = String(next()); people();
   }
   /** Names already in the book, and the last receipt of this person, which often only needs the next month. */
   function people() {
@@ -108,7 +108,7 @@ function mount(root) {
     const r = s && !due && recs().findLast((x) => !x.x && flat(x.name) === s), d = date.value || today(); let t = "", run;
     if (r && !amt.value.trim() && !why.value.trim()) {
       const by0 = (+d.slice(0, 4) - +r.date.slice(0, 4)) * 12 + +d.slice(5, 7) - +r.date.slice(5, 7), x = by0 > 0 ? moveText(r.why, r.date, by0) : { text: r.why }, now = tidy(x.text, 120);
-      t = `Last time: ${inr(r.n)}${r.why ? ` for ${r.why}` : ""}, on ${nice(r.date)}.`; run = small(now && now !== r.why ? `Use ${inr(r.n)} for ${now}` : `Use ${inr(r.n)} again`, () => { amt.value = typed(r.n); why.value = now; by.set(BY.includes(r.by) ? r.by : BY[0], true); look(); go.focus({ preventScroll: true }); });
+      t = `Last time: ${[inr(r.n), r.why, nice(r.date)].filter(Boolean).join(", ")}.`; run = small(now && now !== r.why ? `Use ${inr(r.n)}, ${now}` : `Use ${inr(r.n)} again`, () => { amt.value = typed(r.n); why.value = now; by.set(BY.includes(r.by) ? r.by : "", true); look(); go.focus({ preventScroll: true }); });
     }
     const sig2 = t + (run?.textContent || ""); if (again.dataset.s !== sig2) { again.dataset.s = sig2; line(again, t, run); }
   }
@@ -119,7 +119,7 @@ function mount(root) {
     due = id; amt.value = typed(e[PAISE]); name.value = B.t.per.get(e[WHO]).p.name; why.value = e[NOTE] || "Payment of dues"; date.value = e[DATE]; hint = false; let o = e, was; while (o?.[FIX] && !was) { o = B.t.ids.get(o[FIX]); was = o && given(o[ID]); }
     line(from, `For the ${inr(e[PAISE])} that ${name.value} paid on ${nice(e[DATE])}. It is already in the dues book and is not added again.${was ? ` Receipt ${was.no} was given before this payment was corrected. If it is wrong, cancel it in the list.` : ""}`, small("Not for this payment", () => { due = null; clean(); clear(); line(from); amt.focus(); }), dues());
   }
-  function clear() { amt.value = name.value = why.value = ref.value = ""; date.value = today(); by.set(BY[0], true); hint = false; look(); }
+  function clear() { amt.value = name.value = why.value = ref.value = ""; date.value = today(); by.set("", true); hint = false; look(); }
 
   function draw() {
     const v = B.v, l = recs(), last = lastOne(), since = l.reduce((a, r) => a + (parseInt(r.id.slice(0, 8), 36) > v.back), 0); V.alarm(); busy(true);
@@ -152,7 +152,7 @@ function mount(root) {
   async function make() {
     if (working) return; await B.look(); if (B.state === "unread") return m.fail(new UserError("The book kept in this browser could not be read, so the next number is not known. See the message at the top."), false);
     const no = wrong(); if (no) { const d = no[1].closest("details"); if (d) d.open = true; no[1].focus(); return m.fail(new UserError(no[0]), false); }
-    const shop = { name: tidy(shopName.value, 80), addr: addr.value.trim() }, r = { id: stamp(), no: num(), name: tidy(name.value, 80), n: money(amt.value).n, why: tidy(why.value, 120), by: by.value, ref: by.value === BY[0] ? "" : tidy(ref.value, 40), date: date.value, hi: tongue.value, two: sheet.value, from: shop, ...(due && { due }), at: Date.now() };
+    const shop = { name: tidy(shopName.value, 80), addr: addr.value.trim() }, r = { id: stamp(), no: num(), name: tidy(name.value, 80), n: money(amt.value).n, why: tidy(why.value, 120), by: by.value, ref: refBox.hidden ? "" : tidy(ref.value, 40), date: date.value, hi: tongue.value, two: sheet.value, from: shop, ...(due && { due }), at: Date.now() };
     working = true; go.disabled = plate.querySelector(".rc-two").inert = true; res.hidden = true; let ok = false;
     try {
       m.set(0.2, "Making the receipt…"); await tick(); const pdf = out(`receipt-${r.no}.pdf`, await paper(r)); m.set(0.9, "Saving…"); await tick(); m.done();
@@ -165,7 +165,7 @@ function mount(root) {
     } catch (e) { m.fail(e, false, { say: "Stopped. Nothing was saved and no number was used up." }); } finally { working = false; go.disabled = plate.querySelector(".rc-two").inert = false; ok ? clear() : 0; draw(); }
   }
   function show(pdf, r, note, name = `receipt ${r.no}`) {
-    results(res, [pdf], { name, note: `${inr(r.n)} from ${r.name}. ${note} ${r.two ? "Print on A4 at 100%, then cut along the line." : "Print on A5. On A4 it fills half the sheet at 100%."}`, html: el("p.acts", {}, button("Print", () => { if (byHand()) window.open(URL.createObjectURL(pdf.blob), "_blank"); else printPdf(pdf.blob, "Receipt to print"); }, ""), button("Next receipt", () => { res.hidden = true; left.scrollIntoView({ block: "start" }); amt.focus({ preventScroll: true }); }, ".ghost")) });
+    results(res, [pdf], { name, note: `${inr(r.n)} from ${r.name}. ${note} ${r.two ? "Print on A4 at 100%, then cut along the line." : "Print on A5. On A4 it fills half the sheet at 100%."}`, html: el("p.acts", {}, button("Print", () => { if (byHand()) window.open(URL.createObjectURL(pdf.blob), "_blank"); else printPdf(pdf.blob, "Receipt to print"); }, ""), button("Next receipt", () => { res.hidden = true; left.scrollIntoView({ block: "start" }); amt.focus({ preventScroll: true }); }, ".ghost"), r.due && dues()) });
     const [d] = [...res.querySelectorAll(".acts .btn")].filter((b) => b.textContent === "Download"); d?.classList.add("ghost"); const h = res.querySelector(".verdict"); h.tabIndex = -1; h.focus({ preventScroll: true });
   }
   async function reprint(r) {

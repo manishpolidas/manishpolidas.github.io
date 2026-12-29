@@ -2,7 +2,7 @@
 // Loaded only when a result goes on to another tool, when the list is opened, or when this tab already has versions. One tool used once writes nothing.
 // The list itself (names, times, what was done) is in sessionStorage under pb-versions, so two tabs never see each other's. The files are in the store of handTo(), key "ver:<tab>:<id>:<bytes>".
 // A tab that is alive holds the lock "pb-tab:<tab>". Files of a tab without it are deleted by the next page of this site that opens. pb-tabs in localStorage says when each tab was last left, because a tab going from page to page has no lock for a moment.
-import { el, $, openJs, render, size, plural, uid, download } from "./core.js";
+import { el, $, openBlob, render, size, plural, uid, download } from "./core.js";
 import { tag, tx, handTo, toast } from "./ui.js";
 
 const KEY = "pb-versions", TABS = "pb-tabs", CAP = 2e8, MAX = 5, SET = 30, GRACE = 6e4, BIG = 4e7, base = document.documentElement.dataset.base, span = (id = "") => (id ? IDBKeyRange.bound(`ver:${id}:`, `ver:${id};`) : IDBKeyRange.bound("ver:", "ver;"));
@@ -153,7 +153,7 @@ function sheet(vs, { use, note, fits = () => true }) {
     const f = v.f[0], b = await blobOf(f); if (!b || !on) return; let src;
     if (f.type.startsWith("image/") && f.type !== "image/tiff") src = url(b);
     else if (f.type === "application/pdf" && f.size < BIG) {
-      let doc; try { doc = await openJs(new Uint8Array(await b.arrayBuffer())); } catch { return; }
+      let doc; try { doc = await (await openBlob(b)).promise; } catch { return; }
       try { f.pages = doc.numPages; sub.textContent = about(v); const s = load(), r = row(s, { t: cur.t, id: v.id }); if (r) { r.f[0].pages = f.pages; save(s); } const pg = await doc.getPage(1), q = pg.getViewport({ scale: 1 }); src = (await render(pg, { scale: 120 / Math.max(q.width, q.height) })).toDataURL("image/jpeg", 0.8); } finally { doc.loadingTask.destroy(); }
     }
     if (src && on) { const im = el("img", { alt: "", src }); await im.decode(); pic.replaceWith(im); }
@@ -170,7 +170,7 @@ function sheet(vs, { use, note, fits = () => true }) {
       const b = await blobOf(f); if (shown !== me) return; if (!b) return word("This version is no longer here.");
       if (f.type.startsWith("image/") && f.type !== "image/tiff") return hold.replaceChildren(el("img", { alt: f.name, src: url(b) })), (nav.hidden = true);
       if (f.type !== "application/pdf") return word("There is no picture for this kind of file.");
-      try { const old = doc; doc = await openJs(new Uint8Array(await b.arrayBuffer())); old?.loadingTask.destroy(); } catch (e) { return shown === me && word(e?.name === "PasswordException" ? "This one is locked with a password, so its pages are not shown." : "This one could not be shown."); }
+      try { const old = doc; doc = await (await openBlob(b)).promise; old?.loadingTask.destroy(); } catch (e) { return shown === me && word(e?.name === "PasswordException" ? "This one is locked with a password, so its pages are not shown." : "This one could not be shown."); }
       if (shown !== me || !on) return doc.loadingTask.destroy(); await page(1);
     }
     await file(v.f[0]); const wait = setInterval(() => { if (shown !== me || !on) { clearInterval(wait); doc?.loadingTask.destroy(); } }, 1000);

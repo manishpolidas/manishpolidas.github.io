@@ -137,6 +137,7 @@ ${t ? `<table class="tot"><tr class="g"><td><b>${GST[v.gst] || GST[""]}</b></td>
   function give(v, pdf, note) {
     results(res, [out(v.no.replace(/\//g, "-") + ".pdf", pdf)], { name: `purchase order ${v.no}`, note }); const l = [...res.querySelectorAll(".acts .btn")], sh = l.find((b) => b.textContent === "Share"), dl = l.find((b) => b.textContent === "Download");
     if (sh && dl) { sh.classList.remove("ghost"); dl.classList.add("ghost"); dl.before(sh); }
+    const h = res.querySelector(".verdict"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   }
   const lock = (on) => { working = go.disabled = box.inert = list.inert = on; };
   async function make() {

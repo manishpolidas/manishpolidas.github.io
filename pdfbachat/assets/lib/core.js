@@ -9,8 +9,12 @@ function ownLists(P) {
     if (!this.normalized) { let r; try { r = this.Resources(); } catch { /* the same */ } if (r) { r = r.clone(this.context); for (const k of ["Font", "XObject", "ExtGState"]) { const d = dict(r, k); if (d) r.set(N(k), d.clone(this.context)); } this.set(N("Resources"), r); } }
     return ready.call(this);
   };
+  const D = P.PDFDocument.prototype, save = D.save;
+  D.save = async function (o) { const b = await save.call(this, o); try { const n = this.getPageCount(), z = n && visualSize(this.getPage(0)); if (n) shape.set(b, { n, r: z.w / z.h || 0.707 }); } catch { /* not known, then */ } return b; };
   return P;
 }
+/** Bytes or Blob of a PDF made here -> {n: pages, r: width / height of page 1, locked: a password is needed to look}, so that the place for its pictures is known before it is opened. */
+export const shape = new WeakMap();
 export const L = {
   lib: once(async () => (L.pdf = ownLists(await import("../vendor/pdf-lib.js")))),
   zip: once(async () => (await import("./own/zip.js")).default),
@@ -50,12 +54,15 @@ export const tick = () => new Promise((r) => setTimeout(r)).then(check);
 export const uid = () => Math.random().toString(36).slice(2, 9);
 export class UserError extends Error {}
 export function download(blob, name) {
+  if (download.room?.(blob, name)) return; // inside a ZIP it goes back there, see zip-room.js
   const a = el("a", { href: URL.createObjectURL(blob), download: name });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 export const TYPES = { pdf: "application/pdf", zip: "application/zip", txt: "text/plain", md: "text/markdown", html: "text/html", csv: "text/csv", json: "application/json", jpg: "image/jpeg", png: "image/png", tif: "image/tiff", webp: "image/webp", epub: "application/epub+zip", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation" };
-export const out = (name, data, extra = {}) => ({ name, blob: data instanceof Blob ? data : new Blob([data], { type: TYPES[name.split(".").pop()] || "application/octet-stream" }), ...extra });
+export const out = (name, data, extra = {}) => { const blob = data instanceof Blob ? data : new Blob([data], { type: TYPES[name.split(".").pop()] || "application/octet-stream" }); if (blob !== data && shape.has(data)) shape.set(blob, shape.get(data)); return { name, blob, ...extra }; };
+/** For the pictures beside a result, out(name, bytes, {seen: seen(list)}): what was put on which page. list: {p: page from 0, x, y, w, h from its top left, W, H: its size}, or only {p}. */
+export function seen(list, word) { const ring = {}, ps = [...new Set(list.map((o) => o.p + 1))].sort((a, b) => a - b); for (const o of list) if (o.W && (ring[o.p + 1] ||= []).length < 6) ring[o.p + 1].push([o.x / o.W, o.y / o.H, o.w / o.W, o.h / o.H]); return { pages: ps, ring, ...(word && { word }) }; }
 export async function zipAll(outs, name) {
   const Z = await L.zip(), z = new Z(), used = new Set();
   for (const o of outs) {
@@ -89,9 +96,9 @@ export const rangeName = (ix) => {
 };
 
 /* ---------- Opening ---------- */
-const jsTask = async (bytes, password) => {
+const jsTask = async (bytes, password, from) => {
   const m = await L.js();
-  return m.getDocument({ fontExtraProperties: true, data: bytes.slice(), password, cMapUrl: V + "pdfjs/cmaps/", cMapPacked: true, standardFontDataUrl: V + "pdfjs/standard_fonts/", wasmUrl: V + "pdfjs/wasm/", iccUrl: V + "pdfjs/iccs/", isEvalSupported: false, enableXfa: false, verbosity: 0 });
+  return m.getDocument({ fontExtraProperties: true, ...(from || { data: bytes.slice() }), password, cMapUrl: V + "pdfjs/cmaps/", cMapPacked: true, standardFontDataUrl: V + "pdfjs/standard_fonts/", wasmUrl: V + "pdfjs/wasm/", iccUrl: V + "pdfjs/iccs/", isEvalSupported: false, enableXfa: false, verbosity: 0 });
 };
 /* pdf.js never answers a question that was still open when its file is closed, so in a job each question also ends with the job. */
 const cut = (o, ks) => { for (const k of ks) { const f = o[k]; if (f && !Object.hasOwn(o, k)) o[k] = (...a) => until(f.apply(o, a)); } return o; };
@@ -99,6 +106,14 @@ const cut = (o, ks) => { for (const k of ks) { const f = o[k]; if (f && !Object.
 function shut(t) {
   const bye = t.destroy(), end = setTimeout(() => { try { t._transport?.commonObjs.clear(); t._transport?.fontLoader.clear(); t._rendererWorker?.destroy(); t._worker?.destroy(); } catch (e) { console.warn(e); } }, 1000);
   bye.catch(() => {}).then(() => clearTimeout(end)); t.destroy = async () => {};
+}
+/** A PDF opened from its Blob to look at a few pages. Of a large one only the parts that are needed are read. Gives the task: {promise, destroy()}. */
+export async function openBlob(b) {
+  const keep = { isImageDecoderSupported: false }; // the browser's own decoder held on to 35 MB for each large photo, long after the file was closed
+  if (b.size < 4e6) return jsTask(null, undefined, { ...keep, data: new Uint8Array(await b.arrayBuffer()) });
+  const m = await L.js(), range = new m.PDFDataRangeTransport(b.size, null); let t;
+  range.requestDataRange = (a, z) => b.slice(a, z).arrayBuffer().then((d) => range.onDataRange(a, new Uint8Array(d))).catch(() => t?.destroy());
+  return (t = await jsTask(null, undefined, { ...keep, range, rangeChunkSize: 262144, disableAutoFetch: true, disableStream: true }));
 }
 /** A file opened for a job is closed when the job is stopped, which ends whatever was being read or drawn from it. */
 export async function openJs(bytes, password) {

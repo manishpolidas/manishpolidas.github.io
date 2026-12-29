@@ -1,6 +1,6 @@
 // Built by _src/build.mjs. Each version of the site has a store of its own, and only files with the right fingerprint go in, so old and new parts never mix. Engines and fonts have one store for all versions.
 // Pages: network first, saved copy when nothing answers. Scripts and styles: from the store of the version the page belongs to. The third store holds notes: which tools were made ready, and which open page has another version than this one.
-const V="27611081",C="pdfbachat-"+V,VEN="pdfbachat-engines-1",NOTE="pdfbachat-engines-0",B="/pdfbachat/",LIST="d79547cecdb1",HEX=/^pdfbachat-([0-9a-f]{8})$/;
+const V="74492bc4",C="pdfbachat-"+V,VEN="pdfbachat-engines-1",NOTE="pdfbachat-engines-0",B="/pdfbachat/",LIST="b8be19cd32c6",HEX=/^pdfbachat-([0-9a-f]{8})$/;
 const isVen=p=>/^assets\/(vendor|fonts)\//.test(p),at=(n,p)=>caches.match(B+p,{cacheName:n,ignoreVary:true}),json=async(n,p,d)=>{try{const r=await at(n,p);return r?await r.json():d}catch{return d}};
 const put=async(n,p,b,t)=>(await caches.open(n)).put(B+p,new Response(b,{headers:{"content-type":t||"","content-length":String(b.byteLength)}}));
 const hash=async b=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",b))].slice(0,6).map(x=>x.toString(16).padStart(2,"0")).join("");

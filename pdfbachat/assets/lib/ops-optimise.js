@@ -221,6 +221,8 @@ async function search(steps, limit, make, progress) {
 /** Bytes in the units of a limit: 1 KB is 1,000 bytes. up: rounded up, so that a file over the limit never reads as the limit itself. */
 export const dec = (n, up) => { const [u, w] = n < 1e3 ? [1, "bytes"] : n < 999950 ? [1e3, "KB"] : [1e6, "MB"], k = u === 1 ? 1 : u === 1e6 && n < 1e8 ? 100 : n < 1e5 || up ? 10 : 1; return `${((up ? Math.ceil((n / u) * k - 1e-9) : Math.round((n / u) * k)) / k).toLocaleString()} ${w}`; };
 const leftNote = (r) => { const k = Object.entries(r.why || {}).filter(([w]) => WHY[w]); return k.length ? ` ${plural(k.reduce((a, [, n]) => a + n, 0), "picture")} left as before (${[...new Set(k.map(([w]) => WHY[w]))].join(", ")}).` : ""; };
+/** Below this many dpi small letters may be lost. */
+export const SOFT = 72;
 const compress = {
   each: true, saves: true, action: "Compress PDF",
   opts: [
@@ -235,17 +237,17 @@ const compress = {
     const m = /^\s*([\d.]+)\s*(kb|mb)/i.exec($("#tool")?.dataset.preset || ""), set = m && { mode: "target", size: +m[1], unit: m[2].toUpperCase() };
     return runner(root, set ? { ...compress, opts: compress.opts.map((o) => (o.id in set ? { ...o, def: set[o.id] } : o)) } : compress, tool);
   },
-  async run({ file, opts: o, progress }) {
+  async run({ file, opts: o, progress, of = 1 }) {
     await lib(); const src = file.bytes, was = src.length, name = `${stem(file.name)}-compressed.pdf`, done = (b, note, how) => ({ outs: [out(name, b, { note: b.length < was ? `${size(was)} → ${size(b.length)}` : "" })], note, fact: { was, got: b.length, how } }); // how: the step its pictures went through, flat for pages that became pictures
     if (o.mode === "target") {
       // 1 KB is counted as 1,000 bytes, so the result passes upload limits whichever way they count.
       const v = o.size || 200, want = Math.floor(v * (o.unit === "MB" ? 1e6 : 1e3)), label = `${+v.toFixed(2)} ${o.unit}`; const aim = (x) => { Object.assign(x.fact, { want, label }); if (x.fact.got > want) Object.assign(x.outs[0], { said: dec(x.fact.got, true), note: "still too big" }); return x; }; if (was <= want) return aim(done(src, `The file is already under ${label}, so it is unchanged.`));
       progress(0.03, "Looking at the file"); const plain = await smaller(src); if (plain.bytes.length <= want) return aim(done(plain.bytes, `Under ${label} without touching a single picture.`));
-      const { best, least } = await search(STEPS, want, (s, p) => smaller(src, s, p), (p, t) => progress(p * 0.6, t)); if (best) return aim(done(best.bytes, `Under ${label} with text kept. Pictures are at most ${best.step.dpi} dpi.${best.step.dpi < 80 ? " They will look soft: check small print in them." : ""}${leftNote(best)}`, best.step));
+      const { best, least } = await search(STEPS, want, (s, p) => smaller(src, s, p), (p, t) => progress(p * 0.6, t)); if (best) return aim(done(best.bytes, `Under ${label} with text kept. Pictures are at most ${best.step.dpi} dpi.${best.step.dpi < 80 && best.step.dpi >= SOFT ? " They will look soft: check small print in them." : ""}${leftNote(best)}`, best.step));
       let low = least, how = least.step; if (plain.bytes.length < low.bytes.length) low = plain, how = null;
-      if (o.raster) { const r = await search(FLAT, want, async (s, p) => ({ bytes: await savePdf(await raster(src, s, p)) }), (p, t) => progress(0.6 + p * 0.4, t)); if (r.best) return aim(done(r.best.bytes, `Under ${label}, but only by turning the pages into pictures at ${r.best.step.dpi} dpi. Text can no longer be selected.${r.best.step.dpi < 80 ? " Check that it can still be read." : ""}`, { ...r.best.step, flat: true })); if (r.least.bytes.length < low.bytes.length) low = r.least, how = { ...low.step, flat: true }; }
+      if (o.raster) { const r = await search(FLAT, want, async (s, p) => ({ bytes: await savePdf(await raster(src, s, p)) }), (p, t) => progress(0.6 + p * 0.4, t)); if (r.best) return aim(done(r.best.bytes, `Under ${label}, but only by turning the pages into pictures at ${r.best.step.dpi} dpi. Text can no longer be selected.${r.best.step.dpi < 80 && r.best.step.dpi >= SOFT ? " Check that it can still be read." : ""}`, { ...r.best.step, flat: true })); if (r.least.bytes.length < low.bytes.length) low = r.least, how = { ...low.step, flat: true }; }
       const b = low.bytes.length < was ? low.bytes : src;
-      return aim(done(b, `${label} could not be reached. The smallest possible here is ${dec(b.length, true)}.${o.raster ? " Split the PDF or remove pages to go lower." : " Allow pages to become pictures, split the PDF or remove pages to go lower."}`, b === src ? null : how));
+      return aim(done(b, of > 1 ? `Still too big, ${dec(b.length, true)}.` : `${label} could not be reached. The smallest possible here is ${dec(b.length, true)}.${o.raster ? " Split the PDF or remove pages to go lower." : " Allow pages to become pictures, split the PDF or remove pages to go lower."}`, b === src ? null : how));
     }
     if (o.mode === "pictures") { const b = await savePdf(await raster(src, { dpi: +o.dpi || 120, q: (o.q || 50) / 100 }, progress)); return b.length < was ? done(b, "Every page is now a picture, so text cannot be selected or searched. OCR can bring that back.", { dpi: +o.dpi || 120, q: (o.q || 50) / 100, flat: true }) : done(src, "Pictures of the pages would be larger than the file itself, so you get it back unchanged. Try Balanced instead."); }
     const r = await smaller(src, LEVEL[o.mode] || LEVEL.balanced, progress);
@@ -254,10 +256,12 @@ const compress = {
   },
   /** Under the result: a limit that was missed is said first, and still-big.js says why. done: [{file, r: what run() gave, opts}], again(): shows the result anew after one of them was changed. */
   after(done, again) {
-    const over = (d) => d.r.fact.want && d.r.fact.got > d.r.fact.want, little = (d) => !d.r.fact.want && d.r.fact.got > d.r.fact.was * 0.9, miss = done.filter(over), show = done.filter((d) => over(d) || little(d)), one = done.length === 1;
-    if (!show.length && (!one || done[0].r.fact.parts)) return {}; const box = el("div.sb"), l = show.length ? show : done;
+    const over = (d) => d.r.fact.want && d.r.fact.got > d.r.fact.want, little = (d) => !d.r.fact.want && d.r.fact.got > d.r.fact.was * 0.9, miss = done.filter(over), show = done.filter((d) => over(d) || little(d)), one = done.length === 1, soft = done.filter((d) => d.r.fact.want && !over(d) && d.r.fact.how?.dpi < SOFT && !d.r.fact.seen), eyes = soft.length > 0 && el("div");
+    if (eyes) import("./still-big.js").then((m) => m.look(eyes, soft, one)).catch((e) => { console.warn(e); eyes.append(el("p.note", {}, "Small letters may not be readable. Look at the file before you send it.")); });
+    const warn = !miss.length && eyes ? "Done, but look at the small letters" : null;
+    if (!show.length && (!one || done[0].r.fact.parts)) return eyes ? { html: eyes, warn } : {}; const box = el("div.sb"), l = show.length ? show : done;
     import("./still-big.js").then((m) => m.why(box, l, { again, one, over, open: show.length > 0 })).catch((e) => { console.warn(e); box.append(el("p.small", {}, "The reasons did not load. Check your connection and try again.")); });
-    return { [show.length ? "html" : "foot"]: box, note: one && miss.length ? "" : undefined, miss: miss.length ? { name: one ? "Still too big" : `${miss.length} of ${plural(done.length, "file")} ${miss.length === 1 ? "is" : "are"} still too big`, say: `${one ? dec(miss[0].r.fact.got, true) + ". " : ""}You asked for ${miss[0].r.fact.label}.`, save: one ? "Save it anyway" : "Save them all anyway (ZIP)" } : null };
+    return { ...(eyes && { html: eyes, warn }), [show.length ? "html" : "foot"]: show.length && eyes ? el("div", {}, box, eyes) : box, note: one && miss.length ? "" : undefined, miss: miss.length ? { name: one ? "Still too big" : `${miss.length} of ${plural(done.length, "file")} ${miss.length === 1 ? "is" : "are"} still too big`, say: `${one ? dec(miss[0].r.fact.got, true) + ". " : ""}You asked for ${miss[0].r.fact.label}.`, save: one ? "Save it anyway" : "Save them all anyway (ZIP)" } : null };
   },
   /** A certificate signature does not survive any change, so it is said before the work starts. */
   async onfiles(files, f) {

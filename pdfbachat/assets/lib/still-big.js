@@ -2,12 +2,12 @@
 // Every size shown was measured on a real copy. "About" means it was tried on up to three pages. ops-optimise.js does the counting and the squeezing.
 import { el, L, size as kb, openLib, openJs, savePdf, render, pages, plural, uid, UserError } from "./core.js";
 import { meter, handTo, toast, pickPages, room } from "./ui.js";
-import tools, { dec, spaceOf, smaller, raster, greyCanvas, colourful, LEVEL, FLAT } from "./ops-optimise.js";
+import tools, { dec, spaceOf, smaller, raster, greyCanvas, colourful, LEVEL, FLAT, SOFT } from "./ops-optimise.js";
 import split, { part, keepPages } from "./ops-pages.js";
 import { sealed } from "./zip-acts.js";
 import { Stopped } from "./stop.js";
 
-const HUGE = 5e7, BLUR = 72, base = () => document.documentElement.dataset.base, btn = (label, run, cls = ".ghost") => el("button.btn" + cls, { type: "button", onclick: run }, label);
+const HUGE = 5e7, BLUR = SOFT, base = () => document.documentElement.dataset.base, btn = (label, run, cls = ".ghost") => el("button.btn" + cls, { type: "button", onclick: run }, label);
 const listed = (l) => (l.length < 2 ? String(l[0]) : `${l.slice(0, -1).join(", ")} and ${l.at(-1)}`), onPages = (ix) => `${ix.length === 1 ? "page" : "pages"} ${listed(ix.map((i) => i + 1))}`, cap = (s) => s[0].toUpperCase() + s.slice(1);
 const NAME = { "Page content": "Text and drawing", "Hidden details (metadata)": "Hidden details", Attachments: "Attached files", "Unused leftovers": "Leftovers", "Structure and the rest": "The rest" };
 /** Sizes read like the line above them: in the units of the limit when it was missed, else as everywhere on this site. */
@@ -73,7 +73,7 @@ async function ways(d, now, say) {
     const cut = async (b, pr) => { const o = (await split["split-pdf"].run({ file: { bytes: b, name: file.name }, opts: { mode: "size", mb: want / 1048576 }, progress: pr })).outs; return o.length > 1 && o.every((x) => x.blob.size <= want) && o; }, lost = names.length ? ` The attached ${names.length === 1 ? "file is" : "files are"} not in them.` : "", row = (o, cost) => ({ title: o ? `Cut it in ${plural(o.length, "file")}` : "Cut it in parts", cost: o ? `${cost} You send ${plural(o.length, "file")}.` : cost, size: o ? `Each is ${r.fact.label} or less.` : "", under: !!o, label: "Split it", parts: true });
     if (src.length > 2e7 || n > 400) rows.push({ ...row(null, "The pages stay the same. You send several files."), go: async (pr) => { const o = await cut(src, pr); if (!o) throw new UserError("One page alone is over the limit, so cutting does not help."); return o; } });
     else for (const [get, cost] of [[async () => (await smaller(src)).bytes, lost ? `The pages stay the same.${lost}` : "Nothing is lost."], [async () => (await smaller(src, LEVEL.balanced, p("Trying parts"))).bytes, `Text stays sharp, pictures get ${LEVEL.balanced.dpi} dpi.${lost}`], [async () => now, `The pages look like this copy.${lost}`]]) {
-      say(0.2, "Trying parts"); const o = await cut(await get(), p("Trying parts")); if (o && o.length <= 12) { rows.push({ ...row(o, cost), go: async () => o }); break; }
+      say(0.2, "Trying parts"); const o = await cut(await get(), p("Trying parts")); if (o && o.length <= 12) { rows.push({ ...row(o, cost), many: o.length > 5, go: async () => o }); break; }
     }
   }
   const hv = heavy(S.load, src.length) || heavy(R.load, now.length); if (hv) {
@@ -90,7 +90,8 @@ async function ways(d, now, say) {
     say(0.8, "Trying pages as pictures"); const st = want ? FLAT[6] : { dpi: 120, q: 0.5 }, g = await guess(() => at(some, { ...st, flat: true })); // 72 dpi, or the normal sharpness
     if (g.size < now.length * 0.95) rows.push({ title: "Turn pages into pictures", cost: "Text can no longer be copied, searched or read out.", size: tell(g), near: under(g.size), under: g.exact && under(g.size), label: "Try it", done: "Every page is a picture now.", how: !g.exact && tried, go: async (pr) => ({ ...(await again(src, pr, want ? { ...opts, raster: true } : { ...opts, mode: "pictures", dpi: "120", q: 50 })), same: false }) });
   }
-  return { rows: rows.slice(0, 4), n, load: S.load };
+  const many = rows.findIndex((x) => x.many); if (many >= 0) rows.push(...rows.splice(many, 1)); // a long row of files is the last thing to try
+  return { rows: rows.length > 4 && many >= 0 ? [...rows.slice(0, 3), rows.at(-1)] : rows.slice(0, 4), n, load: S.load };
 }
 
 /* ---------- On the page ---------- */
@@ -113,7 +114,7 @@ async function panel(box, d, { again, over }) {
   let W; const look = async () => { try { W = await ways(d, now, say); if (gone()) return; m.done(); draw(); } catch (e) { if (!gone()) m.fail(e, false, { say: "Stopped. Your copy is still here.", acts: [btn("Look again", look, ".ghost.small")] }); } };
 
   function use(row, v, note) {
-    const was = { file: d.file, r: d.r }, card = box.closest(".out"), head = () => { const h = card.querySelector(".verdict"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ block: "nearest" }); } }; d.r = v.r; d.r.note = note; d.file = v.bytes ? { ...file, bytes: v.bytes, pages: v.kept ? v.kept.length : file.pages, size: v.bytes.length } : file;
+    if (!v.same && v.r.fact.how) v.r.fact.seen = true; const was = { file: d.file, r: d.r }, card = box.closest(".out"), head = () => { const h = card.querySelector(".verdict"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ block: "nearest" }); } }; d.r = v.r; d.r.note = note; d.file = v.bytes ? { ...file, bytes: v.bytes, pages: v.kept ? v.kept.length : file.pages, size: v.bytes.length } : file;
     again(); head(); toast(row.parts ? "The parts are ready." : "Your copy is changed.", { label: "Undo", run: () => { if (!card.isConnected || card.hidden) return; Object.assign(d, was); again(); head(); } });
   }
   async function work(row, extra) {
@@ -150,6 +151,16 @@ async function panel(box, d, { again, over }) {
 async function plainer(bytes) {
   const d = await openLib(bytes), P = await L.lib(), N = P.PDFName.of("Metadata"), x = d.context.lookup(d.catalog.get(N)); let t = ""; if (x instanceof P.PDFStream) try { t = new TextDecoder().decode(x instanceof P.PDFRawStream ? P.decodePDFRawStream(x).decode() : x.getContents()); } catch { /* not readable: no mark */ }
   if (!/pdfaid/.test(t)) return bytes; d.catalog.delete(N); return savePdf(d);
+}
+/** A size that was reached, but only with very coarse pictures: the same small part before and after, above the download. list: such files, one: the only file of the result. */
+export async function look(box, list, one) {
+  box.className = "sb"; const larger = () => { const i = document.querySelector('#tool [id^="o-size-"]'); if (i) { i.focus({ preventScroll: true }); i.select?.(); i.scrollIntoView({ block: "center" }); } }, spots = list.slice(0, 3).map(() => el("div"));
+  box.append(el("p.note", {}, `Small letters may not be readable. ${one ? `Pictures are down to ${list[0].r.fact.how.dpi} dpi.` : `Look at ${list.length > 3 ? plural(list.length, "file") : "these files"} before you send them.`}`), ...spots, ...(list.length > 3 ? [el("p.small", {}, "Also: ", list.slice(3).flatMap((d, i) => [i ? ", " : "", el("bdi", {}, d.file.name)]))] : []), el("div.acts", {}, btn("Ask for a larger size", larger)));
+  for (const [i, spot] of spots.entries()) {
+    const d = list[i]; if (!box.isConnected && i) return; if (!one) spot.append(el("p.sb-low", {}, el("bdi", {}, d.file.name), `, ${d.r.fact.how.dpi} dpi`)); if (d.file.bytes.length > HUGE) continue;
+    const wait = el("p.small", { role: "status" }, "Looking for the small letters"); spot.append(wait);
+    try { const now = await bytesOf(d.r.outs[0]), S = await spaceOf(await openLib(now), now.length); wait.replaceWith(await cuts(d.file.bytes, now, null, S.load)); } catch (e) { console.warn("look", e); wait.remove(); }
+  }
 }
 /** box: the place in the result. list: the files to explain. o: {again, one: a single file, over(d), open: say it at once}. */
 export function why(box, list, o) {

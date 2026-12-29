@@ -35,7 +35,7 @@ export async function suggest({ fields, not = () => [], files = () => 1, show, n
   }
   const panel = el("div.sp", { hidden: true, id: "sp-" + fields[0].id }, sort.box, face, how, el("p.sp-ok", {}, "✓ " + CHANCE), all, el("div.acts", {}, button("Use this", use, ""), button("Another one", fresh, ".ghost"), button("Read it out", () => readOut(pw), ".ghost")), el("p.note", {}, "Write it down now. Nobody can open the file without it, and this site does not keep it. Do not send it in the same message as the file."));
   const b = button("Suggest one", () => open(panel.hidden), ".ghost.small", { "aria-expanded": "false", "aria-controls": panel.id });
-  const open = (on) => { panel.hidden = !on; b.setAttribute("aria-expanded", String(on)); b.textContent = on ? "Close the suggestion" : "Suggest one"; if (on) fresh(); };
+  const open = (on) => { panel.hidden = !on; b.setAttribute("aria-expanded", String(on)); b.textContent = on ? "Close the suggestion" : "Suggest one"; if (on) { fresh(); b.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } };
   return { box: el("div.sp-box", {}, b, panel), count };
 }
 

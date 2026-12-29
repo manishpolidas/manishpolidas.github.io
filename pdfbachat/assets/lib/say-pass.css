@@ -1,0 +1,8 @@
+/* "Suggest one" (say-pass.js): a password to read out, under a password field and in the result */
+.sp-box{padding:10px 0;border-bottom:1px solid var(--hair)}.sp-box>.btn{min-height:44px}
+.sp{margin-top:12px;padding:16px;background:var(--bg);border-radius:var(--br)}html[data-look=strong] .sp{border:2px solid var(--rule)}.sp .tools{padding:0}.sp .tools .btn{min-height:44px}.sp p{margin:8px 0 0}.sp .note{margin-top:14px}
+.sp-face{margin-top:12px;font-weight:700;font-size:24px;line-height:1.35;text-align:start}.sp-pw{display:inline-block;user-select:all;-webkit-user-select:all}.sp-pw>span{white-space:nowrap}.sp-pw>.sp-n{display:inline-block;margin-right:.45em}
+.sp-ok{color:var(--green);font-weight:600}.sp-all{font-weight:600}
+.sp-read ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:sp}.sp-read li{counter-increment:sp;display:flex;gap:16px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--hair);font-size:32px;font-weight:700;line-height:1.2}.sp-read li:before{content:counter(sp);flex:none;min-width:1.2em;font-size:18px;font-weight:600;color:var(--muted)}
+.sp-keep{margin:14px 0 20px}.sp-keep>div+div{margin-top:16px}.sp-keep p{margin:8px 0 0}
+@media(max-width:760px){.sp{padding:14px}.sp .acts .btn{width:100%}.sp-face{font-size:22px}}

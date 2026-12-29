@@ -37,6 +37,7 @@ const sum = (l) => l.reduce((a, x) => a + x[1], 0);
 const DESK = ["pdfbachat", "hand"], BOARD = ["pdfbachat-board", "kv"], PLACE = /^pb-(?:read|view)-[0-9a-f]{16}$/;
 /** key: [what to call it, the pages that hold it in memory and could write it back] */
 const NAMES = {
+  "pb-zip": [() => "a note that a ZIP is kept"], "pb-zip-tab": [() => "which ZIP belongs to this tab"],
   "pb-desk": [() => "small notes about the desk"], "pb-versions": [() => "a list of earlier versions"], "pb-tabs": [() => "small notes about the desk"], "pb-off": [() => "which desk papers were ticked"],
   "pb-cv": [() => "resume", ["resume-builder"]], "pdfbachat-doc": [() => "document draft", ["create-pdf"]], "pb-hand": [(v) => (many(v) ? plural(many(v), "letter") + " in your handwriting" : "an empty list of handwritten letters"), ["text-to-handwriting", "pdf-to-handwriting"]],
   "pdfbachat.signature": [(v) => [v?.sign && "signature", Object.keys(v || {}).some((k) => k !== "sign") && "initials"].filter(Boolean).join(" and ") || "signature", ["sign-pdf", "edit-pdf"]],
@@ -84,6 +85,9 @@ const GROUPS = [
     const v = await rows(BOARD), n = (k) => (v.find((x) => x[0] === k)?.[1]?.o || []).filter((o) => o && !o.del).length;
     return [...drafts.read(), ...v.map(([k]) => `${k === "shared" ? "shared whiteboard" : "whiteboard"} with ${n(k) ? plural(n(k), "drawn thing") : "nothing on it"}`)];
   }, async wipe() { drafts.wipe(); await dropDb(BOARD); } },
+  { id: "zip", name: "A ZIP you were working on", on: true, wait: "Not ticked, because there is a ZIP you were working on. To keep it, open it in Open a ZIP and press Zip it up first.", named: { list: ["pb-zip"], tab: ["pb-zip-tab"] }, dbs: ["pdfbachat-zip"], pages: ["open-zip"], async read() {
+    const z = await (await import("./zip-work.js")).countZip(); return z.zips ? [`${z.zips === 1 && z.names[0] ? `“${z.names[0]}”` : plural(z.zips, "ZIP")}${z.files ? ` with ${plural(z.files, "changed file")}` : ""} (${size(z.size)})`] : [];
+  }, wipe: async () => (await import("./zip-work.js")).wipeZip() },
   { id: "claim", name: "Unfinished expense claim", on: true, wait: "Not ticked, because the claim is not finished. To keep a copy first, open Bills to expense claim and save the unfinished claim.", named: { list: [], tab: [] }, dbs: ["pdfbachat-claim"], pages: ["expense-claim"], async read() {
     const v = await rows(["pdfbachat-claim", "kv"]), c = parse(v.find(([k]) => k === "claim")?.[1]), f = v.filter(([k]) => String(k).startsWith("file:")); return v.length ? [`${plural(c?.bills?.length || 0, "bill")} with ${plural(f.length, "file")} (${size(f.reduce((a, [, x]) => a + (x?.size || 0), 0))})`] : [];
   }, wipe: () => dropDb(["pdfbachat-claim", "kv"]) },

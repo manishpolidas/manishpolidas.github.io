@@ -5,6 +5,7 @@ import { L, langSelect, el, esc, out, rows, readPage, render, openJs, intake, tr
 import { dropzone, meter, results, busy, toast } from "./ui.js";
 import { button, choice, keepLang } from "./kit.js";
 import { pattern, searchable } from "./find.js";
+import { balance, kindOf as carried, other, plain, show, styleOf } from "./balance.js";
 
 /* ---------- Money and dates ---------- */
 const GROUPS = /^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3})$/;
@@ -17,8 +18,9 @@ export function amount(s) {
   if ((m[1] === "(") !== !!m[4] && !m[6]) return { bad: true, raw: s };
   return { p: +r.replace(/,/g, "") * 100 + +(d || "").padEnd(2, "0"), neg: /[(\-−–]/.test(sign), plus: sign.includes("+"), mark: m[6] ? (/^c/i.test(m[6]) ? "in" : "out") : null, dec: d?.length === 2, comma: r.includes(","), raw: s };
 }
-const parts = (p) => { p = Math.abs(p); return Math.floor(p / 100).toLocaleString("en-IN") + "." + String(p % 100).padStart(2, "0"); };
-export const inr = (p) => (p < 0 ? "-" : "") + "₹" + parts(p);
+const partsIn = (p) => { p = Math.abs(p); return Math.floor(p / 100).toLocaleString("en-IN") + "." + String(p % 100).padStart(2, "0"); };
+export const inr = (p) => (p < 0 ? "-" : "") + "₹" + partsIn(p);
+const inrIn = inr;
 const MON = "jan feb mar apr may jun jul aug sep oct nov dec".split(" "), M = "(jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)[a-z]*";
 const D1 = /^(\d{1,2})([-/.])(\d{1,2})\2(\d{4}|\d{2})$/, D2 = new RegExp(`^(\\d{1,2})(?:st|nd|rd|th)?[-/. ,']*${M}\\.?[-/. ,']*(\\d{4}|\\d{2})?$`, "i"), D3 = new RegExp(`^${M}\\.?[- ]*(\\d{1,2})(?:st|nd|rd|th)?(?:[-, ]+(\\d{4}))?$`, "i"), D4 = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/, D5 = /^(\d{1,2})[/-](\d{1,2})$/, D6 = /^(\d{1,2}) (\d{1,2}) (\d{4})$/;
 const CUTDATE = new RegExp(`^\\d{1,2}[-/. ](?:\\d{1,2}|${M})[-/.]$`, "i"), TIME = /^\(?\d{1,2}:\d{2}(?::\d{2})?\)?$|^[ap]\.?m\.?$/i;
@@ -179,10 +181,10 @@ function join(lines, named) {
   function shut(g) {
     const main = g.lines, t = main.map(text), desc = [...t.map((x) => x[0]), ...t.map((x) => x[1])].filter(Boolean).join(" ").replace(/\s+/g, " ").trim(), nums = g.nums, bal = nums.find((n) => n.col.k === "bal" && !n.bad), am = nums.filter((n) => n.col.k !== "bal" && (n.bad || n.p > 0));
     if (g.date) last = g.date; const at = g.at; if (!nums.length) { if (named && at.loose) skip(at, "An amount outside the money columns", at.loose); return; }
-    if (FORWARD.test(desc) && desc.length < 60) { const v = bal || (am.length === 1 && !am[0].bad ? am[0] : null); if (v) seq.push({ bal: v.p, neg: v.neg || v.mark === "out" }); skip(at, "A balance carried over, not a payment", nums); return; }
+    if (FORWARD.test(desc) && desc.length < 60) { const v = bal || (am.length === 1 && !am[0].bad ? am[0] : null); if (v) seq.push({ bal: v.p, neg: v.neg || v.mark === "out", bn: v, desc, page: at.page, boxes: main.map(box), why: "A balance carried over, not a payment" }); skip(at, "A balance carried over, not a payment", nums); return; }
     if ((g.date ? /^(?:(?:page|sub|grand)[- ]*)?totals?$/i : TOTAL).test(desc)) { ended = true; skip(at, "A total, not a payment", nums); return; }
     if (!am.length && !bal) return; if (!am.length && !g.date) { skip(at, "A balance on its own", nums); return; }
-    const e = { page: at.page, boxes: main.map(box), date: g.date || g.under, undated: !g.date, desc, am, bal: bal ? bal.p : null, neg: bal && (bal.neg || bal.mark === "out"), scanned: main.some((l) => l.scanned) }; seq.push(e); tx.push(e);
+    const e = { page: at.page, boxes: main.map(box), date: g.date || g.under, undated: !g.date, desc, am, bal: bal ? bal.p : null, neg: bal && (bal.neg || bal.mark === "out"), scanned: main.some((l) => l.scanned), bn: bal || nums.find((n) => n.col.k === "bal") }; seq.push(e); tx.push(e);
   }
   for (const l of lines) {
     if (l.head) { if (l.head.cols) { flush(null); ended = false; } continue; } if (!l.lay) continue;
@@ -274,20 +276,23 @@ function common(tx) { const n = new Map(); for (const t of tx) for (const w of n
 /* ---------- The page ---------- */
 const lineN = (n) => plural(n, "line"), STEP = 60;
 const mount = (root) => {
+  // Texts whose numbers are not written as 1,234.50 are rewritten before they are read, and shown again in their own way, without a sign for money.
+  let sty = null, alien = false; const parts = (p) => (alien ? show(Math.abs(p), sty) : partsIn(p)), inr = (p) => (alien ? (p < 0 ? "-" : "") + parts(p) : inrIn(p)), typedAmount = (s) => amount(alien ? plain(s.trim(), sty) : s.trim());
   let f = null, doc = null, seq = 0, pgs = [], data = null, tx = [], shown = [], limit = STEP, query = "", only = false, cur = null, wait;
   const wide = matchMedia("(min-width:900px)"), node = new Map();
 
   /* ---------- 1. The statement ---------- */
-  const dz = dropzone({ label: "Choose a statement", raw: true, onfiles: (x) => openFile(x[0].file) }), m = meter({ stop: true }), name = el("p.stm-file", { hidden: true });
+  const dz = dropzone({ accept: ".pdf,.xlsx,.xlsm,.csv,.tsv", label: "Choose a statement", raw: true, onfiles: (x) => openFile(x[0].file) }), m = meter({ stop: true }), name = el("p.stm-file", { hidden: true });
   const pw = el("input", { type: "password", id: "stm-pw", autocomplete: "off", autocapitalize: "none", spellcheck: "false" }), pwSay = el("p.bad", { role: "alert", hidden: true });
   const eye = button("Show", () => { const on = pw.type === "password"; pw.type = on ? "text" : "password"; eye.setAttribute("aria-pressed", String(on)); }, ".ghost.small", { "aria-pressed": "false", "aria-label": "Show password" });
   let locked = null; const lockBox = el("form.stm-lock", { hidden: true, onsubmit: async (e) => {
     e.preventDefault(); const x = locked; if (!x || lockBox.dataset.on) return; if (!pw.value) { pwSay.textContent = "Type the password first."; pwSay.hidden = false; return pw.focus(); }
     lockBox.dataset.on = "1"; try { const ok = await tryKey(x, pw.value); if (locked !== x) return; if (ok) { pw.value = ""; lockBox.hidden = true; locked = null; read(x, ++seq); } else { pwSay.textContent = "That password did not open it. Check capitals and spaces."; pwSay.hidden = false; pw.select(); } } catch (err) { if (locked === x) { lockBox.hidden = true; m.fail(err); } } finally { delete lockBox.dataset.on; }
   } }, el("label", { for: "stm-pw" }, "This statement is locked. Type its password"), el("div", {}, pw, eye, el("button.btn", { type: "submit" }, "Open")), pwSay, el("p.small", {}, "Used on this device only. Your bank decides the password, and it is often explained in the mail that brought the statement."));
-  function reset() { seq++; doc?.loadingTask.destroy(); doc = null; f = data = cur = locked = null; tx = []; shown = []; pgs = []; query = box.value = from.value = to.value = ""; only = false; way.set("", true); limit = STEP; node.clear(); list.replaceChildren(); words.replaceChildren(); res.hidden = lockBox.hidden = name.hidden = pwSay.hidden = true; lockBox.hidden = true; pw.value = ""; m.done(); unview(); look(); }
+  function reset() { seq++; doc?.loadingTask.destroy(); doc = null; f = data = cur = locked = null; tx = []; shown = []; pgs = []; query = box.value = from.value = to.value = ""; only = false; way.set("", true); limit = STEP; node.clear(); list.replaceChildren(); words.replaceChildren(); res.hidden = lockBox.hidden = name.hidden = pwSay.hidden = true; lockBox.hidden = true; pw.value = ""; first = null; alien = false; B.reset(); m.done(); unview(); look(); }
   async function openFile(file) {
     reset(); const me = seq; name.textContent = file.name; name.hidden = false; busy(true); m.set(0.02, "Opening…"); let x;
+    if (/\.(?:xls[xm]?|csv|tsv)$/i.test(file.name)) { try { const t = await B.openSheet(file); if (me !== seq) return; name.textContent = t; m.done(); B.box.scrollIntoView({ block: "start" }); } catch (e) { if (me === seq) m.fail(e); } return; }
     try { x = await intake(file); } catch (e) { if (me !== seq) return; if (e.kind === "locked") { m.done(); locked = e.locked; lockBox.hidden = false; pw.focus(); return; } m.fail(e); return; }
     if (me === seq) read(x, me);
   }
@@ -302,9 +307,30 @@ const mount = (root) => {
   const keep = (no, r) => { const vis = r.items.reduce((n, i) => n + i.s.trim().length, 0), pic = r.draw.pics.reduce((n, p) => n + (p.x2 - p.x) * (p.y2 - p.y), 0); return { no, items: r.items, h: r.draw.h, w: r.w, ht: r.h, scanned: r.scanned, pic: !r.scanned && (r.needs || (vis < 120 && pic > r.w * r.h * 0.55)), turn: r.page.getViewport({ scale: 1 }).rotation }; };
   function work() {
     const old = new Map(tx.map((t) => [t.page + "|" + t.desc + "|" + t.was, t]));
-    data = statement(pgs.filter((p) => !p.pic)); tx = data.tx; for (const t of tx) { const o = old.get(t.page + "|" + t.desc + "|" + t.was); t.on = !!o?.on; t.said = o?.said || null; t.sure = o?.sure || false; if (o?.typed) { t.typed = true; t.amt = o.amt; } t.hay = searchable([t.desc, t.raw, t.amt != null ? parts(t.amt) : ""].join(" \t")); }
-    cur = null; unview(); node.clear(); draw(); if (!shown.length) return; step2.scrollIntoView({ block: "start" });
+    const read = pgs.filter((p) => !p.pic), moved = []; sty = styleOf(read.flatMap((p) => p.items.map((i) => i.s))); alien = other(sty);
+    data = statement(alien ? read.map((p) => ({ ...p, items: p.items.map((i) => ({ ...i, s: plain(i.s, sty) })) })) : read); tx = data.tx; first = null; for (const t of tx) { const o = old.get(t.page + "|" + t.desc + "|" + t.was); t.on = !!o?.on; t.said = o?.said || null; t.sure = o?.sure || false; if (o) moved.push([o, t]); if (o?.typed) { t.typed = true; t.amt = o.amt; } t.hay = searchable([t.desc, t.raw, t.amt != null ? parts(t.amt) : ""].join(" \t")); }
+    cur = null; unview(); node.clear(); draw(); if (!tx.length) { B.reset(); return; }
+    B.carry(moved); B.put({ kind: "pdf", name: f.name, st: sty, make: entriesNow, pics: pgs.filter((p) => p.pic).map((p) => p.no), scanned: pgs.some((p) => p.scanned), typed: () => tx.filter((t) => t.typed).length, keep, clear: () => { for (const t of tx) if (t.typed) { t.typed = t.sure = false; t.amt = t.was; } } }); B.box.scrollIntoView({ block: "start" });
+    function keep() { const l = tx.map((t) => [t, t.amt, t.typed, t.sure, t.said]); return () => { for (const [t, a, b, c, d] of l) { t.amt = a; t.typed = b; t.sure = c; t.said = d; } }; }
   }
+
+  /* ---------- The running balance ---------- */
+  /** The lines as they are printed, with the direction the page gives, not the one the balance gave. */
+  const entriesNow = () => data.seq.map((e) => (!e.am ? { kind: carried(e.desc), am: [], bal: e.bal, neg: e.neg, bn: e.bn, marked: !!e.bn.mark, count: false, page: e.page, desc: e.desc, src: e, nums: [] } : {
+    kind: "line", src: e, page: e.page, desc: e.desc, date: dateText(e), nums: e.am, bn: e.bn, bal: e.bal, neg: e.neg, badBal: e.bal == null && e.bn ? e.bn.raw : null, marked: !!e.bn?.mark, count: tx.includes(e) || e.am.length > 0,
+    am: e.typed ? [{ p: e.amt, dir: e.said || (e.by ? null : e.clash || e.dir) }] : e.am.length === 1 ? [{ p: e.am[0].p, bad: e.am[0].bad, raw: e.am[0].raw, free: e.am[0].col.free, dir: e.said || (e.by ? null : e.clash || e.dir) }] : e.am.map((a) => ({ p: a.p, bad: a.bad, raw: a.raw, dir: a.col.k === "amt" ? a.mark : a.col.k })) }));
+  let first = null, ret = null;
+  const B = balance({
+    page: async (no) => { const p = pgs.find((x) => x.no === no); return { pg: await doc.getPage(no), w: p.w, turn: p.turn }; },
+    whole: (p) => { ret = document.activeElement; view((p.s.g[p.s.g.length - 1] || p.s.e).src, false, true); },
+    amount: (e, p, dir) => { const t = e.src; t.amt = p; t.typed = t.sure = true; t.editing = false; if (dir && (dir !== t.dir || t.said)) t.said = dir; },
+    // The list below says the same as the check: a line whose balance was typed anew is judged anew.
+    after: (R, s) => {
+      if (s.kind !== "pdf") return; const now = new Map(R.steps.flatMap((x) => x.g.map((e) => [e.src, x]))); if (!first) { first = new Map([...now].map(([t, x]) => [t, x.ok])); return; }
+      for (const t of tx) { if (t.b0) { Object.assign(t, t.b0); t.b0 = null; } const x = now.get(t); if (!x || t.typed || x.ok === first.get(t)) continue; t.b0 = { ask: t.ask, fit: t.fit, why: t.why, dir: t.dir, by: t.by }; if (!x.ok) { t.fit = false; t.ask = true; t.why = "The running balance does not agree with it."; } else { t.fit = true; if (/^The running/.test(t.why)) t.ask = false; if (!t.dir && x.g.length === 1) { t.dir = x.d * R.k > 0 ? "in" : "out"; t.by = true; } } }
+      res.hidden = true; for (const t of node.keys()) paint(t); look(); total();
+    },
+  });
 
   /* ---------- Pages that are pictures ---------- */
   const lang = langSelect({ "aria-label": "Language of the picture", onchange: () => keepLang(lang.value) }), picSay = el("p"), readB = button("Read the words", readPics, ""), pics = el("div.stm-note", { hidden: true }, picSay, el("div.stm-ocr", {}, lang, readB), el("p.small", {}, "This happens on your device and takes some seconds a page. Reading a picture can mix up digits, so an amount that no balance confirms is asked about."));
@@ -333,7 +359,7 @@ const mount = (root) => {
   function tickAll() {
     const was = shown.filter((t) => !t.on), on = was.length > 0, set = on ? was : [...shown]; for (const t of set) t.on = on; changed(); set.forEach(paint);
   }
-  const changed = () => { res.hidden = true; total(); };
+  const changed = (sums) => { res.hidden = true; total(); if (sums) B.again(); };
   /** The words that were asked for, marked in the text of the line. */
   function marked(t) {
     if (!query || only) return [t.desc || "No description"]; const k = searchable(t.desc, true), spots = []; for (const r of asked(query)) if (r) for (const x of k.t.matchAll(r)) spots.push([k.from[x.index], k.to[x.index + x[0].length - 1]]);
@@ -352,10 +378,10 @@ const mount = (root) => {
     const fit = t.fit && !t.typed, good = fit && !q; n.say.className = "stm-say" + (good ? " good" : q ? " warn" : "");
     n.say.textContent = t.typed ? `Amount typed by you${t.was != null ? `, read as ${inr(t.was)}` : ""}` : good ? "Matches the balance" : t.ask && !t.sure ? "Check this amount" : t.ask ? "Checked by you" : d ? "No balance to check it with" : ""; n.say.hidden = !n.say.textContent;
     const had = n.ask.contains(document.activeElement), kids = [];
-    if (t.amt != null && !t.dir) kids.push(el("p", {}, el("b", {}, "Is this money in or out?"), " " + (t.said ? "You answered. Press the other one to change it." : t.why)), el("div.acts", {}, ["in", "out"].map((k) => button(says[k], () => { t.said = k; changed(); paint(t); }, ".ghost.small", { "aria-pressed": String(t.said === k) }))));
+    if (t.amt != null && !t.dir) kids.push(el("p", {}, el("b", {}, "Is this money in or out?"), " " + (t.said ? "You answered. Press the other one to change it." : t.why)), el("div.acts", {}, ["in", "out"].map((k) => button(says[k], () => { t.said = k; changed(true); paint(t); }, ".ghost.small", { "aria-pressed": String(t.said === k) }))));
     if (t.ask && !t.sure && !t.editing) kids.push(el("p", {}, t.why), el("div.acts", {}, t.amt != null && button("The amount is right", () => { t.sure = true; changed(); paint(t); }), button(t.amt == null ? "Type the amount" : "Change the amount", () => { t.editing = true; paint(t); n.ask.querySelector("input").focus(); })));
-    if ((t.typed || (t.ask && t.sure)) && !t.editing) kids.push(el("div.acts", {}, button("Change my answer", () => { t.typed = t.sure = false; t.amt = t.was; changed(); paint(t); })));
-    if (t.editing) { const i = el("input", { inputmode: "decimal", autocomplete: "off", id: "stm-a" + t.id, value: t.amt != null ? parts(t.amt) : "" }), e = el("p.bad", { hidden: true, role: "alert" }), done = () => { const v = amount(i.value.trim()); if (!v || v.bad || !v.p || v.neg || v.mark) { e.textContent = "Type the amount in numbers, such as 1,250.50."; e.hidden = false; return i.focus(); } t.amt = v.p; t.typed = t.sure = true; t.editing = false; if (!t.dir && t.am.length !== 1 && !t.said) t.why = "Choose one."; changed(); paint(t); n.tick.focus(); }; i.onkeydown = (x) => { if (x.key === "Enter") { x.preventDefault(); done(); } else if (x.key === "Escape") { t.editing = false; paint(t); } };
+    if ((t.typed || (t.ask && t.sure)) && !t.editing) kids.push(el("div.acts", {}, button("Change my answer", () => { t.typed = t.sure = false; t.amt = t.was; changed(true); paint(t); })));
+    if (t.editing) { const i = el("input", { inputmode: "decimal", autocomplete: "off", id: "stm-a" + t.id, value: t.amt != null ? parts(t.amt) : "" }), e = el("p.bad", { hidden: true, role: "alert" }), done = () => { const v = typedAmount(i.value); if (!v || v.bad || !v.p || v.neg || v.mark) { e.textContent = `Type the amount in numbers, such as ${parts(125050)}.`; e.hidden = false; return i.focus(); } t.amt = v.p; t.typed = t.sure = true; t.editing = false; if (!t.dir && t.am.length !== 1 && !t.said) t.why = "Choose one."; changed(true); paint(t); n.tick.focus(); }; i.onkeydown = (x) => { if (x.key === "Enter") { x.preventDefault(); done(); } else if (x.key === "Escape") { t.editing = false; paint(t); } };
       kids.push(el("label", { for: i.id }, "Amount as printed on the page"), t.hint ? el("p.small", {}, `The balance changed by ${inr(t.hint)} here. Look at the page before you type.`) : "", i, e, el("div.acts", {}, button("Use this amount", done), button("Leave it", () => { t.editing = false; paint(t); }))); }
     n.ask.replaceChildren(...kids.filter(Boolean)); n.ask.hidden = !kids.length; if (had && !n.ask.contains(document.activeElement)) (n.ask.querySelector("button,input") || n.tick).focus();
   }
@@ -375,7 +401,7 @@ const mount = (root) => {
     noneBox.hidden = !data || n > 0 || (pic.length && pic.length === pgs.length); noneSay.textContent = pgs.some((p) => p.tried) ? "No statement lines were found in the words of this picture. A sharper or straighter scan can help." : "No statement lines were found in this file. This tool looks for lines with a date and an amount, as in a bank statement.";
     step2.hidden = step3.hidden = bar.hidden = !n; if (!n) return;
     if (!words.children.length) words.append(...common(tx).map(([w, c]) => button(`${w} (${c})`, () => { box.value = query.toLowerCase() === w ? "" : w; find(); }, ".ghost.small", { "data-w": w, "aria-pressed": "false" })));
-    const ds = tx.map((t) => t.iso).filter(Boolean).sort(), fit = tx.filter((t) => t.fit && !t.ask).length, un = tx.filter((t) => !t.iso).length;
+    const ds = tx.map((t) => t.iso).filter(Boolean).sort(), fit = tx.filter((t) => t.fit && !t.ask && !t.clash).length, un = tx.filter((t) => !t.iso).length;
     facts.textContent = [`${lineN(n)} on ${plural(pgs.length, "page")}${ds.length ? `, ${nice(ds[0])} to ${nice(ds[ds.length - 1])}` : ""}.`, fit ? `${fit === n ? "All of them match" : `${fit} match`} the running balance.` : tx.some((t) => t.bal != null) ? "" : "This statement has no running balance, so amounts could not be checked against one.", data.empty.length && `No lines were found on page ${data.empty.join(", ")}.`, pgs.some((p) => p.scanned) && "Words read from a picture can be wrong, so a search can miss a line. Look through all the lines too."].filter(Boolean).join(" ");
     none.textContent = un ? `${lineN(un)} ${un === 1 ? "has" : "have"} no full date and always ${un === 1 ? "stays" : "stay"} in the list.` : "";
     left.hidden = !data.skips.length; const was = left.open; left.replaceChildren(el("summary", {}, `${lineN(data.skips.length)} left out, such as balances and totals`), el("ul", {}, data.skips.map((s) => el("li", {}, el("span", {}, el("b", {}, s.why), " ", s.text), button(`Page ${s.page}`, () => view(s, true), ".ghost.small", { "aria-label": `Show page ${s.page}` }), s.nums.some((x) => !x.bad && x.p) && button("Put in the list", () => putBack(s), ".ghost.small"))))); left.open = was;
@@ -391,14 +417,14 @@ const mount = (root) => {
   let vs = 0, zoom = 1, on = null; const vpos = el("b"), vtext = el("span", { dir: "auto" }), scr = el("div.stm-scr", { tabindex: "0", role: "region", "aria-label": "Page of the statement" }), ib = (t, l, fn) => el("button.ib", { type: "button", "aria-label": l, title: l, onclick: fn }, t), resize = (x) => { zoom = Math.min(4, Math.max(1, zoom * x)); if (cur) view(cur); }, less = ib("−", "Smaller", () => resize(1 / 1.4)), plus = ib("+", "Bigger", () => resize(1.4));
   const prev = button("Previous", () => step(-1), ".ghost"), next = button("Next", () => step(1), ".ghost"), vt = button("Tick", () => { cur.on = !cur.on; changed(); paint(cur); face(); }, ".ghost", { "aria-pressed": "false" }), back = button("Back to the lines", () => full.close(), "");
   const pane = el("div.stm-view", { hidden: true }, el("div.stm-vh", {}, el("p", {}, vpos, vtext), less, plus), scr, el("div.stm-vf", {}, prev, vt, next, back)), hint = el("p.stm-hint", {}, "Press a line to see it on the page of the statement."), dock = el("div.stm-dock", {}, hint, pane);
-  const full = el("dialog.stm-full", { "aria-label": "Page of the statement", onclose: () => { if (!full.contains(pane)) return; const t = cur; dock.append(pane); unview(); const r = node.get(t)?.go; r?.focus({ preventScroll: true }); r?.scrollIntoView({ block: "center" }); } });
+  const full = el("dialog.stm-full", { "aria-label": "Page of the statement", onclose: () => { if (!full.contains(pane)) return; const t = cur; dock.append(pane); unview(); if (ret) { const b = ret.isConnected ? ret : B.box.querySelector("h3,h2"); ret = null; b.focus({ preventScroll: true }); return; } const r = node.get(t)?.go; r?.focus({ preventScroll: true }); r?.scrollIntoView({ block: "center" }); } });
   wide.addEventListener("change", () => { const t = cur; if (!t) return; if (full.open) { dock.append(pane); full.close(); } unview(); if (wide.matches) view(t); });
   function unview() { vs++; const t = cur; cur = null; if (full.open) full.close(); pane.hidden = true; hint.hidden = false; on = null; scr.replaceChildren(); if (t) paint(t); }
   const step = (n) => { const t = shown[shown.indexOf(cur) + n]; if (t) { if (shown.indexOf(t) >= limit) { limit += STEP; rowsNow(); } view(t, true); } };
   function face() { const i = shown.indexOf(cur); prev.disabled = i < 1; next.disabled = i < 0 || i === shown.length - 1; vt.hidden = !tx.includes(cur); vt.textContent = cur.on ? "Ticked" : "Tick"; vt.setAttribute("aria-pressed", String(!!cur.on)); }
-  async function view(t, asked) {
+  async function view(t, asked, big) {
     const me = ++vs, was = cur; cur = t; if (was) paint(was); paint(t); vpos.textContent = `Page ${t.page} of ${doc.numPages}`; vtext.textContent = t.amt === undefined ? t.why : [t.amt == null ? "Amount not clear" : inr(t.amt), dirOf(t) ? says[dirOf(t)].toLowerCase() : tx.includes(t) ? "in or out not clear" : ""].filter(Boolean).join(", "); face(); hint.hidden = true; pane.hidden = false;
-    if (!wide.matches && !full.open) { full.append(pane); full.showModal(); scr.focus(); } else if (asked && wide.matches) node.get(t)?.li.scrollIntoView({ block: "nearest" }); less.disabled = zoom <= 1; plus.disabled = zoom >= 4;
+    if ((big || !wide.matches) && !full.open) { full.append(pane); full.showModal(); scr.focus(); } else if (asked && wide.matches) node.get(t)?.li.scrollIntoView({ block: "nearest" }); less.disabled = zoom <= 1; plus.disabled = zoom >= 4;
     try {
       const p = pgs.find((x) => x.no === t.page), W = scr.clientWidth, key = [t.page, zoom, W].join(), k = (Math.max(200, W - 2) / p.w) * zoom;
       if (on?.key !== key) { if (on?.page !== t.page) scr.replaceChildren(el("p.stm-wait", {}, "Drawing the page…")); const pg = await doc.getPage(t.page), c = await render(pg, { scale: k * Math.min(2.5, devicePixelRatio || 1), max: 12e6, rotation: p.turn }); if (me !== vs) return; c.setAttribute("role", "img"); c.setAttribute("aria-label", `Page ${t.page} of the statement`); const hl = el("div.stm-hl"); scr.replaceChildren(el("div.stm-pg", { style: { width: p.w * k + "px", height: p.ht * k + "px" } }, c, hl)); on = { key, page: t.page, hl }; }
@@ -417,7 +443,7 @@ const mount = (root) => {
     wait2.textContent = s.left.length ? `${s.left.length === 1 ? "1 ticked line is" : s.left.length + " ticked lines are"} not in the total until you answer.` : ""; wait2.hidden = !s.left.length; if (s.left.length) wait2.append(" ", el("button.lnk", { type: "button", onclick: () => showAsk(s.left) }, s.left.length === 1 ? "Show it" : `Show the ${s.left.length}`));
     const op = tx.filter(open).length; askB.hidden = !op || only === "ask"; askB.textContent = op === 1 ? "Show the 1 that needs an answer" : `Show the ${op} that need an answer`; xl.disabled = pdf.disabled = !n;
     const all = shown.length > 0 && shown.every((t) => t.on); allB.textContent = all ? (shown.length === 1 ? "Untick it" : `Untick all ${shown.length}`) : shown.length === 1 ? "Tick it" : `Tick all ${shown.length}`; allB.hidden = !shown.length || only; mine.hidden = !on && !only; mine.textContent = only ? (query ? "Back to the search" : "Show all lines") : `Show my ${on} ticked`;
-    const un = s.left.filter((t) => t.amt != null && !dirOf(t)); ask2.hidden = un.length < 2; if (un.length > 1) ask2.replaceChildren(el("p", {}, `${un.length} ticked lines do not say clearly if they are money in or out.`), el("div.acts", {}, ["in", "out"].map((k) => button(`All ${un.length} are ${says[k].toLowerCase()}`, () => { for (const t of un) t.said = k; changed(); un.forEach(paint); toast("Answered for all of them.", { label: "Undo", run: () => { for (const t of un) t.said = null; changed(); un.forEach(paint); } }); }))));
+    const un = s.left.filter((t) => t.amt != null && !dirOf(t)); ask2.hidden = un.length < 2; if (un.length > 1) ask2.replaceChildren(el("p", {}, `${un.length} ticked lines do not say clearly if they are money in or out.`), el("div.acts", {}, ["in", "out"].map((k) => button(`All ${un.length} are ${says[k].toLowerCase()}`, () => { for (const t of un) t.said = k; changed(true); un.forEach(paint); toast("Answered for all of them.", { label: "Undo", run: () => { for (const t of un) t.said = null; changed(true); un.forEach(paint); } }); }))));
   }
   const proof = (t) => (t.typed ? `Amount typed by you${t.was != null ? `, read as ${parts(t.was)}` : ""}` : t.ask ? "Checked by you" : t.said ? `Money ${t.said} chosen by you` : t.fit ? "Matches the balance" : "No balance to check it with");
   async function save(kind) {
@@ -425,12 +451,12 @@ const mount = (root) => {
     try {
       const base = stem(f.name) + "-total", why = "Check each line. This is not tax advice.", about = [query && !only && `Last search: ${query}`, (from.value || to.value) && `Dates: ${from.value ? nice(from.value) : "start"} to ${to.value ? nice(to.value) : "end"}`].filter(Boolean).join(". "), foot = s.left.length ? `${lineN(s.left.length)} with a tick ${s.left.length === 1 ? "is" : "are"} not in the total, because ${s.left.length === 1 ? "it was" : "they were"} not clear.` : ""; let o;
       if (kind === "xlsx") {
-        const { xlsxOf } = await import("./office-out.js"), T = (t, x = {}) => ({ t: String(t), table: true, text: true, ...x }), N = (p, x = {}) => ({ t: parts(p), table: true, align: "right", ...x }), H = (...a) => a.map((t) => T(t, { bold: true })), row = (t) => [T(dateText(t)), T(t.desc), dirOf(t) === "in" ? N(t.amt) : null, dirOf(t) === "out" ? N(t.amt) : null, { t: String(t.page), table: true }, T(proof(t))];
+        const { xlsxOf } = await import("./office-out.js"), T = (t, x = {}) => ({ t: String(t), table: true, text: true, ...x }), N = (p, x = {}) => ({ t: parts(p), table: true, align: "right", ...(alien && { val: { v: p / 100, fmt: "#,##0.00" } }), ...x }), H = (...a) => a.map((t) => T(t, { bold: true })), row = (t) => [T(dateText(t)), T(t.desc), dirOf(t) === "in" ? N(t.amt) : null, dirOf(t) === "out" ? N(t.amt) : null, { t: String(t.page), table: true }, T(proof(t))];
         const rs = [H("Date", "Description", "Money in", "Money out", "Page", "Check"), ...s.l.map(row), [null, T(`Total of ${lineN(s.l.length)}`, { bold: true }), s.nIn ? N(s.in, { bold: true }) : null, s.nOut ? N(s.out, { bold: true }) : null], [], [null, T(`From ${f.name}`)], [null, T(why)]]; if (about) rs.push([null, T(about)]);
         if (s.left.length) rs.push([], [null, T("Ticked, but not in the total because they were not clear", { bold: true })], ...s.left.map((t) => [T(dateText(t)), T(t.desc), null, null, { t: String(t.page), table: true }, T(t.amt == null ? "Amount not clear" : `${parts(t.amt)}, ${dirOf(t) ? "money " + dirOf(t) + ", amount not confirmed" : "in or out not clear"}`)]));
         o = out(base + ".xlsx", await xlsxOf([{ name: "Lines", rows: rs }]));
       } else {
-        const { htmlToPdf, DOC_CSS } = await import("./html2pdf.js"), td = (t, r) => `<td${r ? ' class="r"' : ""}>${esc(t)}</td>`, both = s.nIn && s.nOut, rs = (p) => "Rs. " + parts(p), big = both ? `Money in ${rs(s.in)}, money out ${rs(s.out)}` : `${rs(s.in + s.out)} money ${s.nIn ? "in" : "out"}`;
+        const { htmlToPdf, DOC_CSS } = await import("./html2pdf.js"), td = (t, r) => `<td${r ? ' class="r"' : ""}>${esc(t)}</td>`, both = s.nIn && s.nOut, rs = (p) => (alien ? "" : "Rs. ") + parts(p), big = both ? `Money in ${rs(s.in)}, money out ${rs(s.out)}` : `${rs(s.in + s.out)} money ${s.nIn ? "in" : "out"}`;
         const html = `<h1>Total of ${lineN(s.l.length)}</h1><p class="big">${esc(big)}</p><p>From ${esc(f.name)}${about ? `<br>${esc(about)}` : ""}</p><table><thead><tr><th class="d">Date</th><th>Description</th><th class="m r">Money in</th><th class="m r">Money out</th><th class="p">Page</th><th class="c">Check</th></tr></thead><tbody>${s.l.map((t) => `<tr>${td(dateText(t))}${td(t.desc)}${td(dirOf(t) === "in" ? parts(t.amt) : "", 1)}${td(dirOf(t) === "out" ? parts(t.amt) : "", 1)}${td(t.page)}${td(proof(t))}</tr>`).join("")}<tr class="t"><td></td><td>Total</td>${td(s.nIn ? parts(s.in) : "", 1)}${td(s.nOut ? parts(s.out) : "", 1)}<td></td><td></td></tr></tbody></table>${foot ? `<p>${foot}</p><ul>${s.left.map((t) => `<li>${esc(dateText(t))}, ${esc(t.desc)}, page ${t.page}</li>`).join("")}</ul>` : ""}<p>${why}</p>`;
         o = out(base + ".pdf", await htmlToPdf(html, { title: "Total of statement lines", margin: 40, footer: "{page} / {pages}", css: DOC_CSS + "body{font-size:9.5pt}h1{font-size:17pt;margin-top:0}.big{font-size:14pt;font-weight:bold}table{width:100%;table-layout:fixed}.d{width:78px}.m{width:82px}.p{width:38px}.c{width:96px}.r{text-align:right}.t td{font-weight:bold}" }));
       }
@@ -442,7 +468,7 @@ const mount = (root) => {
   const noneSay = el("p"), noneBox = el("div.stm-note", { hidden: true, role: "alert" }, noneSay);
   const step2 = el("section.step", { hidden: true }, el("h2", {}, "2. Find lines"), el("div.stm-find", {}, el("label", { for: "stm-q" }, "Word on the line, such as interest"), box), words, also, way.box, plusBox), step3 = el("section.step", { hidden: true }, el("h2", {}, "3. Check the lines"), sum, facts, el("p.acts.stm-acts", {}, allB, mine, askB), ask2, el("div.stm-two", {}, el("div", {}, list, more, left), dock));
   const bar = el("div.stm-bar", { hidden: true }, el("div", {}, say, wait2, el("p.stm-tax", {}, "Check each line. This is not tax advice.")), el("p.acts", {}, xl, pdf));
-  root.append(el("div.plate.work.stm", {}, el("section.step", {}, el("h2", {}, "1. Your statement"), dz.box, name, lockBox, noneBox, pics), step2, step3, el("section.step.run", {}, bar, m.box)), res, full);
+  root.append(el("div.plate.work.stm", {}, el("section.step", {}, el("h2", {}, "1. Your statement"), dz.box, el("p.small.bal-kinds", {}, "A list in Excel or CSV works too, to check its running balance."), name, lockBox, noneBox, pics), B.box, step2, step3, el("section.step.run", {}, bar, m.box)), B.res, res, full);
   return { take: dz.take };
 };
 export default { "statement-total": { mount } };

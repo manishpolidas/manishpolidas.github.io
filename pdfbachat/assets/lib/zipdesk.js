@@ -26,7 +26,7 @@ async function mount(root) {
     clearTimeout(sayT); say.replaceChildren(el("span", {}, text), ...(act ? [lnk(act.label, () => { hush(); act.run(); })] : [])); say.classList.add("on"); sayT = setTimeout(hush, act ? 9000 : 5000);
   }
   const hush = () => { clearTimeout(sayT); say.classList.remove("on"); say.replaceChildren(); };
-  const undoIt = async () => { const what = await W.undo(); if (what) tell("Undone."); draw(); }, undo = () => (W.canUndo ? { label: "Undo", run: undoIt } : undefined);
+  const undoIt = async () => { const what = await W.undo(); if (what) tell("Undone."); draw(); if (document.activeElement === document.body) $(".zd-open[tabindex='0']", S.list)?.focus({ preventScroll: true }); }, undo = () => (W.canUndo ? { label: "Undo", run: undoIt } : undefined);
 
   /* ---------- The shut bag ---------- */
   /** kids: a white card in the middle instead of the heading and the tag. */
@@ -125,24 +125,24 @@ async function mount(root) {
     const had = document.activeElement?.getAttribute?.("aria-label"); S.bar.replaceChildren(...bar); if (had && S.bar.contains(document.activeElement) === false && /this ZIP$/.test(had)) $(`[aria-label="${had}"]`, S.bar)?.focus();
     S.moves.replaceChildren(...(wide() || q ? [] : moves()));
     if (W.items.length >= FIND || q) { if (!S.find.firstChild) S.find.append(el("label.zd-find", {}, el("span.vh", {}, "Find a file by name"), el("input", { type: "search", id: "zd-q", placeholder: "Find a file by name", autocomplete: "off", value: q, oninput: (e) => { q = e.target.value.trim(); groups(); } }))); } else S.find.replaceChildren();
-    groups(); dock(); foot(); if (!wide() && tray.open && tray.of === "file") at == null ? tray.close() : sheet("file", one(get(at)));
+    groups(); if (!$("#zd-ren", S.dock)) dock(); foot(); if (!wide() && tray.open && tray.of === "file" && !$("#zd-ren", tray)) at == null ? tray.close() : sheet("file", one(get(at)));
   }
   const lastFolder = () => get(at)?.folder;
   function groups() {
-    const w = q.toLowerCase(), out = [], live = new Set(); let i = 0;
+    const y = document.activeElement, w = q.toLowerCase(), out = [], live = new Set(); let i = 0;
     for (const g of W.groups()) {
       const l = g.ids.map(get).filter((f) => f && (!w || f.name.toLowerCase().includes(w))); if (!l.length) continue; const key = g.name, cut = l.length > FOLD && !more.has(key) && !w, vis = cut ? l.slice(0, FOLD) : l, every = l.every((f) => sel.has(f.id));
-      let box = S.boxes?.get(key); if (!box) { box = { h: el("h2"), n: el("span"), pick: lnk("", () => { const ids = box.ids, on = !ids.every((x) => sel.has(x)); for (const x of ids) on ? sel.add(x) : sel.delete(x); draw(); }), ul: el("ul.zd-grid"), more: lnk("", () => { const k = box.shown; more.add(key); groups(); $$(".zd-open", box.ul)[k]?.focus(); }) }; box.root = el("section.zd-group", { "data-folder": key }, el("div.zd-fold", {}, box.h, box.n, box.pick), box.ul, el("div", {}, box.more)); (S.boxes ||= new Map()).set(key, box); }
+      let box = S.boxes?.get(key); if (!box) { box = { h: el("h2"), n: el("span"), pick: lnk("", () => { const ids = box.ids, on = !ids.every((x) => sel.has(x)); for (const x of ids) on ? sel.add(x) : sel.delete(x); hush(); draw(); }), ul: el("ul.zd-grid"), more: lnk("", () => { const k = box.shown; more.add(key); groups(); $$(".zd-open", box.ul)[k]?.focus(); }) }; box.root = el("section.zd-group", { "data-folder": key }, el("div.zd-fold", {}, box.h, box.n, box.pick), box.ul, el("div", {}, box.more)); (S.boxes ||= new Map()).set(key, box); }
       box.ids = l.map((f) => f.id); box.folder = g.folder; box.shown = vis.length; box.h.textContent = g.name || "Not in a folder"; box.n.textContent = l.length; box.pick.textContent = every ? "Pick none" : "Pick all"; box.pick.setAttribute("aria-label", `${every ? "Pick none" : "Pick all"} in ${g.name || "Not in a folder"}`); box.more.hidden = !cut; box.more.textContent = `Show all ${l.length}`;
       const lis = vis.map((f) => { live.add(f.id); return node(f, i++).li; }); if (box.ul.children.length !== lis.length || lis.some((n, k) => box.ul.children[k] !== n)) box.ul.replaceChildren(...lis);
       // One stop for the Tab key in each folder. Arrow keys do the rest.
       const c = vis.some((f) => f.id === cur.get(key)) ? cur.get(key) : vis[0].id; for (const f of vis) nodes.get(f.id).open.tabIndex = f.id === c ? 0 : -1; out.push(box.root);
     }
     for (const [id, n] of nodes) if (!live.has(id)) { eye.unobserve(n.li); drop(n); nodes.delete(id); }
-    const hidden = W.hidden || 0;
+    const hidden = W.hidden.length;
     if (!out.length) out.push(w ? el("p.zd-none", {}, `No file here has “${q}” in its name.`) : el("div.zd-none", {}, el("p", {}, W.items.length || changed().length ? "Nothing is left in this ZIP. Add files to fill it." : "This ZIP is empty. Add files to fill it."), btn(".btn.zd-sun", "Add files", () => choose(""))));
-    if (hidden && !w) out.push(el("p.zd-hid", {}, `${plural(hidden, "hidden system file")} ${W.keepHidden ? (hidden === 1 ? "comes" : "come") + " along." : (hidden === 1 ? "is" : "are") + " left out."} `, lnk(W.keepHidden ? "Leave them out" : hidden === 1 ? "Keep it" : "Keep them", () => { W.keepHidden = !W.keepHidden; draw(); $(".zd-hid button", S.list)?.focus(); })));
-    const y = document.activeElement; if (S.list.children.length !== out.length || out.some((n, k) => S.list.children[k] !== n)) S.list.replaceChildren(...out); if (y?.isConnected && y !== document.activeElement && S.list.contains(y)) y.focus({ preventScroll: true });
+    if (hidden && !w) out.push(el("p.zd-hid", {}, `${plural(hidden, "hidden system file")} ${hidden === 1 ? "is" : "are"} left out. `, lnk(hidden === 1 ? "Keep it" : "Keep them", () => { W.keepHidden(); draw(); tell("They go into the new ZIP too.", { label: "Undo", run: () => { W.keepHidden(false); draw(); } }); })));
+    if (S.list.children.length !== out.length || out.some((n, k) => S.list.children[k] !== n)) S.list.replaceChildren(...out); if (y?.isConnected && y !== document.activeElement && S.list.contains(y)) y.focus({ preventScroll: true });
   }
   function node(f, i) {
     let n = nodes.get(f.id);
@@ -201,7 +201,7 @@ async function mount(root) {
     const A = actsFor(f), c = changed().find((x) => x.id === f.id), inner = f.kind === "zip" && f.state === "ok", facts = [what(f), mb(f.size), f.pages && f.kind === "pdf" && plural(f.pages, "page"), f.kind === "pic" && f.w && `${f.w} by ${f.h}`].filter(Boolean).join(", ");
     const top = el("div.zd-top", {}, all ? ib("Back", ico("M15 4l-8 8 8 8"), () => { all = false; draw(); if (!wide()) sheet("file", one(get(at))); }) : mini(f), el("div", {}, el("h2", {}, all ? "All tools" : f.name), el("p.zd-meta", {}, all ? f.name : facts)), ib("Close", X(), shutIt));
     if (all) return [top, ...[...new Set(A.all.map((a) => a.groupName))].flatMap((g) => [el("h3.zd-gn", {}, g), el("ul.zd-all", {}, A.all.filter((a) => a.groupName === g).map((a) => el("li", {}, btn("", [svg(art(a.icon || a.tool)), a.name], () => go(a, [f.id])))))])];
-    const note = f.nameless ? "Its name could not be read. You can rename it." : f.state === "bad" ? (f.kind === "pdf" ? "This file is damaged, so nobody can work on it here. It stays in the ZIP as it is." : "This file is damaged, so nobody can work on it here.") : f.state === "locked" && f.sealed ? "This file is locked in the ZIP. It needs the password of the ZIP." : inner ? "A ZIP inside your ZIP. Take its files out to work on them." : !A.main && !f.sealed ? "There is no tool for this kind of file here. It stays in the ZIP as it is." : "";
+    const note = f.unread ? "Its name could not be read. You can rename it." : f.state === "bad" ? (f.kind === "pdf" ? "This file is damaged, so nobody can work on it here. It stays in the ZIP as it is." : "This file is damaged, so nobody can work on it here.") : f.state === "locked" && f.sealed ? "This file is locked in the ZIP. It needs the password of the ZIP." : inner ? "A ZIP inside your ZIP. Take its files out to work on them." : !A.main && !f.sealed ? "There is no tool for this kind of file here. It stays in the ZIP as it is." : "";
     const big = f.sealed ? { name: "Enter the password", icon: "unlock", run: () => unlock() } : inner ? { name: "Take its files out", icon: "bag", run: () => unpack(f) } : A.main && { name: A.main.name, icon: A.main.icon || A.main.tool, run: () => go(A.main, [f.id]) };
     return [top, note && el("p.zd-note", {}, note), big && btn(".btn.zd-sun.zd-big1", [svg(art(big.icon)), big.name], big.run),
       !f.sealed && (A.more.length || A.all.length > 1) && el("ul.zd-tools", {}, A.more.map((a) => el("li", {}, btn("", [svg(art(a.icon || a.tool)), a.name], () => go(a, [f.id])))), A.all.length > A.more.length + 1 && el("li", {}, btn("", [svg(art("more")), "All tools"], () => { all = true; if (wide()) { dock(); $("button", S.dock)?.focus(); } else { sheet("file", one(get(at))); $("button", tray)?.focus(); } }))),
@@ -213,8 +213,8 @@ async function mount(root) {
   }
   async function orig(id) { try { await W.original(id); if (tray.open) tray.close(); draw(); tell("Back to the original.", undo()); show(id); } catch (e) { tell(errorText(e)); } }
   function rename(f, box) {
-    const h = $("h2", box), e = ext(f.name), i = el("input.zd-ren", { id: "zd-ren", value: f.name.slice(0, f.name.length - e.length), autocomplete: "off", spellcheck: "false" }), bad = el("p.zd-bad", { role: "alert", hidden: true }), keep = async () => { const why = await W.rename(f.id, i.value.trim() + e); if (why) { bad.textContent = why; bad.hidden = false; return i.focus(); } done(); if (get(f.id)?.name !== f.name0) tell("Renamed.", undo()); }, done = () => { if (tray.open) tray.close(); draw(); if (wide()) dock(); show(f.id); };
-    f = { ...f, name0: f.name }; h.replaceChildren(el("label.vh", { for: "zd-ren" }, "New name"), i); const m = $(".zd-meta", box); m.replaceChildren(`Enter to keep.${e ? ` ${e} stays.` : ""}`); m.after(bad, el("div.zd-row", {}, btn(".btn.zd-sun", "Keep", keep), btn(".btn.zd-line", "Leave it", done)));
+    const h = $("h2", box), e = ext(f.name), i = el("input.zd-ren", { id: "zd-ren", value: f.name.slice(0, f.name.length - e.length), autocomplete: "off", spellcheck: "false" }), bad = el("p.zd-bad", { role: "alert", hidden: true }), keep = async () => { const why = await W.rename(f.id, i.value.trim() + e); if (why) { bad.textContent = why; bad.hidden = false; return i.focus(); } done(); if (get(f.id)?.name !== f.name0) tell("Renamed.", undo()); }, done = () => { if (tray.open) tray.close(); S.dock.replaceChildren(); draw(); show(f.id); };
+    $(".zd-top", box).classList.add("ren"); f = { ...f, name0: f.name }; h.replaceChildren(el("label.vh", { for: "zd-ren" }, "New name"), i); const m = $(".zd-meta", box); m.replaceChildren(`Enter to keep.${e ? ` ${e} stays.` : ""}`); m.after(bad, el("div.zd-row", {}, btn(".btn.zd-sun", "Keep", keep), btn(".btn.zd-line", "Leave it", done)));
     i.onkeydown = (ev) => { if (ev.key === "Enter") { ev.preventDefault(); keep(); } else if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); done(); } }; i.focus(); i.select();
   }
   async function remove(ids) { const n = ids.length, name = get(ids[0])?.name, l = $$(".zd-open", S.list).map((b) => b.dataset.f), k = l.indexOf(String(ids[0])); await W.remove(ids); at = null; sel.clear(); if (tray.open) tray.close(); draw(); tell(n > 1 ? `${files(n)} removed.` : `${name} removed.`, undo()); const b = $$(".zd-open", S.list); b[Math.min(Math.max(k, 0), b.length - 1)]?.focus({ preventScroll: true }); }
@@ -233,7 +233,7 @@ async function mount(root) {
     const l = picked(), c = changed().length, teeth = el("i.zd-teeth.up"), had = S.foot.contains(document.activeElement) && document.activeElement.textContent; S.foot.classList.toggle("many", !!l.length && !wide() && !job); let kids;
     if (job) kids = el("div.zd-in", {}, el("p", { role: "status" }, el("b", {}, job.text), el("span.zd-prog", {}, job.bar)), btn(".btn.zd-line", job.off ? "Stopping" : "Stop", job.stop, { disabled: job.off }));
     else if (l.length && !wide()) kids = el("div.zd-in.zd-panel", { role: "region", "aria-label": "Picked files" }, many(l));
-    else kids = el("div.zd-in", {}, el("p", {}, c ? [el("b", {}, plural(c, "change")), lnk("See what changed", changes)] : l.length ? [el("b", {}, `${files(l.length)} picked`), el("small", {}, "Choose what to do on the right")] : [el("b", {}, wide() ? "Click a file" : "Tap a file"), el("small", {}, "to see what it needs")]), c ? btn(".btn.zd-sun.zd-zip", [ZIP(), "Zip it up"], () => zipUp()) : l.length || !W.items.length ? null : btn(".btn.zd-line", "Pick all", () => { for (const f of W.items) sel.add(f.id); draw(); }));
+    else kids = el("div.zd-in", {}, el("p", {}, c ? [el("b", {}, plural(c, "change")), lnk("See what changed", changes)] : l.length ? [el("b", {}, `${files(l.length)} picked`), el("small", {}, "Choose what to do on the right")] : [el("b", {}, wide() ? "Click a file" : "Tap a file"), el("small", {}, "to see what it needs")]), c ? btn(".btn.zd-sun.zd-zip", [ZIP(), "Zip it up"], () => zipUp()) : l.length || !W.items.length ? null : btn(".btn.zd-line", "Pick all", () => { for (const f of W.items) sel.add(f.id); hush(); draw(); $(".zd-ib, button", wide() ? S.dock : S.foot)?.focus({ preventScroll: true }); }));
     S.foot.replaceChildren(teeth, kids); document.body.style.setProperty("--zd-foot", S.foot.offsetHeight + "px"); if (had) ($$("button", S.foot).find((b) => b.textContent === had) || $("button", S.foot))?.focus({ preventScroll: true });
   }
 
@@ -261,7 +261,7 @@ async function mount(root) {
     const done = r.done || [], added = r.added || [], left = r.left || [], stopped = ctrl.signal.aborted; sel.clear(); at = wide() && n === 1 && get(ids[0]) ? ids[0] : null; draw();
     const good = added.length ? (added.length === 1 ? "The new PDF is in the ZIP." : `${files(added.length)} are new in the ZIP.`) : done.length === 1 ? `${a.did || "Done"} and back in its place.` : done.length ? `${files(done.length)} are back.` : "";
     const bad = left.length === 1 ? `${left[0].name} is as it was. ${left[0].why || ""}` : left.length ? `${files(left.length)} are as they were.${left[0].why ? ` ${left[0].name}: ${left[0].why}` : ""}` : "";
-    tell([stopped && "Stopped.", good, !stopped && bad].filter(Boolean).join(" ") || "Nothing was changed.", good ? undo() : undefined); const id = added[0] ?? done[0] ?? ids[0]; if (n === 1 || added.length) show(id); else $(".zd-zip", S.foot)?.focus({ preventScroll: true });
+    tell([stopped && "Stopped.", good, stopped ? left.length && `${files(left.length)} could not be changed and stay as they were.`.replace("1 file could not be changed and stay as they were", "1 file could not be changed and is as it was") : bad].filter(Boolean).join(" ") || "Nothing was changed.", good ? undo() : undefined); const id = added[0] ?? done[0] ?? ids[0]; if (n === 1 || added.length) show(id); else $(".zd-zip", S.foot)?.focus({ preventScroll: true });
   }
   async function inRoom(a, ids) {
     const l = ids.map(get), list = await Promise.all(ids.map((i) => fileFor(W, a, i))), { openRoom } = await import("./zip-room.js"), y = scrollY;
@@ -300,7 +300,7 @@ async function mount(root) {
   async function leave() {
     const n = W.unsaved || (zipped ? changed().length : 0); if (!n) return true;
     const r = await dialog("Close without zipping it up?", el("p", {}, `${plural(n, "change")} will be lost. Your old ZIP stays as it was.`), [{ label: "Zip it up first", value: () => "zip" }, { label: "Close it", ghost: true, value: () => "close" }]);
-    if (r === "zip") zipUp(); return r === "close";
+    if (r === "zip") { if (!off) hold(); zipUp(); } return r === "close";
   }
   async function close() { if (!(await leave())) return; await drop_(); shut(); S.tag?.focus({ preventScroll: true }); }
   async function drop_() { off?.(); off = null; const w = W; W = null; stopLooks(); eye?.disconnect(); nodes.clear(); S.boxes = null; await w?.close(); }

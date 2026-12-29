@@ -514,6 +514,12 @@ const dark = {
 /* ---------- Flatten ---------- */
 const flatten = {
   each: true, action: "Flatten PDF",
+  // "Sign here" marks can be taken out by Sign PDF only while they are comments, so it is said before.
+  async onfiles(files, f) {
+    const line = (f.signs ||= el("p.note", { role: "status", hidden: true })), turn = (f.turn = {}); line.hidden = true; if (!line.isConnected) { f.box.before(line); f.box.addEventListener("change", () => setTimeout(() => f.sign?.())); } f.sign = null; let n = 0;
+    try { const { countFlags } = await import("./sign-flags.js"); for (const x of files) n += x.signs ??= await countFlags(x.bytes); } catch (e) { console.warn(e); }
+    if (f.turn !== turn || !n) return; line.textContent = `${plural(n, "sign mark")} ${n > 1 ? "become" : "becomes"} part of the page and cannot be taken out later.`; (f.sign = () => (line.hidden = f.val.what === "forms"))();
+  },
   opts: [{ id: "what", label: "Make permanent", type: "select", options: [["all", "Form boxes and comments"], ["forms", "Form boxes only"], ["notes", "Comments and drawings only"], ["pictures", "Everything: each page becomes a picture"]] }, { id: "links", label: "Keep links working", type: "check", def: true, show: (o) => o.what !== "pictures" }, { id: "dpi", label: "Sharpness", type: "select", def: "200", options: [["150", "150 dpi"], ["200", "200 dpi"], ["300", "300 dpi"]], show: (o) => o.what === "pictures" }],
   async run({ file, opts: o, progress }) {
     const P = await lib(), N = P.PDFName.of, name = `${stem(file.name)}-flat.pdf`;

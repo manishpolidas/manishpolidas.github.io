@@ -213,7 +213,7 @@ const scanner = { mount(root) {
       el("p.small", {}, "Values are masked here and in the saved list. The score adds up what was found. It is a guide, not a guarantee that nothing else is in the file."));
     res.hidden = false;
   };
-  sh.dz.box.after(el("p.small.te-first", {}, "For a photo, use ", el("a", { href: document.documentElement.dataset.base + "photo-date-place/" }, "What does this photo tell?")));
+  sh.dz.box.after(el("p.small.te-first", {}, "For a photo, use ", el("a", { href: document.documentElement.dataset.base + "photo-date-place/" }, "What does this photo tell?"), " To see if a file is for the right person, use ", el("a", { href: document.documentElement.dataset.base + "right-person/" }, "Is this file for this person?")));
   sh.step("Scanned pages", rd.box, rd.meter); root.append(res);
   return sh.dz;
 } };

@@ -143,8 +143,8 @@ const scan = { mount(root) {
   const dz = dropzone({ accept: "image/*", multi: true, label: "Choose photos", onfiles: async (fs) => { if (!list.length) name = stem(fs[0].name); await job(m, null, async (p) => { for (const [i, f] of fs.entries()) { p(i / fs.length, `Looking for the page in “${f.name}”`); await tick(); const im = await loadImage(new Blob([f.bytes], { type: f.type })); add(im, im.naturalWidth, im.naturalHeight); } }); } });
   /* Taking the picture by itself: autoshot.js decides, this part shows it. */
   const PK = "pb-scan", pref = (() => { try { return JSON.parse(localStorage.getItem(PK)) || {}; } catch { return {}; } })(), save = () => { try { localStorage.setItem(PK, JSON.stringify(pref)); } catch {} };
-  const eye = watcher(findSheet), calmer = matchMedia("(prefers-reduced-motion: reduce)"), auto = el("input", { type: "checkbox", checked: !!pref.auto, onchange: () => { pref.auto = auto.checked; save(); sound(); mode(); look(); if (auto.checked) camBox.scrollIntoView({ block: "center" }); } }), said = el("p.scsay", { role: "status" }), num = el("b.scnum", { hidden: true, "aria-hidden": "true" }), corner = el("button.sclast", { type: "button", hidden: true, onclick: peek });
-  let newest = null, taken = 0, fill = 0, saidAt = 0, ac = null; // newest: the page that was photographed last. taken: pages this camera took by itself
+  const eye = watcher(findSheet), calmer = matchMedia("(prefers-reduced-motion: reduce)"), auto = el("input", { type: "checkbox", checked: !!pref.auto, onchange: () => { pref.auto = auto.checked; save(); sound(); mode(); look(); if (auto.checked && cam) toTop(); } }), said = el("p.scsay", { role: "status" }), num = el("b.scnum", { hidden: true, "aria-hidden": "true" }), corner = el("button.sclast", { type: "button", hidden: true, onclick: peek });
+  let newest = null, taken = 0, fill = 0, saidAt = 0, stillAt = -1e9, ac = null; // newest: the page that was photographed last. taken: pages this camera took by itself
   const video = el("video", { playsinline: true, muted: true, autoplay: true }), mask = svg("polygon"), over = svg("svg"); over.append(mask); const under = svg("polyline"), line = svg("polyline"); under.setAttribute("class", "u"); line.setAttribute("class", "f"); over.append(under, line); over.setAttribute("preserveAspectRatio", "none"); over.setAttribute("viewBox", "0 0 1 1");
   const cams = el("select", { "aria-label": "Camera", hidden: true, onchange: () => openCam(cams.value) }), cnote = el("p.small", { role: "status" }), snap = button("Take photo", () => shoot(), ""), ask = el("div", { role: "status" }), camBox = el("div.sccam", { hidden: true }, el("div.scview", {}, video, over, num, said, corner), cnote, el("label.scauto", {}, auto, el("span", {}, "Take by itself", el("small", {}, "Only while this camera is open. The button always works too."))), ask, el("p.acts", {}, snap, cams, button("Close camera", () => { closeCam(); sum(); }, ".ghost")));
   const camBtn = button("Use the camera", () => { if (auto.checked) sound(); openCam(); }, ".ghost"); over.onclick = () => { if (auto.checked) document.activeElement?.blur(); };
@@ -169,10 +169,12 @@ const scan = { mount(root) {
   async function openCam(id) {
     closeCam(); if (!navigator.mediaDevices?.getUserMedia) return toast("This browser gives no access to a camera here. Take photos with the camera app and choose them instead.");
     try { cam = await navigator.mediaDevices.getUserMedia({ audio: false, video: { ...(id ? { deviceId: { exact: id } } : { facingMode: { ideal: "environment" } }), width: { ideal: 3840 }, height: { ideal: 2160 } } }); } catch (e) { return toast(e.name === "NotAllowedError" ? "This site may not use the camera yet. Give permission from the address bar and try again." : e.name === "NotFoundError" ? "This device has no camera we can use." : "The camera could not be started. Another app may be using it."); }
-    video.srcObject = cam; camBox.hidden = false; camBtn.hidden = true; await video.play().catch(() => {}); camBox.scrollIntoView({ block: auto.checked ? "center" : "nearest" });
+    video.srcObject = cam; camBox.hidden = false; camBtn.hidden = true; await video.play().catch(() => {}); toTop();
     const l = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput"), on = cam.getVideoTracks()[0].getSettings().deviceId; cams.hidden = l.length < 2; cams.replaceChildren(...l.map((d, i) => el("option", { value: d.deviceId, selected: d.deviceId === on }, d.label || `Camera ${i + 1}`)));
     eye.reset(performance.now()); mode(); askCam(); look();
   }
+  /** The picture at the top of the screen, so that the switch and the buttons under it can be seen too. */
+  function toTop() { video.parentElement.scrollIntoView({ block: "start", behavior: calmer.matches ? "auto" : "smooth" }); }
   function look() { clearTimeout(tm); if (!cam) return; if (!root.isConnected) return closeCam(); if (auto.checked) return watch(); if (video.videoWidth) { const s = canvasOf(video, 400, (400 * video.videoHeight) / video.videoWidth), q = findSheet(s); mask.setAttribute("points", q ? q.map((p) => p.join(",")).join(" ") : ""); cnote.textContent = q ? "Page found. Hold still and take the photo." : "No page edges seen yet. You can still take the photo and set the corners yourself."; } tm = setTimeout(look, 450); }
   function shoot() {
     if (!video.videoWidth) return; const c = canvasOf(video, video.videoWidth, video.videoHeight), by = auto.checked; if (by) eye.taken(c, performance.now()); let p;
@@ -186,7 +188,7 @@ const scan = { mount(root) {
       const why = idle();
       if (why != null) { eye.reset(t); trace(); tell(why); snap.classList.remove("scring"); } else {
         if (newest && !list.includes(newest)) { newest = null; eye.forget(); small(); }
-        const r = eye.look(video, t); trace(r.quad, r.hold, t); snap.classList.toggle("scring", r.lost);
+        const r = eye.look(video, t); if (r.say === "still") stillAt = t; else if (t - stillAt < 2000 && /^(look|found)$/.test(r.say)) r.say = "still"; trace(r.quad, r.hold, t); snap.classList.toggle("scring", r.lost);
         if (r.shoot) { taken++; click(); const p = shoot(); if (p) p.auto = true; if (p && !pref.seen) { pref.seen = true; save(); } if (!cam) return; draw(); }
         else tell(r.say === "again" ? `This looks like page ${list.indexOf(newest) + 1} again. Change the page or tap the button.` : r.say === "next" && redo ? `Now page ${list.indexOf(redo) + 1}` : r.say === "hold" && !calmer.matches ? SAY.still : !pref.seen && /look|found/.test(r.say) ? SAY.start : SAY[r.say], r.say === "hold");
         wait = r.say === "next" ? 250 : Math.max(120, Math.min(600, (performance.now() - t) * 3)); // never more than a quarter of the time

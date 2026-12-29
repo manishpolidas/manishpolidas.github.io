@@ -1,0 +1,21 @@
+.rf .rfscr{letter-spacing:var(--ezl,0em);word-spacing:var(--ezw,0em);line-height:var(--ezh,1.6)}.rf .rfscr>*{max-width:var(--ezm,65ch)}.rfscr .ezj{letter-spacing:0;word-spacing:var(--ezj,0em)}
+.rf .rfbody p{margin-bottom:calc(var(--ezh,1.6)*.53em)}.rf .rfbody .rfli{margin-bottom:calc(var(--ezh,1.6)*.31em)}.rf .rfbody :is(h2,h3,h4){line-height:max(1.3,calc(var(--ezh,1.6)*.8))}
+.rfscr :is(.rfmark,.rfnote,.rfask .btn,.rfask select,.rffig small){letter-spacing:normal;word-spacing:normal}
+.rf.ez-white .rfscr{--face:#fff;--ink:#1B1B1B;--muted:#595959;--hair:#C9C9C9;--acc:#1F3FC4}.rf.ez-cream .rfscr{--face:#FBF3DC;--ink:#211C10;--muted:#5C543F;--hair:#CDBF98;--acc:#1F3FC4}.rf.ez-blue .rfscr{--face:#E1EDFA;--ink:#101E2C;--muted:#46566A;--hair:#A9BFD6;--acc:#1F3FC4}.rf.ez-green .rfscr{--face:#E1F1E3;--ink:#122217;--muted:#48594C;--hair:#A8C5AD;--acc:#1F3FC4}.vw.night .rfscr{--face:#14120F;--ink:#DDD6C8;--muted:#ADA594;--hair:#3A352C;--acc:#9DB1FF}
+.rf:is(.ez-white,.ez-cream,.ez-blue,.ez-green) .rfscr :is(.btn.ghost,select){background:var(--face);color:var(--ink);border-color:var(--ink)}
+.rf.ezplain .rfbody{font-family:Verdana,Tahoma,"DejaVu Sans",Arial,sans-serif}
+/* One line at a time: a clear window, everything round it paler but still readable */
+.rf .rfscr>.ezglass{position:absolute;inset-inline:0;max-width:none;margin:0;pointer-events:none;box-shadow:0 0 0 200vmax color-mix(in srgb,var(--face) 36%,transparent)}.ezglass::before{content:"";position:absolute;inset-block:0;inset-inline-start:var(--ezx,0px);width:5px;background:var(--acc)}.rf.ez1 .rfscr{padding-bottom:60vh}
+.ezsteps{display:flex;gap:8px}.ezsteps[hidden]{display:none}.rf .rfbar{flex-wrap:wrap}.rf .rfbar .ezbtn[aria-expanded=true]{background:var(--ink);color:var(--face)}
+.ezp{position:absolute;z-index:2;inset-block:0;inset-inline-end:0;width:320px;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 20px;background:var(--face);color:var(--ink);border:1px solid var(--hair);font-size:16px}.ezp[hidden]{display:none}
+.vw.night .ezp{--face:#1E1B16;--ink:#DDD6C8;--muted:#ADA594;--hair:#3A352C;--acc:#9DB1FF}.vw.night .ezp .btn.ghost,.vw.night .ezp .ib{background:var(--face);color:var(--ink);border-color:#8F8776}
+.eztop{display:flex;align-items:center;justify-content:space-between;gap:8px}.eztop h2{margin:0;font-size:19px}.ezp .ib{min-width:44px;height:44px;flex:none}
+.ezgo{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ezgo .btn{flex:1 1 auto;min-height:46px;padding:4px 8px;font-size:15px}
+.ezrow{display:flex;align-items:center;gap:6px;min-height:52px}.ezrow>span{flex:1;line-height:1.25}.ezrow output{min-width:58px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.ezbg{padding:6px 0}.ezbg>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:4px}.ezsw{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:64px;padding:5px 2px;border:2px solid transparent;border-radius:10px;background:none;color:inherit;font:inherit;font-size:13px;line-height:1.2;cursor:pointer}.ezsw i{display:grid;place-items:center;width:100%;max-width:48px;height:32px;border:1px solid var(--muted);border-radius:7px;font-style:normal;font-size:15px}.ezsw[aria-pressed=true]{border-color:var(--acc);font-weight:700}
+.ezck{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer}.ezck input{width:22px;height:22px;flex:none;margin:0}.ezp .small{margin:4px 0 8px}.ezout p{margin:6px 0}
+@media(min-width:900px){.rf.ezo .rfscr{margin-inline-end:320px}.rf.ezo .rfbar{inset-inline-end:320px}.rf .rfbar .btn{flex:0 1 auto;min-width:62px}}
+@media(max-width:899px){.ezp{inset-block:auto 0;inset-inline:0;width:auto;max-height:42%;border-width:2px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom));animation:ezup .18s}.rf.ezo .rfbar{visibility:hidden}.rf.ezo .rfscr{padding-bottom:60vh}}
+@media(max-width:640px){.rf .rfbar{gap:6px}.rf .rfbar .btn{flex:1 1 28%}.rf .rfbar .ezbtn{flex-basis:46%}.ezsteps{flex:1 1 100%;order:-1}.rf.ez1 .rfbar>.btn:nth-child(-n+3){display:none}.rf.ez1 .rfbar .btn{flex:1 1 40%}}
+@keyframes ezup{from{transform:translateY(30%)}}@media(prefers-reduced-motion:reduce){.ezp{animation:none}}
+@media(forced-colors:active){.rfscr>.ezglass{outline:2px solid Highlight}}

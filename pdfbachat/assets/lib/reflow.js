@@ -1,6 +1,7 @@
 // Reading view: a PDF page as one column of text, in the size the reader likes. book() works out the order, reading() is the screen, used by the PDF reader in study.js.
 import { el, items, rows, blocks, readPage, upright } from "./core.js";
-import { dialog } from "./ui.js";
+import { dialog, toast } from "./ui.js";
+import { ease, spaced } from "./ease.js";
 import { button, ocrOpts, keepLang } from "./kit.js";
 import { merged } from "./office-out.js";
 
@@ -155,6 +156,9 @@ function mend(list, body, hs) {
 }
 const flip = (its, d, w) => [its.map((i) => (i.ang ? i : { ...i, x: w - i.x - i.w })), { ...d, h: d.h.map((l) => ({ ...l, a: w - l.b, b: w - l.a })), v: d.v.map((l) => ({ ...l, p: w - l.p })), shapes: d.shapes.map((s) => ({ ...s, x: w - s.x2, x2: w - s.x })), pics: d.pics.map((s) => ({ ...s, x: w - s.x2, x2: w - s.x })) }];
 
+/** "Page 2", "2 of 9", "- 2 -": the number of this very page, alone at its edge. For files too short to compare pages. */
+const PAGE = new Set("page pg p of seite von página pagina pág de sur di sida side av af strona z стр страница из sayfa halaman dari trang पृष्ठ पेज का صفحة الصفحة صفحه من".split(" "));
+const folio = (m, i, all) => m.far && !m.ang && m.n[0] === i + 1 && (m.n.length === 1 || (m.n.length === 2 && m.n[1] === all)) && m.k.split(/[^\p{L}\p{M}]+/u).filter(Boolean).every((w) => PAGE.has(w.toLowerCase()));
 /** Pages of an open file in reading order. page(i, ocr) -> {list: blocks, gone: words of running heads left out, its: all words, pg, h, needs: a scan} */
 export function book(d) {
   const ends = [], banners = {};
@@ -171,7 +175,7 @@ export function book(d) {
   })().catch(() => []));
   /** Only what stands in the same place on at least three pages close by, with the same words and page numbers that count on. */
   async function running(i) {
-    const mine = await edges(i), by = []; if (d.numPages < 3 || !mine.length) return [];
+    const mine = await edges(i), by = []; if (d.numPages < 3 || !mine.length) return mine.filter((m) => folio(m, i, d.numPages));
     for (let j = Math.max(0, i - 4); j <= Math.min(d.numPages - 1, i + 4); j++) if (j !== i) by.push([j - i, await edges(j)]);
     return mine.filter((m) => { let step = false; const n = by.filter(([k, l]) => l.some((o) => { if (o.k !== m.k || o.ang !== m.ang || Math.abs(o.y - m.y) > 4 || !(Math.abs(o.x - m.x) < 4 || Math.abs(o.x2 - m.x2) < 4 || Math.abs(o.x + o.x2 - m.x - m.x2) < 8)) return false; const up = o.n.some((v, q) => v !== m.n[q] && v - m.n[q] === k); if (!o.n.every((v, q) => v === m.n[q] || v - m.n[q] === k)) return false; step ||= up; return true; })).length; return n >= 2 && (m.far || step) && (step || !/^[#@]$/.test(m.k)); });
   }
@@ -232,66 +236,73 @@ async function cutout(pg, b, width) {
   const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
   await pg.render({ canvas: c, canvasContext: c.getContext("2d"), viewport: pg.getViewport({ scale: s, offsetX: -x * s, offsetY: -y * s }), background: "#fff", annotationMode: 1 }).promise; return c;
 }
-/** Words as text, never as code. */
+/** Words as text, never as code. Arabic letters stored by their shape become ordinary ones, so that copying and searching work. */
 const words = (runs) => runs.map((r) => {
-  const t = r.s.replace(/\t/g, "\u2003"); let n = document.createTextNode(t); if (!t.trim()) return n; const wrap = (tag, at) => (n = el(tag, at, n));
+  const t = r.s.replace(/\t/g, "\u2003").replace(/[\uFB50-\uFDFF\uFE70-\uFEFC]+/g, (m) => m.normalize("NFKC")); let n = spaced(t); if (!t.trim()) return n; const wrap = (tag, at) => (n = el(tag, at, n));
   if (r.fam === "mono") wrap("code"); if (r.italic) wrap("em"); if (r.bold) wrap("strong"); if (r.sup) wrap("sup"); if (r.sub) wrap("sub"); if (/^(https?|mailto|tel):/i.test(r.href || "")) wrap("a", { href: r.href, target: "_blank", rel: "noopener noreferrer" }); return n;
 });
 const NAME = { table: "Table", math: "Formula", pic: "Picture" };
 /**
  * The reading view inside the PDF reader. box: the reader; at(): [page, how far down it, 0 to 1]; go(page, part): show that place in page view; night: switches night colours; langs: the list of scan languages.
+ * start(): "easy" opens a file in this view with the easy settings, "no" never opens it by itself.
  * -> {button, more, open(document, file), on}
  */
-export function reading({ box, at, go, night, langs }) {
+export function reading({ box, at, go, night, langs, start: how = () => "" }) {
   let d, bk, f, key = "", run = 0, size = FIRST, secs = [], place = null, last = 0, wait, busy = false, scans = null, quiet = 0, jumping = false, inert = [];
   const sc = el("div.rfscr", { tabindex: "0", role: "region", "aria-label": "Text of the file" }), said = el("span.vh", { role: "status" });
-  const less = button("A−", () => grow(-1), ".ghost.small", { "aria-label": "Smaller text", title: "Smaller text" }), more = button("A+", () => grow(1), ".ghost.small", { "aria-label": "Larger text", title: "Larger text" }), nb = button("Night", () => { night(); press(); }, ".ghost.small", { "aria-pressed": "false" });
+  const less = button("A−", () => grow(-1), ".ghost.small", { "aria-label": "Smaller text", title: "Smaller text" }), more = button("A+", () => grow(1), ".ghost.small", { "aria-label": "Larger text", title: "Larger text" }), nb = button("Night", () => { night(); press(); ez.dark(); }, ".ghost.small", { "aria-pressed": "false" });
   const bar = el("div.rfbar", { role: "group", "aria-label": "Reading view" }, less, more, nb, button("Page view", () => leave(), ".ghost.small")), wrap = el("div.rf", { hidden: true }, sc, bar, said); box.append(wrap);
+  let aim = 0; const still = (y) => { quiet = Date.now(); sc.scrollTop = y; aim = sc.scrollTop; };
+  const ez = ease({ box, wrap, sc, bar, said, night: () => { night(); press(); }, secs: () => secs, make: (s) => make(s), note: () => note(), hold: () => hold(), still, save: (soon) => { note(); clearTimeout(wait); if (soon) wait = setTimeout(save, 400); else save(); }, resize: (k) => (k ? grow(k) : sized(FIRST)), canSize: (k) => !!STEPS[STEPS.indexOf(size) + k], size: () => size, file: () => f, sheet }); bar.insertBefore(ez.button, bar.children[3]);
   const press = () => nb.setAttribute("aria-pressed", String(box.classList.contains("night")));
-  const start = button("Reading view", () => enter(...at()), ".ghost.small"), carry = button("", () => { const v = store.get(key); if (v) enter(v.p, null, v.b); }, ".ghost.small", { hidden: true });
+  const start = button("Reading view", () => enter(...at()), ".ghost.small"), carry = button("", () => { const v = store.get(key); if (v) enter(v.p, null, v.b, v.o); }, ".ghost.small", { hidden: true });
   const near = new IntersectionObserver((es) => { for (const e of es) { const s = secs[e.target.i]; if (s) s.near = e.isIntersecting; } pump(); }, { root: sc, rootMargin: "150% 0px" });
   const seen = new IntersectionObserver((es) => { for (const e of es) { e.target.near = e.isIntersecting; e.isIntersecting ? draw(e.target) : e.target.firstChild?.replaceChildren(); if (!e.isIntersecting) e.target.done = 0; } }, { root: sc, rootMargin: "100% 0px" });
   async function open(doc, file) {
-    const me = ++run; leave(true); d = doc; f = file; bk = book(doc); key = ""; size = FIRST; secs = []; place = null; scans = null; carry.hidden = true; near.disconnect(); seen.disconnect(); sc.replaceChildren();
-    try { const h = new Uint8Array(await crypto.subtle.digest("SHA-256", file.bytes)); if (me !== run) return; key = "pb-view-" + [...h.slice(0, 8)].map((b) => b.toString(16).padStart(2, "0")).join(""); } catch { return; }
-    const v = store.get(key); if (v?.p > 0 && v.p <= doc.numPages) { size = STEPS.includes(v.s) ? v.s : FIRST; offer(v); }
+    const me = ++run; leave(true); d = doc; f = file; bk = book(doc); key = ""; size = STEPS.includes(ez.size) ? ez.size : FIRST; secs = []; place = null; scans = null; ez.fresh(); carry.hidden = true; near.disconnect(); seen.disconnect(); sc.replaceChildren();
+    try { const h = new Uint8Array(await crypto.subtle.digest("SHA-256", file.bytes)); if (me !== run) return; key = "pb-view-" + [...h.slice(0, 8)].map((b) => b.toString(16).padStart(2, "0")).join(""); } catch {}
+    if (me !== run) return; let v = key && store.get(key); if (v?.p > 0 && v.p <= doc.numPages) { if (STEPS.includes(v.s)) size = v.s; offer(v); } else v = null;
+    // Left with the easy settings on: the same place comes back by itself.
+    if (how() === "easy") { ez.calm(); await enter(v?.p || 1, null, v?.b, v?.o); if (me === run) ez.show(true); } else if (v?.r && ez.on && how() !== "no") { enter(v.p, null, v.b, v.o); toast("Open where you left it.", { label: "Page view", run: () => leave() }); }
   }
-  const offer = (v) => { carry.hidden = !(v && v.p > 1); if (v) carry.textContent = `Carry on from page ${v.p}`; };
-  const save = () => { if (!key || !place) return; const v = { p: place.i + 1, b: place.b, s: size }; store.set(key, v.p === 1 && !v.b && size === FIRST ? null : v); };
+  const offer = (v) => { carry.hidden = !(v && (v.p > 1 || v.b)); if (v) carry.textContent = `Carry on from page ${v.p}`; };
+  /** gone: the reader went back to page view, so the file opens there next time. */
+  const save = (gone) => { if (!key || !place) return; const n = secs[place.i]?.body.children[place.b], v = { p: place.i + 1, b: place.b, s: size, ...(!wrap.hidden && n ? { o: ez.one ? place.o || 0 : ez.within(n, sc.scrollTop + 14) } : place.o ? { o: place.o } : {}), ...(gone !== true && ez.on && { r: 1 }) }; place.o = v.o; store.set(key, v.p === 1 && !v.b && !v.r && size === FIRST ? null : v); };
   function build() {
     if (secs.length) return;
     secs = Array.from({ length: d.numPages }, (_, i) => { const mark = el("button.rfmark", { type: "button", "aria-label": `Page ${i + 1}, open in page view`, onclick: () => leave(false, i + 1, 0) }, `Page ${i + 1}`), body = el("div.rfbody"), n = el("section.rfpage.rfwait", { "aria-label": `Page ${i + 1}` }, mark, body); n.i = i; return { i, el: n, body, near: false }; });
     sc.append(el("div", {}, el("p.small.rfnote", {}, "Order can go wrong on busy pages. Check page view.")), ...secs.map((s) => s.el)); secs.forEach((s) => near.observe(s.el));
   }
-  async function enter(p, part, b) {
-    if (!d) return; const me = run; build(); wrap.hidden = false; box.classList.add("rfon"); press(); font(); jumping = true;
+  async function enter(p, part, b, o) {
+    if (!d) return; const me = run; build(); wrap.hidden = false; box.classList.add("rfon"); press(); font(); ez.enter(); jumping = true;
     // On a phone the text fills the screen: what lies behind it must not take the focus.
     if (getComputedStyle(box).position === "fixed") for (let n = box; n.parentElement; n = n.parentElement) for (const q of n.parentElement.children) if (q !== n && !q.inert && !/^(SCRIPT|STYLE|DIALOG)$/.test(q.tagName) && q.id !== "toast") { q.inert = true; inert.push(q); }
     sc.focus({ preventScroll: true }); show(true); const s = secs[Math.max(0, Math.min(secs.length, p) - 1)]; sc.scrollTop = s.i ? s.el.offsetTop : 0;
-    await make(s); if (me !== run || wrap.hidden) return; const l = [...s.body.children], n = b != null ? l[b] : part > 0.12 ? l.find((x) => x.y2 >= part) : null; if (n) sc.scrollTop = n.offsetTop - 12; else sc.scrollTop = s.i ? s.el.offsetTop : 0;
-    jumping = false; note(); pump();
+    await make(s); if (me !== run || wrap.hidden) return; const l = [...s.body.children], n = b != null ? l[b] : part > 0.12 ? l.find((x) => x.y2 >= part) : null; if (n) sc.scrollTop = (o ? ez.top(n, o) : n.offsetTop) - 12; else sc.scrollTop = s.i ? s.el.offsetTop : 0;
+    if (b != null || (n && s.i)) ez.put(s.i, n ? l.indexOf(n) : 0, o); else if (s.i) ez.put(s.i, 0, 0); else ez.start(); jumping = false; note(); pump();
   }
   function leave(silent, p, part) {
-    if (wrap.hidden) return; note(); clearTimeout(wait); save(); const s = place, n = s && secs[s.i].body.children[s.b]; wrap.hidden = true; box.classList.remove("rfon"); inert.forEach((q) => (q.inert = false)); inert = [];
+    if (wrap.hidden) return; note(); clearTimeout(wait); save(!silent); const s = place, n = s && secs[s.i].body.children[s.b]; wrap.hidden = true; box.classList.remove("rfon"); inert.forEach((q) => (q.inert = false)); inert = [];
     if (silent) return; offer(store.get(key)); go(p || (s ? s.i + 1 : 1), p ? part : s?.b ? n?.y || 0 : 0); start.focus({ preventScroll: true });
   }
   const font = () => { sc.style.fontSize = size + "px"; less.disabled = size <= STEPS[0]; more.disabled = size >= STEPS[STEPS.length - 1]; };
-  function grow(k) { const n = STEPS[STEPS.indexOf(size) + k]; if (!n) return; note(); size = n; font(); hold(); save(); said.textContent = `Text size ${size}`; }
+  function grow(k) { const n = STEPS[STEPS.indexOf(size) + k]; if (n) sized(n); }
+  function sized(n) { note(); size = n; font(); ez.sized(n === FIRST ? 0 : n); hold(); save(); said.textContent = `Text size ${size}`; }
   /** Where the reader is: the first paragraph still in sight. */
   function note() {
-    if (wrap.hidden || !secs.length) return; const y = sc.scrollTop + 14; let a = 0, z = secs.length - 1; while (a < z) { const m = (a + z + 1) >> 1; if (secs[m].el.offsetTop <= y) a = m; else z = m - 1; }
+    if (wrap.hidden || !secs.length) return; const c = ez.place, cn = c && secs[c.i]?.body.children[c.b]; if (cn) { place = { ...c, dy: cn.offsetTop - sc.scrollTop, n: cn }; return; } const y = sc.scrollTop + 14; let a = 0, z = secs.length - 1; while (a < z) { const m = (a + z + 1) >> 1; if (secs[m].el.offsetTop <= y) a = m; else z = m - 1; }
     const s = secs[a], l = s.body.children; let b = 0; while (b < l.length - 1 && l[b].offsetTop + l[b].offsetHeight <= y) b++; const n = l[b] || s.el; place = { i: a, b: s.el.offsetTop + 30 > y ? 0 : b, dy: n.offsetTop - sc.scrollTop, n };
   }
-  const hold = () => { if (place?.n?.isConnected) { quiet = Date.now(); sc.scrollTop = place.n.offsetTop - place.dy; } };
+  const hold = () => { if (ez.place) ez.settle(); else if (place?.n?.isConnected) { quiet = Date.now(); sc.scrollTop = place.n.offsetTop - place.dy; } };
   async function pump() {
     if (busy) return; busy = true; const me = run;
     try { while (me === run && !wrap.hidden) { const y = sc.scrollTop, s = secs.filter((q) => q.near && !q.job).sort((p, q) => Math.abs(p.el.offsetTop - y) - Math.abs(q.el.offsetTop - y))[0]; if (!s) break; await make(s); await new Promise((r) => setTimeout(r)); } } finally { busy = false; if (me !== run) pump(); }
   }
   const make = (s, ocr) => (s.job = (!ocr && s.job) || (async () => {
-    const me = run; let kids; try { const r = await bk.page(s.i, ocr || (scans && { langs: scans })); if (me !== run) return; s.pg = r.pg; kids = r.needs ? scan(s, r, ocr) : [...(r.scanned ? [el("p.small.rfnote", {}, "Read from a picture. Check names and numbers.")] : []), ...r.list.map((b) => part(s, r, b)).filter(Boolean)]; if (!kids.length) kids = [el("p.small.rfnote", {}, "No text found on this page. Check page view.")]; } catch (e) { if (me !== run) return; console.warn(e); kids = [el("p.small.rfnote", {}, "This page could not be read. Open it in page view.")]; }
+    const me = run; let kids; try { const r = await bk.page(s.i, ocr || (scans && { langs: scans })); if (me !== run) return; s.pg = r.pg; s.r = r.scanned ? r : null; kids = r.needs ? scan(s, r, ocr) : [...(r.scanned ? [el("p.small.rfnote", {}, "Read from a picture. Check names and numbers.")] : []), ...r.list.map((b) => part(s, r, b)).filter(Boolean)]; if (!kids.length) kids = [el("p.small.rfnote", {}, "No text found on this page. Check page view.")]; } catch (e) { if (me !== run) return; console.warn(e); kids = [el("p.small.rfnote", {}, "This page could not be read. Open it in page view.")]; }
     // Pages above the reader may grow or shrink: keep the line in sight where it is.
-    const above = s.el.offsetTop + s.el.offsetHeight <= sc.scrollTop + 1, h = s.el.offsetHeight; s.body.replaceChildren(...kids); s.el.classList.remove("rfwait"); if (above && !wrap.hidden) { quiet = Date.now(); sc.scrollTop += s.el.offsetHeight - h; }
-    s.body.querySelectorAll(".rffig").forEach((n) => seen.observe(n));
+    const above = s.el.offsetTop + s.el.offsetHeight <= sc.scrollTop + 1, h = s.el.offsetHeight; s.body.replaceChildren(...kids); s.el.classList.remove("rfwait"); if (above && !wrap.hidden) { quiet = Date.now(); sc.scrollTop += s.el.offsetHeight - h; aim = sc.scrollTop; }
+    s.body.querySelectorAll(".rffig").forEach((n) => seen.observe(n)); if (!wrap.hidden) ez.redraw();
   })());
   function part(s, r, b) {
     let n; if (b.runs) {
@@ -305,6 +316,15 @@ export function reading({ box, at, go, night, langs }) {
     const pic = el("span.rfpic", { role: "img", "aria-label": name + (text ? ": " + text : "") + ` from page ${s.i + 1}`, style: { aspectRatio: `${w}/${h}` } }), n = tap ? el("button.rffig", { type: "button", onclick: () => enlarge(s, b, name) }, pic, el("small", {}, `${name}, tap to enlarge`)) : el("div.rffig", {}, pic);
     pic.style.width = b.type === "pic" && w > 90 ? "100%" : `min(100%, ${Math.round(w * (b.type === "math" ? 1.7 : b.type === "table" ? 2.4 : 1.6))}px)`; n.b = b; n.s = s; if (b.type === "pic") n.classList.add("rfphoto"); return n;
   }
+  /** One page as text for a PDF: words as they stand in this view, tables and pictures as pictures. */
+  async function sheet(i) {
+    const s = secs[i], me = run, r = s.r || (await bk.page(i, scans && { langs: scans })), l = []; let said = 0; if (r.scanned) l.push('<p class="rfnote">Read from a picture. Check names and numbers.</p>'); if (r.scanned) s.r = r;
+    for (const b of r.list) {
+      if (me !== run) break; if (b.runs) { const n = part(s, r, b); if (n) { said++; l.push(n.outerHTML); } continue; }
+      const w = b.x2 - b.x + 6, c = await cutout(r.pg, b, Math.min(1500, w * 2.6)), n = el("img", { alt: NAME[b.type], src: c.toDataURL("image/jpeg", 0.85) }); n.style.width = Math.round(w * (b.page ? 1.2 : 1.4)) + "px"; l.push(n.outerHTML); c.width = 0; said++;
+    }
+    return { html: l.join("") || '<p class="rfnote">No text found on this page.</p>', pic: r.needs, none: !said };
+  }
   async function draw(n) {
     const w = n.firstChild.clientWidth * Math.min(2.5, devicePixelRatio || 1); if (!w || (n.done && n.done >= w * 0.8)) return; n.done = w; const me = run;
     try { const c = await cutout(n.s.pg, n.b, w); if (me === run && n.near) n.firstChild.replaceChildren(c); } catch (e) { console.warn(e); n.done = 0; }
@@ -317,16 +337,16 @@ export function reading({ box, at, go, night, langs }) {
   function scan(s, r, tried) {
     const pic = figure(s, r, r.list[0]), lang = el("select", { "aria-label": "Language of the scan", onchange: () => keepLang(lang.value) }, [...langs.options].map((o) => el("option", { value: o.value, selected: o.value === (r.old && langs.value === "eng" ? "hin+eng" : langs.value) }, o.textContent))), m = el("span.small", { role: "status" });
     const b = button("Read the words", async () => { b.disabled = lang.disabled = true; const me = run, l = lang.value; m.textContent = "Reading…"; await make(s, { langs: l, onProgress: (x) => (m.textContent = `Reading, ${Math.round(x * 100)}%`) }); if (me === run && !s.body.querySelector(".rfask")) { scans = l; for (const q of secs) if (q !== s && q.body.querySelector(".rfask")) { q.job = null; q.el.classList.add("rfwait"); } sc.focus({ preventScroll: true }); pump(); } }, "");
-    return [el("div.rfask", {}, el("p", {}, tried ? "No words could be read on this page." : r.old ? "This page uses an old font whose letters cannot be read. Read its words from the picture." : "This page is a picture. Read its words first."), el("div.acts", {}, lang, b), m), pic];
+    return [el("div.rfask", {}, el("p", {}, tried ? "No words could be read on this page." : r.old ? "This page uses an old font whose letters cannot be read. Read its words from the picture." : "This page is a picture. Read its words first."), el("div.acts", {}, lang, b), m, el("p.small", {}, `${[...langs.options].length > 1 ? "Only the languages in this list can be read from a picture. " : ""}Until then it is shown as it is.`)), pic];
   }
   const show = (v) => bar.classList.toggle("off", !v);
   sc.addEventListener("scroll", () => {
     const y = sc.scrollTop, dy = y - last; if (Date.now() - quiet > 120 && !jumping && Math.abs(dy) > 6) { if (dy < 0 || y < 40 || y + sc.clientHeight > sc.scrollHeight - 30) show(true); else if (!bar.contains(document.activeElement)) show(false); } if (Math.abs(dy) > 6) last = y;
-    if (jumping) return; note(); clearTimeout(wait); wait = setTimeout(save, 400);
+    if (jumping) return; if (Date.now() - quiet > 120 || Math.abs(y - aim) > 6) ez.follow(); note(); clearTimeout(wait); wait = setTimeout(save, 400);
   }, { passive: true });
   bar.addEventListener("focusin", () => show(true));
-  wrap.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); leave(); } else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.target.tagName !== "SELECT") { if (e.key === "+" || e.key === "=") { e.preventDefault(); grow(1); } else if (e.key === "-") { e.preventDefault(); grow(-1); } } });
-  let wide = 0; new ResizeObserver(() => { const w = sc.clientWidth; if (!w || w === wide) return; const was = wide; wide = w; if (was) { hold(); secs.forEach((s) => s.body.querySelectorAll(".rffig").forEach((n) => n.near && draw(n))); } }).observe(sc);
+  wrap.addEventListener("keydown", (e) => { if (e.key === "Tab") show(true); /* hidden buttons cannot be reached */ if (e.key === "Escape") { e.preventDefault(); leave(); } else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.target.tagName !== "SELECT") { if (e.key === "+" || e.key === "=") { e.preventDefault(); grow(1); } else if (e.key === "-") { e.preventDefault(); grow(-1); } } });
+  let wide = 0; new ResizeObserver(() => { const w = sc.clientWidth; if (!w || w === wide) return; const was = wide; wide = w; ez.moved(); if (was) { hold(); secs.forEach((s) => s.body.querySelectorAll(".rffig").forEach((n) => n.near && draw(n))); } }).observe(sc);
   addEventListener("pagehide", () => { if (!wrap.hidden) { note(); save(); } });
   return { button: start, more: carry, open, get on() { return !wrap.hidden; } };
 }

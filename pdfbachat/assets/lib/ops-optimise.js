@@ -263,12 +263,14 @@ const compress = {
     import("./still-big.js").then((m) => m.why(box, l, { again, one, over, open: show.length > 0 })).catch((e) => { console.warn(e); box.append(el("p.small", {}, "The reasons did not load. Check your connection and try again.")); });
     return { ...(eyes && { html: eyes, warn }), [show.length ? "html" : "foot"]: show.length && eyes ? el("div", {}, box, eyes) : box, note: one && miss.length ? "" : undefined, miss: miss.length ? { name: one ? "Still too big" : `${miss.length} of ${plural(done.length, "file")} ${miss.length === 1 ? "is" : "are"} still too big`, say: `${one ? dec(miss[0].r.fact.got, true) + ". " : ""}You asked for ${miss[0].r.fact.label}.`, save: one ? "Save it anyway" : "Save them all anyway (ZIP)" } : null };
   },
-  /** A certificate signature does not survive any change, so it is said before the work starts. */
-  async onfiles(files, f) {
-    const me = (f.sealed = {}), l = []; try { const { sealed } = await import("./zip-acts.js"); for (const x of files) if (await sealed(x.file)) l.push(x.name); } catch (e) { console.warn(e); } if (f.sealed !== me) return;
-    f.seal?.remove(); if (l.length) f.box.before((f.seal = el("p.note", { role: "status" }, `Making it smaller breaks the digital signature in ${l.length === 1 ? (files.length === 1 ? "this file" : `“${l[0]}”`) : plural(l.length, "file")}. Keep the original.`)));
-  },
+  onfiles: (files, f) => seals(files, f, "Making it smaller"),
 };
+
+/** A certificate signature does not survive any change, so it is said before the work starts. what: the work, in words. */
+async function seals(files, f, what) {
+  const me = (f.sealed = {}), l = []; try { const { sealed } = await import("./zip-acts.js"); for (const x of files) if (await sealed(x.file)) l.push(x.name); } catch (e) { console.warn(e); } if (f.sealed !== me) return;
+  f.seal?.remove(); if (l.length) f.box.before((f.seal = el("p.note", { role: "status" }, `${what} breaks the digital signature in ${l.length === 1 ? (files.length === 1 ? "this file" : `“${l[0]}”`) : plural(l.length, "file")}. Keep the original.`)));
+}
 
 /* ---------- Size analyser ---------- */
 /** What the bytes of an open PDF are used for: {cat: bytes of each kind, big: single items, largest first, sharp: bytes of pictures finer than print needs, files: attached ones, load: bytes only one page needs, for each page}. */
@@ -333,16 +335,42 @@ async function rebuildPictures(bytes, progress) {
   for (let i = 1; i <= js.numPages; i++) { let w = 595.28, h = 841.89, b = null; try { const pg = await js.getPage(i), v = pg.getViewport({ scale: 1 }); w = v.width; h = v.height; b = await toBytes(await render(pg, { scale: 180 / 72 }), "image/jpeg", 0.85); } catch (e) { console.warn(e); } const p = d.addPage([w, h]); if (b) p.drawImage(await d.embedJpg(b), { x: 0, y: 0, width: w, height: h }); progress(0.5 + (0.5 * i) / js.numPages, `Page ${i} of ${js.numPages}`); }
   await js.loadingTask.destroy(); return d;
 }
+/** Does this packed text of a page open to its end? A line break behind it and a wrong check sum are common and harmless, a break inside is not. */
+async function whole(b) {
+  const open = async (x, kind) => { try { await new Response(new Blob([x]).stream().pipeThrough(new DecompressionStream(kind))).arrayBuffer(); return true; } catch { return false; } };
+  if (await open(b, "deflate")) return true; let n = b.length; while (n > b.length - 2 && (b[n - 1] === 10 || b[n - 1] === 13)) if (await open(b.subarray(0, --n), "deflate")) return true;
+  return n > 6 && open(b.subarray(2, n - 4), "deflate-raw");
+}
+/** Bytes written as letters (ASCII85 or hex), some programs do that. null when a letter does not belong there. */
+function letters(b, five) {
+  const o = []; let v = 0, n = 0; const base = five ? 85 : 16, group = five ? 5 : 2;
+  for (const c of b) {
+    if (c <= 32) continue; if (c === (five ? 126 : 62)) break; if (five && c === 122 && !n) { o.push(0, 0, 0, 0); continue; } const x = five ? c - 33 : parseInt(String.fromCharCode(c), 16); if (!(x >= 0 && x < base)) return null;
+    v = v * base + x; if (++n === group) { if (five) o.push((v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255); o.push(v & 255); v = n = 0; }
+  }
+  if (five && n > 1) { for (let i = n; i < 5; i++) v = v * 85 + 84; for (let i = 0; i < n - 1; i++) o.push(Math.floor(v / 256 ** (3 - i)) & 255); } return new Uint8Array(o);
+}
+/** Numbers of the pages whose drawing breaks off in the middle. They still show something, so a look at them is not enough. */
+export async function broken(d) {
+  const P = L.pdf, N = P.PDFName.of, C = d.context, bad = []; if (typeof DecompressionStream === "undefined") return bad;
+  for (const [i, p] of d.getPages().entries()) {
+    const c = C.lookup(p.node.get(N("Contents"))), l = c instanceof P.PDFArray ? c.asArray().map((x) => C.lookup(x)) : [c];
+    for (const s of l) { if (!(s instanceof P.PDFRawStream)) continue; const v = C.lookup(s.dict.get(N("Filter"))), f = v instanceof P.PDFArray ? v.asArray().map((x) => C.lookup(x)) : [v], raw = s.contents, five = f[0] === N("ASCII85Decode"), text = five || f[0] === N("ASCIIHexDecode"); if (text) f.shift();
+      if (f.length !== 1 || f[0] !== N("FlateDecode") || !raw.length) continue; const b = text ? letters(raw, five) : raw; if (!b || !(await whole(b))) { bad.push(i + 1); break; } }
+  } return bad;
+}
 const repair = {
   each: true, damaged: true, action: "Repair PDF",
+  after: (done) => (done.some((d) => d.r.cut) ? { warn: "Saved, but some pages are damaged" } : {}),
   opts: [{ id: "way", label: "Method", type: "select", options: [["auto", "Rebuild, keep text"], ["pictures", "Save what can be seen as pictures"]], hint: "Use pictures only if the rebuilt file still gives trouble." }],
   async run({ file, opts: o, progress }) {
     await lib(); progress(0.1, "Looking for pages"); const was = await probe(file.bytes), name = `${stem(file.name)}-repaired.pdf`, facts = [], good = (x) => x.n - x.bad.length, some = (l) => l.slice(0, 20).join(", ") + (l.length > 20 ? " and more" : "");
-    let got = null; try { const s = await salvage(file.bytes); if (s) { progress(0.5, "Rebuilding"); const b = await savePdf(s.d), now = await probe(b); if (now?.n) got = { b, now, s }; } } catch (e) { console.warn(e); }
+    let got = null; try { const s = await salvage(file.bytes); if (s) { progress(0.5, "Rebuilding"); const b = await savePdf(s.d), now = await probe(b); if (now?.n) got = { b, now, s, cut: (await broken(s.d)).filter((n) => !now.bad.includes(n)) }; } } catch (e) { console.warn(e); }
     if (got && o.way !== "pictures" && (!was || good(got.now) >= good(was))) {
       if (!was) facts.push("The file could not be opened before."); if (got.s.head) facts.push(got.s.head < 0 ? "The start of the file was missing." : "There was foreign data before the start."); if (got.s.how === "loose") facts.push("The list of pages was lost. Pages are in the order they were stored, which may differ from the original. Bookmarks and form fields could not be saved.");
       if (got.now.bad.length) facts.push(`Nothing readable on page ${some(got.now.bad)}: empty there before, or lost.`);
-      return { outs: [out(name, got.b)], note: `${plural(got.now.n, "page")} saved with a fresh structure. ${facts.join(" ") || "No serious damage was found."} Data missing from the file cannot be brought back.` };
+      const k = got.cut.length; if (k) facts.unshift(k === 1 ? `Page ${got.cut[0]} is damaged and stops early. What came after that place is missing.` : `${plural(k, "page")} are damaged and stop early: ${some(got.cut)}. What came after that place is missing.`);
+      return { outs: [out(name, got.b)], cut: k, note: `${plural(got.now.n, "page")} saved with a fresh structure. ${facts.join(" ") || "No serious damage was found."} Data missing from the file cannot be brought back.` };
     }
     const see = was || got?.now;
     if (see) return { outs: [out(name, await savePdf(await rebuildPictures(was ? file.bytes : got.b, progress)))], note: `${plural(see.n, "page")} saved as pictures${o.way === "pictures" ? "" : ", because the inner structure was too damaged to rebuild"}. Text cannot be selected. OCR can bring that back.${see.bad.length ? ` Nothing could be seen on page ${some(see.bad)}.` : ""}` };
@@ -581,7 +609,7 @@ const protect = {
     { id: "owner", label: "Separate password to lift these limits", hint: "Honest PDF readers follow the limits, but they are a request, not a lock.", type: "password", show: (o) => !o.print || !o.copy || !o.edit || !o.note },
   ],
   mount(root, tool) {
-    let n = 1; const tips = [], api = runner(root, { ...protect, onfiles: (l) => { n = l.length; tips.forEach((t) => t.count()); } }, tool), ins = [...root.querySelectorAll("input[type=password]")], bar = el("i"), txt = el("span"), box = el("div.meter", { hidden: true, role: "status" }, txt, el("s", {}, bar));
+    let n = 1; const tips = [], api = runner(root, { ...protect, onfiles: (l, f) => { n = l.length; tips.forEach((t) => t.count()); return seals(l, f, "Locking"); } }, tool), ins = [...root.querySelectorAll("input[type=password]")], bar = el("i"), txt = el("span"), box = el("div.meter", { hidden: true, role: "status" }, txt, el("s", {}, bar));
     ins.forEach((i) => i.setAttribute("autocomplete", "new-password")); ins[0].closest(".fld").after(box);
     ins[0].addEventListener("input", () => { const [k, t] = strength(ins[0].value); box.hidden = !k; txt.textContent = t; bar.style.width = k * 25 + "%"; bar.style.background = `var(--${k < 2 ? "red" : k < 3 ? "warn" : "green"})`; });
     const see = el("input", { type: "checkbox", id: "see-pw", onchange: () => ins.forEach((i) => (i.type = see.checked ? "text" : "password")) });

@@ -18,7 +18,7 @@ const said = (s, hi) => at(s).toLocaleDateString(hi ? "hi-IN-u-nu-latn" : "en-GB
 /* ---------- One line of the chart ---------- */
 const used = (r) => !!(clean(r.t) || clean(r.q) || clean(r.x) || clean(r.note) || r.u || r.o || r.f || Object.values(r.w).some(Boolean) || Object.values(r.qs).some(clean));
 const when = (r) => TIMES.filter(([k]) => r.w[k]), amount = (r, k) => clean(r.d && k ? r.qs[k] : r.d ? "" : r.q), amounts = (r) => (r.d ? when(r).map(([k]) => clean(r.qs[k])) : [clean(r.q)]);
-const NUM = "[\\d०-९]", PART = new RegExp(`${NUM}[/⁄]${NUM}|[½¼¾⅓⅔⅛]|[.]${NUM}`), DOT = new RegExp(`(^|[^\\d०-९])[.]${NUM}`), NIL = new RegExp(`${NUM}[.][0०]+(?!${NUM})`);
+const NUM = "[\\d०-९]", PART = new RegExp(`${NUM}[/⁄]${NUM}|[½¼¾⅓⅔⅛]|[.]${NUM}`), DOT = new RegExp(`(^|[^\\d०-९])[.]${NUM}`), BARE = /^(?=.*[\d०-९½¼¾⅓⅔⅛])[\d०-९½¼¾⅓⅔⅛\s.,/⁄+–-]+$/, NIL = new RegExp(`${NUM}[.][0०]+(?!${NUM})`);
 /** Words that speak against "Every day". They are only pointed out. */
 const NOTDAILY = /(?<![\p{L}\p{M}])(weekly|biweekly|monthly|fortnight\w*|(?:a|per|every|each|in a) (?:week|month)|alternate|every other|every (?:2|3|two|three|second|third) days?|s\.?o\.?s\.?|p\.?r\.?n\.?|(?:if|when|as) (?:needed|required)|(?:sun|mon|tues|wednes|thurs|fri|satur)days?|(?:हफ़्ते|हफ्ते|सप्ताह|महीने) में|साप्ताहिक|एक दिन छोड़|ज़रूरत|जरूरत|(?:रवि|सोम|मंगल|बुध|गुरु|शुक्र|शनि)वार)(?![\p{L}\p{M}])/iu;
 const against = (r) => (r.o === "day" ? [r.t, ...amounts(r), r.note].map((s) => NOTDAILY.exec(clean(s))?.[0]).find(Boolean) || "" : "");
@@ -30,6 +30,7 @@ function look(r, rows, now) {
   if (r.d && !when(r).length && r.o && r.o !== "day") ask("Choose when, because the amount is different at different times.", "w");
   for (const [k, [n, name]] of Object.entries(LONG)) for (const s of k === "q" ? q : [r[k]]) if (clean(s).length > n) ask(`${name} is too long to print large: ${clean(s).length} letters, and ${n} fit.`, k === "q" && r.d ? "q" + when(r).find(([t]) => clean(r.qs[t]) === clean(s))[0] : k);
   if (r.d) for (const [k, n] of when(r)) { if (!clean(r.qs[k])) see.push(`No amount for ${n.toLowerCase()}. The chart will say so.`); } else if (!clean(r.q)) see.push("No amount. The chart will say so.");
+  for (const s of new Set(q.filter((x) => BARE.test(x)))) see.push(`“${s}” has no word after it, such as tablet, ml, drops or units. Add the word if the prescription has it.`);
   if (clean(r.t) && rows.some((x) => x !== r && same(x) === same(r))) see.push(`“${clean(r.t)}” is on the chart more than once.`);
   const words = [...new Set([r.t, ...q, r.note].flatMap((s) => clean(s).split(" ")).filter((w) => PART.test(w) || NIL.test(w)))]; if (words.length) see.push(`Easy to misread: ${words.map((w) => `“${w}”${DOT.test(w) ? " (the dot is easy to miss)" : NIL.test(w) ? " (without the dot it reads ten times as much)" : ""}`).join(", ")}. Printed exactly as you typed ${words.length === 1 ? "it" : "them"}.`);
   if (r.u && r.u < now) see.push(`This course ended on ${said(r.u)} and is still on the chart.`); if (lacks(r.t + r.q + Object.values(r.qs).join("") + r.x + r.note).length) see.push("This device has no letters for some of these words, so empty boxes would be printed. Try another phone or computer.");
@@ -102,13 +103,19 @@ const bar = (t) => { const b = block(B, t, FULL - 16, 15), h = b.h + 7; return {
 
 /* Boxes to tick: up to 15 days beside each other. Only medicines for every day have a box for each day. */
 const SPAN = 15;
+/** Food, end and note once more, because a sheet of boxes may hang on the wall alone. */
+const beside = (r, L, now, w) => { const gone = r.u && r.u < now; return [r.f && pair(B, L.list(...FOOD[r.f]), w, 13), r.u && pair(gone ? B : H, L.list(`Until ${said(r.u)}`, `${said(r.u, true)} तक`), w, 12), gone && pair(B, L.list("This date has passed", "यह तारीख निकल चुकी है"), w, 12), clean(r.note) && block(H, clean(r.note), w, 12)]; };
+/** A course that is over before the first day of the sheet: no boxes, only what it was and that it is over. */
+const ended = (r, L, now) => { const n = stack([block(B, clean(r.t), FULL - 12, 14), ...beside(r, L, now, FULL - 12)], 3), h = n.h + 12; return { h, put: (y) => [S(rect(M, y, FULL, h), 1.3), ...n.put(M + 6, y + 6)] }; };
 function tickRow(r, L, now, days, bw) {
-  const w = FULL - bw * days.length, n = block(B, clean(r.t), w - 12, 14), ts = when(r).map(([k, a, b]) => { const t = block(B, `${d0(L, a, b)}: ${amount(r, k) || L.one("see the prescription", "पर्चा देखें")}`, w - 12, 13); return { t, h: max(t.h + 6, 22) }; }), h = n.h + 7 + ts.reduce((a, t) => a + t.h, 0);
+  if (r.u && r.u < days[0]) return ended(r, L, now);
+  const w = FULL - bw * days.length, n = stack([block(B, clean(r.t), w - 12, 14), ...beside(r, L, now, w - 12)], 3), ts = when(r).map(([k, a, b]) => { const t = block(B, `${d0(L, a, b)}: ${amount(r, k) || L.one("see the prescription", "पर्चा देखें")}`, w - 12, 13); return { t, h: max(t.h + 6, 22) }; }), h = n.h + 7 + ts.reduce((a, t) => a + t.h, 0);
   return { h, put(y) { const o = [S(rect(M, y, FULL, h), 1.3), ...n.put(M + 6, y + 4)]; let t = y + n.h + 6; for (const q of ts) { o.push(...q.t.put(M + 6, t + (q.h - q.t.h) / 2)); days.forEach((d, i) => { const x = M + w + bw * i + bw / 2, c = t + q.h / 2; if (r.u && d > r.u) o.push(seg(x - 3, c, x + 3, c, 0.8)); else o.push(S(rect(x - 7.5, c - 7.5, 15, 15), 1.2)); }); t += q.h; } return o; } };
 }
 const d0 = (L, a, b) => L.list(a, b).join(" ");
-function tickOther(r, L) {
-  const w = FULL * 0.62, b = stack([block(B, clean(r.t), w - 14, 14), block(B, r.o === "need" ? [L.one(...OFTEN.need), clean(r.x)].filter(Boolean).join(": ") : clean(r.x), w - 14, 21, 13), ...when(r).map(([k, a, c]) => block(B, `${d0(L, a, c)}: ${amount(r, k) || L.one("see the prescription", "पर्चा देखें")}`, w - 14, 13)), !when(r).length && block(B, amount(r) || L.one("see the prescription", "पर्चा देखें"), w - 14, 13)], 3), g = block(H, L.one("Dates taken", "कब ली"), FULL - w - 12, 12), h = max(b.h + 12, 74);
+function tickOther(r, L, now, first) {
+  if (r.u && r.u < first) return ended(r, L, now);
+  const w = FULL * 0.62, b = stack([block(B, clean(r.t), w - 14, 14), ...beside(r, L, now, w - 14), block(B, r.o === "need" ? [L.one(...OFTEN.need), clean(r.x)].filter(Boolean).join(": ") : clean(r.x), w - 14, 21, 13), ...when(r).map(([k, a, c]) => block(B, `${d0(L, a, c)}: ${amount(r, k) || L.one("see the prescription", "पर्चा देखें")}`, w - 14, 13)), !when(r).length && block(B, amount(r) || L.one("see the prescription", "पर्चा देखें"), w - 14, 13)], 3); const g = block(H, L.one("Dates taken", "कब ली"), FULL - w - 12, 12), h = max(b.h + 12, 74);
   return { h, put: (y) => [S(rect(M, y, FULL, h), 1.3), seg(M + w, y, M + w, y + h, 1), ...b.put(M + 7, y + (h - b.h) / 2), ...g.put(M + w + 6, y + 4), ...[1, 2, 3].map((i) => seg(M + w + 8, y + 16 + ((h - 22) * i) / 3, M + FULL - 8, y + 16 + ((h - 22) * i) / 3, 0.8))] };
 }
 function dateHead(L, days, bw) {
@@ -134,7 +141,7 @@ function layout(d, now = day(), from = now) {
   const L = words(d), rows = d.rows.filter(used), of = (o) => rows.filter((r) => (r.o || "some") === o), f = foot(d, L), many = (n) => top(d, L, now, 8, n).y, none = () => { throw new UserError("One medicine is too long for a sheet. Make its note shorter."); };
   const groups = (s) => { const g = []; if (of("day").length) g.push({ head: dayHead(L, s), rows: of("day").map((r) => daily(r, L, s, now)), gap: 0 }); if (of("some").length) g.push({ head: bar(L.one("Not every day. Look at the days", "हर दिन नहीं। दिन देखें")), rows: of("some").map((r) => other(r, L, s, now)), gap: 12 }); if (of("need").length) g.push({ head: bar(L.one(...OFTEN.need)), rows: of("need").map((r) => other(r, L, s, now)), gap: 12 }); return g; };
   if (!rows.length) { const h = dayHead(L, 1), t = many(1), o = [...top(d, L, now, 1, 1).o, ...h.put(t), ...f.o]; for (let i = 0; i < 7; i++) o.push(...grid(t + h.h + i * 62, 62)); return { W, H: HH, pages: [o], n: 1, scale: 1, sample: true }; }
-  const ticks = []; if (d.days) for (let i = 0; i < d.days; i += SPAN) { const days = Array.from({ length: min(SPAN, d.days - i) }, (_, k) => iso(at(from, i + k))), bw = min(30, 345 / days.length), g = [], daysOf = of("day"), rest = rows.filter((r) => r.o !== "day"); if (daysOf.length) g.push({ head: dateHead(L, days, bw), rows: daysOf.map((r) => tickRow(r, L, now, days, bw)), gap: 0 }); if (rest.length) g.push({ head: bar(L.one("Not every day. Write the date after taking", "हर दिन नहीं। लेने के बाद तारीख लिखें")), rows: rest.map((r) => tickOther(r, L)), gap: 12 }); const p = pack(g, f.y - many(2)); if (!p) none(); ticks.push(...p); }
+  const ticks = []; if (d.days) for (let i = 0; i < d.days; i += SPAN) { const days = Array.from({ length: min(SPAN, d.days - i) }, (_, k) => iso(at(from, i + k))), bw = min(30, 345 / days.length), g = [], daysOf = of("day"), rest = rows.filter((r) => r.o !== "day"); if (daysOf.length) g.push({ head: dateHead(L, days, bw), rows: daysOf.map((r) => tickRow(r, L, now, days, bw)), gap: 0 }); if (rest.length) g.push({ head: bar(L.one("Not every day. Write the date after taking", "हर दिन नहीं। लेने के बाद तारीख लिखें")), rows: rest.map((r) => tickOther(r, L, now, days[0])), gap: 12 }); const p = pack(g, f.y - many(2)); if (!p) none(); ticks.push(...p); }
   const sizes = [1.25, 1.18, 1.12, 1.06, 1, 0.95, 0.9, 0.85, 0.8, 0.76], fill = (s, n) => pack(groups(s), f.y - many(n)); let best = null, scale;
   for (const s of sizes) { const p = fill(s, ticks.length + 1); if (p?.length === 1) { best = p; scale = s; break; } }
   if (!best) { const few = (fill(0.9, 2) || fill(0.76, 2))?.length; if (!few) none(); for (const s of sizes) { const p = fill(s, 2); if (p && p.length <= few) { best = p; scale = s; break; } } }

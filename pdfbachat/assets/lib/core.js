@@ -1,6 +1,6 @@
 // Shared helpers. Everything runs in the tab: no file ever leaves the device.
 import { check, inJob, onStop, stopping, until } from "./stop.js";
-import { LANGS, asDrawn, breadth, cjk, glue, hasRtl, isRtl, langName, langOrder, langStart, readOrder, undirected, undrawn, unspace } from "./langs.js";
+import { LANGS, asDrawn, breadth, cjk, glue, hasRtl, isRtl, langName, langOptions, langOrder, langStart, readOrder, undirected, undrawn, unspace } from "./langs.js";
 export * from "./langs.js";
 const V = new URL("../vendor/", import.meta.url).href;
 const once = (f) => { let p; return () => (p ||= f()); };

@@ -105,8 +105,8 @@ function look(c) {
   if (!sure && part < 0.85 && (long < 20 || long < cross * 2.5)) return say(null);
   const h = head(S, side), hindi = h.bu + h.bd >= 8 && Math.max(h.bu, h.bd) > 3 * Math.min(h.bu, h.bd) && h.bu + h.bd > (h.up + h.down) * 0.4;
   const z = Math.abs(h.bar) > Math.abs(h.abc) ? h.bar : h.abc, no = z === h.bar ? h.abc : h.bar, clear = no * Math.sign(z) > -2, by = side ? (z > 0 ? 90 : 270) : z > 0 ? 0 : 180;
-  // Letters hang the other way in Tamil and in rows of numbers, so without a head line a turn is always checked by reading.
-  if (sure && clear && Math.abs(z) >= (by || z !== h.bar ? MARK : FINE) && (!by || (hindi && z === h.bar))) return say(by);
+  // Letters hang the other way in Tamil and in rows of numbers, so without a head line a turn is always checked by reading. In Arabic they do so too, and its base line looks like a head line, so where it is read here even an upright page is checked.
+  if (sure && clear && Math.abs(z) >= (by || z !== h.bar ? MARK : FINE) && (by ? hindi && z === h.bar : !startLangs().includes("ara"))) return say(by);
   const near = side ? (z < 0 ? [270, 90] : [90, 270]) : z < 0 ? [180, 0] : [0, 180], L = P.list, w = side ? c.width : c.height, k = side ? 0 : 1, bin = new Float64Array(21); for (const p of L) bin[Math.min(19, Math.floor(((p[k] + p[k + 2] / 2) / w) * 20))]++;
   let best = -1, at = 0; for (let i = 0; i <= 15; i++) { let n = 0; for (let j = i; j < i + 5; j++) n += bin[j]; if (n > best) { best = n; at = i; } }
   return { by: null, side: sure && side, ask: near, hindi, band: side ? [at / 20, 0, 5 / 20, 1] : [0, at / 20, 1, 5 / 20] };

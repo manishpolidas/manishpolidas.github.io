@@ -13,7 +13,7 @@ const ICONS = {
   initials: "M4 18L8 6l4 12M5.500 14h5M15 18V6h2.500a3 3 0 010 6H15M15 12h3a3 3 0 010 6h-3", date: "M4 5h16v15H4zM4 10h16M8 3v4M16 3v4", tick: "M4 13l5 5L20 6", cross: "M6 6l12 12M18 6L6 18", dot: "M12 8a4 4 0 100 8 4 4 0 000-8z", stamp: "M9 13c1-3-1-4-1-6a4 4 0 018 0c0 2-2 3-1 6h4v4H5v-4zM5 20h14",
   whiteout: "M4 15L14 5l6 6-8 8H8zM9 10l6 6M8 19h12", rect: "M4 6h16v12H4z", ellipse: "M12 5c5 0 9 3 9 7s-4 7-9 7-9-3-9-7 4-7 9-7z", line: "M5 19L19 5", arrow: "M5 19L19 5M10 5h9v9", pen: "M4 20l1-5L16 4l4 4L9 19z", hl: "M8 14l8-10 4 3-7 10zM8 14l5 3-2 2H7zM4 21h16", ul: "M7 4v7a5 5 0 0010 0V4M5 20h14", st: "M17 6c-2-3-10-3-10 1 0 5 10 3 10 8 0 5-9 5-11 1M3 12h18",
   flag: "M3 12l5-6h13v12H8zM12 12h6",
-  link: "M10 14a4 4 0 006 0l4-4a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-4 4a4 4 0 006 6l1-1", note: "M4 4h16v12h-9l-5 4v-4H4zM8 8h8M8 12h5", undo: "M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3", redo: "M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3", more: "M5 12h.01M12 12h.01M19 12h.01", left: "M20 12H5M11 6l-6 6 6 6", right: "M4 12h15M13 6l6 6-6 6", up: "M12 20V5M6 11l6-6 6 6", down: "M12 4v15M6 13l6 6 6-6", minus: "M5 12h14", plus: "M5 12h14M12 5v14", box: "M4 7h16v10H4zM7 12h10", check: "M4 4h16v16H4zM8 12l3 3 5-6", drop: "M3 6h18v12H3zM14 11l2.500 2.500L19 11", radio: "M12 4a8 8 0 100 16 8 8 0 000-16zM12 10a2 2 0 100 4 2 2 0 000-4z",
+  link: "M10 14a4 4 0 006 0l4-4a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-4 4a4 4 0 006 6l1-1", note: "M4 4h16v12h-9l-5 4v-4H4zM8 8h8M8 12h5", undo: "M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3", redo: "M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3", more: "M5 12h.01M12 12h.01M19 12h.01", left: "M20 12H5M11 6l-6 6 6 6", right: "M4 12h15M13 6l6 6-6 6", up: "M12 20V5M6 11l6-6 6 6", down: "M12 4v15M6 13l6 6 6-6", front: "M12 11l8 4-8 4-8-4zM12 8V2M9 5l3-3 3 3", behind: "M12 5l8 4-8 4-8-4zM12 16v6M9 19l3 3 3-3", minus: "M5 12h14", plus: "M5 12h14M12 5v14", box: "M4 7h16v10H4zM7 12h10", check: "M4 4h16v16H4zM8 12l3 3 5-6", drop: "M3 6h18v12H3zM14 11l2.500 2.500L19 11", radio: "M12 4a8 8 0 100 16 8 8 0 000-16zM12 10a2 2 0 100 4 2 2 0 000-4z",
 };
 export const icon = (id) => { const s = svg("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": id === "more" ? 3 : 1.7, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }); s.append(svg("path", { d: ICONS[id] || "" })); return s; };
 
@@ -254,12 +254,12 @@ export function editor(v, cfg) {
   ed.dup = () => { const o = get(); if (o) { stopEdit(); ed.add(ed.copyOf(o, o.p)); } };
   const order = (d) => { const o = get(), i = ed.objs.indexOf(o); if (!o) return; const a = ed.objs.filter((x) => x !== o); a.splice(d === Infinity ? a.length : d === -Infinity ? 0 : clamp(i + d, 0, a.length), 0, o); if (a.some((x, k) => x !== ed.objs[k])) { ed.objs = a; draw(); ed.commit(); } };
   ed.spread = async () => {
-    const o = get(); if (!o) return; stopEdit();
+    const o = held(); if (!o) return; stopEdit();
     const inp = el("input", { type: "text", placeholder: "all", "aria-label": "Pages", autocomplete: "off" }), bad = el("p.bad", { hidden: true, role: "alert" });
     const row = field("Pages", inp, "Such as 2-5, 8, last. Leave empty for every page."), pk = pickPages(inp, true); row.append(pk.box); pk.files([{ pdf: true, name: "this file", pages: v.n, js: v.doc }]);
     const ix = await dialog("Copy to other pages", el("div", {}, row, bad), [{ label: "Copy", value: () => { try { return pageList(inp.value, v.n); } catch (e) { bad.textContent = e.message; bad.hidden = false; return false; } } }, { label: "Cancel", ghost: true, value: () => null }]);
-    if (!ix) return; const to = [...new Set(ix)].filter((i) => i !== o.p);
-    ed.objs = [...ed.objs, ...to.map((p) => ed.copyOf(o, p, 0))]; draw(); ed.commit(); toast(`Copied to ${plural(to.length, "page")}.`);
+    if (!ix) return; const like = (q, i) => q.p === i && q.t === o.t && q.k === o.k && q.text === o.text && q.key === o.key && q.d === o.d && Math.hypot(q.x - o.x, q.y - o.y) + Math.abs(q.w - o.w) + Math.abs(q.h - o.h) < 1, to = [...new Set(ix)].filter((i) => i !== o.p && !ed.objs.some((q) => like(q, i))); if (!to.length) return by.hint("It is there already.", 2500);
+    ed.objs = [...ed.objs, ...to.map((p) => ed.copyOf(o, p, 0))]; draw(); ed.commit(); by.hint(`Copied to ${plural(to.length, "page")}.${to.some((i) => Math.abs(v.pages[i].w - v.pages[o.p].w) + Math.abs(v.pages[i].h - v.pages[o.p].h) > 2) ? " Some have another size, so look at those." : ""}`, 6000, true);
   };
 
   /* drawing */
@@ -297,7 +297,7 @@ export function editor(v, cfg) {
     if (o.t === "line") [...fr.children].forEach((n, i) => Object.assign(n.style, { left: o.pts[i][0] * z + "px", top: o.pts[i][1] * z + "px" }));
     fr.classList.toggle("seg", o.t === "line"); fr.classList.toggle("sm", small && o.t !== "line");
   }
-  const by = stepsBy(ed, v, { held, free, fit, group, commit: ed.commit, refresh: () => panel(), icon, handles: handlesOf, min: (o) => types[o.t]?.min || (o.t === "text" ? 6 : 3), base: (o) => BASE[o.fam || "sans"], lineBox: (a, b) => lineBox(a, b), frameOf: () => (held() && fr.isConnected ? fr : null) });
+  const by = stepsBy(ed, v, { held, free, fit, group, commit: ed.commit, refresh: () => panel(), icon, handles: handlesOf, min: (o) => types[o.t]?.min || (o.t === "text" ? 6 : 3), base: (o) => BASE[o.fam || "sans"], lineBox: (a, b) => lineBox(a, b), nodeOf: () => els.get(held()?.id), frameOf: () => (held() && fr.isConnected ? fr : null) });
   v.listen("zoom", frame);
 
   /* typing in place */
@@ -397,7 +397,7 @@ export function editor(v, cfg) {
       if (ed.tool === "select") { drag = { ...base, kind: e.pointerType === "mouse" ? "pan" : "tap", sx: S.scrollLeft, sy: S.scrollTop, cx: e.clientX, cy: e.clientY, on: !e.target.closest(".hit,.ln") }; if (drag.kind === "tap") return; e.preventDefault(); S.focus({ preventScroll: true }); return S.setPointerCapture(e.pointerId); }
       ed.pick(null); if (ed.tool === "edittext") v.text(p).then((t) => { if (!t.rows.length) toast("This page has no text to click: it is a picture. Use Whiteout and Add text instead."); }); return;
     } else if (T.how === "click") { drag = { ...base, kind: "click", cx: e.clientX, cy: e.clientY }; if (e.pointerType === "touch") return; }
-    else { drag = { ...base, kind: T.how, cx: e.clientX, cy: e.clientY, pts: [{ ...a, p: e.pointerType === "pen" ? e.pressure : 0, t: e.timeStamp }] }; if (T.how === "mark") v.text(p).then((t) => drag && (drag.t = t)); }
+    else { drag = { ...base, kind: T.how, on: !e.target.closest(".hit"), cx: e.clientX, cy: e.clientY, pts: [{ ...a, p: e.pointerType === "pen" ? e.pressure : 0, t: e.timeStamp }] }; if (T.how === "mark") v.text(p).then((t) => drag && (drag.t = t)); }
     e.preventDefault(); if (drag.kind !== "size" && drag.kind !== "move") S.focus({ preventScroll: true }); S.setPointerCapture(e.pointerId);
   });
   const box2 = (a, b, sq) => { let w = b.x - a.x, h = b.y - a.y; if (sq) { const m = Math.max(Math.abs(w), Math.abs(h)); w = Math.sign(w || 1) * m; h = Math.sign(h || 1) * m; } return { x: Math.min(a.x, a.x + w), y: Math.min(a.y, a.y + h), w: Math.abs(w), h: Math.abs(h) }; };
@@ -445,7 +445,7 @@ export function editor(v, cfg) {
     const d = { ...(def[ed.tool] || {}) };
     if (g.kind === "pen") { const s = spanOf(g.pts); ed.add({ t: "ink", nm: "Pen", p: p.i, x: s.x, y: s.y, w: Math.max(s.w, 1), h: Math.max(s.h, 1), bw: Math.max(s.w, 1), bh: Math.max(s.h, 1), d: shiftPath(strokePath(g.pts), s.x, s.y), ...d }, { pick: false }); }
     else if (g.kind === "line") { const b = g.b && far >= SLIP ? g.b : { x: Math.min(p.w, g.a.x + 90), y: g.a.y }; ed.add({ t: "line", nm: T.name, arrow: ed.tool === "arrow", p: p.i, ...lineBox(g.a, b), ...d }); }
-    else if (g.kind === "drag") { let r = g.r && g.r.w > 4 && g.r.h > 4 && (T.noclick || far >= SLIP) ? g.r : null; if (!r && T.noclick && !g.mid) return; const c = T.click || [120, 60]; r ||= { x: clamp(g.a.x - (T.click ? 0 : c[0] / 2), 0, Math.max(0, p.w - c[0])), y: clamp(g.a.y - c[1] / 2, 0, Math.max(0, p.h - c[1])), w: c[0], h: c[1] }; const o = ed.add(T.make ? T.make({ p: p.i, ...r, ...d }, ed) : { t: ed.tool === "whiteout" ? "rect" : ed.tool, nm: T.name, p: p.i, ...r, ...d }, { pick: !T.stay || T.keep }); if (o.t === "link") return ed.setTool("select"), askLink(o.id); }
+    else if (g.kind === "drag") { let r = g.r && g.r.w > 4 && g.r.h > 4 && (T.noclick || far >= SLIP) ? g.r : null; if (!r && T.noclick && !g.mid) return g.on && by.hint("Drag over what should go.", 6000, { label: "Put a box here", run: () => { drag = { ...g, mid: true }; up({ type: "pointerup", pointerId: g.id, clientX: g.cx, clientY: g.cy }); by.see(); } }); const c = T.click || [120, 60]; r ||= { x: clamp(g.a.x - (T.click ? 0 : c[0] / 2), 0, Math.max(0, p.w - c[0])), y: clamp(g.a.y - c[1] / 2, 0, Math.max(0, p.h - c[1])), w: c[0], h: c[1] }; const o = ed.add(T.make ? T.make({ p: p.i, ...r, ...d }, ed) : { t: ed.tool === "whiteout" ? "rect" : ed.tool, nm: T.name, p: p.i, ...r, ...d }, { pick: !T.stay || T.keep }); if (o.t === "link") return ed.setTool("select"), askLink(o.id); }
     else if (g.kind === "mark") { if (far < SLIP) return void word(p, g.a, d); const rs = g.rects || (g.r && g.r.w > 4 ? [[g.r.x, ed.tool === "hl" ? g.r.y : g.a.y - 12, g.r.w, ed.tool === "hl" ? Math.max(g.r.h, 8) : 13]] : null); if (rs) mark(p, rs, d); }
     if (!T.stay) ed.setTool("select", true); by.see();
   };
@@ -562,7 +562,7 @@ export function editor(v, cfg) {
     if (!o && /^(click|drag|line)$/.test(tools[id].how) && id !== "flag") res.push(el("button.btn.ghost.small", { type: "button", onclick: middle }, "Put one in the middle"));
     if (o) {
       const b = (l, t, f) => el("button.ib", { type: "button", "aria-label": l, title: l, onclick: f }, t);
-      res.push(el("i.sp"), o.t === "text" && el("button.btn.ghost.small", { type: "button", onclick: () => edit(o.id) }, "Type"), !o.cov && b("Duplicate", "⧉", ed.dup), v.n > 1 && !o.cov && el("button.btn.ghost.small", { type: "button", onclick: ed.spread }, "Copy to pages"), !cfg.flat && b("Bring forward", "▲", () => order(1)), !cfg.flat && b("Send back", "▼", () => order(-1)), b("Delete", "✕", () => ed.del()));
+      res.push(el("i.sp"), o.t === "text" && el("button.btn.ghost.small", { type: "button", onclick: () => edit(o.id) }, "Type"), !o.cov && b("Duplicate", "⧉", ed.dup), v.n > 1 && !o.cov && el("button.btn.ghost.small.ndg-cp", { type: "button", onclick: ed.spread }, "Copy to pages"), !cfg.flat && b("Bring forward", icon("front"), () => order(1)), !cfg.flat && b("Send back", icon("behind"), () => order(-1)), b("Delete", "✕", () => ed.del()));
     }
     const sub = o ? o.id : id; if (sub !== panel.sub) { panel.sub = sub; panel.at = touched(); }
     ph.replaceChildren(el("b", {}, o ? nameOf(o) : tools[id].name), " ", o ? "" : tools[id].hint || ""); pr.replaceChildren(...res.flat(2).filter(Boolean)); by.show();
@@ -595,6 +595,7 @@ export function editor(v, cfg) {
   v.listen("end", () => { document.removeEventListener("keydown", key); document.removeEventListener("paste", paste); for (const a of Object.values(ed.assets)) URL.revokeObjectURL(a.url); });
   ed.box = el("div.ed", {}, el("div.ed-tools", {}, top, extra, prop, file), v.box);
   prop.addEventListener("click", (e) => { if (e.detail && again(panel.at)) { e.preventDefault(); e.stopPropagation(); } else by.guard(e); }, true);
+  for (const n of [top, extra]) n.addEventListener("click", by.guard, true);
   bar(); draw(); panel(); by.start();
   return ed;
 }

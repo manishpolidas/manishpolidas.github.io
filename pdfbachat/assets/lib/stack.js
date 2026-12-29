@@ -16,7 +16,7 @@ const names = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" 
 export const sorts = { name: (ps) => [...ps].sort(byName), time: (ps) => [...ps].sort((a, b) => (a.t || Infinity) - (b.t || Infinity) || byName(a, b)) };
 
 /* ---------- The list for sorting ---------- */
-/** k: {ul, papers(): the list as it is, set(list): a new order that counts at once, done(), undo(text, run)} */
+/** k: {ul, papers(): the list as it is, set(list): a new order that counts at once, done(), undo(text, run), name(text): shortened in the middle} */
 export function stack(k) {
   const live = el("p.vh", { role: "status" }), hint = el("p.small", { hidden: true }, "By the time saved in the file. It can differ from when the photo was taken.");
   const quick = (t, how) => el("button.btn.ghost.small", { type: "button", onclick: () => {
@@ -38,7 +38,7 @@ export function stack(k) {
     k.ul.replaceChildren(...l.map((p, i) => {
       const nm = p.f.name, off = (b) => (b ? "true" : null), arrow = (t, part, to, stop) => el("button.ib", { type: "button", "aria-label": `${t} ${nm}`, "aria-disabled": off(stop), onclick: () => !stop && go(p, to, part) }, part === 1 ? "↑" : "↓");
       const grip = el("button.ds-grip", { type: "button", "aria-label": `Move ${nm}, ${i + 1} of ${n}. Use the arrow keys`, onpointerdown: (e) => drag(e, p, i), onkeydown: (e) => { const to = { ArrowUp: i - 1, ArrowDown: i + 1, Home: 0, End: n - 1 }[e.key]; if (to == null || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); go(p, to, 0); } }, el("i", { "aria-hidden": "true" }));
-      return el("li.ds-li" + (p.off ? ".ds-off" : "") + (p === last ? ".ds-last" : ""), {}, grip, el("b.ds-n", { "aria-hidden": "true" }, String(i + 1)), p.pic, el("div.ds-mid", {}, el("span", {}, nm, el("small", {}, p.off ? size(p.f.size) + ", not ticked" : size(p.f.size))), n > 5 && i > 1 && el("button.lnk.ds-up", { type: "button", "aria-label": `To the top: ${nm}`, onclick: () => go(p, 0, 0) }, "To the top")), el("div.ds-ud", {}, arrow("Up:", 1, i - 1, !i), arrow("Down:", 2, i + 1, i === n - 1)));
+      return el("li.ds-li" + (p.off ? ".ds-off" : "") + (p === last ? ".ds-last" : ""), {}, grip, el("b.ds-n", { "aria-hidden": "true" }, String(i + 1)), p.pic, el("div.ds-mid", {}, el("span", {}, k.name(nm), el("small", {}, p.off ? size(p.f.size) + ", not ticked" : size(p.f.size))), n > 5 && i > 1 && el("button.lnk.ds-up", { type: "button", "aria-label": `To the top: ${nm}`, onclick: () => go(p, 0, 0) }, "To the top")), el("div.ds-ud", {}, arrow("Up:", 1, i - 1, !i), arrow("Down:", 2, i + 1, i === n - 1)));
     })); k.ul.scrollTop = was;
   }
   const pos = () => scrollY + k.ul.scrollTop;

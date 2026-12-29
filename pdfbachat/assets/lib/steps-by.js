@@ -24,6 +24,8 @@ const show = (v, p, fine) => (inches(p) ? String(Math.round((v / 72) * 100) / 10
 export const number = (s) => { const t = String(s).trim().replace(/\p{Nd}/gu, (c) => { const k = c.codePointAt(0); let n = 0; while (n < 9 && /\p{Nd}/u.test(String.fromCodePoint(k - n - 1))) n++; return n; }).replace(/[,\u066B]/, "."); return /^\d*\.?\d+$/.test(t) ? +t : NaN; };
 /** Things that stand on a line and keep their foot there when they grow. */
 const standing = (o) => o.t === "img" || o.t === "stamp" || !!o.solid || /^f(text|drop)$/.test(o.k);
+/** On a computer the row starts with two buttons. Once opened it stays open. */
+const KEEP = "pb-moves", wasOpen = () => { try { return localStorage.getItem(KEEP) === "1"; } catch { return false; } }, keepOpen = (on) => { try { on ? localStorage.setItem(KEEP, "1") : localStorage.removeItem(KEEP); } catch {} };
 let size = 1, told = false; // the step, and the hint about the arrow keys, for this visit
 
 /* ---------- A line on the page near the tap, seen in the drawn picture, so it is found in scans too ---------- */
@@ -47,7 +49,7 @@ function lineNear(p, x, y, w) {
 /** api: {held, free, fit, group, handles, min, turn, lineBox, base, icon, isAim} from the editor. -> {head: for the settings bar, say, show, sync, moved, ...} */
 export function stepsBy(ed, v, api) {
   const { held, icon } = api, S = v.stage, col = S.parentNode, nav = col.lastChild;
-  let end = null, face = "main", id = null, foot = null, from = null, moves = 0, busyT, noteT, lineT, quiet = 0;
+  let end = null, face = "main", id = null, foot = null, mode = "", wide = wasOpen(), via = false, skip = false, from = null, moves = 0, busyT, noteT, lineT, quiet = 0;
   const pageOf = (o) => v.pages[o.p], step = (o) => STEPS[+inches(pageOf(o))][size];
   const voice = el("p.vh", { role: "status" }), tell = (t) => { clearTimeout(busyT); busyT = setTimeout(() => { voice.textContent = ""; voice.textContent = t; }, 150); };
 
@@ -100,8 +102,8 @@ export function stepsBy(ed, v, api) {
   /** The thing stays in view: over the row on a phone, and inside the part of the pages that is on screen. */
   function see(twice) {
     const o = held(), f = api.frameOf(); if (!o || !f) return;
-    const s = S.getBoundingClientRect(), r = f.getBoundingClientRect(), bar = document.querySelector("#tool .run")?.getBoundingClientRect(), low = Math.min(s.bottom, foot && !row.hidden ? row.getBoundingClientRect().top : innerHeight, bar?.height && bar.top > 0 ? bar.top : innerHeight) - 8, high = Math.max(s.top, 0) + 8;
-    if (low - high < 120 && !twice && innerHeight > 560) { ed.box.scrollIntoView({ block: "start" }); return see(true); } // the pages were out of the window
+    const s = S.getBoundingClientRect(), r = f.getBoundingClientRect(), bar = document.querySelector("#tool .run")?.getBoundingClientRect(), low = Math.min(s.bottom, foot && !row.hidden ? row.getBoundingClientRect().top : innerHeight, bar?.height && bar.top > 0 ? bar.top : innerHeight) - 8, bars = ed.box.firstChild.getBoundingClientRect(), high = Math.max(s.top, bars.bottom, 0) + 8, up = mode === "low" && ed.box.getBoundingClientRect().top > 8;
+    if ((low - high < 120 || up) && !twice) { ed.box.scrollIntoView({ block: "start" }); return see(true); } // the pages were out of the window
     if (low - high < 40) return; const dy = r.height > low - high ? (r.bottom < high + 20 || r.top > low - 20 ? r.top - high : 0) : r.bottom > low ? r.bottom - low : r.top < high ? r.top - high : 0, l = s.left + 8, w = S.clientWidth - 16, dx = r.width > w ? 0 : r.right > l + w ? r.right - l - w : r.left < l ? r.left - l : 0;
     if (dy) S.scrollTop += dy; if (dx) S.scrollLeft += dx;
   }
@@ -110,7 +112,7 @@ export function stepsBy(ed, v, api) {
   const note = el("div.ndg-note", { hidden: true }); col.append(note);
   function hint(t, ms = 6000, undo) {
     clearTimeout(noteT); const f = api.frameOf()?.getBoundingClientRect(), s = S.getBoundingClientRect(), high = f && f.top + f.height / 2 > (s.top + Math.min(s.bottom, innerHeight)) / 2, c = col.getBoundingClientRect();
-    note.replaceChildren(...[el("span", {}, t), undo && el("button.lnk", { type: "button", onclick: () => { ed.undo(); hint("Put back.", 1600); } }, "Undo")].filter(Boolean)); note.hidden = false;
+    note.replaceChildren(...[el("span", {}, t), undo && el("button.lnk", { type: "button", onclick: () => { if (undo.run) { note.hidden = true; return undo.run(); } ed.undo(); hint("Put back.", 1600); } }, undo.label || "Undo")].filter(Boolean)); note.hidden = false;
     Object.assign(note.style, high ? { top: Math.max(0, -c.top) + 8 + "px", bottom: "auto" } : { top: "auto", bottom: Math.max(c.bottom - s.bottom, c.bottom - innerHeight + 100, foot && !row.hidden ? c.bottom - row.getBoundingClientRect().top : 0) + 8 + "px" });
     tell(t); noteT = setTimeout(() => (note.hidden = true), ms);
   }
@@ -120,42 +122,43 @@ export function stepsBy(ed, v, api) {
   const pic = (i, t, name, f) => el("button.ndg-b", { type: "button", "aria-label": name, title: name, onclick: f }, icon(i), el("span", {}, t)), btn = (t, f, at = {}) => el("button.ndg-t", { type: "button", ...at, onclick: f }, t);
   const move = (dx, dy) => () => act(`move${dx},${dy}`, (o) => moving(o, dx, dy), where), grow = (d) => () => act("size" + d, (o) => sizing(o, d), big);
   const B = { l: pic("left", "Left", "Move left", move(-1, 0)), u: pic("up", "Up", "Move up", move(0, -1)), d: pic("down", "Down", "Move down", move(0, 1)), r: pic("right", "Right", "Move right", move(1, 0)), s: pic("minus", "Smaller", "Smaller", grow(-1)), g: pic("plus", "Larger", "Larger", grow(1)), ok: pic("tick", "Done", "Done", done) };
-  const to = btn("Move to", () => aim()), st = btn("", () => { size = (size + 1) % 3; sync(); tell(st.textContent); }), more = btn("More", () => turn("more"), { "aria-expanded": "false" });
-  const main = el("div.ndg-f", {}, el("div.ndg-7", {}, Object.values(B)), el("div.ndg-3", {}, to, st, more));
+  const to = btn("Move to", () => aim()), st = btn("", () => { size = (size + 1) % 3; sync(); tell(st.textContent); }), more = btn("More moves", () => turn("more"), { "aria-expanded": "false" });
+  const unfold = btn("Move with buttons", () => { wide = true; keepOpen(true); from = touched(); sync(); B.l.focus({ preventScroll: true }); });
+  B.ok.classList.add("ndg-ok"); const seven = el("div.ndg-7", {}, B.l, B.u, B.d, B.r, B.s, B.g), three = el("div.ndg-3", {}, to, unfold, st, more, B.ok), main = el("div.ndg-f", {}, seven, three);
   const spin = (d) => () => act("turn" + d, (o) => ({ r: ((((o.r || 0) + d * DEG[size]) % 360) + 360) % 360 }), (o) => `Turned ${Math.round(o.r)} degrees`);
   const M = {
     tl: btn("Turn left", spin(-1)), tr: btn("Turn right", spin(1)), lv: btn("Level", () => { act("level", () => ({ r: 0 }), () => "Level"); }),
     mid: btn("To the middle", () => act("middle", (o) => { const b = around(o), x = o.x + (pageOf(o).w - b.w) / 2 - b.x; return { x }; }, (o) => `In the middle, ${where(o)}`)),
     end: btn("", () => { end = end == null ? 0 : end === 0 ? 1 : null; sync(); tell(M.end.textContent); const o = held(); if (end != null) lines(o); }),
-    all: btn("Same place on all pages", everywhere), ex: btn("Exact size", exact), back: btn("Back", () => turn("main", more)),
+    all: btn("Copy to pages", () => ed.spread()), ex: btn("Exact size", exact), few: btn("Fewer buttons", () => { wide = false; keepOpen(false); turn("main", unfold); }), back: btn("Back", () => turn("main", more)),
   };
   const extra = el("div.ndg-f.ndg-w", { hidden: true }, Object.values(M));
   const said = el("p.ndg-say"), un = btn("Undo", () => { if (moves > 0) { moves--; ed.undo(); said.textContent = "Tap where it should go."; tell("Put back."); sync(); see(); } }), keep = btn("Cancel", () => turn("main", to));
-  const page = (d) => () => S.scrollBy({ top: d * S.clientHeight * 0.6 });
+  const page = (d) => () => S.scrollBy({ top: d * (innerHeight < 480 ? 140 : S.clientHeight * 0.6) });
   const goes = el("div.ndg-f.ndg-w", { hidden: true }, said, un, btn("Show higher", page(-1)), btn("Show lower", page(1)), keep);
   const row = el("div.ndg", { role: "group", "aria-label": "Move and size without dragging", hidden: true }, main, extra, goes);
   const FACE = { main, more: extra, aim: goes };
   /** Taps on something that has only just come up under the finger do not count. */
   const guard = (e) => { if (e.detail && again(from)) { e.preventDefault(); e.stopPropagation(); } };
 
-  function turn(f, focus) { if (f === face) return; face = f; from = touched(); for (const k in FACE) FACE[k].hidden = k !== f; more.setAttribute("aria-expanded", String(f === "more")); S.classList.toggle("ndg-aim", f === "aim"); sync(); if (focus) focus.focus({ preventScroll: true }); else (f === "more" ? extra.querySelector("button:not([hidden])") : f === "aim" ? keep : null)?.focus({ preventScroll: true }); }
+  function turn(f, focus) { if (f === face) return; face = f; from = touched(); for (const k in FACE) FACE[k].hidden = k !== f; more.setAttribute("aria-expanded", String(f === "more")); S.classList.toggle("ndg-aim", f === "aim"); ed.box.classList.toggle("ndg-m", f === "more"); ed.box.classList.toggle("ndg-go", f === "aim"); sync(); requestAnimationFrame(() => see()); if (focus) focus.focus({ preventScroll: true }); else (f === "more" ? extra.querySelector("button:not([hidden])") : f === "aim" ? keep : null)?.focus({ preventScroll: true }); }
   function done() { turn("main"); end = null; api.free(); S.focus({ preventScroll: true }); }
   function sync() {
     const o = held(); if (!o || row.hidden) return; const some = [[B.l, moving(o, -1, 0)], [B.u, moving(o, 0, -1)], [B.d, moving(o, 0, 1)], [B.r, moving(o, 1, 0)], [B.s, sizing(o, -1)], [B.g, sizing(o, 1)]]; for (const [b, c] of some) off(b, !c);
     const t = "Step: " + step(o)[1]; if (st.textContent !== t) st.textContent = t; const hs = api.handles(o), rot = hs.includes("rot");
-    M.tl.hidden = M.tr.hidden = !rot; M.lv.hidden = !rot; off(M.lv, !o.r); M.end.hidden = o.t !== "line"; M.end.textContent = end == null ? "Moves: whole line" : end === 0 ? "Moves: first end" : "Moves: other end"; M.all.hidden = v.n < 2 || !!o.cov; M.ex.hidden = !hs.length || o.t === "line"; off(un, moves < 1);
+    M.tl.hidden = M.tr.hidden = !rot; M.lv.hidden = !rot; off(M.lv, !o.r); M.end.hidden = o.t !== "line"; M.end.textContent = end == null ? "Moves: whole line" : end === 0 ? "Moves: first end" : "Moves: other end"; M.all.hidden = mode !== "foot" || v.n < 2 || !!o.cov; M.few.hidden = mode !== "top"; const folded = mode === "top" && !wide; seven.hidden = st.hidden = more.hidden = B.ok.hidden = folded; unfold.hidden = !folded; M.ex.hidden = !hs.length || o.t === "line"; off(un, moves < 1);
     api.frameOf()?.querySelectorAll(".h-p0,.h-p1").forEach((h) => h.classList.toggle("ndg-e", h.dataset.h === "p" + end));
   }
-  /** Where the row stands: on a phone in place of the page buttons, else in the bar of settings. */
+  /** Where the row stands: on a phone in place of the page buttons ("foot"), on a phone held sideways in place of the settings ("low"), else in the bar of settings ("top"). */
   function place() {
-    const f = matchMedia("(max-width:640px)").matches || (ed.box?.clientWidth || 999) < 740 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--z")) || 1); if (f === foot) return; foot = f; const hot = row.contains(document.activeElement) ? document.activeElement : null;
-    f ? nav.before(row) : head.append(row); ed.box.classList.toggle("ndg-top", !f); nav.classList.toggle("ndg-off", f && !row.hidden); hot?.focus({ preventScroll: true });
+    const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--z")) || 1, m = innerHeight < 480 ? "low" : matchMedia("(max-width:640px)").matches || (ed.box?.clientWidth || 999) < 800 * z ? "foot" : "top"; if (m === mode) return; mode = m; foot = m === "foot"; const hot = row.contains(document.activeElement) ? document.activeElement : null;
+    foot ? nav.before(row) : head.append(row); for (const k of ["top", "foot", "low"]) ed.box.classList.toggle("ndg-" + k, k === m); nav.classList.toggle("ndg-off", foot && !row.hidden); sync(); hot?.focus({ preventScroll: true }); if (!row.hidden) requestAnimationFrame(() => see());
   }
   /** Called whenever another thing, or none, is in hand. */
   function show1() {
-    const o = held(), now = o ? o.id : null; if (now === id) return sync(); const was = id; id = now; end = null; from = touched(); moves = 0; if (face !== "main") { face = "main"; for (const k in FACE) FACE[k].hidden = k !== "main"; S.classList.remove("ndg-aim"); more.setAttribute("aria-expanded", "false"); }
+    const o = held(), now = o ? o.id : null; if (now === id) return sync(); const was = id; id = now; end = null; from = touched(); moves = 0; if (face !== "main") { face = "main"; for (const k in FACE) FACE[k].hidden = k !== "main"; S.classList.remove("ndg-aim"); ed.box.classList.remove("ndg-m", "ndg-go"); more.setAttribute("aria-expanded", "false"); }
     if (!o && row.contains(document.activeElement)) S.focus({ preventScroll: true });
-    place(); row.hidden = !o; nav.classList.toggle("ndg-off", !!foot && !!o); if (foot && o) { const b = document.querySelector("#tool .run"); row.style.bottom = b ? b.offsetHeight + "px" : 0; } if (!o) { gx.remove(); gy.remove(); return; } sync();
+    place(); row.hidden = !o; ed.box.classList.toggle("ndg-on", !!o); nav.classList.toggle("ndg-off", !!foot && !!o); if (foot && o) { const b = document.querySelector("#tool .run"); row.style.bottom = b ? b.offsetHeight + "px" : 0; } if (!o) { gx.remove(); gy.remove(); return; } sync();
     if (!was && !told && matchMedia("(hover:hover) and (pointer:fine)").matches) { told = true; hint("The arrow keys move it, with Shift further."); }
   }
 
@@ -187,11 +190,6 @@ export function stepsBy(ed, v, api) {
   for (const k of ["click", "dblclick"]) S.addEventListener(k, (e) => { if (performance.now() - spent < 700 && face === "aim") { e.stopPropagation(); e.preventDefault(); } }, true);
 
   /* ---------- More ---------- */
-  function everywhere() {
-    ed.stopEdit(); const o = held(); if (!o) return; const like = (q, i) => q.p === i && q.t === o.t && q.k === o.k && q.text === o.text && q.key === o.key && q.d === o.d && Math.hypot(q.x - o.x, q.y - o.y) + Math.abs(q.w - o.w) < 1, to = v.pages.map((p) => p.i).filter((i) => i !== o.p && !ed.objs.some((q) => like(q, i)));
-    if (!to.length) return hint("It is on every page already.", 2500);
-    for (const i of to) ed.objs = [...ed.objs, ed.copyOf(o, i, 0)]; const small = to.some((i) => Math.abs(v.pages[i].w - pageOf(o).w) + Math.abs(v.pages[i].h - pageOf(o).h) > 2); ed.put(o.id, {}); api.commit(); hint(`Copied to ${to.length} more ${to.length > 1 ? "pages" : "page"}.${small ? " Some have another size, so look at those." : ""}`, 6000, true);
-  }
   async function exact() {
     ed.stopEdit(); const o = held(); if (!o) return; const p = pageOf(o), u = inches(p) ? 72 : MM, text = o.t === "text", lock = /^(img|ink|sym)$/.test(o.t), show2 = (x) => String(Math.round((x / u) * 100) / 100);
     const inp = (val) => el("input", { type: "text", inputmode: "decimal", autocomplete: "off", value: val }), w = inp(show2(o.w)), h = inp(text ? String(o.size) : show2(o.h)), bad = el("p.bad", { hidden: true, role: "alert" });
@@ -206,7 +204,11 @@ export function stepsBy(ed, v, api) {
   }
 
   ed.onchange(() => { if (note.querySelector("button")) note.hidden = true; }); // its "Undo" would take back something else now
+  /* Tab goes from the thing to its row, and from the end of the row on to what comes after the thing. */
+  const keys = () => [...row.querySelectorAll("button")].filter((b) => b.offsetWidth);
+  S.addEventListener("keydown", (e) => { const o = held(), n = e.target; if (e.key !== "Tab" || e.shiftKey || !o || n.oid !== o.id || skip || row.hidden) return; e.preventDefault(); e.stopPropagation(); via = true; keys()[0].focus({ preventScroll: true }); });
+  row.addEventListener("keydown", (e) => { if (e.key !== "Tab" || !via) return; const l = keys(), n = api.nodeOf(); if (!n || document.activeElement !== (e.shiftKey ? l[0] : l.at(-1))) return; if (e.shiftKey) { e.preventDefault(); via = false; return n.focus({ preventScroll: true }); } via = false; skip = true; n.focus({ preventScroll: true }); setTimeout(() => (skip = false)); }); // the browser itself then goes on from the thing
   const head = el("div.ndg-head"); for (const n of [nav, row]) n.addEventListener("click", guard, true);
-  const ro = new ResizeObserver(() => { place(); }); v.listen("end", () => { ro.disconnect(); clearTimeout(noteT); clearTimeout(lineT); clearTimeout(busyT); });
+  const ro = new ResizeObserver(() => { place(); }), turned = () => place(); addEventListener("resize", turned); v.listen("end", () => { removeEventListener("resize", turned); ro.disconnect(); clearTimeout(noteT); clearTimeout(lineT); clearTimeout(busyT); });
   return { head, voice, guard, show: show1, sync, see, hint, start: () => ro.observe(ed.box), get aiming() { return face === "aim"; }, cancel: () => turn("main", to), changed: () => (from = touched()) };
 }

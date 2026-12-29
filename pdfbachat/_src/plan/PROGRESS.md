@@ -25,7 +25,8 @@ Rules: our own code only, no outside service, no other PDF site named, no pull r
 - Round 19: 25, 39, 50, 183 are live. 139 tools, 96 ideas. 152 goes live with round 20.
 - Round 20: 51, 64, 80 are live. 141 tools, 99 ideas.
 - Round 21, first part: 71, 75, 152 are live. 142 tools, 102 ideas.
-- Round 21, second part: 82, 87, 95, 189, 192 are being built.
+- Round 21, second part, with 115 and 194 of round 22: 87, 115, 189, 192, 194 are live. 143 tools, 107 ideas.
+- 82, 95 (round 21) and 114, 122, 101 (round 22) are being built or next.
 - 29 Dec 2026: the owner wants a new name (Foldzi, Papoodle, Fixapage, Foldadoc, Docmuffin were offered, .com free that day) and an international market. No choice yet. New designs must work in every country.
 - Rounds 7 to 12: designer notes in notes/.
 

@@ -1,0 +1,16 @@
+/* Collect pages by word: ticks beside the matches, the bar with the button, and what is said about the result */
+.gth-li{display:grid;grid-template-columns:44px minmax(0,1fr);border-bottom:1px solid var(--hair)}.gth-li .sm-row{border-bottom:0}.gth-t{display:grid;justify-items:center;align-items:start;padding-top:11px;min-height:48px;cursor:pointer}
+.gth-all{display:flex;gap:9px;align-items:center;min-height:44px;padding-inline-start:9px;font-weight:600;cursor:pointer}.gth-all input:indeterminate{background:var(--acc);border-color:var(--acc)}.gth-all input:indeterminate:before{transform:none;clip-path:inset(40% 10%)}
+.gth-top{margin:14px 0 0;font-weight:600;overflow-wrap:anywhere}.gth-top[hidden],.gth-top>[hidden]{display:none}.gth-top p{margin:0}.gth-top .gth-all{padding-inline-start:0}
+.gth-bar>.btn{gap:.28em}.gth-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;grid-column:1/-1}.gth-bar[hidden]{display:none}.gth-bar p{margin:0}.gth-bar .meter{grid-column:1/-1;margin:0}.gth-say b{display:block;font-size:18px;line-height:1.25}.gth-say span{display:block;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.gth-warn{grid-column:1/-1;justify-self:start;min-height:44px;padding:0;border:0;background:none;color:inherit;font-size:15px;line-height:1.3;text-align:start;cursor:pointer}.gth-warn[hidden]{display:none}.gth-warn b{font-weight:600;text-decoration:underline;text-underline-offset:3px}.gth-warn:after{content:" \2191";content:" \2191"/""}
+.gth-opts{margin:14px 0 0}
+.gth-w{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;margin:0 0 8px;max-width:520px}.gth-w input{height:48px}.gth-w .ib{width:44px;height:48px}.gth-how{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 8px}.gth-how select{width:auto;height:48px}.gth-how .btn{min-height:44px}
+/* The pictures of the result float, and must not push the bar below aside. */
+.gth-res{display:flow-root}
+.gth-done ul{margin:4px 0 10px;padding-inline-start:20px;overflow-wrap:anywhere}.acts+.gth-done{margin-top:14px}.gth-miss{margin:10px 0;padding:8px 14px;background:var(--bg);border-inline-start:4px solid var(--warn);border-radius:var(--br)}.gth-miss p{margin:2px 0}.gth-from{max-height:300px;overflow:auto}
+.sm-now:not(:has(>:not([hidden]))){display:none}
+@media(min-width:641px){.sm-bar>input::placeholder{color:transparent}}
+@media(max-width:640px){.gth-li b:has(>.vh:only-child){display:contents}.gth-li .vh+small{margin:0}.sm-bar>label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.gth-bar{gap:0 10px}.run .gth-bar>.btn{padding:0 18px;font-size:17px;min-height:48px}.gth-bar>.btn span,.gth-warn span{display:none}.gth-say b{font-size:16px}}
+.sm-bar{container:gthbar/inline-size}
+@container gthbar (min-width:800px){.gth-bar{grid-template-columns:auto minmax(0,1fr) auto}.gth-warn{grid-column:2;grid-row:1;justify-self:end}.gth-bar>.btn{grid-column:3;grid-row:1}}

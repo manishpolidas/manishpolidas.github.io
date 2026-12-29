@@ -3,7 +3,7 @@ import { $, $$, el, L, openJs, render, size, plural, uid } from "./lib/core.js";
 import * as ui from "./lib/ui.js";
 const { handTo, handed, toast } = ui, store = ui.desk; // store is missing for a few minutes after an update, when an older ui.js is still cached
 const base = document.documentElement.dataset.base, desk = $("#desk"), paper = $("#paper"), pick = $("#pick"), say = $("#hand"), fine = matchMedia("(hover:hover) and (pointer:fine)").matches, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-let papers = [], held = null, ghost = null;
+let papers = [], held = null, ghost = null, tasks;
 
 /* What each tool can open, by kind of file. Kinds not named here go to any tool in ANY. */
 const EXT = { pdf: "pdf", jpg: "pic", jpeg: "pic", png: "pic", webp: "pic", gif: "pic", bmp: "pic", svg: "pic", heic: "pic", avif: "pic", docx: "word", xlsx: "excel", pptx: "slides", csv: "csv", tsv: "csv", html: "html", htm: "html", md: "md", txt: "txt", epub: "epub", mp3: "sound", m4a: "sound", wav: "sound", ogg: "sound", webm: "sound" };
@@ -48,7 +48,7 @@ let all = false;
 function state() {
   const ps = on(); try { sessionStorage["pb-off"] = JSON.stringify(papers.filter((p) => p.off).map((p) => p.key)); } catch {}
   for (const a of $$(".tools9 a")) a.classList.toggle("no", !!ps.length && !ps.some((p) => takes(a.dataset.t, p.k)));
-  fits(); hint(); said();
+  fits(); hint(); said(); tasks?.(ps.map((p) => p.k));
 }
 function offs() { try { return JSON.parse(sessionStorage["pb-off"] || "[]"); } catch { return []; } }
 
@@ -223,6 +223,9 @@ $("#sample").onclick = async (e) => {
   } catch (x) { console.error(x); toast("The sample did not open. Check your connection and try again."); }
   e.target.disabled = false;
 };
+
+/* "What do you need to do?" shows only what suits the papers. Without it the rows still work as plain links. */
+import("./tasks.js").then((m) => { tasks = m.start(takes); tasks(on().map((p) => p.k)); }).catch((e) => console.warn(e?.message || e));
 
 /* Drawers open from links such as #organise */
 const open = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d?.matches?.(".drawers details")) { d.open = true; d.scrollIntoView(); } };

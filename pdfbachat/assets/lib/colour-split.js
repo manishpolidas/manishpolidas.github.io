@@ -1,6 +1,6 @@
 // "Split colour and black pages": one file for the colour printer, one for the black one, and a slip that tells how to put the two stacks of paper together again.
 // Printed on both sides, two pages share a sheet, so whole sheets move and never single pages. What counts as colour: colour-pages.js. Look: colour-split.css.
-import { L, el, openLib, visualSize, drawLine, measure, out, stem, UserError } from "./core.js";
+import { L, el, openLib, visualSize, drawLine, measure, out, stem } from "./core.js";
 import { results, trackLate } from "./ui.js";
 import { shell, button, choice, job, meter, put, tool } from "./kit.js";
 import { carry, pruneFields, saveBare, SIZES } from "./ops-pages.js";
@@ -92,7 +92,7 @@ function mount(root) {
   function draw(say) {
     const st = state(), two = st.runs.length > 1; count(done ? st : null); if (!done) return; const n = ps.length;
     [...list.children].forEach((li, i) => {
-      const c = st.in[i], mate = both ? st.sheets[i >> 1].pages.find((p) => p !== i) : undefined, word = !c ? "Black" : ask[i] ? (ps[i].kind === "little" ? "Little colour" : "Colour") : `With page ${num(mate + 1)}`, b = li.firstChild; li.className = c ? "cs-c" : "cs-b"; li.classList.toggle("cs-last", !!both && i % 2 === 1);
+      const c = st.in[i], mate = both ? st.sheets[i >> 1].pages.find((p) => p !== i) : undefined, word = !c ? "Black" : ask[i] ? (ps[i].kind === "little" ? "Little colour" : "Colour") : `With page ${num(mate + 1)}`, b = li.firstChild; li.className = c ? "cs-c" : "cs-b";
       put(b.lastChild, dot(c ? "colour" : "black"), el("b", {}, word)); b.setAttribute("aria-label", `Page ${num(i + 1)}: ${word}. In the ${c ? "colour" : "black"} stack. Move ${mate == null ? "it" : `it and page ${num(mate + 1)}`} to the ${c ? "black" : "colour"} stack`); b.title = `Move to the ${c ? "black" : "colour"} stack`;
     });
     const little = ps.map((p, i) => i).filter((i) => ps[i].kind === "little"), yes = little.length && little.every((i) => !ask[i]), no = little.length && little.every((i) => ask[i]);

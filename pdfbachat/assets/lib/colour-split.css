@@ -11,3 +11,4 @@
 @media(max-width:640px){.cs-pages{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cs-p{padding:5px}.cs-pic,.cs-pic img{height:auto;max-height:120px}.cs-pic{height:120px}.cs-w{flex-direction:column;align-items:flex-start;gap:3px;font-size:14px}}
 html[data-size] .cs-w{flex-direction:column;align-items:flex-start}html[data-size="2"] .cs-pages{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}html[data-size="2"] .cs .tools .btn{width:100%}
 html[data-look=strong] .cs-c .cs-p{box-shadow:inset 0 0 0 5px var(--acc)}html[data-look=strong] .cs-dot{border:2px solid #000}
+@media(max-width:640px){html[data-look=strong] .cs-p{padding:9px}}

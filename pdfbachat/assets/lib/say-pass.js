@@ -25,7 +25,7 @@ export async function suggest({ fields, not = () => [], files = () => 1, show, n
   if (!safe()) return null; const [{ choice, button }, { default: words }] = await Promise.all([import("./kit.js"), import("./say-words.js")]);
   let kind = "words", pw = ""; try { if (localStorage.getItem(KEY) === "numbers") kind = "numbers"; } catch { /* starts with words */ }
   const face = el("div.sp-face", { role: "status" }), how = el("p.small"), all = el("p.sp-all"), both = fields.length > 1;
-  const fresh = () => { do pw = parts(kind === "words" && words).join(kind === "words" ? "-" : ""); while (not().includes(pw) || made.has(pw)); face.replaceChildren(shown(pw)); how.textContent = kind === "words" ? `Words are in English. ${HOW(pw)}` : HOW(pw); count(); };
+  const fresh = () => { do pw = parts(kind === "words" && words).join(kind === "words" ? "-" : ""); while (pw.length > 32 || not().includes(pw) || made.has(pw)); face.replaceChildren(shown(pw)); how.textContent = kind === "words" ? `Words are in English. ${HOW(pw)}` : HOW(pw); count(); };
   const count = () => { const n = files(); all.textContent = n > 1 ? `The same password for ${plural(n, "file")}.` : ""; all.hidden = n < 2; };
   const sort = choice("Kind of password", [["words", "Words"], ["numbers", "Numbers"]], kind, (v) => { kind = v; try { localStorage.setItem(KEY, v); } catch { /* not remembered */ } fresh(); });
   const put = (vals) => fields.forEach((i, k) => { i.value = vals[k]; i.dispatchEvent(new Event("input", { bubbles: true })); });

@@ -164,7 +164,8 @@ function mount(root) {
       rm.done();
     } catch (e) { queue = []; rm.fail(e, false, { say: "Stopped. The papers opened so far are here." }); }
     for (const p of fresh) { p.id ||= uid(); p.no = added++; p.d ||= null; p.k ||= ""; p.w ||= ""; p.finds ||= []; p.txt ||= ""; } all.push(...fresh); reading = false; if (bad.length) { odd.textContent = bad.join(" "); odd.hidden = false; }
-    if (!mine) kept = sig(); if (!all.length) { s2.hidden = s3.hidden = run.hidden = true; return; } busy(true); if (names) toast("Your medical file is open. New papers go to their place."); const twins = fresh.filter(twinOf); if (twins.length || !all.includes(cur)) go2(twins.find((p) => !p.d) || twins.at(-1) || order().find((p) => !p.d) || order()[0], false); else { show(); twin(); }
+    if (!mine) kept = sig(); if (!all.length) { s2.hidden = s3.hidden = run.hidden = true; return; } busy(true); const twins = fresh.filter(twinOf); if (twins.length || !all.includes(cur)) go2(twins.find((p) => !p.d) || twins.at(-1) || order().find((p) => !p.d) || order()[0], false); else { show(); twin(); }
+    if (names) toast("Your medical file is open. New papers go to their place."); // last, so that it stands above the bar in its final height
   }
   /** Looks for dates in the first pages of a paper. ocr: pictures are read too. */
   async function look(p, ocr) {

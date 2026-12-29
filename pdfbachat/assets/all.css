@@ -729,6 +729,7 @@ input.rad{appearance:none;-webkit-appearance:none;border:1px solid var(--rule);b
 html[data-size="2"] .lv-list{grid-template-columns:minmax(0,1fr)}html[data-size="2"] .lv-one .tools .btn{flex:1 1 100%}html[data-size="2"] .lv-head{flex-wrap:wrap}
 @media(min-width:900px){html[data-size="2"] .lv-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html[data-look=strong] .lv-card,html[data-look=strong] .lv-one{border-width:2px;border-color:var(--ink)}html[data-look=strong] .lv-card[aria-expanded=true]{outline:3px solid var(--ink);outline-offset:2px}html[data-look=strong] .lv-card[aria-expanded=true] b:before,html[data-look=strong] .lv .btn[aria-pressed=true]:before{content:"✓ "}
+.lv-one{scroll-margin-top:12px}
 
 .lm{margin:0 0 10px;padding:0 0 12px;border-bottom:1px solid var(--hair)}.lm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.lm p.small{margin:8px 0 0}
 .lm-head .lnk{min-height:46px}

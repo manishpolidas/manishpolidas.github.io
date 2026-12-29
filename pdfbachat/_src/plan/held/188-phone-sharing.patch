@@ -1,0 +1,199 @@
+From 65919a1de2963259102d9df8456e5044d83f7458 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 29 Dec 2026 07:18:37 +0000
+Subject: [PATCH] PDFBachat: receive files from the phone's share list on to
+ the desk
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01JbQBspx5sZo9JvtN3VGVqp
+---
+ pdfbachat/_src/build.mjs            | 26 +++++++++++++++----
+ pdfbachat/assets/home.js            | 33 +++++++++++++++++++++---
+ pdfbachat/assets/lib/from-phone.css |  3 +++
+ pdfbachat/assets/lib/from-phone.js  | 39 +++++++++++++++++++++++++++++
+ 4 files changed, 93 insertions(+), 8 deletions(-)
+ create mode 100644 pdfbachat/assets/lib/from-phone.css
+ create mode 100644 pdfbachat/assets/lib/from-phone.js
+
+diff --git a/pdfbachat/_src/build.mjs b/pdfbachat/_src/build.mjs
+index 9fe3c4ff..cf950936 100644
+--- a/pdfbachat/_src/build.mjs
++++ b/pdfbachat/_src/build.mjs
+@@ -49,14 +49,30 @@ w("tools.json", JSON.stringify(tools.map(({ id, cat, mod, name, desc, kw }) => (
+ w("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", ...tools.map((t) => t.id + "/"), ...aliases.map((a) => a.id + "/"), "about/"].map((u) => `<url><loc>${U}${u}</loc></url>`).join("")}</urlset>\n`);
+ w("manifest.webmanifest", JSON.stringify({ name: "PDFBachat", short_name: "PDFBachat", description: `${N} PDF tools that run on your device`, start_url: B, scope: B, display: "standalone", background_color: "#2546E8", theme_color: "#2546E8", icons: [{ src: B + "assets/icon-192.png", sizes: "192x192", type: "image/png" }, { src: B + "assets/icon-512.png", sizes: "512x512", type: "image/png" }, { src: B + "assets/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }] }));
+ w("assets/favicon.svg", logo.replace('width="26" height="26" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""));
+-const core = ["", "tools.json", "assets/all.css?v=" + v, "assets/app.js?v=" + v, "assets/tool.js", "assets/lib/core.js", "assets/lib/ui.js", "assets/lib/awake.js", "assets/lib/stop.js", "assets/lib/fix.js", "assets/home.js", "assets/tasks.js", "assets/fonts/gabarito-latin-wght-normal.woff2", "assets/favicon.svg"];
++const core = ["", "tools.json", "assets/all.css?v=" + v, "assets/app.js?v=" + v, "assets/tool.js", "assets/lib/core.js", "assets/lib/ui.js", "assets/lib/awake.js", "assets/lib/stop.js", "assets/lib/fix.js", "assets/home.js", "assets/tasks.js", "assets/lib/from-phone.js", "assets/fonts/gabarito-latin-wght-normal.woff2", "assets/favicon.svg"];
++// The phone's share list. This is not in manifest.webmanifest: sw.js adds it when it hands the manifest out. So an app can only learn to share here from a worker that takes the files itself.
++// Plain text is left out, because then this site would be offered for links and messages too, where no file comes. Every later sw.js must keep taking the POST: there is no server behind the address.
++const share = { action: B + "from-sharing", method: "POST", enctype: "multipart/form-data", params: { files: [{ name: "files", accept: ["application/pdf", "image/*", "audio/*", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.openxmlformats-officedocument.presentationml.presentation", "text/csv", "text/comma-separated-values", "text/html", "text/markdown", "application/epub+zip"] }] } };
+ w("sw.js", `// Built by _src/build.mjs. Pages and scripts: network first, saved copy when offline. Engines and fonts: saved copy first.
+-const C="pdfbachat-${v}",VEN="pdfbachat-engines-1",B="${B}";
++const C="pdfbachat-${v}",VEN="pdfbachat-engines-1",B="${B}",S=${JSON.stringify(share)};
+ self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(${JSON.stringify(core)}.map(u=>B+u))))});
+ self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("pdfbachat-")&&x!==C&&x!==VEN).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+-self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);if(r.method!=="GET"||u.origin!==location.origin||!u.pathname.startsWith(B))return;
+-const ven=/\\/assets\\/(vendor|fonts)\\//.test(u.pathname),put=(n,x)=>{if(x.ok&&x.status===200){const k=x.clone();e.waitUntil(caches.open(n).then(c=>c.put(r,k)))}return x};
++// Shared files become desk papers (the store of assets/lib/ui.js: 100 MB in all, one hour, room for three copies). What cannot be kept waits in H until the home page asks. Nothing here goes to the network.
++const H={},EXT={"application/pdf":".pdf","image/jpeg":".jpg","image/png":".png","image/webp":".webp"};
++const db=()=>new Promise((r,j)=>{setTimeout(j,5000);const q=indexedDB.open("pdfbachat",1);q.onupgradeneeded=()=>q.result.createObjectStore("hand");q.onsuccess=()=>r(q.result);q.onerror=j});
++const tx=(d,m,f)=>new Promise((r,j)=>{const t=d.transaction("hand",m);f(t.objectStore("hand"));t.oncomplete=r;t.onabort=t.onerror=j});
++async function share(q){const at=Date.now(),o={held:[],empty:[],text:0},fs=[];let n=0,d;
++try{for(const[,v]of await q.formData())if(typeof v==="string")o.text||=+!!v.trim();else if(v.size)fs.push(/\\.\\w{1,8}$/.test(v.name)?v:new File([v],(v.name||"shared")+(EXT[v.type]||""),{type:v.type}));else if(v.name)o.empty.push(v.name)}catch{}
++try{if(fs.length){d=await db();let sum=0;await tx(d,"readonly",s=>{s.openCursor(IDBKeyRange.bound("desk:"+(at-36e5),"desk;")).onsuccess=e=>{const c=e.target.result;if(c){sum+=c.value.blob?.size||0;c.continue()}}});
++for(const[i,f]of fs.entries())try{const g=await navigator.storage?.estimate?.().catch(()=>null);if(sum+f.size>1e8||(g?.quota&&g.quota-g.usage<f.size*3))throw 0;await tx(d,"readwrite",s=>s.put({name:f.name,blob:f},"desk:"+at+":"+String(i).padStart(4,"0")+"~"+Math.random().toString(36).slice(2,9)));sum+=f.size;n++}catch{o.held.push(f)}}}catch{o.held=fs}
++d?.close();for(const k in H)if(at-k>6e4)delete H[k];H[at]=o;return Response.redirect(B+"#shared="+at+"-"+n+"-"+o.held.length,303)}
++self.addEventListener("message",e=>{const k=e.data?.share;if(k){e.ports[0]?.postMessage(H[k]||null);delete H[k]}});
++self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);
++if(r.method==="POST"&&u.origin===location.origin&&u.pathname.startsWith(B))return e.respondWith(u.pathname===S.action?share(r):Response.error());
++if(r.method!=="GET"||u.origin!==location.origin||!u.pathname.startsWith(B))return;
++if(u.pathname===S.action)return e.respondWith(Response.redirect(B));
++const ven=/\\/assets\\/(vendor|fonts)\\//.test(u.pathname),put=(n,x)=>{if(x.ok&&x.status===200){const k=x.clone();e.waitUntil(caches.open(n).then(c=>c.put(r,k)))}return x},man=u.pathname===B+"manifest.webmanifest"?async x=>x?.ok?new Response(JSON.stringify({...await x.json(),share_target:S}),{headers:{"content-type":"application/manifest+json"}}):x:x=>x;
+ if(ven)e.respondWith(caches.match(r).then(h=>h||fetch(r).then(x=>put(VEN,x))));
+-else e.respondWith(fetch(r).then(x=>put(C,x)).catch(()=>caches.match(r,{ignoreSearch:true}).then(h=>h||(r.mode==="navigate"?caches.match(B):Response.error()))))});
++else e.respondWith(fetch(r).then(x=>put(C,x)).catch(()=>caches.match(r,{ignoreSearch:true}).then(h=>h||(r.mode==="navigate"?caches.match(B):Response.error()))).then(man))});
+ `);
+ console.log(N + " tools, version " + v);
+diff --git a/pdfbachat/assets/home.js b/pdfbachat/assets/home.js
+index afb41a2d..f6bf9eb2 100644
+--- a/pdfbachat/assets/home.js
++++ b/pdfbachat/assets/home.js
+@@ -3,7 +3,8 @@ import { $, $$, el, L, openJs, render, size, plural, uid } from "./lib/core.js";
+ import * as ui from "./lib/ui.js";
+ const { handTo, handed, toast } = ui, store = ui.desk; // store is missing for a few minutes after an update, when an older ui.js is still cached
+ const base = document.documentElement.dataset.base, desk = $("#desk"), paper = $("#paper"), pick = $("#pick"), say = $("#hand"), fine = matchMedia("(hover:hover) and (pointer:fine)").matches, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+-let V = null, papers = [], held = null, ghost = null, tasks;
++const canAdd = new Promise((r) => addEventListener("beforeinstallprompt", () => r(), { once: true })), phone = import("./lib/from-phone.js").then((m) => { P = m; m.start(canAdd); }).catch((e) => console.warn(e?.message || e)); // the share list
++let P = null, V = null, papers = [], held = null, ghost = null, tasks;
+ 
+ /* What each tool can open, by kind of file. Kinds not named here go to any tool in ANY. */
+ const EXT = { pdf: "pdf", jpg: "pic", jpeg: "pic", png: "pic", webp: "pic", gif: "pic", bmp: "pic", svg: "pic", heic: "pic", avif: "pic", docx: "word", xlsx: "excel", pptx: "slides", csv: "csv", tsv: "csv", html: "html", htm: "html", md: "md", txt: "txt", epub: "epub", mp3: "sound", m4a: "sound", wav: "sound", ogg: "sound", webm: "sound" };
+@@ -20,14 +21,14 @@ const names = () => tools.p ||= fetch(base + "tools.json").then((r) => r.json())
+ // p: {key, f, k: kind, off: not ticked, st: "" | kept | over | full | gone, pic, tips}
+ const on = () => papers.filter((p) => !p.off), paperOf = (key, f) => (V?.know(key, f), { key, f, k: kind(f), off: offs().includes(key), st: "" });
+ function put(list, quiet) {
+-  const fs = [...list].filter((f) => f.size); if (!fs.length) return;
++  const fs = [...list].filter((f) => f.size); if (!fs.length) return; if (!quiet) { line1(); phone.then(() => P?.visit()); }
+   fs.forEach((f, i) => papers.push(paperOf(store?.key(i) || uid(), f))); keep();
+   if (held && !quiet) return use(held);
+   draw(); if (innerWidth < 760) paper.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+ }
+ const keepSay = el("p.small", { role: "status" }), keepBox = el("div.dk-keep", { hidden: true }, keepSay, el("button.lnk", { type: "button", onclick: clear }, "Clear the desk"), el("a.small", { href: base + "clear-browser/" }, "On a shared computer? Clear everything"));
+ /* Clearing deletes at once. Undo puts the papers back from this page's memory, so leaving the page leaves nothing behind. */
+-function clear() { const l = papers; papers = []; draw(); $("#open").focus(); const back = V?.forget(l, true); later(() => store?.clear()); toast("The desk is clear.", { label: "Undo", run: async () => { (await (await back)?.());  for (const p of l) if (p.st === "kept") p.st = ""; papers = l.concat(papers); draw(); keep(); $("#papers input, #papers button")?.focus(); } }); }
++function clear() { const l = papers; papers = []; line1(); draw(); $("#open").focus(); const back = V?.forget(l, true); later(() => store?.clear()); toast("The desk is clear.", { label: "Undo", run: async () => { (await (await back)?.());  for (const p of l) if (p.st === "kept") p.st = ""; papers = l.concat(papers); draw(); keep(); $("#papers input, #papers button")?.focus(); } }); }
+ $("#paper .pb").after(keepBox);
+ function draw() {
+   const n = papers.length; if (n === 1) papers[0].off = false;
+@@ -63,6 +64,28 @@ function state() {
+ }
+ function offs() { try { return JSON.parse(sessionStorage["pb-off"] || "[]"); } catch { return []; } }
+ 
++/* ---------- Papers from the phone's share list ---------- */
++const cameSay = el("p.fp-line", { role: "status" }), line1 = (t = "") => { cameSay.textContent = t; cameSay.hidden = !t; }; line1(); paper.prepend(cameSay);
++/** Shared papers have a ~ in their key. sw.js has kept them already, so sync() has put them on the desk. Those it could not keep come from its memory. */
++async function shared() {
++  await phone; const a = await P?.arrived(); if (!a) return;
++  const old = papers.filter((p) => !p.key.startsWith(`desk:${a.at}:`)), came = papers.filter((p) => !old.includes(p)).concat(a.held.map((f, i) => paperOf((store?.key(i) || uid()) + "~", f))), odd = [], twin = [], add = [];
++  for (const p of came) { // The same paper again: shared twice, or a share the phone sent once more when it brought the app back.
++    let q; if (p.k === "other") odd.push(p); else if ((q = await find(old, p.f))) twin.push([p, q]); else add.push(p);
++  }
++  papers = old.concat(add); if (add.length || twin.length) { for (const p of papers) p.off = !add.includes(p); for (const [, q] of twin) q.off = false; }
++  const names = (l) => l.map((x) => `“${x}”`).join(", "), t = [];
++  if (add.length) t.push(`${plural(add.length, "paper")} came from sharing.`);
++  if (twin.length) t.push(`${names(twin.map(([p]) => p.f.name))} ${twin.length > 1 ? "were" : "was"} on the desk already.`);
++  if (odd.length) t.push(`${odd.length > 1 ? "These files" : "This file"} cannot be used here: ${names(odd.map((p) => p.f.name))}.`);
++  if (a.empty.length) t.push(`${names(a.empty)} came with nothing in ${a.empty.length > 1 ? "them. Open them" : "it. Open it"} once where you got ${a.empty.length > 1 ? "them" : "it"}, then share again.`);
++  if (a.lost) t.push(`${plural(a.lost, "file")} did not come through. Share ${a.lost > 1 ? "them" : "it"} again, or press Open.`);
++  if (!t.length) t.push(a.text ? "A link or some text came, but no file. Save the file on this device, then press Open." : "No file came from sharing. Save the file on this device, then press Open.");
++  line1(t.join(" ")); draw(); keep(); for (const p of [...odd, ...twin.map((x) => x[0])]) later(() => store?.del(p.key)); later(() => {}); // the last one tells the other tabs
++  if (innerWidth < 760) paper.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
++}
++const find = async (l, f) => { for (const q of l) if (await same(q.f, f)) return q; };
++
+ /* The desk remembers its papers for an hour, in this browser. One step at a time, so that two quick changes cannot cross. */
+ let line = Promise.resolve(), peeks = Promise.resolve();
+ const later = (fn) => (line = line.then(fn).then(() => { try { localStorage["pb-desk"] = Date.now() + uid(); } catch {} }, (e) => console.warn(e?.message || e))); // the other tabs hear about it through localStorage
+@@ -112,6 +135,8 @@ async function fits() { // of: the papers this tool would get
+   const pics = ps.filter((p) => p.k === "pic"); if (pics.length === 2) add("both-sides", "Front and back of a card", pics);
+   add("watermark-pdf", "Say who this copy is for", pdf.filter((p) => /^card-copy/.test(p.f.name)));
+   for (const p of ps) for (const id of FITS[p.k] || []) if (!tip.some((x) => x.id === id)) tip.push({ id, of: ps.filter((q) => takes(id, q.k)) });
++  const usual = ps.some((p) => p.key.includes("~")) && P?.usual(), ready = usual && ps.filter((p) => takes(usual, p.k)); // twice used on shared papers: first, unless a paper does not open
++  if (ready?.length) { const i = tip.findIndex((x) => x.id === usual), x = i < 0 ? { id: usual, of: ready } : tip.splice(i, 1)[0]; tip.splice(tip.filter((y) => /^(unlock|repair)-pdf$/.test(y.id)).length, 0, { ...x, why: x.why || "Used before" }); }
+   const show = tip.slice(0, 4), key = JSON.stringify(show.map((x) => [x.id, x.why, x.of?.map((p) => p.key)])) + ps.length;
+   if (key === fitKey) return; fitKey = key;
+   if (!show.length) { box.hidden = true; return box.replaceChildren(); }
+@@ -168,6 +193,7 @@ async function use(a) {
+     drop(); draw(); const k = [...new Set(ps.map((p) => NAME[p.k]))].join(" or ");
+     return toast(NOPDF.test(id) ? `${n} does not start from ${k}.` : `${n} works on PDFs, not on ${k}. Turn them into a PDF first.`);
+   }
++  if (ps.some((p) => p.key.includes("~"))) P?.used(id);
+   await line; // let the desk finish remembering
+   try { await handTo(a.href, ps.map((p) => ({ name: p.f.name, blob: p.f }))); } catch { drop(); draw(); toast(`This browser could not pass the papers on. Choose them again in ${n}.`); setTimeout(() => (location.href = a.href), 1800); }
+ }
+@@ -245,6 +271,7 @@ addEventListener("hashchange", open); open();
+ quiet(async () => { V = await ui.vers?.(); });
+ /* Papers from last time, then anything a tool put on the desk. Its results are ticked, the papers from before are not. */
+ quiet(() => sync(true)); quiet(async () => { const fs = await handed(); if (!fs.length) return; for (const p of papers) p.off = true; put(fs, true); });
++quiet(shared);
+ // Back to a page the browser had set aside: the tool in the hand goes back, the papers stay unless their hour is over.
+ addEventListener("pageshow", (e) => { if (e.persisted) { drop(); quiet(async () => { V ||= await ui.vers?.(); }); quiet(() => sync(true)); } });
+ addEventListener("pb-tidy", () => quiet(() => sync()));
+diff --git a/pdfbachat/assets/lib/from-phone.css b/pdfbachat/assets/lib/from-phone.css
+new file mode 100644
+index 00000000..55611cc4
+--- /dev/null
++++ b/pdfbachat/assets/lib/from-phone.css
+@@ -0,0 +1,3 @@
++/* Files from the phone's share list: the line on the paper, and the tip on the home page */
++.fp-line{margin:0 0 12px;font-weight:600;font-size:16px;overflow-wrap:anywhere}
++.fp{margin-top:30px;max-width:640px}.fp h2{font-size:20px}.fp p,.fp ol{margin:6px 0 0;font-size:16px}.fp ol{padding-inline-start:22px}.fp li+li{margin-top:6px}.fp .acts{align-items:center;gap:10px 22px}.fp .lnk{min-height:44px;font-size:16px}
+diff --git a/pdfbachat/assets/lib/from-phone.js b/pdfbachat/assets/lib/from-phone.js
+new file mode 100644
+index 00000000..db8c2392
+--- /dev/null
++++ b/pdfbachat/assets/lib/from-phone.js
+@@ -0,0 +1,39 @@
++// Files from the phone's share list. sw.js takes the shared form, keeps the files as desk papers and opens the home page at #shared=<time>-<papers kept>-<files it still holds>. Used by home.js.
++// The share list entry is in the manifest only when sw.js hands it out, so no app is added that shares to a worker that is not there.
++import { $, el } from "./core.js";
++const KEY = "pb-share", HOUR = 36e5, sw = navigator.serviceWorker; // {v: visits with a file, at: the last one, off: the tip is done with, t: {tool: times used on shared papers}}
++const get = () => { try { return JSON.parse(localStorage[KEY]) || {}; } catch { return {}; } }, set = (o) => { try { localStorage[KEY] = JSON.stringify({ ...get(), ...o }); } catch { /* blocked */ } };
++const app = () => matchMedia("(display-mode:standalone)").matches;
++
++/** What came with this opening of the page, once: {at, held: [File], lost, empty: [names], text}. The address is cleaned first, so a reload or Back finds nothing to add. */
++export async function arrived() {
++  const m = /^#shared=(\d+)-(\d+)-(\d+)$/.exec(location.hash); if (!m) return null;
++  history.replaceState(history.state, "", location.pathname + location.search); const at = +m[1]; if (Date.now() - at > 6e5) return null; // a page the browser brought back much later
++  const got = await new Promise((r) => { if (!sw?.controller) return r(null); const c = new MessageChannel(); c.port1.onmessage = (e) => { c.port1.close(); r(e.data); }; setTimeout(r, 4000, null); sw.controller.postMessage({ share: at }, [c.port2]); });
++  return { at, held: [], empty: [], ...got, lost: got ? 0 : +m[3] };
++}
++/** A person who used the same tool twice on shared papers gets it first. */
++export const used = (id) => { const t = get().t || {}; set({ t: { ...t, [id]: (t[id] || 0) + 1 } }); };
++export const usual = () => { const [id, n] = Object.entries(get().t || {}).sort((a, b) => b[1] - a[1])[0] || []; return n > 1 ? id : ""; };
++/** Papers were put on the desk by hand. Counted once an hour. */
++export const visit = () => { const o = get(); if (!(Date.now() - o.at < HOUR)) set({ v: (o.v || 0) + 1, at: Date.now() }); };
++
++/** add: a promise for the browser's own sign that this site can be added to the home screen, which it does not give when it is there already. */
++export function start(add) {
++  // The first visit read the manifest before the worker was there: read it again.
++  sw?.addEventListener("controllerchange", () => { const l = $('link[rel="manifest"]'); l?.replaceWith(l.cloneNode()); });
++  // As an app: ask the browser not to clear this site when space runs low, because without the worker a shared file would go to the web address. Chrome answers this by itself, without a question.
++  const stay = () => navigator.storage?.persist?.().catch(() => {}); if ("onbeforeinstallprompt" in window) { if (app()) stay(); addEventListener("appinstalled", stay); }
++  add.then(tip);
++}
++/** The tip, from the visit after the third one with a file, on three visits at most. Only in Chrome on Android, where this is known to work. */
++async function tip() {
++  const o = get(), ua = navigator.userAgentData; if (o.off || !(o.v >= 3 && o.v < 6) || app() || !ua || ua.platform !== "Android" || !ua.brands.some((b) => b.brand === "Google Chrome") || !sw?.controller) return;
++  const m = await fetch($('link[rel="manifest"]').href).then((r) => r.json()).catch(() => null); if (!m?.share_target) return;
++  const end = () => set({ off: 1 }), box = el("section.fp", { "aria-labelledby": "fp-h" }), h = el("h2", { id: "fp-h", tabindex: "-1" }, "Get files straight from your chats");
++  const no = el("button.lnk", { type: "button", onclick: () => { end(); box.remove(); $("#q")?.focus({ preventScroll: true }); } }, "Not now"), how = el("button.btn.ghost.small", { type: "button", onclick: () => {
++    end(); no.textContent = "Close"; how.remove(); p.replaceWith(el("ol", {}, el("li", {}, "Press the three dots in Chrome, then “Add to home screen”, then “Install”."), el("li", {}, "In a chat, open the file, press Share and choose PDFBachat. It can take a minute to show up there.")),
++      el("p", {}, "If you ever clear Chrome’s data, open PDFBachat once before you share to it again. Until then, a shared file would go out to this site’s web address and not stay on your phone.")); h.focus({ preventScroll: true });
++  } }, "Show me how"), p = el("p", {}, "PDFBachat can be in your phone’s share list, so a PDF from a chat lands on this desk.");
++  box.append(h, p, el("div.acts", {}, how, no)); $("#find").before(box);
++}
+-- 
+2.43.0
+

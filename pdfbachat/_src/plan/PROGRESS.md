@@ -12,7 +12,9 @@ Rules: our own code only, no outside service, no other PDF site named, no pull r
 - Rounds 1 to 8: live (47179361). 113 tools, 43 ideas.
 - Hindi letters fix went live on its own (f3f5ec62).
 - Round 9: 37, 38, 54 and 62 joined, with the designer. 135 being built.
-- Round 10: 40 (month report) is built and waits. 63, 65 and 188 being built. 42 to do.
+- Round 10: 40, 63 and 65 are built and wait. 42 being built.
+- 188 (phone sharing) is built but HELD for the owner: held/188-phone-sharing.patch. If the service worker is gone while the app is installed, a shared file is sent to the web host, which breaks "nothing leaves this device". Do not join without a clear yes. Once live, sw.js must never be rolled back.
+- Round 11: 43 and 66 being built.
 - Rounds 7 to 12: designer notes in notes/.
 
 Designer ideas outside the 200, waiting for the owner: read my form's rules, what changed on my form, signature size check, two-person check, paper to calendar, call-out mode, hand-over slip, explain this file name, mixed photo sheet, words to message, saved searches, matches as a table, leaving reminder, doubtful numbers first, one total across several statements, one saved list of people, roll-call sheet, printed collection round.

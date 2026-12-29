@@ -1043,6 +1043,21 @@ html[data-size="2"] .whx-pages{grid-template-columns:repeat(auto-fill,minmax(130
 @media(max-width:760px){.rp-door{width:calc(100% + 32px);margin:0 -16px;padding-inline:16px}}
 @media(max-width:640px){.rp-top .fld{grid-template-columns:minmax(0,1fr)}.rp-ed .fld:not(.ck){grid-template-columns:minmax(0,1fr)}.rp-say .btn,.rp-pick{width:100%}.rp-ask .btn{flex:1 1 100%}}
 
+/* Several resumes (resumes.js), above the form of the resume builder. */
+.rs-one{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:14px 0 10px;border-bottom:1px solid var(--hair)}.rs-one b{font-size:18px;overflow-wrap:anywhere;min-width:0}.rs-one>span{display:flex;flex-wrap:wrap;gap:8px}.rs .btn,.rs-ad .btn,.rs-bar .btn,.rs-too .btn,.rs-too .lnk,.rs .lnk{min-height:44px}
+.rs-l{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(132px*var(--z,1))),1fr));gap:10px}.rs-l li{display:grid;min-width:0}
+.rs-p{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;min-height:72px;padding:10px 12px;border:1.5px solid var(--rule);border-radius:var(--br);background:var(--face);color:var(--ink);font:inherit;text-align:start}button.rs-p{cursor:pointer}button.rs-p:hover{background:var(--bg)}
+.rs-p b{font-size:17px;line-height:1.3;max-width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.rs-p>span{font-size:14px;line-height:1.35;color:var(--muted)}.rs-p em,.rs-ad em{font-style:normal;font-weight:700;font-size:15px;color:var(--green)}
+.rs-p.on{border:4px solid var(--acc);padding:8px 10px}.rs-p.on .btn{margin-top:6px}.rs-new{justify-content:center;align-items:center;border-style:dashed}
+.rs-more{margin-top:12px;padding:12px 14px;border-radius:var(--br);background:var(--bg)}.rs-more b{overflow-wrap:anywhere}.rs-more .acts{margin:8px 0 0}
+html[data-look=strong] .rs-more{border:2px solid var(--ink);background:var(--face)}
+.rs-bar{position:sticky;top:0;z-index:11;margin:0 0 6px;padding:12px 14px;border:2px solid var(--warn);border-radius:var(--br);background:var(--face);color:var(--ink)}.rs-bar p{margin:0}.rs-bar .acts,.rs-too .acts{margin:8px 0 0}.rs-too p{margin:0}
+.rs-ask label{display:block;font-weight:600}.rs-ask .small{margin:2px 0 8px}.rs-ask input{width:100%}
+.rs-ad{margin-top:18px;padding-top:4px;border-top:1px solid var(--hair)}.rs-ad h3{margin:14px 0 2px;font-size:18px}.rs-ad ul{list-style:none;margin:0;padding:0}.rs-ad li{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;min-height:56px;padding:6px 0;border-bottom:1px solid var(--hair)}.rs-ad li>span{flex:1 1 calc(170px*var(--z,1));min-width:0;overflow-wrap:anywhere;font-size:16px}.rs-ad bdi{font-weight:700}
+.rs-uses{margin:0 0 12px;color:var(--on);overflow-wrap:anywhere}.rs-uses bdi{font-weight:700}.rs-uses a{display:inline-block;padding:10px 8px;color:inherit}
+@media(min-width:900px){.rs-l{grid-template-columns:repeat(auto-fill,minmax(calc(170px*var(--z,1)),1fr))}}
+html[data-size="2"] .rs-ad .btn{flex:1 1 100%}
+
 .p2{max-width:720px}.p2code{font-family:ui-monospace,monospace;font-size:13.5px;word-break:break-all;margin-top:8px}.p2steps{padding-inline-start:20px}.p2steps>li{margin:12px 0}.p2qr{display:block;width:min(260px,100%);height:auto;margin-top:8px;border:1px solid var(--hair);image-rendering:pixelated}
 
 /* "Suggest one" (say-pass.js): a password to read out, under a password field and in the result */

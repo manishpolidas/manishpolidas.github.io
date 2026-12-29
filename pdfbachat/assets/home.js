@@ -3,7 +3,7 @@ import { $, $$, el, L, openJs, render, size, plural, uid } from "./lib/core.js";
 import * as ui from "./lib/ui.js";
 const { handTo, handed, toast } = ui, store = ui.desk; // store is missing for a few minutes after an update, when an older ui.js is still cached
 const base = document.documentElement.dataset.base, desk = $("#desk"), paper = $("#paper"), pick = $("#pick"), say = $("#hand"), fine = matchMedia("(hover:hover) and (pointer:fine)").matches, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-let V = null, papers = [], held = null, ghost = null, tasks;
+let V = null, papers = [], held = null, ghost = null, tasks, steps;
 
 /* What each tool can open, by kind of file. Kinds not named here go to any tool in ANY. */
 const EXT = { zip: "zip", pdf: "pdf", jpg: "pic", jpeg: "pic", png: "pic", webp: "pic", gif: "pic", bmp: "pic", svg: "pic", heic: "pic", avif: "pic", docx: "word", xlsx: "excel", pptx: "slides", csv: "csv", tsv: "csv", html: "html", htm: "html", md: "md", txt: "txt", epub: "epub", mp3: "sound", m4a: "sound", wav: "sound", ogg: "sound", webm: "sound" };
@@ -13,7 +13,7 @@ const ANY = ["open-zip", "rename-files", "pdf-to-zip", "pdf-fingerprint", "p2p-s
 /* Tools that start from nothing, or from something other than a PDF. */
 const NOPDF = /^(image|word|excel|powerpoint|html|markdown|text|csv|epub)-to-pdf$|^(scan-to-pdf|create-pdf|text-to-handwriting|compress-image|convert-image|crop-picture|photo-fitter|photo-sheet|words-from-picture|arrows-on-pictures|hide-in-photo|photo-date-place|clear-browser|thumbmark-generator|transcribe-audio|gst-invoice|form-letters|price-labels|price-list|practice-paper|answer-sheet|signature-cleaner|pos-billing|dues-book|receipt-book|household-papers|medicine-chart|emergency-card|upi-card|resume-builder|whiteboard)$/;
 const kind = (f) => EXT[f.name.split(".").pop().toLowerCase()] || (f.type.startsWith("image/") ? "pic" : f.type.startsWith("audio/") ? "sound" : f.type === "application/pdf" ? "pdf" : "other");
-const takes = (id, k) => ANY.includes(id) || (k === "pdf" ? !NOPDF.test(id) : FITS[k].includes(id));
+const takes = (id, k) => ANY.includes(id) || (id === "workflow" ? !/^(zip|sound|other)$/.test(k) : k === "pdf" ? !NOPDF.test(id) : FITS[k].includes(id));
 const names = () => tools.p ||= fetch(base + "tools.json").then((r) => r.json()); const tools = {};
 
 /* ---------- Papers ---------- */
@@ -59,7 +59,7 @@ let all = false;
 function state() {
   const ps = on(); try { sessionStorage["pb-off"] = JSON.stringify(papers.filter((p) => p.off).map((p) => p.key)); } catch {}
   for (const a of $$(".tools9 a")) a.classList.toggle("no", !!ps.length && !ps.some((p) => takes(a.dataset.t, p.k)));
-  fits(); hint(); said(); tasks?.(ps.map((p) => p.k));
+  fits(); hint(); said(); tasks?.(ps.map((p) => p.k)); steps?.(ps, papers.length);
 }
 function offs() { try { return JSON.parse(sessionStorage["pb-off"] || "[]"); } catch { return []; } }
 
@@ -167,7 +167,7 @@ async function use(a) {
   const id = a.dataset.t, n = nameOf(a), ps = a.only || on();
   if (!ps.length) { drop(); draw(); return toast("Tick at least one paper first."); }
   if (!ps.some((p) => takes(id, p.k))) {
-    drop(); draw(); const k = [...new Set(ps.map((p) => NAME[p.k]))].join(" or ");
+    drop(); draw(); const k = kinds(ps);
     return toast(NOPDF.test(id) ? `${n} does not start from ${k}.` : `${n} works on PDFs, not on ${k}. Turn them into a PDF first.`);
   }
   await line; // let the desk finish remembering
@@ -239,6 +239,15 @@ $("#sample").onclick = async (e) => {
 
 /* "What do you need to do?" shows only what suits the papers. Without it the rows still work as plain links. */
 import("./tasks.js").then((m) => { tasks = m.start(takes); tasks(on().map((p) => p.k)); }).catch((e) => console.warn(e?.message || e));
+
+/* "Your steps": saved recipes of the Workflow page. The ticked papers go there with the name of the recipe, and it starts by itself. */
+let sent = 0; // two quick taps are one
+const runSteps = (name, ps) => { if (Date.now() - sent < 3000) return; sent = Date.now(); return use({ dataset: { t: "workflow", n: "“" + name + "”" }, only: ps, href: base + "workflow/#run=" + encodeURIComponent(name) }); }, kinds = (ps) => [...new Set(ps.map((p) => NAME[p.k]))].join(" or ");
+import("./lib/steps.js").then((m) => {
+  const fits = (p) => takes("workflow", p.k);
+  steps = m.desk({ base, names, fits, kinds, go: runSteps, drop(name, fs) { const n = papers.length; put(fs, true); const ps = papers.slice(n), ok = ps.filter(fits); if (ok.length) runSteps(name, ok); else if (ps.length) toast(`These steps cannot use ${kinds(ps)}.`); } });
+  steps(on(), papers.length);
+}).catch((e) => console.warn(e?.message || e));
 
 /* Drawers open from links such as #organise */
 const open = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d?.matches?.(".drawers details")) { d.open = true; d.scrollIntoView(); } };

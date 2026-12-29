@@ -7,6 +7,10 @@ const A = path.join(R, "assets"), w = (f, s) => { fs.mkdirSync(path.dirname(path
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? walk(path.join(d, x.name)) : [path.join(d, x.name)]));
 // Module styles are joined into one file.
 const css = [path.join(A, "site.css"), ...fs.readdirSync(path.join(A, "lib")).filter((f) => f.endsWith(".css")).sort().map((f) => path.join(A, "lib", f))].map((f) => fs.readFileSync(f, "utf8")).join("\n");
+// All module styles meet in one file, so a short name such as .bd may belong to one module only. Named here: modules that share a look on purpose, and small signs that always stand under a name of their own.
+{ const shared = new Set("vw out run hw du rf ed tb pf lks btn dlg pk sq fl hb".split(" ")), own = {};
+  for (const f of fs.readdirSync(path.join(A, "lib")).filter((f) => f.endsWith(".css"))) for (const r of fs.readFileSync(path.join(A, "lib", f), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/@[^{};]*\{/g, "}").matchAll(/([^{}]+)\{[^{}]*\}/g)) for (const q of r[1].split(",")) { const c = q.trim().match(/^\.([a-z]{2,3})(?=$|[\s>:.[])/)?.[1]; if (c && !shared.has(c)) (own[c] ??= new Set()).add(f); }
+  for (const [c, l] of Object.entries(own)) if (l.size > 1) throw new Error(`The style name .${c} is used by ${[...l].join(" and ")}. Give one of them another name.`); }
 fs.writeFileSync(path.join(A, "all.css"), css);
 const ver = crypto.createHash("sha256"); for (const f of walk(A).filter((f) => !f.includes("/vendor/")).sort()) ver.update(fs.readFileSync(f)); ver.update(JSON.stringify(tools)); const v = ver.digest("hex").slice(0, 8);
 const logo = `<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="5" fill="#0D1B5E"/><path d="M7 5.500h7.500l4 4v5M7 5.500v15h6M14.500 5.500v4h4" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 14.500v6M16.400 18.400l2.600 2.600 2.600-2.600" fill="none" stroke="#FFD23F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;

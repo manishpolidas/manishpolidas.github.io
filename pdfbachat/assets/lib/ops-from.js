@@ -1,5 +1,5 @@
 // PDF to other formats.
-import { L, UserError, LANGS, blocks, esc, el, openJs, openLib, out, pages, pageText, plural, readPage, render, rows, stem, tick, toBlob, toBytes } from "./core.js";
+import { L, UserError, langOptions, langStart, keepLang, glue, isRtl, blocks, esc, el, openJs, openLib, out, pages, pageText, plural, readPage, render, rows, stem, tick, toBlob, toBytes } from "./core.js";
 import { PROSE, cut, docxOf, docxPics, epubOf, htmlOf, merged, numberLists, numberOf, pptxOf, textBoxes, unmarked, xlsxOf } from "./office-out.js";
 import { Tiff } from "./tiff-out.js";
 
@@ -11,7 +11,7 @@ const ALLDPI = [72, 100, 150, 200, 300, 400, 600];
 const DPI = (def, list, show) => ({ id: "dpi", label: "Sharpness", hint: "150 for screens, 300 for print", type: "select", def: String(def), options: list.map((d) => [String(d), d + " dpi"]), show });
 const OCR = [
   { id: "ocr", label: "Read scanned pages (OCR)", hint: "Works page by page, on this device. “Always” helps when copied text comes out as nonsense", type: "select", def: "auto", options: [["auto", "Automatic"], ["always", "Always, every page"], ["off", "Off"]] },
-  { id: "langs", label: "Language of the scan", type: "select", def: "eng", options: [["eng", "English"], ...Object.entries(LANGS).filter(([k]) => k !== "eng").map(([k, n]) => ["eng+" + k, n + " and English"])], show: (o) => o.ocr !== "off" },
+  { id: "langs", label: "Language of the scan", type: "select", def: langStart({ before: true }), options: langOptions({ before: true }), show: (o) => o.ocr !== "off" },
 ];
 const HEADS = { id: "heads", label: "Leave out page numbers and repeated headings", hint: "Only lines that come back on most pages", type: "check", def: true };
 const within = (l, f) => l.map((x) => ({ ...x, show: (o) => f(o) && (!x.show || x.show(o)) }));
@@ -166,7 +166,7 @@ const using = (fn, how = {}) => (x) => open(x.file, async (d) => {
   const { file: f, opts: o, progress } = x, h = typeof how === "function" ? how(o) : how, ix = pages(o.pages, d.numPages), ps = [], left = [];
   for (const [k, i] of ix.entries()) {
     const say = (p, t) => progress(((k + p) / ix.length) * 0.8, t); say(0, `Reading page ${i + 1}`);
-    const r = await readPage(await d.getPage(i + 1), { ocr: o.ocr, langs: o.langs, onProgress: (p) => say(p, `Reading the picture of page ${i + 1}`) });
+    const r = await readPage(await d.getPage(i + 1), { ocr: o.ocr, langs: o.langs, onProgress: (p) => say(p, `Reading the picture of page ${i + 1}`) }); if (r.scanned) keepLang(o.langs);
     if (r.needs) left.push(i + 1); r.draw.ink = []; ps.push({ no: i + 1, pg: r.page, draw: r.draw, items: r.items, w: r.w, h: r.h, scan: r.scanned }); await tick();
   }
   if (h.heads ?? o.heads) dropRepeats(ps);
@@ -188,7 +188,7 @@ function flow(ps) {
   for (const p of ps) p.blocks.forEach((b, k) => {
     const l = o[o.length - 1], c = !k && l?.type === "table" && b.type === "table" && carriesOn(l, b, true); if (c) { o[o.length - 1] = { ...l, cells: l.cells.concat(b.cells.slice(c - 1)) }; return; }
     if (k || l?.type !== "p" || b.type !== "p" || b.bullet || l.toc || !/^\p{Ll}/u.test(b.text) || /[.!?:।]$/.test(l.text)) return o.push(b);
-    const e = l.runs[l.runs.length - 1]; e.s = /[a-z]-$/.test(e.s) ? e.s.slice(0, -1) : e.s + " "; l.runs.push(...b.runs); l.text += " " + b.text;
+    const e = l.runs[l.runs.length - 1]; e.s = /[a-z]-$/.test(e.s) ? e.s.slice(0, -1) : e.s + glue(e.s, b.text); l.runs.push(...b.runs); l.text += glue(l.text, b.text) + b.text;
   });
   return o;
 }
@@ -222,7 +222,7 @@ function tablesOf(ps) {
   }
   return all;
 }
-const cellX = (c, put) => c && { t: c.text, bold: c.runs.length > 0 && c.runs.every((r) => r.bold || !r.s.trim()), align: c.align, cs: c.cs, rs: c.rs, table: true, ...put?.(c) };
+const cellX = (c, put, way = {}) => c && { t: c.text, bold: c.runs.length > 0 && c.runs.every((r) => r.bold || !r.s.trim()), align: way[c.align] || c.align, cs: c.cs, rs: c.rs, table: true, ...put?.(c) };
 const lineX = (b) => b.runs.map((r) => r.s).join("").split("\t").map((t) => ({ t: t.replace(/ {2,}/g, " ").trim(), bold: !!b.head }));
 const noTables = (f) => new UserError(`No tables were found in “${f.name}”. Choose “Everything” to get all of its text.`);
 const excel = {
@@ -231,8 +231,8 @@ const excel = {
   run: using(async ({ pages: ps, file: f, opts: o, of }) => {
     const every = o.what === "all" && o.sheets !== "table", ts = tablesOf(ps); if (!every && !ts.length) throw noTables(f);
     const sheets = (put) => {
-      const grid = (t) => t.cells.map((r) => r.map((c) => cellX(c, put))), all = (bs) => bs.flatMap((b, i) => (b.type === "table" ? [...(i ? [[]] : []), ...grid(b), ...(i < bs.length - 1 && bs[i + 1].type !== "table" ? [[]] : [])] : b.type === "pic" ? [] : [lineX(b)]));
-      return o.sheets === "table" ? ts.map((t) => ({ name: t.from === t.to ? `Page ${t.from}` : `Page ${t.from}-${t.to}`, rows: grid(t) })) : o.sheets === "one" ? [{ name: "All pages", rows: all(every ? ps.flatMap((p) => p.blocks) : ts) }] : ps.map((p) => ({ name: `Page ${p.no}`, rows: all(p.blocks.filter((b) => every || b.type === "table")) })).filter((s) => s.rows.length);
+      const grid = (t) => t.cells.map((r) => r.map((c) => cellX(c, put, t.rtl ? { left: "right", right: "left" } : {}))), all = (bs) => bs.flatMap((b, i) => (b.type === "table" ? [...(i ? [[]] : []), ...grid(b), ...(i < bs.length - 1 && bs[i + 1].type !== "table" ? [[]] : [])] : b.type === "pic" ? [] : [lineX(b)]));
+      return o.sheets === "table" ? ts.map((t) => ({ name: t.from === t.to ? `Page ${t.from}` : `Page ${t.from}-${t.to}`, rows: grid(t), rtl: t.rtl })) : o.sheets === "one" ? [{ name: "All pages", rows: all(every ? ps.flatMap((p) => p.blocks) : ts), rtl: ts.some((t) => t.rtl) }] : ps.map((p) => ({ name: `Page ${p.no}`, rows: all(p.blocks.filter((b) => every || b.type === "table")), rtl: p.blocks.some((b) => b.rtl) })).filter((s) => s.rows.length);
     };
     // Numbers that look misread are marked, only where a person sees the result. Without that part of the page the file is still made.
     const N = ts.length && (await import("./numcheck.js").catch((e) => { console.warn(e); })), job = N && N.read({ file: f, pages: ps, tables: ts, nums: o.nums, sheets }), x = out(stem(f.name) + ".xlsx", job ? await job.build(!!of) : await xlsxOf(sheets(), { numbers: o.nums }));

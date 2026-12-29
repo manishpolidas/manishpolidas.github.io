@@ -36,6 +36,7 @@ async function mount(root, tool, all) {
     let d; try { d = await def(id); } catch { d = null; } if (!d?.run) return null;
     const os = (d.opts || []).filter((o) => o.id !== "files"), f = fields(os);
     for (const [k, v] of Object.entries(val || {})) { const o = os.find((x) => x.id === k); if (o && !/^(password|file|head)$/.test(o.type) && (o.type !== "select" || o.options.some(([x]) => String(x) === String(v)))) f.set(k, v); }
+    if (val && "l_eng" in val) for (const o of os) if (/^l_/.test(o.id) && !(o.id in val)) f.set(o.id, false); // languages that came later stay off in an old workflow
     const at = {}; return { id, d, f, at: (k) => (at[k] ||= f.box.querySelector(`[id^="o-${k}-"]`)) };
   }
   const late = () => { const i = steps.findIndex((s) => end.includes(s.id)); return i >= 0 && i < steps.length - 1 ? i : -1; };

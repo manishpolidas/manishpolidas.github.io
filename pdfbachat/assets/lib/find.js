@@ -1,8 +1,8 @@
 // Search many PDFs at once. Files are opened one at a time and only their words are kept, so a big pile stays light.
 // A page is opened again when somebody asks to see it, and the match is marked on it.
-import { L, el, items, readPage, render, plural, tick, uid, UserError } from "./core.js";
+import { L, langSelect, glue, el, items, readPage, render, plural, tick, uid, UserError } from "./core.js";
 import { dropzone, meter, busy, toast, askPassword, errorText } from "./ui.js";
-import { button, ocrOpts, keepLang } from "./kit.js";
+import { button, keepLang } from "./kit.js";
 
 const matches = (n) => `${n.toLocaleString("en-IN")} ${n === 1 ? "match" : "matches"}`;
 const isAre = (n) => (n === 1 ? "is" : "are"), wasWere = (n) => (n === 1 ? "was" : "were");
@@ -14,9 +14,9 @@ const SLOW = 90000; // a file that gives no page for this long is left out
 export function join(its, scanned) {
   let s = "", prev = null; const at = [];
   for (const x of its) {
-    if (prev && s && !/\s$/.test(s) && !/^\s/.test(x.s) && !/[\u0590-\u08FF]/.test(x.s)) {
+    if (prev && s && !/\s$/.test(s) && !/^\s/.test(x.s) && (scanned || !/[\u0590-\u08FF]/.test(x.s))) {
       const r = (prev.ang * Math.PI) / 180, c = Math.cos(r), n = Math.sin(r), dx = x.x - prev.x, dy = x.y - prev.y, gap = dx * c + dy * n - prev.w, off = Math.abs(dy * c - dx * n), z = Math.max(prev.size, x.size);
-      if (scanned) s += gap > z * 1.2 ? "\t" : " "; else if (x.ang !== prev.ang || off > z * 0.6 || gap > z * 0.25 || gap < -z * 0.6) s += "\t";
+      if (scanned) s += gap > z * 1.2 ? "\t" : glue(prev.s, x.s); else if (x.ang !== prev.ang || off > z * 0.6 || gap > z * 0.25 || gap < -z * 0.6) s += "\t";
     }
     at.push(s.length); s += x.s === " " && x.w > x.size * 0.6 ? "\t" : x.s; if (x.eol) s += "\n"; prev = x;
   }
@@ -222,7 +222,7 @@ const mount = (root) => {
   }
 
   /* ---------- Pages that are pictures ---------- */
-  const lang = el("select", { "aria-label": "Language of the pictures", onchange: () => keepLang(lang.value) }, ocrOpts()[1].options.map(([v, l]) => el("option", { value: v, selected: v === ocrOpts()[1].def }, l)));
+  const lang = langSelect({ "aria-label": "Language of the pictures", onchange: () => keepLang(lang.value) });
   const readB = button("Read them", () => { const again = !docs.some((d) => d.scans.length); for (const d of docs) d.todo = (again ? d.read.map((x) => x.i) : [...d.scans]); pump(); look(); results.focus(); }, ".ghost.small");
   async function readPictures(d, h) {
     let j; const langs = lang.value;

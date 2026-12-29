@@ -1,7 +1,7 @@
 // The parts every tool page is made of. Look: assets/site.css.
 import { work, stop } from "./awake.js";
 import { stopper, Stopped } from "./stop.js";
-import { $, el, intake, tryKey, size, download, zipAll, plural, UserError, stem, uid, shape } from "./core.js";
+import { $, el, intake, tryKey, size, download, zipAll, plural, UserError, stem, uid, shape, choices as optionsOf } from "./core.js";
 
 /** Set when this page is a tool inside a ZIP: the host object of zip-room.js. Files then come and go as objects, not through storage. */
 export const room = (() => { try { return (typeof window !== "undefined" && window.frameElement?.dataset.room && window.frameElement.room) || null; } catch { return null; } })();
@@ -192,14 +192,16 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
 }
 
 /* ---------- Options ---------- */
-/** opts: [{id,label,hint,type:select|number|text|area|check|color|range|file|date|password,def,options:[[v,label]],min,max,step,unit,placeholder,accept,show:(o)=>bool,pick: page numbers, so "Pick pages" stands beside it: true, "order" or "groups", see pick.js}] */
+/** opts: [{id,label,hint,type:select|number|text|area|check|color|range|file|date|password,def,options:[[v,label]],min,max,step,unit,placeholder,accept,show:(o)=>bool,
+    options of a select may name a group: [v,label,group]. type "more": a fold with the ticks that follow, up to the next head, pick: page numbers, so "Pick pages" stands beside it: true, "order" or "groups", see pick.js}] */
 export function fields(opts, onchange) {
-  const val = {}, rows = [], picks = [], box = el("div.flds");
+  const val = {}, rows = [], picks = [], box = el("div.flds"); let into = box, fold = null; const folds = [];
   for (const o of opts) {
-    if (o.type === "head") { const h = el("h3", {}, o.label); box.append(h); rows.push([o, h]); continue; }
+    if (o.type === "more") { into = el("div"); fold = { o, name: el("summary"), ids: [] }; fold.box = el("details.plus", {}, fold.name, into); folds.push(fold); box.append(fold.box); rows.push([o, fold.box]); continue; }
+    if (o.type === "head") { into = box; fold = null; const h = el("h3", {}, o.label); box.append(h); rows.push([o, h]); continue; }
     const id = "o-" + o.id + "-" + uid(); let i;
     val[o.id] = o.def ?? (o.type === "check" ? false : o.type === "select" ? o.options[0][0] : "");
-    if (o.type === "select") { i = el("select", { id }, o.options.map(([v, l]) => el("option", { value: String(v), selected: String(v) === String(val[o.id]) }, l))); }
+    if (o.type === "select") { i = el("select", { id }, optionsOf(o.options, val[o.id])); }
     else if (o.type === "area") i = el("textarea", { id, rows: String(o.rows || 4), placeholder: o.placeholder });
     else i = el("input", { id, type: o.type === "check" ? "checkbox" : o.type || "text", min: o.min?.toString(), max: o.max?.toString(), step: o.step?.toString(), placeholder: o.placeholder, accept: o.accept, autocomplete: "off" });
     if (o.type === "check") i.checked = !!val[o.id]; else if (o.type !== "file" && o.type !== "select") i.value = val[o.id];
@@ -208,9 +210,9 @@ export function fields(opts, onchange) {
     i.addEventListener(o.type === "select" || o.type === "check" || o.type === "file" ? "change" : "input", read);
     const p = o.pick && pickPages(i, o.pick); if (p) picks.push(p);
     const r = el("div.fld" + (o.type === "check" ? ".ck" : o.type === "area" ? ".ar" : o.wide || o.type === "file" || o.type === "text" || o.type === "password" ? ".wide" : ""), {}, el("label", { for: id }, o.label, ro && " ", ro, o.hint && el("small", {}, o.hint)), p ? p.box : i);
-    box.append(r); rows.push([o, r, i, ro]);
+    into.append(r); fold?.ids.push(o); rows.push([o, r, i, ro]);
   }
-  const upd = () => { for (const [o, r] of rows) r.hidden = o.show ? !o.show(val) : false; };
+  const upd = () => { for (const [o, r] of rows) r.hidden = o.show ? !o.show(val) : false; for (const f of folds) { const on = f.ids.filter((o) => val[o.id] === true); f.name.textContent = f.o.label + (on.length ? `: ${on.map((o) => o.label).join(", ")}` : ""); } };
   upd();
   return { box, val, files(list) { for (const p of picks) p.files(list); }, set(id, v) { const r = rows.find((x) => x[0].id === id); val[id] = v; if (r[0].type === "check") r[2].checked = v; else r[2].value = v; if (r[3]) r[3].textContent = v + (r[0].unit || ""); upd(); onchange?.(val, id); } };
 }

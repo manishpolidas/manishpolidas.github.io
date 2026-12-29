@@ -1,6 +1,6 @@
-// Words from a picture: evens out the light, straightens the lines, reads English and Hindi with the shared OCR engine, then marks the words it is not sure of.
+// Words from a picture: evens out the light, straightens the lines, reads the chosen languages with the shared OCR engine, then marks the words it is not sure of.
 // Every word keeps its place in the text and its corners on the picture, so a doubtful word can be shown in both.
-import { el, out, download, loadImage, canvasOf, tick, stem, plural, UserError, ocr, size } from "./core.js";
+import { el, out, download, loadImage, canvasOf, tick, stem, plural, UserError, ocr, size, apart, wordsOf, langOptions, langStart, langFiles, langOrder, keepLang, glue, isRtl, undirected } from "./core.js";
 import { dropzone, fields, meter, busy, toast, dialog } from "./ui.js";
 
 const KEEP = 3200, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -48,7 +48,7 @@ export function lean(c) {
 
 /* ---------- Reading ---------- */
 const DEV = /\p{Script=Devanagari}/u, meet = (a, b) => { const w = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), h = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0); return w > 0 && h > 0 ? (w * h) / Math.min((a.x1 - a.x0) * (a.y1 - a.y0), (b.x1 - b.x0) * (b.y1 - b.y0)) : 0; };
-const rawLines = (blocks) => (blocks || []).flatMap((b, i) => b.paragraphs.flatMap((p) => p.lines.map((l) => ({ b: i, y0: l.bbox.y0, y1: l.bbox.y1, base: (l.baseline.y0 + l.baseline.y1) / 2, ws: l.words.filter((w) => w.text.trim() && w.bbox.x1 > w.bbox.x0).map((w) => ({ s: w.text.trim(), conf: w.confidence, ...w.bbox })) }))));
+const rawLines = (blocks) => (blocks || []).flatMap((b, i) => b.paragraphs.flatMap((p) => p.lines.map((l) => (apart(l.words.map((w) => w.bbox), l.words.map((w) => w.text)), { b: i, y0: l.bbox.y0, y1: l.bbox.y1, base: (l.baseline.y0 + l.baseline.y1) / 2, ws: wordsOf(l).filter((w) => w.text.trim() && w.bbox.x1 > w.bbox.x0).map((w) => ({ s: undirected(w.text).trim(), conf: w.confidence, ...w.bbox })).filter((w) => w.s) }))));
 /** The Hindi reader loses the figure 1, and the English one takes ११ for 99. So figures are read by both and each keeps its own kind. */
 function figures(lines, more, hindi) {
   const theirs = more.flatMap((l) => l.ws), ours = () => lines.flatMap((l) => l.ws);
@@ -83,14 +83,16 @@ function textOf(lines) {
   const gaps = lines.slice(1).map((l, i) => l.base - lines[i].base).filter((g) => g > 0).sort((a, b) => a - b), usual = gaps[gaps.length >> 1] || 0, high = lines.map((l) => l.y1 - l.y0).sort((a, b) => a - b)[lines.length >> 1]; let text = ""; const words = [];
   lines.forEach((l, i) => {
     if (i) { const g = l.base - lines[i - 1].base; text += g < 0 || g > Math.max(usual * 1.45, high * 1.3) ? "\n\n" : "\n"; }
-    l.ws.forEach((w, j) => { if (j) text += w.x0 - l.ws[j - 1].x1 > high * 2.2 ? "\t" : /^[।॥,.;:!?)\]]$/.test(w.s) ? "" : " "; words.push({ s: w.s, conf: w.conf, box: w.box, from: text.length, to: text.length + w.s.length }); text += w.s; });
+    const back = isRtl(l.ws.map((w) => w.s).join(" "));
+    l.ws.forEach((w, j) => { const p = l.ws[j - 1]; if (j) text += (back ? p.x0 - w.x1 : w.x0 - p.x1) > high * 2.2 ? "\t" : /^[।॥,.;:!?)\]]$/.test(w.s) ? "" : glue(p.s, w.s); words.push({ s: w.s, conf: w.conf, box: w.box, from: text.length, to: text.length + w.s.length }); text += w.s; });
   });
   return { text, words };
 }
-/** Reads src (a canvas). lang: both, eng or hin. worker: from ocr(). say(text) names each look. Tries the plain picture, or another way up, when the first look is poor. */
+/** Reads src (a canvas). lang: both (English and Hindi), or codes of the reader such as "hin" or "spa+eng". worker: from ocr(). say(text) names each look. Tries the plain picture, or another way up, when the first look is poor. */
+const codes = (lang) => (lang === "both" ? "eng+hin" : langOrder(lang));
 export async function readPicture(src, { worker, lang = "both", turn = 0, free = true, say = () => {} }) {
-  const k = clamp(1800 / Math.max(src.width, src.height), 1, 3) * Math.min(1, 3000 / Math.max(src.width, src.height)), main = lang === "both" ? "eng+hin" : lang; let now = worker.pbLangs;
-  const use = async (l, mode) => { if (now !== l) { await worker.reinitialize(l); worker.pbLangs = now = l; } await worker.setParameters({ tessedit_pageseg_mode: mode, user_defined_dpi: "200" }); };
+  const k = clamp(1800 / Math.max(src.width, src.height), 1, 3) * Math.min(1, 3000 / Math.max(src.width, src.height)), main = codes(lang); let now = worker.pbLangs;
+  const use = async (l, mode) => { if (now !== l) { await langFiles(l); await worker.reinitialize(l); worker.pbLangs = now = l; } await worker.setParameters({ tessedit_pageseg_mode: mode, user_defined_dpi: "200" }); };
   const read = async (c, l, mode = "3") => { await use(l, mode); return rawLines((await worker.recognize(c, {}, { blocks: true, text: false })).data.blocks); };
   const scored = (raw, o) => {
     const ws = raw.flatMap((l) => l.ws), n = ws.reduce((x, w) => x + letters(w.s), 0), long = ws.filter((w) => letters(w.s) > 2);
@@ -115,12 +117,12 @@ export async function readPicture(src, { worker, lang = "both", turn = 0, free =
 
 /* ---------- The engine: one at a time, shared by every reading ---------- */
 let engine, tell = () => {};
-const LANGDIR = new URL("../vendor/tesseract/lang/", import.meta.url).href, NOENGINE = "The reader did not load. Check your connection, then press “Read again”.";
-/** The engine never answers when a language file is missing, so both are fetched first. That also leaves them ready for it. */
-const ready = () => (engine ||= (async () => {
-  await Promise.all(["eng", "hin"].map(async (l) => { const r = await fetch(`${LANGDIR}${l}.traineddata.gz`).catch(() => null); if (!r?.ok) throw new UserError(NOENGINE); await r.arrayBuffer().catch(() => { throw new UserError(NOENGINE); }); }));
+const NOENGINE = "The reader did not load. Check your connection, then press “Read again”.";
+/** Starts with the languages that were chosen. Others are loaded when they are asked for. */
+const ready = (lang) => (engine ||= (async () => {
+  const l = codes(lang); await langFiles(l);
   let t; const late = new Promise((_, j) => (t = setTimeout(() => j(new UserError(NOENGINE)), 120000)));
-  const w = await Promise.race([ocr("eng+hin", (p) => tell(p)), late]).catch((e) => { throw e instanceof UserError ? new UserError(NOENGINE) : e; }); clearTimeout(t); w.pbLangs = "eng+hin"; return w;
+  const w = await Promise.race([ocr(l, (p) => tell(p)), late]).catch((e) => { throw e instanceof UserError ? new UserError(NOENGINE) : e; }); clearTimeout(t); w.pbLangs = l; return w;
 })().catch((e) => { engine = null; throw e; }));
 const dropEngine = () => { const e = engine; engine = null; e?.then((w) => w.terminate(), () => {}); };
 
@@ -134,6 +136,9 @@ export function finds(text) {
 }
 
 /* ---------- The page ---------- */
+/** Hindi keeps its own ways here: with English, where each reads its own numbers, or alone. In India both are the start, elsewhere the language of the browser is. */
+const CHOICES = langOptions().flatMap(([v, l, g]) => (v === "hin+eng" ? [["both", l, g], ["hin", l.replace(" + English", ""), g]] : [[v, l, g]]));
+const START = (() => { const v = langStart(); let old; try { old = localStorage.getItem("pb-ocr-lang"); } catch { /* blocked */ } if (old === "hin") return "hin"; return v === "hin+eng" || (v === "eng" && !old && (navigator.languages || []).some((l) => /-IN$|^hi/i.test(l))) ? "both" : v; })();
 const PLAIN = /^[-–—&+/:•*=?!.,;।]+$/;
 /** Was the reader unsure of this word? Shared with doubt.js. */
 export const unsure = (w) => w.conf < 87 || (!letters(w.s) && !PLAIN.test(w.s));
@@ -148,7 +153,7 @@ function mount(root) {
   const file = el("p.small", { style: { margin: "10px 0 0", overflowWrap: "anywhere" } }), m = meter(), h2 = el("h2", { tabindex: "-1" }, "2. The words"), say = el("p.small", { role: "status" }), told = el("span.vh", { role: "status" });
 
   /* 1. The picture */
-  const f = fields([{ id: "lang", label: "Language in the picture", type: "select", options: [["both", "English and Hindi"], ["eng", "English"], ["hin", "Hindi"]] }], () => { if (pic) go(); });
+  const f = fields([{ id: "lang", label: "Language in the picture", type: "select", options: CHOICES, def: START }], (v) => { keepLang(v.lang === "both" ? "hin+eng" : v.lang); if (pic) go(); });
   // Every kind of file is let in, so that this tool can say in plain words what is wrong with it.
   const dz = dropzone({ accept: "*", label: "Choose a picture", raw: true, onfiles: ([x]) => add(x) }); dz.inp.accept = "image/*";
   const pick = dz.box.querySelector("button"), snap = el("input.vh", { type: "file", accept: "image/*", capture: "environment", tabindex: "-1", "aria-hidden": "true", onchange: () => { dz.take(snap.files); snap.value = ""; } });
@@ -157,7 +162,7 @@ function mount(root) {
   const video = el("video", { playsinline: true, muted: true, autoplay: true, "aria-label": "Camera picture" }), cam = el("div.wd-cam", { hidden: true }, video, el("p.acts", {}, button("Take photo", shoot, ""), button("Close camera", closeCam)));
 
   /* 2. The words */
-  const cv = el("canvas"), frame = el("button.wd-frame", { type: "button", "aria-label": "Enlarge the picture", onclick: enlarge }, cv), box = el("textarea.wd-text", { spellcheck: false, "aria-label": "The words, ready to edit", oninput: edited });
+  const cv = el("canvas"), frame = el("button.wd-frame", { type: "button", "aria-label": "Enlarge the picture", onclick: enlarge }, cv), box = el("textarea.wd-text", { spellcheck: false, dir: "auto", "aria-label": "The words, ready to edit", oninput: edited });
   const turnB = el("button.lnk", { type: "button", onclick: turnIt }, "Turn the picture"), whole = el("button.lnk", { type: "button", hidden: true, onclick: () => { sel = null; draw(); list(); turnB.focus(); } }, "Show all of it"), back = el("button.lnk", { type: "button", hidden: true, onclick: bring }), right1 = el("button.lnk", { type: "button", hidden: true, onclick: agree }, "This one is right");
   const none = el("div.wd-none", { hidden: true }, el("p", {}, "We could not find words here. Try a closer, brighter photo."), el("p.acts", {}, button("Turn the picture", turnIt), button("Choose another", () => dz.inp.click())));
   const right = el("div.wd-side", {}, el("p.wd-lab", {}, el("b", {}, "Text"), right1, back), box, none), check = el("div.wd-check"), quick = el("div.wd-quick");
@@ -181,7 +186,7 @@ function mount(root) {
     sel = null; none.hidden = true; again.hidden = true; main.hidden = false; let label = "Reading"; m.set(0.02, "Getting the reader ready"); show();
     tell = (p) => { if (me === run) m.set(0.05 + p * 0.95, `${label}, ${Math.round(p * 20) * 5}%`); };
     try {
-      const r = await Promise.race([(async () => readPicture(pic.src, { worker: await ready(), lang: f.val.lang, turn, free, say: (t) => { label = t; tell(0); } }))(), stopped]);
+      const r = await Promise.race([(async () => readPicture(pic.src, { worker: await ready(f.val.lang), lang: f.val.lang, turn, free, say: (t) => { label = t; tell(0); } }))(), stopped]);
       halt = null; const auto = r.turn !== turn, old = cur; turn = r.turn; m.done();
       if (old && (old.text !== old.read || (!r.text && old.text && old.pic === pic))) stash.push(old);
       cur = { text: r.text, read: r.text, words: r.words, pic, note: [auto && "We turned the picture so the words stand upright.", r.left && "Some marks could not be read and were left out."].filter(Boolean) }; put();

@@ -1,8 +1,8 @@
 // "Is this file for this person?": looks for a name, number or email address in PDFs before they are sent, and shows the place where it stands.
 // Three answers: found, close (one letter or digit off, part of a longer number), not found. What could not be read is never called "not found". Nothing typed is kept. Look: recipient.css.
-import { el, intake, tryKey, openJs, readPage, render, size, tick, uid } from "./core.js";
+import { el, langSelect, intake, tryKey, openJs, readPage, render, size, tick, uid } from "./core.js";
 import { dropzone, meter, busy, toast, askPassword, errorText } from "./ui.js";
-import { button, ocrOpts, keepLang, tool, put } from "./kit.js";
+import { button, keepLang, tool, put } from "./kit.js";
 import { join, plain, searchable, textOf, isPicture, spots } from "./find.js";
 import { ring } from "./doubt.js";
 import { unseen } from "./privacy.js";
@@ -225,7 +225,7 @@ const mount = (root) => {
     for (let no = false; ; no = true) { const pw = await askPassword(d.name, no); if (pw == null || d.gone) return; try { if (await tryKey(d.lock, pw)) break; } catch (e) { d.st = "failed"; d.say = errorText(e); return change(); } }
     for (const x of docs) if (x.st === "locked") { x.st = "wait"; x.asked = false; } d.asked = true; pump(); // people often use one password for all
   }
-  const langs = el("select", { onchange: () => keepLang(langs.value) }, ocrOpts()[1].options.map(([v, l]) => el("option", { value: v, selected: v === ocrOpts()[1].def }, l)));
+  const langs = langSelect({ onchange: () => keepLang(langs.value) });
   async function readPictures(d) {
     const j = await openJs(await bytesOf(d));
     try {

@@ -1,5 +1,5 @@
 // Small pieces shared by the reading, comparing and drawing tools.
-import { L, LANGS, el, openJs, blocks, pageText, readPage, items, size, plural, UserError, render, uid } from "./core.js";
+import { L, LANGS, langOptions, langStart, keepLang, el, openJs, blocks, pageText, readPage, items, size, plural, UserError, render, uid } from "./core.js";
 import { dropzone, dialog, meter, fields } from "./ui.js";
 
 export const BASE = () => document.documentElement.dataset.base || "/";
@@ -36,8 +36,8 @@ export function sentences(text) {
   for (const block of text.split(/\n{2,}/)) {
     if (block.includes("\t")) continue;
     let buf = "";
-    for (const p of block.replace(/\s+/g, " ").trim().split(/(?<=[.!?।॥…]["'”’)\]]?)\s+(?=["'“‘(\[]?[\p{Lu}\p{Lo}\p{N}₹])/u)) {
-      buf += (buf ? " " : "") + p;
+    for (const p of block.replace(/\s+/g, " ").trim().split(/(?<=[。！？][」』”’）]?)(?![」』”’）。！？])|(?<=[.!?؟।॥…]["'”’)\]]?)\s+(?=["'“‘(\[]?[\p{Lu}\p{Lo}\p{N}₹])/u)) {
+      buf += (buf ? " " : "") + p.trim();
       if (ABBR.test(buf)) continue;
       res.push(buf); buf = "";
     }
@@ -47,12 +47,11 @@ export function sentences(text) {
 }
 export const NOTEXT = "No text could be read in this file, not even with OCR. If it is a scan, check the language of the scan.";
 /* Scans: which pages to read with OCR, and in what language. The last language is remembered. */
-const LK = "pb-ocr-lang", lastLang = () => { try { return localStorage.getItem(LK) || "eng"; } catch { return "eng"; } };
+export { keepLang };
 export const ocrOpts = () => [
   { id: "ocr", label: "Scanned pages", type: "select", options: [["auto", "Read with OCR"], ["always", "OCR on every page"], ["off", "Leave out"]], hint: "OCR runs on this device. Allow a few seconds a page." },
-  { id: "langs", label: "Language of the scan", type: "select", def: lastLang(), options: [["eng", "English"], ["hin+eng", "Hindi and English"], ...Object.entries(LANGS).filter(([k]) => !/eng|hin/.test(k)).map(([k, n]) => [k + "+eng", n + " and English"])], show: (o) => o.ocr !== "off" },
+  { id: "langs", label: "Language of the scan", type: "select", def: langStart(), options: langOptions(), show: (o) => o.ocr !== "off" },
 ];
-export const keepLang = (v) => { try { localStorage.setItem(LK, v); } catch {} };
 /** Runs read(opts, progress) for the open file, again when the OCR choice changes. A newer run stops an older one. */
 export function reader(read) {
   let run = 0; const m = meter({ stop: true }); const f = fields(ocrOpts(), (v, id) => { if (id === "langs") keepLang(v.langs); if (api.file && (id === "ocr" || api.scans)) go(); });

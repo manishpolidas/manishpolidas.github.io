@@ -1,6 +1,6 @@
 // Doubtful words marked: after a scan is read, shows each word the reader was not sure of beside its picture and lets the person correct it.
 // A corrected word goes into the invisible text of the PDF, in the box of the old word, and into the text file. Nothing else in either is touched.
-import { el, openJs, render, savePdf, plural, uid } from "./core.js";
+import { el, openJs, render, savePdf, plural, uid, unspace } from "./core.js";
 import { toast } from "./ui.js";
 import { unsure, letters } from "./words.js";
 
@@ -52,7 +52,7 @@ async function rebuild(j) {
   while (j.saved !== j.now) {
     const v = j.now; for (const p of j.pages) if (p.dirty) { p.dirty = false; p.put(p.words.filter((w) => w.s)); }
     const pdf = await savePdf(j.doc), [a, b] = j.outs; a.blob = new Blob([pdf], { type: a.blob.type });
-    if (b) { const t = [...j.texts]; for (const p of j.pages) t[p.at] = retype(t[p.at], p.words); b.blob = new Blob(["\uFEFF" + t.join("\n\n")], { type: b.blob.type }); } j.saved = v;
+    if (b) { const t = [...j.texts]; for (const p of j.pages) t[p.at] = retype(t[p.at], p.words); b.blob = new Blob(["\uFEFF" + unspace(t.join("\n\n"))], { type: b.blob.type }); } j.saved = v;
   }
 }
 

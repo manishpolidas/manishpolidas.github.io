@@ -1,9 +1,9 @@
 // Statement search and total: the lines of a bank statement, a word to find them by, and the total of the ones the person ticks.
 // Money is whole paise. Where the statement prints a running balance, every amount and its direction are checked against it.
 // What cannot be told for sure is asked about, and stays out of the total until it is answered.
-import { L, el, esc, out, rows, readPage, render, openJs, intake, tryKey, plural, size, stem, tick, UserError } from "./core.js";
+import { L, langSelect, el, esc, out, rows, readPage, render, openJs, intake, tryKey, plural, size, stem, tick, UserError } from "./core.js";
 import { dropzone, meter, results, busy, toast } from "./ui.js";
-import { button, choice, ocrOpts, keepLang } from "./kit.js";
+import { button, choice, keepLang } from "./kit.js";
 import { pattern, searchable } from "./find.js";
 
 /* ---------- Money and dates ---------- */
@@ -307,7 +307,7 @@ const mount = (root) => {
   }
 
   /* ---------- Pages that are pictures ---------- */
-  const o = ocrOpts()[1], lang = el("select", { "aria-label": "Language of the picture", onchange: () => keepLang(lang.value) }, o.options.map(([v, l]) => el("option", { value: v, selected: v === o.def }, l))), picSay = el("p"), readB = button("Read the words", readPics, ""), pics = el("div.stm-note", { hidden: true }, picSay, el("div.stm-ocr", {}, lang, readB), el("p.small", {}, "This happens on your device and takes some seconds a page. Reading a picture can mix up digits, so an amount that no balance confirms is asked about."));
+  const lang = langSelect({ "aria-label": "Language of the picture", onchange: () => keepLang(lang.value) }), picSay = el("p"), readB = button("Read the words", readPics, ""), pics = el("div.stm-note", { hidden: true }, picSay, el("div.stm-ocr", {}, lang, readB), el("p.small", {}, "This happens on your device and takes some seconds a page. Reading a picture can mix up digits, so an amount that no balance confirms is asked about."));
   async function readPics() {
     const me = seq, todo = pgs.filter((p) => p.pic); readB.disabled = true;
     try {

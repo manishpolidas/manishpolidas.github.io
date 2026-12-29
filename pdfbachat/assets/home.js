@@ -108,6 +108,7 @@ async function fits() { // of: the papers this tool would get
   add("rotate-pdf", sw.length ? "Sideways page" : "Upside-down page", sw.length ? sw.concat(up) : up);
   if (pdf.length && join.length > 1) add("merge-pdf", plural(join.length, "paper"), join);
   add("compress-pdf", big.length > 1 ? `${big.length} large files` : `Large file, ${Math.round((big[0]?.f.size || 0) / 1048576) + " MB"}`, big);
+  if (pdf.length > 3) add("quick-facts", `Look at all ${pdf.length}`, pdf);
   if (pdf.length > 2) add("search-pdfs", `Find a word in ${pdf.length} PDFs`, pdf);
   const pics = ps.filter((p) => p.k === "pic"); if (pics.length === 2) add("both-sides", "Front and back of a card", pics);
   add("watermark-pdf", "Say who this copy is for", pdf.filter((p) => /^card-copy/.test(p.f.name)));

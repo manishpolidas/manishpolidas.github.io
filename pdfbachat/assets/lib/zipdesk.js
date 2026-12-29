@@ -174,7 +174,7 @@ async function mount(root) {
   }
   async function thumb(n) {
     const f = get(n.id); if (!f || n.shown || n.wait) return; n.wait = true; const of = n.of, r = await seen(f, { order: () => { const b = n.li.getBoundingClientRect(); return b.bottom < 0 ? -b.bottom : Math.max(0, b.top); } }); n.wait = false; if (!n.near || !nodes.has(n.id)) return letGo(r?.thumb); if (of !== n.of) return thumb(n);
-    if (r?.thumb) { n.pic.replaceChildren(r.thumb); n.shown = true; }
+    if (r?.thumb) { n.pic.replaceChildren(r.thumb); n.shown = true; for (const m of document.querySelectorAll(".zd-mini")) if (m.dataset.id === String(n.id)) m.replaceChildren(canvasOf(r.thumb)); }
   }
   /** A picture far from the screen gives its memory back. */
   function drop(n) { if (!n.shown) return; n.shown = false; letGo($("canvas", n.pic)); const f = get(n.id); if (f) n.pic.replaceChildren(svg(paper(face(f)))); }
@@ -200,7 +200,7 @@ async function mount(root) {
   }
 
   /* ---------- What one file can do ---------- */
-  function mini(f) { const m = el("div.zd-mini", {}, svg(paper(face(f)))), c = $("canvas", nodes.get(f.id)?.pic || m); if (c && c.width) m.replaceChildren(canvasOf(c)); return m; }
+  function mini(f) { const m = el("div.zd-mini", { "data-id": String(f.id) }, svg(paper(face(f)))), c = $("canvas", nodes.get(f.id)?.pic || m); if (c && c.width) m.replaceChildren(canvasOf(c)); return m; }
   const shutIt = () => { if (tray.open) return tray.close(); const id = at; at = null; all = false; draw(); nodes.get(id)?.open.focus({ preventScroll: true }); };
   function one(f) {
     const A = actsFor(f), c = changed().find((x) => x.id === f.id), inner = f.kind === "zip" && f.state === "ok", facts = [what(f), mb(f.size), f.pages && f.kind === "pdf" && plural(f.pages, "page"), f.kind === "pic" && f.w && `${f.w} by ${f.h}`].filter(Boolean).join(", ");

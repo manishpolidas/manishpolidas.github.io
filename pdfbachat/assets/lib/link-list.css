@@ -1,0 +1,20 @@
+/* Where do the links lead? Cards by site, the part that counts in large letters. On a wide screen the page stands beside the list (link-list.js) */
+.lkl-h{margin-top:6px;font-size:32px}.lkl .lkl-h{padding:18px 0 0;border:0}.lkl-also{font-size:17px;font-weight:600}.lkl .note{margin-top:12px}
+.lkl-f{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.35}.lkl-f>.whx-s{font-size:15px}.lkl h3.lkl-f{font-size:19px;line-height:1.25}
+.lkl-group{margin-top:28px}.lkl-g{font-size:22px;padding-bottom:8px;border-bottom:2px solid var(--hair)}
+.lkl-card{margin-top:14px;padding:14px 16px 16px;border:1px solid var(--rule);border-radius:var(--br);background:var(--face)}.lkl-card>:first-child{margin-top:0}
+.lkl-host{overflow-wrap:anywhere;line-height:1.3;unicode-bidi:isolate}.lkl .lkl-host bdi{display:inline;font-size:inherit}.lkl-host b{font-weight:800}.lkl-pre{color:var(--muted);font-weight:500}.lkl-site{font-size:25px;letter-spacing:0;line-height:1.2}.lkl-site .lkl-host{display:block;line-height:1.2}.lkl-site .lkl-pre{font-size:16px}.lkl-sub{font-size:18px}
+.lkl-who{margin:0;font-size:20px;line-height:1.3;font-weight:400;overflow-wrap:anywhere}.lkl-who .small{display:block}.lkl-who b{unicode-bidi:isolate}
+.lkl .lkl-flag{margin-top:12px}.lkl .lkl-flag p{margin-top:6px}.lkl .lkl-flag .whx-two p{margin-top:8px}.lkl-why{font-size:15.5px}.lkl-odd{padding:0 5px;font-size:19px;font-weight:800;background:var(--mark);border:1px solid var(--rule);border-radius:4px}.lkl .whx-two .lkl-host{display:block;font-size:20px;color:var(--ink)}.lkl .whx-two .lkl-pre{display:inline;font-size:16px}
+.lkl-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.5;overflow-wrap:anywhere;word-break:break-all;user-select:text;-webkit-user-select:text}.lkl p.lkl-code{padding:10px 12px;background:var(--bg);border-radius:var(--br);text-align:start}.lkl-what{font-weight:600}
+.lkl-items{list-style:none;margin:0;padding:0}.lkl-i{padding:2px 0 0;outline-offset:4px}.lkl-i+.lkl-i{margin-top:14px;padding-top:10px;border-top:1px solid var(--hair)}.lkl-at{overflow-wrap:anywhere}.lkl-at q{font-weight:700}
+.lkl .lkl-i .acts{margin-top:10px}.lkl .lkl-full{margin:4px 0 -8px;padding:0;border:0}.lkl .lkl-full[open]{margin-bottom:0}.lkl-one,.lkl-one:has(.lkl-show[hidden]){display:none}
+.lkl-cut{display:block;width:100%;min-height:84px;margin-top:12px;padding:0;border:1px solid var(--rule);border-radius:3px;background:#fff;overflow:hidden;cursor:zoom-in}.lkl-cut canvas{display:block;width:100%;max-height:120px}.lkl-show{display:none!important}
+.lkl-page{position:sticky;top:12px;margin-top:28px}.lkl .lkl-cap{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;margin:0 0 10px;font-size:17px}
+.lkl-hold{max-height:calc(100vh - 190px);overflow:auto;border:1px solid var(--rule);background:#fff}.lkl-pic{position:relative}.lkl-pic canvas{display:block;width:100%;height:auto}
+.lkl-ring{position:absolute;box-sizing:content-box;margin:-8px;padding:3px;border:5px solid #FFD23F;outline:3px solid #0D1B5E;border-radius:5px;pointer-events:none}
+/* The large page here has no way into the viewer of the browser, where links can be tapped */
+body:has(.lkl) .lo-d .lo-foot .acts>.btn+.btn{display:none}
+@media(min-width:900px){.lkl-two.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}.lkl-two.on .lkl-cut{display:none}.lkl-two.on .lkl-show:not([hidden]){display:inline-flex!important}.lkl-two.on .lkl-one:not(:has(.lkl-show[hidden])){display:flex}.lkl-i.on{position:relative}.lkl-i.on:before{content:"";position:absolute;inset-block:0;inset-inline-start:-16px;width:5px;background:var(--acc)}}
+@media(max-width:480px){.lkl-card{padding:12px 12px 14px}.lkl-h{font-size:28px}}
+html[data-size="2"] .lkl-card .btn{width:100%}html[data-look=strong] .lkl-odd{border-width:3px}html[data-look=strong] .lkl-pre{font-weight:500}html[data-look=strong] .lkl-ring{border-width:7px;outline-width:4px}html[data-look=strong] .lkl-i.on:before{width:8px}html[data-look=strong] .lkl-i.on .lkl-at:before{content:"✓ ";content:"✓ "/"";font-weight:800}

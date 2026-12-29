@@ -1,6 +1,7 @@
 // What a PDF gives away, and whether its black boxes really hide anything. Findings are masked on screen.
 import { L, el, openJs, openLib, out, download, stem, plural, size, uid } from "./core.js";
-import { shell, button, tool, wordBoxes, job, meter, plainText, showPage, put, viewRect, reader, ocrNote } from "./kit.js";
+import { BASE, shell, button, tool, wordBoxes, job, meter, plainText, showPage, put, viewRect, reader, ocrNote } from "./kit.js";
+import { handTo, toast } from "./ui.js";
 
 export const mask = (s) => String(s).replace(/\S+/g, (w) => (w.length < 4 ? "•".repeat(w.length) : w[0] + "•".repeat(Math.min(12, w.length - (w.length > 7 ? 2 : 1))) + (w.length > 7 ? w[w.length - 1] : "")));
 /** Text shown masked, with a button that shows it. */
@@ -196,6 +197,8 @@ export async function scanPrivacy(f, progress, o = {}) {
   const score = Math.min(100, found.reduce((a, x) => a + W[x.level], 0));
   return { found, score, level: found.some((x) => x.level === "high") ? "High" : score >= 11 ? "Medium" : "Low", noText: !text.join("").trim(), note: ocrNote(text, o.langs || "eng") };
 }
+/** Takes the file along to the list of links. */
+const linkList = (f) => el("p", {}, button("See every link and where it leads", async (e) => { const b = e.currentTarget; b.disabled = true; try { await handTo(BASE() + "where-links-lead/", [{ name: f.name, blob: f.wasLocked ? new Blob([f.bytes], { type: "application/pdf" }) : f.file }]); } catch { toast("This browser could not pass the file on. Open “Where do the links lead?” and add it there."); b.disabled = false; } }));
 const scanner = { mount(root) {
   const res = el("div.plate.out", { hidden: true });
   const FIX = { "redact-pdf": "Open Redact", "sanitize-pdf": "Remove it", "flatten-pdf": "Flatten the file" };
@@ -208,7 +211,7 @@ const scanner = { mount(root) {
     put(res, verdict(r.level === "Low", `${r.level} risk`, `Score ${r.score} of 100`), el("div.pvbar", { role: "img", "aria-label": `Risk ${r.score} of 100` }, el("i", { style: { width: Math.max(2, r.score) + "%" } })),
       el("p", {}, r.found.length ? `${plural(r.found.length, "thing")} to know before you share this file: ${n("high")} serious, ${n("medium")} moderate, ${n("low")} minor.` : "Nothing was found."),
       r.note && el("p.note", {}, r.note),
-      el("ul.pvlist", {}, r.found.map((x) => el("li." + x.level, {}, el("div", {}, el("em", {}, { high: "Serious", medium: "Moderate", low: "Minor" }[x.level]), el("h3", {}, x.title), x.fix ? tool(x.fix, FIX[x.fix]) : ""), el("p", {}, x.why), x.vals.length ? el("details", { open: x.vals.length < 4 }, el("summary", {}, plural(x.vals.length, "detail")), el("ul", {}, x.vals.slice(0, 100).map((v) => val(v, x)))) : ""))),
+      el("ul.pvlist", {}, r.found.map((x) => el("li." + x.level, {}, el("div", {}, el("em", {}, { high: "Serious", medium: "Moderate", low: "Minor" }[x.level]), el("h3", {}, x.title), x.fix ? tool(x.fix, FIX[x.fix]) : ""), el("p", {}, x.why), x.vals.length ? el("details", { open: x.vals.length < 4 }, el("summary", {}, plural(x.vals.length, "detail")), el("ul", {}, x.vals.slice(0, 100).map((v) => val(v, x)))) : "", x.title === "Links to websites" && linkList(f)))),
       r.found.length ? fixes() : "", el("p.acts", {}, button("Save this list", () => { const o = out(stem(f.name) + "-privacy.txt", [`Privacy scan of ${f.name}`, `${r.level} risk, score ${r.score} of 100`, "", ...r.found.flatMap((x) => [`[${{ high: "Serious", medium: "Moderate", low: "Minor" }[x.level]}] ${x.title}`, x.why, ...x.vals.slice(0, 100).map((v) => "  - " + mask(v)), ""])].join("\n")); download(o.blob, o.name); })),
       el("p.small", {}, "Values are masked here and in the saved list. The score adds up what was found. It is a guide, not a guarantee that nothing else is in the file."));
     res.hidden = false;

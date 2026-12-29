@@ -57,7 +57,8 @@ const magic = (b) => (b[0] === 0xff && b[1] === 0xd8 ? "jpg" : b[0] === 0x89 && 
 const isTiff = (b) => (b[0] === 0x49 && b[1] === 0x49 && b[2] === 42) || (b[0] === 0x4d && b[1] === 0x4d && b[3] === 42);
 const extOf = (f) => (/\.([^.]+)$/.exec(f.name)?.[1] || "").toLowerCase();
 /** Runs another tool of the site with its own default options plus set. */
-async function use(id, files, set, progress) { const d = await load(id), r = await d.run({ files, file: files[0], opts: { ...fields(d.opts || []).val, ...set }, progress }); return { outs: r.outs || r, note: r.note || "" }; }
+async function use(id, files, set, progress) { const d = await load(id); if (!d.run) { const { fileFor } = await import("./zip-acts.js"), b = await fileFor({ file: () => files[0].file }, { asPdf: true }); return { outs: [{ name: b.name, blob: b }], note: "" }; } // text files: their page is a box to type in
+  const r = await d.run({ files, file: files[0], opts: { ...fields(d.opts || []).val, ...set }, progress }); return { outs: r.outs || r, note: r.note || "" }; }
 const bytesOf = async (b) => new Uint8Array(await b.arrayBuffer());
 const fileOf = async (blob, name) => { const bytes = await bytesOf(blob); return { id: uid(), name, type: blob.type, bytes, size: bytes.length, file: new File([blob], name, { type: blob.type }) }; };
 /** Any file this tool takes -> {bytes, pages, note} as a PDF. */

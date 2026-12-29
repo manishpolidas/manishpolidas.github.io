@@ -8,7 +8,8 @@ import { htmlToPdf, DOC_CSS, SIZES } from "./html2pdf.js";
 const KEY = "pb-office-letters", ME = ["name", "address", "phone"], ISO = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 /** A4, or US Letter where the browser says United States or Canada. Nothing is looked up. */
 // Many browsers all over the world say "English (United States)", so the clock of the device has to agree.
-const PAPERS = [["a4", "A4"], ["letter", "US Letter"]], paperHere = () => { try { return /^(US|CA)$/.test(new Intl.Locale(navigator.language).region || "") && /^(America|US|Canada)\/|^Pacific\/Honolulu/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "letter" : "a4"; } catch { return "a4"; } };
+const PAPERS = [["a4", "A4"], ["letter", "US Letter"]];
+export const paperHere = () => { try { return /^(US|CA)$/.test(new Intl.Locale(navigator.language).region || "") && /^(America|US|Canada)\/|^Pacific\/Honolulu/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "letter" : "a4"; } catch { return "a4"; } };
 /** gap: [English, Hindi, kind: text, area, date or a list of choices, hint, hint in Hindi] */
 const G = {
   office: ["Name of the office", "कार्यालय का नाम", "text", "Check the name before you send it"], officeAt: ["Address of the office", "कार्यालय का पता", "area"], branch: ["Bank and branch", "बैंक और शाखा का नाम"], date: ["Date of the letter", "पत्र की तारीख", "date"], date2: ["Date of the reminder", "स्मरण पत्र की तारीख", "date"], first: ["Date of the first letter", "पहले पत्र की तारीख", "date"],

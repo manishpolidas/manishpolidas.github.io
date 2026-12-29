@@ -318,14 +318,14 @@ function byFields(box) {
 /** Marks the result as made before the last change, or as normal again. */
 function lateMark(box, dl) {
   const v = box.querySelector(".verdict"), h = v.querySelector("b"), was = [h.textContent, dl.textContent, dl.classList.contains("ghost")], say = el("span.vh", { role: "status" }); v.append(say); let is = false;
-  return (on = box.sig ? box.sig() !== box.used : is) => { if (on === is || box.hidden) return; is = on; v.classList.toggle("old", on); h.textContent = on ? "Made before your last change" : was[0]; dl.textContent = on ? (/all/.test(was[1]) ? "Download the earlier ones" : "Download the earlier one") : was[1]; dl.classList.toggle("ghost", on || was[2]); say.textContent = on ? "The file below was made before your last change." : "The file below has your choices."; };
+  return (on = box.sig ? box.sig() !== box.used : is) => { if (on === is || box.hidden) return; is = on; v.classList.toggle("old", on); h.textContent = on ? "Made before your last change" : was[0]; dl.textContent = on ? (/\ball\b/.test(was[1]) ? "Download the earlier ones" : "Download the earlier one") : was[1]; dl.classList.toggle("ghost", on || was[2]); say.textContent = on ? "The file below was made before your last change." : "The file below has your choices."; };
 }
 
 /* ---------- Results ---------- */
 const pass = async (href, fs, b) => { b.disabled = true; try { await handTo(href, fs); } catch { toast("This browser could not pass the file on. Download it, then open it from there."); } b.disabled = false; };
 /** "Put on the desk", for what the desk has tools for: PDFs and pictures, and not a whole stack of them. */
 export function toDesk(outs) { const l = outs.filter((x) => x.blob.size && /^(application\/pdf|image\/(jpeg|png|webp))$/.test(x.blob.type)); made(l); return l.length > 0 && l.length <= 30 && el("button.btn.ghost", { type: "button", onclick: (e) => pass(document.documentElement.dataset.base, l, e.currentTarget) }, "Put on the desk"); }
-/** Show outputs. outs: [{name, blob, note}]; o: {before: bytes in, note, html: Node, left: files not done, did: what was done, in a few words, for the list of earlier versions} */
+/** Show outputs. outs: [{name, blob, note, said: its size in other words}]; o: {before: bytes in, note, html: Node, left: files not done, did: what was done, in a few words, for the list of earlier versions, miss: {name, say, save} when the wanted end was not reached, warn: a finished result that has to be looked at first, as the head says it, foot: Node after everything else} */
 export function results(box, outs, o = {}) {
   toast.off?.(); made(outs, o); box.late = box.seenBy = null;
   const base = document.documentElement.dataset.base, total = outs.reduce((a, x) => a + x.blob.size, 0), one = outs.length === 1;
@@ -333,16 +333,16 @@ export function results(box, outs, o = {}) {
   const saved = o.before && one && total < o.before ? Math.round((1 - total / o.before) * 100) : 0;
   const list = el("ul.outs", {}, outs.slice(0, 200).map((x) => {
     const pic = x.blob.type.startsWith("image/") && x.blob.type !== "image/tiff" && outs.length <= 60;
-    return el("li", {}, pic && el("img", { src: URL.createObjectURL(x.blob), alt: "", loading: "lazy" }), el("span", {}, el("b", {}, x.name), el("i", {}, size(x.blob.size) + (x.note ? " · " + x.note : ""))), el("button.btn.ghost.small", { type: "button", "aria-label": "Download " + x.name, onclick: () => { download(x.blob, x.name); wasSaved([x]); } }, "Download"));
+    return el("li", {}, pic && el("img", { src: URL.createObjectURL(x.blob), alt: "", loading: "lazy" }), el("span", {}, el("b", {}, x.name), el("i", {}, (x.said || size(x.blob.size)) + (x.note ? " · " + x.note : ""))), el("button.btn.ghost.small", { type: "button", "aria-label": "Download " + x.name, onclick: () => { download(x.blob, x.name); wasSaved([x]); } }, "Download"));
   }));
   const share = navigator.canShare?.({ files: [new File([outs[0].blob], outs[0].name, { type: outs[0].blob.type })] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: outs.slice(0, 10).map((x) => new File([x.blob], x.name, { type: x.blob.type })) }).catch(() => {}) }, "Share");
   const older = tag.get(outs[0].blob)?.from?.length > 0 && el("button.btn.ghost", { type: "button", onclick: () => vers(true).then((V) => (V ? V.ofResult(outs, open?.accept) : toast("The list did not load. Check your connection and try again."))) }, "Earlier versions");
   const pdfs = outs.filter((x) => x.blob.type === "application/pdf"), back = wayBack(outs), own = OWN.has(HERE());
   const view = own ? isPdf && inTab(outs[0], "Preview") : pdfs.length > 0 && choices(box) && el("button.btn.ghost", { type: "button", onclick: () => goBack(box) }, "Change something");
   const next = pdfs.length && el("p.next", {}, el("b", {}, "Next: "), (pdfs.length > 1 ? [["merge-pdf", "Merge"], ["compress-pdf", "Compress"], ["protect-pdf", "Protect"]] : [["compress-pdf", "Compress"], ["sign-pdf", "Sign"], ["protect-pdf", "Protect"], ["watermark-pdf", "Watermark"], ["pdf-to-jpg", "To JPG"]]).filter(([id]) => !location.pathname.includes("/" + id + "/")).map(([id, n]) => el("button.lnk", { type: "button", onclick: (e) => pass(base + id + "/", pdfs, e.currentTarget) }, n)));
-  const dl = el("button.btn" + (back ? ".ghost" : ""), { type: "button", onclick: async () => { wasSaved(outs); if (one) return download(outs[0].blob, outs[0].name); dl.disabled = true; const z = await zipAll(outs, (o.zip || "pdfbachat") + ".zip"); download(z.blob, z.name); dl.disabled = false; } }, one ? "Download" : "Download all (ZIP)");
-  box.replaceChildren(...[el("div.verdict", {}, el("b", {}, o.name ? `Done: ${o.name}` : one ? "Done" : `Done: ${plural(outs.length, "file")}`), el("span", {}, saved > 0 ? `${size(o.before)} → ${size(total)}, ${saved}% smaller` : size(total))),
-    o.left?.length && leftOut(o.left), o.note && el("p.small", {}, o.note), o.html, pdfs.length > 0 && !own && pictures(box, pdfs), el("p.acts", {}, back && back.btn, dl, toDesk(outs), view, older, share), back?.note && el("p.small", {}, back.note), (!one || !isPdf) && list, next].filter(Boolean));
+  const dl = el("button.btn" + (back || o.miss ? ".ghost" : ""), { type: "button", onclick: async () => { wasSaved(outs); if (one) return download(outs[0].blob, outs[0].name); dl.disabled = true; const z = await zipAll(outs, (o.zip || "pdfbachat") + ".zip"); download(z.blob, z.name); dl.disabled = false; } }, o.miss && !room ? o.miss.save : one ? "Download" : "Download all (ZIP)");
+  box.replaceChildren(...[o.miss ? el("div.verdict.ph-no.sb-no", { role: "alert" }, el("b", {}, o.miss.name), el("span", {}, o.miss.say)) : el("div.verdict" + (o.warn ? ".ph-no.sb-no" : ""), o.warn ? { role: "alert" } : {}, el("b", {}, o.warn ? o.warn : o.name ? `Done: ${o.name}` : one ? "Done" : `Done: ${plural(outs.length, "file")}`), el("span", {}, saved > 0 ? `${size(o.before)} → ${size(total)}, ${saved > 99 ? "over 99" : saved}% smaller` : size(total))),
+    o.left?.length && leftOut(o.left), o.note && el("p.small", {}, o.note), o.html, pdfs.length > 0 && !own && pictures(box, pdfs), el("p.acts", {}, back && back.btn, dl, toDesk(outs), view, older, share), back?.note && el("p.small", {}, back.note), (!one || !isPdf) && list, next, o.foot].filter(Boolean));
   box.hidden = false; if (!own && !o.name && (box.sig || (pdfs.length && choices(box)))) { box.late = lateMark(box, dl); box.sig ? box.late() : byFields(box); }
   box.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
   if (room) document.dispatchEvent(new CustomEvent("pb-result", { detail: { box, outs, o } }));
@@ -380,7 +380,7 @@ export function runner(root, def, tool) {
   }
   /** on: a batch that was stopped, to be carried on: {at: next file, outs, notes, left, html}. */
   async function run(on) {
-    if (running) return; running = true; same = null; res.used = res.sig(); goes(); go.disabled = true; res.hidden = true; const todo = [...files]; let about = todo.length === 1 ? todo[0] : null, i = on?.at || 0, html = on?.html; const left = on?.left || [], outs = on?.outs || [], notes = on?.notes || [];
+    if (running) return; running = true; same = null; res.used = res.sig(); goes(); go.disabled = true; res.hidden = true; const todo = [...files]; let about = todo.length === 1 ? todo[0] : null, i = on?.at || 0, html = on?.html; const left = on?.left || [], outs = on?.outs || [], notes = on?.notes || [], did = on?.did || [];
     const end = () => { running = false; go.disabled = files.length < (def.min || 1); };
     const ways = (x, unsaved) => ({ id: tool.id, file: x, opts: def.opts, val: f.val, mended: mended[x.name], ...along(() => (unsaved ? [] : files.filter((y) => y !== x).map((y) => y.file)), unsaved ? 0 : files.indexOf(x), { multi: def.multi !== false, accept: def.accept || ".pdf" }), unsaved, set: (id, v) => { f.set(id, v); run(); } });
     const reasons = async (unsaved) => { const h = await help(); for (const x of left) { const way = ways(x.f, unsaved), r = await h?.remedy(x.e, way).catch(() => null); Object.assign(x, { name: x.f.name, text: r?.say || errorText(x.e), fix: r?.label && !r.set && r, x: way, calm: x.e.kind === "same" }); } };
@@ -388,11 +388,14 @@ export function runner(root, def, tool) {
     const shut = () => (dz.shut || []).map((x) => ({ name: x.name, text: `“${x.name}” is still locked.`, fix: { label: "Enter the password", run: () => dz.take([x]) } }));
     // What the finished files of a batch have to say, and how they are shown.
     const batch = (n) => { const same = notes.length === n - left.length && new Set(notes.map((x) => x[1])).size === 1; return { outs, html, note: todo.length > 1 && !same ? notes.map((x) => x.join(": ")).join(" ") : notes[0]?.[1] || "" }; };
-    const show = (r) => results(res, r.outs, { before: def.saves && todo.length === 1 ? todo[0].size : 0, note: r.note, pages: f.val.pages, html: r.html, left: def.each ? [...left, ...shut()] : left, zip: stem(todo[0].name) + "-" + tool.id });
+    const show = (r) => results(res, r.outs, { before: def.saves && todo.length === 1 ? todo[0].size : 0, note: r.note, pages: f.val.pages, html: r.html, left: def.each ? [...left, ...shut()] : left, zip: stem(todo[0].name) + "-" + tool.id, ...more(r) });
+    // after(done, again): what a tool has to add below its result. It may put another file in the place of one that is done, and then calls again().
+    const fill = (d) => { for (const y of d.r.outs || d.r) y.of ||= [d.file.file]; outs.push(...(d.r.outs || d.r)); if (d.r.note) notes.push([d.file.name, d.r.note]); };
+    const more = (r) => { const x = def.after?.(did, () => { outs.length = notes.length = 0; did.forEach(fill); show(batch(did.length + left.length)); }) || {}; return { ...x, html: x.html || r.html, note: x.note ?? r.note }; };
     const LOST = "The files made here are not kept. Download them first.";
     try {
       m.set(Math.max(0.02, i / todo.length), "Working…"); let r;
-      if (def.each) { for (; i < todo.length; i++) try { const x = await def.run({ files: [todo[i]], file: todo[i], of: todo.length, opts: f.val, progress: (p, t) => m.set((i + (p || 0)) / todo.length, todo.length > 1 ? `File ${i + 1} of ${todo.length}: ${t || todo[i].name}` : t) }); if (m.stopping) throw new Stopped(); for (const y of x.outs || x) y.of = [todo[i].file]; outs.push(...(x.outs || x)); if (x.note) notes.push([todo[i].name, x.note]); if (x.html) html = x.html; } catch (e) { if (m.stopping || todo.length === 1) throw e; left.push({ e, f: todo[i] }); }
+      if (def.each) { for (; i < todo.length; i++) try { const x = await def.run({ files: [todo[i]], file: todo[i], of: todo.length, opts: f.val, progress: (p, t) => m.set((i + (p || 0)) / todo.length, todo.length > 1 ? `File ${i + 1} of ${todo.length}: ${t || todo[i].name}` : t) }); if (m.stopping) throw new Stopped(); did.push({ file: todo[i], r: x, opts: { ...f.val } }); fill(did.at(-1)); if (x.html) html = x.html; } catch (e) { if (m.stopping || todo.length === 1) throw e; left.push({ e, f: todo[i] }); }
         // One bad file does not stop the others. When nothing at all came out, a reason they share is said once.
         if (left.length && !outs.length) { if (new Set(left.map((x) => errorText(x.e))).size === 1) { if (left.length === 1) about = left[0].f; throw left[0].e; } await reasons(""); m.fail(new UserError("None of these files could be done. The reasons are below."), false); res.replaceChildren(leftOut([...left, ...shut()])); res.hidden = false; return end(); }
         r = batch(todo.length); if (left.length) await reasons(LOST); }
@@ -404,7 +407,7 @@ export function runner(root, def, tool) {
       // Stopped part way through a batch: whole files can be kept, the one that was being made cannot.
       if (m.stopping && def.each && i && outs.length) {
         const keep = el("button.btn.ghost.small", { type: "button", onclick: async () => { goes(); m.done(); if (left.length) await reasons(LOST); const r = batch(i); r.note = [`Stopped after ${i} of ${todo.length}, so ${plural(todo.length - i, "file")} ${todo.length - i === 1 ? "was" : "were"} not done.`, r.note].filter(Boolean).join(" "); show(r); } }, good > 1 ? `Keep these ${good}` : outs.length === 1 && outs[0].name.length < 40 ? `Keep ${outs[0].name}` : "Keep this file");
-        const more = el("button.btn.ghost.small", { type: "button", onclick: () => run() }, "Start again"); goes(`Carry on from file ${i + 1}`, () => run({ at: i, outs, notes, left, html })); same = () => { goes(); more.remove(); };
+        const more = el("button.btn.ghost.small", { type: "button", onclick: () => run() }, "Start again"); goes(`Carry on from file ${i + 1}`, () => run({ at: i, outs, notes, left, html, did })); same = () => { goes(); more.remove(); };
         m.fail(e, false, { say: `Stopped after ${i} of ${todo.length}.`, acts: [keep, more] });
       } else { about ||= todo.find((x) => String(e?.message).includes(`“${x.name}”`)); m.fail(e, about && !(e.file && e.file !== about.file) ? ways(about) : false); }
     }

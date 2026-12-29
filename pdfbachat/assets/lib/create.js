@@ -2,7 +2,8 @@
 import { $, $$, el, esc, out, loadImage, canvasOf, UserError } from "./core.js";
 import { fields, dropzone, meter, results, dialog, toast, busy } from "./ui.js";
 import { htmlToPdf, DOC_CSS, pageOpts, pageOf } from "./html2pdf.js";
-import { LETTERS, letterFor, openLetter } from "./office-letters.js";
+import { LETTERS, letterFor, openLetter, paperHere } from "./office-letters.js";
+import { paperRules } from "./paper-rules.js";
 
 const KEY = "pdfbachat-doc", DAY = () => new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 const CSS = DOC_CSS + "h1:first-child,h2:first-child,h3:first-child{margin-top:0}td,th{min-width:24px}";
@@ -35,11 +36,15 @@ export function clean(html, { size = false } = {}) {
 }
 
 const createPdf = { mount(root, tool) {
-  let timer, warned = false; const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, was = read();
+  let timer, warned = false, R = null, ready = false, busyNow = false; const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, was = read();
   const page = el("div.doc-page", { contenteditable: "true", role: "textbox", "aria-multiline": "true", "aria-label": "Your document", spellcheck: true }), state = el("span.small", { role: "status" }), words = el("span.small");
   const style = el("style", {}, CSS.replace(/([^{}]+)\{/g, (m, s) => s.split(/,(?![^(]*\))/).map((x) => (x.trim() === "body" ? ".doc-page" : ".doc-page " + x.trim())).join(",") + "{") + ".doc-page h1,.doc-page h2,.doc-page h3{font-family:inherit;font-weight:bold}");
-  const f = fields([{ id: "name", label: "File name", type: "text", def: was?.opts?.name || "document" }, ...pageOpts({ numbers: false }), { id: "head", label: "Heading line repeated on each page", type: "text", placeholder: "Nothing" }], () => { frame(); later(); });
+  const f = fields([{ id: "name", label: "File name", type: "text", def: was?.opts?.name || "document" }, ...pageOpts({ numbers: false, size: paperHere() }).map((o) => (/^(margin|numbers)$/.test(o.id) ? { ...o, show: () => !R?.on } : o)), { id: "head", label: "Heading line repeated on each page", type: "text", placeholder: "Nothing" }], (v, id) => { R?.sync(); frame(); later(); });
   for (const k in was?.opts || {}) if (k in f.val && k !== "name") f.set(k, was.opts[k]);
+  // The rules of a court or an office, off until something is typed there. The paper stays the one field above.
+  R = paperRules({ page, paper: { get: () => ({ size: f.val.size, orient: f.val.orient, pt: pageOf(f.val).size }), set: (size, orient) => { f.set("size", size); f.set("orient", orient); }, focus: () => f.box.querySelector("select").focus() }, head: () => f.val.head?.trim(), changed: () => refresh(), touched: () => later() });
+  if (was?.rules) { R.load(was.rules); f.set("orient", f.val.orient); }
+  const heed = el("p.pr-run", { role: "status" }), refresh = () => { f.set("orient", f.val.orient); able(); }; // setting a field again shows or hides the ones the rules take over
   const exec = (c, v = null) => { page.focus(); document.execCommand("styleWithCSS", false, true); document.execCommand(c, false, v); marks(); later(); };
   const insert = (h) => exec("insertHTML", h);
   let kept = null, held = {}, want = null; document.addEventListener("selectionchange", () => { const s = getSelection(); if (s.rangeCount && page.contains(s.anchorNode)) { kept = s.getRangeAt(0).cloneRange(); marks(); } });
@@ -84,20 +89,20 @@ const createPdf = { mount(root, tool) {
     if (e.target.localName !== "img") return; const im = e.target, max = page.clientWidth, i = el("input", { type: "range", min: "5", max: "100", value: String(Math.round((im.offsetWidth / max) * 100)), "aria-label": "Width" }), o = el("output", {}, i.value + "%"); i.oninput = () => (o.textContent = i.value + "%");
     const v = await dialog("Picture", el("p", {}, "Width of the page: ", o, i), [{ label: "Set width", value: () => i.value }, { label: "Remove picture", ghost: true, value: () => "x" }, { label: "Cancel", ghost: true }]); if (!v) return; if (v === "x") im.remove(); else { im.removeAttribute("width"); im.style.width = v + "%"; } later();
   });
-  page.addEventListener("paste", (e) => { e.stopPropagation(); const d = e.clipboardData, im = [...d.files].find((x) => x.type.startsWith("image/")), h = d.getData("text/html"); e.preventDefault(); if (h) insert(clean(h)); else if (im) picture(im); else document.execCommand("insertText", false, d.getData("text/plain")); });
+  page.addEventListener("paste", (e) => { e.stopPropagation(); const d = e.clipboardData, im = [...d.files].find((x) => x.type.startsWith("image/")), h = d.getData("text/html"); e.preventDefault(); if (h) insert(clean(h)); else if (im) picture(im); else document.execCommand("insertText", false, d.getData("text/plain")); if (h) R.brought(); });
   page.addEventListener("drop", (e) => { const im = [...e.dataTransfer.files].find((x) => x.type.startsWith("image/")); if (im) { e.preventDefault(); e.stopPropagation(); picture(im); } });
   page.addEventListener("input", () => { sized(); later(); });
   page.addEventListener("keydown", (e) => { if (e.key === "Tab") { const c = inside("td,th"); if (c) { e.preventDefault(); const all = $$("td,th", c.closest("table")), n = all[all.indexOf(c) + (e.shiftKey ? -1 : 1)]; if (n) { const r = document.createRange(); r.selectNodeContents(n); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } } else if (inside("li")) { e.preventDefault(); exec(e.shiftKey ? "outdent" : "indent"); } } if ((e.ctrlKey || e.metaKey) && e.key === "k") { e.preventDefault(); link(); } });
 
   function marks() { for (const b of $$("[data-c]", bar)) { let on = false; try { on = document.queryCommandState(b.dataset.c); } catch {} b.setAttribute("aria-pressed", String(on)); if (/^(bold|italic|underline|strikeThrough)$/.test(b.dataset.c)) held[b.dataset.c] = on; } const h = inside("h1,h2,h3,blockquote,pre"); block.value = h?.localName || "p"; }
-  function frame() { const p = pageOf(f.val); page.style.width = p.size[0] / 0.75 + "px"; page.style.maxWidth = "100%"; page.style.padding = p.margin.map((m) => Math.max(8, m / 0.75) + "px").join(" "); }
+  function frame() { const p = pageOf(f.val); page.style.width = p.size[0] / 0.75 + "px"; page.style.maxWidth = "100%"; page.style.padding = ((R?.on && R.margin) || p.margin).map((m) => Math.max(8, m / 0.75) + "px").join(" "); }
   function later() { clearTimeout(timer); state.textContent = ""; timer = setTimeout(store, 600); }
   function store() {
-    const n = page.innerText.trim(); words.textContent = n ? n.split(/\s+/).length.toLocaleString("en-IN") + " words" : "Nothing written yet"; go.disabled = !n && !$("img,table,hr", page);
-    try { localStorage.setItem(KEY, JSON.stringify({ html: page.innerHTML, opts: f.val })); state.textContent = "Draft kept in this browser"; warned = false; } catch { state.textContent = "Draft not kept: it is too large"; if (!warned) toast("This document is too large to keep as a draft. Save the PDF before you leave."); warned = true; }
+    const n = page.innerText.trim(); words.textContent = n ? n.split(/\s+/).length.toLocaleString() + " words" : "Nothing written yet"; ready = !!n || !!$("img,table,hr", page); if (n || R.on) R.later(); able();
+    try { localStorage.setItem(KEY, JSON.stringify({ html: page.innerHTML, opts: f.val, rules: R.state() })); state.textContent = "Draft kept in this browser"; warned = false; } catch { state.textContent = "Draft not kept: it is too large"; if (!warned) toast("This document is too large to keep as a draft. Save the PDF before you leave."); warned = true; }
   }
   const used = () => page.innerText.replace(/\s/g, "").length > 0 || !!$("img", page);
-  async function load(html, name, size) { if (used() && page.innerHTML !== load.last && !(await dialog("Replace what is on the page?", el("p", {}, "The text you have now will be lost."), [{ label: "Replace", value: () => true }, { label: "Keep it", ghost: true }]))) return; page.innerHTML = html; load.last = page.innerHTML; if (name) f.set("name", name); if (size) { f.set("size", size); frame(); } store(); if (letter) toEditor(); page.focus(); }
+  async function load(html, name, size) { if (used() && page.innerHTML !== load.last && !(await dialog("Replace what is on the page?", el("p", {}, "The text you have now will be lost."), [{ label: "Replace", value: () => true }, { label: "Keep it", ghost: true }]))) return; page.innerHTML = html; load.last = page.innerHTML; R.brought(); if (name) f.set("name", name); if (size) { f.set("size", size); frame(); } store(); if (letter) toEditor(); page.focus(); }
   const open = dropzone({ accept: ".docx,.html,.htm,.txt,.md", small: true, label: "Open a document", onfiles: async ([x]) => {
     try {
       const O = await import("./office-in.js"), nm = x.name.replace(/\.[^.]+$/, ""); let h;
@@ -114,23 +119,28 @@ const createPdf = { mount(root, tool) {
   function toEditor() { history.pushState(null, "", location.pathname + location.search); close(); }
   function route() {
     let h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch { /* not ours */ } const [, how, what] = /^(letter|find)=(.*)$/.exec(h) || [], id = how === "find" ? letterFor(what) : Object.hasOwn(LETTERS, what || "") ? what : ""; if (how === "find") history.replaceState(null, "", id ? "#letter=" + id : location.pathname + location.search);
+    if (h === "rules" || (how === "find" && !id && /court|petition|pleading|line number|spacing|margin|filing/i.test(what))) { close(); setTimeout(R.open); return true; }
     if (!id) return close(); if (letter) close(); else if (used()) store(); sticky = document.body.classList.contains("busy"); main.hidden = true; office.hidden = false;
     letter = openLetter(id, { root: office, back: () => { toEditor(); letters.scrollIntoView(); letters.querySelector(`[href="#letter=${id}"]`).focus({ preventScroll: true }); }, edit: load });
   }
   root.append(main, office); main.append(style, el("div.plate.work", {},
     el("section.step", {}, el("h2", {}, "1. Start from"), el("p.acts", {}, Object.entries(TEMPLATES).map(([n, h]) => el("button.btn.ghost.small", { type: "button", onclick: () => load(h(), n === "Blank page" ? "document" : n.toLowerCase()) }, n)), el("a.btn.ghost.small", { href: document.documentElement.dataset.base + "resume-builder/#letter", onclick: () => used() && store() }, "Cover letter from your resume")), letters, open.box),
     el("section.step", {}, el("h2", {}, "2. Write"), bar, el("div.doc-desk", {}, page), el("p.acts", { style: "margin-top:6px;gap:16px" }, words, state)),
-    el("section.step", {}, el("h2", {}, "3. Page"), f.box), el("section.step.run", {}, el("p.acts", {}, go, wipe), m.box)), res);
+    el("section.step", {}, el("h2", {}, "3. Page"), f.box, R.box), el("section.step.run", {}, el("p.acts", {}, go, wipe), heed, m.box)), res);
   document.execCommand("defaultParagraphSeparator", false, "p");
   page.innerHTML = was?.html ? clean(was.html, { size: true }) : "<p><br></p>"; frame(); store(); if (was?.html && used()) state.textContent = "Your last draft was opened"; else if (!was) localStorage.removeItem(KEY);
 
+  /** The button waits while a rule does not fit, and says why. */
+  function able() { const b = R.bad[0]; go.disabled = busyNow || !!b || (!ready && !R.blank); heed.textContent = b ? `Rules: ${b[1]}` : R.on ? "Look at the rules and at the finished page before you hand it in." : ""; }
   async function run() {
-    go.disabled = true; res.hidden = true; m.set(0.02, "Working…");
+    if (!(await R.ask())) return; busyNow = true; go.disabled = true; res.hidden = true; m.set(0.02, "Working…");
     try {
       const o = f.val, pg = pageOf(o), name = (o.name || "document").trim().replace(/[\\/:*?"<>|]+/g, "-").replace(/\.pdf$/i, "") || "document", header = o.head?.trim() ? { all: `<p style="text-align:center;color:#555;font-size:9pt;margin:0">${esc(o.head.trim())}</p>`, at: Math.max(12, pg.margin[0] / 2 - 6) } : null;
-      const b = await htmlToPdf(page.innerHTML, { ...pg, header, title: name, css: CSS + "hr.pb{break-after:page;border:0;margin:0;height:0}", progress: (p, t) => m.set(p, t) }); m.done(); results(res, [out(name + ".pdf", b)]);
+      const css = CSS + "hr.pb{break-after:page;border:0;margin:0;height:0}", progress = (p, t) => m.set(p, t);
+      if (R.on) { const x = await R.pdf(page.innerHTML, { title: name, css, line: esc(o.head?.trim() || ""), progress }); m.done(); results(res, [out(name + ".pdf", x.bytes)], { note: x.over.length ? "" : x.note, html: x.over.length ? el("div", {}, el("div.note", { role: "alert" }, ...x.over.map((t) => el("p", {}, el("b", {}, t)))), el("p.small", {}, x.note)) : null }); }
+      else { const b = await htmlToPdf(page.innerHTML, { ...pg, header, title: name, css, progress }); m.done(); results(res, [out(name + ".pdf", b)]); }
     } catch (e) { m.fail(e); }
-    go.disabled = false;
+    busyNow = false; able();
   }
   addEventListener("hashchange", route); route();
   return { take: (fs) => { if (letter) toEditor(); return open.take(fs); } };

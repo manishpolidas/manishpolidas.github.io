@@ -7,8 +7,10 @@ import { button, choice } from "./kit.js";
 import { A4, FONT, TALL, RTL, HINDI, clean, cut, start, needHindi, plain, wide, lacks, paint, makePdf, safe } from "./cert.js";
 
 const KEY = "pb-papers", MOST = 500, SOON = 90, LONG = { n: 80, w: 60, p: 120, o: 80 }, { min, max, round, floor } = Math, SUG = ["Aadhaar", "PAN", "Passport", "Car insurance", "House papers"];
-/** A paper: id, n name, w whose, p place, l last 4, e end date as 2027-03-14 or "", q an end date that could not be read, o who has taken it, s since when. */
-const EMPTY = () => ({ papers: [], sug: [...SUG], by: "p", lang: "en", big: false, title: "", back: 0 }), TEXT = ["n", "w", "p", "l", "e", "q", "o", "s"], fresh = () => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), n: "", w: "", p: "", l: "", e: "", q: "", o: "", s: "" });
+/** A paper: id, n name, w whose, p place, l last 4, e end date as 2027-03-14 or "", q an end date that could not be read, o who has taken it, s since when, c what the last calendar file said about it (see calendar.js), which is not typed by anyone. */
+const EMPTY = () => ({ papers: [], sug: [...SUG], by: "p", lang: "en", big: false, title: "", back: 0, rem: "30.7.0", days: true }), TEXT = ["n", "w", "p", "l", "e", "q", "o", "s"], fresh = () => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), n: "", w: "", p: "", l: "", e: "", q: "", o: "", s: "", c: "" });
+/** c is "times changed|end date|reminder days with an entry|what was typed|the whole entry". The last two are only fingerprints. */
+const CAL = /^(\d{1,9})\|(\d{4}-\d\d-\d\d)\|([\d.]*)\|(\w+)\|(\w+)$/, seqOf = (c) => +(CAL.exec(c || "")?.[1] ?? -1);
 
 /* ---------- Numbers: only the last 4 ---------- */
 const last4 = (s) => [...String(s).normalize("NFKC").replace(/[^\p{L}\p{Nd}]/gu, "")].slice(-4).join("").toUpperCase(), count = (s) => (s.match(/\p{Nd}/gu) || []).length, ascii = (s) => s.replace(/[०-९]/g, (c) => c.charCodeAt(0) - 0x966);
@@ -81,16 +83,16 @@ const SAMPLE = [["Aadhaar", "Asha", "Steel cupboard, blue file", "4821", ""], ["
 const fits = (v) => !!v && typeof v === "object" && v.app === KEY && v.v === 1 && Array.isArray(v.papers) && v.papers.length <= MOST && v.papers.every((r) => r && typeof r === "object" && TEXT.every((k) => r[k] == null || typeof r[k] === "string"));
 /** Takes in saved data. Numbers are cut here too, in case a file was changed by hand. */
 function sound(v) {
-  const d = EMPTY(), ids = new Set(); d.papers = v.papers.map((r) => { const q = fresh(); if (typeof r.id === "string" && r.id && !ids.has(r.id)) q.id = r.id.slice(0, 40); ids.add(q.id); for (const k of ["n", "w", "p", "o"]) q[k] = hide(r[k] || "").slice(0, LONG[k]); q.l = last4(r.l || ""); for (const k of ["e", "s"]) if (real(r[k] || "")) q[k] = r[k]; if (!q.e) q.q = hide(r.q || (r.e ?? "")).slice(0, 30); return q; });
-  if (Array.isArray(v.sug)) d.sug = SUG.filter((s) => v.sug.includes(s)); if (v.by === "w") d.by = "w"; if (v.lang === "hi") d.lang = "hi"; d.big = v.big === true; if (typeof v.title === "string") d.title = hide(v.title).slice(0, 80); if (Number.isFinite(v.back)) d.back = v.back; return d;
+  const d = EMPTY(), ids = new Set(); d.papers = v.papers.map((r) => { const q = fresh(); if (typeof r.id === "string" && r.id && !ids.has(r.id)) q.id = r.id.slice(0, 40); ids.add(q.id); for (const k of ["n", "w", "p", "o"]) q[k] = hide(r[k] || "").slice(0, LONG[k]); q.l = last4(r.l || ""); for (const k of ["e", "s"]) if (real(r[k] || "")) q[k] = r[k]; if (!q.e) q.q = hide(r.q || (r.e ?? "")).slice(0, 30); if (typeof r.c === "string" && CAL.test(r.c)) q.c = r.c; return q; });
+  if (Array.isArray(v.sug)) d.sug = SUG.filter((s) => v.sug.includes(s)); if (v.by === "w") d.by = "w"; if (v.lang === "hi") d.lang = "hi"; d.big = v.big === true; if (typeof v.title === "string") d.title = hide(v.title).slice(0, 80); if (Number.isFinite(v.back)) d.back = v.back; if (typeof v.rem === "string") d.rem = ["30", "7", "0"].filter((x) => v.rem.split(".").includes(x)).join("."); d.days = v.days !== false; return d;
 }
-const blank = (r) => TEXT.every((k) => !clean(r[k])), pack = (d) => JSON.stringify({ app: KEY, v: 1, ...d, papers: d.papers.filter((r) => !blank(r)).map((r) => Object.fromEntries(["id", ...TEXT].filter((k) => r[k]).map((k) => [k, r[k]]))) });
+const blank = (r) => TEXT.every((k) => !clean(r[k])), pack = (d) => JSON.stringify({ app: KEY, v: 1, ...d, papers: d.papers.filter((r) => !blank(r)).map((r) => Object.fromEntries(["id", ...TEXT, "c"].filter((k) => r[k]).map((k) => [k, r[k]]))) });
 /** Two open tabs: what the other one changed is taken in, what was changed here since the last save stays. mine is changed in place. -> papers that were replaced or taken away */
 function merge(base, theirs, mine) {
   const by = (v) => new Map(v.papers.map((r) => [r.id, r])), B = by(base), M = by(mine), T = by(theirs), same = (a, b) => !!a && !!b && TEXT.every((k) => a[k] === b[k]), hit = new Set(), list = [];
-  for (const t of theirs.papers) { const m = M.get(t.id), b = B.get(t.id); if (m) { if (same(m, b) && !same(m, t)) { Object.assign(m, t); hit.add(m); } list.push(m); } else if (!b || !same(b, t)) list.push(t); }
+  for (const t of theirs.papers) { const m = M.get(t.id), b = B.get(t.id); if (m) { const c = m.c; if (same(m, b) && !same(m, t)) { Object.assign(m, t); hit.add(m); } m.c = t.c && (c === (b?.c || "") || seqOf(t.c) > seqOf(c)) ? t.c : c; list.push(m); } else if (!b || !same(b, t)) list.push(t); }
   mine.papers.forEach((m, i) => { if (T.has(m.id)) return; if (B.has(m.id) && same(m, B.get(m.id))) hit.add(m); else list.splice(min(i, list.length), 0, m); }); mine.papers = list;
-  for (const k of ["by", "lang", "big", "title", "back", "sug"]) if (String(mine[k]) === String(base[k])) mine[k] = theirs[k]; return hit;
+  for (const k of ["by", "lang", "big", "title", "back", "sug", "rem", "days"]) if (String(mine[k]) === String(base[k])) mine[k] = theirs[k]; return hit;
 }
 
 /* ---------- The page ---------- */
@@ -98,6 +100,7 @@ function mount(root) {
   let raw = null, unread = false, shut = false, gone = false; const parse = (s) => { try { const v = JSON.parse(s); return fits(v) ? sound(v) : null; } catch { return null; } }; try { raw = localStorage.getItem(KEY); } catch { shut = true; } let d = raw == null ? EMPTY() : parse(raw); if (!d) { unread = true; d = EMPTY(); }
   const m = meter(), res = el("div.plate.out", { hidden: true }), kb = (t, fn, at) => button(t, fn, ".ghost.small", at), say = (n, t) => { n.hidden = !t; if (n.textContent !== (t || "")) n.textContent = t || ""; }, filled = () => d.papers.some((r) => !blank(r)), title = (r) => clean(r.n) || "a paper with no name";
   let ready = false, working = false, raf, now = today(), sheets = 0, open = null; // open: {r, box, key: its group while it is open, isNew, sug}
+  let cal = null; // the calendar of end dates, while it is open
   const lis = new Map(), calm = () => (matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth");
 
   /* A message stands where the work was done */
@@ -117,12 +120,12 @@ function mount(root) {
     if (open && !open.isNew) open.key ??= open.r[k]; for (const g of groups(old.map((r) => ({ r, [k]: open?.r === r ? open.key : r[k] })), k)) v.push(el("h3", {}, g.name || SAY.en.none[k]), el("ul", {}, g.list.map((x) => item(x.r))));
     if (open?.isNew) v.push(el("h3", {}, "New paper"), el("ul", {}, item(open.r))); const sug = d.sug.filter((s) => open?.sug !== s && !d.papers.some((p) => flat(p.n) === flat(s)));
     if (sug.length) v.push(el("h3.pp-more", {}, old.length || open ? "Do you have these too?" : "Tap one to fill it in"), el("ul.pp-sug", {}, sug.map((s) => el("li", {}, el("button.pp-row", { type: "button", onclick: () => add(s) }, el("b", {}, s), el("span.pp-fill", {}, "Fill in")), el("button.ib", { type: "button", "aria-label": `Take ${s} off this list`, onclick: () => { const was = d.sug; d.sug = d.sug.filter((x) => x !== s); draw(); edited(); tell(`${s} was taken off the suggestions.`, () => { d.sug = was; draw(); edited(); }); said.querySelector("button").focus({ preventScroll: true }); } }, "×")))), el("p.small", {}, "These are only suggestions. An empty one is not printed."));
-    box.replaceChildren(...v); by.box.hidden = !old.length; if (had) { had.focus({ preventScroll: true }); if (at) had.setSelectionRange(...at); } soon();
+    box.replaceChildren(...v); by.box.hidden = !old.length; if (had) { had.focus({ preventScroll: true }); if (at) had.setSelectionRange(...at); } soon(); cal?.draw();
   }
   /** What ends soon and what has ended, each name opening its paper. */
   function soon() {
     const v = d.papers.filter((r) => clean(r.n) && r.e).map((r) => [r, left(r.e, now)]).sort((a, b) => a[1].n - b[1].n), row = (l, one, many, cls) => l.length > 0 && el("p", { class: cls }, el("b", {}, l.length === 1 ? one : `${l.length} papers ${many}`), " ", l.slice(0, 6).map(([r, e]) => el("button.lnk", { type: "button", onclick: () => show1(r) }, `${clean(r.n)}${clean(r.w) ? ` (${clean(r.w)})` : ""}, ${e.t.replace(/^end(s|ed) /, "")}`)), l.length > 6 && el("span.small", {}, `and ${l.length - 6} more`));
-    const p = [row(v.filter((x) => x[1].k === "soon"), `1 paper ends in the next ${SOON} days`, `end in the next ${SOON} days`, "pp-s"), row(v.filter((x) => x[1].k === "gone"), "1 paper has ended", "have ended", "pp-g")].filter(Boolean); soonBox.hidden = !p.length; soonBox.replaceChildren(...p);
+    const p = [row(v.filter((x) => x[1].k === "soon"), `1 paper ends in the next ${SOON} days`, `end in the next ${SOON} days`, "pp-s"), row(v.filter((x) => x[1].k === "gone"), "1 paper has ended", "have ended", "pp-g")].filter(Boolean); soonBox.hidden = !p.length; soonBox.replaceChildren(...p); const n = d.papers.filter((r) => { const c = CAL.exec(r.c || ""); return c && r.e >= now && c[2] !== r.e; }).length; say(calNote, n ? `${plural(n, "end date")} changed since your last calendar file.` : "Your phone or computer can tell you before a paper ends.");
   }
 
   /* One paper, open. What is typed goes to the list at once. */
@@ -159,13 +162,20 @@ function mount(root) {
     const sig = v.map((x) => x.textContent).join("|") + (bare[0]?.id || "") + (odd[0]?.id || ""); if (notes.dataset.s !== sig) { notes.dataset.s = sig; notes.replaceChildren(...v); }
   }
 
-  /* 2. On paper */
-  const lang = choice("Words on the page", [["en", "English"], ["hi", "हिन्दी"]], d.lang, (v) => { d.lang = v; head.placeholder = SAY[v].head; edited(); }), big = choice("Size of the letters", [[false, "Fewest sheets"], [true, "Large letters"]], d.big, (v) => { d.big = v; edited(); }), head = el("input", { type: "text", maxlength: "80", autocomplete: "off", placeholder: SAY[d.lang].head, oninput: () => { d.title = hide(head.value).slice(0, 80); edited(true); }, onchange: () => { if (hide(head.value) !== head.value) head.value = d.title; } }), headF = field("Heading", head, "Printed at the top"); head.value = d.title; headF.classList.add("wide");
-  const see = kb("See the printed page", () => { side.scrollIntoView({ block: "start", behavior: calm() }); side.firstChild.focus({ preventScroll: true }); }, { class: "btn ghost small pp-see" }), s2 = el("section.step", {}, el("h2", {}, "2. On paper"), el("b.ct-lab", {}, "Words on the page"), lang.box, el("b.ct-lab", {}, "Letters"), big.box, headF, el("p.acts.pp-seeb", {}, see));
+  /* 2. The calendar: calendar.js, loaded when it is asked for */
+  const calNote = el("p.small", { role: "status" }), calBad = el("p.bad", { role: "alert", hidden: true }), calB = button("Remind me before they end", toCal), sC = el("section.step", {}, el("h2", {}, "2. Reminders"), calNote, el("p.acts", {}, calB), calBad);
+  async function toCal() {
+    say(calBad); calB.disabled = true; let C; try { C = await import("./calendar.js"); } catch { say(calBad, "The reminders did not load. Check your connection and press again."); } calB.disabled = false; if (!C || cal) return; shut1(true); res.hidden = true; plate.hidden = true;
+    cal = C.open(root, { get d() { return d; }, get now() { return now; }, changed: () => edited(), save: keep, close() { cal = null; plate.hidden = false; draw(); show(); calB.focus({ preventScroll: true }); sC.scrollIntoView({ block: "center" }); } }); cal.start();
+  }
 
-  /* 3. Keeping it */
+  /* 3. On paper */
+  const lang = choice("Words on the page", [["en", "English"], ["hi", "हिन्दी"]], d.lang, (v) => { d.lang = v; head.placeholder = SAY[v].head; edited(); }), big = choice("Size of the letters", [[false, "Fewest sheets"], [true, "Large letters"]], d.big, (v) => { d.big = v; edited(); }), head = el("input", { type: "text", maxlength: "80", autocomplete: "off", placeholder: SAY[d.lang].head, oninput: () => { d.title = hide(head.value).slice(0, 80); edited(true); }, onchange: () => { if (hide(head.value) !== head.value) head.value = d.title; } }), headF = field("Heading", head, "Printed at the top"); head.value = d.title; headF.classList.add("wide");
+  const see = kb("See the printed page", () => { side.scrollIntoView({ block: "start", behavior: calm() }); side.firstChild.focus({ preventScroll: true }); }, { class: "btn ghost small pp-see" }), s2 = el("section.step", {}, el("h2", {}, "3. On paper"), el("b.ct-lab", {}, "Words on the page"), lang.box, el("b.ct-lab", {}, "Letters"), big.box, headF, el("p.acts.pp-seeb", {}, see));
+
+  /* 4. Keeping it */
   const keepNote = el("p.small", { role: "status" }), file = el("input.vh", { type: "file", accept: ".json", tabindex: "-1", "aria-hidden": "true", onchange: () => { const x = file.files[0]; file.value = ""; if (x) restore(x); } }), backB = kb("Back up", backup), wipeB = kb("Remove all papers", wipe), odd = el("p.bad", { role: "alert", hidden: true }), said1 = el("p.mn-said", { role: "status", hidden: true }), alert = el("div.mn-alert", { role: "alert", hidden: true });
-  const s3 = el("section.step", {}, el("h2", {}, "3. Keep the list"), el("div.mn-keep", {}, keepNote, el("p.small", {}, "The printed page tells people where your papers are, so keep it inside the cupboard."), el("p.acts", {}, backB, kb("Restore a backup", () => file.click()), wipeB, file), said1, odd)), tell1 = (t, undo) => { say(odd); said1.replaceChildren(...[el("span", {}, t), undo && el("button.lnk", { type: "button", onclick: () => { said1.hidden = true; undo(); } }, "Undo")].filter(Boolean)); said1.hidden = false; };
+  const s3 = el("section.step", {}, el("h2", {}, "4. Keep the list"), el("div.mn-keep", {}, keepNote, el("p.small", {}, "The printed page tells people where your papers are, so keep it inside the cupboard."), el("p.acts", {}, backB, kb("Restore a backup", () => file.click()), wipeB, file), said1, odd)), tell1 = (t, undo) => { say(odd); said1.replaceChildren(...[el("span", {}, t), undo && el("button.lnk", { type: "button", onclick: () => { said1.hidden = true; undo(); } }, "Undo")].filter(Boolean)); said1.hidden = false; };
   let timer = 0; const later = () => { clearTimeout(timer); timer = setTimeout(keep, 400); };
   /** Takes in what another tab saved. false: nothing may be written now. */
   function sync() {
@@ -179,7 +189,7 @@ function mount(root) {
   /** Puts the list there in place of whatever is stored. */
   const force = () => { try { raw = localStorage.getItem(KEY); } catch { /* keep says it */ } unread = gone = false; keep(); };
   function keepSay() {
-    const n = filled(); backB.hidden = wipeB.hidden = !n; say(keepNote, unread || gone ? "" : shut ? "This browser does not keep your list. Back it up before you close the page." : "Kept only in this browser. " + (!n ? "" : d.back ? `Last backup: ${new Date(d.back).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}.` : "No backup yet.")); alert.hidden = !(unread || gone);
+    const n = filled(); backB.hidden = wipeB.hidden = !n; say(keepNote, unread || gone ? "" : shut ? "This browser does not keep your list. Back it up before you close the page." : "Kept only in this browser. " + (!n ? "" : d.back ? `Last backup: ${new Date(d.back).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}.` : "No backup yet.")); alert.hidden = !(unread || gone); if (!alert.hidden) cal?.close();
     if (unread) alert.replaceChildren(el("p", {}, "The papers list kept in this browser could not be read. It has not been changed, and nothing new is kept until you choose."), el("p.acts", {}, kb("Save what is there as a file", () => download(new Blob([raw], { type: "application/json" }), "papers-list-unread.json")), kb("Start a new list", force), kb("Restore a backup", () => file.click())));
     else if (gone) alert.replaceChildren(el("p", {}, "The papers list was removed from this browser in another tab. What you see is now only on this page."), el("p.acts", {}, kb("Save a backup", backup), kb("Keep this list", () => { force(); if (shut) say(odd, "This page has stopped saving. Save a backup, then reload the page."); })));
   }
@@ -190,13 +200,13 @@ function mount(root) {
   function backup() { const was = d.back; d.back = Date.now(); const n = `papers-list-backup-${today()}.json`; try { download(new Blob([pack(d)], { type: "application/json" }), n); } catch (e) { d.back = was; throw e; } keep(); tell1(`Backup made: ${n}. Check that it is in your Downloads, and keep a copy on another device. Anyone who opens it can read the list.`); }
   async function restore(x) {
     said1.hidden = true; say(odd); let v; try { v = JSON.parse((await x.text()).replace(/^\ufeff/, "")); } catch { /* said below */ } if (!fits(v)) { say(odd, `“${x.name}” is not a backup of a papers list. Nothing was changed.`); return odd.scrollIntoView({ block: "nearest" }); } const n = (l) => plural(l.filter((r) => !blank({ ...fresh(), ...r })).length, "paper");
-    if ((filled() || unread) && !(await dialog("Replace the list in this browser?", el("p", {}, `In this browser: ${unread ? "a list that could not be read" : n(d.papers)}. In the backup: ${n(v.papers)}. The backup takes the place of what is here.`), [{ label: "Replace", value: () => true }, { label: "Cancel", ghost: true, value: () => null }]))) return; const was = d, lost = unread; all(sound(v)); force(); tell1(`Backup restored: ${n(d.papers)}.`, !lost && was.papers.length ? () => { all(was); force(); } : null);
+    if ((filled() || unread) && !(await dialog("Replace the list in this browser?", el("p", {}, `In this browser: ${unread ? "a list that could not be read" : n(d.papers)}. In the backup: ${n(v.papers)}. The backup takes the place of what is here.`), [{ label: "Replace", value: () => true }, { label: "Cancel", ghost: true, value: () => null }]))) return; const was = d, lost = unread, nv = sound(v); for (const q of nv.papers) { const o = d.papers.find((y) => y.id === q.id); if (o && seqOf(o.c) > seqOf(q.c)) q.c = o.c; } all(nv); force(); tell1(`Backup restored: ${n(d.papers)}.`, !lost && was.papers.length ? () => { all(was); force(); } : null);
   }
   function wipe() { const was = d; all(EMPTY()); force(); tell1("All papers were removed from this browser. Backups and saved PDFs stay where they are.", () => { all(was); force(); }); }
 
   /* The printed page */
   const stage = el("div.ct-paper.mn-paper", { tabindex: "0", role: "group", "aria-label": "Preview" }), info = el("p.small", { role: "status" }), side = el("section.step.ct-side", {}, el("h2", { tabindex: "-1" }, "Printed page"), stage, info), tally = el("p.pp-count", { role: "status", hidden: true });
-  const addB = button("Add a paper", () => add(), ".ghost"), go = el("button.btn", { type: "button", disabled: true, onclick: () => run() }), plate = el("div.plate.work.ct-work.pp-work", {}, alert, el("div.ct-two", {}, el("div.ct-a", {}, s1, s2, s3), side), el("section.step.run", {}, tally, el("p.acts", {}, addB, go), m.box)); root.append(plate, res);
+  const addB = button("Add a paper", () => add(), ".ghost"), go = el("button.btn", { type: "button", disabled: true, onclick: () => run() }), plate = el("div.plate.work.ct-work.pp-work", {}, alert, el("div.ct-two", {}, el("div.ct-a", {}, s1, sC, s2, s3), side), el("section.step.run", {}, tally, el("p.acts", {}, addB, go), m.box)); root.append(plate, res);
   const letters = async () => { if (ready && (d.lang === "hi" || HINDI.test(d.papers.map((r) => r.n + r.w + r.p + r.o).join() + d.title))) await needHindi().catch(() => {}); }, label = () => { const n = shown(d).length; go.disabled = working || !ready || !n; go.replaceChildren(...(n || filled() ? ["Print the list", el("span.pp-wide", {}, " for the cupboard")] : ["Fill in one first"])); say(tally, n && sheets ? `${plural(n, "paper")} on ${sheets === 1 ? "one A4 sheet" : `${sheets} sheets of A4`}` : ""); };
   function edited(typed, quiet) { if (typed) hush(); if (!quiet) said1.hidden = true; if (!res.hidden) res.hidden = true; if (!m.box.hidden && !working) m.done(); busy(filled()); if (typed) soon(); noticed(); if (!quiet) later(); label(); clearTimeout(raf); raf = setTimeout(show, typed ? 180 : 0); }
   let seq = 0; async function show() {
@@ -214,6 +224,6 @@ function mount(root) {
   /** From the desk: a backup. */
   return { take(fs) { const j = [...fs].find((q) => /\.json$/i.test(q.name)); if (j) restore(j); else say(odd, "This page opens only its own backup file."); } };
 }
-/** For checks, and for the calendar of end dates that will use the same list. */
-export { layout, readDate, hide, last4, days, left, nice, merge, sound, fits };
+/** For checks, and for the calendar of end dates, which uses the same list. */
+export { layout, readDate, hide, last4, days, left, nice, merge, sound, fits, pack, fresh, flat, ascii, dmy, split, p2, MON, MONH, CAL, LONG, MOST };
 export default { "household-papers": { mount } };

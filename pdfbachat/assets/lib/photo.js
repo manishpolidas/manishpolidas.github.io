@@ -1,7 +1,7 @@
 // Photo and signature fitter: crop to the shape a form asks for, save at exact pixels inside a KB range, then read the saved file back and check it.
 // KB: some sites count 1000 bytes, others 1024. The largest limit uses 1000 and the smallest 1024, the stricter side each time, so the file passes either way.
 import { el, out, download, loadImage, canvasOf, toBytes, tick, UserError } from "./core.js";
-import { dropzone, fields, meter, busy, toDesk } from "./ui.js";
+import { dropzone, fields, meter, busy, toDesk, handTo } from "./ui.js";
 import { limitsBar } from "./limits.js";
 
 const FULL = 12e6, VIEW = 1200, ZOOM = 10, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), num = (n) => n.toLocaleString("en-IN"), size = (n) => `${num(Math.round(n / 102.4) / 10)} KB`;
@@ -213,18 +213,18 @@ function mount(root) {
   const m = meter(), res = el("div.plate.out", { hidden: true }), all = [{ id: "photo", name: "Photo" }, { id: "signature", name: "Signature", sign: true }].map((d) => slot(d, (s) => { if (s === cur) sync(); }));
   let cur = all[0], working = false, shown = "";
   const name = () => cur.name.toLowerCase(), seg = all.map((s) => el("button.btn.ghost", { type: "button", onclick: () => pick(s) }, s.name)), head = el("p.small.ph-file", { role: "status" });
-  const go = el("button.btn", { type: "button", onclick: run });
+  const go = el("button.btn", { type: "button", onclick: run }), first = el("button.lnk", { type: "button", hidden: true, onclick: () => handTo(document.documentElement.dataset.base + "crop-picture/", [{ name: cur.src.name, blob: cur.src }]).catch(() => m.fail(new UserError("This browser could not pass the picture on. Open Crop and straighten a picture and add it there."))) }, "Crop or level this picture first");
   const dz = dropzone({ accept: "image/*,.heic,.heif", label: "Choose a picture", raw: true, onfiles: ([f]) => add(f) });
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your picture"), el("div.ph-seg", { role: "group", "aria-label": "What are you fitting?" }, seg), dz.box, head), ...all.map((s) => s.box), el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your picture"), el("div.ph-seg", { role: "group", "aria-label": "What are you fitting?" }, seg), dz.box, head, first), ...all.map((s) => s.box), el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
   function sync() {
     all.forEach((s, i) => { s.box.hidden = s !== cur; seg[i].setAttribute("aria-pressed", s === cur); seg[i].disabled = working; });
     head.textContent = cur.pic ? cur.file.textContent : `Add your ${name()}. You can do the ${cur.sign ? "photo" : "signature"} afterwards.`;
-    go.disabled = working || !cur.pic; go.textContent = `Make the ${name()}`; busy(!!cur.pic); if (!working && !m.box.hidden) m.done(); finished();
+    first.hidden = !cur.pic; go.disabled = working || !cur.pic; go.textContent = `Make the ${name()}`; busy(!!cur.pic); if (!working && !m.box.hidden) m.done(); finished();
   }
   function pick(s) { if (s !== cur) { cur = s; sync(); } }
   async function add(f) {
     if (working) return; const s = cur; working = true; sync(); m.set(0.3, "Opening the picture…"); await new Promise((r) => setTimeout(r, 40)); let bad;
-    try { const p = await open(f); m.set(0.8); await tick(); s.set(p); } catch (e) { bad = e; }
+    try { const p = await open(f); m.set(0.8); await tick(); s.src = f.file; s.set(p); } catch (e) { bad = e; }
     working = false; sync(); if (bad) m.fail(bad);
   }
   async function run() {

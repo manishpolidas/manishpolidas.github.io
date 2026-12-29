@@ -6,7 +6,10 @@ import { button, choice, copy, job, tool as link } from "./kit.js";
 import { SIZES, MM, asForms, put, isBlank, marginsOf } from "./ops-pages.js";
 import { paper as nameOf, pageWords } from "./facts.js";
 import { paperHere } from "./office-letters.js";
-import opt, { colourful } from "./ops-optimise.js";
+import opt from "./ops-optimise.js";
+import { colourOf } from "./colour-pages.js";
+import { stopping } from "./stop.js";
+import { printCost } from "./print-cost.js";
 
 const KEY = "pb-print-shop", PAPER = { a4: ["A4", SIZES.A4], letter: ["Letter", SIZES.Letter] }, SOFT = 150, EDGE = 5, GAP = 4 * MM;
 const num = (n) => n.toLocaleString(), many = (n, w) => `${num(n)} ${w}${n === 1 ? "" : "s"}`, cap = (s) => s[0].toUpperCase() + s.slice(1), pct = (s) => `${num(Math.round(s * 100))} percent`;
@@ -66,7 +69,8 @@ async function sizes(f) {
 /** Name of each picture on a page -> how many pixels it has. */
 async function dots(pg) { const { OPS: O } = await L.js(), ol = await pg.getOperatorList(), m = new Map(); ol.fnArray.forEach((f, i) => { const a = ol.argsArray[i]; if (f === O.paintImageXObject && a[1] && a[2]) m.set(a[0], a[1] * a[2]); }); return m; }
 async function look(d, p, js, cv) {
-  const pg = await js.getPage(p.i + 1), c = await render(pg, { width: 500, canvas: cv }); p.colour = colourful(c); p.empty = isBlank(c, "normal"); p.m = p.empty ? null : marginsOf(c);
+  // The same measure as in "Split colour and black pages", so both pages give one number. Notes may be drawn in another way on a screen, so only then the page is drawn twice.
+  const pg = await js.getPage(p.i + 1); let c = cv || el("canvas"); const k = await colourOf(pg, c); p.colour = k.kind !== "black"; p.little = k.kind === "little"; if (d.fixed) c = await render(pg, { width: 500, canvas: c }); p.empty = isBlank(c, "normal"); p.m = p.empty ? null : marginsOf(c);
   if (!p.empty) { const v = await drawn(pg), px = await dots(pg); let low = 0; for (const x of v.pics) { const a = (x.x2 - x.x) * (x.y2 - x.y), n = a > v.w * v.h_ * 0.04 ? px.get(x.obj) : 0; if (n) { const dpi = 72 * Math.sqrt(n / a) / p.u; if (!low || dpi < low) low = dpi; } } p.dpi = low; }
   p.pic = canvasOf(c, 110 * Math.min(1, c.width / c.height), 110 * Math.min(1, c.height / c.width)); p.pic.setAttribute("aria-hidden", "true"); p.seen = true; pg.cleanup(); return c;
 }
@@ -129,8 +133,9 @@ function mount(root) {
   const sides = choice("Sides", [[1, "One side"], [2, "Both sides"]], o.sides, (v) => { o.sides = v; save(); draw(); }), paper = choice("Paper", [["a4", "A4"], ["letter", "Letter"]], o.paper, (v) => { o.paper = v; save(); draw(); });
   const cid = "ps-" + uid(), copies = el("input", { type: "number", id: cid, min: "1", max: "999", value: "1", inputmode: "numeric", oninput: () => { o.copies = Math.min(999, Math.max(1, Math.round(+copies.value) || 1)); draw(); }, onchange: () => { copies.value = o.copies; } });
   const less = el("button.ib", { type: "button", "aria-label": "One copy less", onclick: () => count(-1) }, "−"), more = el("button.ib", { type: "button", "aria-label": "One copy more", onclick: () => count(1) }, "+"), count = (d) => { o.copies = Math.min(999, Math.max(1, o.copies + d)); copies.value = o.copies; draw(); };
+  const cost = printCost({ set: (id, v) => F.set(id, v), again: (ch) => plan(docs, { ...all(), ...ch }) });
   const row = (t, ...k) => el("div.ps-row", {}, el("b", {}, t), ...k);
-  const right = el("section.step", {}, el("h2", {}, "Sheets"), el("div.ps-top", {}, pile, hero), row("Sides", sides.box), row("Paper", paper.box), el("div.ps-row", {}, el("label", { for: cid }, "Copies"), el("div.tools", {}, less, copies, more)), el("details.plus", {}, el("summary", {}, "More ways to adjust"), F.box), el("p.small", {}, "For a folded booklet, or 6 pages and more on a sheet: ", link("booklet-pdf", "Booklet"), ", ", link("n-up-pdf", "Pages per sheet"), "."));
+  const right = el("section.step", {}, el("h2", {}, "Sheets"), el("div.ps-top", {}, pile, hero), row("Sides", sides.box), row("Paper", paper.box), el("div.ps-row", {}, el("label", { for: cid }, "Copies"), el("div.tools", {}, less, copies, more)), cost.box, el("details.plus", {}, el("summary", {}, "More ways to adjust"), F.box), el("p.small", {}, "For a folded booklet, or 6 pages and more on a sheet: ", link("booklet-pdf", "Booklet"), ", ", link("n-up-pdf", "Pages per sheet"), "."));
   const left = el("section.step", {}, el("h2", {}, "What was found"), found, wait), two = el("div.ps-two", { hidden: true }, right, left), go = el("button.btn", { type: "button", disabled: true, onclick: start }, "Make the print copy");
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your files"), dz.box, list), two, el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
   trackLate(res, two, () => asWords([all(), docs.map((d) => [d.id, d.pages.map((p) => !!p.out)])]));
@@ -141,13 +146,16 @@ function mount(root) {
     changed(); looking();
   }
   function changed() { res.hidden = true; two.hidden = !docs.length; busy(docs.length); draw(); }
+  /** A page that could not be looked at counts as colour, so that it is never printed black unseen. */
+  const strange = (p) => { p.seen = p.odd = true; p.colour ??= true; };
   /** Colour, empty pages and edges, page by page. A newer list of files stops an older look. */
   const looking = () => { looks++; lookAll(++run).finally(() => looks--); };
   async function lookAll(me) {
-    const todo = docs.flatMap((d) => d.pages.filter((p) => !p.seen)), n = docs.reduce((a, d) => a + d.pages.length, 0); done = n - todo.length; let cv;
+    const todo = docs.flatMap((d) => d.pages.filter((p) => !p.seen)), n = docs.reduce((a, d) => a + d.pages.length, 0); done = n - todo.length; let cv, again = false;
     for (const d of [...docs]) {
-      if (d.pages.every((p) => p.seen)) continue; let js; try { js = await openJs(d.f.bytes); for (const p of d.pages) { if (me !== run) return; if (p.seen) continue; try { cv = await look(d, p, js, cv); } catch (e) { console.warn(e); p.seen = p.odd = true; } done++; wait.hidden = false; wait.textContent = `Still looking: page ${num(done)} of ${num(n)}.`; if (n <= 40 || done % 20 === 0) draw(); } } catch (e) { console.warn(e); for (const p of d.pages) if (!p.seen) p.seen = p.odd = true; } finally { await js?.loadingTask.destroy(); }
+      if (d.pages.every((p) => p.seen)) continue; let js; try { js = await openJs(d.f.bytes); for (const p of d.pages) { if (me !== run) return; if (p.seen) continue; try { cv = await look(d, p, js, cv); } catch (e) { if (e?.name === "Stopped") throw e; console.warn(e); strange(p); } done++; wait.hidden = false; wait.textContent = `Still looking: page ${num(done)} of ${num(n)}.`; if (n <= 40 || done % 20 === 0) draw(); } } catch (e) { if (e?.name === "Stopped") { again = true; break; } console.warn(e); for (const p of d.pages) if (!p.seen) strange(p); } finally { await js?.loadingTask.destroy(); }
     }
+    if (again) { while (stopping()) await new Promise((r) => setTimeout(r, 100)); return me === run ? lookAll(me) : undefined; } // "Stop" ends the making of the copy, not the looking
     if (me === run) { wait.hidden = true; draw(); }
   }
   const leave = (d, ps, v = true) => { for (const p of ps) p.out = v; draw(); const t = `${cap(pageWords(ps.map((p) => p.i + 1)))} ${ps.length === 1 ? "is" : "are"} ${v ? "left out" : "back"}.`; toast(t, { label: "Undo", run: () => { for (const p of ps) p.out = !v; draw(); } }); found.tabIndex = -1; found.focus({ preventScroll: true }); };
@@ -158,7 +166,7 @@ function mount(root) {
     if (!docs.length) { go.disabled = true; list.replaceChildren(); return; }
     const x = all(), P = plan(docs, x), pn = PAPER[x.paper][0], some = docs.length > 1; if (asWas && asWas !== res.sig()) { res.hidden = true; asWas = null; } less.disabled = o.copies <= 1; more.disabled = o.copies >= 999;
     list.replaceChildren(...docs.map((d) => el("li", {}, el("span", {}, el("b", { dir: "auto" }, d.f.name), el("i", {}, [size(d.f.size), many(d.pages.length, "page"), some && P.own.get(d) != null && many(P.own.get(d), "sheet"), d.f.wasLocked && "opened with its password"].filter(Boolean).join(" · "))), el("button.ib", { type: "button", "aria-label": "Remove " + d.f.name, onclick: () => { docs = docs.filter((y) => y !== d); changed(); looking(); (list.querySelector(".ib") || dz.box.querySelector(".btn")).focus(); } }, "×"))));
-    const text = many(P.all, "sheet"), last = o.sides === 2 && P.sides.length > 1 && P.sides.length % 2 && P.one, line = [`${pn}, printed on ${o.sides === 2 && P.sides.length > 1 ? "both sides" : "one side"}`, o.copies > 1 && `${many(P.one, "sheet")} for each of ${num(o.copies)} copies`, x.note && "with the note", last && "the last side is empty", P.pads > (x.note && o.sides === 2 ? 1 : 0) && "a side stays empty where a new file starts"].filter(Boolean).join(", ") + "."; if (big.textContent !== text) big.textContent = text; if (sub.textContent !== line) sub.textContent = line; pile.replaceChildren(stack(P.all));
+    const text = many(P.all, "sheet"), last = o.sides === 2 && P.sides.length > 1 && P.sides.length % 2 && P.one, line = [`${pn}, printed on ${o.sides === 2 && P.sides.length > 1 ? "both sides" : "one side"}`, o.copies > 1 && `${many(P.one, "sheet")} for each of ${num(o.copies)} copies`, x.note && "with the note", last && "the last side is empty", P.pads > (x.note && o.sides === 2 ? 1 : 0) && "a side stays empty where a new file starts"].filter(Boolean).join(", ") + "."; if (big.textContent !== text) big.textContent = text; if (sub.textContent !== line) sub.textContent = line; pile.replaceChildren(stack(P.all)); cost.draw(P, x, { n: docs.reduce((a, d) => a + d.pages.length, 0), done: docs.reduce((a, d) => a + d.pages.filter((p) => p.seen).length, 0) });
     found.replaceChildren(...docs.flatMap((d) => findings(d, x, pn, some))); const free = docs.every((d) => d.pages.every((p) => p.seen)), same = free && asIs(); if (same) found.prepend(el("li.ps-ok", {}, el("b", {}, `✓ All pages are ${pn} already. Your file can go as it is.`)));
     go.disabled = working || !P.pages; go.textContent = same ? "Get the note for the shop" : "Make the print copy";
   }
@@ -170,12 +178,12 @@ function mount(root) {
       odd.length > 0 && el("ul.ps-odd", {}, odd.slice(0, 8).map((p) => el("li", {}, el("i", { style: { width: `${Math.min(112, (96 * p.w) / p.h)}px`, aspectRatio: `${p.w} / ${p.h}` } }, p.pic || ""), el("span", {}, el("b", {}, `Page ${num(p.i + 1)}`), el("small", {}, nameOf(p.w, p.h, o.paper === "letter" ? "in" : "mm")), one && el("small", {}, how(p)))))), odd.length > 8 && el("p.small", {}, `And ${num(odd.length - 8)} more of another size.`)));
     for (const p of odd.filter((p) => lay(p, x).s <= 0.5)) { if (!p.stay) res.push(li([`Page ${num(p.i + 1)}`, ...of(), ` is ${nameOf(p.w, p.h, o.paper === "letter" ? "in" : "mm")}. It gets very small on ${pn}.`], el("div.acts", {}, button("Leave it out", () => leave(d, [p])), button("Keep it in", () => { p.stay = true; draw(); found.tabIndex = -1; found.focus({ preventScroll: true }); })))); }
     const e = at((p) => p.empty); if (e.length) res.push(li([cap(nums(e)), ...of(), is(e, " is empty.", " are empty.")], el("div.acts", {}, button(is(e, "Leave it out", "Leave them out"), () => leave(d, e)))));
-    const c = at((p) => p.colour); if (c.length) res.push(li([el("b", {}, many(c.length, "page")), ...of(), el("b", {}, is(c, " has", " have"), " colour"), `: ${nums(c).replace(/^pages? /, "")}.`, x.grey ? is(c, " It becomes black and white.", " They become black and white.") : " Shops often ask more for this."]));
+    const c = at((p) => p.colour && !p.odd), faint = c.filter((p) => p.little).length; if (c.length) res.push(li([el("b", {}, many(c.length, "page")), ...of(), el("b", {}, is(c, " has", " have"), " colour"), `: ${nums(c).replace(/^pages? /, "")}.`, faint > 0 && (faint === c.length ? is(c, " It is very little.", " In all of them it is very little.") : ` ${num(faint)} of them ${faint === 1 ? "has" : "have"} very little.`), x.grey ? is(c, " It becomes black and white.", " They become black and white.") : " Shops often ask more for this.", ...(!x.grey && c.length < l.length ? [" ", link("split-colour-pages", "Split them from the black pages"), "."] : [])]));
     const near = one ? at((p) => (x.edge ? lay(p, x).near : p.m && Math.min(p.m.l * p.w, p.m.r * p.w, p.m.t * p.h, p.m.b * p.h) * lay(p, x).s < EDGE * MM)) : []; if (near.length) res.push(li([cap(nums(near)), ...of(), ` ${is(near, "has", "have")} print closer than ${num(x.edge || EDGE)} mm to the edge. `, x.edge ? `${is(near, "It is", "They are")} made a little smaller, so that nothing is lost.` : "Some printers leave that part out."]));
     const wide = one && x.turn ? at((p) => p.w > p.h * 1.001) : []; if (wide.length) res.push(li([cap(nums(wide)), ...of(), is(wide, " is wide and is turned for printing.", " are wide and are turned for printing.")]));
     const soft = at((p) => p.dpi && p.dpi / (one ? lay(p, x).s : 1) < SOFT); if (soft.length) res.push(li([cap(nums(soft)), ...of(), is(soft, " has", " have"), " a picture that may print soft."]));
     if (d.fixed) res.push(li(["Filled boxes and notes", ...of(), " become part of the pages, so that they print."]));
-    const odd2 = at((p) => p.odd); if (odd2.length) res.push(li([cap(nums(odd2)), ...of(), " could not be looked at closely. Check ", is(odd2, "it", "them"), " in the copy."]));
+    const odd2 = at((p) => p.odd); if (odd2.length) res.push(li([cap(nums(odd2)), ...of(), " could not be looked at closely", !x.grey && is(odd2, " and counts as colour", " and count as colour"), ". Check ", is(odd2, "it", "them"), " in the copy."]));
     const gone = d.pages.filter((p) => p.out); if (gone.length) res.push(li([cap(nums(gone)), ...of(), is(gone, " is left out.", " are left out.")], el("div.acts", {}, button(is(gone, "Put it back", "Put them back"), () => leave(d, gone, false)))));
     return res;
   }

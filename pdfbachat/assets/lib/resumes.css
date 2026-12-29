@@ -12,3 +12,5 @@ html[data-look=strong] .rs-more{border:2px solid var(--ink);background:var(--fac
 .rs-uses{margin:0 0 12px;color:var(--on);overflow-wrap:anywhere}.rs-uses bdi{font-weight:700}.rs-uses a{display:inline-block;padding:10px 8px;color:inherit}
 @media(min-width:900px){.rs-l{grid-template-columns:repeat(auto-fill,minmax(calc(170px*var(--z,1)),1fr))}}
 html[data-size="2"] .rs-ad .btn{flex:1 1 100%}
+.rs-bin p{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;margin:8px 0 0;padding:2px 14px;border-inline-start:4px solid var(--acc);overflow-wrap:anywhere}.rs-bin span{min-width:0}.rs-bin .lnk{min-height:44px;font-size:16px}
+.rs-ex{margin-bottom:8px;font-size:16px;color:var(--ink)}.rs-ex .btn{display:flex;margin-top:8px}.rs-ex .btn,.rs-made .btn{min-height:44px}.rs-made p{margin:0;overflow-wrap:anywhere}.rs-made .note{margin:10px 0 0}.rs-made .acts{margin:8px 0 0}

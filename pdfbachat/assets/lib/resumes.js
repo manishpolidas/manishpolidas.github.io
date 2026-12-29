@@ -19,8 +19,28 @@ export function full(v) {
 const words = (o) => JSON.stringify([TEXT.map((k) => o[k]), LISTS.map((k) => o[k].map((x) => [x.a, x.b, x.c, x.d, x.p]))]);
 /** Two resumes with the same body are the same. */
 export const body = (v) => { const o = full(v); return words(o) + (o.t || "classic") + (o.paper || ""); };
-const example = (v) => words(full(v)) === words(full({})), empty = (v) => words(full(v)) === words(full(blank()));
+export const example = (v) => words(full(v)) === words(full({})), empty = (v) => words(full(v)) === words(full(blank()));
 export const rowsOf = (d) => { const lines = (s) => s.split("\n").map((x) => x.trim()).filter(Boolean); return [d.role, d.summary, ...LISTS.flatMap((k) => d[k].flatMap((x) => [x.a, x.b, ...lines(x.p)])), ...lines(d.skills), ...lines(d.extra)]; };
+
+/* ---------- What is still the made-up person's ---------- */
+const cut = (s) => s.split("\n").map((x) => x.trim()).filter(Boolean), parts = (s) => s.split("|").map((x) => x.trim()).filter(Boolean);
+/** Looks for words of the example that nobody changed. -> {parts: ["contact", "2 jobs"], contact: it is hers, rest: the resume without them}. A town, a title or a degree alone may well be true, so it does not count by itself. */
+export function leftOver(d) {
+  const o = structuredClone(d), say = [], hers = parts(sample.contact).filter((x) => /[@/]|\d{5}/.test(x)), her = parts(d.contact).filter((x) => hers.includes(x)), contact = her.length > 0;
+  if (contact) { if (d.name.trim() === sample.name) { say.push("name"); o.name = ""; } if (d.role.trim() === sample.role) { say.push("headline"); o.role = ""; } say.push("contact"); o.contact = d.contact.trim() === sample.contact ? "" : parts(d.contact).filter((x) => !her.includes(x)).join(" | "); }
+  const said = sample.summary.split(/(?<=\.) /); if (said.some((x) => d.summary.includes(x))) { say.push("summary"); for (const x of said) o.summary = o.summary.replace(x, ""); o.summary = o.summary.trim(); }
+  for (const [k, one] of [["jobs", "job"], ["proj", "project"], ["edu", "education"]]) {
+    let n = 0; o[k] = o[k].filter((x) => {
+      const y = sample[k].find((y) => (k === "jobs" ? x.b.trim() === y.b : k === "proj" ? x.a.trim() === y.a : x.a.trim() === y.a && x.b.trim() === y.b) || cut(x.p).some((l) => cut(y.p).includes(l))); if (!y) return true;
+      n++; for (const f of ["a", "b", "c", "d"]) if (x[f].trim() === y[f]) x[f] = ""; x.p = cut(x.p).filter((l) => !cut(y.p).includes(l)).join("\n"); return [x.a, x.b, x.c, x.d, x.p].some((v) => v.trim());
+    }); if (n) say.push(k === "edu" ? one : `${n} ${one}${n > 1 ? "s" : ""}`); if (!o[k].length && k !== "proj") o[k] = blank()[k];
+  }
+  for (const [k, w] of [["skills", "skills"], ["extra", "certificates"]]) { const its = cut(sample[k]); if (cut(d[k]).some((l) => its.includes(l))) { say.push(w); o[k] = cut(d[k]).filter((l) => !its.includes(l)).join("\n"); } }
+  return { parts: say, contact, rest: o };
+}
+export const inWords = (l) => (l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l.at(-1) : l[0] || "");
+/** The name of the file: the person and the headline, which differs from job to job. Never the name of the resume. */
+export function fileOf(d) { const c = (t) => t.replace(/[\\/:*?"<>|\p{Cc}]/gu, " ").replace(/\s+/g, " ").trim(), n = c(d.name), h = c(d.role), at = h.length > 60 ? h.lastIndexOf(" ", 60) : -1; return (h ? `${n}, ${h.length > 60 ? h.slice(0, at > 20 ? at : 60) : h}` : `${n} resume`).replace(/[\s.,]+$/, ""); }
 
 /* ---------- All of them ---------- */
 const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } }, parse = (raw) => { try { return JSON.parse(raw); } catch { return undefined; } };

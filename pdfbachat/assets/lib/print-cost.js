@@ -10,13 +10,15 @@ const kept = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); retu
 /* ---------- Reading a price ---------- */
 /** Digits of every script become 0 to 9. */
 const latin = (s) => s.replace(/\p{Nd}/gu, (c) => { const x = c.codePointAt(0), l = x & 15; return String(x >= 0x900 && x < 0xe00 ? l - 6 : l); });
-/** What was typed -> null (nothing), {bad: words} or {n: digits as a BigInt, d: how many of them stand after the mark, dec, sep, sign, front, gap, unsure: the mark in "1.234"}. way: {".": "part" | "thousand"}, how such a mark is meant. */
+/** What is wrong with a price, named by its field. */
+const WHY = { digits: (n) => `Type a number for ${n}, such as 0.10 or 0,10.`, zero: (n) => `The price for ${n} cannot be below zero.`, small: (n) => `The price for ${n} can have at most ${MOST} digits after the dot or comma.`, long: (n) => `The price for ${n} is too long.` };
+/** What was typed -> null (nothing), {bad: "digits", "zero", "small" or "long", see WHY} or {n: digits as a BigInt, d: how many of them stand after the mark, dec, sep, sign, front, gap, unsure: the mark in "1.234"}. way: {".": "part" | "thousand"}, how such a mark is meant. */
 export function price(text, way = {}) {
   const s = latin(String(text ?? "")).replace(/[\u200e\u200f\u061c\u2066-\u2069]/g, "").replace(/٫/g, ".").replace(/٬/g, "'").replace(/\/?[-–—]+$/, "").trim(); if (!s) return null;
-  if (/[-−]/.test(s)) return { bad: "A price cannot be below zero." };
+  if (/[-−]/.test(s)) return { bad: "zero" };
   // "Rs.50" is fifty: the dot belongs to the word. ".50" is half.
-  const m = /^(\D*?)((?:(?<![\p{L}])[.,])?\d(?:[\d.,'’\s]*\d)?)[.,]?(\D*)$/u.exec(s), front = m?.[1].trim(), after = m?.[3].trim(), sign = front || after, no = { bad: "This price cannot be read. Use digits, with one dot or comma before the small coins." };
-  if (!m) return /\d/.test(s) ? no : { bad: "Type a price in digits.", none: true };
+  const m = /^(\D*?)((?:(?<![\p{L}])[.,])?\d(?:[\d.,'’\s]*\d)?)[.,]?(\D*)$/u.exec(s), front = m?.[1].trim(), after = m?.[3].trim(), sign = front || after, no = { bad: "digits" };
+  if (!m) return { bad: "digits", none: /^[\p{Sc}.,]+$/u.test(s) };
   if ((front && after) || (sign && !/^[\p{L}\p{M}.]{0,6}\s?\p{Sc}?$/u.test(sign))) return no;
   let b = m[2].replace(/\s+/g, " "), dec = "", sep = "", unsure = ""; const marks = [...new Set(b.replace(/\d/g, ""))];
   if (marks.length > 2) return no;
@@ -25,8 +27,8 @@ export function price(text, way = {}) {
   else if (last && once) { const [a, z] = b.split(last); if (z.length === 3 && a.length < 4 && +a > 0) { unsure = last; dec = way[last] === "part" ? last : ""; } else dec = last; }
   const [whole, small = ""] = dec ? b.split(dec) : [b]; sep = whole.replace(/\d/g, "")[0] || "";
   if (sep && !new RegExp(`^\\d{1,3}(\\${sep}\\d{2,3})*\\${sep}\\d{3}$`).test(whole)) return no;
-  if (small.length > MOST) return { bad: `Use at most ${MOST} digits after the dot or comma.` };
-  const w = whole.replace(/\D/g, ""); if (w.length > 12) return { bad: "This price is too long." };
+  if (small.length > MOST) return { bad: "small" };
+  const w = whole.replace(/\D/g, ""); if (w.length > 12) return { bad: "long" };
   return { n: BigInt(w + small || "0"), d: small.length, dec, sep, sign, front: !!front, gap: sign && (front ? /\s\S*$/.test(s.slice(0, s.search(/\d/) + 1)) : /\d[.,]?\s/.test(s)) ? "\u00a0" : "", unsure };
 }
 /** Three texts read together. A mark that parts small coins in one price does so in the others too. -> {list, way: how each unsure mark was read, bad: words for all of them} */
@@ -66,14 +68,17 @@ function worth(t, r, copies) {
 /** set(id, value): changes a choice above. again(change): the plan with that change. Gives {box, draw(P, o, look)}, look: {done, n} pages looked at. */
 export function printCost({ set, again }) {
   const was = kept(), st = { sheets: was.sheets === true, way: was.way && typeof was.way === "object" ? { ...was.way } : {} }; let now = null;
-  const save = () => { const v = { black: F.black.i.value.trim(), colour: F.colour.i.value.trim(), other: F.other.i.value.trim() }; try { if (v.black || v.colour || v.other || st.sheets) localStorage.setItem(KEY, JSON.stringify({ ...v, sheets: st.sheets, way: st.way })); else localStorage.removeItem(KEY); } catch { /* not remembered */ } };
+  // A side and a sheet have prices of their own. A price typed for the one is never used for the other.
+  const typed = {}; for (const k of ["black", "colour", "sheetBlack", "sheetColour", "other"]) typed[k] = typeof was[k] === "string" ? was[k].slice(0, 24) : "";
+  const slot = (k) => (st.sheets && k !== "other" ? "sheet" + k[0].toUpperCase() + k.slice(1) : k);
+  const save = () => { const v = {}; for (const k in typed) if (typed[k].trim()) v[k] = typed[k].trim(); try { if (Object.keys(v).length || st.sheets) localStorage.setItem(KEY, JSON.stringify({ ...v, sheets: st.sheets, way: st.way })); else localStorage.removeItem(KEY); } catch { /* not remembered */ } };
   const hintId = "pc-" + uid(), hint = el("p.small.pc-hint", { id: hintId });
   const make = (k, label, more) => {
-    const id = "pc-" + uid(), name = el("span", {}, label), bad = el("p.bad", { id: id + "b", hidden: true }), i = el("input", { id, type: "text", inputmode: "decimal", autocomplete: "off", maxlength: "24", dir: "auto", value: typeof was[k] === "string" ? was[k].slice(0, 24) : "", "aria-describedby": more ? id + "b" : `${hintId} ${id}b`, oninput: () => { save(); show(); }, onblur: () => show() });
+    const id = "pc-" + uid(), name = el("span", {}, label), bad = el("p.bad", { id: id + "b", hidden: true }), i = el("input", { id, type: "text", inputmode: "decimal", autocomplete: "off", maxlength: "24", dir: "auto", value: typed[slot(k)], "aria-describedby": more ? id + "b" : `${hintId} ${id}b`, oninput: () => { typed[slot(k)] = i.value; save(); show(); }, onblur: () => show() });
     return { i, name, bad, box: el("div.pc-f", {}, el("label", { for: id }, name, more && el("small", {}, more)), i, bad) };
   };
-  const F = { black: make("black", "Black page"), colour: make("colour", "Colour page"), other: make("other", "Other costs for each copy", "Such as binding. This can stay empty.") }, keys = ["black", "colour", "other"];
-  const tid = "pc-" + uid(), tickBox = el("input", { type: "checkbox", id: tid, checked: st.sheets, onchange: () => { st.sheets = tickBox.checked; save(); show(); } });
+  const F = { black: make("black", "Black, one side"), colour: make("colour", "Colour, one side"), other: make("other", "Other costs for each copy", "Such as binding. This can stay empty.") }, keys = ["black", "colour", "other"];
+  const tid = "pc-" + uid(), tickBox = el("input", { type: "checkbox", id: tid, checked: st.sheets, onchange: () => { st.sheets = tickBox.checked; for (const k of keys) F[k].i.value = typed[slot(k)]; save(); show(); } });
   const big = el("b"), sub = el("span"), sum = el("p.pc-sum", { role: "status", tabindex: "-1" }, big, sub), peek = el("span.pc-peek"), read = el("div"), rows = el("tbody"), foot = el("tfoot"), table = el("table.pc-t", { hidden: true }, el("caption.vh", {}, "How the sum is made"), el("thead.vh", {}, el("tr", {}, ["What", "Price of one", "Together"].map((t) => el("th", { scope: "col" }, t)))), rows, foot), says = el("div.pc-says"), tips = el("div.pc-tips");
   const box = el("details.plus.pc", {}, el("summary", {}, el("span", {}, "What will it cost?"), peek), sum, el("div.pc-two", {}, F.black.box, F.colour.box), hint, read, el("div.fld.ck", {}, el("label", { for: tid }, "The shop counts sheets, not sides"), tickBox), F.other.box, table, says, tips, el("p.small", {}, "The shop’s own count is the one that matters. Prices you type stay in this browser."));
   /** New content only when it reads otherwise: a button that is replaced while it is pressed never hears the click. */
@@ -85,16 +90,17 @@ export function printCost({ set, again }) {
   function show() {
     if (!now) return; const { P, o, look } = now, by = st.sheets, unit = by ? "sheet" : "side", { list, bad } = prices(keys.map((k) => F[k].i.value), st.way), W = writer(list);
     const m = (n, a = "") => `${W.count(n)} ${a && a + " "}${unit}${n === 1 ? "" : "s"}`, one = (n, a, b) => (n === 1 ? a : b), B = (s) => el("bdi", {}, s);
-    text(F.black.name, by ? "Black sheet" : "Black page"); text(F.colour.name, by ? "Colour sheet" : "Colour page"); text(hint, by ? "The price of one printed sheet, in your money." : "The price of one printed side, in your money.");
-    keys.forEach((k, i) => { const p = list[i], f = F[k], b = p?.bad && !(p.none && document.activeElement === f.i) ? p.bad : ""; text(f.bad, b); f.bad.hidden = !b; if (b) f.i.setAttribute("aria-invalid", "true"); else f.i.removeAttribute("aria-invalid"); });
+    text(F.black.name, by ? "Black, whole sheet" : "Black, one side"); text(F.colour.name, by ? "Colour, whole sheet" : "Colour, one side"); text(hint, by ? (o.sides === 2 ? "The price of one whole sheet, front and back together, in your money." : "The price of one whole sheet, in your money.") : "The price of one printed side, in your money.");
+    const names = by ? ["a black sheet", "a colour sheet", "other costs"] : ["a black page", "a colour page", "other costs"], ill = names.filter((n, i) => list[i]?.bad);
+    keys.forEach((k, i) => { const p = list[i], f = F[k], b = p?.bad && !(p.none && document.activeElement === f.i) ? WHY[p.bad](names[i]) : ""; text(f.bad, b); f.bad.hidden = !b; if (b) f.i.setAttribute("aria-invalid", "true"); else f.i.removeAttribute("aria-invalid"); });
     // "1.234" can be read in two ways, so the page says which one it took.
     const marks = new Map(); keys.forEach((k, i) => { const p = list[i]; if (p?.unsure && !marks.has(p.unsure)) marks.set(p.unsure, [F[k].i.value.trim(), p]); });
     const had = read.contains(document.activeElement); put(read, [...marks].map(([s, [t, p]]) => { const whole = !p.dec, d = latin(t).replace(/\D/g, ""); return el("div.pc-read", {}, el("p", {}, B(t), whole ? ` is read as ${d}, without small coins.` : ` is read as ${d.slice(0, -3)} and a part.`), button(whole ? "It has small coins" : `It is ${d}`, () => { st.way = { ...st.way, [s]: whole ? "part" : "thousand" }; save(); show(); })); })); if (had) (read.querySelector("button") || sum).focus({ preventScroll: true });
     const [pb, pc, px] = list, wrong = bad || list.some((p) => p?.bad), t = tally(P, o, by), r = wrong ? {} : { b: pb && W.up(pb), c: pc && W.up(pc), x: px && W.up(px) }, w = worth(t, r, o.copies), looking = look.done < look.n && t.unknown > 0;
     const blank = (s) => { text(big, ""); text(sub, s); sum.classList.remove("pc-on"); peek.replaceChildren(); table.hidden = true; put(says); put(tips); };
-    if (!P.pages) return blank("Every page is left out, so there is nothing to print."); if (wrong) return blank(bad || "The sum comes here when the prices can be read."); if (!pb && !pc) return blank("Type what the shop asks. The sum comes here.");
-    if (w.miss && !(w.miss === "black" ? t.colour : t.black) && !t.unknown) return blank(`${w.miss === "black" ? "No page has colour" : one(t.colour, `The ${unit} has colour`, `All ${m(t.colour)} have colour`)}. Type the price for ${w.miss}.`);
-    const lead = looking ? "At least " : "About "; if (big.textContent !== lead + W.sum(w.n)) put(big, lead, B(W.sum(w.n))); text(sub, looking ? `Still looking at page ${W.count(Math.min(look.n, look.done + 1))} of ${W.count(look.n)}.` : w.miss ? `${m(t[w.miss], w.miss)} ${one(t[w.miss], "is", "are")} not in this sum. Type the price for ${w.miss}.` : `For ${m(t.all)}, ${W.count(o.copies)} ${one(o.copies, "copy", "copies")}.`); sum.classList.add("pc-on"); put(peek, lead, B(W.sum(w.n)));
+    if (!P.pages) return blank("Every page is left out, so there is nothing to print."); if (wrong) return blank(bad || `The sum comes here when ${ill.length > 1 ? "the marked prices" : "the price for " + ill[0]} can be read.`); if (!pb && !pc) return blank(!by ? "Type what the shop asks for one side. The sum comes here." : `Type what the shop asks for a whole sheet. The sum comes here.${typed.black || typed.colour ? " Your prices for one side are kept for when you take the tick away." : ""}`);
+    if (w.miss && !(w.miss === "black" ? t.colour : t.black) && !t.unknown) return blank(`${w.miss === "black" ? "No page has colour" : one(t.colour, `The ${unit} has colour`, `All ${m(t.colour)} have colour`)}. Type the price for ${names[w.miss === "black" ? 0 : 1]}.`);
+    const lead = looking ? "At least " : "About "; if (big.textContent !== lead + W.sum(w.n)) put(big, lead, B(W.sum(w.n))); text(sub, looking ? `Still looking at page ${W.count(Math.min(look.n, look.done + 1))} of ${W.count(look.n)}.` : w.miss ? `${m(t[w.miss], w.miss)} ${one(t[w.miss], "is", "are")} not in this sum. Type the price for ${names[w.miss === "black" ? 0 : 1]}.` : `For ${m(t.all)}, ${W.count(o.copies)} ${one(o.copies, "copy", "copies")}.`); sum.classList.add("pc-on"); put(peek, lead, B(W.sum(w.n)));
     const row = (a, p, v) => el("tr", {}, el("th", { scope: "row" }, a), el("td", {}, p && [B(W.each(p)), " each"]), el("td", {}, v != null && B(W.sum(v))));
     const rs = [t.black > 0 && pb && row(m(t.black, "black"), pb, w.black), t.colour > 0 && pc && row(m(t.colour, "colour"), pc, w.colour), t.unknown > 0 && (r.b != null && r.c != null ? row(`${m(t.unknown)} not looked at yet, at least`, r.b < r.c ? pb : pc, w.unknown) : row(`${m(t.unknown)} not looked at yet`, null, null)), px && w.other > 0n && row(`Other costs, ${W.count(o.copies)} ${one(o.copies, "copy", "copies")}`, px, w.other)].filter(Boolean);
     put(rows, rs); put(foot, rs.length > 1 && el("tr", {}, el("th", { scope: "row", colspan: "2" }, "Together"), el("td", {}, B(W.sum(w.n))))); table.hidden = !rs.length;

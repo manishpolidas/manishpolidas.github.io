@@ -61,7 +61,7 @@ export function download(blob, name) {
 export const TYPES = { pdf: "application/pdf", zip: "application/zip", txt: "text/plain", md: "text/markdown", html: "text/html", csv: "text/csv", json: "application/json", jpg: "image/jpeg", png: "image/png", tif: "image/tiff", webp: "image/webp", epub: "application/epub+zip", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation" };
 export const out = (name, data, extra = {}) => { const blob = data instanceof Blob ? data : new Blob([data], { type: TYPES[name.split(".").pop()] || "application/octet-stream" }); if (blob !== data && shape.has(data)) shape.set(blob, shape.get(data)); return { name, blob, ...extra }; };
 /** For the pictures beside a result, out(name, bytes, {seen: seen(list)}): what was put on which page. list: {p: page from 0, x, y, w, h from its top left, W, H: its size}, or only {p}. */
-export function seen(list) { const ring = {}, ps = [...new Set(list.map((o) => o.p + 1))].sort((a, b) => a - b); for (const o of list) if (o.W && (ring[o.p + 1] ||= []).length < 6) ring[o.p + 1].push([o.x / o.W, o.y / o.H, o.w / o.W, o.h / o.H]); return { pages: ps, ring }; }
+export function seen(list, word) { const ring = {}, ps = [...new Set(list.map((o) => o.p + 1))].sort((a, b) => a - b); for (const o of list) if (o.W && (ring[o.p + 1] ||= []).length < 6) ring[o.p + 1].push([o.x / o.W, o.y / o.H, o.w / o.W, o.h / o.H]); return { pages: ps, ring, ...(word && { word }) }; }
 export async function zipAll(outs, name) {
   const Z = await L.zip(), z = new Z(), used = new Set();
   for (const o of outs) {

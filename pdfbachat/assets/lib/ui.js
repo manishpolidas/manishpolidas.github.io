@@ -278,9 +278,9 @@ export const SHUT = "Open it with the password to look.";
 /** Which pages to show: the changed ones first, otherwise first, middle and last. n: 0 when it is not known yet. */
 function three(n, s) {
   if (!n) return ["First", "Middle", "Last"].map((b) => ({ b })); if (n === 1) return [{ p: 1, b: "1 page" }]; const l = [], put = (p, b) => l.length < 3 && !l.some((x) => x.p === p) && l.push({ p, b });
-  if (s && s.pages.length < n) for (const p of s.pages) put(p, s.tag?.[p] || "Changed"); const k = l.length; put(1, "First"); put(n, "Last"); put(Math.ceil(n / 2), "Middle"); return [...l.slice(0, k), ...l.slice(k).sort((a, b) => a.p - b.p)];
+  if (s && s.pages.length < n) for (const p of s.pages) put(p, s.tag?.[p] || (s.word ? s.word + " here" : "Changed")); const k = l.length; put(1, "First"); put(n, "Last"); put(Math.ceil(n / 2), "Middle"); return [...l.slice(0, k), ...l.slice(k).sort((a, b) => a.p - b.p)];
 }
-function changed(n, s) { if (!s || !n || (s.pages.length >= n && !s.say)) return ""; if (s.say) return s.say; const l = s.pages, k = l.length > 4 ? 3 : l.length - 1; return l.length < 2 ? `Page ${l[0]} changed` : `Pages ${l.slice(0, k).join(", ")} and ${l.length > 4 ? `${(l.length - 3).toLocaleString("en-IN")} more` : l[k]} changed`; }
+function changed(n, s) { if (!s || !n || (s.pages.length >= n && !s.say)) return ""; if (s.say) return s.say; const l = s.pages, k = l.length > 4 ? 3 : l.length - 1; if (s.word) return l.length < 2 ? `${s.word} on page ${l[0]}` : `${s.word} on pages ${l.length > 4 ? `${l.slice(0, 3).join(", ")} and ${(l.length - 3).toLocaleString("en-IN")} more` : `${l.slice(0, k).join(", ")} and ${l[k]}`}`; return l.length < 2 ? `Page ${l[0]} changed` : `Pages ${l.slice(0, k).join(", ")} and ${l.length > 4 ? `${(l.length - 3).toLocaleString("en-IN")} more` : l[k]} changed`; }
 /** The places for the pictures of x, in their final size, so that nothing moves when they come. */
 export function places(lk, x, n = shape.get(x.blob)?.n || 0) {
   const s = x.seen, [say, row, all] = lk.lkParts, shut = !!shape.get(x.blob)?.locked; lk.classList.toggle("shut", shut); all.hidden = shut; if (shut) { say.hidden = true; return row.replaceChildren(el("p.lo-no", {}, SHUT), inTab(x)); } lk.dataset.n = n; lk.style.setProperty("--r", Math.min(2.5, Math.max(0.4, shape.get(x.blob)?.r || 0.707)).toFixed(3)); say.textContent = changed(n, s); say.hidden = !say.textContent; all.textContent = n === 1 ? "See it large" : "See every page"; all.onclick = () => see(x, 1);
@@ -297,13 +297,30 @@ function choices(box) {
 }
 function goBack(box) { const s = choices(box); if (!s) return; const h = s.querySelector("h2,h3") || s; h.tabIndex = -1; h.focus({ preventScroll: true }); s.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }
 
+/* ---------- A result from before the last change ---------- */
+/** What was chosen, as words to compare. */
+export const asWords = (v) => JSON.stringify(v, (k, x) => (x instanceof Blob ? [x.name, x.size, x.lastModified] : x));
+/** The page tells what is chosen now: sig(). It notes res.used = that, when a run starts. Any press or key in watch looks again. */
+export function trackLate(res, watch, sig) { res.sig = sig; for (const e of ["input", "change", "click", "keyup", "pointerup", "drop"]) watch.addEventListener(e, () => setTimeout(() => res.late?.()), true); }
+/** For pages that do not tell: the fields beside the result, after someone typed or chose. Not where a finished paper has its own name, such as receipt 48. */
+function byFields(box) {
+  const at = $("#tool"), all = () => [...(at?.querySelectorAll(".work :is(select,input,textarea),.desk2 :is(select,input,textarea)") || [])].filter((n) => !/^(file|search)$/.test(n.type) && !box.contains(n) && !n.closest("dialog")), val = (n) => (/^(checkbox|radio)$/.test(n.type) ? n.checked : n.value), was = new Map(all().map((n) => [n, val(n)])), fresh = new Set();
+  const on = (e) => { if (!box.isConnected || box.seenBy !== on) return at.removeEventListener("change", on), at.removeEventListener("input", on); const n = e.target; if (!was.has(n) && all().includes(n)) fresh.add(n); box.late?.([...was].some(([k, v]) => k.isConnected && val(k) !== v) || [...fresh].some((k) => k.isConnected)); };
+  box.seenBy = on; if (at) { at.addEventListener("change", on); at.addEventListener("input", on); }
+}
+/** Marks the result as made before the last change, or as normal again. */
+function lateMark(box, dl) {
+  const v = box.querySelector(".verdict"), h = v.querySelector("b"), was = [h.textContent, dl.textContent, dl.classList.contains("ghost")], say = el("span.vh", { role: "status" }); v.append(say); let is = false;
+  return (on = box.sig ? box.sig() !== box.used : is) => { if (on === is || box.hidden) return; is = on; v.classList.toggle("old", on); h.textContent = on ? "Made before your last change" : was[0]; dl.textContent = on ? (/all/.test(was[1]) ? "Download the earlier ones" : "Download the earlier one") : was[1]; dl.classList.toggle("ghost", on || was[2]); say.textContent = on ? "The file below was made before your last change." : "The file below has your choices."; };
+}
+
 /* ---------- Results ---------- */
 const pass = async (href, fs, b) => { b.disabled = true; try { await handTo(href, fs); } catch { toast("This browser could not pass the file on. Download it, then open it from there."); } b.disabled = false; };
 /** "Put on the desk", for what the desk has tools for: PDFs and pictures, and not a whole stack of them. */
 export function toDesk(outs) { const l = outs.filter((x) => x.blob.size && /^(application\/pdf|image\/(jpeg|png|webp))$/.test(x.blob.type)); made(l); return l.length > 0 && l.length <= 30 && el("button.btn.ghost", { type: "button", onclick: (e) => pass(document.documentElement.dataset.base, l, e.currentTarget) }, "Put on the desk"); }
 /** Show outputs. outs: [{name, blob, note}]; o: {before: bytes in, note, html: Node, left: files not done, did: what was done, in a few words, for the list of earlier versions} */
 export function results(box, outs, o = {}) {
-  toast.off?.(); made(outs, o);
+  toast.off?.(); made(outs, o); box.late = box.seenBy = null;
   const base = document.documentElement.dataset.base, total = outs.reduce((a, x) => a + x.blob.size, 0), one = outs.length === 1;
   const isPdf = one && outs[0].blob.type === "application/pdf";
   const saved = o.before && one && total < o.before ? Math.round((1 - total / o.before) * 100) : 0;
@@ -316,9 +333,11 @@ export function results(box, outs, o = {}) {
   const pdfs = outs.filter((x) => x.blob.type === "application/pdf"), back = wayBack(outs), own = OWN.has(HERE());
   const view = own ? isPdf && inTab(outs[0], "Preview") : pdfs.length > 0 && choices(box) && el("button.btn.ghost", { type: "button", onclick: () => goBack(box) }, "Change something");
   const next = pdfs.length && el("p.next", {}, el("b", {}, "Next: "), (pdfs.length > 1 ? [["merge-pdf", "Merge"], ["compress-pdf", "Compress"], ["protect-pdf", "Protect"]] : [["compress-pdf", "Compress"], ["sign-pdf", "Sign"], ["protect-pdf", "Protect"], ["watermark-pdf", "Watermark"], ["pdf-to-jpg", "To JPG"]]).filter(([id]) => !location.pathname.includes("/" + id + "/")).map(([id, n]) => el("button.lnk", { type: "button", onclick: (e) => pass(base + id + "/", pdfs, e.currentTarget) }, n)));
+  const dl = el("button.btn" + (back ? ".ghost" : ""), { type: "button", onclick: async () => { wasSaved(outs); if (one) return download(outs[0].blob, outs[0].name); dl.disabled = true; const z = await zipAll(outs, (o.zip || "pdfbachat") + ".zip"); download(z.blob, z.name); dl.disabled = false; } }, one ? "Download" : "Download all (ZIP)");
   box.replaceChildren(...[el("div.verdict", {}, el("b", {}, o.name ? `Done: ${o.name}` : one ? "Done" : `Done: ${plural(outs.length, "file")}`), el("span", {}, saved > 0 ? `${size(o.before)} → ${size(total)}, ${saved}% smaller` : size(total))),
-    o.left?.length && leftOut(o.left), o.note && el("p.small", {}, o.note), o.html, pdfs.length > 0 && !own && pictures(box, pdfs), el("p.acts", {}, back && back.btn, el("button.btn" + (back ? ".ghost" : ""), { type: "button", onclick: async (e) => { wasSaved(outs); if (one) return download(outs[0].blob, outs[0].name); e.target.disabled = true; const z = await zipAll(outs, (o.zip || "pdfbachat") + ".zip"); download(z.blob, z.name); e.target.disabled = false; } }, one ? "Download" : "Download all (ZIP)"), toDesk(outs), view, older, share), back?.note && el("p.small", {}, back.note), (!one || !isPdf) && list, next].filter(Boolean));
-  box.hidden = false; box.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    o.left?.length && leftOut(o.left), o.note && el("p.small", {}, o.note), o.html, pdfs.length > 0 && !own && pictures(box, pdfs), el("p.acts", {}, back && back.btn, dl, toDesk(outs), view, older, share), back?.note && el("p.small", {}, back.note), (!one || !isPdf) && list, next].filter(Boolean));
+  box.hidden = false; if (!own && !o.name && (box.sig || (pdfs.length && choices(box)))) { box.late = lateMark(box, dl); box.sig ? box.late() : byFields(box); }
+  box.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
 
 /* ---------- The standard page: files, options, run, result ---------- */
@@ -335,6 +354,7 @@ export function runner(root, def, tool) {
   const dz = dropzone({ accept: def.accept || ".pdf", multi: def.multi !== false, raw: def.raw, onfiles: (x) => { files = def.multi === false ? x : files.concat(x); draw(); } });
   if (def.damaged) dz.takeDamaged = true; dz.others = () => files.map((x) => x.file);
   const s2 = el("section.step", { hidden: !(def.opts || []).length }, el("h2", {}, "2. Options"), last?.box, f.box);
+  trackLate(res, s2, () => asWords(f.val));
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. " + (def.multi === false ? "Your file" : "Your files")), dz.box, list), s2, el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
   const move = (i, d) => { const [x] = files.splice(i, 1); files.splice(i + d, 0, x); draw(); };
   function draw() {
@@ -352,7 +372,7 @@ export function runner(root, def, tool) {
   }
   /** on: a batch that was stopped, to be carried on: {at: next file, outs, notes, left, html}. */
   async function run(on) {
-    if (running) return; running = true; same = null; goes(); go.disabled = true; res.hidden = true; const todo = [...files]; let about = todo.length === 1 ? todo[0] : null, i = on?.at || 0, html = on?.html; const left = on?.left || [], outs = on?.outs || [], notes = on?.notes || [];
+    if (running) return; running = true; same = null; res.used = res.sig(); goes(); go.disabled = true; res.hidden = true; const todo = [...files]; let about = todo.length === 1 ? todo[0] : null, i = on?.at || 0, html = on?.html; const left = on?.left || [], outs = on?.outs || [], notes = on?.notes || [];
     const end = () => { running = false; go.disabled = files.length < (def.min || 1); };
     const ways = (x, unsaved) => ({ id: tool.id, file: x, opts: def.opts, val: f.val, mended: mended[x.name], ...along(() => (unsaved ? [] : files.filter((y) => y !== x).map((y) => y.file)), unsaved ? 0 : files.indexOf(x), { multi: def.multi !== false, accept: def.accept || ".pdf" }), unsaved, set: (id, v) => { f.set(id, v); run(); } });
     const reasons = async (unsaved) => { const h = await help(); for (const x of left) { const way = ways(x.f, unsaved), r = await h?.remedy(x.e, way).catch(() => null); Object.assign(x, { name: x.f.name, text: r?.say || errorText(x.e), fix: r?.label && !r.set && r, x: way, calm: x.e.kind === "same" }); } };

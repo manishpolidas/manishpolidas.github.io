@@ -559,6 +559,9 @@ input.rad{appearance:none;-webkit-appearance:none;border:1px solid var(--rule);b
 .lo-hold{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px;background:var(--bg);display:grid}.lo-hold:focus-visible{outline-offset:-3px}.lo-hold>*{margin:auto}.lo-hold .lo-c{box-shadow:0 0 0 1px var(--rule)}
 .lo-foot{flex:none;padding:10px 20px calc(12px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}.lo-foot .acts{margin:0}.lo-foot .btn{min-height:44px}.lo-nav{display:flex;align-items:center;gap:10px}.lo-nav label{display:flex;align-items:center;gap:6px;white-space:nowrap}.lo-nav input{flex:none;width:76px;min-height:44px;padding:4px 8px;text-align:center}
 @media(max-width:899px){.lo-d{width:100%;height:calc(100dvh - 24px);margin:auto 0 0;border-radius:16px 16px 0 0;box-shadow:none}.lo-foot{padding-inline:16px}.lo-nav{flex:1 1 100%;gap:6px;justify-content:space-between}.lo-nav .btn{flex:none;padding-inline:12px}.lo-nav input{width:62px;padding:4px 2px}.lo-foot .acts{flex:1;flex-wrap:nowrap}.lo-foot .acts .btn{flex:1;padding-inline:8px}}
+/* A result from before the last change (ui.js), and what redacting left readable */
+.verdict.old{background:none;color:var(--ink);border-bottom:2px solid var(--rule)}.verdict.old b{font-size:22px}
+.rd-warn{border-inline-start:6px solid var(--red);padding:4px 0 4px 14px;margin:0 0 14px;font-size:17px;font-weight:700}.rd-warn .acts{margin:8px 0 0}
 
 /* Highlights to study sheet: tick rows on the left, the page with the mark outlined on the right */
 .mk-say{margin:14px 0 4px;font-size:22px;font-weight:800;line-height:1.2}.mk-say:empty{display:none}.mk .step>h2:focus{outline:0}

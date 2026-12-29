@@ -28,7 +28,7 @@ export function countOf(t, how) {
   return t.length > 3 ? 0 : [...t].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0);
 }
 /** "rent_contract-final" -> "rent contract final". A dash inside a date stays. */
-const tidy = (s) => { try { s = decodeURIComponent(s); } catch { /* a real percent sign */ } return clean(s.replace(/_+/g, " ").replace(/(\D|^)-+|-+(?=\D|$)/g, "$1 ")).slice(0, 300); };
+const tidy = (s) => { try { s = decodeURIComponent(s); } catch { /* a real percent sign */ } return clean(s.replace(/_+/g, " ").replace(/(\D|^)-+|-+(?=\D|$)/g, "$1 ")).slice(0, 600); };
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** "Exhibit C - Lease" -> its own label and the title, when the paper was named before. */
 function named(t, word) { const m = word && t.match(new RegExp(`^${esc(word)}\\s+([A-Z]{1,3}|\\d{1,4}|[IVXLC]{1,7})(?:\\s*[-–—:.,]\\s*|\\s+|$)(.*)$`, "i")); return m && /^(\d+|[A-Z]+)$/.test(m[1]) ? { keep: m[1], title: clean(m[2]) } : null; }
@@ -64,8 +64,8 @@ export function listPages(rows, { heading, matter, by, word, last }, W, H) {
   const head = () => { const h = [cell(word, lw, near, FONT.helvB), last && cell(last, pw, far, FONT.helvB)]; put(h[0], m, lw, y); put(h[1], m + w - pw, pw, y); y += max(...h.filter(Boolean).map((b) => b.h)) + 7; rule(y, 1.2); };
   const next = () => { pages.push((p = { items: [], at: [] })); y = m; if (pages.length === 1) for (const [t, s, f, g] of [[heading, 24, FONT.helvB, 12], [matter, 13, FONT.helv, 5], [by, 13, FONT.helv, 5]]) { const b = block(t, s, w, { f, al: near }); if (b) { b.put(p.items, m, y); y += b.h + g; } } if (y > m) y += 14; head(); };
   next(); for (const [i, r] of rows.entries()) {
-    const a = cell(r.label, lw, near, FONT.helvB), b = cell(r.title, tw, clean(r.title) && back ? ">" : "s"), c = last && cell(String(r.page), pw, far), h = max(...[a, b, c].filter(Boolean).map((x) => x.h)) + 15; if (y + h > H - m && p.at.length) next();
-    put(a, m, lw, y + 8); put(b, m + lw + gap, tw, y + 8); put(c, m + w - pw, pw, y + 8); p.at.push({ row: i, x: m, y, w, h }); y += h; rule(y, 0.5);
+    const a = cell(r.label, lw, near, FONT.helvB), b = cell(r.title, tw, clean(r.title) && back ? ">" : "s"), c = last && cell(String(r.page), pw, far), l = [a, b, c].filter(Boolean), top = max(...l.map((x) => x.first)), h = max(...l.map((x) => x.h + top - x.first)) + 15, at = (x) => y + 8 + top - (x?.first || 0); if (y + h > H - m && p.at.length) next();
+    put(a, m, lw, at(a)); put(b, m + lw + gap, tw, at(b)); put(c, m + w - pw, pw, at(c)); p.at.push({ row: i, x: m, y, w, h }); y += h; rule(y, 0.5);
   } return pages;
 }
 
@@ -103,7 +103,7 @@ function mount(root) {
   const ol = el("ol.xc-list", { "aria-label": "Exhibits, in order" }), typed = el("textarea", { rows: "4", id: "xc-typed", oninput: () => changed() }), addB = button("Add these titles", () => { const n = addTyped(); if (n) { toast(`${many(n, "title")} added.`); rows[rows.length - n].i.focus(); } else typed.focus(); }), typedBox = el("details.plus", {}, el("summary", {}, "No files? Type or paste titles"), el("label.xc-lab", { for: "xc-typed" }, "Titles, one on each line", el("small", {}, "Each line gets a cover sheet. Print them and put them between the papers.")), typed, el("p.acts", {}, addB));
   const s1 = el("section.step", {}, el("h2", {}, "1. Your files"), dz.box, ol, typedBox);
   function fill(r, t) { const n = named(t, wordNow()); if (n) { r.keep = n.keep.toUpperCase(); r.title = n.title; } else r.title = t; }
-  function addTyped() { const l = typed.value.split(/\r?\n/).map((x) => clean(x).slice(0, 300)).filter(Boolean); typed.value = ""; for (const t of l) { const r = { id: uid(), state: "ok" }; fill(r, t); rows.push(r); } if (l.length) { cur = rows[rows.length - l.length]; draw(); } return l.length; }
+  function addTyped() { const l = typed.value.split(/\r?\n/).map((x) => clean(x).slice(0, 600)).filter(Boolean); typed.value = ""; for (const t of l) { const r = { id: uid(), state: "ok" }; fill(r, t); rows.push(r); } if (l.length) { cur = rows[rows.length - l.length]; draw(); } return l.length; }
   async function take(list) {
     const fresh = list.map((x) => { const r = { id: uid(), file: x.file, name: x.name, state: "wait" }; fill(r, tidy(stem(x.name))); return r; }); rows.push(...fresh); cur ||= fresh[0]; opening++; draw(); const locked = [];
     for (const r of fresh) { if (!rows.includes(r)) continue; try { await look(r, await intake(r.file)); } catch (e) { bad(r, e); if (e.kind === "locked") locked.push(r); } upd(); show(); await new Promise((f) => setTimeout(f)); }
@@ -126,7 +126,7 @@ function mount(root) {
   const swap = (r, d) => { const i = rows.indexOf(r), j = i + d; if (j < 0 || j >= rows.length) return; rows.splice(i, 1); rows.splice(j, 0, r); cur = r; draw(); };
   function make(r) {
     const go = (d) => button(d < 0 ? "↑" : "↓", () => { swap(r, d); const b = d < 0 ? r.up : r.down; (b.disabled ? (d < 0 ? r.down : r.up) : b).focus(); r.li.scrollIntoView({ block: "nearest" }); }, "", {});
-    r.i = el("input.xc-title", { type: "text", dir: "auto", value: r.title, maxLength: 300, enterkeyhint: "next", autocomplete: "off", oninput: () => { r.title = r.i.value; changed(); }, onkeydown: (e) => { if (e.key !== "Enter" || e.isComposing) return; e.preventDefault(); const n = rows[rows.indexOf(r) + 1]; if (n) { n.i.focus(); n.i.select(); } else r.i.blur(); } });
+    r.i = el("input.xc-title", { type: "text", dir: "auto", value: r.title, maxLength: 600, enterkeyhint: "next", autocomplete: "off", oninput: () => { r.title = r.i.value; changed(); }, onkeydown: (e) => { if (e.key !== "Enter" || e.isComposing) return; e.preventDefault(); const n = rows[rows.indexOf(r) + 1]; if (n) { n.i.focus(); n.i.select(); } else r.i.blur(); } });
     r.up = go(-1); r.down = go(1); for (const b of [r.up, r.down]) b.className = "ib"; r.x = el("button.ib", { type: "button", onclick: () => remove(r) }, "×");
     r.big = el("b.xc-name", { dir: "auto" }); r.sub = el("span.xc-sub"); r.file && r.sub.append(el("bdi", {}, r.name)); r.info = el("span"); r.sub.append(r.info);
     r.ki = el("input", { type: "text", maxLength: 20, autocomplete: "off", dir: "auto", oninput: () => { r.keep = r.ki.value; changed(); } }); r.kc = el("input", { type: "checkbox", onchange: () => { r.keep = r.kc.checked ? r.label : null; r.ki.value = r.keep || ""; changed(); if (r.kc.checked) r.ki.focus(); } }); r.kb = el("label.xc-as", {}, el("span"), r.ki); r.kl = el("label.xc-keep", {}, r.kc, "Keep this label");

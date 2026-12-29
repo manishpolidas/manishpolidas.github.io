@@ -12,7 +12,7 @@ const CLIP = "M88 44v42a27 27 0 0 1-54 0V30a19 19 0 0 1 38 0v52a10 10 0 0 1-20 0
 
 function mount(root, tool) {
   const merge = tool.id === "merge-pdf", srcs = new Map();
-  let list = [], sel = new Set(), last = -1, undo = [], drag = null, before = 0, order = [], more = false;
+  let list = [], sel = new Set(), last = -1, undo = [], drag = null, before = 0, order = [], more = false, up;
   const grid = el("ol.thumbs", { "aria-label": "Pages", role: "listbox", "aria-multiselectable": "true" }), m = meter(), res = el("div.plate.out", { hidden: true }), info = el("span", { role: "status" });
   const dz = dropzone({ accept: ".pdf,image/*", multi: true, label: merge ? "Choose PDFs or photos" : "Choose a PDF", onfiles: add });
   const B = (label, pic, fn, off) => el("button", { type: "button", onclick: fn, disabled: !!off }, svg(PIC[pic]), label);
@@ -105,7 +105,7 @@ function mount(root, tool) {
         : [B("Pick all", "all", () => pickBy(() => true)), B("Turn all", "turn", () => turn(90)), B("More", "more", () => { more = true; mark(); })]).map((b) => (list.length ? b : ((b.disabled = true), b))));
     if (was >= 0) (hb.children[was]?.disabled ? hb.querySelector("button:not(:disabled)") : hb.children[was] || hb.lastChild)?.focus();
     goText.textContent = !list.length ? "Add paper to start" : merge ? `Clip ${plural(list.length, "page")} into one PDF` : `Save ${plural(list.length, "page")} as a PDF`;
-    const open = list.length || undo.length; first.classList.toggle("gone", !!open); s2.hidden = !open; go.disabled = !list.length; busy(open);
+    const open = list.length || undo.length; first.classList.toggle("gone", !!open); s2.hidden = !open; go.disabled = !list.length; busy(open); up?.();
   };
   /** Touch: press and hold, then drag. */
   function touch(li, p) {
@@ -154,6 +154,7 @@ function mount(root, tool) {
     }
     return out(name, await savePdf(d));
   }
+  if (tool.id === "rotate-pdf") import("./upright.js").then((u) => { up = u.default({ get list() { return list; }, get sel() { return sel; }, srcs, grid, s2, m, info, hb, go, B, keep, draw, mark }); mark(); }, () => {});
   return { take: dz.take };
 }
 const t = { mount };

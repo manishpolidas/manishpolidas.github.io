@@ -13,7 +13,8 @@ export function toast(msg, act) {
   const off = () => { t.classList.remove("on"); t.style.bottom = ""; }; t.replaceChildren(...[msg, act && el("button.lnk", { type: "button", onclick: () => { off(); act.run(); } }, act.label)].filter(Boolean));
   // Above the bar with the main button, however high that bar is now
   const b = [...document.querySelectorAll("#tool .run")].map((n) => n.getBoundingClientRect()).find((r) => r.height && r.height < innerHeight / 2 && r.top < innerHeight && r.bottom > innerHeight - 90); t.style.bottom = b ? `${Math.round(innerHeight - b.top) + 8}px` : "";
-  toast.off = off; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(off, act ? 8000 : 4000);
+  if (act && !toast.once) { toast.once = true; for (const n of ["click", "input", "change"]) document.addEventListener(n, (e) => { if (e.isTrusted && toast.act && !t.contains(e.target) && (n !== "click" || e.target.closest("a,button,label,summary,[role=button]"))) toast.off(); }, true); } // its button would undo a later change, so the message goes at the next one
+  toast.act = !!act; toast.off = off; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(off, act ? 8000 : 4000);
 }
 export function dialog(title, body, buttons = [{ label: "Close" }]) {
   toast.off?.(); // it would lie over the question

@@ -33,6 +33,7 @@ const A = {
   unpack: ["Take its files out", "zip", "", 0, "", { can: (F) => kindOf(F) === "zip" && open(F), doing: "Opening", cannot: "opened" }],
   turnpic: ["Turn", "turn", "", 0, "Turned", { can: still, opts: WAY, doing: "Turning", cannot: "turned" }],
   join: ["Join", "merge-pdf", "merge-pdf", 0, "Joined", { can: (F) => isPdf(F) || isPic(F), doing: "Joining", cannot: "joined", one: true }],
+  rename: ["Rename", "tag", "rename-files", 1, "Renamed", { can: () => true, cannot: "renamed" }],
   photos: ["In one PDF", "merge-pdf", "image-to-pdf", 0, "Joined", { can: isPic, doing: "Adding", cannot: "put in it", one: true }],
 };
 const act = (id, x) => { const [name, icon, tool, room, did, o] = A[id]; return { id, name, icon, tool, room: !!room, did, ...o, ...x }; };
@@ -49,6 +50,7 @@ const ALL = [
   ["compress-image", "Make smaller", 2, "pic", "Smaller", 1], ["photo-fitter", "Crop to a size", 2, "pic", "Cropped", 0], ["signature-cleaner", "Clean a signature", 2, "pic", "+", 0],
   ["image-to-pdf", "Make a PDF", 3, "pic", "Now a PDF", 1], ["word-to-pdf", "Make a PDF", 3, "word", "Now a PDF", 1], ["excel-to-pdf", "Make a PDF", 3, "excel", "Now a PDF", 1], ["powerpoint-to-pdf", "Make a PDF", 3, "slides", "Now a PDF", 1], ["csv-to-pdf", "Make a PDF", 3, "csv", "Now a PDF", 1], ["html-to-pdf", "Make a PDF", 3, "html", "Now a PDF", 1], ["markdown-to-pdf", "Make a PDF", 3, "md", "Now a PDF", 1], ["text-to-pdf", "Make a PDF", 3, "txt", "Now a PDF", 1], ["epub-to-pdf", "Make a PDF", 3, "epub", "Now a PDF", 1], ["slide-notes", "Lines beside the slides", 3, "slides", "+", 0],
   ["convert-image", "Change to JPG, PNG or WebP", 4, "pic", "Changed", 1], ["words-from-picture", "Copy the words", 4, "pic", "+", 0], ["pdf-to-word", "To Word", 4, "pdf", "+", 1], ["pdf-to-excel", "To Excel", 4, "pdf", "+", 1], ["pdf-to-powerpoint", "To PowerPoint", 4, "pdf", "+", 0], ["pdf-to-jpg", "To JPG pictures", 4, "pdf", "+", 1], ["pdf-to-png", "To PNG pictures", 4, "pdf", "+", 0], ["pdf-to-text", "To plain text", 4, "pdf", "+", 1], ["pdf-to-html", "To a web page", 4, "pdf", "+", 0], ["pdf-to-csv", "Tables to CSV", 4, "pdf", "+", 0], ["extract-images", "Take the pictures out", 4, "pdf", "+", 0],
+  ["photo-date-place", "See and remove hidden facts", 5, "pic", "Cleaned", 1], ["crop-picture", "Crop and straighten", 2, "pic", "Cropped", 1], ["arrows-on-pictures", "Arrows and labels", 1, "pic", "Marked", 1],
   ["protect-pdf", "Lock", 5, "pdf", "Locked", 1], ["unlock-pdf", "Unlock", 5, "locked", "Unlocked", 1], ["redact-pdf", "Hide parts", 5, "pdf", "Parts hidden", 1], ["number-cover", "Cover an Aadhaar number", 5, "pdf pic", "Parts hidden", 1], ["sanitize-pdf", "Clean hidden data", 5, "pdf", "Cleaned", 1],
 ];
 const ICON = Object.fromEntries(Object.values(A).filter((x) => x[2] && x[1] !== "topdf").map((x) => [x[2], x[1]]).concat(Object.values(TOPDF).map((t) => [t, "topdf"]), [["compress-image", "compress-pdf"], ["number-cover", "redact-pdf"], ["words-from-picture", "ocr-pdf"], ["pdf-to-word", "pdf-to-word"]]));
@@ -70,11 +72,11 @@ export function actsFor(F) {
 }
 
 /* ---------- Many files ---------- */
-const MANY = { join: (n) => `Join ${n}`, photos: () => "Join in one PDF", small: (n) => `Shrink ${n}`, stamp: (n) => `Stamp ${n}`, lock: (n) => `Lock ${n}`, nums: (n) => `Number ${n}`, topdf: (n, pics) => (pics ? `${n} single PDFs` : `${n} to PDF`), turnpic: (n) => `Turn ${n}`, unpack: (n) => `Open ${n}` };
+const MANY = { join: (n) => `Join ${n}`, photos: () => "Join in one PDF", small: (n) => `Shrink ${n}`, stamp: (n) => `Stamp ${n}`, lock: (n) => `Lock ${n}`, nums: (n) => `Number ${n}`, topdf: (n, pics) => (pics ? `${n} single PDFs` : `${n} to PDF`), turnpic: (n) => `Turn ${n}`, unpack: (n) => `Open ${n}`, rename: (n) => `Rename ${n}` };
 /** What makes sense for most of these files. Each says how many it works on: {n, ids, note: "2 of them cannot be joined."} */
 export function actsForMany(Fs) {
-  const N = Fs.length, l = [], pics = Fs.filter(isPic).length; if (!N) return l; const order = pics === N ? ["photos", "small", "topdf", "turnpic"] : ["join", "small", "stamp", "lock", "nums", "topdf", "unpack"];
-  for (const id of order) { const a = act(id), ok = Fs.filter(a.can), n = ok.length, no = N - n; if (n < (a.one ? 2 : 1)) continue; l.push({ ...a, room: false, name: MANY[id](n, pics === N), n, ids: ok.map((F) => F.id), note: no ? `${no} of them cannot be ${a.cannot}.` : "" }); }
+  const N = Fs.length, l = [], pics = Fs.filter(isPic).length; if (!N) return l; const order = pics === N ? ["photos", "small", "topdf", "turnpic", "rename"] : ["join", "small", "stamp", "lock", "nums", "topdf", "unpack", "rename"];
+  for (const id of order) { const a = act(id), ok = Fs.filter(a.can), n = ok.length, no = N - n; if (n < (a.one || id === "rename" ? 2 : 1)) continue; l.push({ ...a, room: id === "rename", name: MANY[id](n, pics === N), n, ids: ok.map((F) => F.id), note: no ? `${no} of them cannot be ${a.cannot}.` : "" }); }
   const most = l.filter((a) => a.n * 2 >= N); return most.length ? most : l;
 }
 

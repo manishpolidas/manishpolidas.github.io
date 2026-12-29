@@ -110,9 +110,9 @@ export function paperRules({ page, paper, head, changed, touched }) {
     undo = { was, is: page.innerHTML }; mixed(); touched();
   };
   function mixed() {
-    if (undo && undo.is !== page.innerHTML) undo = null; const ask = on && !undo && !left && !bad.some((b) => b[0] === "size") && others().length > 0; mix.hidden = !on || (!ask && !undo); if (mix.hidden) return false;
-    const key = undo ? "undo" : goal(); if (mix.dataset.of === key) return ask; mix.dataset.of = key; mixSay.textContent = undo ? "All text now has one size and one kind of letters." : "Some text has other sizes or letters.";
-    mixActs.replaceChildren(...(undo ? [small("Undo", () => { page.innerHTML = undo.was; undo = null; left = true; mixed(); touched(); })] : [small(`Make it all ${goal()}`, () => settle(true)), small("Leave it", () => settle(false))])); return ask;
+    if (undo && undo.is !== page.innerHTML) undo = null; const some = on && !undo && !bad.some((b) => b[0] === "size") && others().length > 0, ask = some && !left; mix.hidden = !on || (!some && !undo); if (mix.hidden) return false;
+    const key = undo ? "undo" : (ask ? "" : "left ") + goal(); if (mix.dataset.of === key) return ask; mix.dataset.of = key; mixSay.textContent = undo ? "All text now has one size and one kind of letters." : ask ? "Some text has other sizes or letters." : "Some text has other sizes or letters. You left it so.";
+    mixActs.replaceChildren(...(undo ? [small("Undo", () => { page.innerHTML = undo.was; undo = null; left = true; mixed(); touched(); })] : [small(`Make it all ${goal()}`, () => settle(true)), ask && small("Leave it", () => settle(false))].filter(Boolean))); return ask;
   }
   /** Before the PDF is made: the question, if it was not answered yet. false: do not go on. */
   me.ask = async () => { if (!mixed()) return true; const r = await dialog("Some text has other sizes or letters", el("p", {}, "It was brought in with them, or set by hand."), [{ label: `Make it all ${goal()}`, value: () => "all" }, { label: "Leave it", ghost: true, value: () => "left" }]); if (!r) return false; settle(r === "all"); return true; };
@@ -147,8 +147,8 @@ export function paperRules({ page, paper, head, changed, touched }) {
       grid: { size: z, font: v.font, gap: v.gap, rtl: dir, ...(v.nums === "fixed" ? { count: typed(v.count) } : { pitch: g.pitch }), numbers: v.nums === "none" ? null : v.nums === "fixed" ? { fixed: true, restart: true, rule: +v.rule } : { every: +v.every, restart: v.restart, rule: 0 } } });
     await finish(doc); const n = doc.getPageCount();
     if (v.pn !== "none") for (const [i, q] of doc.getPages().entries()) { const s = Math.min(12, z), t = { n: `${i + 1}`, page: `Page ${i + 1}`, of: `${i + 1} of ${n}` }[v.form], w = await measure(doc, t, { size: s, fam: v.font }); await drawLine(doc, q, t, { size: s, fam: v.font, x: v.side === "middle" ? (p.pt[0] - w) / 2 : (v.side === "start") !== dir ? m[3] : p.pt[0] - m[1] - w, y: top ? p.pt[1] - (both ? at + HEADH + 12 : m[0] / 2 + s * 0.35) : m[2] / 2 - s * 0.35 }); }
-    const most = typed(v.pages), wide = m.every((x) => Math.abs(x - m[0]) < 0.01) ? `margins ${long(m[0])}` : `margins ${SIDES.map((s, i) => `${s} ${long(m[i])}`).join(", ")}`;
-    return { bytes: await savePdf(doc), note: `${PAPER[p.size]}${p.orient === "landscape" ? " landscape" : ""}, ${wide}, ${v.nums === "fixed" ? "" : v.space === "exact" ? `${fmt(typed(v.exact))} points from line to line, ` : SAID[v.space] + ", "}${plural(st.lines, "line")} on a page, ${most > 0 ? against(n, most, "page") : plural(n, "page")}.` };
+    const most = typed(v.pages), mostW = typed(v.words), text = page.innerText.trim(), nw = text ? text.split(/\s+/).length : 0, over = [most > 0 && n > most && `${plural(n - most, "page")} too many: ${plural(n, "page")}, the most is ${most.toLocaleString()}.`, mostW > 0 && nw > mostW && `${plural(nw - mostW, "word")} too many: ${plural(nw, "word")}, the most is ${mostW.toLocaleString()}.`, others().length > 0 && "Some text has other sizes or letters."].filter(Boolean), wide = m.every((x) => Math.abs(x - m[0]) < 0.01) ? `margins ${long(m[0])}` : `margins ${SIDES.map((s, i) => `${s} ${long(m[i])}`).join(", ")}`;
+    return { bytes: await savePdf(doc), over, note: `${PAPER[p.size]}${p.orient === "landscape" ? " landscape" : ""}, ${wide}, ${v.nums === "fixed" ? "" : v.space === "exact" ? `${fmt(typed(v.exact))} points from line to line, ` : SAID[v.space] + ", "}${plural(st.lines, "line")} on a page, ${plural(n, "page")}${most > 0 && n <= most ? `, the most is ${most.toLocaleString()}` : ""}.` };
   };
   me.sync(); return me;
 }

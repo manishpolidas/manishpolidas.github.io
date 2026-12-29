@@ -137,7 +137,7 @@ const createPdf = { mount(root, tool) {
     try {
       const o = f.val, pg = pageOf(o), name = (o.name || "document").trim().replace(/[\\/:*?"<>|]+/g, "-").replace(/\.pdf$/i, "") || "document", header = o.head?.trim() ? { all: `<p style="text-align:center;color:#555;font-size:9pt;margin:0">${esc(o.head.trim())}</p>`, at: Math.max(12, pg.margin[0] / 2 - 6) } : null;
       const css = CSS + "hr.pb{break-after:page;border:0;margin:0;height:0}", progress = (p, t) => m.set(p, t);
-      if (R.on) { const x = await R.pdf(page.innerHTML, { title: name, css, line: esc(o.head?.trim() || ""), progress }); m.done(); results(res, [out(name + ".pdf", x.bytes)], { note: x.note }); }
+      if (R.on) { const x = await R.pdf(page.innerHTML, { title: name, css, line: esc(o.head?.trim() || ""), progress }); m.done(); results(res, [out(name + ".pdf", x.bytes)], { note: x.over.length ? "" : x.note, html: x.over.length ? el("div", {}, el("div.note", { role: "alert" }, ...x.over.map((t) => el("p", {}, el("b", {}, t)))), el("p.small", {}, x.note)) : null }); }
       else { const b = await htmlToPdf(page.innerHTML, { ...pg, header, title: name, css, progress }); m.done(); results(res, [out(name + ".pdf", b)]); }
     } catch (e) { m.fail(e); }
     busyNow = false; able();

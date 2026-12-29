@@ -2,8 +2,17 @@
 import { check, inJob, onStop, stopping, until } from "./stop.js";
 const V = new URL("../vendor/", import.meta.url).href;
 const once = (f) => { let p; return () => (p ||= f()); };
+/** Pages often share one list of fonts and pictures. Drawing on a page would add to that one list and then write all of it into every page, so a long file grew a hundred times. Each page gets a list of its own first. */
+function ownLists(P) {
+  const page = P.PDFPageLeaf.prototype, ready = page.normalize, N = P.PDFName.of, dict = (d, k) => { try { return d.lookupMaybe(N(k), P.PDFDict); } catch { /* damaged: left for pdf-lib */ } };
+  page.normalize = function () {
+    if (!this.normalized) { let r; try { r = this.Resources(); } catch { /* the same */ } if (r) { r = r.clone(this.context); for (const k of ["Font", "XObject", "ExtGState"]) { const d = dict(r, k); if (d) r.set(N(k), d.clone(this.context)); } this.set(N("Resources"), r); } }
+    return ready.call(this);
+  };
+  return P;
+}
 export const L = {
-  lib: once(async () => (L.pdf = await import("../vendor/pdf-lib.js"))),
+  lib: once(async () => (L.pdf = ownLists(await import("../vendor/pdf-lib.js")))),
   zip: once(async () => (await import("./own/zip.js")).default),
   marked: once(async () => (await import("./own/md.js")).marked),
   qr: once(async () => (await import("./own/qr.js")).default),

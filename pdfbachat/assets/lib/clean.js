@@ -170,7 +170,11 @@ function mount(root) {
 
   const has = (id) => state[id]?.parts.length || state[id]?.err === HELD, chosen = () => GROUPS.filter((g) => ticks[g.id] && has(g.id));
   async function look() { const v = {}; await Promise.all(GROUPS.map(async (g) => { try { const parts = await g.read(); v[g.id] = { parts, n: parts.length ? await K.weigh(g) : 0 }; } catch (e) { if (typeof e !== "string") console.error(e); v[g.id] = { parts: [], err: e === HELD ? HELD : BLOCKED }; } })); return v; }
-  const count = () => { const n = chosen().length; go.textContent = n ? `Remove ${plural(n, "thing")}` : "Tick what to remove"; go.disabled = !n || working; };
+  const count = () => {
+    const l = chosen(), n = l.length, kb = l.reduce((a, g) => a + (state[g.id].n || 0), 0), work = l.flatMap((g) => state[g.id].parts).filter((x) => /^(\d+ )?(resume|biodata|question paper|document draft)/.test(x)); // hours of work are named before they go
+    warn.replaceChildren(...(n ? [`${plural(n, "kind")}${kb ? `, ${inKb(kb)}` : ""}. `, work.length && el("b", {}, `With ${work.length > 1 ? work.slice(0, -1).join(", ") + " and " : ""}${work.at(-1)}. `), "There is no undo."].filter(Boolean) : ["Nothing is ticked."]));
+    go.textContent = n ? "Remove what is ticked" : "Tick what to remove"; go.disabled = !n || working;
+  };
   /** Reads everything again and draws the list. Ticks stay, except on bills that changed since they were backed up. */
   async function refresh() {
     const me = ++turn, v = await look(); if (me !== turn) return; const g0 = GROUPS.find((g) => g.id === open), in0 = g0 && (v[open].parts.length ? await K.thingsOf(g0).catch((e) => { console.error(e); return null; }) : []); if (me !== turn) return; state = v;

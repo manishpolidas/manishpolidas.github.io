@@ -84,7 +84,7 @@ function papers(l) {
     const d = all.get("d:" + id), f = all.get("f:" + id);
     if (c) { if (shutOk(d, d?.b instanceof ArrayBuffer) && shutOk(f, f?.b instanceof Blob)) by.set(id, [{ iv: d.iv, b: d.b }, { iv: f.iv, b: f.b }]); else odd++; continue; }
     if (!row(d) || typeof d.name !== "string" || !(f instanceof Blob)) { odd++; continue; } const type = kindOf(f.type || d.type), t = (x) => (typeof x === "string" ? x : ""), more = Object.entries(d).filter(([k, x]) => /^[a-z]\w*$/i.test(k) && ["string", "number", "boolean"].includes(typeof x));
-    by.set(id, [{ ...Object.fromEntries(more), id, name: d.name, kind: KINDS.includes(d.kind) ? d.kind : "other", end: dateOk(d.end) ? d.end : "", note: t(d.note), size: f.size, type, hash: t(d.hash), text: t(d.text), at: Number.isFinite(d.at) ? d.at : 0 }, f.type === type ? f : f.slice(0, f.size, type)]);
+    by.set(id, [{ ...Object.fromEntries(more), id, name: d.name, kind: KINDS.includes(d.kind) ? d.kind : "other", end: dateOk(d.end) ? d.end : "", note: t(d.note), size: f.size, type, hash: t(d.hash), text: t(d.text), at: Number.isFinite(d.at) ? d.at : 0, ...(row(d.sug) && dateOk(d.sug.v) && { sug: { v: d.sug.v, say: t(d.sug.say).slice(0, 60) } }) }, f.type === type ? f : f.slice(0, f.size, type)]);
   } return { lock: meta.lock, meta, by, odd };
 }
 const minesOf = (s) => papers([...s.d.values()][0] || []), locked = (s) => !!minesOf(s)?.lock, mark = (b) => hex(b instanceof ArrayBuffer ? b : b.slice().buffer), markLock = (c) => (c ? J([c.n, mark(c.salt), mark(c.iv), mark(c.test)]) : "");

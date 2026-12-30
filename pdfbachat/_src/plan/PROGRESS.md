@@ -29,6 +29,7 @@ Rules: our own code only, no outside service, no other PDF site named, no pull r
 - Rounds 21 to 23, third part: 82, 95, 101, 114, 124 are live. 144 tools, 112 ideas.
 - Rounds 22 and 23, fourth part: 122, 129, 137 are live. 146 tools, 115 ideas.
 - Rounds 23 to 25, with four themes (Lilac, Midnight, Sky, Writer; Desk stays the default): 99, 138, 140, 161, 168, 170, 200 are live. 150 tools, 122 ideas.
+- From the reviews the owner sent (not one of the 200): "Check before you send" is live, said yes to on 30 December. 151 tools. Proposed next, not yet agreed: application helper, fill my details once, my papers, Ctrl+K with recent tools and a privacy label.
 - PAUSED by the owner on 30 December: start no new ideas until they say so. Still open: 163, 197, 52, 169, 186 and the later rounds.
 - 29 Dec 2026: the owner wants a new name (Foldzi, Papoodle, Fixapage, Foldadoc, Docmuffin were offered, .com free that day) and an international market. No choice yet. New designs must work in every country.
 - Rounds 7 to 12: designer notes in notes/.

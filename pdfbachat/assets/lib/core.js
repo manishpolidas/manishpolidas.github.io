@@ -11,6 +11,14 @@ function ownLists(P) {
     if (!this.normalized) { let r; try { r = this.Resources(); } catch { /* the same */ } if (r) { r = r.clone(this.context); for (const k of ["Font", "XObject", "ExtGState"]) { const d = dict(r, k); if (d) r.set(N(k), d.clone(this.context)); } this.set(N("Resources"), r); } }
     return ready.call(this);
   };
+  // A crop box may reach past the sheet, or lie beside it. Viewers show only the part that is on the sheet, so all places are counted from that part.
+  const G = P.PDFPage.prototype, crop = G.getCropBox;
+  G.getCropBox = function () {
+    // Some files name the corners the other way round.
+    const flip = (b) => (b.width < 0 || b.height < 0 ? { x: Math.min(b.x, b.x + b.width), y: Math.min(b.y, b.y + b.height), width: Math.abs(b.width), height: Math.abs(b.height) } : b);
+    const c = flip(crop.call(this)), m = flip(this.getMediaBox()), x = Math.max(c.x, m.x), y = Math.max(c.y, m.y), X = Math.min(c.x + c.width, m.x + m.width), Y = Math.min(c.y + c.height, m.y + m.height);
+    if (!(X > x && Y > y)) return m; return x === c.x && y === c.y && X === c.x + c.width && Y === c.y + c.height ? c : { x, y, width: X - x, height: Y - y };
+  };
   const D = P.PDFDocument.prototype, save = D.save;
   D.save = async function (o) { const b = await save.call(this, o); try { const n = this.getPageCount(), z = n && visualSize(this.getPage(0)); if (n) shape.set(b, { n, r: z.w / z.h || 0.707 }); } catch { /* not known, then */ } return b; };
   return P;
@@ -856,8 +864,9 @@ const dropOcr = () => { const s = shared; shared = null; s?.w.then((w) => w.term
 async function sharedOcr(langs, onProgress) {
   langs = langOrder(langs);
   if (shared?.langs !== langs) { const old = shared; shared = { langs, w: ocr(langs, (p) => shared?.tell?.(p)) }; old?.w.then((w) => w.terminate(), () => {}); shared.w.catch(() => (shared = null)); }
-  onStop(dropOcr); const s = shared; s.tell = onProgress; clearTimeout(s.t); s.t = setTimeout(() => { if (shared === s && !s.busy) { shared = null; s.w.then((w) => w.terminate()); } }, 60000); return s.w;
+  onStop(dropOcr); const s = shared; s.tell = onProgress; restOcr(s); return s.w;
 }
+const restOcr = (s) => { clearTimeout(s.t); s.t = setTimeout(() => { if (shared === s && !s.busy) { shared = null; s.w.then((w) => w.terminate()); } }, 60000); };
 /** Makes the paper even and white where the reader needs it: the small dots of Arabic letters get lost among specks. */
 export async function ready(c, w) { if (/ara/.test(w.langs || "")) (await import("./words.js")).clean(c); }
 async function ocrPage(pg, w, scale = /ara/.test(w.langs || "") ? 300 / 72 : 2.8) {
@@ -908,7 +917,7 @@ export async function readPage(pg, { ocr: how = "auto", langs = "eng", worker, o
     if (!r.chars) return { ...base, needs: false };
     const vp = page.getViewport({ scale: 1 }), small = page === pg ? draw.pics.filter((p) => (p.x2 - p.x) * (p.y2 - p.y) < A * 0.3) : [];
     return { items: r.items, w: vp.width, h: vp.height, scanned: true, needs: false, page, draw: { h: r.h, v: r.v, shapes: [], pics: small, ink: [], w: vp.width, h_: vp.height } };
-  } finally { if (!worker && shared) shared.busy = false; }
+  } finally { if (!worker && shared) { shared.busy = false; restOcr(shared); } }
 }
 /** Page -> blocks in reading order: headings, paragraphs, list items, tables and pictures ({pics:true}). its/draw may be given (from readPage, or with repeated lines taken out); with ocr, langs ... scans are read too. */
 export async function blocks(pg, { its, draw, pics = false, mirrored = false, ...o } = {}) {

@@ -185,6 +185,8 @@ function mount(root) {
     if (working) return; working = true; xl.disabled = true; res.hidden = true;
     try { m.set(0.3, "Making the list…"); await tick(); const l = shown().sort((a, b) => a.no - b.no || (a.id < b.id ? -1 : 1)), all = month.value === "all", o = out(`receipts-${all ? "all" : month.value}.xlsx`, await listXlsx(l)), ok = l.filter((r) => !r.x); m.done(); results(res, [o], { name: "list of receipts", note: `${also.textContent} Total ${inr(ok.reduce((a, r) => a + r.n, 0))}.` }); } catch (e) { m.fail(e, false, { say: "Stopped. Nothing was changed." }); } finally { working = false; xl.disabled = false; }
   }
+  /** A new day while the page is open: the date moves on, unless another day was chosen or the receipt is for a payment in the dues book. */
+  let day = today(); const turn = () => { const d = today(); if (d === day) return; if (!working && !due && date.value === day) date.value = d; date.max = d; day = d; look(); }; document.addEventListener("visibilitychange", () => { if (!document.hidden) turn(); }); setInterval(turn, 30000);
   draw(); const id = location.hash.slice(1); if (/^[0-9a-z]{13}$/.test(id)) { fromDues(id); look(); }
   addEventListener("hashchange", () => { const id = location.hash.slice(1); if (!working && /^[0-9a-z]{13}$/.test(id)) { fromDues(id); look(); } });
 }

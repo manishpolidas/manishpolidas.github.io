@@ -42,6 +42,7 @@ Rules: our own code only, no outside service, no other PDF site named, no pull r
 - Bills and invoices, 14 fixes: discount near .50, next bill starts empty, credit note without pay code, double press, year in the number, place of supply follows the own state, export is outside India, reverse charge states the amount without GST, and more.
 - Speed, 23 edits: page scripts named in the head, the style file fetched once, offline storing waits for the page, photos in Merge and pages in the reader let go of memory, long jobs pause so that Stop works, no jump when a tool appears.
 - Six faults from use: long WebP pictures were cut off, filled form boxes were lost in Flip, Pages per sheet, Booklet, Poster and Dark pages, tables of different months were joined, Thumbmark maker messages, file size in Check before you send.
+- Code reading, 6 faults: page numbers on PDFs with an odd crop box, receipt date after midnight, corrected text in Words from a picture, camera left on, reader memory, moving GIF says so.
 - PAUSED by the owner on 30 December: start no new ideas until they say so. Still open: 163, 197, 52, 169, 186 and the later rounds.
 - 29 Dec 2026: the owner wants a new name (Foldzi, Papoodle, Fixapage, Foldadoc, Docmuffin were offered, .com free that day) and an international market. No choice yet. New designs must work in every country.
 - Rounds 7 to 12: designer notes in notes/.

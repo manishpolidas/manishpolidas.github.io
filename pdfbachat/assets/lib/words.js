@@ -183,7 +183,7 @@ function mount(root) {
     let p; try { p = await open(x); } catch (e) { dz.err.textContent = e.message; dz.err.hidden = false; busy(!!pic); return; }
     closeCam(); pic = p; turn = 0; free = true; asked = null; first = true; pick.textContent = "Choose another"; pick.classList.add("ghost"); two.hidden = false;
     // The words of the picture before must not sit under this one. Only words the person typed are kept, behind "Bring back my text".
-    stash = cur && cur.text !== cur.read ? [cur] : []; cur = null; box.value = ""; file.textContent = `${p.name} · ${size(x.size)} · ${p.W.toLocaleString("en-IN")} × ${p.H.toLocaleString("en-IN")} pixels`; go();
+    stash = [...stash, cur].filter((x) => x && x.text !== x.read); cur = null; box.value = ""; file.textContent = `${p.name} · ${size(x.size)} · ${p.W.toLocaleString("en-IN")} × ${p.H.toLocaleString("en-IN")} pixels`; go();
   }
   function stop() { clearTimeout(wait); run++; if (halt) { halt(); halt = null; dropEngine(); } }
   async function go() {
@@ -274,8 +274,8 @@ function mount(root) {
   /* Camera, for computers. Phones use their own camera app. */
   async function openCam() {
     if (stream) return; if (!navigator.mediaDevices?.getUserMedia) return toast("This browser gives no camera here. Take a photo and choose it instead.");
-    try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 3840 }, height: { ideal: 2160 } } }); } catch (e) { return toast(e.name === "NotAllowedError" ? "This site may not use the camera yet. Give permission from the address bar and try again." : e.name === "NotFoundError" ? "This device has no camera we can use. Choose a picture instead." : "The camera could not be started. Another app may be using it."); }
-    video.srcObject = stream; cam.hidden = false; await video.play().catch(() => {}); cam.scrollIntoView({ block: "nearest" }); cam.querySelector("button").focus({ preventScroll: true });
+    let s; try { s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 3840 }, height: { ideal: 2160 } } }); } catch (e) { return toast(e.name === "NotAllowedError" ? "This site may not use the camera yet. Give permission from the address bar and try again." : e.name === "NotFoundError" ? "This device has no camera we can use. Choose a picture instead." : "The camera could not be started. Another app may be using it."); }
+    if (stream) return s.getTracks().forEach((t) => t.stop()); stream = s; video.srcObject = stream; cam.hidden = false; await video.play().catch(() => {}); cam.scrollIntoView({ block: "nearest" }); cam.querySelector("button").focus({ preventScroll: true });
   }
   function shoot() { if (!video.videoWidth) return; canvasOf(video, video.videoWidth, video.videoHeight).toBlob((b) => b && dz.take([new File([b], "camera-photo.jpg", { type: "image/jpeg" })]), "image/jpeg", 0.95); }
   function closeCam() { stream?.getTracks().forEach((t) => t.stop()); stream = null; video.srcObject = null; cam.hidden = true; }

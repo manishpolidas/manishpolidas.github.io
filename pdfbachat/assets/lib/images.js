@@ -39,7 +39,7 @@ const compress = { accept: "image/*", each: true, saves: true, action: "Compress
       }
       if (blob.size > most) note = `${opts.kb} KB could not be reached. This is the smallest usable version.`;
     }
-    c.width = 0; im.src = "";
+    c.width = 0; im.src = ""; if (/gif/i.test(t)) note = [note, "Only the first frame of an animation is kept."].filter(Boolean).join(" ");
     if (blob.size >= file.size && W === w && H === h && !note) note = "This picture was already well compressed, so the new file is not smaller. Lower the quality or the longest side.";
     return { outs: [out(`${stem(file.name)}-small.${EXT[type]}`, blob, { note: `${W} × ${H}, was ${size(file.size)}${W !== w ? ` and ${w} × ${h}` : ""}` })], note };
   } };

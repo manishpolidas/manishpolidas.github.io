@@ -1,7 +1,7 @@
 // Medicine timetable: what a person copies from a prescription, printed as one large chart for the wall.
 // This is about health, so nothing is suggested, completed, corrected or left out here: no medicine names, amounts or times are in this code. What is typed is printed. What could be misread is shown to be checked.
 // Sheets are lists of plain drawing items, drawn on screen and in the PDF by the code of cert.js. Nothing is kept unless the person asks for it.
-import { el, out, download, plural, openJs, render, loadImage, PAPERS, paperHere, paperOf, paperSize, UserError } from "./core.js";
+import { el, out, download, plural, openJs, render, loadImage, PAPERS, paperHere, paperOf, paperSize, inIndia, UserError } from "./core.js";
 import { dropzone, field, meter, results, busy, dialog } from "./ui.js";
 import { button, choice, paperPick } from "./kit.js";
 import { FONT, TALL, RTL, HINDI, clean, cut, start, needHindi, plain, wide, lacks, shot, paint, makePdf } from "./cert.js";
@@ -11,7 +11,7 @@ const KEY = "pb-meds", MOST = 60, { min, max, round, ceil, abs, PI, sin, cos } =
 const LONG = { t: [120, "The name"], q: [60, "The amount"], x: [80, "The days"], note: [220, "The note"] };
 const TIMES = [["m", "Morning", "सुबह"], ["n", "Noon", "दोपहर"], ["e", "Evening", "शाम"], ["g", "Night", "रात"]], FOOD = { b: ["Before food", "खाने से पहले"], a: ["After food", "खाने के बाद"], w: ["With food", "खाने के साथ"] };
 const OFTEN = { day: ["Every day", "हर दिन"], some: ["Not every day", "हर दिन नहीं"], need: ["Only when needed", "सिर्फ़ ज़रूरत पड़ने पर"] };
-const ROW = () => ({ t: "", q: "", d: false, qs: { m: "", n: "", e: "", g: "" }, w: { m: false, n: false, e: false, g: false }, o: "", x: "", f: "", u: "", note: "" }), EMPTY = () => ({ rows: [], who: "", by: "", lang: "both", days: 0, paper: paperHere(), back: 0 });
+const ROW = () => ({ t: "", q: "", d: false, qs: { m: "", n: "", e: "", g: "" }, w: { m: false, n: false, e: false, g: false }, o: "", x: "", f: "", u: "", note: "" }), EMPTY = () => ({ rows: [], who: "", by: "", lang: inIndia() ? "both" : "en", days: 0, paper: paperHere(), back: 0 });
 const iso = (n) => `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`, day = () => iso(new Date()), at = (s, by = 0) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d + by); };
 const said = (s, hi) => at(s).toLocaleDateString(hi ? "hi-IN-u-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
 

@@ -8,6 +8,8 @@ const row = (x) => !!x && typeof x === "object" && !Array.isArray(x), list = (v)
 /** Bytes, counted: text as it is written out, files as they are. */
 const text = (s) => enc.encode(s).length;
 export function bulk(v) { return v == null ? 0 : typeof v === "string" ? text(v) : v instanceof Blob ? v.size : typeof v !== "object" ? 8 : v instanceof ArrayBuffer || ArrayBuffer.isView(v) ? v.byteLength : typeof v.kind === "string" && typeof v.name === "string" && !Object.keys(v).length ? text(v.name) : Object.entries(v).reduce((a, [k, x]) => a + (Array.isArray(v) ? 0 : text(k)) + bulk(x), 0); }
+/** Is the record k one of paper id: its details, file, words for the search, or an earlier version? */
+export const ofPaper = (k, id) => /^[dft]:/.test(k) ? k.slice(2) === id : k.startsWith(`e:${id}:`);
 /** My papers: the names under which its records stand. With a password this is all that can be known. */
 export const paperIds = (v) => [...new Set(v.map(([k]) => /^[df]:(.+)$/.exec(k)?.[1]).filter(Boolean))];
 export const inKb = (n) => (n < 1024 ? "under 1 KB" : size(n));
@@ -106,7 +108,7 @@ export function stored(kit) {
       const db = ["pdfbachat-mine", "kv"], v = await rows(db), meta = (l) => l.find(([k]) => k === "meta")?.[1], m = meta(v), ids = paperIds(v), o = { tools: ["my-papers"], pages: ["my-papers"], stay: STAY }; if (!ids.length) return [];
       if (m?.lock) return [{ ...o, name: plural(ids.length, "locked paper"), n: v.reduce((a, [k, x]) => a + text(String(k)) + bulk(x), 0), more: "the names cannot be seen here. To remove a single one, open My papers" }];
       return ids.map((id) => {
-        const rs = v.filter(([k]) => k === "d:" + id || k === "f:" + id), d = rs.find(([k]) => k[0] === "d")?.[1], f = rs.find(([k]) => k[0] === "f")?.[1], t = recs(db[0], rs, { ...o, name: String(d?.name || "A paper without a name"), dir: 1, more: [d?.end && day(d.end) && `ends ${day(d.end)}`, d?.at && day(d.at) && `added ${day(d.at)}`].filter(Boolean).join(", "), show: f instanceof Blob && /^image\/(png|jpeg|webp|gif)$/.test(f.type) && (() => URL.createObjectURL(f)) });
+        const rs = v.filter(([k]) => ofPaper(k, id)), d = rs.find(([k]) => k[0] === "d")?.[1], f = rs.find(([k]) => k[0] === "f")?.[1], t = recs(db[0], rs, { ...o, name: String(d?.name || "A paper without a name"), dir: 1, more: [d?.end && day(d.end) && `ends ${day(d.end)}`, d?.at && day(d.at) && `added ${day(d.at)}`].filter(Boolean).join(", "), show: f instanceof Blob && /^image\/(png|jpeg|webp|gif)$/.test(f.type) && (() => URL.createObjectURL(f)) });
         return { ...t, async drop() { const back = await t.drop(); return async () => { const now = meta(await rows(db)); if (now?.lock) return false; if (!now && m) await fill(db, [["meta", m]]); return back(); }; } };
       });
     },

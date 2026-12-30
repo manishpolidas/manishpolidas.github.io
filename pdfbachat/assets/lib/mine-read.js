@@ -1,6 +1,6 @@
 // My papers: what kind of paper a file is, when it ends, and its words. Nothing is guessed: a kind that is not clear is "other", a date that can be read in two ways is null.
 // No page and no storage here. Tested by _src/test-mine.mjs.
-import { L, openBlob, pageText, hasRtl } from "./core.js";
+import { L, openBlob, pageText, hasRtl, items, rows, uprightPic } from "./core.js";
 import { readDate } from "./papers.js";
 
 /* ---------- Letters: one letter stays one letter, so that places in the text hold ---------- */
@@ -169,4 +169,36 @@ export async function textOf(file) {
     let b = new Uint8Array(await file.slice(0, MOST * 4).arrayBuffer()); if (b.length < file.size && b[0] < 0xfe) while (b.length && b.at(-1) > 127) b = b.subarray(0, -1);
     return trim((await import("./office-in.js")).decode(b));
   } catch { return ""; }
+}
+
+/* ---------- Every page, for the search ---------- */
+const ALL = 8e6, breath = () => new Promise((r) => setTimeout(r)), few = (s) => (s.match(/[\p{L}\p{N}]/gu) || []).length < 4;
+const PIC = /^image\/(png|jpe?g|webp|gif)$/, PICN = /\.(png|jpe?g|webp|gif)$/i;
+/** A picture, by its type or its name. */
+export const isPic = (f) => PIC.test(f.type) || PICN.test(f.name || "");
+/**
+ * The words of every page. -> {n: pages (0: a file without pages), p: [text of each page], sc: [pages without words, from 1], cut: true when it holds more than 8 million letters}.
+ * step(i, n) runs before each page; when it gives back false the reading ends with null. Something that is not the fault of the file throws, so that it is tried again later.
+ */
+export async function pagesOf(file, step = () => true) {
+  if (isPic(file)) return { n: 1, p: [""], sc: [1] };
+  const h = new TextDecoder("latin1").decode(await file.slice(0, 1024).arrayBuffer());
+  if (!h.includes("%PDF-")) { if (h.startsWith("PK\x03\x04")) { const t = await textOf(file); return { n: 0, p: t ? [t] : [], sc: [] }; } const t = /\.(txt|text)$/i.test(file.name) || file.type === "text/plain" ? (await import("./office-in.js")).decode(new Uint8Array(await file.slice(0, ALL * 4).arrayBuffer())).slice(0, ALL) : ""; return { n: 0, p: t ? [t] : [], sc: [] }; }
+  const task = await openBlob(file), o = { n: 0, p: [], sc: [] }; let sum = 0;
+  try {
+    let d; try { d = await task.promise; } catch (e) { if (/Password|InvalidPDF|FormatError/.test(e?.name)) return o; throw e; } // locked or broken: there is nothing to read
+    o.n = d.numPages;
+    for (let i = 1; i <= d.numPages; i++) {
+      if (!step(i, d.numPages)) return null; let s = "";
+      try { const p = await d.getPage(i), its = (await items(p)).items; s = rows(its).map((r) => r.segs.map((g) => g.text).join("  ")).join("\n"); if (few(s)) s = its.map((x) => x.s).join(" "); if (hasRtl(s)) s = await pageText(p, false); p.cleanup(); } catch { /* one broken page: the others are read */ }
+      if (sum + s.length > ALL) { o.cut = true; break; } sum += s.length; o.p.push(s); if (few(s)) o.sc.push(i); await breath();
+    }
+  } finally { task.destroy().catch(() => {}); }
+  return o;
+}
+/** Reads the pages in `list` from the picture of the page, with the reader on this device. each(page, text) after every page, say(done 0..1, page) while it works. */
+export async function readScan(file, list, langs, each, say) {
+  let blob = file; if (isPic(file)) { const { PDFDocument } = await L.lib(), d = await PDFDocument.create(), im = await uprightPic(d, new Uint8Array(await file.arrayBuffer())), k = Math.min(1, 842 / Math.max(im.width, im.height)); d.addPage([im.width * k, im.height * k]).drawImage(im, { x: 0, y: 0, width: im.width * k, height: im.height * k }); blob = new Blob([await d.save()], { type: "application/pdf" }); }
+  const task = await openBlob(blob);
+  try { const d = await task.promise; for (const [i, n] of list.entries()) { say(i / list.length, n); const p = await d.getPage(n), t = await pageText(p, false, { ocr: "always", langs, onProgress: (x) => say((i + x) / list.length, n) }); p.cleanup(); await each(n, t); } } finally { task.destroy().catch(() => {}); }
 }

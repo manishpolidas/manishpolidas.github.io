@@ -41,7 +41,15 @@
 .mq-bar .mq-line{display:flex;align-items:center;gap:20px}.mq-bar .mq-line .mq-said{flex:1;margin:0}.mq-bar .mq-line .acts{flex:none}.mq-picked .btn:not(.ghost){min-width:240px}
 }
 @media(forced-colors:active){.mq-row:has(.mq-tick input:checked){border-color:Highlight}.mq-pile i{forced-color-adjust:none}}
-.mq-away{display:none}.mq-busy :is(.btn,.lnk,.mq-tick,.mq-open){pointer-events:none}.mq-bar .meter:not([hidden]){margin:0 0 10px}.mq-bar .mq-hush{margin:0 0 8px;font-size:14.5px;line-height:1.35}
+.mq-away{display:none}.mq-busy :is(.btn:not(.st-b),.lnk,.mq-tick,.mq-open){pointer-events:none}.mq-bar .meter:not([hidden]){margin:0 0 10px}.mq-bar .mq-hush{margin:0 0 8px;font-size:14.5px;line-height:1.35}
 .mq-sug{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin:0 0 10px;padding:6px 14px;background:var(--mark);color:var(--ink);border-radius:var(--br);font-size:16px}.mq-sug .lnk{color:inherit;min-height:44px}
 /* Undo gets the focus here, and the yellow ring cannot be seen on the yellow message */
 body:has(.mq-work) #toast .lnk:focus-visible{outline-color:currentColor}
+/* Show and order, what is said about copies, where words were found */
+.mq-how{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px}.mq-how[hidden]{display:none}.mq-how label{display:grid;gap:3px;min-width:0}.mq-how span{font-size:14px;color:var(--muted)}.mq-how select{width:100%;min-width:0;height:48px;font-size:16px}
+.mq-copy{margin:8px 0 0}.mq-copy .lnk,.mq-hit .lnk,.mq-old .lnk{min-height:44px}.mq-read{margin:10px 0 0}
+.mq-hit{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin:-4px 0 6px;padding-inline-start:44px;font-size:15px}.mq-hit span{color:var(--muted)}
+.mq-old{padding:10px 0 2px}.mq-old h4{margin:0;font-size:16px}.mq-old ul{list-style:none;margin:0;padding:0}.mq-old li{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;padding:6px 0;border-bottom:1px solid var(--hair);font-size:15px}.mq-old li>span:first-child{flex:1 1 190px;min-width:0;overflow-wrap:anywhere}.mq-old small{display:block;font-size:14px;color:var(--muted)}.mq-olda{display:flex;gap:16px}.mq-old p{margin:6px 0 0}
+/* In the questions */
+.mq-warn{padding:12px 14px;border-inline-start:6px solid var(--red);background:var(--bg);border-radius:var(--br);line-height:1.45}.mq-warn b{display:block;font-size:19px;color:var(--red)}.dlg .mq-see{display:flex;align-items:center;gap:12px;min-height:48px;font-size:17px;cursor:pointer}
+.mq-sum{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.mq-sum li{padding:8px 14px;background:var(--bg);border-inline-start:5px solid var(--acc);border-radius:var(--br);line-height:1.4;overflow-wrap:anywhere}.mq-sum b{display:block;font-size:17px}.mq-sum .mq-hard{border-color:var(--red)}

@@ -5,7 +5,7 @@
 import { $, el, size, plural, download, uid, UserError } from "./core.js";
 import { busy, dropzone, meter, toast } from "./ui.js";
 import { BLOCKED, NAMES, PLACE, hush, rows, shelf } from "./clean.js";
-import { inKb } from "./stored.js";
+import { inKb, ofPaper } from "./stored.js";
 
 const parse = (raw) => { try { return JSON.parse(raw); } catch { return undefined; } }, row = (x) => !!x && typeof x === "object" && !Array.isArray(x), arr = Array.isArray, J = JSON.stringify;
 const cap = (t) => t.replace(/^\p{L}/u, (c) => c.toUpperCase()), low = (t) => t.replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase()), and = (l) => (l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l.at(-1) : l[0] || "");
@@ -77,30 +77,33 @@ const PART = 1e8, HUGE = 2.8e8, isMine = (u) => u.id === "mine", KINDS = "id stu
 const kindOf = (t) => (typeof t === "string" && /^[\w.+-]+\/[\w.+-]+$/.test(t) && !/html|\+xml$|\/xml|xsl|script|^(multipart|message)\//i.test(t) ? t : "application/octet-stream");
 /** Reads the records, and trusts none of them. -> {lock, meta, by: Map id -> [details, file], odd: how many papers cannot be used}, or null when the first record is not sound */
 function papers(l) {
-  const all = new Map(l), m = all.get("meta"), by = new Map(), ids = new Set(l.map(([k]) => /^[df]:([\w-]{1,64})$/.exec(k)?.[1] || (k === "meta" ? "" : k)).filter(Boolean)); let odd = 0; if (!l.length) return { lock: null, meta: null, by, odd };
+  const all = new Map(l), m = all.get("meta"), by = new Map(), ids = new Set(l.map(([k]) => /^[df]:([\w-]{1,64})$/.exec(k)?.[1] || (k === "meta" || /^(t:|e:.*:\d+$)/.test(k) ? "" : k)).filter(Boolean)); let odd = 0; if (!l.length) return { lock: null, meta: null, by, odd };
   if (!row(m) || m.v !== 1) return null; const c = m.lock ?? null; if (c && !(row(c) && Number.isInteger(c.n) && c.n >= 1e5 && c.n <= 3e6 && u8(c.salt, 8, 64) && u8(c.iv, 12, 16) && c.test instanceof ArrayBuffer && c.test.byteLength >= 16 && c.test.byteLength < 4096)) return null;
   const meta = { v: 1, lock: c && { n: c.n, salt: c.salt, iv: c.iv, test: c.test }, at: Number.isFinite(m.at) ? m.at : 0 }, shutOk = (x, b) => row(x) && u8(x.iv, 12, 16) && b;
+  // What belongs to a paper beside its two records: the words for the search, and earlier versions. One that is not sound is left out.
+  const beside = (id) => [...all].filter(([k]) => ofPaper(k, id) && /^[te]:/.test(k)).map(([k, x]) => [k, k[0] === "t" ? (c ? shutOk(x, x?.b instanceof ArrayBuffer) && { iv: x.iv, b: x.b } : row(x) && x.v === 1 && typeof x.h === "string" && arr(x.p) && x.p.every((s) => typeof s === "string") && arr(x.sc) && x.sc.every(Number.isInteger) && { v: 1, h: x.h, n: +x.n || 0, p: x.p, sc: x.sc, ...(typeof x.oc === "string" && { oc: x.oc }), ...(x.cut === true && { cut: true }) })
+    : row(x) && (c ? shutOk(x.d, x.d?.b instanceof ArrayBuffer) && shutOk(x.f, x.f?.b instanceof Blob) && { d: { iv: x.d.iv, b: x.d.b }, f: { iv: x.f.iv, b: x.f.b } } : row(x.d) && typeof x.d.name === "string" && x.f instanceof Blob && { d: Object.fromEntries(Object.entries(x.d).filter(([, y]) => ["string", "number"].includes(typeof y))), f: x.f.slice(0, x.f.size, kindOf(x.f.type)) })]).filter(([, x]) => x);
   for (const id of ids) {
     const d = all.get("d:" + id), f = all.get("f:" + id);
-    if (c) { if (shutOk(d, d?.b instanceof ArrayBuffer) && shutOk(f, f?.b instanceof Blob)) by.set(id, [{ iv: d.iv, b: d.b }, { iv: f.iv, b: f.b }]); else odd++; continue; }
+    if (c) { if (shutOk(d, d?.b instanceof ArrayBuffer) && shutOk(f, f?.b instanceof Blob)) by.set(id, [{ iv: d.iv, b: d.b }, { iv: f.iv, b: f.b }, beside(id)]); else odd++; continue; }
     if (!row(d) || typeof d.name !== "string" || !(f instanceof Blob)) { odd++; continue; } const type = kindOf(f.type || d.type), t = (x) => (typeof x === "string" ? x : ""), more = Object.entries(d).filter(([k, x]) => /^[a-z]\w*$/i.test(k) && ["string", "number", "boolean"].includes(typeof x));
-    by.set(id, [{ ...Object.fromEntries(more), id, name: d.name, kind: KINDS.includes(d.kind) ? d.kind : "other", end: dateOk(d.end) ? d.end : "", note: t(d.note), size: f.size, type, hash: t(d.hash), text: t(d.text), at: Number.isFinite(d.at) ? d.at : 0, ...(row(d.sug) && dateOk(d.sug.v) && { sug: { v: d.sug.v, say: t(d.sug.say).slice(0, 60) } }) }, f.type === type ? f : f.slice(0, f.size, type)]);
+    by.set(id, [{ ...Object.fromEntries(more), id, name: d.name, kind: KINDS.includes(d.kind) ? d.kind : "other", end: dateOk(d.end) ? d.end : "", note: t(d.note), size: f.size, type, hash: t(d.hash), text: t(d.text), at: Number.isFinite(d.at) ? d.at : 0, ...(row(d.sug) && dateOk(d.sug.v) && { sug: { v: d.sug.v, say: t(d.sug.say).slice(0, 60) } }) }, f.type === type ? f : f.slice(0, f.size, type), beside(id)]);
   } return { lock: meta.lock, meta, by, odd };
 }
 const minesOf = (s) => papers([...s.d.values()][0] || []), locked = (s) => !!minesOf(s)?.lock, mark = (b) => hex(b instanceof ArrayBuffer ? b : b.slice().buffer), markLock = (c) => (c ? J([c.n, mark(c.salt), mark(c.iv), mark(c.test)]) : "");
 /** One line for each record. Two files with the same line are the same: for this the bytes are not read. */
 const markD = (d) => (d.b ? mark(d.iv) + d.b.byteLength : J(Object.entries(d).sort())), markF = (f, d) => (f.b instanceof Blob ? mark(f.iv) + f.b.size : `${f.size} ${d?.hash || ""}`);
 const marks = (s) => { const p = minesOf(s); return !p ? "odd" : J([markLock(p.lock), p.odd, [...p.by].map(([id, [d, f]]) => [id, markD(d), markF(f, d)]).sort()]); };
-const pageSame = (u, a, b) => (isMine(u) ? marks(a) === marks(b) : same(a, b)), rowsOf = (p, ids) => [["meta", p.meta], ...ids.flatMap((id) => p.by.has(id) ? [["d:" + id, p.by.get(id)[0]], ["f:" + id, p.by.get(id)[1]]] : [])];
+const pageSame = (u, a, b) => (isMine(u) ? marks(a) === marks(b) : same(a, b)), rowsOf = (p, ids) => [["meta", p.meta], ...ids.flatMap((id) => p.by.has(id) ? [["d:" + id, p.by.get(id)[0]], ["f:" + id, p.by.get(id)[1]], ...p.by.get(id)[2]] : [])];
 /** Papers that are not here are added, each with its own two records. r.put: the records to write. r.stop: why nothing can be done. */
 function meetMine(r, u, a, f, take) {
   const x = minesOf(a), y = minesOf(f); if (!x) return { ...r, stop: "What is here cannot be read, so it is left alone." }; if (!y || !y.by.size) return r; const same = markLock(x.lock) === markLock(y.lock);
   if (!same && x.by.size) return { ...r, stop: x.lock && y.lock ? "Both have a password, but not the same one, so they cannot be put together. Nothing here is changed. Take the password off in My papers on both devices, save the file again, then set a new password." : `${x.lock ? "The ones here have" : "The ones in the file have"} a password and the others do not, so they cannot be put together. Nothing here is changed. Take the password off in My papers on ${x.lock ? "this device, then choose the file again" : "the old device, and save the file again"}.` };
   if (!same && x.lock && !y.lock) return { ...r, stop: "My papers has a password here, and the ones in the file have none. Nothing here is changed. Set a password on the old device first, or take it off here." };
   const l = same && x.meta ? [] : [["meta", y.meta]], bare = ({ id, at, ...d }) => J(Object.entries(d).sort()), has = new Set(y.lock ? [] : [...x.by.values()].filter(([d]) => d.hash).map(([d]) => bare(d))); r.old = [];
-  for (const [id, [d, b]] of y.by) {
-    const was = x.by.get(id); if (!was) { if (d.hash && has.has(bare(d))) continue; l.push(["d:" + id, d], ["f:" + id, b]); r.added++; continue; }
-    const newD = markD(was[0]) !== markD(d), newF = markF(was[1], was[0]) !== markF(b, d); if (!newD && !newF) continue; r.clash.push(d.b ? "" : d.name); r.old.push(id); if (take) { l.push(["d:" + id, d]); if (newF) l.push(["f:" + id, b]); }
+  for (const [id, [d, b, more]] of y.by) {
+    const was = x.by.get(id); if (!was) { if (d.hash && has.has(bare(d))) continue; l.push(["d:" + id, d], ["f:" + id, b], ...more); r.added++; continue; }
+    const newD = markD(was[0]) !== markD(d), newF = markF(was[1], was[0]) !== markF(b, d); if (!newD && !newF) continue; r.clash.push(d.b ? "" : d.name); r.old.push(id); if (take) { l.push(["d:" + id, d]); if (newF) l.push(["f:" + id, b]); l.push(...more); }
   }
   if (r.added || (take && r.old.length)) r.d.set(u.dbs[0], { put: l }); return r;
 }
@@ -108,7 +111,7 @@ function meetMine(r, u, a, f, take) {
 function share(s, first) {
   const p = minesOf(s), files = [[]]; let n = first, over = 0; for (const [id, r] of p?.by || []) { const k = size1(r); if (k > HUGE) { over++; continue; } if (n && n + k > PART) { files.push([]); n = 0; } files.at(-1).push(id); n += k; } return { files, over };
 }
-const size1 = ([d, f]) => (f.b || f).size + bulk({ k: new Map(), d: new Map([["", [d]]]) });
+const size1 = ([d, f, more]) => (f.b || f).size + bulk({ k: new Map(), d: new Map([["", [d, ...more]]]) });
 
 /* ---------- The file ---------- */
 const TOP = "Settings and drafts from a site of PDF tools, saved with its page “Move to another device”.\nTo use it, open that page on the other device and choose this file. Please do not change this file.\n".replace(/[“”]/g, '"');
@@ -231,7 +234,7 @@ async function patch(name, l) { const d = await openDb(name); try { await new Pr
 async function putMine(name, l) {
   const get = async () => new Map(await rows([name, "kv"])), was = await get(), fresh = !was.size, old = await held(l.filter(([k]) => was.has(k)).map(([k]) => [k, was.get(k)])), line = (m, k) => { const v = m.get(k); return v === undefined ? "" : k === "meta" ? markLock(v.lock) : k[0] === "d" ? markD(v) : markF(v); }, sent = new Map(l), lock = markLock((sent.get("meta") || was.get("meta"))?.lock); await patch(name, l);
   return async () => {
-    const now = await get(), at = [...now.keys()]; if (l.some(([k]) => line(now, k) !== line(sent, k)) || markLock(now.get("meta")?.lock) !== lock || (sent.has("meta") && at.some((k) => !sent.has(k) && !was.has(k)))) return false;
+    const now = await get(), at = [...now.keys()]; if (l.some(([k]) => line(now, k) !== line(sent, k)) || markLock(now.get("meta")?.lock) !== lock || (sent.has("meta") && at.some((k) => k[0] !== "t" && !sent.has(k) && !was.has(k)))) return false;
     if (fresh) await setDb(name, null); else { const back = new Map(old()); await patch(name, l.map(([k]) => [k, back.get(k)])); } return true;
   };
 }

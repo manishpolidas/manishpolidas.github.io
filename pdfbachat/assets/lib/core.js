@@ -301,7 +301,7 @@ export async function render(jsPage, { scale = 1, width, height, max = 16e6, can
   const c = canvas || document.createElement("canvas");
   c.width = Math.max(1, Math.round(vp.width)); c.height = Math.max(1, Math.round(vp.height));
   const g = c.getContext("2d", { willReadFrequently: false });
-  const t = jsPage.render({ canvas: c, canvasContext: g, viewport: vp, background: bg, annotationMode: 1, ...(noText && { operationsFilter: (i, ol) => !(ol.fnArray[i] >= 44 && ol.fnArray[i] <= 47) }) }); t.onContinue = framed;
+  const t = jsPage.render({ canvas: c, canvasContext: g, viewport: vp, background: bg, annotationMode: 1, ...(noText && { operationsFilter: noText.call ? noText : (i, ol) => !(ol.fnArray[i] >= 44 && ol.fnArray[i] <= 47) }) }); t.onContinue = framed;
   try { await until(t.promise, () => t.cancel()); } catch (e) { if (stopping()) c.width = c.height = 0; throw e; }
   c.scale = s;
   return c;

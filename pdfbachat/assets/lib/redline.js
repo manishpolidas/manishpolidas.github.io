@@ -20,6 +20,8 @@ function bits(s) {
 }
 let ruler;
 const wide = (i, s) => { ruler ||= document.createElement("canvas").getContext("2d"); ruler.font = `100px ${i.fam === "serif" ? "Times New Roman, serif" : i.fam === "mono" ? "monospace" : "Arial, sans-serif"}`; return ruler.measureText(s).width; };
+/** How a word is written. Words read from a picture have no style. */
+const styleOf = (r) => (r.conf != null || r.field || !r.s ? null : (r.st ||= { font: r.font || "", fam: r.fam, size: r.size, bold: !!r.bold, italic: !!r.italic, color: r.color }));
 /** The words of some runs, each with its boxes on the page. */
 function words(runs, p, turn) {
   // Pieces of one word that touch each other: when a table is made of them, each piece gets a space that the page does not have.
@@ -39,7 +41,7 @@ function words(runs, p, turn) {
         boxes.push(box);
       }
       const last = runs[b], nx = runs[b + 1];
-      res.push({ s: raw, sp: first && res.length > 0, boxes, p, q: runs[a].q ?? 0, eol: e === from[b] + last.s.trimEnd().length && (!nx || Math.abs(nx.y - last.y) > last.size * 0.4) });
+      res.push({ s: raw, sp: first && res.length > 0, boxes, p, st: styleOf(runs[a]), q: runs[a].q ?? 0, eol: e === from[b] + last.s.trimEnd().length && (!nx || Math.abs(nx.y - last.y) > last.size * 0.4) });
       k = e; first = false;
     }
   }
@@ -82,10 +84,11 @@ function also(X, mine, other) {
 export async function readBoth(D, o, progress) {
   const total = D[0].numPages + D[1].numPages; let done = 0;
   const X = []; for (const [k, d] of D.entries()) {
-    const f = { pages: [], dims: [], pg: [], scanned: [], needs: [] }; X.push(f);
+    const f = { pages: [], dims: [], pg: [], scanned: [], needs: [], look: [] }; X.push(f); // look: what else is drawn on each page, for differs.js
     for (let i = 1; i <= d.numPages; i++) {
       const p = await d.getPage(i), t = `${k ? "New" : "Old"} file: reading page ${i} of ${d.numPages}`, r = await readPage(p, { ...o, onProgress: (x) => progress(((done + x) / total) * 0.8, t + " with OCR") });
       f.pg.push(r.page); f.dims.push({ w: r.w, h: r.h }); if (r.scanned) f.scanned.push(i); else if (r.needs) f.needs.push(i);
+      { const d = r.draw, big = d.pics.some((p) => (p.x2 - p.x) * (p.y2 - p.y) > r.w * r.h * 0.55), un = d.ink.filter((x) => x.hidden).length; f.look.push({ n: d.pics.length + d.shapes.length + d.h.length + d.v.length, pics: d.pics.map(({ x, y, x2, y2 }) => ({ x, y, x2, y2 })), scan: !!(r.scanned || r.needs || (big && un > d.ink.length / 2)) }); }
       const its = r.items.map((x, q) => ({ ...x, q, own: x.s })), all = rows(its, 3).map((x) => ({ ...x, run: null })), n = all.length, d0 = r.draw;
       all.forEach((x, j) => { x.top = j < 3 && x.y < r.h * 0.2; x.edge = x.top || (j >= n - 3 && x.y > r.h * 0.8); x.end = j === 0 || j === n - 1; });
       // Lines at the head or foot with an empty space between them and the text.
@@ -101,7 +104,7 @@ export async function readBoth(D, o, progress) {
     for (const r of [...T[k].values()].sort((a, b) => b.top - a.top || a.p - b.p || a.at - b.at)) {
       const no = only(r.t), ws = words([{ s: r.t.replaceAll(HERE, "1"), x: 0, y: 0, w: 0, size: 0 }], r.p); let at = 0;
       const real = f.pages[r.p].rows.find((x) => x.run === r.t), bs = real ? words(real.segs.flatMap((g, n) => g.runs.map((i, q) => (n && !q ? { ...i, s: " " + i.s } : i))), r.p) : [];
-      const marks = bits2(r.t); ws.forEach((w, n) => { w.boxes = bs[n]?.boxes || []; w.q = -1; w.still = no || marks[n]; at++; });
+      const marks = bits2(r.t); ws.forEach((w, n) => { w.boxes = bs[n]?.boxes || []; w.st = null; w.q = -1; w.still = no || marks[n]; at++; });
       if (at) put({ p: r.p, type: "run", top: r.top, hide: no, rtl: isRtl(r.t) }, ws);
     }
     for (const [i, pg] of f.pages.entries()) {
@@ -110,7 +113,7 @@ export async function readBoth(D, o, progress) {
       for (const b of bs) {
         if (b.type === "pic") continue;
         if (b.type !== "table") { put({ p: i, type: b.head ? "h" : "p", head: b.head, bullet: b.bullet, n: b.n, col: b.col, rtl: b.rtl || isRtl(b.text) }, words(b.runs, i, b.turned)); continue; }
-        b.cells.forEach((r) => { const ws = r.flatMap((c, n) => (c ? words(c.runs, i).map((w, m) => ((w.c = n), m || (w.sp = true), w)) : [])); if (ws.length) { ws[0].sp = false; put({ p: i, type: "row", rtl: b.rtl }, ws); } });
+        const tab = { head: b.head, rows: b.cells.map((r) => r.map((c) => (c && (c.cs || 1) < 2 && c.text) || "")) }; b.cells.forEach((r, at) => { const ws = r.flatMap((c, n) => (c ? words(c.runs, i).map((w, m) => ((w.c = n), m || (w.sp = true), w)) : [])); if (ws.length) { ws[0].sp = false; put({ p: i, type: "row", rtl: b.rtl, tab, r: at }, ws); } });
       }
       progress(0.8 + (++done / total) * 0.08, "Putting the lines in order…"); if (performance.now() - t0 > 60) { await tick(); t0 = performance.now(); }
     }
@@ -211,10 +214,13 @@ function tidy(a, b, X, Y, m, units) {
   nudge(A, X, (w) => w); nudge(B, Y, (w) => B[w]);
 }
 const NEG = /^(?:not|no|never|none|nor|neither|cannot|without|unless|except|nicht|kein|keine|keinen|keiner|ohne|ne|pas|sans|jamais|sin|nunca|não|nem|sem|не|нет|без|नहीं|नही|न|मत|बिना|না|নয়|لا|ليس|لن|لم|غير|بدون|不|没|沒|無|无|非|未|勿)$|n['’]t$/iu;
-const DATE = /\p{Nd}{1,2}\s?[-/.]\s?\p{Nd}{1,2}\s?[-/.]\s?\p{Nd}{2,4}|\b(?:19|20)\d{2}[-/.]\d{1,2}[-/.]\d{1,2}\b|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,4}|\b\d{1,2}(?:st|nd|rd|th|\.)?\s+(?:jan|feb|mar|mär|apr|may|mai|jun|jul|aug|sep|oct|okt|nov|dec|dez)[a-zä]*|\p{Nd}+\s?[年月日]/iu;
+/** A date as people read it, with its year when one follows. */
+const DATE = /\p{Nd}{1,2}\s?[-/.]\s?\p{Nd}{1,2}\s?[-/.]\s?\p{Nd}{2,4}|\b(?:19|20)\d{2}[-/.]\d{1,2}[-/.]\d{1,2}\b|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,4}(?:,\s+\d{4})?|\b\d{1,2}(?:st|nd|rd|th|\.)?\s+(?:jan|feb|mar|mär|apr|may|mai|jun|jul|aug|sep|oct|okt|nov|dec|dez)[a-zä]*(?:,?\s+\d{4})?|\p{Nd}+\s?[年月日]/iu;
 export const join = (ts) => ts.map((t, i) => (i && (t.sp || t.u !== ts[i - 1].u) && !(cjk(t.s) && cjk(ts[i - 1].s)) ? " " : "") + t.s).join("");
 const apart = (x, y) => { if (Math.abs(x.length - y.length) > 2) return 9; let p = Array.from({ length: y.length + 1 }, (_, i) => i); for (let i = 1; i <= x.length; i++) { const q = [i]; for (let j = 1; j <= y.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (x[i - 1] !== y[j - 1])); p = q; } return p[y.length]; };
 
+/** Is this line nothing but the number of its page? A bare number has to be the number of this very page. */
+const pageLine = (f, u) => { if (u.type === "row") return false; const s = join(f.toks.slice(u.a, u.b)); return only(s) && (/\p{L}/u.test(s) || val(s.match(/\p{Nd}+/u)?.[0] || "0") === u.p + 1); };
 /** -> {changes, ops, pairs, rough, share: how much is the same, 0 to 1}. changes: [{kind, a, b, del, ins, pa, pb, flags}], ops: the whole text, see paras(). */
 export async function diffDocs(F, G, o, progress) {
   progress?.(0.9, "Comparing the words…"); await tick(); const key = keyOf(o), [M, N] = mend([F, G], key), ids = new Map(), named = [], num = (t) => { let n = ids.get(t.key); if (n === undefined) { ids.set(t.key, (n = ids.size)); named.push(WORDY.test(t.key)); } return n; };
@@ -270,8 +276,10 @@ export async function diffDocs(F, G, o, progress) {
     c.a = join(l.filter((h) => h.o).map((h) => h.o)); c.b = join(l.filter((h) => h.n).map((h) => h.n)); const at = l[0], q = ops.slice(0, c.ops[0]);
     let x = c.del[0], y = c.ins[0]; for (let k = c.ops[0]; k >= 0 && !(x && y); k--) if (ops[k].t === "same" && !ops[k].still) { x ||= ops[k].o; y ||= ops[k].n; } c.pa = x?.p ?? 0; c.pb = y?.p ?? 0;
     c.kind = c.mv ? "moved" : !c.del.length ? "added" : !c.ins.length ? "removed" : "changed"; c.flags = []; if (c.mv) continue;
+    // The number of a page, alone at its head or foot, says nothing about the text.
+    c.pageNo = [[F, c.del], [G, c.ins]].every(([f, l]) => !l.length || (l.every((t) => t.u === l[0].u) && pageLine(f, f.units[l[0].u]) && l.every((t) => { const b = t.boxes[0], h = f.dims[t.p].h; return b && t.p === l[0].p && (b.y < h * 0.09 || b.y > h * 0.9); }))); if (c.pageNo) continue;
     const nums = (ws) => ws.filter((w) => /\p{N}/u.test(w.s)).map((w) => w.key).join(" "), neg = (ws) => ws.filter((w) => NEG.test(w.s)).length;
-    if (nums(c.del) !== nums(c.ins)) { const da = join(near("o")).match(DATE)?.[0], db = join(near("n")).match(DATE)?.[0]; c.flags.push((da || db) && da !== db ? "date" : "number"); }
+    if (nums(c.del) !== nums(c.ins)) { const da = join(near("o")).match(DATE)?.[0], db = join(near("n")).match(DATE)?.[0]; const date = (da || db) && da !== db; c.flags.push(date ? "date" : "number"); if (date && da && db) c.dates = [da, db]; }
     const na = neg(c.del), nb = neg(c.ins); if (nb > na) c.flags.push("“not” added"); else if (na > nb) c.flags.push("“not” removed");
     if (scan && c.del.length && c.ins.length && (F.scanned.includes(c.pa + 1) || G.scanned.includes(c.pb + 1)) && apart(join(c.del), join(c.ins)) < 3) c.flags.push("look here");
   }
@@ -321,7 +329,7 @@ export function paras(d, G) {
 }
 const moveSay = (c, part) => (part.t === "mov" ? `moved, from page ${c.pa + 1}` : `moved to page ${c.pb + 1}`);
 /** The view on the screen. pick(i): a change was chosen; show(i): look at it on its page. */
-export function oneText(d, G, { pick, show }) {
+export function oneText(d, G, { pick, show, step }) {
   const all = paras(d, G), box = el("div.rdl-text", { tabindex: "-1" }), say = el("div.rdl-strip", { hidden: true }), cn = el("b.rdl-cn", { role: "status" }), n = d.changes.length, first = [];
   const RUN = { top: "At the top of the pages", foot: "At the foot of the pages" };
   const draw = (p) => {
@@ -341,10 +349,10 @@ export function oneText(d, G, { pick, show }) {
     const b = el("button.rdl-fold", { type: "button", onclick: () => { const x = l.map(draw); b.replaceWith(...x); x[0].tabIndex = -1; x[0].focus({ preventScroll: true }); } }, `${plural(l.length, "paragraph")} without a change`); kids.push(b);
   }
   box.append(...kids);
-  const bar = el("div.rdl-bar", {}, say, el("div", {}, el("button.btn.ghost.small", { type: "button", onclick: () => pick("back") }, "Previous change"), cn, el("button.btn.ghost.small", { type: "button", onclick: () => pick("next") }, "Next change"))); cn.textContent = plural(n, "change");
+  const bar = el("div.rdl-bar", {}, say, el("div", {}, el("button.btn.ghost.small", { type: "button", onclick: () => pick("back") }, "Previous change"), cn, el("button.btn.ghost.small", { type: "button", onclick: () => pick("next") }, "Next change"))); const total = () => { cn.textContent = plural(step ? step()[1] : n, "change"); }; total();
   return { box: el("div.rdl", {}, box, bar), go(i, still) {
-    for (const x of box.querySelectorAll(".rdl-now")) x.classList.remove("rdl-now"); if (i < 0) { say.hidden = true; cn.textContent = plural(n, "change"); return; } for (const x of box.querySelectorAll(`[data-ch="${i}"]`)) x.classList.add("rdl-now"); const c = d.changes[i];
-    cn.textContent = `Change ${i + 1} of ${n}`; say.hidden = false;
+    for (const x of box.querySelectorAll(".rdl-now")) x.classList.remove("rdl-now"); if (i < 0 || i >= n) { say.hidden = true; total(); return; } for (const x of box.querySelectorAll(`[data-ch="${i}"]`)) x.classList.add("rdl-now"); const c = d.changes[i];
+    const [k, all] = step?.() || [i, n]; cn.textContent = `Change ${k + 1} of ${all}`; say.hidden = false;
     const at = c.kind === "added" ? `New on page ${c.pb + 1} in the new file.` : c.kind === "removed" ? `It was on page ${c.pa + 1} in the old file.` : `Page ${c.pa + 1} in the old file, page ${c.pb + 1} in the new one.`;
     say.replaceChildren(el("span", {}, c.flags.length ? el("b", {}, c.flags.map(FLAG).join(", ") + ". ") : "", at), el("button.lnk", { type: "button", onclick: () => show(i) }, "Show it there"));
     const t = c.mv ? box.querySelector(`[data-ch="${i}"] .rdl-mv`)?.parentNode || first[i] : first[i]; t?.scrollIntoView({ block: "center", behavior: still || matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
@@ -357,14 +365,15 @@ const INK = { del: "#B42318", ins: "#0A6B49", mov: "#1D4ED8", quiet: "#6B6B6B" }
 const noteOf = (d, names) => [["Changes from "], [names[0], 1], [" to "], [names[1], 1], [`. Removed words are struck out, added words are underlined.${d.changes.some((c) => c.mv) ? " Words that moved are struck out at the old place and have a dotted line at the new one." : ""} ${plural(d.changes.length, "change")}.`]];
 const paper = (G) => { const { w, h } = G.dims[0] || {}; return w > 300 && h > 300 && w < 1300 && h < 1300 ? [w, h] : [595.28, 841.89]; };
 /** The whole text on paper. A line in the margin stands beside each line with a change. */
-export async function savePdfOf(d, G, { names, note, progress }) {
+/* also: what differs besides the words, [[heading, [line, …]]], see differs.js. It stands at the end. */
+export async function savePdfOf(d, G, { names, note, also = [], progress }) {
   const { htmlToPdf } = await import("./html2pdf.js"), all = paras(d, G), rtl = isRtl(all.slice(0, 40).flatMap((p) => p.parts.map((x) => x.s || "")).join(" ")), K = '<i class="k"></i>';
   const lined = (s) => s.split(" ").map((w) => (cjk(w) ? w.match(/.{1,6}/gu).map((q) => K + esc(q)).join("") : K + esc(w))).join(" ");
-  const html = `<div class="r"${rtl ? ' dir="rtl"' : ""}>${note ? `<p class="n" dir="ltr">${noteOf(d, names).map(([s, b]) => (b ? `<b>${esc(s)}</b>` : esc(s))).join("")}</p>` : ""}${all.map((p) => `<${p.head ? "h" + p.head : "p"} dir="${p.rtl ? "rtl" : "ltr"}">${p.run ? `<small>${p.run === "top" ? "At the top of the pages: " : "At the foot of the pages: "}</small>` : ""}${p.parts.map((x) => (x.t === "page" ? `<small>[page ${x.no}]</small> ` : x.t === "gap" ? GAP : (x.sp ? " " : "") + (x.t === "same" ? esc(x.s) : `${d.changes[x.ch].mv ? `<small>[${moveSay(d.changes[x.ch], x)}]</small> ` : ""}<span class="${x.t}">${lined(x.s)}</span>`))).join("")}</${p.head ? "h" + p.head : "p"}>`).join("")}</div>`;
-  const css = `body{font:11pt/1.5 Arial,"Liberation Sans",sans-serif;color:#111}.r{position:relative;padding:0 14px}p,h1,h2,h3{margin:0 0 .7em;overflow-wrap:anywhere}h1{font-size:16pt}h2{font-size:14pt}h3{font-size:11.5pt}small{font-size:8pt;font-weight:400;color:${INK.quiet}}.n{font-size:9pt;color:#444;padding-bottom:.7em;border-bottom:1px solid #999}.del{color:${INK.del};text-decoration:line-through}.ins{color:${INK.ins};text-decoration:underline}.mov{color:${INK.mov};border-bottom:1.5px dotted ${INK.mov}}.k{position:absolute;${rtl ? "right" : "left"}:0;width:2px;height:1.3em;background:#111}`;
+  const html = `<div class="r"${rtl ? ' dir="rtl"' : ""}>${note ? `<p class="n" dir="ltr">${noteOf(d, names).map(([s, b]) => (b ? `<b>${esc(s)}</b>` : esc(s))).join("")}</p>` : ""}${all.map((p) => `<${p.head ? "h" + p.head : "p"} dir="${p.rtl ? "rtl" : "ltr"}">${p.run ? `<small>${p.run === "top" ? "At the top of the pages: " : "At the foot of the pages: "}</small>` : ""}${p.parts.map((x) => (x.t === "page" ? `<small>[page ${x.no}]</small> ` : x.t === "gap" ? GAP : (x.sp ? " " : "") + (x.t === "same" ? esc(x.s) : `${d.changes[x.ch].mv ? `<small>[${moveSay(d.changes[x.ch], x)}]</small> ` : ""}<span class="${x.t}">${lined(x.s)}</span>`))).join("")}</${p.head ? "h" + p.head : "p"}>`).join("")}${also.length ? `<h2 class="a" dir="ltr">Also different</h2>` : ""}${also.map(([h, l]) => `<h3 dir="ltr">${esc(h)}</h3>${l.map((s) => `<p class="s" dir="ltr">${esc(s)}</p>`).join("")}`).join("")}</div>`;
+  const css = `body{font:11pt/1.5 Arial,"Liberation Sans",sans-serif;color:#111}.r{position:relative;padding:0 14px}p,h1,h2,h3{margin:0 0 .7em;overflow-wrap:anywhere}h1{font-size:16pt}h2{font-size:14pt}h3{font-size:11.5pt}small{font-size:8pt;font-weight:400;color:${INK.quiet}}.n{font-size:9pt;color:#444;padding-bottom:.7em;border-bottom:1px solid #999}.del{color:${INK.del};text-decoration:line-through}.ins{color:${INK.ins};text-decoration:underline}.mov{color:${INK.mov};border-bottom:1.5px dotted ${INK.mov}}.a{border-top:1px solid #999;padding-top:.7em;margin-top:1.4em}.s{font-size:10pt;margin-bottom:.35em}.k{position:absolute;${rtl ? "right" : "left"}:0;width:2px;height:1.3em;background:#111}`;
   return out(`${stem(G.name)}-redline.pdf`, await htmlToPdf(html, { size: paper(G), margin: 50, css, title: `Changes from ${names[0]} to ${names[1]}`, footer: "{page} / {pages}", progress }));
 }
-export async function saveWordOf(d, G, { names, note }) {
+export async function saveWordOf(d, G, { names, note, also = [] }) {
   const [{ docxOf }, Z] = await Promise.all([import("./office-out.js"), L.zip()]), [w, h] = paper(G), bs = []; let y = 60;
   const run = (s, o = {}) => ({ s, fam: "sans", size: 11, color: "#000000", ...o }), small = (s) => run(s, { size: 8, color: INK.quiet }), block = (runs, o = {}) => { bs.push({ type: o.head ? "h" : "p", head: 0, runs, text: runs.map((r) => r.s).join(""), x: 56, x2: w - 56, y, y2: y, size: 11, align: "left", n: 1, ...o }); y += 26; };
   if (note) block(noteOf(d, names).map(([s, b]) => run(s, { size: 9, bold: !!b })));
@@ -373,6 +382,7 @@ export async function saveWordOf(d, G, { names, note }) {
     for (const x of p.parts) if (x.t === "page") l.push(small(`[page ${x.no}] `)); else if (x.t === "gap") l.push(run(GAP, z)); else { if (x.sp) l.push(run(" ", z)); if (x.t !== "same" && d.changes[x.ch].mv) l.push(small(`[${moveSay(d.changes[x.ch], x)}] `)); l.push(run(x.s, { ...z, color: INK[x.t] || "#000000" })); }
     block(l, { head: p.head, rtl: p.rtl });
   }
+  if (also.length) block([run("Also different", { size: 14, bold: true })], { head: 2 }); for (const [h, l] of also) { block([run(h, { size: 12, bold: true })], { head: 3 }); for (const s of l) block([run(s, { size: 10 })]); }
   const zip = await Z.loadAsync(await (await docxOf([{ w, h, blocks: bs }], { breaks: false, title: `Changes from ${names[0]} to ${names[1]}` })).arrayBuffer()), P = "word/document.xml", hex = (k) => INK[k].slice(1);
   // The writer knows colours but no struck or underlined words: each colour of ours gets its line, and a paragraph with a change its line in the margin.
   const xml = (await zip.file(P).async("string")).replace(/<w:p>.*?<\/w:p>/gs, (p) => {

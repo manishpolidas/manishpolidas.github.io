@@ -1,0 +1,6 @@
+/* What differs besides the words: the groups, the marks on the pages and the facts of both files. */
+.dfr-groups{margin:12px 0 4px}.dfr-groups .btn[aria-pressed=false]{opacity:.75;text-decoration:line-through;text-decoration-thickness:1px}
+.dfr-list h4{margin:18px 0 0;font-size:17px}.dfr-list h4 small{font-weight:400;font-size:14px;color:var(--muted)}.dfr-list .cmlist{max-height:none}.dfr-list{max-height:min(76vh,680px);overflow:auto;border-block:1px solid var(--hair);margin:8px 0 0;padding:0 0 10px}
+.cmpg i.dfr-look{mix-blend-mode:normal;background:none;border:2px solid #1D4ED8;margin:-4px 0 0 -4px;padding:2px;box-sizing:content-box}.cmpg i.dfr-look.now{outline:3px solid #17130F}.cmpg i.dfr-form{background:none;border-bottom:3px dotted #7A3E9D}
+.dfr-t{overflow-x:auto}.dfr-t td{overflow-wrap:anywhere;min-width:86px}.dfr-t .t{margin-top:6px}
+.dfr-out h3{margin-top:22px}

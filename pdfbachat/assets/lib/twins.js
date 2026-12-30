@@ -40,9 +40,10 @@ export async function alike(signs, keep = 3) {
 }
 /** A page drawn for the close look, LONG dots high or wide. A scan is drawn in its own dots first and then made larger softly, as the edges of large dots would look like ink. */
 const LONG = 2800;
-export async function closeUp(pg) {
+/** soft: this many dots, for a drawn page that is laid over a scan with so many. */
+export async function closeUp(pg, soft) {
   const { OPS: O } = await L.js(), ol = await pg.getOperatorList(), v = pg.getViewport({ scale: 1 }), long = Math.max(v.width, v.height); let own = 0; ol.fnArray.forEach((f, i) => { if (f === O.paintImageXObject || f === O.paintInlineImageXObject || f === O.paintImageMaskXObject) { const a = ol.argsArray[i]; own = Math.max(own, a[1] || a[0]?.width || 0, a[2] || a[0]?.height || 0); } });
-  const c = await render(pg, { scale: Math.max(600, Math.min(LONG, own || LONG)) / long, max: 12e6 }); if (!own || own >= LONG) return { c, own: LONG };
+  if (soft) own = 0; const c = await render(pg, { scale: Math.max(600, Math.min(LONG, own || soft || LONG)) / long, max: 12e6 }); if (!own && soft) own = Math.min(LONG, soft); if (!own || own >= LONG) return { c, own: LONG };
   const k = LONG / Math.max(c.width, c.height), d = document.createElement("canvas"); d.width = Math.round(c.width * k); d.height = Math.round(c.height * k); const q = d.getContext("2d", { willReadFrequently: true }); q.imageSmoothingQuality = "high"; q.drawImage(c, 0, 0, d.width, d.height); c.width = c.height = 0; return { c: d, own };
 }
 /** The dots of closeUp() ready to be laid over another page. */
@@ -118,7 +119,7 @@ export function overlay(A, B, sa, sb, q = 0) {
   const hot = []; for (let y = 0; y + Z <= H; y += 4) for (let x = 0; x + Z <= W; x += 4) for (let k = 0; k < 2; k++) { const v = box(sum[k], x, y, x + Z, y + Z); if (v > 0.6 && !dust(x, y)) hot.push([v, x, y, k]); }
   hot.sort((x, y) => y[0] - x[0]); const [worst, X, Y, side] = hot[0] || [0, 0, 0, 0], ink = box(inkSum, 0, 0, W, H) / 2, alone = (box(sum[0], 0, 0, W, H) + box(sum[1], 0, 0, W, H)) / 2, frames = []; for (const h of hot) { if (h[0] < Math.max(1, worst * 0.25)) break; const f = frames.find((f) => h[1] < f[2] + 40 && h[1] + Z > f[0] - 40 && h[2] < f[3] + 26 && h[2] + Z > f[1] - 26); if (f) { f[0] = Math.min(f[0], h[1]); f[1] = Math.min(f[1], h[2]); f[2] = Math.max(f[2], h[1] + Z); f[3] = Math.max(f[3], h[2] + Z); } else if (frames.length < 6) frames.push([h[1], h[2], h[1] + Z, h[2] + Z]); }
   const top = []; for (const h of hot) if (!top.some((t) => Math.hypot(t[1] - h[1], t[2] - h[2]) < 40) && top.push(h) > 5) break;
-  return { ok: err < 2.5, top: top.map((t) => t[0]), like: near.last, worst, side, m: [m[0] * W / B.W, m[1] * H / B.W, m[2] / B.W, m[3] * W / B.H, m[4] * H / B.H, m[5] / B.H], other: alone / (ink || 1), frames: frames.map(([x, y, q, r]) => [(x - 5) / W, (y - 5) / H, (q - x + 10) / W, (r - y + 10) / H]) };
+  return { ok: err < 2.5, top: top.map((t) => t[0]), hot: hot.map(([v, x, y]) => [v, x / W, y / H]), z: [Z / W, Z / H], like: near.last, worst, side, m: [m[0] * W / B.W, m[1] * H / B.W, m[2] / B.W, m[3] * W / B.H, m[4] * H / B.H, m[5] / B.H], other: alone / (ink || 1), frames: frames.map(([x, y, q, r]) => [(x - 5) / W, (y - 5) / H, (q - x + 10) / W, (r - y + 10) / H]) };
 }
 
 /* ---------- What a page says ---------- */

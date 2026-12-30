@@ -669,7 +669,7 @@ const unlock = {
 /* ---------- Clean ---------- */
 const RISKY = /^(JavaScript|Launch|SubmitForm|ImportData|ResetForm|Rendition|Movie|Sound|GoToE|RichMediaExecute|SetOCGState|Trans)$/;
 const sanitize = {
-  each: true, action: "Clean PDF",
+  each: true, action: "Clean PDF", onfiles: (files, f) => seals(files, f, "Cleaning"),
   opts: [
     { id: "meta", label: "Author, dates and other details", type: "check", def: true }, { id: "js", label: "Scripts and automatic actions", type: "check", def: true }, { id: "files", label: "Attached files", type: "check", def: true },
     { id: "hidden", label: "Hidden comments, thumbnails and editor data", type: "check", def: true }, { id: "notes", label: "All visible comments too", hint: "Form boxes stay.", type: "check" }, { id: "links", label: "Links to websites too", type: "check" },

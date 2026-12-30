@@ -132,8 +132,8 @@ function findQr(px) {
 /** Place of one laid out letter, in the frame of its page: middle, width, height, angle. */
 function spot(chars, n, back) {
   const [i, k] = chars[n]; if (i.sym) { const s = i.sym[k], p = new DOMPoint((s.x0 + s.x1) / 2, (s.y0 + s.y1) / 2).matrixTransform(back.M); return { x: p.x, y: p.y, w: (s.x1 - s.x0) / back.k, h: (s.y1 - s.y0) / back.k, a: back.a }; }
-  if (i.box) return { x: i.box.x + 2 + (i.off(k) + i.off(k + 1)) / 2, y: i.box.y + i.box.h / 2, w: i.off(k + 1) - i.off(k), h: i.size, a: 0 };
-  const u = (i.off(k) + i.off(k + 1)) / 2, v = -i.size * 0.35, c = Math.cos(i.ang * RAD), s = Math.sin(i.ang * RAD); return { x: i.x + u * c - v * s, y: i.y + u * s + v * c, w: i.off(k + 1) - i.off(k), h: i.size * 0.74, a: i.ang };
+  const [l, r] = i.span(k, k + 1); if (i.box) return { x: i.box.x + 2 + (l + r) / 2, y: i.box.y + i.box.h / 2, w: r - l, h: i.size, a: 0 };
+  const u = (l + r) / 2, v = -i.size * 0.35, c = Math.cos(i.ang * RAD), s = Math.sin(i.ang * RAD); return { x: i.x + u * c - v * s, y: i.y + u * s + v * c, w: r - l, h: i.size * 0.74, a: i.ang };
 }
 /** One cover for each line the covered digits stand on. px: the page in grey, k pixels to a unit. */
 function toCovers(hit, chars, back, px, k) {
@@ -160,7 +160,7 @@ function wordsOf(data, lift) {
   const its = [];
   for (const b of data.blocks || []) for (const p of b.paragraphs) for (const l of p.lines) for (const w of l.words) {
     const ch = [], sym = []; for (const s of w.symbols || []) for (const c of s.text) { ch.push(c); sym.push(s.bbox); } if (!ch.length) continue; const bb = w.bbox, slope = (l.baseline.y1 - l.baseline.y0) / Math.max(1, l.baseline.x1 - l.baseline.x0), hs = mid(sym.map((s) => s.y1 - s.y0));
-    its.push({ s: ch.join(""), sym, x: bb.x0, y: l.baseline.y0 + ((bb.x0 + bb.x1) / 2 - l.baseline.x0) * (Math.abs(slope) < 0.2 ? slope : 0), w: bb.x1 - bb.x0, size: Math.max(6, hs * 1.35), ang: 0, ocr: true, conf: w.confidence, off: (k) => (k >= sym.length ? bb.x1 : sym[Math.max(0, k)].x0) - bb.x0 });
+    its.push({ s: ch.join(""), sym, x: bb.x0, y: l.baseline.y0 + ((bb.x0 + bb.x1) / 2 - l.baseline.x0) * (Math.abs(slope) < 0.2 ? slope : 0), w: bb.x1 - bb.x0, size: Math.max(6, hs * 1.35), ang: 0, ocr: true, conf: w.confidence });
   }
   return its;
 }

@@ -136,10 +136,11 @@ const TRACK = /[?&](utm_\w+|gclid|fbclid|mc_eid|mc_cid|msclkid|_hsenc|mkt_tok|tr
 export function barePhotos(doc, P) {
   const N = P.PDFName.of; let n = 0;
   for (const [ref, o] of doc.context.enumerateIndirectObjects()) {
-    if (!(o instanceof P.PDFRawStream) || o.dict.lookup(N("Subtype")) !== N("Image")) continue; let f = o.dict.lookup(N("Filter")), b = o.contents, packed = false;
-    if (f instanceof P.PDFArray) { const l = f.asArray().map((x) => doc.context.lookup(x)); f = l.at(-1); if (l.length > 1 && f === N("DCTDecode")) { if (o.dict.has(N("DecodeParms"))) continue; packed = true; const t = o.dict.clone(doc.context); t.set(N("Filter"), doc.context.obj(l.slice(0, -1))); try { b = P.decodePDFRawStream(P.PDFRawStream.of(t, b)).decode(); } catch { continue; } } } if (f !== N("DCTDecode")) continue;
+    if (!(o instanceof P.PDFRawStream) || o.dict.lookup(N("Subtype")) !== N("Image")) continue; const f = o.dict.lookup(N("Filter")), fs = f instanceof P.PDFArray ? f.asArray().map((x) => doc.context.lookup(x)) : [f]; if (fs[fs.length - 1] !== N("DCTDecode")) continue;
+    // Some programs wrap the photo once more, as letters or packed. That is taken off first, or the place would stay in.
+    let b = o.contents, dp = null; if (fs.length > 1) try { const w = doc.context.obj({}), l = o.dict.lookup(N("DecodeParms")); w.set(N("Filter"), doc.context.obj(fs.slice(0, -1))); if (l instanceof P.PDFArray) { dp = l.size() === fs.length ? l.lookup(fs.length - 1) : null; w.set(N("DecodeParms"), doc.context.obj(l.asArray().slice(0, -1))); } b = P.decodePDFRawStream(P.PDFRawStream.of(w, b)).decode(); } catch { continue; }
     const keep = [b.subarray(0, 2)]; if (b[0] !== 0xff || b[1] !== 0xd8) continue; let i = 2, cut = 0; while (i + 4 <= b.length && b[i] === 0xff) { const k = b[i + 1]; if (k === 0xff) { i++; continue; } if (k === 0xda || k === 0xd9) break; const z = i + 2 + (b[i + 2] << 8) + b[i + 3]; if (z > b.length) break; if (k === 0xe1 || k === 0xed || k === 0xfe) cut++; else keep.push(b.subarray(i, z)); i = z; }
-    if (!cut) continue; keep.push(b.subarray(i)); const r = new Uint8Array(keep.reduce((a, x) => a + x.length, 0)); let at = 0; for (const x of keep) { r.set(x, at); at += x.length; } const d = o.dict.clone(doc.context); d.set(N("Length"), P.PDFNumber.of(r.length)); if (packed) d.set(N("Filter"), N("DCTDecode")); doc.context.assign(ref, P.PDFRawStream.of(d, r)); n++;
+    if (!cut) continue; keep.push(b.subarray(i)); const r = new Uint8Array(keep.reduce((a, x) => a + x.length, 0)); let at = 0; for (const x of keep) { r.set(x, at); at += x.length; } const d = o.dict.clone(doc.context); d.set(N("Length"), P.PDFNumber.of(r.length)); if (fs.length > 1) { d.set(N("Filter"), N("DCTDecode")); dp instanceof P.PDFDict ? d.set(N("DecodeParms"), dp) : d.delete(N("DecodeParms")); } doc.context.assign(ref, P.PDFRawStream.of(d, r)); n++;
   } return n;
 }
 export async function scanPrivacy(f, progress, o = {}) {

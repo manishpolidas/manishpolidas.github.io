@@ -65,7 +65,7 @@ const keep = async (h) => { try { await inDb(true, (s) => (h ? s.put(h, "folder"
 /* ---------- The button beside "Download all" ---------- */
 /** A name for a new folder: "Split bill 2026-12-29", from the tool and the file it was made of. */
 function baseOf(outs) {
-  const from = [...new Set(outs.flatMap((o) => tag.get(o.blob)?.from || []))], what = ($("h1")?.textContent || "Files").replace(/ PDF$/, ""); return fit(`${what}${from.length === 1 && from[0].name ? " " + fit(from[0].name.replace(/\.[^.]+$/, ""), 90) : ""} ${today()}`, 200);
+  const from = [...new Set(outs.flatMap((o) => tag.get(o.blob)?.from || []))], what = ($("h1")?.dataset.n || $("h1")?.textContent || "Files").replace(/ PDF$/, ""); return fit(`${what}${from.length === 1 && from[0].name ? " " + fit(from[0].name.replace(/\.[^.]+$/, ""), 90) : ""} ${today()}`, 200);
 }
 /** dl: the download button, outs: the results, which a tool may change in place. saved(list): told of what was written. */
 export async function beside(dl, outs, saved) {

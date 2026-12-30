@@ -106,7 +106,7 @@ function wayOut(r, x) { return el("button.btn.ghost.small.fx-b", { type: "button
 async function follow(r, x, b) {
   if (r.run) return r.run(); if (r.set) return x.set(...r.set);
   if (x.unsaved && !(await dialog("Leave this page?", el("p", {}, x.unsaved), [{ label: r.label, value: () => true }, { label: "Stay here", ghost: true }]))) return;
-  const rest = r.back ? x.others?.() || [] : [], back = r.back && { to: location.pathname, name: $("h1")?.textContent || "the last tool", takes: x.accept || ".pdf", multi: !!x.multi, at: x.at ?? rest.length, via: r.to, files: rest.map((f) => ({ name: f.name, blob: f })) };
+  const rest = r.back ? x.others?.() || [] : [], back = r.back && { to: location.pathname, name: $("h1")?.dataset.n || $("h1")?.textContent || "the last tool", takes: x.accept || ".pdf", multi: !!x.multi, at: x.at ?? rest.length, via: r.to, files: rest.map((f) => ({ name: f.name, blob: f })) };
   const files = r.files.map((f) => ({ name: f.name, blob: f })), href = BASE() + r.to + "/"; b.disabled = true;
   try { await handTo(href, files, { back }); } catch {
     // Not enough room for all of them: say so before leaving.

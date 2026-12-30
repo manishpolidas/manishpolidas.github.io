@@ -45,7 +45,7 @@ h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.025em}h2{font-size:26px}h3{fo
 .top{display:flex;gap:22px;align-items:center;margin:2px 0 0}.top>i{flex:none;width:92px;height:92px;display:grid;place-items:center}.top>i .art{width:92px;height:92px;overflow:visible;display:block}.top>i>svg:not(.art){width:72px;height:72px;padding:14px;background:var(--sun);color:var(--onSun);transform:rotate(-5deg);box-shadow:4px 5px var(--bl,0) var(--sh);border-radius:var(--r)}
 /* Home: the desk */
 .desk{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:30px;padding-bottom:110px}
-.desk h1{font-size:clamp(42px,8.6vw,112px);line-height:.95;letter-spacing:-.035em}.desk .lede{font-size:20px;max-width:460px;margin-top:26px}
+.desk h1{font-size:clamp(42px,6.3vw,88px);line-height:.95;letter-spacing:-.035em}.desk .lede{font-size:20px;max-width:460px;margin-top:26px}
 .pile{position:relative;width:min(330px,82%);margin:14px auto 0}.sheet{background:var(--face)}
 .pile>i{position:absolute;inset:0;overflow:hidden;box-shadow:3px 4px var(--bl,0) var(--sh);background:#fff}.pile>i svg{width:100%;display:block}.pile>i:nth-of-type(1){transform:rotate(-11deg) translate(-13%,3%)}.pile>i:nth-of-type(2){transform:rotate(9deg) translate(15%,1%)}
 .paper{position:relative;min-height:430px;transform:rotate(-2deg);box-shadow:14px 19px var(--bl,0) var(--sh);padding:28px 24px 24px;display:flex;flex-direction:column;transition:transform .18s cubic-bezier(.2,1.4,.5,1)}

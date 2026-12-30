@@ -88,16 +88,19 @@ async function missed(c, w, lines) {
 
 /** Is this a paper with a grey ground, but clear? */
 function calm(c) { const w = c.width, h = c.height, d = c.getContext("2d").getImageData(0, 0, w, h).data; return !white(greys(d, w * h)) && flicker(d, w, h) < 0.05; }
-/** Only these lines of a picture, on white. */
-function alone(c, lines) {
-  const o = document.createElement("canvas"); o.width = c.width; o.height = c.height; const g = o.getContext("2d", { willReadFrequently: true }), m = 4; g.fillStyle = "#fff"; g.fillRect(0, 0, o.width, o.height);
+/** Only these lines of a picture, on white, or on the grey of the paper so that no edge shows. */
+function alone(c, lines, ground = "#fff") {
+  const o = document.createElement("canvas"); o.width = c.width; o.height = c.height; const g = o.getContext("2d", { willReadFrequently: true }), m = 4; g.fillStyle = ground; g.fillRect(0, 0, o.width, o.height);
   for (const { bbox: b } of lines) g.drawImage(c, b.x0 - m, b.y0 - m, b.x1 - b.x0 + 2 * m, b.y1 - b.y0 + 2 * m, b.x0 - m, b.y0 - m, b.x1 - b.x0 + 2 * m, b.y1 - b.y0 + 2 * m); return o;
 }
 const same = (l) => l.map((x) => x.text).join(" "), mean = (l) => sum(l, (x) => x.confidence * x.text.length) / sum(l, (x) => x.text.length);
-/** On a clear page the whitening can close a small gap in a letter: B becomes 8. So the page is read as it is too. Where the two differ a third look decides, or else the surer one counts. c: the page as it is. */
+/** The usual grey of a page. */
+function paperOf(c) { const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data, n = new Uint32Array(256); let k = 0; for (let i = 0; i < d.length; i += 28) n[(d[i] * 2 + d[i + 1] * 5 + d[i + 2]) >> 3]++, k++; let v = 0; for (let t = 0; v < 255 && (t += n[v]) < k / 2; v++); return `rgb(${v},${v},${v})`; }
+/** On a clear page the whitening can close a small gap in a letter: B becomes 8. So lines that are not sure are read as they are too. Where the two differ a third look decides, or else the surer one counts. c: the page as it is. */
 async function again(c, w, lines) {
-  const read = async (q) => linesIn((await w.recognize(q, {}, { blocks: true })).data).flatMap((l) => l.words).filter((x) => /[\p{L}\p{N}]/u.test(x.text)), more = await read(c), open = [];
-  for (const l of lines) { if (hangul(l.text)) continue; const done = new Set(); for (const x of l.words) {
+  const read = async (q) => linesIn((await w.recognize(q, {}, { blocks: true })).data).flatMap((l) => l.words).filter((x) => /[\p{L}\p{N}]/u.test(x.text)), unsure = lines.filter((l) => !hangul(l.text) && l.words.some((x) => x.confidence <= 95)); if (!unsure.length) return lines;
+  const part = alone(c, unsure, paperOf(c)), more = await read(part), open = []; part.width = 0; // only lines with an unsure word: noise on the empty part of a page would be read as thousands of letters
+  for (const l of unsure) { const done = new Set(); for (const x of l.words) {
     if (done.has(x) || x.confidence > 95) continue; const n = more.filter((t) => over(t.bbox, x.bbox) > 0.5); if (!n.length) continue; const o = l.words.filter((t) => n.some((q) => over(q.bbox, t.bbox) > 0.5)); if (!o.length || o.some((t) => done.has(t))) continue; o.forEach((t) => done.add(t)); if (same(o) !== same(n)) open.push({ l, o, n });
   } }
   if (!open.length) return lines; let third = []; const q = alone(c, [...new Set(open.map((x) => x.l))]); clean(q); third = await read(q); q.width = 0;

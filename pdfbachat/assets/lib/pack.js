@@ -264,6 +264,8 @@ function mount(root) {
     rows = []; list.replaceChildren(); for (const l of p.lines.slice(0, MAX_LINES)) add(l && typeof l === "object" ? l : {}); if (!rows.length) add(); listName = p.name; m.done(); say(`“${p.name}” is open, ${plural(rows.length, "line")}. Check that the limits are still the same on the form.`); after();
   }
   add(); saved(); after();
+  // "Papers for an application" sends its lines in the address, after the #. That part never leaves the browser.
+  const sent = /^#form=(.+)$/.exec(location.hash)?.[1]; if (sent) { history.replaceState(null, "", location.pathname + location.search); try { const p = JSON.parse(decodeURIComponent(sent)); if (Array.isArray(p?.lines) && p.lines.length) open({ name: String(p.name || "List").slice(0, 40), lines: p.lines }); } catch { say("The list could not be read. Go back and send it again."); } }
   return { take };
 }
 export default { "upload-pack": { mount } };

@@ -56,6 +56,8 @@ export function limitsBar({ get, set, keys = KEYS, said, more }) {
   const again = () => { if (!me.box.isConnected && me.was) return; me.was = me.box.isConnected; draw(); me.sync(); }; document.addEventListener("pb-limits", again); addEventListener("storage", (e) => { if (e.key === KEY || e.key === PACKS || e.key === null) again(); });
   // Another page can send a file here together with the limits to use.
   const sent = /^#limits=(\w+)$/.exec(location.hash)?.[1], x = sent && read().find((y) => y.id === sent); if (x && keys.includes("w")) { history.replaceState(null, "", location.pathname + location.search); setTimeout(() => use(x, x.id)); }
+  // Limits that were not saved, from "Papers for an application".
+  const form = /^#form=(.+)$/.exec(location.hash)?.[1]; if (form && keys.includes("w")) { history.replaceState(null, "", location.pathname + location.search); try { const v = JSON.parse(decodeURIComponent(form)); setTimeout(() => { me.box.hidden = false; use({ ...tidy(v), name: String(v.name || "your form").slice(0, 80) }); const h = document.querySelector("#tool .step h2"), t = `For ${v.of ? String(v.of).slice(0, 60) + ": " : ""}${String(v.name || "your form").slice(0, 80)}, ${limitText(tidy(v))}. These sizes are filled in already.`; h?.after(el("p.note", { role: "status" }, t)); }); } catch { /* it opens without them */ } }
   return me;
 }
 

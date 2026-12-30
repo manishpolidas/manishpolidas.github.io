@@ -196,6 +196,23 @@ html[data-size] .ad-cols li{display:block}html[data-size] .ad-cols .acts{flex-wr
 .aideck{padding-inline-start:26px}.aideck li{margin:8px 0}.aideck li::marker{color:var(--muted)}.aideck textarea{margin-bottom:5px}.out details{margin-top:14px}.out summary{cursor:pointer;font-weight:600;padding:8px 0}
 @media(min-width:760px){.aideck li{display:list-item}.aideck textarea{width:calc(50% - 26px);margin-inline-end:6px;vertical-align:middle}}
 
+/* Papers for an application: what you apply for, then the papers with a tick (apply.js) */
+.ap-g{margin:20px 0 8px;font-size:17px}.ap-p{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ap-b{display:block;width:100%;height:100%;min-height:72px;padding:12px 14px;text-align:start;font:inherit;color:inherit;background:var(--face);border:2px solid var(--rule);border-radius:var(--br);cursor:pointer}.ap-b:hover{border-color:var(--acc)}
+.ap-b b{display:block;font-size:19px;line-height:1.25}.ap-b span{display:block;font-size:15px;color:var(--muted)}.ap-b em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--green)}
+.ap-back{margin:0 0 6px}.ap .lnk{min-height:44px}.ap h2:focus{outline:0}.ap-src h3{margin:0 0 6px;font-size:19px}.ap-src:focus{outline:2px solid var(--focus)}.ap-src{margin:24px 0 0;padding:14px;background:var(--bg);border-radius:var(--br)}.ap-src p{margin:0 0 8px;max-width:64ch}.ap-src p:last-child{margin:0}.ap .btn.small{min-height:44px}
+.ap-l{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid var(--hair)}.ap-l>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:8px 0 12px;border-bottom:2px solid var(--hair)}
+.ap-t{display:flex;gap:14px;align-items:center;min-height:56px;cursor:pointer}.ap-t input{width:26px;height:26px;flex:none;margin:0}.ap-t>span{min-width:0}.ap-t b{display:block;font-size:19px;line-height:1.25;overflow-wrap:anywhere}.ap-s{display:block;font-size:15px;font-weight:600}.ap-s:empty{display:none}.ap-s.no{color:var(--warn)}
+.ap-w,.ap-e{grid-column:1/-1;padding-inline-start:40px}.ap-w{padding-top:4px}.ap-w p{margin:0;max-width:64ch;font-size:16px}.ap-l>li>.lnk{padding-inline:8px}
+.ap-f{min-width:0}.ap-f label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}.ap-f input,.ap-f select{width:100%;min-width:0}.ap-f input[aria-invalid=true]{border-color:var(--red)}.ap-one{max-width:380px;margin-top:8px}
+.ap-e{margin-top:10px;max-width:640px}.ap-r{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}.ap-r[hidden]{display:none}
+.ap-sum{margin:0 0 10px;font-weight:700;font-size:18px}
+@media(max-width:600px){.ap-p{grid-template-columns:repeat(2,minmax(0,1fr))}.ap-b{padding:10px 12px}.ap-b b{font-size:17px}.ap-b span{font-size:14px}.ap-e{padding-inline-start:0}.ap-r{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ap-o{margin-top:24px;padding:14px;background:var(--bg);border-radius:var(--br)}.ap-o h3{margin:0 0 4px;font-size:19px}.ap-o ul{list-style:none;margin:0;padding:0}.ap-o li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--hair)}.ap-o li:first-child{border:0}.ap-o li>div{min-width:0}.ap-o p{margin:0;font-size:15px;max-width:62ch}.ap-o .btn{flex:none}
+.ap-how{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;align-items:baseline;margin:20px 0 0;font-size:18px}.ap-how span{font-weight:700;color:var(--green)}.ap-how+.ap-l{margin-top:10px}.ap-next{flex:1 1 100%;margin:4px 0 0;font-size:16px}
+@media(min-width:900px){.ap-gs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px}.ap-gs .ap-p{grid-template-columns:repeat(2,minmax(0,1fr))}}
+[data-size="2"] .ap-l>li{grid-template-columns:minmax(0,1fr)}[data-size="2"] .ap-l>li>.lnk{justify-self:start;padding-inline:0}[data-size="2"] .ap-o li{flex-wrap:wrap}
+
 .ar-snap{margin-inline-start:10px}.drop:not(.small)>.ar-snap{font-size:18px}
 .ar-two{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:8px 26px;margin-top:12px}.ar-wrap{position:relative}
 .ar-stage{position:relative;overflow:hidden;background:var(--tray);border-radius:var(--br);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}.ar-stage.hand{cursor:grab}.ar-stage>canvas:first-child{position:absolute;inset:0;width:100%;height:100%;display:block}

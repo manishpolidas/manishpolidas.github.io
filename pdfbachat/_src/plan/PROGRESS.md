@@ -30,6 +30,7 @@ Rules: our own code only, no outside service, no other PDF site named, no pull r
 - Rounds 22 and 23, fourth part: 122, 129, 137 are live. 146 tools, 115 ideas.
 - Rounds 23 to 25, with four themes (Lilac, Midnight, Sky, Writer; Desk stays the default): 99, 138, 140, 161, 168, 170, 200 are live. 150 tools, 122 ideas.
 - From the reviews the owner sent (not one of the 200): "Check before you send" is live, said yes to on 30 December. 151 tools. Proposed next, not yet agreed: application helper, fill my details once, my papers, Ctrl+K with recent tools and a privacy label.
+- Asked for by the owner: "Papers for an application" (application-papers, apply.js, rules in apply-rules.js). Six Indian lists read from official documents on 30 December 2026: passport, PAN, JEE Main 2027, NEET UG 2026, IBPS PO 2026, UPSC. Each needs a new look when a new bulletin comes out. Left out because no official size was found: voter ID, driving licence, National Scholarship Portal.
 - PAUSED by the owner on 30 December: start no new ideas until they say so. Still open: 163, 197, 52, 169, 186 and the later rounds.
 - 29 Dec 2026: the owner wants a new name (Foldzi, Papoodle, Fixapage, Foldadoc, Docmuffin were offered, .com free that day) and an international market. No choice yet. New designs must work in every country.
 - Rounds 7 to 12: designer notes in notes/.

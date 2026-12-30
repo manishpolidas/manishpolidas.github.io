@@ -43,3 +43,5 @@
 @media(forced-colors:active){.mq-row:has(.mq-tick input:checked){border-color:Highlight}.mq-pile i{forced-color-adjust:none}}
 .mq-away{display:none}.mq-busy :is(.btn,.lnk,.mq-tick,.mq-open){pointer-events:none}.mq-bar .meter:not([hidden]){margin:0 0 10px}.mq-bar .mq-hush{margin:0 0 8px;font-size:14.5px;line-height:1.35}
 .mq-sug{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin:0 0 10px;padding:6px 14px;background:var(--mark);color:var(--ink);border-radius:var(--br);font-size:16px}.mq-sug .lnk{color:inherit;min-height:44px}
+/* Undo gets the focus here, and the yellow ring cannot be seen on the yellow message */
+body:has(.mq-work) #toast .lnk:focus-visible{outline-color:currentColor}

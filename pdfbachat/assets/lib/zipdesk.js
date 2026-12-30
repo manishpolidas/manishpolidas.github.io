@@ -294,7 +294,7 @@ async function mount(root) {
     stopLooks(); const r = await openRoom({ tool: a.tool, files: list, name: l.length > 1 ? files(l.length) : l[0].name, from: W.name, others, start: a.start, title: a.title }); scrollTo(0, y);
     for (const n of nodes.values()) if (n.near && !n.shown) thumb(n);
     if (!r?.outs?.length) return back(ids[0]);
-    if (a.id === "rename") { W.renameAll(ids.map((id, i) => [id, r.outs[i].name])); sel.clear(); at = null; draw(); tell(`${files(ids.length)} renamed.`, undo()); return show(ids[0]); }
+    if (a.id === "rename") { W.renameAll(r.outs.map((o, i) => [ids[o.at ?? i], o.name]).filter(([id]) => id != null)); sel.clear(); at = null; draw(); tell(`${files(ids.length)} renamed.`, undo()); return show(ids[0]); }
     const asFile = (o) => (o.blob instanceof File && o.blob.name === o.name ? o.blob : new File([o.blob], o.name, { type: o.blob.type })), did = (r.did?.length > 1 ? r.what : a.did) || r.what || "Changed"; let id = ids[0], said;
     if (r.outs.length === 1 && ids.length === 1 && !a.adds) { await W.replace(id, asFile(r.outs[0]), did); said = `${did} and back in its place.${r.flat ? " The boxes are now part of the page." : ""}`; }
     else if (r.outs.length === ids.length && !a.adds) { await W.step(async () => { for (const [i, o] of r.outs.entries()) await W.replace(ids[i], asFile(o), did); }, did); said = `${files(ids.length)} are back.`; }

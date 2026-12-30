@@ -242,7 +242,7 @@ function mount(root) {
   const gone = (e, d) => (/NotReadable|NotFound/.test(e?.name) ? new UserError(`“${d?.name || "A file"}” could not be read. If it was moved or changed, take it off the list and add it again.`) : e);
   async function job(fn) { working = true; draw(); m.set(0.02, "Saving…"); try { const t = await fn(); m.done(); if (t) { saved = true; foot.textContent = t; } } catch (e) { m.fail(e, false, { say: e.said || "Stopped. Nothing was saved. Your names are still here." }); } working = false; draw(); if (document.activeElement === document.body) save.focus(); }
   const save = button("Save as a ZIP", () => {
-    if (save.disabled) return; const l = docs.map((d, i) => [d, names[i]]); if (room) { changed = false; return room.done(l.sort((a, b) => a[0].n - b[0].n).map(([d, r]) => ({ name: r.name, blob: d.file })), "Renamed"); }
+    if (save.disabled) return; const l = docs.map((d, i) => [d, names[i]]); if (room) { changed = false; return room.done(l.sort((a, b) => a[0].n - b[0].n).map(([d, r]) => ({ name: r.name, blob: d.file, at: d.n })), "Renamed"); }
     return job(async () => {
       const c = new AbortController(), back = onStop(() => c.abort()); for (const [d] of l) try { await d.file.slice(0, 1).arrayBuffer(); } catch (e) { throw gone(e, d); }
       let z; try { z = await packZip(l.map(([d, r]) => ({ path: (d.path ? d.path + "/" : "") + r.name, blob: d.file, date: new Date(d.date) })), { signal: c.signal, progress: (p, at) => m.set(p, at ? `Packing ${at}` : "Packing") }); } catch (e) { throw gone(e, l.find(([, r]) => e.path?.endsWith(r.name))?.[0]); } finally { back(); }

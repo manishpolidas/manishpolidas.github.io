@@ -8,7 +8,7 @@ const HEAD = /^[([{"“”‘’«»„¿¡]+(?=.)/u, TAIL = /(?<=.)[.,;:!?)\]}"
 /** Letters and signs that look different but say the same are one here: curly and straight quotes, long and short dashes, joined letters. */
 const keyOf = (o) => (s) => {
   s = s.replace(/[⁰¹²³⁴-⁹]/g, (c) => "^" + RAISED.indexOf(c)).normalize("NFKC").replace(UNSEEN, ""); if (FILL.test(s)) return "…";
-  s = o.punct ? s.replace(/[^\p{L}\p{M}\p{N}%₹$€£^]/gu, "") : s.replace(/[‘’‚‛`´]/g, "'").replace(/[“”„«»]/g, '"').replace(/[‐-―−]/g, "-"); return o.cs ? s.toLowerCase() : s;
+  s = o.punct ? s.replace(/^[-‐-―−](?=\p{N})/u, "\u0002").replace(/(?<=\p{N}),(?=\p{N})(?!(?:\p{N}{2,3},)*\p{N}{3}(?!\p{N}))/gu, ".").replace(/(?<=\p{N})[.\/:‐-―−-](?=\p{N})/gu, (c) => (c === "." || c === "/" || c === ":" ? c : "-")).replace(/[^\p{L}\p{M}\p{N}%₹$€£^\u0002.\/:-]|[.\/:-](?!\p{N})|(?<!\p{N})[.\/:-]/gu, "") : s.replace(/[‘’‚‛`´]/g, "'").replace(/[“”„«»]/g, '"').replace(/[‐-―−]/g, "-"); return o.cs ? s.toLowerCase() : s;
 };
 /** A piece without spaces -> words with the signs around them apart, and one letter at a time where a script has no spaces. (1,234) stays whole: brackets round a number mean less than nothing. */
 function bits(s) {
@@ -302,7 +302,7 @@ export function whichOld([a, b], dates = []) {
   const p = x.split(/(\d+)/), q = y.split(/(\d+)/), one = p.length === q.length ? p.map((s, i) => i).filter((i) => p[i] !== q[i]) : []; if (one.length === 1 && one[0] % 2 && +p[one[0]] < 100 && +q[one[0]] < 100) return { old: +p[one[0]] < +q[one[0]] ? 0 : 1, why: "the numbers in the names" };
   const [s, t] = dates; return s && t && Math.abs(s - t) > 6e4 ? { old: s < t ? 0 : 1, why: "the dates kept in the files" } : null;
 }
-export const stamp = (i) => { const m = /^D:(\d{4})(\d\d)(\d\d)(\d\d)?(\d\d)?(\d\d)?/.exec(i?.ModDate || i?.CreationDate || ""); return m ? Date.UTC(m[1], m[2] - 1, m[3], m[4] || 0, m[5] || 0, m[6] || 0) : 0; };
+export const stamp = (i) => { const m = /^D:(\d{4})(\d\d)(\d\d)(\d\d)?(\d\d)?(\d\d)?(?:([+-])(\d\d)'?(\d\d)?)?/.exec(i?.ModDate || i?.CreationDate || ""); return m ? Date.UTC(m[1], m[2] - 1, m[3], m[4] || 0, m[5] || 0, m[6] || 0) - (m[7] ? (m[7] + 1) * ((+m[8] || 0) * 60 + (+m[9] || 0)) * 6e4 : 0) : 0; };
 
 /* ---------- The text with its changes ---------- */
 const GAP = "\u2003\u2003";

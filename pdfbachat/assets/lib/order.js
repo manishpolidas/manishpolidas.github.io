@@ -157,7 +157,7 @@ ${t ? `<table class="tot"><tr class="g"><td><b>${GST[v.gst] || GST[""]}</b></td>
       k.fresh(); const l = all(), at = over == null ? -1 : l.findIndex((o) => key(o) === over);
       if (at >= 0 && touched(l[at])) throw new UserError(`${v.no} was changed in another tab just now, so it was not replaced. Give this order another number.`);
       if (at < 0 && taken(v.no, v.date, l)) { set("no", (auto = next(v.date))); throw new UserError(`Another tab used ${v.no} just now, so this one has the next number. Press the button again.`); }
-      const { kind, ...o } = v, x = { id: at < 0 ? uid() : key(l[at]), ...o, sgstin: v.sgstin.trim().toUpperCase(), items: use };
+      const { kind, ...o } = v, x = { id: at < 0 ? uid() : key(l[at]), ...(at >= 0 && l[at].rest && { rest: l[at].rest }), ...o, sgstin: v.sgstin.trim().toUpperCase(), items: use };
       s.ord = (at < 0 ? [...l, x] : l.map((y, i) => (i === at ? x : y))).map((y) => { if (of && key(y) === of.id && y !== x) return { ...y, rest: x.id }; if (y.rest !== x.id) return y; const { rest: _, ...z } = y; return z; });
       s.seller = { name: A.name, addr: A.addr, gstin: A.gstin, state: A.state, contact: A.contact, bank: A.bank, notes: s.seller.notes };
       const kept = k.save(); m.done(); pend = null; made = core(raw()); tell(saidBox); own = false; stage(); k.saved(); refresh();

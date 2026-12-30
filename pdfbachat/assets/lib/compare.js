@@ -31,7 +31,7 @@ const compare = { mount(root) {
   }
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Two files"), dz.box, slots, told), el("section.step", {}, el("h2", {}, "2. Options"), f.box), el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
   function draw() {
-    slots.replaceChildren(...F.map((x, i) => el("li", {}, el("span", {}, el("b", {}, `${F.length < 2 ? "File" : i ? "New" : "Old"}: ${x.name}`), el("i", {}, `${size(x.size)} · ${plural(x.pages, "page")}`)), F.length === 2 && !i && button("Swap old and new", swap), el("button.ib", { type: "button", "aria-label": "Remove " + x.name, onclick: () => { F = F.filter((_, k) => k !== i); why = left = ""; fixed = false; draw(); } }, "×")))); told.textContent = F.length < 2 ? "" : [left, why].filter(Boolean).join(" ");
+    slots.replaceChildren(...F.map((x, i) => el("li", {}, el("span", {}, el("b", {}, `${F.length < 2 ? "File" : i ? "New" : "Old"}: ${x.name}`), el("i", {}, `${size(x.size)} · ${plural(x.pages, "page")}`)), F.length === 2 && !i && button("Swap old and new", swap, ".ghost.rdl-swap"), el("button.ib", { type: "button", "aria-label": "Remove " + x.name, onclick: () => { F = F.filter((_, k) => k !== i); why = left = ""; fixed = false; draw(); } }, "×")))); told.textContent = F.length < 2 ? "" : [left, why].filter(Boolean).join(" ");
     go.disabled = F.length < 2; res.hidden = true;
   }
   /** Names and dates tell which is the old one. It is said, and one press turns it round. */

@@ -176,7 +176,7 @@ function thumb(root) {
     view.width = x1 - x0 + 1; view.height = y1 - y0 + 1; const q = view.getContext("2d"), I = q.createImageData(view.width, view.height), c = rgbOf(f.val.ink).map((v) => v * 255); for (let y = 0; y < view.height; y++) for (let x = 0; x < view.width; x++) { const i = (y * view.width + x) * 4; I.data[i] = c[0]; I.data[i + 1] = c[1]; I.data[i + 2] = c[2]; I.data[i + 3] = al[(y + y0) * W + x + x0]; } q.putImageData(I, 0, 0); view.hidden = false; go.disabled = false;
   }
   const go = el("button.btn", { type: "button", disabled: true, onclick: async () => { try { let o; if (f.val.white) { const c = canvasOf(view, view.width, view.height, "#fff"); let b, q = 0.92, k = 1; do { b = await toBlob(k < 1 ? canvasOf(c, c.width * k, c.height * k, "#fff") : c, "image/jpeg", q); if (q > 0.4) q -= 0.12; else k *= 0.8; } while (b.size > (f.val.kb || 1e9) * 1024 && k > 0.1); o = out("thumbmark.jpg", b); } else o = out("thumbmark.png", await toBlob(view)); results(res, [o], { note: "Use only your own thumbmark. Place it on a form with Sign PDF." }); } catch (e) { m.fail(e); } } }, "Save thumbmark");
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Photo of your inked thumbprint"), dz.box, view), el("section.step", {}, el("h2", {}, "2. Clean it up"), f.box, el("p.acts", {}, go), m.box)), res);
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Photo of your inked thumbprint"), dz.box, view), el("section.step", {}, el("h2", {}, "2. Clean it up"), f.box), el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
   return { take: dz.take };
 }
 const h = { mount: mountHand };

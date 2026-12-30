@@ -1,6 +1,6 @@
 /* "Check before you send": the list of what was found, with a tick for each fix (sendcheck.js) */
 .sck{margin-top:26px}.sck .verdict:focus{outline:0}.sck .verdict span{overflow-wrap:anywhere;min-width:0}
-.sck-lim{margin-top:16px}.sck-lim>span{display:flex;gap:8px}.sck-lim input{width:120px;min-width:0}.sck-lim select{width:auto;min-width:92px}
+.sck-lim{margin-top:16px}.sck-lim>span{display:flex;gap:8px}.sck-lim input{width:120px;min-width:0}.sck-lim select{width:auto;min-width:92px}@media(max-width:640px){.sck-lim{grid-template-columns:minmax(0,1fr) 184px}}
 .sck-l{list-style:none;margin:0;padding:0}.sck-l>li{border-bottom:1px solid var(--hair)}.sck .sck-l details{margin:0;padding:0;border:0}
 .sck .sck-l>li>details>summary{display:flex;gap:4px 12px;align-items:center;min-height:60px;padding:8px 0;list-style:none;cursor:pointer}.sck-l>li>details>summary::-webkit-details-marker{display:none}.sck-l>li>details>summary:after{content:"";flex:none;width:10px;height:10px;margin:-5px 6px 0 auto;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}.sck-l>li>details[open]>summary:after{margin-top:5px;transform:rotate(225deg)}
 .sck-l h3{min-width:0;font-size:19px;line-height:1.25;overflow-wrap:anywhere}.sck-1>details>summary:before{content:"!";flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:var(--face);font-size:17px;font-weight:800}

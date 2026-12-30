@@ -1,4 +1,4 @@
-.aipts{padding-inline-start:20px;font-size:17px;line-height:1.5}.aipts li{margin:9px 0}
+.aipts{padding-inline-start:20px;font-size:17px;line-height:1.5}.aipts li{margin:9px 0;overflow-wrap:break-word}
 .aiterms{list-style:none;padding:0;margin:8px 0;columns:2 260px}.aiterms li{padding:6px 0;border-bottom:1px solid var(--hair);break-inside:avoid;font-size:14.5px;color:var(--muted)}.aiterms b{color:var(--ink);font-weight:600}
 .ailog{max-height:560px;overflow:auto}.aimsg{padding:12px 0;border-bottom:1px solid var(--hair)}.aimsg>b{font-size:14px;color:var(--muted)}.aimsg p{margin:4px 0}.aimsg.me p{font-weight:600;overflow-wrap:anywhere}.aimsg blockquote{margin:8px 0;padding:2px 0 2px 12px;border-inline-start:3px solid var(--rule);overflow-wrap:anywhere}.aimsg mark{background:var(--mark);color:inherit;padding:0 1px}
 .aiask{margin-top:12px}

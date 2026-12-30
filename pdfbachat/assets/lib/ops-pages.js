@@ -679,7 +679,7 @@ function cropMount(root) {
     go.disabled = false;
   } }, "Crop PDF");
   const work = [el("section.step", { hidden: true }, el("h2", {}, "2. Choose what to keep"), el("div.tools", {}, prev, at, next, el("span.sep"), el("button.btn.ghost.small", { type: "button", onclick: trim }, "Trim white margins"), el("button.btn.ghost.small", { type: "button", onclick: () => { cut = { l: 0, t: 0, r: 0, b: 0 }; paint(); } }, "Whole page")), stage, el("h3", {}, "Cut from each side (mm)"), el("div.flds.cr-mm", {}, mmIn("t", "Top"), mmIn("b", "Bottom"), mmIn("l", "Left"), mmIn("r", "Right"))),
-    el("section.step", { hidden: true }, el("h2", {}, "3. Options"), o.box, el("p.note", {}, "Cropping hides the outer part of a page. It stays inside the file unless you tick “Really remove”."), el("p.acts", {}, go), m.box)];
+    el("section.step", { hidden: true }, el("h2", {}, "3. Options"), o.box, el("p.note", {}, "Cropping hides the outer part of a page. It stays inside the file unless you tick “Really remove”.")), el("section.step.run", { hidden: true }, el("p.acts", {}, go), m.box)];
   const dz = dropzone({ onfiles: async ([f]) => { file = f; res.hidden = true; m.done(); name.textContent = `${f.name}, ${size(f.size)}, ${plural(f.pages, "page")}`; await js?.loadingTask.destroy(); const j = await openJs(f.bytes); if (file !== f) return j.loadingTask.destroy(); js = j; cut = kept = { l: 0, t: 0, r: 0, b: 0 }; work.forEach((s) => (s.hidden = false)); await show(0); } });
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your file"), dz.box, name), ...work), res);
   return { take: dz.take };
@@ -986,9 +986,9 @@ function marksMount(root) {
       results(res, [out(`${stem(file.name)}-bookmarks.pdf`, by)], { note: list.length ? `${plural(list.length, "bookmark")} saved. They show in the side panel of a PDF reader.` : "All bookmarks were removed." });
     } catch (e) { m.fail(e); }
   } }, "Save bookmarks");
-  const s2 = el("section.step", { hidden: true }, el("h2", {}, "2. Bookmarks"), el("div.tools", {}, add, auto, wipe), none, ol, el("p.acts", {}, go));
-  const dz = dropzone({ onfiles: async ([f]) => { file = f; res.hidden = true; m.done(); name.textContent = `${f.name}, ${size(f.size)}, ${plural(f.pages, "page")}`; try { gc.P = await L.lib(); const l = flat(readOutline(await openLib(f.bytes))); if (file !== f) return; list = l; s2.hidden = false; draw(); } catch (e) { m.fail(e); } } });
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your file"), dz.box, name), s2, m.box), res);
+  const s2 = el("section.step", { hidden: true }, el("h2", {}, "2. Bookmarks"), el("div.tools", {}, add, auto, wipe), none, ol), bar = el("section.step.run", { hidden: true }, el("p.acts", {}, go), m.box);
+  const dz = dropzone({ onfiles: async ([f]) => { file = f; res.hidden = true; m.done(); name.textContent = `${f.name}, ${size(f.size)}, ${plural(f.pages, "page")}`; try { gc.P = await L.lib(); const l = flat(readOutline(await openLib(f.bytes))); if (file !== f) return; list = l; go.hidden = s2.hidden = bar.hidden = false; draw(); } catch (e) { go.hidden = s2.hidden; bar.hidden = false; m.fail(e); } } });
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your file"), dz.box, name), s2, bar), res);
   return { take: dz.take };
 }
 
@@ -1019,7 +1019,7 @@ const metadata = {
       if (o.xmp === "sync" && Object.keys(v).length) d.catalog.set(N("Metadata"), C.register(C.stream(new TextEncoder().encode(xmp(v)), { Type: "Metadata", Subtype: "XML" })));
     }
     const show = (x) => (x instanceof Date ? x.toLocaleString("en-IN") : x || "empty"), names = { Title: "Title", Author: "Author", Subject: "Subject", Keywords: "Keywords", Creator: "Made with", Producer: "PDF software", CreationDate: "Created", ModDate: "Changed" };
-    return { outs: [out(`${stem(file.name)}${o.clear ? "-clean" : "-details"}.pdf`, await saveBare(d))], note: o.clear ? `Details removed${hadX ? ", with the hidden XMP copy" : ""}. Text on the pages is not changed.` : "", html: el("table.t", {}, el("thead", {}, el("tr", {}, ["Detail", "Before", "Now"].map((t) => el("th", { scope: "col" }, t)))), el("tbody", {}, Object.keys(names).map((k) => el("tr", {}, el("td", {}, names[k]), el("td", {}, show(was[k])), el("td", {}, show(v[k])))))) };
+    return { outs: [out(`${stem(file.name)}${o.clear ? "-clean" : "-details"}.pdf`, await saveBare(d))], note: o.clear ? `Details removed${hadX ? ", with the hidden XMP copy" : ""}. Text on the pages is not changed.` : "", html: el("table.t.was-t", {}, el("thead", {}, el("tr", {}, ["Detail", "Before", "Now"].map((t) => el("th", { scope: "col" }, t)))), el("tbody", {}, Object.keys(names).map((k) => el("tr", {}, el("td", {}, names[k]), el("td", {}, show(was[k])), el("td", {}, show(v[k])))))) };
   },
 };
 

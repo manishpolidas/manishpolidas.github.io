@@ -89,7 +89,7 @@ export async function decodeTiff(bytes, name = "This picture") {
       const X = (b % across) * bw, Y = Math.floor(b / across) * bh, rows = tile ? bh : Math.min(bh, h - Y), planes = [];
       for (let s = 0; s < (planar ? spp : 1); s++) {
         const i = b + s * per; if (offs[i] == null) break; let d = bytes.subarray(offs[i], offs[i] + lens[i]);
-        if (comp === 7) { x2.drawImage(await jpeg(d, t[347], ph === 2 && spp === 3), X, Y); continue; }
+        if (comp === 7) { const im = await jpeg(d, t[347], ph === 2 && spp === 3); x2.drawImage(im, X, Y); URL.revokeObjectURL(im.src); continue; }
         if (g(266, 1) === 2) d = d.map((q) => { q = ((q & 0xf0) >> 4) | ((q & 15) << 4); q = ((q & 0xcc) >> 2) | ((q & 0x33) << 2); return ((q & 0xaa) >> 1) | ((q & 0x55) << 1); });
         d = comp === 5 ? lzw(d) : comp === 8 || comp === 32946 ? await inflate(d) : comp === 32773 ? packBits(d, stride * rows) : comp >= 2 && comp <= 4 ? fax(d, bw, rows, comp, g(292, 0)) : d;
         if (pred === 2 && bps === 8) for (let y = 0; y < rows; y++) for (let k = y * stride + ch, z = Math.min(d.length, (y + 1) * stride); k < z; k++) d[k] += d[k - ch];
@@ -98,7 +98,7 @@ export async function decodeTiff(bytes, name = "This picture") {
         planes.push(d);
       }
       if (comp === 7) continue;
-      const im = new ImageData(bw, rows), o = im.data, max = (1 << Math.min(8, bps)) - 1, map = t[320], q = map && map.length / 3, wide = map && map.some((m) => m > 255) ? 257 : 1, alpha = t[338] && spp > (ph === 2 ? 3 : ph === 5 ? 4 : 1) ? (ph === 2 ? 3 : ph === 5 ? 4 : 1) : 0;
+      const im = new ImageData(bw, rows), o = im.data, max = (1 << Math.min(8, bps)) - 1, map = t[320], q = map && map.length / 3, wide = map && map.some((m) => m > 255) ? 257 : 1, alpha = (t[338]?.[0] === 1 || t[338]?.[0] === 2) && spp > (ph === 2 ? 3 : ph === 5 ? 4 : 1) ? (ph === 2 ? 3 : ph === 5 ? 4 : 1) : 0;
       const get = (x, y, s) => { const d = planes[planar ? s : 0], k = planar ? x : x * spp + s; if (!d) return 0; if (bps === 8) return d[y * stride + k]; if (bps === 16) return d[y * stride + k * 2 + (le ? 1 : 0)]; const bit = k * bps; return (d[y * stride + (bit >> 3)] >> (8 - bps - (bit & 7))) & max; };
       for (let y = 0, j = 0; y < rows; y++) for (let x = 0; x < bw; x++, j += 4) {
         let r, G, B, a = 255; const s0 = get(x, y, 0);

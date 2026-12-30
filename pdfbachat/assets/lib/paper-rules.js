@@ -11,6 +11,8 @@ const fmt = (n, d = 2) => n.toLocaleString(undefined, { maximumFractionDigits: d
 export function typed(s) {
   s = String(s ?? "").trim().replace(/\p{Nd}/gu, (c) => { const n = c.codePointAt(0); return (n >= 0x900 && n < 0xd80 ? n - 6 : n) & 15; }).replace(/[,\u066b]/, "."); return s === "" ? null : /^(\d+\.?\d*|\.\d+)$/.test(s) ? +s : NaN;
 }
+/** A whole number may be typed with marks between the thousands: 10,000 or 1,00,000. */
+const typedWhole = (s) => typed(String(s ?? "").trim().replace(/[.,\s](?=(?:\p{Nd}{2,3}[.,\s])*\p{Nd}{3}$)/gu, ""));
 const inches = (paper) => paper === "letter" || paper === "legal", start = (paper) => ({ unit: inches(paper) ? "in" : "cm", m: Array(4).fill(inches(paper) ? IN : 2 * CM), same: true, size: "12", font: "serif", space: "single", exact: "", gap: false, nums: "none", every: "1", restart: true, count: "", rule: "0", pn: "none", side: "middle", form: "n", pages: "", words: "" });
 /** Only what this page can use, from a draft or a kept set. */
 function sound(v, paper) {
@@ -64,7 +66,7 @@ export function paperRules({ page, paper, head, changed, touched }) {
 
   // What fits and what does not. bad: [[field, words, true when it waits for something to be typed]]
   function check() {
-    bad = []; g = null; const no = (k, t, wait) => bad.push([k, t, wait]), [w, h] = paper.get().pt, z = typed(v.size), whole = (s) => { const n = typed(s); return n === null ? null : Number.isInteger(n) && n > 0 ? n : NaN; }, least = (pt) => `${fmt(Math.ceil((pt / unit()) * 10 - 1e-6) / 10)} ${v.unit}`;
+    bad = []; g = null; const no = (k, t, wait) => bad.push([k, t, wait]), [w, h] = paper.get().pt, z = typed(v.size), whole = (s) => { const n = typedWhole(s); return n === null ? null : Number.isInteger(n) && n > 0 ? n : NaN; }, least = (pt) => `${fmt(Math.ceil((pt / unit()) * 10 - 1e-6) / 10)} ${v.unit}`;
     if (!(z >= 8 && z <= 20)) no("size", "Type a text size from 8 to 20 points.", z === null);
     if (v.m.some((x) => x == null)) { const odd = (v.same ? [4] : [0, 1, 2, 3]).some((i) => mi[i].value.trim() && Number.isNaN(typed(mi[i].value))); no("margin", odd ? `Type a number, such as ${fmt(2.5)}.` : "Type all the margins.", !odd); }
     else if (w - v.m[1] - v.m[3] < 3 * CM) no("margin", w - v.m[1] - v.m[3] > 0 ? `The text is only ${long(w - v.m[1] - v.m[3])} wide. It needs ${least(3 * CM)}.` : "The margins leave no room for text."); else if (h - v.m[0] - v.m[2] < 3 * CM) no("margin", h - v.m[0] - v.m[2] > 0 ? `The text is only ${long(h - v.m[0] - v.m[2])} high. It needs ${least(3 * CM)}.` : "The margins leave no room for text.");
@@ -132,7 +134,7 @@ export function paperRules({ page, paper, head, changed, touched }) {
     page.classList.toggle("pr-on", on); const s = page.style; for (const [k, x] of [["font-size", z + "pt"], ["font-family", FAM[v.font][4]], ["line-height", g ? g.pitch + "pt" : ""], ["--pr-gap", v.gap && g ? g.pitch + "pt" : "0"]]) on && !bad.length ? s.setProperty(k, x) : s.removeProperty(k);
   };
   /** Words are counted while writing. */
-  me.count = () => { const most = typed(v.words), t = page.innerText.trim(), n = t ? t.split(/\s+/).length : 0; limit.textContent = most > 0 ? against(n, most, "word") : ""; };
+  me.count = () => { const most = typedWhole(v.words), t = page.innerText.trim(), n = t ? t.split(/\s+/).length : 0; limit.textContent = most > 0 ? against(n, most, "word") : ""; };
   me.later = () => { const d = rtl(page.textContent.slice(0, 20000)); if (d !== dir) me.sync(); else { me.count(); mixed(); if (bad.length || on) { check(); show(); } } };
   me.brought = () => { left = false; undo = null; };
   me.state = () => ({ on, own, v });
@@ -147,7 +149,7 @@ export function paperRules({ page, paper, head, changed, touched }) {
       grid: { size: z, font: v.font, gap: v.gap, rtl: dir, ...(v.nums === "fixed" ? { count: typed(v.count) } : { pitch: g.pitch }), numbers: v.nums === "none" ? null : v.nums === "fixed" ? { fixed: true, restart: true, rule: +v.rule } : { every: +v.every, restart: v.restart, rule: 0 } } });
     await finish(doc); const n = doc.getPageCount();
     if (v.pn !== "none") for (const [i, q] of doc.getPages().entries()) { const s = Math.min(12, z), t = { n: `${i + 1}`, page: `Page ${i + 1}`, of: `${i + 1} of ${n}` }[v.form], w = await measure(doc, t, { size: s, fam: v.font }); await drawLine(doc, q, t, { size: s, fam: v.font, x: v.side === "middle" ? (p.pt[0] - w) / 2 : (v.side === "start") !== dir ? m[3] : p.pt[0] - m[1] - w, y: top ? p.pt[1] - (both ? at + HEADH + 12 : m[0] / 2 + s * 0.35) : m[2] / 2 - s * 0.35 }); }
-    const most = typed(v.pages), mostW = typed(v.words), text = page.innerText.trim(), nw = text ? text.split(/\s+/).length : 0, over = [most > 0 && n > most && `${plural(n - most, "page")} too many: ${plural(n, "page")}, the most is ${most.toLocaleString()}.`, mostW > 0 && nw > mostW && `${plural(nw - mostW, "word")} too many: ${plural(nw, "word")}, the most is ${mostW.toLocaleString()}.`, others().length > 0 && "Some text has other sizes or letters."].filter(Boolean), wide = m.every((x) => Math.abs(x - m[0]) < 0.01) ? `margins ${long(m[0])}` : `margins ${SIDES.map((s, i) => `${s} ${long(m[i])}`).join(", ")}`;
+    const most = typedWhole(v.pages), mostW = typedWhole(v.words), text = page.innerText.trim(), nw = text ? text.split(/\s+/).length : 0, over = [most > 0 && n > most && `${plural(n - most, "page")} too many: ${plural(n, "page")}, the most is ${most.toLocaleString()}.`, mostW > 0 && nw > mostW && `${plural(nw - mostW, "word")} too many: ${plural(nw, "word")}, the most is ${mostW.toLocaleString()}.`, others().length > 0 && "Some text has other sizes or letters."].filter(Boolean), wide = m.every((x) => Math.abs(x - m[0]) < 0.01) ? `margins ${long(m[0])}` : `margins ${SIDES.map((s, i) => `${s} ${long(m[i])}`).join(", ")}`;
     return { bytes: await savePdf(doc), over, note: `${PAPER[p.size]}${p.orient === "landscape" ? " landscape" : ""}, ${wide}, ${v.nums === "fixed" ? "" : v.space === "exact" ? `${fmt(typed(v.exact))} points from line to line, ` : SAID[v.space] + ", "}${plural(st.lines, "line")} on a page, ${plural(n, "page")}${most > 0 && n <= most ? `, the most is ${most.toLocaleString()}` : ""}.` };
   };
   me.sync(); return me;

@@ -175,7 +175,7 @@ function mount(root) {
       save.textContent = "Save as picture";
     }, ".ghost"), told = el("p.small", { role: "status" });
     results(res, [out(name + ".pdf", bytes)], { note: `${many(s.n)}, ${s.w} × ${s.h} mm each, on ${note} paper.`, html: el("div", {}, el("p.note", {}, el("b", {}, "Print at Actual size or 100%."), " Turn off Fit to page and borderless. Measure one photo before you cut.")) });
-    res.querySelector(".acts").after(el("div.ps-shop", {}, el("div", {}, el("b", {}, "Using a photo shop?"), el("p.small", {}, `Give them a picture. Ask for a ${note} print with no cropping and no resizing.`), told), save));
+    res.querySelector(".acts").after(el("div.ps-shop", {}, el("div", {}, el("b", {}, "Using a photo shop?"), el("p.small", {}, `Give them a picture. Ask for ${/^A/.test(note) ? "an" : "a"} ${note} print with no cropping and no resizing.`), told), save));
     const head = res.querySelector(".verdict"); head.tabIndex = -1; head.focus({ preventScroll: true }); res.scrollIntoView({ block: "start", behavior: still() ? "auto" : "smooth" });
   }
   show(); return { take: dz.take };

@@ -162,7 +162,7 @@ async function printOf(f) { try { return [...new Uint8Array(await crypto.subtle.
 /* ---------- The page ---------- */
 const LANG = "en-GB ar bn de el es fa fr gu he hi id it ja ko mr ms nl pl pt ru sv ta te th tr uk ur vi zh".split(" "), langName = (l) => { if (l === "en-GB") return "English"; try { return new Intl.DisplayNames([l], { type: "language" }).of(l); } catch { return l; } };
 const LETTER = /-(US|CA|MX|PH|CL|CO|VE|GT|CR|PA|DO|PR|SV|HN|NI)\b/i, handy = () => matchMedia("(pointer:coarse)").matches || innerWidth < 760;
-const SAMPLE = [["Sunday 14 March 2027", [["06:40", "Train", "Delhi to Agra", 2], ["", "Hotel", "Until Tue 16 March, 2 nights", 3]]], ["Tuesday 16 March 2027", [["22:10", "Flight", "Arrives 05:30, Wed 17 March", 5]]], ["For the whole trip", [["", "ID copy", "", 7]]]];
+const SAMPLE = [["Friday 12 March 2027", [["06:40", "Train", "Delhi to Agra", 2], ["", "Hotel", "Until Sun 14 March, 2 nights", 3]]], ["Sunday 14 March 2027", [["22:10", "Flight", "Arrives 05:30, Mon 15 March", 5]]], ["For the whole trip", [["", "ID copy", "", 7]]]];
 function mount(root) {
   let all = [], cur = null, seat = null, added = 0, reading = false, queue = [], order = null, dmy = null, swap = null, sorting = null, keep = true, kept = null, year = null; const apart = new Set();
   const was0 = shelf.get(), opt = { page: handy() ? "phone" : LETTER.test(navigator.language || "") ? "letter" : "a4", h12: !!new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions().hour12, lang: "en-GB", ...(was0?.opt || {}) };

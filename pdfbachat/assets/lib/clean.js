@@ -113,7 +113,7 @@ const GROUPS = [
     const v = await rows(["pdfbachat-claim", "kv"]), c = parse(v.find(([k]) => k === "claim")?.[1]), f = v.filter(([k]) => String(k).startsWith("file:")); return v.length ? [`${plural(c?.bills?.length || 0, "bill")} with ${plural(f.length, "file")} (${size(f.reduce((a, [, x]) => a + (x?.size || 0), 0))})`] : [];
   }, wipe: () => dropDb(["pdfbachat-claim", "kv"]) },
   { id: "mine", name: "My papers", on: true, wait: "Not ticked, because these files are kept only here. Once removed, they are gone for good, unless you also saved them somewhere else.", named: { list: [], tab: [] }, dbs: ["pdfbachat-mine"], pages: ["my-papers"], async read() {
-    const v = await rows(["pdfbachat-mine", "kv"]), n = paperIds(v).length, lock = v.find(([k]) => k === "meta")?.[1]?.lock; return v.length ? [n ? plural(n, lock ? "locked paper" : "kept paper") : "no papers yet"] : [];
+    const v = await rows(["pdfbachat-mine", "kv"]), n = paperIds(v).length, lock = v.find(([k]) => k === "meta")?.[1]?.lock; this.lock = !!lock; return v.length ? [n ? plural(n, lock ? "locked paper" : "kept paper") : "no papers yet"] : [];
   }, wipe: () => dropDb(["pdfbachat-mine", "kv"]) },
   { id: "details", name: "Your details", on: true, named: details, read: async () => details.read(), wipe: async () => details.wipe() },
   { id: "sign", name: "Signature", on: true, named: sign, read: async () => sign.read(), wipe: async () => sign.wipe() },
@@ -141,6 +141,18 @@ const GROUPS = [
 ];
 /** Sizes, the single things of each kind, and what an older version left: stored.js. Last in the list, so that it knows all the others. */
 let KIT; const shelf = () => { if (!KIT) { KIT = stored({ local, session, parse, rows, inDb, keysOf, PLACE, NAMES, GROUPS, aiFiles, modelOf, base }); GROUPS.push(KIT.old); KIT.groups = GROUPS; } return KIT; };
+
+/** Reads every kind once: {id: {parts, n: bytes}} or {parts: [], err}. */
+async function look(K) { const v = {}; await Promise.all(GROUPS.map(async (g) => { try { const parts = await g.read(); v[g.id] = { parts, n: parts.length ? await K.weigh(g) : 0 }; } catch (e) { if (typeof e !== "string") console.error(e); v[g.id] = { parts: [], err: e === HELD ? HELD : BLOCKED }; } })); return v; }
+const INUSE = "In use by another open tab, so it could not be counted", low = (g) => g.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()), cap = (t) => t.replace(/^\p{L}/u, (c) => c.toUpperCase());
+const total = (n, bytes, some) => `${n === 1 ? "1 kind of thing" : `${n} kinds of things`}, ${!bytes ? "size not known" : (some ? "at least " : "") + inKb(bytes)}.`, noLook = (shut, none) => (none ? "This browser does not let this page look at what is kept, so nothing can be shown or removed here. A private window or a setting that blocks site data can cause this. You can clear site data in the browser’s own settings." : `This browser did not let this page look at: ${shut.map(low).join(", ")}. Something may still be there.`);
+/** The same for the Privacy page (privacy-page.js), which only looks: {kinds: [{name, size, what, stays: [words], site: belongs to the site, lock: has a password, null when not known}], sum, bad}. */
+export async function kept() {
+  const K = shelf(), s = await look(K), kinds = [], shut = GROUPS.filter((g) => s[g.id].err === BLOCKED); let bytes = 0, some = shut.length;
+  for (const g of GROUPS) { const x = s[g.id]; if (x.err === HELD) some = 1; if (!x.parts.length && x.err !== HELD) continue; bytes += x.n || 0;
+    const l = g.keep || g.big || x.err ? [] : await K.thingsOf(g).catch(() => []); kinds.push({ name: g.name, size: x.n ? inKb(x.n) : "", what: x.err ? INUSE : cap(x.parts.join(", ")), stays: x.err ? [] : l.length ? [...new Set(l.map((t) => t.stay))] : ["Until you remove it"], site: !!g.big, lock: x.err ? null : !!g.lock }); }
+  return { kinds, sum: kinds.length ? total(kinds.length, bytes, some) : "", bad: shut.length ? noLook(shut, shut.length === GROUPS.length || !kinds.length) : "" };
+}
 
 /* ---------- Other open tabs ---------- */
 const LINE = "pdfbachat-clear", used = (g) => [...(g.pages || []), ...g.named.list.flatMap((k) => NAMES[k]?.[1] || [])];
@@ -182,7 +194,6 @@ function mount(root) {
   root.append(el("div.plate.work.cl", {}, el("section.step", {}, h, sumP, body), el("section.step", {}, back), runBox), res);
 
   const has = (id) => state[id]?.parts.length || state[id]?.err === HELD, chosen = () => GROUPS.filter((g) => ticks[g.id] && has(g.id));
-  async function look() { const v = {}; await Promise.all(GROUPS.map(async (g) => { try { const parts = await g.read(); v[g.id] = { parts, n: parts.length ? await K.weigh(g) : 0 }; } catch (e) { if (typeof e !== "string") console.error(e); v[g.id] = { parts: [], err: e === HELD ? HELD : BLOCKED }; } })); return v; }
   const count = () => {
     const l = chosen(), n = l.length, kb = l.reduce((a, g) => a + (state[g.id].n || 0), 0), work = l.flatMap((g) => state[g.id].parts).filter((x) => /^([\d,]+ )?(resume|biodata|question paper|document draft|kept paper|locked paper)/.test(x)); // hours of work are named before they go
     warn.replaceChildren(...(n ? [`${plural(n, "kind")}${kb ? `, ${inKb(kb)}` : ""}. `, work.length && el("b", {}, `With ${work.length > 1 ? work.slice(0, -1).join(", ") + " and " : ""}${work.at(-1)}. `), "There is no undo."].filter(Boolean) : ["Nothing is ticked."]));
@@ -190,13 +201,13 @@ function mount(root) {
   };
   /** Reads everything again and draws the list. Ticks stay, except on bills that changed since they were backed up. */
   async function refresh() {
-    const me = ++turn, v = await look(); if (me !== turn) return; const g0 = GROUPS.find((g) => g.id === open), in0 = g0 && (v[open].parts.length ? await K.thingsOf(g0).catch((e) => { console.error(e); return null; }) : []); if (me !== turn) return; state = v;
+    const me = ++turn, v = await look(K); if (me !== turn) return; const g0 = GROUPS.find((g) => g.id === open), in0 = g0 && (v[open].parts.length ? await K.thingsOf(g0).catch((e) => { console.error(e); return null; }) : []); if (me !== turn) return; state = v;
     for (const g of GROUPS) if (g.keep && okd[g.id] && !same(g)) { delete okd[g.id]; ticks[g.id] = false; }
     const on = document.activeElement?.dataset || {}, any = GROUPS.some((g) => has(g.id)), shut = GROUPS.filter((g) => state[g.id].err === BLOCKED), part = (f) => GROUPS.filter((g) => f(g) && (has(g.id) || bin[g.id]?.length)).map((g) => line(g, in0)), mine = part((g) => g.on), keep = part((g) => g.keep), big = part((g) => g.big);
     const kinds = GROUPS.filter((g) => has(g.id)), some = kinds.some((g) => state[g.id].err) || shut.length, sumN = kinds.reduce((a, g) => a + (state[g.id].n || 0), 0); sumP.hidden = !any;
-    if (any) sumP.replaceChildren(el("b", {}, `${kinds.length === 1 ? "1 kind of thing" : `${kinds.length} kinds of things`}, ${!sumN ? "size not known" : (some ? "at least " : "") + inKb(sumN)}.`), " Only in this browser. Nobody else can see it from another device.");
+    if (any) sumP.replaceChildren(el("b", {}, total(kinds.length, sumN, some)), " Only in this browser. Nobody else can see it from another device.");
     body.replaceChildren(...[
-      shut.length && el("p.bad", { role: "alert" }, shut.length === GROUPS.length || !any ? "This browser does not let this page look at what is kept, so nothing can be shown or removed here. A private window or a setting that blocks site data can cause this. You can clear site data in the browser’s own settings." : `This browser did not let this page look at: ${shut.map(low).join(", ")}. Something may still be there.`),
+      shut.length && el("p.bad", { role: "alert" }, noLook(shut, shut.length === GROUPS.length || !any)),
       !any && !shut.length && el("p.cl-none", {}, "This site has kept nothing here."),
       mine.length && el("p.small", {}, "Untick what you want to keep."), mine.length && el("ul.cl-list", {}, mine),
       keep.length && el("h3", {}, "Bills, books and lists"), keep.length && el("p.small", {}, "Not ticked, because this browser may have the only copy. Ticking one offers a backup first."), keep.length && el("ul.cl-list", {}, keep),
@@ -227,10 +238,9 @@ function mount(root) {
     const s = state[g.id], note = el("small.cl-note", { hidden: true }), tell = () => { const o = okd[g.id]; note.hidden = !o; note.textContent = o ? (o.file ? `Backup saved as ${o.file}. Check that it is in your Downloads before you remove.` : "No backup was saved.") : ""; };
     const i = el("input", { type: "checkbox", checked: ticks[g.id] && !!has(g.id), disabled: !has(g.id), "data-g": g.id, onchange: async () => { if (i.checked && g.keep && !(okd[g.id] && same(g))) { i.checked = false; const ok = await ask(g); tell(); i.checked = ok; i.focus(); } ticks[g.id] = i.checked; count(); } });
     const mine = open === g.id, kb = s.parts.length ? inKb(s.n) : "", lookB = (s.parts.length || bin[g.id]?.length) && el("button.btn.ghost.small", { type: "button", "aria-expanded": String(mine), "aria-controls": mine && "cl-in-" + g.id, "aria-label": [mine ? "Close" : "Look", g.name, kb].filter(Boolean).join(", "), "data-f": "look:" + g.id, onclick: () => see(g) }, mine ? "Close" : "Look");
-    tell(); return el("li" + (mine ? ".on" : ""), {}, el("label", {}, i, el("b", {}, g.name), kb && el("em", {}, kb), el("i", {}, s.err === HELD ? "In use by another open tab, so it could not be counted" : cap(s.parts.join(", ")) || "Nothing left"), (g.big || g.wait) && el("small", {}, g.big || g.wait), note), lookB,
+    tell(); return el("li" + (mine ? ".on" : ""), {}, el("label", {}, i, el("b", {}, g.name), kb && el("em", {}, kb), el("i", {}, s.err === HELD ? INUSE : cap(s.parts.join(", ")) || "Nothing left"), (g.big || g.wait) && el("small", {}, g.big || g.wait), note), lookB,
       mine && (inside ? K.panel(g, { things: inside, bin: bin[g.id] || [], all, near, showAll: async () => { all = true; await refresh(); to(`rm:${g.id}:10`); }, drop: (t, i) => drop(g, t, i), undo: (i) => undo(g, i) }) : el("p.bad", {}, "Could not be read.")));
   }
-  const low = (g) => g.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()), cap = (t) => t.replace(/^\p{L}/u, (c) => c.toUpperCase());
   /** Before bills are ticked: a backup, or the count typed by hand. */
   async function ask(g) {
     let raw; try { raw = g.raw(); } catch { return false; } if (raw == null) { refresh(); return false; }

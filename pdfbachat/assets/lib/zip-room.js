@@ -164,7 +164,7 @@ export function inside(root, host) {
   document.addEventListener("click", (e) => {
     const i = e.target; if (i.matches?.("input[type=file]")) return pick(e, i);
     const a = i.closest?.("a[href]"); if (!a || a.hasAttribute("download") || a.target === "_blank" || a.origin !== location.origin || a.pathname === location.pathname || a.protocol === "blob:") return;
-    if (new RegExp(`^${h.dataset.base}(?!about/|clear-browser/|assets/)[\\w-]+/$`).test(a.pathname)) { e.preventDefault(); host.pass({ files }); location.replace(a.href); } else a.target = "_blank";
+    if (new RegExp(`^${h.dataset.base}(?!about/|privacy/|clear-browser/|assets/)[\\w-]+/$`).test(a.pathname)) { e.preventDefault(); host.pass({ files }); location.replace(a.href); } else a.target = "_blank";
   }, true);
 
   /* A picture from the same ZIP, or from the device */

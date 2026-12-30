@@ -34,10 +34,37 @@ function ownLists(P) {
     if (!(X > x && Y > y)) return m; return x === c.x && y === c.y && X === c.x + c.width && Y === c.y + c.height ? c : { x, y, width: X - x, height: Y - y };
   };
   const D = P.PDFDocument.prototype, save = D.save;
-  D.save = async function (o) { const b = await save.call(this, o); try { const n = this.getPageCount(), z = n && visualSize(this.getPage(0)); if (n) shape.set(b, { n, r: z.w / z.h || 0.707 }); } catch { /* not known, then */ } return b; };
+  D.save = async function (o) { const b = await save.call(this, o); try { const n = this.getPageCount(), z = n && visualSize(this.getPage(0)); if (n) { const s = { n, r: z.w / z.h || 0.707 }; shape.set(b, s); Object.assign(s, holds(P, this)); } } catch { /* not known, then */ } return b; };
   return P;
 }
-/** Bytes or Blob of a PDF made here -> {n: pages, r: width / height of page 1, locked: a password is needed to look}, so that the place for its pictures is known before it is opened. */
+/** What an open PDF is made of, from its lists only, so nothing is decoded: {gain: about how many bytes Compress can take out, scans: pages that are a picture without words, plain: the same when words put on since it was opened do not count}. */
+function holds(P, doc) {
+  const N = P.PDFName.of, C = doc.context, get = (d, k) => C.lookup(d.get(N(k))), nr = (d, k) => get(d, k)?.asNumber?.() || 0, word = (x) => x?.decodeText?.() || "", bytes = (s) => s?.contents?.length ?? s?.getContentsSize?.() ?? 0, fresh = new Set(doc.fonts.map((f) => f.ref.tag)), memo = new Map(), sum = { gain: 0, scans: 0, plain: 0 };
+  // A picture is taken to fill its page, 150 dpi, a quarter byte for each point. The kinds that ops-optimise.js leaves alone gain nothing.
+  const spare = (s, area) => {
+    const d = s.dict, F = get(d, "Filter"), cs = get(d, "ColorSpace"), k = word(cs?.asArray ? C.lookup(cs.get(0)) : cs), old = bytes(s);
+    if (/JPX|JBIG2|CCITT/.test(word(F?.asArray ? C.lookup(F.asArray().at(-1)) : F)) || nr(d, "BitsPerComponent") !== 8 || !(/RGB|Gray|Indexed/.test(k) || (k === "ICCBased" && nr(C.lookup(cs.get(1)).dict, "N") < 4))) return 0;
+    const n = old - Math.min(nr(d, "Width") * nr(d, "Height"), area * 4.34) * 0.25; return n > old * 0.07 ? n : 0;
+  };
+  /** {font: 1 only new ones, 2 one that was there, px: points of its pictures, ink: bytes of reused drawings} */
+  const look = (res, area, deep = 0) => {
+    if (!(res instanceof P.PDFDict)) return { font: 0, px: 0, ink: 0 }; if (memo.has(res)) return memo.get(res); const r = { font: 0, px: 0, ink: 0 }, fonts = get(res, "Font"), xs = get(res, "XObject"); memo.set(res, r);
+    if (fonts instanceof P.PDFDict) for (const v of fonts.values()) r.font = Math.max(r.font, fresh.has(v.tag) ? 1 : 2);
+    if (xs instanceof P.PDFDict) for (const v of xs.values()) {
+      const s = C.lookup(v), d = s?.dict, sub = d && word(get(d, "Subtype")); let q = memo.get(s);
+      if (!q && sub === "Image") { memo.set(s, (q = { font: 0, px: nr(d, "Width") * nr(d, "Height"), ink: 0 })); sum.gain += spare(s, area); } else if (!q && sub === "Form" && deep < 5) { q = look(get(d, "Resources"), area, deep + 1); memo.set(s, (q = { ...q, ink: q.ink + bytes(s) })); }
+      if (q) { r.font = Math.max(r.font, q.font); r.px += q.px; r.ink += q.ink; }
+    }
+    return r;
+  };
+  for (const p of doc.getPages()) {
+    const { w, h } = visualSize(p), r = look(p.node.Resources(), w * h), c = get(p.node, "Contents"); if (r.font > 1 || r.px < w * h || r.ink + (c?.asArray ? c.asArray().map((x) => C.lookup(x)) : [c]).reduce((a, x) => a + bytes(x), 0) > 4000) continue; // words drawn as lines take more than that
+    sum.plain++; if (!r.font) sum.scans++;
+  }
+  for (const [, s] of C.enumerateIndirectObjects()) if (s instanceof P.PDFRawStream && !s.dict.has(N("Filter")) && !/^(EmbeddedFile|Metadata)$/.test(word(get(s.dict, "Type"))) && word(get(s.dict, "Subtype")) !== "Image") sum.gain += bytes(s) / 2; // never packed
+  return sum;
+}
+/** Bytes or Blob of a PDF made here -> {n: pages, r: width / height of page 1, locked: a password is needed to look, and what holds() says}, so that the place for its pictures is known before it is opened. */
 export const shape = new WeakMap();
 export const L = {
   lib: once(async () => (L.pdf = ownLists(await import("../vendor/pdf-lib.js")))),

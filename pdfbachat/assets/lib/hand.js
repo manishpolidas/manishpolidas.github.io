@@ -1,6 +1,7 @@
 // Handwriting: text or PDF to handwriting, handwriting to typed PDF, and a clean thumbmark.
 import { $, el, L, openJs, openLib, render, savePdf, out, stem, items, rows, allText, rgbOf, toBytes, toBlob, loadImage, canvasOf, drawLine, measure, ocr, ocrWords, langOptions, langStart, keepLang, unspace, textPic, visual, visualSize, embedPic, UserError, plural, tick } from "./core.js";
 import { dropzone, fields, results, meter, toast } from "./ui.js";
+import { hasRtl, isRtl } from "./langs.js";
 const F = new URL("../fonts/hand/", import.meta.url).href, KEY = "pb-hand";
 const CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,?!'-:;()&₹";
 const SIZES = { A4: [595.28, 841.89], Letter: [612, 792], Legal: [612, 1008] };
@@ -14,7 +15,7 @@ async function pen(doc, o) {
   const own = o.hand === "own" ? mine() : {}, k = { casual: 1.12, neat: 0.95, cursive: 0.72, own: 1.12 }[o.hand], r = rng(o.seed || 7), pics = new Map(), j = () => (r() - 0.5) * 2, mess = o.mess / 100, col = P.rgb(...rgbOf(o.ink));
   const plain = (s) => [...s].every((c) => own[c] || set.has(c.codePointAt(0)) || c === " ");
   const cw = (c, z) => (own[c] ? own[c].w * z * 1.05 : font.widthOfTextAtSize(c, z * k)), wide = (s, z) => { if (plain(s)) { let w = 0; for (const c of s) w += cw(c, z) + (o.gap || 0) * z * 0.01; return w; } return pic(s, z).w; };
-  const pic = (s, z) => { const q = s + z; if (!pics.has(q)) { const K = 4, c = el("canvas"), f = `${z * 0.92 * K}px HandDeva, "Kohinoor Devanagari", "Nirmala UI", "Noto Sans", sans-serif`; let g = c.getContext("2d"); g.font = f; const w = Math.ceil(g.measureText(s).width) + 8; c.width = w; c.height = Math.ceil(z * K * 1.9); g = c.getContext("2d"); g.font = f; g.fillStyle = o.ink; g.fillText(s, 2, z * K * 1.3); pics.set(q, { c, w: w / K, h: c.height / K, b: c.height / K - z * 1.3 }); } return pics.get(q); };
+  const pic = (s, z) => { const q = s + z; if (!pics.has(q)) { const K = 4, c = el("canvas"), f = `${z * 0.92 * K}px HandDeva, "Kohinoor Devanagari", "Nirmala UI", "Noto Sans", sans-serif`; let g = c.getContext("2d"); g.font = f; const w = Math.ceil(g.measureText(s).width) + 8; c.width = w; c.height = Math.ceil(z * K * 1.9); g = c.getContext("2d"); g.font = f; g.fillStyle = o.ink; g.textAlign = "left"; g.direction = hasRtl(s) ? "rtl" : "ltr"; g.fillText(s, 2, z * K * 1.3); pics.set(q, { c, w: w / K, h: c.height / K, b: c.height / K - z * 1.3 }); } return pics.get(q); };
   async function word(pg, s, x, y, z, fit) {
     if (!plain(s)) { const p = pic(s, z); p.im ||= await doc.embedPng(await toBytes(p.c)); const q = fit ? Math.min(1.15, fit / p.w) : 1; pg.drawImage(p.im, { x, y: y - p.b + j() * mess * z * 0.06, width: p.w * q, height: p.h, rotate: P.degrees(j() * mess * 1.5) }); return p.w * q; }
     const w0 = wide(s, z), q = fit ? Math.max(0.6, Math.min(1.2, fit / w0)) : 1, drift = j() * mess * 0.05; let X = x, i = 0;
@@ -28,6 +29,12 @@ async function pen(doc, o) {
     return X - x;
   }
   return { word, wide };
+}
+/** Words, or words and the spaces between them, in the order in which they stand on the paper from left to right. of: the text of one. */
+function placed(l, rtl, of = (w) => w) {
+  if (!l.some((w) => hasRtl(of(w)))) return l; const kind = l.map((w) => (hasRtl(of(w)) ? true : /[\p{L}\p{N}]/u.test(of(w)) ? false : null)), v = [];
+  kind.forEach((k, i) => { const a = kind.slice(0, i).findLast((q) => q != null) ?? rtl, b = kind.slice(i).find((q) => q != null) ?? rtl, d = k ?? (a === b ? a : rtl), r = v.at(-1); if (r?.d === d) r.l.push(l[i]); else v.push({ d, l: [l[i]] }); });
+  for (const r of v) if (r.d) r.l.reverse(); return (rtl ? v.reverse() : v).flatMap((r) => r.l);
 }
 const tint = async (src, ink) => { const c = canvasOf(await loadImage(src)), g = c.getContext("2d"); g.globalCompositeOperation = "source-in"; g.fillStyle = ink; g.fillRect(0, 0, c.width, c.height); return toBytes(c); };
 async function paper(pg, o, W, H) {
@@ -44,12 +51,14 @@ async function write(text, o, title, progress) {
   const ls = text.replace(/\r/g, "").split("\n"); let n = 0;
   const nl = async () => { y -= o.lead; if (y < 42) await page(); };
   for (const l of ls) {
-    let x = x0 + (l.match(/^\s*/)[0].replace(/\t/g, "    ").length * o.pt) / 3.5 + r() * o.mess * 0.05; const sp = o.pt * 0.32;
+    const rtl = isRtl(l), sp = o.pt * 0.32, edge = () => x0 + r() * o.mess * 0.05; let x = x0 + (l.match(/^\s*/)[0].replace(/\t/g, "    ").length * o.pt) / 3.5 + r() * o.mess * 0.05, from = x, line = [];
+    const put = async () => { let at = rtl ? Math.max(x0, x1 - (from - x0) - line.reduce((a, w) => a + w.w + w.gap, -(line.at(-1)?.gap || 0))) : from; for (const w of placed(line, rtl, (w) => w.t)) { await p.word(pg, w.t, at, y + 2, o.pt); at += w.w + w.gap; } line = []; };
+    const add = (t) => { const w = p.wide(t, o.pt), gap = sp * (1 + (r() - 0.5) * o.mess * 0.01); line.push({ t, w, gap }); x += w + gap; }, turn = async () => { await put(); await nl(); from = x = edge(); };
     for (const w of l.trim().split(/\s+/).filter(Boolean)) {
-      let rest = w; const ww = p.wide(w, o.pt); if (x + ww > x1 && x > x0 + 1) { await nl(); x = x0 + r() * o.mess * 0.05; }
-      while (rest) { let t = rest; while (p.wide(t, o.pt) > x1 - x0 && t.length > 1) t = [...t].slice(0, -1).join(""); x += await p.word(pg, t, x, y + 2, o.pt); rest = rest.slice(t.length); if (rest) { await nl(); x = x0; } }
-      x += sp * (1 + (r() - 0.5) * o.mess * 0.01);
+      let rest = w; if (x + p.wide(w, o.pt) > x1 && (line.length || x > x0 + sp)) await turn();
+      while (rest) { let t = rest; while (p.wide(t, o.pt) > x1 - x0 && t.length > 1) t = [...t].slice(0, -1).join(""); add(t); rest = rest.slice(t.length); if (rest) await turn(); }
     }
+    await put();
     await nl(); if (++n % 20 === 0) { progress?.(n / ls.length, "Writing…"); await tick(); }
   }
   if (y === H - 76 && d.getPageCount() > 1) d.removePage(d.getPageCount() - 1);
@@ -63,8 +72,10 @@ async function inPlace(f, o, progress) {
       progress(i / js.numPages, `Writing page ${i} of ${js.numPages}`);
       const pg = await js.getPage(i), t = await (core.readPage ? core.readPage(pg, { ocr: "off" }) : items(pg)); const c = await render(pg, { scale: 2.2, noText: true });
       if (!t.items.some((x) => x.s.trim())) { const im = await d.embedJpg(await toBytes(c, "image/jpeg", 0.85)); d.addPage([t.w, t.h]).drawImage(im, { x: 0, y: 0, width: t.w, height: t.h }); continue; }
+      // A tick that is drawn is still on the picture. One that was a letter went away with the text, and gets a new one.
+      const marked = (x) => { const k = c.width / t.w, v = c.getContext("2d").getImageData(x.x * k, (x.y - x.size * 0.7) * k, Math.max(1, x.size * 0.9 * k), Math.max(1, x.size * 0.7 * k)).data; let dark = 0; for (let j = 1; j < v.length; j += 4) if (v[j] < 110) dark++; return dark * 4 > v.length * 0.03; };
       any = true; const n = d.addPage([t.w, t.h]); n.drawImage(await d.embedJpg(await toBytes(c, "image/jpeg", 0.85)), { x: 0, y: 0, width: t.w, height: t.h });
-      for (const q of rows(t.items, 0.8)) for (const s of q.segs) { const ws = s.text.trim().split(/(\s+)/), full = p.wide(s.text.trim(), s.size), k = (s.x2 - s.x) / Math.max(1, full); let x = s.x; for (const w of ws) { const ww = p.wide(w, s.size) * k; if (w.trim()) await p.word(n, w, x, t.h - s.y, s.size, ww); x += ww; } }
+      for (const q of rows(t.items.flatMap((x) => (!x.field || !/^\[[ x]\]$/.test(x.s) ? [x] : x.s === "[x]" && !marked(x) ? [{ ...x, s: "x", w: x.size * 0.5 }] : [])), 0.8)) for (const s of q.segs) { const ws = s.text.trim().split(/(\s+)/), full = p.wide(s.text.trim(), s.size), k = (s.x2 - s.x) / Math.max(1, full); let x = s.x; for (const w of placed(ws, isRtl(s.text))) { const ww = p.wide(w, s.size) * k; if (w.trim()) await p.word(n, w, x, t.h - s.y, s.size, ww); x += ww; } }
     }
   } finally { js.loadingTask.destroy(); }
   if (!any) throw new UserError("There is no typed text on these pages, only pictures. Choose Notebook paper: scanned pages are then read with OCR first.");

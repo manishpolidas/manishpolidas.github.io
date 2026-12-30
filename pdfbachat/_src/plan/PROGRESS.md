@@ -44,6 +44,7 @@ Rules: our own code only, no outside service, no other PDF site named, no pull r
 - Six faults from use: long WebP pictures were cut off, filled form boxes were lost in Flip, Pages per sheet, Booklet, Poster and Dark pages, tables of different months were joined, Thumbmark maker messages, file size in Check before you send.
 - Code reading, 6 faults: page numbers on PDFs with an odd crop box, receipt date after midnight, corrected text in Words from a picture, camera left on, reader memory, moving GIF says so.
 - Other countries, 11 faults: decimal comma in invoices, orders, billing, price list, labels and sums; Arabic and Hebrew punctuation in saved PDFs; Letter paper where it is usual; month names on the claim sheet; rupee tools say so.
+- Last design round, 9 fixes: Edit PDF says whose details are placed and what is already filled, ID numbers start hidden, messages in Merge stand above the button, clearer words for reverse charge, spacing. All check rounds are finished.
 - PAUSED by the owner on 30 December: start no new ideas until they say so. Still open: 163, 197, 52, 169, 186 and the later rounds.
 - 29 Dec 2026: the owner wants a new name (Foldzi, Papoodle, Fixapage, Foldadoc, Docmuffin were offered, .com free that day) and an international market. No choice yet. New designs must work in every country.
 - Rounds 7 to 12: designer notes in notes/.

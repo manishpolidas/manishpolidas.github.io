@@ -6,7 +6,7 @@ import { keyFor } from "./details-match.js";
 import { spans, letters } from "./editor.js";
 import { lineNear, fromRight, touched, again } from "./steps-by.js";
 
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), MOST = 40, LEAST = 7, DOTS = "••••••";
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), MOST = 40, LEAST = 7, DOTS = "••••••", whom = (before) => (people().length > 1 ? `${before} ${active().who}` : ""); // named only when there is a choice
 const cap = (t) => t.y - t.size * 0.74, foot = (t) => t.y + t.size * 0.22; // the top and the bottom of printed words
 const hits = (t, x, y, x2, y2) => t.x < x2 - 0.5 && t.x2 > x + 0.5 && cap(t) < y2 - 0.5 && foot(t) > y + 0.5;
 
@@ -267,7 +267,7 @@ export function detailsTool() {
   const T = { name: "Use my details", how: "click", hint: "", open: () => (box.hidden ? open() : again(opened) || close()), place, props: () => [btn("Choose another", open, ".ghost.small")] };
   const show = (on) => { box.hidden = !on; ed.box.classList.toggle("mp-on", on); home.setAttribute("aria-expanded", String(on)); };
   const clear = () => { ghosts.splice(0).forEach((g) => g.remove()); list = null; }, close = (back = true) => { clear(); show(false); if (back) home.focus(QUIET); };
-  function open() { ed.stopEdit(); clear(); opened = touched(); if (ed.tool !== "select") ed.setTool("select"); show(true); draw(); (box.querySelector("button.mp-find") || box.querySelector("a"))?.focus(QUIET); if (innerHeight < 480 || box.getBoundingClientRect().top < 0) ed.box.scrollIntoView({ block: "start" }); }
+  function open() { ed.stopEdit(); clear(); shown.clear(); opened = touched(); if (ed.tool !== "select") ed.setTool("select"); show(true); draw(); (box.querySelector("button.mp-find") || box.querySelector("a"))?.focus(QUIET); if (innerHeight < 480 || box.getBoundingClientRect().top < 0) ed.box.scrollIntoView({ block: "start" }); }
   const top = (t, ...kids) => el("div.mp-top", {}, el("b", {}, t), ...kids, btn("Close", () => close(), ".ghost.small")), para = (...kids) => el("p.mp-p", {}, ...kids);
   const eye = (k, v, out) => { const b = el("button.lnk", { type: "button", "aria-label": `Show ${name(k)}`, "aria-pressed": String(shown.has(k)), onclick: () => { shown.has(k) ? shown.delete(k) : shown.add(k); const on = shown.has(k); b.textContent = on ? "Hide" : "Show"; b.setAttribute("aria-pressed", String(on)); out.textContent = on ? v : DOTS; paint(); } }, shown.has(k) ? "Hide" : "Show"); return b; };
 
@@ -279,7 +279,7 @@ export function detailsTool() {
     box.replaceChildren(top("My details", who || ""), el("div.mp-go", {}, btn("Find the places", find, ".small.mp-find"), el("p.small", {}, "Looks for words such as Name and Address with an empty place beside them. Nothing is written before you agree.")), para("Or tap a value, then tap the page."),
       ...groups.map(([t, l]) => el("div.mp-g", { role: "group", "aria-label": t }, l.map((x) => { const val = el("span", { dir: "auto" }, x.hide && !shown.has(x.k) ? DOTS : x.v); return el("div.mp-i", {}, el("button.mp-v", { type: "button", onclick: () => arm(x) }, el("small", {}, x.t), val), x.hide && eye(x.k, x.v, val)); }))), para(link("my-details", "Change my details")));
   }
-  function arm(x) { cur = { ...x, date: x.k === "dob" ? active()?.f.dob : "" }; T.hint = `${x.t}: tap where it should go.`; clear(); show(false); ed.setTool("details"); tell(T.hint + " Or use the button Put one in the middle, then the arrow keys."); [...ed.box.querySelectorAll(".ed-prop .pr button")].at(-1)?.focus(QUIET); }
+  function arm(x) { cur = { ...x, date: x.k === "dob" ? active()?.f.dob : "" }; T.hint = `${x.t}${whom(" of")}: tap where it should go.`; clear(); show(false); ed.setTool("details"); tell(T.hint + " Or use the button Put one in the middle, then the arrow keys."); [...ed.box.querySelectorAll(".ed-prop .pr button")].at(-1)?.focus(QUIET); }
 
   const taken = (i, b) => ed.objs.some((o) => o.p === i && o.x < b.x2 - 0.5 && o.x + o.w > b.x + 0.5 && o.y + o.h * 0.15 < b.y2 && o.y + o.h * 0.85 > b.y), printed = (G, b) => G.words.some((t) => !SEP.test(t.s) && hits(t, b.x, b.y, b.x2, b.y2));
   /** A tap on the page, or mid: the button that needs no tap. That one looks for an empty line near the middle. */
@@ -295,7 +295,7 @@ export function detailsTool() {
   /* ---------- Find the places ---------- */
   async function find() {
     const me = active(), from = v.n > MOST ? v.cur : 0, pages = v.pages.slice(from, from + MOST), run = (list = { l: [] }), say = para("Reading the page…"); box.replaceChildren(top("My details"), say); box.querySelector("button").focus(QUIET);
-    const got = [], late = [], miss = new Set(), scans = [], sides = [], broken = []; let boxes = false, words = 0, office = false;
+    const got = [], late = [], miss = new Set(), scans = [], sides = [], broken = [], full = new Set(); let boxes = false, words = 0, office = false;
     for (const p of pages) {
       if (pages.length > 1) say.textContent = `Reading page ${p.i + 1} of ${v.n}…`;
       try {
@@ -306,7 +306,7 @@ export function detailsTool() {
         for (const q of places(G)) {
           if (q.auth) { office = true; continue; } const val = valueOf(me, q.k), t = name(q.k) || q.s.replace(/[\s:*]+$/, ""); if (!val) { miss.add(t); continue; } if (q.why) { late.push(`${t}: ${q.why}`); continue; }
           const order = wordOrder(q.s), date = q.k === "dob" ? me.f.dob : "", os = write(ed, p.i, { k: q.k, t, v: date ? dateText(date, order) : val, date, order }, q.sp, clamp(q.size, 10, 13)); if (!os) { late.push(`${t}: too long for its place`); continue; }
-          if (os.some((o) => taken(p.i, inkOf(ed, o)))) continue;
+          if (os.some((o) => taken(p.i, inkOf(ed, o)))) { full.add(t); continue; }
           if (!q.sp.rows && os.some((o) => { const b = inkOf(ed, o); return printed(G, b) || dark.ink(b.x, b.y, b.x2, q.sp.lines ? o.y + ed.foot(o) - 0.5 : b.y2) > 0.03; })) { late.push(`${t}: something is printed there`); continue; }
           got.push({ ...q, t, v: val, p: p.i, os, hide: hid(q.k), on: !hid(q.k) && !q.other });
         }
@@ -316,14 +316,15 @@ export function detailsTool() {
       scans.length && para(one ? "This page is a picture" : scans.length > 1 ? `${pg(scans)} are pictures` : `${pg(scans)} is a picture`, ", so the words can not be read here. Make them readable first with ", link("ocr-pdf", "OCR PDF"), ". Or tap a value, then tap the page."),
       sides.length && para(`The words on ${one ? "this page" : pg(sides).toLowerCase()} run sideways. Turn it first with `, link("rotate-pdf", "Rotate PDF"), ", then open it again."),
       broken.length && para(`${pg(broken)} could not be read.`), boxes && para("This file has boxes to type in. ", link("fill-pdf-form", "Fill PDF form"), " fills those."),
+      full.size > 0 && para(`Already filled on the page: ${[...full].slice(0, 4).join(", ")}${full.size > 4 ? " and more" : ""}. To change one, tap it on the page and press Delete first.`),
       miss.size && para(`Asked for, but not in your details: ${[...miss].slice(0, 8).join(", ")}.`), office && para("Left out: a part for the office or the person who signs."), late.length && para(`Left out. ${late.slice(0, 6).join(". ")}.`), v.n > MOST && para(`Only pages ${from + 1} to ${from + pages.length} were searched.`)].filter(Boolean);
-    if (!got.length) { box.replaceChildren(top("My details"), words > sides.length || !notes.length ? para("No empty places were found for what you have saved. Tap a value, then tap the page.") : "", ...notes, el("p.acts", {}, btn("Back to my details", () => { clear(); draw(); box.querySelector("button.mp-find")?.focus(QUIET); }, ".small"))); tell(box.querySelector(".mp-p")?.textContent || ""); return box.querySelector(".acts button").focus(QUIET); }
+    if (!got.length) { box.replaceChildren(top("My details"), full.size ? para(`Nothing new to place${whom(" for")}.`) : words > sides.length || !notes.length ? para(`No empty places were found for what you have saved${whom(" for")}. Tap a value, then tap the page.`) : "", ...notes, el("p.acts", {}, btn("Back to my details", () => { clear(); draw(); box.querySelector("button.mp-find")?.focus(QUIET); }, ".small"))); tell(box.querySelector(".mp-p")?.textContent || ""); return box.querySelector(".acts button").focus(QUIET); }
     list.l = got; list.notes = notes; review(); v.goto(got[0].p, got[0].y); tell(`${plural(got.length, "place")} found. Nothing is written yet.`); box.querySelector("input").focus(QUIET);
   }
   function review() {
     const l = list.l, on = () => l.filter((q) => q.on), go = btn("", () => accept(on()), ".small"), ask = el("b"), all = el("button.lnk", { type: "button", onclick: () => { const none = !on().length; for (const q of l) q.box.checked = q.on = none && !q.hide && !q.other; if (none && !on().length) for (const q of l) q.box.checked = q.on = true; list.sum(); } });
-    list.sum = () => { const n = on().length; ask.textContent = n ? `Place ${n === 1 ? "this one" : `these ${n}`}?` : "Tick what should be placed"; go.textContent = n ? `Place ${n}` : "Place"; go.disabled = !n; all.textContent = n ? "Untick all" : "Tick all"; paint(); };
-    box.replaceChildren(el("div.mp-top", {}, ask, all, go, btn("✕", () => close(), ".ghost.small", { "aria-label": "Close", title: "Close" })), el("ul.mp-l", {}, l.map((q) => {
+    list.sum = () => { const n = on().length; ask.textContent = n ? `Place ${n === 1 ? "this one" : `these ${n}`}${whom(" for")}?` : `Tick what to place${whom(" for")}`; go.textContent = n ? `Place ${n}` : "Place"; go.disabled = !n; all.textContent = n ? "Untick all" : "Tick all"; paint(); };
+    box.replaceChildren(el("div.mp-top.mp-ask", {}, ask, all, go, btn("✕", () => close(), ".ghost.small", { "aria-label": "Close", title: "Close" })), el("ul.mp-l", {}, l.map((q) => {
       const val = el("span", { dir: "auto" }, q.hide && !shown.has(q.k) ? DOTS : q.v); q.box = el("input", { type: "checkbox", checked: q.on, onchange: () => { q.on = q.box.checked; list.sum(); v.goto(q.p, q.y); } });
       return el("li", {}, el("label", {}, q.box, el("span", {}, el("small", {}, q.t + (v.n > 1 ? `, page ${q.p + 1}` : "") + (q.other ? ". Look first, this may be for something else" : "")), val)), q.hide && eye(q.k, q.v, val), btn("Place", () => accept([q], true), ".ghost.small", { "aria-label": `Place ${q.t}` }));
     })), ...list.notes); list.sum();
@@ -334,7 +335,7 @@ export function detailsTool() {
     for (const q of list.l) for (const o of q.os) { const g = el("div.mp-gh.ob", { "aria-hidden": "true", onpointerdown: (e) => e.stopPropagation(), onclick: () => { q.on = q.box.checked = !q.on; list.sum(); } }, ...ed.look(q.hide && !shown.has(q.k) ? { ...o, text: o.text.replace(/\S/gu, "•") } : o)); g.classList.toggle("mp-no", !q.on); Object.assign(g.style, { left: o.x + "px", top: o.y + "px", width: o.w + "px", height: o.h + "px" }); v.pages[q.p].under.append(g); ghosts.push(g); }
   }
   function accept(l, single) {
-    if (!l.length) return; for (const o of l.flatMap((q) => q.os)) ed.add(o, { pick: false, commit: false }); ed.commit(); ed.pick(null); const at = list.l.indexOf(l[0]), left = list.l.filter((q) => !l.includes(q)), text = l.length === 1 ? `${l[0].t} is on the page.` : `${l.length} are on the page.`;
+    if (!l.length) return; for (const o of l.flatMap((q) => q.os)) ed.add(o, { pick: false, commit: false }); ed.commit(); ed.pick(null); const at = list.l.indexOf(l[0]), left = list.l.filter((q) => !l.includes(q)), text = whom("") ? `${l.length === 1 ? l[0].t : l.length} placed${whom(" for")}.` : l.length === 1 ? `${l[0].t} is on the page.` : `${l.length} are on the page.`;
     if (single && left.length) { list.l = left; review(); box.querySelectorAll(".mp-l li")[Math.min(at, left.length - 1)].querySelector("li>.btn").focus(QUIET); } else { close(false); v.stage.focus(QUIET); }
     ed.steps.hint(text, 8000, true);
   }

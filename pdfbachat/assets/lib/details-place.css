@@ -8,5 +8,5 @@
 .tx-s{position:absolute;top:0;transform:translateX(-50%);white-space:pre}
 /* Over the white page, so the same in every theme */
 .mp-gh.ob{cursor:pointer;opacity:.62;background:rgba(37,70,232,.14);box-shadow:0 0 0 1px rgba(37,70,232,.6);border-radius:1px;touch-action:manipulation}.mp-gh .tx{color:#1a3fb0!important}.mp-gh.mp-no{opacity:.38;background:none;box-shadow:0 0 0 1px #777}.mp-gh.mp-no .tx{color:#444!important}
-@media(max-width:640px){.mp-box{max-height:36vh;padding:6px 8px 10px}.mp-go{flex-wrap:wrap}.mp-top{gap:2px 6px}.mp-top .lnk{padding:0 2px}.mp-top .btn{padding-inline:10px}.mp-top .pf{order:3;flex:1 0 100%}.mp-top .pf select{flex:1}.mp-top>b{flex:1 1 90px;font-size:16px;line-height:1.2}}
+@media(max-width:640px){.mp-box{max-height:36vh;padding:6px 8px 10px}.mp-go{flex-wrap:wrap}.mp-top{gap:2px 6px}.mp-top .lnk{padding:0 2px}.mp-top .btn{padding-inline:10px}.mp-top .pf{order:3;flex:1 0 100%}.mp-top .pf select{flex:1}html[data-size] .mp-ask{display:grid;grid-template-columns:minmax(0,1fr) auto}html[data-size] .mp-ask>:nth-child(2){grid-area:2/1;justify-self:start}html[data-size] .mp-ask>:nth-child(3){grid-area:2/2}html[data-size] .mp-ask>:nth-child(4){grid-area:1/2;justify-self:end}.mp-top>b{flex:1 1 90px;font-size:16px;line-height:1.2}}
 @media(max-height:480px){.mp-box{max-height:50vh}.ndg-low.mp-on .ed-bar{display:none}}

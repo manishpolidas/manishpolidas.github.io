@@ -89,7 +89,7 @@ function mount(root, tool) {
         s.js = await openJs(f.bytes);
         if (merge) chapters(s.js).then((c) => { s.chap = c; const was = lay.what; if (order.length !== 1 || order[0] !== s.id || kind() === was) return; if (front) draw(); else { lay.what = kind(); tell(); } }, () => {});
         for (let i = 0; i < f.pages; i++) list.push({ id: uid(), src: s.id, i, rot: 0, name: f.name });
-      } else if (f.type.startsWith("image/")) { try { const im = await createImageBitmap(f.file), k = Math.min(1, 300 / Math.max(im.width, im.height)); s.size = [im.width, im.height]; const c = canvasOf(im, im.width * k, im.height * k, "#fff"); im.close(); s.pics.set(0, c.toDataURL("image/jpeg", 0.8)); c.width = 0; /* the full photo is let go at once: 48 MB each for 12 megapixels */ list.push({ id: uid(), src: s.id, img: true, rot: 0, name: f.name }); } catch { toast(`This browser cannot read “${f.name}”.`); continue; } }
+      } else if (f.type.startsWith("image/")) { try { const im = await createImageBitmap(f.file), k = Math.min(1, 300 / Math.max(im.width, im.height)); s.size = [im.width, im.height]; const c = canvasOf(im, im.width * k, im.height * k, "#fff"); im.close(); s.pics.set(0, c.toDataURL("image/jpeg", 0.8)); c.width = 0; /* the full photo is let go at once: 48 MB each for 12 megapixels */ list.push({ id: uid(), src: s.id, img: true, rot: 0, name: f.name }); } catch { toast(`This browser cannot read “${f.name}”.${/hei[cf]/i.test(f.type + f.name) ? " Save it as a JPG first, or open this page in Safari." : ""}`); continue; } }
       srcs.set(s.id, s);
     }
     draw();

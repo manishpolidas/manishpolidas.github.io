@@ -15,7 +15,7 @@ function mount(root, tool) {
   const merge = tool.id === "merge-pdf", srcs = new Map();
   let list = [], sel = new Set(), last = -1, undo = [], drag = null, before = 0, order = [], more = false, up;
   let front = false, off = new Set(), lay = {}; // front sides: is it on, the parts whose empty page was taken away by hand, what settle() found
-  const grid = el("ol.thumbs", { "aria-label": "Pages", role: "listbox", "aria-multiselectable": "true" }), m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), info = el("span", { role: "status" });
+  const grid = el("ol.thumbs", { "aria-label": "Pages. Arrow keys move a page, Space picks it up, Delete takes it out", role: "listbox", "aria-multiselectable": "true" }), m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), info = el("span", { role: "status" });
   const dz = dropzone({ accept: ".pdf,image/*", multi: true, label: merge ? "Choose PDFs or photos" : "Choose a PDF", onfiles: add });
   const B = (label, pic, fn, off) => el("button", { type: "button", onclick: fn, disabled: !!off }, svg(PIC[pic]), label);
   const real = () => list.filter((p) => !p.auto), held = () => real().filter((p) => sel.has(p.id));
@@ -111,7 +111,7 @@ function mount(root, tool) {
   }
   function draw() {
     io.disconnect(); res.hidden = true;
-    const foc = document.activeElement?.dataset?.id;
+    const foc = document.activeElement?.dataset?.id, at = [...grid.children].indexOf(document.activeElement);
     settle();
     grid.replaceChildren(...list.map((p, i) => {
       const k = order.indexOf(p.src), [sx, sy] = SHADE[p.rot];
@@ -132,7 +132,7 @@ function mount(root, tool) {
       if (!p.auto) touch(li, p);
       io.observe(li); return li;
     }));
-    if (foc) grid.querySelector(`[data-id="${foc}"]`)?.focus();
+    if (foc) (grid.querySelector(`[data-id="${foc}"]`) || grid.children[Math.min(at, grid.children.length - 1)] || tile)?.focus();
     files.hidden = order.length < 2;
     files.replaceChildren(...order.map((id, k) => { const mv = (d) => { keep(); const o = [...order]; o.splice(k, 1); o.splice(k + d, 0, id); list = o.flatMap((s) => list.filter((p) => p.src === s)).concat(list.filter((p) => !p.src)); draw(); }; const s = srcs.get(id), n = el("li", { style: `--tc:${HUE[k % HUE.length]}` }, el("em", {}, letter(k)), el("span", {}, el("b", { title: s.name }, s.name), el("i", {}, plural(list.filter((p) => p.src === id).length, "page"))), el("button.ib", { type: "button", "aria-label": `Move ${s.name} earlier`, disabled: !k, onclick: () => mv(-1) }, "↑"), el("button.ib", { type: "button", "aria-label": `Move ${s.name} later`, disabled: k === order.length - 1, onclick: () => mv(1) }, "↓"), el("button.ib", { type: "button", "aria-label": `Remove ${s.name}`, onclick: () => { keep(); list = list.filter((p) => p.src !== id); draw(); } }, "×")); return n; }));
     mark();

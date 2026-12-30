@@ -1,6 +1,6 @@
 // Summaries, questions, translation and flashcards. Two engines: this device (nothing is sent) or Google Gemini with the user's own key.
 import { L, el, out, download, stem, plural, pages, UserError, esc } from "./core.js";
-import { fields, toast } from "./ui.js";
+import { fields, tellDone, toast } from "./ui.js";
 import { shell, choice, button, readDoc, sentences, terms, isStop, stemWord, WORD, showPage, copy, job, meter, safeMarkdown, put, reader, ocrNote } from "./kit.js";
 import { keeper } from "./revise.js";
 
@@ -177,7 +177,7 @@ const summarize = { mount(root) {
         const words = ps.reduce((a, p) => a + (p.t.match(WORD) || []).length, 0), kept = s.reduce((a, x) => a + (x.s.match(WORD) || []).length, 0);
         const md = `# Summary of ${f.name}\n\n## Key points\n\n${s.map((x) => `- ${x.s} (page ${x.n})`).join("\n")}\n\n## Key terms\n\n${k.map((x) => `- ${x.term}: ${plural(x.count, "time")}, page ${x.pages.slice(0, 8).join(", ")}`).join("\n")}\n`;
         put(res, verdict("Key points", `${plural(words, "word")} cut to ${kept.toLocaleString("en-IN")}`), el("ul.aipts", {}, s.map((x) => el("li", {}, x.s, " ", pageBtn(f, x.n)))),
-          k.length && el("h3", {}, "Key terms"), el("ul.aiterms", {}, k.map((x) => el("li", {}, el("b", {}, x.term), ` ${plural(x.count, "time")} `, x.pages.slice(0, 4).map((n) => pageBtn(f, n))))), savers(name, () => md, "Summary"));
+          k.length && el("h3", {}, "Key terms"), el("ul.aiterms", {}, k.map((x) => el("li", {}, el("b", {}, x.term), ` ${plural(x.count, "time")} `, x.pages.slice(0, 4).map((n) => pageBtn(f, n))))), savers(name, () => md, "Summary")); tellDone(res);
       } else {
         const box = el("div"); res.replaceChildren(verdict("Summary", "Written by Gemini. Check it against the pages it names."), box); progress(0.3, "Waiting for Gemini…");
         let n = 0; const show = async (t) => { const me = ++n, x = await safeMarkdown(t); if (me === n) box.replaceChildren(cites(x, f)); };

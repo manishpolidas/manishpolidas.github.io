@@ -6,6 +6,13 @@ import { $, el, intake, tryKey, size, download, zipAll, plural, UserError, stem,
 /** Set when this page is a tool inside a ZIP: the host object of zip-room.js. Files then come and go as objects, not through storage. */
 export const room = (() => { try { return (typeof window !== "undefined" && window.frameElement?.dataset.room && window.frameElement.room) || null; } catch { return null; } })();
 
+/* ---------- Words for a screen reader ---------- */
+const ear = typeof document === "undefined" ? null : el("p.vh", { role: "status" }); if (ear) document.body.append(ear);
+export function hear(t) { ear.textContent = ""; setTimeout(() => (ear.textContent = t), 80); }
+const adrift = () => !document.activeElement || document.activeElement === document.body;
+/** A result is there. The main button was switched off meanwhile and lost the focus, so it goes to the first line of the result, which is then read. Otherwise that line is only said. */
+export function tellDone(box) { const v = box.querySelector(".verdict"); if (!v) return; if (adrift()) { v.tabIndex = -1; v.focus({ preventScroll: true }); } else if (v.getAttribute("role") !== "alert") hear([...v.querySelectorAll("b,span:not(.vh)")].map((n) => n.textContent).join(". ")); }
+
 /* ---------- Messages and progress ---------- */
 /** act: {label, run} adds one button, and the message then stays for eight seconds. */
 export function toast(msg, act) {
@@ -129,7 +136,7 @@ export function meter({ stop: can = false } = {}) {
   };
   if (st) st.pressed = () => left?.off();
   return { box, get stopping() { return !!st?.off; }, set(p, t, end) { if (st?.off) throw new Stopped(); st?.start(); clear(); work(box); if (box.hidden) over(); note(p, t, end); box.hidden = false; box.classList.remove("bad"); bar.style.width = Math.round(Math.min(1, Math.max(0.02, p || 0)) * 100) + "%"; if (t) txt.textContent = t; }, done() { if (st?.off) throw new Stopped(); st?.end(); over(); clear(); stop(box); box.hidden = true; }, async fail(e, x, o = {}) {
-    const off = st?.end(); over(); clear(); stop(box); if (off || e?.name === "Stopped") { box.hidden = false; box.classList.remove("bad"); box.classList.add("st-end"); txt.textContent = o.say || STILL; if (o.acts) txt.after(el("div.fx.st-more", {}, o.acts)); st?.focus(); return; } const me = n; box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e); if (lost(e)) { txt.after(retry(parts.last, again2())); return; }
+    const off = st?.end(); over(); clear(); stop(box); if (off || e?.name === "Stopped") { box.hidden = false; box.classList.remove("bad"); box.classList.add("st-end"); txt.textContent = o.say || STILL; if (o.acts) txt.after(el("div.fx.st-more", {}, o.acts)); st?.focus(); return; } const me = n; box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e); st?.focus(); if (lost(e)) { txt.after(retry(parts.last, again2())); return; }
     const odd = /^That did not work/.test(txt.textContent), here = x === false ? null : x || pageNow(e), h = await help(); if (me !== n) return;
     const r = here && (await h?.remedy(e, here).catch(() => null)); if (me !== n) return;
     const bk = !r?.label && wayBack(); if (r) txt.textContent = r.say; else if (odd) txt.textContent = "That did not work on this file. Try it on another device or browser.";
@@ -151,7 +158,7 @@ const KINDS = [[/^(image\/|\.(jpe?g|jfif|png|webp|gif|bmp|svg|hei[cf]|avif|tiff?
 const words = (accept) => { const l = [...new Set(accept.split(",").map((a) => { a = a.trim().toLowerCase(); return KINDS.find(([r]) => r.test(a))?.[1] || a; }))]; return l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l.at(-1) : l[0]; };
 /** Drop zone. onfiles gets intake()'d files; locked PDFs have been asked about and opened. */
 export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small = false, raw = false }) {
-  const inp = el("input.vh", { type: "file", accept, multiple: multi, "aria-label": label || "Choose files" });
+  const inp = el("input.vh", { type: "file", accept, multiple: multi, "aria-label": label || "Choose files", tabindex: "-1" });
   const err = el("p.bad", { hidden: true, role: "alert" }), fixes = el("div.fx-list", { role: "alert" }), strip = el("div.fx-strip");
   const lab = label || (multi ? "Choose files" : "Choose a file");
   const btn = el("button.btn", { type: "button", onclick: () => inp.click() }, lab);
@@ -196,6 +203,7 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
       strip.replaceChildren(el("div", {}, rows.map((r) => el("div.fx", {}, el("span.bad", {}, r.say), r.label && wayOut(r, way(r))))), el("button.ib", { type: "button", "aria-label": "Close this message", onclick: () => strip.remove() }, "×")); host.prepend(strip); const at = strip.getBoundingClientRect(); if (at.top >= 0 && at.bottom < innerHeight * 0.7) return;
       toast(rows.map((x) => x.say).join(" "), r && { label: r.label, run: () => follow(r, way(r), btn) });
     };
+    if (got.length) hear(got.length > 1 ? `${plural(got.length, "file")} added.` : `“${got[0].name}” is open.`); if (adrift() && btn.offsetParent) btn.focus({ preventScroll: true });
     show(); Promise.resolve(loading).then(show, () => {}).then(trail);
   }
   // Once something is open, the main button of the page is the next step, so this one steps back.
@@ -388,7 +396,7 @@ export function results(box, outs, o = {}) {
   box.hidden = false; if (!own && !o.name && !o.again && (box.sig || (pdfs.length && choices(box)))) { box.late = lateMark(box, dl); box.sig ? box.late() : byFields(box); }
   if (!one && !room && "showDirectoryPicker" in window && !matchMedia("(pointer:coarse)").matches) import("./to-folder.js").then((m) => m.beside(dl, outs, wasSaved)).catch((e) => console.warn(e)); // "Save to a folder", where the browser can
   if (!room) { const x = { box, outs, o, dl }; took.watch ? took.watch(x) : import("./unsaved.js").then(() => took.watch(x)).catch((e) => console.warn(e)); }
-  bringUp(box);
+  bringUp(box); tellDone(box);
   if (room) document.dispatchEvent(new CustomEvent("pb-result", { detail: { box, outs, o } }));
 }
 

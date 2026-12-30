@@ -42,7 +42,7 @@ const letters = (s) => (s.match(/\p{L}/gu) || []).length;
 export const naming = {
   each: true, opts: [
     { id: "start", label: "The name starts with", type: "select", options: [["date", "The date in the paper"], ["num", "A number: 01, 02, 03"], ["none", "Nothing"]] },
-    { id: "main", label: "Then", type: "select", options: [["line", "The first line of the paper"], ["old", "The old name"], ["words", "Words you type"]] },
+    { id: "main", label: "The name goes on with", type: "select", options: [["line", "The first line of the paper"], ["old", "The old name"], ["words", "Words you type"]] },
     { id: "words", label: "Your words", type: "text", placeholder: "Invoice", show: (o) => o.main === "words" },
     { id: "form", label: "The date looks like", type: "select", options: [["words", "31 Mar 2026"], ["iso", "2026-03-31, sorts by date"]], show: (o) => o.start === "date" },
     { id: "order", label: "Dates such as 03/04/2026", type: "select", options: [["", "Leave out when not clear"], ["dmy", "Day first"], ["mdy", "Month first"]], show: (o) => o.start === "date" },
@@ -68,15 +68,15 @@ export const naming = {
 /* ---------- The list of files ---------- */
 /** How each file stands. o: {list: the <ol>, remove(file), save(outs, button)}. A lane: {f, st: wait | work | done | fail, say, outs, why, safe, note} */
 export function board(o) {
-  const lanes = new Map(), sum = el("p.small", { role: "status", hidden: true }); let files = [], joins = false, was = "";
+  const lanes = new Map(), sum = el("p.ys-sum", { role: "status", hidden: true }); let files = [], joins = false, was = "";
   const laneOf = (f) => { let l = lanes.get(f); if (!l) lanes.set(f, (l = { f, st: "wait" })); return l; };
   const what = (l) => (l.outs.length === 1 ? `${l.outs[0].name}, ${size(l.outs[0].blob.size)}` : `${plural(l.outs.length, "file")}, ${size(l.outs.reduce((a, x) => a + x.blob.size, 0))}`), made = (l) => !!l.outs?.length && l.outs.every((x) => x.blob);
-  const words = (l) => l.st === "work" ? l.say || "Working" : l.st === "done" ? (joins ? (api.tail === "done" ? "Put together" : "Ready to be put together") : "Done: " + what(l)) + (l.note ? ". " + l.note : "") : l.st === "fail" ? l.why : api.on ? "Waiting" : l.held ? "Not done yet" : l.f.pages ? plural(l.f.pages, "page") : "Turned into PDF first";
+  const words = (l) => l.st === "work" ? l.say || "Working" : l.st === "done" ? (joins ? (api.tail === "done" ? "Put together" : "Ready to be put together") : "Done: " + what(l)) + (l.note ? ". " + l.note : "") : l.st === "fail" ? "Failed. " + l.why : api.on ? "Waiting" : l.held ? "Not done yet" : l.f.pages ? plural(l.f.pages, "page") : "Turned into PDF first";
   function row(l) {
     const li = el("li"), say = el("i"), acts = el("span.ys-acts"), x = el("button.ib", { type: "button", "aria-label": "Remove " + l.f.name, onclick: () => o.remove(l.f) }, "×"); li.append(el("span", {}, el("b", { dir: "auto" }, l.f.name), say), acts, x); let st = "";
     l.paint = () => {
       const t = words(l); if (say.textContent !== t) say.textContent = t; x.disabled = l.st === "work" || (api.on && l.st !== "wait"); if (st === l.st) return; st = l.st; li.className = "ys-" + l.st; say.className = l.st === "fail" ? "bad" : "";
-      const get = l.st === "done" && made(l) ? ["Download", l.outs] : l.st === "fail" && l.safe?.outs.length ? [`Save it as after step ${l.safe.n}`, l.safe.outs] : null;
+      const get = l.st === "done" && made(l) ? [joins ? "Download this part" : "Download", l.outs] : l.st === "fail" && l.safe?.outs.length ? [`Download up to step ${l.safe.n}`, l.safe.outs] : null;
       acts.replaceChildren(...(get ? [el("button.btn.ghost.small", { type: "button", "aria-label": `${get[0]}: ${l.f.name}`, onclick: (e) => o.save(get[1], e.currentTarget) }, get[0])] : []));
     }; l.paint(); return li;
   }
@@ -85,7 +85,7 @@ export function board(o) {
     sum, on: false, tail: "", sig: null, laneOf, count, words, get lanes() { return files.map(laneOf); },
     /** Nothing is left to do with these files and steps. */
     get whole() { return files.length > 0 && count("done") === files.length && (!joins || api.tail === "done"); }, get begun() { return files.some((f) => laneOf(f).st !== "wait" || laneOf(f).held); },
-    set(l, join) { files = l; joins = join; for (const f of [...lanes.keys()]) if (!l.includes(f)) lanes.delete(f); o.list.replaceChildren(...api.lanes.map(row)); api.tell(); },
+    set(l, join) { files = l; joins = join; for (const f of [...lanes.keys()]) if (!l.includes(f)) lanes.delete(f); o.list.classList.toggle("ys-long", l.length > 8); o.list.replaceChildren(...api.lanes.map(row)); api.tell(); },
     clear() { lanes.clear(); api.tail = ""; api.sig = null; },
     paint(l) { l.paint?.(); api.tell(); },
     tell() { const n = files.length, d = count("done"), b = count("fail"), t = n > 1 && (api.on || api.begun) ? [`${d} of ${n} ${joins ? "ready" : "done"}`, b && `${b} failed`, n - d - b && `${n - d - b} to go`].filter(Boolean).join(", ") : ""; if (t !== was) sum.textContent = was = t; sum.hidden = !t; },
@@ -110,7 +110,7 @@ async function look(o) {
 /** The part of the page with the try. o: {files(), steps(): as for through() or a reason why not, toPdf(f, say), on(busy)}. Gives {box, draw()}. */
 export function trial(o) {
   const pick = el("select", { "aria-label": "File to try" }), m = meter({ stop: true }), list = el("ol.files.ys-try", { "aria-label": "What each step made" }), end = el("p.small", { role: "status" }), b = el("button.btn.ghost", { type: "button", onclick: run }, "Try the steps");
-  const box = el("section.step", { hidden: true }, el("h2", {}, "Try it on one file"), el("p.small", {}, "See what each step makes before all files run. Your files stay as they are."), el("p.acts.ys-pick", {}, pick, b), m.box, list, end); let files = [], sig = "";
+  const box = el("section.step", { hidden: true }, el("h2", {}, "Try it on one file"), el("p.small", {}, "See what each step makes before all files run. Your files stay as they are."), el("p.acts.ys-pick", {}, pick, b), m.box, list, end); let files = [], sig = "", trying = false, late = null; // late: what changed while a try runs, drawn after it
   const wipe = () => { list.replaceChildren(); end.textContent = ""; }; pick.onchange = wipe;
   async function show(name, outs, before) {
     const l = outs.filter(PDF), o = l[0] || outs[0], s = await look(o), all = outs.reduce((a, x) => a + x.blob.size, 0), many = outs.length > 1;
@@ -118,18 +118,19 @@ export function trial(o) {
   }
   async function run() {
     const steps = o.steps(); wipe(); if (typeof steps === "string") return m.fail(new UserError(steps), false); if (!steps) return;
-    const f = files[+pick.value]; o.on(true); b.disabled = pick.disabled = true; let was = 0, at = 0; const notes = [], total = steps.length + 1;
+    const f = files[+pick.value]; trying = true; o.on(true); b.disabled = pick.disabled = true; let was = 0, at = 0; const notes = [], total = steps.length + 1;
     try {
       m.set(0.02, "Working…"); const file = f ? await awake(f) : await sample(); let cur = [file];
       if (!file.pdf) { const r = await o.toPdf(file, (t) => m.set(0.05, t)); if (r.note) notes.push(r.note); cur = r.outs || r; }
       was = await show(file.pdf ? "Before the steps" : "As a PDF, before the steps", file.pdf ? [{ name: file.name, blob: new Blob([file.bytes], { type: "application/pdf" }) }] : cur);
       await through(cur, steps, { from: 0, nth: 1, of: 1, notes, say: (i, p, t) => { at = i; m.set((i + 1 + p) / total, `Step ${i + 1}, ${steps[i].name}: ${t}`.replace(/: $/, "")); }, async made(i, outs) { was = await show(`${i + 1}. ${steps[i].name}`, outs, was); } });
-      m.done(); end.textContent = ["That worked. Nothing was saved, and the other files have not run yet.", steps.some((s) => s.id === "merge") && "With one file there is nothing to put together, so that step changes nothing here.", ...new Set(notes)].filter(Boolean).join(" ");
+      m.done(); end.textContent = [files.length > 1 || (files.length && !f) ? "That worked. Nothing was saved, and your files have not run yet." : "That worked. Nothing was saved.", steps.some((s) => s.id === "merge") && "With one file there is nothing to put together, so that step changes nothing here.", ...new Set(notes)].filter(Boolean).join(" ");
     } catch (e) { const off = m.stopping || e?.name === "Stopped"; if (!off) list.append(el("li", {}, el("div.ys-pic", {}, el("span", { "aria-hidden": "true" }, "×")), el("span", {}, el("b", {}, `${at + 1}. ${steps[at].name}`), el("i.bad", {}, errorText(e))))); off ? m.fail(e, false) : m.fail(new UserError("The try ended at the step below."), false); }
-    b.disabled = pick.disabled = false; o.on(false);
+    b.disabled = pick.disabled = trying = false; o.on(false); if (late) draw(...late);
   }
-  return { box, busy(on) { b.disabled = on; }, draw(show2, now) {
-    const l = o.files(); box.hidden = !show2; if (l.length !== files.length || l.some((f, i) => f !== files[i])) { const was = files[+pick.value], k = l.indexOf(was); files = [...l]; pick.replaceChildren(...files.map((f, i) => el("option", { value: String(i) }, f.name)), el("option", { value: "-1" }, "A sample page")); pick.value = k >= 0 ? String(k) : files.length ? "0" : "-1"; if (k < 0) wipe(); } else if (!pick.options.length) pick.append(el("option", { value: "-1" }, "A sample page"));
+  function draw(show2, now) {
+    if (trying) return void (late = [show2, now]); late = null; const l = o.files(); box.hidden = !show2; if (l.length !== files.length || l.some((f, i) => f !== files[i])) { const was = files[+pick.value], k = l.indexOf(was); files = [...l]; pick.replaceChildren(...files.map((f, i) => el("option", { value: String(i) }, f.name)), el("option", { value: "-1" }, "A sample page")); const kept = !was && list.childElementCount; pick.value = k >= 0 ? String(k) : files.length && !kept ? "0" : "-1"; if (k < 0 && !kept) wipe(); } else if (!pick.options.length) pick.append(el("option", { value: "-1" }, "A sample page"));
     if (now !== sig) { sig = now; if (!b.disabled) { wipe(); m.box.hidden = true; } }
-  } };
+  }
+  return { box, busy(on) { b.disabled = on; }, draw };
 }

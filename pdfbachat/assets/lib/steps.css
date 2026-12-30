@@ -27,10 +27,18 @@
 .ys-top .ys-b b::before{content:"★ "/""}
 .ys-pin[aria-pressed=true]{color:var(--sunT)}
 @media(max-width:759px){.ys-own li>.btn:first-child{flex-basis:calc(100% - 116px)}}
-.ys-pile{max-height:480px;overflow:auto;overscroll-behavior:auto}
+.ys-pile.ys-long{max-height:480px;overflow:auto;overscroll-behavior:auto}
+.ys-sum{margin:14px 0 0;font-size:16px;font-weight:700}.ys-kind{margin:16px 0 8px;font-size:16px;line-height:1.3}.ys-kind[hidden]{display:none}.ys-kind+.ys-own{margin-top:0}
 .ys-acts:empty{display:none}.files .ys-acts{flex:none}.ys-pile i.bad{color:var(--red)}
 .ys-work{background:var(--bg)}
 .ys-pick select{flex:1 1 200px;min-width:0;max-width:420px;min-height:44px}
 .ys-try .ys-pic{flex:none;width:112px;min-height:72px;display:grid;place-items:center;border:1px solid var(--hair);background:var(--bg);font-size:14px;font-weight:600}.ys-try .ys-pic img{display:block;width:100%;height:auto;max-height:170px;object-fit:contain;background:#fff}.files .ys-pic span{flex:none}
 .ys-look{margin:10px 0 0;padding-inline-start:24px}.ys-look li{margin:8px 0}.ys-look p{margin:2px 0 0}
 @media(max-width:480px){.ys-pile li{flex-wrap:wrap}.ys-pile li>span:first-child{flex:1 1 calc(100% - 60px)}.ys-pile .ys-acts{order:3}.ys-try .ys-pic{width:84px}}
+/* The next thing to press is the yellow one: Go on after a pause, Try again after a failure. */
+.run .btn.ys-main{flex:1 1 auto;min-height:58px;border-color:var(--sun);border-radius:14px;background:var(--sun);color:var(--onSun);font-size:20px;font-weight:800}
+.run .btn.ys-side{flex:0 1 auto;border:1.5px solid var(--ink);background:var(--face);color:var(--ink);font-size:16px;font-weight:600}
+@media(min-width:760px){.ys-set .fld:has(>select:last-child){grid-template-columns:minmax(0,1fr) fit-content(50%)}.ys-set .fld>select{min-width:200px;field-sizing:content}}
+@media(max-width:759px){.ys-own li{gap:6px 8px}.ys-own label{flex:1 1 auto}}
+.ys-try li{gap:14px}
+@media(max-width:480px){.run .btn.ys-main{padding:0 10px;font-size:18px}.run .btn.ys-side{padding:0 12px}}

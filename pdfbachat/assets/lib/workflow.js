@@ -52,17 +52,17 @@ async function mount(root, tool, all) {
   let steps = [], files = [], name = "", auto = false, folded = false, running = false, turn = 0; const held = []; // name: the saved recipe these steps came from
   const nm = (id) => own[id]?.name || all.find((t) => t.id === id)?.name || id;
   const def = async (id) => own[id] || load(id);
-  const ol = el("ol.files"), fl = el("ol.files.ys-pile"), m = meter({ stop: true }), res = el("div.plate.out.ys-res", { hidden: true, tabindex: "-1", role: "group", "aria-label": "Result" }), rec = el("div.tools"), mineL = el("ul.ys-own");
+  const ol = el("ol.files.ys-set"), fl = el("ol.files.ys-pile"), m = meter({ stop: true }), res = el("div.plate.out.ys-res", { hidden: true, tabindex: "-1", role: "group", "aria-label": "Result" }), rec = el("div.tools"), mineL = el("ul.ys-own"), mineH = el("h3.ys-kind", {}, "Your recipes");
   const add = el("select", { "aria-label": "Add a step" }, el("option", { value: "" }, "Add a step…"), el("optgroup", { label: "Change the PDF" }, [...Object.keys(own), ...mid].map((i) => el("option", { value: i }, nm(i)))), el("optgroup", { label: "Finish with" }, end.map((i) => el("option", { value: i }, nm(i)))));
   add.onchange = async () => { const v = add.value; add.value = ""; if (!v) return; const s = await make(v); if (s) { steps.push(s); draw(); } else toast(`${nm(v)} cannot run in a workflow.`); };
   const dz = dropzone({ accept: ACCEPT, multi: true, onfiles: (f) => { files.push(...f); rest(files); drawFiles(); } });
   const mineB = el("button.btn.ghost.small", { type: "button", onclick: async () => { const fs = await fromMine({ takes: ACCEPT }); if (fs) await dz.take(fs); } }, "From My papers"), mineP = el("p.acts", { hidden: true }, mineB); onMine((n) => (mineP.hidden = !n));
   const go = el("button.btn", { type: "button", onclick: () => run() }, "Run workflow"), hold = el("button.btn.ghost", { type: "button", hidden: true, onclick: () => pause() }, "Pause"), more = el("button.btn.ghost", { type: "button", hidden: true, onclick: () => run({ only: true }) }, "Try again");
   const P = board({ list: fl, remove(f) { const i = files.indexOf(f); if (i < 0) return; files.splice(i, 1); drawFiles(); ($("button:not(:disabled)", fl.children[Math.min(i, files.length - 1)]) || $("button", dz.box)).focus({ preventScroll: true }); }, save(outs, b) { for (const o of outs) saveAs(o); outs.forEach((o) => took.add(o.blob)); took.say?.(b); } });
-  let paused = false, goOn = null; // goOn: ends the wait of a pause
+  let paused = false, goOn = null, share = 0.02; const SOON = "Pauses after the step it is doing now."; // goOn: ends the wait of a pause. share: how far the run is
   const saveB = el("button.lnk", { type: "button", onclick: keep }, "Save this recipe");
   const pick = el("input.vh", { type: "file", accept: ".json,application/json", tabindex: "-1", "aria-hidden": "true", onchange: () => { const f = pick.files[0]; pick.value = ""; if (f) look(f); } }), openB = el("button.lnk", { type: "button", onclick: () => pick.click() }, "Open a recipe file");
-  const gone = el("p.note", { role: "status", hidden: true }), got = el("summary.small"), how = el("div"), end1 = el("details.ys-how", { hidden: true }, got, how), h1 = el("h2", { tabindex: "-1" }, "1. Steps"), full = el("div", {}, el("p.small", {}, "Start from a recipe, or add your own steps."), rec, mineL, gone, ol, end1, el("p.acts", {}, add), el("p.acts", {}, saveB, openB, pick)), line = el("div", { hidden: true });
+  const gone = el("p.note", { role: "status", hidden: true }), got = el("summary.small"), how = el("div"), end1 = el("details.ys-how", { hidden: true }, got, how), h1 = el("h2", { tabindex: "-1" }, "1. Steps"), full = el("div", {}, el("p.small", {}, "Start from a recipe, or add your own steps."), mineH, mineL, el("h3.ys-kind", {}, "Ready-made"), rec, gone, ol, end1, el("p.acts", {}, add), el("p.acts", {}, saveB, openB, pick)), line = el("div", { hidden: true });
   const first = el("section.step", {}, h1, line, full); trackLate(res, first, () => asWords(steps.map((s) => [s.id, s.f.val])));
   const T = trial({ files: () => files, steps: () => { const n = missing(); return n ? n + "." : ready(); }, toPdf: (f, say) => { say(`Turning ${f.name} into PDF`); return asPdf(f, () => say(`Turning ${f.name} into PDF`)); }, on(x) { running = x; face(); } });
   root.append(el("div.plate.work", {}, first, el("section.step", {}, el("h2", {}, "2. Your files"), el("p.small", {}, "Word, Excel, pictures and text files are turned into PDF first."), dz.box, mineP, P.sum, fl), T.box, el("section.step.run", {}, el("p.acts", {}, go, more, hold), m.box)), res);
@@ -85,18 +85,18 @@ async function mount(root, tool, all) {
   const ready = () => steps.map((s) => ({ id: s.id, d: s.d, name: nm(s.id), val: { ...s.f.val } })), joins = () => steps.some((s) => JOINS.test(s.id));
   function drawFiles() { P.set(files, joins()); fresh(); face(); busy(files.length > 0); }
   /** Other steps or choices than those of the last run: what each file stood at counts no more. Results that are there stay, and say so. */
-  function fresh() { const s = res.sig(); if (!running && P.sig && P.sig !== s) { P.clear(); P.set(files, joins()); m.box.hidden = true; face(); } T.draw(steps.length > 0 && late() < 0, s); }
+  function fresh() { const s = res.sig(); if (!running && P.sig && P.sig !== s) { P.clear(); P.set(files, joins()); m.box.hidden = true; face(); } T.draw(steps.length > 0 && late() < 0 && !P.on && !P.begun, s); } // a try is for before the run
   function tell() {
     if (!steps.length) return; const g = gives(steps); got.textContent = `You get: ${g}.`;
     how.replaceChildren(...[["Files it takes", "PDF, Word, Excel, PowerPoint, pictures, text, CSV, web pages, Markdown and EPUB. All but PDF are turned into PDF first."], ["What is done, in this order", steps.map((s) => nm(s.id)).join(", then ") + "."], ["What comes out", `${g[0].toUpperCase() + g.slice(1)}.${steps.some((s) => (s.id === "ocr-pdf" && s.f.val.txt) || (s.id === "pdf-to-markdown" && s.f.val.pics)) ? " The extra files you ticked in a step come with it." : ""} More than one file can be saved together as a ZIP.`], ["Your own files", "They stay as they are. You get new copies."], ["If a step fails", "The other files go on, and you see why it failed. What the steps before it made can still be saved."]].map(([h, p]) => el("p.small", {}, el("b", {}, h + ": "), p)));
   }
   const face = () => {
-    const bad = P.count("fail"), todo = P.count("wait"), cont = !P.whole && P.begun && P.sig === res.sig(); go.disabled = running || !steps.length || !files.length || late() >= 0; go.hidden = P.on; hold.hidden = !P.on; hold.textContent = paused ? "Go on" : "Pause";
-    go.textContent = !cont ? "Run workflow" : todo ? `Go on with ${plural(todo, "file")}` : bad && bad < files.length ? "Go on without the failed" : bad ? "Run again" : "Go on"; more.hidden = running || !cont || !bad || bad === files.length; more.textContent = bad > 1 ? `Try again: ${bad} failed` : "Try again: 1 failed"; if (cont && !todo && bad && bad < files.length && !joins()) go.textContent = "Run all again"; T.busy(running);
+    const bad = P.count("fail"), todo = P.count("wait"), cont = !P.whole && P.begun && P.sig === res.sig(); go.disabled = running || !steps.length || !files.length || late() >= 0; go.hidden = P.on; hold.hidden = !P.on; hold.textContent = paused ? "Go on" : "Pause"; hold.classList.toggle("ys-main", paused);
+    go.textContent = !cont ? (P.whole ? "Run again" : "Run workflow") : todo ? `Go on with ${plural(todo, "file")}` : bad && bad < files.length ? "Go on without the failed" : bad ? "Run again" : "Go on"; more.hidden = running || !cont || !bad || bad === files.length; more.textContent = bad > 1 ? `Try again: ${bad} failed` : "Try again: 1 failed"; if (cont && !todo && bad && bad < files.length && !joins()) go.textContent = "Run all again"; const again = !more.hidden && go.textContent === "Run all again"; more.classList.toggle("ys-main", again); go.classList.toggle("ys-side", again); T.busy(running);
   };
   function pause() {
     if (paused) { paused = false; goOn?.(); goOn = null; return face(); }
-    paused = true; hold.textContent = "Go on"; toast("Pauses after the step it is doing now.");
+    paused = true; face(); m.set(share, SOON); // not as a toast: on a phone that lies on this very button
   }
   /** Puts a whole recipe in place. Steps whose tool is gone are left out, and that is said. */
   async function use(list, from = "") {
@@ -118,7 +118,7 @@ async function mount(root, tool, all) {
   }
   function recs() {
     rec.replaceChildren(...Object.entries(recipes).map(([n, l]) => el("button.btn.ghost.small", { type: "button", onclick: () => use(l) }, n)));
-    const all = read(), mine = pinsFirst(Object.keys(all)).map((n) => [n, all[n]]); mineL.hidden = !mine.length;
+    const all = read(), mine = pinsFirst(Object.keys(all)).map((n) => [n, all[n]]); mineL.hidden = mineH.hidden = !mine.length;
     mineL.replaceChildren(...mine.map(([n, l]) => el("li", {}, el("button.btn.ghost.small", { type: "button", onclick: () => use(l, n) }, el("span", { dir: "auto" }, n)), el("label", {}, el("input", { type: "checkbox", checked: shown(n), "aria-label": `Show ${n} on the desk`, onchange: (e) => show(n, e.target.checked) }), "Show on the desk"), el("button.btn.ghost.small", { type: "button", "aria-label": `Copy ${n}`, onclick: () => copy(n, l) }, "Copy"), el("button.btn.ghost.small", { type: "button", "aria-label": `Save ${n} as a file`, onclick: () => give(n, l) }, "Save as a file"), el("button.ib.ys-pin", { type: "button", "aria-pressed": String(pinned(n)), "aria-label": `Pin ${n}`, title: "Pinned recipes come first, here and on the desk", onclick: () => { if (!pin(n, !pinned(n))) return toast("This browser did not keep that."); recs(); [...mineL.querySelectorAll(".ys-pin")].find((b) => b.getAttribute("aria-label") === `Pin ${n}`)?.focus(); } }, pinned(n) ? "★" : "☆"), el("button.ib", { type: "button", "aria-label": `Forget recipe ${n}`, onclick: () => { const back = forget(n); recs(); ($("button", mineL) || $("button", rec)).focus(); toast("Removed.", { label: "Undo", run: () => { back(); recs(); } }); } }, "×"))));
   }
   /** This name with "copy" behind it, one that no saved recipe has. */
@@ -170,11 +170,11 @@ async function mount(root, tool, all) {
     const list = ready(), sig = res.sig(), at = list.findIndex((s) => JOINS.test(s.id)), first = at < 0 ? list : list.slice(0, at), last = at < 0 ? [] : list.slice(at), idle = () => P.lanes.some((l) => l.st === "wait");
     if (P.sig !== sig || P.whole || (!only && P.count("fail") === files.length) || (!only && at < 0 && !idle())) P.clear(); P.sig = sig; const skip = !only && at >= 0 && P.begun && !idle(); // skip: the failed ones are left out on purpose
     if (only) for (const l of P.lanes) if (l.st === "fail") l.st = "wait"; const some = only && new Set(P.lanes.filter((l) => l.st === "wait" && l.why)); for (const l of P.lanes) { l.held = false; if (l.st !== "fail") l.why = ""; }
-    running = P.on = true; paused = false; P.set(files, at >= 0); const hot = document.activeElement; face(); if (hot === go || hot === more) hold.focus({ preventScroll: true }); res.hidden = true; res.used = sig; if (name) used(name);
-    const got = first.map(() => new Map()), size0 = files.length === 1 ? files[0].size : 0, notes = []; let k = 0, share = 0.02, safe = null, cur = null;
+    running = P.on = true; paused = false; P.set(files, at >= 0); fresh(); const hot = document.activeElement; face(); if (hot === go || hot === more) hold.focus({ preventScroll: true }); res.hidden = true; res.used = sig; if (name) used(name);
+    const got = first.map(() => new Map()), size0 = files.length === 1 ? files[0].size : 0, notes = []; share = 0.02; let k = 0, safe = null, cur = null;
     const next = () => P.lanes.find((l) => l.st === "wait" && (!some || some.has(l))), total = () => k + P.lanes.filter((l) => l.st === "work" || (l.st === "wait" && (!some || some.has(l)))).length + last.length;
-    const gate = async () => { if (!paused) return; m.set(share, "Paused. What is done can be saved from the list."); await until(new Promise((r) => (goOn = r))); };
-    const set = (p, t, end) => m.set((share = Math.max(0.02, p)), t, end);
+    const gate = async () => { if (!paused) return; const l = cur; if (l) { l.say = "Paused"; P.paint(l); } m.set(share, P.count("done") && at < 0 ? "Paused. What is done can be saved from the list." : "Paused."); await until(new Promise((r) => (goOn = r))); };
+    const set = (p, t, end) => m.set((share = Math.max(0.02, p)), paused ? SOON : t, end);
     try {
       set(0, "Working…");
       for (let l; (l = next()); k++) {

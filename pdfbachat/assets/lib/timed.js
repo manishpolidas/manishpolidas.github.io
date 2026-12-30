@@ -25,13 +25,13 @@ const ALL = /^(\*|all|bonus|everybody|withdrawn|dropped|cancelled)$/i;
 /** Text of a key -> {key: for each question null, "*" (everybody gets it), a list of choices, or the number as text; bad: places not understood; extra: numbers this paper does not have; over: more answers than questions}. */
 export function readAnswers(text, S) {
   const ps = partsOf(S), nos = names(S).map((x) => x.no), key = Array(nos.length).fill(null), bad = new Set(), extra = [], list = signs(S), res = { key, bad, extra, over: 0 };
-  const lines = String(text || "").split(/\n/).map(flat).filter(Boolean), t = lines.join("\n"); if (!t) return res;
+  const lines = String(text || "").split(/\n/).map(flat).map((l) => (S.kind === "own" ? l : l.replace(/\b(?:Q(?:ues(?:tion)?)?|Ans(?:wer)?)\b\.? ?(?:No\.? ?)?(?=\d)|\bQ(?=\d)/gi, ""))).filter(Boolean), t = lines.join("\n"); if (!t) return res;
   if (SIGNS[S.kind] && !t.includes("*")) { const r = readKey(t, ps, S.c, S.kind); if (!r.bad) { r.ans.forEach((v, i) => { if (v >= 0) key[i] = [v]; }); return res; } } // a clean key; the rest is for keys with a slip in them
   let last = -1; const seen = new Set();
   const put = (no, v) => { let at = nos.indexOf(no, last + 1); if (at < 0) at = nos.findIndex((n, k) => n === no && !seen.has(k)); if (at < 0) { at = nos.indexOf(no); if (at < 0) return void extra.push(no); if (v === undefined || JSON.stringify(v) !== JSON.stringify(key[at])) { bad.add(at); key[at] = null; } return; } seen.add(at); last = at; if (v === undefined) bad.add(at); else key[at] = v; }; // twice with two answers: not clear
   const row = (l) => { l.length > nos.length ? (res.over = l.length) : l.forEach((v, i) => (v === undefined ? bad.add(i) : (key[i] = v))); return res; };
   if (S.kind === "num") {
-    const ls = lines.flatMap((l) => l.split(";")).map((l) => l.trim()).filter(Boolean), ms = ls.map((l) => l.match(/^\(?(\d{1,3})(?:\)?\s*[):=]\s*|\.\s+|\s+|,\s+)(.*)$/)), val = (s) => (ALL.test(s) ? "*" : !s || s === "-" ? null : numbers(s).length || between(s) ? s : undefined);
+    const ls = lines.flatMap((l) => l.split(";")).map((l) => l.trim()).filter(Boolean), ms = ls.map((l) => l.match(/^\(?(\d{1,3})(?:\)?\s*[):=]\s*|\.\s+|\s+|,\s+)(.*)$/)), val = (s) => (ALL.test(s) ? "*" : !s || s === "-" ? null : s.split(/ or |\|/i).every((k) => numbers(k).length || between(k)) ? s : undefined);
     if (ms.some(Boolean)) { ls.forEach((l, i) => { if (ms[i]) put(+ms[i][1], val(ms[i][2].trim())); else extra.push(`“${l.slice(0, 20)}”`); }); return res; }
     return row(ls.map(val));
   }
@@ -226,7 +226,7 @@ function mount(root) {
     let two = null; const mid = (t) => { const r = scr.getBoundingClientRect(); return [Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY), (t[0].clientX + t[1].clientX) / 2 - r.left, (t[0].clientY + t[1].clientY) / 2 - r.top]; };
     scr.addEventListener("touchstart", (e) => { if (e.touches.length === 2) two = { d: mid(e.touches)[0], z: zoom }; }, { passive: true }); scr.addEventListener("touchmove", (e) => { if (e.touches.length !== 2 || !two) return; e.preventDefault(); const [d, x, y] = mid(e.touches); size((two.z * d) / (two.d || 1), x, y); }, { passive: false }); scr.addEventListener("touchend", (e) => { if (e.touches.length < 2) two = null; });
     scr.addEventListener("wheel", (e) => { if (!e.ctrlKey) return; e.preventDefault(); const r = scr.getBoundingClientRect(); size(zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
-    let ready = false; (async () => { for (let i = 0; i < pages; i++) { try { const v = (await doc.getPage(i + 1)).getViewport({ scale: 1 }); sheets[i].style.aspectRatio = `${v.width} / ${v.height}`; } catch (e) { console.warn(e); } if (gone) return; } sheets.forEach((s) => eye.observe(s)); const p = look ? S.spot[at] || S.pos : S.pos; if (p) jump(p); ready = true; })();
+    let ready = false; const from = look && (S.spot[at] || S.pos); (async () => { for (let i = 0; i < pages; i++) { try { const v = (await doc.getPage(i + 1)).getViewport({ scale: 1 }); sheets[i].style.aspectRatio = `${v.width} / ${v.height}`; } catch (e) { console.warn(e); } if (gone) return; } sheets.forEach((s) => eye.observe(s)); const p = look ? from : S.pos; if (p) jump(p); ready = true; })();
     const ro = new ResizeObserver(() => { if (W && abs(W - scr.clientWidth) > 1 && ready) { const p = S.pos; if (p) jump(p); } W = scr.clientWidth; redraw(); if (!look) paint(); }); ro.observe(scr); scr.addEventListener("scroll", () => { if (ready && !look && W === scr.clientWidth) S.pos = spotNow(); }, { passive: true });
     /* Keys */
     function onkey(e) {

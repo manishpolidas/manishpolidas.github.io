@@ -92,7 +92,7 @@ async function readPage(v, p) {
   const { items: its } = await items(p.js, { fontsInfo: v.n <= 30 }), vp = p.js.getViewport({ scale: 1 }), T = vp.transform, at = (x, y) => [T[0] * x + T[2] * y + T[4], T[1] * x + T[3] * y + T[5]];
   if (its.length) await exact(p.js, its);
   for (const a of await p.js.getAnnotations().catch(() => [])) {
-    const s = a.subtype === "Widget" && !a.checkBox && !a.radioButton ? [].concat(a.fieldValue ?? "").join(" ") : a.subtype === "FreeText" ? a.contentsObj?.str : ""; if (!s || typeof s !== "string") continue;
+    const s = a.subtype === "Widget" && !a.password && !a.checkBox && !a.radioButton ? [].concat(a.fieldValue ?? "").join(" ") : a.subtype === "FreeText" ? a.contentsObj?.str : ""; if (!s || typeof s !== "string") continue;
     const [x0, y0] = at(a.rect[0], a.rect[1]), [x1, y1] = at(a.rect[2], a.rect[3]), box = { x: Math.min(x0, x1), y: Math.min(y0, y1), w: Math.abs(x1 - x0), h: Math.abs(y1 - y0) };
     s.split(/\r\n?|\n/).forEach((l) => l.trim() && its.push({ s: l, ...box, y: box.y + box.h * 0.75, size: Math.min(box.h * 0.7, 12), ang: 0, fam: "sans", box }));
   }
@@ -127,7 +127,10 @@ export async function flatten(v, { boxes, gone, dpi, text, color, label, progres
   })());
   for (const p of v.pages) {
     progress?.(p.i / v.n, `Redrawing page ${p.i + 1} of ${v.n}`);
-    const c = await render(p.js, { scale: dpi / 72 }), g = c.getContext("2d"), k = c.scale, bs = boxes(p), burnt = [];
+    const c = await render(p.js, { scale: dpi / 72 }), g = c.getContext("2d"), k = c.scale, bs = boxes(p), burnt = [], iw = c.width, ih = c.height, px = text && p.lay ? g.getImageData(0, 0, iw, ih).data : null;
+    // Is there ink in this part of the page? Words that cannot be seen (under an old box, white on white, on a layer that is off, outside the page) must not come along as text.
+    const ink = (q) => { const X = q.map((t) => t[0] * k), Y = q.map((t) => t[1] * k), x1 = Math.min(iw - 1, Math.floor(Math.max(...X))), y1 = Math.min(ih - 1, Math.floor(Math.max(...Y))); let lo = 255, hi = 0; for (let y = Math.max(0, Math.ceil(Math.min(...Y))); y <= y1; y++) for (let x = Math.max(0, Math.ceil(Math.min(...X))); x <= x1; x++) { const j = (y * iw + x) * 4, l = (px[j] * 3 + px[j + 1] * 6 + px[j + 2]) / 10; if (l < lo) lo = l; if (l > hi) hi = l; } return hi - lo > 24; };
+    const visible = (a, b) => { for (let n = a; n < b; n++) { const [i, j] = p.lay.chars[n] || []; if (!i || i.ocr || !/[\p{L}\p{N}]/u.test(i.s[j])) continue; if (i.box) { const { x, y, w, h } = i.box; if (!ink([[x + w * 0.02 + 2, y + h * 0.15 + 1], [x + w * 0.98 - 2, y + h * 0.85 - 1]])) return false; continue; } const [l0, l1] = i.span(j, j + 1), e = i.size * 0.1, t = (i.ang * Math.PI) / 180, C = Math.cos(t), S = Math.sin(t); if (!ink([[l0 - e, -0.48], [l1 + e, -0.48], [l0 - e, -0.06], [l1 + e, -0.06]].map(([u, v]) => [i.x + u * C - v * i.size * S, i.y + u * S + v * i.size * C]))) return false; } return true; };
     for (const b of bs) {
       let q = { x0: b.x * k, y0: b.y * k, x1: (b.x + b.w) * k, y1: (b.y + b.h) * k }; if (b.axis) q = clear(g, q, c.width, c.height, b.pd * k, b.i.size * k, b.axis === 2);
       q = { x0: Math.max(0, Math.floor(q.x0)), y0: Math.max(0, Math.floor(q.y0)), x1: Math.min(c.width, Math.ceil(q.x1)), y1: Math.min(c.height, Math.ceil(q.y1)), hit: !!b.i }; if (q.x1 > q.x0 && q.y1 > q.y0) burnt.push(q);
@@ -139,7 +142,7 @@ export async function flatten(v, { boxes, gone, dpi, text, color, label, progres
     if (text && p.lay) {
       const out = gone(p), no = burnt.map((q) => ({ x: q.x0 / k, y: q.y0 / k, w: (q.x1 - q.x0) / k, h: (q.y1 - q.y0) / k, hit: q.hit })).concat(bs), f2 = (n) => +n.toFixed(2); let s = "";
       for (const m of p.lay.text.matchAll(/\S+/g)) {
-        const a = m.index, b = a + m[0].length; if (out.some(([x, y]) => a < y && x < b)) continue; if (around(p, a, b).some((r) => { const e = r.i.size * 0.12, s = { x: r.x + e, y: r.y + e, w: r.w - 2 * e, h: r.h - 2 * e }; return no.some((q) => meets(q.i || q.hit ? s : r, q)); })) continue; if (/[\ud800-\udfff]/.test(m[0])) continue;
+        const a = m.index, b = a + m[0].length; if (out.some(([x, y]) => a < y && x < b)) continue; if (around(p, a, b).some((r) => { const e = r.i.size * 0.12, s = { x: r.x + e, y: r.y + e, w: r.w - 2 * e, h: r.h - 2 * e }; return no.some((q) => meets(q.i || q.hit ? s : r, q)); })) continue; if (/[\ud800-\udfff]/.test(m[0]) || !visible(a, b)) continue;
         const [i, k0] = p.lay.chars[a], [j, k1] = p.lay.chars[b - 1], [l0, l1] = i.span(k0, i === j ? k1 + 1 : i.s.length), x0 = i.box && !i.ocr ? 2 : l0, t = (i.ang * Math.PI) / 180, cs = Math.cos(t), sn = Math.sin(t), end = i === j ? l1 : (j.x - i.x) * cs + (j.y - i.y) * sn + j.span(0, k1 + 1)[1], wd = Math.max(0.5, end - x0);
         s += `/T ${f2(i.size)} Tf ${f2((wd / (m[0].length * 0.5 * i.size)) * 100)} Tz ${f2(cs)} ${f2(-sn)} ${f2(sn)} ${f2(cs)} ${f2(i.x + x0 * cs)} ${f2(p.h - i.y - x0 * sn)} Tm <${[...(hasRtl(m[0]) ? asDrawn(m[0]) : m[0])].map((h) => h.charCodeAt(0).toString(16).padStart(4, "0")).join("")}> Tj\n`;
       }

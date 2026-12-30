@@ -105,7 +105,7 @@ const excelToPdf = {
         const room = usable(pg), scale = o.fit === "full" ? 1 : Math.min(1, Math.max(0.3, room / (s.width + 2))); if (o.fit !== "full" && s.width * 0.45 > room) tiny = true;
         for (const [k, b] of s.html({ grid: o.grid, repeat: o.repeat, wrap: o.wrap, max: room / scale + 1 }).entries()) await addHtml(doc, (o.names && !k ? `<p style="font:bold 12pt Arial;margin:0 0 6pt">${esc(s.name)}</p>` : "") + b.html, { ...pg, footer: null, scale, progress: (p, t) => progress((i + p) / list.length, `${s.name}: ${t}`) });
       }
-      return { outs: [out(pdfName(file.name), await save(doc, pg.footer, pg.margin))], note: [left(d.missing), tiny && "Some sheets are very wide, so their text is small. Pick a larger page or “Keep size, use more pages”."].filter(Boolean).join(" ") };
+      return { outs: [out(pdfName(file.name), await save(doc, pg.footer, pg.margin))], note: [left(d.missing), d.dry && `${plural(d.dry, "formula")} in this file ${d.dry === 1 ? "has" : "have"} no saved result, so ${d.dry === 1 ? "that cell is" : "those cells are"} empty here. Open the file in Excel or another spreadsheet program, save it, and try again.`, tiny && "Some sheets are very wide, so their text is small. Pick a larger page or “Keep size, use more pages”."].filter(Boolean).join(" ") };
     } finally { d.free(); }
   },
 };
@@ -185,7 +185,7 @@ const paste = (o) => ({ mount(root, tool) {
   const area = el("textarea", { rows: "12", placeholder: o.placeholder, "aria-label": o.label, spellcheck: !o.mono, style: o.mono ? "font-family:ui-monospace,Consolas,monospace;font-size:14px" : "" }), info = el("p.small", { role: "status" }), clear = el("button.lnk", { type: "button", onclick: () => { many = []; name = ""; area.value = ""; draw(); } }, "Clear");
   const view = o.preview && el("iframe", { sandbox: "", title: "Preview", style: "width:100%;height:420px;border:1px solid var(--rule);background:#fff;margin-top:14px" });
   const f = fields(o.opts, () => draw()), m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), go = el("button.btn", { type: "button", onclick: run }, "Make PDF");
-  const dz = dropzone({ accept: o.accept, multi: true, small: true, label: "Open files", onfiles: async (fs) => { const { decode } = await office(); const t = fs.map((x) => ({ name: x.name, text: decode(x.bytes) })); if (t.length === 1) { many = []; name = t[0].name; area.value = t[0].text; } else many = t; draw(); } });
+  const dz = dropzone({ accept: o.accept, multi: true, small: true, label: "Open files", onfiles: async (fs) => { const { decode } = await office(); const all = fs.map((x) => ({ name: x.name, text: decode(x.bytes) })), t = all.filter((x) => x.text.trim()), no = all.filter((x) => !x.text.trim()); if (no.length) { dz.err.textContent = no.map((x) => `“${x.name}” is empty.`).join(" "); dz.err.hidden = false; } if (!t.length) return; if (t.length === 1) { many = []; name = t[0].name; area.value = t[0].text; } else many = t; draw(); } });
   area.addEventListener("input", () => draw()); area.addEventListener("paste", (e) => e.stopPropagation());
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. " + o.label), o.note && el("p.small", {}, o.note), dz.box, el("div", { style: "margin-top:12px" }, area), el("p.acts", { style: "align-items:center;margin-top:4px" }, info, clear)), el("section.step", {}, el("h2", {}, "2. Options"), f.box), view && el("section.step", {}, el("h2", {}, "Preview"), view), el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
   function draw() {

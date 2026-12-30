@@ -420,7 +420,7 @@ export async function ghostText(doc, page, font, words, scale) {
     const ops = [P.beginText(), op("Tr", P.PDFNumber.of(3))];
     for (const w of laidOut(words)) {
       const s = w.s, t = s + (w.last ? "" : " "), b = w.base && w.base.x1 !== w.base.x0 ? w.base : null, k = b ? (b.y1 - b.y0) / (b.x1 - b.x0) : 0, a = Math.atan(k), y = b ? b.y0 + (w.x0 - b.x0) * k : w.y1;
-      const tall = Math.max(w.y1 - w.y0, w.line ? w.line.y1 - w.line.y0 - Math.abs(k) * (w.line.x1 - w.line.x0) : 0), sz = Math.max(2, tall / scale); let codes = ""; for (let i = 0; i < t.length; i++) codes += t.charCodeAt(i).toString(16).padStart(4, "0");
+      const sz = Math.max(2, w.tall / scale); let codes = ""; for (let i = 0; i < t.length; i++) codes += t.charCodeAt(i).toString(16).padStart(4, "0");
       ops.push(op("Tf", key, nm(sz)), op("Tz", nm((100 * (w.x1 - w.x0)) / scale / (breadth(s) * 0.5 * sz))), op("Tm", ...[Math.cos(a), -Math.sin(a), Math.sin(a), Math.cos(a), w.x0 / scale, h - y / scale].map(nm)), op("Tj", P.PDFHexString.of(codes.toUpperCase())));
     }
     return [...ops, P.endText()];

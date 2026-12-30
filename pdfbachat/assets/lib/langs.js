@@ -72,17 +72,22 @@ export function undrawn(s) {
   const shapes = s.match(/[\uFB1D-\uFDFF\uFE70-\uFEFC]/g)?.length || 0; if (!shapes || (s.match(/[\u0590-\u06FF]/g)?.length || 0) > shapes * 0.4) return s;
   return [...s].reverse().join("").normalize("NFKC").replace(/[\p{L}\p{N}](?:[\p{L}\p{N}\p{M}.,:/@_+'’-]*[\p{L}\p{N}])?/gu, (x) => (R.test(x) ? x.replace(/\p{N}(?:[\p{N}.,:/]*\p{N})?/gu, (n) => [...n].reverse().join("")) : [...x].reverse().join("")));
 }
-/** Words of the reader made ready for the hidden text of a PDF. Chinese and Japanese words that stand together become one, or PDF readers put spaces between them. A line with right-to-left words goes from left to right on the paper, letter by letter, and is laid level when it leans only a little, or readers take each word for a line of its own. */
+/** Words of the reader made ready for the hidden text of a PDF. Chinese and Japanese words that stand together become one, or PDF readers put spaces between them. A line with right-to-left words goes from left to right on the paper, letter by letter, and is laid level when it leans only a little, or readers take each word for a line of its own. Each word gets its height for the letters, tall. */
 export function laidOut(words) {
+  // Many readers do not look at the space sign, only at how wide the gap is next to the size of the letters. So the size is without the lean, and a gap that is too small gets wider.
+  const spaced = (l, k) => {
+    for (const w of l) w.tall = Math.max(w.y1 - w.y0, w.line ? w.line.y1 - w.line.y0 - Math.abs(k) * (w.line.x1 - w.line.x0) : 0);
+    l.forEach((w, i) => { const n = l[i + 1]; if (n && n.x0 > w.x0) w.x1 = Math.max(w.x0 + (w.x1 - w.x0) * 0.6, Math.min(w.x1, n.x0 - Math.max(w.tall, n.tall) * 0.22)); }); return l;
+  }, lean = (b) => (b && b.x1 !== b.x0 ? (b.y1 - b.y0) / (b.x1 - b.x0) : 0);
   const by = new Map(); for (const w of words) { const k = w.line || w; (by.get(k) || by.set(k, []).get(k)).push({ ...w, s: undirected(w.s).normalize("NFC").trim() }); }
   return [...by.values()].flatMap((l) => {
     if (l.some((w) => R.test(w.s))) {
       const b = l[0].base, k = b && b.x1 !== b.x0 ? (b.y1 - b.y0) / (b.x1 - b.x0) : 1, y = b && (b.y0 + b.y1) / 2, base = Math.abs(k) < 0.02 ? { ...b, y0: y, y1: y } : b;
-      return l.sort((a, b) => a.x0 - b.x0).map((w) => ({ ...w, base, s: asDrawn(w.s), last: false }));
+      return spaced(l.sort((a, b) => a.x0 - b.x0).map((w) => ({ ...w, base, s: asDrawn(w.s), last: false })), lean(b));
     }
     // A line that leans only a little, less than half its height from end to end, is laid level for the same reason.
-    const b = l[0].base, box = l[0].line; if (b && box && b.x1 > b.x0 && b.y1 !== b.y0) { const k = (b.y1 - b.y0) / (b.x1 - b.x0), x0 = Math.min(...l.map((w) => w.x0)), x1 = Math.max(...l.map((w) => w.x1)), high = l.map((w) => w.y1 - w.y0).sort((p, q) => p - q)[l.length >> 1], y = b.y0 + ((x0 + x1) / 2 - b.x0) * k; if (Math.abs(k) * (x1 - x0) < high * 0.6) l = l.map((w) => ({ ...w, base: { ...b, y0: y, y1: y } })); }
-    const o = []; for (const w of l) { const p = o.at(-1); if (p && w.s && p.s && cjk(p.s + w.s) && !glue(p.s, w.s)) Object.assign(p, { s: p.s + w.s, x1: Math.max(p.x1, w.x1), y0: Math.min(p.y0, w.y0), y1: Math.max(p.y1, w.y1), last: w.last }); else o.push(w); } return o;
+    const b = l[0].base; if (b && l[0].line && b.x1 > b.x0 && b.y1 !== b.y0) { const k = (b.y1 - b.y0) / (b.x1 - b.x0), x0 = Math.min(...l.map((w) => w.x0)), x1 = Math.max(...l.map((w) => w.x1)), high = l.map((w) => w.y1 - w.y0).sort((p, q) => p - q)[l.length >> 1], y = b.y0 + ((x0 + x1) / 2 - b.x0) * k; if (Math.abs(k) * (x1 - x0) < high * 0.6) l = l.map((w) => ({ ...w, base: { ...b, y0: y, y1: y } })); }
+    const o = []; for (const w of l) { const p = o.at(-1); if (p && w.s && p.s && cjk(p.s + w.s) && !glue(p.s, w.s)) Object.assign(p, { s: p.s + w.s, x1: Math.max(p.x1, w.x1), y0: Math.min(p.y0, w.y0), y1: Math.max(p.y1, w.y1), last: w.last }); else o.push(w); } return spaced(o, lean(b));
   });
 }
 /** Pieces of a right-to-left line, given from right to left, in the order they are read: Latin words side by side run the other way. */

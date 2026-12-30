@@ -47,8 +47,8 @@ export function ready(c) {
   const w = c.width, h = c.height, g = c.getContext("2d"), im = g.getImageData(0, 0, w, h), d = im.data; stamps(d, w, h, c.scale || Math.max(w, h) / 842); g.putImageData(im, 0, 0); const v = greys(d, w * h);
   if (!white(v)) {
     soften(v, w, h, (c.scale || Math.max(w, h) / 842) < 3.4); for (let i = 0; i < v.length; i++) d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v[i]; g.putImageData(im, 0, 0); clean(c);
-    // What is nearly as light as the paper goes. The more it flickers, the more has to go.
-    const jm = g.getImageData(0, 0, w, h), e = jm.data, top = clamp(1 - 2.5 * flicker(e, w, h), 0.65, 0.88) * 255, k = 255 / (top - 25); for (let i = 0; i < e.length; i += 4) e[i] = e[i + 1] = e[i + 2] = (e[i] - 25) * k; specks(e, w, h, c.scale || Math.max(w, h) / 842); g.putImageData(jm, 0, 0);
+    // What is nearly as light as the paper goes. The more it flickers, the more has to go. On a clear page nearly all stays, or thin strokes would go too.
+    const jm = g.getImageData(0, 0, w, h), e = jm.data, top = clamp(1 - 2.5 * flicker(e, w, h), 0.65, 0.97) * 255, k = 255 / (top - 25); for (let i = 0; i < e.length; i += 4) e[i] = e[i + 1] = e[i + 2] = (e[i] - 25) * k; specks(e, w, h, c.scale || Math.max(w, h) / 842); g.putImageData(jm, 0, 0);
   }
   c.scale ||= Math.max(w, h) / 842; return c;
 }
@@ -86,6 +86,25 @@ async function missed(c, w, lines) {
   const got = loose.flatMap((l) => l.words); return [...res.map((l) => ({ ...l, words: l.words.filter((x) => keep.includes(x) || !got.some((q) => over(q.bbox, x.bbox) > 0.3)) })).filter((l) => l.words.length), ...loose];
 }
 
+/** Is this a paper with a grey ground, but clear? */
+function calm(c) { const w = c.width, h = c.height, d = c.getContext("2d").getImageData(0, 0, w, h).data; return !white(greys(d, w * h)) && flicker(d, w, h) < 0.05; }
+/** Only these lines of a picture, on white. */
+function alone(c, lines) {
+  const o = document.createElement("canvas"); o.width = c.width; o.height = c.height; const g = o.getContext("2d", { willReadFrequently: true }), m = 4; g.fillStyle = "#fff"; g.fillRect(0, 0, o.width, o.height);
+  for (const { bbox: b } of lines) g.drawImage(c, b.x0 - m, b.y0 - m, b.x1 - b.x0 + 2 * m, b.y1 - b.y0 + 2 * m, b.x0 - m, b.y0 - m, b.x1 - b.x0 + 2 * m, b.y1 - b.y0 + 2 * m); return o;
+}
+const same = (l) => l.map((x) => x.text).join(" "), mean = (l) => sum(l, (x) => x.confidence * x.text.length) / sum(l, (x) => x.text.length);
+/** On a clear page the whitening can close a small gap in a letter: B becomes 8. So the page is read as it is too. Where the two differ a third look decides, or else the surer one counts. c: the page as it is. */
+async function again(c, w, lines) {
+  const read = async (q) => linesIn((await w.recognize(q, {}, { blocks: true })).data).flatMap((l) => l.words).filter((x) => /[\p{L}\p{N}]/u.test(x.text)), more = await read(c), open = [];
+  for (const l of lines) { if (hangul(l.text)) continue; const done = new Set(); for (const x of l.words) {
+    if (done.has(x) || x.confidence > 95) continue; const n = more.filter((t) => over(t.bbox, x.bbox) > 0.5); if (!n.length) continue; const o = l.words.filter((t) => n.some((q) => over(q.bbox, t.bbox) > 0.5)); if (!o.length || o.some((t) => done.has(t))) continue; o.forEach((t) => done.add(t)); if (same(o) !== same(n)) open.push({ l, o, n });
+  } }
+  if (!open.length) return lines; let third = []; const q = alone(c, [...new Set(open.map((x) => x.l))]); clean(q); third = await read(q); q.width = 0;
+  for (const { l, o, n } of open) { const box = boxOf([...o, ...n]), t = same(inLine(third.filter((x) => over(x.bbox, box) > 0.5))), sw = t === same(n) || (t !== same(o) && mean(n) > mean(o)); if (sw) l.words = inLine([...l.words.filter((t) => !o.includes(t)), ...n]); }
+  return lines;
+}
+
 const SCRIPT = { hin: "Devanagari", mar: "Devanagari", ben: "Bengali", guj: "Gujarati", tam: "Tamil", tel: "Telugu", kan: "Kannada", ara: "Arabic", rus: "Cyrillic", ukr: "Cyrillic", kor: "Hangul", chi_sim: "Han", jpn: "Han" };
 /** With two languages at once, a word of one is sometimes taken for letters of the other. Such lines are read again in their own language alone, and only the strange words are changed. */
 async function strange(c, w, lines) {
@@ -95,8 +114,7 @@ async function strange(c, w, lines) {
     if (!bad && (a + b < 6 || a <= b * 1.5)) continue; const odd = x.words.filter((q) => q.confidence < 88 && (count(q.text, latin) || (!/[\p{L}\p{N}]/u.test(q.text) && q.confidence < 60 && q.bbox.x1 - q.bbox.x0 > (x.bbox.y1 - x.bbox.y0) * 0.5))); if (odd.length) jobs.push({ x, odd, bad }); }
   if (!jobs.length) return lines;
   await after(async () => {
-    const o = document.createElement("canvas"); o.width = c.width; o.height = c.height; const g = o.getContext("2d", { willReadFrequently: true }); g.fillStyle = "#fff"; g.fillRect(0, 0, o.width, o.height);
-    for (const { x } of jobs) { const b = x.bbox, m = 4; g.drawImage(c, b.x0 - m, b.y0 - m, b.x1 - b.x0 + 2 * m, b.y1 - b.y0 + 2 * m, b.x0 - m, b.y0 - m, b.x1 - b.x0 + 2 * m, b.y1 - b.y0 + 2 * m); }
+    const o = alone(c, jobs.map((j) => j.x));
     await w.reinitialize(own); await w.setParameters({ tessedit_pageseg_mode: "6" }); const { data } = await w.recognize(o, {}, { blocks: true }); o.width = 0; const again = linesIn(data).flatMap((q) => q.words);
     for (const { x, odd, bad } of jobs) for (const q of odd) {
       const at = x.words.indexOf(q); if (at < 0) continue; const r = again.filter((t) => over(t.bbox, q.bbox) > 0.5 && (t.bbox.x0 + t.bbox.x1) / 2 > x.bbox.x0 && (t.bbox.y0 + t.bbox.y1) / 2 > x.bbox.y0 && (t.bbox.y0 + t.bbox.y1) / 2 < x.bbox.y1); if (!r.length || !r.some((t) => count(t.text, mine))) continue;
@@ -170,12 +188,20 @@ export async function readWhole(c, w) {
   // The share of rows with ink in them down a lane: a gap between words that comes from a stamp is not a lane.
   const dark = (x, y0, y1) => { const y = Math.round(y0), n = Math.max(1, Math.round(y1) - y), d = k.getContext("2d").getImageData(Math.max(0, Math.round(x) - 1), y, 3, n).data; let s = 0; for (let i = 0; i < n; i++) if (Math.min(d[i * 12], d[i * 12 + 4], d[i * 12 + 8]) < 120) s++; return s / n; };
   const sign = (x, l) => (/[\p{L}\p{N}]/u.test(x.text) ? x.confidence < (/\d/.test(x.text) ? 25 : x.text.replace(/[^\p{L}]/gu, "").length < 3 ? 35 : l.confidence > 70 ? 0 : 8) : x.confidence < 60 || (/^[|_~"'“”‘’.,:=«»\\/+-]+$/.test(x.text) && (x.confidence < 90 || /^[|_~]+$/.test(x.text)))); // specks and ends of lines
-  ready(c); let k = c, back = null; const tilt = lean(c); if (tilt) { const r = placed(c, -tilt, 1); k = r.c; k.scale = c.scale; back = r.m.inverse(); }
+  const plain = calm(c) ? copyOf(c) : null; ready(c); let k = c, back = null; const tilt = lean(c); if (tilt) { const r = placed(c, -tilt, 1); k = r.c; k.scale = c.scale; back = r.m.inverse(); }
   // One block is best everywhere but in Arabic, where the reader's own search for lines keeps more of the dots.
-  const rule = scanRules(k); await w.setParameters({ tessedit_pageseg_mode: /ara/.test(w.langs || "") ? "3" : "6", user_defined_dpi: String(Math.round(c.scale * 72)) }); const all = linesIn((await w.recognize(k, {}, { blocks: true })).data).map((l) => ({ ...l, words: l.words.filter((x) => x.text.trim()) })).filter((l) => l.words.length); let lines = all.map((l) => ({ ...l, words: l.words.filter((x) => hangul(l.text) || !sign(x, l)) })).filter((l) => l.words.length);
+  const rule = scanRules(k); await w.setParameters({ tessedit_pageseg_mode: /ara/.test(w.langs || "") ? "3" : "6", user_defined_dpi: String(Math.round(c.scale * 72)) }); const all = linesIn((await w.recognize(k, {}, { blocks: true })).data).map((l) => ({ ...l, words: l.words.filter((x) => x.text.trim()) })).filter((l) => l.words.length); let lines = all.map((l) => ({ ...l, words: l.words.filter((x) => hangul(l.text) || !(x.bad = sign(x, l))) })).filter((l) => l.words.length);
   // Read badly all over: another language or another way up is what helps, and closer looks would only take time.
   const ws = lines.flatMap((l) => l.words), good = ws.length > 0 && sum(ws, (x) => x.confidence * x.text.length) / sum(ws, (x) => x.text.length) > 55;
-  if (good) lines = await strange(k, w, await missed(k, w, lines)); lines = lanes(byRows(inOrder(lines), rule, k.scale), dark); if (tilt) { lines = lines.map((l) => backTo(back, l)); k.width = 0; const q = (p, x, y, s) => ({ ...p, ...s(back.transformPoint({ x: x * c.scale, y: y * c.scale })) }); rule.h = rule.h.map((p) => q(p, (p.a + p.b) / 2, p.p, (z) => ({ p: z.y / c.scale, a: z.x / c.scale - (p.b - p.a) / 2, b: z.x / c.scale + (p.b - p.a) / 2 }))); rule.v = rule.v.map((p) => q(p, p.p, (p.a + p.b) / 2, (z) => ({ p: z.x / c.scale, a: z.y / c.scale - (p.b - p.a) / 2, b: z.y / c.scale + (p.b - p.a) / 2 }))); }
+  if (good) {
+    lines = await missed(k, w, lines);
+    // What looks like dirt may be a word that was read very badly: it stands in a line, as high as the others. It gets its chance in the next looks.
+    const lost = all.flatMap((l) => l.words.filter((x) => { const h = x.bbox.y1 - x.bbox.y0, b = l.bbox.y1 - l.bbox.y0; return x.bad && h > b * 0.45 && h < b * 1.3 && x.bbox.x1 - x.bbox.x0 > h * 0.6; }));
+    for (const x of lost) { const y = (x.bbox.y0 + x.bbox.y1) / 2, l = lines.find((q) => !hangul(q.text) && y > q.bbox.y0 && y < q.bbox.y1 && x.bbox.x0 > q.bbox.x0 - (q.bbox.y1 - q.bbox.y0) * 3 && x.bbox.x1 < q.bbox.x1 + (q.bbox.y1 - q.bbox.y0) * 3); if (l && !l.words.some((q) => over(q.bbox, x.bbox) > 0.3)) { l.words = inLine([...l.words, x]); } }
+    if (plain) { const q = tilt ? placed(plain, -tilt, 1).c : plain; if (tilt) plain.width = 0; q.scale = c.scale; scanRules(q); lines = await again(q, w, lines); q.width = 0; }
+    lines = (await strange(k, w, lines)).map((l) => ({ ...l, words: l.words.filter((x) => !x.bad) })).filter((l) => l.words.length);
+  } lines = lanes(byRows(inOrder(lines), rule, k.scale), dark); if (tilt) { lines = lines.map((l) => backTo(back, l)); k.width = 0; const q = (p, x, y, s) => ({ ...p, ...s(back.transformPoint({ x: x * c.scale, y: y * c.scale })) }); rule.h = rule.h.map((p) => q(p, (p.a + p.b) / 2, p.p, (z) => ({ p: z.y / c.scale, a: z.x / c.scale - (p.b - p.a) / 2, b: z.x / c.scale + (p.b - p.a) / 2 }))); rule.v = rule.v.map((p) => q(p, p.p, (p.a + p.b) / 2, (z) => ({ p: z.x / c.scale, a: z.y / c.scale - (p.b - p.a) / 2, b: z.y / c.scale + (p.b - p.a) / 2 }))); }
+  if (plain) plain.width = 0;
   // One form for each word, and no joiner at its end: nothing shows it, and a search in another program would miss the word.
   for (const l of lines) l.words = l.words.map((x) => ({ ...x, text: x.text.normalize("NFC").replace(/[\u200B-\u200D\uFEFF]+$/, "") }));
   const parts = []; for (const l of lines) { const text = hangul(l.text) ? l.text.trim() : l.words.map((x) => x.text).join(" "), q = { ...l, text }; if (parts.at(-1)?.[0].part === l.part) parts.at(-1).push(q); else parts.push([q]); }

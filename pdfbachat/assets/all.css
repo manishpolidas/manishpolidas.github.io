@@ -1178,6 +1178,9 @@ body:has(.mq-work) #toast .lnk:focus-visible{outline-color:currentColor}
 /* In the questions */
 .mq-warn{padding:12px 14px;border-inline-start:6px solid var(--red);background:var(--bg);border-radius:var(--br);line-height:1.45}.mq-warn b{display:block;font-size:19px;color:var(--red)}.dlg .mq-see{display:flex;align-items:center;gap:12px;min-height:48px;font-size:17px;cursor:pointer}
 .mq-sum{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.mq-sum li{padding:8px 14px;background:var(--bg);border-inline-start:5px solid var(--acc);border-radius:var(--br);line-height:1.4;overflow-wrap:anywhere}.mq-sum b{display:block;font-size:17px}.mq-sum .mq-hard{border-color:var(--red)}
+/* End dates to confirm: one line, then one question at a time */
+.mq-asks{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;margin:8px 0 0;font-size:15px}.mq-asks[hidden]{display:none}.mq-asks .lnk{min-height:44px;font-size:16px}.mq-asks span{color:var(--muted)}
+.mq-askd .fld[hidden]{display:none}.mq-askd p{margin:10px 0 0}.mq-askd .bad:empty{display:none}.mq-askn{font-size:18px;font-weight:700;overflow-wrap:anywhere}.mq-askd .lnk{min-height:44px}
 
 /* Statement months joined: the row of months, what was found, and the files in order (months.js) */
 .jm p{margin:10px 0 0}.jm h3{margin:26px 0 0}.jm .btn.small{min-height:44px}.jm p.jm-say{margin-top:14px;font-size:19px;line-height:1.35}.jm-say b{font-weight:800}.jm-say.gap b{color:var(--red)}.jm-say+.btn{margin-top:8px}.jm-note:focus{outline:3px solid var(--focus)}.jm .run .jm-signed{margin:0 0 8px;font-weight:600}
@@ -1335,6 +1338,9 @@ html[data-size] .dock[data-bar=slim] .go{padding-inline-end:16px;font-size:23px}
 .pk-saved{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:14px}.pk-saved span{display:flex;max-width:100%}.pk-saved .btn{border-radius:var(--br) 0 0 var(--br);overflow-wrap:anywhere}.pk-saved .ib{width:44px;height:auto;min-height:44px;border-color:var(--ink);border-inline-start:0;border-radius:0 var(--br) var(--br) 0}
 .pk-sum{margin:0 0 10px;font-weight:600}.pk-sum .lnk{min-height:44px;padding:0 6px;font-size:16px}
 @media(max-width:760px){.pk-row{grid-template-columns:34px minmax(0,1fr) 44px;gap:10px}.pk-row>.pk-spec{grid-column:1/-1;grid-row:2}.pk-row>.ib{grid-column:3}.pk-body{grid-column:1/-1}.pk .run .acts{gap:8px}}
+/* Phone: the bar at the foot is one line of words and one row of buttons, so that the list stays in sight. */
+@media(max-width:760px){.pk .run .pk-sum{margin:0 0 6px;font-size:15px;line-height:1.3}.pk .run .pk-sum span{display:none}.pk .run .pk-sum .lnk{min-height:44px;margin:-10px 0}.pk .run .acts{flex-wrap:nowrap}.pk .run .acts .btn{min-height:50px;padding:4px 12px;line-height:1.2;min-width:min-content}.pk .run .acts .btn:not(.ghost){font-size:17px}.pk .run .acts .btn.ghost{flex:0 1 auto;font-size:15px}}
+@media(max-width:359px){.pk .run .acts .btn{padding-inline:8px}.pk .run .acts .btn:not(.ghost){font-size:16px}}
 
 /* Court paper layout, a part of "Write a PDF". Code: paper-rules.js. The chips of saved rules look like the saved limits (limits.css). */
 .pr{margin-top:12px}.pr-first{margin:4px 0 12px;font-weight:600}.pr-two{display:grid;gap:14px}.pr-flds{min-width:0}.pr-paper{margin:0;padding:10px 0;border-bottom:1px solid var(--hair);font-weight:600}.pr-paper .lnk{min-height:44px}

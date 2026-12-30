@@ -203,6 +203,17 @@ export function sniff(b) {
   if (h.startsWith("PK\x03\x04")) return has(b, "word/document") ? "docx" : has(b, "xl/workbook") ? "xlsx" : has(b, "ppt/presentation") ? "pptx" : has(b, "application/epub+zip", 200) ? "epub" : "zip";
   return /^\W*<(!doctype\s+html|html|head|body)\b/i.test(h) ? "html" : "";
 }
+const INSIDE = { jpg: "a picture", png: "a picture", gif: "a picture", webp: "a picture", pdf: "a PDF", docx: "a Word file", xlsx: "an Excel file", pptx: "a PowerPoint file", epub: "an e-book", zip: "a ZIP or an Office file", html: "a web page", old: "an old or locked Office file" };
+/** Looks at the first bytes of a file that is not named as a PDF. Says what is wrong when it is empty, or holds something else than its name says, before a tool stumbles over it. "" when nothing speaks against it, also for kinds this does not know. */
+export async function wrongInside(f) {
+  const x = /\.(\w+)$/.exec(f.name || "")?.[1].toLowerCase() || ""; if (x === "pdf" || f.type === "application/pdf") return ""; if (!f.size) return `“${f.name}” is empty. Save or download it again, then add it.`;
+  let b; try { b = new Uint8Array(await f.slice(0, 4100).arrayBuffer()); } catch { return ""; } // the tool says why it cannot be read
+  const h = String.fromCharCode(...b.subarray(0, 16)), is = has(b, "%PDF-", 1024) ? "pdf" : h.startsWith("\xd0\xcf\x11\xe0") ? "old" : sniff(b), no = (what) => (is ? `“${f.name}” is not ${what}. It is ${INSIDE[is]} with the wrong name.` : `“${f.name}” is not ${what}, or nothing is left of it. Get the file again if you can.`);
+  if (/^(jpe?g|jfif|png|gif|webp)$/.test(x)) return /^(jpg|png|gif|webp)$/.test(is) || (!is && (/^(BM|II\*\0|MM\0\*)|^[^]{4}ftyp/.test(h) || /^\s*</.test(h))) ? "" : no("a picture"); // a photo of an iPhone may be named .jpg
+  if (/^(do[ct][xm]|xl[st][xm]|pp[ts][xm]|epub|zip)$/.test(x)) return h.startsWith("PK") || is === "old" ? "" : no({ d: "a Word file", x: "an Excel file", p: "a PowerPoint file", e: "an e-book", z: "a ZIP" }[x[0]]);
+  if (/^(txt|text|csv|tsv|tab|md|markdown|mdown|json|x?html?)$/.test(x) && !/^(\xff\xfe|\xfe\xff)/.test(h) && ((is && is !== "html") || b.includes(0))) return no(/html?$/.test(x) ? "a web page" : "a text file");
+  return "";
+}
 /** An error that a button can help with. kind: locked, damaged, other (really: what it is), gone. The words also stand alone. */
 export const trouble = (msg, kind, more) => Object.assign(new UserError(msg), { kind, ...more });
 /** Opens with the first of these passwords that fits, in one go, or throws a PasswordException. */

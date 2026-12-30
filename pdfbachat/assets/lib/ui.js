@@ -1,7 +1,7 @@
 // The parts every tool page is made of. Look: assets/site.css.
 import { work, stop } from "./awake.js";
 import { stopper, Stopped } from "./stop.js";
-import { $, el, intake, tryKey, size, download, zipAll, plural, UserError, stem, uid, shape, choices as optionsOf } from "./core.js";
+import { $, el, intake, tryKey, size, download, zipAll, plural, UserError, stem, uid, shape, trouble, wrongInside, choices as optionsOf } from "./core.js";
 
 /** Set when this page is a tool inside a ZIP: the host object of zip-room.js. Files then come and go as objects, not through storage. */
 export const room = (() => { try { return (typeof window !== "undefined" && window.frameElement?.dataset.room && window.frameElement.room) || null; } catch { return null; } })();
@@ -179,7 +179,7 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
     if (bad.length) { const h = await help(); rows.push(...((await h?.wrongKind(bad, { id: HERE(), takes: ok, want }).catch(() => null)) || [{ say: `Left out ${bad.map((f) => "“" + f.name + "”").join(", ")}: this tool takes ${want}.` }])); }
     for (const [i, f] of fs.entries()) try {
       if (fs.length > 2) { btn.textContent = `Opening ${i + 1} of ${fs.length}…`; slow.textContent = ""; still(); }
-      slots[i] = raw ? { id: uid(), name: f.name, type: f.type, size: f.size, file: f } : await intake(f);
+      const no = accept !== "*" && (await wrongInside(f)); if (no) throw trouble(no, "gone"); slots[i] = raw ? { id: uid(), name: f.name, type: f.type, size: f.size, file: f } : await intake(f);
     } catch (e) { if (e.kind === "locked") locked.push({ i, f: e.locked }); else if (e.kind === "damaged" && api.takeDamaged) slots[i] = e.damaged; else await fail(e, f, i); }
     clearTimeout(still.t); slow.textContent = "";
     // The whole batch is read first, so that one question does for all locked files.

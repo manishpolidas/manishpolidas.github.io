@@ -1,6 +1,6 @@
 # The 200 ideas: where we are
 
-The owner wants all 200 built, five a round (rounds.json), without waiting for a new OK each time. Each round:
+The 200 ideas are paused (see the last line). When they go on: five a round (rounds.json). Each round:
 1. The designer (`genz-designer`) writes notes for the features.
 2. Up to 5 agents at once build them, following BRIEF.md.
 3. Join on `claude/exciting-fermat-wah5bu`, run `node pdfbachat/_src/build.mjs`, test every page and tool.
@@ -28,7 +28,8 @@ Rules: our own code only, no outside service, no other PDF site named, no pull r
 - Round 21, second part, with 115 and 194 of round 22: 87, 115, 189, 192, 194 are live. 143 tools, 107 ideas.
 - Rounds 21 to 23, third part: 82, 95, 101, 114, 124 are live. 144 tools, 112 ideas.
 - Rounds 22 and 23, fourth part: 122, 129, 137 are live. 146 tools, 115 ideas.
-- 138, 197 (round 23) and 140, 168, 161, 200, 163 (round 24) are being built or next.
+- Rounds 23 to 25, with four themes (Lilac, Midnight, Sky, Writer; Desk stays the default): 99, 138, 140, 161, 168, 170, 200 are live. 150 tools, 122 ideas.
+- PAUSED by the owner on 30 December: start no new ideas until they say so. Still open: 163, 197, 52, 169, 186 and the later rounds.
 - 29 Dec 2026: the owner wants a new name (Foldzi, Papoodle, Fixapage, Foldadoc, Docmuffin were offered, .com free that day) and an international market. No choice yet. New designs must work in every country.
 - Rounds 7 to 12: designer notes in notes/.
 

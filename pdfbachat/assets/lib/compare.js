@@ -39,7 +39,7 @@ const compare = { mount(root) {
     for (const d of D) d.loadingTask.destroy(); D = []; W = R = null; gen++; res.hidden = true; vis = [];
     D = [await openJs(F[0].bytes), await openJs(F[1].bytes)];
     const O = { ocr: f.val.ocr, langs: f.val.langs }; keepLang(O.langs);
-    W = await readBoth(D, O, p); W.forEach((x, i) => (x.name = F[i].name)); await compareNow(p);
+    W = await readBoth(D, O, p); W.forEach((x, i) => (x.name = F[i].name)); await compareNow(p); res.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
   });
   let md, paneA, paneB, bar, list, stage, pos, cn, pct;
   function build(noText) {
@@ -50,13 +50,14 @@ const compare = { mount(root) {
     bar = el("div.tools", {}, el("button.ib", { type: "button", "aria-label": "Previous page", onclick: () => turn(-1) }, "‹"), pos, el("button.ib", { type: "button", "aria-label": "Next page", onclick: () => turn(1) }, "›"), ...(c.length ? [el("span.sep"), button("Previous change", () => jump(-1)), button("Next change", () => jump(1)), cn] : []));
     list = el("ol.cmlist"); const filter = el("label.cmck", {}, el("input", { type: "checkbox", onchange: (e) => { only = e.target.checked; items(); } }), ` Only numbers, dates and “not” (${flagged.length})`); only = false;
     put(res, el("div.verdict" + (c.length ? ".cmdiff" : ""), {}, el("b", {}, c.length ? plural(c.length, "change") : noText[0] || noText[1] ? "No text to compare" : "The words are the same in both"), el("span", {}, c.length ? `${plural(del, "word")} removed, ${add.toLocaleString("en-IN")} added${moves ? `, ${plural(moves, "part")} moved` : ""}` : "Pictures and signatures were not compared. The picture overlay shows them.")),
+      md.box,
       el("div.rdl-who", {}, el("p", {}, el("b", {}, "Old: "), el("bdi", {}, F[0].name), c.length ? el("span", {}, " Words that are only here are ", el("del", {}, "struck out"), ".") : ""), el("p", {}, el("b", {}, "New: "), el("bdi", {}, F[1].name), c.length ? el("span", {}, " Words that are only here are ", el("ins", {}, "underlined"), ".") : ""), button("Swap old and new", swap)),
       R.share < 1 / 3 && !noText[0] && !noText[1] && el("p.bad", {}, `Less than a third of the words are the same. Are ${F[0].name} and ${F[1].name} two versions of one paper?`),
       (noText[0] || noText[1]) && el("p.bad", {}, noText[0] && noText[1] ? "Neither file has readable text, so only the picture view works. Turn on OCR to compare the words of a scan." : `The ${noText[0] ? "old" : "new"} file has no readable text. Turn on OCR, or use the picture view.`),
       ...W.map((x, i) => { const t = ocrNote(x, f.val.langs); return t && el("p.note", {}, `${i ? "New" : "Old"} file: ${t[0].toLowerCase()}${t.slice(1)}${x.scanned.length ? " A misread letter can look like a change." : ""}`); }),
       R.rough && el("p.note", {}, "These files are very different, so some long parts show as removed and added as a whole."),
       flagged.length && el("p.note", {}, el("b", {}, "Check these first: "), [["number", "changed number"], ["date", "changed date"], ["“not” added", "added “not” or “no”"], ["“not” removed", "removed “not” or “no”"]].map(([k, n]) => [flagged.filter((x) => x.flags.includes(k)).length, n]).filter((x) => x[0]).map(([a, n]) => (n.startsWith("changed") ? plural(a, n) : `${a} ${n}`)).join(", ") + "."),
-      md.box, bar, pct, stage, saver(), c.length ? el("h3", {}, "Every change") : "", flagged.length ? filter : "", list);
+      bar, pct, stage, saver(), c.length ? el("h3", {}, "Every change") : "", flagged.length ? filter : "", list);
     items();
   }
   /** Saves the redline, when there is one, and the report. */

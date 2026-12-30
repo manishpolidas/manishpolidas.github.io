@@ -116,7 +116,7 @@ const bareOf = (c) => (c.flat ? { hl: "Highlight, part of the page", ul: "Line u
 
 /* ---------- 5. The page ---------- */
 function mount(root) {
-  let docs = [], ref = null, all = [], bare = [], places = [], who = new Map(), job = false, stopped = false, first = true, cur = null, limit = 60, dirty = false, still = 0, making = false, filt = { state: "", who: "", page: "" }; const split = new Set(), joinedAs = new Set(), wide = matchMedia("(min-width:1000px)");
+  let docs = [], ref = null, all = [], bare = [], places = [], who = new Map(), job = false, stopped = false, first = true, cur = null, limit = 60, dirty = false, still = -999, making = false, filt = { state: "", who: "", page: "" }; const split = new Set(), joinedAs = new Set(), wide = matchMedia("(min-width:1000px)");
   const settle = () => { still = performance.now(); };
   // When something new comes under the finger, a second tap or a held key does not count for it.
   const guard = (e) => { if (performance.now() - still < 500 && e.isTrusted && !e.target.closest?.("input,textarea")) { e.preventDefault(); e.stopPropagation(); } };

@@ -361,7 +361,7 @@ export async function broken(d) {
 }
 const repair = {
   each: true, damaged: true, action: "Repair PDF",
-  after: (done) => { const w = done.length === 1 && done[0].r.words; return w ? { ...(w.lost ? { miss: { name: "No page could be put together", say: `But ${w.say}`, save: w.save } } : {}), foot: w.foot } : done.some((d) => d.r.cut) ? { warn: "Saved, but some pages are damaged" } : {}; },
+  after: (done) => { const w = done.length === 1 && done[0].r.words; return w ? { ...(w.lost ? { miss: { name: "No page could be put together", say: `But ${w.say}`, save: w.save } } : {}), foot: w.foot } : done.some((d) => d.r.cut) ? { warn: "Saved, but some pages are damaged" } : ((n) => (n ? { warn: `Saved, but ${plural(n, "page")} ${n === 1 ? "is" : "are"} empty` } : {}))(done.reduce((a, d) => a + (d.r.empty || 0), 0)); },
   opts: [{ id: "way", label: "Method", type: "select", def: typeof document !== "undefined" && $("#tool")?.dataset.preset === "words" ? "words" : "auto", options: [["auto", "Rebuild, keep text"], ["pictures", "Save what can be seen as pictures"], ["words", "Save only the words that are left"]], hint: "Use pictures only if the rebuilt file still gives trouble." }],
   async run({ file, opts: o, progress, of = 1 }) {
     // Words that are left in loose pieces: words-left.js. lost: no page could be put together.
@@ -373,13 +373,13 @@ const repair = {
     if (got && !was && o.way !== "pictures" && got.now.bad.length === got.now.n) try { return await words(true); } catch (e) { if (e.lock || e.name === "Stopped") throw e; }
     if (got && o.way !== "pictures" && (!was || good(got.now) >= good(was))) {
       if (!was) facts.push("The file could not be opened before."); if (got.s.head) facts.push(got.s.head < 0 ? "The start of the file was missing." : "There was foreign data before the start."); if (got.s.how === "loose") facts.push("The list of pages was lost. Pages are in the order they were stored, which may differ from the original. Bookmarks and form fields could not be saved.");
-      if (got.now.bad.length) facts.push(`Nothing readable on page ${some(got.now.bad)}: empty there before, or lost.`);
+      if (got.now.bad.length) facts.push(`Nothing readable on ${got.now.bad.length === 1 ? "page" : "pages"} ${some(got.now.bad)}: empty there before, or lost.`);
       const k = got.cut.length; if (k) facts.unshift(k === 1 ? `Page ${got.cut[0]} is damaged and stops early. What came after that place is missing.` : `${plural(k, "page")} are damaged and stop early: ${some(got.cut)}. What came after that place is missing.`);
       let html = null; if (of === 1) try { const M = await import("./words-left.js"), bad = [...got.cut, ...got.now.bad].sort((a, b) => a - b); if (bad.length || got.s.how === "loose" || M.cutOff(file.bytes)) html = await M.askMore({ file, fixed: got.b, bad, n: got.now.n, loose: got.s.how === "loose" }); } catch (e) { console.warn(e); }
-      return { outs: [out(name, got.b)], cut: k, html, note: `${plural(got.now.n, "page")} saved with a fresh structure. ${facts.join(" ") || "No serious damage was found."} Data missing from the file cannot be brought back.` };
+      return { outs: [out(name, got.b)], cut: k, empty: !was || got.s.how === "loose" ? got.now.bad.length : got.now.bad.filter((x) => !was.bad.includes(x)).length, html, note: `${plural(got.now.n, "page")} saved with a fresh structure. ${facts.join(" ") || "No serious damage was found."} Data missing from the file cannot be brought back.` };
     }
     const see = was || got?.now;
-    if (see) return { outs: [out(name, await savePdf(await rebuildPictures(was ? file.bytes : got.b, progress)))], note: `${plural(see.n, "page")} saved as pictures${o.way === "pictures" ? "" : ", because the inner structure was too damaged to rebuild"}. Text cannot be selected. OCR can bring that back.${see.bad.length ? ` Nothing could be seen on page ${some(see.bad)}.` : ""}` };
+    if (see) return { outs: [out(name, await savePdf(await rebuildPictures(was ? file.bytes : got.b, progress)))], note: `${plural(see.n, "page")} saved as pictures${o.way === "pictures" ? "" : ", because the inner structure was too damaged to rebuild"}. Text cannot be selected. OCR can bring that back.${see.bad.length ? ` Nothing could be seen on ${see.bad.length === 1 ? "page" : "pages"} ${some(see.bad)}.` : ""}` };
     return words(true);
   },
 };

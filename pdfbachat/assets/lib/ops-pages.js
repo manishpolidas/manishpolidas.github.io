@@ -238,6 +238,7 @@ export async function asForms(dst, src, ix) {
   for (const p of new Set(ps)) { if (!p.node.Contents()) p.pushOperators(P.pushGraphicsState(), P.popGraphicsState()); flattenAnnots(src, p); p.node.set(P.PDFName.of("Annots"), src.context.obj([])); }
   const bx = ps.map((p) => p.getCropBox()), rot = ps.map(turnOf);
   const forms = await dst.embedPages(ps, bx.map((b) => ({ left: b.x, bottom: b.y, right: b.x + b.width, top: b.y + b.height })), bx.map((b, i) => (rot[i] === 90 ? [0, -1, 1, 0, -b.y, b.x + b.width] : rot[i] === 180 ? [-1, 0, 0, -1, b.x + b.width, b.y + b.height] : rot[i] === 270 ? [0, 1, -1, 0, b.y + b.height, -b.x] : [1, 0, 0, 1, -b.x, -b.y])));
+  let late = performance.now(); for (const f of forms) { if (performance.now() - late > 40) { await tick(); late = performance.now(); } await f.embed(); }
   await dst.flush();
   return forms.map((f, i) => ({ ref: f.ref, w: rot[i] % 180 ? bx[i].height : bx[i].width, h: rot[i] % 180 ? bx[i].width : bx[i].height }));
 }

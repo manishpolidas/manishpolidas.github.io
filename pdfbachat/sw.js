@@ -1,13 +1,13 @@
 // Built by _src/build.mjs. Each version of the site has a store of its own, and only files with the right fingerprint go in, so old and new parts never mix. Engines and fonts have one store for all versions.
 // Pages: network first, saved copy when nothing answers. Scripts and styles: from the store of the version the page belongs to. The third store holds notes: which tools were made ready, and which open page has another version than this one.
-const V="142d3007",C="pdfbachat-"+V,VEN="pdfbachat-engines-1",NOTE="pdfbachat-engines-0",B="/pdfbachat/",LIST="50820f197582",HEX=/^pdfbachat-([0-9a-f]{8})$/;
+const V="f49eaf51",C="pdfbachat-"+V,VEN="pdfbachat-engines-1",NOTE="pdfbachat-engines-0",B="/pdfbachat/",LIST="32da1069f3eb",HEX=/^pdfbachat-([0-9a-f]{8})$/;
 const isVen=p=>/^assets\/(vendor|fonts)\//.test(p),at=(n,p)=>caches.match(B+p,{cacheName:n,ignoreVary:true}),json=async(n,p,d)=>{try{const r=await at(n,p);return r?await r.json():d}catch{return d}};
 const put=async(n,p,b,t)=>(await caches.open(n)).put(B+p,new Response(b,{headers:{"content-type":t||"","content-length":String(b.byteLength)}}));
 const hash=async b=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",b))].slice(0,6).map(x=>x.toString(16).padStart(2,"0")).join("");
 const verOf=t=>/app\.js\?v=([0-9a-f]{8})/.exec(t)?.[1],right=async(b,h)=>h?await hash(b)===h:verOf(new TextDecoder().decode(b))===V;
 // Gives up when no answer has begun after a while: some networks say nothing at all.
 const net=(r,o={},ms=20000)=>{const a=new AbortController,t=setTimeout(()=>a.abort(),ms);return fetch(r,{...o,signal:a.signal}).finally(()=>clearTimeout(t))};
-async function got(p,h){for(const cache of["default","reload"]){const x=await net(B+p,{cache});if(!x.ok)throw new Error(p+" "+x.status);const b=await x.arrayBuffer();if(await right(b,h))return[b,x.headers.get("content-type")]}throw new Error(p+" is of another version")}
+async function got(p,h){for(const cache of["default","reload"]){const x=await net(B+p+(h&&/^assets\/(all\.css|app\.js|size\.js|strong\.js)$/.test(p)?"?v="+V:""),{cache});if(!x.ok)throw new Error(p+" "+x.status);const b=await x.arrayBuffer();if(await right(b,h))return[b,x.headers.get("content-type")]}throw new Error(p+" is of another version")}
 let M;const list=()=>M||=(async()=>{let m=await json(C,"offline.json");if(!m){const[b,t]=await got("offline.json",LIST);await put(C,"offline.json",b,t);m=JSON.parse(new TextDecoder().decode(b))}m.by=new Map(m.files.map(f=>[f[0],f[1]]));return m})().catch(e=>{M=null;throw e});
 /* Which page has which version. A page that is not listed has this one. */
 let T;const tabs=()=>T||=json(NOTE,"offline-tabs",{}),keep=t=>put(NOTE,"offline-tabs",new TextEncoder().encode(JSON.stringify(t)),"application/json").catch(()=>{}); // with no room left the note stays in memory, and the page still opens

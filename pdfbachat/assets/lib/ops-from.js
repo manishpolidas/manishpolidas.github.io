@@ -329,7 +329,7 @@ const text = {
   each: true, action: "Convert to text", onfiles: oddText,
   opts: [{ id: "mode", label: "Layout", type: "select", def: "read", options: [["read", "Reading order"], ["keep", "Keep the layout with spaces"]] }, PAGES, MARKS, { ...HEADS, def: false }, ...OCR],
   run: using(async ({ pages: ps, file: f, opts: o }) => {
-    const ts = []; for (const p of ps) ts.push((o.mark ? `----- Page ${p.no} -----\n\n` : "") + (await pageText(p.pg, o.mode === "keep", { its: p.items, draw: p.draw })));
+    const ts = []; let late = performance.now(); for (const p of ps) { if (performance.now() - late > 40) { await tick(); late = performance.now(); } ts.push((o.mark ? `----- Page ${p.no} -----\n\n` : "") + (await pageText(p.pg, o.mode === "keep", { its: p.items, draw: p.draw }))); }
     return [out(stem(f.name) + ".txt", ts.join(o.mode === "keep" ? "\n\n\n" : "\n\n") + "\n")];
   }, { plain: true }),
 };

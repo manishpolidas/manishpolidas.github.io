@@ -6,11 +6,11 @@ const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }, M
 const kind = (b, t) => (b[0] === 0xff && b[1] === 0xd8 ? "image/jpeg" : b[0] === 0x89 && b[1] === 0x50 ? "image/png" : b[0] === 0x52 && b[8] === 0x57 ? "image/webp" : t || "");
 async function open(f) {
   const t = kind(f.bytes, f.type); let im;
-  try { im = await loadImage(new Blob([f.bytes], { type: t })); } catch { throw new UserError(/hei[cf]/i.test(t + f.name) ? `This browser cannot read “${f.name}”. HEIC photos open in Safari. iPhones can save photos as JPG instead: look under Settings, Camera, Formats.` : `This browser cannot read “${f.name}”.`); }
+  try { im = await loadImage(new Blob([f.bytes], { type: t })); URL.revokeObjectURL(im.src); } catch { throw new UserError(/hei[cf]/i.test(t + f.name) ? `This browser cannot read “${f.name}”. HEIC photos open in Safari. iPhones can save photos as JPG instead: look under Settings, Camera, Formats.` : `This browser cannot read “${f.name}”.`); }
   const w = im.naturalWidth || 1000, h = im.naturalHeight || Math.round(1000 * (im.height / im.width || 1)); return { im, w, h, t };
 }
 /** Shrinks in halves, so fine lines stay clean. */
-function fit(im, w, h, W, H, bg) { let s = im, a = w, b = h; while (a / 2 > W && b / 2 > H) { a = Math.round(a / 2); b = Math.round(b / 2); s = canvasOf(s, a, b); } const c = canvasOf(s, W, H, bg); return c; }
+function fit(im, w, h, W, H, bg) { let s = im, a = w, b = h; while (a / 2 > W && b / 2 > H) { a = Math.round(a / 2); b = Math.round(b / 2); const n = canvasOf(s, a, b); if (s !== im) s.width = 0; s = n; } const c = canvasOf(s, W, H, bg); if (s !== im) s.width = 0; return c; }
 const seeThrough = (im, w, h) => { const k = Math.min(1, 400 / Math.max(w, h)), c = canvasOf(im, w * k, h * k), d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) return true; return false; };
 async function encode(c, type, q) { const b = await toBlob(c, type, q); if (b.type !== type) throw new UserError(`This browser cannot write ${EXT[type].toUpperCase()} files. Choose JPG.`); return b; }
 const limit = (w, h, max) => (max && Math.max(w, h) > max ? [Math.max(1, Math.round((w * max) / Math.max(w, h))), Math.max(1, Math.round((h * max) / Math.max(w, h)))] : [w, h]);
@@ -33,10 +33,11 @@ const compress = { accept: "image/*", each: true, saves: true, action: "Compress
       for (let r = 0; r < 14; r++) {
         progress((r + 1) / 15, `Trying ${W} × ${H}`); let lo = 0.35, hi = 0.95, ok = null, b = await encode(c, type, lo);
         if (b.size <= goal) { ok = b; const top = await encode(c, type, hi); if (top.size <= goal) ok = top; else for (let k = 0; k < 6; k++) { const q = (lo + hi) / 2; b = await encode(c, type, q); if (b.size <= goal) { lo = q; ok = b; } else hi = q; } }
-        blob = ok || b; if (ok || Math.max(W, H) < 40) break; const s = Math.min(0.9, Math.max(0.4, Math.sqrt(goal / b.size) * 0.98)); W = Math.max(1, Math.round(W * s)); H = Math.max(1, Math.round(H * s)); c = fit(im, w, h, W, H, bg);
+        blob = ok || b; if (ok || Math.max(W, H) < 40) break; const s = Math.min(0.9, Math.max(0.4, Math.sqrt(goal / b.size) * 0.98)); W = Math.max(1, Math.round(W * s)); H = Math.max(1, Math.round(H * s)); c.width = 0; c = fit(im, w, h, W, H, bg);
       }
       if (blob.size > most) note = `${opts.kb} KB could not be reached. This is the smallest usable version.`;
     }
+    c.width = 0; im.src = "";
     if (blob.size >= file.size && W === w && H === h && !note) note = "This picture was already well compressed, so the new file is not smaller. Lower the quality or the longest side.";
     return { outs: [out(`${stem(file.name)}-small.${EXT[type]}`, blob, { note: `${W} × ${H}, was ${size(file.size)}${W !== w ? ` and ${w} × ${h}` : ""}` })], note };
   } };
@@ -48,7 +49,7 @@ const convert = { accept: "image/*", each: true, action: "Convert",
     { id: "max", label: "Longest side", type: "number", min: 16, max: 16000, placeholder: "Keep", hint: "In pixels." },
   ],
   async run({ file, opts, progress }) {
-    progress(0.4, "Converting…"); const { im, w, h } = await open(file), [W, H] = limit(w, h, opts.max), type = MIME[opts.to], b = await encode(fit(im, w, h, W, H, opts.to === "jpg" ? opts.bg || "#ffffff" : null), type, (opts.q || 90) / 100);
+    progress(0.4, "Converting…"); const { im, w, h } = await open(file), [W, H] = limit(w, h, opts.max), type = MIME[opts.to], c = fit(im, w, h, W, H, opts.to === "jpg" ? opts.bg || "#ffffff" : null), b = await encode(c, type, (opts.q || 90) / 100); c.width = 0; im.src = "";
     return { outs: [out(`${stem(file.name)}.${opts.to}`, b, { note: `${W} × ${H}` })], note: /gif/i.test(file.type) ? "Only the first frame of an animation is kept." : "" };
   } };
 export default { "compress-image": { ...compress, mount: (root, tool) => compressPage(root, tool, compress) }, "convert-image": convert };

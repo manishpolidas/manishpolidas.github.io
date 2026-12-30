@@ -95,8 +95,8 @@ async function pictures(doc, page, fn) {
 }
 /** Largest printed size of each picture, in points, and its pages. */
 async function places(doc) {
-  const at = new Map();
-  for (const [i, p] of doc.getPages().entries()) try { await pictures(doc, p, (ref, s, m) => { const k = ref.tag, o = at.get(k) || { w: 0, h: 0, pages: new Set() }; o.w = Math.max(o.w, Math.hypot(m[0], m[1])); o.h = Math.max(o.h, Math.hypot(m[2], m[3])); o.pages.add(i); at.set(k, o); }); } catch (e) { console.warn(e); }
+  const at = new Map(); let late = performance.now();
+  for (const [i, p] of doc.getPages().entries()) { if (performance.now() - late > 40) { await tick(); late = performance.now(); } try { await pictures(doc, p, (ref, s, m) => { const k = ref.tag, o = at.get(k) || { w: 0, h: 0, pages: new Set() }; o.w = Math.max(o.w, Math.hypot(m[0], m[1])); o.h = Math.max(o.h, Math.hypot(m[2], m[3])); o.pages.add(i); at.set(k, o); }); } catch (e) { console.warn(e); } }
   return at;
 }
 
@@ -510,7 +510,7 @@ const greyscale = {
     if (o.how === "pictures") return { outs: [out(name, await savePdf(await raster(file.bytes, { dpi: +o.dpi || 150, q: 0.8 }, progress, greyCanvas)))], note: "Every page is now a grey picture." };
     const doc = await openLib(file.bytes), C = doc.context, ps = doc.getPages();
     const csIn = (res) => { const m = res && C.lookup(res.get(N("ColorSpace"))); return (n) => { n = String(n).slice(1); const s = space(C, N(n)) || (m instanceof P.PDFDict && space(C, m.get(N(n)))); return s && !s.idx ? s.n : 0; }; };
-    for (const p of ps) { const b = greyOps(await pageBytes(p), csIn(p.node.Resources())); if (b) p.node.set(N("Contents"), C.register(C.flateStream(b))); }
+    let late = performance.now(); for (const p of ps) { if (performance.now() - late > 40) { await tick(); late = performance.now(); } const b = greyOps(await pageBytes(p), csIn(p.node.Resources())); if (b) p.node.set(N("Contents"), C.register(C.flateStream(b))); }
     const objs = C.enumerateIndirectObjects();
     for (const [i, [ref, s]] of objs.entries()) {
       if (!(s instanceof P.PDFRawStream)) continue; const sub = s.dict.get(N("Subtype"));
@@ -552,8 +552,9 @@ const dark = {
       });
       return { outs: [out(name, await savePdf(d))], note: "Every page is now a picture, so text cannot be selected." };
     }
-    const doc = await openLib(file.bytes), ps = doc.getPages(); let left = 0;
+    const doc = await openLib(file.bytes), ps = doc.getPages(); let left = 0, late = performance.now();
     for (const [i, p] of ps.entries()) {
+      if (performance.now() - late > 40) { await tick(); late = performance.now(); }
       left += flattenAnnots(doc, p, { links: true }).left; const ph = k.inv && o.keep ? await photos(doc, p) : [];
       await wash(doc, p, null, [1, 1, 1], true); if (k.tone) await wash(doc, p, "Multiply", k.tone);
       if (k.inv) await wash(doc, p, "Difference", [1, 1, 1]);

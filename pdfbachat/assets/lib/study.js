@@ -185,7 +185,7 @@ const view = { mount(root) {
   }
   let gen2 = 0, wait, scans = false; const odd = new Map(); // pages whose letters are not what they look like
   const zoom = (x) => { fit = null; k = Math.min(6, Math.max(0.15, k * x)); layout(); };
-  function drop(p) { p.g = -1; fill(p); p.tl = null; }
+  function drop(p) { const c = p.el.querySelector("canvas"); if (c) c.width = 0; p.g = -1; fill(p); p.tl = null; p.pg?.cleanup(); }
   async function paint(p) {
     if (p.g === gen2 && p.el.firstChild && !p.el.firstChild.matches(".aulay")) return; const g = (p.g = gen2);
     await new Promise((r) => setTimeout(r, 60)); if (p.g !== g || !p.near) return;

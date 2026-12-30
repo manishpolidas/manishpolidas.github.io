@@ -1,6 +1,6 @@
 // Merge, organise, rotate and delete: the pages lie on the desk as papers, the ones you tap are "in your hand".
 // Merge can start each file (or each chapter of one file) on a front side: the empty pages are put in by settle() each time the desk is drawn, so they follow every move. Look: organizer.css.
-import { $, $$, el, L, openJs, openLib, render, savePdf, out, stem, plural, uprightPic, UserError, uid, rangeName } from "./core.js";
+import { $, $$, el, L, openJs, openLib, render, savePdf, out, stem, plural, uprightPic, UserError, uid, rangeName, canvasOf } from "./core.js";
 import { dropzone, results, meter, toast, busy } from "./ui.js";
 import { carry, readOutline, writeOutline } from "./ops-pages.js";
 
@@ -89,7 +89,7 @@ function mount(root, tool) {
         s.js = await openJs(f.bytes);
         if (merge) chapters(s.js).then((c) => { s.chap = c; const was = lay.what; if (order.length !== 1 || order[0] !== s.id || kind() === was) return; if (front) draw(); else { lay.what = kind(); tell(); } }, () => {});
         for (let i = 0; i < f.pages; i++) list.push({ id: uid(), src: s.id, i, rot: 0, name: f.name });
-      } else if (f.type.startsWith("image/")) { try { const im = await createImageBitmap(f.file); s.size = [im.width, im.height]; list.push({ id: uid(), src: s.id, img: true, rot: 0, name: f.name }); } catch { toast(`This browser cannot read “${f.name}”.`); continue; } }
+      } else if (f.type.startsWith("image/")) { try { const im = await createImageBitmap(f.file), k = Math.min(1, 300 / Math.max(im.width, im.height)); s.size = [im.width, im.height]; const c = canvasOf(im, im.width * k, im.height * k, "#fff"); im.close(); s.pics.set(0, c.toDataURL("image/jpeg", 0.8)); c.width = 0; /* the full photo is let go at once: 48 MB each for 12 megapixels */ list.push({ id: uid(), src: s.id, img: true, rot: 0, name: f.name }); } catch { toast(`This browser cannot read “${f.name}”.`); continue; } }
       srcs.set(s.id, s);
     }
     draw();
@@ -103,7 +103,7 @@ function mount(root, tool) {
     } else if (p.blank) { c = el("canvas"); c.width = 106; c.height = Math.round((106 * p.h) / p.w); }
     else {
       const s = srcs.get(p.src), k = p.i ?? 0;
-      if (!s.pics.has(k)) s.pics.set(k, s.pdf ? s.js.getPage(k + 1).then(async (pg) => { const v = pg.getViewport({ scale: 1 }); const c = await render(pg, { scale: 300 / Math.max(v.width, v.height) }); return c.toDataURL("image/jpeg", 0.8); }) : Promise.resolve(URL.createObjectURL(new Blob([s.bytes], { type: "image/*" }))));
+      if (!s.pics.has(k)) s.pics.set(k, s.pdf ? s.js.getPage(k + 1).then(async (pg) => { const v = pg.getViewport({ scale: 1 }); const c = await render(pg, { scale: 300 / Math.max(v.width, v.height) }); const u = c.toDataURL("image/jpeg", 0.8); c.width = 0; pg.cleanup(); return u; }) : "");
       c = el("img", { src: await s.pics.get(k), alt: "" });
     }
     if (p.rot % 180) c.style.maxHeight = matchMedia("(max-width:760px)").matches ? "100px" : "140px";

@@ -226,7 +226,7 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
 }
 
 /* ---------- Options ---------- */
-/** opts: [{id,label,hint,type:select|number|text|area|check|color|range|file|date|password,def,options:[[v,label]],min,max,step,unit,placeholder,accept,show:(o)=>bool,
+/** opts: [{id,label,hint,type:select|number|text|area|check|color|range|file|date|password,def,options:[[v,label]],min,max,step,unit,placeholder,accept,show:(o)=>bool, keys: which keypad a phone shows for a text,
     options of a select may name a group: [v,label,group]. type "more": a fold with the ticks that follow, up to the next head, pick: page numbers, so "Pick pages" stands beside it: true, "order" or "groups", see pick.js}] */
 export function fields(opts, onchange) {
   const val = {}, rows = [], picks = [], box = el("div.flds"); let into = box, fold = null; const folds = [];
@@ -237,14 +237,14 @@ export function fields(opts, onchange) {
     val[o.id] = o.def ?? (o.type === "check" ? false : o.type === "select" ? o.options[0][0] : "");
     if (o.type === "select") { i = el("select", { id }, optionsOf(o.options, val[o.id])); }
     else if (o.type === "area") i = el("textarea", { id, rows: String(o.rows || 4), placeholder: o.placeholder });
-    else i = el("input", { id, type: o.type === "check" ? "checkbox" : o.type || "text", min: o.min?.toString(), max: o.max?.toString(), step: o.step?.toString(), placeholder: o.placeholder, accept: o.accept, autocomplete: "off" });
+    else i = el("input", { id, type: o.type === "check" ? "checkbox" : o.type || "text", min: o.min?.toString(), max: o.max?.toString(), step: o.step?.toString(), placeholder: o.placeholder, accept: o.accept, inputmode: o.keys, autocomplete: "off" });
     if (o.type === "check") i.checked = !!val[o.id]; else if (o.type !== "file" && o.type !== "select") i.value = val[o.id];
     const ro = o.type === "range" && el("output", {}, val[o.id] + (o.unit || ""));
     const read = () => { val[o.id] = o.type === "check" ? i.checked : o.type === "file" ? i.files[0] || null : o.type === "number" || o.type === "range" ? (i.value === "" ? null : Math.min(o.max ?? Infinity, Math.max(o.min ?? -Infinity, +i.value))) : i.value; if (ro) ro.textContent = i.value + (o.unit || ""); upd(); onchange?.(val, o.id); };
     i.addEventListener(o.type === "select" || o.type === "check" || o.type === "file" ? "change" : "input", read);
     if (o.type === "number") i.addEventListener("change", () => { if (val[o.id] != null && +i.value !== val[o.id]) i.value = val[o.id]; }); // out of the limits: show the number that is used
     const p = o.pick && pickPages(i, o.pick); if (p) picks.push(p);
-    const r = el("div.fld" + (o.type === "check" ? ".ck" : o.type === "area" ? ".ar" : o.wide || o.type === "file" || o.type === "text" || o.type === "password" ? ".wide" : ""), {}, el("label", { for: id }, o.label, ro && " ", ro, o.hint && el("small", {}, o.hint)), p ? p.box : i);
+    const r = el("div.fld" + (o.type === "check" ? ".ck" : o.type === "area" ? ".ar" : o.wide ?? /^(file|text|password)$/.test(o.type) ? ".wide" : ""), {}, el("label", { for: id }, o.label, ro && " ", ro, o.hint && el("small", {}, o.hint)), p ? p.box : i);
     into.append(r); fold?.ids.push(o); rows.push([o, r, i, ro]);
   }
   const upd = () => { for (const [o, r] of rows) r.hidden = o.show ? !o.show(val) : false; for (const f of folds) { const on = f.ids.filter((o) => val[o.id] === true); f.name.textContent = f.o.label + (on.length ? `: ${on.map((o) => o.label).join(", ")}` : ""); } };

@@ -41,4 +41,7 @@
 @media(min-width:760px){.ys-set .fld:has(>select:last-child){grid-template-columns:minmax(0,1fr) fit-content(50%)}.ys-set .fld>select{min-width:200px;field-sizing:content}}
 @media(max-width:759px){.ys-own li{gap:6px 8px}.ys-own label{flex:1 1 auto}}
 .ys-try li{gap:14px}
+.ys-set .ys-only{margin:-8px 0 6px}.ys-only{font-weight:600}.ys-pile i:not([hidden]){display:block;white-space:pre-line}.ys-pile .ys-open,.ys-try .ys-open{color:var(--ink);font-weight:700}
+/* The size of a condition and its unit stand in one row. */
+.ys-set .flds:has(>.fld>[id^=o-only_n]),.ys-ask .flds:has(>.fld>[id^=o-only_n]){display:grid;grid-template-columns:minmax(0,1fr) auto}.ys-set .flds:has(>.fld>[id^=o-only_n])>*,.ys-ask .flds:has(>.fld>[id^=o-only_n])>*{grid-column:1/-1}.ys-set .flds>.fld:has(>[id^=o-only_n]),.ys-ask .flds>.fld:has(>[id^=o-only_n]){grid-column:1;grid-template-columns:minmax(auto,1fr) minmax(64px,120px)}.ys-set .flds>.fld:has(>[id^=o-only_unit]),.ys-ask .flds>.fld:has(>[id^=o-only_unit]){grid-column:2;grid-template-columns:auto;padding-inline-start:10px}.ys-set .fld:has(>[id^=o-only_unit])>label,.ys-ask .fld:has(>[id^=o-only_unit])>label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ys-set .fld>select[id^=o-only_unit],.ys-ask .fld>select[id^=o-only_unit]{min-width:84px}
 @media(max-width:480px){.run .btn.ys-main{padding:0 10px;font-size:18px}.run .btn.ys-side{padding:0 12px}}

@@ -1140,7 +1140,7 @@ html[data-size="2"] .lkl-card .btn{width:100%}html[data-look=strong] .lkl-odd{bo
 .mq-row{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;border-inline-start:4px solid transparent;margin-inline:-6px 0}.mq-row:has(.mq-tick input:checked){background:var(--bg);border-color:var(--acc)}
 .mq-tick{display:grid;place-items:center;align-self:stretch;min-height:60px;cursor:pointer}
 .mq-open{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;min-height:60px;padding:9px 6px 9px 4px;border:0;border-radius:6px;background:none;color:inherit;font-size:16px;text-align:start;cursor:pointer}@media(hover:hover){.mq-open:hover{background:var(--bg)}}
-.mq-open b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.mq-open small{display:block;font-size:14px;line-height:1.35;color:var(--muted)}.mq-open mark{background:var(--mark);color:inherit;border-radius:2px}
+.mq-open b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.mq-open small{display:block;overflow-wrap:anywhere;font-size:14px;line-height:1.35;color:var(--muted)}.mq-open mark{background:var(--mark);color:inherit;border-radius:2px}
 .mq-end{text-align:end;font-size:15px;white-space:nowrap}.mq-end .mq-in{color:var(--ink);font-weight:700}.mq-end .mq-late{color:var(--red);font-weight:700}
 .mq-none{padding:26px 0 10px}.mq-none b{display:block;font-size:20px;line-height:1.3;overflow-wrap:anywhere}.mq-none p{margin:6px 0 0;max-width:36em}.mq-none .acts{margin-top:14px}
 /* One paper being changed */
@@ -1181,6 +1181,14 @@ body:has(.mq-work) #toast .lnk:focus-visible{outline-color:currentColor}
 /* End dates to confirm: one line, then one question at a time */
 .mq-asks{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;margin:8px 0 0;font-size:15px}.mq-asks[hidden]{display:none}.mq-asks .lnk{min-height:44px;font-size:16px}.mq-asks span{color:var(--muted)}
 .mq-askd .fld[hidden]{display:none}.mq-askd p{margin:10px 0 0}.mq-askd .bad:empty{display:none}.mq-askn{font-size:18px;font-weight:700;overflow-wrap:anywhere}.mq-askd .lnk{min-height:44px}
+/* Groups: which one is shown, and the boxes where they are chosen */
+.mq-grp{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;margin-top:10px}.mq-grp[hidden],.mq-ed .fld[hidden]{display:none}.mq-grp label{display:flex;gap:10px;align-items:center;flex:0 1 420px;min-width:0;font-size:16px}.mq-grp select{flex:1;width:100%;min-width:0;height:48px;font-size:16px}.mq-grp p{display:flex;flex-wrap:wrap;gap:0 18px;margin:0}.mq-grp .lnk{min-height:44px}.mq-grp p span{align-self:center;font-size:15px;color:var(--muted)}
+.mq-gs{display:flex;flex-wrap:wrap;gap:0 22px;padding:4px 0;border-bottom:1px solid var(--hair);grid-column:1/-1}.mq-gs:empty{display:none}.mq-gs>b{flex:1 0 100%;padding-top:6px;font-size:16px;font-weight:600}.mq-gs label{display:flex;gap:12px;align-items:center;min-height:44px;min-width:0;font-size:16px;cursor:pointer}.mq-gs bdi,.mq-gl bdi{min-width:0;overflow-wrap:anywhere}
+.mq-gl{max-height:min(38vh,320px);overflow:auto;margin-top:8px;border-block:2px solid var(--hair);padding-inline:4px}.mq-gl .mq-see{border-bottom:1px solid var(--hair)}.mq-gl .mq-see:last-child{border:0}.mq-gl small{display:block;font-size:14px;color:var(--muted)}.mq-gl :focus-visible{outline-offset:-3px}.dlg .mq-see input,.mq-gs input{flex:none}
+.mq-foot .mq-when{max-width:44em;margin-top:8px;border-block:1px solid var(--hair)}
+@media(max-width:760px){.mq-grp label{flex-basis:100%}.mq-grp p{column-gap:14px}.mq-grp p span,.mq-in1 .mq-kinds{display:none}}
+@media(min-width:761px){.mq-when select{max-width:420px}}
+html .mq-work .mq-g h3{overflow-wrap:anywhere}.mq-g h3 span{flex:none}.mq-bar .mq-said{flex-wrap:wrap;gap:0 12px}.mq-bar .mq-said span{flex:1 1 calc(110px*var(--z,1))}
 
 /* Statement months joined: the row of months, what was found, and the files in order (months.js) */
 .jm p{margin:10px 0 0}.jm h3{margin:26px 0 0}.jm .btn.small{min-height:44px}.jm p.jm-say{margin-top:14px;font-size:19px;line-height:1.35}.jm-say b{font-weight:800}.jm-say.gap b{color:var(--red)}.jm-say+.btn{margin-top:8px}.jm-note:focus{outline:3px solid var(--focus)}.jm .run .jm-signed{margin:0 0 8px;font-weight:600}
@@ -1479,6 +1487,12 @@ html[data-look=strong] .ps-note{border:2px solid var(--ink);background:var(--fac
 .ps-large{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:24px;background:#fff;color:#000;overflow:auto}.ps-large[open]{display:flex;flex-direction:column;gap:24px}.ps-large p{margin:auto 0;font-size:clamp(28px,5.5vw,64px);font-weight:700;line-height:1.3;max-width:24em;overflow-wrap:break-word}.ps-large p:focus{outline:0}.ps-large .btn{align-self:flex-start;flex:none;background:#000;color:#fff}
 @media(min-width:900px){.ps-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px;align-items:start}.ps-two>.step:first-child{grid-column:2;grid-row:1}.ps-two>.step+.step{grid-column:1;grid-row:1}}
 @media(max-width:640px){.ps-found .acts .btn,.ps-note .btn{flex:1 1 auto}}
+
+/* The Privacy page: ruled rows as in Clear this browser, and the state now */
+.pn-go{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:14px;padding:6px 0;border-block:1px solid var(--hair)}.pn-go a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px;font-weight:600}
+.pn h2{scroll-margin-top:12px}.pn h2+h3{margin-top:14px}.pn .pn-l{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--hair)}.pn .pn-l>li{margin:0;padding:14px 0;border-bottom:1px solid var(--hair)}
+.pn-l h3{display:flex;gap:4px 14px;justify-content:space-between;align-items:baseline}.pn-l h3 span{min-width:0}.pn-l h3 em{flex:none;font-style:normal;font-weight:600;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}.pn-l p{margin:6px 0 0;overflow-wrap:anywhere}
+.prose .pn-l details{border:0;padding:0}.pn summary{margin:-14px 0;padding:14px 0}.pn details[open]>summary{margin-bottom:-8px}.pn-l summary h3{display:inline;font-size:17px;line-height:1.35}.pn-l summary span:not([hidden]){display:block;margin:4px 0 0;font-size:16px;font-weight:400;line-height:1.4}.pn-l summary .pn-now:not([hidden]){font-weight:700}
 
 .verdict.pvbad{background:#A3200F;color:#fff}.pvbar{height:10px;background:var(--hair)}.pvbar i{display:block;height:100%;background:var(--acc)}
 .pvlist,.pvpages{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--ink)}.pvlist>li,.pvpages>li{padding:12px 0;border-bottom:1px solid var(--hair)}.pvlist>li>div,.pvpages>li>div:first-child{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap}.pvlist h3{flex:1 1 200px}.pvlist em{font-style:normal;font-size:13.5px;font-weight:600;padding:1px 8px;border:1px solid currentColor;border-radius:var(--br)}.pvlist .high em{color:var(--red)}.pvlist .medium em{color:var(--warn)}.pvlist .low em{color:var(--muted)}.pvlist p,.pvpages p{margin:4px 0;font-size:15px}.pvlist ul,.pvpages ul,.pvfail ul{margin:4px 0;padding-inline-start:20px;font-size:14.5px;overflow-wrap:anywhere}
@@ -1933,6 +1947,9 @@ html[data-size] .ed-nav output{width:auto;min-width:42px}html[data-size] .nc-pag
 @media(min-width:760px){.ys-set .fld:has(>select:last-child){grid-template-columns:minmax(0,1fr) fit-content(50%)}.ys-set .fld>select{min-width:200px;field-sizing:content}}
 @media(max-width:759px){.ys-own li{gap:6px 8px}.ys-own label{flex:1 1 auto}}
 .ys-try li{gap:14px}
+.ys-set .ys-only{margin:-8px 0 6px}.ys-only{font-weight:600}.ys-pile i:not([hidden]){display:block;white-space:pre-line}.ys-pile .ys-open,.ys-try .ys-open{color:var(--ink);font-weight:700}
+/* The size of a condition and its unit stand in one row. */
+.ys-set .flds:has(>.fld>[id^=o-only_n]),.ys-ask .flds:has(>.fld>[id^=o-only_n]){display:grid;grid-template-columns:minmax(0,1fr) auto}.ys-set .flds:has(>.fld>[id^=o-only_n])>*,.ys-ask .flds:has(>.fld>[id^=o-only_n])>*{grid-column:1/-1}.ys-set .flds>.fld:has(>[id^=o-only_n]),.ys-ask .flds>.fld:has(>[id^=o-only_n]){grid-column:1;grid-template-columns:minmax(auto,1fr) minmax(64px,120px)}.ys-set .flds>.fld:has(>[id^=o-only_unit]),.ys-ask .flds>.fld:has(>[id^=o-only_unit]){grid-column:2;grid-template-columns:auto;padding-inline-start:10px}.ys-set .fld:has(>[id^=o-only_unit])>label,.ys-ask .fld:has(>[id^=o-only_unit])>label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ys-set .fld>select[id^=o-only_unit],.ys-ask .fld>select[id^=o-only_unit]{min-width:84px}
 @media(max-width:480px){.run .btn.ys-main{padding:0 10px;font-size:18px}.run .btn.ys-side{padding:0 12px}}
 
 /* "Why it is still big" (still-big.js), inside the result of Compress PDF */

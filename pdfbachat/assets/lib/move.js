@@ -17,7 +17,7 @@ const few = (l) => (l.length > 5 ? `${l.slice(0, 4).join(", ")} and ${l.length -
 
 /* ---------- What does not move, and why ---------- */
 const STAY = {
-  desk: ["Desk papers and earlier versions", "They are kept for an hour at most. Save those papers as files and send them."], zip: ["The ZIP you were working on", "It is kept for an hour at most. Open it in Open a ZIP and press Zip it up, then send that file."],
+  desk: ["Desk papers and earlier versions", "They are kept for a short time only. Save those papers as files and send them."], zip: ["The ZIP you were working on", "It is kept for a short time only. Open it in Open a ZIP and press Zip it up, then send that file."],
   folder: ["The folder you save to", "It is a place on this device. Choose a folder again on the new one."], ai: ["Downloaded speech files", "The new device loads these itself."], copy: ["Offline copy of this site", "The new device loads this itself."], old: ["Left over from an older version", "No tool uses it any more."],
 };
 const KEYSTAY = { "pb-gemini-key": ["The key for the AI service", "Type it again on the new device. It opens an account that can cost money, and files get sent around."], "pb-opened": ["Notes about this browser", "How often you came here, and if you want to install the site. Only of use in this browser."] };

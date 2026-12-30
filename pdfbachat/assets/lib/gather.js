@@ -63,7 +63,7 @@ export function gather(k) {
     const T = await import("./ops-pages.js"), P = await L.lib(), N = P.PDFName.of, base = safe(ws.join(" ")) || "a word", fresh = async () => { doc = await P.PDFDocument.create({ updateMetadata: false }); tree = []; }; let S = null;
     const seal = async (rows, name) => {
       progress(0.93, "Writing the front page"); const b = await front({ v, ws, title, rows, left, guessed, failed, many: v.one === "each" }), src = await openLib(b), ps = await T.carry(doc, src, src.getPageIndices()), at = ps.length; ps.forEach((p, i) => doc.insertPage(i, p));
-      T.writeOutline(doc, [{ labels: "en", title: "Where the pages came from", page: 0, kids: [] }, ...tree.map((b) => ({ ...b, page: b.page + at, kids: b.kids.map((c) => ({ ...c, page: c.page + at })) }))]);
+      T.writeOutline(doc, [{ title: "Where the pages came from", page: 0, kids: [] }, ...tree.map((b) => ({ ...b, page: b.page + at, kids: b.kids.map((c) => ({ ...c, page: c.page + at })) }))]);
       T.pruneFields(doc); doc.setTitle(`Pages with ${title}`); doc.setCreator("PDFBachat"); outs.push(out(name, await savePdf(doc), { note: plural(doc.getPageCount(), "page") }));
     };
     // A page is looked for in the words of the others, since two files may hold the same one.
@@ -121,7 +121,7 @@ export function gather(k) {
       (cut.length ? `<h2>Found and left out by hand</h2>${li(cut.map((r) => `${b(r.name)}: ${pagesOf(r.out)}`))}` : "") +
       (read.length ? `<h2>Read from a picture</h2><p>These pages were read with OCR, which makes mistakes. The word may have been missed there.</p>${li(read.map((g) => `${b(g.name)}: ${pagesOf(g.pages)}`))}` : "") +
       `<p class="end">${v.marks ? "The yellow marks were added. " : ""}${v.note ? "The small line at the foot of each page was added. " : ""}Only pages with the word itself were looked for. A page that says “he” or “she” is not found.</p>`;
-    return htmlToPdf(html, { size: us ? [612, 792] : [595.28, 841.89], margin: 54, title: "Where the pages came from", css: "body{font-size:11pt;line-height:1.5}h1{font-size:19pt;margin:0 0 6pt;overflow-wrap:anywhere}h2{font-size:13pt;margin:16pt 0 4pt}ul{margin:4pt 0;padding-left:16pt}li{overflow-wrap:anywhere}.miss{border:1.5pt solid #111;padding:4pt 10pt;margin:10pt 0}.miss p{margin:4pt 0}.end{margin-top:18pt;color:#444;font-size:9.5pt}" });
+    return htmlToPdf(html, { size: us ? [612, 792] : [595.28, 841.89], margin: 54, labels: "en", title: "Where the pages came from", css: "body{font-size:11pt;line-height:1.5}h1{font-size:19pt;margin:0 0 6pt;overflow-wrap:anywhere}h2{font-size:13pt;margin:16pt 0 4pt}ul{margin:4pt 0;padding-left:16pt}li{overflow-wrap:anywhere}.miss{border:1.5pt solid #111;padding:4pt 10pt;margin:10pt 0}.miss p{margin:4pt 0}.end{margin-top:18pt;color:#444;font-size:9.5pt}" });
   }
   return { bar, top, opts, box, one, all, look, tell, clear: () => { news = ""; clear(); } };
 }

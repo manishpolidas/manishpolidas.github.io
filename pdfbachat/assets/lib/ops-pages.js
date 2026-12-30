@@ -735,7 +735,7 @@ async function purposeLine(doc, { opts: o, total, index, preview }) {
     if (!on.has(index(i))) continue;
     const a = flattenAnnots(doc, p, { links: true, keep: true }); flat += a.done; over += a.left; const { w, h } = visualSize(p), key = `who ${w.toFixed(1)} ${h.toFixed(1)}`;
     if (!made.has(key)) { const l = pageLine(w, h, parts, ink), im = await doc.embedPng(await toBytes(l.canvas)); made.set(key, { at: l.at, f: await st.make(key, im.width, im.height, (pg) => pg.drawImage(im, { x: 0, y: 0, width: im.width, height: im.height })) }); }
-    const l = made.get(key); spot(p); await onPage(p, () => { for (const m of l.at) put(p, l.f, m, { name: "Wm" }); });
+    const l = made.get(key); spot(p); await onPage(p, () => { for (const m of l.at) put(p, l.f, m, { name: "Wm" }); }, false, true);
   }
   if (flat) pruneFields(doc);
   return [on.size < total && `Written on ${on.size} of ${plural(total, "page")}. The other pages have no line.`, flat && "Filled boxes and comments are now part of the page.", over && `${plural(over, "comment")} could not be made part of the page and may lie over the line. Check the copy.`].filter(Boolean).join(" ");
@@ -810,7 +810,7 @@ async function stampAll(doc, { opts: o, total, index }) {
     if (one) { const q = corner(o.pos, w, h, bw, bh, o.pos === "mc" ? 0 : M); spot(p, { x: q.x, y: h - q.y - bh, w: bw, h: bh, W: w, H: h }); return at(q.x + bw / 2, q.y + bh / 2); }
     spot(p); const sx = f.w * s * 1.35 + 12, sy = f.h * s * 2.6 + 26, D = Math.hypot(w, h) / 2, nx = Math.min(40, Math.ceil(D / sx) + 1), ny = Math.min(60, Math.ceil(D / sy) + 1);
     for (let y = -ny; y <= ny; y++) for (let x = -nx; x <= nx; x++) { const u = (x + (y % 2 ? 0.5 : 0)) * sx, v = y * sy, cx = w / 2 + u * co - v * si, cy = h / 2 + u * si + v * co; if (cx > -bw / 2 && cx < w + bw / 2 && cy > -bh / 2 && cy < h + bh / 2) at(cx, cy); }
-  }, o.layer === "under");
+  }, o.layer === "under", true);
 }
 const watermark = { ...watermarkTool(), mount: (root, tool) => watermarkTool($("#tool")?.dataset.preset === "who" ? "who" : "text", today()).mount(root, tool) };
 const roman = (n) => { if (n < 1 || n > 3999) return String(n); let s = ""; for (const [v, r] of [[1000, "m"], [900, "cm"], [500, "d"], [400, "cd"], [100, "c"], [90, "xc"], [50, "l"], [40, "xl"], [10, "x"], [9, "ix"], [5, "v"], [4, "iv"], [1, "i"]]) while (n >= v) { s += r; n -= v; } return s; };

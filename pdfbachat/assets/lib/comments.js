@@ -173,7 +173,7 @@ function mount(root) {
   /** The copy whose page numbers count: as many pages as most of them have, the longer one when it is a draw. */
   function fit() {
     const good = docs.filter((d) => !d.bad && d.prints.length), n = {}; for (const d of good) n[d.pages] = (n[d.pages] || 0) + 1; const best = good.slice().sort((a, b) => n[b.pages] - n[a.pages] || b.pages - a.pages)[0] || null; if (best !== ref) { ref = best; for (const d of docs) { d.al = null; d.move = undefined; } }
-    for (const d of good) if (!d.al || d.al.of !== d.prints.length + ref.prints.length * 1e4) { const was = d.al; d.al = { ...(d === ref ? { map: d.prints.map((_, i) => i), lost: [] } : align(d.prints, ref.prints)), of: d.prints.length + ref.prints.length * 1e4 }; if (was && JSON.stringify(was.map) !== JSON.stringify(d.al.map)) d.move = undefined; }
+    for (const d of good) if (!d.al || d.al.of !== d.prints.length + ref.prints.length * 1e4) { const was = d.al; d.al = { ...(d === ref ? { map: d.prints.map((_, i) => i), lost: [] } : align(d.prints, ref.prints)), from: was?.from, by: was?.by, of: d.prints.length + ref.prints.length * 1e4 }; if (was && JSON.stringify(was.map) !== JSON.stringify(d.al.map)) d.move = undefined; }
     for (const d of good) { const a = d.al; a.off = !a.odd && d !== ref ? a.map.reduce((l, v, i) => (v !== i ? [...l, i] : l), []) : []; a.hit = d.items.filter((c) => a.off.includes(c.n)); d.blank = d.alone > d.pages * 0.6; a.hand = !a.odd && d !== ref && d.pages !== ref.pages && (a.unsure || (d.blank && !a.map.some((v, i) => likeness(d.prints[i], ref.prints[v]) > 0.3))); if (a.hand) { a.off = []; a.hit = d.items.slice(); } }
   }
   const whereOf = (c) => {

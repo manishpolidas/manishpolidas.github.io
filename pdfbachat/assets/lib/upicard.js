@@ -31,7 +31,7 @@ function amount(t) {
 const linkOf = ({ id, name, am }) => `upi://pay?pa=${id}&pn=${encodeURIComponent(name)}${am ? `&am=${am}` : ""}&cu=INR`;
 
 /* ---------- One card as drawing items, in points ---------- */
-const SAY = { en: ["Pay here", "English"], hi: ["यहाँ भुगतान करें", "हिंदी"], mr: ["येथे पैसे द्या", "मराठी"] };
+const SAY = { en: ["Pay here", "English"], hi: ["यहाँ भुगतान करें", "हिन्दी"], mr: ["येथे पैसे द्या", "मराठी"] };
 /** Millimetres. code: the black part of the code. name, id, say: [width, height, largest letter in points]. */
 const FORMS = {
   page: { t: "Whole page", W: 210, H: 297, code: 130, name: [176, 46, 80, 2], id: [170, 14, 30], say: [170, 24, 46] },

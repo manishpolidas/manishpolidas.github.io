@@ -92,7 +92,7 @@ async function look(pg) {
     const t = await items(pg), names = new Set((await pg.getTextContent()).items.map((i) => i.fontName).filter(Boolean)); let bad = false; for (const n of names) try { if (pg.commonObjs.has(n) && OLD.test(pg.commonObjs.get(n).name || "")) bad = true; } catch { /* not loaded, so not known */ }
     const rs = rows(t.items), small = (i) => NUMBER.test(i.s.trim()) && i.size < t.h * 0.05 && (i.y < t.h * 0.12 || i.y > t.h * 0.88);
     skip = t.items.filter(small).map((i) => [(i.x - 2) * k - 3, (i.y - i.size) * k - 3, (i.x + i.w + 2) * k + 3, (i.y + i.size * 0.3) * k + 3]);
-    words = rs.flatMap((r) => r.segs.map((s) => s.text).join(" ").split(/\s+/)).filter((x) => x && !NUMBER.test(x));
+    words = rows(t.items.filter((i) => !small(i))).flatMap((r) => r.segs.map((s) => s.text).join(" ").split(/\s+/)).filter(Boolean);
     const T = bad ? "" : titleOf(rs, t.h); if (T) { // The words must also be there to see.
       const r = T.rows[0], i = r.its[0], l = r.its.at(-1); let lo = 255, hi = 0; for (let y = max(0, floor((r.y - r.size * 0.8) * k)); y < min(h, r.y * k); y++) for (let x = max(0, floor(i.x * k)); x < min(w, (l.x + l.w) * k); x++) { const j = (y * w + x) * 4, v = px[j] * 0.299 + px[j + 1] * 0.587 + px[j + 2] * 0.114; lo = min(lo, v); hi = max(hi, v); }
       if (hi - lo > 50) title = T[0]; }

@@ -143,8 +143,8 @@ function mount(root) {
   }
   let turn = 0;
   async function look(i) {
-    const my = me, t = ++turn; at = i; const r = await job(m, null, async (say) => { say(0.5, "Drawing the page"); const g = await js.getPage(i + 1), v = g.getViewport({ scale: 1 }), c = await render(g, v.width > v.height ? { width: 2200 } : { height: 2200 }); return { c, v }; });
-    if (!r || my !== me || t !== turn) return; pic = r.c; size = [r.v.width, r.v.height]; if (how.value === "own" && lastSize) fields({ w: lastSize, h: lastSize / q() }); const firstLook = ans.hidden; ans.hidden = go.hidden = false; draw1(); if (firstLook && matchMedia("(max-width:760px)").matches) big.scrollIntoView();
+    const my = me, t = ++turn, was = at; at = i; const r = await job(m, go, async (say) => { say(0.5, "Drawing the page"); const g = await js.getPage(i + 1), v = g.getViewport({ scale: 1 }), c = await render(g, v.width > v.height ? { width: 2200 } : { height: 2200 }); return { c, v }; });
+    if (!r || my !== me || t !== turn) { if (!r && pic && my === me && t === turn) { at = was; pg.value = was + 1; } return; } pic = r.c; size = [r.v.width, r.v.height]; if (how.value === "own" && lastSize) fields({ w: lastSize, h: lastSize / q() }); const firstLook = ans.hidden; ans.hidden = go.hidden = false; draw1(); if (firstLook && matchMedia("(max-width:760px)").matches) big.scrollIntoView();
   }
   const opts = () => ({ paper: paper.value, margin: edge.value * MM, overlap: over.value * MM });
   function step(d) { if (!p) return; const was = p.n, o = opts(); let v = how.value === "own" ? was : n; const N = (k) => bySheets(k, q(), { ...o, fill: fillOn() }).n; if (how.value === "own") v += d; else do v += d; while (v > 0 && v <= ASK && N(v) === was); if (v < 1 || v > ASK) return; n = d < 0 && !fillOn() ? N(v) : v; how.set([4, 6, 9, 16].includes(n) ? n : undefined, true); draw1(); }

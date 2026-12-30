@@ -77,7 +77,7 @@ export async function read(d, ix, langs, say) {
   const bk = book(d), parts = [], info = [], heads = new Set(), edge = new Map();
   for (const [k, i] of ix.entries()) {
     const about = `Reading page ${i + 1}, ${k + 1} of ${ix.length}`; say(k / ix.length, about); const raw = await d.getPage(i + 1), p = await bk.page(i, langs && { langs, onProgress: (x) => { try { say((k + x) / ix.length, about); } catch { /* stopped: the next step hears it */ } } });
-    const D = await drawn(p.pg), an = (await raw.getAnnotations().catch(() => [])).filter((a) => !a.hidden && a.subtype !== "Link" && a.subtype !== "Popup"), W = an.filter((a) => a.subtype === "Widget"), seen = [], mine = [], own = { i, pg: p.pg, read: p.scanned || (D.ink.length > 5 && D.ink.filter((q) => q.hidden).length > D.ink.length * 0.6), spot: spotOf(p.its), box: await filled(p.pg), needs: p.needs, scanned: p.scanned, old: p.old, its: p.its, w: p.w, h: p.h };
+    const D = await drawn(p.pg), an = (await raw.getAnnotations().catch(() => [])).filter((a) => !a.hidden && a.subtype !== "Link" && a.subtype !== "Popup"), W = an.filter((a) => a.subtype === "Widget"), seen = [], mine = [], own = { i, pg: p.pg, read: p.scanned || (D.ink.length > 5 && D.ink.filter((q) => q.hidden).length > D.ink.length * 0.6), spot: spotOf(p.its), box: await filled(raw), needs: p.needs, scanned: p.scanned, old: p.old, its: p.its, w: p.w, h: p.h };
     const pic = (b) => { const its = p.its.filter((t) => holds(b, t)), t = lineText(its); seen.push(t); return { k: "pic", b, pg: p.pg, w: b.x2 - b.x + 4, h: b.y2 - b.y + 4, z: smallest(its), text: t.trim(), what: b.type === "table" ? "table" : b.type === "math" ? "formula" : "picture", cut: b.type === "table" ? cuts1(b, its, D) : [], head: b.type === "table" && b.head, page: i, at: b }; };
     info.push(own); if (d.numPages > 1) mine.push({ k: "mark", i });
     if (p.needs) { mine.push({ k: "page", i, why: "It is a picture. Its words were not read." }); parts.push(...mine); continue; }
@@ -266,7 +266,7 @@ function mount(root) {
   /** Pages that are only a picture. */
   function askScan(r, l) {
     const all = l.length === r.pages.length, one = l.length === 1, lang = el("select", { onchange: () => keepLang(lang.value) }, choices(langOptions(), l.some((p) => p.old) && !/hin/.test(langOptions()[0]?.[0] || "") ? "hin+eng" : undefined));
-    put(ask, el("h2", { tabindex: "-1" }, all && one ? "This is a picture. Read the words first?" : `${onPages(l.map((p) => p.i)).replace(/^p/, "P")} ${one ? "is a picture" : "are pictures"}. Read the words first?`), el("p", {}, l.some((p) => p.old) ? "The letters of this file use an old kind of font, so the words must be read from the picture of the page." : "The words in a picture can not be made larger one by one until they are read. This happens on your device."),
+    put(ask, el("h2", { tabindex: "-1" }, all && one ? "This is a picture. Read the words first?" : `${onPages(l.map((p) => p.i)).replace(/^p/, "P")} ${one ? "is a picture" : "are pictures"}. Read the words first?`), el("p", {}, l.some((p) => p.old) ? "The letters of this file use an old kind of font, so the words must be read from the picture of the page." : "The words in a picture cannot be made larger one by one until they are read. This happens on your device."),
       field("Language of the words", lang), el("p.small", {}, "Reading makes mistakes. Compare names and numbers with the page, which is put in the copy too."), el("p.acts", {}, button("Read the words", safe(() => { ask.hidden = true; keepLang(lang.value); start(lang.value); }), ""), button(all ? "Only make the page larger" : "Leave it as a picture", safe(() => { ask.hidden = true; ready(r, all ? "page" : "words"); }), ".ghost"))); show(ask);
   }
   /** Everything is read: which way fits this file, and how many pages it makes. */
@@ -309,7 +309,7 @@ function mount(root) {
   async function build(v, say) {
     const k = keyOf(v), had = made.get(k); if (had) return had; const w = way, now = R, l = mineIx(), o = { paper: paper.value, name: f.name, src };
     const at = pts(now.script)[v]; let x = w === "words" ? await copy(now, { ...o, z: at }, say) : await larger(src, l, { ...o, n: v, rtl: now.rtl, boxes: l.map((i) => now.pages.find((q) => q.i === i).box) }, say); if (now !== R) return null; if (w === "words") { say?.(0.97, "Counting the words and numbers"); x.check = await check(now, x); // A last sheet with a line or two is saved by setting the end closer.
-      for (let t = 1; t < 3 && x.n > 1 && x.check.lastRows < 6; t++) { const y = await copy(now, { ...o, z: at, tight: t }, say); if (now !== R) return null; if (y.n < x.n) { y.check = await check(now, y); x = y; break; } } } made.set(k, x); return x;
+      for (let t = 1; t < 3 && x.n > 1 && x.check.lastRows < 6; t++) { const y = await copy(now, { ...o, z: at, tight: t }, say); if (now !== R) return null; if (y.n < x.n) { y.check = await check(now, y); x = y; break; } } } if (now !== R) return null; made.set(k, x); return x;
   }
   /** Makes the chosen copy at once: only so is the number of pages true. The other sizes follow for short files. */
   async function turnTo() {
@@ -341,14 +341,14 @@ function mount(root) {
     const says = [lost.length > 0 && el("p.bad", {}, `${lost.length === 1 ? "This number is" : "These numbers are"} not in the copy: ${lost.slice(0, 20).map((l) => l.t).join("; ")}${lost.length > 20 ? ` and ${num(lost.length - 20)} more` : ""}. See ${onPages(lost.map((l) => l.page))} of the old file.`), !lost.length && c.letters > 8 && el("p.bad", {}, "Some words may be missing in the copy. Compare it with the old file before you print."),
       scans.length > 0 && el("p.lgp-note", {}, `The words on ${onPages(scans)} were read from a picture. Compare the names and numbers with the old page, which follows them.`), el("p", {}, `${name(x.n)}${all && !warn ? " The words are the same. The look is not." : ""} Print at 100%, not Fit.`),
       !lost.length && c.nums > 0 && el("p", {}, `${plural(c.nums, "number")} ${all ? "counted in the old file" : `on ${onPages(clear)} ${c.nums === 1 ? "was" : "were"} counted`}. ${c.nums === 1 ? "It is" : "All of them are"} in the copy.`), ...[...new Set(tiny.map((s) => s.what))].map((t) => { const l = tiny.filter((s) => s.what === t); return el("p.lgp-note", {}, `The ${t} on ${onPages(l.map((s) => s.page))} is still small. Its small letters are ${Math.floor(min(...l.map((s) => s.z)))} pt.`); }), tiny.length > 0 && instead(tiny), left.length > 0 && el("p.lgp-note", {}, `The words on ${onPages(left)} were not read. ${left.length > 1 ? "These pages are" : "This page is"} in the copy as ${left.length > 1 ? "pictures" : "a picture"}, and still small.`),
-      forms.length > 0 && el("p.lgp-note", {}, `Lines to write on and boxes to tick on ${onPages(forms)} are not in the large words. Use “Only make the page larger” for a form.`), whole.length > 0 && el("p", {}, `Drawings, marks or things filled in on ${onPages(whole)} can not be set again. The old page follows its words.`)];
+      forms.length > 0 && el("p.lgp-note", {}, `Lines to write on and boxes to tick on ${onPages(forms)} are not in the large words. Use “Only make the page larger” for a form.`), whole.length > 0 && el("p", {}, `Drawings, marks or things filled in on ${onPages(whole)} cannot be set again. The old page follows its words.`)];
     results(res, o, { did: "Made a large print copy", warn, html: el("div.lgp-told", {}, says.filter(Boolean)) }); paperFirst(o[0]);
   }
   /** This ends on paper: Print stands beside Download, and the links to other tools are left out. */
   function paperFirst(o) {
     res.querySelector(".next")?.remove(); const dl = [...res.querySelectorAll(".acts .btn")].find((b) => b.textContent === "Download"), hand = navigator.pdfViewerEnabled === false || /Android|iPhone|iPad/i.test(navigator.userAgent), no = () => toast("No print window opened. Download the file and print it from there.");
     dl?.classList.add("ghost"); dl?.after(button("Print", () => {
-      const u = URL.createObjectURL(o.blob); if (hand) { if (!window.open(u, "_blank")) no(); return; } document.querySelector(".lgp-print")?.remove(); const fr = el("iframe.lgp-print", { src: u, title: "Large copy to print", tabindex: "-1" });
+      const u = (o.url ||= URL.createObjectURL(o.blob)); if (hand) { if (!window.open(u, "_blank")) no(); return; } document.querySelector(".lgp-print")?.remove(); const fr = el("iframe.lgp-print", { src: u, title: "Large copy to print", tabindex: "-1" });
       fr.onload = () => setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch { no(); } }, 300); document.body.append(fr);
     }, ""));
   }

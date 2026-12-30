@@ -159,7 +159,10 @@ function dropRepeats(ps) {
   if (ps.length < 3) return;
   const key = (r) => r.segs.map((s) => s.text.trim()).join(" ").replace(/\d+/g, "#"), edge = (p) => rows(p.items).filter((r) => r.y < p.h * 0.09 || r.y > p.h * 0.915), id = (i) => i.s.trim() + Math.round(i.x) + "," + Math.round(i.y), seen = {};
   for (const p of ps) for (const k of new Set(edge(p).map(key))) seen[k] = (seen[k] || 0) + 1;
-  ps.forEach((p, n) => { const drop = new Set(); for (const r of edge(p)) { const k = key(r); if (seen[k] >= Math.max(3, ps.length * 0.6) && (n || /#/.test(k))) for (const i of r.its) drop.add(id(i)); } if (drop.size) p.items = p.items.filter((i) => !drop.has(id(i))); });
+  // Rows of a table can look alike too, such as "12 05/12/2025 10,084.00". Where more than one number changes it is not a page number.
+  const nums = {}; for (const p of ps) for (const r of edge(p)) (nums[key(r)] ||= []).push(r.segs.map((s) => s.text).join(" ").match(/\d+/g) || []);
+  const row = (k) => nums[k][0].filter((x, i) => nums[k].some((l) => l[i] !== x)).length > 1;
+  ps.forEach((p, n) => { const drop = new Set(); for (const r of edge(p)) { const k = key(r); if (seen[k] >= Math.max(3, ps.length * 0.6) && (n || /#/.test(k)) && !row(k)) for (const i of r.its) drop.add(id(i)); } if (drop.size) p.items = p.items.filter((i) => !drop.has(id(i))); });
 }
 /** Reads the chosen pages, scans included, hands them to fn and tells what was read by OCR. how: {pics, plain (no blocks), heads}, or a function of the options. */
 const using = (fn, how = {}) => (x) => open(x.file, async (d) => {
@@ -243,7 +246,7 @@ const csv = {
   each: true, action: "Convert to CSV",
   opts: [{ id: "what", label: "Take", type: "select", def: "each", options: [["each", "One CSV for each table"], ["one", "All tables in one CSV"], ["all", "Everything, text as well"]] }, { id: "sep", label: "Between columns", type: "select", def: ",", options: [[",", "Comma"], [";", "Semicolon"], ["\t", "Tab"]] }, { id: "nums", label: "Plain numbers", hint: "1,23,456.78 becomes 123456.78, and (500) becomes -500", type: "check" }, PAGES, ...OCR],
   run: using(async ({ pages: ps, file: f, opts: o }) => {
-    const q = (s) => { const n = o.nums && !/%/.test(s) && numberOf(s); if (n) s = String(n.v); return s.includes(o.sep) || /["\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const q = (s) => { const n = o.nums && !/%/.test(s) && numberOf(s); if (n) s = String(n.v); else if (/^\s*[=@+-]/.test(s) && !/^[\s\d.,%()+-]*$/.test(s)) s = "'" + s; /* a cell from a stranger's PDF must not run as a formula */ return s.includes(o.sep) || /["\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
     const text = (rs) => "\ufeff" + rs.map((r) => r.map(q).join(o.sep)).join("\r\n") + "\r\n", grid = (t) => t.cells.map((r) => r.map((c) => c?.text || "")), n = stem(f.name);
     if (o.what === "all") return [out(n + ".csv", text(ps.flatMap((p) => p.blocks).flatMap((b) => (b.type === "table" ? [...grid(b), []] : [lineX(b).map((c) => c.t)]))))];
     const ts = tablesOf(ps); if (!ts.length) throw noTables(f);
@@ -306,7 +309,7 @@ function mdOf(bs, pic) {
   numberLists(bs); let o = "";
   bs.forEach((b, i) => {
     if (b.type === "table") { const row = (r) => "| " + r.map((c) => (c ? mdRuns(c.runs, r !== b.cells[0]).replace(/\|/g, "\\|") : "")).join(" | ") + " |\n"; o += row(b.cells[0]) + "|" + b.cols.map((c) => ({ right: " ---: |", center: " :---: |" })[c.align] || " --- |").join("") + "\n" + b.cells.slice(1).map(row).join("") + "\n"; }
-    else if (b.type === "pic") { const n = pic(b); if (n) o += `![](${encodeURI(n)})\n\n`; }
+    else if (b.type === "pic") { const n = pic(b); if (n) o += `![](${encodeURIComponent(n).replace(/[()]/g, (c) => (c === "(" ? "%28" : "%29"))})\n\n`; }
     else if (b.head) o += "#".repeat(b.head) + " " + mdRuns(b.runs, false) + "\n\n";
     else if (b.bullet) o += "    ".repeat(b.level) + (b.num ? b.num.no + ". " : "- ") + mdRuns(unmarked(b)) + (bs[i + 1]?.bullet && !!bs[i + 1].num === !!b.num ? "\n" : "\n\n");
     else o += mdRuns(b.runs).replace(/^(#{1,6}\s|[-+]\s|\d+\.\s)/, (m) => m.replace(/[#+.-]/, "\\$&")) + "\n\n";

@@ -9,7 +9,7 @@ import { stock, sell, counted, leftTag, askCount, startCount, clearCount, countT
 export const STATES = { "01": "Jammu and Kashmir", "02": "Himachal Pradesh", "03": "Punjab", "04": "Chandigarh", "05": "Uttarakhand", "06": "Haryana", "07": "Delhi", "08": "Rajasthan", "09": "Uttar Pradesh", 10: "Bihar", 11: "Sikkim", 12: "Arunachal Pradesh", 13: "Nagaland", 14: "Manipur", 15: "Mizoram", 16: "Tripura", 17: "Meghalaya", 18: "Assam", 19: "West Bengal", 20: "Jharkhand", 21: "Odisha", 22: "Chhattisgarh", 23: "Madhya Pradesh", 24: "Gujarat", 26: "Dadra and Nagar Haveli and Daman and Diu", 27: "Maharashtra", 29: "Karnataka", 30: "Goa", 31: "Lakshadweep", 32: "Kerala", 33: "Tamil Nadu", 34: "Puducherry", 35: "Andaman and Nicobar Islands", 36: "Telangana", 37: "Andhra Pradesh", 38: "Ladakh", 97: "Other territory" };
 const UTGST = ["04", "26", "31", "35", "38"], stOpts = Object.entries(STATES).sort((a, b) => a[1].localeCompare(b[1])).map(([k, v]) => [k, `${v} (${k})`]);
 const NEW = [18, 5, 40, 3, 1.5, 0.25, 0], OLD = [18, 5, 12, 28, 3, 1.5, 0.25, 0];
-export const ratesFor = (date) => (date && date < "2025-09-22" ? OLD : NEW);
+export const ratesFor = (date) => (date && date > "2017-07" && date < "2025-09-22" ? OLD : NEW);
 export function gstin(s) {
   s = (s || "").trim().toUpperCase(); if (!s) return null;
   if (!/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(s) || !STATES[s.slice(0, 2)]) return "This does not have the shape of a GSTIN (15 characters, such as 29ABCDE1234F1Z5).";
@@ -17,7 +17,7 @@ export function gstin(s) {
   for (let i = 0; i < 14; i++) { const p = A.indexOf(s[i]) * (i % 2 ? 2 : 1); t += Math.floor(p / 36) + (p % 36); }
   return A[(36 - (t % 36)) % 36] === s[14] ? null : "The last character does not match, so there is a typing mistake somewhere.";
 }
-const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+const r2 = (n) => Math.round(+(n * 100).toPrecision(15)) / 100; // 10.075 * 100 is 1007.4999999999999 to the computer, and has to be 10.08
 export const inr = (n) => (n < 0 ? "-" : "") + Math.abs(r2(n)).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export function words(n) {
   const a = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"], b = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
@@ -28,10 +28,15 @@ export function words(n) {
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const dmy = (s) => (s ? s.split("-").reverse().join("-") : ""), fy = (s) => { const [y, m] = (s || today()).split("-").map(Number), a = m > 3 ? y : y - 1; return `${String(a).slice(2)}-${String(a + 1).slice(2)}`; };
 const get = (k, d) => { try { return JSON.parse(localStorage[k]) ?? d; } catch { return d; } }, put = (k, v) => { try { localStorage[k] = JSON.stringify(v); return true; } catch { toast("This browser is not keeping data, so nothing was saved."); } };
-export const csv = (rows) => "\ufeff" + rows.map((r) => r.map((c) => { let s = String(c ?? ""); if (/^[=+@\t]|^-(?![\d.])/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(",")).join("\r\n");
+export const csv = (rows) => "\ufeff" + rows.map((r) => r.map((c) => { let s = String(c ?? ""); if (/^\s*[=+@-]/.test(s) && !/^-?[\d.]+$/.test(s)) s = "'" + s; return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(",")).join("\r\n");
 /** items: {rate, qty, price, disc%}. inc: prices include tax. */
 export function tally(items, { inter, inc, round, noTax }) {
-  const lines = items.map((i) => { const g = i.qty * i.price * (1 - (i.disc || 0) / 100), rt = noTax ? 0 : +i.rate, tv = r2(inc && !noTax ? g / (1 + rt / 100) : g); const half = r2((tv * rt) / 200); return { ...i, taxable: tv, igst: inter ? r2((tv * rt) / 100) : 0, cgst: inter ? 0 : half, sgst: inter ? 0 : half }; });
+  /* Prices with tax inside: the price the person typed stays the total. The two halves must be equal, so an odd paisa goes to the taxable value. */
+  const lines = items.map((i) => {
+    const g = i.qty * i.price * (1 - (i.disc || 0) / 100), rt = noTax ? 0 : +i.rate, all = r2(g), tax = inc && !noTax ? g - g / (1 + rt / 100) : (all * rt) / 100;
+    const igst = inter ? r2(tax) : 0, half = inter ? 0 : r2(tax / 2);
+    return { ...i, taxable: inc && !noTax ? r2(all - igst - 2 * half) : all, igst, cgst: half, sgst: half };
+  });
   const sum = (k) => r2(lines.reduce((a, x) => a + x[k], 0)), t = { taxable: sum("taxable"), igst: sum("igst"), cgst: sum("cgst"), sgst: sum("sgst") };
   const raw = r2(t.taxable + t.igst + t.cgst + t.sgst); t.total = round ? Math.round(raw) : raw; t.off = r2(t.total - raw);
   return { lines, t };
@@ -44,6 +49,7 @@ const wrongA = (A) => { if (!A.name) return "Enter your business name."; const g
 function wrong(A, o, use) {
   if (!o.bname && o.kind !== "Bill of supply") return "Enter the customer name. For a walk-in sale, type Cash sale.";
   if (!use.length) return "Add at least one item with a name.";
+  if (use.some((i) => i.disc > 100)) return "A discount can be at most 100%.";
   const g = gstin(o.bgstin); if (g) return "Customer GSTIN: " + g;
   if (!A.gstin && o.kind === "Tax invoice" && use.some((i) => +i.rate)) return "Only a GST-registered business can charge GST. Enter your GSTIN, or choose Bill of supply.";
 }
@@ -82,8 +88,8 @@ function invoice(root) {
   const kinds = [["Tax invoice", "Tax invoice"], ["Bill of supply", "Bill of supply (no tax)"], ["Credit note", "Credit note"], ["Debit note", "Debit note"], ["Export invoice", "Export invoice"], ["Proforma invoice", "Proforma or quotation"], [CHALLAN, CHALLAN], [ORDER, ORDER]];
   const next = (date = today()) => { const f = fy(date), last = s.reg.filter((r) => r.no.startsWith("INV/" + f + "/")).map((r) => +r.no.split("/").pop() || 0); return `INV/${f}/${String(Math.max(0, ...last) + 1).padStart(4, "0")}`; };
   const V = (id, label, o = {}) => ({ id, label, type: "text", ...o });
-  const a = fields([V("name", "Business name", { def: s.seller.name }), V("addr", "Address", { type: "area", rows: 2, def: s.seller.addr }), V("gstin", "Your GSTIN", { def: s.seller.gstin, hint: "Leave empty if not registered" }), V("state", "Your state", { type: "select", options: stOpts, def: s.seller.state || "29" }), V("contact", "Phone and email", { def: s.seller.contact }), V("bank", "Bank or UPI details", { type: "area", rows: 2, def: s.seller.bank, hint: "Printed at the foot. A UPI id on its own line also prints a pay QR." }), V("logo", "Logo", { type: "file", accept: "image/*" })], (v, id) => { if (id === "gstin") { check(v.gstin, e1); if (!gstin(v.gstin) && v.gstin) a.set("state", v.gstin.slice(0, 2)); } show(); ch.sellerChanged(); po.sellerChanged(); });
-  const b = fields([V("kind", "Document", { type: "select", options: kinds }), V("no", "Number", { def: next(), hint: "At most 16 characters, in one unbroken series for the year" }), V("date", "Date", { type: "date", def: today() }), V("due", "Pay by", { type: "date" }), V("ref", "Original invoice no. and date", { show: (o) => /note/i.test(o.kind) }), V("bname", "Customer name"), V("baddr", "Customer address", { type: "area", rows: 2 }), V("bgstin", "Customer GSTIN", { hint: "For business customers" }), V("pos", "Place of supply", { type: "select", options: [...stOpts, ["96", "Outside India"]], def: s.seller.state || "29", hint: "Decides CGST and SGST, or IGST" }), V("lut", "Export under LUT, no tax charged", { type: "check", show: (o) => o.kind === "Export invoice" }), V("inc", "Prices include GST", { type: "check" }), V("round", "Round to the nearest rupee", { type: "check", def: true }), V("rcm", "Tax payable on reverse charge", { type: "check" }), V("notes", "Notes", { type: "area", rows: 2, def: s.seller.notes })], (v, id) => { if (id === "bgstin") { check(v.bgstin, e2); if (v.bgstin && !gstin(v.bgstin)) b.set("pos", v.bgstin.slice(0, 2)); } if (id === "kind") { res.hidden = true; const d = { [CHALLAN]: ch, [ORDER]: po }[v.kind]; if (d) { b.set("kind", was); return d.open(); } was = v.kind; } if (id === "date") draw(); show(); });
+  const a = fields([V("name", "Business name", { def: s.seller.name }), V("addr", "Address", { type: "area", rows: 2, def: s.seller.addr }), V("gstin", "Your GSTIN", { def: s.seller.gstin, hint: "Leave empty if not registered" }), V("state", "Your state", { type: "select", options: stOpts, def: s.seller.state || "29" }), V("contact", "Phone and email", { def: s.seller.contact }), V("bank", "Bank or UPI details", { type: "area", rows: 2, def: s.seller.bank, hint: "Printed at the foot. A UPI id on its own line also prints a pay QR." }), V("logo", "Logo", { type: "file", accept: "image/*" })], (v, id) => { if (id === "gstin") { check(v.gstin, e1); if (!gstin(v.gstin) && v.gstin) a.set("state", v.gstin.trim().slice(0, 2)); } show(); ch.sellerChanged(); po.sellerChanged(); });
+  const b = fields([V("kind", "Document", { type: "select", options: kinds }), V("no", "Number", { def: next(), hint: "At most 16 characters, in one unbroken series for the year" }), V("date", "Date", { type: "date", def: today() }), V("due", "Pay by", { type: "date" }), V("ref", "Original invoice no. and date", { show: (o) => /note/i.test(o.kind) }), V("bname", "Customer name"), V("baddr", "Customer address", { type: "area", rows: 2 }), V("bgstin", "Customer GSTIN", { hint: "For business customers" }), V("pos", "Place of supply", { type: "select", options: [...stOpts, ["96", "Outside India"]], def: s.seller.state || "29", hint: "Decides CGST and SGST, or IGST" }), V("lut", "Export under LUT, no tax charged", { type: "check", show: (o) => o.kind === "Export invoice" }), V("inc", "Prices include GST", { type: "check" }), V("round", "Round to the nearest rupee", { type: "check", def: true }), V("rcm", "Tax payable on reverse charge", { type: "check" }), V("notes", "Notes", { type: "area", rows: 2, def: s.seller.notes })], (v, id) => { if (id === "bgstin") { check(v.bgstin, e2); if (v.bgstin && !gstin(v.bgstin)) b.set("pos", v.bgstin.trim().slice(0, 2)); } if (id === "kind") { res.hidden = true; const d = { [CHALLAN]: ch, [ORDER]: po }[v.kind]; if (d) { b.set("kind", was); return d.open(); } was = v.kind; } if (id === "date") draw(); show(); });
   const e1 = el("p.bad", { hidden: true }), e2 = el("p.bad", { hidden: true }), check = (g, e) => { const m = g.length > 14 ? gstin(g) : null; e.hidden = !m; e.textContent = m || ""; };
   let rp, ch, po, was = kinds[0][0], done = ""; let items = [{ name: "", hsn: "", qty: 1, unit: "Nos", price: 0, disc: 0, rate: 18 }];
   const tb = el("div"), sum = el("div"), m = meter(), res = el("div.plate.out", { hidden: true }), reg = el("div");

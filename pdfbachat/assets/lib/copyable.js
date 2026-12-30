@@ -16,13 +16,13 @@ function unmix(s, enc) {
   if (enc === "windows-1252") s = s.replace(/à¥(?=à[¤¥]|\s|$)/g, "à¥\u008d"); // a sign that is lost on the way, in nearly every Hindi text
   const t = table(enc), c = [...s], high = c.filter((x) => x > "\x7f").length, b = c.map((x) => t.get(x)); let out = "", n = 0, used = 0, odd = 0;
   for (let i = 0; i < c.length; i++) {
-    const a = b[i], k = a >= 0xc2 && a < 0xe0 ? 1 : a >= 0xe0 && a < 0xf0 ? 2 : a >= 0xf0 && a < 0xf5 ? 3 : 0, q = k ? b.slice(i + 1, i + 1 + k) : [];
+    const a = enc === "windows-1252" && /[ÇÉÊËÍÎÏÑÓÔÖÚÛÜ]/.test(c[i]) && /[A-Z]/.test(c[i - 1] || "") ? 0 : b[i], k = a >= 0xc2 && a < 0xe0 ? 1 : a >= 0xe0 && a < 0xf0 ? 2 : a >= 0xf0 && a < 0xf5 ? 3 : 0, q = k ? b.slice(i + 1, i + 1 + k) : [];
     if (k === 1 && c[i + 1] === " " && enc === "windows-1252" && /[ÃÂÐ]/.test(c[i])) { q[0] = 0xa0; if (c[i] === "Ã" && /[\p{L}\d]/u.test(c[i + 2] || "")) { out += "à "; n++; used++; i++; continue; } } // the hard space inside turned into a plain one
     if (k > 1 && enc === "windows-1252") q.forEach((x, j) => { if (c[i + 1 + j] === " " && (q[j + 1] || a > 0xe0)) q[j] = 0xa0; });
     if (k && q.length === k && q.every((x) => x >= 0x80 && x < 0xc0)) try { out += utf8.decode(Uint8Array.of(a, ...q)); n++; used += k + 1; if (!/[ÃÂâ]/.test(c[i])) odd++; i += k; continue; } catch { /* not a letter */ }
     out += c[i];
   }
-  return odd && used < high * 0.6 ? { text: s, n: 0 } : { text: out.replace(/\u00a0/g, " "), n };
+  return odd && (used < high * 0.6 || (enc === "ibm866" && !/[\u2500-\u259f]|\p{Ll}\p{Lu}/u.test(s))) ? { text: s, n: 0 } : { text: out.replace(/\u00a0/g, " "), n };
 }
 // The most used letters of a script, to tell a right guess from a wrong one.
 const OLD = [["windows-1251", "оеаинтсрвлкмдпуя"], ["windows-1253", "αοιετσνηυρπκμλςάίό"], ["windows-1256", "اليمنوتربهةدسعف"], ["windows-1255", "יוהלאתרבשמנדחםע"], ["windows-874", "านรอกเงมยลวดทสตะป"]];
@@ -39,7 +39,7 @@ export const like = (s) => { const w = s.normalize("NFD").replace(/\p{M}/gu, "")
 /** Every letter moved by the same step: "7KH TXLFN" for "The quick". Common when a file forgot to say which letter a shape is. */
 function moved(s) {
   if (letters(s) < 14 || count(s, /[^\x00-\x7e\s]/g) > s.length * 0.1) return null; const was = like(s); let best = null; if (was > 0.3) return null;
-  const go = (x, cost = 0) => { const v = like(x) - cost - count(x, /[[\]\\^_`{|}~@]|\d(?=\p{L})|\p{L}(?=\d)/gu) / x.length; if (v > (best?.v || Math.max(0.33, was + 0.2))) best = { v, text: x }; };
+  const go = (x, cost = 0) => { const v = like(x) - cost - count(x, /[[\]\\^_`{|}~@]|\d(?=\p{L})|\p{L}(?=\d)/gu) / x.length; const w = v * (letters(x) / (count(x, /\S/g) || 1)); if (v > Math.max(0.33, was + 0.2) && w > (best?.v || 0)) best = { v: w, text: x }; };
   for (let k = -31; k < 32; k++) if (k) { const x = s.replace(/[\x01-\x08\x0b\x0c\x0e-\x7e]/g, (c) => { if (c === " ") return c; const n = c.charCodeAt(0) + k; return n > 31 && n < 127 ? String.fromCharCode(n) : "\u0001"; }); if (!x.includes("\u0001")) go(x); }
   for (let k = 1; k < 26; k++) go(s.replace(/[a-z]/gi, (c) => { const a = c < "a" ? 65 : 97; return String.fromCharCode(((c.charCodeAt(0) - a + k) % 26) + a); }), 0.01);
   return best;

@@ -141,12 +141,13 @@ const card = { mount(root) {
   function add(i, im, w, h) { const k = Math.min(1, 3200 / Math.max(w, h)), c = el("canvas"); c.width = Math.max(8, Math.round(w * k)); c.height = Math.max(8, Math.round(h * k)); const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, c.width, c.height); const s = { src: c, rot: 0 }; seek(s); try { s.why = checkPhoto(c, s.quad).why; } catch { /* no opinion */ } side[i] = s; }
   async function take(files) {
     const to = want == null ? [0, 1].filter((i) => !side[i]) : [want, ...[0, 1].filter((i) => i !== want && !side[i])]; want = null; if (!to.length) return toast("Both sides have a photo already. Use Replace photo on the side you want to change.");
-    let left = 0; await job(m, null, async (p) => {
+    let left = 0; const shut = []; await job(m, null, async (p) => {
       for (const x of files) {
         if (!to.length) { left++; continue; } p(0.4, `Looking for the card in “${x.name}”`); await tick();
-        if (!x.pdf) { const im = await loadImage(x.file || new Blob([x.bytes], { type: x.type })); if (!im.naturalWidth) throw new UserError(`“${x.name}” has no size, so it cannot be used here.`); add(to[0], im, im.naturalWidth, im.naturalHeight); to.shift(); draw(); continue; }
+        if (!x.pdf) { const im = await loadImage(x.file || new Blob([x.bytes], { type: x.type })).catch(() => null); if (!im) { shut.push(`“${x.name}”`); continue; } if (!im.naturalWidth) throw new UserError(`“${x.name}” has no size, so it cannot be used here.`); add(to[0], im, im.naturalWidth, im.naturalHeight); to.shift(); draw(); continue; }
         const js = await openJs(x.bytes); try { for (let n = 1; n <= js.numPages; n++) { if (!to.length) { left++; break; } const pg = await js.getPage(n), b = pg.getViewport({ scale: 1 }), c = await render(pg, { scale: 3200 / Math.max(b.width, b.height) }); add(to.shift(), c, c.width, c.height); draw(); } } finally { await js.loadingTask.destroy(); }
       }
+      if (shut.length) throw new UserError(`This browser cannot read ${shut.join(" and ")}.`); // after the loop, so that a good photo beside it is kept
     });
     draw(); if (left) toast("A card has two sides, so the rest was left out.");
   }
@@ -157,7 +158,7 @@ const card = { mount(root) {
   async function openCam(i) {
     camFor = i; camSay.textContent = `Now the ${SIDES[i].toLowerCase()}. Fill the frame with the card.`; if (stream) return cam.scrollIntoView({ block: "center" });
     if (!navigator.mediaDevices?.getUserMedia) return toast("This browser gives no access to a camera here. Take a photo with the camera app and choose it instead.");
-    try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 3840 }, height: { ideal: 2160 } } }); } catch (e) { return toast(e.name === "NotAllowedError" ? "This site may not use the camera yet. Give permission from the address bar and try again." : e.name === "NotFoundError" ? "This device has no camera we can use." : "The camera could not be started. Another app may be using it."); }
+    try { const got = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 3840 }, height: { ideal: 2160 } } }); stream?.getTracks().forEach((t) => t.stop()); stream = got; } catch (e) { return toast(e.name === "NotAllowedError" ? "This site may not use the camera yet. Give permission from the address bar and try again." : e.name === "NotFoundError" ? "This device has no camera we can use." : "The camera could not be started. Another app may be using it."); }
     video.srcObject = stream; cam.hidden = false; busy(true); await video.play().catch(() => {}); cam.scrollIntoView({ block: "center" });
   }
   function shoot() { if (!video.videoWidth) return; add(camFor, video, video.videoWidth, video.videoHeight); draw(); const n = side.indexOf(null); if (n < 0) { closeCam(); slots[camFor].scrollIntoView({ block: "nearest" }); } else openCam(n); }

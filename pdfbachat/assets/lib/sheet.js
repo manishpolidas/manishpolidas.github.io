@@ -150,8 +150,8 @@ function mount(root) {
 
   /* Camera of a computer. A phone opens its own camera app, which takes better photos. */
   async function openCam() {
-    if (stream) return; if (!navigator.mediaDevices?.getUserMedia) return toast("This browser cannot use a camera here. Take a photo with another app, then choose it.");
-    try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { width: { ideal: 3840 }, height: { ideal: 2160 } } }); } catch (e) { return toast(e.name === "NotAllowedError" ? "This site may not use the camera yet. Give permission from the address bar and try again." : e.name === "NotFoundError" ? "No camera was found on this device." : "The camera did not start. Another app may be using it."); }
+    if (stream || openCam.on) return; if (!navigator.mediaDevices?.getUserMedia) return toast("This browser cannot use a camera here. Take a photo with another app, then choose it.");
+    openCam.on = true; try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { width: { ideal: 3840 }, height: { ideal: 2160 } } }).finally(() => (openCam.on = false)); } catch (e) { return toast(e.name === "NotAllowedError" ? "This site may not use the camera yet. Give permission from the address bar and try again." : e.name === "NotFoundError" ? "No camera was found on this device." : "The camera did not start. Another app may be using it."); }
     video.srcObject = stream; cam.hidden = false; await video.play().catch(() => {}); cam.querySelector("button").focus(); cam.scrollIntoView({ block: "nearest" });
   }
   function shoot() { if (!video.videoWidth) return; const [c, g] = canvas(video.videoWidth, video.videoHeight); g.drawImage(video, 0, 0); closeCam(); add({ name: "Camera photo", type: "", canvas: c }); }
@@ -175,7 +175,7 @@ function mount(root) {
       save.textContent = "Save as picture";
     }, ".ghost"), told = el("p.small", { role: "status" });
     results(res, [out(name + ".pdf", bytes)], { note: `${many(s.n)}, ${s.w} × ${s.h} mm each, on ${note} paper.`, html: el("div", {}, el("p.note", {}, el("b", {}, "Print at Actual size or 100%."), " Turn off Fit to page and borderless. Measure one photo before you cut.")) });
-    res.querySelector(".acts").after(el("div.ps-shop", {}, el("div", {}, el("b", {}, "Using a photo shop?"), el("p.small", {}, `Give them a picture. Ask for a ${note} print with no cropping and no resizing.`), told), save));
+    res.querySelector(".acts").after(el("div.ps-shop", {}, el("div", {}, el("b", {}, "Using a photo shop?"), el("p.small", {}, `Give them a picture. Ask for ${/^A/.test(note) ? "an" : "a"} ${note} print with no cropping and no resizing.`), told), save));
     const head = res.querySelector(".verdict"); head.tabIndex = -1; head.focus({ preventScroll: true }); res.scrollIntoView({ block: "start", behavior: still() ? "auto" : "smooth" });
   }
   show(); return { take: dz.take };

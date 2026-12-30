@@ -116,6 +116,11 @@ async function without(f, r) {
   const P = await L.lib(), N = P.PDFName.of, doc = await openLib(f.bytes), OUT = /^(URI|SubmitForm|Launch|GoToR|GoToE|ImportData|JavaScript)$/, D = (x) => (x instanceof P.PDFDict ? x : null), get = (d, k) => { try { return d?.lookup(N(k)); } catch { return null; } };
   const leads = (a, n = 0) => (a instanceof P.PDFArray ? a.asArray().some((_, i) => leads(a.lookup(i), n + 1)) : !!D(a) && n < 30 && (OUT.test(get(a, "S")?.decodeText?.()) || leads(get(a, "Next"), n + 1)));
   for (const p of doc.getPages()) { const l = get(p.node, "Annots"); if (l instanceof P.PDFArray) for (let i = 0; i < l.size(); i++) { const d = D(l.lookup(i)), a = D(get(d, "A")); if (!a) continue; if (leads(get(a, "Next"))) a.delete(N("Next")); if (get(d, "Subtype")?.decodeText?.() !== "Link" && leads(a)) d.delete(N("A")); const up = D(get(d, "Parent")); if (up?.has(N("A")) && leads(get(up, "A"))) up.delete(N("A")); } }
+  // What runs by itself: when the file or a page opens, or when the pointer moves over a link. And bookmarks that open another file.
+  const quiet = (d) => { const aa = D(get(d, "AA")); if (aa) for (const [k] of aa.entries()) if (leads(aa.lookup(k))) aa.delete(k); };
+  if (leads(get(doc.catalog, "OpenAction"))) doc.catalog.delete(N("OpenAction")); quiet(doc.catalog);
+  for (const p of doc.getPages()) { quiet(p.node); const l = get(p.node, "Annots"); if (l instanceof P.PDFArray) for (let i = 0; i < l.size(); i++) { const d = D(l.lookup(i)); quiet(d); quiet(D(get(d, "Parent"))); } }
+  { const o = D(get(doc.catalog, "Outlines")), todo = [get(o, "First")], had = new Set(); while (todo.length) { const d = D(todo.pop()); if (!d || had.has(d)) continue; had.add(d); if (leads(get(d, "A"))) d.delete(N("A")); todo.push(get(d, "Next"), get(d, "First")); } }
   const tool = (await import("./ops-optimise.js")).default["sanitize-pdf"], x = await tool.run({ file: { ...f, bytes: await savePdf(doc) }, opts: { links: true, js: r.special.length > 0 || r.boxes > 0 } }); return new Uint8Array(await x.outs[0].blob.arrayBuffer());
 }
 

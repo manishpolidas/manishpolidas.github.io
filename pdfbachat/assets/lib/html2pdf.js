@@ -74,7 +74,7 @@ async function urlBytes(u) {
   if (u.startsWith("data:")) {
     const i = u.indexOf(","), body = u.slice(i + 1);
     if (/;base64/i.test(u.slice(0, i))) return Uint8Array.from(atob(decodeURIComponent(body).replace(/\s/g, "")), (c) => c.charCodeAt(0));
-    return new TextEncoder().encode(decodeURIComponent(body));
+    return new TextEncoder().encode(decodeURIComponent(body.replace(/%(?![\da-f]{2})/gi, "%25")).trimStart());
   }
   return new Uint8Array(await (await fetch(u)).arrayBuffer());
 }
@@ -298,11 +298,11 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
     flush();
     const words = [{ s, x, w, pg: c.pg }]; run = { st, c, x, x2: x + w, y, words };
     atom(top, bot);
-    run.op = push(c, { a: top, b: bot, x0: x, x1: x + w, al: st.col[3], c: true, text: true, y, from: here, font: st.font, d: (oy) => textOp(st, words, x, y - oy) });
+    run.op = push(c, { a: top, b: bot, x0: x, x1: x + w, al: st.col[3], c: true, text: true, tot: c.pg === "2" && !c.grp, y, from: here, font: st.font, d: (oy) => textOp(st, words, x, y - oy) });
   }
   function textOp(st, words, x0, y) {
     const F = st.font, adv = (s) => { let t = 0; for (const ch of s) { let w = F.w.get(ch); if (w == null) F.w.set(ch, (w = F.f.widthOfTextAtSize(ch, 1000) / 1000)); t += w * st.size + st.ls; } return t; };
-    const num = (w) => (w.pg === "1" ? K.page : w.pg === "2" ? K.total : K.pageOf?.(w.pg.slice(1)) ?? "") + (w.s.endsWith(" ") ? " " : "");
+    const num = (w) => (w.pg === "1" ? K.page : w.pg === "2" ? (K.total ?? "") : K.pageOf?.(w.pg.slice(1)) ?? "") + (w.s.endsWith(" ") ? " " : "");
     let nat = 0, real = 0; for (const w of words) { w.n = adv(w.s.trimEnd()); nat += w.n; real += w.w; }
     const r = nat ? real / nat : 1, th = Math.abs(r - 1) < 0.02 ? 1 : Math.min(2, Math.max(0.5, r));
     let pos = 0, s = "", buf = "";
@@ -343,7 +343,7 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
       const rs = range.getClientRects(); if (!rs.length) continue;
       if (rs.length === 1 || Math.abs(rs[0].top - rs[rs.length - 1].top) < 1) { const r = rs.length === 1 ? rs[0] : range.getBoundingClientRect(); if (r.width > 0 && r.height > 0) piece(c, st, n, i, j, r, sp); continue; }
       let a = i, top = null, p = i, box = null;
-      const end = (b) => { if (box && b > a) piece(c, st, n, a, b, box, b === j ? sp : ""); };
+      const end = (b) => { if (box && b > a) piece(c, st, n, a, b, box, b === j ? sp : s[b - 1] === "\u00ad" ? "-" : ""); };
       for (const ch of m[0]) {
         range.setStart(n, p); range.setEnd(n, p + ch.length); const q = range.getClientRects(), r = q[q.length - 1];
         if (r && r.width) { if (top != null && Math.abs(r.top - top) > 2) { end(p); a = p; box = null; } top = r.top; box = box ? new DOMRect(Math.min(box.left, r.left), r.top, Math.max(box.right, r.right) - Math.min(box.left, r.left), r.height) : r; }
@@ -688,7 +688,7 @@ export async function finish(doc) {
   for (const f of Object.values(K.fonts)) f.f ||= await f.get();
   for (const { page, b, n, PH } of K.later.splice(0)) {
     const used = fresh(), note = noter(K, used); K.page = n;
-    const s = `q ${PX} 0 0 ${-PX} ${f2(b.x)} ${f2(PH - b.y)} cm\n` + b.r.ops.map((o) => (note(o), wrap(o, 0))).join("") + "Q\n", C = P.PDFName.of("Contents");
+    const s = `q ${f4(b.k || PX)} 0 0 ${f4(-(b.k || PX))} ${f2(b.x)} ${f2(PH - b.y)} cm\n` + b.r.ops.map((o) => (note(o), wrap(o, b.oy || 0))).join("") + "Q\n", C = P.PDFName.of("Contents");
     resources(P, ctx, used, page.node.lookup(P.PDFName.of("Resources")));
     const was = page.node.get(C), arr = was instanceof P.PDFArray ? was.asArray() : [was]; page.node.set(C, ctx.obj([...arr, ctx.register(ctx.flateStream(s))]));
   }
@@ -706,19 +706,20 @@ async function emit(doc, K, r, pages, { k, PW, PH, mg, prog, bands, G }) {
   const refs = []; let t0 = performance.now(), told = 0;
   K.pageOf = (id) => { const y = r.ids.get(id); return y == null ? "" : base + at(y) + 1; };
   for (let i = 0; i < pages.length; i++) {
-    const pg = pages[i], used = fresh(), oy = pg.y - pg.sh;
+    const pg = pages[i], used = fresh(), oy = pg.y - pg.sh, late = [];
     const note = noter(K, used); K.page = base + i + 1;
     const L0 = -mg[3] / k, band = `${f2(L0)} ${f2(pg.sh - 0.5)} ${f2(PW / k)} ${f2(pg.y1 - pg.y + 1)} re W n `, parts = [];
     if (r.bg && r.bg.slice(0, 3).some((v) => v < 1)) parts.push(`${rgb(r.bg, "rg")}0 0 ${f2(PW)} ${f2(PH)} re f\n`);
     parts.push(`q ${f4(k)} 0 0 ${f4(-k)} ${f2(mg[3])} ${f2(PH - mg[0])} cm\n`);
     if (pg.head) for (const o of heads.get(pg.head) || []) { note(o); parts.push(G ? onGrid(o, pg.head.ht, 0, pg.sh, G, L0, PW / k) : wrap(o, pg.head.ht)); }
-    for (const o of buckets[i]) { note(o); parts.push(G ? onGrid(o, oy, pg.sh, pg.y1 - oy, G, L0, PW / k) : wrap(o, oy, !o.text && (o.a < pg.y - EPS || o.b > pg.y1 + EPS) ? band : "")); }
+    for (const o of buckets[i]) { if (o.tot) { late.push(o); continue; } note(o); parts.push(G ? onGrid(o, oy, pg.sh, pg.y1 - oy, G, L0, PW / k) : wrap(o, oy, !o.text && (o.a < pg.y - EPS || o.b > pg.y1 + EPS) ? band : "")); }
     parts.push("Q\n");
     if (G?.numbers) { const F = K.fonts[G.font + 0], set = new Set(buckets[i].filter((o) => o.text).map((o) => lineOf(o, G) - Math.round(oy / G.N))); used.F.set(F.name, F.f.ref); parts.push(lineNumbers(F, G, { PW, PH, mg, low: mg[2] }, set, G.numbers.restart ? 0 : told)); told += set.size; }
     const page = doc.addPage([PW, PH]), first = !i;
     page.node.set(P.PDFName.of("Resources"), resources(P, ctx, used));
     page.node.set(P.PDFName.of("Contents"), ctx.register(ctx.flateStream(parts.join(""))));
     for (const w of ["header", "footer"]) { const b = first && bands[w + "first"] !== undefined ? bands[w + "first"] : bands[w + "all"]; if (b) K.later.push({ page, b, n: base + i + 1, PH }); }
+    if (late.length) K.later.push({ page, b: { r: { ops: late }, x: mg[3], y: mg[0], k, oy }, n: base + i + 1, PH });
     refs.push(page);
     if (performance.now() - t0 > 60) { prog(0.8 + (0.2 * i) / pages.length, `Writing page ${i + 1} of ${pages.length}`); await tick(); t0 = performance.now(); }
   }

@@ -1,6 +1,6 @@
 // Merge, organise, rotate and delete: the pages lie on the desk as papers, the ones you tap are "in your hand".
 // Merge can start each file (or each chapter of one file) on a front side: the empty pages are put in by settle() each time the desk is drawn, so they follow every move. Look: organizer.css.
-import { $, $$, el, L, openJs, openLib, render, savePdf, out, stem, plural, embedPic, UserError, uid, rangeName } from "./core.js";
+import { $, $$, el, L, openJs, openLib, render, savePdf, out, stem, plural, uprightPic, UserError, uid, rangeName } from "./core.js";
 import { dropzone, results, meter, toast, busy } from "./ui.js";
 import { carry, readOutline, writeOutline } from "./ops-pages.js";
 
@@ -205,17 +205,18 @@ function mount(root, tool) {
       let g;
       if (p.auto) { const b = prev.getCropBox(), U = PDFName.of("UserUnit"), u = prev.node.get(U); g = d.addPage([b.width, b.height]); g.setRotation(prev.getRotation()); if (u) g.node.set(U, u); }
       else if (p.blank) g = d.addPage([p.w, p.h]);
-      else if (p.img) { const im = await embedPic(d, srcs.get(p.src).bytes), z = Math.min(1, 841.89 / Math.max(im.width, im.height) ); g = d.addPage([im.width * z, im.height * z]); g.drawImage(im, { x: 0, y: 0, width: im.width * z, height: im.height * z }); }
+      else if (p.img) { const im = await uprightPic(d, srcs.get(p.src).bytes), z = Math.min(1, 841.89 / Math.max(im.width, im.height) ); g = d.addPage([im.width * z, im.height * z]); g.drawImage(im, { x: 0, y: 0, width: im.width * z, height: im.height * z }); }
       else g = d.addPage(copies.get(p.id));
       if (p.rot) g.setRotation(degrees((g.getRotation().angle + p.rot + 360) % 360));
       prev = g;
     }
-    // With front sides on, the bookmarks of each file come along and lead to where their pages are now.
-    if (front && lay.what) {
+    // The bookmarks of each file come along and lead to where their pages are now.
+    {
       const sift = (l, to) => l.flatMap((b) => { const kids = sift(b.kids, to); return to.has(b.page) ? [{ ...b, page: to.get(b.page), kids }] : kids; });
       const tree = order.filter((id) => libs.has(id)).flatMap((id) => { const to = new Map(); list.forEach((p, n) => p.src === id && !to.has(p.i) && to.set(p.i, n)); return sift(readOutline(libs.get(id)), to); });
       if (tree.length) writeOutline(d, tree);
     }
+    if (one) { const l = libs.get(used[0]); for (const k of ["Title", "Author", "Subject"]) try { const t = l["get" + k](); if (t) d["set" + k](t); } catch {} }
     return out(name, await savePdf(d));
   }
   if (tool.id === "rotate-pdf") import("./upright.js").then((u) => { up = u.default({ get list() { return list; }, get sel() { return sel; }, srcs, grid, s2, m, info, hb, go, B, keep, draw, mark }); mark(); }, () => {});

@@ -1,0 +1,177 @@
+|60|PDFBachat: 152 free PDF tools that keep files on your device|Pick a tool. Touch the paper.|152 free PDF tools: merge, compress, edit, sign, convert, OCR, redact and more. No account, no watermark, and your files are not uploaded.
+about|42|How PDFBachat works and what stays private|How it works|Where your files go (nowhere), the few times this site uses the network, its limits, and the open-source engines inside it.
+add-up-numbers|42|Add up numbers in a PDF column | PDFBachat|Add up numbers on a page|Draw a box round a column in a PDF and see what the numbers add up to. Free, no account, no upload, and no watermark of ours.
+address-labels|50|Print address labels from a list, free | PDFBachat|Address labels|Paste addresses and print them on label sheets, or on plain paper with lines to cut. Free, no account, no upload, and no watermark of ours.
+annotate-pdf|50|Highlight PDF and add notes, no upload | PDFBachat|Highlight and annotate|Highlight, underline, draw and leave notes. Free, no account, no upload, and no watermark of ours.
+answer-sheet|56|Bubble answer sheet maker for practice tests | PDFBachat|Bubble answer sheets|Answer sheets for practice tests, with roll number and key. Free, no account, no upload, and no watermark of ours.
+application-papers|52|Document checklist for application forms | PDFBachat|Papers for an application|Pick what you apply for, tick the papers you have, then make the files fit. Free, no account, no upload, and no watermark of ours.
+arrows-on-pictures|56|Add arrows and text to a photo or screenshot | PDFBachat|Arrows and labels on pictures|Put arrows, circles, words and numbers on a photo or screenshot. Free, no account, no upload, and no watermark of ours.
+auto-redact-pii|56|Hide Aadhaar, PAN and phone numbers in a PDF | PDFBachat|Auto-redact personal data|Looks for PAN, Aadhaar, cards, phones and emails. You check them, then they are removed for good. Free, no account, no upload, and no watermark of ours.
+bates-numbering|52|Bates numbering for PDF files, no upload | PDFBachat|Bates numbering|Running numbers across a set of legal files. Free, no account, no upload, and no watermark of ours.
+binding-margin|41|Add a binding margin to a PDF | PDFBachat|Margin for binding|Move the pages away from the coil, rings or staples, left and right in turn for both sides. Free, no account, no upload, and no watermark of ours.
+biodata|56|Biodata maker for marriage, PDF format, free | PDFBachat|Biodata|A page about a person and the family for a marriage introduction, or personal details for a form. Free, no account, no upload, and no watermark of ours.
+booklet-pdf|53|Print a PDF as a booklet, fold and staple | PDFBachat|Booklet|Arrange pages to print, fold and staple. Free, no account, no upload, and no watermark of ours.
+both-sides|55|Front and back of an ID card on one A4 page | PDFBachat|Both sides on one page|Front and back of a card on one A4 page, at real size. Free, no account, no upload, and no watermark of ours.
+broken-letters|59|PDF text copies as wrong letters: check and fix | PDFBachat|Can the text be copied?|See if text copied from a PDF comes out right, and read wrong pages again from their picture. Free, no account, no upload, and no watermark of ours.
+certificates|50|Certificate maker from a list of names | PDFBachat|Certificates for a class|One design, a list of names, a page for each person. Free, no account, no upload, and no watermark of ours.
+chat-with-pdf|54|Chat with PDF: ask questions, see the page | PDFBachat|Chat with PDF|Ask questions and get answers with page numbers. Works on your device. If you add a Gemini key, the text goes to Google.
+check-before-sending|53|Check a PDF before you send it, no upload | PDFBachat|Check before you send|One look for empty, repeated or sideways pages, hidden data and more. Fix it in one go. Free, no account, no upload, and no watermark of ours.
+clear-browser|53|Clear what PDFBachat kept in this browser | PDFBachat|Clear this browser|See what this site kept here, and remove it. Free, no account, no upload, and no watermark of ours.
+collect-comments|49|Collect PDF comments from many copies | PDFBachat|Comments in one list|The comments of several people, by page, with their names. Free, no account, no upload, and no watermark of ours.
+collect-pages|49|Extract PDF pages that contain a word | PDFBachat|Collect pages by word|Find a word or name in your PDFs and get the pages where it was found as one PDF. Free, no account, no upload, and no watermark of ours.
+compare-pdf|54|Compare two PDF files and see what changed | PDFBachat|Compare PDFs|See each change between two versions, in one text or side by side. Free, no account, no upload, and no watermark of ours.
+compress-image|53|Compress image to a size in KB, no upload | PDFBachat|Compress images|Shrink photos to a set size in KB. Free, no account, no upload, and no watermark of ours.
+compress-pdf|53|Compress PDF: reduce file size, no upload | PDFBachat|Compress PDF|Make files smaller, or aim for a size limit. Free, no account, no upload, and no watermark of ours.
+compress-pdf-to-100kb|51|Compress PDF to 100 KB: free, no upload | PDFBachat|Compress PDF to 100 KB|Make a PDF smaller than 100 KB, for a form or an email. You see the exact size you get. Free, no account, no upload, and no watermark of ours.
+compress-pdf-to-1mb|49|Compress PDF to 1 MB: free, no upload | PDFBachat|Compress PDF to 1 MB|Make a PDF smaller than 1 MB, for a form or an email. You see the exact size you get. Free, no account, no upload, and no watermark of ours.
+compress-pdf-to-200kb|51|Compress PDF to 200 KB: free, no upload | PDFBachat|Compress PDF to 200 KB|Make a PDF smaller than 200 KB, for a form or an email. You see the exact size you get. Free, no account, no upload, and no watermark of ours.
+compress-pdf-to-2mb|49|Compress PDF to 2 MB: free, no upload | PDFBachat|Compress PDF to 2 MB|Make a PDF smaller than 2 MB, for a form or an email. You see the exact size you get. Free, no account, no upload, and no watermark of ours.
+compress-pdf-to-300kb|51|Compress PDF to 300 KB: free, no upload | PDFBachat|Compress PDF to 300 KB|Make a PDF smaller than 300 KB, for a form or an email. You see the exact size you get. Free, no account, no upload, and no watermark of ours.
+compress-pdf-to-500kb|51|Compress PDF to 500 KB: free, no upload | PDFBachat|Compress PDF to 500 KB|Make a PDF smaller than 500 KB, for a form or an email. You see the exact size you get. Free, no account, no upload, and no watermark of ours.
+compress-pdf-to-50kb|50|Compress PDF to 50 KB: free, no upload | PDFBachat|Compress PDF to 50 KB|Make a PDF smaller than 50 KB, for a form or an email. You see the exact size you get. Free, no account, no upload, and no watermark of ours.
+convert-image|56|Convert images: JPG, PNG and WebP, no upload | PDFBachat|Convert images|Change between JPG, PNG and WebP. Free, no account, no upload, and no watermark of ours.
+copy-per-name|49|Put a different name on each PDF copy | PDFBachat|One copy for each name|Your PDF and a list of names. Each copy gets one name written on it. Free, no account, no upload, and no watermark of ours.
+create-pdf|52|Create a PDF: write a letter or document | PDFBachat|Write a PDF|A simple editor with templates, and letters to offices in English and Hindi. Free, no account, no upload, and no watermark of ours.
+create-pdf-form|55|Create a fillable PDF form, free, no upload | PDFBachat|Create PDF form|Place text boxes, ticks and lists people can fill. Free, no account, no upload, and no watermark of ours.
+crop-pdf|54|Crop PDF pages and trim margins, no upload | PDFBachat|Crop PDF|Trim margins by dragging, or automatically. Free, no account, no upload, and no watermark of ours.
+crop-picture|50|Crop and straighten a photo, no upload | PDFBachat|Crop and straighten a picture|Trim, turn and level photos with simple handles. Free, no account, no upload, and no watermark of ours.
+crop-resize-pdf|45|Crop PDF margins: free, no upload | PDFBachat|Crop PDF margins|Trim margins by dragging or automatically. Resize pages has its own tool. Free, no account, no upload, and no watermark of ours.
+csv-to-pdf|39|CSV to PDF: free, no upload | PDFBachat|CSV to PDF|A tidy table from CSV or TSV. Free, no account, no upload, and no watermark of ours.
+dark-mode-pdf|53|Dark mode PDF: change the page background | PDFBachat|Dark mode PDF|Dark, sepia, grey or ink-saving pages. Free, no account, no upload, and no watermark of ours.
+delete-pages|52|Delete pages from a PDF, free, no upload | PDFBachat|Delete pages|Remove pages you do not want. Free, no account, no upload, and no watermark of ours.
+dues-book|50|Udhaar khata: customer dues book, free | PDFBachat|Customer dues book|Who took goods, who paid, and a clear statement for each. Free, no account, no upload, and no watermark of ours.
+easy-reading|60|Read a PDF with wider spacing and a reading line | PDFBachat|Easy reading view|Read a PDF with more space between letters and lines, a calm background and one line at a time. Free, no account, no upload, and no watermark of ours.
+edit-pdf|57|Edit PDF: change text and pictures, no upload | PDFBachat|Edit PDF|Add or change text, pictures, shapes and links. Free, no account, no upload, and no watermark of ours.
+emergency-card|59|Medical emergency card for the wallet, to print | PDFBachat|Emergency card|A wallet card that says whom to call, with blood group, allergies and medicines. Print, cut and fold. Free, no account, no upload, and no watermark of ours.
+epub-to-pdf|40|EPUB to PDF: free, no upload | PDFBachat|EPUB to PDF|E-books as pages you can print. Free, no account, no upload, and no watermark of ours.
+excel-to-pdf|41|Excel to PDF: free, no upload | PDFBachat|Excel to PDF|Print-ready PDF from XLSX sheets. Free, no account, no upload, and no watermark of ours.
+exhibit-covers|46|Exhibit cover sheets for PDF files | PDFBachat|Cover sheets for exhibits|A title sheet for each paper, counted A, B, C or 1, 2, 3, in front of the right file. Free, no account, no upload, and no watermark of ours.
+expense-claim|53|Expense claim PDF from bills and receipts | PDFBachat|Bills to expense claim|Photos and PDFs of bills become one claim sheet, every bill attached. Free, no account, no upload, and no watermark of ours.
+extract-images|54|Extract images from a PDF, free, no upload | PDFBachat|Extract images|Save the pictures inside a PDF at full quality. Free, no account, no upload, and no watermark of ours.
+extract-pages|53|Extract pages from a PDF, free, no upload | PDFBachat|Extract pages|Pull chosen pages out into their own PDF. Free, no account, no upload, and no watermark of ours.
+fill-pdf-form|47|Fill in a PDF form, free, no upload | PDFBachat|Fill PDF form|Fill form fields with a simple list and live view. Free, no account, no upload, and no watermark of ours.
+flashcards-from-pdf|49|Make flashcards and a quiz from a PDF | PDFBachat|Flashcards from PDF|Study cards, a quiz, and a plan up to the day of the exam. Works on your device. If you add a Gemini key, the text goes to Google.
+flatten-pdf|50|Flatten PDF forms and notes, no upload | PDFBachat|Flatten PDF|Make form answers and notes a part of the page, so they cannot be changed easily. Free, no account, no upload, and no watermark of ours.
+flip-pdf|47|Flip or mirror PDF pages, no upload | PDFBachat|Flip PDF|Mirror pages sideways or upside down. Free, no account, no upload, and no watermark of ours.
+form-letters|53|Mail merge to PDF: one letter, many names | PDFBachat|Form letters for many people|Write one letter, paste a table, get a personal letter for each. Free, no account, no upload, and no watermark of ours.
+front-page|50|Assignment front page maker, PDF, free | PDFBachat|Assignment front page|Your details typed once, a front page for every assignment. Free, no account, no upload, and no watermark of ours.
+grayscale-pdf|49|Grayscale PDF: turn colour pages grey | PDFBachat|Grayscale PDF|Turn colour pages to grey to save ink. Free, no account, no upload, and no watermark of ours.
+gst-filing-prep|50|Prepare PDFs for a GST reply or refund | PDFBachat|GST filing prep|Label annexures, add an index, join the files and aim for the size limit. Free, no account, no upload, and no watermark of ours.
+gst-invoice|52|GST invoice maker, PDF, free, no account | PDFBachat|GST invoice|Tax invoices with the split worked out, current rates. Free, no account, no upload, and no watermark of ours.
+handwriting-to-pdf|51|Handwritten notes to typed text and PDF | PDFBachat|Handwriting to PDF|Read handwritten pages into typed text. Free, no account, no upload, and no watermark of ours.
+header-footer|55|Add a header and footer to a PDF, no upload | PDFBachat|Header and footer|Add dates, file names, titles and page counts. Free, no account, no upload, and no watermark of ours.
+hide-in-photo|51|Hide faces and number plates in a photo | PDFBachat|Hide parts of a photo|Cover faces and number plates in a photo for good. Free, no account, no upload, and no watermark of ours.
+highlights-to-notes|56|Export PDF highlights and notes to one sheet | PDFBachat|Highlights to study sheet|Your highlights and notes in one short document. Free, no account, no upload, and no watermark of ours.
+household-papers|54|Household document list with renewal dates | PDFBachat|Household papers index|Write down where each paper is kept and when it ends. Print one page for the cupboard. Free, no account, no upload, and no watermark of ours.
+html-to-pdf|54|HTML to PDF from a file or code, no upload | PDFBachat|HTML to PDF|From an HTML file or pasted code. Free, no account, no upload, and no watermark of ours.
+image-to-pdf|58|Images to PDF: photos into one file, no upload | PDFBachat|Images to PDF|JPG, PNG, WebP, GIF, BMP and SVG into one PDF. Free, no account, no upload, and no watermark of ours.
+jfif-to-pdf|40|JFIF to PDF: free, no upload | PDFBachat|JFIF to PDF|Put JFIF pictures into one PDF, one on each page. Free, no account, no upload, and no watermark of ours.
+join-screenshots|50|Join screenshots into one long picture | PDFBachat|Join screenshots|Screenshots of one chat or page become one long picture. What repeats is taken out. Free, no account, no upload, and no watermark of ours.
+join-statements|50|Merge bank statements in order of date | PDFBachat|Join bank statements|See which months are there and which are missing, then make one PDF in order. Free, no account, no upload, and no watermark of ours.
+jpg-to-pdf|39|JPG to PDF: free, no upload | PDFBachat|JPG to PDF|Put JPG pictures into one PDF, one on each page. Free, no account, no upload, and no watermark of ours.
+large-print|51|Make a PDF large print, on A4 or Letter | PDFBachat|Large print copy|Sets the words of a letter again in large, clear letters to print on A4 or Letter. Free, no account, no upload, and no watermark of ours.
+markdown-to-pdf|44|Markdown to PDF: free, no upload | PDFBachat|Markdown to PDF|Write or paste Markdown, get a clean PDF. Free, no account, no upload, and no watermark of ours.
+medical-file|56|Medical records in one PDF, in order of date | PDFBachat|Medical file|Put prescriptions, reports and photos in order of date, with a first page that lists them. Free, no account, no upload, and no watermark of ours.
+medicine-chart|57|Medicine chart to print, in English and Hindi | PDFBachat|Medicine chart|Copy the prescription into one large chart for morning, noon, evening and night. Free, no account, no upload, and no watermark of ours.
+merge-pdf|53|Merge PDF files into one, free, no upload | PDFBachat|Merge PDF|Join PDFs and photos into one file, down to single pages. Free, no account, no upload, and no watermark of ours.
+missing-pages|50|Find missing pages in a PDF, no upload | PDFBachat|Is a page missing?|Reads the page numbers and finds gaps, pages there twice and pages in the wrong place. Free, no account, no upload, and no watermark of ours.
+mix-pdf|53|Interleave two PDFs: front and back scans | PDFBachat|Mix PDFs|Put fronts and backs from a one-sided scanner in turn. Free, no account, no upload, and no watermark of ours.
+move-device|58|Move your PDFBachat settings to another device | PDFBachat|Move to another device|Take favourites, drafts and lists to a new phone or computer, in one file. Free, no account, no upload, and no watermark of ours.
+n-up-pdf|53|Print 2, 4 or more PDF pages on one sheet | PDFBachat|Pages per sheet|Put 2 to 16 pages on each sheet to save paper. Free, no account, no upload, and no watermark of ours.
+name-files-by-content|47|Rename PDFs by the text inside them | PDFBachat|Name files by content|Tap the number or name on one PDF. The other PDFs get their names from the same place. Free, no account, no upload, and no watermark of ours.
+number-cover|52|Mask an Aadhaar number in a photo or PDF | PDFBachat|Aadhaar number cover|Hide the first 8 digits and keep the last 4. Free, no account, no upload, and no watermark of ours.
+ocr-pdf|54|OCR PDF: make a scan searchable, no upload | PDFBachat|OCR PDF|Make scans searchable in 24 languages. Free, no account, no upload, and no watermark of ours.
+open-zip|59|Open a ZIP and edit the files inside, no upload | PDFBachat|Open a ZIP|Sign, fill in, shrink or rename files inside a ZIP, then zip it up again. Free, no account, no upload, and no watermark of ours.
+organize-pdf|54|Rearrange PDF pages: move, turn and delete | PDFBachat|Organise pages|Put pages in order, turn, copy, delete or add them. Free, no account, no upload, and no watermark of ours.
+overlay-pdf|48|Add a letterhead to a PDF, no upload | PDFBachat|Letterhead and overlay|Put your letterhead, or any page, over or under a PDF. Free, no account, no upload, and no watermark of ours.
+p2p-share|57|Send files from browser to browser, no upload | PDFBachat|Send files directly|From your browser to theirs, with no upload. Free, no account, no upload, and no watermark of ours.
+page-numbers|54|Add page numbers to a PDF, free, no upload | PDFBachat|Page numbers|Number pages in the style and place you like. Free, no account, no upload, and no watermark of ours.
+pdf-bookmarks|48|Add or edit PDF bookmarks, no upload | PDFBachat|Bookmarks editor|Add, change or build the bookmarks of a PDF. Free, no account, no upload, and no watermark of ours.
+pdf-fingerprint|49|SHA-256 checksum of a file, no upload | PDFBachat|File fingerprint|SHA-256 check that a file has not changed. Free, no account, no upload, and no watermark of ours.
+pdf-metadata|54|Edit PDF metadata: title, author, keywords | PDFBachat|Edit metadata|See and change the title, author and other details of a PDF. Free, no account, no upload, and no watermark of ours.
+pdf-privacy-scanner|48|Find hidden data in a PDF, no upload | PDFBachat|Privacy scanner|See what a PDF gives away before you send it. Free, no account, no upload, and no watermark of ours.
+pdf-size-analyzer|56|Why is my PDF so large? See what takes space | PDFBachat|PDF space report|See what takes the space, and how to cut it. Free, no account, no upload, and no watermark of ours.
+pdf-to-audio|52|PDF to audio in English, free, no upload | PDFBachat|PDF to audio|A sound file in a natural voice, made on your device. Free, no account, no upload, and no watermark of ours.
+pdf-to-csv|39|PDF to CSV: free, no upload | PDFBachat|PDF to CSV|Tables as CSV files. Free, no account, no upload, and no watermark of ours.
+pdf-to-epub|40|PDF to EPUB: free, no upload | PDFBachat|PDF to EPUB|Text that fits your e-reader. Free, no account, no upload, and no watermark of ours.
+pdf-to-excel|41|PDF to Excel: free, no upload | PDFBachat|PDF to Excel|Pull tables out as real numbers. Free, no account, no upload, and no watermark of ours.
+pdf-to-handwriting|47|PDF to handwriting: free, no upload | PDFBachat|PDF to handwriting|Turn typed pages into handwritten ones. Free, no account, no upload, and no watermark of ours.
+pdf-to-html|40|PDF to HTML: free, no upload | PDFBachat|PDF to HTML|A clean web page, or an exact copy. Free, no account, no upload, and no watermark of ours.
+pdf-to-jpg|39|PDF to JPG: free, no upload | PDFBachat|PDF to JPG|Each page as a picture, up to 600 dpi. Free, no account, no upload, and no watermark of ours.
+pdf-to-json|40|PDF to JSON: free, no upload | PDFBachat|PDF to JSON|Text with positions, for developers. Free, no account, no upload, and no watermark of ours.
+pdf-to-long-image|50|PDF to one long image, free, no upload | PDFBachat|PDF to long image|All pages joined in one tall picture. Free, no account, no upload, and no watermark of ours.
+pdf-to-markdown|44|PDF to Markdown: free, no upload | PDFBachat|PDF to Markdown|Headings, lists and tables for notes and AI. Free, no account, no upload, and no watermark of ours.
+pdf-to-png|39|PDF to PNG: free, no upload | PDFBachat|PDF to PNG|Sharp page pictures without loss. Free, no account, no upload, and no watermark of ours.
+pdf-to-powerpoint|46|PDF to PowerPoint: free, no upload | PDFBachat|PDF to PowerPoint|Slides with text boxes you can edit. Free, no account, no upload, and no watermark of ours.
+pdf-to-text|40|PDF to text: free, no upload | PDFBachat|PDF to text|Plain text, in reading order or with layout. Free, no account, no upload, and no watermark of ours.
+pdf-to-tiff|40|PDF to TIFF: free, no upload | PDFBachat|PDF to TIFF|One TIFF with many pages, for fax and archives. Free, no account, no upload, and no watermark of ours.
+pdf-to-webp|40|PDF to WebP: free, no upload | PDFBachat|PDF to WebP|Small page pictures for websites. Free, no account, no upload, and no watermark of ours.
+pdf-to-word|40|PDF to Word: free, no upload | PDFBachat|PDF to Word|Editable DOCX with headings, lists and tables. Free, no account, no upload, and no watermark of ours.
+pdf-to-zip|53|Put PDF files into a ZIP, free, no upload | PDFBachat|Files to ZIP|Pack PDFs and other files in one ZIP. Free, no account, no upload, and no watermark of ours.
+pdf-word-count|54|PDF word count and reading time, no upload | PDFBachat|Word count|Words, reading time and top terms. Free, no account, no upload, and no watermark of ours.
+photo-date-place|49|Remove location and date from a photo | PDFBachat|What does this photo tell?|See the hidden place, time and phone model in a photo, and save a copy without them. Free, no account, no upload, and no watermark of ours.
+photo-fitter|55|Resize photo and signature for forms, in KB | PDFBachat|Photo and signature fitter|Exact pixels and KB for exam and job forms. Free, no account, no upload, and no watermark of ours.
+photo-sheet|59|Passport size photo sheet to print on A4 or 4x6 | PDFBachat|Passport photo print sheet|Fill photo paper or A4 with your photo, at true size. Free, no account, no upload, and no watermark of ours.
+png-to-pdf|39|PNG to PDF: free, no upload | PDFBachat|PNG to PDF|Put PNG pictures into one PDF, one on each page. Free, no account, no upload, and no watermark of ours.
+pos-billing|57|Shop billing in the browser, free, no account | PDFBachat|Shop billing|Till, thermal receipts and a day total for small shops. Free, no account, no upload, and no watermark of ours.
+poster-pdf|47|Print a poster on several A4 sheets | PDFBachat|Poster on many sheets|Make one page or picture large and print it on several sheets, with lines to cut and join them. Free, no account, no upload, and no watermark of ours.
+powerpoint-to-pdf|46|PowerPoint to PDF: free, no upload | PDFBachat|PowerPoint to PDF|One page for each slide. Free, no account, no upload, and no watermark of ours.
+practice-paper|54|Graph paper and ruled paper to print, free | PDFBachat|Graph and practice paper|Print graph, dot, four-line, Hindi, music or squared paper in the spacing you want. Free, no account, no upload, and no watermark of ours.
+price-labels|51|Print price labels and shelf tags, free | PDFBachat|Shelf price labels|Price labels for your goods, many on one sheet, in the size of your label paper. Free, no account, no upload, and no watermark of ours.
+price-list|48|Price list and menu maker, PDF, free | PDFBachat|Price list and menu maker|Type items and prices once. Print a wall list, a table menu or small cards. Free, no account, no upload, and no watermark of ours.
+print-shop|48|Count sheets and print cost of a PDF | PDFBachat|Ready for the print shop|Every page on A4 or Letter, the number of sheets, and a note for the shop. Free, no account, no upload, and no watermark of ours.
+protect-pdf|50|Protect PDF with a password, no upload | PDFBachat|Protect PDF|Lock with a password, AES 256-bit. Free, no account, no upload, and no watermark of ours.
+purpose-line|56|Write the purpose on an ID copy, such as KYC | PDFBachat|Say who a copy is for|Writes who the copy is for, why and the date across a PDF or picture. Free, no account, no upload, and no watermark of ours.
+qr-on-pdf|51|Add a QR code to a PDF, free, no upload | PDFBachat|Add a QR code|Stamp a QR code for a link, UPI or text. Free, no account, no upload, and no watermark of ours.
+question-paper|54|Question paper maker with marks, PDF, free | PDFBachat|Question paper|Type questions with marks, sections and choices. It numbers them, adds up the marks and makes a clean paper. Free, no account, no upload.
+quick-facts|56|Page count and size of many PDFs in one list | PDFBachat|Quick facts on many files|Pages, size, page size, lock and words of many PDFs in one list. Free, no account, no upload, and no watermark of ours.
+read-pdf-aloud|46|Read a PDF aloud, free, no account | PDFBachat|Read aloud|Listen with the voices of your device or browser. Free, no account. Device voices send nothing.
+receipt-book|57|Receipt maker with amount in words, PDF, free | PDFBachat|Receipt book|Numbered receipts for money you received, with the amount in words and a list of all you gave. Free, no account, no upload, and no watermark of ours.
+redact-pdf|58|Redact PDF: black out text for good, no upload | PDFBachat|Redact PDF|Black out details for good. Finds PAN and Aadhaar. Free, no account, no upload, and no watermark of ours.
+redaction-checker|56|Check if redacted PDF text can still be read | PDFBachat|Redaction checker|Is the text still there under the black boxes? Free, no account, no upload, and no watermark of ours.
+redline-pdf|54|Redline two contract versions, PDF or Word | PDFBachat|Redline of two versions|Old and new contract in one text: removed words struck out, added words underlined. Free, no account, no upload, and no watermark of ours.
+remove-blank-pages|52|Remove blank pages from a PDF, no upload | PDFBachat|Remove blank pages|Find empty pages in scans and drop them. Free, no account, no upload, and no watermark of ours.
+remove-password|53|Remove the password from a PDF, no upload | PDFBachat|Remove PDF password|Type the password once and save a copy that opens without it. Free, no account, no upload, and no watermark of ours.
+rename-files|48|Rename many files at once, no upload | PDFBachat|Rename files by pattern|Give many files new names with words, numbers and dates, and see every name first. Free, no account, no upload, and no watermark of ours.
+repair-pdf|49|Repair a damaged PDF, free, no upload | PDFBachat|Repair PDF|Rebuild a damaged file and save what can be read. Free, no account, no upload, and no watermark of ours.
+repeated-pages|56|Remove duplicate pages from a PDF, no upload | PDFBachat|Pages that are there twice|Finds pages that are the same, shows both, and leaves out the ones you choose. Free, no account, no upload, and no watermark of ours.
+rescue-words|54|Recover text from a PDF that will not open | PDFBachat|Words from a broken PDF|Get the text out of a PDF that does not open any more, as a Word file or as text. Free, no account, no upload, and no watermark of ours.
+resize-pdf|52|Change PDF page size to A4, Letter or A3 | PDFBachat|Resize pages|Change page size to A4, Letter, A3 or your own. Free, no account, no upload, and no watermark of ours.
+resume-builder|49|Resume builder, PDF, free, no account | PDFBachat|Resume builder|Four templates, PDF with real text, LaTeX source. Free, no account, no upload, and no watermark of ours.
+reverse-pdf|54|Reverse the page order of a PDF, no upload | PDFBachat|Reverse pages|Put the last page first. Free, no account, no upload, and no watermark of ours.
+right-person|52|Check that a PDF is for the right person | PDFBachat|Is this file for this person?|Look for a name or number in a PDF before you send it. Free, no account, no upload, and no watermark of ours.
+rotate-pdf|54|Rotate PDF pages and save, free, no upload | PDFBachat|Rotate PDF|Turn all pages, or only the sideways ones. Free, no account, no upload, and no watermark of ours.
+sanitize-pdf|54|Remove hidden data and metadata from a PDF | PDFBachat|Clean hidden data|Take out the author, dates, scripts and attached files. Free, no account, no upload, and no watermark of ours.
+scan-to-pdf|51|Scan to PDF with your camera, no upload | PDFBachat|Scan to PDF|Use your camera. Edges and shadows are fixed. Free, no account, no upload, and no watermark of ours.
+search-pdfs|47|Search many PDFs at once for a word | PDFBachat|Search many PDFs|Find a word or number in a whole pile or folder. Free, no account, no upload, and no watermark of ours.
+sign-pdf|57|Sign PDF: draw or type a signature, no upload | PDFBachat|Sign PDF|Make a signature by hand, from text or from a picture. Free, no account, no upload, and no watermark of ours.
+signature-cleaner|58|Signature photo to clean black on white, in KB | PDFBachat|Signature cleaner for forms|A photo of your signature becomes dark ink on clean white. Free, no account, no upload, and no watermark of ours.
+signature-details|52|See the names in a PDF digital signature | PDFBachat|Who is named in a digital signature?|See the name, the issuer and the time written in a digital signature, and if something was added to the file later. Free, no account, no upload.
+slide-notes|57|Print slides with lines for notes beside them | PDFBachat|Notes beside the slides|Lecture slides on paper, with lines next to each to write on. Free, no account, no upload, and no watermark of ours.
+split-colour-pages|54|Split colour and black and white PDF pages | PDFBachat|Split colour and black pages|One file for the colour printer, one for the black one, and a slip to put the paper together again. Free, no account, no upload, and no watermark of ours.
+split-pdf|55|Split PDF by pages or size, free, no upload | PDFBachat|Split PDF|Cut by pages, ranges, file size, bookmarks or blank pages. Free, no account, no upload, and no watermark of ours.
+split-pdf-in-half|54|Split PDF pages in half, for scanned books | PDFBachat|Split in half|Two halves, or cut scanned book pages down the middle. Free, no account, no upload, and no watermark of ours.
+statement-total|56|Search a bank statement PDF and add up lines | PDFBachat|Statement search and total|Find lines in a bank statement, tick them, see the total. Free, no account, no upload, and no watermark of ours.
+straighten-pdf|55|Straighten a crooked scanned PDF, no upload | PDFBachat|Straighten scans|Finds the scanned pages that lean and turns them level. Free, no account, no upload, and no watermark of ours.
+summarize-pdf|45|Summarise a PDF: key points, free | PDFBachat|Summarise PDF|Key points on your device, or with your Gemini key. Works on your device. If you add a Gemini key, the text goes to Google.
+svg-to-pdf|39|SVG to PDF: free, no upload | PDFBachat|SVG to PDF|Put SVG pictures into one PDF, one on each page. Free, no account, no upload, and no watermark of ours.
+text-to-handwriting|52|Text to handwriting on ruled paper, free | PDFBachat|Text to handwriting|Typed text on ruled paper, even in your own letters. Free, no account, no upload, and no watermark of ours.
+text-to-pdf|40|Text to PDF: free, no upload | PDFBachat|Text to PDF|Notes and code to PDF, with line numbers. Free, no account, no upload, and no watermark of ours.
+thumbmark-generator|52|Thumb impression photo cleaner for forms | PDFBachat|Thumbmark maker|A clean, clear-backed picture of your thumbprint. Free, no account, no upload, and no watermark of ours.
+tiff-to-pdf|40|TIFF to PDF: free, no upload | PDFBachat|TIFF to PDF|Put TIFF pictures into one PDF, one on each page. Free, no account, no upload, and no watermark of ours.
+timed-practice|47|Solve a PDF test paper with a timer | PDFBachat|Practise a paper with a clock|Your own paper on the screen, a clock, a place for your answers, and checking against the key. Free, no account, no upload, and no watermark of ours.
+transcribe-audio|54|Audio to text, PDF or subtitles, no upload | PDFBachat|Audio to text|Turn speech into a PDF or text file. Free, no account, no upload, and no watermark of ours.
+translate-pdf|50|Translate PDF with your own Gemini key | PDFBachat|Translate PDF|Into Indian and world languages with your Gemini key. The text of the PDF goes to Google under your own key.
+travel-folder|55|Travel documents in one PDF with a day plan | PDFBachat|Travel folder|Tickets, bookings and ID copies in one PDF, with a day plan whose lines open the right page. Free, no account, no upload, and no watermark of ours.
+unlock-pdf|51|Unlock PDF with its password, no upload | PDFBachat|Unlock PDF|Remove a password you know. Free, no account, no upload, and no watermark of ours.
+upi-card|56|UPI QR code card to print for a shop counter | PDFBachat|UPI counter card|A large pay code with your name, to print for the counter. Free, no account, no upload, and no watermark of ours.
+upload-pack|54|Fit documents to the size limits of a form | PDFBachat|Upload pack|Every paper for a form, in the right type and size. Free, no account, no upload, and no watermark of ours.
+view-pdf|50|PDF reader in the browser, with search | PDFBachat|PDF reader|Read, search and print, with night mode. Free, no account, no upload, and no watermark of ours.
+visiting-cards|53|Visiting card maker, print ten on a sheet | PDFBachat|Visiting cards|Make your own business cards and print them at home, ten on a sheet. Free, no account, no upload, and no watermark of ours.
+watermark-pdf|53|Add a watermark to a PDF, free, no upload | PDFBachat|Watermark PDF|Stamp text, a logo or who the copy is for. Free, no account, no upload, and no watermark of ours.
+webp-to-pdf|40|WebP to PDF: free, no upload | PDFBachat|WebP to PDF|Put WebP pictures into one PDF, one on each page. Free, no account, no upload, and no watermark of ours.
+where-links-lead|58|See where the links in a PDF go before you tap | PDFBachat|Where do the links lead?|See where every link in a PDF goes, before you tap one. Nothing is opened. Free, no account, no upload, and no watermark of ours.
+whiteboard|55|Shared whiteboard, browser to browser, free | PDFBachat|Whiteboard|Draw together, browser to browser. Free, no account, no upload, and no watermark of ours.
+word-to-pdf|40|Word to PDF: free, no upload | PDFBachat|Word to PDF|Turn DOCX files into PDF. Free, no account, no upload, and no watermark of ours.
+words-from-picture|48|Copy text from a photo or screenshot | PDFBachat|Words from a picture|Copy the text out of a photo or screenshot. Free, no account, no upload, and no watermark of ours.
+workflow|55|Run several PDF steps on many files at once | PDFBachat|Workflow builder|Put several tools in a row and run them on many files at once. Free, no account, no upload, and no watermark of ours.

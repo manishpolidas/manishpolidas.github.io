@@ -50,7 +50,8 @@ const NAME = /(?<![\p{L}\p{N}])(?:(\d{1,2})(st|nd|rd|th)?([ -]))?(January|Februa
 export function moveText(text, src, by) {
   const s = String(text || ""), at = ix(src), hits = [...s.matchAll(NAME)].filter((m) => !/^(may|march|mar|jan|dec|sun)$/.test(m[4])), num = (m) => MON.findIndex((x) => low(x).startsWith(low(m[4]).slice(0, 3)));
   if (!by || (!hits.length && !NUMS.test(s))) return { text: s };
-  if (!hits.length || NUMS.test(s) || new Set(hits.map(num)).size > 1) return { text: s, look: true };
+  // "Dec 15, 2025": the day stands between month and year. It is left for the person.
+  if (!hits.length || NUMS.test(s) || new Set(hits.map(num)).size > 1 || hits.some((m) => /^(?: ?\d{1,2}(?:st|nd|rd|th)?)?,? 20\d\d(?!\d)/i.test(s.slice(m.index + m[0].length)))) return { text: s, look: true };
   let from, to, off = false; const t = s.replace(NAME, (all, d, th, gap, name, sep, yr) => {
     const m = hits.find((h) => h[0] === all); if (!m) return all;
     const mi = num(m), near = ((mi - (at % 12) + 18) % 12) - 6; if (Math.abs(near) > 1) { off = true; return all; }

@@ -89,7 +89,10 @@ const open2 = (d) => !d.named && d.a !== d.b, on = (d, o, y = d.y) => (y ? (o ==
 /** "d" or "m" when a day over 12 in the file settles which number is the day. */
 const own = (x) => { const l = x.evid.filter((d) => !d.named), a = l.some((d) => d.a > 12), b = l.some((d) => d.b > 12); return a === b ? null : a ? "d" : "m"; };
 function lineDays(x, o) {
-  const hi = Math.max(...x.full.map((d) => on(d, o)).filter((n) => n != null)); return x.tx.map((t) => { let n = on(t.date, o); if (!t.date.y && hi > 0) { const y = ymd(hi)[0]; n = [y, y - 1].map((q) => on(t.date, o, q)).find((q) => q != null && q <= hi) ?? null; } return { n, page: t.page }; }).filter((t) => t.n != null);
+  const end = x.per?.m != null ? last(x.per.m) : x.per?.b?.y ? on(x.per.b, o) : null, run = (hi) => x.tx.map((t) => { let n = on(t.date, o); if (!t.date.y && hi > 0) { const y = ymd(hi)[0]; n = [y, y - 1].map((q) => on(t.date, o, q)).find((q) => q != null && q <= hi) ?? null; } return { n, page: t.page }; }).filter((t) => t.n != null);
+  // A short printed period settles the year of lines without one, so that a later date elsewhere in the file does not.
+  if (end != null) { let a = x.per.m != null ? first(x.per.m) : on(x.per.a, o, x.per.a.y || x.per.b.y); if (a > end) a -= 366; const r = run(end + 31); if (a != null && end - a < 100 && r.length && r.every((t) => t.n >= a - 31)) return r; }
+  return run(Math.max(...x.full.map((d) => on(d, o)).filter((n) => n != null)));
 }
 /** {a, b: the days said, c, d: the days it stands for, soft: the ends may be a little off, how} */
 function covers(x, o) {
@@ -116,7 +119,7 @@ function mount(root) {
       while (queue.length) {
         const { f, at } = queue[0]; n = k + queue.length; let x;
         try { x = await read(f, at != null, (p, i, c) => rm.set((k + p) / n, `Reading statement ${k + 1} of ${n}, page ${i} of ${c}`)); } catch (e) { if (e?.name === "Stopped" || rm.stopping) throw e; console.warn(e); x = { f, per: null, tx: [], evid: [], full: [], acc: null, bal: null, txt: "", sig: false, failed: true }; }
-        queue.shift(); k++; const old = all.findIndex((y) => y.id === at); if (old >= 0) all[old] = { ...x, id: at, typed: all[old].typed }; else all.push({ ...x, id: next++ });
+        queue.shift(); k++; const old = all.findIndex((y) => y.id === at); if (old >= 0) all[old] = { ...x, id: at, typed: all[old].typed, said: all[old].said }; else all.push({ ...x, id: next++ });
       }
       rm.done();
     } catch (e) { const left = queue; queue = []; rm.fail(e, false, { say: `Stopped. ${plural(all.length, "statement")} of ${all.length + left.length} were read.`, acts: [btn("Read the rest", () => { queue.push(...left); pump(); })] }); }

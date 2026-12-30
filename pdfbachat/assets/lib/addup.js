@@ -113,8 +113,8 @@ export function reckon(list, had = new Map(), dr = "") {
   const dashed = nums().filter((q) => q.t.dash), split = dashed.length > 2 && dashed.length >= nums().length * 0.6; if (!split) for (const q of dashed) q.bad = "The dash can be a minus or only part the words from the number";
   const set = nums(); for (const q of set) if (q.t.bare && /^(19|20)\d\d$/.test(q.t.n) && set.length > 2 && set.every((o) => o === q || o.t.dec || o.t.comma)) q.left = "year";
   if (nums().length > 3) for (const q of nums()) if (q.t.scanned && q.t.bare && nums().filter((o) => o.t.dec).length > nums().length * 0.6) q.bad = "The point may be missing";
-  const marks = new Set(l.filter((q) => !q.left && !q.bad && q.t.mark).map((q) => q.t.mark)), less = dr || (marks.size > 1 ? "dr" : "none");
-  const val = (q) => { let v = q.u.v ?? q.t.v; if (v == null || q.u.v != null) return v; if (split && q.t.dash && v < 0n) v = -v; return q.t.mark && q.t.mark === less ? -v : v; }, base = (q) => !q.left && (!q.bad || (q.u.v != null && q.u.on !== false)), sum = (a) => a.reduce((n, q) => n + (val(q) ?? 0n), 0n);
+  const marks = new Set(l.filter((q) => !q.left && (q.u.v != null ? q.u.mark : !q.bad && q.t.mark)).map((q) => (q.u.v != null ? q.u.mark : q.t.mark))), less = dr || (marks.size > 1 ? "dr" : "none");
+  const val = (q) => { let v = q.u.v ?? q.t.v; if (v == null) return v; if (q.u.v != null) return q.u.mark && q.u.mark === less ? -v : v; if (split && q.t.dash && v < 0n) v = -v; return q.t.mark && q.t.mark === less ? -v : v; }, base = (q) => !q.left && (!q.bad || (q.u.v != null && q.u.on !== false)), sum = (a) => a.reduce((n, q) => n + (val(q) ?? 0n), 0n);
   // Printed totals: they are compared, not added again.
   let last = null; l.forEach((q, i) => { if (q.t.sum && base(q) && l.slice(0, i).filter((o) => base(o) && !o.t.sum && o.t.l !== q.t.l).length > 1) { q.left = "total"; last = { q, i }; } });
   if (!last) { const b = l.filter(base), e = b[b.length - 1]; if (b.length > 2 && val(e) !== 0n && sum(b.slice(0, -1)) === val(e)) { e.left = "total"; last = { q: e, i: l.indexOf(e) }; } }
@@ -198,7 +198,7 @@ export function addup({ box, scr, langs, textOf, goto, layout, at, leave }) {
     const li = el("li", { onpointerenter: () => hot(true), onpointerleave: () => hot(false), onfocusin: () => hot(true), onfocusout: () => hot(false) }, tick ? el("label", { for: id }, tick, el("span", {}, name)) : el("div", {}, name));
     if (q.ask || (q.v == null && q.u.type)) {
       const bad = el("p.bad", { hidden: true, role: "alert", id: id + "e" }), inp = el("input", { type: "text", inputmode: "text", "data-k": "f" + k, id: id + "f", value: q.ask ? (money(q.t.guess || q.t.s)?.v != null ? plain(money(q.t.guess || q.t.s).v) : "") : "", autocomplete: "off", "aria-describedby": id + "e", onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } } });
-      const go = () => { const r = money(inp.value.trim()); if (!r || r.v == null || r.pct) { bad.hidden = false; bad.textContent = "Type a number, such as 1,250.50 or -40."; return inp.focus(); } set(q, { v: r.mark && r.mark === now.less ? -r.v : r.v, on: true }); };
+      const go = () => { const r = money(inp.value.trim()); if (!r || r.v == null || r.pct) { bad.hidden = false; bad.textContent = "Type a number, such as 1,250.50 or -40."; return inp.focus(); } set(q, { v: r.v, mark: r.mark || (r.neg ? "" : q.t.mark), on: true }); };
       const pic = el("span.aupic", { role: "img", "aria-label": "How it looks on the page" }); crop(q.t, pic); li.append(pic, el("label.small", { for: id + "f" }, "What does it say?"), el("div.autype", {}, inp, button("Add it", go, ".small")), bad);
     }
     return li;

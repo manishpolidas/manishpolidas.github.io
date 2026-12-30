@@ -188,7 +188,7 @@ export function likely(k, own, langs) {
 /* ---------- The question ---------- */
 const names = (langs) => { const l = String(langs).split("+").map((k) => LANGS[k]); return l.length > 2 ? "the languages you chose" : l.join(" or "); };
 const button = (label, fn, cls = ".ghost", at = {}) => el("button.btn" + cls, { type: "button", onclick: fn, ...at }, ...[label].flat());
-export const STRANGE = "We can not read this writing yet.";
+export const STRANGE = "We cannot read this writing yet.";
 /** The language that is clearly ahead, when there is just one, and has not been tried. */
 const ahead = (j, tried = []) => { const l = (j.lead ? KIND[j.lead] : "").split(" ").filter(Boolean); return l.length === 1 && !tried.includes(l[0]) ? l[0] : null; };
 const lower = (s) => s[0].toLowerCase() + s.slice(1), calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;

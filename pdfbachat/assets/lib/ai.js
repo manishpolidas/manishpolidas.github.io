@@ -208,7 +208,7 @@ const chat = { mount(root) {
   const q = el("textarea", { rows: "2", placeholder: "What is the notice period?", "aria-label": "Your question", onkeydown: (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(); } } });
   const go = button("Ask", () => ask(), "", { disabled: true }), stop = button("Stop", () => ctl?.abort(), ".ghost", { hidden: true });
   const rd = reader((x, o, p) => { text = null; go.disabled = true; return readDoc(x, p, o); }), said = el("p.note", { hidden: true });
-  rd.done = (x, t) => { if (f !== x) { hist = []; log.replaceChildren(); } f = x; text = t; rd.scans = t.scanned.length > 0; said.textContent = ocrNote(t, rd.langs); said.hidden = !said.textContent; find = index(t.map((t, i) => ({ n: i + 1, t }))); go.disabled = false; eng.draw(); q.focus({ preventScroll: true }); };
+  rd.done = (x, t) => { if (f !== x) { ctl?.abort(); hist = []; log.replaceChildren(); } f = x; text = t; rd.scans = t.scanned.length > 0; said.textContent = ocrNote(t, rd.langs); said.hidden = !said.textContent; find = index(t.map((t, i) => ({ n: i + 1, t }))); go.disabled = false; eng.draw(); q.focus({ preventScroll: true }); };
   const sh = shell(root, { onfile: (x) => { said.hidden = true; rd.open(x); } });
   const send = fields([{ id: "mode", label: "Send with each question", type: "select", options: [["all", "The whole text, best answers"], ["part", "Only the passages that match, sends less"]], hint: "Matching passages suit exact questions, not “what is this about”." }], () => eng.draw());
   const all = () => (text || []).map((t, i) => ({ n: i + 1, t })).filter((p) => p.t.trim());
@@ -232,10 +232,10 @@ const chat = { mount(root) {
       const ps = send.val.mode === "all" ? all() : find(t, 8).hits.sort((a, b) => a.n - b.n).map((h) => ({ n: h.n, t: h.t.slice(0, 600) }));
       if (!ps.length) { say("bot", el("p", {}, "No passage matches those words, so nothing was sent. Use other words, or send the whole text.")); return; }
       const box = el("div"), show = async (x) => { const me = ++n, d = await safeMarkdown(x); if (me === n) box.replaceChildren(cites(d, f)); };
-      const turns = [...hist.slice(-12), { role: "user", parts: [{ text: t }] }];
+      const turns = [...hist.slice(-12), { role: "user", parts: [{ text: t }] }], mine = hist;
       turns[0] = { role: "user", parts: [{ text: guard(`<document>\n${joined(ps)}\n</document>`) }, ...turns[0].parts] };
       const { text: a } = await eng.ask({ signal: ctl.signal, system: "Answer questions about the document. Be brief and exact. " + RULE + " Reply in the language of the question.", contents: turns, onText: (x) => { b ||= say("bot", box); p(0.7, "Gemini is writing…"); show(x); } });
-      await show(a); hist.push({ role: "user", parts: [{ text: t }] }, { role: "model", parts: [{ text: a }] }); b?.scrollIntoView({ block: "nearest" });
+      await show(a); if (hist === mine) hist.push({ role: "user", parts: [{ text: t }] }, { role: "model", parts: [{ text: a }] }); b?.scrollIntoView({ block: "nearest" });
     });
     busy = false; stop.hidden = true;
     if (!m.box.hidden && !q.value) q.value = t;
@@ -285,7 +285,7 @@ export function makeCards(ps, max = 20, kinds = "both") {
       const word = (k) => s.match(new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${k.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:e?s)?(?![\\p{L}\\p{M}\\p{N}])`, "iu"))?.[0];
       const k = ks.find((k) => !seen.has(key(k.term)) && word(k)), num = !k && s.match(/(?:₹|Rs\.?\s?|\$)?\d[\d,.]*\s?(?:%|per cent|days?|years?|months?|crore|lakh|km|kg)/i);
       const t = k ? word(k) : num?.[0]?.trim();
-      if (t) { if (k) seen.add(key(k.term)); cloze.push({ q: s.replace(t, "_____"), a: t, n: p.n, s, fill: true, w: (k?.count || 1) }); }
+      if (t) { if (k) seen.add(key(k.term)); cloze.push({ q: s.replace(k ? new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{M}\\p{N}])`, "gu") : t, "_____"), a: t, n: p.n, s, fill: true, w: (k?.count || 1) }); }
     }
   }
   cloze.sort((a, b) => b.w - a.w);

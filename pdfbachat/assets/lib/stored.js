@@ -9,7 +9,7 @@ const row = (x) => !!x && typeof x === "object" && !Array.isArray(x), list = (v)
 const text = (s) => enc.encode(s).length;
 export function bulk(v) { return v == null ? 0 : typeof v === "string" ? text(v) : v instanceof Blob ? v.size : typeof v !== "object" ? 8 : v instanceof ArrayBuffer || ArrayBuffer.isView(v) ? v.byteLength : typeof v.kind === "string" && typeof v.name === "string" && !Object.keys(v).length ? text(v.name) : Object.entries(v).reduce((a, [k, x]) => a + (Array.isArray(v) ? 0 : text(k)) + bulk(x), 0); }
 export const inKb = (n) => (n < 1024 ? "under 1 KB" : size(n));
-const MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), day = (at) => { const d = new Date(+at); return at && !isNaN(d) ? `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}` : ""; }, ago = (at) => { const m = Math.floor((Date.now() - at) / 6e4); return m < 1 ? "put here just now" : `put here ${plural(m, "minute")} ago`; };
+const MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), day = (at) => { const d = new Date(typeof at === "string" && at.includes("-") ? at + "T00:00" : +at); return at && !isNaN(d) ? `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}` : ""; }, ago = (at) => { const m = Math.floor((Date.now() - at) / 6e4); return m < 1 ? "put here just now" : `put here ${plural(m, "minute")} ago`; };
 /** Files of the browser's database may go with their record, so their bytes are taken along. */
 async function solid(v) {
   if (v instanceof Blob) { if (v.size > 2e8) return v; try { const b = await v.arrayBuffer(); return v instanceof File ? new File([b], v.name, { type: v.type, lastModified: v.lastModified }) : new Blob([b], { type: v.type }); } catch { return v; } }

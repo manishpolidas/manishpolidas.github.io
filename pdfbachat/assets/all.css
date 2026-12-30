@@ -570,7 +570,7 @@ html[data-look=strong] .xc-list li.on{border-inline-start-width:8px;padding-inli
 @media(max-width:600px){.mdf-go{width:100%}.mdf-keep{padding:16px;margin-inline:-8px}}
 
 /* "Use my details" above the first personal line of a tool, and "Save these for other forms" below them. */
-.mo{margin:12px 0}.mo>.btn,.mo>.lnk,.mo-s .lnk{min-height:44px;min-width:44px;text-align:start;scroll-margin:16px 0 calc(var(--bb,0px) + 16px)}.mo>.btn{max-width:100%;text-align:center;white-space:normal;overflow-wrap:anywhere}.mo p.mo-s{margin:6px 0 0;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;max-width:64ch}.mo-s>span{overflow-wrap:anywhere;min-width:0;flex:1 1 220px}.mo p.mo-s{scroll-margin:90px 0 240px}.mo-s a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+div.mo{margin:12px 0}.mo>.btn,.mo>.lnk,.mo-s .lnk{min-height:44px;min-width:44px;text-align:start;scroll-margin:16px 0 calc(var(--bb,0px) + 16px)}.mo>.btn{max-width:100%;text-align:center;white-space:normal;overflow-wrap:anywhere}.mo p.mo-s{margin:6px 0 0;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;max-width:64ch}.mo-s>span{overflow-wrap:anywhere;min-width:0;flex:1 1 220px}.mo p.mo-s{scroll-margin:90px 0 240px}.mo-s a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .mo-from{grid-column:-2/-1;margin:2px 0 0;font-size:14px;line-height:1.35;color:var(--muted)}
 .mo-l{display:block}.mo-l+.mo-l{margin-top:3px}
 .mo-t{margin-bottom:8px;display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}.mo-t[hidden]{display:none}

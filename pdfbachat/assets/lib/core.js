@@ -312,6 +312,11 @@ export async function embedPic(doc, bytes) {
   const im = await loadImage(new Blob([bytes]));
   return doc.embedPng(await toBytes(canvasOf(im)));
 }
+/** The same, but a phone photo that carries a turn note stands as people see it. */
+export async function uprightPic(doc, bytes) {
+  if (bytes[0] !== 0xff || (await import("./html2pdf.js")).jpegTurn(bytes) < 2) return embedPic(doc, bytes);
+  const im = await loadImage(new Blob([bytes], { type: "image/jpeg" })); try { return await doc.embedJpg(await toBytes(canvasOf(im), "image/jpeg", 0.92)); } finally { URL.revokeObjectURL(im.src); }
+}
 
 /* ---------- Reading text ---------- */
 const mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];

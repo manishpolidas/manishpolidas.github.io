@@ -34,7 +34,7 @@ function wrap(text, w, z) {
   for (const l of text.split("\n")) {
     let s = "";
     for (let t of l.split(/(?<=\s)/)) {
-      while (width(t, z) > w && t.length > 1) { let k = t.length - 1; while (k > 1 && width(s + t.slice(0, k), z) > w) k--; r.push(s + t.slice(0, k)); s = ""; t = t.slice(k); }
+      while (width(t, z) > w && t.length > 1) { let k = t.length - 1; while (k > 1 && (width(s + t.slice(0, k), z) > w || /^[\uDC00-\uDFFF\u200D\p{M}]/u.test(t.slice(k)) || /[\u200D\u094D]$/.test(t.slice(0, k)))) k--; r.push(s + t.slice(0, k)); s = ""; t = t.slice(k); }
       if (s && width((s + t).trimEnd(), z) > w) { r.push(s); s = t; } else s += t;
     }
     r.push(s);
@@ -292,7 +292,7 @@ const board = { mount(root) {
   function people() { const n = peers.size; who.textContent = n ? (asGuest ? "You are on a shared board." : `${n === 1 ? "1 person is" : n + " people are"} connected to your board. To add someone else, make a new invite. Stay on this page: changes pass through you.`) : asGuest ? "Disconnected. This is your copy of the shared board." : ""; leave.hidden = !n; bring.hidden = !asGuest; con.box.hidden = asGuest && n > 0; }
   async function load(k) { let d; try { d = await kv("readonly", (s) => s.get(k)); } catch {} S.clear(); undo = []; redo = []; sel.clear(); for (const o of d?.o || []) if (valid(o)) store(o); V = d?.V && NUM(d.V.x) && NUM(d.V.y) && NUM(d.V.k) && d.V.k > 0 ? d.V : { x: 0, y: 0, k: 1 }; ui(); redraw(); }
   root.append(el("div.plate.work.bdplate", {}, wrapB, el("p.small", {}, "The board is saved on this device. Clearing the browser's site data removes it, so export anything important.")), el("details.plate.work.bdlive", { open: con.invited }, el("summary", {}, el("h2", {}, "Draw together")), el("div.fld", {}, el("label", { for: nm.id }, "Your name", el("small", {}, "Shown next to your pointer.")), nm), who, el("p.acts", {}, leave, bring), con.box));
-  people(); setTool("pen"); const loaded = load("mine"); void loaded; new ResizeObserver(() => { place(); redraw(); }).observe(stage);
+  people(); setTool("pen"); load("mine").then(() => kv("readonly", (s) => s.get("shared"))).then((d) => { if (!d?.o?.length || asGuest || peers.size || con.invited) return; toast("Your copy of a shared board is still here.", { label: "Open it", run: async () => { if (asGuest || peers.size) return; finish(); await save(); asGuest = true; await load("shared"); people(); root.querySelector(".bdlive").open = true; } }); }).catch(() => {}); new ResizeObserver(() => { place(); redraw(); }).observe(stage);
   addEventListener("pagehide", () => { finish(); if (saveT) save(); }); document.addEventListener("visibilitychange", () => { if (document.hidden && saveT) save(); });
   return { take };
 } };

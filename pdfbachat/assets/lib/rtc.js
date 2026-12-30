@@ -18,7 +18,7 @@ export function talker(ch, on) {
   const parts = new Map(); let q = Promise.resolve();
   ch.bufferedAmountLowThreshold = 262144;
   ch.addEventListener("message", (e) => { if (typeof e.data !== "string") return; const m = e.data.match(/^(\w+):(\d+)\/(\d+):/); if (!m || +m[3] > 20000) return; const k = m[1], a = parts.get(k) || []; a[+m[2]] = e.data.slice(m[0].length); parts.set(k, a); if (+m[2] === m[3] - 1) { parts.delete(k); let o; try { o = JSON.parse(a.join("")); } catch { return; } on(o); } });
-  return (o) => { const s = JSON.stringify(o), id = uid(), n = Math.ceil(s.length / 12000) || 1; q = q.then(async () => { for (let i = 0; i < n; i++) { await room(ch, 1048576); if (ch.readyState !== "open") return; ch.send(`${id}:${i}/${n}:` + s.slice(i * 12000, (i + 1) * 12000)); } }).catch(() => {}); return q; };
+  return (o) => { const s = JSON.stringify(o).replace(/[\ud800-\udfff]/g, (c) => "\\u" + c.charCodeAt(0).toString(16)), id = uid(), n = Math.ceil(s.length / 12000) || 1; q = q.then(async () => { for (let i = 0; i < n; i++) { await room(ch, 1048576); if (ch.readyState !== "open") return; ch.send(`${id}:${i}/${n}:` + s.slice(i * 12000, (i + 1) * 12000)); } }).catch(() => {}); return q; };
 }
 export const room = (ch, max) => (ch.bufferedAmount <= max || ch.readyState !== "open" ? null : new Promise((r) => { const f = () => { ch.removeEventListener("bufferedamountlow", f); ch.removeEventListener("close", f); r(); }; ch.addEventListener("bufferedamountlow", f); ch.addEventListener("close", f); }));
 
@@ -59,6 +59,9 @@ export function connector({ what = "this page", many = false, onopen, onclose })
   box.append(el("p", {}, `Connect two browsers directly. No server passes on ${what}: you send each other a code by chat, mail or QR. The connection is encrypted. Send the codes only to people you trust.`),
     el("div.fld.ck", {}, el("label", { for: stun.id }, "Connect across different networks", el("small", {}, "Off: works when both are on the same Wi-Fi or office network, and nobody else is contacted. On: each browser asks a public helper run by Google (a STUN server) for its internet address. Google then sees both IP addresses, and each person's code holds their own. It never sees what you share.")), stun), status, err, area);
   draw();
-  const h = location.hash.match(/^#join=([\w-]+)/); if (h) { history.replaceState(null, "", location.pathname + location.search); answer(h[1]); }
+  const h = location.hash.match(/^#join=([\w-]+)/); if (h) { history.replaceState(null, "", location.pathname + location.search);
+    // Nothing is sent before the invited person agrees: with a helper the invite asks a server run by Google.
+    area.replaceChildren(el("p", {}, "You have an invite."), el("p.acts", {}, button("Make my reply", () => answer(h[1]), "")));
+    unpack(h[1]).then((o) => { if (o.h) area.firstChild.textContent = "You have an invite. The other person chose to connect across different networks, so your reply asks the helper run by Google for your internet address. Go on only if you know them."; }).catch(() => {}); }
   return { box, idle: () => { drop(); draw(); status.textContent = ""; }, invited: !!h };
 }

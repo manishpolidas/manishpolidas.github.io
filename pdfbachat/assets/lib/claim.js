@@ -234,7 +234,7 @@ async function claimXlsx(s) {
 /* ---------- The page ---------- */
 const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches, WIDE = matchMedia("(min-width:900px)");
 async function mount(root) {
-  let s = blank(), files = new Map(), keeps = false, stored = new Set(), thumbs = new Map(), working = false, saveT, zoom = 1, pageNo = 0, view = 0, made = false;
+  let s = blank(), files = new Map(), keeps = false, stored = new Set(), thumbs = new Map(), working = false, opened, saveT, zoom = 1, pageNo = 0, view = 0, made = false;
   const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true });
   const now = () => s.bills.find((b) => b.id === s.cur) || null, amt = (b) => paise(b.amt), good = (b) => isDate(b.date) && amt(b) > 0 && !!b.type, todo = () => s.bills.filter((b) => !good(b)), num = (b) => s.bills.indexOf(b) + 1, weight = () => [...used()].reduce((a, f) => a + (files.get(f)?.blob.size || 0), 0), used = () => new Set(s.bills.flatMap((b) => b.parts.flatMap((p) => [p.f, p.was])).filter(Boolean));
 
@@ -338,8 +338,9 @@ async function mount(root) {
   }
 
   /* Adding */
+  const ready = new Promise((r) => (opened = r)); // the kept claim comes back first, or it would take the place of these bills
   async function add(fs) {
-    if (working || !fs.length) return; working = true; plate.classList.add("cm-busy"); res.hidden = true; say(bad, ""); runS.hidden = false; const msgs = [], first = s.bills.length, same = [];
+    await ready; if (working || !fs.length) return; working = true; plate.classList.add("cm-busy"); res.hidden = true; say(bad, ""); runS.hidden = false; const msgs = [], first = s.bills.length, same = [];
     try { for (const [i, f] of fs.entries()) { let b;
       m.set((i + 0.3) / fs.length, fs.length > 1 ? `Adding bill ${i + 1} of ${fs.length}` : "Adding the bill"); await tick();
       try {
@@ -427,6 +428,6 @@ async function mount(root) {
   else try {
     const raw = await inDb("readonly", (q) => q.get("claim")); if (raw) { const v = JSON.parse(raw), fs = new Map(); for (const id in v.files || {}) { const blob = await inDb("readonly", (q) => q.get("file:" + id)); if (blob) fs.set(id, { ...v.files[id], blob }); } const got = sound(v, fs); stored = new Set(fs.keys()); flush.any = true; if (got && (got.bills.length || Object.values(got.claim).some(Boolean))) { const lost = v.bills.length - got.bills.length; open(got, fs); say(kept, `Your unfinished claim is back: ${plural(got.bills.length, "bill")}.${lost ? ` ${plural(lost, "bill")} could not be read back, so add ${lost > 1 ? "them" : "it"} again.` : ""} ${HERE}`); clearTimeout(saveT); saveT = null; } }
   } catch (e) { console.warn(e); say(kept, "This browser does not let this page keep your claim. Finish before you close it, or save the unfinished claim as a file."); }
-  return { take: (fs) => dz.take(fs) };
+  opened(); return { take: (fs) => dz.take(fs) };
 }
 export default { "expense-claim": { mount } };

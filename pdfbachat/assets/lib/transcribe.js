@@ -3,7 +3,7 @@ import { el, out, stem, UserError, size, esc } from "./core.js";
 import { dropzone, fields, results, meter, toast } from "./ui.js";
 const D = new URL("../vendor/speech/", import.meta.url).href;
 const MODELS = [["Xenova/whisper-tiny", "Tiny: fastest, about 45 MB"], ["Xenova/whisper-base", "Base: better, about 80 MB"], ["Xenova/whisper-small", "Small: best, about 250 MB, slow"]];
-const LANG = [["", "Work it out"], ...["english", "hindi", "bengali", "marathi", "gujarati", "tamil", "telugu", "kannada", "malayalam", "punjabi", "urdu", "nepali", "spanish", "french", "german", "portuguese", "arabic", "chinese", "japanese", "korean", "russian"].map((x) => [x, x[0].toUpperCase() + x.slice(1)])];
+const LANG = [...["english", "hindi", "bengali", "marathi", "gujarati", "tamil", "telugu", "kannada", "malayalam", "punjabi", "urdu", "nepali", "spanish", "french", "german", "portuguese", "arabic", "chinese", "japanese", "korean", "russian"].map((x) => [x, x[0].toUpperCase() + x.slice(1)])];
 let pipe, cur;
 async function model(id, onp) {
   if (cur === id) return pipe;
@@ -25,10 +25,10 @@ async function pcm(bytes) {
 const ts = (s, c = ",") => { const t = Math.max(0, s || 0), p = (n, l = 2) => String(Math.floor(n)).padStart(l, "0"); return `${p(t / 3600)}:${p((t / 60) % 60)}:${p(t % 60)}${c}${p((t % 1) * 1000, 3)}`; };
 
 function mount(root, tool) {
-  let file, rec;
+  let held, rec;
   const f = fields([{ id: "model", label: "Model", type: "select", options: MODELS, wide: true }, { id: "lang", label: "Language spoken", type: "select", options: LANG }, { id: "task", label: "Write in English", hint: "Translate the speech to English", type: "check" }, { id: "times", label: "Show times", type: "check", def: true }]);
   const m = meter({ stop: "Stopping after this part." }), res = el("div.plate.out", { hidden: true }), name = el("p.small"), play = el("audio", { controls: true, hidden: true, style: { width: "100%" } });
-  const have = (x) => { file = x; name.textContent = `${x.name}, ${size(x.size)}`; play.src = URL.createObjectURL(new Blob([x.bytes], { type: x.type })); play.hidden = false; go.disabled = false; res.hidden = true; };
+  const have = (x) => { held = x; URL.revokeObjectURL(play.src); name.textContent = `${x.name}, ${size(x.size)}`; play.src = URL.createObjectURL(new Blob([x.bytes], { type: x.type })); play.hidden = false; go.disabled = busy; res.hidden = true; };
   const dz = dropzone({ accept: "audio/*,video/mp4,video/webm,.mp3,.wav,.m4a,.ogg,.opus,.flac,.aac", label: "Choose a recording", onfiles: ([x]) => have(x) });
   const mic = el("button.btn.ghost", { type: "button", onclick: async () => {
     if (rec) return rec.stop();
@@ -41,10 +41,11 @@ function mount(root, tool) {
   } }, "Record now");
   const go = el("button.btn", { type: "button", disabled: true, onclick: run }, "Write it down");
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your recording"), dz.box, el("p.acts", {}, mic), name, play), el("section.step", {}, el("h2", {}, "2. Options"), f.box, el("p.note", {}, "The recording stays on this device. The speech model is downloaded from huggingface.co the first time and kept by your browser. Long recordings take a while, so keep this tab open.")), el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
+  let busy = false;
   async function run() {
-    go.disabled = true; res.hidden = true;
+    busy = go.disabled = true; res.hidden = true;
     try {
-      const o = f.val; m.set(0.02, "Reading the recording…");
+      const o = { ...f.val }, file = held; m.set(0.02, "Reading the recording…");
       const x = await pcm(file.bytes), secs = x.length / 16000, p = await model(o.model, (a, t) => m.set(a * 0.4, t));
       const parts = [], step = 28 * 16000;
       // One window at a time, cut at the quietest moment near the end, so progress is real and the page stays alive.
@@ -63,7 +64,7 @@ function mount(root, tool) {
       const srt = parts.map((q, i) => `${i + 1}\n${ts(q.t)} --> ${ts(q.e)}\n${q.s}\n`).join("\n");
       m.done(); results(res, [out(n + ".pdf", pdf), out(n + ".txt", text), out(n + ".srt", srt, { note: "subtitles" })], { note: "Check names, numbers and anything important: speech models make mistakes.", html: el("textarea", { rows: "10", readonly: true, "aria-label": "Transcript" }, text) });
     } catch (e) { m.fail(e); }
-    go.disabled = false;
+    busy = go.disabled = false;
   }
   return { take: dz.take };
 }

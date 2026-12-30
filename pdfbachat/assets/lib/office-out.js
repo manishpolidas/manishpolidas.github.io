@@ -22,7 +22,7 @@ export function unmarked(b) {
   for (const r of b.runs) { if (cut >= r.s.length) { cut -= r.s.length; continue; } o.push(cut ? { ...r, s: r.s.slice(cut) } : r); cut = 0; }
   return o;
 }
-const ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10, xi: 11, xii: 12 };
+const ROMAN = Object.fromEntries([...Array(39)].map((_, i) => [["", "x", "xx", "xxx"][Math.floor((i + 1) / 10)] + ["", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"][(i + 1) % 10], i + 1]));
 /** Gives every numbered item {kind, no, wrap, list}: a new list starts where the count does not carry on. */
 export function numberLists(blocks) {
   let open = [], id = 0;
@@ -33,7 +33,7 @@ export function numberLists(blocks) {
     const t = m[2], p = open[b.level], wrap = m[1] + "%" + m[3];
     const opts = /^\d/.test(t) ? [["decimal", +t]] : t.length > 1 ? [["lowerRoman", ROMAN[t]]] : [[t < "a" ? "upperLetter" : "lowerLetter", t.toLowerCase().charCodeAt(0) - 96], ...(ROMAN[t] ? [["lowerRoman", ROMAN[t]]] : [])];
     const on = p && p.wrap === wrap && opts.find(([k, n]) => k === p.kind && n === p.no + 1), [kind, no] = on || (t === "i" ? opts[1] : opts[0]);
-    if (no) b.num = open[b.level] = { kind, no, wrap, list: on ? p.list : ++id, first: on ? p.first : no };
+    if (no != null) b.num = open[b.level] = { kind, no, wrap, list: on ? p.list : ++id, first: on ? p.first : no };
   }
   return blocks;
 }
@@ -261,7 +261,7 @@ export function htmlOf(blocks, src) {
     if (b.bullet) {
       const tag = b.num ? "ol" : "ul", key = tag + (b.num?.list || ""), lv = Math.min(b.level, st.length);
       close(lv + 1); if (st[lv] && st[lv].key !== key) close(lv);
-      if (st[lv]) o += "</li>\n"; else { const ty = { lowerLetter: "a", upperLetter: "A", lowerRoman: "i" }[b.num?.kind]; o += `\n<${tag}${ty ? ` type="${ty}"` : ""}${b.num && b.num.no > 1 ? ` start="${b.num.no}"` : ""}${dir(b)}>\n`; st.push({ tag, key }); }
+      if (st[lv]) o += "</li>\n"; else { const ty = { lowerLetter: "a", upperLetter: "A", lowerRoman: "i" }[b.num?.kind]; o += `\n<${tag}${ty ? ` type="${ty}"` : ""}${b.num && b.num.no !== 1 ? ` start="${b.num.no}"` : ""}${dir(b)}>\n`; st.push({ tag, key }); }
       o += `<li>${inline(unmarked(b))}`; continue;
     }
     close(0);

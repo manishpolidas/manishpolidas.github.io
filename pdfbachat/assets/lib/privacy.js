@@ -3,7 +3,7 @@ import { L, el, openJs, openLib, out, download, stem, plural, size, uid } from "
 import { BASE, shell, button, tool, wordBoxes, job, meter, plainText, showPage, put, viewRect, reader, ocrNote } from "./kit.js";
 import { handTo, toast } from "./ui.js";
 
-export const mask = (s) => String(s).replace(/\S+/g, (w) => (w.length < 4 ? "•".repeat(w.length) : w[0] + "•".repeat(Math.min(12, w.length - (w.length > 7 ? 2 : 1))) + (w.length > 7 ? w[w.length - 1] : "")));
+export const mask = (s) => String(s).replace(/\S+/g, (s) => ((w) => w.length < 4 ? "•".repeat(w.length) : w[0] + "•".repeat(Math.min(12, w.length - (w.length > 7 ? 2 : 1))) + (w.length > 7 ? w[w.length - 1] : ""))([...s]));
 /** Text shown masked, with a button that shows it. */
 export function secret(s) {
   const t = el("span.pvsec", {}, mask(s)); let on = false;
@@ -50,11 +50,11 @@ const bag = (t) => { const m = new Map(); for (const w of t.match(/[\p{L}\p{M}\p
 /** Text that an earlier saved version still holds and the last one does not: [{version, page, text}] */
 async function olderText(f, now) {
   const raw = await original(f), v = versions(raw), res = []; if (f.wasLocked || v.length < 2) return { count: v.length, res };
-  for (const [i, end] of v.slice(0, -1).slice(-6).entries()) try {
+  const skip = Math.max(0, v.length - 7); let unread = skip; for (const [i, end] of v.slice(skip, -1).entries()) try {
     const t = await plainText({ bytes: raw.slice(0, end) }); const all = bag(now.join("\n"));
-    t.forEach((x, p) => { const gone = []; for (const s of x.split(/\s+/)) { const k = [...bag(s).keys()]; if (k.length && k.some((q) => !all.has(q))) gone.push(s); } if (gone.length) res.push({ version: i + 1, page: p + 1, text: gone.join(" ") }); });
-  } catch {}
-  return { count: v.length, res };
+    t.forEach((x, p) => { const gone = []; for (const s of x.split(/\s+/)) { const k = [...bag(s).keys()]; if (k.length && k.some((q) => !all.has(q))) gone.push(s); } if (gone.length) res.push({ version: skip + i + 1, page: p + 1, text: gone.join(" ") }); });
+  } catch { unread++; }
+  return { count: v.length, res, unread };
 }
 /** Visible area of a page grown on every side, so text outside it can be read. */
 async function offPage(f) {
@@ -98,7 +98,7 @@ const checker = { mount(root) {
     const bad = r.pages.filter((p) => p.fails.length), oldBad = r.old.res.length, ok = !bad.length && !oldBad, words = r.pages.some((p) => p.text);
     put(res, verdict(ok, ok ? "Pass" : "Fail", ok ? "No text was found under boxes or hidden on the page" : [bad.length && `${plural(bad.length, "page")} with hidden or covered text`, oldBad && "an earlier version holds removed text"].filter(Boolean).join(", ")),
       !words && el("p.note", {}, "This file has no text at all, so there is nothing to copy from under a box. That is what a properly redacted, flattened file looks like."),
-      r.old.count > 1 && !oldBad && el("p.small", {}, f.wasLocked ? `This file holds ${r.old.count} saved versions, but they are encrypted and could not be compared.` : `This file holds ${r.old.count} saved versions. The earlier ones have no text that the last one lacks.`),
+      r.old.count > 1 && !oldBad && el("p.small", {}, f.wasLocked ? `This file holds ${r.old.count} saved versions, but they are encrypted and could not be compared.` : `This file holds ${r.old.count} saved versions. ${r.old.unread ? `${r.old.unread} of them could not be compared. The other earlier` : "The earlier"} ones have no text that the last one lacks.`),
       oldBad && el("div.pvfail", {}, el("h3", {}, "Earlier versions inside the file"), el("p", {}, "The file was changed by adding to its end, so the text that was removed can be brought back."), el("ul", {}, r.old.res.slice(0, 40).map((x) => el("li", {}, `Version ${x.version}, page ${x.page}: `, secret(x.text.slice(0, 1500)))))),
       el("ol.pvpages", {}, r.pages.map((p) => el("li", {}, el("div", {}, el("b", {}, `Page ${p.n}`), el("span." + (p.fails.length ? "bad" : "good"), {}, p.fails.length ? "Fail" : "Pass"), p.fails.length ? button("Show page", () => showPage(f, p.n)) : ""), p.fails.map((x) => el("div", {}, el("p", {}, x.why), x.lines.length ? el("ul", {}, x.lines.slice(0, 60).map((s) => el("li", {}, secret(s)))) : ""))))),
       !ok && fixes(), el("p.small", {}, "This checks text. It cannot tell whether a picture, or writing inside a scanned picture, sits under a box. Dark boxes are found by looking at the drawn page, so unusual designs with text on patterns may be missed."));
@@ -136,9 +136,10 @@ const TRACK = /[?&](utm_\w+|gclid|fbclid|mc_eid|mc_cid|msclkid|_hsenc|mkt_tok|tr
 export function barePhotos(doc, P) {
   const N = P.PDFName.of; let n = 0;
   for (const [ref, o] of doc.context.enumerateIndirectObjects()) {
-    if (!(o instanceof P.PDFRawStream) || o.dict.lookup(N("Subtype")) !== N("Image")) continue; let f = o.dict.lookup(N("Filter")); if (f instanceof P.PDFArray) f = f.size() === 1 ? f.lookup(0) : null; if (f !== N("DCTDecode")) continue;
-    const b = o.contents, keep = [b.subarray(0, 2)]; if (b[0] !== 0xff || b[1] !== 0xd8) continue; let i = 2, cut = 0; while (i + 4 <= b.length && b[i] === 0xff) { const k = b[i + 1]; if (k === 0xff) { i++; continue; } if (k === 0xda || k === 0xd9) break; const z = i + 2 + (b[i + 2] << 8) + b[i + 3]; if (z > b.length) break; if (k === 0xe1 || k === 0xed || k === 0xfe) cut++; else keep.push(b.subarray(i, z)); i = z; }
-    if (!cut) continue; keep.push(b.subarray(i)); const r = new Uint8Array(keep.reduce((a, x) => a + x.length, 0)); let at = 0; for (const x of keep) { r.set(x, at); at += x.length; } const d = o.dict.clone(doc.context); d.set(N("Length"), P.PDFNumber.of(r.length)); doc.context.assign(ref, P.PDFRawStream.of(d, r)); n++;
+    if (!(o instanceof P.PDFRawStream) || o.dict.lookup(N("Subtype")) !== N("Image")) continue; let f = o.dict.lookup(N("Filter")), b = o.contents, packed = false;
+    if (f instanceof P.PDFArray) { const l = f.asArray().map((x) => doc.context.lookup(x)); f = l.at(-1); if (l.length > 1 && f === N("DCTDecode")) { if (o.dict.has(N("DecodeParms"))) continue; packed = true; const t = o.dict.clone(doc.context); t.set(N("Filter"), doc.context.obj(l.slice(0, -1))); try { b = P.decodePDFRawStream(P.PDFRawStream.of(t, b)).decode(); } catch { continue; } } } if (f !== N("DCTDecode")) continue;
+    const keep = [b.subarray(0, 2)]; if (b[0] !== 0xff || b[1] !== 0xd8) continue; let i = 2, cut = 0; while (i + 4 <= b.length && b[i] === 0xff) { const k = b[i + 1]; if (k === 0xff) { i++; continue; } if (k === 0xda || k === 0xd9) break; const z = i + 2 + (b[i + 2] << 8) + b[i + 3]; if (z > b.length) break; if (k === 0xe1 || k === 0xed || k === 0xfe) cut++; else keep.push(b.subarray(i, z)); i = z; }
+    if (!cut) continue; keep.push(b.subarray(i)); const r = new Uint8Array(keep.reduce((a, x) => a + x.length, 0)); let at = 0; for (const x of keep) { r.set(x, at); at += x.length; } const d = o.dict.clone(doc.context); d.set(N("Length"), P.PDFNumber.of(r.length)); if (packed) d.set(N("Filter"), N("DCTDecode")); doc.context.assign(ref, P.PDFRawStream.of(d, r)); n++;
   } return n;
 }
 export async function scanPrivacy(f, progress, o = {}) {
@@ -180,7 +181,7 @@ export async function scanPrivacy(f, progress, o = {}) {
   if (files.length) add("high", "Attached files", "Other files travel inside this PDF.", [...new Set(files)], "sanitize-pdf");
   const host = (u) => { try { return new URL(u).hostname; } catch { return ""; } }, web = [...urls.keys()], tr = web.filter((u) => TRACK.test(u) || SHORT.test(host(u))), mails = web.filter((u) => /^(mailto|tel):/i.test(u));
   if (tr.length) add("medium", "Links that can track the reader", "These addresses carry a tag or a short link that can tell the sender who clicked.", tr, "sanitize-pdf");
-  const hosts = [...new Set(web.map(host).filter(Boolean))]; if (hosts.length) add("low", "Links to websites", `${plural(web.length, "address")}`.replace("addresss", "addresses") + " in the file. The sites see the reader's IP address when a link is opened.", hosts);
+  const hosts = [...new Set(web.map(host).filter(Boolean))]; if (hosts.length) add("low", "Links to websites", `${plural(web.filter(host).length, "address")}`.replace("addresss", "addresses") + " in the file. The sites see the reader's IP address when a link is opened.", hosts);
   if (mails.length) add("low", "Links to people", "Email or phone links.", mails);
   try { const oc = doc.catalog.lookup(N("OCProperties"))?.lookup(N("D"))?.lookup(N("OFF")); if (oc?.size()) for (let i = 0; i < oc.size(); i++) hiddenLayers.push(str(oc.lookup(i)?.lookup(N("Name"))) || "unnamed layer"); } catch {}
   if (hiddenLayers.length) add("high", "Hidden layers", "Layers that are switched off but still in the file.", hiddenLayers, "redact-pdf");

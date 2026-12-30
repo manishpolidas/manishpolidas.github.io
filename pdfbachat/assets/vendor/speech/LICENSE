@@ -1,4 +1,4 @@
-speech.js bundles Transformers.js, kokoro-js, phonemizer (which contains eSpeak NG, GPL-3.0, https://github.com/espeak-ng/espeak-ng) and ONNX Runtime Web.
+speech.js was put together and shortened for this site from: Transformers.js 4.4.0 and tokenizers 0.3.0 (Apache-2.0), jinja 0.5.13 (MIT), kokoro-js 1.2.1 and phonemizer 1.2.1 (Apache-2.0), and ONNX Runtime Web 1.31.1 (MIT). phonemizer contains eSpeak NG with its voice data, which is under GPL-3.0: see LICENSE-GPL-3.0. Its project: https://github.com/espeak-ng/espeak-ng
 
 ===== @huggingface/transformers =====
 
@@ -610,5 +610,54 @@ speech.js bundles Transformers.js, kokoro-js, phonemizer (which contains eSpeak 
    See the License for the specific language governing permissions and
    limitations under the License.
 
+===== @huggingface/tokenizers =====
+
+Licensed under the Apache License, Version 2.0, the same text as above.
+
+===== @huggingface/jinja =====
+
+MIT License
+
+Copyright (c) 2023 Hugging Face
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 ===== onnxruntime-web =====
-MIT License. Copyright (c) Microsoft Corporation.
+
+MIT License
+
+Copyright (c) Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

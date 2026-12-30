@@ -1,6 +1,6 @@
 // Merge, organise, rotate and delete: the pages lie on the desk as papers, the ones you tap are "in your hand".
 // Merge can start each file (or each chapter of one file) on a front side: the empty pages are put in by settle() each time the desk is drawn, so they follow every move. Look: organizer.css.
-import { $, $$, el, L, openJs, openLib, render, savePdf, out, stem, plural, embedPic, UserError, uid, rangeName } from "./core.js";
+import { $, $$, el, L, openJs, openLib, render, savePdf, out, stem, plural, uprightPic, UserError, uid, rangeName } from "./core.js";
 import { dropzone, results, meter, toast, busy } from "./ui.js";
 import { carry, readOutline, writeOutline } from "./ops-pages.js";
 
@@ -205,7 +205,7 @@ function mount(root, tool) {
       let g;
       if (p.auto) { const b = prev.getCropBox(), U = PDFName.of("UserUnit"), u = prev.node.get(U); g = d.addPage([b.width, b.height]); g.setRotation(prev.getRotation()); if (u) g.node.set(U, u); }
       else if (p.blank) g = d.addPage([p.w, p.h]);
-      else if (p.img) { const im = await embedPic(d, srcs.get(p.src).bytes), z = Math.min(1, 841.89 / Math.max(im.width, im.height) ); g = d.addPage([im.width * z, im.height * z]); g.drawImage(im, { x: 0, y: 0, width: im.width * z, height: im.height * z }); }
+      else if (p.img) { const im = await uprightPic(d, srcs.get(p.src).bytes), z = Math.min(1, 841.89 / Math.max(im.width, im.height) ); g = d.addPage([im.width * z, im.height * z]); g.drawImage(im, { x: 0, y: 0, width: im.width * z, height: im.height * z }); }
       else g = d.addPage(copies.get(p.id));
       if (p.rot) g.setRotation(degrees((g.getRotation().angle + p.rot + 360) % 360));
       prev = g;

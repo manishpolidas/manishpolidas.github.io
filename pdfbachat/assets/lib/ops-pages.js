@@ -1,5 +1,5 @@
 // Tools that move, stamp and describe pages.
-import { L, $, el, UserError, pages, rangeName, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, visual, visualSize, drawLine, measure, stdFont, encodable, embedPic, blocks, rgbOf, intake, out, tick, loadImage, canvasOf, content, seen } from "./core.js";
+import { L, $, el, UserError, pages, rangeName, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, visual, visualSize, drawLine, measure, stdFont, encodable, embedPic, uprightPic, blocks, rgbOf, intake, out, tick, loadImage, canvasOf, content, seen } from "./core.js";
 import { runner, dropzone, fields, meter, results, toast, dialog, askPassword, field, errorText } from "./ui.js";
 import { partsOf, lineOf, inkOf, today, pageLine, writePicture } from "./purpose.js";
 
@@ -770,7 +770,7 @@ const watermarkTool = (kind = "text", day = "") => { let running = false, sync; 
 /** Text or a picture, once or all over. */
 async function stampAll(doc, { opts: o, total, index }) {
   const st = await stamper(doc), ps = doc.getPages(), on = new Set(range(o.pages, total)); let f;
-  if (o.kind === "image") { if (!o.img) throw new UserError("Choose a picture for the watermark."); const im = await embedPic(doc, new Uint8Array(await o.img.arrayBuffer())); f = await st.make("img", im.width, im.height, (pg) => pg.drawImage(im, { x: 0, y: 0, width: im.width, height: im.height })); }
+  if (o.kind === "image") { if (!o.img) throw new UserError("Choose a picture for the watermark."); const im = await uprightPic(doc, new Uint8Array(await o.img.arrayBuffer())); f = await st.make("img", im.width, im.height, (pg) => pg.drawImage(im, { x: 0, y: 0, width: im.width, height: im.height })); }
   else { if (!o.text.trim()) throw new UserError("Type the watermark text."); f = await st.text(o.text.trim(), { size: Math.min(48, 1500 / o.text.trim().length), fam: o.fam, bold: o.bold, color: o.color }); }
   const a = (o.ang * Math.PI) / 180, co = Math.cos(a), si = Math.sin(a), ow = f.w * Math.abs(co) + f.h * Math.abs(si), oh = f.w * Math.abs(si) + f.h * Math.abs(co);
   for (const [i, p] of ps.entries()) if (on.has(index(i))) await onPage(p, ({ w, h }) => {
@@ -918,7 +918,7 @@ const qr = live({
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (c.isDark(y, x)) { let e = x; while (e < n && c.isDark(y, e)) e++; op.push(P.rectangle((x + 4) * u, W - (y + 5) * u, (e - x) * u, u * 1.01)); x = e; }
       pg.pushOperators(...op, P.fill());
     });
-    for (const [i, p] of doc.getPages().entries()) if (on.has(index(i))) await onPage(p, async ({ w, h }) => { const th = lab ? ls * 1.5 : 0, q = corner(o.pos, w, h, W, W + th, (o.margin ?? 10) * MM); put(p, f, [1, 0, 0, 1, q.x, q.y + th], { name: "Qr" }); if (lab) { const t = { size: ls, color: o.color }; await st.line(p, lab, t, q.x + (W - (await measure(doc, lab, t))) / 2, q.y + ls * 0.4); } });
+    for (const [i, p] of doc.getPages().entries()) if (on.has(index(i))) await onPage(p, async ({ w, h }) => { const th = lab ? ls * 1.5 : 0; if (W > w || W + th > h) throw new UserError(`The code is larger than page ${index(i) + 1}. Choose a smaller size, so that it can be scanned.`); const q = corner(o.pos, w, h, W, W + th, (o.margin ?? 10) * MM); put(p, f, [1, 0, 0, 1, q.x, q.y + th], { name: "Qr" }); if (lab) { const t = { size: ls, color: o.color }; await st.line(p, lab, t, q.x + (W - (await measure(doc, lab, t))) / 2, q.y + ls * 0.4); } });
   },
 });
 

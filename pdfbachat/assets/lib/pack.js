@@ -1,7 +1,7 @@
 // Upload pack: one line for each paper a form asks for. Every file is turned into the type wanted, made to fit its limit and measured here.
 // 1 KB is 1,000 bytes and 1 MB is 1,000,000 everywhere in this file, so a result passes whichever way a form counts.
 import { L, TYPES, el, intake, openJs, openLib, savePdf, loadImage, download, zipAll, plural, stem, uid, UserError } from "./core.js";
-import { fields, meter, dialog, toast, askPassword, errorText, busy } from "./ui.js";
+import { fields, meter, dialog, toast, askPassword, errorText, busy, wayBack } from "./ui.js";
 import { load } from "../tool.js";
 
 const KEY = "pb-packs", KINDS = ["pdf", "jpg", "png"], MAX_LINES = 100;
@@ -137,22 +137,22 @@ const clean = (s) => s.normalize("NFC").replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").re
 
 /* ---------- The page ---------- */
 function mount(root) {
-  let rows = [], opening = 0, running = false, listName = "";
+  let rows = [], due = null, opening = 0, running = false, listName = "";
   const list = el("ol.pk-list"), chips = el("div.pk-saved", { hidden: true }), said = el("p.note", { role: "status", hidden: true }), m = meter({ stop: true }), sum = el("p.pk-sum", { role: "status" });
   const say = (t) => { said.textContent = t; said.hidden = !t; };
   const area = el("textarea", { id: "pk-text", rows: "5", placeholder: "Marksheet, PDF, 300 KB\nPhoto, JPG, 50 KB\nResume, PDF, 2 MB" });
   const panel = el("div.pk-paste", { hidden: true, id: "pk-paste" }, el("label", { for: "pk-text" }, "One paper on each line", el("small", {}, "Name, type and largest size, in any order. Copy it from the form if you can.")), area, el("p.acts", {}, el("button.btn.small", { type: "button", onclick: () => { if (!area.value.trim()) { say("There is nothing in the box yet."); area.focus(); } else if (addText(area.value)) { area.value = ""; toggle(false); } } }, "Add these lines"), el("button.btn.ghost.small", { type: "button", onclick: () => toggle(false) }, "Close")));
   const toggle = (on) => { panel.hidden = !on; pasteB.setAttribute("aria-expanded", String(on)); (on ? area : pasteB).focus(); };
   const addB = el("button.btn.ghost.small", { type: "button", onclick: () => { const r = add(); after(); r.nameI.focus(); } }, "Add a line"), pasteB = el("button.btn.ghost.small", { type: "button", "aria-expanded": "false", "aria-controls": "pk-paste", onclick: () => toggle(panel.hidden) }, "Paste a list"), saveB = el("button.btn.ghost.small", { type: "button", onclick: keep }, "Save this list");
-  const go = el("button.btn", { type: "button", onclick: run }, "Make them fit"), zip = el("button.btn", { type: "button", hidden: true, onclick: saveAll });
-  root.append(el("div.plate.work.pk", {}, el("section.step", {}, el("h2", {}, "Your papers"), el("p.small", {}, "Add a line for each paper, with the type and the largest size the form gives. Then put your file on it. Files stay on this device."), chips, el("p.acts", {}, pasteB, saveB), panel, said, list, el("p.acts", {}, addB)), el("section.step.run", {}, sum, el("p.acts", {}, go, zip), m.box)));
+  const go = el("button.btn", { type: "button", onclick: run }, "Make them fit"), home = el("span", { hidden: true }), zip = el("button.btn", { type: "button", hidden: true, onclick: saveAll });
+  root.append(el("div.plate.work.pk", {}, el("section.step", {}, el("h2", {}, "Your papers"), el("p.small", {}, "Add a line for each paper, with the type and the largest size the form gives. Then put your file on it. Files stay on this device."), chips, el("p.acts", {}, pasteB, saveB), panel, said, list, el("p.acts", {}, addB)), el("section.step.run", {}, sum, el("p.acts", {}, home, go, zip), m.box)));
 
   /* Lines */
   const blank = (r) => !r.name.trim() && !r.files.length && !r.size.trim();
   const label = (r) => r.name.trim() || `line ${rows.indexOf(r) + 1}`;
   const fileName = (r) => `${String(rows.indexOf(r) + 1).padStart(2, "0")}-${clean(r.name) || clean(stem(r.files[0]?.name || "")) || "paper"}.${r.type}`;
   function add(v = {}) {
-    const r = { id: uid(), name: v.name || "", type: KINDS.includes(v.type) ? v.type : "pdf", size: String(v.size ?? ""), unit: v.unit === "MB" ? "MB" : "KB", low: +v.low || 0, ask: v.ask || [], files: [], page: "1", st: null, msg: "", opening: 0 };
+    const r = { id: uid(), k: v.k, name: v.name || "", type: KINDS.includes(v.type) ? v.type : "pdf", size: String(v.size ?? ""), unit: v.unit === "MB" ? "MB" : "KB", low: +v.low || 0, ask: v.ask || [], files: [], page: "1", st: null, msg: "", opening: 0 };
     const lab = (t, i, c = "") => { i.id = `pk-${r.id}-${t[0]}${t.length}`; return el("div.pk-f" + c, {}, el("label", { for: i.id }, t), i); }, changed = () => { r.st = null; paint(r); after(); };
     r.nameI = el("input", { type: "text", maxlength: "80", value: r.name, autocomplete: "off", placeholder: "Marksheet", oninput: () => { r.name = r.nameI.value; r.ask = r.ask.filter((x) => !/^No name/.test(x)); paint(r); after(); }, onpaste: (e) => { const t = e.clipboardData.getData("text/plain"); if (/\S[\r\n]+\s*\S/.test(t)) { e.preventDefault(); addText(t); } } });
     r.typeI = el("select", { onchange: () => { r.type = r.typeI.value; r.ask = []; changed(); } }, KINDS.map((k) => el("option", { value: k, selected: k === r.type }, UP(k))));
@@ -192,6 +192,7 @@ function mount(root) {
     const ok = ready(), all = asked(), some = rows.some((r) => r.files.length), wrong = all.find((r) => r.st?.bad || r.msg || Number.isNaN(figure(r.size))), done = all.length && ok.length === all.length;
     busy(some || all.length > 1); go.hidden = !!done && !running; go.disabled = running || !!opening || !some; saveB.disabled = !all.length;
     go.classList.toggle("ghost", ok.length > 0 && !running); go.textContent = ok.length && !running ? "Do the rest" : "Make them fit";
+    const mine = ok.filter((r) => r.k), to = !running && mine.length > 0 && wayBack(mine.map((r) => ({ name: fileName(r), blob: r.st.blob })), "." + mine.map((r) => r.k).join(".")); home.replaceChildren(...(to ? [to.btn] : [])); home.hidden = !to; zip.classList.toggle("ghost", !!to);
     zip.hidden = !ok.length || running; zip.textContent = ok.length === 1 ? "Download" : `Download ${ok.length} files (ZIP)`;
     sum.hidden = running || !(ok.length || wrong); sum.replaceChildren(done ? ok.length === 1 ? "Your paper is ready. Look at it before you upload it." : `All ${ok.length} papers are ready. Look at each file before you upload it.` : `${ok.length} of ${all.length} ready. `, ...(wrong && !done ? [el("button.lnk", { type: "button", onclick: () => { wrong.li.scrollIntoView({ block: "center" }); wrong.addF.focus({ preventScroll: true }); } }, `See line ${rows.indexOf(wrong) + 1}`)] : []));
   }
@@ -217,6 +218,7 @@ function mount(root) {
   /** Files that were not aimed at a line: onto an empty line with the same name, or a new line. Never a guess. */
   async function take(files) {
     if (running) return toast("Wait until the papers are done, then add this file.");
+    if (due) { const d = due, l = [...files]; due = null; if (d.reduce((a, b) => a + b, 0) === l.length) { for (const [i, k] of d.entries()) if (k) await put(rows[i], l.splice(0, k)); return; } } // each on its own line
     const key = (s) => clean(stem(s)).toLowerCase(), jobs = [];
     for (const f of files) {
       const free = rows.filter((r) => !r.files.length && !r.opening && !jobs.some((j) => j[0] === r)), k = key(f.name); let r = free.find((x) => x.name.trim() && clean(x.name).toLowerCase() === k) || free.find(blank);
@@ -266,7 +268,7 @@ function mount(root) {
   }
   add(); saved(); after();
   // "Papers for an application" sends its lines in the address, after the #. That part never leaves the browser.
-  const sent = /^#form=(.+)$/.exec(location.hash)?.[1]; if (sent) { history.replaceState(null, "", location.pathname + location.search); try { const p = JSON.parse(decodeURIComponent(sent)); if (Array.isArray(p?.lines) && p.lines.length) open({ name: String(p.name || "List").slice(0, 40), lines: p.lines }); } catch { say("The list could not be read. Go back and send it again."); } }
+  const sent = /^#form=(.+)$/.exec(location.hash)?.[1]; if (sent) { history.replaceState(null, "", location.pathname + location.search); try { const p = JSON.parse(decodeURIComponent(sent)); if (Array.isArray(p?.lines) && p.lines.length) { if (p.lines.some((l) => l?.n)) due = p.lines.map((l) => +l?.n || 0); open({ name: String(p.name || "List").slice(0, 40), lines: p.lines }); } } catch { say("The list could not be read. Go back and send it again."); } }
   return { take };
 }
 export default { "upload-pack": { mount } };

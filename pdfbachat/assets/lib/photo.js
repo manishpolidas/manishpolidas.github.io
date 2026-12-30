@@ -1,7 +1,7 @@
 // Photo and signature fitter: crop to the shape a form asks for, save at exact pixels inside a KB range, then read the saved file back and check it.
 // KB: some sites count 1000 bytes, others 1024. The largest limit uses 1000 and the smallest 1024, the stricter side each time, so the file passes either way.
 import { el, out, download, loadImage, canvasOf, toBytes, tick, UserError } from "./core.js";
-import { dropzone, fields, meter, busy, toDesk, handTo } from "./ui.js";
+import { dropzone, fields, meter, busy, toDesk, handTo, wayBack } from "./ui.js";
 import { limitsBar } from "./limits.js";
 
 const FULL = 12e6, VIEW = 1200, ZOOM = 10, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), num = (n) => n.toLocaleString("en-IN"), size = (n) => `${num(Math.round(n / 102.4) / 10)} KB`;
@@ -212,8 +212,9 @@ function slot(d, changed) {
 
 /* ---------- The page ---------- */
 function mount(root) {
-  const m = meter(), res = el("div.plate.out", { hidden: true }), all = [{ id: "photo", name: "Photo" }, { id: "signature", name: "Signature", sign: true }].map((d) => slot(d, (s) => { if (s === cur) sync(); }));
-  let cur = all[0], working = false, shown = "";
+  const m = meter(), res = el("div.plate.out", { hidden: true }), sign = /^#form=.*%22sign%22%3A1/.test(location.hash), // the first one made takes the sizes in the address
+    two = [{ id: "photo", name: "Photo" }, { id: "signature", name: "Signature", sign: true }], made = (sign ? two.reverse() : two).map((d) => slot(d, (s) => { if (s === cur) sync(); })), all = sign ? made.reverse() : made;
+  let cur = all[sign ? 1 : 0], working = false, shown = "";
   const name = () => cur.name.toLowerCase(), seg = all.map((s) => el("button.btn.ghost", { type: "button", onclick: () => pick(s) }, s.name)), head = el("p.small.ph-file", { role: "status" });
   const go = el("button.btn", { type: "button", onclick: run }), first = el("button.lnk", { style: { minHeight: "44px" }, type: "button", hidden: true, onclick: () => handTo(document.documentElement.dataset.base + "crop-picture/", [{ name: cur.src.name, blob: cur.src }]).catch(() => m.fail(new UserError("This browser could not pass the picture on. Open Crop and straighten a picture and add it there."))) }, "Crop or level this picture first");
   const dz = dropzone({ accept: "image/*,.heic,.heif", label: "Choose a picture", raw: true, onfiles: ([f]) => add(f) });
@@ -243,10 +244,10 @@ function mount(root) {
       ...d.map((s) => card(s)), el("p.small", {}, "Checked by opening the finished file again. KB is counted as 1000 bytes for the largest size and 1024 for the smallest, so the file passes whichever way a site counts. A form may have other rules, such as the background or the size of the face. Those are not checked here."));
   }
   function card(s) {
-    const r = s.done, other = all.find((x) => x !== s), url = URL.createObjectURL(r.blob), file = new File([r.blob], r.name, { type: r.blob.type });
+    const r = s.done, back = r.met && s === all[sign ? 1 : 0] && wayBack([r]), other = all.find((x) => x !== s), url = URL.createObjectURL(r.blob), file = new File([r.blob], r.name, { type: r.blob.type });
     return el("section.ph-card", {}, el("div.ph-pic", {}, el("img", { src: url, alt: "Finished " + s.id })), el("div", {}, el("h3", {}, r.name), el("p.ph-size", {}, `${r.rows[0][1]} pixels, ${size(r.blob.size)} (${num(r.blob.size)} bytes)`),
       el("ul.ph-rules", {}, r.rows.map(([a, b, ok]) => el("li" + (ok ? ".good" : ".bad"), {}, el("b", {}, ok ? "Met" : "Not met"), el("span", {}, a), !ok && el("i", {}, "It is " + b)))), r.notes.map((n) => el("p.note", {}, n)),
-      s === cur && s.limits.offer(), el("p.acts", {}, el("button.btn", { type: "button", onclick: () => download(r.blob, r.name) }, r.met ? "Download " + s.id : "Download anyway"), toDesk([r]), navigator.canShare?.({ files: [file] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: [file] }).catch(() => {}) }, "Share"),
+      s === cur && s.limits.offer(), el("p.acts", {}, back && back.btn, el("button.btn" + (back ? ".ghost" : ""), { type: "button", onclick: () => download(r.blob, r.name) }, r.met ? "Download " + s.id : "Download anyway"), toDesk([r]), navigator.canShare?.({ files: [file] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: [file] }).catch(() => {}) }, "Share"),
         s === cur && !other.done && el("button.btn.ghost", { type: "button", onclick: () => { pick(other); root.scrollIntoView({ block: "start" }); (other.pic ? go : dz.box.querySelector("button")).focus({ preventScroll: true }); } }, `Now do the ${other.id}`))));
   }
   sync(); return { take: dz.take };

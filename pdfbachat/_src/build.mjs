@@ -48,7 +48,7 @@ const plus = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const tasks = [
   ["email", "Send a file by email", "What is in the way?", [["It is too big: make it smaller", "compress-pdf"], ["It is too big: make it smaller", "compress-image", 1], ["Still too big: cut it into parts", "split-pdf"], ["Many files: pack them in one", "pdf-to-zip"]]],
   ["form", "Fill a form", "What does the form need?", [["It has boxes to type in", "fill-pdf-form"], ["No boxes: write on the page", "edit-pdf"], ["Only my signature", "sign-pdf"]]],
-  ["apply", "Apply for something", "What do you need?", [["A list of the papers, and files that fit", "application-papers"], ["My own list of files and size limits", "upload-pack"], ["Only my photo or signature in the right size", "photo-fitter"]]],
+  ["apply", "Apply for something", "What do you need?", [["Step by step: job, college, passport, bank, visa", "application-papers"], ["My own list of files and size limits", "upload-pack"], ["Only my photo or signature in the right size", "photo-fitter"]]],
   ["print", "Print for less", "What do you want to save?", [["Paper: more pages on a sheet", "n-up-pdf"], ["Colour ink: turn it grey", "grayscale-pdf"], ["Paper: fold it into a booklet", "booklet-pdf"]]],
   ["join", "Make one PDF from many", "What do you have?", [["PDFs, or PDFs and photos", "merge-pdf"], ["Only photos", "image-to-pdf"], ["Front and back of a card", "both-sides"]]],
   ["scan", "Read a scan", "What kind of scan is it?", [["A PDF: make its words searchable", "ocr-pdf"], ["A photo: copy the words out", "words-from-picture"], ["Handwriting: turn it into typed text", "handwriting-to-pdf"]]],

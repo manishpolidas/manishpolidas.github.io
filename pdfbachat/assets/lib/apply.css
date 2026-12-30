@@ -14,3 +14,12 @@
 .ap-how{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;align-items:baseline;margin:20px 0 0;font-size:18px}.ap-how span{font-weight:700;color:var(--green)}.ap-how+.ap-l{margin-top:10px}.ap-next{flex:1 1 100%;margin:4px 0 0;font-size:16px}
 @media(min-width:900px){.ap-gs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px}.ap-gs .ap-p{grid-template-columns:repeat(2,minmax(0,1fr))}}
 [data-size="2"] .ap-l>li{grid-template-columns:minmax(0,1fr)}[data-size="2"] .ap-l>li>.lnk{justify-self:start;padding-inline:0}[data-size="2"] .ap-o li{flex-wrap:wrap}
+/* The way through a general list (apply-path.js) */
+.ap-in{margin-bottom:4px}.ap-w .ap-in p{display:flex;flex-wrap:wrap;gap:0 18px}.ap-in .files{margin:4px 0}
+.ap-path h3{margin:0 0 4px;font-size:24px}.ap-path h3:focus,.ap-path h4:focus{outline:0}.ap-said{margin:0;font-weight:700}
+.ap-st{list-style:none;margin:14px 0 18px;padding:0;border-top:2px solid var(--hair)}.ap-st>li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 12px;padding:14px 0;border-bottom:2px solid var(--hair)}
+.ap-st>li>i{display:grid;place-items:center;width:32px;height:32px;border:2px solid var(--rule);border-radius:50%;font-style:normal;font-weight:700}.ap-st>.on>i{color:var(--green);border-color:var(--green)}.ap-st>.ap-now>i{color:var(--on);background:var(--acc);border-color:var(--acc)}
+.ap-st h4{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;margin:3px 0 0;font-size:19px;line-height:1.35}.ap-st h4 span{font-size:15px;color:var(--muted)}.ap-st .on h4 span{color:var(--green)}.ap-st p{margin:2px 0 0;max-width:64ch;font-size:16px}.ap-st .acts{gap:8px 12px;margin-top:8px}.ap-st .acts:empty{display:none}
+.ap-fs{list-style:none;margin:8px 0;padding:0}.ap-fs li{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--hair)}.ap-fs span{min-width:0;overflow-wrap:anywhere}.ap-fs b,.ap-fs i{display:block}.ap-fs i{font-style:normal;font-size:14px;color:var(--muted)}
+.ap-fs .lnk{flex:none;padding-inline:6px}
+.ap-guide{margin:12px 0 14px}

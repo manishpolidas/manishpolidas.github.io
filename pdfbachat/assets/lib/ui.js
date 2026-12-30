@@ -114,11 +114,11 @@ async function follow(r, x, b) {
   }
   b.disabled = false;
 }
-/** "Back to Extract pages", with the mended files and the ones that waited. Without outs: only the ones that waited. */
-function wayBack(outs = []) {
+/** "Back to Extract pages", with the mended files and the ones that waited. Without outs: only the ones that waited. mark: added to the address they go to. */
+export function wayBack(outs = [], mark = "") {
   if (!from) return null; const good = outs.filter((o) => takesKind(from.takes, { name: o.name, type: o.blob.type })); if (outs.length ? !good.length || (!from.multi && good.length > 1) : !from.files.length) return null;
   const n = from.files.length, l = [...from.files]; l.splice(from.at, 0, ...good);
-  return { note: n && good.length ? `Takes ${good.length === 1 ? "this file" : "these files"} and your ${plural(n, "other file")} back.` : "", btn: el("button.btn" + (good.length ? "" : ".ghost.small.fx-b"), { type: "button", onclick: async (e) => { const b = e.currentTarget; b.disabled = true; try { await handTo(from.to, l, { mended: { by: from.via, names: good.map((o) => o.name) } }); } catch { toast("This browser could not pass the files on. Download this one, then open it there."); } b.disabled = false; } }, "Back to " + from.name) };
+  return { note: n && good.length ? `Takes ${good.length === 1 ? "this file" : "these files"} and your ${plural(n, "other file")} back.` : "", btn: el("button.btn" + (good.length ? "" : ".ghost.small.fx-b"), { type: "button", onclick: async (e) => { const b = e.currentTarget; b.disabled = true; try { await handTo(from.to + mark, l, { mended: { by: from.via, names: good.map((o) => o.name) } }); } catch { toast("This browser could not pass the files on. Download this one, then open it there."); } b.disabled = false; } }, "Back to " + from.name) };
 }
 /** Files that were not done, each with its reason and, where there is one, its way out. */
 const leftOut = (rows) => el("div.fx-left", { role: "alert" }, el("h3", {}, `${plural(rows.length, "file")} not changed`), el("ul", {}, rows.map((r) => el("li", {}, el("span" + (r.calm ? "" : ".bad"), {}, r.text.includes(r.name) ? r.text : `“${r.name}”: ${r.text}`), r.fix && wayOut(r.fix, r.x)))));
@@ -268,9 +268,11 @@ export async function handTo(href, outs, more = {}) {
   for (const o of outs) if (!tag.has(o.blob)) { const x = open?.list.find((x) => x.name === o.name && tag.get(x.file)?.ref); if (x) tag.set(o.blob, tag.get(x.file)); } // the same file, passed on as bytes
   const V = outs.some((o) => tag.has(o.blob)) && (await vers(true)); await (V ? V.send(outs, put) : put([])); took.gone?.(outs); location.href = href;
 }
+/** Above the tool, while it is one step of a whole task (apply-path.js). It also stands there after a reload. */
+const guide = () => $("#tool")?.before(el("p.note.ap-guide", {}, from.say, " ", el("a", { href: from.see }, from.done)));
 /** Files another page passed to this one, once. Anything older than ten minutes is dropped. */
 export async function handed() {
-  try { const v = room ? room.take() : await tx("readonly", (s) => s.get("next")); if (room && !v) return []; if (!v || (v.to && v.to !== location.pathname)) { vers().then((V) => V?.offer()); return []; } if (!room) await tx("readwrite", (s) => s.delete("next")); if (Date.now() - v.at >= 6e5) return []; if (v.back) from = v.back; for (const n of v.mended?.names || []) (mended[n] ||= []).push(v.mended.by); const refs = v.files.map((f) => f.ref).filter(Boolean); if (refs.length) { known = true; vers().then((V) => V?.arrived(refs)); } return v.files.map((f) => { const x = new File([f.blob], f.name, { type: f.blob.type ?? f.type }); if (f.ref) tag.set(x, { ref: f.ref }); return x; }); } catch { return []; }
+  try { const v = room ? room.take() : await tx("readonly", (s) => s.get("next")); if (room && !v) return []; if (!v || (v.to && v.to !== location.pathname)) { if (!room && history.state?.way) { from = history.state.way; guide(); } vers().then((V) => V?.offer()); return []; } if (!room) await tx("readwrite", (s) => s.delete("next")); if (Date.now() - v.at >= 6e5) return []; if (v.back) { from = v.back; if (from.say) { history.replaceState({ way: from }, ""); guide(); } } for (const n of v.mended?.names || []) (mended[n] ||= []).push(v.mended.by); const refs = v.files.map((f) => f.ref).filter(Boolean); if (refs.length) { known = true; vers().then((V) => V?.arrived(refs)); } return v.files.map((f) => { const x = new File([f.blob], f.name, { type: f.blob.type ?? f.type }); if (f.ref) tag.set(x, { ref: f.ref }); return x; }); } catch { return []; }
 }
 
 /* ---------- Papers the home desk remembers ---------- */

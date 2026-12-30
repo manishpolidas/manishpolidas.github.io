@@ -5,7 +5,7 @@ import { load } from "../tool.js";
 import { ACCEPT, OWN, forget, maker, needs, recipes as read, save, show, shown, used } from "./steps.js";
 const own = {
   rotate: { name: OWN.rotate, opts: [{ id: "deg", label: "Turn", type: "select", options: [["90", "Right"], ["180", "Upside down"], ["270", "Left"]] }], each: true, async run({ file, opts }) { const { degrees } = await L.lib(), d = await openLib(file.bytes); for (const p of d.getPages()) p.setRotation(degrees((p.getRotation().angle + +opts.deg) % 360)); return [out(file.name, await savePdf(d))]; } },
-  merge: { name: OWN.merge, opts: [], async run({ files }) { const { PDFDocument } = await L.lib(), d = await PDFDocument.create({ updateMetadata: false }); for (const f of files) { const s = await openLib(f.bytes); for (const p of await d.copyPages(s, s.getPageIndices())) d.addPage(p); } return [out(stem(files[0].name) + "-merged.pdf", await savePdf(d))]; } },
+  merge: { name: OWN.merge, opts: [], async run({ files }) { const { PDFDocument } = await L.lib(), { carry } = await import("./ops-pages.js"), d = await PDFDocument.create({ updateMetadata: false }); for (const f of files) { const s = await openLib(f.bytes); for (const p of await carry(d, s, s.getPageIndices())) d.addPage(p); } return [out(stem(files[0].name) + "-merged.pdf", await savePdf(d))]; } },
 };
 const mid = ["compress-pdf", "ocr-pdf", "watermark-pdf", "page-numbers", "header-footer", "bates-numbering", "overlay-pdf", "qr-on-pdf", "resize-pdf", "n-up-pdf", "booklet-pdf", "extract-pages", "remove-blank-pages", "reverse-pdf", "split-pdf", "grayscale-pdf", "dark-mode-pdf", "flatten-pdf", "sanitize-pdf"];
 const end = ["protect-pdf", "pdf-to-jpg", "pdf-to-png", "pdf-to-word", "pdf-to-excel", "pdf-to-text", "pdf-to-markdown"];

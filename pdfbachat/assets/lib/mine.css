@@ -1,10 +1,43 @@
-/* My papers. The box for what ends soon is shared with the household papers (.pp-soon). */
-.mq-say{margin:12px 0 0;padding-inline-start:20px;display:grid;gap:8px;line-height:1.45}.mq-busy .btn,.mq-busy .lnk{pointer-events:none}
-.mq-find{margin-top:16px}.mq-find input{width:100%;min-height:50px;padding:0 14px;font-size:17px}.mq-kinds{margin-top:12px}
-.mq-rows{list-style:none;margin:12px 0 0;padding:0}.mq-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair)}
-.mq-rows label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.mq-rows label input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--acc)}
-.mq-rows b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.mq-rows i{display:block;font-style:normal;font-size:14.5px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}.mq-do{display:flex;gap:8px}
-.mq-sug{grid-column:1/-1;margin:0;padding:8px 14px;background:var(--mark);color:#0D1B5E;border-radius:var(--br)}.mq-sug .lnk{color:inherit;min-height:44px;margin-inline-start:12px}
-.mq-bar{position:sticky;bottom:12px;z-index:3;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:14px;padding:10px 14px;background:var(--face);border:2px solid var(--acc);border-radius:12px;box-shadow:0 6px 20px var(--sh)}.mq-bar[hidden]{display:none}.mq-bar .btn{min-height:46px}.mq-bar b{margin-inline-end:auto}
-@media(max-width:759px){.mq-rows li{grid-template-columns:minmax(0,1fr)}.mq-do{padding-inline-start:36px}.mq-bar{bottom:76px}}
-.mq-bar .small{flex-basis:100%;margin:0}
+/* My papers (lib/mine.js). Only site variables, so all themes follow. */
+.mq-lead{margin:14px 0 0;font-size:17px;line-height:1.45;max-width:38em}
+/* Start: with or without a password */
+.mq-ways{display:grid;gap:10px;margin:16px 0 0;padding:0;border:0;min-width:0}.mq-ways legend{padding:0;margin:0 0 10px;font-size:17px;font-weight:700}
+.mq-way{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 14px;padding:14px;border:1.5px solid var(--rule);border-radius:var(--br);cursor:pointer;font-size:17px;line-height:1.35}.mq-way:hover{background:var(--bg)}
+.mq-way b{display:block}.mq-way small{display:block;margin-top:2px;font-size:15px;color:var(--muted)}.mq-way:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc);background:var(--bg)}
+.mq-pw{display:grid;gap:12px;margin:14px 0 0;max-width:460px}.mq-pw label{display:grid;gap:6px;font-size:16px;font-weight:600}.mq-pw label small{font-weight:400;font-size:14px;color:var(--muted)}.mq-pw .mq-see{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:400;cursor:pointer}
+.mq-know{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}.mq-know li{padding:8px 14px;background:var(--bg);border-inline-start:5px solid var(--acc);border-radius:var(--br);line-height:1.45;font-size:16px}.mq-know b{display:block;font-size:17px}.mq-know .mq-hard{border-color:var(--red)}
+/* Locked: one blank sheet for each paper, nothing else is known */
+.mq-shut{display:grid;gap:4px 34px;align-items:start}.mq-shut .mq-n{margin:16px 0 0;font-size:24px;font-weight:800;line-height:1.2}.mq-shut .mq-n+p{margin:4px 0 0}
+.mq-pile{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:16px;border-radius:var(--br);background:var(--bg)}.mq-pile i{width:33px;height:44px;border:1.5px solid var(--rule);border-radius:2px;background:linear-gradient(var(--hair),var(--hair)) 6px 10px/13px 3px no-repeat,linear-gradient(var(--hair),var(--hair)) 6px 18px/18px 3px no-repeat,linear-gradient(var(--hair),var(--hair)) 6px 26px/15px 3px no-repeat,var(--face)}
+.mq-lost.plus{margin-top:8px;border:0}.mq-lost p{margin:0 0 10px;max-width:36em}
+/* List: search, kinds, papers */
+.mq-find{position:relative;margin-top:14px}.mq-find input{height:52px;padding-inline:46px 52px;font-size:17px}.mq-find input::-webkit-search-cancel-button{display:none}.mq-find svg{position:absolute;inset-inline-start:13px;top:14px;width:24px;height:24px;pointer-events:none;color:var(--muted)}.mq-find .mq-x{position:absolute;inset-inline-end:4px;top:4px;width:44px;height:44px;border:0;background:none;font-size:22px}
+.mq-kinds{display:flex;gap:8px;margin:0 -16px;padding:12px 16px;overflow-x:auto;scrollbar-width:none;scroll-padding:16px}.mq-kinds::-webkit-scrollbar{display:none}
+.mq-kinds .btn{flex:none;min-height:44px;padding-inline:15px}.mq-kinds .btn span{font-weight:400;font-variant-numeric:tabular-nums}
+.mq-g h3{display:flex;justify-content:space-between;gap:12px;margin:14px 0 0;padding:0 0 7px;font-size:17px;border-bottom:2px solid var(--rule)}.mq-g:first-child h3{margin-top:6px}.mq-g h3 span{font-weight:400;font-variant-numeric:tabular-nums}.mq-gone h3{border-color:var(--red)}.mq-soon h3{border-color:var(--acc)}
+.mq-list{list-style:none;margin:0;padding:0}.mq-list>li{border-bottom:1px solid var(--hair);scroll-margin:12px 0 170px}
+.mq-row{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;border-inline-start:4px solid transparent;margin-inline:-6px 0}.mq-row:has(.mq-tick input:checked){background:var(--bg);border-color:var(--acc)}
+.mq-tick{display:grid;place-items:center;align-self:stretch;min-height:60px;cursor:pointer}
+.mq-open{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;min-height:60px;padding:9px 6px 9px 4px;border:0;border-radius:6px;background:none;color:inherit;font-size:16px;text-align:start;cursor:pointer}.mq-open:hover{background:var(--bg)}
+.mq-open b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.mq-open small{display:block;font-size:14px;line-height:1.35;color:var(--muted)}.mq-open mark{background:var(--mark);color:inherit;border-radius:2px}
+.mq-end{text-align:end;font-size:15px;white-space:nowrap}.mq-end .mq-in{color:var(--ink);font-weight:700}.mq-end .mq-late{color:var(--red);font-weight:700}
+.mq-none{padding:26px 0 10px}.mq-none b{display:block;font-size:20px;line-height:1.3;overflow-wrap:anywhere}.mq-none p{margin:6px 0 0;max-width:36em}
+/* One paper being changed */
+.mq-ed{margin:2px 0 14px;padding:4px 14px 14px;border:2px solid var(--acc);border-radius:var(--br)}.mq-ed .fld{grid-template-columns:minmax(0,1fr)}.mq-ed .fld:last-of-type{border:0}
+.mq-date{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.mq-file{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair)}.mq-file span{flex:1 1 180px;min-width:0;overflow-wrap:anywhere;font-size:15px}.mq-file .lnk,.mq-foot .lnk{min-height:44px}
+/* The bar stays under the thumb, above the site's own bar on a phone */
+.mq-work>.mq-bar{position:sticky;bottom:var(--bb,0px);z-index:12}.mq-bar .mq-said{display:flex;align-items:center;gap:12px;margin:0 0 4px;font-size:16px;font-weight:600}.mq-bar .mq-said span{flex:1;min-width:0}.mq-bar .lnk{min-height:44px;min-width:44px}
+.mq-bar .btn.ghost{background:transparent;color:#fff;border-color:#fff;min-height:48px}.mq-bar .btn.ghost:hover{background:var(--tray2)}
+.mq-foot p{margin:12px 0 0;max-width:44em}.mq-foot .acts{margin-top:12px}.mq-foot .mq-all{color:var(--red)}
+@media(max-width:760px){.mq-picked .acts{gap:8px;flex-wrap:nowrap}.mq-picked .acts .btn{padding-inline:10px;min-height:54px;font-size:15px}.mq-picked .acts .btn:not(.ghost){font-size:17px}.mq-work>.mq-bar{padding-bottom:10px}}
+@media(max-width:379px){.mq-picked .acts{display:grid;grid-template-columns:1fr 1fr}.mq-picked .acts .btn:not(.ghost){grid-column:1/-1}}
+@media(min-width:761px){
+.mq-ways{grid-template-columns:1fr 1fr}.mq-ways legend{grid-column:1/-1}.mq-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px;align-items:start}.mq-two .mq-know{margin-top:16px}
+.mq-shut{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.mq-main{display:grid;grid-template-columns:212px minmax(0,1fr);gap:0 32px;align-items:start}.mq-kinds{position:sticky;top:12px;flex-direction:column;gap:2px;margin:0;padding:14px 0;overflow:visible}.mq-kinds .btn{justify-content:space-between;text-align:start}.mq-kinds .btn:not([aria-pressed=true]){border-color:transparent}.mq-kinds .btn[aria-pressed=true]{padding-inline:13px}
+.mq-g:first-child h3{margin-top:22px}.mq-ed-in{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.mq-ed-in>.mq-wide{grid-column:1/-1}
+.mq-bar .mq-line{display:flex;align-items:center;gap:20px}.mq-bar .mq-line .mq-said{flex:1;margin:0}.mq-bar .mq-line .acts{flex:none}.mq-picked .btn:not(.ghost){min-width:240px}
+}
+@media(forced-colors:active){.mq-row:has(.mq-tick input:checked){border-color:Highlight}.mq-pile i{forced-color-adjust:none}}
+.mq-away{display:none}.mq-busy :is(.btn,.lnk,.mq-tick,.mq-open){pointer-events:none}.mq-bar .meter:not([hidden]){margin:0 0 10px}.mq-bar .mq-hush{margin:0 0 8px;font-size:14.5px;line-height:1.35}
+.mq-sug{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin:0 0 10px;padding:6px 14px;background:var(--mark);color:#0D1B5E;border-radius:var(--br);font-size:16px}.mq-sug .lnk{color:inherit;min-height:44px}

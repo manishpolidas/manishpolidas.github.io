@@ -59,6 +59,9 @@ export function connector({ what = "this page", many = false, onopen, onclose })
   box.append(el("p", {}, `Connect two browsers directly. No server passes on ${what}: you send each other a code by chat, mail or QR. The connection is encrypted. Send the codes only to people you trust.`),
     el("div.fld.ck", {}, el("label", { for: stun.id }, "Connect across different networks", el("small", {}, "Off: works when both are on the same Wi-Fi or office network, and nobody else is contacted. On: each browser asks a public helper run by Google (a STUN server) for its internet address. Google then sees both IP addresses, and each person's code holds their own. It never sees what you share.")), stun), status, err, area);
   draw();
-  const h = location.hash.match(/^#join=([\w-]+)/); if (h) { history.replaceState(null, "", location.pathname + location.search); answer(h[1]); }
+  const h = location.hash.match(/^#join=([\w-]+)/); if (h) { history.replaceState(null, "", location.pathname + location.search);
+    // Nothing is sent before the invited person agrees: with a helper the invite asks a server run by Google.
+    area.replaceChildren(el("p", {}, "You have an invite."), el("p.acts", {}, button("Make my reply", () => answer(h[1]), "")));
+    unpack(h[1]).then((o) => { if (o.h) area.firstChild.textContent = "You have an invite. The other person chose to connect across different networks, so your reply asks the helper run by Google for your internet address. Go on only if you know them."; }).catch(() => {}); }
   return { box, idle: () => { drop(); draw(); status.textContent = ""; }, invited: !!h };
 }

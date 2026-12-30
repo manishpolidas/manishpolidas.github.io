@@ -246,7 +246,7 @@ const csv = {
   each: true, action: "Convert to CSV",
   opts: [{ id: "what", label: "Take", type: "select", def: "each", options: [["each", "One CSV for each table"], ["one", "All tables in one CSV"], ["all", "Everything, text as well"]] }, { id: "sep", label: "Between columns", type: "select", def: ",", options: [[",", "Comma"], [";", "Semicolon"], ["\t", "Tab"]] }, { id: "nums", label: "Plain numbers", hint: "1,23,456.78 becomes 123456.78, and (500) becomes -500", type: "check" }, PAGES, ...OCR],
   run: using(async ({ pages: ps, file: f, opts: o }) => {
-    const q = (s) => { const n = o.nums && !/%/.test(s) && numberOf(s); if (n) s = String(n.v); return s.includes(o.sep) || /["\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const q = (s) => { const n = o.nums && !/%/.test(s) && numberOf(s); if (n) s = String(n.v); else if (/^\s*[=@+-]/.test(s) && !/^[\s\d.,%()+-]*$/.test(s)) s = "'" + s; /* a cell from a stranger's PDF must not run as a formula */ return s.includes(o.sep) || /["\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
     const text = (rs) => "\ufeff" + rs.map((r) => r.map(q).join(o.sep)).join("\r\n") + "\r\n", grid = (t) => t.cells.map((r) => r.map((c) => c?.text || "")), n = stem(f.name);
     if (o.what === "all") return [out(n + ".csv", text(ps.flatMap((p) => p.blocks).flatMap((b) => (b.type === "table" ? [...grid(b), []] : [lineX(b).map((c) => c.t)]))))];
     const ts = tablesOf(ps); if (!ts.length) throw noTables(f);

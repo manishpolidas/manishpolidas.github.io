@@ -612,7 +612,7 @@ export function editor(v, cfg) {
 
 /* ---------- Signature dialog ---------- */
 const KEEP = "pdfbachat.signature";
-const keep = { get: (k) => { try { return JSON.parse(localStorage.getItem(KEEP) || "{}")[k]; } catch { return null; } }, set: (k, v) => { try { const a = JSON.parse(localStorage.getItem(KEEP) || "{}"); if (v) a[k] = v; else delete a[k]; if (Object.keys(a).length) localStorage.setItem(KEEP, JSON.stringify(a)); else localStorage.removeItem(KEEP); return true; } catch { return false; } } };
+const keep = { get: (k) => { try { const v = JSON.parse(localStorage.getItem(KEEP) || "{}")[k]; return v && (v.png == null || /^data:image\//.test(v.png)) ? v : null; } catch { return null; } }, set: (k, v) => { try { const a = JSON.parse(localStorage.getItem(KEEP) || "{}"); if (v) a[k] = v; else delete a[k]; if (Object.keys(a).length) localStorage.setItem(KEEP, JSON.stringify(a)); else localStorage.removeItem(KEEP); return true; } catch { return false; } } };
 const SCRIPTS = ["'Segoe Script'", "'Snell Roundhand'", "'Brush Script MT'", "'Dancing Script'", "'Bradley Hand'", "'Lucida Handwriting'", "'Ink Free'", "'Apple Chancery'", "'Comic Sans MS'", "cursive"];
 function scripts() {
   const c = document.createElement("canvas").getContext("2d"), seen = new Set(), res = [], w = (f) => { c.font = `60px ${f}`; return c.measureText("Signature Mg").width; }, plain = [w("serif"), w("sans-serif")];

@@ -463,6 +463,7 @@ export async function xlsx(bytes) {
     }
     if (mr >= 0) { mr = Math.max(mr, Math.min(lr, mr + 60)); mc = Math.max(mc, Math.min(lc, mc + 10)); }
     for (const m of merges) if (m[0] <= mr && m[1] <= mc) { mr = Math.max(mr, Math.min(m[2], mr + 50)); mc = Math.max(mc, Math.min(m[3], mc + 20)); }
+    if (mc > 16383 || mr > 199999 || (mr + 1) * (mc + 1) > 2e6) throw new UserError("This sheet has something very far down or far to the right, so it is too large for a browser. Delete the empty-looking rows and columns in Excel, save, and try again.");
     const cols = []; for (let i = 0; i <= mc; i++) if (!hid.has(i)) cols.push(i);
     const px = (i) => Math.max(4, Math.round((W[i] ?? defW) * 7)); S.empty = mr < 0; S.cols = cols; S.width = cols.reduce((a, i) => a + px(i), 0); const ps = kid(d, "pageSetup"); S.landscape = at(ps, "orientation") === "landscape";
     /** o: {grid, repeat, wrap, max: widest a block of columns may be, in px}. Returns one html per block. */

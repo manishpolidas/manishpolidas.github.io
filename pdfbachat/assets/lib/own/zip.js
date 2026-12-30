@@ -3,7 +3,12 @@ const T = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (
 export const crc32 = (b, c = 0) => { c = ~c; for (let i = 0; i < b.length; i++) c = T[(c ^ b[i]) & 255] ^ (c >>> 8); return ~c >>> 0; };
 const through = async (b, s) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
 export const deflate = (b) => through(b, new CompressionStream("deflate-raw"));
-export const inflate = (b) => through(b, new DecompressionStream("deflate-raw"));
+/** Stops as soon as more comes out than was promised, so a small file cannot fill the memory. */
+export async function inflate(b, most = MAX) {
+  const r = new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader(), parts = []; let n = 0;
+  for (;;) { const { done, value } = await r.read(); if (done) break; n += value.length; if (n > most) { r.cancel().catch(() => {}); throw new Error("The ZIP file is damaged"); } parts.push(value); }
+  const o = new Uint8Array(n); let p = 0; for (const x of parts) { o.set(x, p); p += x.length; } return o;
+}
 const MAX = 1.5e9, utf = new TextEncoder(), dec = new TextDecoder();
 async function bytesOf(d, o) {
   d = await d;
@@ -52,7 +57,7 @@ export default class Zip {
         if (u32(at) !== 0x04034b50) throw new Error("The ZIP file is damaged");
         const s = at + 30 + u16(at + 26) + u16(at + 28), raw = b.subarray(s, s + c);
         if (way !== 0 && way !== 8) throw new Error("This ZIP uses a packing method that is not supported");
-        const r = way ? await inflate(raw) : raw; if (r.length !== u || crc32(r) !== crc) throw new Error("The ZIP file is damaged"); return r;
+        const r = way ? await inflate(raw, u) : raw; if (r.length !== u || crc32(r) !== crc) throw new Error("The ZIP file is damaged"); return r;
       }, { date: new Date(1980 + (d >> 9), ((d >> 5) & 15) - 1, d & 31, t >> 11, (t >> 5) & 63, (t & 31) * 2) });
     }
     return this;

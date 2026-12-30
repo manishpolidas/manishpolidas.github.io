@@ -28,7 +28,7 @@ export function words(n) {
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const dmy = (s) => (s ? s.split("-").reverse().join("-") : ""), fy = (s) => { const [y, m] = (s || today()).split("-").map(Number), a = m > 3 ? y : y - 1; return `${String(a).slice(2)}-${String(a + 1).slice(2)}`; };
 const get = (k, d) => { try { return JSON.parse(localStorage[k]) ?? d; } catch { return d; } }, put = (k, v) => { try { localStorage[k] = JSON.stringify(v); return true; } catch { toast("This browser is not keeping data, so nothing was saved."); } };
-export const csv = (rows) => "\ufeff" + rows.map((r) => r.map((c) => { let s = String(c ?? ""); if (/^[=+@\t]|^-(?![\d.])/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(",")).join("\r\n");
+export const csv = (rows) => "\ufeff" + rows.map((r) => r.map((c) => { let s = String(c ?? ""); if (/^\s*[=+@-]/.test(s) && !/^-?[\d.]+$/.test(s)) s = "'" + s; return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(",")).join("\r\n");
 /** items: {rate, qty, price, disc%}. inc: prices include tax. */
 export function tally(items, { inter, inc, round, noTax }) {
   /* Prices with tax inside: the price the person typed stays the total. The two halves must be equal, so an odd paisa goes to the taxable value. */

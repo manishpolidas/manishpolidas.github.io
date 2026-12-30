@@ -1,9 +1,10 @@
 // Bills to expense claim: photos and PDFs of bills, a date and an amount typed for each, then one PDF (claim sheet, then every bill numbered to match its row) and an Excel table.
-// All money is whole paise. What the reader finds in a bill is only offered as a button; nothing is filled in by itself.
+// All money is whole paise, or the smallest part of the one currency of the claim. What the reader finds in a bill is only offered as a button; nothing is filled in by itself.
 // The unfinished claim, bills included, is kept in IndexedDB "pdfbachat-claim" until it is cleared.
 import { L, el, $, uid, out, openJs, openLib, intake, savePdf, readPage, rows, render, visual, drawLine, measure, toBlob, toBytes, canvasOf, download, plural, size, stem, esc, tick, PAPERS, paperHere, paperOf, paperSize, UserError } from "./core.js";
 import { dropzone, fields, field, meter, results, busy, toast, dialog, askPassword, errorText } from "./ui.js";
 import { button, choice, paperPick, put } from "./kit.js";
+import { purse, recount, currencies, usual, known } from "./currency.js";
 
 /* ---------- Money and dates ---------- */
 const MOST = 1e11, DAY = 864e5, MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -16,6 +17,15 @@ export function paise(s) {
 /** 12345650 -> "1,23,456.50" */
 export const rupees = (p) => (p < 0 ? "-" : "") + Math.floor(Math.abs(p) / 100).toLocaleString("en-IN") + "." + String(Math.abs(p) % 100).padStart(2, "0");
 const short = (p) => rupees(p).replace(/\.00$/, "");
+const RS = { code: "INR", name: "rupees", sign: "₹", tag: "Rs", dec: 2, read: paise, plain: rupees, cell: rupees, typed: short, show: (p) => "₹" + short(p), full: (p) => "₹" + rupees(p), paper: (p) => "Rs " + rupees(p), such: (n) => `${n} or ${n}.50` };
+/** The one currency of a claim. A claim that does not name one is in rupees, as all were before there was a choice. way: whose commas its typed amounts have. */
+const coinOf = (s) => (s.money ? purse(s.money, s.way) : RS);
+/** A line of a bill that is not in rupees, its numbers written as 1,234.50 and its own sign as ₹, so that one reader does for all. A last part of three digits is read the way this person writes. */
+function plainer(t, C) {
+  const own = ownOf(C), wide = C.plain(1e9).includes("\u00a0") ? "\u00a0\u202f " : "", D = C.typed(1.5 * 10 ** C.dec)[1];
+  return t.replace(new RegExp(`(?<![\\w.,/:-])(?:(${own})\\s*)?(\\d+(?:[.,'’${wide}]\\d{3})*(?:[.,]\\d{1,2})?)(?:\\s*(${own}))?(?![\\w%:]|[.,/-]\\d)`, "g"), (_, a, n, b) => { const m = new RegExp(C.dec > 2 ? `^(.*)[.,](\\d{1,2})$|^(.*)[${D}](\\d{3})$` : "^(.*)[.,](\\d{1,2})$").exec(n), w = (m ? m[1] ?? m[3] : n).replace(/\D/g, ""), q = m ? m[2] ?? m[4] : ""; return (a || b ? "₹" : "") + (/\D/.test(m ? m[1] ?? m[3] : n) ? (+w).toLocaleString("en-US") : w) + (q && (C.dec || +q) ? "." + q : ""); });
+}
+const ownOf = (C) => [C.sign, C.code].map((x) => x.replace(/[$.\/]/g, "\\$&")).join("|");
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const longDate = (d) => { const [y, m, q] = d.split("-").map(Number); return `${q} ${MON[m - 1]} ${y}`; }, dmy = (d) => (d ? longDate(d) : "");
 const isDate = (d) => /^\d{4}-\d\d-\d\d$/.test(d) && +d.slice(0, 4) > 1999 && +d.slice(0, 4) < 2100;
@@ -41,25 +51,30 @@ export function wordsToPaise(s) {
   const v = part(run); return v == null || p == null || p > 99 ? null : v * 100 + p;
 }
 const WORLD = "USD EUR GBP AED SGD THB MYR JPY AUD CAD CHF HKD CNY NPR LKR BDT IDR VND SAR QAR OMR KWD BHD NZD KRW TRY".split(" "), SIGN = { $: "USD", "€": "EUR", "£": "GBP" };
-function foreign(ls) {
+function foreign(ls, C) {
+  if (C !== RS) { // the same, for a claim in another currency
+    const all = ls.map((l) => l.t).join("\n"), W = [...WORLD, "INR"].filter((x) => x !== C.code).join("|"), code = all.match(new RegExp(`\\b(${W})\\b\\s*:?\\s*\\d|\\d\\s*(${W})\\b`)), signs = Object.entries({ ...SIGN, "₹": "INR" }).filter(([x]) => !C.sign.includes(x)), sign = signs.find(([x]) => new RegExp(`\\${x}\\s?\\d|\\d\\s?\\${x}`).test(all)) || (C.sign !== "Rs" && /\brs\.?\s*\d/i.test(all) && ["", "INR"]), here = new RegExp(`(?<!\\p{L})(?:${ownOf(C)})\\s*\\d|\\d\\s*(?:${ownOf(C)})(?!\\p{L})`, "u").test(all);
+    const cur = code ? code[1] || code[2] : sign && !here ? sign[1] : null; return cur ? { cur, here, unsure: !code } : null;
+  }
   const all = ls.map((l) => l.t).join("\n"), code = all.match(new RegExp(`\\b(${WORLD.join("|")})\\b\\s*:?\\s*\\d|\\d\\s*(${WORLD.join("|")})\\b`)), sign = all.match(/([$€£])\s?\d|\d\s?([€£])/), here = /₹|\brs\.?\s*\d|\binr\b|gstin|\b[cs]?gst\b|\brupees?\b|\bupi\b/i.test(all); // a photographed ₹ is often read as £
   const cur = code ? code[1] || code[2] : sign && !here ? SIGN[sign[1] || sign[2]] : null; return cur ? { cur, here, unsure: !code } : null;
 }
 /** Lines [{t, size}] from top to bottom -> {amounts: [{p, from}], dates: [{d, from}], cur}. The likeliest first; a second one only when it is nearly as likely. */
-export function findIn(lines, photo = false, now = today()) {
-  const ls = lines.map((l) => ({ ...l, t: l.t.replace(/(\d) ([.,]\d\d\d?)(?!\d)/g, "$1$2").replace(/(\d,) (\d{3})(?!\d)/g, "$1$2").replace(/(\d\.) (\d\d)$/, "$1$2").replace(/(\d,\d{3}) (\d\d)$/, "$1.$2").replace(/\s+/g, " ").trim() })).filter((l) => l.t), out = foreign(ls);
+export function findIn(lines, photo = false, now = today(), C = RS) {
+  const ls = lines.map((l) => ({ ...l, t: l.t.replace(/(\d) ([.,]\d\d\d?)(?!\d)/g, "$1$2").replace(/(\d,) (\d{3})(?!\d)/g, "$1$2").replace(/(\d\.) (\d\d)$/, "$1$2").replace(/(\d,\d{3}) (\d\d)$/, "$1.$2").replace(/\s+/g, " ").trim() })).filter((l) => l.t), out = foreign(ls, C), unit = 10 ** C.dec, NUM = C.dec > 2 ? new RegExp(NUMBER.source.replace("\\d{1,2})?)(?!", "\\d{1,3})?)(?!"), "gi") : NUMBER, sum = (t) => (C === RS ? paise(t) : Math.round(+t.replace(/,/g, "") * unit));
+  if (C !== RS) for (const l of ls) { l.o = l.t; l.t = plainer(l.t, C); }
   for (const l of ls) {
     l.low = l.t.toLowerCase().replace(/(?<=[a-z])0(?=[a-z])/g, "o").replace(/(?<=[a-z])[1|](?=[a-z])/g, "l"); l.nums = [];
-    for (const m of l.t.matchAll(NUMBER)) { const p = paise(m[2]); if (p > 0 && (m[1] || /[.,]/.test(m[2]) || !/(card|ending|a\/?c|x|\*|km|no|id)\W*(\w+\W+)?$/i.test(l.t.slice(0, m.index)))) l.nums.push({ p, at: m.index, cur: !!m[1], dot: /\.\d\d$/.test(m[2]), comma: m[2].includes(","), raw: m[2] }); }
+    for (const m of l.t.matchAll(NUM)) { const p = sum(m[2]); if (p > 0 && (m[1] || /[.,]/.test(m[2]) || !/(card|ending|a\/?c|x|\*|km|no|id)\W*(\w+\W+)?$/i.test(l.t.slice(0, m.index)))) l.nums.push({ p, at: m.index, cur: !!m[1], dot: /\.\d{2,3}$/.test(m[2]), comma: m[2].includes(","), raw: m[2] }); }
     l.head = new Set(l.low.match(HEADS)).size > 1; l.id = CODES.test(l.low); l.best = BEST.test(l.low); l.never = NEVER.test(l.low) && !/grand|payable|net\s*(amount|amt|total)/.test(l.low); l.letters = l.low.replace(/\b(rs|inr)\b/g, "").replace(/[^a-z]/g, "").length;
   }
   const sizes = ls.map((l) => l.size || 0).sort((a, b) => a - b), mid = sizes[sizes.length >> 1] || 1, money = ls.flatMap((l) => (l.id ? [] : l.nums.filter((n) => n.dot || n.cur || n.comma).map((n) => n.p))), top = Math.max(0, ...money);
   const taxes = ls.filter((l) => /[csi]gst|\btax\b|\bvat\b|round|service\s*charge/.test(l.low) && !BEST.test(l.low)).flatMap((l) => l.nums.slice(-1).map((n) => n.p)), base = ls.filter((l) => /sub\s*-?\s*total|taxable|before\s*tax/.test(l.low)).flatMap((l) => l.nums.slice(-1).map((n) => n.p)), adds = new Set();
-  for (const b of base) { const s = b + taxes.reduce((a, x) => a + x, 0); adds.add(s); adds.add(Math.round(s / 100) * 100); }
-  const said = ls.flatMap((l, i) => [wordsToPaise(l.t), i + 1 < ls.length ? wordsToPaise(l.t + " " + ls[i + 1].t) : null]).filter((p) => p >= 1000), got = new Map();
+  for (const b of base) { const s = b + taxes.reduce((a, x) => a + x, 0); adds.add(s); adds.add(Math.round(s / unit) * unit); }
+  const said = C !== RS ? [] : ls.flatMap((l, i) => [wordsToPaise(l.t), i + 1 < ls.length ? wordsToPaise(l.t + " " + ls[i + 1].t) : null]).filter((p) => p >= 1000), got = new Map();
   const offer = (n, score, from) => {
     if (!n.cur && !n.dot && !n.comma) { score -= n.raw.length > 5 ? 60 : n.raw.length > 4 ? 20 : 0; if (/^(19|20)\d\d$/.test(n.raw)) score -= 25; }
-    score += (n.cur ? 8 : 0) + (n.dot ? 6 : 0) + (said.includes(n.p) ? 60 : 0) + (adds.has(n.p) ? 25 : 0) + (n.p === top ? 8 : 0) + (money.filter((p) => p === n.p).length > 1 ? 8 : 0) - (n.p > 5e7 ? 15 : 0);
+    score += (n.cur ? 8 : 0) + (n.dot ? 6 : 0) + (said.includes(n.p) ? 60 : 0) + (adds.has(n.p) ? 25 : 0) + (n.p === top ? 8 : 0) + (money.filter((p) => p === n.p).length > 1 ? 8 : 0) - (C === RS && n.p > 5e7 ? 15 : 0);
     if (!(got.get(n.p)?.score >= score)) got.set(n.p, { p: n.p, score, from, sure: said.includes(n.p) || adds.has(n.p) });
   };
   ls.forEach((l, i) => {
@@ -69,10 +84,10 @@ export function findIn(lines, photo = false, now = today()) {
     // "Total" on one line and the figure on the next.
     if (!ns.length && !l.nums.length) for (const k of [i + 1, i + 2]) { const q = ls[k]; if (!q || q.letters > 3) break; if (q.nums.length) { ns = q.nums; from = q; break; } }
     if (!ns.length) ns = l.nums; const good = ns.filter((n) => n.cur || n.dot || n.comma), n = (good.length ? good : ns).at(-1); if (!n) return;
-    offer(n, w + (6 * i) / ls.length - (from === l ? 0 : 6), from === l ? l.t : `${l.t} ${from.t}`);
+    offer(n, w + (6 * i) / ls.length - (from === l ? 0 : 6), from === l ? l.o || l.t : `${l.o || l.t} ${from.o || from.t}`);
   });
   // No line says "total": a figure printed large, as on a payment screen, or the largest one with a rupee sign.
-  for (const l of ls) if (!l.never && !l.id && !/\bcash\b|\breturn\b/.test(l.low)) for (const n of l.nums) if (n.cur || n.dot || n.comma) { const big = (l.size || 0) / mid; if (big > 1.5) offer(n, 44 + Math.min(20, big * 4), l.t); else if (n.p === top) offer(n, n.cur ? 26 : 18, l.t); }
+  for (const l of ls) if (!l.never && !l.id && !/\bcash\b|\breturn\b/.test(l.low)) for (const n of l.nums) if (n.cur || n.dot || n.comma) { const big = (l.size || 0) / mid; if (big > 1.5) offer(n, 44 + Math.min(20, big * 4), l.o || l.t); else if (n.p === top) offer(n, n.cur ? 26 : 18, l.o || l.t); }
   const pick = (m, gap) => { const v = [...m.values()].sort((a, b) => b.score - a.score); return v[0]?.score >= 30 ? v.filter((x, i) => i < 2 && x.score >= v[0].score - gap) : []; };
   const dates = new Map(), t0 = Date.parse(now), add = (y, m, d, l, m0) => {
     y = +y; if (y < 100) y += 2000; const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`, t = Date.parse(iso); if (!(t && new Date(t).toISOString().slice(0, 10) === iso)) return; const off = (t - t0) / DAY; if (off < -1200 || off > 370) return;
@@ -95,7 +110,7 @@ export function agree(a, b) {
 const linesOf = (its) => rows(its).map((r) => ({ t: r.segs.map((s) => s.text.trim()).join("  "), size: r.size }));
 const TALL = -1; // the first look: the whole paper about 1300 pixels wide
 /** Reads a stored bill. turn is how many quarter turns make a photo upright. */
-export async function readBill(b, files) {
+export async function readBill(b, files, C = RS) {
   const todo = b.parts.length > 5 ? [...b.parts.slice(0, 3), ...b.parts.slice(-2)] : b.parts; let turn = 0, scan = false;
   const pass = async (tall) => {
     let lines = []; for (const part of todo) {
@@ -103,10 +118,10 @@ export async function readBill(b, files) {
       try { const pg = await d.getPage(pic ? 1 : part.p + 1), was = pg.getViewport({ scale: 1 }).rotation, r = await readPage(pg, { langs: "eng" }); lines = lines.concat(linesOf(r.items)); if (pic) scan = true; if (tall === TALL && part === b.parts[0] && r.scanned && r.items.length > 5) turn = ((r.page.getViewport({ scale: 1 }).rotation - was + 360) % 360) / 90; } finally { d.loadingTask.destroy(); }
     } return lines;
   };
-  const one = await pass(TALL), r = findIn(one, scan); if (!scan || (r.amounts[0]?.sure && r.dates.length)) return { ...r, turn };
-  if (b.parts.length === 1 && !(r.amounts[0]?.score > 70 && r.amounts[0].from.match(/[a-z]{4}/i))) { const got = await bigSum(files.get(todo[0].f), todo[0].turn + turn); if (got.length) return { ...r, amounts: r.cur && !r.mixed && !r.doubt ? [] : got, turn }; }
+  const one = await pass(TALL), find = (l, photo) => findIn(l, photo, today(), C), r = find(one, scan); if (!scan || (r.amounts[0]?.sure && r.dates.length)) return { ...r, turn };
+  if (b.parts.length === 1 && !(r.amounts[0]?.score > 70 && r.amounts[0].from.match(/[a-z]{4}/i))) { const got = await bigSum(files.get(todo[0].f), todo[0].turn + turn, C); if (got.length) return { ...r, amounts: r.cur && !r.mixed && !r.doubt ? [] : got, turn }; }
   // Large print and a ₹ beside a figure are often misread. A second look at a smaller size catches many of those.
-  let v = agree(r, findIn(await pass(24), true)); if (!(v.amounts[0]?.score > 70)) v = agree(v, findIn(await pass(36), true)); return { ...v, turn };
+  let v = agree(r, find(await pass(24), true)); if (!(v.amounts[0]?.score > 70)) v = agree(v, find(await pass(36), true)); return { ...v, turn };
 }
 /** Lines of print: rows with ink in the middle part of the picture. */
 function bandsOf(c) {
@@ -125,13 +140,14 @@ function largest(c, { bands, mid, ink }) {
   }
   return Y > 40 ? o : null;
 }
-async function bigSum(f, turn) {
+async function bigSum(f, turn, C) {
   const bytes = await asPage(f, turn, 0); if (!bytes) return []; const d = await openJs(bytes);
+  const readSum = (t) => (C === RS ? paise(t) : Math.round(+plainer(t, C).replace(/,/g, "") * 10 ** C.dec));
   try {
-    const ns = linesOf((await readPage(await d.getPage(1), { langs: "eng" })).items).filter((l) => l.t.replace(/[^a-z]/gi, "").length < 3).map((l) => ({ t: l.t, p: paise(l.t.replace(/^[^\d]+|[^\d]+$/g, "").replace(/ (?=\d\d$)/, ".")) })).filter((x) => x.p > 0 && x.p < 1e9).slice(0, 2); if (!ns.length) return [];
+    const ns = linesOf((await readPage(await d.getPage(1), { langs: "eng" })).items).filter((l) => l.t.replace(/[^a-z]/gi, "").length < 3).map((l) => ({ t: l.t, p: readSum(l.t.replace(/^[^\d]+|[^\d]+$/g, "").replace(/ (?=\d\d$)/, ".")) })).filter((x) => x.p > 0 && x.p < 1e9).slice(0, 2); if (!ns.length) return [];
     // 380 with its first sign and 80 without it: the 3 was most likely a ₹. Two readings that fit in no such way are not worth offering.
-    if (ns[1] && ns[0].p !== ns[1].p && rupees(ns[0].p).replace(/,/g, "").slice(1) !== rupees(ns[1].p).replace(/,/g, "")) return [];
-    return [...new Set(ns.map((x) => x.p).reverse())].map((p) => ({ p, score: 80, from: `the large figure ${short(p)}` }));
+    if (ns[1] && ns[0].p !== ns[1].p && C.cell(ns[0].p).replace(/,/g, "").slice(1) !== C.cell(ns[1].p).replace(/,/g, "")) return [];
+    return [...new Set(ns.map((x) => x.p).reverse())].map((p) => ({ p, score: 80, from: `the large figure ${C.typed(p)}` }));
   } finally { d.loadingTask.destroy(); }
 }
 /** A photo made easy to read, as a one-page PDF for the shared reader: the paper alone, light evened out, lines straight, print brought to about tall pixels. TALL: sized by the paper. 0: only the largest print. */
@@ -150,13 +166,13 @@ const inDb = async (mode, fn) => {
   const d = await new Promise((r, j) => { const q = indexedDB.open(DB, 1), late = setTimeout(() => j(new Error("storage did not answer")), 5000); q.onupgradeneeded = () => q.result.createObjectStore("kv"); q.onsuccess = () => { clearTimeout(late); r(q.result); }; q.onerror = () => { clearTimeout(late); j(q.error); }; });
   try { return await new Promise((r, j) => { const t = d.transaction("kv", mode), q = fn(t.objectStore("kv")); t.oncomplete = () => r(q?.result); t.onabort = t.onerror = () => j(t.error || new Error("storage is full or blocked")); }); } finally { d.close(); }
 };
-const blank = () => ({ bills: [], claim: { name: "", why: "", from: "", to: "", adv: "" }, cur: null, kept: [], paper: paperHere() });
+const blank = () => ({ bills: [], claim: { name: "", why: "", from: "", to: "", adv: "" }, cur: null, kept: [], paper: paperHere(), ...(usual() !== "INR" && { money: usual(), way: purse(usual()).way }) }); // cur is the bill that is open, money the currency
 /** Only one open tab may keep the claim, so that two never write over each other. The browser lets go of the lock when the tab closes. */
 const holdLock = async () => { if (!navigator.locks) return true; const ask = () => new Promise((r) => navigator.locks.request(DB, { ifAvailable: true }, (l) => { r(!!l); return l && new Promise(() => {}); }).catch(() => r(true))); return (await ask()) || (await new Promise((r) => setTimeout(r, 500)), ask()); };
 const text = (v, n = 300) => (typeof v === "string" ? v.slice(0, n) : "");
 /** A draft from storage or from a saved copy, with everything that does not fit left out. files: Map id -> {kind, blob, ...} */
 function sound(v, files) {
-  const s = blank(); if (!v || !Array.isArray(v.bills)) return null;
+  const s = blank(); if (!v || !Array.isArray(v.bills) || (v.money && !known(v.money))) return null; delete s.money; delete s.way; if (v.money && v.money !== "INR") { s.money = v.money; s.way = purse(v.money, text(v.way, 20)).way; }
   for (const b of v.bills) { const parts = (Array.isArray(b?.parts) ? b.parts : []).filter((p) => files.has(p?.f)).map((p) => ({ f: p.f, p: p.p | 0, turn: (p.turn | 0) & 3, ...(files.has(p.was) && { was: p.was }) })); if (parts.length) s.bills.push({ id: text(b.id, 20) || uid(), name: text(b.name), parts, date: isDate(b.date) ? b.date : "", amt: text(b.amt, 30), type: KINDS.some(([k]) => k === b.type) ? b.type : "", note: text(b.note), read: b.read && Array.isArray(b.read.amounts) && Array.isArray(b.read.dates) ? b.read : null, ...(b.tidy && { tidy: text(b.tidy, 200) }) }); }
   for (const k in s.claim) s.claim[k] = text(v.claim?.[k]); s.cur = s.bills.some((b) => b.id === v.cur) ? v.cur : s.bills[0]?.id || null; s.kept = (Array.isArray(v.kept) ? v.kept : []).filter((x) => typeof x === "string"); s.paper = paperOf(v.paper); return s;
 }
@@ -179,15 +195,15 @@ async function pageOn(part, files, most, doc) {
 
 /* ---------- The PDF and the Excel table ---------- */
 const EDGE = 28, BAND = 34, INKED = "#17130F";
-const byKind = (bills) => KINDS.map(([k]) => { const v = bills.filter((b) => b.type === k); return { k, n: v.length, p: v.reduce((a, b) => a + paise(b.amt), 0) }; }).filter((x) => x.n);
+const byKind = (bills, C) => KINDS.map(([k]) => { const v = bills.filter((b) => b.type === k); return { k, n: v.length, p: v.reduce((a, b) => a + C.read(b.amt), 0) }; }).filter((x) => x.n);
 const tripOf = (c) => (c.from && c.to ? (c.from === c.to ? dmy(c.from) : `${dmy(c.from)} to ${dmy(c.to)}`) : c.from ? `From ${dmy(c.from)}` : c.to ? `Until ${dmy(c.to)}` : "");
 const lastLine = (left, name) => (left < 0 ? ["To give back", -left] : ["To be paid" + (name ? " to " + name : ""), left]);
 async function sheetPdf(s, starts, pages) {
-  const { htmlToPdf } = await import("./html2pdf.js"), { words } = await import("./business.js"), c = s.claim, total = s.bills.reduce((a, b) => a + paise(b.amt), 0), adv = paise(c.adv) || 0, [say, left] = lastLine(total - adv, c.name.trim()), row = (a, b) => `<tr><td class="k">${a}</td><td>${b ? esc(b) : '<span class="ln"></span>'}</td></tr>`;
+  const { htmlToPdf } = await import("./html2pdf.js"), { words } = await import("./business.js"), c = s.claim, C = coinOf(s), total = s.bills.reduce((a, b) => a + C.read(b.amt), 0), adv = C.read(c.adv) || 0, [say, left] = lastLine(total - adv, c.name.trim()), row = (a, b) => `<tr><td class="k">${a}</td><td>${b ? esc(b) : '<span class="ln"></span>'}</td></tr>`;
   return htmlToPdf(`<h1>Expense claim</h1><table class="who">${row("Name", c.name.trim())}${row("Trip or reason", c.why.trim())}${row("Dates", tripOf(c))}${row("Made on", dmy(today()))}</table>
-<table class="it"><thead><tr><th>Bill</th><th>Date</th><th>What for</th><th>Note</th><th class="n">Page</th><th class="n">Amount (Rs)</th></tr></thead><tbody>${s.bills.map((b, i) => `<tr><td>${i + 1}</td><td class="nw">${dmy(b.date)}</td><td>${b.type}</td><td>${esc(b.note.trim())}</td><td class="n">${starts[i]}</td><td class="n nw">${rupees(paise(b.amt))}</td></tr>`).join("")}</tbody></table>
-<div data-keep><table class="tot">${byKind(s.bills).map((x) => `<tr><td>${x.k}, ${plural(x.n, "bill")}</td><td class="n">${rupees(x.p)}</td></tr>`).join("")}<tr class="g"><td><b>Total</b></td><td class="n"><b>${rupees(total)}</b></td></tr>${adv ? `<tr><td>Advance taken</td><td class="n">-${rupees(adv)}</td></tr><tr class="g"><td><b>${esc(say)}</b></td><td class="n"><b>${rupees(left)}</b></td></tr>` : ""}</table>
-<p><b>${esc(adv ? say : "Total")}:</b> ${words(left / 100)}</p><table class="sg"><tr><td>Signed by${c.name.trim() ? " " + esc(c.name.trim()) : ""}, date</td><td class="gap"></td><td>Approved by, date</td></tr></table></div>`, { size: paperSize(s.paper), margin: [42, 40, 48, 40], title: "Expense claim" + (c.name.trim() ? ", " + c.name.trim() : ""), css: `body{font:12px/1.45 Arial,Helvetica,sans-serif;color:${INKED}}h1{font-size:24px;margin:0 0 10px}table{width:100%;border-collapse:collapse}td,th{vertical-align:top;text-align:left;padding:5px 6px;overflow-wrap:anywhere}.n{text-align:right}.nw{white-space:nowrap;overflow-wrap:normal}.who{margin-bottom:14px}.who td{padding:3px 0}.who .k{width:110px;color:#555}.ln{display:inline-block;width:260px;height:14px;border-bottom:1px solid #888}.it th{border-bottom:2px solid ${INKED}}.it td{border-bottom:1px solid #ccc}.it th:nth-child(1){width:34px}.it th:nth-child(2){width:78px}.it th:nth-child(3){width:62px}.it th:nth-child(5){width:40px}.it th:nth-child(6){width:96px}.tot{width:300px;margin:12px 0 12px auto}.tot td{padding:3px 6px}.g td{border-top:2px solid ${INKED}}.sg{margin-top:64px}.sg td{border-top:1px solid ${INKED};width:44%;padding-top:5px}.sg .gap{border:0;width:12%}` });
+<table class="it"><thead><tr><th>Bill</th><th>Date</th><th>What for</th><th>Note</th><th class="n">Page</th><th class="n">Amount (${C.tag})</th></tr></thead><tbody>${s.bills.map((b, i) => `<tr><td>${i + 1}</td><td class="nw">${dmy(b.date)}</td><td>${b.type}</td><td>${esc(b.note.trim())}</td><td class="n">${starts[i]}</td><td class="n nw">${C.plain(C.read(b.amt))}</td></tr>`).join("")}</tbody></table>
+<div data-keep><table class="tot">${byKind(s.bills, C).map((x) => `<tr><td>${x.k}, ${plural(x.n, "bill")}</td><td class="n">${C.plain(x.p)}</td></tr>`).join("")}<tr class="g"><td><b>Total</b></td><td class="n"><b>${C.plain(total)}</b></td></tr>${adv ? `<tr><td>Advance taken</td><td class="n">-${C.plain(adv)}</td></tr><tr class="g"><td><b>${esc(say)}</b></td><td class="n"><b>${C.plain(left)}</b></td></tr>` : ""}</table>
+<p><b>${esc(adv ? say : "Total")}:</b> ${C.words ? C.words(left) : words(left / 100)}</p><table class="sg"><tr><td>Signed by${c.name.trim() ? " " + esc(c.name.trim()) : ""}, date</td><td class="gap"></td><td>Approved by, date</td></tr></table></div>`, { size: paperSize(s.paper), margin: [42, 40, 48, 40], title: "Expense claim" + (c.name.trim() ? ", " + c.name.trim() : ""), css: `body{font:12px/1.45 Arial,Helvetica,sans-serif;color:${INKED}}h1{font-size:24px;margin:0 0 10px}table{width:100%;border-collapse:collapse}td,th{vertical-align:top;text-align:left;padding:5px 6px;overflow-wrap:anywhere}.n{text-align:right}.nw{white-space:nowrap;overflow-wrap:normal}.who{margin-bottom:14px}.who td{padding:3px 0}.who .k{width:110px;color:#555}.ln{display:inline-block;width:260px;height:14px;border-bottom:1px solid #888}.it th{border-bottom:2px solid ${INKED}}.it td{border-bottom:1px solid #ccc}.it th:nth-child(1){width:34px}.it th:nth-child(2){width:78px}.it th:nth-child(3){width:62px}.it th:nth-child(5){width:40px}.it th:nth-child(6){width:96px}.tot{width:300px;margin:12px 0 12px auto}.tot td{padding:3px 6px}.g td{border-top:2px solid ${INKED}}.sg{margin-top:64px}.sg td{border-top:1px solid ${INKED};width:44%;padding-top:5px}.sg .gap{border:0;width:12%}` });
 }
 /** Puts something w x h big in the box, turned clockwise by r degrees. */
 function lay(P, page, thing, how, w, h, r, box, most) {
@@ -195,7 +211,7 @@ function lay(P, page, thing, how, w, h, r, box, most) {
   page[how](thing, { x: X + (r === 180 ? w * k : r === 270 ? h * k : 0), y: Y + (r === 90 ? w * k : r === 180 ? h * k : 0), ...(how === "drawPage" ? { xScale: k, yScale: k } : { width: w * k, height: h * k }), rotate: P.degrees(-r) });
 }
 async function claimPdf(s, files, progress) {
-  const P = await L.lib(), N = P.PDFName.of, sum = s.bills.reduce((a, b) => a + b.parts.length, 0); progress(0.02, "Making the claim sheet");
+  const C = coinOf(s), P = await L.lib(), N = P.PDFName.of, sum = s.bills.reduce((a, b) => a + b.parts.length, 0); progress(0.02, "Making the claim sheet");
   // Page numbers in the table depend on how long the table is, so the sheet is laid out twice.
   const at = (n) => { let a = n + 1; return s.bills.map((b) => { const r = a; a += b.parts.length; return r; }); }; let head = await sheetPdf(s, at(1)), doc = await openLib(head), n = doc.getPageCount(); if (n > 1) { head = await sheetPdf(s, at(n)); doc = await openLib(head); }
   const total = doc.getPageCount() + sum; for (const [i, p] of doc.getPages().entries()) await drawLine(doc, p, `Page ${i + 1} of ${total}`, { x: 40, y: 22, size: 9, color: "#555555" });
@@ -212,7 +228,7 @@ async function claimPdf(s, files, progress) {
     progress(0.05 + (0.85 * done++) / sum, `Adding bill ${i + 1} of ${s.bills.length}`); if (done % 4 === 1) await tick();
     const f = files.get(part.f); let t; if (f.kind === "pdf") { const q = (await source(part.f))[part.p]; t = q ? { ...q, r: (q.r + part.turn * 90) % 360 } : await asPic(part); } else { const im = await doc.embedJpg(new Uint8Array(await f.blob.arrayBuffer())); t = { im, w: im.width, h: im.height, r: part.turn * 90 }; }
     const wide = t.r % 180 ? t.h > t.w * 1.15 : t.w > t.h * 1.15, [W, H] = wide ? paperSize(s.paper).reverse() : paperSize(s.paper), page = doc.addPage([W, H]), y = H - 24;
-    const name = `Bill ${i + 1}`, o = { size: 14, bold: true, color: INKED }, w = await measure(doc, name, o), rest = `${dmy(b.date)}    Rs ${rupees(paise(b.amt))}    ${b.type}${b.parts.length > 1 ? `    Part ${j + 1} of ${b.parts.length}` : ""}`, right = `Page ${++no} of ${total}`;
+    const name = `Bill ${i + 1}`, o = { size: 14, bold: true, color: INKED }, w = await measure(doc, name, o), rest = `${dmy(b.date)}    ${C.paper(C.read(b.amt))}    ${b.type}${b.parts.length > 1 ? `    Part ${j + 1} of ${b.parts.length}` : ""}`, right = `Page ${++no} of ${total}`;
     await drawLine(doc, page, name, { ...o, x: EDGE, y }); await drawLine(doc, page, rest, { x: EDGE + w + 16, y, size: 11, color: INKED }); await drawLine(doc, page, right, { x: W - EDGE - (await measure(doc, right, { size: 9 })), y, size: 9, color: "#555555" });
     page.drawLine({ start: { x: EDGE, y: y - 8 }, end: { x: W - EDGE, y: y - 8 }, thickness: 0.8, color: P.rgb(0.6, 0.6, 0.6) });
     lay(P, page, t.pg || t.im, t.pg ? "drawPage" : "drawImage", t.w, t.h, t.r, { x: EDGE, y: 20, w: W - 2 * EDGE, h: H - 20 - BAND - 10 }, t.pg ? 1.5 : 72 / 90);
@@ -221,9 +237,9 @@ async function claimPdf(s, files, progress) {
 }
 /** The writer of PDF to Excel makes the workbook. Then the dates become real dates and the total a sum, so the table can be sorted and changed. */
 async function claimXlsx(s) {
-  const { xlsxOf } = await import("./office-out.js"), n = s.bills.length, T = (t, x = {}) => ({ t: String(t), table: true, text: true, ...x }), M = (p, x = {}) => ({ t: rupees(p), table: true, align: "right", ...x }), H = (t, x) => T(t, { bold: true, ...x }), c = s.claim, total = s.bills.reduce((a, b) => a + paise(b.amt), 0), adv = paise(c.adv) || 0, [say, left] = lastLine(total - adv, c.name.trim());
-  const one = [["Bill", "Date", "What for", "Note", "File", "Amount (Rs)"].map((t) => H(t)), ...s.bills.map((b, i) => [{ t: String(i + 1), table: true }, T(b.date), T(b.type), T(b.note.trim()), T(b.name), M(paise(b.amt))]), [null, null, null, null, H("Total"), M(total, { bold: true })]];
-  const two = [[H("Name"), T(c.name.trim())], [H("Trip or reason"), T(c.why.trim())], [H("Dates"), T(tripOf(c))], [H("Made on"), T(dmy(today()))], [], ...byKind(s.bills).map((x) => [T(`${x.k}, ${plural(x.n, "bill")}`), M(x.p)]), [H("Total"), M(total, { bold: true })], ...(adv ? [[T("Advance taken"), M(adv)], [H(say), M(left, { bold: true })]] : [])];
+  const { xlsxOf } = await import("./office-out.js"), n = s.bills.length, T = (t, x = {}) => ({ t: String(t), table: true, text: true, ...x }), M = (p, x = {}) => ({ t: C.cell(p), table: true, align: "right", ...x }), H = (t, x) => T(t, { bold: true, ...x }), c = s.claim, C = coinOf(s), total = s.bills.reduce((a, b) => a + C.read(b.amt), 0), adv = C.read(c.adv) || 0, [say, left] = lastLine(total - adv, c.name.trim());
+  const one = [["Bill", "Date", "What for", "Note", "File", `Amount (${C.tag})`].map((t) => H(t)), ...s.bills.map((b, i) => [{ t: String(i + 1), table: true }, T(b.date), T(b.type), T(b.note.trim()), T(b.name), M(C.read(b.amt))]), [null, null, null, null, H("Total"), M(total, { bold: true })]];
+  const two = [[H("Name"), T(c.name.trim())], [H("Trip or reason"), T(c.why.trim())], [H("Dates"), T(tripOf(c))], [H("Made on"), T(dmy(today()))], [], ...byKind(s.bills, C).map((x) => [T(`${x.k}, ${plural(x.n, "bill")}`), M(x.p)]), [H("Total"), M(total, { bold: true })], ...(adv ? [[T("Advance taken"), M(adv)], [H(say), M(left, { bold: true })]] : [])];
   const Z = await L.zip(), z = await Z.loadAsync(await xlsxOf([{ name: "Bills", rows: one }, { name: "Claim", rows: two }])), at = "xl/worksheets/sheet1.xml"; let x = await z.file(at).async("string"), st = await z.file("xl/styles.xml").async("string"); const id = +st.match(/<cellXfs count="(\d+)"/)[1];
   st = st.replace(/<numFmts count="(\d+)">/, (_, k) => `<numFmts count="${+k + 1}"><numFmt numFmtId="300" formatCode="dd\\-mm\\-yyyy"/>`).replace(/<cellXfs count="\d+">/, `<cellXfs count="${id + 1}">`).replace("</cellXfs>", '<xf numFmtId="300" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf></cellXfs>');
   s.bills.forEach((b, i) => (x = x.replace(new RegExp(`<c r="B${i + 2}"[^>]*><v>\\d+</v></c>`), `<c r="B${i + 2}" s="${id}"><v>${Math.round(Date.parse(b.date) / DAY) + 25569}</v></c>`)));
@@ -236,7 +252,7 @@ const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches, WIDE =
 async function mount(root) {
   let s = blank(), files = new Map(), keeps = false, stored = new Set(), thumbs = new Map(), working = false, opened, saveT, zoom = 1, pageNo = 0, view = 0, made = false;
   const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true });
-  const now = () => s.bills.find((b) => b.id === s.cur) || null, amt = (b) => paise(b.amt), good = (b) => isDate(b.date) && amt(b) > 0 && !!b.type, todo = () => s.bills.filter((b) => !good(b)), num = (b) => s.bills.indexOf(b) + 1, weight = () => [...used()].reduce((a, f) => a + (files.get(f)?.blob.size || 0), 0), used = () => new Set(s.bills.flatMap((b) => b.parts.flatMap((p) => [p.f, p.was])).filter(Boolean));
+  const now = () => s.bills.find((b) => b.id === s.cur) || null, C = () => coinOf(s), amt = (b) => C().read(b.amt), good = (b) => isDate(b.date) && amt(b) > 0 && !!b.type, todo = () => s.bills.filter((b) => !good(b)), num = (b) => s.bills.indexOf(b) + 1, weight = () => [...used()].reduce((a, f) => a + (files.get(f)?.blob.size || 0), 0), used = () => new Set(s.bills.flatMap((b) => b.parts.flatMap((p) => [p.f, p.was])).filter(Boolean));
 
   /* 1. Bills */
   const dz = dropzone({ accept: "image/*,.heic,.heif,.pdf", multi: true, raw: true, label: "Choose bills", onfiles: (l) => add(l.map((x) => x.file)) }), pickB = dz.box.querySelector("button"), bad = el("p.bad", { role: "alert", hidden: true });
@@ -258,7 +274,8 @@ async function mount(root) {
   const earlier = button("Move earlier", () => shift(-1)), later = button("Move later", () => shift(1)), joinB = button("", join), splitB = button("", split), sortB = button("Put all in date order", sort), more2 = el("details.plus", {}, el("summary", {}, "More for this bill"), el("p.acts", {}, earlier, later, sortB, joinB, splitB));
   const removeB = button("Remove this bill", () => remove(now()));
   const form = el("div.cm-form", {}, head, lack, fname, read, field("Date", dateI), dateO, dateE, field("Amount in rupees", amtI), amtO, amtE, el("div.fld.cm-kind", {}, kindH, kind.box), field("Note", noteI), el("p.acts.cm-go", {}, prevB, nextB), more2, el("p.acts", {}, removeB));
-  const two = el("section.step", { hidden: true }, el("h2", {}, "2. Check each bill"), top, twins, el("div.cm-desk", {}, strip, el("div.cm-view", {}, paper, el("div.cm-tools", {}, out1, in1, turnB, flatB, leaves), auto), form));
+  const coin = el("select", { onchange: recur }, currencies().map(([c, n]) => el("option", { value: c }, n))), named = (i, t) => { const n = i.closest(".fld").querySelector("label").firstChild; if (n.data !== t) n.data = t; };
+  const two = el("section.step", { hidden: true }, el("h2", {}, "2. Check each bill"), top, field("Currency of this claim", coin), twins, el("div.cm-desk", {}, strip, el("div.cm-view", {}, paper, el("div.cm-tools", {}, out1, in1, turnB, flatB, leaves), auto), form));
 
   /* 3. Claim */
   const cf = fields([{ id: "name", label: "Your name", type: "text" }, { id: "why", label: "Trip or reason", type: "text" }, { id: "from", label: "First day", type: "date" }, { id: "to", label: "Last day", type: "date" }, { id: "adv", label: "Advance taken, in rupees", hint: "Leave empty if there was none", type: "text" }], (v) => { Object.assign(s.claim, v); changed(true); });
@@ -271,17 +288,18 @@ async function mount(root) {
   const say = (p, t) => { p.hidden = !t; if (p.textContent !== (t || "")) p.textContent = t || ""; };
   function changed(quiet) { res.hidden = true; if (!working && !m.box.hidden) m.done(); show(!quiet); save(); }
   function show(all = true) {
-    const n = s.bills.length, un = todo().length, total = s.bills.reduce((a, b) => a + (amt(b) > 0 ? amt(b) : 0), 0), adv = paise(s.claim.adv), badAdv = Number.isNaN(adv);
+    const n = s.bills.length, un = todo().length, total = s.bills.reduce((a, b) => a + (amt(b) > 0 ? amt(b) : 0), 0), adv = C().read(s.claim.adv), badAdv = Number.isNaN(adv);
+    coin.value = C().code; named(amtI, `Amount in ${C().name}`); named(advI, `Advance taken, in ${C().name}`);
     two.hidden = three.hidden = runS.hidden = !n; busy(n > 0); clearB.hidden = !n; copyB.disabled = !n; pickB.classList.toggle("ghost", n > 0);
-    say(top, n ? `${n - un} of ${n} done. Total ₹${short(total)}` : ""); goB.textContent = un ? `Finish ${plural(un, "bill")}` : "Make the claim"; goB.disabled = working;
-    advI.setAttribute("aria-invalid", String(badAdv)); say(advE, badAdv && document.activeElement !== advI ? "Type the advance as a plain amount, such as 2000 or 2000.50." : "");
+    say(top, n ? `${n - un} of ${n} done. Total ${C().show(total)}` : ""); goB.textContent = un ? `Finish ${plural(un, "bill")}` : "Make the claim"; goB.disabled = working;
+    advI.setAttribute("aria-invalid", String(badAdv)); say(advE, badAdv && document.activeElement !== advI ? `Type the advance as a plain amount, such as ${C().such(2000)}.` : "");
     const { from, to } = s.claim, off = s.bills.filter((b) => isDate(b.date) && ((from && b.date < from) || (to && b.date > to))); say(tripE, from && to && from > to ? "The last day is before the first day." : off.length ? `${off.length > 1 ? "Bills" : "Bill"} ${list(off.map(num))} ${off.length > 1 ? "are" : "is"} dated outside these days. That may be right, so nothing was changed.` : "");
     lacking(); twinBox(); if (all) drawStrip();
   }
   const list = (a) => (a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a.at(-1) : String(a[0]));
   function drawStrip() {
     const at = document.activeElement?.closest?.(".cm-strip") && s.cur;
-    strip.replaceChildren(...s.bills.map((b, i) => { const on = b.id === s.cur, ok = good(b), t = thumbs.get(b.id); return el("li", {}, el("button" + (on ? ".on" : "") + (ok ? ".ok" : ""), { type: "button", tabindex: on ? "0" : "-1", "aria-current": String(on), "aria-label": `Bill ${i + 1}, ${ok ? `${rupees(amt(b))} rupees, done` : "not finished"}`, onclick: () => pick(b, true), onkeydown: (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key], q = d && s.bills[i + d]; if (!d) return; e.preventDefault(); if (q) { pick(q); $(".on", strip)?.focus(); } } }, el("span.cm-pic", {}, t || ""), el("b", {}, String(i + 1)), el("small", {}, ok ? "₹" + short(amt(b)) : "To do"))); }));
+    strip.replaceChildren(...s.bills.map((b, i) => { const on = b.id === s.cur, ok = good(b), t = thumbs.get(b.id); return el("li", {}, el("button" + (on ? ".on" : "") + (ok ? ".ok" : ""), { type: "button", tabindex: on ? "0" : "-1", "aria-current": String(on), "aria-label": `Bill ${i + 1}, ${ok ? `${C().plain(amt(b))} ${C().name}, done` : "not finished"}`, onclick: () => pick(b, true), onkeydown: (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key], q = d && s.bills[i + d]; if (!d) return; e.preventDefault(); if (q) { pick(q); $(".on", strip)?.focus(); } } }, el("span.cm-pic", {}, t || ""), el("b", {}, String(i + 1)), el("small", {}, ok ? C().show(amt(b)) : "To do"))); }));
     const on = $(".on", strip); if (at) on?.focus({ preventScroll: true }); if (on) { const l = on.parentElement; strip.scrollLeft = l.offsetLeft - strip.clientWidth / 2 + l.offsetWidth / 2; if (WIDE.matches) strip.scrollTop = l.offsetTop - strip.clientHeight / 2 + l.offsetHeight / 2; }
   }
   function pick(b, focus) { s.cur = b?.id || null; pageNo = 0; zoom = 1; fill(); show(); save(); draw(); pump(); if (focus) land(); }
@@ -293,7 +311,7 @@ async function mount(root) {
     prevB.disabled = i === 1; nextB.textContent = i < n ? "Next bill" : todo().some((x) => x !== b) ? "Next unfinished bill" : "Go to the claim"; earlier.disabled = i === 1; later.disabled = i === n; sortB.disabled = n < 2; joinB.hidden = i === 1; joinB.textContent = `Join to bill ${i - 1}`; splitB.hidden = b.parts.length < 2; splitB.textContent = `Split into ${b.parts.length} bills`;
   }
   function check(now_) {
-    const b = now(), p = amt(b), wrong = p !== null && !(p > 0); amtI.setAttribute("aria-invalid", String(wrong)); if (now_ || !wrong) say(amtE, wrong ? (p === 0 ? "The amount has to be more than 0." : "Type a plain amount, such as 340 or 340.50.") : "");
+    const b = now(), p = amt(b), wrong = p !== null && !(p > 0); amtI.setAttribute("aria-invalid", String(wrong)); if (now_ || !wrong) say(amtE, wrong ? (p === 0 ? "The amount has to be more than 0." : `Type a plain amount, such as ${C().such(340)}.`) : "");
     say(dateE, b.date && !isDate(b.date) ? "Check the year of this date." : b.date > today() && isDate(b.date) ? "This date is still to come. Check it." : "");
   }
   dateI.onchange = dateI.oninput = () => { now().date = dateI.value; check(); offers(); changed(); }; amtI.oninput = () => { now().amt = amtI.value.trim(); check(); offers(); changed(); }; amtI.onchange = () => check(true); noteI.oninput = () => { now().note = noteI.value; changed(true); }; advI.addEventListener("change", () => show(false)); advI.addEventListener("blur", () => show(false));
@@ -302,9 +320,19 @@ async function mount(root) {
   function offers() {
     const b = now(), r = b?.read; if (!b) return; const btn = (label, fn) => button(label, fn, ".ghost.small.cm-use");
     put(dateO, ...(b.date ? [] : (r?.dates || []).map((x) => btn(`Use ${longDate(x.d)}?`, () => { b.date = x.d; fill(); changed(); amtI.focus({ preventScroll: true }); }))));
-    const fits = b.amt ? [] : r?.amounts || []; put(amtO, ...fits.map((x) => btn(`Use ₹${short(x.p)}?`, () => { b.amt = short(x.p); fill(); changed(); (b.type ? nextB : kind.box.querySelector("button")).focus({ preventScroll: true }); })), fits[0] && el("small", {}, `Read from: ${fits[0].from.replace(/\s+/g, " ").slice(0, 60)}`));
-    say(read, !r ? "Reading this bill. You can type meanwhile." : r.cur ? (r.doubt ? `Look at the currency: this may be ${r.cur}, or a ₹ that was misread. Nothing is converted here, so type rupees.` : r.mixed ? `This bill also shows ${r.cur}. Type the rupees you are claiming. Nothing is converted here.` : `This bill seems to be in ${r.cur}, not rupees. Nothing is converted here, so type the amount in rupees that you are claiming.`) : (b.date || r.dates.length) && (b.amt || r.amounts.length) ? ((!b.date && r.dates.length) || fits.length ? "Compare what was read with the picture before you use it." : "") : b.date && b.amt ? "" : `The ${!b.amt && !r.amounts.length ? (!b.date && !r.dates.length ? "date and amount" : "amount") : "date"} could not be read. Type from the picture.`);
+    const fits = b.amt ? [] : r?.amounts || []; put(amtO, ...fits.map((x) => btn(`Use ${C().show(x.p)}?`, () => { b.amt = C().typed(x.p); fill(); changed(); (b.type ? nextB : kind.box.querySelector("button")).focus({ preventScroll: true }); })), fits[0] && el("small", {}, `Read from: ${fits[0].from.replace(/\s+/g, " ").slice(0, 60)}`));
+    say(read, !r ? "Reading this bill. You can type meanwhile." : r.cur ? (r.doubt ? `Look at the currency: this may be ${r.cur}, or a ${C().sign} that was misread. Nothing is converted here, so type ${C().name}.` : r.mixed ? `This bill also shows ${r.cur}. Type the ${C().name} you are claiming. Nothing is converted here.` : `This bill seems to be in ${r.cur}, not ${C().name}. Nothing is converted here, so type the amount in ${C().name} that you are claiming.`) : (b.date || r.dates.length) && (b.amt || r.amounts.length) ? ((!b.date && r.dates.length) || fits.length ? "Compare what was read with the picture before you use it." : "") : b.date && b.amt ? "" : `The ${!b.amt && !r.amounts.length ? (!b.date && !r.dates.length ? "date and amount" : "amount") : "date"} could not be read. Type from the picture.`);
     read.classList.toggle("cm-warn", !!r?.cur);
+  }
+
+  /** Another currency for the whole claim. No amount is ever worked out anew, and the bills are read again for it. */
+  async function recur() {
+    const to = coin.value, A = C(), D = to === "INR" ? RS : purse(to), v = [...s.bills.map((b) => amt(b)), A.read(s.claim.adv)].filter((p) => p > 0); coin.value = A.code; if (to === A.code) return;
+    if (v.some((p) => recount(p, A.code, to) == null)) return toast(`Some amounts here cannot be written in ${D.name}, so the claim stays in ${A.name}.`);
+    if (v.length && !(await dialog(`Change this claim to ${D.name}?`, el("div", {}, el("p", {}, `${v.length === 1 ? "1 amount is" : `${v.length} amounts are`} typed in ${A.name}. Nothing is converted. The numbers stay and only the currency changes, so ${A.show(v[0])} becomes ${D.show(recount(v[0], A.code, to))}.`), el("p", {}, `Do this only if the amounts are in ${D.name}.`)), [{ label: `Change to ${D.name}`, value: () => true }, { label: `Keep ${A.name}`, ghost: true }]))) return;
+    const was = JSON.stringify([s.bills.map((b) => [b.id, b.amt]), s.claim.adv, s.money, s.way]), next = (t) => { const p = A.read(t); return p > 0 ? D.typed(recount(p, A.code, to)) : t; };
+    const set = (amts, adv, money, way) => { for (const b of s.bills) { if (amts.has(b.id)) b.amt = amts.get(b.id); b.read = null; } s.money = money; s.way = way; cf.set("adv", (s.claim.adv = adv)); fill(); changed(); pump(); };
+    set(new Map(s.bills.map((b) => [b.id, next(b.amt)])), next(s.claim.adv), D === RS ? undefined : to, D.way); if (v.length) toast(`The claim is now in ${D.name}.`, { label: "Undo", run: () => { const [a, ...x] = JSON.parse(was).map((y) => y ?? undefined); set(new Map(a), ...x); } });
   }
 
   /* The picture */
@@ -331,8 +359,8 @@ async function mount(root) {
   let reading = false;
   async function pump() {
     if (reading) return; reading = true;
-    try { for (;;) { const b = [now(), ...s.bills].find((x) => x && !x.read); if (!b || !root.isConnected) break; const as = JSON.stringify(b.parts); let r; try { r = await readBill(b, files); } catch (e) { console.warn(e); r = { amounts: [], dates: [], cur: null, turn: 0 }; }
-      if (JSON.stringify(b.parts) !== as) continue; // turned or joined meanwhile, so read it again
+    try { for (;;) { const b = [now(), ...s.bills].find((x) => x && !x.read); if (!b || !root.isConnected) break; const sig = () => JSON.stringify([b.parts, s.money]), as = sig(); let r; try { r = await readBill(b, files, C()); } catch (e) { console.warn(e); r = { amounts: [], dates: [], cur: null, turn: 0 }; }
+      if (sig() !== as) continue; // turned, joined or in another currency meanwhile, so read it again
       b.read = { amounts: r.amounts, dates: r.dates, cur: r.cur, mixed: r.mixed, doubt: r.doubt }; if (r.turn && files.get(b.parts[0].f).kind === "pic") { b.parts[0].turn = (b.parts[0].turn + r.turn) % 4; if (b.parts.length > 1 && files.get(b.parts[0].f).kind === "pic") b.tidy = "The first page lay on its side, so it was turned. Press Turn if that is wrong."; else b.tidy = "This bill lay on its side, so it was turned. Press Turn if that is wrong."; thumb(b); if (b === now()) draw(); }
       if (b === now()) offers(); save(); await tick(); } } finally { reading = false; }
   }
@@ -403,7 +431,7 @@ async function mount(root) {
   }
   async function openCopy(f) {
     try {
-      let v, z; try { z = await (await L.zip()).loadAsync(f); v = JSON.parse(await z.file("claim.json").async("string")); } catch { throw new UserError(`“${f.name}” is not a claim saved from this page.`); } if (v.made !== DB) throw new UserError(`“${f.name}” is not a claim saved from this page.`);
+      let v, z; try { z = await (await L.zip()).loadAsync(f); v = JSON.parse(await z.file("claim.json").async("string")); } catch { throw new UserError(`“${f.name}” is not a claim saved from this page.`); } if (v.made !== DB) throw new UserError(`“${f.name}” is not a claim saved from this page.`); if (v.money && !known(v.money)) throw new UserError("That claim is in a currency that this page does not know. Reload the page and try again.");
       const fs = new Map(); for (const [id, x] of Object.entries(v.files || {})) { const e = z.file(`bills/${id}.${x.kind === "pdf" ? "pdf" : "jpg"}`); if (e) fs.set(id, { ...x, kind: x.kind === "pdf" ? "pdf" : "pic", blob: new Blob([await e.async("uint8array")], { type: x.kind === "pdf" ? "application/pdf" : "image/jpeg" }) }); }
       const got = sound(v, fs); if (!got?.bills.length) throw new UserError("There are no bills in that file."); if (s.bills.length && !(await dialog("Replace what is here?", el("p", {}, `The saved claim has ${plural(got.bills.length, "bill")}. It takes the place of the ${plural(s.bills.length, "bill")} open now.`), [{ label: "Replace", value: () => true }, { label: "Cancel", ghost: true, value: () => null }]))) return;
       open(got, fs); save(); toast(`${plural(got.bills.length, "bill")} opened.`);
@@ -413,12 +441,12 @@ async function mount(root) {
   /* Making it */
   async function run() {
     if (working) return; const un = todo(); if (un.length) { const b = un.includes(now()) ? now() : un[0]; asked.add(b.id); pick(b); check(true); if (WIDE.matches) { two.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); land(); } else { top.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); head.focus({ preventScroll: true }); } return; }
-    if (Number.isNaN(paise(s.claim.adv))) { show(false); advI.focus(); return say(advE, "Type the advance as a plain amount, such as 2000 or 2000.50."); }
+    if (Number.isNaN(C().read(s.claim.adv))) { show(false); advI.focus(); return say(advE, `Type the advance as a plain amount, such as ${C().such(2000)}.`); }
     working = true; goB.disabled = true; still(true); res.hidden = true; closeCam(); let e, r, x; const t = JSON.parse(JSON.stringify(s)); m.set(0.02, "Making the claim sheet");
     try { await tick(); r = await claimPdf(t, files, (p, w) => m.set(p, w)); x = await claimXlsx(t); m.done(); } catch (err) { e = err; }
     working = false; still(false); goB.disabled = false; if (e) { m.fail(e); goB.focus(); return; } made = true;
-    const total = t.bills.reduce((a, b) => a + paise(b.amt), 0), adv = paise(t.claim.adv) || 0, [word, left] = lastLine(total - adv, t.claim.name.trim()), who = [t.claim.name, t.claim.why].map((q) => q.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 30)).filter(Boolean).join("-"), name = `expense-claim-${who || t.bills.map((b) => b.date).sort()[0]}`, two_ = pairs();
-    results(res, [out(name + ".pdf", r.bytes, { note: plural(r.pages, "page") }), out(name + ".xlsx", x, { note: `${plural(t.bills.length, "row")} and the total` })], { zip: name, note: `${plural(t.bills.length, "bill")}, total ₹${rupees(total)}.` + (adv ? ` ${word}: ₹${rupees(left)}.` : "") + (two_.length ? ` Bills ${num(two_[0].a)} and ${num(two_[0].b)} ${two_[0].copy ? "are the same file" : "have the same date and amount"}. Check that you want both.` : ""), html: el("div", {}, el("p.note", {}, `To print, choose ${PAPERS[t.paper][0]} and Fit to page. Sign on the lines under the table. Whoever pays the claim decides what they accept.`), keeps && el("p.small", {}, "The claim is still kept in this browser. ", el("button.lnk.cm-clr", { type: "button", onclick: clear }, "Clear this claim"), " once your files are saved.")) });
+    const D = coinOf(t), total = t.bills.reduce((a, b) => a + D.read(b.amt), 0), adv = D.read(t.claim.adv) || 0, [word, left] = lastLine(total - adv, t.claim.name.trim()), who = [t.claim.name, t.claim.why].map((q) => q.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 30)).filter(Boolean).join("-"), name = `expense-claim-${who || t.bills.map((b) => b.date).sort()[0]}`, two_ = pairs();
+    results(res, [out(name + ".pdf", r.bytes, { note: plural(r.pages, "page") }), out(name + ".xlsx", x, { note: `${plural(t.bills.length, "row")} and the total` })], { zip: name, note: `${plural(t.bills.length, "bill")}, total ${D.full(total)}.` + (adv ? ` ${word}: ${D.full(left)}.` : "") + (two_.length ? ` Bills ${num(two_[0].a)} and ${num(two_[0].b)} ${two_[0].copy ? "are the same file" : "have the same date and amount"}. Check that you want both.` : ""), html: el("div", {}, el("p.note", {}, `To print, choose ${PAPERS[t.paper][0]} and Fit to page. Sign on the lines under the table. Whoever pays the claim decides what they accept.`), keeps && el("p.small", {}, "The claim is still kept in this browser. ", el("button.lnk.cm-clr", { type: "button", onclick: clear }, "Clear this claim"), " once your files are saved.")) });
     const h = $(".verdict", res); h.tabIndex = -1; h.focus({ preventScroll: true }); res.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
   }
 

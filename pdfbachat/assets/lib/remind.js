@@ -6,7 +6,7 @@ import { fields, meter, results, busy } from "./ui.js";
 import { button, choice, copy, tool } from "./kit.js";
 import { FONT, TALL, HINDI, clean, start, needHindi, wide, lacks, paint, makePdf, safe } from "./cert.js";
 import { layout, wrap } from "./letters.js";
-import { money, inr, nice, today } from "./dues.js";
+import { purseOf, nice, today } from "./dues.js";
 
 let size0 = "a4", W, H; // the paper, set by open()
 const { min, max, round } = Math, SHOW = 30, MONTHS = { en: "January February March April May June July August September October November December".split(" "), hi: "जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर".split(" ") };
@@ -23,7 +23,8 @@ const WORDS = {
     ask: ["कृपया सुविधा होते ही भुगतान कर दें।", "कृपया सुविधा होते ही भुगतान कर दें।", "कृपया भुगतान कर दें, या हमें बता दें कि आप कब तक भुगतान करेंगे।"], how: "भुगतान कैसे करें:", odd: "यदि यहाँ कुछ आपके रिकॉर्ड से मेल नहीं खाता, तो कृपया हमें बताएँ।", paid: "यदि आप भुगतान कर चुके हैं, तो कृपया हमें तारीख बता दें।", thanks: "धन्यवाद।", close: "सादर,",
     kind: { i: "इनवॉइस", b: "बिल", d: "डेबिट नोट", c: "क्रेडिट नोट", g: "लिया गया सामान", o: "पुराना बकाया" }, by: (d) => `${d} तक भुगतान करें`, book: (d) => `${d} को हमारे बहीखाते में बाकी रकम`, what: "विवरण", date: "तारीख", days: "कितने दिन हुए", n: "रकम", got: "प्राप्त", left: "बाकी", total: "कुल बकाया", part: (g, l) => `प्राप्त ${g}, बाकी ${l}` },
 };
-const signed = (p) => (p < 0 ? "-" : "") + inr(p), rupees = (some) => (p) => { const t = signed(p); return some && !/\.\d\d$/.test(t) ? t + ".00" : t; }, amounts = (x) => rupees([x.total, ...x.list.flatMap((r) => [r.n, r.got])].some((p) => p % 100));
+/** Every amount of one letter with its decimals, or none of them. x.cur: the currency, rupees when it is not there. */
+const amounts = (x) => { const C = purseOf(x.cur), some = [x.total, ...x.list.flatMap((r) => [r.n, r.got])].some((p) => p % 10 ** C.dec); return (p) => (p < 0 ? "-" : "") + (some ? C.full(p) : C.show(p)); };
 /** What a row is called on paper: "Invoice INV/26-27/0001" or "Goods taken: rice 5 kg". */
 const called = (w, r) => (r.kind === "book" ? w.book(w.long(r.date)) : w.kind[r.kind] + (r.no ? " " + r.no : r.text ? ": " + r.text : ""));
 
@@ -53,14 +54,14 @@ export function messageOf(x) {
   return [`${w.subject[n]}: ${x.name}`, [w.lead[n], n && x.first ? w.wrote(w.long(x.first)) : "", w.due].filter(Boolean).join(" "), x.list.map((r) => `${called(w, r)}${r.kind === "book" ? "" : `, ${w.day(r.date)}`}: ${amt(r.n)}${r.got ? `. ${w.part(amt(r.got), amt(r.left))}` : ""}`).join("\n") + `\n${w.total}: ${amt(x.total)}`, w.ask[n], pay && `${w.how}\n${pay}`, w.paid, [w.thanks, x.from].filter(Boolean).join("\n")].filter(Boolean).join("\n\n");
 }
 
-/** k: what the page lends. {root, back: words of the way back, from() -> {name, addr, pay}, people() -> [{id, name, more, addr, rows, bal, notes}], fresh(), note({who, d, t, of}) -> its id or "", unnote(id), closed(), paper(): "a4" or "letter", A4 when not given, about: a line above the list}
+/** k: what the page lends. {root, back: words of the way back, from() -> {name, addr, pay}, people() -> [{id, name, more, addr, rows, bal, notes}], fresh(), note({who, d, t, of}) -> its id or "", unnote(id), closed(), paper(): "a4" or "letter", A4 when not given, about: a line above the list, cur() -> the currency, if it is not rupees}
  * A row: {id, kind, no, text, date, due, n: paise}. bal is only there for a book with one running balance. notes: [{d, t, of}], of: the rows it was about, or none for the whole customer. */
 export function open(k) {
-  if (k.root.classList.contains("rmd-on")) return; size0 = k.paper?.() || "a4"; [W, H] = paperSize(size0); const y0 = scrollY, was = document.body.classList.contains("busy"), from = k.from();
+  if (k.root.classList.contains("rmd-on")) return; size0 = k.paper?.() || "a4"; [W, H] = paperSize(size0); const y0 = scrollY, was = document.body.classList.contains("busy"), from = k.from(), C = () => purseOf(k.cur?.()), inr = (p) => C().show(p), money = (s) => C().money(s), signed = (p) => (p < 0 ? "-" : "") + inr(p);
   let who = null, ticks = new Set(), got = new Map(), nodes = new Map(), hand = false, all = false, ready = false, working = false, raf = 0, drawn = "";
   const pick = el("select", { "aria-label": "Customer", onchange: () => choose(pick.value) }), head = el("h2", { tabindex: "-1" }, "Remind about payment"), one = el("p.rmd-who"), list = el("div"), said = el("p.small", { "aria-live": "polite" });
   const level = choice("How to say it", LEVELS, 1, () => { hand = true; changed(); }), lang = choice("Language of the letter", [["en", "English"], ["hi", "हिन्दी"]], "en", () => changed()), way = choice("What to list", [["book", "The balance"], ["rows", "Entries I tick"]], "book", () => { show(); changed(); });
-  const T = (id, label, o = {}) => ({ id, label, type: "text", ...o }), f = fields([T("name", "Your business name", { def: from.name || "" }), T("faddr", "Your address and phone", { type: "area", rows: 3, def: from.addr || "" }), T("addr", "Customer’s address", { type: "area", rows: 3 }), T("pay", "How to pay", { type: "area", rows: 3, def: from.pay || "", hint: "Bank or UPI details, printed as you type them" })], () => changed());
+  const T = (id, label, o = {}) => ({ id, label, type: "text", ...o }), f = fields([T("name", "Your business name", { def: from.name || "" }), T("faddr", "Your address and phone", { type: "area", rows: 3, def: from.addr || "" }), T("addr", "Customer’s address", { type: "area", rows: 3 }), T("pay", "How to pay", { type: "area", rows: 3, def: from.pay || "", hint: `${C().code === "INR" ? "Bank or UPI" : "Bank"} details, printed as you type them` })], () => changed());
   const more = el("details.plus", {}, el("summary", {}, "Names, addresses and how to pay"), el("p.small", {}, "Changes here are only for this letter."), f.box), stage = el("div.rmd-stage"), tip = el("p.rmd-tip"), sum = el("p.rmd-sum", { role: "status" }), m = meter(), res = el("div.plate.out", { hidden: true });
   const go = button("Make the letter", make, ""), cp = button("Copy the words", words, ".ghost"), row = (label, x) => el("div.rmd-row", {}, el("b", {}, label), x.box), ways = row("What to list", way);
   const plate = el("div.plate.work.rmd-in", {}, el("section.step", {}, button("‹ " + k.back, close, ".ghost.small"), head, el("p.small", {}, "For many people at once, use ", tool("form-letters", "Form letters"), ".")),
@@ -72,7 +73,7 @@ export function open(k) {
   k.root.append(box); k.root.classList.add("rmd-on"); busy(true); history.pushState({ rd: 1 }, ""); addEventListener("popstate", shut);
 
   /* The customer and the rows */
-  const cur = () => k.people().find((p) => p.id === who), sig = (p) => JSON.stringify(p && [p.name, p.bal, p.rows]), label = (p) => p.name + (p.more ? `, ${p.more}` : "");
+  const cur = () => k.people().find((p) => p.id === who), sig = (p) => JSON.stringify(p && [p.name, p.bal, p.rows, C().code]), label = (p) => p.name + (p.more ? `, ${p.more}` : "");
   function people() { const l = k.people(); pick.hidden = l.length < 2; pick.replaceChildren(el("option", { value: "" }, "Choose a customer"), ...l.map((p) => el("option", { value: p.id }, `${label(p)}, ${plural(p.rows.filter((r) => r.kind !== "c").length, "paper")}`))); pick.value = who || ""; one.hidden = !pick.hidden; one.textContent = l.length === 1 ? label(l[0]) : l.length ? "" : "Nobody here has anything to pay."; }
   function choose(id) { who = id || null; ticks = new Set(); got = new Map(); hand = all = false; const p = cur(); f.set("addr", p?.addr || ""); show(); changed(); }
   const saidOf = (p, r) => { const n = p.notes.filter((x) => x.of?.includes(r.id)).at(-1); return n ? `Reminded ${nice(n.d)}` : ""; };
@@ -81,7 +82,7 @@ export function open(k) {
     if (p.bal != null && way.value === "book") return list.replaceChildren(el("p.rmd-bal", {}, `${p.name} owes ${inr(p.bal)}.`), el("p.small", {}, "The letter gives this balance as one line. Print statement in the book makes the list of entries to go with it."));
     const pay = p.rows.filter((r) => r.kind !== "c"), cr = p.rows.filter((r) => r.kind === "c"), up = (l) => [...l].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)), top = all ? up(pay) : up(pay).slice(0, SHOW), old = pay.length - top.length;
     const item = (r) => {
-      const ck = el("input", { type: "checkbox", checked: ticks.has(r.id), onchange: () => { ck.checked ? ticks.add(r.id) : ticks.delete(r.id); sync(); changed(); } }), n = days(r.date, now), i = el("input", { type: "text", inputmode: "decimal", autocomplete: "off", value: got.get(r.id) || "", "aria-label": `Received so far for ${called(WORDS.en, r)}, in rupees`, oninput: () => { got.set(r.id, i.value); changed(); } }), bad = el("p.bad", { hidden: true, role: "alert" }), told = el("small.rmd-told"), part = r.kind !== "c" && el("div.rmd-part", {}, el("label", {}, el("span", {}, "Received so far, if any, in ₹"), i), bad);
+      const ck = el("input", { type: "checkbox", checked: ticks.has(r.id), onchange: () => { ck.checked ? ticks.add(r.id) : ticks.delete(r.id); sync(); changed(); } }), n = days(r.date, now), i = el("input", { type: "text", inputmode: "decimal", autocomplete: "off", value: got.get(r.id) || "", "aria-label": `Received so far for ${called(WORDS.en, r)}, in ${C().name}`, oninput: () => { got.set(r.id, i.value); changed(); } }), bad = el("p.bad", { hidden: true, role: "alert" }), told = el("small.rmd-told"), part = r.kind !== "c" && el("div.rmd-part", {}, el("label", {}, el("span", {}, `Received so far, if any, in ${C().sign}`), i), bad);
       const sync = () => { if (part) part.hidden = !ck.checked; }; sync(); nodes.set(r.id, { ck, i, bad, told, sync, r }); told.textContent = saidOf(p, r); told.hidden = !told.textContent;
       return el("li", {}, el("label.rmd-tick", {}, ck, el("span", {}, el("b", {}, called(WORDS.en, r)), el("small", {}, `${nice(r.date)}, ${n < 0 ? "a date after today" : n === 0 ? "today" : n === 1 ? "1 day ago" : `${n.toLocaleString("en-IN")} days ago`}`), r.due && el("small", {}, `Pay by ${nice(r.due)}${r.due >= now ? ", not past yet" : ""}`), told), el("b.rmd-amt", {}, signed(r.n))), part);
     };
@@ -92,11 +93,11 @@ export function open(k) {
   /* The sum, and what is in the way */
   /** -> the facts of the letter, with no: [what is in the way, where to go] when it cannot be made. */
   function facts() {
-    const p = cur(), on = today(), v = f.val, x = { list: [], total: 0, level: level.value, lang: lang.value, first: "", name: clean(p?.name || ""), addr: v.addr, from: clean(v.name), faddr: v.faddr, pay: v.pay, on, who, of: [] }, stop = (t, at) => { x.no ||= [t, at]; }, book = p?.bal != null && way.value === "book"; for (const o of nodes.values()) o.bad.hidden = true;
+    const p = cur(), on = today(), v = f.val, x = { cur: C().code, list: [], total: 0, level: level.value, lang: lang.value, first: "", name: clean(p?.name || ""), addr: v.addr, from: clean(v.name), faddr: v.faddr, pay: v.pay, on, who, of: [] }, stop = (t, at) => { x.no ||= [t, at]; }, book = p?.bal != null && way.value === "book"; for (const o of nodes.values()) o.bad.hidden = true;
     if (!p) { stop(k.people().length ? "Choose the customer." : "Nobody here has anything to pay.", () => pick.focus()); return x; }
     if (book) x.list = [{ id: "", kind: "book", date: on, n: p.bal, got: 0, left: p.bal }];
     else for (const r of p.rows.filter((r) => ticks.has(r.id)).sort((a, b) => (a.kind === "c") - (b.kind === "c") || (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))) {
-      const t = r.kind === "c" ? "" : (got.get(r.id) || "").trim(), a = t && !/^0+(\.0{0,2})?$/.test(t) ? money(t) : { n: 0 }, o = nodes.get(r.id), no = a.bad || (a.n && a.n >= r.n ? (a.n === r.n ? "That is the full amount. If it is paid, untick it." : `That is more than ${inr(r.n)}. Check the amount received.`) : "");
+      const t = r.kind === "c" ? "" : (got.get(r.id) || "").trim(), a = t && !/^0+([.,]0{0,3})?$/.test(t) ? money(t) : { n: 0 }, o = nodes.get(r.id), no = a.bad || (a.n && a.n >= r.n ? (a.n === r.n ? "That is the full amount. If it is paid, untick it." : `That is more than ${inr(r.n)}. Check the amount received.`) : "");
       if (no) { if (o) { o.bad.textContent = no; o.bad.hidden = false; } stop(`${called(WORDS.en, r)}: ${no}`, () => o?.i.focus()); } x.list.push({ ...r, days: days(r.date, on), got: no ? 0 : a.n, left: r.n - (no ? 0 : a.n) });
     }
     x.total = x.list.reduce((a, r) => a + r.left, 0); x.of = x.list.filter((r) => r.kind !== "c").map((r) => r.id);

@@ -141,12 +141,13 @@ const card = { mount(root) {
   function add(i, im, w, h) { const k = Math.min(1, 3200 / Math.max(w, h)), c = el("canvas"); c.width = Math.max(8, Math.round(w * k)); c.height = Math.max(8, Math.round(h * k)); const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, c.width, c.height); const s = { src: c, rot: 0 }; seek(s); try { s.why = checkPhoto(c, s.quad).why; } catch { /* no opinion */ } side[i] = s; }
   async function take(files) {
     const to = want == null ? [0, 1].filter((i) => !side[i]) : [want, ...[0, 1].filter((i) => i !== want && !side[i])]; want = null; if (!to.length) return toast("Both sides have a photo already. Use Replace photo on the side you want to change.");
-    let left = 0; await job(m, null, async (p) => {
+    let left = 0; const shut = []; await job(m, null, async (p) => {
       for (const x of files) {
         if (!to.length) { left++; continue; } p(0.4, `Looking for the card in “${x.name}”`); await tick();
-        if (!x.pdf) { const im = await loadImage(x.file || new Blob([x.bytes], { type: x.type })); if (!im.naturalWidth) throw new UserError(`“${x.name}” has no size, so it cannot be used here.`); add(to[0], im, im.naturalWidth, im.naturalHeight); to.shift(); draw(); continue; }
+        if (!x.pdf) { const im = await loadImage(x.file || new Blob([x.bytes], { type: x.type })).catch(() => null); if (!im) { shut.push(`“${x.name}”`); continue; } if (!im.naturalWidth) throw new UserError(`“${x.name}” has no size, so it cannot be used here.`); add(to[0], im, im.naturalWidth, im.naturalHeight); to.shift(); draw(); continue; }
         const js = await openJs(x.bytes); try { for (let n = 1; n <= js.numPages; n++) { if (!to.length) { left++; break; } const pg = await js.getPage(n), b = pg.getViewport({ scale: 1 }), c = await render(pg, { scale: 3200 / Math.max(b.width, b.height) }); add(to.shift(), c, c.width, c.height); draw(); } } finally { await js.loadingTask.destroy(); }
       }
+      if (shut.length) throw new UserError(`This browser cannot read ${shut.join(" and ")}.`); // after the loop, so that a good photo beside it is kept
     });
     draw(); if (left) toast("A card has two sides, so the rest was left out.");
   }

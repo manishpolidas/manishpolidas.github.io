@@ -1,16 +1,17 @@
 // Saved steps: the recipes of the Workflow page, kept in this browser, and their buttons on the home desk. Look: steps.css.
-// The recipes stay as they always were, under pb-recipes: {name: [[tool, {choices}], ...]}. What is not shown on the desk and what ran last is kept beside them, under pb-steps: {hide: [names], last: {name: time}, pin: [names that come first]}.
+// The recipes stay as they always were, under pb-recipes: {name: [[tool, {choices}], ...]}. A step with a condition: see the end of only.js. What is not shown on the desk and what ran last is kept beside them, under pb-steps: {hide: [names], last: {name: time}, pin: [names that come first]}.
 import { $, el, plural } from "./core.js";
+import { lacks, pack, unpack, withOnly } from "./only.js";
 const KEY = "pb-recipes", MORE = "pb-steps";
 const get = (k) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } };
 const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 const more = () => { const m = get(MORE); return { hide: Array.isArray(m.hide) ? m.hide : [], last: m.last && typeof m.last === "object" ? m.last : {}, pin: Array.isArray(m.pin) ? m.pin.filter((n) => typeof n === "string") : [] }; };
 const without = (o, name) => Object.entries(o).filter(([n]) => n !== name);
 
-/** {name: steps}, in the order they were saved. */
-export const recipes = () => Object.fromEntries(Object.entries(get(KEY)).filter(([, l]) => Array.isArray(l) && l.length && l.every((s) => Array.isArray(s) && typeof s[0] === "string")));
+/** {name: [[tool, {choices}, condition], ...]}, in the order they were saved. */
+export const recipes = () => Object.fromEntries(Object.entries(get(KEY)).filter(([, l]) => Array.isArray(l) && l.length && l.every((s) => Array.isArray(s) && typeof s[0] === "string")).map(([n, l]) => [n, l.map(unpack)]));
 /** Keeps a recipe, the newest at the end. False when this browser does not keep it. */
-export const save = (name, steps) => put(KEY, Object.fromEntries([...without(get(KEY), name), [name, steps]])) && (used(name), true);
+export const save = (name, steps) => put(KEY, Object.fromEntries([...without(get(KEY), name), [name, steps.map(pack)]])) && (used(name), true);
 /** Takes a recipe away. Gives back a function that brings it back as it was. */
 export function forget(name) { const a = get(KEY), b = get(MORE), m = more(); put(KEY, Object.fromEntries(without(a, name))); put(MORE, { ...m, hide: m.hide.filter((n) => n !== name), last: Object.fromEntries(without(m.last, name)), pin: m.pin.filter((n) => n !== name) }); return () => { put(KEY, a); put(MORE, b); }; }
 export const shown = (name) => !more().hide.includes(name);
@@ -64,7 +65,7 @@ export function desk(d) {
     all.className = "ys-all" + (rows.length > 5 || Object.keys(r).length > rows.length ? "" : rows.length > 3 ? " ys-ph" : " ys-no"); paint();
   }
   function row(x, steps, pin) {
-    const words = steps.map(([id]) => name(id)).filter(Boolean).join(", "), say = el("small"), b = el("button.ys-b", { type: "button" }, el("b", { dir: "auto" }, x), words && el("span", {}, words), say, el("i", { "aria-hidden": "true" }, "Drop to run")), li = el("li" + (pin ? ".ys-top" : ""), {}, b), it = { name: x, steps, pin, li, b, say, words };
+    const words = steps.map(([id, , o]) => name(id) && withOnly(name(id), o)).filter(Boolean).join(", "), say = el("small"), b = el("button.ys-b", { type: "button" }, el("b", { dir: "auto" }, x), words && el("span", {}, words), say, el("i", { "aria-hidden": "true" }, "Drop to run")), li = el("li" + (pin ? ".ys-top" : ""), {}, b), it = { name: x, steps, pin, li, b, say, words };
     b.onclick = () => d.go(x, ps.filter(d.fits));
     // A file from outside can be dropped straight on the steps.
     const over = (e, on) => { if (![...e.dataTransfer.types].includes("Files")) return; e.preventDefault(); li.classList.toggle("ys-over", on); };
@@ -77,7 +78,7 @@ export function desk(d) {
     box.hidden = !n || !any; ready.hidden = !!n || !rows.length; quiet.hidden = any || n < 2 || !good.length; list.hidden = !rows.length; $(".ys-new", box).hidden = !rows.length; if (!rows.length) all.className = "ys-all";
     for (const a of [all, quiet]) if (good.length) a.dataset.t = "workflow"; else delete a.dataset.t; // with papers it takes them along, without it is a plain link
     for (const r of rows) {
-      const gone = ts ? r.steps.filter(([id]) => !known(id)).length : 0, asks = [...new Set(r.steps.map(([id, v]) => needs(id, v)?.ask).filter(Boolean))], slow = good.length >= 20 || r.steps.some(([id]) => id === "ocr-pdf");
+      const gone = ts ? r.steps.filter(([id]) => !known(id)).length : 0, asks = [...new Set(r.steps.flatMap(([id, v, o]) => [needs(id, v)?.ask, lacks(o)?.ask]).filter(Boolean))], slow = good.length >= 20 || r.steps.some(([id]) => id === "ocr-pdf");
       const t = !ps.length ? ["Tick a paper first"] : !good.length ? [`Cannot use ${d.kinds(bad)}`] : [gone && (gone === 1 ? "One step is not here any more" : `${gone} steps are not here any more`), ...asks, bad.length && "Leaves out " + Object.entries(out).map(([w, k]) => plural(k, w)).join(" and "), slow && "This can take some minutes"].filter(Boolean);
       r.b.disabled = !good.length; r.say.textContent = t.join(". "); r.say.hidden = !t.length; r.b.setAttribute("aria-label", [r.name, r.pin && "Pinned", r.words, ...t].filter(Boolean).join(". "));
     }

@@ -1,0 +1,13 @@
+/* One text with the changes marked. A line, a dotted line or a stroke says the same as the colour. */
+.rdl-out{overflow:clip}
+.rdl-who{border-bottom:1px solid var(--hair);padding-bottom:12px;margin-bottom:12px}.rdl-who p{margin:0 0 6px;font-size:16px;overflow-wrap:anywhere}.rdl-who span{color:var(--muted);font-size:15px}
+.rdl-out del{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}.rdl-out ins{color:var(--green);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.rdl-out ins.rdl-mv{color:var(--acc);text-decoration-style:dotted}
+.rdl-text{font-size:18px;line-height:1.65;max-width:44em;padding:8px 0 20px;overflow-wrap:anywhere}.rdl-text:focus{outline:0}
+.rdl-p{margin:0 0 12px;padding-inline-start:13px;border-inline-start:3px solid transparent;font-size:18px;line-height:1.65;letter-spacing:0}.rdl-p.rdl-on{border-color:var(--ink)}h4.rdl-p{font-size:23px}h5.rdl-p{font-size:20px}
+.rdl-p small{font-size:14px;font-weight:400;color:var(--muted)}.rdl-run>small{display:block}.rdl-gap{display:inline-block;width:1.6em}.rdl-row{margin:0;padding-block:5px}
+.rdl-c{cursor:pointer;border-radius:var(--r);-webkit-box-decoration-break:clone;box-decoration-break:clone}.rdl-c ins,.rdl-c del{font-weight:600}.rdl-c:hover{background:var(--bg)}.rdl-c.rdl-now{background:var(--bg);box-shadow:0 0 0 2px var(--acc)}
+.rdl-fold{display:block;width:100%;min-height:44px;margin:0 0 12px;padding:8px 16px;text-align:start;border:1px dashed var(--rule);border-radius:var(--br);background:none;color:var(--muted);font-size:15px;cursor:pointer}.rdl-fold:before{content:"+ ";font-weight:700}
+.rdl-bar{position:sticky;bottom:0;z-index:3;margin:0 -24px;padding:10px 24px calc(10px + env(safe-area-inset-bottom));background:var(--face);border-top:2px solid var(--ink)}.rdl-bar>div:last-child{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;max-width:44em}.rdl-cn{text-align:center;font-size:16px;line-height:1.2}
+.rdl-strip{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;font-size:15px;padding-bottom:6px}.rdl-strip .lnk{min-height:44px;font-size:15px}
+.rdl-save{margin:18px 0}.rdl-as{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center}
+@media(max-width:760px){.rdl-bar{margin-inline:-16px;padding-inline:16px;bottom:var(--bb,0px)}.rdl-bar>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}.rdl-cn{grid-row:1;grid-column:1/-1;text-align:start}.rdl-bar .btn{white-space:normal;line-height:1.15;padding:4px 10px}}

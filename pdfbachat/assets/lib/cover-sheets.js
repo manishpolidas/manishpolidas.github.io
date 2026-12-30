@@ -31,7 +31,7 @@ export function countOf(t, how) {
 const tidy = (s) => { try { s = decodeURIComponent(s); } catch { /* a real percent sign */ } return clean(s.replace(/_+/g, " ").replace(/(\D|^)-+|-+(?=\D|$)/g, "$1 ")).slice(0, 600); };
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** "Exhibit C - Lease" -> its own label and the title, when the paper was named before. */
-function named(t, word) { const m = word && t.match(new RegExp(`^${esc(word)}\\s+([A-Z]{1,3}|\\d{1,4}|[IVXLC]{1,7})(?:\\s*[-–—:.,]\\s*|\\s+|$)(.*)$`, "i")); return m && /^(\d+|[A-Z]+)$/.test(m[1]) ? { keep: m[1], title: clean(m[2]) } : null; }
+function named(t, word) { const m = word && t.match(new RegExp(`^${esc(word)}\\s+([A-Z]{1,3}|\\d{1,4}|[IVXLC]{1,7})(?:\\s*[-–—:.,]\\s*|\\s+|$)(.*)$`, "i")); return m && /^(\d+|[A-Z]+)$/.test(m[1]) && !/^(OF|TO|FOR|AND|THE|IN|ON|BY|NO|AT|OR|AS)$/.test(m[1]) ? { keep: m[1], title: clean(m[2]) } : null; }
 
 /* ---------- Drawing: plain items in points, y down ---------- */
 /** A text that starts from the right keeps its signs and numbers in the right order. */

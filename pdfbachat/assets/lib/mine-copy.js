@@ -12,15 +12,15 @@ const NEWER = "This copy was made by a newer version of this page. Load this pag
 const row = (x) => !!x && typeof x === "object" && !Array.isArray(x), entries = (v) => (Array.isArray(v?.papers) ? v.papers.slice(0, 5000).filter(row) : null);
 
 /* ---------- Locked ---------- */
-/** papers: [{...details, blob(): the file, old: [the same], words}]. key and lock: as in My papers. -> Blob. said(0..1) */
-export async function lockedCopy(papers, key, lock, said) {
+/** papers: [{...details, blob(): the file, old: [the same], words, groups: [names], soon: its own period}]. rest: {groups: all names, soon}, which an older page does not read. key and lock: as in My papers. -> Blob. said(0..1) */
+export async function lockedCopy(papers, key, lock, said, rest = {}) {
   const parts = [], l = []; let at = 0;
   const put = async (b) => { const iv = rnd(12), x = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, b), r = { at, n: x.byteLength, iv: b64(iv) }; at += r.n; parts.push(new Blob([x])); return r; };
   for (const [i, { blob, old = [], words, ...d }] of papers.entries()) {
     said(i / papers.length); const o = { ...d, old: [], file: await put(await (await blob()).arrayBuffer()) };
     for (const { blob: b, ...e } of old) o.old.push({ ...e, file: await put(await (await b()).arrayBuffer()) }); if (words) o.words = await put(enc.encode(JSON.stringify(words))); l.push(o);
   }
-  const iv = rnd(12), list = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, enc.encode(JSON.stringify({ app: APP, v: V, made: Date.now(), papers: l })));
+  const iv = rnd(12), list = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, enc.encode(JSON.stringify({ app: APP, v: V, made: Date.now(), ...rest, papers: l })));
   const one = JSON.stringify({ lock: { n: lock.n, salt: b64(lock.salt), iv: b64(lock.iv), test: b64(lock.test) }, iv: b64(iv), size: list.byteLength, all: at }), head = new Blob([one, "\n", await hashOf(enc.encode(one)), "\n", list]);
   return new Blob([SIGN + V + "\n", head, ...parts, head, String(head.size).padStart(12, "0")], { type: "application/octet-stream" });
 }
@@ -38,19 +38,19 @@ export async function openLocked(f) {
     let v; for (const x of good) try { v = JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: x.iv }, key, await f.slice(x.from, x.from + x.size).arrayBuffer()))); break; } catch { /* the other head may be whole */ }
     const l = entries(v); if (!l) throw new UserError(HURT); if (v.v > V) throw new UserError(NEWER);
     const start = first + (heads[0] ? heads[0].from - first + heads[0].size : +n), part = async (p) => { if (!row(p) || !(p.n >= 16 && p.n <= MOST * 1.2)) throw new Error("damaged"); const b = await f.slice(start + p.at, start + p.at + p.n).arrayBuffer(); return crypto.subtle.decrypt({ name: "AES-GCM", iv: un64(p.iv) }, key, b); };
-    return { made: +v.made || 0, cut: f.size < start + (h.all || 0), papers: l, read: async (p) => new Blob([await part(p.file)]), words: async (p) => (p.words ? JSON.parse(dec.decode(await part(p.words))) : null) };
+    return { made: +v.made || 0, groups: v.groups, soon: v.soon, cut: f.size < start + (h.all || 0), papers: l, read: async (p) => new Blob([await part(p.file)]), words: async (p) => (p.words ? JSON.parse(dec.decode(await part(p.words))) : null) };
   } };
 }
 
 /* ---------- Plain ZIP ---------- */
 /** papers as above, each with path. The list comes first in the ZIP, so that a ZIP that is cut off still says what is in it. */
-export async function zipCopy(papers, said) {
+export async function zipCopy(papers, said, rest = {}) {
   const { packZip } = await import("./own/unzip.js"), parts = [], l = []; let room = 3e6;
   for (const [i, { blob, old = [], words, ...d }] of papers.entries()) {
     said((i / papers.length) * 0.5); parts.push({ path: d.path, blob: await blob() }); const o = { ...d }; if (old.length) o.old = []; for (const { blob: b, ...e } of old) { parts.push({ path: e.path, blob: await b() }); o.old.push(e); }
     if (words) { const n = enc.encode(JSON.stringify(words)).length; if ((room -= n) > 0) o.words = words; } l.push(o);
   }
-  parts.unshift({ path: LIST, blob: new Blob([JSON.stringify({ app: APP, v: V, made: Date.now(), papers: l }, null, 1)], { type: "application/json" }) });
+  parts.unshift({ path: LIST, blob: new Blob([JSON.stringify({ app: APP, v: V, made: Date.now(), ...rest, papers: l }, null, 1)], { type: "application/json" }) });
   return packZip(parts, { progress: (p) => said(0.5 + p / 2) });
 }
 /** A ZIP without its end: goes from file to file from the start. */
@@ -69,14 +69,14 @@ export async function openZipCopy(f, folders) {
   let v = null; if (at) try { v = JSON.parse(await (await at.get()).text()); } catch { l = l.filter((x) => x.path !== LIST); } if (v && v.app !== APP) return null; if (v?.v > V) throw new UserError(NEWER);
   // Without the list, the folders say the kind and the names are those of the files.
   const by = new Map(l.map((x) => [x.path, x])), papers = entries(v)?.filter((p) => typeof p.path === "string") || (ours || (at && !v) ? l.filter((x) => x.path !== LIST && x.path.includes("/")).map((x) => ({ path: x.path, name: x.path.split("/").pop(), kind: Object.keys(folders).find((k) => x.path.startsWith(folders[k] + "/")) || "other" })) : null); if (!papers) return null;
-  return { made: +v?.made || 0, cut, bare: !v, papers, read: async (p) => { const x = by.get(p.path); if (!x || x.size > MOST) throw new Error("damaged"); return x.get(); }, words: async (p) => (row(p.words) ? p.words : null) };
+  return { made: +v?.made || 0, groups: v?.groups, soon: v?.soon, cut, bare: !v, papers, read: async (p) => { const x = by.get(p.path); if (!x || x.size > MOST) throw new Error("damaged"); return x.get(); }, words: async (p) => (row(p.words) ? p.words : null) };
 }
 
-/** Reads every file of a copy once and says which are whole. here(hash): is it here already. -> {fine: [paper with blob and hash], twice, hurt: [names]}. The files themselves stay where they are until they are needed. */
+/** Reads every file of a copy once and says which are whole. here(hash): is it here already. -> {fine: [paper with blob and hash], twice, same: [{hash, groups}] of those that are here, hurt: [names]}. The files themselves stay where they are until they are needed. */
 export async function check(c, here, said) {
-  const r = { fine: [], twice: [], hurt: [], old: 0 }, seen = new Set(), look = async (p) => { const b = await c.read(p), h = await hashOf(await b.arrayBuffer()); if (typeof p.hash === "string" && p.hash.length === 64 && p.hash !== h) throw new Error("damaged"); return h; };
+  const r = { fine: [], twice: [], same: [], hurt: [], old: 0 }, seen = new Set(), look = async (p) => { const b = await c.read(p), h = await hashOf(await b.arrayBuffer()); if (typeof p.hash === "string" && p.hash.length === 64 && p.hash !== h) throw new Error("damaged"); return h; };
   for (const [i, p] of c.papers.entries()) {
-    said(i / c.papers.length); const name = typeof p.name === "string" && p.name ? p.name : "Paper"; let hash; try { hash = await look(p); } catch { r.hurt.push(name); continue; } if (here(hash) || seen.has(hash)) { r.twice.push(name); continue; } seen.add(hash);
+    said(i / c.papers.length); const name = typeof p.name === "string" && p.name ? p.name : "Paper"; let hash; try { hash = await look(p); } catch { r.hurt.push(name); continue; } if (here(hash) || seen.has(hash)) { r.twice.push(name); if (!seen.has(hash)) r.same.push({ hash, groups: p.groups }); continue; } seen.add(hash);
     const old = []; for (const e of (Array.isArray(p.old) ? p.old : []).filter(row)) try { old.push({ ...e, hash: await look(e) }); } catch { r.old++; } r.fine.push({ ...p, hash, old });
   }
   return r;

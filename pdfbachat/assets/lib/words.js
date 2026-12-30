@@ -1,7 +1,7 @@
 // Words from a picture: evens out the light, straightens the lines, reads the chosen languages with the shared OCR engine, then marks the words it is not sure of.
 // Every word keeps its place in the text and its corners on the picture, so a doubtful word can be shown in both.
 import { el, out, loadImage, canvasOf, tick, stem, plural, UserError, ocr, size, apart, wordsOf, langOptions, langStart, langFiles, langOrder, keepLang, glue, isRtl, undirected } from "./core.js";
-import { dropzone, fields, meter, busy, saveAs, toast, dialog } from "./ui.js";
+import { dropzone, fields, meter, busy, saveAs, toast, dialog, nextLine } from "./ui.js";
 import { STRANGE, judge, poor, question, unread } from "./script.js";
 
 const KEEP = 3200, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -172,9 +172,10 @@ function mount(root) {
   const none = el("div.wd-none", { hidden: true }, el("p", {}, NONE), el("p.acts", {}, button("Turn the picture", turnIt), button("Choose another", () => dz.inp.click())));
   const right = el("div.wd-side", {}, el("p.wd-lab", {}, el("b", {}, "Text"), right1, back), box, none), odd = el("div"), check = el("div.wd-check"), quick = el("div.wd-quick");
   const two = el("section.step", { hidden: true }, h2, el("div.wd-two", {}, el("div.wd-side", {}, el("p.wd-lab", {}, el("b", {}, "Picture"), whole, turnB), frame), right), odd, say, check, quick);
-  const main = button("Copy the words", () => copy(0, box.value.length, main), "", { disabled: true }), save = button("Save as text file", () => saveAs(out(stem(cur?.pic.name || "picture") + "-words.txt", box.value)), ".ghost", { hidden: true }), again = button("Read again", () => go(), "", { hidden: true });
+  const asText = () => out(stem(cur?.pic.name || "picture") + "-words.txt", box.value), on = el("div", { hidden: true }, nextLine([{ name: "words.txt", blob: new Blob([]) }], undefined, () => [asText()]));
+  const main = button("Copy the words", () => copy(0, box.value.length, main), "", { disabled: true }), save = button("Save as text file", () => saveAs(asText()), ".ghost", { hidden: true }), again = button("Read again", () => go(), "", { hidden: true });
   const share = navigator.share && button("Share", () => navigator.share({ text: box.value }).catch((e) => { if (e.name !== "AbortError") toast("The words could not be shared. Copy them instead."); }), ".ghost", { hidden: true });
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your picture"), dz.box, file, cam, el("div.wd-lang", {}, f.box)), two, el("section.step.run", {}, el("p.acts.wd-run", {}, again, main, save, share), m.box, told)));
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your picture"), dz.box, file, cam, el("div.wd-lang", {}, f.box)), two, el("section.step.run", {}, el("p.acts.wd-run", {}, again, main, save, share), m.box, on, told)));
   new ResizeObserver(draw).observe(frame);
   // The page leaves pasting inside a text box alone, so a pasted picture is caught here.
   box.addEventListener("paste", (e) => { if (e.clipboardData.files.length && !e.clipboardData.getData("text")) { e.preventDefault(); dz.take(e.clipboardData.files); } });
@@ -223,7 +224,7 @@ function mount(root) {
     back.hidden = !stash.length || reading; if (stash.length) { const s = stash.at(-1); back.textContent = s.text !== s.read ? "Bring back my text" : "Show the other text"; }
     draw(); list();
   }
-  function usable() { const no = !box.value.trim(); main.disabled = no; save.hidden = no; if (share) share.hidden = no; }
+  function usable() { const no = !box.value.trim(); main.disabled = no; save.hidden = on.hidden = no; if (share) share.hidden = no; }
   const doubts = () => (cur && cur.pic === pic && !halt && !cur.odd ? cur.words.filter(unsure) : []);
   function list() {
     const d = doubts(), n = cur && !halt && !cur.odd ? (cur.text.match(/[^\s]*[\p{L}\p{N}][^\s]*/gu) || []).length : 0, most = list.all ? d.length : 18;

@@ -1,7 +1,7 @@
 // Photo and signature fitter: crop to the shape a form asks for, save at exact pixels inside a KB range, then read the saved file back and check it.
 // KB: some sites count 1000 bytes, others 1024. The largest limit uses 1000 and the smallest 1024, the stricter side each time, so the file passes either way.
 import { el, out, download, loadImage, canvasOf, toBytes, tick, UserError } from "./core.js";
-import { dropzone, fields, meter, busy, toDesk, handTo, wayBack } from "./ui.js";
+import { dropzone, fields, meter, busy, toDesk, handTo, wayBack, nextLine } from "./ui.js";
 import { limitsBar } from "./limits.js";
 
 const FULL = 12e6, VIEW = 1200, ZOOM = 10, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), num = (n) => n.toLocaleString("en-IN"), size = (n) => `${num(Math.round(n / 102.4) / 10)} KB`;
@@ -248,7 +248,7 @@ function mount(root) {
     return el("section.ph-card", {}, el("div.ph-pic", {}, el("img", { src: url, alt: "Finished " + s.id })), el("div", {}, el("h3", {}, r.name), el("p.ph-size", {}, `${r.rows[0][1]} pixels, ${size(r.blob.size)} (${num(r.blob.size)} bytes)`),
       el("ul.ph-rules", {}, r.rows.map(([a, b, ok]) => el("li" + (ok ? ".good" : ".bad"), {}, el("b", {}, ok ? "Met" : "Not met"), el("span", {}, a), !ok && el("i", {}, "It is " + b)))), r.notes.map((n) => el("p.note", {}, n)),
       s === cur && s.limits.offer(), el("p.acts", {}, back && back.btn, el("button.btn" + (back ? ".ghost" : ""), { type: "button", onclick: () => download(r.blob, r.name) }, r.met ? "Download " + s.id : "Download anyway"), toDesk([r]), navigator.canShare?.({ files: [file] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: [file] }).catch(() => {}) }, "Share"),
-        s === cur && !back && !other.done && el("button.btn.ghost", { type: "button", onclick: () => { pick(other); root.scrollIntoView({ block: "start" }); (other.pic ? go : dz.box.querySelector("button")).focus({ preventScroll: true }); } }, `Now do the ${other.id}`))));
+        s === cur && !back && !other.done && el("button.btn.ghost", { type: "button", onclick: () => { pick(other); root.scrollIntoView({ block: "start" }); (other.pic ? go : dz.box.querySelector("button")).focus({ preventScroll: true }); } }, `Now do the ${other.id}`)), r.met && !back && nextLine([r], s.sign ? "photo-fitter signature" : "photo-fitter")));
   }
   sync(); return { take: dz.take };
 }

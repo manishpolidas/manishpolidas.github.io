@@ -286,14 +286,13 @@ function mount(root) {
 
   /* Saving, and passing it on without saving first */
   async function build(fn) { if (saving || !P) return; shut(); saving = true; state(); work.inert = true; try { m.set(0.4, "Making the picture"); await tick(); const o = await make(P); m.done(); await fn(o); } catch (e) { m.fail(e, false); } finally { saving = false; work.inert = false; state(); } }
-  const link = (id, name, o) => el("button.lnk", { type: "button", onclick: (e) => send(id, o, e.currentTarget) }, name);
   async function send(id, o, b) { b.disabled = true; const was = P?.dirty; if (P) P.dirty = false; try { await handTo(document.documentElement.dataset.base + id + "/", [o]); } catch { if (P) P.dirty = was; toast("This browser could not pass the picture on. Save it, then open the other tool and add it there."); } b.disabled = false; }
   const passOn = (id, b) => (P?.marks.length ? build((o) => send(id, o, b)) : P && send(id, { name: P.name, blob: P.file }, b));
   function save() {
     if (P && !P.marks.length) return m.fail(new UserError("There is nothing on the picture yet. Put an arrow, a circle, words or a number on it first."), false);
     build((o) => {
       const n = P.marks.length, left = P.list ? numbers(P).length - named(P).length : 0, lost = !P.list && named(P).length; P.dirty = false;
-      results(res, [o], { did: `Put ${plural(n, "mark")} on it`, note: `Your marks are part of the new picture and cannot be moved in it. The old picture is not changed. The place and time stored inside a photo are not carried over.${left ? ` ${left === 1 ? "One number has" : left + " numbers have"} no name, so ${left === 1 ? "it is" : "they are"} not in the list.` : ""}${lost ? " The names of the numbers were left out, as you chose." : ""}`, html: el("p.next", {}, el("b", {}, "Next: "), link("image-to-pdf", "Make it a PDF", o), link("compress-image", "Make it smaller", o), link("hide-in-photo", "Hide a face or a number", o)) });
+      results(res, [o], { did: `Put ${plural(n, "mark")} on it`, note: `Your marks are part of the new picture and cannot be moved in it. The old picture is not changed. The place and time stored inside a photo are not carried over.${left ? ` ${left === 1 ? "One number has" : left + " numbers have"} no name, so ${left === 1 ? "it is" : "they are"} not in the list.` : ""}${lost ? " The names of the numbers were left out, as you chose." : ""}` });
       [...res.querySelectorAll(".acts .btn")].find((b) => /^Download/.test(b.textContent))?.click();
     });
   }

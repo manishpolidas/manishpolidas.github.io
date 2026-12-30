@@ -2,13 +2,13 @@
 // Loaded only when a result goes on to another tool, when the list is opened, or when this tab already has versions. One tool used once writes nothing.
 // The list itself (names, times, what was done) is in sessionStorage under pb-versions, so two tabs never see each other's. The files are in the store of handTo(), key "ver:<tab>:<id>:<bytes>".
 // A tab that is alive holds the lock "pb-tab:<tab>". Files of a tab without it are deleted by the next page of this site that opens. pb-tabs in localStorage says when each tab was last left, because a tab going from page to page has no lock for a moment.
-import { el, $, openBlob, render, size, plural, uid, download } from "./core.js";
+import { el, $, openBlob, render, size, plural, uid, download, zipAll } from "./core.js";
 import { tag, tx, handTo, toast } from "./ui.js";
 
 const KEY = "pb-versions", TABS = "pb-tabs", CAP = 2e8, MAX = 5, SET = 30, GRACE = 6e4, BIG = 4e7, base = document.documentElement.dataset.base, span = (id = "") => (id ? IDBKeyRange.bound(`ver:${id}:`, `ver:${id};`) : IDBKeyRange.bound("ver:", "ver;"));
 const parse = (raw) => { try { return JSON.parse(raw) || null; } catch { return null; } }, here = () => $("#tool") ? location.pathname : "";
-// s: {id, seen, t: {trail: {v: [version], low, more, old: [trails that were joined into it]}}, papers: {desk key: ref}, at: {page: [refs open there]}}
-// version: {id, at, what, n: changes since the start, f: [{k, name, type, size, pages, gone}], root, of: the version it went back to, saved}. ref: {t, id, i: which file of it}
+// s: {id, seen, t: {trail: {v: [version], low, more, old: [trails that were joined into it]}}, papers: {desk key: ref}, at: {page: [refs open there]}, made: {page: [refs of the result that went on from there]}}
+// version: {id, at, what, n: changes since the start, f: [{k, name, type, size, pages, gone}], root, born: the start was made here, not opened, of: the version it went back to, saved}. ref: {t, id, i: which file of it}
 const load = () => { try { const s = parse(sessionStorage[KEY]); return s?.id && s.t ? s : null; } catch { return null; } };
 const save = (s) => { try { sessionStorage[KEY] = JSON.stringify(s); return true; } catch { return false; } };
 const NEW = uid() + uid(), fresh = () => ({ id: NEW, seen: Date.now(), t: {}, papers: {}, at: {} });
@@ -77,6 +77,8 @@ function add(s, g, outs, alone) {
   const at = g.from.map((f) => tag.get(f)?.ref).filter((r) => row(s, r)); if (here() && at.length && g.path === here()) s.at[here()] = at;
   return t;
 }
+/** A result that was made from typed words, not from a file: it starts a list of its own, so that the next tool can lead back to it. */
+function born(s, g, o) { const t = uid(), v = { id: uid(), at: g.at, what: `The one from ${g.tool || "the last tool"}`, n: 0, root: 1, born: 1, f: [meta(s, o.blob, o.name)], ...(g.saved && { saved: 1 }) }; s.t[t] = { v: [v] }; g.ref = { t, id: v.id, i: 0 }; return t; }
 /** Keeps the start and the last five different versions of each list, and forgets lists nothing points to any more. */
 function trim(s) {
   const out = new Set(Object.values(s.papers).map((r) => r.id)); // a paper on the desk still finds its list, though its own version is no longer kept
@@ -108,8 +110,8 @@ async function write(s, now) {
 /** Called by handTo(): put(refs) writes the handover. It comes first, and takes the room of the versions when there is not enough for both. */
 export async function send(outs, put) {
   await ready; const s = load() || fresh(), one = outs.length === 1, now = [];
-  const refs = outs.map((o) => { const g = tag.get(o.blob); if (!g) return null; if (live(s, g.ref)) return g.ref; if (!g.from?.length) return null; now.push(add(s, g, [o], one)); return g.ref; });
-  if (!navigator.locks || !refs.some(Boolean)) return put([]);
+  const refs = outs.map((o) => { const g = tag.get(o.blob); if (!g) return null; if (live(s, g.ref)) return g.ref; now.push(g.from?.length ? add(s, g, [o], one) : born(s, g, o)); return g.ref; });
+  if (!navigator.locks || !refs.some(Boolean)) return put([]); if (here()) (s.made ||= {})[here()] = refs.filter(Boolean);
   try { await put(refs); } catch (e) { const n = await keys(s.id).catch(() => []); if (!n.length) throw e; await tx("readwrite", (d) => d.delete(span(s.id))); n.forEach((k) => lose(s, k)); await put(refs); }
   try { await write(s, now.length ? now : refs.filter(Boolean).map((r) => r.t)); } catch (e) { console.warn(e?.message || e); }
 }
@@ -129,6 +131,14 @@ async function goTo(s, t, v) {
   if (T.v.at(-1).of) T.v.pop(); T.v.push(n); fs.forEach((f, i) => tag.set(f, { ref: { t, id: n.id, i } })); return fs;
 }
 
+/** Gives versions of files to the browser to save, several as one ZIP. False, with a word to the person, when they are gone. */
+async function fetchOut(fs) {
+  const l = []; for (const f of fs) { const b = !f.gone && (await blobOf(f)); if (!b) return toast("That version is no longer here."), false; l.push({ name: f.name, blob: b }); }
+  if (l.length === 1) download(l[0].blob, l[0].name); else { const z = await zipAll(l, "earlier-files.zip"); download(z.blob, z.name); } return true;
+}
+/** "Download it", for a result that went on to another tool without being saved. */
+const fetchB = (fs) => el("button.lnk", { type: "button", onclick: async (e) => { const b = e.currentTarget; b.disabled = true; try { if (await fetchOut(fs)) b.textContent = "Download again"; } catch { toast("It could not be saved here."); } b.disabled = false; } }, fs.length > 1 ? "Download them" : "Download it");
+
 /* ---------- The list ---------- */
 /** Shows the lists and waits. use(view, version) is called for "Use this one". */
 function sheet(vs, { use, note, fits = () => true }) {
@@ -140,7 +150,7 @@ function sheet(vs, { use, note, fits = () => true }) {
   const go = (v) => { const b = el("button.btn.small", { type: "button", "aria-label": `Use this one: ${v.what}, ${clock(v.at)}`, onclick: async () => { d.inert = true; await use(cur, v); d.close(); } }, fits(v) ? "Use this one" : "Put on the desk"); return b; };
   const about = (v) => [clock(v.at), v.f.length > 1 ? plural(v.f.length, "file") : v.f[0].pages && plural(v.f[0].pages, "page"), size(v.f.reduce((a, f) => a + f.size, 0))].filter(Boolean).map((t) => t.replace(/ /g, "\u00a0")).join(" · ");
   function draw() {
-    const me = ++job; let line = Promise.resolve(); shown = null; big.replaceChildren(); say.hidden = !(cur.low || cur.more); say.textContent = (cur.low ? "Older versions were let go to save memory." : "Only the last five versions are kept.") + (cur.root ? (cur.v.find((v) => v.root)?.f.length > 1 ? " The files you opened are kept." : " The file you opened is kept.") : "");
+    const me = ++job; let line = Promise.resolve(); shown = null; big.replaceChildren(); say.hidden = !(cur.low || cur.more); say.textContent = (cur.low ? "Older versions were let go to save memory." : "Only the last five versions are kept.") + (cur.root ? (cur.v.find((v) => v.root)?.f.length > 1 ? " The files you opened are kept." : cur.v.find((v) => v.root)?.born ? " The first one is kept." : " The file you opened is kept.") : "");
     list.replaceChildren(...cur.v.map((v) => {
       const pic = el("em", {}, (v.f[0].name.split(".").pop() || "").slice(0, 4).toUpperCase()), sub = el("i", {}, about(v)), is = v.id === cur.now;
       line = line.then(() => me === job && small(v, pic, sub)).catch((e) => console.warn(e?.message || e));
@@ -163,7 +173,7 @@ function sheet(vs, { use, note, fits = () => true }) {
     const me = (shown = {}); let doc, n = 1, busy = null, turn = null; if (!quiet) d.classList.add("look"); list.querySelectorAll("li").forEach((li) => li.firstChild.setAttribute("aria-pressed", String(li.dataset.v === v.id)));
     const hold = el("div.vr-page", { tabindex: "0", role: "group", "aria-label": "Page picture" }, el("p.muted", {}, "Opening…")), at = el("span", { role: "status" }), prev = el("button.btn.ghost.small", { type: "button", onclick: () => page(n - 1) }, "Previous"), next = el("button.btn.ghost.small", { type: "button", onclick: () => page(n + 1) }, "Next"), nav = el("p.vr-nav", { hidden: true }, prev, at, next);
     const one = v.f.length > 1 && el("select", { "aria-label": "Which file to preview", onchange: () => file(v.f[one.value]) }, v.f.map((f, i) => el("option", { value: String(i) }, f.name))), back = el("button.lnk.vr-back", { type: "button", onclick: () => { d.classList.remove("look"); list.querySelector(`[data-v="${v.id}"] button`)?.focus(); } }, "Back to the list");
-    big.replaceChildren(...[back, el("h3", {}, v.what), one, hold, nav, v.id !== cur.now && el("p.acts.vr-use", {}, go(v))].filter(Boolean)); if (!quiet && !wide()) back.focus();
+    big.replaceChildren(...[back, el("h3", {}, v.what), one, hold, nav, el("p.acts.vr-use", {}, v.id !== cur.now && go(v), el("button.btn.ghost.small", { type: "button", "aria-label": `Download ${v.what}`, onclick: async (e) => { const b = e.currentTarget; if (await fetchOut(v.f)) b.textContent = "Downloaded"; } }, "Download"))].filter(Boolean)); if (!quiet && !wide()) back.focus();
     const word = (t) => { nav.hidden = true; hold.replaceChildren(el("p.muted", {}, t)); };
     async function page(k) { const own = turn; if (busy === own || k < 1 || k > doc.numPages) return; busy = own; n = k; try { const pg = await doc.getPage(n), q = pg.getViewport({ scale: 1 }), c = await render(pg, { scale: Math.min(3, (Math.min(600, hold.clientWidth || 320) * Math.min(2, devicePixelRatio || 1)) / q.width) }); if (shown !== me || own !== turn) return; c.setAttribute("role", "img"); c.setAttribute("aria-label", "Page " + n); hold.replaceChildren(c); hold.scrollTop = 0; at.textContent = `Page ${n} of ${doc.numPages}`; const f = document.activeElement; prev.disabled = n < 2; next.disabled = n === doc.numPages; if (f?.disabled) (prev.disabled ? next : prev).focus(); nav.hidden = doc.numPages < 2; } catch { if (own === turn) word("This page could not be drawn."); } finally { if (busy === own) busy = null; } }
     async function file(f) {
@@ -201,19 +211,21 @@ export async function ofResult(outs, accept) {
   else { const c = structuredClone(s), keep = outs.map((o) => tag.get(o.blob)?.ref), ins = g.from.map((f) => [tag.get(f), tag.get(f)?.ref]); const t = add(c, g, outs, true); trim(c); vs = views(c, [{ t, id: c.t[t].v.at(-1).id }]); if (vs[0]) vs[0].made = 1; outs.forEach((o, i) => { tag.get(o.blob).ref = keep[i]; }); ins.forEach(([x, r], i) => (x ? (x.ref = r) : tag.delete(g.from[i]))); }
   if (!vs.length) return toast("There is no earlier version of this one any more."); await sheet(vs, { fits: (v) => takes(accept, v), use: (view, v) => useHere(view, v, outs, accept) });
 }
+const one0 = (s, refs) => { const w = [...new Set(refs.map((r) => row(s, r).what.replace(/^The one from /, "")))]; return w.length > 1 ? "other tools" : w[0]; };
 /** Under a file that was changed before: "2 changes made. Go back". */
 export async function line(api, files, accept) {
-  await ready; const s = load(), refs = files.map((f) => tag.get(f)?.ref).filter((r) => live(s, r)), vs = s ? views(s, refs) : [], l = refs.filter((r) => row(s, r).n || row(s, r).of); api.trail?.remove(); files.forEach((f) => { const g = tag.get(f)?.ref, w = row(s, g)?.f[g.i || 0]; if (w) mem.set(w.k, f); }); if (!l.length || !vs.length) return;
+  await ready; const s = load(), refs = files.map((f) => tag.get(f)?.ref).filter((r) => live(s, r)), vs = s ? views(s, refs) : [], l = refs.filter((r) => row(s, r).n || row(s, r).of), kept = refs.filter((r) => { const v = row(s, r); return !v.saved && !v.of && (v.born || (v.n && v.f.length === 1)) && !v.f[r.i || 0].gone; }).map((r) => row(s, r).f[r.i || 0]); api.trail?.remove(); files.forEach((f) => { const g = tag.get(f)?.ref, w = row(s, g)?.f[g.i || 0]; if (w) mem.set(w.k, f); }); if (!l.length || !vs.length) { if (kept.length) show(`${kept.length > 1 ? plural(kept.length, "file") : `“${kept[0].name}”`} ${kept.length > 1 ? "are" : "is"} from ${one0(s, refs)}.`, fetchB(kept)); return; }
   const v = row(s, l[0]), one = l.length === 1, text = !one ? `${l.length} of these files were changed before.` : v.of ? `${v.what}. Newer versions are kept.` : `${files.length > 1 ? `“${v.f[l[0].i || 0].name}”: ` : ""}${plural(v.n, "change")} made.`;
-  const box = (api.trail = el("p.vr-line", {}, el("span", {}, text), el("button.lnk", { type: "button", onclick: () => sheet(vs, { note: "Using one opens it here again. What you did on this page and did not save is lost.", fits: (x) => takes(accept, x), use: (view, x) => useHere(view, x, null, accept) }) }, one && v.of ? "See all versions" : "Go back")));
-  const by = api.box.nextElementSibling; if (api.box.offsetParent) (by?.matches(".files") ? by : api.box).after(box); else { const p = [...$("#tool").children].find((n) => n.offsetParent); box.classList.add("vr-out"); p?.before(box); }
+  show(text, el("button.lnk", { type: "button", onclick: () => sheet(vs, { note: "Using one opens it here again. What you did on this page and did not save is lost.", fits: (x) => takes(accept, x), use: (view, x) => useHere(view, x, null, accept) }) }, one && v.of ? "See all versions" : "Go back"), kept.length > 0 && fetchB(kept));
+  function show(...kids) { const box = (api.trail = el("p.vr-line", {}, el("span", {}, kids.shift()), kids)), by = api.box.nextElementSibling; if (api.box.offsetParent) (by?.matches(".files") ? by : api.box).after(box); else { const p = [...$("#tool").children].find((n) => n.offsetParent); box.classList.add("vr-out"); p?.before(box); } }
 }
 /** After a reload or the Back button the page is empty. The file that was open here can be opened again. */
 export async function offer() {
-  await ready; const s = load(), nav = performance.getEntriesByType("navigation")[0]?.type, refs = (s?.at[here()] || []).filter((r) => row(s, r) && !row(s, r).f[r.i || 0].gone); if (!refs.length || !/^(reload|back_forward)$/.test(nav) || document.body.classList.contains("busy")) return;
-  const f = refs.map((r) => row(s, r).f[r.i || 0]), box = el("p.vr-line.vr-out", {}, el("span", {}, f.length > 1 ? `You had ${f.length} files open here.` : `You had “${f[0].name}” open here.`), el("button.lnk", { type: "button", onclick: async (e) => {
-    const b = e.currentTarget; b.disabled = true; try { const fs = []; for (const [i, x] of f.entries()) { const y = new File([await blobOf(x)], x.name, { type: x.type }); keyed.set(y, x.k); tag.set(y, { ref: refs[i] }); fs.push({ name: x.name, blob: y }); } await handTo(location.pathname + location.search, fs); } catch { toast("It could not be opened again. Choose the file again."); box.remove(); } } }, "Open it again"));
-  $("#tool").prepend(box); document.addEventListener("pb-busy", () => document.body.classList.contains("busy") && box.remove());
+  await ready; const s = load(), nav = performance.getEntriesByType("navigation")[0]?.type, there = (l) => (l || []).filter((r) => row(s, r) && !row(s, r).f[r.i || 0].gone), of = (r) => row(s, r).f[r.i || 0], busyNow = () => document.body.classList.contains("busy"), refs = busyNow() ? [] : there(s?.at[here()]), made = there(s?.made?.[here()]).map(of); if ((!refs.length && !made.length) || !/^(reload|back_forward)$/.test(nav)) return;
+  const f = refs.map(of), again = () => el("button.lnk", { type: "button", onclick: async (e) => {
+    const b = e.currentTarget; b.disabled = true; try { const fs = []; for (const [i, x] of f.entries()) { const y = new File([await blobOf(x)], x.name, { type: x.type }); keyed.set(y, x.k); tag.set(y, { ref: refs[i] }); fs.push({ name: x.name, blob: y }); } await handTo(location.pathname + location.search, fs); } catch { toast("It could not be opened again. Choose the file again."); box.remove(); } } }, "Open it again");
+  const opened = f.length > 0 && el("p.vr-line.vr-out", {}, el("span", {}, f.length > 1 ? `You had ${f.length} files open here.` : `You had “${f[0].name}” open here.`), again()), box = el("div", {}, opened, made.length > 0 && el("p.vr-line.vr-out", {}, el("span", {}, made.length > 1 ? `You made ${made.length} files here.` : `You made “${made[0].name}” here.`), fetchB(made)));
+  $("#tool").prepend(box); if (opened) document.addEventListener("pb-busy", () => busyNow() && opened.remove()); // another file is open now
 }
 /** handed() got files: note which ones this page has, for offer(). */
 export async function arrived(refs) { await ready; const s = load(), l = refs.filter((r) => live(s, r)); if (!s || !here() || !l.length) return; s.at[here()] = l; save(s); }

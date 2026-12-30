@@ -1,7 +1,7 @@
 // Crop and straighten a picture: a frame with handles, a level from -15 to 15 degrees, quarter turns and fixed shapes. Several pictures can share one shape.
 // The picture turns about its middle. The frame never reaches past its edge, so no empty corners are saved.
 import { el, out, stem, size, plural, loadImage, toBlob, tick, UserError } from "./core.js";
-import { dropzone, meter, busy, results, toast, handTo, trackLate, asWords } from "./ui.js";
+import { dropzone, meter, busy, results, toast, trackLate, asWords } from "./ui.js";
 
 const VIEW = 1400, PAD = 25, MOST = 15, SMALL = 600, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), px = (w, h) => `${w} × ${h}`;
 const SHAPES = [["free", "Free"], ["square", "Square", 1], ["4:5", "4:5", 0.8], ["16:9", "16:9", 16 / 9], ["photo", "Like the photo"]];
@@ -207,8 +207,7 @@ function mount(root) {
       m.done(); if (!outs.length) throw new UserError("None of these pictures could be saved. Try fewer at a time.");
       const one = outs.length === 1, small = outs.filter((o) => Math.max(o.w, o.h) < SMALL), notes = outs.flatMap((o) => (one ? o.notes : o.notes.map((n) => `${o.name}: ${n}`)));
       if (small.length && !one) notes.push(`${small.length === 1 ? `“${small[0].name}” is` : `${small.length} pictures are`} small and will look unclear when printed.`); notes.push(`Your own ${one ? "file is" : "files are"} not changed. The date, place and camera details in ${one ? "it" : "them"} are not copied to the new ${one ? "one" : "ones"}.`);
-      const on = [["compress-image", "Make smaller"], ["photo-fitter", "Fit to a form"], ["image-to-pdf", "Make a PDF"]].filter(([id]) => one || id !== "photo-fitter"), html = el("p.next", {}, el("b", {}, "Next: "), on.map(([id, t]) => el("button.lnk", { type: "button", onclick: async (e) => { const b = e.currentTarget; b.disabled = true; try { await handTo(document.documentElement.dataset.base + id + "/", outs); } catch { toast("This browser could not pass the picture on. Download it, then open it there."); } b.disabled = false; } }, t)));
-      results(res, outs, { note: notes.join(" "), left, html, zip: "cropped-pictures" });
+      results(res, outs, { note: notes.join(" "), left, zip: "cropped-pictures" });
     } catch (e) { m.fail(e, false); }
     lock(false);
   }

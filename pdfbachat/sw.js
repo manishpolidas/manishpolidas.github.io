@@ -1,6 +1,6 @@
 // Built by _src/build.mjs. Each version of the site has a store of its own, and only files with the right fingerprint go in, so old and new parts never mix. Engines and fonts have one store for all versions.
 // Pages: network first, saved copy when nothing answers. Scripts and styles: from the store of the version the page belongs to. The third store holds notes: which tools were made ready, and which open page has another version than this one.
-const V="3c4c08eb",C="pdfbachat-"+V,VEN="pdfbachat-engines-1",NOTE="pdfbachat-engines-0",B="/pdfbachat/",LIST="748a0b135e67",HEX=/^pdfbachat-([0-9a-f]{8})$/;
+const V="39ff7f5e",NO=262,DAY="2026-12-30",C="pdfbachat-"+V,VEN="pdfbachat-engines-1",NOTE="pdfbachat-engines-0",B="/pdfbachat/",LIST="f750d4eb0f7c",HEX=/^pdfbachat-([0-9a-f]{8})$/;
 const isVen=p=>/^assets\/(vendor|fonts)\//.test(p),at=(n,p)=>caches.match(B+p,{cacheName:n,ignoreVary:true}),json=async(n,p,d)=>{try{const r=await at(n,p);return r?await r.json():d}catch{return d}};
 const put=async(n,p,b,t)=>(await caches.open(n)).put(B+p,new Response(b,{headers:{"content-type":t||"","content-length":String(b.byteLength)}}));
 const hash=async b=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",b))].slice(0,6).map(x=>x.toString(16).padStart(2,"0")).join("");
@@ -20,7 +20,7 @@ for(const i of[...m.base,...m.pdf,...t.parts])add(m.files[i][0],m.files[i][1]);f
 const olds=(await caches.keys()).filter(k=>HEX.test(k)&&k!==C),q=[...want];
 await Promise.all(Array.from({length:6},async()=>{while(q.length){const[p,h]=q.shift(),n=isVen(p)?VEN:C,had=await at(n,p);if(had&&(n===C||await hash(await had.arrayBuffer())===h))continue;let ok=false;
 if(h&&n===C)for(const o of olds){const r=await at(o,p);if(!r)continue;const b=await r.arrayBuffer();if(await hash(b)===h){await put(C,p,b,r.headers.get("content-type"));ok=true;break}}
-if(!ok){const[b,t]=await got(p,h).catch(e=>{q.length=0;throw e});await put(n,p,b,t)}}}));
+if(!ok){const x=await got(p,h).catch(e=>{if(!h&&e.message===p+" 404")return;q.length=0;throw e});if(x)await put(n,p,...x)} /* a page that is gone must not hold up every later version */}}));
 self.skipWaiting()})()));
 /* Pages that are still open keep the store of their version. */
 async function sweep(all){const t=await tabs(),live=new Set((await self.clients.matchAll({type:"window",includeUncontrolled:true})).map(w=>w.id)),n=Object.keys(t).length;for(const id in t)if(!live.has(id)&&!(Date.now()-young.get(id)<60000))delete t[id];if(Object.keys(t).length<n)await keep(t);const use=new Set(Object.values(t)),was=await json(NOTE,"offline-versions",[]);for(const k of await caches.keys()){const v=HEX.exec(k)?.[1];if(v&&v!==V&&!use.has(v)&&(all||was.includes(v)))await caches.delete(k)}}
@@ -31,10 +31,11 @@ await put(NOTE,"offline-versions",new TextEncoder().encode(JSON.stringify([...wa
 for(const k of await caches.keys())if(/^pdfbachat-engines-\d+$/.test(k)&&k!==VEN&&k!==NOTE)await caches.delete(k);
 const m=await list().catch(()=>0);if(m&&await caches.has(VEN)){const c=await caches.open(VEN);for(const r of await c.keys()){const h=m.by.get(new URL(r.url).pathname.slice(B.length));if(h&&await hash(await(await c.match(r)).arrayBuffer())!==h)await c.delete(r)}}
 await sweep(true);await self.clients.claim()})()));
-self.addEventListener("message",e=>{const d=e.data||{};if(d.v)e.waitUntil(mark(e.source?.id,d.v).then(async()=>{const p=new URL(e.source.url).pathname.slice(B.length).replace(/index\.html$/,"");if(d.v===V&&!await at(C,p)){const[b,t]=await got(p,"");await put(C,p,b,t)}}).catch(()=>{}));if(d.ask&&e.ports[0]){e.ports[0].postMessage(V);if(d.take)self.clients.claim().catch(()=>{})}});
+self.addEventListener("message",e=>{const d=e.data||{};if(d.v)e.waitUntil(mark(e.source?.id,d.v).then(async()=>{const p=new URL(e.source.url).pathname.slice(B.length).replace(/index\.html$/,"");if(d.v===V&&!await at(C,p)){const[b,t]=await got(p,"");await put(C,p,b,t)}}).catch(()=>{}));if(d.ask&&e.ports[0]){e.ports[0].postMessage(d.ask===2?{v:V,no:NO}:V);if(d.take)self.clients.claim().catch(()=>{})}});
 async function page(e,p){
-const saved=await at(C,p),x=fetch(e.request).then(async r=>{if(!r.ok||!/html/.test(r.headers.get("content-type")||""))return r;const b=await r.clone().arrayBuffer(),v=verOf(new TextDecoder().decode(b));if(v)await mark(e.resultingClientId,v);if(v===V)e.waitUntil(put(C,p,b,r.headers.get("content-type")));return r});
-try{return await(saved?Promise.race([x,new Promise((_,no)=>setTimeout(()=>no(new Error("slow")),6000))]):x)}catch{x.catch(()=>{});await mark(e.resultingClientId,V);return saved||await at(C,"")||Response.error()}}
+// "no-cache": asks the site if the page is still the newest. Its answers may be ten minutes old otherwise, and an old start page stood beside new tools.
+const saved=await at(C,p),seen=async r=>{if(!r.ok||!/html/.test(r.headers.get("content-type")||""))return r;const b=await r.clone().arrayBuffer(),v=verOf(new TextDecoder().decode(b));if(v)await mark(e.resultingClientId,v);if(v===V)e.waitUntil(put(C,p,b,r.headers.get("content-type")));return r},x=fetch(e.request,{cache:"no-cache"}).then(seen);
+try{return await(saved?Promise.race([x,new Promise((_,no)=>setTimeout(()=>no(new Error("slow")),6000))]):x)}catch{x.catch(()=>{});if(!saved)try{return await seen(await fetch(e.request,{cache:"only-if-cached",mode:"same-origin"}))}catch{}await mark(e.resultingClientId,V);return saved||await at(C,"")||Response.error()}}
 async function part(e,p,v){
 const id=e.clientId,own=v||(id&&(await tabs())[id])||V;
 if(own!==V)return(own!=="net"&&await at("pdfbachat-"+own,p))||net(e.request,{cache:"no-cache"}); // the browser may still hold the file of another version

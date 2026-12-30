@@ -87,7 +87,7 @@ export function stepsBy(ed, v, api) {
   /** One tap. Taps of the same kind within two seconds are one undo. */
   function act(kind, f, after) {
     ed.stopEdit(); const o = held(); if (!o) return; const c = f(o);
-    if (!c) { const none = !api.handles(o).length; return hint(none && /size/.test(kind) ? "The size of this one is fixed." : kind === "size-1" ? "It can not get smaller." : "At the edge.", 1600); }
+    if (!c) { const none = !api.handles(o).length; return hint(none && /size/.test(kind) ? "The size of this one is fixed." : kind === "size-1" ? "It cannot get smaller." : "At the edge.", 1600); }
     ed.put(o.id, c); api.group(kind + o.id + end); const n = held(); if (!n) return; see(); lines(n); tell(after(n)); if (o.t === "text" && /size/.test(kind)) api.refresh();
   }
 

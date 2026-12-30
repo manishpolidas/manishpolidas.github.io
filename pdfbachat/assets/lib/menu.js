@@ -41,7 +41,7 @@ function number(p) {
 function written(q, n) { const dec = n % 100 ? (n % 10 || q.dec !== 1 ? 2 : 1) : q.dec, s = q.comma ? (n / 100).toLocaleString(q.comma, { minimumFractionDigits: dec, maximumFractionDigits: dec }) : (n / 100).toFixed(dec); return q.pre + (q.hindi ? s.replace(/\d/g, (c) => String.fromCharCode(0x966 + +c)) : s) + q.end; }
 /** -> {to: [{r, was, now}], left: rows not touched}. how: {by, unit "rs" or "pc", step in rupees}. */
 function raised(rows, { by, unit, step }) {
-  const to = [], left = []; for (const r of rows) { if (!clean(r.p)) continue; const q = number(r.p); if (!q) { left.push(r); continue; } let n = unit === "pc" ? q.n * (1 + by / 100) : q.n + round(by * 100); if (unit === "pc") n = step ? round(n / (step * 100) + 1e-9) * step * 100 : round(n); to.push({ r, was: r.p, now: n === q.n ? r.p : written(q, n) }); } return { to, left };
+  const to = [], left = []; for (const r of rows) { if (!clean(r.p)) continue; const q = number(r.p); if (!q) { left.push(r); continue; } let n = unit === "pc" ? q.n * (1 + by / 100) : q.n + round(by * 100); if (unit === "pc") n = step ? round(n / (step * 100) + 1e-9) * step * 100 : round(n); n = max(n, q.n); to.push({ r, was: r.p, now: n === q.n ? r.p : written(q, n) }); } return { to, left };
 }
 
 /* ---------- The four designs ---------- */

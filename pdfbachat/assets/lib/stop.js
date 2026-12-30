@@ -43,7 +43,7 @@ export function stopper(box, txt, slow = "Stopping after this page.") {
     },
     /** The job is over. True when it was stopped. */
     end() {
-      if (!me) return false; const off = me.off; clearTimeout(t); document.removeEventListener("keydown", key); if (job === me) { job = null; release(); } me.fns.clear(); me = null; b.disabled = true; side.remove(); box.classList.remove("st-run", "st-on");
+      if (!me) return false; const off = me.off; clearTimeout(t); document.removeEventListener("keydown", key); if (job === me) job = null; if (off || !job) release(); me.fns.clear(); me = null; b.disabled = true; side.remove(); box.classList.remove("st-run", "st-on");
       return off;
     },
     /** Back to the button that started the job, as soon as it can be pressed again. */

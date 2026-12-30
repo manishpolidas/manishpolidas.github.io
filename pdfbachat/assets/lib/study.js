@@ -100,7 +100,7 @@ export function wordsOf(t) {
   if (CJK.test(t) && Intl.Segmenter) return [...new Intl.Segmenter(undefined, { granularity: "word" }).segment(t)].filter((x) => x.isWordLike).map((x) => x.segment);
   return t.match(WORD) || [];
 }
-const mins = (m) => (m < 1 ? "under a minute" : m < 60 ? plural(Math.round(m), "minute") : `${plural(Math.floor(m / 60), "hour")}${Math.round(m % 60) ? " " + plural(Math.round(m % 60), "minute") : ""}`);
+const mins = (m) => { if (m < 1) return "under a minute"; m = Math.round(m); return m < 60 ? plural(m, "minute") : `${plural(Math.floor(m / 60), "hour")}${m % 60 ? " " + plural(m % 60, "minute") : ""}`; };
 const count = { accept: ".pdf", action: "Count words",
   opts: [{ id: "range", label: "Pages", type: "text", placeholder: "All pages", hint: "Example: 1-5, 8, 12-last", pick: true }, ...ocrOpts(), { id: "wpm", label: "Reading speed", type: "number", def: 230, min: 50, max: 1000, hint: "Words a minute" }, { id: "spm", label: "Speaking speed", type: "number", def: 140, min: 50, max: 400, hint: "Words a minute" }, { id: "common", label: "Leave common words out of the top list", type: "check", def: true, hint: "Works for English and Hindi." }],
   async run({ files, opts, progress }) {

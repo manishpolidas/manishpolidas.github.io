@@ -5,7 +5,7 @@ import { handTo, toast } from "./ui.js";
 
 export const mask = (s) => String(s).replace(/\S+/g, (w) => (w.length < 4 ? "•".repeat(w.length) : w[0] + "•".repeat(Math.min(12, w.length - (w.length > 7 ? 2 : 1))) + (w.length > 7 ? w[w.length - 1] : "")));
 /** Text shown masked, with a button that shows it. */
-function secret(s) {
+export function secret(s) {
   const t = el("span.pvsec", {}, mask(s)); let on = false;
   const b = el("button.lnk", { type: "button", "aria-expanded": "false", onclick: () => { on = !on; t.textContent = on ? s : mask(s); b.textContent = on ? "Hide" : "Reveal"; b.setAttribute("aria-expanded", String(on)); } }, "Reveal");
   return el("span", {}, t, " ", b);
@@ -132,6 +132,15 @@ function a85(b) {
   return new Uint8Array(r);
 }
 const TRACK = /[?&](utm_\w+|gclid|fbclid|mc_eid|mc_cid|msclkid|_hsenc|mkt_tok|trk|ref_?id|cid|uid|user(?:id)?|email)=/i, SHORT = /^(bit\.ly|t\.co|tinyurl\.com|goo\.gl|ow\.ly|is\.gd|lnkd\.in|cutt\.ly|rebrand\.ly)$/i;
+/** Takes place, time and camera out of the JPEG photos of a PDF. The picture itself is not touched. -> how many had some */
+export function barePhotos(doc, P) {
+  const N = P.PDFName.of; let n = 0;
+  for (const [ref, o] of doc.context.enumerateIndirectObjects()) {
+    if (!(o instanceof P.PDFRawStream) || o.dict.lookup(N("Subtype")) !== N("Image")) continue; let f = o.dict.lookup(N("Filter")); if (f instanceof P.PDFArray) f = f.size() === 1 ? f.lookup(0) : null; if (f !== N("DCTDecode")) continue;
+    const b = o.contents, keep = [b.subarray(0, 2)]; if (b[0] !== 0xff || b[1] !== 0xd8) continue; let i = 2, cut = 0; while (i + 4 <= b.length && b[i] === 0xff) { const k = b[i + 1]; if (k === 0xff) { i++; continue; } if (k === 0xda || k === 0xd9) break; const z = i + 2 + (b[i + 2] << 8) + b[i + 3]; if (z > b.length) break; if (k === 0xe1 || k === 0xed || k === 0xfe) cut++; else keep.push(b.subarray(i, z)); i = z; }
+    if (!cut) continue; keep.push(b.subarray(i)); const r = new Uint8Array(keep.reduce((a, x) => a + x.length, 0)); let at = 0; for (const x of keep) { r.set(x, at); at += x.length; } const d = o.dict.clone(doc.context); d.set(N("Length"), P.PDFNumber.of(r.length)); doc.context.assign(ref, P.PDFRawStream.of(d, r)); n++;
+  } return n;
+}
 export async function scanPrivacy(f, progress, o = {}) {
   const P = await L.lib(), N = P.PDFName.of, doc = await openLib(f.bytes), ctx = doc.context, found = [];
   const add = (level, title, why, vals = [], fix) => found.push({ level, title, why, vals: vals.filter(Boolean), fix });

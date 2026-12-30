@@ -1,0 +1,8 @@
+/* "Check before you send": the list of what was found, with a tick for each fix (sendcheck.js) */
+.sck{margin-top:26px}.sck .verdict:focus{outline:0}.sck .verdict span{overflow-wrap:anywhere;min-width:0}
+.sck-lim{margin-top:16px}.sck-lim>span{display:flex;gap:8px}.sck-lim input{width:120px;min-width:0}.sck-lim select{width:auto}
+.sck-l{list-style:none;margin:0;padding:0}.sck-l>li{padding:20px 0;border-bottom:1px solid var(--hair)}.sck-l h3{font-size:21px;line-height:1.25;overflow-wrap:anywhere}.sck-1 h3:before{content:"!";display:inline-grid;place-items:center;width:1.15em;height:1.15em;margin-inline-end:.4em;border-radius:50%;background:var(--red);color:var(--face);font-size:.85em;font-weight:800}
+.sck-l>li>p{margin:6px 0 0;max-width:62ch}.sck-l .stp{grid-template-columns:repeat(auto-fill,minmax(86px,120px))}.sck-h{margin-top:28px}
+.sck-do{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;margin-top:12px}.sck-t{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:700;font-size:18px;cursor:pointer}.sck-t input{width:24px;height:24px;flex:none;margin:0}.sck-do .btn{min-height:46px}
+.sck-v{margin:6px 0 0;padding-inline-start:20px}.sck-v li{padding:3px 0;overflow-wrap:anywhere}.sck-ok ul{margin:6px 0 0;padding-inline-start:20px}.sck-read{margin-top:18px}.sck-read p{margin:0 0 8px}.sck-read select{width:auto;max-width:100%}
+@media(min-width:760px){.sck-l h3{font-size:23px}.sck-ok ul{columns:2;max-width:640px}}

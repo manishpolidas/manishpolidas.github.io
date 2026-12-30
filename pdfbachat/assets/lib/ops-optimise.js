@@ -683,6 +683,7 @@ const sanitize = {
       const had = Object.entries(readInfo(d)).filter(([, v]) => v); add("Details", had.length, had.map(([k, v]) => `${k}: ${v instanceof Date ? v.toLocaleDateString("en-IN") : v}`).join("; ").slice(0, 300) + ". Removed."); delete C.trailerInfo.Info; delete C.trailerInfo.ID;
       add("Hidden XMP records", drop("Metadata")); drop("LastModified");
     }
+    if (o.exif ?? o.meta) add("Place, time and camera in photos", (await import("./privacy.js")).barePhotos(d, P));
     if (o.js) {
       let n = 0, k = 0; if (names?.has(N("JavaScript"))) { names.delete(N("JavaScript")); n++; }
       for (const x of all) { const a = D(x.get(N("A"))); if (a && RISKY.test(S(a.get(N("S"))))) { x.delete(N("A")); n++; } else if (a?.has(N("Next"))) { a.delete(N("Next")); n++; } }

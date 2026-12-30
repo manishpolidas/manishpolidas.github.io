@@ -818,7 +818,7 @@ function linear(its, atoms, { w, body, hs, dots = [], ext }) {
   let xs = []; for (const b of res) if (b.bullet) { while (xs.length && b.x < xs[xs.length - 1] - 5) xs.pop(); if (!xs.length || b.x > xs[xs.length - 1] + 5) xs.push(b.x); b.level = xs.length - 1; } else if (b.type !== "p" || b.x < (xs[0] ?? 0) + 3) xs = [];
   return res;
 }
-const turned = (pg, by) => (by ? new Proxy(pg, { get: (o, k) => { if (k === "getViewport") return (q) => o.getViewport({ ...q, rotation: (o.getViewport({ scale: 1 }).rotation + by + 360) % 360 }); const x = o[k]; return typeof x === "function" ? x.bind(o) : x; } }) : pg);
+export const turned = (pg, by) => (by ? new Proxy(pg, { get: (o, k) => { if (k === "getViewport") return (q) => o.getViewport({ ...q, rotation: (o.getViewport({ scale: 1 }).rotation + by + 360) % 360 }); const x = o[k]; return typeof x === "function" ? x.bind(o) : x; } }) : pg);
 /** Text that is only noise: glyphs without a meaning, or Indian letters mixed with stray signs. */
 function garbage(s) {
   s = s.replace(/\s/g, ""); if (s.length < 12) return false;

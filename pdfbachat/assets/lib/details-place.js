@@ -1,7 +1,7 @@
 // "Use my details" in Edit PDF: puts the values someone keeps in this browser on a form that has no boxes to type in. Tap a value and then the page, or let the page be searched for "Name: ____" and the like.
 // What lands on the page is an ordinary text of the editor. Used by editor.js only.
 import { el, plural, drawn, render, isRtl, readOrder } from "./core.js";
-import { people, active, use, filled, valueOf, dateText, onDetails, FIELDS, GROUPS } from "./details.js";
+import { people, active, use, filled, valueOf, dateText, onDetails, secret, FIELDS, GROUPS } from "./details.js";
 import { keyFor } from "./details-match.js";
 import { spans, letters } from "./editor.js";
 import { lineNear, fromRight, touched, again } from "./steps-by.js";
@@ -260,7 +260,7 @@ function under(G, a, need, rtl) {
 
 /* ---------- The button and its list ---------- */
 const link = (id, t) => el("a", { href: document.documentElement.dataset.base + id + "/", target: "_blank", rel: "noopener" }, t), name = (k) => FIELDS.find((f) => f.k === k)?.t || { address: "Whole address", paddress: "Whole permanent address", day: "Day of birth", month: "Month of birth", year: "Year of birth", age: "Age" }[k];
-const HIDE = new Set(FIELDS.filter((f) => f.hide).map((f) => f.k)), QUIET = { preventScroll: true };
+const QUIET = { preventScroll: true };
 export function detailsTool() {
   let ed, v, cur = null, list = null, opened = null, busy = false, home; const shown = new Set(), ghosts = [];
   const btn = (t, f, cls = "", at = {}) => el("button.btn" + cls, { type: "button", onclick: f, ...at }, t), box = el("div.mp-box", { hidden: true, role: "region", "aria-label": "My details" }), voice = el("p.vh", { role: "status" }), tell = (t) => { voice.textContent = ""; setTimeout(() => (voice.textContent = t), 60); };
@@ -302,12 +302,13 @@ export function detailsTool() {
         const G = await read(v, p, true), { dark } = G; G.dark = null; if (list !== run) return;
         if (G.n < 12) { if (G.pic || G.d.pics.length || G.d.shapes.length > 20) scans.push(p.i + 1); continue; } words++; if (G.side) { sides.push(p.i + 1); continue; }
         boxes ||= (await p.js.getAnnotations().catch(() => [])).some((n) => n.subtype === "Widget" && n.fieldType === "Tx"); if (list !== run) return;
+        const hid = (k) => secret(me.own.find((x) => x.k === k) || k); // also a line the person named, such as "Card number"
         for (const q of places(G)) {
           if (q.auth) { office = true; continue; } const val = valueOf(me, q.k), t = name(q.k) || q.s.replace(/[\s:*]+$/, ""); if (!val) { miss.add(t); continue; } if (q.why) { late.push(`${t}: ${q.why}`); continue; }
           const order = wordOrder(q.s), date = q.k === "dob" ? me.f.dob : "", os = write(ed, p.i, { k: q.k, t, v: date ? dateText(date, order) : val, date, order }, q.sp, clamp(q.size, 10, 13)); if (!os) { late.push(`${t}: too long for its place`); continue; }
           if (os.some((o) => taken(p.i, inkOf(ed, o)))) continue;
           if (!q.sp.rows && os.some((o) => { const b = inkOf(ed, o); return printed(G, b) || dark.ink(b.x, b.y, b.x2, q.sp.lines ? o.y + ed.foot(o) - 0.5 : b.y2) > 0.03; })) { late.push(`${t}: something is printed there`); continue; }
-          got.push({ ...q, t, v: val, p: p.i, os, hide: HIDE.has(q.k), on: !HIDE.has(q.k) && !q.other });
+          got.push({ ...q, t, v: val, p: p.i, os, hide: hid(q.k), on: !hid(q.k) && !q.other });
         }
       } catch (e) { console.warn(e); broken.push(p.i + 1); }
     }

@@ -3,6 +3,7 @@
 import { L, TYPES, el, intake, openJs, openLib, savePdf, loadImage, download, zipAll, plural, stem, uid, UserError } from "./core.js";
 import { fields, meter, dialog, toast, askPassword, errorText, busy, wayBack } from "./ui.js";
 import { load } from "../tool.js";
+import { keepButton, onMine, pick as fromMine, pickAll } from "./mine-pick.js";
 
 const KEY = "pb-packs", KINDS = ["pdf", "jpg", "png"], MAX_LINES = 100;
 const OFFICE = { doc: "word-to-pdf", docx: "word-to-pdf", docm: "word-to-pdf", dotx: "word-to-pdf", xls: "excel-to-pdf", xlsx: "excel-to-pdf", xlsm: "excel-to-pdf", ppt: "powerpoint-to-pdf", pptx: "powerpoint-to-pdf", txt: "text-to-pdf" };
@@ -137,15 +138,15 @@ const clean = (s) => s.normalize("NFC").replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").re
 
 /* ---------- The page ---------- */
 function mount(root) {
-  let rows = [], due = null, opening = 0, running = false, listName = "";
+  let rows = [], due = null, opening = 0, running = false, listName = "", kept = 0; // kept: papers in My papers
   const list = el("ol.pk-list"), chips = el("div.pk-saved", { hidden: true }), said = el("p.note", { role: "status", hidden: true }), m = meter({ stop: true }), sum = el("p.pk-sum", { role: "status" });
   const say = (t) => { said.textContent = t; said.hidden = !t; };
   const area = el("textarea", { id: "pk-text", rows: "5", placeholder: "Marksheet, PDF, 300 KB\nPhoto, JPG, 50 KB\nResume, PDF, 2 MB" });
   const panel = el("div.pk-paste", { hidden: true, id: "pk-paste" }, el("label", { for: "pk-text" }, "One paper on each line", el("small", {}, "Name, type and largest size, in any order. Copy it from the form if you can.")), area, el("p.acts", {}, el("button.btn.small", { type: "button", onclick: () => { if (!area.value.trim()) { say("There is nothing in the box yet."); area.focus(); } else if (addText(area.value)) { area.value = ""; toggle(false); } } }, "Add these lines"), el("button.btn.ghost.small", { type: "button", onclick: () => toggle(false) }, "Close")));
   const toggle = (on) => { panel.hidden = !on; pasteB.setAttribute("aria-expanded", String(on)); (on ? area : pasteB).focus(); };
   const addB = el("button.btn.ghost.small", { type: "button", onclick: () => { const r = add(); after(); r.nameI.focus(); } }, "Add a line"), pasteB = el("button.btn.ghost.small", { type: "button", "aria-expanded": "false", "aria-controls": "pk-paste", onclick: () => toggle(panel.hidden) }, "Paste a list"), saveB = el("button.btn.ghost.small", { type: "button", onclick: keep }, "Save this list");
-  const go = el("button.btn", { type: "button", onclick: run }, "Make them fit"), home = el("span", { hidden: true }), zip = el("button.btn", { type: "button", hidden: true, onclick: saveAll });
-  root.append(el("div.plate.work.pk", {}, el("section.step", {}, el("h2", {}, "Your papers"), el("p.small", {}, "Add a line for each paper, with the type and the largest size the form gives. Then put your file on it. Files stay on this device."), chips, el("p.acts", {}, pasteB, saveB), panel, said, list, el("p.acts", {}, addB)), el("section.step.run", {}, sum, el("p.acts", {}, home, go, zip), m.box)));
+  const go = el("button.btn", { type: "button", onclick: run }, "Make them fit"), home = el("span", { hidden: true }), zip = el("button.btn", { type: "button", hidden: true, onclick: saveAll }), hold = el("span", { hidden: true, style: { display: "contents" } }, keepButton(() => ready().map((r) => ({ name: fileName(r), blob: r.st.blob })))), fillB = el("button.btn.ghost.small", { type: "button", hidden: true, onclick: fill }, "Fill from My papers"), empty = () => rows.filter((r) => r.name.trim() && !r.files.length);
+  root.append(el("div.plate.work.pk", {}, el("section.step", {}, el("h2", {}, "Your papers"), el("p.small", {}, "Add a line for each paper, with the type and the largest size the form gives. Then put your file on it. Files stay on this device."), chips, el("p.acts", {}, pasteB, saveB, fillB), panel, said, list, el("p.acts", {}, addB)), el("section.step.run", {}, sum, el("p.acts", {}, home, go, zip, hold), m.box)));
 
   /* Lines */
   const blank = (r) => !r.name.trim() && !r.files.length && !r.size.trim();
@@ -159,9 +160,9 @@ function mount(root) {
     r.sizeI = el("input", { type: "text", inputmode: "decimal", value: r.size, autocomplete: "off", placeholder: "No limit", oninput: () => { const u = /^\s*([\d.,]+)\s*([km])b?\s*$/i.exec(r.sizeI.value); if (u) { r.unit = UP(u[2]) + "B"; r.unitI.value = r.unit; } r.size = u ? u[1] : r.sizeI.value; r.low = 0; r.ask = []; changed(); }, onblur: () => { if (!Number.isNaN(figure(r.size))) r.sizeI.value = r.size; } });
     r.unitI = el("select", { onchange: () => { r.unit = r.unitI.value; r.low = 0; r.ask = []; changed(); } }, ["KB", "MB"].map((u) => el("option", { value: u, selected: u === r.unit }, u)));
     r.pick = el("input.vh", { type: "file", accept: ACCEPT, multiple: true, tabindex: "-1", "aria-hidden": "true", onchange: () => { const fs = [...r.pick.files]; r.pick.value = ""; put(r, fs); } });
-    r.addF = el("button.btn.small", { type: "button", onclick: () => r.pick.click() }); r.no = el("b.pk-n", {}); r.fl = el("ul.files"); r.pg = el("div.pk-f.pk-page", { hidden: true }); r.hint = el("p.small.pk-hint", { hidden: true }); r.out = el("div.pk-st", { hidden: true });
+    r.addF = el("button.btn.small", { type: "button", onclick: () => r.pick.click() }); r.mineB = el("button.btn.ghost.small", { type: "button", onclick: async () => { const fs = await fromMine({ line: r.name.trim(), type: r.type, takes: ACCEPT }); if (fs && rows.includes(r)) await put(r, fs); } }, "From My papers"); r.no = el("b.pk-n", {}); r.fl = el("ul.files"); r.pg = el("div.pk-f.pk-page", { hidden: true }); r.hint = el("p.small.pk-hint", { hidden: true }); r.out = el("div.pk-st", { hidden: true });
     r.del = el("button.ib", { type: "button", onclick: () => { const i = rows.indexOf(r); rows.splice(i, 1); r.li.remove(); if (!rows.length) add(); after(); (rows[Math.min(i, rows.length - 1)]?.nameI || addB).focus(); } }, "×");
-    r.li = el("li.pk-row", { role: "group" }, r.no, lab("Name", r.nameI, ".pk-name"), el("div.pk-spec", {}, lab("Type", r.typeI), lab("Largest size", r.sizeI), lab("KB or MB", r.unitI)), r.del, el("div.pk-body", {}, r.hint, r.fl, r.pg, el("p.pk-add", {}, r.addF, el("span.small", {}, "or drop files on this line"), r.pick), r.out));
+    r.li = el("li.pk-row", { role: "group" }, r.no, lab("Name", r.nameI, ".pk-name"), el("div.pk-spec", {}, lab("Type", r.typeI), lab("Largest size", r.sizeI), lab("KB or MB", r.unitI)), r.del, el("div.pk-body", {}, r.hint, r.fl, r.pg, el("p.pk-add", {}, r.addF, r.mineB, el("span.small", {}, "or drop files on this line"), r.pick), r.out));
     for (const e of ["dragenter", "dragover"]) r.li.addEventListener(e, (x) => { if (x.dataTransfer.types.includes("Files")) { x.preventDefault(); r.li.classList.add("over"); } });
     r.li.addEventListener("dragleave", (x) => { if (!r.li.contains(x.relatedTarget)) r.li.classList.remove("over"); });
     r.li.addEventListener("drop", (x) => { r.li.classList.remove("over"); if (x.dataTransfer.files.length) { x.preventDefault(); x.stopPropagation(); put(r, [...x.dataTransfer.files]); } });
@@ -172,7 +173,7 @@ function mount(root) {
     const i = rows.indexOf(r), n = r.files.length, same = r.name.trim() && rows.some((x) => x !== r && x.name.trim().toLowerCase() === r.name.trim().toLowerCase()), bad = Number.isNaN(figure(r.size));
     r.no.textContent = i + 1; r.li.setAttribute("aria-label", `Line ${i + 1}${r.name.trim() ? ", " + r.name.trim() : ""}`); r.del.setAttribute("aria-label", `Remove line ${i + 1}`);
     r.addF.textContent = r.opening ? "Opening…" : n ? "Add another file" : "Add a file"; r.addF.disabled = !!r.opening; r.addF.classList.toggle("ghost", !!n); r.addF.setAttribute("aria-label", `${r.addF.textContent} to ${label(r)}`);
-    const hints = [...r.ask, r.low && `The form's smallest size, ${show(r.low)}, is checked too.`, same && "Another line has this name too. The number in front keeps the two files apart."].filter(Boolean); r.hint.textContent = hints.join(" "); r.hint.hidden = !hints.length; r.sizeI.setAttribute("aria-invalid", String(bad));
+    r.mineB.hidden = !kept; r.mineB.disabled = !!r.opening; r.mineB.setAttribute("aria-label", `From My papers, to ${label(r)}`); const hints = [...r.ask, r.low && `The form's smallest size, ${show(r.low)}, is checked too.`, same && "Another line has this name too. The number in front keeps the two files apart."].filter(Boolean); r.hint.textContent = hints.join(" "); r.hint.hidden = !hints.length; r.sizeI.setAttribute("aria-invalid", String(bad));
     r.fl.replaceChildren(...r.files.map((f, k) => el("li", {}, el("span", {}, el("b", {}, f.name), el("i", {}, [show(f.file.size), (f.pdf || f.pages > 1) && plural(f.pages, "page"), f.password && "opened with its password"].filter(Boolean).join(" · "))), n > 1 && el("button.ib", { type: "button", disabled: !k, "aria-label": `Move ${f.name} up`, onclick: () => { r.files.splice(k - 1, 0, r.files.splice(k, 1)[0]); r.st = null; paint(r); after(); (r.fl.children[k - 1].querySelector(".ib:not(:disabled)") || r.addF).focus(); } }, "↑"), el("button.ib", { type: "button", "aria-label": `Remove ${f.name}`, onclick: () => { r.files.splice(k, 1); r.st = null; r.msg = ""; r.page = "1"; paint(r); after(); r.addF.focus(); } }, "×"))));
     const pages = r.type !== "pdf" && n === 1 ? r.files[0].pages || 1 : 1; r.pg.hidden = pages < 2;
     if (pages > 1 && r.pg.dataset.for !== r.files[0].id + r.type) {
@@ -190,9 +191,9 @@ function mount(root) {
   function after() {
     for (const r of rows) paint(r);
     const ok = ready(), all = asked(), some = rows.some((r) => r.files.length), wrong = all.find((r) => r.st?.bad || r.msg || Number.isNaN(figure(r.size))), done = all.length && ok.length === all.length;
-    busy(some || all.length > 1); go.hidden = !!done && !running; go.disabled = running || !!opening || !some; saveB.disabled = !all.length;
+    busy(some || all.length > 1); go.hidden = !!done && !running; go.disabled = running || !!opening || !some; saveB.disabled = !all.length; fillB.hidden = !kept || empty().length < 2;
     go.classList.toggle("ghost", ok.length > 0 && !running); go.textContent = ok.length && !running ? "Do the rest" : "Make them fit";
-    const mine = ok.filter((r) => r.k), to = !running && mine.length > 0 && wayBack(mine.map((r) => ({ name: fileName(r), blob: r.st.blob })), "." + mine.map((r) => r.k).join(".")); home.replaceChildren(...(to ? [to.btn] : [])); home.hidden = !to; zip.classList.toggle("ghost", !!to);
+    const mine = ok.filter((r) => r.k), to = !running && mine.length > 0 && wayBack(mine.map((r) => ({ name: fileName(r), blob: r.st.blob })), "." + mine.map((r) => r.k).join(".")); home.replaceChildren(...(to ? [to.btn] : [])); home.hidden = !to; hold.hidden = !ok.length || running || !!to; zip.classList.toggle("ghost", !!to);
     zip.hidden = !ok.length || running; zip.textContent = ok.length === 1 ? "Download" : `Download ${ok.length} files (ZIP)`;
     sum.hidden = running || !(ok.length || wrong); sum.replaceChildren(done ? ok.length === 1 ? "Your paper is ready. Look at it before you upload it." : `All ${ok.length} papers are ready. Look at each file before you upload it.` : `${ok.length} of ${all.length} ready. `, ...(wrong && !done ? [el("button.lnk", { type: "button", onclick: () => { wrong.li.scrollIntoView({ block: "center" }); wrong.addF.focus({ preventScroll: true }); } }, `See line ${rows.indexOf(wrong) + 1}`)] : []));
   }
@@ -215,6 +216,9 @@ function mount(root) {
     } catch (e) { const t = errorText(e); msgs.push(t + (/is locked/.test(t) ? " Add it again and type its password." : "")); }
     r.opening--; opening--; r.msg = msgs.join(" "); r.pg.dataset.for = ""; if (r.files.length === 1) r.page = "1"; after(); r.addF.focus({ preventScroll: true });
   }
+  /** One window for every line that has a name and no file yet. */
+  async function fill() { const got = await pickAll({ lines: empty().map((r) => ({ id: r.id, name: r.name.trim(), type: r.type })), takes: ACCEPT }); for (const [id, f] of got || []) { const r = rows.find((x) => x.id === id); if (r && !r.files.length) await put(r, [f]); } }
+  onMine((n) => { kept = n; after(); });
   /** Files that were not aimed at a line: onto an empty line with the same name, or a new line. Never a guess. */
   async function take(files) {
     if (running) return toast("Wait until the papers are done, then add this file.");

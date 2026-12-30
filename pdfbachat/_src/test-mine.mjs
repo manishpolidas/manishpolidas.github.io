@@ -2,7 +2,7 @@
 // Every person, number and paper here is made up. It exits with 1 when a case fails.
 // readDate lives with Household papers, whose module makes a few elements when it loads. Here they are nothing at all.
 const none = new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => "" : k === Symbol.iterator ? function* () {} : none), apply: () => none, construct: () => none, set: () => true });
-Object.assign(globalThis, { document: none, addEventListener() {} });
+Object.assign(globalThis, { document: none, window: none, addEventListener() {} });
 const { kindOf, endDate, textOf } = await import("../assets/lib/mine-read.js");
 let n = 0, bad = 0; const same = (a, b, what) => { n++; if (JSON.stringify(a) === JSON.stringify(b)) return; bad++; console.error(`FAIL ${what}\n  wanted ${JSON.stringify(b)}\n  got    ${JSON.stringify(a)}`); };
 const NOW = "2026-12-30", t0 = performance.now();

@@ -39,6 +39,8 @@ async function relock(pw, said) {
 }
 async function wipe() { await inDb("readwrite", (s) => s.clear()); M = KEY = null; await new Promise((r) => { const q = indexedDB.deleteDatabase(DB); q.onsuccess = q.onerror = q.onblocked = () => r(); }); }
 const full = (e) => (/quota/i.test(e?.name || "") || e?.inner?.name === "QuotaExceededError" ? new UserError("This browser has no room for it. Remove something, or keep fewer large files here.") : e);
+/** For mine-pick.js: the papers in other tools. */
+export const kept = { all, get, inDb, keyFor, unshut, readD, fileOf, lockD, lockF, full, MOST };
 
 /* ---------- The page ---------- */
 const dayOf = (n) => [n.getFullYear(), n.getMonth() + 1, n.getDate()].map((x) => String(x).padStart(2, "0")).join("-"), now = () => dayOf(new Date()), nice = (s) => new Date(s + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }), days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);

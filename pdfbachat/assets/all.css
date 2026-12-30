@@ -241,6 +241,12 @@ html[data-size] .ad-cols li{display:block}html[data-size] .ad-cols .acts{flex-wr
 @media(max-width:400px){[data-size] .ap-l>li{grid-template-columns:minmax(0,1fr)}[data-size] .ap-l>li>.lnk{justify-self:start;padding-inline:0}[data-size] .ap-bs .ap-sum span{display:none}}
 /* The way back above a tool */
 .ap-guide{margin:12px 0 14px;border-color:currentColor}.ap-guide a{display:flex;width:max-content;max-width:100%;align-items:center;min-height:44px;font-weight:700}
+/* Applications side by side */
+.ap-my>li{display:grid;grid-template-columns:minmax(0,1fr) 44px;border:2px solid var(--rule);border-radius:var(--br)}.ap-my .ap-b{border:0;align-content:start}.ap-my>li:hover{border-color:var(--acc)}.ap-my .ib{width:44px;height:44px;border:0;background:none}.ap .ap-my{margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.ap-b .ap-pr{display:block;height:6px;margin:8px 0 4px;background:var(--hair);border-radius:3px;overflow:hidden}.ap-pr i{display:block;height:100%;background:var(--green)}.ap-late{color:var(--warn)}.ap-b .ap-late{font-size:15px}
+.ap-ab{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;margin:4px 0 0}.ap-ab span:empty{display:none}.ap-about{max-width:560px;margin-bottom:10px}.ap-miss{margin:4px 0 0}.ap-miss+.btn{margin-top:10px}
+.ap-m b{display:inline;font-size:14px}.ap-m b:before{content:" "}
+@media(forced-colors:active){.ap-pr i{background:Highlight}}
 
 .ar-snap{margin-inline-start:10px}.drop:not(.small)>.ar-snap{font-size:18px}
 .ar-two{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:8px 26px;margin-top:12px}.ar-wrap{position:relative}
@@ -1086,6 +1092,17 @@ html[data-size="2"] .lkl-card .btn{width:100%}html[data-look=strong] .lkl-odd{bo
 @media(min-width:900px){.mn-paper{max-height:calc(100vh - 250px);min-height:300px;overflow:auto;align-content:start}.run .mn-see{display:none}}
 @media(max-width:640px){.mn-forms{gap:6px}.mn-forms .ct-pick{padding:6px 4px}.mn-looks{grid-template-columns:repeat(2,minmax(0,1fr))}.mn-looks.tall .ct-pick canvas{width:70%}.mn-list li{grid-template-columns:minmax(0,1fr) 92px 44px}.mn-prices li{grid-template-columns:minmax(0,1fr) 84px 82px}.mn-paper{padding:8px}.run .mn-see{padding:0 14px}.mn-work .run .btn:not(.ghost){font-size:18px;padding:0 10px}}
 
+/* "From My papers": the window that other tools open (mine-pick.js) */
+.dlg:has(.fm){max-height:calc(100dvh - 24px);overflow:auto}
+.fm p{margin:10px 0 0}.fm input[type=search]{margin-top:12px}.fm h3{margin:14px 0 4px;font-size:16px}
+.fm-l{max-height:min(46vh,420px);overflow:auto;margin-top:10px;border-block:2px solid var(--hair)}.fm-l ul{list-style:none;margin:0;padding:0}.fm-l li{border-bottom:1px solid var(--hair)}.fm-l>:last-child li:last-child{border:0}.fm-l>p{margin:14px 0}
+.fm-l li label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:center;min-height:52px;padding:8px 6px;cursor:pointer}.fm-l li label:hover,.fm-l li label:has(input:checked){background:var(--bg)}.fm-l li input{width:22px;height:22px;margin:0}
+.fm-l li b{display:block;font-size:16px;line-height:1.3;overflow-wrap:anywhere}.fm-l small{display:block;font-size:14px;color:var(--muted);overflow-wrap:anywhere}.fm-l small b.bad{display:inline;font-size:14px}
+.fm-pw{display:grid;gap:6px;margin-top:14px;font-weight:600}.fm-see{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.fm .bad:empty{display:none}
+.fm-s{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 14px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--hair)}.fm-s:last-child{border:0}.fm-s b{overflow-wrap:anywhere;line-height:1.3}.fm-s select{width:100%}
+.fm-l :focus-visible{outline-offset:-3px}
+@media(max-width:480px){.fm-s{grid-template-columns:minmax(0,1fr)}}
+
 /* My papers (lib/mine.js). Only site variables, so all themes follow. */
 .mq-lead{margin:14px 0 0;font-size:17px;line-height:1.45;max-width:38em}
 /* Start: with or without a password */
@@ -1129,10 +1146,18 @@ html[data-size="2"] .lkl-card .btn{width:100%}html[data-look=strong] .lkl-odd{bo
 .mq-bar .mq-line{display:flex;align-items:center;gap:20px}.mq-bar .mq-line .mq-said{flex:1;margin:0}.mq-bar .mq-line .acts{flex:none}.mq-picked .btn:not(.ghost){min-width:240px}
 }
 @media(forced-colors:active){.mq-row:has(.mq-tick input:checked){border-color:Highlight}.mq-pile i{forced-color-adjust:none}}
-.mq-away{display:none}.mq-busy :is(.btn,.lnk,.mq-tick,.mq-open){pointer-events:none}.mq-bar .meter:not([hidden]){margin:0 0 10px}.mq-bar .mq-hush{margin:0 0 8px;font-size:14.5px;line-height:1.35}
+.mq-away{display:none}.mq-busy :is(.btn:not(.st-b),.lnk,.mq-tick,.mq-open){pointer-events:none}.mq-bar .meter:not([hidden]){margin:0 0 10px}.mq-bar .mq-hush{margin:0 0 8px;font-size:14.5px;line-height:1.35}
 .mq-sug{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin:0 0 10px;padding:6px 14px;background:var(--mark);color:var(--ink);border-radius:var(--br);font-size:16px}.mq-sug .lnk{color:inherit;min-height:44px}
 /* Undo gets the focus here, and the yellow ring cannot be seen on the yellow message */
 body:has(.mq-work) #toast .lnk:focus-visible{outline-color:currentColor}
+/* Show and order, what is said about copies, where words were found */
+.mq-how{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px}.mq-how[hidden]{display:none}.mq-how label{display:grid;gap:3px;min-width:0}.mq-how span{font-size:14px;color:var(--muted)}.mq-how select{width:100%;min-width:0;height:48px;font-size:16px}
+.mq-copy{margin:8px 0 0}.mq-copy .lnk,.mq-hit .lnk,.mq-old .lnk{min-height:44px}.mq-read{margin:10px 0 0}
+.mq-hit{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin:-4px 0 6px;padding-inline-start:44px;font-size:15px}.mq-hit span{color:var(--muted)}
+.mq-old{padding:10px 0 2px}.mq-old h4{margin:0;font-size:16px}.mq-old ul{list-style:none;margin:0;padding:0}.mq-old li{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;padding:6px 0;border-bottom:1px solid var(--hair);font-size:15px}.mq-old li>span:first-child{flex:1 1 190px;min-width:0;overflow-wrap:anywhere}.mq-old small{display:block;font-size:14px;color:var(--muted)}.mq-olda{display:flex;gap:16px}.mq-old p{margin:6px 0 0}
+/* In the questions */
+.mq-warn{padding:12px 14px;border-inline-start:6px solid var(--red);background:var(--bg);border-radius:var(--br);line-height:1.45}.mq-warn b{display:block;font-size:19px;color:var(--red)}.dlg .mq-see{display:flex;align-items:center;gap:12px;min-height:48px;font-size:17px;cursor:pointer}
+.mq-sum{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.mq-sum li{padding:8px 14px;background:var(--bg);border-inline-start:5px solid var(--acc);border-radius:var(--br);line-height:1.4;overflow-wrap:anywhere}.mq-sum b{display:block;font-size:17px}.mq-sum .mq-hard{border-color:var(--red)}
 
 /* Statement months joined: the row of months, what was found, and the files in order (months.js) */
 .jm p{margin:10px 0 0}.jm h3{margin:26px 0 0}.jm .btn.small{min-height:44px}.jm p.jm-say{margin-top:14px;font-size:19px;line-height:1.35}.jm-say b{font-weight:800}.jm-say.gap b{color:var(--red)}.jm-say+.btn{margin-top:8px}.jm-note:focus{outline:3px solid var(--focus)}.jm .run .jm-signed{margin:0 0 8px;font-weight:600}

@@ -428,6 +428,7 @@ export function results(box, outs, o = {}) {
     o.left?.length && leftOut(o.left), o.note && el("p.small", {}, o.note), o.html, ...((a, b) => (o.saveFirst ? [b, o.more, a] : [a, b]))(pdfs.length > 0 && !own && pictures(box, pdfs), el("p.acts", {}, back && back.btn, dl, toDesk(outs), view, older, share)), back?.note && el("p.small", {}, back.note), (!one || !isPdf) && list, next, o.foot].filter(Boolean));
   box.hidden = false; if (!own && !o.name && !o.again && (box.sig || (pdfs.length && choices(box)))) { box.late = lateMark(box, dl); box.sig ? box.late() : byFields(box); }
   if (!one && !room && "showDirectoryPicker" in window && !matchMedia("(pointer:coarse)").matches) import("./to-folder.js").then((m) => m.beside(dl, outs, wasSaved)).catch((e) => console.warn(e)); // "Save to a folder", where the browser can
+  if (!room) import("./mine-pick.js").then((m) => m.beside(dl, outs, wasSaved)).catch((e) => console.warn(e)); // "Keep in My papers", for who uses it
   if (!room) { const x = { box, outs, o, dl }; took.watch ? took.watch(x) : import("./unsaved.js").then(() => took.watch(x)).catch((e) => console.warn(e)); }
   bringUp(box); tellDone(box);
   if (room) document.dispatchEvent(new CustomEvent("pb-result", { detail: { box, outs, o } }));

@@ -2,6 +2,7 @@
 import { $, el, L, openLib, savePdf, out, stem, UserError, plural, download } from "./core.js";
 import { dropzone, fields, results, meter, dialog, toast, busy, asWords, trackLate, errorText, saveAs, took } from "./ui.js";
 import { load } from "../tool.js";
+import { onMine, pick as fromMine } from "./mine-pick.js";
 import { ACCEPT, OWN, forget, maker, needs, pin, pinned, pinsFirst, recipes as read, save, show, shown, used } from "./steps.js";
 import { JOINS, awake, board, naming, rest, through, trial } from "./pile.js";
 import { until } from "./stop.js";
@@ -55,6 +56,7 @@ async function mount(root, tool, all) {
   const add = el("select", { "aria-label": "Add a step" }, el("option", { value: "" }, "Add a step…"), el("optgroup", { label: "Change the PDF" }, [...Object.keys(own), ...mid].map((i) => el("option", { value: i }, nm(i)))), el("optgroup", { label: "Finish with" }, end.map((i) => el("option", { value: i }, nm(i)))));
   add.onchange = async () => { const v = add.value; add.value = ""; if (!v) return; const s = await make(v); if (s) { steps.push(s); draw(); } else toast(`${nm(v)} cannot run in a workflow.`); };
   const dz = dropzone({ accept: ACCEPT, multi: true, onfiles: (f) => { files.push(...f); rest(files); drawFiles(); } });
+  const mineB = el("button.btn.ghost.small", { type: "button", onclick: async () => { const fs = await fromMine({ takes: ACCEPT }); if (fs) await dz.take(fs); } }, "From My papers"), mineP = el("p.acts", { hidden: true }, mineB); onMine((n) => (mineP.hidden = !n));
   const go = el("button.btn", { type: "button", onclick: () => run() }, "Run workflow"), hold = el("button.btn.ghost", { type: "button", hidden: true, onclick: () => pause() }, "Pause"), more = el("button.btn.ghost", { type: "button", hidden: true, onclick: () => run({ only: true }) }, "Try again");
   const P = board({ list: fl, remove(f) { const i = files.indexOf(f); if (i < 0) return; files.splice(i, 1); drawFiles(); ($("button:not(:disabled)", fl.children[Math.min(i, files.length - 1)]) || $("button", dz.box)).focus({ preventScroll: true }); }, save(outs, b) { for (const o of outs) saveAs(o); outs.forEach((o) => took.add(o.blob)); took.say?.(b); } });
   let paused = false, goOn = null; // goOn: ends the wait of a pause
@@ -63,7 +65,7 @@ async function mount(root, tool, all) {
   const gone = el("p.note", { role: "status", hidden: true }), got = el("summary.small"), how = el("div"), end1 = el("details.ys-how", { hidden: true }, got, how), h1 = el("h2", { tabindex: "-1" }, "1. Steps"), full = el("div", {}, el("p.small", {}, "Start from a recipe, or add your own steps."), rec, mineL, gone, ol, end1, el("p.acts", {}, add), el("p.acts", {}, saveB, openB, pick)), line = el("div", { hidden: true });
   const first = el("section.step", {}, h1, line, full); trackLate(res, first, () => asWords(steps.map((s) => [s.id, s.f.val])));
   const T = trial({ files: () => files, steps: () => { const n = missing(); return n ? n + "." : ready(); }, toPdf: (f, say) => { say(`Turning ${f.name} into PDF`); return asPdf(f, () => say(`Turning ${f.name} into PDF`)); }, on(x) { running = x; face(); } });
-  root.append(el("div.plate.work", {}, first, el("section.step", {}, el("h2", {}, "2. Your files"), el("p.small", {}, "Word, Excel, pictures and text files are turned into PDF first."), dz.box, P.sum, fl), T.box, el("section.step.run", {}, el("p.acts", {}, go, more, hold), m.box)), res);
+  root.append(el("div.plate.work", {}, first, el("section.step", {}, el("h2", {}, "2. Your files"), el("p.small", {}, "Word, Excel, pictures and text files are turned into PDF first."), dz.box, mineP, P.sum, fl), T.box, el("section.step.run", {}, el("p.acts", {}, go, more, hold), m.box)), res);
   for (const e of ["input", "change", "click"]) first.addEventListener(e, () => setTimeout(fresh));
   ol.addEventListener("change", tell);
   /** One step with its choices. Null when there is no such tool any more. */

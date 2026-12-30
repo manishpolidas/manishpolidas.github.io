@@ -303,6 +303,8 @@ export async function drawLine(doc, page, text, { x, y, size: sz, fam, bold, ita
   const t = textPic(text, { size: sz, fam, bold, italic, color });
   const im = await doc.embedPng(await toBytes(t.canvas)), a = (rotate * Math.PI) / 180;
   page.drawImage(im, { x: x + Math.sin(a) * t.base, y: y - Math.cos(a) * t.base, width: t.w, height: t.h, opacity, rotate: P.degrees(rotate) });
+  // The same words lie over the picture unseen, so that they can be found and copied. A page is saved without them rather than not at all.
+  try { await (await import("./unseen.js")).layWords(doc, page, text, { size: sz, x, y, rotate, room: t.w, style: `${italic ? "italic " : ""}${bold ? "bold" : ""}`, fam: FAM[fam || "sans"][4] }); } catch (e) { console.warn(e); }
 }
 export async function embedPic(doc, bytes) {
   if (bytes[0] === 0xff && bytes[1] === 0xd8) { try { return await doc.embedJpg(bytes); } catch {} }
@@ -489,7 +491,7 @@ export async function items(pg, { fontsInfo = false, draw, all } = {}) {
     const [x, y] = at(v, m[4], m[5]);
     let ang = Math.round((Math.atan2(b, a) * 180) / Math.PI); if (Math.abs(ang) < 4) ang = 0;
     if (x < -20 || y < -5 || x > vp.width + 5 || y > vp.height + 20) continue;
-    res.push({ s: i.str, x, y, w: i.width, size: Math.hypot(c, e) || i.height || 10, ang, eol: i.hasEOL, ...font(i.fontName) }); if (i.n) drew.set(res[res.length - 1], i.n);
+    res.push({ s: i.str, x, y, w: i.width, size: Math.hypot(c, e) || i.height || 10, ang, eol: i.hasEOL, ...(i.dir === "rtl" && { back: true }), ...font(i.fontName) }); if (i.n) drew.set(res[res.length - 1], i.n);
   }
   unswap(res);
   // The same words drawn twice to look bold.

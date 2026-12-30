@@ -1,7 +1,7 @@
 // Redact: find private details, then rebuild every page as a flat picture with the boxes burned in.
-import { el, uid, L, UserError, openJs, items, render, toBytes, rgbOf, plural, stem, out, tick, seen, ocr, ocrWords, langSelect, keepLang, glue } from "./core.js";
+import { el, uid, L, UserError, openJs, items, render, toBytes, rgbOf, plural, stem, out, tick, seen, ocr, ocrWords, langSelect, keepLang, glue, hasRtl, asDrawn } from "./core.js";
 import { fields, meter, errorText } from "./ui.js";
-import { viewer, editor, desk, offsets, exact } from "./editor.js";
+import { viewer, editor, desk, spans, exact } from "./editor.js";
 
 /* ---------- Finding private details in text ---------- */
 const D = [[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],[5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]];
@@ -68,7 +68,7 @@ export function lay(its) {
       for (const i of r.its.sort((p, q) => p.u - q.u)) {
         if (last && last.s === i.s && Math.abs(last.u - i.u) < 1.5) continue; // printed twice for a bold look
         if (last) { const g = i.u - end, gap = g > 1.3 * Math.max(6, Math.min(i.size, last.size)) ? "\t" : g > i.size * 0.16 || g < -i.size * 0.4 || i.ocr ? (i.ocr && g < i.size * 0.9 ? glue(text, i.s) : " ") : ""; text += gap; for (const _ of gap) chars.push(null); }
-        i.off ||= offsets(i); for (let k = 0; k < i.s.length; k++) chars.push([i, k]); text += i.s; end = Math.max(end ?? -1e9, i.u + i.w); last = i;
+        i.span ||= spans(i); for (let k = 0; k < i.s.length; k++) chars.push([i, k]); text += i.s; end = Math.max(end ?? -1e9, i.u + i.w); last = i;
       }
       text += "\n"; chars.push(null);
     }
@@ -81,7 +81,7 @@ function around(p, a, b, pad = 0) {
   for (let n = a; n < b; n++) { const c = p.lay.chars[n]; if (!c) continue; if (cur && cur.i === c[0]) cur.b = c[1] + 1; else res.push((cur = { i: c[0], a: c[1], b: c[1] + 1 })); }
   const rects = res.map(({ i, a, b }) => {
     if (i.box) return { x: i.box.x - pad * 2, y: i.box.y - pad * 2, w: i.box.w + pad * 4, h: i.box.h + pad * 4, i };
-    const pd = pad * i.size * (i.ang % 90 ? 0.25 : 0.12), u0 = i.off(a) - pd, u1 = i.off(b) + pd, t = (i.ang * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t), up = -i.size * 0.92, dn = i.size * 0.28, q = [[u0, up], [u1, up], [u0, dn], [u1, dn]].map(([u, v]) => [i.x + u * c - v * s, i.y + u * s + v * c]);
+    const pd = pad * i.size * (i.ang % 90 ? 0.25 : 0.12), [l0, l1] = i.span(a, b), u0 = l0 - pd, u1 = l1 + pd, t = (i.ang * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t), up = -i.size * 0.92, dn = i.size * 0.28, q = [[u0, up], [u1, up], [u0, dn], [u1, dn]].map(([u, v]) => [i.x + u * c - v * s, i.y + u * s + v * c]);
     const x = Math.min(...q.map((k) => k[0])), y = Math.min(...q.map((k) => k[1])); return { x, y, w: Math.max(...q.map((k) => k[0])) - x, h: Math.max(...q.map((k) => k[1])) - y, i, pd, axis: i.ang % 180 === 0 ? 1 : i.ang % 90 === 0 ? 2 : 0 };
   });
   return rects.reduce((m, r) => { const l = m[m.length - 1]; if (l && r.axis !== 2 && Math.abs(l.y - r.y) < 3 && r.x - (l.x + l.w) < r.i.size * 1.6 && r.x >= l.x) { const y = Math.min(l.y, r.y); l.h = Math.max(l.y + l.h, r.y + r.h) - y; l.y = y; l.w = Math.max(l.x + l.w, r.x + r.w) - l.x; } else m.push(r); return m; }, []);
@@ -140,8 +140,8 @@ export async function flatten(v, { boxes, gone, dpi, text, color, label, progres
       const out = gone(p), no = burnt.map((q) => ({ x: q.x0 / k, y: q.y0 / k, w: (q.x1 - q.x0) / k, h: (q.y1 - q.y0) / k, hit: q.hit })).concat(bs), f2 = (n) => +n.toFixed(2); let s = "";
       for (const m of p.lay.text.matchAll(/\S+/g)) {
         const a = m.index, b = a + m[0].length; if (out.some(([x, y]) => a < y && x < b)) continue; if (around(p, a, b).some((r) => { const e = r.i.size * 0.12, s = { x: r.x + e, y: r.y + e, w: r.w - 2 * e, h: r.h - 2 * e }; return no.some((q) => meets(q.i || q.hit ? s : r, q)); })) continue; if (/[\ud800-\udfff]/.test(m[0])) continue;
-        const [i, k0] = p.lay.chars[a], [j, k1] = p.lay.chars[b - 1], x0 = i.box && !i.ocr ? 2 : i.off(k0), t = (i.ang * Math.PI) / 180, cs = Math.cos(t), sn = Math.sin(t), end = i === j ? i.off(k1 + 1) : (j.x - i.x) * cs + (j.y - i.y) * sn + j.off(k1 + 1), wd = Math.max(0.5, end - x0);
-        s += `/T ${f2(i.size)} Tf ${f2((wd / (m[0].length * 0.5 * i.size)) * 100)} Tz ${f2(cs)} ${f2(-sn)} ${f2(sn)} ${f2(cs)} ${f2(i.x + x0 * cs)} ${f2(p.h - i.y - x0 * sn)} Tm <${[...m[0]].map((h) => h.charCodeAt(0).toString(16).padStart(4, "0")).join("")}> Tj\n`;
+        const [i, k0] = p.lay.chars[a], [j, k1] = p.lay.chars[b - 1], [l0, l1] = i.span(k0, i === j ? k1 + 1 : i.s.length), x0 = i.box && !i.ocr ? 2 : l0, t = (i.ang * Math.PI) / 180, cs = Math.cos(t), sn = Math.sin(t), end = i === j ? l1 : (j.x - i.x) * cs + (j.y - i.y) * sn + j.span(0, k1 + 1)[1], wd = Math.max(0.5, end - x0);
+        s += `/T ${f2(i.size)} Tf ${f2((wd / (m[0].length * 0.5 * i.size)) * 100)} Tz ${f2(cs)} ${f2(-sn)} ${f2(sn)} ${f2(cs)} ${f2(i.x + x0 * cs)} ${f2(p.h - i.y - x0 * sn)} Tm <${[...(hasRtl(m[0]) ? asDrawn(m[0]) : m[0])].map((h) => h.charCodeAt(0).toString(16).padStart(4, "0")).join("")}> Tj\n`;
       }
       if (s) { page.node.setFontDictionary(P.PDFName.of("T"), face()); page.node.addContentStream(ctx.register(ctx.flateStream(`BT 3 Tr\n${s}ET`))); }
     }

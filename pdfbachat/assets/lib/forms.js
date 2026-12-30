@@ -2,18 +2,20 @@
 import { el, uid, L, UserError, openLib, savePdf, stdFont, encodable, visual, plural, stem, out, download, toBytes, FAM } from "./core.js";
 import { field, handTo, toast } from "./ui.js";
 import { viewer, editor, desk, wrap } from "./editor.js";
+import { wordsOver, unseenFont } from "./unseen.js";
 
 const clean = (s) => s.replace(/\r\n?/g, "\n"), boxes = (n) => plural(n, "box").replace(/boxs$/, "boxes"), full = (v) => (Array.isArray(v) ? v.length > 0 : !!v);
-/** Draw a value the built-in fonts cannot write (Hindi, ₹ ...) as a sharp picture, used as the look of the form box. */
+/** Draw a value the built-in fonts cannot write (Hindi, ₹ ...) as a sharp picture, used as the look of the form box. The same words lie over it unseen, so they can still be found when the form is made final. */
 async function picture(doc, w, text, { size, align = 0, multi, fam = "sans", color = "#000000" }) {
   const ctx = doc.context, r = w.getRectangle(), ac = w.getAppearanceCharacteristics(), R = ac?.getRotation() || 0, turn = R % 180 !== 0, W = turn ? r.height : r.width, H = turn ? r.width : r.height, k = 4;
   const c = el("canvas", { width: Math.max(1, Math.min(8000, Math.round(W * k))), height: Math.max(1, Math.min(8000, Math.round(H * k))) }), g = c.getContext("2d"), ls = multi ? wrap({ fam, size, text: clean(text), fix: true, w: W - 4 }) : [clean(text).replace(/\n/g, " ")];
   g.scale(c.width / W, c.height / H); g.font = `${size}px ${FAM[fam][4]}`; g.fillStyle = color; g.textAlign = ["left", "center", "right"][align]; g.textBaseline = multi ? "alphabetic" : "middle";
   const x = [2, W / 2, W - 2][align]; ls.forEach((l, i) => g.fillText(l, x, multi ? 2 + size * (0.95 + i * 1.2) : H / 2 + size * 0.05));
+  let over = ""; if (text.trim()) { const up = () => g.measureText("x").fontBoundingBoxAscent, mid = up(); g.textBaseline = "alphabetic"; const low = multi ? 0 : up() - mid; for (const [i, l] of ls.entries()) if (l.trim()) over += await wordsOver(doc, l, { size, x: x - (g.measureText(l).width * align) / 2, y: H - (multi ? 2 + size * (0.95 + i * 1.2) : H / 2 + size * 0.05 + low), room: W, fam: FAM[fam][4] }); }
   const im = await doc.embedPng(await toBytes(c)), bg = ac?.getBackgroundColor(), bc = ac?.getBorderColor(), bw = bc?.length ? w.getBorderStyle()?.getWidth() ?? 1 : 0, col = (a, line) => a.join(" ") + " " + (line ? { 1: "G", 3: "RG", 4: "K" } : { 1: "g", 3: "rg", 4: "k" })[a.length];
-  const s = `${bg?.length ? `q ${col(bg)} 0 0 ${W} ${H} re f Q ` : ""}${bw ? `q ${col(bc, true)} ${bw} w ${bw / 2} ${bw / 2} ${W - bw} ${H - bw} re S Q ` : ""}/Tx BMC q ${W} 0 0 ${H} 0 0 cm /Im Do Q EMC`;
+  const s = `${bg?.length ? `q ${col(bg)} 0 0 ${W} ${H} re f Q ` : ""}${bw ? `q ${col(bc, true)} ${bw} w ${bw / 2} ${bw / 2} ${W - bw} ${H - bw} re S Q ` : ""}/Tx BMC q ${W} 0 0 ${H} 0 0 cm /Im Do Q ${over}EMC`;
   const m = R === 90 ? [0, 1, -1, 0, H, 0] : R === 180 ? [-1, 0, 0, -1, W, H] : R === 270 ? [0, -1, 1, 0, 0, W] : [1, 0, 0, 1, 0, 0];
-  w.setNormalAppearance(ctx.register(ctx.flateStream(s, { Type: "XObject", Subtype: "Form", BBox: [0, 0, W, H], Matrix: m, Resources: { XObject: { Im: im.ref } } })));
+  w.setNormalAppearance(ctx.register(ctx.flateStream(s, { Type: "XObject", Subtype: "Form", BBox: [0, 0, W, H], Matrix: m, Resources: { XObject: { Im: im.ref }, ...(over && { Font: { Unseen: (await unseenFont(doc)).ref } }) } })));
 }
 const sizeOf = (f) => { try { const m = /(-?\d*\.?\d+)\s+Tf/.exec(f.acroField.getDefaultAppearance() || f.acroField.getWidgets()[0]?.getDefaultAppearance() || ""); return m ? Math.abs(+m[1]) : 0; } catch { return 0; } };
 const autoSize = (f, h, multi) => sizeOf(f) || (multi ? 11 : Math.max(5, Math.min(12, h * 0.66)));

@@ -5,6 +5,7 @@ import { field, meter, results, dialog, busy } from "./ui.js";
 import { button, choice, BASE } from "./kit.js";
 import { words } from "./business.js";
 import { moveText } from "./repeat.js";
+import { wordsOver, allow } from "./unseen.js";
 import { keeper, vault, money, inr, typed, iso, nice, dateBad, flat, stamp, ago, byHand, printPdf, REMIND, ID, WHO, DATE, SORT, PAISE, NOTE, FIX } from "./dues.js";
 
 const BY = ["Cash", "UPI", "Cheque", "Bank"], ROWS = 30, TOP = 9999999, today = () => iso(new Date()), tidy = (s, n) => String(s).replace(/\s+/g, " ").trim().slice(0, n);
@@ -22,17 +23,17 @@ export function hindiWords(n) {
 export const inWords = (n, hi) => (hi ? hindiWords(n) : words(n / 100).replace(/^Rupees Zero and /, ""));
 
 /* ---------- The paper ---------- */
-const W = 595.28, HALF = 420.94, M = 40, f2 = (n) => String(Math.round(n * 100) / 100), hex = (s) => { let h = "FEFF"; for (let i = 0; i < s.length; i++) h += s.charCodeAt(i).toString(16).padStart(4, "0"); return `<${h}>`; };
+const W = 595.28, HALF = 420.94, M = 40, f2 = (n) => String(Math.round(n * 100) / 100);
 /** One receipt on A5, or twice on A4 with a line to cut along. again: the day of a second print, which then says so. */
 export async function paper(r, again) {
   const P = await L.lib(), doc = await P.PDFDocument.create({ updateMetadata: false }), F = [await stdFont(doc), await stdFont(doc, "sans", true)], N = P.PDFName.of.bind(P.PDFName), pics = new Map(), ruler = el("canvas").getContext("2d"); let s = "";
   const wide = (t, z, b) => { if (encodable(F[+!!b], t)) return F[+!!b].widthOfTextAtSize(t, z); ruler.font = `${b ? "bold " : ""}${z * 4}px ${FAM.sans[4]}`; return ruler.measureText(t).width / 4; };
   const wrap = (t, max, z, b) => { const v = []; for (const line of String(t).split("\n")) { let l = ""; for (let w of line.trim().split(/\s+/)) { if (l && wide(l + " " + w, z, b) <= max) { l += " " + w; continue; } if (l) v.push(l); while (wide(w, z, b) > max) { const g = [...w]; let k = g.length - 1; while (k > 1 && wide(g.slice(0, k).join(""), z, b) > max) k--; v.push(g.slice(0, k).join("")); w = g.slice(k).join(""); } l = w; } v.push(l); } return v.filter(Boolean); };
-  /** Letters the PDF fonts have are written as text. Others, such as Hindi, are a sharp picture that still copies as words. */
+  /** Letters the PDF fonts have are written as text. Others, such as Hindi, are a sharp picture with the same words over it unseen, so that they can be found and copied. */
   async function put([t, x, y, z, b, right, grey]) {
     const X = right ? x - wide(t, z, b) : x, g = grey ? 0.35 : 0; if (encodable(F[+!!b], t)) { s += `BT ${g} g /F${+!!b} ${f2(z)} Tf ${f2(X)} ${f2(y)} Td ${F[+!!b].encodeText(t)} Tj ET\n`; return; }
     const k = [z, !!b, g, t].join("|"); if (!pics.has(k)) { const q = textPic(t, { size: z, bold: b, color: grey ? "#595959" : "#000000" }); pics.set(k, { ...q, im: await doc.embedPng(await toBytes(q.canvas)), n: "I" + pics.size }); }
-    const q = pics.get(k); s += `/Span <</ActualText ${hex(t)}>> BDC q ${f2(q.w)} 0 0 ${f2(q.h)} ${f2(X)} ${f2(y - q.base)} cm /${q.n} Do Q BT 3 Tr /F0 ${f2(z)} Tf ${f2(X)} ${f2(y)} Td (x) Tj 0 Tr ET EMC\n`;
+    const q = pics.get(k), u = await wordsOver(doc, t, { size: z, x: X, y, room: q.w, style: b ? "bold" : "", fam: FAM.sans[4] }); s += `q ${f2(q.w)} 0 0 ${f2(q.h)} ${f2(X)} ${f2(y - q.base)} cm /${q.n} Do Q\n${u}`;
   }
   const line = (x, y, x2, w = 0.8, g = 0) => (s += `${g} G ${w} w ${f2(x)} ${f2(y)} m ${f2(x2)} ${f2(y)} l S\n`);
   /** Places everything at size k and tells how low it came. */
@@ -53,7 +54,7 @@ export async function paper(r, again) {
     const f = top - HALF + 52; line(W - M - 190, f, W - M); await put(["Signature", W - M, f - 14, 10, false, true, true]); if (r.x) await put([`Cancelled on ${nice(iso(new Date(r.x)))}`, M, f, 10, true]); if (again) await put([`Printed again on ${nice(again)}`, M, f - 14, 10, false, false, true]);
   }
   if (r.two) { s += "[6 5] 0 d\n"; line(0, HALF, W, 0.8, 0.45); s += "[] 0 d\n"; }
-  const pg = doc.addPage(size); F.forEach((f, i) => pg.node.setFontDictionary(N("F" + i), f.ref)); for (const q of pics.values()) pg.node.setXObject(N(q.n), q.im.ref); pg.node.set(N("Contents"), doc.context.register(doc.context.flateStream(s)));
+  const pg = doc.addPage(size); F.forEach((f, i) => pg.node.setFontDictionary(N("F" + i), f.ref)); for (const q of pics.values()) pg.node.setXObject(N(q.n), q.im.ref); allow(doc, pg); pg.node.set(N("Contents"), doc.context.register(doc.context.flateStream(s)));
   doc.setTitle(`Receipt ${r.no}`); doc.setCreator("PDFBachat"); return savePdf(doc);
 }
 

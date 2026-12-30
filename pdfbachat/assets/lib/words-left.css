@@ -1,0 +1,9 @@
+/* Words that are left in a broken PDF: the first lines, the marks for damaged places, and the question after a repair */
+.rsw{margin:12px 0;clear:none}.rsw h3{margin:12px 0 4px;font-size:18px}.rsw h4{margin:16px 0 4px;font-size:16px}.rsw p{margin:6px 0;overflow-wrap:anywhere}
+.rsw-short{padding:10px 14px;border-inline-start:4px solid var(--warn);background:var(--bg);font-weight:600}
+.rsw-l{list-style:none;margin:0 0 8px;padding:8px 14px;background:var(--bg);border-radius:var(--br)}.rsw-l li{padding:3px 0;line-height:1.4;overflow-wrap:anywhere;text-align:start}
+.rsw-q,.rsw-q bdi{text-decoration:underline dotted 2px var(--warn);text-underline-offset:4px}.rsw-gap{color:var(--muted);font-style:italic}
+.rsw-all{max-height:60vh;overflow:auto;padding:4px 14px 14px;background:var(--bg);border:1px solid var(--hair)}
+.rsw-ask{padding:12px 14px;background:var(--bg);border-radius:var(--br)}.rsw-ask p{margin:0 0 8px;font-weight:600}.rsw .btn{min-height:44px}
+@media(max-width:640px){.rsw-l{padding:6px 10px;font-size:15px}}
+@media (max-width:560px){.rsw-f li:nth-child(n+5){display:none}}

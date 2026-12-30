@@ -9,7 +9,14 @@ const own = {
 };
 const mid = ["compress-pdf", "ocr-pdf", "watermark-pdf", "page-numbers", "header-footer", "bates-numbering", "overlay-pdf", "qr-on-pdf", "resize-pdf", "n-up-pdf", "booklet-pdf", "extract-pages", "remove-blank-pages", "reverse-pdf", "split-pdf", "grayscale-pdf", "dark-mode-pdf", "flatten-pdf", "sanitize-pdf"];
 const end = ["protect-pdf", "pdf-to-jpg", "pdf-to-png", "pdf-to-word", "pdf-to-excel", "pdf-to-text", "pdf-to-markdown"];
-const recipes = { "Ready to email": [["sanitize-pdf"], ["compress-pdf"]], "Marked and locked copy": [["watermark-pdf"], ["compress-pdf"], ["protect-pdf"]], "Clean up a scan": [["remove-blank-pages"], ["ocr-pdf"], ["compress-pdf"]], "Court bundle": [["merge"], ["page-numbers"], ["sanitize-pdf"]] };
+const recipes = { "Ready to email": [["sanitize-pdf"], ["compress-pdf"]], "Marked and locked copy": [["watermark-pdf"], ["compress-pdf"], ["protect-pdf"]], "Clean up a scan": [["remove-blank-pages"], ["ocr-pdf"], ["compress-pdf"]], "Court bundle": [["merge"], ["page-numbers"], ["sanitize-pdf"]],
+  "One file under 1 MB": [["merge"], ["compress-pdf", { mode: "target", size: 1, unit: "MB" }]], "Scan to Word": [["ocr-pdf"], ["pdf-to-word"]], "Print for less": [["merge"], ["remove-blank-pages"], ["grayscale-pdf"], ["n-up-pdf"]], "Final copy": [["flatten-pdf"], ["sanitize-pdf"], ["protect-pdf"]] };
+/** What comes out at the end, in words. */
+const GIVES = { "pdf-to-word": "Word file", "pdf-to-excel": "Excel file", "pdf-to-text": "text file", "pdf-to-markdown": "Markdown file" };
+function gives(ids) {
+  const at = ids.lastIndexOf("merge"), cut = ids.lastIndexOf("split-pdf"), end = ids.at(-1); if (/^pdf-to-(jpg|png)$/.test(end)) return `a ${end.slice(-3).toUpperCase()} picture of every page`; if (cut > at) return `several ${GIVES[end] ? GIVES[end] + "s" : "PDFs"}, cut as you choose`;
+  const w = GIVES[end] || (end === "protect-pdf" ? "locked PDF" : "PDF"); return at >= 0 ? `one ${w} from all your files` : `one ${w} for each file`;
+}
 
 /** A picture, a Word file and so on -> PDFs. Text, Markdown and web pages have no run(): their page is a box to type in, so the ZIP desk's way of making them is used. */
 async function asPdf(f, progress) {
@@ -28,7 +35,7 @@ async function mount(root, tool, all) {
   const dz = dropzone({ accept: ACCEPT, multi: true, onfiles: (f) => { files.push(...f); draw(); } });
   const go = el("button.btn", { type: "button", onclick: run }, "Run workflow");
   const saveB = el("button.lnk", { type: "button", onclick: keep }, "Save this recipe");
-  const gone = el("p.note", { role: "status", hidden: true }), h1 = el("h2", { tabindex: "-1" }, "1. Steps"), full = el("div", {}, el("p.small", {}, "Start from a recipe, or add your own steps."), rec, mineL, gone, ol, el("p.acts", {}, add), el("p", {}, saveB)), line = el("div", { hidden: true });
+  const gone = el("p.note", { role: "status", hidden: true }), end1 = el("p.small", { hidden: true }), h1 = el("h2", { tabindex: "-1" }, "1. Steps"), full = el("div", {}, el("p.small", {}, "Start from a recipe, or add your own steps."), rec, mineL, gone, ol, end1, el("p.acts", {}, add), el("p", {}, saveB)), line = el("div", { hidden: true });
   const first = el("section.step", {}, h1, line, full); trackLate(res, first, () => asWords(steps.map((s) => [s.id, s.f.val])));
   root.append(el("div.plate.work", {}, first, el("section.step", {}, el("h2", {}, "2. Your files"), el("p.small", {}, "Word, Excel, pictures and text files are turned into PDF first."), dz.box, fl), el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
   /** One step with its choices. Null when there is no such tool any more. */
@@ -44,7 +51,7 @@ async function mount(root, tool, all) {
     const at = late();
     ol.replaceChildren(...steps.map((s, i) => el("li", { style: { display: "block" } }, el("div.tools", {}, el("b", { style: { flex: "1" } }, `${i + 1}. ${nm(s.id)}`), el("button.ib", { type: "button", "aria-label": "Move up", disabled: !i, onclick: () => { steps.splice(i - 1, 0, steps.splice(i, 1)[0]); draw(); } }, "↑"), el("button.ib", { type: "button", "aria-label": "Move down", disabled: i === steps.length - 1, onclick: () => { steps.splice(i + 1, 0, steps.splice(i, 1)[0]); draw(); } }, "↓"), el("button.ib", { type: "button", "aria-label": "Remove step", onclick: () => { steps.splice(i, 1); draw(); } }, "×")), at >= 0 && at < i && el("p.bad", {}, `Move this above “${nm(steps[at].id)}”, which must be last.`), (s.d.opts || []).length ? el("details", {}, el("summary.small", {}, "Options"), s.f.box) : null)));
     fl.replaceChildren(...files.map((f, i) => el("li", {}, el("span", {}, el("b", {}, f.name), el("i", {}, f.pages ? plural(f.pages, "page") : "turned into PDF first")), el("button.ib", { type: "button", "aria-label": "Remove " + f.name, onclick: () => { files.splice(i, 1); draw(); } }, "×"))));
-    face(); saveB.hidden = !steps.length; res.hidden = true; busy(files.length > 0);
+    face(); saveB.hidden = !steps.length; end1.hidden = !steps.length || at >= 0; if (steps.length) end1.textContent = `You get: ${gives(steps.map((s) => s.id))}.`; res.hidden = true; busy(files.length > 0);
   }
   const face = () => { go.disabled = running || !steps.length || !files.length || late() >= 0; };
   /** Puts a whole recipe in place. Steps whose tool is gone are left out, and that is said. */
@@ -68,7 +75,12 @@ async function mount(root, tool, all) {
   function recs() {
     rec.replaceChildren(...Object.entries(recipes).map(([n, l]) => el("button.btn.ghost.small", { type: "button", onclick: () => use(l) }, n)));
     const mine = Object.entries(read()); mineL.hidden = !mine.length;
-    mineL.replaceChildren(...mine.map(([n, l]) => el("li", {}, el("button.btn.ghost.small", { type: "button", onclick: () => use(l, n) }, "★ ", el("span", { dir: "auto" }, n)), el("label", {}, el("input", { type: "checkbox", checked: shown(n), "aria-label": `Show ${n} on the desk`, onchange: (e) => show(n, e.target.checked) }), "Show on the desk"), el("button.ib", { type: "button", "aria-label": `Forget recipe ${n}`, onclick: () => { const back = forget(n); recs(); ($("button", mineL) || $("button", rec)).focus(); toast("Removed.", { label: "Undo", run: () => { back(); recs(); } }); } }, "×"))));
+    mineL.replaceChildren(...mine.map(([n, l]) => el("li", {}, el("button.btn.ghost.small", { type: "button", onclick: () => use(l, n) }, "★ ", el("span", { dir: "auto" }, n)), el("label", {}, el("input", { type: "checkbox", checked: shown(n), "aria-label": `Show ${n} on the desk`, onchange: (e) => show(n, e.target.checked) }), "Show on the desk"), el("button.btn.ghost.small", { type: "button", "aria-label": `Copy ${n}`, onclick: () => copy(n, l) }, "Copy"), el("button.ib", { type: "button", "aria-label": `Forget recipe ${n}`, onclick: () => { const back = forget(n); recs(); ($("button", mineL) || $("button", rec)).focus(); toast("Removed.", { label: "Undo", run: () => { back(); recs(); } }); } }, "×"))));
+  }
+  /** A second recipe with the same steps, opened to be changed. */
+  async function copy(n, l) {
+    const all = read(); let to = "", i = 1; do { const end = i > 1 ? ` copy ${i}` : " copy"; to = [...n].slice(0, 40 - end.length).join("") + end; i++; } while (to in all);
+    if (!save(to, l)) return toast("This browser did not keep the recipe. It has no room for it or does not allow it."); show(to, false); recs(); await use(l, to); h1.focus(); toast(`“${to}” is open. Change the steps, then save it.`);
   }
   async function keep() {
     const i = el("input", { type: "text", "aria-label": "Name", maxlength: "40", placeholder: "Name", dir: "auto", value: name });
@@ -79,7 +91,7 @@ async function mount(root, tool, all) {
   }
   async function run() {
     if (running) return; const need = missing(); if (need) return m.fail(new UserError(need + "."), false);
-    running = true; face(); res.hidden = true; res.used = res.sig(); if (name) used(name); const list = [...steps], from = [...files], notes = [], before = from.reduce((a, f) => a + f.size, 0);
+    running = true; face(); res.hidden = true; res.used = res.sig(); if (name) used(name); const list = [...steps], from = [...files], notes = []; let safe = null; const before = from.reduce((a, f) => a + f.size, 0);
     try {
       let cur = [], n = 0;
       const total = list.length + 1;
@@ -90,12 +102,15 @@ async function mount(root, tool, all) {
         for (let g = 0; g < groups.length; g++) { if (s.id !== "bates-numbering" && !s.d.each && s.id !== "merge" && groups[g].length > 1) { for (const c of groups[g]) outs.push(...await one(s, [c])); } else outs.push(...await one(s, groups[g])); }
         async function one(s, fs) { let r; try { r = await s.d.run({ files: fs, file: fs[0], opts: s.f.val, progress: (p, t) => m.set((n + (p || 0)) / total, `Step ${n}, ${name}: ${t || ""}`) }); } catch (e) { throw e instanceof UserError ? new UserError(`${name}: ${e.message}`) : e; } if (r.note) notes.push(`${name}: ${r.note}`); return r.outs || r; }
         if (n === list.length) { cur = outs; break; }
-        cur = []; for (const o of outs) cur.push(await intake(new File([o.blob], o.name, { type: o.blob.type }), askPassword));
+        safe = { outs, name, n }; cur = []; for (const o of outs) cur.push(await intake(new File([o.blob], o.name, { type: o.blob.type }), askPassword));
         if (!cur.length) throw new UserError(`${name} left nothing to work on.`);
       }
       m.done(); const a = document.activeElement; results(res, cur, { before: from.length === 1 ? before : 0, note: [...new Set(notes)].join(" "), zip: "workflow" });
       if (!a || a === document.body || a === go || line.contains(a)) res.focus({ preventScroll: true });
-    } catch (e) { m.fail(e); }
+    } catch (e) {
+      m.fail(e); // what the steps before made is not lost
+      if (safe?.outs.length) results(res, safe.outs, { warn: `Finished up to step ${safe.n}, ${safe.name}`, note: "The steps after it are missing in this copy. Your own files are not changed.", zip: "workflow" });
+    }
     running = false; face();
   }
   recs(); draw();

@@ -239,6 +239,7 @@ function mount(root) {
   /* For the form */
   const px = el("p.note", { role: "status" }), f = fields(ask({}).filter((x) => x.id !== "type"), (v, id) => { if (id === "unit" && v.unit !== "px") extra.open = true; stale(); sizes(); bar.sync(); });
   f.box.querySelectorAll("input").forEach((i) => (i.inputMode = "decimal"));
+  const set = /^(\d+)\s*kb$/i.exec(document.querySelector("#tool")?.dataset.preset || ""); // a page such as "signature to 20 KB" opens with that limit
   const rowOf = (id) => f.box.children[["w", "h", "unit", "dpi", "min", "max"].indexOf(id)], few = [rowOf("unit"), rowOf("dpi")], extra = el("details.plus", {}, el("summary", {}, "More: cm, mm, inches and dpi"), few); f.box.append(extra);
   const bar = limitsBar({ keys: ["w", "h", "unit", "dpi", "min", "max"], get: () => f.val, set: (l) => { for (const k of ["w", "h", "unit", "dpi", "min", "max"]) f.set(k, l[k]); if (l.unit !== "px" || l.dpi) extra.open = true; }, said: (l) => (l.type === "png" ? "The form takes a PNG. Press See-through PNG, or ask if a JPG is fine." : "") });
   const form = el("section.step", { hidden: true }, el("h2", {}, "3. For the form"), el("p.small", {}, "Copy the numbers from your form. Leave them empty to keep the signature at its own size."), bar.box, f.box, px);
@@ -305,7 +306,7 @@ function mount(root) {
     working = false; plate.inert = false; sync(); if (e) { m.fail(e); from2?.focus?.({ preventScroll: true }); return; } m.done(); if (r.met) download(r.blob, r.name); done(r);
   }
   function done(r) {
-    const url = URL.createObjectURL(r.blob), fl = new File([r.blob], r.name, { type: r.blob.type }), bad = r.rows.filter((x) => !x[2]).length, head = el("div.verdict" + (bad ? ".ph-no" : ""), { tabindex: "-1", role: "status" }, el("b", {}, bad ? "Not everything fits" : "Saved"), el("span", {}, bad ? `${bad} of your numbers ${bad > 1 ? "are" : "is"} not met` : "It matches every number you typed"));
+    const url = URL.createObjectURL(r.blob), fl = new File([r.blob], r.name, { type: r.blob.type }), bad = r.rows.filter((x) => !x[2]).length, head = el("div.verdict" + (bad ? ".ph-no" : ""), { tabindex: "-1", role: "status" }, el("b", {}, bad ? "Not everything fits" : "Saved"), el("span", {}, bad ? `${bad} of your numbers ${bad > 1 ? "are" : "is"} not met` : set ? "It is within the limits set on this page" : "It matches every number you typed"));
     if (!bad && !(f.val.w > 0) && !f.val.max && !f.val.min) head.lastChild.textContent = "At its own size";
     res.replaceChildren(head, el("section.ph-card", {}, el("div.ph-pic", {}, el("img", { src: url, alt: "The finished signature" })), el("div", {}, el("h3", {}, r.name), el("p.ph-size", {}, `${r.rows[0][1]} pixels, ${inKb(r.blob.size)} (${num(r.blob.size)} bytes)`), el("ul.ph-rules", {}, r.rows.map(([a, v, ok]) => el("li" + (ok ? ".good" : ".bad"), {}, el("b", {}, ok ? "Met" : "Not met"), el("span", {}, a), !ok && el("i", {}, "It is " + v)))), r.notes.map((n) => el("p.note", {}, n)), bar.offer(),
       el("p.acts", {}, el("button.btn", { type: "button", onclick: () => download(r.blob, r.name) }, bad ? "Download anyway" : "Download again"), el("button.btn.ghost", { type: "button", onclick: toPdf }, "Use it on a PDF"), toDesk([r]), navigator.canShare?.({ files: [fl] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: [fl] }).catch(() => {}) }, "Share")))),
@@ -319,6 +320,7 @@ function mount(root) {
     const k = min(1, 900 / max(ink.w, ink.h)), c = el("canvas"); c.width = max(1, round(ink.w * k)); c.height = max(1, round(ink.h * k)); const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(ink.c, ink.x, ink.y, ink.w, ink.h, 0, 0, c.width, c.height);
     try { localStorage.setItem(KEEP, JSON.stringify({ ...all, sign: { png: c.toDataURL() } })); } catch { return toast("This browser could not keep the signature. Save the see-through PNG and add it in Sign PDF."); } location.href = document.documentElement.dataset.base + "sign-pdf/";
   }
+  if (set) f.set("max", +set[1]);
   sync(); return { take: dz.take };
 }
 export default { "signature-cleaner": { mount } };

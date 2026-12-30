@@ -1,6 +1,7 @@
 // Pictures: make smaller, change format. Drawing them again also drops EXIF (place, camera, date).
 import { out, stem, size, loadImage, canvasOf, toBlob, UserError } from "./core.js";
 import { compressPage } from "./limits.js";
+import { runner } from "./ui.js";
 
 const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }, MIME = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
 const kind = (b, t) => (b[0] === 0xff && b[1] === 0xd8 ? "image/jpeg" : b[0] === 0x89 && b[1] === 0x50 ? "image/png" : b[0] === 0x52 && b[8] === 0x57 ? "image/webp" : t || "");
@@ -58,4 +59,9 @@ const convert = { accept: "image/*", each: true, action: "Convert",
     progress(0.4, "Converting…"); const { im, w, h, t } = await open(file), type = MIME[opts.to], [W, H] = limit(w, h, most(type, opts.max)), c = fit(im, w, h, W, H, opts.to === "jpg" ? opts.bg || "#ffffff" : null), b = await encode(c, type, (opts.q || 90) / 100), a = c.width, z = c.height; c.width = 0; im.src = "";
     return { outs: [out(`${stem(file.name)}.${opts.to}`, b, { note: `${a} × ${z}` })], note: [a < W && HOLD, shrunk(type, w, h, opts.max) && TALL, moves(file.bytes, t) && FIRST].filter(Boolean).join(" ") };
   } };
-export default { "compress-image": { ...compress, mount: (root, tool) => compressPage(root, tool, compress) }, "convert-image": convert };
+/** A page such as "compress image to 50 KB" or "PNG to JPG" opens with its size or format chosen. runner() in ui.js neither reads nor keeps the last choices on such a page. */
+function forPage(def) {
+  const p = document.querySelector("#tool")?.dataset.preset || "", m = /^(\d+)\s*kb$/i.exec(p), set = m ? { mode: "target", kb: +m[1], format: "jpg" } : MIME[p] ? { to: p } : {};
+  return { ...def, opts: def.opts.map((o) => (o.id in set ? { ...o, def: set[o.id] } : o)) };
+}
+export default { "compress-image": { ...compress, mount: (root, tool) => compressPage(root, tool, forPage(compress)) }, "convert-image": { ...convert, mount: (root, tool) => runner(root, forPage(convert), tool) } };

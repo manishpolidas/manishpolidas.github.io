@@ -216,7 +216,7 @@ function mount(root, tool) {
       const tree = order.filter((id) => libs.has(id)).flatMap((id) => { const to = new Map(); list.forEach((p, n) => p.src === id && !to.has(p.i) && to.set(p.i, n)); return sift(readOutline(libs.get(id)), to); });
       if (tree.length) writeOutline(d, tree);
     }
-    if (one) { const l = libs.get(used[0]); for (const k of ["Title", "Author", "Subject"]) try { const t = l["get" + k](); if (t) d["set" + k](t); } catch {} }
+    if (one) { const l = libs.get(used[0]); for (const k of ["Title", "Author", "Subject"]) try { const t = l["get" + k](); if (t) d["set" + k](t); } catch {} if (l.catalog.getViewerPreferences()?.getDisplayDocTitle()) d.catalog.getOrCreateViewerPreferences().setDisplayDocTitle(true); }
     return out(name, await savePdf(d));
   }
   if (tool.id === "rotate-pdf") import("./upright.js").then((u) => { up = u.default({ get list() { return list; }, get sel() { return sel; }, srcs, grid, s2, m, info, hb, go, B, keep, draw, mark }); mark(); }, () => {});

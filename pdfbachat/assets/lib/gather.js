@@ -63,7 +63,7 @@ export function gather(k) {
     const T = await import("./ops-pages.js"), P = await L.lib(), N = P.PDFName.of, base = safe(ws.join(" ")) || "a word", fresh = async () => { doc = await P.PDFDocument.create({ updateMetadata: false }); tree = []; }; let S = null;
     const seal = async (rows, name) => {
       progress(0.93, "Writing the front page"); const b = await front({ v, ws, title, rows, left, guessed, failed, many: v.one === "each" }), src = await openLib(b), ps = await T.carry(doc, src, src.getPageIndices()), at = ps.length; ps.forEach((p, i) => doc.insertPage(i, p));
-      T.writeOutline(doc, [{ title: "Where the pages came from", page: 0, kids: [] }, ...tree.map((b) => ({ ...b, page: b.page + at, kids: b.kids.map((c) => ({ ...c, page: c.page + at })) }))]);
+      T.writeOutline(doc, [{ labels: "en", title: "Where the pages came from", page: 0, kids: [] }, ...tree.map((b) => ({ ...b, page: b.page + at, kids: b.kids.map((c) => ({ ...c, page: c.page + at })) }))]);
       T.pruneFields(doc); doc.setTitle(`Pages with ${title}`); doc.setCreator("PDFBachat"); outs.push(out(name, await savePdf(doc), { note: plural(doc.getPageCount(), "page") }));
     };
     // A page is looked for in the words of the others, since two files may hold the same one.

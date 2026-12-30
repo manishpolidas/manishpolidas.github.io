@@ -148,7 +148,7 @@ ${lines.length ? `<p><b>${plural(lines.length, "item")}. Total quantity: ${Objec
     const use = usable().map(clean); working = true; go.disabled = box.inert = list.inert = true; res.hidden = true;
     try {
       m.set(0.2, "Making the PDF…"); await tick(); const logo = A.logo ? await k.dataUrl(A.logo) : "", { htmlToPdf } = await import("./html2pdf.js");
-      const pdf = await htmlToPdf((v.three ? COPIES : [""]).map((c, i) => `<div${i ? ' style="break-before:page"' : ""}>${page(A, v, use, c, logo)}</div>`).join(""), { size: [595.28, 841.89], margin: 36, title: `${NAME} ${v.no}`, footer: `${NAME} ${v.no}`, css: CSS });
+      const pdf = await htmlToPdf((v.three ? COPIES : [""]).map((c, i) => `<div${i ? ' style="break-before:page"' : ""}>${page(A, v, use, c, logo)}</div>`).join(""), { size: [595.28, 841.89], margin: 36, labels: "en", title: `${NAME} ${v.no}`, footer: `${NAME} ${v.no}`, css: CSS });
       m.set(0.95, "Saving…"); await tick();
       // Only now is the number used: a stopped or failed one leaves the list as it was.
       k.fresh(); const l = all(), at = over == null ? -1 : l.findIndex((c) => (c.id ?? c.no) === over);

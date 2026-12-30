@@ -1,6 +1,7 @@
 // HTML to PDF: the browser lays the page out in a sealed iframe, then the result is walked and redrawn as real PDF text, lines and pictures.
 import { grouped, unseenCode, unseenFont } from "./unseen.js";
-import { L, FAM, hasRtl, startsRtl, paperHere, undirected, stdFont, savePdf, drawLine, measure, embedPic, loadImage, tick, UserError } from "./core.js";
+import { gather, note as tagsOf, noteOf, speak, lend } from "./tags.js";
+import { L, gc, FAM, hasRtl, startsRtl, paperHere, undirected, stdFont, savePdf, drawLine, measure, embedPic, loadImage, tick, UserError } from "./core.js";
 
 const PX = 0.75, EPS = 0.6, FLIP = { "(": ")", ")": "(", "[": "]", "]": "[", "{": "}", "}": "{", "<": ">", ">": "<", "«": "»", "»": "«", "‹": "›", "›": "‹" };
 const f2 = (v) => String(Math.round(v * 100) / 100), f4 = (v) => String(Math.round(v * 1e4) / 1e4);
@@ -172,7 +173,7 @@ const ascent = (g, css) => { g.font = css; const m = g.measureText("x"); return 
 const DOCS = new WeakMap();
 async function kit(doc) {
   let k = DOCS.get(doc); if (k) return k;
-  const P = await L.lib(); k = { P, fonts: {}, pics: new Map(), n: 0 };
+  const P = (gc.P = await L.lib()); k = { P, fonts: {}, pics: new Map(), n: 0, text: "", lang: "" };
   for (const fam in FAM) for (let i = 0; i < 4; i++) {
     const w = new Map();
     k.fonts[fam + i] = { name: "F" + fam[0] + (fam === "serif" ? "r" : "") + i, get: () => stdFont(doc, fam, i & 1, i & 2), w };
@@ -183,7 +184,7 @@ async function kit(doc) {
 
 /**
  * Lay html out and append it to doc as pages. o: {size:[w,h] pt, margin: pt | [top,right,bottom,left], css, width: layout width in CSS px,
- * scale, fit: shrink when wider than the page (default true), progress, stats:{missing}, grid: text on lines at a fixed distance, see gridOf}
+ * scale, fit: shrink when wider than the page (default true), progress, stats:{missing}, grid: text on lines at a fixed distance, see gridOf, lang: the language when it is known, labels: that of our own words in it, taken when the text does not tell}
  */
 export async function addHtml(doc, html, o = {}) {
   const [PW, PH] = o.size || [595.28, 841.89], mg = Array.isArray(o.margin) ? [...o.margin] : Array(4).fill(o.margin ?? 42), prog = o.progress || (() => {});
@@ -212,10 +213,11 @@ export async function addHtml(doc, html, o = {}) {
       frame.style.width = W + "px"; frame.style.height = H + "px";
     }
     if (!G) fixImg();
-    const r = await collect(idoc, win, body, root, K, H, prog, G);
+    const r = await collect(idoc, win, body, root, K, H, prog, G); if (K.text.length < 30000) K.text += body.innerText + "\n"; K.ours ||= o.labels; K.lang ||= o.lang || root.lang || idoc.querySelector("body>[lang]")?.lang || "";
     const pages = G ? gridPages(r, G) : paginate(r, H);
     if (G) { mg[0] -= G.t0 * k; stats.lines = G.lines; stats.pages = pages.length; } // the letters of the first line start at the margin, not the space above them
     await resolvePics(doc, K, idoc, r.pics, prog); if (K.unseen.f) { inLines(K, r.ops); stats.unseen = true; }
+    r.tags = K.untagged ? null : sorted(r.ops, gather(win, doc)); if (!r.tags) K.untagged = true;
     await emit(doc, K, r, pages, { k, PW, PH, mg, W, H, prog, bands, G });
   } finally { frame.remove(); }
   return doc;
@@ -264,10 +266,10 @@ function pseudo(d, win) {
 async function collect(idoc, win, body, root, K, H, prog, G) {
   const res = { ops: [], atoms: [], forced: [], tables: [], links: [], ids: new Map(), pics: new Map(), bg: null };
   const range = idoc.createRange(), g = idoc.createElement("canvas").getContext("2d"), asc = new Map();
-  let t0 = performance.now(), done = 0, keep = null, run = null, here = null, zUsed = false;
+  let t0 = performance.now(), done = 0, keep = null, run = null, here = null, who = null, count = 0, zUsed = false;
   const total = idoc.querySelectorAll("body *").length || 1;
   const atom = (a, b) => { const l = res.atoms[res.atoms.length - 1]; if (!l || l[0] !== a || l[1] !== b) res.atoms.push([a, b]); if (keep && a >= keep.b - EPS) { res.atoms.push([keep.a, b]); keep = null; } };
-  const push = (c, op) => { op.z = c.z; op.al = (op.al ?? 1) * c.al; if (!op.al) return op; if (c.clip) { const [x0, y0, x1, y1] = c.clip; if (op.b <= y0 || op.a >= y1 || op.x1 <= x0 || op.x0 >= x1) return op; if (op.a < y0 - 1 || op.b > y1 + 1 || op.x0 < x0 - 1 || op.x1 > x1 + 1) op.clip = c.clip; op.a = Math.max(op.a, y0); op.b = Math.min(op.b, y1); } op.th = c.th; c.ops.push(op); return op; };
+  const push = (c, op) => { op.z = c.z; op.al = (op.al ?? 1) * c.al; if (!op.al) return op; if (c.clip) { const [x0, y0, x1, y1] = c.clip; if (op.b <= y0 || op.a >= y1 || op.x1 <= x0 || op.x0 >= x1) return op; if (op.a < y0 - 1 || op.b > y1 + 1 || op.x0 < x0 - 1 || op.x1 > x1 + 1) op.clip = c.clip; op.a = Math.max(op.a, y0); op.b = Math.min(op.b, y1); } op.th = c.th; op.who = who || (op.from ? { el: op.from.parentElement } : null); op.q = count++; c.ops.push(op); return op; };
   const box = (c, x, y, w, h, fill, r) => push(c, { a: y, b: y + h, x0: x, x1: x + w, al: fill[3], d: (oy) => rgb(fill, "rg") + (r ? roundPath(x, y - oy, w, h, r) : `${f2(x)} ${f2(y - oy)} ${f2(w)} ${f2(h)} re `) + "f\n" });
   const line = (c, x1, y1, x2, y2, w, col, style, edge) => {
     const dash = style === "dashed" ? `[${f2(w * 3)} ${f2(w * 2)}] 0 d ` : style === "dotted" ? `[0 ${f2(w * 2)}] 0 d 1 J ` : "", one = (dx, dy, lw) => (oy) => `q ${rgb(col, "RG")}${f2(lw)} w ${dash}${f2(x1 + dx)} ${f2(y1 + dy - oy)} m ${f2(x2 + dx)} ${f2(y2 + dy - oy)} l S Q\n`;
@@ -296,7 +298,7 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
     let a = asc.get(css); if (a == null) asc.set(css, (a = ascent(g, css)));
     return { font: K.fonts[family(cs.fontFamily) + ((b ? 1 : 0) + (i ? 2 : 0))], size, css, asc: a, col: color(cs.color), cs: cs.color, tt: cs.textTransform, ls: parseFloat(cs.letterSpacing) || 0, rtl: (res.rtl ??= hasRtl(body.textContent)) };
   }
-  const deco = (c, o) => { for (const d of c.deco) for (const [k, at] of [["underline", 0.11], ["line-through", -0.28], ["overline", -0.85]]) if (d.l.includes(k)) { const w = Math.max(0.6, o.st.size * 0.055), y = o.y + o.st.size * at; line(c, o.x, y, o.x2, y, w, d.c, "solid"); } };
+  const deco = (c, o) => { const was = who; who = { art: true }; for (const d of c.deco) for (const [k, at] of [["underline", 0.11], ["line-through", -0.28], ["overline", -0.85]]) if (d.l.includes(k)) { const w = Math.max(0.6, o.st.size * 0.055), y = o.y + o.st.size * at; line(c, o.x, y, o.x2, y, w, d.c, "solid"); } who = was; };
   function flush() { if (run) { if (run.c.deco.length) deco(run.c, run); run = null; } }
   function word(c, st, s, x, y, w, top, bot) {
     if (run && run.st === st && run.c === c && Math.abs(run.y - y) < 0.4 && x >= run.x2 - 1.5 && x - run.x2 < st.size * 4) { run.words.push({ s, x, w, pg: c.pg }); run.x2 = x + w; run.op.x1 = Math.max(run.op.x1, x + w); if (c.clip && x + w > c.clip[2] + 1) run.op.clip = c.clip; return; }
@@ -369,11 +371,11 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
     }
   }
   function marker(li, cs, c, ops0, rect) {
-    const type = cs.listStyleType; if (type === "none") return; here = null;
+    const type = cs.listStyleType; if (type === "none") return; here = null; who = { li };
     const f = c.ops.slice(ops0).find((o) => o.text), z = parseFloat(cs.fontSize), st = styleOf(win.getComputedStyle(li, "::marker").fontSize ? cs : cs);
     const lh = parseFloat(cs.lineHeight) || z * 1.2, top = rect.top + parseFloat(cs.paddingTop) + (lh - z * 1.15) / 2;
     const y = f && f.a - rect.top < lh * 3 ? f.a + (f.b - f.a) * st.asc : top + z * 0.93, x = rect.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth), inside = cs.listStylePosition === "inside", col = st.col, right = G?.rtl ? rect.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth) : 0;
-    if (/^(disc|circle|square|disclosure)/.test(type)) {
+    if (/^(disc|circle|square|disclosure)/.test(type)) { who.say = "\u2022";
       const d = z * 0.34, bx = right ? right + z * 0.55 : inside ? x + z * 0.1 : x - z * 0.55 - d, by = y - z * 0.34 - d / 2, r = Array(8).fill(d / 2);
       if (type === "circle") return push(c, { a: by, b: by + d, x0: bx, x1: bx + d, d: (oy) => `q ${rgb(col, "RG")}${f2(z * 0.05)} w ${roundPath(bx, by - oy, d, d, r)}S Q\n` });
       return box(c, bx, by, d, d, col, type === "disc" ? r : null);
@@ -385,7 +387,7 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
     if ([...txt].every((q) => K.set.has(q.codePointAt(0)))) { flush(); push(c, { a: y - z * 0.8, b: y + z * 0.2, x0: mx, x1: mx + w, al: col[3], text: true, c: true, y, font: st.font, d: (oy) => textOp(st, [{ s: txt + " ", x: mx, w }], mx, y - oy) }); } else textPic(c, st, txt, mx, y, w, y - z * 0.8, y + z * 0.2);
   }
   function control(e, cs, c, r) {
-    const type = e.type, z = parseFloat(cs.fontSize); here = null;
+    const type = e.type, z = parseFloat(cs.fontSize); here = null; who = { el: e, ...(/^(checkbox|radio)$/.test(type) && { say: type === "radio" ? (e.checked ? "\u25c9" : "\u25cb") : e.checked ? "\u2611" : "\u2610" }) };
     if (type === "hidden") return;
     if (type === "checkbox" || type === "radio") {
       const d = Math.min(r.width, r.height), x = r.left, y = r.top, k = [0.2, 0.2, 0.2, 1], rr = Array(8).fill(type === "radio" ? d / 2 : 1.5);
@@ -428,7 +430,7 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
 
   async function walk(e, up) {
     if (++done % 40 === 0 && performance.now() - t0 > 60) { prog(0.1 + (0.4 * done) / total, "Reading the layout"); await tick(); t0 = performance.now(); }
-    const tag = e.localName; if (/^(head|style|title|script|datalist|option|optgroup|noframes|br|wbr|source|track|map|param)$/.test(tag)) return;
+    const tag = e.localName; if (tag === "br" && run) { const w = run.words[run.words.length - 1]; if (!w.s.endsWith(" ")) w.s += " "; } if (/^(head|style|title|script|datalist|option|optgroup|noframes|br|wbr|source|track|map|param)$/.test(tag)) return;
     const cs = win.getComputedStyle(e), disp = cs.display; if (disp === "none") return;
     let c = up;
     const pos = cs.position !== "static", zi = pos && cs.zIndex !== "auto" ? +cs.zIndex : 0, op = +cs.opacity;
@@ -445,7 +447,7 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
         e.untransformed = false; e.style.removeProperty("transform"); if (was) e.style.setProperty("transform", was, pr);
         if (out.height <= H) atom(out.top, out.bottom);
         const X = r.left + ox, Y = r.top + oy0;
-        if (g2.ops.length) push(c, { a: out.top, b: out.bottom, x0: out.left, x1: out.right, c: true, kids: g2.ops, d: (oy) => { const y = Y - oy; return `q ${m.slice(0, 4).map(f4).join(" ")} ${f2(X + m[4] - m[0] * X - m[2] * y)} ${f2(y + m[5] - m[1] * X - m[3] * y)} cm\n${g2.ops.map((q) => wrap(q, oy)).join("")}Q\n`; } });
+        if (g2.ops.length) push(c, { a: out.top, b: out.bottom, x0: out.left, x1: out.right, c: true, kids: g2.ops, d: (oy) => { const y = Y - oy; return `q ${m.slice(0, 4).map(f4).join(" ")} ${f2(X + m[4] - m[0] * X - m[2] * y)} ${f2(y + m[5] - m[1] * X - m[3] * y)} cm\n${marked(K, g2.ops, (q) => wrap(q, oy))}Q\n`; } });
         return;
       }
     }
@@ -484,23 +486,23 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
     if (e.rims && shown) { const [t, rr, b, l] = e.rims; flush(); for (const [q, x1, y1, x2, y2] of [[t, r.left, r.top, r.right, r.top], [b, r.left, r.bottom, r.right, r.bottom], [l, r.left, r.top, r.left, r.bottom], [rr, r.right, r.top, r.right, r.bottom]]) if (q) line(c, x1, y1, x2, y2, q.w, color(q.c), q.st, true); }
     if (tag === "a" && !c.grp) {
       const h = (e.getAttribute("href") || "").trim();
-      if (/^(https?:|mailto:|tel:)/i.test(h) || /^#./.test(h)) { const one = e.querySelector("img,svg"); for (const q of one ? [one.getBoundingClientRect(), ...e.getClientRects()] : e.getClientRects()) if (q.width && q.height) res.links.push({ h, x: q.left, y: q.top, w: q.width, b: q.bottom }); }
+      if (/^(https?:|mailto:|tel:)/i.test(h) || /^#./.test(h)) { const one = e.querySelector("img,svg"); for (const q of one ? [one.getBoundingClientRect(), ...e.getClientRects()] : e.getClientRects()) if (q.width && q.height) res.links.push({ h, e, x: q.left, y: q.top, w: q.width, b: q.bottom }); }
     }
     if (tag === "img" || tag === "svg" || (tag === "input" && e.type === "image")) {
-      if (!shown || !r.width || !r.height) return; flush();
+      if (!shown || !r.width || !r.height) return; flush(); who = { fig: e }; try {
       const L0 = parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth), T0 = parseFloat(cs.paddingTop) + parseFloat(cs.borderTopWidth), x = r.left + L0, y = r.top + T0, w = r.width - L0 - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth), h = r.height - T0 - parseFloat(cs.paddingBottom) - parseFloat(cs.borderBottomWidth);
       if (w <= 0 || h <= 0) return; if (r.height <= H) atom(r.top, r.bottom);
       const rd = radii(cs, w, h), path = rd && ((oy) => roundPath(x, y - oy, w, h, rd));
       if (tag === "svg" && vector(e, c)) return;
       if (tag === "svg") { const s = svgSource(e); pic(c, `s|${f2(w)}|${f2(h)}|${s}`, { svg: s }, x, y, w, h, { path }); return; }
-      if (!e.naturalWidth) { if (e.alt) { const st = styleOf(cs); g.font = st.css; const tw = g.measureText(e.alt).width; if ([...e.alt].every((q) => K.set.has(q.codePointAt(0)))) word(c, st, e.alt, x, y + st.size, tw, y, y + st.size * 1.2); flush(); } return; }
+      if (!e.naturalWidth) { who = { el: e }; if (e.alt) { const st = styleOf(cs); g.font = st.css; const tw = g.measureText(e.alt).width; if ([...e.alt].every((q) => K.set.has(q.codePointAt(0)))) word(c, st, e.alt, x, y + st.size, tw, y, y + st.size * 1.2); flush(); } return; }
       let iw = w, ih = h, ix = x, iy = y; const fit = cs.objectFit;
       if (fit === "contain" || fit === "cover" || fit === "scale-down" || fit === "none") { const q = fit === "none" ? 1 : Math[fit === "cover" ? "max" : "min"](w / e.naturalWidth, h / e.naturalHeight), z = fit === "scale-down" ? Math.min(1, q) : q; iw = e.naturalWidth * z; ih = e.naturalHeight * z; ix = x + (w - iw) / 2; iy = y + (h - ih) / 2; }
       const c2 = fit === "cover" || fit === "none" ? { ...c, clip: meet(c.clip, [x, y, x + w, y + h]) } : c;
       pic(c2, "i|" + e.currentSrc, { url: e.currentSrc }, ix, iy, iw, ih, { path });
-      return;
+      return; } finally { who = null; }
     }
-    if (/^(input|select|textarea)$/.test(tag)) { if (shown) { if (r.height <= H) atom(r.top, r.bottom); control(e, cs, c, r); } return; }
+    if (/^(input|select|textarea)$/.test(tag)) { if (shown) { if (r.height <= H) atom(r.top, r.bottom); control(e, cs, c, r); who = null; } return; }
     if (tag === "canvas" || tag === "math" && !e.textContent) return;
     if (r && e !== body && e !== root && (cs.overflowX !== "visible" || cs.overflowY !== "visible")) c = { ...c, clip: meet(c.clip, [r.left + parseFloat(cs.borderLeftWidth), r.top + parseFloat(cs.borderTopWidth), r.right - parseFloat(cs.borderRightWidth), r.bottom - parseFloat(cs.borderBottomWidth)]) };
     const n0 = c.ops.length; let st = null;
@@ -510,7 +512,7 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
       else if (n.nodeType === 1) await walk(n, c);
     }
     if (r) flush();
-    if (disp === "list-item" && shown) marker(e, cs, c, n0, r);
+    if (disp === "list-item" && shown) { marker(e, cs, c, n0, r); who = null; }
     if (!c.grp && r && (/^h[1-6]$/.test(tag) || tag === "thead" || tag === "caption" || tag === "dt" || e.hasAttribute("data-keep")) && r.height < H / 2) keep = keep && keep.b >= r.top - 60 ? { a: keep.a, b: r.bottom } : { a: r.top, b: r.bottom };
   }
   function background(c, cs, img, q, rd) {
@@ -543,6 +545,24 @@ const wrap = (o, oy, band) => {
   if (band) s = band + s;
   return o.al < 1 || o.clip || band ? `q ${s}Q\n` : s;
 };
+
+/* ---------- Tags for screen readers, see tags.js ---------- */
+const DECOR = "/Artifact BMC\n", hex16 = (t) => "<feff" + [...Array(t.length).keys()].map((i) => t.charCodeAt(i).toString(16).padStart(4, "0")).join("") + ">";
+/** Gives every drawing its place in the tree, in the order of the text and not of the drawing. Null when there would be too many tags. */
+function sorted(ops, T) {
+  const all = [], flat = (l) => { for (const o of l) o.kids ? flat(o.kids) : all.push(o); }; flat(ops); all.sort((a, b) => a.q - b.q);
+  for (const o of all) { const b = T.of(o); o.tag = b; if (b) b.k.push((o.leaf = { i: null, m: null, o: null })); if (T.over) return null; }
+  return T;
+}
+/** Draws a list, each part with its mark. What stands together and belongs together gets one mark. */
+function marked(K, list, draw) {
+  if (!K.mark) return list.map(draw).join(""); let s = "", open; const shut = () => { if (open !== undefined) s += "EMC\n"; open = undefined; };
+  for (const o of list) {
+    if (o.kids) { shut(); s += draw(o); continue; } const c = draw(o); if (!c) continue; const say = o.tag && o.words && !K.unseen.f && o.words, to = o.leaf?.used ? null : o.tag;
+    if (to !== open || say) { shut(); s += to ? K.mark(o, say) : DECOR; open = say ? 0 : to; } if (o.leaf) o.leaf.used = true; s += c; if (say) shut();
+  }
+  shut(); return s;
+}
 
 /** Writes the unseen words of each line after their pictures, all that stand together in one go: readers put words of Arabic and Hebrew in order only when they get them so. */
 function inLines(K, ops) {
@@ -704,10 +724,12 @@ export async function finish(doc) {
   for (const f of Object.values(K.fonts)) f.f ||= await f.get();
   for (const { page, b, n, PH } of K.later.splice(0)) {
     const used = fresh(), note = noter(K, used); K.page = n;
-    const s = `q ${f4(b.k || PX)} 0 0 ${f4(-(b.k || PX))} ${f2(b.x)} ${f2(PH - b.y)} cm\n` + b.r.ops.map((o) => (note(o), wrap(o, b.oy || 0))).join("") + "Q\n", C = P.PDFName.of("Contents");
+    const mine = noteOf(page), art = mine?.t, draw = (o) => { note(o); const s = wrap(o, b.oy || 0); return art && b.k ? (o.mark || DECOR) + s + "EMC\n" : s; };
+    const s = (art && !b.k ? "/Artifact <</Type /Pagination>> BDC\n" : "") + `q ${f4(b.k || PX)} 0 0 ${f4(-(b.k || PX))} ${f2(b.x)} ${f2(PH - b.y)} cm\n` + b.r.ops.map(draw).join("") + "Q\n" + (art && !b.k ? "EMC\n" : ""), C = P.PDFName.of("Contents");
     resources(P, ctx, used, page.node.lookup(P.PDFName.of("Resources")));
-    const was = page.node.get(C), arr = was instanceof P.PDFArray ? was.asArray() : [was]; page.node.set(C, ctx.obj([...arr, ctx.register(ctx.flateStream(s))]));
+    const was = page.node.get(C), arr = was instanceof P.PDFArray ? was.asArray() : [was], more = ctx.register(ctx.flateStream(s)); page.node.set(C, ctx.obj([...arr, more])); mine?.own?.add(more.tag);
   }
+  if (!K.untagged) lend(doc); speak(doc, K.text, K.lang, K.ours);
   return doc;
 }
 
@@ -724,16 +746,21 @@ async function emit(doc, K, r, pages, { k, PW, PH, mg, prog, bands, G }) {
   for (let i = 0; i < pages.length; i++) {
     const pg = pages[i], used = fresh(), oy = pg.y - pg.sh, late = [];
     const note = noter(K, used); K.page = base + i + 1;
+    let marks = 0; const own = new Set(), T = r.tags, art = (t) => (T && t ? DECOR + t + "EMC\n" : t), mark = (o, say) => {
+      const m = marks++; o.leaf.i = i; o.leaf.m = m; if (o.pic) T.box(o.tag, [mg[3] + o.x0 * k, PH - mg[0] - (o.b - oy) * k, mg[3] + o.x1 * k, PH - mg[0] - (o.a - oy) * k]);
+      return `/${o.tag.s} <</MCID ${m}${say ? ` /ActualText ${hex16(say)}` : ""}>> BDC\n`;
+    }; K.mark = null;
     const L0 = -mg[3] / k, band = `${f2(L0)} ${f2(pg.sh - 0.5)} ${f2(PW / k)} ${f2(pg.y1 - pg.y + 1)} re W n `, parts = [];
-    if (r.bg && r.bg.slice(0, 3).some((v) => v < 1)) parts.push(`${rgb(r.bg, "rg")}0 0 ${f2(PW)} ${f2(PH)} re f\n`);
+    if (r.bg && r.bg.slice(0, 3).some((v) => v < 1)) parts.push(art(`${rgb(r.bg, "rg")}0 0 ${f2(PW)} ${f2(PH)} re f\n`));
     parts.push(`q ${f4(k)} 0 0 ${f4(-k)} ${f2(mg[3])} ${f2(PH - mg[0])} cm\n`);
-    if (pg.head) for (const o of heads.get(pg.head) || []) { note(o); parts.push(G ? onGrid(o, pg.head.ht, 0, pg.sh, G, L0, PW / k) : wrap(o, pg.head.ht)); }
-    for (const o of buckets[i]) { if (o.tot) { late.push(o); continue; } note(o); parts.push(G ? onGrid(o, oy, pg.sh, pg.y1 - oy, G, L0, PW / k) : wrap(o, oy, !o.text && (o.a < pg.y - EPS || o.b > pg.y1 + EPS) ? band : "")); }
+    if (pg.head) parts.push(art((heads.get(pg.head) || []).map((o) => (note(o), G ? onGrid(o, pg.head.ht, 0, pg.sh, G, L0, PW / k) : wrap(o, pg.head.ht))).join(""))); // the heading of the table once more, said already
+    if (T) K.mark = mark; const here = buckets[i].filter((o) => { if (o.tot) { if (o.tag && T) o.mark = mark(o); late.push(o); return false; } note(o); return true; });
+    parts.push(marked(K, here, (o) => (G ? onGrid(o, oy, pg.sh, pg.y1 - oy, G, L0, PW / k) : wrap(o, oy, !o.text && (o.a < pg.y - EPS || o.b > pg.y1 + EPS) ? band : "")))); K.mark = null;
     parts.push("Q\n");
     if (G?.numbers) { const F = K.fonts[G.font + 0], set = new Set(buckets[i].filter((o) => o.text).map((o) => lineOf(o, G) - Math.round(oy / G.N))); used.F.set(F.name, F.f.ref); parts.push(lineNumbers(F, G, { PW, PH, mg, low: mg[2] }, set, G.numbers.restart ? 0 : told)); told += set.size; }
     const page = doc.addPage([PW, PH]), first = !i;
     page.node.set(P.PDFName.of("Resources"), resources(P, ctx, used));
-    page.node.set(P.PDFName.of("Contents"), ctx.register(ctx.flateStream(parts.join(""))));
+    const main = ctx.register(ctx.flateStream(parts.join(""))); page.node.set(P.PDFName.of("Contents"), main); own.add(main.tag); tagsOf(page, { t: T && T.tree, i, own, ann: new Map() });
     for (const w of ["header", "footer"]) { const b = first && bands[w + "first"] !== undefined ? bands[w + "first"] : bands[w + "all"]; if (b) K.later.push({ page, b, n: base + i + 1, PH }); }
     if (late.length) K.later.push({ page, b: { r: { ops: late }, x: mg[3], y: mg[0], k, oy }, n: base + i + 1, PH });
     refs.push(page);
@@ -743,7 +770,8 @@ async function emit(doc, K, r, pages, { k, PW, PH, mg, prog, bands, G }) {
     const i = at((l.y + l.b) / 2), pg = pages[i], Y = (y) => PH - mg[0] - (y - pg.y + pg.sh) * k, a = { Type: "Annot", Subtype: "Link", Rect: [mg[3] + l.x * k, Y(l.b), mg[3] + (l.x + l.w) * k, Y(l.y)].map((v) => Math.round(v * 100) / 100), Border: [0, 0, 0] };
     if (l.h[0] === "#") { let id = l.h.slice(1); try { id = decodeURIComponent(id); } catch {} const y = r.ids.get(id); if (y == null) continue; const j = at(y); a.Dest = [refs[j].ref, "XYZ", null, PH - mg[0] - (y - pages[j].y + pages[j].sh) * k + 4, null]; }
     else a.A = { Type: "Action", S: "URI", URI: P.PDFString.of(encodeURI(l.h).replace(/%25/g, "%").replace(/([()\\])/g, "\\$1")) };
-    refs[i].node.addAnnot(ctx.register(ctx.obj(a)));
+    const an = ctx.register(ctx.obj(a)); refs[i].node.addAnnot(an);
+    const T = r.tags, b = T && T.link(l.e), said = (l.e.textContent || l.e.querySelector("img")?.alt || "").replace(/\s+/g, " ").trim(); if (said) ctx.lookup(an).set(P.PDFName.of("Contents"), P.PDFHexString.fromText(said)); if (b) { b.k.push({ i, o: an.tag }); noteOf(refs[i]).ann.set(an.tag, an); }
   }
 }
 
@@ -752,8 +780,13 @@ export async function addFooter(doc, text, { size = 9, bottom = 42 } = {}) {
   const ps = doc.getPages();
   for (let i = 0; i < ps.length; i++) {
     const t = text.replace(/\{page\}/g, i + 1).replace(/\{pages\}/g, ps.length), o = { size, color: "#555555" };
-    await drawLine(doc, ps[i], t, { ...o, x: (ps[i].getWidth() - (await measure(doc, t, o))) / 2, y: Math.max(8, bottom / 2 - size / 3) });
+    await aside(ps[i], async () => drawLine(doc, ps[i], t, { ...o, x: (ps[i].getWidth() - (await measure(doc, t, o))) / 2, y: Math.max(8, bottom / 2 - size / 3) }));
   }
+}
+/** Draws something on a finished page that a screen reader need not read. */
+async function aside(page, draw) {
+  const { PDFOperator, PDFName, PDFArray } = await L.lib(), r = noteOf(page), all = () => { const c = page.doc.context.lookup(page.node.get(PDFName.of("Contents"))); return c instanceof PDFArray ? c.asArray().map((x) => x.tag) : []; };
+  if (r?.t) page.pushOperators(PDFOperator.of("BMC", [PDFName.of("Artifact")])); await draw(); if (r?.t) { page.pushOperators(PDFOperator.of("EMC")); for (const t of all()) r.own.add(t); }
 }
 export async function newDoc(title) { const { PDFDocument } = await L.lib(), d = await PDFDocument.create(); if (title) d.setTitle(title); d.setCreator("PDFBachat"); return d; }
 export async function htmlToPdf(html, o = {}) {

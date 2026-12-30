@@ -10,6 +10,8 @@ export const room = (() => { try { return (typeof window !== "undefined" && wind
 const ear = typeof document === "undefined" ? null : el("p.vh", { role: "status" }); if (ear) document.body.append(ear);
 export function hear(t) { ear.textContent = ""; setTimeout(() => (ear.textContent = t), 80); }
 const adrift = () => !document.activeElement || document.activeElement === document.body;
+/** Where the focus goes when what had it is gone: to the next heading or result that can be seen, so that Tab goes on from there. */
+export function land(host, want = "h2,h3,.verdict") { if (!adrift()) return; const on = (q) => [...(host?.querySelectorAll(q) || [])].find((x) => x.offsetParent && !x.classList.contains("vh")), n = on(want) || on("[tabindex='0'],button:enabled,input:enabled,select,textarea"); if (!n) return; if (n.matches("h2,h3,div") && !n.hasAttribute("tabindex")) n.tabIndex = -1; n.focus({ preventScroll: true }); }
 /** A result is there. The main button was switched off meanwhile and lost the focus, so it goes to the first line of the result, which is then read. Otherwise that line is only said. */
 export function tellDone(box) { const v = box.querySelector(".verdict"); if (!v) return; if (adrift()) { v.tabIndex = -1; v.focus({ preventScroll: true }); } else if (v.getAttribute("role") !== "alert") hear([...v.querySelectorAll("b,span:not(.vh)")].map((n) => n.textContent).join(". ")); }
 
@@ -207,7 +209,7 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
       toast(rows.map((x) => x.say).join(" "), r && { label: r.label, run: () => follow(r, way(r), btn) });
     };
     if (got.length) hear(got.length > 1 ? `${plural(got.length, "file")} added.` : `“${got[0].name}” is open.`); if (adrift() && btn.offsetParent) btn.focus({ preventScroll: true });
-    show(); Promise.resolve(loading).then(show, () => {}).then(trail);
+    show(); Promise.resolve(loading).then(show, () => {}).then(trail).then(() => setTimeout(() => { if (got.length && !btn.offsetParent) land($("#tool")); }, 120)); // a hidden button gives up the focus only when the page is drawn again
   }
   // Once something is open, the main button of the page is the next step, so this one steps back.
   let used = false; const face = () => { if (btn.disabled) return; const on = used && document.body.classList.contains("busy"); btn.classList.toggle("ghost", on); btn.textContent = !on ? lab : multi ? "Add more" : "Choose another"; };
@@ -478,7 +480,7 @@ export function runner(root, def, tool) {
         m.fail(e, false, { say: `Stopped after ${i} of ${todo.length}.`, acts: [keep, more] });
       } else { about ||= todo.find((x) => String(e?.message).includes(`“${x.name}”`)); m.fail(e, about && !(e.file && e.file !== about.file) ? ways(about) : false); }
     }
-    end();
+    end(); if (adrift()) go.focus({ preventScroll: true });
   }
   return { take: dz.take };
 }

@@ -131,7 +131,7 @@ ${t ? `<table class="tot"><tr class="g"><td><b>${GST[v.gst] || GST[""]}</b></td>
   }
   async function pdfOf(A, v, use, of) {
     m.set(0.2, "Making the PDF…"); await tick(); const logo = A.logo ? await k.dataUrl(A.logo) : "", { htmlToPdf } = await import("./html2pdf.js");
-    return htmlToPdf(page(A, v, use, logo, of), { size: [595.28, 841.89], margin: 36, title: `${NAME} ${v.no}`, footer: `${NAME} ${v.no}`, css: POCSS });
+    return htmlToPdf(page(A, v, use, logo, of), { size: [595.28, 841.89], margin: 36, labels: "en", title: `${NAME} ${v.no}`, footer: `${NAME} ${v.no}`, css: POCSS });
   }
   /** Orders go by message, so where the browser can share a file, that button comes first. */
   function give(v, pdf, note) {

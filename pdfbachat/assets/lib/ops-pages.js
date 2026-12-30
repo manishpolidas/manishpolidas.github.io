@@ -1,6 +1,7 @@
 // Tools that move, stamp and describe pages.
 import { L, $, el, UserError, pages, rangeName, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, visual, visualSize, drawLine, measure, stdFont, encodable, embedPic, uprightPic, blocks, rgbOf, intake, out, tick, loadImage, canvasOf, content, seen } from "./core.js";
 import { runner, dropzone, fields, meter, results, toast, dialog, askPassword, field, errorText, trackLate, asWords } from "./ui.js";
+import { bring, hold, drop, isTagged } from "./tags.js";
 import { partsOf, lineOf, inkOf, today, pageLine, writePicture } from "./purpose.js";
 
 export const MM = 72 / 25.4;
@@ -67,19 +68,19 @@ export function pruneFields(doc) {
  *  and pages that were not asked for never travel inside the new file. */
 export async function carry(dst, src, ix) {
   const P = (gc.P = await L.lib()), N = P.PDFName.of, C = dst.context, S = src.context, sp = src.getPages();
-  const cp = P.PDFObjectCopier.for(S, C), to = new Map(), res = [];
+  const cp = P.PDFObjectCopier.for(S, C), to = new Map(), res = [], tags = [];
   for (const r of leaves(src)) cp.traversedObjects.set(r, P.PDFNull);
   for (const i of ix) if (!to.has(i)) { const r = C.nextRef(); to.set(i, r); cp.traversedObjects.set(sp[i].ref, r); }
   const at = new Map(sp.map((p, i) => [p.ref.tag, i])), used = new Set();
   for (const i of ix) {
     const node = cp.copy(sp[i].node), again = used.has(i), ref = again ? C.nextRef() : to.get(i); used.add(i);
-    const c = C.lookup(node.get(N("Contents"))), an = C.lookup(node.get(N("Annots")));
+    const c = C.lookup(node.get(N("Contents"))), an = C.lookup(node.get(N("Annots"))), ann = [];
     if (c instanceof P.PDFArray) node.set(N("Contents"), C.obj([...c.asArray()]));
     for (const k of ["B", "StructParents", "PieceInfo"]) node.delete(N(k));
     if (an instanceof P.PDFArray) {
       const list = an.asArray().map((r) => (r instanceof P.PDFDict ? C.register(r) : r)); node.set(N("Annots"), C.obj(list));
       const from = S.lookup(sp[i].node.get(N("Annots")))?.asArray() || [];
-      const dead = new Set();
+      const dead = new Set(); list.forEach((r, k) => { if (from[k] instanceof P.PDFRef) ann.push([from[k].tag, r]); });
       list.forEach((r, k) => {
         const d = C.lookup(r), o = S.lookup(from[k]); if (!(d instanceof P.PDFDict) || !(o instanceof P.PDFDict)) return;
         if (!again) d.set(N("P"), ref);
@@ -92,7 +93,7 @@ export async function carry(dst, src, ix) {
       if (dead.size) node.set(N("Annots"), C.obj(list.filter((r) => !dead.has(r))));
     }
     C.assign(ref, node);
-    res.push(P.PDFPage.of(node, ref, dst));
+    res.push(P.PDFPage.of(node, ref, dst)); tags.push({ page: res[res.length - 1], i, ann });
   }
   const cat = src.catalog, dc = dst.catalog, af = S.lookup(cat.get(N("AcroForm")));
   if (af instanceof P.PDFDict) {
@@ -124,7 +125,7 @@ export async function carry(dst, src, ix) {
       add(mine, theirs, "OCGs"); for (const k of ["ON", "OFF", "Order", "AS"]) add(mine.get(N("D")), theirs.get(N("D")), k);
     }
   }
-  if (cat.has(N("Lang")) && !dc.has(N("Lang"))) dc.set(N("Lang"), cp.copy(S.lookup(cat.get(N("Lang")))));
+  bring(dst, src, cp, tags);
   return res;
 }
 /** Bookmarks moved onto new page numbers; those leading nowhere go, their children move up. */
@@ -135,12 +136,13 @@ export async function part(src, ix, { marks = true } = {}) {
   for (const p of await carry(d, src, ix)) d.addPage(p);
   pruneFields(d);
   for (const k of ["Title", "Author", "Subject"]) try { const t = src["get" + k](); if (t) d["set" + k](t); } catch {}
+  if (src.catalog.getViewerPreferences()?.getDisplayDocTitle()) d.catalog.getOrCreateViewerPreferences().setDisplayDocTitle(true);
   if (marks) { const to = new Map(); ix.forEach((p, i) => to.has(p) || to.set(p, i)); const t = sift(readOutline(src), to); if (t.length) writeOutline(d, t); }
   return d;
 }
 /** Change page order, or drop pages, inside the same document so everything else stays. */
 export function keepPages(doc, ix) {
-  const P = gc.P, N = P.PDFName.of, C = doc.context, all = doc.getPages(), root = doc.catalog.get(N("Pages")), tree = C.lookup(root), marks = readOutline(doc);
+  hold(doc); const P = gc.P, N = P.PDFName.of, C = doc.context, all = doc.getPages(), root = doc.catalog.get(N("Pages")), tree = C.lookup(root), marks = readOutline(doc);
   for (const p of all) for (const k of P.PDFPageLeaf.InheritableEntries) { const v = p.node.getInheritableAttribute(N(k)); if (v && !p.node.has(N(k))) p.node.set(N(k), v); }
   const stay = new Set(ix);
   all.forEach((p, i) => { if (stay.has(i)) p.node.set(N("Parent"), root); else C.delete(p.ref); });
@@ -283,7 +285,7 @@ function fit(page, f, x, y, w, h) {
 }
 /** Replace all a page shows with one picture; it becomes upright, w by h points. */
 export async function pictureOf(doc, page, bytes, w, h) {
-  const P = (gc.P = await L.lib()), N = P.PDFName.of, C = doc.context, im = await embedPic(doc, bytes);
+  const P = (gc.P = await L.lib()), N = P.PDFName.of, C = doc.context, im = await embedPic(doc, bytes); drop(doc);
   page.node.normalize();
   page.node.set(N("Contents"), C.obj([])); page.node.set(N("Resources"), C.obj({ Font: {}, XObject: {}, ExtGState: {} })); page.node.set(N("Annots"), C.obj([]));
   for (const k of ["CropBox", "TrimBox", "BleedBox", "ArtBox", "Group", "Thumb", "PieceInfo", "B", "StructParents", "UserUnit"]) page.node.delete(N(k));
@@ -291,8 +293,8 @@ export async function pictureOf(doc, page, bytes, w, h) {
   page.setMediaBox(0, 0, w, h); page.contentStream = undefined;
   page.drawImage(im, { x: 0, y: 0, width: w, height: h });
 }
-/** core visual() with a stream of its own, so over and under can both be used on a page. */
-export async function onPage(page, fn, under) { page.contentStream = undefined; if (under && !page.node.Contents()) page.node.set(gc.P.PDFName.of("Contents"), page.doc.context.obj([page.doc.context.register(page.doc.context.stream(""))])); await visual(page, fn, { under }); page.contentStream = undefined; }
+/** core visual() with a stream of its own, so over and under can both be used on a page. plain: decoration, which a screen reader need not read. */
+export async function onPage(page, fn, under, plain) { if (plain && isTagged(page.doc)) { const P = gc.P, draw = fn; fn = async (o) => { page.pushOperators(P.PDFOperator.of("BMC", [P.PDFName.of("Artifact")])); await draw(o); page.pushOperators(P.PDFOperator.of("EMC")); }; } page.contentStream = undefined; if (under && !page.node.Contents()) page.node.set(gc.P.PDFName.of("Contents"), page.doc.context.obj([page.doc.context.register(page.doc.context.stream(""))])); await visual(page, fn, { under }); page.contentStream = undefined; }
 
 /** Text and pictures kept once in the file however often they are stamped. */
 export async function stamper(doc) {
@@ -815,7 +817,7 @@ const roman = (n) => { if (n < 1 || n > 3999) return String(n); let s = ""; for 
 const textLook = [{ id: "size", label: "Font size", type: "number", def: 11, min: 4, max: 72 }, { id: "fam", label: "Font", type: "select", options: FONTS }, { id: "bold", label: "Bold", type: "check" }, { id: "color", label: "Colour", type: "color", def: "#222222" }, { id: "margin", label: "Distance from the edge (mm)", type: "number", def: 10, min: 0, max: 100 }];
 const look = (o) => ({ size: o.size || 11, fam: o.fam, bold: o.bold, color: o.color });
 /** One line of text at a corner or edge. */
-async function edgeText(doc, st, p, pos, s, o) { const t = look(o), tw = await measure(doc, s, t); await onPage(p, async ({ w, h }) => { const q = corner(pos, w, h, tw, t.size * 0.75, (o.margin ?? 10) * MM); spot(p, { x: q.x, y: h - q.y - t.size, w: tw, h: t.size * 1.2, W: w, H: h }); await st.line(p, s, t, q.x, q.y); }); }
+async function edgeText(doc, st, p, pos, s, o) { const t = look(o), tw = await measure(doc, s, t); await onPage(p, async ({ w, h }) => { const q = corner(pos, w, h, tw, t.size * 0.75, (o.margin ?? 10) * MM); spot(p, { x: q.x, y: h - q.y - t.size, w: tw, h: t.size * 1.2, W: w, H: h }); await st.line(p, s, t, q.x, q.y); }, false, true); }
 const numbers = live({
   action: "Add page numbers", tag: "numbered",
   opts: [
@@ -858,7 +860,7 @@ const headFoot = live({
       const k = index(i); if (!on.has(k) || (o.skip && !k)) continue;
       const say = (pos, n) => { const cut = (t) => { const l = [...t]; return l.length > n ? l.slice(0, n - 1).join("").trim() + "…" : t; }; return o[pos].replace(/\{(page|pages|date|file|title)\}/g, (_, t) => ({ page: k + 1, pages: total, date, file: cut(stem(file.name)), title: cut(title || stem(file.name)) })[t]).trim(); };
       for (const row of [SPOTS.slice(0, 3), SPOTS.slice(3)]) { const n = await room(row, say, visualSize(p).w, String(k + 1).length); for (const pos of row) { const s = say(pos, n); if (s) await edgeText(doc, st, p, pos, s, o); } }
-      if (o.line) await onPage(p, ({ w, h }) => { for (const [keys, y] of [[SPOTS.slice(0, 3), h - M - (o.size || 9) * 1.2], [SPOTS.slice(3), M + (o.size || 9) * 1.2]]) if (keys.some((q) => o[q].trim())) p.pushOperators(P.setLineWidth(0.5), P.setStrokingRgbColor(...rgbOf(o.color)), P.moveTo(M, y), P.lineTo(w - M, y), P.stroke()); });
+      if (o.line) await onPage(p, ({ w, h }) => { for (const [keys, y] of [[SPOTS.slice(0, 3), h - M - (o.size || 9) * 1.2], [SPOTS.slice(3), M + (o.size || 9) * 1.2]]) if (keys.some((q) => o[q].trim())) p.pushOperators(P.setLineWidth(0.5), P.setStrokingRgbColor(...rgbOf(o.color)), P.moveTo(M, y), P.lineTo(w - M, y), P.stroke()); }, false, true);
     }
   },
 });
@@ -874,7 +876,7 @@ const bates = live({
     const P = (gc.P = await L.lib()), st = await stamper(doc), t = look(o);
     for (const [i, p] of doc.getPages().entries()) {
       const s = batesText(o, from + index(i));
-      if (o.white) { const tw = await measure(doc, s, t); await onPage(p, ({ w, h }) => { const q = corner(o.pos, w, h, tw, t.size * 0.75, (o.margin ?? 10) * MM); p.pushOperators(P.setFillingGrayscaleColor(1), P.rectangle(q.x - 4, q.y - 4, tw + 8, t.size * 0.75 + 8), P.fill()); }); }
+      if (o.white) { const tw = await measure(doc, s, t); await onPage(p, ({ w, h }) => { const q = corner(o.pos, w, h, tw, t.size * 0.75, (o.margin ?? 10) * MM); p.pushOperators(P.setFillingGrayscaleColor(1), P.rectangle(q.x - 4, q.y - 4, tw + 8, t.size * 0.75 + 8), P.fill()); }, false, true); }
       await edgeText(doc, st, p, o.pos, s, o);
     }
   },
@@ -1024,7 +1026,7 @@ const xmp = (v) => { const alt = (t, x) => (x ? `<dc:${t}><rdf:Alt><rdf:li xml:l
 const local = (d) => (d && !isNaN(d) ? new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16) : "");
 export function readInfo(doc) { const g = (k, v = "") => { try { return doc[k]() || v; } catch { return v; } }; return { Title: g("getTitle"), Author: g("getAuthor"), Subject: g("getSubject"), Keywords: g("getKeywords"), Creator: g("getCreator"), Producer: g("getProducer"), CreationDate: g("getCreationDate", null), ModDate: g("getModificationDate", null) }; }
 /** Save without adding our own name. */
-export async function saveBare(doc) { gc.P = await L.lib(); await doc.flush(); gc(doc); return doc.save({ useObjectStreams: true, updateFieldAppearances: false, addDefaultPage: false }); }
+export async function saveBare(doc) { gc.P = await L.lib(); await doc.flush(); doc.beforeSave?.(); gc(doc); return doc.save({ useObjectStreams: true, updateFieldAppearances: false, addDefaultPage: false }); }
 let seenFile;
 const metadata = {
   multi: false, action: "Save details",

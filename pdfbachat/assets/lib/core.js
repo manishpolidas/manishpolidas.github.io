@@ -293,6 +293,7 @@ export function gc(doc) {
 export async function savePdf(doc, o = {}) {
   gc.P = await L.lib();
   await doc.flush();
+  const told = said.get(doc); try { if (told && doc.getProducer()?.includes("pdf-lib")) (await import("./tags.js")).speak(doc, told); doc.beforeSave?.(); if (doc.getCreator() === "PDFBachat" && doc.getTitle()) doc.catalog.getOrCreateViewerPreferences().setDisplayDocTitle(true); } catch (e) { console.warn(e); } // the language of what we wrote, the tags (tags.js), and the title in the window
   gc(doc);
   doc.setProducer("PDFBachat");
   return doc.save({ useObjectStreams: true, updateFieldAppearances: false, addDefaultPage: false, ...o });
@@ -394,9 +395,10 @@ export async function measure(doc, text, o) {
   if (encodable(f, text)) return f.widthOfTextAtSize(text, o.size);
   return textPic(text, o).w;
 }
+const said = new WeakMap(); // what was written with drawLine, to tell its language
 /** One line at a baseline. Scripts the built-in PDF fonts lack (Hindi, Tamil, ₹ ...) are drawn as a sharp picture. */
 export async function drawLine(doc, page, text, { x, y, size: sz, fam, bold, italic, color = "#000000", opacity = 1, rotate = 0 }) {
-  if (!text) return;
+  if (!text) return; const was = said.get(doc) || ""; if (was.length < 20000) said.set(doc, was + text + "\n");
   const P = await L.lib(), f = await stdFont(doc, fam, bold, italic);
   if (encodable(f, text)) return page.drawText(text, { x, y, size: sz, font: f, color: P.rgb(...rgbOf(color)), opacity, rotate: P.degrees(rotate) });
   const t = textPic(text, { size: sz, fam, bold, italic, color });

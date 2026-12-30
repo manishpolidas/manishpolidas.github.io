@@ -349,10 +349,10 @@ export function oneText(d, G, { pick, show, step }) {
     const b = el("button.rdl-fold", { type: "button", onclick: () => { const x = l.map(draw); b.replaceWith(...x); x[0].tabIndex = -1; x[0].focus({ preventScroll: true }); } }, `${plural(l.length, "paragraph")} without a change`); kids.push(b);
   }
   box.append(...kids);
-  const bar = el("div.rdl-bar", {}, say, el("div", {}, el("button.btn.ghost.small", { type: "button", onclick: () => pick("back") }, "Previous change"), cn, el("button.btn.ghost.small", { type: "button", onclick: () => pick("next") }, "Next change"))); const total = () => { cn.textContent = plural(step ? step()[1] : n, "change"); }; total();
+  const bar = el("div.rdl-bar", {}, say, el("div", {}, el("button.btn.ghost.small", { type: "button", onclick: () => pick("back") }, "Previous change"), cn, el("button.btn.ghost.small", { type: "button", onclick: () => pick("next") }, "Next change"))); const total = () => { cn.textContent = step ? step(true) : plural(n, "change"); }; total();
   return { box: el("div.rdl", {}, box, bar), go(i, still) {
     for (const x of box.querySelectorAll(".rdl-now")) x.classList.remove("rdl-now"); if (i < 0 || i >= n) { say.hidden = true; total(); return; } for (const x of box.querySelectorAll(`[data-ch="${i}"]`)) x.classList.add("rdl-now"); const c = d.changes[i];
-    const [k, all] = step?.() || [i, n]; cn.textContent = `Change ${k + 1} of ${all}`; say.hidden = false;
+    cn.textContent = step ? step() : `Change ${i + 1} of ${n}`; say.hidden = false;
     const at = c.kind === "added" ? `New on page ${c.pb + 1} in the new file.` : c.kind === "removed" ? `It was on page ${c.pa + 1} in the old file.` : `Page ${c.pa + 1} in the old file, page ${c.pb + 1} in the new one.`;
     say.replaceChildren(el("span", {}, c.flags.length ? el("b", {}, c.flags.map(FLAG).join(", ") + ". ") : "", at), el("button.lnk", { type: "button", onclick: () => show(i) }, "Show it there"));
     const t = c.mv ? box.querySelector(`[data-ch="${i}"] .rdl-mv`)?.parentNode || first[i] : first[i]; t?.scrollIntoView({ block: "center", behavior: still || matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });

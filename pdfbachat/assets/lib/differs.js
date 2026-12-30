@@ -4,7 +4,7 @@ import { L, el, render, tick, plural } from "./core.js";
 import { until } from "./stop.js";
 import { paper, pageWords } from "./facts.js";
 
-export const GROUPS = [["key", "Amounts, dates and “not”"], ["words", "Other words"], ["cells", "In tables"], ["misread", "Perhaps only misread by OCR"], ["pages", "Pages and page numbers"], ["look", "Pictures, stamps and signatures"], ["form", "How words are written"], ["facts", "Facts about the files"]];
+export const GROUPS = [["key", "Amounts, dates and “not”"], ["words", "Other words"], ["cells", "Tables"], ["misread", "Maybe misread by OCR"], ["pages", "Pages and page numbers"], ["look", "Pictures, stamps and signatures"], ["form", "Font, colour, size and place"], ["facts", "Facts about the files"]];
 const cut = (s, n = 90) => (s.length > n ? s.slice(0, n).trimEnd() + "…" : s), same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
 /* ---------- Tables ---------- */

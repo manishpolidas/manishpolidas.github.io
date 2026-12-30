@@ -1,5 +1,5 @@
 // What this site has stored, for Clear this browser: the bytes of each kind, the single things in it, taking one away and bringing it back. Look: clean.css.
-// A thing: {name, more, n: bytes, tools: [ids], stay, busy: open in another tab, show: a picture, drop(): takes it away and gives a function that brings it back, or null}. No drop: it is only shown.
+// A thing: {name, more, n: bytes, tools: [ids], stay, busy: open in another tab, show: a picture, or a function that gives one, drop(): takes it away and gives a function that brings it back, or null}. No drop: it is only shown.
 import { el, size, plural, stem } from "./core.js";
 import { toast } from "./ui.js";
 
@@ -8,6 +8,8 @@ const row = (x) => !!x && typeof x === "object" && !Array.isArray(x), list = (v)
 /** Bytes, counted: text as it is written out, files as they are. */
 const text = (s) => enc.encode(s).length;
 export function bulk(v) { return v == null ? 0 : typeof v === "string" ? text(v) : v instanceof Blob ? v.size : typeof v !== "object" ? 8 : v instanceof ArrayBuffer || ArrayBuffer.isView(v) ? v.byteLength : typeof v.kind === "string" && typeof v.name === "string" && !Object.keys(v).length ? text(v.name) : Object.entries(v).reduce((a, [k, x]) => a + (Array.isArray(v) ? 0 : text(k)) + bulk(x), 0); }
+/** My papers: the names under which its records stand. With a password this is all that can be known. */
+export const paperIds = (v) => [...new Set(v.map(([k]) => /^[df]:(.+)$/.exec(k)?.[1]).filter(Boolean))];
 export const inKb = (n) => (n < 1024 ? "under 1 KB" : size(n));
 const MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), day = (at) => { const d = new Date(typeof at === "string" && at.includes("-") ? at + "T00:00" : +at); return at && !isNaN(d) ? `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}` : ""; }, ago = (at) => { const m = Math.floor((Date.now() - at) / 6e4); return m < 1 ? "put here just now" : `put here ${plural(m, "minute")} ago`; };
 /** Files of the browser's database may go with their record, so their bytes are taken along. */
@@ -99,6 +101,15 @@ export function stored(kit) {
       return Object.entries(by).map(([id, rs]) => { const f = rs.filter(([k, x]) => x instanceof Blob).length; return recs("pdfbachat-zip", rs, { name: rs.find(([k]) => k.endsWith(":zip"))?.[1].name || "A ZIP", dir: 1, more: f ? `with ${plural(f, "changed file")}` : "", tools: ["open-zip"], stay: HOUR, busy: held.has("pb-zip:" + id) }, () => { const was = get("pb-zip"); if (Object.keys(by).length < 2) local()?.removeItem("pb-zip"); return () => was != null && put("pb-zip", was); }); });
     },
     async claim() { const v = await rows(["pdfbachat-claim", "kv"]), c = parse(v.find(([k]) => k === "claim")?.[1]), who = c?.claim?.why || c?.claim?.name; return v.length ? [recs("pdfbachat-claim", v, { name: who ? `Claim ${q(who)}` : "The claim", more: plural(list(c?.bills).length, "bill"), tools: ["expense-claim"], busy: (await locks()).has("pdfbachat-claim") })] : []; },
+    // An Undo must not put an open paper among locked ones, so it looks first if a password was set since.
+    async mine() {
+      const db = ["pdfbachat-mine", "kv"], v = await rows(db), meta = (l) => l.find(([k]) => k === "meta")?.[1], m = meta(v), ids = paperIds(v), o = { tools: ["my-papers"], pages: ["my-papers"], stay: STAY }; if (!ids.length) return [];
+      if (m?.lock) return [{ ...o, name: plural(ids.length, "locked paper"), n: v.reduce((a, [k, x]) => a + text(String(k)) + bulk(x), 0), more: "the names cannot be seen here. To remove a single one, open My papers" }];
+      return ids.map((id) => {
+        const rs = v.filter(([k]) => k === "d:" + id || k === "f:" + id), d = rs.find(([k]) => k[0] === "d")?.[1], f = rs.find(([k]) => k[0] === "f")?.[1], t = recs(db[0], rs, { ...o, name: String(d?.name || "A paper without a name"), dir: 1, more: [d?.end && day(d.end) && `ends ${day(d.end)}`, d?.at && day(d.at) && `added ${day(d.at)}`].filter(Boolean).join(", "), show: f instanceof Blob && /^image\/(png|jpeg|webp|gif)$/.test(f.type) && (() => URL.createObjectURL(f)) });
+        return { ...t, async drop() { const back = await t.drop(); return async () => { const now = meta(await rows(db)); if (now?.lock) return false; if (!now && m) await fill(db, [["meta", m]]); return back(); }; } };
+      });
+    },
     async letterhead() {
       const v = await rows(["pdfbachat-letterhead", "kv"]); if (!v.length) return keysOf(["pb-letterhead"]).map((k) => key(k)); const f = v.flatMap(([, x]) => list(x));
       const t = recs("pdfbachat-letterhead", v, { name: f.map((x) => stem(x.name || "letterhead")).join(", ") || "Letterhead", dir: 1, tools: ["overlay-pdf"], pages: ["overlay-pdf"] }, () => { const was = get("pb-letterhead"); local()?.removeItem("pb-letterhead"); return () => was != null && put("pb-letterhead", was); }); t.n += weight("pb-letterhead"); return [t];
@@ -126,7 +137,7 @@ export function stored(kit) {
     const l = at.things, some = at.all ? l : l.slice(0, FEW), same = (f) => l.length > 0 && new Set(l.map(f)).size === 1, oneStay = same((t) => t.stay), oneTool = same((t) => (t.tools || []).join()), b = (t, name, f, fn, cls = ".ghost.small") => el("button.btn" + cls, { type: "button", "aria-label": `${t}, ${name}`, "data-f": f, onclick: fn }, t);
     const used = (ids = []) => ids.length ? ["Used by ", ...ids.flatMap((id, i) => [i ? ", " : "", el("a", { href: `${kit.base()}${id}/` }, tool(id))])] : [];
     const item = (t, i) => {
-      const busy = t.busy || t.pages?.some((p) => at.near.has(p)), id = `${g.id}:${i}`, pic = el("div.cl-pic", { hidden: true }), see = t.show && el("button.btn.ghost.small", { type: "button", "aria-expanded": "false", "data-f": "see:" + id, "aria-label": `Show, ${t.name}`, onclick: () => { const on = pic.hidden; pic.hidden = !on; pic.replaceChildren(...(on ? [el("img", { src: t.show, alt: t.name })] : [])); see.textContent = on ? "Hide" : "Show"; see.setAttribute("aria-label", `${see.textContent}, ${t.name}`); see.setAttribute("aria-expanded", String(on)); } }, "Show");
+      const busy = t.busy || t.pages?.some((p) => at.near.has(p)), id = `${g.id}:${i}`, pic = el("div.cl-pic", { hidden: true }), see = t.show && el("button.btn.ghost.small", { type: "button", "aria-expanded": "false", "data-f": "see:" + id, "aria-label": `Show, ${t.name}`, onclick: () => { const on = pic.hidden; pic.hidden = !on; pic.replaceChildren(...(on ? [el("img", { src: typeof t.show === "function" ? t.show() : t.show, alt: t.name, onload: (e) => URL.revokeObjectURL(e.target.src) })] : [])); see.textContent = on ? "Hide" : "Show"; see.setAttribute("aria-label", `${see.textContent}, ${t.name}`); see.setAttribute("aria-expanded", String(on)); } }, "Show");
       return el("li", {}, el("div", {}, el("b", t.dir ? { dir: "auto" } : {}, t.name), el("span", {}, [t.more, t.n != null && inKb(t.n), !oneStay && t.stay !== STAY && t.stay[0].toLowerCase() + t.stay.slice(1)].filter(Boolean).join(", ")), !oneTool && t.tools?.length > 0 && el("span", {}, used(t.tools)), pic), (see || t.drop) && el("p", {}, see, t.drop && (busy ? el("em", {}, "Open in another tab") : b("Remove", t.name, "rm:" + id, () => at.drop(t, i)))));
     };
     return el("div.cl-in", { id: "cl-in-" + g.id, role: "group", "aria-label": g.name },

@@ -2,7 +2,7 @@
 import { el, $, size, plural, download, UserError } from "./core.js";
 import { dialog, dropzone, meter, busy, toast } from "./ui.js";
 import { fits as duesFit } from "./dues.js";
-import { stored, inKb } from "./stored.js";
+import { stored, inKb, paperIds } from "./stored.js";
 
 /* ---------- Reading storage. A part the browser will not open is BLOCKED; a database another tab holds is HELD. Neither may pass for empty. ---------- */
 const BLOCKED = "blocked", HELD = "held", base = () => document.documentElement.dataset.base, wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -112,6 +112,9 @@ const GROUPS = [
   { id: "claim", name: "Unfinished expense claim", on: true, wait: "Not ticked, because the claim is not finished. To keep a copy first, open Bills to expense claim and save the unfinished claim.", named: { list: [], tab: [] }, dbs: ["pdfbachat-claim"], pages: ["expense-claim"], async read() {
     const v = await rows(["pdfbachat-claim", "kv"]), c = parse(v.find(([k]) => k === "claim")?.[1]), f = v.filter(([k]) => String(k).startsWith("file:")); return v.length ? [`${plural(c?.bills?.length || 0, "bill")} with ${plural(f.length, "file")} (${size(f.reduce((a, [, x]) => a + (x?.size || 0), 0))})`] : [];
   }, wipe: () => dropDb(["pdfbachat-claim", "kv"]) },
+  { id: "mine", name: "My papers", on: true, wait: "Not ticked, because these files are kept only here. Once removed, they are gone for good, unless you also saved them somewhere else.", named: { list: [], tab: [] }, dbs: ["pdfbachat-mine"], pages: ["my-papers"], async read() {
+    const v = await rows(["pdfbachat-mine", "kv"]), n = paperIds(v).length, lock = v.find(([k]) => k === "meta")?.[1]?.lock; return v.length ? [n ? plural(n, lock ? "locked paper" : "kept paper") : "no papers yet"] : [];
+  }, wipe: () => dropDb(["pdfbachat-mine", "kv"]) },
   { id: "details", name: "Your details", on: true, named: details, read: async () => details.read(), wipe: async () => details.wipe() },
   { id: "sign", name: "Signature", on: true, named: sign, read: async () => sign.read(), wipe: async () => sign.wipe() },
   { id: "letterhead", name: "Your letterhead", on: true, named: { list: ["pb-letterhead"], tab: [] }, dbs: ["pdfbachat-letterhead"], pages: ["overlay-pdf"], async read() {
@@ -181,7 +184,7 @@ function mount(root) {
   const has = (id) => state[id]?.parts.length || state[id]?.err === HELD, chosen = () => GROUPS.filter((g) => ticks[g.id] && has(g.id));
   async function look() { const v = {}; await Promise.all(GROUPS.map(async (g) => { try { const parts = await g.read(); v[g.id] = { parts, n: parts.length ? await K.weigh(g) : 0 }; } catch (e) { if (typeof e !== "string") console.error(e); v[g.id] = { parts: [], err: e === HELD ? HELD : BLOCKED }; } })); return v; }
   const count = () => {
-    const l = chosen(), n = l.length, kb = l.reduce((a, g) => a + (state[g.id].n || 0), 0), work = l.flatMap((g) => state[g.id].parts).filter((x) => /^(\d+ )?(resume|biodata|question paper|document draft)/.test(x)); // hours of work are named before they go
+    const l = chosen(), n = l.length, kb = l.reduce((a, g) => a + (state[g.id].n || 0), 0), work = l.flatMap((g) => state[g.id].parts).filter((x) => /^([\d,]+ )?(resume|biodata|question paper|document draft|kept paper|locked paper)/.test(x)); // hours of work are named before they go
     warn.replaceChildren(...(n ? [`${plural(n, "kind")}${kb ? `, ${inKb(kb)}` : ""}. `, work.length && el("b", {}, `With ${work.length > 1 ? work.slice(0, -1).join(", ") + " and " : ""}${work.at(-1)}. `), "There is no undo."].filter(Boolean) : ["Nothing is ticked."]));
     go.textContent = n ? "Remove what is ticked" : "Tick what to remove"; go.disabled = !n || working;
   };

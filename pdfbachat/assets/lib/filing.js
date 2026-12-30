@@ -1,7 +1,7 @@
 // GST filing prep: number and label annexures, index page, merge, stay under the portal's size cap.
 import { el, L, openLib, savePdf, visual, drawLine, measure, out, stem, plural, size, esc, embedPic, UserError } from "./core.js";
 import { runner } from "./ui.js";
-const roman = (n) => [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].reduce((s, [v, r]) => { while (n >= v) { s += r; n -= v; } return s; }, "");
+const roman = (n) => [[100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].reduce((s, [v, r]) => { while (n >= v) { s += r; n -= v; } return s; }, "");
 const def = {
   accept: ".pdf,image/*", multi: true, order: true, action: "Prepare the files",
   opts: [

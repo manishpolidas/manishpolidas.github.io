@@ -64,10 +64,12 @@ const valueOf = (p, k) => (k === "name" || k === p.nameKey ? p.name : p.v[k]);
 const PLACES = ["from", "date", "subject", "body", "close", "sname", "spost"];
 /** True when every line that holds this detail holds nothing else, such as the second line of an address. */
 const alone = (d, k) => { let any = false; for (const f of PLACES) for (const l of String(d.t[f]).split("\n")) if (tokensIn(l).includes(k)) { if (f !== "body" || /[\p{L}\p{N}]/u.test(l.replace(TOKEN, ""))) return false; any = true; } return any; };
+/** The first letter is not of a script that runs from the right, so the line starts at the left. */
+const LTR = /^[^\p{L}]*(?![\u0590-\u08FF\uFB1D-\uFEFC])\p{L}/u;
 /** Words of these runs -> lines no wider than w. Spaces are kept as typed. */
 function wrap(runs, w, z, face, tall) {
   const all = runs.map((r) => r.t).join(""), lh = z * (tall ? 1.62 : 1.36), asc = z * (tall ? 1.04 : 0.98), F = (b) => FONT[FACE[face][b ? 1 : 0]], line = (items, width) => ({ h: lh, asc, items, w: width });
-  if (RTL.test(all)) { const f = F(runs[0]?.b), l = []; let c = ""; for (const x of all.trim().split(/\s+/)) { const j = c ? c + " " + x : x; if (c && wide(f, j) * z > w) { l.push(c); c = x; } else c = j; } if (c) l.push(c); return l.map((t) => { const q = wide(f, t) * z; return line([{ t, f, z, ls: 0, x: w - q, y: 0, c: INK }], w); }); }
+  if (RTL.test(all)) { const f = F(runs[0]?.b), l = []; let c = ""; for (const x of all.trim().split(/\s+/)) { const j = c ? c + " " + x : x; if (c && wide(f, j) * z > w) { l.push(c); c = x; } else c = j; } if (c) l.push(c); return l.map((t) => { const q = wide(f, t) * z; return LTR.test(all) ? line([{ t, f, z, ls: 0, x: 0, y: 0, c: INK }], q) : line([{ t, f, z, ls: 0, x: w - q, y: 0, c: INK }], w); }); }
   const words = []; let gap = 0, cur = null; const sp = wide(F(0), " ") * z;
   for (const r of runs) { const f = F(r.b); for (const part of r.t.split(/([ \t]+)/)) { if (!part) continue; if (/^[ \t]/.test(part)) { if (cur) words.push(cur); cur = null; for (const c of part) gap += c === "\t" ? 4 : 1; continue; } if (!cur) { cur = { segs: [], w: 0, gap }; gap = 0; } let s = null; for (const g of cut(part)) { const ok = plain(f, g); if (s && s.ok === ok) s.t += g; else cur.segs.push((s = { t: g, ok, f, mark: r.mark })); } } } if (cur) words.push(cur);
   for (const x of words) { for (const s of x.segs) s.w = wide(s.f, s.t) * z; x.w = x.segs.reduce((a, s) => a + s.w, 0); }

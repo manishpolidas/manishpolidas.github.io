@@ -43,16 +43,19 @@ async function labels(list, v, spots) {
     } catch (e) { console.warn(e); }
     segs = segs.map((s) => ({ ...s, s: s.s.replace(/[\s_.…]*[_.…]{3,}/g, " ").replace(/\s+/g, " ").trim() })).filter((s) => /\p{L}/u.test(s.s)); const used = new Set(), own = new Map();
     for (const q of qs) if (q.k === "check" || q.k === "radio") for (const o of spots.get(q)) for (const s of segs) if (o.p === p && s.x >= o.x + o.w - 3 && s.x - o.x - o.w < 40 && Math.abs(s.y - s.size * 0.35 - o.y - o.h / 2) < o.h) used.add(s); // the words of a choice name no other box, and are no heading
-    const caps = new Set(used);
+    const caps = new Set(used), over = (b) => segs.filter((s) => !caps.has(s) && s.y <= b.y + 3 && b.y - s.y < s.size * 1.5 && s.x < b.x + b.w && s.x + s.w > b.x).sort((s, t) => t.y - s.y || Math.abs(s.x - b.x) - Math.abs(t.x - b.x))[0], below = (b) => segs.filter((s) => !caps.has(s) && s.y > b.y + b.h && s.y - s.size - b.y - b.h < 6 && s.x < b.x + b.w && s.x + s.w > b.x).sort((s, t) => s.y - t.y)[0];
+    // Some forms print the name of a box below it. Then more boxes have words below than above, and what is above belongs to the row before.
+    let sum = 0; for (const q of qs) if (q.k !== "check" && q.k !== "radio") { const b = at.get(q); sum += !!below(b) - !!over(b); } const flip = sum > 0;
     for (const q of qs) {
       const b = at.get(q), tick = q.k === "check" || q.k === "radio", mid = b.y + b.h / 2, on = (s) => s.y > b.y - 1 && s.y - s.size * 0.7 < b.y + b.h + 1, free = (x1, x2) => !all.some((o) => o !== b && o.x + o.w > x1 + 2 && o.x < x2 - 2 && Math.abs(o.y + o.h / 2 - mid) < Math.max(4, b.h / 2));
       const left = segs.filter((s) => s.x + s.w <= b.x + 4 && on(s) && free(s.x + s.w, b.x)).sort((s, t) => t.x + t.w - s.x - s.w)[0], right = tick && segs.filter((s) => s.x >= b.x + b.w - 3 && on(s) && s.x - b.x - b.w < 40).sort((s, t) => s.x - t.x)[0];
-      const above = segs.filter((s) => !caps.has(s) && s.y <= b.y + 3 && b.y - s.y < s.size * 1.5 && s.x < b.x + b.w && s.x + s.w > b.x).sort((s, t) => t.y - s.y || Math.abs(s.x - b.x) - Math.abs(t.x - b.x))[0], under = segs.filter((s) => s.y > b.y + b.h && s.y - s.size - b.y - b.h < 6 && s.x < b.x + b.w && s.x + s.w > b.x).sort((s, t) => s.y - t.y)[0];
-      const near = left && b.x - left.x - left.w < 60 ? [left, above] : [above, left], got = (q.k === "radio" ? [...near, right] : [right, ...near]).filter(Boolean); if (!got.length && under) got.push(under); own.set(q, got); if (got[0]) used.add(got[0]); if (tick && got[1]) used.add(got[1]);
+      const [above, under] = flip && !tick ? [below(b), over(b)] : [over(b), below(b)];
+      const near = left && b.x - left.x - left.w < 60 ? [left, above] : [above, left], got = (q.k === "radio" ? [...near, right] : [right, ...near]).filter(Boolean); if (!got.length && under && !flip) got.push(under); own.set(q, got); if (got[0]) used.add(got[0]); if (tick && got[1]) used.add(got[1]);
     }
     qs.forEach((q) => {
-      const b = at.get(q), got = own.get(q), heads = segs.filter((s) => !used.has(s) && !got.includes(s) && s.y < b.y && s.s.length < 60).sort((s, t) => t.y - s.y);
-      res.set(q, { own: got[0]?.s || "", near: { here: got.map((s) => s.s), head: heads[0]?.s || "" } });
+      const b = at.get(q), got = own.get(q), heads = segs.filter((s) => !used.has(s) && got[0] !== s && s.y < b.y && s.s.length < 60).sort((s, t) => t.y - s.y);
+      const line = heads.filter((s) => Math.abs(s.y - heads[0].y) < 3), mine = line.filter((s) => s.x < b.x + b.w).sort((s, t) => t.x - s.x)[0] || line[0]; // headings side by side: the one of this column
+      res.set(q, { own: got[0]?.s || "", near: { here: got.map((s) => s.s), head: mine?.s || "" } });
     });
   }
   return res;

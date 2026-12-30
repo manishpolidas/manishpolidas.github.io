@@ -95,9 +95,9 @@ apartment: apt apartments
 building: bldg
 signature: sign unterschrift हस्ताक्षर توقيع`.split("\n")) { const [to, from] = row.split(/:\s*/); W.add(to); for (const f of pack(from)) if (!SAME.has(low(f))) SAME.set(low(f), to); }
 /** The person the form is about. */
-const SELF = set("applicant student customer client employee member patient passenger claimant taxpayer participant subscriber guest visitor traveller traveler resident depositor holder policyholder cardholder proposer insured enrollee registrant me self your my own app cust yourself");
+const SELF = set("applicant student customer client employee member patient passenger claimant taxpayer participant subscriber guest visitor traveller traveler resident depositor holder policyholder cardholder proposer insured enrollee registrant me self your my own app cust yourself sender consignor");
 /** Someone or something else. A box, heading or group with one of these is never about the person. */
-const OTHER = set("nominee witness child son daughter dependent guarantor surety coapplicant coborrower coowner joint reference introducer introduced preparer agent officer supervisor manager principal headmaster teacher doctor physician surgeon dentist attorney lawyer advocate landlord seller vendor buyer beneficiary heir sponsor inviting host minor brother sister sibling family relative kin deceased partner friend signatory authorised seal proxy executor trustee director relation relationship kind kinder enfant enfants hijo hijos");
+const OTHER = set("nominee witness child son daughter dependent guarantor surety coapplicant coborrower coowner joint reference introducer introduced preparer agent officer supervisor manager principal headmaster teacher doctor physician surgeon dentist attorney lawyer advocate landlord seller vendor buyer beneficiary heir sponsor inviting host minor brother sister sibling family relative kin deceased partner friend signatory authorised seal proxy executor trustee director relation relationship kind kinder enfant enfants hijo hijos receiver recipient consignee addressee");
 const KIN = { father: "father", mother: "mother", husband: "spouse", wife: "spouse", spouse: "spouse", guardian: "guardian" };
 /** Words that change nothing. */
 const SMALL = set("the of a an please enter write fill provide give in is are at as here required mandatory optional legal valid personal primary main exact correct active de del della di du des der die das den la le les l d el los las al का की के को में आपका अपना من في do da"), TITLES = set("mr mrs ms miss mx dr shri smt sri kumari km kum sh herr frau monsieur madame mme sr sra");
@@ -311,7 +311,7 @@ export function match(boxes, person) {
     if (!k && st.dob && a.w.length === 1 && /^(day|month|year)$/.test(a.w[0])) k = a.w[0]; // Day, Month, Year alone count only beside a birth date
     if (st.addr === "x" && HOMEKEY(k) && k !== "address" && !a.perm && !a.home) k = "";
     if (st.sign > 0 && !it.self && BODY.has(k)) sure = false; if (st.sign) st.sign--; // after a signature: whose name is it
-    if (st.who !== "self" && k && !it.self && !a.up && !a.sos && !a.kin) {
+    if (st.who !== "self" && k && !it.self && !a.up && !a.sos && (!a.kin || (st.who === "other" && !st.soft))) {
       const w = st.who, still = st.stale, reach = REACH.test(k) || HOMEKEY(k), was = k;
       if (w === "office") k = ""; else if (KIN[w]) k = under(w, k); else if (w === "sos") { const u = under("sos", k); if (u) { k = u; if (st.soft) sure = false; } else if (!st.soft || HOMEKEY(k)) k = ""; } else if (w === "wed") { if (HOMEKEY(k)) st.who = "self"; else if (BODY.has(k)) sure = false; } else if (w === "other") { if (BODY.has(k) || HOMEKEY(k)) k = ""; } else if (k === "name") { k = w === "bank" ? "bankname" : "company"; sure = false; } else if (reach) { if (st.soft) sure = false; else k = ""; }
       if (still && (k || w !== "office")) { k = k || was; sure = false; } // a new page may have begun something else

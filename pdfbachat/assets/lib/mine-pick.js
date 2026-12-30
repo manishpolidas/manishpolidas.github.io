@@ -85,4 +85,4 @@ export function keepButton(get, done, cls = ".ghost") {
   look().then((s) => (b.hidden = !s)); return b;
 }
 /** Beside the Download button of a result (ui.js). */
-export function beside(dl, outs, done) { if (outs.length <= 30) dl.parentNode?.append(keepButton(() => outs, done)); }
+export function beside(dl, outs, done) { if (outs.length <= 30) { const b = keepButton(() => outs, (l) => { if (outs.length === 1) b.textContent = "Kept in My papers"; done?.(l); }); dl.parentNode?.append(b); } }

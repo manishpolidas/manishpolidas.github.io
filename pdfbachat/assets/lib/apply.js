@@ -12,8 +12,8 @@ const KEY = "pb-apply", KINDS = ["pdf", "jpg", "png"], UP = (t) => t.toUpperCase
 const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } };
 const day = (s) => new Date(s + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), OLD = 183 * 864e5;
 const WAY = ["fit", "limit", "check", "send"], left = (s) => Math.round((Date.parse(s) - Date.parse(new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10))) / 864e5), isDay = (s) => /^\d{4}-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s));
-/** "in 5 days", and whether that is soon or over. */
-const when = (s) => { const n = left(s); return [n < 0 ? "is over" : n === 0 ? "is today" : n === 1 ? "is tomorrow" : `in ${n} days`, n < 0 || n < 8]; };
+/** The last date in words, and whether it is soon or over. */
+const when = (s) => { const n = left(s), d = day(s); return [n < 0 ? `The last date was ${d}` : n === 0 ? `Last date is today, ${d}` : n === 1 ? `Last date is tomorrow, ${d}` : `Last date ${d}, in ${n} days`, n < 8]; };
 const OWN = { id: "other", name: "Another application", sub: "Any form, any country", how: "upload", steps: ["fit", "limit", "join", "check", "send"], papers: [] };
 const kb = (r) => (n(r.min) && n(r.max) ? `${n(r.min)} to ${n(r.max)}\u00a0${r.unit}` : n(r.max) ? `up to ${n(r.max)}\u00a0${r.unit}` : ""), px = (r) => (n(r.w) && n(r.h) ? `${n(r.w)}\u00a0×\u00a0${n(r.h)}\u00a0pixels` : "");
 /** What a file has to be, in words. */
@@ -46,7 +46,7 @@ async function mount(root) {
   }
   /** The ones to be sent first come first, then those without a date, then what is sent or over. */
   const mine = () => Object.entries(read()).map(([id, v]) => sums(id, v)).filter(Boolean).sort((a, b) => a.sent - b.sent || (a.end && left(a.end) < 0) - (b.end && left(b.end) < 0) || (a.end || "9") .localeCompare(b.end || "9") || a.title.localeCompare(b.title, undefined, { numeric: true }));
-  const missing = (l) => (l.length ? `Still missing: ${l.slice(0, 3).join(", ")}${l.length > 3 ? ` and ${l.length - 3} more` : ""}.` : ""), ends = (d) => { const [t, soon] = when(d); return el(soon ? "b.ap-late" : "span", {}, `Last date ${day(d)}, ${t}`); };
+  const missing = (l) => (l.length ? `Still missing: ${l.slice(0, 3).join(", ")}${l.length > 3 ? ` and ${l.length - 3} more` : ""}.` : ""), ends = (d) => { const [t, soon] = when(d); return el(soon ? "b.ap-late" : "span", {}, t); };
   function kept1(a) {
     return el("li", {}, el("button.ap-b", { type: "button", "data-ap": a.id, onclick: () => open(a.id, true) }, el("b", { dir: "auto" }, a.title), a.title !== a.f.name && el("span", {}, a.f.name), a.end && !a.sent && ends(a.end), el("span.ap-pr", { "aria-hidden": "true" }, el("i", { style: { width: `${a.n ? (a.have / a.n) * 100 : 0}%` } })), el("em", {}, a.sent ? "Sent" : a.n ? (a.have === a.n ? "All papers are ready" : `${a.have} of ${a.n} ready`) : "No papers yet"), !a.sent && a.miss.length > 0 && el("span", {}, missing(a.miss))),
       el("button.ib", { type: "button", "aria-label": `Remove ${a.title}`, onclick: () => { const v = read(), was = v[a.id]; delete v[a.id]; if (!store(v)) return; choose(); (pick.querySelector("[data-ap]") || pick).focus(); toast(`“${a.title}” is removed. Your own files are not touched.`, { label: "Undo", run: () => { const w = read(); w[a.id] = was; store(w); choose(a.id); } }); } }, "×"));

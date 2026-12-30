@@ -315,7 +315,7 @@ function deck(res, f, cards) {
   const face = el("button.aicard", { type: "button", onclick: () => { back = !back; draw(); } }), pos = el("span.small", { role: "status" }), nav = el("div.tools"), list = el("ol.aideck"), name = stem(f.name) + "-cards";
   const cur = () => (quiz ? quiz.q[0] : cards[i]);
   const go = (d) => { i = (i + d + cards.length) % cards.length; back = false; draw(); };
-  const csv = (s) => `"${(/^[=+@-]/.test(s) ? "'" : "") + s.replace(/"/g, '""')}"`, tsv = (s) => esc(s).replace(/\t/g, " ").replace(/\n/g, "<br>");
+  const csv = (s) => `"${(/^\s*[=+@-]/.test(s) ? "'" : "") + s.replace(/"/g, '""')}"`, tsv = (s) => esc(s).replace(/\t/g, " ").replace(/\n/g, "<br>");
   const save = (n, t) => { const o = out(n, t); download(o.blob, o.name); };
   const mode = choice("Mode", [["look", "Flip through"], ["quiz", "Quiz"], ["learn", "Learn for a date"]], "look", (v) => { back = false; quiz = v === "quiz" ? start() : null; const on = v === "learn"; face.hidden = under.hidden = on; if (on) kept.open(); else kept.shut(); draw(); });
   const under = el("div.tools", {}, nav, pos), kept = keeper({ f, cards, missed: () => hard, changed: () => { i = Math.min(i, Math.max(0, cards.length - 1)); if (quiz) { quiz = null; mode.set("look"); } draw(); rows(); }, back: () => mode.value === "learn" && mode.set("look") });

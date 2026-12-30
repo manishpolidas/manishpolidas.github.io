@@ -1,6 +1,6 @@
 // Upload pack: one line for each paper a form asks for. Every file is turned into the type wanted, made to fit its limit and measured here.
 // 1 KB is 1,000 bytes and 1 MB is 1,000,000 everywhere in this file, so a result passes whichever way a form counts.
-import { L, el, intake, openJs, openLib, savePdf, loadImage, download, zipAll, plural, stem, uid, UserError } from "./core.js";
+import { L, TYPES, el, intake, openJs, openLib, savePdf, loadImage, download, zipAll, plural, stem, uid, UserError } from "./core.js";
 import { fields, meter, dialog, toast, askPassword, errorText, busy } from "./ui.js";
 import { load } from "../tool.js";
 
@@ -126,7 +126,8 @@ async function fit(r, progress) {
   const most = cap(r), x = await (r.type === "pdf" ? makePdf : makePic)(r, most, progress), b = await bytesOf(x.blob);
   if (magic(b) !== r.type && !(r.type === "pdf" && x.same)) throw new UserError(`The file made was not a real ${UP(r.type)}, so it was not kept. This browser may not be able to write that type.`);
   if (most && b.length > most) throw new UserError(`Could not get under ${capText(r)}. The smallest that worked was ${show(b.length)}. ${x.fix}`);
-  return { ok: true, blob: x.blob, size: b.length, note: x.note, small: r.low * 1.024 > b.length };
+  // The kind is what was proved above, not what the file called itself: a file can be a PDF and a drawing with a script in it at once, and "Look at it" would run that.
+  return { ok: true, blob: x.blob.slice(0, b.length, TYPES[r.type]), size: b.length, note: x.note, small: r.low * 1.024 > b.length };
 }
 
 /* ---------- Saved lists ---------- */

@@ -190,7 +190,7 @@ function mount(root) {
     save.disabled = true; try { const { xlsxOf } = await import("./office-out.js"), r = rows(), n = new Set([r[0].indexOf("Pages"), r[0].indexOf("Size in KB")]), f = `file-list-${today()}.xlsx`; download(out(f, await xlsxOf([{ name: "Files", rows: r.map((x, i) => x.map((t, k) => ({ t, bold: !i, text: !i || !n.has(k), align: n.has(k) ? "right" : null, table: true }))) }])).blob, f); toast(`${f} is saved, with ${many(r.length - 1, "file")}.`); } catch (e) { m.fail(e, false); } save.disabled = running;
   }, "");
   const copy = button("Copy the list", async () => {
-    const t = rows().map((r) => r.map((x) => String(x).replace(/[\t\r\n]+/g, " ").replace(/^(?=[=+@-])/, "'")).join("\t")).join("\n");
+    const t = rows().map((r) => r.map((x) => String(x).replace(/[\t\r\n]+/g, " ").replace(/^(?=\s*[=+@-])/, "'")).join("\t")).join("\n");
     try { await navigator.clipboard.writeText(t); } catch { const a = el("textarea.vh", {}, t); document.body.append(a); a.select(); const ok = document.execCommand("copy"); a.remove(); copy.focus(); if (!ok) return toast("This browser did not allow copying. Save the list as Excel instead."); } toast("Copied. Paste it into a sheet or a message.");
   }, ".ghost");
   const stopB = button("Stop reading", () => halt?.stop(), ".ghost"), rest = button("Read the rest", () => { pump(); draw(); }, ".ghost"), note = el("p.small.qf-note", { hidden: true }, "", button("Show all", () => { show("all"); sumB.focus(); }, ".ghost.small"));

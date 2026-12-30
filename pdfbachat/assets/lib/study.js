@@ -124,7 +124,7 @@ const count = { accept: ".pdf", action: "Count words",
       files.length > 1 && table(["File", "Pages", "Words", "Characters"], rows.map((r) => [r.f, n(r.p), n(r.w), n(r.c)])),
       el("h3", {}, "Most used words"), el("ol.sttop", {}, tops.map(([a, b]) => el("li", {}, el("b", {}, a), el("i", { style: { width: Math.max(2, (b / tops[0][1]) * 100) + "%" } }), el("span", {}, n(b))))),
       el("details", {}, el("summary", {}, "Every page"), table(files.length > 1 ? ["File", "Page", "Words", "Characters"] : ["Page", "Words", "Characters"], per.slice(0, 2000).map((p) => [...(files.length > 1 ? [p.f] : []), p.n, n(p.w), n(p.c)]))));
-    const q = (x) => `"${String(x).replace(/^([=+@-])/, "'$1").replace(/"/g, '""')}"`;
+    const q = (x) => `"${String(x).replace(/^(?=\s*[=+@-])/, "'").replace(/"/g, '""')}"`;
     return { html, note: [scan.length && `${plural(scan.length, "scanned page")} read with OCR, so the count there is close but not exact.`, left.length && `${plural(left.length, "scanned page")} left out: turn on OCR to count them.`, !left.length && empty && `${plural(empty, "page")} had no text.`, "Headers, footers and page numbers are counted too."].filter(Boolean).join(" "),
       outs: [out((files.length > 1 ? "word-count" : stem(files[0].name) + "-word-count") + ".csv", "\ufeff" + ["File,Page,Words,Characters,Characters without spaces", ...per.map((p) => [q(p.f), p.n, p.w, p.c, p.ns].join(",")), ...rows.map((r) => [q(r.f), "Total", r.w, r.c, r.cs].join(",")), "", "Word,Count", ...[...top.entries()].sort((a, b) => b[1] - a[1]).slice(0, 500).map(([a, b]) => `${q(a)},${b}`)].join("\r\n"))] };
   } };

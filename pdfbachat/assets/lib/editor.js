@@ -37,7 +37,7 @@ export function wrap(o) {
   return res;
 }
 /** The letters of a text, each with its signs. */
-export const letters = (s) => [...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(s)].map((g) => g.segment);
+export const letters = (s) => (Intl.Segmenter ? [...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(s)].map((g) => g.segment) : s.match(/\P{M}\p{M}*|\p{M}+/gu) || []);
 /** Words in printed letter boxes (o.slots: the middle of each box, from the left of the thing): [[letter, middle]]. Letters typed past the last box go on at the same pace. */
 const slotted = (o) => { const at = o.slots, n = at.length, d = n > 1 ? at[n - 1] - at[n - 2] : o.size; return letters(String(o.text).replace(/\n/g, " ")).map((c, i) => [c, i < n ? at[i] : at[n - 1] + d * (i - n + 1)]); };
 /** Distance from the start of a text item to each character offset, stretched to the width the PDF gives it. */

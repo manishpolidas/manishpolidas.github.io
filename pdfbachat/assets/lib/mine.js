@@ -16,7 +16,7 @@ class Changed extends UserError { constructor() { super("My papers was changed i
 let M = null, KEY = null; // meta, and the key while it is open
 async function inDb(mode, fn) {
   const d = await new Promise((r, j) => { const q = indexedDB.open(DB, 1), late = setTimeout(() => j(new Error("storage did not answer")), 5000); q.onupgradeneeded = () => q.result.createObjectStore("kv"); q.onsuccess = () => { clearTimeout(late); r(q.result); }; q.onerror = () => { clearTimeout(late); j(q.error); }; });
-  try { return await new Promise((r, j) => { const t = d.transaction("kv", mode); let q, why; try { q = fn(t.objectStore("kv"), (e) => { why = e; t.abort(); }); } catch (e) { return j(e); } t.oncomplete = () => r(q?.result); t.onabort = t.onerror = () => j(why || t.error || new Error("storage is full or blocked")); }); } finally { d.close(); }
+  try { return await new Promise((r, j) => { const t = d.transaction("kv", mode); let q, why; try { q = fn(t.objectStore("kv"), (e) => { why = e; t.abort(); }); } catch (e) { return j(e); } t.oncomplete = () => r(q?.result); t.onabort = t.onerror = (e) => j(why || t.error || e.target.error || new Error("storage is full or blocked")); }); } finally { d.close(); }
 }
 const get = (k) => inDb("readonly", (s) => s.get(k)), all = async (from, to) => { const r = IDBKeyRange.bound(from, to), [k, v] = await Promise.all([inDb("readonly", (s) => s.getAllKeys(r)), inDb("readonly", (s) => s.getAll(r))]); return k.map((x, i) => [x, v[i]]); };
 /** Writes only when nobody changed the password or cleared the store since it was read. */
@@ -50,7 +50,7 @@ async function mount(root) {
     if (busyNow) return; busyNow = true; word = null; work.classList.add("mq-busy"); let r;
     try { r = await fn(); m.done(); } catch (e) { const x = full(e); if (x instanceof Changed) { await open(); tell(x.message); } else await m.fail(x); } busyNow = false; work.classList.remove("mq-busy"); busy(false); if (again && zone) draw(); if (word) tell(...word); return r;
   }
-  const rest = () => { clearTimeout(asleep); if (KEY) asleep = setTimeout(() => { if (busyNow) return rest(); lockNow("Locked, because nothing was done here for 10 minutes."); }, IDLE); };
+  let last = 0; const rest = () => { last = Date.now(); clearTimeout(asleep); if (KEY) asleep = setTimeout(() => { if (busyNow) return rest(); lockNow("Locked, because nothing was done here for 10 minutes."); }, IDLE); };
   for (const n of ["pointerdown", "keydown"]) root.addEventListener(n, rest);
   function lockNow(say) { KEY = null; list = []; on.clear(); zone = edit = null; find = kind = ""; document.querySelector("dialog.dlg[open]")?.close(); open().then(() => { first(); tell(say); }); }
 
@@ -69,7 +69,7 @@ async function mount(root) {
     const go = button("", () => job(async () => {
       const w = lock ? a.i.value : ""; if (lock && [...w].length < 6) { a.i.focus(); throw new UserError("Use at least 6 letters or numbers for the password."); } if (lock && w !== b.i.value) { b.i.focus(); throw new UserError("The two passwords are not the same."); }
       M = null; const l = w ? { n: ROUNDS, salt: rnd(16) } : null, k = w ? await keyFor(w, l) : null; if (k) { const x = await shut(k, enc.encode("ok")); l.iv = x.iv; l.test = x.b; } const meta = { v: 1, lock: l, at: Date.now() };
-      await write((s) => s.put(meta, "meta")); M = meta; KEY = k; navigator.storage?.persist?.().catch(() => {}); await open(); first();
+      await Promise.race([inDb("readwrite", (s) => s.put(new Blob(["a"]), "try")), new Promise((_, j) => setTimeout(j, 5000))]).catch((e) => { throw e?.name === "QuotaExceededError" ? e : new UserError("This browser does not let the site store files. That happens in private windows."); }); await write((s) => { s.delete("try"); s.put(meta, "meta"); }); M = meta; KEY = k; navigator.storage?.persist?.().catch(() => {}); await open(); first();
     }, false), ""), li = (t, s, hard) => el("li" + (hard ? ".mq-hard" : ""), {}, el("b", {}, t), s);
     const face = () => { pw.hidden = !lock; go.textContent = lock ? "Start with a password" : "Start without a password"; put(know, lock && li("A lost password cannot be got back", "We do not have it and cannot reset it. Without it, your papers stay shut.", true), li("Keep your own copy too", "A browser can delete what it keeps: when space is short, when you clear browsing data, or after a long time without a visit."), !lock && li("On a shared computer, use a password", "You can add one later.")); };
     enter([a, b], go); face(); show(el("section.step", {}, h2("Keep the papers you use often"), el("p.mq-lead", {}, "Identity card, certificates, photos: add them once and pick them the next time a form asks. They stay in this browser."), el("div.mq-two", {}, el("div", {}, el("fieldset.mq-ways", { style: { gridTemplateColumns: "none" } }, el("legend", {}, "Do you want a password?"), way(true, "With a password", "Asked each time you open this page. Even the names are hidden."), way(false, "Without a password", "Opens at once. Anyone who uses this browser can see your papers.")), pw, m.box), know)), run(el("p.acts", {}, go)));
@@ -191,7 +191,7 @@ async function mount(root) {
     tell("Open the file to add the dates to your calendar. The names of the papers are in it.");
   }, false);
 
-  await open(); document.addEventListener("visibilitychange", async () => { if (document.hidden || busyNow || edit || document.querySelector("dialog[open]")) return; const x = await get("meta").catch(() => null), n = zone && (await inDb("readonly", (s) => s.count(IDBKeyRange.bound("d:", "d;"))).catch(() => list.length)); if (!busyNow && ((x?.at ?? 0) !== (M?.at ?? 0) || (zone && n !== list.length))) open(); });
+  await open(); document.addEventListener("visibilitychange", async () => { if (!document.hidden && KEY && !busyNow && Date.now() - last > IDLE) return lockNow("Locked, because nothing was done here for 10 minutes."); if (document.hidden || busyNow || edit || document.querySelector("dialog[open]")) return; const x = await get("meta").catch(() => null), n = zone && (await inDb("readonly", (s) => s.count(IDBKeyRange.bound("d:", "d;"))).catch(() => list.length)); if (!busyNow && ((x?.at ?? 0) !== (M?.at ?? 0) || (zone && n !== list.length))) open(); });
   return { take: (fs) => zone ? bring(fs.map((x) => x.file || x)) : toast("Open My papers first, then add the file again.") };
 }
 export default { "my-papers": { mount } };

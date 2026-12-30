@@ -1,5 +1,5 @@
 // Whiteboard: an endless canvas kept in this browser, with optional direct sharing (rtc.js).
-import { L, el, uid, out, download, esc, openJs, render, pages, loadImage, toBytes, drawLine, savePdf, rgbOf, plural, UserError, intake } from "./core.js";
+import { L, el, uid, out, download, esc, openJs, render, pages, loadImage, toBytes, emptyCanvas, drawLine, savePdf, rgbOf, plural, UserError, intake } from "./core.js";
 import { toast, dialog, askPassword, errorText, pickPages } from "./ui.js";
 import { button, put } from "./kit.js";
 import { connector, talker } from "./rtc.js";
@@ -93,8 +93,8 @@ export function toSvg(os) {
 }
 export async function toPng(os) {
   await Promise.all(os.filter((o) => o.t === "img").map((o) => picOf(o).decode().catch(() => {})));
-  const f = frameOf(os), k = Math.min(2, 12000 / Math.max(f.w, f.h), Math.sqrt(5e7 / (f.w * f.h))), c = el("canvas"); c.width = Math.ceil(f.w * k); c.height = Math.ceil(f.h * k);
-  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.setTransform(k, 0, 0, k, -f.x * k, -f.y * k); for (const o of os) paint(g, o); return toBytes(c);
+  const f = frameOf(os), k = Math.min(2, 12000 / Math.max(f.w, f.h), Math.sqrt(5e7 / (f.w * f.h))), c = emptyCanvas(Math.ceil(f.w * k), Math.ceil(f.h * k)), z = Math.min(k, c.width / f.w);
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.setTransform(z, 0, 0, z, -f.x * z, -f.y * z); for (const o of os) paint(g, o); return toBytes(c);
 }
 export async function toPdf(os) {
   const P = await L.lib(), f = frameOf(os), k = Math.min(0.75, 14000 / Math.max(f.w, f.h)), doc = await P.PDFDocument.create(), pg = doc.addPage([f.w * k, f.h * k]), X = (x) => (x - f.x) * k, Y = (y) => (f.h - (y - f.y)) * k, col = (c) => P.rgb(...rgbOf(c)), ims = new Map();

@@ -136,7 +136,7 @@ function mountHand(root, tool) {
 /* ---------- Handwriting to typed PDF ---------- */
 /** Even out the light: divide by a blurred copy. */
 export function flatten(c) {
-  const g = c.getContext("2d", { willReadFrequently: true }), W = c.width, H = c.height, s = el("canvas"); s.width = Math.max(1, W >> 4); s.height = Math.max(1, H >> 4); const q = s.getContext("2d"); q.filter = "blur(4px)"; q.drawImage(c, 0, 0, s.width, s.height); const bg = el("canvas"); bg.width = W; bg.height = H; const b = bg.getContext("2d"); b.imageSmoothingQuality = "high"; b.drawImage(s, 0, 0, W, H);
+  const g = c.getContext("2d", { willReadFrequently: true }), W = c.width, H = c.height, s = el("canvas"); s.width = Math.max(1, W >> 4); s.height = Math.max(1, H >> 4); const q = s.getContext("2d"); q.filter = "blur(4px)"; q.drawImage(c, 0, 0, s.width, s.height); if (!("filter" in g)) { q.imageSmoothingQuality = "high"; q.drawImage(canvasOf(s, s.width / 7, s.height / 7), 0, 0, s.width, s.height); } /* Safari has no blur */ const bg = el("canvas"); bg.width = W; bg.height = H; const b = bg.getContext("2d"); b.imageSmoothingQuality = "high"; b.drawImage(s, 0, 0, W, H);
   const I = g.getImageData(0, 0, W, H), B = b.getImageData(0, 0, W, H).data, out = new Uint8ClampedArray(W * H); for (let i = 0, k = 0; k < out.length; i += 4, k++) { const l = I.data[i] * 0.3 + I.data[i + 1] * 0.59 + I.data[i + 2] * 0.11, m = B[i] * 0.3 + B[i + 1] * 0.59 + B[i + 2] * 0.11; out[k] = Math.min(255, (l / Math.max(20, m)) * 245); } return { g: out, W, H, I };
 }
 const typed = {

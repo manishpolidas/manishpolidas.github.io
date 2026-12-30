@@ -1,5 +1,5 @@
 // Size, repair, OCR, colour, locks and cleaning.
-import { L, $, el, UserError, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, rows, toBytes, canvasOf, items, out, tick, LANGS, langName, sorted, startLangs, keepLang, laidOut, breadth, unspace, langOrder, ocr, ocrWords, ready, shape } from "./core.js";
+import { L, $, el, UserError, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, rows, toBytes, canvasOf, emptyCanvas, items, out, tick, LANGS, langName, sorted, startLangs, keepLang, laidOut, breadth, unspace, langOrder, ocr, ocrWords, ready, shape } from "./core.js";
 import { runner, handTo, toast } from "./ui.js";
 import { fillLooks, dressed, flattenAnnots, pruneFields, pictureOf, onPage, saveBare, readInfo, weigh } from "./ops-pages.js";
 import { suggest, keepsake, made, CHANCE } from "./say-pass.js";
@@ -147,7 +147,7 @@ async function toCanvas(s) {
     else { q[j] = b[k]; q[j + 1] = b[rgb ? k + 1 : k]; q[j + 2] = b[rgb ? k + 2 : k]; }
     q[j + 3] = 255;
   }
-  const c = el("canvas"); c.width = w; c.height = h; c.getContext("2d").putImageData(im, 0, 0);
+  const c = emptyCanvas(w, h); if (c.width < w) { const bm = await createImageBitmap(im); c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height); bm.close(); } else c.getContext("2d").putImageData(im, 0, 0);
   return { c, n: sp.n, idx: !!pal };
 }
 /** New image stream that keeps the rest of the old one's dictionary. */
@@ -171,7 +171,7 @@ async function squeezePics(doc, at, { dpi, q }, progress) {
       const w = num(s.dict, "Width", 0), h = num(s.dict, "Height", 0), now = Math.min(w / (pl.w / 72 || 1), h / (pl.h / 72 || 1)), k = now > dpi * 1.15 ? Math.min(1, Math.max(dpi / now, 24 / Math.min(w, h))) : 1;
       if (soft && (k >= 1 || s.dict.has(N("Matte")) || filters(s.dict).some((f) => f.n === "DCTDecode"))) continue;
       const t = await toCanvas(s); if (t.skip) { if (!soft) why[t.skip] = (why[t.skip] || 0) + 1; continue; }
-      const c = shrink(t.c, k);
+      const c = shrink(t.c, (w * k) / t.c.width);
       if (soft) { const b = await deflate(greyBytes(c)); if (b.length < old * 0.95) C.assign(ref, imageLike(s, b, c.width, c.height, "FlateDecode", "DeviceGray")); }
       else { const b = await toBytes(c, "image/jpeg", q); if (b.length < old * 0.93) { C.assign(ref, imageLike(s, b, c.width, c.height, "DCTDecode", t.n === 3 && !t.idx ? null : "DeviceRGB")); done++; } }
       t.c.width = c.width = 0;

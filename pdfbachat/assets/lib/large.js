@@ -346,7 +346,7 @@ function mount(root) {
   }
   /** This ends on paper: Print stands beside Download, and the links to other tools are left out. */
   function paperFirst(o) {
-    res.querySelector(".next")?.remove(); const dl = [...res.querySelectorAll(".acts .btn")].find((b) => b.textContent === "Download"), hand = navigator.pdfViewerEnabled === false || /Android|iPhone|iPad/i.test(navigator.userAgent), no = () => toast("No print window opened. Download the file and print it from there.");
+    res.querySelector(".next")?.remove(); const dl = [...res.querySelectorAll(".acts .btn")].find((b) => b.textContent === "Download"), hand = navigator.pdfViewerEnabled === false || /Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)), no = () => toast("No print window opened. Download the file and print it from there.");
     dl?.classList.add("ghost"); dl?.after(button("Print", () => {
       const u = (o.url ||= URL.createObjectURL(o.blob)); if (hand) { if (!window.open(u, "_blank")) no(); return; } document.querySelector(".lgp-print")?.remove(); const fr = el("iframe.lgp-print", { src: u, title: "Large copy to print", tabindex: "-1" });
       fr.onload = () => setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch { no(); } }, 300); document.body.append(fr);

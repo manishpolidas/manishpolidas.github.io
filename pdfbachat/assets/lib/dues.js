@@ -163,7 +163,7 @@ export function vault(B, o) {
 }
 export const ago = (t) => { const d = Math.round((new Date(today()) - new Date(iso(new Date(t)))) / 864e5); return d <= 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`; };
 /** Can this device print a PDF from inside the page? If not, the person opens it and prints from there. */
-export const byHand = () => navigator.pdfViewerEnabled === false || /Android|iPhone|iPad/i.test(navigator.userAgent);
+export const byHand = () => navigator.pdfViewerEnabled === false || /Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)); // an iPad calls itself a Mac
 export function printPdf(blob, title) {
   URL.revokeObjectURL(printPdf.u); const u = (printPdf.u = URL.createObjectURL(blob)), fr = el("iframe.du-print", { src: u, title, tabindex: "-1" }); document.querySelector(".du-print")?.remove(); fr.onload = () => setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch { toast("Press Preview below, then print from there."); } }, 300); document.body.append(fr);
 }

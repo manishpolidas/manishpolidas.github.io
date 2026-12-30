@@ -1,6 +1,6 @@
 // What can be done with a file inside an open ZIP, the same thing for many files at once, and the small page pictures.
 // The work itself is done by run() of the tools on their own pages, with their normal settings. No page parts here.
-import { el, L, intake, openBlob, openLib, savePdf, render, stem, plural, size, canvasOf, toBlob, UserError, TYPES } from "./core.js";
+import { el, L, intake, openBlob, openLib, savePdf, render, stem, plural, size, canvasOf, emptyCanvas, toBlob, UserError, TYPES } from "./core.js";
 import { errorText } from "./ui.js";
 import { stopper, Stopped } from "./stop.js";
 import { work as awake, stop as asleep } from "./awake.js";
@@ -98,8 +98,8 @@ async function toPdf(k, file, progress) {
   const def = await load(TOPDF[k]); return def.run({ files: [file], file, of: 1, opts: normal(def.opts), progress });
 }
 async function turnPic(file, deg) {
-  const src = await decodePic(file.file, 0), q = +deg === 180, c = el("canvas"), g = c.getContext("2d"), png = /^(png|webp)$/.test(extOf(file.name)), t = extOf(file.name) === "webp" ? "image/webp" : png ? "image/png" : "image/jpeg";
-  if (src.w * src.h > 5e7) throw new UserError("This picture is too large to turn here."); c.width = q ? src.w : src.h; c.height = q ? src.h : src.w; g.translate(c.width / 2, c.height / 2); g.rotate((+deg * Math.PI) / 180); g.drawImage(src.im, -src.w / 2, -src.h / 2, src.w, src.h); src.free();
+  const src = await decodePic(file.file, 0), q = +deg === 180, png = /^(png|webp)$/.test(extOf(file.name)), t = extOf(file.name) === "webp" ? "image/webp" : png ? "image/png" : "image/jpeg";
+  if (src.w * src.h > 5e7) throw new UserError("This picture is too large to turn here."); const w = q ? src.w : src.h, c = emptyCanvas(w, q ? src.h : src.w), k = c.width / w, g = c.getContext("2d"); g.translate(c.width / 2, c.height / 2); g.scale(k, k); g.rotate((+deg * Math.PI) / 180); g.drawImage(src.im, -src.w / 2, -src.h / 2, src.w, src.h); src.free();
   const b = await toBlob(c, t, 0.92); c.width = c.height = 0; const end = b.type === "image/png" ? "png" : b.type === "image/webp" ? "webp" : "jpg"; return { outs: [{ name: `${stem(file.name)}.${end}`, blob: b }] };
 }
 

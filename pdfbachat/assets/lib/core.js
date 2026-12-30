@@ -261,8 +261,14 @@ export async function loadImage(src) {
   try { await im.decode(); } catch { throw new UserError(`This browser cannot read ${src.name ? "“" + src.name + "”" : "that picture"}.`); }
   return im;
 }
+/** An empty canvas of w by h. A phone leaves one that is too large blank without a word (an iPhone with iOS 17: over 16.7 million pixels), so a large one is tried with a dot, and made smaller when it has to be. */
+export function emptyCanvas(w, h) {
+  const c = el("canvas"), set = (k, f) => { c.width = Math.max(1, f(w * k)); c.height = Math.max(1, f(h * k)); }; set(1, Math.round); if (c.width * c.height <= 16.7e6) return c;
+  try { const g = c.getContext("2d"); g.fillRect(0, 0, 1, 1); const ok = g.getImageData(0, 0, 1, 1).data[3] === 255; g.clearRect(0, 0, 1, 1); if (ok) return c; } catch { /* too large */ }
+  set(Math.min(Math.sqrt(16.7e6 / (w * h)), 16384 / Math.max(w, h)), Math.floor); return c;
+}
 export function canvasOf(im, w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, bg) {
-  const c = el("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h));
+  const c = emptyCanvas(w, h);
   const g = c.getContext("2d");
   if (bg) { g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); }
   g.drawImage(im, 0, 0, c.width, c.height);

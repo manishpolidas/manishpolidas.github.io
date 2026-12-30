@@ -60,7 +60,7 @@ function mount(root) {
 
   /* ---------- One box ---------- */
   const link = (t, label, fn) => el("button.lnk", { type: "button", "aria-label": label, onclick: fn }, t), copied = async (t) => toast((await copy(t)) ? "Copied" : "This browser did not let it be copied");
-  const next = (e) => { if (e.key !== "Enter" || e.isComposing || e.target.tagName !== "INPUT" || e.target.type === "checkbox") return; e.preventDefault(); if (e.target.readOnly) return e.target.click(); const v = [...form.querySelectorAll("input,select")].filter((x) => x.checkVisibility()), n = v[v.indexOf(e.target) + 1]; n?.focus(); };
+  const next = (e) => { if (e.key !== "Enter" || e.isComposing || e.target.tagName !== "INPUT" || e.target.type === "checkbox") return; e.preventDefault(); if (e.target.readOnly) return e.target.click(); const v = [...form.querySelectorAll("input,select")].filter((x) => x.getClientRects().length), n = v[v.indexOf(e.target) + 1]; n?.focus(); };
   function box(k) {
     const f = F.get(k), id = "myd-" + k, note = f.type === "date" && el("p.small", { id: id + "-n", role: "status" }), r = { f, shown: false };
     r.i = f.opts ? el("select", { id }, el("option", { value: "" }, "Not chosen"), f.opts.map((o) => el("option", { value: o }, o))) : el("input", { id, type: f.type || "text", autocomplete: f.ac || "off", autocapitalize: CAPS[k], spellcheck: "false", maxlength: f.type === "date" ? null : "400", enterkeyhint: "next", dir: /^(tel|email|date)$/.test(f.type) ? null : "auto", ...(note && { min: "1850-01-01", max: today(), "aria-describedby": id + "-n" }) });

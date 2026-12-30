@@ -274,7 +274,7 @@ const view = { mount(root) {
   }
   function print() {
     const u = URL.createObjectURL(new Blob([f.bytes], { type: "application/pdf" })), fr = el("iframe", { src: u, title: "Print", style: { position: "fixed", right: 0, bottom: 0, width: "1px", height: "1px", border: 0, opacity: 0 } });
-    if (navigator.pdfViewerEnabled === false || /Android|iPhone|iPad/i.test(navigator.userAgent)) { window.open(u, "_blank"); return toast("The file is open in a new tab. Print it from there."); }
+    if (navigator.pdfViewerEnabled === false || /Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent))) { window.open(u, "_blank"); return toast("The file is open in a new tab. Print it from there."); }
     fr.onload = () => setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch { window.open(u, "_blank"); } }, 300);
     document.body.append(fr); setTimeout(() => { fr.remove(); URL.revokeObjectURL(u); }, 600000);
   }

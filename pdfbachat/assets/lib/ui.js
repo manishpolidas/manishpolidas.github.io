@@ -262,13 +262,14 @@ export const tx = async (mode, fn) => { const d = await db(); try { return await
 /** more: {back: where the files came from and what waits there} or {mended: {by, names}} on the way back. */
 export async function handTo(href, outs, more = {}) {
   if (room) { room.pass({ at: Date.now(), files: outs.map((o) => ({ name: o.name, blob: o.blob })), ...more }); return location.replace(href); }
-  const put = (refs) => tx("readwrite", (s) => s.put({ at: Date.now(), to: new URL(href, location.href).pathname, files: outs.map((o, i) => ({ name: o.name, blob: o.blob, ref: refs[i] })), ...more }, "next"));
+  const save = (refs, b) => tx("readwrite", (s) => s.put({ at: Date.now(), to: new URL(href, location.href).pathname, files: outs.map((o, i) => ({ name: o.name, blob: b?.[i] || o.blob, type: o.blob.type, ref: refs[i] })), ...more }, "next"));
+  const put = (refs) => save(refs).catch(async (e) => { if (e?.name === "QuotaExceededError") throw e; return save(refs, await Promise.all(outs.map((o) => o.blob.arrayBuffer()))); }); // Safari takes no files in a private window, but it takes their bytes
   for (const o of outs) if (!tag.has(o.blob)) { const x = open?.list.find((x) => x.name === o.name && tag.get(x.file)?.ref); if (x) tag.set(o.blob, tag.get(x.file)); } // the same file, passed on as bytes
   const V = outs.some((o) => tag.has(o.blob)) && (await vers(true)); await (V ? V.send(outs, put) : put([])); took.gone?.(outs); location.href = href;
 }
 /** Files another page passed to this one, once. Anything older than ten minutes is dropped. */
 export async function handed() {
-  try { const v = room ? room.take() : await tx("readonly", (s) => s.get("next")); if (room && !v) return []; if (!v || (v.to && v.to !== location.pathname)) { vers().then((V) => V?.offer()); return []; } if (!room) await tx("readwrite", (s) => s.delete("next")); if (Date.now() - v.at >= 6e5) return []; if (v.back) from = v.back; for (const n of v.mended?.names || []) (mended[n] ||= []).push(v.mended.by); const refs = v.files.map((f) => f.ref).filter(Boolean); if (refs.length) { known = true; vers().then((V) => V?.arrived(refs)); } return v.files.map((f) => { const x = new File([f.blob], f.name, { type: f.blob.type }); if (f.ref) tag.set(x, { ref: f.ref }); return x; }); } catch { return []; }
+  try { const v = room ? room.take() : await tx("readonly", (s) => s.get("next")); if (room && !v) return []; if (!v || (v.to && v.to !== location.pathname)) { vers().then((V) => V?.offer()); return []; } if (!room) await tx("readwrite", (s) => s.delete("next")); if (Date.now() - v.at >= 6e5) return []; if (v.back) from = v.back; for (const n of v.mended?.names || []) (mended[n] ||= []).push(v.mended.by); const refs = v.files.map((f) => f.ref).filter(Boolean); if (refs.length) { known = true; vers().then((V) => V?.arrived(refs)); } return v.files.map((f) => { const x = new File([f.blob], f.name, { type: f.blob.type ?? f.type }); if (f.ref) tag.set(x, { ref: f.ref }); return x; }); } catch { return []; }
 }
 
 /* ---------- Papers the home desk remembers ---------- */

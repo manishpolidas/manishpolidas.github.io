@@ -18,6 +18,7 @@ const seeThrough = (im, w, h) => { const k = Math.min(1, 400 / Math.max(w, h)), 
 async function encode(c, type, q) { const b = await toBlob(c, type, q); if (b.type !== type) throw new UserError(`This browser cannot write ${EXT[type].toUpperCase()} files. Choose JPG.`); return b; }
 /** A WebP holds at most 16,383 pixels a side. Chrome cuts off the rest without a word. */
 const WEBP = 16383, TALL = "A WebP picture can be at most 16,383 pixels long, so this one was made smaller. Choose JPG or PNG to keep the size.", most = (type, max) => (type === MIME.webp ? Math.min(max || WEBP, WEBP) : max), shrunk = (type, w, h, max) => type === MIME.webp && Math.max(w, h) > WEBP && !(max && max <= WEBP);
+const HOLD = "This device cannot hold the full size, so the picture was made smaller.", noWebp = async () => (await toBlob(canvasOf(new Image(), 1, 1), MIME.webp)).type !== MIME.webp; // Safari cannot write it
 const limit = (w, h, max) => (max && Math.max(w, h) > max ? [Math.max(1, Math.round((w * max) / Math.max(w, h))), Math.max(1, Math.round((h * max) / Math.max(w, h)))] : [w, h]);
 
 const compress = { accept: "image/*", each: true, saves: true, action: "Compress",
@@ -30,8 +31,8 @@ const compress = { accept: "image/*", each: true, saves: true, action: "Compress
     { id: "bg", label: "Colour behind see-through parts", type: "color", def: "#ffffff", show: (o) => o.format === "jpg" },
   ],
   async run({ file, opts, progress }) {
-    const { im, w, h, t } = await open(file), clear = opts.format === "auto" && t !== "image/jpeg" && seeThrough(im, w, h), type = MIME[opts.format === "auto" ? (clear ? "webp" : "jpg") : opts.format];
-    let [W, H] = limit(w, h, most(type, opts.max)), blob, note = shrunk(type, w, h, opts.max) ? TALL : ""; const bg = type === "image/jpeg" ? opts.bg || "#ffffff" : null; let c = fit(im, w, h, W, H, bg);
+    const { im, w, h, t } = await open(file), clear = opts.format === "auto" && t !== "image/jpeg" && seeThrough(im, w, h), png = clear && (await noWebp()), type = MIME[opts.format === "auto" ? (png ? "png" : clear ? "webp" : "jpg") : opts.format];
+    let [W, H] = limit(w, h, most(type, opts.max)), blob, note = shrunk(type, w, h, opts.max) ? TALL : png ? "This browser cannot write WebP, so it was saved as PNG." : ""; const bg = type === "image/jpeg" ? opts.bg || "#ffffff" : null; let c = fit(im, w, h, W, H, bg); if (c.width < W) { [W, H] = [c.width, c.height]; note = HOLD; }
     if (opts.mode === "quality") { progress(0.5, "Compressing…"); blob = await encode(c, type, (opts.q || 75) / 100); }
     else {
       const most = (opts.kb || 200) * (opts.unit || 1024), goal = Math.min(most, Math.max(2048, file.size));
@@ -54,7 +55,7 @@ const convert = { accept: "image/*", each: true, action: "Convert",
     { id: "max", label: "Longest side", type: "number", min: 16, max: 16000, placeholder: "Keep", hint: "In pixels." },
   ],
   async run({ file, opts, progress }) {
-    progress(0.4, "Converting…"); const { im, w, h, t } = await open(file), type = MIME[opts.to], [W, H] = limit(w, h, most(type, opts.max)), c = fit(im, w, h, W, H, opts.to === "jpg" ? opts.bg || "#ffffff" : null), b = await encode(c, type, (opts.q || 90) / 100); c.width = 0; im.src = "";
-    return { outs: [out(`${stem(file.name)}.${opts.to}`, b, { note: `${W} × ${H}` })], note: [shrunk(type, w, h, opts.max) && TALL, moves(file.bytes, t) && FIRST].filter(Boolean).join(" ") };
+    progress(0.4, "Converting…"); const { im, w, h, t } = await open(file), type = MIME[opts.to], [W, H] = limit(w, h, most(type, opts.max)), c = fit(im, w, h, W, H, opts.to === "jpg" ? opts.bg || "#ffffff" : null), b = await encode(c, type, (opts.q || 90) / 100), a = c.width, z = c.height; c.width = 0; im.src = "";
+    return { outs: [out(`${stem(file.name)}.${opts.to}`, b, { note: `${a} × ${z}` })], note: [a < W && HOLD, shrunk(type, w, h, opts.max) && TALL, moves(file.bytes, t) && FIRST].filter(Boolean).join(" ") };
   } };
 export default { "compress-image": { ...compress, mount: (root, tool) => compressPage(root, tool, compress) }, "convert-image": convert };

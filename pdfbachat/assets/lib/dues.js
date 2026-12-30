@@ -168,12 +168,13 @@ export function vault(B, o) {
     const was = B.v, r = await B.commit({ book: { ...empty(), ...v } }, (s) => B.state !== "unread" && clash(s)), now = B.v; if (r && r !== "held") return o.no(r); o.done(); toast(`${r ? "Opened, but not saved" : "Backup restored"}: ${tell(B.v)}.`, any && { label: "Undo", run: async () => { if (B.v !== now) return toast("The book has changed since, so this cannot be undone."); await B.commit({ book: was, exact: true }); toast("Your earlier book is back."); } });
   }
   /** The one currency of the book. A change with records inside is asked about, and no amount is ever worked out anew. */
+  const coinE = el("p.bad", { role: "alert", hidden: true }), no = (t) => { coinE.textContent = t; coinE.hidden = !t; if (t) coinE.scrollIntoView({ block: "center" }); };
   const coin = el("select", { onchange: recur }, currencies().map(([c, n]) => el("option", { value: c }, n)));
   async function recur() {
-    const to = coin.value, v = B.v, was = B.cur, C = purseOf(was), D = purseOf(to), said = [v.people.length && plural(v.people.length, "customer"), v.log.length && plural(v.log.length, "entry").replace(/entrys$/, "entries"), v.rec?.length && plural(v.rec.length, "receipt")].filter(Boolean), n = v.log.find((e) => e[PAISE])?.[PAISE] || v.rec?.[0]?.n; coin.value = was; o.no(""); if (to === was) return;
-    const cannot = (s) => !recoin(s, to) && `Some amounts in this book cannot be written in ${D.name}, so it stays in ${C.name}. Nothing was changed.`; if (cannot(v)) return o.no(cannot(v));
+    const to = coin.value, v = B.v, was = B.cur, C = purseOf(was), D = purseOf(to), said = [v.people.length && plural(v.people.length, "customer"), v.log.length && plural(v.log.length, "entry").replace(/entrys$/, "entries"), v.rec?.length && plural(v.rec.length, "receipt")].filter(Boolean), n = v.log.find((e) => e[PAISE])?.[PAISE] || v.rec?.[0]?.n; coin.value = was; no(""); if (to === was) return;
+    const cannot = (s) => !recoin(s, to) && `Some amounts in this book cannot be written in ${D.name}, so it stays in ${C.name}. Nothing was changed.`; if (cannot(v)) return no(cannot(v));
     if (full(v)) { const y = await dialog(`Change this book to ${D.name}?`, el("div", {}, el("p", {}, `This book has ${said.length > 1 ? said.slice(0, -1).join(", ") + " and " + said.at(-1) : said[0]} in ${C.name}.`), el("p", {}, `Nothing is converted. Every number stays and only the currency changes${n ? `, so ${C.show(n)} becomes ${D.show(recount(n, was, to))}` : ""}.${v.rec?.length ? ` A receipt you print again then says ${D.name} too.` : ""}`), el("p", {}, `Do this only if the amounts were in ${D.name} all along.`)), [{ label: `Change to ${D.name}`, value: () => "yes" }, { label: "Back up first", ghost: true, value: () => "first" }, { label: `Keep ${C.name}`, ghost: true }]); if (!y) return; if (y === "first") { await backup(); coin.value = to; return recur(); } }
-    const r = await B.commit({ cur: to }, (s) => (curOf(s) !== was ? "The currency was changed in another tab just now. Nothing was changed here." : cannot(s))); if (r && r !== "held") return o.no(r);
+    const r = await B.commit({ cur: to }, (s) => (curOf(s) !== was ? "The currency was changed in another tab just now. Nothing was changed here." : cannot(s))); if (r && r !== "held") return no(r);
     if (full(v)) toast(`The book is now in ${D.name}.${r ? " Not saved yet." : ""}`, { label: "Undo", run: async () => { const x = await B.commit({ cur: was }, (s) => (curOf(s) !== to || !recoin(s, was)) && "x"); toast(x && x !== "held" ? "The book has changed since, so this cannot be undone." : `The book is in ${C.name} again.`); } });
   }
   /** Says it on top of the page when the book cannot be read, was removed, or is not being saved. */
@@ -186,7 +187,7 @@ export function vault(B, o) {
     o.box.hidden = !t; if (o.box.dataset.t !== t) { o.box.dataset.t = t; o.box.replaceChildren(...(t ? [el("p", {}, t), el("p.acts", {}, bs.filter(Boolean))] : [])); }
   }
   addEventListener("beforeunload", (e) => { if (B.held.length || (B.state === "lost" && (B.v.people.length || B.v.rec))) e.preventDefault(); });
-  return { backup, restore, alarm, coin };
+  return { backup, restore, alarm, coin, coinE };
 }
 export const ago = (t) => { const d = Math.round((new Date(today()) - new Date(iso(new Date(t)))) / 864e5); return d <= 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`; };
 /** Can this device print a PDF from inside the page? If not, the person opens it and prints from there. */
@@ -265,7 +266,7 @@ function mount(root) {
   const full = el("div", {}, el("button.lnk.du-backto", { type: "button", onclick: () => leave() }, "‹ All customers"), name, phone, bal, told, acts, adj, el("h3", {}, "Entries"), log, old, el("p.acts.du-end", {}, small("Edit name or phone", () => person(cur().p)), small("Delete customer", remove))), right = el("section.step.du-right", {}, full, blank);
   const go = el("button.btn", { type: "button", onclick: () => (B.v.people.length ? entry({ who: cur()?.p }) : person()) }), bar = el("div.du-paid", { role: "status", hidden: true }), plate = el("div.plate.work.du", {}, alert, el("div.du-two", {}, left, right), el("section.step.run", {}, bar, el("p.acts", {}, go), m.box));
   root.append(plate, res);
-  const { backup, restore, alarm, coin } = vault(B, { file: "dues-backup", what: "dues book", key: "log", words: ["entry", "entries"], box: alert, pick: () => file.click(), empty: () => { at = null; }, done: () => { at = null; draw(); }, no: (t) => { said.textContent = t; said.hidden = !t; if (t) { shop.open = true; said.scrollIntoView({ block: "center" }); } } }); coinAt.replaceWith(field("Currency", coin, "One for the whole book"));
+  const { backup, restore, alarm, coin, coinE } = vault(B, { file: "dues-backup", what: "dues book", key: "log", words: ["entry", "entries"], box: alert, pick: () => file.click(), empty: () => { at = null; }, done: () => { at = null; draw(); }, no: (t) => { said.textContent = t; said.hidden = !t; if (t) { shop.open = true; said.scrollIntoView({ block: "center" }); } } }); coinAt.replaceWith(field("Currency", coin, "One for the whole book"), coinE);
   const cur = () => at && B.t.per.get(at);
   /* Receipts for payments. The receipt page reads the payment from this book by its id, so nothing about the customer is in the link. */
   const given = (id) => B.v.rec?.find((r) => r.due === id && !r.x), toReceipt = (e, cls) => { const g = given(e[ID]); return el("a" + cls, { href: `${BASE()}receipt-book/#${e[ID]}`, "aria-label": g ? `Receipt ${g.no}, given for ${inr(e[PAISE])}` : `Give a receipt for ${inr(e[PAISE])}, ${nice(e[DATE])}` }, g ? `Receipt ${g.no}` : "Give a receipt"); };

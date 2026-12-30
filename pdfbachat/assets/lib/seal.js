@@ -28,7 +28,7 @@ const HIDDEN = /[\u0000-\u001f\u007f-\u009f\u200b\u200e\u200f\u202a-\u202e\u2060
 /** For the screen: one line, no signs that turn the order of the letters round. */
 const tidy = (s) => (s || "").replace(HIDDEN, " ").replace(/\s+/g, " ").trim(), tricky = (s) => /[\u200b\u202a-\u202e\u2066-\u2069]/.test(s || "");
 /** The same name in another order, with other capitals or without accents. */
-const plainName = (s) => tidy(s).normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean).sort().join(" ");
+const plainName = (s) => tidy(s).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean).sort().join(" ");
 
 /* ---------- Times: {ms, y, mo, d, h, mi, off: minutes or null when none is given} ---------- */
 const MONTH = "January February March April May June July August September October November December".split(" "), two = (n) => String(n).padStart(2, "0");

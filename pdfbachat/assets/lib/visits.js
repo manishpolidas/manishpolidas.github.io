@@ -143,7 +143,8 @@ function mount(root) {
   async function take() {
     if (reading) return; reading = true; const mine = given(); wipe(); odd.hidden = true; const bad = [], fresh = []; let k = 0, names = 0; s2.hidden = false; show();
     try {
-      while (queue.length) {
+      for (let seen = 0; queue.length || seen < fresh.length; ) {
+        if (!queue.length) { rm.set(seen / fresh.length, `Looking for dates in paper ${seen + 1} of ${fresh.length}`); await look(fresh[seen++], false); continue; }
         const f = queue[0]; rm.set(k / (k + queue.length), `Opening paper ${k + 1} of ${k + queue.length}`); await tick(); const b = f.bytes;
         try {
           if (/\.dcm$/i.test(f.name) || (b[128] === 68 && b[129] === 73 && b[130] === 67 && b[131] === 77)) throw new UserError(`“${f.name}” is a picture from a hospital disc. This page cannot read those. The viewer on the disc can often save it as JPG.`);
@@ -160,7 +161,6 @@ function mount(root) {
         } catch (e) { if (e?.name === "Stopped") throw e; if (!(e instanceof UserError)) console.warn(e); bad.push(e instanceof UserError ? e.message : `“${f.name}” could not be opened, so it was left out.`); }
         queue.shift(); k++;
       }
-      for (const [i, p] of fresh.entries()) { rm.set(i / fresh.length, `Looking for dates in paper ${i + 1} of ${fresh.length}`); await look(p, false); }
       rm.done();
     } catch (e) { queue = []; rm.fail(e, false, { say: "Stopped. The papers opened so far are here." }); }
     for (const p of fresh) { p.id ||= uid(); p.no = added++; p.d ||= null; p.k ||= ""; p.w ||= ""; p.finds ||= []; p.txt ||= ""; } all.push(...fresh); reading = false; if (bad.length) { odd.textContent = bad.join(" "); odd.hidden = false; }
@@ -175,7 +175,7 @@ function mount(root) {
   const unread = () => all.filter((p) => p.scan && !p.read && !p.d);
   async function readAll() {
     const l = unread(); reading = true; show(); let got = 0; try { for (const [i, p] of l.entries()) { rm.set(i / l.length, `Reading ${i + 1} of ${l.length}. The first one takes longest.`); await look(p, true); if (p.finds.length) got++; if (p === cur) paint(); } rm.done(); toast(got ? `Dates found in ${got} of ${plural(l.length, "paper")}. Tap the right one in each.` : "No dates were found. Type them from the papers."); } catch (e) { await rm.fail(e, false, { say: "Stopped. What was read so far is kept." }); }
-    reading = false; show(); paint();
+    reading = false; show(); paint(); if (queue.length) await take();
   }
 
   /* The row of papers */

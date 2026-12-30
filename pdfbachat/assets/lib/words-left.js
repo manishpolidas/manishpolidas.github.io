@@ -239,8 +239,9 @@ function dig(bytes, tell) {
   function clean(a, i, z, res, st, depth, stopAt) {
     const o = [], F1 = new Map(), forms = new Map(), have = G(G(res)?.get?.("/Font")), xo = G(G(res)?.get?.("/XObject")); let cur = st.cur || null, size = st.size || 12, inBT = false, started = false, tm = "1 0 0 1 0 0", open = 0, noted = null; const pick = (name) => {
       if (F1.has(name)) return F1.get(name); let v = isMap(have) ? have.get(name) : null, guess = false; if (!v) { const l = everyFont.get(name); guess = true; if (l?.size === 1) v = [...l.values()][0]; else if (l) { const f = [...l.values()].map(fontOf); if (f.every((x) => x.state !== "lost" && !x.wide && !x.map && nice(G(x.v)?.get("/Encoding")))) v = f[0].v; } }
-      let f = v ? { ...fontOf(v) } : { state: everyFont.has(name) ? "lost" : "raw", wide: false }; if (guess && f.state === "ok") f.state = "doubt"; f.id = "/R" + (F1.size + 1); f.out = f.state === "raw" ? { r: helper } : f.state === "lost" ? { r: helper } : copy(f.v, fontOf(f.v)); F1.set(name, f); return f;
+      let f = v ? { ...fontOf(v) } : { state: everyFont.has(name) ? "lost" : "raw", wide: false }; if (guess && f.state === "ok") f.state = "doubt"; f.name = name; f.id = "/R" + (F1.size + 1); f.out = f.state === "raw" ? { r: helper } : f.state === "lost" ? { r: helper } : copy(f.v, fontOf(f.v)); F1.set(name, f); return f;
     };
+    if (cur) { cur = pick(cur.name); o.push(`${cur.id} ${put(size)} Tf`); } // the font that was set before this piece began
     const show = (l) => {
       const f = cur; if (noted && (f?.state === "ok" || f?.state === "doubt")) o[noted.i] = noted.s; noted = null; // the noted text counts only with a font that is whole: the font is often named after the note
       if ((f?.state === "lost" || f?.state === "raw") && (f.wide || l.every((x) => !x?.s || (x.s.length % 2 === 0 && x.s[0] === 0)))) { const t = l.filter((x) => x?.s).flatMap((x) => { const r = []; for (let k = 0; k + 1 < x.s.length; k += 2) { const c = x.s[k] * 256 + x.s[k + 1]; r.push(c > 2 && c < 98 ? c + 29 : 0xb7); } return r; }); if (t.length) { st.doubt = st.raw = true; st.said++; return `/RH ${put(size)} Tf ${hexed(t)} Tj ${f.id} ${put(size)} Tf`; } }
@@ -251,7 +252,7 @@ function dig(bytes, tell) {
     // A mark inside a noted text would not be seen.
     const shut = () => { const s = "EMC ".repeat(open); open = 0; return s; };
     walk(a, i, z, (op, v, at, taint) => {
-      if (!op || at >= stopAt) return true; if (!started && op !== "BT" && /^(T|'|"|ET)/.test(op)) { o.push("BT"); inBT = true; } started = true;
+      if (!op || at >= stopAt) return true; if (!started && op !== "BT" && /^(T|'|"|ET)/.test(op)) { o.push(`BT 1 0 0 1 ${st.top || "72 700"} Tm`); inBT = true; } started = true;
       if (taint && !/^(Tj|TJ|'|")$/.test(op)) { if (/^T[dDm]$/.test(op)) o.push("T*"); st.holes = true; return false; }
       switch (op) {
         case "BT": if (inBT) o.push("ET"); inBT = true; o.push("BT"); break; case "ET": if (inBT) o.push("ET"); inBT = false; break;
@@ -268,10 +269,10 @@ function dig(bytes, tell) {
   }
 
   /* The pieces, one after the other. */
-  const plan = [], kidsOut = [], root = 1, emit = (a, i, z, p, st, stopAt = Infinity) => { const k = clean(a, i, z, p.res, st, 0, stopAt); if (!st.said && !st.dead) return false; const c = add(bin(new Map(), k.b)), box = G(p.box), ok = Array.isArray(box) && box.length === 4 && box.map(G).every((x) => typeof x === "number") ? box.map(G) : [0, 0, 612, 1008], turn = G(p.x?.v.get("/Rotate")); kidsOut.push(add(put(new Map([["/Type", "/Page"], ["/Parent", { r: 2 }], ["/MediaBox", ok], ["/Rotate", typeof turn === "number" && turn % 90 === 0 ? turn : 0], ["/Resources", k.res], ["/Contents", { r: c }]])))); return true; };
+  const plan = [], kidsOut = [], root = 1, emit = (a, i, z, p, st, stopAt = Infinity) => { const box = G(p.box), ok = Array.isArray(box) && box.length === 4 && box.map(G).every((x) => typeof x === "number") ? box.map(G) : [0, 0, 612, 1008]; st.top = `${put(Math.min(ok[0], ok[2]) + 40)} ${put(Math.max(ok[1], ok[3]) - 20)}`; const k = clean(a, i, z, p.res, st, 0, stopAt); if (!st.said && !st.dead) return false; const c = add(bin(new Map(), k.b)), turn = G(p.x?.v.get("/Rotate")); kidsOut.push(add(put(new Map([["/Type", "/Page"], ["/Parent", { r: 2 }], ["/MediaBox", ok], ["/Rotate", typeof turn === "number" && turn % 90 === 0 ? turn : 0], ["/Resources", k.res], ["/Contents", { r: c }]])))); return true; };
   const piece = (x, p, carry) => {
     let d = F.data(x); if (!d) return { left: false, gap: true }; const st = () => ({ doubt: p.x?.doubt || p.x?.hurt || false, dead: 0, said: 0, plain: !d.packed, cut: d.state === "cut", cur: carry.cur, size: carry.size }), row = (s, o) => { carry.cur = s.cur && null; plan.push({ no: p.no, x: p.id, at: x.at, sheet: kidsOut.length, doubt: s.doubt, raw: !!s.raw, dead: s.dead, all: s.dead + s.said, holes: !!s.holes, gap: !!s.gap, ...o }); };
-    if (d.state !== "bad") { const s = st(), ok = emit(d.b, 0, d.b.length, p, s), gap = d.state === "cut"; if (ok) row(s, { gap: gap || !!s.gap }); else carry.cur = s.cur; return { left: ok, gap, clean: !gap, len: d.b.length }; }
+    if (d.state !== "bad") { const s = st(), ok = emit(d.b, 0, d.b.length, p, s), gap = d.state === "cut"; if (ok) row(s, { gap: gap || !!s.gap }); carry.cur = gap ? null : s.cur; carry.size = s.size; return { left: ok, gap, clean: !gap, len: d.b.length }; }
     d = F.data(x, { keep: true }); const m = mendDrawing(d), s = st(); s.doubt = true; const ok = emit(d.b, 0, d.b.length, p, s, m.stop); if (ok) row(s, { gap: true }); let two = false; if (m.more) { const q = st(); q.doubt = true; q.cur = s.cur; q.size = s.size; two = emit(m.more.a, m.more.from, m.more.a.length, p, q); if (two) row(q, { before: true, gap: false }); } return { left: ok || two, gap: !two };
   };
   let nth = 0; for (const [i, p] of pages.entries()) {

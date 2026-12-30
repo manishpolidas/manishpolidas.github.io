@@ -1057,6 +1057,17 @@ html[data-size="2"] .lkl-card .btn{width:100%}html[data-look=strong] .lkl-odd{bo
 @media(min-width:900px){.mn-paper{max-height:calc(100vh - 250px);min-height:300px;overflow:auto;align-content:start}.run .mn-see{display:none}}
 @media(max-width:640px){.mn-forms{gap:6px}.mn-forms .ct-pick{padding:6px 4px}.mn-looks{grid-template-columns:repeat(2,minmax(0,1fr))}.mn-looks.tall .ct-pick canvas{width:70%}.mn-list li{grid-template-columns:minmax(0,1fr) 92px 44px}.mn-prices li{grid-template-columns:minmax(0,1fr) 84px 82px}.mn-paper{padding:8px}.run .mn-see{padding:0 14px}.mn-work .run .btn:not(.ghost){font-size:18px;padding:0 10px}}
 
+/* My papers. The box for what ends soon is shared with the household papers (.pp-soon). */
+.mq-say{margin:12px 0 0;padding-inline-start:20px;display:grid;gap:8px;line-height:1.45}.mq-busy .btn,.mq-busy .lnk{pointer-events:none}
+.mq-find{margin-top:16px}.mq-find input{width:100%;min-height:50px;padding:0 14px;font-size:17px}.mq-kinds{margin-top:12px}
+.mq-rows{list-style:none;margin:12px 0 0;padding:0}.mq-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair)}
+.mq-rows label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.mq-rows label input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--acc)}
+.mq-rows b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.mq-rows i{display:block;font-style:normal;font-size:14.5px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}.mq-do{display:flex;gap:8px}
+.mq-sug{grid-column:1/-1;margin:0;padding:8px 14px;background:var(--mark);color:#0D1B5E;border-radius:var(--br)}.mq-sug .lnk{color:inherit;min-height:44px;margin-inline-start:12px}
+.mq-bar{position:sticky;bottom:12px;z-index:3;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:14px;padding:10px 14px;background:var(--face);border:2px solid var(--acc);border-radius:12px;box-shadow:0 6px 20px var(--sh)}.mq-bar[hidden]{display:none}.mq-bar .btn{min-height:46px}.mq-bar b{margin-inline-end:auto}
+@media(max-width:759px){.mq-rows li{grid-template-columns:minmax(0,1fr)}.mq-do{padding-inline-start:36px}.mq-bar{bottom:76px}}
+.mq-bar .small{flex-basis:100%;margin:0}
+
 /* Statement months joined: the row of months, what was found, and the files in order (months.js) */
 .jm p{margin:10px 0 0}.jm h3{margin:26px 0 0}.jm .btn.small{min-height:44px}.jm p.jm-say{margin-top:14px;font-size:19px;line-height:1.35}.jm-say b{font-weight:800}.jm-say.gap b{color:var(--red)}.jm-say+.btn{margin-top:8px}.jm-note:focus{outline:3px solid var(--focus)}.jm .run .jm-signed{margin:0 0 8px;font-weight:600}
 .jm-m{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}

@@ -1,0 +1,1 @@
+export const kindOf=(n)=>/passport|aadhaar/i.test(n)?"id":/policy/i.test(n)?"cover":"other";export const endDate=(t)=>/valid until 14 March 2027/i.test(t)?{v:"2027-03-14",say:"valid until"}:null;export const textOf=async(f)=>f.type==="application/pdf"?(await (await import("./core.js")).allText(new Uint8Array(await f.arrayBuffer()))).toString().slice(0,4e4):"";

@@ -210,12 +210,13 @@ function mount(root, tool) {
       if (p.rot) g.setRotation(degrees((g.getRotation().angle + p.rot + 360) % 360));
       prev = g;
     }
-    // With front sides on, the bookmarks of each file come along and lead to where their pages are now.
-    if (front && lay.what) {
+    // The bookmarks of each file come along and lead to where their pages are now.
+    {
       const sift = (l, to) => l.flatMap((b) => { const kids = sift(b.kids, to); return to.has(b.page) ? [{ ...b, page: to.get(b.page), kids }] : kids; });
       const tree = order.filter((id) => libs.has(id)).flatMap((id) => { const to = new Map(); list.forEach((p, n) => p.src === id && !to.has(p.i) && to.set(p.i, n)); return sift(readOutline(libs.get(id)), to); });
       if (tree.length) writeOutline(d, tree);
     }
+    if (one) { const l = libs.get(used[0]); for (const k of ["Title", "Author", "Subject"]) try { const t = l["get" + k](); if (t) d["set" + k](t); } catch {} }
     return out(name, await savePdf(d));
   }
   if (tool.id === "rotate-pdf") import("./upright.js").then((u) => { up = u.default({ get list() { return list; }, get sel() { return sel; }, srcs, grid, s2, m, info, hb, go, B, keep, draw, mark }); mark(); }, () => {});

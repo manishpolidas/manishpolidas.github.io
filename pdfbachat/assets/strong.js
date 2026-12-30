@@ -25,7 +25,7 @@
   window.pbLook = (on) => {
     if (on && !ops.length) for (const s of document.styleSheets) if (/\/all\.css/.test(s.href)) walk(s.cssRules);
     for (const [st, p, v, n, imp] of ops) st.setProperty(p, on ? n : v, imp);
-    if (on) h.dataset.look = "strong"; else delete h.dataset.look;
+    if (on) { h.dataset.look = "strong"; delete h.dataset.skin; window.pbTold?.(); } else { delete h.dataset.look; window.pbSkin?.(); }
   };
   try { if (h.dataset.look) pbLook(true); } catch {}
 })();

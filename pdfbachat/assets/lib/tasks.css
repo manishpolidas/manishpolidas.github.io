@@ -3,7 +3,7 @@
 .task summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 16px;cursor:pointer;list-style:none;border-radius:14px}.task summary::-webkit-details-marker{display:none}
 .task summary:hover,.task-q:hover{background:rgba(255,255,255,.08)}
 .task summary:after{content:"";margin-inline-start:auto;flex:none;width:10px;height:10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px)}.task[open]>summary:after,.task details[open]>summary:after{transform:rotate(-135deg)}
-.task>summary>i{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:10px;background:var(--sun);color:#0D1B5E;font:800 26px/1 var(--f)}
+.task>summary>i{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:10px;background:var(--sun);color:var(--onSun);font:800 26px/1 var(--f)}
 .task b{display:block;font-size:17px;font-weight:700;line-height:1.2}.task>summary b{font-size:19px}.task small{font-size:14.5px;line-height:1.25;color:#DCE3FF}
 .task>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 12px 12px;align-items:start}
 .task details,.task-q{background:var(--tray2);border-radius:12px}

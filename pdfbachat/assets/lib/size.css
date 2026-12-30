@@ -3,7 +3,7 @@
 .aa-m{grid-column:1/-1}.aa-m>div{display:flex;flex-wrap:wrap;gap:8px}.aa-m button{flex:0 1 auto;min-height:44px;padding:0 16px;border:1.5px solid var(--rule);border-radius:var(--br);background:var(--face);cursor:pointer;font-weight:600;font-size:16px}.aa-m button:hover{background:var(--bg)}
 .aa-m button[aria-pressed=true]{background:var(--ink);color:var(--onInk);border-color:var(--ink)}.aa-m button[aria-pressed=true]:before{content:"✓ "}
 .aa-m p{margin:8px 0 0;font-size:15px;color:var(--muted)}.fl button{background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-.aa-ask{position:fixed;left:0;top:0;z-index:95;transform-origin:0 0;padding:14px 18px;background:var(--sun);color:var(--navy);border-radius:14px;font-weight:600;font-size:17px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.aa-ask span{flex:1 0 100%}.aa-ask .btn{background:var(--navy);color:#fff}
+.aa-ask{position:fixed;left:0;top:0;z-index:95;transform-origin:0 0;padding:14px 18px;background:var(--sun);color:var(--onSun);border-radius:14px;font-weight:600;font-size:17px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.aa-ask span{flex:1 0 100%}.aa-ask .btn{background:var(--navy);color:#fff}
 /* With larger text on (size.js widens the phone layout, so 760px here is 950 or 1140) */
 html[data-size] body{font-size:calc(16px*var(--z))}html[data-size] .logo svg{flex:none}html[data-size] .legend b{white-space:normal;overflow-wrap:anywhere}
 html[data-size] :is(h1,h2,h3,label,summary,.btn,.lede){overflow-wrap:break-word}

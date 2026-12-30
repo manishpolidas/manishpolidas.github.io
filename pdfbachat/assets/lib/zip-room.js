@@ -61,7 +61,7 @@ export function openRoom({ tool, files = [], name = files[0]?.name || "", from =
     // With the phone's keyboard up, the room takes the part that can be seen, and the lower bar steps aside.
     const vv = window.visualViewport, fit = () => { if (!vv || Math.abs(vv.scale - 1) > 0.02) return; const up = innerHeight - vv.height > 120; d.classList.toggle("keys", up); d.style.height = up ? vv.height + "px" : ""; d.style.top = up ? vv.offsetTop + "px" : ""; };
     frame.room = {
-      theme: h.dataset.theme, others, title: words, begin: () => agreed.then(() => { const s = start; start = ""; return s; }), show, back: leave, give: (o) => next || o,
+      theme: h.dataset.theme, skin: h.dataset.skin, others, title: words, begin: () => agreed.then(() => { const s = start; start = ""; return s; }), show, back: leave, give: (o) => next || o,
       take() { const v = next; next = null; return v; },
       /** The tool hands over to another one by itself. Everything is copied, because its page is about to go. */
       pass(v, said) { const c = (l) => (l || []).map((f) => ({ name: String(f.name), blob: new File([f.blob], f.name, { type: f.blob.type }) })); next = { at: Date.now(), files: c(v.files), ...(v.back && { back: { ...v.back, files: c(v.back.files) } }), ...(v.mended && { mended: { by: v.mended.by, names: [...v.mended.names] } }) }; carry ||= !!api?.dirty(); if (said || api?.said()) did.push(said || api.said()); api?.leaving(); api = null; this.title = start = ""; wait("Opening…"); show({ label: "Put it back", off: true }); },
@@ -86,7 +86,7 @@ const PLAIN = /^[\d,.]+ pages? saved\.$/; // says no more than that it was saved
 /** root: where the tool mounts. host: frame.room. Gives start(): called when the tool stands and its file is on the way. */
 export function inside(root, host) {
   const h = document.documentElement, id = root.dataset.tool, one = ONE.has(id), files = host.give()?.files || [], own = $("h1")?.textContent || "";
-  h.dataset.room = "1"; if (host.theme) h.dataset.theme = host.theme;
+  h.dataset.room = "1"; if (host.theme) { h.dataset.theme = host.theme; if (host.skin) h.dataset.skin = host.skin; else delete h.dataset.skin; }
   let R = null, stale = false, touched = false, asked = false, going = false, open = false, got = null, catching = null, timer = 0, moved = Date.now(), meterOn = null, through = false, hot = false, began = false, base = "", auto = false, told = false;
   const seen = (n) => n && !n.closest("[hidden]"), ask = () => $("dialog[open]"), text = (n) => n.textContent.trim();
 

@@ -5,7 +5,20 @@
   const th = $("#theme"), dark = () => (h.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light")) === "dark";
   const sun = () => { th.setAttribute("aria-pressed", dark()); };
   h.dataset.theme ||= dark() ? "dark" : "light"; sun();
-  th.onclick = () => { h.dataset.theme = dark() ? "light" : "dark"; try { localStorage["pb-theme"] = h.dataset.theme; } catch {} sun(); };
+  /* Themes (lib/themes.css): the desk by day and by night, and four more. data-theme stays "light" or "dark" for everything that asks for it, data-skin names the look. */
+  const SK = ["lilac", "midnight", "sky", "writer"], FACE = { desk: "#2546E8", "desk-dark": "#0B1238", lilac: "#FFFFFF", midnight: "#1B2639", sky: "#FFFFFF", writer: "#FFFFFF" }, store = (k, v) => { try { v ? (localStorage[k] = v) : localStorage.removeItem(k); } catch {} }, look0 = (i = 0) => { try { return localStorage["pb-skin"]?.split(" ")[i]; } catch {} }; // "midnight sky": Midnight now, and Sky by day
+  const skinAt = () => h.dataset.skin || (dark() ? "desk-dark" : "desk"), told = () => { const k = skinAt(); for (const b of d.querySelectorAll("[data-skin-to]")) b.setAttribute("aria-pressed", b.dataset.skinTo === k); $("meta[name=theme-color]")?.setAttribute("content", FACE[k]); sun(); };
+  const skin = (k, keep = true) => {
+    const own = SK.includes(k); if (own) h.dataset.skin = k; else delete h.dataset.skin; h.dataset.theme = k === "midnight" || k === "desk-dark" ? "dark" : "light";
+    if (keep) { store("pb-skin", own ? k + (k === "midnight" && day ? " " + day : "") : ""); store("pb-theme", h.dataset.theme); } told(); dispatchEvent(new Event("resize"));
+  };
+  let day = [look0(1), look0()].find((k) => SK.includes(k) && k !== "midnight") || ""; told(); window.pbTold = told; window.pbSkin = () => { const k = look0(); if (SK.includes(k)) skin(k, false); else told(); };
+  // The moon: the desk goes to its own night. A light theme goes to Midnight, and back to where it came from.
+  th.onclick = () => { const k = h.dataset.skin; if (!k) skin(dark() ? "desk" : "desk-dark"); else if (k === "midnight") skin(day || "desk"); else { day = k; skin("midnight"); } };
+  d.addEventListener("click", (e) => { const b = e.target.closest("[data-skin-to]"), o = !b && e.target.closest("[data-themes]");
+    if (b) { const y = b.getBoundingClientRect().top, k = b.dataset.skinTo; (h.dataset.look === "strong" ? look(false).then(() => store("pb-look", "normal")) : Promise.resolve()).then(() => { skin(k); if (k !== "midnight") day = SK.includes(k) ? k : ""; const box = b.closest(".mp"); if (box) box.scrollTop += b.getBoundingClientRect().top - y; }); }
+    if (o) { e.stopPropagation(); const m = $(".menu"); scrollTo({ top: 0, behavior: "instant" }); m.open = true; $("#themes").scrollIntoView({ block: "nearest" }); $(`[data-skin-to="${skinAt()}"]`).focus(); } }, true);
+  addEventListener("storage", (e) => { if (e.key === "pb-skin" || e.key === "pb-theme") { const k = look0(); let t; try { t = localStorage["pb-theme"]; } catch {} if (h.dataset.look !== "strong") skin(SK.includes(k) ? k : t === "dark" ? "desk-dark" : "desk", false); } });
   /* Larger text (size.js, size.css). What was touched, or read, stays where it was on the screen. */
   const SZ = ["Normal", "Large", "Very large"], sizeAt = () => +h.dataset.size || 0, src = d.currentScript.src, kept = () => { try { return localStorage["pb-size"]; } catch {} };
   const names = () => { const i = sizeAt(), n = (i + 1) % 3; for (const b of d.querySelectorAll("[data-aa]")) if (b.dataset.aa) b.setAttribute("aria-pressed", +b.dataset.aa === i); else if (b.classList.contains("sq")) b.setAttribute("aria-label", `Text size: ${SZ[i].toLowerCase()}. Change to ${SZ[n].toLowerCase()}`); else b.textContent = n ? "Larger text" : "Normal text"; };

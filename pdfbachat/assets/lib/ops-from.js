@@ -156,7 +156,8 @@ const extract = {
 };
 
 /* ---------- Reading pages ---------- */
-/** Drops lines at the top and bottom that come back on most pages. The first page keeps its heading, not its number. */
+const CHAPTER = /^\W*(?:chapter|part|section|unit|lesson|module|appendix|exercise|kapitel|teil|abschnitt|chapitre|partie|leçon|cap[ií]tulo|parte|lecci[oó]n|unidad|capitolo|hoofdstuk|rozdział|глава|часть|урок|अध्याय|पाठ|भाग|الفصل|الباب|第)(?![\p{L}])[^\p{L}]*#/iu;
+/** Drops lines at the top and bottom that come back on most pages. The first page keeps its heading, not its number, and "Chapter 3" stays where it stands for the first time. */
 function dropRepeats(ps) {
   if (ps.length < 3) return;
   const key = (r) => r.segs.map((s) => s.text.trim()).join(" ").replace(/\d+/g, "#"), edge = (p) => rows(p.items).filter((r) => r.y < p.h * 0.09 || r.y > p.h * 0.915), id = (i) => i.s.trim() + Math.round(i.x) + "," + Math.round(i.y), seen = {};
@@ -164,7 +165,10 @@ function dropRepeats(ps) {
   // Rows of a table can look alike too, such as "12 05/12/2025 10,084.00". Where more than one number changes it is not a page number.
   const nums = {}; for (const p of ps) for (const r of edge(p)) (nums[key(r)] ||= []).push(r.segs.map((s) => s.text).join(" ").match(/\d+/g) || []);
   const row = (k) => nums[k][0].filter((x, i) => nums[k].some((l) => l[i] !== x)).length > 1;
-  ps.forEach((p, n) => { const drop = new Set(); for (const r of edge(p)) { const k = key(r); if (seen[k] >= Math.max(3, ps.length * 0.6) && (n || /#/.test(k)) && !row(k)) for (const i of r.its) drop.add(id(i)); } if (drop.size) p.items = p.items.filter((i) => !drop.has(id(i))); });
+  // A heading that counts up, such as "Chapter 3": it says so, or its letters are larger than those of the text.
+  const sizes = ps.flatMap((p) => p.items.filter((i) => i.s.trim()).map((i) => i.size)).sort((a, b) => a - b), usual = sizes[sizes.length >> 1] || 0, had = new Set();
+  const heads = (r, k, p) => { if (!/#/.test(k) || r.y > p.h * 0.5 || !/\p{L}/u.test(k) || /^\W*(?:page|pg|seite|pagina|página|strana|sivu|side|sida|стр\p{L}*|पृष्ठ)(?!\p{L})/iu.test(k)) return false; if (!CHAPTER.test(k) && !(r.size > usual * 1.25)) return false; const t = r.segs.map((s) => s.text.trim()).join(" "); return !had.has(t) && had.add(t); };
+  ps.forEach((p, n) => { const drop = new Set(); for (const r of edge(p)) { const k = key(r); if (heads(r, k, p)) continue; if (seen[k] >= Math.max(3, ps.length * 0.6) && (n || /#/.test(k)) && !row(k)) for (const i of r.its) drop.add(id(i)); } if (drop.size) p.items = p.items.filter((i) => !drop.has(id(i))); });
 }
 /** Reads the chosen pages, scans included, hands them to fn and tells what was read by OCR. how: {pics, plain (no blocks), heads}, or a function of the options. */
 const using = (fn, how = {}) => (x) => open(x.file, async (d) => {

@@ -111,7 +111,7 @@ export const about = {
   "qr-on-pdf": "Put a QR code for a link or a text on your PDF. Pick the corner, then scan it once to check. Free, nothing is uploaded.",
   "remove-blank-pages": "Find the empty pages in a scanned PDF and take them out. You set how strict it is and see what was removed. Free, nothing is uploaded.",
   "reverse-pdf": "Put the last page of a PDF first and the first page last, for prints that come out in the wrong order. Free, nothing is uploaded.",
-  "redact-pdf": "Black out names, numbers and pictures in a PDF for good. Finds emails, phone, card, PAN and Aadhaar numbers for you to check. Free, nothing is uploaded.",
+  "redact-pdf": "Black out words, numbers and pictures in a PDF for good. Finds emails, phone, card and ID numbers for you to check, not names. Free, nothing is uploaded.",
   "rotate-pdf": "Turn all pages of a PDF, or only the sideways ones, and save it that way for good. Sideways pages can be found for you. Free, nothing is uploaded.",
   "split-pdf": "Cut a PDF into parts by pages, by file size, at its bookmarks or at blank pages. Free, nothing is uploaded.",
   "text-to-pdf": "Turn a text file or pasted text into a PDF. Choose the font and size, with line numbers for code. Free, nothing is uploaded.",

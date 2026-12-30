@@ -201,9 +201,9 @@ export async function scanPrivacy(f, progress, o = {}) {
   progress?.(0.9, "Looking for personal data…");
   const text = await plainText(f, (p, t) => progress?.(0.86 + p * 0.12, t), o), old = await olderText(f, text);
   if (old.count > 1) add(old.res.length ? "high" : "medium", "Earlier versions", `The file holds ${old.count} saved versions. ${old.res.length ? "Text that was removed is still there." : "Older content may be recoverable. A signed file can have this for a good reason."}`, old.res.map((x) => `Version ${x.version}, page ${x.page}: ${x.text.slice(0, 200)}`), "sanitize-pdf");
-  const { detect } = await import("./redact.js"), by = new Map();
-  text.forEach((t, i) => { for (const h of detect(t)) { const g = by.get(h.label) || by.set(h.label, new Map()).get(h.label); if (!g.has(h.value)) g.set(h.value, new Set()); g.get(h.value).add(i + 1); } });
-  for (const [label, g] of by) add(/email|mobile|date/i.test(label) ? "medium" : "high", `${label} in the text`, `${plural(g.size, "value")} found by pattern. Check them: some may be something else, and names and addresses are not looked for.`, [...g].map(([v, p]) => `Page ${[...p].slice(0, 5).join(", ")}: ${v}`), "redact-pdf");
+  const { detect, DOUBT } = await import("./private.js"), by = new Map();
+  text.forEach((t, i) => { for (const h of detect(t)) { const l = h.type === DOUBT ? "Possible phone numbers" : h.label, g = by.get(l) || by.set(l, new Map()).get(l); if (!g.has(h.value)) g.set(h.value, new Set()); g.get(h.value).add(i + 1); } });
+  for (const [label, g] of by) add(/^Possible/.test(label) ? "low" : /email|phone|date/i.test(label) ? "medium" : "high", `${label} in the text`, `${plural(g.size, "value")} found by pattern. Check them: some may be something else, and names and addresses are not looked for.`, [...g].map(([v, p]) => `Page ${[...p].slice(0, 5).join(", ")}: ${v}`), "redact-pdf");
   const W = { high: 26, medium: 11, low: 3 }, O = { high: 0, medium: 1, low: 2 }; found.sort((a, b) => O[a.level] - O[b.level]);
   const score = Math.min(100, found.reduce((a, x) => a + W[x.level], 0));
   return { found, score, level: found.some((x) => x.level === "high") ? "High" : score >= 11 ? "Medium" : "Low", noText: !text.join("").trim(), note: ocrNote(text, o.langs || "eng") };

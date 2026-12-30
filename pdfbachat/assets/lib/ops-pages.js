@@ -841,13 +841,13 @@ const headFoot = live({
   action: "Add header and footer", tag: "header-footer",
   opts: [
     { type: "head", id: "h1", label: "Header" }, { id: "tl", label: "Left", type: "text" }, { id: "tc", label: "Centre", type: "text", def: "{title}" }, { id: "tr", label: "Right", type: "text", def: "{date}" },
-    { type: "head", id: "h2", label: "Footer" }, { id: "bl", label: "Left", type: "text", def: "{file}" }, { id: "bc", label: "Centre", type: "text" }, { id: "br", label: "Right", type: "text", def: "{page} of {pages}", hint: "{page}, {pages}, {date}, {file} and {title} are filled in for you." },
+    { type: "head", id: "h2", label: "Footer" }, { id: "bl", label: "Left", type: "text", def: "{file}" }, { id: "bc", label: "Centre", type: "text" }, { id: "br", label: "Right", type: "text", def: "{page} of {pages}", hint: "{page}, {pages}, {date}, {file} and {title} are filled in for you. The date is written with the month in letters." },
     { type: "head", id: "h3", label: "Look" }, ...textLook.map((x) => (x.id === "size" ? { ...x, def: 9 } : x)), { id: "line", label: "Thin line between it and the page", type: "check" }, { id: "skip", label: "Leave out the first page", type: "check" }, rangeOpt,
   ],
   async paint(doc, { opts: o, total, index, file }) {
     if (!SPOTS.some((k) => o[k].trim())) throw new UserError("Type something in at least one box.");
     const P = (gc.P = await L.lib()), st = await stamper(doc), on = new Set(range(o.pages, total)), M = (o.margin ?? 10) * MM; let title = ""; try { title = doc.getTitle() || ""; } catch {}
-    const now = new Date(), date = [now.getDate(), now.getMonth() + 1].map((x) => String(x).padStart(2, "0")).join("/") + "/" + now.getFullYear();
+    const now = new Date(), date = `${now.getDate()} ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[now.getMonth()]} ${now.getFullYear()}`;
     // How many letters of a long file name or title fit, so that it does not run into the text beside it or off the page.
     const fits = new Map(), room = async (row, say, W, digits) => {
       const key = `${row[0]} ${W.toFixed(1)} ${digits}`; if (fits.has(key)) return fits.get(key); let n = Math.max(8, [...stem(file.name)].length, [...title].length);

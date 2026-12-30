@@ -27,7 +27,7 @@ async function pictures(f, small) {
   try { im = await loadImage(new Blob([b], { type: svg ? "image/svg+xml" : f.type || "" })); } catch { throw new UserError(/\.hei[cf]$/i.test(f.name) ? `This browser cannot read the HEIC photo “${f.name}”. Open this page in Safari, or save the photo as JPG first.` : `This browser cannot read “${f.name}”.`); }
   let w = im.naturalWidth || 800, h = im.naturalHeight || 600; const jpg = b[0] === 0xff && b[1] === 0xd8;
   if (svg) { const k = 2400 / Math.max(w, h), p = await shrink(canvasOf(im, w * k, h * k), Math.round(w * k), Math.round(h * k), true); return [{ ...p, w, h }]; }
-  if (!small && b[0] === 0x89 && b[1] === 0x50) return [{ w, h, embed: async (d) => { try { const p = await d.embedPng(b); await p.embed(); return p; } catch { return { ref: embedCanvas(d, P, canvasOf(im)) }; } } }];
+  if (!small && b[0] === 0x89 && b[1] === 0x50) return [{ w, h, embed: async (d) => { try { const q = await (await import("./png-pdf.js")).embedPng(d, P, b); if (q) return q; } catch (e) { console.warn(e); } try { const p = await d.embedPng(b); await p.embed(); return p; } catch { return { ref: embedCanvas(d, P, canvasOf(im)) }; } } }];
   let clear = false; if (!jpg) { const c = canvasOf(im, Math.min(w, 200), Math.min(h, 200)), d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) { clear = true; break; } }
   return [await shrink(im, w, h, clear || (!small && /gif|bmp/.test(f.type)))];
 }

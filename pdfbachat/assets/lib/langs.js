@@ -82,8 +82,10 @@ export function laidOut(words) {
   const by = new Map(); for (const w of words) { const k = w.line || w; (by.get(k) || by.set(k, []).get(k)).push({ ...w, s: undirected(w.s).normalize("NFC").trim() }); }
   return [...by.values()].flatMap((l) => {
     if (l.some((w) => R.test(w.s))) {
-      const b = l[0].base, k = b && b.x1 !== b.x0 ? (b.y1 - b.y0) / (b.x1 - b.x0) : 1, y = b && (b.y0 + b.y1) / 2, base = Math.abs(k) < 0.02 ? { ...b, y0: y, y1: y } : b;
-      return spaced(l.sort((a, b) => a.x0 - b.x0).map((w) => ({ ...w, base, s: asDrawn(w.s), last: false })), lean(b));
+      // On a slant some readers mix up the letters of a word. So the words are level: on one height when the line hardly climbs, else each on its own.
+      const b = l[0].base, k = b && b.x1 !== b.x0 ? (b.y1 - b.y0) / (b.x1 - b.x0) : 1, x0 = Math.min(...l.map((w) => w.x0)), x1 = Math.max(...l.map((w) => w.x1)), high = l.map((w) => w.y1 - w.y0).sort((p, q) => p - q)[l.length >> 1], one = Math.abs(k) < 0.02 || Math.abs(k) * (x1 - x0) < high * 0.6;
+      const flat = (w) => { if (!b || Math.abs(k) > 0.1) return b; const y = b.y0 + ((one ? x0 + x1 : w.x0 + w.x1) / 2 - b.x0) * k; return { ...b, y0: y, y1: y }; };
+      return spaced(l.sort((a, b) => a.x0 - b.x0).map((w) => ({ ...w, base: flat(w), s: asDrawn(w.s), last: false })), lean(b));
     }
     // A line that leans only a little, less than half its height from end to end, is laid level for the same reason.
     const b = l[0].base; if (b && l[0].line && b.x1 > b.x0 && b.y1 !== b.y0) { const k = (b.y1 - b.y0) / (b.x1 - b.x0), x0 = Math.min(...l.map((w) => w.x0)), x1 = Math.max(...l.map((w) => w.x1)), high = l.map((w) => w.y1 - w.y0).sort((p, q) => p - q)[l.length >> 1], y = b.y0 + ((x0 + x1) / 2 - b.x0) * k; if (Math.abs(k) * (x1 - x0) < high * 0.6) l = l.map((w) => ({ ...w, base: { ...b, y0: y, y1: y } })); }

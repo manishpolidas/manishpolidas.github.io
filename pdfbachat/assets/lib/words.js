@@ -34,7 +34,11 @@ export function clean(c) {
   const small = canvas(sw, sh), sg = small.getContext("2d"), sm = sg.createImageData(sw, sh); near.forEach((p, i) => sm.data.set([p, p, p, 255], i * 4)); sg.putImageData(sm, 0, 0);
   const ground = canvasOf(small, sw * q, sh * q).getContext("2d").getImageData(0, 0, w, h).data, r = new Float32Array(n), all = new Uint32Array(256);
   for (let i = 0; i < n; i++) all[Math.round((r[i] = Math.min(1, v[i] / Math.max(1, ground[i * 4]))) * 255)]++;
-  const dark = Math.min(0.92, at(all, 0.01) / 255), span = Math.max(0.05, 0.97 - dark);
+  // How dark the ink is: as the darkest hundredth of the page. A few lines on a whole page are less than that, and then the grain of the paper would be taken for ink and made black. There the ink is measured by itself.
+  const half = at(all, 0.5), low = at(all, 0.0003), grain = half - at(all, 0.16); let deep = at(all, 0.01);
+  if (half - deep < (half - low) * 0.2) { let ink = 0; for (let i = 0; i <= (half + low) / 2; i++) ink += all[i]; deep = at(all, (ink / n) * 0.85); }
+  if (half - deep < grain * 3.5) deep = half - grain * 8; // nothing but grain: an empty page stays empty
+  const dark = clamp(deep / 255, 0, 0.92), span = Math.max(0.05, 0.97 - dark);
   for (let i = 0; i < n; i++) d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = 255 * clamp((r[i] - dark) / span, 0, 1);
   g.putImageData(im, 0, 0); return c;
 }

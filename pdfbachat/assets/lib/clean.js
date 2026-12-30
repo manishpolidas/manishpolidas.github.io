@@ -92,7 +92,7 @@ const book = (key, file, screen, what, fits) => ({
   async wipe() { box().removeItem(key); },
 });
 const list = (...v) => v.every(Array.isArray), row = (x) => x && typeof x === "object";
-const MODELS = [["Xenova/whisper-tiny", "speech to text (Tiny)"], ["Xenova/whisper-base", "speech to text (Base)"], ["Xenova/whisper-small", "speech to text (Small)"], ["onnx-community/Kokoro-82M-v1.0-ONNX", "voices for PDF to audio"]];
+const MODELS = [["Xenova/whisper-tiny", "speech to text (Tiny)"], ["Xenova/whisper-base", "speech to text (Base)"], ["Xenova/whisper-small", "speech to text (Small)"], ["onnx-community/Kokoro-82M-v1.0-ONNX", "voices of an earlier tool"]];
 const AI = ["transformers-cache", "kokoro-voices"], engine = (u) => u.startsWith(location.origin + base() + "assets/vendor/speech/"), modelOf = (u) => (u.startsWith("https://huggingface.co/") ? MODELS.find(([id]) => u.includes("/" + id + "/")) : null);
 const aiFiles = async () => (await Promise.all(AI.map(async (n) => (await cached(n, (u) => engine(u) || modelOf(u))).map((x) => [...x, n])))).flat();
 const COPY = /^pdfbachat-([0-9a-f]{8}|engines-\d+)$/, copies = async () => { if (!window.caches) return []; try { return (await caches.keys()).filter((k) => COPY.test(k)); } catch { throw BLOCKED; } };
@@ -129,7 +129,7 @@ const GROUPS = [
   { id: "meds", name: "Medicine chart", pages: ["medicine-chart"], ...book("pb-meds", "medicine-chart-backup.json", "Medicine chart", (v) => [[v.rows?.length || 0, "medicine"]], (v) => row(v) && v.app === "pb-meds" && list(v.rows) && v.rows.every((r) => row(r) && typeof r.t === "string" && typeof r.q === "string" && row(r.w) && row(r.qs))) },
   { id: "papers", name: "Household papers list", pages: ["household-papers"], ...book("pb-papers", "papers-list-backup.json", "Household papers index", (v) => [[v.papers?.length || 0, "paper"]], (v) => row(v) && v.app === "pb-papers" && v.v === 1 && list(v.papers) && v.papers.every(row)) },
   { id: "revise", name: "Card sets you are learning", pages: ["flashcards-from-pdf"], ...book("pb-revise", "card-sets-backup.json", "Flashcards from PDF", (v) => [[v.sets?.length || 0, "card set"], [(v.sets || []).reduce((n, s) => n + s.cards.length, 0), "card"]], (v) => row(v) && v.app === "pb-revise" && list(v.sets) && v.sets.every((s) => row(s) && list(s.cards) && s.cards.every(row))) },
-  { id: "ai", name: "Downloaded speech files", big: "Big files from huggingface.co that turn speech into text and text into speech. Nothing of yours is in them. Without them, those tools download them again.", async read() {
+  { id: "ai", name: "Downloaded speech files", big: "Big files from huggingface.co that turn speech into text. Nothing of yours is in them. Without them, Audio to text downloads them again.", async read() {
     if (!window.caches) return []; const by = {}; this.n = 0; for (const [r, n] of await aiFiles()) { this.n += n; const k = modelOf(r.url)?.[1] || "the program that runs them"; by[k] = (by[k] || 0) + n; } return Object.entries(by).map(([k, n]) => `${k} ${size(n)}`);
   }, async wipe() { for (const [r, , n] of await aiFiles()) await (await caches.open(n)).delete(r, { ignoreVary: true }); } },
   { id: "copy", name: "Offline copy of this site", big: "The site’s own pages and tools, so they open without internet. Nothing of yours is in it. Opening the site again saves a new copy.", async read() {

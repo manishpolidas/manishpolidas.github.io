@@ -27,7 +27,7 @@ async function samples() {
 }
 await samples();
 const SRC = { "word-to-pdf": "pdf-to-word.docx", "excel-to-pdf": "pdf-to-excel.xlsx", "powerpoint-to-pdf": "pdf-to-powerpoint.pptx", "epub-to-pdf": "pdf-to-epub.epub", "unlock-pdf": "protect-pdf.pdf", "remove-password": "protect-pdf.pdf", "csv-to-pdf": "t.csv", "markdown-to-pdf": "t.md", "html-to-pdf": "t.html", "text-to-pdf": "t.txt", "open-zip": "t.zip", "fill-pdf-form": "form.pdf", "flatten-pdf": "form.pdf", "remove-blank-pages": "form.pdf" }, READ = /^(pdf-to-(word|text|markdown|html|json|epub|powerpoint|csv|excel)|ocr-pdf|scan-to-pdf|redact-pdf|broken-letters|handwriting-to-pdf|search-pdfs|right-person|pdf-word-count|number-cover|compare-pdf|summarize-pdf)$/;
-const FIRST = ["pdf-to-word", "pdf-to-excel", "pdf-to-powerpoint", "pdf-to-epub", "protect-pdf"], NET = /^(translate-pdf|p2p-share)$/, HALF = /^(transcribe-audio|pdf-to-audio)$/;
+const FIRST = ["pdf-to-word", "pdf-to-excel", "pdf-to-powerpoint", "pdf-to-epub", "protect-pdf"], NET = /^(translate-pdf|p2p-share)$/, HALF = /^transcribe-audio$/;
 let ids = JSON.parse(fs.readFileSync(path.join(SITE, "tools.json"))).map((t) => t.id); ids = [...FIRST, ...ids.filter((x) => !FIRST.includes(x))]; ids = only.length ? ids.filter((x) => only.includes(x)) : ids.filter((_, i) => i % of === part - 1);
 
 const say = (p) => p.locator(".ofl [role=status]").textContent().catch(() => ""), until = async (fn, ms = 20000) => { for (const t = Date.now(); Date.now() - t < ms; await new Promise((r) => setTimeout(r, 250))) { const v = await Promise.race([fn().catch(() => null), new Promise((r) => setTimeout(r, 4000))]); if (v) return v; } return null; };

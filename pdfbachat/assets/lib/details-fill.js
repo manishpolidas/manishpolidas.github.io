@@ -191,7 +191,7 @@ export function details(c) {
     function show() {
       const p = people().find((x) => x.id === sel.value), ks = [...found].filter(([k]) => !valueOf(p, k)); const some = () => { go.disabled = !ks.some(([k]) => ticks.get(k)); }; none.textContent = ks.length ? "" : `${nameOf(p)} has all of these already.`;
       ul.replaceChildren(...ks.map(([k, x]) => { const text = k === "dob" ? dateText(x.v, "text") : x.v, val = el("span", {}, HIDE(k) ? DOTS : text), eye = HIDE(k) && el("button.lnk", { type: "button", "aria-label": `Show ${FLD.get(k).t}`, onclick: () => { const on = val.textContent === DOTS; val.textContent = on ? text : DOTS; eye.textContent = on ? "Hide" : "Show"; eye.setAttribute("aria-label", `${on ? "Hide" : "Show"} ${FLD.get(k).t}`); } }, "Show");
-        return el("li", {}, el("label.ckl", {}, el("input", { type: "checkbox", checked: ticks.get(k), onchange: (e) => { ticks.set(k, e.target.checked); some(); } }), el("span", {}, el("b", {}, FLD.get(k).t), val)), eye); })); some(); return ks.length;
+        return el("li", {}, el("label.ckl", {}, el("input", { type: "checkbox", checked: ticks.get(k), onchange: (e) => { ticks.set(k, e.target.checked); some(); } }), el("span", {}, el("b", {}, (FLD.get(k).g === "perm" ? "Permanent: " : "") + FLD.get(k).t), val)), eye); })); some(); return ks.length;
     }
     function store() {
       const old = people().find((x) => x.id === sel.value), was = active()?.id, f = {}; for (const [k, x] of found) if (ticks.get(k) && !valueOf(old, k)) f[k] = x.v; const n = Object.keys(f).length;

@@ -106,7 +106,7 @@ export function stored(kit) {
     async folder() { const v = (await rows(["pdfbachat-folder", "kv"])).filter(([k]) => k === "folder"); return v.map((r) => recs("pdfbachat-folder", [r], { name: r[1]?.name || "A folder", dir: 1, more: "only where it is, not its files" })); },
     async drafts(g) { return [...(await ofKeys(g)), ...(await rows(["pdfbachat-board", "kv"])).map((r) => recs("pdfbachat-board", [r], { name: r[0] === "shared" ? "Shared whiteboard" : "Whiteboard", more: plural(list(r[1]?.o).filter((o) => o && !o.del).length, "drawn thing"), tools: ["whiteboard"], pages: ["whiteboard"] }))]; },
     async ai(g) {
-      const by = new Map(); for (const [r, n] of await kit.aiFiles()) { const k = kit.modelOf(r.url)?.[1] || "the program that runs them"; by.set(k, (by.get(k) || 0) + n); } const use = (k) => (/text/.test(k) ? ["transcribe-audio"] : /voice/.test(k) ? ["pdf-to-audio"] : ["transcribe-audio", "pdf-to-audio"]);
+      const by = new Map(); for (const [r, n] of await kit.aiFiles()) { const k = kit.modelOf(r.url)?.[1] || "the program that runs them"; by.set(k, (by.get(k) || 0) + n); } const use = (k) => (/text/.test(k) ? ["transcribe-audio"] : /voice/.test(k) ? [] : ["transcribe-audio"]);
       return [...by].map(([k, n]) => ({ name: cap(k), n, tools: use(k), stay: STAY, async drop() { for (const [r, , c] of await kit.aiFiles()) if ((kit.modelOf(r.url)?.[1] || "the program that runs them") === k) await (await caches.open(c)).delete(r, { ignoreVary: true }); return "The tool downloads it again when it is needed."; } }));
     },
     async copy(g) { return [{ name: "Pages and tools of this site", n: g.n || 0, tools: [], stay: STAY, async drop() { await g.wipe(); return "Opening the site again saves a new copy."; } }]; },

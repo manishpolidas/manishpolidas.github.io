@@ -12,7 +12,7 @@
 .papers li.dk-more{padding:0;border:0}
 @media(max-width:759px){.has .desk h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .dk-more button{min-height:44px;font-weight:600}
-#toast .lnk{margin-inline-start:14px;min-height:44px;color:inherit;font-weight:700}
+#toast .lnk{margin-inline-start:14px;min-height:44px;min-width:44px;color:inherit;font-weight:700}
 @media(min-width:760px){.dk-more{display:none!important}}
 @media(max-width:759px){.papers:not(.dk-all) li:nth-child(n+3):not(.dk-more){display:none}
 .fits{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:2px 18px 8px;scroll-snap-type:x proximity;scroll-padding:18px;position:relative}.fits b{position:sticky;left:0;flex:none;align-self:center;max-width:52px;display:none}.fits a{flex:none;max-width:78%;scroll-snap-align:start}}

@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://manishpolidas.github.io/taxbachat/sitemap.xml
+Sitemap: https://manishpolidas.github.io/pdfbachat/sitemap.xml

@@ -91,7 +91,6 @@ pdf-fingerprint|49|SHA-256 checksum of a file, no upload | PDFBachat|File finger
 pdf-metadata|54|Edit PDF metadata: title, author, keywords | PDFBachat|Edit metadata|See and change the title, author and other details of a PDF. Free, no account, no upload, and no watermark of ours.
 pdf-privacy-scanner|48|Find hidden data in a PDF, no upload | PDFBachat|Privacy scanner|See what a PDF gives away before you send it. Free, no account, no upload, and no watermark of ours.
 pdf-size-analyzer|56|Why is my PDF so large? See what takes space | PDFBachat|PDF space report|See what takes the space, and how to cut it. Free, no account, no upload, and no watermark of ours.
-pdf-to-audio|52|PDF to audio in English, free, no upload | PDFBachat|PDF to audio|A sound file in a natural voice, made on your device. Free, no account, no upload, and no watermark of ours.
 pdf-to-csv|39|PDF to CSV: free, no upload | PDFBachat|PDF to CSV|Tables as CSV files. Free, no account, no upload, and no watermark of ours.
 pdf-to-epub|40|PDF to EPUB: free, no upload | PDFBachat|PDF to EPUB|Text that fits your e-reader. Free, no account, no upload, and no watermark of ours.
 pdf-to-excel|41|PDF to Excel: free, no upload | PDFBachat|PDF to Excel|Pull tables out as real numbers. Free, no account, no upload, and no watermark of ours.

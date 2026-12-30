@@ -545,7 +545,7 @@ html[data-look=strong] .xc-list li.on{border-inline-start-width:8px;padding-inli
 .papers li.dk-more{padding:0;border:0}
 @media(max-width:759px){.has .desk h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .dk-more button{min-height:44px;font-weight:600}
-#toast .lnk{margin-inline-start:14px;min-height:44px;color:inherit;font-weight:700}
+#toast .lnk{margin-inline-start:14px;min-height:44px;min-width:44px;color:inherit;font-weight:700}
 @media(min-width:760px){.dk-more{display:none!important}}
 @media(max-width:759px){.papers:not(.dk-all) li:nth-child(n+3):not(.dk-more){display:none}
 .fits{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:2px 18px 8px;scroll-snap-type:x proximity;scroll-padding:18px;position:relative}.fits b{position:sticky;left:0;flex:none;align-self:center;max-width:52px;display:none}.fits a{flex:none;max-width:78%;scroll-snap-align:start}}
@@ -559,14 +559,14 @@ html[data-look=strong] .xc-list li.on{border-inline-start-width:8px;padding-inli
 .mdf-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.mdf-top p{margin:0}.mdf-top a{display:inline-block;line-height:44px;font-weight:600;color:var(--ink)}.mdf-who{overflow-wrap:anywhere}
 .mdf-say{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;font-size:16px}.mdf-say .acts{margin:0}.mdf-top .mdf-for{flex:1 0 100%;margin:0}.mdf-bar .btn.small,.mdf-ask .lnk{min-height:44px}
 .mdf-ask{margin-top:12px;border-top:1px solid var(--rule)}.mdf-ask h3{font-size:18px;margin:12px 0 0}.mdf-ask ul,.mdf-keep ul{list-style:none;margin:0;padding:0}.mdf-ask ul{max-height:min(420px,60vh);overflow:auto;padding:0 6px 0 4px}
-.mdf-ask li{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--hair)}.mdf-ask li>div{flex:1 1 130px;overflow-wrap:anywhere}.mdf-ask li b{display:block;line-height:1.3}.mdf-ask small,.mdf-keep small{display:block;font-size:14px;font-weight:400;color:var(--muted)}.mdf-ask b small{display:inline}.mdf-ask li .acts{flex:none;margin:0}.mdf-eye{margin-inline-start:12px}
+.mdf-ask li{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--hair)}.mdf-ask li>div{flex:1 1 130px;overflow-wrap:anywhere}.mdf-ask li b{display:block;line-height:1.3}.mdf-ask small,.mdf-keep small{display:block;font-size:14px;font-weight:400;color:var(--muted)}.mdf-ask b small{display:inline}.mdf-ask li .acts{flex:none;margin:0}.mdf-eye{margin-inline-start:12px;min-width:44px}
 .mdf-tag{display:none;font-size:14px;color:var(--green);font-weight:600}.mdf-in>.mdf-tag{display:block}.mdf-ptag{display:none;font-size:14px;color:var(--warn);font-weight:600}.mdf-pre:not(.mdf-in)>.mdf-ptag{display:block}.mdf-nav{display:flex;align-items:center;gap:12px;padding:6px 0 2px}.mdf-nav .btn{min-height:44px;min-width:88px}
 .ff-list .fld.mdf-in,.ff-r.mdf-in{box-shadow:inset 4px 0 0 var(--green);padding-inline-start:12px}.ff-list .mdf-in>input:not([type=checkbox]),.ff-list .mdf-in>select,.ff-list .mdf-in>textarea{border-color:var(--green)}
 .pg-ov .ff.mdf-in{outline:2px solid #0A6B49;outline-offset:0;background-color:rgba(255,210,63,.3)}
-.mdf-can{position:relative}.mdf-on .mdf-can>label{padding-inline-end:92px}.mdf-my{display:none;position:absolute;top:-1px;inset-inline-end:0;font-size:15px;white-space:nowrap}.mdf-on .mdf-can:focus-within>.mdf-my,.mdf-on .mdf-open>.mdf-my{display:block}
+.mdf-can{position:relative}.mdf-on .mdf-can>label{padding-inline-end:calc(92px*var(--z,1))}.mdf-my{display:none;position:absolute;top:-1px;inset-inline-end:0;font-size:15px;white-space:nowrap}.mdf-on .mdf-can:focus-within>.mdf-my,.mdf-on .mdf-open>.mdf-my{display:block}
 .mdf-pick{border:1.5px solid var(--rule);border-radius:var(--br);background:var(--bg);max-height:270px;overflow:auto;padding:4px}.mdf-pick>div{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--hair)}.mdf-pick>div:last-child{border:0}.mdf-pick>p{margin:8px}.mdf-pick .lnk{padding-inline:8px;min-height:44px}
 .mdf-one{flex:1;display:block;text-align:start;min-height:44px;padding:6px 8px;border:0;border-radius:6px;background:none;cursor:pointer;overflow-wrap:anywhere;line-height:1.3}.mdf-one:hover{background:var(--face)}.mdf-one b{display:block;font-weight:600}.mdf-one small{display:block;font-size:14px;color:var(--muted)}.mdf-pick :focus-visible{outline-offset:-3px}
-.mdf-keep{margin-top:22px;padding:18px 24px 24px}.mdf-keep h2{margin:0;font-size:22px}.mdf-keep p.small{margin:6px 0 0}.mdf-keep li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--hair)}.mdf-keep li .ckl{flex:1;overflow-wrap:anywhere}.mdf-keep li b{display:block}.mdf-keep .lnk{min-height:44px;padding-inline:8px}.mdf-for{display:flex;align-items:center;gap:12px;margin:12px 0;font-weight:600}.mdf-for select{flex:0 1 300px}
+.mdf-keep{margin-top:22px;padding:18px 24px 24px}.mdf-keep h2{margin:0;font-size:22px}.mdf-keep p.small{margin:6px 0 0}.mdf-keep li{padding:4px 0;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--hair)}.mdf-keep li .ckl{flex:1;overflow-wrap:anywhere}.mdf-keep li b{display:block}.mdf-keep .lnk{min-height:44px;padding-inline:8px}.mdf-for{display:flex;align-items:center;gap:12px;margin:12px 0;font-weight:600}.mdf-for select{flex:0 1 300px}.mdf-for>span{flex:none}
 @media(max-width:600px){.mdf-go{width:100%}.mdf-keep{padding:16px;margin-inline:-8px}}
 
 /* "Use my details" above the first personal line of a tool, and "Save these for other forms" below them. */
@@ -580,15 +580,15 @@ div.mo{margin:12px 0}.mo>.btn,.mo>.lnk,.mo-s .lnk{min-height:44px;min-width:44px
 
 /* Use my details in Edit PDF (details-place.js) */
 .mp-box{border-top:1px solid var(--hair);padding:8px 10px 12px;max-height:min(44vh,440px);overflow:auto;overscroll-behavior:contain}.mp-on .ed-prop,.mp-on .ed-more{display:none}
-.mp-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;position:sticky;top:-8px;background:var(--face);z-index:1;padding:4px 0;margin-top:-4px}.mp-top>b{font-size:17px;flex:1 1 auto}.mp-box .btn,.mp-top .pf select{min-height:44px}.mp-box .lnk{min-height:44px;padding:0 6px}
-.mp-p{margin:8px 0 0;font-size:15px;line-height:1.4}.mp-p a{font-weight:600;display:inline-block;padding:11px 0;margin:-11px 0}.mp-go{display:flex;gap:8px 14px;align-items:center;margin-top:4px}.mp-go .btn{flex:none}.mp-go p{margin:0}
+.mp-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;position:sticky;top:-8px;background:var(--face);z-index:1;padding:4px 0;margin-top:-4px}.mp-top>b{font-size:17px;flex:1 1 auto}.mp-box .btn,.mp-top .pf select{min-height:44px;min-width:44px}.mp-box .lnk{min-height:44px;padding:0 6px}
+.mp-p{margin:8px 0 0;font-size:15px;line-height:1.4}.mp-p a{font-weight:600;display:inline-block;padding:12px 0;margin:-12px 0}.mp-go{display:flex;gap:8px 14px;align-items:center;margin-top:4px}.mp-go .btn{flex:none}.mp-go p{margin:0}
 .mp-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:6px;margin-top:8px}.mp-i{display:flex;align-items:stretch;border:1px solid var(--rule);border-radius:var(--br)}
 .mp-v{flex:1;min-height:48px;padding:5px 12px;background:none;border:0;border-radius:var(--br);cursor:pointer;text-align:start;overflow-wrap:anywhere;line-height:1.3}.mp-v:hover{background:var(--bg)}.mp-v small,.mp-l small{display:block;font-size:14px;color:var(--muted)}
 .mp-l{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 20px}.mp-l li{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--hair);padding:2px 0}.mp-l label{flex:1;display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer;line-height:1.3;overflow-wrap:anywhere}.mp-l input{flex:none;width:22px;height:22px;margin:0 0 0 3px}
 .tx-s{position:absolute;top:0;transform:translateX(-50%);white-space:pre}
 /* Over the white page, so the same in every theme */
 .mp-gh.ob{cursor:pointer;opacity:.62;background:rgba(37,70,232,.14);box-shadow:0 0 0 1px rgba(37,70,232,.6);border-radius:1px;touch-action:manipulation}.mp-gh .tx{color:#1a3fb0!important}.mp-gh.mp-no{opacity:.38;background:none;box-shadow:0 0 0 1px #777}.mp-gh.mp-no .tx{color:#444!important}
-@media(max-width:640px){.mp-box{max-height:36vh;padding:6px 8px 10px}.mp-go{flex-wrap:wrap}.mp-top{gap:2px 6px}.mp-top .lnk{padding:0 2px}.mp-top .btn{padding-inline:10px;min-width:44px}.mp-top>b{flex:1 1 90px;font-size:16px;line-height:1.2}}
+@media(max-width:640px){.mp-box{max-height:36vh;padding:6px 8px 10px}.mp-go{flex-wrap:wrap}.mp-top{gap:2px 6px}.mp-top .lnk{padding:0 2px}.mp-top .btn{padding-inline:10px}.mp-top .pf{order:3;flex:1 0 100%}.mp-top .pf select{flex:1}.mp-top>b{flex:1 1 90px;font-size:16px;line-height:1.2}}
 @media(max-height:480px){.mp-box{max-height:50vh}.ndg-low.mp-on .ed-bar{display:none}}
 
 /* My details: the page where they are typed (details-page.js) */

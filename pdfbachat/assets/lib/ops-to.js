@@ -120,9 +120,9 @@ const csvToPdf = {
     const n = rows.reduce((a, r) => Math.max(a, r.length), 0), body = o.head && rows.length > 1 ? rows.slice(1) : rows, num = Array.from({ length: n }, (_, c) => { const v = body.map((r) => r[c]).filter((x) => x?.trim()); return v.length > 0 && v.filter(isNumber).length > v.length * 0.8; });
     const need = Array.from({ length: n }, (_, c) => Math.min(40, rows.slice(0, 500).reduce((a, r) => Math.max(a, (r[c] || "").length), 2))).reduce((a, b) => a + b + 2.5, 0) * o.font * 0.5;
     let pg = pageOf({ ...o, orient: "portrait" }); pg = pageOf(o, { landscape: need > usable(pg) * 0.75 * 1.05 });
-    const cell = (r, c, t) => { const v = r[c] ?? ""; return `<${t}${num[c] ? ' class="n"' : /\S{28}/.test(v) ? ' class="b"' : ""}>${esc(v).replace(/\n/g, "<br>")}</${t}>`; }, line = (r, t) => "<tr>" + Array.from({ length: n }, (_, c) => cell(r, c, t)).join("") + "</tr>";
+    const cell = (r, c, t) => { const v = r[c] ?? ""; return `<${t}${num[c] ? ' class="n"' : /\S{28}/.test(v) ? ' class="b"' : ""} dir="auto">${esc(v).replace(/\n/g, "<br>")}</${t}>`; }, line = (r, t) => "<tr>" + Array.from({ length: n }, (_, c) => cell(r, c, t)).join("") + "</tr>";
     const html = `<table>${o.head && rows.length > 1 ? `<thead>${line(rows[0], "th")}</thead>` : ""}<tbody>${body.map((r) => line(r, "td")).join("")}</tbody></table>`;
-    const css = `body{font:${o.font}pt/1.3 ${FAM.sans[4]}}table{border-collapse:collapse;min-width:50%}td,th{border:.75px solid #aaa;padding:3px 6px;text-align:left;vertical-align:top}th{background:#ece8de}.n{text-align:right;white-space:nowrap}.b{overflow-wrap:anywhere;min-width:12em}tbody tr:nth-child(even) td{background:#f8f7f3}`;
+    const css = `body{font:${o.font}pt/1.3 ${FAM.sans[4]}}table{border-collapse:collapse;min-width:50%}td,th{border:.75px solid #aaa;padding:3px 6px;text-align:start;vertical-align:top}th{background:#ece8de}.n{text-align:right;white-space:nowrap}.b{overflow-wrap:anywhere;min-width:12em}tbody tr:nth-child(even) td{background:#f8f7f3}`;
     return { outs: [out(pdfName(file.name), await htmlToPdf(html, { ...pg, css, title: stem(file.name), progress }), { note: `${plural(body.length, "row")}, ${plural(n, "column")}` })] };
   },
 };
@@ -221,7 +221,7 @@ const textTool = paste({
   opts: [{ id: "font", label: "Font", type: "select", options: [["sans", "Sans"], ["serif", "Serif"], ["mono", "Fixed width, for code"]] }, ptSize(11), { id: "lines", label: "Line numbers", type: "check" }, ...pageOpts()],
   make(t, v) {
     const ls = t.replace(/\r\n?/g, "\n").replace(/\f/g, "\n").replace(/\n+$/, "").split("\n"), w = String(ls.length).length, code = v.font === "mono";
-    return { html: ls.map((l, i) => `<div>${v.lines ? `<b>${i + 1}</b>` : ""}${esc(l) || (v.lines ? "" : "<br>")}</div>`).join(""), css: `body{font:${v.pt}pt/${code ? 1.35 : 1.45} ${FAM[v.font][4]};color:#111}div{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;min-height:1.35em;${v.lines ? `position:relative;padding-left:${w * 0.62 + 1.2}em` : ""}}b{position:absolute;left:0;width:${w * 0.62}em;text-align:right;color:#888;font-weight:normal}` };
+    return { html: ls.map((l, i) => `<div dir="auto">${v.lines ? `<b>${i + 1}</b>` : ""}${esc(l) || (v.lines ? "" : "<br>")}</div>`).join(""), css: `body{font:${v.pt}pt/${code ? 1.35 : 1.45} ${FAM[v.font][4]};color:#111}div{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;min-height:1.35em;${v.lines ? `position:relative;padding-left:${w * 0.62 + 1.2}em` : ""}}b{position:absolute;left:0;width:${w * 0.62}em;text-align:right;color:#888;font-weight:normal}` };
   },
 });
 

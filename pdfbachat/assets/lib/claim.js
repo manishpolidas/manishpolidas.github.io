@@ -1,7 +1,7 @@
 // Bills to expense claim: photos and PDFs of bills, a date and an amount typed for each, then one PDF (claim sheet, then every bill numbered to match its row) and an Excel table.
 // All money is whole paise. What the reader finds in a bill is only offered as a button; nothing is filled in by itself.
 // The unfinished claim, bills included, is kept in IndexedDB "pdfbachat-claim" until it is cleared.
-import { L, el, $, uid, out, openJs, openLib, intake, savePdf, readPage, rows, render, visual, drawLine, measure, toBlob, toBytes, canvasOf, download, plural, size, stem, esc, tick, UserError } from "./core.js";
+import { L, el, $, uid, out, openJs, openLib, intake, savePdf, readPage, rows, render, visual, drawLine, measure, toBlob, toBytes, canvasOf, download, plural, size, stem, esc, tick, paperHere, UserError } from "./core.js";
 import { dropzone, fields, field, meter, results, busy, toast, dialog, askPassword, errorText } from "./ui.js";
 import { button, choice, put } from "./kit.js";
 
@@ -17,7 +17,7 @@ export function paise(s) {
 export const rupees = (p) => (p < 0 ? "-" : "") + Math.floor(Math.abs(p) / 100).toLocaleString("en-IN") + "." + String(Math.abs(p) % 100).padStart(2, "0");
 const short = (p) => rupees(p).replace(/\.00$/, "");
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
-const longDate = (d) => { const [y, m, q] = d.split("-").map(Number); return `${q} ${MON[m - 1]} ${y}`; }, dmy = (d) => d.split("-").reverse().join("-");
+const longDate = (d) => { const [y, m, q] = d.split("-").map(Number); return `${q} ${MON[m - 1]} ${y}`; }, dmy = (d) => (d ? longDate(d) : "");
 const isDate = (d) => /^\d{4}-\d\d-\d\d$/.test(d) && +d.slice(0, 4) > 1999 && +d.slice(0, 4) < 2100;
 
 /* ---------- What a bill seems to say ---------- */
@@ -80,7 +80,7 @@ export function findIn(lines, photo = false, now = today()) {
     if (!(dates.get(iso)?.score >= sc)) dates.set(iso, { d: iso, score: sc, from: l.t });
   }, mon = (s) => MON.findIndex((x) => x.toLowerCase().startsWith(s.toLowerCase().slice(0, 3))) + 1, M = "(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*";
   for (const l of ls) {
-    for (const m of l.low.matchAll(/(?<![\d.,/-])(\d{1,2})\s?([/.-])\s?(\d{1,2})\s?\2\s?(20\d\d|\d\d)(?![\d/-])/g)) if (+m[3] > 12) add(m[4], m[1], m[3], l, m.index); else add(m[4], m[3], m[1], l, m.index); // day first, unless that cannot be
+    for (const m of l.low.matchAll(/(?<![\d.,/-])(\d{1,2})\s?([/.-])\s?(\d{1,2})\s?\2\s?(20\d\d|\d\d)(?![\d/-])/g)) { if (+m[3] > 12) add(m[4], m[1], m[3], l, m.index); else { add(m[4], m[3], m[1], l, m.index); if (+m[1] <= 12 && m[1] !== m[3] && m[2] === "/" && paperHere() === "letter") add(m[4], m[1], m[3], l, m.index); } } // day first, unless that cannot be. Where people write the month first, both are offered
     for (const m of l.low.matchAll(/(?<!\d)(20\d\d)[/.-](\d{1,2})[/.-](\d{1,2})(?!\d)/g)) add(m[1], m[2], m[3], l, m.index);
     for (const m of l.low.matchAll(new RegExp(`(?<!\\d)(\\d{1,2})(?:st|nd|rd|th)?[\\s/.-]*${M}[\\s/.,'’-]*(20\\d\\d|\\d\\d)(?!\\d|:)`, "g"))) add(m[3], mon(m[2]), m[1], l, m.index);
     for (const m of l.low.matchAll(new RegExp(`(?<![a-z])${M}[\\s.-]*(\\d{1,2})(?:st|nd|rd|th)?[\\s,-]+(20\\d\\d)(?!\\d)`, "g"))) add(m[3], mon(m[1]), m[2], l, m.index);

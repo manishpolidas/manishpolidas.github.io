@@ -1,5 +1,5 @@
 // Easier to read: letter and line spacing, a coloured background and one line at a time, for the reading view in reflow.js. The choices belong to the person and are kept as pb-ease.
-import { el, UserError, download, out, pages, plural, shape, size, stem, uid } from "./core.js";
+import { el, UserError, download, out, pages, paperHere, plural, shape, size, stem, uid } from "./core.js";
 import { dialog, meter, toDesk } from "./ui.js";
 import { button } from "./kit.js";
 
@@ -14,7 +14,7 @@ export function spaced(t) {
   const l = t.split(JOINED); if (l.length < 2) return document.createTextNode(t);
   const f = document.createDocumentFragment(); l.forEach((s, i) => s && f.append(i % 2 ? el("span.ezj", {}, s) : s)); return f;
 }
-const paper = () => { try { return /^(US|CA)$/.test(new Intl.Locale(navigator.language).region || "") && /^America\/|^Pacific\/Honolulu/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "letter" : "a4"; } catch { return "a4"; } };
+const paper = paperHere;
 const TEXT = "h2,h3,h4,p";
 
 /**

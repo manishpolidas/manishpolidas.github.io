@@ -4,10 +4,11 @@
 import { choices, langOptions, el, rows, readPage, plural, UserError } from "./core.js";
 import { button, copy, job, meter, keepLang } from "./kit.js";
 import { amount, wordsOf, dateAt } from "./lines.js";
+import { styleOf, plain as pointed } from "./balance.js";
 
 /* ---------- Money ---------- */
-const CUR = "₹|rs\\.?|inr|re\\.|रुपये|रुपए|रु\\.?|रू\\.?|\\$|€|£|usd|eur|gbp|[`¹\uE000-\uF8FF\uFFFD]", FRONT = new RegExp(`^([(\\-−–+]*)(${CUR})(?=[(\\-−–+]?[\\d.])`, "i"), BACK = new RegExp(`(\\d)(${CUR}|/[-=–]?|only)$`, "i"), LONE = new RegExp(`^[(\\-−–+]*(${CUR})[-−–]?$`, "i");
-const DOT = (c) => ({ usd: "$", eur: "€", gbp: "£" })[c.toLowerCase()] || (/[$€£]/.test(c) ? c : "₹");
+const CUR = "₹|rs\\.?|inr|re\\.|रुपये|रुपए|रु\\.?|रू\\.?|\\$|€|£|¥|chf|kr\\.?|usd|eur|gbp|[`¹\uE000-\uF8FF\uFFFD]", FRONT = new RegExp(`^([(\\-−–+]*)(${CUR})(?=[(\\-−–+]?[\\d.])`, "i"), BACK = new RegExp(`(\\d)(${CUR}|/[-=–]?|only)$`, "i"), LONE = new RegExp(`^[(\\-−–+]*(${CUR})[-−–]?$`, "i");
+const DOT = (c) => ({ usd: "$", eur: "€", gbp: "£", chf: "CHF ", kr: "kr ", "kr.": "kr " })[c.toLowerCase()] || (/[$€£¥]/.test(c) ? c : "₹");
 /** Indian digits as 0 to 9, one for one, so that places in the text stay the same. */
 const digits = (s) => s.replace(/[\u0966-\u0D6F]/g, (c) => (/\p{Nd}/u.test(c) ? (c.charCodeAt(0) & 127) - 102 : c));
 /** A printed amount -> {v: paise, sign, mark: "dr" | "cr", cur, int, dec, comma, pct}, {bad: why, guess} when it is not written soundly, null when it is no amount. */
@@ -147,7 +148,7 @@ export function addup({ box, scr, langs, textOf, goto, layout, at, leave }) {
   async function numbersOf(i, how, onProgress) {
     if (!how && read.has(i)) return read.get(i); const me = run, p = await page(i), t = !how && at().scans ? await textOf(i) : null;
     const r = t ? { items: t.its, scanned: t.scanned, vp: t.vp, pics: [] } : await readPage(p.pg, { ocr: how || "off", langs: langs.value, onProgress }).then((x) => ({ items: x.items, scanned: x.scanned, needs: x.needs, page: x.page, vp: x.page.getViewport({ scale: 1 }), pics: x.scanned ? [] : x.draw.pics }));
-    if (me !== run) return null; r.page ||= p.pg; r.ns = numbers(r.items, r.scanned); for (const n of r.ns) n.r = flat(r.vp, [n.x, n.y, n.x2, n.y2]); r.tried = how; read.set(i, r); return r;
+    if (me !== run) return null; r.page ||= p.pg; const sty = styleOf(r.items.map((x) => x.s)); r.ns = numbers(sty.dec === "," ? r.items.map((x) => ({ ...x, s: pointed(x.s, { ...sty, sym: false }) })) : r.items, r.scanned); for (const n of r.ns) n.r = flat(r.vp, [n.x, n.y, n.x2, n.y2]); r.tried = how; read.set(i, r); return r;
   }
   const mid = (r) => [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2], has = (b, [x, y]) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3], cross = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1])), area = (a) => (a[2] - a[0]) * (a[3] - a[1]) || 1;
 

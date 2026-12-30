@@ -54,6 +54,12 @@ export const breadth = (s) => s.length + (s.match(/[\u3001-\u30FF\p{Script=Han}\
 /* ---------- Right to left ---------- */
 const R = /[\u0590-\u065F\u066A-\u06EF\u06FA-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/, RG = new RegExp(R, "g");
 export const hasRtl = (s) => R.test(s);
+/** Does the line start from the right? Its first letter says so, as in every browser with dir="auto". */
+export const startsRtl = (s) => R.test(/\p{L}/u.exec(s)?.[0] || "");
+/** The paper people have: Letter in the United States, Canada, Mexico, the Philippines and the other countries that use it, A4 everywhere else. The language alone is not enough, as many browsers elsewhere say en-US. */
+export const paperHere = () => { try { return /^(US|CA|MX|PH|CO|CL|VE|CR|GT|PA|SV|DO|NI|PR)$/.test(new Intl.Locale(navigator.language).region || "") && /^(America|US|Canada)\/|^Pacific\/Honolulu|^Asia\/Manila/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "letter" : "a4"; } catch { return "a4"; } };
+/** Is this browser in India? By its clock or its language. */
+export const inIndia = () => { try { return /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) || /-IN\b/i.test(navigator.language); } catch { return true; } };
 export const isRtl = (s) => { const n = s.match(RG)?.length || 0; return n > 0 && n > (s.match(/\p{L}/gu)?.length || 0) * 0.5; };
 /** Unseen signs that only steer the direction. */
 export const undirected = (s) => s.replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, "");

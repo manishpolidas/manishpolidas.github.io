@@ -1,9 +1,10 @@
 // Shelf price labels: goods from Shop billing (only read) or from a pasted list, many on one sheet, in the size of the person's own label paper.
 // Certificates for a class (cert.js) draws the letters, on screen and in the PDF. Here are the reader for lists of goods, the layout of one label and the places on the sheet.
 // A price is printed the way it is written. A label without a price is never made: those goods are asked about first.
-import { L, el, out, savePdf, openLib, download, tick, plural, uid, UserError } from "./core.js";
+import { L, el, out, savePdf, openLib, download, inIndia, paperHere, tick, plural, uid, UserError } from "./core.js";
 import { dropzone, fields, meter, results, busy, dialog } from "./ui.js";
 import { button, choice } from "./kit.js";
+import { dot } from "./repeat.js";
 import { FONT, TALL, HINDI, clean, cut, start, needHindi, plain, wide, lacks, gridOf, paint, makePdf } from "./cert.js";
 
 const KEY = "pb-labels", SHOP = "pb-pos", ROWS = 3000, MOST = 10000, MM = 72 / 25.4, INK = "#111111", { min, max, ceil, floor, round } = Math, clamp = (v, a, b) => min(b, max(a, v));
@@ -13,12 +14,12 @@ const many = (n, w) => `${n.toLocaleString("en-IN")} ${w}${n === 1 ? "" : "s"}`,
 const ZERO = /[0०০੦૦୦௦౦೦൦]/gu, SCI = /\dE\+?\d/i;
 /** False for an empty cell, a dash, an error, zero, or a number below zero. */
 const priced = (t) => { t = clean(t); return /\p{Nd}/u.test(t.replace(ZERO, "")) && !/^[^\p{Nd}]*[-–−(]\s*(₹|rs\.?)?\s*\p{Nd}/iu.test(t) && !SCI.test(t) && !/^#/.test(t); };
-const BARE = /^\p{Nd}[\p{Nd},]*(?:\.\p{Nd}+)?\s*(?:\/-?)?(?:\s*(?:\/|per )\s*[\p{L}\p{Nd}][^₹$€£]*)?$/iu, money = (t) => /^(?:₹|rs\.?|inr)?\s*\p{Nd}[\p{Nd},]*(?:\.\p{Nd}+)?\s*(?:\/-?)?$/iu.test(clean(t));
+const BARE = /^\p{Nd}[\p{Nd},]*(?:\.\p{Nd}+)?\s*(?:\/-?)?(?:\s*(?:\/|per )\s*[\p{L}\p{Nd}][^₹$€£]*)?$/iu, money = (t) => /^(?:₹|rs\.?|inr|[$€£¥₩₱₺₫฿]|r\$|chf|kr|zł|aed|sar|usd|eur|gbp)?\s*\p{Nd}[\p{Nd},]*(?:\.\p{Nd}+)*(?:,\p{Nd}{1,2})?\s*(?:\/-?|[$€£¥₩₱₺₫฿]|chf|kr|zł|aed|sar|usd|eur|gbp)?$/iu.test(clean(t));
 /** With the rupee sign in front, unless the price says its own currency or is more than one number. */
 const rupee = (t, on) => (on && BARE.test(t) ? "₹" + t : t);
 /** The same price written in two ways is one price. */
 const same = (t) => { t = clean(t).toLowerCase(); return money(t) ? t.replace(/[^\p{Nd}.]/gu, "").replace(/^\.+/, "").replace(/(\.\p{Nd}*?)0+$/u, "$1").replace(/\.$/, "") : t; };
-const value = (t) => { const m = /\p{Nd}[\p{Nd},]*(?:\.\p{Nd}+)?/u.exec(clean(t)); return m && money(t) ? +m[0].replace(/,/g, "") : NaN; };
+const value = (t) => { const m = /\p{Nd}[\p{Nd},]*(?:\.\p{Nd}+)?/u.exec(clean(t)); return m && money(t) ? +dot(/\p{Nd}[\p{Nd}.,]*/u.exec(clean(t))[0]) : NaN; };
 /** A price that Shop billing keeps as a number. It shows 12.5 as 12.50, and so do we. */
 const saved = (n) => { const s = String(n ?? ""); return /^\d+\.\d$/.test(s) ? s + "0" : s; };
 
@@ -30,7 +31,7 @@ const HEAD = {
 }, ROLE = { name: "The name", price: "The price", mrp: "The MRP", size: "The size or pack", code: "The code", n: "How many labels" };
 const QTY = /^(qty\.?|quantity|stock|pieces|pcs\.?|nos\.?|मात्रा)$/i, SNO = /^(s\.? ?no\.?|sr\.? ?(no\.?)?|sl\.? ?(no\.?)?|serial( no\.?)?|#|no\.|क्र\.?( ?सं\.?)?|क्रमांक)$/i, TOTAL = /^((grand|sub) ?)?total:?$|^(कुल|योग)( योग)?$/i;
 const UNIT = /^[\p{Nd}.x×* ]*\s*(kgs?|kilo|g|gms?|grams?|mg|ml|l|lt|ltrs?|lit(er|re)s?|pcs?|pieces?|nos?|pack|packets?|pkt|box|dozen|doz|m|cm|mm|inch|किलो|किग्रा|ग्राम|लीटर|मिली|पीस)\.?$/iu, HEAD1 = /^(?:₹|rs\.?|inr)?\s*\d{1,3}$/i, MIDDLE = /^\d{2,3}$/, LAST3 = /^\d{3}(?:\.\d+)?\s*(?:\/-)?$/;
-const TAIL = /^(.*?\S)(?:\s+[-–—:=@]?\s*|\s*[:=@]\s*)((?:₹|rs\.?|inr)?\s*\p{Nd}[\p{Nd},]*(?:\.\p{Nd}+)?\s*(?:\/-)?)$/iu, long = (r) => { let n = r.length; while (n && !r[n - 1]) n--; return n; };
+const TAIL = /^(.*?\S)(?:\s+[-–—:=@]?\s*|\s*[:=@]\s*)((?:₹|rs\.?|inr|[$€£¥₩₱₺₫฿]|r\$|chf|kr|zł|aed|sar|usd|eur|gbp)?\s*\p{Nd}[\p{Nd},]*(?:\.\p{Nd}+)*(?:,\p{Nd}{1,2})?\s*(?:\/-|[$€£¥₩₱₺₫฿]|chf|kr|zł|aed|sar|usd|eur|gbp)?)$/iu, long = (r) => { let n = r.length; while (n && !r[n - 1]) n--; return n; };
 /** Ways to put amounts such as 1,250 together again after the commas of a list cut them, so that r gets n parts. */
 function joins(r, n) {
   const res = [], go = (i, done) => { if (res.length > 1) return; if (i === r.length) { if (done.length === n) res.push(done); return; } go(i + 1, [...done, r[i]]); if (HEAD1.test(r[i])) for (let j = i + 1; j < r.length; j++) { if (LAST3.test(r[j])) go(j + 1, [...done, r.slice(i, j + 1).join(",")]); if (!MIDDLE.test(r[j])) break; } };
@@ -119,14 +120,14 @@ function lay(o, look, w, h) {
 }
 
 /* ---------- The sheet, in millimetres ---------- */
-const A4 = [210, 297], EDGE = 8, SPOT = { w: "Label width", h: "Label height", nx: "Labels across", ny: "Labels down", top: "Top margin", left: "Left margin", gx: "Gap between labels, across", gy: "Gap between labels, down", pw: "Paper width", ph: "Paper height" }, WHOLE = ["nx", "ny"], MUST = ["w", "h", "nx", "ny", "top", "left"];
+const A4 = [210, 297], PLAIN = paperHere() === "letter" ? [215.9, 279.4, "Letter"] : [...A4, "A4"], nameOf = (w, h) => (w === 215.9 && h === 279.4 ? "Letter" : w === 210 && h === 297 ? "A4" : ""), EDGE = 8, SPOT = { w: "Label width", h: "Label height", nx: "Labels across", ny: "Labels down", top: "Top margin", left: "Left margin", gx: "Gap between labels, across", gy: "Gap between labels, down", pw: "Paper width", ph: "Paper height" }, WHOLE = ["nx", "ny"], MUST = ["w", "h", "nx", "ny", "top", "left"];
 const num = (s) => (/^\s*\d{1,4}([.,]\d{1,3})?\s*(mm)?\s*$/i.test(s) ? parseFloat(String(s).replace(",", ".")) : NaN), mm = (n) => String(round(n * 100) / 100);
 /** Typed sizes -> {g: the sheet, bad: what is wrong with it, field, wait: sizes still to be typed}. */
 function sheetOf(own, plainOn) {
   const v = {}, req = plainOn ? ["w", "h"] : [...MUST, "gx", "gy", "pw", "ph"], fail = (bad, field, g) => ({ bad, field, g });
   const wait = req.filter((k) => !clean(own[k]) && !["gx", "gy"].includes(k)); for (const k of req) { if (!clean(own[k])) { v[k] = NaN; continue; } v[k] = num(own[k]); if (Number.isNaN(v[k]) || (WHOLE.includes(k) && !Number.isInteger(v[k]))) return fail(`${SPOT[k]}: type ${WHOLE.includes(k) ? "a whole number, such as 3" : "a number of millimetres, such as 38 or 38.1"}.`, k); }
   if (wait.length) return { wait }; if (!plainOn) for (const k of ["gx", "gy"]) if (Number.isNaN(v[k])) v[k] = 0; if (v.w < 12) return fail("Label width: a label needs at least 12 mm for a price.", "w"); if (v.h < 8) return fail("Label height: a label needs at least 8 mm for a price.", "h");
-  if (plainOn) { const [pw, ph] = A4, nx = floor((pw - EDGE * 2 + 1e-6) / v.w), ny = floor((ph - EDGE * 2 + 1e-6) / v.h); if (!nx) return fail(`Label width: at most ${pw - EDGE * 2} mm fits on A4 with a margin.`, "w"); if (!ny) return fail(`Label height: at most ${ph - EDGE * 2} mm fits on A4 with a margin.`, "h"); return { g: { pw, ph, w: v.w, h: v.h, nx, ny, gx: 0, gy: 0, left: (pw - nx * v.w) / 2, top: (ph - ny * v.h) / 2, cut: true } }; }
+  if (plainOn) { const [pw, ph, its] = PLAIN, nx = floor((pw - EDGE * 2 + 1e-6) / v.w), ny = floor((ph - EDGE * 2 + 1e-6) / v.h); if (!nx) return fail(`Label width: at most ${mm(pw - EDGE * 2)} mm fits on ${its} with a margin.`, "w"); if (!ny) return fail(`Label height: at most ${mm(ph - EDGE * 2)} mm fits on ${its} with a margin.`, "h"); return { g: { pw, ph, w: v.w, h: v.h, nx, ny, gx: 0, gy: 0, left: (pw - nx * v.w) / 2, top: (ph - ny * v.h) / 2, cut: true } }; }
   for (const k of ["pw", "ph"]) if (v[k] < 12 || v[k] > 1000) return fail(`${SPOT[k]}: use a size from 12 to 1,000 mm.`, k); for (const k of WHOLE) if (v[k] < 1 || v[k] > 60) return fail(`${SPOT[k]}: use a number from 1 to 60.`, k);
   const W = v.left + v.nx * v.w + (v.nx - 1) * v.gx, H = v.top + v.ny * v.h + (v.ny - 1) * v.gy; if (W > v.pw + 0.02) return fail(`${many(v.nx, "label")} across ${v.nx === 1 ? "needs" : "need"} ${mm(W)} mm with the left margin. The paper is ${mm(v.pw)} mm wide.`, "nx", v); if (H > v.ph + 0.02) return fail(`${many(v.ny, "label")} down ${v.ny === 1 ? "needs" : "need"} ${mm(H)} mm with the top margin. The paper is ${mm(v.ph)} mm high.`, "ny", v); return { g: v };
 }
@@ -151,7 +152,7 @@ const shopItems = () => { try { const v = JSON.parse(localStorage.getItem(SHOP))
 /* ---------- The page ---------- */
 function mount(root) {
   const v0 = stored(), kb = (t, fn, at) => button(t, fn, ".ghost.small", at), m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), say = (n, t) => { n.hidden = !t; if (n.textContent !== (t || "")) n.textContent = t || ""; };
-  const look = { price: PRICE[v0.look?.price] ? v0.look.price : "m", ...Object.fromEntries(["mrp", "unit", "code", "sign"].map((k) => [k, v0.look?.[k] !== false])) };
+  const look = { price: PRICE[v0.look?.price] ? v0.look.price : "m", ...Object.fromEntries(["mrp", "unit", "code"].map((k) => [k, v0.look?.[k] !== false])), sign: v0.look?.sign ?? inIndia() };
   let papers = papersIn(v0), now = v0.now === "own" || papers.some((p) => p.id === v0.now) ? v0.now : "plain", flat0 = { w: "64", h: "34", ...Object.fromEntries(Object.entries(typed(v0.plain, ["w", "h"])).filter(([, x]) => x)) }, own = { gx: "0", gy: "0", pw: "210", ph: "297", ...Object.fromEntries(Object.entries(typed(papers.find((p) => p.id === now) || v0.own, KS)).filter(([, x]) => x)) };
   let from = shopItems().length ? "shop" : "list", ready = false, working = false, R = { items: [], cols: [], role: {}, notes: [] }, how = {}, sheets = null, only = null, more = 60, open = "", cur = null, page = 0, startAt = 1, okOdd = "", raf, S = sheetOf(flat0, true);
   /** What was typed about an item stays with it, also when the list is read again. */
@@ -240,7 +241,7 @@ function mount(root) {
   }
 
   /* The paper */
-  function pickNow() { pick.replaceChildren(el("option", { value: "plain", selected: now === "plain" }, "Plain A4, cut by hand"), ...papers.map((p) => el("option", { value: p.id, selected: p.id === now }, p.name)), el("option", { value: "own", selected: now === "own" }, papers.length ? "Another label paper" : "My own label paper")); }
+  function pickNow() { pick.replaceChildren(el("option", { value: "plain", selected: now === "plain" }, `Plain ${PLAIN[2]}, cut by hand`), ...papers.map((p) => el("option", { value: p.id, selected: p.id === now }, p.name)), el("option", { value: "own", selected: now === "own" }, papers.length ? "Another label paper" : "My own label paper")); }
   const saw = (id) => obj(stored().used)[id];
   function choose(id) { now = id; const p = papers.find((x) => x.id === id); if (id !== "plain") { const v = p || { ...typed({}, KS), gx: "0", gy: "0", pw: "210", ph: "297", ...Object.fromEntries(Object.entries(typed(stored().own, KS)).filter(([, x]) => x)) }; for (const k of KS) inp[k].value = own[k] = v[k] || ""; } nm.value = p?.name || ""; startAt = 1; page = 0; hush(); pickNow(); sizes(); keep((s) => { s.now = now; }); }
   function sizes(write) {
@@ -289,7 +290,7 @@ function mount(root) {
 
   /* Making */
   async function work(fn) { if (working) return; working = true; plate.querySelector(".ct-two").inert = true; go.disabled = true; let e, r; try { m.set(0.03, "Getting ready…"); await new Promise((q) => setTimeout(q, 30)); await letters(); r = await fn(); m.done(); } catch (err) { e = err; } working = false; plate.querySelector(".ct-two").inert = false; if (e) m.fail(e); show(); return e ? null : r; }
-  const paperSays = (g) => (g.pw === A4[0] && g.ph === A4[1] ? "A4" : `paper of ${mm(g.pw)} × ${mm(g.ph)} mm`);
+  const paperSays = (g) => (nameOf(g.pw, g.ph) || `paper of ${mm(g.pw)} × ${mm(g.ph)} mm`);
   async function testSheet() { const g = gridNow(); if (!g) return; const r = await work(() => pdfOf(g, "Test sheet for labels", [{ name: "Test" }], () => [], [...Array(g.nx * g.ny).keys()].flatMap((i) => { const [x, y] = spot(g, i), z = min(g.h * MM * 0.3, 14); return [{ d: box(x, y, g.w, g.h), s: "#555555", w: 0.5 }, ...ink(FONT.helv, String(i + 1), z, (x + 2) * MM, (y + 2) * MM + z * 0.75)]; }))); if (r) { download(new Blob([r], { type: "application/pdf" }), "label test sheet.pdf"); tell(said3, `The test sheet is saved. Print it on ${paperSays(g)} at 100%.`); } testB.focus(); }
   async function settle() {
     if (from === "list" && R.example) { await dialog("How should the list be read?", el("p", {}, `${R.example.join(",")} can be one price or two. Say which it is, above the items.`), [{ label: "Show me" }]); [...notes.children].find((n) => /one price/.test(n.textContent))?.querySelector("button").focus(); return false; }

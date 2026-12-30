@@ -33,7 +33,7 @@ function page({ url, title, desc, body, ld = [], cls = "", nav = "", script = ""
 // [[tool-id]] in an answer becomes the name of that tool, on its page as a link.
 const says = (s, on) => s.replace(/\[\[([a-z0-9-]+)\]\]/g, (_, id) => { const t = tools.find((x) => x.id === id); if (!t) throw new Error("No such tool: " + id); return on ? link(t) : t.name; }).replace(on ? /[\u0900-\u097f]+/g : /$^/, '<span lang="hi">$&</span>');
 // These follow the rules of one country, so the card says it.
-const india = new Set(["number-cover", "gst-invoice", "gst-filing-prep", "upi-card"]);
+const india = new Set(["number-cover", "gst-invoice", "gst-filing-prep", "upi-card", "pos-billing"]);
 const card = (t) => `<li><a href="${B}${t.id}/" data-t="${t.id}">${icon(t.icon)}<span><b>${e(t.name)}</b><span>${india.has(t.id) ? "For India. " : ""}${e(t.desc)}</span></span></a></li>`;
 const org = { "@type": "WebSite", name: "PDFBachat", url: U };
 // Home: papers on the desk, tools in the tray, every other tool in a drawer below

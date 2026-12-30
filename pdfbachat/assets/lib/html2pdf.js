@@ -1,8 +1,8 @@
 // HTML to PDF: the browser lays the page out in a sealed iframe, then the result is walked and redrawn as real PDF text, lines and pictures.
 import { grouped, unseenCode, unseenFont } from "./unseen.js";
-import { L, FAM, undirected, stdFont, savePdf, drawLine, measure, embedPic, loadImage, tick, UserError } from "./core.js";
+import { L, FAM, hasRtl, startsRtl, paperHere, undirected, stdFont, savePdf, drawLine, measure, embedPic, loadImage, tick, UserError } from "./core.js";
 
-const PX = 0.75, EPS = 0.6;
+const PX = 0.75, EPS = 0.6, FLIP = { "(": ")", ")": "(", "[": "]", "]": "[", "{": "}", "}": "{", "<": ">", ">": "<", "«": "»", "»": "«", "‹": "›", "›": "‹" };
 const f2 = (v) => String(Math.round(v * 100) / 100), f4 = (v) => String(Math.round(v * 1e4) / 1e4);
 export const DOC_CSS = `body{font:11pt/1.45 ${FAM.sans[4]};color:#111}h1,h2,h3,h4,h5,h6{line-height:1.2;margin:1.1em 0 .4em}h1{font-size:22pt}h2{font-size:16pt}h3{font-size:13pt}h4,h5,h6{font-size:11pt}
 p,ul,ol,dl,blockquote,pre,table,figure{margin:0 0 .75em}ul,ol{padding-left:1.8em}li{margin:.15em 0}li>ul,li>ol{margin:0}a{color:#0b4fa8}img{height:auto}
@@ -289,7 +289,7 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
   function styleOf(cs) {
     const b = +cs.fontWeight >= 600, i = cs.fontStyle !== "normal", size = parseFloat(cs.fontSize), css = `${i ? "italic " : ""}${cs.fontWeight} ${size}px ${cs.fontFamily}`;
     let a = asc.get(css); if (a == null) asc.set(css, (a = ascent(g, css)));
-    return { font: K.fonts[family(cs.fontFamily) + ((b ? 1 : 0) + (i ? 2 : 0))], size, css, asc: a, col: color(cs.color), cs: cs.color, tt: cs.textTransform, ls: parseFloat(cs.letterSpacing) || 0 };
+    return { font: K.fonts[family(cs.fontFamily) + ((b ? 1 : 0) + (i ? 2 : 0))], size, css, asc: a, col: color(cs.color), cs: cs.color, tt: cs.textTransform, ls: parseFloat(cs.letterSpacing) || 0, rtl: (res.rtl ??= hasRtl(body.textContent)) };
   }
   const deco = (c, o) => { for (const d of c.deco) for (const [k, at] of [["underline", 0.11], ["line-through", -0.28], ["overline", -0.85]]) if (d.l.includes(k)) { const w = Math.max(0.6, o.st.size * 0.055), y = o.y + o.st.size * at; line(c, o.x, y, o.x2, y, w, d.c, "solid"); } };
   function flush() { if (run) { if (run.c.deco.length) deco(run.c, run); run = null; } }
@@ -321,6 +321,16 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
     push(c, { a: top, b: bot, x0: x, x1: x + w, pic: key, c: true, text: true, y, from: here, words: s, em: z, d(oy) { const p = K.pics.get(key); if (!p) return ""; return `q ${f2(p.w)} 0 0 ${f2(-p.h)} ${f2(x - p.dx)} ${f2(y - p.dy + p.h - oy)} cm /${p.name} Do Q\n`; } });
     for (const d of c.deco) deco(c, { st, y, x, x2: x + w });
   }
+  /** Signs in a line of Arabic or Hebrew. Each is put where the browser put it, and a bracket is turned round when the line runs to the left there. */
+  function turned(c, st, n, p, tail) {
+    const at = (i) => { if (i < 0 || i >= n.length) return null; range.setStart(n, i); range.setEnd(n, i + 1); const r = range.getClientRects(); return r[r.length - 1]; }, l = [], back = n.parentElement && win.getComputedStyle(n.parentElement).direction === "rtl";
+    for (let i = p.i; i < p.j; i++) {
+      const r = at(i), ch = SUB[n.data[i]] ?? n.data[i]; if (!r || !r.width || ZW.test(ch)) continue; const near = (q) => q && q.width && Math.abs(q.top - r.top) < 2, a = at(i + 1), b = at(i - 1), meet = (p, q) => near(p) && near(q) && Math.abs(p.right - q.left) < 0.6, left = meet(r, b) || meet(a, r) ? true : meet(b, r) || meet(r, a) ? false : near(a) || near(b) ? (near(a) && a.left < r.left - 0.1) || (near(b) && b.left > r.left + 0.1) : back;
+      l.push({ s: (left && FLIP[ch]) || (K.set.has(ch.codePointAt(0)) ? ch : "?"), r });
+    }
+    l.sort((a, b) => a.r.left - b.r.left); const g = []; for (const q of l) { const z = g[g.length - 1]; if (z && q.r.left - z.x2 < 0.5) { z.s += q.s; z.x2 = q.r.right; } else g.push({ s: q.s, x: q.r.left, x2: q.r.right, r: q.r }); }
+    g.forEach((q, i) => { flush(); word(c, st, q.s + (i === g.length - 1 ? tail : ""), q.x, q.r.top + q.r.height * st.asc, q.x2 - q.x, q.r.top, q.r.bottom); });
+  }
   /** One piece on one line, split where the built-in fonts lack a letter. */
   function piece(c, st, n, i, j, rect, sp) {
     let raw = n.data.slice(i, j), parts = [], q = i;
@@ -330,6 +340,7 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
       let s = n.data.slice(p.i, p.j);
       if (st.tt !== "none") s = st.tt === "uppercase" ? s.toUpperCase() : st.tt === "lowercase" ? s.toLowerCase() : st.tt === "capitalize" ? s.replace(/^\P{L}*\p{L}/u, (t) => t.toUpperCase()) : s;
       const y = r.top + r.height * st.asc, tail = m === parts.length - 1 ? sp : "";
+      if (p.ok && st.rtl && /[^\p{L}\p{N}]/u.test(s)) return turned(c, st, n, p, tail);
       if (p.ok) { s = [...s].map((x) => SUB[x] ?? (ZW.test(x) ? "" : x)).join("").replace(/./gu, (x) => (K.set.has(x.codePointAt(0)) ? x : "?")); if (s) word(c, st, s + tail, r.left, y, r.width, r.top, r.bottom); }
       else textPic(c, st, s, r.left, y, r.width, r.top, r.bottom);
     });
@@ -657,7 +668,7 @@ async function resolvePics(doc, K, idoc, pics, prog) {
         K.unseen.f ||= await unseenFont(doc).catch((e) => (console.warn(e), null));
         const { st } = s, z = st.size, k = Math.min(4, 300 / z), cv = K.cv?.ownerDocument === idoc ? K.cv : (K.cv = idoc.createElement("canvas"));
         let g = (K.cg = cv.getContext("2d", { willReadFrequently: true }));
-        const set = () => { g.font = st.css.replace(/([\d.]+)px/, (m, v) => v * k + "px"); if (st.ls && "letterSpacing" in g) g.letterSpacing = st.ls * k + "px"; };
+        const set = () => { g.font = st.css.replace(/([\d.]+)px/, (m, v) => v * k + "px"); if (st.ls && "letterSpacing" in g) g.letterSpacing = st.ls * k + "px"; if (startsRtl(s.text)) { g.direction = "rtl"; g.textAlign = "left"; } };
         set(); const w = g.measureText(s.text).width; cv.width = Math.min(8000, Math.ceil(w + z * k * 0.4)); cv.height = Math.ceil(z * k * 2); set();
         g.fillStyle = `rgb(${st.col.slice(0, 3).map((v) => Math.round(v * 255))})`; g.fillText(s.text, z * k * 0.2, z * k * 1.35);
         Object.assign(p, { ref: embedCanvas(doc, P, cv, g), w: cv.width / k, h: cv.height / k, dx: z * 0.2, dy: z * 1.35 });
@@ -752,7 +763,7 @@ export async function htmlToPdf(html, o = {}) {
 export const SIZES = { a4: [595.28, 841.89], letter: [612, 792], legal: [612, 1008], a3: [841.89, 1190.55], a5: [419.53, 595.28] };
 const SIZE_NAMES = [["a4", "A4"], ["letter", "Letter"], ["legal", "Legal"], ["a3", "A3"], ["a5", "A5"]], MARGINS = { none: 0, narrow: 28.35, normal: 56.7, wide: 85 };
 /** o: {size, orient: false | "auto" | "portrait", margin, doc: true offers what the file says, numbers} */
-export const pageOpts = ({ size = "a4", orient = "portrait", margin = "normal", doc = false, numbers = false } = {}) => [
+export const pageOpts = ({ size = paperHere(), orient = "portrait", margin = "normal", doc = false, numbers = false } = {}) => [
   { id: "size", label: "Page size", type: "select", def: doc ? "doc" : size, options: [...(doc ? [["doc", "As in the file"]] : []), ...SIZE_NAMES] },
   ...(orient ? [{ id: "orient", label: "Page direction", type: "select", def: orient, options: [...(orient === "auto" ? [["auto", "Automatic"]] : []), ["portrait", "Portrait"], ["landscape", "Landscape"]], show: (v) => v.size !== "doc" }] : []),
   { id: "margin", label: "Margins", type: "select", def: doc ? "doc" : margin, options: [...(doc ? [["doc", "As in the file"]] : []), ["none", "None"], ["narrow", "Narrow, 1 cm"], ["normal", "Normal, 2 cm"], ["wide", "Wide, 3 cm"]] },

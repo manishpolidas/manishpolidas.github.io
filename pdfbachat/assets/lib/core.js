@@ -1,6 +1,6 @@
 // Shared helpers. Everything runs in the tab: no file ever leaves the device.
 import { check, inJob, onStop, stopping, until } from "./stop.js";
-import { LANGS, asDrawn, breadth, cjk, glue, hasRtl, isRtl, langName, langOptions, langOrder, langStart, readOrder, undirected, undrawn, unspace } from "./langs.js";
+import { LANGS, asDrawn, breadth, cjk, glue, hasRtl, isRtl, langName, langOptions, langOrder, langStart, readOrder, startsRtl, undirected, undrawn, unspace } from "./langs.js";
 export * from "./langs.js";
 const V = new URL("../vendor/", import.meta.url).href;
 const once = (f) => { let p; return () => (p ||= f()); };
@@ -288,12 +288,14 @@ export function encodable(font, s) {
   for (const ch of s) if (!set.has(ch.codePointAt(0))) return false;
   return true;
 }
+/** Arabic and Hebrew lines run from the right, so that their full stop and brackets stand where they belong. x stays the left end. */
+const facing = (g, t) => { if (startsRtl(t)) { g.direction = "rtl"; g.textAlign = "left"; } };
 export function textPic(text, { size: sz, fam = "sans", bold, italic, color = "#000000", k = 4 }) {
   const c = el("canvas"), f = `${italic ? "italic " : ""}${bold ? "bold " : ""}${sz * k}px ${FAM[fam][4]}`;
-  let g = c.getContext("2d"); g.font = f;
+  let g = c.getContext("2d"); g.font = f; facing(g, text);
   const w = Math.max(1, Math.ceil(g.measureText(text).width + sz * k * 0.1));
   c.width = Math.min(w, 8000); c.height = Math.ceil(sz * k * 1.6);
-  g = c.getContext("2d"); g.font = f; g.fillStyle = color; g.textBaseline = "alphabetic";
+  g = c.getContext("2d"); g.font = f; facing(g, text); g.fillStyle = color; g.textBaseline = "alphabetic";
   g.fillText(text, 0, sz * k * 1.15);
   return { canvas: c, w: c.width / k, h: c.height / k, base: c.height / k - sz * 1.15 };
 }

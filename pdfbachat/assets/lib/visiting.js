@@ -1,7 +1,7 @@
 // Visiting cards: one card is filled in, the sheet repeats it. Marks to cut along stand in the margin of the paper, never on a card.
 // Certificates (cert.js) draws the letters on screen and in the PDF from one list of items. Shelf price labels (labels.js) has the card papers people saved and the places on a sheet.
 // Every word is printed as it was typed. Nothing is cut off: long words get a second line, then smaller letters. The card is kept only if the person asks for it.
-import { L, el, out, openLib, savePdf, download, loadImage, uid, undirected, UserError } from "./core.js";
+import { L, el, out, openLib, savePdf, download, loadImage, paperHere, uid, undirected, UserError } from "./core.js";
 import { field, meter, results, trackLate, busy } from "./ui.js";
 import { button, choice, tool } from "./kit.js";
 import { FONT, TALL, RTL, HINDI, clean, cut, start, needHindi, wide, lacks, picOf, shot, paint, makePdf, safe } from "./cert.js";
@@ -12,7 +12,7 @@ const KEY = "pb-visiting", INK = "#111111", SOFT = "#444444", GHOST = "#767676",
 const TEXT = { n: ["Name", "Your name", 80], w: ["What you do", "Such as electrician", 80], p: ["Phone", "Your number", 60, "tel"], x: ["One more line", "Opening hours, a second language", 120], co: ["Company", "", 80], p2: ["Second phone", "", 60, "tel"], em: ["Email", "", 100, "email"], web: ["Web page", "", 120, "url"], ad: ["Address", "", 240, "area"], ft: ["A line at the foot", "", 120] };
 const FIRST = ["n", "w", "p", "x"], LOOKS = { plain: "Plain", line: "Line", block: "Block", mid: "Middle" }, COLORS = { blue: ["Blue", "#1D4E9E"], green: ["Green", "#1C6B45"], red: ["Red", "#A8202E"], purple: ["Purple", "#5B2C83"], teal: ["Teal", "#0B6470"], brown: ["Brown", "#8A4513"], black: ["Black", INK] };
 const SHEETS = { a4: ["A4", 210, 297], letter: ["Letter", 215.9, 279.4] }, SIZES = { eu: ["85 × 55 mm", 85, 55], us: ["3.5 × 2 inches", 88.9, 50.8], jp: ["91 × 55 mm", 91, 55], own: ["My own"] }, EDGE = 8, PAD = 5 * MM, CODE = 20, LEAST = 7;
-const here = () => { try { return /^(US|CA)$/.test(new Intl.Locale(navigator.language).region || "") && /^(America|US|Canada)\/|^Pacific\/Honolulu/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "letter" : "a4"; } catch { return "a4"; } }, usual = (sheet) => (sheet === "letter" ? "us" : "eu");
+const here = paperHere, usual = (sheet) => (sheet === "letter" ? "us" : "eu");
 const many = (n, w) => `${n.toLocaleString()} ${w}${n === 1 ? "" : "s"}`, listed = (v) => (v.length < 2 ? v.join("") : `${v.slice(0, -1).join(", ")} and ${v[v.length - 1]}`);
 
 /* ---------- Words into lines, in points ---------- */

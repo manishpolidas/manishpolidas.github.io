@@ -513,7 +513,7 @@ export function csvRows(text, delim) {
   while (rows.length && rows[rows.length - 1].every((c) => !c.trim())) rows.pop();
   return rows;
 }
-export const isNumber = (s) => /^\s*[-+(]?\s*(?:₹|Rs\.?|INR|[$€£])?\s*[-+]?\d[\d,]*(\.\d+)?\s*%?\)?\s*$/.test(s);
+export const isNumber = (s) => /^\s*[-+(]?\s*(?:₹|Rs\.?|INR|[$€£¥])?\s*[-+]?\d[\d,]*(?:\.\d+)?\s*(?:%|[$€£¥])?\)?\s*$|^\s*[-+(]?\s*[€£$]?\s*[-+]?\d{1,3}(?:[.\u00a0\u202f ]\d{3})*,\d+\s*(?:%|[€£$])?\)?\s*$/.test(s);
 
 /* ---------- PowerPoint ---------- */
 /** Where text may go inside shapes that are not boxes: top right bottom left. */

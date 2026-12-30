@@ -2,13 +2,13 @@
 // Part of the GST invoice page (business.js), which lends its business details, customers, tax sums and saving. Challans are kept beside the invoices as "chal", which is only there once one was made.
 import { el, out, esc, plural, tick, uid, UserError } from "./core.js";
 import { fields, results, meter, busy, dialog } from "./ui.js";
-import { nextNo, taken } from "./repeat.js"; // what is exported besides NAME, fits and challans is for order.js
+import { dot, nextNo, taken } from "./repeat.js"; // what is exported besides NAME, fits and challans is for order.js
 
 export const NAME = "Delivery challan";
 const COPIES = ["Copy for the receiver", "Copy for the transporter", "Copy for us"], BILLS = /^(Tax invoice|Bill of supply|Export invoice)$/, WHY = ["Sale", "Job work", "On approval", "Return", "Other"];
 export const real = (d) => /^\d{4}-\d\d-\d\d$/.test(d || "") && !isNaN(Date.parse(d)), str = (v) => (v == null ? "" : String(v)), low = (v) => str(v).trim().toLowerCase();
 /** What was typed as a number. NaN when it is not one, so that "12 boxes" is asked about and never read as 12. */
-export const num = (v) => { const t = str(v).replace(/[,\s]/g, ""); return /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; }, val0 = (v) => num(v) || 0;
+export const num = (v) => { const t = dot(v); return /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; }, val0 = (v) => num(v) || 0;
 export const fits = (l) => Array.isArray(l) && l.every((c) => c && typeof c === "object" && typeof c.no === "string" && real(c.date) && Array.isArray(c.items) && c.items.every((i) => i && typeof i === "object"));
 
 /* ---------- The paper ---------- */

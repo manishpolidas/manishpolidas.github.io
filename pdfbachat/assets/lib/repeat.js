@@ -67,7 +67,9 @@ export function moveText(text, src, by) {
 
 /* ---------- The panel ---------- */
 const good = (r) => r.full && typeof r.full === "object" && Array.isArray(r.full.items) && r.full.items.length > 0 && r.full.items.every((i) => i && typeof i === "object") && real(r.date);
-const num = (v) => Math.max(0, parseFloat(String(v ?? "").replace(/,/g, "")) || 0), str = (v) => (v == null ? "" : String(v));
+/** A typed number with a point before the part below one: "12,5" and "1.234,50" have a decimal comma, in "1,234" and "1,25,000" the commas only group. */
+export const dot = (v) => { const t = String(v ?? "").replace(/\s/g, ""); return /^(\d{1,3}(\.\d{3})+|\d+),\d{1,2}$|^0,\d+$/.test(t) ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, ""); };
+const num = (v) => Math.max(0, parseFloat(dot(v)) || 0), str = (v) => (v == null ? "" : String(v));
 /** k: everything business.js lends. Gives back { box, res, refresh }. */
 export function repeater(k) {
   const { s, inr, dmy } = k, wide = matchMedia("(min-width:900px)");

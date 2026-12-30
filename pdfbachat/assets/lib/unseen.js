@@ -1,6 +1,6 @@
 // Words that can be found and copied, where letters are drawn as pictures: the same words lie unseen over the picture, each as wide as it is drawn.
 // The font draws nothing and its codes are the letters themselves. It is written once for each file.
-import { L, el, undirected, asDrawn, hasRtl } from "./core.js";
+import { L, el, undirected, asDrawn, hasRtl, startsRtl } from "./core.js";
 
 /** Letters twice as wide as the others, and the space. Signs above and below other letters (THIN) take hardly any room: some readers count them as nothing. units() has to count as these say. */
 const WIDE = [0x20, 0x20, 250, 0x3001, 0x30ff, 1000, 0x3400, 0x9fff, 1000, 0xac00, 0xd7a3, 1000, 0xd800, 0xdfff, 1000, 0xff01, 0xff60, 1000], THIN = /\p{Mn}/u, BROAD = /[\u3001-\u30ff\u3400-\u9fff\uac00-\ud7a3\uff01-\uff60]|[\ud800-\udbff][\udc00-\udfff]/g;
@@ -58,7 +58,7 @@ const known = new Map();
 export function wordsAt(text, { style = "", fam }) {
   const key = [style, fam, text].join("|"); if (known.has(key)) return known.get(key);
   const t = undirected(text).replace(/\s/g, " "), box = el("span"), node = document.createTextNode(t), range = document.createRange(), l = [];
-  box.style.cssText = `all:initial;position:fixed;left:0;top:-999px;visibility:hidden;white-space:pre;direction:ltr;font:${style} 100px ${fam}`; box.append(node); document.body.append(box);
+  box.style.cssText = `all:initial;position:fixed;left:0;top:-999px;visibility:hidden;white-space:pre;direction:${startsRtl(t) ? "rtl" : "ltr"};font:${style} 100px ${fam}`; box.append(node); document.body.append(box);
   try {
     const x0 = box.getBoundingClientRect().left;
     for (const m of t.matchAll(/\S+/g)) { range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length); const r = range.getBoundingClientRect(); l.push({ s: m[0], x: (r.left - x0) / 100, w: r.width / 100, last: true }); }

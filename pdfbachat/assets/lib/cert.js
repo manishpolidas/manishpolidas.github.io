@@ -1,7 +1,7 @@
 // Certificates for a whole class: paste the names, pick a design, get one page for each person. Every design here is drawn by our own code.
 // A page is a list of plain drawing items in points, y down. The preview (canvas) and the PDF both draw the same list, so they agree.
 // Letters the built-in PDF fonts lack (Hindi and others) are shaped by the browser, traced word by word into outlines, and each word is stored once.
-import { L, FAM, el, out, savePdf, openJs, openLib, render, toBytes, loadImage, download, zipAll, tick, plural, rgbOf, stem, UserError } from "./core.js";
+import { L, FAM, el, out, savePdf, openJs, openLib, render, toBytes, loadImage, download, zipAll, tick, plural, rgbOf, startsRtl, stem, UserError } from "./core.js";
 import { dropzone, fields, meter, results, busy, toast, dialog } from "./ui.js";
 import { button, choice } from "./kit.js";
 
@@ -71,11 +71,12 @@ function trace(a, W, H) {
   }
   return rings;
 }
+const facing = (g, t) => { if (startsRtl(t)) { g.direction = "rtl"; g.textAlign = "left"; } };
 /** One shaped word: {ops, k} where k turns its units into a size of 1, or a small picture for an emoji. */
 function glyph(f, t, line) {
   const key = css(f, line, 1) + "|" + t; let g = glyphs.get(key); if (g) return g;
   ruler.fontKerning = "auto"; ruler.font = css(f, line, 100); const m = ruler.measureText(t), l = max(0, m.actualBoundingBoxLeft) / 100, r = max(m.width, m.actualBoundingBoxRight) / 100, up = max(0.2, m.actualBoundingBoxAscent / 100), dn = max(0.1, m.actualBoundingBoxDescent / 100), em = min(160, 7000 / (l + r + 0.1)), pad = 3;
-  const c = el("canvas", { width: ceil((l + r) * em) + pad * 2, height: ceil((up + dn) * em) + pad * 2 }), q = c.getContext("2d", { willReadFrequently: true }), ox = pad + l * em, oy = pad + up * em; q.fontKerning = "auto"; q.font = css(f, line, em); q.fillText(t, ox, oy);
+  const c = el("canvas", { width: ceil((l + r) * em) + pad * 2, height: ceil((up + dn) * em) + pad * 2 }), q = c.getContext("2d", { willReadFrequently: true }), ox = pad + l * em, oy = pad + up * em; q.fontKerning = "auto"; q.font = css(f, line, em); facing(q, t); q.fillText(t, ox, oy);
   if (EMOJI.test(t)) g = { pic: picOf(c), k: 1 / em, x: -ox, y: -oy };
   else { const s = []; for (const p of trace(q.getImageData(0, 0, c.width, c.height).data, c.width, c.height)) s.push(p.map(([x, y], i) => `${+(x - ox).toFixed(1)} ${+(y - oy).toFixed(1)} ${i ? "l" : "m"}`).join(" ") + " h"); g = { ops: s.length ? s.join("\n") + "\nf*" : "", k: 1 / em, box: [-ox, -oy, c.width - ox, c.height - oy].map(ceil) }; }
   g.id = glyphs.size; glyphs.set(key, g); return g;
@@ -262,7 +263,7 @@ function paint(g, items, d, k) {
     else {
       g.save(); g.translate(i.x, i.y); g.scale(i.z / 100, i.z / 100); g.fillStyle = i.c; g.font = css(i.f, i.t, 100);
       if (plain(i.f, i.t)) { g.fontKerning = "none"; if (i.ls) { let x = 0; for (const c of i.t) { g.fillText(c, x, 0); x += (std[i.f.id].w(c) + i.ls) * 100; } } else { const w = g.measureText(i.t).width; if (w) g.scale((wide(i.f, i.t) * 100) / w, 1); g.fillText(i.t, 0, 0); } }
-      else { g.fontKerning = "auto"; let x = 0; for (const p of pieces(i.t, i.ls)) { g.fillText(p, x, 0); x += g.measureText(p).width + i.ls * 100; } } g.restore();
+      else { g.fontKerning = "auto"; facing(g, i.t); let x = 0; for (const p of pieces(i.t, i.ls)) { g.fillText(p, x, 0); x += g.measureText(p).width + i.ls * 100; } } g.restore();
     }
   }
 }

@@ -1,7 +1,7 @@
 // Emergency card: whom to call on the front, health facts on the back. 85 x 54 mm when folded, one side of A4.
 // Every fact is printed as it was typed. Nothing is filled in by itself, completed or corrected. A tap on “Use my details” fills empty lines (details-offer.js). An odd phone number is only pointed out.
 // Health information: kept (pb-sos, this browser only) only while the person ticks to keep it. Pages are drawn by the code of Certificates for a class (cert.js).
-import { L, el, out, openLib, savePdf, download, plural, UserError } from "./core.js";
+import { L, el, out, openLib, savePdf, download, inIndia, plural, UserError } from "./core.js";
 import { field, meter, results, busy, dialog } from "./ui.js";
 import { button, choice } from "./kit.js";
 import { valueOf } from "./details.js";
@@ -21,7 +21,7 @@ const GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"], PHONES = ["p1
 function phoneNote(t) {
   const s = clean(t); if (!s) return ""; const n = (s.match(/\p{Nd}/gu) || []).length, d = s.replace(/[०-९]/g, (c) => c.charCodeAt(0) - 0x966).replace(/\D/g, ""), plus = /^\(?\+/.test(s), tail = " It is printed as you typed it.";
   if (!n) return "There is no number here." + tail; if (/\p{L}/u.test(s)) return "There are letters in this number. Check it." + tail; const say = (w) => `This number has ${plural(n, "digit")}, which looks too ${w}. Check it.${tail}`;
-  if (plus && !/^\+?91/.test(d)) return n < 8 ? say("short") : n > 15 ? say("long") : ""; const want = plus ? 12 : d[0] === "0" ? 11 : 10; if (n < want) return say("short"); return n > want && !(n === 12 && d.startsWith("91")) && !(n === 11 && d.startsWith("1800")) ? say("long") : "";
+  if ((plus && !/^\+?91/.test(d)) || (!plus && !inIndia())) return n < 8 ? say("short") : n > 15 ? say("long") : ""; const want = plus ? 12 : d[0] === "0" ? 11 : 10; if (n < want) return say("short"); return n > want && !(n === 12 && d.startsWith("91")) && !(n === 11 && d.startsWith("1800")) ? say("long") : "";
 }
 
 /* ---------- Words the card itself prints ---------- */

@@ -1,16 +1,19 @@
 // Chain runner-style tools. Recipes stay in this browser, see steps.js, or are saved as a file by hand, see below. Opened from the desk as workflow/#run=name, it takes the papers and starts by itself.
-import { $, el, L, openLib, savePdf, intake, out, stem, UserError, plural, download } from "./core.js";
-import { dropzone, fields, results, meter, dialog, toast, askPassword, busy, asWords, trackLate } from "./ui.js";
+import { $, el, L, openLib, savePdf, out, stem, UserError, plural, download } from "./core.js";
+import { dropzone, fields, results, meter, dialog, toast, busy, asWords, trackLate, errorText, saveAs, took } from "./ui.js";
 import { load } from "../tool.js";
-import { ACCEPT, OWN, forget, maker, needs, recipes as read, save, show, shown, used } from "./steps.js";
+import { ACCEPT, OWN, forget, maker, needs, pin, pinned, pinsFirst, recipes as read, save, show, shown, used } from "./steps.js";
+import { JOINS, awake, board, naming, rest, through, trial } from "./pile.js";
+import { until } from "./stop.js";
 const own = {
   rotate: { name: OWN.rotate, opts: [{ id: "deg", label: "Turn", type: "select", options: [["90", "Right"], ["180", "Upside down"], ["270", "Left"]] }], each: true, async run({ file, opts }) { const { degrees } = await L.lib(), d = await openLib(file.bytes); for (const p of d.getPages()) p.setRotation(degrees((p.getRotation().angle + +opts.deg) % 360)); return [out(file.name, await savePdf(d))]; } },
   merge: { name: OWN.merge, opts: [], async run({ files }) { const { PDFDocument } = await L.lib(), { carry } = await import("./ops-pages.js"), d = await PDFDocument.create({ updateMetadata: false }); for (const f of files) { const s = await openLib(f.bytes); for (const p of await carry(d, s, s.getPageIndices())) d.addPage(p); } return [out(stem(files[0].name) + "-merged.pdf", await savePdf(d))]; } },
+  name: { name: OWN.name, ...naming },
 };
 const mid = ["compress-pdf", "ocr-pdf", "watermark-pdf", "page-numbers", "header-footer", "bates-numbering", "overlay-pdf", "qr-on-pdf", "resize-pdf", "n-up-pdf", "booklet-pdf", "extract-pages", "remove-blank-pages", "reverse-pdf", "split-pdf", "grayscale-pdf", "dark-mode-pdf", "flatten-pdf", "sanitize-pdf"];
 const end = ["protect-pdf", "pdf-to-jpg", "pdf-to-png", "pdf-to-word", "pdf-to-excel", "pdf-to-text", "pdf-to-markdown"];
 const recipes = { "Ready to email": [["sanitize-pdf"], ["compress-pdf"]], "Marked and locked copy": [["watermark-pdf"], ["compress-pdf"], ["protect-pdf"]], "Clean up a scan": [["remove-blank-pages"], ["ocr-pdf"], ["compress-pdf"]], "Court bundle": [["merge"], ["page-numbers"], ["sanitize-pdf"]],
-  "One file under 1 MB": [["merge"], ["compress-pdf", { mode: "target", size: 1, unit: "MB" }]], "Scan to Word": [["ocr-pdf"], ["pdf-to-word"]], "Print for less": [["merge"], ["remove-blank-pages"], ["grayscale-pdf"], ["n-up-pdf"]], "Final copy": [["flatten-pdf"], ["sanitize-pdf"], ["protect-pdf"]] };
+  "One file under 1 MB": [["merge"], ["compress-pdf", { mode: "target", size: 1, unit: "MB" }]], "Scan to Word": [["ocr-pdf"], ["pdf-to-word"]], "Print for less": [["merge"], ["remove-blank-pages"], ["grayscale-pdf"], ["n-up-pdf"]], "Scans with good names": [["ocr-pdf"], ["name"]], "Final copy": [["flatten-pdf"], ["sanitize-pdf"], ["protect-pdf"]] };
 /** What comes out at the end, in words. */
 const GIVES = { "pdf-to-word": "Word file", "pdf-to-excel": "Excel file", "pdf-to-text": "text file", "pdf-to-markdown": "Markdown file" };
 function gives(steps) {
@@ -34,6 +37,8 @@ function fits(o, v) {
 }
 /** A name from a file: one short line, without signs that turn the text around it. */
 const tidy = (n) => [...(typeof n === "string" ? n.slice(0, 400) : "").replace(/[\p{Cc}\p{Cs}\p{Zl}\p{Zp}\u200e\u200f\u202a-\u202e\u2066-\u2069]+/gu, " ").replace(/\s+/g, " ").trim()].slice(0, 40).join("").trim() || "Recipe";
+/** A choice as the page shows it. */
+const inWords = (o, v) => (o.type === "select" ? String(o.options.find(([x]) => String(x) === String(v))?.[1] ?? v) : v === true ? "yes" : v === false ? "no" : v == null || v === "" ? "empty" : v + (o.unit || ""));
 
 /** A picture, a Word file and so on -> PDFs. Text, Markdown and web pages have no run(): their page is a box to type in, so the ZIP desk's way of making them is used. */
 async function asPdf(f, progress) {
@@ -46,16 +51,20 @@ async function mount(root, tool, all) {
   let steps = [], files = [], name = "", auto = false, folded = false, running = false, turn = 0; const held = []; // name: the saved recipe these steps came from
   const nm = (id) => own[id]?.name || all.find((t) => t.id === id)?.name || id;
   const def = async (id) => own[id] || load(id);
-  const ol = el("ol.files"), fl = el("ol.files"), m = meter({ stop: true }), res = el("div.plate.out.ys-res", { hidden: true, tabindex: "-1", role: "group", "aria-label": "Result" }), rec = el("div.tools"), mineL = el("ul.ys-own");
+  const ol = el("ol.files"), fl = el("ol.files.ys-pile"), m = meter({ stop: true }), res = el("div.plate.out.ys-res", { hidden: true, tabindex: "-1", role: "group", "aria-label": "Result" }), rec = el("div.tools"), mineL = el("ul.ys-own");
   const add = el("select", { "aria-label": "Add a step" }, el("option", { value: "" }, "Add a step…"), el("optgroup", { label: "Change the PDF" }, [...Object.keys(own), ...mid].map((i) => el("option", { value: i }, nm(i)))), el("optgroup", { label: "Finish with" }, end.map((i) => el("option", { value: i }, nm(i)))));
   add.onchange = async () => { const v = add.value; add.value = ""; if (!v) return; const s = await make(v); if (s) { steps.push(s); draw(); } else toast(`${nm(v)} cannot run in a workflow.`); };
-  const dz = dropzone({ accept: ACCEPT, multi: true, onfiles: (f) => { files.push(...f); draw(); } });
-  const go = el("button.btn", { type: "button", onclick: run }, "Run workflow");
+  const dz = dropzone({ accept: ACCEPT, multi: true, onfiles: (f) => { files.push(...f); rest(files); drawFiles(); } });
+  const go = el("button.btn", { type: "button", onclick: () => run() }, "Run workflow"), hold = el("button.btn.ghost", { type: "button", hidden: true, onclick: () => pause() }, "Pause"), more = el("button.btn.ghost", { type: "button", hidden: true, onclick: () => run({ only: true }) }, "Try again");
+  const P = board({ list: fl, remove(f) { const i = files.indexOf(f); if (i < 0) return; files.splice(i, 1); drawFiles(); ($("button:not(:disabled)", fl.children[Math.min(i, files.length - 1)]) || $("button", dz.box)).focus({ preventScroll: true }); }, save(outs, b) { for (const o of outs) saveAs(o); outs.forEach((o) => took.add(o.blob)); took.say?.(b); } });
+  let paused = false, goOn = null; // goOn: ends the wait of a pause
   const saveB = el("button.lnk", { type: "button", onclick: keep }, "Save this recipe");
   const pick = el("input.vh", { type: "file", accept: ".json,application/json", tabindex: "-1", "aria-hidden": "true", onchange: () => { const f = pick.files[0]; pick.value = ""; if (f) look(f); } }), openB = el("button.lnk", { type: "button", onclick: () => pick.click() }, "Open a recipe file");
   const gone = el("p.note", { role: "status", hidden: true }), got = el("summary.small"), how = el("div"), end1 = el("details.ys-how", { hidden: true }, got, how), h1 = el("h2", { tabindex: "-1" }, "1. Steps"), full = el("div", {}, el("p.small", {}, "Start from a recipe, or add your own steps."), rec, mineL, gone, ol, end1, el("p.acts", {}, add), el("p.acts", {}, saveB, openB, pick)), line = el("div", { hidden: true });
   const first = el("section.step", {}, h1, line, full); trackLate(res, first, () => asWords(steps.map((s) => [s.id, s.f.val])));
-  root.append(el("div.plate.work", {}, first, el("section.step", {}, el("h2", {}, "2. Your files"), el("p.small", {}, "Word, Excel, pictures and text files are turned into PDF first."), dz.box, fl), el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
+  const T = trial({ files: () => files, steps: () => { const n = missing(); return n ? n + "." : ready(); }, toPdf: (f, say) => { say(`Turning ${f.name} into PDF`); return asPdf(f, () => say(`Turning ${f.name} into PDF`)); }, on(x) { running = x; face(); } });
+  root.append(el("div.plate.work", {}, first, el("section.step", {}, el("h2", {}, "2. Your files"), el("p.small", {}, "Word, Excel, pictures and text files are turned into PDF first."), dz.box, P.sum, fl), T.box, el("section.step.run", {}, el("p.acts", {}, go, more, hold), m.box)), res);
+  for (const e of ["input", "change", "click"]) first.addEventListener(e, () => setTimeout(fresh));
   ol.addEventListener("change", tell);
   /** One step with its choices. Null when there is no such tool any more. */
   async function make(id, val) {
@@ -69,14 +78,24 @@ async function mount(root, tool, all) {
   function draw() {
     const at = late();
     ol.replaceChildren(...steps.map((s, i) => el("li", { style: { display: "block" } }, el("div.tools", {}, el("b", { style: { flex: "1" } }, `${i + 1}. ${nm(s.id)}`), el("button.ib", { type: "button", "aria-label": "Move up", disabled: !i, onclick: () => { steps.splice(i - 1, 0, steps.splice(i, 1)[0]); draw(); } }, "↑"), el("button.ib", { type: "button", "aria-label": "Move down", disabled: i === steps.length - 1, onclick: () => { steps.splice(i + 1, 0, steps.splice(i, 1)[0]); draw(); } }, "↓"), el("button.ib", { type: "button", "aria-label": "Remove step", onclick: () => { steps.splice(i, 1); draw(); } }, "×")), at >= 0 && at < i && el("p.bad", {}, `Move this above “${nm(steps[at].id)}”, which must be last.`), (s.d.opts || []).length ? el("details", {}, el("summary.small", {}, "Options"), s.f.box) : null)));
-    fl.replaceChildren(...files.map((f, i) => el("li", {}, el("span", {}, el("b", {}, f.name), el("i", {}, f.pages ? plural(f.pages, "page") : "turned into PDF first")), el("button.ib", { type: "button", "aria-label": "Remove " + f.name, onclick: () => { files.splice(i, 1); draw(); } }, "×"))));
-    face(); saveB.hidden = !steps.length; end1.hidden = !steps.length || at >= 0; tell(); res.hidden = true; busy(files.length > 0);
+    saveB.hidden = !steps.length; end1.hidden = !steps.length || at >= 0; tell(); drawFiles();
   }
+  const ready = () => steps.map((s) => ({ id: s.id, d: s.d, name: nm(s.id), val: { ...s.f.val } })), joins = () => steps.some((s) => JOINS.test(s.id));
+  function drawFiles() { P.set(files, joins()); fresh(); face(); busy(files.length > 0); }
+  /** Other steps or choices than those of the last run: what each file stood at counts no more. Results that are there stay, and say so. */
+  function fresh() { const s = res.sig(); if (!running && P.sig && P.sig !== s) { P.clear(); P.set(files, joins()); m.box.hidden = true; face(); } T.draw(steps.length > 0 && late() < 0, s); }
   function tell() {
     if (!steps.length) return; const g = gives(steps); got.textContent = `You get: ${g}.`;
-    how.replaceChildren(...[["Files it takes", "PDF, Word, Excel, PowerPoint, pictures, text, CSV, web pages, Markdown and EPUB. All but PDF are turned into PDF first."], ["What is done, in this order", steps.map((s) => nm(s.id)).join(", then ") + "."], ["What comes out", `${g[0].toUpperCase() + g.slice(1)}.${steps.some((s) => (s.id === "ocr-pdf" && s.f.val.txt) || (s.id === "pdf-to-markdown" && s.f.val.pics)) ? " The extra files you ticked in a step come with it." : ""} More than one file can be saved together as a ZIP.`], ["Your own files", "They stay as they are. You get new copies."], ["If a step fails", "The work stops there and you see why. What the steps before it made, if anything, can still be saved."]].map(([h, p]) => el("p.small", {}, el("b", {}, h + ": "), p)));
+    how.replaceChildren(...[["Files it takes", "PDF, Word, Excel, PowerPoint, pictures, text, CSV, web pages, Markdown and EPUB. All but PDF are turned into PDF first."], ["What is done, in this order", steps.map((s) => nm(s.id)).join(", then ") + "."], ["What comes out", `${g[0].toUpperCase() + g.slice(1)}.${steps.some((s) => (s.id === "ocr-pdf" && s.f.val.txt) || (s.id === "pdf-to-markdown" && s.f.val.pics)) ? " The extra files you ticked in a step come with it." : ""} More than one file can be saved together as a ZIP.`], ["Your own files", "They stay as they are. You get new copies."], ["If a step fails", "The other files go on, and you see why it failed. What the steps before it made can still be saved."]].map(([h, p]) => el("p.small", {}, el("b", {}, h + ": "), p)));
   }
-  const face = () => { go.disabled = running || !steps.length || !files.length || late() >= 0; };
+  const face = () => {
+    const bad = P.count("fail"), todo = P.count("wait"), cont = !P.whole && P.begun && P.sig === res.sig(); go.disabled = running || !steps.length || !files.length || late() >= 0; go.hidden = P.on; hold.hidden = !P.on; hold.textContent = paused ? "Go on" : "Pause";
+    go.textContent = !cont ? "Run workflow" : todo ? `Go on with ${plural(todo, "file")}` : bad && bad < files.length ? "Go on without the failed" : bad ? "Run again" : "Go on"; more.hidden = running || !cont || !bad || bad === files.length; more.textContent = bad > 1 ? `Try again: ${bad} failed` : "Try again: 1 failed"; if (cont && !todo && bad && bad < files.length && !joins()) go.textContent = "Run all again"; T.busy(running);
+  };
+  function pause() {
+    if (paused) { paused = false; goOn?.(); goOn = null; return face(); }
+    paused = true; hold.textContent = "Go on"; toast("Pauses after the step it is doing now.");
+  }
   /** Puts a whole recipe in place. Steps whose tool is gone are left out, and that is said. */
   async function use(list, from = "") {
     const me = ++turn, l = await Promise.all(list.map(([id, v]) => make(id, v))); if (me !== turn) return 0;
@@ -97,8 +116,8 @@ async function mount(root, tool, all) {
   }
   function recs() {
     rec.replaceChildren(...Object.entries(recipes).map(([n, l]) => el("button.btn.ghost.small", { type: "button", onclick: () => use(l) }, n)));
-    const mine = Object.entries(read()); mineL.hidden = !mine.length;
-    mineL.replaceChildren(...mine.map(([n, l]) => el("li", {}, el("button.btn.ghost.small", { type: "button", onclick: () => use(l, n) }, "★ ", el("span", { dir: "auto" }, n)), el("label", {}, el("input", { type: "checkbox", checked: shown(n), "aria-label": `Show ${n} on the desk`, onchange: (e) => show(n, e.target.checked) }), "Show on the desk"), el("button.btn.ghost.small", { type: "button", "aria-label": `Copy ${n}`, onclick: () => copy(n, l) }, "Copy"), el("button.btn.ghost.small", { type: "button", "aria-label": `Save ${n} as a file`, onclick: () => give(n, l) }, "Save as a file"), el("button.ib", { type: "button", "aria-label": `Forget recipe ${n}`, onclick: () => { const back = forget(n); recs(); ($("button", mineL) || $("button", rec)).focus(); toast("Removed.", { label: "Undo", run: () => { back(); recs(); } }); } }, "×"))));
+    const all = read(), mine = pinsFirst(Object.keys(all)).map((n) => [n, all[n]]); mineL.hidden = !mine.length;
+    mineL.replaceChildren(...mine.map(([n, l]) => el("li", {}, el("button.btn.ghost.small", { type: "button", onclick: () => use(l, n) }, el("span", { dir: "auto" }, n)), el("label", {}, el("input", { type: "checkbox", checked: shown(n), "aria-label": `Show ${n} on the desk`, onchange: (e) => show(n, e.target.checked) }), "Show on the desk"), el("button.btn.ghost.small", { type: "button", "aria-label": `Copy ${n}`, onclick: () => copy(n, l) }, "Copy"), el("button.btn.ghost.small", { type: "button", "aria-label": `Save ${n} as a file`, onclick: () => give(n, l) }, "Save as a file"), el("button.ib.ys-pin", { type: "button", "aria-pressed": String(pinned(n)), "aria-label": `Pin ${n}`, title: "Pinned recipes come first, here and on the desk", onclick: () => { if (!pin(n, !pinned(n))) return toast("This browser did not keep that."); recs(); [...mineL.querySelectorAll(".ys-pin")].find((b) => b.getAttribute("aria-label") === `Pin ${n}`)?.focus(); } }, pinned(n) ? "★" : "☆"), el("button.ib", { type: "button", "aria-label": `Forget recipe ${n}`, onclick: () => { const back = forget(n); recs(); ($("button", mineL) || $("button", rec)).focus(); toast("Removed.", { label: "Undo", run: () => { back(); recs(); } }); } }, "×"))));
   }
   /** This name with "copy" behind it, one that no saved recipe has. */
   function free(n) { const all = read(); let to = "", i = 1; do { const end = i > 1 ? ` copy ${i}` : " copy"; to = [...n].slice(0, 40 - end.length).join("") + end; i++; } while (to in all); return to; }
@@ -113,19 +132,23 @@ async function mount(root, tool, all) {
   }
   /** Opens a recipe file to be looked at. It does not run and is not saved by itself. */
   async function look(f) {
-    const me = ++turn, say = (t) => { gone.hidden = false; gone.textContent = t; }, left = []; let v = null, n = 0, odd = 0; const list = [];
-    if (f.size <= ROOM) try { v = JSON.parse(await f.text()); } catch { /* said below */ } if (me !== turn) return;
+    const me = ++turn, say = (t) => { gone.hidden = false; gone.textContent = t; }, left = [], tells = [], list = []; let v = null, n = 0, odd = 0, pass = 0;
+    if (f.size > ROOM) return say("This file is too large for a recipe file. Nothing was changed."); try { v = JSON.parse(await f.text()); } catch { /* said below */ } if (me !== turn) return;
     if (v?.made !== "PDFBachat" || v.kind !== "recipe" || !Array.isArray(v.steps) || !v.steps.length || v.steps.length > MOST) return say("This is not a recipe file from this page, or it is damaged. Nothing was changed.");
     if (v.v !== 1) return say("This recipe file is from a newer version of this page. Load the page again, then open the file. Nothing was changed.");
     for (const s of v.steps) {
-      const id = STEPS.find((x) => x === s?.step), d = id && (await def(id).catch(() => null)); if (!d?.run) { n++; continue; }
+      const id = STEPS.find((x) => x === s?.step), d = id && (await def(id).catch(() => null)); if (!d?.run) { n++; tells.push(el("li", {}, el("p.bad", {}, "A step that is not known here. It is left out."))); continue; }
       const set = s.set && typeof s.set === "object" ? s.set : {}, ok = {};
       for (const o of d.opts || []) { if (o.id === "files") continue; if (Object.hasOwn(set, o.id) && fits(o, set[o.id])) ok[o.id] = set[o.id]; else if (!NEVER.test(o.type) && Array.isArray(s.left) && s.left.includes(o.id)) left.push(`${o.label} (${nm(id)})`); }
-      odd += Object.keys(set).filter((k) => !Object.hasOwn(ok, k)).length; list.push([id, ok]);
+      odd += Object.keys(set).filter((k) => !Object.hasOwn(ok, k)).length; pass += (d.opts || []).filter((o) => o.type === "password" && Object.hasOwn(set, o.id)).length; list.push([id, ok]);
+      const vals = fields((d.opts || []).filter((o) => o.id !== "files")).val, full = { ...vals, ...ok }, other = (d.opts || []).filter((o) => Object.hasOwn(ok, o.id) && String(ok[o.id] ?? "") !== String(vals[o.id] ?? "") && (!o.show || o.show(full)));
+      tells.push(el("li", {}, el("b", {}, nm(id)), el("p.small", {}, other.length ? other.map((o) => `${o.label}: ${inWords(o, ok[o.id])}`).join(". ") + "." : "The usual choices.")));
     }
     if (me !== turn) return; if (!list.length) return say("None of the steps in this file are known here. Nothing was changed.");
-    const was = tidy(v.name), to = Object.hasOwn(read(), was) ? free(was) : was; auto = false; if (await use(list, to)) return; h1.focus();
-    say([`“${to}” is open and not saved yet. Look at the steps before you run them.`, n && `${n === 1 ? "One step is" : `${n} steps are`} not known here and left out.`, odd && `${odd === 1 ? "One choice does" : `${odd} choices do`} not fit and stay as usual.`, left.length && `Not in the file, so fill in yourself: ${[...new Set(left)].join(", ")}.`].filter(Boolean).join(" "));
+    const was = tidy(v.name), to = Object.hasOwn(read(), was) ? free(was) : was, odds = [pass && "There was a password in the file. It was not taken.", odd > pass && `${odd - pass === 1 ? "One value does" : `${odd - pass} values do`} not fit and ${odd - pass === 1 ? "stays" : "stay"} as usual.`, left.length && `Not in the file, so fill in yourself: ${[...new Set(left)].join(", ")}.`].filter(Boolean);
+    const yes = await dialog("Use this recipe?", el("div", {}, el("p", {}, el("b", { dir: "auto" }, to)), el("p.small", {}, "The file does not say who made it. These steps would run, in this order:"), el("ol.ys-look", {}, tells), odds.map((t) => el("p.small", {}, t)), steps.length > 0 && el("p.small", {}, "They take the place of the steps on this page.")), [{ label: "Use these steps", value: () => true }, { label: "Cancel", ghost: true, value: () => null }]);
+    if (!yes || me !== turn) return; auto = false; await use(list, to); h1.focus();
+    say([`“${to}” is open and not saved yet.`, n && `${n === 1 ? "One step is" : `${n} steps are`} not known here and left out.`, ...odds].filter(Boolean).join(" "));
   }
   /** A second recipe with the same steps, opened to be changed. */
   async function copy(n, l) {
@@ -139,29 +162,51 @@ async function mount(root, tool, all) {
     if (!save(n, steps.map((s) => [s.id, Object.fromEntries(Object.entries(s.f.val).filter(([k]) => { const o = (s.d.opts || []).find((x) => x.id === k); return o && o.type !== "password" && o.type !== "file"; }))]))) return toast("This browser did not keep the recipe. It has no room for it or does not allow it.");
     name = n; gone.hidden = true; recs(); if (shown(n)) toast("Saved. It is on your desk now.", { label: "Do not show it there", run: () => { show(n, false); recs(); } }); else toast("Saved.");
   }
-  async function run() {
+  /** Runs what is not done yet. only: the files that failed. */
+  async function run({ only } = {}) {
     if (running) return; const need = missing(); if (need) return m.fail(new UserError(need + "."), false);
-    running = true; face(); res.hidden = true; res.used = res.sig(); if (name) used(name); const list = [...steps], from = [...files], notes = []; let safe = null; const before = from.reduce((a, f) => a + f.size, 0);
+    const list = ready(), sig = res.sig(), at = list.findIndex((s) => JOINS.test(s.id)), first = at < 0 ? list : list.slice(0, at), last = at < 0 ? [] : list.slice(at), idle = () => P.lanes.some((l) => l.st === "wait");
+    if (P.sig !== sig || P.whole || (!only && P.count("fail") === files.length) || (!only && at < 0 && !idle())) P.clear(); P.sig = sig; const skip = !only && at >= 0 && P.begun && !idle(); // skip: the failed ones are left out on purpose
+    if (only) for (const l of P.lanes) if (l.st === "fail") l.st = "wait"; const some = only && new Set(P.lanes.filter((l) => l.st === "wait" && l.why)); for (const l of P.lanes) { l.held = false; if (l.st !== "fail") l.why = ""; }
+    running = P.on = true; paused = false; P.set(files, at >= 0); const hot = document.activeElement; face(); if (hot === go || hot === more) hold.focus({ preventScroll: true }); res.hidden = true; res.used = sig; if (name) used(name);
+    const got = first.map(() => new Map()), size0 = files.length === 1 ? files[0].size : 0, notes = []; let k = 0, share = 0.02, safe = null, cur = null;
+    const next = () => P.lanes.find((l) => l.st === "wait" && (!some || some.has(l))), total = () => k + P.lanes.filter((l) => l.st === "work" || (l.st === "wait" && (!some || some.has(l)))).length + last.length;
+    const gate = async () => { if (!paused) return; m.set(share, "Paused. What is done can be saved from the list."); await until(new Promise((r) => (goOn = r))); };
+    const set = (p, t, end) => m.set((share = Math.max(0.02, p)), t, end);
     try {
-      let cur = [], n = 0; const side = []; // side: a text file or a picture that a step made besides its PDF. The next steps cannot use it, so it waits for the end
-      const total = list.length + 1;
-      m.set(0.02, "Working…");
-      for (const f of from) { if (f.pdf) { cur.push(f); continue; } const say = `Turning ${f.name} into PDF`; m.set(0.05, say); const r = await asPdf(f, () => m.set(0.05, say)); if (r.note) notes.push(`${f.name}: ${r.note}`); for (const o of r.outs || r) cur.push(await intake(new File([o.blob], o.name, { type: o.blob.type }))); }
-      for (const s of list) {
-        n++; const name = nm(s.id), groups = s.d.each ? cur.map((c) => [c]) : [cur]; let outs = [];
-        for (let g = 0; g < groups.length; g++) { if (s.id !== "bates-numbering" && !s.d.each && s.id !== "merge" && groups[g].length > 1) { for (const c of groups[g]) outs.push(...await one(s, [c])); } else outs.push(...await one(s, groups[g])); }
-        async function one(s, fs) { let r; try { r = await s.d.run({ files: fs, file: fs[0], taken: outs, opts: s.f.val, progress: (p, t) => m.set((n + (p || 0)) / total, `Step ${n}, ${name}: ${t || ""}`) }); } catch (e) { throw e instanceof UserError ? new UserError(`${name}: ${e.message}`) : e; } if (r.note) notes.push(`${name}: ${r.note}`); return r.outs || r; }
-        if (n === list.length) { cur = [...outs, ...side]; break; }
-        const next = outs.filter((o) => /\.pdf$/i.test(o.name)); side.push(...outs.filter((o) => !next.includes(o))); safe = { outs: [...next, ...side], name, n }; cur = []; for (const o of next) cur.push(await intake(new File([o.blob], o.name, { type: o.blob.type }), askPassword));
-        if (!cur.length) throw new UserError(`${name} left nothing to work on.`);
+      set(0, "Working…");
+      for (let l; (l = next()); k++) {
+        const i = files.indexOf(l.f), many = files.length > 1, mine = [], c = { from: 0, nth: i + 1, of: files.length, notes: mine, gate, taken: (s) => [...got[s]].filter(([x]) => x !== l).flatMap(([, o]) => o), made: (s, o) => { got[s].set(l, o.map((x) => ({ name: x.name }))); },
+          say(s, p, t) { if (l.st !== "work") return; const all = total(), what = `${list[s].name}${t ? ": " + t : ""}`; l.say = `Working: step ${s + 1} of ${list.length}, ${list[s].name}`; P.paint(l); set((k + (s + p) / first.length) / all, many ? `File ${i + 1} of ${files.length}: ${what}` : `Step ${s + 1}, ${what}`, many ? (k + 1) / all : undefined); } };
+        l.st = "work"; l.say = "Working"; l.safe = null; P.paint(l); cur = l;
+        try {
+          await gate(); let fs = [l.f]; if (!l.f.pdf) { const say = `Turning ${l.f.name} into PDF`; l.say = "Turning it into PDF"; P.paint(l); set(k / total(), say); const r = await asPdf(await awake(l.f), () => set(share, say)); if (r.note) mine.push(r.note); fs = r.outs || r; }
+          l.outs = await through(fs, first, c); if (!l.outs.length || (at >= 0 && !l.outs.some((x) => x.pdf || /\.pdf$/i.test(x.name)))) throw new UserError("Nothing was left to work on.");
+          l.note = [...new Set(mine)].join(" "); l.st = "done";
+        } catch (e) { if (m.stopping || e?.name === "Stopped") throw e; l.st = "fail"; l.e = e; l.why = errorText(e); l.safe = c.safe; for (const g of got) g.delete(l); }
+        cur = null; P.paint(l);
       }
-      m.done(); const a = document.activeElement; results(res, cur, { before: from.length === 1 ? before : 0, note: [...new Set(notes)].join(" "), zip: "workflow" });
-      if (!a || a === document.body || a === go || line.contains(a)) res.focus({ preventScroll: true });
+      const L0 = P.lanes, good = L0.filter((l) => l.st === "done"), bad = L0.filter((l) => l.st === "fail");
+      if (!good.length) { const same = new Set(bad.map((l) => l.why)).size === 1; m.fail(same ? bad[0].e : new UserError("None of these files could be done. The reasons are in the list."), files.length > 1 ? false : undefined); if (files.length === 1 && bad[0].safe) safe = bad[0].safe; }
+      else if (last.length && bad.length && !skip) m.fail(new UserError(`${plural(bad.length, "file")} failed, so nothing is put together yet. Try again, remove ${bad.length === 1 ? "it" : "them"}, or go on without.`), false);
+      else {
+        let outs = good.flatMap((l) => l.outs); const word = good.flatMap((l) => (l.note ? [l.note] : []));
+        if (last.length) {
+          P.tail = ""; const isPdf = (x) => x.pdf || /\.pdf$/i.test(x.name), side = outs.filter((x) => !isPdf(x)), pdfs = outs.filter(isPdf), c = { from: at, nth: 1, of: 1, notes, gate, say(s, p, t) { set((k + s + p) / (k + last.length), `Step ${at + s + 1}, ${last[s].name}${t ? ": " + t : ""}`); } };
+          try { outs = [...(await through(pdfs, last, c)), ...side]; } catch (e) { safe = c.safe ? { ...c.safe, outs: [...c.safe.outs, ...side] } : first.length ? { outs, n: at, name: list[at - 1].name } : null; throw e; } P.tail = "done";
+          if (bad.length) notes.push(`Left out: ${bad.map((l) => l.f.name).join(", ")}.`);
+        }
+        m.done(); const a = document.activeElement, one = new Set(word).size === 1 && word.length === good.length; if (word.length) notes.unshift(one || files.length === 1 ? word[0] : "Some files have a note in the list above.");
+        results(res, outs, { before: size0, note: [...new Set(notes)].join(" "), zip: "workflow", ...(!last.length && bad.length && { left: bad.map((l) => ({ name: l.f.name, text: l.why })) }) });
+        if (!a || a === document.body || a === go || a === hold || line.contains(a)) res.focus({ preventScroll: true });
+      }
     } catch (e) {
-      m.fail(e); // what the steps before made is not lost
-      if (safe?.outs.length) results(res, safe.outs, { warn: `Finished up to step ${safe.n}, ${safe.name}`, note: "The steps after it are missing in this copy. Your own files are not changed.", zip: "workflow" });
-    }
-    running = false; face();
+      const off = m.stopping || e?.name === "Stopped", done = P.lanes.filter((l) => l.st === "done" && l.outs.every((o) => o.blob)); if (cur) cur.st = "wait"; for (const l of P.lanes) if (l.st === "wait") l.held = true;
+      m.fail(e, off ? false : undefined, { say: files.length > 1 ? `Stopped after ${P.count("done") + P.count("fail")} of ${files.length} files. What is done is kept.` : "Stopped. Your files and choices are still here." });
+      if (off && !safe && !last.length && done.length) results(res, done.flatMap((l) => l.outs), { warn: `Stopped: ${done.length} of ${plural(files.length, "file")} done`, note: "The other files can go on from where it stopped.", zip: "workflow" });
+    } // what the steps before made is not lost
+    if (safe?.outs.length) results(res, safe.outs, { warn: `Finished up to step ${safe.n}, ${safe.name}`, note: "The steps after it are missing in this copy. Your own files are not changed.", zip: "workflow" });
+    const inBar = document.activeElement === hold; running = P.on = paused = false; goOn = null; P.set(files, at >= 0); fresh(); face(); if (inBar) (go.disabled || go.hidden ? res : go).focus({ preventScroll: true });
   }
   recs(); draw();
   const want = /^#run=(.+)/.exec(location.hash)?.[1];

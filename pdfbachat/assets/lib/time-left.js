@@ -18,6 +18,7 @@ export function guess() {
   function step(t, share, say, hid, stop) {
     from ??= t; const was = p, gap = t - at; p = Math.min(1, Math.max(0, share || 0)); words = say || words; const seen = at; at = t;
     // Tries end when one is good enough, and the steps of a workflow have speeds of their own and start again for each file: their share says nothing about time.
+    if (/^Paused/.test(words)) return forget(); // a pause is no time of work
     if (/(^|: )Try \d|^Step \d+, /.test(words)) mute = true; if (mute) return;
     if (seen && was - p > 0.03) { forget(); if (was - p > 0.25 || ++backs > 1) mute = true; } else if (p - was > 0.255 || (hid && seen && gap > GAP)) forget();
     const f = /\bfile ([\d.,]+) of ([\d.,]+)/i.exec(words), key = words.replace(/^File [\d.,]+ of [\d.,]+: /, "").replace(/ *\([^)]*\)/g, ""), kind = key.split(/[\s:,…]/)[0].replace(/\d+/g, "#");

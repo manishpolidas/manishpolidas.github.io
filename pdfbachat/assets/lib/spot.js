@@ -72,6 +72,14 @@ function dateIn(ws) { const s = say(ws), d = dateOf(s); if (d || !ws[0]?.rtl) re
 /** The longest date that starts at word k: {b: its last word, date}. */
 function dateFrom(ws, k) { for (let n = Math.min(7, ws.length - k); n; n--) { const date = dateIn(ws.slice(k, k + n)); if (date) return { a: k, b: k + n - 1, date }; } return null; }
 
+const DAYWORD = /(?:^|[\s(])(?:dated?|datum|fecha|data|dato|dag|tarih|tanggal|ngày|дата|दिनांक|तारीख|तिथि|التاريخ|تاريخ|日期|日付|날짜)\s*[:：.]?$/iu, OTHERDAY = /birth|born|\bdob\b|\bdue\b|expir|valid|until|naissance|geburt|geboren|nacimiento|nascimento|nascita|vencimiento|échéance|fällig|जन्म|वैध|الميلاد|الانتهاء/iu;
+/** The date of a paper, from the items of its first page: one that stands behind the word "Date" before the first other one, never a day of birth or a last day. order: dmy | mdy for dates in numbers, else other dates of the page decide. -> {date} or {unclear: its words} or {} */
+export function dayOf(its, order) {
+  const l = []; for (const R of layout(its)) R.ps.forEach((P, p) => { for (let k = 0; k < P.ws.length; k++) { const d = dateFrom(P.ws, k); if (!d) continue; const near = R.ps[p + (P.ws[0].rtl ? 1 : -1)], pre = say(P.ws.slice(0, k)) || (near ? say(near.ws) : ""); l.push({ ...d.date, s: say(P.ws.slice(k, d.b + 1)), day: DAYWORD.test(pre) && !OTHERDAY.test(pre), not: OTHERDAY.test(pre) }); k = d.b; } });
+  const own = [...new Set(l.map((d) => d.own).filter(Boolean))], by = order || (own.length === 1 ? own[0] : ""), d = l.find((x) => x.day) || l.find((x) => !x.not); if (!d) return {};
+  const r = d.ways ? d.ways[by] : d; return r ? { date: { y: r.y, m: r.m, d: r.d } } : { unclear: d.s };
+}
+
 /* ---------- One thing among the words ---------- */
 /** The words that belong to word k: a date, a number, or the words up to a colon or a number. -> {a, b, date} */
 export function group(ws, k) {

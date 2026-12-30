@@ -18,7 +18,7 @@ const running = () => !!$("#tool .meter:not([hidden]):not(.bad):not(.st-end)");
 const eyes = new MutationObserver(() => { for (const e of [...live.values()]) if (!stands(e)) went(e); });
 took.watch = ({ box, outs, o, dl }) => {
   const files = filesOpen(), was = live.get(box); live.delete(box);
-  if (was && !was.quick && !old(was) && left(was).length && other(was.files, files)) lose(was, true); // the same files once more: a newer try takes the place of the last one
+  if (was && !was.quick && !old(was) && left(was).length && other(was.files, files) && !left(was).every((o) => outs.some((x) => x.blob === o.blob))) lose(was, true); // the same files once more: a newer try takes the place of the last one
   const e = { box, outs, o, dl, files, v: box.querySelector(".verdict"), quick: !files.length && !o.again && (!!o.name || KEPT.has($("#tool")?.dataset.tool)) }; live.set(box, e);
   eyes.observe(box, { attributes: true, attributeFilter: ["hidden"], childList: true }); if (box.parentNode) eyes.observe(box.parentNode, { childList: true });
   if (!left(e).length && /^Download/.test(dl.textContent)) dl.textContent = dl.again = again(dl.textContent);

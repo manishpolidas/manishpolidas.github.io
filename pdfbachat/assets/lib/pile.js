@@ -1,0 +1,135 @@
+// The work of the Workflow page: one file through its steps, a list that tells how each file stands, and a try on one file before all of them run. workflow.js puts them together. Look: steps.css.
+import { L, el, intake, openBlob, openJs, plural, render, savePdf, size, UserError, items, rows } from "./core.js";
+import { askPassword, errorText, meter } from "./ui.js";
+
+/** Steps that take all files at once. Every other step takes one file after the other. */
+export const JOINS = /^(merge|bates-numbering)$/;
+const PDF = (o) => /\.pdf$/i.test(o.name), ending = (n) => /(\.[^.]+)?$/.exec(n)[0].toLowerCase();
+
+/* ---------- Files that wait ---------- */
+// A large pile does not wait in memory. Its files are read again from the device when their turn comes.
+const ROOM = 60 * 1048576;
+export function rest(files) { let n = 0; for (const f of files) if (f.bytes && f.file && !f.wasLocked && (n += f.bytes.length) > ROOM) f.bytes = null; }
+export async function awake(f) {
+  if (f.bytes) return f;
+  try { return { ...f, bytes: new Uint8Array(await f.file.arrayBuffer()) }; } catch { throw new UserError(`“${f.name}” could not be read again. If it was moved or changed, remove it here and add it once more.`); }
+}
+/** A file, or what a step made, ready for the next step. */
+async function ready(x) { if (!x.blob) return awake(x); const f = await intake(new File([x.blob], x.name, { type: x.blob.type }), askPassword); f.named = x.named; return f; }
+
+/** Sends files through steps: [{id, d, val, name}]. c: {from: steps before these, nth, of: which file it is, say(i, share, words), notes, gate(): waits while paused, taken(i): what other files got from step i, made(i, outs)}.
+    c.safe is what stands so far when a step fails: {outs, n, name}. Gives the files at the end. What a step made besides PDFs waits for the end. */
+export async function through(cur, steps, c) {
+  if (!steps.length) return cur; const side = [];
+  for (const [i, s] of steps.entries()) {
+    await c.gate?.(); c.say?.(i, 0, ""); let outs = [], most = JOINS.test(s.id) ? 1 : cur.length;
+    for (let g = 0; g < most; g++) {
+      const fs = []; for (const x of JOINS.test(s.id) ? cur : [cur[g]]) fs.push(await ready(x)); let r;
+      try { r = await s.d.run({ files: fs, file: fs[0], nth: c.nth, of: c.of, taken: [...(c.taken?.(i) || []), ...outs], opts: s.val, progress: (p, t) => c.say?.(i, (g + (p || 0)) / most, t || "") }); } catch (e) { throw e instanceof UserError ? Object.assign(new UserError(`${s.name}: ${e.message}`), { kind: e.kind }) : e; }
+      if (r.note) c.notes?.push(`${s.name}: ${r.note}`); const l = r.outs || r;
+      // A name that was made from the paper stays through the steps after it.
+      if (fs.length === 1 && fs[0].named && new Set(l.map((o) => ending(o.name))).size === l.length) for (const o of l) if (!o.named) { o.name = fs[0].named + ending(o.name); o.named = fs[0].named; }
+      outs.push(...l);
+    }
+    await c.made?.(i, outs); if (i === steps.length - 1) return [...outs, ...side];
+    cur = outs.filter(PDF); side.push(...outs.filter((o) => !PDF(o))); c.safe = { outs: [...cur, ...side], n: c.from + i + 1, name: s.name };
+    if (!cur.length) throw new UserError(`${s.name} left nothing to work on.`);
+  }
+}
+
+/* ---------- The step that names a file by what is in it ---------- */
+const letters = (s) => (s.match(/\p{L}/gu) || []).length;
+export const naming = {
+  each: true, opts: [
+    { id: "start", label: "The name starts with", type: "select", options: [["date", "The date in the paper"], ["num", "A number: 01, 02, 03"], ["none", "Nothing"]] },
+    { id: "main", label: "Then", type: "select", options: [["line", "The first line of the paper"], ["old", "The old name"], ["words", "Words you type"]] },
+    { id: "words", label: "Your words", type: "text", placeholder: "Invoice", show: (o) => o.main === "words" },
+    { id: "form", label: "The date looks like", type: "select", options: [["words", "31 Mar 2026"], ["iso", "2026-03-31, sorts by date"]], show: (o) => o.start === "date" },
+    { id: "order", label: "Dates such as 03/04/2026", type: "select", options: [["", "Leave out when not clear"], ["dmy", "Day first"], ["mdy", "Month first"]], show: (o) => o.start === "date" },
+  ],
+  async run({ file, opts: o, nth = 1, of = 1, taken = [] }) {
+    const [{ namesOf, lineText }, { dayOf, secret }] = await Promise.all([import("./rename.js"), import("./spot.js")]), notes = []; let its = [];
+    if (o.start === "date" || o.main === "line") { const d = await openJs(file.bytes); try { its = (await items(await d.getPage(1))).items; } finally { await d.loadingTask.destroy(); } }
+    const text = its.length ? rows(its).map(lineText) : [], blocks = [], doc = { name: file.name, path: "", date: Date.now(), hand: null, got: {} };
+    if (!text.length && (o.start === "date" || o.main === "line")) notes.push("No text was found in it. If it is a scan, put “OCR PDF” before this step");
+    else if (o.start === "date") { const r = dayOf(its, o.order); if (r.date) { doc.got.d = { s: "", date: r.date, why: [] }; blocks.push({ type: "spot", id: "d", form: o.form }); } else notes.push(r.unclear ? `The date ${r.unclear} can be read in two ways, so it is left out` : "No date was found on the first page"); }
+    if (o.start === "num") blocks.push({ type: "words", text: String(nth).padStart(Math.max(2, String(of).length), "0") });
+    if (o.main === "line") { // not a page number, and no number that belongs to a person
+      const l = text.find((s) => letters(s) > 1 && !secret(s) && !/^(page|seite|página|pagina|पृष्ठ|صفحة)\s*\p{N}/iu.test(s)); if (l) { const g = [...l], t = g.slice(0, 70).join(""); doc.line = { s: g.length > 70 ? t.replace(/\s+\S*$/, "") || t : l }; blocks.push({ type: "line" }); } else if (text.length) notes.push("No first line was found");
+    }
+    if (o.main === "words" && o.words.trim()) blocks.push({ type: "words", text: o.words.trim() });
+    if (o.main === "old" || !blocks.some((b) => b.type !== "spot")) blocks.push({ type: "old", how: "all" });
+    const [r] = namesOf([doc], { blocks, sep: " ", short: true }), low = (s) => s.normalize("NFC").toLowerCase(), used = new Set(taken.map((x) => low(x.name))); notes.push(...r.notes.filter((x) => x[1] == null).map((x) => x[0]));
+    let named = r.stem, n = 2; while (used.has(low(named + ".pdf"))) named = `${r.stem} (${n++})`; if (n > 2) notes.push(`Another file has this name, so “(${n - 1})” was added`);
+    return { outs: [{ name: named + ".pdf", named, blob: new Blob([file.bytes], { type: "application/pdf" }) }], note: notes.length ? [...new Set(notes)].join(". ") + "." : "" };
+  },
+};
+
+/* ---------- The list of files ---------- */
+/** How each file stands. o: {list: the <ol>, remove(file), save(outs, button)}. A lane: {f, st: wait | work | done | fail, say, outs, why, safe, note} */
+export function board(o) {
+  const lanes = new Map(), sum = el("p.small", { role: "status", hidden: true }); let files = [], joins = false, was = "";
+  const laneOf = (f) => { let l = lanes.get(f); if (!l) lanes.set(f, (l = { f, st: "wait" })); return l; };
+  const what = (l) => (l.outs.length === 1 ? `${l.outs[0].name}, ${size(l.outs[0].blob.size)}` : `${plural(l.outs.length, "file")}, ${size(l.outs.reduce((a, x) => a + x.blob.size, 0))}`), made = (l) => !!l.outs?.length && l.outs.every((x) => x.blob);
+  const words = (l) => l.st === "work" ? l.say || "Working" : l.st === "done" ? (joins ? (api.tail === "done" ? "Put together" : "Ready to be put together") : "Done: " + what(l)) + (l.note ? ". " + l.note : "") : l.st === "fail" ? l.why : api.on ? "Waiting" : l.held ? "Not done yet" : l.f.pages ? plural(l.f.pages, "page") : "Turned into PDF first";
+  function row(l) {
+    const li = el("li"), say = el("i"), acts = el("span.ys-acts"), x = el("button.ib", { type: "button", "aria-label": "Remove " + l.f.name, onclick: () => o.remove(l.f) }, "×"); li.append(el("span", {}, el("b", { dir: "auto" }, l.f.name), say), acts, x); let st = "";
+    l.paint = () => {
+      const t = words(l); if (say.textContent !== t) say.textContent = t; x.disabled = l.st === "work" || (api.on && l.st !== "wait"); if (st === l.st) return; st = l.st; li.className = "ys-" + l.st; say.className = l.st === "fail" ? "bad" : "";
+      const get = l.st === "done" && made(l) ? ["Download", l.outs] : l.st === "fail" && l.safe?.outs.length ? [`Save it as after step ${l.safe.n}`, l.safe.outs] : null;
+      acts.replaceChildren(...(get ? [el("button.btn.ghost.small", { type: "button", "aria-label": `${get[0]}: ${l.f.name}`, onclick: (e) => o.save(get[1], e.currentTarget) }, get[0])] : []));
+    }; l.paint(); return li;
+  }
+  const count = (st) => files.filter((f) => laneOf(f).st === st).length;
+  const api = {
+    sum, on: false, tail: "", sig: null, laneOf, count, words, get lanes() { return files.map(laneOf); },
+    /** Nothing is left to do with these files and steps. */
+    get whole() { return files.length > 0 && count("done") === files.length && (!joins || api.tail === "done"); }, get begun() { return files.some((f) => laneOf(f).st !== "wait" || laneOf(f).held); },
+    set(l, join) { files = l; joins = join; for (const f of [...lanes.keys()]) if (!l.includes(f)) lanes.delete(f); o.list.replaceChildren(...api.lanes.map(row)); api.tell(); },
+    clear() { lanes.clear(); api.tail = ""; api.sig = null; },
+    paint(l) { l.paint?.(); api.tell(); },
+    tell() { const n = files.length, d = count("done"), b = count("fail"), t = n > 1 && (api.on || api.begun) ? [`${d} of ${n} ${joins ? "ready" : "done"}`, b && `${b} failed`, n - d - b && `${n - d - b} to go`].filter(Boolean).join(", ") : ""; if (t !== was) sum.textContent = was = t; sum.hidden = !t; },
+  };
+  return api;
+}
+
+/* ---------- Try it on one file ---------- */
+/** Three pages of our own, one of them empty. */
+async function sample() {
+  const { PDFDocument, StandardFonts, rgb } = await L.lib(), d = await PDFDocument.create({ updateMetadata: false }), f = await d.embedFont(StandardFonts.Helvetica), b = await d.embedFont(StandardFonts.HelveticaBold), ink = rgb(0.1, 0.12, 0.2), page = (l) => { const p = d.addPage([595, 842]); let y = 770; for (const [t, s, x] of l) { p.drawText(t, { x: 60, y, size: s, font: x ? b : f, color: ink }); y -= s * 2; } return p; };
+  const p = page([["Sample bill", 26, 1], ["Date: 12 March 2026", 13], ["To: Green Street Library", 13], ["Paper, 5 packs    40.00", 13], ["Pens, 20 pieces    18.00", 13], ["Total    58.00", 15, 1]]); p.drawRectangle({ x: 60, y: 420, width: 475, height: 70, color: rgb(1, 0.8, 0.2) }); p.drawText("A sample page, made on your device.", { x: 76, y: 450, size: 13, font: f, color: ink });
+  d.addPage([595, 842]); page([["Notes", 20, 1], ["The page before this one is empty.", 13], ["Thank you for your order.", 13]]);
+  return intake(new File([await savePdf(d)], "Sample.pdf", { type: "application/pdf" }));
+}
+/** A small picture of the first page, and how many pages there are. */
+async function look(o) {
+  if (o.blob.type.startsWith("image/") && o.blob.type !== "image/tiff") { const u = URL.createObjectURL(o.blob); return { pic: el("img", { src: u, alt: "", onload: () => URL.revokeObjectURL(u) }) }; }
+  if (!PDF(o)) return {}; const t = await openBlob(o.blob);
+  try { const d = await Promise.race([t.promise, new Promise((_, no) => { t.onPassword = () => no(new DOMException("", "PasswordException")); })]), c = await render(await d.getPage(1), { width: 260 }); return { pic: el("img", { src: c.toDataURL("image/jpeg", 0.8), alt: "" }), n: d.numPages }; } catch (e) { return { lock: e?.name === "PasswordException" }; } finally { t.destroy().catch(() => {}); }
+}
+/** The part of the page with the try. o: {files(), steps(): as for through() or a reason why not, toPdf(f, say), on(busy)}. Gives {box, draw()}. */
+export function trial(o) {
+  const pick = el("select", { "aria-label": "File to try" }), m = meter({ stop: true }), list = el("ol.files.ys-try", { "aria-label": "What each step made" }), end = el("p.small", { role: "status" }), b = el("button.btn.ghost", { type: "button", onclick: run }, "Try the steps");
+  const box = el("section.step", { hidden: true }, el("h2", {}, "Try it on one file"), el("p.small", {}, "See what each step makes before all files run. Your files stay as they are."), el("p.acts.ys-pick", {}, pick, b), m.box, list, end); let files = [], sig = "";
+  const wipe = () => { list.replaceChildren(); end.textContent = ""; }; pick.onchange = wipe;
+  async function show(name, outs, before) {
+    const l = outs.filter(PDF), o = l[0] || outs[0], s = await look(o), all = outs.reduce((a, x) => a + x.blob.size, 0), many = outs.length > 1;
+    list.append(el("li", {}, el("div.ys-pic", {}, s.pic || el("span", { "aria-hidden": "true" }, s.lock ? "Locked" : ending(o.name).slice(1).toUpperCase())), el("span", {}, el("b", {}, name), el("i", {}, [many ? `${plural(outs.length, "file")}, the first is ${o.name}` : o.name, s.n && plural(s.n, "page"), s.lock && "opens with your password", before && before !== all ? `${size(before)} → ${size(all)}` : size(all)].filter(Boolean).join(" · "))))); return all;
+  }
+  async function run() {
+    const steps = o.steps(); wipe(); if (typeof steps === "string") return m.fail(new UserError(steps), false); if (!steps) return;
+    const f = files[+pick.value]; o.on(true); b.disabled = pick.disabled = true; let was = 0, at = 0; const notes = [], total = steps.length + 1;
+    try {
+      m.set(0.02, "Working…"); const file = f ? await awake(f) : await sample(); let cur = [file];
+      if (!file.pdf) { const r = await o.toPdf(file, (t) => m.set(0.05, t)); if (r.note) notes.push(r.note); cur = r.outs || r; }
+      was = await show(file.pdf ? "Before the steps" : "As a PDF, before the steps", file.pdf ? [{ name: file.name, blob: new Blob([file.bytes], { type: "application/pdf" }) }] : cur);
+      await through(cur, steps, { from: 0, nth: 1, of: 1, notes, say: (i, p, t) => { at = i; m.set((i + 1 + p) / total, `Step ${i + 1}, ${steps[i].name}: ${t}`.replace(/: $/, "")); }, async made(i, outs) { was = await show(`${i + 1}. ${steps[i].name}`, outs, was); } });
+      m.done(); end.textContent = ["That worked. Nothing was saved, and the other files have not run yet.", steps.some((s) => s.id === "merge") && "With one file there is nothing to put together, so that step changes nothing here.", ...new Set(notes)].filter(Boolean).join(" ");
+    } catch (e) { const off = m.stopping || e?.name === "Stopped"; if (!off) list.append(el("li", {}, el("div.ys-pic", {}, el("span", { "aria-hidden": "true" }, "×")), el("span", {}, el("b", {}, `${at + 1}. ${steps[at].name}`), el("i.bad", {}, errorText(e))))); off ? m.fail(e, false) : m.fail(new UserError("The try ended at the step below."), false); }
+    b.disabled = pick.disabled = false; o.on(false);
+  }
+  return { box, busy(on) { b.disabled = on; }, draw(show2, now) {
+    const l = o.files(); box.hidden = !show2; if (l.length !== files.length || l.some((f, i) => f !== files[i])) { const was = files[+pick.value], k = l.indexOf(was); files = [...l]; pick.replaceChildren(...files.map((f, i) => el("option", { value: String(i) }, f.name)), el("option", { value: "-1" }, "A sample page")); pick.value = k >= 0 ? String(k) : files.length ? "0" : "-1"; if (k < 0) wipe(); } else if (!pick.options.length) pick.append(el("option", { value: "-1" }, "A sample page"));
+    if (now !== sig) { sig = now; if (!b.disabled) { wipe(); m.box.hidden = true; } }
+  } };
+}

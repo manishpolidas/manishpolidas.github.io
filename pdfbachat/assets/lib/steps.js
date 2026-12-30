@@ -1,10 +1,10 @@
 // Saved steps: the recipes of the Workflow page, kept in this browser, and their buttons on the home desk. Look: steps.css.
-// The recipes stay as they always were, under pb-recipes: {name: [[tool, {choices}], ...]}. What is not shown on the desk and what ran last is kept beside them, under pb-steps: {hide: [names], last: {name: time}}.
+// The recipes stay as they always were, under pb-recipes: {name: [[tool, {choices}], ...]}. What is not shown on the desk and what ran last is kept beside them, under pb-steps: {hide: [names], last: {name: time}, pin: [names that come first]}.
 import { $, el, plural } from "./core.js";
 const KEY = "pb-recipes", MORE = "pb-steps";
 const get = (k) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } };
 const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
-const more = () => { const m = get(MORE); return { hide: Array.isArray(m.hide) ? m.hide : [], last: m.last && typeof m.last === "object" ? m.last : {} }; };
+const more = () => { const m = get(MORE); return { hide: Array.isArray(m.hide) ? m.hide : [], last: m.last && typeof m.last === "object" ? m.last : {}, pin: Array.isArray(m.pin) ? m.pin.filter((n) => typeof n === "string") : [] }; };
 const without = (o, name) => Object.entries(o).filter(([n]) => n !== name);
 
 /** {name: steps}, in the order they were saved. */
@@ -12,13 +12,17 @@ export const recipes = () => Object.fromEntries(Object.entries(get(KEY)).filter(
 /** Keeps a recipe, the newest at the end. False when this browser does not keep it. */
 export const save = (name, steps) => put(KEY, Object.fromEntries([...without(get(KEY), name), [name, steps]])) && (used(name), true);
 /** Takes a recipe away. Gives back a function that brings it back as it was. */
-export function forget(name) { const a = get(KEY), b = get(MORE), m = more(); put(KEY, Object.fromEntries(without(a, name))); put(MORE, { hide: m.hide.filter((n) => n !== name), last: Object.fromEntries(without(m.last, name)) }); return () => { put(KEY, a); put(MORE, b); }; }
+export function forget(name) { const a = get(KEY), b = get(MORE), m = more(); put(KEY, Object.fromEntries(without(a, name))); put(MORE, { ...m, hide: m.hide.filter((n) => n !== name), last: Object.fromEntries(without(m.last, name)), pin: m.pin.filter((n) => n !== name) }); return () => { put(KEY, a); put(MORE, b); }; }
 export const shown = (name) => !more().hide.includes(name);
 export function show(name, on) { const m = more(); put(MORE, { ...m, hide: m.hide.filter((n) => n !== name).concat(on ? [] : name) }); }
+export const pinned = (name) => more().pin.includes(name);
+export const pin = (name, on) => { const m = more(); return put(MORE, { ...m, pin: m.pin.filter((n) => n !== name).concat(on ? name : []) }); };
+/** Names with the pinned ones first, all else as it was. */
+export const pinsFirst = (l) => { const p = more().pin; return [...l.filter((n) => p.includes(n)), ...l.filter((n) => !p.includes(n))]; };
 export function used(name) { if (!(name in recipes())) return; const m = more(); put(MORE, { ...m, last: Object.fromEntries([...without(m.last, name), [name, Date.now()]]) }); }
 
-/** The two steps that only the workflow has. */
-export const OWN = { rotate: "Rotate all pages", merge: "Merge into one" };
+/** The steps that only the workflow has. */
+export const OWN = { rotate: "Rotate all pages", merge: "Merge into one", name: "Name by what is in it" };
 const TOPDF = { docx: "word-to-pdf", xlsx: "excel-to-pdf", pptx: "powerpoint-to-pdf", html: "html-to-pdf", htm: "html-to-pdf", md: "markdown-to-pdf", txt: "text-to-pdf", csv: "csv-to-pdf", tsv: "csv-to-pdf", epub: "epub-to-pdf", ...Object.fromEntries("jpg jpeg jfif png webp gif bmp svg avif heic heif tif tiff".split(" ").map((x) => [x, "image-to-pdf"])) };
 export const ACCEPT = ".pdf,application/pdf,image/*," + Object.keys(TOPDF).map((x) => "." + x).join(",");
 /** The tool that turns this file into a PDF first. */
@@ -36,6 +40,7 @@ export function needs(id, v = {}, name = id) {
   if (id === "watermark-pdf" && v.kind === "image" && !v.img) return { ids: ["img"], ask: "Asks for a picture", say: `Choose a picture for ${name}` };
   if (id === "watermark-pdf" && v.kind === "who" && no("who")) return { ids: ["who", "why"], ask: "Asks who the copy is for", say: `Type who the copy is for in ${name}` };
   if (id === "qr-on-pdf" && no("text")) return { ids: ["text"], ask: "Asks for a link or text", say: `Type the link or text for ${name}` };
+  if (id === "name" && v.main === "words" && no("words")) return { ids: ["words"], ask: "Asks for the words of the name", say: `Type the words for ${name}` };
   return null;
 }
 
@@ -53,12 +58,13 @@ export function desk(d) {
     const me = ++turn, r = recipes(), m = more(), at = (x) => +m.last[x] || 0; if (Object.keys(r).length && !ts) ts = await d.names().catch(() => null); if (me !== turn) return;
     any = Object.keys(r).length > 0; let l = Object.keys(r).filter((x) => !m.hide.includes(x)).reverse().sort((a, b) => at(b) - at(a));
     if (!fresh) { const was = rows.map((x) => x.name).filter((x) => l.includes(x)); l = l.filter((x) => !was.includes(x)).concat(was); }
-    const same = l.length === rows.length && l.every((x, i) => rows[i].name === x && JSON.stringify(rows[i].steps) === JSON.stringify(r[x]));
-    if (!same) { rows = l.map((x) => row(x, r[x])); list.replaceChildren(...rows.slice(0, 5).map((x) => x.li)); }
+    l = pinsFirst(l);
+    const same = l.length === rows.length && l.every((x, i) => rows[i].name === x && rows[i].pin === m.pin.includes(x) && JSON.stringify(rows[i].steps) === JSON.stringify(r[x]));
+    if (!same) { rows = l.map((x) => row(x, r[x], m.pin.includes(x))); list.replaceChildren(...rows.slice(0, 5).map((x) => x.li)); }
     all.className = "ys-all" + (rows.length > 5 || Object.keys(r).length > rows.length ? "" : rows.length > 3 ? " ys-ph" : " ys-no"); paint();
   }
-  function row(x, steps) {
-    const words = steps.map(([id]) => name(id)).filter(Boolean).join(", "), say = el("small"), b = el("button.ys-b", { type: "button" }, el("b", { dir: "auto" }, x), words && el("span", {}, words), say, el("i", { "aria-hidden": "true" }, "Drop to run")), li = el("li", {}, b), it = { name: x, steps, li, b, say, words };
+  function row(x, steps, pin) {
+    const words = steps.map(([id]) => name(id)).filter(Boolean).join(", "), say = el("small"), b = el("button.ys-b", { type: "button" }, el("b", { dir: "auto" }, x), words && el("span", {}, words), say, el("i", { "aria-hidden": "true" }, "Drop to run")), li = el("li" + (pin ? ".ys-top" : ""), {}, b), it = { name: x, steps, pin, li, b, say, words };
     b.onclick = () => d.go(x, ps.filter(d.fits));
     // A file from outside can be dropped straight on the steps.
     const over = (e, on) => { if (![...e.dataTransfer.types].includes("Files")) return; e.preventDefault(); li.classList.toggle("ys-over", on); };
@@ -73,7 +79,7 @@ export function desk(d) {
     for (const r of rows) {
       const gone = ts ? r.steps.filter(([id]) => !known(id)).length : 0, asks = [...new Set(r.steps.map(([id, v]) => needs(id, v)?.ask).filter(Boolean))], slow = good.length >= 20 || r.steps.some(([id]) => id === "ocr-pdf");
       const t = !ps.length ? ["Tick a paper first"] : !good.length ? [`Cannot use ${d.kinds(bad)}`] : [gone && (gone === 1 ? "One step is not here any more" : `${gone} steps are not here any more`), ...asks, bad.length && "Leaves out " + Object.entries(out).map(([w, k]) => plural(k, w)).join(" and "), slow && "This can take some minutes"].filter(Boolean);
-      r.b.disabled = !good.length; r.say.textContent = t.join(". "); r.say.hidden = !t.length; r.b.setAttribute("aria-label", [r.name, r.words, ...t].filter(Boolean).join(". "));
+      r.b.disabled = !good.length; r.say.textContent = t.join(". "); r.say.hidden = !t.length; r.b.setAttribute("aria-label", [r.name, r.pin && "Pinned", r.words, ...t].filter(Boolean).join(". "));
     }
   }
   addEventListener("pageshow", (e) => { if (e.persisted) read(true); });

@@ -150,8 +150,8 @@ function mount(root) {
 
   /* Camera of a computer. A phone opens its own camera app, which takes better photos. */
   async function openCam() {
-    if (stream) return; if (!navigator.mediaDevices?.getUserMedia) return toast("This browser cannot use a camera here. Take a photo with another app, then choose it.");
-    try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { width: { ideal: 3840 }, height: { ideal: 2160 } } }); } catch (e) { return toast(e.name === "NotAllowedError" ? "This site may not use the camera yet. Give permission from the address bar and try again." : e.name === "NotFoundError" ? "No camera was found on this device." : "The camera did not start. Another app may be using it."); }
+    if (stream || openCam.on) return; if (!navigator.mediaDevices?.getUserMedia) return toast("This browser cannot use a camera here. Take a photo with another app, then choose it.");
+    openCam.on = true; try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { width: { ideal: 3840 }, height: { ideal: 2160 } } }).finally(() => (openCam.on = false)); } catch (e) { return toast(e.name === "NotAllowedError" ? "This site may not use the camera yet. Give permission from the address bar and try again." : e.name === "NotFoundError" ? "No camera was found on this device." : "The camera did not start. Another app may be using it."); }
     video.srcObject = stream; cam.hidden = false; await video.play().catch(() => {}); cam.querySelector("button").focus(); cam.scrollIntoView({ block: "nearest" });
   }
   function shoot() { if (!video.videoWidth) return; const [c, g] = canvas(video.videoWidth, video.videoHeight); g.drawImage(video, 0, 0); closeCam(); add({ name: "Camera photo", type: "", canvas: c }); }

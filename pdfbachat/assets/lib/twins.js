@@ -138,13 +138,15 @@ const shared = (a, b) => { let i = 0, j = 0, n = 0; while (i < a.length && j < b
 
 /* ---------- The same content in the file ---------- */
 const SKIP = new Set(["P", "Parent", "StructParent", "StructParents", "Metadata", "PieceInfo", "LastModified", "Dest", "A", "AA", "NM", "M", "Popup", "IRT", "Tabs", "B", "Annots", "Length", "Thumb", "ID", "Kids"]);
+/** In these lists the keys are names that the maker of the file chose, so none is passed over. N, D and R: the looks of a box. */
+const NAMED = new Set(["XObject", "Font", "ExtGState", "ColorSpace", "Pattern", "Shading", "Properties", "CharProcs", "N", "D", "R"]);
 /** A sign for each page that is only equal when all it shows is equal, byte for byte. */
 async function exact(bytes, say) {
   const P = await L.lib(), doc = await openLib(bytes), C = doc.context, memo = new Map(), hex = async (u) => { const h = new Uint8Array(await crypto.subtle.digest("SHA-256", u)); return btoa(String.fromCharCode(...h)); }, enc = new TextEncoder();
-  const of = async (o, deep = 0) => {
-    if (o instanceof P.PDFRef) { if (memo.has(o.tag)) return memo.get(o.tag); memo.set(o.tag, "round"); const v = await hex(enc.encode(await of(C.lookup(o), deep + 1))); memo.set(o.tag, v); return v; } if (deep > 60) return "deep" + Math.random();
+  const of = async (o, deep = 0, free = false) => {
+    if (o instanceof P.PDFRef) { if (memo.has(o.tag)) return memo.get(o.tag); memo.set(o.tag, "round"); const v = await hex(enc.encode(await of(C.lookup(o), deep + 1, free))); memo.set(o.tag, v); return v; } if (deep > 60) return "deep" + Math.random();
     if (o instanceof P.PDFStream) { const u = o.contents || o.getContents?.(); return "S" + (await of(o.dict, deep + 1)) + (u ? await hex(u) : Math.random()); }
-    if (o instanceof P.PDFDict) { const l = []; for (const [k, v] of o.entries()) { const n = k.decodeText(); if (!SKIP.has(n)) l.push(n + "=" + (await of(v, deep + 1))); } return "<" + l.sort().join(";") + ">"; }
+    if (o instanceof P.PDFDict) { const l = []; for (const [k, v] of o.entries()) { const n = k.decodeText(); if (free || !SKIP.has(n)) l.push(n + "=" + (await of(v, deep + 1, !free && NAMED.has(n)))); } return "<" + l.sort().join(";") + ">"; }
     if (o instanceof P.PDFArray) { const l = []; for (const v of o.asArray()) l.push(await of(v, deep + 1)); return "[" + l.join(",") + "]"; } return String(o);
   };
   const res = []; for (const [i, p] of doc.getPages().entries()) { const n = p.node, N = P.PDFName.of, an = n.Annots?.()?.asArray() || [], l = []; for (const a of an) { const d = C.lookup(a); if (d instanceof P.PDFDict) { const f = d.lookupMaybe?.(N("Parent"), P.PDFDict); l.push((await of(d)) + (f?.has(N("V")) ? await of(f.get(N("V"))) : "")); } } const c = n.get(N("Contents")), box = p.getCropBox(), m = p.getMediaBox(); res.push(await hex(enc.encode([c ? await of(c) : "", await of(n.Resources() || P.PDFNull), JSON.stringify([box, m, p.getRotation().angle]), l.join("|")].join("\n")))); if (i % 10 === 9) { say?.(i); await tick(); } } return res;
@@ -242,13 +244,13 @@ function mount(root) {
   const names = () => { listBox.hidden = !files.length; listBox.replaceChildren(...files.map((x) => el("li", {}, el("span", {}, el("b", { dir: "auto" }, x.f.name), x.facts && el("small", {}, plural(x.facts.length, "page"))), el("button.btn.ghost", { type: "button", "aria-label": "Take " + x.f.name + " out of the list", onclick: () => drop(x) }, "Remove")))); };
   async function go() {
     const me = ++job; res.hidden = step.hidden = run.hidden = true; wipe(); names(); busy(true); try {
-      for (const [k, x] of files.entries()) if (!x.facts) { const l = await facts(x.f, x.src, (p, t) => m.set(((k + p) / files.length) * 0.5, files.length > 1 ? `${x.f.name}: ${t}` : t)); if (me !== job) return; x.facts = l; names(); }
+      for (const [k, x] of files.entries()) if (!x.facts) { const l = await facts(x.f, x.src, (p, t) => m.set(((k + p) / files.length) * 0.5, files.length > 1 ? `${x.f.name}: ${t}` : t)); if (me !== job) { if (!files.length) m.done(); return; } x.facts = l; names(); }
       pages = files.flatMap((x) => x.facts.map((p) => ({ ...p, file: x, src: x.src }))); const starts = new Set(); let n = 0; for (const x of files) { starts.add(n); n += x.facts.length; }
       const r = await compare(pages, (p, t) => m.set(0.5 + p * 0.5, t)); if (me !== job) return; found = sort(pages, r, starts); looked = r.looked; near = r.near; ticked = new Set(); open = false;
       const info = (x, f) => { x.how = r.how.get(x.keep + "," + x.go) || null; const a = pages[x.keep], b = pages[x.go], turned = r.turn.get(x.go); if (f && f.list.length === 1 && (b.signed > a.signed || b.notes > a.notes || turned)) { [x.keep, x.go] = [x.go, x.keep]; x.how = null; } x.turned = r.turn.has(x.go) || r.turn.has(x.keep); };
       for (const f of found) { for (const x of f.list) info(x, f); if (f.kind === 1 && !f.often) for (const x of f.list) ticked.add(x.go); }
       near = near.map((x) => { const y = { type: "near", list: [{ keep: x.i, go: x.j }], kind: 3, why: x }, a = pages[x.i], b = pages[x.j]; if (b.signed > a.signed || (b.signed === a.signed && b.notes > a.notes)) flip(y); return y; }); m.done(); draw(); head.focus({ preventScroll: true }); step.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
-    } catch (e) { if (me !== job) return; await m.fail(e, undefined, { say: "Stopped. The pages were not all compared, so there is no answer yet.", acts: [el("button.btn", { type: "button", onclick: go }, "Compare the pages again")] }); }
+    } catch (e) { if (me !== job) { if (!files.length) m.done(); return; } await m.fail(e, undefined, { say: "Stopped. The pages were not all compared, so there is no answer yet.", acts: [el("button.btn", { type: "button", onclick: go }, "Compare the pages again")] }); }
   }
   /** The other one of the two is the one that can go. */
   function flip(f) { const x = f.list[0]; [x.keep, x.go] = [x.go, x.keep]; x.how = null; if (f.why) { const w = f.why; if (w.diff) w.diff = w.diff.map(([a, b]) => [b, a]); w.back = !w.back; } }

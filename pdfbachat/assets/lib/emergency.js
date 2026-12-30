@@ -26,7 +26,7 @@ function phoneNote(t) {
 const MON = "January February March April May June July August September October November December".split(" "), MONH = "जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर".split(" ");
 const SAY = {
   en: { head: "In an emergency, call", n: "My name", bg: "Blood group", al: "Allergies", me: "Medicines", il: "Illness", dr: "Doctor", ad: "Address", "+": "positive", "-": "negative", on: (y, m) => `Written in ${MON[m]} ${y}`, fold: "Fold", how: "Cut on the solid lines. Fold on the dashed line, with the words outside.", rule: "This line must be 5 cm long. If not, print again at 100%." },
-  hi: { head: "आपात स्थिति में फ़ोन करें", n: "मेरा नाम", bg: "रक्त समूह", al: "एलर्जी", me: "दवाइयाँ", il: "बीमारी", dr: "डॉक्टर", ad: "पता", "+": "पॉज़िटिव", "-": "नेगेटिव", on: (y, m) => `${MONH[m]} ${y} में लिखा`, fold: "मोड़ें", how: "सीधी लाइन पर काटें। बीच की टूटी लाइन पर मोड़ें, लिखाई बाहर रहे।", rule: "यह लाइन 5 सेमी लंबी होनी चाहिए। न हो तो 100% पर फिर छापें।" },
+  hi: { head: "आपात स्थिति में फ़ोन करें", n: "मेरा नाम", bg: "रक्त समूह", al: "एलर्जी", me: "दवाइयाँ", il: "बीमारी", dr: "डॉक्टर", ad: "पता", "+": "पॉज़िटिव", "-": "नेगेटिव", on: (y, m) => `${MONH[m]} ${y} में लिखा`, fold: "मोड़ें", how: "बिना टूटी लाइनों पर काटें। बीच की टूटी लाइन पर मोड़ें, लिखाई बाहर रहे।", rule: "यह लाइन 5 सेमी लंबी होनी चाहिए। न हो तो 100% पर फिर छापें।" },
 };
 const word = (d, k, ...a) => (d.lang === "both" ? ["en", "hi"] : [d.lang === "hi" ? "hi" : "en"]).map((l) => (a.length ? SAY[l][k](...a) : SAY[l][k])).join(" / ");
 

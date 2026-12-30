@@ -31,7 +31,12 @@ const get = (k, d) => { try { return JSON.parse(localStorage[k]) ?? d; } catch {
 export const csv = (rows) => "\ufeff" + rows.map((r) => r.map((c) => { let s = String(c ?? ""); if (/^[=+@\t]|^-(?![\d.])/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(",")).join("\r\n");
 /** items: {rate, qty, price, disc%}. inc: prices include tax. */
 export function tally(items, { inter, inc, round, noTax }) {
-  const lines = items.map((i) => { const g = i.qty * i.price * (1 - (i.disc || 0) / 100), rt = noTax ? 0 : +i.rate, tv = r2(inc && !noTax ? g / (1 + rt / 100) : g); const half = r2((tv * rt) / 200); return { ...i, taxable: tv, igst: inter ? r2((tv * rt) / 100) : 0, cgst: inter ? 0 : half, sgst: inter ? 0 : half }; });
+  /* Prices with tax inside: the price the person typed stays the total. The two halves must be equal, so an odd paisa goes to the taxable value. */
+  const lines = items.map((i) => {
+    const g = i.qty * i.price * (1 - (i.disc || 0) / 100), rt = noTax ? 0 : +i.rate, all = r2(g), tax = inc && !noTax ? g - g / (1 + rt / 100) : (all * rt) / 100;
+    const igst = inter ? r2(tax) : 0, half = inter ? 0 : r2(tax / 2);
+    return { ...i, taxable: inc && !noTax ? r2(all - igst - 2 * half) : all, igst, cgst: half, sgst: half };
+  });
   const sum = (k) => r2(lines.reduce((a, x) => a + x[k], 0)), t = { taxable: sum("taxable"), igst: sum("igst"), cgst: sum("cgst"), sgst: sum("sgst") };
   const raw = r2(t.taxable + t.igst + t.cgst + t.sgst); t.total = round ? Math.round(raw) : raw; t.off = r2(t.total - raw);
   return { lines, t };

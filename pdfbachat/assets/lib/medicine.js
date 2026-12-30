@@ -115,7 +115,7 @@ function tickRow(r, L, now, days, bw) {
 const d0 = (L, a, b) => L.list(a, b).join(" ");
 function tickOther(r, L, now, first) {
   if (r.u && r.u < first) return ended(r, L, now);
-  const w = FULL * 0.62, b = stack([block(B, clean(r.t), w - 14, 14), ...beside(r, L, now, w - 14), block(B, r.o === "need" ? [L.one(...OFTEN.need), clean(r.x)].filter(Boolean).join(": ") : clean(r.x), w - 14, 21, 13), ...when(r).map(([k, a, c]) => block(B, `${d0(L, a, c)}: ${amount(r, k) || L.one("see the prescription", "पर्चा देखें")}`, w - 14, 13)), !when(r).length && block(B, amount(r) || L.one("see the prescription", "पर्चा देखें"), w - 14, 13)], 3); const g = block(H, L.one("Dates taken", "कब ली"), FULL - w - 12, 12), h = max(b.h + 12, 74);
+  const w = FULL * 0.62, b = stack([block(B, clean(r.t), w - 14, 14), ...beside(r, L, now, w - 14), block(B, r.o === "need" ? [L.one(...OFTEN.need), clean(r.x)].filter(Boolean).join(": ") : clean(r.x), w - 14, 21, 13), ...when(r).map(([k, a, c]) => block(B, `${d0(L, a, c)}: ${amount(r, k) || L.one("see the prescription", "पर्चा देखें")}`, w - 14, 13)), !when(r).length && block(B, amount(r) || L.one("see the prescription", "पर्चा देखें"), w - 14, 13)], 3); const g = block(H, L.one("Dates taken", "किस तारीख को ली"), FULL - w - 12, 12), h = max(b.h + 12, 74);
   return { h, put: (y) => [S(rect(M, y, FULL, h), 1.3), seg(M + w, y, M + w, y + h, 1), ...b.put(M + 7, y + (h - b.h) / 2), ...g.put(M + w + 6, y + 4), ...[1, 2, 3].map((i) => seg(M + w + 8, y + 16 + ((h - 22) * i) / 3, M + FULL - 8, y + 16 + ((h - 22) * i) / 3, 0.8))] };
 }
 function dateHead(L, days, bw) {
@@ -130,7 +130,7 @@ function top(d, L, now, i, n) {
   const r = stack([block(B, L.date(now), 262, 24), ...L.safe("Throw away older charts", "पुराने चार्ट फेंक दें").map((x) => block(B, x, 262, 14))], 2); o.push(...l.put(M, y), ...r.put(M + FULL - 262, y, 1)); return { o, y: y + max(l.h, r.h) + 10 };
 }
 function foot(d, L) {
-  const by = clean(d.by), b = stack([block(H, (d.lang === "hi" ? "पर्चे से उतारा: " : "Copied from the prescription by ") + (by || "____________________") + (d.lang === "both" ? " · पर्चे से उतारा" : ""), FULL, 13), ...L.safe("Follow the prescription. Ask the doctor or chemist if anything is not clear.", "डॉक्टर के पर्चे के अनुसार ही दवा लें। कुछ साफ़ न हो तो डॉक्टर या केमिस्ट से पूछें।").map((x) => block(B, x, FULL, 13.5))], 2.5), y = HH - M - b.h; return { y: y - 9, o: [seg(M, y - 5, M + FULL, y - 5, 1.3), ...b.put(M, y)] };
+  const by = clean(d.by), b = stack([block(H, (d.lang === "hi" ? "पर्चे से लिखने वाले का नाम: " : "Copied from the prescription by ") + (by || "____________________") + (d.lang === "both" ? " · पर्चे से लिखने वाले का नाम" : ""), FULL, 13), ...L.safe("Follow the prescription. Ask the doctor or chemist if anything is not clear.", "डॉक्टर के पर्चे के अनुसार ही दवा लें। कुछ साफ़ न हो तो डॉक्टर या केमिस्ट से पूछें।").map((x) => block(B, x, FULL, 13.5))], 2.5), y = HH - M - b.h; return { y: y - 9, o: [seg(M, y - 5, M + FULL, y - 5, 1.3), ...b.put(M, y)] };
 }
 /** Rows onto sheets. A row is one piece: it goes on a sheet whole or on the next one. The head of its group is printed again there. null when one row is taller than a sheet. */
 function pack(groups, room) {

@@ -309,7 +309,7 @@ function mount(root) {
   async function build(v, say) {
     const k = keyOf(v), had = made.get(k); if (had) return had; const w = way, now = R, l = mineIx(), o = { paper: paper.value, name: f.name, src };
     const at = pts(now.script)[v]; let x = w === "words" ? await copy(now, { ...o, z: at }, say) : await larger(src, l, { ...o, n: v, rtl: now.rtl, boxes: l.map((i) => now.pages.find((q) => q.i === i).box) }, say); if (now !== R) return null; if (w === "words") { say?.(0.97, "Counting the words and numbers"); x.check = await check(now, x); // A last sheet with a line or two is saved by setting the end closer.
-      for (let t = 1; t < 3 && x.n > 1 && x.check.lastRows < 6; t++) { const y = await copy(now, { ...o, z: at, tight: t }, say); if (now !== R) return null; if (y.n < x.n) { y.check = await check(now, y); x = y; break; } } } made.set(k, x); return x;
+      for (let t = 1; t < 3 && x.n > 1 && x.check.lastRows < 6; t++) { const y = await copy(now, { ...o, z: at, tight: t }, say); if (now !== R) return null; if (y.n < x.n) { y.check = await check(now, y); x = y; break; } } } if (now !== R) return null; made.set(k, x); return x;
   }
   /** Makes the chosen copy at once: only so is the number of pages true. The other sizes follow for short files. */
   async function turnTo() {
@@ -348,7 +348,7 @@ function mount(root) {
   function paperFirst(o) {
     res.querySelector(".next")?.remove(); const dl = [...res.querySelectorAll(".acts .btn")].find((b) => b.textContent === "Download"), hand = navigator.pdfViewerEnabled === false || /Android|iPhone|iPad/i.test(navigator.userAgent), no = () => toast("No print window opened. Download the file and print it from there.");
     dl?.classList.add("ghost"); dl?.after(button("Print", () => {
-      const u = URL.createObjectURL(o.blob); if (hand) { if (!window.open(u, "_blank")) no(); return; } document.querySelector(".lgp-print")?.remove(); const fr = el("iframe.lgp-print", { src: u, title: "Large copy to print", tabindex: "-1" });
+      const u = (o.url ||= URL.createObjectURL(o.blob)); if (hand) { if (!window.open(u, "_blank")) no(); return; } document.querySelector(".lgp-print")?.remove(); const fr = el("iframe.lgp-print", { src: u, title: "Large copy to print", tabindex: "-1" });
       fr.onload = () => setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch { no(); } }, 300); document.body.append(fr);
     }, ""));
   }

@@ -208,7 +208,6 @@ export const hindi = {
   "upi-card": "upi card dukan ka qr code dukaan qr paisa lene ka code scan karke paise do bhugtan yahan karein counter card paise lo parking यूपीआई क्यूआर कोड दुकान भुगतान यहाँ भुगतान करें पैसे काउंटर कार्ड",
   "biodata": "biodata bayodata shaadi shadi ka biodata rishta vivah parichay parivar ki jankari ladka ladki बायोडाटा शादी विवाह रिश्ता परिचय परिवार",
   "emergency-card": "emergency card aapatkaal aapat kaal khoon ka group blood group rakt samuh kisko phone kare dawai dawa allergy bimari bujurg buzurg dadaji nana jeb ka card batua आपातकालीन कार्ड आपात स्थिति रक्त समूह खून का ग्रुप दवाई दवाइयाँ एलर्जी बीमारी बुज़ुर्ग फ़ोन बटुआ जेब",
-  "household-papers": "ghar ke kagaz kagaj kagzat dastavej dastavez almari kahan rakha hai bima parivar aadhar adhar insurance khatam tareekh घर के काग़ज़ कागज दस्तावेज़ अलमारी कहाँ रखा है बीमा परिवार आधार पासपोर्ट तारीख",
   "price-list": "rate list daam dam keemat kimat bhav suchi soochi dukaan dukan chai ki dukan dhaba menu card mehnga daam badlo रेट लिस्ट दाम कीमत भाव मूल्य सूची मेनू कार्ड दुकान चाय ढाबा होटल",
   "practice-paper": "graph kagaz kagaj paper char line copy chaar rekha lekhan abhyas sulekh varnmala khane wala dabba ग्राफ पेपर कागज चार लाइन सुलेख अभ्यास लेखन हिंदी लाइन खाने वाला",
   "visiting-cards": "visiting card vijiting card business card naam ka card dukan ka card phone number ka card card chhapna banana print ghar par विजिटिंग कार्ड बिज़नेस कार्ड नाम का कार्ड दुकान का कार्ड फ़ोन नंबर छापना बनाना",

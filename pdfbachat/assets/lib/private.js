@@ -151,7 +151,7 @@ function phones(t, taken, strong, pre) {
         else if (/^\d+$/.test(c) && t[out] === "+" && !/\d/.test(t[out + 1] || "")) { k = abroad(d); b = out + 1; } // "+" printed at the end in a right-to-left line
         else {
           k = form(c, d); const L = c.split(/\D+/).filter(Boolean).map((x) => x.length); if (L.filter((x) => x === 1).length > 2 && !told) k = 0;
-          const by = (i > 0 && g[i - 1].b - g[i - 1].a) || 0, af = (j < n - 1 && g[j + 1].b - g[j + 1].a) || 0; if (!told && / /.test(c) && !/[(]/.test(c) && (/^0/.test(c) ? by > 1 || af > 2 || (af === 2 && /^\d\d( \d\d){4}$/.test(c)) : by || af)) k = Math.max(0, k - 1);
+          const by = (i > 0 && !/\n/.test(t.slice(g[i - 1].b, g[i].a)) && g[i - 1].b - g[i - 1].a) || 0, af = (j < n - 1 && !sep.includes("\n") && g[j + 1].b - g[j + 1].a) || 0; if (!told && / /.test(c) && !/[(]/.test(c) && (/^0/.test(c) ? by > 1 || af > 2 || (af === 2 && /^\d\d( \d\d){4}$/.test(c)) : by || af)) k = Math.max(0, k - 1);
           if (w < 0) k = L.length === 1 ? (/^[6-9]\d{9}$/.test(d) ? 1 : 0) : k - 1; else if (w === 1 && k === 1) k = 2;
           if (told) k = k ? 2 : i === 0 && len < 16 && !(L.length === 1 && /^(?:19|20)\d{6}$/.test(d)) ? 1.5 : 0;
         }
@@ -204,4 +204,10 @@ export function detect(text) {
 /** Finds that may be something else. They are offered, and never marked together with the sure ones. */
 export const DOUBT = "perhaps";
 /** For the page: what is looked for, in words. Keep it in step with RULES and with the answer in _src/tools.mjs. */
-export const LOOKED = "Phone numbers of all countries, in their usual forms. Emails and UPI IDs. Card numbers, IBANs, and account numbers that stand after the word account. Dates of birth that stand after words such as born. ID and tax numbers: US SSN and EIN, UK National Insurance and NHS, Canadian SIN, Australian TFN, Brazilian CPF, Spanish DNI and NIE, Italian codice fiscale, French and German social security, German tax ID, Pakistani CNIC, Chinese ID, and from India PAN, Aadhaar, GSTIN, IFSC, voter ID and passport. EIN, NHS, SIN and TFN numbers are found only where their name stands before them, and short phone numbers only after a word such as Phone. A number in an unusual form can be missed. Names and addresses are not found by themselves.";
+export const LOOKED = [
+  ["Contact:", "phone numbers of all countries in their usual forms, short ones only after a word such as Phone, and emails."],
+  ["Money:", "card numbers, IBANs, UPI IDs, IFSC, and account numbers that stand after the word account."],
+  ["Date of birth:", "only after a word such as born."],
+  ["ID and tax numbers:", "US SSN and EIN. UK National Insurance and NHS. Canada SIN. Australia TFN. Brazil CPF. Spain DNI and NIE. Italy codice fiscale. France social security. Germany tax ID and social security. Pakistan CNIC. China resident ID. India PAN, Aadhaar, GSTIN, voter ID and passport. EIN, NHS, SIN and TFN only where their name stands before them."],
+  ["Not found by itself:", "names, addresses and numbers in an unusual form. Type them above, or draw a box."],
+];

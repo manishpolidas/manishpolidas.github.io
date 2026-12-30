@@ -118,6 +118,16 @@ card: 4111 1111 1111 1112
 aadhaar: 2341 2341 2345
 `)) { const type = l.slice(0, l.indexOf(":")); for (const t of l.slice(l.indexOf(":") + 1).split(" · ")) cases.push({ g: "not own", want: "!" + type, t: t.trim() }); }
 
+/** A column of numbers, one under the other: each is found, also without a word before it. */
+for (const l of lines(`
+212 555 0142 | 310 555 0199 | 415 555 0111
+07911 123456 | 07700 900123 | 07700 900456
+06 12 34 56 78 | 01 42 68 53 00 | 07 11 22 33 44
+98765 43210 | 91234 56780 | 99887 76655
+612 345 678 | 698 765 432 | 655 443 322
+020 7946 0958 | 0117 496 0321 | 0161 496 0999
+`)) { const v = l.split(" | "); for (const head of ["", "Phone\n"]) for (const x of v) cases.push({ g: "phones in a column", want: "any", t: head + v.join("\n"), v: x }); }
+
 const by = new Map(); let bad = 0; const sq = (s) => s.replace(/^[\s(+]+|[\s)]+$/g, "");
 for (const c of cases) {
   const hits = detect(c.t), show = hits.map((h) => `${h.type} “${h.value}”`).join(", ") || "nothing"; let ok;

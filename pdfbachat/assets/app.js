@@ -84,6 +84,7 @@
   }
   if ("launchQueue" in window && !$("#desk") && matchMedia("(display-mode:standalone),(display-mode:window-controls-overlay),(display-mode:minimal-ui)").matches) import(base + "assets/lib/opened.js").then((m) => m.elsewhere()).catch((e) => console.warn(e?.message || e)); // a PDF opened from the computer while this page is open
   if ("BroadcastChannel" in window) new BroadcastChannel("pdfbachat-clear").onmessage = (e) => import(base + "assets/lib/clean.js").then((m) => m.stop(e.data)); // "Clear this browser" in another tab
+  if ($("#desk") && location.pathname.replace(/index\.html$/, "") !== base) { const d = document.createElement("div"), p = document.createElement("p"); d.className = "w"; d.append(p); p.className = "note"; p.style.borderColor = "var(--sun)"; p.setAttribute("role", "alert"); p.textContent = "No internet, and the page you asked for is not saved on this device. This is the start page. Tools you made ready before still open."; $("main").prepend(d); } // sw.js answers with the start page
   if ("serviceWorker" in navigator) {
     const sw = navigator.serviceWorker, v = new URL(src).searchParams.get("v"), tell = () => sw.controller?.postMessage({ v }); // which version this page is, so that it never gets parts of another one
     tell(); sw.addEventListener("controllerchange", tell); if (location.protocol === "https:") sw.register(base + "sw.js", { scope: base });

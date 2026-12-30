@@ -109,7 +109,7 @@ const net=(r,o={},ms=20000)=>{const a=new AbortController,t=setTimeout(()=>a.abo
 async function got(p,h){for(const cache of["default","reload"]){const x=await net(B+p,{cache});if(!x.ok)throw new Error(p+" "+x.status);const b=await x.arrayBuffer();if(await right(b,h))return[b,x.headers.get("content-type")]}throw new Error(p+" is of another version")}
 let M;const list=()=>M||=(async()=>{let m=await json(C,"offline.json");if(!m){const[b,t]=await got("offline.json",LIST);await put(C,"offline.json",b,t);m=JSON.parse(new TextDecoder().decode(b))}m.by=new Map(m.files.map(f=>[f[0],f[1]]));return m})().catch(e=>{M=null;throw e});
 /* Which page has which version. A page that is not listed has this one. */
-let T;const tabs=()=>T||=json(NOTE,"offline-tabs",{}),keep=t=>put(NOTE,"offline-tabs",new TextEncoder().encode(JSON.stringify(t)),"application/json");
+let T;const tabs=()=>T||=json(NOTE,"offline-tabs",{}),keep=t=>put(NOTE,"offline-tabs",new TextEncoder().encode(JSON.stringify(t)),"application/json").catch(()=>{}); // with no room left the note stays in memory, and the page still opens
 const young=new Map,mark=async(id,v)=>{if(!id)return;young.set(id,Date.now());const t=await tabs();if((t[id]||V)===v)return;if(v===V)delete t[id];else t[id]=v;await keep(t)};
 /* A new version: its own parts, and those of every tool that was made ready, are fetched before the old ones go. If one is missing, the old version stays whole and in charge. */
 self.addEventListener("install",e=>e.waitUntil((async()=>{
@@ -117,7 +117,7 @@ const m=await list(),want=new Map,add=(p,h)=>want.set(p,h);for(const i of m.core
 if(await caches.has(NOTE))for(const r of await(await caches.open(NOTE)).keys()){if(!r.url.includes("/offline-ready/"))continue;const n=await json(NOTE,new URL(r.url).pathname.slice(B.length)),t=n&&m.tools[n.id];if(!t)continue;
 for(const i of[...m.base,...m.pdf,...t.parts])add(m.files[i][0],m.files[i][1]);for(const p of n.more)if(m.by.has(p))add(p,m.by.get(p));add(n.page,"")}
 const olds=(await caches.keys()).filter(k=>HEX.test(k)&&k!==C),q=[...want];
-await Promise.all(Array.from({length:6},async()=>{while(q.length){const[p,h]=q.shift(),n=isVen(p)?VEN:C;if(await at(n,p))continue;let ok=false;
+await Promise.all(Array.from({length:6},async()=>{while(q.length){const[p,h]=q.shift(),n=isVen(p)?VEN:C,had=await at(n,p);if(had&&(n===C||await hash(await had.arrayBuffer())===h))continue;let ok=false;
 if(h&&n===C)for(const o of olds){const r=await at(o,p);if(!r)continue;const b=await r.arrayBuffer();if(await hash(b)===h){await put(C,p,b,r.headers.get("content-type"));ok=true;break}}
 if(!ok){const[b,t]=await got(p,h).catch(e=>{q.length=0;throw e});await put(n,p,b,t)}}}));
 self.skipWaiting()})()));
@@ -126,8 +126,9 @@ async function sweep(all){const t=await tabs(),live=new Set((await self.clients.
 self.addEventListener("activate",e=>e.waitUntil((async()=>{
 const was=await json(NOTE,"offline-versions",[]),old=was.filter(v=>v!==V).at(-1),any=(await caches.keys()).some(k=>HEX.test(k)&&k!==C),t=await tabs(),live=await self.clients.matchAll({type:"window",includeUncontrolled:true}),n={};
 for(const w of live){const v=t[w.id]||(old||(any?"net":V));if(v!==V)n[w.id]=v}T=n;await keep(n);
-await put(NOTE,"offline-versions",new TextEncoder().encode(JSON.stringify([...was.filter(v=>v!==V),V].slice(-6))),"application/json");
+await put(NOTE,"offline-versions",new TextEncoder().encode(JSON.stringify([...was.filter(v=>v!==V),V].slice(-6))),"application/json").catch(()=>{});
 for(const k of await caches.keys())if(/^pdfbachat-engines-\\d+$/.test(k)&&k!==VEN&&k!==NOTE)await caches.delete(k);
+const m=await list().catch(()=>0);if(m&&await caches.has(VEN)){const c=await caches.open(VEN);for(const r of await c.keys()){const h=m.by.get(new URL(r.url).pathname.slice(B.length));if(h&&await hash(await(await c.match(r)).arrayBuffer())!==h)await c.delete(r)}}
 await sweep(true);await self.clients.claim()})()));
 self.addEventListener("message",e=>{const d=e.data||{};if(d.v)e.waitUntil(mark(e.source?.id,d.v).then(async()=>{const p=new URL(e.source.url).pathname.slice(B.length).replace(/index\\.html$/,"");if(d.v===V&&!await at(C,p)){const[b,t]=await got(p,"");await put(C,p,b,t)}}).catch(()=>{}));if(d.ask&&e.ports[0]){e.ports[0].postMessage(V);if(d.take)self.clients.claim().catch(()=>{})}});
 async function page(e,p){

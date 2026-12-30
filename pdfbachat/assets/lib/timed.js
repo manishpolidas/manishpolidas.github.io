@@ -86,7 +86,7 @@ function mount(root) {
   const forget = () => { S = null; try { localStorage.removeItem(KEY); } catch { /* blocked */ } };
   const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v?.v === 1 && v.file?.hash && Number.isInteger(v.n) && v.n > 0 && v.n <= MOST && v.ans && v.phase ? v : null; } catch { return null; } };
   // Half a second in which a tap that was meant for the screen before does nothing. detail > 1: the device itself calls it a double tap.
-  const turned = () => { shown = performance.now(); }, early = (e) => { if (performance.now() - shown < WAIT && e.target.closest("button,summary,input[type=checkbox]")) { e.preventDefault(); e.stopPropagation(); } };
+  const turned = () => { shown = performance.now(); }, early = (e) => { if (performance.now() - shown < WAIT && e.target.closest("button,summary,input[type=checkbox]") && !e.target.closest(".ofl")) { e.preventDefault(); e.stopPropagation(); } };
   root.addEventListener("click", early, true);
   /** A dialog whose buttons do not take the second half of a double tap. */
   const ask = (...a) => { const v = dialog(...a), d = [...document.querySelectorAll("dialog.dlg")].at(-1), at = performance.now(); d.addEventListener("click", (e) => { if (performance.now() - at < WAIT && e.target.closest("button")) { e.preventDefault(); e.stopPropagation(); } }, true); return v.then((x) => { turned(); return x; }); };

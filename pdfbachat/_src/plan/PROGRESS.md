@@ -38,6 +38,7 @@ Rules: our own code only, no outside service, no other PDF site named, no pull r
 - "PDF to audio" removed on 30 December, the owner said yes: its voice held eSpeak NG (GPL-3.0). speech.js was put together again without it, only for Audio to text. Old links go to Read aloud. The PDFBachat sitemap is in the root robots.txt.
 - 30 Dec, phone layout check of all 152 tools: 20 fixes (long file names wrap, main button at the foot in Crop, Bookmarks and Thumbmark, signature box buttons always seen, chosen options not cut).
 - 30 Dec, keyboard and screen reader check: 12 fixes (result and errors are said and get the focus, fields no longer hidden under the yellow bar, Delete keeps its place in page lists). Open: focus after Compare and Translate, tabs of the signature window with arrow keys.
+- Offline use, 6 fixes: an outdated engine file is replaced, a full storage no longer stops pages from opening, Timed practice can be made ready, clear messages for no room, a busy server and a page that is not saved.
 - PAUSED by the owner on 30 December: start no new ideas until they say so. Still open: 163, 197, 52, 169, 186 and the later rounds.
 - 29 Dec 2026: the owner wants a new name (Foldzi, Papoodle, Fixapage, Foldadoc, Docmuffin were offered, .com free that day) and an international market. No choice yet. New designs must work in every country.
 - Rounds 7 to 12: designer notes in notes/.

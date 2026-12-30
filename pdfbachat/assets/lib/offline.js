@@ -55,7 +55,7 @@ const hex = async (b) => [...new Uint8Array(await crypto.subtle.digest("SHA-256"
 class Newer extends Error {}
 async function fetchPart(f, seen) {
   for (const cache of ["default", "reload"]) {
-    const a = new AbortController(); let t = setTimeout(() => a.abort(), 20000); const r = await fetch(BASE + f.path, { cache, headers: { "x-part": "1" }, signal: a.signal }); if (!r.ok) throw new Newer(f.path);
+    const a = new AbortController(); let t = setTimeout(() => a.abort(), 20000); const r = await fetch(BASE + f.path, { cache, headers: { "x-part": "1" }, signal: a.signal }); if (!r.ok) throw r.status > 499 || r.status === 429 ? new Error(f.path + " " + r.status) : new Newer(f.path);
     const bits = []; let n = 0; for (const rd = r.body.getReader(); ; ) { const { done, value } = await rd.read(); clearTimeout(t); if (done) break; t = setTimeout(() => a.abort(), 20000); bits.push(value); n += value.length; seen(Math.min(1, n / f.raw) * f.gz); }
     const b = await new Blob(bits).arrayBuffer(); if (f.hash ? (await hex(b)) !== f.hash : !new TextDecoder().decode(b).includes("app.js?v=" + V)) continue;
     await (await caches.open(isEngine(f.path) ? ENG : CODE)).put(BASE + f.path, new Response(b, { headers: { "content-type": r.headers.get("content-type") || "", "content-length": String(b.byteLength) } })); return seen(f.gz);
@@ -127,7 +127,7 @@ async function tap() {
     if ((await guard()) !== V) throw new Error("no helper"); tapped = null; return end();
   } catch (e) {
     console.warn(e); job = null;
-    if (e?.name === "QuotaExceededError" || (await full(turn.raw))) return draw({ text: `There is no room for it on this device. ${mb(turn.raw)} are needed.`, label: "Try again", tone: "no" });
+    if (e?.name === "QuotaExceededError" || (await full(turn.raw))) { tapped = `There is no room for it on this device. ${mb(turn.raw)} are needed.`; return look(); }
     if (e instanceof Newer) { draw({ text: "This site was just updated. Reload the page first.", label: "Reload", tone: "no" }); btn.dataset.go = "1"; return; }
     off = !(await online()); tapped = "It is not ready yet."; return look();
   }

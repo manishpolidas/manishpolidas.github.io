@@ -515,7 +515,9 @@ html[data-look=strong] .cs-c .cs-p{box-shadow:inset 0 0 0 5px var(--acc)}html[da
 .cmpg{position:relative}.cmpg i{position:absolute;mix-blend-mode:multiply;cursor:pointer}.cmpg i.del,.cmkey i.del{background:#FFB4A8}.cmpg i.ins{background:#A5E3BE}.cmpg i.now{outline:2px solid #17130F;outline-offset:1px}.cmkey i{display:inline-block;width:14px;height:14px;vertical-align:-2px;border:1px solid var(--rule)}.cmkey i.del{background:#D72814}.cmkey i.ins{background:#005ADC}
 .cmlist{padding-inline-start:34px;max-height:520px;overflow:auto;border-top:1px solid var(--hair);margin:8px 0 0}.cmlist li{border-bottom:1px solid var(--hair)}.cmlist button{display:block;width:100%;text-align:start;background:none;border:0;padding:9px 4px;cursor:pointer;font-size:15px}.cmlist button:hover{background:var(--bg)}.cmlist small{color:var(--muted);font-size:13.5px}.cmlist em{font-style:normal;font-size:13.5px;font-weight:600;border:1px solid var(--acc);color:var(--acc);padding:0 6px;margin-inline-start:6px;border-radius:var(--br)}.cmlist span{display:block;overflow-wrap:anywhere}.cmlist del{color:var(--red)}.cmlist ins{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
 .cmck{display:flex;gap:8px;align-items:center;min-height:40px;font-size:15px}
-@media(max-width:640px){.cmstage.two{gap:6px}.cmpane{max-height:56vh}}
+.cmkey{display:flex;flex-wrap:wrap;gap:2px 16px;margin:4px 0}
+/* Phone: the old page over the new one, large enough to read. */
+@media(max-width:640px){.cmstage.two{grid-template-columns:minmax(0,1fr);gap:6px}.cmpane{max-height:64vh;overscroll-behavior-x:contain}.two .cmpane{height:max(190px,29vh)}.cmstage.near .cmpg,.cmstage.near .cmpane>canvas{width:180%}}
 
 /* Cover letter, the second view of the resume builder. The two columns and preview card come from certificates (.ct-), the letter box from form letters (.fl-). */
 .cl-tabs{display:flex;gap:8px;margin:16px 0 14px;scroll-margin-top:12px}.cl-tabs a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:1.5px solid var(--rule);border-radius:var(--br);background:var(--face);color:var(--ink);font-weight:700;text-decoration:none}.cl-tabs a[aria-current]{background:var(--sun);border-color:var(--sun);color:var(--onSun)}
@@ -653,9 +655,14 @@ html .plate.myd-page .fld.myd-f{grid-template-columns:minmax(0,1fr) auto}
 html[data-size] .myd-bar{position:static;flex-wrap:wrap}html[data-size] .myd-bar>div{flex:1 1 100%}html[data-size] .myd-bar .lnk{margin-inline-start:0}}
 
 /* What differs besides the words: the groups, the marks on the pages and the facts of both files. */
-.dfr-groups{margin:12px 0 4px}.dfr-groups .btn[aria-pressed=false]{opacity:.75;text-decoration:line-through;text-decoration-thickness:1px}
+.dfr-groups{margin:12px 0 4px}.dfr-zoom{display:none}.dfr-bar+p:empty{display:none}@media(min-width:641px){.dfr-bar>[role=status]:not(:nth-child(2)){order:1}}
+.dfr-first{display:block}.dfr-first button{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center;align-content:center;width:100%;min-height:44px;padding:4px 0;margin:0;border:0;border-top:1px solid var(--hair);background:none;color:inherit;font-size:16px;text-align:start;cursor:pointer}.dfr-first b+button,.dfr-first button:first-of-type{margin-top:8px}.dfr-first button:hover{background:var(--bg)}.dfr-first span{font-weight:600;overflow-wrap:anywhere}.dfr-first small{font-size:14px;color:var(--muted)}
+.cmkey i.dfr-kd{background:#FFB4A8}.cmkey i.dfr-ki{background:#A5E3BE}.cmkey i.dfr-kl{background:#fff;border:2px solid #1D4ED8}.cmkey i.dfr-kf{background:#fff;border:0;border-bottom:3px dotted #7A3E9D}
+/* Phone: the groups in one row that moves sideways, the steps under the page numbers, both at the thumb. */
+@media(max-width:640px){.dfr-groups{display:flex;align-items:center;gap:10px;margin-inline-end:-16px}.dfr-groups .tools{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-inline-end:16px}.dfr-groups .btn{flex:none}
+.dfr-bar .sep{display:none}.dfr-bar>[role=status]:not(:nth-child(2)){flex:1 1 60px;text-align:end;line-height:1.2}.dfr-bar .btn{flex:1 1 40%}.dfr-zoom{display:inline-grid;margin-inline-start:auto}}
 .dfr-list h4{margin:18px 0 0;font-size:17px}.dfr-list h4 small{font-weight:400;font-size:14px;color:var(--muted)}.dfr-list .cmlist{max-height:none}.dfr-list{max-height:min(76vh,680px);overflow:auto;border-block:1px solid var(--hair);margin:8px 0 0;padding:0 0 10px}
-.cmpg i.dfr-look{mix-blend-mode:normal;background:none;border:2px solid #1D4ED8;margin:-4px 0 0 -4px;padding:2px;box-sizing:content-box}.cmpg i.dfr-look.now{outline:3px solid #17130F}.cmpg i.dfr-form{background:none;border-bottom:3px dotted #7A3E9D}
+.cmpg i.dfr-look{mix-blend-mode:normal;background:none;border:2px solid #1D4ED8;margin:-4px 0 0 -4px;padding:2px;box-sizing:content-box}.cmpg i.dfr-look.now{outline:3px solid #17130F}.cmpg i.dfr-form{background:none;border-bottom:3px dotted #7A3E9D}.cmpg i.dfr-form.now{outline:0;background:#FFE58A;border-bottom:3px solid #17130F}
 .dfr-t{overflow-x:auto}.dfr-t td{overflow-wrap:anywhere;min-width:86px}.dfr-t .t{margin-top:6px}
 .dfr-out h3{margin-top:22px}
 
@@ -1539,7 +1546,7 @@ html[data-size="2"] .whx-pages{grid-template-columns:repeat(auto-fill,minmax(130
 
 /* One text with the changes marked. A line, a dotted line or a stroke says the same as the colour. */
 .rdl-out{overflow:clip}
-.rdl-who{border-bottom:1px solid var(--hair);padding-bottom:12px;margin-bottom:12px}.rdl-who p{margin:0 0 6px;font-size:16px;overflow-wrap:anywhere}.rdl-who span{color:var(--muted);font-size:15px}
+.rdl-who{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-bottom:1px solid var(--hair);padding-bottom:12px;margin-bottom:12px}.rdl-who p{margin:0;grid-column:1;font-size:16px;overflow-wrap:anywhere}.rdl-who .btn{grid-column:2;grid-row:1/3}
 .rdl-out del{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}.rdl-out ins{color:var(--green);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.rdl-out ins.rdl-mv{color:var(--acc);text-decoration-style:dotted}
 .rdl-text{font-size:18px;line-height:1.65;max-width:44em;padding:8px 0 20px;overflow-wrap:anywhere}.rdl-text:focus{outline:0}
 .rdl-p{margin:0 0 12px;padding-inline-start:13px;border-inline-start:3px solid transparent;font-size:18px;line-height:1.65;letter-spacing:0}.rdl-p.rdl-on{border-color:var(--ink)}h4.rdl-p{font-size:23px}h5.rdl-p{font-size:20px}

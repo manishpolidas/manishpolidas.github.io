@@ -3,6 +3,7 @@
 import { el, out, loadImage, canvasOf, tick, stem, plural, UserError, ocr, size, apart, wordsOf, langOptions, langStart, langFiles, langOrder, keepLang, glue, isRtl, undirected } from "./core.js";
 import { dropzone, fields, meter, busy, saveAs, toast, dialog, nextLine } from "./ui.js";
 import { STRANGE, judge, poor, question, unread } from "./script.js";
+import { ready as whiten, readWhole } from "./readable.js";
 
 const KEEP = 3200, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 export const letters = (s) => (s.match(/[\p{L}\p{N}]/gu) || []).length;
@@ -92,29 +93,30 @@ function textOf(lines) {
 /** Reads src (a canvas). lang: both (English and Hindi), or codes of the reader such as "hin" or "spa+eng". worker: from ocr(). ask: gives odd, what judge() in script.js has against the language. say(text) names each look. Tries the plain picture, or another way up, when the first look is poor. */
 const codes = (lang) => (lang === "both" ? "eng+hin" : langOrder(lang));
 export async function readPicture(src, { worker, lang = "both", turn = 0, free = true, ask = false, say = () => {} }) {
-  const k = clamp(1800 / Math.max(src.width, src.height), 1, 3) * Math.min(1, 3000 / Math.max(src.width, src.height)), main = codes(lang); let now = worker.pbLangs;
+  const long = Math.max(src.width, src.height), k = clamp(KEEP / long, Math.min(1, KEEP / long), 3), main = codes(lang); let now = worker.pbLangs;
   const use = async (l, mode) => { if (now !== l) { await langFiles(l); await worker.reinitialize(l); worker.langs = worker.pbLangs = now = l; } await worker.setParameters({ tessedit_pageseg_mode: mode, user_defined_dpi: "200" }); };
   const read = async (c, l, mode = "3") => { await use(l, mode); return rawLines((await worker.recognize(c, {}, { blocks: true, text: false })).data.blocks); };
+  const all = async (c) => { await use(main, "3"); const r = await readWhole(c, worker); return Object.assign(rawLines(r.data.blocks), { first: rawLines(r.first.blocks).flatMap((l) => l.ws) }); };
   const scored = (raw, o) => {
-    const ws = raw.flatMap((l) => l.ws), n = ws.reduce((x, w) => x + letters(w.s), 0), long = ws.filter((w) => letters(w.s) > 2);
+    const ws = raw.flatMap((l) => l.ws), first = raw.first || ws, all = first.reduce((x, w) => x + letters(w.s), 0), n = ws.reduce((x, w) => x + letters(w.s), 0), long = ws.filter((w) => letters(w.s) > 2);
     // The engine can read lines that run up the page. The picture is still on its side then, so such a look counts for half.
     const part = long.length && long.filter((w) => w.y1 - w.y0 > w.x1 - w.x0).length > long.length / 2 ? 0.5 : 1;
-    return { ...o, raw, n, sure: n ? (part * ws.reduce((x, w) => x + w.conf * letters(w.s), 0)) / n : 0, mark: part * ws.reduce((x, w) => x + (w.conf > 55 ? (w.conf / 100) ** 2 * letters(w.s) : 0), 0) };
+    return { ...o, raw, first, n, sure: all ? (part * first.reduce((x, w) => x + w.conf * letters(w.s), 0)) / all : 0, mark: part * ws.reduce((x, w) => x + (w.conf > 55 ? (w.conf / 100) ** 2 * letters(w.s) : 0), 0) };
   };
   const look = async (tn, plain, name) => {
-    say(name); await tick(); const a = placed(src, tn * 90, k), ready = clean(plain ? canvasOf(a.c) : a.c); await tick(); const tilt = lean(ready); let c = plain ? a.c : ready, m = a.m;
+    say(name); await tick(); const a = placed(src, tn * 90, k), ready = whiten(plain ? canvasOf(a.c) : a.c); await tick(); const tilt = lean(ready); let c = plain ? a.c : ready, m = a.m;
     if (tilt) { const r = placed(c, -tilt, 1); c = r.c; m = r.m.multiply(m); }
-    const one = scored(await read(c, main), { c, m, turn: tn, tilt, plain }); if (plain || covered(c, one.raw) > 0.85) return one;
+    const one = scored(plain ? await read(c, main) : await all(c), { c, m, turn: tn, tilt, plain }); if (plain || covered(c, one.raw) > 0.85) return one;
     // Lists and tables are sometimes skipped by the reader's own layout. Then all of it is read as one block.
     const two = scored(await read(c, main, "6"), { c, m, turn: tn, tilt, plain, block: true }); return two.mark > one.mark * 1.03 ? two : one;
   };
   let best = await look(turn, false, "Reading"); const more = async (...a) => { const r = await look(...a); if (r.mark > best.mark * 1.1) best = r; };
   // Writing of another kind is told by its letters. Then more looks in the same language would only take time.
-  let odd = ask && poor(best.raw.flatMap((l) => l.ws)) ? await judge(best.c, worker, { early: true }) : null; const quick = !!odd; if (odd) free = false;
+  let odd = ask && poor(best.first) ? await judge(best.c, worker, { early: true }) : null; const quick = !!odd; if (odd) free = false;
   if (!quick && (best.sure < 80 || best.n < 8)) await more(turn, true, "Taking a second look");
   if (free && (best.sure < 70 || best.n < 8)) for (const t of [1, 3, 2]) { await more((turn + t) % 4, false, "Trying it another way up"); if (best.turn !== turn && best.sure > 82) break; }
   const ws = best.raw.flatMap((l) => l.ws), hindi = ws.some((w) => DEV.test(w.s) && w.conf > 60);
-  if (ask && !quick && poor(ws)) { await use(main, "3"); odd = await judge(best.c, worker, { words: ws }); }
+  if (ask && !quick && poor(best.first)) { await use(main, "3"); odd = await judge(best.c, worker, { words: best.first }); }
   if (hindi && (lang === "hin" || (lang === "both" && ws.some((w) => /^\d+$/.test(w.s))))) { say("Checking the numbers"); figures(best.raw, await read(best.c, lang === "hin" ? "eng" : "hin"), lang === "hin"); }
   const t = tidy(best.raw, best.m); return { turn: best.turn, tilt: best.tilt, plain: best.plain, sure: best.sure, odd, left: t.left, ...textOf(t.lines) };
 }

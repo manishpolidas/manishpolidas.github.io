@@ -932,7 +932,7 @@ function garbage(s) {
   return bad > s.length * 0.3 || (ind > 20 && odd > ind * 0.03);
 }
 /** Straight lines in a scan. They are taken out of the picture, because the OCR trips over them. */
-function scanRules(c) {
+export function scanRules(c) {
   const g = c.getContext("2d"), W = c.width, H = c.height, im = g.getImageData(0, 0, W, H), px = new Uint8Array(W * H), d = im.data, k = c.scale, long = Math.round(26 * k), h = [], v = [];
   const lum = (i) => d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11; let sum = 0, cnt = 0; for (let i = 0; i < px.length; i += 97) { sum += lum(i); cnt++; } const lim = Math.min(185, (sum / cnt) * 0.78);
   for (let i = 0; i < px.length; i++) px[i] = lum(i) < lim ? 1 : 0;
@@ -947,7 +947,9 @@ function scanRules(c) {
     }
   };
   scan(H, W, (a, b) => a * W + b, h, long); scan(W, H, (a, b) => b * W + a, v, Math.round(11 * k));
-  const thin = (l) => l.filter((q) => { const t = q.last - q.p0 + 1; return t < 4.5 * k && q.b - q.a > t * 6; }), hs = thin(h), near = (x, y) => hs.some((q) => x > q.a - 2 * k && x < q.b + 2 * k && y > q.p0 - 2 * k && y < q.last + 2 * k), vs = thin(v).filter((q) => q.b - q.a >= long || (near(q.p0, q.a) && near(q.p0, q.b)));
+  // The line along the top of Hindi and Bengali words is part of the letters, and so is the one at the foot of Arabic words: ink hangs from it or stands on it all along. A real line has little beside it.
+  const hung = (q) => { const m = Math.max(3, Math.round(k)); if (q.b - q.a > W * 0.45) return false; return [q.last + m, q.p0 - m].some((y) => { let n = 0; if (y >= 0 && y < H) for (let x = q.a; x < q.b; x++) n += px[y * W + x]; return n > (q.b - q.a) * 0.12; }); };
+  const thin = (l) => l.filter((q) => { const t = q.last - q.p0 + 1; return t < 4.5 * k && q.b - q.a > t * 6; }), hs = thin(h).filter((q) => !hung(q)), near = (x, y) => hs.some((q) => x > q.a - 2 * k && x < q.b + 2 * k && y > q.p0 - 2 * k && y < q.last + 2 * k), vs = thin(v).filter((q) => q.b - q.a >= long || (near(q.p0, q.a) && near(q.p0, q.b)));
   g.fillStyle = "#fff"; for (const q of hs) g.fillRect(q.a - 1, q.p0 - 1, q.b - q.a + 2, q.last - q.p0 + 3); for (const q of vs) g.fillRect(q.p0 - 1, q.a - 1, q.last - q.p0 + 3, q.b - q.a + 2);
   const to = (q) => ({ p: (q.p0 + q.last + 1) / 2 / k, a: q.a / k, b: q.b / k }); return { h: hs.map(to), v: vs.map(to) };
 }
@@ -960,10 +962,8 @@ async function sharedOcr(langs, onProgress) {
   onStop(dropOcr); const s = shared; s.tell = onProgress; restOcr(s); return s.w;
 }
 const restOcr = (s) => { clearTimeout(s.t); s.t = setTimeout(() => { if (shared === s && !s.busy) { shared = null; s.w.then((w) => w.terminate()); } }, 60000); };
-/** Makes the paper even and white where the reader needs it: the small dots of Arabic letters get lost among specks. */
-export async function ready(c, w) { if (/ara/.test(w.langs || "")) (await import("./words.js")).clean(c); }
 async function ocrPage(pg, w, scale = /ara/.test(w.langs || "") ? 300 / 72 : 2.8) {
-  const c = await render(pg, { scale, max: 14e6 }), k = c.scale, vp = pg.getViewport({ scale: 1 }), rule = scanRules(c); await ready(c, w); const { data } = await w.recognize(c, {}, { blocks: true }); c.width = c.height = 0;
+  const c = await render(pg, { scale, max: 14e6 }), k = c.scale, vp = pg.getViewport({ scale: 1 }), { data, rule } = await (await import("./readable.js")).readWhole(c, w); c.width = c.height = 0;
   const yen = /chi_sim|jpn/.test(w.langs || ""); (data.blocks || []).forEach((b) => b.paragraphs.forEach((p) => p.lines.forEach((l) => apart(l.words.map((x) => x.bbox), l.words.map((x) => x.text)))));
   const lines = (data.blocks || []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines)).map((l) => ({ l, ws: wordsOf(l).map((x) => ({ ...x, text: undirected(yen ? x.text : x.text.replace(/¥(?=\s?[\d-])/g, "₹")).replace(/^[|\[\]]+(?=.)|(?<=.)[|\[\]]+$/g, "").trim() })).filter((x) => x.text && (x.confidence > 40 || /[\p{L}\p{N}₹]/u.test(x.text)) && !/^[|_~]+$/.test(x.text)) })).filter((x) => { const q = x.ws.filter((y) => /[\p{L}\p{N}]/u.test(y.text)); return q.length && q.reduce((n, y) => n + y.confidence, 0) / q.length > 28; });
   for (const { ws } of lines) if (ws.length > 1 && /^[«*¢°+»©®]$/.test(ws[0].text)) ws[0].text = "•";

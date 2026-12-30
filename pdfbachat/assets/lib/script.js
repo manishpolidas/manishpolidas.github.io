@@ -138,7 +138,7 @@ const CLEAR = 0.85, POOR = 55, abc = (s) => (s.match(/\p{L}/gu) || []).length;
 export function certainty(words) { let n = 0, s = 0; for (const w of words) { const k = abc(w.s); n += k; s += k * w.conf; } return { n, sure: n ? s / n : 0 }; }
 const LOW = 45, low = (words) => words.filter((w) => w.conf < LOW);
 /** Quick look at words that were read: worth a closer one? Either all of it was read badly, or a good part. */
-export const poor = (words) => { const { n, sure } = certainty(words); return n < 12 || sure < POOR || certainty(low(words)).n > Math.max(60, n * 0.25); };
+export const poor = (words) => { const { n, sure } = certainty(words); const bad = low(words).filter((w) => /[\p{L}\p{N}]/u.test(w.s)); return n < 12 || sure < POOR || certainty(bad).n > Math.max(60, n * 0.25) || bad.length > Math.max(10, words.length * 0.18); }; // Kannada, read as English, gives few letters and many figures
 /** The rows that were read badly on a page that was read well elsewhere. words: with their boxes on the page as it was read. */
 function badRows(L, words) {
   const ws = words.filter((w) => abc(w.s)).map((w) => ({ ...w, p: L.m.transformPoint({ x: (w.x0 + w.x1) / 2, y: (w.y0 + w.y1) / 2 }) }));

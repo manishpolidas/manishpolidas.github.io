@@ -80,6 +80,8 @@ export function laidOut(words) {
       const b = l[0].base, k = b && b.x1 !== b.x0 ? (b.y1 - b.y0) / (b.x1 - b.x0) : 1, y = b && (b.y0 + b.y1) / 2, base = Math.abs(k) < 0.02 ? { ...b, y0: y, y1: y } : b;
       return l.sort((a, b) => a.x0 - b.x0).map((w) => ({ ...w, base, s: asDrawn(w.s), last: false }));
     }
+    // A line that leans only a little, less than half its height from end to end, is laid level for the same reason.
+    const b = l[0].base, box = l[0].line; if (b && box && b.x1 > b.x0 && b.y1 !== b.y0) { const k = (b.y1 - b.y0) / (b.x1 - b.x0), x0 = Math.min(...l.map((w) => w.x0)), x1 = Math.max(...l.map((w) => w.x1)), high = l.map((w) => w.y1 - w.y0).sort((p, q) => p - q)[l.length >> 1], y = b.y0 + ((x0 + x1) / 2 - b.x0) * k; if (Math.abs(k) * (x1 - x0) < high * 0.6) l = l.map((w) => ({ ...w, base: { ...b, y0: y, y1: y } })); }
     const o = []; for (const w of l) { const p = o.at(-1); if (p && w.s && p.s && cjk(p.s + w.s) && !glue(p.s, w.s)) Object.assign(p, { s: p.s + w.s, x1: Math.max(p.x1, w.x1), y0: Math.min(p.y0, w.y0), y1: Math.max(p.y1, w.y1), last: w.last }); else o.push(w); } return o;
   });
 }

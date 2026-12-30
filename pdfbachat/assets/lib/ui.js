@@ -478,6 +478,10 @@ export function runner(root, def, tool) {
         const keep = el("button.btn.ghost.small", { type: "button", onclick: async () => { goes(); m.done(); if (left.length) await reasons(LOST); const r = batch(i); r.note = [`Stopped after ${i} of ${todo.length}, so ${plural(todo.length - i, "file")} ${todo.length - i === 1 ? "was" : "were"} not done.`, r.note].filter(Boolean).join(" "); show(r); } }, good > 1 ? `Keep these ${good}` : outs.length === 1 && outs[0].name.length < 40 ? `Keep ${outs[0].name}` : "Keep this file");
         const more = el("button.btn.ghost.small", { type: "button", onclick: () => run() }, "Start again"); goes(`Carry on from file ${i + 1}`, () => run({ at: i, outs, notes, left, html, did })); same = () => { goes(); more.remove(); };
         m.fail(e, false, { say: `Stopped after ${i} of ${todo.length}.`, acts: [keep, more] });
+      } else if (m.stopping && todo.length === 1 && e.part) {
+        // Stopped in the middle of one file, and the tool can hand over what was finished.
+        const keep = el("button.btn.ghost.small", { type: "button", onclick: async () => { if (running) return; running = true; go.disabled = true; try { m.set(0.95, "Saving…"); const x = await e.part.make(); m.done(); did.push({ file: todo[0], r: x, opts: { ...f.val } }); fill(did.at(-1)); if (x.html) html = x.html; show(batch(1)); } catch (y) { m.fail(y, false); } end(); } }, e.part.label);
+        m.fail(e, false, { say: e.part.say, acts: [keep] }); same = () => keep.remove();
       } else { about ||= todo.find((x) => String(e?.message).includes(`“${x.name}”`)); m.fail(e, about && !(e.file && e.file !== about.file) ? ways(about) : false); }
     }
     end(); if (adrift()) go.focus({ preventScroll: true });

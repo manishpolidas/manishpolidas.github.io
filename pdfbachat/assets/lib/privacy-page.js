@@ -7,9 +7,10 @@ const stay = (l) => { const s = l.map(small), long = s.indexOf("until you remove
 let turn = 0;
 async function list() {
   const box = $("#pn-kept"), me = ++turn; let k; try { k = await kept(); } catch (e) { console.error(e); k = { kinds: [], bad: "What is kept here could not be read." }; } if (me !== turn) return;
+  const open = k.kinds.some((g) => g.lock === false && !g.site), sure = k.kinds.every((g) => g.site || g.lock != null); // said once above the rows when it is known for all of them
   const now = [k.bad && el("p.bad", {}, k.bad), !k.kinds.length && !k.bad && el("p", {}, el("b", {}, "Nothing. "), "This site has kept nothing here."),
-    k.sum && el("p", {}, el("b", {}, k.sum), " Only in this browser. This site cannot see it from anywhere else."),
-    k.kinds.length > 0 && el("ul.pn-l", {}, k.kinds.map((g) => el("li", {}, el("h3", {}, el("span", {}, g.name), g.size && el("em", {}, g.size)), el("p", {}, g.what), el("p.small", {}, [stay(g.stays), g.site ? "None of your files is in it." : g.lock ? "Protected with your password." : g.lock === false && "Not protected with a password."].filter(Boolean).join(" ")))))].filter(Boolean);
+    k.sum && el("p", {}, el("b", {}, k.sum), " Only in this browser. This site cannot see it from anywhere else.", open && sure && (k.kinds.some((g) => g.lock) ? " Not protected with a password, except where it says so." : " Not protected with a password.")),
+    k.kinds.length > 0 && el("ul.pn-l", {}, k.kinds.map((g) => el("li", {}, el("h3", {}, el("span", {}, g.name), g.size && el("em", {}, g.size)), el("p", {}, g.what), el("p.small", {}, [stay(g.stays), g.site ? "None of your files is in it." : g.lock ? "Protected with your password." : !sure && g.lock === false && "Not protected with a password."].filter(Boolean).join(" ")))))].filter(Boolean);
   if (box.textContent !== now.map((n) => n.textContent).join("")) box.replaceChildren(...now);
 }
 const say = (n, t) => { n.hidden = false; if (n.textContent !== t) n.textContent = t; };

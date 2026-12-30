@@ -71,7 +71,7 @@
       let hits = look(); if (!hits.length) hits = look(true); const bare = all_.filter((x) => !/^\d|^(kb|mb|cm|mm|px)$/.test(x)); if (!hits.length && bare.length && bare.length < all_.length) hits = look(false, bare);
       res.replaceChildren(...hits.map((x) => { const li = d.createElement("li"); li.append(row(x.t, q.value)); return li; }));
       if (!hits.length) { const p = d.createElement("p"); p.textContent = "No tool matches that. Try a shorter word, such as merge or Word."; const li = d.createElement("li"); li.append(p); res.append(li); }
-      res.hidden = false; at = -1; say.textContent = hits.length + " tools found";
+      res.hidden = false; at = -1; say.textContent = hits.length + (hits.length === 1 ? " tool found" : " tools found");
     };
     q.oninput = find; q.onfocus = () => q.value && find();
     q.form.onsubmit = (e) => { e.preventDefault(); const a = (at >= 0 || q.value.trim()) && res.querySelectorAll("a")[Math.max(0, at)]; if (a) a.click(); };
@@ -83,7 +83,7 @@
     const p = new URLSearchParams(location.search).get("q"); if (p) { q.value = p; q.oninput(); }
   }
   /* Ctrl+K, Cmd+K on a Mac, and "/" while nobody types: the search of the start page, on other pages a small window (quick.js). On the window, so that an editor with a use of its own for the key comes first. */
-  const mac = /^(Mac|iP)/.test(navigator.platform), hint = $(".find kbd"); if (hint && mac) hint.textContent = "⌘ K";
+  const mac = /^(Mac|iP)/.test(navigator.platform); if (mac) for (const k of document.querySelectorAll(".find kbd,.links kbd")) k.textContent = "⌘ K";
   window.pbSeek = { seek, yours, row };
   if (window === top) addEventListener("keydown", (e) => {
     if (e.defaultPrevented || e.isComposing || e.altKey) return; const c = e.ctrlKey || e.metaKey, box = $("dialog[open]");

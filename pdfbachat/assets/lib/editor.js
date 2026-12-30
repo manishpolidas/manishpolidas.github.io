@@ -317,7 +317,7 @@ export function editor(v, cfg) {
   /* typing in place */
   function edit(id, all) {
     const o = get(id); if (!o || o.t !== "text") return; stopEdit(); ed.pick(id);
-    const n = els.get(id), t = n.querySelector(".tx"); editing = id; fr.classList.add("ed");
+    const n = els.get(id), t = n.querySelector(".tx"); editing = id; fr.classList.add("typing");
     t.textContent = o.text; t.style.whiteSpace = o.fix ? "pre-wrap" : "pre"; if (!o.fix) { t.style.width = "auto"; t.style.minWidth = "4px"; n.style.width = "auto"; } n.style.height = "auto";
     t.contentEditable = "true"; try { t.contentEditable = "plaintext-only"; } catch {}
     t.setAttribute("role", "textbox"); t.setAttribute("aria-label", "Text"); t.setAttribute("aria-multiline", "true"); t.spellcheck = false;
@@ -327,7 +327,7 @@ export function editor(v, cfg) {
     t.onblur = () => stopEdit();
   }
   function stopEdit() {
-    if (!editing) return; const id = editing, n = els.get(id), t = n?.querySelector(".tx"); editing = null; fr.classList.remove("ed");
+    if (!editing) return; const id = editing, n = els.get(id), t = n?.querySelector(".tx"); editing = null; fr.classList.remove("typing");
     if (!t) return; const s = t.innerText.replace(/\r/g, "").replace(/\n$/, ""), o = get(id); t.onblur = null; n.o = null;
     if (!o) return;
     if (!s.trim() || (o.was != null && s === o.was && o.fresh)) { ed.objs = ed.objs.filter((x) => x.id !== id); if (ed.sel === id) ed.sel = null; draw(); if (hist[hi].some((x) => x.id === id)) { if (o.fresh) { hist.length = hi; hi--; ed.objs = hist[hi]; draw(); bar(); } else ed.commit(); } panel(); return; }

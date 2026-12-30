@@ -122,7 +122,7 @@ export function path(o) {
       const y = ok(s), on = s === next, sk = P.skip[s] && !done[s](), [t, ...b] = body[s](on), acts = b.filter(Boolean), bs = acts.filter((x) => x.tagName !== "UL");
       return el("li" + (y ? ".on" : "") + (on ? ".ap-now" : ""), on ? { "aria-current": "step" } : {}, el("i", { "aria-hidden": "true" }, y ? "✓" : String(all.indexOf(s) + 1)), el("div", {}, el("h4", { tabindex: "-1" }, NAME[s], (y || on) && el("span", {}, sk ? "Not needed" : y ? "Done" : "Next")), !sk && el("p", {}, t), !sk && acts.find((x) => x.tagName === "UL"),
         el("p.acts", {}, !sk && bs, NO[s] && (sk || !y) && el("button.lnk", { type: "button", onclick: () => mark(s, "skip", !sk) }, sk ? "Do this step after all" : NO[s]), s === "send" && P.did.send && el("button.lnk", { type: "button", onclick: () => mark("send", "did", 0) }, "Not sent yet"))));
-    })), el("p.small", {}, "Files you add stay on this device. They wait on the desk of this site for an hour after you last used them here, so you can leave and come back."), pick);
+    })), el("p.small", {}, "Files you add stay on this device. They wait on the desk of this site for up to an hour, so you can leave and come back. The hour starts again each time you go from this list to a tool."), pick);
     return box;
   }
   /** For the bar that stays at the bottom: which step is next, and the one button that does it. null: every step is done. */

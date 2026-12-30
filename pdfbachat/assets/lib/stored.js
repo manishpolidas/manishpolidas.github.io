@@ -100,7 +100,7 @@ export function stored(kit) {
     },
     async zip() {
       const by = {}, held = await locks(), l = await rows(["pdfbachat-zip", "keep"]); for (const r of l) (by[String(r[0]).split(":")[0]] ||= []).push(r);
-      return Object.entries(by).map(([id, rs]) => { const f = rs.filter(([k, x]) => x instanceof Blob).length; return recs("pdfbachat-zip", rs, { name: rs.find(([k]) => k.endsWith(":zip"))?.[1].name || "A ZIP", dir: 1, more: f ? `with ${plural(f, "changed file")}` : "", tools: ["open-zip"], stay: HOUR, busy: held.has("pb-zip:" + id) }, () => { const was = get("pb-zip"); if (Object.keys(by).length < 2) local()?.removeItem("pb-zip"); return () => was != null && put("pb-zip", was); }); });
+      return Object.entries(by).map(([id, rs]) => { const f = rs.filter(([k, x]) => x instanceof Blob).length; return recs("pdfbachat-zip", rs, { name: rs.find(([k]) => k.endsWith(":zip"))?.[1].name || "A ZIP", dir: 1, more: f ? `with ${plural(f, "changed file")}` : "", tools: ["open-zip"], stay: "While its tab is open, and up to an hour after you last used it", busy: held.has("pb-zip:" + id) }, () => { const was = get("pb-zip"); if (Object.keys(by).length < 2) local()?.removeItem("pb-zip"); return () => was != null && put("pb-zip", was); }); });
     },
     async claim() { const v = await rows(["pdfbachat-claim", "kv"]), c = parse(v.find(([k]) => k === "claim")?.[1]), who = c?.claim?.why || c?.claim?.name; return v.length ? [recs("pdfbachat-claim", v, { name: who ? `Claim ${q(who)}` : "The claim", more: plural(list(c?.bills).length, "bill"), tools: ["expense-claim"], busy: (await locks()).has("pdfbachat-claim") })] : []; },
     // An Undo must not put an open paper among locked ones, so it looks first if a password was set since.

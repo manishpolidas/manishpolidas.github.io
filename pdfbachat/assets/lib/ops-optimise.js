@@ -361,20 +361,26 @@ export async function broken(d) {
 }
 const repair = {
   each: true, damaged: true, action: "Repair PDF",
-  after: (done) => (done.some((d) => d.r.cut) ? { warn: "Saved, but some pages are damaged" } : {}),
-  opts: [{ id: "way", label: "Method", type: "select", options: [["auto", "Rebuild, keep text"], ["pictures", "Save what can be seen as pictures"]], hint: "Use pictures only if the rebuilt file still gives trouble." }],
-  async run({ file, opts: o, progress }) {
+  after: (done) => { const w = done.length === 1 && done[0].r.words; return w ? { ...(w.lost ? { miss: { name: "No page could be put together", say: `But ${w.say}`, save: w.save } } : {}), foot: w.foot } : done.some((d) => d.r.cut) ? { warn: "Saved, but some pages are damaged" } : {}; },
+  opts: [{ id: "way", label: "Method", type: "select", def: typeof document !== "undefined" && $("#tool")?.dataset.preset === "words" ? "words" : "auto", options: [["auto", "Rebuild, keep text"], ["pictures", "Save what can be seen as pictures"], ["words", "Save only the words that are left"]], hint: "Use pictures only if the rebuilt file still gives trouble." }],
+  async run({ file, opts: o, progress, of = 1 }) {
+    // Words that are left in loose pieces: words-left.js. lost: no page could be put together.
+    const words = async (lost) => { const M = await import("./words-left.js"), w = await M.found(file, progress, { all: !lost }); if (!w.none) return { outs: w.outs, note: lost && of > 1 ? `No page could be put together, but ${w.say} ${w.note}` : lost ? w.note : `${w.say[0].toUpperCase()}${w.say.slice(1).replace(/ (is|are) still in the file/, " saved")} ${w.note}`, html: of > 1 ? null : w.html, words: { ...w, lost } }; throw new UserError(`${lost ? "No page" : "No text"} could be found in “${file.name}”.${w.far ? " " + w.far : ""} If it came by email or download, get it again: it may be incomplete.`); };
+    if (o.way === "words") return words(false);
     await lib(); progress(0.1, "Looking for pages"); const was = await probe(file.bytes), name = `${stem(file.name)}-repaired.pdf`, facts = [], good = (x) => x.n - x.bad.length, some = (l) => l.slice(0, 20).join(", ") + (l.length > 20 ? " and more" : "");
     let got = null; try { const s = await salvage(file.bytes); if (s) { progress(0.5, "Rebuilding"); const b = await savePdf(s.d), now = await probe(b); if (now?.n) got = { b, now, s, cut: (await broken(s.d)).filter((n) => !now.bad.includes(n)) }; } } catch (e) { console.warn(e); }
+    // Only empty pages came out: words in loose pieces are worth more, and a damaged lock is named.
+    if (got && !was && o.way !== "pictures" && got.now.bad.length === got.now.n) try { return await words(true); } catch (e) { if (e.lock || e.name === "Stopped") throw e; }
     if (got && o.way !== "pictures" && (!was || good(got.now) >= good(was))) {
       if (!was) facts.push("The file could not be opened before."); if (got.s.head) facts.push(got.s.head < 0 ? "The start of the file was missing." : "There was foreign data before the start."); if (got.s.how === "loose") facts.push("The list of pages was lost. Pages are in the order they were stored, which may differ from the original. Bookmarks and form fields could not be saved.");
       if (got.now.bad.length) facts.push(`Nothing readable on page ${some(got.now.bad)}: empty there before, or lost.`);
       const k = got.cut.length; if (k) facts.unshift(k === 1 ? `Page ${got.cut[0]} is damaged and stops early. What came after that place is missing.` : `${plural(k, "page")} are damaged and stop early: ${some(got.cut)}. What came after that place is missing.`);
-      return { outs: [out(name, got.b)], cut: k, note: `${plural(got.now.n, "page")} saved with a fresh structure. ${facts.join(" ") || "No serious damage was found."} Data missing from the file cannot be brought back.` };
+      let html = null; if (of === 1) try { const M = await import("./words-left.js"), bad = [...got.cut, ...got.now.bad].sort((a, b) => a - b); if (bad.length || got.s.how === "loose" || M.cutOff(file.bytes)) html = await M.askMore({ file, fixed: got.b, bad, n: got.now.n, loose: got.s.how === "loose" }); } catch (e) { console.warn(e); }
+      return { outs: [out(name, got.b)], cut: k, html, note: `${plural(got.now.n, "page")} saved with a fresh structure. ${facts.join(" ") || "No serious damage was found."} Data missing from the file cannot be brought back.` };
     }
     const see = was || got?.now;
     if (see) return { outs: [out(name, await savePdf(await rebuildPictures(was ? file.bytes : got.b, progress)))], note: `${plural(see.n, "page")} saved as pictures${o.way === "pictures" ? "" : ", because the inner structure was too damaged to rebuild"}. Text cannot be selected. OCR can bring that back.${see.bad.length ? ` Nothing could be seen on page ${some(see.bad)}.` : ""}` };
-    throw new UserError(`No page could be found in “${file.name}”. If it came by email or download, get it again: it may be incomplete.`);
+    return words(true);
   },
 };
 

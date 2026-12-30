@@ -214,14 +214,17 @@ const word = {
 /* ---------- Tables ---------- */
 /** Tables in order; one that carries on over the page edge stays one, its repeated header dropped. */
 function tablesOf(ps) {
+  // A table under a heading of its own, such as "February" after "January", is a new one even when its columns are the same.
+  const heads = new Set(), name = (b) => b.text.replace(/\bpage\s*\d+(\s*(of|\/)\s*\d+)?|\(?\b(continued|contd|cont)\b\.?\)?/gi, "").replace(/[\s:.,-]+/g, " ").trim().toLowerCase(), own = (p, t) => p.blocks.slice(0, p.blocks.indexOf(t)).some((b) => b.head && b.text && name(b) && !heads.has(name(b)));
   const all = []; let last = null;
   for (const p of ps) {
     let prev = last; last = null; const ts = p.blocks.filter((b) => b.type === "table");
     ts.forEach((t, k) => {
-      const c = prev && carriesOn(prev, t, p.blocks[0] === t);
+      const c = prev && !own(p, t) && carriesOn(prev, t, p.blocks[0] === t);
       if (c) { prev.cells.push(...t.cells.slice(c - 1)); prev.to = p.no; last = prev; prev = null; }
       else { const n = { ...t, cells: [...t.cells], from: p.no, to: p.no }; all.push(n); if (k === ts.length - 1) last = n; }
     });
+    for (const b of p.blocks) if (b.head && b.text) heads.add(name(b));
   }
   return all;
 }

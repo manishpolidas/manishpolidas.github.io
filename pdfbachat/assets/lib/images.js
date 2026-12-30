@@ -13,6 +13,8 @@ async function open(f) {
 function fit(im, w, h, W, H, bg) { let s = im, a = w, b = h; while (a / 2 > W && b / 2 > H) { a = Math.round(a / 2); b = Math.round(b / 2); const n = canvasOf(s, a, b); if (s !== im) s.width = 0; s = n; } const c = canvasOf(s, W, H, bg); if (s !== im) s.width = 0; return c; }
 const seeThrough = (im, w, h) => { const k = Math.min(1, 400 / Math.max(w, h)), c = canvasOf(im, w * k, h * k), d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) return true; return false; };
 async function encode(c, type, q) { const b = await toBlob(c, type, q); if (b.type !== type) throw new UserError(`This browser cannot write ${EXT[type].toUpperCase()} files. Choose JPG.`); return b; }
+/** A WebP holds at most 16,383 pixels a side. Chrome cuts off the rest without a word. */
+const WEBP = 16383, TALL = "A WebP picture can be at most 16,383 pixels long, so this one was made smaller. Choose JPG or PNG to keep the size.", most = (type, max) => (type === MIME.webp ? Math.min(max || WEBP, WEBP) : max), shrunk = (type, w, h, max) => type === MIME.webp && Math.max(w, h) > WEBP && !(max && max <= WEBP);
 const limit = (w, h, max) => (max && Math.max(w, h) > max ? [Math.max(1, Math.round((w * max) / Math.max(w, h))), Math.max(1, Math.round((h * max) / Math.max(w, h)))] : [w, h]);
 
 const compress = { accept: "image/*", each: true, saves: true, action: "Compress",
@@ -26,7 +28,7 @@ const compress = { accept: "image/*", each: true, saves: true, action: "Compress
   ],
   async run({ file, opts, progress }) {
     const { im, w, h, t } = await open(file), clear = opts.format === "auto" && t !== "image/jpeg" && seeThrough(im, w, h), type = MIME[opts.format === "auto" ? (clear ? "webp" : "jpg") : opts.format];
-    let [W, H] = limit(w, h, opts.max), blob, note = ""; const bg = type === "image/jpeg" ? opts.bg || "#ffffff" : null; let c = fit(im, w, h, W, H, bg);
+    let [W, H] = limit(w, h, most(type, opts.max)), blob, note = shrunk(type, w, h, opts.max) ? TALL : ""; const bg = type === "image/jpeg" ? opts.bg || "#ffffff" : null; let c = fit(im, w, h, W, H, bg);
     if (opts.mode === "quality") { progress(0.5, "Compressing…"); blob = await encode(c, type, (opts.q || 75) / 100); }
     else {
       const most = (opts.kb || 200) * (opts.unit || 1024), goal = Math.min(most, Math.max(2048, file.size));
@@ -49,7 +51,7 @@ const convert = { accept: "image/*", each: true, action: "Convert",
     { id: "max", label: "Longest side", type: "number", min: 16, max: 16000, placeholder: "Keep", hint: "In pixels." },
   ],
   async run({ file, opts, progress }) {
-    progress(0.4, "Converting…"); const { im, w, h } = await open(file), [W, H] = limit(w, h, opts.max), type = MIME[opts.to], c = fit(im, w, h, W, H, opts.to === "jpg" ? opts.bg || "#ffffff" : null), b = await encode(c, type, (opts.q || 90) / 100); c.width = 0; im.src = "";
-    return { outs: [out(`${stem(file.name)}.${opts.to}`, b, { note: `${W} × ${H}` })], note: /gif/i.test(file.type) ? "Only the first frame of an animation is kept." : "" };
+    progress(0.4, "Converting…"); const { im, w, h } = await open(file), type = MIME[opts.to], [W, H] = limit(w, h, most(type, opts.max)), c = fit(im, w, h, W, H, opts.to === "jpg" ? opts.bg || "#ffffff" : null), b = await encode(c, type, (opts.q || 90) / 100); c.width = 0; im.src = "";
+    return { outs: [out(`${stem(file.name)}.${opts.to}`, b, { note: `${W} × ${H}` })], note: [shrunk(type, w, h, opts.max) && TALL, /gif/i.test(file.type) && "Only the first frame of an animation is kept."].filter(Boolean).join(" ") };
   } };
 export default { "compress-image": { ...compress, mount: (root, tool) => compressPage(root, tool, compress) }, "convert-image": convert };

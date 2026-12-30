@@ -193,6 +193,31 @@ export function writeOutline(doc, tree) {
 
 /* ---------- Turning pages into content ---------- */
 const boxOf = (a) => { const v = a.asArray().map((x) => a.context.lookup(x)?.asNumber?.() || 0); return [Math.min(v[0], v[2]), Math.min(v[1], v[3]), Math.max(v[0], v[2]), Math.max(v[1], v[3])]; };
+const looks = new WeakMap();
+/** Many programs store what was typed in a form box without how it looks. Such boxes get their look here, before they become part of the page. -> {done: written straight on a page, sig: there is a signature} */
+export async function fillLooks(doc) {
+  if (looks.has(doc)) return looks.get(doc); const P = (gc.P = await L.lib()), N = P.PDFName.of, C = doc.context, af = C.lookup(doc.catalog.get(N("AcroForm"))); let done = 0, sig = false;
+  if (af instanceof P.PDFDict) {
+    const again = C.lookup(af.get(N("NeedAppearances"))) === P.PDFBool.True, st = await stamper(doc), font = await doc.embedFont(P.StandardFonts.Helvetica), has = new Set(font.getCharacterSet());
+    for (const f of doc.getForm().getFields()) {
+      if (f instanceof P.PDFSignature) { sig ||= !!C.lookup(f.acroField.dict.get(N("V"))); continue; }
+      const miss = f.acroField.getWidgets().filter((w) => again || !w.dict.has(N("AP"))); if (!miss.length) continue;
+      const tick = f instanceof P.PDFCheckBox || f instanceof P.PDFRadioGroup; let t = ""; if (!tick) try { t = f.getText?.() || [f.getSelected?.() || []].flat().join(", "); } catch {}
+      // pdf-lib prints "?" for letters the font lacks instead of failing, so ask first
+      try { if ([...t].some((c) => !/\s/.test(c) && !has.has(c.codePointAt(0)))) throw 0; f.updateAppearances(tick ? undefined : font); } catch {
+        if (!t) continue;
+        for (const w of miss) { // scripts Helvetica lacks are written straight on the page
+          const pg = doc.getPages().find((p) => p.node.Annots()?.asArray().some((r) => C.lookup(r) === w.dict)), r = w.getRectangle(), lines = t.split("\n"), sz = Math.min(12, (r.height / lines.length) * 0.72), y = lines.length > 1 ? r.y + r.height - sz * 1.1 : r.y + (r.height - sz * 0.7) / 2; w.dict.delete(N("AP")); if (!pg) continue;
+          pg.contentStream = undefined; for (const [i, l] of lines.entries()) await st.line(pg, l, { size: sz }, r.x + 2, y - i * sz * 1.25); pg.contentStream = undefined; done++;
+        }
+      }
+    }
+    await doc.flush();
+  }
+  const r = { done, sig }; looks.set(doc, r); return r;
+}
+/** The same, for pages that only want the pages right: a form that is broken never stops them. -> doc */
+export async function dressed(doc) { try { await fillLooks(doc); } catch (e) { console.warn(e); looks.set(doc, { done: 0, sig: false }); } return doc; }
 /** Paint what comments and form boxes look like into the page, then drop them. Returns {done, left}. */
 export function flattenAnnots(doc, page, { links = false, only, keep = false } = {}) {
   const P = gc.P, N = P.PDFName.of, C = doc.context, list = page.node.Annots()?.asArray() || [], stay = [], ops = []; let done = 0, left = 0;
@@ -234,7 +259,7 @@ export function flattenAnnots(doc, page, { links = false, only, keep = false } =
 }
 /** Pages as drawable forms, upright and cut to the crop box: [{ref, w, h}]. */
 export async function asForms(dst, src, ix) {
-  const P = (gc.P = await L.lib()), all = src.getPages(), ps = ix.map((i) => all[i]);
+  const P = (gc.P = await L.lib()), all = src.getPages(), ps = ix.map((i) => all[i]); await dressed(src);
   for (const p of new Set(ps)) { if (!p.node.Contents()) p.pushOperators(P.pushGraphicsState(), P.popGraphicsState()); flattenAnnots(src, p); p.node.set(P.PDFName.of("Annots"), src.context.obj([])); }
   const bx = ps.map((p) => p.getCropBox()), rot = ps.map(turnOf);
   const forms = await dst.embedPages(ps, bx.map((b) => ({ left: b.x, bottom: b.y, right: b.x + b.width, top: b.y + b.height })), bx.map((b, i) => (rot[i] === 90 ? [0, -1, 1, 0, -b.y, b.x + b.width] : rot[i] === 180 ? [-1, 0, 0, -1, b.x + b.width, b.y + b.height] : rot[i] === 270 ? [0, 1, -1, 0, b.y + b.height, -b.x] : [1, 0, 0, 1, -b.x, -b.y])));
@@ -593,7 +618,7 @@ const flip = live({
     gc.P = await L.lib(); const on = new Set(range(o.pages, total)); let left = 0;
     for (const [i, p] of doc.getPages().entries()) {
       if (!on.has(index(i))) continue;
-      left += flattenAnnots(doc, p, { links: true }).left;
+      left += flattenAnnots(await dressed(doc), p, { links: true }).left;
       const b = p.getCropBox(), side = p.getRotation().angle % 180 !== 0, H = o.way === "b" || (o.way === "h") !== side, V = o.way === "b" || (o.way === "v") !== side;
       transformPage(doc, p, [H ? -1 : 1, V ? -1 : 1, H ? 2 * b.x + b.width : 0, V ? 2 * b.y + b.height : 0]);
     }

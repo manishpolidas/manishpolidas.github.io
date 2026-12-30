@@ -1,7 +1,7 @@
 // Size, repair, OCR, colour, locks and cleaning.
 import { L, $, el, UserError, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, rows, toBytes, canvasOf, items, out, tick, LANGS, langName, sorted, startLangs, keepLang, laidOut, breadth, unspace, langOrder, ocr, ocrWords, ready, shape } from "./core.js";
 import { runner, handTo, toast } from "./ui.js";
-import { flattenAnnots, pruneFields, pictureOf, onPage, stamper, saveBare, readInfo, weigh } from "./ops-pages.js";
+import { fillLooks, dressed, flattenAnnots, pruneFields, pictureOf, onPage, saveBare, readInfo, weigh } from "./ops-pages.js";
 import { suggest, keepsake, made, CHANCE } from "./say-pass.js";
 
 const lib = async () => (gc.P = await L.lib());
@@ -521,7 +521,7 @@ const greyscale = {
       if (i % 40 === 0) { progress(0.6 * (i / objs.length), "Changing colours"); await tick(); }
     }
     let bytes = await savePdf(doc), rest = 0, cv; const js = await openJs(bytes);
-    for (let i = 0; i < ps.length; i++) { cv = await render(await js.getPage(i + 1), { width: 400, canvas: cv }); if (colourful(cv)) { flattenAnnots(doc, ps[i], { links: true }); await wash(doc, ps[i], "Color", [0.5, 0.5, 0.5]); rest++; } progress(0.6 + (0.4 * i) / ps.length, `Checking page ${i + 1}`); }
+    for (let i = 0; i < ps.length; i++) { cv = await render(await js.getPage(i + 1), { width: 400, canvas: cv }); if (colourful(cv)) { flattenAnnots(await dressed(doc), ps[i], { links: true }); await wash(doc, ps[i], "Color", [0.5, 0.5, 0.5]); rest++; } progress(0.6 + (0.4 * i) / ps.length, `Checking page ${i + 1}`); }
     await js.loadingTask.destroy(); if (rest) { pruneFields(doc); bytes = await savePdf(doc); }
     return { outs: [out(name, bytes)], note: `Text stays selectable.${rest ? ` On ${plural(rest, "page")} some colours could not be rewritten, so a grey filter lies over the page. It looks and prints grey, but the colours are still stored underneath.` : ""}` };
   },
@@ -555,7 +555,7 @@ const dark = {
     const doc = await openLib(file.bytes), ps = doc.getPages(); let left = 0, late = performance.now();
     for (const [i, p] of ps.entries()) {
       if (performance.now() - late > 40) { await tick(); late = performance.now(); }
-      left += flattenAnnots(doc, p, { links: true }).left; const ph = k.inv && o.keep ? await photos(doc, p) : [];
+      left += flattenAnnots(await dressed(doc), p, { links: true }).left; const ph = k.inv && o.keep ? await photos(doc, p) : [];
       await wash(doc, p, null, [1, 1, 1], true); if (k.tone) await wash(doc, p, "Multiply", k.tone);
       if (k.inv) await wash(doc, p, "Difference", [1, 1, 1]);
       if (ph.length) { p.contentStream = undefined; const gs = blend(doc, p, "Difference"); for (const m of ph) p.pushOperators(P.pushGraphicsState(), P.setGraphicsState(gs), P.setFillingRgbColor(1, 1, 1), P.concatTransformationMatrix(...m), P.rectangle(0, 0, 1, 1), P.fill(), P.popGraphicsState()); p.contentStream = undefined; }
@@ -581,21 +581,7 @@ const flatten = {
     if (o.what === "pictures") return { outs: [out(name, await savePdf(await raster(file.bytes, { dpi: +o.dpi || 200, q: 0.85 }, progress)))], note: "Every page is now one picture. Nothing on it can be edited or selected." };
     const doc = await openLib(file.bytes), C = doc.context, af = C.lookup(doc.catalog.get(N("AcroForm"))); let done = 0, left = 0, sig = false;
     if (o.what !== "notes" && af instanceof P.PDFDict) {
-      const again = C.lookup(af.get(N("NeedAppearances"))) === P.PDFBool.True, st = await stamper(doc), font = await doc.embedFont(P.StandardFonts.Helvetica), has = new Set(font.getCharacterSet());
-      for (const f of doc.getForm().getFields()) {
-        if (f instanceof P.PDFSignature) { sig ||= !!C.lookup(f.acroField.dict.get(N("V"))); continue; }
-        const miss = f.acroField.getWidgets().filter((w) => again || !w.dict.has(N("AP"))); if (!miss.length) continue;
-        const tick = f instanceof P.PDFCheckBox || f instanceof P.PDFRadioGroup; let t = ""; if (!tick) try { t = f.getText?.() || [f.getSelected?.() || []].flat().join(", "); } catch {}
-        // pdf-lib prints "?" for letters the font lacks instead of failing, so ask first
-        try { if ([...t].some((c) => !/\s/.test(c) && !has.has(c.codePointAt(0)))) throw 0; f.updateAppearances(tick ? undefined : font); } catch {
-          if (!t) continue;
-          for (const w of miss) { // scripts Helvetica lacks are written straight on the page
-            const pg = doc.getPages().find((p) => p.node.Annots()?.asArray().some((r) => C.lookup(r) === w.dict)), r = w.getRectangle(), lines = t.split("\n"), sz = Math.min(12, (r.height / lines.length) * 0.72), y = lines.length > 1 ? r.y + r.height - sz * 1.1 : r.y + (r.height - sz * 0.7) / 2; w.dict.delete(N("AP")); if (!pg) continue;
-            pg.contentStream = undefined; for (const [i, l] of lines.entries()) await st.line(pg, l, { size: sz }, r.x + 2, y - i * sz * 1.25); pg.contentStream = undefined; done++;
-          }
-        }
-      }
-      await doc.flush();
+      const r = await fillLooks(doc); done += r.done; sig = r.sig;
     }
     const only = o.what === "forms" ? (s) => s === "Widget" : o.what === "notes" ? (s) => s !== "Widget" : null;
     for (const p of doc.getPages()) { const r = flattenAnnots(doc, p, { links: o.links, only }); done += r.done; left += r.left; }

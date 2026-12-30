@@ -89,7 +89,7 @@ async function check(f, o, say) {
     hit("Paper size", { level: 2, id: "paper", title: `${Pg(rest)} ${is(rest, "has", "have")} another size`, why: `Most pages are ${nm(l[0][0])}. ${l.length === 2 ? `${is(rest, "This one is", "These are")} ${nm(rest[0])}. ` : ""}It only matters for printing.`, pages: rest, to: ["resize-pdf", "Make them the same size"] });
   });
 
-  await part(["File size"], async (hit) => { if (o.limit && f.size > o.limit) hit("File size", { id: "size", title: `The file has ${size(f.size)}, the limit is ${size(o.limit)}`, to: ["compress-pdf", "Make it smaller"] }); });
+  if (o.limit) await part(["File size"], async (hit) => { if (o.limit && f.size > o.limit) hit("File size", { id: "size", title: `The file has ${size(f.size)}, the limit is ${size(o.limit)}`, to: ["compress-pdf", "Make it smaller"] }); });
 
   let note = "";
   await part(["Words under black boxes", "Hidden words and layers", "Comments", "Files and scripts inside", "Earlier versions", "Details about you", "Personal numbers"], async (hit) => {
@@ -142,7 +142,7 @@ function mount(root) {
     if (R && R !== was && me === turns) { const h = found.querySelector(".verdict"); h.tabIndex = -1; h.focus({ preventScroll: true }); found.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }
   }
   /** The limit was typed after the check: only this line changes. */
-  function sizeNow() { const l = limit(), over = l && f.size > l; R.finds = R.finds.filter((x) => x.id !== "size"); R.fine = R.fine.filter((x) => x !== "File size"); if (over) R.finds.unshift({ level: 1, pages: [], vals: [], id: "size", title: `The file has ${size(f.size)}, the limit is ${size(l)}`, to: ["compress-pdf", "Make it smaller"] }); else R.fine.push("File size"); draw(); }
+  function sizeNow() { const l = limit(), over = l && f.size > l; R.finds = R.finds.filter((x) => x.id !== "size"); R.fine = R.fine.filter((x) => x !== "File size"); if (over) R.finds.unshift({ level: 1, pages: [], vals: [], id: "size", title: `The file has ${size(f.size)}, the limit is ${size(l)}`, to: ["compress-pdf", "Make it smaller"] }); else if (l) R.fine.push("File size"); draw(); }
 
   const go = (id, label) => button(label, async (e) => { const b = e.currentTarget; b.disabled = true; try { await handTo(BASE() + id + "/", [{ name: f.name, blob: f.wasLocked ? new Blob([f.bytes], { type: "application/pdf" }) : f.file }]); } catch { toast("This browser could not pass the file on. Download it, then open it there."); } b.disabled = false; });
   const todo = () => { const t = { out: new Set(), turn: new Map() }; for (const x of R.finds) { if (!x.fix?.on) continue; if (x.fix.key === "out") for (const i of x.sel) t.out.add(i); else if (x.fix.key === "turn") for (const i of x.sel) t.turn.set(i, x.turn.get(i)); else t[x.fix.key] = true; } for (const i of t.out) t.turn.delete(i); return t; };

@@ -89,7 +89,7 @@ export const vers = (go) => { try { if (!go && !sessionStorage["pb-versions"]) r
 /** Notes what results were made of. With several boxes for files on a page, the one that holds PDFs counts. outs: [{of: files, when each came from its own}], o: {did: "Deleted pages 4 to 6", note, pages} */
 function made(outs, o = {}) {
   const ls = [...opens.values()].filter((l) => l.length), pdf = ls.filter((l) => l.some((x) => x.pdf)), all = (pdf.length === 1 ? pdf : ls).flat().map((x) => x.file), at = Date.now();
-  for (const x of outs) if (!tag.has(x.blob)) tag.set(x.blob, { from: x.of || all, at, id: HERE(), path: location.pathname, tool: $("h1")?.textContent || "", did: x.did || o.did, note: o.note, pages: o.pages });
+  for (const x of outs) if (!tag.has(x.blob)) tag.set(x.blob, { from: x.of || all, at, id: HERE(), path: location.pathname, tool: $("h1")?.dataset.n || $("h1")?.textContent || "", did: x.did || o.did, note: o.note, pages: o.pages });
 }
 /** Blobs that were handed over: downloaded, shared, written to a folder or passed on. unsaved.js comes with the first result and adds watch, gone and say. */
 export const took = new WeakSet(); if (!room) download.room = (blob) => { took.add(blob); };

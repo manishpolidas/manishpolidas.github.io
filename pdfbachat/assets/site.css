@@ -42,7 +42,7 @@ h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.025em}h2{font-size:26px}h3{fo
 .crumb{font-size:15px;padding:12px 0 8px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;color:var(--on2)}.crumb a{color:var(--on);text-underline-offset:3px;padding:6px 0}.crumb .fav{margin-inline-start:auto;color:var(--on)}
 .lnk{background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:15px;font-weight:600;color:inherit}
 .fav:before{content:"☆ ";display:inline-block;padding-inline-end:4px}.fav[aria-pressed=true]:before{content:"★ ";color:var(--sunT)}
-.top{display:flex;gap:22px;align-items:center;margin:2px 0 0}.top>i{flex:none;width:92px;height:92px;display:grid;place-items:center}.top>i .art{width:92px;height:92px;overflow:visible;display:block}.top>i>svg:not(.art){width:72px;height:72px;padding:14px;background:var(--sun);color:var(--onSun);transform:rotate(-5deg);box-shadow:4px 5px var(--bl,0) var(--sh);border-radius:var(--r)}
+.top h1{text-wrap:balance}.top{display:flex;gap:22px;align-items:center;margin:2px 0 0}.top>i{flex:none;width:92px;height:92px;display:grid;place-items:center}.top>i .art{width:92px;height:92px;overflow:visible;display:block}.top>i>svg:not(.art){width:72px;height:72px;padding:14px;background:var(--sun);color:var(--onSun);transform:rotate(-5deg);box-shadow:4px 5px var(--bl,0) var(--sh);border-radius:var(--r)}
 /* Home: the desk */
 .desk{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:30px;padding-bottom:110px}
 .desk h1{font-size:clamp(42px,6.3vw,88px);line-height:.95;letter-spacing:-.035em}.desk .lede{font-size:20px;max-width:460px;margin-top:26px}

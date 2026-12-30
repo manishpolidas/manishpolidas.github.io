@@ -1,9 +1,9 @@
 // HTML to PDF: the browser lays the page out in a sealed iframe, then the result is walked and redrawn as real PDF text, lines and pictures.
-import { L, FAM, stdFont, savePdf, drawLine, measure, embedPic, loadImage, tick, UserError } from "./core.js";
+import { grouped, unseenCode, unseenFont } from "./unseen.js";
+import { L, FAM, undirected, stdFont, savePdf, drawLine, measure, embedPic, loadImage, tick, UserError } from "./core.js";
 
 const PX = 0.75, EPS = 0.6;
 const f2 = (v) => String(Math.round(v * 100) / 100), f4 = (v) => String(Math.round(v * 1e4) / 1e4);
-const hex16 = (s) => { let h = "FEFF"; for (let i = 0; i < s.length; i++) h += s.charCodeAt(i).toString(16).padStart(4, "0"); return `<${h}>`; };
 export const DOC_CSS = `body{font:11pt/1.45 ${FAM.sans[4]};color:#111}h1,h2,h3,h4,h5,h6{line-height:1.2;margin:1.1em 0 .4em}h1{font-size:22pt}h2{font-size:16pt}h3{font-size:13pt}h4,h5,h6{font-size:11pt}
 p,ul,ol,dl,blockquote,pre,table,figure{margin:0 0 .75em}ul,ol{padding-left:1.8em}li{margin:.15em 0}li>ul,li>ol{margin:0}a{color:#0b4fa8}img{height:auto}
 table{border-collapse:collapse;max-width:100%}td,th{border:1px solid #999;padding:4px 7px;vertical-align:top;overflow-wrap:anywhere;text-align:start}th{background:#f0eee8;font-weight:bold}
@@ -172,7 +172,7 @@ async function kit(doc) {
     const w = new Map();
     k.fonts[fam + i] = { name: "F" + fam[0] + (fam === "serif" ? "r" : "") + i, get: () => stdFont(doc, fam, i & 1, i & 2), w };
   }
-  k.later = []; k.set = new Set((await stdFont(doc, "sans")).getCharacterSet());
+  k.later = []; k.unseen = { name: "Unseen", f: null }; k.set = new Set((await stdFont(doc, "sans")).getCharacterSet());
   DOCS.set(doc, k); return k;
 }
 
@@ -210,7 +210,7 @@ export async function addHtml(doc, html, o = {}) {
     const r = await collect(idoc, win, body, root, K, H, prog, G);
     const pages = G ? gridPages(r, G) : paginate(r, H);
     if (G) { mg[0] -= G.t0 * k; stats.lines = G.lines; stats.pages = pages.length; } // the letters of the first line start at the margin, not the space above them
-    await resolvePics(doc, K, idoc, r.pics, prog);
+    await resolvePics(doc, K, idoc, r.pics, prog); if (K.unseen.f) { inLines(K, r.ops); stats.unseen = true; }
     await emit(doc, K, r, pages, { k, PW, PH, mg, W, H, prog, bands, G });
   } finally { frame.remove(); }
   return doc;
@@ -234,7 +234,7 @@ async function band(doc, K, html, W, css) {
   const f = await sealedFrame(sealed(html, css), W, 600);
   try {
     const d = f.contentDocument, win = f.contentWindow; await settle(d, win, {});
-    const r = await collect(d, win, d.body, d.documentElement, K, 600, () => {}); await resolvePics(doc, K, d, r.pics, () => {});
+    const r = await collect(d, win, d.body, d.documentElement, K, 600, () => {}); await resolvePics(doc, K, d, r.pics, () => {}); if (K.unseen.f) inLines(K, r.ops);
     return { r, h: Math.max(d.body.scrollHeight, d.body.getBoundingClientRect().height) };
   } finally { f.remove(); }
 }
@@ -259,7 +259,7 @@ function pseudo(d, win) {
 async function collect(idoc, win, body, root, K, H, prog, G) {
   const res = { ops: [], atoms: [], forced: [], tables: [], links: [], ids: new Map(), pics: new Map(), bg: null };
   const range = idoc.createRange(), g = idoc.createElement("canvas").getContext("2d"), asc = new Map();
-  let t0 = performance.now(), done = 0, keep = null, run = null, zUsed = false;
+  let t0 = performance.now(), done = 0, keep = null, run = null, here = null, zUsed = false;
   const total = idoc.querySelectorAll("body *").length || 1;
   const atom = (a, b) => { const l = res.atoms[res.atoms.length - 1]; if (!l || l[0] !== a || l[1] !== b) res.atoms.push([a, b]); if (keep && a >= keep.b - EPS) { res.atoms.push([keep.a, b]); keep = null; } };
   const push = (c, op) => { op.z = c.z; op.al = (op.al ?? 1) * c.al; if (!op.al) return op; if (c.clip) { const [x0, y0, x1, y1] = c.clip; if (op.b <= y0 || op.a >= y1 || op.x1 <= x0 || op.x0 >= x1) return op; if (op.a < y0 - 1 || op.b > y1 + 1 || op.x0 < x0 - 1 || op.x1 > x1 + 1) op.clip = c.clip; op.a = Math.max(op.a, y0); op.b = Math.min(op.b, y1); } op.th = c.th; c.ops.push(op); return op; };
@@ -298,7 +298,7 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
     flush();
     const words = [{ s, x, w, pg: c.pg }]; run = { st, c, x, x2: x + w, y, words };
     atom(top, bot);
-    run.op = push(c, { a: top, b: bot, x0: x, x1: x + w, al: st.col[3], c: true, text: true, y, font: st.font, d: (oy) => textOp(st, words, x, y - oy) });
+    run.op = push(c, { a: top, b: bot, x0: x, x1: x + w, al: st.col[3], c: true, text: true, y, from: here, font: st.font, d: (oy) => textOp(st, words, x, y - oy) });
   }
   function textOp(st, words, x0, y) {
     const F = st.font, adv = (s) => { let t = 0; for (const ch of s) { let w = F.w.get(ch); if (w == null) F.w.set(ch, (w = F.f.widthOfTextAtSize(ch, 1000) / 1000)); t += w * st.size + st.ls; } return t; };
@@ -314,10 +314,11 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
     if (buf) s += F.f.encodeText(buf).toString();
     return `BT /${F.name} ${f2(st.size)} Tf ${rgb(st.col, "rg")}${th !== 1 ? f2(th * 100) + " Tz " : ""}${st.ls ? f2(st.ls) + " Tc " : ""}1 0 0 -1 ${f2(x0)} ${f2(y)} Tm [${s}] TJ ${th !== 1 ? "100 Tz " : ""}${st.ls ? "0 Tc " : ""}ET\n`;
   }
+  /** Letters the built-in fonts lack: a picture, and the same words over it unseen. */
   function textPic(c, st, s, x, y, w, top, bot) {
-    const key = `t|${s}|${st.css}|${st.cs}|${st.ls}`, z = st.size, F = K.fonts.sans0; atom(top, bot); flush();
+    const key = `t|${s}|${st.css}|${st.cs}|${st.ls}`, z = st.size; atom(top, bot); flush();
     if (!res.pics.has(key)) res.pics.set(key, { text: s, st });
-    push(c, { a: top, b: bot, x0: x, x1: x + w, pic: key, font: F, c: true, text: true, y, d(oy) { const p = K.pics.get(key); if (!p) return ""; return `/Span <</ActualText ${hex16(s)}>> BDC q ${f2(p.w)} 0 0 ${f2(-p.h)} ${f2(x - p.dx)} ${f2(y - p.dy + p.h - oy)} cm /${p.name} Do Q BT 3 Tr /${F.name} ${f2(z)} Tf ${f2((w / (z * 0.556)) * 100)} Tz 1 0 0 -1 ${f2(x)} ${f2(y - oy)} Tm (x) Tj 0 Tr 100 Tz ET EMC\n`; } });
+    push(c, { a: top, b: bot, x0: x, x1: x + w, pic: key, c: true, text: true, y, from: here, words: s, em: z, d(oy) { const p = K.pics.get(key); if (!p) return ""; return `q ${f2(p.w)} 0 0 ${f2(-p.h)} ${f2(x - p.dx)} ${f2(y - p.dy + p.h - oy)} cm /${p.name} Do Q\n`; } });
     for (const d of c.deco) deco(c, { st, y, x, x2: x + w });
   }
   /** One piece on one line, split where the built-in fonts lack a letter. */
@@ -334,7 +335,7 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
     });
   }
   function text(n, c, st) {
-    const s = n.data, re = /[^\s]+/g; let m;
+    const s = n.data, re = /[^\s]+/g; let m; here = n;
     if (/^\s/.test(s) && run) { const w = run.words[run.words.length - 1]; if (!w.s.endsWith(" ")) w.s += " "; }
     while ((m = re.exec(s))) {
       const i = m.index, j = i + m[0].length, sp = j < s.length ? " " : "";
@@ -352,7 +353,7 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
     }
   }
   function marker(li, cs, c, ops0, rect) {
-    const type = cs.listStyleType; if (type === "none") return;
+    const type = cs.listStyleType; if (type === "none") return; here = null;
     const f = c.ops.slice(ops0).find((o) => o.text), z = parseFloat(cs.fontSize), st = styleOf(win.getComputedStyle(li, "::marker").fontSize ? cs : cs);
     const lh = parseFloat(cs.lineHeight) || z * 1.2, top = rect.top + parseFloat(cs.paddingTop) + (lh - z * 1.15) / 2;
     const y = f && f.a - rect.top < lh * 3 ? f.a + (f.b - f.a) * st.asc : top + z * 0.93, x = rect.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth), inside = cs.listStylePosition === "inside", col = st.col, right = G?.rtl ? rect.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth) : 0;
@@ -368,7 +369,7 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
     if ([...txt].every((q) => K.set.has(q.codePointAt(0)))) { flush(); push(c, { a: y - z * 0.8, b: y + z * 0.2, x0: mx, x1: mx + w, al: col[3], text: true, c: true, y, font: st.font, d: (oy) => textOp(st, [{ s: txt + " ", x: mx, w }], mx, y - oy) }); } else textPic(c, st, txt, mx, y, w, y - z * 0.8, y + z * 0.2);
   }
   function control(e, cs, c, r) {
-    const type = e.type, z = parseFloat(cs.fontSize);
+    const type = e.type, z = parseFloat(cs.fontSize); here = null;
     if (type === "hidden") return;
     if (type === "checkbox" || type === "radio") {
       const d = Math.min(r.width, r.height), x = r.left, y = r.top, k = [0.2, 0.2, 0.2, 1], rr = Array(8).fill(type === "radio" ? d / 2 : 1.5);
@@ -527,6 +528,22 @@ const wrap = (o, oy, band) => {
   return o.al < 1 || o.clip || band ? `q ${s}Q\n` : s;
 };
 
+/** Writes the unseen words of each line after their pictures, all that stand together in one go: readers put words of Arabic and Hebrew in order only when they get them so. */
+function inLines(K, ops) {
+  const home = (n) => { let e = n.parentElement; const v = e?.ownerDocument.defaultView; while (e?.parentElement && v.getComputedStyle(e).display.startsWith("inline")) e = e.parentElement; return e; };
+  const say = (o, g, z, y) => { const d = o.d; o.say = true; o.d = (oy) => { let s = ""; try { s = unseenCode(K.unseen.f, K.unseen.name, g, z, [1, 0, 0, -1, 0, y - oy]); } catch (e) { console.warn(e); } return d.call(o, oy) + s; }; };
+  const apart = (a, b, z) => (b.x0 >= a.x1 - 1 ? b.x0 - a.x1 : a.x0 - b.x1) > z * 0.1;
+  const done = (line) => {
+    const l = line.map((i) => ops[i]); for (let i = 0; i < l.length; ) {
+      if (!l[i].words) { i++; continue; } let e = i + 1; while (l[e]?.words && l[e].em === l[i].em) e++; const z = l[i].em, run = l.slice(i, e), n = l[e];
+      const g = grouped(run.map((o, k) => ({ s: undirected(o.words).replace(/\s+/g, " ").trim(), x: o.x0 / z, w: (o.x1 - o.x0) / z, last: !run[k + 1] || apart(o, run[k + 1], z) })).filter((w) => w.s));
+      if (g.length && n && apart(run.at(-1), n, z)) if (n.x0 >= run.at(-1).x1 - 1) g.at(-1).after = true; else g[0].before = true; // the space goes to the side where the line goes on
+      say(run.at(-1), g, z, l[i].y); i = e;
+    }
+  };
+  let line = [], last = null; ops.forEach((o, i) => { if (o.kids) inLines(K, o.kids); if (!o.text) return; if (last && !(Math.abs(last.y - o.y) < 0.4 && o.from && last.from && (o.from === last.from || home(o.from) === home(last.from)))) { done(line); line = []; } line.push(i); last = o; }); done(line);
+}
+
 /* ---------- Page breaks ---------- */
 function paginate(r, H) {
   const ops = r.ops, end = ops.reduce((m, o) => Math.max(m, o.b), 0), atoms = r.atoms.filter((a) => a[1] - a[0] <= H + EPS && a[1] > a[0]).sort((a, b) => a[0] - b[0]);
@@ -637,6 +654,7 @@ async function resolvePics(doc, K, idoc, pics, prog) {
     const p = { name: "I" + K.n++, turn: 1 };
     try {
       if (s.text != null) {
+        K.unseen.f ||= await unseenFont(doc).catch((e) => (console.warn(e), null));
         const { st } = s, z = st.size, k = Math.min(4, 300 / z), cv = K.cv?.ownerDocument === idoc ? K.cv : (K.cv = idoc.createElement("canvas"));
         let g = (K.cg = cv.getContext("2d", { willReadFrequently: true }));
         const set = () => { g.font = st.css.replace(/([\d.]+)px/, (m, v) => v * k + "px"); if (st.ls && "letterSpacing" in g) g.letterSpacing = st.ls * k + "px"; };
@@ -658,7 +676,7 @@ async function resolvePics(doc, K, idoc, pics, prog) {
 async function fromUrl(doc, P, url, s) { try { return embedCanvas(doc, P, await raster(url, s.w, s.h)); } finally { URL.revokeObjectURL(url); } }
 
 const fresh = () => ({ F: new Map(), X: new Map(), A: new Set() });
-const noter = (K, used) => function note(o) { if (o.font) used.F.set(o.font.name, (o.font.f).ref); if (o.pic) { const p = K.pics.get(o.pic); if (p) used.X.set(p.name, p.ref); } if (o.al < 1) used.A.add(Math.round(o.al * 100)); o.kids?.forEach(note); };
+const noter = (K, used) => function note(o) { if (o.font) used.F.set(o.font.name, (o.font.f).ref); if (o.say) used.F.set(K.unseen.name, K.unseen.f.ref); if (o.pic) { const p = K.pics.get(o.pic); if (p) used.X.set(p.name, p.ref); } if (o.al < 1) used.A.add(Math.round(o.al * 100)); o.kids?.forEach(note); };
 function resources(P, ctx, used, into = ctx.obj({})) {
   const put = (k, m) => { let d = into.lookup(P.PDFName.of(k)); if (!d) into.set(P.PDFName.of(k), (d = ctx.obj({}))); for (const [n, v] of m) d.set(P.PDFName.of(n), v); };
   put("Font", used.F); put("XObject", used.X); put("ExtGState", [...used.A].map((a) => ["A" + a, ctx.obj({ ca: a / 100, CA: a / 100 })]));

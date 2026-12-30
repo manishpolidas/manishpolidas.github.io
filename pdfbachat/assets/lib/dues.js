@@ -5,6 +5,7 @@
 import { L, FAM, el, out, savePdf, stdFont, encodable, textPic, toBytes, download, plural, tick, UserError } from "./core.js";
 import { field, meter, results, dialog, toast, busy } from "./ui.js";
 import { button, BASE } from "./kit.js";
+import { wordsOver, allow } from "./unseen.js";
 
 export const REMIND = 20;
 const KEY = "pb-dues", APP = "pb-dues", MAX = 1e11, SHOW = 100, ROWS = 30, wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -169,18 +170,18 @@ export function printPdf(blob, title) {
 
 /* ---------- The statement ---------- */
 const W = 595.28, H = 841.89, M = 42, COL = [M + 6, M + 82, 392, 468, W - M - 6], NW = 150;
-const hex = (s) => { let h = "FEFF"; for (let i = 0; i < s.length; i++) h += s.charCodeAt(i).toString(16).padStart(4, "0"); return `<${h}>`; }, f2 = (n) => String(Math.round(n * 100) / 100);
+const f2 = (n) => String(Math.round(n * 100) / 100);
 /** o: {shop, person, lines, from, to, crossed}. Every page ends with the balance carried forward and the next one starts with it. */
 async function statement(o, progress) {
   const P = await L.lib(), doc = await P.PDFDocument.create({ updateMetadata: false }), F = [await stdFont(doc), await stdFont(doc, "sans", true)], pics = new Map(), ruler = el("canvas").getContext("2d"), N = P.PDFName.of.bind(P.PDFName), pages = []; let s = "", y = 0;
   const wide = (t, z, b) => { if (encodable(F[+!!b], t)) return F[+!!b].widthOfTextAtSize(t, z); ruler.font = `${b ? "bold " : ""}${z * 4}px ${FAM.sans[4]}`; return ruler.measureText(t).width / 4; };
   const wrap = (t, max, z, b) => { const r = []; for (const line of String(t).split("\n")) { let l = ""; for (let w of line.trim().split(/\s+/)) { if (l && wide(l + " " + w, z, b) <= max) { l += " " + w; continue; } if (l) r.push(l); while (wide(w, z, b) > max) { const g = [...w]; let k = g.length - 1; while (k > 1 && wide(g.slice(0, k).join(""), z, b) > max) k--; r.push(g.slice(0, k).join("")); w = g.slice(k).join(""); } l = w; } r.push(l); } return r.filter(Boolean); };
-  /** Letters the PDF fonts have are written as text. Others, such as Hindi, are a sharp picture that still copies as words. */
+  /** Letters the PDF fonts have are written as text. Others, such as Hindi, are a sharp picture with the same words over it unseen, so that they can be found and copied. */
   async function put(t, x, at, { z = 9.5, b = false, right = false, grey = 0 } = {}) {
     if (!t) return 0; const f = +!!b, w = wide(t, z, b), X = right ? x - w : x;
     if (encodable(F[f], t)) { s += `BT ${grey} g /F${f} ${z} Tf ${f2(X)} ${f2(at)} Td ${F[f].encodeText(t)} Tj ET\n`; return w; }
     const k = [z, f, grey, t].join("|"); if (!pics.has(k)) { const q = textPic(t, { size: z, bold: b, color: grey ? "#666666" : "#000000" }), im = await doc.embedPng(await toBytes(q.canvas)); pics.set(k, { ...q, im, n: "I" + pics.size }); }
-    const q = pics.get(k); page().use.add(q); s += `/Span <</ActualText ${hex(t)}>> BDC q ${f2(q.w)} 0 0 ${f2(q.h)} ${f2(X)} ${f2(at - q.base)} cm /${q.n} Do Q BT 3 Tr /F0 ${z} Tf ${f2(X)} ${f2(at)} Td (x) Tj 0 Tr ET EMC\n`; return w;
+    const q = pics.get(k); page().use.add(q); const u = await wordsOver(doc, t, { size: z, x: X, y: at, room: q.w, style: b ? "bold" : "", fam: FAM.sans[4] }); s += `q ${f2(q.w)} 0 0 ${f2(q.h)} ${f2(X)} ${f2(at - q.base)} cm /${q.n} Do Q\n${u}`; return w;
   }
   const page = () => pages.at(-1), rule = (at, w = 0.5, g = 0.75, a = M, b = W - M) => (s += `${g} G ${w} w ${f2(a)} ${f2(at)} m ${f2(b)} ${f2(at)} l S\n`), save = () => { if (page()) page().s = s; };
   async function heads() { s += `0.92 g ${M} ${f2(y - 20)} ${f2(W - 2 * M)} 20 re f\n`; for (const [i, t] of ["Date", "Details", "Took goods", "Paid", "Balance"].entries()) await put(t, COL[i], y - 14, { b: 1, right: i > 1 }); y -= 20; }
@@ -209,7 +210,7 @@ async function statement(o, progress) {
   await put(bal > 0 ? `Balance as of ${nice(last)}: Rs ${plain(bal)}` : bal < 0 ? `Paid extra as of ${nice(last)}: Rs ${plain(-bal)}` : `Nothing to pay as of ${nice(last)}`, M, y, { z: 14, b: 1 }); y -= 18;
   if (bal < 0 || before < 0 || use.some((l) => l.live && l.bal < 0)) await put("A minus sign in Balance means the customer has paid extra.", M, y, { z: 9 }); save();
   for (const [i, g] of pages.entries()) {
-    s = g.s; await put(`Page ${i + 1} of ${pages.length}`, W - M, M - 8, { z: 9, right: true }); const pg = doc.addPage([W, H]); F.forEach((f, j) => pg.node.setFontDictionary(N("F" + j), f.ref)); for (const q of g.use) pg.node.setXObject(N(q.n), q.im.ref);
+    s = g.s; await put(`Page ${i + 1} of ${pages.length}`, W - M, M - 8, { z: 9, right: true }); const pg = doc.addPage([W, H]); F.forEach((f, j) => pg.node.setFontDictionary(N("F" + j), f.ref)); for (const q of g.use) pg.node.setXObject(N(q.n), q.im.ref); allow(doc, pg);
     pg.node.set(N("Contents"), doc.context.register(doc.context.flateStream(s)));
   }
   doc.setTitle(`Statement of dues, ${p.name}`); doc.setCreator("PDFBachat"); progress?.(0.98, "Saving"); return { bytes: await savePdf(doc), pages: pages.length, bal, last, shown: use.length };

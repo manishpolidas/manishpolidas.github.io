@@ -1,6 +1,6 @@
 // One visual page editor: a pdf.js viewer with movable objects on top, saved as real PDF content.
 // viewer, editor and desk are also used by redact.js and forms.js.
-import { $$, el, uid, L, FAM, UserError, openJs, openLib, savePdf, render, items, rows, visual, rgbOf, drawLine, measure, embedPic, loadImage, canvasOf, toBytes, pages as pageList, plural, size as bytesText, stem, out, tick, content, seen } from "./core.js";
+import { $$, el, uid, L, FAM, UserError, openJs, openLib, savePdf, render, items, rows, visual, rgbOf, drawLine, measure, embedPic, loadImage, canvasOf, toBytes, pages as pageList, plural, size as bytesText, stem, out, tick, content, seen, hasRtl } from "./core.js";
 import { stepsBy, touched, again, calm, fromRight } from "./steps-by.js";
 import { dropzone, dialog, meter, results, toast, field, pickPages, trackLate } from "./ui.js";
 
@@ -45,6 +45,14 @@ export function offsets(i) {
   }
   const o = { fam: i.fam, bold: i.bold, italic: i.italic, size: i.size }, all = wide(i.s, o) || 1;
   return (k) => (k <= 0 ? 0 : k >= i.s.length ? i.w : (wide(i.s.slice(0, k), o) / all) * i.w);
+}
+/** Where the letters a to b of an item stand: (a, b) => [from, to], from its left end. A line with Arabic or Hebrew runs from the right and may turn at every number, so there the browser lays it out to tell. */
+export function spans(i) {
+  const off = offsets(i); if (i.box || !hasRtl(i.s)) return (a, b) => [off(a), off(b)];
+  return (a, b) => {
+    const box = el("span", { dir: i.back ? "rtl" : "ltr" }, i.s), r = document.createRange(); box.style.cssText = `all:initial;position:fixed;left:0;top:-999px;visibility:hidden;white-space:pre;unicode-bidi:isolate;direction:${i.back ? "rtl" : "ltr"};font:${cssFont(i, 100)}`; document.body.append(box);
+    try { r.setStart(box.firstChild, a); r.setEnd(box.firstChild, b); const q = r.getBoundingClientRect(), w = box.getBoundingClientRect(), k = i.w / (w.width || 1); return [(q.left - w.left) * k, (q.right - w.left) * k]; } finally { box.remove(); }
+  };
 }
 /** Give items (from core items()) the real letter widths of their fonts, read from the drawing commands. */
 export async function exact(pg, its) {

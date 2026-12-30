@@ -1864,6 +1864,16 @@ html[data-size] .ed-nav output{width:auto;min-width:42px}html[data-size] .nc-pag
 .out.ys-res:focus{outline:0}
 @media(max-width:759px){.ys-own li>.btn:first-child{flex:1 1 calc(100% - 60px)}.ys-own li>.btn:not(:first-child){order:4}.ys-own label{order:3;flex:1 1 100%;margin:0}}
 .ys-how[hidden]{display:none}.ys-how p{margin:8px 0 0}
+.ys-top .ys-b b::before{content:"★ "/""}
+.ys-pin[aria-pressed=true]{color:var(--sunT)}
+@media(max-width:759px){.ys-own li>.btn:first-child{flex-basis:calc(100% - 116px)}}
+.ys-pile{max-height:480px;overflow:auto;overscroll-behavior:auto}
+.ys-acts:empty{display:none}.files .ys-acts{flex:none}.ys-pile i.bad{color:var(--red)}
+.ys-work{background:var(--bg)}
+.ys-pick select{flex:1 1 200px;min-width:0;max-width:420px;min-height:44px}
+.ys-try .ys-pic{flex:none;width:112px;min-height:72px;display:grid;place-items:center;border:1px solid var(--hair);background:var(--bg);font-size:14px;font-weight:600}.ys-try .ys-pic img{display:block;width:100%;height:auto;max-height:170px;object-fit:contain;background:#fff}.files .ys-pic span{flex:none}
+.ys-look{margin:10px 0 0;padding-inline-start:24px}.ys-look li{margin:8px 0}.ys-look p{margin:2px 0 0}
+@media(max-width:480px){.ys-pile li{flex-wrap:wrap}.ys-pile li>span:first-child{flex:1 1 calc(100% - 60px)}.ys-pile .ys-acts{order:3}.ys-try .ys-pic{width:84px}}
 
 /* "Why it is still big" (still-big.js), inside the result of Compress PDF */
 .verdict.sb-no b:before{content:"!";content:"!"/"";display:inline-grid;place-items:center;width:1.15em;height:1.15em;margin-inline-end:.35em;border-radius:50%;background:var(--navy);color:var(--sunT);font-size:.85em;line-height:1}.verdict.sb-no.old{background:none}.verdict.sb-no.old b:before{content:none}

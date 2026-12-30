@@ -435,8 +435,8 @@ export async function xlsx(bytes) {
   for (const sn of kids(kid(wb, "sheets"), "sheet")) { const r = R[rel(sn)]; if (r?.type === "worksheet") sheets.push({ name: at(sn, "name"), hidden: /hidden/i.test(at(sn, "state") || ""), path: r.to }); else if (r) z.missing++; }
   if (!sheets.length) throw new UserError("This workbook has no sheets with cells.");
   const base = { font: fonts[0] || {} };
-  for (const s of sheets) await sheet(s);
-  return { sheets, missing: z.missing, free: () => z.free() };
+  let dry = 0; for (const s of sheets) await sheet(s);
+  return { sheets, dry, missing: z.missing, free: () => z.free() };
 
   async function sheet(S) {
     const d = await z.xml(S.path), fp = kid(d, "sheetFormatPr"), defW = +at(fp, "defaultColWidth") || (+at(fp, "baseColWidth") || 8) + 0.71 + 0.43, defH = +at(fp, "defaultRowHeight") || 15, W = [], hid = new Set(), rows = [], sr = await z.rels(S.path), links = {}; let mr = -1, mc = -1, lr = -1, lc = -1;
@@ -453,7 +453,7 @@ export async function xlsx(bytes) {
         else if (v != null && v !== "") { const f = formatNumber(+v, x.fmt, d1904); o.h = esc(f.t); o.num = true; o.color = f.color; if (!merged.has(ri + "," + ci)) { const need = (f.t.length * 0.54 * (parseFloat(x.css["font-size"]) || 11)) / 0.75 / 7 + 1; if (need > (W[ci] ?? defW)) W[ci] = need; } }
         if (o.h && links[at(c, "r")]) o.h = `<a href="${esc(links[at(c, "r")])}" style="color:inherit;text-decoration:inherit">${o.h}</a>`;
         if (o.h) { mr = Math.max(mr, ri); mc = Math.max(mc, ci); } else if (x.look) { lr = Math.max(lr, ri); lc = Math.max(lc, ci); }
-        if (o.h || x.look) row.c[ci] = o;
+        if (o.h || x.look) row.c[ci] = o; if ((v == null || v === "") && t !== "str" && kid(c, "f") && !S.hidden) dry++;
       }
       rows[ri] = row;
     }
@@ -551,7 +551,7 @@ export async function pptx(bytes, { hidden = false } = {}) {
   async function fill(pr, C, rels) { const f = kids(pr).find((c) => /Fill$/.test(c.localName)); return f ? fillOf(f, C, rels) : null; }
   function phOf(sp) { return dig(kids(sp).find((c) => /^nv/.test(c.localName)), "nvPr", "ph"); }
   function inherit(sp, C) {
-    const ph = phOf(sp); if (!ph) return []; const ty = at(ph, "type") || "body", ix = at(ph, "idx"), same = (a, b) => a === b || (/title/i.test(a) && /title/i.test(b)) || (/^(body|subTitle|obj)$/.test(a) && b === "body"), find = (d, byIdx) => { const a = all(dig(d, "cSld", "spTree"), "ph"); const h = (byIdx && ix != null && a.find((q) => at(q, "idx") === ix)) || a.find((q) => same(ty, at(q, "type") || "body")); return h?.parentElement.parentElement.parentElement; };
+    const ph = phOf(sp); if (!ph) return []; const ty = at(ph, "type") || "body", ix = at(ph, "idx"), same = (a, b) => a === b || (/^(ctrT|t)itle$/.test(a) && /^(ctrT|t)itle$/.test(b)) || (/^(body|subTitle|obj)$/.test(a) && b === "body"), find = (d, byIdx) => { const a = all(dig(d, "cSld", "spTree"), "ph"); const h = (byIdx && ix != null && a.find((q) => at(q, "idx") === ix)) || a.find((q) => same(ty, at(q, "type") || "body")); return h?.parentElement.parentElement.parentElement; };
     return [find(C.lay, true), find(C.mas, false)].filter((x) => x && x !== sp);
   }
   async function tree(t, C, grp) {
@@ -613,7 +613,7 @@ export async function pptx(bytes, { hidden = false } = {}) {
   }
   function LV(n, l) { return kid(n, `lvl${l + 1}pPr`); }
   async function body(tx, sp, up, C, b, extra) {
-    const ty = at(phOf(sp), "type"), isPh = !!phOf(sp), ms = kid(C.mas, "txStyles"), list = [defs, isPh ? kid(ms, /title/i.test(ty || "") ? "titleStyle" : /^(dt|ftr|sldNum)$/.test(ty) ? "otherStyle" : "bodyStyle") : null, ...[...up].reverse().map((s) => dig(s, "txBody", "lstStyle")), kid(tx, "lstStyle")].filter(Boolean);
+    const ty = at(phOf(sp), "type"), isPh = !!phOf(sp), ms = kid(C.mas, "txStyles"), list = [defs, isPh ? kid(ms, /^(ctrT|t)itle$/.test(ty || "") ? "titleStyle" : /^(dt|ftr|sldNum)$/.test(ty) ? "otherStyle" : "bodyStyle") : null, ...[...up].reverse().map((s) => dig(s, "txBody", "lstStyle")), kid(tx, "lstStyle")].filter(Boolean);
     const bps = [tx, ...up.map((s) => kid(s, "txBody"))].map((t) => kid(t, "bodyPr")), B = (k, d) => { for (const p of bps) { const v = at(p, k); if (v != null) return v; } return d; }, anchor = B("anchor", "t"), fit = kid(bps[0], "normAutofit"), fs = (at(fit, "fontScale") || 1e5) / 1e5, ls = 1 - (+at(fit, "lnSpcReduction") || 0) / 1e5, vert = B("vert", "horz"), wrap = B("wrap", "square") !== "none";
     const fr = kid(kid(sp, "style"), "fontRef"), fc = fr && C.T.color(fr.firstElementChild, C.map), cnt = []; let h = "", some = false;
     for (const p of kids(tx, "p")) {

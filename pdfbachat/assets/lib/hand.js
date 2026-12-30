@@ -148,7 +148,7 @@ const typed = {
     try {
       for (; i <= N; i++) {
         progress((i - 1) / N, `Page ${i} of ${N}`); let c, pw, ph;
-        if (js) { const p = await js.getPage(i), v = p.getViewport({ scale: 1 }); pw = v.width; ph = v.height; c = await render(p, { scale: 2200 / Math.max(pw, ph) }); } else { const im = await loadImage(new Blob([file.bytes], { type: file.type })), k = Math.min(1, 2400 / Math.max(im.naturalWidth, im.naturalHeight)); c = canvasOf(im, im.naturalWidth * k, im.naturalHeight * k, "#fff"); const z = 841.89 / Math.max(c.width, c.height); pw = c.width * z; ph = c.height * z; }
+        if (js) { const p = await js.getPage(i), v = p.getViewport({ scale: 1 }); pw = v.width; ph = v.height; c = await render(p, { scale: 2200 / Math.max(pw, ph) }); } else { const im = await loadImage(file.file || new Blob([file.bytes], { type: file.type })), k = Math.min(1, 2400 / Math.max(im.naturalWidth, im.naturalHeight)); c = canvasOf(im, im.naturalWidth * k, im.naturalHeight * k, "#fff"); const z = 841.89 / Math.max(c.width, c.height); pw = c.width * z; ph = c.height * z; }
         const f = flatten(c); for (let a = 0, k = 0; k < f.g.length; a += 4, k++) { const v = Math.max(0, Math.min(255, (f.g[k] - 95) * 1.9)); f.I.data[a] = f.I.data[a + 1] = f.I.data[a + 2] = v; f.I.data[a + 3] = 255; } c.getContext("2d").putImageData(f.I, 0, 0);
         if (o.mode === "scan") { d.addPage([pw, ph]).drawImage(await d.embedJpg(await toBytes(c, "image/jpeg", 0.8)), { x: 0, y: 0, width: pw, height: ph }); continue; }
         const { data } = await w.recognize(c, {}, { blocks: true, text: true }), ws = ocrWords(data).filter((x) => x.s.trim() && x.conf > 20), k = pw / c.width; text.push(unspace(data.text.trim())); conf.push(...ws.map((x) => x.conf));

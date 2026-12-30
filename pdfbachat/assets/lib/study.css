@@ -10,5 +10,5 @@
 .vwlinks a{position:absolute;z-index:3}.vwlinks a:hover{background:rgba(255,200,0,.2)}
 .vw.night .vwpg canvas,.vw.night .vwside canvas{filter:invert(.92) hue-rotate(180deg)}.vw.night .vwpg,.vw.night .vwside span{background:#14120F}.vw.night .vwscr{background:#000}.vw.night .vwhl i{mix-blend-mode:screen}
 .vw:fullscreen,.vw.fill{padding:8px;margin:0}.vw:fullscreen .vwbody,.vw.fill .vwbody{flex:1;height:auto;min-height:0}.vw.fill{position:fixed;inset:0;z-index:70}
-@media(max-width:640px){.stnums{grid-template-columns:repeat(2,minmax(0,1fr))}.vwside{width:88px}.vw input[type=search]{flex:1 1 130px;width:auto}.vwbody{height:70vh}.vwscr{padding:6px}}
+@media(max-width:640px){.stnums{grid-template-columns:repeat(2,minmax(0,1fr))}.vwside{width:88px}.vw input[type=search]{flex:1 1 130px;width:auto}.vwbody{height:70vh}.vwscr{padding:6px}.vw>.tools:not(.vwfind){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.vw>.tools:not(.vwfind)>*{flex:none}}
 .vwfind select{width:auto;height:36px}

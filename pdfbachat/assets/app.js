@@ -49,6 +49,8 @@
   looks(); d.addEventListener("click", (e) => { const b = e.target.closest("[data-look-to]"); if (!b) return; const on = b.dataset.lookTo ? b.dataset.lookTo === "strong" : !strong(); look(on, b).then(() => { try { localStorage["pb-look"] = on ? "strong" : "normal"; } catch {} tell((on ? "Stronger" : "Normal") + " colours. Your PDF stays the same."); }, () => tell("The colours did not load. Check your connection and try again.")); });
   const sameLook = () => { let k; try { k = localStorage["pb-look"]; } catch {} const on = !own.matches && (k ? k === "strong" : more.matches); if (on !== strong()) look(on).catch(() => {}); };
   addEventListener("storage", (e) => (e.key === "pb-look" || e.key === null) && sameLook()); addEventListener("pageshow", (e) => e.persisted && sameLook()); for (const q of [own, more]) q.addEventListener("change", sameLook);
+  // The keyboard made the window short: the field someone types in must not end up under the bar at the bottom.
+  let tall = innerHeight; addEventListener("resize", () => { const a = d.activeElement, less = innerHeight < tall - 100; tall = innerHeight; if (less && a?.matches("input,textarea") && a.getBoundingClientRect().bottom > tall - 100) a.scrollIntoView({ block: "center" }); });
   const menu = $(".menu");
   d.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   d.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.firstElementChild.focus(); } if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(d.activeElement.tagName) && !d.activeElement.isContentEditable && q) { e.preventDefault(); q.focus(); } });
@@ -69,6 +71,7 @@
       res.hidden = false; at = -1; say.textContent = hits.length + " tools found";
     };
     q.oninput = find; q.onfocus = () => q.value && find();
+    const go = $('.botbar a[href$="#find"]'); if (go) go.onclick = (e) => { e.preventDefault(); $("#find").scrollIntoView(); q.focus({ preventScroll: true }); }; // one tap, and the keyboard is there
     q.form.onsubmit = (e) => { e.preventDefault(); const a = res.querySelectorAll("a")[Math.max(0, at)]; if (a) a.click(); };
     q.onkeydown = (e) => { const as = [...res.querySelectorAll("a")]; if (e.key === "Escape") res.hidden = true; if (/^Arrow(Up|Down)$/.test(e.key) && as.length) { e.preventDefault(); at = (at + (e.key === "ArrowDown" ? 1 : -1) + as.length) % as.length; as.forEach((a, i) => a.classList.toggle("on", i === at)); as[at].scrollIntoView({ block: "nearest" }); say.textContent = as[at].firstChild.textContent; } };
     d.addEventListener("click", (e) => { if (!e.target.closest(".find")) res.hidden = true; });

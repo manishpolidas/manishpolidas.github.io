@@ -455,7 +455,11 @@ export function editor(v, cfg) {
     const far = Math.hypot(e.clientX - g.cx, e.clientY - g.cy);
     if (g.kind === "pan" || g.kind === "tap") { if (far < 12) ed.pick(g.on ? beside(p, g.a) : null); return by.see(); }
     if (g.kind === "move" || g.kind === "size") { const slip = ed.objs !== hist[hi]; ed.commit(); panel(); if (slip) return by.hint(g.kind === "move" ? "Moved." : g.h === "rot" ? "Turned." : "Size changed.", 6000, true); return by.see(); }
-    if (g.kind === "click") { if (far < 16) place(p, g.a); return by.see(); }
+    if (g.kind === "click") {
+      if (far < 16) place(p, g.a);
+      if (editing && e.pointerType === "touch") { const keep = (x) => x.preventDefault(); S.addEventListener("mousedown", keep, { once: true }); setTimeout(() => S.removeEventListener("mousedown", keep), 500); } // the mouse event that follows a tap lands beside the new text and would end the typing
+      return by.see();
+    }
     const d = { ...(def[ed.tool] || {}) };
     if (g.kind === "pen") { const s = spanOf(g.pts); ed.add({ t: "ink", nm: "Pen", p: p.i, x: s.x, y: s.y, w: Math.max(s.w, 1), h: Math.max(s.h, 1), bw: Math.max(s.w, 1), bh: Math.max(s.h, 1), d: shiftPath(strokePath(g.pts), s.x, s.y), ...d }, { pick: false }); }
     else if (g.kind === "line") { const b = g.b && far >= SLIP ? g.b : { x: Math.min(p.w, g.a.x + 90), y: g.a.y }; ed.add({ t: "line", nm: T.name, arrow: ed.tool === "arrow", p: p.i, ...lineBox(g.a, b), ...d }); }

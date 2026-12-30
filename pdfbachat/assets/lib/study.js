@@ -25,12 +25,12 @@ export function speakable(t, max = 220) {
 const read = { mount(root) {
   const S = window.speechSynthesis;
   let parts = [], at = 0, on = false, run = 0, key = "", voices = [], keep;
-  const rd = reader((x, o, p) => { halt(); parts = []; text.replaceChildren(); body.hidden = true; return readDoc(x, p, o); }), said = el("p.note", { hidden: true }), text = el("div.rdtext", { tabindex: "0", role: "region", "aria-label": "Text of the file" }), pos = el("span.small", { role: "status" });
+  const rd = reader((x, o, p) => { halt(); parts = []; text.replaceChildren(); body.hidden = foot.hidden = true; return readDoc(x, p, o); }), said = el("p.note", { hidden: true }), text = el("div.rdtext", { tabindex: "0", role: "region", "aria-label": "Text of the file" }), pos = el("span.small", { role: "status" });
   const sh = shell(root, { onfile: (x) => { said.hidden = true; rd.open(x); } });
   rd.done = async (f, t) => {
     rd.scans = t.scanned.length > 0; said.textContent = ocrNote(t, rd.langs); said.hidden = !said.textContent;
     const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", f.bytes)); key = "pb-read-" + [...hash.slice(0, 8)].map((b) => b.toString(16).padStart(2, "0")).join("");
-    draw(t); fill(guessLang(t.join(" "))); body.hidden = false;
+    draw(t); fill(guessLang(t.join(" "))); body.hidden = foot.hidden = false;
     at = Math.min(mem.get(key) || 0, parts.length - 1); show(false);
     if (at) toast(`Picking up where you stopped, on page ${parts[at].n}.`);
   };
@@ -42,8 +42,9 @@ const read = { mount(root) {
   const body = el("div", { hidden: true }, row("Language", lang), row("Voice", voice), f.box, vn);
   sh.step("Reading the file", rd.box, rd.meter, said);
   sh.step("Voice", body);
-  const bar = el("div.tools.rdbar", {}, play, button("Back", () => go(at - 1), ".ghost.small", { "aria-label": "Previous sentence" }), button("Forward", () => go(at + 1), ".ghost.small", { "aria-label": "Next sentence" }), jump, button("From the start", () => { mem.set(key, null); go(0); }), pos);
+  const bar = el("div.tools.rdbar", {}, button("Back", () => go(at - 1), ".ghost.small", { "aria-label": "Previous sentence" }), button("Forward", () => go(at + 1), ".ghost.small", { "aria-label": "Next sentence" }), jump, button("From the start", () => { mem.set(key, null); go(0); }), pos);
   sh.step("Listen", bar, text, el("p.small", {}, "Press any sentence to read from there. Your place is kept in this browser, without the text."));
+  const foot = el("section.step.run", { hidden: true }, el("p.acts", {}, play)); sh.plate.append(foot);
   function draw(t) {
     t.forEach((x, i) => {
       if (!x.trim()) return;

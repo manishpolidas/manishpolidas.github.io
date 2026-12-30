@@ -30,7 +30,7 @@ let size = 1, told = false; // the step, and the hint about the arrow keys, for 
 
 /* ---------- A line on the page near the tap, seen in the drawn picture, so it is found in scans too ---------- */
 /** -> the height of the line, or null. Looks 10 mm up and down for a thin line at least 36 points long with clear paper above. */
-function lineNear(p, x, y, w) {
+export function lineNear(p, x, y, w) {
   const c = p.cv, k = c?.scale; if (!k) return null;
   const x0 = Math.max(0, x - 14), x1 = Math.min(p.w, x + clamp(w, 60, 220)), y0 = Math.max(0, y - 10 * MM), y1 = Math.min(p.h, y + 10 * MM), X = Math.floor(x0 * k), Y = Math.floor(y0 * k), W = Math.min(c.width - X, Math.ceil((x1 - x0) * k)), H = Math.min(c.height - Y, Math.ceil((y1 - y0) * k)); if (W < 8 || H < 4) return null;
   const d = c.getContext("2d").getImageData(X, Y, W, H).data, tone = new Uint32Array(256), lum = new Uint8Array(W * H); for (let i = 0; i < lum.length; i++) tone[(lum[i] = (d[i * 4] * 3 + d[i * 4 + 1] * 6 + d[i * 4 + 2]) / 10)]++;

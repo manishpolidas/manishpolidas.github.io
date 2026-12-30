@@ -12,7 +12,7 @@ const ICONS = {
   select: "M5 3l14 8-6 1.5L10 19z", edittext: "M4 6h9M4 11h7M4 16h5M13 18l6.5-6.5 2 2L15 20h-2z", text: "M5 6V4h14v2M12 4v16M9 20h6", image: "M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01", sign: "M3 16c3-8 6-12 7.500-10S6 18 9 16s3-5 5-5-1 5 1 5 2-3 6-3M3 20h18",
   initials: "M4 18L8 6l4 12M5.500 14h5M15 18V6h2.500a3 3 0 010 6H15M15 12h3a3 3 0 010 6h-3", date: "M4 5h16v15H4zM4 10h16M8 3v4M16 3v4", tick: "M4 13l5 5L20 6", cross: "M6 6l12 12M18 6L6 18", dot: "M12 8a4 4 0 100 8 4 4 0 000-8z", stamp: "M9 13c1-3-1-4-1-6a4 4 0 018 0c0 2-2 3-1 6h4v4H5v-4zM5 20h14",
   whiteout: "M4 15L14 5l6 6-8 8H8zM9 10l6 6M8 19h12", rect: "M4 6h16v12H4z", ellipse: "M12 5c5 0 9 3 9 7s-4 7-9 7-9-3-9-7 4-7 9-7z", line: "M5 19L19 5", arrow: "M5 19L19 5M10 5h9v9", pen: "M4 20l1-5L16 4l4 4L9 19z", hl: "M8 14l8-10 4 3-7 10zM8 14l5 3-2 2H7zM4 21h16", ul: "M7 4v7a5 5 0 0010 0V4M5 20h14", st: "M17 6c-2-3-10-3-10 1 0 5 10 3 10 8 0 5-9 5-11 1M3 12h18",
-  flag: "M3 12l5-6h13v12H8zM12 12h6",
+  flag: "M3 12l5-6h13v12H8zM12 12h6", details: "M3 5h18v14H3zM8.500 8a2 2 0 100 4 2 2 0 000-4zM5.500 16c.5-3 5.500-3 6 0M15 10h3M15 14h3",
   link: "M10 14a4 4 0 006 0l4-4a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-4 4a4 4 0 006 6l1-1", note: "M4 4h16v12h-9l-5 4v-4H4zM8 8h8M8 12h5", undo: "M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3", redo: "M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3", more: "M5 12h.01M12 12h.01M19 12h.01", left: "M20 12H5M11 6l-6 6 6 6", right: "M4 12h15M13 6l6 6-6 6", up: "M12 20V5M6 11l6-6 6 6", down: "M12 4v15M6 13l6 6 6-6", front: "M12 11l8 4-8 4-8-4zM12 8V2M9 5l3-3 3 3", behind: "M12 5l8 4-8 4-8-4zM12 16v6M9 19l3 3 3-3", minus: "M5 12h14", plus: "M5 12h14M12 5v14", box: "M4 7h16v10H4zM7 12h10", check: "M4 4h16v16H4zM8 12l3 3 5-6", drop: "M3 6h18v12H3zM14 11l2.500 2.500L19 11", radio: "M12 4a8 8 0 100 16 8 8 0 000-16zM12 10a2 2 0 100 4 2 2 0 000-4z",
 };
 export const icon = (id) => { const s = svg("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": id === "more" ? 3 : 1.7, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }); s.append(svg("path", { d: ICONS[id] || "" })); return s; };
@@ -36,6 +36,10 @@ export function wrap(o) {
   }
   return res;
 }
+/** The letters of a text, each with its signs. */
+export const letters = (s) => [...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(s)].map((g) => g.segment);
+/** Words in printed letter boxes (o.slots: the middle of each box, from the left of the thing): [[letter, middle]]. Letters typed past the last box go on at the same pace. */
+const slotted = (o) => { const at = o.slots, n = at.length, d = n > 1 ? at[n - 1] - at[n - 2] : o.size; return letters(String(o.text).replace(/\n/g, " ")).map((c, i) => [c, i < n ? at[i] : at[n - 1] + d * (i - n + 1)]); };
 /** Distance from the start of a text item to each character offset, stretched to the width the PDF gives it. */
 export function offsets(i) {
   if (i.gw) {
@@ -207,7 +211,7 @@ function drawing(o) {
 const byName = (v) => { try { if (v == null) return sessionStorage.getItem("pb-note-name") || ""; if (v) sessionStorage.setItem("pb-note-name", v); else sessionStorage.removeItem("pb-note-name"); } catch { /* not remembered */ } return v || ""; };
 const NAMES = { text: "Text", img: "Picture", rect: "Rectangle", ellipse: "Ellipse", line: "Line", ink: "Drawing", sym: "Mark", mark: "Text mark", stamp: "Stamp", link: "Link", note: "Note" };
 const VIEW = {
-  text(o) { const a = el("div.tx", { style: { font: cssFont(o), lineHeight: LH, color: o.color, textAlign: o.align || "left", opacity: o.op ?? 1, width: o.w / (o.sx || 1) + "px", transform: o.sx ? `scaleX(${o.sx})` : "" } }, wrap(o).map((l) => el("div", {}, l || "\u200b"))); return o.bg ? [el("i.bgc", { style: { background: o.bg } }), a] : [a]; },
+  text(o) { if (o.slots) return [el("div.tx", { style: { font: cssFont(o), lineHeight: LH, color: o.color, opacity: o.op ?? 1, height: LH * o.size + "px" } }, slotted(o).map(([c, x]) => el("span.tx-s", { style: { left: x + "px" } }, c)))]; const a = el("div.tx", { style: { font: cssFont(o), lineHeight: LH, color: o.color, textAlign: o.align || "left", opacity: o.op ?? 1, width: o.w / (o.sx || 1) + "px", transform: o.sx ? `scaleX(${o.sx})` : "" } }, wrap(o).map((l) => el("div", {}, l || "\u200b"))); return o.bg ? [el("i.bgc", { style: { background: o.bg } }), a] : [a]; },
   img: (o, ed) => [el("img", { src: ed.assets[o.key].url, alt: "", draggable: "false", style: { opacity: o.op ?? 1 } })],
   stamp: (o) => [el("div.st", { style: { color: o.stroke, borderColor: o.stroke, borderWidth: o.h * 0.07 + "px", borderRadius: o.h * 0.12 + "px", fontSize: stampSize(o) + "px", opacity: o.op ?? 1, fontFamily: FAM.sans[4] } }, o.text)],
   link: (o) => [el("div.lk", {}, el("span", {}, o.url || (o.page ? "Page " + o.page : "No address yet")))],
@@ -248,7 +252,7 @@ export function editor(v, cfg) {
   const held = () => get() || (loose && get(loose)) || null, free = () => { loose = null; if (ed.sel) ed.pick(null); else frame(), panel(); };
   ed.get = get; ed.onchange = (f) => fires.push(f);
   Object.defineProperty(ed, "dirty", { get: () => ed.objs !== saved }); ed.clean = () => (saved = ed.objs);
-  const fit = (o) => { const T = types[o.t]; if (T?.fit) return T.fit(o); if (o.t !== "text") return o; const ls = wrap(o); const w = o.fix ? o.w : Math.max(4, ...ls.map((l) => wide(l, o))) * (o.sx || 1) + 1; return { ...o, w, h: ls.length * LH * o.size }; };
+  const fit = (o) => { const T = types[o.t]; if (T?.fit) return T.fit(o); if (o.t !== "text") return o; if (o.slots) return { ...o, fix: false, w: Math.max(...slotted(o).map((q) => q[1]), ...o.slots) + o.size * 0.5, h: LH * o.size }; const ls = wrap(o); const w = o.fix ? o.w : Math.max(4, ...ls.map((l) => wide(l, o))) * (o.sx || 1) + 1; return { ...o, w, h: ls.length * LH * o.size }; };
   ed.put = (id, patch) => { ed.objs = ed.objs.map((o) => (o.id === id ? fit({ ...o, ...patch }) : o)); draw(); };
   ed.commit = () => { if (ed.objs === hist[hi]) return; hist = hist.slice(0, hi + 1); hist.push(ed.objs); if (hist.length > 200) hist.shift(); hi = hist.length - 1; bar(); fires.forEach((f) => f()); };
   /** Like commit, but steps of one kind within two seconds are one undo. */
@@ -294,14 +298,14 @@ export function editor(v, cfg) {
     frame();
   }
   const fr = el("div.fr"), guides = [el("i.gx"), el("i.gy")], cache = {};
-  const handlesOf = (o) => types[o.t]?.handles || (o.t === "line" ? ["p0", "p1"] : o.t === "note" ? [] : o.t === "text" ? ["nw", "ne", "se", "sw", "e", "w", "rot"] : o.t === "sym" || o.t === "img" || o.t === "ink" ? ["nw", "ne", "se", "sw", "rot"] : o.t === "mark" || o.t === "link" ? ["nw", "n", "ne", "e", "se", "s", "sw", "w"] : ["nw", "n", "ne", "e", "se", "s", "sw", "w", "rot"]);
+  const handlesOf = (o) => types[o.t]?.handles || (o.t === "line" ? ["p0", "p1"] : o.t === "note" ? [] : o.t === "text" ? (o.slots ? ["rot"] : ["nw", "ne", "se", "sw", "e", "w", "rot"]) : o.t === "sym" || o.t === "img" || o.t === "ink" ? ["nw", "ne", "se", "sw", "rot"] : o.t === "mark" || o.t === "link" ? ["nw", "n", "ne", "e", "se", "s", "sw", "w"] : ["nw", "n", "ne", "e", "se", "s", "sw", "w", "rot"]);
   const HN = { nw: [-1, -1], n: [0, -1], ne: [1, -1], e: [1, 0], se: [1, 1], s: [0, 1], sw: [-1, 1], w: [-1, 0] };
   function frame() {
     const o = held(); for (const [id, n] of els) n.classList.toggle("on", id === ed.sel); by.sync();
     if (!o) return fr.remove();
     const z = v.z, p = v.pages[o.p]; if (fr.parentNode !== p.top) p.top.append(fr);
     Object.assign(fr.style, { left: o.x * z + "px", top: o.y * z + "px", width: o.w * z + "px", height: o.h * z + "px", transform: o.r ? `rotate(${o.r}deg)` : "" });
-    const hs = handlesOf(o), small = Math.min(o.w, o.h) * z < 34, key = o.t + small;
+    const hs = handlesOf(o), small = Math.min(o.w, o.h) * z < 34, key = o.t + small + !!o.slots;
     if (cache.key !== key) { cache.key = key; fr.replaceChildren(...hs.filter((h) => !small || /^(se|rot|p.)$/.test(h) || (h === "e" && o.t === "text")).map((h) => { const n = el("i.h.h-" + h); n.dataset.h = h; if (HN[h]) Object.assign(n.style, { left: (HN[h][0] + 1) * 50 + "%", top: (HN[h][1] + 1) * 50 + "%" }); return n; })); }
     fr.classList.toggle("ndg-l", !get()); // only just put down: a frame, but no handles in the way of the next tap
     if (o.t === "line") [...fr.children].forEach((n, i) => Object.assign(n.style, { left: o.pts[i][0] * z + "px", top: o.pts[i][1] * z + "px" }));
@@ -474,11 +478,12 @@ export function editor(v, cfg) {
   /** "Put one in the middle": the same as a tap in the middle of what is on screen. */
   function middle() {
     if (again(made)) return; const T = tools[ed.tool], { p, x, y } = centre(), a = { x, y }; while (ed.objs.some((o) => o.p === p.i && Math.hypot(o.x + o.w / 2 - a.x, o.y + o.h / 2 - a.y) < 6)) { a.x += 12; a.y += 12; }
-    if (T.how === "click") place(p, a); else { drag = { id: -1, p, a, kind: T.how, cx: 0, cy: 0, pts: [], mid: true }; up({ type: "pointerup", pointerId: -1, clientX: 0, clientY: 0 }); } by.see();
+    if (T.how === "click") place(p, a, true); else { drag = { id: -1, p, a, kind: T.how, cx: 0, cy: 0, pts: [], mid: true }; up({ type: "pointerup", pointerId: -1, clientX: 0, clientY: 0 }); } by.see();
   }
   S.addEventListener("pointerup", up); S.addEventListener("pointercancel", up);
-  function place(p, a) {
+  function place(p, a, mid) {
     const id = ed.tool, T = tools[id], d = { ...(def[id] || {}) };
+    if (T.place) return void T.place(p, a, mid);
     if (T.make) ed.add(T.make({ p: p.i, ...a, ...d }, ed));
     else if (id === "text") { const o = ed.add({ t: "text", p: p.i, x: a.x, y: a.y - d.size * 0.6, w: 4, h: 10, text: "", fresh: true, ...d }); ed.setTool("select", true); return edit(o.id); }
     else if (id === "date") ed.add({ t: "text", nm: "Date", p: p.i, x: a.x, y: a.y - d.size * 0.6, w: 4, h: 10, align: "left", text: today(d.fmt), ...d });
@@ -526,13 +531,13 @@ export function editor(v, cfg) {
     if (s.d) { const k = Math.min(W / s.w, H / s.h); put1({ t: "ink", solid: true, nm, d: s.d, bw: s.w, bh: s.h, w: s.w * k, h: s.h * k, stroke: s.color, op: 1 }); }
     else { const b = await (await fetch(s.png)).blob(), im = await loadImage(b); await addPic(b, nm, Math.min(W, (H * im.naturalWidth) / im.naturalHeight)); }
   }
-  Object.assign(ed, { steps: by, middle, put1, place: (p, a) => place(p, a), now });
+  Object.assign(ed, { steps: by, fit, foot: (o) => BASE[o.fam || "sans"] * o.size, look: (o) => VIEW[o.t](o, ed), middle, put1, place: (p, a) => place(p, a), now });
   v.box.addEventListener("dragover", (e) => e.preventDefault());
   v.box.addEventListener("drop", async (e) => { const f = [...e.dataTransfer.files].find((x) => x.type.startsWith("image/")); if (f && tools.image && !cfg.noPics) { e.preventDefault(); e.stopPropagation(); v.box.closest(".drop")?.classList.remove("over"); try { await addPic(f); } catch (x) { toast(x.message); } } });
 
   /* toolbar */
   const top = el("div.ed-bar", { role: "toolbar", "aria-label": "Tools" }), ph = el("p.ph"), pr = el("div.pr"), prop = el("div.ed-prop", {}, (by.head.append(ph), by.head), pr, by.voice), tb = {}, all = cfg.tools.concat(cfg.more || []);
-  const mk = (id) => (tb[id] = el("button.tb", { type: "button", "aria-pressed": "false", title: tools[id].name, onclick: () => (tools[id].how === "now" ? now(id) : ed.setTool(id)) }, icon(tools[id].icon || id), el("span", {}, tools[id].name)));
+  const mk = (id) => (tb[id] = el("button.tb", { type: "button", "aria-pressed": "false", title: tools[id].name, onclick: () => (tools[id].open ? tools[id].open() : tools[id].how === "now" ? now(id) : ed.setTool(id)) }, icon(tools[id].icon || id), el("span", {}, tools[id].name)));
   const extra = el("div.ed-more", { hidden: true }, (cfg.more || []).map(mk));
   const moreB = cfg.more?.length && el("button.tb.mo", { type: "button", "aria-expanded": "false", onclick: () => { extra.hidden = !extra.hidden; moreB.setAttribute("aria-expanded", String(!extra.hidden)); moreB.lastChild.textContent = extra.hidden ? "More" : "Less"; } }, icon("more"), el("span", {}, "More"));
   const ub = el("button.tb", { type: "button", title: "Undo (Ctrl+Z)", onclick: () => ed.undo() }, icon("undo"), el("span", {}, "Undo")), rb = el("button.tb", { type: "button", title: "Redo (Ctrl+Y)", onclick: () => ed.redo() }, icon("redo"), el("span", {}, "Redo"));
@@ -691,6 +696,7 @@ export async function burn(bytes, objs, assets, progress) {
         if (o.t === "text") {
           if (o.bg) page.pushOperators(P.setFillingRgbColor(...rgbOf(o.bg)), P.rectangle(0, -o.h, o.w, o.h), P.fill());
           if (o.sx) page.pushOperators(P.concatTransformationMatrix(o.sx, 0, 0, 1, 0, 0));
+          if (o.slots) { for (const [c, x] of slotted(o)) if (c.trim()) await drawLine(doc, page, c, { ...o, x: x - (await measure(doc, c, o)) / 2, y: -BASE[o.fam] * o.size, opacity: o.op ?? 1, rotate: 0 }); page.pushOperators(P.popGraphicsState()); continue; }
           const ls = wrap(o), W = o.w / (o.sx || 1); let i = 0;
           for (const l of ls) { const y = -(i++ * LH + BASE[o.fam]) * o.size, f = o.align === "center" ? 0.5 : o.align === "right" ? 1 : 0; await drawLine(doc, page, l, { ...o, x: f ? (W - (await measure(doc, l, o))) * f : 0, y, opacity: o.op ?? 1, rotate: 0 }); }
         } else if (o.t === "img") { const im = (pics[o.key] ||= await embedPic(doc, assets[o.key].bytes)); page.drawImage(im, { x: 0, y: -o.h, width: o.w, height: o.h, opacity: o.op ?? 1 }); }
@@ -742,9 +748,9 @@ export function desk(root, tool, o) {
 const ALL = ["edittext", "text", "image", "sign", "initials", "date", "tick", "cross", "dot", "stamp", "whiteout", "hl", "ul", "st", "pen", "rect", "ellipse", "line", "arrow", "link", "note", "flag"];
 const tool = (first, title, action, tail, note, extra = {}) => ({ mount(root, t) {
   const take = desk(root, t, { title, action, note, ...extra, async build(f, host, { s3 }) {
-    const F = await import("./sign-flags.js"), sign = extra.places; let v = await viewer(f.bytes); const had = await F.findFlags(v.doc, f.bytes);
+    const F = await import("./sign-flags.js"), sign = extra.places, mine = extra.details && (await import("./details-place.js")).detailsTool(); let v = await viewer(f.bytes); const had = await F.findFlags(v.doc, f.bytes);
     if (had.flags.length) { v.destroy(); v = await viewer(had.bytes); } // the marks lie on top as things of their own
-    const ed = editor(v, { tools: ["select", ...first], more: ALL.filter((x) => !first.includes(x) && !(sign && x === "flag")), ...(sign ? { own: { defs: { date: { ...DEF.date, fmt: "mon" } } } } : { own: F.flagTool(v), objs: had.flags }) }), start = ed.objs; host.append(ed.box);
+    const ed = editor(v, { tools: ["select", ...first], more: ALL.filter((x) => !first.includes(x) && !(sign && x === "flag")), ...(sign ? { own: { defs: { date: { ...DEF.date, fmt: "mon" } } } } : { own: mine ? mine.into(F.flagTool(v)) : F.flagTool(v), objs: had.flags }) }), start = ed.objs; host.append(ed.box); mine?.start(ed, v);
     const guide = sign && had.flags.length + had.boxes.length > 0 && F.flagGuide(ed, v, had, s3); if (guide) ed.box.firstChild.prepend(guide.bar); else if (!sign) host.append(F.flagList(ed, v));
     if (extra.start) ed.setTool(extra.start);
     return { ed, v, F, had, guide, start, destroy: () => { guide && guide.destroy(); v.destroy(); }, get dirty() { return ed.dirty; }, clean: ed.clean };
@@ -757,7 +763,7 @@ const tool = (first, title, action, tail, note, extra = {}) => ({ mount(root, t)
   return { take };
 } });
 export default {
-  "edit-pdf": tool(["edittext", "text", "image", "sign", "whiteout", "hl", "pen"], "Edit the pages", "Save PDF", "edited", "Edited lines and whiteout cover the old words. They do not remove them from the file. If something must be gone for good, use Redact.", { blank: true }),
+  "edit-pdf": tool(["edittext", "text", "details", "image", "sign", "whiteout", "hl", "pen"], "Edit the pages", "Save PDF", "edited", "Edited lines and whiteout cover the old words. They do not remove them from the file. If something must be gone for good, use Redact.", { blank: true, details: true }),
   "sign-pdf": tool(["sign", "initials", "date", "text", "tick", "stamp"], "Place your signature", "Save signed PDF", "signed", "This is a drawn e-signature, the kind used on everyday forms and letters. It is not a certificate-based digital signature (DSC), and it does not lock the file.", { places: true }),
   "annotate-pdf": tool(["hl", "flag", "ul", "st", "note", "pen", "text", "arrow", "rect", "ellipse"], "Mark up the pages", "Save PDF", "annotated", "Notes and “Sign here” marks are saved as real PDF comments. Everything else becomes part of the page.", { start: "hl" }),
 };

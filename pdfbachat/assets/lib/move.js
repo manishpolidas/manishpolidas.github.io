@@ -22,7 +22,7 @@ const STAY = {
 const KEYSTAY = { "pb-gemini-key": ["The key for the AI service", "Type it again on the new device. It opens an account that can cost money, and files get sent around."], "pb-opened": ["Notes about this browser", "How often you came here, and if you want to install the site. Only of use in this browser."] };
 
 /* ---------- One row for each thing that moves ---------- */
-const PARTS = [["tools", "Your tools"], ["drafts", "Your drafts"], ["work", "Your business"], ["own", "Private things"]], WHERE = { drafts: "drafts", revise: "drafts", prefs: "tools", sign: "own", sos: "own", meds: "own", papers: "own" }; // a kind that is not here is under "Your business"
+const PARTS = [["tools", "Your tools"], ["drafts", "Your drafts"], ["work", "Your business"], ["own", "Private things"]], WHERE = { drafts: "drafts", revise: "drafts", prefs: "tools", details: "own", sign: "own", sos: "own", meds: "own", papers: "own" }; // a kind that is not here is under "Your business"
 const TOGETHER = { "pb-fav": "fav", "pb-rec": "fav", "pb-recipes": "recipes", "pb-steps": "recipes", "pb-cv": "cv", "pb-cvs": "cv", "pb-last": "last", "pb-limits": "limits", "pb-rules": "rules", "pb-packs": "packs", "pb-upi": "upi", "pb-rates": "rates" };
 const TITLE = { fav: "Favourites and recent tools", recipes: "Workflow recipes", cv: "Resumes", last: "Last settings of tools", limits: "Form limits", rules: "Page rules", packs: "Upload lists", upi: "UPI card", rates: "Printing prices", place: "Your place in files", small: "Small choices", board: "Whiteboard", "office-letters": "Letters to offices" }, SHOP = ["upi", "rates"];
 /** How two of a kind meet. set: a list of names. list: things with a name, both are kept. names: the same in an object. map: one value for each name. Any other: one or the other. */
@@ -124,7 +124,7 @@ export function sort(b, us) {
 }
 /** Is this text of the kind that belongs under this key? */
 function sound(u, k, raw) {
-  if (typeof raw !== "string") return false; const v = parse(raw), h = HOW[k]; if (u.g.keep) return !!u.g.fits(v); if (h === "set" || h === "list") return arr(v); if (h || u.part === "drafts") return row(v);
+  if (typeof raw !== "string") return false; const v = parse(raw), h = HOW[k]; if (u.g.keep) return !!u.g.fits(v); if (h === "set" || h === "list") return arr(v); if (k === "pb-details") return row(v) && arr(v.list) && v.list.every(row); if (h || u.part === "drafts") return row(v);
   if (v === undefined && !/^[^{}[\]"<>]{0,80}$/.test(raw)) return false; /* a plain word, such as the name of a theme, is carried as it is */ try { labelOf(k, raw); return true; } catch { return false; }
 }
 
@@ -157,6 +157,10 @@ export function meet(u, a, f, way, R, toolName = (x) => x) {
     const x = cvs(a, R), y = cvs(f, R); if (x.bad || y.bad) return whole(); if (!y.list.length) return r; if (!x.list.length) { r.k = new Map(f.k); r.added = y.list.length; return r; } names = x.list.map((c) => c.name); const l = [...x.list];
     for (const c of y.list) if (!x.list.some((z) => named(z.name, c.name) && R.body(z.d) === R.body(c.d))) l.push({ id: l.some((z) => z.id === c.id) ? uid() : c.id, name: name(c.name), at: c.at, d: c.d }); if (!r.added) return r;
     const it = l.find((z) => z.id === x.open); r.k.set("pb-cvs", J({ v: 1, open: x.open, list: l.map(({ id, name, at, d }) => ({ id, name, at, d })) })); r.k.set("pb-cv", J({ ...it.d, at: it.at, id: it.id })); return r;
+  }
+  if (u.id === "details") { // people: the same one is skipped, one that differs comes beside the other with a number
+    const [x, y] = [a, f].map((s) => parse(s.k.get("pb-details"))), body = (p) => J([Object.entries(p.f || {}).sort(), !!p.same, (arr(p.own) ? p.own : []).map((z) => [z?.t, z?.v])]), call = (p) => String(p.who || "Me"); if (!row(x) || !arr(x.list) || !x.list.every(row)) return whole(); names = x.list.map(call); const l = [...x.list];
+    for (const p of y.list) if (!x.list.some((z) => named(call(z), call(p)) && body(z) === body(p))) l.push({ ...p, id: l.some((z) => z.id === p.id) ? uid() : p.id, who: name(call(p)) }); if (r.added) r.k.set("pb-details", J({ ...x, list: l })); return r;
   }
   if (u.id === "recipes") {
     const [x, y] = [a, f].map((s) => parse(s.k.get("pb-recipes")) ?? {}), [p, q] = [a, f].map((s) => { const m = parse(s.k.get("pb-steps")); return { m: row(m) ? m : {}, hide: arr(m?.hide) ? m.hide : [], last: row(m?.last) ? m.last : {} }; }); if (!row(x) || !row(y)) return whole(); if (!Object.keys(x).length) { r.k = new Map(f.k); r.added = Object.keys(y).length; return r; }
@@ -212,7 +216,7 @@ async function mount(root, tool, all = []) {
   /* The old one */
   const lockT = el("input", { type: "checkbox", id: "mov-lock", onchange: () => { lockT.mine = true; face(); } }), pwI = el("input", { type: "password", id: "mov-pw", autocomplete: "new-password", spellcheck: "false", "aria-describedby": "mov-lost", oninput: () => { pwBad.hidden = true; } }), pwBad = el("p.bad", { role: "alert", hidden: true }), openSay = el("p", { role: "status" });
   const eye = (i) => { const b = el("button.btn.ghost", { type: "button", "aria-pressed": "false", onclick: () => { const on = i.type === "password"; i.type = on ? "text" : "password"; b.textContent = on ? "Hide" : "Show"; b.setAttribute("aria-pressed", String(on)); } }, "Show"); return b; };
-  const pwBox = el("div", {}, el("div.mov-pw", {}, el("div.fld", {}, el("label", { for: "mov-pw" }, "Password for the file"), pwI), eye(pwI)), el("p.small", { id: "mov-lost" }, "You type it on the new device. If it is lost, this file cannot be opened by anyone, and you save a new one here."), pwBad), lock = el("div.mov-lock", {}, el("label", { for: "mov-lock" }, lockT, "Lock the file with a password"), openSay, pwBox);
+  const pwBox = el("div", {}, el("div.mov-pw", {}, el("div.fld", {}, el("label", { for: "mov-pw" }, "Password for the file"), pwI), eye(pwI)), el("p.small", { id: "mov-lost" }, "Use at least 8 characters. You type it on the new device. If it is lost, this file cannot be opened by anyone, and you save a new one here."), pwBad), lock = el("div.mov-lock", {}, el("label", { for: "mov-lock" }, lockT, "Lock the file with a password"), openSay, pwBox);
   const chosen = () => us.filter((u) => has(u) && !off.has(u.id));
   function face() {
     const l = chosen(), own = l.filter((u) => u.part === "own"); if (!lockT.mine) lockT.checked = own.length > 0; pwBox.hidden = !lockT.checked; openSay.hidden = lockT.checked; openSay.className = own.length ? "bad" : "small"; openSay.textContent = own.length ? `Without a password, anyone who gets the file can read: ${own.map((u) => low(T(u, now.get(u.id)))).join(", ")}.` : "Without a password, anyone who gets the file can read what is ticked.";
@@ -232,6 +236,7 @@ async function mount(root, tool, all = []) {
   const fileName = (t) => `${t}, ${day(Date.now())}.txt`;
   async function save() {
     if (working) return; const pw = lockT.checked ? pwI.value : ""; if (lockT.checked && !pw) { pwBad.textContent = "Type a password, or untick the lock."; pwBad.hidden = false; return pwI.focus(); }
+    if (pw && [...pw].length < 8) { pwBad.textContent = "Use at least 8 characters."; pwBad.hidden = false; return pwI.focus(); } // only for a new file: one that was locked with less still opens
     working = true; face(); res.hidden = true; try {
       m.set(0.1, "Reading what is kept here…"); const l = []; for (const u of chosen()) { const s = await here(u); if (!none(s)) l.push([u, s]); } if (!l.length) throw new UserError("What was ticked is no longer here. Look at the list again."); const x = await pack(l, pw, (p, t) => m.set(p, t)), n = l.length - x.left.length; if (!n) throw new UserError("This browser did not let these be read. Close other tabs of this site and try again.");
       const name = fileName("my settings"), f = new File([x.blob], name, { type: "text/plain" }), own = l.some(([u]) => u.part === "own"); m.done(); download(x.blob, name); const can = navigator.canShare?.({ files: [f] }), hd = el("b", { tabindex: "-1", role: "heading", "aria-level": "2" }, "Saved");

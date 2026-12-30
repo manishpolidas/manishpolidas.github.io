@@ -5,6 +5,8 @@ import { L, el, out, loadImage, openJs, openLib, render, savePdf, gc, visualSize
 import { dropzone, fields, meter, results, busy, dialog } from "./ui.js";
 import { button, choice, showPage } from "./kit.js";
 import { pruneFields } from "./ops-pages.js";
+import { valueOf } from "./details.js";
+import { offer, ownLine, school } from "./details-offer.js";
 import { A4, FONT, TALL, RTL, HINDI, clean, cut, start, needHindi, plain, wide, lacks, picOf, shot, paint, makePdf, safe } from "./cert.js";
 
 const KEY = "pb-front", BLACK = "#000000", { min, max, round, abs } = Math;
@@ -135,7 +137,7 @@ function mount(root) {
   /** Says what was done where it was done, with a way back, so nothing is covered. */
   const spots = [], spot = () => { const n = el("p.fp-said", { role: "status", hidden: true }); spots.push(n); return n; }, hush = () => { for (const n of spots) if (!n.hidden) { n.hidden = true; n.replaceChildren(); } };
   const tell = (n, t, ...acts) => { hush(); n.replaceChildren(t + " ", ...acts.flatMap(([l, run]) => [el("button.lnk", { type: "button", onclick: () => { hush(); run(); } }, l), " "])); n.hidden = false; };
-  const form = (defs) => { const f = fields(defs.map(([k, label, hint, placeholder]) => ({ id: k, label, hint, placeholder, type: "text", def: d.t[k] })), (v, k) => { d.t[k] = v[k]; typed(k); }); [...f.box.querySelectorAll("input")].forEach((i, n) => { i.maxLength = 300; inputs[defs[n][0]] = i; }); return f; }, put = (k, t) => { inputs[k].value = d.t[k] = t; };
+  const form = (defs) => { const f = fields(defs.map(([k, label, hint, placeholder]) => ({ id: k, label, hint, placeholder, type: "text", def: d.t[k] })), (v, k) => { d.t[k] = v[k]; typed(k); }); [...f.box.querySelectorAll("input")].forEach((i, n) => { i.maxLength = 300; i.dir = "auto"; inputs[defs[n][0]] = i; }); return f; }, put = (k, t) => { inputs[k].value = d.t[k] = t; };
 
   /* 1. This assignment */
   const chips = el("div.fp-subs", { hidden: true }), said0 = spot(), said1 = spot(), f0 = form([["title", "Title", "The topic of this assignment"]]), f1 = form([["subject", "Subject"], ["code", "Subject code", "If there is one"], ["teacher", "Teacher"], ["date", "Date"]]), off = kb("", dropSubject, { hidden: true }), what1 = el("span"), fold1 = el("details.plus.fp-fold", { open: d.at < 0 }, el("summary", {}, what1), f1.box, el("p.acts.fp-off", {}, off));
@@ -143,7 +145,10 @@ function mount(root) {
 
   /* 2. Your details */
   const f2 = form([["college", "College or school"], ["course", "Course or class", "Such as B.Sc. Botany, semester 3"], ["name", "Your name"], ["roll", "Roll number"]]), logo = logoRow(), who = el("span"), fold = el("details.plus.fp-fold", { open: !d.was }, el("summary", {}, who), f2.box, logo.box);
-  const keepNote = el("p.small", {}, "Typed once, kept in this browser for next time. The title is not kept."), wipeB = kb("Clear these details", wipe), said2 = spot(), s2 = el("section.step", {}, el("h2", {}, "2. Your details"), said2, fold, el("div.ct-keep", {}, keepNote, wipeB));
+  /* My details know the name and the school. A course or a roll number comes from a line the person named so. */
+  const rollName = () => ROLLS[d.rollIs][0], mo = offer({ lines: () => [["college", "College or school", school], ["course", "Course or class", (p) => ownLine(p, "Course")], ["name", "Your name", (p) => valueOf(p, "name")], ["roll", rollName(), (p) => ownLine(p, rollName())]].map(([id, t, of]) => ({ id, t, of, get: () => d.t[id], max: 300 })), put(o) { for (const k in o) put(k, o[k]); hush(); changed(); }, at: (k) => inputs[k],
+    typed: () => [{ k: "name", v: d.t.name }, { k: "company", t: "School or college", v: d.t.college }, { own: "Course", v: d.t.course }, { own: rollName(), v: d.t.roll }] });
+  const keepNote = el("p.small", {}, "Typed once, kept in this browser for next time. The title is not kept."), wipeB = kb("Clear these details", wipe), said2 = spot(), s2 = el("section.step", {}, el("h2", {}, "2. Your details"), said2, mo.box, fold, mo.after, el("div.ct-keep", {}, keepNote, wipeB));
 
   /* Preview */
   const c = el("canvas", { role: "img", onclick: (e) => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / view, y = (e.clientY - r.top) / view, far = (z) => Math.hypot(max(z.x - x, 0, x - z.x - z.w), max(z.y - y, 0, y - z.y - z.h)), z = [...zones].sort((a, b) => far(a) - far(b))[0]; if (z && far(z) < 26 / view) go2(z.k); } }), stage = el("div.ct-paper.fp-paper", {}, c), gaps = el("p.small", { role: "status" }), odd = el("div.note", { hidden: true }, el("p", {}));
@@ -212,7 +217,7 @@ function mount(root) {
 
   /* Showing */
   function typed(k) { hush(); if (WORK.includes(k) && d.subjects[d.at] && k !== "subject") { d.subjects = d.subjects.map((x, i) => (i === d.at ? { ...x, [k]: clean(d.t[k]) } : x)); } changed(); }
-  function changed() { if (!res.hidden) res.hidden = true; if (!m.box.hidden && !working && !opening) m.done(); if (ready) soon(); cancelAnimationFrame(raf); raf = requestAnimationFrame(async () => { if (ready && HINDI.test(JSON.stringify([d.t, d.kind, d.design === "both" ? "क" : ""]))) await needHindi(false).catch(() => {}); show(); }); }
+  function changed() { if (!res.hidden) res.hidden = true; if (!m.box.hidden && !working && !opening) m.done(); if (ready) soon(); mo.draw(); cancelAnimationFrame(raf); raf = requestAnimationFrame(async () => { if (ready && HINDI.test(JSON.stringify([d.t, d.kind, d.design === "both" ? "क" : ""]))) await needHindi(false).catch(() => {}); show(); }); }
   const short = (n) => { const c = cut(n); return c.length > 30 ? c.slice(0, 16).join("") + "…" + c.slice(-11).join("") : n; };
   function show() {
     const [W, H] = work ? [work.W, work.H] : A4, t = d.t; go.disabled = !ready || working || opening; go.textContent = opening ? "Opening the file…" : work ? (work.swap ? "Replace page 1 of " : "Put it on ") + short(work.name) : "Make the front page"; busy(d.was || work || opening || Object.keys(NAMES).some((k) => k !== "date" && has(t[k])));
@@ -239,7 +244,7 @@ function mount(root) {
     const head = res.querySelector(".verdict"); head.tabIndex = -1; head.focus({ preventScroll: true }); res.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
   }
 
-  subjects(); logo.show(); show(); (async () => {
+  subjects(); logo.show(); show(); mo.draw(); (async () => {
     await start(); if (d.url) try { d.logo = { ...picOf(shot(await loadImage(d.url), 900)), url: d.url }; logo.show(); } catch { /* a damaged picture is dropped */ } if (d.design === "both" || HINDI.test(JSON.stringify(d.t))) await needHindi(false).catch(() => {}); ready = true; show(); root.dataset.front = "1";
   })().catch((e) => { console.error(e); m.fail(new UserError("The letter shapes did not load. Check your connection and reload the page."), false); });
   if (d.was) setTimeout(() => { if (document.activeElement === document.body || !document.activeElement) inputs.title.focus({ preventScroll: true }); });

@@ -1,9 +1,11 @@
 // Emergency card: whom to call on the front, health facts on the back. 85 x 54 mm when folded, one side of A4.
-// Every fact is printed as it was typed. Nothing is filled in, completed or corrected. An odd phone number is only pointed out.
+// Every fact is printed as it was typed. Nothing is filled in by itself, completed or corrected. A tap on “Use my details” fills empty lines (details-offer.js). An odd phone number is only pointed out.
 // Health information: kept (pb-sos, this browser only) only while the person ticks to keep it. Pages are drawn by the code of Certificates for a class (cert.js).
 import { L, el, out, openLib, savePdf, download, plural, UserError } from "./core.js";
 import { field, meter, results, busy, dialog } from "./ui.js";
 import { button, choice } from "./kit.js";
+import { valueOf } from "./details.js";
+import { offer } from "./details-offer.js";
 import { A4, FONT, TALL, RTL, HINDI, clean, cut, start, needHindi, plain, wide, lacks, paint, makePdf, safe } from "./cert.js";
 
 const KEY = "pb-sos", MM = 72 / 25.4, { min, max, round, floor } = Math, B = FONT.helvB, R = FONT.helv;
@@ -101,7 +103,7 @@ function mount(root) {
 
   /* Boxes */
   const box = {}, notes = {}, F = (k, hint, at = {}, tag = "input") => {
-    const [label, most, full] = TEXT[k], tel1 = PHONES.includes(k), i = el(tag, { ...(tag === "input" ? { type: tel1 ? "tel" : "text", enterkeyhint: "next" } : { rows: "2" }), autocomplete: "off", spellcheck: "false", maxlength: String(most), "data-k": k, "aria-label": k.match(/\d$/) ? full : null, oninput: () => { d[k] = i.value; if (tel1) checkPhone(k, true); edited(true); }, onchange: () => tel1 && checkPhone(k), onfocus: () => show1(/^(n|[crp]\d)$/.test(k) ? "front" : "back"), onkeydown: (e) => { if (e.key !== "Enter" || e.isComposing || tag !== "input") return; e.preventDefault(); const v = [...plate.querySelectorAll("[data-k]")].filter((x) => x.offsetParent && !x.closest("details:not([open])")), n = v[v.indexOf(i) + 1]; (n || go).focus(); }, ...at }), f = field(label, i, hint); f.classList.add(tag === "input" ? "wide" : "ar"); box[k] = i; i.value = d[k];
+    const [label, most, full] = TEXT[k], tel1 = PHONES.includes(k), i = el(tag, { ...(tag === "input" ? { type: tel1 ? "tel" : "text", enterkeyhint: "next" } : { rows: "2" }), dir: tel1 ? null : "auto", autocomplete: "off", spellcheck: "false", maxlength: String(most), "data-k": k, "aria-label": k.match(/\d$/) ? full : null, oninput: () => { d[k] = i.value; if (tel1) checkPhone(k, true); edited(true); }, onchange: () => tel1 && checkPhone(k), onfocus: () => show1(/^(n|[crp]\d)$/.test(k) ? "front" : "back"), onkeydown: (e) => { if (e.key !== "Enter" || e.isComposing || tag !== "input") return; e.preventDefault(); const v = [...plate.querySelectorAll("[data-k]")].filter((x) => x.offsetParent && !x.closest("details:not([open])")), n = v[v.indexOf(i) + 1]; (n || go).focus(); }, ...at }), f = field(label, i, hint); f.classList.add(tag === "input" ? "wide" : "ar"); box[k] = i; i.value = d[k];
     if (tel1) { notes[k] = el("p.sos-msg", { role: "status", hidden: true }); f.append(notes[k]); } return f;
   };
   /** While typing, only a number already too long is mentioned. A short one waits until the box is left. */
@@ -112,6 +114,13 @@ function mount(root) {
   const more = el("details.plus", {}, el("summary", {}, "More: allergies, medicines, illness, doctor, address"), F("al", "If you leave this empty, the card says nothing about allergies.", {}, "textarea"), F("me", "Copy the names from the strip or the prescription.", {}, "textarea"), F("il", "Such as diabetes or a heart condition", {}, "textarea"), F("dr"), F("dp"), F("ad", "Think first: anyone who finds the card can read where you live.", {}, "textarea"), (() => { const f = field("Print the month it was written", month, "So people can tell how old the card is"); f.classList.add("ck"); return f; })());
   const s1 = el("section.step", {}, el("h2", {}, "1. Whom to call"), F("n", "The person who carries the card"), call(1, "Call first"), call(2, "Call next", "Leave empty if there is no second person. This page adds no emergency number by itself. If you want one on the card, type it here."), same);
   const s2 = el("section.step", {}, el("h2", {}, "2. Health facts"), el("b.ct-lab", {}, "Blood group", el("small", {}, "Choose only what a report says.")), pick.box, bgx, bgNote, more), s3 = el("section.step", {}, el("h2", {}, "3. On paper"), el("b.ct-lab", {}, "Words on the card", el("small", {}, "This changes the words we print, such as Allergies. What you type stays as it is.")), lang.box, el("b.ct-lab", {}, "How many cards", el("small", {}, "One to carry, one for a bag, one for home. All on one A4 sheet.")), copies.box);
+
+  /* My details. A name and a number of the first call go together, so a number never lands under another person. The address waits for a tick. */
+  const groupOf = (t) => { const m = /^(ab|a|b|o)\s*(?:(\+|pos)|([-−–]|neg))(?:ve|itive|ative)?$/i.exec(clean(t)); return m ? m[1].toUpperCase() + (m[2] ? "+" : "-") : ""; }, whom = (k, other, its) => (p, alone) => (alone || (!clean(d.r1) && (!clean(d[other]) || clean(d[other]) === clean(valueOf(p, its)))) ? valueOf(p, k) : ""), at1 = (k, t, of, more) => ({ id: k, t, of, get: () => d[k], max: TEXT[k][1], ...more });
+  const mo = offer({ lines: () => [at1("n", "Name", (p) => valueOf(p, "name")), { id: "bg", t: "Blood group", max: TEXT.bgx[1], of: (p) => { const t = valueOf(p, "blood"); return groupOf(t) || t; }, get: () => (d.bg === "x" ? d.bgx : d.bg), was: () => d.bg }, at1("c1", "Whom to call", whom("sosname", "p1", "sosphone")), at1("p1", "Phone number to call", whom("sosphone", "c1", "sosname"), { with: ["c1", "their number"] }), at1("ad", "Address", (p) => valueOf(p, "address"), { ask: "Also fill in my address. It will be printed on the card." })],
+    at: (k) => (k !== "bg" ? box[k] : d.bg === "x" ? box.bgx : pick.box),
+    put(o) { for (const k in o) if (k === "bg" && o.bg && !["?", "x", ...GROUPS].includes(o.bg)) { d.bg = "x"; d.bgx = o.bg; } else { if (k === "bg") d.bgx = ""; d[k] = o[k]; } said.hidden = true; face(true); edited(); },
+    typed: () => [{ k: "name", v: d.n }, { k: "sosname", v: d.c1 }, { k: "sosphone", v: d.p1 }, { k: "blood", v: blood(d).t && (d.bg === "x" ? d.bgx : d.bg) }, { k: "address", t: "Address", v: d.ad }] });
 
   /* Keeping it, only when asked */
   const tick = el("input", { type: "checkbox", onchange: () => (tick.checked ? keepOn() : keepOff()) }), tickF = field("Remember on this device", tick, "For a new card later. It is health information, and anyone who uses this browser can open it."), keepNote = el("p.small", { role: "status" }), alert = el("div.mn-alert", { role: "alert", hidden: true }), said = el("p.mn-said", { role: "status", hidden: true }), clearB = kb("Clear the card", wipe); tickF.classList.add("ck");
@@ -135,6 +144,8 @@ function mount(root) {
   function wipe() { const was = { ...d }; d = { ...EMPTY(), lang: d.lang, copies: d.copies }; face(true); edited(); keep(); tell("The card was cleared.", () => { d = was; face(true); edited(); keep(); }); said.querySelector("button").focus({ preventScroll: true }); }
   addEventListener("pagehide", () => { if (timer) keep(); }); addEventListener("pageshow", (e) => { if (e.persisted) { sync(); keepSay(); } }); addEventListener("storage", (e) => { if (e.key !== KEY && e.key !== null) return; const wait = !!timer; clearTimeout(timer); timer = 0; sync(); keepSay(); if (wait && on) timer = setTimeout(keep, 400); });
 
+  s1.firstChild.after(mo.box); s1.append(mo.after);
+
   /* The card on the screen */
   const cv = { front: el("canvas", { role: "img" }), back: el("canvas", { role: "img" }) }, figs = Object.entries(cv).map(([k, c]) => el("figure", { "data-s": k }, c, el("figcaption", {}, k === "front" ? "Front" : "Back"))), stage = el("div.ct-paper.sos-paper", {}, figs), turn = choice("Side of the card", [["front", "Front"], ["back", "Back"]], side, (v) => show1(v)), fit = el("div.sos-fit", { role: "status" }), info = el("p.small", {}, "85 x 54 mm when folded, the size of a bank card. The letters are as large as fit, and never smaller than 8 point (9 point in Hindi)."), odd = el("div"); turn.box.classList.add("sos-turn");
   const cardS = el("section.step.ct-side.sos-side", {}, el("h2", {}, "The card"), stage, turn.box, fit, odd, info, el("p.note", {}, "Anyone who finds this card can read it. Ask your doctor if you are not sure about a word."));
@@ -155,7 +166,7 @@ function mount(root) {
   /** all: the boxes too, when something other than typing changed them. */
   function face(all) { if (all) { for (const k in box) if (box[k].value !== d[k]) box[k].value = d[k]; for (const k of PHONES) checkPhone(k); pick.set(d.bg, true); lang.set(d.lang, true); copies.set(d.copies, true); month.checked = d.month; if (["al", "me", "il", "dr", "dp", "ad"].some((k) => clean(d[k]))) more.open = true; } bgx.hidden = d.bg !== "x"; }
   function edited(typed, quiet) {
-    if (typed) said.hidden = true; if (!res.hidden) { res.hidden = true; res.replaceChildren(); } if (!m.box.hidden && !working) m.done(); busy(filled()); clearB.hidden = !filled(); const t = blood(d).t; say(bgNote, t ? "" : d.bg === "x" ? "Until you type it, no blood group is printed." : d.bg === "?" ? "The card will have no blood group line." : "Until you choose, no blood group is printed.");
+    if (typed) said.hidden = true; if (!res.hidden) { res.hidden = true; res.replaceChildren(); } if (!m.box.hidden && !working) m.done(); busy(filled()); clearB.hidden = !filled(); const t = blood(d).t; mo.draw(); say(bgNote, t ? "" : d.bg === "x" ? "Until you type it, no blood group is printed." : d.bg === "?" ? "The card will have no blood group line." : "Until you choose, no blood group is printed.");
     const a = clean(d.p1).replace(/\D/g, ""); say(same, a && a === clean(d.p2).replace(/\D/g, "") ? "Both numbers are the same. Check them." : ""); if (!quiet && on) { clearTimeout(timer); timer = setTimeout(keep, 400); } clearTimeout(raf); raf = setTimeout(show, typed ? 120 : 0);
   }
   async function run() {

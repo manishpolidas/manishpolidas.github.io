@@ -1,1 +1,23 @@
 /* My details: the page where they are typed (details-page.js) */
+.myd-top{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}.myd-who{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}.myd-who .btn{max-width:min(340px,100%);padding-block:8px;white-space:normal;overflow-wrap:anywhere;text-align:center}.myd-top .btn,.myd-end .btn,.myd-form .btn{min-height:44px}
+.myd-end{margin-top:26px;padding-top:16px;border-top:1px solid var(--hair)}.myd-end .btn{padding-block:8px;overflow-wrap:anywhere}
+/* Whose details these are and if they are saved, in sight all the way down */
+.myd-bar{position:sticky;top:0;z-index:5;display:flex;gap:0 14px;align-items:center;margin:8px -24px 0;padding:8px 24px;background:var(--face);border-bottom:1px solid var(--hair);font-size:15px;color:var(--muted)}.myd-bar:not(.off) [role=status]{display:grid}.myd-bar:not(.off) [role=status]:after{content:"Saved in this browser";visibility:hidden}.myd-bar:not(.off) [role=status]>*,.myd-bar:not(.off) [role=status]:after{grid-area:1/1}.myd-bar>div{flex:1;display:flex;flex-wrap:wrap;gap:0 10px}.myd-bar .lnk{flex:none;margin-inline-start:auto;display:flex;align-items:center;justify-content:center}.myd-news{margin:12px 0 0;padding:10px 14px;border-radius:var(--br);background:var(--bg);font-weight:600}.myd-news:empty{display:none}.myd-news a{display:inline-block;padding:10px 0}.myd-say{margin:12px 0 0}#myd-use{scroll-margin-top:90px;outline:0}.myd-bar b{color:var(--ink);max-width:100%;overflow-wrap:anywhere}
+.myd-bar.off span{color:var(--red);font-weight:600}.myd-bar .lnk,.myd-do .lnk,.myd-head .lnk{min-height:44px;min-width:44px;color:var(--ink)}
+/* What has the focus stays clear of the bar above and, on a phone, of the one below */
+.myd-page :is(input,select,button,a,summary){scroll-margin:calc(110px*var(--z,1)) 0 calc(var(--bb,0px) + 14px)}.myd-form ::placeholder{color:var(--muted);opacity:1}
+.myd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
+html .plate.myd-page .fld.myd-f{grid-template-columns:minmax(0,1fr) auto}
+.myd-f{gap:0 14px;align-items:end;border-bottom:0;padding:2px 0 8px}.myd-f label{padding:10px 0 5px}.myd-f>:is(input,select){grid-row:2;grid-column:1/-1}.myd-f>p{grid-row:3;grid-column:1/-1;margin:4px 0 0;min-height:1.45em}.myd-f>.myd-do{grid-row:1;grid-column:2}.myd-do{display:flex;justify-content:flex-end;gap:14px;min-height:44px}.myd-f .lnk{padding:6px 0 5px;display:flex;align-items:end;justify-content:center;line-height:1.3}
+.myd-f input[readonly]{letter-spacing:.14em;cursor:pointer}
+.myd-split{margin-bottom:4px}.myd-split>p{margin:0 0 4px}
+.myd-head{display:flex;flex-wrap:wrap;gap:0 14px;align-items:end;justify-content:space-between;border-bottom:2px solid var(--hair)}.myd-head h2{font-size:22px;padding:18px 0 9px}
+.myd-tick{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600;cursor:pointer;margin-top:6px;overflow-wrap:anywhere}
+.myd-fold{border-bottom:1px solid var(--hair)}.myd-fold>summary{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center;min-height:56px;padding:6px 34px 6px 0;position:relative;cursor:pointer;list-style:none}.myd-fold>summary::-webkit-details-marker{display:none}.myd-fold>summary b{font-size:17px;flex:1 1 auto}.myd-fold>summary small{font-size:15px;color:var(--muted)}
+.myd-fold>summary:after{content:"";position:absolute;inset-inline-end:8px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.myd-fold[open]>summary:after{transform:rotate(-135deg);margin-top:-2px}.myd-fold[open]{padding-bottom:14px}.myd-fold>p.small{margin:0 0 6px}
+.myd-page .note{margin:18px 0 6px}
+.myd-line{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto;gap:0 14px;align-items:center;padding:6px 0}.myd-line input[readonly]{letter-spacing:.14em;cursor:pointer}.myd-line .myd-do{align-self:center;justify-content:flex-end;min-width:120px}.myd-line>p{grid-column:1/-1;margin:4px 0 0}
+@media(max-width:720px){.myd-grid{grid-template-columns:minmax(0,1fr)}.myd-line{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 0 4px;border-bottom:1px solid var(--hair)}}
+@media(max-width:480px){.myd-bar>div{display:block}.myd-bar :is(b,.off span){display:block}.myd-bar{margin-inline:-16px;padding-inline:16px}
+/* With larger text the bar would cover half of a phone, so there it scrolls away */
+html[data-size] .myd-bar{position:static;flex-wrap:wrap}html[data-size] .myd-bar>div{flex:1 1 100%}html[data-size] .myd-bar .lnk{margin-inline-start:0}}

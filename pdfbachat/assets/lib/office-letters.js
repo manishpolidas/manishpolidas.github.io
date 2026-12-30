@@ -4,6 +4,8 @@ import { $, $$, el, esc, out, shape } from "./core.js";
 import { meter, results, busy, dialog, toast } from "./ui.js";
 import { button, choice } from "./kit.js";
 import { htmlToPdf, DOC_CSS, SIZES } from "./html2pdf.js";
+import { valueOf } from "./details.js";
+import { offer, addressLines } from "./details-offer.js";
 
 const KEY = "pb-office-letters", ME = ["name", "address", "phone"], ISO = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 /** A4, or US Letter where the browser says United States or Canada. Nothing is looked up. */
@@ -92,7 +94,11 @@ export function openLetter(id, { root, back, edit }) {
   const nextB = button("Next gap", () => next(), ".ghost.small"), lang = choice("Language of the letter", [[0, "English"], [1, "हिंदी (Hindi)"]], d.lang, (v) => { d.lang = v; changed(); build(); }), which = choice("First letter or reminder", [[false, "First letter"], [true, "Letter 2, a reminder"]], two, turn), sheet = choice("Paper", PAPERS, d.paper || paperHere(), (v) => { d.paper = v; changed(); });
   const said = el("p.ol-said", { "aria-hidden": "true" }), panel = el("div.ol-gaps", { onkeydown: (e) => { if (e.key === "Escape") shut(true); } }, form, el("div.ol-nav", {}, button("Back", () => step(-1), ".ghost"), button("Done", () => shut(true), ".ghost"), said, button("Next", () => next(), "")));
   const side = el("div.ol-side", {}, el("div.ol-bar", {}, left, nextB), paper, el("p.small", {}, "A plain letter, not legal advice. Check the name of the office."));
-  const all = el("div.ol", {}, el("div.plate.work", {}, el("p.acts.ol-top", {}, button("All letters", back)), el("section.step", {}, el("h2", {}, l.name), el("div.ol-pick", {}, lang.box, sheet.box, which.box)), el("div.ol-two", {}, panel, side),
+  // The account number belongs to the branch beside it, so the two never come from different banks.
+  const bankOf = (p) => [valueOf(p, "bankname"), valueOf(p, "branch")].filter(Boolean).join(", "), pair = (of, other, its) => (p, alone) => (alone || !has(other) || has(other) === its(p).trim() ? of(p) : ""), acctOf = (p) => valueOf(p, "account");
+  const ours = { name: (p) => valueOf(p, "name"), address: (p) => addressLines(p, false), phone: (p) => valueOf(p, "phone"), branch: pair(bankOf, "acct", acctOf), acct: pair(acctOf, "branch", bankOf) };
+  const mo = offer({ lines: () => Object.keys(ours).filter((k) => ids.includes(k)).map((k) => ({ id: k, t: nameOf(k), get: () => has(k), of: ours[k], max: G[k][2] === "area" ? 900 : 120, ask: k === "acct" && "Also fill in my account number. It will be printed in the letter." })), put(o) { for (const k in o) put(k, o[k]); changed(); build(); }, at: (k) => $("#ol-" + k, form), typed: () => [["name", "name"], ["phone", "phone"], ["address", "address"], ["acct", "account"]].filter(([k]) => ids.includes(k)).map(([k, to]) => ({ k: to, t: k === "address" ? "Address" : "", v: has(k) })) });
+  const all = el("div.ol", {}, el("div.plate.work", {}, el("p.acts.ol-top", {}, button("All letters", back)), el("section.step", {}, el("h2", {}, l.name), el("div.ol-pick", {}, lang.box, sheet.box, which.box), mo.box), el("div.ol-two", {}, panel, side), mo.after,
     el("section.step.run", {}, el("p.acts", {}, go, button("Change the words", () => edit(asHtml(l, d.lang, two, has, true), l.file, sheet.value), ".ghost"), button("Clear", clear, ".ghost")), m.box)), kept, res);
   root.replaceChildren(all);
 
@@ -100,7 +106,7 @@ export function openLetter(id, { root, back, edit }) {
   function build() {
     ids = [...new Set(script(l, d.lang, two).flatMap(([, s]) => idsIn(s)))]; const opt = new Set(script(l, d.lang, two).flatMap(([, s]) => [...s.matchAll(/\[\[[^]*?\]\]/g)].flatMap((x) => idsIn(x[0]))));
     form.replaceChildren(...ids.map((k) => {
-      const [en, hi, kind = "text", tip, tipHi] = G[k], hint = (d.lang && tipHi) || tip, at = { id: "ol-" + k, "aria-describedby": hint ? "ol-h-" + k : null, "data-g": k, lang: d.lang && kind !== "date" ? "hi" : null, onfocus: () => mark(k), oninput: (e) => { put(k, e.target.value); changed(); } }, v = (ME.includes(k) ? d.me[k] : mine[k]) || "";
+      const [en, hi, kind = "text", tip, tipHi] = G[k], hint = (d.lang && tipHi) || tip, at = { id: "ol-" + k, "aria-describedby": hint ? "ol-h-" + k : null, "data-g": k, dir: /^(text|area)$/.test(kind) ? "auto" : null, lang: d.lang && kind !== "date" ? "hi" : null, onfocus: () => mark(k), oninput: (e) => { put(k, e.target.value); changed(); } }, v = (ME.includes(k) ? d.me[k] : mine[k]) || "";
       const i = Array.isArray(kind) ? el("select", at, el("option", { value: "" }, "Choose"), kind.map((o, x) => el("option", { value: String(x), selected: v === String(x) }, d.lang ? `${o[1]} (${o[0]})` : o[0]))) : kind === "area" ? el("textarea", { ...at, rows: "2", maxlength: "900" }) : el("input", { ...at, type: kind, maxlength: kind === "text" ? "120" : null, autocomplete: { name: "name", phone: "tel" }[k] || "off", inputmode: k === "phone" ? "tel" : null, enterkeyhint: "next", onkeydown: (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); next(); } } });
       if (!Array.isArray(kind)) i.value = v;
       return el("div.ol-f", { "data-f": k }, el("label", { for: "ol-" + k }, d.lang ? [el("span", { lang: "hi" }, hi), " · ", en] : en, el("small", {}, opt.has(k) && "Only if you want it in the letter")), i, hint && el("small", { id: "ol-h-" + k, lang: d.lang && tipHi ? "hi" : null }, hint));
@@ -109,7 +115,7 @@ export function openLetter(id, { root, back, edit }) {
   function draw() {
     const n = d.lang, miss = needed(), tap = (k, cls, t) => el("span.ol-g" + cls, { role: "button", tabindex: "0", "data-g": k, "aria-label": `${nameOf(k)}${cls === ".empty" ? ", empty" : ""}`, onclick: () => fill(k), onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fill(k); } } }, t);
     paper.lang = n ? "hi" : "en"; paper.replaceChildren(...script(l, n, two).map(([c, s]) => { const ps = parts(s, has, n); return el("p" + (c ? ".ol-" + c : ""), {}, c === "sign" ? el("span.ol-hint", { lang: "en" }, "Space to sign") : ps.map((x) => (typeof x === "string" ? x : x.add ? tap(x.add[0], ".add", (x.own ? "\n+ " : "+ ") + G[x.add[0]][n]) : tap(x.g, x.v ? "" : ".empty", x.v || G[x.g][n])))); }));
-    const t = miss.length ? (miss.length === 1 ? "1 gap left" : miss.length + " gaps left") : "No gaps left"; if (left.textContent !== t) said.textContent = left.textContent = t; nextB.hidden = !miss.length; which.box.hidden = !mine.made && !two; light();
+    const t = miss.length ? (miss.length === 1 ? "1 gap left" : miss.length + " gaps left") : "No gaps left"; if (left.textContent !== t) said.textContent = left.textContent = t; nextB.hidden = !miss.length; which.box.hidden = !mine.made && !two; light(); mo.draw();
   }
   const light = () => { for (const g of $$(".ol-g", paper)) g.classList.toggle("on", g.dataset.g === cur); };
   function mark(k) { cur = k; for (const f of form.children) f.classList.toggle("cur", f.dataset.f === k); light(); if (all.classList.contains("typing")) see(); }

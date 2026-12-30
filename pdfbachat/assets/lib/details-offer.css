@@ -1,0 +1,8 @@
+/* "Use my details" above the first personal line of a tool, and "Save these for other forms" below them. */
+div.mo{margin:12px 0}.mo>.btn,.mo>.lnk,.mo-s .lnk{min-height:44px;min-width:44px;text-align:start;scroll-margin:16px 0 calc(var(--bb,0px) + 16px)}.mo>.btn{max-width:100%;text-align:center;white-space:normal;overflow-wrap:anywhere}.mo p.mo-s{margin:6px 0 0;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;max-width:64ch}.mo-s>span{overflow-wrap:anywhere;min-width:0;flex:1 1 220px}.mo p.mo-s{scroll-margin:90px 0 240px}.mo-s a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.mo-from{grid-column:-2/-1;margin:2px 0 0;font-size:14px;line-height:1.35;color:var(--muted)}
+.mo-l{display:block}.mo-l+.mo-l{margin-top:3px}
+.mo-t{margin-bottom:8px;display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}.mo-t[hidden]{display:none}
+.mo-i{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 0;border-bottom:1px solid var(--hair);cursor:pointer}.mo-i>span{min-width:0;overflow-wrap:anywhere;white-space:pre-line}.mo-i b{display:block;font-size:14px;font-weight:600;color:var(--muted)}.mo-i input,.mo-t input{flex:none}.mo-t input{scroll-margin:26px 0 calc(var(--bb,0px) + 26px)}
+.mo-f{margin:14px 0 0}.mo-f label{display:block;font-weight:600;margin:0 0 6px}.mo-f input,.mo-f select{width:100%}
+.mo-who{display:grid;gap:10px;margin:14px 0 0}.mo-who .btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding-block:8px;text-align:start;overflow-wrap:anywhere}.mo-who small{font-size:14px;font-weight:400}

@@ -325,7 +325,7 @@ async function salvage(bytes) {
   if (C.lookup(C.trailerInfo.Encrypt)) return null;
   const refs = C.enumerateIndirectObjects().filter(([, o]) => o instanceof P.PDFPageLeaf); if (!refs.length) return null;
   const d = await P.PDFDocument.create({ updateMetadata: false }), cp = P.PDFObjectCopier.for(C, d.context);
-  for (const [r, o] of refs) { o.delete(N("Parent")); if (!(C.lookup(o.get(N("MediaBox"))) instanceof P.PDFArray)) o.set(N("MediaBox"), C.obj([0, 0, 595.28, 841.89])); cp.traversedObjects.set(r, P.PDFNull); }
+  for (const [r, o] of refs) { for (const k of ["Resources", "MediaBox", "CropBox", "Rotate"]) for (let q = C.lookup(o.get(N("Parent"))), n = 0; !o.has(N(k)) && q instanceof P.PDFDict && n < 40; q = C.lookup(q.get(N("Parent"))), n++) if (q.has(N(k))) o.set(N(k), q.get(N(k))); o.delete(N("Parent")); if (!(C.lookup(o.get(N("MediaBox"))) instanceof P.PDFArray)) o.set(N("MediaBox"), C.obj([0, 0, 595.28, 841.89])); cp.traversedObjects.set(r, P.PDFNull); }
   for (const [, o] of refs) { const node = cp.copy(o), ref = d.context.register(node); d.addPage(P.PDFPage.of(node, ref, d)); }
   return { d, how: "loose", head };
 }
@@ -691,6 +691,7 @@ const sanitize = {
       add("Scripts and risky buttons", n); add("Actions that run by themselves", k + drop("AA")); add("XFA form programs", drop("XFA"));
     }
     if (o.files) { const ef = names && D(names.get(N("EmbeddedFiles"))); if (ef) { try { att += d.getAttachments().length || 1; } catch { att++; } names.delete(N("EmbeddedFiles")); } cat.delete(N("Collection")); drop("AF"); }
+    const gone = new Set();
     for (const p of d.getPages()) {
       const list = p.node.Annots(); if (!list) continue;
       p.node.set(N("Annots"), C.obj(list.asArray().filter((r) => {
@@ -701,7 +702,10 @@ const sanitize = {
         if (o.links && s === "Link" && act && /^(URI|GoToR|Launch)$/.test(S(act.get(N("S"))))) return void web++;
         return true;
       })));
+      const kept = new Set(p.node.Annots().asArray().map(D)); for (const r of list.asArray()) { const a = D(r); if (a && !kept.has(a)) gone.add(a); }
     }
+    // The small window of a comment, its answers and the outline for screen readers still point at what was taken out, and would keep its words or its file alive.
+    if (gone.size) { for (const p of d.getPages()) { const l = p.node.Annots(); if (l) p.node.set(N("Annots"), C.obj(l.asArray().filter((r) => !gone.has(D(D(r)?.get(N("Parent"))))))); } for (const a of gone) for (const k of a.keys()) a.delete(k); }
     if (o.links) for (const x of all) { const a = D(x.get(N("A"))); if (a && x.has(N("Title")) && S(a.get(N("S"))) === "URI") { x.delete(N("A")); web++; } }
     add("Attached files", att); add("Hidden or multimedia comments", hid); add("Comments", com); add("Web links", web);
     if (o.hidden) { add("Page thumbnails", drop("Thumb")); let e = drop("PieceInfo"); for (const k of ["SpiderInfo", "Threads"]) if (cat.has(N(k))) { cat.delete(N(k)); e++; } add("Editor data", e); }

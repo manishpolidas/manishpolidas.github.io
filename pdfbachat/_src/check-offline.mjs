@@ -1,5 +1,5 @@
 // Does every tool really work without internet? For each tool, in a fresh browser: tap "Use it without internet", wait for Ready, cut the internet, open the page again, do its main job and save.
-// The same again after a new version of the site, and once without the tap: then the place for files has to be grey. Any request that reaches the server while it is cut, but for a way on to another page, counts as a failure, so a forgotten part shows by its name. A tool that finds nothing to do in the sample is no failure.
+// The same again after a new version of the site, and once without the tap: then the place for files has to be grey. Any request that reaches the server while it is cut, but for a page itself (sw.js asks first if it is still the newest, and then takes the saved one), counts as a failure, so a forgotten part shows by its name. A tool that finds nothing to do in the sample is no failure.
 // Run: NODE_PATH=$(npm root -g) node pdfbachat/_src/check-offline.mjs [--only=merge-pdf,ocr-pdf] [--part=1/6] [--port=8152] [--out=folder for the saved files] [--quick: no second version]
 // It serves the site itself, so nothing else may use the port. The server hangs up when it is cut, while the browser still believes it is connected: the harder case.
 import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import http from "node:http"; import { execFileSync } from "node:child_process"; import { createRequire } from "node:module"; import { fileURLToPath, pathToFileURL } from "node:url";
@@ -11,7 +11,7 @@ const verOf = (d) => /const V="(\w+)"/.exec(fs.readFileSync(path.join(d, "sw.js"
 /* The server. */
 let now = "", root = SITE, cut = false, hits = []; const KIND = { html: "text/html", js: "text/javascript", mjs: "text/javascript", css: "text/css", json: "application/json", svg: "image/svg+xml", wasm: "application/wasm", webmanifest: "application/manifest+json", png: "image/png", woff2: "font/woff2" };
 const server = http.createServer((q, r) => {
-  const p = decodeURIComponent(q.url.split("?")[0]); if (cut) { if (q.method !== "HEAD" && p !== "/pdfbachat/sw.js" && !(/^\/pdfbachat\/[\w-]*\/?$/.test(p) && p !== `/pdfbachat/${now}/`)) hits.push(p); return q.socket.destroy(); }
+  const p = decodeURIComponent(q.url.split("?")[0]); if (cut) { if (q.method !== "HEAD" && p !== "/pdfbachat/sw.js" && !/^\/pdfbachat\/[\w-]*\/?$/.test(p)) hits.push(p); return q.socket.destroy(); }
   let f = path.join(root, p.replace("/pdfbachat", "")); if (!p.startsWith("/pdfbachat/") || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } if (fs.statSync(f).isDirectory()) f = path.join(f, "index.html");
   r.writeHead(200, { "content-type": KIND[f.split(".").pop()] || "application/octet-stream", "content-length": fs.statSync(f).size, "cache-control": "max-age=600" }); q.method === "HEAD" ? r.end() : fs.createReadStream(f).pipe(r);
 }).listen(PORT);

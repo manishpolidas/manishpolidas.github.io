@@ -65,5 +65,6 @@ body:has(.mq-work) #toast .lnk:focus-visible{outline-color:currentColor}
 .mq-gs{display:flex;flex-wrap:wrap;gap:0 22px;padding:4px 0;border-bottom:1px solid var(--hair);grid-column:1/-1}.mq-gs:empty{display:none}.mq-gs>b{flex:1 0 100%;padding-top:6px;font-size:16px;font-weight:600}.mq-gs label{display:flex;gap:12px;align-items:center;min-height:44px;min-width:0;font-size:16px;cursor:pointer}.mq-gs bdi,.mq-gl bdi{min-width:0;overflow-wrap:anywhere}
 .mq-gl{max-height:min(38vh,320px);overflow:auto;margin-top:8px;border-block:2px solid var(--hair);padding-inline:4px}.mq-gl .mq-see{border-bottom:1px solid var(--hair)}.mq-gl .mq-see:last-child{border:0}.mq-gl small{display:block;font-size:14px;color:var(--muted)}.mq-gl :focus-visible{outline-offset:-3px}.dlg .mq-see input,.mq-gs input{flex:none}
 .mq-foot .mq-when{max-width:44em;margin-top:8px;border-block:1px solid var(--hair)}
-@media(max-width:760px){.mq-grp label{flex-basis:100%}}
+@media(max-width:760px){.mq-grp label{flex-basis:100%}.mq-grp p{column-gap:14px}.mq-grp p span,.mq-in1 .mq-kinds{display:none}}
+@media(min-width:761px){.mq-when select{max-width:420px}}
 html .mq-work .mq-g h3{overflow-wrap:anywhere}.mq-g h3 span{flex:none}.mq-bar .mq-said{flex-wrap:wrap;gap:0 12px}.mq-bar .mq-said span{flex:1 1 calc(110px*var(--z,1))}

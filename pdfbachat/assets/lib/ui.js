@@ -1,7 +1,7 @@
 // The parts every tool page is made of. Look: assets/site.css.
 import { work, stop } from "./awake.js";
 import { stopper, Stopped } from "./stop.js";
-import { $, el, intake, tryKey, size, download, zipAll, plural, UserError, stem, uid, shape, trouble, wrongInside, choices as optionsOf } from "./core.js";
+import { $, el, intake, tryKey, size, download, zipAll, plural, UserError, stem, uid, shape, trouble, wrongInside, cutOff, cutWords, choices as optionsOf } from "./core.js";
 
 /** Set when this page is a tool inside a ZIP: the host object of zip-room.js. Files then come and go as objects, not through storage. */
 export const room = (() => { try { return (typeof window !== "undefined" && window.frameElement?.dataset.room && window.frameElement.room) || null; } catch { return null; } })();
@@ -190,8 +190,8 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
       api.shut = (api.shut || []).filter((f) => !list.includes(f)).concat(shut);
       if (shut.length) rows.push({ say: shut.length === 1 ? `“${shut[0].name}” is locked, so it was left out.` : `${shut.length} files are locked, so they were left out: ${shut.slice(0, 3).map((f) => `“${f.name}”`).join(", ")}${shut.length > 3 ? ` and ${shut.length - 3} more` : ""}.`, label: "Enter the password", run: () => take(shut) });
     }
+    const got = slots.filter(Boolean), cut = []; let loading; for (const [i, f] of fs.entries()) if (slots[i] && (await cutOff(f))) cut.push(f.name); if (cut.length) rows.push({ say: cutWords(cut) });
     box.classList.remove("busy"); btn.disabled = false; inp.value = "";
-    const got = slots.filter(Boolean); let loading;
     rows.push(...out.map(([i, say, r]) => ({ ...r, say, at: had + slots.slice(0, i).filter(Boolean).length })));
     const plain = rows.filter((r) => !r.label).map((r) => r.say); if (plain.length) { err.textContent = plain.join(" "); err.hidden = false; }
     const way = (r) => ({ ...along(held, r.at, { multi, accept }), get unsaved() { return unsaved(); } });

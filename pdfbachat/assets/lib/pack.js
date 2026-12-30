@@ -1,6 +1,6 @@
 // Upload pack: one line for each paper a form asks for. Every file is turned into the type wanted, made to fit its limit and measured here.
 // 1 KB is 1,000 bytes and 1 MB is 1,000,000 everywhere in this file, so a result passes whichever way a form counts.
-import { L, TYPES, el, intake, openJs, openLib, savePdf, loadImage, download, zipAll, plural, stem, uid, UserError } from "./core.js";
+import { L, TYPES, el, intake, openJs, openLib, savePdf, loadImage, cutOff, cutWords, download, zipAll, plural, stem, uid, UserError } from "./core.js";
 import { fields, meter, dialog, toast, askPassword, errorText, busy, wayBack } from "./ui.js";
 import { load } from "../tool.js";
 import { keepButton, onMine, pick as fromMine, pickAll } from "./mine-pick.js";
@@ -173,7 +173,7 @@ function mount(root) {
     const i = rows.indexOf(r), n = r.files.length, same = r.name.trim() && rows.some((x) => x !== r && x.name.trim().toLowerCase() === r.name.trim().toLowerCase()), bad = Number.isNaN(figure(r.size));
     r.no.textContent = i + 1; r.li.setAttribute("aria-label", `Line ${i + 1}${r.name.trim() ? ", " + r.name.trim() : ""}`); r.del.setAttribute("aria-label", `Remove line ${i + 1}`);
     r.addF.textContent = r.opening ? "Opening…" : n ? "Add another file" : "Add a file"; r.addF.disabled = !!r.opening; r.addF.classList.toggle("ghost", !!n); r.addF.setAttribute("aria-label", `${r.addF.textContent} to ${label(r)}`);
-    r.mineB.hidden = !kept; r.mineB.disabled = !!r.opening; r.mineB.setAttribute("aria-label", `From My papers, to ${label(r)}`); const hints = [...r.ask, r.low && `The form's smallest size, ${show(r.low)}, is checked too.`, same && "Another line has this name too. The number in front keeps the two files apart."].filter(Boolean); r.hint.textContent = hints.join(" "); r.hint.hidden = !hints.length; r.sizeI.setAttribute("aria-invalid", String(bad));
+    r.mineB.hidden = !kept; r.mineB.disabled = !!r.opening; r.mineB.setAttribute("aria-label", `From My papers, to ${label(r)}`); const cut = r.files.filter((f) => f.cut).map((f) => f.name), hints = [...r.ask, cut.length && cutWords(cut), r.low && `The form's smallest size, ${show(r.low)}, is checked too.`, same && "Another line has this name too. The number in front keeps the two files apart."].filter(Boolean); r.hint.textContent = hints.join(" "); r.hint.hidden = !hints.length; r.sizeI.setAttribute("aria-invalid", String(bad));
     r.fl.replaceChildren(...r.files.map((f, k) => el("li", {}, el("span", {}, el("b", {}, f.name), el("i", {}, [show(f.file.size), (f.pdf || f.pages > 1) && plural(f.pages, "page"), f.password && "opened with its password"].filter(Boolean).join(" · "))), n > 1 && el("button.ib", { type: "button", disabled: !k, "aria-label": `Move ${f.name} up`, onclick: () => { r.files.splice(k - 1, 0, r.files.splice(k, 1)[0]); r.st = null; paint(r); after(); (r.fl.children[k - 1].querySelector(".ib:not(:disabled)") || r.addF).focus(); } }, "↑"), el("button.ib", { type: "button", "aria-label": `Remove ${f.name}`, onclick: () => { r.files.splice(k, 1); r.st = null; r.msg = ""; r.page = "1"; paint(r); after(); r.addF.focus(); } }, "×"))));
     const pages = r.type !== "pdf" && n === 1 ? r.files[0].pages || 1 : 1; r.pg.hidden = pages < 2;
     if (pages > 1 && r.pg.dataset.for !== r.files[0].id + r.type) {
@@ -195,7 +195,7 @@ function mount(root) {
     go.classList.toggle("ghost", ok.length > 0 && !running); go.textContent = ok.length && !running ? "Do the rest" : "Make them fit";
     const mine = ok.filter((r) => r.k), to = !running && mine.length > 0 && wayBack(mine.map((r) => ({ name: fileName(r), blob: r.st.blob })), "." + mine.map((r) => r.k).join(".")); home.replaceChildren(...(to ? [to.btn] : [])); home.hidden = !to; hold.hidden = !ok.length || running || !!to; zip.classList.toggle("ghost", !!to);
     zip.hidden = !ok.length || running; zip.textContent = ok.length === 1 ? "Download" : `Download ${ok.length} files (ZIP)`;
-    sum.hidden = running || !(ok.length || wrong); sum.replaceChildren(done ? ok.length === 1 ? "Your paper is ready. Look at it before you upload it." : `All ${ok.length} papers are ready. Look at each file before you upload it.` : `${ok.length} of ${all.length} ready. `, ...(wrong && !done ? [el("button.lnk", { type: "button", onclick: () => { wrong.li.scrollIntoView({ block: "center" }); wrong.addF.focus({ preventScroll: true }); } }, `See line ${rows.indexOf(wrong) + 1}`)] : []));
+    sum.hidden = running || !(ok.length || wrong); sum.replaceChildren(...[done ? [ok.length === 1 ? "Your paper is ready. " : `All ${ok.length} papers are ready. `, el("span", {}, ok.length === 1 ? "Look at it before you upload it." : "Look at each file before you upload it.")] : `${ok.length} of ${all.length} ready. `].flat(), ...(wrong && !done ? [el("button.lnk", { type: "button", onclick: () => { wrong.li.scrollIntoView({ block: "center" }); wrong.addF.focus({ preventScroll: true }); } }, `See line ${rows.indexOf(wrong) + 1}`)] : []));
   }
   function addText(text) {
     const lines = text.split(/\r?\n/).filter((x) => x.trim()), got = lines.slice(0, MAX_LINES).map(readLine).filter(Boolean); if (!got.length) { say("No papers were found in that text. Put one on each line, like: Marksheet, PDF, 300 KB"); return false; }
@@ -212,7 +212,7 @@ function mount(root) {
     for (const f of files) try {
       if (!f.size) throw new UserError(`“${f.name}” is empty. Save or download it again, then add it.`);
       if (!/\.pdf$/i.test(f.name) && !PIC.test(f.name) && !OFFICE[extOf(f)] && !/^image\/|pdf$/.test(f.type)) throw new UserError(`“${f.name}” is not a file this tool can use. Add a PDF, a picture, or a Word, Excel, PowerPoint or text file.`);
-      const x = await intake(f, askPassword); x.file = f; r.files.push(x);
+      const x = await intake(f, askPassword); x.file = f; x.cut = await cutOff(f); r.files.push(x);
     } catch (e) { const t = errorText(e); msgs.push(t + (/is locked/.test(t) ? " Add it again and type its password." : "")); }
     r.opening--; opening--; r.msg = msgs.join(" "); r.pg.dataset.for = ""; if (r.files.length === 1) r.page = "1"; after(); r.addF.focus({ preventScroll: true });
   }

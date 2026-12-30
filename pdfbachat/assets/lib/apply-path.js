@@ -3,7 +3,7 @@
 import { el, plural, size, stem, download } from "./core.js";
 import { toast, handTo, desk, errorText } from "./ui.js";
 import { BASE, button, put } from "./kit.js";
-import { keepButton, onMine, pick as fromMine, pickAll } from "./mine-pick.js";
+import { keepButton, onMine, pick as fromMine, pickAll, suits } from "./mine-pick.js";
 import { bundle, clean, measured, show as kb } from "./apply-files.js";
 
 const ANY = ".pdf,image/*,.heic,.heif,.tif,.tiff,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt", isPdf = (f) => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name), low = (t) => t[0].toLowerCase() + t.slice(1);
@@ -36,6 +36,10 @@ export function path(o) {
   /** The button that chooses for all papers without a file at once. */
   const bare = () => up().filter((r) => !of(r).length), filler = () => (fillB.hidden = !mine || bare().length < 2);
   async function fill() { const got = await pickAll({ lines: bare().map((r) => ({ id: r.k, name: r.pick || r.name.trim(), type: r.type })), takes: takes(), note: room }); if (!got) return; let n = 0; for (const [k, f] of got) { const r = o.rows().find((x) => x.k === k); if (!r || of(r).length || !f.size) continue; await swap(r, [f], {}); r.have = true; n++; } if (!n) return; await stale(); lost = 0; o.keep(); o.draw(); toast(`${plural(n, "paper")} added from My papers.`); }
+  /** "Add" in the bar: a paper from My papers that fits is offered first, the device second. It is looked up beforehand, so that the files of the device open at once when there is none. */
+  let known = "", fit = Promise.resolve(0), fits = 0; const want = (r) => ({ line: r.pick || r.name.trim(), type: r.type, takes: takes() });
+  function ahead(r) { const k = JSON.stringify([mine, r.k, want(r)]); if (k === known) return; known = k; fits = mine ? null : 0; fit = mine ? suits(want(r)).then((n) => (k === known ? (fits = n) : n)) : Promise.resolve(0); }
+  async function bring(r) { ahead(r); if (fits ?? (await fit)) { const fs = await fromMine({ ...want(r), note: room, title: `Add: ${low(r.name.trim() || "this paper")}`, device: "From this device" }); if (fs !== "device") return fs?.length && add(r, fs); } to = r; pick.accept = takes(); pick.click(); }
   const takes = () => (o.steps.includes("shop") ? ".pdf,image/*" : ANY), limits = (r) => () => (of(r).length === 1 ? o.form(r) : null);
   /** What a paper shows: its files, and the ways to add one. */
   function card(r) {
@@ -127,7 +131,7 @@ export function path(o) {
     const r = s === "collect" ? named().find((x) => !x.have) : ["check", "join"].includes(s) && withFile().length ? null : up().find((x) => !of(x).length), at = r && document.querySelector(`[data-k="${r.k}"]`);
     if (!r) return NO[s] ? { say, t: "Go on without this step", run: () => mark(s, "skip", 1) } : { say, t: "Add a paper", run: () => (document.querySelector(".ap-e:not([hidden]) input") || { focus: () => document.querySelector(".ap-add").click() }).focus() };
     if (r.take) return { say, t: "Show what is not ticked", run: () => { at.scrollIntoView({ block: "center" }); at.querySelector("input").focus({ preventScroll: true }); } };
-    return { say, t: `Add: ${low(r.name.trim())}`, run: () => { at.scrollIntoView({ block: "center" }); at.querySelector(".ap-in .lnk").click(); } };
+    ahead(r); return { say, t: `Add: ${low(r.name.trim())}`, run: () => { at.scrollIntoView({ block: "center" }); bring(r); } };
   }
   /** From pb-apply and the desk. saved: the entry with k "~". */
   async function load(saved) {

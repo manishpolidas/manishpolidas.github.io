@@ -57,15 +57,15 @@ async function mount(root, tool, all) {
   add.onchange = async () => { const v = add.value; add.value = ""; if (!v) return; const s = await make(v); if (s) { steps.push(s); draw(); } else toast(`${nm(v)} cannot run in a workflow.`); };
   const dz = dropzone({ accept: ACCEPT, multi: true, onfiles: (f) => { files.push(...f); rest(files); drawFiles(); } });
   const mineB = el("button.btn.ghost.small", { type: "button", onclick: async () => { const fs = await fromMine({ takes: ACCEPT }); if (fs) await dz.take(fs); } }, "From My papers"), mineP = el("p.acts", { hidden: true }, mineB); onMine((n) => (mineP.hidden = !n));
-  const go = el("button.btn", { type: "button", onclick: () => run() }, "Run workflow"), hold = el("button.btn.ghost", { type: "button", hidden: true, onclick: () => pause() }, "Pause"), more = el("button.btn.ghost", { type: "button", hidden: true, onclick: () => run({ only: true }) }, "Try again");
-  const P = board({ list: fl, remove(f) { const i = files.indexOf(f); if (i < 0) return; files.splice(i, 1); drawFiles(); ($("button:not(:disabled)", fl.children[Math.min(i, files.length - 1)]) || $("button", dz.box)).focus({ preventScroll: true }); }, save(outs, b) { for (const o of outs) saveAs(o); outs.forEach((o) => took.add(o.blob)); took.say?.(b); } });
+  const go = el("button.btn", { type: "button", onclick: () => run() }, "Run workflow"), hold = el("button.btn.ghost", { type: "button", hidden: true, onclick: () => pause() }, "Pause"), more = el("button.btn.ghost", { type: "button", hidden: true, onclick: () => { const w = wrong(); w ? change(w.e, w.f) : run({ only: true }); } }, "Try again");
+  const P = board({ list: fl, remove(f) { const i = files.indexOf(f); if (i < 0) return; files.splice(i, 1); drawFiles(); ($("button:not(:disabled)", fl.children[Math.min(i, files.length - 1)]) || $("button", dz.box)).focus({ preventScroll: true }); }, save(outs, b) { for (const o of outs) saveAs(o); outs.forEach((o) => took.add(o.blob)); took.say?.(b); }, change: (e, f) => change(e, f) });
   let paused = false, goOn = null, share = 0.02; const SOON = "Pauses after the step it is doing now."; // goOn: ends the wait of a pause. share: how far the run is
   const saveB = el("button.lnk", { type: "button", onclick: keep }, "Save this recipe");
   const pick = el("input.vh", { type: "file", accept: ".json,application/json", tabindex: "-1", "aria-hidden": "true", onchange: () => { const f = pick.files[0]; pick.value = ""; if (f) look(f); } }), openB = el("button.lnk", { type: "button", onclick: () => pick.click() }, "Open a recipe file");
   const gone = el("p.note", { role: "status", hidden: true }), got = el("summary.small"), how = el("div"), end1 = el("details.ys-how", { hidden: true }, got, how), h1 = el("h2", { tabindex: "-1" }, "1. Steps"), full = el("div", {}, el("p.small", {}, "Start from a recipe, or add your own steps."), mineH, mineL, el("h3.ys-kind", {}, "Ready-made"), rec, gone, ol, end1, el("p.acts", {}, add), el("p.acts", {}, saveB, openB, pick)), line = el("div", { hidden: true });
   const first = el("section.step", {}, h1, line, full); trackLate(res, first, () => asWords(steps.map((s) => [s.id, s.f.val])));
-  const T = trial({ files: () => files, steps: () => { const n = missing(); return n ? n + "." : ready(); }, toPdf: (f, say) => { say(`Turning ${f.name} into PDF`); return asPdf(f, () => say(`Turning ${f.name} into PDF`)); }, on(x) { running = x; face(); } });
-  root.append(el("div.plate.work", {}, first, el("section.step", {}, el("h2", {}, "2. Your files"), el("p.small", {}, "Word, Excel, pictures and text files are turned into PDF first."), dz.box, mineP, P.sum, fl), T.box, el("section.step.run", {}, el("p.acts", {}, go, more, hold), m.box)), res);
+  const T = trial({ files: () => files, steps: () => { const n = missing(); return n ? n + "." : ready(); }, toPdf: (f, say) => { say(`Turning ${f.name} into PDF`); return asPdf(f, () => say(`Turning ${f.name} into PDF`)); }, on(x) { running = x; face(); }, change: (e, f) => change(e, f) });
+  root.append(el("div.plate.work", {}, first, el("section.step", {}, el("h2", {}, "2. Your files"), el("p.small", {}, "Word, Excel, pictures and text files are turned into PDF first."), dz.box, mineP, P.sum, P.once, fl), T.box, el("section.step.run", {}, el("p.acts", {}, go, more, hold), m.box)), res);
   for (const e of ["input", "change", "click"]) first.addEventListener(e, () => setTimeout(fresh));
   ol.addEventListener("change", tell);
   /** One step with its choices. Null when there is no such tool any more. */
@@ -92,8 +92,15 @@ async function mount(root, tool, all) {
   }
   const face = () => {
     const bad = P.count("fail"), todo = P.count("wait"), cont = !P.whole && P.begun && P.sig === res.sig(); go.disabled = running || !steps.length || !files.length || late() >= 0; go.hidden = P.on; hold.hidden = !P.on; hold.textContent = paused ? "Go on" : "Pause"; hold.classList.toggle("ys-main", paused);
-    go.textContent = !cont ? (P.whole ? "Run again" : "Run workflow") : todo ? `Go on with ${plural(todo, "file")}` : bad && bad < files.length ? "Go on without the failed" : bad ? "Run again" : "Go on"; more.hidden = running || !cont || !bad || bad === files.length; more.textContent = bad > 1 ? `Try again: ${bad} failed` : "Try again: 1 failed"; if (cont && !todo && bad && bad < files.length && !joins()) go.textContent = "Run all again"; const again = !more.hidden && go.textContent === "Run all again"; more.classList.toggle("ys-main", again); go.classList.toggle("ys-side", again); T.busy(running);
+    go.textContent = !cont ? (P.whole ? "Run again" : "Run workflow") : todo ? `Go on with ${plural(todo, "file")}` : bad && bad < files.length ? "Go on without the failed" : bad ? "Run again" : "Go on"; more.hidden = running || !cont || !bad || bad === files.length; more.textContent = bad > 1 ? `Try again: ${bad} failed` : "Try again: 1 failed"; { const w = cont && wrong(); if (w) { more.hidden = running; more.textContent = `Change step ${w.e.step + 1}`; } } if (cont && !todo && bad && bad < files.length && !joins()) go.textContent = "Run all again"; const again = !more.hidden && (go.textContent === "Run all again" || (cont && !!wrong())); more.classList.toggle("ys-main", again); go.classList.toggle("ys-side", again); T.busy(running);
   };
+  /** When all that failed, failed at a choice of one step: trying again changes nothing, the step has to. -> {e, f}, or null */
+  function wrong() { if (P.bad?.choice) return { e: P.bad }; const l = P.lanes.filter((x) => x.st === "fail"); return l.length && l.every((x) => x.e?.choice && x.e.step === l[0].e.step) ? { e: l[0].e, f: l[0].f } : null; }
+  /** Leads to the step that failed: opens its choices, says there what was wrong, and puts the focus on the likely field. */
+  function change(e, f) {
+    const s = steps[e.step], li = ol.children[e.step]; if (!s || !li) return; unfold(); ol.querySelector(".ys-wrong")?.remove(); const os = (s.d.opts || []).filter((o) => s.at(o.id) && !s.at(o.id).closest("[hidden]")), o = os.find((x) => x.pick) || os.find((x) => /^(text|number|password|file)$/.test(x.type)) || os[0], i = o && s.at(o.id), d = li.querySelector("details"); if (d) d.open = true; const more = i?.closest("details"); if (more) more.open = true;
+    const no = el("p.bad.ys-wrong", { id: "ys-wrong" }, f && el("bdi", {}, f.name), f && ": ", e.plain || errorText(e)); (d?.querySelector("summary") || li.firstChild).after(no); (i || li.querySelector("button")).focus({ preventScroll: true }); i?.setAttribute("aria-describedby", "ys-wrong"); s.f.box.addEventListener("input", () => { no.remove(); i?.removeAttribute("aria-describedby"); }, { once: true }); li.scrollIntoView({ block: "center" });
+  }
   function pause() {
     if (paused) { paused = false; goOn?.(); goOn = null; return face(); }
     paused = true; face(); m.set(share, SOON); // not as a toast: on a phone that lies on this very button
@@ -170,7 +177,7 @@ async function mount(root, tool, all) {
     const list = ready(), sig = res.sig(), at = list.findIndex((s) => JOINS.test(s.id)), first = at < 0 ? list : list.slice(0, at), last = at < 0 ? [] : list.slice(at), idle = () => P.lanes.some((l) => l.st === "wait");
     if (P.sig !== sig || P.whole || (!only && P.count("fail") === files.length) || (!only && at < 0 && !idle())) P.clear(); P.sig = sig; const skip = !only && at >= 0 && P.begun && !idle(); // skip: the failed ones are left out on purpose
     if (only) for (const l of P.lanes) if (l.st === "fail") l.st = "wait"; const some = only && new Set(P.lanes.filter((l) => l.st === "wait" && l.why)); for (const l of P.lanes) { l.held = false; if (l.st !== "fail") l.why = ""; }
-    running = P.on = true; paused = false; P.set(files, at >= 0); fresh(); const hot = document.activeElement; face(); if (hot === go || hot === more) hold.focus({ preventScroll: true }); res.hidden = true; res.used = sig; if (name) used(name);
+    running = P.on = true; P.bad = null; paused = false; ol.querySelector(".ys-wrong")?.remove(); P.set(files, at >= 0); fresh(); const hot = document.activeElement; face(); if (hot === go || hot === more) hold.focus({ preventScroll: true }); res.hidden = true; res.used = sig; if (name) used(name);
     const got = first.map(() => new Map()), size0 = files.length === 1 ? files[0].size : 0, notes = []; share = 0.02; let k = 0, safe = null, cur = null;
     const next = () => P.lanes.find((l) => l.st === "wait" && (!some || some.has(l))), total = () => k + P.lanes.filter((l) => l.st === "work" || (l.st === "wait" && (!some || some.has(l)))).length + last.length;
     const gate = async () => { if (!paused) return; const l = cur; if (l) { l.say = "Paused"; P.paint(l); } m.set(share, P.count("done") && at < 0 ? "Paused. What is done can be saved from the list." : "Paused."); await until(new Promise((r) => (goOn = r))); };
@@ -184,7 +191,7 @@ async function mount(root, tool, all) {
         try {
           await gate(); let fs = [l.f]; if (!l.f.pdf) { const say = `Turning ${l.f.name} into PDF`; l.say = "Turning it into PDF"; P.paint(l); set(k / total(), say); const r = await asPdf(await awake(l.f), () => set(share, say)); if (r.note) mine.push(r.note); fs = r.outs || r; }
           l.outs = await through(fs, first, c); if (!l.outs.length || (at >= 0 && !l.outs.some((x) => x.pdf || /\.pdf$/i.test(x.name)))) throw new UserError("Nothing was left to work on.");
-          l.note = [...new Set(mine)].join(" "); l.st = "done";
+          l.notes = [...new Set(mine)]; l.note = l.notes.join(" "); l.st = "done";
         } catch (e) { if (m.stopping || e?.name === "Stopped") throw e; l.st = "fail"; l.e = e; l.why = errorText(e); l.safe = c.safe; for (const g of got) g.delete(l); }
         cur = null; P.paint(l);
       }
@@ -198,12 +205,12 @@ async function mount(root, tool, all) {
           try { outs = [...(await through(pdfs, last, c)), ...side]; } catch (e) { safe = c.safe ? { ...c.safe, outs: [...c.safe.outs, ...side] } : first.length ? { outs, n: at, name: list[at - 1].name } : null; throw e; } P.tail = "done";
           if (bad.length) notes.push(`Left out: ${bad.map((l) => l.f.name).join(", ")}.`);
         }
-        m.done(); const a = document.activeElement, one = new Set(word).size === 1 && word.length === good.length; if (word.length) notes.unshift(one || files.length === 1 ? word[0] : "Some files have a note in the list above.");
+        m.done(); const a = document.activeElement, one = new Set(word).size === 1 && word.length === good.length; if (word.length && !(one && files.length > 1)) notes.unshift(files.length === 1 ? word[0] : "Some files have a note in the list above.");
         results(res, outs, { before: size0, note: [...new Set(notes)].join(" "), zip: "workflow", ...(!last.length && bad.length && { left: bad.map((l) => ({ name: l.f.name, text: l.why })) }) });
         if (!a || a === document.body || a === go || a === hold || line.contains(a)) res.focus({ preventScroll: true });
       }
     } catch (e) {
-      const off = m.stopping || e?.name === "Stopped", done = P.lanes.filter((l) => l.st === "done" && l.outs.every((o) => o.blob)); if (cur) cur.st = "wait"; for (const l of P.lanes) if (l.st === "wait") l.held = true;
+      const off = m.stopping || e?.name === "Stopped"; if (!off && !cur && e?.choice) P.bad = e; const done = P.lanes.filter((l) => l.st === "done" && l.outs.every((o) => o.blob)); if (cur) cur.st = "wait"; for (const l of P.lanes) if (l.st === "wait") l.held = true;
       m.fail(e, off ? false : undefined, { say: files.length > 1 ? `Stopped after ${P.count("done") + P.count("fail")} of ${files.length} files. What is done is kept.` : "Stopped. Your files and choices are still here." });
       if (off && !safe && !last.length && done.length) results(res, done.flatMap((l) => l.outs), { warn: `Stopped: ${done.length} of ${plural(files.length, "file")} done`, note: "The other files can go on from where it stopped.", zip: "workflow" });
     } // what the steps before made is not lost

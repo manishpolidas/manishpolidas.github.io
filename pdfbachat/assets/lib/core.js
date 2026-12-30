@@ -214,6 +214,20 @@ export async function wrongInside(f) {
   if (/^(txt|text|csv|tsv|tab|md|markdown|mdown|json|x?html?)$/.test(x) && !/^(\xff\xfe|\xfe\xff)/.test(h) && ((is && is !== "html") || b.includes(0))) return no(/html?$/.test(x) ? "a web page" : "a text file");
   return "";
 }
+/** Is this JPG or PNG cut off, as after a download that stopped? Then its end is missing. The person may still use it, so this only tells. */
+export async function cutOff(f) {
+  try {
+    const u8 = async (x) => new Uint8Array(await x.arrayBuffer()), h = await u8(f.slice(0, 8)), jpg = h[0] === 255 && h[1] === 216 && h[2] === 255, png = h[0] === 137 && h[1] === 80 && h[2] === 78; if (!jpg && !png) return false;
+    const t = await u8(f.slice(-12)), n = t.length; if (jpg ? t[n - 2] === 255 && t[n - 1] === 217 : String.fromCharCode(...t.subarray(4, 8)) === "IEND") return false;
+    const b = await u8(f), z = b.length, at = (i) => b[i] * 256 + b[i + 1]; let i = jpg ? 2 : 8; // something may follow the end, such as a short film, so all parts are walked through
+    if (png) { while (i + 12 <= z) { if (at(i + 4) === 0x4945 && at(i + 6) === 0x4e44) return false; i += 12 + at(i) * 65536 + at(i + 2); } return true; }
+    while (i + 1 < z) {
+      if (b[i] !== 255) { i = b.indexOf(255, i); if (i < 0) return true; continue; } const m = b[i + 1]; if (m === 217) return false;
+      if (m === 255) i++; else if (m === 0 || m === 1 || (m >= 208 && m <= 216)) i += 2; else { if (i + 3 >= z) return true; i += 2 + at(i + 2); }
+    } return true;
+  } catch { return false; } // the tool says why it cannot be read
+}
+export const cutWords = (l) => (l.length === 1 ? `“${l[0]}” seems to be cut off: its end is missing, as after a download that stopped. You can still use it, but part of the picture may be missing. Get it again if you can.` : `${l.length} pictures seem to be cut off, as after a download that stopped: ${l.slice(0, 4).map((n) => `“${n}”`).join(", ")}${l.length > 4 ? ` and ${l.length - 4} more` : ""}. You can still use them, but parts may be missing. Get them again if you can.`);
 /** An error that a button can help with. kind: locked, damaged, other (really: what it is), gone. The words also stand alone. */
 export const trouble = (msg, kind, more) => Object.assign(new UserError(msg), { kind, ...more });
 /** Opens with the first of these passwords that fits, in one go, or throws a PasswordException. */
@@ -314,6 +328,8 @@ export async function loadImage(src) {
   try { await im.decode(); } catch { throw new UserError(`This browser cannot read ${src.name ? "“" + src.name + "”" : "that picture"}.`); }
   return im;
 }
+/** createImageBitmap() that also takes a photo that is cut off: the browser refuses it there, but shows it in a page. */
+export const bitmapOf = (f) => createImageBitmap(f).catch(async () => { const im = await loadImage(f), c = canvasOf(im, im.naturalWidth, im.naturalHeight), b = await createImageBitmap(c); c.width = 0; return b; });
 /** An empty canvas of w by h. A phone leaves one that is too large blank without a word (an iPhone with iOS 17: over 16.7 million pixels), so a large one is tried with a dot, and made smaller when it has to be. */
 export function emptyCanvas(w, h) {
   const c = el("canvas"), set = (k, f) => { c.width = Math.max(1, f(w * k)); c.height = Math.max(1, f(h * k)); }; set(1, Math.round); if (c.width * c.height <= 16.7e6) return c;

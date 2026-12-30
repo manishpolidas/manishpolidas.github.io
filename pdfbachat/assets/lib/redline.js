@@ -224,6 +224,15 @@ const apart = (x, y) => { if (Math.abs(x.length - y.length) > 2) return 9; let p
 
 /** Is this line nothing but the number of its page? A bare number has to be the number of this very page. */
 const pageLine = (f, u) => { if (u.type === "row") return false; const s = join(f.toks.slice(u.a, u.b)); return only(s) && (/\p{L}/u.test(s) || val(s.match(/\p{Nd}+/u)?.[0] || "0") === u.p + 1); };
+/** A word with signs or figures among its letters, as a reader of pictures makes them: "whict{Z}ll", "2O26". Not "LA-2041", "3rd" or "1.200,00". */
+const garbled = (s) => { s = s.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ""); return /[\p{L}\p{N}\p{M}][^\p{L}\p{N}\p{M}\s.,:;'’/&@+·%()\p{Pd}\p{Sc}\u00AD\u200c\u200d]+[\p{L}\p{N}]/u.test(s) || (/\p{L}/u.test(s) && /\p{N}/u.test(s) && !/^(?:\p{Lu}{1,5}[-/.]?\p{N}+(?:[-/.]\p{N}+)*\p{Lu}?|\p{N}+(?:[.,:/-]\p{N}+)*[-/]?(?:st|nd|rd|th|e|er|ème|º|ª|\p{Lu}|[kmgc]?[mglb]|k[mgb]|MB|KB|GB|EUR|USD|INR|am|pm|h|x)|(?:Rs|EUR|USD|INR)\.?\p{N}+(?:[.,]\p{N}+)*)$/u.test(s)) || /\p{Ll}\p{Lu}\p{Ll}*\p{Lu}/u.test(s); };
+const far = (x, y) => { let p = Array.from({ length: y.length + 1 }, (_, i) => i); for (let i = 1; i <= x.length; i++) { const q = [i]; for (let j = 1; j <= y.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (x[i - 1] !== y[j - 1])); p = q; } return p[y.length]; };
+/** Is a number, a month or a "not" really another one? A cleanly read one counts when the other side has a clean one too, or when the rest fits better without it. In doubt: yes. */
+function truly(del, ins) {
+  const kinds = [(s) => /\p{N}/u.test(s), (s) => NEG.test(s), (s) => COUNT.test(s), (s) => MONTH.test(s)], text = (l) => l.map((w) => w.key).join("").toLowerCase().slice(0, 400);
+  for (const is of kinds) { const [a, b] = [del, ins].map((l) => l.filter((w) => is(w.s) && !garbled(w.s))); for (const [x, y, own, other] of [[a, b, del, ins], [b, a, ins, del]]) for (const w of x) { if (y.some((v) => v.key.toLowerCase() === w.key.toLowerCase())) continue; if (y.length || !other.length || far(text(own.filter((v) => v !== w)), text(other)) < far(text(own), text(other))) return true; } }
+  return false;
+}
 /** -> {changes, ops, pairs, rough, share: how much is the same, 0 to 1}. changes: [{kind, a, b, del, ins, pa, pb, flags}], ops: the whole text, see paras(). */
 export async function diffDocs(F, G, o, progress) {
   progress?.(0.9, "Comparing the words…"); await tick(); const key = keyOf(o), [M, N] = mend([F, G], key), ids = new Map(), named = [], num = (t) => { let n = ids.get(t.key); if (n === undefined) { ids.set(t.key, (n = ids.size)); named.push(WORDY.test(t.key)); } return n; };
@@ -287,6 +296,8 @@ export async function diffDocs(F, G, o, progress) {
     const na = neg(c.del), nb = neg(c.ins); if (nb > na) c.flags.push("“not” added"); else if (na > nb) c.flags.push("“not” removed");
     if (scan && c.del.length && c.ins.length && (F.scanned.includes(c.pa + 1) || G.scanned.includes(c.pb + 1)) && apart(join(c.del), join(c.ins)) < 3) c.flags.push("look here");
   }
+  // Read from a picture: a number or a "not" that only went under in badly read letters is no change of its own.
+  const pic = (f, p) => f.scanned.includes(p + 1) || f.look?.[p]?.scan; for (const c of changes) if (c.flags.some((f) => f !== "look here") && (pic(F, c.pa) || pic(G, c.pb)) && [...c.del, ...c.ins].some((w) => garbled(w.s))) { if (!truly(c.del, c.ins)) { c.misread = true; c.flags = []; delete c.dates; } if (!c.flags.includes("look here")) c.flags.push("look here"); }
   const kin = ops.reduce((s, h) => s + (h.t === "same" && !h.still), 0) + m.moved.reduce((s, v) => s + v.n, 0);
   return { F, changes, ops, pairs: pairUp(F.dims.length, G.dims.length, pair), rough: m.rough, share: size ? (2 * kin) / size : 1 };
 }

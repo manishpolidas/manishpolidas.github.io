@@ -1,7 +1,7 @@
 // Bills to expense claim: photos and PDFs of bills, a date and an amount typed for each, then one PDF (claim sheet, then every bill numbered to match its row) and an Excel table.
 // All money is whole paise, or the smallest part of the one currency of the claim. What the reader finds in a bill is only offered as a button; nothing is filled in by itself.
 // The unfinished claim, bills included, is kept in IndexedDB "pdfbachat-claim" until it is cleared.
-import { L, el, $, uid, out, openJs, openLib, intake, savePdf, readPage, rows, render, visual, drawLine, measure, toBlob, toBytes, canvasOf, download, plural, size, stem, esc, tick, PAPERS, paperHere, paperOf, paperSize, UserError } from "./core.js";
+import { bitmapOf, L, el, $, uid, out, openJs, openLib, intake, savePdf, readPage, rows, render, visual, drawLine, measure, toBlob, toBytes, canvasOf, download, plural, size, stem, esc, tick, PAPERS, paperHere, paperOf, paperSize, UserError } from "./core.js";
 import { dropzone, fields, field, meter, results, busy, toast, dialog, askPassword, errorText } from "./ui.js";
 import { button, choice, paperPick, put } from "./kit.js";
 import { purse, recount, currencies, usual, known } from "./currency.js";
@@ -152,7 +152,7 @@ async function bigSum(f, turn, C) {
 }
 /** A photo made easy to read, as a one-page PDF for the shared reader: the paper alone, light evened out, lines straight, print brought to about tall pixels. TALL: sized by the paper. 0: only the largest print. */
 async function asPage(f, turn, tall) {
-  const { clean, lean, placed } = await import("./words.js"), { findSheet, develop } = await import("./scan.js"), bit = await createImageBitmap(f.blob); let c = canvasOf(bit, bit.width, bit.height); bit.close();
+  const { clean, lean, placed } = await import("./words.js"), { findSheet, develop } = await import("./scan.js"), bit = await bitmapOf(f.blob); let c = canvasOf(bit, bit.width, bit.height); bit.close();
   // The table around the paper and a slanted view confuse the reader. The photo that is kept is not touched.
   const quad = findSheet(c); if (quad) c = develop({ src: c, quad, rot: 0, filter: "photo" }, Math.max(c.width, c.height));
   c = placed(c, (turn % 4) * 90, 1).c; clean(c); const a = lean(c); if (a) c = placed(c, -a, 1).c;
@@ -189,7 +189,7 @@ async function openPic(f) {
 /** One page of a bill on a canvas, turned as it should be. */
 async function pageOn(part, files, most, doc) {
   const f = files.get(part.f); if (f.kind === "pdf") { const d = doc || (await openJs(new Uint8Array(await f.blob.arrayBuffer()))); try { const pg = await d.getPage(part.p + 1), v = pg.getViewport({ scale: 1 }); return await render(pg, { scale: most / Math.max(v.width, v.height), max: 6e6, rotation: (v.rotation + part.turn * 90) % 360 }); } finally { if (!doc) d.loadingTask.destroy(); } }
-  const im = await createImageBitmap(f.blob), k = Math.min(1, most / Math.max(im.width, im.height)), w = Math.max(1, Math.round(im.width * k)), h = Math.max(1, Math.round(im.height * k)), c = el("canvas"), side = part.turn % 2; c.width = side ? h : w; c.height = side ? w : h;
+  const im = await bitmapOf(f.blob), k = Math.min(1, most / Math.max(im.width, im.height)), w = Math.max(1, Math.round(im.width * k)), h = Math.max(1, Math.round(im.height * k)), c = el("canvas"), side = part.turn % 2; c.width = side ? h : w; c.height = side ? w : h;
   const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.translate(c.width / 2, c.height / 2); g.rotate((part.turn * Math.PI) / 2); g.drawImage(im, -w / 2, -h / 2, w, h); im.close(); return c;
 }
 

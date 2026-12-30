@@ -14,13 +14,13 @@ export async function look() {
 /** fn(number of papers) now, and again when it is another number after the person was in another tab. */
 export function onMine(fn) { let was = 0; const go = async () => { const n = (await look())?.n || 0; if (n !== was) fn((was = n)); }; go(); document.addEventListener("visibilitychange", () => document.hidden || go()); }
 
-/** Opens the store: {B, meta, key, list}. null when the person turned back. */
-async function open(why) {
+/** Opens the store: {B, meta, key, list}. null when the person turned back. device: also offers the files of the device beside the password, then the answer may be "device". */
+async function open(why, title = "My papers are locked", device) {
   const { kept: B, KINDS } = await import("./mine.js"), meta = await B.get("meta"); let key = null; if (!meta) return null;
   if (meta.lock) {
     const i = el("input", { type: "password", autocomplete: "current-password", autocapitalize: "off", spellcheck: "false" }), no = el("p.bad", { role: "alert" }), see = el("input", { type: "checkbox", onchange: () => (i.type = see.checked ? "text" : "password") });
-    key = await dialog("My papers are locked", el("div.fm", {}, el("p", {}, why), el("label.fm-pw", {}, "Password", i), el("label.fm-see", {}, see, "Show the password"), no, el("p.small", {}, "It is asked each time and not kept.")), [{ label: "Unlock", async value() { no.textContent = "Opening…"; try { const k = await B.keyFor(i.value, meta.lock); await B.unshut(k, meta.lock, meta.lock.test); return k; } catch { no.textContent = "That is not the password. Check capital letters and try again."; i.select(); return false; } } }, { label: "Cancel", ghost: true, value: () => null }]); i.value = "";
-    if (!key) return null;
+    key = await dialog(title, el("div.fm", {}, el("p", {}, why), el("label.fm-pw", {}, "Password", i), el("label.fm-see", {}, see, "Show the password"), no, el("p.small", {}, "It is asked each time and not kept.")), [{ label: "Unlock", async value() { no.textContent = "Opening…"; try { const k = await B.keyFor(i.value, meta.lock); await B.unshut(k, meta.lock, meta.lock.test); return k; } catch { no.textContent = "That is not the password. Check capital letters and try again."; i.select(); return false; } } }, device && { label: device, ghost: true, value: () => "device" }, { label: "Cancel", ghost: true, value: () => null }].filter(Boolean)); i.value = "";
+    if (!key || key === "device") return key;
   }
   const list = []; for (const [, x] of await B.all("d:", "d;")) try { list.push(await B.readD(key, x)); } catch { /* said by My papers */ } return { B, KINDS, meta, key, list };
 }
@@ -37,6 +37,12 @@ function rank(name, type, list, kindOf) {
     if (pic && !isPic) p -= 2; else if ((type === "pdf") !== isPic) p += 0.5; if (d.end && d.end < now) p -= 1; return p >= 1.5 ? [d, p, by >= 3 ? "name" : "kind"] : null;
   }).filter(Boolean).sort((a, b) => b[1] - a[1] || b[0].at - a[0].at);
 }
+/** Whether the first of these is so much the best that it may be chosen beforehand. */
+const sure = (r) => r[0] && r[0][2] === "name" && r[0][1] > (r[1]?.[1] || 0) && !(r[0][0].end && r[0][0].end < today());
+/** Does My papers hold a paper for this line? true also when it is locked, as then nobody knows. Never asks anything. */
+export async function suits({ line, type = "", takes = "*" }) {
+  try { const s = await look(); if (!s?.n || !line) return false; if (s.lock) return true; const { kept: B } = await import("./mine.js"), { kindOf } = await import("./mine-read.js"), l = []; for (const [, x] of await B.all("d:", "d;")) l.push(await B.readD(null, x)); return rank(line, type, l.filter((d) => takesKind(takes, d)), kindOf).length > 0; } catch { return false; }
+}
 const byName = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true });
 const says = (d, KINDS) => { const gone = d.end && d.end < today(); return [`${KINDS[d.kind] || "Other"}, ${size(d.size)}`, d.end && el(gone ? "b.bad" : "span", {}, `${gone ? "Ended" : "Ends"} ${nice(d.end)}`), d.note && el("bdi", {}, d.note)].filter(Boolean).flatMap((x, i) => (i ? [", ", x] : [x])); };
 const ENTER = (e) => { if (e.key === "Enter" && !e.isComposing) e.preventDefault(); };
@@ -44,9 +50,9 @@ const ENTER = (e) => { if (e.key === "Enter" && !e.isComposing) e.preventDefault
 const safely = async (fn) => { try { return await fn(); } catch (e) { toast(errorText(e)); return null; } };
 const others = (n) => n > 0 && el("p.small", {}, `${plural(n, "paper")} of a type that this tool does not take ${n === 1 ? "is" : "are"} not shown.`), NONE = "None of your papers is of a type that this tool takes.";
 
-/** The window for one place. On a phone the list has the focus, so that no keyboard covers it. line: the name of the paper wanted. note: said at the foot when the store is locked. -> Files, or null. */
-export const pick = ({ line = "", type = "", multi = true, takes = "*", note = "" } = {}) => safely(async () => {
-  const s = await open(line ? `Type the password to choose a paper for “${line}”.` : "Type the password to choose papers."); if (!s) return null;
+/** The window for one place. On a phone the list has the focus, so that no keyboard covers it. line: the name of the paper wanted. note: said at the foot when the store is locked. device: name of a button for the files of the device, then the answer may be "device". -> Files, or null. */
+export const pick = ({ line = "", type = "", multi = true, takes = "*", note = "", title = "From My papers", device } = {}) => safely(async () => {
+  const s = await open(line ? device ? "They may hold this paper. Type the password to look, or take a file from this device." : `Type the password to choose a paper for “${line}”.` : "Type the password to choose papers.", device && title, device); if (!s || s === "device") return s;
   const all = s.list.filter((d) => takesKind(takes, d)), R = line && (await import("./mine-read.js")), best = R ? rank(line, type, all, R.kindOf).slice(0, 3) : [], on = new Set(), out = el("div.fm-l", { tabindex: "-1", autofocus: matchMedia("(pointer:coarse)").matches }), said = el("p.vh", { role: "status" }), n = el("p.small.fm-n", { "aria-live": "polite" });
   const row = (d) => el("li", {}, el("label", {}, el("input", { type: multi ? "checkbox" : "radio", name: "fm", checked: on.has(d.id), onkeydown: ENTER, onchange: (e) => { if (!multi) on.clear(); e.target.checked ? on.add(d.id) : on.delete(d.id); count(); } }), el("span", {}, el("b", {}, el("bdi", {}, d.name)), el("small", {}, says(d, s.KINDS))))), group = (t, l) => (l.length ? [...(t ? [el("h3", {}, t)] : []), el("ul", {}, l.map(row))] : []);
   const count = () => { n.textContent = on.size ? `${on.size} ticked` : multi ? "Nothing is ticked yet." : "Nothing is chosen yet."; }, q = el("input", { type: "search", placeholder: "Find a paper", "aria-label": "Find a paper", autocomplete: "off", onkeydown: ENTER, oninput: () => draw() });
@@ -54,15 +60,15 @@ export const pick = ({ line = "", type = "", multi = true, takes = "*", note = "
     const w = flat(q.value).split(/\s+/).filter(Boolean), v = w.length ? all.filter((d) => { const t = flat(`${d.name} ${s.KINDS[d.kind] || ""} ${d.note} ${d.text}`); return w.every((x) => t.includes(x)); }) : all, top = w.length ? [] : best.map((x) => x[0]), rest = v.filter((d) => !top.includes(d)).sort(byName);
     out.replaceChildren(...group(top.length && `May fit “${line}”`, top), ...group(top.length && "All other papers", rest), ...(v.length ? [] : [el("p", {}, all.length ? `No paper matches “${q.value.trim()}”.` : NONE)])); said.textContent = w.length ? `${plural(v.length, "paper")} found` : "";
   }
-  draw(); count(); const ids = await dialog("From My papers", el("div.fm", {}, line && el("p", {}, "For: ", el("b", { dir: "auto" }, line)), all.length > 5 && q, said, out, others(s.list.length - all.length), n, s.key && note && el("p.small", {}, note)), all.length ? [{ label: "Use it", value: () => (on.size ? [...on] : ((n.textContent = multi ? "Tick a paper first." : "Choose a paper first."), false)) }, { label: "Cancel", ghost: true, value: () => null }] : [{ label: "Close", value: () => null }]);
-  if (!ids) return null; const fs = []; for (const id of ids) fs.push(await s.B.fileOf(all.find((d) => d.id === id), s.key)); return fs;
+  if (device && sure(best)) on.add(best[0][0].id); draw(); count(); const ids = await dialog(title, el("div.fm", {}, line && el("p", {}, "For: ", el("b", { dir: "auto" }, line)), all.length > 5 && q, said, out, others(s.list.length - all.length), n, s.key && note && el("p.small", {}, note)), all.length ? [{ label: "Use it", value: () => (on.size ? [...on] : ((n.textContent = multi ? "Tick a paper first." : "Choose a paper first."), false)) }, device && { label: device, ghost: true, value: () => "device" }, { label: "Cancel", ghost: true, value: () => null }].filter(Boolean) : [device && { label: device, value: () => "device" }, { label: "Close", ghost: !!device, value: () => null }].filter(Boolean));
+  if (!ids || ids === "device") return ids; const fs = []; for (const id of ids) fs.push(await s.B.fileOf(all.find((d) => d.id === id), s.key)); return fs;
 });
 
 /** One window for many lines. lines: [{id, name, type}] -> [[id, File]], or null. A paper with the same name is chosen beforehand, one of the same kind is only named: the person sees it all before anything is added. */
 export const pickAll = ({ lines, takes = "*", note = "" }) => safely(async () => {
   const s = await open("Type the password to choose papers for your list."); if (!s) return null; const all = s.list.filter((d) => takesKind(takes, d)).sort(byName), { kindOf } = await import("./mine-read.js"), sel = [], n = el("p.small.fm-n", { "aria-live": "polite" }), short = (d) => d.name + (d.end && d.end < today() ? `, ended ${nice(d.end)}` : "");
   const count = () => { const k = sel.filter((x) => x.value).length; n.textContent = k ? `${plural(k, "paper")} chosen. Look at each line before you add them.` : "Nothing is chosen yet."; };
-  const rows = lines.map((l) => { const r = rank(l.name, l.type, all, kindOf), top = r.slice(0, 3), first = r[0] && r[0][2] === "name" && r[0][1] > (r[1]?.[1] || 0) && !(r[0][0].end && r[0][0].end < today()) ? r[0][0].id : "", rest = all.filter((d) => !top.some((x) => x[0] === d)), op = (d) => el("option", { value: d.id }, short(d)), i = el("select", { onchange: count }, el("option", { value: "" }, top.length && !first ? "Choose, some may fit" : "Leave it empty"), top.length ? [el("optgroup", { label: "May fit" }, top.map((x) => op(x[0]))), rest.length > 0 && el("optgroup", { label: "All other papers" }, rest.map(op))] : rest.map(op)); i.value = first; sel.push(i); return el("label.fm-s", {}, el("b", { dir: "auto" }, l.name), i); });
+  const rows = lines.map((l) => { const r = rank(l.name, l.type, all, kindOf), top = r.slice(0, 3), first = sure(r) ? r[0][0].id : "", rest = all.filter((d) => !top.some((x) => x[0] === d)), op = (d) => el("option", { value: d.id }, short(d)), i = el("select", { onchange: count }, el("option", { value: "" }, top.length && !first ? "Choose, some may fit" : "Leave it empty"), top.length ? [el("optgroup", { label: "May fit" }, top.map((x) => op(x[0]))), rest.length > 0 && el("optgroup", { label: "All other papers" }, rest.map(op))] : rest.map(op)); i.value = first; sel.push(i); return el("label.fm-s", {}, el("b", { dir: "auto" }, l.name), i); });
   count(); const got = await dialog("From My papers", el("div.fm", {}, all.length ? el("p", {}, "Choose a paper for each line. Where the name is the same, it is chosen already.") : el("p", {}, NONE), el("div.fm-l", {}, all.length ? rows : []), others(s.list.length - all.length), all.length > 0 && n, s.key && note && el("p.small", {}, note)), all.length ? [{ label: "Add them", value: () => (sel.some((x) => x.value) ? sel.map((x) => x.value) : ((n.textContent = "Choose a paper first."), false)) }, { label: "Cancel", ghost: true, value: () => null }] : [{ label: "Close", value: () => null }]);
   if (!got) return null; const v = []; for (const [k, id] of got.entries()) if (id) v.push([lines[k].id, await s.B.fileOf(all.find((d) => d.id === id), s.key)]); return v;
 });

@@ -57,3 +57,6 @@ body:has(.mq-work) #toast .lnk:focus-visible{outline-color:currentColor}
 /* In the questions */
 .mq-warn{padding:12px 14px;border-inline-start:6px solid var(--red);background:var(--bg);border-radius:var(--br);line-height:1.45}.mq-warn b{display:block;font-size:19px;color:var(--red)}.dlg .mq-see{display:flex;align-items:center;gap:12px;min-height:48px;font-size:17px;cursor:pointer}
 .mq-sum{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.mq-sum li{padding:8px 14px;background:var(--bg);border-inline-start:5px solid var(--acc);border-radius:var(--br);line-height:1.4;overflow-wrap:anywhere}.mq-sum b{display:block;font-size:17px}.mq-sum .mq-hard{border-color:var(--red)}
+/* End dates to confirm: one line, then one question at a time */
+.mq-asks{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;margin:8px 0 0;font-size:15px}.mq-asks[hidden]{display:none}.mq-asks .lnk{min-height:44px;font-size:16px}.mq-asks span{color:var(--muted)}
+.mq-askd .fld[hidden]{display:none}.mq-askd p{margin:10px 0 0}.mq-askd .bad:empty{display:none}.mq-askn{font-size:18px;font-weight:700;overflow-wrap:anywhere}.mq-askd .lnk{min-height:44px}

@@ -25,7 +25,7 @@ export async function through(cur, steps, c) {
     await c.gate?.(); c.say?.(i, 0, ""); let outs = [], most = JOINS.test(s.id) ? 1 : cur.length;
     for (let g = 0; g < most; g++) {
       const fs = []; for (const x of JOINS.test(s.id) ? cur : [cur[g]]) fs.push(await ready(x)); let r;
-      try { r = await s.d.run({ files: fs, file: fs[0], nth: c.nth, of: c.of, taken: [...(c.taken?.(i) || []), ...outs], opts: s.val, progress: (p, t) => c.say?.(i, (g + (p || 0)) / most, t || "") }); } catch (e) { throw e instanceof UserError ? Object.assign(new UserError(`${s.name}: ${e.message}`), { kind: e.kind }) : e; }
+      try { r = await s.d.run({ files: fs, file: fs[0], nth: c.nth, of: c.of, taken: [...(c.taken?.(i) || []), ...outs], opts: s.val, progress: (p, t) => c.say?.(i, (g + (p || 0)) / most, t || "") }); } catch (e) { throw e instanceof UserError ? Object.assign(new UserError(`${s.name}: ${e.message}`), { kind: e.kind, step: c.from + i, choice: !e.kind && s.d.opts?.length > 0 && !/did(?: not|n’t|n't) (?:load|start)|connection/i.test(e.message), plain: e.message }) : e; }
       if (r.note) c.notes?.push(`${s.name}: ${r.note}`); const l = r.outs || r;
       // A name that was made from the paper stays through the steps after it.
       if (fs.length === 1 && fs[0].named && new Set(l.map((o) => ending(o.name))).size === l.length) for (const o of l) if (!o.named) { o.name = fs[0].named + ending(o.name); o.named = fs[0].named; }
@@ -66,29 +66,35 @@ export const naming = {
 };
 
 /* ---------- The list of files ---------- */
-/** How each file stands. o: {list: the <ol>, remove(file), save(outs, button)}. A lane: {f, st: wait | work | done | fail, say, outs, why, safe, note} */
+/** How each file stands. o: {list: the <ol>, remove(file), save(outs, button), change(error, file)}. A lane: {f, st: wait | work | done | fail, say, outs, why, safe, note, notes: the same one by one} */
 export function board(o) {
   const lanes = new Map(), sum = el("p.ys-sum", { role: "status", hidden: true }); let files = [], joins = false, was = "";
   const laneOf = (f) => { let l = lanes.get(f); if (!l) lanes.set(f, (l = { f, st: "wait" })); return l; };
   const what = (l) => (l.outs.length === 1 ? `${l.outs[0].name}, ${size(l.outs[0].blob.size)}` : `${plural(l.outs.length, "file")}, ${size(l.outs.reduce((a, x) => a + x.blob.size, 0))}`), made = (l) => !!l.outs?.length && l.outs.every((x) => x.blob);
-  const words = (l) => l.st === "work" ? l.say || "Working" : l.st === "done" ? (joins ? (api.tail === "done" ? "Put together" : "Ready to be put together") : "Done: " + what(l)) + (l.note ? ". " + l.note : "") : l.st === "fail" ? "Failed. " + l.why : api.on ? "Waiting" : l.held ? "Not done yet" : l.f.pages ? plural(l.f.pages, "page") : "Turned into PDF first";
+  const words = (l) => l.st === "work" ? l.say || "Working" : l.st === "done" ? (joins ? (api.tail === "done" ? "Put together" : "Ready to be put together") : "Done: " + what(l)) + own(l) : l.st === "fail" ? "Failed. " + l.why : api.on ? "Waiting" : l.held ? "Not done yet" : l.f.pages ? plural(l.f.pages, "page") : "Turned into PDF first";
+  const less = (s) => s.replace(/: \d[\d,]* (\p{L}+?)s? (?=\p{L})/u, ": $1s "), own = (l) => { const n = (l.notes || []).filter((s) => !api.same.has(less(s))); return n.length ? ". " + n.join(" ") : ""; };
   function row(l) {
     const li = el("li"), say = el("i"), acts = el("span.ys-acts"), x = el("button.ib", { type: "button", "aria-label": "Remove " + l.f.name, onclick: () => o.remove(l.f) }, "×"); li.append(el("span", {}, el("b", { dir: "auto" }, l.f.name), say), acts, x); let st = "";
     l.paint = () => {
       const t = words(l); if (say.textContent !== t) say.textContent = t; x.disabled = l.st === "work" || (api.on && l.st !== "wait"); if (st === l.st) return; st = l.st; li.className = "ys-" + l.st; say.className = l.st === "fail" ? "bad" : "";
       const get = l.st === "done" && made(l) ? [joins ? "Download this part" : "Download", l.outs] : l.st === "fail" && l.safe?.outs.length ? [`Download up to step ${l.safe.n}`, l.safe.outs] : null;
-      acts.replaceChildren(...(get ? [el("button.btn.ghost.small", { type: "button", "aria-label": `${get[0]}: ${l.f.name}`, onclick: (e) => o.save(get[1], e.currentTarget) }, get[0])] : []));
+      acts.replaceChildren(...(l.st === "fail" && l.e?.choice ? [el("button.btn.ghost.small", { type: "button", "aria-label": `Change this step, for ${l.f.name}`, onclick: () => o.change(l.e, l.f) }, "Change this step")] : []), ...(get ? [el("button.btn.ghost.small", { type: "button", "aria-label": `${get[0]}: ${l.f.name}`, onclick: (e) => o.save(get[1], e.currentTarget) }, get[0])] : []));
     }; l.paint(); return li;
   }
   const count = (st) => files.filter((f) => laneOf(f).st === st).length;
   const api = {
-    sum, on: false, tail: "", sig: null, laneOf, count, words, get lanes() { return files.map(laneOf); },
+    sum, once: el("p.small.ys-once", { hidden: true }), same: new Set(), on: false, tail: "", sig: null, laneOf, count, words, get lanes() { return files.map(laneOf); },
     /** Nothing is left to do with these files and steps. */
     get whole() { return files.length > 0 && count("done") === files.length && (!joins || api.tail === "done"); }, get begun() { return files.some((f) => laneOf(f).st !== "wait" || laneOf(f).held); },
     set(l, join) { files = l; joins = join; for (const f of [...lanes.keys()]) if (!l.includes(f)) lanes.delete(f); o.list.classList.toggle("ys-long", l.length > 8); o.list.replaceChildren(...api.lanes.map(row)); api.tell(); },
-    clear() { lanes.clear(); api.tail = ""; api.sig = null; },
+    clear() { lanes.clear(); api.tail = ""; api.sig = api.bad = null; },
     paint(l) { l.paint?.(); api.tell(); },
-    tell() { const n = files.length, d = count("done"), b = count("fail"), t = n > 1 && (api.on || api.begun) ? [`${d} of ${n} ${joins ? "ready" : "done"}`, b && `${b} failed`, n - d - b && `${n - d - b} to go`].filter(Boolean).join(", ") : ""; if (t !== was) sum.textContent = was = t; sum.hidden = !t; },
+    /** Notes that every finished file has are said once, below the count. Where only the first number in one differs, it is said without it. */
+    share() {
+      const l = files.map(laneOf).filter((x) => x.st === "done"), [first = [], ...rest] = l.map((x) => x.notes || []), t = rest.length ? first.filter((s) => rest.every((n) => n.some((x) => less(x) === less(s)))) : [], k = t.map(less), say = t.map((s) => (rest.every((n) => n.includes(s)) ? s : less(s))).join(" "), text = say && `${l.length === files.length ? "All files" : "All finished files"}: ${say}`; if (text === api.once.textContent) return;
+      api.same = new Set(k); api.once.hidden = !say; api.once.textContent = text; for (const x of l) x.paint?.();
+    },
+    tell() { api.share(); const n = files.length, d = count("done"), b = count("fail"), t = n > 1 && (api.on || api.begun) ? [`${d} of ${n} ${joins ? "ready" : "done"}`, b && `${b} failed`, n - d - b && `${n - d - b} to go`].filter(Boolean).join(", ") : ""; if (t !== was) sum.textContent = was = t; sum.hidden = !t; },
   };
   return api;
 }
@@ -107,7 +113,7 @@ async function look(o) {
   if (!PDF(o)) return {}; const t = await openBlob(o.blob);
   try { const d = await Promise.race([t.promise, new Promise((_, no) => { t.onPassword = () => no(new DOMException("", "PasswordException")); })]), c = await render(await d.getPage(1), { width: 260 }); return { pic: el("img", { src: c.toDataURL("image/jpeg", 0.8), alt: "" }), n: d.numPages }; } catch (e) { return { lock: e?.name === "PasswordException" }; } finally { t.destroy().catch(() => {}); }
 }
-/** The part of the page with the try. o: {files(), steps(): as for through() or a reason why not, toPdf(f, say), on(busy)}. Gives {box, draw()}. */
+/** The part of the page with the try. o: {files(), steps(): as for through() or a reason why not, toPdf(f, say), on(busy), change(error, file)}. Gives {box, draw()}. */
 export function trial(o) {
   const pick = el("select", { "aria-label": "File to try" }), m = meter({ stop: true }), list = el("ol.files.ys-try", { "aria-label": "What each step made" }), end = el("p.small", { role: "status" }), b = el("button.btn.ghost", { type: "button", onclick: run }, "Try the steps");
   const box = el("section.step", { hidden: true }, el("h2", {}, "Try it on one file"), el("p.small", {}, "See what each step makes before all files run. Your files stay as they are."), el("p.acts.ys-pick", {}, pick, b), m.box, list, end); let files = [], sig = "", trying = false, late = null; // late: what changed while a try runs, drawn after it
@@ -125,7 +131,7 @@ export function trial(o) {
       was = await show(file.pdf ? "Before the steps" : "As a PDF, before the steps", file.pdf ? [{ name: file.name, blob: new Blob([file.bytes], { type: "application/pdf" }) }] : cur);
       await through(cur, steps, { from: 0, nth: 1, of: 1, notes, say: (i, p, t) => { at = i; m.set((i + 1 + p) / total, `Step ${i + 1}, ${steps[i].name}: ${t}`.replace(/: $/, "")); }, async made(i, outs) { was = await show(`${i + 1}. ${steps[i].name}`, outs, was); } });
       m.done(); end.textContent = [files.length > 1 || (files.length && !f) ? "That worked. Nothing was saved, and your files have not run yet." : "That worked. Nothing was saved.", steps.some((s) => s.id === "merge") && "With one file there is nothing to put together, so that step changes nothing here.", ...new Set(notes)].filter(Boolean).join(" ");
-    } catch (e) { const off = m.stopping || e?.name === "Stopped"; if (!off) list.append(el("li", {}, el("div.ys-pic", {}, el("span", { "aria-hidden": "true" }, "×")), el("span", {}, el("b", {}, `${at + 1}. ${steps[at].name}`), el("i.bad", {}, errorText(e))))); off ? m.fail(e, false) : m.fail(new UserError("The try ended at the step below."), false); }
+    } catch (e) { const off = m.stopping || e?.name === "Stopped"; if (!off) list.append(el("li", {}, el("div.ys-pic", {}, el("span", { "aria-hidden": "true" }, "×")), el("span", {}, el("b", {}, `${at + 1}. ${steps[at].name}`), el("i.bad", {}, errorText(e)), e.choice && el("button.btn.ghost.small", { type: "button", onclick: () => o.change(e, f) }, "Change this step")))); off ? m.fail(e, false) : m.fail(new UserError("The try ended at the step below."), false); }
     b.disabled = pick.disabled = trying = false; o.on(false); if (late) draw(...late);
   }
   function draw(show2, now) {

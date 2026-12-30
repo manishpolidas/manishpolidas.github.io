@@ -215,6 +215,9 @@ function tidy(a, b, X, Y, m, units) {
 }
 const NEG = /^(?:not|no|never|none|nor|neither|cannot|without|unless|except|nicht|kein|keine|keinen|keiner|ohne|ne|pas|sans|jamais|sin|nunca|não|nem|sem|не|нет|без|नहीं|नही|न|मत|बिना|না|নয়|لا|ليس|لن|لم|غير|بدون|不|没|沒|無|无|非|未|勿)$|n['’]t$/iu;
 /** A date as people read it, with its year when one follows. */
+// Months, and numbers written as words. "One" is left out, because it is often no number: "one month" to "three months" is still seen, by "three".
+const MONTH = /^(?:jan|feb|mar|mär|apr|may|mai|jun|jul|aug|sep|oct|okt|nov|dec|dez)[a-zä]*[.,]?$/iu;
+const COUNT = /^(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|(?:twen|thir|for|fif|six|seven|eigh|nine)ty(?:-\p{L}+)?|hundred|thousand|million|half|double|twice|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|deux|trois|quatre|cinq|sept|huit|neuf|dix|onze|douze|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|दो|तीन|चार|पाँच|पांच|छह|सात|आठ|नौ|दस|बारह)[.,;:)]?$/iu;
 const DATE = /\p{Nd}{1,2}\s?[-/.]\s?\p{Nd}{1,2}\s?[-/.]\s?\p{Nd}{2,4}|\b(?:19|20)\d{2}[-/.]\d{1,2}[-/.]\d{1,2}\b|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,4}(?:,\s+\d{4})?|\b\d{1,2}(?:st|nd|rd|th|\.)?\s+(?:jan|feb|mar|mär|apr|may|mai|jun|jul|aug|sep|oct|okt|nov|dec|dez)[a-zä]*(?:,?\s+\d{4})?|\p{Nd}+\s?[年月日]/iu;
 export const join = (ts) => ts.map((t, i) => (i && (t.sp || t.u !== ts[i - 1].u) && !(cjk(t.s) && cjk(ts[i - 1].s)) ? " " : "") + t.s).join("");
 const apart = (x, y) => { if (Math.abs(x.length - y.length) > 2) return 9; let p = Array.from({ length: y.length + 1 }, (_, i) => i); for (let i = 1; i <= x.length; i++) { const q = [i]; for (let j = 1; j <= y.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (x[i - 1] !== y[j - 1])); p = q; } return p[y.length]; };
@@ -279,7 +282,8 @@ export async function diffDocs(F, G, o, progress) {
     // The number of a page, alone at its head or foot, says nothing about the text.
     c.pageNo = [[F, c.del], [G, c.ins]].every(([f, l]) => !l.length || (l.every((t) => t.u === l[0].u) && pageLine(f, f.units[l[0].u]) && l.every((t) => { const b = t.boxes[0], h = f.dims[t.p].h; return b && t.p === l[0].p && (b.y < h * 0.09 || b.y > h * 0.9); }))); if (c.pageNo) continue;
     const nums = (ws) => ws.filter((w) => /\p{N}/u.test(w.s)).map((w) => w.key).join(" "), neg = (ws) => ws.filter((w) => NEG.test(w.s)).length;
-    if (nums(c.del) !== nums(c.ins)) { const da = join(near("o")).match(DATE)?.[0], db = join(near("n")).match(DATE)?.[0]; const date = (da || db) && da !== db; c.flags.push(date ? "date" : "number"); if (date && da && db) c.dates = [da, db]; }
+    const said = (ws) => ws.filter((w) => COUNT.test(w.s)).map((w) => w.key).join(" "), month = [...c.del, ...c.ins].some((w) => MONTH.test(w.s) && [near("o"), near("n")].some((l) => join(l).match(DATE)?.[0].includes(w.s.replace(/[.,]$/, ""))));
+    if (nums(c.del) !== nums(c.ins) || month || said(c.del) !== said(c.ins)) { const da = join(near("o")).match(DATE)?.[0], db = join(near("n")).match(DATE)?.[0]; const date = (da || db) && da !== db; if (date || nums(c.del) !== nums(c.ins) || said(c.del) !== said(c.ins)) c.flags.push(date ? "date" : "number"); if (date && da && db) c.dates = [da, db]; }
     const na = neg(c.del), nb = neg(c.ins); if (nb > na) c.flags.push("“not” added"); else if (na > nb) c.flags.push("“not” removed");
     if (scan && c.del.length && c.ins.length && (F.scanned.includes(c.pa + 1) || G.scanned.includes(c.pb + 1)) && apart(join(c.del), join(c.ins)) < 3) c.flags.push("look here");
   }

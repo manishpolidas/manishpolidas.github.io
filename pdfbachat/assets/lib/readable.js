@@ -86,6 +86,8 @@ async function missed(c, w, lines) {
   const got = loose.flatMap((l) => l.words); return [...res.map((l) => ({ ...l, words: l.words.filter((x) => keep.includes(x) || !got.some((q) => over(q.bbox, x.bbox) > 0.3)) })).filter((l) => l.words.length), ...loose];
 }
 
+/** Is a page free of noise? */
+function clear(c) { const w = c.width, h = c.height, d = c.getContext("2d").getImageData(0, 0, w, h).data; return white(greys(d, w * h)) || flicker(d, w, h) < 0.05; }
 /** Is this a paper with a grey ground, but clear? */
 function calm(c) { const w = c.width, h = c.height, d = c.getContext("2d").getImageData(0, 0, w, h).data; return !white(greys(d, w * h)) && flicker(d, w, h) < 0.05; }
 /** Only these lines of a picture, on white, or on the grey of the paper so that no edge shows. */
@@ -188,6 +190,10 @@ function backTo(m, l) {
  * c is changed: it comes back white and clean, as far as that was needed.
  */
 export async function readWhole(c, w) {
+  // Chinese, Japanese and Korean signs have more fine strokes than the cleaning can keep. A clear page is read as it is.
+  if (/chi|jpn|kor/.test(w.langs || "") && clear(c)) {
+    await w.setParameters({ tessedit_pageseg_mode: "6", user_defined_dpi: String(Math.round(c.scale * 72)) }); const { data } = await w.recognize(c, {}, { blocks: true, text: true }); for (const b of data.blocks || []) for (const p of b.paragraphs) for (const l of p.lines) l.words = l.words.filter((x) => x.confidence > 10); return { rule: scanRules(c), first: data, data };
+  }
   // The share of rows with ink in them down a lane: a gap between words that comes from a stamp is not a lane.
   const dark = (x, y0, y1) => { const y = Math.round(y0), n = Math.max(1, Math.round(y1) - y), d = k.getContext("2d").getImageData(Math.max(0, Math.round(x) - 1), y, 3, n).data; let s = 0; for (let i = 0; i < n; i++) if (Math.min(d[i * 12], d[i * 12 + 4], d[i * 12 + 8]) < 120) s++; return s / n; };
   const sign = (x, l) => (/[\p{L}\p{N}]/u.test(x.text) ? x.confidence < (/\d/.test(x.text) ? 25 : x.text.replace(/[^\p{L}]/gu, "").length < 3 ? 35 : l.confidence > 70 ? 0 : 8) : x.confidence < 60 || (/^[|_~"'“”‘’.,:=«»\\/+-]+$/.test(x.text) && (x.confidence < 90 || /^[|_~]+$/.test(x.text)))); // specks and ends of lines

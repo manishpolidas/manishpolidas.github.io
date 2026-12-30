@@ -140,9 +140,9 @@ export function meter({ stop: can = false } = {}) {
   return { box, get stopping() { return !!st?.off; }, set(p, t, end) { if (st?.off) throw new Stopped(); st?.start(); clear(); work(box); if (box.hidden) over(); note(p, t, end); box.hidden = false; box.classList.remove("bad"); bar.style.width = Math.round(Math.min(1, Math.max(0.02, p || 0)) * 100) + "%"; if (t) txt.textContent = t; }, done() { if (st?.off) throw new Stopped(); st?.end(); over(); clear(); stop(box); box.hidden = true; }, async fail(e, x, o = {}) {
     const off = st?.end(); over(); clear(); stop(box); if (off || e?.name === "Stopped") { box.hidden = false; box.classList.remove("bad"); box.classList.add("st-end"); txt.textContent = o.say || STILL; if (o.acts) txt.after(el("div.fx.st-more", {}, o.acts)); st?.focus(); return; } const me = n; box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e); st?.focus(); if (lost(e)) { txt.after(retry(parts.last, again2())); return; }
     const odd = /^That did not work/.test(txt.textContent), here = x === false ? null : x || pageNow(e), h = await help(); if (me !== n) return;
-    const r = here && (await h?.remedy(e, here).catch(() => null)); if (me !== n) return;
+    const r = here && (await h?.remedy(e, here).catch(() => null)), F = odd && (await import("./fault.js").catch(() => null)); if (me !== n) return;
     const bk = !r?.label && wayBack(); if (r) txt.textContent = r.say; else if (odd) txt.textContent = "That did not work on this file. Try it on another device or browser.";
-    const kids = [r?.label && wayOut(r, here), bk && bk.btn, odd && !r && e?.message && el("details.plus", {}, el("summary", {}, "Details"), el("p.small", {}, String(e.message).slice(0, 300)))].filter(Boolean); if (kids.length) txt.after(el("div.fx", {}, kids));
+    const kids = [r?.label && wayOut(r, here), bk && bk.btn, F && F.box({ e, said: txt.textContent, file: here?.file })].filter(Boolean); if (kids.length) txt.after(el("div.fx", {}, kids));
   } };
 }
 /** What is open on a page that keeps its own files, when it is clear which file the message is about. */

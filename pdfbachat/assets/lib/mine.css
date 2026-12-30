@@ -15,19 +15,21 @@
 .mq-kinds{display:flex;gap:8px;margin:0 -16px;padding:12px 16px;overflow-x:auto;scrollbar-width:none;scroll-padding:16px}.mq-kinds::-webkit-scrollbar{display:none}
 .mq-kinds .btn{flex:none;min-height:44px;padding-inline:15px}.mq-kinds .btn span{font-weight:400;font-variant-numeric:tabular-nums}
 .mq-g h3{display:flex;justify-content:space-between;gap:12px;margin:14px 0 0;padding:0 0 7px;font-size:17px;border-bottom:2px solid var(--rule)}.mq-g:first-child h3{margin-top:6px}.mq-g h3 span{font-weight:400;font-variant-numeric:tabular-nums}.mq-gone h3{border-color:var(--red)}.mq-soon h3{border-color:var(--acc)}
-.mq-list{list-style:none;margin:0;padding:0}.mq-list>li{border-bottom:1px solid var(--hair);scroll-margin:12px 0 170px}
+.mq-list{list-style:none;margin:0;padding:0}.mq-list>li{border-bottom:1px solid var(--hair)}
 .mq-row{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;border-inline-start:4px solid transparent;margin-inline:-6px 0}.mq-row:has(.mq-tick input:checked){background:var(--bg);border-color:var(--acc)}
 .mq-tick{display:grid;place-items:center;align-self:stretch;min-height:60px;cursor:pointer}
 .mq-open{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;min-height:60px;padding:9px 6px 9px 4px;border:0;border-radius:6px;background:none;color:inherit;font-size:16px;text-align:start;cursor:pointer}.mq-open:hover{background:var(--bg)}
 .mq-open b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.mq-open small{display:block;font-size:14px;line-height:1.35;color:var(--muted)}.mq-open mark{background:var(--mark);color:inherit;border-radius:2px}
 .mq-end{text-align:end;font-size:15px;white-space:nowrap}.mq-end .mq-in{color:var(--ink);font-weight:700}.mq-end .mq-late{color:var(--red);font-weight:700}
-.mq-none{padding:26px 0 10px}.mq-none b{display:block;font-size:20px;line-height:1.3;overflow-wrap:anywhere}.mq-none p{margin:6px 0 0;max-width:36em}
+.mq-none{padding:26px 0 10px}.mq-none b{display:block;font-size:20px;line-height:1.3;overflow-wrap:anywhere}.mq-none p{margin:6px 0 0;max-width:36em}.mq-none .acts{margin-top:14px}
 /* One paper being changed */
-.mq-ed{margin:2px 0 14px;padding:4px 14px 14px;border:2px solid var(--acc);border-radius:var(--br)}.mq-ed .fld{grid-template-columns:minmax(0,1fr)}.mq-ed .fld:last-of-type{border:0}
+.mq-ed{margin:2px 0 14px;padding:4px 14px 14px;border:2px solid var(--acc);border-radius:var(--br)}.mq-ed .fld{grid-template-columns:minmax(0,1fr)}.mq-ed .fld:last-of-type{border:0}html[data-size] .mq-ed .mq-ed-in .fld{grid-template-columns:minmax(0,1fr)}
 .mq-date{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.mq-file{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair)}.mq-file span{flex:1 1 180px;min-width:0;overflow-wrap:anywhere;font-size:15px}.mq-file .lnk,.mq-foot .lnk{min-height:44px}
 /* The bar stays under the thumb, above the site's own bar on a phone */
 .mq-work>.mq-bar{position:sticky;bottom:var(--bb,0px);z-index:12}.mq-bar .mq-said{display:flex;align-items:center;gap:12px;margin:0 0 4px;font-size:16px;font-weight:600}.mq-bar .mq-said span{flex:1;min-width:0}.mq-bar .lnk{min-height:44px;min-width:44px}
 .mq-bar .btn.ghost{background:transparent;color:#fff;border-color:#fff;min-height:48px}.mq-bar .btn.ghost:hover{background:var(--tray2)}
+/* What gets the focus or is new must not end up under the bar, nor under a message above it */
+.mq-work>:not(.run) :is(button,input,select,summary),.mq-ed{scroll-margin:12px 0 calc(var(--bb,0px) + 96px*var(--z,1))}.mq-work:has(>.mq-picked)>:not(.run) :is(button,input,select,summary){scroll-margin-bottom:calc(var(--bb,0px) + 190px*var(--z,1))}.mq-list>li{scroll-margin:12px 0 calc(var(--bb,0px) + 180px*var(--z,1))}
 .mq-foot p{margin:12px 0 0;max-width:44em}.mq-foot .acts{margin-top:12px}.mq-foot .mq-all{color:var(--red)}
 @media(max-width:760px){.mq-picked .acts{gap:8px;flex-wrap:nowrap}.mq-picked .acts .btn{padding-inline:10px;min-height:54px;font-size:15px}.mq-picked .acts .btn:not(.ghost){font-size:17px}.mq-work>.mq-bar{padding-bottom:10px}}
 @media(max-width:379px){.mq-picked .acts{display:grid;grid-template-columns:1fr 1fr}.mq-picked .acts .btn:not(.ghost){grid-column:1/-1}}
@@ -40,4 +42,4 @@
 }
 @media(forced-colors:active){.mq-row:has(.mq-tick input:checked){border-color:Highlight}.mq-pile i{forced-color-adjust:none}}
 .mq-away{display:none}.mq-busy :is(.btn,.lnk,.mq-tick,.mq-open){pointer-events:none}.mq-bar .meter:not([hidden]){margin:0 0 10px}.mq-bar .mq-hush{margin:0 0 8px;font-size:14.5px;line-height:1.35}
-.mq-sug{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin:0 0 10px;padding:6px 14px;background:var(--mark);color:#0D1B5E;border-radius:var(--br);font-size:16px}.mq-sug .lnk{color:inherit;min-height:44px}
+.mq-sug{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin:0 0 10px;padding:6px 14px;background:var(--mark);color:var(--ink);border-radius:var(--br);font-size:16px}.mq-sug .lnk{color:inherit;min-height:44px}

@@ -25,7 +25,7 @@ export function join(its, scanned) {
 }
 const FOLD = { "\u2018": "'", "\u2019": "'", "\u201B": "'", "\u201C": '"', "\u201D": '"', "\u201E": '"', "\u2212": "-", "\u00A0": " " };
 /** A digit of any script as 0 to 9. The ten digits of a script stand together, zero first. */
-const digit = (c) => { const n = c.codePointAt(0); let z = n; while (n - z < 9 && /\p{Nd}/u.test(String.fromCodePoint(z - 1))) z--; return String(n - z); };
+const digit = (c) => { const n = c.codePointAt(0); if (n > 0x1d7cd && n < 0x1d800) return String((n - 0x1d7ce) % 10); let z = n; while (n - z < 9 && /\p{Nd}/u.test(String.fromCodePoint(z - 1))) z--; return String(n - z); };
 const one = (c) => FOLD[c] ?? (/[\u200B-\u200F\u2028-\u202E\u2060\uFEFF\u0000-\u0008\u000E-\u001F]/.test(c) ? "" : /[\u2010-\u2015]/.test(c) ? "-" : c > "\u007F" && /\p{Nd}/u.test(c) ? digit(c) : /[\t\n]/.test(c) ? c : /\s/.test(c) ? " " : /[\uFB00-\uFB06\uFB1D-\uFDFF\uFE70-\uFEFC\uFF01-\uFF5E]/.test(c) ? c.normalize("NFKC").toLowerCase() : c.toLowerCase());
 /** Small letters, plain quotes and digits, letters and their signs in one agreed order (NFC). from and to say where each character came from. */
 export function plain(s, map = true) {
@@ -63,7 +63,7 @@ function spaced(d) {
 }
 /** What was typed -> a pattern for searchable text, or null when it is too short. alike: for text in which several spellings are the same. */
 export function pattern(typed, whole, alike) {
-  let q = plain(typed).t.replace(/\u00AD/g, "").trim().replace(/\s+/g, " ").replace(/(\d)[, ]+$/, "$1"); if (alike) q = loose(q);
+  let q = plain(typed).t.replace(/\u00AD/g, "").trim().replace(/\s+/g, " ").replace(/(\d)[, ]+$/, "$1").replace(/₹ /g, "₹"); if (alike) q = loose(q);
   if ([...q].length < 2) return null;
   let r = "", last = 0;
   // An Indian word may go on in the next line without a hyphen. It has to be a long one, and two letters stand on each side.
@@ -204,7 +204,7 @@ const mount = (root) => {
     if (docs.length) { busy(true); pump(); } look();
   }
   function remove(d) {
-    const i = docs.indexOf(d), next = docs[i + 1] || docs[i - 1]; docs.splice(i, 1); d.gone = true; d.li.remove(); d.node?.remove(); if (cur?.d === d) unview(); if (vd?.d === d) shut();
+    const i = docs.indexOf(d), next = docs[i + 1] || docs[i - 1]; docs.splice(i, 1); d.gone = true; d.todo = []; d.li.remove(); d.node?.remove(); if (cur?.d === d) unview(); if (vd?.d === d) shut();
     if (d.st === "reading") halt?.skip(); if (!docs.length) clear(); else next.li.querySelector(".ib").focus(); look();
   }
   function clear() { for (const d of docs) d.gone = true; halt?.stop(); docs = []; known.clear(); files.replaceChildren(); list.replaceChildren(); unview(); shut(); busy(false); dz.err.hidden = added.hidden = true; look(); }

@@ -25,7 +25,7 @@ const compare = { mount(root) {
   const res = el("div.plate.out.rdl-out", { hidden: true }), told = el("p.small", { role: "status" });
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Two files"), dz.box, slots, told), el("section.step", {}, el("h2", {}, "2. Options"), f.box), el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
   function draw() {
-    slots.replaceChildren(...F.map((x, i) => el("li", {}, el("span", {}, el("b", {}, `${F.length < 2 ? "File" : i ? "New" : "Old"}: ${x.name}`), el("i", {}, `${size(x.size)} · ${plural(x.pages, "page")}`)), F.length === 2 && !i && button("Swap old and new", swap), el("button.ib", { type: "button", "aria-label": "Remove " + x.name, onclick: () => { F.splice(i, 1); why = ""; fixed = false; draw(); } }, "×")))); told.textContent = F.length < 2 ? "" : why;
+    slots.replaceChildren(...F.map((x, i) => el("li", {}, el("span", {}, el("b", {}, `${F.length < 2 ? "File" : i ? "New" : "Old"}: ${x.name}`), el("i", {}, `${size(x.size)} · ${plural(x.pages, "page")}`)), F.length === 2 && !i && button("Swap old and new", swap), el("button.ib", { type: "button", "aria-label": "Remove " + x.name, onclick: () => { F = F.filter((_, k) => k !== i); why = ""; fixed = false; draw(); } }, "×")))); told.textContent = F.length < 2 ? "" : why;
     go.disabled = F.length < 2; res.hidden = true;
   }
   /** Names and dates tell which is the old one. It is said, and one press turns it round. */
@@ -34,13 +34,14 @@ const compare = { mount(root) {
     const names = F.map((x) => x.name), g = whichOld(names) || whichOld(names, [await one(F[0]), await one(F[1])]); if (me !== F || fixed) return; if (!g) { why = told.textContent = "Neither the names nor the dates in the files say which one is older. Check that Old and New are right."; return; } why = `${F[g.old].name} is taken as the old file, by ${g.why}. If that is wrong, press Swap.`; if (g.old) F = [F[1], F[0]]; draw();
   }
   function swap() { fixed = true; why = "Old and new were swapped by you."; F = [F[1], F[0]]; const again = !res.hidden && R && W; draw(); if (again) job(m, go, async (p) => { W.reverse(); D.reverse(); await compareNow(p); }); }
-  async function compareNow(p) { vis = []; gen++; R = await diffDocs(W[0], W[1], f.val, p); at = 0; sel = -1; build(W.map((x) => !x.toks.length)); res.hidden = false; await show(); }
-  const start = () => job(m, go, async (p) => {
+  async function compareNow(p, me = F) { vis = []; gen++; const d = me === F && (await diffDocs(W[0], W[1], f.val, p)); if (me !== F) { if (F.length > 1) told.textContent = `${why} Press Compare again.`.trim(); return false; } R = d; at = 0; sel = -1; build(W.map((x) => !x.toks.length)); res.hidden = false; await show(); }
+  const start = () => (F.length < 2 ? draw() : job(m, go, async (p) => {
+    const me = F;
     for (const d of D) d.loadingTask.destroy(); D = []; W = R = null; gen++; res.hidden = true; vis = [];
-    D = [await openJs(F[0].bytes), await openJs(F[1].bytes)];
+    D = [await openJs(me[0].bytes), await openJs(me[1].bytes)];
     const O = { ocr: f.val.ocr, langs: f.val.langs }; keepLang(O.langs);
-    W = await readBoth(D, O, p); W.forEach((x, i) => (x.name = F[i].name)); await compareNow(p); res.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
-  });
+    W = await readBoth(D, O, p); W.forEach((x, i) => (x.name = me[i].name)); if ((await compareNow(p, me)) !== false) res.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+  }));
   let md, paneA, paneB, bar, list, stage, pos, cn, pct;
   function build(noText) {
     const c = R.changes, real = (l) => l.filter((w) => /[\p{L}\p{N}]/u.test(w.s)).length, moves = c.filter((x) => x.mv).length, add = c.reduce((a, x) => a + (x.mv ? 0 : real(x.ins)), 0), del = c.reduce((a, x) => a + (x.mv ? 0 : real(x.del)), 0), flagged = c.filter((x) => x.flags.length);
@@ -70,7 +71,7 @@ const compare = { mount(root) {
   }
   function items() {
     const c = R.changes.map((x, i) => [x, i]).filter(([x]) => !only || x.flags.length);
-    list.replaceChildren(...c.slice(0, 1000).map(([x, i]) => el("li", { value: String(i + 1) }, el("button", { type: "button", onclick: () => pick(i) }, el("small", {}, x.kind === "moved" ? `Moved, from page ${x.pa + 1} to page ${x.pb + 1}` : x.kind === "added" ? `Added, page ${x.pb + 1}` : x.kind === "removed" ? `Removed, page ${x.pa + 1}` : `Changed, page ${x.pa + 1}${x.pa !== x.pb ? ` to ${x.pb + 1}` : ""}`), x.flags.map((t) => el("em", {}, " " + (t === "look here" ? FLAG(t) : t))), el("span", { dir: "auto" }, x.kind === "moved" ? el("ins.rdl-mv", {}, cut(x.b)) : x.a && el("del", {}, cut(x.a)), x.a && x.b && x.kind !== "moved" && " ", x.b && x.kind !== "moved" && el("ins", {}, cut(x.b)))))), ...(c.length > 1000 ? [el("li", {}, `${c.length - 1000} more changes are in the report.`)] : []));
+    list.replaceChildren(...c.slice(0, 1000).map(([x, i]) => el("li", { value: String(i + 1) }, el("button", { type: "button", onclick: () => pick(i) }, el("small", {}, x.kind === "moved" ? `Moved, from page ${x.pa + 1} to page ${x.pb + 1}` : x.kind === "added" ? `Added, page ${x.pb + 1}` : x.kind === "removed" ? `Removed, page ${x.pa + 1}` : `Changed, page ${x.pa + 1}${x.pa !== x.pb ? ` to ${x.pb + 1}` : ""}`), x.flags.map((t) => el("em", {}, " " + (t === "look here" ? FLAG(t) : t))), el("span", { dir: "auto" }, x.kind === "moved" ? el("ins.rdl-mv", {}, cut(x.b)) : x.a && el("del", {}, cut(x.a)), x.a && x.b && x.kind !== "moved" && " ", x.b && x.kind !== "moved" && el("ins", {}, cut(x.b)))))), ...(c.length > 1000 ? [el("li", {}, `${c.length - 1000} more changes are not shown here. The report lists the first 1,500 changes.`)] : []));
   }
   const cut = (s, n = 260) => (s.length > n ? s.slice(0, n) + "…" : s);
   const find = (c) => { const i = R.pairs.findIndex(([a, b]) => (c.kind === "added" ? b === c.pb : a === c.pa)); return i < 0 ? 0 : i; };
@@ -110,7 +111,7 @@ const compare = { mount(root) {
     await line("Comparison report", { size: 22, bold: true, gap: 4 }); await line(`Old: ${F[0].name} (${plural(F[0].pages, "page")})`); await line(`New: ${F[1].name} (${plural(F[1].pages, "page")})`); await line(new Date().toLocaleString("en-IN"), { color: "#5C544A", gap: 8 });
     await line(R.changes.length ? `${plural(R.changes.length, "text change")}` : "The words are the same in both", { size: 14, bold: true, gap: 4 });
     for (const [i, c] of R.changes.slice(0, 1500).entries()) { p((i / Math.min(1500, R.changes.length)) * 0.4, "Writing the list…"); await line(`${i + 1}. ${c.kind === "moved" ? `Moved, from page ${c.pa + 1} to page ${c.pb + 1}` : `${c.kind[0].toUpperCase() + c.kind.slice(1)}, page ${(c.kind === "added" ? c.pb : c.pa) + 1}`}${c.flags.length ? " [" + c.flags.join(", ") + "]" : ""}`, { bold: true }); if (c.kind === "moved") await line(cut(c.b, 600), { x: 14 }); else { if (c.a) await line("Old: " + cut(c.a, 600), { x: 14, color: "#B42318" }); if (c.b) await line("New: " + cut(c.b, 600), { x: 14, color: "#0A6B49" }); } y -= 3; }
-    const todo = R.pairs.filter(([a, b]) => a == null || b == null || (mode === "pic" ? true : R.changes.some((c) => c.del.some((w) => w.p === a) || c.ins.some((w) => w.p === b)))).slice(0, 100);
+    const todo = R.pairs.filter(([a, b]) => a == null || b == null || (mode === "pic" ? true : R.changes.some((c) => c.del.some((w) => w.p === a) || c.ins.some((w) => w.p === b)))).slice(0, 100); if (R.changes.length > 1500) await line(`${(R.changes.length - 1500).toLocaleString("en-IN")} more changes are not listed here.`, { bold: true }); if (todo.length === 100) await line("At most 100 pages are drawn below.", { bold: true });
     for (const [i, [a, b]] of todo.entries()) {
       p(0.4 + (i / todo.length) * 0.6, `Drawing page ${i + 1} of ${todo.length}`); pg = doc.addPage([X, Y]);
       if (mode === "pic") {

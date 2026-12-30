@@ -304,7 +304,7 @@ function pos(root) {
       }
       d.setTitle("Bill " + no); const pdf = await savePdf(d); const n = s.n + 1, b = { no, date: today(), time, cust: bill.val.cust, pay: bill.val.pay, taxable: t.taxable, cgst: t.cgst, sgst: t.sgst, total: t.total, its: lines.map((x) => [x.name, x.qty, x.price, r2(x.taxable + x.cgst + x.sgst), ...(counted(s.items.find((y) => y.id === x.id)) ? [x.id] : [])]) };
       const said = change((v) => { v.n = Math.max(+v.n || 0, n); v.bills.push(b); sell(v.items, lines); }, () => keepShop(KEY, s)); st.billed(lines);
-      results(res, [out(`bill-${no.replace("/", "-")}.pdf`, pdf)], { note: ["Use Preview to print on a receipt printer.", said === false ? "This browser did not save this bill, because its storage is full or turned off. Download the bill and note the total yourself." : said].filter(Boolean).join(" ") }); nextBill(); rep?.refresh(); res.hidden = false; m.done();
+      results(res, [out(`bill-${no.replace(/[\\/:*?"<>|]+/g, "-")}.pdf`, pdf)], { note: ["Use Preview to print on a receipt printer.", said === false ? "This browser did not save this bill, because its storage is full or turned off. Download the bill and note the total yourself." : said].filter(Boolean).join(" ") }); nextBill(); rep?.refresh(); res.hidden = false; m.done();
     } catch (e) { m.fail(e); }
   }
   draw(); st.refresh();

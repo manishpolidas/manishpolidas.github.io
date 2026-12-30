@@ -1,6 +1,6 @@
 // Whiteboard: an endless canvas kept in this browser, with optional direct sharing (rtc.js).
-import { L, el, uid, out, download, esc, openJs, render, pages, loadImage, toBytes, emptyCanvas, drawLine, savePdf, rgbOf, plural, UserError, intake } from "./core.js";
-import { toast, dialog, askPassword, errorText, pickPages } from "./ui.js";
+import { L, el, uid, out, esc, openJs, render, pages, loadImage, toBytes, emptyCanvas, drawLine, savePdf, rgbOf, plural, UserError, intake } from "./core.js";
+import { saveAs, toast, dialog, askPassword, errorText, pickPages } from "./ui.js";
 import { button, put } from "./kit.js";
 import { connector, talker } from "./rtc.js";
 
@@ -250,7 +250,7 @@ const board = { mount(root) {
   const wipeSel = () => { commit([...sel].map((id) => ({ id, del: 1 }))); sel.clear(); ui(); }, dup = () => { const l = picked().map((o) => ({ ...move(o, 24, 24), id: uid() + uid(), o: next() })); commit(l); sel = new Set(l.map((o) => o.id)); ui(); redraw(); };
   const forSel = el("span.bdsel", {}, button("Edit", () => edit(picked()[0])), button("Copy", dup), button("To front", () => commit(picked().map((o) => ({ ...o, o: next() })))), button("Delete", wipeSel));
   const inp = el("input.vh", { type: "file", accept: "image/*,.pdf", multiple: true, tabindex: "-1", "aria-label": "Add pictures or PDF pages", onchange: () => { const l = [...inp.files]; inp.value = ""; take(l); } });
-  const ex = (n, f, type) => button(n, async (e) => { finish(); const os = sorted(S), b = e.currentTarget; if (!os.length) return toast("The board is empty."); b.disabled = true; try { download(new Blob([await f(os)], { type }), "whiteboard." + n.toLowerCase()); } catch (x) { toast(errorText(x)); } b.disabled = false; });
+  const ex = (n, f, type) => button(n, async (e) => { finish(); const os = sorted(S), b = e.currentTarget; if (!os.length) return toast("The board is empty."); b.disabled = true; try { saveAs({ name: `whiteboard-${new Date().toLocaleDateString("en-CA")}.${n.toLowerCase()}`, blob: new Blob([await f(os)], { type }) }); } catch (x) { toast(errorText(x)); } b.disabled = false; });
   const full = button("Full screen", async () => { try { document.fullscreenElement ? await document.exitFullscreen() : await wrapB.requestFullscreen(); } catch { wrapB.classList.toggle("fill"); } });
   const clear = button("Clear board", async () => { const ok = await dialog("Clear the board?", el("p", {}, peers.size ? "Everything is removed for everybody on this board." : "Everything on it is removed from this browser. You can still undo until you close the page."), [{ label: "Clear it", value: () => true }, { label: "Keep it", ghost: true, value: () => null }]); if (ok) { commit(sorted(S).map((o) => ({ id: o.id, del: 1 }))); sel.clear(); ui(); } });
   const wrapB = el("div.brd", {}, el("div.tools", { role: "toolbar", "aria-label": "Tools" }, tb, el("span.sep"), button("Add picture or PDF", () => inp.click()), inp, el("span.sep"), bU, bR), el("div.tools", {}, sw, any, wr, el("label.bdf", {}, fill, "Fill"), forSel), stage, el("div.tools", {}, ib("−", "Zoom out", () => zoom(V.k / 1.25)), pct, ib("+", "Zoom in", () => zoom(V.k * 1.25)), button("Show all", fit), full, el("span.sep"), el("span.small", {}, "Save as"), ex("PNG", toPng, "image/png"), ex("SVG", toSvg, "image/svg+xml"), ex("PDF", toPdf, "application/pdf"), el("span.sep"), clear, info));

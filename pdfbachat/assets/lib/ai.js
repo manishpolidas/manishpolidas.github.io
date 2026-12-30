@@ -1,6 +1,6 @@
 // Summaries, questions, translation and flashcards. Two engines: this device (nothing is sent) or Google Gemini with the user's own key.
-import { L, el, out, download, stem, plural, pages, UserError, esc } from "./core.js";
-import { fields, tellDone, toast } from "./ui.js";
+import { L, el, out, stem, plural, pages, UserError, esc } from "./core.js";
+import { fields, saveAs, tellDone, toast } from "./ui.js";
 import { shell, choice, button, readDoc, sentences, terms, isStop, stemWord, WORD, showPage, copy, job, meter, safeMarkdown, put, reader, ocrNote } from "./kit.js";
 import { keeper } from "./revise.js";
 
@@ -98,9 +98,9 @@ function cites(node, f) {
 }
 const savers = (name, text, title) => el("p.acts", {},
   button("Copy", async () => toast((await copy(text())) ? "Copied." : "This browser did not allow copying.")),
-  button("Text", () => { const o = out(name + ".txt", text()); download(o.blob, o.name); }),
-  button("Word", async (e) => { e.target.disabled = true; try { const o = await mdDocx(text(), name); download(o.blob, o.name); } catch (x) { console.error(x); toast("The Word file could not be made."); } e.target.disabled = false; }),
-  button("PDF", async (e) => { e.target.disabled = true; try { const o = await mdPdf(text(), name, title); download(o.blob, o.name); } catch (x) { console.error(x); toast("The PDF could not be made. Use Text or Word instead."); } e.target.disabled = false; }));
+  button("Text", () => saveAs(out(name + ".txt", text()))),
+  button("Word", async (e) => { e.target.disabled = true; try { saveAs(await mdDocx(text(), name)); } catch (x) { console.error(x); toast("The Word file could not be made."); } e.target.disabled = false; }),
+  button("PDF", async (e) => { e.target.disabled = true; try { saveAs(await mdPdf(text(), name, title)); } catch (x) { console.error(x); toast("The PDF could not be made. Use Text or Word instead."); } e.target.disabled = false; }));
 async function mdPdf(md, name, title) {
   const { htmlToPdf } = await import("./html2pdf.js");
   const r = await htmlToPdf((await safeMarkdown(md)).innerHTML, { size: [595.28, 841.89], margin: 54, title });
@@ -216,7 +216,7 @@ const chat = { mount(root) {
     what: () => (!text ? null : send.val.mode === "all" ? measured(all(), "It is sent again with every question, together with your questions and the earlier answers.") : { pages: Math.min(8, all().length), chars: Math.min(8 * 600, joined(all()).length), extra: "That is the most that is sent: up to 8 short passages, your questions and the earlier answers." }), onchange: (k) => { send.box.hidden = k !== "gemini"; } });
   sh.step("Reading the file", rd.box, rd.meter, said);
   sh.step("How to answer", eng.box, send.box);
-  sh.step("Ask about the file", log, el("div.aiask", {}, q, el("div.acts", {}, go, stop, button("Clear", () => { hist = []; log.replaceChildren(); }, ".ghost"), button("Save", () => { if (!log.childNodes.length) return toast("There is nothing to save yet."); const o = out(stem(f.name) + "-questions.txt", [...log.children].map((x) => x.innerText.trim()).join("\n\n")); download(o.blob, o.name); }, ".ghost"))), m.box);
+  sh.step("Ask about the file", log, el("div.aiask", {}, q, el("div.acts", {}, go, stop, button("Clear", () => { hist = []; log.replaceChildren(); }, ".ghost"), button("Save", () => { if (!log.childNodes.length) return toast("There is nothing to save yet."); saveAs(out(stem(f.name) + "-questions.txt", [...log.children].map((x) => x.innerText.trim()).join("\n\n"))); }, ".ghost"))), m.box);
   const say = (who, ...kids) => { const b = el("div.aimsg." + who, {}, el("b", {}, who === "me" ? "You" : who === "bot" ? "Gemini" : "Best matches"), ...kids); log.append(b); b.scrollIntoView({ block: "nearest" }); return b; };
   function mark(t, qs) { const s = el("span"); let at = 0; for (const x of t.matchAll(WORD)) if (qs.includes(stemWord(x[0])) || qs.some((w) => /\d/.test(w) && x[0].includes(w))) { s.append(t.slice(at, x.index), el("mark", {}, x[0])); at = x.index + x[0].length; } s.append(t.slice(at)); return s; }
   async function ask() {
@@ -316,7 +316,7 @@ function deck(res, f, cards) {
   const cur = () => (quiz ? quiz.q[0] : cards[i]);
   const go = (d) => { i = (i + d + cards.length) % cards.length; back = false; draw(); };
   const csv = (s) => `"${(/^\s*[=+@-]/.test(s) ? "'" : "") + s.replace(/"/g, '""')}"`, tsv = (s) => esc(s).replace(/\t/g, " ").replace(/\n/g, "<br>");
-  const save = (n, t) => { const o = out(n, t); download(o.blob, o.name); };
+  const save = (n, t) => saveAs(out(n, t));
   const mode = choice("Mode", [["look", "Flip through"], ["quiz", "Quiz"], ["learn", "Learn for a date"]], "look", (v) => { back = false; quiz = v === "quiz" ? start() : null; const on = v === "learn"; face.hidden = under.hidden = on; if (on) kept.open(); else kept.shut(); draw(); });
   const under = el("div.tools", {}, nav, pos), kept = keeper({ f, cards, missed: () => hard, changed: () => { i = Math.min(i, Math.max(0, cards.length - 1)); if (quiz) { quiz = null; mode.set("look"); } draw(); rows(); }, back: () => mode.value === "learn" && mode.set("look") });
   const start = () => ({ q: [...cards].sort(() => Math.random() - 0.5), n: cards.length, first: 0, missed: new Set() });

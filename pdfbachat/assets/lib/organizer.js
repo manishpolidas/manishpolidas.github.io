@@ -184,7 +184,7 @@ function mount(root, tool) {
     if (!list.length) throw new UserError("There are no pages left to save.");
     const { PDFDocument, PDFName, degrees } = await L.lib(), used = [...new Set(list.map((p) => p.src).filter(Boolean))], one = used.length === 1 && srcs.get(used[0]).pdf;
     const libs = new Map(); for (const id of used) if (srcs.get(id).pdf) libs.set(id, await openLib(srcs.get(id).bytes));
-    const name = stem(srcs.get(used[0])?.name || "document") + (merge ? "-merged" : "-pages") + ".pdf";
+    const name = stem(srcs.get(used[0])?.name || "document") + (merge ? "-merged" : { "rotate-pdf": "-rotated", "organize-pdf": "-organised" }[tool.id] || "-pages") + ".pdf";
     // Same pages, same order: only turn them, so bookmarks, forms and links all stay.
     const straight = one && libs.get(used[0]).getPageCount() === list.length && list.every((p, i) => p.i === i);
     if (straight) {

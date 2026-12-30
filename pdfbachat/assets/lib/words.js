@@ -1,7 +1,7 @@
 // Words from a picture: evens out the light, straightens the lines, reads the chosen languages with the shared OCR engine, then marks the words it is not sure of.
 // Every word keeps its place in the text and its corners on the picture, so a doubtful word can be shown in both.
-import { el, out, download, loadImage, canvasOf, tick, stem, plural, UserError, ocr, size, apart, wordsOf, langOptions, langStart, langFiles, langOrder, keepLang, glue, isRtl, undirected } from "./core.js";
-import { dropzone, fields, meter, busy, toast, dialog } from "./ui.js";
+import { el, out, loadImage, canvasOf, tick, stem, plural, UserError, ocr, size, apart, wordsOf, langOptions, langStart, langFiles, langOrder, keepLang, glue, isRtl, undirected } from "./core.js";
+import { dropzone, fields, meter, busy, saveAs, toast, dialog } from "./ui.js";
 import { STRANGE, judge, poor, question, unread } from "./script.js";
 
 const KEEP = 3200, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -172,7 +172,7 @@ function mount(root) {
   const none = el("div.wd-none", { hidden: true }, el("p", {}, NONE), el("p.acts", {}, button("Turn the picture", turnIt), button("Choose another", () => dz.inp.click())));
   const right = el("div.wd-side", {}, el("p.wd-lab", {}, el("b", {}, "Text"), right1, back), box, none), odd = el("div"), check = el("div.wd-check"), quick = el("div.wd-quick");
   const two = el("section.step", { hidden: true }, h2, el("div.wd-two", {}, el("div.wd-side", {}, el("p.wd-lab", {}, el("b", {}, "Picture"), whole, turnB), frame), right), odd, say, check, quick);
-  const main = button("Copy the words", () => copy(0, box.value.length, main), "", { disabled: true }), save = button("Save as text file", () => download(out("x.txt", box.value).blob, stem(cur?.pic.name || "picture") + "-words.txt"), ".ghost", { hidden: true }), again = button("Read again", () => go(), "", { hidden: true });
+  const main = button("Copy the words", () => copy(0, box.value.length, main), "", { disabled: true }), save = button("Save as text file", () => saveAs(out(stem(cur?.pic.name || "picture") + "-words.txt", box.value)), ".ghost", { hidden: true }), again = button("Read again", () => go(), "", { hidden: true });
   const share = navigator.share && button("Share", () => navigator.share({ text: box.value }).catch((e) => { if (e.name !== "AbortError") toast("The words could not be shared. Copy them instead."); }), ".ghost", { hidden: true });
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your picture"), dz.box, file, cam, el("div.wd-lang", {}, f.box)), two, el("section.step.run", {}, el("p.acts.wd-run", {}, again, main, save, share), m.box, told)));
   new ResizeObserver(draw).observe(frame);

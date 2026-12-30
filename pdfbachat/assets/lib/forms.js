@@ -1,6 +1,6 @@
 // Forms: fill the boxes of a PDF form, or draw new ones on a page.
-import { el, uid, L, UserError, openLib, savePdf, stdFont, encodable, visual, plural, stem, out, download, toBytes, FAM } from "./core.js";
-import { field, handTo, toast } from "./ui.js";
+import { el, uid, L, UserError, openLib, savePdf, stdFont, encodable, visual, plural, stem, out, toBytes, FAM } from "./core.js";
+import { field, handTo, saveAs, toast } from "./ui.js";
 import { viewer, editor, desk, wrap } from "./editor.js";
 import { wordsOver, unseenFont } from "./unseen.js";
 import { details } from "./details-fill.js";
@@ -153,7 +153,7 @@ const fill = { mount(root, tool) {
       }
       toast(n ? `Filled ${boxes(n)} from the file.` : "None of the names in that file match this form.");
     } });
-    const keep = () => { const o = out(stem(f.name) + "-values.json", JSON.stringify(Object.fromEntries(list.map((q) => [q.name, q.val])), null, 2)); download(o.blob, o.name); };
+    const keep = () => saveAs(out(stem(f.name) + "-values.json", JSON.stringify(Object.fromEntries(list.map((q) => [q.name, q.val])), null, 2)));
     const side = el("aside.ff-side", {}, st, el("p.acts", {}, btn("Load values", () => imp.click()), btn("Save values", keep), btn("Clear all", () => list.forEach((q) => !q.ro && set(q, q.k === "check" ? false : q.many ? [] : "")))), open, imp, rows);
     if (calc) host.append(el("p.note", {}, "This form adds up some boxes by itself in Adobe Reader. That does not happen here, so check the totals."));
     if (other) host.append(el("p.small", {}, `${other === 1 ? "One button or signature box is" : other + " buttons or signature boxes are"} left as in the file.`));

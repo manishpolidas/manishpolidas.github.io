@@ -71,7 +71,14 @@ export function el(tag, at = {}, ...kids) {
 }
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 export const size = (n) => (n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(n < 10240 ? 1 : 0) + " KB" : (n / 1048576).toFixed(n < 104857600 ? 2 : 0) + " MB");
-export const stem = (n) => n.replace(/\.[^.]+$/, "") || "file";
+const stems = new Set();
+export const stem = (n) => { const s = n.replace(/\.[^.]+$/, "") || "file"; stems.add(s); return s; };
+/** The name of a file that is made again from a result counts on, "a-signed-2.pdf", in place of "a-signed-signed.pdf". Only words that a tool puts after the person's own name count, so "john-john" stays. */
+function again(name) {
+  const [, b, end] = /^(.*?)(\.\w+)?$/s.exec(name);
+  for (let i = b.length - 1; i > 0; i--) { const own = b.slice(0, i), add = b.slice(i); if (!stems.has(own) || !/^[ ,-].*[^\d\s-]/.test(add) || /-\d+$/.test(add)) continue; if (own.endsWith(add)) return `${own}-2${end || ""}`; const n = /-(\d{1,3})$/.exec(own); if (n && own.slice(0, n.index).endsWith(add)) return `${own.slice(0, n.index)}-${+n[1] + 1}${end || ""}`; }
+  return name;
+}
 export const plural = (n, w) => `${n.toLocaleString("en-IN")} ${w}${n === 1 ? "" : "s"}`;
 /** A tab behind another one gets no frames, and its timers are held back. Work goes on there with messages instead. */
 const behind = () => typeof document !== "undefined" && document.hidden, soon = (f) => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); f(); }; c.port2.postMessage(0); };
@@ -92,15 +99,15 @@ export function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 export const TYPES = { pdf: "application/pdf", zip: "application/zip", txt: "text/plain", md: "text/markdown", html: "text/html", csv: "text/csv", json: "application/json", jpg: "image/jpeg", png: "image/png", tif: "image/tiff", webp: "image/webp", epub: "application/epub+zip", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation" };
-export const out = (name, data, extra = {}) => { const blob = data instanceof Blob ? data : new Blob([data], { type: TYPES[name.split(".").pop()] || "application/octet-stream" }); if (blob !== data && shape.has(data)) shape.set(blob, shape.get(data)); return { name, blob, ...extra }; };
+export const out = (name, data, extra = {}) => { name = again(name); const blob = data instanceof Blob ? data : new Blob([data], { type: TYPES[name.split(".").pop()] || "application/octet-stream" }); if (blob !== data && shape.has(data)) shape.set(blob, shape.get(data)); return { name, blob, ...extra }; };
 /** For the pictures beside a result, out(name, bytes, {seen: seen(list)}): what was put on which page. list: {p: page from 0, x, y, w, h from its top left, W, H: its size}, or only {p}. */
 export function seen(list, word) { const ring = {}, ps = [...new Set(list.map((o) => o.p + 1))].sort((a, b) => a - b); for (const o of list) if (o.W && (ring[o.p + 1] ||= []).length < 6) ring[o.p + 1].push([o.x / o.W, o.y / o.H, o.w / o.W, o.h / o.H]); return { pages: ps, ring, ...(word && { word }) }; }
 export async function zipAll(outs, name) {
-  const Z = await L.zip(), z = new Z(), used = new Set();
+  const Z = await L.zip(), z = new Z(), used = new Set(), low = (s) => s.normalize("NFC").toLowerCase(); // Windows and Mac take "Bill.pdf" and "bill.pdf" for the same file
   for (const o of outs) {
     let n = o.name, i = 2;
-    while (used.has(n)) n = o.name.replace(/(\.[^.]+)?$/, ` (${i++})$1`);
-    used.add(n); z.file(n, o.blob);
+    while (used.has(low(n))) n = o.name.replace(/(\.[^.]+)?$/, ` (${i++})$1`);
+    used.add(low(n)); z.file(n, o.blob);
   }
   return out(name, await z.generateAsync({ type: "blob", compression: "STORE" }));
 }

@@ -23,6 +23,8 @@ export function toast(msg, act) {
   if (act && !toast.once) { toast.once = true; for (const n of ["click", "input", "change"]) document.addEventListener(n, (e) => { if (e.isTrusted && toast.act && !t.contains(e.target) && (n !== "click" || e.target.closest("a,button,label,summary,[role=button]"))) toast.off(); }, true); } // its button would undo a later change, so the message goes at the next one
   toast.act = !!act; toast.off = off; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(off, act ? 8000 : 4000);
 }
+/** A file from a page without a result plate: hands it over and says its name and size. */
+export const saveAs = (o) => { download(o.blob, o.name); if (!room) toast(`Saved: ${o.name}, ${size(o.blob.size)}`); };
 export function dialog(title, body, buttons = [{ label: "Close" }]) {
   toast.off?.(); // it would lie over the question
   return new Promise((done) => {
@@ -410,7 +412,7 @@ export function results(box, outs, o = {}) {
     if (one) download(outs[0].blob, outs[0].name); else { const all = outs.map((x) => ({ ...x })); dl.disabled = true; try { const z = await zipAll(all, (o.zip || stem(outs[0].name) + "-files") + ".zip"); download(z.blob, z.name); wasSaved(all); } catch (e) { return toast(errorText(e)); } finally { dl.disabled = false; } }
     if (one) wasSaved(outs); took.say?.(dl);
   } }, o.miss && !room ? o.miss.save : one ? "Download" : "Download all (ZIP)");
-  box.replaceChildren(...[o.miss ? el("div.verdict.ph-no.sb-no", { role: "alert" }, el("b", {}, o.miss.name), el("span", {}, o.miss.say)) : el("div.verdict" + (o.warn ? ".ph-no.sb-no" : ""), o.warn ? { role: "alert" } : {}, el("b", {}, o.again || o.warn || (o.name ? `Done: ${o.name}` : one ? "Done" : `Done: ${plural(outs.length, "file")}`)), el("span", {}, saved > 0 ? `${size(o.before)} → ${size(total)}, ${saved > 99 ? "over 99" : saved}% smaller` : size(total))),
+  box.replaceChildren(...[o.miss ? el("div.verdict.ph-no.sb-no", { role: "alert" }, el("b", {}, o.miss.name), el("span", {}, o.miss.say)) : el("div.verdict" + (o.warn ? ".ph-no.sb-no" : ""), o.warn ? { role: "alert" } : {}, el("b", {}, o.again || o.warn || (o.name ? `Done: ${o.name}` : one ? "Done" : `Done: ${plural(outs.length, "file")}`)), el("span", {}, isPdf && el("bdi", {}, outs[0].name), isPdf && " · ", saved > 0 ? `${size(o.before)} → ${size(total)}, ${saved > 99 ? "over 99" : saved}% smaller` : size(total))),
     o.left?.length && leftOut(o.left), o.note && el("p.small", {}, o.note), o.html, ...((a, b) => (o.saveFirst ? [b, o.more, a] : [a, b]))(pdfs.length > 0 && !own && pictures(box, pdfs), el("p.acts", {}, back && back.btn, dl, toDesk(outs), view, older, share)), back?.note && el("p.small", {}, back.note), (!one || !isPdf) && list, next, o.foot].filter(Boolean));
   box.hidden = false; if (!own && !o.name && !o.again && (box.sig || (pdfs.length && choices(box)))) { box.late = lateMark(box, dl); box.sig ? box.late() : byFields(box); }
   if (!one && !room && "showDirectoryPicker" in window && !matchMedia("(pointer:coarse)").matches) import("./to-folder.js").then((m) => m.beside(dl, outs, wasSaved)).catch((e) => console.warn(e)); // "Save to a folder", where the browser can

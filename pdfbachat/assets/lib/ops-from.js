@@ -2,6 +2,7 @@
 import { L, UserError, langOptions, langStart, keepLang, glue, isRtl, blocks, esc, el, openJs, openLib, out, pages, pageText, plural, readPage, render, rows, stem, tick, toBlob, toBytes } from "./core.js";
 import { PROSE, cut, docxOf, docxPics, epubOf, htmlOf, merged, numberLists, numberOf, pptxOf, textBoxes, unmarked, xlsxOf } from "./office-out.js";
 import { Tiff } from "./tiff-out.js";
+import { until } from "./stop.js";
 
 /* ---------- Shared options ---------- */
 /** One line above the options when the letters of a file come out wrong. */
@@ -31,6 +32,8 @@ const webpOk = (b, t) => { if (t === "webp" && b.type !== MIME.webp) throw new U
 const open = async (f, fn) => { const d = await openJs(f.bytes); try { return await fn(d); } finally { await d.loadingTask.destroy(); } };
 
 /* ---------- Pictures of pages ---------- */
+/** Notes the sharpness in a JPG or PNG, so that it prints at the size of the page. */
+const marked = async (b, dpi) => (await import("./photo.js")).withDpi(b, dpi);
 const picTool = (ext, opts) => ({
   each: true, opts: [{ ...PAGES, pick: true }, DPI(150, ALLDPI), ...opts], action: "Make pictures",
   run: ({ file: f, opts: o, progress }) => open(f, async (d) => {
@@ -39,7 +42,7 @@ const picTool = (ext, opts) => ({
       progress(k / ix.length, `Drawing page ${i + 1}`);
       const p = await d.getPage(i + 1); let c = await render(p, { scale: scaleFor(p, +o.dpi, i + 1, ext === "webp" ? { side: 16383 } : {}), max: Infinity, bg: o.clear ? "rgba(0,0,0,0)" : "#fff" });
       if (o.grey) { const g = c.getContext("2d"), step = Math.max(1, Math.floor(4e6 / c.width)); for (let y = 0; y < c.height; y += step) { const im = g.getImageData(0, y, c.width, Math.min(step, c.height - y)), a = im.data; for (let q = 0; q < a.length; q += 4) a[q] = a[q + 1] = a[q + 2] = (a[q] * 77 + a[q + 1] * 150 + a[q + 2] * 29) >> 8; g.putImageData(im, 0, y); } }
-      res.push(out(`${stem(f.name)}-${pad(i, d.numPages)}.${ext}`, webpOk(await toBlob(c, MIME[ext], o.q ? o.q / 100 : undefined), ext), { note: `${c.width} × ${c.height}` })); free(c); p.cleanup();
+      res.push(out(`${stem(f.name)}-${pad(i, d.numPages)}.${ext}`, await marked(webpOk(await toBlob(c, MIME[ext], o.q ? o.q / 100 : undefined), ext), +o.dpi), { note: `${c.width} × ${c.height}` })); free(c); p.cleanup();
     }
     return res;
   }),
@@ -58,13 +61,12 @@ const tiff = {
   run: ({ file: f, opts: o, progress }) => open(f, async (d) => {
     const mk = () => new Tiff({ mode: o.mode, pack: bw(o) ? o.packBw : o.pack, level: (o.level / 100) * 255, dither: bw(o) && o.dither }), ix = pages(o.pages, d.numPages), res = [], c = el("canvas"); let t = mk();
     for (const [k, i] of ix.entries()) {
-      const p = await d.getPage(i + 1), vp = p.getViewport({ scale: scaleFor(p, +o.dpi, i + 1, { area: Infinity }) }), w = Math.max(1, Math.round(vp.width)), h = Math.max(1, Math.round(vp.height)), step = Math.min(h, Math.max(64, Math.floor((iOS ? 6e6 : 12e6) / w)));
+      const p = await d.getPage(i + 1), vp = p.getViewport({ scale: scaleFor(p, +o.dpi, i + 1, { area: Infinity }) }), w = Math.max(1, Math.round(vp.width)), h = Math.max(1, Math.round(vp.height)), rows = Math.max(16, Math.ceil(3e5 / w)), step = Math.min(h, rows * Math.max(1, Math.floor((iOS ? 6e6 : 12e6) / w / rows))); // packed in small strips, so that the page stays alive
       t.page(w, h, +o.dpi);
       for (let y = 0; y < h; y += step) {
-        progress((k + y / h) / ix.length, `Drawing page ${i + 1}`);
         c.width = w; c.height = Math.min(step, h - y); const g = c.getContext("2d", { willReadFrequently: true });
-        await p.render({ canvas: c, canvasContext: g, viewport: vp, transform: [1, 0, 0, 1, 0, -y], background: "#fff" }).promise;
-        await t.strip(g.getImageData(0, 0, w, c.height).data); await tick();
+        const r = p.render({ canvas: c, canvasContext: g, viewport: vp, transform: [1, 0, 0, 1, 0, -y], background: "#fff" }); await until(r.promise, () => r.cancel());
+        for (let q = 0; q < c.height; q += rows) { progress((k + (y + q) / h) / ix.length, `Drawing page ${i + 1}`); await t.strip(g.getImageData(0, q, w, Math.min(rows, c.height - q)).data); await tick(); }
       }
       p.cleanup(); if (t.at > 4e9) throw new UserError("A TIFF can hold at most 4 GB. Choose fewer pages or a lower sharpness.");
       if (o.split === "each") { res.push(out(`${stem(f.name)}-${pad(i, d.numPages)}.tif`, t.end(), { note: `${w} × ${h}` })); t = mk(); }
@@ -323,8 +325,10 @@ const MARKS = { id: "mark", label: "Mark where each page starts", type: "check" 
 const md = {
   each: true, action: "Convert to Markdown",
   opts: [PAGES, { id: "pics", label: "Save pictures too", hint: "As PNG files next to the text", type: "check" }, HEADS, MARKS, ...OCR],
-  run: using(async ({ pages: ps, file: f, opts: o }) => {
-    const n = stem(f.name), files = [], pic = (b) => { if (!b.png) return ""; const m = `${n.replace(/\s+/g, "-")}-picture${files.length + 1}.png`; files.push(out(m, b.png)); return m; };
+  run: using(async ({ pages: ps, file: f, opts: o, taken = [] }) => {
+    // The text names its pictures, so a second file with the same name needs names of its own. Capital letters make no difference.
+    const low = (s) => s.toLowerCase(), had = taken.map((x) => low(x.name)), names = (k) => { const n = stem(f.name) + (k > 1 ? ` (${k})` : ""), p = n.replace(/\s+/g, "-") + "-picture"; return had.some((x) => x === low(n + ".md") || (x.startsWith(low(p)) && /^\d+\.png$/.test(x.slice(p.length)))) ? names(k + 1) : [n, p]; };
+    const [n, p] = names(1), files = [], pic = (b) => { if (!b.png) return ""; const m = `${p}${files.length + 1}.png`; files.push(out(m, b.png)); return m; };
     return [out(n + ".md", o.mark ? ps.map((p) => `<!-- page ${p.no} -->\n\n${mdOf(p.blocks, pic)}`).join("\n") : mdOf(flow(ps), pic)), ...files];
   }, (o) => ({ pics: o.pics })),
 };

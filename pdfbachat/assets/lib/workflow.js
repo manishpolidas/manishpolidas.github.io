@@ -150,7 +150,7 @@ async function mount(root, tool, all) {
       for (const s of list) {
         n++; const name = nm(s.id), groups = s.d.each ? cur.map((c) => [c]) : [cur]; let outs = [];
         for (let g = 0; g < groups.length; g++) { if (s.id !== "bates-numbering" && !s.d.each && s.id !== "merge" && groups[g].length > 1) { for (const c of groups[g]) outs.push(...await one(s, [c])); } else outs.push(...await one(s, groups[g])); }
-        async function one(s, fs) { let r; try { r = await s.d.run({ files: fs, file: fs[0], opts: s.f.val, progress: (p, t) => m.set((n + (p || 0)) / total, `Step ${n}, ${name}: ${t || ""}`) }); } catch (e) { throw e instanceof UserError ? new UserError(`${name}: ${e.message}`) : e; } if (r.note) notes.push(`${name}: ${r.note}`); return r.outs || r; }
+        async function one(s, fs) { let r; try { r = await s.d.run({ files: fs, file: fs[0], taken: outs, opts: s.f.val, progress: (p, t) => m.set((n + (p || 0)) / total, `Step ${n}, ${name}: ${t || ""}`) }); } catch (e) { throw e instanceof UserError ? new UserError(`${name}: ${e.message}`) : e; } if (r.note) notes.push(`${name}: ${r.note}`); return r.outs || r; }
         if (n === list.length) { cur = [...outs, ...side]; break; }
         const next = outs.filter((o) => /\.pdf$/i.test(o.name)); side.push(...outs.filter((o) => !next.includes(o))); safe = { outs: [...next, ...side], name, n }; cur = []; for (const o of next) cur.push(await intake(new File([o.blob], o.name, { type: o.blob.type }), askPassword));
         if (!cur.length) throw new UserError(`${name} left nothing to work on.`);

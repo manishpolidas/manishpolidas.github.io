@@ -25,6 +25,11 @@ export function sealed(html, css = "", last = "") {
   d.head.prepend(m, a); d.head.append(z);
   return "<!DOCTYPE html>" + d.documentElement.outerHTML;
 }
+/** True for a web page that is empty until its scripts have run. A plea to switch scripts on does not count. */
+export function byScripts(html) {
+  const d = new DOMParser().parseFromString(String(html), "text/html"); if (!d.querySelector("script")) return false;
+  for (const n of d.querySelectorAll("script,noscript,style,template")) n.remove(); return !d.body.textContent.trim() && !d.body.querySelector("img,svg,hr,table,input,textarea,select,button");
+}
 export async function sealedFrame(html, w, h) {
   const f = document.createElement("iframe");
   f.setAttribute("sandbox", "allow-same-origin"); f.setAttribute("aria-hidden", "true"); f.tabIndex = -1;

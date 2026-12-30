@@ -32,6 +32,8 @@ function pngDpi(b, dpi) { const i = pngFind(b, "pHYs"); if (i > 0) b = join(b.su
 const pngPad = (b, to) => (to > b.length ? pngAdd(b, chunk("tEXt", join([...("Comment\0")].map((c) => c.charCodeAt(0)), filler(Math.max(0, to - b.length - 20))))) : b);
 const kindOf = (b) => (b[0] === 0xff && b[1] === 0xd8 ? "jpg" : b[0] === 0x89 && b[1] === 0x50 ? "png" : "");
 function readDpi(b) { if (kindOf(b) === "jpg") return isJfif(b) && b[13] === 1 ? (b[14] << 8) | b[15] : 0; const i = pngFind(b, "pHYs"); return i > 0 && b[i + 16] === 1 ? Math.round(r32(b, i + 8) * 0.0254) : 0; }
+/** A JPG or PNG with its dpi noted. The mark sits near the start, so the rest is not read. Other kinds come back as they are. */
+export async function withDpi(blob, dpi) { const b = new Uint8Array(await blob.slice(0, 4096).arrayBuffer()), k = kindOf(b); return k ? new Blob([(k === "jpg" ? jpgDpi : pngDpi)(b, dpi), blob.slice(4096)], { type: blob.type }) : blob; }
 
 /* ---------- The picture ---------- */
 /** Image() turns a phone photo upright by its rotation tag. Only copies of a safe size are kept: one to save from, one to show. */

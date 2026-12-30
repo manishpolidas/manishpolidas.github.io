@@ -1,7 +1,7 @@
 // Tools that turn other files into PDF.
 import { L, el, esc, out, stem, plural, tick, loadImage, canvasOf, toBytes, savePdf, UserError, FAM } from "./core.js";
 import { fields, dropzone, meter, results } from "./ui.js";
-import { htmlToPdf, addHtml, addFooter, finish, newDoc, sealed, DOC_CSS, SIZES, pageOpts, pageOf, jpegTurn, turnMatrix, embedCanvas } from "./html2pdf.js";
+import { htmlToPdf, addHtml, addFooter, finish, newDoc, sealed, byScripts, DOC_CSS, SIZES, pageOpts, pageOf, jpegTurn, turnMatrix, embedCanvas } from "./html2pdf.js";
 import create from "./create.js";
 
 const office = () => import("./office-in.js");
@@ -14,8 +14,8 @@ async function save(doc, footer, margin) { await finish(doc); if (footer) await 
 async function pictures(f, small) {
   const b = f.bytes, P = await L.lib(), shrink = async (im, w, h, clear) => { const k = small ? Math.min(1, 2000 / Math.max(w, h)) : 1, c = canvasOf(im, w * k, h * k, clear ? undefined : "#fff"); return { w, h, embed: async (d) => (clear ? { ref: embedCanvas(d, P, c) } : d.embedJpg(await toBytes(c, "image/jpeg", small ? 0.8 : 0.93))) }; };
   if ((b[0] === 0x49 && b[1] === 0x49 && b[2] === 42) || (b[0] === 0x4d && b[1] === 0x4d && b[3] === 42)) {
-    const res = [];
-    for (const t of await (await import("./tiff.js")).decodeTiff(b, f.name)) { const p = await shrink(t.canvas, t.width, t.height, t.plain); res.push({ ...p, ...(t.turn > 4 && { w: t.height, h: t.width }), turn: t.turn, dpi: t.dpi }); await tick(); }
+    const res = [], l = await (await import("./tiff.js")).decodeTiff(b, f.name), x = l.lost, n = x.length; res.note = [n && `${n === 1 ? `Page ${x[0]}` : n > 8 ? `${n} pages` : `Pages ${x.join(", ")}`} of “${f.name}” could not be read and ${n === 1 ? "is" : "are"} missing here.`, l.cut && `“${f.name}” is damaged, so pages after the last one here may be missing.`].filter(Boolean).join(" ");
+    for (const t of l) { const p = await shrink(t.canvas, t.width, t.height, t.plain); res.push({ ...p, ...(t.turn > 4 && { w: t.height, h: t.width }), turn: t.turn, dpi: t.dpi }); await tick(); }
     return res;
   }
   if (!small && b[0] === 0xff && b[1] === 0xd8) {
@@ -43,7 +43,7 @@ const imageToPdf = {
     { id: "each", label: "A separate PDF for each picture", type: "check" },
   ],
   async run({ files, opts: o, progress }) {
-    const outs = [], per = o.size === "fit" ? 1 : +o.per || 1, [gx, gy] = GRID[per], m = ((o.margin || 0) * 72) / 25.4, P = await L.lib(); let doc = null, cell = 0, page, n = 0;
+    const outs = [], notes = [], per = o.size === "fit" ? 1 : +o.per || 1, [gx, gy] = GRID[per], m = ((o.margin || 0) * 72) / 25.4, P = await L.lib(); let doc = null, cell = 0, page, n = 0;
     const start = (t) => newDoc(t), put = async (p) => {
       const pic = await p.embed(doc), landscapeCells = o.orient === "landscape" || (o.orient === "auto" && per === 1 && p.w > p.h);
       if (cell % per === 0) {
@@ -56,12 +56,12 @@ const imageToPdf = {
     };
     for (const [i, f] of files.entries()) {
       progress(i / files.length, `Adding ${f.name}`); await tick();
-      const ps = await pictures(f, o.quality === "small"); if (!doc || o.each) { doc = await start(stem(f.name)); cell = 0; }
+      const ps = await pictures(f, o.quality === "small"); if (ps.note) notes.push(ps.note); if (!doc || o.each) { doc = await start(stem(f.name)); cell = 0; }
       for (const p of ps) await put(p);
       if (o.each) outs.push(out(pdfName(f.name), await savePdf(doc)));
     }
     if (!o.each) { progress(0.95, "Saving"); outs.push(out(files.length > 1 ? stem(files[0].name) + ` and ${files.length - 1} more.pdf` : pdfName(files[0].name), await savePdf(doc), { note: plural(n, "picture") })); }
-    return outs;
+    return notes.length ? { outs, note: notes.join(" ") } : outs;
   },
 };
 
@@ -196,9 +196,10 @@ const paste = (o) => ({ mount(root, tool) {
   async function run() {
     go.disabled = true; res.hidden = true; m.set(0.02, "Working…");
     try {
-      const list = many.length ? many : [{ name: name || o.name, text: area.value }], outs = []; let miss = 0;
-      for (const [i, x] of list.entries()) { const r = await o.make(x.text, f.val), stats = {}, pg = pageOf(f.val); outs.push(out(pdfName(x.name), await htmlToPdf(r.html, { ...pg, css: r.css, width: r.width, title: r.title || stem(x.name), stats, progress: (p, t) => m.set((i + p) / list.length, t) }))); miss += stats.missing || 0; }
-      m.done(); results(res, outs, { note: miss ? `${plural(miss, "picture")} left out: only pictures stored inside the file can be used, because this page never fetches from other sites.` : "", zip: tool.id });
+      const list = many.length ? many : [{ name: name || o.name, text: area.value }], outs = [], bare = []; let miss = 0;
+      for (const [i, x] of list.entries()) { if (o.bare?.(x.text)) { bare.push(`“${x.name}”`); continue; } const r = await o.make(x.text, f.val), stats = {}, pg = pageOf(f.val); outs.push(out(pdfName(x.name), await htmlToPdf(r.html, { ...pg, css: r.css, width: r.width, title: r.title || stem(x.name), stats, progress: (p, t) => m.set((i + p) / list.length, t) }))); miss += stats.missing || 0; }
+      const none = bare.length && `${bare.join(", ")} ${bare.length === 1 ? "has" : "have"} no words or pictures until scripts run, and scripts are not run here, so no PDF was made of ${bare.length === 1 ? "it" : "them"}. Open the page in your browser and print it to PDF there.`; if (!outs.length) throw new UserError(none);
+      m.done(); results(res, outs, { note: [none, miss && `${plural(miss, "picture")} left out: only pictures stored inside the file can be used, because this page never fetches from other sites.`].filter(Boolean).join(" "), zip: tool.id });
     } catch (e) { m.fail(e); }
     go.disabled = false;
   }
@@ -209,7 +210,7 @@ const htmlTool = paste({
   accept: ".html,.htm,.xhtml", name: "page.html", label: "Your HTML", mono: true, placeholder: "<h1>Hello</h1>\n<p>Paste HTML and CSS here, or open a file.</p>", preview: true,
   note: "Web addresses do not work here: browsers do not let one site read another. Save the page as an HTML file first, or paste its code. Scripts are not run, and only pictures stored inside the file show up.",
   opts: [{ id: "layout", label: "Layout width", hint: "Wider fits more on a page, with smaller text", type: "select", options: [["", "Page width"], ["800", "Tablet, 800 px"], ["1200", "Desktop, 1200 px"]] }, ...pageOpts({ margin: "narrow" })],
-  make: (t, v) => ({ html: t, css: "body{line-height:1.4}", width: +v.layout || undefined, title: new DOMParser().parseFromString(t, "text/html").title.trim() }),
+  bare: byScripts, make: (t, v) => ({ html: t, css: "body{line-height:1.4}", width: +v.layout || undefined, title: new DOMParser().parseFromString(t, "text/html").title.trim() }),
 });
 const markdownTool = paste({
   accept: ".md,.markdown,.mdown,.txt", name: "document.md", label: "Your Markdown", mono: true, placeholder: "# Title\n\nWrite **Markdown** here. Lists, tables, code and task lists work.", preview: true,

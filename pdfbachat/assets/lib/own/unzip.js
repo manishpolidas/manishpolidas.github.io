@@ -158,7 +158,7 @@ export async function openZip(blob, { signal } = {}) {
     else if (size > BIG) why = "huge";
     const it = { i: 0, path, dir, size, packed, date, locked: lock, ok: !why, why: why || undefined, _: { at, way, crc, flag, aes, t, made, need, attr } }; if (lost) { it.unread = true; unread++; }
     if (HIDE.test(path)) { if (!dir) hidden.push(it); continue; }
-    if (!(it.path = name(path, dir))) continue;
+    if (!(it.path = name(path, dir))) continue; if (it.path !== path && !dir) it.was = path;
     it.i = list.length; list.push(it); if (dir) continue;
     count++; locked ||= lock; if (why !== "damaged") { total += size; packedAll += packed; }
   }

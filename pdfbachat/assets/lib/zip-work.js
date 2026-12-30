@@ -98,7 +98,7 @@ class Work {
     list.forEach((it, k) => {
       if (it.dir) return; if (JUNK.test(it.path)) return junk.push(it);
       const p = it.path.split("/"), last = p.pop(), dir = join(folder, p.join("/")).replace(/\/$/, ""), name = this.#unique(dir, last || "File " + (k + 1), null, used); used.add(low(join(dir, name)));
-      const id = ++this.#n; out.push({ id, rev: 0, folder: dir, name, src: src + (it.i ?? k), size: it.size, date: it.date, did: [], pos: id, ...(it.locked && { lock: 1 }), ...(it.unread && { unread: 1 }), ...(it.ok === false && it.why !== "password" && { bad: it.why || "damaged" }) });
+      const id = ++this.#n; out.push({ id, rev: 0, folder: dir, name, src: src + (it.i ?? k), size: it.size, date: it.date, did: [], pos: id, ...(name !== last && last && !it.unread && { was: last, is: name }), ...(it.was && !it.unread && { was: it.was.split("/").pop(), is: name }), ...(it.locked && { lock: 1 }), ...(it.unread && { unread: 1 }), ...(it.ok === false && it.why !== "password" && { bad: it.why || "damaged" }) });
     });
     return out;
   }
@@ -126,6 +126,8 @@ class Work {
   #marks() { return Object.fromEntries([...this.#now.values()].map((r) => [r.id, this.#mark(r)]).filter((x) => x[1])); }
   /** Paths of system files such as __MACOSX and Thumbs.db that are left out. keepHidden() takes them along. */
   get hidden() { return this.hiddenKept ? [] : this.#junk.filter((x) => !x.locked).map((x) => x.path); }
+  /** Files that got a new name when the ZIP was opened, because another one in the folder had theirs: [{was, name}]. */
+  get renamed() { return [...this.#now.values()].filter((r) => r.is && !r.gone && r.name === r.is).map((r) => ({ was: r.was, name: r.name })); }
   keepHidden(on = true) { this.hiddenKept = !!on; this.#after(); }
   item(id) { const r = this.#now.get(+id); return r && !r.gone ? this.#show(r) : null; }
   #rec(id) { const r = this.#now.get(+id); if (!r || r.gone) throw new UserError("This file is no longer in the ZIP."); return r; }
@@ -238,7 +240,7 @@ class Work {
     if (!l.length) no("The ZIP inside is empty."); if (l.length > INNER.count || l.length + this.items.length > TOP) no(`The ZIP inside has ${plural(l.length, "file")}. That is too many to take out here. Save it and open it on its own.`); if (total > INNER.total || (total > 2e8 && total > r.size * INNER.times)) no("The ZIP inside opens to far too much. It can be a trick, so nothing was taken out.");
     if (this.#now.get(r.id)?.src !== src || this.#now.get(r.id).gone) throw new UserError("This file was changed in the meantime. Try again.");
     const stem = clean(split(r.name)[0]) || "ZIP", dirs = new Set([...this.#now.values()].filter((x) => !x.gone).flatMap((x) => ups(x.folder))); let dir = join(r.folder, stem); for (let i = 2; dirs.has(low(dir)); i++) dir = join(r.folder, `${stem} (${i})`);
-    const wrap = low(stem) + "/", bare = l.every((x) => low(x.path).startsWith(wrap)), first = this.#n, recs = this.#records(zip.list.map((x, k) => ({ i: x.i ?? k, path: bare ? x.path.slice(wrap.length) : x.path, dir: x.dir, size: x.size, date: x.date, locked: x.locked, unread: x.unread, ok: x.ok, why: x.why })), src + "/", dir);
+    const wrap = low(stem) + "/", bare = l.every((x) => low(x.path).startsWith(wrap)), first = this.#n, recs = this.#records(zip.list.map((x, k) => ({ i: x.i ?? k, path: bare ? x.path.slice(wrap.length) : x.path, dir: x.dir, size: x.size, date: x.date, locked: x.locked, unread: x.unread, was: x.was, ok: x.ok, why: x.why })), src + "/", dir);
     const to = Math.min(r.pos + 1, ...[...this.#now.values()].map((x) => x.pos).filter((p) => p > r.pos)), edits = recs.map((x) => { const o = { ...x, pos: r.pos + ((to - r.pos) * (x.id - first)) / (recs.length + 1), added: 1, from: r.name }; return [x.id, { ...o, o }]; });
     this.#commit(`Took ${plural(recs.length, "file")} out of ${r.name}`, [[r.id, { ...r, gone: 1 }], ...edits]); return recs.map((x) => x.id);
   }

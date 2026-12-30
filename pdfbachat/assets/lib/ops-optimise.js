@@ -722,11 +722,13 @@ const print = {
   opts: [{ id: "want", label: "Fingerprint to compare with", type: "text", hint: "Optional. Paste the code you were given; any of the four kinds works." }],
   async run({ files, opts: o, progress }) {
     const want = o.want.toLowerCase().replace(/^\s*(sha-?\d+|md5)\s*[:=]?\s*(?=[0-9a-f]{8})/, "").replace(/[^0-9a-f]/g, ""), rows = [], text = []; let hit = null;
+    // Files of the same name are told apart by their place in the list.
+    const called = (f, i) => (files.some((x) => x !== f && x.name === f.name) ? `${f.name} (file ${i + 1})` : f.name);
     if (o.want.trim() && ![32, 40, 64, 128].includes(want.length)) throw new UserError("The code to compare is not complete. It should have 32, 40, 64 or 128 characters.");
     for (const [i, f] of files.entries()) {
-      progress(i / files.length, f.name); const b = new Uint8Array(await f.file.arrayBuffer()), h = []; for (const k of ["SHA-256", "SHA-1", "SHA-512"]) h.push([k, hex(new Uint8Array(await crypto.subtle.digest(k, b)))]); h.push(["MD5", await md5(b, (p) => progress((i + 0.2 + p * 0.8) / files.length, f.name))]);
-      text.push(`${f.name} (${b.length} bytes)`, ...h.map(([k, v]) => `${k}: ${v}`), "");
-      for (const [k, v] of h) { const same = want && v === want; if (same) hit = [f.name, k]; rows.push([files.length > 1 ? `${f.name}, ${k}` : k, el("code", {}, v, same && el("b.good", {}, " matches"))]); }
+      progress(i / files.length, f.name); const b = new Uint8Array(await f.file.arrayBuffer()), h = [], name = called(f, i); for (const k of ["SHA-256", "SHA-1", "SHA-512"]) h.push([k, hex(new Uint8Array(await crypto.subtle.digest(k, b)))]); h.push(["MD5", await md5(b, (p) => progress((i + 0.2 + p * 0.8) / files.length, f.name))]);
+      text.push(`${name} (${b.length} bytes)`, ...h.map(([k, v]) => `${k}: ${v}`), "");
+      for (const [k, v] of h) { const same = want && v === want; if (same) hit = [name, k]; rows.push([files.length > 1 ? `${name}, ${k}` : k, el("code", {}, v, same && el("b.good", {}, " matches"))]); }
     }
     return { outs: [out(`${stem(files[0].name)}-fingerprint.txt`, text.join("\r\n"))], note: want ? (hit ? `Match: ${hit[0]} has this ${hit[1]} fingerprint, so it is the same file.${/MD5|SHA-1$/.test(hit[1]) ? " MD5 and SHA-1 can be forged on purpose. Ask for SHA-256 if trust matters." : ""}` : `No match. ${files.length > 1 ? "None of the files has" : "The file does not have"} this fingerprint: it was changed, or the code belongs to another file.`) : "If one bit of the file changes, these codes change completely. Send the SHA-256 along so others can check their copy.", html: table(["Kind", "Fingerprint"], rows) };
   },

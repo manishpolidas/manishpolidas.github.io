@@ -413,7 +413,7 @@ export function results(box, outs, o = {}) {
 }
 
 /* ---------- The standard page: files, options, run, result ---------- */
-/** def: {accept, multi, min, opts, action, run({files, file, opts, progress}) -> outs | {outs, note, html}, each: true to run once per file, damaged} */
+/** def: {accept, multi, min, opts, action, run({files, file, opts, progress, taken: what the files before this one gave}) -> outs | {outs, note, html}, each: true to run once per file, damaged} */
 export function runner(root, def, tool) {
   let files = [], running = false;
   const list = el("ol.files"), m = meter({ stop: def.stop !== false }), res = el("div.plate.out", { hidden: true });
@@ -463,7 +463,7 @@ export function runner(root, def, tool) {
     const heft = todo.every((x) => x.pages > 0) ? todo.map((x) => x.pages) : todo.map(() => 1), sum = heft.reduce((a, b) => a + b, 0), part = (k, p = 0) => (heft.slice(0, k).reduce((a, b) => a + b, 0) + (p && heft[k] * p)) / sum;
     try {
       m.set(Math.max(0.02, part(i)), "Working…"); let r;
-      if (def.each) { for (; i < todo.length; i++) try { const x = await def.run({ files: [todo[i]], file: todo[i], of: todo.length, opts: f.val, progress: (p, t) => m.set(part(i, p || 0), todo.length > 1 ? `File ${i + 1} of ${todo.length}: ${t || todo[i].name}` : t, part(i + 1)) }); if (m.stopping) throw new Stopped(); did.push({ file: todo[i], r: x, opts: { ...f.val } }); fill(did.at(-1)); if (x.html) html = x.html; } catch (e) { if (m.stopping || todo.length === 1) throw e; left.push({ e, f: todo[i] }); }
+      if (def.each) { for (; i < todo.length; i++) try { const x = await def.run({ files: [todo[i]], file: todo[i], of: todo.length, taken: outs, opts: f.val, progress: (p, t) => m.set(part(i, p || 0), todo.length > 1 ? `File ${i + 1} of ${todo.length}: ${t || todo[i].name}` : t, part(i + 1)) }); if (m.stopping) throw new Stopped(); did.push({ file: todo[i], r: x, opts: { ...f.val } }); fill(did.at(-1)); if (x.html) html = x.html; } catch (e) { if (m.stopping || todo.length === 1) throw e; left.push({ e, f: todo[i] }); }
         // One bad file does not stop the others. When nothing at all came out, a reason they share is said once.
         if (left.length && !outs.length) { if (new Set(left.map((x) => errorText(x.e))).size === 1) { if (left.length === 1) about = left[0].f; throw left[0].e; } await reasons(""); m.fail(new UserError("None of these files could be done. The reasons are below."), false); res.replaceChildren(leftOut([...left, ...shut()])); res.hidden = false; return end(); }
         r = batch(todo.length); if (left.length) await reasons(LOST); }

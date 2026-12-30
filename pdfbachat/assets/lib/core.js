@@ -5,11 +5,25 @@ export * from "./langs.js";
 const V = new URL("../vendor/", import.meta.url).href;
 const once = (f) => { let p; return () => (p ||= f()); };
 /** Pages often share one list of fonts and pictures. Drawing on a page would add to that one list and then write all of it into every page, so a long file grew a hundred times. Each page gets a list of its own first. */
+/** Page content -> [how many q it needs before it, how many it leaves open]. */
+function unclosed(P, node) {
+  let s = "", d = 0, low = 0; const c = node.Contents();
+  try { for (let i = 0; i < c.size(); i++) { const x = c.lookup(i); if (x instanceof P.PDFStream) s += new TextDecoder("latin1").decode(x instanceof P.PDFRawStream ? P.decodePDFRawStream(x).decode() : x.getUnencodedContents?.() || x.getContents()) + "\n"; } } catch { return [0, 0]; }
+  const word = /%[^\r\n]*|\(|<[^<>]*>|\/[^\s()<>[\]{}/%]*|[^\s()<>[\]{}/%]+/g;
+  for (let m; (m = word.exec(s)); ) {
+    if (m[0] === "q") d++; else if (m[0] === "Q") low = Math.min(low, --d);
+    else if (m[0] === "(") { let n = 1, i = word.lastIndex; for (; n && i < s.length; i++) { const k = s[i]; if (k === "\\") i++; else if (k === "(") n++; else if (k === ")") n--; } word.lastIndex = i; }
+    else if (m[0] === "BI") { const e = /\sID\s[^]*?\sEI(?=\s|$)(?![^]{0,10}[^\t\n\f\r -~])/g; e.lastIndex = word.lastIndex; if (e.test(s)) word.lastIndex = e.lastIndex; } // a picture written inside the page
+  }
+  return [-low, d - low];
+}
 function ownLists(P) {
-  const page = P.PDFPageLeaf.prototype, ready = page.normalize, N = P.PDFName.of, dict = (d, k) => { try { return d.lookupMaybe(N(k), P.PDFDict); } catch { /* damaged: left for pdf-lib */ } };
+  const page = P.PDFPageLeaf.prototype, ready = page.normalize, wrap = page.wrapContentStreams, N = P.PDFName.of, dict = (d, k) => { try { return d.lookupMaybe(N(k), P.PDFDict); } catch { /* damaged: left for pdf-lib */ } };
   page.normalize = function () {
     if (!this.normalized) { let r; try { r = this.Resources(); } catch { /* the same */ } if (r) { r = r.clone(this.context); for (const k of ["Font", "XObject", "ExtGState"]) { const d = dict(r, k); if (d) r.set(N(k), d.clone(this.context)); } this.set(N("Resources"), r); } }
-    return ready.call(this);
+    // pdf-lib puts q and Q around what is there. When the page itself leaves a q open, that Q only ends the page's own q, and all that is added later lands moved or scaled. So every open one is closed.
+    this.wrapContentStreams = (a, b) => { delete this.wrapContentStreams; const [need, open] = unclosed(P, this), more = (s) => this.context.register(this.context.stream(s)); const ok = wrap.call(this, a, b), l = this.Contents(); if (ok && need) l.insert(0, more("q ".repeat(need))); if (ok && open) l.push(more(" Q".repeat(open))); return ok; };
+    try { return ready.call(this); } finally { delete this.wrapContentStreams; }
   };
   // A crop box may reach past the sheet, or lie beside it. Viewers show only the part that is on the sheet, so all places are counted from that part.
   const G = P.PDFPage.prototype, crop = G.getCropBox;

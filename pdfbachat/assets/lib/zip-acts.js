@@ -56,13 +56,13 @@ const ALL = [
 const ICON = Object.fromEntries(Object.values(A).filter((x) => x[2] && x[1] !== "topdf").map((x) => [x[2], x[1]]).concat(Object.values(TOPDF).map((t) => [t, "topdf"]), [["compress-image", "compress-pdf"], ["number-cover", "redact-pdf"], ["words-from-picture", "ocr-pdf"], ["pdf-to-word", "pdf-to-word"]]));
 /** The tools that take this file, by group. any: also those not yet tried inside the ZIP. */
 export function toolsFor(F, any = false) {
-  const k = F.state === "locked" ? "locked" : F.state === "bad" ? "bad" : kindOf(F); if (kindOf(F) !== "pdf" && !open(F)) return [];
+  const k = F.state === "locked" ? "locked" : F.state === "bad" ? "bad" : kindOf(F); if (F.state === "bad" && !F.size) return []; if (kindOf(F) !== "pdf" && !open(F)) return [];
   return ALL.filter(([id, , , ks, , t]) => ks.split(" ").includes(k) && (id !== "fill-pdf-form" || F.form !== 0)).sort((a, b) => ORDER.indexOf(a[2]) - ORDER.indexOf(b[2])).map(([id, name, g, , did, t]) => ({ id: "tool:" + id, name, tool: id, room: true, icon: ICON[id] || "", line: G[g][2], group: G[g][0], groupName: G[g][1], did: did === "+" ? "" : did, adds: did === "+", tested: true, ...(id === "sign-pdf" && { start: "sign", title: "Sign" }) }));
 }
 const LIST = { form: "fill sign pic small turn pages stamp lock", pdf: "sign small pic pages turn stamp nums lock", scan: "read sign small pic pages turn stamp lock", pic: "topdf sign small turnpic hide read", locked: "unlock", bad: "repair", zip: "unpack", paper: "topdf sign" };
 /** What this very file can do: the best one, up to seven more, and all tools. main is null when only its name can change. */
 export function actsFor(F) {
-  const k = kindOf(F), pdf = k === "pdf"; if (!pdf && !open(F)) return { main: null, more: [], all: [] };
+  const k = kindOf(F), pdf = k === "pdf"; if (!open(F) && (!pdf || (F.state === "bad" && !F.size))) return { main: null, more: [], all: [] };
   const way = pdf ? (F.state === "locked" ? "locked" : F.state === "bad" ? "bad" : F.form > 0 ? "form" : F.scan ? "scan" : "pdf") : k === "pic" || k === "zip" ? k : TOPDF[k] ? "paper" : "";
   let ids = (LIST[way] || "").split(" ").filter(Boolean); if (k === "pic" && !still(F)) ids = ids.filter((x) => !/^(small|turnpic)$/.test(x) && !(/^tif/.test(extOf(F.name)) && /^(hide|read)$/.test(x)));
   // What was just done moves behind the next useful step.
@@ -84,8 +84,9 @@ export function actsForMany(Fs) {
 const normal = (opts = []) => Object.fromEntries(opts.filter((o) => o.type !== "head").map((o) => [o.id, o.def ?? (o.type === "check" ? false : o.type === "select" ? o.options[0][0] : "")]));
 /* HTML, Markdown and text have no run() of their own: their page is a box to type in. The same page is made here with the same normal settings. */
 async function paper(k, file, progress) {
-  const [{ htmlToPdf, pageOf, pageOpts, DOC_CSS }, { decode }, { esc, FAM }] = await Promise.all([import("./html2pdf.js"), import("./office-in.js"), import("./core.js")]), t = decode(file.bytes), sans = FAM.sans[4], stats = {};
+  const [{ htmlToPdf, byScripts, pageOf, pageOpts, DOC_CSS }, { decode }, { esc, FAM }] = await Promise.all([import("./html2pdf.js"), import("./office-in.js"), import("./core.js")]), t = decode(file.bytes), sans = FAM.sans[4], stats = {};
   let html = t, css = "body{line-height:1.4}", title = "", v = normal(pageOpts(k === "html" ? { margin: "narrow" } : {}));
+  if (k === "html" && byScripts(t)) throw new UserError("This page has no words or pictures until its scripts run, and scripts are not run here. Open it in your browser and print it to PDF there.");
   if (k === "html") title = new DOMParser().parseFromString(t, "text/html").title.trim();
   else if (k === "md") { html = await (await L.marked()).parse(t.replace(/^\ufeff?---\r?\n[\s\S]*?\r?\n---\r?\n/, "")); css = DOC_CSS + `body{font-family:${sans};font-size:11pt}h1{font-size:2em}h2{font-size:1.5em}h3{font-size:1.2em}li:has(>input){list-style:none;margin-left:-1.4em}`; }
   else { html = t.replace(/\r\n?/g, "\n").replace(/\f/g, "\n").replace(/\n+$/, "").split("\n").map((l) => `<div>${esc(l) || "<br>"}</div>`).join(""); css = `body{font:11pt/1.45 ${sans};color:#111}div{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;min-height:1.35em}`; }
@@ -143,7 +144,7 @@ export async function runMany(work, a, ids, { opts = {}, progress, signal, anywa
     else { const def = await load(a.id === "small" ? (k === "pic" ? "compress-image" : "compress-pdf") : T.tool); r = await def.run({ files: [x], file: x, of: n, opts: { ...normal(def.opts), ...opts }, progress: tell }); }
     live(); const o = (r.outs || r)[0]; if (!o) return out(id, "Nothing came out of it.");
     if (a.id === "small") { if (o.blob.size >= file.size) return out(id, "It is already as small as this can make it."); res.saved += file.size - o.blob.size; }
-    const end = extOf(o.name), name = same(extOf(f.name), end) ? f.name : free(work, f.folder, `${stem(f.name)}.${end}`, id, taken); if (r.note && a.id !== "small" && a.id !== "lock") res.notes.push({ id, name: f.name, note: r.note });
+    const end = extOf(o.name), name = same(extOf(f.name), end) ? f.name : free(work, f.folder, `${stem(f.name)}.${end}`, id, taken); if (r.note && ((a.id !== "small" && a.id !== "lock") || /first frame/.test(r.note))) res.notes.push({ id, name: f.name, note: r.note });
     const g = asFile(o.blob, name); put.push(async () => { await work.replace(id, g, T.did); }); res.done.push(id);
   };
   // Joined with carry(), as on the Merge page, so links and form boxes stay alive. Pictures become a page first, turned the way they are seen.

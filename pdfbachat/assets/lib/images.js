@@ -4,6 +4,9 @@ import { compressPage } from "./limits.js";
 
 const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }, MIME = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
 const kind = (b, t) => (b[0] === 0xff && b[1] === 0xd8 ? "image/jpeg" : b[0] === 0x89 && b[1] === 0x50 ? "image/png" : b[0] === 0x52 && b[8] === 0x57 ? "image/webp" : t || "");
+/** A GIF, or a WebP or PNG that moves. */
+const FIRST = "Only the first frame of an animation is kept.", text = (b, i, n) => String.fromCharCode(...b.subarray(i, i + n));
+function moves(b, t) { if (t === "image/webp") return text(b, 12, 4) === "VP8X" && (b[20] & 2) > 0; if (t === "image/png") { for (let i = 8, k; i + 8 < b.length && (k = text(b, i + 4, 4)) !== "IDAT"; i += new DataView(b.buffer, b.byteOffset + i, 4).getUint32(0) + 12) if (k === "acTL") return true; return false; } return /gif/i.test(t); }
 async function open(f) {
   const t = kind(f.bytes, f.type); let im;
   try { im = await loadImage(new Blob([f.bytes], { type: t })); URL.revokeObjectURL(im.src); } catch { throw new UserError(/hei[cf]/i.test(t + f.name) ? `This browser cannot read “${f.name}”. HEIC photos open in Safari. iPhones can save photos as JPG instead: look under Settings, Camera, Formats.` : `This browser cannot read “${f.name}”.`); }
@@ -39,7 +42,7 @@ const compress = { accept: "image/*", each: true, saves: true, action: "Compress
       }
       if (blob.size > most) note = `${opts.kb} KB could not be reached. This is the smallest usable version.`;
     }
-    c.width = 0; im.src = ""; if (/gif/i.test(t)) note = [note, "Only the first frame of an animation is kept."].filter(Boolean).join(" ");
+    c.width = 0; im.src = ""; if (moves(file.bytes, t)) note = [note, FIRST].filter(Boolean).join(" ");
     if (blob.size >= file.size && W === w && H === h && !note) note = "This picture was already well compressed, so the new file is not smaller. Lower the quality or the longest side.";
     return { outs: [out(`${stem(file.name)}-small.${EXT[type]}`, blob, { note: `${W} × ${H}, was ${size(file.size)}${W !== w ? ` and ${w} × ${h}` : ""}` })], note };
   } };
@@ -51,7 +54,7 @@ const convert = { accept: "image/*", each: true, action: "Convert",
     { id: "max", label: "Longest side", type: "number", min: 16, max: 16000, placeholder: "Keep", hint: "In pixels." },
   ],
   async run({ file, opts, progress }) {
-    progress(0.4, "Converting…"); const { im, w, h } = await open(file), type = MIME[opts.to], [W, H] = limit(w, h, most(type, opts.max)), c = fit(im, w, h, W, H, opts.to === "jpg" ? opts.bg || "#ffffff" : null), b = await encode(c, type, (opts.q || 90) / 100); c.width = 0; im.src = "";
-    return { outs: [out(`${stem(file.name)}.${opts.to}`, b, { note: `${W} × ${H}` })], note: [shrunk(type, w, h, opts.max) && TALL, /gif/i.test(file.type) && "Only the first frame of an animation is kept."].filter(Boolean).join(" ") };
+    progress(0.4, "Converting…"); const { im, w, h, t } = await open(file), type = MIME[opts.to], [W, H] = limit(w, h, most(type, opts.max)), c = fit(im, w, h, W, H, opts.to === "jpg" ? opts.bg || "#ffffff" : null), b = await encode(c, type, (opts.q || 90) / 100); c.width = 0; im.src = "";
+    return { outs: [out(`${stem(file.name)}.${opts.to}`, b, { note: `${W} × ${H}` })], note: [shrunk(type, w, h, opts.max) && TALL, moves(file.bytes, t) && FIRST].filter(Boolean).join(" ") };
   } };
 export default { "compress-image": { ...compress, mount: (root, tool) => compressPage(root, tool, compress) }, "convert-image": convert };

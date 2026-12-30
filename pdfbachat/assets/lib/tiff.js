@@ -64,19 +64,20 @@ async function jpeg(src, shared, rgb) {
   if (shared) parts.push(shared.subarray(2, shared.length - 2)); parts.push(src.subarray(2)); return loadImage(new Blob(parts, { type: "image/jpeg" }));
 }
 const SIZE = [0, 1, 1, 2, 4, 8, 1, 1, 2, 4, 8, 4, 8];
-/** bytes -> [{canvas, width, height, turn, dpi, plain}], one for each page. */
+/** bytes -> [{canvas, width, height, turn, dpi, plain}], one for each page. .lost: numbers of the pages that could not be read, .cut: the list of pages ends in damage, so more may be missing. */
 export async function decodeTiff(bytes, name = "This picture") {
-  const le = bytes[0] === 0x49, v = new DataView(bytes.buffer, bytes.byteOffset, bytes.length), res = [], seen = new Set(); let at = v.getUint32(4, le), why = "";
+  const le = bytes[0] === 0x49, v = new DataView(bytes.buffer, bytes.byteOffset, bytes.length), res = [], seen = new Set(); let at = v.getUint32(4, le), why = "", no = 0; res.lost = [];
   while (at && at + 2 < bytes.length && !seen.has(at)) {
     seen.add(at); const n = v.getUint16(at, le), t = {};
     try {
       for (let i = 0; i < n; i++) { const e = at + 2 + i * 12, tag = v.getUint16(e, le), ty = v.getUint16(e + 2, le), c = v.getUint32(e + 4, le), z = SIZE[ty] || 1, o = c * z > 4 ? v.getUint32(e + 8, le) : e + 8; if (ty === 1 || ty === 7 || ty === 6) { t[tag] = bytes.subarray(o, o + c); continue; } if (ty === 2) continue; const a = (t[tag] = []); for (let k = 0; k < c; k++) { const q = o + k * z; a.push(ty === 3 ? v.getUint16(q, le) : ty === 4 ? v.getUint32(q, le) : ty === 5 ? v.getUint32(q, le) / (v.getUint32(q + 4, le) || 1) : ty === 8 ? v.getInt16(q, le) : ty === 9 ? v.getInt32(q, le) : 0); } }
       at = v.getUint32(at + 2 + n * 12, le);
-    } catch { break; }
-    if ((t[254]?.[0] || 0) & 1 && (res.length || at)) continue;
-    try { const p = await page(t); if (p) res.push(p); } catch (e) { console.warn(e); why = e.message; }
+    } catch { res.cut = true; break; }
+    if ((t[254]?.[0] || 0) & 1 && (res.length || at)) continue; no++;
+    try { const p = await page(t); if (p) res.push(p); else res.lost.push(no); } catch (e) { console.warn(e); why = e.message; res.lost.push(no); }
     await tick();
   }
+  if (at && at + 2 >= bytes.length) res.cut = true;
   if (!res.length) throw new UserError(`“${name}” ${why === "kind" ? "is stored in a way this tool cannot read" : "is a damaged TIFF"}. Save it as PNG or JPG and try again.`);
   return res;
 

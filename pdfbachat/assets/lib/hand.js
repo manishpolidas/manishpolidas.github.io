@@ -65,6 +65,8 @@ async function inPlace(f, o, progress) {
       if (!t.items.some((x) => x.s.trim())) { const im = await d.embedJpg(await toBytes(c, "image/jpeg", 0.85)); d.addPage([t.w, t.h]).drawImage(im, { x: 0, y: 0, width: t.w, height: t.h }); continue; }
       any = true; const n = d.addPage([t.w, t.h]); n.drawImage(await d.embedJpg(await toBytes(c, "image/jpeg", 0.85)), { x: 0, y: 0, width: t.w, height: t.h });
       for (const q of rows(t.items, 0.8)) for (const s of q.segs) { const ws = s.text.trim().split(/(\s+)/), full = p.wide(s.text.trim(), s.size), k = (s.x2 - s.x) / Math.max(1, full); let x = s.x; for (const w of ws) { const ww = p.wide(w, s.size) * k; if (w.trim()) await p.word(n, w, x, t.h - s.y, s.size, ww); x += ww; } }
+      // Text that stands sideways is not in rows. It is turned about the place where it starts.
+      const { pushGraphicsState, popGraphicsState, concatTransformationMatrix } = await L.lib(); for (const s of t.items) if (s.ang && s.s.trim()) { const a = (-s.ang * Math.PI) / 180, c = Math.cos(a), b = Math.sin(a); n.pushOperators(pushGraphicsState(), concatTransformationMatrix(c, b, -b, c, s.x, t.h - s.y)); await p.word(n, s.s.trim(), 0, 0, s.size, s.w); n.pushOperators(popGraphicsState()); }
     }
   } finally { js.loadingTask.destroy(); }
   if (!any) throw new UserError("There is no typed text on these pages, only pictures. Choose Notebook paper: scanned pages are then read with OCR first.");

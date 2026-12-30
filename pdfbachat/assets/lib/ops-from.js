@@ -159,7 +159,10 @@ function dropRepeats(ps) {
   if (ps.length < 3) return;
   const key = (r) => r.segs.map((s) => s.text.trim()).join(" ").replace(/\d+/g, "#"), edge = (p) => rows(p.items).filter((r) => r.y < p.h * 0.09 || r.y > p.h * 0.915), id = (i) => i.s.trim() + Math.round(i.x) + "," + Math.round(i.y), seen = {};
   for (const p of ps) for (const k of new Set(edge(p).map(key))) seen[k] = (seen[k] || 0) + 1;
-  ps.forEach((p, n) => { const drop = new Set(); for (const r of edge(p)) { const k = key(r); if (seen[k] >= Math.max(3, ps.length * 0.6) && (n || /#/.test(k))) for (const i of r.its) drop.add(id(i)); } if (drop.size) p.items = p.items.filter((i) => !drop.has(id(i))); });
+  // Rows of a table can look alike too, such as "12 05/12/2025 10,084.00". Where more than one number changes it is not a page number.
+  const nums = {}; for (const p of ps) for (const r of edge(p)) (nums[key(r)] ||= []).push(r.segs.map((s) => s.text).join(" ").match(/\d+/g) || []);
+  const row = (k) => nums[k][0].filter((x, i) => nums[k].some((l) => l[i] !== x)).length > 1;
+  ps.forEach((p, n) => { const drop = new Set(); for (const r of edge(p)) { const k = key(r); if (seen[k] >= Math.max(3, ps.length * 0.6) && (n || /#/.test(k)) && !row(k)) for (const i of r.its) drop.add(id(i)); } if (drop.size) p.items = p.items.filter((i) => !drop.has(id(i))); });
 }
 /** Reads the chosen pages, scans included, hands them to fn and tells what was read by OCR. how: {pics, plain (no blocks), heads}, or a function of the options. */
 const using = (fn, how = {}) => (x) => open(x.file, async (d) => {
@@ -306,7 +309,7 @@ function mdOf(bs, pic) {
   numberLists(bs); let o = "";
   bs.forEach((b, i) => {
     if (b.type === "table") { const row = (r) => "| " + r.map((c) => (c ? mdRuns(c.runs, r !== b.cells[0]).replace(/\|/g, "\\|") : "")).join(" | ") + " |\n"; o += row(b.cells[0]) + "|" + b.cols.map((c) => ({ right: " ---: |", center: " :---: |" })[c.align] || " --- |").join("") + "\n" + b.cells.slice(1).map(row).join("") + "\n"; }
-    else if (b.type === "pic") { const n = pic(b); if (n) o += `![](${encodeURI(n)})\n\n`; }
+    else if (b.type === "pic") { const n = pic(b); if (n) o += `![](${encodeURIComponent(n).replace(/[()]/g, (c) => (c === "(" ? "%28" : "%29"))})\n\n`; }
     else if (b.head) o += "#".repeat(b.head) + " " + mdRuns(b.runs, false) + "\n\n";
     else if (b.bullet) o += "    ".repeat(b.level) + (b.num ? b.num.no + ". " : "- ") + mdRuns(unmarked(b)) + (bs[i + 1]?.bullet && !!bs[i + 1].num === !!b.num ? "\n" : "\n\n");
     else o += mdRuns(b.runs).replace(/^(#{1,6}\s|[-+]\s|\d+\.\s)/, (m) => m.replace(/[#+.-]/, "\\$&")) + "\n\n";

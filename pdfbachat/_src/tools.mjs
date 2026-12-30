@@ -228,6 +228,7 @@ export const aliases = [
 
 /** The title in the browser tab and in search results, in the words people type. At most 48 characters. A page that is not here gets its name and "free, no upload". */
 export const titles = {
+  "my-details": "Fill PDF forms with your saved details, free",
   "add-up-numbers": "Add up numbers in a PDF column",
   "address-labels": "Print address labels from a list, free",
   "annotate-pdf": "Highlight PDF and add notes, no upload",
@@ -317,7 +318,7 @@ export const titles = {
   "photo-date-place": "Remove location and date from a photo",
   "photo-fitter": "Resize photo and signature in KB, for forms",
   "photo-sheet": "Passport size photo sheet to print on A4 or 4x6",
-  "pos-billing": "Shop billing in the browser, free, no account",
+  "pos-billing": "Free shop billing with thermal receipts",
   "png-to-jpg": "PNG to JPG converter, free, no upload",
   "poster-pdf": "Print a poster on several A4 sheets",
   "practice-paper": "Graph paper and ruled paper to print, free",
@@ -374,7 +375,7 @@ export const titles = {
   "where-links-lead": "See where the links in a PDF go before you tap",
   "whiteboard": "Shared whiteboard, browser to browser, free",
   "webp-to-jpg": "WebP to JPG converter, free, no upload",
-  "words-from-picture": "Copy text from a photo or screenshot",
+  "words-from-picture": "Image to text: copy words from a photo, free",
   "workflow": "Run several PDF steps on many files at once"
 };
 
@@ -443,7 +444,7 @@ export const hindi = {
   "missing-pages": "page gayab hai page kam hai page chhoot gaya panna gum page kram jaancho पेज गायब पन्ना छूट गया पेज कम है क्रम जाँचें", "merge-pdf": "jod jodo jodna jodne milao milana ek saath ikattha जोड़ना जोड़ें जोड़ो मिलाना", "split-pdf": "tod todo todna kaat kaato kaatna alag tukde baanto काटना अलग तोड़ना", "organize-pdf": "page kram badlo badalna aage peeche क्रम पेज", "extract-pages": "page nikalo nikalna पेज निकालना",
   "delete-pages": "page hatao hatana mitao mitana nikalo हटाना हटाएं मिटाना", "rotate-pdf": "ghumao ghumana seedha ulta tedha घुमाना सीधा", "crop-pdf": "kinara kaato किनारा काटना", "compress-pdf": "chhota chota chhoti choti kam size ghatao ghatana halka kamm छोटा कम साइज घटाना",
   "compress-image": "photo chhota chota kam size फोटो छोटा", "edit-pdf": "badlo badalna likho likhna sudharo sudhar बदलना लिखना सुधारना", "sign-pdf": "sahi dastakhat hastakshar naam signature हस्ताक्षर साइन दस्तखत", "thumbmark-generator": "angutha anguthe nishan अंगूठा निशान",
-  "my-details": "Fill PDF forms with your saved details, free",
+  "my-details": "mera naam pata janm tithi ek baar likho har form mein bharo jaankari apne aap form bharna मेरा नाम पता जन्म तिथि एक बार लिखो जानकारी फॉर्म अपने आप भरें",
   "fill-pdf-form": "form bharo bharna फॉर्म भरना भरें", "watermark-pdf": "mohar chhaap kis ke liye copy sirf photocopy galat istemal मोहर किसके लिए कॉपी सिर्फ फोटोकॉपी गलत इस्तेमाल", "page-numbers": "page ginti number lagao पेज नंबर", "ocr-pdf": "padho padhna text nikalo hindi पढ़ना", "repair-pdf": "kharab theek thik file nahi khul rahi likha hua wapas nikalo खराब ठीक फाइल नहीं खुल रही लिखा हुआ वापस निकालो", "image-to-pdf": "photo tasveer फोटो तस्वीर",
   "scan-to-pdf": "kai bill ek photo bahut saari raseed कई बिल एक फोटो रसीदें scan kaagaz kagaz camera kitab kitaab किताब स्कैन कागज", "word-to-pdf": "word वर्ड", "pdf-to-word": "word badlo वर्ड", "pdf-to-excel": "excel khata एक्सेल", "pdf-to-jpg": "photo banao फोटो", "protect-pdf": "tala lock band password lagao ताला पासवर्ड लगाना", "unlock-pdf": "kholo kholna khol password hatao खोलना पासवर्ड हटाना",
   "flashcards-from-pdf": "yaad karna yaad karo dohrana dohrao pariksha taiyari याद करना दोहराना परीक्षा तैयारी", "redact-pdf": "chhupao chupao chhupana kaala kala छुपाना छिपाना काला", "translate-pdf": "anuvad hindi mein अनुवाद हिंदी", "read-pdf-aloud": "suno sunna sunao padhkar सुनना", "transcribe-audio": "awaaz awaz likho आवाज", "gst-invoice": "bill banao chalan बिल har mahine dobara हर महीने challan maal bhejna gaadi चालान डिलीवरी माल भेजना maal mangana order parcha माल मंगाना खरीद ऑर्डर paisa mangna bakaya yaad dilana takada bhugtan reminder भुगतान याद तकादा बकाया पत्र", "pos-billing": "dukaan dukan bill raseed rasid दुकान बिल रसीद mahine ki bikri hisab report sabse zyada bikne wala kitna bacha maal kam stock ginti maal aaya महीने की बिक्री हिसाब रिपोर्ट स्टॉक कितना बचा माल गिनती", "resume-builder": "naukri biodata bayodata naukri ka patra aavedan patra नौकरी बायोडाटा आवेदन पत्र naukri ka vigyapan vigyapan नौकरी विज्ञापन",

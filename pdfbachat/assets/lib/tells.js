@@ -40,7 +40,7 @@ async function clean(p, keep, i, many) {
   if (keep && !day && told(p).length) notes.push("No date was found to keep."); if (day && !z.f.dates.length) notes.push("A GIF cannot hold the date, so it is gone.");
   // Phones write the day into the name of the file as well.
   const named = p.f.name && !keep, name = `${named ? "photo" + (many ? "-" + (i + 1) : "") : stem(p.file.name)}-clean.${{ jpg: /^(jpe?g|jfif)$/, png: /^png$/, webp: /^webp$/, gif: /^gif$/ }[kind].test(ext) ? ext : kind}`; if (named) notes.push("The old file name held a date, so the copy has a new name.");
-  return { ...out(name, blob, { note: NAMES[kind] }), of: [p.file], notes, drawn, day: z.f.dates[0]?.at, before: told(p), after: has(z.f) };
+  return { ...out(name, blob, { note: NAMES[kind] }), of: [p.file], notes, drawn, dated: r.f.dates.length > 0, day: z.f.dates[0]?.at, before: told(p), after: has(z.f) };
 }
 
 /* ---------- The page ---------- */
@@ -97,7 +97,7 @@ function mount(root) {
     try {
       for (const [i, p] of todo.entries()) { m.set((i + 0.3) / todo.length, todo.length > 1 ? `Cleaning ${i + 1} of ${todo.length}…` : "Cleaning…"); await tick(); try { outs.push(await clean(p, keep, i, todo.length > 1)); } catch (e) { if (m.stopping || todo.length === 1) throw e; if (!(e instanceof UserError)) console.warn(e); left.push({ name: p.file.name, text: e instanceof UserError ? e.message : "It could not be saved on this device." }); } }
       m.done(); if (!outs.length) throw new UserError("None of these photos could be saved. Try fewer at a time.");
-      const one = outs.length === 1, ks = ROWS.map((r) => r[0]).filter((k) => outs.some((o) => o.before.includes(k))), days = outs.filter((o) => o.day).length, gone = ks.filter((k) => k !== "dates" || days < outs.filter((o) => o.before.includes("dates")).length), drawn = outs.filter((o) => o.drawn).length, few = gone.length === 1 && !/words|other notes/.test(WORD[gone[0]]), marks = new Map(); for (const o of outs) for (const t of o.notes) marks.set(t, (marks.get(t) || 0) + 1);
+      const one = outs.length === 1, ks = ROWS.map((r) => r[0]).filter((k) => outs.some((o) => o.before.includes(k))), days = outs.filter((o) => o.day).length, gone = ks.filter((k) => k !== "dates" || days < outs.filter((o) => o.before.includes("dates") && (o.dated || !keep)).length), drawn = outs.filter((o) => o.drawn).length, few = gone.length === 1 && !/words|other notes/.test(WORD[gone[0]]), marks = new Map(); for (const o of outs) for (const t of o.notes) marks.set(t, (marks.get(t) || 0) + 1);
       const said = [gone.length ? `${Cap(list(gone.map((k) => WORD[k])))} ${few ? "is" : "are"} removed.` : "There was nothing to remove.", days > 0 && (one ? "The date stays, as you asked." : `The date stays in ${days} of ${outs.length}, as you asked.`), drawn === 0 && "The picture looks the same."].filter(Boolean).join(" ");
       const how = [drawn < outs.length && (one ? "The picture part was copied as it is, not pressed again." : drawn ? `In ${outs.length - drawn} photos the picture part was copied as it is, not pressed again.` : "The picture parts were copied as they are, not pressed again."), ...[...marks].map(([t, n]) => (one || n === outs.length && !/^(It|The (file|old))/.test(t) ? t : `${n} of ${outs.length}: ${t}`)), `Your own ${one ? "photo is" : "photos are"} not changed and still ${one ? "holds" : "hold"} everything, so share the new ${one ? "one" : "ones"}.`].filter(Boolean).join(" ");
       // The proof: the new files were read again, and here are the same rows.

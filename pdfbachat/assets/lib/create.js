@@ -29,6 +29,7 @@ export function clean(html, { size = false } = {}) {
       if (t === "a") { const h = n.getAttribute("href") || ""; if (/^(https?:|mailto:|tel:)/i.test(h)) e.setAttribute("href", h); } if (t === "hr" && n.className === "pb") e.className = "pb";
       if (t === "img") { const s = n.getAttribute("src") || ""; if (!/^data:image\//i.test(s)) continue; e.src = s; e.alt = n.alt; if (n.getAttribute("width")) e.setAttribute("width", n.getAttribute("width")); }
       for (const p of STYLES) { const v = st?.getPropertyValue(p); if (v && !/url\(|expression/i.test(v) && !(p === "font-size" && !size && /^h\d/.test(t)) && !(p === "background-color" && /^(#fff(fff)?|white|rgb\(255, 255, 255\)|transparent)$/i.test(v))) e.style.setProperty(p, v); }
+      if (t === "blockquote" && st?.borderLeftStyle === "none") { e.style.border = "none"; e.style.padding = "0"; e.style.margin = `0 0 0 ${st.marginLeft || "0"}`; } // made by More indent, not a quote
       copy(n, e); to.append(e);
     }
   })(d.body, o);
@@ -97,7 +98,9 @@ const createPdf = { mount(root, tool) {
   function marks() { for (const b of $$("[data-c]", bar)) { let on = false; try { on = document.queryCommandState(b.dataset.c); } catch {} b.setAttribute("aria-pressed", String(on)); if (/^(bold|italic|underline|strikeThrough)$/.test(b.dataset.c)) held[b.dataset.c] = on; } const h = inside("h1,h2,h3,blockquote,pre"); block.value = h?.localName || "p"; }
   function frame() { const p = pageOf(f.val); page.style.width = p.size[0] / 0.75 + "px"; page.style.maxWidth = "100%"; page.style.padding = ((R?.on && R.margin) || p.margin).map((m) => Math.max(8, m / 0.75) + "px").join(" "); }
   function later() { clearTimeout(timer); state.textContent = ""; timer = setTimeout(store, 600); }
+  addEventListener("pagehide", () => { if (timer) store(); });
   function store() {
+    clearTimeout(timer); timer = 0;
     const n = page.innerText.trim(); words.textContent = n ? n.split(/\s+/).length.toLocaleString() + " words" : "Nothing written yet"; ready = !!n || !!$("img,table,hr", page); if (n || R.on) R.later(); able();
     try { localStorage.setItem(KEY, JSON.stringify({ html: page.innerHTML, opts: f.val, rules: R.state() })); state.textContent = "Draft kept in this browser"; warned = false; } catch { state.textContent = "Draft not kept: it is too large"; if (!warned) toast("This document is too large to keep as a draft. Save the PDF before you leave."); warned = true; }
   }
@@ -112,7 +115,7 @@ const createPdf = { mount(root, tool) {
     } catch (e) { toast(e instanceof UserError ? e.message : "That file could not be opened."); console.warn(e); }
   } });
   const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), go = el("button.btn", { type: "button", onclick: run }, "Make PDF");
-  const wipe = el("button.btn.ghost", { type: "button", onclick: async () => { if (!(await dialog("Clear this document?", el("p", {}, "The page and the draft kept in this browser are both removed."), [{ label: "Clear", value: () => true }, { label: "Keep it", ghost: true }]))) return; page.innerHTML = "<p><br></p>"; clearTimeout(timer); store(); localStorage.removeItem(KEY); state.textContent = "Draft removed"; } }, "Clear draft");
+  const wipe = el("button.btn.ghost", { type: "button", onclick: async () => { if (!(await dialog("Clear this document?", el("p", {}, "The page and the draft kept in this browser are both removed."), [{ label: "Clear", value: () => true }, { label: "Keep it", ghost: true }]))) return; page.innerHTML = "<p><br></p>"; store(); clearTimeout(timer); timer = 0; localStorage.removeItem(KEY); state.textContent = "Draft removed"; } }, "Clear draft");
   // Letters to offices: a second view of this page, at #letter=street. Search sends its words along as #find=, and the letter that fits them opens.
   let letter = null, sticky = false; const main = el("div"), office = el("div", { hidden: true }), letters = el("div.ol-start", {}, el("h3", {}, "Letters to offices"), el("p.small", {}, "Pick the problem and fill the yellow gaps. In English or Hindi."), el("p.acts", {}, Object.entries(LETTERS).map(([id, l]) => el("a.btn.ghost.small", { href: "#letter=" + id }, l.name))));
   function close() { if (!letter) return false; letter.close(); letter = null; office.hidden = true; main.hidden = false; busy(sticky); return true; }

@@ -23,7 +23,7 @@ const RULES = [
   { type: "voter", label: "Voter ID", re: new RegExp(A + "[A-Z]{3}\\d{7}" + Z, "g") },
   { type: "passport", label: "Passport", re: new RegExp(A + "[A-PR-WY][1-9]\\d ?\\d{4}[1-9]" + Z, "g") },
   { type: "account", label: "Bank account", g: 1, re: /(?:a\/c|a\.c\.|acct?|account|acc|खाता|खाते)(?![A-Za-z])[^\d\n]{0,40}\n?[^\d\n]{0,25}(?<![A-Za-z0-9])(\d(?:[ -]?\d){8,17})(?![A-Za-z0-9])/gi },
-  { type: "card", label: "Card number", re: new RegExp(N + "[2-6]\\d(?:[ -]?\\d){11,17}" + M, "g"), ok: (v) => luhn(v) && !/^(\d)\1+$/.test(digits(v)) },
+  { type: "card", label: "Card number", re: new RegExp(N + "[2-6]\\d(?:[ -]?\\d){11,17}" + M, "g"), fit(v) { for (let s = v; digits(s).length > 12; s = s.replace(/(^|[ -])\d+$/, "")) if (luhn(s)) return s; }, ok: (v) => luhn(v) && !/^(\d)\1+$/.test(digits(v)) },
   { type: "aadhaar", label: "Aadhaar", re: new RegExp(N + "[2-9]\\d{3}[ -]?\\d{4}[ -]?\\d{4}" + M, "g"), ok: verhoeff },
   { type: "ssn", label: "US SSN", re: new RegExp(N + "(?!000|666|9)\\d{3}-(?!00)\\d{2}-(?!0000)\\d{4}" + M, "g") },
   { type: "mobile", label: "Mobile number", re: /(?<![\dA-Za-z])(?<!\d[-.])(?:(?:\+|00)?91[ -]{0,3}|0)?[6-9](?:\d{4}[ -]?\d{5}|\d{2}[ -]\d{3}[ -]\d{4})(?![-.]?\d)(?![A-Za-z])/g },
@@ -32,12 +32,12 @@ const RULES = [
 export const TYPES_FOUND = RULES.map(({ type, label }) => [type, label]);
 const same = (t) => t.replace(/[०-९]/g, (c) => c.charCodeAt(0) - 0x966).replace(/[\u00a0\u2007\u202f\u2009]/g, " ").replace(/[\u2010-\u2014\u2212]/g, "-");
 function scan(t, hits) {
-  for (const r of RULES) for (const m of t.matchAll(r.re)) {
+  for (const r of RULES) { r.re.lastIndex = 0; for (let m; (m = r.re.exec(t)); ) {
     let v = r.g ? m[r.g] : m[0]; const at = m.index + (r.g ? m[0].lastIndexOf(v) : 0);
-    if (r.fit) { v = r.fit(v); if (!v) continue; }
-    if (r.ok && !r.ok(v)) continue;
+    if (r.fit) { v = r.fit(v); if (!v) { r.re.lastIndex = m.index + 1; continue; } }
+    if (r.ok && !r.ok(v)) { r.re.lastIndex = m.index + 1; continue; }
     if (!hits.some((h) => at < h.index + h.value.length && h.index < at + v.length)) hits.push({ type: r.type, label: r.label, value: v, index: at });
-  }
+  } }
   return hits;
 }
 /** Private details in a text: [{type, label, value, index}], in reading order. */

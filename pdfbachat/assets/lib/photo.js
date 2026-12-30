@@ -248,7 +248,7 @@ function mount(root) {
     return el("section.ph-card", {}, el("div.ph-pic", {}, el("img", { src: url, alt: "Finished " + s.id })), el("div", {}, el("h3", {}, r.name), el("p.ph-size", {}, `${r.rows[0][1]} pixels, ${size(r.blob.size)} (${num(r.blob.size)} bytes)`),
       el("ul.ph-rules", {}, r.rows.map(([a, b, ok]) => el("li" + (ok ? ".good" : ".bad"), {}, el("b", {}, ok ? "Met" : "Not met"), el("span", {}, a), !ok && el("i", {}, "It is " + b)))), r.notes.map((n) => el("p.note", {}, n)),
       s === cur && s.limits.offer(), el("p.acts", {}, back && back.btn, el("button.btn" + (back ? ".ghost" : ""), { type: "button", onclick: () => download(r.blob, r.name) }, r.met ? "Download " + s.id : "Download anyway"), toDesk([r]), navigator.canShare?.({ files: [file] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: [file] }).catch(() => {}) }, "Share"),
-        s === cur && !other.done && el("button.btn.ghost", { type: "button", onclick: () => { pick(other); root.scrollIntoView({ block: "start" }); (other.pic ? go : dz.box.querySelector("button")).focus({ preventScroll: true }); } }, `Now do the ${other.id}`))));
+        s === cur && !back && !other.done && el("button.btn.ghost", { type: "button", onclick: () => { pick(other); root.scrollIntoView({ block: "start" }); (other.pic ? go : dz.box.querySelector("button")).focus({ preventScroll: true }); } }, `Now do the ${other.id}`))));
   }
   sync(); return { take: dz.take };
 }

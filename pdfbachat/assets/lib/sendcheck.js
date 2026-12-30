@@ -2,7 +2,7 @@
 // The looking is done by the tools that do each thing on their own page. A check that could not run is named, never counted as fine. Nothing is said to be safe or complete: that nobody can know from the file.
 // Pages and words are taken out only when the person ticks it. What is ticked from the start changes no word on any page.
 import { L, el, items, render, drawn, openLib, savePdf, gc, out, stem, size, plural, tick, langSelect, keepLang, turned, UserError } from "./core.js";
-import { results, handTo, toast, trackLate } from "./ui.js";
+import { results, handTo, toast, trackLate, stepBack } from "./ui.js";
 import { BASE, shell, button, job, meter, put, tool } from "./kit.js";
 import { keepPages } from "./ops-pages.js";
 import { papers, strip, large } from "./strip.js";
@@ -170,6 +170,7 @@ function mount(root) {
       R.signed > 0 && el("p.note", {}, "This file has a digital signature. Any change breaks it, so nothing is ticked. Send the file as it is, or ask for a new signature on the fixed copy."),
       f.wasLocked && can && el("p.note", {}, "You opened this file with its password. The fixed copy has none. ", tool("protect-pdf", "Protect it again"), " before you send it."),
       A.length > 0 && el("ul.sck-l", {}, A.map((x) => card(x, A.length < 4))), B.length > 0 && el("h2.sck-h", {}, A.length ? "Also good to know" : "Good to know"), B.length > 0 && el("ul.sck-l", {}, B.map((x) => card(x, false))),
+      stepBack(),
       R.fine.length > 0 && el("details.plus.sck-ok", { open: !R.finds.length }, el("summary", {}, `${plural(R.fine.length, "check")} found nothing`), el("ul", {}, R.fine.map((x) => el("li", {}, x)))),
       read > 0 && el("div.sck-read", {}, el("p", {}, el("b", {}, `The words on ${plural(R.scans.length, "scanned page")} were not read.`), " Personal numbers there are not in this list."), el("p.acts", {}, langs, button("Read them too", (e) => { keepLang(langs.value); run({ ocr: true, langs: langs.value, keep: true, btn: e.currentTarget }); }, ".ghost")), m3.box),
       R.not.length > 0 && el("p.note", {}, `Could not be checked in this file: ${and(R.not.map((x) => x.replace(/^[A-Z]/, (c) => c.toLowerCase())))}.`), R.note && el("p.note", {}, R.note),

@@ -270,6 +270,8 @@ export async function handTo(href, outs, more = {}) {
 }
 /** Above the tool, while it is one step of a whole task (apply-path.js). It also stands there after a reload. */
 const guide = () => $("#tool")?.before(el("p.note.ap-guide", {}, from.say, " ", el("a", { href: from.see }, from.done)));
+/** The same way back as a button, for a page whose answer is no file and stands far below that line. */
+export const stepBack = () => (from?.say ? el("p.acts", {}, el("a.btn", { href: from.see }, from.done)) : null);
 /** Files another page passed to this one, once. Anything older than ten minutes is dropped. */
 export async function handed() {
   try { const v = room ? room.take() : await tx("readonly", (s) => s.get("next")); if (room && !v) return []; if (!v || (v.to && v.to !== location.pathname)) { if (!room && history.state?.way) { from = history.state.way; guide(); } vers().then((V) => V?.offer()); return []; } if (!room) await tx("readwrite", (s) => s.delete("next")); if (Date.now() - v.at >= 6e5) return []; if (v.back) { from = v.back; if (from.say) { history.replaceState({ way: from }, ""); guide(); } } for (const n of v.mended?.names || []) (mended[n] ||= []).push(v.mended.by); const refs = v.files.map((f) => f.ref).filter(Boolean); if (refs.length) { known = true; vers().then((V) => V?.arrived(refs)); } return v.files.map((f) => { const x = new File([f.blob], f.name, { type: f.blob.type ?? f.type }); if (f.ref) tag.set(x, { ref: f.ref }); return x; }); } catch { return []; }
@@ -402,7 +404,8 @@ export function results(box, outs, o = {}) {
   const older = tag.get(outs[0].blob)?.from?.length > 0 && el("button.btn.ghost", { type: "button", onclick: () => vers(true).then((V) => (V ? V.ofResult(outs, open?.accept) : toast("The list did not load. Check your connection and try again."))) }, "Earlier versions");
   const pdfs = outs.filter((x) => x.blob.type === "application/pdf"), back = wayBack(outs), own = OWN.has(HERE());
   const view = own ? isPdf && inTab(outs[0], "Preview") : pdfs.length > 0 && !o.again && choices(box) && el("button.btn.ghost", { type: "button", onclick: () => goBack(box) }, "Change something");
-  const on = nextFor(HERE(), outs, total), next = on.length > 0 && el("p.next", {}, el("b", {}, "Next: "), on.map(([id, n, why]) => el("button.lnk", { type: "button", onclick: (e) => pass(base + id + "/", outs, e.currentTarget) }, why ? `${n} (${why})` : n)));
+  const on = from?.say ? [] : nextFor(HERE(), outs, total), next = // in a whole task the list says what is next: these would lead away from it
+    on.length > 0 && el("p.next", {}, el("b", {}, "Next: "), on.map(([id, n, why]) => el("button.lnk", { type: "button", onclick: (e) => pass(base + id + "/", outs, e.currentTarget) }, why ? `${n} (${why})` : n)));
   const dl = el("button.btn" + (back || o.miss ? ".ghost" : ""), { type: "button", onclick: async () => {
     if (one) download(outs[0].blob, outs[0].name); else { const all = outs.map((x) => ({ ...x })); dl.disabled = true; try { const z = await zipAll(all, (o.zip || stem(outs[0].name) + "-files") + ".zip"); download(z.blob, z.name); wasSaved(all); } catch (e) { return toast(errorText(e)); } finally { dl.disabled = false; } }
     if (one) wasSaved(outs); took.say?.(dl);

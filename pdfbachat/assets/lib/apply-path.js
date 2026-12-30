@@ -111,12 +111,20 @@ export function path(o) {
     })), el("p.small", {}, "Files you add stay on this device. They wait on the desk of this site for an hour after you last used them here, so you can leave and come back."), pick);
     return box;
   }
+  /** For the bar that stays at the bottom: which step is next, and the one button that does it. null: every step is done. */
+  function next() {
+    const s = all.find((x) => !ok(x)); if (!s) return null; const say = [`Step ${all.indexOf(s) + 1} of ${all.length}`, `: ${low(NAME[s])}`], b = box.querySelector(".ap-now .btn:not(.ghost)"); if (b) return { say, t: b.textContent, run: () => b.click() };
+    const r = s === "collect" ? named().find((x) => !x.have) : ["check", "join"].includes(s) && withFile().length ? null : up().find((x) => !of(x).length), at = r && document.querySelector(`[data-k="${r.k}"]`);
+    if (!r) return NO[s] ? { say, t: "Go on without this step", run: () => mark(s, "skip", 1) } : { say, t: "Add a paper", run: () => document.querySelector(".ap-add").click() };
+    if (r.take) return { say, t: "Show what is not ticked", run: () => { at.scrollIntoView({ block: "center" }); at.querySelector("input").focus({ preventScroll: true }); } };
+    return { say, t: `Add: ${low(r.name.trim())}`, run: () => { at.scrollIntoView({ block: "center" }); at.querySelector(".ap-in .lnk").click(); } };
+  }
   /** From pb-apply and the desk. saved: the entry with k "~". */
   async function load(saved) {
     P.f = keys(saved?.f); P.did = flags(saved?.did); P.skip = flags(saved?.skip); P.seen = saved?.seen; unpack(S, saved?.out); const l = [P, S, ...o.rows()]; if (!l.some((r) => r.f.length)) return;
     try { for (const [k, f] of await desk.all()) store.set(k, f); } catch { /* storage is blocked */ } lost = 0; for (const r of l) { const had = r.f.length; r.f = r.f.filter((k) => store.has(k)); lost += had - r.f.length; }
   }
-  return { card, draw, load, take, show, entry: () => { const v = { ...pack(P), ...(Object.keys(P.skip).length && { skip: P.skip }), ...(S.did.shop && { out: pack(S) }) }; return Object.keys(v).length ? { k: "~", ...v } : null; } };
+  return { card, draw, next, load, take, show, entry: () => { const v = { ...pack(P), ...(Object.keys(P.skip).length && { skip: P.skip }), ...(S.did.shop && { out: pack(S) }) }; return Object.keys(v).length ? { k: "~", ...v } : null; } };
 }
 const keys = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === "string" && x.startsWith("desk:")) : []), flags = (v) => (v && typeof v === "object" && !Array.isArray(v) ? { ...v } : {});
 /** What is kept of the files of one paper: where they wait and what was done to them. */

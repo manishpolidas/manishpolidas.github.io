@@ -16,7 +16,7 @@ const kb = (r) => (n(r.min) && n(r.max) ? `${n(r.min)} to ${n(r.max)}\u00a0${r.u
 const spec = (r) => [UP(r.type), kb(r), px(r)].filter(Boolean).join(", ");
 
 async function mount(root) {
-  let F = null, W = null, rows = [], told = false, wide = null, back = "";
+  let F = null, W = null, rows = [], told = false, wide = null, back = "", more = false; // more: the papers only some people need are unfolded
   const pick = el("div.plate.work.ap"), list = el("div.plate.work.ap", { hidden: true }); root.append(pick, list);
   const all = [...FORMS, OWN];
 
@@ -37,11 +37,11 @@ async function mount(root) {
   function choose(back) {
     F = W = null; list.hidden = true; pick.hidden = false; const v = read();
     const b = (f) => { const c = v[f.id]?.filter?.((x) => x.have).length; return el("li", {}, el("button.ap-b", { type: "button", "data-ap": f.id, onclick: () => open(f, true) }, el("b", {}, f.name), el("span", {}, f.sub), c > 0 && el("em", {}, `${c} ticked`))); };
-    put(pick, el("section.step", {}, el("h2", {}, "What are you applying for?"), el("p.small", {}, "The general lists are for any country. The others are for India. ", el("button.lnk", { type: "button", onclick: () => open(OWN, true) }, "Make my own list")), el("div.ap-gs", {}, [...[...new Set(FORMS.map((f) => f.group))].map((g) => [g, FORMS.filter((f) => f.group === g)]), ["Not in the list", [OWN]]].map(([g, l]) => el("div", {}, el("h3.ap-g", {}, g), el("ul.ap-p", {}, l.map(b)))))));
+    put(pick, el("section.step", {}, el("h2", {}, "What are you applying for?"), el("p.small.ap-intro", {}, "The first six are for any country. The lists marked India follow the official rules there. ", el("button.lnk", { type: "button", onclick: () => open(OWN, true) }, "Make my own list")), el("div.ap-gs", {}, [...[...new Set(FORMS.map((f) => f.group))].map((g) => [g, FORMS.filter((f) => f.group === g)]), ["Not in the list", [OWN]]].map(([g, l]) => el("div", {}, el("h3.ap-g", {}, g), el("ul.ap-p", {}, l.map(b)))))));
     if (back) pick.querySelector(`[data-ap="${back}"]`)?.focus();
   }
   async function open(f, go) {
-    F = f; wide = null; W = null; const was = load(); if (F.steps) { const w = W = path({ ...F, rows: () => rows, kept, keep, draw, form, hand, ask }); await w.load(was); if (W !== w) return; }
+    F = f; wide = null; more = false; W = null; const was = load(); if (F.steps) { const w = W = path({ ...F, rows: () => rows, kept, keep, draw, form, hand, ask }); await w.load(was); if (W !== w) return; }
     if (!rows.length) rows.push(fresh()); draw(); pick.hidden = true; list.hidden = false;
     if (go) { history.pushState(null, "", "#" + f.id); const h = list.querySelector("h2"); h.focus({ preventScroll: true }); list.scrollIntoView({ block: "start" }); }
   }
@@ -68,8 +68,10 @@ async function mount(root) {
   function foot() {
     const k = kept().filter((r) => r.name.trim()), have = k.filter((r) => r.have).length, up = files();
     sum.textContent = !k.length ? "Give your papers a name first." : have === k.length ? "All of them are ready." : `${have} of ${k.length} ready`; top.textContent = k.length ? sum.textContent : "";
-    if (W) W.draw(); put(acts, !W && up.length > 0 && el("button.btn", { type: "button", onclick: () => pack(up) }, `Next: add your ${up.length === 1 ? "file" : `${up.length} files`}`), k.length > 0 && button("Copy the list", async () => toast(await copy(words()) ? "The list is copied." : "This browser did not allow copying."), W || up.length ? ".ghost" : ""), !W && up.length > 0 && el("p.ap-next", {}, `Each file gets the right type and size. You can leave some empty.${up.some((r) => px(r)) ? " Pictures with pixels in the list: use the Fit button beside them first, then add the result on the next page." : ""}`));
+    if (W) { W.draw(); const x = W.next(); acts.parentNode.hidden = !x; if (x) { put(sum, x.say[0], el("span", {}, x.say[1])); put(acts, button(x.t, x.run, "")); } return; }
+    put(acts, up.length > 0 && el("button.btn", { type: "button", onclick: () => pack(up) }, `Next: add your ${up.length === 1 ? "file" : `${up.length} files`}`), k.length > 0 && button("Copy the list", copied, up.length ? ".ghost" : ""), up.length > 0 && el("p.ap-next", {}, `Each file gets the right type and size. You can leave some empty.${up.some((r) => px(r)) ? " Pictures with pixels in the list: use the Fit button beside them first, then add the result on the next page." : ""}`));
   }
+  const copied = async () => toast(await copy(words()) ? "The list is copied." : "This browser did not allow copying.");
   const words = () => [F === OWN ? "Papers for my application" : `Papers for: ${F.name}`, "", ...kept().filter((r) => r.name.trim()).map((r) => `${r.have ? "[x]" : "[ ]"} ${r.name.trim()}${r.pick ? `: ${r.pick}` : ""}${r.take ? "" : ` (${kb(r) || px(r) ? spec(r) : UP(r.type)})`}`), ...(F.url ? ["", `Official site: ${F.url}`, `Rules read on ${day(F.checked)}`] : [])].join("\n");
   /** The lines travel in the part of the address that is never sent to a server. */
   const send = (id, v) => { location.href = `${BASE()}${id}/#form=${encodeURIComponent(JSON.stringify(v))}`; };
@@ -82,14 +84,14 @@ async function mount(root) {
   const hand = (up, files) => ({ name: F === OWN ? "My application" : F.name, lines: up.map((r) => ({ ...(files && { k: r.k, n: files(r) }), name: r.pick || r.name.trim(), type: r.type, size: n(r.max) ? String(n(r.max)) : "", unit: r.unit, low: n(r.min) ? n(r.min) * (r.unit === "MB" ? 1e6 : 1e3) : 0 })) });
   const form = (r) => { const k = r.unit === "MB" ? 1000 : 1; return { ...(/signature/i.test(r.name) && { sign: 1 }), name: r.name.trim(), of: F === OWN ? "" : F.name, w: n(r.w), h: n(r.h), unit: "px", min: n(r.min) && n(r.min) * k, max: n(r.max) && n(r.max) * k, type: r.type }; }, fitter = (r) => send("photo-fitter", form(r));
   function draw() {
-    sum = el("p.ap-sum", { role: "status" }); acts = el("div.acts"); top = el("span"); const gone = rows.filter((r) => r.gone).length;
+    sum = el("p.ap-sum", W ? {} : { role: "status" }); acts = el("div.acts"); top = el("span"); const gone = rows.filter((r) => r.gone).length;
     put(list, ...[el("section.step", {}, el("p.ap-back", {}, el("button.lnk", { type: "button", onclick: () => { const id = F.id; history.pushState(null, "", location.pathname + location.search); choose(id); } }, "Choose another application")), el("h2", { tabindex: "-1" }, F.name),
       F.url ? el("p", {}, el("b", {}, F.how === "carry" ? "You take these papers with you." : "You upload these files."), ` Rules read on ${day(F.checked)}. `, el("a", { href: "#", onclick: (e) => { e.preventDefault(); const x = list.querySelector(".ap-src"); x.scrollIntoView({ block: "center" }); x.focus({ preventScroll: true }); } }, "Official rules")) : F.steps ? el("p", {}, el("b", {}, "A general list, not an official one."), " ", F.say || "Your own notice or form decides. Take off what it does not ask for, add what is missing, and type its sizes with “Change size”.") : el("p", {}, "Add each paper the form asks for, with its type and size."),
-      ...(F.top || []).map((t) => el("p.note", {}, t)), el("p.ap-how", {}, el("b", {}, "Tick each paper you have ready."), top, W && el("button.lnk", { type: "button", onclick: W.show }, "Go to your steps")), el("ul.ap-l", {}, kept().map(card)),
-      rows.some(waits) && el("div.ap-o", {}, el("h3", {}, "Do any of these apply to you?"), el("ul", {}, rows.filter(waits).map((r) => el("li", {}, el("div", {}, el("b", {}, r.name), el("p", {}, r.why)), button("Add it", () => { r.on = true; keep(); draw(); list.querySelector(`[data-k="${r.k}"] input`).focus(); }, ".ghost.small", { "aria-label": `Add ${r.name} to my list` }))))),
-      el("p.acts", {}, el("button.btn.ghost.small.ap-add", { type: "button", onclick: () => { rows.push(fresh()); draw(); list.querySelector(".ap-l>li:last-child .ap-e input").focus(); } }, "Add a paper"), gone > 0 && button(`Bring back ${gone === 1 ? "the paper" : `${gone} papers`} you took off`, () => { for (const r of rows) r.gone = false; keep(); draw(); })),
+      ...(F.top || []).map((t) => el("p.note", {}, t)), el("p.ap-how", {}, el("b", {}, "Tick each paper you have ready."), top), el("ul.ap-l", {}, kept().map(card)),
+      rows.some(waits) && el(W ? "details.ap-o" : "div.ap-o", W ? { open: more, ontoggle: (e) => (more = e.target.open) } : {}, W ? el("summary", {}, "Do any of these apply to you?", el("small", {}, plural(rows.filter(waits).length, "more paper"))) : el("h3", {}, "Do any of these apply to you?"), el("ul", {}, rows.filter(waits).map((r) => el("li", {}, el("div", {}, el("b", {}, r.name), el("p", {}, r.why)), button("Add it", () => { r.on = true; keep(); draw(); list.querySelector(`[data-k="${r.k}"] input`).focus(); }, ".ghost.small", { "aria-label": `Add ${r.name} to my list` }))))),
+      el("p.acts", {}, el("button.btn.ghost.small.ap-add", { type: "button", onclick: () => { rows.push(fresh()); draw(); list.querySelector(".ap-l>li:last-child .ap-e input").focus(); } }, "Add a paper"), gone > 0 && button(`Bring back ${gone === 1 ? "the paper" : `${gone} papers`} you took off`, () => { for (const r of rows) r.gone = false; keep(); draw(); }), W && button("Copy the list", copied)),
       F.url && el("div.ap-src", { tabindex: "-1" }, el("h3", {}, "Where the rules come from"), el("p", {}, `${F.from}, read on ${day(F.checked)}. ${Date.now() - new Date(F.checked) > OLD ? "That is a while ago. " : ""}Rules change, so look at the official page before you apply.`), ...(F.notes || []).map((t) => el("p", {}, t)), el("p.acts", {}, el("a.btn.ghost.small", { href: F.doc, target: "_blank", rel: "noopener noreferrer" }, "Read the rules"), el("a.btn.ghost.small", { href: F.url, target: "_blank", rel: "noopener noreferrer" }, "Open the official site"))),
-      el("p.small", {}, "Your ticks and changes stay in this browser. This list cannot tell if an office will accept a paper.")), W ? W.draw() : null, el("section.step.run", {}, sum, acts)].filter(Boolean)); foot();
+      el("p.small", {}, "Your ticks and changes stay in this browser. This list cannot tell if an office will accept a paper.")), W ? W.draw() : null, el("section.step.run" + (W ? ".ap-bar" : ""), {}, W ? el("div.ap-bs", {}, sum, el("button.lnk", { type: "button", onclick: W.show }, "All steps")) : sum, acts)].filter(Boolean)); foot();
   }
 
   /** #job, or #job!limit.photo.sign when a tool sends files back: see take() in apply-path.js. */

@@ -90,7 +90,7 @@ async function mount(root, tool, all) {
   function fresh() { const s = res.sig(); if (!running && P.sig && P.sig !== s) { P.clear(); P.set(files, joins()); m.box.hidden = true; face(); } T.draw(steps.length > 0 && late() < 0 && !P.on && !P.begun, s); } // a try is for before the run
   function tell() {
     if (!steps.length) return; const g = gives(steps); const cond = steps.some((s) => s.only()); got.textContent = `You get: ${g}.`;
-    how.replaceChildren(...[["Files it takes", "PDF, Word, Excel, PowerPoint, pictures, text, CSV, web pages, Markdown and EPUB. All but PDF are turned into PDF first."], ["What is done, in this order", steps.map((s) => withOnly(nm(s.id), s.only())).join(", then ") + "."], ["What comes out", `${g[0].toUpperCase() + g.slice(1)}.${steps.some((s) => (s.id === "ocr-pdf" && s.f.val.txt) || (s.id === "pdf-to-markdown" && s.f.val.pics)) ? " The extra files you ticked in a step come with it." : ""}${cond ? " A file that skips a step comes out without it." : ""} More than one file can be saved together as a ZIP.`], ...(cond ? [["If a file does not fit an “Only if”", `It skips that step and goes on as it is. The list says which step and why.${steps.some((s) => s.id === "protect-pdf" && s.only()) ? " A file that skips the lock is not locked, and that is said in red." : ""}`]] : []), ["Your own files", "They stay as they are. You get new copies."], ["If a step fails", "The other files go on, and you see why it failed. What the steps before it made can still be saved."]].map(([h, p]) => el("p.small", {}, el("b", {}, h + ": "), p)));
+    how.replaceChildren(...[["Files it takes", "PDF, Word, Excel, PowerPoint, pictures, text, CSV, web pages, Markdown and EPUB. All but PDF are turned into PDF first."], ["What is done, in this order", steps.map((s) => withOnly(nm(s.id), s.only())).join(", then ") + "."], ["What comes out", `${g[0].toUpperCase() + g.slice(1)}.${steps.some((s) => (s.id === "ocr-pdf" && s.f.val.txt) || (s.id === "pdf-to-markdown" && s.f.val.pics)) ? " The extra files you ticked in a step come with it." : ""}${cond ? " A file that skips a step comes out without it." : ""} More than one file can be saved together as a ZIP.`], ...(cond ? [["If a file does not fit an “Only if”", `It skips that step and goes on as it is. The list says which step and why.${steps.some((s) => s.id === "protect-pdf" && s.only()) ? " A file that skips the lock is not locked, and that is said in bold." : ""}`]] : []), ["Your own files", "They stay as they are. You get new copies."], ["If a step fails", "The other files go on, and you see why it failed. What the steps before it made can still be saved."]].map(([h, p]) => el("p.small", {}, el("b", {}, h + ": "), p)));
   }
   const face = () => {
     const bad = P.count("fail"), todo = P.count("wait"), cont = !P.whole && P.begun && P.sig === res.sig(); go.disabled = running || !steps.length || !files.length || late() >= 0; go.hidden = P.on; hold.hidden = !P.on; hold.textContent = paused ? "Go on" : "Pause"; hold.classList.toggle("ys-main", paused);
@@ -179,12 +179,12 @@ async function mount(root, tool, all) {
   /** Steps that were skipped after the files were put together: said at the file, or below the result for one made of several. */
   function leftOut(step, outs, no, all, who, notes) {
     const lanes = new Map(); for (const x of no) { const l = who.get(x.x) || [], k = l.length === 1 ? l[0] : null; lanes.has(k) ? lanes.get(k).push(x) : lanes.set(k, [x]); }
-    for (const [l, xs] of lanes) { if (!l) { for (const x of xs) notes.push(`${x.name}: ${skipped(step.name, [x], 1)}.`); continue; } const t = skipped(step.name, xs, all.filter((x) => who.get(x)?.length === 1 && who.get(x)[0] === l).length); l.late.push(t); if (JOINS.test(step.id)) l.apart = true; if (step.id === "protect-pdf" && outs.some((o) => o.bare && who.get(o)?.[0] === l)) l.bareLate = t; }
+    for (const [l, xs] of lanes) { if (!l) { for (const x of xs) notes.push(`${x.name}: ${skipped(step.name, [{ ...x, as: "" }], 1)}.`); continue; } const t = skipped(step.name, xs, all.filter((x) => who.get(x)?.length === 1 && who.get(x)[0] === l).length); l.late.push(t); if (step.id === "compress-pdf") l.fat = true; if (JOINS.test(step.id)) l.apart = true; if (step.id === "protect-pdf" && outs.some((o) => o.bare && who.get(o)?.[0] === l)) l.bareLate = t; }
   }
-  /** What the head of the result has to say when a lock was not put on or nothing was done: {warn}, or nothing. */
-  function open(outs) {
-    const n = outs.filter((o) => o.bare).length, m = outs.length; if (n) return { warn: m === 1 ? "This file is not locked" : n === m ? `None of these ${m} files are locked` : `${n} of ${m} files ${n === 1 ? "is" : "are"} not locked` };
-    return m && outs.every((o) => o.keep) ? { warn: "Nothing was changed: every step was skipped" } : {};
+  /** What the head of the result has to say when a lock was not put on or nothing was done: {warn}, or nothing. steps: how many there were. */
+  function open(outs, steps) {
+    const n = outs.some((o) => o.bare) ? outs.filter((o) => o.bare || !/\.pdf$/i.test(o.name)).length : 0, m = outs.length; if (n) return { warn: m === 1 ? "This file is not locked" : n === m ? `None of these ${m} files are locked` : `${n} of ${m} files ${n === 1 ? "is" : "are"} not locked` };
+    return m && outs.every((o) => o.keep) ? { warn: "Nothing was changed: every step was skipped" } : m && outs.every((o) => o.miss === steps) ? { warn: "Every step was skipped", before: 0 } : {};
   }
   /** Runs what is not done yet. only: the files that failed. */
   async function run({ only } = {}) {
@@ -200,9 +200,9 @@ async function mount(root, tool, all) {
     try {
       set(0, "Working…");
       for (let l; (l = next()); k++) {
-        const i = files.indexOf(l.f), many = files.length > 1, mine = [], c = { from: 0, nth: i + 1, of: files.length, notes: mine, gate, taken: (s) => [...got[s]].filter(([x]) => x !== l).flatMap(([, o]) => o), made: (s, o, no, all) => { got[s].set(l, o.map((x) => ({ name: x.name }))); if (!no.length) return; const t = skipped(list[s].name, no, all.length); l.skips.push(t); if (o.some((x) => x.bare)) l.bare = t; },
+        const i = files.indexOf(l.f), many = files.length > 1, mine = [], c = { from: 0, nth: i + 1, of: files.length, notes: mine, gate, taken: (s) => [...got[s]].filter(([x]) => x !== l).flatMap(([, o]) => o), made: (s, o, no, all) => { got[s].set(l, o.map((x) => ({ name: x.name }))); if (!no.length) return; const t = skipped(list[s].name, no, all.length); l.skips.push(t); if (list[s].id === "compress-pdf") l.fat = true; if (o.some((x) => x.bare)) l.bare = t; },
           say(s, p, t) { if (l.st !== "work") return; const all = total(), what = `${list[s].name}${t ? ": " + t : ""}`; l.say = `Working: step ${s + 1} of ${list.length}, ${list[s].name}`; P.paint(l); set((k + (s + p) / first.length) / all, many ? `File ${i + 1} of ${files.length}: ${what}` : `Step ${s + 1}, ${what}`, many ? (k + 1) / all : undefined); } };
-        l.st = "work"; l.say = "Working"; l.safe = null; l.skips = []; l.bare = ""; P.paint(l); cur = l;
+        l.st = "work"; l.say = "Working"; l.safe = null; l.skips = []; l.bare = ""; l.fat = false; P.paint(l); cur = l;
         try {
           await gate(); let fs = [l.f]; if (!l.f.pdf) { const say = `Turning ${l.f.name} into PDF`; l.say = "Turning it into PDF"; P.paint(l); set(k / total(), say); const r = await asPdf(await awake(l.f), () => set(share, say)); if (r.note) mine.push(r.note); fs = r.outs || r; }
           l.outs = await through(fs, first, c); if (!l.outs.length || (at >= 0 && !l.outs.some((x) => x.pdf || /\.pdf$/i.test(x.name)))) throw new UserError("Nothing was left to work on.");
@@ -217,12 +217,12 @@ async function mount(root, tool, all) {
         let outs = good.flatMap((l) => l.outs); const word = good.flatMap((l) => (l.note ? [l.note] : []));
         if (last.length) {
           P.tail = ""; for (const l of good) { l.late = []; l.apart = false; l.bareLate = ""; } const isPdf = (x) => x.pdf || /\.pdf$/i.test(x.name), side = outs.filter((x) => !isPdf(x)), pdfs = outs.filter(isPdf), who = new Map(good.flatMap((l) => l.outs.map((o) => [o, [l]]))), c = { from: at, nth: 1, of: 1, notes, gate, who, made: (s, o, no, all) => leftOut(last[s], o, no, all, who, notes), say(s, p, t) { set((k + s + p) / (k + last.length), `Step ${at + s + 1}, ${last[s].name}${t ? ": " + t : ""}`); } };
-          try { outs = [...(await through(pdfs, last, c)), ...side]; } catch (e) { safe = c.safe ? { ...c.safe, outs: [...c.safe.outs, ...side] } : first.length ? { outs, n: at, name: list[at - 1].name } : null; throw e; } P.tail = "done";
+          try { outs = [...(await through(pdfs, last, c)), ...side]; } catch (e) { safe = c.safe ? { ...c.safe, outs: [...c.safe.outs, ...side] } : first.length ? { outs, n: at, name: list[at - 1].name } : null; throw e; } for (const l of good) l.apart &&= outs.some((o) => !side.includes(o) && who.get(o)?.length === 1 && who.get(o)[0] === l); P.tail = "done"; // a later step may have put it together after all
           if (bad.length) notes.push(`Left out: ${bad.map((l) => l.f.name).join(", ")}.`);
         }
-        m.done(); const a = document.activeElement, one = new Set(word).size === 1 && word.length === good.length; if (word.length && !(one && files.length > 1)) notes.unshift(files.length === 1 ? word[0] : "Some files have a note in the list above.");
-        const no = P.skipped; if (no) notes.push(files.length === 1 ? `${[...(good[0].skips || []), ...(good[0].late || [])].join(". ")}.` : `${plural(no, "file")} skipped a step: see the list above.`);
-        results(res, outs, { ...open(outs), before: size0, note: [...new Set(notes)].join(" "), zip: "workflow", ...(!last.length && bad.length && { left: bad.map((l) => ({ name: l.f.name, text: l.why })) }) });
+        m.done(); const no = P.skipped, a = document.activeElement, one = new Set(word).size === 1 && word.length === good.length; if (word.length && !(files.length > 1 && (one || no))) notes.unshift(files.length === 1 ? word[0] : "Some files have a note in the list above.");
+        if (no) notes.push(files.length === 1 ? `${[...(good[0].skips || []), ...(good[0].late || [])].join(". ")}.` : `${plural(no, "file")} skipped a step: see the list above.`);
+        results(res, outs, { before: good[0].fat ? 0 : size0, ...open(outs, list.length), note: [...new Set(notes)].join(" "), zip: "workflow", ...(!last.length && bad.length && { left: bad.map((l) => ({ name: l.f.name, text: l.why })) }) });
         if (!a || a === document.body || a === go || a === hold || line.contains(a)) res.focus({ preventScroll: true });
       }
     } catch (e) {

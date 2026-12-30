@@ -39,6 +39,7 @@ async function fits(s, x, step, say) {
 /** A file that skipped a step. One that no step has touched yet is given back as it came, byte for byte. */
 async function kept(x, s) {
   let o = x; if (!x.blob) { let b; try { b = x.wasLocked && x.file ? await x.file.arrayBuffer() : (await awake(x)).bytes; } catch (e) { throw e instanceof UserError ? e : new UserError(`“${x.name}” could not be read again. If it was moved or changed, remove it here and add it once more.`); } o = { name: x.name, named: x.named, keep: x, blob: new Blob([b], { type: "application/pdf" }) }; }
+  o = { ...o, miss: (x.miss || 0) + 1 }; // miss: how many steps it has skipped, as long as none was done
   return s.id !== "protect-pdf" ? o : { ...o, bare: !o.keep?.wasLocked, note: [o.note, o.keep?.wasLocked ? "still has the lock it came with" : "not locked"].filter(Boolean).join(" · ") };
 }
 
@@ -48,7 +49,7 @@ export async function through(cur, steps, c) {
   if (!steps.length) return cur; const side = [];
   for (const [i, s] of steps.entries()) {
     await c.gate?.(); c.say?.(i, 0, ""); const join = JOINS.test(s.id), most = join ? 1 : cur.length, spot = cur.map(() => []), skips = [], who = c.who, open = new Map(); let outs = [];
-    const skip = async (x, why) => { const o = await kept(x, s); who?.set(o, who.get(x)); spot[cur.indexOf(x)] = [o]; skips.push({ x, name: x.name, why: s.id === "protect-pdf" && o.keep?.wasLocked ? why + ", and it still has the lock it came with" : why }); }, fit = async (x) => { const { why, f } = await fits(s, x, c.from + i, (t) => c.say?.(i, 0, t)); if (f && !why) open.set(x, f); return why; };
+    const skip = async (x, why) => { const o = await kept(x, s); who?.set(o, who.get(x)); spot[cur.indexOf(x)] = [o]; skips.push({ x, name: x.name, as: s.only.if === "name" && x.blob && !x.keep ? x.name : "", why: s.id === "protect-pdf" && o.keep?.wasLocked ? why + ", and it still has the lock it came with" : why }); }, fit = async (x) => { const { why, f } = await fits(s, x, c.from + i, (t) => c.say?.(i, 0, t)); if (f && !why) open.set(x, f); return why; };
     for (let g = 0; g < most; g++) {
       let use = join ? cur : [cur[g]]; if (s.only) { const no = []; for (const x of use) { const why = await fit(x); if (why) { await skip(x, why); no.push(x); } } use = use.filter((x) => !no.includes(x)); if (s.id === "merge" && use.length === 1 && no.length) { await skip(use[0], "no other file fits the condition"); use = []; } outs = spot.flat(); if (!use.length) continue; }
       const fs = []; for (const x of use) fs.push(open.get(x) || (await ready(x))); open.clear(); let r;
@@ -99,13 +100,13 @@ export function board(o) {
   const lanes = new Map(), sum = el("p.ys-sum", { role: "status", hidden: true }); let files = [], joins = false, was = "";
   const laneOf = (f) => { let l = lanes.get(f); if (!l) lanes.set(f, (l = { f, st: "wait" })); return l; };
   const what = (l) => (l.outs.length === 1 ? `${l.outs[0].name}, ${size(l.outs[0].blob.size)}` : `${plural(l.outs.length, "file")}, ${size(l.outs.reduce((a, x) => a + x.blob.size, 0))}`), made = (l) => !!l.outs?.length && l.outs.every((x) => x.blob);
-  const words = (l) => l.st === "work" ? l.say || "Working" : l.st === "done" ? (joins ? (api.tail === "done" ? (l.apart ? "Done by itself" : "Put together") : "Ready to be put together") : (l.outs.every((x) => x.keep) ? "Unchanged: " : "Done: ") + what(l)) + left(l).map((t) => ". " + t).join("") + own(l) : l.st === "fail" ? "Failed. " + l.why : api.on ? "Waiting" : l.held ? "Not done yet" : l.f.pages ? plural(l.f.pages, "page") : "Turned into PDF first";
+  const words = (l) => l.st === "work" ? l.say || "Working" : l.st === "done" ? [(joins ? (api.tail === "done" ? (l.apart ? "Done by itself" : "Put together") : "Ready to be put together") : (l.outs.every((x) => x.keep) ? "Unchanged: " : "Done: ") + what(l)), ...left(l).map((t) => t + "."), ...own(l)].map((t, i, a) => (i || a.length < 2 ? t : t + ".")).join("\n") : l.st === "fail" ? "Failed. " + l.why : api.on ? "Waiting" : l.held ? "Not done yet" : l.f.pages ? plural(l.f.pages, "page") : "Turned into PDF first";
   const left = (l) => [...(l.skips || []), ...((api.tail === "done" && l.late) || [])].filter((t) => !open(l).includes(t)), open = (l) => [l.bare, api.tail === "done" && l.bareLate].filter(Boolean); // open: the words about a lock that was not put on
-  const less = (s) => s.replace(/: \d[\d,]* (\p{L}+?)s? (?=\p{L})/u, ": $1s "), own = (l) => { const n = (l.notes || []).filter((s) => !api.same.has(less(s))); return n.length ? ". " + n.join(" ") : ""; };
+  const less = (s) => s.replace(/: \d[\d,]* (\p{L}+?)s? (?=\p{L})/u, ": $1s "), own = (l) => (l.notes || []).filter((s) => !api.same.has(less(s)));
   function row(l) {
-    const li = el("li"), say = el("i"), warn = el("i.bad", { hidden: true }), acts = el("span.ys-acts"), x = el("button.ib", { type: "button", "aria-label": "Remove " + l.f.name, onclick: () => o.remove(l.f) }, "×"); li.append(el("span", {}, el("b", { dir: "auto" }, l.f.name), say, warn), acts, x); let st = "";
+    const li = el("li"), say = el("i"), warn = el("i.ys-open", { hidden: true }), acts = el("span.ys-acts"), x = el("button.ib", { type: "button", "aria-label": "Remove " + l.f.name, onclick: () => o.remove(l.f) }, "×"); li.append(el("span", {}, el("b", { dir: "auto" }, l.f.name), say, warn), acts, x); let st = "";
     l.paint = () => {
-      const t = words(l); if (say.textContent !== t) say.textContent = t; const no = l.st === "done" && open(l).length ? `Not locked. ${open(l).join(". ")}.` : ""; if (warn.textContent !== no) { warn.textContent = no; warn.hidden = !no; } x.disabled = l.st === "work" || (api.on && l.st !== "wait"); if (st === l.st) return; st = l.st; li.className = "ys-" + l.st; say.className = l.st === "fail" ? "bad" : "";
+      const t = words(l); if (say.textContent !== t) say.textContent = t; const no = l.st === "done" && open(l).length ? `Not locked. ${open(l).join(".\n")}.` : ""; if (warn.textContent !== no) { warn.textContent = no; warn.hidden = !no; } x.disabled = l.st === "work" || (api.on && l.st !== "wait"); if (st === l.st) return; st = l.st; li.className = "ys-" + l.st; say.className = l.st === "fail" ? "bad" : "";
       const get = l.st === "done" && made(l) ? [joins ? "Download this part" : "Download", l.outs] : l.st === "fail" && l.safe?.outs.length ? [`Download up to step ${l.safe.n}`, l.safe.outs] : null;
       acts.replaceChildren(...(l.st === "fail" && l.e?.choice ? [el("button.btn.ghost.small", { type: "button", "aria-label": `Change this step, for ${l.f.name}`, onclick: () => o.change(l.e, l.f) }, "Change this step")] : []), ...(get ? [el("button.btn.ghost.small", { type: "button", "aria-label": `${get[0]}: ${l.f.name}`, onclick: (e) => o.save(get[1], e.currentTarget) }, get[0])] : []));
     }; l.paint(); return li;
@@ -160,7 +161,7 @@ export function trial(o) {
       was = await show(file.pdf ? "Before the steps" : "As a PDF, before the steps", file.pdf ? [{ name: file.name, blob: new Blob([file.bytes], { type: "application/pdf" }) }] : cur);
       await through(cur, steps, { from: 0, nth: 1, of: 1, notes, say: (i, p, t) => { at = i; m.set((i + 1 + p) / total, `Step ${i + 1}, ${steps[i].name}: ${t}`.replace(/: $/, "")); }, async made(i, outs, skips, cur) {
         const t = `${i + 1}. ${steps[i].name}`, no = skips.length && skipped("This step was", skips, cur.length), bare = outs.some((o) => o.bare); if (skips.length < cur.length) was = await show(t, outs, was); else list.append(el("li", {}, el("div.ys-pic", {}, el("span", { "aria-hidden": "true" }, "Skipped")), el("span", {}, el("b", {}, t))));
-        if (no) list.lastChild.lastChild.append(el("i" + (bare ? ".bad" : ""), {}, `${bare ? "Not locked. " : ""}${no}.`));
+        if (no) list.lastChild.lastChild.append(el("i" + (bare ? ".ys-open" : ""), {}, `${bare ? "Not locked. " : ""}${no}.`));
       } });
       m.done(); end.textContent = [files.length > 1 || (files.length && !f) ? "That worked. Nothing was saved, and your files have not run yet." : "That worked. Nothing was saved.", steps.some((s) => s.id === "merge") && "With one file there is nothing to put together, so that step changes nothing here.", ...new Set(notes)].filter(Boolean).join(" ");
     } catch (e) { const off = m.stopping || e?.name === "Stopped"; if (!off) list.append(el("li", {}, el("div.ys-pic", {}, el("span", { "aria-hidden": "true" }, "×")), el("span", {}, el("b", {}, `${at + 1}. ${steps[at].name}`), el("i.bad", {}, errorText(e)), e.choice && el("button.btn.ghost.small", { type: "button", onclick: () => o.change(e, f) }, "Change this step")))); off ? m.fail(e, false) : m.fail(new UserError("The try ended at the step below."), false); }

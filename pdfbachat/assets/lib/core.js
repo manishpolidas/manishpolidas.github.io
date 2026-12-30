@@ -73,8 +73,16 @@ export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", 
 export const size = (n) => (n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(n < 10240 ? 1 : 0) + " KB" : (n / 1048576).toFixed(n < 104857600 ? 2 : 0) + " MB");
 export const stem = (n) => n.replace(/\.[^.]+$/, "") || "file";
 export const plural = (n, w) => `${n.toLocaleString("en-IN")} ${w}${n === 1 ? "" : "s"}`;
+/** A tab behind another one gets no frames, and its timers are held back. Work goes on there with messages instead. */
+const behind = () => typeof document !== "undefined" && document.hidden, soon = (f) => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); f(); }; c.port2.postMessage(0); };
+/** go() asks the browser for one frame: that comes in a tab behind another one too, or when the tab goes there meanwhile. */
+function framed(go) {
+  const raf = window.requestAnimationFrame;
+  window.requestAnimationFrame = (f) => { let done = false; const run = () => { if (done) return; done = true; document.removeEventListener("visibilitychange", hid); f(performance.now()); }, hid = () => behind() && soon(run); document.addEventListener("visibilitychange", hid); hid(); return raf.call(window, run); };
+  try { go(); } finally { window.requestAnimationFrame = raf; }
+}
 /** Lets the page breathe. In a job that is being stopped it throws. */
-export const tick = () => new Promise((r) => setTimeout(r)).then(check);
+export const tick = () => new Promise((r) => (behind() ? soon(r) : setTimeout(r))).then(check);
 export const uid = () => Math.random().toString(36).slice(2, 9);
 export class UserError extends Error {}
 export function download(blob, name) {
@@ -248,7 +256,7 @@ export async function render(jsPage, { scale = 1, width, height, max = 16e6, can
   const c = canvas || document.createElement("canvas");
   c.width = Math.max(1, Math.round(vp.width)); c.height = Math.max(1, Math.round(vp.height));
   const g = c.getContext("2d", { willReadFrequently: false });
-  const t = jsPage.render({ canvas: c, canvasContext: g, viewport: vp, background: bg, annotationMode: 1, ...(noText && { operationsFilter: (i, ol) => !(ol.fnArray[i] >= 44 && ol.fnArray[i] <= 47) }) });
+  const t = jsPage.render({ canvas: c, canvasContext: g, viewport: vp, background: bg, annotationMode: 1, ...(noText && { operationsFilter: (i, ol) => !(ol.fnArray[i] >= 44 && ol.fnArray[i] <= 47) }) }); t.onContinue = framed;
   try { await until(t.promise, () => t.cancel()); } catch (e) { if (stopping()) c.width = c.height = 0; throw e; }
   c.scale = s;
   return c;

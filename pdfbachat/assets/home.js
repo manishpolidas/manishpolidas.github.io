@@ -311,3 +311,5 @@ addEventListener("pageshow", (e) => { if (e.persisted) { drop(); quiet(async () 
 addEventListener("pb-tidy", () => quiet(() => sync()));
 addEventListener("storage", (e) => { if (e.key === "pb-desk") quiet(() => sync()); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) quiet(() => sync()); });
+
+window.pbUp = 1; document.getElementById("late")?.remove(); // ends the watch of build.mjs over a page that does not load

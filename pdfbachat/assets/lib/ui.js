@@ -159,10 +159,10 @@ const words = (accept) => { const l = [...new Set(accept.split(",").map((a) => {
 /** Drop zone. onfiles gets intake()'d files; locked PDFs have been asked about and opened. */
 export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small = false, raw = false }) {
   const inp = el("input.vh", { type: "file", accept, multiple: multi, "aria-label": label || "Choose files", tabindex: "-1" });
-  const err = el("p.bad", { hidden: true, role: "alert" }), fixes = el("div.fx-list", { role: "alert" }), strip = el("div.fx-strip");
+  const err = el("p.bad", { hidden: true, role: "alert" }), fixes = el("div.fx-list", { role: "alert" }), slow = el("div.small", { role: "status" }), strip = el("div.fx-strip");
   const lab = label || (multi ? "Choose files" : "Choose a file");
   const btn = el("button.btn", { type: "button", onclick: () => inp.click() }, lab);
-  const box = el("div.drop" + (small ? ".small" : ""), { onclick: (e) => { if (e.target === box) inp.click(); } }, inp, btn, el("p", {}, small ? "or drop them here" : `or drop ${multi ? "them" : "it"} here, or paste. Files stay on this device.`), err, fixes);
+  const box = el("div.drop" + (small ? ".small" : ""), { onclick: (e) => { if (e.target === box) inp.click(); } }, inp, btn, el("p", {}, small ? "or drop them here" : `or drop ${multi ? "them" : "it"} here, or paste. Files stay on this device.`), slow, err, fixes);
   const ok = (f) => takesKind(accept, f), want = words(accept.replace(/, *\.hei[cf]\b/g, ""));
   const trail = () => { if (known) vers().then((V) => V?.line(api, !document.body.classList.contains("busy") ? [] : api.others ? api.others() : mine.map((x) => x.file), accept)); };
   let mine = []; // the files this page holds, for pages that do not say so themselves
@@ -171,14 +171,15 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
     err.hidden = true; fixes.replaceChildren(); strip.remove();
     const bad = fs.filter((f) => !ok(f)), rows = [], slots = [], locked = [], out = [], away = []; fs = fs.filter(ok);
     if (!multi && fs.length > 1) { toast(`This tool opens one file at a time, so only “${fs[0].name}” was opened.`); fs = fs.slice(0, 1); }
-    box.classList.add("busy"); btn.disabled = true; btn.textContent = "Opening…";
+    box.classList.add("busy"); btn.disabled = true; btn.textContent = "Opening…"; const still = () => { clearTimeout(still.t); still.t = setTimeout(() => (slow.textContent = "This is taking longer than usual. The file may be large, or the internet slow or gone. Your file is fine."), 12000); }; still();
     const held = () => (api.others ? api.others() : multi ? mine.map((x) => x.file) : []), had = held().length, unsaved = () => api.others || !used || !document.body.classList.contains("busy") ? "" : multi ? "The files that are open here can come back with you. Changes made on this page are not kept." : "What is open on this page is not kept. Save it first if you need it.";
     const fail = async (e, f, i) => { if (lost(e)) return void away.push([e, f]); const r = await (await help())?.remedy(e, { id: HERE(), file: f, mended: mended[f.name], ...along(held, 0, { multi, accept }) }).catch(() => null); out.push([i, r?.say || errorText(e), r?.label && r]); };
     if (bad.length) { const h = await help(); rows.push(...((await h?.wrongKind(bad, { id: HERE(), takes: ok, want }).catch(() => null)) || [{ say: `Left out ${bad.map((f) => "“" + f.name + "”").join(", ")}: this tool takes ${want}.` }])); }
     for (const [i, f] of fs.entries()) try {
-      if (fs.length > 2) btn.textContent = `Opening ${i + 1} of ${fs.length}…`;
+      if (fs.length > 2) { btn.textContent = `Opening ${i + 1} of ${fs.length}…`; slow.textContent = ""; still(); }
       slots[i] = raw ? { id: uid(), name: f.name, type: f.type, size: f.size, file: f } : await intake(f);
     } catch (e) { if (e.kind === "locked") locked.push({ i, f: e.locked }); else if (e.kind === "damaged" && api.takeDamaged) slots[i] = e.damaged; else await fail(e, f, i); }
+    clearTimeout(still.t); slow.textContent = "";
     // The whole batch is read first, so that one question does for all locked files.
     if (locked.length) {
       const test = async (x, pw) => { try { if (!(await tryKey(x.f, pw))) return false; slots[x.i] = x.f; } catch (e) { await fail(e, x.f.file, x.i); x.odd = true; return null; } };

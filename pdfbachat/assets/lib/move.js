@@ -6,6 +6,7 @@ import { $, el, size, plural, download, uid, UserError } from "./core.js";
 import { busy, dropzone, meter, toast } from "./ui.js";
 import { BLOCKED, NAMES, PLACE, hush, rows, shelf } from "./clean.js";
 import { inKb, ofPaper } from "./stored.js";
+import { BESIDE, isNone, join, tidy } from "./mine-more.js";
 
 const parse = (raw) => { try { return JSON.parse(raw); } catch { return undefined; } }, row = (x) => !!x && typeof x === "object" && !Array.isArray(x), arr = Array.isArray, J = JSON.stringify;
 const cap = (t) => t.replace(/^\p{L}/u, (c) => c.toUpperCase()), low = (t) => t.replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase()), and = (l) => (l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l.at(-1) : l[0] || "");
@@ -77,35 +78,43 @@ const PART = 1e8, HUGE = 2.8e8, isMine = (u) => u.id === "mine", KINDS = "id stu
 const kindOf = (t) => (typeof t === "string" && /^[\w.+-]+\/[\w.+-]+$/.test(t) && !/html|\+xml$|\/xml|xsl|script|^(multipart|message)\//i.test(t) ? t : "application/octet-stream");
 /** Reads the records, and trusts none of them. -> {lock, meta, by: Map id -> [details, file], odd: how many papers cannot be used}, or null when the first record is not sound */
 function papers(l) {
-  const all = new Map(l), m = all.get("meta"), by = new Map(), ids = new Set(l.map(([k]) => /^[df]:([\w-]{1,64})$/.exec(k)?.[1] || (k === "meta" || /^(t:|e:.*:\d+$)/.test(k) ? "" : k)).filter(Boolean)); let odd = 0; if (!l.length) return { lock: null, meta: null, by, odd };
+  const all = new Map(l), m = all.get("meta"), by = new Map(), more = [], ids = new Set(l.map(([k]) => /^[df]:([\w-]{1,64})$/.exec(k)?.[1] || (k === "meta" || /^(t:|e:.*:\d+$)/.test(k) ? "" : k)).filter(Boolean)); let odd = 0; if (!l.length) return { lock: null, meta: null, by, odd, more };
   if (!row(m) || m.v !== 1) return null; const c = m.lock ?? null; if (c && !(row(c) && Number.isInteger(c.n) && c.n >= 1e5 && c.n <= 3e6 && u8(c.salt, 8, 64) && u8(c.iv, 12, 16) && c.test instanceof ArrayBuffer && c.test.byteLength >= 16 && c.test.byteLength < 4096)) return null;
   const meta = { v: 1, lock: c && { n: c.n, salt: c.salt, iv: c.iv, test: c.test }, at: Number.isFinite(m.at) ? m.at : 0 }, shutOk = (x, b) => row(x) && u8(x.iv, 12, 16) && b;
   // What belongs to a paper beside its two records: the words for the search, and earlier versions. One that is not sound is left out.
   const beside = (id) => [...all].filter(([k]) => ofPaper(k, id) && /^[te]:/.test(k)).map(([k, x]) => [k, k[0] === "t" ? (c ? shutOk(x, x?.b instanceof ArrayBuffer) && { iv: x.iv, b: x.b } : row(x) && x.v === 1 && typeof x.h === "string" && arr(x.p) && x.p.every((s) => typeof s === "string") && arr(x.sc) && x.sc.every(Number.isInteger) && { v: 1, h: x.h, n: +x.n || 0, p: x.p, sc: x.sc, ...(typeof x.oc === "string" && { oc: x.oc }), ...(x.cut === true && { cut: true }) })
     : row(x) && (c ? shutOk(x.d, x.d?.b instanceof ArrayBuffer) && shutOk(x.f, x.f?.b instanceof Blob) && { d: { iv: x.d.iv, b: x.d.b }, f: { iv: x.f.iv, b: x.f.b } } : row(x.d) && typeof x.d.name === "string" && x.f instanceof Blob && { d: Object.fromEntries(Object.entries(x.d).filter(([, y]) => ["string", "number"].includes(typeof y))), f: x.f.slice(0, x.f.size, kindOf(x.f.type)) })]).filter(([, x]) => x);
+  // Groups and periods stand beside all papers. With a password they are locked, so they are carried as they are.
+  for (const [k, x] of all) if (BESIDE.test(k)) { const t = row(x) && !c && tidy(x.d); if (c ? row(x) && shutOk(x.d, x.d?.b instanceof ArrayBuffer) && shutOk(x.f, x.f?.b instanceof Blob) : t && !isNone(t)) more.push([k, c ? { d: { iv: x.d.iv, b: x.d.b }, f: { iv: x.f.iv, b: x.f.b } } : { d: t, f: new Blob([]) }]); }
   for (const id of ids) {
     const d = all.get("d:" + id), f = all.get("f:" + id);
     if (c) { if (shutOk(d, d?.b instanceof ArrayBuffer) && shutOk(f, f?.b instanceof Blob)) by.set(id, [{ iv: d.iv, b: d.b }, { iv: f.iv, b: f.b }, beside(id)]); else odd++; continue; }
     if (!row(d) || typeof d.name !== "string" || !(f instanceof Blob)) { odd++; continue; } const type = kindOf(f.type || d.type), t = (x) => (typeof x === "string" ? x : ""), more = Object.entries(d).filter(([k, x]) => /^[a-z]\w*$/i.test(k) && ["string", "number", "boolean"].includes(typeof x));
     by.set(id, [{ ...Object.fromEntries(more), id, name: d.name, kind: KINDS.includes(d.kind) ? d.kind : "other", end: dateOk(d.end) ? d.end : "", note: t(d.note), size: f.size, type, hash: t(d.hash), text: t(d.text), at: Number.isFinite(d.at) ? d.at : 0, ...(row(d.sug) && dateOk(d.sug.v) && { sug: { v: d.sug.v, say: t(d.sug.say).slice(0, 60) } }) }, f.type === type ? f : f.slice(0, f.size, type), beside(id)]);
-  } return { lock: meta.lock, meta, by, odd };
+  } return { lock: meta.lock, meta, by, odd, more };
 }
 const minesOf = (s) => papers([...s.d.values()][0] || []), locked = (s) => !!minesOf(s)?.lock, mark = (b) => hex(b instanceof ArrayBuffer ? b : b.slice().buffer), markLock = (c) => (c ? J([c.n, mark(c.salt), mark(c.iv), mark(c.test)]) : "");
 /** One line for each record. Two files with the same line are the same: for this the bytes are not read. */
 const markD = (d) => (d.b ? mark(d.iv) + d.b.byteLength : J(Object.entries(d).sort())), markF = (f, d) => (f.b instanceof Blob ? mark(f.iv) + f.b.size : `${f.size} ${d?.hash || ""}`);
-const marks = (s) => { const p = minesOf(s); return !p ? "odd" : J([markLock(p.lock), p.odd, [...p.by].map(([id, [d, f]]) => [id, markD(d), markF(f, d)]).sort()]); };
-const pageSame = (u, a, b) => (isMine(u) ? marks(a) === marks(b) : same(a, b)), rowsOf = (p, ids) => [["meta", p.meta], ...ids.flatMap((id) => p.by.has(id) ? [["d:" + id, p.by.get(id)[0]], ["f:" + id, p.by.get(id)[1]], ...p.by.get(id)[2]] : [])];
+const marks = (s) => { const p = minesOf(s); return !p ? "odd" : J([markLock(p.lock), p.odd, [...p.by].map(([id, [d, f]]) => [id, markD(d), markF(f, d)]).sort(), p.more.map(([k, x]) => [k, markD(x.d)])]); };
+const pageSame = (u, a, b) => (isMine(u) ? marks(a) === marks(b) : same(a, b)), rowsOf = (p, ids) => [["meta", p.meta], ...ids.flatMap((id) => p.by.has(id) ? [["d:" + id, p.by.get(id)[0]], ["f:" + id, p.by.get(id)[1]], ...p.by.get(id)[2]] : []), ...p.more];
 /** Papers that are not here are added, each with its own two records. r.put: the records to write. r.stop: why nothing can be done. */
 function meetMine(r, u, a, f, take) {
   const x = minesOf(a), y = minesOf(f); if (!x) return { ...r, stop: "What is here cannot be read, so it is left alone." }; if (!y || !y.by.size) return r; const same = markLock(x.lock) === markLock(y.lock);
   if (!same && x.by.size) return { ...r, stop: x.lock && y.lock ? "Both have a password, but not the same one, so they cannot be put together. Nothing here is changed. Take the password off in My papers on both devices, save the file again, then set a new password." : `${x.lock ? "The ones here have" : "The ones in the file have"} a password and the others do not, so they cannot be put together. Nothing here is changed. Take the password off in My papers on ${x.lock ? "this device, then choose the file again" : "the old device, and save the file again"}.` };
   if (!same && x.lock && !y.lock) return { ...r, stop: "My papers has a password here, and the ones in the file have none. Nothing here is changed. Set a password on the old device first, or take it off here." };
-  const l = same && x.meta ? [] : [["meta", y.meta]], bare = ({ id, at, ...d }) => J(Object.entries(d).sort()), has = new Set(y.lock ? [] : [...x.by.values()].filter(([d]) => d.hash).map(([d]) => bare(d))); r.old = [];
+  const l = same && x.meta ? [] : [["meta", y.meta]], bare = ({ id, at, ...d }) => J(Object.entries(d).sort()), has = new Map(y.lock ? [] : [...x.by].filter(([, [d]]) => d.hash).map(([i, [d]]) => [bare(d), i])), here = new Map(); r.old = [];
   for (const [id, [d, b, more]] of y.by) {
-    const was = x.by.get(id); if (!was) { if (d.hash && has.has(bare(d))) continue; l.push(["d:" + id, d], ["f:" + id, b], ...more); r.added++; continue; }
+    const was = x.by.get(id); if (!was) { if (d.hash && has.has(bare(d))) { here.set(id, has.get(bare(d))); continue; } l.push(["d:" + id, d], ["f:" + id, b], ...more); r.added++; continue; }
     const newD = markD(was[0]) !== markD(d), newF = markF(was[1], was[0]) !== markF(b, d); if (!newD && !newF) continue; r.clash.push(d.b ? "" : d.name); r.old.push(id); if (take) { l.push(["d:" + id, d]); if (newF) l.push(["f:" + id, b]); l.push(...more); }
   }
-  if (r.added || (take && r.old.length)) r.d.set(u.dbs[0], { put: l }); return r;
+  // Groups come beside those that are here, and My papers makes one of them. Under another lock, those here belong to no paper and could not be read any more.
+  if (!same) for (const [k] of x.more) l.push([k, undefined]); let at = 0; const mine = same ? x.more : [], all = y.lock ? null : join(mine.map(([, v]) => v.d)), sum = (v) => J([v.soon, Object.entries(v.own).sort(), v.groups.map((g) => [g.name, [...g.papers].sort()])]);
+  for (const [, v] of y.more) {
+    const d = y.lock ? v.d : { ...v.d, own: Object.fromEntries(Object.entries(v.d.own).map(([i, n]) => [here.get(i) || i, n])), groups: v.d.groups.map((g) => ({ ...g, papers: g.papers.map((i) => here.get(i) || i) })) };
+    if (y.lock ? mine.some(([, w]) => markD(w.d) === markD(d)) : sum(join([all, d])) === sum(all)) continue; while (mine.some(([k]) => k === "e:more:" + at)) at++; for (let i = l.length - 1; i >= 0; i--) if (l[i][0] === "e:more:" + at) l.splice(i, 1); l.push(["e:more:" + at++, { ...v, d }]); r.beside = true;
+  }
+  if (r.added || r.beside || (take && r.old.length)) r.d.set(u.dbs[0], { put: l }); return r;
 }
 /** Which papers go into which file. first: bytes of the other things, which go into the first. -> {files: [[ids]], over: how many are too large for any file} */
 function share(s, first) {
@@ -176,7 +185,7 @@ const labelOf = (k, raw) => (NAMES[k] && k !== "pb-cv" && k !== "pb-cvs" && NAME
 function newest(s) { let t = 0; for (const [, raw] of s.k) { const v = parse(raw); if (!row(v)) continue; for (const x of [v.at, v.back]) if (Number.isFinite(x) && x > 1e12) t = Math.max(t, x); for (const l of [v.bills, v.reg, v.log, v.rec]) if (arr(l)) for (const x of l) if (/^\d{4}-\d\d-\d\d/.test(x?.date)) t = Math.max(t, Date.parse(x.date.slice(0, 10) + "T12:00")); } return day(t); }
 function tell(u, s, R) {
   if (none(s)) return "nothing"; if (u.g.keep) return u.g.about([...s.k.values()][0]).parts.join(", ") || "only your details"; if (u.more) return "your place in " + plural(s.k.size, "file");
-  if (isMine(u)) { const p = minesOf(s); return !p ? "something that cannot be read" : `${p.by.size ? plural(p.by.size, "paper") : "no papers yet"}, ${p.lock ? "locked with a password" : "no password"}`; }
+  if (isMine(u)) { const p = minesOf(s); return !p ? "something that cannot be read" : `${p.by.size ? plural(p.by.size, "paper") : "no papers yet"}, ${p.lock ? "locked with a password" : "no password"}${!p.lock && p.more.length && join(p.more.map(([, x]) => x.d)).groups.length ? `, ${plural(join(p.more.map(([, x]) => x.d)).groups.length, "group")}` : ""}`; }
   if (u.id === "cv") { const n = cvs(s, R).list.length; return n ? plural(n, "resume") : "the example resume"; }
   const l = [...s.k].map(([k, v]) => { try { return labelOf(k, v); } catch { return "something that cannot be read"; } }), v = [...s.d.values()].flat();
   if (u.id === "board") l.push(...v.map(([k, x]) => `${k === "shared" ? "shared whiteboard" : "whiteboard"} with ${plural((x?.o || []).filter((o) => o && !o.del).length, "drawn thing")}`)); else if (u.id === "claim") l.push(`${plural(parse(v.find(([k]) => k === "claim")?.[1])?.bills?.length || 0, "bill")} with ${plural(v.filter(([k]) => k !== "claim").length, "file")}`); else if (u.id === "letterhead" && v.length) l.splice(0, 1, ...v.flatMap(([, x]) => (arr(x) ? x : [])).map((x) => `“\u2068${String(x?.name || "letterhead")}\u2069”`)); else if (v.length) l.push(plural(v.length, "record"));
@@ -232,7 +241,7 @@ async function setDb(name, l) {
 async function patch(name, l) { const d = await openDb(name); try { await new Promise((ok, no) => { const t = d.transaction("kv", "readwrite"), s = t.objectStore("kv"); for (const [k, v] of l) v === undefined ? s.delete(k) : s.put(v, k); t.oncomplete = ok; t.onabort = t.onerror = () => no(t.error || FULL); }); } finally { d.close(); } }
 /** Adds papers beside those that are here, which are not read. Undo takes away only what was put, and only if nobody changed it since. */
 async function putMine(name, l) {
-  const get = async () => new Map(await rows([name, "kv"])), was = await get(), fresh = !was.size, old = await held(l.filter(([k]) => was.has(k)).map(([k]) => [k, was.get(k)])), line = (m, k) => { const v = m.get(k); return v === undefined ? "" : k === "meta" ? markLock(v.lock) : k[0] === "d" ? markD(v) : markF(v); }, sent = new Map(l), lock = markLock((sent.get("meta") || was.get("meta"))?.lock); await patch(name, l);
+  const get = async () => new Map(await rows([name, "kv"])), was = await get(), fresh = !was.size, old = await held(l.filter(([k]) => was.has(k)).map(([k]) => [k, was.get(k)])), line = (m, k) => { const v = m.get(k); return v === undefined ? "" : k === "meta" ? markLock(v.lock) : k[0] === "d" ? markD(v) : v.d ? markD(v.d) : markF(v); }, sent = new Map(l), lock = markLock((sent.get("meta") || was.get("meta"))?.lock); await patch(name, l);
   return async () => {
     const now = await get(), at = [...now.keys()]; if (l.some(([k]) => line(now, k) !== line(sent, k)) || markLock(now.get("meta")?.lock) !== lock || (sent.has("meta") && at.some((k) => k[0] !== "t" && !sent.has(k) && !was.has(k)))) return false;
     if (fresh) await setDb(name, null); else { const back = new Map(old()); await patch(name, l.map(([k]) => [k, back.get(k)])); } return true;
@@ -325,7 +334,7 @@ async function mount(root, tool, all = []) {
   }
   /** What each thing in the file can do here. pick: what was chosen, by row. "none", "add" (what differs stays as it is here) or "file". */
   async function plan(v) {
-    const l = []; for (const u of us) { const f = file.has.get(u.id); if (!f) continue; const a = v.get(u.id); if (!a) { l.push({ u, f, shut: true }); continue; } const eq = !none(a) && !isMine(u) && (await same(a, f)), r = eq ? null : meet(u, a, f, "here", R, toolName), n = r?.clash.length || 0; if (r?.stop) { l.push({ u, f, a, shut: r.stop }); continue; } const kind = eq || (!n && !r.added) ? "same" : none(a) ? "new" : n ? "differ" : "add"; l.push({ u, f, a, r, kind }); if (kind !== "same" && !(pick[u.id] && (pick[u.id] !== "add" || r.added))) pick[u.id] = r.added ? "add" : "none"; } return l;
+    const l = []; for (const u of us) { const f = file.has.get(u.id); if (!f) continue; const a = v.get(u.id); if (!a) { l.push({ u, f, shut: true }); continue; } const eq = !none(a) && !isMine(u) && (await same(a, f)), r = eq ? null : meet(u, a, f, "here", R, toolName), n = r?.clash.length || 0; if (r?.stop) { l.push({ u, f, a, shut: r.stop }); continue; } const kind = eq || (!n && !r.added && !r.beside) ? "same" : none(a) ? "new" : n ? "differ" : "add"; l.push({ u, f, a, r, kind }); if (kind !== "same" && !(pick[u.id] && (pick[u.id] !== "add" || r.added || r.beside))) pick[u.id] = r.added || r.beside ? "add" : "none"; } return l;
   }
   const does = (x) => !x.shut && x.kind !== "same" && pick[x.u.id] !== "none";
   async function compare(first) {
@@ -343,8 +352,8 @@ async function mount(root, tool, all = []) {
     const { u, f, a, r, kind } = x, name = T(u, f), id = "mov-r-" + u.id, one = (s) => { const d = newest(s), t = `${cap(tell(u, s, R))}, ${inKb(bulk(s))}`; return d ? `${t}. Last date: ${d}` : t; }, box = (v, t) => { const c = el("input", { type: "checkbox", "data-f": u.id, checked: pick[u.id] === v, onchange: () => { pick[u.id] = c.checked ? v : "none"; count(); } }); return el("label", {}, c, el("span", {}, t)); };
     const radio = (v, t) => { const c = el("input", { type: "radio", name: id, value: v, "data-f": u.id + v, checked: pick[u.id] === v, onchange: () => { pick[u.id] = v; count(); } }); return el("label", {}, c, el("span", {}, t)); }, many = r?.clash.filter(Boolean) || [], single = r?.clash.length === 1; let act;
     if (x.shut) act = [typeof x.shut === "string" ? el("p", {}, x.shut) : el("p.bad", {}, "This browser does not let this be read here, so it is left alone.")];
-    else if (kind === "add") act = [box("add", `Add ${r.added === 1 ? "the one that is" : `the ${r.added.toLocaleString()} that are`} missing here`), r.twice > 0 && el("p.small", {}, `${plural(r.twice, "name")} ${r.twice === 1 ? "is" : "are"} taken here by something else. Both are kept, and the added one gets a number.`)];
-    else act = [many.length > 0 && (isMine(u) || u.keys.length > 1 || HOW[u.keys[0]]) && el("p.small", {}, "Different in both: ", ...bdi(many.slice(0, 12)), many.length > 12 ? ` and ${many.length - 12} more` : "", "."), ...(r.added ? [radio("add", `Add what is missing, keep ${single ? "the other one" : "the others"} as here`), radio("file", `Add what is missing, take ${single ? "the other one" : "the others"} from the file`), radio("none", "Change nothing")] : [radio("none", single ? "Keep the one here" : "Keep the ones here"), radio("file", single ? "Take the one from the file" : "Take the ones from the file")]), u.g.keep && el("p.small", {}, ["bills", "invoices", "dues"].includes(u.id) ? "The two are not mixed, because the totals would be wrong." : "The two are not mixed.")];
+    else if (kind === "add") act = [box("add", !r.added ? "Add the groups and the times before the end" : `Add ${r.added === 1 ? "the one that is" : `the ${r.added.toLocaleString()} that are`} missing here`), r.twice > 0 && el("p.small", {}, `${plural(r.twice, "name")} ${r.twice === 1 ? "is" : "are"} taken here by something else. Both are kept, and the added one gets a number.`)];
+    else act = [many.length > 0 && (isMine(u) || u.keys.length > 1 || HOW[u.keys[0]]) && el("p.small", {}, "Different in both: ", ...bdi(many.slice(0, 12)), many.length > 12 ? ` and ${many.length - 12} more` : "", "."), ...(r.added || r.beside ? [radio("add", `Add what is missing, keep ${single ? "the other one" : "the others"} as here`), radio("file", `Add what is missing, take ${single ? "the other one" : "the others"} from the file`), radio("none", "Change nothing")] : [radio("none", single ? "Keep the one here" : "Keep the ones here"), radio("file", single ? "Take the one from the file" : "Take the ones from the file")]), u.g.keep && el("p.small", {}, ["bills", "invoices", "dues"].includes(u.id) ? "The two are not mixed, because the totals would be wrong." : "The two are not mixed.")];
     return el("li", { role: "group", "aria-labelledby": id }, el("h4", { id, dir: "auto" }, name), el("div.mov-side", {}, el("span", {}, "In the file"), el("i", {}, [one(f), theirs(u, f)].filter(Boolean).join(". "))), el("div.mov-side", {}, el("span", {}, "Here"), el("i", {}, a ? one(a) : "Not known")), el("div.mov-do", {}, act.filter(Boolean)));
   }
   const lost = (l) => l.filter((x) => x.kind === "differ" && pick[x.u.id] === "file");

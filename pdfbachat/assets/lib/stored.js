@@ -2,6 +2,7 @@
 // A thing: {name, more, n: bytes, tools: [ids], stay, busy: open in another tab, show: a picture, or a function that gives one, drop(): takes it away and gives a function that brings it back, or null}. No drop: it is only shown.
 import { el, size, plural, stem } from "./core.js";
 import { toast } from "./ui.js";
+import { BESIDE, join, tidy } from "./mine-more.js";
 
 const STAY = "Until you remove it", TAB = "Until this tab is closed", HOUR = "Up to an hour", OURS = /^(pb-|pdfbachat)/, STORES = { pdfbachat: "hand", "pdfbachat-zip": "keep" }, FEW = 10;
 const row = (x) => !!x && typeof x === "object" && !Array.isArray(x), list = (v) => (Array.isArray(v) ? v : []), enc = new TextEncoder(), cap = (t) => t.replace(/^\p{L}/u, (c) => c.toUpperCase()), q = (t) => `“\u2068${t}\u2069”`;
@@ -105,12 +106,13 @@ export function stored(kit) {
     async claim() { const v = await rows(["pdfbachat-claim", "kv"]), c = parse(v.find(([k]) => k === "claim")?.[1]), who = c?.claim?.why || c?.claim?.name; return v.length ? [recs("pdfbachat-claim", v, { name: who ? `Claim ${q(who)}` : "The claim", more: plural(list(c?.bills).length, "bill"), tools: ["expense-claim"], busy: (await locks()).has("pdfbachat-claim") })] : []; },
     // An Undo must not put an open paper among locked ones, so it looks first if a password was set since.
     async mine() {
-      const db = ["pdfbachat-mine", "kv"], v = await rows(db), meta = (l) => l.find(([k]) => k === "meta")?.[1], m = meta(v), ids = paperIds(v), o = { tools: ["my-papers"], pages: ["my-papers"], stay: STAY }; if (!ids.length) return [];
-      if (m?.lock) return [{ ...o, name: plural(ids.length, "locked paper"), n: v.reduce((a, [k, x]) => a + text(String(k)) + bulk(x), 0), more: "the names cannot be seen here. To remove a single one, open My papers" }];
-      return ids.map((id) => {
+      const db = ["pdfbachat-mine", "kv"], v = await rows(db), meta = (l) => l.find(([k]) => k === "meta")?.[1], m = meta(v), ids = paperIds(v), o = { tools: ["my-papers"], pages: ["my-papers"], stay: STAY }, more = v.filter(([k]) => BESIDE.test(k)); if (!ids.length && !more.length) return [];
+      if (m?.lock) return [{ ...o, name: ids.length ? plural(ids.length, "locked paper") : "Locked groups of My papers", n: v.reduce((a, [k, x]) => a + text(String(k)) + bulk(x), 0), more: "the names cannot be seen here. To remove a single one, open My papers" }];
+      const safe = (t) => ({ ...t, async drop() { const back = await t.drop(); return async () => { const now = meta(await rows(db)); if (now?.lock) return false; if (!now && m) await fill(db, [["meta", m]]); return back(); }; } }), g = join(more.map(([, x]) => tidy(x?.d))).groups;
+      return [...ids.map((id) => {
         const rs = v.filter(([k]) => ofPaper(k, id)), d = rs.find(([k]) => k[0] === "d")?.[1], f = rs.find(([k]) => k[0] === "f")?.[1], t = recs(db[0], rs, { ...o, name: String(d?.name || "A paper without a name"), dir: 1, more: [d?.end && day(d.end) && `ends ${day(d.end)}`, d?.at && day(d.at) && `added ${day(d.at)}`].filter(Boolean).join(", "), show: f instanceof Blob && /^image\/(png|jpeg|webp|gif)$/.test(f.type) && (() => URL.createObjectURL(f)) });
-        return { ...t, async drop() { const back = await t.drop(); return async () => { const now = meta(await rows(db)); if (now?.lock) return false; if (!now && m) await fill(db, [["meta", m]]); return back(); }; } };
-      });
+        return safe(t);
+      }), ...(more.length ? [safe(recs(db[0], more, { ...o, name: g.length ? "Groups in My papers" : "When My papers says that a paper ends soon", more: g.map((x) => `\u2068${x.name}\u2069`).join(", ") }))] : [])];
     },
     async letterhead() {
       const v = await rows(["pdfbachat-letterhead", "kv"]); if (!v.length) return keysOf(["pb-letterhead"]).map((k) => key(k)); const f = v.flatMap(([, x]) => list(x));

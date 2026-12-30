@@ -41,7 +41,7 @@ const trigger = (n) => (n ? `-P${n - 1}DT15H` : "PT9H");
 export function makeIcs(papers, o, today, now = new Date()) {
   const stamp = now.toISOString().replace(/[-:]|\.\d+/g, ""), L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//PDFBachat//Household papers//EN", "CALSCALE:GREGORIAN"], marks = new Map(); let n = 0;
   for (const r of papers) {
-    const { v, ahead } = entries(r, o, today), was = CAL.exec(r.c || ""), full = print(JSON.stringify(v)), seq = was ? +was[1] + (was[5] === full ? 0 : 1) : 0; marks.set(r.id, [seq, r.e, o.days ? ahead.filter(Boolean).join(".") : "", core(r), full].join("|")); n += v.length;
+    const { v, ahead } = entries(r, r.rem ? { ...o, rem: r.rem } : o, today), was = CAL.exec(r.c || ""), full = print(JSON.stringify(v)), seq = was ? +was[1] + (was[5] === full ? 0 : 1) : 0; marks.set(r.id, [seq, r.e, o.days ? ahead.filter(Boolean).join(".") : "", core(r), full].join("|")); n += v.length;
     for (const x of v) { L.push("BEGIN:VEVENT", `UID:${x.uid}`, `DTSTAMP:${stamp}`, `SEQUENCE:${seq}`, `DTSTART;VALUE=DATE:${bare(x.day)}`, `DTEND;VALUE=DATE:${bare(plus(x.day, 1))}`, `SUMMARY:${value(x.title)}`, `DESCRIPTION:${value(x.note)}`, "TRANSP:TRANSPARENT"); for (const [k, t] of x.alarms) L.push("BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${value(t)}`, `TRIGGER:${trigger(k)}`, "END:VALARM"); L.push("END:VEVENT"); }
   }
   L.push("END:VCALENDAR"); return { text: L.map(fold).join("\r\n") + "\r\n", marks, entries: n };

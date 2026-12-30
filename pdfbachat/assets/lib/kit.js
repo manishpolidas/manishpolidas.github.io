@@ -1,5 +1,5 @@
 // Small pieces shared by the reading, comparing and drawing tools.
-import { L, LANGS, langOptions, langStart, keepLang, el, openJs, blocks, pageText, readPage, items, size, plural, UserError, render, uid } from "./core.js";
+import { L, LANGS, langOptions, langStart, keepLang, PAPERS, el, openJs, blocks, pageText, readPage, items, size, plural, UserError, render, uid } from "./core.js";
 import { dropzone, dialog, meter, fields } from "./ui.js";
 
 export const BASE = () => document.documentElement.dataset.base || "/";
@@ -21,6 +21,7 @@ export function choice(label, list, value, on) {
   const api = { box: el("div.tools", { role: "group", "aria-label": label }, bs), value, set(v, quiet) { api.value = v; bs.forEach((b, i) => b.setAttribute("aria-pressed", String(list[i][0] === v))); if (!quiet) on?.(v); } };
   return api;
 }
+export const paperPick = (value, on) => choice("Paper", Object.entries(PAPERS).map(([k, [t]]) => [k, t]), value, on);
 export const button = (label, onclick, cls = ".ghost.small", at = {}) => el("button.btn" + cls, { type: "button", onclick, ...at }, label);
 
 /* ---------- Text ---------- */

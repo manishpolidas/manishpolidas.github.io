@@ -2,9 +2,9 @@
 // Money is whole paise. Entries are only ever added: a correction is a new entry that names the old one, which then shows crossed out and no longer counts.
 // The receipt book (receipt.js) keeps its receipts in the same book as "rec", so one backup holds both. "rec" is only there once a receipt was given.
 // "rem" is only there once the person noted that a payment reminder (remind.js) was sent: [{id, who, d: day, t: 1 first, 2 second, 3 last, of: entries, or nothing for the balance}].
-import { L, FAM, el, out, savePdf, stdFont, encodable, textPic, toBytes, download, plural, tick, UserError } from "./core.js";
+import { L, FAM, el, out, savePdf, stdFont, encodable, textPic, toBytes, download, plural, tick, PAPERS, paperOf, paperSize, UserError } from "./core.js";
 import { field, meter, results, dialog, toast, busy } from "./ui.js";
-import { button, BASE } from "./kit.js";
+import { button, paperPick, BASE } from "./kit.js";
 import { wordsOver, allow } from "./unseen.js";
 
 export const REMIND = 20;
@@ -79,7 +79,7 @@ function apply(v, c) {
   if (c.rem || c.unrem || (c.drop && r.rem)) { const l = rems(v).filter((x) => x.id !== c.unrem && x.who !== c.drop), has = new Set(l.map((x) => x.id)); r.rem = l.concat((c.rem || []).filter((x) => !has.has(x.id))); if (!r.rem.length) delete r.rem; }
   if (c.people) { const m = new Map(r.people.map((p) => [p.id, p])); for (const p of c.people) if (!(m.get(p.id)?.at > p.at)) m.set(p.id, p); r.people = [...m.values()]; }
   if (c.log) { const has = new Set(r.log.map((e) => e[ID])); r.log = r.log.concat(c.log.filter((e) => !has.has(e[ID]))); }
-  if (c.shop) r.shop = c.shop; if (c.back) r.back = Math.max(r.back, c.back); return r;
+  if (c.shop) r.shop = c.shop; if (c.paper) r.paper = c.paper; if (c.back) r.back = Math.max(r.back, c.back); return r;
 }
 const holds = (v, t, c) => c.book || ((!c.people || c.people.every((p) => t.per.get(p.id)?.p.at >= p.at)) && (!c.log || c.log.every((e) => t.ids.has(e[ID]))) && (!c.drop || !t.per.has(c.drop)) && (!c.back || v.back >= c.back) && (!c.rem || c.rem.every((x) => rems(v).some((y) => y.id === x.id))) && (!c.rec || c.rec.every((r) => v.rec?.some((q) => q.id === r.id && q.at >= r.at))));
 const homeless = (t, c) => c.rem?.some((x) => !t.per.has(x.who) && !c.people?.some((p) => p.id === x.who)) || c.log?.some((e) => (!t.per.has(e[WHO]) && !c.people?.some((p) => p.id === e[WHO])) || (e[FIX] && !t.ids.has(e[FIX]) && !c.log.some((x) => x[ID] === e[FIX])));
@@ -169,11 +169,11 @@ export function printPdf(blob, title) {
 }
 
 /* ---------- The statement ---------- */
-const W = 595.28, H = 841.89, M = 42, COL = [M + 6, M + 82, 392, 468, W - M - 6], NW = 150;
+const M = 42, NW = 150;
 const f2 = (n) => String(Math.round(n * 100) / 100);
-/** o: {shop, person, lines, from, to, crossed}. Every page ends with the balance carried forward and the next one starts with it. */
+/** o: {shop, person, lines, from, to, crossed, paper}. Every page ends with the balance carried forward and the next one starts with it. */
 async function statement(o, progress) {
-  const P = await L.lib(), doc = await P.PDFDocument.create({ updateMetadata: false }), F = [await stdFont(doc), await stdFont(doc, "sans", true)], pics = new Map(), ruler = el("canvas").getContext("2d"), N = P.PDFName.of.bind(P.PDFName), pages = []; let s = "", y = 0;
+  const [W, H] = paperSize(o.paper), COL = [M + 6, M + 82, W - 203.28, W - 127.28, W - M - 6], P = await L.lib(), doc = await P.PDFDocument.create({ updateMetadata: false }), F = [await stdFont(doc), await stdFont(doc, "sans", true)], pics = new Map(), ruler = el("canvas").getContext("2d"), N = P.PDFName.of.bind(P.PDFName), pages = []; let s = "", y = 0;
   const wide = (t, z, b) => { if (encodable(F[+!!b], t)) return F[+!!b].widthOfTextAtSize(t, z); ruler.font = `${b ? "bold " : ""}${z * 4}px ${FAM.sans[4]}`; return ruler.measureText(t).width / 4; };
   const wrap = (t, max, z, b) => { const r = []; for (const line of String(t).split("\n")) { let l = ""; for (let w of line.trim().split(/\s+/)) { if (l && wide(l + " " + w, z, b) <= max) { l += " " + w; continue; } if (l) r.push(l); while (wide(w, z, b) > max) { const g = [...w]; let k = g.length - 1; while (k > 1 && wide(g.slice(0, k).join(""), z, b) > max) k--; r.push(g.slice(0, k).join("")); w = g.slice(k).join(""); } l = w; } r.push(l); } return r.filter(Boolean); };
   /** Letters the PDF fonts have are written as text. Others, such as Hindi, are a sharp picture with the same words over it unseen, so that they can be found and copied. */
@@ -233,7 +233,7 @@ function mount(root) {
   const from = el("input", { type: "date" }), to = el("input", { type: "date" }), cross = el("input", { type: "checkbox" }), prB = ghost("Print statement", () => make("print")), shB = ghost("Share statement", () => make("share")), rdB = ghost("Remind about payment", remind), told = el("p.small", { hidden: true }); rdB.classList.add("rmd-ask");
   for (const i of [from, to, cross]) i.addEventListener("change", () => { res.hidden = true; });
   const ck = field("Show crossed-out entries", cross); ck.classList.add("ck"); acts.append(prB, shB, rdB);
-  const adj = el("details.plus", {}, el("summary", {}, "Statement options"), field("Statement from", from, "Empty means from the start"), field("Statement up to", to, "Empty means today"), ck);
+  const paper = paperPick(paperOf(B.v.paper), (v) => { res.hidden = true; B.commit({ paper: v }); }), adj = el("details.plus", {}, el("summary", {}, "Statement options"), field("Statement from", from, "Empty means from the start"), field("Statement up to", to, "Empty means today"), ck, el("div.fld", {}, el("b", {}, "Paper"), paper.box));
   const full = el("div", {}, el("button.lnk.du-backto", { type: "button", onclick: () => leave() }, "‹ All customers"), name, phone, bal, told, acts, adj, el("h3", {}, "Entries"), log, old, el("p.acts.du-end", {}, small("Edit name or phone", () => person(cur().p)), small("Delete customer", remove))), right = el("section.step.du-right", {}, full, blank);
   const go = el("button.btn", { type: "button", onclick: () => (B.v.people.length ? entry({ who: cur()?.p }) : person()) }), bar = el("div.du-paid", { role: "status", hidden: true }), plate = el("div.plate.work.du", {}, alert, el("div.du-two", {}, left, right), el("section.step.run", {}, bar, el("p.acts", {}, go), m.box));
   root.append(plate, res);
@@ -255,7 +255,7 @@ function mount(root) {
     say(safe, "Kept only in this browser. " + (v.back ? `Last backup: ${ago(v.back)}.` : n ? "No backup yet." : "")); backB.hidden = !n && !v.rec; say(warn, since >= REMIND ? `${since.toLocaleString("en-IN")} new entries ${v.back ? "since the last backup" : "and no backup yet"}. A browser can clear its data, so save a backup now.` : "");
     say(hint, n && v.log.length < REMIND ? "Quick way: type a name and an amount here, such as asha 200." : "");
     backB.classList.toggle("du-now", since >= REMIND);
-    for (const [i, x] of [[sName, v.shop.name], [sAddr, v.shop.addr]]) if (document.activeElement !== i && i.value.trim() !== x) i.value = x;
+    if (v.paper) paper.set(paperOf(v.paper), true); for (const [i, x] of [[sName, v.shop.name], [sAddr, v.shop.addr]]) if (document.activeElement !== i && i.value.trim() !== x) i.value = x;
     alarm(); paidBar();
     people(); one(); res.hidden = true;
   }
@@ -342,7 +342,7 @@ function mount(root) {
   const sentTo = (id) => { const l = rems(B.v).filter((x) => x.who === id); if (!l.length) return l; const z = B.t.lines(id).findLast((x) => x.live && x.bal <= 0)?.e[DATE] || ""; return l.filter((x) => x.d > z).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0)); };
   async function remind() {
     const id = at; let R; try { R = await import("./remind.js"); } catch { return toast("This part did not load. Check your connection and try again."); } if (at !== id) return;
-    R.open({ root, back: "Back to the customer", about: "The book does not know which payment was for which entry, so type what was received for an entry you tick.", from: () => ({ name: B.v.shop.name, addr: B.v.shop.addr }), fresh: () => B.look(),
+    R.open({ root, back: "Back to the customer", about: "The book does not know which payment was for which entry, so type what was received for an entry you tick.", from: () => ({ name: B.v.shop.name, addr: B.v.shop.addr }), fresh: () => B.look(), paper: () => paper.value,
       people: () => { const c = B.t.per.get(id); return c && c.bal > 0 ? [{ id, name: c.p.name, addr: "", bal: c.bal, notes: sentTo(id), rows: B.t.lines(id).filter((x) => x.live && /[go]/.test(x.e[SORT])).map(({ e }) => ({ id: e[ID], kind: e[SORT], text: e[NOTE], date: e[DATE], n: e[PAISE] })) }] : []; },
       async note(n) { const x = { id: stamp(), ...n }, r = await B.commit({ rem: [x] }); return r ? (r === "held" && (await B.commit({ unrem: x.id })), "") : x.id; }, unnote: (x) => B.commit({ unrem: x }), closed: () => { draw(); (rdB.hidden ? name : rdB).focus({ preventScroll: true }); } });
   }
@@ -352,10 +352,10 @@ function mount(root) {
     const c = cur(); if (working || !c) return; working = true; prB.disabled = shB.disabled = true; res.hidden = true; let pdf;
     try {
       await B.look(); const f = from.value, t = to.value; if (f && t && f > t) { adj.open = true; throw new UserError("“Statement from” is after “Statement up to”. Change one of them."); }
-      m.set(0.05, "Making the statement…"); await tick(); const id = c.p.id, snap = B.v.log, crossed = cross.checked, ls = B.t.lines(id), now = cur(), hid = crossed ? 0 : ls.filter((l) => !l.live && (!f || l.e[DATE] >= f) && (!t || l.e[DATE] <= t)).length;
-      const r = await statement({ shop: B.v.shop, person: now.p, lines: ls, from: f, to: t, crossed }, (p, s) => m.set(p, s)); pdf = out(`statement-${now.p.name.replace(/[\\/:*?"<>|\u0000-\u001f.]+/g, " ").trim().replace(/\s+/g, "-").slice(0, 60) || "customer"}-${r.last}.pdf`, r.bytes);
+      m.set(0.05, "Making the statement…"); await tick(); const id = c.p.id, on = paper.value, snap = B.v.log, crossed = cross.checked, ls = B.t.lines(id), now = cur(), hid = crossed ? 0 : ls.filter((l) => !l.live && (!f || l.e[DATE] >= f) && (!t || l.e[DATE] <= t)).length;
+      const r = await statement({ shop: B.v.shop, person: now.p, lines: ls, from: f, to: t, crossed, paper: on }, (p, s) => m.set(p, s)); pdf = out(`statement-${now.p.name.replace(/[\\/:*?"<>|\u0000-\u001f.]+/g, " ").trim().replace(/\s+/g, "-").slice(0, 60) || "customer"}-${r.last}.pdf`, r.bytes);
       if (at !== id) return m.done(); if (B.v.log !== snap) throw new UserError("The book changed while this was being made. Press the button again."); m.done(); const fl = new File([pdf.blob], pdf.name, { type: "application/pdf" }), can = navigator.canShare?.({ files: [fl] }), hand = how === "print" && byHand();
-      results(res, [pdf], { note: [hand ? "Your statement is ready. Press Preview, then print from there." : how !== "print" && !can && "This browser cannot share a file. Download it, then attach it to your message.", `${plural(r.pages, "page")}, ${r.shown === 1 ? "1 entry" : r.shown.toLocaleString("en-IN") + " entries"}. ${r.bal > 0 ? `${now.p.name} owes ${inr(r.bal)}` : r.bal < 0 ? `${now.p.name} has paid ${inr(r.bal)} extra` : `${now.p.name} owes nothing`} as of ${nice(r.last)}.`, hid && `${plural(hid, "crossed-out entry").replace(/entrys$/, "entries")} not shown.`, !B.v.shop.name && "Your shop name is not on it. Add it under Shop details.", "Print on A4 at 100%."].filter(Boolean).join(" ") });
+      results(res, [pdf], { note: [hand ? "Your statement is ready. Press Preview, then print from there." : how !== "print" && !can && "This browser cannot share a file. Download it, then attach it to your message.", `${plural(r.pages, "page")}, ${r.shown === 1 ? "1 entry" : r.shown.toLocaleString("en-IN") + " entries"}. ${r.bal > 0 ? `${now.p.name} owes ${inr(r.bal)}` : r.bal < 0 ? `${now.p.name} has paid ${inr(r.bal)} extra` : `${now.p.name} owes nothing`} as of ${nice(r.last)}.`, hid && `${plural(hid, "crossed-out entry").replace(/entrys$/, "entries")} not shown.`, !B.v.shop.name && "Your shop name is not on it. Add it under Shop details.", `Print on ${PAPERS[on][0]} at 100%.`].filter(Boolean).join(" ") });
       if (how === "print") { const [dl, pv] = ["Download", "Preview"].map((t) => [...res.querySelectorAll(".acts .btn")].find((b) => b.textContent === t)); if (dl && pv) { dl.classList.add("ghost"); pv.classList.remove("ghost"); dl.before(pv); } if (!hand) printPdf(pdf.blob, "Statement to print"); } else if (can) await navigator.share({ files: [fl] }).catch((e) => { if (e.name !== "AbortError") toast("Press Share below to send it."); });
     } catch (e) { m.fail(e); } finally { working = false; prB.disabled = shB.disabled = false; }
   }

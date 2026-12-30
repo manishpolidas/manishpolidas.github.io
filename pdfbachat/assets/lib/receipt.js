@@ -1,6 +1,6 @@
 // Receipt book: numbered receipts for money received, with the amount in words, and a list of all that were given.
 // Kept inside the dues book (dues.js, "rec" under pb-dues), so one backup holds both. Money is whole paise. A number is used only once its receipt is made, and a cancelled receipt stays in the list.
-import { L, FAM, el, out, savePdf, stdFont, encodable, textPic, toBytes, plural, tick, UserError } from "./core.js";
+import { L, FAM, el, out, savePdf, stdFont, encodable, textPic, toBytes, plural, tick, PAPERS, paperHere, paperOf, paperSize, UserError } from "./core.js";
 import { field, meter, results, dialog, busy } from "./ui.js";
 import { button, choice, BASE } from "./kit.js";
 import { words } from "./business.js";
@@ -23,10 +23,10 @@ export function hindiWords(n) {
 export const inWords = (n, hi) => (hi ? hindiWords(n) : words(n / 100).replace(/^Rupees Zero and /, ""));
 
 /* ---------- The paper ---------- */
-const W = 595.28, HALF = 420.94, M = 40, f2 = (n) => String(Math.round(n * 100) / 100);
-/** One receipt on A5, or twice on A4 with a line to cut along. again: the day of a second print, which then says so. */
+const M = 40, f2 = (n) => String(Math.round(n * 100) / 100);
+/** One receipt on half a sheet, which is A5 for A4, or twice on a sheet with a line to cut along. r.p: the paper, nothing means A4. again: the day of a second print, which then says so. */
 export async function paper(r, again) {
-  const P = await L.lib(), doc = await P.PDFDocument.create({ updateMetadata: false }), F = [await stdFont(doc), await stdFont(doc, "sans", true)], N = P.PDFName.of.bind(P.PDFName), pics = new Map(), ruler = el("canvas").getContext("2d"); let s = "";
+  const [W, TALL] = paperSize(r.p), HALF = Math.floor(TALL * 50) / 100, P = await L.lib(), doc = await P.PDFDocument.create({ updateMetadata: false }), F = [await stdFont(doc), await stdFont(doc, "sans", true)], N = P.PDFName.of.bind(P.PDFName), pics = new Map(), ruler = el("canvas").getContext("2d"); let s = "";
   const wide = (t, z, b) => { if (encodable(F[+!!b], t)) return F[+!!b].widthOfTextAtSize(t, z); ruler.font = `${b ? "bold " : ""}${z * 4}px ${FAM.sans[4]}`; return ruler.measureText(t).width / 4; };
   const wrap = (t, max, z, b) => { const v = []; for (const line of String(t).split("\n")) { let l = ""; for (let w of line.trim().split(/\s+/)) { if (l && wide(l + " " + w, z, b) <= max) { l += " " + w; continue; } if (l) v.push(l); while (wide(w, z, b) > max) { const g = [...w]; let k = g.length - 1; while (k > 1 && wide(g.slice(0, k).join(""), z, b) > max) k--; v.push(g.slice(0, k).join("")); w = g.slice(k).join(""); } l = w; } v.push(l); } return v.filter(Boolean); };
   /** Letters the PDF fonts have are written as text. Others, such as Hindi, are a sharp picture with the same words over it unseen, so that they can be found and copied. */
@@ -47,7 +47,7 @@ export async function paper(r, again) {
     row("Received from", r.name, 15, true); row("Amount", `Rs ${rs(r.n)}`, 21, true); row("In words", inWords(r.n, r.hi), 12.5); row("For", r.why, 12.5); row("Paid by", r.by && r.by + (r.ref ? `, number ${r.ref}` : ""), 12.5);
     return { v, rules, y };
   }
-  const size = r.two ? [W, 841.89] : [W, HALF], slots = r.two ? [["Theirs", 841.89], ["Yours", HALF]] : [["", HALF]];
+  const size = r.two ? [W, TALL] : [W, HALF], slots = r.two ? [["Theirs", TALL], ["Yours", HALF]] : [["", HALF]];
   for (const [who, top] of slots) {
     const low = top - HALF + 88; let p; for (const k of [1, 0.92, 0.84, 0.76, 0.68, 0.6, 0.52, 0.44]) { p = plan(k, top, who); if (p.y >= low) break; }
     for (const y of p.rules) line(M, y, W - M, 1.2); for (const t of p.v) await put(t);
@@ -82,7 +82,7 @@ function mount(root) {
   const shopName = inp({ maxlength: "80" }, () => { touched = true; look(); }), addr = el("textarea", { rows: "2", maxlength: "300", oninput: () => { touched = true; look(); } }), mine = el("div.rc-mine", {}, field("Your name or shop", shopName, "Printed at the top"), field("Address and phone", addr, "If you like"));
   const head = el("b.rc-shop"), no = el("b.rc-no"), amt = inp({ inputmode: "decimal", enterkeyhint: "next", placeholder: "0" }, look), said = el("p.rc-words", { "aria-live": "polite" }), tongue = choice("Amount in words", [[false, "English"], [true, "हिन्दी"]], false, look);
   const name = inp({ maxlength: "80", enterkeyhint: "next" }, () => { hint = true; look(); }), pick = el("div.du-pick"), again = el("div", { role: "status" }), why = inp({ maxlength: "120", placeholder: "Such as fee for December" }, look), by = choice("Paid by", BY.map((b) => [b, b]), "", look), ref = inp({ maxlength: "40" }, look), refBox = field("Cheque or payment number", ref, "If you like"), date = el("input", { type: "date", value: today(), max: today(), oninput: look });
-  const start = inp({ inputmode: "numeric", maxlength: "7" }, () => { const t = start.value.trim(); own = /^\d{1,7}$/.test(t) && +t && !taken(+t) ? +t : 0; const bad = t && !own; say(startBad, !bad ? "" : taken(+t) ? `Receipt ${+t} was already given, so its number cannot be used again.` : "Type a number, such as 48."); look(); }), startBad = el("p.bad", { role: "alert", hidden: true }), sheet = choice("Paper", [[false, "One on A5"], [true, "Two on A4, one to keep"]], false, look);
+  const start = inp({ inputmode: "numeric", maxlength: "7" }, () => { const t = start.value.trim(); own = /^\d{1,7}$/.test(t) && +t && !taken(+t) ? +t : 0; const bad = t && !own; say(startBad, !bad ? "" : taken(+t) ? `Receipt ${+t} was already given, so its number cannot be used again.` : "Type a number, such as 48."); look(); }), startBad = el("p.bad", { role: "alert", hidden: true }), sheet = choice("Paper", [["a4-1", "One on A5"], ["a4-2", "Two on A4, one to keep"], ["letter-1", "One on half US Letter"], ["letter-2", "Two on US Letter, one to keep"]], paperHere() + "-1", look);
   const plus = el("details.plus", {}, el("summary", {}, "Your name, paper and next number"), el("div.rc-lab", {}, "Paper"), sheet.box, field("Next number", start, "To go on from your paper book"), startBad); let hint = false;
   tongue.box.classList.add("rc-lang"); const f = (l, i, h) => { const x = field(l, i, h); x.classList.add("ar"); return x; };
   const slip = el("div.rc-slip", {}, el("div.rc-head", {}, head, el("span", {}, "Receipt", no)), mine, el("div.fld.ar.rc-amt", {}, el("label", { for: (amt.id = "rc-amt") }, "Amount in ₹"), amt), said, tongue.box, f("Received from", name), pick, again, f("For", why), el("div.rc-lab", {}, "Paid by"), by.box, refBox, f("Date", date));
@@ -126,7 +126,7 @@ function mount(root) {
     const v = B.v, l = recs(), last = lastOne(), since = l.reduce((a, r) => a + (parseInt(r.id.slice(0, 8), 36) > v.back), 0); V.alarm(); busy(true);
     if (!touched) { shopName.value = v.shop.name; addr.value = v.shop.addr; }
     const at = l.length && v.shop.name ? plus : slip; if (mine.parentNode !== at && !mine.contains(document.activeElement)) at === slip ? slip.firstChild.after(mine) : plus.firstChild.after(mine);
-    if (last && seen !== last.id) { if (!seen) { tongue.set(!!last.hi, true); sheet.set(!!last.two, true); } } seen = last?.id || seen; if (own && taken(own)) { own = 0; start.value = ""; }
+    if (last && seen !== last.id) { if (!seen) { tongue.set(!!last.hi, true); sheet.set(`${paperOf(last.p)}-${last.two ? 2 : 1}`, true); } } seen = last?.id || seen; if (own && taken(own)) { own = 0; start.value = ""; }
     if (due && (given(due) || !paidFor(due)) && !working) { fromDues(due); clear(); }
     say(safe, "Kept only in this browser. " + (v.back ? `Last backup: ${ago(v.back)}.` : l.length ? "No backup yet." : "") + (v.people.length ? " The backup also holds your dues book." : "")); backB.hidden = !l.length; backB.classList.toggle("du-now", since >= REMIND);
     say(warn, since >= REMIND ? `${plural(since, "new receipt")} ${v.back ? "since the last backup" : "and no backup yet"}. A browser can clear its data, so back up the book now.` : ""); look(); list();
@@ -153,7 +153,7 @@ function mount(root) {
   async function make() {
     if (working) return; await B.look(); if (B.state === "unread") return m.fail(new UserError("The book kept in this browser could not be read, so the next number is not known. See the message at the top."), false);
     const no = wrong(); if (no) { const d = no[1].closest("details"); if (d) d.open = true; no[1].focus(); return m.fail(new UserError(no[0]), false); }
-    const shop = { name: tidy(shopName.value, 80), addr: addr.value.trim() }, r = { id: stamp(), no: num(), name: tidy(name.value, 80), n: money(amt.value).n, why: tidy(why.value, 120), by: by.value, ref: refBox.hidden ? "" : tidy(ref.value, 40), date: date.value, hi: tongue.value, two: sheet.value, from: shop, ...(due && { due }), at: Date.now() };
+    const shop = { name: tidy(shopName.value, 80), addr: addr.value.trim() }, r = { id: stamp(), no: num(), name: tidy(name.value, 80), n: money(amt.value).n, why: tidy(why.value, 120), by: by.value, ref: refBox.hidden ? "" : tidy(ref.value, 40), date: date.value, hi: tongue.value, two: sheet.value.endsWith("2"), p: sheet.value.slice(0, -2), from: shop, ...(due && { due }), at: Date.now() };
     working = true; go.disabled = plate.querySelector(".rc-two").inert = true; res.hidden = true; let ok = false;
     try {
       m.set(0.2, "Making the receipt…"); await tick(); const pdf = out(`receipt-${r.no}.pdf`, await paper(r)); m.set(0.9, "Saving…"); await tick(); m.done();
@@ -166,7 +166,7 @@ function mount(root) {
     } catch (e) { m.fail(e, false, { say: "Stopped. Nothing was saved and no number was used up." }); } finally { working = false; go.disabled = plate.querySelector(".rc-two").inert = false; ok ? clear() : 0; draw(); }
   }
   function show(pdf, r, note, name = `receipt ${r.no}`) {
-    results(res, [pdf], { name, note: `${inr(r.n)} from ${r.name}. ${note} ${r.two ? "Print on A4 at 100%, then cut along the line." : "Print on A5. On A4 it fills half the sheet at 100%."}`, html: el("p.acts", {}, button("Print", () => { if (byHand()) window.open(URL.createObjectURL(pdf.blob), "_blank"); else printPdf(pdf.blob, "Receipt to print"); }, ""), button("Next receipt", () => { res.hidden = true; left.scrollIntoView({ block: "start" }); amt.focus({ preventScroll: true }); }, ".ghost"), r.due && dues()) });
+    results(res, [pdf], { name, note: `${inr(r.n)} from ${r.name}. ${note} ${r.two ? `Print on ${PAPERS[r.p || "a4"][0]} at 100%, then cut along the line.` : r.p === "letter" ? "Print on half US Letter. On US Letter it fills half the sheet at 100%." : "Print on A5. On A4 it fills half the sheet at 100%."}`, html: el("p.acts", {}, button("Print", () => { if (byHand()) window.open(URL.createObjectURL(pdf.blob), "_blank"); else printPdf(pdf.blob, "Receipt to print"); }, ""), button("Next receipt", () => { res.hidden = true; left.scrollIntoView({ block: "start" }); amt.focus({ preventScroll: true }); }, ".ghost"), r.due && dues()) });
     const [d] = [...res.querySelectorAll(".acts .btn")].filter((b) => b.textContent === "Download"); d?.classList.add("ghost"); const h = res.querySelector(".verdict"); h.tabIndex = -1; h.focus({ preventScroll: true });
   }
   async function reprint(r) {

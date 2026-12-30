@@ -1,14 +1,15 @@
 // Payment reminder letter: a polite letter about what one customer still has to pay. A panel of the GST invoice page (business.js) and of the dues book (dues.js), loaded when it is asked for.
 // The person ticks what is unpaid and types what was received in part: nothing here can know it. Sums are whole paise, and the total is always the sum of the ticked rows. The invoices and the dues book are only read.
 // The one thing that can be kept is a note that a reminder was sent, when the person asks for it. The page that opened the panel saves it.
-import { el, out, plural, tick, UserError } from "./core.js";
+import { el, out, plural, tick, paperSize, UserError } from "./core.js";
 import { fields, meter, results, busy } from "./ui.js";
 import { button, choice, copy, tool } from "./kit.js";
-import { A4, FONT, TALL, HINDI, clean, start, needHindi, wide, lacks, paint, makePdf, safe } from "./cert.js";
+import { FONT, TALL, HINDI, clean, start, needHindi, wide, lacks, paint, makePdf, safe } from "./cert.js";
 import { layout, wrap } from "./letters.js";
 import { money, inr, nice, today } from "./dues.js";
 
-const [W, H] = A4, { min, max, round } = Math, SHOW = 30, MONTHS = { en: "January February March April May June July August September October November December".split(" "), hi: "जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर".split(" ") };
+let size0 = "a4", W, H; // the paper, set by open()
+const { min, max, round } = Math, SHOW = 30, MONTHS = { en: "January February March April May June July August September October November December".split(" "), hi: "जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर".split(" ") };
 /** Whole calendar days between two dates written 2026-12-29. Both are taken as days, not as moments, so no clock or time zone can move them. */
 export const days = (a, b) => { const n = (s) => { const [y, m, d] = s.split("-"); return Date.UTC(+y, m - 1, +d); }; return round((n(b) - n(a)) / 864e5); };
 const long = (l) => (s) => { const [y, m, d] = s.split("-"); return `${+d} ${MONTHS[l][m - 1]} ${y}`; };
@@ -43,7 +44,7 @@ function grid(w, x, { tw, z, face }) {
 export function letterOf(x) {
   const w = WORDS[x.lang], n = x.level - 1, pay = x.pay.trim(), again = n && x.first ? w.wrote(w.long(x.first)) : "";
   const body = [w.dear(x.name), [w.lead[n], again, w.due].filter(Boolean).join(" ") + "\f", w.ask[n], pay && `${w.how}\n${pay}`, `${w.odd} ${w.paid}`, w.thanks].filter(Boolean).join("\n\n").replace("\f\n\n", "\f\n");
-  const d = { raw: true, t: { from: [x.from, x.faddr.trim()].filter(Boolean).join("\n"), date: w.long(x.on), to: [x.name, x.addr.trim()].filter(Boolean).join("\n"), subject: w.subject[n], body, close: w.close, sname: x.from, spost: "" }, look: { face: "sans", top: "center", sign: "left" }, pics: {}, lit: [], skip: [], table: (k) => grid(w, x, k) }; let r;
+  const d = { raw: true, t: { from: [x.from, x.faddr.trim()].filter(Boolean).join("\n"), date: w.long(x.on), to: [x.name, x.addr.trim()].filter(Boolean).join("\n"), subject: w.subject[n], body, close: w.close, sname: x.from, spost: "" }, look: { face: "sans", top: "center", sign: "left", paper: size0 }, pics: {}, lit: [], skip: [], table: (k) => grid(w, x, k) }; let r;
   for (const s of [11, 10.5, 10, 11]) { d.look.size = s; r = layout(d, { name: x.name, v: {} }); if (r.pages.length === 1) break; } return { ...r, d };
 }
 /** The same facts, short, for a chat. */
@@ -52,10 +53,10 @@ export function messageOf(x) {
   return [`${w.subject[n]}: ${x.name}`, [w.lead[n], n && x.first ? w.wrote(w.long(x.first)) : "", w.due].filter(Boolean).join(" "), x.list.map((r) => `${called(w, r)}${r.kind === "book" ? "" : `, ${w.day(r.date)}`}: ${amt(r.n)}${r.got ? `. ${w.part(amt(r.got), amt(r.left))}` : ""}`).join("\n") + `\n${w.total}: ${amt(x.total)}`, w.ask[n], pay && `${w.how}\n${pay}`, w.paid, [w.thanks, x.from].filter(Boolean).join("\n")].filter(Boolean).join("\n\n");
 }
 
-/** k: what the page lends. {root, back: words of the way back, from() -> {name, addr, pay}, people() -> [{id, name, more, addr, rows, bal, notes}], fresh(), note({who, d, t, of}) -> its id or "", unnote(id), closed(), about: a line above the list}
+/** k: what the page lends. {root, back: words of the way back, from() -> {name, addr, pay}, people() -> [{id, name, more, addr, rows, bal, notes}], fresh(), note({who, d, t, of}) -> its id or "", unnote(id), closed(), paper(): "a4" or "letter", A4 when not given, about: a line above the list}
  * A row: {id, kind, no, text, date, due, n: paise}. bal is only there for a book with one running balance. notes: [{d, t, of}], of: the rows it was about, or none for the whole customer. */
 export function open(k) {
-  if (k.root.classList.contains("rmd-on")) return; const y0 = scrollY, was = document.body.classList.contains("busy"), from = k.from();
+  if (k.root.classList.contains("rmd-on")) return; size0 = k.paper?.() || "a4"; [W, H] = paperSize(size0); const y0 = scrollY, was = document.body.classList.contains("busy"), from = k.from();
   let who = null, ticks = new Set(), got = new Map(), nodes = new Map(), hand = false, all = false, ready = false, working = false, raf = 0, drawn = "";
   const pick = el("select", { "aria-label": "Customer", onchange: () => choose(pick.value) }), head = el("h2", { tabindex: "-1" }, "Remind about payment"), one = el("p.rmd-who"), list = el("div"), said = el("p.small", { "aria-live": "polite" });
   const level = choice("How to say it", LEVELS, 1, () => { hand = true; changed(); }), lang = choice("Language of the letter", [["en", "English"], ["hi", "हिन्दी"]], "en", () => changed()), way = choice("What to list", [["book", "The balance"], ["rows", "Entries I tick"]], "book", () => { show(); changed(); });

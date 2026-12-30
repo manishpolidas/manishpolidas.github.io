@@ -58,6 +58,8 @@ export const hasRtl = (s) => R.test(s);
 export const startsRtl = (s) => R.test(/\p{L}/u.exec(s)?.[0] || "");
 /** The paper people have: Letter in the United States, Canada, Mexico, the Philippines and the other countries that use it, A4 everywhere else. The language alone is not enough, as many browsers elsewhere say en-US. */
 export const paperHere = () => { try { return /^(US|CA|MX|PH|CO|CL|VE|CR|GT|PA|SV|DO|NI|PR)$/.test(new Intl.Locale(navigator.language).region || "") && /^(America|US|Canada)\/|^Pacific\/Honolulu|^Asia\/Manila/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "letter" : "a4"; } catch { return "a4"; } };
+/** The two papers people print on, in points. paperOf: a kept choice, or else the usual paper here. */
+export const PAPERS = { a4: ["A4", 595.28, 841.89], letter: ["US Letter", 612, 792] }, paperOf = (v) => (Object.hasOwn(PAPERS, v) ? v : paperHere()), paperSize = (v) => (PAPERS[v] || PAPERS.a4).slice(1);
 /** Is this browser in India? By its clock or its language. */
 export const inIndia = () => { try { return /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) || /-IN\b/i.test(navigator.language); } catch { return true; } };
 export const isRtl = (s) => { const n = s.match(RG)?.length || 0; return n > 0 && n > (s.match(/\p{L}/gu)?.length || 0) * 0.5; };

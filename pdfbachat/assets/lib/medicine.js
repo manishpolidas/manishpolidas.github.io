@@ -1,17 +1,17 @@
 // Medicine timetable: what a person copies from a prescription, printed as one large chart for the wall.
 // This is about health, so nothing is suggested, completed, corrected or left out here: no medicine names, amounts or times are in this code. What is typed is printed. What could be misread is shown to be checked.
 // Sheets are lists of plain drawing items, drawn on screen and in the PDF by the code of cert.js. Nothing is kept unless the person asks for it.
-import { el, out, download, plural, openJs, render, loadImage, UserError } from "./core.js";
+import { el, out, download, plural, openJs, render, loadImage, PAPERS, paperHere, paperOf, paperSize, UserError } from "./core.js";
 import { dropzone, field, meter, results, busy, dialog } from "./ui.js";
-import { button, choice } from "./kit.js";
-import { A4, FONT, TALL, RTL, HINDI, clean, cut, start, needHindi, plain, wide, lacks, shot, paint, makePdf } from "./cert.js";
+import { button, choice, paperPick } from "./kit.js";
+import { FONT, TALL, RTL, HINDI, clean, cut, start, needHindi, plain, wide, lacks, shot, paint, makePdf } from "./cert.js";
 
 const KEY = "pb-meds", MOST = 60, { min, max, round, ceil, abs, PI, sin, cos } = Math, ISO = /^\d{4}-\d\d-\d\d$/;
 /** Longest texts that still print large. Longer ones are refused in words, never cut. */
 const LONG = { t: [120, "The name"], q: [60, "The amount"], x: [80, "The days"], note: [220, "The note"] };
 const TIMES = [["m", "Morning", "सुबह"], ["n", "Noon", "दोपहर"], ["e", "Evening", "शाम"], ["g", "Night", "रात"]], FOOD = { b: ["Before food", "खाने से पहले"], a: ["After food", "खाने के बाद"], w: ["With food", "खाने के साथ"] };
 const OFTEN = { day: ["Every day", "हर दिन"], some: ["Not every day", "हर दिन नहीं"], need: ["Only when needed", "सिर्फ़ ज़रूरत पड़ने पर"] };
-const ROW = () => ({ t: "", q: "", d: false, qs: { m: "", n: "", e: "", g: "" }, w: { m: false, n: false, e: false, g: false }, o: "", x: "", f: "", u: "", note: "" }), EMPTY = () => ({ rows: [], who: "", by: "", lang: "both", days: 0, back: 0 });
+const ROW = () => ({ t: "", q: "", d: false, qs: { m: "", n: "", e: "", g: "" }, w: { m: false, n: false, e: false, g: false }, o: "", x: "", f: "", u: "", note: "" }), EMPTY = () => ({ rows: [], who: "", by: "", lang: "both", days: 0, paper: paperHere(), back: 0 });
 const iso = (n) => `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`, day = () => iso(new Date()), at = (s, by = 0) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d + by); };
 const said = (s, hi) => at(s).toLocaleDateString(hi ? "hi-IN-u-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
 
@@ -74,7 +74,7 @@ const stack = (v, gap) => { v = v.filter(Boolean); return { h: v.reduce((a, b) =
 const pair = (f, v, w, z, least) => { const t = v.join(" · "); return v.length < 2 || long(f, t) * z <= w ? block(f, t, w, z, least) : stack(v.map((x) => block(f, x, w, z, least)), 1); };
 
 /* ---------- The chart ---------- */
-const M = 28, W = A4[0], HH = A4[1], FULL = W - M * 2, CELL = 77, NAME = FULL - CELL * 4;
+const M = 28, CELL = 77; let W, HH, FULL, NAME; // of the paper, set by layout()
 /** Our own words in the language of the chart. What the person typed is never translated. */
 const words = (d) => ({ list: (en, hi) => (d.lang === "en" ? [en] : d.lang === "hi" ? [hi] : [en, hi]), one(en, hi) { return this.list(en, hi).join(" · "); }, safe: (en, hi) => (d.lang === "en" ? [en] : d.lang === "hi" ? [hi, en] : [en, hi]), date: (s) => said(s, d.lang === "hi") });
 /** Name, food, end and note of a medicine: the left side of its row. */
@@ -138,6 +138,7 @@ function pack(groups, room) {
 }
 /** -> {W, H, pages: [items], n: sheets of the chart itself, scale, cut: names with a word broken over two lines} */
 function layout(d, now = day(), from = now) {
+  [W, HH] = paperSize(d.paper); FULL = W - M * 2; NAME = FULL - CELL * 4;
   const L = words(d), rows = d.rows.filter(used), of = (o) => rows.filter((r) => (r.o || "some") === o), f = foot(d, L), many = (n) => top(d, L, now, 8, n).y, none = () => { throw new UserError("One medicine is too long for a sheet. Make its note shorter."); };
   const groups = (s) => { const g = []; if (of("day").length) g.push({ head: dayHead(L, s), rows: of("day").map((r) => daily(r, L, s, now)), gap: 0 }); if (of("some").length) g.push({ head: bar(L.one("Not every day. Look at the days", "हर दिन नहीं। दिन देखें")), rows: of("some").map((r) => other(r, L, s, now)), gap: 12 }); if (of("need").length) g.push({ head: bar(L.one(...OFTEN.need)), rows: of("need").map((r) => other(r, L, s, now)), gap: 12 }); return g; };
   if (!rows.length) { const h = dayHead(L, 1), t = many(1), o = [...top(d, L, now, 1, 1).o, ...h.put(t), ...f.o]; for (let i = 0; i < 7; i++) o.push(...grid(t + h.h + i * 62, 62)); return { W, H: HH, pages: [o], n: 1, scale: 1, sample: true }; }
@@ -152,7 +153,7 @@ function layout(d, now = day(), from = now) {
 const row = (x) => !!x && typeof x === "object" && !Array.isArray(x), str = (...v) => v.every((s) => typeof s === "string");
 /** True for a chart or a backup of this page that can be shown whole. Anything else is left alone and said to be unreadable: half a chart would be worse than none. */
 const fits = (v) => row(v) && v.app === KEY && Array.isArray(v.rows) && v.rows.length <= MOST && str(v.who, v.by) && ["en", "hi", "both"].includes(v.lang) && [0, 7, 15, 30].includes(v.days) && v.rows.every((r) => row(r) && str(r.t, r.q, r.x, r.note, r.u, r.o, r.f) && typeof r.d === "boolean" && row(r.qs) && row(r.w) && TIMES.every(([k]) => str(r.qs[k]) && typeof r.w[k] === "boolean") && ["", "day", "some", "need"].includes(r.o) && ["", "b", "a", "w"].includes(r.f) && (r.u === "" || (ISO.test(r.u) && iso(at(r.u)) === r.u)));
-const sound = (v) => ({ who: v.who, by: v.by, lang: v.lang, days: v.days, back: Number.isFinite(v.back) ? v.back : 0, rows: v.rows.map(({ t, q, d, qs, w, o, x, f, u, note }) => ({ t, q, d, qs: { ...qs }, w: { ...w }, o, x, f, u, note })) });
+const sound = (v) => ({ who: v.who, by: v.by, lang: v.lang, days: v.days, paper: paperOf(v.paper), back: Number.isFinite(v.back) ? v.back : 0, rows: v.rows.map(({ t, q, d, qs, w, o, x, f, u, note }) => ({ t, q, d, qs: { ...qs }, w: { ...w }, o, x, f, u, note })) });
 
 /* ---------- The page ---------- */
 function mount(root) {
@@ -203,7 +204,8 @@ function mount(root) {
   /* 2. The rest of the paper */
   const text = (k, l, h) => { const i = el("input", { type: "text", autocomplete: "off", autocorrect: "off", spellcheck: "false", oninput: () => { d[k] = i.value; edited(true); } }); i.value = d[k]; const b = field(l, i, h); b.classList.add("wide"); return { i, b }; }, who = text("who", "Who the medicines are for", "Printed on every sheet"), by = text("by", "Who wrote this chart out", "Printed at the bottom"), nameless = el("p.note", { hidden: true, role: "status" }, "No name of the person yet. If two people at home take medicines, two charts can be mixed up. A line to fill in by hand is printed.");
   const lang = choice("Words on the chart", [["both", "English and हिन्दी"], ["en", "English"], ["hi", "हिन्दी"]], d.lang, (v) => { d.lang = v; edited(); }), days = choice("Boxes to tick", [[0, "None"], [7, "7 days"], [15, "15 days"], [30, "30 days"]], d.days, (v) => { d.days = v; face(); edited(); }), first = el("input", { type: "date", value: from, max: "9999-12-31", oninput: () => { if (ISO.test(first.value)) { from = first.value; edited(true); } } }), firstB = field("First day", first), face = () => { firstB.hidden = !d.days; tickNote.hidden = !d.days; }, tickNote = el("p.small", {}, "Printed on separate sheets. Medicines that are not for every day get lines for the dates instead of boxes.");
-  const s2 = el("section.step", {}, el("h2", {}, "2. On the chart"), who.b, by.b, nameless, el("b.md-lab", {}, "Words on the chart"), lang.box, el("p.small", {}, "Morning, Night and the other fixed words. What you type is printed as typed, not translated."), el("b.md-lab", {}, "Boxes to tick for each day"), days.box, firstB, tickNote);
+  const paper = paperPick(d.paper, (v) => { d.paper = v; edited(); }), pn = () => PAPERS[d.paper][0];
+  const s2 = el("section.step", {}, el("h2", {}, "2. On the chart"), who.b, by.b, nameless, el("b.md-lab", {}, "Words on the chart"), lang.box, el("p.small", {}, "Morning, Night and the other fixed words. What you type is printed as typed, not translated."), el("b.md-lab", {}, "Boxes to tick for each day"), days.box, firstB, tickNote, el("b.md-lab", {}, "Paper"), paper.box);
 
   /* 3. Keeping it: only when asked, because it says something about a person's health */
   const keepI = el("input", { type: "checkbox", onchange: () => setKeep(keepI.checked) }), keepF = field("Keep this chart in this browser", keepI, "This is health information. Anyone who uses this browser could open it."), keepNote = el("p.small", { role: "status" }), file = el("input.vh", { type: "file", accept: ".json", tabindex: "-1", "aria-hidden": "true", onchange: () => { const x = file.files[0]; file.value = ""; if (x) restore(x); } }), backB = kb("Back up", backup), wipeB = kb("Clear the chart", wipe), odd = el("p.bad", { role: "alert", hidden: true }), said1 = el("p.md-said", { role: "status", hidden: true }); keepF.classList.add("ck");
@@ -241,7 +243,7 @@ function mount(root) {
   addEventListener("pagehide", () => { if (timers.keep) keep(); }); addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) changedElsewhere(); });
   addEventListener("beforeunload", (e) => { if (dirty && filled() && (!keeping || shut || gone || unread)) e.preventDefault(); });
   /** Takes over a whole chart. Every line has to be checked again. */
-  function all(v) { Object.assign(d, v); who.i.value = d.who; by.i.value = d.by; lang.set(d.lang, true); days.set(d.days, true); open = null; hush(); if (!d.rows.length) d.rows.push((open = ROW())); face(); draw(); keepSay(); edited(false, true); }
+  function all(v) { Object.assign(d, v); who.i.value = d.who; by.i.value = d.by; lang.set(d.lang, true); days.set(d.days, true); paper.set(d.paper, true); open = null; hush(); if (!d.rows.length) d.rows.push((open = ROW())); face(); draw(); keepSay(); edited(false, true); }
   const tell1 = (t, undo) => { say(odd); said1.replaceChildren(el("span", {}, t), ...(undo ? [el("button.lnk", { type: "button", onclick: () => { said1.hidden = true; undo(); } }, "Undo")] : [])); said1.hidden = false; };
   function backup() { d.back = Date.now(); const n = `medicine-chart-backup-${day()}.json`; download(new Blob([packed()], { type: "application/json" }), n); dirty = false; keep(); tell1(`Backup made: ${n}. Check that it is in your Downloads. It is not locked, so keep it where only you can open it.`); }
   async function restore(x) {
@@ -258,7 +260,7 @@ function mount(root) {
     if (!ready) return; const me = ++seq; await letters(); if (me !== seq) return; let p; try { p = layout(d, day(), from); } catch (e) { stage.replaceChildren(); if (!(e instanceof UserError)) console.error(e); return say(info, e instanceof UserError ? e.message : "This chart could not be laid out."); }
     const w = stage.clientWidth - 24, tall = matchMedia("(min-width:900px)").matches ? max(320, innerHeight * 0.68) : 1e4, k = min(w / p.W, tall / p.H); if (!(k > 0)) return; const q = min(3, max(1.5, devicePixelRatio || 1)) * k, N = p.pages.length;
     stage.replaceChildren(...p.pages.map((items, i) => { const c = el("canvas", { role: "img", "aria-label": `Sheet ${i + 1} of ${N}` }); c.width = round(p.W * q); c.height = round(p.H * q); c.style.width = p.W * k + "px"; const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); paint(g, items, {}, q); return c; }));
-    say(info, p.sample ? "An empty chart. Your medicines appear here as you type." : `${plural(N, "A4 sheet")}.${N > 1 ? ` Each one says which sheet it is, such as Sheet 1 of ${N}.` : ""}${p.n > 1 ? ` The chart needs ${p.n} sheets to stay large.` : ""}`);
+    say(info, p.sample ? "An empty chart. Your medicines appear here as you type." : `${plural(N, `${pn()} sheet`)}.${N > 1 ? ` Each one says which sheet it is, such as Sheet 1 of ${N}.` : ""}${p.n > 1 ? ` The chart needs ${p.n} sheets to stay large.` : ""}`);
   }
   let wide0 = 0; new ResizeObserver(() => { if (abs(stage.clientWidth - wide0) > 2) { wide0 = stage.clientWidth; show(); } }).observe(stage);
 
@@ -268,12 +270,12 @@ function mount(root) {
     try { await letters(); const p = layout(d, now, from); n = p.pages.length; o = out(`Medicine chart ${said(now)}.pdf`, await makePdf({}, { W: p.W, H: p.H, fixed: [], each: (q) => q.items, title: `Medicine chart ${said(now)}` }, p.pages.map((items) => ({ name: "", items })), new Map(), (i) => m.set(i / n, `Sheet ${i} of ${n}`)), { of: [] }); m.done(); } catch (e) { err = e; } // of: no photo of a prescription goes along to "Earlier versions"
     working = false; plate.inert = false; label(); if (err) { m.fail(err, false); return go.focus(); } await what(o, n, now);
   }
-  function save(o, n, now) { results(res, [o], { note: `${plural(rows().length, "medicine")} on ${plural(n, "A4 sheet")}, dated ${said(now)}. Print it on A4. Throw away older charts.` }); const h = res.querySelector(".verdict"); h.tabIndex = -1; h.focus({ preventScroll: true }); res.scrollIntoView({ block: "start", behavior: calm() }); }
+  function save(o, n, now) { results(res, [o], { note: `${plural(rows().length, "medicine")} on ${plural(n, `${pn()} sheet`)}, dated ${said(now)}. Print it on ${pn()}. Throw away older charts.` }); const h = res.querySelector(".verdict"); h.tabIndex = -1; h.focus({ preventScroll: true }); res.scrollIntoView({ block: "start", behavior: calm() }); }
   /** A computer prints from here. A phone gets its own list, where Print often is, or the file. */
   let url = ""; async function print(o, n, now) {
     const phone = navigator.pdfViewerEnabled === false || /Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)), f = new File([o.blob], o.name, { type: "application/pdf" }), sheets = n > 1 ? ` All ${n} sheets belong together.` : "";
-    if (phone && navigator.canShare?.({ files: [f] })) { say(told, "Choose Print in the list. If it is not there, press Save as PDF and print that file on A4." + sheets); try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === "AbortError") return; } } if (phone) { save(o, n, now); return say(told, "This browser cannot print from here. Press Download below and print that file on A4."); }
-    document.querySelector(".md-print")?.remove(); URL.revokeObjectURL(url); url = URL.createObjectURL(o.blob); const fr = el("iframe.md-print", { src: url, title: "Chart to print", tabindex: "-1" }), no = "press Save as PDF and print that file."; say(told, `Print on A4. If no print window opens, ${no}${sheets}`); fr.onload = () => setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch { say(told, `This browser did not open its print window. Please ${no}`); } }, 300); document.body.append(fr);
+    if (phone && navigator.canShare?.({ files: [f] })) { say(told, `Choose Print in the list. If it is not there, press Save as PDF and print that file on ${pn()}.${sheets}`); try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === "AbortError") return; } } if (phone) { save(o, n, now); return say(told, `This browser cannot print from here. Press Download below and print that file on ${pn()}.`); }
+    document.querySelector(".md-print")?.remove(); URL.revokeObjectURL(url); url = URL.createObjectURL(o.blob); const fr = el("iframe.md-print", { src: url, title: "Chart to print", tabindex: "-1" }), no = "press Save as PDF and print that file."; say(told, `Print on ${pn()}. If no print window opens, ${no}${sheets}`); fr.onload = () => setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch { say(told, `This browser did not open its print window. Please ${no}`); } }, 300); document.body.append(fr);
   }
 
   if (!d.rows.length) d.rows.push((open = ROW())); draw(); face(); busy(filled()); keepSay(); label(); (async () => { await start(); ready = true; draw(); await show(); label(); root.dataset.meds = "1"; })().catch((e) => { console.error(e); m.fail(new UserError("The letter shapes did not load. Check your connection and reload the page."), false); });

@@ -1,6 +1,6 @@
 // Compare two PDFs: one text with the changes marked (redline.js), both pages side by side, or a pixel overlay. Saves the redline or a report.
 import { L, el, openJs, render, out, download, stem, plural, toBytes, drawLine, measure, savePdf, size } from "./core.js";
-import { dropzone, fields, toDesk } from "./ui.js";
+import { dropzone, fields, tellDone, toDesk } from "./ui.js";
 import { choice, button, job, meter, put, ocrOpts, ocrNote, keepLang } from "./kit.js";
 import { readBoth, diffDocs, oneText, whichOld, stamp, savePdfOf, saveWordOf, FLAG } from "./redline.js";
 
@@ -40,7 +40,7 @@ const compare = { mount(root) {
     const names = F.map((x) => x.name), g = whichOld(names) || whichOld(names, [await one(F[0]), await one(F[1])]); if (me !== F || fixed) return; if (!g) { why = "Neither the names nor the dates in the files say which one is older. Check that Old and New are right."; told.textContent = [left, why].filter(Boolean).join(" "); return; } why = `${F[g.old].name} is taken as the old file, by ${g.why}. If that is wrong, press Swap.`; if (g.old) F = [F[1], F[0]]; draw();
   }
   function swap() { fixed = true; why = "Old and new were swapped by you."; F = [F[1], F[0]]; const again = !res.hidden && R && W; draw(); if (again) job(m, go, async (p) => { W.reverse(); D.reverse(); await compareNow(p); }); }
-  async function compareNow(p, me = F) { vis = []; gen++; const d = me === F && (await diffDocs(W[0], W[1], f.val, p)); if (me !== F) { if (F.length > 1) told.textContent = `${why} Press Compare again.`.trim(); return false; } R = d; at = 0; sel = -1; used = JSON.stringify([...W.o, f.val.cs, f.val.punct]); late.hidden = true; build(W.map((x) => !x.toks.length)); res.hidden = false; await show(); }
+  async function compareNow(p, me = F) { vis = []; gen++; const d = me === F && (await diffDocs(W[0], W[1], f.val, p)); if (me !== F) { if (F.length > 1) told.textContent = `${why} Press Compare again.`.trim(); return false; } R = d; at = 0; sel = -1; used = JSON.stringify([...W.o, f.val.cs, f.val.punct]); late.hidden = true; build(W.map((x) => !x.toks.length)); res.hidden = false; await show(); tellDone(res); }
   const start = () => (F.length < 2 ? draw() : job(m, go, async (p) => {
     const me = F;
     for (const d of D) d.loadingTask.destroy(); D = []; W = R = null; gen++; res.hidden = true; vis = [];

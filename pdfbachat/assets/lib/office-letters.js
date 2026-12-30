@@ -87,7 +87,7 @@ function read() {
 
 /** o: {root, back(): to the editor, edit(html, name): opens the text there} */
 export function openLetter(id, { root, back, edit }) {
-  const l = LETTERS[id], d = read(), wide = matchMedia("(min-width:900px)"); let mine = (d.of[id] ||= { date: ISO() }), two = mine.two === "1", ids = [], cur = "", timer, warned = false;
+  const l = LETTERS[id], d = read(), me0 = { ...d.me }, wide = matchMedia("(min-width:900px)"); let mine = (d.of[id] ||= { date: ISO() }), two = mine.two === "1", ids = [], cur = "", timer, warned = false;
   const has = (k) => { const v = ME.includes(k) ? d.me[k] : mine[k]; return v?.trim() ? v.trim() : ""; }, put = (k, v) => ((ME.includes(k) ? d.me : mine)[k] = v), nameOf = (k) => G[k][0];
   const needed = () => [...new Set(script(l, d.lang, two).flatMap(([, s]) => parts(s, has, d.lang)).filter((x) => x.g && !x.v).map((x) => x.g))];
   const paper = el("div.ol-paper", { role: "group", "aria-label": "The letter" }), left = el("b", { role: "status" }), form = el("div.ol-list"), kept = el("p.small", { role: "status" }), res = el("div.plate.out", { hidden: true }), m = meter(), go = button("Make the letter", () => make(), "");
@@ -131,9 +131,11 @@ export function openLetter(id, { root, back, edit }) {
   const over = () => shut(); wide.addEventListener("change", over); vv?.addEventListener("resize", sized); vv?.addEventListener("scroll", moved);
 
   function changed() { res.hidden = true; draw(); clearTimeout(timer); kept.textContent = ""; timer = setTimeout(save, 500); }
-  function save() { clearTimeout(timer); mine.two = two ? "1" : ""; try { localStorage.setItem(KEY, JSON.stringify(d)); kept.textContent = "Kept in this browser, so you can write a reminder later."; } catch { kept.textContent = "This browser cannot keep the letter. Save the PDF before you leave."; if (!warned) toast(kept.textContent); warned = true; } }
+  /** What to keep. Another tab may have written another letter meanwhile, so only this letter goes in, and of the name, address and phone what was changed here. */
+  function joined(own) { const now = read(), of = { ...now.of }, me = now.me; if (own) of[id] = own; else delete of[id]; for (const k of ME) if ((d.me[k] || "") !== (me0[k] || "")) me[k] = me0[k] = d.me[k] || ""; return { ...d, me, of }; }
+  function save() { clearTimeout(timer); mine.two = two ? "1" : ""; try { localStorage.setItem(KEY, JSON.stringify(joined(mine))); kept.textContent = "Kept in this browser, so you can write a reminder later."; } catch { kept.textContent = "This browser cannot keep the letter. Save the PDF before you leave."; if (!warned) toast(kept.textContent); warned = true; } }
   function turn(v) { two = v; if (which.value !== v) which.set(v, true); if (v) { mine.first ||= mine.made || mine.date || ""; if (!mine.date2 && mine.first !== ISO()) mine.date2 = ISO(); } cur = ""; changed(); build(); }
-  function clear() { const was = structuredClone(d), wasTwo = two; d.of[id] = mine = { date: ISO() }; d.me = {}; two = false; which.set(false, true); cur = ""; changed(); build(); clearTimeout(timer); const o = Object.keys(d.of).filter((k) => k !== id); try { if (o.length) { const { [id]: _, ...rest } = d.of; localStorage.setItem(KEY, JSON.stringify({ ...d, of: rest })); } else localStorage.removeItem(KEY); } catch { /* storage is blocked */ } kept.textContent = "";
+  function clear() { const was = structuredClone(d), wasTwo = two; d.of[id] = mine = { date: ISO() }; d.me = {}; two = false; which.set(false, true); cur = ""; changed(); build(); clearTimeout(timer); try { const k = joined(); if (Object.keys(k.of).length) localStorage.setItem(KEY, JSON.stringify(k)); else localStorage.removeItem(KEY); } catch { /* storage is blocked */ } kept.textContent = "";
     toast("Letter cleared, with your name, address and phone.", { label: "Undo", run: () => { Object.assign(d, was); mine = d.of[id]; two = wasTwo; which.set(two, true); lang.set(d.lang, true); sheet.set(d.paper || paperHere(), true); changed(); build(); } }); }
 
   /** Makes the PDF on one page, with smaller letters if it has to. copy: a second page for the stamp. */

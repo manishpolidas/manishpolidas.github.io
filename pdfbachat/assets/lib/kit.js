@@ -130,8 +130,8 @@ export async function copy(text) { try { await navigator.clipboard.writeText(tex
 /** Lets a mount show progress and friendly errors around an async job. */
 /** o: what m.fail() adds to a stop. A run that a newer one took over leaves the line to that one. */
 export async function job(m, btn, fn, o) {
-  if (btn) btn.disabled = true; m.set(0.02, "Working…");
-  try { const r = await fn((p, t) => m.set(p, t)); m.done(); return r; } catch (e) { if (e?.old) return; if (e?.name === "AbortError" && !m.stopping) m.done(); else m.fail(e, undefined, o); } finally { if (btn) btn.disabled = false; }
+  const had = btn && document.activeElement === btn; if (btn) btn.disabled = true; m.set(0.02, "Working…");
+  try { const r = await fn((p, t) => m.set(p, t)); m.done(); return r; } catch (e) { if (e?.old) return; if (e?.name === "AbortError" && !m.stopping) m.done(); else m.fail(e, undefined, o); } finally { if (btn) btn.disabled = false; if (had) setTimeout(() => (document.activeElement || document.body) === document.body && btn.focus({ preventScroll: true }), 300); } // switched off it lost the focus: back to it, unless the result took it
 }
 /** Markdown from outside, made safe: known tags only, no attributes, no pictures, http links only. */
 const OK = new Set("P H1 H2 H3 H4 H5 H6 UL OL LI STRONG EM B I CODE PRE BLOCKQUOTE TABLE THEAD TBODY TR TH TD BR HR DEL A".split(" "));

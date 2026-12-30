@@ -99,8 +99,8 @@ function cites(node, f) {
 const savers = (name, text, title) => el("p.acts", {},
   button("Copy", async () => toast((await copy(text())) ? "Copied." : "This browser did not allow copying.")),
   button("Text", () => saveAs(out(name + ".txt", text()))),
-  button("Word", async (e) => { e.target.disabled = true; try { saveAs(await mdDocx(text(), name)); } catch (x) { console.error(x); toast("The Word file could not be made."); } e.target.disabled = false; }),
-  button("PDF", async (e) => { e.target.disabled = true; try { saveAs(await mdPdf(text(), name, title)); } catch (x) { console.error(x); toast("The PDF could not be made. Use Text or Word instead."); } e.target.disabled = false; }));
+  button("Word", async (e) => { e.target.disabled = true; try { saveAs(await mdDocx(text(), name)); } catch (x) { console.error(x); toast("The Word file could not be made."); } e.target.disabled = false; if (document.activeElement === document.body) e.target.focus({ preventScroll: true }); }),
+  button("PDF", async (e) => { e.target.disabled = true; try { saveAs(await mdPdf(text(), name, title)); } catch (x) { console.error(x); toast("The PDF could not be made. Use Text or Word instead."); } e.target.disabled = false; if (document.activeElement === document.body) e.target.focus({ preventScroll: true }); }));
 async function mdPdf(md, name, title) {
   const { htmlToPdf } = await import("./html2pdf.js");
   const r = await htmlToPdf((await safeMarkdown(md)).innerHTML, { size: [595.28, 841.89], margin: 54, title });
@@ -130,8 +130,8 @@ function frame(root, { tool, action, local, only, opts = [], md, extraChars, run
   fl.set("range", "");
   async function start() {
     ctl = new AbortController(); stop.hidden = eng.kind !== "gemini"; res.hidden = false; res.replaceChildren();
-    await job(m, go, async (p) => { const ps = picked(text, fl.val.range); if (!ps.length) throw new UserError("Those pages have no text."); await run({ f, ps, opts: fl.val, eng, res, progress: p, signal: ctl.signal }); });
-    stop.hidden = true; if (!res.childNodes.length) res.hidden = true;
+    await job(m, go, async (p) => { const ps = picked(text, fl.val.range); if (!ps.length) throw new UserError("Those pages have no text."); await run({ f, ps, opts: fl.val, eng, res, progress: p, signal: ctl.signal }); tellDone(res); });
+    if (document.activeElement === stop) go.focus({ preventScroll: true }); stop.hidden = true; if (!res.childNodes.length) res.hidden = true;
   }
   return { sh, eng, fl, res };
 }
@@ -177,7 +177,7 @@ const summarize = { mount(root) {
         const words = ps.reduce((a, p) => a + (p.t.match(WORD) || []).length, 0), kept = s.reduce((a, x) => a + (x.s.match(WORD) || []).length, 0);
         const md = `# Summary of ${f.name}\n\n## Key points\n\n${s.map((x) => `- ${x.s} (page ${x.n})`).join("\n")}\n\n## Key terms\n\n${k.map((x) => `- ${x.term}: ${plural(x.count, "time")}, page ${x.pages.slice(0, 8).join(", ")}`).join("\n")}\n`;
         put(res, verdict("Key points", `${plural(words, "word")} cut to ${kept.toLocaleString("en-IN")}`), el("ul.aipts", {}, s.map((x) => el("li", {}, x.s, " ", pageBtn(f, x.n)))),
-          k.length && el("h3", {}, "Key terms"), el("ul.aiterms", {}, k.map((x) => el("li", {}, el("b", {}, x.term), ` ${plural(x.count, "time")} `, x.pages.slice(0, 4).map((n) => pageBtn(f, n))))), savers(name, () => md, "Summary")); tellDone(res);
+          k.length && el("h3", {}, "Key terms"), el("ul.aiterms", {}, k.map((x) => el("li", {}, el("b", {}, x.term), ` ${plural(x.count, "time")} `, x.pages.slice(0, 4).map((n) => pageBtn(f, n))))), savers(name, () => md, "Summary"));
       } else {
         const box = el("div"); res.replaceChildren(verdict("Summary", "Written by Gemini. Check it against the pages it names."), box); progress(0.3, "Waiting for Gemini…");
         let n = 0; const show = async (t) => { const me = ++n, x = await safeMarkdown(t); if (me === n) box.replaceChildren(cites(x, f)); };
@@ -237,7 +237,7 @@ const chat = { mount(root) {
       const { text: a } = await eng.ask({ signal: ctl.signal, system: "Answer questions about the document. Be brief and exact. " + RULE + " Reply in the language of the question.", contents: turns, onText: (x) => { b ||= say("bot", box); p(0.7, "Gemini is writing…"); show(x); } });
       await show(a); if (hist === mine) hist.push({ role: "user", parts: [{ text: t }] }, { role: "model", parts: [{ text: a }] }); b?.scrollIntoView({ block: "nearest" });
     });
-    busy = false; stop.hidden = true;
+    busy = false; if (document.activeElement === stop) q.focus({ preventScroll: true }); stop.hidden = true;
     if (!m.box.hidden && !q.value) q.value = t;
   }
   return sh.dz;

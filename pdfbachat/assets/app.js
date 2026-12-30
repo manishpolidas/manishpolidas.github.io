@@ -53,32 +53,46 @@
   let tall = innerHeight; addEventListener("resize", () => { const a = d.activeElement, less = innerHeight < tall - 100; tall = innerHeight; if (less && a?.matches("input,textarea") && a.getBoundingClientRect().bottom > tall - 100) a.scrollIntoView({ block: "center" }); });
   const menu = $(".menu");
   d.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
-  d.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.firstElementChild.focus(); } if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(d.activeElement.tagName) && !d.activeElement.isContentEditable && q) { e.preventDefault(); q.focus(); } });
+  d.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.firstElementChild.focus(); } });
   const q = $("#q"), all = () => (all.p ||= fetch(base + "tools.json").then((r) => r.json()).catch((e) => { all.p = null; throw e; }));
-  const row = (t) => { const a = d.createElement("a"), easy = t.id === "view-pdf" && /dyslex|eas(y|ier)|spacing|cream|tint|ruler|adhd|aasan|आसान/i.test(q?.value); a.href = base + t.id + "/" + (t.id === "create-pdf" && q?.value ? "#find=" + encodeURIComponent(q.value.trim()) : easy ? "#easy" : ""); a.dataset.t = t.id; a.dataset.n = easy ? "Easier to read" : t.name; const b = d.createElement("b"), s = d.createElement("span"); b.textContent = a.dataset.n; s.textContent = easy ? "Read a PDF with more space, a calm background and one line at a time." : t.desc; a.append(b, s); return a; };
-  if (q) {
-    const res = $("#hres"), say = $("#hsay"); let at = -1;
+  const row = (t, v = "") => { const a = d.createElement("a"), easy = t.id === "view-pdf" && /dyslex|eas(y|ier)|spacing|cream|tint|ruler|adhd|aasan|आसान/i.test(v); a.href = base + t.id + "/" + (t.id === "create-pdf" && v ? "#find=" + encodeURIComponent(v.trim()) : easy ? "#easy" : ""); a.dataset.t = t.id; a.dataset.n = easy ? "Easier to read" : t.name; const b = d.createElement("b"), s = d.createElement("span"); b.textContent = a.dataset.n; s.textContent = easy ? "Read a PDF with more space, a calm background and one line at a time." : t.desc; a.append(b, s); return a; };
+  /** Favourites first, then what was used last: [tool, is it a favourite]. */
+  const yours = (not) => all().then((ts) => { const f = get("pb-fav"), r = get("pb-rec").filter((x) => !f.includes(x)); return [...f, ...r].filter((x) => x !== not).slice(0, 8).map((i) => [ts.find((t) => t.id === i), f.includes(i)]).filter((x) => x[0]); });
+  /** The search, on the start page and in the small window (quick.js). idle(): what to show while nothing is typed. */
+  const seek = (q, res, say, idle) => {
+    let at = -1;
     const find = async () => {
       const w = q.value.toLowerCase().replace(/(\d)([a-z])/g, "$1 $2").trim().split(/\s+/).filter((x) => x && !/^(a|an|the|to|my|i|want|how|pdf|pdfs|from|in|of|do|me|please|under|below|upto|less|than|hai|h|ko|ka|ki|ke|se|mein|main|mujhe|mera|meri|karo|karna|karne|kare|karein|kaise|chahiye|को|का|की|के|से|में|है|करें|करो|करना|कैसे|मुझे|पीडीएफ)$/.test(x)), raw = q.value.trim();
-      if (!raw) { res.hidden = true; return; }
-      let ts; try { ts = await all(); } catch { const li = d.createElement("li"), p = d.createElement("p"); p.textContent = say.textContent = "The list of tools did not load. Check your internet and type again, or open a group below."; li.append(p); res.replaceChildren(li); res.hidden = false; return; } const all_ = w.length ? w : [raw.toLowerCase()];
+      if (!raw) { at = -1; if (idle) idle(); else res.hidden = true; return; }
+      let ts; try { ts = await all(); } catch { const li = d.createElement("li"), p = d.createElement("p"); p.textContent = say.textContent = "The list of tools did not load. Check your internet and type again" + (idle ? "." : ", or open a group below."); li.append(p); res.replaceChildren(li); res.hidden = false; return; } if (raw !== q.value.trim()) return; const all_ = w.length ? w : [raw.toLowerCase()];
       // A word nobody uses may be a slip of the finger: then words one letter away count too.
       const near = (a, b) => { if (Math.abs(a.length - b.length) > 1) return 0; let i = 0; while (i < a.length && a[i] === b[i]) i++; let j = 0; while (j < Math.min(a.length, b.length) - i && a.at(-1 - j) === b.at(-1 - j)) j++; const p = a.length - i - j, q = b.length - i - j; return p + q === 1 ? 2 : p < 2 && q < 2 ? 1 : p === 2 && q === 2 && a[i] === b[i + 1] && a[i + 1] === b[i] ? 2 : 0; }; // a letter missing or swapped is likelier than a wrong one
       const look = (loose, use = all_) => ts.map((t, i) => { const n = t.name.toLowerCase(), k = (t.kw + " " + t.desc).toLowerCase(); let s = 0; for (const x of use) { const c = (" " + n).includes(" " + x) ? 5 : n.includes(x) ? 3 : (" " + k).includes(" " + x) ? 2 : k.includes(x) ? 1 : loose && x.length > 3 ? Math.max(...(n + " " + k).split(/[\s,.]+/).map((y) => near(x, y))) / 2 : 0; if (!c) return null; s += c; } if (n.startsWith(raw.toLowerCase())) s += 4; return { t, s: s - i / 1000 }; }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 8);
       let hits = look(); if (!hits.length) hits = look(true); const bare = all_.filter((x) => !/^\d|^(kb|mb|cm|mm|px)$/.test(x)); if (!hits.length && bare.length && bare.length < all_.length) hits = look(false, bare);
-      res.replaceChildren(...hits.map((x) => { const li = d.createElement("li"); li.append(row(x.t)); return li; }));
+      res.replaceChildren(...hits.map((x) => { const li = d.createElement("li"); li.append(row(x.t, q.value)); return li; }));
       if (!hits.length) { const p = d.createElement("p"); p.textContent = "No tool matches that. Try a shorter word, such as merge or Word."; const li = d.createElement("li"); li.append(p); res.append(li); }
       res.hidden = false; at = -1; say.textContent = hits.length + " tools found";
     };
     q.oninput = find; q.onfocus = () => q.value && find();
-    const go = $('.botbar a[href$="#find"]'); if (go) go.onclick = (e) => { e.preventDefault(); $("#find").scrollIntoView(); q.focus({ preventScroll: true }); }; // one tap, and the keyboard is there
-    q.form.onsubmit = (e) => { e.preventDefault(); const a = res.querySelectorAll("a")[Math.max(0, at)]; if (a) a.click(); };
+    q.form.onsubmit = (e) => { e.preventDefault(); const a = (at >= 0 || q.value.trim()) && res.querySelectorAll("a")[Math.max(0, at)]; if (a) a.click(); };
     q.onkeydown = (e) => { const as = [...res.querySelectorAll("a")]; if (e.key === "Escape") res.hidden = true; if (/^Arrow(Up|Down)$/.test(e.key) && as.length) { e.preventDefault(); at = (at + (e.key === "ArrowDown" ? 1 : -1) + as.length) % as.length; as.forEach((a, i) => a.classList.toggle("on", i === at)); as[at].scrollIntoView({ block: "nearest" }); say.textContent = as[at].firstChild.textContent; } };
-    d.addEventListener("click", (e) => { if (!e.target.closest(".find")) res.hidden = true; });
-    const p = new URLSearchParams(location.search).get("q"); if (p) { q.value = p; find(); }
+  };
+  if (q) {
+    const res = $("#hres"); seek(q, res, $("#hsay")); d.addEventListener("click", (e) => { if (!e.target.closest(".find")) res.hidden = true; });
+    const go = $('.botbar a[href$="#find"]'); if (go) go.onclick = (e) => { e.preventDefault(); $("#find").scrollIntoView(); q.focus({ preventScroll: true }); }; // one tap, and the keyboard is there
+    const p = new URLSearchParams(location.search).get("q"); if (p) { q.value = p; q.oninput(); }
   }
+  /* Ctrl+K, Cmd+K on a Mac, and "/" while nobody types: the search of the start page, on other pages a small window (quick.js). On the window, so that an editor with a use of its own for the key comes first. */
+  const mac = /^(Mac|iP)/.test(navigator.platform), hint = $(".find kbd"); if (hint && mac) hint.textContent = "⌘ K";
+  window.pbSeek = { seek, yours, row };
+  if (window === top) addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.isComposing || e.altKey) return; const c = e.ctrlKey || e.metaKey, box = $("dialog[open]");
+    if (c ? e.shiftKey || (mac ? e.ctrlKey : e.metaKey) || !(e.key.toLowerCase() === "k" || (e.code === "KeyK" && !/^[a-z]$/i.test(e.key))) : e.key !== "/" || e.target.isContentEditable || $("#zd-q") || e.target.closest?.("select,textarea,input:not([type=checkbox],[type=radio],[type=range],[type=file])")) return; // Ctrl+K deletes to the end of the line on a Mac. Open a ZIP has its own "/"
+    if (box && !box.matches(".qk")) return; e.preventDefault(); if (e.repeat) return;
+    if (!box && q?.getClientRects().length) { q.focus(); q.select(); } else (window.pbQuick ? Promise.resolve() : js("quick.js")).then(() => pbQuick(), () => tell("The search did not load. Check your connection and try again."));
+  });
   const mine = $("#mine");
-  if (mine) all().then((ts) => { const f = get("pb-fav"), r = get("pb-rec").filter((x) => !f.includes(x)), ids = [...f, ...r].slice(0, 8), hit = ids.map((i) => ts.find((t) => t.id === i)).filter(Boolean); if (!hit.length) return; mine.hidden = false; mine.querySelector(".hstart").replaceChildren(...hit.map((t) => { const a = d.createElement("a"); a.href = base + t.id + "/"; a.dataset.t = t.id; a.dataset.n = t.name; a.textContent = (f.includes(t.id) ? "★ " : "") + t.name; return a; })); }).catch(() => {});
+  if (mine) yours().then((l) => { if (!l.length) return; mine.hidden = false; mine.querySelector(".hstart").replaceChildren(...l.map(([t, f]) => { const a = d.createElement("a"); a.href = base + t.id + "/"; a.dataset.t = t.id; a.dataset.n = t.name; a.textContent = (f ? "★ " : "") + t.name; return a; })); }).catch(() => {});
   const tool = $("#tool")?.dataset.tool, fav = $("#fav");
   if (tool) {
     set("pb-rec", [tool, ...get("pb-rec").filter((x) => x !== tool)].slice(0, 8));

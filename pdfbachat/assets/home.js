@@ -1,9 +1,10 @@
 // The desk: papers you open or drop, tools you pick up. A tool and a paper together open the tool with the files in it.
 import { $, $$, el, L, openJs, render, size, plural, uid } from "./lib/core.js";
 import * as ui from "./lib/ui.js";
+import { kind } from "./lib/arrive.js";
 const { handTo, handed, toast } = ui, store = ui.desk; // store is missing for a few minutes after an update, when an older ui.js is still cached
 const base = document.documentElement.dataset.base, desk = $("#desk"), paper = $("#paper"), pick = $("#pick"), say = $("#hand"), fine = matchMedia("(hover:hover) and (pointer:fine)").matches, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-/* PDFs opened from the computer: only where the browser can hand files to an installed site. This listens at once, because the browser says early that the site can be installed. */
+/* Files opened from the computer: only where the browser can hand files to an installed site. This listens at once, because the browser says early that the site can be installed. */
 let O = null; const opener = "launchQueue" in window ? import("./lib/opened.js").then((m) => (O = m)).catch((e) => console.warn(e?.message || e)) : Promise.resolve(), canAdd = new Promise((r) => { if (fine) addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); r(e); }); });
 let K = null, S = null, sorting = false, synced = false; // stack.js: the order of the papers, and the list to change it
 let V = null, papers = [], held = null, ghost = null, tasks, steps;
@@ -11,13 +12,11 @@ let V = null, papers = [], held = null, ghost = null, tasks, steps;
 /** The theme Simple says some things in other words, and shows eight rows (#simple) in place of the tools in the tray. */
 const W = (a, b) => (document.documentElement.dataset.skin === "simple" ? b : a);
 /* What each tool can open, by kind of file. Kinds not named here go to any tool in ANY. */
-const EXT = { zip: "zip", pdf: "pdf", jpg: "pic", jpeg: "pic", png: "pic", webp: "pic", gif: "pic", bmp: "pic", svg: "pic", heic: "pic", avif: "pic", docx: "word", xlsx: "excel", pptx: "slides", csv: "csv", tsv: "csv", html: "html", htm: "html", md: "md", txt: "txt", epub: "epub", mp3: "sound", m4a: "sound", wav: "sound", ogg: "sound", webm: "sound" };
-const NAME = { zip: "ZIPs", pdf: "PDFs", pic: "photos", word: "Word files", excel: "Excel files", slides: "PowerPoint files", csv: "CSV files", html: "HTML files", md: "Markdown files", txt: "text files", epub: "e-books", sound: "recordings", other: "that kind of file" };
-const FITS = { zip: ["open-zip"], pdf: ["check-before-sending", "edit-pdf", "fill-pdf-form"], pic: ["image-to-pdf", "compress-image", "watermark-pdf", "merge-pdf", "photo-fitter", "crop-picture", "photo-sheet", "signature-cleaner", "words-from-picture", "arrows-on-pictures", "join-screenshots", "hide-in-photo", "photo-date-place", "number-cover", "both-sides", "convert-image", "scan-to-pdf", "handwriting-to-pdf", "thumbmark-generator", "organize-pdf", "gst-filing-prep", "exhibit-covers", "expense-claim", "travel-folder", "poster-pdf", "biodata", "upload-pack"], word: ["word-to-pdf", "front-page", "question-paper", "upload-pack"], excel: ["excel-to-pdf", "statement-total", "certificates", "form-letters", "price-labels", "price-list", "address-labels", "upload-pack"], slides: ["powerpoint-to-pdf", "slide-notes", "upload-pack"], csv: ["csv-to-pdf", "statement-total", "certificates", "form-letters", "price-labels", "price-list", "address-labels"], html: ["html-to-pdf"], md: ["markdown-to-pdf"], txt: ["text-to-pdf", "price-list", "address-labels", "question-paper", "upload-pack"], epub: ["epub-to-pdf"], sound: ["transcribe-audio"], other: [] };
+const NAME = { zip: "ZIPs", pdf: "PDFs", pic: "photos", tiff: "TIFF files", word: "Word files", excel: "Excel files", slides: "PowerPoint files", csv: "CSV files", html: "HTML files", md: "Markdown files", txt: "text files", epub: "e-books", sound: "recordings", other: "that kind of file" };
+const FITS = { zip: ["open-zip"], pdf: ["check-before-sending", "edit-pdf", "fill-pdf-form"], pic: ["image-to-pdf", "compress-image", "watermark-pdf", "merge-pdf", "photo-fitter", "crop-picture", "photo-sheet", "signature-cleaner", "words-from-picture", "arrows-on-pictures", "join-screenshots", "hide-in-photo", "photo-date-place", "number-cover", "both-sides", "convert-image", "scan-to-pdf", "handwriting-to-pdf", "thumbmark-generator", "organize-pdf", "gst-filing-prep", "exhibit-covers", "expense-claim", "travel-folder", "poster-pdf", "biodata", "upload-pack"], tiff: ["image-to-pdf", "photo-date-place"], word: ["word-to-pdf", "front-page", "question-paper", "upload-pack"], excel: ["excel-to-pdf", "statement-total", "certificates", "form-letters", "price-labels", "price-list", "address-labels", "upload-pack"], slides: ["powerpoint-to-pdf", "slide-notes", "upload-pack"], csv: ["csv-to-pdf", "statement-total", "certificates", "form-letters", "price-labels", "price-list", "address-labels"], html: ["html-to-pdf"], md: ["markdown-to-pdf"], txt: ["text-to-pdf", "price-list", "address-labels", "question-paper", "upload-pack"], epub: ["epub-to-pdf"], sound: ["transcribe-audio"], other: [] };
 const ANY = ["open-zip", "rename-files", "pdf-to-zip", "pdf-fingerprint", "p2p-share"];
 /* Tools that start from nothing, or from something other than a PDF. */
 const NOPDF = /^(image|word|excel|powerpoint|html|markdown|text|csv|epub)-to-pdf$|^(scan-to-pdf|create-pdf|text-to-handwriting|compress-image|convert-image|crop-picture|photo-fitter|photo-sheet|words-from-picture|arrows-on-pictures|join-screenshots|hide-in-photo|photo-date-place|clear-browser|thumbmark-generator|transcribe-audio|gst-invoice|form-letters|price-labels|price-list|practice-paper|answer-sheet|address-labels|biodata|signature-cleaner|pos-billing|dues-book|receipt-book|household-papers|medicine-chart|emergency-card|upi-card|resume-builder|whiteboard|move-device)$/;
-const kind = (f) => EXT[f.name.split(".").pop().toLowerCase()] || (f.type.startsWith("image/") ? "pic" : f.type.startsWith("audio/") ? "sound" : f.type === "application/pdf" ? "pdf" : "other");
 const takes = (id, k) => ANY.includes(id) || (id === "workflow" ? !/^(zip|sound|other)$/.test(k) : k === "pdf" ? !NOPDF.test(id) : FITS[k].includes(id));
 /** Compress is for PDFs. Photos alone have a page of their own, and go there. */
 const photos = (id, ps) => id === "compress-pdf" && ps.length > 0 && ps.every((p) => p.k === "pic");
@@ -124,7 +123,7 @@ async function sync(fresh) {
   const got = await store.all().catch(() => null); if (!got) return;
   const have = new Set(got.map((x) => x[0])), n = papers.length; let ch = false;
   papers = papers.filter((p) => { if (p.st !== "kept" || have.has(p.key)) return true; if (store.expired(p.key)) { p.st = "gone"; return true; } return false; }); ch = papers.length !== n;
-  for (const [key, f] of got) if (!papers.some((p) => p.key === key)) { papers.push({ ...paperOf(key, f), st: "kept", t: 0 }); ch = true; }
+  for (const [key, f] of got) if (!papers.some((p) => p.key === key)) { const p = { ...paperOf(key, f), st: "kept", t: 0 }; if (O?.busy()) p.off = true; papers.push(p); ch = true; }
   if (K) { const l = K.arrange(papers); if (l.some((p, i) => p !== papers[i])) { papers = l; ch = true; } } synced = true;
   if (ch) draw(); else said();
 }
@@ -258,19 +257,21 @@ document.addEventListener("pointerup", (e) => {
 });
 document.addEventListener("pointercancel", () => { if (drag?.on) drop(); drag = null; });
 
-/* ---------- PDFs opened from the computer ---------- */
-/** The opened papers are ticked, the others are not. A file that is on the desk already does not come twice. again: the page was loaded again, and what was taken away since stays away. */
+/* ---------- Files opened from the computer ---------- */
+/** The opened papers are ticked, the others are not. A file that is on the desk already does not come twice. again: the page was loaded again, and what was taken away since stays away. Windows may hand over several files one by one. */
+let last = { at: 0, ps: [] };
 async function opened(o, again) {
-  const mine = [], add = [], twin = async (f) => { for (const p of papers) if (!mine.includes(p) && (await same(p.f, f)) && (await O.equal(p.f, f))) return p; };
+  const mine = Date.now() - last.at < 3000 ? last.ps.filter((p) => papers.includes(p)) : [], add = [], twin = async (f) => { for (const p of papers) if (!mine.includes(p) && (await same(p.f, f)) && (await O.equal(p.f, f))) return p; };
   for (const [i, f] of o.files.entries()) { const q = await twin(f); if (q) mine.push(q); else if (!again) { const p = paperOf(store?.key(i) || uid(), f); add.push(p); mine.push(p); } }
-  stand(mine, again ? "" : O.wrong(o)); papers.push(...add); drop(); sorting = false; draw(); if (add.length) { keep(); O.visit(); }
+  last = { at: Date.now(), ps: mine }; stand(mine, again ? "" : O.wrong(o));
+  papers.push(...add); drop(); sorting = false; draw(); if (add.length) { keep(); if (add.some((p) => p.k === "pdf")) O.visit(); }
 }
 const stand = (mine, note = "") => { if (!mine.length && !note) return; if (mine.length) for (const p of [...papers, ...mine]) p.off = !mine.includes(p); O.set({ ps: mine, note }); paper.scrollIntoView({ block: "nearest" }); };
 opener.then(() => {
   if (!O) return; paper.prepend(O.box); O.start(canAdd, keepBox);
   const q = new URLSearchParams(location.search).get("opened"); // another page has put them on the desk
   if (q) { history.replaceState(history.state, "", location.pathname + location.hash); quiet(() => { const ks = q.split(","); stand(papers.filter((p) => ks.includes(p.key))); draw(); }); }
-  O.listen((o, again) => quiet(() => opened(o, again)));
+  O.listen((o, again) => quiet(() => opened(o, again)), (to) => quiet(() => O.onward(to, papers.every((p) => p.st === "kept"))));
 });
 
 /* Dropping and pasting papers anywhere */

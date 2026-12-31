@@ -2,7 +2,7 @@
 // p: a paper of home.js: {key, f, k, t, off, pic, pages, pw: a password that worked, kept in memory only}
 import { $, el, openBlob, plural, render, size } from "./core.js";
 
-const KIND = { zip: "ZIP", word: "Word file", excel: "Excel file", slides: "PowerPoint file", csv: "CSV file", html: "HTML file", md: "Markdown file", txt: "Text file", epub: "E-book", sound: "Recording", pic: "Picture", pdf: "PDF", other: "File" };
+const KIND = { zip: "ZIP", word: "Word file", excel: "Excel file", slides: "PowerPoint file", csv: "CSV file", html: "HTML file", md: "Markdown file", txt: "Text file", epub: "E-book", sound: "Recording", pic: "Picture", tiff: "TIFF picture", pdf: "PDF", other: "File" };
 const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches, rtl = () => getComputedStyle(document.documentElement).direction === "rtl", MOST = 5; // times larger
 let now = null; // the open window
 /** k: {list(): papers in their order, from(p): the button of its row, use(p, on): its tick, name(text): a name that keeps its end, remove(p), tool(id, name, p)} */

@@ -305,7 +305,7 @@ const analyse = {
     if (cat.Pictures > total * 0.4) tip(sharp > cat.Pictures * 0.3 ? "Most of the size is pictures sharper than a screen or office printer needs. " : "Most of the size is pictures. ", link("compress-pdf", "Compress PDF"), " makes them smaller and keeps the text.");
     if (cat.Fonts > total * 0.3) tip("Fonts take a large part. Export the original document again with “embed only used characters” if your program offers it. The tools here do not cut fonts.");
     if (cat["Page content"] > total * 0.5 && total > 5e5) tip("Detailed drawings or maps take the space. ", link("compress-pdf", "Compress PDF"), " can turn those pages into pictures.");
-    if (cat.Attachments) tip("Files are attached inside. ", link("sanitize-pdf", "Clean PDF"), " removes them.");
+    if (cat.Attachments) tip("Files are attached inside. ", link("sanitize-pdf", "Remove hidden data"), " removes them.");
     if (total - clean > Math.max(3000, total * 0.03)) tip(`About ${size(total - clean)} is leftovers and loose storage that any compress level removes with no visible change.`);
     if (!tips.length) tip("This file is already lean. There is little to gain without lowering quality.");
     const rows = Object.entries(cat).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]), pg = (p) => (!p.length ? "none" : p.length > 6 ? `${p.slice(0, 5).join(", ")} and ${p.length - 5} more` : p.join(", ")), gap = { style: { marginTop: "20px" } };
@@ -660,7 +660,7 @@ const unlock = {
 /* ---------- Clean ---------- */
 const RISKY = /^(JavaScript|Launch|SubmitForm|ImportData|ResetForm|Rendition|Movie|Sound|GoToE|RichMediaExecute|SetOCGState|Trans)$/;
 const sanitize = {
-  each: true, action: "Clean PDF", onfiles: (files, f) => seals(files, f, "Cleaning"),
+  each: true, action: "Remove hidden data", onfiles: (files, f) => seals(files, f, "Cleaning"),
   opts: [
     { id: "meta", label: "Author, dates and other details", type: "check", def: true }, { id: "js", label: "Scripts and automatic actions", type: "check", def: true }, { id: "files", label: "Attached files", type: "check", def: true },
     { id: "hidden", label: "Hidden comments, thumbnails and editor data", type: "check", def: true }, { id: "notes", label: "All visible comments too", hint: "Form boxes stay.", type: "check" }, { id: "links", label: "Links to websites too", type: "check" },

@@ -117,7 +117,7 @@ export function letterhead(root, sec) {
     toast(old ? `It took the place of ${stem(old.name)}.` : "Your letterhead is kept in this browser.", { label: "Undo", run: async () => { if (old) { await store.put(old).catch(() => {}); was = { name: stem(old.name), file: new File([old.blob], old.name, { type: old.type }), set: old.set, kept: true }; } else await store.drop().catch(() => {}); c.kept = false; if (cur === c) await face(); } });
   }
   async function forget() {
-    const c = cur, set = mine(); await store.drop().catch(() => {}); if (await store.get()) { bad.textContent = "This browser did not let it go. Try again, or use Clear this browser."; bad.hidden = false; return; }
+    const c = cur, set = mine(); await store.drop().catch(() => {}); if (await store.get()) { bad.textContent = "This browser did not let it go. Try again, or use “Clear what this site saved”."; bad.hidden = false; return; }
     turn++; cur = was = null; hand(null); say.replaceChildren(); await face(); line.querySelector("button")?.focus();
     toast("Your letterhead is forgotten.", { label: "Undo", run: async () => { await choose(c.file, set, false); if (cur) await keep(cur); } });
   }

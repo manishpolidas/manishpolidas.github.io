@@ -176,7 +176,7 @@ function mount(root) {
     const my = me, z = p, x = f, s = sig(), i = at, pl = plan.checked && z.n > 1, w = { ...words }; if (z.n > ASK && !(await dialog(`Print ${many(z.n, "sheet")}?`, el("p", {}, "That is a lot of paper. You can also choose a smaller size."), [{ label: `Make ${many(z.n, "sheet")}`, value: () => true }, { label: "Go back", ghost: true, value: () => null }]))) return;
     out1.hidden = true; const name = stem(x.name) + (pages > 1 ? `, ${num(i + 1)}` : ""), b = await job(m, go, (say) => posterPdf(z, src, i, name, { plan: pl, words: w }, say)); if (!b || my !== me) return; out1.used = s;
     const d = (v) => String(round(v / (first === "in" ? IN : 10 * MM))), file = `${stem(x.name)}${pages > 1 ? `-page-${i + 1}` : ""}-poster-${d(min(z.w, z.S))}x${d(min(z.h, z.T))}${first}-${PAPER[z.paper][0]}.pdf`;
-    results(out1, [out(file, b)], { did: "Poster on many sheets", note: `${many(z.n, "sheet")}${pl ? " and a plan" : ""}, ${PAPER[z.paper][0]}. Print on one side of the paper only. In the print window choose 100%, not Fit.${pl ? " Print page 1 first, it is the plan, and measure its line." : ""}` });
+    results(out1, [out(file, b)], { did: "Poster on several sheets", note: `${many(z.n, "sheet")}${pl ? " and a plan" : ""}, ${PAPER[z.paper][0]}. Print on one side of the paper only. In the print window choose 100%, not Fit.${pl ? " Print page 1 first, it is the plan, and measure its line." : ""}` });
   }
   let raf; new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paintWall); }).observe(wall); new MutationObserver(paintWall).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-look", "data-size"] });
   return sh.dz;

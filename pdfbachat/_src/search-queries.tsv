@@ -1,0 +1,261 @@
+# Review
+merge	merge-pdf
+combine pdf	merge-pdf
+join two files	merge-pdf
+put two pdfs together	merge-pdf
+mrege	merge-pdf
+compress	compress-pdf
+make pdf smaller for email	compress-pdf
+make pdf smaller	compress-pdf
+reduce file size	compress-pdf
+file too big	compress-pdf
+compres pdf to 200kb	compress-pdf
+shrink	compress-pdf
+sign	sign-pdf
+signature	sign-pdf
+sign a contract	sign-pdf
+add my signature to a pdf	sign-pdf
+esign	sign-pdf
+passport photo	photo-sheet|photo-fitter
+resize photo for form	photo-fitter
+photo 50kb	photo-fitter|compress-image|compress-image-to-50kb
+jpg to pdf	image-to-pdf
+photos to one pdf	image-to-pdf
+iphone photo heic to jpg	convert-image
+heic	convert-image
+pdf to word	pdf-to-word
+convert to word	pdf-to-word
+edit word	pdf-to-word|edit-pdf
+edit text	edit-pdf
+change text in pdf	edit-pdf
+remove password	unlock-pdf
+open locked pdf	unlock-pdf
+add password	protect-pdf
+hide my address	redact-pdf
+black out text	redact-pdf
+rotate	rotate-pdf
+page is sideways	rotate-pdf
+delete a page	delete-pages
+copy text from scan	ocr-pdf
+fill a form	fill-pdf-form
+type on pdf	edit-pdf|fill-pdf-form
+whatsapp	compress-pdf
+cv	resume-builder
+invoice	gst-invoice
+bank statement to excel	pdf-to-excel
+jodna	merge-pdf
+pdf chota karna	compress-pdf
+पीडीएफ जोड़ें	merge-pdf
+आकार कम करें	compress-pdf
+हस्ताक्षर	sign-pdf
+unir pdf	merge-pdf
+comprimir pdf	compress-pdf
+firmar	sign-pdf
+fusionner pdf	merge-pdf
+réduire la taille	compress-pdf
+signer un document	sign-pdf
+zusammenfügen	merge-pdf
+ضغط	compress-pdf
+# Second set, written before the search was made
+attachment too large to send	compress-pdf
+my file is 12 mb and the limit is 5	compress-pdf
+make a photo smaller	compress-image
+image under 100kb	compress-image|compress-image-to-100kb
+combine two documents into one	merge-pdf
+stick three pdfs together	merge-pdf
+put pictures in a pdf	image-to-pdf|jpg-to-pdf
+png into pdf	image-to-pdf|png-to-pdf
+turn a pdf into pictures	pdf-to-jpg|pdf-to-png
+pdf from word	word-to-pdf
+word from pdf	pdf-to-word
+excel to pdf	excel-to-pdf
+pdf to excel	pdf-to-excel
+change png to jpg	convert-image|png-to-jpg
+separate pages of a pdf	split-pdf
+cut a pdf in two	split-pdf|split-pdf-in-half
+take out one page	extract-pages|delete-pages
+remove last page	delete-pages
+change order of pages	organize-pdf
+turn page upside down	rotate-pdf|flip-pdf
+put my name at the bottom of a letter	sign-pdf|edit-pdf
+draw signature	sign-pdf
+sign a lease	sign-pdf
+electronic signature	sign-pdf
+write on a pdf	edit-pdf
+fix a spelling mistake in a pdf	edit-pdf
+fill in application form	fill-pdf-form
+tick boxes in a form	fill-pdf-form
+lock my pdf	protect-pdf
+password protect	protect-pdf
+forgot to remove the password	unlock-pdf
+bank statement asks password every time	unlock-pdf
+hide account number	redact-pdf
+cover a name with black	redact-pdf
+make scanned document searchable	ocr-pdf
+get text from picture	words-from-picture
+blur face	hide-in-photo
+add page number	page-numbers
+draft stamp	watermark-pdf
+compare two contracts	compare-pdf
+damaged pdf will not open	repair-pdf
+print two pages on one sheet	n-up-pdf
+business card	visiting-cards
+make a resume	resume-builder
+translate to spanish	translate-pdf
+id card both sides	both-sides
+receipt for rent	receipt-book
+unzip	open-zip
+listen to a pdf	read-pdf-aloud
+is a page missing	missing-pages
+juntar pdf	merge-pdf
+dividir pdf	split-pdf
+reducir tamaño de un pdf	compress-pdf
+assinar documento	sign-pdf
+foto para pdf	image-to-pdf|jpg-to-pdf
+colocar senha	protect-pdf
+compresser une image	compress-image
+supprimer une page	delete-pages
+pdf en word	pdf-to-word
+pdf verkleinern	compress-pdf
+unterschreiben	sign-pdf
+passwort entfernen	unlock-pdf
+unire pdf	merge-pdf
+ruotare pagina	rotate-pdf
+gabungkan pdf	merge-pdf
+kompres foto	compress-image
+pdf birleştirme	merge-pdf
+pdf'yi word'e çevir	pdf-to-word
+объединить файлы	merge-pdf
+сжать пдф	compress-pdf
+دمج ملفات	merge-pdf
+تحويل الصور الى pdf	image-to-pdf|jpg-to-pdf
+pdf 합치기	merge-pdf
+사진 pdf 변환	image-to-pdf|jpg-to-pdf
+pdf 結合	merge-pdf
+pdfを圧縮する	compress-pdf
+合并pdf	merge-pdf
+图片转pdf	image-to-pdf|jpg-to-pdf
+rotare	rotate-pdf
+comprss image	compress-image
+wattermark	watermark-pdf
+unlok	unlock-pdf
+photo chhota karna	compress-image|photo-fitter
+हस्ताक्षर करें	sign-pdf
+# Third set, written after the search was made. At its first run: right tool first 41 of 61, in the first three 49
+the site says my document exceeds 2mb	compress-pdf
+how do i get my cv under 500kb	compress-pdf|compress-pdf-to-500kb
+gmail will not let me attach this pdf	compress-pdf
+glue several scans into a single document	merge-pdf
+attach my passport copy behind the form	merge-pdf
+i only need page 4	extract-pages
+throw out the empty pages	remove-blank-pages
+my scan came out crooked	straighten-pdf
+pages are the wrong way up	rotate-pdf
+landlord wants a signed agreement	sign-pdf
+insert a picture in a pdf	edit-pdf|image-to-pdf
+erase a word	edit-pdf|redact-pdf
+write in the blanks	fill-pdf-form
+nobody should be able to open it without a code	protect-pdf
+do not want to type the password again	unlock-pdf
+make the social security number unreadable	redact-pdf
+convert docx	word-to-pdf|pdf-to-word
+i want to edit this pdf in ms word	pdf-to-word
+get a table into a spreadsheet	pdf-to-excel
+save each page as an image	pdf-to-jpg
+snapshots into one document	image-to-pdf|join-screenshots
+webp to png	convert-image
+resize signature	signature-cleaner|photo-fitter|signature-to-20kb
+wedding biodata	biodata
+print address stickers	address-labels
+qr code	qr-on-pdf
+highlight a sentence	annotate-pdf
+turn my lecture recording into notes	transcribe-audio
+make exam cards	flashcards-from-pdf
+unir dos archivos	merge-pdf
+quitar una hoja	delete-pages
+pasar pdf a excel	pdf-to-excel
+girar una hoja	rotate-pdf
+diminuir o tamanho da foto	compress-image
+preencher formulário	fill-pdf-form
+transformar word em pdf	word-to-pdf
+fusionner deux documents	merge-pdf
+mettre un mot de passe	protect-pdf
+photo en pdf	image-to-pdf
+pdf zusammenfügen	merge-pdf
+seite drehen	rotate-pdf
+bild in pdf umwandeln	image-to-pdf
+formular ausfüllen	fill-pdf-form
+firma un documento	sign-pdf
+da word a pdf	word-to-pdf
+ubah foto ke pdf	image-to-pdf
+hapus halaman pdf	delete-pages
+fotoğrafı pdf yapma	image-to-pdf
+pdf şifre koyma	protect-pdf
+подписать документ	sign-pdf
+из pdf в word	pdf-to-word
+حذف صفحة	delete-pages
+تقليل حجم الملف	compress-pdf
+pdf 용량 줄이기	compress-pdf
+pdf 워드 변환	pdf-to-word
+写真をpdfに	image-to-pdf
+パスワードを解除	unlock-pdf
+pdf转word	pdf-to-word
+给pdf加密码	protect-pdf
+फोटो से पीडीएफ	image-to-pdf
+pdf me sign kaise kare	sign-pdf
+# Fourth set, written after the third had been learned from. At its first run: first 41 of 55, in the first three 45
+my tax papers are too heavy for the portal	compress-pdf
+bring this under 1 mb	compress-pdf|compress-pdf-to-1mb
+put the cover letter and cv in one file	merge-pdf
+add another page at the end	merge-pdf|organize-pdf
+give me just the first chapter	extract-pages|split-pdf
+swap page 2 and 3	organize-pdf
+the scan is lying on its side	rotate-pdf
+sign rental contract online	sign-pdf
+add my initials on every page	sign-pdf
+correct the date in a letter	edit-pdf
+type my answers into the form	fill-pdf-form
+send it so only my accountant can read it	protect-pdf
+get rid of the code when opening	unlock-pdf
+hide my salary	redact-pdf
+search inside a scanned book	ocr-pdf|search-pdfs
+photo of a page to editable text	words-from-picture
+make jpeg from pdf	pdf-to-jpg
+iphone pictures into one file	image-to-pdf
+shrink a selfie	compress-image
+crop my photo to a square	crop-picture
+write sample across the page	watermark-pdf
+number the sheets	page-numbers
+what is different in the new version	compare-pdf
+pdf error cannot be opened	repair-pdf
+print small booklet	booklet-pdf
+split the bill by month	split-pdf|join-statements
+convert kindle book to pdf	epub-to-pdf
+powerpoint into pdf	powerpoint-to-pdf
+make pages grey	grayscale-pdf
+signature with transparent background	signature-cleaner
+achicar un archivo	compress-pdf
+poner numeros de pagina	page-numbers
+documento con contraseña quitar	unlock-pdf
+converter jpg em pdf	image-to-pdf|jpg-to-pdf
+separar páginas	split-pdf
+réduire la taille d'une photo	compress-image
+changer une image en pdf	image-to-pdf
+pdf in excel umwandeln	pdf-to-excel
+zwei pdf zusammenfügen	merge-pdf
+modificare un pdf	edit-pdf
+buat tanda tangan	sign-pdf
+word ke pdf	word-to-pdf
+sayfaları döndür	rotate-pdf
+pdf bölme	split-pdf
+фото в пдф	image-to-pdf
+поставить пароль	protect-pdf
+فتح ملف محمي بكلمة مرور	unlock-pdf
+تقسيم الملف	split-pdf
+사진 용량 줄이기	compress-image
+pdf 비밀번호 설정	protect-pdf
+画像を圧縮	compress-image
+pdf 編集	edit-pdf
+压缩图片	compress-image
+word转pdf	word-to-pdf
+आकार छोटा करें	compress-pdf

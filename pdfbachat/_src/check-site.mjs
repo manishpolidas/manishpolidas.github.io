@@ -13,7 +13,7 @@ for (const f of pages) {
   const id = path.dirname(f); if (id !== "." && !known.has(id)) say(f, "belongs to no tool. Delete the folder, or send its old links on, as pdf-to-audio does");
   for (const m of t.matchAll(/\b(?:All )?(\d+) (?:free )?(?:PDF )?tools\b(?!:)/g)) if (+m[1] !== N) say(f, `says “${m[0]}”, there are ${N}`);
   const cut = (a, b) => { const i = t.indexOf(a); return i < 0 ? "" : t.slice(i, t.indexOf(b, i)); };
-  differ(f, "the menu", links(cut('<details class="menu">', "</details></nav>").replace(/<div><b>This site<\/b>.*?<\/div>/s, "")));
+  differ(f, "the menu", links(cut('<details class="menu">', "</details></nav>").replace(/<div class="mnu-top">.*?<details class="mnu-look">/s, "")));
   if (id === ".") { const d = cut('<div class="drawers">', '<details id="jobs"'); differ(f, "the drawers", links(d)); for (const c of cats) { const n = +new RegExp(`<details id="${c.id}".*?<small>(\\d+) tools`, "s").exec(d)?.[1], is = tools.filter((x) => x.cat === c.id).length; if (n !== is) say(f, `the drawer “${c.name}” says ${n}, it holds ${is}`); } }
   else differ(f, "the list at the foot", links(cut('<nav class="sitemap"', "</nav>")));
   if (foot.exec(t)?.[0] !== first || !first) say(f, "shows another version at its foot"); if ([...t.matchAll(/\?v=(\w+)/g)].some((m) => m[1] !== v)) say(f, "asks for files of another version");

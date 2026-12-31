@@ -11,12 +11,14 @@ let V = null, papers = [], held = null, ghost = null, tasks, steps;
 /* What each tool can open, by kind of file. Kinds not named here go to any tool in ANY. */
 const EXT = { zip: "zip", pdf: "pdf", jpg: "pic", jpeg: "pic", png: "pic", webp: "pic", gif: "pic", bmp: "pic", svg: "pic", heic: "pic", avif: "pic", docx: "word", xlsx: "excel", pptx: "slides", csv: "csv", tsv: "csv", html: "html", htm: "html", md: "md", txt: "txt", epub: "epub", mp3: "sound", m4a: "sound", wav: "sound", ogg: "sound", webm: "sound" };
 const NAME = { zip: "ZIPs", pdf: "PDFs", pic: "photos", word: "Word files", excel: "Excel files", slides: "PowerPoint files", csv: "CSV files", html: "HTML files", md: "Markdown files", txt: "text files", epub: "e-books", sound: "recordings", other: "that kind of file" };
-const FITS = { zip: ["open-zip"], pdf: ["check-before-sending", "edit-pdf", "fill-pdf-form"], pic: ["image-to-pdf", "watermark-pdf", "merge-pdf", "photo-fitter", "crop-picture", "photo-sheet", "signature-cleaner", "words-from-picture", "arrows-on-pictures", "join-screenshots", "hide-in-photo", "photo-date-place", "number-cover", "both-sides", "compress-image", "convert-image", "scan-to-pdf", "handwriting-to-pdf", "thumbmark-generator", "organize-pdf", "gst-filing-prep", "exhibit-covers", "expense-claim", "travel-folder", "poster-pdf", "biodata", "upload-pack"], word: ["word-to-pdf", "front-page", "question-paper", "upload-pack"], excel: ["excel-to-pdf", "statement-total", "certificates", "form-letters", "price-labels", "price-list", "address-labels", "upload-pack"], slides: ["powerpoint-to-pdf", "slide-notes", "upload-pack"], csv: ["csv-to-pdf", "statement-total", "certificates", "form-letters", "price-labels", "price-list", "address-labels"], html: ["html-to-pdf"], md: ["markdown-to-pdf"], txt: ["text-to-pdf", "price-list", "address-labels", "question-paper", "upload-pack"], epub: ["epub-to-pdf"], sound: ["transcribe-audio"], other: [] };
+const FITS = { zip: ["open-zip"], pdf: ["check-before-sending", "edit-pdf", "fill-pdf-form"], pic: ["image-to-pdf", "compress-image", "watermark-pdf", "merge-pdf", "photo-fitter", "crop-picture", "photo-sheet", "signature-cleaner", "words-from-picture", "arrows-on-pictures", "join-screenshots", "hide-in-photo", "photo-date-place", "number-cover", "both-sides", "convert-image", "scan-to-pdf", "handwriting-to-pdf", "thumbmark-generator", "organize-pdf", "gst-filing-prep", "exhibit-covers", "expense-claim", "travel-folder", "poster-pdf", "biodata", "upload-pack"], word: ["word-to-pdf", "front-page", "question-paper", "upload-pack"], excel: ["excel-to-pdf", "statement-total", "certificates", "form-letters", "price-labels", "price-list", "address-labels", "upload-pack"], slides: ["powerpoint-to-pdf", "slide-notes", "upload-pack"], csv: ["csv-to-pdf", "statement-total", "certificates", "form-letters", "price-labels", "price-list", "address-labels"], html: ["html-to-pdf"], md: ["markdown-to-pdf"], txt: ["text-to-pdf", "price-list", "address-labels", "question-paper", "upload-pack"], epub: ["epub-to-pdf"], sound: ["transcribe-audio"], other: [] };
 const ANY = ["open-zip", "rename-files", "pdf-to-zip", "pdf-fingerprint", "p2p-share"];
 /* Tools that start from nothing, or from something other than a PDF. */
 const NOPDF = /^(image|word|excel|powerpoint|html|markdown|text|csv|epub)-to-pdf$|^(scan-to-pdf|create-pdf|text-to-handwriting|compress-image|convert-image|crop-picture|photo-fitter|photo-sheet|words-from-picture|arrows-on-pictures|join-screenshots|hide-in-photo|photo-date-place|clear-browser|thumbmark-generator|transcribe-audio|gst-invoice|form-letters|price-labels|price-list|practice-paper|answer-sheet|address-labels|biodata|signature-cleaner|pos-billing|dues-book|receipt-book|household-papers|medicine-chart|emergency-card|upi-card|resume-builder|whiteboard|move-device)$/;
 const kind = (f) => EXT[f.name.split(".").pop().toLowerCase()] || (f.type.startsWith("image/") ? "pic" : f.type.startsWith("audio/") ? "sound" : f.type === "application/pdf" ? "pdf" : "other");
 const takes = (id, k) => ANY.includes(id) || (id === "workflow" ? !/^(zip|sound|other)$/.test(k) : k === "pdf" ? !NOPDF.test(id) : FITS[k].includes(id));
+/** Compress is for PDFs. Photos alone have a page of their own, and go there. */
+const photos = (id, ps) => id === "compress-pdf" && ps.length > 0 && ps.every((p) => p.k === "pic");
 const names = () => tools.p ||= fetch(base + "tools.json").then((r) => r.json()); const tools = {};
 
 /* ---------- Papers ---------- */
@@ -28,7 +30,7 @@ function put(list, quiet) {
   if (held && !quiet) return use(held);
   draw(); if (innerWidth < 760) paper.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
 }
-const keepSay = el("p.small", { role: "status" }), keepBox = el("div.dk-keep", { hidden: true }, keepSay, el("button.lnk", { type: "button", onclick: clear }, "Clear the desk"), el("a.small", { href: base + "clear-browser/" }, "On a shared computer? Clear everything"));
+const keepSay = el("p.small", { role: "status" }), keepBox = el("div.dk-keep", { hidden: true }, keepSay, el("button.lnk.dk-short", { type: "button", "aria-expanded": "false", onclick: (e) => e.currentTarget.setAttribute("aria-expanded", String(keepBox.classList.toggle("dk-open"))) }, "Kept for up to an hour"), el("button.lnk", { type: "button", onclick: clear }, "Clear the desk"), el("a.small", { href: base + "clear-browser/" }, "On a shared computer? Clear everything"));
 /* Clearing deletes at once. Undo puts the papers back from this page's memory, so leaving the page leaves nothing behind. */
 function clear() { const l = papers; papers = []; draw(); $("#open").focus(); const back = V?.forget(l, true); later(() => store?.clear()); toast("The desk is clear.", { label: "Undo", run: async () => { (await (await back)?.());  for (const p of l) if (p.st === "kept") p.st = ""; papers = l.concat(papers); draw(); keep(); $("#papers input, #papers button")?.focus(); } }); }
 $("#paper .pb").after(keepBox);
@@ -44,9 +46,9 @@ function draw() {
   const n = papers.length; if (n === 1) papers[0].off = false;
   document.body.classList.toggle("has", !!n); paper.classList.toggle("full", !!n);
   if (synced) K?.note(papers); if (n < 2 || !S) sorting = false; $("#papers").classList.toggle("ds-list", sorting); sorter.hidden = n < 2 || sorting || !S; if (S) S.top.hidden = S.end.hidden = !sorting;
-  $("#papers").hidden = keepBox.hidden = !n; $("#open span").textContent = n ? "Add more" : "Open";
+  $("#papers").hidden = keepBox.hidden = !n; 
   for (const p of papers) { p.pic ||= el("em", {}, (p.f.name.split(".").pop() || "").slice(0, 4).toUpperCase()); if (!p.asked) { p.asked = 1; peeks = peeks.then(() => papers.includes(p) && Promise.race([peek(p), new Promise((r) => setTimeout(r, 15000))])); } }
-  if (sorting) { $("#papers").before(sorter); S.draw(); return state(); }
+  if (sorting) { place(); $("#papers").before(sorter); S.draw(); return state(); }
   $("#papers").replaceChildren(...(n > 2 && !all && innerWidth < 760 ? [...papers].sort((a, b) => !!a.off - !!b.off) : papers).map((p) => { // the ticked ones first, when only two show
     const name = el("span", {}, nameOn(p.f.name), el("small", {}, size(p.f.size))), x = el("button.ib", { type: "button", "aria-label": "Remove " + p.f.name, onclick: () => away(p) }, "×"), old = V?.has(p.f) && el("button.lnk.vr-p", { type: "button", "aria-label": "Earlier versions of " + p.f.name, onclick: () => older(p) }, "Earlier versions");
     if (n < 2) return el("li", {}, picOf(p), name, old, x); const id = "u" + p.key;
@@ -54,7 +56,7 @@ function draw() {
   }));
   // On a phone two papers show, so that the tools stay near.
   $("#papers").classList.toggle("dk-all", all); if (n > 2) $("#papers").append(el("li.dk-more", {}, el("button.lnk", { type: "button", "aria-expanded": String(all), onclick: () => { all = !all; draw(); $("#papers .dk-more button").focus({ preventScroll: true }); } }, all ? "Show less" : `and ${n - 2} more`)));
-  if (n > 2 && small.matches) $("#papers .dk-more").append(sorter); else $("#papers").before(sorter); // on a phone it needs no line of its own
+  place(); if (n > 2 && small.matches) $("#papers .dk-more").append(sorter); else $("#papers").before(sorter); // on a phone it needs no line of its own
   state();
 }
 /** A name that keeps its end when there is no room: scans often differ only there. The whole name stays in the text. */
@@ -79,11 +81,14 @@ async function older(p) {
   papers.splice(got.more ? i + 1 : i, got.more ? 0 : 1, ...l); draw(); keep(); if (!got.more) later(() => store?.del(p.key)); ($$("#papers .vr-p")[0] || $("#papers input, #papers button"))?.focus();
   toast(!many ? got.say : `Went back to ${got.files.length === 2 ? got.files.map((f) => f.name).join(" and ") : `the ${got.files.length} files`}.`, { label: "Undo", run: () => { if (p.st === "kept" && !got.more) p.st = ""; const at = l.length ? papers.indexOf(l[0]) : i; papers = papers.filter((x) => !l.includes(x)); for (const [q, off] of ticks) q.off = off; if (!got.more) papers.splice(Math.max(0, at), 0, p); draw(); keep(); later(async () => { for (const x of l) await store?.del(x.key); }); } });
 }
+/** Four papers and more push what may help off the screen of a computer, so it stands beside them, where the words about the desk were. steps.js puts its own part next to it first. */
+let settled = false; const spot = $("#fits").previousElementSibling, lede = $(".desk .lede");
+function place() { const out = settled && papers.length > 3 && !small.matches; document.body.classList.toggle("dk-side", out); if (out === ($("#fits").parentNode === lede.parentNode)) return; if (out) lede.after($("#fits")); else ($("#paper .ys") || spot).after($("#fits")); }
 let all = false; const small = matchMedia("(max-width:759px)"); small.addEventListener("change", () => papers.length && draw());
 /** Everything that follows from which papers are out and ticked. */
 function state() {
   const ps = on(); try { sessionStorage["pb-off"] = JSON.stringify(papers.filter((p) => p.off).map((p) => p.key)); } catch {}
-  for (const a of $$(".tools9 a")) a.classList.toggle("no", !!ps.length && !ps.some((p) => takes(a.dataset.t, p.k)));
+  for (const a of $$(".tools9 a")) a.classList.toggle("no", !!ps.length && !ps.some((p) => takes(a.dataset.t, p.k)) && !photos(a.dataset.t, ps));
   fits(); hint(); said(); Pk?.fresh(); O?.show(ps, papers, takes, names); tasks?.(ps.map((p) => p.k)); steps?.(ps, papers.length);
 }
 function offs() { try { return JSON.parse(sessionStorage["pb-off"] || "[]"); } catch { return []; } }
@@ -107,6 +112,7 @@ function said() {
   if (full.length) t.push(`${who(full)} will not be remembered: this browser has no room for it or does not allow it.`.replace("for it", full.length > 1 ? "for them" : "for it"));
   if (gone.length) t.push(`${who(gone)} ${gone.length > 1 ? "are" : "is"} no longer remembered: the hour is over.`);
   if (by("kept").length) t.push(`${t.length ? "The rest are kept" : "Kept"} in this browser for up to an hour, then deleted the next time this site is open.`);
+  keepBox.classList.toggle("dk-plain", !over.length && !full.length && !gone.length); // on a phone the plain line folds (desk.css). A warning never does
   if (keepSay.textContent !== t.join(" ")) keepSay.textContent = t.join(" ");
 }
 /** Make the desk match what is remembered: another tab may have added, removed or cleared papers. fresh: also let go of papers past their hour. */
@@ -192,6 +198,7 @@ const nameOf = (a) => a.dataset.n || a.querySelector("b")?.textContent || a.text
 async function use(a) {
   const id = a.dataset.t, n = nameOf(a), got = a.only || on(), ps = got.every((p) => papers.includes(p)) ? papers.filter((p) => got.includes(p)) : got; // always in the order of the desk
   if (!ps.length) { drop(); draw(); return toast("Tick at least one paper first."); }
+  if (photos(id, ps)) return use({ dataset: { t: "compress-image", n: "Compress images" }, only: ps, href: a.href.replace(/compress-pdf(?=\/|-to-(50|100|200)kb)/, "compress-image").replace(/compress-pdf-to-[^/]*/, "compress-image") });
   if (!ps.some((p) => takes(id, p.k))) {
     drop(); draw(); const k = kinds(ps);
     return toast(NOPDF.test(id) ? `${n} does not start from ${k}.` : `${n} works on PDFs, not on ${k}. Turn them into a PDF first.`);
@@ -207,18 +214,21 @@ function hold(a, e) {
 }
 function drop() { held?.removeAttribute("aria-pressed"); held = null; ghost?.remove(); ghost = null; document.body.classList.remove("held", "float"); paper.classList.remove("over"); hint(); }
 const follow = (e) => { if (ghost) ghost.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; };
+/** Until files are there the paper asks for them, and says what happens next. */
+const ASK = { "merge-pdf": "files to merge", "split-pdf": "a PDF to split", "compress-pdf": "files to compress", "sign-pdf": "a PDF to sign", "redact-pdf": "a PDF to redact", "pdf-to-word": "a PDF to turn into Word", "watermark-pdf": "files for the watermark", "protect-pdf": "a PDF to protect", "ocr-pdf": "a scan to make searchable" }, bare = el("p.dk-bare", { hidden: true }); $("#paper .pb").after(bare);
 function hint() {
-  const n = papers.length;
-  $("#pt").textContent = held ? "Now touch this paper" : n ? `${plural(n, "paper")} on the desk` : "Put your papers here";
-  $("#ps").textContent = held ? `${nameOf(held)} is in your hand. Choose the files for it.` : n && !on().length ? "Tick the ones to use." : sorting ? "Put them in order. Drag by the lines, or use the arrows." : n && on().length < n ? `${on().length} ticked. Now pick a tool below.` : n ? "Now pick a tool below." : "PDFs, photos, Word, Excel. They stay on this device.";
-  if (held) say.replaceChildren(`${nameOf(held)} is in your hand. Touch the paper to choose files. `, el("a", { href: held.href }, `Or just open ${nameOf(held)}`));
+  const n = papers.length, full = held && (held.dataset.t === "pdf-to-word" ? "PDF to Word" : nameOf(held)), ask = held && "Choose " + (ASK[held.dataset.t] || "files"); $("#open span").textContent = held ? "Choose files" : n ? "Add more" : "Open"; bare.hidden = !held;
+  if (held) bare.replaceChildren(el("a", { href: held.href }, `Open ${full} without files`));
+  $("#pt").textContent = held ? ask : n ? `${plural(n, "paper")} on the desk` : "Put your papers here";
+  $("#ps").textContent = held ? `Then ${full} opens with what you chose.` : n && !on().length ? "Tick the ones to use." : sorting ? "Put them in order. Drag by the lines, or use the arrows." : n && on().length < n ? `${on().length} ticked. Now pick a tool below.` : n ? "Now pick a tool below." : "PDFs, photos, Word, Excel. They stay on this device.";
+  if (held) say.textContent = `${ask}. Then ${full} opens.`;
   else say.textContent = papers.length ? "Pick a tool to use it on your papers." : "";
 }
 // Links work as plain links with Ctrl, middle click or no script. A plain click picks the tool up, or uses it when papers are out.
 document.addEventListener("click", (e) => {
   const a = e.target.closest("a[data-t]"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
   if (swallow) { swallow = false; e.preventDefault(); return; }
-  if (papers.length && !(a.closest("#hres,#mine") && !on().some((p) => takes(a.dataset.t, p.k)))) { e.preventDefault(); use(a); } // a tool that was searched for by name opens even when it cannot use the papers
+  if (papers.length && !(a.closest("#hres,#mine,header") && !on().some((p) => takes(a.dataset.t, p.k)) && !photos(a.dataset.t, on()))) { e.preventDefault(); use(a); } // a tool that was searched for by name opens even when it cannot use the papers, and so does a link of the header or the menu
   else if (a.closest(".tools9") && a !== held) { e.preventDefault(); hold(a, e); if (!fine) paper.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); }
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && held) { const a = held; drop(); a.focus(); } });
@@ -289,7 +299,7 @@ import("./lib/steps.js").then((m) => {
   const fits = (p) => takes("workflow", p.k);
   steps = m.desk({ base, names, fits, kinds, go: runSteps, drop(name, fs) { const n = papers.length; put(fs, true); const ps = papers.slice(n), ok = ps.filter(fits); if (ok.length) runSteps(name, ok); else if (ps.length) toast(`These steps cannot use ${kinds(ps)}.`); } });
   steps(on(), papers.length);
-}).catch((e) => console.warn(e?.message || e));
+}).catch((e) => console.warn(e?.message || e)).then(() => { settled = true; place(); });
 
 /* Drawers open from links such as #pages. The groups had other names once: those links open the group that holds most of the same tools. */
 const drawers = [...document.querySelectorAll(".drawers details")];

@@ -65,7 +65,7 @@ const raw = () => { try { return localStorage.getItem(KEY); } catch { return nul
 /** -> the sets, or null when something is there that cannot be read. It is then never written over. */
 export function load() { const r = raw(); if (r == null) return []; try { return read(JSON.parse(r)); } catch { return null; } }
 const ears = new Set(), tellAll = () => { for (const f of [...ears]) f(); };
-const FULL = "There is no room left in this browser, so this could not be kept. Save the set to a file, or remove something under Clear this browser.", BAD = "The cards kept here could not be read. They were left as they are.";
+const FULL = "There is no room left in this browser, so this could not be kept. Save the set to a file, or remove something under “Clear what this site saved”.", BAD = "The cards kept here could not be read. They were left as they are.";
 /** fn changes the list and gives false to stop. -> "" or what went wrong */
 function change(fn, spare = 0) {
   const sets = load(); if (!sets) return BAD; if (fn(sets) === false) return "gone";

@@ -38,7 +38,7 @@ function mount(root) {
     const r = raw(); if (r === null || r === seen) return false; seen = r; const now = people(), { id, who: called } = P, away = base.has(id) && !now.some((p) => p.id === id);
     list = list.flatMap((p) => { const n = now.find((x) => x.id === p.id), w = base.get(p.id); return n ? [join(p, w || n, n, p.id === id && typing)] : w ? [] : [p]; });
     for (const n of now) if (!list.some((p) => p.id === n.id)) list.push(structuredClone(n)); base = new Map(now.map((p) => [p.id, p]));
-    if (away) { if (!list.length) list.push(fresh()); P = list.find((p) => p.id === active()?.id) || list[0]; wipe(); tell(damaged() ? BROKEN : now.length ? `${q(called)} was deleted in another tab.` : "Your details were deleted in another tab or with Clear this browser."); }
+    if (away) { if (!list.length) list.push(fresh()); P = list.find((p) => p.id === active()?.id) || list[0]; wipe(); tell(damaged() ? BROKEN : now.length ? `${q(called)} was deleted in another tab.` : "Your details were deleted in another tab or with “Clear what this site saved”."); }
     else if (now.length && !base.has(id) && empty(P)) { list = list.filter((p) => p.id !== id); P = list.find((p) => p.id === active().id); tell(); } else P = list.find((p) => p.id === id);
     return away;
   }
@@ -118,7 +118,7 @@ function mount(root) {
     const id = P.id; if (!(await dialog(`Delete all details of ${q(P.who)}?`, "", [{ label: "Delete", value: () => true }, { label: "Keep", ghost: true }]))) return delB.focus();
     const p = list.find((x) => x.id === id); if (!p) return; const i = list.indexOf(p), broken = damaged(), was = base.has(id) || broken; if (was && !quiet(() => drop(p.id))) { failed = true; paint(); return toast("This browser did not let it be deleted"); }
     list = list.filter((x) => x !== p); noted(); const blank = !list.length && fresh(); if (blank) list.push(blank); go((list.find((x) => x.id === active()?.id) || list[0]).id); (who.querySelector("[aria-pressed=true]") || addP).focus({ preventScroll: true }); who.scrollIntoView({ block: "nearest" });
-    tell("Letters, drafts and papers you filled are kept apart. ", el("a", { href: BASE() + "clear-browser/" }, "Clear this browser"), " removes them."); if (broken) return toast("Your details are deleted");
+    tell("Letters, drafts and papers you filled are kept apart. ", el("a", { href: BASE() + "clear-browser/" }, "Clear what this site saved"), " removes them."); if (broken) return toast("Your details are deleted");
     toast(blank ? "Your details are deleted" : `${q(p.who)} is deleted`, { label: "Undo", run() { if (blank && empty(blank)) list = list.filter((x) => x.id !== blank.id); backAt(p, i); tell(); } });
   }
 

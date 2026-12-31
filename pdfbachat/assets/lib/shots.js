@@ -179,7 +179,7 @@ function mount(root) {
     { id: "page", label: "Paper for the PDF", type: "select", def: US ? "letter" : "a4", options: [["a4", "A4"], ["letter", "Letter"]] },
     { id: "big", label: "Size in the PDF", type: "select", def: "mid", options: [["full", "As wide as the page"], ["mid", "Middle"], ["small", "Small, less paper"]] },
   ], () => { if (pics.length) draw(); });
-  const cover = el("p.note", {}, "To cover a name, a number or a face, use ", el("button.lnk", { type: "button", onclick: (e) => passOn(e.currentTarget) }, "Hide parts of a photo"), ". The joined picture goes with you. This page then closes.");
+  const cover = el("p.note", {}, "To cover a name, a number or a face, use ", el("button.lnk", { type: "button", onclick: (e) => passOn(e.currentTarget) }, "Cover faces and plates in photos"), ". The joined picture goes with you. This page then closes.");
   const work = el("section.step.sts-work", { hidden: true }, el("h2", { tabindex: "-1" }, "2. Look at the joined picture"), say, note, el("div.sts-grid", {}, order, long, aside), el("div.sts-opts", {}, opts.box, cover, el("p.small", {}, "Only what stands twice is taken out, unless you move a joint yourself. A joined picture can be changed by anybody. Keep the single screenshots as well.")), told);
   const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), check = button("", () => { const j = todo()[0]; if (j) show(j); else long.scrollIntoView({ block: "start" }); }, ".ghost.sts-check"), pdf = button("Make a PDF", () => save("pdf"), ".ghost"), main = button("Save picture", () => save("pic"), ".sts-main");
   const bar = el("section.step.run.sts-bar", {}, el("p.acts", {}, check, pdf, main), m.box);

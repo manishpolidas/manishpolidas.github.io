@@ -66,13 +66,13 @@ export function compressPage(root, tool, def) {
   let files = [], bar; const LOW = 5, HIGH = 50000, ok = (l) => l.max >= LOW && l.max <= HIGH;
   const page = runner(root, { ...def, onfiles: (f) => (files = f), async run(x) {
     // KB is counted as 1,000 bytes here, so the file passes whichever way a form counts, like in the other two tools.
-    const r = await def.run({ ...x, opts: { ...x.opts, unit: 1000 } }), a = bar.active(), n = r.outs[0].blob.size, low = a?.min && n < a.min * 1024 && `This is under the smallest size of ${a.name}, ${num(a.min)} KB. Photo and signature fitter can reach a smallest size.`;
+    const r = await def.run({ ...x, opts: { ...x.opts, unit: 1000 } }), a = bar.active(), n = r.outs[0].blob.size, low = a?.min && n < a.min * 1024 && `This is under the smallest size of ${a.name}, ${num(a.min)} KB. “Resize photo and signature” can reach a smallest size.`;
     return { ...r, note: [r.note, low].filter(Boolean).join(" "), html: bar.offer() || undefined };
   } }, tool), box = root.querySelector(".flds"), input = (id) => box.children[def.opts.findIndex((o) => o.id === id)].querySelector("input,select");
   const put = (id, v) => { const i = input(id); i.value = v; i.dispatchEvent(new Event(i.tagName === "SELECT" ? "change" : "input", { bubbles: true })); };
   const other = (l) => (l.w && l.h) || l.min;
   bar = limitsBar({ keys: ["max"], get: () => ({ max: input("mode").value === "target" ? input("kb").value : null }), set: (l) => { if (ok(l)) { put("mode", "target"); put("kb", l.max); } },
     said: (l) => (!l.max ? "It has no largest file size, so nothing was filled in here." : !ok(l) ? `This page works from ${LOW} to ${num(HIGH)} KB, so nothing was filled in here.` : other(l) ? `This page sets the largest file size only, ${num(l.max)} KB.` : ""),
-    more: (l) => (other(l) || !ok(l)) && l.id && el("button.btn.ghost.small", { type: "button", onclick: async () => { const href = document.documentElement.dataset.base + "photo-fitter/#limits=" + l.id; try { if (files.length) return await handTo(href, [{ name: files[0].name, blob: files[0].file }]); } catch { /* it opens without the file */ } location.href = href; } }, "Set all of it in Photo and signature fitter") });
+    more: (l) => (other(l) || !ok(l)) && l.id && el("button.btn.ghost.small", { type: "button", onclick: async () => { const href = document.documentElement.dataset.base + "photo-fitter/#limits=" + l.id; try { if (files.length) return await handTo(href, [{ name: files[0].name, blob: files[0].file }]); } catch { /* it opens without the file */ } location.href = href; } }, "Set all of it in “Resize photo and signature”") });
   for (const e of ["input", "change"]) box.addEventListener(e, () => setTimeout(bar.sync)); box.before(bar.box); return page;
 }

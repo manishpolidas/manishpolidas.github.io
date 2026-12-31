@@ -209,7 +209,7 @@ export async function scanPrivacy(f, progress, o = {}) {
   return { found, score, level: found.some((x) => x.level === "high") ? "High" : score >= 11 ? "Medium" : "Low", noText: !text.join("").trim(), note: ocrNote(text, o.langs || "eng") };
 }
 /** Takes the file along to the list of links. */
-const linkList = (f) => el("p", {}, button("See every link and where it leads", async (e) => { const b = e.currentTarget; b.disabled = true; try { await handTo(BASE() + "where-links-lead/", [{ name: f.name, blob: f.wasLocked ? new Blob([f.bytes], { type: "application/pdf" }) : f.file }]); } catch { toast("This browser could not pass the file on. Open “Where do the links lead?” and add it there."); b.disabled = false; } }));
+const linkList = (f) => el("p", {}, button("See every link and where it leads", async (e) => { const b = e.currentTarget; b.disabled = true; try { await handTo(BASE() + "where-links-lead/", [{ name: f.name, blob: f.wasLocked ? new Blob([f.bytes], { type: "application/pdf" }) : f.file }]); } catch { toast("This browser could not pass the file on. Open “Check links in a PDF” and add it there."); b.disabled = false; } }));
 const scanner = { mount(root) {
   const res = el("div.plate.out", { hidden: true });
   const FIX = { "redact-pdf": "Open Redact", "sanitize-pdf": "Remove it", "flatten-pdf": "Flatten the file" };
@@ -227,7 +227,7 @@ const scanner = { mount(root) {
       el("p.small", {}, "Values are masked here and in the saved list. The score adds up what was found. It is a guide, not a guarantee that nothing else is in the file."));
     res.hidden = false;
   };
-  sh.dz.box.after(el("p.small.te-first", {}, "For a photo, use ", el("a", { href: document.documentElement.dataset.base + "photo-date-place/" }, "What does this photo tell?"), " To see if a file is for the right person, use ", el("a", { href: document.documentElement.dataset.base + "right-person/" }, "Is this file for this person?")));
+  sh.dz.box.after(el("p.small.te-first", {}, "For a photo, use ", el("a", { href: document.documentElement.dataset.base + "photo-date-place/" }, "Remove location from photos"), " To see if a file is for the right person, use ", el("a", { href: document.documentElement.dataset.base + "right-person/" }, "Check the recipient's name")));
   sh.step("Scanned pages", rd.box, rd.meter); root.append(res);
   return sh.dz;
 } };

@@ -234,7 +234,7 @@ function guess(bad, good, info) {
 
 /* ---------- The line on other pages ---------- */
 /** A button that passes a file on to that page. bytes: () => its bytes */
-export const toCheck = (name, bytes, label) => el("button.lnk", { type: "button", onclick: async (e) => { const b = e.currentTarget; b.disabled = true; const { handTo, toast } = await import("./ui.js"); try { await handTo(document.documentElement.dataset.base + "broken-letters/", [{ name, blob: new Blob([await bytes()], { type: "application/pdf" }) }]); } catch { toast("This browser could not pass the file on. Open “Can the text be copied?” and add it there."); b.disabled = false; } } }, label);
+export const toCheck = (name, bytes, label) => el("button.lnk", { type: "button", onclick: async (e) => { const b = e.currentTarget; b.disabled = true; const { handTo, toast } = await import("./ui.js"); try { await handTo(document.documentElement.dataset.base + "broken-letters/", [{ name, blob: new Blob([await bytes()], { type: "application/pdf" }) }]); } catch { toast("This browser could not pass the file on. Open “Fix garbled copied text” and add it there."); b.disabled = false; } } }, label);
 let turn = 0;
 /** Says so before `at` when the text of the first of these PDFs looks broken. Quiet in every other case. */
 export async function hint(files, at) {

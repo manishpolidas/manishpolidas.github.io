@@ -223,8 +223,9 @@ function drawing(o) {
 /** The name for new notes, kept for this visit only. */
 const byName = (v) => { try { if (v == null) return sessionStorage.getItem("pb-note-name") || ""; if (v) sessionStorage.setItem("pb-note-name", v); else sessionStorage.removeItem("pb-note-name"); } catch { /* not remembered */ } return v || ""; };
 const NAMES = { text: "Text", img: "Picture", rect: "Rectangle", ellipse: "Ellipse", line: "Line", ink: "Drawing", sym: "Mark", mark: "Text mark", stamp: "Stamp", link: "Link", note: "Note" };
+const BIG = 8; // changed words are set large and made small again: a browser puts the baseline on whole pixels, which would lift small letters off the line
 const VIEW = {
-  text(o) { if (o.bits) return o.bits.map((b) => el("div.tx", { dir: "auto", style: { position: "absolute", left: b.x + "px", top: BASE[o.fam] * o.size + b.dy - BASE[b.fam] * b.size + "px", font: cssFont(b), lineHeight: LH, whiteSpace: "pre", color: b.color, opacity: o.op ?? 1, transform: `scaleX(${b.w / (wide(b.s, b) || 1)})` } }, b.s)); if (o.slots) return [el("div.tx", { style: { font: cssFont(o), lineHeight: LH, color: o.color, opacity: o.op ?? 1, height: LH * o.size + "px" } }, slotted(o).map(([c, x]) => el("span.tx-s", { style: { left: x + "px" } }, c)))]; const a = el("div.tx", { style: { font: cssFont(o), lineHeight: LH, color: o.color, textAlign: o.align || "left", opacity: o.op ?? 1, width: o.w / (o.sx || 1) + "px", transform: o.sx ? `scaleX(${o.sx})` : "" } }, wrap(o).map((l) => el("div", {}, l || "\u200b"))); return o.bg ? [el("i.bgc", { style: { background: o.bg } }), a] : [a]; },
+  text(o) { if (o.bits) return o.bits.map((b) => el("div.tx", { dir: "auto", style: { position: "absolute", left: b.x + "px", top: BASE[o.fam] * o.size + b.dy - BASE[b.fam] * b.size + "px", font: cssFont(b, b.size * BIG), lineHeight: LH, whiteSpace: "pre", color: b.color, opacity: o.op ?? 1, transform: `scale(${b.w / (wide(b.s, b) || 1) / BIG},${1 / BIG})` } }, b.s)); if (o.slots) return [el("div.tx", { style: { font: cssFont(o), lineHeight: LH, color: o.color, opacity: o.op ?? 1, height: LH * o.size + "px" } }, slotted(o).map(([c, x]) => el("span.tx-s", { style: { left: x + "px" } }, c)))]; const a = el("div.tx", { style: { font: cssFont(o), lineHeight: LH, color: o.color, textAlign: o.align || "left", opacity: o.op ?? 1, width: o.w / (o.sx || 1) + "px", transform: o.sx ? `scaleX(${o.sx})` : "" } }, wrap(o).map((l) => el("div", {}, l || "\u200b"))); return o.bg ? [el("i.bgc", { style: { background: o.bg } }), a] : [a]; },
   img: (o, ed) => [el("img", { src: ed.assets[o.key].url, alt: "", draggable: "false", style: { opacity: o.op ?? 1 } })],
   stamp: (o) => [el("div.st", { style: { color: o.stroke, borderColor: o.stroke, borderWidth: o.h * 0.07 + "px", borderRadius: o.h * 0.12 + "px", fontSize: stampSize(o) + "px", opacity: o.op ?? 1, fontFamily: FAM.sans[4] } }, o.text)],
   link: (o) => [el("div.lk", {}, el("span", {}, o.url || (o.page ? "Page " + o.page : "No address yet")))],
@@ -272,7 +273,10 @@ export function editor(v, cfg) {
   /* A changed line of the page (o.src: the old line, from line-edit.js). Only the new words are things of their own, until the line is moved, resized or coloured (o.whole).
      With another font it is a text like any other (o.plain). */
   const mixed = (S) => new Set(S.units.map((u) => [u.t.fam, u.t.bold, u.t.italic].join())).size > 1, ONE = "All words of this line now have the same style.";
-  const cover = (S, from, to, c) => { const a = Math.min(1, S.gap * 0.4), y = S.y - S.size * 0.95, h = S.size * 1.23, w = to - from > 0.01 ? to - from + 2 * a : 0; return { x: from - a, y, w, h, c, ...(S.under?.length && w && { l: S.under.map((l) => ({ ...l, x: Math.max(l.x, from - a), w: Math.min(l.x + l.w, to + a) - Math.max(l.x, from - a) })).filter((l) => l.w > 0) }) }; };
+  const cover = (S, from, to, c) => {
+    const up = S.up ?? 0.95 * S.size, y = S.y - up, h = up + (S.down ?? 0.28 * S.size), a = Math.min(1, S.gap * 0.4), l0 = Math.max(a, from < S.x + 0.1 ? S.lean?.[0] || 0 : 0), r0 = Math.max(a, to > S.x2 - 0.1 ? S.lean?.[1] || 0 : 0), any = to - from > 0.01, x = from - (any ? l0 : a), w = any ? to - from + l0 + r0 : 0;
+    return { x, y, w, h, c, ...(S.under?.length && w && { l: S.under.map((l) => ({ ...l, x: Math.max(l.x, x), w: Math.min(l.x + l.w, x + w) - Math.max(l.x, x) })).filter((l) => l.w > 0) }) };
+  };
   function lined(o) {
     const S = o.src, k = o.size / S.main.size, q = relay(S, o.text, o.whole), w = Math.max(o.text ? 4 : S.x2 - S.x, q.x2 - q.x) * k, far = S.rtl ? S.lo - q.x : q.x2 - S.hi;
     return { ...o, w, h: LH * o.size, x: !o.whole ? q.x : S.rtl ? o.x + o.w - w : o.x, y: o.whole ? o.y : S.y - BASE[S.main.fam] * S.main.size, bits: q.bits.map((b) => ({ ...b, x: (b.x - q.x) * k, w: b.w * k, size: b.size * k, dy: b.dy * k, color: o.color === o.ink ? b.color || o.ink : o.color })), cov: cover(S, q.from, q.to, o.cov.c), over: !o.whole && far > -1, moved: q.moved };
@@ -408,8 +412,9 @@ export function editor(v, cfg) {
       clearTimeout(wait); if (!small()) return; was ||= { z: v.z, fit: v.fit, l: S.scrollLeft, t: S.scrollTop, y: scrollY }; ed.box.classList.add("ed-typing"); if (o.size * v.z < 16) v.setZoom(16.5 / o.size, false);
       const p = v.pages[o.p].el; S.scrollLeft = p.offsetLeft + (a ? a.x : o.x) * v.z - S.clientWidth / 2; S.scrollTop = p.offsetTop + o.y * v.z - S.clientHeight * 0.3; editing = o.id; look(); editing = null; room();
     }
-    const back = () => { clearTimeout(wait); wait = setTimeout(() => { if (!was || editing) return; if (down.size) return; const q = was; was = null; ed.box.classList.remove("ed-typing"); v.setZoom(q.fit === false ? q.z : "fit", false); scrollTo(scrollX, q.y); S.scrollLeft = q.l; S.scrollTop = q.t; frame(); by.see(); }, 60); };
+    const back = () => { clearTimeout(wait); wait = setTimeout(() => { if (!was || editing) return; if (down.size) return; const q = was; was = null; ed.box.classList.remove("ed-typing"); if (!q.own) v.setZoom(q.fit === false ? q.z : "fit", false); scrollTo(scrollX, q.y); if (!q.own) { S.scrollLeft = q.l; S.scrollTop = q.t; } frame(); by.see(); }, 60); };
     const press = (e) => { if (e.type === "pointerdown") { if (e.pointerType !== "mouse") down.add(e.pointerId); } else { down.delete(e.pointerId); if (was && !editing) back(); } }, kinds = ["pointerdown", "pointerup", "pointercancel"]; for (const k of kinds) addEventListener(k, press, true);
+    v.listen("pinched", () => { if (was) was.own = true; }); // a size chosen with two fingers stays
     const seen = () => editing && follow(); document.addEventListener("selectionchange", seen); vv?.addEventListener("resize", room); addEventListener("resize", room);
     return { row, come, follow, leave: back, get on() { return !!was; }, end() { clearTimeout(wait); for (const k of kinds) removeEventListener(k, press, true); document.removeEventListener("selectionchange", seen); vv?.removeEventListener("resize", room); removeEventListener("resize", room); } };
   })();
@@ -421,7 +426,7 @@ export function editor(v, cfg) {
     if (ed.tool !== "edittext" || !p.near) return;
     v.text(p).then((t) => {
       if (ed.tool !== "edittext" || p.under.querySelector(".ln")) return;
-      for (const r of t.rows) { r.cut ||= r.segs.flatMap((s) => pieces(s, t.d.ink)).sort((a, b) => a.x - b.x).map((s, i, l) => Object.assign(s, { lo: l[i - 1]?.x2 ?? 0, hi: l[i + 1]?.x ?? p.w }));
+      for (const r of t.rows) { r.cut ||= r.segs.flatMap((s) => pieces(s, t.d.ink, t.d.v)).sort((a, b) => a.x - b.x).map((s, i, l) => Object.assign(s, { lo: l[i - 1]?.x2 ?? 0, hi: l[i + 1]?.x ?? p.w }));
         for (const s of r.cut) if (s.text && !ed.objs.some((o) => o.src === s)) { const n = el("div.ln", { tabindex: "0", role: "button", "aria-label": "Edit: " + s.text, style: { left: s.x - 1 + "px", top: s.y - s.size * 0.92 + "px", width: s.x2 - s.x + 2 + "px", height: s.size * 1.2 + "px" }, onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); swap(p, s); } } }); n.seg = s; p.under.append(n); } }
     });
   }
@@ -429,21 +434,46 @@ export function editor(v, cfg) {
   v.listen("near", lines); ed.onchange(refreshLines);
   function swap(p, s, a) {
     const m = s.main, q = colours(p, s), ink = m.color || q.ink, o = { fam: m.fam, bold: m.bold, italic: m.italic, size: m.size };
-    const k = clamp((s.x2 - s.x) / (wide(s.text, o) || 1), 0.7, 1.25), sx = Math.abs(k - 1) > 0.015 ? Math.round(k * 1000) / 1000 : undefined; s.under ||= ruled(p, s);
+    const k = clamp((s.x2 - s.x) / (wide(s.text, o) || 1), 0.7, 1.25), sx = Math.abs(k - 1) > 0.015 ? Math.round(k * 1000) / 1000 : undefined; s.up ??= reach(p, s, -1, q.bg); s.down ??= reach(p, s, 1, q.bg); s.under ||= ruled(p, s); s.lean ??= [-1, 1].map((w) => lean(p, s, w, q.bg));
     const n = ed.add({ t: "text", nm: "Replaced text", p: p.i, x: s.x, y: s.y - BASE[m.fam] * m.size, w: s.x2 - s.x, h: 10, text: s.text, was: s.text, fresh: true, align: "left", color: ink, ink, ...o, ...(sx && { sx }), src: s, ...(s.loose && { plain: true, whole: true }), cov: { c: q.bg, ...(s.loose && cover(s, s.x, s.x2, q.bg)) } });
     edit(n.id, false, a);
   }
-  /** Lines that run under the words, read from the drawn page: they are drawn again where the old words are covered. */
+  /** Lines that run under the words, or close above them, read from the drawn page: they are drawn again where the old words are covered. */
   function ruled(p, s) {
     try {
       const k = p.cv.scale, g = p.cv.getContext("2d"), res = [];
       for (const l of p.txt.t?.d.h || []) {
-        if (l.p < s.y || l.p > s.y + s.size * 0.32 || l.b < s.x || l.a > s.x2) continue; let best = null;
+        if ((l.p < s.y && (l.p > s.y - s.size * 0.7 || l.p < s.y - s.up - 1)) || l.p > s.y + Math.max(s.size * 0.32, s.down + 1) || l.b < s.x || l.a > s.x2) continue; let best = null;
         for (let i = 1; i < 10; i++) { const x = l.a + ((l.b - l.a) * i) / 10, y0 = Math.max(0, Math.round((l.p - 2.5) * k)), h = Math.ceil(5 * k), d = g.getImageData(clamp(Math.round(x * k), 0, p.cv.width - 1), y0, 1, h).data, at = clamp(Math.round(l.p * k) - y0, 0, h - 1), px = (j) => [d[j * 4], d[j * 4 + 1], d[j * 4 + 2]], bg = px(0), off = (j) => px(j).reduce((n, c, i) => n + Math.abs(c - bg[i]), 0); let dark = at; for (const j of [at - 1, at + 1]) if (j >= 0 && j < h && off(j) > off(dark)) dark = j; const own = /^#[0-9a-f]{6}$/i.test(l.c || "") ? rgbOf(l.c).map((n) => n * 255) : px(dark), top = own.reduce((n, c, i) => n + Math.abs(c - bg[i]), 0); if (top < 40 || off(dark) < 20) continue; let sum = 0; for (let j = 0; j < h; j++) sum += off(j) / top; if (!best || sum < best.n) best = { n: sum, c: own.map(Math.round) }; }
         if (best && best.n / k < 3 + 1 / k) { const h = l.w ? Math.max(0.25, l.w) : best.n / k; res.push({ x: l.a, w: l.b - l.a, y: l.p - h / 2, h, c: "#" + best.c.map((c) => c.toString(16).padStart(2, "0")).join("") }); }
       }
       return res;
     } catch { return []; }
+  }
+  /** How far to cover above a line (-1) or below it (1). Tall fonts have marks higher than usual, so it goes on to clear paper or a drawn rule. With another line close by, it ends in the clearest place between the two. */
+  function reach(p, s, way, bg) {
+    const base = s.size * (way < 0 ? 0.95 : 0.28);
+    try {
+      const k = p.cv.scale, by = (p.txt.t?.rows || []).filter((r) => (way < 0 ? r.y < s.y - s.size * 0.5 : r.y > s.y + s.size * 0.5) && r.segs.some((q) => q.x < s.x2 && q.x2 > s.x)).map((r) => ({ d: Math.abs(r.y - s.y), size: r.size })).sort((a, b) => a.d - b.d)[0];
+      const a = s.size * (way < 0 ? 0.76 : 0.04), end = by ? by.d - by.size * (way < 0 ? 0.04 : 0.76) : Infinity, tight = end < s.size * (way < 0 ? 1.7 : 0.8), far = tight ? Math.max(end, a + 1 / k) : s.size * (way < 0 ? 1.7 : 0.75), from = tight ? a : base;
+      const x = Math.max(0, Math.floor((s.x - 1) * k)), w = Math.min(p.cv.width - x, Math.ceil((s.x2 - s.x + 2) * k)), y0 = Math.round((s.y + way * from) * k), n = Math.max(1, Math.floor((far - from) * k)), top = way < 0 ? Math.max(0, y0 - n) : y0, h = Math.min(n, p.cv.height - top, way < 0 ? y0 - top : n); if (h < 1 || w < 1) return base;
+      const d = p.cv.getContext("2d").getImageData(x, top, w, h).data, B = rgbOf(bg).map((c) => c * 255), ink = [...Array(h).keys()].map((i) => { const r = way < 0 ? h - 1 - i : i; let c = 0; for (let j = 0; j < w; j++) { const q = (r * w + j) * 4; if (Math.abs(d[q] - B[0]) + Math.abs(d[q + 1] - B[1]) + Math.abs(d[q + 2] - B[2]) > 40) c++; } return c; });
+      if (tight) { // the widest clear strip between the two lines, else the row with the least on it
+        let best = null; for (let i = 0; i < h; i++) if (!ink[i]) { let e = i; while (e + 1 < h && !ink[e + 1]) e++; if (!best || e - i > best[1] - best[0]) best = [i, e]; i = e; } if (!best) { const i = ink.indexOf(Math.min(...ink)); best = [i, i]; }
+        return Math.min(from + (best[0] + best[1] + 1) / 2 / k, Math.max(base, from + (best[0] + 1.5) / k));
+      }
+      let last = -1; for (let i = 0; i < h; i++) { if (ink[i] > w * 0.6) break; if (ink[i]) last = i; else if (i - last > Math.max(1, s.size * 0.12 * k)) break; }
+      return last < 0 ? base : Math.min(far, base + (last + 1.5) / k);
+    } catch { return base; }
+  }
+  /** The same to the left (-1) and right (1) of the line, where slanted letters hang over their end. */
+  function lean(p, s, way, bg) {
+    try {
+      const k = p.cv.scale, at = way < 0 ? s.x : s.x2, far = Math.min(s.size * 0.45, (way < 0 ? s.x - s.lo : s.hi - s.x2) - 0.5), n = Math.floor(far * k), y = Math.max(0, Math.floor((s.y - s.up) * k)), h = Math.ceil((s.y - s.size * 0.1) * k) - y, x0 = Math.round(at * k), x = way < 0 ? Math.max(0, x0 - n) : x0, w = Math.min(n, p.cv.width - x); if (n < 1 || h < 1 || w < 1) return 0;
+      const d = p.cv.getContext("2d").getImageData(x, y, w, h).data, B = rgbOf(bg).map((c) => c * 255); let last = -1;
+      for (let i = 0; i < w; i++) { const j = way < 0 ? w - 1 - i : i; let c = 0; for (let r = 0; r < h; r++) { const q = (r * w + j) * 4; if (Math.abs(d[q] - B[0]) + Math.abs(d[q + 1] - B[1]) + Math.abs(d[q + 2] - B[2]) > 40) c++; } if (c > h * 0.7) break; if (c) last = i; else if (i - last > Math.max(1, s.size * 0.12 * k)) break; }
+      return last < 0 ? 0 : Math.min(far, (last + 1.5) / k);
+    } catch { return 0; }
   }
   /** Paper and ink colours of a line, read from the drawn page. */
   function colours(p, s) {
@@ -491,8 +521,9 @@ export function editor(v, cfg) {
     if (e.button || drag) return; const p = e.target.closest(".pg")?.page; if (!p) { if (e.target === S || e.target.classList.contains("ed-pages")) { stopEdit(); ed.pick(null); } return; }
     if (editing && els.get(editing)?.contains(e.target)) return;
     if (again(made) && ed.tool !== "pen") return e.preventDefault(); // the second tap of a double tap puts nothing down, and lets go of nothing
-    stopEdit();
-    const T = tools[ed.tool], a = v.at(e, p), h = e.target.dataset?.h, oid = e.target.closest(".ob")?.oid, base = { id: e.pointerId, p, a };
+    const T = tools[ed.tool], a = v.at(e, p), h = e.target.dataset?.h, oid = e.target.closest(".ob")?.oid;
+    if (editing && e.pointerType === "touch" && !h && !oid && (!T.how || T.how === "now" || T.how === "click")) return void (drag = { id: e.pointerId, p, a, kind: "off", seg: ed.tool === "edittext" && e.target.seg, cx: e.clientX, cy: e.clientY }); // the first of two fingers does not end the typing, a tap does
+    stopEdit(); const base = { id: e.pointerId, p, a };
     if (h) { const o = get(); drag = { ...base, kind: "size", h, o, cx: e.clientX, cy: e.clientY }; }
     else if (ed.tool === "edittext" && e.target.seg) { if (e.pointerType === "touch") return void (drag = { ...base, kind: "line", seg: e.target.seg, cx: e.clientX, cy: e.clientY }); e.preventDefault(); return swap(p, e.target.seg); }
     else if (oid && (ed.tool === "select" || ed.tool === "edittext" || (T.how === "click" && !T.stay))) {
@@ -501,11 +532,13 @@ export function editor(v, cfg) {
       lastTap = e.timeStamp; lastId = oid; els.get(oid).focus({ preventScroll: true }); const b = v.at(e, p); drag = { ...base, a: b, kind: "move", o, off: { x: b.x - o.x, y: b.y - o.y }, cy: e.clientY }; // read again: the settings that came up may have moved the page
     } else if (!T.how || T.how === "now") {
       if (ed.tool === "select") { drag = { ...base, kind: e.pointerType === "mouse" ? "pan" : "tap", sx: S.scrollLeft, sy: S.scrollTop, cx: e.clientX, cy: e.clientY, on: !e.target.closest(".hit,.ln") }; if (drag.kind === "tap") return; e.preventDefault(); S.focus({ preventScroll: true }); return S.setPointerCapture(e.pointerId); }
-      ed.pick(null); if (ed.tool === "edittext") v.text(p).then((t) => { if (!t.rows.length) toast(said("This page has no text to click: it is a picture. Use Whiteout and Add text instead.")); }); return;
+      ed.pick(null); bare(p); return;
     } else if (T.how === "click") { drag = { ...base, kind: "click", cx: e.clientX, cy: e.clientY }; if (e.pointerType === "touch") return; }
     else { drag = { ...base, kind: T.how, on: !e.target.closest(".hit"), cx: e.clientX, cy: e.clientY, pts: [{ ...a, p: e.pointerType === "pen" ? e.pressure : 0, t: e.timeStamp }] }; if (T.how === "mark") v.text(p).then((t) => drag && (drag.t = t)); }
     e.preventDefault(); if (drag.kind !== "size" && drag.kind !== "move") S.focus({ preventScroll: true }); S.setPointerCapture(e.pointerId);
   });
+  /** Edit text on a page without a line to change: says why. */
+  function bare(p) { if (ed.tool === "edittext") v.text(p).then((t) => { if (t.rows.length) return; const side = t.items.some((i) => i.ang && i.s.trim()); toast(side ? "The words on this page do not run straight across, so they can not be changed here. Turn the page first, or use Whiteout and Add text." : t.items.some((i) => i.s.trim()) ? "No line on this page can be changed here. Use Whiteout and Add text instead." : "This page has no text that can be changed: it is a picture or empty. Use Whiteout and Add text instead."); }); }
   const box2 = (a, b, sq) => { let w = b.x - a.x, h = b.y - a.y; if (sq) { const m = Math.max(Math.abs(w), Math.abs(h)); w = Math.sign(w || 1) * m; h = Math.sign(h || 1) * m; } return { x: Math.min(a.x, a.x + w), y: Math.min(a.y, a.y + h), w: Math.abs(w), h: Math.abs(h) }; };
   const inside = (q, p) => ({ x: clamp(q.x, 0, p.w), y: clamp(q.y, 0, p.h) });
   /** Near the upper or lower edge the pages go on under the thing that is dragged. */
@@ -516,7 +549,7 @@ export function editor(v, cfg) {
   const moving = (e) => {
     if (!drag || e.pointerId !== drag.id) return; const g = drag, p = g.p;
     if (g.kind === "pan") { S.scrollLeft = g.sx - (e.clientX - g.cx); S.scrollTop = g.sy - (e.clientY - g.cy); return; }
-    if (g.kind === "click" || g.kind === "tap" || g.kind === "line") return;
+    if (g.kind === "click" || g.kind === "tap" || g.kind === "line" || g.kind === "off") return;
     if (g.kind === "move") {
       const q = v.over(e) || v.pages[get().p], b = v.at(e, q); if (!g.moved && Math.hypot(b.x - g.a.x, b.y - g.a.y) * v.z < SLIP && q === p) return; g.moved = true; roll(g, e);
       let n = { ...get(), p: q.i, x: b.x - g.off.x, y: b.y - g.off.y }; if (q.i !== g.o.p && g.o.cov) n.p = g.o.p, Object.assign(n, { x: v.at(e, p).x - g.off.x, y: v.at(e, p).y - g.off.y });
@@ -550,6 +583,7 @@ export function editor(v, cfg) {
     if (!drag || e.pointerId !== drag.id) return; const g = drag, p = g.p, T = tools[ed.tool]; drag = null; guide(); clearInterval(g.roll); p.tmp.replaceChildren();
     if (e.type === "pointercancel") { if (g.kind === "move" || g.kind === "size") ed.commit(); return; }
     const far = Math.hypot(e.clientX - g.cx, e.clientY - g.cy);
+    if (g.kind === "off") { if (far >= 12) return; stopEdit(); if (g.seg) { swap(p, g.seg, g.a); return quiet(); } if (T.how === "click") { place(p, g.a); return editing ? quiet() : by.see(); } if (!T.how) bare(p); return ed.pick(null); }
     if (g.kind === "line") { if (far >= 12) return; swap(p, g.seg, g.a); return quiet(); }
     if (g.kind === "pan" || g.kind === "tap") { if (far < 12) ed.pick(g.on ? beside(p, g.a) : null); return by.see(); }
     if (g.kind === "move" || g.kind === "size") { const slip = ed.objs !== hist[hi], on = slip && g.kind === "move" && !e.altKey && settle(); ed.commit(); panel(); if (slip) return by.hint(on ? "On the line." : g.kind === "move" ? "Moved." : g.h === "rot" ? "Turned." : "Size changed.", 6000, true); return by.see(); }
@@ -691,7 +725,7 @@ export function editor(v, cfg) {
     const sub = o ? o.id : id; if (sub !== panel.sub) { panel.sub = sub; panel.at = touched(); }
     const first = !o && id === "select" && !ed.objs.length && cfg.first, bars = ed.box?.firstChild, h0 = bars?.offsetHeight || 0; if (cfg.lead) tb[cfg.lead]?.classList.toggle("tb-go", !!first);
     ph.replaceChildren(...(first ? [said(first)] : [el("b", {}, o ? nameOf(o) : tools[id].name), " ", o ? "" : said(tools[id].hint || "")])); pr.replaceChildren(...res.flat(2).filter(Boolean)); by.show(); ed.onpanel?.();
-    const h1 = bars?.offsetHeight || 0; if (h0 && h1 !== h0 && !editing) S.scrollTop += h1 - h0; // the settings take room from the pages: what is seen stays where it is
+    const h1 = bars?.offsetHeight || 0; if (h0 && h1 !== h0 && !editing && S.style.getPropertyValue("--edz")) S.scrollTop += h1 - h0; // the settings take room from the pages: what is seen stays where it is. Before the first zoom the pages have no size yet
     if (!o && by.mode === "low" && panel.tip !== id && id !== "select" && tools[id].hint) (by.hint(said(tools[id].hint), 5000), panel.said = true); else if (o && panel.said) { panel.said = false; by.hush(); } panel.tip = id;
   }
   const toolOf = (o) => (o.nm === "Date" ? "date" : o.t === "line" ? (o.arrow ? "arrow" : "line") : o.t === "sym" || o.t === "mark" ? o.k : o.t === "ink" ? (o.solid ? "" : "pen") : o.nm === "Whiteout" ? "whiteout" : o.nm === "Replaced text" ? "" : o.t);

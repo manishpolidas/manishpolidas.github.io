@@ -80,8 +80,16 @@ function stand({ text, l }, seg, ink) {
   return true;
 }
 
-/** One piece of a row -> the pieces that can be changed on their own. It is cut where a gap is much wider than the other ones: what follows is a value or a column. */
-export function pieces(seg, ink) {
+/** A run that goes through the wall of a table, as two. */
+function cutAt(r, p, seg, ink) {
+  if (r.x > p - 1.5 || r.x + r.w < p + 1.5 || hasRtl(r.s)) return [r]; const gl = lettersOf(seg, ink, true).filter((q) => q[1] > r.x - 1.5 && q[2] < r.x + r.w + 1.5 && r.s.includes(q[0].trim())), l = gl.filter((q) => q[2] < p + 1.5), len = (a) => a.reduce((n, q) => n + q[0].replace(/\s/g, "").length, 0); if (!l.length || l.length === gl.length || len(gl) !== r.s.replace(/\s/g, "").length) return [r];
+  let i = 0; for (let n = len(l); i < r.s.length && n > 0; i++) if (/\S/.test(r.s[i])) n--; const x = gl[l.length][1], e = Math.max(...l.map((q) => q[2])); return [{ ...r, s: r.s.slice(0, i), w: e - r.x }, { ...r, s: r.s.slice(i), x, w: r.x + r.w - x }];
+}
+/** v: upright rules on the page. One piece of a row -> the pieces that can be changed on their own. It is cut where a gap is much wider than the other ones: what follows is a value or a column. */
+export function pieces(seg, ink, v = []) {
+  const wall = v.find((q) => !q.soft && q.p > seg.x + 1 && q.p < seg.x2 - 1 && q.a < seg.y - seg.size * 0.6 && q.b > seg.y && lettersOf(seg, ink, true).every((l) => l[1] > q.p - 1.5 || l[2] < q.p + 1.5)); // the wall of a table
+  if (wall) seg = { ...seg, runs: seg.runs.flatMap((r) => cutAt(r, wall.p, seg, ink)) };
+  if (wall) { const part = (l) => { const f = l.filter((r) => r.s.trim()); return f.length ? pieces({ ...seg, runs: l, x: Math.min(...f.map((r) => r.x)), x2: Math.max(...f.map((r) => r.x + r.w)), text: l.map((r) => r.s).join("") }, ink, v.filter((q) => q !== wall)) : []; }, left = (r) => r.x + r.w / 2 < wall.p; return [...part(seg.runs.filter(left)), ...part(seg.runs.filter((r) => !left(r)))]; }
   seg = { ...seg, runs: seg.runs.map((r) => (r.color ? r : { ...r, color: ink.find((k) => !k.hidden && Math.abs(k.y - r.y) < 1.2 && k.x < r.x + r.w / 2 && k.x2 > r.x + r.w / 2)?.c })) };
   const veiled = onLine(seg, ink, true).some((k) => k.at.some((q) => q[3] && q[1] > seg.x - 1.5 && q[1] < seg.x2 + 1)); if (veiled && !lettersOf(seg, ink, true).length) return [];
   const own = fromRight(seg, ink, veiled) || (veiled ? (seg.runs.some((r) => JOINS.test(r.s)) ? fromWords : fromSeen)(seg, ink) : null), w = own || wordsOf(seg), l = w.l; if (!l.length) return [];

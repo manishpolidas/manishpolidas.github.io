@@ -4,7 +4,7 @@
 import { el, uid } from "./core.js";
 import { dialog } from "./ui.js";
 import { wordsOf, reader, MOST } from "./advert.js";
-import { KEY, sample } from "./resume.js";
+import { KEY, SAMPLES, sample } from "./resume.js";
 
 export const SET = "pb-cvs", FIRST = "1", MINE = "My resume";
 const TEXT = ["name", "role", "contact", "summary", "skills", "extra"], LISTS = ["jobs", "edu", "proj"], row = (x) => x && typeof x === "object" && !Array.isArray(x), str = (s) => (typeof s === "string" ? s : "");
@@ -19,14 +19,17 @@ export function full(v) {
 const words = (o) => JSON.stringify([TEXT.map((k) => o[k]), LISTS.map((k) => o[k].map((x) => [x.a, x.b, x.c, x.d, x.p]))]);
 /** Two resumes with the same body are the same. */
 export const body = (v) => { const o = full(v); return words(o) + (o.t || "classic") + (o.paper || ""); };
-export const example = (v) => words(full(v)) === words(full({})), empty = (v) => words(full(v)) === words(full(blank()));
+export const example = (v) => { const w = words(full(v)); return SAMPLES.some((s) => w === words(full(s))); }, empty = (v) => words(full(v)) === words(full(blank()));
 export const rowsOf = (d) => { const lines = (s) => s.split("\n").map((x) => x.trim()).filter(Boolean); return [d.role, d.summary, ...LISTS.flatMap((k) => d[k].flatMap((x) => [x.a, x.b, ...lines(x.p)])), ...lines(d.skills), ...lines(d.extra)]; };
 
 /* ---------- What is still the made-up person's ---------- */
 const cut = (s) => s.split("\n").map((x) => x.trim()).filter(Boolean), parts = (s) => s.split("|").map((x) => x.trim()).filter(Boolean);
 /** Looks for words of the example that nobody changed. -> {parts: ["contact", "2 jobs"], contact: it is hers, rest: the resume without them}. A town, a title or a degree alone may well be true, so it does not count by itself. */
 export function leftOver(d) {
-  const o = structuredClone(d), say = [], hers = parts(sample.contact).filter((x) => /[@/]|\d{5}/.test(x)), her = parts(d.contact).filter((x) => hers.includes(x)), contact = her.length > 0;
+  const all = { parts: [], contact: false, rest: d }; for (const s of SAMPLES) { const r = leftFrom(all.rest, s); if (!r.parts.length) continue; all.parts.push(...r.parts.filter((x) => !all.parts.includes(x))); all.contact ||= r.contact; all.rest = r.rest; } return all.parts.length ? all : { ...all, rest: structuredClone(d) };
+}
+function leftFrom(d, sample) {
+  const o = structuredClone(d), say = [], hers = parts(sample.contact).filter((x) => /[@/]|\d{5}/.test(x.replace(/ /g, ""))), her = parts(d.contact).filter((x) => hers.includes(x)), contact = her.length > 0;
   if (contact) { if (d.name.trim() === sample.name) { say.push("name"); o.name = ""; } if (d.role.trim() === sample.role) { say.push("headline"); o.role = ""; } say.push("contact"); o.contact = d.contact.trim() === sample.contact ? "" : parts(d.contact).filter((x) => !her.includes(x)).join(" | "); }
   const said = sample.summary.split(/(?<=\.) /); if (said.some((x) => d.summary.includes(x))) { say.push("summary"); for (const x of said) o.summary = o.summary.replace(x, ""); o.summary = o.summary.trim(); }
   for (const [k, one] of [["jobs", "job"], ["proj", "project"], ["edu", "education"]]) {

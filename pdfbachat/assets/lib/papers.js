@@ -1,12 +1,12 @@
 // Household papers index: which paper, whose, where it is kept, the last 4 of its number and when it ends. One page is printed for the inside of the cupboard.
 // Kept in localStorage under pb-papers, on this device only. A long number is cut to its last 4 in every box before it reaches the list, so the full one is never stored, backed up or printed.
 // Days are counted as calendar days, never as hours, so a time zone cannot move a date. Pages are drawn by the code of Certificates for a class (cert.js).
-import { el, out, download, plural, UserError } from "./core.js";
+import { el, out, download, inIndia, plural, UserError } from "./core.js";
 import { field, meter, results, busy, dialog } from "./ui.js";
 import { button, choice } from "./kit.js";
 import { A4, FONT, TALL, RTL, HINDI, clean, cut, start, needHindi, plain, wide, lacks, paint, makePdf, safe } from "./cert.js";
 
-const KEY = "pb-papers", MOST = 500, SOON = 90, LONG = { n: 80, w: 60, p: 120, o: 80 }, { min, max, round, floor } = Math, SUG = ["Aadhaar", "PAN", "Passport", "Car insurance", "House papers"];
+const KEY = "pb-papers", MOST = 500, SOON = 90, LONG = { n: 80, w: 60, p: 120, o: 80 }, { min, max, round, floor } = Math, IN = inIndia(), SUG = [...(IN ? ["Aadhaar", "PAN"] : ["National ID", "Birth certificate"]), "Passport", "Car insurance", "House papers"];
 /** A paper: id, n name, w whose, p place, l last 4, e end date as 2027-03-14 or "", q an end date that could not be read, o who has taken it, s since when, c what the last calendar file said about it (see calendar.js), which is not typed by anyone. */
 const EMPTY = () => ({ papers: [], sug: [...SUG], by: "p", lang: "en", big: false, title: "", back: 0, rem: "30.7.0", days: true }), TEXT = ["n", "w", "p", "l", "e", "q", "o", "s"], fresh = () => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), n: "", w: "", p: "", l: "", e: "", q: "", o: "", s: "", c: "" });
 /** c is "times changed|end date|reminder days with an entry|what was typed|the whole entry". The last two are only fingerprints. */
@@ -76,7 +76,7 @@ function layout(d, t = today()) {
   };
   const least = d.big ? 15 : LEAST; let best = at(least); const n = best.pages.length, ok = (r) => r.pages.length <= n && (!r.broke || best.broke), top = at(BIG); if (ok(top)) return top; let lo = least, hi2 = BIG; for (let i = 0; i < 8; i++) { const m = (lo + hi2) / 2, r = at(m); if (ok(r)) { best = r; lo = m; } else hi2 = m; } return best;
 }
-const SAMPLE = [["Aadhaar", "Asha", "Steel cupboard, blue file", "4821", ""], ["Passport", "Asha", "Steel cupboard, blue file", "7306", "2031-08-19"], ["Car insurance", "", "Drawer near the door", "5510", "2031-03-02"], ["House papers", "", "Bank locker", "", ""]].map(([n, w, p, l, e]) => ({ ...fresh(), n, w, p, l, e }));
+const SAMPLE = [[SUG[0], IN ? "Asha" : "Maria", "Steel cupboard, blue file", "4821", ""], ["Passport", IN ? "Asha" : "Maria", "Steel cupboard, blue file", "7306", "2031-08-19"], ["Car insurance", "", "Drawer near the door", "5510", "2031-03-02"], ["House papers", "", "Bank locker", "", ""]].map(([n, w, p, l, e]) => ({ ...fresh(), n, w, p, l, e }));
 
 /* ---------- What is kept ---------- */
 /** True for a list or a backup of this page. “Clear this browser” asks the same. */

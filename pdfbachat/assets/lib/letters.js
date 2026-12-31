@@ -1,9 +1,9 @@
 // Form letters: one letter, a pasted table of people, and a personal letter for each of them.
 // The list is read by the same code as Certificates for a class (cert.js), which also draws the pages. A letter is laid out here, word by word, into pages of plain drawing items.
 // A detail that is empty is never printed as a gap: it is asked about first, and layout() throws if one ever gets that far.
-import { el, out, loadImage, download, zipAll, tick, plural, PAPERS, paperHere, paperOf, paperSize, UserError } from "./core.js";
+import { el, out, loadImage, download, zipAll, tick, plural, PAPERS, paperHere, paperOf, paperSize, inIndia, UserError } from "./core.js";
 import { dropzone, fields, meter, results, busy, toast, dialog } from "./ui.js";
-import { button } from "./kit.js";
+import { button, onlyOwn } from "./kit.js";
 import { FONT, TALL, RTL, HINDI, NAMED, FIRST, clean, cut, bare, start, needHindi, plain, wide, lacks, readList, repeats, gridOf, picOf, shot, lift, paint, makePdf, safe } from "./cert.js";
 
 const KEY = "pb-letters", MOST = 2000, SIDE = 68, TOP = 60, BOTTOM = 62, INK = "#111111", { min, max, round, abs } = Math;
@@ -144,7 +144,7 @@ function mount(root) {
   const id = (p) => p.row + "|" + p.name + "|" + JSON.stringify(p.v), active = () => R.people.filter((p) => !left.has(id(p))), nameOf = (p) => p.name + (sub(p) ? ` (${sub(p)})` : ""), sub = (p) => { const c = col(R, FLAT) || R.cols[0]?.n; return c && p.v[c.toLowerCase()]; };
 
   /* 1. The people */
-  const box = el("textarea", { id: "fl-list", rows: "8", spellcheck: false, autocomplete: "off", placeholder: "Name\tFlat\tAmount\nAsha Verma\tA-101\t2,400\nRavi Kumar\tA-102\t1,850", oninput: () => { d.list = box.value; sheets = null; how0 = {}; whole = undefined; soon("read", read, 200); } }); box.value = d.list;
+  const box = el("textarea", { id: "fl-list", rows: "8", spellcheck: false, autocomplete: "off", placeholder: "Name\tFlat\tAmount\n" + (inIndia() ? "Asha Verma\tA-101\t2,400\nRavi Kumar\tA-102\t1,850" : "Maria Lopez\tA-101\t240\nJames Okafor\tA-102\t185"), oninput: () => { d.list = box.value; sheets = null; how0 = {}; whole = undefined; soon("read", read, 200); } }); box.value = d.list;
   const count = el("p.ct-count", { role: "status" }), also = el("p.small", { hidden: true }), notes = el("div"), dz = dropzone({ accept: ".csv,.tsv,.txt,.xlsx,.xlsm", label: "Choose a list", small: true, raw: true, onfiles: ([f]) => openList(f) }); dz.box.querySelector("p").textContent = "Excel or CSV. Or drop it here.";
   const how = el("details.plus", { hidden: true }, el("summary", {}, "Change how the list is read")), keepL = fields([{ id: "k", label: "Keep this list in this browser too", hint: "The letter is always kept. The names and amounts are kept only if you tick this.", type: "check", def: d.keepList }], (v) => { d.keepList = v.k; keep(); });
   const s1 = el("section.step", {}, el("h2", {}, "1. The people"), el("label.ct-lab", { for: "fl-list" }, "One person on each line", el("small", {}, "Copy the table from Excel with its headings, such as Name, Flat and Amount.")), box, dz.box, count, also, notes, how, keepL.box);
@@ -171,8 +171,9 @@ function mount(root) {
 
   /* Keeping the draft */
   const timers = {}; function soon(k, fn, ms) { clearTimeout(timers[k]); timers[k] = setTimeout(() => { timers[k] = 0; fn(); }, ms); }
+  const bare = onlyOwn(KEY), asNew = (d) => JSON.stringify([d.t, d.look, d.lit, d.skip, d.pics, d.keepList]);
   let gone = false; function keep() {
-    if (gone) return; const v = { t: d.t, today: autoDate, look: d.look, lit: d.lit, skip: d.skip, pics: Object.fromEntries(Object.entries(d.pics).filter(([, p]) => p).map(([k, p]) => [k, p.url])), ...(d.keepList && { list: d.list }) }, put = (x) => { try { localStorage.setItem(KEY, JSON.stringify(x)); return true; } catch { return false; } }, all = put(v), some = all || put({ ...v, pics: {} });
+    if (gone || bare(asNew(d) === asNew(fresh()))) return; const v = { t: d.t, today: autoDate, look: d.look, lit: d.lit, skip: d.skip, pics: Object.fromEntries(Object.entries(d.pics).filter(([, p]) => p).map(([k, p]) => [k, p.url])), ...(d.keepList && { list: d.list }) }, put = (x) => { try { localStorage.setItem(KEY, JSON.stringify(x)); return true; } catch { return false; } }, all = put(v), some = all || put({ ...v, pics: {} });
     keepNote.textContent = all ? `Your letter${d.keepList ? " and list stay" : " stays"} in this browser until you clear ${d.keepList ? "them" : "it"}.` : some ? "Your letter stays in this browser. The pictures were too large to keep." : "This browser does not keep your work. Finish before you close the page.";
   }
   addEventListener("pagehide", () => { if (timers.keep) keep(); });

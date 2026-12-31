@@ -160,3 +160,8 @@ export { meter, uid };
 export const put = (n, ...kids) => n.replaceChildren(...kids.flat().filter((x) => x || x === ""));
 /** A PDF rectangle in viewport pixels: [left, top, width, height]. */
 export function viewRect(vp, [a, b, c, d]) { const m = vp.transform, p = (x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]], [x1, y1] = p(a, b), [x2, y2] = p(c, d); return [Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)]; }
+/** For pages that keep a draft. -> bare(empty): call it before each save, with true when the page holds nothing of the person's own. It then says true, and nothing is to be saved: a page that was only opened leaves no draft, and one that was emptied again takes its own away. What another tab wrote meanwhile stays. */
+export function onlyOwn(key) {
+  const get = () => { try { return localStorage.getItem(key); } catch { return null; } }; let last = get(), mine = false;
+  return (empty) => { if (!empty) { mine = true; return false; } if (mine || get() === last) try { localStorage.removeItem(key); } catch { /* blocked */ } mine = false; last = null; return true; };
+}

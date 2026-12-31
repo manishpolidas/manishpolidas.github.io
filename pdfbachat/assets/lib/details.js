@@ -1,18 +1,19 @@
 // My details: name, address, birth date and more, typed once and used in any form. Kept in this browser only (pb-details), never sent. This file holds the data; the page is details-page.js.
 import { uid } from "./core.js";
+import { inIndia } from "./langs.js";
 
-const KEY = "pb-details";
+const KEY = "pb-details", IN = inIndia(); // names of Indian papers and codes only in India
 export const GROUPS = [["name", "Name"], ["about", "About you"], ["reach", "Phone and email"], ["home", "Address"], ["perm", "Permanent address"], ["family", "Family"], ["work", "Work and study"], ["bank", "Bank"], ["ids", "ID numbers"]];
 /** k: key, t: label, g: group, type of the box, ac: autocomplete word, hide: shown as dots until asked, hint */
 export const FIELDS = [
   { k: "name", t: "Full name", g: "name", ac: "name", hint: "As it is on your ID" }, { k: "first", t: "First name", g: "name", ac: "given-name" }, { k: "middle", t: "Middle name", g: "name", ac: "additional-name" }, { k: "last", t: "Last name or surname", g: "name", ac: "family-name" },
   { k: "dob", t: "Date of birth", g: "about", type: "date", ac: "bday" }, { k: "gender", t: "Gender", g: "about", opts: ["Female", "Male", "Other"] }, { k: "birthplace", t: "Place of birth", g: "about" }, { k: "nation", t: "Nationality", g: "about" }, { k: "marital", t: "Marital status", g: "about", opts: ["Single", "Married", "Divorced", "Widowed"] }, { k: "blood", t: "Blood group", g: "about" },
   { k: "phone", t: "Mobile number", g: "reach", type: "tel", ac: "tel" }, { k: "phone2", t: "Other phone number", g: "reach", type: "tel" }, { k: "email", t: "Email", g: "reach", type: "email", ac: "email" },
-  ...["", "p"].flatMap((p) => [["line1", "House, building, street", "address-line1"], ["line2", "Area or landmark", "address-line2"], ["city", "City, town or village", "address-level2"], ["district", "District", ""], ["state", "State or region", "address-level1"], ["pin", "PIN or postcode", "postal-code"], ["country", "Country", "country-name"]].map(([k, t, ac]) => ({ k: p + k, t, g: p ? "perm" : "home", ...(ac && !p && { ac }) }))),
+  ...["", "p"].flatMap((p) => [["line1", "House, building, street", "address-line1"], ["line2", "Area or landmark", "address-line2"], ["city", "City, town or village", "address-level2"], ["district", "District", ""], ["state", "State or region", "address-level1"], ["pin", IN ? "PIN or postcode" : "Postcode or ZIP", "postal-code"], ["country", "Country", "country-name"]].map(([k, t, ac]) => ({ k: p + k, t, g: p ? "perm" : "home", ...(ac && !p && { ac }) }))),
   { k: "father", t: "Father's name", g: "family" }, { k: "mother", t: "Mother's name", g: "family" }, { k: "spouse", t: "Husband's or wife's name", g: "family" }, { k: "guardian", t: "Guardian's name", g: "family" }, { k: "sosname", t: "Emergency contact", g: "family" }, { k: "sosphone", t: "Emergency contact's phone", g: "family", type: "tel" },
   { k: "job", t: "Occupation or job title", g: "work" }, { k: "company", t: "Employer, school or college", g: "work" }, { k: "degree", t: "Highest qualification", g: "work" }, { k: "income", t: "Yearly income", g: "work", hide: true },
   { k: "bankname", t: "Bank name", g: "bank" }, { k: "branch", t: "Branch", g: "bank" }, { k: "account", t: "Account number", g: "bank", hide: true }, { k: "ifsc", t: "IFSC, sort or routing code", g: "bank" },
-  { k: "pan", t: "PAN or tax number", g: "ids", hide: true }, { k: "aadhaar", t: "Aadhaar or national ID number", g: "ids", hide: true }, { k: "passport", t: "Passport number", g: "ids", hide: true }, { k: "licence", t: "Driving licence number", g: "ids", hide: true }, { k: "voter", t: "Voter ID number", g: "ids", hide: true },
+  { k: "pan", t: IN ? "PAN or tax number" : "Tax number", g: "ids", hide: true }, { k: "aadhaar", t: IN ? "Aadhaar or national ID number" : "National ID number", g: "ids", hide: true }, { k: "passport", t: "Passport number", g: "ids", hide: true }, { k: "licence", t: "Driving licence number", g: "ids", hide: true }, { k: "voter", t: "Voter ID number", g: "ids", hide: true },
 ];
 const KEYS = new Set(FIELDS.map((f) => f.k)), str = (v) => (typeof v === "string" ? v.slice(0, 400) : "");
 /** A person: {id, who: what this set is called, f: {key: text}, own: [{k, t, v}] lines the person named, same: permanent address is the same} */

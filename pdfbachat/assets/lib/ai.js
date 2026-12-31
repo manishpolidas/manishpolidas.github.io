@@ -117,7 +117,7 @@ function frame(root, { tool, action, local, only, opts = [], md, extraChars, run
   let ctl;
   const rd = reader((x, o, p) => { text = null; go.disabled = true; res.hidden = true; return readDoc(x, p, { md, ...o }); }), said = el("p.note", { hidden: true });
   rd.done = (x, t) => { f = x; text = t; rd.scans = t.scanned.length > 0; said.textContent = ocrNote(t, rd.langs); said.hidden = !said.textContent; go.disabled = false; eng.draw(); };
-  const sh = shell(root, { onfile: (x) => { said.hidden = true; fl.files([x]); rd.open(x); } });
+  const sh = shell(root, { onfile: (x) => { said.hidden = true; fl.files([x]); rd.open(x); } }); sh.plate.classList.add("steps-up");
   const what = () => { if (!text) return null; try { return measured(picked(text, fl.val.range), extraChars?.()); } catch { return { pages: 0, chars: 0 }; } };
   const fl = fields([{ id: "range", label: "Pages", type: "text", placeholder: "All pages", hint: "Example: 1-5, 8, 12-last", pick: true }, ...opts.map((o) => ({ ...o, show: o.on ? () => eng?.kind === o.on : o.show }))], () => eng.draw());
   eng = engine({ local, only, verb: action, what, onchange: () => eng && refresh() });
@@ -209,7 +209,7 @@ const chat = { mount(root) {
   const go = button("Ask", () => ask(), "", { disabled: true }), stop = button("Stop", () => ctl?.abort(), ".ghost", { hidden: true });
   const rd = reader((x, o, p) => { text = null; go.disabled = true; return readDoc(x, p, o); }), said = el("p.note", { hidden: true });
   rd.done = (x, t) => { if (f !== x) { ctl?.abort(); hist = []; log.replaceChildren(); } f = x; text = t; rd.scans = t.scanned.length > 0; said.textContent = ocrNote(t, rd.langs); said.hidden = !said.textContent; find = index(t.map((t, i) => ({ n: i + 1, t }))); go.disabled = false; eng.draw(); q.focus({ preventScroll: true }); };
-  const sh = shell(root, { onfile: (x) => { said.hidden = true; rd.open(x); } });
+  const sh = shell(root, { onfile: (x) => { said.hidden = true; rd.open(x); } }); sh.plate.classList.add("steps-up");
   const send = fields([{ id: "mode", label: "Send with each question", type: "select", options: [["all", "The whole text, best answers"], ["part", "Only the passages that match, sends less"]], hint: "Matching passages suit exact questions, not “what is this about”." }], () => eng.draw());
   const all = () => (text || []).map((t, i) => ({ n: i + 1, t })).filter((p) => p.t.trim());
   const eng = engine({ verb: "Ask", local: "This is a search, not AI. It finds the passages that best match your words and quotes them with page numbers. It cannot reason or put an answer in its own words. Nothing is sent.",

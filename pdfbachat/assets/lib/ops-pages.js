@@ -697,7 +697,7 @@ function cropMount(root) {
   box.addEventListener("keydown", (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); const q = e.altKey ? 0.5 : 4; shift({ ...cut }, d[0] * q, d[1] * q, e.shiftKey ? "se" : "move"); });
   async function show(i) {
     const me = ++turn; k = Math.max(0, Math.min(file.pages - 1, i)); const pg = await js.getPage(k + 1), v = pg.getViewport({ scale: 1 }), c = await render(pg, { width: 900 }); if (me !== turn) return;
-    W = v.width; H = v.height; cv.width = c.width; cv.height = c.height; cv.getContext("2d").drawImage(c, 0, 0); stage.style.aspectRatio = `${W} / ${H}`; stage.style.maxWidth = `min(100%, ${Math.round((70 * W) / H)}vh)`;
+    W = v.width; H = v.height; cv.width = c.width; cv.height = c.height; cv.getContext("2d").drawImage(c, 0, 0); stage.style.aspectRatio = `${W} / ${H}`; stage.style.maxWidth = `min(100%, calc(var(--ch, 70vh) * ${(W / H).toFixed(4)}))`;
     at.textContent = `Page ${k + 1} of ${file.pages}, ${Math.round(W / MM)} × ${Math.round(H / MM)} mm`; prev.disabled = !k; next.disabled = k === file.pages - 1; cut = { ...kept }; lim(); paint(null, true);
   }
   const trim = () => { const q = marginsOf(cv), p = 3 * MM; if (!q) return toast("This page is empty."); cut = { l: q.l * W - p, r: q.r * W - p, t: q.t * H - p, b: q.b * H - p }; lim(); paint(); };

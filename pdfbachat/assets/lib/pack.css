@@ -8,13 +8,13 @@
 .pk-spec{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px}
 .pk-f label,.pk-paste label{display:block;font-size:14px;font-weight:600;margin-bottom:4px;line-height:1.3}.pk-paste label{font-size:16px;margin-bottom:8px}.pk-paste small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
 .pk-row input[aria-invalid=true]{border-color:var(--red)}
-.pk-page{padding:10px 0;max-width:460px}.pk .files{margin:0}.pk .files .ib{width:44px;height:44px}.pk .btn.small{min-height:44px}
+.pk-page{padding:10px 0;max-width:460px}.upk .files{margin:0}.upk .files .ib{width:44px;height:44px}.upk .btn.small{min-height:44px}
 .pk-add{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:8px 0 0}.pk-hint{margin:2px 0 6px;color:var(--warn)}
 .pk-st{margin-top:12px}.pk-st p{margin:0}.pk-st .bad+.bad{margin-top:6px}.pk-st small{display:block;font-size:14px;color:var(--muted);overflow-wrap:anywhere;margin-top:2px}.pk-st .acts{margin-top:10px}.pk-ready{color:var(--green);font-size:18px}
 .pk-paste{margin-top:14px;padding:14px;background:var(--bg);border-radius:var(--br)}
 .pk-saved{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:14px}.pk-saved span{display:flex;max-width:100%}.pk-saved .btn{border-radius:var(--br) 0 0 var(--br);overflow-wrap:anywhere}.pk-saved .ib{width:44px;height:auto;min-height:44px;border-color:var(--ink);border-inline-start:0;border-radius:0 var(--br) var(--br) 0}
 .pk-sum{margin:0 0 10px;font-weight:600}.pk-sum .lnk{min-height:44px;padding:0 6px;font-size:16px}
-@media(max-width:760px){.pk-row{grid-template-columns:34px minmax(0,1fr) 44px;gap:10px}.pk-row>.pk-spec{grid-column:1/-1;grid-row:2}.pk-row>.ib{grid-column:3}.pk-body{grid-column:1/-1}.pk .run .acts{gap:8px}}
+@media(max-width:760px){.pk-row{grid-template-columns:34px minmax(0,1fr) 44px;gap:10px}.pk-row>.pk-spec{grid-column:1/-1;grid-row:2}.pk-row>.ib{grid-column:3}.pk-body{grid-column:1/-1}.upk .run .acts{gap:8px}}
 /* Phone: the bar at the foot is one line of words and one row of buttons, so that the list stays in sight. */
-@media(max-width:760px){.pk .run .pk-sum{margin:0 0 6px;font-size:15px;line-height:1.3}.pk .run .pk-sum span{display:none}.pk .run .pk-sum .lnk{min-height:44px;margin:-10px 0}.pk .run .acts{flex-wrap:nowrap}.pk .run .acts .btn{min-height:50px;padding:4px 12px;line-height:1.2;min-width:min-content}.pk .run .acts .btn:not(.ghost){font-size:17px}.pk .run .acts .btn.ghost{flex:0 1 auto;font-size:15px}}
-@media(max-width:359px){.pk .run .acts .btn{padding-inline:8px}.pk .run .acts .btn:not(.ghost){font-size:16px}}
+@media(max-width:760px){.upk .run .pk-sum{margin:0 0 6px;font-size:15px;line-height:1.3}.upk .run .pk-sum span{display:none}.upk .run .pk-sum .lnk{min-height:44px;margin:-10px 0}.upk .run .acts{flex-wrap:nowrap}.upk .run .acts .btn{min-height:50px;padding:4px 12px;line-height:1.2;min-width:min-content}.upk .run .acts .btn:not(.ghost){font-size:17px}.upk .run .acts .btn.ghost{flex:0 1 auto;font-size:15px}}
+@media(max-width:359px){.upk .run .acts .btn{padding-inline:8px}.upk .run .acts .btn:not(.ghost){font-size:16px}}

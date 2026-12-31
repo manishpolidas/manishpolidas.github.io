@@ -306,7 +306,7 @@ function pos(root) {
   const money = { disc: watch(...boxOf(bill, "disc"), PC, (n) => n > 100 && "A discount can be at most 100%."), got: watch(...boxOf(bill, "got"), {}) }, priceW = watch(...boxOf(it, "price"), {});
   /** Discount and cash as numbers. NaN when the box cannot be read. */
   const disc = () => { const n = numberOf(bill.val.disc, PC) ?? 0; return n > 100 ? NaN : n; }, got = () => (bill.val.pay === "Cash" ? numberOf(bill.val.got) ?? 0 : 0), unread = () => cart.some((c) => c.bad != null) || isNaN(disc()) || isNaN(got());
-  const q = el("input", { type: "search", placeholder: "Search an item, or scan a barcode and press Enter", "aria-label": "Find an item" }), grid = el("div.posg"), cl = el("ol.files"), tot = el("p", { "aria-live": "polite" }), m = meter(), res = el("div.plate.out", { hidden: true }), day = el("div"), rh = el("div"); let rep;
+  const q = el("input", { type: "search", placeholder: "Type a name or scan a barcode", "aria-label": "Find an item" }), grid = el("div.posg"), cl = el("ol.files"), tot = el("p", { "aria-live": "polite" }), m = meter(), res = el("div.plate.out", { hidden: true }), day = el("div"), rh = el("div"); let rep;
   const addTo = (x) => { const c = cart.find((y) => y.id === x.id); last = ""; if (c) { c.qty++; delete c.bad; } else cart.push({ ...x, qty: 1 }); draw(); };
   q.oninput = () => draw(); q.onkeydown = (e) => { if (e.key !== "Enter") return; e.preventDefault(); const v = q.value.trim().toLowerCase(); if (!v) return; const h = s.items.find((x) => x.code && x.code.toLowerCase() === v) || found()[0]; if (h) { addTo(h); q.value = ""; draw(); } else toast("No item matches that."); };
   const found = () => { const v = q.value.trim().toLowerCase(); return s.items.filter((x) => !v || (x.name + " " + (x.code || "")).toLowerCase().includes(v)); };
@@ -407,7 +407,7 @@ function pos(root) {
       }
       d.setTitle("Bill " + no); const pdf = await savePdf(d); const n = s.n + 1, b = { no, date: today(), time, cust: bill.val.cust, pay: bill.val.pay, taxable: t.taxable, cgst: t.cgst, sgst: t.sgst, total: t.total, its: lines.map((x) => [x.name, x.qty, x.price, r2(x.taxable + x.cgst + x.sgst), ...(counted(s.items.find((y) => y.id === x.id)) ? [x.id] : [])]) };
       const said = change((v) => { v.n = Math.max(+v.n || 0, n); v.bills.push(b); sell(v.items, lines); }, () => keepShop(KEY, s)); st.billed(lines);
-      last = no; nextBill(); res.used = res.sig(); results(res, [out(`bill-${no.replace(/[\\/:*?"<>|]+/g, "-")}.pdf`, pdf)], { name: `bill ${no}`, note: ["Use Preview to print on a receipt printer.", said === false ? "This browser did not save this bill, because its storage is full or turned off. Download the bill and note the total yourself." : said].filter(Boolean).join(" ") }); rep?.refresh(); res.hidden = false; m.done();
+      last = no; nextBill(); res.used = res.sig(); results(res, [out(`bill-${no.replace(/[\\/:*?"<>|]+/g, "-")}.pdf`, pdf)], { name: `bill ${no}`, done: true, note: ["Use Preview to print on a receipt printer.", said === false ? "This browser did not save this bill, because its storage is full or turned off. Download the bill and note the total yourself." : said].filter(Boolean).join(" ") }); rep?.refresh(); res.hidden = false; m.done();
     } catch (e) { m.fail(e); }
   }
   trackLate(res, root, () => JSON.stringify([cart, bill.val])); draw(); st.refresh();

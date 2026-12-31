@@ -1,9 +1,14 @@
 // node pdfbachat/_src/check-safe.mjs : fails when the site could call an address nobody agreed to, when text of a person could run as code, or when a file of an engine is not the one we know.
 // It reads the sources as text, so it finds what is written, not everything that can happen. What a check cannot judge is in a list below with its reason. A new line of that kind stops here until someone has looked at it.
 // After an engine was changed on purpose: change its version in engines.json, then run this with --engines to take the new fingerprints.
-import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import { fileURLToPath } from "node:url";
+import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import { fileURLToPath } from "node:url"; import { execFile } from "node:child_process"; import os from "node:os";
 const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), bad = [], rel = (f) => path.relative(R, f).split(path.sep).join("/"), at = (t, i) => t.slice(0, i).split("\n").length;
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? walk(path.join(d, x.name)) : [path.join(d, x.name)])), own = walk(path.join(R, "assets")).filter((f) => !/[\\/]vendor[\\/]/.test(f) && /\.(js|css|svg)$/.test(f) && !/all\.css$/.test(f)), src = new Map(own.map((f) => [rel(f), fs.readFileSync(f, "utf8")]));
+
+/* ---------- 0. Can every file be read? ---------- */
+// A name given twice or a bracket too few stops a whole file, and only the browser says so. One process per file at a time would be slow, so a few run side by side.
+const js = own.filter((f) => f.endsWith(".js")), one = (f) => new Promise((ok) => execFile(process.execPath, ["--experimental-default-type=module", "--check", f], (e, _, err) => { if (e) bad.push(`${rel(f)}  cannot be read: ${(/^\w*Error: .*$/m.exec(err)?.[0] || String(e)).slice(0, 160)}`); ok(); }));
+await Promise.all(Array.from({ length: Math.max(2, os.availableParallelism()) }, async () => { while (js.length) await one(js.pop()); }));
 
 /* ---------- 1. Addresses ---------- */
 // Called from the page. Each belongs to one feature, and the Privacy page (privacy.mjs) names it.

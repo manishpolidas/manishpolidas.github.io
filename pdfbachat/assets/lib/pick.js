@@ -105,7 +105,7 @@ function open({ b, i: field, box, how }, files) {
   function aim(i, focus) { tiles[cur].tabIndex = -1; cur = i; tiles[i].tabIndex = 0; if (focus) { tiles[i].focus({ preventScroll: true }); tiles[i].scrollIntoView({ block: "nearest" }); } }
   grid.addEventListener("click", (e) => { const t = e.target.closest(".pk-p"); if (t) tap(+t.dataset.i, e.shiftKey || shift); shift = false; });
   grid.addEventListener("keydown", (e) => {
-    shift = e.shiftKey && (e.key === " " || e.key === "Enter"); const across = Math.max(1, tiles.findIndex((t) => t.offsetTop > tiles[0].offsetTop)), d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -across, ArrowDown: across, PageUp: -across * 3, PageDown: across * 3, Home: -n, End: n }[e.key]; if (!d) return;
+    shift = e.shiftKey && (e.key === " " || e.key === "Enter"); const across = Math.max(1, tiles.findIndex((t) => t.offsetTop > tiles[0].offsetTop)), r = getComputedStyle(grid).direction === "rtl" ? -1 : 1, d = { ArrowLeft: -r, ArrowRight: r, ArrowUp: -across, ArrowDown: across, PageUp: -across * 3, PageDown: across * 3, Home: -n, End: n }[e.key]; if (!d) return;
     e.preventDefault(); const to = cur + d; if (Math.abs(d) === across && across > 1 && (to < 0 || to >= n)) return; aim(Math.min(n - 1, Math.max(0, to)), true);
   });
   panel.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet) { e.preventDefault(); e.stopPropagation(); close(true); } });

@@ -78,6 +78,26 @@ export const L = {
     return m;
   }),
 };
+/* ---------- Engines on their way ---------- */
+/** Large parts are fetched here first, so that the page can say how far they are; the engine then gets them from the browser. coming.tell(words, "1.2 of 3 MB", share) and, at the end, tell() are set by ui.js, coming.size(url) -> {gz, raw} by offline.js. */
+export const coming = { tell: null, size: null }; const way = new Map(), bag = new Map();
+function onWay(what) {
+  const l = [...bag.values()]; if (!l.length || performance.now() - onWay.t < 200) return; onWay.t = performance.now();
+  const all = l.reduce((a, x) => a + x.gz, 0), in1 = l.reduce((a, x) => a + x.gz * (x.raw ? Math.min(1, x.n / x.raw) : 0), 0), mb = (n) => (n / 1048576).toFixed(1);
+  if (all > 104858) coming.tell?.(what, `${mb(in1)} of ${mb(all)} MB`, in1 / all);
+}
+/** One part, once. what: "the reader", as in "Getting the reader". */
+export function fetchPart(url, what, init) {
+  if (new URL(url, import.meta.url).origin !== new URL(import.meta.url).origin) throw new TypeError("Not a part of this site: " + url); // nothing but our own files
+  if (!way.has(url)) way.set(url, (async () => {
+    if (await globalThis.caches?.match(url, { ignoreVary: true }).catch(() => null)) return; const x = { n: 0, gz: 0, raw: 0 }; if (!bag.size) onWay.t = performance.now() + 200; bag.set(url, x); // what the browser still has comes at once, and is not worth a word
+    try {
+      const [r, s] = await Promise.all([fetch(url, init), coming.size?.(url).catch(() => null)]); if (!r.ok) throw new TypeError("Failed to fetch " + url); if (s) Object.assign(x, s); else if (!r.headers.get("content-encoding")) x.gz = x.raw = +r.headers.get("content-length") || 0;
+      if (!r.body?.getReader) await r.arrayBuffer(); else for (const rd = r.body.getReader(); ; ) { const { done, value } = await rd.read(); if (done) break; x.n += value.length; onWay(what); } x.n = x.raw; x.in = true;
+    } finally { if (!x.in) bag.delete(url); if ([...bag.values()].every((y) => y.in)) { bag.clear(); coming.tell?.(); } }
+  })().catch((e) => { way.delete(url); throw e; }));
+  return way.get(url);
+}
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 /** el("div.cls", {attrs, on: {}}, ...children) */
@@ -1055,9 +1075,13 @@ export async function allText(bytes, progress, o = {}) {
 
 /* ---------- OCR ---------- */
 /** Fetches language files before the engine asks for them: it would wait for ever for one that did not load. The browser keeps them, so the engine gets them from there. */
-const got = new Set();
+const got = new Set(), READER = "the reader";
+/** Relaxed SIMD: the reader has one program for browsers that know it and one for the others. */
+export const RELAXED = (() => { try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 15, 1, 13, 0, 65, 0, 253, 15, 65, 0, 253, 15, 253, 128, 2, 11])); } catch { return false; } })();
+/** The program goes along the first time, so that what is said is the size of it all. */
 export async function langFiles(langs) {
-  await Promise.all(langs.split("+").filter((l) => !got.has(l)).map(async (l) => { try { const r = await fetch(`${V}tesseract/lang/${l}.traineddata.gz`); if (!r.ok) throw 0; await r.arrayBuffer(); got.add(l); } catch { throw new UserError(`The reading file for ${langName(l)} did not load. Check your connection and try again.`); } }));
+  const prog = window.Tesseract ? [] : ["tesseract.min.js", "worker.min.js", `core/tesseract-core-${RELAXED ? "relaxed" : ""}simd-lstm.wasm.js`].map((f) => fetchPart(`${V}tesseract/${f}`, READER).catch(() => { throw new UserError("The text reader did not load. Check your connection."); }));
+  await Promise.all([...prog, ...langs.split("+").filter((l) => !got.has(l)).map(async (l) => { try { await fetchPart(`${V}tesseract/lang/${l}.traineddata.gz`, READER); got.add(l); } catch { throw new UserError(`The reading file for ${langName(l)} did not load. Check your connection and try again.`); } })]);
 }
 /** Is the reading file of this language on the device already? */
 export const hasLang = async (l) => got.has(l) || (await globalThis.caches?.match(`${V}tesseract/lang/${l}.traineddata.gz`).catch(() => null)) != null;
@@ -1068,9 +1092,9 @@ export function choices(list, value) {
   const r = []; let g = null; for (const [v, l, name] of list) { const o = el("option", { value: String(v), selected: String(v) === String(value) }, l); if (!name) r.push(o); else { if (g?.label !== name) r.push((g = el("optgroup", { label: name }))); g.append(o); } } return r;
 }
 export async function ocr(langs, onProgress) {
-  langs = langOrder(langs);
+  langs = langOrder(langs); await until(langFiles(langs));
   if (!window.Tesseract) await new Promise((r, j) => document.head.append(el("script", { src: V + "tesseract/tesseract.min.js", onload: r, onerror: () => j(new UserError("The text reader did not load. Check your connection.")) })));
-  await until(langFiles(langs)); const end = (w) => w.terminate(), w = await until(window.Tesseract.createWorker(langs, 1, { workerPath: V + "tesseract/worker.min.js", corePath: V + "tesseract/core/", langPath: V + "tesseract/lang", workerBlobURL: false, cacheMethod: "none", logger: (m) => m.status === "recognizing text" && !stopping() && onProgress?.(m.progress) }), null, end), read = w.recognize;
+  const end = (w) => w.terminate(), w = await until(window.Tesseract.createWorker(langs, 1, { workerPath: V + "tesseract/worker.min.js", corePath: V + "tesseract/core/", langPath: V + "tesseract/lang", workerBlobURL: false, cacheMethod: "none", logger: (m) => m.status === "recognizing text" && !stopping() && onProgress?.(m.progress) }), null, end), read = w.recognize;
   w.terminate = async () => w.worker.terminate(); // its own way forgets the worker, and a page that is just being handed over then fails with an error nobody can catch
   w.recognize = (...a) => until(read(...a), () => end(w)); w.langs = langs; // a stopped job does not wait for the page being read
   return w;

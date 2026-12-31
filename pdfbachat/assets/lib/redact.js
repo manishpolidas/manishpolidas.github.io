@@ -113,7 +113,7 @@ export default {
   "redact-pdf": { mount(root, tool) {
     const opts = fields([{ id: "text", label: "Keep the rest of the text selectable", hint: "Words under a box are always left out. Turn off to save pictures only.", type: "check", def: true }, { id: "dpi", label: "Picture quality", type: "select", def: "200", options: [["150", "Small file (150 dpi)"], ["200", "Good (200 dpi)"], ["300", "Print (300 dpi)"]] }, { id: "color", label: "Box colour", type: "color", def: "#000000" }, { id: "label", label: "Words on the box", type: "text", placeholder: "None. Such as REDACTED" }]);
     const take = desk(root, tool, { title: "Mark what must go", action: "Remove for good and save", note: "The new file is built from scratch. Every page becomes a picture with the boxes painted in, so what was under them is not in the file any more. Hidden data, comments, links and form boxes are left behind too. Look through every page before you share it: names and addresses are not found by themselves. Type them under “Find words”, or draw a box. Photos, logos and handwriting always need a box.",
-      async build(f, host, { s3 }) {
+      async build(f, host, { s3, m: run }) {
         const v = await viewer(f.bytes), hits = new Map(); let runs = 0, dead = false, busy = false;
         const ed = editor(v, { tools: ["select", "box"], noPics: true, flat: true, own: {
           tools: { select: { name: "Move", hint: "Move or resize the boxes you drew. Click a found item to mark or unmark it." }, box: { name: "Draw box", how: "drag", stay: true, keep: true, noclick: true, hint: "Drag over anything to hide it. Click a found item to mark or unmark it.", make: (o) => ({ ...o, ...BOX }) } },
@@ -127,6 +127,11 @@ export default {
         host.append(el("div.rd", {}, side, ed.box)); ed.setTool(matchMedia("(pointer:coarse)").matches ? "select" : "box"); s3.querySelector(".note").after(opts.box);
         const paint = () => { v.box.style.setProperty("--rb", opts.val.color); }; paint(); opts.box.addEventListener("input", paint);
 
+        // How much is marked, above the main button. The first mark also ends the message that nothing is.
+        const count = el("p.rd-n", { role: "status", hidden: true }), tally = () => {
+          const l = [...hits.values()].filter((h) => h.on), n = l.length + ed.objs.length, k = new Set([...l, ...ed.objs].map((x) => x.p)).size; if (count.n === n && count.k === k) return; if (n && run.box.classList.contains("bad") && /^Nothing is marked/.test(run.box.textContent)) run.done();
+          count.hidden = !n && !count.n; count.textContent = n ? `${plural(n, "place")} marked on ${plural(k, "page")}` : "No place is marked now"; count.n = n; count.k = k;
+        }; s3.querySelector(".run").prepend(count); ed.onchange(tally);
         const queries = [];
         function add(p, type, label, value, a, b, on) { const k = `${p.i}:${a}:${b}`, old = hits.get(k); if (old) { old.on ||= on; return; } hits.set(k, { k, p: p.i, type, label, value, a, b, on, rects: around(p, a, b, 1) }); }
         function scanPage(p) { for (const h of detect(p.lay.text)) add(p, h.type, h.label, h.value, h.index, h.index + h.value.length, marked.has(h.type)); for (const q of queries) seek(p, q); }
@@ -148,7 +153,7 @@ export default {
         let moved = false, sx = 0, sy = 0; v.stage.addEventListener("pointerdown", (e) => { moved = false; sx = e.clientX; sy = e.clientY; }, true); v.stage.addEventListener("pointermove", (e) => { if (Math.hypot(e.clientX - sx, e.clientY - sy) > 5) moved = true; }, true);
         const open = new Set();
         function show() {
-          const by = new Map(); for (const h of hits.values()) by.set(h.type, [...(by.get(h.type) || []), h]); const list = [...by.values()].sort((a, b) => a[0].type.startsWith("find") - b[0].type.startsWith("find") || b.length - a.length).reverse().sort((a, b) => (a[0].type === DOUBT) - (b[0].type === DOUBT));
+          tally(); const by = new Map(); for (const h of hits.values()) by.set(h.type, [...(by.get(h.type) || []), h]); const list = [...by.values()].sort((a, b) => a[0].type.startsWith("find") - b[0].type.startsWith("find") || b.length - a.length).reverse().sort((a, b) => (a[0].type === DOUBT) - (b[0].type === DOUBT));
           const hot = document.activeElement?.dataset?.k;
           found.replaceChildren(...list.map((hs) => {
             const on = hs.filter((h) => h.on).length, t = hs[0].type, box = el("input", { type: "checkbox", "data-k": t, "aria-label": `Mark all: ${hs[0].label}`, checked: on === hs.length, onchange: () => { const x = box.checked; hs.forEach((h) => (h.on = x)); x ? marked.add(t) : marked.delete(t); show(); } }); box.indeterminate = on > 0 && on < hs.length;
@@ -174,7 +179,7 @@ export default {
         (async () => { busy = true; for (const p of v.pages) { if (dead) return; try { await readPage(v, p); scanPage(p); } catch (e) { console.warn(e); p.lay = { text: "", chars: [] }; p.its = []; p.scan = true; } st.textContent = `Reading page ${p.i + 1} of ${v.n}`; if (p.i % 25 === 24) show(), (st.textContent = `Reading page ${p.i + 1} of ${v.n}`); } busy = false; show(); ready(); })(); let ready; const done = new Promise((r) => (ready = r));
         const rest = () => [...hits.values()].filter((h) => !h.on && !h.rects.every((r) => [...ed.objs.filter((x) => x.p === h.p), ...[...hits.values()].filter((x) => x.on && x.p === h.p).flatMap((x) => x.rects)].some((b) => r.x > b.x - 2 && r.y > b.y - 2 && r.x + r.w < b.x + b.w + 2 && r.y + r.h < b.y + b.h + 2)));
         const markRest = () => { rest().forEach((h) => (h.on ||= h.type !== DOUBT)); show(); st.textContent = "They are marked now. Look through the list, then press “Remove for good and save” again."; const h = side.querySelector(".rd-h h3"); h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ block: "center" }); };
-        return { v, ed, hits, done, opts, rest, markRest, sig: () => [...hits.values()].filter((h) => h.on).map((h) => h.k).sort().join() + JSON.stringify(opts.val), destroy() { dead = true; opts.box.remove(); v.destroy(); }, get dirty() { return ed.dirty || [...hits.values()].some((h) => h.on && !h.saved); }, clean() { ed.clean(); hits.forEach((h) => (h.saved = true)); } };
+        return { v, ed, hits, done, opts, rest, markRest, sig: () => [...hits.values()].filter((h) => h.on).map((h) => h.k).sort().join() + JSON.stringify(opts.val), destroy() { dead = true; count.remove(); opts.box.remove(); v.destroy(); }, get dirty() { return ed.dirty || [...hits.values()].some((h) => h.on && !h.saved); }, clean() { ed.clean(); hits.forEach((h) => (h.saved = true)); } };
       },
       async save({ v, ed, hits, done, opts, rest, markRest }, f, progress) {
         await done; const on = [...hits.values()].filter((h) => h.on); if (!on.length && !ed.objs.length) throw new UserError("Nothing is marked yet. Draw a box, or tick something that was found.");

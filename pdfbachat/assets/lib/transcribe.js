@@ -1,5 +1,5 @@
 // Speech to text on this device: Whisper through transformers.js. The model comes from Hugging Face once; the sound is never sent.
-import { el, out, stem, UserError, size, esc } from "./core.js";
+import { el, out, stem, UserError, size, esc, fetchPart } from "./core.js";
 import { dropzone, fields, results, meter, toast } from "./ui.js";
 const D = new URL("../vendor/speech/", import.meta.url).href;
 const MODELS = [["Xenova/whisper-tiny", "Tiny: fastest, about 45 MB"], ["Xenova/whisper-base", "Base: better, about 80 MB"], ["Xenova/whisper-small", "Small: best, about 250 MB, slow"]];
@@ -7,12 +7,13 @@ const LANG = [...["english", "hindi", "bengali", "marathi", "gujarati", "tamil",
 let pipe, cur;
 async function model(id, onp) {
   if (cur === id) return pipe;
+  await Promise.all(["speech.js", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"].map((f) => fetchPart(D + f, "the speech engine")));
   const { pipeline, env } = await import("../vendor/speech/speech.js");
   env.allowLocalModels = false;
   env.backends.onnx.wasm.wasmPaths = { mjs: D + "ort-wasm-simd-threaded.mjs", wasm: D + "ort-wasm-simd-threaded.wasm" };
   const got = {};
   try {
-    pipe = await pipeline("automatic-speech-recognition", id, { dtype: "q8", device: "wasm", progress_callback: (p) => { if (p.status === "progress" && p.total) { got[p.file] = [p.loaded, p.total]; const v = Object.values(got), a = v.reduce((s, x) => s + x[0], 0), b = v.reduce((s, x) => s + x[1], 0); onp(a / b, `Getting the speech model, ${size(a)}. This happens once.`); } } });
+    pipe = await pipeline("automatic-speech-recognition", id, { dtype: "q8", device: "wasm", progress_callback: (p) => { if (p.status === "progress" && p.total) { got[p.file] = [p.loaded, p.total]; const v = Object.values(got), a = v.reduce((s, x) => s + x[0], 0), b = v.reduce((s, x) => s + x[1], 0); onp(a / b, `Getting the speech model, ${(a / 1048576).toFixed(1)} of ${(b / 1048576).toFixed(1)} MB. Only this first time.`); } } });
   } catch (e) { console.error(e); throw new UserError("The speech model could not be downloaded from huggingface.co. Check your connection or whether your network blocks that site."); }
   cur = id; return pipe;
 }

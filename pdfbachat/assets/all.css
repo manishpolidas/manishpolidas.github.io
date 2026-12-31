@@ -1367,6 +1367,8 @@ html[data-look=strong] .jm .btn[aria-pressed=true]:before{content:"✓"}html[dat
 .op-on .pb button{background:var(--face);color:var(--ink);border:1.5px solid var(--ink);font-weight:600}.op-on .pb a{background:var(--bg);color:var(--ink)}
 .op-tip{margin-top:12px;padding-top:6px;border-top:1px solid var(--hair);display:flex;flex-flow:row wrap;gap:0 18px;align-items:center}.op-tip>p{flex-basis:100%}.paper .op-tip p{margin:6px 0 0;font-size:15px}.op-tip .lnk{min-height:44px}.op-tip>div{flex-basis:100%;font-size:15px}.op-tip ol{margin:4px 0 0;padding-inline-start:20px}.op-tip li{margin:4px 0}.op-tip .btn{margin-top:10px}
 .op-came{position:fixed;inset-inline-start:12px;bottom:12px;z-index:40;box-sizing:border-box;width:min(440px,calc(100vw - 24px));padding:16px;background:var(--face);color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:6px 8px var(--bl,0) var(--sh);display:flex;flex-wrap:wrap;gap:10px}.op-came p{flex-basis:100%;margin:0;font-size:17px;overflow-wrap:anywhere}
+/* "Use it like an app" on the page How it works (as-app.js) */
+.app-do{margin:12px 0;padding:14px 16px;border:1.5px solid var(--ink);border-radius:var(--br)}.app-do>:first-child{margin-top:0}.app-do>:last-child{margin-bottom:0}.prose .app-l{list-style:none;padding:0}.app-l li{display:flex;gap:10px;align-items:baseline}.app-l b{flex:none;min-width:2.4em}
 
 /* Page tools: preview, crop frame, bookmark list */
 .pv-pg{background:var(--bg);border:1px solid var(--hair);padding:12px;text-align:center}.pv-pg canvas{max-width:100%;max-height:70vh;background:#fff;box-shadow:0 0 0 1px var(--hair)}
@@ -2026,6 +2028,19 @@ html[data-size] .ed-nav output{width:auto;min-width:42px}@media(max-width:360px)
 /* The size of a condition and its unit stand in one row. */
 .ys-set .flds:has(>.fld>[id^=o-only_n]),.ys-ask .flds:has(>.fld>[id^=o-only_n]){display:grid;grid-template-columns:minmax(0,1fr) auto}.ys-set .flds:has(>.fld>[id^=o-only_n])>*,.ys-ask .flds:has(>.fld>[id^=o-only_n])>*{grid-column:1/-1}.ys-set .flds>.fld:has(>[id^=o-only_n]),.ys-ask .flds>.fld:has(>[id^=o-only_n]){grid-column:1;grid-template-columns:minmax(auto,1fr) minmax(64px,120px)}.ys-set .flds>.fld:has(>[id^=o-only_unit]),.ys-ask .flds>.fld:has(>[id^=o-only_unit]){grid-column:2;grid-template-columns:auto;padding-inline-start:10px}.ys-set .fld:has(>[id^=o-only_unit])>label,.ys-ask .fld:has(>[id^=o-only_unit])>label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ys-set .fld>select[id^=o-only_unit],.ys-ask .fld>select[id^=o-only_unit]{min-width:84px}
 @media(max-width:480px){.run .btn.ys-main{padding:0 10px;font-size:18px}.run .btn.ys-side{padding:0 12px}}
+/* Ready recipes: groups to open, a search over all, one row for each. See gallery.js. */
+.rg{margin-top:16px}.rg .ys-kind{margin-top:0}
+.rg-q{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.rg-q label{font-size:16px}.rg-q input{flex:1 1 240px;min-width:0;min-height:48px}
+.rg-t{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.rg-t .btn{min-height:44px}.rg-t .btn[aria-expanded=true],.rg-t .btn[aria-expanded=true]:hover{background:var(--ink);color:var(--onInk);border-color:var(--ink)}
+.rg-l{list-style:none;margin:14px 0 0;padding:0}.rg-l[hidden]{display:none}
+.rg-l>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:6px 24px;align-items:center;padding:14px 0;border-top:1px solid var(--hair)}.rg-l>li:last-child{border-bottom:1px solid var(--hair)}
+.rg-l h4{margin:0;font-size:18px;line-height:1.25}.rg-l p{margin:3px 0 0;font-size:16px;line-height:1.35}.rg-l .small{font-size:14px}
+.rg-l ol{margin:0;padding-inline-start:22px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}.rg-l ol b{font-weight:600}.rg-l .btn{min-height:44px}
+@media(max-width:759px){.rg-t{display:grid;grid-template-columns:1fr 1fr}.rg-t .btn{justify-content:flex-start;text-align:start;white-space:normal;line-height:1.2;padding-block:8px}.rg-l>li{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 0}.rg-l .btn{justify-self:start}}
+@media(max-width:340px){.rg-t{grid-template-columns:1fr}}
+/* Share a recipe */
+.dlg .ys-nm{display:block;margin-top:12px;font-weight:600}.ys-give h3{margin:18px 0 0;font-size:17px}.ys-give h3+.small{margin-top:4px}.dlg:has(.ys-give)>form>.acts{position:sticky;bottom:calc(-1*var(--s5));margin:12px 0 calc(-1*var(--s5));padding:10px 0 var(--s5);background:var(--face);z-index:1}.ys-link{display:block;width:100%;margin-top:14px;height:52px;min-height:0;font:15px/1.4 ui-monospace,monospace;white-space:pre;overflow:auto hidden;resize:none}.ys-give:focus{outline:0}.ys-link[hidden]{display:none}
+.ys-qr{margin-top:8px}.ys-qr[hidden]{display:none}.ys-qr summary{min-height:44px;line-height:44px;cursor:pointer}.ys-qr img{display:block;width:min(260px,100%);height:auto;background:#fff;image-rendering:pixelated}
 
 /* "Why it is still big" (still-big.js), inside the result of Compress PDF */
 .verdict.sb-no b:before{content:"!";content:"!"/"";display:inline-grid;place-items:center;width:1.15em;height:1.15em;margin-inline-end:.35em;border-radius:50%;background:var(--navy);color:var(--sunT);font-size:.85em;line-height:1}.verdict.sb-no.old{background:none}.verdict.sb-no.old b:before{content:none}
@@ -2185,7 +2200,9 @@ html[data-look=strong] [aria-invalid=true]{border:4px solid var(--red)}
 .busy .work .te-first{display:none}
 .te-rows>li>div+div{margin-top:14px}.te-rows details.plus{border:0}.te-hide .lnk{min-height:44px}
 
-/* Themes: four more looks beside the desk. A fifth, Stamp sheet, adds lib/stamps.css to what stands here. html[data-skin] is set only when one is chosen; without it nothing here counts. Colours first, then the few shapes that make a look: soft shadows, straight papers, a light home page. The dark bars with the main button stay dark in each. "Stronger colours" wins over a theme (strong.js takes data-skin away). */
+/* Words and links that only the theme Simple shows (lib/simple.css). What it puts away is marked sm-x. */
+:root:not([data-skin=simple]) .sm-only{display:none!important}@media print{.sm-only{display:none!important}}
+/* Themes: four more looks beside the desk. Two others, Stamp sheet and Simple, add lib/stamps.css and lib/simple.css to what stands here. html[data-skin] is set only when one is chosen; without it nothing here counts. Colours first, then the few shapes that make a look: soft shadows, straight papers, a light home page. The dark bars with the main button stay dark in each. "Stronger colours" wins over a theme (strong.js takes data-skin away). */
 :root[data-skin]{--bl:28px;--g1:transparent;--g2:transparent;--r:16px;--br:10px;--line:var(--hair);--edge:#C6C6D8;--card:0 1px 2px var(--sh),0 10px 30px var(--sh)}
 /* Lilac: a pale violet page, white cards, one violet */
 :root[data-skin=lilac]{--mat:#F2F2FC;--on:#23253A;--on2:#5C5F7A;--navy:#2B2850;--tray:#2B2850;--tray2:#413D74;--sh:rgba(70,60,140,.09);--sun:#6250D8;--onSun:#fff;--sunT:#C9C1FF;--bg:#F5F4FD;--ink:#23253A;--muted:#5F627C;--rule:#8E8FAC;--hair:#E3E2F2;--acc:#5B49CF;--green:#0B6E4F;--btn:#6250D8;--hov:rgba(0,0,0,.12);--dn:rgba(0,0,0,.22);--mark:#DDD7FF;--band:#2B2850;--band-muted:#DAD5F7;--band-rule:#8E88C4;--band-acc:#C9C1FF;--save-band:#A9E8CF}
@@ -2253,8 +2270,9 @@ html[data-look=strong] [aria-invalid=true]{border:4px solid var(--red)}
 /* The choice of a theme, in the menu (.aa-m) */
 .aa-m .thm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.4em),1fr));gap:10px}.aa-m .thm button{padding:8px 8px 10px;border-width:2px;text-align:center;line-height:1.25}.aa-m .thm button:before{content:none}.thm button[aria-pressed=true]{font-weight:800}.thm button[aria-pressed=true]>span:before{content:"✓ ";content:"✓ "/""}
 .thm i{position:relative;display:block;height:64px;margin-bottom:8px;border-radius:6px;overflow:hidden;background:var(--a);box-shadow:0 0 0 1px var(--rule)}.thm i:before{content:"";position:absolute;inset:14px 18% 12px;border-radius:4px;background:var(--b)}.thm i:after{content:"";position:absolute;inset-inline:32%;bottom:20px;height:11px;border-radius:6px;background:var(--c)}
-/* Stamp sheet: its sample is a stamp, and "New" sits on the upper corner of the tile */
-.thm [data-skin-to=stamps]{position:relative}.thm [data-skin-to=stamps] i:before{inset:9px calc(50% - 20px);border-radius:0;-webkit-mask:radial-gradient(50% 50%,#000 64%,transparent 68%) 0 0/6px 6px round,linear-gradient(#000 0 0) center/calc(100% - 6px) calc(100% - 6px) no-repeat;mask:radial-gradient(50% 50%,#000 64%,transparent 68%) 0 0/6px 6px round,linear-gradient(#000 0 0) center/calc(100% - 6px) calc(100% - 6px) no-repeat}.thm [data-skin-to=stamps] i:after{inset:14px calc(50% - 14px);height:auto;border-radius:0}
+/* "New" sits on the upper corner of the tile. Simple: its sample is a page with one large button. Stamp sheet: a stamp */
+.thm button:has(em){position:relative}.thm [data-skin-to=simple] i:before{inset:12px 14% 36px;border-radius:0;background:linear-gradient(var(--b) 0 0) 0 0/100% 5px no-repeat,linear-gradient(var(--b) 0 0) 0 100%/62% 5px no-repeat}.thm [data-skin-to=simple] i:after{inset-inline:14%;bottom:10px;height:18px;border-radius:5px}@media(max-width:760px){.thm [data-skin-to=simple] i:before{inset:7px 14% 25px}.thm [data-skin-to=simple] i:after{bottom:6px;height:13px}}
+.thm [data-skin-to=stamps] i:before{inset:9px calc(50% - 20px);border-radius:0;-webkit-mask:radial-gradient(50% 50%,#000 64%,transparent 68%) 0 0/6px 6px round,linear-gradient(#000 0 0) center/calc(100% - 6px) calc(100% - 6px) no-repeat;mask:radial-gradient(50% 50%,#000 64%,transparent 68%) 0 0/6px 6px round,linear-gradient(#000 0 0) center/calc(100% - 6px) calc(100% - 6px) no-repeat}.thm [data-skin-to=stamps] i:after{inset:14px calc(50% - 14px);height:auto;border-radius:0}
 .thm em{position:absolute;top:-10px;inset-inline-end:-7px;padding:2px 8px;font:800 14px/1.3 var(--f);background:#A30E3E;color:#fff;box-shadow:0 0 0 2px #fff;pointer-events:none}
 @media(max-width:760px){.links .th-b{display:none}}
 @media(max-width:760px){.aa-m .thm{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.aa-m .thm button{padding:6px 4px 8px;font-size:15px}.thm i{height:44px;margin-bottom:6px}.thm i:before{inset:9px 16% 8px}.thm i:after{bottom:14px;height:9px}}

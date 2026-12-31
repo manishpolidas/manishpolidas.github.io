@@ -436,7 +436,7 @@ const mount = (root) => {
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (cur && !pane.hidden && on && !on.key.endsWith("," + scr.clientWidth)) view(cur); }, 200); });
 
   /* ---------- The total, and the files ---------- */
-  const say = el("p.stm-total", { role: "status" }), wait2 = el("p.stm-wait2"), xl = button("Save ticked as Excel", () => save("xlsx"), ""), pdf = button("As PDF", () => save("pdf"), ".ghost", { "aria-label": "Save ticked as PDF" }), res = el("div.plate.out", { hidden: true });
+  const say = el("p.stm-total", { role: "status" }), wait2 = el("p.stm-wait2"), xl = button("Make Excel of ticked", () => save("xlsx"), ""), pdf = button("As PDF", () => save("pdf"), ".ghost", { "aria-label": "Make PDF of ticked" }), res = el("div.plate.out", { hidden: true });
   function sums() { const l = tx.filter(counted), of = (k) => l.filter((t) => dirOf(t) === k), add = (a) => a.reduce((s, t) => s + t.amt, 0); return { l, in: add(of("in")), out: add(of("out")), nIn: of("in").length, nOut: of("out").length, left: tx.filter((t) => t.on && open(t)) }; }
   function total() {
     const s = sums(), n = s.l.length, on = n + s.left.length;

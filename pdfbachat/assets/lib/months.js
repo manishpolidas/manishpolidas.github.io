@@ -110,7 +110,7 @@ function mount(root) {
   const dz = dropzone({ multi: true, label: "Choose all statements at once", onfiles: (l) => { queue.push(...l.map((f) => ({ f }))); return pump(); } }), rm = meter({ stop: "This page is still being read." }), m = meter({ stop: true });
   const seen = el("section.step", { hidden: true }, el("h2", {}, "2. Which months are there")), body = el("div"), live = el("p.vh", { role: "status" }); seen.append(live, body);
   const how = el("section.step", { hidden: true }, el("h2", {}, "3. How to save them")), hbody = el("div"); how.append(hbody);
-  const signed = el("p.jm-signed", { hidden: true }), go = el("button.btn", { type: "button", onclick: () => join() }), zip = el("button.btn.ghost", { type: "button", onclick: () => pack() }, "Save as a ZIP, in order"), run = el("section.step.run", { hidden: true }, el("h2", {}, "Save"), signed, el("p.acts", {}, go, zip), m.box);
+  const signed = el("p.jm-signed", { hidden: true }), go = el("button.btn", { type: "button", onclick: () => join() }), zip = el("button.btn.ghost", { type: "button", onclick: () => pack() }, "Make a ZIP, in order"), run = el("section.step.run", { hidden: true }, el("h2", {}, "Save"), signed, el("p.acts", {}, go, zip), m.box);
   const out1 = el("section.plate.out", { hidden: true, "aria-label": "Result" }), plate = el("div.plate.work.jm", {}, el("section.step", {}, el("h2", {}, "1. Your statements"), dz.box, rm.box), seen, how, run); root.append(plate, out1);
 
   async function pump() {

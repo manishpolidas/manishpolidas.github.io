@@ -1,7 +1,7 @@
 // Purchase order: what to buy from a supplier, at which rates and by when, and later what came of it.
 // Part of the GST invoice page (business.js), next to the delivery challan (challan.js), whose numbering and paper it shares. Orders are kept beside the invoices as "ord", which is only there once one was made. Suppliers are read from the orders, so they never mix with the customers.
 import { el, out, esc, plural, tick, uid, UserError } from "./core.js";
-import { fields, results, meter, busy, dialog } from "./ui.js";
+import { fields, results, lead, meter, busy, dialog } from "./ui.js";
 import { taken } from "./repeat.js";
 import { CSS, low, num, real, series, stand, str, marked } from "./challan.js";
 
@@ -136,7 +136,7 @@ ${t ? `<table class="tot"><tr class="g"><td><b>${GST[v.gst] || GST[""]}</b></td>
   /** Orders go by message, so where the browser can share a file, that button comes first. */
   function give(v, pdf, note) {
     results(res, [out(v.no.replace(/\//g, "-") + ".pdf", pdf)], { name: `purchase order ${v.no}`, note }); const l = [...res.querySelectorAll(".acts .btn")], sh = l.find((b) => b.textContent === "Share"), dl = l.find((b) => b.textContent === "Download");
-    if (sh && dl) { sh.classList.remove("ghost"); dl.classList.add("ghost"); dl.before(sh); }
+    if (sh && dl) { lead(res, sh); dl.before(sh); }
     const h = res.querySelector(".verdict"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   }
   const lock = (on) => { working = go.disabled = box.inert = list.inert = on; };

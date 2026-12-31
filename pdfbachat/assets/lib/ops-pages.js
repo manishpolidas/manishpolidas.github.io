@@ -1018,9 +1018,9 @@ function marksMount(root) {
       if ($("[aria-invalid]", ol)) throw new UserError(`Some page numbers are not between 1 and ${file.pages}.`);
       m.set(0.3, "Saving"); gc.P = await L.lib(); const d = await openLib(file.bytes);
       writeOutline(d, nest(list.map((x) => ({ ...x, title: x.title.trim() || "Untitled" })))); const by = await savePdf(d); m.done();
-      results(res, [out(`${stem(file.name)}-bookmarks.pdf`, by)], { note: list.length ? `${plural(list.length, "bookmark")} saved. They show in the side panel of a PDF reader.` : "All bookmarks were removed." });
+      results(res, [out(`${stem(file.name)}-bookmarks.pdf`, by)], { note: list.length ? `${plural(list.length, "bookmark")} in the new file. They show in the side panel of a PDF reader.` : "All bookmarks were removed." });
     } catch (e) { m.fail(e); }
-  } }, "Save bookmarks");
+  } }, "Make PDF with bookmarks");
   const s2 = el("section.step", { hidden: true }, el("h2", {}, "2. Bookmarks"), el("div.tools", {}, add, auto, wipe), none, ol), bar = el("section.step.run", { hidden: true }, el("p.acts", {}, go), m.box);
   const dz = dropzone({ onfiles: async ([f]) => { file = f; res.hidden = true; m.done(); name.textContent = `${f.name}, ${size(f.size)}, ${plural(f.pages, "page")}`; try { gc.P = await L.lib(); const l = flat(readOutline(await openLib(f.bytes))); if (file !== f) return; list = l; go.hidden = s2.hidden = bar.hidden = false; draw(); } catch (e) { go.hidden = s2.hidden; bar.hidden = false; m.fail(e); } } });
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your file"), dz.box, name), s2, bar), res);
@@ -1036,7 +1036,7 @@ export function readInfo(doc) { const g = (k, v = "") => { try { return doc[k]()
 export async function saveBare(doc) { gc.P = await L.lib(); await doc.flush(); doc.beforeSave?.(); gc(doc); return doc.save({ useObjectStreams: true, updateFieldAppearances: false, addDefaultPage: false }); }
 let seenFile;
 const metadata = {
-  multi: false, action: "Save details",
+  multi: false, action: "Make PDF with these details",
   opts: [
     { id: "clear", label: "Clear everything", hint: "Removes all of these details, including hidden XMP data.", type: "check" },
     ...[["Title", "Title"], ["Author", "Author"], ["Subject", "Subject"], ["Keywords", "Keywords", "Separate them with commas."], ["Creator", "Made with"]].map(([id, label, hint]) => ({ id, label, hint, type: "text", show: (o) => !o.clear })),

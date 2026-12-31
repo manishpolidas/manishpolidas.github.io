@@ -1,7 +1,7 @@
 // Signature cleaner: a photo of ink on paper becomes dark ink on clean white, or on nothing, trimmed close and saved at the size a form asks for.
 // How it finds the ink: how dark is each point against the paper right next to it (so shadows drop out), which marks are straight lines that cross the whole picture (ruled paper, folds), and which marks hold at least one clearly dark part (so faint ends of real strokes stay and faint dirt goes).
 import { el, download, plural, UserError } from "./core.js";
-import { dropzone, fields, meter, busy, dialog, toDesk, toast } from "./ui.js";
+import { dropzone, fields, meter, busy, dialog, toDesk, toast, headOf, wasSaved } from "./ui.js";
 import { open, ask, pixels, wanted, finish } from "./photo.js";
 import { limitsBar } from "./limits.js";
 
@@ -306,10 +306,10 @@ function mount(root) {
     working = false; plate.inert = false; sync(); if (e) { m.fail(e); from2?.focus?.({ preventScroll: true }); return; } m.done(); if (r.met) download(r.blob, r.name); done(r);
   }
   function done(r) {
-    const url = URL.createObjectURL(r.blob), fl = new File([r.blob], r.name, { type: r.blob.type }), bad = r.rows.filter((x) => !x[2]).length, head = el("div.verdict" + (bad ? ".ph-no" : ""), { tabindex: "-1", role: "status" }, el("b", {}, bad ? "Not everything fits" : "Saved"), el("span", {}, bad ? `${bad} of your numbers ${bad > 1 ? "are" : "is"} not met` : set ? "It is within the limits set on this page" : "It matches every number you typed"));
+    const url = URL.createObjectURL(r.blob), fl = new File([r.blob], r.name, { type: r.blob.type }), bad = r.rows.filter((x) => !x[2]).length; headOf(res, [r], { warn: bad ? "Not everything fits" : "" }); const head = el("div.verdict" + (bad ? ".ph-no" : ""), { tabindex: "-1", role: "status" }, el("b", {}, res.says()), el("span", {}, bad ? `${bad} of your numbers ${bad > 1 ? "are" : "is"} not met` : set ? "It is within the limits set on this page" : "It matches every number you typed"));
     if (!bad && !(f.val.w > 0) && !f.val.max && !f.val.min) head.lastChild.textContent = "At its own size";
     res.replaceChildren(head, el("section.ph-card", {}, el("div.ph-pic", {}, el("img", { src: url, alt: "The finished signature" })), el("div", {}, el("h3", {}, r.name), el("p.ph-size", {}, `${r.rows[0][1]} pixels, ${inKb(r.blob.size)} (${num(r.blob.size)} bytes)`), el("ul.ph-rules", {}, r.rows.map(([a, v, ok]) => el("li" + (ok ? ".good" : ".bad"), {}, el("b", {}, ok ? "Met" : "Not met"), el("span", {}, a), !ok && el("i", {}, "It is " + v)))), r.notes.map((n) => el("p.note", {}, n)), bar.offer(),
-      el("p.acts", {}, el("button.btn", { type: "button", onclick: () => download(r.blob, r.name) }, bad ? "Download anyway" : "Download again"), el("button.btn.ghost", { type: "button", onclick: toPdf }, "Use it on a PDF"), toDesk([r]), navigator.canShare?.({ files: [fl] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: [fl] }).catch(() => {}) }, "Share")))),
+      el("p.acts", {}, el("button.btn" + (bad ? "" : ".main"), { type: "button", onclick: () => download(r.blob, r.name) }, bad ? "Download anyway" : "Download again"), el("button.btn.ghost", { type: "button", onclick: toPdf }, "Use it on a PDF"), toDesk([r]), navigator.canShare?.({ files: [fl] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: [fl] }).then(() => wasSaved([r], "Shared"), () => {}) }, "Share")))),
       el("p.small", {}, "Checked by opening the finished file again. KB is counted as 1000 bytes for the largest size and 1024 for the smallest, so the file passes whichever way a site counts. A form may have other rules. Those are not checked here."));
     res.hidden = false; head.focus({ preventScroll: true }); res.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" });
   }

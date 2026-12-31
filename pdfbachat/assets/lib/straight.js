@@ -150,7 +150,7 @@ function mount(root) {
     tip.hidden = !p.tip || p.lev !== 0; tip.textContent = `Level it, ${Math.abs(p.tip)} ${Math.abs(p.tip) === 1 ? "degree" : "degrees"}`;
     shapes.forEach((b, j) => b.setAttribute("aria-pressed", p.shape === SHAPES[j][0])); swap.hidden = !/:/.test(p.shape); swap.setAttribute("aria-pressed", p.swap); for (const [j, t] of [[2, "4:5"], [3, "16:9"]]) shapes[j].textContent = p.swap && p.shape === t ? t.split(":").reverse().join(":") : t;
     forAll.hidden = n < 2; forAll.textContent = n === 2 ? "Use this shape for both" : `Use this shape for all ${n}`; nav.classList.toggle("one", n < 2); count.textContent = `${i + 1} of ${n}`; prev.disabled = !i; next.disabled = i === n - 1; name.textContent = `${p.f.name} · ${size(p.f.size)} · ${px(p.W, p.H)}`;
-    whole.disabled = p.big && !p.lev && !p.turn && p.shape === "free"; save.textContent = n > 1 ? `Save ${n} pictures` : "Save picture"; dim.textContent = (few ? `This part is small, ${px(o.w, o.h)}. It will look unclear when printed.` : (n > 1 ? "This one: " : "") + px(o.w, o.h));
+    whole.disabled = p.big && !p.lev && !p.turn && p.shape === "free"; save.textContent = n > 1 ? `Make ${n} pictures` : "Make picture"; dim.textContent = (few ? `This part is small, ${px(o.w, o.h)}. It will look unclear when printed.` : (n > 1 ? "This one: " : "") + px(o.w, o.h));
     clearTimeout(sayT); sayT = setTimeout(() => { say.textContent = dim.textContent; }, 700);
   }
   function draw() { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }
@@ -193,7 +193,7 @@ function mount(root) {
   }
   function go(d) { const n = all[all.indexOf(cur) + d]; if (!n) return; show(n); const b = d > 0 ? next : prev; if (b.disabled) (d > 0 ? prev : next).focus({ preventScroll: true }); }
   async function add(fs) {
-    if (working) return; res.hidden = true; res.replaceChildren(); const bad = [], had = all.length, start = !cur; let first; end.hidden = false; lock(true); if (!cur) { save.textContent = "Save picture"; dim.textContent = ""; }
+    if (working) return; res.hidden = true; res.replaceChildren(); const bad = [], had = all.length, start = !cur; let first; end.hidden = false; lock(true); if (!cur) { save.textContent = "Make picture"; dim.textContent = ""; }
     try {
       for (const [i, f] of fs.entries()) { m.set(i / fs.length, fs.length > 1 ? `Opening ${i + 1} of ${fs.length}…` : "Opening the picture…"); await tick(); try { const r = await read(f), p = { ...fresh(r.W, r.H), f, kind: await kindOf(f.file), tip: null, view: null }; if (!first) { first = p; p.view = viewOf(r); p.tip = tilt(p.view); } all.push(p); } catch (e) { bad.push(e); } }
       m.done();

@@ -278,7 +278,7 @@ export function pickPages(i, how) {
 }
 
 /* ---------- Handing a file to the next tool ---------- */
-// One store, still version 1, so a tab left open on an older copy of the site keeps working. Key "next" is a handover, "desk:<time>:<id>" is a paper on the home desk.
+// One store, still version 1, so a tab left open on an older copy of the site keeps working. Key "next" is a handover, "desk:<time>:<id>" is a paper on the home desk, "share:<time>:<id>" a share that sw.js took in and the desk has not yet.
 const db = () => new Promise((r, j) => { const q = indexedDB.open("pdfbachat", 1), late = setTimeout(() => j(new Error("storage did not answer")), 5000); q.onupgradeneeded = () => q.result.createObjectStore("hand"); q.onsuccess = () => { clearTimeout(late); r(q.result); }; q.onerror = () => { clearTimeout(late); j(q.error); }; });
 export const tx = async (mode, fn) => { const d = await db(); try { return await new Promise((r, j) => { const t = d.transaction("hand", mode), q = fn(t.objectStore("hand")); t.oncomplete = () => r(q?.result); t.onabort = t.onerror = () => j(t.error || new Error("storage is full or blocked")); }); } finally { d.close(); } };
 /** more: {back: where the files came from and what waits there} or {mended: {by, names}} on the way back. */
@@ -318,7 +318,7 @@ export const desk = {
 async function tidy() {
   clearTimeout(tidy.t); try { if (localStorage["pb-zip"]) import("./zip-work.js").then((m) => m.tidyZip()).catch(() => {}); } catch { /* blocked */ }
   try {
-    const now = Date.now(), keys = await tx("readwrite", (s) => { s.delete(span("desk:", oldest())); s.delete(span("desk:" + (now + 6e4))); const g = s.get("next"); g.onsuccess = () => { if (g.result && now - g.result.at > 6e5) s.delete("next"); }; s.getKey(span("ver:", "ver;")).onsuccess = (e) => { if (e.target.result) vers(true).then((V) => V?.sweep()); }; return s.getAllKeys(span()); });
+    const now = Date.now(), keys = await tx("readwrite", (s) => { s.delete(span("desk:", oldest())); s.delete(span("desk:" + (now + 6e4))); s.delete(span("share:", "share:" + (now - 6e5))); const g = s.get("next"); g.onsuccess = () => { if (g.result && now - g.result.at > 6e5) s.delete("next"); }; s.getKey(span("ver:", "ver;")).onsuccess = (e) => { if (e.target.result) vers(true).then((V) => V?.sweep()); }; return s.getAllKeys(span()); });
     if (keys.length) tidy.t = setTimeout(() => tidy().then(() => dispatchEvent(new Event("pb-tidy"))), Math.max(1000, +keys[0].split(":")[1] + HOUR - now + 50));
   } catch { /* storage is blocked, so there is nothing to delete */ }
 }

@@ -74,7 +74,8 @@
       const [m, ts, jobs] = F, r = m.search(ts, raw, jobs), line = (n) => { const li = d.createElement("li"); li.append(n); return li; }, head = (t) => { const p = d.createElement("p"); p.className = "small"; p.textContent = t; return line(p); }, rows = r.hits.map((x) => line(row(x.t, q.value))), n = rows.length;
       // It never ends empty: what is close comes first, then the tools used most, and it says so.
       const none = `Nothing fits “${raw.length > 40 ? raw.slice(0, 40) + "…" : raw}”. These are used most:`; sure = r.sure; if (r.sure === null) rows.unshift(head(none)); else if (!r.sure) { if (n > r.near) rows.splice(r.near, 0, head("Used most")); rows.unshift(head("Closest to what you typed")); }
-      res.replaceChildren(...rows); res.scrollTop = 0; res.hidden = false; at = -1; say.textContent = r.sure === null ? none.replace(":", ".") : r.sure ? n + (n === 1 ? " tool found" : " tools found") : `No tool fits all of it. ${r.near === 1 ? "1 is" : r.near + " are"} close.`;
+      const here = m.page(raw); if (here) { if (!r.sure) rows.length = 0; const x = row(here); x.href = base + here.id; delete x.dataset.t; rows.unshift(line(x)); }
+      res.replaceChildren(...rows); res.scrollTop = 0; res.hidden = false; at = -1; say.textContent = here ? rows.length + (rows.length === 1 ? " answer found" : " answers found") : r.sure === null ? none.replace(":", ".") : r.sure ? n + (n === 1 ? " tool found" : " tools found") : `No tool fits all of it. ${r.near === 1 ? "1 is" : r.near + " are"} close.`;
     };
     q.oninput = find; q.onfocus = () => q.value && find();
     q.form.onsubmit = (e) => { e.preventDefault(); const a = (at >= 0 || (q.value.trim() && sure !== null)) && res.querySelectorAll("a")[Math.max(0, at)]; if (a) a.click(); };
@@ -105,13 +106,15 @@
     const show = () => { const on = get("pb-fav").includes(tool); fav.setAttribute("aria-pressed", on); fav.textContent = on ? "In favourites" : "Add to favourites"; };
     fav.onclick = () => { const f = get("pb-fav"); set("pb-fav", f.includes(tool) ? f.filter((x) => x !== tool) : [...f, tool]); show(); }; show();
   }
-  if ("launchQueue" in window && !$("#desk") && matchMedia("(display-mode:standalone),(display-mode:window-controls-overlay),(display-mode:minimal-ui)").matches) import(base + "assets/lib/opened.js").then((m) => m.elsewhere()).catch((e) => console.warn(e?.message || e)); // a PDF opened from the computer while this page is open
+  if ("launchQueue" in window && !$("#desk") && matchMedia("(display-mode:standalone),(display-mode:window-controls-overlay),(display-mode:minimal-ui)").matches) import(base + "assets/lib/opened.js").then((m) => m.elsewhere()).catch((e) => console.warn(e?.message || e)); // a file opened from the computer while this page is open
   try { new RegExp("(?<=a)b"); } catch { window.pbUp = 1; $("#late")?.remove(); const o = $("#tool > p") || $("main").insertBefore(d.createElement("p"), $("main").firstChild); o.className = o.closest("#tool") ? "plate work" : "note"; o.setAttribute("role", "alert"); o.textContent = "This browser is too old for these tools. Update it, or use a newer phone or computer. An iPhone or iPad needs iOS 16.4 or later."; } // Safari before 16.4 cannot read the scripts at all, and the page would say "Loading" for ever
   if ("BroadcastChannel" in window) new BroadcastChannel("pdfbachat-clear").onmessage = (e) => import(base + "assets/lib/clean.js").then((m) => m.stop(e.data)); // "Clear this browser" in another tab
   if ($("#desk") && location.pathname.replace(/index\.html$/, "") !== base) { const d = document.createElement("div"), p = document.createElement("p"); d.className = "w"; d.append(p); p.className = "note"; p.style.borderColor = "var(--sun)"; p.setAttribute("role", "alert"); p.textContent = "No internet, and the page you asked for is not saved on this device. This is the start page. Tools you made ready before still open."; $("main").prepend(d); } // sw.js answers with the start page
   if ("serviceWorker" in navigator) {
     const sw = navigator.serviceWorker, v = new URL(src).searchParams.get("v"), tell = () => sw.controller?.postMessage({ v }); // which version this page is, so that it never gets parts of another one
     tell(); sw.addEventListener("controllerchange", tell);
+    sw.addEventListener("controllerchange", () => { const l = $("link[rel=manifest]"); l?.replaceWith(l.cloneNode()); }); // the browser reads it again, now from the worker, which adds the share menu
+   
     /* This page may be older than the site: it was open during a release, came from the store of the browser, or the internet was slow. sw.js knows the newest version that is whole. A line says so. Nothing loads by itself, and while there is work on the page the line stays away (.busy in site.css). */
     const no = +$("#ver")?.dataset.no; let seen = Date.now();
     const older = async () => { const w = (await sw.ready).active, c = new MessageChannel(); c.port1.onmessage = (e) => { c.port1.close(); if (e.data?.no > no && !$(".upd")) line(); }; w?.postMessage({ ask: 2 }, [c.port2]); };

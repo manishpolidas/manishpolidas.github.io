@@ -6,3 +6,7 @@
 .op-on .pb button{background:var(--face);color:var(--ink);border:1.5px solid var(--ink);font-weight:600}.op-on .pb a{background:var(--bg);color:var(--ink)}
 .op-tip{margin-top:12px;padding-top:6px;border-top:1px solid var(--hair);display:flex;flex-flow:row wrap;gap:0 18px;align-items:center}.op-tip>p{flex-basis:100%}.paper .op-tip p{margin:6px 0 0;font-size:15px}.op-tip .lnk{min-height:44px}.op-tip>div{flex-basis:100%;font-size:15px}.op-tip ol{margin:4px 0 0;padding-inline-start:20px}.op-tip li{margin:4px 0}.op-tip .btn{margin-top:10px}
 .op-came{position:fixed;inset-inline-start:12px;bottom:12px;z-index:40;box-sizing:border-box;width:min(440px,calc(100vw - 24px));padding:16px;background:var(--face);color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:6px 8px var(--bl,0) var(--sh);display:flex;flex-wrap:wrap;gap:10px}.op-came p{flex-basis:100%;margin:0;font-size:17px;overflow-wrap:anywhere}
+/* Files from the share menu */
+.op-ask{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--hair)}.op-ask ul{margin:8px 0 0;padding-inline-start:20px;font-size:var(--t2)}.op-ask li{overflow-wrap:anywhere}.op-off{align-self:flex-start;min-height:44px}
+/* "Use it like an app" on the page How it works (as-app.js) */
+.app-do{margin:12px 0;padding:14px 16px;border:1.5px solid var(--ink);border-radius:var(--br)}.app-do>:first-child{margin-top:0}.app-do>:last-child{margin-bottom:0}.prose .app-l{list-style:none;padding:0}.app-l li{display:flex;gap:10px;align-items:baseline}.app-l b{flex:none;min-width:2.4em}

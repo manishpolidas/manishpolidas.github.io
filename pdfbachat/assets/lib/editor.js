@@ -670,7 +670,7 @@ async function signDialog(kind, last, onforget) {
     return pic ? { png: pic.toDataURL() } : say("Choose a picture first.");
   };
   setTimeout(() => show("draw"));
-  const r = await dialog(kind === "sign" ? "Your signature" : "Your initials", el("div.sgd", {}, oldRow, tabs, col, panes.draw, panes.type, panes.upload, el("label.ckl", {}, rem, el("span", {}, `Remember this ${what} in this browser`)), bad, el("p.small", {}, "This puts a drawn e-signature on the page. It is not a certificate-based digital signature (DSC).")), calm([{ label: "Use it", value: () => { const s = make(); if (s && rem.checked && !keep.set(kind, s)) toast("It could not be stored in this browser."); return s; } }, ...(old ? [{ label: stored ? "Use the remembered one" : "Use the last one", ghost: true, value: () => old }] : []), { label: "Cancel", ghost: true, value: () => null }]));
+  const r = await dialog(kind === "sign" ? "Your signature" : "Your initials", el("div.sgd", {}, oldRow, tabs, col, panes.draw, panes.type, panes.upload, el("label.ckl", {}, rem, el("span", {}, `Remember this ${what} in this browser`)), bad, el("p.small", {}, "This puts a drawn e-signature on the page. It is not a certificate-based digital signature (such as a DSC in India or a qualified signature in the EU).")), calm([{ label: "Use it", value: () => { const s = make(); if (s && rem.checked && !keep.set(kind, s)) toast("It could not be stored in this browser."); return s; } }, ...(old ? [{ label: stored ? "Use the remembered one" : "Use the last one", ghost: true, value: () => old }] : []), { label: "Cancel", ghost: true, value: () => null }]));
   return r;
 }
 const svgOf = (s) => { const n = svg("svg", { viewBox: `0 0 ${s.w} ${s.h}` }); n.append(svg("path", { d: s.d, fill: s.color })); return n; };
@@ -771,6 +771,6 @@ const tool = (first, title, action, tail, note, extra = {}) => ({ mount(root, t)
 } });
 export default {
   "edit-pdf": tool(["edittext", "text", "details", "image", "sign", "whiteout", "hl", "pen"], "Edit the pages", "Save PDF", "edited", "Edited lines and whiteout cover the old words. They do not remove them from the file. If something must be gone for good, use Redact.", { blank: true, details: true }),
-  "sign-pdf": tool(["sign", "initials", "date", "text", "tick", "stamp"], "Place your signature", "Save signed PDF", "signed", "This is a drawn e-signature, the kind used on everyday forms and letters. It is not a certificate-based digital signature (DSC), and it does not lock the file.", { places: true }),
+  "sign-pdf": tool(["sign", "initials", "date", "text", "tick", "stamp"], "Place your signature", "Save signed PDF", "signed", "This is a drawn e-signature, the kind used on everyday forms and letters. It is not a certificate-based digital signature (such as a DSC in India or a qualified signature in the EU), and it does not lock the file.", { places: true }),
   "annotate-pdf": tool(["hl", "flag", "ul", "st", "note", "pen", "text", "arrow", "rect", "ellipse"], "Mark up the pages", "Save PDF", "annotated", "Notes and “Sign here” marks are saved as real PDF comments. Everything else becomes part of the page.", { start: "hl" }),
 };

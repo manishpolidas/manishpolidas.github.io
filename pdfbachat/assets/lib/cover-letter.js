@@ -5,7 +5,7 @@ import { fields, meter, results, busy, dialog } from "./ui.js";
 import { button, choice } from "./kit.js";
 import { A4, FONT, HINDI, clean, start, needHindi, wide, lacks, paint, makePdf, safe } from "./cert.js";
 import { layout, EMPTY, TOKEN, tokensIn } from "./letters.js";
-import { KEY as CV, sample } from "./resume.js";
+import { KEY as CV, SAMPLES } from "./resume.js";
 import { valueOf } from "./details.js";
 import { offer, fromContact } from "./details-offer.js";
 
@@ -22,7 +22,7 @@ const str = (s) => (typeof s === "string" ? s : ""), rows = (s) => str(s).split(
 /** -> {name, contact, groups: [[heading, points]], example}. Null when nothing is saved. What still stands from the made-up example is left out. */
 export function readResume() {
   let v; try { v = JSON.parse(localStorage.getItem(CV)); } catch { return null; } if (!v || typeof v !== "object") return null;
-  const KS = ["jobs", "proj", "edu"], made = new Set(KS.flatMap((k) => sample[k].flatMap((x) => [...rows(x.p), headOf(x)])).concat(rows(sample.skills), rows(sample.extra))), mine = clean(str(v.contact)) !== clean(sample.contact), mineName = mine || clean(str(v.name)) !== sample.name;
+  const KS = ["jobs", "proj", "edu"], made = new Set(SAMPLES.flatMap((s) => KS.flatMap((k) => s[k].flatMap((x) => [...rows(x.p), headOf(x)])).concat(rows(s.skills), rows(s.extra)))), mine = SAMPLES.every((s) => clean(str(v.contact)) !== clean(s.contact)), mineName = mine || SAMPLES.every((s) => clean(str(v.name)) !== s.name);
   const own = (l) => l.filter((x) => !made.has(x)), groups = KS.flatMap((k) => arr(v[k]).map((x) => { const h = headOf(x), p = rows(x.p), d = clean(str(x.d)); return [h, own([...new Set(p.length && k !== "edu" ? p : [h, ...p])]).map((t) => (t === h && k === "edu" && d ? `${h}, ${d}` : t))]; }));
   groups.push(["Certificates and awards", own(rows(v.extra))], ["Skills", own(rows(v.skills))]); const seen = new Set(), g = groups.map(([h, p]) => [h || "Other", p.filter((x) => has(x) && !seen.has(x) && seen.add(x))]).filter(([, p]) => p.length);
   const r = { name: mineName ? clean(str(v.name)) : "", contact: mine ? str(v.contact).split("|").map(clean).filter(has).join(" | ") : "", groups: g, all: JSON.stringify(v) }; if (!r.name && !r.contact && !g.length) return !mine ? { example: true } : null; return r;

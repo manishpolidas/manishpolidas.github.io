@@ -2,7 +2,7 @@
 // Reading, counting, layout and PDF: questions-paper.js. Who sits where: seats.js.
 import { $, el, out, intake, uid, loadImage, canvasOf, toBlob, isRtl, UserError, download, plural } from "./core.js";
 import { fields, field, meter, results, busy, toast, dialog, trackLate, asWords, askPassword } from "./ui.js";
-import { button, choice, BASE, tool } from "./kit.js";
+import { button, choice, BASE, onlyOwn, tool } from "./kit.js";
 import { paperHere } from "./office-letters.js";
 import { plan, tally, inOrder, draw as drawRoom } from "./seats.js";
 import { parse, write, count, mix, mixAll, alike, often, codeOf, setSign, keySheet, wordLines, pdfLines, findKey, tidyTest, unclear, oldNumbers, useKey, pointing, layout, answers, paint, makePdf, missing, start, fmt, typedSigns, sign, PAPER, SIGNS, WORDS } from "./questions-paper.js";
@@ -84,7 +84,8 @@ async function mount(root) {
   const keepT = el("input", { type: "checkbox", id: "qp-keep", onchange: () => { d.keep = keepT.checked; keep(); } }), keepSay = el("p.bad", { hidden: true, role: "status" });
   const keepBox = el("div.qp-keep", {}, el("div.fld.ck", {}, el("label", { for: "qp-keep" }, "Keep this paper in this browser", el("small", {}, "Pupils who use this browser can see it.")), keepT), keepSay, el("p.acts", {}, small("Save the draft as a file", saveDraft), small("Clear", wipe)));
   const used = () => new Set(items.flatMap((x) => x.pics || []).map((p) => String(p.id))), slim = () => { const u = used(); return { ...d, pics: Object.fromEntries(Object.entries(d.pics).filter(([k]) => u.has(k))) }; };
-  function keep() { clearTimeout(saver); saver = 0; if (gone) return; try { localStorage.setItem(KEY, JSON.stringify(d.keep ? slim() : { off: 1 })); put(keepSay); } catch { try { localStorage.setItem(KEY, JSON.stringify({ ...d, pics: {} })); put(keepSay, "The pictures are too large to be kept here. The words are kept. Save the draft as a file to keep all of it."); } catch { put(keepSay, "This browser cannot keep the paper. Save the draft as a file."); } } }
+  const bare = onlyOwn(KEY), asNew = (v) => JSON.stringify({ ...v, seed: 0 }); // the seed is chance, not a choice
+  function keep() { clearTimeout(saver); saver = 0; if (gone || bare(d.keep && asNew(slim()) === asNew(fresh()))) return; try { localStorage.setItem(KEY, JSON.stringify(d.keep ? slim() : { off: 1 })); put(keepSay); } catch { try { localStorage.setItem(KEY, JSON.stringify({ ...d, pics: {} })); put(keepSay, "The pictures are too large to be kept here. The words are kept. Save the draft as a file to keep all of it."); } catch { put(keepSay, "This browser cannot keep the paper. Save the draft as a file."); } } }
   addEventListener("pagehide", () => { if (saver) keep(); });
   function saveDraft() { const o = out(`${baseName()} - draft with answers.json`, JSON.stringify({ kind: "question paper", ...slim() })); download(o.blob, o.name); toast("Saved. Open it here again with “Open a test you have”."); }
   async function wipe() { if (!(await dialog("Clear this paper?", el("p", {}, "The questions, pictures and choices are removed from this browser. Files you saved stay where they are."), [{ label: "Clear it", value: () => true }, { label: "Keep it", ghost: true, value: () => null }]))) return; try { localStorage.removeItem(KEY); } catch { /* blocked */ } load(fresh()); clearTimeout(saver); saver = 0; }

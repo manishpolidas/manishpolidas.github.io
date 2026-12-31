@@ -128,8 +128,13 @@ const board = { mount(root) {
     cast({ t: "ops", o: now }); touch();
   }
   const back = (from, to, side) => { const h = from.pop(); if (!h) return; commit(h[side], false); to.push(h); sel.clear(); ui(); };
-  let saveT = 0; function touch() { redraw(); ui(); clearTimeout(saveT); saveT = setTimeout(save, 500); }
-  async function save() { clearTimeout(saveT); saveT = 0; try { await kv("readwrite", (s) => s.put({ o: sorted(S), V }, asGuest ? "shared" : "mine")); } catch { info.textContent = "This browser could not save the board. Export it before you close the page."; } }
+  let saveT = 0, warm = null, opening = false; // opened before it is needed: a page that is being left has no time to wait for it
+  const later = () => { clearTimeout(saveT); saveT = setTimeout(save, 500); if (warm || opening) return; opening = true; db().then((d) => { d.onversionchange = () => { d.close(); if (warm === d) warm = null; }; if (saveT && !warm) warm = d; else d.close(); }, () => {}).then(() => { opening = false; }); }, keptS = el("span.small.bdk", { role: "status" });
+  function touch() { redraw(); ui(); later(); }
+  /** The board as it is kept. Text that is still being typed goes in too, but only here: the others get it when it is finished, so nothing of theirs is overwritten at each pause. */
+  function asKept() { const l = sorted(S), o = ed && typedNow(); return o ? l.filter((x) => x.id !== o.id).concat(o) : l; }
+  const put1 = (s) => s.put({ o: asKept(), V }, asGuest ? "shared" : "mine"), keepIn = (d) => new Promise((r, j) => { const t = d.transaction("kv", "readwrite"); put1(t.objectStore("kv")); t.oncomplete = r; t.onerror = t.onabort = () => j(t.error); t.commit?.(); }).finally(() => d.close());
+  async function save() { clearTimeout(saveT); saveT = 0; const d = warm; warm = null; try { await (d ? keepIn(d).catch(() => kv("readwrite", put1)) : kv("readwrite", put1)); keptS.textContent = "Saved in this browser"; } catch { keptS.textContent = ""; info.textContent = "This browser could not save the board. Export it before you close the page."; } }
   /* view */
   const redraw = () => { raf ||= requestAnimationFrame(() => { raf = 0; draw(); }); };
   const scr = (b) => [(b[0] - V.x) * V.k, (b[1] - V.y) * V.k, (b[2] - V.x) * V.k, (b[3] - V.y) * V.k], at = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, wld = ([x, y]) => [R1(x / V.k + V.x), R1(y / V.k + V.y)];
@@ -208,12 +213,15 @@ const board = { mount(root) {
   }
   function edit(o, fresh) {
     finish(); ed = { ...o, fresh };
-    const ta = (ed.ta = el("textarea.bded", { "aria-label": o.t === "note" ? "Note text" : "Text", oninput: place, onblur: () => finish(), onkeydown: (e) => { e.stopPropagation(); if (e.key === "Escape" || (e.key === "Enter" && (e.ctrlKey || e.metaKey))) { e.preventDefault(); finish(); stage.focus(); } } }));
+    const ta = (ed.ta = el("textarea.bded", { "aria-label": o.t === "note" ? "Note text" : "Text", oninput: () => { place(); later(); }, onblur: () => finish(), onkeydown: (e) => { e.stopPropagation(); if (e.key === "Escape" || (e.key === "Enter" && (e.ctrlKey || e.metaKey))) { e.preventDefault(); finish(); stage.focus(); } } }));
     ta.value = o.text; stage.append(ta); place(); redraw(); setTimeout(() => ta.focus({ preventScroll: true }));
   }
+  const said = (ta) => ta.value.replace(/\s+$/, "").slice(0, 19000);
+  /** The object with the text as it stands now. Its place, size and colour are those of the board, where someone else may have moved it. null: nothing new yet. */
+  function typedNow() { const { ta, fresh, ...o } = ed, t = said(ta), c = S.get(o.id); return !t || (!fresh && t === o.text) ? null : { ...(c && !c.del ? c : o), text: t, v: Math.max((c?.v || 0) + 1, Date.now()), u: me }; }
   function finish() {
-    if (!ed) return; const { ta, fresh, ...o } = ed; ed = null; const t = ta.value.replace(/\s+$/, "").slice(0, 19000); ta.remove();
-    if (o.t === "text" && !t) { if (!fresh) commit([{ id: o.id, del: 1 }]); } else if (fresh || t !== o.text) { commit([{ ...o, text: t }]); if (fresh) { setTool("select"); sel = new Set([o.id]); ui(); } }
+    if (!ed) return; const { ta, fresh, ...was } = ed, now = S.get(was.id), o = now && !now.del ? now : was, t = said(ta), old = was.text; ed = null; ta.remove();
+    if (o.t === "text" && !t) { if (!fresh) commit([{ id: o.id, del: 1 }]); } else if (fresh || t !== old) { commit([{ ...o, text: t }]); if (fresh) { setTool("select"); sel = new Set([o.id]); ui(); } }
     redraw();
   }
   /* pictures and PDF pages */
@@ -253,7 +261,7 @@ const board = { mount(root) {
   const ex = (n, f, type) => button(n, async (e) => { finish(); const os = sorted(S), b = e.currentTarget; if (!os.length) return toast("The board is empty."); b.disabled = true; try { saveAs({ name: `whiteboard-${new Date().toLocaleDateString("en-CA")}.${n.toLowerCase()}`, blob: new Blob([await f(os)], { type }) }); } catch (x) { toast(errorText(x)); } b.disabled = false; });
   const full = button("Full screen", async () => { try { document.fullscreenElement ? await document.exitFullscreen() : await wrapB.requestFullscreen(); } catch { wrapB.classList.toggle("fill"); } });
   const clear = button("Clear board", async () => { const ok = await dialog("Clear the board?", el("p", {}, peers.size ? "Everything is removed for everybody on this board." : "Everything on it is removed from this browser. You can still undo until you close the page."), [{ label: "Clear it", value: () => true }, { label: "Keep it", ghost: true, value: () => null }]); if (ok) { commit(sorted(S).map((o) => ({ id: o.id, del: 1 }))); sel.clear(); ui(); } });
-  const wrapB = el("div.brd", {}, el("div.tools", { role: "toolbar", "aria-label": "Tools" }, tb, el("span.sep"), button("Add picture or PDF", () => inp.click()), inp, el("span.sep"), bU, bR), el("div.tools", {}, sw, any, wr, el("label.bdf", {}, fill, "Fill"), forSel), stage, el("div.tools", {}, ib("−", "Zoom out", () => zoom(V.k / 1.25)), pct, ib("+", "Zoom in", () => zoom(V.k * 1.25)), button("Show all", fit), full, el("span.sep"), el("span.small", {}, "Save as"), ex("PNG", toPng, "image/png"), ex("SVG", toSvg, "image/svg+xml"), ex("PDF", toPdf, "application/pdf"), el("span.sep"), clear, info));
+  const wrapB = el("div.brd", {}, el("div.tools", { role: "toolbar", "aria-label": "Tools" }, tb, el("span.sep"), button("Add picture or PDF", () => inp.click()), inp, el("span.sep"), bU, bR, keptS), el("div.tools", {}, sw, any, wr, el("label.bdf", {}, fill, "Fill"), forSel), stage, el("div.tools", {}, ib("−", "Zoom out", () => zoom(V.k / 1.25)), pct, ib("+", "Zoom in", () => zoom(V.k * 1.25)), button("Show all", fit), full, el("span.sep"), el("span.small", {}, "Save as"), ex("PNG", toPng, "image/png"), ex("SVG", toSvg, "image/svg+xml"), ex("PDF", toPdf, "application/pdf"), el("span.sep"), clear, info));
   function ui() {
     const n = notes(), cur = n ? ncol : col, p = picked(); tb.forEach((b, i) => b.setAttribute("aria-pressed", String(TOOLS[i][0] === tool)));
     put(sw, (n ? NOTE : INK).map((c) => el("button.bdc", { type: "button", "aria-label": "Colour " + c, "aria-pressed": String(c === cur), style: { background: c }, onclick: () => setCol(c) })));
@@ -290,10 +298,10 @@ const board = { mount(root) {
     else if (m.t === "bye" && ID(m.id)) { curs.delete(m.id); p.ids.delete(m.id); cast(m, ch); redraw(); }
   }
   function people() { const n = peers.size; who.textContent = n ? (asGuest ? "You are on a shared board." : `${n === 1 ? "1 person is" : n + " people are"} connected to your board. To add someone else, make a new invite. Stay on this page: changes pass through you.`) : asGuest ? "Disconnected. This is your copy of the shared board." : ""; leave.hidden = !n; bring.hidden = !asGuest; con.box.hidden = asGuest && n > 0; }
-  async function load(k) { let d; try { d = await kv("readonly", (s) => s.get(k)); } catch {} S.clear(); undo = []; redo = []; sel.clear(); for (const o of d?.o || []) if (valid(o)) store(o); V = d?.V && NUM(d.V.x) && NUM(d.V.y) && NUM(d.V.k) && d.V.k > 0 ? d.V : { x: 0, y: 0, k: 1 }; ui(); redraw(); }
+  async function load(k) { let d; try { d = await kv("readonly", (s) => s.get(k)); } catch {} S.clear(); undo = []; redo = []; sel.clear(); for (const o of d?.o || []) if (valid(o)) store(o); keptS.textContent = S.size ? "Saved in this browser" : ""; V = d?.V && NUM(d.V.x) && NUM(d.V.y) && NUM(d.V.k) && d.V.k > 0 ? d.V : { x: 0, y: 0, k: 1 }; ui(); redraw(); }
   root.append(el("div.plate.work.bdplate", {}, wrapB, el("p.small", {}, "The board is saved on this device. Clearing the browser's site data removes it, so export anything important.")), el("details.plate.work.bdlive", { open: con.invited }, el("summary", {}, el("h2", {}, "Draw together")), el("div.fld", {}, el("label", { for: nm.id }, "Your name", el("small", {}, "Shown next to your pointer.")), nm), who, el("p.acts", {}, leave, bring), con.box));
   people(); setTool("pen"); load("mine").then(() => kv("readonly", (s) => s.get("shared"))).then((d) => { if (!d?.o?.length || asGuest || peers.size || con.invited) return; toast("Your copy of a shared board is still here.", { label: "Open it", run: async () => { if (asGuest || peers.size) return; finish(); await save(); asGuest = true; await load("shared"); people(); root.querySelector(".bdlive").open = true; } }); }).catch(() => {}); new ResizeObserver(() => { place(); redraw(); }).observe(stage);
-  addEventListener("pagehide", () => { finish(); if (saveT) save(); }); document.addEventListener("visibilitychange", () => { if (document.hidden && saveT) save(); });
+  addEventListener("pagehide", () => { finish(); if (saveT) save(); }); document.addEventListener("visibilitychange", () => { if (document.hidden && saveT) save(); }); // text that is being typed is kept as it is, and the typing can go on
   return { take };
 } };
 export default { whiteboard: board };

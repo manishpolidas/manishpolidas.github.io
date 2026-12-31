@@ -17,11 +17,11 @@ const KIND = { g: ["Took goods", 1], p: ["Paid", -1], o: ["Old balance", 1], a: 
 export const [ID, WHO, DATE, SORT, PAISE, NOTE, FIX] = [0, 1, 2, 3, 4, 5, 6]; // an entry is a short list, so that 20,000 of them stay small
 
 /* ---------- Money, dates and names ---------- */
-/** What was typed -> {n: paise} or {bad: why}. Nothing is guessed: odd commas and a third decimal are asked about. */
+/** What was typed -> {n: paise} or {bad: why}, read by amount.js as in the invoice. Nothing is guessed: odd commas and a third decimal are asked about. */
 export function money(s) {
-  const t = String(s ?? "").trim(), a = amount(t), only = t.replace(/[^\d,.]/g, ""); if (a.empty) return { bad: "Type the amount." }; if (/^[^\d.,]*[-−–]\s*[\d.,]/.test(t)) return { bad: "Type the amount without a minus sign." };
+  const t = String(s ?? "").trim(), a = amount(t); if (a.empty) return { bad: "Type the amount." }; if (/^[^\d.,]*[-−–]\s*[\d.,]/.test(t)) return { bad: "Type the amount without a minus sign." };
   if (a.bad && !/^[\d.]*,[\d.,]*$/.test(t)) return { bad: "Type the amount in numbers, such as 250 or 99.50." };
-  if (a.bad || /^[^.,]*,\d{0,2}$/.test(only)) return { bad: "Check the comma in the amount. Use a dot for paise, such as 99.50." };
+  if (a.bad) return { bad: "Check the comma in the amount. Use a dot for paise, such as 99.50." };
   const [r, q = ""] = a.text.split("."); if (q.length > 2) return { bad: "Paise can have only two digits after the dot." }; if (r.length > 9) return { bad: "That amount is too large for one entry." };
   const n = +r * 100 + +q.padEnd(2, "0"); return n > 0 ? { n } : { bad: "The amount should be more than zero." };
 }
@@ -297,7 +297,7 @@ function mount(root) {
     if (foc) list.querySelector(`[data-id="${foc}"]`)?.focus({ preventScroll: true });
     more.replaceChildren(...(hit.length > top.length ? [small(`Show all ${hit.length.toLocaleString("en-IN")}`, () => { all = true; people(); })] : [])); more.hidden = !more.firstChild;
     // "asha 200" offers the two entries it could mean. Nothing is added until one is pressed.
-    const g = quick().exec(s.trim()), a = g && money(g[2]), offers = []; if (a?.n) { const w = find(g[1]).slice(0, 3); for (const c of w) for (const k of ["g", "p"]) offers.push(small(`${c.p.name} ${KIND[k][0].toLowerCase()}, ${inr(a.n)}`, () => { q.value = ""; add(c.p, k, a.n, today(), ""); })); if (!w.length) offers.push(small(`New customer “${tidy(g[1], 80)}”, ${inr(a.n)}`, () => entry({ text: tidy(g[1], 80), amt: typed(a.n) }))); }
+    const g = quick().exec(s.trim()), a = g && !(/\d$/.test(g[1]) && g[2].includes(",")) && money(g[2]), offers = []; if (a?.n) { const w = find(g[1]).slice(0, 3); for (const c of w) for (const k of ["g", "p"]) offers.push(small(`${c.p.name} ${KIND[k][0].toLowerCase()}, ${inr(a.n)}`, () => { q.value = ""; add(c.p, k, a.n, today(), ""); })); if (!w.length) offers.push(small(`New customer “${tidy(g[1], 80)}”, ${inr(a.n)}`, () => entry({ text: tidy(g[1], 80), amt: typed(a.n) }))); }
     offer.replaceChildren(...offers); say(none, n && !hit.length && !offers.length ? "No customer matches that." : "");
   }
   function one() {
@@ -384,7 +384,7 @@ function mount(root) {
       m.set(0.05, "Making the statement…"); await tick(); const id = c.p.id, on = paper.value, snap = B.v.log, crossed = cross.checked, ls = B.t.lines(id), now = cur(), hid = crossed ? 0 : ls.filter((l) => !l.live && (!f || l.e[DATE] >= f) && (!t || l.e[DATE] <= t)).length;
       const r = await statement({ shop: B.v.shop, person: now.p, lines: ls, from: f, to: t, crossed, paper: on, cur: B.cur }, (p, s) => m.set(p, s)); pdf = out(`statement-${now.p.name.replace(/[\\/:*?"<>|\u0000-\u001f.]+/g, " ").trim().replace(/\s+/g, "-").slice(0, 60) || "customer"}-${r.last}.pdf`, r.bytes);
       if (at !== id) return m.done(); if (B.v.log !== snap) throw new UserError("The book changed while this was being made. Press the button again."); m.done(); const fl = new File([pdf.blob], pdf.name, { type: "application/pdf" }), can = navigator.canShare?.({ files: [fl] }), hand = how === "print" && byHand();
-      results(res, [pdf], { note: [hand ? "Your statement is ready. Press Preview, then print from there." : how !== "print" && !can && "This browser cannot share a file. Download it, then attach it to your message.", `${plural(r.pages, "page")}, ${r.shown === 1 ? "1 entry" : r.shown.toLocaleString("en-IN") + " entries"}. ${r.bal > 0 ? `${now.p.name} owes ${inr(r.bal)}` : r.bal < 0 ? `${now.p.name} has paid ${inr(r.bal)} extra` : `${now.p.name} owes nothing`} as of ${nice(r.last)}.`, hid && `${plural(hid, "crossed-out entry").replace(/entrys$/, "entries")} not shown.`, !B.v.shop.name && "Your shop name is not on it. Add it under Shop details.", `Print on ${PAPERS[on][0]} at 100%.`].filter(Boolean).join(" ") });
+      results(res, [pdf], { done: true, note: [hand ? "Your statement is ready. Press Preview, then print from there." : how !== "print" && !can && "This browser cannot share a file. Download it, then attach it to your message.", `${plural(r.pages, "page")}, ${r.shown === 1 ? "1 entry" : r.shown.toLocaleString("en-IN") + " entries"}. ${r.bal > 0 ? `${now.p.name} owes ${inr(r.bal)}` : r.bal < 0 ? `${now.p.name} has paid ${inr(r.bal)} extra` : `${now.p.name} owes nothing`} as of ${nice(r.last)}.`, hid && `${plural(hid, "crossed-out entry").replace(/entrys$/, "entries")} not shown.`, !B.v.shop.name && "Your shop name is not on it. Add it under Shop details.", `Print on ${PAPERS[on][0]} at 100%.`].filter(Boolean).join(" ") });
       if (how === "print") { const [dl, pv] = ["Download", "Preview"].map((t) => [...res.querySelectorAll(".acts .btn")].find((b) => b.textContent === t)); if (dl && pv) { lead(res, pv); dl.before(pv); } if (!hand) printPdf(pdf.blob, "Statement to print"); } else if (can) await navigator.share({ files: [fl] }).then(() => { took.add(pdf.blob); res.taken([pdf], "Shared"); }, (e) => { if (e.name !== "AbortError") toast("Press Share below to send it."); });
     } catch (e) { m.fail(e); } finally { working = false; prB.disabled = shB.disabled = false; }
   }

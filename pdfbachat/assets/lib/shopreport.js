@@ -129,7 +129,7 @@ export function report(k) {
     try {
       m.set(0.2, kind === "pdf" ? "Making the PDF…" : "Making the Excel file…"); await tick(); const [use, w] = [r, o], file = "sales-" + (own ? (r.from === r.to ? dmy(r.from) : `${dmy(r.from)}-to-${dmy(r.to)}`) : ym);
       const x = kind === "pdf" ? out(file + ".pdf", await (await import("./html2pdf.js")).htmlToPdf(paper(use, w), { size: [595.28, 841.89], margin: 42, labels: "en", title: `Sales, ${w.name}`, footer: "{page} / {pages}", css: CSS })) : out(file + ".xlsx", await book(use, w));
-      if (at !== ver || box.hidden) return; m.done(); results(res, [x], { name: `sales, ${w.name}`, note: `${plural(use.n, "bill")}, total ${inr(use.total)}. ${kind === "pdf" ? "Press Preview to print it." : "It has lists by day, item and way of paying, and every bill."}` });
+      if (at !== ver || box.hidden) return; m.done(); results(res, [x], { name: `sales, ${w.name}`, done: true, note: `${plural(use.n, "bill")}, total ${inr(use.total)}. ${kind === "pdf" ? "Press Preview to print it." : "It has lists by day, item and way of paying, and every bill."}` });
     } catch (e) { if (at === ver) m.fail(e instanceof UserError ? e : Object.assign(new UserError("The file could not be made. Try again, or choose fewer days."), { cause: e }), false); } finally { pdfB.disabled = xlB.disabled = !r.n; }
   }
   function close() { box.hidden = true; ver++; busy(false); }

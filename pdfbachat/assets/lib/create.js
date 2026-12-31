@@ -97,11 +97,11 @@ const createPdf = { mount(root, tool) {
 
   function marks() { for (const b of $$("[data-c]", bar)) { let on = false; try { on = document.queryCommandState(b.dataset.c); } catch {} b.setAttribute("aria-pressed", String(on)); if (/^(bold|italic|underline|strikeThrough)$/.test(b.dataset.c)) held[b.dataset.c] = on; } const h = inside("h1,h2,h3,blockquote,pre"); block.value = h?.localName || "p"; }
   function frame() { const p = pageOf(f.val); page.style.width = p.size[0] / 0.75 + "px"; page.style.maxWidth = "100%"; page.style.padding = ((R?.on && R.margin) || p.margin).map((m) => Math.max(8, m / 0.75) + "px").join(" "); }
-  function later() { clearTimeout(timer); state.textContent = ""; timer = setTimeout(store, 600); }
+  function later() { if (!res.hidden) res.late?.(true); clearTimeout(timer); state.textContent = ""; timer = setTimeout(store, 600); }
   addEventListener("pagehide", () => { if (timer) store(); });
   function store() {
     clearTimeout(timer); timer = 0;
-    const n = page.innerText.trim(); words.textContent = n ? n.split(/\s+/).length.toLocaleString() + " words" : "Nothing written yet"; ready = !!n || !!$("img,table,hr", page); if (n || R.on) R.later(); able();
+    const n = page.innerText.trim(); words.textContent = n ? n.split(/\s+/).length.toLocaleString() + " words" : "Nothing written yet"; ready = !!n || !!$("img,table,hr", page); if (n || R.on) R.later(); able(); res.late?.();
     try { localStorage.setItem(KEY, JSON.stringify({ html: page.innerHTML, opts: f.val, rules: R.state() })); state.textContent = "Draft kept in this browser"; warned = false; } catch { state.textContent = "Draft not kept: it is too large"; if (!warned) toast("This document is too large to keep as a draft. Save the PDF before you leave."); warned = true; }
   }
   const used = () => page.innerText.replace(/\s/g, "").length > 0 || !!$("img", page);
@@ -114,7 +114,7 @@ const createPdf = { mount(root, tool) {
       load(h, nm);
     } catch (e) { toast(e instanceof UserError ? e.message : "That file could not be opened."); console.warn(e); }
   } });
-  const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), go = el("button.btn", { type: "button", onclick: run }, "Make PDF");
+  const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), go = el("button.btn", { type: "button", onclick: run }, "Make PDF"); res.sig = () => JSON.stringify([page.innerHTML, f.val, R.state()]);
   const wipe = el("button.btn.ghost", { type: "button", onclick: async () => { if (!(await dialog("Clear this document?", el("p", {}, "The page and the draft kept in this browser are both removed."), [{ label: "Clear", value: () => true }, { label: "Keep it", ghost: true }]))) return; page.innerHTML = "<p><br></p>"; store(); clearTimeout(timer); timer = 0; localStorage.removeItem(KEY); state.textContent = "Draft removed"; } }, "Clear draft");
   // Letters to offices: a second view of this page, at #letter=street. Search sends its words along as #find=, and the letter that fits them opens.
   let letter = null, sticky = false; const main = el("div"), office = el("div", { hidden: true }), letters = el("div.ol-start", {}, el("h3", {}, "Letters to offices"), el("p.small", {}, "Pick the problem and fill the yellow gaps. In English or Hindi."), el("p.acts", {}, Object.entries(LETTERS).map(([id, l]) => el("a.btn.ghost.small", { href: "#letter=" + id }, l.name))));
@@ -136,7 +136,7 @@ const createPdf = { mount(root, tool) {
   /** The button waits while a rule does not fit, and says why. */
   function able() { const b = R.bad[0]; go.disabled = busyNow || !!b || (!ready && !R.blank); heed.textContent = b ? `Rules: ${b[1]}` : R.on ? "Look at the rules and at the finished page before you hand it in." : ""; }
   async function run() {
-    if (!(await R.ask())) return; busyNow = true; go.disabled = true; res.hidden = true; m.set(0.02, "Working…");
+    if (!(await R.ask())) return; busyNow = true; go.disabled = true; res.hidden = true; res.used = res.sig(); m.set(0.02, "Working…");
     try {
       const o = f.val, pg = pageOf(o), name = (o.name || "document").trim().replace(/[\\/:*?"<>|]+/g, "-").replace(/\.pdf$/i, "") || "document", header = o.head?.trim() ? { all: `<p style="text-align:center;color:#555;font-size:9pt;margin:0">${esc(o.head.trim())}</p>`, at: Math.max(12, pg.margin[0] / 2 - 6) } : null;
       const css = CSS + "hr.pb{break-after:page;border:0;margin:0;height:0}", progress = (p, t) => m.set(p, t);

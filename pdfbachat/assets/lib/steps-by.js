@@ -46,6 +46,8 @@ export function lineNear(p, x, y, w) {
   return best;
 }
 
+/** The editor at the top of the window: --top is the room its style leaves above it. */
+export const atTop = (n) => scrollBy({ top: n.getBoundingClientRect().top - (parseFloat(getComputedStyle(n).getPropertyValue("--top")) || 4), behavior: "instant" });
 /** api: {held, free, fit, group, handles, min, turn, lineBox, base, icon, isAim} from the editor. -> {head: for the settings bar, say, show, sync, moved, ...} */
 export function stepsBy(ed, v, api) {
   const { held, icon } = api, S = v.stage, col = S.parentNode, nav = col.lastChild;
@@ -101,9 +103,9 @@ export function stepsBy(ed, v, api) {
 
   /** The thing stays in view: over the row on a phone, and inside the part of the pages that is on screen. */
   function see(twice) {
-    const o = held(), f = api.frameOf(); if (!o || !f) return;
+    if (ed.typing) return; const o = held(), f = api.frameOf(); if (!o || !f) return;
     const s = S.getBoundingClientRect(), r = f.getBoundingClientRect(), bar = document.querySelector("#tool .run")?.getBoundingClientRect(), low = Math.min(s.bottom, foot && !row.hidden ? row.getBoundingClientRect().top : innerHeight, bar?.height && bar.top > 0 ? bar.top : innerHeight) - 8, bars = ed.box.firstChild.getBoundingClientRect(), high = Math.max(s.top, bars.bottom, 0) + 8, up = mode === "low" && ed.box.getBoundingClientRect().top > 8;
-    if ((low - high < 120 || up) && !twice) { ed.box.scrollIntoView({ block: "start" }); return see(true); } // the pages were out of the window
+    if ((low - high < 120 || up) && !twice) { atTop(ed.box); return see(true); } // the pages were out of the window
     if (low - high < 40) return; const dy = r.height > low - high ? (r.bottom < high + 20 || r.top > low - 20 ? r.top - high : 0) : r.bottom > low ? r.bottom - low : r.top < high ? r.top - high : 0, l = s.left + 8, w = S.clientWidth - 16, dx = r.width > w ? 0 : r.right > l + w ? r.right - l - w : r.left < l ? r.left - l : 0;
     if (dy) S.scrollTop += dy; if (dx) S.scrollLeft += dx;
   }
@@ -121,10 +123,10 @@ export function stepsBy(ed, v, api) {
   const off = (b, x) => (x ? b.setAttribute("aria-disabled", "true") : b.removeAttribute("aria-disabled"));
   const pic = (i, t, name, f) => el("button.ndg-b", { type: "button", "aria-label": name, title: name, onclick: f }, icon(i), el("span", {}, t)), btn = (t, f, at = {}) => el("button.ndg-t", { type: "button", ...at, onclick: f }, t);
   const move = (dx, dy) => () => act(`move${dx},${dy}`, (o) => moving(o, dx, dy), where), grow = (d) => () => act("size" + d, (o) => sizing(o, d), big);
-  const B = { l: pic("left", "Left", "Move left", move(-1, 0)), u: pic("up", "Up", "Move up", move(0, -1)), d: pic("down", "Down", "Move down", move(0, 1)), r: pic("right", "Right", "Move right", move(1, 0)), s: pic("minus", "Smaller", "Smaller", grow(-1)), g: pic("plus", "Larger", "Larger", grow(1)), ok: pic("tick", "Done", "Done", done) };
+  const B = { l: pic("left", "Left", "Move left", move(-1, 0)), u: pic("up", "Up", "Move up", move(0, -1)), d: pic("down", "Down", "Move down", move(0, 1)), r: pic("right", "Right", "Move right", move(1, 0)), s: pic("minus", "Smaller", "Smaller", grow(-1)), g: pic("plus", "Larger", "Larger", grow(1)), x: pic("bin", "Delete", "Delete", () => { ed.stopEdit(); ed.del(); S.focus({ preventScroll: true }); }), ok: pic("tick", "Done", "Done", done) };
   const to = btn("Move to", () => aim()), st = btn("", () => { size = (size + 1) % 3; sync(); tell(st.textContent); }), more = btn("More moves", () => turn("more"), { "aria-expanded": "false" });
   const unfold = btn("Move with buttons", () => { wide = true; keepOpen(true); from = touched(); sync(); B.l.focus({ preventScroll: true }); });
-  B.ok.classList.add("ndg-ok"); const seven = el("div.ndg-7", {}, B.l, B.u, B.d, B.r, B.s, B.g), three = el("div.ndg-3", {}, to, unfold, st, more, B.ok), main = el("div.ndg-f", {}, seven, three);
+  B.ok.classList.add("ndg-ok"); B.x.classList.add("ndg-x"); const seven = el("div.ndg-7", {}, B.l, B.u, B.d, B.r, B.s, B.g), three = el("div.ndg-3", {}, to, unfold, st, more, B.x, B.ok), main = el("div.ndg-f", {}, seven, three);
   const spin = (d) => () => act("turn" + d, (o) => ({ r: ((((o.r || 0) + d * DEG[size]) % 360) + 360) % 360 }), (o) => `Turned ${Math.round(o.r)} degrees`);
   const M = {
     tl: btn("Turn left", spin(-1)), tr: btn("Turn right", spin(1)), lv: btn("Level", () => { act("level", () => ({ r: 0 }), () => "Level"); }),
@@ -135,7 +137,8 @@ export function stepsBy(ed, v, api) {
   const extra = el("div.ndg-f.ndg-w", { hidden: true }, Object.values(M));
   const said = el("p.ndg-say"), un = btn("Undo", () => { if (moves > 0) { moves--; ed.undo(); said.textContent = "Tap where it should go."; tell("Put back."); sync(); see(); } }), keep = btn("Cancel", () => turn("main", to));
   const page = (d) => () => S.scrollBy({ top: d * (innerHeight < 480 ? 140 : S.clientHeight * 0.6) });
-  const goes = el("div.ndg-f.ndg-w", { hidden: true }, said, un, btn("Show higher", page(-1)), btn("Show lower", page(1)), keep);
+  const line = btn("", () => { if (ed.line?.()?.run()) landed("On the line."); }, { class: "ndg-t ndg-go1" }); // the way to a signing line that was found
+  const goes = el("div.ndg-f.ndg-w", { hidden: true }, said, line, un, btn("Show higher", page(-1)), btn("Show lower", page(1)), keep);
   const row = el("div.ndg", { role: "group", "aria-label": "Move and size without dragging", hidden: true }, main, extra, goes);
   const FACE = { main, more: extra, aim: goes };
   /** Taps on something that has only just come up under the finger do not count. */
@@ -146,7 +149,7 @@ export function stepsBy(ed, v, api) {
   function sync() {
     const o = held(); if (!o || row.hidden) return; const some = [[B.l, moving(o, -1, 0)], [B.u, moving(o, 0, -1)], [B.d, moving(o, 0, 1)], [B.r, moving(o, 1, 0)], [B.s, sizing(o, -1)], [B.g, sizing(o, 1)]]; for (const [b, c] of some) off(b, !c);
     const t = "Step: " + step(o)[1]; if (st.textContent !== t) st.textContent = t; const hs = api.handles(o), rot = hs.includes("rot");
-    M.tl.hidden = M.tr.hidden = !rot; M.lv.hidden = !rot; off(M.lv, !o.r); M.end.hidden = o.t !== "line"; M.end.textContent = end == null ? "Moves: whole line" : end === 0 ? "Moves: first end" : "Moves: other end"; M.all.hidden = mode !== "foot" || v.n < 2 || !!o.cov; M.few.hidden = mode !== "top"; const folded = mode === "top" && !wide; seven.hidden = st.hidden = more.hidden = B.ok.hidden = folded; unfold.hidden = !folded; M.ex.hidden = !hs.length || o.t === "line"; off(un, moves < 1);
+    M.tl.hidden = M.tr.hidden = !rot; M.lv.hidden = !rot; off(M.lv, !o.r); M.end.hidden = o.t !== "line"; M.end.textContent = end == null ? "Moves: whole line" : end === 0 ? "Moves: first end" : "Moves: other end"; M.all.hidden = mode !== "foot" || v.n < 2 || !!o.cov; M.few.hidden = mode !== "top"; const folded = mode === "top" && !wide; seven.hidden = st.hidden = more.hidden = B.ok.hidden = folded; B.x.hidden = mode === "top"; const go = face === "aim" && end == null ? ed.line?.() : null; line.hidden = !go; if (go) line.textContent = go.label; unfold.hidden = !folded; M.ex.hidden = !hs.length || o.t === "line"; off(un, moves < 1);
     api.frameOf()?.querySelectorAll(".h-p0,.h-p1").forEach((h) => h.classList.toggle("ndg-e", h.dataset.h === "p" + end));
   }
   /** Where the row stands: on a phone in place of the page buttons ("foot"), on a phone held sideways in place of the settings ("low"), else in the bar of settings ("top"). */
@@ -186,7 +189,7 @@ export function stepsBy(ed, v, api) {
   }, true);
   S.addEventListener("mousedown", (e) => { if (face === "aim" && e.target.closest(".pg")) e.preventDefault(); }, true); // else the thing under the pointer would be picked up
   S.addEventListener("pointerup", (e) => { const t = tap; if (!t || t.id !== e.pointerId) return; tap = null; spent = performance.now(); e.stopPropagation(); if (Math.hypot(e.clientX - t.x, e.clientY - t.y) < 16) land(t.p, t.a); }, true);
-  S.addEventListener("pointercancel", () => (tap = null), true);
+  S.addEventListener("pointercancel", () => (tap = null), true); v.listen("pinch", () => (tap = null));
   for (const k of ["click", "dblclick"]) S.addEventListener(k, (e) => { if (performance.now() - spent < 700 && face === "aim") { e.stopPropagation(); e.preventDefault(); } }, true);
 
   /* ---------- More ---------- */
@@ -209,6 +212,6 @@ export function stepsBy(ed, v, api) {
   S.addEventListener("keydown", (e) => { const o = held(), n = e.target; if (e.key !== "Tab" || e.shiftKey || !o || n.oid !== o.id || skip || row.hidden) return; e.preventDefault(); e.stopPropagation(); via = true; keys()[0].focus({ preventScroll: true }); });
   row.addEventListener("keydown", (e) => { if (e.key !== "Tab" || !via) return; const l = keys(), n = api.nodeOf(); if (!n || document.activeElement !== (e.shiftKey ? l[0] : l.at(-1))) return; if (e.shiftKey) { e.preventDefault(); via = false; return n.focus({ preventScroll: true }); } via = false; skip = true; n.focus({ preventScroll: true }); setTimeout(() => (skip = false)); }); // the browser itself then goes on from the thing
   const head = el("div.ndg-head"); for (const n of [nav, row]) n.addEventListener("click", guard, true);
-  const ro = new ResizeObserver(() => { place(); }), turned = () => place(); addEventListener("resize", turned); v.listen("end", () => { removeEventListener("resize", turned); ro.disconnect(); clearTimeout(noteT); clearTimeout(lineT); clearTimeout(busyT); });
-  return { head, voice, guard, show: show1, sync, see, hint, start: () => ro.observe(ed.box), get aiming() { return face === "aim"; }, cancel: () => turn("main", to), changed: () => (from = touched()) };
+  let run = null, known = null; const ro = new ResizeObserver(() => { run ||= ed.box.closest(".plate")?.querySelector(".run"); if (run && !known) ro.observe((known = run)); if (run?.offsetHeight) ed.box.style.setProperty("--run", run.offsetHeight + "px"); place(); }), turned = () => place(); addEventListener("resize", turned); v.listen("end", () => { removeEventListener("resize", turned); ro.disconnect(); clearTimeout(noteT); clearTimeout(lineT); clearTimeout(busyT); });
+  return { head, voice, guard, show: show1, sync, see, hint, hush: () => (note.hidden = true), start: () => ro.observe(ed.box), get aiming() { return face === "aim"; }, get mode() { return mode; }, aim, cancel: () => turn("main", to), changed: () => (from = touched()) };
 }

@@ -5,10 +5,11 @@
 import { el, plural, uid } from "./core.js";
 import { toast, dialog, field } from "./ui.js";
 import { button, copy, put } from "./kit.js";
+import { numberOf } from "./amount.js";
 import { FORMS } from "./apply-rules.js";
 import { path, pack as packed, unpack } from "./apply-path.js";
 
-const KEY = "pb-apply", KINDS = ["pdf", "jpg", "png"], UP = (t) => t.toUpperCase(), n = (v) => { v = String(v ?? "").trim(); if (/^\d{1,3}(,\d{2,3})*,\d{3}(\.\d+)?$/.test(v)) v = v.replace(/,/g, ""); return /^(\d+\.?\d*|\.\d+)$/.test(v) && +v > 0 ? +v : null; };
+const KEY = "pb-apply", KINDS = ["pdf", "jpg", "png"], UP = (t) => t.toUpperCase(), n = (v) => numberOf(v, { cur: "" }) || null;
 const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } };
 const day = (s) => new Date(s + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), OLD = 183 * 864e5;
 const WAY = ["fit", "limit", "check", "send"], left = (s) => Math.round((Date.parse(s) - Date.parse(new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10))) / 864e5), isDay = (s) => /^\d{4}-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s));

@@ -3,7 +3,7 @@
 import { el, out, esc, plural, tick, uid, UserError } from "./core.js";
 import { fields, results, meter, busy, dialog } from "./ui.js";
 import { taken } from "./repeat.js";
-import { CSS, low, num, real, series, stand, str } from "./challan.js";
+import { CSS, low, num, real, series, stand, str, marked } from "./challan.js";
 
 export const NAME = "Purchase order";
 const TBC = "To be confirmed", GST = { "": "Total (INR)", extra: "Total before GST (INR)", inc: "Total with GST (INR)" }, fin = Number.isFinite, q3 = (x) => +x.toFixed(3);
@@ -65,7 +65,7 @@ export function orders(k) {
   function draw() {
     ul.replaceChildren(...its.map((it, i) => {
       const line = el("small"), title = el("b"), face = () => { title.textContent = it.name.trim() || `Item ${i + 1}`; line.textContent = [it.unit.trim(), it.price.trim() ? (isNaN(num(it.price)) ? it.price : `₹${inr(num(it.price))} each`) : "no rate"].filter(Boolean).join(", "); };
-      const c = (f, lab, n) => { const x = el("input", { type: "text", value: it[f], autocomplete: "off", inputmode: n ? "decimal" : null, list: f === "name" ? "po-names" : null, enterkeyhint: "next", "data-k": f, "aria-label": `${lab}, ${f !== "name" && it.name.trim() ? it.name.trim() : "item " + (i + 1)}`, oninput: () => { it[f] = x.value; face(); paint(); }, onchange: () => f === "name" && recall(it, i), onkeydown: (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); onward(it, i, f); } } }); return el("label.po-" + f, {}, el("span", {}, lab), x); };
+      const c = (f, lab, n) => { const x = el("input", { type: "text", value: it[f], autocomplete: "off", inputmode: n ? "decimal" : null, list: f === "name" ? "po-names" : null, enterkeyhint: "next", "data-k": f, "aria-label": `${lab}, ${f !== "name" && it.name.trim() ? it.name.trim() : "item " + (i + 1)}`, oninput: () => { it[f] = x.value; face(); paint(); }, onchange: () => f === "name" && recall(it, i), onkeydown: (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); onward(it, i, f); } } }); const l = el("label.po-" + f, {}, el("span", {}, lab), x); return n ? marked(l, x) : l; };
       const off = el("button.ib", { type: "button", "aria-label": `Remove item ${i + 1}`, disabled: its.length < 2, onclick: () => { const [x] = its.splice(i, 1); cur = -1; draw(); tell(saidBox, `“${x.name.trim() || "Item " + (i + 1)}” removed.`, { label: "Put it back", run: () => { its.splice(i, 0, x); tell(saidBox); show(i); } }); saidBox.querySelector("button").focus({ preventScroll: true }); saidBox.scrollIntoView({ block: "nearest" }); } }, "×");
       face(); return el("li" + (i === cur ? ".now" : ""), {}, el("button.ch-line", { type: "button", "aria-label": `Change ${it.name.trim() || "item " + (i + 1)}`, onclick: () => show(i) }, title, line), c("name", "Item"), c("qty", "Quantity", 1), c("unit", "Unit"), c("price", "Agreed rate", 1), off);
     })); paint();
@@ -105,7 +105,7 @@ ${t ? `<table class="tot"><tr class="g"><td><b>${GST[v.gst] || GST[""]}</b></td>
     link.hidden = !pend; const lt = pend?.no; if (link.said !== lt) { link.said = lt; link.replaceChildren(...(pend ? [el("span", {}, `This is the rest of ${pend.no}.`), el("button.btn.ghost.small", { type: "button", onclick: () => { pend = null; paint(); head.focus({ preventScroll: true }); } }, "Make it a separate order")] : [])); }
     anew.hidden = none(raw()); from.replaceChildren(own ? "" : el("span", {}, "From ", el("b", {}, A.name)), own ? "" : el("button.btn.ghost.small", { type: "button", onclick: () => { own = true; stage(); paint(); k.toSeller(); } }, "Change your details"), anew); head.textContent = own ? `2. ${NAME}` : NAME;
   }
-  const stage = () => { k.steps.forEach((n) => (n.hidden = shown)); k.first.hidden = shown && !own; k.root.classList.toggle("ch-on", shown); box.hidden = run.hidden = list.hidden = !shown; if (!shown) res.hidden = true; busy(shown || k.root.querySelector(".rp-door")?.getAttribute("aria-expanded") === "true"); };
+  const stage = () => { k.steps.forEach((n) => (n.hidden = shown)); k.first.hidden = shown && !own; k.root.classList.toggle("ch-on", shown); box.hidden = run.hidden = list.hidden = !shown; if (!shown) res.hidden = true; busy(true); };
   function open() {
     shown = true; k.fresh(); own = !!k.wrongA(k.seller()); stage(); if (!its.length) load(empty()); else { const v = vals(); if (auto && v.no === auto) set("no", (auto = next(v.date))); draw(); }
     refresh(); input(f1, 0).focus({ preventScroll: true }); (own ? k.first : box).scrollIntoView({ block: "nearest" });

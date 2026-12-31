@@ -27,7 +27,7 @@ for (const [f, l] of Object.entries({ "assets/lib/core.js": ['workerPath: V + "'
 /* ---------- 2. Text that could run as code ---------- */
 // Each place that turns text into a page, by its first words, with the reason why it is safe.
 const SAFE = {
-  "assets/lib/challan.js": { "sheet.innerHTML = page(A, v, use,": "page() puts every typed value through esc()", "sh.innerHTML = `<style>:host": "our own styles" }, "assets/lib/order.js": { "sheet.innerHTML = page(A, v, use, picUrl": "page() puts every typed value through esc()" },
+  "assets/lib/business.js": { "sheet.innerHTML = html;": "paperOf() puts every typed value through esc()" }, "assets/lib/challan.js": { "sheet.innerHTML = page(A, v, use,": "page() puts every typed value through esc()", "sh.innerHTML = `<style>:host": "our own styles" }, "assets/lib/order.js": { "sheet.innerHTML = page(A, v, use, picUrl": "page() puts every typed value through esc()" },
   "assets/lib/create.js": { '"insertHTML", h)': "insert() is given clean(), esc() or fixed marks", "page.innerHTML = html; load.last": "load() is given text from clean() or our own letters, esc() for plain text", "page.innerHTML = was?.html ? clean(": "clean() keeps only safe marks" },
   "assets/lib/paper-rules.js": { "page.innerHTML = undo.was": "what stood on the same page a moment ago" }, "assets/lib/copyable.js": { "a.innerHTML = x; return a.value": "x is one mark such as &amp;, cut out by the pattern in front, and it lands in a text box" },
   "assets/lib/large.js": { "c.lastChild.innerHTML = html([{ s: short }]": "html() uses esc()" }, "assets/lib/html2pdf.js": { "f.srcdoc = html; document": "given by sealed(): no scripts, no network, and a rule that forbids both" }, "assets/lib/ops-to.js": { "view.srcdoc = sealed(": "sealed()" },

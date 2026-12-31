@@ -1,6 +1,7 @@
 // Currencies for the receipt book, the dues book and the expense claim: names, signs, how an amount is typed, shown and said in words.
 // Amounts are whole numbers of the smallest part: cents, fils (a thousandth), or whole yen. Rupees keep their own rules in dues.js and claim.js. Nothing is ever converted.
 import { inIndia } from "./langs.js";
+import { amount } from "./amount.js";
 
 /* code, name of one, of many, its part, of many parts, sign, digits after the point, countries, last part of the time zones, how it is written at home */
 const LIST = `INR|Indian rupee|Indian rupees|paisa|paise|₹|2|IN|Kolkata Calcutta|en-IN
@@ -96,13 +97,12 @@ export function purse(code, way) {
   const base = (l) => { const p = new Intl.NumberFormat(l, { ...LATN, style: "currency", currency: "USD" }).formatToParts(1234567.5), at = (t) => p.findIndex((x) => x.type === t); return { dec: p[at("decimal")].value, grp: p[at("group")]?.value || "", three: p[at("integer")].value.length < 2 && p.filter((x) => x.type === "integer")[1]?.value.length === 3, after: at("currency") > at("integer"), gap: p[at("currency") + (at("currency") > at("integer") ? -1 : 1)].type === "literal" }; };
   let f; try { f = base(way); } catch {} if (!f || !f.three || /^(ar|he|fa|ur|ps|ckb)\b/.test(way)) f = base((way = "en-US")); // lakh commas are only for rupees, and signs around right-to-left letters would move about
   const { dec, name, one, sign } = c, D = f.dec, unit = 10 ** dec, num = (p, some) => { const w = Math.floor(p / unit), q = p % unit; return w.toLocaleString(way, LATN).replace(/[\u202f\s]/g, NB) + (dec && (some || q) ? D + String(q).padStart(dec, "0") : ""); };
-  const mark = (s, t) => (f.after ? t + NB + s : s + (f.gap || /[\p{L}.]$/u.test(s) ? NB : "") + t), own = [...new Set([sign, code])].map(esc).join("|"), edge = new RegExp(`^(?:${own})\\.?\\s*(?=\\d)|(?<=\\d)\\s*(?:${own})\\.?$`, "gi"), G = D === "," ? "[.'’ ]" : "[,'’ ]", shape = new RegExp(`^(\\d+|\\d{1,3}(?:${G}\\d{3})+)(?:${esc(D)}(\\d*))?$`), such = (n) => (dec ? `${n} or ${n}${D}${"5".padEnd(dec, "0")}` : String(n)), most = 11 - dec;
+  const mark = (s, t) => (f.after ? t + NB + s : s + (f.gap || /[\p{L}.]$/u.test(s) ? NB : "") + t), own = [...new Set([sign, code])].map(esc).join("|"), such = (n) => (dec ? `${n} or ${n}${D}${"5".padEnd(dec, "0")}` : String(n)), most = 11 - dec;
   /** -> {n} or {bad: why}. Nothing is guessed: a comma or a dot in an odd place is asked about. */
   const money = (s) => {
-    s = String(s ?? "").normalize("NFKC").replace(/[०-९٠-٩۰-۹]/g, (x) => (x.charCodeAt(0) & 15) - (x > "ॐ" && x < "॰" ? 6 : 0)).replace(/٫/g, D).replace(/٬/g, D === "," ? "." : ",").replace(/\s+/g, " ").trim().replace(edge, "");
-    if (!s) return { bad: "Type the amount." }; if (/^[-−–]/.test(s)) return { bad: "Type the amount without a minus sign." };
-    const m = shape.exec(s), q = m?.[2] || ""; if (!m) return { bad: `Type the amount in numbers, such as ${such(250)}.` }; if (/[^0]/.test(q.slice(dec))) return { bad: dec ? `Write at most ${dec} digits after the ${D === "," ? "comma" : "dot"}.` : `Type a whole number. ${name[0].toUpperCase() + name.slice(1)} have no smaller part.` };
-    const w = m[1].replace(/\D/g, "").replace(/^0+(?=\d)/, ""); if (w.length > most) return { bad: "That amount is too large for one entry." };
+    s = String(s ?? "").trim(); const a = amount(s, { dec: D, cur: own }), other = D === "," ? "." : ","; if (a.empty) return { bad: "Type the amount." }; if (/^[^\d.,]*[-−–]\s*[\d.,]/.test(s)) return { bad: "Type the amount without a minus sign." };
+    const [w, q = ""] = (a.text || "").split("."); if (a.bad || (q && !s.includes(D) && s.includes(other) && !s.includes("٫"))) return { bad: `Type the amount in numbers, such as ${such(250)}.` }; if (/[^0]/.test(q.slice(dec))) return { bad: dec ? `Write at most ${dec} digits after the ${D === "," ? "comma" : "dot"}.` : `Type a whole number. ${name[0].toUpperCase() + name.slice(1)} have no smaller part.` };
+    if (w.length > most) return { bad: "That amount is too large for one entry." };
     const n = +w * unit + +q.slice(0, dec).padEnd(dec, "0"); return n > 0 ? { n } : { bad: "The amount should be more than zero.", zero: true };
   };
   const plain = (p) => (p < 0 ? "-" : "") + num(Math.abs(p), true), me = {

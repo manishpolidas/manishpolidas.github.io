@@ -3,9 +3,10 @@
 import { L, TYPES, el, intake, openJs, openLib, savePdf, loadImage, cutOff, cutWords, download, zipAll, plural, stem, uid, UserError } from "./core.js";
 import { fields, meter, dialog, toast, askPassword, errorText, busy, wayBack } from "./ui.js";
 import { load } from "../tool.js";
+import { numberOf } from "./amount.js";
 import { keepButton, onMine, pick as fromMine, pickAll } from "./mine-pick.js";
 
-const KEY = "pb-packs", KINDS = ["pdf", "jpg", "png"], MAX_LINES = 100;
+const KEY = "pb-packs", DRAFT = "pb-pack-draft", KINDS = ["pdf", "jpg", "png"], MAX_LINES = 100;
 const OFFICE = { doc: "word-to-pdf", docx: "word-to-pdf", docm: "word-to-pdf", dotx: "word-to-pdf", xls: "excel-to-pdf", xlsx: "excel-to-pdf", xlsm: "excel-to-pdf", ppt: "powerpoint-to-pdf", pptx: "powerpoint-to-pdf", txt: "text-to-pdf" };
 const PIC = /\.(jpe?g|jfif|png|webp|gif|bmp|avif|svg|tiff?|hei[cf])$/i;
 const ACCEPT = ".pdf,image/*,.heic,.heif,.tif,.tiff," + Object.keys(OFFICE).map((x) => "." + x).join(",");
@@ -18,7 +19,7 @@ const show = (n) => (n < 1000 ? `${n} bytes` : n < 1e6 ? `${trim(Math.ceil(n / 1
 const cap = (r) => { const v = figure(r.size); return v ? Math.floor(v * (r.unit === "MB" ? 1e6 : 1e3) + 1e-6) : null; };
 const capText = (r) => `${trim(figure(r.size), 3)} ${r.unit}`;
 /** "300", "1.5" or "1,000" -> a number; empty -> null; anything else -> NaN */
-function figure(s) { s = String(s ?? "").trim(); if (!s) return null; if (/^\d{1,3}(,\d{2,3})*,\d{3}(\.\d+)?$/.test(s)) s = s.replace(/,/g, ""); return /^(\d+\.?\d*|\.\d+)$/.test(s) && +s > 0 ? +s : NaN; }
+const figure = (s) => { const n = numberOf(s, { cur: "" }); return n === 0 ? NaN : n; };
 
 /* ---------- Reading a pasted list ---------- */
 const UNIT = "(?:k\\.?b\\.?s?|m\\.?b\\.?s?|kilobytes?|megabytes?|bytes?|k|m)(?![\\p{L}\\d])", NUM = "\\d{1,3}(?:,\\d{2,3})*,\\d{3}(?:\\.\\d+)?|\\d+(?:\\.\\d+)?|\\.\\d+";
@@ -140,13 +141,29 @@ const clean = (s) => s.normalize("NFC").replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").re
 function mount(root) {
   let rows = [], due = null, opening = 0, running = false, listName = "", kept = 0; // kept: papers in My papers
   const list = el("ol.pk-list"), chips = el("div.pk-saved", { hidden: true }), said = el("p.note", { role: "status", hidden: true }), m = meter({ stop: true }), sum = el("p.pk-sum", { role: "status" });
-  const say = (t) => { said.textContent = t; said.hidden = !t; };
+  const say = (t, act) => { said.replaceChildren(t, ...(act ? [" ", el("button.lnk", { type: "button", onclick: act.run }, act.label)] : [])); said.hidden = !t; };
   const area = el("textarea", { id: "pk-text", rows: "5", placeholder: "Certificate, PDF, 300 KB\nPhoto, JPG, 50 KB\nResume, PDF, 2 MB" });
   const panel = el("div.pk-paste", { hidden: true, id: "pk-paste" }, el("label", { for: "pk-text" }, "One paper on each line", el("small", {}, "Name, type and largest size, in any order. Copy it from the form if you can.")), area, el("p.acts", {}, el("button.btn.small", { type: "button", onclick: () => { if (!area.value.trim()) { say("There is nothing in the box yet."); area.focus(); } else if (addText(area.value)) { area.value = ""; toggle(false); } } }, "Add these lines"), el("button.btn.ghost.small", { type: "button", onclick: () => toggle(false) }, "Close")));
   const toggle = (on) => { panel.hidden = !on; pasteB.setAttribute("aria-expanded", String(on)); (on ? area : pasteB).focus(); };
-  const addB = el("button.btn.ghost.small", { type: "button", onclick: () => { const r = add(); after(); r.nameI.focus(); } }, "Add a line"), pasteB = el("button.btn.ghost.small", { type: "button", "aria-expanded": "false", "aria-controls": "pk-paste", onclick: () => toggle(panel.hidden) }, "Paste a list"), saveB = el("button.btn.ghost.small", { type: "button", onclick: keep }, "Save this list");
+  const addB = el("button.btn.ghost.small", { type: "button", onclick: () => { const r = add(); after(); r.nameI.focus(); } }, "Add a line"), pasteB = el("button.btn.ghost.small", { type: "button", "aria-expanded": "false", "aria-controls": "pk-paste", onclick: () => toggle(panel.hidden) }, "Paste a list"), saveB = el("button.btn.ghost.small", { type: "button", onclick: keep }, "Save this list"), emptyB = el("button.btn.ghost.small", { type: "button", hidden: true, onclick: startEmpty }, "Start empty"), keptP = el("p.small", { role: "status", hidden: true });
   const go = el("button.btn", { type: "button", onclick: run }, "Make them fit"), home = el("span", { hidden: true }), zip = el("button.btn", { type: "button", hidden: true, onclick: saveAll }), hold = el("span", { hidden: true, style: { display: "contents" } }, keepButton(() => ready().map((r) => ({ name: fileName(r), blob: r.st.blob })))), fillB = el("button.btn.ghost.small", { type: "button", hidden: true, onclick: fill }, "Fill from My papers"), empty = () => rows.filter((r) => r.name.trim() && !r.files.length);
-  root.append(el("div.plate.work.pk", {}, el("section.step", {}, el("h2", {}, "Your papers"), el("p.small", {}, "Add a line for each paper, with the type and the largest size the form gives. Then put your file on it. Files stay on this device."), chips, el("p.acts", {}, pasteB, saveB, fillB), panel, said, list, el("p.acts", {}, addB)), el("section.step.run", {}, sum, el("p.acts", {}, home, go, zip, hold), m.box)));
+  root.append(el("div.plate.work.pk", {}, el("section.step", {}, el("h2", {}, "Your papers"), el("p.small", {}, "Add a line for each paper, with the type and the largest size the form gives. Then put your file on it. Files stay on this device."), chips, el("p.acts", {}, pasteB, saveB, fillB), panel, said, list, el("p.acts", {}, addB, emptyB), keptP), el("section.step.run", {}, sum, el("p.acts", {}, home, go, zip, hold), m.box)));
+
+  /* The lines on the page stay in this browser while they are worked on, apart from the saved lists. Files never do. Written only when they differ from what the page began with. */
+  const lines = () => asked().map((r) => ({ name: r.name.trim(), type: r.type, size: r.size.trim(), unit: r.unit, low: r.low })), sig = () => JSON.stringify([listName, lines()]); let base = '["",[]]', timer = 0, stored = false;
+  function store() {
+    clearTimeout(timer); timer = 0; let ok = true; const l = lines();
+    try { if (l.length && sig() !== base) { localStorage.setItem(DRAFT, JSON.stringify({ v: 1, name: listName, lines: l })); stored = true; } else { if (stored) localStorage.removeItem(DRAFT); stored = false; } } catch { ok = false; stored = false; }
+    keptP.textContent = ok ? "These lines are saved in this browser. The files are not." : "This browser did not save these lines, because its storage is full or turned off."; keptP.hidden = ok && !stored;
+  }
+  const earlier = () => { try { const v = JSON.parse(localStorage.getItem(DRAFT) || "null"), l = v?.v === 1 && Array.isArray(v.lines) ? v.lines.filter((x) => x && typeof x === "object").slice(0, MAX_LINES).map((x) => ({ ...x, name: typeof x.name === "string" ? x.name : "", size: ["string", "number"].includes(typeof x.size) ? x.size : "", ask: [] })) : []; return l.length ? { name: typeof v.name === "string" ? v.name : "", lines: l } : null; } catch { return null; } };
+  addEventListener("pagehide", () => timer && store()); document.addEventListener("visibilitychange", () => document.hidden && timer && store());
+  /** An empty list. What was there comes back with its files, in front of what was typed since. */
+  function startEmpty() {
+    if (opening || running) return toast("Wait until the papers are done."); const was = rows.filter((r) => !blank(r)), name = listName;
+    rows = []; list.replaceChildren(); listName = ""; add(); m.done(); after(); rows[0].nameI.focus();
+    say("The list is empty.", { label: "Put it back", run: () => { if (opening || running) return toast("Wait until the papers are done."); const now = rows.filter((r) => !blank(r)); rows = [...was, ...now]; list.replaceChildren(...rows.map((r) => r.li)); listName ||= name; say("The lines are back."); after(); rows[0].nameI.focus(); } });
+  }
 
   /* Lines */
   const blank = (r) => !r.name.trim() && !r.files.length && !r.size.trim();
@@ -191,7 +208,7 @@ function mount(root) {
   function after() {
     for (const r of rows) paint(r);
     const ok = ready(), all = asked(), some = rows.some((r) => r.files.length), wrong = all.find((r) => r.st?.bad || r.msg || Number.isNaN(figure(r.size))), done = all.length && ok.length === all.length;
-    busy(some || all.length > 1); go.hidden = !!done && !running; go.disabled = running || !!opening || !some; saveB.disabled = !all.length; fillB.hidden = !kept || empty().length < 2;
+    busy(some || all.length > 1); go.hidden = !!done && !running; go.disabled = running || !!opening || !some; saveB.disabled = !all.length; fillB.hidden = !kept || empty().length < 2; emptyB.hidden = !all.length; emptyB.disabled = running || !!opening; clearTimeout(timer); timer = setTimeout(store, 400);
     go.classList.toggle("ghost", ok.length > 0 && !running); go.textContent = ok.length && !running ? "Do the rest" : "Make them fit";
     const mine = ok.filter((r) => r.k), to = !running && mine.length > 0 && wayBack(mine.map((r) => ({ name: fileName(r), blob: r.st.blob })), "." + mine.map((r) => r.k).join(".")); home.replaceChildren(...(to ? [to.btn] : [])); home.hidden = !to; hold.hidden = !ok.length || running || !!to; zip.classList.toggle("ghost", !!to);
     zip.hidden = !ok.length || running; zip.textContent = ok.length === 1 ? "Download" : `Download ${ok.length} files (ZIP)`;
@@ -270,9 +287,10 @@ function mount(root) {
     if (asked().length && !(await dialog(`Open “${p.name}”?`, el("p", {}, "It replaces the lines on this page. Files you added here are taken off, not deleted from your device."), [{ label: "Open it", value: () => true }, { label: "Go back", ghost: true, value: () => null }]))) return;
     rows = []; list.replaceChildren(); for (const l of p.lines.slice(0, MAX_LINES)) add(l && typeof l === "object" ? l : {}); if (!rows.length) add(); listName = p.name; m.done(); say(`“${p.name}” is open, ${plural(rows.length, "line")}. Check that the limits are still the same on the form.`); after();
   }
-  add(); saved(); after();
+  const old = earlier(), bring = () => { for (const r of rows.filter(blank)) { rows.splice(rows.indexOf(r), 1); r.li.remove(); } old.lines.forEach(add); listName ||= old.name; stored = true; }, still = () => `Your list with ${plural(old.lines.length, "paper")} is still here. Files are not kept, so add them again.`;
+  add(); saved();
   // "Papers for an application" sends its lines in the address, after the #. That part never leaves the browser.
-  const sent = /^#form=(.+)$/.exec(location.hash)?.[1]; if (sent) { history.replaceState(null, "", location.pathname + location.search); try { const p = JSON.parse(decodeURIComponent(sent)); if (Array.isArray(p?.lines) && p.lines.length) { if (p.lines.some((l) => l?.n)) due = p.lines.map((l) => +l?.n || 0); open({ name: String(p.name || "List").slice(0, 40), lines: p.lines }); } } catch { say("The list could not be read. Go back and send it again."); } }
+  const sent = /^#form=(.+)$/.exec(location.hash)?.[1]; if (old && !sent) { bring(); say(still()); } after(); if (sent) { history.replaceState(null, "", location.pathname + location.search); try { const p = JSON.parse(decodeURIComponent(sent)); if (Array.isArray(p?.lines) && p.lines.length) { if (p.lines.some((l) => l?.n)) due = p.lines.map((l) => +l?.n || 0); open({ name: String(p.name || "List").slice(0, 40), lines: p.lines }); base = sig(); if (old) say(`${said.textContent} The list you had here before is kept until you change this one.`, { label: "Add its lines too", run: () => { bring(); say("The lines from before are at the end."); after(); } }); } } catch { say("The list could not be read. Go back and send it again."); } }
   return { take };
 }
 export default { "upload-pack": { mount } };

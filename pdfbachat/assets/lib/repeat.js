@@ -2,6 +2,7 @@
 // Part of the GST invoice page (business.js), which passes in its own tax, PDF and saving code. Where the right number is not certain, it asks.
 import { el, out, plural, tick } from "./core.js";
 import { fields, results, meter, busy, errorText } from "./ui.js";
+import { numberOf, amount, watch, SAY } from "./amount.js";
 
 /* ---------- Numbers ---------- */
 const pad = (n, w = 2) => String(n).padStart(w, "0"), fyOf = (d) => { const [y, m] = d.split("-").map(Number); return m > 3 ? y : y - 1; };
@@ -67,9 +68,9 @@ export function moveText(text, src, by) {
 
 /* ---------- The panel ---------- */
 const good = (r) => r.full && typeof r.full === "object" && Array.isArray(r.full.items) && r.full.items.length > 0 && r.full.items.every((i) => i && typeof i === "object") && real(r.date);
-/** A typed number with a point before the part below one: "12,5" and "1.234,50" have a decimal comma, in "1,234" and "1,25,000" the commas only group. */
-export const dot = (v) => { const t = String(v ?? "").replace(/\s/g, ""); return /^(\d{1,3}(\.\d{3})+|\d+),\d{1,2}$|^0,\d+$/.test(t) ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, ""); };
-const num = (v) => Math.max(0, parseFloat(dot(v)) || 0), str = (v) => (v == null ? "" : String(v));
+const HOW = { qty: { cur: "" }, price: {}, disc: { cur: "", unit: "%" } };
+/** A number as it was saved. */
+const num = (v) => Math.max(0, (typeof v === "number" ? v : numberOf(v, { cur: "" })) || 0), str = (v) => (v == null ? "" : String(v));
 /** k: everything business.js lends. Gives back { box, res, refresh }. */
 export function repeater(k) {
   const { s, inr, dmy } = k, wide = matchMedia("(min-width:900px)");
@@ -85,7 +86,7 @@ export function repeater(k) {
   /** Last month if it has invoices, or else the newest month before this one, or else the newest there is. */
   const usual = (ms) => { const now = k.today().slice(0, 7); return (ms.find(([q]) => q < now) || ms[ms.length - 1])[0]; };
   function flip(on) {
-    open = on; door.setAttribute("aria-expanded", String(on)); body.hidden = bar.hidden = !on; busy(on); if (!on) { res.hidden = true; return refresh(); }
+    open = on; door.setAttribute("aria-expanded", String(on)); body.hidden = bar.hidden = !on; busy(true); if (!on) { res.hidden = true; return refresh(); }
     k.fresh(); choice = {}; how = "same"; logo = null; m.done(); pickMonth(usual(months())); h.focus({ preventScroll: true });
   }
   function pickMonth(q) { src = q; to = ym(Math.max(ix(src) + 1, ix(k.today()))); build(); }
@@ -131,6 +132,8 @@ export function repeater(k) {
   function check(w, A) {
     const v = [], o = w.o, use = w.items.filter((i) => i.name.trim()), rs = k.ratesFor(w.date), note = (t, fix) => v.push({ t, fix }), bad = (t, fix) => v.push({ t, fix, bad: true });
     if (!real(w.date)) bad("Choose the new date.", { label: "Choose the date", run: () => show(w, true, "date") });
+    for (const [i, x] of w.items.entries()) for (const [key, lab] of [["qty", "Quantity"], ["price", "Rate"], ["disc", "Discount %"]]) if (isNaN(x[key])) bad(`${lab} of ${x.name.trim() ? `“${x.name.trim()}”` : "item " + (i + 1)}: ${amount(x.t?.[key], HOW[key]).bad || SAY}`, { label: "Open it", run: () => show(w, true, key + i) });
+    const lost = w.items.findIndex((x) => !x.name.trim() && x.price); if (lost >= 0) bad(`Item ${lost + 1} has no name.`, { label: "Open it", run: () => show(w, true, "name" + lost) });
     const e = k.wrong(A, o, use); if (e) bad(e, { label: "Open it", run: () => show(w, true) });
     const old = !k.optOf(A, o).noTax && use.find((i) => !rs.includes(+i.rate)); if (old) bad(`${old.rate}% is not a GST rate on this date. Choose the rate for “${old.name}”.`, { label: "Choose the rate", run: () => show(w, true, "rate" + w.items.indexOf(old)) });
     if (w.own) { const b = k.badNo(w.own); if (b) bad(b); }
@@ -142,7 +145,7 @@ export function repeater(k) {
     if (o.due && real(w.date) && o.due < w.date) note("Pay by is before the date.");
     if (A.gstin && w.r.full.by?.gstin && low(A.gstin) !== low(str(w.r.full.by.gstin))) note("The first one had another GSTIN of yours. This one uses the GSTIN below, under Your business.");
     const c = s.buyers.find((b) => b.bname === o.bname); if (c && !w.own2 && (str(c.baddr) !== o.baddr || str(c.bgstin) !== o.bgstin || str(c.pos) !== o.pos)) note("The saved customer has newer details.", { label: "Use the saved details", run: () => { w.own2 = true; for (const x of ["baddr", "bgstin", "pos"]) o[x] = str(c[x]); paint(); if (cur === w) show(w, false); } });
-    w.t = k.tally(use, k.optOf(A, o)).t; if (!w.t.total) note("The total is zero.");
+    w.t = k.tally(use, k.optOf(A, o)).t; if (isNaN(w.t.total)); else if (!w.t.total) note("The total is zero.");
     else if (!w.touched && Math.abs(w.t.total - w.r.total) > 0.005) note(`It was ₹${inr(w.r.total)} before. Tax is worked out again from the items.`);
     if (/note/i.test(o.kind)) note(`This is a ${low(o.kind)}. Check the original invoice number in it.`);
     return v;
@@ -204,7 +207,7 @@ export function repeater(k) {
     if (!w.ok) return; const use = w.items.filter((i) => i.name.trim()), bad = w.on && w.issues.some((i) => i.bad), who = w.o.bname || "No name";
     w.ck.checked = w.on; w.ck.disabled = !!w.made; w.ck.setAttribute("aria-label", `Make the invoice for ${who}, last ${w.r.no}`);
     w.nm.textContent = who; w.sub.textContent = (w.o.kind === "Tax invoice" ? "" : w.o.kind + ": ") + (use[0]?.name || "No items") + (use.length > 1 ? ` and ${use.length - 1} more` : "");
-    w.tot.textContent = "₹" + inr(w.t.total); w.num.textContent = w.made ? w.no : !w.on ? "Not ticked" : w.no || (w.wait ? "Choose above" : "Needs a fix"); w.day.textContent = real(w.date) ? dmy(w.date) : "No date";
+    w.tot.textContent = isNaN(w.t.total) ? "Check it" : "₹" + inr(w.t.total); w.num.textContent = w.made ? w.no : !w.on ? "Not ticked" : w.no || (w.wait ? "Choose above" : "Needs a fix"); w.day.textContent = real(w.date) ? dmy(w.date) : "No date";
     w.node.classList.toggle("off", !w.on && !w.made); w.node.classList.toggle("bad", bad); w.node.classList.toggle("made", !!w.made); w.node.classList.toggle("now", cur === w);
     w.btn.disabled = !!w.made; w.btn.setAttribute("aria-expanded", String(cur === w));
     const say = [w.made && el("p.rp-ok", {}, el("span", {}, "Made")), w.err && !w.made && el("p.bad", { role: "alert" }, el("span", {}, "Not made. " + w.err)), ...(w.made ? [] : w.on || again(w) ? w.issues : []).map((i) => el("p" + (i.bad ? ".bad" : ""), {}, el("span", {}, i.t), i.fix && el("button.btn.ghost.small", { type: "button", "aria-label": `${i.fix.label}, ${who}`, onclick: () => { i.fix.run(); if (!document.activeElement || document.activeElement === document.body) w.btn.focus({ preventScroll: true }); } }, i.fix.label)))].filter(Boolean);
@@ -235,7 +238,7 @@ export function repeater(k) {
       { id: "lut", label: "Export under LUT, no tax charged", type: "check", def: o.lut, show: () => o.kind === "Export invoice" }, { id: "inc", label: "Prices include GST", type: "check", def: o.inc }, { id: "round", label: "Round to the nearest rupee", type: "check", def: o.round }, { id: "rcm", label: "Tax payable on reverse charge", type: "check", def: o.rcm }, { id: "notes", label: "Notes", type: "area", rows: 2, def: o.notes },
     ], (v, id) => { if (mute) return; if (id === "notes") w.ownNotes = true; else if (id === "bgstin" || id === "pos") w.own2 = true; o[id] = v[id]; if (id === "bgstin" && v.bgstin.trim().length === 15 && k.stOpts.some(([c]) => c === v.bgstin.slice(0, 2))) { mute = true; g.set("pos", v.bgstin.slice(0, 2)); mute = false; o.pos = v.bgstin.slice(0, 2); } seen(); });
     const its = el("div"), sum = el("p.rp-sum", { "aria-live": "polite" }), inputs = {};
-    const cell = (it, i, key, lab, isNum) => { const n = el("input", { type: "text", value: isNum && !it[key] ? "" : String(it[key]), inputmode: isNum ? "decimal" : null, "aria-label": `${lab}, item ${i + 1}`, oninput: () => { it[key] = isNum ? num(n.value) : n.value; if (key === "name") { it.own = true; w.marks[i] = null; } if (key === "name") n.closest(".rp-it").querySelector("p")?.remove(); seen(); } }); return el("label", {}, el("span", {}, lab), n); };
+    const cell = (it, i, key, lab, isNum) => { const how = isNum && HOW[key]; const n = el("input", { type: "text", value: isNum ? it.t?.[key] ?? (it[key] ? String(it[key]) : "") : String(it[key]), inputmode: isNum ? "decimal" : null, "aria-label": `${lab}, item ${i + 1}`, oninput: () => { if (isNum) { it[key] = numberOf(n.value, how) ?? 0; (it.t ||= {})[key] = n.value; } else it[key] = n.value; if (key === "name") { it.own = true; w.marks[i] = null; } if (key === "name") n.closest(".rp-it").querySelector("p")?.remove(); seen(); } }), l = el("label", {}, el("span", {}, lab), n); if (isNum) watch(l, n, how, (v) => key === "disc" && v > 100 && "A discount can be at most 100%.").look(true); inputs[key + i] = n; return l; };
     const items = () => its.replaceChildren(...w.items.map((it, i) => {
       const rs = k.ratesFor(w.date), all = rs.includes(+it.rate) ? rs : [it.rate, ...rs], rate = el("select", { "aria-label": `GST rate, item ${i + 1}`, onchange: () => { it.rate = +rate.value; seen(); } }, all.map((r) => el("option", { value: String(r), selected: r === it.rate }, rs.includes(+r) ? r + "%" : r + "%, old"))); inputs["rate" + i] = rate;
       const x = w.marks[i], c = (a, b, n) => cell(it, i, a, b, n);
@@ -248,7 +251,7 @@ export function repeater(k) {
     const at0 = document.activeElement, box2 = (v, id) => v.box.querySelectorAll("input,textarea,select")[id];
     let day = w.date; ed = { sync(force) {
       hd.textContent = o.bname || "No name"; const A = k.seller(), t = w.t, q = k.optOf(A, o);
-      sum.replaceChildren(q.noTax ? "" : `Taxable ₹${inr(t.taxable)}, ` + (q.inter ? `IGST ₹${inr(t.igst)}` : `CGST ₹${inr(t.cgst)}, ${k.UTGST.includes(A.state) ? "UTGST" : "SGST"} ₹${inr(t.sgst)}`) + ". ", el("b", {}, `Total ₹${inr(t.total)}`));
+      sum.replaceChildren(...(isNaN(t.total) ? ["The total comes when the marked box is right."] : [q.noTax ? "" : `Taxable ₹${inr(t.taxable)}, ` + (q.inter ? `IGST ₹${inr(t.igst)}` : `CGST ₹${inr(t.cgst)}, ${k.UTGST.includes(A.state) ? "UTGST" : "SGST"} ₹${inr(t.sgst)}`) + ". ", el("b", {}, `Total ₹${inr(t.total)}`)]));
       const set = (i, v) => { const x = box2(f, i); if ((force || document.activeElement !== x) && x.value !== v) { x.value = v; } }; if (!w.own || force) set(0, w.no); set(2, o.due || "");
       if (day !== w.date) { day = w.date; items(); }
     } };
@@ -259,7 +262,7 @@ export function repeater(k) {
   /* Nothing is made or saved before this */
   async function make() {
     if (working) return; k.fresh(); paint(); // another tab may have used a number since
-    const A = { ...k.seller() }; if (logo) A.logo = logo; const list = rows.filter(ready); if (!list.length) return;
+    const A = { ...k.seller() }; if (logo) A.logo = logo; const list = rows.filter(ready); if (!list.length) return; if (!(await k.noPrice(list.flatMap((w) => w.items.filter((x) => x.name.trim()))))) return void show(list.find((w) => w.items.some((x) => x.name.trim() && !(x.price && x.qty))), true);
     working = true; body.inert = true; door.disabled = true; go.disabled = true; left.hidden = true; res.hidden = true; const made = []; let fail = 0;
     for (const [i, w] of list.entries()) {
       try { m.set((i + 0.3) / list.length, `Making ${i + 1} of ${list.length}: ${w.o.bname || w.no}`); await tick(); } catch { break; } w.err = "";
@@ -281,7 +284,7 @@ export function repeater(k) {
   /** Called when the list or the form changes. */
   function refresh() {
     const ms = months(), any = ms.length > 0; if (working) return; box.hidden = !any;
-    if (!any) { if (open) { open = false; body.hidden = bar.hidden = true; door.setAttribute("aria-expanded", "false"); busy(false); } res.hidden = true; return; }
+    if (!any) { if (open) { open = false; body.hidden = bar.hidden = true; door.setAttribute("aria-expanded", "false"); } res.hidden = true; return; }
     if (!open) { const q = usual(ms), n = ms.find((x) => x[0] === q)[1]; tag.textContent = `${n} from ${called(q)}. You check them before anything is made.`; return; }
     if (!s.reg.some((r) => r.date?.slice(0, 7) === src)) return flip(false);
     paint();

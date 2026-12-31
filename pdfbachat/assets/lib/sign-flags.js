@@ -2,6 +2,7 @@
 // and Sign PDF can find them, lead from one to the next and take them out of the signed copy. Used by editor.js only.
 import { L, el, uid, FAM, openJs, openLib, savePdf, drawLine, measure, rgbOf, plural } from "./core.js";
 import { dialog, toast } from "./ui.js";
+import { atTop } from "./steps-by.js";
 
 const KINDS = { sign: ["Signature", "Sign here", 128, 44], initials: ["Initials", "Initials here", 54, 34], date: ["Date", "Date here", 80, 20], other: ["Something else", "Fill in here", 128, 20] }; // name, words, room for what goes there
 const TAG = "signflag-", SUBJ = "Sign here mark", KEEP = "pb-flag-words", INK = "#17130F", PAPER = "#ffd23f", H = 26, TIP = 13, GAP = 4, SIZE = 12, MAXW = 210;
@@ -102,7 +103,7 @@ export function flagTool(v) {
   };
 }
 /** The pages may be scrolled out of the window, above or below. */
-const bring = (ed) => { const t = ed.box.getBoundingClientRect().top; if (t < -4 || t > (innerWidth < 641 ? 8 : innerHeight * 0.4)) ed.box.scrollIntoView({ block: "start" }); };
+const bring = (ed) => { const t = ed.box.getBoundingClientRect().top; if (t < -4 || t > (innerWidth < 641 ? 8 : innerHeight * 0.1)) atTop(ed.box); };
 /** The list below the pages. */
 export function flagList(ed, v) {
   const box = el("section.sf-list", { hidden: true, "aria-label": "Sign marks" }); let was, every = false;
@@ -121,7 +122,7 @@ export const askCertified = () => dialog("This file is signed with a certificate
 
 /* ---------- Signing: from place to place ---------- */
 export function flagGuide(ed, v, { flags, boxes }, s3) {
-  const all = [...flags.map((f) => ({ ...f, ...spotOf(f), f })), ...boxes.map((b) => ({ ...b, bx: b, x: b.x + b.w / 2, y: b.y + b.h / 2 }))].sort((a, b) => a.p - b.p || a.y - b.y || a.x - b.x), n = all.length; let cur = -1, done = new Set(), forced = false, near = false;
+  const all = [...flags.map((f) => ({ ...f, ...spotOf(f), f })), ...boxes.map((b) => ({ ...b, bx: b, x: b.x + b.w / 2, y: b.y + b.h / 2 }))].sort((a, b) => a.p - b.p || a.y - b.y || a.x - b.x), n = all.length; let cur = -1, done = new Set(), forced = false, near = false; const guess = all.some((a) => a.guess); // found by its looks: shown as a guess, and never asked about
   const room = (a) => (a.bx ? a.bx : { x: a.x - KINDS[a.k][2] / 2, y: a.y - 32, w: KINDS[a.k][2], h: 40 });
   /* what is on a place: each thing counts for the nearest one it touches */
   const check = () => {
@@ -135,19 +136,24 @@ export function flagGuide(ed, v, { flags, boxes }, s3) {
   const bar = el("div.sf-bar", { role: "group", "aria-label": "Places to sign" }), line = el("p", { role: "status" }), acts = el("p.sf-a");
   bar.append(line, acts);
   const ring = el("i.sf-ring", { "aria-hidden": "true" });
-  all.forEach((a, i) => { a.el = a.f ? el("button.sf-f" + (a.f.side > 0 ? ".sf-r" : ""), { type: "button", tabindex: "-1", onpointerdown: (e) => e.stopPropagation(), onclick: () => { goTo(i, false); if (!done.has(i)) act(); }, style: { left: a.f.x + "px", top: a.f.y + "px", width: a.f.w + "px", height: a.f.h + "px" } }, look(a.f)) : el("i.sf-b", { style: { left: a.bx.x + "px", top: a.bx.y + "px", width: a.bx.w + "px", height: a.bx.h + "px" } }); v.pages[a.p].under.append(a.el); });
+  all.forEach((a, i) => { a.el = a.f ? el("button.sf-f" + (a.f.side > 0 ? ".sf-r" : ""), { type: "button", tabindex: "-1", onpointerdown: (e) => e.stopPropagation(), onclick: () => { goTo(i, false); if (!done.has(i)) act(); }, style: { left: a.f.x + "px", top: a.f.y + "px", width: a.f.w + "px", height: a.f.h + "px" } }, look(a.f)) : el("i.sf-b", { hidden: guess, style: { left: a.bx.x + "px", top: a.bx.y + "px", width: a.bx.w + "px", height: a.bx.h + "px" } }); v.pages[a.p].under.append(a.el); });
   const btn = (t, f, ghost) => el("button.btn.small" + (ghost ? ".ghost" : ""), { type: "button", onclick: f }, t);
   const next = () => { for (let s = 1; s <= n; s++) { const i = (cur + s + n) % n; if (!done.has(i) && i !== cur) return i; } return (cur + 1) % n; };
+  /* A signature in hand that stands on no place yet, and the place it can go to. */
+  const loose = () => { const o = ed.get(); if (!o || !/^(Signature|Initials)$/.test(o.nm)) return null; const i = done.has(cur) || cur < 0 ? next() : cur, a = all[i], r = a && !done.has(i) && all.every((q) => { if (q.p !== o.p) return true; const s = room(q); return Math.min(s.x + s.w, o.x + o.w) - Math.max(s.x, o.x) < 3 || Math.min(s.y + s.h, o.y + o.h) - Math.max(s.y, o.y) < 3; }); return r && a.k === { Signature: "sign", Initials: "initials" }[o.nm] ? { o, i, a } : null; };
+  const take1 = () => { const l = loose(); if (!l) return false; cur = l.i; ed.put(l.o.id, onto(l.o, l.a)); ed.commit(); goTo(l.i); ed.pick(l.o.id); return true; }, goes = (l) => `Put it on the ${l.a.bx && !l.a.guess ? "box" : l.a.f ? "place" : "line"}, page ${l.a.p + 1}`;
+  /** For the row of buttons: the same, while it asks where the signature goes. */
+  ed.line = () => { check(); const l = loose(); return l ? { label: goes(l), run: take1 } : null; };
   const DO = { sign: "Add my signature", initials: "Add my initials", date: "Add the date", other: "Type here" };
   let was;
   const paint = () => {
-    check(); const left = n - done.size, a = all[cur], ok = done.has(cur), key = [cur, [...done].sort()].join("|"); if (key === was) return; was = key;
+    check(); const left = n - done.size, a = all[cur], ok = done.has(cur), hand = loose(), key = [cur, [...done].sort(), hand && hand.o.id + hand.i].join("|"); if (key === was) return; was = key;
     all.forEach((x, i) => { x.el.classList.toggle("on", done.has(i)); if (x.f) x.el.setAttribute("aria-label", `${x.text}, page ${x.p + 1}${done.has(i) ? ", done" : ""}`); });
     if (a) { const r = room(a); Object.assign(ring.style, { left: r.x + "px", top: r.y + "px", width: r.w + "px", height: r.h + "px" }); ring.classList.toggle("ok", ok); v.pages[a.p].under.append(ring); }
     const rest = left ? `${left === n ? "" : `${done.size} of ${n} done. `}${a ? `${plural(left, "place")} still empty.` : ""}` : "Every place has something on it.";
-    line.replaceChildren(...(a ? [el("b", {}, `${ok ? "✓ Done" : `Place ${cur + 1} of ${n}`}: `, el("bdi", {}, a.text), `, page ${a.p + 1}`), " ", el("span", {}, rest), a.f?.said && el("span.sf-c", {}, el("b", {}, "Comment: "), el("bdi", {}, a.f.said))].filter(Boolean) : [el("b", {}, `${plural(n, "place")} to sign`), " ", el("span", {}, rest)]));
+    line.replaceChildren(...(a ? [el("b", {}, guess && !ok && n < 2 ? "" : `${ok ? "✓ Done" : `Place ${cur + 1} of ${n}`}: `, el("bdi", {}, a.text), `, page ${a.p + 1}`), " ", el("span", {}, guess ? (ok ? "" : "Is this the right place?") : rest), a.f?.said && el("span.sf-c", {}, el("b", {}, "Comment: "), el("bdi", {}, a.f.said))].filter(Boolean) : guess ? [el("b", {}, n > 1 ? `${n} places look like signing lines.` : "This looks like the signing line: "), n < 2 && el("bdi", {}, all[0].text), n < 2 && `, page ${all[0].p + 1}`].filter(Boolean) : [el("b", {}, `${plural(n, "place")} to sign`), " ", el("span", {}, rest)]));
     const had = acts.contains(document.activeElement);
-    acts.replaceChildren(...(a ? [!ok && btn(DO[a.k], act), n > 1 && btn("Next place", () => goTo(next()), !ok || !left)].filter(Boolean) : [btn(n > 1 ? "Go to the first" : "Go to it", () => goTo(next()))]));
+    acts.replaceChildren(...(hand ? [btn(goes(hand), take1)] : a ? [!ok && btn(DO[a.k], act), n > 1 && btn("Next place", () => goTo(next()), !ok || !left)].filter(Boolean) : [btn(guess ? "Go to the signing line" : n > 1 ? "Go to the first" : "Go to it", () => goTo(next()))]));
     if (had) (acts.querySelector("button") || v.stage).focus({ preventScroll: true });
   };
   function goTo(i, move = true) {
@@ -164,16 +170,19 @@ export function flagGuide(ed, v, { flags, boxes }, s3) {
   /** Where a new signature goes: on the place that is open and in view, else as always. */
   ed.aim = (o) => {
     const a = all[cur]; if (!a || done.has(cur) || o.nm !== { sign: "Signature", initials: "Initials" }[a.k]) return null; const p = v.pages[a.p], s = v.stage.getBoundingClientRect(), y = p.el.getBoundingClientRect().top + a.y * v.z; if (!forced && (y < s.top || y > s.bottom)) return null;
-    const [mw, mh] = a.bx ? [a.bx.w * 0.94, a.bx.h * 0.9] : KINDS[a.k].slice(2), k = Math.min(mw / o.w, mh / o.h), w = o.w * k, h = o.h * k;
-    return { p: a.p, w, h, x: clamp(a.x - w / 2, 0, p.w - w), y: clamp(a.bx ? a.y - h / 2 : a.y - h * 0.88, 0, p.h - h) };
+    return onto(o, a);
   };
+  function onto(o, a) {
+    const p = v.pages[a.p], [mw, mh] = a.bx ? [a.bx.w * 0.94, a.guess ? Math.max(24, a.bx.h) : a.bx.h * 0.9] : KINDS[a.k].slice(2), k = Math.min(mw / o.w, mh / o.h), w = o.w * k, h = o.h * k;
+    return { p: a.p, w, h, x: clamp(a.guess ? a.bx.x + Math.min(8, (a.bx.w - w) / 2) : a.x - w / 2, 0, p.w - w), y: clamp(a.guess ? a.bx.line - 0.5 - h : a.bx ? a.y - h / 2 : a.y - h * 0.88, 0, p.h - h) };
+  }
   const take = el("input", { type: "checkbox", checked: true }), row = flags.length > 0 && el("label.ckl.sf-t", {}, take, el("span", {}, "Take the marks out of the signed copy")); if (row) s3.prepend(row);
-  ed.onchange(paint); paint();
+  ed.onchange(paint); ed.onpanel = paint; paint();
   return {
     bar, destroy: () => row && row.remove(),
     /** Asks when places are empty. Null: do not save. Else {add: what goes into the file besides, note: what to say about the marks}. */
     async ask() {
-      check(); const l = all.map((a, i) => [a, i]).filter(([, i]) => !done.has(i)), open = l.flatMap(([a]) => (a.f ? [a.f] : [])), one = l.length === 1, asks = open.length > 0 && take.checked; let go = "all";
+      check(); if (guess) return { add: [], note: "" }; const l = all.map((a, i) => [a, i]).filter(([, i]) => !done.has(i)), open = l.flatMap(([a]) => (a.f ? [a.f] : [])), one = l.length === 1, asks = open.length > 0 && take.checked; let go = "all";
       if (l.length) go = await dialog(l.every(([a]) => a.k === "sign") ? `${plural(l.length, "place")} ${one ? "has" : "have"} no signature yet` : `${plural(l.length, "place")} ${one ? "is" : "are"} still empty`, el("div", {}, asks && el("p", {}, one ? "Is it for somebody else?" : "Are they for somebody else?"), el("ul.sf-e", {}, l.slice(0, 6).map(([a]) => el("li", {}, el("bdi", {}, a.text), `, page ${a.p + 1}`)), l.length > 6 && el("li", {}, `and ${l.length - 6} more`))),
         [...(asks ? [{ label: open.length === 1 ? "Keep that mark" : `Keep those ${open.length} marks`, value: () => "keep" }, { label: flags.length > 1 ? "Take all marks out" : "Take the mark out", ghost: true, value: () => "all" }] : [{ label: "Save anyway", value: () => "all" }]), { label: one ? "Go to it" : "Go to the first", ghost: true, value: () => "go" }]);
       if (go === "go") goTo(l[0][1]); if (!go || go === "go") return null; if (!row) return { add: [], note: "" };

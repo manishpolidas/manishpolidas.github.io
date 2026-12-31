@@ -423,19 +423,19 @@ export async function uprightPic(doc, bytes) {
 const mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
 const at = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
 const pale = (c) => /^#f[a-f0-9]f[a-f0-9]f[a-f0-9]$/i.test(c);
-/** What is drawn on a page, in view coordinates: straight rules (h, v), shapes, pictures, and the ink colour of each piece of text. */
-export async function drawn(pg) {
+/** What is drawn on a page, in view coordinates: straight rules (h, v), shapes, pictures, and the ink colour of each piece of text. each: also where every letter stands, as ink[].at = [[letter, left, right, true when it was painted over later]]. */
+export async function drawn(pg, each) {
   const { OPS: O } = await L.js(), ol = await pg.getOperatorList(), vp = pg.getViewport({ scale: 1 }), W = vp.width, H = vp.height;
-  const h = [], v = [], shapes = [], pics = [], ink = [], st = [];
-  let c = { m: vp.transform, fill: "#000000", stroke: "#000000", tm: [1, 0, 0, 1, 0, 0], lx: 0, ly: 0, x: 0, lead: 0, cs: 0, ws: 0, hs: 1, rise: 0, size: 1, fm: 0.001, mode: 0 };
+  const h = [], v = [], shapes = [], pics = [], ink = [], st = [], lids = [];
+  let c = { m: vp.transform, fill: "#000000", stroke: "#000000", tm: [1, 0, 0, 1, 0, 0], lx: 0, ly: 0, x: 0, lead: 0, cs: 0, ws: 0, hs: 1, rise: 0, size: 1, fm: 0.001, mode: 0, lw: 1 };
   const bbox = (pts) => { const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]); return { x: Math.min(...xs), y: Math.min(...ys), x2: Math.max(...xs), y2: Math.max(...ys) }; };
-  const line = (a, b, soft) => { if (Math.abs(a[1] - b[1]) < 0.7 && Math.abs(a[0] - b[0]) > 5) h.push({ p: (a[1] + b[1]) / 2, a: Math.min(a[0], b[0]), b: Math.max(a[0], b[0]), soft }); else if (Math.abs(a[0] - b[0]) < 0.7 && Math.abs(a[1] - b[1]) > 5) v.push({ p: (a[0] + b[0]) / 2, a: Math.min(a[1], b[1]), b: Math.max(a[1], b[1]), soft }); else return Math.hypot(a[0] - b[0], a[1] - b[1]) > 5; };
+  const line = (a, b, soft) => { if (Math.abs(a[1] - b[1]) < 0.7 && Math.abs(a[0] - b[0]) > 5) h.push({ p: (a[1] + b[1]) / 2, a: Math.min(a[0], b[0]), b: Math.max(a[0], b[0]), soft, c: soft ? c.fill : c.stroke, w: soft ? 0 : c.lw * Math.hypot(c.m[2], c.m[3]) }); else if (Math.abs(a[0] - b[0]) < 0.7 && Math.abs(a[1] - b[1]) > 5) v.push({ p: (a[0] + b[0]) / 2, a: Math.min(a[1], b[1]), b: Math.max(a[1], b[1]), soft }); else return Math.hypot(a[0] - b[0], a[1] - b[1]) > 5; };
   const pic = (m, extra) => { const b = bbox([at(m, 0, 0), at(m, 1, 0), at(m, 0, 1), at(m, 1, 1)]); b.x = Math.max(0, b.x); b.y = Math.max(0, b.y); b.x2 = Math.min(W, b.x2); b.y2 = Math.min(H, b.y2); if (b.x2 - b.x > 3 && b.y2 - b.y > 3) pics.push({ ...b, ...extra }); };
   const move = (x, y) => { c.x = c.lx += x; c.ly += y; };
   const show = (gl) => {
-    const m = mul(c.m, c.tm); let s = "", p = at(m, c.x, c.ly + c.rise);
-    for (const g of gl || []) { if (g?.unicode?.trim() && !s.trim()) p = at(m, c.x, c.ly + c.rise); if (typeof g === "number") c.x -= (g * c.size * c.hs) / 1000; else if (g) { s += g.unicode || ""; c.x += (g.width * c.size * c.fm + (g.isSpace ? c.ws : 0) + c.cs) * c.hs; } }
-    if (s.trim()) ink.push({ s, x: p[0], y: p[1], x2: at(m, c.x, c.ly)[0], c: c.fill, hidden: c.mode === 3 });
+    const m = mul(c.m, c.tm); let s = "", p = at(m, c.x, c.ly + c.rise); const al = each && [];
+    for (const g of gl || []) { if (g?.unicode?.trim() && !s.trim()) p = at(m, c.x, c.ly + c.rise); if (typeof g === "number") c.x -= (g * c.size * c.hs) / 1000; else if (g) { s += g.unicode || ""; const x0 = c.x; c.x += (g.width * c.size * c.fm + (g.isSpace ? c.ws : 0) + c.cs) * c.hs; if (al && g.unicode?.trim()) al.push([g.unicode, at(m, x0, 0)[0], at(m, x0 + g.width * c.size * c.fm * c.hs, 0)[0]]); } }
+    if (s.trim()) ink.push({ s, x: p[0], y: p[1], x2: at(m, c.x, c.ly)[0], c: c.fill, hidden: c.mode === 3, ...(al && { at: al }) });
   };
   for (let i = 0; i < ol.fnArray.length; i++) {
     const a = ol.argsArray[i];
@@ -447,6 +447,8 @@ export async function drawn(pg) {
       case O.transform: c.m = mul(c.m, a); break;
       case O.setFillRGBColor: c.fill = a[0]; break;
       case O.setStrokeRGBColor: c.stroke = a[0]; break;
+      case O.setLineWidth: c.lw = a[0]; break;
+      case O.setGState: for (const [k, q] of a[0] || []) if (k === "ca") c.al = q; else if (k === "BM") c.bm = q !== "source-over" && q !== "Normal"; break;
       case O.setFillColorN: c.fill = "#808080"; break;
       case O.beginText: c.tm = [1, 0, 0, 1, 0, 0]; c.x = c.lx = c.ly = 0; break;
       case O.setTextMatrix: c.tm = a[0].length ? a[0] : a; c.x = c.lx = c.ly = 0; break;
@@ -483,8 +485,8 @@ export async function drawn(pg) {
         }
         for (const s of subs) {
           const b = bbox(s), bw = b.x2 - b.x, bh = b.y2 - b.y; if (b.x2 < 0 || b.y2 < 0 || b.x > W || b.y > H) continue;
-          let odd = curvy;
-          if (!curvy && !sk && bh < 2.6 && bw > 5) { if (!pale(col)) h.push({ p: (b.y + b.y2) / 2, a: b.x, b: b.x2 }); }
+          let odd = curvy; if (each && !sk && !curvy && s.length < 6 && bw > 3 && bh > 3 && (c.al ?? 1) > 0.99 && !c.bm && s.every((q) => (q[0] - b.x < 0.1 || b.x2 - q[0] < 0.1) && (q[1] - b.y < 0.1 || b.y2 - q[1] < 0.1))) lids.push({ ...b, n: ink.length });
+          if (!curvy && !sk && bh < 2.6 && bw > 5) { if (!pale(col)) h.push({ p: (b.y + b.y2) / 2, a: b.x, b: b.x2, c: c.fill, w: bh }); }
           else if (!curvy && !sk && bw < 2.6 && bh > 5) { if (!pale(col)) v.push({ p: (b.x + b.x2) / 2, a: b.y, b: b.y2 }); }
           else if (!curvy) { const q = sk ? s : s.concat([s[0]]); for (let j = 1; j < q.length; j++) if (pale(col) && sk) break; else if (line(q[j - 1], q[j], !sk && !both)) odd = true; }
           if (!(pale(c.fill) && !sk && !both)) all.push({ ...b, odd, fill: !sk && bw > 3 && bh > 3 });
@@ -493,6 +495,7 @@ export async function drawn(pg) {
       }
     }
   }
+  for (const l of lids) for (const k of ink.slice(0, l.n)) if (k.y > l.y && k.y < l.y2) for (const q of k.at) if ((q[1] + q[2]) / 2 > l.x && (q[1] + q[2]) / 2 < l.x2) q[3] = true; // painted over
   return { h, v, shapes, pics, ink, w: W, h_: H };
 }
 let ruler;

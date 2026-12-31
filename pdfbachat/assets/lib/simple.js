@@ -50,9 +50,56 @@ document.addEventListener("pb-out", (e) => result(e.detail));
 const ask = $("#simple"), desk = $("#desk"), tray = $(".tray"), order = () => { if (!ask) return; const last = on && !document.body.classList.contains("has"); if (last !== (tray.nextElementSibling === desk)) { if (last) return tray.after(desk); ask.before(desk); if (on && scrollY) scrollTo(0, 0); } };
 if (ask) new MutationObserver(order).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
+/* ---------- Editor, reader, boards and windows ---------- */
+/* Long rows of tools are cut to the few that matter, and one button shows the rest. These rows come and go with a file, so the tool is watched while this theme is on. undo puts everything back. */
+/** One button for some parts of the page. put(b) sets it in its place. shown: they are open from the start. */
+function tuck(nodes, put, { more = "More choices", less = "Fewer choices", shown = false } = {}) {
+  nodes = nodes.filter(Boolean); if (!nodes.length) return; let is; const b = el("button.btn.ghost.sm-more", { type: "button", onclick: () => show(!is) });
+  const show = (v) => { is = v; for (const n of nodes) n.classList.toggle("sm-tk", !v); b.setAttribute("aria-expanded", String(v)); b.textContent = v ? less : more; };
+  put(b); show(shown); undo.add(() => { b.remove(); for (const n of nodes) n.classList.remove("sm-tk"); });
+}
+const says = (n) => n.getAttribute("aria-label") || n.textContent.trim(), named = (n, list) => [...n.children].filter((x) => list.includes(says(x)));
+/** The tools that stay in the bar of the editor. */
+const FEW = { "sign-pdf": "sign date", "edit-pdf": "edittext text", "annotate-pdf": "hl note pen" };
+function editorBar(top) {
+  const box = top.closest(".ed"), id = $("#tool").dataset.tool, ts = $(".ed-ts", box), extra = $(".ed-more", box), mo = $(".mo", box), prop = $(".ed-prop", box), sel = $("[data-t=select]", box), ur = $(".ed-ur", box), were = [...ts.children]; if (!prop || !sel) return;
+  box.classList.add("sm-ed"); undo.add(() => { box.classList.remove("sm-ed", "sm-fine"); ts.append(...were); });
+  // Nothing in hand is how it starts and needs no button. With a tool in hand the same button ends that.
+  if (sel.title === "Select") { const word = sel.lastChild; word.textContent = sel.title = "Done"; sel.classList.add("sm-end"); prop.append(sel); undo.add(() => { word.textContent = sel.title = "Select"; sel.classList.remove("sm-end"); }); }
+  if (id !== "create-pdf-form") { const b = el("button.btn.ghost.small.sm-more.sm-set", { type: "button", "aria-expanded": "false", onclick: () => { const v = box.classList.toggle("sm-fine"); b.setAttribute("aria-expanded", String(v)); b.textContent = v ? "Fewer choices" : "More choices"; } }, "More choices"); prop.append(b); undo.add(() => b.remove()); }
+  // On a phone a printed line is as high as a grain of rice, and a tap meets the one beside it. So the page comes closer first.
+  const near = () => { const stage = $(".ed-stage", box), pg = $(".pg", stage), more = $(".ed-nav [aria-label='Zoom in']", box); if (innerWidth > 640 || !pg) return; let n = 0; while (pg.offsetWidth < stage.clientWidth * 1.5 && n++ < 6) more.click(); if (n) stage.scrollLeft = 0; }, words = $("[data-t=edittext]", box); if (id === "edit-pdf" && words) { words.addEventListener("click", near); undo.add(() => words.removeEventListener("click", near)); }
+  if (!mo || !FEW[id]) return;
+  const keep = FEW[id].split(" "), redo = ur.lastChild, whole = el("button.tb.sm-fit", { type: "button", onclick: () => $(".ed-nav>.btn", box).click() }, el("span", {}, "Whole page"));
+  extra.classList.add("sm-pop"); extra.prepend(...were.filter((b) => b !== sel && b !== mo && !keep.includes(b.dataset.t))); extra.append(redo, whole);
+  const shut = () => { if (!extra.hidden) mo.click(); }, pick = (e) => { if (e.target.closest("button")) shut(); }, esc = (e) => { if (e.key === "Escape" && !extra.hidden) { e.stopPropagation(); shut(); mo.focus(); } };
+  const out = (e) => { if (!box.isConnected) return stop(); if (!extra.contains(e.target) && !mo.contains(e.target)) shut(); }, stop = () => { document.removeEventListener("pointerdown", out, true); box.removeEventListener("keydown", esc, true); extra.removeEventListener("click", pick); };
+  document.addEventListener("pointerdown", out, true); box.addEventListener("keydown", esc, true); extra.addEventListener("click", pick);
+  undo.add(() => { stop(); shut(); extra.classList.remove("sm-pop"); whole.remove(); ur.append(redo); });
+}
+const LESS = { more: "More", less: "Less" }, plain = (o, [q, , i]) => !i || String(o.val[q.id] ?? "") === String(q.def ?? (q.type === "check" ? false : q.type === "select" ? q.options[0][0] : ""));
+/** What is folded where: the first word finds the part, the second folds it. */
+const PARTS = [
+  [".ed-bar", editorBar],
+  [".ff-side", (n) => { const acts = $(":scope>.acts", n), next = acts.nextSibling; n.append(acts); undo.add(() => n.insertBefore(acts, next)); tuck([acts], (b) => acts.before(b)); }],
+  [".rd-side", (n) => tuck([$$(".ckl", n)[1]], (b) => $(".acts", n).before(b))],
+  [".vw", (n) => { const [a, f] = $$(":scope>.tools", n), stay = ["Previous page", "Page number", "Next page", "Zoom out", "Zoom in", "Reading view", "Print"]; tuck([...[...a.children].filter((x) => !stay.includes(says(x)) && (x.nodeName !== "SPAN" || x.className === "vwpct")), f], (b) => a.append(b), LESS); }],
+  [".brd", (n) => { const [a, c, z] = $$(":scope>.tools", n), stay = ["Pen", "Eraser", "Text", "Undo"]; tuck([...[...a.children].filter((x) => x.type !== "file" && !stay.includes(says(x))), ...[...c.children].slice(1), ...[...z.children].filter((x) => !["Zoom out", "Zoom in", "Save as", "PNG", "PDF", "Clear board"].includes(says(x)))], (b) => a.append(b), LESS); }],
+  [".scpair", (n) => {
+    const [a, l] = $$(":scope>.tools", n.parentNode), o = $$("#tool .step>.flds").at(-1); if (!l) return; tuck([...named(a, ["Find edges", "Whole picture", "Several papers", "Earlier", "Later"]), l], (b) => l.before(b));
+    if (o?.asks && !met.has(o)) { met.add(o); tuck(o.asks.map((r) => r[1]), (b) => o.before(b), { shown: !o.asks.every((r) => plain(o, r)) }); }
+  }],
+  [".cr-mm", (n) => tuck([n.parentNode], (b) => n.parentNode.before(b), { more: "Type the size to cut", less: "Hide the sizes" })],
+];
+let met = new WeakSet();
+const parts = () => { if (on) for (const [q, f] of PARTS) for (const n of $$("#tool " + q)) if (!met.has(n)) { met.add(n); try { f(n); } catch (e) { console.warn(e); } } };
+const watch = new MutationObserver(parts), windows = new MutationObserver((l) => { for (const m of l) for (const d of m.addedNodes) if (d.nodeName === "DIALOG") { const up = $(".sgt [data-m=upload]", d); if (up) up.textContent = "Picture"; } });
+/** Called by dress. */
+function rooms(v) { if (!v) { watch.disconnect(); windows.disconnect(); met = new WeakSet(); return; } const t = $("#tool"); if (t) watch.observe(t, { childList: true, subtree: true }); windows.observe(document.body, { childList: true }); parts(); }
+
 /** On or off. "Add to favourites" goes from the top of a tool to its foot. */
 export function dress(v) {
-  if (v === on) return; on = v; order(); if (!v) { for (const f of undo) f(); undo.clear(); return; }
+  if (v === on) return; on = v; order(); rooms(v); if (!v) { for (const f of undo) f(); undo.clear(); return; }
   every(); for (const b of $$(".out:not([hidden])")) if ($(":scope>.verdict", b)) result(b);
   const fav = $("#fav"), at = fav?.parentNode, foot = $(".prose"); if (fav && foot) { foot.after(fav); undo.add(() => at.append(fav)); }
 }

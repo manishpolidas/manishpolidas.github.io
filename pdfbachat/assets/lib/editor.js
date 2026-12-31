@@ -399,7 +399,7 @@ export function editor(v, cfg) {
     const tap = (l, t, f) => el("button.tb", { type: "button", "aria-label": l, title: l, onpointerdown: hold, onmousedown: hold, onclick: f }, t);
     const style = (patch) => { const o = get(editing); if (!o) return; const t = els.get(o.id).querySelector(".tx"), at = caret(t), s = t.innerText.replace(/\n$/, ""); ed.put(o.id, patch(o)); fill(get(o.id), t, s); setCaret(t, at); boxed(t); look(); follow(); };
     const num = el("output", { "aria-label": "Size" }), bold = tap("Bold", el("b", {}, "B"), () => style((o) => ({ bold: !o.bold }))), colour = el("input", { type: "color", "aria-label": "Colour", onpointerdown: hold, onmousedown: hold, oninput: () => { const id = editing || ed.sel; if (editing) style(() => ({ color: colour.value })); else if (id) ed.put(id, { color: colour.value }); }, onchange: () => !editing && ed.commit() });
-    const step = (d) => () => style((o) => ({ size: clamp(Math.round((o.size + d) * 2) / 2, 3, 400) })), row = el("div.ed-ty", { role: "group", "aria-label": "While typing" }, tap("Smaller", "−", step(-1)), num, tap("Larger", "+", step(1)), bold, colour, el("button.tb.ed-ok", { type: "button", onpointerdown: hold, onmousedown: hold, onclick: () => { stopEdit(); S.focus({ preventScroll: true }); } }, "Done"));
+    const step = (d) => () => style((o) => ({ size: clamp(Math.round((o.size + d) * 2) / 2, 3, 400) })), row = el("div.ed-ty", { role: "group", "aria-label": "While typing" }, tap("Smaller", "−", step(-1)), num, tap("Larger", "+", step(1)), bold, colour, el("button.tb.ed-ok", { type: "button", onpointerdown: hold, onmousedown: hold, onclick: () => { stopEdit(); const o = get(); if (o?.cov && ed.box.classList.contains("sm-ed")) setTimeout(() => !editing && ed.sel === o.id && free(), 160); S.focus({ preventScroll: true }); } }, "Done"));
     const look = () => { const o = get(editing); if (!o) return; num.textContent = String(Math.round(o.size * 10) / 10); bold.setAttribute("aria-pressed", String(!!o.bold)); colour.value = o.color; };
     /** The part of the screen that the keyboard leaves free. */
     const room = () => { if (!was) return; const h = Math.min(innerHeight, vv && vv.scale < 1.02 ? vv.height : innerHeight); ed.box.style.setProperty("--vis", Math.max(150, h - 4) + "px"); if (Math.abs(ed.box.getBoundingClientRect().top - (vv?.offsetTop || 0)) > 8) atTop(ed.box); follow(true); };
@@ -679,14 +679,14 @@ export function editor(v, cfg) {
 
   /* toolbar */
   const top = el("div.ed-bar", { role: "toolbar", "aria-label": "Tools" }), ph = el("p.ph"), pr = el("div.pr"), prop = el("div.ed-prop", {}, (by.head.append(ph), by.head), pr, by.voice), tb = {}, all = cfg.tools.concat(cfg.more || []);
-  const mk = (id) => (tb[id] = el("button.tb", { type: "button", "aria-pressed": "false", title: tools[id].name, onclick: () => (tools[id].open ? tools[id].open() : tools[id].how === "now" ? now(id) : ed.setTool(id)) }, icon(tools[id].icon || id), el("span", {}, tools[id].name)));
+  const mk = (id) => (tb[id] = el("button.tb", { type: "button", "aria-pressed": "false", "data-t": id, title: tools[id].name, onclick: () => (tools[id].open ? tools[id].open() : tools[id].how === "now" ? now(id) : ed.setTool(id)) }, icon(tools[id].icon || id), el("span", {}, tools[id].name)));
   const extra = el("div.ed-more", { hidden: true }, (cfg.more || []).map(mk));
   const moreB = cfg.more?.length && el("button.tb.mo", { type: "button", "aria-expanded": "false", onclick: () => { extra.hidden = !extra.hidden; moreB.setAttribute("aria-expanded", String(!extra.hidden)); moreB.lastChild.textContent = extra.hidden ? "More" : "Less"; } }, icon("more"), el("span", {}, "More"));
   const ub = el("button.tb", { type: "button", title: "Undo (Ctrl+Z)", onclick: () => ed.undo() }, icon("undo"), el("span", {}, "Undo")), rb = el("button.tb", { type: "button", title: "Redo (Ctrl+Y)", onclick: () => ed.redo() }, icon("redo"), el("span", {}, "Redo"));
   ub.setAttribute("aria-label", "Undo"); rb.setAttribute("aria-label", "Redo");
   top.append(el("div.ed-ts", {}, cfg.tools.map(mk), moreB || ""), typed.row, el("i.sp"), el("div.ed-ur", {}, ub, rb));
   const bar = () => { ub.disabled = hi === 0; rb.disabled = hi === hist.length - 1; for (const id of all) tb[id]?.setAttribute("aria-pressed", String(ed.tool === id)); S.dataset.tool = tools[ed.tool].how || ed.tool; };
-  ed.setTool = (id, keep) => { stopEdit(); const was = ed.tool; ed.tool = id; loose = null; if (!keep) ed.sel = null; if (cfg.more?.includes(id) && extra.hidden) moreB.click(); bar(); frame(); panel(); if (was !== id) refreshLines(); };
+  ed.setTool = (id, keep) => { stopEdit(); const was = ed.tool; ed.tool = id; loose = null; if (!keep) ed.sel = null; if (cfg.more?.includes(id) && extra.hidden && !extra.classList.contains("sm-pop")) moreB.click(); bar(); frame(); panel(); if (was !== id) refreshLines(); };
 
   /* the settings of the picked object, or of the tool in hand */
   function panel() {

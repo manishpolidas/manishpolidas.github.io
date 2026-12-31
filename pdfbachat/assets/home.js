@@ -132,11 +132,11 @@ const quiet = (fn) => (line = line.then(fn).catch((e) => console.warn(e)));
 
 /* ---------- What a paper looks like, and what might help ---------- */
 /** Tools that fit the ticked papers: for PDFs only what was seen in the file, for the rest the tools made for them. */
-let fitKey = "";
+let fitKey = ""; const SAY = { "unlock-pdf": "Take the lock off", "repair-pdf": "Try to repair it", "rotate-pdf": "Turn it the right way up" };
 async function fits() { // of: the papers this tool would get
   const ps = on(), box = $("#fits"), pdf = ps.filter((p) => p.k === "pdf"), tip = [], add = (id, why, of) => of.length && tip.push({ id, why, of });
   const saw = (t) => ps.filter((p) => p.tips?.includes(t)), pages = (l) => l.some((p) => p.pages > 1);
-  add("unlock-pdf", "Locked", saw("locked")); add("repair-pdf", "Did not open", saw("broken"));
+  add("unlock-pdf", W("Locked", "This paper is locked"), saw("locked")); add("repair-pdf", W("Did not open", "This paper did not open"), saw("broken"));
   const sc = saw("scan"), sw = saw("side"), up = saw("over"), big = pdf.filter((p) => p.f.size >= 5e6), join = ps.filter((p) => /pdf|pic/.test(p.k));
   add("ocr-pdf", pages(sc) ? "Page 1 looks like a scan" : "Looks like a scan", sc);
   add("rotate-pdf", sw.length ? "Sideways page" : "Upside-down page", sw.length ? sw.concat(up) : up);
@@ -148,12 +148,12 @@ async function fits() { // of: the papers this tool would get
   const pics = ps.filter((p) => p.k === "pic"); if (pics.length === 2) add("both-sides", "Front and back of a card", pics);
   add("watermark-pdf", "Say who this copy is for", pdf.filter((p) => /^card-copy/.test(p.f.name)));
   for (const p of ps) for (const id of FITS[p.k] || []) if (!tip.some((x) => x.id === id)) { const of = ps.filter((q) => takes(id, q.k)); tip.push({ id, of, why: id === "image-to-pdf" && of.length > 1 ? plural(of.length, "picture") + " in this order" : undefined }); }
-  const show = tip.slice(0, 4), key = JSON.stringify(show.map((x) => [x.id, x.why, x.of?.map((p) => p.key)])) + ps.length;
+  const show = tip.slice(0, 4), key = W("", "simple") + JSON.stringify(show.map((x) => [x.id, x.why, x.of?.map((p) => p.key)])) + ps.length;
   if (key === fitKey) return; fitKey = key;
   if (!show.length) { box.hidden = true; return box.replaceChildren(); }
   const ts = await names().catch(() => []); if (key !== fitKey) return;
   box.hidden = false; box.replaceChildren(el("b", {}, show[0].why ? "These may help" : "Made for these"), ...show.map((x) => {
-    const n = ts.find((t) => t.id === x.id)?.name || x.id, a = el("a", { href: base + x.id + "/", "data-t": x.id, "data-n": n }, el("span", {}, x.why && el("i.dk-why", {}, x.why + ": "), n, x.of.length < ps.length && el("small.dk-of", {}, x.of.length > 1 ? plural(x.of.length, x.of.every((p) => p.k === "pic") ? "picture" : "paper") : x.of[0].f.name)));
+    const n = ts.find((t) => t.id === x.id)?.name || x.id, a = el("a", { href: base + x.id + "/", "data-t": x.id, "data-n": n }, el("span", {}, x.why && el("i.dk-why", {}, x.why + W(": ", ". ")), W(n, SAY[x.id] || n), x.of.length < ps.length && el("small.dk-of", {}, x.of.length > 1 ? plural(x.of.length, x.of.every((p) => p.k === "pic") ? "picture" : "paper") : x.of[0].f.name)));
     a.only = x.of; return a;
   }));
 }

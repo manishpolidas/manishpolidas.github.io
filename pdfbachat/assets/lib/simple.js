@@ -2,12 +2,21 @@
 import { $, $$, el } from "./core.js";
 /** Options that stay in sight, because the tool is about them or they must be filled in. Fields for a file or a password, and a tick that starts with "I ", stay anyway. Everything else has a value that works and goes under "More choices". A new tool with a field that must be filled in has to be named here. */
 const ASK = {
-  "watermark-pdf": "kind text who why day", "both-sides": "line who why day", "convert-image": "to", "ocr-pdf": "lh lm", "resize-pdf": "size w h", "split-pdf": "mode n ranges mb level drop text", "split-pdf-in-half": "mode at rtl", "extract-pages": "pages", "n-up-pdf": "n",
+  "compress-pdf": "size unit", "compress-image": "kb", "watermark-pdf": "kind text who why day", "both-sides": "line who why day", "convert-image": "to", "ocr-pdf": "lh lm txt", "resize-pdf": "size w h", "split-pdf": "mode n ranges mb level drop text", "split-pdf-in-half": "mode at rtl", "extract-pages": "pages", "n-up-pdf": "n",
   "flip-pdf": "way", "qr-on-pdf": "text", "bates-numbering": "prefix start", "pdf-fingerprint": "want", "transcribe-audio": "model lang", "translate-pdf": "to other", "summarize-pdf": "lang", "flashcards-from-pdf": "lang", "handwriting-to-pdf": "mode lang", "dark-mode-pdf": "look",
   "mix-pdf": "rev", "booklet-pdf": "size bind sides", "header-footer": "h1 tl tc tr h2 bl bc br", "gst-filing-prep": "kind ref name first titles mb",
 };
 /** Here every option is what the page is for. */
 const WHOLE = new Set("pdf-metadata sanitize-pdf crop-pdf flatten-pdf overlay-pdf".split(" "));
+/** Tools that make a file smaller: the usual value of "mode". Whether a form asks for a size is the first question there, the other values stay under "More choices". */
+const SIZE = { "compress-pdf": "balanced", "compress-image": "quality" };
+/** What the part with the choices is called, where "Fill this in" says too little. */
+const HEAD = { "compress-pdf": "How small must it be?", "compress-image": "How small must it be?", "ocr-pdf": "Which language is it in?" };
+/** Buttons in everyday words: by the tool and the words they have elsewhere, or by the words alone. */
+const BUTTONS = {
+  "Compress PDF": "Make it smaller", Compress: "Make it smaller", "Make searchable": "Read the paper", "Convert to Word": "Turn it into Word", "Protect PDF": "Lock it", "Unlock PDF": "Take the lock off",
+  "image-to-pdf Choose files": "Choose photos", "image-to-pdf Make PDF": "Make one PDF",
+};
 let on = false; const undo = new Set(), done = new WeakSet(), folds = new Map();
 
 /* ---------- Options ---------- */
@@ -19,15 +28,32 @@ function fold(box) {
   if (WHOLE.has(id) || !rows.length) { const was = h2.textContent; h2.textContent = was.replace("Options", "Your choices"); return void undo.add(() => { h2.textContent = was; done.delete(box); }); }
   const b = el("button.btn.ghost.sm-more", { type: "button", "aria-expanded": "false", onclick: () => open(!f.open) }, name), f = { open: false, box, b, only: !read && rows.length === box.asks.length };
   const open = (v) => { f.open = v; box.classList.toggle("sm-shut", !v); last?.classList.toggle("sm-gone", !v); b.setAttribute("aria-expanded", String(v)); b.textContent = v ? "Fewer choices" : name; };
-  const kids = [...box.childNodes]; for (const r of rows) r[1].classList.add("sm-row"); rows[0][1].before(b); for (const r of box.asks) if (keep.includes(r[0].id) && b.compareDocumentPosition(r[1]) & 4) b.before(r[1]); const was = h2.textContent, only = f.only; h2.textContent = was.replace("Options", "Fill this in"); step.classList.toggle("sm-only-more", only); open(false);
+  const kids = [...box.childNodes]; for (const r of rows) r[1].classList.add("sm-row"); rows[0][1].before(b); for (const r of box.asks) if (keep.includes(r[0].id) && b.compareDocumentPosition(r[1]) & 4) b.before(r[1]); const was = h2.textContent, only = f.only; h2.textContent = was.replace("Options", HEAD[id] || "Fill this in"); const size = SIZE[id] && !read && sizes(box, SIZE[id]), lone = only ? lonely(step) : null; step.classList.toggle("sm-only-more", only); open(false);
   // A choice that is not the usual one is never out of sight.
   const usual = (o) => o.def ?? (o.type === "check" ? false : o.type === "select" ? o.options[0][0] : "");
-  f.look = () => { if (!f.open && ((last && !last.classList.contains("dk-none")) || rows.some(([o, r, i]) => i && !r.hidden && String(box.val[o.id] ?? "") !== String(usual(o))))) open(true); };
+  f.look = () => { if (!f.open && ((last && !last.classList.contains("dk-none")) || rows.some(([o, r, i]) => i && !r.hidden && !(o.id === "mode" && SIZE[id] && box.val.mode === "target") && String(box.val[o.id] ?? "") !== String(usual(o))))) open(true); };
   f.show = () => open(true); f.look(); folds.set(box, f);
-  undo.add(() => { for (const r of rows) r[1].classList.remove("sm-row"); b.remove(); if (kids.some((n, i) => box.childNodes[i] !== n)) box.append(...kids); h2.textContent = was; step.classList.remove("sm-only-more"); box.classList.remove("sm-shut"); last?.classList.remove("sm-gone"); done.delete(box); folds.delete(box); });
+  undo.add(() => { size?.(); lone?.(); for (const r of rows) r[1].classList.remove("sm-row"); b.remove(); if (kids.some((n, i) => box.childNodes[i] !== n)) box.append(...kids); h2.textContent = was; step.classList.remove("sm-only-more"); box.classList.remove("sm-shut"); last?.classList.remove("sm-gone"); done.delete(box); folds.delete(box); });
 }
-const every = () => { for (const b of $$("#tool .step>.flds")) if (b.asks) fold(b); };
-document.addEventListener("pb-flds", (e) => fold(e.detail));
+/** Two large answers in place of a list. They set the list, so everything else goes on as it does elsewhere. */
+function sizes(box, usual) {
+  const sel = box.asks.find((r) => r[0].id === "mode")[2], mine = box.asks.filter((r) => /^(size|unit|kb)$/.test(r[0].id)).map((r) => r[1]);
+  const one = (v, t, s) => el("label", {}, el("input", { type: "radio", name: "sm-size", value: v, onchange: () => { sel.value = v; sel.dispatchEvent(new Event("change", { bubbles: true })); if (v === "target") mine[0].scrollIntoView({ block: "center" }); } }), el("span", {}, el("b", {}, t), el("small", {}, s)));
+  const a = one(usual, "Any size, only smaller", "The usual choice."), b = one("target", "Not over a size that I type", "When a form says, for example, “up to 200 KB”."), set = el("fieldset.sm-pick", {}, el("legend.vh", {}, "How small must it be?"), a, b);
+  const show = () => { a.firstChild.checked = sel.value === usual; b.firstChild.checked = sel.value === "target"; }, eye = new MutationObserver(show);
+  box.prepend(set, ...mine); box.classList.toggle("sm-two", mine.length > 1); show(); sel.addEventListener("change", show); eye.observe(mine[0], { attributes: true, attributeFilter: ["hidden"] });
+  return () => { eye.disconnect(); sel.removeEventListener("change", show); set.remove(); box.classList.remove("sm-two"); box.append(...box.asks.map((r) => r[1])); };
+}
+/** "1." says that there is a 2. */
+function lonely(step) { const h = $$("#tool .step>h2").filter((x) => /^\d+\. /.test(x.textContent)); if (h.length !== 2 || h[1].parentNode !== step) return; const was = h[0].textContent; h[0].textContent = was.slice(3); return () => (h[0].textContent = was); }
+/** The words on a button, also when the tool writes them anew. */
+function button(b) {
+  if (!on || done.has(b)) return; done.add(b); const id = $("#tool").dataset.tool, get = (t) => BUTTONS[id + " " + t] || BUTTONS[t]; let was;
+  const say = () => { const t = b.textContent, n = get(t); if (n) { was = t; b.textContent = n; } }, eye = new MutationObserver(say); say(); eye.observe(b, { childList: true, characterData: true, subtree: true });
+  undo.add(() => { eye.disconnect(); done.delete(b); if (was && b.textContent === get(was)) b.textContent = was; });
+}
+const every = () => { for (const b of $$("#tool .step.run .btn,#tool .drop>.btn")) button(b); for (const b of $$("#tool .step>.flds")) if (b.asks) fold(b); };
+document.addEventListener("pb-flds", (e) => { if (on) every(); fold(e.detail); });
 document.addEventListener("pb-busy", () => { if (!on) return; every(); for (const f of folds.values()) f.look(); });
 // The page says that something is wrong with a choice: then the choices are there to see. A file that is broken or locked is no reason.
 document.addEventListener("pb-fail", ({ detail: e }) => { if (on && !e?.kind && (e?.name === "UserError" || e?.constructor?.name === "UserError")) for (const f of folds.values()) f.show(); });
@@ -98,6 +124,9 @@ const parts = () => { if (on) for (const [q, f] of PARTS) for (const n of $$("#t
 const watch = new MutationObserver(parts), windows = new MutationObserver((l) => { for (const m of l) for (const d of m.addedNodes) if (d.nodeName === "DIALOG") { const up = $(".sgt [data-m=upload]", d); if (up) up.textContent = "Picture"; } });
 /** Called by dress. */
 function rooms(v) { if (!v) { watch.disconnect(); windows.disconnect(); met = new WeakSet(); return; } const t = $("#tool"); if (t) watch.observe(t, { childList: true, subtree: true }); windows.observe(document.body, { childList: true }); parts(); }
+
+/** The answers of the search are under the field, and on a phone that is under the bar or the keyboard. So the field goes to the top of the screen with the first letter. */
+const q = ask && $("#q"); q?.addEventListener("input", () => { const l = $("#find .big"); if (on && q.value && l.getBoundingClientRect().top > 100) l.scrollIntoView({ block: "start" }); });
 
 /** On or off. "Add to favourites" goes from the top of a tool to its foot. */
 export function dress(v) {

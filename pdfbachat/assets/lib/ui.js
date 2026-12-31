@@ -186,7 +186,7 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
   const err = el("p.bad", { hidden: true, role: "alert" }), fixes = el("div.fx-list", { role: "alert" }), slow = el("div.small", { role: "status" }), strip = el("div.fx-strip"), here = { txt: slow };
   const lab = label || (multi ? "Choose files" : "Choose a file");
   const btn = el("button.btn", { type: "button", onclick: () => inp.click() }, lab);
-  const box = el("div.drop" + (small ? ".small" : ""), { onclick: (e) => { if (e.target === box) inp.click(); } }, inp, btn, el("p", {}, small ? "or drop them here" : [el("span.sm-x", {}, `or drop ${multi ? "them" : "it"} here, or paste. `), "Files stay on this device."]), slow, err, fixes);
+  const box = el("div.drop" + (small ? ".small" : ""), { onclick: (e) => { if (e.target === box) inp.click(); } }, inp, btn, el("p", {}, small ? "or drop them here" : [el("span.sm-x", {}, `or drop ${multi ? "them" : "it"} here, or paste.`), " Files stay on this device."]), slow, err, fixes);
   const ok = (f) => takesKind(accept, f), want = words(accept.replace(/, *\.hei[cf]\b/g, ""));
   const trail = () => { if (known) vers().then((V) => V?.line(api, !document.body.classList.contains("busy") ? [] : api.others ? api.others() : mine.map((x) => x.file), accept)); };
   let mine = []; // the files this page holds, for pages that do not say so themselves

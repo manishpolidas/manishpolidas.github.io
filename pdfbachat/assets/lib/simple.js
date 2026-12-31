@@ -2,27 +2,29 @@
 import { $, $$, el } from "./core.js";
 /** Options that stay in sight, because the tool is about them or they must be filled in. Fields for a file or a password, and a tick that starts with "I ", stay anyway. Everything else has a value that works and goes under "More choices". A new tool with a field that must be filled in has to be named here. */
 const ASK = {
-  "watermark-pdf": "kind text who why day", "both-sides": "who why day", "convert-image": "to", "ocr-pdf": "lh lm", "resize-pdf": "size w h", "split-pdf-in-half": "mode at", "extract-pages": "pages", "n-up-pdf": "n",
-  "flip-pdf": "way", "qr-on-pdf": "text", "bates-numbering": "pre", "pdf-fingerprint": "want", "transcribe-audio": "lang",
+  "watermark-pdf": "kind text who why day", "both-sides": "line who why day", "convert-image": "to", "ocr-pdf": "lh lm", "resize-pdf": "size w h", "split-pdf": "mode n ranges mb level drop text", "split-pdf-in-half": "mode at rtl", "extract-pages": "pages", "n-up-pdf": "n",
+  "flip-pdf": "way", "qr-on-pdf": "text", "bates-numbering": "prefix start", "pdf-fingerprint": "want", "transcribe-audio": "model lang", "translate-pdf": "to other", "summarize-pdf": "lang", "flashcards-from-pdf": "lang", "handwriting-to-pdf": "mode lang", "dark-mode-pdf": "look",
+  "mix-pdf": "rev", "booklet-pdf": "size bind sides", "header-footer": "h1 tl tc tr h2 bl bc br", "gst-filing-prep": "kind ref name first titles mb",
 };
 /** Here every option is what the page is for. */
-const WHOLE = new Set("pdf-metadata sanitize-pdf header-footer crop-pdf gst-filing-prep flatten-pdf overlay-pdf".split(" "));
+const WHOLE = new Set("pdf-metadata sanitize-pdf crop-pdf flatten-pdf overlay-pdf".split(" "));
 let on = false; const undo = new Set(), done = new WeakSet(), folds = new Map();
 
 /* ---------- Options ---------- */
-/** box: the fields made by fields() in ui.js. Only a part called "Options" is folded. Nothing is moved: the rows get a class, and one button stands before the first of them. */
+/** box: the fields made by fields() in ui.js. Only the parts called "Options", and "Reading the file" or "Scanned pages" (kit.js, about scans), are folded. The rows get a class and stay where they are, and one button stands before the first of them. What stays in sight goes before the button. */
 function fold(box) {
-  const step = box.closest?.(".step"), h2 = step && $("h2", step), id = $("#tool")?.dataset.tool; if (!on || done.has(box) || !h2 || box.parentNode !== step || !/^\d+\. Options$/.test(h2.textContent) || WHOLE.has(id)) return;
+  const step = box.closest?.(".step"), h2 = step && $("h2", step), id = $("#tool")?.dataset.tool; if (!on || done.has(box) || !h2 || box.parentNode !== step || !/^\d+\. (Options|Reading the file|Scanned pages)$/.test(h2.textContent)) return; const read = /Reading|Scanned/.test(h2.textContent), name = read ? "Choices for a scan" : "More choices";
   const keep = (ASK[id] || "").split(" "), must = ([o]) => keep.includes(o.id) || /^l_/.test(o.id) || /^(file|password)$/.test(o.type) || /^I /.test(o.label || "");
-  const rows = box.asks.filter((r) => !must(r) && r[1].parentNode === box), last = $(":scope>.dk-last", step); if (!rows.length) return; done.add(box);
-  const b = el("button.btn.ghost.sm-more", { type: "button", "aria-expanded": "false", onclick: () => open(!f.open) }, "More choices"), f = { open: false, box };
-  const open = (v) => { f.open = v; box.classList.toggle("sm-shut", !v); last?.classList.toggle("sm-gone", !v); b.setAttribute("aria-expanded", String(v)); b.textContent = v ? "Fewer choices" : "More choices"; };
-  for (const r of rows) r[1].classList.add("sm-row"); rows[0][1].before(b); const was = h2.textContent, only = box.asks.every((r) => rows.includes(r)); h2.textContent = was.replace("Options", "Fill this in"); step.classList.toggle("sm-only-more", only); open(false);
+  const rows = box.asks.filter((r) => !must(r) && r[1].parentNode === box), last = $(":scope>.dk-last", step); done.add(box);
+  if (WHOLE.has(id) || !rows.length) { const was = h2.textContent; h2.textContent = was.replace("Options", "Your choices"); return void undo.add(() => { h2.textContent = was; done.delete(box); }); }
+  const b = el("button.btn.ghost.sm-more", { type: "button", "aria-expanded": "false", onclick: () => open(!f.open) }, name), f = { open: false, box, b, only: !read && rows.length === box.asks.length };
+  const open = (v) => { f.open = v; box.classList.toggle("sm-shut", !v); last?.classList.toggle("sm-gone", !v); b.setAttribute("aria-expanded", String(v)); b.textContent = v ? "Fewer choices" : name; };
+  const kids = [...box.childNodes]; for (const r of rows) r[1].classList.add("sm-row"); rows[0][1].before(b); for (const r of box.asks) if (keep.includes(r[0].id) && b.compareDocumentPosition(r[1]) & 4) b.before(r[1]); const was = h2.textContent, only = f.only; h2.textContent = was.replace("Options", "Fill this in"); step.classList.toggle("sm-only-more", only); open(false);
   // A choice that is not the usual one is never out of sight.
   const usual = (o) => o.def ?? (o.type === "check" ? false : o.type === "select" ? o.options[0][0] : "");
   f.look = () => { if (!f.open && ((last && !last.classList.contains("dk-none")) || rows.some(([o, r, i]) => i && !r.hidden && String(box.val[o.id] ?? "") !== String(usual(o))))) open(true); };
   f.show = () => open(true); f.look(); folds.set(box, f);
-  undo.add(() => { for (const r of rows) r[1].classList.remove("sm-row"); b.remove(); h2.textContent = was; step.classList.remove("sm-only-more"); box.classList.remove("sm-shut"); last?.classList.remove("sm-gone"); done.delete(box); folds.delete(box); });
+  undo.add(() => { for (const r of rows) r[1].classList.remove("sm-row"); b.remove(); if (kids.some((n, i) => box.childNodes[i] !== n)) box.append(...kids); h2.textContent = was; step.classList.remove("sm-only-more"); box.classList.remove("sm-shut"); last?.classList.remove("sm-gone"); done.delete(box); folds.delete(box); });
 }
 const every = () => { for (const b of $$("#tool .step>.flds")) if (b.asks) fold(b); };
 document.addEventListener("pb-flds", (e) => fold(e.detail));
@@ -56,3 +58,17 @@ export function dress(v) {
   every(); for (const b of $$(".out:not([hidden])")) if ($(":scope>.verdict", b)) result(b);
   const fav = $("#fav"), at = fav?.parentNode, foot = $(".prose"); if (fav && foot) { foot.after(fav); undo.add(() => at.append(fav)); }
 }
+
+/* == forms and text pages == */
+/** "Language of the scan" is folded for a file that has words of its own. For a scan it decides whether the words come out right, so there it stands in sight. */
+const scans = new WeakMap(), scan = (file) => { if (!scans.has(file)) scans.set(file, look(file).catch(() => false)); return scans.get(file); };
+async function look(file) {
+  if (!/\.pdf$/i.test(file.name)) return false; const { openJs, readPage } = await import("./core.js"), d = await openJs(new Uint8Array(await file.arrayBuffer()));
+  try { for (let n = 1; n <= Math.min(3, d.numPages); n++) if ((await readPage(await d.getPage(n), { ocr: "off" })).needs) return true; return false; } finally { d.loadingTask?.destroy(); }
+}
+let turn = 0;
+document.addEventListener("pb-busy", async () => {
+  if (!on || ![...folds.keys()].some((b) => b.asks.some(([o]) => o.id === "langs"))) return; const me = ++turn, { filesOpen } = await import("./ui.js"); let is = false; for (const f of filesOpen()) if (await scan(f)) { is = true; break; }
+  if (me !== turn || !on) return;
+  for (const [box, f] of folds) { const r = box.asks.find(([o]) => o.id === "langs"); if (!r) continue; if (r[1].classList.contains("sm-row") !== is) continue; r[1].classList.toggle("sm-row", !is); is ? f.b.before(r[1]) : f.b.after(r[1]); if (is) box.closest(".step").classList.remove("sm-only-more"); else if (f.only) box.closest(".step").classList.add("sm-only-more"); }
+});

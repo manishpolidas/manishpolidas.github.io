@@ -265,3 +265,12 @@ gmail wont send my attachment	compress-pdf
 ऑडियो को टेक्स्ट	transcribe-audio
 سجل صوتي الى نص	transcribe-audio
 تسجيل صوتي	transcribe-audio
+# Fifth set, for the ready recipes and their links
+share workflow	workflow
+share a workflow	workflow
+recipes	workflow
+recipe link	workflow
+ready made recipes	workflow
+automation	workflow
+automate pdf work	workflow
+workflow templates	workflow

@@ -1,4 +1,5 @@
 // Saved steps: the recipes of the Workflow page, kept in this browser, and their buttons on the home desk. Look: steps.css.
+// Recipes that are passed on: recipe.js. The ready ones: recipes.js.
 // The recipes stay as they always were, under pb-recipes: {name: [[tool, {choices}], ...]}. A step with a condition: see the end of only.js. What is not shown on the desk and what ran last is kept beside them, under pb-steps: {hide: [names], last: {name: time}, pin: [names that come first]}.
 import { $, el, plural } from "./core.js";
 import { lacks, pack, unpack, withOnly } from "./only.js";

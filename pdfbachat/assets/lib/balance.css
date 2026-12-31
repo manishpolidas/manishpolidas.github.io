@@ -4,7 +4,7 @@
 .bal.good .bal-say:before{content:"✓ ";color:var(--green)}.bal-facts{margin:8px 0 0;font-size:16px;max-width:760px}.bal-true{margin:8px 0 0;max-width:760px;font-size:15px}.bal .acts{margin:14px 0 0}.bal-kinds{margin:10px 0 0}
 .bal .btn.small{min-height:44px;height:auto;padding-block:8px;white-space:normal}
 .bal-body{display:grid;gap:16px;margin-top:18px;padding-top:18px;border-top:1px solid var(--rule);scroll-margin-top:8px}.bal-body[hidden]{display:none}.bal-body>*{min-width:0}
-.bal h3{margin:0;font-size:19px}.bal-desc{margin:4px 0 0;overflow-wrap:anywhere}.bal-desc:empty{display:none}
+.bal h3{margin:0;font-size:var(--t3)}.bal-desc{margin:4px 0 0;overflow-wrap:anywhere}.bal-desc:empty{display:none}
 .bal-sum{margin:12px 0 0;padding:14px 16px;width:fit-content;max-width:100%;min-width:min(330px,100%);background:var(--face);border-radius:var(--br);font-size:20px;line-height:1.5;font-variant-numeric:tabular-nums}
 .bal-sum div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px}.bal-sum dd{margin:0 0 0 auto;font-weight:600;white-space:nowrap}.bal-sum .bal-end{border-top:2px solid currentColor;margin-top:4px;padding-top:4px}.bal-sum .bal-end dd{font-weight:800}.bal-sum .bal-no dd{font-weight:800;color:var(--red)}.bal-sum p{margin:2px 0 0;text-align:end;font-weight:700;color:var(--red);font-size:17px}
 .bal-may{margin:14px 0 0;padding-inline-start:20px;font-size:17px;max-width:620px}.bal-may li{margin:6px 0}.bal-may li:first-child{font-weight:700}.bal-seen{margin:12px 0 0;font-weight:700;color:var(--green)}

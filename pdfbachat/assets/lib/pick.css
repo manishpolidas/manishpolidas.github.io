@@ -1,5 +1,5 @@
 /* "Pick pages" (pick.js): the button beside a field for page numbers, and the pictures to tap. Under the field on a wide screen, the whole screen on a phone. */
-.pk-in{display:flex;flex-wrap:wrap;gap:8px;min-width:0}.pk-in>input{flex:1 1 130px;width:auto;min-width:0}.pk-in>.btn{flex:none;min-height:46px}.pk-in>.bad{flex-basis:100%;margin:0}
+.pk-in{display:flex;flex-wrap:wrap;gap:8px;min-width:0}.pk-in>input{flex:1 1 130px;width:auto;min-width:0}.pk-in>.btn{flex:none;min-height:var(--h2)}.pk-in>.bad{flex-basis:100%;margin:0}
 .pk{grid-column:1/-1;margin:6px 0 4px;padding:16px;border-radius:var(--br);background:var(--bg);color:var(--ink);scroll-margin:16px 0 110px;min-width:0}.pk p{margin:0}
 .pk-head h3{margin:0;font-size:20px;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pk-head p{margin-top:5px;overflow-wrap:anywhere}.pk p:empty{display:none}.pk-short{font-size:15px;font-weight:600;color:var(--warn)}
 .pk-to{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.pk-to[hidden]{display:none}.pk-to label{font-weight:600}.pk-to input{width:90px;min-height:44px}.pk-to .btn{min-height:44px}.pk-miss{font-weight:600;color:var(--red)}.pk-miss:empty{display:none}

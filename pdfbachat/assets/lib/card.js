@@ -132,8 +132,8 @@ const card = { mount(root) {
   for (const i of f.box.querySelectorAll("input[type=text]")) i.maxLength = 80;
   const dz = dropzone({ accept: "image/*,.pdf", multi: true, label: "Choose photos", onfiles: take }), page = el("canvas.cd-page", { role: "img" }), say = el("p.small", { role: "status" }), go = button("Make PDF", make, "", { disabled: true });
   const video = el("video", { playsinline: true, muted: true, autoplay: true, "aria-label": "Camera picture" }), camSay = el("b", { role: "status" }), cam = el("div.cd-cam", { hidden: true }, camSay, el("div.cd-view", {}, video, el("i")), el("p.acts", {}, button("Take photo", shoot, ""), button("Close camera", closeCam, ".ghost")));
-  const proof = el("section.step", { hidden: true }, el("h2", {}, "3. Check the page"), page, say);
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Photos of the card"), el("p.small", {}, "Add the front, then the back. You can pick both at once. A plain table in a different colour helps us find the edges."), dz.box, m.box, cam, el("div.cd-pair", {}, slots)), el("section.step", {}, el("h2", {}, "2. Options"), f.box), proof, el("section.step.run", {}, el("p.acts", {}, go), work.box)), res);
+  const proof = el("section.step.pv-at", { hidden: true }, el("h2", {}, "3. Check the page"), page, say);
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Photos of the card"), el("p.small", {}, "Add the front, then the back. You can pick both at once. A plain table in a different colour helps us find the edges."), dz.box, m.box, cam, el("div.cd-pair", {}, slots)), el("div.pv-two", {}, el("section.step", {}, el("h2", {}, "2. Options"), f.box), proof), el("section.step.run", {}, el("p.acts", {}, go), work.box)), res);
 
   /* Adding a side */
   const size = () => { try { return sizeOf(f.val); } catch { return ID1; } };

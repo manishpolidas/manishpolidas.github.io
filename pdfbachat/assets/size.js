@@ -15,6 +15,7 @@
       if (r.type === 4 || r.type === 12) { walk(r.cssRules); continue; }
       if (r.type !== 1 || PAPER.test(r.selectorText) || r.selectorText.startsWith("html[data-size")) continue;
       const st = r.style, sel = r.selectorText;
+      if (sel === ":root") for (const p of ["--t1", "--t2", "--t3", "--t4", "--t5", "--t6", "--h1", "--h2", "--h3"]) add(st, p, px(t)); // the scale in site.css
       if (/px/.test(st.getPropertyValue("font-size"))) add(st, "font-size", words); else if (/px.*var\(/.test(st.getPropertyValue("font"))) add(st, "font", px(t));
       if (near(st, "line-height", 16, 60)) add(st, "line-height", px(t));
       if (near(st, "min-height", 22, 100)) add(st, "min-height", px(t));

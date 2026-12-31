@@ -1,6 +1,6 @@
 /* Is this file for this person? Fields and files left, the proof right; one column on a phone (recipient.js) */
 .whx .step>h2:focus{outline:0}.whx [dir=auto]{overflow-wrap:anywhere}.whx p{margin:10px 0 0}.whx .drop p{margin:10px 0 0}.whx .drop:not(.small){padding-block:18px}.whx .te-first{text-align:start}.whx .btn.small,.whx .ib{min-height:44px}.whx .ib{width:44px}
-.whx-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;margin-top:12px}.whx-f label{grid-column:1/-1;font-weight:700;font-size:17px}.whx-f input{height:52px;font-size:19px}.whx-f .ib{height:52px}.whx-f:has(.ib[hidden]) input{grid-column:1/-1}
+.whx-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;margin-top:12px}.whx-f label{grid-column:1/-1;font-weight:700;font-size:17px}.whx-f input{height:52px;font-size:var(--t3)}.whx-f .ib{height:52px}.whx-f:has(.ib[hidden]) input{grid-column:1/-1}
 /* Every state has a sign and a word. None of them is green. */
 .whx-s{flex:none;display:inline-grid;place-items:center;width:1.5em;height:1.5em;border:2px solid currentColor;border-radius:50%;font-style:normal;font-weight:800;line-height:1;color:var(--ink)}.whx-s.no{color:var(--red)}.whx-s.near,.whx-s.ask{color:var(--warn)}.whx-s.yes{color:var(--acc)}
 .whx-big{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:24px;font-weight:800;line-height:1.2}.whx-big p{margin:0;padding-top:.15em}.whx-file{font-weight:700;font-size:17px}

@@ -1,13 +1,13 @@
 // Built by _src/build.mjs. Each version of the site has a store of its own, and only files with the right fingerprint go in, so old and new parts never mix. Engines and fonts have one store for all versions.
 // Pages: network first, saved copy when nothing answers. Scripts and styles: from the store of the version the page belongs to. The third store holds notes: which tools were made ready, and which open page has another version than this one.
-const V="30db676a",NO=282,DAY="2026-12-31",C="pdfbachat-"+V,VEN="pdfbachat-engines-1",NOTE="pdfbachat-engines-0",B="/pdfbachat/",LIST="d4bfc25bb2a5",HEX=/^pdfbachat-([0-9a-f]{8})$/;
+const V="002b701e",NO=283,DAY="2026-12-31",C="pdfbachat-"+V,VEN="pdfbachat-engines-1",NOTE="pdfbachat-engines-0",B="/pdfbachat/",LIST="7ed6b6acf0ab",HEX=/^pdfbachat-([0-9a-f]{8})$/;
 const isVen=p=>/^assets\/(vendor|fonts)\//.test(p),at=(n,p)=>caches.match(B+p,{cacheName:n,ignoreVary:true}),json=async(n,p,d)=>{try{const r=await at(n,p);return r?await r.json():d}catch{return d}};
 const put=async(n,p,b,t)=>(await caches.open(n)).put(B+p,new Response(b,{headers:{"content-type":t||"","content-length":String(b.byteLength)}}));
 const hash=async b=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",b))].slice(0,6).map(x=>x.toString(16).padStart(2,"0")).join("");
 const verOf=t=>/app\.js\?v=([0-9a-f]{8})/.exec(t)?.[1],right=async(b,h)=>h?await hash(b)===h:verOf(new TextDecoder().decode(b))===V;
 // Gives up when no answer has begun after a while: some networks say nothing at all.
 const net=(r,o={},ms=20000)=>{const a=new AbortController,t=setTimeout(()=>a.abort(),ms);return fetch(r,{...o,signal:a.signal}).finally(()=>clearTimeout(t))};
-async function got(p,h){for(const cache of["default","reload"]){const x=await net(B+p+(h&&/^assets\/(all\.css|app\.js|size\.js|strong\.js)$/.test(p)?"?v="+V:""),{cache});if(!x.ok)throw new Error(p+" "+x.status);const b=await x.arrayBuffer();if(await right(b,h))return[b,x.headers.get("content-type")]}throw new Error(p+" is of another version")}
+async function got(p,h){for(const cache of["default","reload"]){const x=await net(B+p+(h&&/^assets\/(all\.css|app\.js|size\.js|strong\.js|lib\/stamps\.css)$/.test(p)?"?v="+V:""),{cache});if(!x.ok)throw new Error(p+" "+x.status);const b=await x.arrayBuffer();if(await right(b,h))return[b,x.headers.get("content-type")]}throw new Error(p+" is of another version")}
 let M;const list=()=>M||=(async()=>{let m=await json(C,"offline.json");if(!m){const[b,t]=await got("offline.json",LIST);await put(C,"offline.json",b,t);m=JSON.parse(new TextDecoder().decode(b))}m.by=new Map(m.files.map(f=>[f[0],f[1]]));return m})().catch(e=>{M=null;throw e});
 /* Which page has which version. A page that is not listed has this one. */
 let T;const tabs=()=>T||=json(NOTE,"offline-tabs",{}),keep=t=>put(NOTE,"offline-tabs",new TextEncoder().encode(JSON.stringify(t)),"application/json").catch(()=>{}); // with no room left the note stays in memory, and the page still opens
@@ -17,7 +17,8 @@ self.addEventListener("install",e=>e.waitUntil((async()=>{
 const m=await list(),want=new Map,add=(p,h)=>want.set(p,h);for(const i of m.core)add(m.files[i][0],m.files[i][1]);
 if(await caches.has(NOTE))for(const r of await(await caches.open(NOTE)).keys()){if(!r.url.includes("/offline-ready/"))continue;const n=await json(NOTE,new URL(r.url).pathname.slice(B.length)),t=n&&m.tools[n.id];if(!t)continue;
 for(const i of[...m.base,...m.pdf,...t.parts])add(m.files[i][0],m.files[i][1]);for(const p of n.more)if(m.by.has(p))add(p,m.by.get(p));add(n.page,"")}
-const olds=(await caches.keys()).filter(k=>HEX.test(k)&&k!==C),q=[...want];
+const olds=(await caches.keys()).filter(k=>HEX.test(k)&&k!==C),own="assets/lib/stamps.css";for(const o of olds)if(m.by.has(own)&&await at(o,own))add(own,m.by.get(own)); // the theme in a file of its own goes along if it was used
+const q=[...want];
 await Promise.all(Array.from({length:6},async()=>{while(q.length){const[p,h]=q.shift(),n=isVen(p)?VEN:C,had=await at(n,p);if(had&&(n===C||await hash(await had.arrayBuffer())===h))continue;let ok=false;
 if(h&&n===C)for(const o of olds){const r=await at(o,p);if(!r)continue;const b=await r.arrayBuffer();if(await hash(b)===h){await put(C,p,b,r.headers.get("content-type"));ok=true;break}}
 if(!ok){const x=await got(p,h).catch(e=>{if(!h&&e.message===p+" 404")return;q.length=0;throw e});if(x)await put(n,p,...x)} /* a page that is gone must not hold up every later version */}}));

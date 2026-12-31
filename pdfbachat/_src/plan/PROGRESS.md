@@ -73,6 +73,7 @@ Rules: our own code only, no outside service, no other PDF site named, no pull r
 - Arabic scans with shadow, noise or tilt are read: on a page with few lines the grain of the paper is no longer taken for ink (words.js), and words stand level in the finished PDF (langs.js).
 - Asked for by the owner on 30 December after a new review: one Privacy page (what leaves, what is kept now, permissions, limits, how to check), groups and an own reminder period in My papers, conditions ("Only if") on the steps of a workflow. No new tools, 153 as before.
 - 31 December: repairs after the design review. One name for each tool, search in everyday words, papers carried by the header links, preview beside the options, one set of sizes, clear result and leaving states, amounts read safely, drafts in invoice and upload pack, Edit and Sign on phones, whiteboard and resume. No new tools.
+- 31 December: a seventh look, Stamp sheet, light and dark (assets/lib/stamps.css, loaded only when it is chosen), with a small New label on its tile. The six older looks are unchanged.
 - PAUSED by the owner on 30 December: start no new ideas until they say so. Still open: 163, 197, 52, 169, 186 and the later rounds.
 - 29 Dec 2026: the owner wants a new name (Foldzi, Papoodle, Fixapage, Foldadoc, Docmuffin were offered, .com free that day) and an international market. No choice yet. New designs must work in every country.
 - Rounds 7 to 12: designer notes in notes/.

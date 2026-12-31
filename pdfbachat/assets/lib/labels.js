@@ -4,7 +4,7 @@
 import { L, el, out, savePdf, openLib, download, inIndia, paperHere, tick, plural, uid, UserError } from "./core.js";
 import { dropzone, fields, meter, results, busy, dialog } from "./ui.js";
 import { button, choice } from "./kit.js";
-import { dot } from "./repeat.js";
+import { numberOf } from "./amount.js";
 import { FONT, TALL, HINDI, clean, cut, start, needHindi, plain, wide, lacks, gridOf, paint, makePdf } from "./cert.js";
 
 const KEY = "pb-labels", SHOP = "pb-pos", ROWS = 3000, MOST = 10000, MM = 72 / 25.4, INK = "#111111", { min, max, ceil, floor, round } = Math, clamp = (v, a, b) => min(b, max(a, v));
@@ -19,7 +19,7 @@ const BARE = /^\p{Nd}[\p{Nd},]*(?:\.\p{Nd}+)?\s*(?:\/-?)?(?:\s*(?:\/|per )\s*[\p
 const rupee = (t, on) => (on && BARE.test(t) ? "₹" + t : t);
 /** The same price written in two ways is one price. */
 const same = (t) => { t = clean(t).toLowerCase(); return money(t) ? t.replace(/[^\p{Nd}.]/gu, "").replace(/^\.+/, "").replace(/(\.\p{Nd}*?)0+$/u, "$1").replace(/\.$/, "") : t; };
-const value = (t) => { const m = /\p{Nd}[\p{Nd},]*(?:\.\p{Nd}+)?/u.exec(clean(t)); return m && money(t) ? +dot(/\p{Nd}[\p{Nd}.,]*/u.exec(clean(t))[0]) : NaN; };
+const value = (t) => (money(t) ? numberOf(clean(t), { cur: "any" }) ?? NaN : NaN);
 /** A price that Shop billing keeps as a number. It shows 12.5 as 12.50, and so do we. */
 const saved = (n) => { const s = String(n ?? ""); return /^\d+\.\d$/.test(s) ? s + "0" : s; };
 

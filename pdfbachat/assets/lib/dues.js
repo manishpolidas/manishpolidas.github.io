@@ -8,6 +8,7 @@ import { field, meter, results, dialog, toast, busy } from "./ui.js";
 import { button, paperPick, BASE } from "./kit.js";
 import { wordsOver, allow } from "./unseen.js";
 import { purse, recount, currencies, usual, known } from "./currency.js";
+import { amount } from "./amount.js";
 
 export const REMIND = 20;
 const KEY = "pb-dues", APP = "pb-dues", MAX = 1e11, SHOW = 100, ROWS = 30, wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -18,13 +19,11 @@ export const [ID, WHO, DATE, SORT, PAISE, NOTE, FIX] = [0, 1, 2, 3, 4, 5, 6]; //
 /* ---------- Money, dates and names ---------- */
 /** What was typed -> {n: paise} or {bad: why}. Nothing is guessed: odd commas and a third decimal are asked about. */
 export function money(s) {
-  s = String(s ?? "").normalize("NFKC").replace(/[०-९]/g, (c) => c.charCodeAt(0) - 0x966).trim().replace(/^(₹|rs\.?|inr)\s*/i, "").replace(/\s*(\/-|\/=|rs\.?|₹|rupees?)$/i, "");
-  if (!s) return { bad: "Type the amount." }; if (/^[-−–]/.test(s)) return { bad: "Type the amount without a minus sign." };
-  const m = /^([\d,]*)(?:\.(\d*))?$/.exec(s); if (!m || !/\d/.test(s)) return { bad: "Type the amount in numbers, such as 250 or 99.50." };
-  if (m[1].includes(",") && !/^\d{1,3}(,\d{2,3})*,\d{3}$/.test(m[1])) return { bad: "Check the comma in the amount. Use a dot for paise, such as 99.50." };
-  if ((m[2] || "").length > 2) return { bad: "Paise can have only two digits after the dot." };
-  const r = m[1].replace(/,/g, "").replace(/^0+(?=\d)/, ""); if (r.length > 9) return { bad: "That amount is too large for one entry." };
-  const n = +(r || 0) * 100 + +(m[2] || "").padEnd(2, "0"); return n > 0 ? { n } : { bad: "The amount should be more than zero." };
+  const t = String(s ?? "").trim(), a = amount(t), only = t.replace(/[^\d,.]/g, ""); if (a.empty) return { bad: "Type the amount." }; if (/^[^\d.,]*[-−–]\s*[\d.,]/.test(t)) return { bad: "Type the amount without a minus sign." };
+  if (a.bad && !/^[\d.]*,[\d.,]*$/.test(t)) return { bad: "Type the amount in numbers, such as 250 or 99.50." };
+  if (a.bad || /^[^.,]*,\d{0,2}$/.test(only)) return { bad: "Check the comma in the amount. Use a dot for paise, such as 99.50." };
+  const [r, q = ""] = a.text.split("."); if (q.length > 2) return { bad: "Paise can have only two digits after the dot." }; if (r.length > 9) return { bad: "That amount is too large for one entry." };
+  const n = +r * 100 + +q.padEnd(2, "0"); return n > 0 ? { n } : { bad: "The amount should be more than zero." };
 }
 const parts = (p) => { p = Math.abs(p); return [Math.floor(p / 100).toLocaleString("en-IN"), String(p % 100).padStart(2, "0")]; };
 export const inr = (p) => { const [r, q] = parts(p); return "₹" + r + (q === "00" ? "" : "." + q); }, plain = (p) => (p < 0 ? "-" : "") + parts(p).join(".");

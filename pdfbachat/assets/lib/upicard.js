@@ -3,6 +3,7 @@
 // One card is drawn once by the code of Certificates for a class (cert.js) and then placed on the sheet. The code itself is squares, black on white, with four squares of empty paper on every side.
 import { L, FAM, el, out, savePdf, download, toBytes, UserError } from "./core.js";
 import { fields, meter, results, busy } from "./ui.js";
+import { amount as readAmount } from "./amount.js";
 import { choice, button } from "./kit.js";
 import { FONT, TALL, RTL, HINDI, clean, start, needHindi, plain, wide, lacks, paint, makePdf, safe } from "./cert.js";
 
@@ -24,8 +25,8 @@ function nameBad(t) {
 }
 /** "1,250.5" -> {am: "1250.50", show: "₹1,250.50"}, or {bad}. Only text is handled, so no paisa can get lost in a sum. */
 function amount(t) {
-  t = t.trim().replace(/^₹\s*/, ""); if (!t) return { bad: "Type the amount, such as 20." }; const m = t.match(/^(\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3})(?:\.(\d{1,2}))?$/); if (!m) return { bad: /\.\d{3,}$/.test(t) ? "Paise have two digits, such as 20.50." : "Type the amount in digits only, such as 20 or 20.50." };
-  const r = m[1].replace(/,/g, "").replace(/^0+(?=\d)/, ""), p = (m[2] || "").padEnd(2, "0"); if (!+r && !+p) return { bad: "The amount must be more than 0." }; if (r.length > 7) return { bad: "This amount is too large for a card. Check it." }; return { am: `${r}.${p}`, show: "₹" + r.replace(/(\d)(?=(\d\d)+\d$)/g, "$1,") + (+p ? "." + p : "") };
+  const a = readAmount(t); if (a.empty) return { bad: "Type the amount, such as 20." }; const [r, q = ""] = (a.text || "").split("."); if (a.text && q.length > 2) return { bad: "Paise have two digits, such as 20.50." }; if (a.bad || /^[^.,]*,\d{0,2}$/.test(t.replace(/[^\d.,]/g, ""))) return { bad: "Type the amount in digits only, such as 20 or 20.50." };
+  const p = q.padEnd(2, "0"); if (!+r && !+p) return { bad: "The amount must be more than 0." }; if (r.length > 7) return { bad: "This amount is too large for a card. Check it." }; return { am: `${r}.${p}`, show: "₹" + r.replace(/(\d)(?=(\d\d)+\d$)/g, "$1,") + (+p ? "." + p : "") };
 }
 /** The link inside the code, written the way the invoice and the bill write theirs. */
 const linkOf = ({ id, name, am }) => `upi://pay?pa=${id}&pn=${encodeURIComponent(name)}${am ? `&am=${am}` : ""}&cu=INR`;

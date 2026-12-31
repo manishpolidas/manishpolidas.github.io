@@ -2,13 +2,18 @@
 // Part of the GST invoice page (business.js), which lends its business details, customers, tax sums and saving. Challans are kept beside the invoices as "chal", which is only there once one was made.
 import { el, out, esc, plural, tick, uid, UserError } from "./core.js";
 import { fields, results, meter, busy, dialog } from "./ui.js";
-import { dot, nextNo, taken } from "./repeat.js"; // what is exported besides NAME, fits and challans is for order.js
+import { nextNo, taken } from "./repeat.js"; // what is exported besides NAME, fits and challans is for order.js
+import { numberOf, watch } from "./amount.js";
 
 export const NAME = "Delivery challan";
 const COPIES = ["Copy for the receiver", "Copy for the transporter", "Copy for us"], BILLS = /^(Tax invoice|Bill of supply|Export invoice)$/, WHY = ["Sale", "Job work", "On approval", "Return", "Other"];
 export const real = (d) => /^\d{4}-\d\d-\d\d$/.test(d || "") && !isNaN(Date.parse(d)), str = (v) => (v == null ? "" : String(v)), low = (v) => str(v).trim().toLowerCase();
 /** What was typed as a number. NaN when it is not one, so that "12 boxes" is asked about and never read as 12. */
-export const num = (v) => { const t = dot(v); return /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; }, val0 = (v) => num(v) || 0;
+export const num = (v) => numberOf(v) ?? NaN, val0 = (v) => num(v) || 0;
+/** A discount, which may be typed with its sign. */
+const PC = { cur: "", unit: "%" }, pct = (v) => numberOf(v, PC) ?? NaN;
+/** Marks a number box of an item that cannot be read. l: its label, n: the box. */
+export const marked = (l, n, how = {}, ok) => { watch(l, n, how, ok).look(true); return l; };
 export const fits = (l) => Array.isArray(l) && l.every((c) => c && typeof c === "object" && typeof c.no === "string" && real(c.date) && Array.isArray(c.items) && c.items.every((i) => i && typeof i === "object"));
 
 /* ---------- The paper ---------- */
@@ -77,15 +82,15 @@ export function challans(k) {
     id === "date" || id === "val" ? draw() : paint();
   }
   const tax = (A, v) => ({ ...k.optOf(A, { kind: A.gstin ? NAME : "Bill of supply", pos: v.pos, inc: v.inc, round: false }) });
-  const usable = () => its.filter((i) => i.name.trim()), clean = (i) => ({ name: i.name.trim(), hsn: i.hsn.trim(), qty: val0(i.qty), unit: i.unit.trim(), price: val0(i.price), disc: val0(i.disc), rate: +i.rate });
+  const usable = () => its.filter((i) => i.name.trim()), clean = (i) => ({ name: i.name.trim(), hsn: i.hsn.trim(), qty: val0(i.qty), unit: i.unit.trim(), price: val0(i.price), disc: pct(i.disc) || 0, rate: +i.rate });
   /** One card is open at a time; the others are one line each. */
   function draw() {
     const v = vals(), A = k.seller(), rs = k.ratesFor(v.date);
     ul.replaceChildren(...its.map((it, i) => {
       const off = el("button.ib", { type: "button", "aria-label": `Remove item ${i + 1}`, disabled: its.length < 2, onclick: () => { const [x] = its.splice(i, 1); cur = -1; draw(); tell(saidBox, `“${x.name.trim() || "Item " + (i + 1)}” removed.`, { label: "Put it back", run: () => { its.splice(i, 0, x); tell(saidBox); show(i, 0); } }); (ul.children[Math.min(i, its.length - 1)].querySelector("button") || head).focus({ preventScroll: true }); } }, "×");
-      const line = () => it.name.trim() ? `${str(it.qty).trim()} ${it.unit}`.trim() + (v.val && it.price.trim() ? `, ₹${inr(val0(it.price))} each` : "") : "";
+      const line = () => it.name.trim() ? `${str(it.qty).trim()} ${it.unit}`.trim() + (v.val && it.price.trim() ? (isNaN(num(it.price)) ? `, ${it.price.trim()}` : `, ₹${inr(num(it.price))} each`) : "") : "";
       if (i !== cur) return el("li", {}, el("button.ch-line", { type: "button", "aria-expanded": "false", onclick: () => show(i, 0) }, el("b", {}, it.name.trim() || `Item ${i + 1}`), el("small", {}, line() || "Not filled in")), off);
-      const c = (key, lab, n) => { const x = el("input", { type: "text", value: it[key], autocomplete: "off", inputmode: n ? "decimal" : null, "data-k": key, "aria-label": `${lab}, item ${i + 1}`, oninput: () => { it[key] = x.value; paint(); } }); return el("label", {}, el("span", {}, lab), x); };
+      const c = (key, lab, n) => { const x = el("input", { type: "text", value: it[key], autocomplete: "off", inputmode: n ? "decimal" : null, "data-k": key, "aria-label": `${lab}, item ${i + 1}`, oninput: () => { it[key] = x.value; paint(); } }), l = el("label", {}, el("span", {}, lab), x); return n ? marked(l, x, key === "disc" ? PC : {}, (v) => key === "disc" && v > 100 && "A discount can be at most 100%.") : l; };
       const opts = rs.includes(+it.rate) ? rs : [it.rate, ...rs], rate = el("select", { "data-k": "rate", "aria-label": `GST rate, item ${i + 1}`, onchange: () => { it.rate = +rate.value; paint(); } }, opts.map((r) => el("option", { value: String(r), selected: +r === +it.rate }, r + "%" + (rs.includes(+r) ? "" : ", old"))));
       return el("li.now", {}, el("div.ch-c", {}, c("name", "Item"), c("qty", "Quantity", 1), c("unit", "Unit"), v.val && c("price", "Rate", 1), v.val && c("disc", "Discount %", 1), v.val && c("hsn", "HSN or SAC"), v.val && A.gstin && el("label", {}, el("span", {}, "GST %"), rate)), off);
     })); paint();
@@ -106,11 +111,11 @@ ${lines.length ? `<p><b>${plural(lines.length, "item")}. Total quantity: ${Objec
   function paint() {
     if (!shown) return; if (!working) m.done(); const v = vals(), A = k.seller(), use = usable().map(clean), o = tax(A, v), { t } = k.tally(use, o);
     if (A.logo !== pic) { if (picUrl) URL.revokeObjectURL(picUrl); pic = A.logo; picUrl = pic ? URL.createObjectURL(pic) : ""; if (picUrl) { const i = new Image(); i.onload = fit; i.src = picUrl; } }
-    sheet.innerHTML = page(A, v, use, v.three && COPIES[0], picUrl); fit();
-    sum.hidden = !v.val; sum.replaceChildren(o.noTax ? "" : `Taxable ₹${inr(t.taxable)}, ` + (o.inter ? `IGST ₹${inr(t.igst)}` : `CGST ₹${inr(t.cgst)}, ${k.UTGST.includes(A.state) ? "UTGST" : "SGST"} ₹${inr(t.sgst)}`) + ". ", el("b", {}, `Total ₹${inr(t.total)}`));
+    const no = (x) => str(x).trim() && isNaN(num(x)), odd = usable().some((i) => no(i.qty) || (v.val && (no(i.price) || (str(i.disc).trim() && !(pct(i.disc) <= 100))))); if (!odd) { sheet.innerHTML = page(A, v, use, v.three && COPIES[0], picUrl); fit(); } // a box that cannot be read is never shown as 0
+    sum.hidden = !v.val; sum.replaceChildren(...(odd ? ["The total comes when the marked box is right."] : [o.noTax ? "" : `Taxable ₹${inr(t.taxable)}, ` + (o.inter ? `IGST ₹${inr(t.igst)}` : `CGST ₹${inr(t.cgst)}, ${k.UTGST.includes(A.state) ? "UTGST" : "SGST"} ₹${inr(t.sgst)}`) + ". ", el("b", {}, `Total ₹${inr(t.total)}`)]));
     anew.hidden = none(raw()); from.replaceChildren(own ? "" : el("span", {}, "From ", el("b", {}, A.name)), own ? "" : el("button.btn.ghost.small", { type: "button", onclick: () => { own = true; stage(); paint(); k.toSeller(); } }, "Change your details"), anew); head.textContent = own ? `2. ${NAME}` : NAME;
   }
-  const stage = () => { k.steps.forEach((n) => (n.hidden = shown)); k.first.hidden = shown && !own; k.root.classList.toggle("ch-on", shown); box.hidden = run.hidden = list.hidden = !shown; if (!shown) res.hidden = true; busy(shown || k.root.querySelector(".rp-door")?.getAttribute("aria-expanded") === "true"); };
+  const stage = () => { k.steps.forEach((n) => (n.hidden = shown)); k.first.hidden = shown && !own; k.root.classList.toggle("ch-on", shown); box.hidden = run.hidden = list.hidden = !shown; if (!shown) res.hidden = true; busy(true); };
   function open() {
     shown = true; k.fresh(); own = !!k.wrongA(k.seller()); stage(); if (!its.length) load(empty()); else { const v = vals(); if (auto && v.no === auto) set("no", (auto = next(v.date))); draw(); }
     refresh(); input(f1, 0).focus({ preventScroll: true }); (own ? k.first : box).scrollIntoView({ block: "nearest" });
@@ -130,7 +135,7 @@ ${lines.length ? `<p><b>${plural(lines.length, "item")}. Total quantity: ${Objec
       if (!(num(x.qty) > 0)) return [`Type the quantity of ${n} as a number, such as 12 or 2.5. The unit has its own box.`, go("qty")];
       if (!v.val) continue;
       if (isNaN(num(x.price))) return [`Type the rate of ${n} as a number, or untick “Show values”.`, go("price")];
-      if (x.disc.trim() && !(num(x.disc) <= 100)) return [`The discount on ${n} has to be a number up to 100.`, go("disc")];
+      if (x.disc.trim() && !(pct(x.disc) <= 100)) return [`The discount on ${n} has to be a number up to 100.`, go("disc")];
       if (A.gstin && !k.ratesFor(v.date).includes(+x.rate)) return [`${x.rate}% is not a GST rate on this date. Choose the rate for ${n}.`, go("rate")];
     }
     const b = k.badNo(v.no.trim()); if (b) return [b, at(f1, 1)];
@@ -222,5 +227,8 @@ ${lines.length ? `<p><b>${plural(lines.length, "item")}. Total quantity: ${Objec
     paint();
   }
   addEventListener("storage", (e) => { if (e.key === k.KEY && e.newValue && !working) { k.fresh(); refresh(); } });
-  return { box, run, res, list, strip, due, open, refresh, look, ok, on, mark, sellerChanged: () => shown && draw() };
+  /** What the form is filled from, to keep it with an invoice that is not finished, and to take it up again. Challans billed or removed since are left out. */
+  const held = () => pend && { ids: pend.l.map((c) => c.id ?? c.no), tax: !!pend.tax, extra: str(pend.extra) };
+  const hold = (x) => { const l = Array.isArray(x?.ids) ? all().filter((c) => x.ids.includes(c.id ?? c.no) && !c.bill) : []; pend = l.length ? { l, tax: !!x.tax, extra: str(x.extra) } : null; strip.said = ""; };
+  return { box, run, res, list, strip, due, open, refresh, look, ok, on, mark, held, hold, sellerChanged: () => shown && draw() };
 }

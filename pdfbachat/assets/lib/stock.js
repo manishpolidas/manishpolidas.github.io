@@ -3,6 +3,7 @@
 import { el } from "./core.js";
 import { dialog, field, toast } from "./ui.js";
 import { button, choice } from "./kit.js";
+import { numberOf, SAY } from "./amount.js";
 
 const LOW = 5, SPAN = 30, OFTEN = 5, ROWS = 100, PICKS = 6, KEYS = ["left", "low", "unit", "at"];
 export const UNITS = [["", "Pieces"], ["kg", "kg"], ["g", "g"], ["litre", "Litre"], ["ml", "ml"], ["metre", "Metre"]];
@@ -16,10 +17,10 @@ export const countText = (x) => (counted(x) ? `${x.left <= 0 ? "None left" : muc
 const over = (x) => (x.left < 0 ? `Sold ${much(-x.left, x)} more than counted.` : ""), sign = (x) => isLow(x) && el("i.stk-sign", { "aria-hidden": "true" }, "!");
 export const leftTag = (x) => counted(x) && el("small.stk-tag" + (isLow(x) ? ".low" : ""), {}, sign(x), leftText(x));
 /** Fields for a new item. Only the first is seen until a number is typed. */
-const on = (o) => o.left !== "" && o.left != null;
-export const askCount = [{ id: "left", label: "How many do you have?", type: "number", min: 0, step: "any", hint: "Leave empty if you do not count this" }, { id: "unit", label: "Counted in", type: "select", options: UNITS, show: on }, { id: "low", label: "Low at", type: "number", min: 0, step: "any", def: LOW, show: on, hint: "The page tells you at this number" }];
-export const startCount = (v, day) => (on(v) ? { left: r3(v.left), low: real(v.low) ? v.low : LOW, unit: v.unit, at: day } : {});
-export const clearCount = (f) => { f.set("left", ""); f.val.left = null; f.set("unit", ""); f.set("low", LOW); };
+const on = (o) => String(o.left ?? "").trim() !== "";
+export const askCount = [{ id: "left", label: "How many do you have?", type: "text", keys: "decimal", wide: false, hint: "Leave empty if you do not count this" }, { id: "unit", label: "Counted in", type: "select", options: UNITS, show: on }, { id: "low", label: "Low at", type: "text", keys: "decimal", wide: false, def: LOW, show: on, hint: "The page tells you at this number" }];
+export const startCount = (v, day) => (on(v) ? { left: r3(numberOf(v.left)), low: numberOf(v.low) ?? LOW, unit: v.unit, at: day } : {});
+export const clearCount = (f) => { f.set("left", ""); f.set("unit", ""); f.set("low", LOW); };
 /** Takes what was billed off the counted items. Goes by the id, not by the name. */
 export function sell(items, lines) { for (const l of lines) { const x = items.find((y) => y.id === l.id); if (counted(x)) x.left = r3(x.left - (+l.qty || 0)); } }
 
@@ -57,7 +58,7 @@ export function stock(k) {
   const act = (t, x, run) => { const b = button(t, run); b.setAttribute("aria-label", `${t}: ${x.name}`); b.dataset.at = t + x.id; return b; };
   const back = (at) => { if (document.activeElement && document.activeElement !== document.body) return; const n = [...list.querySelectorAll("[data-at]")].find((b) => b.dataset.at === at) || (box.hidden ? null : came); n?.focus({ preventScroll: true }); };
   const keep = (x) => Object.fromEntries(KEYS.map((q) => [q, x[q]])), put = (x, v) => { for (const q of KEYS) if (v[q] === undefined) delete x[q]; else x[q] = v[q]; };
-  const change = (n, fn) => k.change((d) => { const x = find(n, d); if (x) fn(x); }), number = (i) => (i.value.trim() === "" || !isFinite(+i.value) || +i.value < 0 ? null : r3(+i.value)), entry = (v = "") => el("input", { type: "number", min: "0", step: "any", inputmode: "decimal", autocomplete: "off", value: v });
+  const change = (n, fn) => k.change((d) => { const x = find(n, d); if (x) fn(x); }), number = (i) => { const n = numberOf(i.value); return n == null || isNaN(n) ? null : r3(n); }, odd = (i) => Number.isNaN(numberOf(i.value)), entry = (v = "") => el("input", { type: "text", inputmode: "decimal", autocomplete: "off", value: v });
 
   const units = (v) => el("select", {}, UNITS.map(([u, t]) => el("option", { value: u, selected: u === v }, t)));
 
@@ -74,7 +75,7 @@ export function stock(k) {
     const wrong = (t) => { bad.textContent = t; bad.hidden = !t; }, face = () => { const v = number(n); if (b) { b.hidden = !x; b.textContent = !x || !counted(x) ? "Start the count" : v ? `Add ${much(v, x)}` : "Add"; } note.hidden = from.value !== "back"; }; why.classList.add("wide");
     const use = (y) => { x = y; pick?.remove(); form.hidden = false; who.replaceChildren(el("b", {}, x.name), ` ${counted(x) ? `${leftText(x)}. ${over(x)}` : "This item is not counted yet."}`); ask.firstChild.textContent = counted(x) ? "How many came in?" : title === "Count an item" ? "How many do you have now?" : "How many do you have now, with the new ones?"; kind.hidden = counted(x); why.hidden = !counted(x); face(); n.focus(); };
     n.oninput = () => { wrong(""); face(); }; from.onchange = face; const pick = x ? null : chooser(use); if (pick) body.prepend(pick);
-    const done = dialog(title, body, [{ label: "Add", value: () => { const v = number(n); if (!v) { wrong("Type how many, more than 0."); n.focus(); return false; } return v; } }, { label: "Cancel", ghost: true, value: () => null }]);
+    const done = dialog(title, body, [{ label: "Add", value: () => { const v = number(n); if (!v) { wrong(odd(n) ? SAY : "Type how many, more than 0."); n.focus(); return false; } return v; } }, { label: "Cancel", ghost: true, value: () => null }]);
     b = body.closest("dialog").querySelector(".acts .btn"); if (x) use(x); else face(); const v = await done;
     if (v) {
       const was = counted(find(x.id)) ? find(x.id).left : null, old = keep(x); change(x.id, (y) => { if (counted(y)) y.left = r3(y.left + v); else Object.assign(y, { left: v, low: low(y), unit: unit.value, at: k.today() }); }); const y = find(x.id);
@@ -87,9 +88,9 @@ export function stock(k) {
   /** "Count again": the number is replaced. The low number and the unit are changed here too. */
   async function count(x) {
     const at = "Count again" + x.id, n = entry(), lim = entry(low(x)), unit = units(x.unit || ""), bad = el("p.bad", { role: "alert", hidden: true }), STOP = {};
-    n.oninput = () => (bad.hidden = true);
+    n.oninput = lim.oninput = () => (bad.hidden = true);
     const body = el("div.stk-dlg", {}, el("p.stk-who", {}, el("b", {}, x.name), ` ${leftText(x)}. ${over(x)}`), field("How many are there now?", n, "Leave empty to keep the number and change only what is below"), field("Counted in", unit), field("Low at", lim), bad);
-    const done = dialog("Count again", body, [{ label: "Save", value: () => { if (n.validity.badInput || +n.value < 0) { bad.textContent = "Type a number, 0 or more."; bad.hidden = false; n.focus(); return false; } return { left: number(n), low: number(lim) ?? LOW, unit: unit.value }; } }, { label: "Cancel", ghost: true, value: () => null }, { label: "Stop counting", ghost: true, value: () => STOP }]); n.focus(); const v = await done;
+    const done = dialog("Count again", body, [{ label: "Save", value: () => { const no = [n, lim].find(odd); if (no) { bad.textContent = SAY; bad.hidden = false; no.focus(); return false; } return { left: number(n), low: number(lim) ?? LOW, unit: unit.value }; } }, { label: "Cancel", ghost: true, value: () => null }, { label: "Stop counting", ghost: true, value: () => STOP }]); n.focus(); const v = await done;
     if (v) {
       const old = keep(find(x.id) || x); change(x.id, (y) => (v === STOP ? put(y, {}) : Object.assign(y, { low: v.low, unit: v.unit }, v.left != null && { left: v.left, at: k.today() }))); const y = find(x.id);
       if (y) toast(v === STOP ? `${x.name} is not counted any more.` : `${x.name}: ${leftText(y)}.`, { label: "Undo", run: () => change(x.id, (z) => put(z, old)) });

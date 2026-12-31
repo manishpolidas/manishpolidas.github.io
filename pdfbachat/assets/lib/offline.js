@@ -1,6 +1,6 @@
 // Offline ready check: the line under "Choose a file". It says whether every part of this tool is stored on the device, gets the missing ones on a tap, and greys the place for files when a part is missing and there is no internet.
 // offline.json comes from the build and names the parts of each tool with size and fingerprint. sw.js keeps the same two stores: one for each version of the site, one for engines. Look: offline.css.
-import { L, LANGS, el, $, $$ } from "./core.js";
+import { L, LANGS, RELAXED, coming, fetchPart as early, el, $, $$ } from "./core.js";
 import { startLangs } from "./langs.js";
 import { parts, room } from "./ui.js";
 
@@ -19,13 +19,17 @@ parts.online = online;
 /* ---------- An engine is fetched before core.js asks for it: a load that failed once would be remembered there, and "Try again" could never work. ---------- */
 const OF = { lib: ["vendor/pdf-lib.js"], js: ["vendor/pdfjs/pdf.min.mjs", "vendor/pdfjs/pdf.worker.min.mjs"], zip: ["lib/own/zip.js"], marked: ["lib/own/md.js"], qr: ["lib/own/qr.js"], diff: ["lib/own/diff.js"] };
 for (const k in OF) {
-  const get = L[k]; let sure = null;
-  L[k] = () => (sure ||= Promise.all(OF[k].map(async (f) => { const u = BASE + "assets/" + f; if (await window.caches?.match(u, { ignoreVary: true }).catch(() => null)) return; const r = await fetch(u); if (!r.ok) throw new TypeError("Failed to fetch " + f); await r.arrayBuffer(); })).catch((e) => { sure = null; throw e; })).then(get);
+  const get = L[k]; let sure = null, what = /^(lib|js)$/.test(k) ? "the PDF parts" : "a part of this tool";
+  L[k] = () => (sure ||= Promise.all(OF[k].map((f) => early(BASE + "assets/" + f, what))).catch((e) => { sure = null; throw e; })).then(get);
+}
+/** The PDF engine, fetched but not started while nothing else is going on, for pages that take a PDF. Not where data is saved or the line is very slow: there it waits for the first file. */
+export function warm() {
+  const c = navigator.connection; if (room || c?.saveData || /2g/.test(c?.effectiveType || "") || !$$('#tool input[type="file"]').some((i) => /pdf/i.test(i.accept))) return;
+  const calm = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 8000 }) : (f) => setTimeout(f, 800), get = async () => { try { for (const k of ["js", "lib"]) for (const f of OF[k]) await early(BASE + "assets/" + f, "the PDF parts", { priority: "low" }); } catch { /* it is asked for again with the first file */ } };
+  const go = () => setTimeout(() => calm(get), 1200); D.readyState === "complete" ? go() : addEventListener("load", go, { once: true });
 }
 
 /* ---------- What the tool needs, as its choices stand ---------- */
-// Relaxed SIMD: the text reader has one program for browsers that know it and one for the others.
-const RELAXED = (() => { try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 15, 1, 13, 0, 65, 0, 253, 15, 65, 0, 253, 15, 253, 128, 2, 11])); } catch { return false; } })();
 const known = (v) => String(v).replace("both", "hin+eng").split("+").filter((k) => LANGS[k]);
 /** Languages to read, from the choices on the page. Empty: reading is switched off. */
 function langsOf(how) {
@@ -36,6 +40,7 @@ function langsOf(how) {
 }
 let list = null; // offline.json of this version
 const manifest = async () => { if (list) return list; const m = await (await fetch(BASE + "offline.json")).json(); return m.v === V ? (list = m) : null; };
+coming.size = async (url) => { const p = new URL(url, location.href).pathname.slice(BASE.length), f = (await manifest())?.files.find((x) => x[0] === p); return f && { gz: f[2], raw: f[3] }; };
 const TOOL = $("#tool")?.dataset.tool, PAGE = location.pathname.slice(BASE.length).replace(/index\.html$/, "");
 function needs(m) {
   const t = m.tools[TOOL], langs = t.ocr ? langsOf(t.ocr) : [], ix = new Set([...m.base, ...m.pdf, ...t.parts]);

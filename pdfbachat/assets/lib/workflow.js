@@ -1,6 +1,6 @@
 // Chain runner-style tools. Recipes stay in this browser, see steps.js, or are saved as a file by hand, see below. Opened from the desk as workflow/#run=name, it takes the papers and starts by itself.
-import { $, el, L, openLib, savePdf, out, stem, UserError, plural, download } from "./core.js";
-import { dropzone, fields, results, meter, dialog, toast, busy, asWords, trackLate, errorText, saveAs, took } from "./ui.js";
+import { $, $$, el, L, openLib, savePdf, out, stem, UserError, plural, download } from "./core.js";
+import { dropzone, fields, results, meter, dialog, toast, busy, hear, asWords, trackLate, errorText, saveAs, took } from "./ui.js";
 import { load } from "../tool.js";
 import { onMine, pick as fromMine } from "./mine-pick.js";
 import { ACCEPT, OWN, forget, maker, needs, pin, pinned, pinsFirst, recipes as read, save, show, shown, used } from "./steps.js";
@@ -79,9 +79,14 @@ async function mount(root, tool, all) {
     const mark = () => { const o = s.only(), t = phrase(o); when.hidden = tip.hidden = !o; when.textContent = t && `${t[0].toUpperCase()}${t.slice(1)}.${id === "protect-pdf" ? " All other files will not be locked." : ""}`; tip.textContent = hint(o); }; for (const [k, v] of Object.entries(values(only))) q.set(k, v); return s;
   }
   const late = () => { const i = steps.findIndex((s) => end.includes(s.id)); return i >= 0 && i < steps.length - 1 ? i : -1; };
+  /** The keyboard stays on the button that was pressed, now at the step in its new place. The other one of the pair where that is at an end. */
+  const keepOn = (i, k) => { const b = $$(".ib", ol.children[i]); (b[k].disabled ? b[1 - k] : b[k]).focus(); }, shift = (i, d) => { const s = steps.splice(i, 1)[0]; steps.splice(i + d, 0, s); draw(); keepOn(i + d, d > 0 ? 1 : 0); hear(`${nm(s.id)} is step ${i + d + 1} of ${steps.length} now.`); };
+  const takeOut = (i) => { const [s] = steps.splice(i, 1); draw(); (ol.children[Math.min(i, steps.length - 1)]?.querySelector(".ib:last-of-type") || add).focus(); hear(`${nm(s.id)} was removed. ${plural(steps.length, "step")} left.`); };
+  /** "Compress PDF", with its number where two steps have the same name. */
+  const called = (i) => nm(steps[i].id) + (steps.filter((s) => s.id === steps[i].id).length > 1 ? `, step ${i + 1},` : "");
   function draw() {
     const at = late();
-    ol.replaceChildren(...steps.map((s, i) => el("li", { style: { display: "block" } }, el("div.tools", {}, el("b", { style: { flex: "1" } }, `${i + 1}. ${nm(s.id)}`), el("button.ib", { type: "button", "aria-label": "Move up", disabled: !i, onclick: () => { steps.splice(i - 1, 0, steps.splice(i, 1)[0]); draw(); } }, "↑"), el("button.ib", { type: "button", "aria-label": "Move down", disabled: i === steps.length - 1, onclick: () => { steps.splice(i + 1, 0, steps.splice(i, 1)[0]); draw(); } }, "↓"), el("button.ib", { type: "button", "aria-label": "Remove step", onclick: () => { steps.splice(i, 1); draw(); } }, "×")), at >= 0 && at < i && el("p.bad", {}, `Move this above “${nm(steps[at].id)}”, which must be last.`), s.when, el("details", {}, el("summary.small", {}, "Options"), s.q.box, s.tip, (s.d.opts || []).length > 0 && s.f.box))));
+    ol.replaceChildren(...steps.map((s, i) => el("li", { style: { display: "block" } }, el("div.tools", {}, el("b", { style: { flex: "1" } }, `${i + 1}. ${nm(s.id)}`), el("button.ib", { type: "button", "aria-label": `Move ${called(i)} up`, disabled: !i, onclick: () => shift(i, -1) }, "↑"), el("button.ib", { type: "button", "aria-label": `Move ${called(i)} down`, disabled: i === steps.length - 1, onclick: () => shift(i, 1) }, "↓"), el("button.ib", { type: "button", "aria-label": `Remove ${called(i).replace(/,$/, "")}`, onclick: () => takeOut(i) }, "×")), at >= 0 && at < i && el("p.bad", {}, `Move this above “${nm(steps[at].id)}”, which must be last.`), s.when, el("details", {}, el("summary.small", {}, "Options"), s.q.box, s.tip, (s.d.opts || []).length > 0 && s.f.box))));
     saveB.hidden = !steps.length; end1.hidden = !steps.length || at >= 0; tell(); drawFiles();
   }
   const ready = () => steps.map((s) => ({ id: s.id, d: s.d, name: nm(s.id), val: { ...s.f.val }, only: s.only() })), joins = () => steps.some((s) => JOINS.test(s.id));

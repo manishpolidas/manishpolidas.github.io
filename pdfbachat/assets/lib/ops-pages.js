@@ -334,8 +334,8 @@ export function isBlank(c, level) {
 }
 async function blanks(bytes, level, progress) {
   const d = await openJs(bytes), res = []; let cv;
-  for (let i = 1; i <= d.numPages; i++) { cv = await render(await d.getPage(i), { width: 500, canvas: cv }); if (isBlank(cv, level)) res.push(i - 1); progress?.((i / d.numPages) * 0.8, `Looking at page ${i} of ${d.numPages}`); }
-  await d.loadingTask.destroy(); return res;
+  try { for (let i = 1; i <= d.numPages; i++) { cv = await render(await d.getPage(i), { width: 500, canvas: cv }); if (isBlank(cv, level)) res.push(i - 1); progress?.((i / d.numPages) * 0.8, `Looking at page ${i} of ${d.numPages}`); } }
+  finally { await d.loadingTask.destroy(); } return res;
 }
 /** Margins around the content, as fractions: {l, t, r, b}; null for an empty page. */
 export function marginsOf(c) {
@@ -403,6 +403,38 @@ export function weigh(doc) {
   return { uses, kg };
 }
 const blankOpt = { id: "level", label: "How blank is blank", type: "select", def: "normal", options: [["strict", "Completely empty"], ["normal", "Allow small specks"], ["loose", "Allow stains or a page number"]] };
+/** Which pages go into which file. n: pages in the PDF, got: what was looked up in it, {top: its bookmarks, blank: its blank pages, texts: the words of each page, small and without spaces}. Not for "size". */
+function plan(n, o, got) {
+  let sets = [], note = ""; const cut = (starts, names) => { const s = [...new Set([0, ...starts])].sort((a, b) => a - b); return s.map((a, i) => ({ ix: seq(a, s[i + 1] ?? n), name: names?.get(a) })); };
+  if (o.mode === "every") sets = seq(0, n).map((i) => ({ ix: [i] }));
+  else if (o.mode === "n") { const k = Math.max(1, Math.round(o.n || 1)); sets = cut(seq(0, Math.ceil(n / k)).map((i) => i * k)); }
+  else if (o.mode === "ranges") {
+    const g = String(o.ranges).split(";").map((x) => x.trim()).filter(Boolean);
+    if (!g.length) throw new UserError("Type the ranges first, for example 1-3; 4-6.");
+    sets = g.map((x) => ({ ix: range(x, n) }));
+    const miss = n - new Set(sets.flatMap((s) => s.ix)).size; if (miss) note = `${plural(miss, "page")} of the original ${miss === 1 ? "is" : "are"} in none of the files.`;
+    else if (n > 1 && g.length === 1 && sets[0].ix.length === n && sets[0].ix.every((p, i) => p === i)) note = "This is one file with every page. A comma keeps pages in one file, a semicolon starts a new one: 1-3; 4-6.";
+  } else if (o.mode === "marks") {
+    const { top } = got; if (!top.length) throw new UserError("This PDF has no bookmarks. The Bookmarks tool can add them, or split by ranges.");
+    const names = new Map(); for (const b of top) if (!names.has(b.page)) names.set(b.page, b.title);
+    sets = cut([...names.keys()], names); if (!names.has(0)) sets[0].name = "Start";
+  } else if (o.mode === "blank") {
+    const b = new Set(got.blank); if (!b.size) throw new UserError("No blank pages were found, so there is nowhere to split.");
+    let cur = []; for (let i = 0; i <= n; i++) { if (i === n || b.has(i)) { if (cur.some((x) => !b.has(x))) { sets.push({ ix: cur }); cur = []; } if (o.drop) cur = []; else if (i < n) cur.push(i); } else cur.push(i); }
+    if (cur.length && sets.length) sets.at(-1).ix.push(...cur); // blank pages at the very end
+    if (!sets.length) throw new UserError("Every page looks blank at this setting. Try a stricter one.");
+    note = `Blank: page ${[...b].map((i) => i + 1).join(", ")}.`;
+  } else if (o.mode === "text") {
+    const q = o.text.toLowerCase().replace(/\s+/g, ""); if (!q) throw new UserError("Type the text to look for."); const hit = got.texts.flatMap((t, i) => (t.includes(q) ? [i] : []));
+    if (!hit.length) throw new UserError(got.texts.some(Boolean) ? `“${o.text}” was not found on any page.` : "This PDF has no text to search: it looks like a scan. Run OCR on it first.");
+    sets = cut(hit); note = `Found on ${plural(hit.length, "page")}.`;
+  }
+  if (sets.length > 2000) throw new UserError("That would make more than 2,000 files. Choose larger parts."); return { sets, note };
+}
+const tops = (src) => readOutline(src).filter((b) => b.page >= 0);
+async function textsOf(bytes, progress) {
+  const d = await openJs(bytes), res = []; try { for (let i = 1; i <= d.numPages; i++) { res.push((await content(await d.getPage(i))).items.map((x) => x.str).join("").replace(/\s+/g, "").toLowerCase()); progress((0.5 * i) / d.numPages, `Reading page ${i} of ${d.numPages}`); } } finally { await d.loadingTask.destroy(); } return res;
+}
 const split = {
   multi: false, action: "Split PDF",
   opts: [
@@ -414,36 +446,10 @@ const split = {
     { id: "drop", label: "Leave the blank pages out", type: "check", def: true, show: (o) => o.mode === "blank" },
     { id: "text", label: "Text to look for", type: "text", placeholder: "Invoice no", hint: "A new file starts on every page that has it. Capitals do not matter.", show: (o) => o.mode === "text" },
   ],
+  async mount(root, tool) { return (await import("./split-say.js")).mount(root, tool, split, { plan, tops, blanks, textsOf, weigh, open: async (b) => { gc.P = await L.lib(); return openLib(b); } }); },
   async run({ file, opts: o, progress }) {
-    gc.P = await L.lib(); const src = await openLib(file.bytes), n = src.getPageCount(), base = stem(file.name);
-    let sets = [], note = "";
-    const cut = (starts, names) => { const s = [...new Set([0, ...starts])].sort((a, b) => a - b); return s.map((a, i) => ({ ix: seq(a, s[i + 1] ?? n), name: names?.get(a) })); };
-    const pn = (ix) => (ix.length === 1 ? `page-${pad(ix[0] + 1, n)}` : `pages-${rangeName(ix)}`);
-    if (o.mode === "every") sets = seq(0, n).map((i) => ({ ix: [i] }));
-    else if (o.mode === "n") { const k = Math.max(1, Math.round(o.n || 1)); sets = cut(seq(0, Math.ceil(n / k)).map((i) => i * k)); }
-    else if (o.mode === "ranges") {
-      const g = String(o.ranges).split(";").map((x) => x.trim()).filter(Boolean);
-      if (!g.length) throw new UserError("Type the ranges first, for example 1-3; 4-6.");
-      sets = g.map((x) => ({ ix: range(x, n) }));
-      const miss = n - new Set(sets.flatMap((s) => s.ix)).size; if (miss) note = `${plural(miss, "page")} of the original ${miss === 1 ? "is" : "are"} in none of the files.`;
-    } else if (o.mode === "marks") {
-      const top = readOutline(src).filter((b) => b.page >= 0); if (!top.length) throw new UserError("This PDF has no bookmarks. The Bookmarks tool can add them, or split by ranges.");
-      const names = new Map(); for (const b of top) if (!names.has(b.page)) names.set(b.page, b.title);
-      sets = cut([...names.keys()], names); if (!names.has(0)) sets[0].name = "Start";
-    } else if (o.mode === "blank") {
-      const b = new Set(await blanks(file.bytes, o.level, progress)); if (!b.size) throw new UserError("No blank pages were found, so there is nowhere to split.");
-      let cur = []; for (let i = 0; i <= n; i++) { if (i === n || b.has(i)) { if (cur.some((x) => !b.has(x))) { sets.push({ ix: cur }); cur = []; } if (o.drop) cur = []; else if (i < n) cur.push(i); } else cur.push(i); }
-      if (cur.length && sets.length) sets.at(-1).ix.push(...cur); // blank pages at the very end
-      if (!sets.length) throw new UserError("Every page looks blank at this setting. Try a stricter one.");
-      note = `Blank: page ${[...b].map((i) => i + 1).join(", ")}.`;
-    } else if (o.mode === "text") {
-      const q = o.text.toLowerCase().replace(/\s+/g, ""); if (!q) throw new UserError("Type the text to look for.");
-      const d = await openJs(file.bytes), hit = []; let any = false;
-      for (let i = 1; i <= n; i++) { const t = (await content(await d.getPage(i))).items.map((x) => x.str).join("").replace(/\s+/g, "").toLowerCase(); any ||= !!t; if (t.includes(q)) hit.push(i - 1); progress((0.5 * i) / n, `Reading page ${i} of ${n}`); }
-      await d.loadingTask.destroy();
-      if (!hit.length) throw new UserError(any ? `“${o.text}” was not found on any page.` : "This PDF has no text to search: it looks like a scan. Run OCR on it first.");
-      sets = cut(hit); note = `Found on ${plural(hit.length, "page")}.`;
-    } else {
+    gc.P = await L.lib(); const src = await openLib(file.bytes), n = src.getPageCount(), base = stem(file.name), pn = (ix) => (ix.length === 1 ? `page-${pad(ix[0] + 1, n)}` : `pages-${rangeName(ix)}`);
+    if (o.mode === "size") {
       const lim = (o.mb || 1) * 1048576, { uses, kg } = weigh(src); let a = 0, over = 0; const outs = [];
       while (a < n) {
         const seen = new Set(); let w = 1200, b = a;
@@ -453,7 +459,8 @@ const split = {
       }
       return { outs, note: over ? `${plural(over, "page")} ${over === 1 ? "is" : "are"} bigger than ${o.mb} MB alone and could not be made smaller by splitting. Compress the PDF first.` : outs.length === 1 ? `This PDF is not larger than ${o.mb} MB, so it stays one file.` : "" };
     }
-    if (sets.length > 2000) throw new UserError("That would make more than 2,000 files. Choose larger parts.");
+    if (o.mode === "text" && !o.text.trim()) throw new UserError("Type the text to look for."); // before the whole file is read
+    const { sets, note } = plan(n, o, { top: o.mode === "marks" && tops(src), blank: o.mode === "blank" && (await blanks(file.bytes, o.level, progress)), texts: o.mode === "text" && (await textsOf(file.bytes, progress)) });
     const outs = [];
     for (const [i, s] of sets.entries()) {
       outs.push(await pdfOut(s.name ? `${pad(i + 1, sets.length)} ${clean(s.name)}.pdf` : `${base}-${pn(s.ix)}.pdf`, await part(src, s.ix), { note: s.name ? `${plural(s.ix.length, "page")}, from page ${s.ix[0] + 1}` : plural(s.ix.length, "page") }));

@@ -1,6 +1,6 @@
 // Tools that turn other files into PDF.
 import { L, el, esc, out, stem, plural, tick, loadImage, canvasOf, toBytes, savePdf, UserError, FAM } from "./core.js";
-import { fields, dropzone, meter, results } from "./ui.js";
+import { fields, dropzone, meter, results, runner } from "./ui.js";
 import { htmlToPdf, addHtml, addFooter, finish, newDoc, sealed, byScripts, DOC_CSS, SIZES, pageOpts, pageOf, jpegTurn, turnMatrix, embedCanvas } from "./html2pdf.js";
 import create from "./create.js";
 
@@ -31,9 +31,10 @@ async function pictures(f, small) {
   let clear = false; if (!jpg) { const c = canvasOf(im, Math.min(w, 200), Math.min(h, 200)), d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) { clear = true; break; } }
   return [await shrink(im, w, h, clear || (!small && /gif|bmp/.test(f.type)))];
 }
+const bytesOf = async (f) => { try { return new Uint8Array(await f.file.arrayBuffer()); } catch (e) { if (/NotReadable|NotFound/.test(e?.name)) throw new UserError(`“${f.name}” could not be read. If it was moved or changed, add it again.`); throw e; } };
 const GRID = { 1: [1, 1], 2: [1, 2], 4: [2, 2], 6: [2, 3], 9: [3, 3] };
 const imageToPdf = {
-  accept: "image/*,.jpg,.jpeg,.jfif,.png,.webp,.gif,.bmp,.avif,.svg,.tif,.tiff,.heic,.heif", order: true, action: "Make PDF",
+  accept: "image/*,.jpg,.jpeg,.jfif,.png,.webp,.gif,.bmp,.avif,.svg,.tif,.tiff,.heic,.heif", action: "Make PDF", raw: true, // the photos stay on the device until it is their turn: a hundred of them do not fit in the memory of a phone
   opts: [
     { id: "size", label: "Page size", type: "select", options: [["fit", "Same shape as the picture"], ["a4", "A4"], ["letter", "Letter"], ["a3", "A3"], ["a5", "A5"], ["legal", "Legal"]] },
     { id: "orient", label: "Page direction", type: "select", options: [["auto", "Automatic"], ["portrait", "Portrait"], ["landscape", "Landscape"]], show: (o) => o.size !== "fit" },
@@ -42,6 +43,7 @@ const imageToPdf = {
     { id: "quality", label: "Picture quality", hint: "JPG files keep their exact data unless you pick smaller", type: "select", options: [["keep", "Original"], ["small", "Smaller file"]] },
     { id: "each", label: "A separate PDF for each picture", type: "check" },
   ],
+  async mount(root, tool) { return runner(root, { ...imageToPdf, shelf: (await import("./photo-grid.js")).photos }, tool); },
   async run({ files, opts: o, progress }) {
     const outs = [], notes = [], per = o.size === "fit" ? 1 : +o.per || 1, [gx, gy] = GRID[per], m = ((o.margin || 0) * 72) / 25.4, P = await L.lib(); let doc = null, cell = 0, page, n = 0;
     const start = (t) => newDoc(t), put = async (p) => {
@@ -56,7 +58,7 @@ const imageToPdf = {
     };
     for (const [i, f] of files.entries()) {
       progress(i / files.length, `Adding ${f.name}`); await tick();
-      const ps = await pictures(f, o.quality === "small"); if (ps.note) notes.push(ps.note); if (!doc || o.each) { doc = await start(stem(f.name)); cell = 0; }
+      const ps = await pictures(f.bytes ? f : { ...f, bytes: await bytesOf(f) }, o.quality === "small"); if (ps.note) notes.push(ps.note); if (!doc || o.each) { doc = await start(stem(f.name)); cell = 0; }
       for (const p of ps) await put(p);
       if (o.each) outs.push(out(pdfName(f.name), await savePdf(doc)));
     }

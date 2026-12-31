@@ -1,7 +1,7 @@
 // The parts every tool page is made of. Look: assets/site.css.
 import { work, stop } from "./awake.js";
 import { stopper, Stopped } from "./stop.js";
-import { $, el, intake, tryKey, size, download, zipAll, plural, UserError, stem, uid, shape, trouble, wrongInside, cutOff, cutWords, choices as optionsOf } from "./core.js";
+import { $, el, intake, tryKey, size, download, zipAll, plural, UserError, stem, uid, shape, coming, trouble, wrongInside, cutOff, cutWords, choices as optionsOf } from "./core.js";
 
 /** Set when this page is a tool inside a ZIP: the host object of zip-room.js. Files then come and go as objects, not through storage. */
 export const room = (() => { try { return (typeof window !== "undefined" && window.frameElement?.dataset.room && window.frameElement.room) || null; } catch { return null; } })();
@@ -16,6 +16,13 @@ export function land(host, want = "h2,h3,.verdict") { if (!adrift()) return; con
 export function tellDone(box) { const v = box.querySelector(".verdict"); if (!v) return; if (adrift()) { v.tabIndex = -1; v.focus({ preventScroll: true }); } else if (v.getAttribute("role") !== "alert") hear([...v.querySelectorAll("b,span:not(.vh)")].map((n) => n.textContent).join(". ")); }
 
 /* ---------- Messages and progress ---------- */
+/** Where to say how far a large part of the site is that is just being fetched (coming in core.js): the bar of the job that waits for it, or the place for files. The size goes on without being read out each time. */
+const waits = new Set(); let unsay = null;
+coming.tell = (what, size, p) => {
+  if (!what) { unsay?.(); unsay = null; return; } const w = [...waits].reverse().find((x) => x.txt.isConnected && !x.txt.closest("[hidden]")); if (!w) return; if (unsay && unsay.w !== w) { unsay(); unsay = null; } let n = unsay?.n;
+  if (!n?.isConnected) { const t = w.txt.textContent, wide = w.bar?.style.width; n = el("span", { "aria-hidden": "true" }); w.txt.replaceChildren(`Getting ${what}`, n, ". Only this first time."); unsay = () => { if (!n.isConnected) return; w.txt.textContent = t; if (w.bar) w.bar.style.width = wide; }; unsay.w = w; unsay.n = n; }
+  n.textContent = ", " + size; if (w.bar) w.bar.style.width = Math.max(2, Math.round(p * 100)) + "%";
+};
 /** act: {label, run} adds one button, and the message then stays for eight seconds. */
 export function toast(msg, act) {
   let t = $("#toast"); if (!t) document.body.append((t = el("div", { id: "toast", role: "status" })));
@@ -138,9 +145,9 @@ export function meter({ stop: can = false } = {}) {
     const x = [performance.now(), p, t, end]; if (left) try { left.step(...x); } catch (e) { console.warn(e); over(); log = []; } else if (log) log.push(x);
     else { const mine = (log = [x]); wait = setTimeout(() => import("./time-left.js").then((m) => { if (log === mine) { left = m.line(box, txt, log); log = []; } }).catch(() => {}), 3000); }
   };
-  if (st) st.pressed = () => left?.off();
-  return { box, get stopping() { return !!st?.off; }, set(p, t, end) { if (st?.off) throw new Stopped(); st?.start(); clear(); work(box); if (box.hidden) over(); note(p, t, end); box.hidden = false; box.classList.remove("bad"); bar.style.width = Math.round(Math.min(1, Math.max(0.02, p || 0)) * 100) + "%"; if (t) txt.textContent = t; }, done() { if (st?.off) throw new Stopped(); st?.end(); over(); clear(); stop(box); box.hidden = true; }, async fail(e, x, o = {}) {
-    const off = st?.end(); over(); clear(); stop(box); if (off || e?.name === "Stopped") { box.hidden = false; box.classList.remove("bad"); box.classList.add("st-end"); txt.textContent = o.say || STILL; if (o.acts) txt.after(el("div.fx.st-more", {}, o.acts)); st?.focus(); return; } const me = n; box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e); st?.focus(); if (lost(e)) { txt.after(retry(parts.last, again2())); return; }
+  if (st) st.pressed = () => left?.off(); const line = { txt, bar };
+  return { box, get stopping() { return !!st?.off; }, set(p, t, end) { if (st?.off) throw new Stopped(); st?.start(); clear(); work(box); waits.add(line); if (box.hidden) over(); note(p, t, end); box.hidden = false; box.classList.remove("bad"); bar.style.width = Math.round(Math.min(1, Math.max(0.02, p || 0)) * 100) + "%"; if (t) txt.textContent = t; }, done() { if (st?.off) throw new Stopped(); st?.end(); over(); clear(); stop(box); waits.delete(line); box.hidden = true; }, async fail(e, x, o = {}) {
+    const off = st?.end(); over(); clear(); stop(box); waits.delete(line); if (off || e?.name === "Stopped") { box.hidden = false; box.classList.remove("bad"); box.classList.add("st-end"); txt.textContent = o.say || STILL; if (o.acts) txt.after(el("div.fx.st-more", {}, o.acts)); st?.focus(); return; } const me = n; box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e); st?.focus(); if (lost(e)) { txt.after(retry(parts.last, again2())); return; }
     const odd = /^That did not work/.test(txt.textContent), here = x === false ? null : x || pageNow(e), h = await help(); if (me !== n) return;
     const r = here && (await h?.remedy(e, here).catch(() => null)), F = odd && (await import("./fault.js").catch(() => null)); if (me !== n) return;
     const bk = !r?.label && wayBack(); if (r) txt.textContent = r.say; else if (odd) txt.textContent = "That did not work on this file. Try it on another device or browser.";
@@ -157,13 +164,18 @@ const along = (others, at, d) => ({ others, at, multi: d.multi, accept: d.accept
 /* ---------- Files ---------- */
 /** While a file is open the action bar sticks to the bottom and the phone menu steps aside. */
 export const busy = (on) => { document.body.classList.toggle("busy", !!on); document.dispatchEvent(new Event("pb-busy")); };
+// How high the bar at the bottom is now, for scroll-padding in site.css: what gets the focus by a key is never behind it.
+if (typeof document !== "undefined") addEventListener("keydown", (e) => {
+  if (!/^(Tab|Arrow|Home|End|Page)/.test(e.key)) return; const h = Math.max(0, ...[...document.querySelectorAll("#tool :is(.run,.dock,[class$=-bar])")].map((n) => { const s = n.offsetHeight && getComputedStyle(n); return s && s.position === "sticky" && s.bottom !== "auto" ? n.offsetHeight : 0; }));
+  const to = h ? Math.min(h, Math.round(innerHeight * 0.6)) + "px" : "", r = document.documentElement.style; if (r.getPropertyValue("--bar") !== to) r.setProperty("--bar", to);
+}, true);
 /** ".jpg,.heic,image/*" in plain words. */
 const KINDS = [[/^(image\/|\.(jpe?g|jfif|png|webp|gif|bmp|svg|hei[cf]|avif|tiff?)$)/, "pictures"], [/^(audio\/|\.(mp3|m4a|wav|ogg|webm|opus|flac|aac)$|video\/)/, "sound files"], [/pdf$/, "PDFs"], [/^\.do(cx?|cm|tx)$/, "Word files"], [/^\.xl(s[xm]?|tx)$/, "Excel files"], [/^\.(pp(t[xm]?|sx)|potx)$/, "PowerPoint files"], [/^\.x?html?$/, "HTML files"], [/^\.(md|markdown|mdown)$/, "Markdown files"], [/^(\.txt|text\/)/, "text files"], [/^\.([ct]sv|tab)$/, "CSV files"], [/^\.epub$/, "e-books"], [/json/, "backup files"]];
 const words = (accept) => { const l = [...new Set(accept.split(",").map((a) => { a = a.trim().toLowerCase(); return KINDS.find(([r]) => r.test(a))?.[1] || a; }))]; return l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l.at(-1) : l[0]; };
 /** Drop zone. onfiles gets intake()'d files; locked PDFs have been asked about and opened. */
 export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small = false, raw = false }) {
   const inp = el("input.vh", { type: "file", accept, multiple: multi, "aria-label": label || "Choose files", tabindex: "-1" });
-  const err = el("p.bad", { hidden: true, role: "alert" }), fixes = el("div.fx-list", { role: "alert" }), slow = el("div.small", { role: "status" }), strip = el("div.fx-strip");
+  const err = el("p.bad", { hidden: true, role: "alert" }), fixes = el("div.fx-list", { role: "alert" }), slow = el("div.small", { role: "status" }), strip = el("div.fx-strip"), here = { txt: slow };
   const lab = label || (multi ? "Choose files" : "Choose a file");
   const btn = el("button.btn", { type: "button", onclick: () => inp.click() }, lab);
   const box = el("div.drop" + (small ? ".small" : ""), { onclick: (e) => { if (e.target === box) inp.click(); } }, inp, btn, el("p", {}, small ? "or drop them here" : `or drop ${multi ? "them" : "it"} here, or paste. Files stay on this device.`), slow, err, fixes);
@@ -175,7 +187,7 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
     err.hidden = true; fixes.replaceChildren(); strip.remove();
     const bad = fs.filter((f) => !ok(f)), rows = [], slots = [], locked = [], out = [], away = []; fs = fs.filter(ok);
     if (!multi && fs.length > 1) { toast(`This tool opens one file at a time, so only “${fs[0].name}” was opened.`); fs = fs.slice(0, 1); }
-    box.classList.add("busy"); btn.disabled = true; btn.textContent = "Opening…"; const still = () => { clearTimeout(still.t); still.t = setTimeout(() => (slow.textContent = "This is taking longer than usual. The file may be large, or the internet slow or gone. Your file is fine."), 12000); }; still();
+    box.classList.add("busy"); btn.disabled = true; btn.textContent = "Opening…"; const still = () => { clearTimeout(still.t); still.t = setTimeout(() => (slow.textContent = "This is taking longer than usual. The file may be large, or the internet slow or gone. Your file is fine."), 12000); }; still(); waits.add(here);
     const held = () => (api.others ? api.others() : multi ? mine.map((x) => x.file) : []), had = held().length, unsaved = () => api.others || !used || !document.body.classList.contains("busy") ? "" : multi ? "The files that are open here can come back with you. Changes made on this page are not kept." : "What is open on this page is not kept. Save it first if you need it.";
     const fail = async (e, f, i) => { if (lost(e)) return void away.push([e, f]); const r = await (await help())?.remedy(e, { id: HERE(), file: f, mended: mended[f.name], ...along(held, 0, { multi, accept }) }).catch(() => null); out.push([i, r?.say || errorText(e), r?.label && r]); };
     if (bad.length) { const h = await help(); rows.push(...((await h?.wrongKind(bad, { id: HERE(), takes: ok, want }).catch(() => null)) || [{ say: `Left out ${bad.map((f) => "“" + f.name + "”").join(", ")}: this tool takes ${want}.` }])); }
@@ -183,7 +195,7 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
       if (fs.length > 2) { btn.textContent = `Opening ${i + 1} of ${fs.length}…`; slow.textContent = ""; still(); }
       const no = accept !== "*" && (await wrongInside(f)); if (no) throw trouble(no, "gone"); slots[i] = raw ? { id: uid(), name: f.name, type: f.type, size: f.size, file: f } : await intake(f);
     } catch (e) { if (e.kind === "locked") locked.push({ i, f: e.locked }); else if (e.kind === "damaged" && api.takeDamaged) slots[i] = e.damaged; else await fail(e, f, i); }
-    clearTimeout(still.t); slow.textContent = "";
+    clearTimeout(still.t); waits.delete(here); slow.textContent = "";
     // The whole batch is read first, so that one question does for all locked files.
     if (locked.length) {
       const test = async (x, pw) => { try { if (!(await tryKey(x.f, pw))) return false; slots[x.i] = x.f; } catch (e) { await fail(e, x.f.file, x.i); x.odd = true; return null; } };
@@ -428,10 +440,11 @@ export function runner(root, def, tool) {
   if (def.damaged) dz.takeDamaged = true; dz.others = () => files.map((x) => x.file);
   const s2 = el("section.step", { hidden: !(def.opts || []).length }, el("h2", {}, "2. Options"), last?.box, f.box);
   trackLate(res, s2, () => asWords(f.val));
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. " + (def.multi === false ? "Your file" : "Your files")), dz.box, list), s2, el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
+  const own = def.shelf?.({ get: () => files, set: (l) => { files = l; draw(); }, dz, bar: () => go.closest(".run") }); // files that are shown in a way of their own: {box, draw()}
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. " + (def.multi === false ? "Your file" : "Your files")), dz.box, own ? own.box : list), s2, el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
   const move = (i, d) => { const [x] = files.splice(i, 1); files.splice(i + d, 0, x); draw(); };
   function draw() {
-    list.replaceChildren(...files.map((x, i) => {
+    if (own) own.draw(); else list.replaceChildren(...files.map((x, i) => {
       const li = el("li", { draggable: files.length > 1 }, el("span", {}, el("b", {}, x.name), el("i", {}, [size(x.size), x.pages && plural(x.pages, "page"), x.wasLocked && "opened with its password"].filter(Boolean).join(" · "))),
         def.order && files.length > 1 && el("button.ib", { type: "button", "aria-label": "Move up", disabled: !i, onclick: () => move(i, -1) }, "↑"), def.order && files.length > 1 && el("button.ib", { type: "button", "aria-label": "Move down", disabled: i === files.length - 1, onclick: () => move(i, 1) }, "↓"),
         el("button.ib", { type: "button", "aria-label": "Remove " + x.name, onclick: () => { files.splice(i, 1); draw(); } }, "×"));

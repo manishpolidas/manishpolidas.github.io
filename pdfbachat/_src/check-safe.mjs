@@ -20,7 +20,7 @@ for (const [f, t] of src) if (/\.js$/.test(f)) {
   for (const m of t.matchAll(/\bnew (?:Shared)?Worker\((?!new URL\("\.{1,2}\/)/g)) bad.push(`${f}:${at(t, m.index)}  a worker from an address that is not written out`);
   for (const m of t.matchAll(/\bRTCPeerConnection\(/g)) if (f !== "assets/lib/rtc.js") bad.push(`${f}:${at(t, m.index)}  only rtc.js connects to another browser`);
   for (const m of t.matchAll(/\bimport\(\s*(?!["'`]\.{1,2}\/)([^)]{1,60})/g)) if (!/^(base \+ "assets\/|`\.{1,2}\/|D \+ "speech\.js")/.test(m[1])) bad.push(`${f}:${at(t, m.index)}  import(${m[1]}: only parts of this site are loaded`);
-} else for (const m of t.matchAll(/@import|url\(\s*["']?(?!data:|["']?(?:fonts|\.\.?)\/|#|["'])/g)) bad.push(`${f}:${at(t, m.index)}  a style that loads from elsewhere`);
+} else for (const m of t.matchAll(/@import|url\(\s*["']?(?!data:|%23|["']?(?:fonts|\.\.?)\/|#|["'])/g)) bad.push(`${f}:${at(t, m.index)}  a style that loads from elsewhere`);
 // Two engines would go to a public store for their own parts when nobody tells them where these are.
 for (const [f, l] of Object.entries({ "assets/lib/core.js": ['workerPath: V + "', 'corePath: V + "', 'langPath: V + "', "isEvalSupported: false", "enableXfa: false"], "assets/lib/transcribe.js": ["wasmPaths = { mjs: D + ", "allowLocalModels = false"] })) for (const x of l) if (!src.get(f).includes(x)) bad.push(`${f}  "${x}" is gone. Without it the engine takes its own way`);
 

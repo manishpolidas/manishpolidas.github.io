@@ -1,7 +1,7 @@
 // Larger text on every page. With "Normal" this file is not loaded at all. With "Large" or "Very large" the page head loads it before the page is drawn, so nothing jumps.
-// It goes once through the rules of all.css and makes words, buttons and fields larger, and lets the phone layout start earlier. Pictures, papers and anything a tool sets itself stay as they are.
+// It goes once through the rules of all.css (and of stamps.css, when that theme is on) and makes words, buttons and fields larger, and lets the phone layout start earlier. Pictures, papers and anything a tool sets itself stay as they are.
 (() => {
-  const h = document.documentElement, LV = [1, 1.25, 1.5], ops = [], n2 = (n) => Math.round(n * 100) / 100, real = window.matchMedia.bind(window);
+  const h = document.documentElement, done = new Set(), LV = [1, 1.25, 1.5], ops = [], n2 = (n) => Math.round(n * 100) / 100, real = window.matchMedia.bind(window);
   let z = 1;
   const t = (s) => (s <= 18 ? s * z : s + 18 * (z - 1)); // big headings grow by the same steps as the text, not by the same share
   const px = (f) => (v) => v.replace(/([\d.]+)px/g, (_, n) => n2(f(+n)) + "px"), wide = (v) => (z === 1 ? v : v.replace(/((?:min|max)-width:\s*)([\d.]+)px/g, (_, a, n) => a + n2(n * z) + "px"));
@@ -25,7 +25,7 @@
   }
   window.matchMedia = (q) => real(still ? q : wide(q)); // a tool that asks "is this a wide screen?" gets the same answer as the styles
   window.pbSize = (i) => {
-    if (!ops.length) { if (!i) return; for (const s of document.styleSheets) if (/\/all\.css/.test(s.href)) walk(s.cssRules); }
+    if (!ops.length && !i) return; for (const s of document.styleSheets) if (/\/(all|stamps)\.css/.test(s.href) && !done.has(s)) { done.add(s); walk(s.cssRules); } // stamps.css may come later, see app.js
     const own = Math.max(1, parseFloat(getComputedStyle(h).fontSize) / 16 || 1); z = i ? Math.min(2, LV[i] * own) : 1; // larger text set in the browser itself is added to
     for (const f of ops) f(); h.style.setProperty("--z", z); if (i) h.dataset.size = i; else { delete h.dataset.size; h.style.removeProperty("--z"); }
   };

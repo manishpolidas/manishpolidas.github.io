@@ -1,7 +1,7 @@
 // Delivery challan: a numbered note that goes with the goods, and can become an invoice later.
 // Part of the GST invoice page (business.js), which lends its business details, customers, tax sums and saving. Challans are kept beside the invoices as "chal", which is only there once one was made.
 import { el, out, esc, plural, tick, uid, UserError } from "./core.js";
-import { fields, results, meter, busy, dialog } from "./ui.js";
+import { fields, results, meter, busy, dialog, trackLate } from "./ui.js";
 import { nextNo, taken } from "./repeat.js"; // what is exported besides NAME, fits and challans is for order.js
 import { numberOf, watch } from "./amount.js";
 
@@ -66,7 +66,7 @@ export function challans(k) {
   const tell = (where, text, act, bad) => { where.replaceChildren(...(text ? [el("p.ch-say" + (bad ? ".bad" : ""), {}, el("span", {}, text), act && el("button.btn.ghost.small", { type: "button", onclick: act.run }, act.label))] : [])); };
   const raw = () => { const { kind, ...v } = vals(); return { ...v, items: its.map((i) => ({ ...i })) }; }, empty = () => { const d = k.today(); return { no: next(d), date: d, pos: k.seller().state, why: WHY[0], items: [{ ...blankItem(), rate: 18 }] }; };
   /** What the person typed, without number and date. */
-  const core = (r) => JSON.stringify([...["bname", "baddr", "bgstin", "why", "other", "veh", "by", "driver", "phone", "notes"].map((x) => str(r[x]).trim()), !!r.val, r.items.map((i) => [i.name, i.qty, i.unit, i.price, i.hsn, i.disc, i.rate].map(str))]), none = (r) => core(r) === core({ why: WHY[0], items: [{ ...blankItem(), rate: r.items[0]?.rate }] });
+  const asOne = () => JSON.stringify([{ ...raw(), no: 0 }, k.seller()]), core = (r) => JSON.stringify([...["bname", "baddr", "bgstin", "why", "other", "veh", "by", "driver", "phone", "notes"].map((x) => str(r[x]).trim()), !!r.val, r.items.map((i) => [i.name, i.qty, i.unit, i.price, i.hsn, i.disc, i.rate].map(str))]), none = (r) => core(r) === core({ why: WHY[0], items: [{ ...blankItem(), rate: r.items[0]?.rate }] });
   function load(r) {
     mute = true; try { for (const f of FS) for (const id in f.val) if (id !== "kind") f.set(id, typeof f.val[id] === "boolean" ? !!r[id] : str(r[id]) || (id === "why" ? WHY[0] : id === "pos" ? k.seller().state : "")); } finally { mute = false; }
     its = (r.items.length ? r.items : [blankItem()]).map((i) => ({ ...blankItem(), ...i, name: str(i.name), hsn: str(i.hsn), unit: str(i.unit), qty: str(i.qty), price: i.price === 0 && !r.val ? "" : str(i.price), disc: i.disc === 0 ? "" : str(i.disc), rate: +i.rate || 0 }));
@@ -162,7 +162,7 @@ ${lines.length ? `<p><b>${plural(lines.length, "item")}. Total quantity: ${Objec
       s.chal = at < 0 ? [...l, c] : l.map((x, i) => (i === at ? c : x));
       const b = s.buyers.find((x) => x.bname === c.bname); k.keepWho(A, { bname: c.bname, baddr: c.baddr || str(b?.baddr), bgstin: c.bgstin || str(b?.bgstin), pos: c.bgstin || !b?.bgstin ? c.pos : b.pos, notes: s.seller.notes });
       const kept = k.save(); m.done(); made = core(raw()); tell(saidBox); own = false; stage(); k.saved(); refresh();
-      results(res, [out(v.no.replace(/\//g, "-") + ".pdf", pdf)], { name: `challan ${v.no}`, note: (v.three ? "Three copies in one file, each with its name at the top. " : "") + (kept ? "Saved in the list of challans below." : LOST) });
+      res.used = asOne(); results(res, [out(v.no.replace(/\//g, "-") + ".pdf", pdf)], { name: `challan ${v.no}`, note: (v.three ? "Three copies in one file, each with its name at the top. " : "") + (kept ? "Saved in the list of challans below." : LOST) });
       set("no", (auto = next(v.date))); paint();
     } catch (e) { m.fail(e, false, { say: "Stopped. Nothing was saved and no number was used up." }); } finally { working = false; go.disabled = box.inert = list.inert = false; }
   }
@@ -230,5 +230,5 @@ ${lines.length ? `<p><b>${plural(lines.length, "item")}. Total quantity: ${Objec
   /** What the form is filled from, to keep it with an invoice that is not finished, and to take it up again. Challans billed or removed since are left out. */
   const held = () => pend && { ids: pend.l.map((c) => c.id ?? c.no), tax: !!pend.tax, extra: str(pend.extra) };
   const hold = (x) => { const l = Array.isArray(x?.ids) ? all().filter((c) => x.ids.includes(c.id ?? c.no) && !c.bill) : []; pend = l.length ? { l, tax: !!x.tax, extra: str(x.extra) } : null; strip.said = ""; };
-  return { box, run, res, list, strip, due, open, refresh, look, ok, on, mark, held, hold, sellerChanged: () => shown && draw() };
+  trackLate(res, k.root, asOne); return { box, run, res, list, strip, due, open, refresh, look, ok, on, mark, held, hold, sellerChanged: () => shown && draw() };
 }

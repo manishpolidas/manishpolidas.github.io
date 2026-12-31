@@ -279,7 +279,7 @@ export function repeater(k) {
     for (const { w, pdf } of made) { w.made = true; outs.push(out(`${w.no.replace(/\//g, "-")} ${w.o.bname}`.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").trim().slice(0, 80).trim() + ".pdf", pdf, { note: `${w.o.bname || w.o.kind}, ₹${inr(w.t.total)}` })); }
     working = false; body.inert = false; door.disabled = false; if (cur?.made) { cur = null; ed = null; side.replaceChildren(el("p.small.rp-end", {}, "The invoices are below.")); for (const w of rows) w.slot?.replaceChildren(); }
     m.done(); paint(); if (!made.length) return m.fail({ name: "UserError", message: "None could be made. The reason is on each row." });
-    results(res, outs, { note: [said || "Saved to the list below the form.", fail && `${plural(fail, "invoice")} could not be made. The reason is on the row, and the numbers after it moved up.`].filter(Boolean).join(" "), zip: `invoices-${to}` });
+    results(res, outs, { done: true, note: [said || "Saved to the list below the form.", fail && `${plural(fail, "invoice")} could not be made. The reason is on the row, and the numbers after it moved up.`].filter(Boolean).join(" "), zip: `invoices-${to}` });
   }
   /** Called when the list or the form changes. */
   function refresh() {

@@ -9,7 +9,8 @@ const KEPT = new Set("gst-invoice pos-billing dues-book certificates form-letter
 const MOST = 200 * 1048576, live = new Map(), asked = new WeakSet(), wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let going = 0; // until when the page may be left without a question, because it was answered or is not needed
 
-const left = (e) => e.outs.filter((o) => !took.has(o.blob)), old = (e) => e.v?.classList.contains("old"), stands = (e) => e.box.isConnected && !e.box.hidden && e.dl.isConnected;
+const left = (e) => e.outs.filter((o) => !took.has(o.blob)), old = (e) => !e.quick && !e.o.name && e.v?.classList.contains("old"), // a paper with a number of its own is still wanted when the next one is typed
+  stands = (e) => e.box.isConnected && !e.box.hidden && e.dl.isConnected;
 const due = () => [...live.values()].filter((e) => stands(e) && !old(e) && left(e).some((o) => !asked.has(o.blob)));
 const noted = (l) => l.forEach((e) => left(e).forEach((o) => asked.add(o.blob)));
 const running = () => !!$("#tool .meter:not([hidden]):not(.bad):not(.st-end)");
@@ -23,6 +24,7 @@ took.watch = ({ box, outs, o, dl }) => {
   eyes.observe(box, { attributes: true, attributeFilter: ["hidden"], childList: true }); if (box.parentNode) eyes.observe(box.parentNode, { childList: true });
   if (!left(e).length && /^Download/.test(dl.textContent)) dl.textContent = dl.again = again(dl.textContent);
 };
+took.drop = (box) => live.delete(box);
 const other = (a, b) => a.length !== b.length || a.some((f) => !b.includes(f));
 function went(e) {
   if (e.held) return; if (e.quick || old(e) || !left(e).length) return void live.delete(e.box);

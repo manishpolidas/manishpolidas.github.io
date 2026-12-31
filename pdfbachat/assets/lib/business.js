@@ -1,6 +1,6 @@
 // GST invoice and shop billing. Everything typed here stays in localStorage on this device.
 import { el, L, out, esc, UserError, drawLine, measure, savePdf, download, plural } from "./core.js";
-import { fields, results, meter, toast, dialog, busy } from "./ui.js";
+import { fields, results, meter, toast, dialog, busy, trackLate } from "./ui.js";
 import { repeater } from "./repeat.js";
 import { challans, stand, fits as chalFit, NAME as CHALLAN } from "./challan.js";
 import { orders, fits as ordFit, NAME as ORDER } from "./order.js";
@@ -266,10 +266,10 @@ function invoice(root) {
       const pdf = await pdfOf(A, from ? { ...o, chal: from.map((c) => `${c.no} (${dmy(c.date)})`) } : o, use);
       const x = rowOf(A, o, use, pdf), kept = o.kind !== "Proforma invoice"; keepWho(A, o);
       if (kept) s.reg = [...s.reg.filter((r) => !(r.no === o.no && r.kind === o.kind && fy(r.date) === fy(o.date))), x]; if (from) ch.mark(from, o);
-      const said = store(kept ? [x] : []); auto = ""; made = { no: o.no, form: whole() }; news.textContent = ""; back.hidden = true; stored = true; forget(); register(); buyers(); ch.refresh(); m.done(); results(res, [out(o.no.replace(/\//g, "-") + ".pdf", pdf.pdf)], { name: `${o.kind.toLowerCase()} ${o.no}`, note: [said || "Saved to the list below the form.", from && `${from.map((c) => c.no).join(", ")} ${from.length > 1 ? "are" : "is"} now marked as billed in ${o.no}.`].filter(Boolean).join(" ") });
+      const said = store(kept ? [x] : []); auto = ""; made = { no: o.no, form: whole() }; news.textContent = ""; back.hidden = true; stored = true; forget(); register(); buyers(); ch.refresh(); m.done(); res.used = res.sig(); results(res, [out(o.no.replace(/\//g, "-") + ".pdf", pdf.pdf)], { name: `${o.kind.toLowerCase()} ${o.no}`, note: [said || "Saved to the list below the form.", from && `${from.map((c) => c.no).join(", ")} ${from.length > 1 ? "are" : "is"} now marked as billed in ${o.no}.`].filter(Boolean).join(" ") });
     } catch (e) { m.fail(e); } finally { making = false; if (asMade()) show(); }
   }
-  base = mine(); draw(); register(); buyers(); ch.refresh(); po.refresh(); recall();
+  trackLate(res, root, whole); base = mine(); draw(); register(); buyers(); ch.refresh(); po.refresh(); recall();
 }
 const dataUrl = (f) => new Promise((r, j) => { const x = new FileReader(); x.onload = () => r(x.result); x.onerror = j; x.readAsDataURL(f); });
 
@@ -407,9 +407,9 @@ function pos(root) {
       }
       d.setTitle("Bill " + no); const pdf = await savePdf(d); const n = s.n + 1, b = { no, date: today(), time, cust: bill.val.cust, pay: bill.val.pay, taxable: t.taxable, cgst: t.cgst, sgst: t.sgst, total: t.total, its: lines.map((x) => [x.name, x.qty, x.price, r2(x.taxable + x.cgst + x.sgst), ...(counted(s.items.find((y) => y.id === x.id)) ? [x.id] : [])]) };
       const said = change((v) => { v.n = Math.max(+v.n || 0, n); v.bills.push(b); sell(v.items, lines); }, () => keepShop(KEY, s)); st.billed(lines);
-      results(res, [out(`bill-${no.replace(/[\\/:*?"<>|]+/g, "-")}.pdf`, pdf)], { note: ["Use Preview to print on a receipt printer.", said === false ? "This browser did not save this bill, because its storage is full or turned off. Download the bill and note the total yourself." : said].filter(Boolean).join(" ") }); last = no; nextBill(); rep?.refresh(); res.hidden = false; m.done();
+      last = no; nextBill(); res.used = res.sig(); results(res, [out(`bill-${no.replace(/[\\/:*?"<>|]+/g, "-")}.pdf`, pdf)], { name: `bill ${no}`, note: ["Use Preview to print on a receipt printer.", said === false ? "This browser did not save this bill, because its storage is full or turned off. Download the bill and note the total yourself." : said].filter(Boolean).join(" ") }); rep?.refresh(); res.hidden = false; m.done();
     } catch (e) { m.fail(e); }
   }
-  draw(); st.refresh();
+  trackLate(res, root, () => JSON.stringify([cart, bill.val])); draw(); st.refresh();
 }
 export default { "gst-invoice": { mount: invoice }, "pos-billing": { mount: pos } };

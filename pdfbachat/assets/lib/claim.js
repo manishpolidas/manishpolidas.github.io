@@ -11,7 +11,7 @@ import { amount } from "./amount.js";
 const MOST = 1e11, DAY = 864e5, MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 /** "₹1,23,456.50", "Rs 340/-" -> paise. NaN when it is not a plain amount, null when nothing was typed. No fractions are ever added up. */
 export function paise(s) {
-  const a = amount(s); if (a.empty) return null; const [r, q = ""] = (a.text || "").split("."); if (a.bad || q.length > 2 || /^[^.,]*,\d{0,2}$/.test(String(s).replace(/[^\d.,]/g, ""))) return NaN; // "99,50" is asked about
+  const a = amount(s); if (a.empty) return null; const [r, q = ""] = (a.text || "").split("."); if (a.bad || q.length > 2) return NaN;
   const v = +r * 100 + +q.padEnd(2, "0"); return v < MOST ? v : NaN;
 }
 /** 12345650 -> "1,23,456.50" */

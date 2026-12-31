@@ -1,7 +1,7 @@
 // Purchase order: what to buy from a supplier, at which rates and by when, and later what came of it.
 // Part of the GST invoice page (business.js), next to the delivery challan (challan.js), whose numbering and paper it shares. Orders are kept beside the invoices as "ord", which is only there once one was made. Suppliers are read from the orders, so they never mix with the customers.
 import { el, out, esc, plural, tick, uid, UserError } from "./core.js";
-import { fields, results, lead, meter, busy, dialog } from "./ui.js";
+import { fields, results, lead, meter, busy, dialog, trackLate } from "./ui.js";
 import { taken } from "./repeat.js";
 import { CSS, low, num, real, series, stand, str, marked } from "./challan.js";
 
@@ -40,7 +40,7 @@ export function orders(k) {
   const tell = (at, text, act, bad) => { at.replaceChildren(...(text ? [el("p.ch-say" + (bad ? ".bad" : ""), {}, el("span", {}, text), act && el("button.btn.ghost.small", { type: "button", onclick: act.run }, act.label))] : [])); };
   const raw = () => { const { kind, ...v } = vals(); return { ...v, items: its.map((i) => ({ ...i })) }; }, empty = () => { const d = k.today(); return { no: next(d), date: d, items: [blankItem()] }; };
   /** What the person typed, without number and date. */
-  const core = (r) => JSON.stringify([...[...WHO, "need", "del", "gst", "notes"].map((x) => str(r[x]).trim()), r.items.map((i) => [i.name, i.qty, i.unit, i.price].map(str))]), none = (r) => core(r) === core({ items: [blankItem()] });
+  const asOne = () => JSON.stringify([{ ...raw(), no: 0 }, k.seller()]), core = (r) => JSON.stringify([...[...WHO, "need", "del", "gst", "notes"].map((x) => str(r[x]).trim()), r.items.map((i) => [i.name, i.qty, i.unit, i.price].map(str))]), none = (r) => core(r) === core({ items: [blankItem()] });
   function load(r) {
     mute = true; try { for (const f of FS) for (const id in f.val) if (id !== "kind") f.set(id, str(r[id])); } finally { mute = false; }
     its = (r.items.length ? r.items : [blankItem()]).map((i) => ({ name: str(i.name), qty: str(i.qty), unit: str(i.unit), price: str(i.price), ...(i.old && { old: true }) }));
@@ -135,7 +135,7 @@ ${t ? `<table class="tot"><tr class="g"><td><b>${GST[v.gst] || GST[""]}</b></td>
   }
   /** Orders go by message, so where the browser can share a file, that button comes first. */
   function give(v, pdf, note) {
-    results(res, [out(v.no.replace(/\//g, "-") + ".pdf", pdf)], { name: `purchase order ${v.no}`, note }); const l = [...res.querySelectorAll(".acts .btn")], sh = l.find((b) => b.textContent === "Share"), dl = l.find((b) => b.textContent === "Download");
+    res.used = asOne(); results(res, [out(v.no.replace(/\//g, "-") + ".pdf", pdf)], { name: `purchase order ${v.no}`, note }); const l = [...res.querySelectorAll(".acts .btn")], sh = l.find((b) => b.textContent === "Share"), dl = l.find((b) => b.textContent === "Download");
     if (sh && dl) { lead(res, sh); dl.before(sh); }
     const h = res.querySelector(".verdict"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   }
@@ -205,5 +205,5 @@ ${t ? `<table class="tot"><tr class="g"><td><b>${GST[v.gst] || GST[""]}</b></td>
     paint();
   }
   addEventListener("storage", (e) => { if (e.key === k.KEY && e.newValue && !working) { k.fresh(); refresh(); } });
-  return { box, run, res, list, due, open, refresh, sellerChanged: () => shown && paint() };
+  trackLate(res, k.root, asOne); return { box, run, res, list, due, open, refresh, sellerChanged: () => shown && paint() };
 }

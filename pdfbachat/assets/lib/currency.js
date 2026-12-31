@@ -100,8 +100,8 @@ export function purse(code, way) {
   const mark = (s, t) => (f.after ? t + NB + s : s + (f.gap || /[\p{L}.]$/u.test(s) ? NB : "") + t), own = [...new Set([sign, code])].map(esc).join("|"), such = (n) => (dec ? `${n} or ${n}${D}${"5".padEnd(dec, "0")}` : String(n)), most = 11 - dec;
   /** -> {n} or {bad: why}. Nothing is guessed: a comma or a dot in an odd place is asked about. */
   const money = (s) => {
-    s = String(s ?? "").trim(); const a = amount(s, { dec: D, cur: own }), other = D === "," ? "." : ","; if (a.empty) return { bad: "Type the amount." }; if (/^[^\d.,]*[-−–]\s*[\d.,]/.test(s)) return { bad: "Type the amount without a minus sign." };
-    const [w, q = ""] = (a.text || "").split("."); if (a.bad || (q && !s.includes(D) && s.includes(other) && !s.includes("٫"))) return { bad: `Type the amount in numbers, such as ${such(250)}.` }; if (/[^0]/.test(q.slice(dec))) return { bad: dec ? `Write at most ${dec} digits after the ${D === "," ? "comma" : "dot"}.` : `Type a whole number. ${name[0].toUpperCase() + name.slice(1)} have no smaller part.` };
+    s = String(s ?? "").trim(); const a = amount(s, { dec: D, cur: own }); if (a.empty) return { bad: "Type the amount." }; if (/^[^\d.,]*[-−–]\s*[\d.,]/.test(s)) return { bad: "Type the amount without a minus sign." };
+    const [w, q = ""] = (a.text || "").split("."); if (a.bad) return { bad: `Type the amount in numbers, such as ${such(250)}.` }; if (/[^0]/.test(q.slice(dec))) return { bad: dec ? `Write at most ${dec} digits after the ${D === "," ? "comma" : "dot"}.` : `Type a whole number. ${name[0].toUpperCase() + name.slice(1)} have no smaller part.` };
     if (w.length > most) return { bad: "That amount is too large for one entry." };
     const n = +w * unit + +q.slice(0, dec).padEnd(dec, "0"); return n > 0 ? { n } : { bad: "The amount should be more than zero.", zero: true };
   };

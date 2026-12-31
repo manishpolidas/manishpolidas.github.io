@@ -1,7 +1,7 @@
 // Receipt book: numbered receipts for money received, with the amount in words, and a list of all that were given.
 // Kept inside the dues book (dues.js, "rec" under pb-dues), so one backup holds both. Money is whole paise, or the smallest part of the one currency of the book. A number is used only once its receipt is made, and a cancelled receipt stays in the list.
 import { L, FAM, el, out, savePdf, stdFont, encodable, textPic, toBytes, plural, tick, PAPERS, paperHere, paperOf, paperSize, UserError } from "./core.js";
-import { field, meter, results, lead, dialog, busy } from "./ui.js";
+import { field, meter, results, lead, dialog, busy, trackLate } from "./ui.js";
 import { button, choice, BASE } from "./kit.js";
 import { words } from "./business.js";
 import { moveText } from "./repeat.js";
@@ -155,6 +155,7 @@ function mount(root) {
     if (!tidy(shopName.value, 80)) return ["Type your name or shop, so the receipt says who took the money.", shopName]; if (!startBad.hidden) return [startBad.textContent, start]; if (num() > TOP) return ["The next number is too long. Choose a smaller one.", start];
     const e = due && paidFor(due); if (e && e[PAISE] !== a.n) return [`The dues book says ${inr(e[PAISE])} for this payment. Type the same amount here, or press “Not for this payment”.`, amt];
   }
+  let of = ""; trackLate(res, root, () => JSON.stringify(of ? [month.value, q.value] : [amt, name, why, ref, date, by, tongue, sheet, shopName, addr].map((x) => x.value))); // what the result on the page is made from
   async function make() {
     if (working) return; await B.look(); if (B.state === "unread") return m.fail(new UserError("The book kept in this browser could not be read, so the next number is not known. See the message at the top."), false);
     const no = wrong(); if (no) { const d = no[1].closest("details"); if (d) d.open = true; no[1].focus(); return m.fail(new UserError(no[0]), false); }
@@ -168,10 +169,10 @@ function mount(root) {
         return v.rec?.some((x) => x.no === r.no) && `Another tab used ${r.no} just now, so this one has the next number. Press the button again.`;
       });
       if (kept && kept !== "held") throw new UserError(kept); ok = true; own = 0; start.value = ""; touched = false; due = null; clean(); line(from); line(lsaid); if (month.value !== "all") { month.replaceChildren(el("option", { value: r.date.slice(0, 7) })); month.dataset.s = ""; } q.value = ""; show(pdf, r, kept ? `This browser did not save it in the list. Download it now, and note number ${r.no} yourself.` : "Saved in the list.");
-    } catch (e) { m.fail(e, false, { say: "Stopped. Nothing was saved and no number was used up." }); } finally { working = false; go.disabled = plate.querySelector(".rc-two").inert = false; ok ? clear() : 0; draw(); }
+    } catch (e) { m.fail(e, false, { say: "Stopped. Nothing was saved and no number was used up." }); } finally { working = false; go.disabled = plate.querySelector(".rc-two").inert = false; if (ok) { clear(); res.used = res.sig(); } draw(); }
   }
   function show(pdf, r, note, name = `receipt ${r.no}`) {
-    results(res, [pdf], { name, note: `${inr(r.n)} from ${r.name}. ${note} ${r.two ? `Print on ${PAPERS[r.p || "a4"][0]} at 100%, then cut along the line.` : r.p === "letter" ? "Print on half US Letter. On US Letter it fills half the sheet at 100%." : "Print on A5. On A4 it fills half the sheet at 100%."}`, html: el("p.acts", {}, button("Print", () => { if (byHand()) window.open(URL.createObjectURL(pdf.blob), "_blank"); else printPdf(pdf.blob, "Receipt to print"); }, ".rc-pr"), button("Next receipt", () => { res.hidden = true; left.scrollIntoView({ block: "start" }); amt.focus({ preventScroll: true }); }, ".ghost"), r.due && dues()) });
+    of = ""; res.used = res.sig(); results(res, [pdf], { name, note: `${inr(r.n)} from ${r.name}. ${note} ${r.two ? `Print on ${PAPERS[r.p || "a4"][0]} at 100%, then cut along the line.` : r.p === "letter" ? "Print on half US Letter. On US Letter it fills half the sheet at 100%." : "Print on A5. On A4 it fills half the sheet at 100%."}`, html: el("p.acts", {}, button("Print", () => { if (byHand()) window.open(URL.createObjectURL(pdf.blob), "_blank"); else printPdf(pdf.blob, "Receipt to print"); }, ".rc-pr"), button("Next receipt", () => { res.hidden = true; left.scrollIntoView({ block: "start" }); amt.focus({ preventScroll: true }); }, ".ghost"), r.due && dues()) });
     const [d] = [...res.querySelectorAll(".acts .btn")].filter((b) => b.textContent === "Download"); if (d) lead(res, res.querySelector(".rc-pr")); const h = res.querySelector(".verdict"); h.tabIndex = -1; h.focus({ preventScroll: true });
   }
   async function reprint(r) {
@@ -188,7 +189,7 @@ function mount(root) {
   }
   async function excel() {
     if (working) return; working = true; xl.disabled = true; res.hidden = true;
-    try { m.set(0.3, "Making the list…"); await tick(); const l = shown().sort((a, b) => a.no - b.no || (a.id < b.id ? -1 : 1)), all = month.value === "all", o = out(`receipts-${all ? "all" : month.value}.xlsx`, await listXlsx(l, C())), ok = l.filter((r) => !r.x); m.done(); results(res, [o], { name: "list of receipts", note: `${also.textContent} Total ${inr(ok.reduce((a, r) => a + r.n, 0))}.` }); } catch (e) { m.fail(e, false, { say: "Stopped. Nothing was changed." }); } finally { working = false; xl.disabled = false; }
+    try { m.set(0.3, "Making the list…"); await tick(); const l = shown().sort((a, b) => a.no - b.no || (a.id < b.id ? -1 : 1)), all = month.value === "all", o = out(`receipts-${all ? "all" : month.value}.xlsx`, await listXlsx(l, C())), ok = l.filter((r) => !r.x); m.done(); of = "list"; res.used = res.sig(); results(res, [o], { name: "list of receipts", note: `${also.textContent} Total ${inr(ok.reduce((a, r) => a + r.n, 0))}.` }); } catch (e) { m.fail(e, false, { say: "Stopped. Nothing was changed." }); } finally { working = false; xl.disabled = false; }
   }
   /** A new day while the page is open: the date moves on, unless another day was chosen or the receipt is for a payment in the dues book. */
   let day = today(); const turn = () => { const d = today(); if (d === day) return; if (!working && !due && date.value === day) date.value = d; date.max = d; day = d; look(); }; document.addEventListener("visibilitychange", () => { if (!document.hidden) turn(); }); setInterval(turn, 30000);

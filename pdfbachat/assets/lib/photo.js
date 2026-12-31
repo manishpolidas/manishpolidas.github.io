@@ -1,7 +1,7 @@
 // Photo and signature fitter: crop to the shape a form asks for, save at exact pixels inside a KB range, then read the saved file back and check it.
 // KB: some sites count 1000 bytes, others 1024. The largest limit uses 1000 and the smallest 1024, the stricter side each time, so the file passes either way.
 import { el, out, download, loadImage, canvasOf, toBytes, tick, UserError } from "./core.js";
-import { dropzone, fields, meter, busy, toDesk, handTo, wayBack, nextLine, headOf, took, wasSaved } from "./ui.js";
+import { dropzone, fields, meter, busy, toDesk, handTo, wayBack, nextLine, headOf, took, wasSaved, watched, unwatched } from "./ui.js";
 import { limitsBar } from "./limits.js";
 
 const FULL = 12e6, VIEW = 1200, ZOOM = 10, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), num = (n) => n.toLocaleString("en-IN"), size = (n) => `${num(Math.round(n / 102.4) / 10)} KB`;
@@ -238,10 +238,11 @@ function mount(root) {
   }
   /** Finished pictures stay here while you do the other one. Changing a picture takes its old file away. */
   function finished() {
-    const d = all.filter((s) => s.done), k = d.map((s) => s.done.key ||= Math.random()).join() + cur.id; if (k === shown) return; shown = k; res.hidden = !d.length; if (!d.length) return res.replaceChildren();
+    const d = all.filter((s) => s.done), k = d.map((s) => s.done.key ||= Math.random()).join() + cur.id; if (k === shown) return; shown = k; res.hidden = !d.length; if (!d.length) { unwatched(res); return res.replaceChildren(); }
+    const outs = d.map((s) => s.done), take = el("button", { type: "button", hidden: true, onclick: () => outs.filter((r) => !took.has(r.blob)).forEach((r) => download(r.blob, r.name)) }); // for “Download and go”
     const bad = d.flatMap((s) => s.done.rows).filter((r) => !r[2]).length; headOf(res, d.map((s) => s.done), { warn: bad ? "Not everything fits" : "" });
     res.replaceChildren(el("div.verdict" + (bad ? ".ph-no" : ""), { role: "status" }, el("b", {}, res.says()), el("span", {}, bad ? `${bad} of your numbers ${bad > 1 ? "are" : "is"} not met` : "It matches every number you typed")),
-      ...d.map((s) => card(s)), el("p.small", {}, "Checked by opening the finished file again. KB is counted as 1000 bytes for the largest size and 1024 for the smallest, so the file passes whichever way a site counts. A form may have other rules, such as the background or the size of the face. Those are not checked here."));
+      ...d.map((s) => card(s)), el("p.small", {}, "Checked by opening the finished file again. KB is counted as 1000 bytes for the largest size and 1024 for the smallest, so the file passes whichever way a site counts. A form may have other rules, such as the background or the size of the face. Those are not checked here."), take); watched({ box: res, outs, o: {}, dl: take });
   }
   function card(s) {
     const r = s.done, back = r.met && s === all[sign ? 1 : 0] && wayBack([r]), other = all.find((x) => x !== s), url = URL.createObjectURL(r.blob), file = new File([r.blob], r.name, { type: r.blob.type });

@@ -373,20 +373,24 @@ function goBack(box) { const s = choices(box); if (!s) return; const h = s.query
 /** What was chosen, as words to compare. */
 export const asWords = (v) => JSON.stringify(v, (k, x) => (x instanceof Blob ? [x.name, x.size, x.lastModified] : x));
 /** The page tells what is chosen now: sig(). It notes res.used = that, when a run starts. Any press or key in watch looks again. */
-export function trackLate(res, watch, sig) { res.sig = sig; for (const e of ["input", "change", "click", "keyup", "pointerup", "drop"]) watch.addEventListener(e, () => setTimeout(() => res.late?.()), true); }
-/** For pages that do not tell: the fields beside the result, after someone typed or chose. Not where a finished paper has its own name, such as receipt 48. */
+export function trackLate(res, watch, sig) { res.sig = sig; for (const e of ["input", "change", "click", "keyup", "pointerup", "drop"]) watch.addEventListener(e, () => { setTimeout(() => res.late?.()); clearTimeout(res.soon); res.soon = setTimeout(() => res.late?.(), 700); }, true); } // once more a little later, for what a page reads after a pause
+/** For pages that do not tell: the fields beside the result, after someone typed or chose. */
 function byFields(box) {
   const at = $("#tool"), all = () => [...(at?.querySelectorAll(".work :is(select,input,textarea),.desk2 :is(select,input,textarea)") || [])].filter((n) => !/^(file|search)$/.test(n.type) && !box.contains(n) && !n.closest("dialog")), val = (n) => (/^(checkbox|radio)$/.test(n.type) ? n.checked : n.value), was = new Map(all().map((n) => [n, val(n)])), fresh = new Set();
   const on = (e) => { if (!box.isConnected || box.seenBy !== on) return at.removeEventListener("change", on), at.removeEventListener("input", on); const n = e.target; if (!was.has(n) && all().includes(n)) fresh.add(n); box.late?.([...was].some(([k, v]) => k.isConnected && val(k) !== v) || [...fresh].some((k) => k.isConnected)); };
   box.seenBy = on; if (at) { at.addEventListener("change", on); at.addEventListener("input", on); }
 }
 /** Marks the result as made before the last change, or as normal again. */
-function lateMark(box, dl) {
+function lateMark(box, dl, name) {
   const v = box.querySelector(".verdict"), h = v.querySelector("b"), was = [0, dl.textContent, dl.classList.contains("ghost")], say = el("span.vh", { role: "status" }); v.append(say); let is = false;
-  return (on = box.sig ? box.sig() !== box.used : is) => { if (on === is || box.hidden) return; is = on; v.classList.toggle("old", on); box.classList.toggle("late", on); h.textContent = on ? "Made before your last change" : box.says(); dl.textContent = on ? (/\ball\b/.test(was[1]) ? "Download the earlier ones" : "Download the earlier one") : dl.again || was[1]; dl.classList.toggle("ghost", on || was[2]); say.textContent = on ? "The file below was made before your last change." : "The file below has your choices."; };
+  return (on = box.sig ? box.sig() !== box.used : is) => { if (on === is || box.hidden) return; is = on; if (on) was[2] = dl.classList.contains("ghost"); v.classList.toggle("old", on); box.classList.toggle("late", on); h.textContent = on ? "Made before your last change" + (name ? `: ${name}` : "") : box.says(); dl.textContent = on ? (/\ball\b/.test(was[1]) ? "Download the earlier ones" : "Download the earlier one") : dl.again || was[1]; dl.classList.toggle("ghost", on || was[2]); say.textContent = on ? "The file below was made before your last change." : "The file below has your choices."; };
 }
 
 /* ---------- Results ---------- */
+/** Tells unsaved.js of files that are ready and not taken yet, so that leaving asks first. x: {box, outs, o, dl: the button that takes them all}. results() does it, a page with a plate of its own does it itself. */
+const newest = new WeakMap(); export function watched(x) { if (room) return; newest.set(x.box, x); took.watch ? took.watch(x) : import("./unsaved.js").then(() => newest.get(x.box) === x && took.watch(x)).catch((e) => console.warn(e)); }
+/** Those files are gone from the page, and need no question any more. */
+export function unwatched(box) { newest.delete(box); took.drop?.(box); }
 /** The first line of a result, for results() and for pages with a plate of their own: box.says() gives it, box.taken(files, word) notes what left the page. A line that warns stays. */
 export function headOf(box, outs, { name, again, warn, miss }) {
   const how = new Map(outs.filter((x) => took.has(x.blob)).map((x) => [x.blob, "Downloaded"])), many = outs.length > 1 && plural(outs.length, "file"), full = (w) => (name || many ? `${w}: ${name || many}` : w); let said = how.size;
@@ -413,7 +417,7 @@ const pass = async (href, fs, b) => { b.disabled = true; try { await handTo(href
 export function toDesk(outs) { const l = outs.filter((x) => x.blob.size && /^(application\/pdf|image\/(jpeg|png|webp))$/.test(x.blob.type)); made(l); return l.length > 0 && l.length <= 30 && el("button.btn.ghost", { type: "button", onclick: (e) => pass(document.documentElement.dataset.base, l, e.currentTarget) }, "Put on the desk"); }
 /** The line "Next:" under a result (next.js), empty until that file is here. outs: what was made. get: the files as they are when a step is pressed, on pages where they can still change. */
 export function nextLine(outs, id = HERE(), get) { const p = el("p.next", { hidden: true }); import("./next.js").then((m) => m.line(p, id, outs, (to, fs, b) => pass(BASE() + to + "/", fs, b), get)).catch(() => p.remove()); return p; }
-/** Show outputs. outs: [{name, blob, note, said: its size in other words}]; o: {before: bytes in, note, html: Node, left: files not done, did: what was done, in a few words, for the list of earlier versions, miss: {name, say, save} when the wanted end was not reached, warn: a finished result that has to be looked at first, as the head says it, foot: Node after everything else, again: the heading of a result that unsaved.js brings back} */
+/** Show outputs. outs: [{name, blob, note, said: its size in other words}]; o: {before: bytes in, note, html: Node, left: files not done, did: what was done, in a few words, for the list of earlier versions, miss: {name, say, save} when the wanted end was not reached, warn: a finished result that has to be looked at first, as the head says it, foot: Node after everything else, again: the heading of a result that unsaved.js brings back, done: true when nothing on the page can change what this file should hold, or when the page marks it itself} */
 export function results(box, outs, o = {}) {
   toast.off?.(); made(outs, o); box.late = box.seenBy = null; box.classList.remove("late"); headOf(box, outs, o);
   const base = document.documentElement.dataset.base, total = outs.reduce((a, x) => a + x.blob.size, 0), one = outs.length === 1;
@@ -434,11 +438,11 @@ export function results(box, outs, o = {}) {
   } }, o.miss && !room ? o.miss.save : one ? "Download" : "Download all (ZIP)");
   box.replaceChildren(...[o.miss ? el("div.verdict.ph-no.sb-no", { role: "alert" }, el("b", {}, o.miss.name), el("span", {}, o.miss.say)) : el("div.verdict" + (o.warn ? ".ph-no.sb-no" : ""), o.warn ? { role: "alert" } : {}, el("b", {}, box.says()), el("span", {}, isPdf && el("bdi", {}, outs[0].name), isPdf && " · ", saved > 0 ? `${size(o.before)} → ${size(total)}, ${saved > 99 ? "over 99" : saved}% smaller` : size(total))),
     o.left?.length && leftOut(o.left), o.note && el("p.small", {}, o.note), o.html, ...((a, b) => (o.saveFirst ? [b, o.more, a] : [a, b]))(pdfs.length > 0 && !own && pictures(box, pdfs), el("p.acts", {}, back && back.btn, dl, toDesk(outs), view, older, share)), back?.note && el("p.small", {}, back.note), (!one || !isPdf) && list, next, o.foot].filter(Boolean));
-  box.hidden = false; if (!own && !o.name && !o.again && (box.sig || (pdfs.length && choices(box)))) { box.late = lateMark(box, dl); box.sig ? box.late() : byFields(box); }
+  box.hidden = false; if (!o.done && !o.again && (box.sig || choices(box))) { box.late = lateMark(box, dl, o.name); box.sig ? box.late() : byFields(box); }
   else { box.late = (on = !!box.sig && box.sig() !== box.used) => box.classList.toggle("late", on); box.sig || byFields(box); } // no words change here, only the main button gets its colour back for the next one
   if (!one && !room && "showDirectoryPicker" in window && !matchMedia("(pointer:coarse)").matches) import("./to-folder.js").then((m) => m.beside(dl, outs, (l) => wasSaved(l, "Saved"))).catch((e) => console.warn(e)); // "Save to a folder", where the browser can
   if (!room) import("./mine-pick.js").then((m) => m.beside(dl, outs, (l) => wasSaved(l, "Kept in My papers"))).catch((e) => console.warn(e)); // "Keep in My papers", for who uses it
-  if (!room) { const x = { box, outs, o, dl }; took.watch ? took.watch(x) : import("./unsaved.js").then(() => took.watch(x)).catch((e) => console.warn(e)); }
+  watched({ box, outs, o, dl });
   bringUp(box); tellDone(box);
   if (room) document.dispatchEvent(new CustomEvent("pb-result", { detail: { box, outs, o } }));
 }

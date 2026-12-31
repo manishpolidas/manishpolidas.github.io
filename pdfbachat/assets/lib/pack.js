@@ -1,7 +1,7 @@
 // Upload pack: one line for each paper a form asks for. Every file is turned into the type wanted, made to fit its limit and measured here.
 // 1 KB is 1,000 bytes and 1 MB is 1,000,000 everywhere in this file, so a result passes whichever way a form counts.
 import { L, TYPES, el, intake, openJs, openLib, savePdf, loadImage, cutOff, cutWords, download, zipAll, plural, stem, uid, UserError } from "./core.js";
-import { fields, meter, dialog, toast, askPassword, errorText, busy, wayBack } from "./ui.js";
+import { fields, meter, dialog, toast, askPassword, errorText, busy, wayBack, hear, took, wasSaved, watched, unwatched } from "./ui.js";
 import { load } from "../tool.js";
 import { numberOf } from "./amount.js";
 import { keepButton, onMine, pick as fromMine, pickAll } from "./mine-pick.js";
@@ -147,7 +147,8 @@ function mount(root) {
   const toggle = (on) => { panel.hidden = !on; pasteB.setAttribute("aria-expanded", String(on)); (on ? area : pasteB).focus(); };
   const addB = el("button.btn.ghost.small", { type: "button", onclick: () => { const r = add(); after(); r.nameI.focus(); } }, "Add a line"), pasteB = el("button.btn.ghost.small", { type: "button", "aria-expanded": "false", "aria-controls": "pk-paste", onclick: () => toggle(panel.hidden) }, "Paste a list"), saveB = el("button.btn.ghost.small", { type: "button", onclick: keep }, "Save this list"), emptyB = el("button.btn.ghost.small", { type: "button", hidden: true, onclick: startEmpty }, "Start empty"), keptP = el("p.small", { role: "status", hidden: true });
   const go = el("button.btn", { type: "button", onclick: run }, "Make them fit"), home = el("span", { hidden: true }), zip = el("button.btn", { type: "button", hidden: true, onclick: saveAll }), hold = el("span", { hidden: true, style: { display: "contents" } }, keepButton(() => ready().map((r) => ({ name: fileName(r), blob: r.st.blob })))), fillB = el("button.btn.ghost.small", { type: "button", hidden: true, onclick: fill }, "Fill from My papers"), empty = () => rows.filter((r) => r.name.trim() && !r.files.length);
-  root.append(el("div.plate.work.pk", {}, el("section.step", {}, el("h2", {}, "Your papers"), el("p.small", {}, "Add a line for each paper, with the type and the largest size the form gives. Then put your file on it. Files stay on this device."), chips, el("p.acts", {}, pasteB, saveB, fillB), panel, said, list, el("p.acts", {}, addB, emptyB), keptP), el("section.step.run", {}, sum, el("p.acts", {}, home, go, zip, hold), m.box)));
+  const runs = el("section.step.run", {}, sum, el("p.acts", {}, home, go, zip, hold), m.box);
+  root.append(el("div.plate.work.pk", {}, el("section.step", {}, el("h2", {}, "Your papers"), el("p.small", {}, "Add a line for each paper, with the type and the largest size the form gives. Then put your file on it. Files stay on this device."), chips, el("p.acts", {}, pasteB, saveB, fillB), panel, said, list, el("p.acts", {}, addB, emptyB), keptP), runs));
 
   /* The lines on the page stay in this browser while they are worked on, apart from the saved lists. Files never do. Written only when they differ from what the page began with. */
   const lines = () => asked().map((r) => ({ name: r.name.trim(), type: r.type, size: r.size.trim(), unit: r.unit, low: r.low })), sig = () => JSON.stringify([listName, lines()]); let base = '["",[]]', timer = 0, stored = false;
@@ -201,7 +202,7 @@ function mount(root) {
     if (bad) kids.push(el("p.bad", {}, `“${r.sizeI.value.trim()}” is not a size. Type a number, like 300.`));
     if (msg) kids.push(el("p.bad", {}, msg));
     if (s?.work) kids.push(el("p", {}, "Working…"));
-    if (s?.ok) kids.push(el("p", {}, el("b.pk-ready", {}, `Ready, ${show(s.size)}`), cap(r) ? ` (limit ${capText(r)})` : " (no limit was typed)", el("small", {}, `${fileName(r)}. ${s.note}`)), ...[s.small && el("p.note", {}, `This file is smaller than the form's smallest size, ${show(r.low)}. `, r.type === "pdf" ? "Scan the paper again at a higher setting." : el("span", {}, "The ", el("a", { href: "../photo-fitter/" }, "Resize photo and signature"), " can meet both sizes."))].filter(Boolean), el("p.acts", {}, el("button.btn.small", { type: "button", "aria-label": `Download ${fileName(r)}`, onclick: () => download(s.blob, fileName(r)) }, "Download"), el("button.btn.ghost.small", { type: "button", "aria-label": `Look at ${fileName(r)}`, onclick: () => { const u = URL.createObjectURL(s.blob); window.open(u, "_blank"); setTimeout(() => URL.revokeObjectURL(u), 6e5); } }, "Look at it")));
+    if (s?.ok) kids.push(el("p", {}, el("b.pk-ready", {}, `Ready, ${show(s.size)}`), cap(r) ? ` (limit ${capText(r)})` : " (no limit was typed)", el("small", {}, `${fileName(r)}. ${s.note}`)), ...[s.small && el("p.note", {}, `This file is smaller than the form's smallest size, ${show(r.low)}. `, r.type === "pdf" ? "Scan the paper again at a higher setting." : el("span", {}, "The ", el("a", { href: "../photo-fitter/" }, "Resize photo and signature"), " can meet both sizes."))].filter(Boolean), el("p.acts", {}, el("button.btn.small", { type: "button", "aria-label": `Download ${fileName(r)}`, onclick: (e) => { download(s.blob, fileName(r)); took.say?.(e.currentTarget); hear(`Downloaded: ${fileName(r)}`); } }, "Download"), el("button.btn.ghost.small", { type: "button", "aria-label": `Look at ${fileName(r)}`, onclick: () => { const u = URL.createObjectURL(s.blob); window.open(u, "_blank"); setTimeout(() => URL.revokeObjectURL(u), 6e5); } }, "Look at it")));
     r.out.replaceChildren(...kids); r.out.hidden = !kids.length;
   }
   const ready = () => rows.filter((r) => r.st?.ok), asked = () => rows.filter((r) => !blank(r));
@@ -211,7 +212,8 @@ function mount(root) {
     busy(some || all.length > 1); go.hidden = !!done && !running; go.disabled = running || !!opening || !some; saveB.disabled = !all.length; fillB.hidden = !kept || empty().length < 2; emptyB.hidden = !all.length; emptyB.disabled = running || !!opening; clearTimeout(timer); timer = setTimeout(store, 400);
     go.classList.toggle("ghost", ok.length > 0 && !running); go.textContent = ok.length && !running ? "Do the rest" : "Make them fit";
     const mine = ok.filter((r) => r.k), to = !running && mine.length > 0 && wayBack(mine.map((r) => ({ name: fileName(r), blob: r.st.blob })), "." + mine.map((r) => r.k).join(".")); home.replaceChildren(...(to ? [to.btn] : [])); home.hidden = !to; hold.hidden = !ok.length || running || !!to; zip.classList.toggle("ghost", !!to);
-    zip.hidden = !ok.length || running; zip.textContent = ok.length === 1 ? "Download" : `Download ${ok.length} files (ZIP)`;
+    zip.hidden = !ok.length || running; if (zip.textContent !== "Downloaded" || zip.n !== ok.length) zip.textContent = ok.length && ok.every((r) => took.has(r.st.blob)) ? "Download again" : ok.length === 1 ? "Download" : `Download ${ok.length} files (ZIP)`; zip.n = ok.length;
+    if (ok.length && !running) watched({ box: runs, outs: ok.map((r) => ({ name: fileName(r), blob: r.st.blob })), o: {}, dl: zip }); else unwatched(runs);
     sum.hidden = running || !(ok.length || wrong); sum.replaceChildren(...[done ? [ok.length === 1 ? "Your paper is ready. " : `All ${ok.length} papers are ready. `, el("span", {}, ok.length === 1 ? "Look at it before you upload it." : "Look at each file before you upload it.")] : `${ok.length} of ${all.length} ready. `].flat(), ...(wrong && !done ? [el("button.lnk", { type: "button", onclick: () => { wrong.li.scrollIntoView({ block: "center" }); wrong.addF.focus({ preventScroll: true }); } }, `See line ${rows.indexOf(wrong) + 1}`)] : []));
   }
   function addText(text) {
@@ -268,8 +270,8 @@ function mount(root) {
     (zip.hidden ? go : zip).focus({ preventScroll: true });
   }
   async function saveAll() {
-    const ok = ready(); if (ok.length === 1) return download(ok[0].st.blob, fileName(ok[0]));
-    zip.disabled = true; try { const z = await zipAll(ok.map((r) => ({ name: fileName(r), blob: r.st.blob })), (clean(listName) || "upload-pack") + ".zip"); download(z.blob, z.name); } catch (e) { m.fail(e); } zip.disabled = false;
+    const ok = ready(), all = ok.map((r) => ({ name: fileName(r), blob: r.st.blob })), said = () => { wasSaved(all); took.say?.(zip); hear(`Downloaded: ${plural(all.length, "file")}`); }; if (ok.length === 1) { download(all[0].blob, all[0].name); return said(); }
+    zip.disabled = true; try { const z = await zipAll(all, (clean(listName) || "upload-pack") + ".zip"); download(z.blob, z.name); said(); } catch (e) { m.fail(e); } zip.disabled = false;
   }
 
   /* Saved lists */

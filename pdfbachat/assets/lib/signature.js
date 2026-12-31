@@ -1,7 +1,7 @@
 // Signature cleaner: a photo of ink on paper becomes dark ink on clean white, or on nothing, trimmed close and saved at the size a form asks for.
 // How it finds the ink: how dark is each point against the paper right next to it (so shadows drop out), which marks are straight lines that cross the whole picture (ruled paper, folds), and which marks hold at least one clearly dark part (so faint ends of real strokes stay and faint dirt goes).
 import { el, download, plural, UserError } from "./core.js";
-import { dropzone, fields, meter, busy, dialog, toDesk, toast, headOf, wasSaved } from "./ui.js";
+import { dropzone, fields, meter, busy, dialog, toDesk, toast, headOf, wasSaved, watched, unwatched } from "./ui.js";
 import { open, ask, pixels, wanted, finish } from "./photo.js";
 import { limitsBar } from "./limits.js";
 
@@ -246,7 +246,7 @@ function mount(root) {
   const go = el("button.btn", { type: "button", onclick: () => run("jpg") }, "Save signature"), goP = el("button.btn.ghost", { type: "button", onclick: () => run("png") }, "See-through PNG");
   const plate = el("div.plate.work.sig", {}, el("section.step", {}, el("h2", {}, "1. Your signature"), dz.box, el("p.small", {}, "Dark pen, plain white paper, daylight. Use only your own signature. Some forms also refuse edited pictures, so read the rules."), file), clean, form, el("section.step.run", {}, el("p.acts", {}, go, goP), m.box)); root.append(plate, res);
 
-  const stale = () => { res.hidden = true; res.replaceChildren(); if (!m.box.hidden && !working) m.done(); }, colourOf = () => (colour === "own" ? own : COL[colour]), tell = (t) => { about.textContent = t; about.hidden = !t; };
+  const stale = () => { unwatched(res); res.hidden = true; res.replaceChildren(); if (!m.box.hidden && !working) m.done(); }, colourOf = () => (colour === "own" ? own : COL[colour]), tell = (t) => { about.textContent = t; about.hidden = !t; };
   function sync() { clean.hidden = !found; form.hidden = !found; go.disabled = goP.disabled = working || !ink; busy(!!pic); if (camB) camB.classList.toggle("ghost", !!pic); }
   function sizes() { const p = pixels(f.val), { w, h, unit, dpi } = f.val; px.textContent = p ? `The file will be exactly ${num(p[0])} × ${num(p[1])} pixels.` : unit !== "px" && w > 0 && h > 0 && !dpi ? "Type the dpi to turn this size into pixels." : w > 0 || h > 0 ? `Type the ${w > 0 ? "height" : "width"} too.` : ink ? `Its own size is ${natural().map(num).join(" × ")} pixels.` : ""; }
   const natural = () => { const e = 1.1; let W = ink.w, H = ink.h; const k = min(1, 1600 / max(W, H)); W *= k; H *= k; const m2 = edgeOf(W, H); return [round(W * e) || 8, round(H + 2 * m2 + H * 0.02)].map((v) => max(16, v)); };
@@ -311,6 +311,7 @@ function mount(root) {
     res.replaceChildren(head, el("section.ph-card", {}, el("div.ph-pic", {}, el("img", { src: url, alt: "The finished signature" })), el("div", {}, el("h3", {}, r.name), el("p.ph-size", {}, `${r.rows[0][1]} pixels, ${inKb(r.blob.size)} (${num(r.blob.size)} bytes)`), el("ul.ph-rules", {}, r.rows.map(([a, v, ok]) => el("li" + (ok ? ".good" : ".bad"), {}, el("b", {}, ok ? "Met" : "Not met"), el("span", {}, a), !ok && el("i", {}, "It is " + v)))), r.notes.map((n) => el("p.note", {}, n)), bar.offer(),
       el("p.acts", {}, el("button.btn" + (bad ? "" : ".main"), { type: "button", onclick: () => download(r.blob, r.name) }, bad ? "Download anyway" : "Download again"), el("button.btn.ghost", { type: "button", onclick: toPdf }, "Use it on a PDF"), toDesk([r]), navigator.canShare?.({ files: [fl] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: [fl] }).then(() => wasSaved([r], "Shared"), () => {}) }, "Share")))),
       el("p.small", {}, "Checked by opening the finished file again. KB is counted as 1000 bytes for the largest size and 1024 for the smallest, so the file passes whichever way a site counts. A form may have other rules. Those are not checked here."));
+    if (bad) watched({ box: res, outs: [r], o: {}, dl: res.querySelector(".acts .btn") }); // the one that fits was downloaded already
     res.hidden = false; head.focus({ preventScroll: true }); res.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" });
   }
   /** Sign PDF offers the signature it finds under this name. It is the same place its own "Remember" uses. */

@@ -1,5 +1,5 @@
 // Tools that move, stamp and describe pages.
-import { L, $, el, UserError, pages, rangeName, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, visual, visualSize, drawLine, measure, stdFont, encodable, embedPic, uprightPic, blocks, rgbOf, intake, out, tick, loadImage, canvasOf, content, seen } from "./core.js";
+import { L, $, el, UserError, idle, pages, rangeName, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, visual, visualSize, drawLine, measure, stdFont, encodable, embedPic, uprightPic, blocks, rgbOf, intake, out, tick, loadImage, canvasOf, content, seen } from "./core.js";
 import { runner, dropzone, fields, meter, results, beside, toast, dialog, askPassword, field, errorText, trackLate, asWords } from "./ui.js";
 import { bring, hold, drop, isTagged } from "./tags.js";
 import { partsOf, lineOf, inkOf, today, pageLine, writePicture } from "./purpose.js";
@@ -420,7 +420,7 @@ function plan(n, o, got) {
     const names = new Map(); for (const b of top) if (!names.has(b.page)) names.set(b.page, b.title);
     sets = cut([...names.keys()], names); if (!names.has(0)) sets[0].name = "Start";
   } else if (o.mode === "blank") {
-    const b = new Set(got.blank); if (!b.size) throw new UserError("No blank pages were found, so there is nowhere to split.");
+    const b = new Set(got.blank); if (!b.size) throw idle("No blank pages were found, so there is nowhere to split.");
     let cur = []; for (let i = 0; i <= n; i++) { if (i === n || b.has(i)) { if (cur.some((x) => !b.has(x))) { sets.push({ ix: cur }); cur = []; } if (o.drop) cur = []; else if (i < n) cur.push(i); } else cur.push(i); }
     if (cur.length && sets.length) sets.at(-1).ix.push(...cur); // blank pages at the very end
     if (!sets.length) throw new UserError("Every page looks blank at this setting. Try a stricter one.");
@@ -502,7 +502,7 @@ const extract = {
 };
 const reverse = {
   each: true, action: "Reverse pages",
-  async run({ file }) { gc.P = await L.lib(); const d = await openLib(file.bytes), n = d.getPageCount(); if (n < 2) throw new UserError("This PDF has one page, so there is nothing to reverse."); keepPages(d, seq(0, n).reverse()); return [await pdfOut(`${stem(file.name)}-reversed.pdf`, d)]; },
+  async run({ file }) { gc.P = await L.lib(); const d = await openLib(file.bytes), n = d.getPageCount(); if (n < 2) throw idle("This PDF has one page, so there is nothing to reverse."); keepPages(d, seq(0, n).reverse()); return [await pdfOut(`${stem(file.name)}-reversed.pdf`, d)]; },
 };
 const mix = {
   min: 2, order: true, action: "Mix PDFs",
@@ -726,7 +726,7 @@ const removeBlank = {
   opts: [{ ...blankOpt, hint: "Use the last one for scans. Check the list of removed pages afterwards." }],
   async run({ file, opts: o, progress }) {
     gc.P = await L.lib(); const b = await blanks(file.bytes, o.level, progress), d = await openLib(file.bytes), n = d.getPageCount(), s = new Set(b);
-    if (!b.length) throw new UserError(`No blank pages were found in “${file.name}”.${o.level === "loose" ? "" : " If it is a scan, try a looser setting."}`);
+    if (!b.length) throw idle(`No blank pages were found in “${file.name}”.${o.level === "loose" ? "" : " If it is a scan, try a looser setting."}`);
     if (b.length === n) throw new UserError("Every page looks blank at this setting. Try a stricter one.");
     keepPages(d, seq(0, n).filter((i) => !s.has(i)));
     return { outs: [await pdfOut(`${stem(file.name)}-no-blanks.pdf`, d)], note: `Removed ${plural(b.length, "blank page")}: ${b.map((i) => i + 1).join(", ")}. ${plural(n - b.length, "page")} left.` };

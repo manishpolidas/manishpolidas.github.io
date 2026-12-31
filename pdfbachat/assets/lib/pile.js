@@ -43,7 +43,7 @@ async function kept(x, s) {
   return s.id !== "protect-pdf" ? o : { ...o, bare: !o.keep?.wasLocked, note: [o.note, o.keep?.wasLocked ? "still has the lock it came with" : "not locked"].filter(Boolean).join(" · ") };
 }
 
-/** Sends files through steps: [{id, d, val, name, only}]. c: {from: steps before these, nth, of: which file it is, say(i, share, words), notes, gate(): waits while paused, taken(i): what other files got from step i, made(i, outs, skips: [{x, name, why}], files before the step), who: a Map that remembers which files each one came from}.
+/** Sends files through steps. A step with nothing to do in a file, see idle() in core.js, passes it on as it is and says so: [{id, d, val, name, only}]. c: {from: steps before these, nth, of: which file it is, say(i, share, words), notes, gate(): waits while paused, taken(i): what other files got from step i, made(i, outs, skips: [{x, name, why}], files before the step), who: a Map that remembers which files each one came from}.
     c.safe is what stands so far when a step fails: {outs, n, name}. Gives the files at the end. What a step made besides PDFs waits for the end. */
 export async function through(cur, steps, c) {
   if (!steps.length) return cur; const side = [];
@@ -53,7 +53,7 @@ export async function through(cur, steps, c) {
     for (let g = 0; g < most; g++) {
       let use = join ? cur : [cur[g]]; if (s.only) { const no = []; for (const x of use) { const why = await fit(x); if (why) { await skip(x, why); no.push(x); } } use = use.filter((x) => !no.includes(x)); if (s.id === "merge" && use.length === 1 && no.length) { await skip(use[0], "no other file fits the condition"); use = []; } outs = spot.flat(); if (!use.length) continue; }
       const fs = []; for (const x of use) fs.push(open.get(x) || (await ready(x))); open.clear(); let r;
-      try { r = await s.d.run({ files: fs, file: fs[0], nth: c.nth, of: c.of, taken: [...(c.taken?.(i) || []), ...outs], opts: s.val, progress: (p, t) => c.say?.(i, (g + (p || 0)) / most, t || "") }); } catch (e) { throw e instanceof UserError ? Object.assign(new UserError(`${s.name}: ${e.message}`), { kind: e.kind, step: c.from + i, choice: !e.kind && s.d.opts?.length > 0 && !/did(?: not|n’t|n't) (?:load|start)|connection/i.test(e.message), plain: e.message }) : e; }
+      try { r = await s.d.run({ files: fs, file: fs[0], nth: c.nth, of: c.of, taken: [...(c.taken?.(i) || []), ...outs], opts: s.val, progress: (p, t) => c.say?.(i, (g + (p || 0)) / most, t || "") }); } catch (e) { if (e?.idle) r = { outs: [use[0].blob ? { ...use[0] } : { name: fs[0].name, named: fs[0].named, blob: new Blob([fs[0].bytes], { type: "application/pdf" }) }], note: `${e.message} The file goes on as it is.` }; else throw e instanceof UserError ? Object.assign(new UserError(`${s.name}: ${e.message}`), { kind: e.kind, step: c.from + i, choice: !e.kind && s.d.opts?.length > 0 && !/did(?: not|n’t|n't) (?:load|start)|connection/i.test(e.message), plain: e.message }) : e; }
       if (r.note) c.notes?.push(`${s.name}: ${r.note}`); const l = r.outs || r;
       // A name that was made from the paper stays through the steps after it.
       if (fs.length === 1 && fs[0].named && new Set(l.map((o) => ending(o.name))).size === l.length) for (const o of l) if (!o.named) { o.name = fs[0].named + ending(o.name); o.named = fs[0].named; }

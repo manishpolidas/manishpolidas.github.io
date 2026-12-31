@@ -100,7 +100,7 @@ const READS = Object.fromEntries([["pick", "check-before-sending ocr-pdf words-f
 /** Tools with a model from another site, which this site can neither store nor check. */
 const MODEL = { "transcribe-audio": "speech model" };
 /** These run other tools by name. */
-const RUNS = { workflow: ["workflow"], "upload-pack": ["pack"], "open-zip": ["zipdesk", "zip-acts"], "gst-filing-prep": ["filing"] };
+const RUNS = { workflow: ["recipe"], "upload-pack": ["pack"], "open-zip": ["zipdesk", "zip-acts"], "gst-filing-prep": ["filing"] };
 const files = [], place = new Map(), GZ = /\.(m?js|css|html|json|webmanifest|svg|wasm|ttf|md|txt)$/;
 const no = (p) => { if (place.has(p)) return place.get(p); const b = fs.readFileSync(path.join(R, p || "index.html")); files.push([p, p ? crypto.createHash("sha256").update(b).digest("hex").slice(0, 12) : "", GZ.test(p || "x.html") ? zlib.gzipSync(b).length : b.length, b.length]); place.set(p, files.length - 1); return files.length - 1; };
 const under = (d, skip = /LICENSE|\.txt$/) => fs.readdirSync(path.join(R, d)).sort().map((f) => d + "/" + f).filter((f) => !skip.test(f) && fs.statSync(path.join(R, f)).isFile());

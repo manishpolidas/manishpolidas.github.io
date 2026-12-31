@@ -139,6 +139,8 @@ function framed(go) {
 export const tick = () => new Promise((r) => (behind() ? soon(r) : setTimeout(r))).then(check);
 export const uid = () => Math.random().toString(36).slice(2, 9);
 export class UserError extends Error {}
+/** There was nothing to do in this file. The tool says so; in a workflow the file goes on to the next step as it is, see pile.js. */
+export const idle = (say) => Object.assign(new UserError(say), { idle: true });
 export function download(blob, name) {
   if (download.room?.(blob, name)) return; // inside a ZIP it goes back there, see zip-room.js
   const a = el("a", { href: URL.createObjectURL(blob), download: name });

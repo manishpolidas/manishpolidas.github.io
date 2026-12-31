@@ -1,5 +1,5 @@
 // Size, repair, OCR, colour, locks and cleaning.
-import { L, $, el, UserError, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, rows, toBytes, canvasOf, emptyCanvas, items, out, tick, LANGS, langName, sorted, startLangs, keepLang, laidOut, breadth, unspace, langOrder, ocr, ocrWords, shape } from "./core.js";
+import { L, $, el, UserError, idle, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, rows, toBytes, canvasOf, emptyCanvas, items, out, tick, LANGS, langName, sorted, startLangs, keepLang, laidOut, breadth, unspace, langOrder, ocr, ocrWords, shape } from "./core.js";
 import { runner, handTo, toast } from "./ui.js";
 import { fillLooks, dressed, flattenAnnots, pruneFields, pictureOf, onPage, saveBare, readInfo, weigh } from "./ops-pages.js";
 import { suggest, keepsake, made, CHANCE } from "./say-pass.js";
@@ -481,7 +481,7 @@ const ocrPdf = {
         for (const { i, j } of odd) { now = i; const bad = r === "none" ? j : await page(i, `Reading page ${i + 1} again`, (c) => read(i, c, { tried: true })); if (bad) await leave(i, bad); }
       } else for (const { i } of odd) await page(i, `Reading page ${i + 1} again`, (c) => read(i, c)); seen.sort((a, b) => a.i - b.i); left.sort((a, b) => a - b); bits.sort((a, b) => a - b);
     } catch (e) { if (e?.name === "Stopped" && seen.length) e.part = { label: "Save what is done so far", say: `Stopped. ${seen.length} of ${n} pages can be searched now${had ? `, ${had} already had text` : ""}. The new file keeps all ${n} pages.`, make: () => { seen.sort((a, b) => a.i - b.i); return close(Math.max(...seen.map((x) => x.i), now - 1) + 1); } }; throw e; } finally { await w?.terminate(); await js.loadingTask.destroy(); }
-    if (!done) throw new UserError(`Every page of “${file.name}” already has text, so there is nothing to read. Choose “Read them too” to do it anyway.`);
+    if (!done) throw idle(`Every page of “${file.name}” already has text, so there is nothing to read. Choose “Read them too” to do it anyway.`);
     return close();
   },
 };
@@ -590,7 +590,7 @@ const flatten = {
     const only = o.what === "forms" ? (s) => s === "Widget" : o.what === "notes" ? (s) => s !== "Widget" : null;
     for (const p of doc.getPages()) { const r = flattenAnnots(doc, p, { links: o.links, only }); done += r.done; left += r.left; }
     pruneFields(doc);
-    if (!done) throw new UserError(left ? `The ${plural(left, "comment")} in “${file.name}” store no look of their own. Use the picture method.` : `“${file.name}” has no ${o.what === "forms" ? "form boxes" : o.what === "notes" ? "comments" : "form boxes or comments"} to flatten.`);
+    if (!done) throw (left ? (t) => new UserError(t) : idle)(left ? `The ${plural(left, "comment")} in “${file.name}” store no look of their own. Use the picture method.` : `“${file.name}” has no ${o.what === "forms" ? "form boxes" : o.what === "notes" ? "comments" : "form boxes or comments"} to flatten.`);
     return { outs: [out(name, await savePdf(doc))], note: `${plural(done, "item")} became part of the page.${left ? ` ${plural(left, "comment")} had no stored look and stayed as before. Use the picture method to include them.` : ""}${sig ? " The digital signature is now only its picture and can no longer be checked." : ""}` };
   },
 };

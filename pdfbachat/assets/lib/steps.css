@@ -45,3 +45,16 @@
 /* The size of a condition and its unit stand in one row. */
 .ys-set .flds:has(>.fld>[id^=o-only_n]),.ys-ask .flds:has(>.fld>[id^=o-only_n]){display:grid;grid-template-columns:minmax(0,1fr) auto}.ys-set .flds:has(>.fld>[id^=o-only_n])>*,.ys-ask .flds:has(>.fld>[id^=o-only_n])>*{grid-column:1/-1}.ys-set .flds>.fld:has(>[id^=o-only_n]),.ys-ask .flds>.fld:has(>[id^=o-only_n]){grid-column:1;grid-template-columns:minmax(auto,1fr) minmax(64px,120px)}.ys-set .flds>.fld:has(>[id^=o-only_unit]),.ys-ask .flds>.fld:has(>[id^=o-only_unit]){grid-column:2;grid-template-columns:auto;padding-inline-start:10px}.ys-set .fld:has(>[id^=o-only_unit])>label,.ys-ask .fld:has(>[id^=o-only_unit])>label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ys-set .fld>select[id^=o-only_unit],.ys-ask .fld>select[id^=o-only_unit]{min-width:84px}
 @media(max-width:480px){.run .btn.ys-main{padding:0 10px;font-size:18px}.run .btn.ys-side{padding:0 12px}}
+/* Ready recipes: groups to open, a search over all, one row for each. See gallery.js. */
+.rg{margin-top:16px}.rg .ys-kind{margin-top:0}
+.rg-q{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.rg-q label{font-size:16px}.rg-q input{flex:1 1 240px;min-width:0;min-height:48px}
+.rg-t{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.rg-t .btn{min-height:44px}.rg-t .btn[aria-expanded=true],.rg-t .btn[aria-expanded=true]:hover{background:var(--ink);color:var(--onInk);border-color:var(--ink)}
+.rg-l{list-style:none;margin:14px 0 0;padding:0}.rg-l[hidden]{display:none}
+.rg-l>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:6px 24px;align-items:center;padding:14px 0;border-top:1px solid var(--hair)}.rg-l>li:last-child{border-bottom:1px solid var(--hair)}
+.rg-l h4{margin:0;font-size:18px;line-height:1.25}.rg-l p{margin:3px 0 0;font-size:16px;line-height:1.35}.rg-l .small{font-size:14px}
+.rg-l ol{margin:0;padding-inline-start:22px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}.rg-l ol b{font-weight:600}.rg-l .btn{min-height:44px}
+@media(max-width:759px){.rg-t{display:grid;grid-template-columns:1fr 1fr}.rg-t .btn{justify-content:flex-start;text-align:start;white-space:normal;line-height:1.2;padding-block:8px}.rg-l>li{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 0}.rg-l .btn{justify-self:start}}
+@media(max-width:340px){.rg-t{grid-template-columns:1fr}}
+/* Share a recipe */
+.dlg .ys-nm{display:block;margin-top:12px;font-weight:600}.ys-give h3{margin:18px 0 0;font-size:17px}.ys-give h3+.small{margin-top:4px}.dlg:has(.ys-give)>form>.acts{position:sticky;bottom:calc(-1*var(--s5));margin:12px 0 calc(-1*var(--s5));padding:10px 0 var(--s5);background:var(--face);z-index:1}.ys-link{display:block;width:100%;margin-top:14px;height:52px;min-height:0;font:15px/1.4 ui-monospace,monospace;white-space:pre;overflow:auto hidden;resize:none}.ys-give:focus{outline:0}.ys-link[hidden]{display:none}
+.ys-qr{margin-top:8px}.ys-qr[hidden]{display:none}.ys-qr summary{min-height:44px;line-height:44px;cursor:pointer}.ys-qr img{display:block;width:min(260px,100%);height:auto;background:#fff;image-rendering:pixelated}

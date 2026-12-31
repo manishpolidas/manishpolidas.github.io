@@ -1,5 +1,5 @@
 .doc-bar{position:sticky;top:0;z-index:5;background:var(--face);border-bottom:1px solid var(--hair);padding:8px 0;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-.doc-bar select{width:auto;height:36px;font-size:14.5px;padding-inline-start:9px}.doc-bar .ib{font-size:15px}.doc-bar .ib.t{width:auto;padding:0 9px;font-size:14px}.doc-bar label.ib{position:relative;overflow:hidden}.doc-bar label.ib input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0}.doc-bar label.ib i{display:block;width:18px;height:4px;margin-top:2px}
+.doc-bar select{width:auto;height:36px;font-size:var(--t1);padding-inline-start:9px}.doc-bar .ib{font-size:15px}.doc-bar .ib.t{width:auto;padding:0 9px;font-size:14px}.doc-bar label.ib{position:relative;overflow:hidden}.doc-bar label.ib input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0}.doc-bar label.ib i{display:block;width:18px;height:4px;margin-top:2px}
 .doc-bar .sep{width:1px;height:26px;background:var(--hair);margin:0 2px}
 .doc-desk{background:var(--bg);border:1px solid var(--hair);padding:18px;margin-top:10px;max-height:78vh;overflow:auto}
 .doc-page{background:#fff;color:#111;margin:0 auto;box-shadow:0 0 0 1px var(--hair);min-height:560px;outline:0;overflow-wrap:break-word;color-scheme:light}

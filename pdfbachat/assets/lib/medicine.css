@@ -9,7 +9,7 @@
 .md-said{margin:10px 0 0;padding:6px 12px;background:var(--bg);border-radius:var(--br);overflow-wrap:anywhere;scroll-margin:110px}.md-said .lnk{min-height:44px;min-width:44px;margin-inline-start:10px;color:var(--acc);text-align:start}
 .md-alert{margin-top:18px;padding:12px 16px;border:2px solid var(--red);border-radius:var(--br)}.md-alert p{margin:0}.md-alert .acts{margin-top:10px}
 .md-paper{gap:14px}.md-paper canvas{cursor:auto!important;touch-action:auto!important}.md-print{position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0}
-.run .md-told{margin:0 0 10px}.run .md-see,.run .md-save{flex:0 0 auto;min-height:58px;border-radius:14px}.run [hidden]{display:none}
+.run .md-told{margin:0 0 10px}.run .md-see,.run .md-save{flex:0 0 auto;min-height:var(--h3);border-radius:14px}.run [hidden]{display:none}
 @media(min-width:900px){.md-paper{max-height:calc(100vh - 230px);min-height:300px;overflow:auto;align-content:start}.run .md-see{display:none}}
 .md-has .md-list :is(input,button){scroll-margin-top:min(calc(34vh + 90px),450px)}
-@media(max-width:640px){.md-look{max-height:22vh}.md-photo .tools{flex-wrap:nowrap;gap:6px}.md-photo .tools .btn{flex:1;padding:0 4px}.md-has .md-list :is(input,button){scroll-margin-top:calc(22vh + 90px)}.run .md-see,.run .md-save{padding:0 14px}.md-work .run .btn:not(.ghost){font-size:18px;padding:0 10px}.md-ready .run .btn:not(.ghost){flex-basis:100%}.md-ready .run .btn.ghost{flex:1 1 0;min-height:46px}.md-list li{padding-inline:12px}}
+@media(max-width:640px){.md-look{max-height:22vh}.md-photo .tools{flex-wrap:nowrap;gap:6px}.md-photo .tools .btn{flex:1;padding:0 4px}.md-has .md-list :is(input,button){scroll-margin-top:calc(22vh + 90px)}.run .md-see,.run .md-save{padding:0 14px}.md-work .run .btn:not(.ghost){font-size:18px;padding:0 10px}.md-ready .run .btn:not(.ghost){flex-basis:100%}.md-ready .run .btn.ghost{flex:1 1 0;min-height:var(--h2)}.md-list li{padding-inline:12px}}

@@ -1,6 +1,5 @@
 /* The letterhead row of "Letterhead and overlay" (letterhead.js) */
 .fld.lh-off{display:none}
-.lh-pv{display:block;background:none;padding:0;margin:0}.lh-pv .tools{justify-content:center}
 .lh-top{padding:14px 0;border-bottom:1px solid var(--hair)}.lh{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start}.lh>p{margin:0;align-self:center}.lh-top>.bad,.lh-top>.small{margin:10px 0 0}
 .lh-pic{flex:none;width:72px;min-height:48px;background:#fff;box-shadow:0 0 0 1px var(--rule)}.lh-pic canvas{display:block;width:100%;height:auto}
 .lh-txt{flex:1 1 calc(180px*var(--z,1))}.lh-txt b{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}.lh-txt .acts{margin-top:10px}.lh-txt .btn{max-width:100%;overflow-wrap:anywhere;padding-block:6px}

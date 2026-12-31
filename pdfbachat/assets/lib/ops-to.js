@@ -1,6 +1,6 @@
 // Tools that turn other files into PDF.
-import { L, el, esc, out, stem, plural, tick, loadImage, canvasOf, toBytes, savePdf, UserError, FAM } from "./core.js";
-import { fields, dropzone, meter, results } from "./ui.js";
+import { L, $, el, esc, out, stem, plural, tick, loadImage, canvasOf, toBytes, savePdf, UserError, FAM } from "./core.js";
+import { fields, dropzone, meter, results, beside } from "./ui.js";
 import { htmlToPdf, addHtml, addFooter, finish, newDoc, sealed, byScripts, DOC_CSS, SIZES, pageOpts, pageOf, jpegTurn, turnMatrix, embedCanvas } from "./html2pdf.js";
 import create from "./create.js";
 
@@ -187,7 +187,7 @@ const paste = (o) => ({ mount(root, tool) {
   const f = fields(o.opts, () => draw()), m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), go = el("button.btn", { type: "button", onclick: run }, "Make PDF");
   const dz = dropzone({ accept: o.accept, multi: true, small: true, label: "Open files", onfiles: async (fs) => { const { decode } = await office(); const all = fs.map((x) => ({ name: x.name, text: decode(x.bytes) })), t = all.filter((x) => x.text.trim()), no = all.filter((x) => !x.text.trim()); if (no.length) { dz.err.textContent = no.map((x) => `“${x.name}” is empty.`).join(" "); dz.err.hidden = false; } if (!t.length) return; if (t.length === 1) { many = []; name = t[0].name; area.value = t[0].text; } else many = t; draw(); } });
   area.addEventListener("input", () => draw()); area.addEventListener("paste", (e) => e.stopPropagation());
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. " + o.label), o.note && el("p.small", {}, o.note), dz.box, el("div", { style: "margin-top:12px" }, area), el("p.acts", { style: "align-items:center;margin-top:4px" }, info, clear)), el("section.step", {}, el("h2", {}, "2. Options"), f.box), view && el("section.step", {}, el("h2", {}, "Preview"), view), el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. " + o.label), o.note && el("p.small", {}, o.note), dz.box, el("div", { style: "margin-top:12px" }, area), el("p.acts", { style: "align-items:center;margin-top:4px" }, info, clear)), el("section.step", {}, el("h2", {}, "2. Options"), f.box), el("section.step.run", {}, el("p.acts", {}, go), m.box)), res); if (view) beside($(".work", root), el("section.step.pv-at", {}, el("h2", {}, "Preview"), view));
   function draw() {
     area.hidden = many.length > 0; go.disabled = !many.length && !area.value.trim(); clear.hidden = go.disabled; res.hidden = true;
     info.textContent = many.length ? `${plural(many.length, "file")}: ${many.map((x) => x.name).join(", ")}` : name || (area.value.trim() ? plural(area.value.trim().split(/\s+/).length, "word") : "");

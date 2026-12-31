@@ -14,7 +14,7 @@
 /* The tool's page: only its work is left */
 [data-room] :is(body>header,footer,.skip,.botbar,.crumb,.top,.prose,.blk,noscript,.next){display:none!important}
 .rm-off,.rm-go{display:none!important}
-[data-room] body{--bb:0px;background-position:0 0,16px 0,0 0,16px 0}[data-room] main>.w{padding-block:20px 26px}[data-room] #tool>:first-child{margin-top:0}[data-room] .work>.step:first-child>h2,[data-room] .work>.rm-off+.step>h2{padding-top:10px}
+[data-room] body{--bb:0px;background-position:0 0,16px 0,0 0,16px 0}[data-room] main>.w{padding-block:20px 26px}[data-room] #tool>:first-child{margin-top:0}[data-room] :is(.work,.pv-two)>.step:first-child>h2,[data-room] :is(.work,.pv-two)>.rm-off+.step>h2{padding-top:10px}
 [data-room] #toast.on,[data-room] .busy #toast.on{bottom:20px}[data-room] .work>.run{border-radius:0}[data-room] .work{padding-bottom:20px}[data-room] .work>.run{margin-bottom:-20px}[data-room] .sv>.run{margin-bottom:-20px}
 [data-room] .dock{border-radius:14px;padding-bottom:10px}[data-room] .dockin{display:block}
 [data-room] .ed-main{height:clamp(240px,calc(100dvh - 262px),1000px)}.rm-sign{margin:10px 0 0;font-size:15px;line-height:1.35;color:var(--muted)}.rm-key{margin-top:16px}

@@ -74,8 +74,8 @@ async function solid(lay) {
 
 /* ---------- On the page ---------- */
 const MOST = 40, isPdf = (f) => /pdf$/i.test(f.type || f.name);
-export function letterhead(root, sec) {
-  const at = (id) => $(`[id^="o-${id}-"]`, root), row = (id) => at(id).closest(".fld"), box = $(".flds", root), inp = at("pdf"); row("pdf").classList.add("lh-off"); sec.classList.add("lh-pv");
+export function letterhead(root) {
+  const at = (id) => $(`[id^="o-${id}-"]`, root), row = (id) => at(id).closest(".fld"), box = $(".flds", root), inp = at("pdf"); row("pdf").classList.add("lh-off");
   // cur: {file, lay, name, kept}. was: the kept one while another is in use.
   let cur = null, was = null, files = [], turn = 0, timer, self = false, auto = null, passed = new Set(); // auto: where the letterhead was put before a scan moved it on top
   const read = () => Object.fromEntries(SET.map((id) => [id, at(id).type === "checkbox" ? at(id).checked : at(id).value])),

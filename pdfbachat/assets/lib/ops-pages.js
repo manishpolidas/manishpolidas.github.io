@@ -1,6 +1,6 @@
 // Tools that move, stamp and describe pages.
 import { L, $, el, UserError, pages, rangeName, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, visual, visualSize, drawLine, measure, stdFont, encodable, embedPic, uprightPic, blocks, rgbOf, intake, out, tick, loadImage, canvasOf, content, seen } from "./core.js";
-import { runner, dropzone, fields, meter, results, toast, dialog, askPassword, field, errorText, trackLate, asWords } from "./ui.js";
+import { runner, dropzone, fields, meter, results, beside, toast, dialog, askPassword, field, errorText, trackLate, asWords } from "./ui.js";
 import { bring, hold, drop, isTagged } from "./tags.js";
 import { partsOf, lineOf, inkOf, today, pageLine, writePicture } from "./purpose.js";
 
@@ -360,10 +360,11 @@ function live(def) {
       const cv = el("canvas", { "aria-label": "Preview of the page", role: "img" }), at = el("span.small"), msg = el("p.small");
       const step = (d) => { k = Math.min(files[0].pages - 1, Math.max(0, k + d)); draw(); };
       const prev = el("button.ib", { type: "button", "aria-label": "Previous page", onclick: () => step(-1) }, "‹"), next = el("button.ib", { type: "button", "aria-label": "Next page", onclick: () => step(1) }, "›");
-      const sec = el("section.step.pv", { hidden: true }, el("h2", {}, "Preview"), el("div.tools", {}, prev, at, next), el("div.pv-pg", {}, cv), msg);
+      const size = el("button.lnk.pv-size", { type: "button", onclick: () => (size.textContent = sec.classList.toggle("big") ? "Smaller picture" : "Larger picture") }, "Larger picture"); // only on a phone
+      const sec = el("section.step.pv-at", { hidden: true }, el("h2", {}, "Preview"), el("div.tools", {}, prev, at, next), el("div.pv-pg", {}, cv), size, msg);
       const shows = (x) => !!(x?.pdf || (x && def.picture));
       const api = runner(root, { ...def, each: !def.all && (def.each ?? true), run: def.all || run, onfiles(fs, f) { const ch = fs[0] !== files[0]; files = [...fs]; F = f; if (ch) k = 0; sec.hidden = !shows(fs[0]); if (shows(fs[0])) draw(); def.onopen?.(files); } }, tool);
-      $(".step.run", root).before(sec); def.dress?.(root, sec);
+      beside($(".work", root), sec, $(".flds", root).closest(".step")); def.dress?.(root, sec);
       async function draw() {
         const me = ++turn, file = files[0]; if (!file) return;
         at.textContent = file.pdf ? `Page ${k + 1} of ${file.pages}` : file.name; prev.disabled = !k; next.disabled = k >= file.pages - 1; prev.hidden = next.hidden = !file.pdf;
@@ -372,10 +373,10 @@ function live(def) {
           if (!file.pdf) { const c = await def.picture(file, { ...F.val }, true); if (me === turn) show(canvasOf(c, c.width * Math.min(1, 1000 / c.width), c.height * Math.min(1, 1000 / c.width))); return; }
           if (!opened.has(file)) opened.set(file, openLib(file.bytes));
           const one = await part(await opened.get(file), [k], { marks: false });
-          await def.paint(one, { opts: { ...F.val }, file, files, total: file.pages, index: () => k, preview: true });
+          let miss = ""; try { await def.paint(one, { opts: { ...F.val }, file, files, total: file.pages, index: () => k, preview: true }); } catch (e) { if (!(e instanceof UserError)) throw e; miss = e.message; } // the page is shown as it is, with what is still missing
           const d = await openJs(await savePdf(one)); if (me !== turn) return d.loadingTask.destroy();
           const c = await render(await d.getPage(1), { width: 560 }); await d.loadingTask.destroy();
-          if (me === turn) show(c);
+          if (me === turn) { show(c); if (miss) msg.textContent = miss; }
         } catch (e) { if (me === turn) msg.textContent = e instanceof UserError ? e.message : "No preview for this page."; if (!(e instanceof UserError)) console.warn(e); }
       }
       const later = (e) => { if (!files.length || e.target.closest(".drop")) return; clearTimeout(timer); timer = setTimeout(draw, 350); };
@@ -657,7 +658,7 @@ function cropMount(root) {
   const prev = el("button.ib", { type: "button", "aria-label": "Previous page", onclick: () => show(k - 1) }, "‹"), next = el("button.ib", { type: "button", "aria-label": "Next page", onclick: () => show(k + 1) }, "›");
   const o = fields([
     { id: "to", label: "Cut", type: "select", options: [["all", "Every page"], ["odd", "Odd pages"], ["even", "Even pages"], ["this", "Only the page shown"]] },
-    { id: "how", label: "Amount", type: "select", options: [["same", "The frame above"], ["own", "Each page to its content"]] },
+    { id: "how", label: "Amount", type: "select", options: [["same", "The frame"], ["own", "Each page to its content"]] },
     { id: "pad", label: "White space to leave (mm)", type: "number", def: 3, min: 0, max: 50, show: (v) => v.how === "own" },
     { id: "real", label: "Really remove what is cut off", hint: "Redraws the pages as pictures at 200 dpi. Text on them can no longer be selected.", type: "check" },
   ]);
@@ -706,10 +707,10 @@ function cropMount(root) {
     } catch (e) { m.fail(e); }
     go.disabled = false;
   } }, "Crop PDF");
-  const work = [el("section.step", { hidden: true }, el("h2", {}, "2. Choose what to keep"), el("div.tools", {}, prev, at, next, el("span.sep"), el("button.btn.ghost.small", { type: "button", onclick: trim }, "Trim white margins"), el("button.btn.ghost.small", { type: "button", onclick: () => { cut = { l: 0, t: 0, r: 0, b: 0 }; paint(); } }, "Whole page")), stage, el("h3", {}, "Cut from each side (mm)"), el("div.flds.cr-mm", {}, mmIn("t", "Top"), mmIn("b", "Bottom"), mmIn("l", "Left"), mmIn("r", "Right"))),
+  const work = [el("section.step.pv-at", { hidden: true }, el("h2", {}, "2. Choose what to keep"), el("div.tools", {}, prev, at, next, el("span.sep"), el("button.btn.ghost.small", { type: "button", onclick: trim }, "Trim white margins"), el("button.btn.ghost.small", { type: "button", onclick: () => { cut = { l: 0, t: 0, r: 0, b: 0 }; paint(); } }, "Whole page")), stage), el("section.step", { hidden: true }, el("h3", {}, "Cut from each side (mm)"), el("div.flds.cr-mm", {}, mmIn("t", "Top"), mmIn("b", "Bottom"), mmIn("l", "Left"), mmIn("r", "Right"))),
     el("section.step", { hidden: true }, el("h2", {}, "3. Options"), o.box, el("p.note", {}, "Cropping hides the outer part of a page. It stays inside the file unless you tick “Really remove”.")), el("section.step.run", { hidden: true }, el("p.acts", {}, go), m.box)];
   const dz = dropzone({ onfiles: async ([f]) => { file = f; res.hidden = true; m.done(); name.textContent = `${f.name}, ${size(f.size)}, ${plural(f.pages, "page")}`; await js?.loadingTask.destroy(); const j = await openJs(f.bytes); if (file !== f) return j.loadingTask.destroy(); js = j; cut = kept = { l: 0, t: 0, r: 0, b: 0 }; work.forEach((s) => (s.hidden = false)); await show(0); } });
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your file"), dz.box, name), ...work), res);
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your file"), dz.box, name), ...work), res); beside($(".work", root), work[0], work[1]);
   return { take: dz.take };
 }
 
@@ -786,16 +787,16 @@ const watermarkTool = (kind = "text", day = "") => { let running = false, sync; 
   },
   say: (o, files) => (!who(o) ? "" : !o.who.trim() ? "Nothing is written yet. Type who the copy is for." : `It reads: ${lineOf({ ...o, day: o.day || today() })}.${files.length > 1 ? ` The same line goes on all ${files.length} files.` : ""}`),
   onopen: (files) => sync?.(files),
-  /** With "Who the copy is for" the preview stands beside the fields, or right after them on a phone. */
+  /** With "Who the copy is for" the preview stands right after the fields on a phone. */
   dress(root, sec) {
-    const q = (id) => $(`[id^=o-${id}-]`, root), row = (id) => q(id).closest(".fld"), go = $(".run .btn", root), res = $(".out", root), more = el("details.plus", {}, el("summary", {}, "More ways to adjust"), row("wcol"), row("wop"), row("wpages")), top = el("div", {}, row("who"), row("why"), row("day")), box = el("div.pl-in", {}, top, more); let n = 0;
+    const q = (id) => $(`[id^=o-${id}-]`, root), row = (id) => q(id).closest(".fld"), go = $(".run .btn", root), res = $(".out", root), more = el("details.plus", {}, el("summary", {}, "More ways to adjust"), row("wcol"), row("wop"), row("wpages")), top = el("div", {}, row("who"), row("why"), row("day")), box = el("div.pl-in", {}, top, more), narrow = matchMedia("(max-width:899px)"), s2 = sec.nextSibling; let n = 0;
     row("kind").after(box); q("who").maxLength = q("why").maxLength = 80;
     sync = (files) => {
       if (files) n = files.length; const on = q("kind").value === "who", none = on && !q("who").value.trim(); box.hidden = !on; row("kind").classList.toggle("wide", on); if (q("wpages").value) more.open = true;
-      if (on !== box.contains(sec)) on ? top.after(sec) : $(".step.run", root).before(sec); box.classList.toggle("pl-two", !sec.hidden);
+      const under = on && narrow.matches; if (under !== box.contains(sec)) under ? top.after(sec) : s2.before(sec);
       if (!running) { go.disabled = !n || none; go.textContent = !on ? "Add watermark" : n && none ? "Type who it is for" : "Write it on the copy"; }
     };
-    const turn = (e) => { if (e.target.closest(".flds")) { sync(); if (q("kind").value === "who" || e.target === q("kind")) res.hidden = true; } }; root.addEventListener("input", turn); root.addEventListener("change", turn); sync();
+    const turn = (e) => { if (e.target.closest(".flds")) { sync(); if (q("kind").value === "who" || e.target === q("kind")) res.hidden = true; } }; root.addEventListener("input", turn); root.addEventListener("change", turn); narrow.addEventListener("change", () => sync()); sync();
   },
 }); };
 /** Text or a picture, once or all over. */
@@ -917,7 +918,7 @@ const overlay = live({
     { id: "fit", label: "If the page sizes differ", type: "select", options: [["fit", "Scale it to fit"], ["none", "Keep its size, centred"]] },
     { id: "op", label: "Strength", type: "range", def: 100, min: 5, max: 100, unit: "%" }, { id: "room", label: "Move text that runs into it", type: "check" }, rangeOpt,
   ],
-  dress(root, sec) { overlay.head = null; import("./letterhead.js").then((m) => { overlay.head = m.letterhead(root, sec); overlay.head.open(overlay.now || []); }).catch((e) => console.warn(e)); },
+  dress(root) { overlay.head = null; import("./letterhead.js").then((m) => { overlay.head = m.letterhead(root); overlay.head.open(overlay.now || []); }).catch((e) => console.warn(e)); },
   onopen(files) { overlay.now = files; overlay.head?.open(files); },
   ask: () => overlay.head?.ask(),
   /** Text that still runs into the letterhead is named in the result of each file, with a way to move it. */

@@ -5,7 +5,7 @@
 .pp-sug li{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center}.pp-sug .pp-row{border:0}.pp-fill{color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}.pp-list h3.pp-more{border-bottom-style:dashed}.pp-sug li{border-bottom-style:dashed}
 .pp-ed{margin:10px 0 14px;padding:4px 14px 14px;border:2px solid var(--acc);border-radius:var(--br)}.pp-ed .fld{grid-template-columns:minmax(0,1fr)}.pp-ed input[type=text]{width:100%;min-height:48px}.pp-ed input.pp-four{width:130px;font-weight:700;font-size:20px;letter-spacing:.12em}.pp-ed .lnk{min-height:44px}
 .pp-chips{display:flex;flex-wrap:wrap;gap:8px}.pp-chips .btn{max-width:100%;overflow-wrap:anywhere;text-align:start;padding-block:6px}.pp-msg{margin:2px 0 0;font-size:15px;font-weight:600}.pp-date{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;position:relative}.pp-ed .pp-pick{position:absolute;inset-inline-end:0;bottom:0;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}
-.pp-count{margin:0 0 8px;color:#fff;font-size:15px;font-weight:600}.pp-work .run .btn.ghost{flex:0 0 auto;min-height:58px;border-radius:14px}
+.pp-count{margin:0 0 8px;color:#fff;font-size:15px;font-weight:600}.pp-work .run .btn.ghost{flex:0 0 auto;min-height:var(--h3);border-radius:14px}
 .pp-work .run .btn{gap:0}.pp-wide{white-space:pre}
 @media(min-width:900px){.pp-seeb{display:none}}
 @media(max-width:640px){.pp-wide{display:none}.pp-work .run .btn{padding:0 14px}.pp-work .run .btn:not(.ghost){font-size:18px}.pp-work .mn-paper{padding:8px}}

@@ -251,6 +251,8 @@ export function fields(opts, onchange) {
   upd();
   return { box, val, files(list) { for (const p of picks) p.files(list); }, set(id, v) { const r = rows.find((x) => x[0].id === id); val[id] = v; if (r[0].type === "check") r[2].checked = v; else r[2].value = v; if (r[3]) r[3].textContent = v + (r[0].unit || ""); upd(); onchange?.(val, id); } };
 }
+/** Puts a preview (a .step.pv-at) beside the other parts of a card: at the right on a wide screen, where it stays in view, and before the options on a narrow one. site.css, .pv-two. at: the part it stands before, null for after them all. */
+export function beside(work, sec, at) { const run = work.querySelector(":scope>.step.run"), two = el("div.pv-two"); run.before(two); while (two.previousSibling) two.prepend(two.previousSibling); at ? at.before(sec) : two.append(sec); return two; }
 export const field = (label, input, hint) => { input.id ||= "f-" + uid(); return el("div.fld", {}, el("label", { for: input.id }, label, hint && el("small", {}, hint)), input); };
 
 /** A field for page numbers with "Pick pages" beside it, once a PDF is open. The field stays the only place the numbers are kept. how: true, "order" or "groups", see pick.js. */

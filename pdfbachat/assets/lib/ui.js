@@ -94,9 +94,11 @@ function made(outs, o = {}) {
   for (const x of outs) if (!tag.has(x.blob)) tag.set(x.blob, { from: x.of || all, at, id: HERE(), path: location.pathname, tool: $("h1")?.dataset.n || $("h1")?.textContent || "", did: x.did || o.did, note: o.note, pages: o.pages });
 }
 /** Blobs that were handed over: downloaded, shared, written to a folder or passed on. unsaved.js comes with the first result and adds watch, gone and say. */
-export const took = new WeakSet(); if (!room) download.room = (blob) => { took.add(blob); };
+export const took = new WeakSet(); if (!room) download.room = (blob) => { took.add(blob); tell2([{ blob }]); };
+/** The results on the page, and how each file left it. Their first line says "Ready" until the files are taken, then "Downloaded", "Shared" and so on. */
+const shown = new Set(), tell2 = (outs, word = "Downloaded") => { for (const b of shown) b.isConnected ? b.taken?.(outs, word) : shown.delete(b); };
 export const filesOpen = () => [...opens.values()].flat().map((x) => x.file);
-const wasSaved = (outs) => { for (const x of outs) { took.add(x.blob); const g = tag.get(x.blob); if (!g) continue; g.saved = 1; if (g.ref) vers().then((V) => V?.saved(g.ref)); } };
+export const wasSaved = (outs, word) => { tell2(outs, word); for (const x of outs) { took.add(x.blob); const g = tag.get(x.blob); if (!g) continue; g.saved = 1; if (g.ref) vers().then((V) => V?.saved(g.ref)); } };
 
 /* ---------- A way out of an error ---------- */
 const HERE = () => $("#tool")?.dataset.tool || "", BASE = () => document.documentElement.dataset.base || "/", help = () => import("./fix.js").catch(() => null);
@@ -122,7 +124,7 @@ async function follow(r, x, b) {
 export function wayBack(outs = [], mark = "") {
   if (!from) return null; const good = outs.filter((o) => takesKind(from.takes, { name: o.name, type: o.blob.type })); if (outs.length ? !good.length || (!from.multi && good.length > 1) : !from.files.length) return null;
   const n = from.files.length, l = [...from.files]; l.splice(from.at, 0, ...good);
-  return { note: n && good.length ? `Takes ${good.length === 1 ? "this file" : "these files"} and your ${plural(n, "other file")} back.` : "", btn: el("button.btn" + (good.length ? "" : ".ghost.small.fx-b"), { type: "button", onclick: async (e) => { const b = e.currentTarget; b.disabled = true; try { await handTo(from.to + mark, l, { mended: { by: from.via, names: good.map((o) => o.name) } }); } catch { toast("This browser could not pass the files on. Download this one, then open it there."); } b.disabled = false; } }, "Back to " + from.name) };
+  return { note: n && good.length ? `Takes ${good.length === 1 ? "this file" : "these files"} and your ${plural(n, "other file")} back.` : "", btn: el("button.btn" + (good.length ? ".main" : ".ghost.small.fx-b"), { type: "button", onclick: async (e) => { const b = e.currentTarget; b.disabled = true; try { await handTo(from.to + mark, l, { mended: { by: from.via, names: good.map((o) => o.name) } }); } catch { toast("This browser could not pass the files on. Download this one, then open it there."); } b.disabled = false; } }, "Back to " + from.name) };
 }
 /** Files that were not done, each with its reason and, where there is one, its way out. */
 const leftOut = (rows) => el("div.fx-left", { role: "alert" }, el("h3", {}, `${plural(rows.length, "file")} not changed`), el("ul", {}, rows.map((r) => el("li", {}, el("span" + (r.calm ? "" : ".bad"), {}, r.text.includes(r.name) ? r.text : `“${r.name}”: ${r.text}`), r.fix && wayOut(r.fix, r.x)))));
@@ -365,11 +367,23 @@ function byFields(box) {
 }
 /** Marks the result as made before the last change, or as normal again. */
 function lateMark(box, dl) {
-  const v = box.querySelector(".verdict"), h = v.querySelector("b"), was = [h.textContent, dl.textContent, dl.classList.contains("ghost")], say = el("span.vh", { role: "status" }); v.append(say); let is = false;
-  return (on = box.sig ? box.sig() !== box.used : is) => { if (on === is || box.hidden) return; is = on; v.classList.toggle("old", on); h.textContent = on ? "Made before your last change" : was[0]; dl.textContent = on ? (/\ball\b/.test(was[1]) ? "Download the earlier ones" : "Download the earlier one") : dl.again || was[1]; dl.classList.toggle("ghost", on || was[2]); say.textContent = on ? "The file below was made before your last change." : "The file below has your choices."; };
+  const v = box.querySelector(".verdict"), h = v.querySelector("b"), was = [0, dl.textContent, dl.classList.contains("ghost")], say = el("span.vh", { role: "status" }); v.append(say); let is = false;
+  return (on = box.sig ? box.sig() !== box.used : is) => { if (on === is || box.hidden) return; is = on; v.classList.toggle("old", on); box.classList.toggle("late", on); h.textContent = on ? "Made before your last change" : box.says(); dl.textContent = on ? (/\ball\b/.test(was[1]) ? "Download the earlier ones" : "Download the earlier one") : dl.again || was[1]; dl.classList.toggle("ghost", on || was[2]); say.textContent = on ? "The file below was made before your last change." : "The file below has your choices."; };
 }
 
 /* ---------- Results ---------- */
+/** The first line of a result, for results() and for pages with a plate of their own: box.says() gives it, box.taken(files, word) notes what left the page. A line that warns stays. */
+export function headOf(box, outs, { name, again, warn, miss }) {
+  const how = new Map(outs.filter((x) => took.has(x.blob)).map((x) => [x.blob, "Downloaded"])), many = outs.length > 1 && plural(outs.length, "file"), full = (w) => (name || many ? `${w}: ${name || many}` : w); let said = how.size;
+  const now = () => { const n = outs.filter((x) => how.has(x.blob)).length, w = new Set(how.values()), word = w.size > 1 ? "Saved" : [...w][0]; return !n ? full("Ready") : n === outs.length ? full(word) : `${n.toLocaleString("en-IN")} of ${many} ${word[0].toLowerCase()}${word.slice(1)}`; };
+  box.says = () => miss?.name || warn || (!said && again) || now(); shown.add(box);
+  box.taken = (l, word) => {
+    const was = said + now(); for (const x of l) if (outs.some((o) => o.blob === x.blob)) how.set(x.blob, word); said = how.size; if (was === said + now()) return;
+    const v = box.querySelector(".verdict"), h = v?.querySelector("b"); if (h && !v.classList.contains("old")) h.textContent = box.says(); if (!box.hidden) hear(outs.length === 1 && !name ? `${now()}: ${outs[0].name}` : now());
+  };
+}
+/** Another button than Download is the one to press first, such as Print: it gets the look of the main button. */
+export function lead(box, b) { for (const x of box.querySelectorAll(".btn.main")) x.classList.replace("main", "ghost"); b.classList.remove("ghost"); b.classList.add("main"); }
 /** Scrolls to the result. A smooth scroll ends where the result was at the start: when the page above it grew or shrank on the way, as with pictures drawn late, it goes there again. Not once the person took over. */
 function bringUp(box, block = "nearest", again = 2) {
   const calm = matchMedia("(prefers-reduced-motion:reduce)").matches; box.scrollIntoView({ block, behavior: calm ? "auto" : "smooth" }); if (calm || !again) return;
@@ -386,7 +400,7 @@ export function toDesk(outs) { const l = outs.filter((x) => x.blob.size && /^(ap
 export function nextLine(outs, id = HERE(), get) { const p = el("p.next", { hidden: true }); import("./next.js").then((m) => m.line(p, id, outs, (to, fs, b) => pass(BASE() + to + "/", fs, b), get)).catch(() => p.remove()); return p; }
 /** Show outputs. outs: [{name, blob, note, said: its size in other words}]; o: {before: bytes in, note, html: Node, left: files not done, did: what was done, in a few words, for the list of earlier versions, miss: {name, say, save} when the wanted end was not reached, warn: a finished result that has to be looked at first, as the head says it, foot: Node after everything else, again: the heading of a result that unsaved.js brings back} */
 export function results(box, outs, o = {}) {
-  toast.off?.(); made(outs, o); box.late = box.seenBy = null;
+  toast.off?.(); made(outs, o); box.late = box.seenBy = null; box.classList.remove("late"); headOf(box, outs, o);
   const base = document.documentElement.dataset.base, total = outs.reduce((a, x) => a + x.blob.size, 0), one = outs.length === 1;
   const isPdf = one && outs[0].blob.type === "application/pdf";
   const saved = o.before && one && total < o.before ? Math.round((1 - total / o.before) * 100) : 0;
@@ -394,20 +408,21 @@ export function results(box, outs, o = {}) {
     const pic = x.blob.type.startsWith("image/") && x.blob.type !== "image/tiff" && outs.length <= 60;
     return el("li", {}, pic && el("img", { src: URL.createObjectURL(x.blob), alt: "", loading: "lazy" }), el("span", {}, el("b", {}, x.name), el("i", {}, (x.said || size(x.blob.size)) + (x.note ? " · " + x.note : ""))), el("button.btn.ghost.small", { type: "button", "aria-label": "Download " + x.name, onclick: (e) => { download(x.blob, x.name); wasSaved([x]); took.say?.(e.currentTarget); } }, "Download"));
   }));
-  const share = navigator.canShare?.({ files: [new File([outs[0].blob], outs[0].name, { type: outs[0].blob.type })] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: outs.slice(0, 10).map((x) => new File([x.blob], x.name, { type: x.blob.type })) }).then(() => wasSaved(outs.slice(0, 10)), () => {}) }, "Share");
+  const share = navigator.canShare?.({ files: [new File([outs[0].blob], outs[0].name, { type: outs[0].blob.type })] }) && el("button.btn.ghost", { type: "button", onclick: () => navigator.share({ files: outs.slice(0, 10).map((x) => new File([x.blob], x.name, { type: x.blob.type })) }).then(() => wasSaved(outs.slice(0, 10), "Shared"), () => {}) }, "Share");
   const older = tag.get(outs[0].blob)?.from?.length > 0 && el("button.btn.ghost", { type: "button", onclick: () => vers(true).then((V) => (V ? V.ofResult(outs, open?.accept) : toast("The list did not load. Check your connection and try again."))) }, "Earlier versions");
   const pdfs = outs.filter((x) => x.blob.type === "application/pdf"), back = wayBack(outs), own = OWN.has(HERE());
   const view = own ? isPdf && inTab(outs[0], "Preview") : pdfs.length > 0 && !o.again && choices(box) && el("button.btn.ghost", { type: "button", onclick: () => goBack(box) }, "Change something");
   const next = !from?.say && nextLine(outs); // in a whole task the list says what is next: these would lead away from it
-  const dl = el("button.btn" + (back || o.miss ? ".ghost" : ""), { type: "button", onclick: async () => {
+  const dl = el("button.btn" + (back || o.miss ? ".ghost" : ".main"), { type: "button", onclick: async () => {
     if (one) download(outs[0].blob, outs[0].name); else { const all = outs.map((x) => ({ ...x })); dl.disabled = true; try { const z = await zipAll(all, (o.zip || stem(outs[0].name) + "-files") + ".zip"); download(z.blob, z.name); wasSaved(all); } catch (e) { return toast(errorText(e)); } finally { dl.disabled = false; } }
     if (one) wasSaved(outs); took.say?.(dl);
   } }, o.miss && !room ? o.miss.save : one ? "Download" : "Download all (ZIP)");
-  box.replaceChildren(...[o.miss ? el("div.verdict.ph-no.sb-no", { role: "alert" }, el("b", {}, o.miss.name), el("span", {}, o.miss.say)) : el("div.verdict" + (o.warn ? ".ph-no.sb-no" : ""), o.warn ? { role: "alert" } : {}, el("b", {}, o.again || o.warn || (o.name ? `Done: ${o.name}` : one ? "Done" : `Done: ${plural(outs.length, "file")}`)), el("span", {}, isPdf && el("bdi", {}, outs[0].name), isPdf && " · ", saved > 0 ? `${size(o.before)} → ${size(total)}, ${saved > 99 ? "over 99" : saved}% smaller` : size(total))),
+  box.replaceChildren(...[o.miss ? el("div.verdict.ph-no.sb-no", { role: "alert" }, el("b", {}, o.miss.name), el("span", {}, o.miss.say)) : el("div.verdict" + (o.warn ? ".ph-no.sb-no" : ""), o.warn ? { role: "alert" } : {}, el("b", {}, box.says()), el("span", {}, isPdf && el("bdi", {}, outs[0].name), isPdf && " · ", saved > 0 ? `${size(o.before)} → ${size(total)}, ${saved > 99 ? "over 99" : saved}% smaller` : size(total))),
     o.left?.length && leftOut(o.left), o.note && el("p.small", {}, o.note), o.html, ...((a, b) => (o.saveFirst ? [b, o.more, a] : [a, b]))(pdfs.length > 0 && !own && pictures(box, pdfs), el("p.acts", {}, back && back.btn, dl, toDesk(outs), view, older, share)), back?.note && el("p.small", {}, back.note), (!one || !isPdf) && list, next, o.foot].filter(Boolean));
   box.hidden = false; if (!own && !o.name && !o.again && (box.sig || (pdfs.length && choices(box)))) { box.late = lateMark(box, dl); box.sig ? box.late() : byFields(box); }
-  if (!one && !room && "showDirectoryPicker" in window && !matchMedia("(pointer:coarse)").matches) import("./to-folder.js").then((m) => m.beside(dl, outs, wasSaved)).catch((e) => console.warn(e)); // "Save to a folder", where the browser can
-  if (!room) import("./mine-pick.js").then((m) => m.beside(dl, outs, wasSaved)).catch((e) => console.warn(e)); // "Keep in My papers", for who uses it
+  else { box.late = (on = !!box.sig && box.sig() !== box.used) => box.classList.toggle("late", on); box.sig || byFields(box); } // no words change here, only the main button gets its colour back for the next one
+  if (!one && !room && "showDirectoryPicker" in window && !matchMedia("(pointer:coarse)").matches) import("./to-folder.js").then((m) => m.beside(dl, outs, (l) => wasSaved(l, "Saved"))).catch((e) => console.warn(e)); // "Save to a folder", where the browser can
+  if (!room) import("./mine-pick.js").then((m) => m.beside(dl, outs, (l) => wasSaved(l, "Kept in My papers"))).catch((e) => console.warn(e)); // "Keep in My papers", for who uses it
   if (!room) { const x = { box, outs, o, dl }; took.watch ? took.watch(x) : import("./unsaved.js").then(() => took.watch(x)).catch((e) => console.warn(e)); }
   bringUp(box); tellDone(box);
   if (room) document.dispatchEvent(new CustomEvent("pb-result", { detail: { box, outs, o } }));

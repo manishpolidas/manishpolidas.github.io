@@ -269,7 +269,7 @@ function mount(root) {
     const b = near.length > 0 && el("button.btn.ghost", { type: "button", "aria-expanded": "false", onclick: () => { open = !open; b.setAttribute("aria-expanded", String(open)); b.textContent = label(); host.replaceChildren(...(open ? [el("p", {}, "These are not twice. Something on them is different, and it is framed. They stay unless you take one out."), show(near, new Map())] : [])); } }), host = el("div"), label = () => (open ? "Hide the pages that are nearly the same" : `Show ${near.length} that ${near.length === 1 ? "is" : "are"} nearly the same`); if (b) b.textContent = label(); nearBox.replaceChildren(...(b ? [el("p.acts", {}, b), host] : [])); count();
   }
   const going = () => [...ticked].sort((a, b) => a - b);
-  function count() { const n = ticked.size; run.hidden = !n; saveB.textContent = `Save without ${plural(n, "page")}`; res.hidden = true; }
+  function count() { const n = ticked.size; run.hidden = !n; saveB.textContent = `Make a copy without ${plural(n, "page")}`; res.hidden = true; }
   /** Ticks or unticks. One of two always stays. */
   function set(l, on) {
     const keepOf = new Map([...found, ...near].flatMap((f) => f.list).filter((x) => ticked.has(x.go) || l.includes(x)).map((x) => [x.go, x.keep])); if (on) for (const x of l) { let k = x.keep, n = 0; while (n++ < 999 && k !== x.go && (ticked.has(k) || l.some((y) => y.go === k)) && keepOf.has(k)) k = keepOf.get(k); if (k === x.go || n > 999) { toast(`${Name(x.keep)} is taken out already. One of the two has to stay.`); return false; } }

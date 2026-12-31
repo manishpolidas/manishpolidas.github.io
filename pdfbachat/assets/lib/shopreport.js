@@ -79,7 +79,7 @@ export function report(k) {
   const from = el("input", { type: "date" }), to = el("input", { type: "date" }), dates = el("div.flds.sr-dates", { hidden: true }, field("From", from), field("To", to)), bad = el("p.bad", { role: "alert", hidden: true });
   const swap = button("Choose dates", () => { own = !own; if (own) { from.value ||= r.from; to.value ||= r.to; } fresh(); if (own) from.focus({ preventScroll: true }); }), shut = button("Close the report", () => { close(); k.closed(); });
   const head = el("div.sr-head", {}, prev, h, next), body = el("div"), m = meter(), res = el("div.plate.out", { hidden: true });
-  const pdfB = el("button.btn", { type: "button", onclick: () => save("pdf") }, "Save the report"), xlB = el("button.btn.ghost", { type: "button", onclick: () => save("xlsx") }, "Excel");
+  const pdfB = el("button.btn", { type: "button", onclick: () => save("pdf") }, "Make the report"), xlB = el("button.btn.ghost", { type: "button", onclick: () => save("xlsx") }, "Excel");
   const sort = choice("Order of the items", [["p", "By amount"], ["q", "By number"]], by, (v) => { by = v; drawItems(); }), items = el("div");
   const plate = el("section.plate.work.sr", { "aria-label": "Sales report" }, el("div.step", {}, head, el("p.acts.sr-pick", {}, swap, shut), dates, bad, body), el("section.step.run", {}, el("p.acts", {}, pdfB, xlB), m.box)), box = el("div", { hidden: true }, plate, res);
   for (const i of [from, to]) i.addEventListener("change", () => fresh());

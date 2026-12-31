@@ -97,14 +97,14 @@ async function writeForm(bytes, list, flat) {
   if (flat) {
     for (const f of form.getFields()) if (f.acroField.getWidgets().every((w) => !w.dict.lookup(N("AP")) || (w.dict.lookup(N("F"))?.asNumber?.() || 0) & 2)) try { form.removeField(f); } catch {}
     try { form.flatten({ updateFieldAppearances: false }); } catch (e) { console.warn(e); throw new UserError("This form could not be made final. Save it with the boxes kept, then print it to a PDF."); }
-  } else if (pics) notes.push("Values with ₹ or in Hindi and other Indian scripts are kept in the form and drawn as sharp pictures. If a reader shows them wrongly after a click, save again with “Make it final”.");
+  } else if (pics) notes.push("Values with ₹ or in Hindi and other Indian scripts are kept in the form and drawn as sharp pictures. If a reader shows them wrongly after a click, make it again with “Make it final”.");
   return { bytes: await savePdf(doc), notes };
 }
 
 /* ---------- Fill ---------- */
 const fill = { mount(root, tool) {
   const flat = el("input", { type: "checkbox" }), btn = (t, fn) => el("button.btn.ghost.small", { type: "button", onclick: fn }, t);
-  const take = desk(root, tool, { title: "Fill the form", action: "Save filled PDF", async build(f, host, { s3, res }) {
+  const take = desk(root, tool, { title: "Fill the form", action: "Make filled PDF", async build(f, host, { s3, res }) {
     const { list, ghosts, xfa, other, calc } = await readForm(await openLib(f.bytes));
     if (!list.length) {
       const go = () => handTo(document.documentElement.dataset.base + "edit-pdf/", [{ name: f.name, blob: new Blob([f.bytes], { type: "application/pdf" }) }]);
@@ -190,7 +190,7 @@ function boxProps(d, C, o, ed) {
   return [...res, tickBox("req", "Required", (x) => team({ req: x }))];
 }
 const create = { mount(root, tool) {
-  const take = desk(root, tool, { title: "Place the form boxes", action: "Save form", blank: true, async build(f, host) {
+  const take = desk(root, tool, { title: "Place the form boxes", action: "Make the form", blank: true, async build(f, host) {
     const old = await openLib(f.bytes), P = await L.lib(), had = old.catalog.lookup(P.PDFName.of("AcroForm")) instanceof P.PDFDict ? old.getForm().getFields().map((x) => x.getName()) : [], v = await viewer(f.bytes);
     const next = (ed, b) => { let i = 1; while (ed.objs.some((o) => o.name === b + i) || had.includes(b + i)) i++; return b + i; };
     const mk = (k, base) => ({ big, ...o }, ed) => {

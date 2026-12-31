@@ -1,7 +1,7 @@
 // "Large print copy": the words of a PDF set again in 16, 20 or 26 points on black and white pages, or each page cut into larger parts. Look: large.css.
 // The order of the words comes from book() of the reading view, the paper from html2pdf.js. read() makes the parts, copy() and cuts() the PDFs, check() reads the saved file again and counts.
 import { L, el, esc, openJs, openLib, drawn, render, items, rows, embedPic, drawLine, measure, savePdf, out, stem, plural, size, pages, langOptions, choices, cjk, isRtl, UserError } from "./core.js";
-import { results, trackLate, field, meter, toast } from "./ui.js";
+import { results, lead, trackLate, field, meter, toast } from "./ui.js";
 import { shell, button, choice, job, put, keepLang } from "./kit.js";
 import { book } from "./reflow.js";
 import { newDoc, addHtml, finish, SIZES, jpegTurn, turnMatrix } from "./html2pdf.js";
@@ -347,10 +347,10 @@ function mount(root) {
   /** This ends on paper: Print stands beside Download, and the links to other tools are left out. */
   function paperFirst(o) {
     res.querySelector(".next")?.remove(); const dl = [...res.querySelectorAll(".acts .btn")].find((b) => b.textContent === "Download"), hand = navigator.pdfViewerEnabled === false || /Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)), no = () => toast("No print window opened. Download the file and print it from there.");
-    dl?.classList.add("ghost"); dl?.after(button("Print", () => {
+    const pr = button("Print", () => {
       const u = (o.url ||= URL.createObjectURL(o.blob)); if (hand) { if (!window.open(u, "_blank")) no(); return; } document.querySelector(".lgp-print")?.remove(); const fr = el("iframe.lgp-print", { src: u, title: "Large copy to print", tabindex: "-1" });
       fr.onload = () => setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch { no(); } }, 300); document.body.append(fr);
-    }, ""));
+    }, ""); dl?.after(pr); if (dl) lead(res, pr);
   }
   return sh.dz;
 }

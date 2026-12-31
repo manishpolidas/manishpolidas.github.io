@@ -78,7 +78,7 @@ function mount(root) {
       on.length > 0 && miss.length > 0 && el("p.te-miss", {}, `Not found: ${miss.join(", ")}.`), p.f.place.some((x) => x.lat != null) && el("p.small", {}, "No map is shown, because that would send the place to someone else."), phone && el("p.small", {}, "Some phones leave the place out when they give a photo to a web page. The photo on your phone can still hold one."),
       p.shut ? el("p.bad", {}, p.shut) : p.damaged ? el("p.note", {}, `This file is damaged: ${p.damaged.toLowerCase()}. The copy is drawn again and saved as JPG, which leaves the hidden data behind.`) : p.only && (on.length > 0 || p.blind) && el("p.note", {}, `${kindName(p)} files cannot be cleaned as they are. The copy is saved as JPG, which leaves the hidden data behind.`)].filter(Boolean));
     opt.box.hidden = !all.some((x) => dayOf(x.f)); more.firstChild.textContent = `All ${n} photos`; index.replaceChildren(...(n < 2 ? [] : all.map((x) => el("li", {}, el("button", { type: "button", "aria-current": x === p ? "true" : null, onclick: () => { show(x); nav.scrollIntoView({ block: "nearest" }); } }, el("b", {}, x.file.name), el("span", {}, Cap(told(x).map(noun).join(", ") || (x.blind ? "cannot be read" : "nothing found"))))))));
-    save.textContent = can.length > 1 ? `Save ${can.length} clean copies` : some.length && can.every((x) => x.only) ? "Save a clean copy as JPG" : "Save a clean copy"; save.disabled = working || !can.length; end.hidden = !some.length && !working; 
+    save.textContent = can.length > 1 ? `Make ${can.length} clean copies` : some.length && can.every((x) => x.only) ? "Make a clean copy as JPG" : "Make a clean copy"; save.disabled = working || !can.length; end.hidden = !some.length && !working; 
   }
   const lock = (on) => { working = on; work.inert = dz.box.inert = on; save.disabled = on; };
   async function show(p) {
@@ -88,7 +88,7 @@ function mount(root) {
   }
   function go(d) { const n = all[all.indexOf(cur) + d]; if (!n) return; show(n); const b = d > 0 ? next : prev; if (b.disabled) (d > 0 ? prev : next).focus({ preventScroll: true }); }
   async function add(fs) {
-    if (working) return; res.hidden = true; res.replaceChildren(); const had = all.length, start = !cur, bad = []; let one; end.hidden = false; lock(true); if (start) save.textContent = "Save a clean copy";
+    if (working) return; res.hidden = true; res.replaceChildren(); const had = all.length, start = !cur, bad = []; let one; end.hidden = false; lock(true); if (start) save.textContent = "Make a clean copy";
     try { for (const [i, x] of fs.entries()) { m.set(i / fs.length, fs.length > 1 ? `Reading ${i + 1} of ${fs.length}…` : "Reading the photo…"); await tick(); try { const p = await look(x.file); one ||= p; all.push(p); } catch (e) { if (m.stopping) throw e; console.warn(e); bad.push(x.file.name); } } m.done(); } catch (e) { m.fail(e, false, { say: `Stopped. ${plural(all.length - had, "photo")} read.` }); }
     lock(false); await show(one || cur); if (start && cur) work.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); if (bad.length) { end.hidden = false; m.fail(new UserError(`${bad.slice(0, 3).map((n) => `“${n}”`).join(", ")}${bad.length > 3 ? ` and ${bad.length - 3} more` : ""} could not be read.`), false); }
   }

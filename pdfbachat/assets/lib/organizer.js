@@ -149,7 +149,7 @@ function mount(root, tool) {
       : more ? [B("Odd", "all", () => pickBy((_, i) => i % 2 === 0)), B("Even", "all", () => pickBy((_, i) => i % 2)), B("Blank", "blank", blank), B("Reverse", "swap", () => { keep(); list.reverse(); draw(); }), B("Back", "left", () => { more = false; mark(); })]
         : [B("Pick all", "all", () => pickBy(() => true)), B("Turn all", "turn", () => turn(90)), B("More", "more", () => { more = true; mark(); })]).map((b) => (list.length ? b : ((b.disabled = true), b))));
     if (was >= 0) (hb.children[was]?.disabled ? hb.querySelector("button:not(:disabled)") : hb.children[was] || hb.lastChild)?.focus();
-    goText.textContent = !list.length ? "Add paper to start" : merge ? `Clip ${plural(list.length, "page")} into one PDF` : `Save ${plural(list.length, "page")} as a PDF`;
+    goText.textContent = !list.length ? "Add paper to start" : merge ? `Clip ${plural(list.length, "page")} into one PDF` : `Make a PDF of ${plural(list.length, "page")}`;
     const open = list.length || undo.length; first.classList.toggle("gone", !!open); s2.hidden = !open; go.disabled = !list.length; busy(open); tell(); settleBar(); up?.();
   };
   /** Touch: press and hold, then drag. */
@@ -165,7 +165,7 @@ function mount(root, tool) {
     go.disabled = true; m.set(0.05, "Saving…");
     try {
       const outs = await build(), what = did(); outs.seen = around(what);
-      m.done(); results(res, [outs], { note: `${plural(list.length, "page")} saved.${lay.n ? ` ${lay.n} of them ${lay.n > 1 ? "are" : "is"} empty, for printing on both sides.` : ""}`, did: what });
+      m.done(); results(res, [outs], { note: `${plural(list.length, "page")} in one file.${lay.n ? ` ${lay.n} of them ${lay.n > 1 ? "are" : "is"} empty, for printing on both sides.` : ""}`, did: what });
     } catch (e) { m.fail(e); }
     go.disabled = !list.length;
   }

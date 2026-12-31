@@ -1,7 +1,7 @@
 // Receipt book: numbered receipts for money received, with the amount in words, and a list of all that were given.
 // Kept inside the dues book (dues.js, "rec" under pb-dues), so one backup holds both. Money is whole paise, or the smallest part of the one currency of the book. A number is used only once its receipt is made, and a cancelled receipt stays in the list.
 import { L, FAM, el, out, savePdf, stdFont, encodable, textPic, toBytes, plural, tick, PAPERS, paperHere, paperOf, paperSize, UserError } from "./core.js";
-import { field, meter, results, dialog, busy } from "./ui.js";
+import { field, meter, results, lead, dialog, busy } from "./ui.js";
 import { button, choice, BASE } from "./kit.js";
 import { words } from "./business.js";
 import { moveText } from "./repeat.js";
@@ -93,7 +93,7 @@ function mount(root) {
   for (const [a, b] of [[amt, name], [name, why], [why, null], [ref, null]]) a.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); (b || go).focus(); } });
 
   /* The list */
-  const q = inp({ type: "search", "aria-label": "Find a receipt", placeholder: "Name, number or amount" }, () => { more = false; list(); }), month = el("select", { "aria-label": "Month", onchange: () => { more = false; list(); } }), sum = el("p.du-sum", { role: "status" }), also = el("p.small"), lsaid = el("div", { role: "status" }), ul = el("ul.rc-list"), all = el("p.acts"), xl = small("Save the list as Excel", excel);
+  const q = inp({ type: "search", "aria-label": "Find a receipt", placeholder: "Name, number or amount" }, () => { more = false; list(); }), month = el("select", { "aria-label": "Month", onchange: () => { more = false; list(); } }), sum = el("p.du-sum", { role: "status" }), also = el("p.small"), lsaid = el("div", { role: "status" }), ul = el("ul.rc-list"), all = el("p.acts"), xl = small("Make Excel list", excel);
   const safe = el("span"), backB = small("Back up the book", () => V.backup()), warn = el("p.note.du-warn", { hidden: true }), file = el("input.vh", { type: "file", accept: ".json", tabindex: "-1", "aria-hidden": "true", onchange: () => { const x = file.files[0]; file.value = ""; if (x) V.restore(x); } }), bad = el("p.bad", { role: "alert", hidden: true });
   const find = el("div.rc-find", {}, q, month), right = el("section.step.rc-right", {}, el("h2", { tabindex: "-1" }, "Receipts given"), find, sum, also, lsaid, ul, all, el("p.acts", {}, xl), warn, el("p.du-safe", {}, safe, backB, small("Restore a backup", () => file.click()), file), bad);
   const plate = el("div.plate.work.du.rc", {}, alert, el("div.rc-two", {}, left, right), el("section.step.run", {}, el("p.acts", {}, go), m.box)); root.append(plate, res);
@@ -171,8 +171,8 @@ function mount(root) {
     } catch (e) { m.fail(e, false, { say: "Stopped. Nothing was saved and no number was used up." }); } finally { working = false; go.disabled = plate.querySelector(".rc-two").inert = false; ok ? clear() : 0; draw(); }
   }
   function show(pdf, r, note, name = `receipt ${r.no}`) {
-    results(res, [pdf], { name, note: `${inr(r.n)} from ${r.name}. ${note} ${r.two ? `Print on ${PAPERS[r.p || "a4"][0]} at 100%, then cut along the line.` : r.p === "letter" ? "Print on half US Letter. On US Letter it fills half the sheet at 100%." : "Print on A5. On A4 it fills half the sheet at 100%."}`, html: el("p.acts", {}, button("Print", () => { if (byHand()) window.open(URL.createObjectURL(pdf.blob), "_blank"); else printPdf(pdf.blob, "Receipt to print"); }, ""), button("Next receipt", () => { res.hidden = true; left.scrollIntoView({ block: "start" }); amt.focus({ preventScroll: true }); }, ".ghost"), r.due && dues()) });
-    const [d] = [...res.querySelectorAll(".acts .btn")].filter((b) => b.textContent === "Download"); d?.classList.add("ghost"); const h = res.querySelector(".verdict"); h.tabIndex = -1; h.focus({ preventScroll: true });
+    results(res, [pdf], { name, note: `${inr(r.n)} from ${r.name}. ${note} ${r.two ? `Print on ${PAPERS[r.p || "a4"][0]} at 100%, then cut along the line.` : r.p === "letter" ? "Print on half US Letter. On US Letter it fills half the sheet at 100%." : "Print on A5. On A4 it fills half the sheet at 100%."}`, html: el("p.acts", {}, button("Print", () => { if (byHand()) window.open(URL.createObjectURL(pdf.blob), "_blank"); else printPdf(pdf.blob, "Receipt to print"); }, ".rc-pr"), button("Next receipt", () => { res.hidden = true; left.scrollIntoView({ block: "start" }); amt.focus({ preventScroll: true }); }, ".ghost"), r.due && dues()) });
+    const [d] = [...res.querySelectorAll(".acts .btn")].filter((b) => b.textContent === "Download"); if (d) lead(res, res.querySelector(".rc-pr")); const h = res.querySelector(".verdict"); h.tabIndex = -1; h.focus({ preventScroll: true });
   }
   async function reprint(r) {
     if (working) return; working = true; go.disabled = true; res.hidden = true;

@@ -301,7 +301,7 @@ function mount(root) {
   const drop = button("Remove every “Not sure” cover", () => { dirty(); for (const q of f.pages) q.covers = q.covers.filter((c) => c.sure !== false); sel = null; all(); listH.focus(); }); listH.tabIndex = -1;
   const s2 = el("section.step", { hidden: true }, el("h2", {}, "2. Check the covers"), lead, first, look.box, el("p.acts.nc-stop", {}, stop), el("div.nc-two", {}, el("div", {}, stage, el("div.nc-bar", {}, el("div.nc-zoom", {}, zout, zin), pager), selBox), el("aside", {}, listH, list, acts, qrRow)));
   /* Save */
-  const ok = el("input", { type: "checkbox", id: "nc-ok", onchange: gate }), okT = el("small", { role: "status" }), okL = el("label.nc-ok", { for: "nc-ok" }, ok, el("span", {}, "I have checked every page", okT)), saveB = el("button.btn", { type: "button", disabled: true, onclick: doSave }, "Save covered copy"), m = meter(), res = el("div.plate.out", { hidden: true });
+  const ok = el("input", { type: "checkbox", id: "nc-ok", onchange: gate }), okT = el("small", { role: "status" }), okL = el("label.nc-ok", { for: "nc-ok" }, ok, el("span", {}, "I have checked every page", okT)), saveB = el("button.btn", { type: "button", disabled: true, onclick: doSave }, "Make covered copy"), m = meter(), res = el("div.plate.out", { hidden: true });
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your picture or PDF"), dz.box, open.box, info), s2, el("section.step.run", {}, okL, el("p.acts", {}, saveB), m.box)), res);
 
   const p = () => f.pages[cur], covers = () => (f ? f.pages.flatMap((q) => q.covers) : []), label = (c) => (c.kind === "qr" ? "QR code" : `Cover ${c.n}`), tell = (c) => (c.kind === "qr" ? "" : c.val ? `Ends in ${c.val.slice(-4)}` : c.hit ? "Not read in full" : "Added by you");
@@ -310,10 +310,10 @@ function mount(root) {
   const unopened = () => { if (!f || searching) return -1; const n = f.pages.length; for (let i = 1; i <= n; i++) if (!f.pages[(cur + i) % n].seen) return (cur + i) % n; return -1; };
   function gate() {
     const u = unopened(), n = f ? f.pages.filter((q) => !q.seen).length : 0; okL.hidden = !f; if (u >= 0) ok.checked = false; ok.disabled = !f || searching || saving || u >= 0;
-    saveB.textContent = u >= 0 ? `See page ${u + 1}` : "Save covered copy"; saveB.disabled = !f || searching || saving || (u < 0 && !ok.checked); okT.textContent = u >= 0 ? `${plural(n, "page")} still to open.` : "";
+    saveB.textContent = u >= 0 ? `See page ${u + 1}` : "Make covered copy"; saveB.disabled = !f || searching || saving || (u < 0 && !ok.checked); okT.textContent = u >= 0 ? `${plural(n, "page")} still to open.` : "";
   }
   /** Any change takes the tick and the old result away. */
-  function dirty() { ok.checked = false; res.hidden = true; saveB.classList.remove("ghost"); if (!saving) m.done(); gate(); }
+  function dirty() { ok.checked = false; res.hidden = true; if (!saving) m.done(); gate(); }
 
   async function take(file) {
     const me = ++run; searching = false; look.done(); if (f) dirty(); open.set(0.3, "Opening the file"); pick.disabled = cam.disabled = true; let x;
@@ -399,8 +399,8 @@ function mount(root) {
     try { r = await save(f, m.set); } catch (e) { bad = e; } saving = false; s2.inert = dz.box.inert = false; gate(); if (bad) return m.fail(bad); m.done();
     const left = f.pages.reduce((t, q) => t + q.maybe.length, 0), qrLeft = f.pages.some((q) => q.qr.length) && !covers().some((c) => c.kind === "qr"), note = [covers().some((c) => c.hand) ? "Only what is under the black covers was removed. Look at the copy before you share it." : "The covered digits are not in this copy.", f.pdf ? "Every page is now a picture, so its words cannot be searched or copied." : "", left ? left > 1 ? `${left} long numbers were left as they are.` : "A long number was left as it is." : "", qrLeft ? "The QR code was left as it is. On some older cards it holds the full number." : "", r.leak ? "The old file name held a number, so the copy has a plain name." : "", f.small ? "The picture was very large, so the copy has fewer pixels." : ""].filter(Boolean).join(" ");
     results(res, [r.o], { note });
-    const many = f.pages.length, shots = r.pics.map((b, i) => el("figure", {}, el("img", { src: URL.createObjectURL(b), alt: f.pdf ? `Page ${i + 1} of the saved copy` : "The saved copy", loading: "lazy" }), many > 1 && el("figcaption", {}, `Page ${i + 1}`)));
-    res.querySelector(".acts").after(el("h3", {}, f.pdf ? "The saved pages" : "The saved picture"), el("div.nc-shots" + (many > 1 ? ".many" : ""), { tabindex: "0", role: "region", "aria-label": "The saved copy" }, shots), many > shots.length && el("p.small", {}, `The first ${shots.length} pages are shown. Open the file to see the rest.`) || ""); saveB.classList.add("ghost"); const h = res.querySelector(".verdict"); h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ block: "start", behavior: calm() });
+    const many = f.pages.length, shots = r.pics.map((b, i) => el("figure", {}, el("img", { src: URL.createObjectURL(b), alt: f.pdf ? `Page ${i + 1} of the new copy` : "The new copy", loading: "lazy" }), many > 1 && el("figcaption", {}, `Page ${i + 1}`)));
+    res.querySelector(".acts").after(el("h3", {}, f.pdf ? "The new pages" : "The new picture"), el("div.nc-shots" + (many > 1 ? ".many" : ""), { tabindex: "0", role: "region", "aria-label": "The new copy" }, shots), many > shots.length && el("p.small", {}, `The first ${shots.length} pages are shown. Open the file to see the rest.`) || ""); const h = res.querySelector(".verdict"); h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ block: "start", behavior: calm() });
   }
   acts.append(addB, undo, drop); side(); gate(); return { take: dz.take };
 }

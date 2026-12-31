@@ -149,7 +149,7 @@ function invoice(root) {
   const pick = el("select", { "aria-label": "Saved customers" });
   const buyers = () => { pick.hidden = !s.buyers.length; pick.replaceChildren(el("option", { value: "" }, "Fill from a saved customer…"), ...s.buyers.map((x, i) => el("option", { value: String(i) }, x.bname))); };
   pick.onchange = () => { const x = s.buyers[+pick.value]; if (pick.value !== "" && x) for (const k of ["bname", "baddr", "bgstin", "pos"]) b.set(k, x[k] || ""); };
-  const go = el("button.btn", { type: "button", onclick: make }, "Make the PDF");
+  const go = el("button.btn.main", { type: "button", onclick: make }, "Make the PDF");
   const toSeller = () => { a.box.scrollIntoView({ block: "center" }); a.box.querySelector("input").focus({ preventScroll: true }); };
   // Old invoices without items open here instead, with everything but the items filled in.
   const toForm = (o) => { for (const k of ["kind", "date", "no", "bname", "baddr", "bgstin", "pos"]) b.set(k, o[k] || ""); tb.querySelector("input").focus({ preventScroll: true }); tb.scrollIntoView({ block: "center" }); toast("The customer, number and date are filled in. Add the items."); };
@@ -268,11 +268,11 @@ function pos(root) {
     const o = cart.filter((c) => s.items.some((x) => x.id === c.id && x.price !== c.price)); stays.hidden = !o.length; stays.textContent = o.map((c) => `${c.name} stays at ₹${inr(c.price)} in this bill. The catalogue now says ₹${inr(s.items.find((x) => x.id === c.id).price)}.`).join(" ");
     cl.replaceChildren(...cart.map((c) => el("li", {}, el("span", {}, el("b", {}, c.name), el("i", {}, `₹${inr(c.price)} each`)), el("button.ib", { type: "button", "aria-label": `One less ${c.name}`, onclick: () => { c.qty = r2(c.qty - 1); if (c.qty <= 0) cart = cart.filter((x) => x !== c); draw(); } }, "−"), (() => { const n = el("input", { type: "text", inputmode: "decimal", value: String(c.qty), "aria-label": `Quantity of ${c.name}`, style: { width: "64px", textAlign: "center" } }); n.onchange = () => { c.qty = Math.max(0, parseFloat(dot(n.value)) || 0); if (!c.qty) cart = cart.filter((x) => x !== c); draw(); }; return n; })(), el("button.ib", { type: "button", "aria-label": `One more ${c.name}`, onclick: () => { c.qty = r2(c.qty + 1); draw(); } }, "+"), el("b", { style: { width: "84px", textAlign: "end" } }, "₹" + inr(c.qty * c.price)))));
     const { t } = calc(); tot.replaceChildren(el("b", { style: { font: "600 28px var(--c)" } }, "₹" + inr(t.total)), bill.val.pay === "Cash" && bill.val.got > t.total ? `  Change ₹${inr(bill.val.got - t.total)}` : "");
-    go.disabled = !cart.length;
+    go.disabled = !cart.length; res.classList.toggle("late", cart.length > 0); // the next bill has begun
   }
   function restore() { const i = el("input", { type: "file", accept: ".json" }); i.onchange = async () => { try { const v = JSON.parse(await i.files[0].text()); if (!Array.isArray(v.items) || !Array.isArray(v.bills)) throw 0; if (s.items.length + s.bills.length && !(await dialog("Replace what is here?", el("p", {}, "The items and bills in this browser will be replaced by the backup."), [{ label: "Replace", value: () => true }, { label: "Cancel", ghost: true, value: () => null }]))) return; wait = []; change((d) => Object.assign(d, { shop: v.shop || {}, items: v.items, bills: v.bills, n: +v.n || 0 })); location.reload(); } catch { toast("That is not a backup from this page."); } }; i.click(); }
   const addB = el("button.btn.ghost", { type: "button", onclick: () => { const v = it.val; if (!v.name.trim() || !(v.price > 0)) return toast("Enter a name and a price."); const x = { id: Date.now() + "" + Math.random(), name: v.name.trim(), price: +v.price, rate: +v.rate, hsn: v.hsn, code: v.code.trim(), ...startCount(v, today()) }; change((d) => d.items.push({ ...x })); for (const k of ["name", "price", "hsn", "code"]) it.set(k, ""); it.val.price = null; clearCount(it); draw(); toast("Added."); } }, "Add item");
-  const go = el("button.btn", { type: "button", onclick: make }, "Generate bill");
+  const go = el("button.btn.main", { type: "button", onclick: make }, "Generate bill");
   st = stock({ data: () => s, change, today, date: dmy, about: (x) => "₹" + inr(x.price) });
   const old = el("p.acts", {}, el("button.btn.ghost.small", { type: "button", onclick: () => st.goods(null, "Count an item") }, "Count an item you already have"));
   // Another tab made a bill or changed something

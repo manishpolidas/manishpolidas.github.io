@@ -34,7 +34,7 @@ function went(e) {
 let line = null;
 function lose(e, loud) {
   if (live.get(e.box) === e) live.delete(e.box); line?.remove(); const outs = [...e.outs], some = left(e).length < outs.length, big = outs.reduce((a, o) => a + o.blob.size, 0) > MOST;
-  const say = big ? "The last result was too large to keep." : some ? "The last result was only partly saved." : "The last result was not saved.", act = { label: "Bring it back", run: back };
+  const say = big ? "The last result was too large to keep." : some ? "The last result was only partly downloaded." : "The last result was not downloaded.", act = { label: "Bring it back", run: back };
   const mine = (line = el("div.plate.un-last", {}, el("p", {}, el("b", {}, say), " ", el("bdi", {}, outs.length > 1 ? plural(outs.length, "file") : outs[0].name)), !big && el("button.btn.ghost.small", { type: "button", onclick: back }, act.label)));
   e.box.isConnected ? e.box.before(mine) : $("#tool")?.append(mine); if (loud) toast(say, big ? undefined : act);
   function back() {
@@ -70,8 +70,8 @@ addEventListener("click", (e) => {
 });
 async function ask(l, href) {
   const outs = l.flatMap((e) => e.outs), no = l.flatMap(left), one = no.length === 1; noted(l);
-  const body = el("div", {}, no.length < outs.length && el("p", {}, `${(outs.length - no.length).toLocaleString()} of ${plural(outs.length, "file")} are saved.`.replace(/^1 (.*) are/, "1 $1 is")), el("ul.un-names", {}, no.slice(0, 3).map((o) => el("li", {}, el("bdi", {}, o.name))), no.length > 3 && el("li", {}, `and ${(no.length - 3).toLocaleString()} more`)));
-  const p = dialog(one ? "The file is not saved yet" : "The files are not saved yet", body, [{ label: "Download and go", value: () => 1 }, { label: "Go without " + (one ? "it" : "them"), ghost: true, value: () => 2 }, { label: "Stay", ghost: true, value: () => 3 }]); body.closest("dialog").classList.add("un-dlg");
+  const body = el("div", {}, no.length < outs.length && el("p", {}, `${(outs.length - no.length).toLocaleString()} of ${plural(outs.length, "file")} are downloaded.`.replace(/^1 (.*) are/, "1 $1 is")), el("ul.un-names", {}, no.slice(0, 3).map((o) => el("li", {}, el("bdi", {}, o.name))), no.length > 3 && el("li", {}, `and ${(no.length - 3).toLocaleString()} more`)));
+  const p = dialog(one ? "You have not downloaded this file yet" : "You have not downloaded these files yet", body, [{ label: "Download and go", value: () => 1 }, { label: "Go without " + (one ? "it" : "them"), ghost: true, value: () => 2 }, { label: "Stay", ghost: true, value: () => 3 }]); body.closest("dialog").classList.add("un-dlg");
   const v = await p; if (v !== 1 && v !== 2) return;
   if (v === 1) { for (const e of l) if (!(await take(e))) { no.forEach((o) => asked.delete(o.blob)); return toast("The file was not downloaded, so this page stays open."); } await wait(800); } // the browser needs a moment to take the file over
   going = Date.now() + 5000; location.href = href;

@@ -366,7 +366,7 @@ export async function found(file, progress, { all = false } = {}) {
   progress(0.99, "Writing the file"); const outs = [whole ? await pictures(file, facts.pics) : out(`${base}-words.docx`, await asWord(rs, base))].filter(Boolean); if (!outs.length) return { none: true, far };
   const say = whole ? `${plural(pics, "picture")} of ${pics === 1 ? "a page" : "pages"} ${pics === 1 ? "is" : "are"} still in the file.` : `${plural(lines, "line")} of text ${lines === 1 ? "is" : "are"} still in the file.`;
   // "as text" stands beside the first button.
-  const beside = (n = 0) => { const b = html.isConnected && html.parentNode.querySelector(":scope>.acts .btn"); if (!b) return void (n < 200 && setTimeout(beside, 25, n + 1)); if (!all) b.classList.remove("ghost"); if (!whole) b.after(el("button.btn.ghost", { type: "button", onclick: txt }, "Save as text")); }; setTimeout(beside);
+  const beside = (n = 0) => { const b = html.isConnected && html.parentNode.querySelector(":scope>.acts .btn"); if (!b) return void (n < 200 && setTimeout(beside, 25, n + 1)); if (!all) b.classList.replace("ghost", "main"); if (!whole) b.after(el("button.btn.ghost", { type: "button", onclick: txt }, "Save as text")); }; setTimeout(beside);
   return { outs, say, save: whole ? "Save them as a PDF" : "Save the words as a Word file", note: whole ? "Read text in it with OCR afterwards." : [far, r.doubt ? `${plural(r.doubt, "line")} ${r.doubt === 1 ? "needs" : "need"} a check, and ${r.doubt === 1 ? "is" : "are"} marked.` : "", NOTE].filter(Boolean).join(" "), html, foot, lines };
 }
 /** After a repair with damaged pages: a question, and then the words that the saved pages do not show. fixed: the saved PDF, bad: numbers of its damaged pages, n: how many it has. */

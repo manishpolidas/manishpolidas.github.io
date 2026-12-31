@@ -33,7 +33,7 @@ const compress = { accept: "image/*", each: true, saves: true, action: "Compress
   ],
   async run({ file, opts, progress }) {
     const { im, w, h, t } = await open(file), clear = opts.format === "auto" && t !== "image/jpeg" && seeThrough(im, w, h), png = clear && (await noWebp()), type = MIME[opts.format === "auto" ? (png ? "png" : clear ? "webp" : "jpg") : opts.format];
-    let [W, H] = limit(w, h, most(type, opts.max)), blob, note = shrunk(type, w, h, opts.max) ? TALL : png ? "This browser cannot write WebP, so it was saved as PNG." : ""; const bg = type === "image/jpeg" ? opts.bg || "#ffffff" : null; let c = fit(im, w, h, W, H, bg); if (c.width < W) { [W, H] = [c.width, c.height]; note = HOLD; }
+    let [W, H] = limit(w, h, most(type, opts.max)), blob, note = shrunk(type, w, h, opts.max) ? TALL : png ? "This browser cannot write WebP, so it is a PNG." : ""; const bg = type === "image/jpeg" ? opts.bg || "#ffffff" : null; let c = fit(im, w, h, W, H, bg); if (c.width < W) { [W, H] = [c.width, c.height]; note = HOLD; }
     if (opts.mode === "quality") { progress(0.5, "Compressing…"); blob = await encode(c, type, (opts.q || 75) / 100); }
     else {
       const most = (opts.kb || 200) * (opts.unit || 1024), goal = Math.min(most, Math.max(2048, file.size));

@@ -247,7 +247,7 @@ const ord = (n) => n + (n % 100 > 10 && n % 100 < 14 ? "th" : { 1: "st", 2: "nd"
 function mount(root, tool) {
   let f = null, src = null, info = [], list = [], was = "", rtl = false, back = [], done = [], quiet = 0, full = false, some = false, bands = [], fresh = null, extra = [], left = [], langs = "", all = null, stopAt = 0;
   const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), box = el("div"), sayBox = el("div", { role: "status" }), finds = el("div"), calm = el("div"), whole = el("div"), tools = el("div.acts"), readBox = el("div"), head = el("h2", { hidden: true }, "What was found");
-  const saveB = el("button.btn", { type: "button", onclick: save }, "Save the file"), run = el("section.step.run", { hidden: true }, el("p.acts", {}, saveB)), step = el("section.step.gap-res", { hidden: true }, head, sayBox, finds, calm, tools, whole, readBox);
+  const saveB = el("button.btn", { type: "button", onclick: save }, "Make the PDF"), run = el("section.step.run", { hidden: true }, el("p.acts", {}, saveB)), step = el("section.step.gap-res", { hidden: true }, head, sayBox, finds, calm, tools, whole, readBox);
   const dz = dropzone({ label: "Choose a PDF", onfiles: ([x]) => open(x) }), m2 = meter({ stop: true }), pickIn = el("input.vh", { type: "file", accept: ".pdf,image/*", tabIndex: -1, "aria-label": "The missing page" });
   run.append(m2.box); root.append(el("div.plate.work.gap", {}, el("section.step", {}, el("h2", {}, "Your file"), dz.box, m.box), step, pickIn, run), res);
 

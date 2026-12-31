@@ -4,7 +4,7 @@
 // "cur" is the one currency of the book. A book with records and no "cur" is in rupees, as every book was before there was a choice, and it stays as it is.
 // "rem" is only there once the person noted that a payment reminder (remind.js) was sent: [{id, who, d: day, t: 1 first, 2 second, 3 last, of: entries, or nothing for the balance}].
 import { L, FAM, el, out, savePdf, stdFont, encodable, textPic, toBytes, download, plural, tick, PAPERS, paperOf, paperSize, UserError } from "./core.js";
-import { field, meter, results, dialog, toast, busy } from "./ui.js";
+import { field, meter, results, lead, took, dialog, toast, busy } from "./ui.js";
 import { button, paperPick, BASE } from "./kit.js";
 import { wordsOver, allow } from "./unseen.js";
 import { purse, recount, currencies, usual, known } from "./currency.js";
@@ -386,7 +386,7 @@ function mount(root) {
       const r = await statement({ shop: B.v.shop, person: now.p, lines: ls, from: f, to: t, crossed, paper: on, cur: B.cur }, (p, s) => m.set(p, s)); pdf = out(`statement-${now.p.name.replace(/[\\/:*?"<>|\u0000-\u001f.]+/g, " ").trim().replace(/\s+/g, "-").slice(0, 60) || "customer"}-${r.last}.pdf`, r.bytes);
       if (at !== id) return m.done(); if (B.v.log !== snap) throw new UserError("The book changed while this was being made. Press the button again."); m.done(); const fl = new File([pdf.blob], pdf.name, { type: "application/pdf" }), can = navigator.canShare?.({ files: [fl] }), hand = how === "print" && byHand();
       results(res, [pdf], { note: [hand ? "Your statement is ready. Press Preview, then print from there." : how !== "print" && !can && "This browser cannot share a file. Download it, then attach it to your message.", `${plural(r.pages, "page")}, ${r.shown === 1 ? "1 entry" : r.shown.toLocaleString("en-IN") + " entries"}. ${r.bal > 0 ? `${now.p.name} owes ${inr(r.bal)}` : r.bal < 0 ? `${now.p.name} has paid ${inr(r.bal)} extra` : `${now.p.name} owes nothing`} as of ${nice(r.last)}.`, hid && `${plural(hid, "crossed-out entry").replace(/entrys$/, "entries")} not shown.`, !B.v.shop.name && "Your shop name is not on it. Add it under Shop details.", `Print on ${PAPERS[on][0]} at 100%.`].filter(Boolean).join(" ") });
-      if (how === "print") { const [dl, pv] = ["Download", "Preview"].map((t) => [...res.querySelectorAll(".acts .btn")].find((b) => b.textContent === t)); if (dl && pv) { dl.classList.add("ghost"); pv.classList.remove("ghost"); dl.before(pv); } if (!hand) printPdf(pdf.blob, "Statement to print"); } else if (can) await navigator.share({ files: [fl] }).catch((e) => { if (e.name !== "AbortError") toast("Press Share below to send it."); });
+      if (how === "print") { const [dl, pv] = ["Download", "Preview"].map((t) => [...res.querySelectorAll(".acts .btn")].find((b) => b.textContent === t)); if (dl && pv) { lead(res, pv); dl.before(pv); } if (!hand) printPdf(pdf.blob, "Statement to print"); } else if (can) await navigator.share({ files: [fl] }).then(() => { took.add(pdf.blob); res.taken([pdf], "Shared"); }, (e) => { if (e.name !== "AbortError") toast("Press Share below to send it."); });
     } catch (e) { m.fail(e); } finally { working = false; prB.disabled = shB.disabled = false; }
   }
   draw();

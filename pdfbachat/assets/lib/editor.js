@@ -740,7 +740,7 @@ export function desk(root, tool, o) {
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your file"), s1, dz.box, blank), s2, s3), res);
   async function open(f) {
     state?.destroy(); state = null; file = f; res.hidden = true; m.done(); host.replaceChildren(el("p.muted", {}, "Opening…")); s2.hidden = false; s3.hidden = true;
-    name.replaceChildren(el("b", {}, f.name), ` ${bytesText(f.size)} · ${plural(f.pages, "page")}${f.wasLocked ? " · opened with its password, the saved copy has none" : ""}`); s1.hidden = false; dz.box.hidden = true; if (blank) blank.hidden = true; if (o.blank) import("./copyable.js").then((m) => m.hint([f], host)).catch(() => {});
+    name.replaceChildren(el("b", {}, f.name), ` ${bytesText(f.size)} · ${plural(f.pages, "page")}${f.wasLocked ? " · opened with its password, the new copy has none" : ""}`); s1.hidden = false; dz.box.hidden = true; if (blank) blank.hidden = true; if (o.blank) import("./copyable.js").then((m) => m.hint([f], host)).catch(() => {});
     try { host.replaceChildren(); state = await o.build(f, host, { go, res, s3 }); s3.hidden = !!state.nosave; } catch (e) { s2.hidden = true; s3.hidden = false; go.hidden = true; m.fail(e); return; }
     go.hidden = false; s2.scrollIntoView({ block: "start" });
   }
@@ -770,7 +770,7 @@ const tool = (first, title, action, tail, note, extra = {}) => ({ mount(root, t)
   return { take };
 } });
 export default {
-  "edit-pdf": tool(["edittext", "text", "details", "image", "sign", "whiteout", "hl", "pen"], "Edit the pages", "Save PDF", "edited", "Edited lines and whiteout cover the old words. They do not remove them from the file. If something must be gone for good, use Redact.", { blank: true, details: true }),
-  "sign-pdf": tool(["sign", "initials", "date", "text", "tick", "stamp"], "Place your signature", "Save signed PDF", "signed", "This is a drawn e-signature, the kind used on everyday forms and letters. It is not a certificate-based digital signature (DSC), and it does not lock the file.", { places: true }),
-  "annotate-pdf": tool(["hl", "flag", "ul", "st", "note", "pen", "text", "arrow", "rect", "ellipse"], "Mark up the pages", "Save PDF", "annotated", "Notes and “Sign here” marks are saved as real PDF comments. Everything else becomes part of the page.", { start: "hl" }),
+  "edit-pdf": tool(["edittext", "text", "details", "image", "sign", "whiteout", "hl", "pen"], "Edit the pages", "Make edited PDF", "edited", "Edited lines and whiteout cover the old words. They do not remove them from the file. If something must be gone for good, use Redact.", { blank: true, details: true }),
+  "sign-pdf": tool(["sign", "initials", "date", "text", "tick", "stamp"], "Place your signature", "Make signed PDF", "signed", "This is a drawn e-signature, the kind used on everyday forms and letters. It is not a certificate-based digital signature (DSC), and it does not lock the file.", { places: true }),
+  "annotate-pdf": tool(["hl", "flag", "ul", "st", "note", "pen", "text", "arrow", "rect", "ellipse"], "Mark up the pages", "Make annotated PDF", "annotated", "Notes and “Sign here” marks are saved as real PDF comments. Everything else becomes part of the page.", { start: "hl" }),
 };

@@ -138,7 +138,7 @@ const mount = (root) => {
   document.head.append(el("meta", { name: "format-detection", content: "telephone=no, email=no, address=no, date=no" })); // or a phone makes links of the numbers and addresses it sees here
   let f = null, r = null, live = null, me = 0, cur = null, blob, drawn = null; const wide = matchMedia("(min-width:900px)");
   const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), head = el("div"), list = el("div.lkl-list"), ans = el("section.step", { hidden: true, "aria-label": "Answer" }), voice = el("span.vh", { role: "status" });
-  const pane = el("div.lkl-page", { hidden: true }), two = el("div.lkl-two", {}, list, pane), save = button("Save a copy without links", () => clean(), ""), bar = el("section.step.run", { hidden: true }, el("p.acts", {}, save), m.box);
+  const pane = el("div.lkl-page", { hidden: true }), two = el("div.lkl-two", {}, list, pane), save = button("Make a copy without links", () => clean(), ""), bar = el("section.step.run", { hidden: true }, el("p.acts", {}, save), m.box);
   ans.append(voice, head, two);
 
   const sh = shell(root, { label: "Choose a PDF", onfile: (x) => open(x) }); sh.dz.box.after(el("p.small.te-first", {}, "Nothing is opened. The file stays on this device.")); sh.plate.classList.add("lkl", "whx"); sh.plate.append(ans, bar); root.append(res);

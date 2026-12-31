@@ -86,7 +86,7 @@ const PLAIN = /^[\d,.]+ pages? in one file\.$/; // says no more than that it was
 /** root: where the tool mounts. host: frame.room. Gives start(): called when the tool stands and its file is on the way. */
 export function inside(root, host) {
   const h = document.documentElement, id = root.dataset.tool, one = ONE.has(id), files = host.give()?.files || [], own = $("h1")?.textContent || "";
-  h.dataset.room = "1"; if (host.theme) { h.dataset.theme = host.theme; if (host.skin === "stamps") window.pbDress?.().then(() => (h.dataset.skin = host.skin), () => {}); else if (host.skin) h.dataset.skin = host.skin; else delete h.dataset.skin; }
+  h.dataset.room = "1"; if (host.theme) { h.dataset.theme = host.theme; if (/^(stamps|simple)$/.test(host.skin)) window.pbDress?.(host.skin).then(() => (h.dataset.skin = host.skin), () => {}); else if (host.skin) h.dataset.skin = host.skin; else delete h.dataset.skin; }
   let R = null, stale = false, touched = false, asked = false, going = false, open = false, got = null, catching = null, timer = 0, moved = Date.now(), meterOn = null, through = false, hot = false, began = false, base = "", auto = false, told = false;
   const seen = (n) => n && !n.closest("[hidden]"), ask = () => $("dialog[open]"), text = (n) => n.textContent.trim();
 

@@ -6,6 +6,12 @@ import { $, el, intake, tryKey, size, download, zipAll, plural, UserError, stem,
 /** Set when this page is a tool inside a ZIP: the host object of zip-room.js. Files then come and go as objects, not through storage. */
 export const room = (() => { try { return (typeof window !== "undefined" && window.frameElement?.dataset.room && window.frameElement.room) || null; } catch { return null; } })();
 
+/* ---------- The theme Simple ---------- */
+/** simple.js folds what can be left alone. It comes only with that theme, and before a tool is drawn (tool.js waits for it). It hears of three things: "pb-flds" options are there, "pb-fail" something did not work, "pb-out" a result is there. */
+const isSimple = () => document.documentElement.dataset.skin === "simple", heard = (n, detail) => typeof document !== "undefined" && document.dispatchEvent(new CustomEvent(n, { detail })); let S1 = null;
+export const simple = async () => { if (!S1 && !isSimple()) return; try { S1 ||= await import("./simple.js"); S1.dress(isSimple()); } catch (e) { console.warn(e?.message || e); } };
+if (typeof document !== "undefined") { addEventListener("pb-skin", simple); simple(); }
+
 /* ---------- Words for a screen reader ---------- */
 const ear = typeof document === "undefined" ? null : el("p.vh", { role: "status" }); if (ear) document.body.append(ear);
 export function hear(t) { ear.textContent = ""; setTimeout(() => (ear.textContent = t), 80); }
@@ -149,7 +155,7 @@ export function meter({ stop: can = false } = {}) {
   };
   if (st) st.pressed = () => left?.off(); const line = { txt, bar };
   return { box, get stopping() { return !!st?.off; }, set(p, t, end) { if (st?.off) throw new Stopped(); st?.start(); clear(); work(box); waits.add(line); if (box.hidden) over(); note(p, t, end); box.hidden = false; box.classList.remove("bad"); bar.style.width = Math.round(Math.min(1, Math.max(0.02, p || 0)) * 100) + "%"; if (t) txt.textContent = t; }, done() { if (st?.off) throw new Stopped(); st?.end(); over(); clear(); stop(box); waits.delete(line); box.hidden = true; }, async fail(e, x, o = {}) {
-    const off = st?.end(); over(); clear(); stop(box); waits.delete(line); if (off || e?.name === "Stopped") { box.hidden = false; box.classList.remove("bad"); box.classList.add("st-end"); txt.textContent = o.say || STILL; if (o.acts) txt.after(el("div.fx.st-more", {}, o.acts)); st?.focus(); return; } const me = n; box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e); st?.focus(); if (lost(e)) { txt.after(retry(parts.last, again2())); return; }
+    const off = st?.end(); over(); clear(); stop(box); waits.delete(line); if (off || e?.name === "Stopped") { box.hidden = false; box.classList.remove("bad"); box.classList.add("st-end"); txt.textContent = o.say || STILL; if (o.acts) txt.after(el("div.fx.st-more", {}, o.acts)); st?.focus(); return; } const me = n; box.hidden = false; box.classList.add("bad"); bar.style.width = "0"; txt.textContent = errorText(e); st?.focus(); heard("pb-fail", e); if (lost(e)) { txt.after(retry(parts.last, again2())); return; }
     const odd = /^That did not work/.test(txt.textContent), here = x === false ? null : x || pageNow(e), h = await help(); if (me !== n) return;
     const r = here && (await h?.remedy(e, here).catch(() => null)), F = odd && (await import("./fault.js").catch(() => null)); if (me !== n) return;
     const bk = !r?.label && wayBack(); if (r) txt.textContent = r.say; else if (odd) txt.textContent = "That did not work on this file. Try it on another device or browser.";
@@ -180,7 +186,7 @@ export function dropzone({ accept = ".pdf", multi = false, label, onfiles, small
   const err = el("p.bad", { hidden: true, role: "alert" }), fixes = el("div.fx-list", { role: "alert" }), slow = el("div.small", { role: "status" }), strip = el("div.fx-strip"), here = { txt: slow };
   const lab = label || (multi ? "Choose files" : "Choose a file");
   const btn = el("button.btn", { type: "button", onclick: () => inp.click() }, lab);
-  const box = el("div.drop" + (small ? ".small" : ""), { onclick: (e) => { if (e.target === box) inp.click(); } }, inp, btn, el("p", {}, small ? "or drop them here" : `or drop ${multi ? "them" : "it"} here, or paste. Files stay on this device.`), slow, err, fixes);
+  const box = el("div.drop" + (small ? ".small" : ""), { onclick: (e) => { if (e.target === box) inp.click(); } }, inp, btn, el("p", {}, small ? "or drop them here" : [el("span.sm-x", {}, `or drop ${multi ? "them" : "it"} here, or paste. `), "Files stay on this device."]), slow, err, fixes);
   const ok = (f) => takesKind(accept, f), want = words(accept.replace(/, *\.hei[cf]\b/g, ""));
   const trail = () => { if (known) vers().then((V) => V?.line(api, !document.body.classList.contains("busy") ? [] : api.others ? api.others() : mine.map((x) => x.file), accept)); };
   let mine = []; // the files this page holds, for pages that do not say so themselves
@@ -263,7 +269,7 @@ export function fields(opts, onchange) {
     into.append(r); fold?.ids.push(o); rows.push([o, r, i, ro]);
   }
   const upd = () => { for (const [o, r] of rows) r.hidden = o.show ? !o.show(val) : false; for (const f of folds) { const on = f.ids.filter((o) => val[o.id] === true); f.name.textContent = f.o.label + (on.length ? `: ${on.map((o) => o.label).join(", ")}` : ""); } };
-  upd();
+  upd(); box.asks = rows; box.val = val; queueMicrotask(() => heard("pb-flds", box));
   return { box, val, files(list) { for (const p of picks) p.files(list); }, set(id, v) { const r = rows.find((x) => x[0].id === id); val[id] = v; if (r[0].type === "check") r[2].checked = v; else r[2].value = v; if (r[3]) r[3].textContent = v + (r[0].unit || ""); upd(); onchange?.(val, id); } };
 }
 /** Puts a preview (a .step.pv-at) beside the other parts of a card: at the right on a wide screen, where it stays in view, and before the options on a narrow one. site.css, .pv-two. at: the part it stands before, null for after them all. */
@@ -443,7 +449,7 @@ export function results(box, outs, o = {}) {
   if (!one && !room && "showDirectoryPicker" in window && !matchMedia("(pointer:coarse)").matches) import("./to-folder.js").then((m) => m.beside(dl, outs, (l) => wasSaved(l, "Saved"))).catch((e) => console.warn(e)); // "Save to a folder", where the browser can
   if (!room) import("./mine-pick.js").then((m) => m.beside(dl, outs, (l) => wasSaved(l, "Kept in My papers"))).catch((e) => console.warn(e)); // "Keep in My papers", for who uses it
   watched({ box, outs, o, dl });
-  bringUp(box); tellDone(box);
+  heard("pb-out", box); bringUp(box); tellDone(box);
   if (room) document.dispatchEvent(new CustomEvent("pb-result", { detail: { box, outs, o } }));
 }
 

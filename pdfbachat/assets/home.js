@@ -8,6 +8,8 @@ let O = null; const opener = "launchQueue" in window ? import("./lib/opened.js")
 let K = null, S = null, sorting = false, synced = false; // stack.js: the order of the papers, and the list to change it
 let V = null, papers = [], held = null, ghost = null, tasks, steps;
 
+/** The theme Simple says some things in other words, and shows eight rows (#simple) in place of the tools in the tray. */
+const W = (a, b) => (document.documentElement.dataset.skin === "simple" ? b : a);
 /* What each tool can open, by kind of file. Kinds not named here go to any tool in ANY. */
 const EXT = { zip: "zip", pdf: "pdf", jpg: "pic", jpeg: "pic", png: "pic", webp: "pic", gif: "pic", bmp: "pic", svg: "pic", heic: "pic", avif: "pic", docx: "word", xlsx: "excel", pptx: "slides", csv: "csv", tsv: "csv", html: "html", htm: "html", md: "md", txt: "txt", epub: "epub", mp3: "sound", m4a: "sound", wav: "sound", ogg: "sound", webm: "sound" };
 const NAME = { zip: "ZIPs", pdf: "PDFs", pic: "photos", word: "Word files", excel: "Excel files", slides: "PowerPoint files", csv: "CSV files", html: "HTML files", md: "Markdown files", txt: "text files", epub: "e-books", sound: "recordings", other: "that kind of file" };
@@ -32,7 +34,7 @@ function put(list, quiet) {
 }
 const keepSay = el("p.small", { role: "status" }), keepBox = el("div.dk-keep", { hidden: true }, keepSay, el("button.lnk.dk-short", { type: "button", "aria-expanded": "false", onclick: (e) => e.currentTarget.setAttribute("aria-expanded", String(keepBox.classList.toggle("dk-open"))) }, "Kept for up to an hour"), el("button.lnk", { type: "button", onclick: clear }, "Clear the desk"), el("a.small", { href: base + "clear-browser/" }, "On a shared computer? Clear everything"));
 /* Clearing deletes at once. Undo puts the papers back from this page's memory, so leaving the page leaves nothing behind. */
-function clear() { const l = papers; papers = []; draw(); $("#open").focus(); const back = V?.forget(l, true); later(() => store?.clear()); toast("The desk is clear.", { label: "Undo", run: async () => { (await (await back)?.());  for (const p of l) if (p.st === "kept") p.st = ""; papers = l.concat(papers); draw(); keep(); $("#papers input, #papers button")?.focus(); } }); }
+function clear() { const l = papers; papers = []; draw(); $("#open").focus(); const back = V?.forget(l, true); later(() => store?.clear()); toast(W("The desk is clear.", "Your papers are taken away."), { label: "Undo", run: async () => { (await (await back)?.());  for (const p of l) if (p.st === "kept") p.st = ""; papers = l.concat(papers); draw(); keep(); $("#papers input, #papers button")?.focus(); } }); }
 $("#paper .pb").after(keepBox);
 const sorter = el("div.ds-open", { hidden: true }, el("button.lnk", { type: "button", onclick: () => { sorting = true; draw(); S.begin(); $("#papers button").focus({ preventScroll: true }); if ($(".ds-end").getBoundingClientRect().bottom > innerHeight - 70) paper.scrollIntoView({ block: "start", behavior: "instant" }); } }, "Put in order")); $("#papers").before(sorter);
 /** A new order counts at once, in every tab. */
@@ -40,7 +42,7 @@ const inOrder = (l) => { papers = l; if (synced) K?.note(papers); later(() => {}
 /** Off the desk. Undo puts it back in its place. */
 function away(p) {
   const i = papers.indexOf(p); if (i < 0) return; papers.splice(i, 1); draw(); ($$("#papers .ib")[Math.min(i, papers.length - 1)] || $("#open")).focus(); const back = V?.forget([p]); later(() => store?.del(p.key));
-  toast(`“${p.f.name}” is off the desk.`, { label: "Undo", run: async () => { (await (await back)?.()); if (p.st === "kept") p.st = ""; papers.splice(Math.min(i, papers.length), 0, p); draw(); keep(); ($$("#papers .ib")[i] || $("#papers button"))?.focus(); } });
+  toast(`“${p.f.name}” is ${W("off the desk", "taken away")}.`, { label: "Undo", run: async () => { (await (await back)?.()); if (p.st === "kept") p.st = ""; papers.splice(Math.min(i, papers.length), 0, p); draw(); keep(); ($$("#papers .ib")[i] || $("#papers button"))?.focus(); } });
 }
 function draw() {
   const n = papers.length; if (n === 1) papers[0].off = false;
@@ -88,7 +90,7 @@ let all = false; const small = matchMedia("(max-width:759px)"); small.addEventLi
 /** Everything that follows from which papers are out and ticked. */
 function state() {
   const ps = on(); try { sessionStorage["pb-off"] = JSON.stringify(papers.filter((p) => p.off).map((p) => p.key)); } catch {}
-  for (const a of $$(".tools9 a")) a.classList.toggle("no", !!ps.length && !ps.some((p) => takes(a.dataset.t, p.k)) && !photos(a.dataset.t, ps));
+  for (const a of $$(".tools9 a,#simple a")) a.classList.toggle("no", !!ps.length && !ps.some((p) => takes(a.dataset.t, p.k)) && !photos(a.dataset.t, ps));
   fits(); hint(); said(); Pk?.fresh(); O?.show(ps, papers, takes, names); tasks?.(ps.map((p) => p.k)); steps?.(ps, papers.length);
 }
 function offs() { try { return JSON.parse(sessionStorage["pb-off"] || "[]"); } catch { return []; } }
@@ -221,6 +223,9 @@ function hint() {
   if (held) bare.replaceChildren(el("a", { href: held.href }, `Open ${full} without files`));
   $("#pt").textContent = held ? ask : n ? `${plural(n, "paper")} on the desk` : "Put your papers here";
   $("#ps").textContent = held ? `Then ${full} opens with what you chose.` : n && !on().length ? "Tick the ones to use." : sorting ? "Put them in order. Drag by the lines, or use the arrows." : n && on().length < n ? `${on().length} ticked. Now pick a tool below.` : n ? "Now pick a tool below." : "PDFs, photos, Word, Excel. They stay on this device.";
+  $(".dk-short~.lnk", keepBox).textContent = W("Clear the desk", n > 1 ? "Take all papers away" : "Take the paper away");
+  if (W(0, 1)) { $("#open span").textContent = n ? "Open another paper" : "Open a paper"; $("#pt").textContent = n > 1 ? `Your ${n} papers` : n ? "Your paper" : "Not sure? Open your paper first."; if (!sorting) $("#ps").textContent = n > 1 ? (on().length ? "Tick the ones to use." : "Tick at least one paper.") : n ? "" : "You then see what you can do with it."; }
+  $("#sm-q").textContent = !n ? "What would you like to do?" : `What would you like to do with ${on().length > 1 ? "them" : "it"}?`;
   if (held) say.textContent = `${ask}. Then ${full} opens.`;
   else say.textContent = papers.length ? "Pick a tool to use it on your papers." : "";
 }
@@ -234,7 +239,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && held) { const a = held; drop(); a.focus(); } });
 document.addEventListener("pointermove", (e) => { follow(e); if (drag) move(e); });
 paper.addEventListener("click", (e) => { if (held && !e.target.closest("a,button,input")) pick.click(); });
-$("#open").onclick = () => pick.click();
+$("#open").onclick = () => pick.click(); addEventListener("pb-skin", hint);
 pick.onchange = () => { put(pick.files); pick.value = ""; };
 
 /* Dragging a tool with the mouse. On touch screens a drag scrolls the page, so there it is tap and tap. */

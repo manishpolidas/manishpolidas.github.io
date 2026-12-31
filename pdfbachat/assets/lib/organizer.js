@@ -129,7 +129,7 @@ function mount(root, tool) {
       : more ? [B("Odd", "all", () => pickBy((_, i) => i % 2 === 0)), B("Even", "all", () => pickBy((_, i) => i % 2)), B("Blank", "blank", blank), B("Reverse", "swap", () => { keep(); list.reverse(); draw(); }), B("Back", "left", () => { more = false; mark(); })]
         : [B("Pick all", "all", () => pickBy(() => true)), B("Turn all", "turn", () => turn(90)), B("More", "more", () => { more = true; mark(); })]).map((b) => (list.length ? b : ((b.disabled = true), b))));
     if (was >= 0) (hb.children[was]?.disabled ? hb.querySelector("button:not(:disabled)") : hb.children[was] || hb.lastChild)?.focus();
-    goText.textContent = !list.length ? "Add paper to start" : merge ? `Clip ${plural(list.length, "page")} into one PDF` : `Make a PDF of ${plural(list.length, "page")}`;
+    goText.textContent = !list.length ? "Add paper to start" : merge ? `${document.documentElement.dataset.skin === "simple" ? "Join" : "Clip"} ${plural(list.length, "page")} into one PDF` : `Make a PDF of ${plural(list.length, "page")}`;
     const open = list.length || undo.length; first.classList.toggle("gone", !!open); s2.hidden = !open; go.disabled = !list.length; busy(open); tell(); settleBar(); up?.();
   };
   async function save() {

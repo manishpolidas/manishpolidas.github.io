@@ -1,6 +1,6 @@
 // One script for every tool page: loads the tool's module and any file handed over by another tool.
 import { $, el } from "./lib/core.js";
-import { runner, busy, handed, parts, room } from "./lib/ui.js";
+import { runner, busy, handed, parts, room, simple } from "./lib/ui.js";
 import { online, start, warm } from "./lib/offline.js";
 let list; export const catalogue = () => (list ||= fetch(document.documentElement.dataset.base + "tools.json").then((r) => r.json()).catch((e) => { list = null; throw e; }));
 export async function load(id) { const t = (await catalogue()).find((x) => x.id === id); const m = await import(`./lib/${t.mod}.js`); return m.default[id]; }
@@ -8,7 +8,7 @@ const root = $("#tool"), up = () => { window.pbUp = 1; $("#late")?.remove(); roo
 if (root) (async () => {
   const id = root.dataset.tool, inside = room && (await import("./lib/zip-room.js")).inside(root, room); // a tool opened on a file of a ZIP
   try {
-    const all = await catalogue(), tool = all.find((t) => t.id === id), def = await load(id);
+    const all = await catalogue(), tool = all.find((t) => t.id === id), def = await load(id); await simple();
     const wait = root.firstElementChild; if (wait) { root.before(wait); new MutationObserver((_, o) => { o.disconnect(); wait.remove(); }).observe(root, { childList: true }); } // some tools read letter shapes or drafts first: the line stays until they show something
     const ui = def.mount ? await def.mount(root, tool, all) : runner(root, def, tool);
     up(); root.dataset.ready = "1"; start().catch(console.warn); warm();

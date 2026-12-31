@@ -2,27 +2,29 @@
 import { $, $$, el } from "./core.js";
 /** Options that stay in sight, because the tool is about them or they must be filled in. Fields for a file or a password, and a tick that starts with "I ", stay anyway. Everything else has a value that works and goes under "More choices". A new tool with a field that must be filled in has to be named here. */
 const ASK = {
-  "watermark-pdf": "kind text who why day", "both-sides": "who why day", "convert-image": "to", "ocr-pdf": "lh lm", "resize-pdf": "size w h", "split-pdf-in-half": "mode at", "extract-pages": "pages", "n-up-pdf": "n",
-  "flip-pdf": "way", "qr-on-pdf": "text", "bates-numbering": "pre", "pdf-fingerprint": "want", "transcribe-audio": "lang",
+  "watermark-pdf": "kind text who why day", "both-sides": "line who why day", "convert-image": "to", "ocr-pdf": "lh lm", "resize-pdf": "size w h", "split-pdf": "mode n ranges mb level drop text", "split-pdf-in-half": "mode at rtl", "extract-pages": "pages", "n-up-pdf": "n",
+  "flip-pdf": "way", "qr-on-pdf": "text", "bates-numbering": "prefix start", "pdf-fingerprint": "want", "transcribe-audio": "model lang", "translate-pdf": "to other", "summarize-pdf": "lang", "flashcards-from-pdf": "lang", "handwriting-to-pdf": "mode lang", "dark-mode-pdf": "look",
+  "mix-pdf": "rev", "booklet-pdf": "size bind sides", "header-footer": "h1 tl tc tr h2 bl bc br", "gst-filing-prep": "kind ref name first titles mb",
 };
 /** Here every option is what the page is for. */
-const WHOLE = new Set("pdf-metadata sanitize-pdf header-footer crop-pdf gst-filing-prep flatten-pdf overlay-pdf".split(" "));
+const WHOLE = new Set("pdf-metadata sanitize-pdf crop-pdf flatten-pdf overlay-pdf".split(" "));
 let on = false; const undo = new Set(), done = new WeakSet(), folds = new Map();
 
 /* ---------- Options ---------- */
-/** box: the fields made by fields() in ui.js. Only a part called "Options" is folded. Nothing is moved: the rows get a class, and one button stands before the first of them. */
+/** box: the fields made by fields() in ui.js. Only the parts called "Options", and "Reading the file" or "Scanned pages" (kit.js, about scans), are folded. The rows get a class and stay where they are, and one button stands before the first of them. What stays in sight goes before the button. */
 function fold(box) {
-  const step = box.closest?.(".step"), h2 = step && $("h2", step), id = $("#tool")?.dataset.tool; if (!on || done.has(box) || !h2 || box.parentNode !== step || !/^\d+\. Options$/.test(h2.textContent) || WHOLE.has(id)) return;
+  const step = box.closest?.(".step"), h2 = step && $("h2", step), id = $("#tool")?.dataset.tool; if (!on || done.has(box) || !h2 || box.parentNode !== step || !/^\d+\. (Options|Reading the file|Scanned pages)$/.test(h2.textContent)) return; const read = /Reading|Scanned/.test(h2.textContent), name = read ? "Choices for a scan" : "More choices";
   const keep = [...(ASK[id] || "").split(" "), ...sized()], must = ([o]) => keep.includes(o.id) || /^l_/.test(o.id) || /^(file|password)$/.test(o.type) || /^I /.test(o.label || "");
-  const rows = box.asks.filter((r) => !must(r) && r[1].parentNode === box), last = $(":scope>.dk-last", step); if (!rows.length) return; done.add(box);
-  const b = el("button.btn.ghost.sm-more", { type: "button", "aria-expanded": "false", onclick: () => open(!f.open) }, "More choices"), f = { open: false, box };
-  const open = (v) => { f.open = v; box.classList.toggle("sm-shut", !v); last?.classList.toggle("sm-gone", !v); b.setAttribute("aria-expanded", String(v)); b.textContent = v ? "Fewer choices" : "More choices"; };
-  for (const r of rows) r[1].classList.add("sm-row"); ((sized().length && rows.find((r) => box.asks.indexOf(r) > box.asks.findLastIndex(must))) || rows[0])[1].before(b); const was = h2.textContent, only = box.asks.every((r) => rows.includes(r)); h2.textContent = was.replace("Options", "Fill this in"); step.classList.toggle("sm-only-more", only); open(false);
+  const rows = box.asks.filter((r) => !must(r) && r[1].parentNode === box), last = $(":scope>.dk-last", step); done.add(box);
+  if (WHOLE.has(id) || !rows.length) { const was = h2.textContent; h2.textContent = was.replace("Options", "Your choices"); return void undo.add(() => { h2.textContent = was; done.delete(box); }); }
+  const b = el("button.btn.ghost.sm-more", { type: "button", "aria-expanded": "false", onclick: () => open(!f.open) }, name), f = { open: false, box, b, only: !read && rows.length === box.asks.length };
+  const open = (v) => { f.open = v; box.classList.toggle("sm-shut", !v); last?.classList.toggle("sm-gone", !v); b.setAttribute("aria-expanded", String(v)); b.textContent = v ? "Fewer choices" : name; };
+  const kids = [...box.childNodes]; for (const r of rows) r[1].classList.add("sm-row"); rows[0][1].before(b); for (const r of box.asks) if (keep.includes(r[0].id) && b.compareDocumentPosition(r[1]) & 4) b.before(r[1]); const was = h2.textContent, only = f.only; h2.textContent = was.replace("Options", "Fill this in"); step.classList.toggle("sm-only-more", only); open(false);
   // A choice that is not the usual one is never out of sight.
   const usual = (o) => o.def ?? (o.type === "check" ? false : o.type === "select" ? o.options[0][0] : "");
   f.look = () => { if (!f.open && ((last && !last.classList.contains("dk-none")) || rows.some(([o, r, i]) => i && !r.hidden && String(box.val[o.id] ?? "") !== String(usual(o))))) open(true); };
   f.show = () => open(true); f.look(); folds.set(box, f);
-  undo.add(() => { for (const r of rows) r[1].classList.remove("sm-row"); b.remove(); h2.textContent = was; step.classList.remove("sm-only-more"); box.classList.remove("sm-shut"); last?.classList.remove("sm-gone"); done.delete(box); folds.delete(box); });
+  undo.add(() => { for (const r of rows) r[1].classList.remove("sm-row"); b.remove(); if (kids.some((n, i) => box.childNodes[i] !== n)) box.append(...kids); h2.textContent = was; step.classList.remove("sm-only-more"); box.classList.remove("sm-shut"); last?.classList.remove("sm-gone"); done.delete(box); folds.delete(box); });
 }
 const every = () => { for (const b of $$("#tool .step>.flds")) if (b.asks) fold(b); };
 document.addEventListener("pb-flds", (e) => fold(e.detail));
@@ -113,28 +115,42 @@ const PLAIN = [
   [/^Put down$/, "Choose none"], [/^Pick all$/, "Choose all"], [/^Pick pages$/, "Choose pages"], [/^Earlier$/, "Move earlier"], [/^Later$/, "Move later"], [/^Odd$/, "Pages 1, 3, 5"], [/^Even$/, "Pages 2, 4, 6"], [/^Blank$/, "Add empty page"], [/^Reverse$/, "Last page first"],
   [/^Put on the desk$/, "Open it on the start page"], [/^Clear the desk$/, "Take all papers away"], [/^The desk is clear\.$/, "All papers are taken away."], [/^Fix what’s inside a ZIP\.$/, "Open a ZIP"], [/^Straight to one job$/, "Pages for one exact job"],
   [/^(\d+ files?) picked$/, "$1 chosen"], [/^Shrink (\d+)$/, "Make smaller ($1)"], [/^(Stamp|Lock|Number) (\d+)$/, "$1 ($2)"], [/^Zipped up\.$/, "The new ZIP is ready."], [/^Start from a recipe, or add your own steps\.$/, "Choose ready-made steps, or add your own."], [/^Your recipes$/, "Your saved steps"], [/^Show on the desk$/, "Show on the start page"], [/^Save this recipe$/, "Save these steps"], [/^Open a recipe file$/, "Open a file with steps"],
-], PARTS = [
+], PHRASES = [
   [/\bpick (it|them) up\b/g, "choose $1"], [/\bPicked up\b/g, "Chosen"], [/\bpicked up\b/g, "chosen"], [/\bPut down (at|where)\b/g, "Now $1"], [/\bputs (it|them) down\b/g, "leaves $1 there"], [/“Clear the desk”/g, "“Take all papers away”"], [/\b(the|your) desk\b/g, "the start page"], [/\bThe desk\b/g, "The start page"], [/\bdesk papers\b/g, "papers on the start page"],
   [/\b(t|T)hen zip (it|them) up again\b/g, "$1hen save $2 as a ZIP again"], [/\bPick (?!up\b)/g, "Choose "], [/\bpick (?!up\b)/g, "choose "], [/\bZip it up\b/g, "Save the ZIP"], [/\bzip it up\b/g, "save the ZIP"], [/\brecipe file\b/g, "file with steps"], [/\bRecipes\b/g, "Saved steps"], [/\brecipes\b/g, "saved steps"], [/\b(a|this|the) recipe\b/g, (m, a) => (a === "a" ? "saved steps" : "these steps")], [/\bThis recipe\b/g, "This list of steps"], [/\b(whole|big) pile\b/g, "$1 set of files"], [/\bin the pile\b/g, "in the list"],
 ], HINT = /desk|hand$|pick|recipe|pile|zip |zipped|down|Add paper|inside a ZIP|^\s*(Earlier|Later|Odd|Even|Blank|Reverse|Straight to one job|(Shrink|Stamp|Lock|Number) \d+)\s*$/i, said = new Map();
 /** Never inside a paper, a field or the name of a file: those are the words of the reader. */
 const THEIRS = "textarea,script,style,[contenteditable=true],.ed-pg,.pv-pg,.papers,.files b,.outs b,bdi,.zd-cap,.zd-bar h1,.rn-list", OURS = ".prose,.lede,.small,.note,.zd,.zd-sheet,.desk,.dlg,#toast,footer,[role=status]:not(.out *),main>.w:not(:has(>#tool))";
-function plain(n) {
+function reword(n) {
   const was = n.data; if (!HINT.test(was) || said.get(n)?.[1] === was || n.parentElement?.closest(THEIRS)) return; const text = was.trim();
   if (text === "Put on the desk" && "room" in document.documentElement.dataset) return; // zip-room.js looks for these words
-  let t = text; for (const [a, b] of n.parentElement?.closest(OURS) ? [...PLAIN, ...PARTS] : PLAIN) t = t.replace(a, b); if (t === text) return; t = was.replace(text, () => t); said.set(n, [was, t]); n.data = t;
+  let t = text; for (const [a, b] of n.parentElement?.closest(OURS) ? [...PLAIN, ...PHRASES] : PLAIN) t = t.replace(a, b); if (t === text) return; t = was.replace(text, () => t); said.set(n, [was, t]); n.data = t;
 }
-const walk = (n) => { if (n.nodeType === 3) return plain(n); if (n.nodeType !== 1) return; const w = document.createTreeWalker(n, 4); while (w.nextNode()) plain(w.currentNode); };
+const walk = (n) => { if (n.nodeType === 3) return reword(n); if (n.nodeType !== 1) return; const w = document.createTreeWalker(n, 4); while (w.nextNode()) reword(w.currentNode); };
 /** Choices that few people need, outside the options of fields(): one button before them. The styles hide what follows it while it is shut. */
 const TUCK = [[".fs", "prepend", "Printing on both sides?", () => $("#fs-ck")?.checked], [".rn-add", "before", "Build the names yourself"]];
-function tuck() {
+function tuckLists() {
   for (const [at, how, words, open] of TUCK) {
     const p = $("#tool " + at), there = p && (how === "prepend" ? p.firstElementChild : p.previousElementSibling); if (!p || there?.matches(".sm-tuck")) continue;
     const b = el("button.btn.ghost.sm-more.sm-tuck", { type: "button", "aria-expanded": String(!!open?.()), onclick: () => b.setAttribute("aria-expanded", String(b.getAttribute("aria-expanded") !== "true")) }, words); p[how](b); undo.add(() => b.remove());
   }
 }
 function lists() {
-  walk(document.body); tuck();
-  const eye = new MutationObserver((l) => { for (const m of l) if (m.type === "characterData") plain(m.target); else for (const n of m.addedNodes) walk(n); tuck(); if (said.size > 600) for (const n of [...said.keys()]) if (!n.isConnected) said.delete(n); }); eye.observe(document.body, { subtree: true, childList: true, characterData: true });
+  walk(document.body); tuckLists();
+  const eye = new MutationObserver((l) => { for (const m of l) if (m.type === "characterData") reword(m.target); else for (const n of m.addedNodes) walk(n); tuckLists(); if (said.size > 600) for (const n of [...said.keys()]) if (!n.isConnected) said.delete(n); }); eye.observe(document.body, { subtree: true, childList: true, characterData: true });
   undo.add(() => { eye.disconnect(); for (const [n, [was, now]] of said) if (n.data === now) n.data = was; said.clear(); });
 }
+
+/* == forms and text pages == */
+/** "Language of the scan" is folded for a file that has words of its own. For a scan it decides whether the words come out right, so there it stands in sight. */
+const scans = new WeakMap(), scan = (file) => { if (!scans.has(file)) scans.set(file, look(file).catch(() => false)); return scans.get(file); };
+async function look(file) {
+  if (!/\.pdf$/i.test(file.name)) return false; const { openJs, readPage } = await import("./core.js"), d = await openJs(new Uint8Array(await file.arrayBuffer()));
+  try { for (let n = 1; n <= Math.min(3, d.numPages); n++) if ((await readPage(await d.getPage(n), { ocr: "off" })).needs) return true; return false; } finally { d.loadingTask?.destroy(); }
+}
+let turn = 0;
+document.addEventListener("pb-busy", async () => {
+  if (!on || ![...folds.keys()].some((b) => b.asks.some(([o]) => o.id === "langs"))) return; const me = ++turn, { filesOpen } = await import("./ui.js"); let is = false; for (const f of filesOpen()) if (await scan(f)) { is = true; break; }
+  if (me !== turn || !on) return;
+  for (const [box, f] of folds) { const r = box.asks.find(([o]) => o.id === "langs"); if (!r) continue; if (r[1].classList.contains("sm-row") !== is) continue; r[1].classList.toggle("sm-row", !is); is ? f.b.before(r[1]) : f.b.after(r[1]); if (is) box.closest(".step").classList.remove("sm-only-more"); else if (f.only) box.closest(".step").classList.add("sm-only-more"); }
+});

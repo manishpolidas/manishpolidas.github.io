@@ -68,7 +68,7 @@ export function compressPage(root, tool, def) {
     // KB is counted as 1,000 bytes here, so the file passes whichever way a form counts, like in the other two tools.
     const r = await def.run({ ...x, opts: { ...x.opts, unit: 1000 } }), a = bar.active(), n = r.outs[0].blob.size, low = a?.min && n < a.min * 1024 && `This is under the smallest size of ${a.name}, ${num(a.min)} KB. “Resize photo and signature” can reach a smallest size.`;
     return { ...r, note: [r.note, low].filter(Boolean).join(" "), html: bar.offer() || undefined };
-  } }, tool), box = root.querySelector(".flds"), input = (id) => box.children[def.opts.findIndex((o) => o.id === id)].querySelector("input,select");
+  } }, tool), box = root.querySelector(".flds"), input = (id) => box.asks.find(([o]) => o.id === id)[2];
   const put = (id, v) => { const i = input(id); i.value = v; i.dispatchEvent(new Event(i.tagName === "SELECT" ? "change" : "input", { bubbles: true })); };
   const other = (l) => (l.w && l.h) || l.min;
   bar = limitsBar({ keys: ["max"], get: () => ({ max: input("mode").value === "target" ? input("kb").value : null }), set: (l) => { if (ok(l)) { put("mode", "target"); put("kb", l.max); } },

@@ -113,8 +113,6 @@
   if ("serviceWorker" in navigator) {
     const sw = navigator.serviceWorker, v = new URL(src).searchParams.get("v"), tell = () => sw.controller?.postMessage({ v }); // which version this page is, so that it never gets parts of another one
     tell(); sw.addEventListener("controllerchange", tell);
-    sw.addEventListener("controllerchange", () => { const l = $("link[rel=manifest]"); l?.replaceWith(l.cloneNode()); }); // the browser reads it again, now from the worker, which adds the share menu
-   
     /* This page may be older than the site: it was open during a release, came from the store of the browser, or the internet was slow. sw.js knows the newest version that is whole. A line says so. Nothing loads by itself, and while there is work on the page the line stays away (.busy in site.css). */
     const no = +$("#ver")?.dataset.no; let seen = Date.now();
     const older = async () => { const w = (await sw.ready).active, c = new MessageChannel(); c.port1.onmessage = (e) => { c.port1.close(); if (e.data?.no > no && !$(".upd")) line(); }; w?.postMessage({ ask: 2 }, [c.port2]); };

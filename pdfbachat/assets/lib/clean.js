@@ -96,13 +96,10 @@ const MODELS = [["Xenova/whisper-tiny", "speech to text (Tiny)"], ["Xenova/whisp
 const AI = ["transformers-cache", "kokoro-voices"], engine = (u) => u.startsWith(location.origin + base() + "assets/vendor/speech/"), modelOf = (u) => (u.startsWith("https://huggingface.co/") ? MODELS.find(([id]) => u.includes("/" + id + "/")) : null);
 const aiFiles = async () => (await Promise.all(AI.map(async (n) => (await cached(n, (u) => engine(u) || modelOf(u))).map((x) => [...x, n])))).flat();
 const COPY = /^pdfbachat-([0-9a-f]{8}|engines-\d+)$/, copies = async () => { if (!window.caches) return []; try { return (await caches.keys()).filter((k) => COPY.test(k)); } catch { throw BLOCKED; } };
-/** In the installed app the small program stays, empty: without it a file from the share menu would go to the web server. */
-const asApp = () => matchMedia("(display-mode:standalone),(display-mode:window-controls-overlay),(display-mode:minimal-ui)").matches;
-const helper = async () => { try { return (await navigator.serviceWorker?.getRegistrations())?.filter((r) => r.scope === location.origin + base()) || []; } catch { return []; } };
 const GROUPS = [
   { id: "desk", name: "Desk papers and earlier versions", on: true, named: desk, async read() {
-    const v = await rows(DESK), p = v.filter(([k]) => String(k).startsWith("desk:")), sent = v.filter(([k]) => String(k).startsWith("share:")).flatMap(([, x]) => x.files || []), next = v.filter(([k]) => k === "next").flatMap(([, x]) => x.files || []), old = v.filter(([k]) => String(k).startsWith("ver:")), odd = v.filter(([k]) => !String(k).startsWith("share:")).length - p.length - old.length - (v.some(([k]) => k === "next") ? 1 : 0);
-    return [p.length && `${plural(p.length, "paper")} (${size(p.reduce((a, [, x]) => a + (x.blob?.size || 0), 0))})`, old.length && `${plural(old.length, "file")} of earlier versions (${size(old.reduce((a, [, x]) => a + (x.blob?.size || 0), 0))})`, next.length && `${plural(next.length, "file")} on the way to another tool`, sent.length && `${plural(sent.length, "file")} from the share menu`, odd && plural(odd, "other record"), ...desk.read()].filter(Boolean);
+    const v = await rows(DESK), p = v.filter(([k]) => String(k).startsWith("desk:")), next = v.filter(([k]) => k === "next").flatMap(([, x]) => x.files || []), old = v.filter(([k]) => String(k).startsWith("ver:")), odd = v.length - p.length - old.length - (v.some(([k]) => k === "next") ? 1 : 0);
+    return [p.length && `${plural(p.length, "paper")} (${size(p.reduce((a, [, x]) => a + (x.blob?.size || 0), 0))})`, old.length && `${plural(old.length, "file")} of earlier versions (${size(old.reduce((a, [, x]) => a + (x.blob?.size || 0), 0))})`, next.length && `${plural(next.length, "file")} on the way to another tool`, odd && plural(odd, "other record"), ...desk.read()].filter(Boolean);
   }, async wipe() { await dropDb(DESK); try { box().setItem("pb-desk", Date.now()); } catch {} desk.wipe(); } }, // the write tells a desk in another tab to look again
   { id: "drafts", name: "Drafts and drawings", on: true, named: drafts, dbs: [BOARD[0]], pages: ["whiteboard"], async read() {
     const v = await rows(BOARD), n = (k) => (v.find((x) => x[0] === k)?.[1]?.o || []).filter((o) => o && !o.del).length;
@@ -137,9 +134,9 @@ const GROUPS = [
   { id: "ai", name: "Downloaded speech files", big: "Big files from huggingface.co that turn speech into text. Nothing of yours is in them. Without them, Audio to text downloads them again.", async read() {
     if (!window.caches) return []; const by = {}; this.n = 0; for (const [r, n] of await aiFiles()) { this.n += n; const k = modelOf(r.url)?.[1] || "the program that runs them"; by[k] = (by[k] || 0) + n; } return Object.entries(by).map(([k, n]) => `${k} ${size(n)}`);
   }, async wipe() { for (const [r, , n] of await aiFiles()) await (await caches.open(n)).delete(r, { ignoreVary: true }); } },
-  { id: "copy", name: "Offline copy of this site", big: "The site’s own pages and tools, so they open without internet. Nothing of yours is in it. Opening the site again saves a new copy.", async read() {
-    const all = (await Promise.all((await copies()).map((k) => cached(k)))).flat(); this.n = sum(all); return all.length ? [`${plural(all.length, "file")}, ${size(sum(all))}`] : (await helper()).length && !asApp() ? ["the small program that saves the copy"] : [];
-  }, async wipe() { if (!asApp()) for (const r of await helper()) await r.unregister(); for (const k of await copies()) await caches.delete(k); } },
+  { id: "copy", name: "Offline copy of this site", big: "The site’s own pages and tools, so they open without internet. Nothing of yours is in it. Opening the site again saves a new copy. The small program that saves it stays, because an app you installed from this site needs it. It holds nothing of yours.", async read() {
+    const all = (await Promise.all((await copies()).map((k) => cached(k)))).flat(); this.n = sum(all); return all.length ? [`${plural(all.length, "file")}, ${size(sum(all))}`] : [];
+  }, async wipe() { for (const k of await copies()) await caches.delete(k); } },
 ];
 /** Sizes, the single things of each kind, and what an older version left: stored.js. Last in the list, so that it knows all the others. */
 let KIT; const shelf = () => { if (!KIT) { KIT = stored({ local, session, parse, rows, inDb, keysOf, PLACE, NAMES, GROUPS, aiFiles, modelOf, base }); GROUPS.push(KIT.old); KIT.groups = GROUPS; } return KIT; };

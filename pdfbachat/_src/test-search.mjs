@@ -10,6 +10,6 @@ for (const [name, qs] of sets) {
 // The name of every tool finds that tool first, and so does the name it had before.
 for (const t of tools) { const l = search(tools, t.name, jobs).hits.map((h) => h.t.id); if (l[0] !== t.id) { bad++; console.error(`${t.name}: finds ${l.slice(0, 3).join(", ")} first`); } }
 // "Use it like an app" is no tool: found by its words, and only when nothing else is meant.
-for (const q of ["install", "app", "desktop", "desktop app", "share menu", "open with", "add to home screen", "install on iphone", "android app", "double click", "instalar", "インストール", "uninstall app"]) if (!page(q)) { bad++; console.error(`${q}: does not find “Use it like an app”`); }
-for (const q of ["merge", "expense app", "share pdf", "open", "open pdf", "home", "apply for passport", "job application", "photo of screen", "remove password", "download", "phone photo", "share"]) if (page(q)) { bad++; console.error(`${q}: finds “Use it like an app”`); }
+for (const q of ["install", "app", "desktop", "desktop app", "open with", "add to home screen", "install on iphone", "android app", "double click", "instalar", "インストール", "uninstall app"]) if (!page(q)) { bad++; console.error(`${q}: does not find “Use it like an app”`); }
+for (const q of ["merge", "expense app", "share pdf", "open", "open pdf", "home", "apply for passport", "job application", "photo of screen", "remove password", "download", "phone photo", "share", "share menu"]) if (page(q)) { bad++; console.error(`${q}: finds “Use it like an app”`); }
 const ms = (performance.now() - t0) / (n + tools.length); console.log(`${ms.toFixed(1)} ms for each search`); if (bad) process.exit(1);

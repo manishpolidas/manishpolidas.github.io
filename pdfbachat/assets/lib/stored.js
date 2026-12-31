@@ -97,8 +97,7 @@ export function stored(kit) {
       return [...v.filter(([k]) => String(k).startsWith("desk:")).map((r) => one(r, { name: r[1].name || "A paper", dir: 1, more: ago(at(r[0])), stay: HOUR })),
         ...v.filter(([k]) => k === "next").map((r) => one(r, { name: list(r[1].files).map((f) => f.name).join(", ") || "A file", dir: 1, more: "on the way to another tool", stay: "Up to ten minutes" })),
         ...v.filter(([k]) => String(k).startsWith("ver:")).map((r) => { const id = String(r[0]).split(":")[1], f = fs.find((x) => x.k === r[0]), t = one(r, { name: f?.name || "A file from another tab", dir: 1, more: "an earlier version", stay: "Until its tab is closed", busy: id !== me?.id && held.has("pb-tab:" + id) }); return { ...t, async drop() { const back = await t.drop(); lose(r[0], 1); return async () => { lose(r[0], 0); return back(); }; } }; }),
-        ...v.filter(([k]) => String(k).startsWith("share:")).map((r) => one(r, { name: list(r[1].files).map((f) => f.name).join(", ") || "A share without files", dir: 1, more: "from the share menu", stay: "Up to ten minutes" })),
-        ...v.filter(([k]) => k !== "next" && !/^(desk|ver|share):/.test(k)).map((r) => one(r, { name: "Other record" })), ...(await ofKeys(g))];
+        ...v.filter(([k]) => k !== "next" && !/^(desk|ver):/.test(k)).map((r) => one(r, { name: "Other record" })), ...(await ofKeys(g))];
     },
     async zip() {
       const by = {}, held = await locks(), l = await rows(["pdfbachat-zip", "keep"]); for (const r of l) (by[String(r[0]).split(":")[0]] ||= []).push(r);

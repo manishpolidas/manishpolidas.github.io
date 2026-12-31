@@ -4,8 +4,8 @@ import * as ui from "./lib/ui.js";
 import { kind } from "./lib/arrive.js";
 const { handTo, handed, toast } = ui, store = ui.desk; // store is missing for a few minutes after an update, when an older ui.js is still cached
 const base = document.documentElement.dataset.base, desk = $("#desk"), paper = $("#paper"), pick = $("#pick"), say = $("#hand"), fine = matchMedia("(hover:hover) and (pointer:fine)").matches, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-/* Files opened from the computer or shared from another app: only where the browser can hand files to an installed site. This listens at once, because the browser says early that the site can be installed. */
-let O = null; const opener = "launchQueue" in window || /[?&]shared=/.test(location.search) ? import("./lib/opened.js").then((m) => (O = m)).catch((e) => console.warn(e?.message || e)) : Promise.resolve(), canAdd = new Promise((r) => { if (fine) addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); r(e); }); });
+/* Files opened from the computer: only where the browser can hand files to an installed site. This listens at once, because the browser says early that the site can be installed. */
+let O = null; const opener = "launchQueue" in window ? import("./lib/opened.js").then((m) => (O = m)).catch((e) => console.warn(e?.message || e)) : Promise.resolve(), canAdd = new Promise((r) => { if (fine) addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); r(e); }); });
 let K = null, S = null, sorting = false, synced = false; // stack.js: the order of the papers, and the list to change it
 let V = null, papers = [], held = null, ghost = null, tasks, steps;
 
@@ -252,21 +252,20 @@ document.addEventListener("pointerup", (e) => {
 });
 document.addEventListener("pointercancel", () => { if (drag?.on) drop(); drag = null; });
 
-/* ---------- Files opened from the computer, or shared from another app ---------- */
-/** The opened papers are ticked, the others are not. A file that is on the desk already does not come twice. again: the page was loaded again, and what was taken away since stays away. by: they came from the share menu. */
+/* ---------- Files opened from the computer ---------- */
+/** The opened papers are ticked, the others are not. A file that is on the desk already does not come twice. again: the page was loaded again, and what was taken away since stays away. Windows may hand over several files one by one. */
 let last = { at: 0, ps: [] };
-async function opened(o, again, by) {
-  const mine = !by && Date.now() - last.at < 3000 ? last.ps.filter((p) => papers.includes(p)) : [], add = [], twin = async (f) => { for (const p of papers) if (!mine.includes(p) && (await same(p.f, f)) && (await O.equal(p.f, f))) return p; };
+async function opened(o, again) {
+  const mine = Date.now() - last.at < 3000 ? last.ps.filter((p) => papers.includes(p)) : [], add = [], twin = async (f) => { for (const p of papers) if (!mine.includes(p) && (await same(p.f, f)) && (await O.equal(p.f, f))) return p; };
   for (const [i, f] of o.files.entries()) { const q = await twin(f); if (q) mine.push(q); else if (!again) { const p = paperOf(store?.key(i) || uid(), f); add.push(p); mine.push(p); } }
-  last = { at: by ? 0 : Date.now(), ps: mine }; stand(mine, again ? "" : O.wrong(o), by && { by, off: () => { const l = mine.filter((p) => papers.includes(p)); O.set(null); if (l.length === papers.length) return clear(); for (const p of l) { papers.splice(papers.indexOf(p), 1); later(() => store?.del(p.key)); } V?.forget(l); draw(); $("#open").focus(); toast(`${plural(l.length, "paper")} taken off the desk.`); } });
+  last = { at: Date.now(), ps: mine }; stand(mine, again ? "" : O.wrong(o));
   papers.push(...add); drop(); sorting = false; draw(); if (add.length) { keep(); if (add.some((p) => p.k === "pdf")) O.visit(); }
 }
-const stand = (mine, note = "", more) => { if (!mine.length && !note) return; if (mine.length) for (const p of [...papers, ...mine]) p.off = !mine.includes(p); O.set({ ps: mine, note, ...(mine.length && more) }); paper.scrollIntoView({ block: "nearest" }); };
+const stand = (mine, note = "") => { if (!mine.length && !note) return; if (mine.length) for (const p of [...papers, ...mine]) p.off = !mine.includes(p); O.set({ ps: mine, note }); paper.scrollIntoView({ block: "nearest" }); };
 opener.then(() => {
   if (!O) return; paper.prepend(O.box); O.start(canAdd, keepBox);
   const q = new URLSearchParams(location.search).get("opened"); // another page has put them on the desk
   if (q) { history.replaceState(history.state, "", location.pathname + location.hash); quiet(() => { const ks = q.split(","); stand(papers.filter((p) => ks.includes(p.key))); draw(); }); }
-  quiet(async () => { const done = await O.shared((o) => opened(o, false, "share"), quiet); draw(); if (done) later(done); }); // the copy of the share goes when the desk has its own
   O.listen((o, again) => quiet(() => opened(o, again)), (to) => quiet(() => O.onward(to, papers.every((p) => p.st === "kept"))));
 });
 

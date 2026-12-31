@@ -80,6 +80,40 @@
 /* == editor == */
 
 /* == forms and results == */
+/* A filled button beside the main one is plain ink by day, a clear slate by night: never the grey of a button that cannot be pressed */
+:root[data-skin=stamps]{--calm:#132A33}:root[data-skin=stamps][data-theme=dark]{--calm:#5B7784}
+/* A page is looked at on a light table: the tinted panel, a clear edge, white paper on it */
+[data-skin=stamps] :is(.pv-pg,.bnd-book,.bs-stage,.ct-paper,.ch-paper,.fp-q,.lo-p,.lo-hold,.lgp-pane,.cpn-stage,.cpn-view,.ph-pic,.ps-wall,.qp-stage,.st-room,.ps-paper,.sig-pic,.cmpane,.stm-scr,.cmt-scr,.sm-scr,.mk-scr,.spt-sc,.pki-view,.stp-view,.vwscr,.trp-look,.trp-page,.mf-see,.up-pic,.vr-big,.wd-none,.bz-pv,.rc-paper,.bd-paper,.rs-paper,.stm-hint,.rmd-tip){background:var(--tint);border:1px solid var(--rule);border-radius:0}
+/* Fields: blue is where you are, red is what is wrong */
+[data-skin=stamps] :is(input,select,textarea):focus{border-color:var(--focus);box-shadow:0 0 0 2px var(--focus)}[data-skin=stamps] [aria-invalid=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+[data-skin=stamps] input[type=file]::file-selector-button{min-height:44px;margin-inline-end:12px;padding:0 16px;border:1.5px solid var(--edge2);border-radius:0;background:var(--face);color:var(--ink);font:600 16px/1 var(--f);cursor:pointer}[data-skin=stamps] input[type=file]:hover::file-selector-button{background:var(--bg)}
+[data-skin=stamps] input[type=color]{border-color:var(--edge2)}
+/* A slider moves along a line to tear */
+[data-skin=stamps] input[type=range]{appearance:none;-webkit-appearance:none;background:repeating-linear-gradient(90deg,var(--edge2) 0 6px,transparent 6px 11px) 0 50%/100% 2px no-repeat}
+[data-skin=stamps] input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:28px;border:2px solid var(--face);border-radius:0;background:var(--sun);box-shadow:0 0 0 1.5px var(--edge2)}[data-skin=stamps] input[type=range]::-moz-range-thumb{box-sizing:border-box;width:18px;height:28px;border:2px solid var(--face);border-radius:0;background:var(--sun);box-shadow:0 0 0 1.5px var(--edge2)}
+/* Progress is a strip of stamps being used up */
+[data-skin=stamps] .meter s{height:12px;border-radius:0;background:var(--face);box-shadow:inset 0 0 0 1.5px var(--edge2)}[data-skin=stamps] .meter i{background:repeating-linear-gradient(90deg,var(--sun) 0 10px,transparent 10px 12px)}
+[data-skin=stamps] .ap-pr{border-radius:0}
+/* What stood in white on the dark bar stands in ink on the pale slip */
+[data-skin=stamps] :is(.run,.dock) :is(.st-b,.ar-t){background:var(--face);color:var(--ink);border-color:var(--edge2)}[data-skin=stamps] :is(.run,.dock) :is(.st-b,.ar-t):hover:not(:disabled){background:var(--mark);color:var(--ink)}[data-skin=stamps] .run .btn.ar-t[aria-pressed=true],[data-skin=stamps] .run .btn.ar-t[aria-pressed=true]:hover{background:var(--ink);color:var(--onInk);border-color:var(--ink)}
+[data-skin=stamps] .run p:is(.bnd-pc,.ps-hint,.trp-say,.mf-say,.small),[data-skin=stamps] :is(.ct-unused,.xc-run,.pp-count,.rp-left,.trp-few,.stm-tax,.whx-now .whx-s,.up-ask,.up-ask .lnk,.nc-ok small){color:var(--ink)}[data-skin=stamps] .up-ask{background:var(--tint);border:2px solid var(--edge2)}[data-skin=stamps] .rn-warn b{color:var(--acc)}
+[data-skin=stamps] .pk-p[aria-checked=true]:before{background-color:#fff}[data-skin=stamps] .pk-p b{padding-inline-start:28px}[data-skin=stamps] :is(.pk-p:before,.pk-no){border-radius:0;border-color:#132A33}[data-skin=stamps] .pk-no{background:#132A33}
+/* No round corners left over from the desk */
+[data-skin=stamps] :is(.run .ch-phone,.run .md-see,.run .md-save,.run .mn-see,.pp-work .run .ghost,.run .ys-main,.run .ys-side,.sm-bar>input,.stm-find input,.ct-pal,.qf-pill,.rn-b,.rn-new,.rn-grip,.cl-in,.cl-pic,.pp-kinds button,.ys-b,.ys-ask,.tp-l,.tp-c,.tp-rows,.op-came,.lo-d,.vr,.pki,.sts-dlg,.scsay,.scnum,.bal-list button,.stm-go,.mdf-one,.ezsw,.cs-n,.cs-dot,.lgp-tag){border-radius:0}[data-skin=stamps] :is(.ct-pal,.qf-pill,.tp-c){border-color:var(--edge2)}
+[data-skin=stamps] .verdict.sb-no b:before{color:#FFD666}[data-skin=stamps] .ys-over .ys-b{color:var(--ink)}
+[data-skin=stamps] .cl-tabs a[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--onInk)}
+[data-skin=stamps] .verdict.pvbad{background:#A30E3E}
+[data-skin=stamps] :is(.pk-row.ok .pk-n,.sts-mark i:not(.sts-q i)){color:var(--ink)}
+/* Ticks, handles and strips that were drawn in the blue of the desk */
+[data-skin=stamps] .fs{--ck:var(--acc);--ckt:var(--onAcc)}[data-skin=stamps] :is(.fo-g,.rct-g){background:#FFD666}[data-skin=stamps] .pics li.on:after{border-radius:0;background:#132A33 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%23fff' stroke-width='4'%3E%3Cpath d='M8 15l5 5 9-10'/%3E%3C/svg%3E")}
+[data-skin=stamps] .tp-say>div{background:var(--slip);color:var(--ink);border-top:2px dashed var(--edge2)}[data-skin=stamps] .tp-say .btn{background:var(--ink);color:var(--onInk)}[data-skin=stamps] .tp-say .btn.ghost{background:var(--face);color:var(--ink);border-color:var(--edge2)}
+/* On a phone the bar ends where the head of the result ends, inside the perforation */
+@media(max-width:760px){[data-skin=stamps] :is(.work,.sv)>.run{margin-inline:-10px;padding-inline:10px}}
+/* The hidden line for screen readers must not make the page longer than the footer */
+[data-skin=stamps]>body>.vh{top:0}
+/* A result from before the last change is cancelled like a used stamp: the waves of a postmark */
+[data-skin=stamps] .verdict.old{background:var(--face);border-bottom:2px dashed var(--edge2)}
+@media(min-width:761px){[data-skin=stamps] .verdict.old:after{content:"";align-self:center;width:140px;height:34px;margin-inline-start:auto;background:var(--rule);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='34' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M0 5q10-7 20 0t20 0 20 0 20 0 20 0 20 0 20 0'/%3E%3Cpath d='M0 13q10-7 20 0t20 0 20 0 20 0 20 0 20 0 20 0'/%3E%3Cpath d='M0 21q10-7 20 0t20 0 20 0 20 0 20 0 20 0 20 0'/%3E%3Cpath d='M0 29q10-7 20 0t20 0 20 0 20 0 20 0 20 0 20 0'/%3E%3C/svg%3E") no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='34' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M0 5q10-7 20 0t20 0 20 0 20 0 20 0 20 0 20 0'/%3E%3Cpath d='M0 13q10-7 20 0t20 0 20 0 20 0 20 0 20 0 20 0'/%3E%3Cpath d='M0 21q10-7 20 0t20 0 20 0 20 0 20 0 20 0 20 0'/%3E%3Cpath d='M0 29q10-7 20 0t20 0 20 0 20 0 20 0 20 0 20 0'/%3E%3C/svg%3E") no-repeat}}
 
 /* == sizes, print, right to left == */
 

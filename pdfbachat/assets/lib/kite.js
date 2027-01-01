@@ -21,7 +21,7 @@
   };
   let from = null; // the name on a ribbon that stands for a link
   d.addEventListener("click", (e) => { const a = e.target.fold; if (a && !e.button) { e.preventDefault(); from = e.target; a.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey, clientX: e.clientX, clientY: e.clientY })); } });
-  if (d.readyState === "loading") { const o = new MutationObserver(() => { if (d.getElementById("hand")) { o.disconnect(); last(); } }); o.observe(h, { childList: true, subtree: true }); d.addEventListener("DOMContentLoaded", () => { o.disconnect(); last(); ribbons(); watch(); }, { once: true }); } else { last(); ribbons(); setTimeout(watch); }
+  if (d.readyState === "loading") { const o = new MutationObserver(() => { if (d.getElementById("hand")) { o.disconnect(); last(); } }); o.observe(h, { childList: true, subtree: true }); d.addEventListener("DOMContentLoaded", () => { o.disconnect(); last(); ribbons(); watch(); }, { once: true }); } else { last(); ribbons(); setTimeout(() => watch()); }
   addEventListener("pb-skin", () => { last(); ribbons(); if (!on()) { clean(); for (const x of d.querySelectorAll(".fold-won")) x.remove(); } });
 
   /* ---------- From page to page ---------- */

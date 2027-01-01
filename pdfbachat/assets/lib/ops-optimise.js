@@ -1,7 +1,8 @@
 // Size, repair, OCR, colour, locks and cleaning.
-import { L, $, el, UserError, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, canvasOf, items, out, tick, LANGS, ocr, ocrWords } from "./core.js";
-import { runner } from "./ui.js";
-import { flattenAnnots, pruneFields, pictureOf, onPage, stamper, saveBare, readInfo, weigh } from "./ops-pages.js";
+import { L, $, el, UserError, idle, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, rows, toBytes, canvasOf, emptyCanvas, items, out, tick, LANGS, langName, sorted, startLangs, keepLang, laidOut, breadth, unspace, langOrder, ocr, ocrWords, shape } from "./core.js";
+import { runner, handTo, toast } from "./ui.js";
+import { fillLooks, dressed, flattenAnnots, pruneFields, pictureOf, onPage, saveBare, readInfo, weigh } from "./ops-pages.js";
+import { suggest, keepsake, made, CHANCE } from "./say-pass.js";
 
 const lib = async () => (gc.P = await L.lib());
 const table = (heads, rows) => el("table.t", {}, el("thead", {}, el("tr", {}, heads.map((h) => el("th", { scope: "col" }, h)))), el("tbody", {}, rows.map((r) => el("tr", {}, r.map((c) => el("td", { style: { overflowWrap: "anywhere" } }, c))))));
@@ -94,8 +95,8 @@ async function pictures(doc, page, fn) {
 }
 /** Largest printed size of each picture, in points, and its pages. */
 async function places(doc) {
-  const at = new Map();
-  for (const [i, p] of doc.getPages().entries()) try { await pictures(doc, p, (ref, s, m) => { const k = ref.tag, o = at.get(k) || { w: 0, h: 0, pages: new Set() }; o.w = Math.max(o.w, Math.hypot(m[0], m[1])); o.h = Math.max(o.h, Math.hypot(m[2], m[3])); o.pages.add(i); at.set(k, o); }); } catch (e) { console.warn(e); }
+  const at = new Map(); let late = performance.now();
+  for (const [i, p] of doc.getPages().entries()) { if (performance.now() - late > 40) { await tick(); late = performance.now(); } try { await pictures(doc, p, (ref, s, m) => { const k = ref.tag, o = at.get(k) || { w: 0, h: 0, pages: new Set() }; o.w = Math.max(o.w, Math.hypot(m[0], m[1])); o.h = Math.max(o.h, Math.hypot(m[2], m[3])); o.pages.add(i); at.set(k, o); }); } catch (e) { console.warn(e); } }
   return at;
 }
 
@@ -146,7 +147,7 @@ async function toCanvas(s) {
     else { q[j] = b[k]; q[j + 1] = b[rgb ? k + 1 : k]; q[j + 2] = b[rgb ? k + 2 : k]; }
     q[j + 3] = 255;
   }
-  const c = el("canvas"); c.width = w; c.height = h; c.getContext("2d").putImageData(im, 0, 0);
+  const c = emptyCanvas(w, h); if (c.width < w) { const bm = await createImageBitmap(im); c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height); bm.close(); } else c.getContext("2d").putImageData(im, 0, 0);
   return { c, n: sp.n, idx: !!pal };
 }
 /** New image stream that keeps the rest of the old one's dictionary. */
@@ -170,7 +171,7 @@ async function squeezePics(doc, at, { dpi, q }, progress) {
       const w = num(s.dict, "Width", 0), h = num(s.dict, "Height", 0), now = Math.min(w / (pl.w / 72 || 1), h / (pl.h / 72 || 1)), k = now > dpi * 1.15 ? Math.min(1, Math.max(dpi / now, 24 / Math.min(w, h))) : 1;
       if (soft && (k >= 1 || s.dict.has(N("Matte")) || filters(s.dict).some((f) => f.n === "DCTDecode"))) continue;
       const t = await toCanvas(s); if (t.skip) { if (!soft) why[t.skip] = (why[t.skip] || 0) + 1; continue; }
-      const c = shrink(t.c, k);
+      const c = shrink(t.c, (w * k) / t.c.width);
       if (soft) { const b = await deflate(greyBytes(c)); if (b.length < old * 0.95) C.assign(ref, imageLike(s, b, c.width, c.height, "FlateDecode", "DeviceGray")); }
       else { const b = await toBytes(c, "image/jpeg", q); if (b.length < old * 0.93) { C.assign(ref, imageLike(s, b, c.width, c.height, "DCTDecode", t.n === 3 && !t.idx ? null : "DeviceRGB")); done++; } }
       t.c.width = c.width = 0;
@@ -198,7 +199,7 @@ async function tidy(doc) {
   for (const [, o] of C.enumerateIndirectObjects()) fix(o);
 }
 /** Every page as one JPEG. edit(canvas, doc, page, index) may repaint it first. */
-async function raster(bytes, { dpi, q }, progress, edit) {
+export async function raster(bytes, { dpi, q }, progress, edit) {
   await lib(); const doc = await openLib(bytes), js = await openJs(bytes), ps = doc.getPages(), n = ps.length;
   for (let i = 0; i < n; i++) { const pg = await js.getPage(i + 1), v = pg.getViewport({ scale: 1 }); let c = await render(pg, { scale: dpi / 72 }); if (edit) c = await edit(c, doc, ps[i], i); await pictureOf(doc, ps[i], await toBytes(c, "image/jpeg", q), v.width, v.height); c.width = 0; pg.cleanup(); progress?.((i + 1) / n, `Page ${i + 1} of ${n}`); }
   await js.loadingTask.destroy(); pruneFields(doc);
@@ -206,18 +207,22 @@ async function raster(bytes, { dpi, q }, progress, edit) {
 }
 
 /* ---------- Compress ---------- */
-const LEVEL = { light: { dpi: 220, q: 0.85 }, balanced: { dpi: 150, q: 0.7 }, strong: { dpi: 100, q: 0.5 } };
+export const LEVEL = { light: { dpi: 220, q: 0.85 }, balanced: { dpi: 150, q: 0.7 }, strong: { dpi: 100, q: 0.5 } };
 const ladder = (a) => a.map(([dpi, q]) => ({ dpi, q }));
 const STEPS = ladder([[220, 0.85], [180, 0.78], [150, 0.7], [130, 0.62], [115, 0.55], [100, 0.5], [90, 0.43], [80, 0.37], [72, 0.31], [60, 0.27], [50, 0.22], [40, 0.18], [30, 0.12]]);
-const FLAT = ladder([[170, 0.6], [150, 0.5], [130, 0.45], [110, 0.4], [96, 0.35], [84, 0.3], [72, 0.25], [60, 0.2], [50, 0.15], [40, 0.1]]);
-async function smaller(bytes, set, progress) { await lib(); const d = await openLib(bytes); let r = { done: 0, why: {} }; if (set) r = await squeezePics(d, await places(d), set, progress); await tidy(d); return { ...r, bytes: await savePdf(d) }; }
+export const FLAT = ladder([[170, 0.6], [150, 0.5], [130, 0.45], [110, 0.4], [96, 0.35], [84, 0.3], [72, 0.25], [60, 0.2], [50, 0.15], [40, 0.1]]);
+export async function smaller(bytes, set, progress) { await lib(); const d = await openLib(bytes); let r = { done: 0, why: {} }; if (set) r = await squeezePics(d, await places(d), set, progress); await tidy(d); return { ...r, bytes: await savePdf(d) }; }
 /** Gentlest step that fits the limit, found by halving. */
 async function search(steps, limit, make, progress) {
   let lo = 0, hi = steps.length - 1, best = null, least = null, k = 0; const tries = Math.ceil(Math.log2(steps.length + 1));
   while (lo <= hi) { const mid = (lo + hi) >> 1, r = await make(steps[mid], (p, t) => progress(Math.min(0.97, (k + p) / tries), `Try ${k + 1}: ${t}`)); k++; r.step = steps[mid]; if (!least || r.bytes.length < least.bytes.length) least = r; if (r.bytes.length <= limit) { best = r; hi = mid - 1; } else lo = mid + 1; }
   return { best, least };
 }
+/** Bytes in the units of a limit: 1 KB is 1,000 bytes. up: rounded up, so that a file over the limit never reads as the limit itself. */
+export const dec = (n, up) => { const [u, w] = n < 1e3 ? [1, "bytes"] : n < 999950 ? [1e3, "KB"] : [1e6, "MB"], k = u === 1 ? 1 : u === 1e6 && n < 1e8 ? 100 : n < 1e5 || up ? 10 : 1; return `${((up ? Math.ceil((n / u) * k - 1e-9) : Math.round((n / u) * k)) / k).toLocaleString()} ${w}`; };
 const leftNote = (r) => { const k = Object.entries(r.why || {}).filter(([w]) => WHY[w]); return k.length ? ` ${plural(k.reduce((a, [, n]) => a + n, 0), "picture")} left as before (${[...new Set(k.map(([w]) => WHY[w]))].join(", ")}).` : ""; };
+/** Below this many dpi small letters may be lost. */
+export const SOFT = 72;
 const compress = {
   each: true, saves: true, action: "Compress PDF",
   opts: [
@@ -232,53 +237,75 @@ const compress = {
     const m = /^\s*([\d.]+)\s*(kb|mb)/i.exec($("#tool")?.dataset.preset || ""), set = m && { mode: "target", size: +m[1], unit: m[2].toUpperCase() };
     return runner(root, set ? { ...compress, opts: compress.opts.map((o) => (o.id in set ? { ...o, def: set[o.id] } : o)) } : compress, tool);
   },
-  async run({ file, opts: o, progress }) {
-    await lib(); const src = file.bytes, was = src.length, name = `${stem(file.name)}-compressed.pdf`, done = (b, note) => ({ outs: [out(name, b, { note: b.length < was ? `${size(was)} → ${size(b.length)}` : "" })], note });
+  async run({ file, opts: o, progress, of = 1 }) {
+    await lib(); const src = file.bytes, was = src.length, name = `${stem(file.name)}-compressed.pdf`, done = (b, note, how) => ({ outs: [out(name, b, { note: b.length < was ? `${size(was)} → ${size(b.length)}` : "" })], note, fact: { was, got: b.length, how } }); // how: the step its pictures went through, flat for pages that became pictures
     if (o.mode === "target") {
       // 1 KB is counted as 1,000 bytes, so the result passes upload limits whichever way they count.
-      const v = o.size || 200, want = Math.floor(v * (o.unit === "MB" ? 1e6 : 1e3)), label = `${+v.toFixed(2)} ${o.unit}`; if (was <= want) return done(src, `The file is already under ${label}, so it is unchanged.`);
-      progress(0.03, "Looking at the file"); const plain = await smaller(src); if (plain.bytes.length <= want) return done(plain.bytes, `Under ${label} without touching a single picture.`);
-      const { best, least } = await search(STEPS, want, (s, p) => smaller(src, s, p), (p, t) => progress(p * 0.6, t)); if (best) return done(best.bytes, `Under ${label} with text kept. Pictures are at most ${best.step.dpi} dpi.${best.step.dpi < 80 ? " They will look soft: check small print in them." : ""}${leftNote(best)}`);
-      let low = least; if (plain.bytes.length < low.bytes.length) low = plain;
-      if (o.raster) { const r = await search(FLAT, want, async (s, p) => ({ bytes: await savePdf(await raster(src, s, p)) }), (p, t) => progress(0.6 + p * 0.4, t)); if (r.best) return done(r.best.bytes, `Under ${label}, but only by turning the pages into pictures at ${r.best.step.dpi} dpi. Text can no longer be selected.${r.best.step.dpi < 80 ? " Check that it can still be read." : ""}`); if (r.least.bytes.length < low.bytes.length) low = r.least; }
+      const v = o.size || 200, want = Math.floor(v * (o.unit === "MB" ? 1e6 : 1e3)), label = `${+v.toFixed(2)} ${o.unit}`; const aim = (x) => { Object.assign(x.fact, { want, label }); if (x.fact.got > want) Object.assign(x.outs[0], { said: dec(x.fact.got, true), note: "still too big" }); return x; }; if (was <= want) return aim(done(src, `The file is already under ${label}, so it is unchanged.`));
+      progress(0.03, "Looking at the file"); const plain = await smaller(src); if (plain.bytes.length <= want) return aim(done(plain.bytes, `Under ${label} without touching a single picture.`));
+      const { best, least } = await search(STEPS, want, (s, p) => smaller(src, s, p), (p, t) => progress(p * 0.6, t)); if (best) return aim(done(best.bytes, `Under ${label} with text kept. Pictures are at most ${best.step.dpi} dpi.${best.step.dpi < 80 && best.step.dpi >= SOFT ? " They will look soft: check small print in them." : ""}${leftNote(best)}`, best.step));
+      let low = least, how = least.step; if (plain.bytes.length < low.bytes.length) low = plain, how = null;
+      if (o.raster) { const r = await search(FLAT, want, async (s, p) => ({ bytes: await savePdf(await raster(src, s, p)) }), (p, t) => progress(0.6 + p * 0.4, t)); if (r.best) return aim(done(r.best.bytes, `Under ${label}, but only by turning the pages into pictures at ${r.best.step.dpi} dpi. Text can no longer be selected.${r.best.step.dpi < 80 && r.best.step.dpi >= SOFT ? " Check that it can still be read." : ""}`, { ...r.best.step, flat: true })); if (r.least.bytes.length < low.bytes.length) low = r.least, how = { ...low.step, flat: true }; }
       const b = low.bytes.length < was ? low.bytes : src;
-      return done(b, `${label} could not be reached. The smallest possible here is ${size(b.length)}.${o.raster ? " Split the PDF or remove pages to go lower." : " Allow pages to become pictures, split the PDF or remove pages to go lower."}`);
+      return aim(done(b, of > 1 ? `Still too big, ${dec(b.length, true)}.` : `${label} could not be reached. The smallest possible here is ${dec(b.length, true)}.${o.raster ? " Split the PDF or remove pages to go lower." : " Allow pages to become pictures, split the PDF or remove pages to go lower."}`, b === src ? null : how));
     }
-    if (o.mode === "pictures") { const b = await savePdf(await raster(src, { dpi: +o.dpi || 120, q: (o.q || 50) / 100 }, progress)); return b.length < was ? done(b, "Every page is now a picture, so text cannot be selected or searched. OCR can bring that back.") : done(src, "Pictures of the pages would be larger than the file itself, so you get it back unchanged. Try Balanced instead."); }
+    if (o.mode === "pictures") { const b = await savePdf(await raster(src, { dpi: +o.dpi || 120, q: (o.q || 50) / 100 }, progress)); return b.length < was ? done(b, "Every page is now a picture, so text cannot be selected or searched. OCR can bring that back.", { dpi: +o.dpi || 120, q: (o.q || 50) / 100, flat: true }) : done(src, "Pictures of the pages would be larger than the file itself, so you get it back unchanged. Try Balanced instead."); }
     const r = await smaller(src, LEVEL[o.mode] || LEVEL.balanced, progress);
     if (r.bytes.length >= was) return done(src, `This PDF is already as small as this setting can make it, so you get it back unchanged.${leftNote(r)}`);
-    return done(r.bytes, `${r.done ? `${plural(r.done, "picture")} made smaller, text kept.` : "No picture could be made smaller. The gain comes from tidier storage."}${leftNote(r)}`);
+    return done(r.bytes, `${r.done ? `${plural(r.done, "picture")} made smaller, text kept.` : "No picture could be made smaller. The gain comes from tidier storage."}${leftNote(r)}`, LEVEL[o.mode] || LEVEL.balanced);
   },
+  /** Under the result: a limit that was missed is said first, and still-big.js says why. done: [{file, r: what run() gave, opts}], again(): shows the result anew after one of them was changed. */
+  after(done, again) {
+    const over = (d) => d.r.fact.want && d.r.fact.got > d.r.fact.want, little = (d) => !d.r.fact.want && d.r.fact.got > d.r.fact.was * 0.9, miss = done.filter(over), show = done.filter((d) => over(d) || little(d)), one = done.length === 1, soft = done.filter((d) => d.r.fact.want && !over(d) && d.r.fact.how?.dpi < SOFT && !d.r.fact.seen), eyes = soft.length > 0 && el("div");
+    if (eyes) import("./still-big.js").then((m) => m.look(eyes, soft, one)).catch((e) => { console.warn(e); eyes.append(el("p.note", {}, "Small letters may not be readable. Look at the file before you send it.")); });
+    const warn = !miss.length && eyes ? "Ready, but look at the small letters" : null;
+    if (!show.length && (!one || done[0].r.fact.parts)) return eyes ? { html: eyes, warn } : {}; const box = el("div.sb"), l = show.length ? show : done;
+    import("./still-big.js").then((m) => m.why(box, l, { again, one, over, open: show.length > 0 })).catch((e) => { console.warn(e); box.append(el("p.small", {}, "The reasons did not load. Check your connection and try again.")); });
+    return { ...(eyes && { html: eyes, warn }), [show.length ? "html" : "foot"]: show.length && eyes ? el("div", {}, box, eyes) : box, note: one && miss.length ? "" : undefined, miss: miss.length ? { name: one ? "Still too big" : `${miss.length} of ${plural(done.length, "file")} ${miss.length === 1 ? "is" : "are"} still too big`, say: `${one ? dec(miss[0].r.fact.got, true) + ". " : ""}You asked for ${miss[0].r.fact.label}.`, save: one ? "Save it anyway" : "Save them all anyway (ZIP)" } : null };
+  },
+  onfiles: (files, f) => seals(files, f, "Making it smaller"),
 };
 
+/** A certificate signature does not survive any change, so it is said before the work starts. what: the work, in words. */
+async function seals(files, f, what) {
+  const me = (f.sealed = {}), l = []; try { const { sealed } = await import("./zip-acts.js"); for (const x of files) if (await sealed(x.file)) l.push(x.name); } catch (e) { console.warn(e); } if (f.sealed !== me) return;
+  f.seal?.remove(); if (l.length) f.box.before((f.seal = el("p.note", { role: "status" }, `${what} breaks the digital signature in ${l.length === 1 ? (files.length === 1 ? "this file" : `“${l[0]}”`) : plural(l.length, "file")}. Keep the original.`)));
+}
+
 /* ---------- Size analyser ---------- */
+/** What the bytes of an open PDF are used for: {cat: bytes of each kind, big: single items, largest first, sharp: bytes of pictures finer than print needs, files: attached ones, load: bytes only one page needs, for each page}. */
+export async function spaceOf(d, total) {
+  const P = await lib(), N = P.PDFName.of, C = d.context, at = await places(d), { uses, kg } = weigh(d), on = new Map(), live = new Set(), st = [C.trailerInfo.Root, C.trailerInfo.Info], fonts = new Map();
+  uses.forEach((s, i) => s.forEach((t) => { if (!on.has(t)) on.set(t, []); on.get(t).push(i + 1); }));
+  while (st.length) { const o = st.pop(); if (o instanceof P.PDFRef) { if (live.has(o.tag)) continue; live.add(o.tag); const v = C.lookup(o); if (v) st.push(v); } else if (o instanceof P.PDFDict) st.push(...o.values()); else if (o instanceof P.PDFArray) st.push(...o.asArray()); else if (o?.dict) st.push(...o.dict.values()); }
+  const objs = C.enumerateIndirectObjects(), nameOf = (x) => C.lookup(x)?.decodeText?.() || "";
+  for (const [, o] of objs) if (o instanceof P.PDFDict) for (const k of ["FontFile", "FontFile2", "FontFile3"]) if (o.get(N(k)) instanceof P.PDFRef) fonts.set(o.get(N(k)).tag, nameOf(o.get(N("FontName"))).replace(/^[A-Z]{6}\+/, ""));
+  const content = new Set(d.getPages().flatMap((p) => { const r = p.node.get(N("Contents")), c = C.lookup(r); return (c instanceof P.PDFArray ? c.asArray() : [r]).map((x) => x?.tag); }));
+  const cat = { Pictures: 0, Fonts: 0, "Page content": 0, "Hidden details (metadata)": 0, Attachments: 0, "Unused leftovers": 0 }, big = []; let sharp = 0;
+  for (const [ref, s] of objs) {
+    if (!(s instanceof P.PDFStream)) continue; const t = nameOf(s.dict.get(N("Type"))), sub = nameOf(s.dict.get(N("Subtype"))), n = s.getContentsSize() + 60; if (t === "ObjStm" || t === "XRef") continue;
+    let k, what;
+    if (!live.has(ref.tag)) [k, what] = ["Unused leftovers", "Leftover data nothing uses"];
+    else if (sub === "Image") { const w = num(s.dict, "Width", 0), pl = at.get(ref.tag), dpi = pl?.w ? Math.round((w / pl.w) * 72) : 0; [k, what] = ["Pictures", `Picture, ${w} × ${num(s.dict, "Height", 0)} pixels${dpi ? `, ${dpi} dpi as placed` : ""}`]; if (dpi > 170) sharp += n; }
+    else if (fonts.has(ref.tag)) [k, what] = ["Fonts", `Font ${fonts.get(ref.tag)}`];
+    else if (t === "Metadata") [k, what] = ["Hidden details (metadata)", "Metadata"];
+    else if (t === "EmbeddedFile") [k, what] = ["Attachments", "Attached file"];
+    else if (content.has(ref.tag) || sub === "Form") [k, what] = ["Page content", sub === "Form" ? "Reused drawing" : "Text and drawing of a page"];
+    if (k) { cat[k] += n; big.push({ n, what, pages: on.get(ref.tag) || [] }); }
+  }
+  cat["Structure and the rest"] = Math.max(0, total - Object.values(cat).reduce((a, b) => a + b, 0)); big.sort((a, b) => b.n - a.n);
+  const files = []; for (const [, o] of objs) { const e = o instanceof P.PDFDict && C.lookup(o.get(N("EF"))), r = e instanceof P.PDFDict && (e.get(N("F")) || e.get(N("UF"))), s = r && C.lookup(r), nm = s instanceof P.PDFStream && C.lookup(o.get(N("UF")) || o.get(N("F"))); if (nm?.decodeText) files.push({ name: nm.decodeText(), n: s.getContentsSize() + 60 }); }
+  return { cat, big, sharp, files, load: uses.map((s) => [...s].reduce((a, t) => a + (on.get(t).length === 1 ? kg.get(t) || 0 : 0), 0)) };
+}
 const analyse = {
   multi: false, action: "Show what takes the space",
   async run({ file }) {
-    const P = await lib(), N = P.PDFName.of, d = await openLib(file.bytes), C = d.context, total = file.bytes.length, at = await places(d), { uses } = weigh(d), on = new Map(), live = new Set(), st = [C.trailerInfo.Root, C.trailerInfo.Info], fonts = new Map();
-    uses.forEach((s, i) => s.forEach((t) => { if (!on.has(t)) on.set(t, []); on.get(t).push(i + 1); }));
-    while (st.length) { const o = st.pop(); if (o instanceof P.PDFRef) { if (live.has(o.tag)) continue; live.add(o.tag); const v = C.lookup(o); if (v) st.push(v); } else if (o instanceof P.PDFDict) st.push(...o.values()); else if (o instanceof P.PDFArray) st.push(...o.asArray()); else if (o?.dict) st.push(...o.dict.values()); }
-    const objs = C.enumerateIndirectObjects(), nameOf = (x) => C.lookup(x)?.decodeText?.() || "";
-    for (const [, o] of objs) if (o instanceof P.PDFDict) for (const k of ["FontFile", "FontFile2", "FontFile3"]) if (o.get(N(k)) instanceof P.PDFRef) fonts.set(o.get(N(k)).tag, nameOf(o.get(N("FontName"))).replace(/^[A-Z]{6}\+/, ""));
-    const content = new Set(d.getPages().flatMap((p) => { const r = p.node.get(N("Contents")), c = C.lookup(r); return (c instanceof P.PDFArray ? c.asArray() : [r]).map((x) => x?.tag); }));
-    const cat = { Pictures: 0, Fonts: 0, "Page content": 0, "Hidden details (metadata)": 0, Attachments: 0, "Unused leftovers": 0 }, big = []; let sharp = 0;
-    for (const [ref, s] of objs) {
-      if (!(s instanceof P.PDFStream)) continue; const t = nameOf(s.dict.get(N("Type"))), sub = nameOf(s.dict.get(N("Subtype"))), n = s.getContentsSize() + 60; if (t === "ObjStm" || t === "XRef") continue;
-      let k, what;
-      if (!live.has(ref.tag)) [k, what] = ["Unused leftovers", "Leftover data nothing uses"];
-      else if (sub === "Image") { const w = num(s.dict, "Width", 0), pl = at.get(ref.tag), dpi = pl?.w ? Math.round((w / pl.w) * 72) : 0; [k, what] = ["Pictures", `Picture, ${w} × ${num(s.dict, "Height", 0)} pixels${dpi ? `, ${dpi} dpi as placed` : ""}`]; if (dpi > 170) sharp += n; }
-      else if (fonts.has(ref.tag)) [k, what] = ["Fonts", `Font ${fonts.get(ref.tag)}`];
-      else if (t === "Metadata") [k, what] = ["Hidden details (metadata)", "Metadata"];
-      else if (t === "EmbeddedFile") [k, what] = ["Attachments", "Attached file"];
-      else if (content.has(ref.tag) || sub === "Form") [k, what] = ["Page content", sub === "Form" ? "Reused drawing" : "Text and drawing of a page"];
-      if (k) { cat[k] += n; big.push({ n, what, pages: on.get(ref.tag) || [] }); }
-    }
-    cat["Structure and the rest"] = Math.max(0, total - Object.values(cat).reduce((a, b) => a + b, 0)); big.sort((a, b) => b.n - a.n);
+    const d = await openLib(file.bytes), total = file.bytes.length, { cat, big, sharp } = await spaceOf(d, total);
     const pct = (n) => `${((n / total) * 100).toFixed(n / total < 0.1 ? 1 : 0)}%`, clean = (await savePdf(await openLib(file.bytes))).length, tips = [], link = (id, t) => el("a", { href: `${document.documentElement.dataset.base || "/"}${id}/` }, t), tip = (...x) => tips.push(el("li", {}, x));
     if (cat.Pictures > total * 0.4) tip(sharp > cat.Pictures * 0.3 ? "Most of the size is pictures sharper than a screen or office printer needs. " : "Most of the size is pictures. ", link("compress-pdf", "Compress PDF"), " makes them smaller and keeps the text.");
     if (cat.Fonts > total * 0.3) tip("Fonts take a large part. Export the original document again with “embed only used characters” if your program offers it. The tools here do not cut fonts.");
     if (cat["Page content"] > total * 0.5 && total > 5e5) tip("Detailed drawings or maps take the space. ", link("compress-pdf", "Compress PDF"), " can turn those pages into pictures.");
-    if (cat.Attachments) tip("Files are attached inside. ", link("sanitize-pdf", "Clean PDF"), " removes them.");
+    if (cat.Attachments) tip("Files are attached inside. ", link("sanitize-pdf", "Remove hidden data"), " removes them.");
     if (total - clean > Math.max(3000, total * 0.03)) tip(`About ${size(total - clean)} is leftovers and loose storage that any compress level removes with no visible change.`);
     if (!tips.length) tip("This file is already lean. There is little to gain without lowering quality.");
     const rows = Object.entries(cat).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]), pg = (p) => (!p.length ? "none" : p.length > 6 ? `${p.slice(0, 5).join(", ")} and ${p.length - 5} more` : p.join(", ")), gap = { style: { marginTop: "20px" } };
@@ -298,7 +325,7 @@ async function salvage(bytes) {
   if (C.lookup(C.trailerInfo.Encrypt)) return null;
   const refs = C.enumerateIndirectObjects().filter(([, o]) => o instanceof P.PDFPageLeaf); if (!refs.length) return null;
   const d = await P.PDFDocument.create({ updateMetadata: false }), cp = P.PDFObjectCopier.for(C, d.context);
-  for (const [r, o] of refs) { o.delete(N("Parent")); if (!(C.lookup(o.get(N("MediaBox"))) instanceof P.PDFArray)) o.set(N("MediaBox"), C.obj([0, 0, 595.28, 841.89])); cp.traversedObjects.set(r, P.PDFNull); }
+  for (const [r, o] of refs) { for (const k of ["Resources", "MediaBox", "CropBox", "Rotate"]) for (let q = C.lookup(o.get(N("Parent"))), n = 0; !o.has(N(k)) && q instanceof P.PDFDict && n < 40; q = C.lookup(q.get(N("Parent"))), n++) if (q.has(N(k))) o.set(N(k), q.get(N(k))); o.delete(N("Parent")); if (!(C.lookup(o.get(N("MediaBox"))) instanceof P.PDFArray)) o.set(N("MediaBox"), C.obj([0, 0, 595.28, 841.89])); cp.traversedObjects.set(r, P.PDFNull); }
   for (const [, o] of refs) { const node = cp.copy(o), ref = d.context.register(node); d.addPage(P.PDFPage.of(node, ref, d)); }
   return { d, how: "loose", head };
 }
@@ -308,20 +335,52 @@ async function rebuildPictures(bytes, progress) {
   for (let i = 1; i <= js.numPages; i++) { let w = 595.28, h = 841.89, b = null; try { const pg = await js.getPage(i), v = pg.getViewport({ scale: 1 }); w = v.width; h = v.height; b = await toBytes(await render(pg, { scale: 180 / 72 }), "image/jpeg", 0.85); } catch (e) { console.warn(e); } const p = d.addPage([w, h]); if (b) p.drawImage(await d.embedJpg(b), { x: 0, y: 0, width: w, height: h }); progress(0.5 + (0.5 * i) / js.numPages, `Page ${i} of ${js.numPages}`); }
   await js.loadingTask.destroy(); return d;
 }
+/** Does this packed text of a page open to its end? A line break behind it and a wrong check sum are common and harmless, a break inside is not. */
+async function whole(b) {
+  const open = async (x, kind) => { try { await new Response(new Blob([x]).stream().pipeThrough(new DecompressionStream(kind))).arrayBuffer(); return true; } catch { return false; } };
+  if (await open(b, "deflate")) return true; let n = b.length; while (n > b.length - 2 && (b[n - 1] === 10 || b[n - 1] === 13)) if (await open(b.subarray(0, --n), "deflate")) return true;
+  return n > 6 && open(b.subarray(2, n - 4), "deflate-raw");
+}
+/** Bytes written as letters (ASCII85 or hex), some programs do that. null when a letter does not belong there. */
+function letters(b, five) {
+  const o = []; let v = 0, n = 0; const base = five ? 85 : 16, group = five ? 5 : 2;
+  for (const c of b) {
+    if (c <= 32) continue; if (c === (five ? 126 : 62)) break; if (five && c === 122 && !n) { o.push(0, 0, 0, 0); continue; } const x = five ? c - 33 : parseInt(String.fromCharCode(c), 16); if (!(x >= 0 && x < base)) return null;
+    v = v * base + x; if (++n === group) { if (five) o.push((v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255); o.push(v & 255); v = n = 0; }
+  }
+  if (five && n > 1) { for (let i = n; i < 5; i++) v = v * 85 + 84; for (let i = 0; i < n - 1; i++) o.push(Math.floor(v / 256 ** (3 - i)) & 255); } return new Uint8Array(o);
+}
+/** Numbers of the pages whose drawing breaks off in the middle. They still show something, so a look at them is not enough. */
+export async function broken(d) {
+  const P = L.pdf, N = P.PDFName.of, C = d.context, bad = []; if (typeof DecompressionStream === "undefined") return bad;
+  for (const [i, p] of d.getPages().entries()) {
+    const c = C.lookup(p.node.get(N("Contents"))), l = c instanceof P.PDFArray ? c.asArray().map((x) => C.lookup(x)) : [c];
+    for (const s of l) { if (!(s instanceof P.PDFRawStream)) continue; const v = C.lookup(s.dict.get(N("Filter"))), f = v instanceof P.PDFArray ? v.asArray().map((x) => C.lookup(x)) : [v], raw = s.contents, five = f[0] === N("ASCII85Decode"), text = five || f[0] === N("ASCIIHexDecode"); if (text) f.shift();
+      if (f.length !== 1 || f[0] !== N("FlateDecode") || !raw.length) continue; const b = text ? letters(raw, five) : raw; if (!b || !(await whole(b))) { bad.push(i + 1); break; } }
+  } return bad;
+}
 const repair = {
   each: true, damaged: true, action: "Repair PDF",
-  opts: [{ id: "way", label: "Method", type: "select", options: [["auto", "Rebuild, keep text"], ["pictures", "Save what can be seen as pictures"]], hint: "Use pictures only if the rebuilt file still gives trouble." }],
-  async run({ file, opts: o, progress }) {
+  after: (done) => { const w = done.length === 1 && done[0].r.words; return w ? { ...(w.lost ? { miss: { name: "No page could be put together", say: `But ${w.say}`, save: w.save } } : {}), foot: w.foot } : done.some((d) => d.r.cut) ? { warn: "Ready, but some pages are damaged" } : ((n) => (n ? { warn: `Ready, but ${plural(n, "page")} ${n === 1 ? "is" : "are"} empty` } : {}))(done.reduce((a, d) => a + (d.r.empty || 0), 0)); },
+  opts: [{ id: "way", label: "Method", type: "select", def: typeof document !== "undefined" && $("#tool")?.dataset.preset === "words" ? "words" : "auto", options: [["auto", "Rebuild, keep text"], ["pictures", "Save what can be seen as pictures"], ["words", "Save only the words that are left"]], hint: "Use pictures only if the rebuilt file still gives trouble." }],
+  async run({ file, opts: o, progress, of = 1 }) {
+    // Words that are left in loose pieces: words-left.js. lost: no page could be put together.
+    const words = async (lost) => { const M = await import("./words-left.js"), w = await M.found(file, progress, { all: !lost }); if (!w.none) return { outs: w.outs, note: lost && of > 1 ? `No page could be put together, but ${w.say} ${w.note}` : lost ? w.note : `${w.say[0].toUpperCase()}${w.say.slice(1).replace(/ (is|are) still in the file/, " saved")} ${w.note}`, html: of > 1 ? null : w.html, words: { ...w, lost } }; throw new UserError(`${lost ? "No page" : "No text"} could be found in “${file.name}”.${w.far ? " " + w.far : ""} If it came by email or download, get it again: it may be incomplete.`); };
+    if (o.way === "words") return words(false);
     await lib(); progress(0.1, "Looking for pages"); const was = await probe(file.bytes), name = `${stem(file.name)}-repaired.pdf`, facts = [], good = (x) => x.n - x.bad.length, some = (l) => l.slice(0, 20).join(", ") + (l.length > 20 ? " and more" : "");
-    let got = null; try { const s = await salvage(file.bytes); if (s) { progress(0.5, "Rebuilding"); const b = await savePdf(s.d), now = await probe(b); if (now?.n) got = { b, now, s }; } } catch (e) { console.warn(e); }
+    let got = null; try { const s = await salvage(file.bytes); if (s) { progress(0.5, "Rebuilding"); const b = await savePdf(s.d), now = await probe(b); if (now?.n) got = { b, now, s, cut: (await broken(s.d)).filter((n) => !now.bad.includes(n)) }; } } catch (e) { console.warn(e); }
+    // Only empty pages came out: words in loose pieces are worth more, and a damaged lock is named.
+    if (got && !was && o.way !== "pictures" && got.now.bad.length === got.now.n) try { return await words(true); } catch (e) { if (e.lock || e.name === "Stopped") throw e; }
     if (got && o.way !== "pictures" && (!was || good(got.now) >= good(was))) {
       if (!was) facts.push("The file could not be opened before."); if (got.s.head) facts.push(got.s.head < 0 ? "The start of the file was missing." : "There was foreign data before the start."); if (got.s.how === "loose") facts.push("The list of pages was lost. Pages are in the order they were stored, which may differ from the original. Bookmarks and form fields could not be saved.");
-      if (got.now.bad.length) facts.push(`Nothing readable on page ${some(got.now.bad)}: empty there before, or lost.`);
-      return { outs: [out(name, got.b)], note: `${plural(got.now.n, "page")} saved with a fresh structure. ${facts.join(" ") || "No serious damage was found."} Data missing from the file cannot be brought back.` };
+      if (got.now.bad.length) facts.push(`Nothing readable on ${got.now.bad.length === 1 ? "page" : "pages"} ${some(got.now.bad)}: empty there before, or lost.`);
+      const k = got.cut.length; if (k) facts.unshift(k === 1 ? `Page ${got.cut[0]} is damaged and stops early. What came after that place is missing.` : `${plural(k, "page")} are damaged and stop early: ${some(got.cut)}. What came after that place is missing.`);
+      let html = null; if (of === 1) try { const M = await import("./words-left.js"), bad = [...got.cut, ...got.now.bad].sort((a, b) => a - b); if (bad.length || got.s.how === "loose" || M.cutOff(file.bytes)) html = await M.askMore({ file, fixed: got.b, bad, n: got.now.n, loose: got.s.how === "loose" }); } catch (e) { console.warn(e); }
+      return { outs: [out(name, got.b)], cut: k, empty: !was || got.s.how === "loose" ? got.now.bad.length : got.now.bad.filter((x) => !was.bad.includes(x)).length, html, note: `${plural(got.now.n, "page")} written with a fresh structure. ${facts.join(" ") || "No serious damage was found."} Data missing from the file cannot be brought back.` };
     }
     const see = was || got?.now;
-    if (see) return { outs: [out(name, await savePdf(await rebuildPictures(was ? file.bytes : got.b, progress)))], note: `${plural(see.n, "page")} saved as pictures${o.way === "pictures" ? "" : ", because the inner structure was too damaged to rebuild"}. Text cannot be selected. OCR can bring that back.${see.bad.length ? ` Nothing could be seen on page ${some(see.bad)}.` : ""}` };
-    throw new UserError(`No page could be found in “${file.name}”. If it came by email or download, get it again: it may be incomplete.`);
+    if (see) return { outs: [out(name, await savePdf(await rebuildPictures(was ? file.bytes : got.b, progress)))], note: `${plural(see.n, "page")} kept as pictures${o.way === "pictures" ? "" : ", because the inner structure was too damaged to rebuild"}. Text cannot be selected. OCR can bring that back.${see.bad.length ? ` Nothing could be seen on ${see.bad.length === 1 ? "page" : "pages"} ${some(see.bad)}.` : ""}` };
+    return words(true);
   },
 };
 
@@ -341,52 +400,89 @@ function emptyFont() {
   const all = [...dir, ...body]; u32((0xb1b0afba - sum(all)) >>> 0).forEach((v, i) => (all[hp + 8 + i] = v));
   return new Uint8Array(all);
 }
+/** Chinese, Japanese and Korean letters are twice as wide, as breadth() counts them. */
+const WIDE = [0x3001, 0x30ff, 1000, 0x3400, 0x9fff, 1000, 0xac00, 0xd7a3, 1000, 0xff01, 0xff60, 1000];
 /** Type0 font whose codes are plain UTF-16, so any script can be searched and copied. */
-function ghostFont(doc) {
+export function ghostFont(doc) {
   const P = gc.P, C = doc.context, hx = (n) => n.toString(16).padStart(2, "0").toUpperCase(), gid = new Uint8Array(131072); for (let i = 1; i < gid.length; i += 2) gid[i] = 1;
   let cm = "/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n";
   for (let i = 0; i < 256; i += 100) { const k = Math.min(100, 256 - i); cm += `${k} beginbfrange\n`; for (let j = i; j < i + k; j++) cm += `<${hx(j)}00> <${hx(j)}FF> <${hx(j)}00>\n`; cm += "endbfrange\n"; }
   cm += "endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend";
   const ttf = emptyFont(), reg = (o) => C.register(o);
   const desc = reg(C.obj({ Type: "FontDescriptor", FontName: "GlyphLessFont", Flags: 4, FontBBox: [0, -200, 500, 800], ItalicAngle: 0, Ascent: 800, Descent: -200, CapHeight: 800, StemV: 80, FontFile2: reg(C.flateStream(ttf, { Length1: ttf.length })) }));
-  const cid = reg(C.obj({ Type: "Font", Subtype: "CIDFontType2", BaseFont: "GlyphLessFont", CIDSystemInfo: { Registry: P.PDFString.of("Adobe"), Ordering: P.PDFString.of("Identity"), Supplement: 0 }, FontDescriptor: desc, DW: 500, CIDToGIDMap: reg(C.flateStream(gid)) }));
+  const cid = reg(C.obj({ Type: "Font", Subtype: "CIDFontType2", BaseFont: "GlyphLessFont", CIDSystemInfo: { Registry: P.PDFString.of("Adobe"), Ordering: P.PDFString.of("Identity"), Supplement: 0 }, FontDescriptor: desc, DW: 500, W: WIDE, CIDToGIDMap: reg(C.flateStream(gid)) }));
   return reg(C.obj({ Type: "Font", Subtype: "Type0", BaseFont: "GlyphLessFont", Encoding: "Identity-H", DescendantFonts: [cid], ToUnicode: reg(C.flateStream(cm)) }));
 }
-/** Invisible words over a page. words: ocrWords() output in canvas pixels at the given scale. */
-async function ghostText(doc, page, font, words, scale) {
-  const P = gc.P, key = page.node.newFontDictionary("Ghost", font), op = (n, ...a) => P.PDFOperator.of(n, a), nm = (x) => P.PDFNumber.of(+x.toFixed(3));
-  await onPage(page, ({ h }) => {
+/** Invisible words over a page. words: ocrWords() output in canvas pixels at the given scale. -> put(words): the same layer again with other words. */
+export async function ghostText(doc, page, font, words, scale) {
+  const P = gc.P, C = doc.context, key = page.node.newFontDictionary("Ghost", font), op = (n, ...a) => P.PDFOperator.of(n, a), nm = (x) => P.PDFNumber.of(+x.toFixed(3)); let H, m;
+  const draw = (words, h) => {
     const ops = [P.beginText(), op("Tr", P.PDFNumber.of(3))];
-    for (const w of words) {
-      const s = w.s.normalize("NFC").trim(), t = s + (w.last ? "" : " "), b = w.base && w.base.x1 !== w.base.x0 ? w.base : null, k = b ? (b.y1 - b.y0) / (b.x1 - b.x0) : 0, a = Math.atan(k), y = b ? b.y0 + (w.x0 - b.x0) * k : w.y1;
-      const tall = Math.max(w.y1 - w.y0, w.line ? w.line.y1 - w.line.y0 - Math.abs(k) * (w.line.x1 - w.line.x0) : 0), sz = Math.max(2, tall / scale); let codes = ""; for (let i = 0; i < t.length; i++) codes += t.charCodeAt(i).toString(16).padStart(4, "0");
-      ops.push(op("Tf", key, nm(sz)), op("Tz", nm((100 * (w.x1 - w.x0)) / scale / (s.length * 0.5 * sz))), op("Tm", ...[Math.cos(a), -Math.sin(a), Math.sin(a), Math.cos(a), w.x0 / scale, h - y / scale].map(nm)), op("Tj", P.PDFHexString.of(codes.toUpperCase())));
+    for (const w of laidOut(words)) {
+      const s = w.s, t = s + (w.last ? "" : " "), b = w.base && w.base.x1 !== w.base.x0 ? w.base : null, k = b ? (b.y1 - b.y0) / (b.x1 - b.x0) : 0, a = Math.atan(k), y = b ? b.y0 + (w.x0 - b.x0) * k : w.y1;
+      const sz = Math.max(2, w.tall / scale); let codes = ""; for (let i = 0; i < t.length; i++) codes += t.charCodeAt(i).toString(16).padStart(4, "0");
+      ops.push(op("Tf", key, nm(sz)), op("Tz", nm((100 * (w.x1 - w.x0)) / scale / (breadth(s) * 0.5 * sz))), op("Tm", ...[Math.cos(a), -Math.sin(a), Math.sin(a), Math.cos(a), w.x0 / scale, h - y / scale].map(nm)), op("Tj", P.PDFHexString.of(codes.toUpperCase())));
     }
-    page.pushOperators(...ops, P.endText());
-  });
+    return [...ops, P.endText()];
+  };
+  await onPage(page, (v) => { H = v.h; m = v.m; page.pushOperators(...draw(words, H)); });
+  const all = page.node.Contents(), ref = all.get(all.size() - 1);
+  return (words) => C.assign(ref, C.flateStream([P.pushGraphicsState(), P.concatTransformationMatrix(...m), ...draw(words, H), P.popGraphicsState()].join("\n")));
 }
+/** Do some lines of this page read like rows of a table? At least three with three parts, one of them a number. */
+const tabled = (p) => rows(p.words.map((w) => ({ s: w.s, x: w.x0, y: w.base ? (w.base.y0 + w.base.y1) / 2 : w.y1, w: w.x1 - w.x0, size: w.line ? Math.min(w.line.y1 - w.line.y0, (w.y1 - w.y0) * 1.6) : w.y1 - w.y0, ang: 0 }))).filter((r) => r.segs.length > 2 && r.segs.some((s) => /^\D{0,4}\d[\d.,\s]*\D{0,4}$/.test(s.text.trim()))).length > 2;
+/** Languages to tick: the last ones used, those of the browser and English in sight, the others in a fold. */
+const [LFIRST, LREST] = sorted(), LON = startLangs(), tickOf = (id) => ({ id: "l_" + id, label: langName(id), type: "check", def: LON.includes(id), hint: id === LFIRST[0] ? "Tick only the ones you need. Each one makes reading slower." : undefined });
 const ocrPdf = {
-  each: true, action: "Make searchable",
+  each: true, action: "Make searchable", after: (did) => (did.length === 1 && did[0].r.miss ? { miss: did[0].r.miss, note: "" } : null),
   opts: [
-    { type: "head", id: "lh", label: "Languages in the document" }, ...Object.entries(LANGS).map(([id, label]) => ({ id: "l_" + id, label, type: "check", def: id === "eng", hint: id === "eng" ? "Tick only the ones you need. Each one makes reading slower." : undefined })),
+    { type: "head", id: "lh", label: "Languages in the document" }, ...LFIRST.map(tickOf), { type: "more", id: "lm", label: "More languages" }, ...LREST.map(tickOf),
     { type: "head", id: "oh", label: "Reading" }, { id: "skip", label: "Pages that already have text", type: "select", options: [["skip", "Leave as they are"], ["all", "Read them too"]] }, { id: "dpi", label: "Care", type: "select", options: [["300", "Careful"], ["200", "Faster, for large print"]] }, { id: "txt", label: "Also save the text as a file", type: "check" },
   ],
-  async run({ file, opts: o, progress }) {
+  async run({ file, of, opts: o, progress }) {
     const langs = Object.keys(LANGS).filter((k) => o["l_" + k]); if (!langs.length) throw new UserError("Tick at least one language.");
-    await lib(); const doc = await openLib(file.bytes), js = await openJs(file.bytes), ps = doc.getPages(), n = ps.length, all = []; let font, w, now = 0, done = 0, had = 0, words = 0, conf = 0;
+    await lib(); const doc = await openLib(file.bytes), js = await openJs(file.bytes), ps = doc.getPages(), n = ps.length, all = []; let font, w, now = 0, done = 0, had = 0, words = 0, conf = 0, fresh = true, S; const seen = [], odd = [], left = [], bits = [], fits = {}, why = {}, name = (l) => l.map((i) => i + 1).reduce((r, i) => (i === r.at(-1)?.[1] + 1 ? (r.at(-1)[1] = i) : r.push([i, i]), r), []).flatMap(([a, b]) => (b - a > 1 ? [`${a} to ${b}`] : b > a ? [a, b] : [a])).join(", ").replace(/, ([^,]+)$/, " and $1"), pageNo = (l) => `${l.length > 1 ? "Pages" : "Page"} ${name(l)}`;
     progress(0.01, "Getting the reader ready");
+    /* Pages whose writing is not that of the chosen language are never filled with wrong words. The first one is asked about at once, the others together at the end. Without a person to ask they stay pictures. */
+    const load = async () => (S ||= await import("./script.js")), waits = () => progress(Math.max(0.02, now / n), "Waiting for your answer");
+    // tried: this is the second language. bit: only what was read well, from a page where the rest was not. Gives what judge() has against the page, or nothing once its words are written.
+    const read = async (i, c, { tried, bit } = {}) => {
+      const k = Object.assign(canvasOf(c), { scale: c.scale }), { data, first } = await (await import("./readable.js")).readWhole(k, w).finally(() => (k.width = 0)), seenAs = ocrWords(first).filter((x) => x.s.trim() && x.conf > 10), ws = ocrWords(data).map((x, k) => ({ ...x, k })).filter((x) => x.s.trim() && x.x1 > x.x0 && x.y1 > x.y0 && x.conf >= (bit ? 45 : 0)), j = !bit && w.lgs !== "kept" && (await load()).poor(seenAs) && (await S.judge(c, w, { words: seenAs }));
+      if (j && !(tried && j.part)) return j; all[i] = (bit ? ws.map((x) => x.s + (x.last ? "\n" : " ")).join("") : data.text || "").trim(); if (bit) bits.push(i); fits[w.langs] = (fits[w.langs] || 0) + 1; if (ws.length) { font ||= ghostFont(doc); const put = await ghostText(doc, ps[i], font, ws, c.scale); seen.push({ i, words: ws, scale: c.scale, put, at: i }); words += ws.length; conf += ws.reduce((a, x) => a + x.conf, 0); }
+    };
+    const page = async (i, say, fn) => { if (say) progress(i / n, say); const pg = await js.getPage(i + 1), c = await render(pg, { scale: +o.dpi / 72 }); try { return await fn(c); } finally { c.width = 0; } };
+    const leave = (i, j) => (j.part ? page(i, null, (c) => read(i, c, { bit: true })) : (left.push(i), (why[i] = w.lgsWhy === "strange")));
+    // cut: stopped after this many pages. What was read is worth keeping, so ui.js offers it.
+    const close = async (cut) => {
+      const outs = [out(`${stem(file.name)}-searchable.pdf`, await savePdf(doc))]; if (o.txt && (words || !left.length || had)) outs.push(out(`${stem(file.name)}.txt`, "\uFEFF" + unspace(all.filter((x) => x !== undefined).join("\n\n")))); const most = Object.entries(fits).sort((a, b) => b[1] - a[1])[0]?.[0]; keepLang(most && most !== langOrder(langs.join("+")) ? most : langs.join("+")); // a language that was only right for a page or two is not the start for the next file
+      // The check of doubtful words, only where a person sees the result. The workflow has no place for it.
+      const html = of && words && (await import("./doubt.js").then((d) => d.check({ file, doc, pages: seen, texts: all, outs }), (e) => { console.warn(e); }));
+      // A table among the words: its numbers can be checked in PDF to Excel. That page reads the scan again by itself, because it takes the lines of a table out first and so reads numbers better.
+      const t = of === 1 && html ? seen.find((p) => tabled(p)) : null, more = t && el("p.note", {}, `There is a table on page ${t.i + 1}. `, el("button.lnk", { type: "button", onclick: () => handTo(document.documentElement.dataset.base + "pdf-to-excel/", [{ name: file.name, blob: file.file || new Blob([file.bytes], { type: "application/pdf" }) }]).catch(() => toast("This browser could not pass the file on. Download it, then open it in PDF to Excel.")) }, "Check its numbers and save it as Excel"), ". The page is read again there.");
+      const odds = (l, text) => (l.length ? ` ${pageNo(l)} ${l.length > 1 ? "stay pictures" : "stays a picture"}, because ${text}` : ""), weird = left.filter((i) => why[i]), vague = left.filter((i) => !why[i]);
+      // Nothing new in the file: said in the head of the result, not under a green "Ready".
+      const miss = !words && left.length && { name: "Not made searchable", say: `${weird.length ? "We cannot read this writing yet." : "The writing was not read well."} Your file is as it was.`, save: "Download it anyway" };
+      return { miss, outs, html: more ? el("div", {}, html, more) : html, note: (cut ? `${pageNo(seen.map((x) => x.i))} ${seen.length > 1 ? "are" : "is"} searchable now. ${pageNo(Array.from({ length: n - cut }, (_, i) => cut + i))} ${n - cut > 1 ? "are" : "is"} not read yet. To finish, open the new file here again.${o.skip !== "all" ? " Pages that are done will be skipped." : ""} ` : "") + (miss ? `${miss.name}. ${miss.say}` : (words ? `Read ${plural(words, "word")} on ${plural(seen.length, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. The pages look the same as before. ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some." : "Read through names and figures, since OCR can slip."}` : "No words were found. Check that the pages are upright and the right language is ticked.") + odds(weird, "we cannot read this writing yet.") + odds(vague, `the writing was not read well.${of ? "" : " Tick the right language in OCR PDF to read it."}`) + (bits.length ? ` ${pageNo(bits)} ${bits.length > 1 ? "were" : "was"} read only in part.` : "")) };
+    };
     try {
       for (let i = 0; i < n; i++) {
         now = i; const pg = await js.getPage(i + 1), txt = (await items(pg)).items.map((x) => x.s).join(" ").trim();
-        if (o.skip !== "all" && txt.replace(/\s/g, "").length > 25) { had++; all.push(txt); continue; }
-        w ||= await ocr(langs.join("+"), (p) => progress((now + p) / n, `Reading page ${now + 1} of ${n}`)); progress(i / n, `Reading page ${i + 1} of ${n}`);
-        const c = await render(pg, { scale: +o.dpi / 72 }), { data } = await w.recognize(c, {}, { blocks: true, text: true }), ws = ocrWords(data).filter((x) => x.s.trim() && x.x1 > x.x0 && x.y1 > x.y0 && x.conf > 10);
-        all.push((data.text || "").trim()); if (ws.length) { font ||= ghostFont(doc); await ghostText(doc, ps[i], font, ws, c.scale); words += ws.length; conf += ws.reduce((a, x) => a + x.conf, 0); } done++; c.width = 0; pg.cleanup();
+        if (o.skip !== "all" && breadth(txt.replace(/\s/g, "")) > 25) { had++; all[i] = txt; continue; }
+        all[i] = ""; const start = fresh && of, say = `Reading page ${i + 1} of ${n}`; w ||= await ocr(langs.join("+"), (p) => progress((now + p) / n, `Reading page ${now + 1} of ${n}`)); progress(i / n, say);
+        let r = "same", j; await page(i, say, async (c) => { if (start) r = await (await load()).settle(c, w, { early: true, batch: of > 1, wait: waits }); if (r === "same") j = await read(i, c); });
+        if (r === "new") j = await page(i, say, (c) => read(i, c, { tried: true })); else if (j && start) { r = await S.settle(null, w, { j, batch: of > 1, wait: waits }); if (r !== "none") j = await page(i, say, (c) => read(i, c, { tried: true })); }
+        if (j) !start && of ? odd.push({ i, j }) : await leave(i, j); else if (r === "none") { left.push(i); why[i] = w.lgsWhy === "strange"; }
+        if (all[i] || j || r !== "same") fresh = false; // an empty page or a photo tells nothing, so the next one is asked about
+        done++; pg.cleanup();
       }
-    } finally { await w?.terminate(); await js.loadingTask.destroy(); }
-    if (!done) throw new UserError(`Every page of “${file.name}” already has text, so there is nothing to read. Choose “Read them too” to do it anyway.`);
-    const outs = [out(`${stem(file.name)}-searchable.pdf`, await savePdf(doc))]; if (o.txt) outs.push(out(`${stem(file.name)}.txt`, "\uFEFF" + all.join("\n\n")));
-    return { outs, note: words ? `Read ${plural(words, "word")} on ${plural(done, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. The pages look the same as before. ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some. A sharper or straighter scan helps." : "Read through names and figures, since OCR can slip."}` : "No words were found. Check that the pages are upright and the right language is ticked." };
+      if (odd.length && w.lgs !== "kept") {
+        // The same question for all of them: they are read again with the language that is picked.
+        const r = await S.settle(null, w, { j: odd[0].j, batch: of > 1, pages: pageNo(odd.map((x) => x.i)), done: seen.length > 0 && `${pageNo(seen.map((x) => x.i))} ${seen.length > 1 ? "are" : "is"} read.`, wait: waits });
+        for (const { i, j } of odd) { now = i; const bad = r === "none" ? j : await page(i, `Reading page ${i + 1} again`, (c) => read(i, c, { tried: true })); if (bad) await leave(i, bad); }
+      } else for (const { i } of odd) await page(i, `Reading page ${i + 1} again`, (c) => read(i, c)); seen.sort((a, b) => a.i - b.i); left.sort((a, b) => a - b); bits.sort((a, b) => a - b);
+    } catch (e) { if (e?.name === "Stopped" && seen.length) e.part = { label: "Save what is done so far", say: `Stopped. ${seen.length} of ${n} pages can be searched now${had ? `, ${had} already had text` : ""}. The new file keeps all ${n} pages.`, make: () => { seen.sort((a, b) => a.i - b.i); return close(Math.max(...seen.map((x) => x.i), now - 1) + 1); } }; throw e; } finally { await w?.terminate(); await js.loadingTask.destroy(); }
+    if (!done) throw idle(`Every page of “${file.name}” already has text, so there is nothing to read. Choose “Read them too” to do it anyway.`);
+    return close();
   },
 };
 
@@ -408,9 +504,9 @@ function greyOps(b, csOf) {
 const blend = (doc, page, mode) => page.node.newExtGState("GSb", doc.context.obj({ Type: "ExtGState", BM: mode, ca: 1, CA: 1 }));
 /** Cover the whole page with one colour in a blend mode; under: a plain backdrop. */
 const wash = (doc, page, mode, rgb, under) => onPage(page, ({ w, h }) => { const P = gc.P; page.pushOperators(...(mode ? [P.setGraphicsState(blend(doc, page, mode))] : []), P.setFillingRgbColor(...rgb), P.rectangle(-1, -1, w + 2, h + 2), P.fill()); }, under);
-const colourful = (c) => { const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 14) n++; return n > 2; };
+export const colourful = (c) => { const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 14) n++; return n > 2; };
 const RASTER = [{ id: "how", label: "Method", type: "select", options: [["text", "Keep text selectable"], ["pictures", "Pictures of the pages"]], hint: "Pictures look the same in every reader but are larger and cannot be searched." }, { id: "dpi", label: "Sharpness of the pictures", type: "select", def: "150", options: [["110", "110 dpi"], ["150", "150 dpi"], ["220", "220 dpi"]], show: (o) => o.how === "pictures" }];
-const greyCanvas = (c) => { const o = el("canvas"); o.width = c.width; o.height = c.height; const s = c.getContext("2d").getImageData(0, 0, c.width, c.height), d = s.data; for (let i = 0; i < d.length; i += 4) d[i] = d[i + 1] = d[i + 2] = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8; o.getContext("2d").putImageData(s, 0, 0); return o; };
+export const greyCanvas = (c) => { const o = el("canvas"); o.width = c.width; o.height = c.height; const s = c.getContext("2d").getImageData(0, 0, c.width, c.height), d = s.data; for (let i = 0; i < d.length; i += 4) d[i] = d[i + 1] = d[i + 2] = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8; o.getContext("2d").putImageData(s, 0, 0); return o; };
 const greyscale = {
   each: true, action: "Make it grey", opts: RASTER,
   async run({ file, opts: o, progress }) {
@@ -418,7 +514,7 @@ const greyscale = {
     if (o.how === "pictures") return { outs: [out(name, await savePdf(await raster(file.bytes, { dpi: +o.dpi || 150, q: 0.8 }, progress, greyCanvas)))], note: "Every page is now a grey picture." };
     const doc = await openLib(file.bytes), C = doc.context, ps = doc.getPages();
     const csIn = (res) => { const m = res && C.lookup(res.get(N("ColorSpace"))); return (n) => { n = String(n).slice(1); const s = space(C, N(n)) || (m instanceof P.PDFDict && space(C, m.get(N(n)))); return s && !s.idx ? s.n : 0; }; };
-    for (const p of ps) { const b = greyOps(await pageBytes(p), csIn(p.node.Resources())); if (b) p.node.set(N("Contents"), C.register(C.flateStream(b))); }
+    let late = performance.now(); for (const p of ps) { if (performance.now() - late > 40) { await tick(); late = performance.now(); } const b = greyOps(await pageBytes(p), csIn(p.node.Resources())); if (b) p.node.set(N("Contents"), C.register(C.flateStream(b))); }
     const objs = C.enumerateIndirectObjects();
     for (const [i, [ref, s]] of objs.entries()) {
       if (!(s instanceof P.PDFRawStream)) continue; const sub = s.dict.get(N("Subtype"));
@@ -429,7 +525,7 @@ const greyscale = {
       if (i % 40 === 0) { progress(0.6 * (i / objs.length), "Changing colours"); await tick(); }
     }
     let bytes = await savePdf(doc), rest = 0, cv; const js = await openJs(bytes);
-    for (let i = 0; i < ps.length; i++) { cv = await render(await js.getPage(i + 1), { width: 400, canvas: cv }); if (colourful(cv)) { flattenAnnots(doc, ps[i], { links: true }); await wash(doc, ps[i], "Color", [0.5, 0.5, 0.5]); rest++; } progress(0.6 + (0.4 * i) / ps.length, `Checking page ${i + 1}`); }
+    for (let i = 0; i < ps.length; i++) { cv = await render(await js.getPage(i + 1), { width: 400, canvas: cv }); if (colourful(cv)) { flattenAnnots(await dressed(doc), ps[i], { links: true }); await wash(doc, ps[i], "Color", [0.5, 0.5, 0.5]); rest++; } progress(0.6 + (0.4 * i) / ps.length, `Checking page ${i + 1}`); }
     await js.loadingTask.destroy(); if (rest) { pruneFields(doc); bytes = await savePdf(doc); }
     return { outs: [out(name, bytes)], note: `Text stays selectable.${rest ? ` On ${plural(rest, "page")} some colours could not be rewritten, so a grey filter lies over the page. It looks and prints grey, but the colours are still stored underneath.` : ""}` };
   },
@@ -460,9 +556,10 @@ const dark = {
       });
       return { outs: [out(name, await savePdf(d))], note: "Every page is now a picture, so text cannot be selected." };
     }
-    const doc = await openLib(file.bytes), ps = doc.getPages(); let left = 0;
+    const doc = await openLib(file.bytes), ps = doc.getPages(); let left = 0, late = performance.now();
     for (const [i, p] of ps.entries()) {
-      left += flattenAnnots(doc, p, { links: true }).left; const ph = k.inv && o.keep ? await photos(doc, p) : [];
+      if (performance.now() - late > 40) { await tick(); late = performance.now(); }
+      left += flattenAnnots(await dressed(doc), p, { links: true }).left; const ph = k.inv && o.keep ? await photos(doc, p) : [];
       await wash(doc, p, null, [1, 1, 1], true); if (k.tone) await wash(doc, p, "Multiply", k.tone);
       if (k.inv) await wash(doc, p, "Difference", [1, 1, 1]);
       if (ph.length) { p.contentStream = undefined; const gs = blend(doc, p, "Difference"); for (const m of ph) p.pushOperators(P.pushGraphicsState(), P.setGraphicsState(gs), P.setFillingRgbColor(1, 1, 1), P.concatTransformationMatrix(...m), P.rectangle(0, 0, 1, 1), P.fill(), P.popGraphicsState()); p.contentStream = undefined; }
@@ -476,32 +573,24 @@ const dark = {
 /* ---------- Flatten ---------- */
 const flatten = {
   each: true, action: "Flatten PDF",
+  // "Sign here" marks can be taken out by Sign PDF only while they are comments, so it is said before.
+  async onfiles(files, f) {
+    const line = (f.signs ||= el("p.note", { role: "status", hidden: true })), turn = (f.turn = {}); line.hidden = true; if (!line.isConnected) { f.box.before(line); f.box.addEventListener("change", () => setTimeout(() => f.sign?.())); } f.sign = null; let n = 0;
+    try { const { countFlags } = await import("./sign-flags.js"); for (const x of files) n += x.signs ??= await countFlags(x.bytes); } catch (e) { console.warn(e); }
+    if (f.turn !== turn || !n) return; line.textContent = `${plural(n, "sign mark")} ${n > 1 ? "become" : "becomes"} part of the page and cannot be taken out later.`; (f.sign = () => (line.hidden = f.val.what === "forms"))();
+  },
   opts: [{ id: "what", label: "Make permanent", type: "select", options: [["all", "Form boxes and comments"], ["forms", "Form boxes only"], ["notes", "Comments and drawings only"], ["pictures", "Everything: each page becomes a picture"]] }, { id: "links", label: "Keep links working", type: "check", def: true, show: (o) => o.what !== "pictures" }, { id: "dpi", label: "Sharpness", type: "select", def: "200", options: [["150", "150 dpi"], ["200", "200 dpi"], ["300", "300 dpi"]], show: (o) => o.what === "pictures" }],
   async run({ file, opts: o, progress }) {
     const P = await lib(), N = P.PDFName.of, name = `${stem(file.name)}-flat.pdf`;
     if (o.what === "pictures") return { outs: [out(name, await savePdf(await raster(file.bytes, { dpi: +o.dpi || 200, q: 0.85 }, progress)))], note: "Every page is now one picture. Nothing on it can be edited or selected." };
     const doc = await openLib(file.bytes), C = doc.context, af = C.lookup(doc.catalog.get(N("AcroForm"))); let done = 0, left = 0, sig = false;
     if (o.what !== "notes" && af instanceof P.PDFDict) {
-      const again = C.lookup(af.get(N("NeedAppearances"))) === P.PDFBool.True, st = await stamper(doc), font = await doc.embedFont(P.StandardFonts.Helvetica), has = new Set(font.getCharacterSet());
-      for (const f of doc.getForm().getFields()) {
-        if (f instanceof P.PDFSignature) { sig ||= !!C.lookup(f.acroField.dict.get(N("V"))); continue; }
-        const miss = f.acroField.getWidgets().filter((w) => again || !w.dict.has(N("AP"))); if (!miss.length) continue;
-        const tick = f instanceof P.PDFCheckBox || f instanceof P.PDFRadioGroup; let t = ""; if (!tick) try { t = f.getText?.() || [f.getSelected?.() || []].flat().join(", "); } catch {}
-        // pdf-lib prints "?" for letters the font lacks instead of failing, so ask first
-        try { if ([...t].some((c) => !/\s/.test(c) && !has.has(c.codePointAt(0)))) throw 0; f.updateAppearances(tick ? undefined : font); } catch {
-          if (!t) continue;
-          for (const w of miss) { // scripts Helvetica lacks are written straight on the page
-            const pg = doc.getPages().find((p) => p.node.Annots()?.asArray().some((r) => C.lookup(r) === w.dict)), r = w.getRectangle(), lines = t.split("\n"), sz = Math.min(12, (r.height / lines.length) * 0.72), y = lines.length > 1 ? r.y + r.height - sz * 1.1 : r.y + (r.height - sz * 0.7) / 2; w.dict.delete(N("AP")); if (!pg) continue;
-            pg.contentStream = undefined; for (const [i, l] of lines.entries()) await st.line(pg, l, { size: sz }, r.x + 2, y - i * sz * 1.25); pg.contentStream = undefined; done++;
-          }
-        }
-      }
-      await doc.flush();
+      const r = await fillLooks(doc); done += r.done; sig = r.sig;
     }
     const only = o.what === "forms" ? (s) => s === "Widget" : o.what === "notes" ? (s) => s !== "Widget" : null;
     for (const p of doc.getPages()) { const r = flattenAnnots(doc, p, { links: o.links, only }); done += r.done; left += r.left; }
     pruneFields(doc);
-    if (!done) throw new UserError(left ? `The ${plural(left, "comment")} in “${file.name}” store no look of their own. Use the picture method.` : `“${file.name}” has no ${o.what === "forms" ? "form boxes" : o.what === "notes" ? "comments" : "form boxes or comments"} to flatten.`);
+    if (!done) throw (left ? (t) => new UserError(t) : idle)(left ? `The ${plural(left, "comment")} in “${file.name}” store no look of their own. Use the picture method.` : `“${file.name}” has no ${o.what === "forms" ? "form boxes" : o.what === "notes" ? "comments" : "form boxes or comments"} to flatten.`);
     return { outs: [out(name, await savePdf(doc))], note: `${plural(done, "item")} became part of the page.${left ? ` ${plural(left, "comment")} had no stored look and stayed as before. Use the picture method to include them.` : ""}${sig ? " The digital signature is now only its picture and can no longer be checked." : ""}` };
   },
 };
@@ -521,11 +610,11 @@ export async function lockPdf(doc, { user = "", owner, permissions }) {
   };
   const E = C.trailerInfo.Encrypt?.tag, loose = [P.PDFStream, P.PDFCatalog, P.PDFPageTree, P.PDFPageLeaf];
   for (const [ref, o] of C.enumerateIndirectObjects()) if (ref.tag !== E && (loose.some((k) => o instanceof k) || ref.generationNumber || (o instanceof P.PDFDict && o.get(N("Type")) === N("Sig")))) hide(C.security.getEncryptFn(ref.objectNumber, ref.generationNumber), o);
-  return { bytes: await doc.save({ useObjectStreams: true, updateFieldAppearances: false, addDefaultPage: false }), pdfa };
+  const bytes = await doc.save({ useObjectStreams: true, updateFieldAppearances: false, addDefaultPage: false }), s = shape.get(bytes); if (s && user) s.locked = true; return { bytes, pdfa };
 }
 /** Rough strength of a password: 0 to 4 and a word. */
 export function strength(p) {
-  if (!p) return [0, ""]; const kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((r) => r.test(p)).length, few = new Set(p).size; let bits = few < 5 ? few * 4 : p.length * Math.log2([0, 26, 40, 64, 90][kinds]);
+  if (!p) return [0, ""]; if (made.has(p)) return [4, CHANCE]; const kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((r) => r.test(p)).length, few = new Set(p).size; let bits = few < 5 ? few * 4 : p.length * Math.log2([0, 26, 40, 64, 90][kinds]);
   if (/^(password|admin|welcome|qwerty|india|1234|abcd|iloveyou)/i.test(p) || /^\d+$/.test(p)) bits = Math.min(bits, 34); if (/^[A-Za-z]+[@#]?\d{1,4}$/.test(p)) bits *= 0.75;
   const k = bits < 30 ? 1 : bits < 50 ? 2 : bits < 70 ? 3 : 4; return [k, ["", "Weak: a computer guesses it quickly", "Fair: add a few more letters", "Good", "Strong"][k]];
 }
@@ -537,37 +626,41 @@ const protect = {
     { id: "owner", label: "Separate password to lift these limits", hint: "Honest PDF readers follow the limits, but they are a request, not a lock.", type: "password", show: (o) => !o.print || !o.copy || !o.edit || !o.note },
   ],
   mount(root, tool) {
-    const api = runner(root, protect, tool), ins = [...root.querySelectorAll("input[type=password]")], bar = el("i"), txt = el("span"), box = el("div.meter", { hidden: true, role: "status" }, txt, el("s", {}, bar));
+    let n = 1; const tips = [], api = runner(root, { ...protect, onfiles: (l, f) => { n = l.length; tips.forEach((t) => t.count()); return seals(l, f, "Locking"); } }, tool), ins = [...root.querySelectorAll("input[type=password]")], bar = el("i"), txt = el("span"), box = el("div.meter", { hidden: true, role: "status" }, txt, el("s", {}, bar));
     ins.forEach((i) => i.setAttribute("autocomplete", "new-password")); ins[0].closest(".fld").after(box);
     ins[0].addEventListener("input", () => { const [k, t] = strength(ins[0].value); box.hidden = !k; txt.textContent = t; bar.style.width = k * 25 + "%"; bar.style.background = `var(--${k < 2 ? "red" : k < 3 ? "warn" : "green"})`; });
     const see = el("input", { type: "checkbox", id: "see-pw", onchange: () => ins.forEach((i) => (i.type = see.checked ? "text" : "password")) });
     ins[1].closest(".fld").after(el("div.fld.ck", {}, el("label", { for: "see-pw" }, "Show the passwords"), see));
+    const show = () => { const was = see.checked, set = (on) => { see.checked = on; see.dispatchEvent(new Event("change")); }; set(true); return () => set(was); }, go = $(".run .btn", root);
+    const next = () => { const to = go.disabled ? $(".drop .btn", root) : go; to.focus(); };
+    for (const [fields, at] of [[ins.slice(0, 2), box], [[ins[2]], ins[2].closest(".fld")]]) suggest({ fields, show, next, files: () => n, not: () => ins.filter((i) => !fields.includes(i)).map((i) => i.value) }).then((t) => { if (!t) return; tips.push(t); at.after(t.box); if (at !== box) { const hide = () => (t.box.hidden = at.hidden); new MutationObserver(hide).observe(at, { attributes: true, attributeFilter: ["hidden"] }); hide(); } }, (e) => console.warn(e));
     $(".step.run", root).before(el("p.note", {}, "Write the password down. Nobody can recover it, not even this site: it never leaves your device."));
     return api;
   },
-  async run({ file, opts: o }) {
+  async run({ file, of, opts: o }) {
     const limits = !(o.print && o.copy && o.edit && o.note), big = (s) => new TextEncoder().encode(s || "").length > 127;
     if (!o.pw && !limits) throw new UserError("Type a password to open the file, or untick something readers may not do.");
     if (o.pw && o.pw !== o.pw2) throw new UserError("The two passwords are not the same."); if (big(o.pw) || big(o.owner)) throw new UserError("The password is too long. Use at most 127 characters.");
     if (limits && !o.owner) throw new UserError("Type a separate password for the limits, or tick everything again."); if (limits && o.owner === o.pw) throw new UserError("The password for the limits must differ from the one that opens the file.");
     const { bytes, pdfa } = await lockPdf(await openLib(file.bytes), { user: o.pw || "", owner: limits ? o.owner : undefined, permissions: { printing: o.print ? "highResolution" : false, copying: !!o.copy, modifying: !!o.edit, documentAssembly: !!o.edit, annotating: !!o.note, fillingForms: !!o.note, contentAccessibility: true } });
+    const known = [["Password to open", o.pw], ["Password to lift the limits", limits && o.owner]].filter(([, p]) => p && made.has(p)); // only the ones suggested here
     const back = await openJs(bytes, o.pw || "").catch(() => null); if (!back || (file.pages && back.numPages !== file.pages)) throw new Error("the locked file did not pass its check"); await back.loadingTask.destroy();
-    return { outs: [out(`${stem(file.name)}-protected.pdf`, bytes)], note: `${o.pw ? "Locked with AES-256. Keep the password safe: it cannot be recovered." : "Anyone can open this file. Only the limits are set, and some programs ignore them."}${file.wasLocked ? " The old password no longer applies." : ""}${pdfa ? " The PDF/A mark was removed, because an archive PDF may not be locked." : ""}` };
+    return { outs: [out(`${stem(file.name)}-protected.pdf`, bytes)], note: `${o.pw ? "Locked with AES-256. Keep the password safe: it cannot be recovered." : "Anyone can open this file. Only the limits are set, and some programs ignore them."}${file.wasLocked ? " The old password no longer applies." : ""}${pdfa ? " The PDF/A mark was removed, because an archive PDF may not be locked." : ""}`, html: known.length ? keepsake(known, of) : null };
   },
 };
 const unlock = {
   each: true, action: "Unlock PDF",
   opts: [{ id: "right", label: "I may remove this lock", hint: "The file is mine, or its owner agreed. You need to know the password if it has one to open.", type: "check" }],
-  async run({ file, opts: o }) {
-    if (!o.right) throw new UserError("Please confirm first that you may remove the lock."); if (!file.wasLocked) throw new UserError(`“${file.name}” has no password and no limits, so there is nothing to unlock.`);
-    return { outs: [out(`${stem(file.name)}-unlocked.pdf`, file.bytes)], note: file.password ? "The password is gone. Anyone can open this copy." : "The limits on printing, copying and editing are gone." };
+  async run({ file, of, opts: o }) {
+    if (!o.right) throw new UserError("Please confirm first that you may remove the lock."); if (!file.wasLocked) throw of > 1 ? trouble(`“${file.name}” is not locked, so it was left as it is.`, "same") : new UserError(`“${file.name}” has no password and no limits, so there is nothing to unlock.`);
+    return { outs: [out(`${stem(file.name)}-unlocked.pdf`, file.bytes)], note: of > 1 ? "The new copies have no password and no limits. Anyone can open them." : file.password ? "The password is gone. Anyone can open this copy." : "The limits on printing, copying and editing are gone." };
   },
 };
 
 /* ---------- Clean ---------- */
 const RISKY = /^(JavaScript|Launch|SubmitForm|ImportData|ResetForm|Rendition|Movie|Sound|GoToE|RichMediaExecute|SetOCGState|Trans)$/;
 const sanitize = {
-  each: true, action: "Clean PDF",
+  each: true, action: "Remove hidden data", onfiles: (files, f) => seals(files, f, "Cleaning"),
   opts: [
     { id: "meta", label: "Author, dates and other details", type: "check", def: true }, { id: "js", label: "Scripts and automatic actions", type: "check", def: true }, { id: "files", label: "Attached files", type: "check", def: true },
     { id: "hidden", label: "Hidden comments, thumbnails and editor data", type: "check", def: true }, { id: "notes", label: "All visible comments too", hint: "Form boxes stay.", type: "check" }, { id: "links", label: "Links to websites too", type: "check" },
@@ -581,6 +674,7 @@ const sanitize = {
       const had = Object.entries(readInfo(d)).filter(([, v]) => v); add("Details", had.length, had.map(([k, v]) => `${k}: ${v instanceof Date ? v.toLocaleDateString("en-IN") : v}`).join("; ").slice(0, 300) + ". Removed."); delete C.trailerInfo.Info; delete C.trailerInfo.ID;
       add("Hidden XMP records", drop("Metadata")); drop("LastModified");
     }
+    if (o.exif ?? o.meta) add("Place, time and camera in photos", (await import("./privacy.js")).barePhotos(d, P));
     if (o.js) {
       let n = 0, k = 0; if (names?.has(N("JavaScript"))) { names.delete(N("JavaScript")); n++; }
       for (const x of all) { const a = D(x.get(N("A"))); if (a && RISKY.test(S(a.get(N("S"))))) { x.delete(N("A")); n++; } else if (a?.has(N("Next"))) { a.delete(N("Next")); n++; } }
@@ -588,6 +682,7 @@ const sanitize = {
       add("Scripts and risky buttons", n); add("Actions that run by themselves", k + drop("AA")); add("XFA form programs", drop("XFA"));
     }
     if (o.files) { const ef = names && D(names.get(N("EmbeddedFiles"))); if (ef) { try { att += d.getAttachments().length || 1; } catch { att++; } names.delete(N("EmbeddedFiles")); } cat.delete(N("Collection")); drop("AF"); }
+    const gone = new Set();
     for (const p of d.getPages()) {
       const list = p.node.Annots(); if (!list) continue;
       p.node.set(N("Annots"), C.obj(list.asArray().filter((r) => {
@@ -598,7 +693,10 @@ const sanitize = {
         if (o.links && s === "Link" && act && /^(URI|GoToR|Launch)$/.test(S(act.get(N("S"))))) return void web++;
         return true;
       })));
+      const kept = new Set(p.node.Annots().asArray().map(D)); for (const r of list.asArray()) { const a = D(r); if (a && !kept.has(a)) gone.add(a); }
     }
+    // The small window of a comment, its answers and the outline for screen readers still point at what was taken out, and would keep its words or its file alive.
+    if (gone.size) { for (const p of d.getPages()) { const l = p.node.Annots(); if (l) p.node.set(N("Annots"), C.obj(l.asArray().filter((r) => !gone.has(D(D(r)?.get(N("Parent"))))))); } for (const a of gone) for (const k of a.keys()) a.delete(k); }
     if (o.links) for (const x of all) { const a = D(x.get(N("A"))); if (a && x.has(N("Title")) && S(a.get(N("S"))) === "URI") { x.delete(N("A")); web++; } }
     add("Attached files", att); add("Hidden or multimedia comments", hid); add("Comments", com); add("Web links", web);
     if (o.hidden) { add("Page thumbnails", drop("Thumb")); let e = drop("PieceInfo"); for (const k of ["SpiderInfo", "Threads"]) if (cat.has(N(k))) { cat.delete(N(k)); e++; } add("Editor data", e); }
@@ -609,32 +707,35 @@ const sanitize = {
 };
 
 /* ---------- Fingerprint ---------- */
-/** MD5, which browsers do not offer. */
-export function md5(b) {
+/** MD5, which browsers do not offer. Told how far it is every 4 MB, so the page stays alive. */
+export async function md5(b, say) {
   const K = Int32Array.from({ length: 64 }, (_, i) => Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296)), R = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21], n = b.length, full = n - (n % 64), tail = new Uint8Array(n % 64 < 56 ? 64 : 128), M = new Int32Array(16), H = Int32Array.of(0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476), tv = new DataView(tail.buffer);
   tail.set(b.subarray(full)); tail[n % 64] = 128; tv.setUint32(tail.length - 8, (n * 8) >>> 0, true); tv.setUint32(tail.length - 4, Math.floor(n / 536870912), true);
-  const eat = (v, end) => {
-    for (let o = 0; o < end; o += 64) {
+  const eat = (v, from, end) => {
+    for (let o = from; o < end; o += 64) {
       for (let i = 0; i < 16; i++) M[i] = v.getInt32(o + i * 4, true); let [A, B, C, D] = H;
       for (let i = 0; i < 64; i++) { const q = i >> 4, f = q === 0 ? (B & C) | (~B & D) : q === 1 ? (D & B) | (~D & C) : q === 2 ? B ^ C ^ D : C ^ (B | ~D), g = (q === 0 ? i : q === 1 ? 5 * i + 1 : q === 2 ? 3 * i + 5 : 7 * i) & 15, x = (f + A + K[i] + M[g]) | 0, r = R[q * 4 + (i & 3)]; A = D; D = C; C = B; B = (B + ((x << r) | (x >>> (32 - r)))) | 0; }
       H[0] += A; H[1] += B; H[2] += C; H[3] += D;
     }
   };
-  eat(new DataView(b.buffer, b.byteOffset, n), full); eat(tv, tail.length);
+  const all = new DataView(b.buffer, b.byteOffset, n), step = 4194304; for (let o = 0; o < full; o += step) { eat(all, o, Math.min(full, o + step)); if (full > step) { say?.(o / full); await tick(); } } eat(tv, 0, tail.length);
   const r = new DataView(new ArrayBuffer(16)); H.forEach((x, i) => r.setInt32(i * 4, x, true)); return hex(new Uint8Array(r.buffer));
 }
 const print = {
   accept: "*", raw: true, damaged: true, action: "Work out fingerprints",
   opts: [{ id: "want", label: "Fingerprint to compare with", type: "text", hint: "Optional. Paste the code you were given; any of the four kinds works." }],
   async run({ files, opts: o, progress }) {
-    const want = o.want.toLowerCase().replace(/^\s*(sha-?\d+|md5)\s*[:=]?\s*(?=[0-9a-f]{8})/, "").replace(/[^0-9a-f]/g, ""), rows = [], text = []; let hit = null;
+    const want = o.want.toLowerCase().replace(/^\s*(sha-?\d+|md5)\s*[:=]?\s*(?=[0-9a-f]{8})/, "").replace(/[^0-9a-f]/g, ""), sets = [], text = []; let hit = null;
+    // Files of the same name are told apart by their place in the list.
+    const called = (f, i) => (files.some((x) => x !== f && x.name === f.name) ? `${f.name} (file ${i + 1})` : f.name);
     if (o.want.trim() && ![32, 40, 64, 128].includes(want.length)) throw new UserError("The code to compare is not complete. It should have 32, 40, 64 or 128 characters.");
     for (const [i, f] of files.entries()) {
-      progress(i / files.length, f.name); const b = new Uint8Array(await f.file.arrayBuffer()), h = []; for (const k of ["SHA-256", "SHA-1", "SHA-512"]) h.push([k, hex(new Uint8Array(await crypto.subtle.digest(k, b)))]); h.push(["MD5", md5(b)]);
-      text.push(`${f.name} (${b.length} bytes)`, ...h.map(([k, v]) => `${k}: ${v}`), "");
-      for (const [k, v] of h) { const same = want && v === want; if (same) hit = [f.name, k]; rows.push([files.length > 1 ? `${f.name}, ${k}` : k, el("code", {}, v, same && el("b.good", {}, " matches"))]); }
+      progress(i / files.length, f.name); const b = new Uint8Array(await f.file.arrayBuffer()), h = [], rows = [], name = called(f, i); for (const k of ["SHA-256", "SHA-1", "SHA-512"]) h.push([k, hex(new Uint8Array(await crypto.subtle.digest(k, b)))]); h.push(["MD5", await md5(b, (p) => progress((i + 0.2 + p * 0.8) / files.length, f.name))]);
+      text.push(`${name} (${b.length} bytes)`, ...h.map(([k, v]) => `${k}: ${v}`), "");
+      for (const [k, v] of h) { const same = want && v === want; if (same) hit = [name, k]; rows.push([el("span", { style: { whiteSpace: "nowrap" } }, k), el("code", {}, v, same && el("b.good", {}, " matches"))]); }
+      sets.push([name, table(["Kind", "Fingerprint"], rows)]);
     }
-    return { outs: [out(`${stem(files[0].name)}-fingerprint.txt`, text.join("\r\n"))], note: want ? (hit ? `Match: ${hit[0]} has this ${hit[1]} fingerprint, so it is the same file.${/MD5|SHA-1$/.test(hit[1]) ? " MD5 and SHA-1 can be forged on purpose. Ask for SHA-256 if trust matters." : ""}` : `No match. ${files.length > 1 ? "None of the files has" : "The file does not have"} this fingerprint: it was changed, or the code belongs to another file.`) : "If one bit of the file changes, these codes change completely. Send the SHA-256 along so others can check their copy.", html: table(["Kind", "Fingerprint"], rows) };
+    return { outs: [out(`${stem(files[0].name)}-fingerprint.txt`, text.join("\r\n"))], note: want ? (hit ? `Match: ${hit[0]} has this ${hit[1]} fingerprint, so it is the same file.${/MD5|SHA-1$/.test(hit[1]) ? " MD5 and SHA-1 can be forged on purpose. Ask for SHA-256 if trust matters." : ""}` : `No match. ${files.length > 1 ? "None of the files has" : "The file does not have"} this fingerprint: it was changed, or the code belongs to another file.`) : "If one bit of the file changes, these codes change completely. Send the SHA-256 along so others can check their copy.", html: files.length > 1 ? el("div", {}, sets.flatMap(([n, t]) => [el("h3", { dir: "auto", style: { overflowWrap: "anywhere", marginTop: "24px" } }, n), t])) : sets[0][1] };
   },
 };
 

@@ -336,7 +336,7 @@ class Word {
     const cols = Math.max(1, ...cells.map((r) => r.reduce((a, c) => Math.max(a, c.x + c.span), 0)));
     if (grid.length < cols || !grid.some(Boolean)) { const w = this.wide / cols; for (let i = 0; i < cols; i++) grid[i] = grid[i] || w; }
     const total = grid.reduce((a, b) => a + b, 0), wn = kid(tp, "tblW"), pct = at(wn, "type") === "pct", W = pct ? `${Math.min(100, (parseFloat(at(wn, "w")) || 5000) / (/%/.test(at(wn, "w")) ? 1 : 50))}%` : r1(total) + "pt", jc = at(kid(tp, "jc"), "val"), ind = this.tw(at(kid(tp, "tblInd"), "w") || 0);
-    let head = "", body = "", inHead = true;
+    const hn = rows.findIndex((r) => { const q = dig(r, "trPr", "tblHeader"); return !q || off(q); }); let head = "", body = "", inHead = hn < 0 || !cells.slice(0, hn).some((row, i) => row.some((c) => !c.gap && i + c.rows > hn)); // a joined cell cannot run from the repeated rows into the rest
     for (let i = 0; i < rows.length; i++) {
       const tr = kid(rows[i], "trPr"), hh = kid(tr, "trHeight"), isHead = kid(tr, "tblHeader") && !off(kid(tr, "tblHeader")), fr = flag("firstRow", 0x20), row = []; let tds = "";
       for (const c of cells[i]) {
@@ -400,7 +400,7 @@ export function formatNumber(v, code, d1904 = false) {
   let group = false; tk.forEach((t, k) => { if (t.comma && k < intEnd) { if (k > lastP) x /= 1000; else if (k > firstP && firstP >= 0) group = true; } if (t.comma && dot >= 0 && k > dot) x /= 1000; });
   const dec = dot >= 0 ? tk.slice(dot, ei >= 0 ? ei : undefined).filter((t) => t.p) : []; let exp = 0;
   if (ei >= 0 && x) { const ip = Math.max(1, tk.slice(0, intEnd).filter((t) => t.p).length); exp = Math.floor(Math.log10(x)); exp = ip > 1 ? Math.floor(exp / ip) * ip : exp; x /= 10 ** exp; }
-  const [I, F = ""] = (x < 1e21 ? (+(+x).toPrecision(15)).toFixed(dec.length) : String(x)).split("."); let digits = I === "0" ? [] : [...I], fd = [...F]; if (!digits.length && !fd.some((c) => c !== "0")) sign = sign && v && dec.length + 1 ? "" : sign;
+  const [I, F = ""] = (x < 1e21 ? (x >= 1e-6 && x * 10 ** dec.length < 1e15 ? +(Math.round(+(+(+x).toPrecision(15) + "e" + dec.length)) + "e-" + dec.length) : +(+x).toPrecision(15)).toFixed(dec.length) : String(x)).split("."); let digits = I === "0" ? [] : [...I], fd = [...F]; if (!digits.length && !fd.some((c) => c !== "0")) sign = sign && v && dec.length + 1 ? "" : sign;
   for (let k = dec.length - 1; k >= 0 && dec[k].p !== "0" && fd[k] === "0"; k--) fd[k] = dec[k].p === "?" ? " " : "";
   const slots = tk.filter((t, k) => t.p && k < intEnd).length, o = []; let left = slots, n = 0;
   for (let k = intEnd - 1; k >= 0; k--) {
@@ -435,8 +435,8 @@ export async function xlsx(bytes) {
   for (const sn of kids(kid(wb, "sheets"), "sheet")) { const r = R[rel(sn)]; if (r?.type === "worksheet") sheets.push({ name: at(sn, "name"), hidden: /hidden/i.test(at(sn, "state") || ""), path: r.to }); else if (r) z.missing++; }
   if (!sheets.length) throw new UserError("This workbook has no sheets with cells.");
   const base = { font: fonts[0] || {} };
-  for (const s of sheets) await sheet(s);
-  return { sheets, missing: z.missing, free: () => z.free() };
+  let dry = 0; for (const s of sheets) await sheet(s);
+  return { sheets, dry, missing: z.missing, free: () => z.free() };
 
   async function sheet(S) {
     const d = await z.xml(S.path), fp = kid(d, "sheetFormatPr"), defW = +at(fp, "defaultColWidth") || (+at(fp, "baseColWidth") || 8) + 0.71 + 0.43, defH = +at(fp, "defaultRowHeight") || 15, W = [], hid = new Set(), rows = [], sr = await z.rels(S.path), links = {}; let mr = -1, mc = -1, lr = -1, lc = -1;
@@ -453,7 +453,7 @@ export async function xlsx(bytes) {
         else if (v != null && v !== "") { const f = formatNumber(+v, x.fmt, d1904); o.h = esc(f.t); o.num = true; o.color = f.color; if (!merged.has(ri + "," + ci)) { const need = (f.t.length * 0.54 * (parseFloat(x.css["font-size"]) || 11)) / 0.75 / 7 + 1; if (need > (W[ci] ?? defW)) W[ci] = need; } }
         if (o.h && links[at(c, "r")]) o.h = `<a href="${esc(links[at(c, "r")])}" style="color:inherit;text-decoration:inherit">${o.h}</a>`;
         if (o.h) { mr = Math.max(mr, ri); mc = Math.max(mc, ci); } else if (x.look) { lr = Math.max(lr, ri); lc = Math.max(lc, ci); }
-        if (o.h || x.look) row.c[ci] = o;
+        if (o.h || x.look) row.c[ci] = o; if ((v == null || v === "") && t !== "str" && kid(c, "f") && !S.hidden) dry++;
       }
       rows[ri] = row;
     }
@@ -463,6 +463,7 @@ export async function xlsx(bytes) {
     }
     if (mr >= 0) { mr = Math.max(mr, Math.min(lr, mr + 60)); mc = Math.max(mc, Math.min(lc, mc + 10)); }
     for (const m of merges) if (m[0] <= mr && m[1] <= mc) { mr = Math.max(mr, Math.min(m[2], mr + 50)); mc = Math.max(mc, Math.min(m[3], mc + 20)); }
+    if (mc > 16383 || mr > 199999 || (mr + 1) * (mc + 1) > 2e6) throw new UserError("This sheet has something very far down or far to the right, so it is too large for a browser. Delete the empty-looking rows and columns in Excel, save, and try again.");
     const cols = []; for (let i = 0; i <= mc; i++) if (!hid.has(i)) cols.push(i);
     const px = (i) => Math.max(4, Math.round((W[i] ?? defW) * 7)); S.empty = mr < 0; S.cols = cols; S.width = cols.reduce((a, i) => a + px(i), 0); const ps = kid(d, "pageSetup"); S.landscape = at(ps, "orientation") === "landscape";
     /** o: {grid, repeat, wrap, max: widest a block of columns may be, in px}. Returns one html per block. */
@@ -482,7 +483,7 @@ export async function xlsx(bytes) {
           });
           return `<tr style="height:${r1(row?.h || defH)}pt">${h}</tr>`;
         };
-        let head = "", body = ""; const vis = []; for (let i = 0; i <= mr; i++) if (!hr(i)) vis.push(i); const first = vis.find((i) => rows[i]?.c.some((q) => q?.h)); let ys = null;
+        let head = "", body = ""; const vis = []; for (let i = 0; i <= mr; i++) if (!hr(i)) vis.push(i); let first = vis.find((i) => rows[i]?.c.some((q) => q?.h)); for (let k = 0; k < merges.length; k++) { const m = merges[k]; if (m[0] <= first && m[2] > first) { first = m[2] - first > 8 || m[2] >= mr ? -1 : m[2]; k = -1; } } /* a joined cell cannot run from the repeated rows into the rest */
         for (const i of vis) { const t = line(i); if (o.repeat && i <= first) head += t; else body += t; }
         const X = (c, f) => cs.filter((q) => q < c).reduce((a, q) => a + px(q), 0) + f / 9525, Y = (r, f) => vis.filter((q) => q < r).reduce((a, q) => a + (rows[q]?.h || defH) / 0.75, 0) + f / 9525;
         const im = pics.filter((p) => at0.has(p.f[0])).map((p) => { const x = X(p.f[0], p.f[1]), y = Y(p.f[2], p.f[3]), w = p.t ? X(p.t[0], p.t[1]) - x : p.w, h = p.t ? Y(p.t[2], p.t[3]) - y : p.h; return `<img src="${p.u}" style="position:absolute;max-width:none;left:${r1(x)}px;top:${r1(y)}px;width:${r1(w)}px;height:${r1(h)}px">`; }).join("");
@@ -512,7 +513,7 @@ export function csvRows(text, delim) {
   while (rows.length && rows[rows.length - 1].every((c) => !c.trim())) rows.pop();
   return rows;
 }
-export const isNumber = (s) => /^\s*[-+(]?\s*(?:₹|Rs\.?|INR|[$€£])?\s*[-+]?\d[\d,]*(\.\d+)?\s*%?\)?\s*$/.test(s);
+export const isNumber = (s) => /^\s*[-+(]?\s*(?:₹|Rs\.?|INR|[$€£¥])?\s*[-+]?\d[\d,]*(?:\.\d+)?\s*(?:%|[$€£¥])?\)?\s*$|^\s*[-+(]?\s*[€£$]?\s*[-+]?\d{1,3}(?:[.\u00a0\u202f ]\d{3})*,\d+\s*(?:%|[€£$])?\)?\s*$/.test(s);
 
 /* ---------- PowerPoint ---------- */
 /** Where text may go inside shapes that are not boxes: top right bottom left. */
@@ -528,7 +529,7 @@ export async function pptx(bytes, { hidden = false } = {}) {
     const sR = await z.rels(p), lp = Object.values(sR).find((r) => r.type === "slideLayout")?.to, lay = await z.xml(lp), lR = lp ? await z.rels(lp) : {}, mp = Object.values(lR).find((r) => r.type === "slideMaster")?.to, mas = await z.xml(mp), mR = mp ? await z.rels(mp) : {}, tp = Object.values(mR).find((r) => r.type === "theme")?.to;
     if (!themes.has(tp)) themes.set(tp, new Theme(await z.xml(tp)));
     const T = themes.get(tp), map = {}; for (const m of [kid(mas, "clrMap"), dig(sl, "clrMapOvr", "overrideClrMapping")]) if (m) for (const a of m.attributes) map[a.localName] = a.value;
-    const C = { T, map, lay, mas, n: slides.length + 1 }; let bg = "background:#fff;";
+    const C = { T, map, lay, mas, n: +(at(pr, "firstSlideNum") ?? 1) + kids(kid(pr, "sldIdLst"), "sldId").indexOf(s) }; let bg = "background:#fff;";
     for (const [d, rr] of [[sl, sR], [lay, lR], [mas, mR]]) { const b = dig(d, "cSld", "bg"); if (!b) continue; const q = kid(b, "bgPr"), f = kid(b, "bgRef"); if (q) bg = (await fill(q, C, rr)) || bg; else if (f) { const ph = T.color(f.firstElementChild, map), i = at(f, "idx") - 1001, fs = kids(kid(T.fmt, "bgFillStyleLst"))[i]; bg = (fs && (await fillOf(fs, { ...C, ph }, await z.rels(tp)))) || (ph ? `background:${ph};` : bg); } break; }
     let h = "", show = at(sl, "showMasterSp") !== "0";
     if (show && at(lay, "showMasterSp") !== "0" && mas) h += await tree(dig(mas, "cSld", "spTree"), { ...C, rels: mR, deco: true });
@@ -550,7 +551,7 @@ export async function pptx(bytes, { hidden = false } = {}) {
   async function fill(pr, C, rels) { const f = kids(pr).find((c) => /Fill$/.test(c.localName)); return f ? fillOf(f, C, rels) : null; }
   function phOf(sp) { return dig(kids(sp).find((c) => /^nv/.test(c.localName)), "nvPr", "ph"); }
   function inherit(sp, C) {
-    const ph = phOf(sp); if (!ph) return []; const ty = at(ph, "type") || "body", ix = at(ph, "idx"), same = (a, b) => a === b || (/title/i.test(a) && /title/i.test(b)) || (/^(body|subTitle|obj)$/.test(a) && b === "body"), find = (d, byIdx) => { const a = all(dig(d, "cSld", "spTree"), "ph"); const h = (byIdx && ix != null && a.find((q) => at(q, "idx") === ix)) || a.find((q) => same(ty, at(q, "type") || "body")); return h?.parentElement.parentElement.parentElement; };
+    const ph = phOf(sp); if (!ph) return []; const ty = at(ph, "type") || "body", ix = at(ph, "idx"), same = (a, b) => a === b || (/^(ctrT|t)itle$/.test(a) && /^(ctrT|t)itle$/.test(b)) || (/^(body|subTitle|obj)$/.test(a) && b === "body"), find = (d, byIdx) => { const a = all(dig(d, "cSld", "spTree"), "ph"); const h = (byIdx && ix != null && a.find((q) => at(q, "idx") === ix)) || a.find((q) => same(ty, at(q, "type") || "body")); return h?.parentElement.parentElement.parentElement; };
     return [find(C.lay, true), find(C.mas, false)].filter((x) => x && x !== sp);
   }
   async function tree(t, C, grp) {
@@ -612,7 +613,7 @@ export async function pptx(bytes, { hidden = false } = {}) {
   }
   function LV(n, l) { return kid(n, `lvl${l + 1}pPr`); }
   async function body(tx, sp, up, C, b, extra) {
-    const ty = at(phOf(sp), "type"), isPh = !!phOf(sp), ms = kid(C.mas, "txStyles"), list = [defs, isPh ? kid(ms, /title/i.test(ty || "") ? "titleStyle" : /^(dt|ftr|sldNum)$/.test(ty) ? "otherStyle" : "bodyStyle") : null, ...[...up].reverse().map((s) => dig(s, "txBody", "lstStyle")), kid(tx, "lstStyle")].filter(Boolean);
+    const ty = at(phOf(sp), "type"), isPh = !!phOf(sp), ms = kid(C.mas, "txStyles"), list = [defs, isPh ? kid(ms, /^(ctrT|t)itle$/.test(ty || "") ? "titleStyle" : /^(dt|ftr|sldNum)$/.test(ty) ? "otherStyle" : "bodyStyle") : null, ...[...up].reverse().map((s) => dig(s, "txBody", "lstStyle")), kid(tx, "lstStyle")].filter(Boolean);
     const bps = [tx, ...up.map((s) => kid(s, "txBody"))].map((t) => kid(t, "bodyPr")), B = (k, d) => { for (const p of bps) { const v = at(p, k); if (v != null) return v; } return d; }, anchor = B("anchor", "t"), fit = kid(bps[0], "normAutofit"), fs = (at(fit, "fontScale") || 1e5) / 1e5, ls = 1 - (+at(fit, "lnSpcReduction") || 0) / 1e5, vert = B("vert", "horz"), wrap = B("wrap", "square") !== "none";
     const fr = kid(kid(sp, "style"), "fontRef"), fc = fr && C.T.color(fr.firstElementChild, C.map), cnt = []; let h = "", some = false;
     for (const p of kids(tx, "p")) {

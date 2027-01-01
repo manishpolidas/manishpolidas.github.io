@@ -1,7 +1,8 @@
 // Summaries, questions, translation and flashcards. Two engines: this device (nothing is sent) or Google Gemini with the user's own key.
-import { L, el, out, download, stem, plural, pages, UserError, esc } from "./core.js";
-import { fields, toast } from "./ui.js";
+import { L, el, out, stem, plural, pages, UserError, esc } from "./core.js";
+import { fields, saveAs, tellDone, toast } from "./ui.js";
 import { shell, choice, button, readDoc, sentences, terms, isStop, stemWord, WORD, showPage, copy, job, meter, safeMarkdown, put, reader, ocrNote } from "./kit.js";
+import { keeper } from "./revise.js";
 
 /* ---------- Gemini ---------- */
 const API = "https://generativelanguage.googleapis.com/v1beta/models/", K = "pb-gemini-key", MAX = 900000;
@@ -97,9 +98,9 @@ function cites(node, f) {
 }
 const savers = (name, text, title) => el("p.acts", {},
   button("Copy", async () => toast((await copy(text())) ? "Copied." : "This browser did not allow copying.")),
-  button("Text", () => { const o = out(name + ".txt", text()); download(o.blob, o.name); }),
-  button("Word", async (e) => { e.target.disabled = true; try { const o = await mdDocx(text(), name); download(o.blob, o.name); } catch (x) { console.error(x); toast("The Word file could not be made."); } e.target.disabled = false; }),
-  button("PDF", async (e) => { e.target.disabled = true; try { const o = await mdPdf(text(), name, title); download(o.blob, o.name); } catch (x) { console.error(x); toast("The PDF could not be made. Use Text or Word instead."); } e.target.disabled = false; }));
+  button("Text", () => saveAs(out(name + ".txt", text()))),
+  button("Word", async (e) => { e.target.disabled = true; try { saveAs(await mdDocx(text(), name)); } catch (x) { console.error(x); toast("The Word file could not be made."); } e.target.disabled = false; if (document.activeElement === document.body) e.target.focus({ preventScroll: true }); }),
+  button("PDF", async (e) => { e.target.disabled = true; try { saveAs(await mdPdf(text(), name, title)); } catch (x) { console.error(x); toast("The PDF could not be made. Use Text or Word instead."); } e.target.disabled = false; if (document.activeElement === document.body) e.target.focus({ preventScroll: true }); }));
 async function mdPdf(md, name, title) {
   const { htmlToPdf } = await import("./html2pdf.js");
   const r = await htmlToPdf((await safeMarkdown(md)).innerHTML, { size: [595.28, 841.89], margin: 54, title });
@@ -116,9 +117,9 @@ function frame(root, { tool, action, local, only, opts = [], md, extraChars, run
   let ctl;
   const rd = reader((x, o, p) => { text = null; go.disabled = true; res.hidden = true; return readDoc(x, p, { md, ...o }); }), said = el("p.note", { hidden: true });
   rd.done = (x, t) => { f = x; text = t; rd.scans = t.scanned.length > 0; said.textContent = ocrNote(t, rd.langs); said.hidden = !said.textContent; go.disabled = false; eng.draw(); };
-  const sh = shell(root, { onfile: (x) => { said.hidden = true; rd.open(x); } });
+  const sh = shell(root, { onfile: (x) => { said.hidden = true; fl.files([x]); rd.open(x); } }); sh.plate.classList.add("steps-up");
   const what = () => { if (!text) return null; try { return measured(picked(text, fl.val.range), extraChars?.()); } catch { return { pages: 0, chars: 0 }; } };
-  const fl = fields([{ id: "range", label: "Pages", type: "text", placeholder: "All pages", hint: "Example: 1-5, 8, 12-last" }, ...opts.map((o) => ({ ...o, show: o.on ? () => eng?.kind === o.on : o.show }))], () => eng.draw());
+  const fl = fields([{ id: "range", label: "Pages", type: "text", placeholder: "All pages", hint: "Example: 1-5, 8, 12-last", pick: true }, ...opts.map((o) => ({ ...o, show: o.on ? () => eng?.kind === o.on : o.show }))], () => eng.draw());
   eng = engine({ local, only, verb: action, what, onchange: () => eng && refresh() });
   const refresh = () => { fl.set("range", fl.val.range); };
   let busy = false; const once = eng.draw; eng.draw = () => { if (busy) return; busy = true; once(); busy = false; };
@@ -129,8 +130,8 @@ function frame(root, { tool, action, local, only, opts = [], md, extraChars, run
   fl.set("range", "");
   async function start() {
     ctl = new AbortController(); stop.hidden = eng.kind !== "gemini"; res.hidden = false; res.replaceChildren();
-    await job(m, go, async (p) => { const ps = picked(text, fl.val.range); if (!ps.length) throw new UserError("Those pages have no text."); await run({ f, ps, opts: fl.val, eng, res, progress: p, signal: ctl.signal }); });
-    stop.hidden = true; if (!res.childNodes.length) res.hidden = true;
+    await job(m, go, async (p) => { const ps = picked(text, fl.val.range); if (!ps.length) throw new UserError("Those pages have no text."); await run({ f, ps, opts: fl.val, eng, res, progress: p, signal: ctl.signal }); tellDone(res); });
+    if (document.activeElement === stop) go.focus({ preventScroll: true }); stop.hidden = true; if (!res.childNodes.length) res.hidden = true;
   }
   return { sh, eng, fl, res };
 }
@@ -207,15 +208,15 @@ const chat = { mount(root) {
   const q = el("textarea", { rows: "2", placeholder: "What is the notice period?", "aria-label": "Your question", onkeydown: (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(); } } });
   const go = button("Ask", () => ask(), "", { disabled: true }), stop = button("Stop", () => ctl?.abort(), ".ghost", { hidden: true });
   const rd = reader((x, o, p) => { text = null; go.disabled = true; return readDoc(x, p, o); }), said = el("p.note", { hidden: true });
-  rd.done = (x, t) => { if (f !== x) { hist = []; log.replaceChildren(); } f = x; text = t; rd.scans = t.scanned.length > 0; said.textContent = ocrNote(t, rd.langs); said.hidden = !said.textContent; find = index(t.map((t, i) => ({ n: i + 1, t }))); go.disabled = false; eng.draw(); q.focus({ preventScroll: true }); };
-  const sh = shell(root, { onfile: (x) => { said.hidden = true; rd.open(x); } });
+  rd.done = (x, t) => { if (f !== x) { ctl?.abort(); hist = []; log.replaceChildren(); } f = x; text = t; rd.scans = t.scanned.length > 0; said.textContent = ocrNote(t, rd.langs); said.hidden = !said.textContent; find = index(t.map((t, i) => ({ n: i + 1, t }))); go.disabled = false; eng.draw(); q.focus({ preventScroll: true }); };
+  const sh = shell(root, { onfile: (x) => { said.hidden = true; rd.open(x); } }); sh.plate.classList.add("steps-up");
   const send = fields([{ id: "mode", label: "Send with each question", type: "select", options: [["all", "The whole text, best answers"], ["part", "Only the passages that match, sends less"]], hint: "Matching passages suit exact questions, not “what is this about”." }], () => eng.draw());
   const all = () => (text || []).map((t, i) => ({ n: i + 1, t })).filter((p) => p.t.trim());
   const eng = engine({ verb: "Ask", local: "This is a search, not AI. It finds the passages that best match your words and quotes them with page numbers. It cannot reason or put an answer in its own words. Nothing is sent.",
     what: () => (!text ? null : send.val.mode === "all" ? measured(all(), "It is sent again with every question, together with your questions and the earlier answers.") : { pages: Math.min(8, all().length), chars: Math.min(8 * 600, joined(all()).length), extra: "That is the most that is sent: up to 8 short passages, your questions and the earlier answers." }), onchange: (k) => { send.box.hidden = k !== "gemini"; } });
   sh.step("Reading the file", rd.box, rd.meter, said);
   sh.step("How to answer", eng.box, send.box);
-  sh.step("Ask about the file", log, el("div.aiask", {}, q, el("div.acts", {}, go, stop, button("Clear", () => { hist = []; log.replaceChildren(); }, ".ghost"), button("Save", () => { if (!log.childNodes.length) return toast("There is nothing to save yet."); const o = out(stem(f.name) + "-questions.txt", [...log.children].map((x) => x.innerText.trim()).join("\n\n")); download(o.blob, o.name); }, ".ghost"))), m.box);
+  sh.step("Ask about the file", log, el("div.aiask", {}, q, el("div.acts", {}, go, stop, button("Clear", () => { hist = []; log.replaceChildren(); }, ".ghost"), button("Save", () => { if (!log.childNodes.length) return toast("There is nothing to save yet."); saveAs(out(stem(f.name) + "-questions.txt", [...log.children].map((x) => x.innerText.trim()).join("\n\n"))); }, ".ghost"))), m.box);
   const say = (who, ...kids) => { const b = el("div.aimsg." + who, {}, el("b", {}, who === "me" ? "You" : who === "bot" ? "Gemini" : "Best matches"), ...kids); log.append(b); b.scrollIntoView({ block: "nearest" }); return b; };
   function mark(t, qs) { const s = el("span"); let at = 0; for (const x of t.matchAll(WORD)) if (qs.includes(stemWord(x[0])) || qs.some((w) => /\d/.test(w) && x[0].includes(w))) { s.append(t.slice(at, x.index), el("mark", {}, x[0])); at = x.index + x[0].length; } s.append(t.slice(at)); return s; }
   async function ask() {
@@ -231,12 +232,12 @@ const chat = { mount(root) {
       const ps = send.val.mode === "all" ? all() : find(t, 8).hits.sort((a, b) => a.n - b.n).map((h) => ({ n: h.n, t: h.t.slice(0, 600) }));
       if (!ps.length) { say("bot", el("p", {}, "No passage matches those words, so nothing was sent. Use other words, or send the whole text.")); return; }
       const box = el("div"), show = async (x) => { const me = ++n, d = await safeMarkdown(x); if (me === n) box.replaceChildren(cites(d, f)); };
-      const turns = [...hist.slice(-12), { role: "user", parts: [{ text: t }] }];
+      const turns = [...hist.slice(-12), { role: "user", parts: [{ text: t }] }], mine = hist;
       turns[0] = { role: "user", parts: [{ text: guard(`<document>\n${joined(ps)}\n</document>`) }, ...turns[0].parts] };
       const { text: a } = await eng.ask({ signal: ctl.signal, system: "Answer questions about the document. Be brief and exact. " + RULE + " Reply in the language of the question.", contents: turns, onText: (x) => { b ||= say("bot", box); p(0.7, "Gemini is writing…"); show(x); } });
-      await show(a); hist.push({ role: "user", parts: [{ text: t }] }, { role: "model", parts: [{ text: a }] }); b?.scrollIntoView({ block: "nearest" });
+      await show(a); if (hist === mine) hist.push({ role: "user", parts: [{ text: t }] }, { role: "model", parts: [{ text: a }] }); b?.scrollIntoView({ block: "nearest" });
     });
-    busy = false; stop.hidden = true;
+    busy = false; if (document.activeElement === stop) q.focus({ preventScroll: true }); stop.hidden = true;
     if (!m.box.hidden && !q.value) q.value = t;
   }
   return sh.dz;
@@ -246,7 +247,7 @@ const chat = { mount(root) {
 const TL = ["Hindi", "English", "Bengali", "Marathi", "Telugu", "Tamil", "Gujarati", "Urdu", "Kannada", "Odia", "Malayalam", "Punjabi", "Assamese", "Nepali", "Sanskrit", "Spanish", "French", "German", "Portuguese", "Italian", "Dutch", "Russian", "Ukrainian", "Polish", "Turkish", "Arabic", "Persian", "Hebrew", "Indonesian", "Vietnamese", "Thai", "Japanese", "Korean", "Chinese (Simplified)", "Chinese (Traditional)"];
 const translate = { mount(root) {
   return frame(root, { only: true, md: true, action: "Translate", extraChars: () => "Long files go in several requests.",
-    opts: [{ id: "to", label: "Translate into", type: "select", options: [...TL.map((x) => [x, x]), ["other", "Another language"]] }, { id: "other", label: "Which language", type: "text", placeholder: "Swahili", show: (o) => o.to === "other" }, { id: "tone", label: "Style", type: "select", options: [["natural", "Natural"], ["formal", "Formal"], ["close", "Close to the original wording"]] }, { id: "marks", label: "Keep page headings", type: "check", def: true, hint: "Adds “Page 3” above each page." }, { id: "terms", label: "Words to leave as they are", type: "text", placeholder: "PDFBachat, GST" }],
+    opts: [{ id: "to", label: "Translate into", type: "select", options: [...TL.map((x) => [x, x]), ["other", "Another language"]] }, { id: "other", label: "Which language", type: "text", placeholder: "Swahili", show: (o) => o.to === "other" }, { id: "tone", label: "Style", type: "select", options: [["natural", "Natural"], ["formal", "Formal"], ["close", "Close to the original wording"]] }, { id: "marks", label: "Keep page headings", type: "check", def: true, hint: "Adds “Page 3” above each page." }, { id: "terms", label: "Words to leave as they are", type: "text", placeholder: "PDFBachat, ISO 9001" }],
     async run({ f, ps, opts, eng, res, progress, signal }) {
       const to = opts.to === "other" ? opts.other.trim() : opts.to; if (!to) throw new UserError("Type the language to translate into.");
       const jobs = [];
@@ -284,7 +285,7 @@ export function makeCards(ps, max = 20, kinds = "both") {
       const word = (k) => s.match(new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${k.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:e?s)?(?![\\p{L}\\p{M}\\p{N}])`, "iu"))?.[0];
       const k = ks.find((k) => !seen.has(key(k.term)) && word(k)), num = !k && s.match(/(?:₹|Rs\.?\s?|\$)?\d[\d,.]*\s?(?:%|per cent|days?|years?|months?|crore|lakh|km|kg)/i);
       const t = k ? word(k) : num?.[0]?.trim();
-      if (t) { if (k) seen.add(key(k.term)); cloze.push({ q: s.replace(t, "_____"), a: t, n: p.n, s, fill: true, w: (k?.count || 1) }); }
+      if (t) { if (k) seen.add(key(k.term)); cloze.push({ q: s.replace(k ? new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{M}\\p{N}])`, "gu") : t, "_____"), a: t, n: p.n, s, fill: true, w: (k?.count || 1) }); }
     }
   }
   cloze.sort((a, b) => b.w - a.w);
@@ -310,15 +311,17 @@ const flash = { mount(root) {
     } }).sh.dz;
 } };
 function deck(res, f, cards) {
-  let i = 0, back = false, quiz = null;
+  let i = 0, back = false, quiz = null; const hard = new Set(); // hard: missed in a quiz since the deck was made
   const face = el("button.aicard", { type: "button", onclick: () => { back = !back; draw(); } }), pos = el("span.small", { role: "status" }), nav = el("div.tools"), list = el("ol.aideck"), name = stem(f.name) + "-cards";
   const cur = () => (quiz ? quiz.q[0] : cards[i]);
   const go = (d) => { i = (i + d + cards.length) % cards.length; back = false; draw(); };
-  const csv = (s) => `"${(/^[=+@-]/.test(s) ? "'" : "") + s.replace(/"/g, '""')}"`, tsv = (s) => esc(s).replace(/\t/g, " ").replace(/\n/g, "<br>");
-  const save = (n, t) => { const o = out(n, t); download(o.blob, o.name); };
-  const mode = choice("Mode", [["look", "Flip through"], ["quiz", "Quiz"]], "look", (v) => { back = false; quiz = v === "quiz" ? start() : null; draw(); });
+  const csv = (s) => `"${(/^\s*[=+@-]/.test(s) ? "'" : "") + s.replace(/"/g, '""')}"`, tsv = (s) => esc(s).replace(/\t/g, " ").replace(/\n/g, "<br>");
+  const save = (n, t) => saveAs(out(n, t));
+  const mode = choice("Mode", [["look", "Flip through"], ["quiz", "Quiz"], ["learn", "Learn for a date"]], "look", (v) => { back = false; quiz = v === "quiz" ? start() : null; const on = v === "learn"; face.hidden = under.hidden = on; if (on) kept.open(); else kept.shut(); draw(); });
+  const under = el("div.tools", {}, nav, pos), kept = keeper({ f, cards, missed: () => hard, changed: () => { i = Math.min(i, Math.max(0, cards.length - 1)); if (quiz) { quiz = null; mode.set("look"); } draw(); rows(); }, back: () => mode.value === "learn" && mode.set("look") });
   const start = () => ({ q: [...cards].sort(() => Math.random() - 0.5), n: cards.length, first: 0, missed: new Set() });
-  const grade = (ok) => { const c = quiz.q.shift(); if (ok) { if (!quiz.missed.has(c)) quiz.first++; } else { quiz.missed.add(c); quiz.q.splice(Math.min(3, quiz.q.length), 0, c); } back = false; draw(); };
+  let shown = 0; // the second of two quick taps on "Show answer" is no answer
+  const grade = (ok, e) => { if (e?.detail && performance.now() - shown < 400) return; const c = quiz.q.shift(); if (ok) { if (!quiz.missed.has(c)) quiz.first++; } else { quiz.missed.add(c); hard.add(c); quiz.q.splice(Math.min(3, quiz.q.length), 0, c); } back = false; draw(); };
   function draw() {
     if (!cards.length) return res.replaceChildren(el("p", {}, "All cards are deleted."));
     const c = cur();
@@ -326,12 +329,12 @@ function deck(res, f, cards) {
     face.disabled = false; face.classList.toggle("back", back);
     face.replaceChildren(el("small", {}, back ? "Answer" : "Question"), el("b", { dir: "auto" }, back ? c.a : c.q), el("small", {}, back ? (c.n ? `Page ${c.n}` : "") : "Press to see the answer"));
     pos.textContent = quiz ? `${plural(quiz.q.length, "card")} left` : `Card ${i + 1} of ${cards.length}`;
-    nav.replaceChildren(...(quiz ? (back ? [button("I knew it", () => grade(true), ".small"), button("Not yet", () => grade(false))] : [button("Show answer", () => { back = true; draw(); }, ".small")]) : [button("Previous", () => go(-1)), button("Next", () => go(1)), button("Shuffle", () => { cards.sort(() => Math.random() - 0.5); i = 0; back = false; draw(); rows(); })]), ...(c.n ? [button("Show page", () => showPage(f, c.n))] : []));
+    nav.replaceChildren(...(quiz ? (back ? [button("I knew it", (e) => grade(true, e), ".small"), button("Not yet", (e) => grade(false, e))] : [button("Show answer", () => { back = true; shown = performance.now(); draw(); }, ".small")]) : [button("Previous", () => go(-1)), button("Next", () => go(1)), button("Shuffle", () => { cards.sort(() => Math.random() - 0.5); i = 0; back = false; draw(); rows(); })]), ...(c.n ? [button("Show page", () => showPage(f, c.n))] : []));
   }
   function rows() {
-    list.replaceChildren(...cards.map((c, k) => { const q = el("textarea", { rows: "2", "aria-label": `Question ${k + 1}`, oninput: () => { c.q = q.value; draw(); } }), a = el("textarea", { rows: "2", "aria-label": `Answer ${k + 1}`, oninput: () => { c.a = a.value; draw(); } }); q.value = c.q; a.value = c.a; return el("li", {}, q, a, el("button.ib", { type: "button", "aria-label": `Delete card ${k + 1}`, onclick: () => { cards.splice(k, 1); i = Math.min(i, Math.max(0, cards.length - 1)); if (quiz) { mode.set("look", true); quiz = null; } draw(); rows(); } }, "×")); }));
+    list.replaceChildren(...cards.map((c, k) => { const q = el("textarea", { rows: "2", "aria-label": `Question ${k + 1}`, oninput: () => { c.q = q.value; draw(); kept.edited(); } }), a = el("textarea", { rows: "2", "aria-label": `Answer ${k + 1}`, oninput: () => { c.a = a.value; draw(); kept.edited(); } }); q.value = c.q; a.value = c.a; return el("li", {}, q, a, el("button.ib", { type: "button", "aria-label": `Delete card ${k + 1}`, onclick: () => { cards.splice(k, 1); i = Math.min(i, Math.max(0, cards.length - 1)); if (quiz) { mode.set("look", true); quiz = null; } draw(); rows(); kept.edited(); } }, "×")); }));
   }
-  res.replaceChildren(verdict(plural(cards.length, "card"), "Flip, quiz yourself or take them to Anki"), mode.box, face, el("div.tools", {}, nav, pos),
+  res.replaceChildren(verdict(plural(cards.length, "card"), "Flip, quiz yourself or take them to Anki"), mode.box, face, under, kept.box, kept.bar,
     el("p.acts", {}, button("Anki file", () => save(name + ".txt", "#separator:tab\n#html:true\n#columns:Front\tBack\tSource\n" + cards.map((c) => [c.q, c.a, c.n ? `${f.name}, page ${c.n}` : f.name].map(tsv).join("\t")).join("\n") + "\n")), button("CSV", () => save(name + ".csv", "\ufeffQuestion,Answer,Page\r\n" + cards.map((c) => [csv(c.q), csv(c.a), c.n || ""].join(",")).join("\r\n") + "\r\n"))), el("p.small", {}, "In Anki, choose File, Import and pick the Anki file."),
     el("details", {}, el("summary", {}, "Edit the cards"), list));
   draw(); rows();

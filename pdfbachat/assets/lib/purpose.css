@@ -1,0 +1,3 @@
+/* Who the copy is for: on a phone the preview stands straight after the fields. On a wide screen it stands beside them, as everywhere (site.css). */
+.pl-in>.pv-at>h2{font-size:18px;padding:16px 0 4px;border:0}.pl-in .plus{border-bottom:1px solid var(--hair);padding:4px 0}.pl-in .pv-pg canvas{max-height:52vh}
+@media(pointer:coarse){.pl-in input[type=range],.pl-in input[type=color]{min-height:44px}}

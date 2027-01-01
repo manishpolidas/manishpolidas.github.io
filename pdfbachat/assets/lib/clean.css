@@ -1,0 +1,21 @@
+/* Clear this browser: ruled rows with a tick, a size and Look, and the bar a stopped tab shows */
+.cl h3,.cl-res+h3{margin:26px 0 4px}.cl .step>p.small{margin:10px 0 0}.cl h3+p.small{margin:0}.cl-none{font-size:18px;margin:16px 0 4px}
+.cl-list,.cl-res{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--hair)}.cl-list li,.cl-res li{border-bottom:1px solid var(--hair)}
+.cl-sum{font-size:18px;margin:10px 0 4px}.cl-sum[hidden]{display:none}.cl-not{margin-top:16px!important}
+.cl-list>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center}
+.cl-list label{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:0 14px;align-items:start;padding:13px 0;min-height:56px;cursor:pointer}.cl-list label:hover{background:var(--bg)}
+.cl-list input{width:26px;height:26px;margin:0;grid-row:1/span 4;accent-color:var(--acc);cursor:pointer}.cl-list label>:not(input){grid-column:2}
+.cl-list label>em{font-style:normal;font-weight:600;font-size:16px;line-height:1.55;font-variant-numeric:tabular-nums;grid-area:1/3;min-width:92px;text-align:end;white-space:nowrap}
+.cl-list b,.cl-res b{display:block;font-size:18px;font-weight:700;line-height:1.35}.cl-list i,.cl-res i{display:block;font-style:normal;font-size:16px;overflow-wrap:anywhere}
+.cl-list small{display:block;font-size:14px;color:var(--muted);margin-top:3px}.cl-list .cl-note{color:var(--warn);font-weight:600}.cl-list li .btn{min-height:44px;min-width:92px;margin:0}
+/* Look: the things of one row */
+.cl-in{grid-column:1/-1;margin:0 0 16px;margin-inline-start:40px;padding:4px 16px 10px;border:1px solid var(--hair);border-radius:10px;background:var(--bg)}.cl-in ul{list-style:none;margin:0;padding:0}.cl-in p{margin:0}.cl-in>.small,.cl-in>.lnk{margin:10px 0}.cl-in>.lnk,.cl-in>.small a{min-height:44px}
+.cl-in li{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 0;border:0}.cl-in li+li{border-top:1px solid var(--hair)}.cl-in li>div:first-child{flex:1 1 200px;min-width:0}.cl-in li b{font-size:16px;overflow-wrap:anywhere}.cl-in li span{display:block;font-size:15px;overflow-wrap:anywhere}
+.cl-in li>p{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cl-in em{font-style:normal;font-weight:600;font-size:15px;color:var(--muted)}
+.cl-bin{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 0}.cl-bin span{flex:1 1 160px;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.cl-pic{margin-top:10px;padding:10px;background:#fff;border:1px solid var(--hair);border-radius:8px;width:max-content;max-width:100%}.cl-pic[hidden]{display:none}.cl-pic img{display:block;max-width:220px;max-height:90px;width:100%;object-fit:contain}
+@media(max-width:640px){.cl-list>li{grid-template-columns:minmax(0,1fr);padding-bottom:12px}.cl-list label{grid-template-columns:26px minmax(0,1fr);padding-bottom:8px}.cl-list label>em{grid-area:auto/2;text-align:start}.cl-list>li>.btn{width:calc(100% - 40px);margin-inline-start:40px}.cl-in{margin:10px 0 4px;padding-inline:12px}.cl-in li>p,.cl-in li>p .btn{flex:1 1 100%}.cl-bin .btn{flex:1 1 100%}}
+.cl-res li{padding:10px 0}.cl-bad i{color:var(--red);font-weight:600}.verdict.cl-no{background:var(--sun)}.verdict [role=heading]:focus-visible{outline-color:var(--navy)}
+.cl-back{margin-top:22px}.cl-back summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.cl-undo{margin:0 0 8px;font-weight:600}
+.cl-bar{position:fixed;inset-inline:0;top:0;z-index:90;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:10px 16px;background:var(--sun);color:var(--onSun)}.cl-bar p{margin:0;font-weight:600;flex:0 1 720px}

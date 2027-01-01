@@ -1,0 +1,70 @@
+/* My papers (lib/mine.js). Only site variables, so all themes follow. */
+.mq-lead{margin:14px 0 0;font-size:17px;line-height:1.45;max-width:38em}
+/* Start: with or without a password */
+.mq-ways{display:grid;gap:10px;margin:16px 0 0;padding:0;border:0;min-width:0}.mq-ways legend{padding:0;margin:0 0 10px;font-size:17px;font-weight:700}
+.mq-way{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 14px;padding:14px;border:1.5px solid var(--rule);border-radius:var(--br);cursor:pointer;font-size:17px;line-height:1.35}.mq-way:hover{background:var(--bg)}
+.mq-way b{display:block}.mq-way small{display:block;margin-top:2px;font-size:15px;color:var(--muted)}.mq-way:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc);background:var(--bg)}
+.mq-pw{display:grid;gap:12px;margin:14px 0 0;max-width:460px}.mq-pw label{display:grid;gap:6px;font-size:16px;font-weight:600}.mq-pw label small{font-weight:400;font-size:14px;color:var(--muted)}.mq-pw .mq-see{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:400;cursor:pointer}
+.mq-know{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}.mq-know li{padding:8px 14px;background:var(--bg);border-inline-start:5px solid var(--acc);border-radius:var(--br);line-height:1.45;font-size:16px}.mq-know b{display:block;font-size:17px}.mq-know .mq-hard{border-color:var(--red)}
+/* Locked: one blank sheet for each paper, nothing else is known */
+.mq-shut{display:grid;gap:4px 34px;align-items:start}.mq-shut .mq-n{margin:16px 0 0;font-size:24px;font-weight:800;line-height:1.2}.mq-shut .mq-n+p{margin:4px 0 0}
+.mq-pile{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:16px;border-radius:var(--br);background:var(--bg)}.mq-pile i{width:33px;height:44px;border:1.5px solid var(--rule);border-radius:2px;background:linear-gradient(var(--hair),var(--hair)) 6px 10px/13px 3px no-repeat,linear-gradient(var(--hair),var(--hair)) 6px 18px/18px 3px no-repeat,linear-gradient(var(--hair),var(--hair)) 6px 26px/15px 3px no-repeat,var(--face)}
+.mq-lost.plus{margin-top:8px;border:0}.mq-lost p{margin:0 0 10px;max-width:36em}
+/* List: search, kinds, papers */
+.mq-find{position:relative;margin-top:14px}.mq-find input{height:52px;padding-inline:46px 52px;font-size:17px}.mq-find input::-webkit-search-cancel-button{display:none}.mq-find svg{position:absolute;inset-inline-start:13px;top:14px;width:24px;height:24px;pointer-events:none;color:var(--muted)}.mq-find .mq-x{position:absolute;inset-inline-end:4px;top:4px;width:44px;height:44px;border:0;background:none;font-size:22px}
+.mq-kinds{display:flex;gap:8px;margin:0 -16px;padding:12px 16px;overflow-x:auto;scrollbar-width:none;scroll-padding:16px}.mq-kinds::-webkit-scrollbar{display:none}
+.mq-kinds .btn{flex:none;min-height:44px;padding-inline:15px}.mq-kinds .btn span{font-weight:400;font-variant-numeric:tabular-nums}
+.mq-g h3{display:flex;justify-content:space-between;gap:12px;margin:14px 0 0;padding:0 0 7px;font-size:17px;border-bottom:2px solid var(--rule)}.mq-g:first-child h3{margin-top:6px}.mq-g h3 span{font-weight:400;font-variant-numeric:tabular-nums}.mq-gone h3{border-color:var(--red)}.mq-soon h3{border-color:var(--acc)}
+.mq-list{list-style:none;margin:0;padding:0}.mq-list>li{border-bottom:1px solid var(--hair)}
+.mq-row{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;border-inline-start:4px solid transparent;margin-inline:-6px 0}.mq-row:has(.mq-tick input:checked){background:var(--bg);border-color:var(--acc)}
+.mq-tick{display:grid;place-items:center;align-self:stretch;min-height:60px;cursor:pointer}
+.mq-open{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;min-height:60px;padding:9px 6px 9px 4px;border:0;border-radius:6px;background:none;color:inherit;font-size:16px;text-align:start;cursor:pointer}@media(hover:hover){.mq-open:hover{background:var(--bg)}}
+.mq-open b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.mq-open small{display:block;overflow-wrap:anywhere;font-size:14px;line-height:1.35;color:var(--muted)}.mq-open mark{background:var(--mark);color:inherit;border-radius:2px}
+.mq-end{text-align:end;font-size:15px;white-space:nowrap}.mq-end .mq-in{color:var(--ink);font-weight:700}.mq-end .mq-late{color:var(--red);font-weight:700}
+.mq-none{padding:26px 0 10px}.mq-none b{display:block;font-size:20px;line-height:1.3;overflow-wrap:anywhere}.mq-none p{margin:6px 0 0;max-width:36em}.mq-none .acts{margin-top:14px}
+/* One paper being changed */
+.mq-ed{margin:2px 0 14px;padding:4px 14px 14px;border:2px solid var(--acc);border-radius:var(--br)}.mq-ed .fld{grid-template-columns:minmax(0,1fr)}.mq-ed .fld:last-of-type{border:0}html[data-size] .mq-ed .mq-ed-in .fld{grid-template-columns:minmax(0,1fr)}
+.mq-date{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.mq-file{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair)}.mq-file span{flex:1 1 180px;min-width:0;overflow-wrap:anywhere;font-size:15px}.mq-file .lnk,.mq-foot .lnk{min-height:44px}
+/* The bar stays under the thumb, above the site's own bar on a phone */
+.mq-work>.mq-bar{position:sticky;bottom:var(--bb,0px);z-index:12}.mq-bar .mq-said{display:flex;align-items:center;gap:12px;margin:0 0 4px;font-size:16px;font-weight:600}.mq-bar .mq-said span{flex:1;min-width:0}.mq-bar .lnk{min-height:44px;min-width:44px}
+.mq-bar .btn.ghost{background:transparent;color:#fff;border-color:#fff;min-height:48px}.mq-bar .btn.ghost:hover{background:var(--tray2)}
+/* What gets the focus or is new must not end up under the bar, nor under a message above it */
+.mq-work>:not(.run) :is(button,input,select,summary),.mq-ed{scroll-margin:12px 0 calc(var(--bb,0px) + 96px*var(--z,1))}.mq-work:has(>.mq-picked)>:not(.run) :is(button,input,select,summary){scroll-margin-bottom:calc(var(--bb,0px) + 190px*var(--z,1))}.mq-list>li{scroll-margin:12px 0 calc(var(--bb,0px) + 180px*var(--z,1))}
+.mq-foot p{margin:12px 0 0;max-width:44em}.mq-foot .acts{margin-top:12px}.mq-foot .mq-all{color:var(--red)}
+@media(max-width:760px){.mq-picked .acts{gap:8px;flex-wrap:nowrap}.mq-picked .acts .btn{padding-inline:10px;min-height:54px;font-size:15px}.mq-picked .acts .btn:not(.ghost){font-size:17px}.mq-work>.mq-bar{padding-bottom:10px}}
+@media(max-width:379px){.mq-picked .acts{display:grid;grid-template-columns:1fr 1fr}.mq-picked .acts .btn:not(.ghost){grid-column:1/-1}}
+@media(min-width:761px){
+.mq-ways{grid-template-columns:1fr 1fr}.mq-ways legend{grid-column:1/-1}.mq-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px;align-items:start}.mq-two .mq-know{margin-top:16px}
+.mq-shut{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.mq-main{display:grid;grid-template-columns:212px minmax(0,1fr);gap:0 32px;align-items:start}.mq-kinds{position:sticky;top:12px;flex-direction:column;gap:2px;margin:0;padding:14px 0;overflow:visible}.mq-kinds .btn{justify-content:space-between;text-align:start}.mq-kinds .btn:not([aria-pressed=true]){border-color:transparent}.mq-kinds .btn[aria-pressed=true]{padding-inline:13px}
+.mq-g:first-child h3{margin-top:22px}.mq-ed-in{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.mq-ed-in>.mq-wide{grid-column:1/-1}
+.mq-bar .mq-line{display:flex;align-items:center;gap:20px}.mq-bar .mq-line .mq-said{flex:1;margin:0}.mq-bar .mq-line .acts{flex:none}.mq-picked .btn:not(.ghost){min-width:240px}
+}
+@media(forced-colors:active){.mq-row:has(.mq-tick input:checked){border-color:Highlight}.mq-pile i{forced-color-adjust:none}}
+.mq-away{display:none}.mq-busy :is(.btn:not(.st-b),.lnk,.mq-tick,.mq-open){pointer-events:none}.mq-bar .meter:not([hidden]){margin:0 0 10px}.mq-bar .mq-hush{margin:0 0 8px;font-size:var(--t1);line-height:1.35}
+.mq-sug{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin:0 0 10px;padding:6px 14px;background:var(--mark);color:var(--ink);border-radius:var(--br);font-size:16px}.mq-sug .lnk{color:inherit;min-height:44px}
+/* Undo gets the focus here, and the yellow ring cannot be seen on the yellow message */
+body:has(.mq-work) #toast .lnk:focus-visible{outline-color:currentColor}
+/* Show and order, what is said about copies, where words were found */
+.mq-how{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px}.mq-how[hidden]{display:none}.mq-how label{display:grid;gap:3px;min-width:0}.mq-how span{font-size:14px;color:var(--muted)}.mq-how select{width:100%;min-width:0;height:48px;font-size:16px}
+.mq-copy{margin:0 0 -10px}.mq-copy .lnk,.mq-hit .lnk,.mq-old .lnk{min-height:44px}.mq-read{margin:10px 0 0}
+.mq-hit{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin:-4px 0 6px;padding-inline-start:44px;font-size:15px}.mq-hit span{color:var(--muted)}
+.mq-old{padding:10px 0 2px}.mq-old h4{margin:0;font-size:16px}.mq-old ul{list-style:none;margin:0;padding:0}.mq-old li{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;padding:6px 0;border-bottom:1px solid var(--hair);font-size:15px}.mq-old li>span:first-child{flex:1 1 190px;min-width:0;overflow-wrap:anywhere}.mq-old small{display:block;font-size:14px;color:var(--muted)}.mq-olda{display:flex;gap:16px}.mq-old p{margin:6px 0 0}
+/* On a phone the choices say what they are, so their names are only read out and the list starts higher. On a computer all stand in one line. */
+@media(max-width:760px){.mq-how span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mq-how label{position:relative}}
+.mq-main.mq-one{margin-top:14px}
+@media(min-width:761px){.mq-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 12px;align-items:end;margin-top:14px}.mq-tools:has(>.mq-how[hidden]){grid-template-columns:minmax(0,1fr)}.mq-tools>*{margin-top:0}.mq-tools select{height:52px}.mq-main.mq-one{display:block}}
+/* In the questions */
+.mq-warn{padding:12px 14px;border-inline-start:6px solid var(--red);background:var(--bg);border-radius:var(--br);line-height:1.45}.mq-warn b{display:block;font-size:var(--t3);color:var(--red)}.dlg .mq-see{display:flex;align-items:center;gap:12px;min-height:48px;font-size:17px;cursor:pointer}
+.mq-sum{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.mq-sum li{padding:8px 14px;background:var(--bg);border-inline-start:5px solid var(--acc);border-radius:var(--br);line-height:1.4;overflow-wrap:anywhere}.mq-sum b{display:block;font-size:17px}.mq-sum .mq-hard{border-color:var(--red)}
+/* End dates to confirm: one line, then one question at a time */
+.mq-asks{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;margin:8px 0 0;font-size:15px}.mq-asks[hidden]{display:none}.mq-asks .lnk{min-height:44px;font-size:16px}.mq-asks span{color:var(--muted)}
+.mq-askd .fld[hidden]{display:none}.mq-askd p{margin:10px 0 0}.mq-askd .bad:empty{display:none}.mq-askn{font-size:18px;font-weight:700;overflow-wrap:anywhere}.mq-askd .lnk{min-height:44px}
+/* Groups: which one is shown, and the boxes where they are chosen */
+.mq-grp{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;margin-top:10px}.mq-grp[hidden],.mq-ed .fld[hidden]{display:none}.mq-grp label{display:flex;gap:10px;align-items:center;flex:0 1 420px;min-width:0;font-size:16px}.mq-grp select{flex:1;width:100%;min-width:0;height:48px;font-size:16px}.mq-grp p{display:flex;flex-wrap:wrap;gap:0 18px;margin:0}.mq-grp .lnk{min-height:44px}.mq-grp p span{align-self:center;font-size:15px;color:var(--muted)}
+.mq-gs{display:flex;flex-wrap:wrap;gap:0 22px;padding:4px 0;border-bottom:1px solid var(--hair);grid-column:1/-1}.mq-gs:empty{display:none}.mq-gs>b{flex:1 0 100%;padding-top:6px;font-size:16px;font-weight:600}.mq-gs label{display:flex;gap:12px;align-items:center;min-height:44px;min-width:0;font-size:16px;cursor:pointer}.mq-gs bdi,.mq-gl bdi{min-width:0;overflow-wrap:anywhere}
+.mq-gl{max-height:min(38vh,320px);overflow:auto;margin-top:8px;border-block:2px solid var(--hair);padding-inline:4px}.mq-gl .mq-see{border-bottom:1px solid var(--hair)}.mq-gl .mq-see:last-child{border:0}.mq-gl small{display:block;font-size:14px;color:var(--muted)}.mq-gl :focus-visible{outline-offset:-3px}.dlg .mq-see input,.mq-gs input{flex:none}
+.mq-foot .mq-when{max-width:44em;margin-top:8px;border-block:1px solid var(--hair)}
+@media(max-width:760px){.mq-grp label{flex-basis:100%}.mq-grp p{column-gap:14px}.mq-grp p span,.mq-in1 .mq-kinds{display:none}}
+@media(min-width:761px){.mq-when select{max-width:420px}}
+html .mq-work .mq-g h3{overflow-wrap:anywhere}.mq-g h3 span{flex:none}.mq-bar .mq-said{flex-wrap:wrap;gap:0 12px}.mq-bar .mq-said span{flex:1 1 calc(110px*var(--z,1))}

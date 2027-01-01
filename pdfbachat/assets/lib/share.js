@@ -29,7 +29,7 @@ const share = { mount(root) {
   const wire = el("section.step", {}, el("h2", {}, "1. Connect"), state), con = connector({ what: "your files", onopen: (ch, o) => {
     link = { ch, ...o }; say = talker(ch, hear); ch.addEventListener("message", (e) => typeof e.data !== "string" && piece(e.data));
     con.box.hidden = true; state.replaceChildren(el("b.good", {}, "Connected. "), "Both of you can send files now. ", button("Disconnect", () => link?.close())); for (const f of out.values()) if (f.st === "wait") tell(f); draw();
-  }, onclose: () => { link = null; say = null; cur = null; for (const m of [out, inn]) for (const f of m.values()) if (!/^(done|bad|stop)$/.test(f.st)) f.st = m === out ? "wait" : "lost"; con.box.hidden = false; con.idle(); state.textContent = "Disconnected. Files that arrived are still here. To go on, connect again."; draw(); } });
+  }, onclose: () => { link = null; say = null; cur = null; for (const m of [out, inn]) for (const f of m.values()) if (!/^(done|bad|stop)$/.test(f.st)) { f.st = m === out ? "wait" : "lost"; if (m === inn) f.parts = f.few = null; } con.box.hidden = false; con.idle(); state.textContent = "Disconnected. Files that arrived are still here. To go on, connect again."; draw(); } });
   wire.append(con.box);
   root.append(el("div.plate.work", {}, wire, el("section.step", {}, el("h2", {}, "2. Send"), dz.box, sent), el("section.step", {}, el("h2", {}, "3. Receive"), el("div.fld.ck", {}, el("label", { for: (auto.id = "a" + uid()) }, "Accept every file from this person", el("small", {}, "Off: you choose for each file.")), auto), none, got),
     el("p.small", {}, "Both pages must stay open and awake until a file is finished. Received files are kept by the browser until you save them, so very large files need free memory or disk space. Each file is checked with SHA-256 after it arrives.")));
@@ -38,7 +38,7 @@ const share = { mount(root) {
   function offer(file) { const f = { id: uid() + uid(), file, name: file.name, size: file.size, st: "wait", p: 0 }; out.set(f.id, f); if (say) tell(f); draw(); }
   function hear(m) {
     if (!m || typeof m !== "object") return; const o = out.get(m.id), i = inn.get(m.id);
-    if (m.t === "offer" && typeof m.id === "string" && m.size >= 0 && inn.size < 2000) { const f = { id: m.id, name: String(m.name || "file").replace(/[\\/\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g, "_").slice(0, 200), size: +m.size, type: String(m.type || ""), st: "ask", p: 0 }; if (i?.st === "done") return void say({ t: "have", id: m.id }); inn.set(m.id, f); if (auto.checked) accept(f); else toast(`“${f.name}” is waiting for you.`); draw(); }
+    if (m.t === "offer" && typeof m.id === "string" && m.size >= 0 && inn.size < 2000) { const f = { id: m.id, name: String(m.name || "file").replace(/[\\/\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g, "_").replace(/^(.{170}).*(.{30})$/su, "$1$2"), size: +m.size, type: String(m.type || ""), st: "ask", p: 0 }; if (i?.st === "done") return void say({ t: "have", id: m.id }); inn.set(m.id, f); if (auto.checked) accept(f); else toast(`“${f.name}” is waiting for you.`); draw(); }
     else if (m.t === "get" && o && o.st === "wait") { o.st = "queue"; q = q.then(() => send(o)); draw(); }
     else if (m.t === "no" && o) { o.st = "stop"; o.why = "They did not want this file"; draw(); }
     else if (m.t === "stop") { for (const f of [o, i]) if (f && f.st !== "done") { f.st = "stop"; f.parts = null; if (cur === f) cur = null; } draw(); }

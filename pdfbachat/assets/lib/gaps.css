@@ -1,0 +1,8 @@
+/* "Is a page missing?": the sentence, the places to look at and what was done (gaps.js) */
+.gap-res p{margin:10px 0 0;line-height:1.4}.gap-res h2:focus{outline:0}.gap-res .gap-say{margin:14px 0 0;font-size:var(--t5);line-height:1.22;font-weight:800;overflow-wrap:anywhere}.gap-res .gap-ok{color:var(--green)}
+.gap-card{margin-top:18px;padding:0 0 18px;border-bottom:1px solid var(--hair)}.gap-card .gap-say{margin-top:0;color:var(--red)}.gap-ask .gap-say{color:inherit}.gap-card p:not(.gap-say){margin-top:5px}
+.gap-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.gap-acts .btn{min-height:48px;height:auto;padding-block:8px}
+.gap-done{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--bg);border:0;border-inline-start:4px solid var(--green);border-radius:var(--br)}.gap-card.gap-done p{margin:0;font-weight:600;flex:1 1 200px;overflow-wrap:anywhere}.gap-done .btn{min-height:var(--h2)}.gap-done:focus{outline:3px solid var(--focus)}
+.gap-un{min-height:var(--h2);margin-top:8px}.gap-res .acts .btn{min-height:var(--h2)}.gap-type p{margin:6px 0}.gap-type>div{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.gap-type .fld,html[data-size] .gap-type.gap-type .fld{flex:1 1 150px;display:block;border:0;padding:0}.gap-type label{display:block;font-weight:600;margin-bottom:4px}.gap-type input{width:100%;min-height:48px;font-size:18px}.gap-type .btn{min-height:48px;flex:1 1 auto}
+.gap-print{position:fixed;width:1px;height:1px;border:0;opacity:0;pointer-events:none;inset-inline-start:0;bottom:0}
+@media(min-width:900px){.gap-res .gap-say{font-size:28px}.gap-card .gap-say{font-size:24px}}

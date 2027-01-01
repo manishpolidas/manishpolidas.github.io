@@ -1,0 +1,21 @@
+/* Page pictures inside a result (look.js, places kept by ui.js): one row on a phone, left of the buttons on a wide screen. Sizes are fixed from the start, so nothing moves when the pictures come. */
+.lo{--w:100px;--g:6px;--h:300px;margin:16px 0 0}.lo>select{width:100%;margin:0 0 10px;text-overflow:ellipsis}.lo-say{margin:0 0 8px;font-weight:700;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.lo-row{display:flex;gap:var(--g)}
+.lo-t{flex:none;width:min(var(--w),(100% - 2*var(--g))/3);padding:0;border:0;background:none;color:inherit;font:inherit;font-size:14px;line-height:1.3;text-align:start;cursor:pointer;border-radius:4px}.lo-t :is(b,i){display:block;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lo-t b{margin-top:6px;font-weight:700}.lo-t i{color:var(--muted)}
+.lo-p{display:grid;place-items:center;overflow:hidden;aspect-ratio:var(--r,.707);background:var(--bg);box-shadow:0 0 0 1px var(--rule)}.lo-t:hover .lo-p{box-shadow:0 0 0 3px var(--acc)}
+.lo.one .lo-t:only-child{width:min(100%,var(--h)*var(--r,.707))}
+.lo-c{position:relative;display:block;background:#fff}.lo-c canvas{display:block;width:100%;height:auto}
+.lo .lnk{min-height:44px}.lo-no{margin:0 0 10px;font-weight:600}.lo-row:has(.lo-no,>.btn){display:block}
+/* On a picture of paper, so the same in light and dark. */
+.lo-ring{position:absolute;box-sizing:content-box;padding:4px;margin:-7px;border:3px solid #FFD23F;border-radius:8px;outline:2px solid #0D1B5E;opacity:1;pointer-events:none}.lo-ring.on{animation:lo-ring 1.6s forwards}
+@keyframes lo-ring{0%,63%{opacity:1}100%{opacity:0}}@media(prefers-reduced-motion:reduce){.lo-ring.on{animation-timing-function:step-end}}
+@media(min-width:900px){.lo{--w:160px;--g:12px;--h:340px;float:left;width:504px;margin:14px 28px 0 0}.verdict+.lo{margin-top:0}.lo.one,.lo.shut{width:auto}.lo.one .lo-t:only-child{width:min(480px,var(--h)*var(--r,.707))}.lo~.outs{display:flow-root}}
+/* Large view */
+.lo-d{border:0;padding:0;color:var(--ink);flex-direction:column;overflow:hidden;width:min(980px,calc(100vw - 48px));max-width:none;height:calc(100dvh - 48px);max-height:none;margin:auto}.lo-d[open]{display:flex}.lo-d::backdrop{background:rgba(5,10,45,.65)}
+.lo-top{flex:none;display:flex;align-items:center;gap:12px;padding:12px 12px 10px 20px}.lo-top h2{flex:1;font-size:20px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.lo-top .ib{min-width:44px;min-height:44px}
+.lo-hold{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px;background:var(--bg);display:grid}.lo-hold:focus-visible{outline-offset:-3px}.lo-hold>*{margin:auto}.lo-hold .lo-c{box-shadow:0 0 0 1px var(--rule)}
+.lo-foot{flex:none;padding:10px 20px calc(12px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}.lo-foot .acts{margin:0}.lo-foot .btn{min-height:44px}.lo-nav{display:flex;align-items:center;gap:10px}.lo-nav label{display:flex;align-items:center;gap:6px;white-space:nowrap}.lo-nav input{flex:none;width:76px;min-height:44px;padding:4px 8px;text-align:center}
+@media(max-width:899px){.lo-d{width:100%;height:calc(100dvh - 24px);margin:auto 0 0;border-radius:16px 16px 0 0;box-shadow:none}.lo-foot{padding-inline:16px}.lo-nav{flex:1 1 100%;gap:6px;justify-content:space-between}.lo-nav .btn{flex:none;padding-inline:12px}.lo-nav input{width:62px;padding:4px 2px}.lo-foot .acts{flex:1;flex-wrap:nowrap}.lo-foot .acts .btn{flex:1;padding-inline:8px}}
+/* A result from before the last change (ui.js), and what redacting left readable */
+.verdict.old{background:none;color:var(--ink);border-bottom:2px solid var(--rule)}.verdict.old b{font-size:22px}
+.rd-warn{border-inline-start:6px solid var(--red);padding:4px 0 4px 14px;margin:0 0 14px;font-size:17px;font-weight:700}.rd-warn .acts{margin:8px 0 0}

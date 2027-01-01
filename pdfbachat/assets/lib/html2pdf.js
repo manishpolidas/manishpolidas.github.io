@@ -1,9 +1,10 @@
 // HTML to PDF: the browser lays the page out in a sealed iframe, then the result is walked and redrawn as real PDF text, lines and pictures.
-import { L, FAM, stdFont, savePdf, drawLine, measure, embedPic, loadImage, tick, UserError } from "./core.js";
+import { grouped, unseenCode, unseenFont } from "./unseen.js";
+import { gather, note as tagsOf, noteOf, speak, lend } from "./tags.js";
+import { L, gc, FAM, hasRtl, startsRtl, paperHere, undirected, stdFont, savePdf, drawLine, measure, embedPic, loadImage, tick, UserError } from "./core.js";
 
-const PX = 0.75, EPS = 0.6;
+const PX = 0.75, EPS = 0.6, FLIP = { "(": ")", ")": "(", "[": "]", "]": "[", "{": "}", "}": "{", "<": ">", ">": "<", "«": "»", "»": "«", "‹": "›", "›": "‹" };
 const f2 = (v) => String(Math.round(v * 100) / 100), f4 = (v) => String(Math.round(v * 1e4) / 1e4);
-const hex16 = (s) => { let h = "FEFF"; for (let i = 0; i < s.length; i++) h += s.charCodeAt(i).toString(16).padStart(4, "0"); return `<${h}>`; };
 export const DOC_CSS = `body{font:11pt/1.45 ${FAM.sans[4]};color:#111}h1,h2,h3,h4,h5,h6{line-height:1.2;margin:1.1em 0 .4em}h1{font-size:22pt}h2{font-size:16pt}h3{font-size:13pt}h4,h5,h6{font-size:11pt}
 p,ul,ol,dl,blockquote,pre,table,figure{margin:0 0 .75em}ul,ol{padding-left:1.8em}li{margin:.15em 0}li>ul,li>ol{margin:0}a{color:#0b4fa8}img{height:auto}
 table{border-collapse:collapse;max-width:100%}td,th{border:1px solid #999;padding:4px 7px;vertical-align:top;overflow-wrap:anywhere;text-align:start}th{background:#f0eee8;font-weight:bold}
@@ -24,6 +25,11 @@ export function sealed(html, css = "", last = "") {
   a.textContent = "html,body{margin:0;padding:0}img{max-width:100%}" + css; z.textContent = last;
   d.head.prepend(m, a); d.head.append(z);
   return "<!DOCTYPE html>" + d.documentElement.outerHTML;
+}
+/** True for a web page that is empty until its scripts have run. A plea to switch scripts on does not count. */
+export function byScripts(html) {
+  const d = new DOMParser().parseFromString(String(html), "text/html"); if (!d.querySelector("script")) return false;
+  for (const n of d.querySelectorAll("script,noscript,style,template")) n.remove(); return !d.body.textContent.trim() && !d.body.querySelector("img,svg,hr,table,input,textarea,select,button");
 }
 export async function sealedFrame(html, w, h) {
   const f = document.createElement("iframe");
@@ -74,7 +80,7 @@ async function urlBytes(u) {
   if (u.startsWith("data:")) {
     const i = u.indexOf(","), body = u.slice(i + 1);
     if (/;base64/i.test(u.slice(0, i))) return Uint8Array.from(atob(decodeURIComponent(body).replace(/\s/g, "")), (c) => c.charCodeAt(0));
-    return new TextEncoder().encode(decodeURIComponent(body));
+    return new TextEncoder().encode(decodeURIComponent(body.replace(/%(?![\da-f]{2})/gi, "%25")).trimStart());
   }
   return new Uint8Array(await (await fetch(u)).arrayBuffer());
 }
@@ -160,52 +166,59 @@ function gradient(s, w, h) {
   return c;
 }
 
+/** The part of a line of letters that is above the base line, 0..1. */
+const ascent = (g, css) => { g.font = css; const m = g.measureText("x"); return m.fontBoundingBoxAscent / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) || 0.8; };
+
 /* ---------- Layout -> drawing operations ---------- */
 const DOCS = new WeakMap();
 async function kit(doc) {
   let k = DOCS.get(doc); if (k) return k;
-  const P = await L.lib(); k = { P, fonts: {}, pics: new Map(), n: 0 };
+  const P = (gc.P = await L.lib()); k = { P, fonts: {}, pics: new Map(), n: 0, text: "", lang: "" };
   for (const fam in FAM) for (let i = 0; i < 4; i++) {
     const w = new Map();
     k.fonts[fam + i] = { name: "F" + fam[0] + (fam === "serif" ? "r" : "") + i, get: () => stdFont(doc, fam, i & 1, i & 2), w };
   }
-  k.later = []; k.set = new Set((await stdFont(doc, "sans")).getCharacterSet());
+  k.later = []; k.unseen = { name: "Unseen", f: null }; k.set = new Set((await stdFont(doc, "sans")).getCharacterSet());
   DOCS.set(doc, k); return k;
 }
 
 /**
  * Lay html out and append it to doc as pages. o: {size:[w,h] pt, margin: pt | [top,right,bottom,left], css, width: layout width in CSS px,
- * scale, fit: shrink when wider than the page (default true), progress, stats:{missing}}
+ * scale, fit: shrink when wider than the page (default true), progress, stats:{missing}, grid: text on lines at a fixed distance, see gridOf, lang: the language when it is known, labels: that of our own words in it, taken when the text does not tell}
  */
 export async function addHtml(doc, html, o = {}) {
   const [PW, PH] = o.size || [595.28, 841.89], mg = Array.isArray(o.margin) ? [...o.margin] : Array(4).fill(o.margin ?? 42), prog = o.progress || (() => {});
   const cw = PW - mg[1] - mg[3];
   if (cw < 30 || PH - mg[0] - mg[2] < 30) throw new UserError("The margins leave no room on the page. Use a smaller margin.");
-  const K = await kit(doc), stats = o.stats || {}, bands = {};
+  const K = await kit(doc), stats = o.stats || {}, bands = {}, G = o.grid ? gridOf(o) : null;
   for (const w of ["header", "footer"]) for (const p of ["all", "first"]) if (o[w] && o[w][p] !== undefined) {
     if (!o[w][p]) { bands[w + p] = null; continue; }
     const b = (bands[w + p] = await band(doc, K, o[w][p], cw / PX, o.css)); b.x = mg[3]; b.y = w === "header" ? o.header.at : PH - o.footer.at - b.h * PX;
     if (b.h * PX > PH * 0.4) { delete bands[w + p]; continue; }
+    if (G && (w === "header" ? o.header.at + b.h * PX + 4 > mg[0] : o.footer.at + b.h * PX + 4 > mg[2])) throw new UserError(w === "header" ? "The heading line does not fit in the top margin. Make the line shorter or the margin larger." : "The line at the foot does not fit in the bottom margin.");
     if (w === "header") mg[0] = Math.max(mg[0], o.header.at + b.h * PX + 4); else mg[2] = Math.max(mg[2], o.footer.at + b.h * PX + 4);
   }
   const chh = PH - mg[0] - mg[2];
   let k = PX * (o.scale || 1); if (o.width) k = cw / o.width;
-  let W = cw / k, H = chh / k;
+  if (G) { G.N = Math.max(8, Math.round((G.pitch / PX) * 4) / 4); k = G.pitch / G.N; G.k = k; } // quarters of a pixel are exact in every browser, so lines do not drift
+  let W = cw / k, H = G ? G.lines * G.N : chh / k;
   prog(0.02, "Laying out");
   const frame = await sealedFrame(sealed(html, o.css, "*{hyphens:manual!important;animation:none!important;transition:none!important}"), W, H);
   try {
     const win = frame.contentWindow, idoc = frame.contentDocument, body = idoc.body, root = idoc.documentElement;
     const imgs = await settle(idoc, win, stats);
     const fixImg = () => { for (const i of imgs) if (i.offsetHeight > H) { i.style.setProperty("max-height", H - 1 + "px", "important"); i.style.setProperty("object-fit", "contain"); } };
-    if (o.fit !== false && root.scrollWidth > W + 1) {
+    if (G) toGrid(idoc, win, G, W); else if (o.fit !== false && root.scrollWidth > W + 1) {
       const want = Math.min(root.scrollWidth, W * 5); k *= W / want; W = want; H = chh / k;
       frame.style.width = W + "px"; frame.style.height = H + "px";
     }
-    fixImg();
-    const r = await collect(idoc, win, body, root, K, H, prog);
-    const pages = paginate(r, H);
-    await resolvePics(doc, K, idoc, r.pics, prog);
-    await emit(doc, K, r, pages, { k, PW, PH, mg, W, H, prog, bands });
+    if (!G) fixImg();
+    const r = await collect(idoc, win, body, root, K, H, prog, G); if (K.text.length < 30000) K.text += body.innerText + "\n"; K.ours ||= o.labels; K.lang ||= o.lang || root.lang || idoc.querySelector("body>[lang]")?.lang || "";
+    const pages = G ? gridPages(r, G) : paginate(r, H);
+    if (G) { mg[0] -= G.t0 * k; stats.lines = G.lines; stats.pages = pages.length; } // the letters of the first line start at the margin, not the space above them
+    await resolvePics(doc, K, idoc, r.pics, prog); if (K.unseen.f) { inLines(K, r.ops); stats.unseen = true; }
+    r.tags = K.untagged ? null : sorted(r.ops, gather(win, doc)); if (!r.tags) K.untagged = true;
+    await emit(doc, K, r, pages, { k, PW, PH, mg, W, H, prog, bands, G });
   } finally { frame.remove(); }
   return doc;
 }
@@ -217,10 +230,10 @@ async function settle(idoc, win, stats) {
   for (const i of imgs) if (!i.naturalWidth) { stats.missing = (stats.missing || 0) + 1; if (!i.alt) i.style.display = "none"; }
   await Promise.race([idoc.fonts?.ready, new Promise((r) => setTimeout(r, 3000))]);
   pseudo(idoc, win);
-  for (const e of [idoc.documentElement, ...idoc.querySelectorAll("body,body *")]) {
-    const fam = win.getComputedStyle(e).fontFamily, up = e.parentElement?.famWas; e.famWas = fam;
-    if (fam !== up && !ICON.test(fam) && e.style) e.style.setProperty("font-family", `${FAM[family(fam)][4].replace(/,[^,]*$/, "")}, ${fam}`, "important");
-  }
+  // All fonts are read before the first is changed: a change makes the browser work out the whole page again.
+  const all = [idoc.documentElement, ...idoc.querySelectorAll("body,body *")], own = []; let t0 = performance.now();
+  for (const e of all) { const fam = win.getComputedStyle(e).fontFamily, up = e.parentElement?.famWas; e.famWas = fam; if (fam !== up && !ICON.test(fam) && e.style) own.push([e, fam]); if (performance.now() - t0 > 100) { await tick(); t0 = performance.now(); } }
+  for (const [e, fam] of own) e.style.setProperty("font-family", `${FAM[family(fam)][4].replace(/,[^,]*$/, "")}, ${fam}`, "important");
   return imgs;
 }
 /** A page header or footer: laid out once, drawn on every page by finish(). */
@@ -228,7 +241,7 @@ async function band(doc, K, html, W, css) {
   const f = await sealedFrame(sealed(html, css), W, 600);
   try {
     const d = f.contentDocument, win = f.contentWindow; await settle(d, win, {});
-    const r = await collect(d, win, d.body, d.documentElement, K, 600, () => {}); await resolvePics(doc, K, d, r.pics, () => {});
+    const r = await collect(d, win, d.body, d.documentElement, K, 600, () => {}); await resolvePics(doc, K, d, r.pics, () => {}); if (K.unseen.f) inLines(K, r.ops);
     return { r, h: Math.max(d.body.scrollHeight, d.body.getBoundingClientRect().height) };
   } finally { f.remove(); }
 }
@@ -250,17 +263,17 @@ function pseudo(d, win) {
   for (const [e, w, s] of add) w === "before" ? e.prepend(s) : e.append(s);
 }
 
-async function collect(idoc, win, body, root, K, H, prog) {
+async function collect(idoc, win, body, root, K, H, prog, G) {
   const res = { ops: [], atoms: [], forced: [], tables: [], links: [], ids: new Map(), pics: new Map(), bg: null };
   const range = idoc.createRange(), g = idoc.createElement("canvas").getContext("2d"), asc = new Map();
-  let t0 = performance.now(), done = 0, keep = null, run = null, zUsed = false;
+  let t0 = performance.now(), done = 0, keep = null, run = null, here = null, who = null, count = 0, zUsed = false;
   const total = idoc.querySelectorAll("body *").length || 1;
   const atom = (a, b) => { const l = res.atoms[res.atoms.length - 1]; if (!l || l[0] !== a || l[1] !== b) res.atoms.push([a, b]); if (keep && a >= keep.b - EPS) { res.atoms.push([keep.a, b]); keep = null; } };
-  const push = (c, op) => { op.z = c.z; op.al = (op.al ?? 1) * c.al; if (!op.al) return op; if (c.clip) { const [x0, y0, x1, y1] = c.clip; if (op.b <= y0 || op.a >= y1 || op.x1 <= x0 || op.x0 >= x1) return op; if (op.a < y0 - 1 || op.b > y1 + 1 || op.x0 < x0 - 1 || op.x1 > x1 + 1) op.clip = c.clip; op.a = Math.max(op.a, y0); op.b = Math.min(op.b, y1); } op.th = c.th; c.ops.push(op); return op; };
+  const push = (c, op) => { op.z = c.z; op.al = (op.al ?? 1) * c.al; if (!op.al) return op; if (c.clip) { const [x0, y0, x1, y1] = c.clip; if (op.b <= y0 || op.a >= y1 || op.x1 <= x0 || op.x0 >= x1) return op; if (op.a < y0 - 1 || op.b > y1 + 1 || op.x0 < x0 - 1 || op.x1 > x1 + 1) op.clip = c.clip; op.a = Math.max(op.a, y0); op.b = Math.min(op.b, y1); } op.th = c.th; op.who = who || (op.from ? { el: op.from.parentElement } : null); op.q = count++; c.ops.push(op); return op; };
   const box = (c, x, y, w, h, fill, r) => push(c, { a: y, b: y + h, x0: x, x1: x + w, al: fill[3], d: (oy) => rgb(fill, "rg") + (r ? roundPath(x, y - oy, w, h, r) : `${f2(x)} ${f2(y - oy)} ${f2(w)} ${f2(h)} re `) + "f\n" });
   const line = (c, x1, y1, x2, y2, w, col, style, edge) => {
     const dash = style === "dashed" ? `[${f2(w * 3)} ${f2(w * 2)}] 0 d ` : style === "dotted" ? `[0 ${f2(w * 2)}] 0 d 1 J ` : "", one = (dx, dy, lw) => (oy) => `q ${rgb(col, "RG")}${f2(lw)} w ${dash}${f2(x1 + dx)} ${f2(y1 + dy - oy)} m ${f2(x2 + dx)} ${f2(y2 + dy - oy)} l S Q\n`;
-    const o = { a: Math.min(y1, y2) - (y1 === y2 ? w / 2 : 0), b: Math.max(y1, y2) + (y1 === y2 ? w / 2 : 0), x0: Math.min(x1, x2) - w / 2, x1: Math.max(x1, x2) + w / 2, al: col[3], edge };
+    const o = { hy: y1 === y2 ? y1 : null, a: Math.min(y1, y2) - (y1 === y2 ? w / 2 : 0), b: Math.max(y1, y2) + (y1 === y2 ? w / 2 : 0), x0: Math.min(x1, x2) - w / 2, x1: Math.max(x1, x2) + w / 2, al: col[3], edge };
     if (style === "double" && w >= 3) { const q = w / 3, v = x1 === x2; for (const s of [-q, q]) push(c, { ...o, d: one(v ? s : 0, v ? 0 : s, q) }); } else push(c, { ...o, d: one(0, 0, w) });
   };
   function borders(c, cs, x, y, w, h, collapse, first = true, last = true) {
@@ -282,21 +295,21 @@ async function collect(idoc, win, body, root, K, H, prog) {
 
   function styleOf(cs) {
     const b = +cs.fontWeight >= 600, i = cs.fontStyle !== "normal", size = parseFloat(cs.fontSize), css = `${i ? "italic " : ""}${cs.fontWeight} ${size}px ${cs.fontFamily}`;
-    let a = asc.get(css); if (a == null) { g.font = css; const m = g.measureText("x"); asc.set(css, (a = m.fontBoundingBoxAscent / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) || 0.8)); }
-    return { font: K.fonts[family(cs.fontFamily) + ((b ? 1 : 0) + (i ? 2 : 0))], size, css, asc: a, col: color(cs.color), cs: cs.color, tt: cs.textTransform, ls: parseFloat(cs.letterSpacing) || 0 };
+    let a = asc.get(css); if (a == null) asc.set(css, (a = ascent(g, css)));
+    return { font: K.fonts[family(cs.fontFamily) + ((b ? 1 : 0) + (i ? 2 : 0))], size, css, asc: a, col: color(cs.color), cs: cs.color, tt: cs.textTransform, ls: parseFloat(cs.letterSpacing) || 0, rtl: (res.rtl ??= hasRtl(body.textContent)) };
   }
-  const deco = (c, o) => { for (const d of c.deco) for (const [k, at] of [["underline", 0.11], ["line-through", -0.28], ["overline", -0.85]]) if (d.l.includes(k)) { const w = Math.max(0.6, o.st.size * 0.055), y = o.y + o.st.size * at; line(c, o.x, y, o.x2, y, w, d.c, "solid"); } };
+  const deco = (c, o) => { const was = who; who = { art: true }; for (const d of c.deco) for (const [k, at] of [["underline", 0.11], ["line-through", -0.28], ["overline", -0.85]]) if (d.l.includes(k)) { const w = Math.max(0.6, o.st.size * 0.055), y = o.y + o.st.size * at; line(c, o.x, y, o.x2, y, w, d.c, "solid"); } who = was; };
   function flush() { if (run) { if (run.c.deco.length) deco(run.c, run); run = null; } }
   function word(c, st, s, x, y, w, top, bot) {
     if (run && run.st === st && run.c === c && Math.abs(run.y - y) < 0.4 && x >= run.x2 - 1.5 && x - run.x2 < st.size * 4) { run.words.push({ s, x, w, pg: c.pg }); run.x2 = x + w; run.op.x1 = Math.max(run.op.x1, x + w); if (c.clip && x + w > c.clip[2] + 1) run.op.clip = c.clip; return; }
     flush();
     const words = [{ s, x, w, pg: c.pg }]; run = { st, c, x, x2: x + w, y, words };
     atom(top, bot);
-    run.op = push(c, { a: top, b: bot, x0: x, x1: x + w, al: st.col[3], c: true, text: true, font: st.font, d: (oy) => textOp(st, words, x, y - oy) });
+    run.op = push(c, { a: top, b: bot, x0: x, x1: x + w, al: st.col[3], c: true, text: true, tot: c.pg === "2" && !c.grp, y, from: here, font: st.font, d: (oy) => textOp(st, words, x, y - oy) });
   }
   function textOp(st, words, x0, y) {
     const F = st.font, adv = (s) => { let t = 0; for (const ch of s) { let w = F.w.get(ch); if (w == null) F.w.set(ch, (w = F.f.widthOfTextAtSize(ch, 1000) / 1000)); t += w * st.size + st.ls; } return t; };
-    const num = (w) => (w.pg === "1" ? K.page : w.pg === "2" ? K.total : K.pageOf?.(w.pg.slice(1)) ?? "") + (w.s.endsWith(" ") ? " " : "");
+    const num = (w) => (w.pg === "1" ? K.page : w.pg === "2" ? (K.total ?? "") : K.pageOf?.(w.pg.slice(1)) ?? "") + (w.s.endsWith(" ") ? " " : "");
     let nat = 0, real = 0; for (const w of words) { w.n = adv(w.s.trimEnd()); nat += w.n; real += w.w; }
     const r = nat ? real / nat : 1, th = Math.abs(r - 1) < 0.02 ? 1 : Math.min(2, Math.max(0.5, r));
     let pos = 0, s = "", buf = "";
@@ -308,11 +321,22 @@ async function collect(idoc, win, body, root, K, H, prog) {
     if (buf) s += F.f.encodeText(buf).toString();
     return `BT /${F.name} ${f2(st.size)} Tf ${rgb(st.col, "rg")}${th !== 1 ? f2(th * 100) + " Tz " : ""}${st.ls ? f2(st.ls) + " Tc " : ""}1 0 0 -1 ${f2(x0)} ${f2(y)} Tm [${s}] TJ ${th !== 1 ? "100 Tz " : ""}${st.ls ? "0 Tc " : ""}ET\n`;
   }
+  /** Letters the built-in fonts lack: a picture, and the same words over it unseen. */
   function textPic(c, st, s, x, y, w, top, bot) {
-    const key = `t|${s}|${st.css}|${st.cs}|${st.ls}`, z = st.size, F = K.fonts.sans0; atom(top, bot); flush();
+    const key = `t|${s}|${st.css}|${st.cs}|${st.ls}`, z = st.size; atom(top, bot); flush();
     if (!res.pics.has(key)) res.pics.set(key, { text: s, st });
-    push(c, { a: top, b: bot, x0: x, x1: x + w, pic: key, font: F, c: true, text: true, d(oy) { const p = K.pics.get(key); if (!p) return ""; return `/Span <</ActualText ${hex16(s)}>> BDC q ${f2(p.w)} 0 0 ${f2(-p.h)} ${f2(x - p.dx)} ${f2(y - p.dy + p.h - oy)} cm /${p.name} Do Q BT 3 Tr /${F.name} ${f2(z)} Tf ${f2((w / (z * 0.556)) * 100)} Tz 1 0 0 -1 ${f2(x)} ${f2(y - oy)} Tm (x) Tj 0 Tr 100 Tz ET EMC\n`; } });
+    push(c, { a: top, b: bot, x0: x, x1: x + w, pic: key, c: true, text: true, y, from: here, words: s, em: z, d(oy) { const p = K.pics.get(key); if (!p) return ""; return `q ${f2(p.w)} 0 0 ${f2(-p.h)} ${f2(x - p.dx)} ${f2(y - p.dy + p.h - oy)} cm /${p.name} Do Q\n`; } });
     for (const d of c.deco) deco(c, { st, y, x, x2: x + w });
+  }
+  /** Signs in a line of Arabic or Hebrew. Each is put where the browser put it, and a bracket is turned round when the line runs to the left there. */
+  function turned(c, st, n, p, tail) {
+    const at = (i) => { if (i < 0 || i >= n.length) return null; range.setStart(n, i); range.setEnd(n, i + 1); const r = range.getClientRects(); return r[r.length - 1]; }, l = [], back = n.parentElement && win.getComputedStyle(n.parentElement).direction === "rtl";
+    for (let i = p.i; i < p.j; i++) {
+      const r = at(i), ch = SUB[n.data[i]] ?? n.data[i]; if (!r || !r.width || ZW.test(ch)) continue; const near = (q) => q && q.width && Math.abs(q.top - r.top) < 2, a = at(i + 1), b = at(i - 1), meet = (p, q) => near(p) && near(q) && Math.abs(p.right - q.left) < 0.6, left = meet(r, b) || meet(a, r) ? true : meet(b, r) || meet(r, a) ? false : near(a) || near(b) ? (near(a) && a.left < r.left - 0.1) || (near(b) && b.left > r.left + 0.1) : back;
+      l.push({ s: (left && FLIP[ch]) || (K.set.has(ch.codePointAt(0)) ? ch : "?"), r });
+    }
+    l.sort((a, b) => a.r.left - b.r.left); const g = []; for (const q of l) { const z = g[g.length - 1]; if (z && q.r.left - z.x2 < 0.5) { z.s += q.s; z.x2 = q.r.right; } else g.push({ s: q.s, x: q.r.left, x2: q.r.right, r: q.r }); }
+    g.forEach((q, i) => { flush(); word(c, st, q.s + (i === g.length - 1 ? tail : ""), q.x, q.r.top + q.r.height * st.asc, q.x2 - q.x, q.r.top, q.r.bottom); });
   }
   /** One piece on one line, split where the built-in fonts lack a letter. */
   function piece(c, st, n, i, j, rect, sp) {
@@ -323,12 +347,13 @@ async function collect(idoc, win, body, root, K, H, prog) {
       let s = n.data.slice(p.i, p.j);
       if (st.tt !== "none") s = st.tt === "uppercase" ? s.toUpperCase() : st.tt === "lowercase" ? s.toLowerCase() : st.tt === "capitalize" ? s.replace(/^\P{L}*\p{L}/u, (t) => t.toUpperCase()) : s;
       const y = r.top + r.height * st.asc, tail = m === parts.length - 1 ? sp : "";
+      if (p.ok && st.rtl && /[^\p{L}\p{N}]/u.test(s)) return turned(c, st, n, p, tail);
       if (p.ok) { s = [...s].map((x) => SUB[x] ?? (ZW.test(x) ? "" : x)).join("").replace(/./gu, (x) => (K.set.has(x.codePointAt(0)) ? x : "?")); if (s) word(c, st, s + tail, r.left, y, r.width, r.top, r.bottom); }
       else textPic(c, st, s, r.left, y, r.width, r.top, r.bottom);
     });
   }
   function text(n, c, st) {
-    const s = n.data, re = /[^\s]+/g; let m;
+    const s = n.data, re = /[^\s]+/g; let m; here = n;
     if (/^\s/.test(s) && run) { const w = run.words[run.words.length - 1]; if (!w.s.endsWith(" ")) w.s += " "; }
     while ((m = re.exec(s))) {
       const i = m.index, j = i + m[0].length, sp = j < s.length ? " " : "";
@@ -336,7 +361,7 @@ async function collect(idoc, win, body, root, K, H, prog) {
       const rs = range.getClientRects(); if (!rs.length) continue;
       if (rs.length === 1 || Math.abs(rs[0].top - rs[rs.length - 1].top) < 1) { const r = rs.length === 1 ? rs[0] : range.getBoundingClientRect(); if (r.width > 0 && r.height > 0) piece(c, st, n, i, j, r, sp); continue; }
       let a = i, top = null, p = i, box = null;
-      const end = (b) => { if (box && b > a) piece(c, st, n, a, b, box, b === j ? sp : ""); };
+      const end = (b) => { if (box && b > a) piece(c, st, n, a, b, box, b === j ? sp : s[b - 1] === "\u00ad" ? "-" : ""); };
       for (const ch of m[0]) {
         range.setStart(n, p); range.setEnd(n, p + ch.length); const q = range.getClientRects(), r = q[q.length - 1];
         if (r && r.width) { if (top != null && Math.abs(r.top - top) > 2) { end(p); a = p; box = null; } top = r.top; box = box ? new DOMRect(Math.min(box.left, r.left), r.top, Math.max(box.right, r.right) - Math.min(box.left, r.left), r.height) : r; }
@@ -346,23 +371,23 @@ async function collect(idoc, win, body, root, K, H, prog) {
     }
   }
   function marker(li, cs, c, ops0, rect) {
-    const type = cs.listStyleType; if (type === "none") return;
+    const type = cs.listStyleType; if (type === "none") return; here = null; who = { li };
     const f = c.ops.slice(ops0).find((o) => o.text), z = parseFloat(cs.fontSize), st = styleOf(win.getComputedStyle(li, "::marker").fontSize ? cs : cs);
     const lh = parseFloat(cs.lineHeight) || z * 1.2, top = rect.top + parseFloat(cs.paddingTop) + (lh - z * 1.15) / 2;
-    const y = f && f.a - rect.top < lh * 3 ? f.a + (f.b - f.a) * st.asc : top + z * 0.93, x = rect.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth), inside = cs.listStylePosition === "inside", col = st.col;
-    if (/^(disc|circle|square|disclosure)/.test(type)) {
-      const d = z * 0.34, bx = inside ? x + z * 0.1 : x - z * 0.55 - d, by = y - z * 0.34 - d / 2, r = Array(8).fill(d / 2);
+    const y = f && f.a - rect.top < lh * 3 ? f.a + (f.b - f.a) * st.asc : top + z * 0.93, x = rect.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth), inside = cs.listStylePosition === "inside", col = st.col, right = G?.rtl ? rect.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth) : 0;
+    if (/^(disc|circle|square|disclosure)/.test(type)) { who.say = "\u2022";
+      const d = z * 0.34, bx = right ? right + z * 0.55 : inside ? x + z * 0.1 : x - z * 0.55 - d, by = y - z * 0.34 - d / 2, r = Array(8).fill(d / 2);
       if (type === "circle") return push(c, { a: by, b: by + d, x0: bx, x1: bx + d, d: (oy) => `q ${rgb(col, "RG")}${f2(z * 0.05)} w ${roundPath(bx, by - oy, d, d, r)}S Q\n` });
       return box(c, bx, by, d, d, col, type === "disc" ? r : null);
     }
     let v = 1; const L = li.parentElement;
     if (L?.localName === "ol") { const all = [...L.children].filter((e) => e.localName === "li"); if (!L.vals) { L.vals = new Map(); const step = L.reversed ? -1 : 1; let q = L.hasAttribute("start") ? L.start : L.reversed ? all.length : 1; for (const e of all) { if (e.hasAttribute("value")) q = e.value; L.vals.set(e, q); q += step; } } v = L.vals.get(li) ?? 1; }
     const s = (type.startsWith('"') ? type.slice(1, -1) : (type === "decimal-leading-zero" ? String(v).padStart(2, "0") : /alpha|latin/.test(type) ? alpha(v) : /roman/.test(type) ? roman(v) : String(v))) + (type.startsWith('"') ? "" : "."), txt = /^upper/.test(type) ? s.toUpperCase() : s;
-    g.font = st.css; const w = g.measureText(txt).width, mx = inside ? x : x - w - z * 0.35;
-    if ([...txt].every((q) => K.set.has(q.codePointAt(0)))) { flush(); push(c, { a: y - z * 0.8, b: y + z * 0.2, x0: mx, x1: mx + w, al: col[3], text: true, c: true, font: st.font, d: (oy) => textOp(st, [{ s: txt + " ", x: mx, w }], mx, y - oy) }); } else textPic(c, st, txt, mx, y, w, y - z * 0.8, y + z * 0.2);
+    g.font = st.css; const w = g.measureText(txt).width, mx = right ? right + z * 0.35 : inside ? x : x - w - z * 0.35;
+    if ([...txt].every((q) => K.set.has(q.codePointAt(0)))) { flush(); push(c, { a: y - z * 0.8, b: y + z * 0.2, x0: mx, x1: mx + w, al: col[3], text: true, c: true, y, font: st.font, d: (oy) => textOp(st, [{ s: txt + " ", x: mx, w }], mx, y - oy) }); } else textPic(c, st, txt, mx, y, w, y - z * 0.8, y + z * 0.2);
   }
   function control(e, cs, c, r) {
-    const type = e.type, z = parseFloat(cs.fontSize);
+    const type = e.type, z = parseFloat(cs.fontSize); here = null; who = { el: e, ...(/^(checkbox|radio)$/.test(type) && { say: type === "radio" ? (e.checked ? "\u25c9" : "\u25cb") : e.checked ? "\u2611" : "\u2610" }) };
     if (type === "hidden") return;
     if (type === "checkbox" || type === "radio") {
       const d = Math.min(r.width, r.height), x = r.left, y = r.top, k = [0.2, 0.2, 0.2, 1], rr = Array(8).fill(type === "radio" ? d / 2 : 1.5);
@@ -405,7 +430,7 @@ async function collect(idoc, win, body, root, K, H, prog) {
 
   async function walk(e, up) {
     if (++done % 40 === 0 && performance.now() - t0 > 60) { prog(0.1 + (0.4 * done) / total, "Reading the layout"); await tick(); t0 = performance.now(); }
-    const tag = e.localName; if (/^(head|style|title|script|datalist|option|optgroup|noframes|br|wbr|source|track|map|param)$/.test(tag)) return;
+    const tag = e.localName; if (tag === "br" && run) { const w = run.words[run.words.length - 1]; if (!w.s.endsWith(" ")) w.s += " "; } if (/^(head|style|title|script|datalist|option|optgroup|noframes|br|wbr|source|track|map|param)$/.test(tag)) return;
     const cs = win.getComputedStyle(e), disp = cs.display; if (disp === "none") return;
     let c = up;
     const pos = cs.position !== "static", zi = pos && cs.zIndex !== "auto" ? +cs.zIndex : 0, op = +cs.opacity;
@@ -422,7 +447,7 @@ async function collect(idoc, win, body, root, K, H, prog) {
         e.untransformed = false; e.style.removeProperty("transform"); if (was) e.style.setProperty("transform", was, pr);
         if (out.height <= H) atom(out.top, out.bottom);
         const X = r.left + ox, Y = r.top + oy0;
-        if (g2.ops.length) push(c, { a: out.top, b: out.bottom, x0: out.left, x1: out.right, c: true, kids: g2.ops, d: (oy) => { const y = Y - oy; return `q ${m.slice(0, 4).map(f4).join(" ")} ${f2(X + m[4] - m[0] * X - m[2] * y)} ${f2(y + m[5] - m[1] * X - m[3] * y)} cm\n${g2.ops.map((q) => wrap(q, oy)).join("")}Q\n`; } });
+        if (g2.ops.length) push(c, { a: out.top, b: out.bottom, x0: out.left, x1: out.right, c: true, kids: g2.ops, d: (oy) => { const y = Y - oy; return `q ${m.slice(0, 4).map(f4).join(" ")} ${f2(X + m[4] - m[0] * X - m[2] * y)} ${f2(y + m[5] - m[1] * X - m[3] * y)} cm\n${marked(K, g2.ops, (q) => wrap(q, oy))}Q\n`; } });
         return;
       }
     }
@@ -437,7 +462,7 @@ async function collect(idoc, win, body, root, K, H, prog) {
           if (/^(page|always|left|right|recto|verso|all)$/.test(cs.breakAfter)) res.forced.push(r.bottom);
           if ((tag === "tr" && r.height < H * 0.5) || (/^avoid/.test(cs.breakInside) && r.height <= H)) atom(r.top, r.bottom);
           if (disp === "table") { const h = e.tHead; if (h) { const q = h.getBoundingClientRect(); if (q.height < H / 3 && q.height) { e.head = { a: r.top, b: r.bottom, ht: q.top, hb: q.bottom, h: q.height }; res.tables.push(e.head); } } }
-          if (/^(p|li)$/.test(tag)) { const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2; if (r.height > lh * 2.5 && r.height < H * 3) { res.atoms.push([r.top, r.top + lh * 1.9 + parseFloat(cs.paddingTop)], [r.bottom - lh * 1.9 - parseFloat(cs.paddingBottom), r.bottom]); } }
+          if (/^(p|li)$/.test(tag)) { const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2; if (r.height > lh * 2.5 && r.height < H * 3) { res.atoms.push([r.top, r.top + lh * 1.9 + parseFloat(cs.paddingTop), 1], [r.bottom - lh * 1.9 - parseFloat(cs.paddingBottom), r.bottom, 1]); } }
         }
       }
       if (disp === "table-header-group" && e.parentElement?.head) c = { ...c, th: e.parentElement.head };
@@ -457,25 +482,27 @@ async function collect(idoc, win, body, root, K, H, prog) {
         });
       }
     }
+    // On a grid the lines of a table lie on the edges of its cells and take no room, see toGrid.
+    if (e.rims && shown) { const [t, rr, b, l] = e.rims; flush(); for (const [q, x1, y1, x2, y2] of [[t, r.left, r.top, r.right, r.top], [b, r.left, r.bottom, r.right, r.bottom], [l, r.left, r.top, r.left, r.bottom], [rr, r.right, r.top, r.right, r.bottom]]) if (q) line(c, x1, y1, x2, y2, q.w, color(q.c), q.st, true); }
     if (tag === "a" && !c.grp) {
       const h = (e.getAttribute("href") || "").trim();
-      if (/^(https?:|mailto:|tel:)/i.test(h) || /^#./.test(h)) { const one = e.querySelector("img,svg"); for (const q of one ? [one.getBoundingClientRect(), ...e.getClientRects()] : e.getClientRects()) if (q.width && q.height) res.links.push({ h, x: q.left, y: q.top, w: q.width, b: q.bottom }); }
+      if (/^(https?:|mailto:|tel:)/i.test(h) || /^#./.test(h)) { const one = e.querySelector("img,svg"); for (const q of one ? [one.getBoundingClientRect(), ...e.getClientRects()] : e.getClientRects()) if (q.width && q.height) res.links.push({ h, e, x: q.left, y: q.top, w: q.width, b: q.bottom }); }
     }
     if (tag === "img" || tag === "svg" || (tag === "input" && e.type === "image")) {
-      if (!shown || !r.width || !r.height) return; flush();
+      if (!shown || !r.width || !r.height) return; flush(); who = { fig: e }; try {
       const L0 = parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth), T0 = parseFloat(cs.paddingTop) + parseFloat(cs.borderTopWidth), x = r.left + L0, y = r.top + T0, w = r.width - L0 - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth), h = r.height - T0 - parseFloat(cs.paddingBottom) - parseFloat(cs.borderBottomWidth);
       if (w <= 0 || h <= 0) return; if (r.height <= H) atom(r.top, r.bottom);
       const rd = radii(cs, w, h), path = rd && ((oy) => roundPath(x, y - oy, w, h, rd));
       if (tag === "svg" && vector(e, c)) return;
       if (tag === "svg") { const s = svgSource(e); pic(c, `s|${f2(w)}|${f2(h)}|${s}`, { svg: s }, x, y, w, h, { path }); return; }
-      if (!e.naturalWidth) { if (e.alt) { const st = styleOf(cs); g.font = st.css; const tw = g.measureText(e.alt).width; if ([...e.alt].every((q) => K.set.has(q.codePointAt(0)))) word(c, st, e.alt, x, y + st.size, tw, y, y + st.size * 1.2); flush(); } return; }
+      if (!e.naturalWidth) { who = { el: e }; if (e.alt) { const st = styleOf(cs); g.font = st.css; const tw = g.measureText(e.alt).width; if ([...e.alt].every((q) => K.set.has(q.codePointAt(0)))) word(c, st, e.alt, x, y + st.size, tw, y, y + st.size * 1.2); flush(); } return; }
       let iw = w, ih = h, ix = x, iy = y; const fit = cs.objectFit;
       if (fit === "contain" || fit === "cover" || fit === "scale-down" || fit === "none") { const q = fit === "none" ? 1 : Math[fit === "cover" ? "max" : "min"](w / e.naturalWidth, h / e.naturalHeight), z = fit === "scale-down" ? Math.min(1, q) : q; iw = e.naturalWidth * z; ih = e.naturalHeight * z; ix = x + (w - iw) / 2; iy = y + (h - ih) / 2; }
       const c2 = fit === "cover" || fit === "none" ? { ...c, clip: meet(c.clip, [x, y, x + w, y + h]) } : c;
       pic(c2, "i|" + e.currentSrc, { url: e.currentSrc }, ix, iy, iw, ih, { path });
-      return;
+      return; } finally { who = null; }
     }
-    if (/^(input|select|textarea)$/.test(tag)) { if (shown) { if (r.height <= H) atom(r.top, r.bottom); control(e, cs, c, r); } return; }
+    if (/^(input|select|textarea)$/.test(tag)) { if (shown) { if (r.height <= H) atom(r.top, r.bottom); control(e, cs, c, r); who = null; } return; }
     if (tag === "canvas" || tag === "math" && !e.textContent) return;
     if (r && e !== body && e !== root && (cs.overflowX !== "visible" || cs.overflowY !== "visible")) c = { ...c, clip: meet(c.clip, [r.left + parseFloat(cs.borderLeftWidth), r.top + parseFloat(cs.borderTopWidth), r.right - parseFloat(cs.borderRightWidth), r.bottom - parseFloat(cs.borderBottomWidth)]) };
     const n0 = c.ops.length; let st = null;
@@ -485,7 +512,7 @@ async function collect(idoc, win, body, root, K, H, prog) {
       else if (n.nodeType === 1) await walk(n, c);
     }
     if (r) flush();
-    if (disp === "list-item" && shown) marker(e, cs, c, n0, r);
+    if (disp === "list-item" && shown) { marker(e, cs, c, n0, r); who = null; }
     if (!c.grp && r && (/^h[1-6]$/.test(tag) || tag === "thead" || tag === "caption" || tag === "dt" || e.hasAttribute("data-keep")) && r.height < H / 2) keep = keep && keep.b >= r.top - 60 ? { a: keep.a, b: r.bottom } : { a: r.top, b: r.bottom };
   }
   function background(c, cs, img, q, rd) {
@@ -519,6 +546,40 @@ const wrap = (o, oy, band) => {
   return o.al < 1 || o.clip || band ? `q ${s}Q\n` : s;
 };
 
+/* ---------- Tags for screen readers, see tags.js ---------- */
+const DECOR = "/Artifact BMC\n", hex16 = (t) => "<feff" + [...Array(t.length).keys()].map((i) => t.charCodeAt(i).toString(16).padStart(4, "0")).join("") + ">";
+/** Gives every drawing its place in the tree, in the order of the text and not of the drawing. Null when there would be too many tags. */
+function sorted(ops, T) {
+  const all = [], flat = (l) => { for (const o of l) o.kids ? flat(o.kids) : all.push(o); }; flat(ops); all.sort((a, b) => a.q - b.q);
+  for (const o of all) { const b = T.of(o); o.tag = b; if (b) b.k.push((o.leaf = { i: null, m: null, o: null })); if (T.over) return null; }
+  return T;
+}
+/** Draws a list, each part with its mark. What stands together and belongs together gets one mark. */
+function marked(K, list, draw) {
+  if (!K.mark) return list.map(draw).join(""); let s = "", open; const shut = () => { if (open !== undefined) s += "EMC\n"; open = undefined; };
+  for (const o of list) {
+    if (o.kids) { shut(); s += draw(o); continue; } const c = draw(o); if (!c) continue; const say = o.tag && o.words && !K.unseen.f && o.words, to = o.leaf?.used ? null : o.tag;
+    if (to !== open || say) { shut(); s += to ? K.mark(o, say) : DECOR; open = say ? 0 : to; } if (o.leaf) o.leaf.used = true; s += c; if (say) shut();
+  }
+  shut(); return s;
+}
+
+/** Writes the unseen words of each line after their pictures, all that stand together in one go: readers put words of Arabic and Hebrew in order only when they get them so. */
+function inLines(K, ops) {
+  const home = (n) => { let e = n.parentElement; const v = e?.ownerDocument.defaultView; while (e?.parentElement && v.getComputedStyle(e).display.startsWith("inline")) e = e.parentElement; return e; };
+  const say = (o, g, z, y) => { const d = o.d; o.say = true; o.d = (oy) => { let s = ""; try { s = unseenCode(K.unseen.f, K.unseen.name, g, z, [1, 0, 0, -1, 0, y - oy]); } catch (e) { console.warn(e); } return d.call(o, oy) + s; }; };
+  const apart = (a, b, z) => (b.x0 >= a.x1 - 1 ? b.x0 - a.x1 : a.x0 - b.x1) > z * 0.1;
+  const done = (line) => {
+    const l = line.map((i) => ops[i]); for (let i = 0; i < l.length; ) {
+      if (!l[i].words) { i++; continue; } let e = i + 1; while (l[e]?.words && l[e].em === l[i].em) e++; const z = l[i].em, run = l.slice(i, e), n = l[e];
+      const g = grouped(run.map((o, k) => ({ s: undirected(o.words).replace(/\s+/g, " ").trim(), x: o.x0 / z, w: (o.x1 - o.x0) / z, last: !run[k + 1] || apart(o, run[k + 1], z) })).filter((w) => w.s));
+      if (g.length && n && apart(run.at(-1), n, z)) if (n.x0 >= run.at(-1).x1 - 1) g.at(-1).after = true; else g[0].before = true; // the space goes to the side where the line goes on
+      say(run.at(-1), g, z, l[i].y); i = e;
+    }
+  };
+  let line = [], last = null; ops.forEach((o, i) => { if (o.kids) inLines(K, o.kids); if (!o.text) return; if (last && !(Math.abs(last.y - o.y) < 0.4 && o.from && last.from && (o.from === last.from || home(o.from) === home(last.from)))) { done(line); line = []; } line.push(i); last = o; }); done(line);
+}
+
 /* ---------- Page breaks ---------- */
 function paginate(r, H) {
   const ops = r.ops, end = ops.reduce((m, o) => Math.max(m, o.b), 0), atoms = r.atoms.filter((a) => a[1] - a[0] <= H + EPS && a[1] > a[0]).sort((a, b) => a[0] - b[0]);
@@ -545,6 +606,82 @@ function paginate(r, H) {
   return pages;
 }
 
+/* ---------- Text on lines at a fixed distance (o.grid). Off unless a tool asks for it, then every line of the page has its place. ---------- */
+/**
+ * grid: {size: pt, font: "serif" | "sans" | "mono", pitch: pt from base line to base line, or count: lines that fill the page, gap: an empty line between paragraphs, rtl,
+ * numbers: null | {fixed: every place on the page has one, every: 1 | 5 | 10, restart: on each page, rule: 0 | 1 | 2 lines beside the text}}
+ * -> the same with the pitch and the lines of a page. The letters of the first line touch the top margin, with a count those of the last line touch the bottom one.
+ */
+export function gridOf({ size, margin, grid }) {
+  const room = size[1] - margin[0] - margin[2], tall = grid.size * 1.15, pitch = grid.count ? (grid.count > 1 ? (room - tall) / (grid.count - 1) : room) : grid.pitch;
+  return { ...grid, tall, pitch, lines: grid.count || Math.max(1, Math.floor((room - tall) / pitch + 1.0001)) };
+}
+/** Gives every block a height of full lines. Sizes in the frame are px at 0.75 pt, on the grid a px is G.k pt. */
+function toGrid(d, win, G, W) {
+  const { N } = G, z = G.size / G.k, q = PX / G.k, fam = FAM[G.font][4], body = d.body, put = (e, o) => { for (const k in o) e.style.setProperty(k, o[k], "important"); };
+  const texts = [], w = d.createTreeWalker(body, 4);
+  for (const h of d.querySelectorAll("h1,h2,h3,h4,h5,h6")) put(h, { "font-size": G.size + "pt", "font-weight": "bold" }); put(body, { "font-size": G.size + "pt", "font-family": fam });
+  while (w.nextNode()) { const n = w.currentNode, p = n.parentElement; if (/\S/.test(n.data) && !p.closest("style,script,title")) { const cs = win.getComputedStyle(p); texts.push([n, parseFloat(cs.fontSize) * q, cs.fontFamily, p]); } }
+  const base = { "font-size": z + "px", "font-family": fam, "line-height": N + "px" }, none = { "margin-top": "0", "padding-top": "0", "padding-bottom": "0", "border-top-width": "0", "border-bottom-width": "0", "min-height": "0", height: "auto" }, blocks = new Set([body]), pics = [];
+  put(d.documentElement, { ...base, overflow: "hidden" }); put(body, { ...base, ...none, color: "#000", "overflow-wrap": "anywhere" }); if (G.rtl) { d.documentElement.dir = body.dir = "rtl"; }
+  const probe = d.createElement("div"); probe.textContent = "x"; put(probe, { position: "absolute", top: "0", left: "0", ...base }); body.append(probe);
+  { const r = d.createRange(); r.selectNodeContents(probe); const b = r.getBoundingClientRect(), cs = win.getComputedStyle(probe); G.t0 = b.top; G.h0 = b.height; G.base = b.top + b.height * ascent(d.createElement("canvas").getContext("2d"), `${cs.fontWeight} ${parseFloat(cs.fontSize)}px ${cs.fontFamily}`); } probe.remove();
+  const air = Math.max(0, G.t0), flow = /^(p|h[1-6]|ul|ol|dl|blockquote|pre|table|figure)$/;
+  for (const e of body.querySelectorAll("*")) {
+    const t = e.localName, cs = win.getComputedStyle(e), disp = cs.display; if (disp === "none" || disp === "contents") continue;
+    if (t === "img" || t === "svg") { pics.push(e); continue; }
+    if (t === "hr") { put(e, cs.breakAfter === "page" ? none : { ...none, "border-top-width": "1px", height: N - 1 + "px", "margin-bottom": "0", position: "relative", top: Math.round(N / 2) + "px" }); continue; }
+    if (disp.startsWith("inline")) { put(e, { "line-height": "0" }); continue; }
+    blocks.add(e); const up = e.parentElement, cell = disp === "table-cell";
+    if (cell) e.rims = ["Top", "Right", "Bottom", "Left"].map((s) => { const v = parseFloat(cs[`border${s}Width`]); return v && !/none|hidden/.test(cs[`border${s}Style`]) ? { w: v, c: cs[`border${s}Color`], st: cs[`border${s}Style`] } : null; });
+    if (G.rtl && !cell) { const m = [cs.marginLeft, cs.marginRight], p = [cs.paddingLeft, cs.paddingRight], b = ["Left", "Right"].map((s) => [cs[`border${s}Width`], cs[`border${s}Style`], cs[`border${s}Color`]].join(" ")); if (/^(ul|ol|blockquote|dd)$/.test(t)) put(e, { "margin-left": m[1], "margin-right": m[0], "padding-left": p[1], "padding-right": p[0], "border-left": b[1], "border-right": b[0] }); }
+    const last = !e.nextElementSibling && /^(li|td|th|blockquote|dd|figure)$/.test(up.localName);
+    put(e, { ...base, ...none, "margin-bottom": G.gap && flow.test(t) && !last && !/^(li|td|th)$/.test(up.localName) ? N + "px" : "0", ...(cell && { "border-width": "0", "vertical-align": "top", "overflow-wrap": "break-word" }), ...(t === "blockquote" && !e.style.color && { color: "inherit" }), ...(disp === "table" && { "border-collapse": "separate", "border-spacing": "0" }) });
+  }
+  // Text with a size or letters of its own keeps them, in a wrapper that does not move the lines. Larger text takes two lines or more and stands on the last of them.
+  const big = new Map(), home = (p) => { while (!blocks.has(p)) p = p.parentElement; return p; };
+  for (const [n, size, f, p] of texts) { const b = home(p); if (size > z * 1.02) big.set(b, Math.max(big.get(b) || 0, size)); }
+  for (const [b, size] of big) { const m = Math.max(1, Math.ceil(size / N - 0.02)), low = Math.ceil((size * 0.22 - (N - G.base)) / N - 0.15); put(b, { "line-height": m * N + "px", ...(low > 0 && { "padding-bottom": low * N + "px" }) }); big.set(b, m); }
+  for (const [n, size, f, p] of texts) {
+    const cs = win.getComputedStyle(p), m = big.get(home(p)) || 1; if (m === 1 && Math.abs(parseFloat(cs.fontSize) - size) < 0.05 && family(cs.fontFamily) === family(f)) continue;
+    const s = d.createElement("span"); put(s, { "font-size": size + "px", "font-family": f, "line-height": "0", ...(m > 1 && { position: "relative", top: ((m - 1) * N) / 2 + "px" }) }); n.replaceWith(s); s.append(n);
+  }
+  for (const i of pics) { put(i, { display: i.style.display === "none" ? "none" : "inline-block", "vertical-align": "top", "max-height": Math.max(1, G.lines * N - 2 * air) + "px", "object-fit": "contain", "margin-top": air + "px", "margin-bottom": "0" }); const h = i.getBoundingClientRect().height; if (h) put(i, { "margin-bottom": Math.ceil((h + 2 * air) / N - 0.02) * N - h - air + "px" }); }
+  for (const t of d.querySelectorAll("table")) if (t.offsetWidth > W + 1) { for (const c of t.querySelectorAll("td,th")) put(c, { "padding-left": "2px", "padding-right": "2px", "overflow-wrap": "anywhere" }); if (t.offsetWidth > W + 1) throw new UserError("A table is wider than the text on the page. Take out a column, or make the side margins smaller."); }
+}
+/** The line of the grid a text stands on. */
+const lineOf = (o, G) => Math.floor((o.b - o.a > G.h0 * 1.3 ? o.y - 1 : (o.a + o.b) / 2) / G.N);
+/** Page breaks between full lines. */
+function gridPages(r, G) {
+  const { N, lines: n } = G, dn = (v) => Math.max(0, Math.floor(v / N + 0.1)), up = (v) => Math.ceil(v / N - 0.1), full = [], at = [...new Set(r.forced.map((v) => Math.round(v / N)))].sort((a, b) => a - b), pages = [];
+  for (const o of r.ops) if (o.text) { const l = Math.max(0, lineOf(o, G)); for (let i = Math.min(l, dn(o.b - o.a > G.h0 * 1.3 ? o.a : l * N)); i <= l; i++) full[i] = true; } else if (o.hy != null) { if (!o.edge) full[Math.max(0, Math.floor(o.hy / N - 0.05))] = true; } else for (let i = dn(o.a + N * 0.1), j = Math.max(i + 1, up(o.b - N * 0.1)); i < j; i++) full[i] = true;
+  // One line needs no care. What is taller stays together where it fits. With fixed numbers a page is filled to its last line.
+  const whole = r.atoms.filter((a) => a[1] - a[0] > G.h0 + EPS && !(a[2] && G.count)).map((a) => [dn(a[0]), up(a[1])]).filter((a) => a[1] - a[0] > 1 && a[1] - a[0] <= n), end = full.length;
+  for (let y = 0, clean = true; ; ) {
+    while (at.length && (at[0] < y || (at[0] === y && clean))) at.shift();
+    if (!clean) { while (y < end && !full[y] && at[0] !== y) y++; if (at[0] === y) { clean = true; continue; } }
+    if (pages.length && y >= end) break;
+    if (clean && at.length && !full.slice(y, at[0]).some(Boolean)) { y = at[0]; continue; }
+    const head = r.tables.find((t) => up(t.hb) <= y && dn(t.b) > y && dn(t.a) < y) || null, sh = head ? Math.min(n - 1, Math.round(head.h / N)) : 0, lim = y + n - sh; let y1 = lim; clean = at.length > 0 && at[0] <= lim;
+    if (clean) y1 = at[0]; else if (lim < end) for (let again = true; again; ) { again = false; for (const [a, b] of whole) if (a > y && a < y1 && b > y1) { y1 = a; again = true; } }
+    pages.push({ y: y * N, y1: y1 * N, sh: sh * N, head }); y = y1;
+  }
+  return pages;
+}
+/** What is drawn on a page of the grid: nothing but letters may pass its edges, and a table cut there gets its line at the edge. */
+function onGrid(o, oy, lo, hi, G, left, wide) {
+  if (o.text) return wrap(o, oy); const top = lo || G.t0, end = Math.min(hi, G.lines * G.N - G.t0);
+  if (o.edge && o.hy != null) { const y = o.hy - oy; return wrap(o, oy - Math.max(0, top - y) + Math.max(0, y - end)); }
+  return wrap(o, oy, o.a - oy < top - EPS || o.b - oy > end + EPS ? `${f2(left)} ${f2(top)} ${f2(wide)} ${f2(end - top)} re W n ` : "");
+}
+/** The numbers beside the lines, in points from the corner of the page. count: the number before the first one of this page. */
+function lineNumbers(F, G, { PW, PH, mg, low }, set, count) {
+  const v = G.numbers, z = G.size, out = [], top = PH - mg[0], x = G.rtl ? PW - mg[1] : mg[3], away = v.rule ? 12 : 9, list = v.fixed ? Array.from({ length: G.lines }, (_, i) => [i, i + 1]) : [...set].sort((a, b) => a - b).map((i, j) => [i, count + j + 1]).filter((p) => p[1] % (v.every || 1) === 0);
+  for (const [i, t] of list) { const s = String(t), w = F.f.widthOfTextAtSize(s, z); out.push(`BT /${F.name} ${f2(z)} Tf 1 0 0 1 ${f2(G.rtl ? x + away : x - away - w)} ${f2(top - (i * G.N + G.base) * G.k)} Tm ${F.f.encodeText(s)} Tj ET\n`); }
+  const bars = v.rule ? [5, 7.5].slice(0, v.rule).map((q) => { const p = f2(G.rtl ? x + q : x - q); return `${p} ${f2(top - G.t0 * G.k)} m ${p} ${f2(low)} l S `; }).join("") : "";
+  return `/Artifact <</Type /Pagination>> BDC q 0 g 0 G 0.75 w ${bars}\n${out.join("")}Q EMC\n`;
+}
+
 async function resolvePics(doc, K, idoc, pics, prog) {
   const { P } = K; let i = 0, t0 = performance.now();
   for (const [key, s] of pics) {
@@ -553,9 +690,10 @@ async function resolvePics(doc, K, idoc, pics, prog) {
     const p = { name: "I" + K.n++, turn: 1 };
     try {
       if (s.text != null) {
+        K.unseen.f ||= await unseenFont(doc).catch((e) => (console.warn(e), null));
         const { st } = s, z = st.size, k = Math.min(4, 300 / z), cv = K.cv?.ownerDocument === idoc ? K.cv : (K.cv = idoc.createElement("canvas"));
         let g = (K.cg = cv.getContext("2d", { willReadFrequently: true }));
-        const set = () => { g.font = st.css.replace(/([\d.]+)px/, (m, v) => v * k + "px"); if (st.ls && "letterSpacing" in g) g.letterSpacing = st.ls * k + "px"; };
+        const set = () => { g.font = st.css.replace(/([\d.]+)px/, (m, v) => v * k + "px"); if (st.ls && "letterSpacing" in g) g.letterSpacing = st.ls * k + "px"; if (startsRtl(s.text)) { g.direction = "rtl"; g.textAlign = "left"; } };
         set(); const w = g.measureText(s.text).width; cv.width = Math.min(8000, Math.ceil(w + z * k * 0.4)); cv.height = Math.ceil(z * k * 2); set();
         g.fillStyle = `rgb(${st.col.slice(0, 3).map((v) => Math.round(v * 255))})`; g.fillText(s.text, z * k * 0.2, z * k * 1.35);
         Object.assign(p, { ref: embedCanvas(doc, P, cv, g), w: cv.width / k, h: cv.height / k, dx: z * 0.2, dy: z * 1.35 });
@@ -574,7 +712,7 @@ async function resolvePics(doc, K, idoc, pics, prog) {
 async function fromUrl(doc, P, url, s) { try { return embedCanvas(doc, P, await raster(url, s.w, s.h)); } finally { URL.revokeObjectURL(url); } }
 
 const fresh = () => ({ F: new Map(), X: new Map(), A: new Set() });
-const noter = (K, used) => function note(o) { if (o.font) used.F.set(o.font.name, (o.font.f).ref); if (o.pic) { const p = K.pics.get(o.pic); if (p) used.X.set(p.name, p.ref); } if (o.al < 1) used.A.add(Math.round(o.al * 100)); o.kids?.forEach(note); };
+const noter = (K, used) => function note(o) { if (o.font) used.F.set(o.font.name, (o.font.f).ref); if (o.say) used.F.set(K.unseen.name, K.unseen.f.ref); if (o.pic) { const p = K.pics.get(o.pic); if (p) used.X.set(p.name, p.ref); } if (o.al < 1) used.A.add(Math.round(o.al * 100)); o.kids?.forEach(note); };
 function resources(P, ctx, used, into = ctx.obj({})) {
   const put = (k, m) => { let d = into.lookup(P.PDFName.of(k)); if (!d) into.set(P.PDFName.of(k), (d = ctx.obj({}))); for (const [n, v] of m) d.set(P.PDFName.of(n), v); };
   put("Font", used.F); put("XObject", used.X); put("ExtGState", [...used.A].map((a) => ["A" + a, ctx.obj({ ca: a / 100, CA: a / 100 })]));
@@ -586,36 +724,45 @@ export async function finish(doc) {
   for (const f of Object.values(K.fonts)) f.f ||= await f.get();
   for (const { page, b, n, PH } of K.later.splice(0)) {
     const used = fresh(), note = noter(K, used); K.page = n;
-    const s = `q ${PX} 0 0 ${-PX} ${f2(b.x)} ${f2(PH - b.y)} cm\n` + b.r.ops.map((o) => (note(o), wrap(o, 0))).join("") + "Q\n", C = P.PDFName.of("Contents");
+    const mine = noteOf(page), art = mine?.t, draw = (o) => { note(o); const s = wrap(o, b.oy || 0); return art && b.k ? (o.mark || DECOR) + s + "EMC\n" : s; };
+    const s = (art && !b.k ? "/Artifact <</Type /Pagination>> BDC\n" : "") + `q ${f4(b.k || PX)} 0 0 ${f4(-(b.k || PX))} ${f2(b.x)} ${f2(PH - b.y)} cm\n` + b.r.ops.map(draw).join("") + "Q\n" + (art && !b.k ? "EMC\n" : ""), C = P.PDFName.of("Contents");
     resources(P, ctx, used, page.node.lookup(P.PDFName.of("Resources")));
-    const was = page.node.get(C), arr = was instanceof P.PDFArray ? was.asArray() : [was]; page.node.set(C, ctx.obj([...arr, ctx.register(ctx.flateStream(s))]));
+    const was = page.node.get(C), arr = was instanceof P.PDFArray ? was.asArray() : [was], more = ctx.register(ctx.flateStream(s)); page.node.set(C, ctx.obj([...arr, more])); mine?.own?.add(more.tag);
   }
+  if (!K.untagged) lend(doc); speak(doc, K.text, K.lang, K.ours);
   return doc;
 }
 
-async function emit(doc, K, r, pages, { k, PW, PH, mg, prog, bands }) {
+async function emit(doc, K, r, pages, { k, PW, PH, mg, prog, bands, G }) {
   const { P } = K, base = doc.getPageCount(), ctx = doc.context, buckets = pages.map(() => []), at = (y) => { let lo = 0, hi = pages.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (pages[m].y <= y + EPS) lo = m; else hi = m - 1; } return lo; };
   const heads = new Map();
   for (const o of r.ops) {
     if (o.th) { if (!heads.has(o.th)) heads.set(o.th, []); heads.get(o.th).push(o); }
-    if (o.text) buckets[at((o.a + o.b) / 2)].push(o); else for (let i = at(o.edge ? o.a - EPS : o.a), j = Math.max(i, at(o.b - EPS * 2)); i <= j; i++) buckets[i].push(o);
+    if (o.text) buckets[at((o.a + o.b) / 2)].push(o); else if (G) for (let c = o.edge && o.hy != null ? -EPS * 2 : G.N * 0.1, i = at(o.a + c), j = Math.max(i, at(o.b - c - EPS)); i <= j; i++) buckets[i].push(o); else for (let i = at(o.edge ? o.a - EPS : o.a), j = Math.max(i, at(o.b - EPS * 2)); i <= j; i++) buckets[i].push(o);
   }
   for (const f of Object.values(K.fonts)) f.f ||= await f.get();
-  const refs = []; let t0 = performance.now();
+  const refs = []; let t0 = performance.now(), told = 0;
   K.pageOf = (id) => { const y = r.ids.get(id); return y == null ? "" : base + at(y) + 1; };
   for (let i = 0; i < pages.length; i++) {
-    const pg = pages[i], used = fresh(), oy = pg.y - pg.sh;
+    const pg = pages[i], used = fresh(), oy = pg.y - pg.sh, late = [];
     const note = noter(K, used); K.page = base + i + 1;
+    let marks = 0; const own = new Set(), T = r.tags, art = (t) => (T && t ? DECOR + t + "EMC\n" : t), mark = (o, say) => {
+      const m = marks++; o.leaf.i = i; o.leaf.m = m; if (o.pic) T.box(o.tag, [mg[3] + o.x0 * k, PH - mg[0] - (o.b - oy) * k, mg[3] + o.x1 * k, PH - mg[0] - (o.a - oy) * k]);
+      return `/${o.tag.s} <</MCID ${m}${say ? ` /ActualText ${hex16(say)}` : ""}>> BDC\n`;
+    }; K.mark = null;
     const L0 = -mg[3] / k, band = `${f2(L0)} ${f2(pg.sh - 0.5)} ${f2(PW / k)} ${f2(pg.y1 - pg.y + 1)} re W n `, parts = [];
-    if (r.bg && r.bg.slice(0, 3).some((v) => v < 1)) parts.push(`${rgb(r.bg, "rg")}0 0 ${f2(PW)} ${f2(PH)} re f\n`);
+    if (r.bg && r.bg.slice(0, 3).some((v) => v < 1)) parts.push(art(`${rgb(r.bg, "rg")}0 0 ${f2(PW)} ${f2(PH)} re f\n`));
     parts.push(`q ${f4(k)} 0 0 ${f4(-k)} ${f2(mg[3])} ${f2(PH - mg[0])} cm\n`);
-    if (pg.head) for (const o of heads.get(pg.head) || []) { note(o); parts.push(wrap(o, pg.head.ht)); }
-    for (const o of buckets[i]) { note(o); parts.push(wrap(o, oy, !o.text && (o.a < pg.y - EPS || o.b > pg.y1 + EPS) ? band : "")); }
+    if (pg.head) parts.push(art((heads.get(pg.head) || []).map((o) => (note(o), G ? onGrid(o, pg.head.ht, 0, pg.sh, G, L0, PW / k) : wrap(o, pg.head.ht))).join(""))); // the heading of the table once more, said already
+    if (T) K.mark = mark; const here = buckets[i].filter((o) => { if (o.tot) { if (o.tag && T) o.mark = mark(o); late.push(o); return false; } note(o); return true; });
+    parts.push(marked(K, here, (o) => (G ? onGrid(o, oy, pg.sh, pg.y1 - oy, G, L0, PW / k) : wrap(o, oy, !o.text && (o.a < pg.y - EPS || o.b > pg.y1 + EPS) ? band : "")))); K.mark = null;
     parts.push("Q\n");
+    if (G?.numbers) { const F = K.fonts[G.font + 0], set = new Set(buckets[i].filter((o) => o.text).map((o) => lineOf(o, G) - Math.round(oy / G.N))); used.F.set(F.name, F.f.ref); parts.push(lineNumbers(F, G, { PW, PH, mg, low: mg[2] }, set, G.numbers.restart ? 0 : told)); told += set.size; }
     const page = doc.addPage([PW, PH]), first = !i;
     page.node.set(P.PDFName.of("Resources"), resources(P, ctx, used));
-    page.node.set(P.PDFName.of("Contents"), ctx.register(ctx.flateStream(parts.join(""))));
+    const main = ctx.register(ctx.flateStream(parts.join(""))); page.node.set(P.PDFName.of("Contents"), main); own.add(main.tag); tagsOf(page, { t: T && T.tree, i, own, ann: new Map() });
     for (const w of ["header", "footer"]) { const b = first && bands[w + "first"] !== undefined ? bands[w + "first"] : bands[w + "all"]; if (b) K.later.push({ page, b, n: base + i + 1, PH }); }
+    if (late.length) K.later.push({ page, b: { r: { ops: late }, x: mg[3], y: mg[0], k, oy }, n: base + i + 1, PH });
     refs.push(page);
     if (performance.now() - t0 > 60) { prog(0.8 + (0.2 * i) / pages.length, `Writing page ${i + 1} of ${pages.length}`); await tick(); t0 = performance.now(); }
   }
@@ -623,7 +770,8 @@ async function emit(doc, K, r, pages, { k, PW, PH, mg, prog, bands }) {
     const i = at((l.y + l.b) / 2), pg = pages[i], Y = (y) => PH - mg[0] - (y - pg.y + pg.sh) * k, a = { Type: "Annot", Subtype: "Link", Rect: [mg[3] + l.x * k, Y(l.b), mg[3] + (l.x + l.w) * k, Y(l.y)].map((v) => Math.round(v * 100) / 100), Border: [0, 0, 0] };
     if (l.h[0] === "#") { let id = l.h.slice(1); try { id = decodeURIComponent(id); } catch {} const y = r.ids.get(id); if (y == null) continue; const j = at(y); a.Dest = [refs[j].ref, "XYZ", null, PH - mg[0] - (y - pages[j].y + pages[j].sh) * k + 4, null]; }
     else a.A = { Type: "Action", S: "URI", URI: P.PDFString.of(encodeURI(l.h).replace(/%25/g, "%").replace(/([()\\])/g, "\\$1")) };
-    refs[i].node.addAnnot(ctx.register(ctx.obj(a)));
+    const an = ctx.register(ctx.obj(a)); refs[i].node.addAnnot(an);
+    const T = r.tags, b = T && T.link(l.e), said = (l.e.textContent || l.e.querySelector("img")?.alt || "").replace(/\s+/g, " ").trim(); if (said) ctx.lookup(an).set(P.PDFName.of("Contents"), P.PDFHexString.fromText(said)); if (b) { b.k.push({ i, o: an.tag }); noteOf(refs[i]).ann.set(an.tag, an); }
   }
 }
 
@@ -632,8 +780,13 @@ export async function addFooter(doc, text, { size = 9, bottom = 42 } = {}) {
   const ps = doc.getPages();
   for (let i = 0; i < ps.length; i++) {
     const t = text.replace(/\{page\}/g, i + 1).replace(/\{pages\}/g, ps.length), o = { size, color: "#555555" };
-    await drawLine(doc, ps[i], t, { ...o, x: (ps[i].getWidth() - (await measure(doc, t, o))) / 2, y: Math.max(8, bottom / 2 - size / 3) });
+    await aside(ps[i], async () => drawLine(doc, ps[i], t, { ...o, x: (ps[i].getWidth() - (await measure(doc, t, o))) / 2, y: Math.max(8, bottom / 2 - size / 3) }));
   }
+}
+/** Draws something on a finished page that a screen reader need not read. */
+async function aside(page, draw) {
+  const { PDFOperator, PDFName, PDFArray } = await L.lib(), r = noteOf(page), all = () => { const c = page.doc.context.lookup(page.node.get(PDFName.of("Contents"))); return c instanceof PDFArray ? c.asArray().map((x) => x.tag) : []; };
+  if (r?.t) page.pushOperators(PDFOperator.of("BMC", [PDFName.of("Artifact")])); await draw(); if (r?.t) { page.pushOperators(PDFOperator.of("EMC")); for (const t of all()) r.own.add(t); }
 }
 export async function newDoc(title) { const { PDFDocument } = await L.lib(), d = await PDFDocument.create(); if (title) d.setTitle(title); d.setCreator("PDFBachat"); return d; }
 export async function htmlToPdf(html, o = {}) {
@@ -648,7 +801,7 @@ export async function htmlToPdf(html, o = {}) {
 export const SIZES = { a4: [595.28, 841.89], letter: [612, 792], legal: [612, 1008], a3: [841.89, 1190.55], a5: [419.53, 595.28] };
 const SIZE_NAMES = [["a4", "A4"], ["letter", "Letter"], ["legal", "Legal"], ["a3", "A3"], ["a5", "A5"]], MARGINS = { none: 0, narrow: 28.35, normal: 56.7, wide: 85 };
 /** o: {size, orient: false | "auto" | "portrait", margin, doc: true offers what the file says, numbers} */
-export const pageOpts = ({ size = "a4", orient = "portrait", margin = "normal", doc = false, numbers = false } = {}) => [
+export const pageOpts = ({ size = paperHere(), orient = "portrait", margin = "normal", doc = false, numbers = false } = {}) => [
   { id: "size", label: "Page size", type: "select", def: doc ? "doc" : size, options: [...(doc ? [["doc", "As in the file"]] : []), ...SIZE_NAMES] },
   ...(orient ? [{ id: "orient", label: "Page direction", type: "select", def: orient, options: [...(orient === "auto" ? [["auto", "Automatic"]] : []), ["portrait", "Portrait"], ["landscape", "Landscape"]], show: (v) => v.size !== "doc" }] : []),
   { id: "margin", label: "Margins", type: "select", def: doc ? "doc" : margin, options: [...(doc ? [["doc", "As in the file"]] : []), ["none", "None"], ["narrow", "Narrow, 1 cm"], ["normal", "Normal, 2 cm"], ["wide", "Wide, 3 cm"]] },

@@ -1,8 +1,73 @@
 // Shared helpers. Everything runs in the tab: no file ever leaves the device.
+import { check, inJob, onStop, stopping, until } from "./stop.js";
+import { LANGS, asDrawn, breadth, cjk, glue, hasRtl, isRtl, langName, langOptions, langOrder, langStart, readOrder, startsRtl, undirected, undrawn, unspace } from "./langs.js";
+export * from "./langs.js";
 const V = new URL("../vendor/", import.meta.url).href;
 const once = (f) => { let p; return () => (p ||= f()); };
+/** Pages often share one list of fonts and pictures. Drawing on a page would add to that one list and then write all of it into every page, so a long file grew a hundred times. Each page gets a list of its own first. */
+/** Page content -> [how many q it needs before it, how many it leaves open]. */
+function unclosed(P, node) {
+  let s = "", d = 0, low = 0; const c = node.Contents();
+  try { for (let i = 0; i < c.size(); i++) { const x = c.lookup(i); if (x instanceof P.PDFStream) s += new TextDecoder("latin1").decode(x instanceof P.PDFRawStream ? P.decodePDFRawStream(x).decode() : x.getUnencodedContents?.() || x.getContents()) + "\n"; } } catch { return [0, 0]; }
+  const word = /%[^\r\n]*|\(|<[^<>]*>|\/[^\s()<>[\]{}/%]*|[^\s()<>[\]{}/%]+/g;
+  for (let m; (m = word.exec(s)); ) {
+    if (m[0] === "q") d++; else if (m[0] === "Q") low = Math.min(low, --d);
+    else if (m[0] === "(") { let n = 1, i = word.lastIndex; for (; n && i < s.length; i++) { const k = s[i]; if (k === "\\") i++; else if (k === "(") n++; else if (k === ")") n--; } word.lastIndex = i; }
+    else if (m[0] === "BI") { const e = /\sID\s[^]*?\sEI(?=\s|$)(?![^]{0,10}[^\t\n\f\r -~])/g; e.lastIndex = word.lastIndex; if (e.test(s)) word.lastIndex = e.lastIndex; } // a picture written inside the page
+  }
+  return [-low, d - low];
+}
+function ownLists(P) {
+  const page = P.PDFPageLeaf.prototype, ready = page.normalize, wrap = page.wrapContentStreams, N = P.PDFName.of, dict = (d, k) => { try { return d.lookupMaybe(N(k), P.PDFDict); } catch { /* damaged: left for pdf-lib */ } };
+  page.normalize = function () {
+    if (!this.normalized) { let r; try { r = this.Resources(); } catch { /* the same */ } if (r) { r = r.clone(this.context); for (const k of ["Font", "XObject", "ExtGState"]) { const d = dict(r, k); if (d) r.set(N(k), d.clone(this.context)); } this.set(N("Resources"), r); } }
+    // pdf-lib puts q and Q around what is there. When the page itself leaves a q open, that Q only ends the page's own q, and all that is added later lands moved or scaled. So every open one is closed.
+    this.wrapContentStreams = (a, b) => { delete this.wrapContentStreams; const [need, open] = unclosed(P, this), more = (s) => this.context.register(this.context.stream(s)); const ok = wrap.call(this, a, b), l = this.Contents(); if (ok && need) l.insert(0, more("q ".repeat(need))); if (ok && open) l.push(more(" Q".repeat(open))); return ok; };
+    try { return ready.call(this); } finally { delete this.wrapContentStreams; }
+  };
+  // A crop box may reach past the sheet, or lie beside it. Viewers show only the part that is on the sheet, so all places are counted from that part.
+  const G = P.PDFPage.prototype, crop = G.getCropBox;
+  G.getCropBox = function () {
+    // Some files name the corners the other way round.
+    const flip = (b) => (b.width < 0 || b.height < 0 ? { x: Math.min(b.x, b.x + b.width), y: Math.min(b.y, b.y + b.height), width: Math.abs(b.width), height: Math.abs(b.height) } : b);
+    const c = flip(crop.call(this)), m = flip(this.getMediaBox()), x = Math.max(c.x, m.x), y = Math.max(c.y, m.y), X = Math.min(c.x + c.width, m.x + m.width), Y = Math.min(c.y + c.height, m.y + m.height);
+    if (!(X > x && Y > y)) return m; return x === c.x && y === c.y && X === c.x + c.width && Y === c.y + c.height ? c : { x, y, width: X - x, height: Y - y };
+  };
+  const D = P.PDFDocument.prototype, save = D.save;
+  D.save = async function (o) { const b = await save.call(this, o); try { const n = this.getPageCount(), z = n && visualSize(this.getPage(0)); if (n) { const s = { n, r: z.w / z.h || 0.707 }; shape.set(b, s); Object.assign(s, holds(P, this)); } } catch { /* not known, then */ } return b; };
+  return P;
+}
+/** What an open PDF is made of, from its lists only, so nothing is decoded: {gain: about how many bytes Compress can take out, scans: pages that are a picture without words, plain: the same when words put on since it was opened do not count}. */
+function holds(P, doc) {
+  const N = P.PDFName.of, C = doc.context, get = (d, k) => C.lookup(d.get(N(k))), nr = (d, k) => get(d, k)?.asNumber?.() || 0, word = (x) => x?.decodeText?.() || "", bytes = (s) => s?.contents?.length ?? s?.getContentsSize?.() ?? 0, fresh = new Set(doc.fonts.map((f) => f.ref.tag)), memo = new Map(), sum = { gain: 0, scans: 0, plain: 0 };
+  // A picture is taken to fill its page, 150 dpi, a quarter byte for each point. The kinds that ops-optimise.js leaves alone gain nothing.
+  const spare = (s, area) => {
+    const d = s.dict, F = get(d, "Filter"), cs = get(d, "ColorSpace"), k = word(cs?.asArray ? C.lookup(cs.get(0)) : cs), old = bytes(s);
+    if (/JPX|JBIG2|CCITT/.test(word(F?.asArray ? C.lookup(F.asArray().at(-1)) : F)) || nr(d, "BitsPerComponent") !== 8 || !(/RGB|Gray|Indexed/.test(k) || (k === "ICCBased" && nr(C.lookup(cs.get(1)).dict, "N") < 4))) return 0;
+    const n = old - Math.min(nr(d, "Width") * nr(d, "Height"), area * 4.34) * 0.25; return n > old * 0.07 ? n : 0;
+  };
+  /** {font: 1 only new ones, 2 one that was there, px: points of its pictures, ink: bytes of reused drawings} */
+  const look = (res, area, deep = 0) => {
+    if (!(res instanceof P.PDFDict)) return { font: 0, px: 0, ink: 0 }; if (memo.has(res)) return memo.get(res); const r = { font: 0, px: 0, ink: 0 }, fonts = get(res, "Font"), xs = get(res, "XObject"); memo.set(res, r);
+    if (fonts instanceof P.PDFDict) for (const v of fonts.values()) r.font = Math.max(r.font, fresh.has(v.tag) ? 1 : 2);
+    if (xs instanceof P.PDFDict) for (const v of xs.values()) {
+      const s = C.lookup(v), d = s?.dict, sub = d && word(get(d, "Subtype")); let q = memo.get(s);
+      if (!q && sub === "Image") { memo.set(s, (q = { font: 0, px: nr(d, "Width") * nr(d, "Height"), ink: 0 })); sum.gain += spare(s, area); } else if (!q && sub === "Form" && deep < 5) { q = look(get(d, "Resources"), area, deep + 1); memo.set(s, (q = { ...q, ink: q.ink + bytes(s) })); }
+      if (q) { r.font = Math.max(r.font, q.font); r.px += q.px; r.ink += q.ink; }
+    }
+    return r;
+  };
+  for (const p of doc.getPages()) {
+    const { w, h } = visualSize(p), r = look(p.node.Resources(), w * h), c = get(p.node, "Contents"); if (r.font > 1 || r.px < w * h || r.ink + (c?.asArray ? c.asArray().map((x) => C.lookup(x)) : [c]).reduce((a, x) => a + bytes(x), 0) > 4000) continue; // words drawn as lines take more than that
+    sum.plain++; if (!r.font) sum.scans++;
+  }
+  for (const [, s] of C.enumerateIndirectObjects()) if (s instanceof P.PDFRawStream && !s.dict.has(N("Filter")) && !/^(EmbeddedFile|Metadata)$/.test(word(get(s.dict, "Type"))) && word(get(s.dict, "Subtype")) !== "Image") sum.gain += bytes(s) / 2; // never packed
+  return sum;
+}
+/** Bytes or Blob of a PDF made here -> {n: pages, r: width / height of page 1, locked: a password is needed to look, and what holds() says}, so that the place for its pictures is known before it is opened. */
+export const shape = new WeakMap();
 export const L = {
-  lib: once(() => import("../vendor/pdf-lib.js")),
+  lib: once(async () => (L.pdf = ownLists(await import("../vendor/pdf-lib.js")))),
   zip: once(async () => (await import("./own/zip.js")).default),
   marked: once(async () => (await import("./own/md.js")).marked),
   qr: once(async () => (await import("./own/qr.js")).default),
@@ -13,6 +78,26 @@ export const L = {
     return m;
   }),
 };
+/* ---------- Engines on their way ---------- */
+/** Large parts are fetched here first, so that the page can say how far they are; the engine then gets them from the browser. coming.tell(words, "1.2 of 3 MB", share) and, at the end, tell() are set by ui.js, coming.size(url) -> {gz, raw} by offline.js. */
+export const coming = { tell: null, size: null }; const way = new Map(), bag = new Map();
+function onWay(what) {
+  const l = [...bag.values()]; if (!l.length || performance.now() - onWay.t < 200) return; onWay.t = performance.now();
+  const all = l.reduce((a, x) => a + x.gz, 0), in1 = l.reduce((a, x) => a + x.gz * (x.raw ? Math.min(1, x.n / x.raw) : 0), 0), mb = (n) => (n / 1048576).toFixed(1);
+  if (all > 104858) coming.tell?.(what, `${mb(in1)} of ${mb(all)} MB`, in1 / all);
+}
+/** One part, once. what: "the reader", as in "Getting the reader". */
+export function fetchPart(url, what, init) {
+  if (new URL(url, import.meta.url).origin !== new URL(import.meta.url).origin) throw new TypeError("Not a part of this site: " + url); // nothing but our own files
+  if (!way.has(url)) way.set(url, (async () => {
+    if (await globalThis.caches?.match(url, { ignoreVary: true }).catch(() => null)) return; const x = { n: 0, gz: 0, raw: 0 }; if (!bag.size) onWay.t = performance.now() + 200; bag.set(url, x); // what the browser still has comes at once, and is not worth a word
+    try {
+      const [r, s] = await Promise.all([fetch(url, init), coming.size?.(url).catch(() => null)]); if (!r.ok) throw new TypeError("Failed to fetch " + url); if (s) Object.assign(x, s); else if (!r.headers.get("content-encoding")) x.gz = x.raw = +r.headers.get("content-length") || 0;
+      if (!r.body?.getReader) await r.arrayBuffer(); else for (const rd = r.body.getReader(); ; ) { const { done, value } = await rd.read(); if (done) break; x.n += value.length; onWay(what); } x.n = x.raw; x.in = true;
+    } finally { if (!x.in) bag.delete(url); if ([...bag.values()].every((y) => y.in)) { bag.clear(); coming.tell?.(); } }
+  })().catch((e) => { way.delete(url); throw e; }));
+  return way.get(url);
+}
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 /** el("div.cls", {attrs, on: {}}, ...children) */
@@ -33,24 +118,45 @@ export function el(tag, at = {}, ...kids) {
 }
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 export const size = (n) => (n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(n < 10240 ? 1 : 0) + " KB" : (n / 1048576).toFixed(n < 104857600 ? 2 : 0) + " MB");
-export const stem = (n) => n.replace(/\.[^.]+$/, "") || "file";
+const stems = new Set();
+export const stem = (n) => { const s = n.replace(/\.[^.]+$/, "") || "file"; stems.add(s); return s; };
+/** The name of a file that is made again from a result counts on, "a-signed-2.pdf", in place of "a-signed-signed.pdf". Only words that a tool puts after the person's own name count, so "john-john" stays. */
+function again(name) {
+  const [, b, end] = /^(.*?)(\.\w+)?$/s.exec(name);
+  for (let i = b.length - 1; i > 0; i--) { const own = b.slice(0, i), add = b.slice(i); if (!stems.has(own) || !/^[ ,-].*[^\d\s-]/.test(add) || /-\d+$/.test(add)) continue; if (own.endsWith(add)) return `${own}-2${end || ""}`; const n = /-(\d{1,3})$/.exec(own); if (n && own.slice(0, n.index).endsWith(add)) return `${own.slice(0, n.index)}-${+n[1] + 1}${end || ""}`; }
+  return name;
+}
 export const plural = (n, w) => `${n.toLocaleString("en-IN")} ${w}${n === 1 ? "" : "s"}`;
-export const tick = () => new Promise((r) => setTimeout(r));
+/** A tab behind another one gets no frames, and its timers are held back. Work goes on there with messages instead. */
+const behind = () => typeof document !== "undefined" && document.hidden, soon = (f) => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); f(); }; c.port2.postMessage(0); };
+/** go() asks the browser for one frame: that comes in a tab behind another one too, or when the tab goes there meanwhile. */
+function framed(go) {
+  const raf = window.requestAnimationFrame;
+  window.requestAnimationFrame = (f) => { let done = false; const run = () => { if (done) return; done = true; document.removeEventListener("visibilitychange", hid); f(performance.now()); }, hid = () => behind() && soon(run); document.addEventListener("visibilitychange", hid); hid(); return raf.call(window, run); };
+  try { go(); } finally { window.requestAnimationFrame = raf; }
+}
+/** Lets the page breathe. In a job that is being stopped it throws. */
+export const tick = () => new Promise((r) => (behind() ? soon(r) : setTimeout(r))).then(check);
 export const uid = () => Math.random().toString(36).slice(2, 9);
 export class UserError extends Error {}
+/** There was nothing to do in this file. The tool says so; in a workflow the file goes on to the next step as it is, see pile.js. */
+export const idle = (say) => Object.assign(new UserError(say), { idle: true });
 export function download(blob, name) {
+  if (download.room?.(blob, name)) return; // inside a ZIP it goes back there, see zip-room.js
   const a = el("a", { href: URL.createObjectURL(blob), download: name });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 export const TYPES = { pdf: "application/pdf", zip: "application/zip", txt: "text/plain", md: "text/markdown", html: "text/html", csv: "text/csv", json: "application/json", jpg: "image/jpeg", png: "image/png", tif: "image/tiff", webp: "image/webp", epub: "application/epub+zip", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation" };
-export const out = (name, data, extra = {}) => ({ name, blob: data instanceof Blob ? data : new Blob([data], { type: TYPES[name.split(".").pop()] || "application/octet-stream" }), ...extra });
+export const out = (name, data, extra = {}) => { name = again(name); const blob = data instanceof Blob ? data : new Blob([data], { type: TYPES[name.split(".").pop()] || "application/octet-stream" }); if (blob !== data && shape.has(data)) shape.set(blob, shape.get(data)); return { name, blob, ...extra }; };
+/** For the pictures beside a result, out(name, bytes, {seen: seen(list)}): what was put on which page. list: {p: page from 0, x, y, w, h from its top left, W, H: its size}, or only {p}. */
+export function seen(list, word) { const ring = {}, ps = [...new Set(list.map((o) => o.p + 1))].sort((a, b) => a - b); for (const o of list) if (o.W && (ring[o.p + 1] ||= []).length < 6) ring[o.p + 1].push([o.x / o.W, o.y / o.H, o.w / o.W, o.h / o.H]); return { pages: ps, ring, ...(word && { word }) }; }
 export async function zipAll(outs, name) {
-  const Z = await L.zip(), z = new Z(), used = new Set();
+  const Z = await L.zip(), z = new Z(), used = new Set(), low = (s) => s.normalize("NFC").toLowerCase(); // Windows and Mac take "Bill.pdf" and "bill.pdf" for the same file
   for (const o of outs) {
     let n = o.name, i = 2;
-    while (used.has(n)) n = o.name.replace(/(\.[^.]+)?$/, ` (${i++})$1`);
-    used.add(n); z.file(n, o.blob);
+    while (used.has(low(n))) n = o.name.replace(/(\.[^.]+)?$/, ` (${i++})$1`);
+    used.add(low(n)); z.file(n, o.blob);
   }
   return out(name, await z.generateAsync({ type: "blob", compression: "STORE" }));
 }
@@ -78,45 +184,115 @@ export const rangeName = (ix) => {
 };
 
 /* ---------- Opening ---------- */
-export async function openJs(bytes, password) {
+const jsTask = async (bytes, password, from) => {
   const m = await L.js();
-  const task = m.getDocument({ fontExtraProperties: true, data: bytes.slice(), password, cMapUrl: V + "pdfjs/cmaps/", cMapPacked: true, standardFontDataUrl: V + "pdfjs/standard_fonts/", wasmUrl: V + "pdfjs/wasm/", iccUrl: V + "pdfjs/iccs/", isEvalSupported: false, enableXfa: false, verbosity: 0 });
-  return task.promise;
+  return m.getDocument({ fontExtraProperties: true, ...(from || { data: bytes.slice() }), password, cMapUrl: V + "pdfjs/cmaps/", cMapPacked: true, standardFontDataUrl: V + "pdfjs/standard_fonts/", wasmUrl: V + "pdfjs/wasm/", iccUrl: V + "pdfjs/iccs/", isEvalSupported: false, enableXfa: false, verbosity: 0 });
+};
+/* pdf.js never answers a question that was still open when its file is closed, so in a job each question also ends with the job. */
+const cut = (o, ks) => { for (const k of ks) { const f = o[k]; if (f && !Object.hasOwn(o, k)) o[k] = (...a) => until(f.apply(o, a)); } return o; };
+/** Closes a file of a stopped job at once. An engine that is still busy with a page a second later is ended the hard way. */
+function shut(t) {
+  const bye = t.destroy(), end = setTimeout(() => { try { t._transport?.commonObjs.clear(); t._transport?.fontLoader.clear(); t._rendererWorker?.destroy(); t._worker?.destroy(); } catch (e) { console.warn(e); } }, 1000);
+  bye.catch(() => {}).then(() => clearTimeout(end)); t.destroy = async () => {};
+}
+/** A PDF opened from its Blob to look at a few pages. Of a large one only the parts that are needed are read. Gives the task: {promise, destroy()}. */
+export async function openBlob(b) {
+  const keep = { isImageDecoderSupported: false }; // the browser's own decoder held on to 35 MB for each large photo, long after the file was closed
+  if (b.size < 4e6) return jsTask(null, undefined, { ...keep, data: new Uint8Array(await b.arrayBuffer()) });
+  const m = await L.js(), range = new m.PDFDataRangeTransport(b.size, null); let t;
+  range.requestDataRange = (a, z) => b.slice(a, z).arrayBuffer().then((d) => range.onDataRange(a, new Uint8Array(d))).catch(() => t?.destroy());
+  return (t = await jsTask(null, undefined, { ...keep, range, rangeChunkSize: 262144, disableAutoFetch: true, disableStream: true }));
+}
+/** A file opened for a job is closed when the job is stopped, which ends whatever was being read or drawn from it. */
+export async function openJs(bytes, password) {
+  const t = await jsTask(bytes, password); if (!inJob()) return t.promise;
+  onStop(() => shut(t)); const d = cut(await until(t.promise), ["getMetadata", "getOutline", "getDestination", "getPageIndex", "getPageLabels", "getAttachments", "getFieldObjects", "getPermissions"]), get = d.getPage;
+  d.getPage = async (n) => cut(await until(get.call(d, n)), ["getTextContent", "getOperatorList", "getAnnotations"]); return d;
 }
 export async function openLib(bytes, o = {}) {
   const { PDFDocument } = await L.lib();
   return PDFDocument.load(bytes, { updateMetadata: false, ...o });
 }
-/** A File -> {name, bytes, size, pdf, pages}. A locked PDF asks for its password and is decrypted in memory. */
-export async function intake(file, askPassword) {
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const f = { id: uid(), name: file.name || "file", type: file.type, bytes, size: bytes.length, file };
-  const head = String.fromCharCode(...bytes.subarray(0, 1024));
-  if (!head.includes("%PDF-") && !/\.pdf$/i.test(f.name)) return f;
-  f.pdf = true;
-  const m = await L.js();
-  let pw, d;
-  for (let bad = false; ; bad = true) {
-    try { d = await openJs(bytes, pw); break; } catch (e) {
-      if (e?.name !== "PasswordException") throw Object.assign(new UserError(`“${f.name}” could not be opened: it is damaged or is not a PDF. The Repair tool may be able to recover it.`), { damaged: f });
-      pw = askPassword ? await askPassword(f.name, bad) : null;
-      if (pw == null) throw new UserError(`“${f.name}” is locked, so it was left out.`);
-    }
+/* Passwords that worked on this page, newest first, so the next locked file can be tried with them. Only in memory, and gone when the page is left. */
+const keys = [], MAXKEYS = 4;
+const keepKey = (pw) => { if (!pw) return; const i = keys.indexOf(pw); if (i >= 0) keys.splice(i, 1); keys.unshift(pw); keys.length = Math.min(keys.length, MAXKEYS); };
+if (typeof window !== "undefined") addEventListener("pagehide", () => { keys.length = 0; });
+const has = (b, t, n = b.length) => { const c = [...t].map((x) => x.charCodeAt(0)); for (let i = b.indexOf(c[0]); i >= 0 && i < n; i = b.indexOf(c[0], i + 1)) if (c.every((x, k) => b[i + k] === x)) return true; return false; };
+/** What a file that is not a PDF really is, from its bytes: an ending, "html", "empty", or "" when nothing is known. */
+export function sniff(b) {
+  if (!b.length) return "empty"; const h = String.fromCharCode(...b.subarray(0, 400));
+  if (h.startsWith("\xff\xd8\xff")) return "jpg"; if (h.startsWith("\x89PNG")) return "png"; if (/^GIF8/.test(h)) return "gif"; if (/^RIFF[^]{4}WEBP/.test(h)) return "webp";
+  if (h.startsWith("PK\x03\x04")) return has(b, "word/document") ? "docx" : has(b, "xl/workbook") ? "xlsx" : has(b, "ppt/presentation") ? "pptx" : has(b, "application/epub+zip", 200) ? "epub" : "zip";
+  return /^\W*<(!doctype\s+html|html|head|body)\b/i.test(h) ? "html" : "";
+}
+const INSIDE = { jpg: "a picture", png: "a picture", gif: "a picture", webp: "a picture", pdf: "a PDF", docx: "a Word file", xlsx: "an Excel file", pptx: "a PowerPoint file", epub: "an e-book", zip: "a ZIP or an Office file", html: "a web page", old: "an old or locked Office file" };
+/** Looks at the first bytes of a file that is not named as a PDF. Says what is wrong when it is empty, or holds something else than its name says, before a tool stumbles over it. "" when nothing speaks against it, also for kinds this does not know. */
+export async function wrongInside(f) {
+  const x = /\.(\w+)$/.exec(f.name || "")?.[1].toLowerCase() || ""; if (x === "pdf" || f.type === "application/pdf") return ""; if (!f.size) return `“${f.name}” is empty. Save or download it again, then add it.`;
+  let b; try { b = new Uint8Array(await f.slice(0, 4100).arrayBuffer()); } catch { return ""; } // the tool says why it cannot be read
+  const h = String.fromCharCode(...b.subarray(0, 16)), is = has(b, "%PDF-", 1024) ? "pdf" : h.startsWith("\xd0\xcf\x11\xe0") ? "old" : sniff(b), no = (what) => (is ? `“${f.name}” is not ${what}. It is ${INSIDE[is]} with the wrong name.` : `“${f.name}” is not ${what}, or nothing is left of it. Get the file again if you can.`);
+  if (/^(jpe?g|jfif|png|gif|webp)$/.test(x)) return /^(jpg|png|gif|webp)$/.test(is) || (!is && (/^(BM|II\*\0|MM\0\*)|^[^]{4}ftyp/.test(h) || /^\s*</.test(h))) ? "" : no("a picture"); // a photo of an iPhone may be named .jpg
+  if (/^(do[ct][xm]|xl[st][xm]|pp[ts][xm]|epub|zip)$/.test(x)) return h.startsWith("PK") || is === "old" ? "" : no({ d: "a Word file", x: "an Excel file", p: "a PowerPoint file", e: "an e-book", z: "a ZIP" }[x[0]]);
+  if (/^(txt|text|csv|tsv|tab|md|markdown|mdown|json|x?html?)$/.test(x) && !/^(\xff\xfe|\xfe\xff)/.test(h) && ((is && is !== "html") || b.includes(0))) return no(/html?$/.test(x) ? "a web page" : "a text file");
+  return "";
+}
+/** Is this JPG or PNG cut off, as after a download that stopped? Then its end is missing. The person may still use it, so this only tells. */
+export async function cutOff(f) {
+  try {
+    const u8 = async (x) => new Uint8Array(await x.arrayBuffer()), h = await u8(f.slice(0, 8)), jpg = h[0] === 255 && h[1] === 216 && h[2] === 255, png = h[0] === 137 && h[1] === 80 && h[2] === 78; if (!jpg && !png) return false;
+    const t = await u8(f.slice(-12)), n = t.length; if (jpg ? t[n - 2] === 255 && t[n - 1] === 217 : String.fromCharCode(...t.subarray(4, 8)) === "IEND") return false;
+    const b = await u8(f), z = b.length, at = (i) => b[i] * 256 + b[i + 1]; let i = jpg ? 2 : 8; // something may follow the end, such as a short film, so all parts are walked through
+    if (png) { while (i + 12 <= z) { if (at(i + 4) === 0x4945 && at(i + 6) === 0x4e44) return false; i += 12 + at(i) * 65536 + at(i + 2); } return true; }
+    while (i + 1 < z) {
+      if (b[i] !== 255) { i = b.indexOf(255, i); if (i < 0) return true; continue; } const m = b[i + 1]; if (m === 217) return false;
+      if (m === 255) i++; else if (m === 0 || m === 1 || (m >= 208 && m <= 216)) i += 2; else { if (i + 3 >= z) return true; i += 2 + at(i + 2); }
+    } return true;
+  } catch { return false; } // the tool says why it cannot be read
+}
+export const cutWords = (l) => (l.length === 1 ? `“${l[0]}” seems to be cut off: its end is missing, as after a download that stopped. You can still use it, but part of the picture may be missing. Get it again if you can.` : `${l.length} pictures seem to be cut off, as after a download that stopped: ${l.slice(0, 4).map((n) => `“${n}”`).join(", ")}${l.length > 4 ? ` and ${l.length - 4} more` : ""}. You can still use them, but parts may be missing. Get them again if you can.`);
+/** An error that a button can help with. kind: locked, damaged, other (really: what it is), gone. The words also stand alone. */
+export const trouble = (msg, kind, more) => Object.assign(new UserError(msg), { kind, ...more });
+/** Opens with the first of these passwords that fits, in one go, or throws a PasswordException. */
+async function openWith(bytes, tries) {
+  const task = await jsTask(bytes), left = [...new Set(tries)]; let pw = null, no;
+  const none = new Promise((_, j) => (no = j)); none.catch(() => {});
+  task.onPassword = (again) => { if (left.length) again((pw = left.shift())); else no(new DOMException("locked", "PasswordException")); };
+  try { return { d: await until(Promise.race([task.promise, none])), pw }; } catch (e) { task.destroy().catch(() => {}); throw e; }
+}
+/** Opens f with one of the passwords and takes the lock off in memory. False when none fits. */
+async function open(f, tries) {
+  let r; const { bytes } = f; await L.js();
+  try { r = await openWith(bytes, tries); } catch (e) {
+    if (e?.name === "PasswordException") return false; if (e?.name === "Stopped" || e instanceof RangeError || /memory|allocation|worker/i.test(e?.message)) throw e;
+    const is = has(bytes, "%PDF-", 1024) ? "" : sniff(bytes), more = { file: f.file, damaged: f, really: is };
+    if (is === "empty") throw trouble(`“${f.name}” is empty. Save or download it again, then add it.`, "gone", more);
+    if (is === "html") throw trouble(`“${f.name}” is a web page, not a PDF. The download may not have worked, so get the file again.`, "gone", more);
+    if (is && is !== "zip") throw trouble(`“${f.name}” is not a PDF. It is ${{ docx: "a Word file", xlsx: "an Excel file", pptx: "a PowerPoint file", epub: "an e-book" }[is] || "a picture"} with the wrong name.`, "other", more);
+    if (!has(bytes, "%PDF-") && !has(bytes, " obj")) throw trouble(`“${f.name}” is not a PDF, or nothing is left of it. Get the file again if you can.`, "gone", more);
+    throw trouble(`“${f.name}” is damaged and could not be opened. The Repair tool may be able to recover it.`, "damaged", more);
   }
-  f.pages = d.numPages;
-  let enc = pw != null;
-  if (!enc) { const perms = await d.getPermissions().catch(() => null); enc = perms != null; }
-  if (enc) {
+  const { d, pw } = r; f.pages = d.numPages; keepKey(pw);
+  try {
+    if (pw == null && (await until(d.getPermissions()).catch(() => null)) == null) return f;
     f.wasLocked = true; f.password = pw || "";
-    try {
-      const { PDFDocument } = await L.lib();
-      const src = await PDFDocument.load(bytes, { password: pw || "", updateMetadata: false });
-      f.bytes = await savePdf(src);
-      f.size = f.bytes.length;
-    } catch (e) { console.warn(e); throw new UserError(`“${f.name}” uses a kind of encryption this tool cannot remove.`); }
+    try { const { PDFDocument } = await L.lib(), src = await PDFDocument.load(bytes, { password: pw || "", updateMetadata: false }); f.bytes = await savePdf(src); f.size = f.bytes.length; } catch (e) { console.warn(e); throw new UserError(`“${f.name}” uses a kind of encryption this tool cannot remove.`); }
+    return f;
+  } finally { await d.loadingTask.destroy(); }
+}
+/** One more password for a file that intake() left locked. */
+export const tryKey = (f, pw) => open(f, [pw, pw.trim()].filter(Boolean));
+/** A File -> {name, bytes, size, pdf, pages}. A locked PDF is tried with the passwords that worked before on this page, then asks for its own, and is decrypted in memory. */
+export async function intake(file, askPassword) {
+  let bytes; try { bytes = new Uint8Array(await file.arrayBuffer()); } catch (e) { if (/NotReadable|NotFound/.test(e?.name)) throw new UserError(`“${file.name}” could not be read. If it was moved or changed, add it again.`); throw e; }
+  const f = { id: uid(), name: file.name || "file", type: file.type, bytes, size: bytes.length, file };
+  if (!has(bytes, "%PDF-", 1024) && !/\.pdf$/i.test(f.name)) return f;
+  f.pdf = true;
+  if (await open(f, keys)) return f;
+  for (let bad = false; ; bad = true) {
+    const pw = askPassword ? await askPassword(f.name, bad) : null;
+    if (pw == null) throw trouble(`“${f.name}” is locked, so it was left out.`, "locked", { file, locked: f });
+    if (await tryKey(f, pw)) return f;
   }
-  await d.loadingTask.destroy();
-  return f;
 }
 
 /* ---------- Saving ---------- */
@@ -139,6 +315,7 @@ export function gc(doc) {
 export async function savePdf(doc, o = {}) {
   gc.P = await L.lib();
   await doc.flush();
+  const told = said.get(doc); try { if (told && doc.getProducer()?.includes("pdf-lib")) (await import("./tags.js")).speak(doc, told); doc.beforeSave?.(); if (doc.getCreator() === "PDFBachat" && doc.getTitle()) doc.catalog.getOrCreateViewerPreferences().setDisplayDocTitle(true); } catch (e) { console.warn(e); } // the language of what we wrote, the tags (tags.js), and the title in the window
   gc(doc);
   doc.setProducer("PDFBachat");
   return doc.save({ useObjectStreams: true, updateFieldAppearances: false, addDefaultPage: false, ...o });
@@ -161,7 +338,8 @@ export async function render(jsPage, { scale = 1, width, height, max = 16e6, can
   const c = canvas || document.createElement("canvas");
   c.width = Math.max(1, Math.round(vp.width)); c.height = Math.max(1, Math.round(vp.height));
   const g = c.getContext("2d", { willReadFrequently: false });
-  await jsPage.render({ canvas: c, canvasContext: g, viewport: vp, background: bg, annotationMode: 1, ...(noText && { operationsFilter: (i, ol) => !(ol.fnArray[i] >= 44 && ol.fnArray[i] <= 47) }) }).promise;
+  const t = jsPage.render({ canvas: c, canvasContext: g, viewport: vp, background: bg, annotationMode: 1, ...(noText && { operationsFilter: noText.call ? noText : (i, ol) => !(ol.fnArray[i] >= 44 && ol.fnArray[i] <= 47) }) }); t.onContinue = framed;
+  try { await until(t.promise, () => t.cancel()); } catch (e) { if (stopping()) c.width = c.height = 0; throw e; }
   c.scale = s;
   return c;
 }
@@ -173,8 +351,16 @@ export async function loadImage(src) {
   try { await im.decode(); } catch { throw new UserError(`This browser cannot read ${src.name ? "“" + src.name + "”" : "that picture"}.`); }
   return im;
 }
+/** createImageBitmap() that also takes a photo that is cut off: the browser refuses it there, but shows it in a page. */
+export const bitmapOf = (f) => createImageBitmap(f).catch(async () => { const im = await loadImage(f), c = canvasOf(im, im.naturalWidth, im.naturalHeight), b = await createImageBitmap(c); c.width = 0; return b; });
+/** An empty canvas of w by h. A phone leaves one that is too large blank without a word (an iPhone with iOS 17: over 16.7 million pixels), so a large one is tried with a dot, and made smaller when it has to be. */
+export function emptyCanvas(w, h) {
+  const c = el("canvas"), set = (k, f) => { c.width = Math.max(1, f(w * k)); c.height = Math.max(1, f(h * k)); }; set(1, Math.round); if (c.width * c.height <= 16.7e6) return c;
+  try { const g = c.getContext("2d"); g.fillRect(0, 0, 1, 1); const ok = g.getImageData(0, 0, 1, 1).data[3] === 255; g.clearRect(0, 0, 1, 1); if (ok) return c; } catch { /* too large */ }
+  set(Math.min(Math.sqrt(16.7e6 / (w * h)), 16384 / Math.max(w, h)), Math.floor); return c;
+}
 export function canvasOf(im, w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, bg) {
-  const c = el("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h));
+  const c = emptyCanvas(w, h);
   const g = c.getContext("2d");
   if (bg) { g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); }
   g.drawImage(im, 0, 0, c.width, c.height);
@@ -214,12 +400,14 @@ export function encodable(font, s) {
   for (const ch of s) if (!set.has(ch.codePointAt(0))) return false;
   return true;
 }
+/** Arabic and Hebrew lines run from the right, so that their full stop and brackets stand where they belong. x stays the left end. */
+const facing = (g, t) => { if (startsRtl(t)) { g.direction = "rtl"; g.textAlign = "left"; } };
 export function textPic(text, { size: sz, fam = "sans", bold, italic, color = "#000000", k = 4 }) {
   const c = el("canvas"), f = `${italic ? "italic " : ""}${bold ? "bold " : ""}${sz * k}px ${FAM[fam][4]}`;
-  let g = c.getContext("2d"); g.font = f;
+  let g = c.getContext("2d"); g.font = f; facing(g, text);
   const w = Math.max(1, Math.ceil(g.measureText(text).width + sz * k * 0.1));
   c.width = Math.min(w, 8000); c.height = Math.ceil(sz * k * 1.6);
-  g = c.getContext("2d"); g.font = f; g.fillStyle = color; g.textBaseline = "alphabetic";
+  g = c.getContext("2d"); g.font = f; facing(g, text); g.fillStyle = color; g.textBaseline = "alphabetic";
   g.fillText(text, 0, sz * k * 1.15);
   return { canvas: c, w: c.width / k, h: c.height / k, base: c.height / k - sz * 1.15 };
 }
@@ -229,14 +417,17 @@ export async function measure(doc, text, o) {
   if (encodable(f, text)) return f.widthOfTextAtSize(text, o.size);
   return textPic(text, o).w;
 }
+const said = new WeakMap(); // what was written with drawLine, to tell its language
 /** One line at a baseline. Scripts the built-in PDF fonts lack (Hindi, Tamil, ₹ ...) are drawn as a sharp picture. */
 export async function drawLine(doc, page, text, { x, y, size: sz, fam, bold, italic, color = "#000000", opacity = 1, rotate = 0 }) {
-  if (!text) return;
+  if (!text) return; const was = said.get(doc) || ""; if (was.length < 20000) said.set(doc, was + text + "\n");
   const P = await L.lib(), f = await stdFont(doc, fam, bold, italic);
   if (encodable(f, text)) return page.drawText(text, { x, y, size: sz, font: f, color: P.rgb(...rgbOf(color)), opacity, rotate: P.degrees(rotate) });
   const t = textPic(text, { size: sz, fam, bold, italic, color });
   const im = await doc.embedPng(await toBytes(t.canvas)), a = (rotate * Math.PI) / 180;
   page.drawImage(im, { x: x + Math.sin(a) * t.base, y: y - Math.cos(a) * t.base, width: t.w, height: t.h, opacity, rotate: P.degrees(rotate) });
+  // The same words lie over the picture unseen, so that they can be found and copied. A page is saved without them rather than not at all.
+  try { await (await import("./unseen.js")).layWords(doc, page, text, { size: sz, x, y, rotate, room: t.w, style: `${italic ? "italic " : ""}${bold ? "bold" : ""}`, fam: FAM[fam || "sans"][4] }); } catch (e) { console.warn(e); }
 }
 export async function embedPic(doc, bytes) {
   if (bytes[0] === 0xff && bytes[1] === 0xd8) { try { return await doc.embedJpg(bytes); } catch {} }
@@ -244,24 +435,29 @@ export async function embedPic(doc, bytes) {
   const im = await loadImage(new Blob([bytes]));
   return doc.embedPng(await toBytes(canvasOf(im)));
 }
+/** The same, but a phone photo that carries a turn note stands as people see it. */
+export async function uprightPic(doc, bytes) {
+  if (bytes[0] !== 0xff || (await import("./html2pdf.js")).jpegTurn(bytes) < 2) return embedPic(doc, bytes);
+  const im = await loadImage(new Blob([bytes], { type: "image/jpeg" })); try { return await doc.embedJpg(await toBytes(canvasOf(im), "image/jpeg", 0.92)); } finally { URL.revokeObjectURL(im.src); }
+}
 
 /* ---------- Reading text ---------- */
 const mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
 const at = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
 const pale = (c) => /^#f[a-f0-9]f[a-f0-9]f[a-f0-9]$/i.test(c);
-/** What is drawn on a page, in view coordinates: straight rules (h, v), shapes, pictures, and the ink colour of each piece of text. */
-export async function drawn(pg) {
+/** What is drawn on a page, in view coordinates: straight rules (h, v), shapes, pictures, and the ink colour of each piece of text. each: also where every letter stands, as ink[].at = [[letter, left, right, true when it was painted over later]]. */
+export async function drawn(pg, each) {
   const { OPS: O } = await L.js(), ol = await pg.getOperatorList(), vp = pg.getViewport({ scale: 1 }), W = vp.width, H = vp.height;
-  const h = [], v = [], shapes = [], pics = [], ink = [], st = [];
-  let c = { m: vp.transform, fill: "#000000", stroke: "#000000", tm: [1, 0, 0, 1, 0, 0], lx: 0, ly: 0, x: 0, lead: 0, cs: 0, ws: 0, hs: 1, rise: 0, size: 1, fm: 0.001, mode: 0 };
+  const h = [], v = [], shapes = [], pics = [], ink = [], st = [], lids = [];
+  let c = { m: vp.transform, fill: "#000000", stroke: "#000000", tm: [1, 0, 0, 1, 0, 0], lx: 0, ly: 0, x: 0, lead: 0, cs: 0, ws: 0, hs: 1, rise: 0, size: 1, fm: 0.001, mode: 0, lw: 1 };
   const bbox = (pts) => { const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]); return { x: Math.min(...xs), y: Math.min(...ys), x2: Math.max(...xs), y2: Math.max(...ys) }; };
-  const line = (a, b, soft) => { if (Math.abs(a[1] - b[1]) < 0.7 && Math.abs(a[0] - b[0]) > 5) h.push({ p: (a[1] + b[1]) / 2, a: Math.min(a[0], b[0]), b: Math.max(a[0], b[0]), soft }); else if (Math.abs(a[0] - b[0]) < 0.7 && Math.abs(a[1] - b[1]) > 5) v.push({ p: (a[0] + b[0]) / 2, a: Math.min(a[1], b[1]), b: Math.max(a[1], b[1]), soft }); else return Math.hypot(a[0] - b[0], a[1] - b[1]) > 5; };
+  const line = (a, b, soft) => { if (Math.abs(a[1] - b[1]) < 0.7 && Math.abs(a[0] - b[0]) > 5) h.push({ p: (a[1] + b[1]) / 2, a: Math.min(a[0], b[0]), b: Math.max(a[0], b[0]), soft, c: soft ? c.fill : c.stroke, w: soft ? 0 : c.lw * Math.hypot(c.m[2], c.m[3]) }); else if (Math.abs(a[0] - b[0]) < 0.7 && Math.abs(a[1] - b[1]) > 5) v.push({ p: (a[0] + b[0]) / 2, a: Math.min(a[1], b[1]), b: Math.max(a[1], b[1]), soft }); else return Math.hypot(a[0] - b[0], a[1] - b[1]) > 5; };
   const pic = (m, extra) => { const b = bbox([at(m, 0, 0), at(m, 1, 0), at(m, 0, 1), at(m, 1, 1)]); b.x = Math.max(0, b.x); b.y = Math.max(0, b.y); b.x2 = Math.min(W, b.x2); b.y2 = Math.min(H, b.y2); if (b.x2 - b.x > 3 && b.y2 - b.y > 3) pics.push({ ...b, ...extra }); };
   const move = (x, y) => { c.x = c.lx += x; c.ly += y; };
   const show = (gl) => {
-    const m = mul(c.m, c.tm); let s = "", p = at(m, c.x, c.ly + c.rise);
-    for (const g of gl || []) { if (g?.unicode?.trim() && !s.trim()) p = at(m, c.x, c.ly + c.rise); if (typeof g === "number") c.x -= (g * c.size * c.hs) / 1000; else if (g) { s += g.unicode || ""; c.x += (g.width * c.size * c.fm + (g.isSpace ? c.ws : 0) + c.cs) * c.hs; } }
-    if (s.trim()) ink.push({ s, x: p[0], y: p[1], x2: at(m, c.x, c.ly)[0], c: c.fill, hidden: c.mode === 3 });
+    const m = mul(c.m, c.tm); let s = "", p = at(m, c.x, c.ly + c.rise); const al = each && [];
+    for (const g of gl || []) { if (g?.unicode?.trim() && !s.trim()) p = at(m, c.x, c.ly + c.rise); if (typeof g === "number") c.x -= (g * c.size * c.hs) / 1000; else if (g) { s += g.unicode || ""; const x0 = c.x; c.x += (g.width * c.size * c.fm + (g.isSpace ? c.ws : 0) + c.cs) * c.hs; if (al && g.unicode?.trim()) al.push([g.unicode, at(m, x0, 0)[0], at(m, x0 + g.width * c.size * c.fm * c.hs, 0)[0]]); } }
+    if (s.trim()) ink.push({ s, x: p[0], y: p[1], x2: at(m, c.x, c.ly)[0], c: c.fill, hidden: c.mode === 3, ...(al && { at: al }) });
   };
   for (let i = 0; i < ol.fnArray.length; i++) {
     const a = ol.argsArray[i];
@@ -273,6 +469,8 @@ export async function drawn(pg) {
       case O.transform: c.m = mul(c.m, a); break;
       case O.setFillRGBColor: c.fill = a[0]; break;
       case O.setStrokeRGBColor: c.stroke = a[0]; break;
+      case O.setLineWidth: c.lw = a[0]; break;
+      case O.setGState: for (const [k, q] of a[0] || []) if (k === "ca") c.al = q; else if (k === "BM") c.bm = q !== "source-over" && q !== "Normal"; break;
       case O.setFillColorN: c.fill = "#808080"; break;
       case O.beginText: c.tm = [1, 0, 0, 1, 0, 0]; c.x = c.lx = c.ly = 0; break;
       case O.setTextMatrix: c.tm = a[0].length ? a[0] : a; c.x = c.lx = c.ly = 0; break;
@@ -309,8 +507,8 @@ export async function drawn(pg) {
         }
         for (const s of subs) {
           const b = bbox(s), bw = b.x2 - b.x, bh = b.y2 - b.y; if (b.x2 < 0 || b.y2 < 0 || b.x > W || b.y > H) continue;
-          let odd = curvy;
-          if (!curvy && !sk && bh < 2.6 && bw > 5) { if (!pale(col)) h.push({ p: (b.y + b.y2) / 2, a: b.x, b: b.x2 }); }
+          let odd = curvy; if (each && !sk && !curvy && s.length < 6 && bw > 3 && bh > 3 && (c.al ?? 1) > 0.99 && !c.bm && s.every((q) => (q[0] - b.x < 0.1 || b.x2 - q[0] < 0.1) && (q[1] - b.y < 0.1 || b.y2 - q[1] < 0.1))) lids.push({ ...b, n: ink.length });
+          if (!curvy && !sk && bh < 2.6 && bw > 5) { if (!pale(col)) h.push({ p: (b.y + b.y2) / 2, a: b.x, b: b.x2, c: c.fill, w: bh }); }
           else if (!curvy && !sk && bw < 2.6 && bh > 5) { if (!pale(col)) v.push({ p: (b.x + b.x2) / 2, a: b.y, b: b.y2 }); }
           else if (!curvy) { const q = sk ? s : s.concat([s[0]]); for (let j = 1; j < q.length; j++) if (pale(col) && sk) break; else if (line(q[j - 1], q[j], !sk && !both)) odd = true; }
           if (!(pale(c.fill) && !sk && !both)) all.push({ ...b, odd, fill: !sk && bw > 3 && bh > 3 });
@@ -319,6 +517,7 @@ export async function drawn(pg) {
       }
     }
   }
+  for (const l of lids) for (const k of ink.slice(0, l.n)) if (k.y > l.y && k.y < l.y2) for (const q of k.at) if ((q[1] + q[2]) / 2 > l.x && (q[1] + q[2]) / 2 < l.x2) q[3] = true; // painted over
   return { h, v, shapes, pics, ink, w: W, h_: H };
 }
 let ruler;
@@ -335,9 +534,78 @@ export async function upright(pg) {
 }
 const FONTS = /^(arial|helvetica|times|courier|calibri|cambria|georgia|verdana|tahoma|garamond|trebuchet|consolas|segoe|nirmala|mangal|aptos|candara|constantia|corbel|century|bookman|palatino|kokila|utsaah|aparajita|roboto|lato|open ?sans|noto|montserrat|poppins|inter|liberation|dejavu)/i;
 const fontName = (n) => { const s = n.replace(/^[A-Z]{6}\+/, "").replace(/[-,](bold|italic|oblique|regular|roman|medium|light|semi|black|book|ital|bd|mt).*$/i, "").replace(/(PS)?MT$/, "").replace(/PS$/, "").replace(/([a-z])([A-Z])/g, "$1 $2").trim(); return FONTS.test(s) ? s : ""; };
+/* Some makers (browsers and office programs among them) draw joined letters, above all Indian ones, as shapes and note the real text beside them. The PDF engine passes over that note, so letters would go missing: read it here and put it in place. */
+const SPACE = /\s/;
+function notesIn(code) {
+  const out = []; let next = null;
+  for (const m of code.matchAll(/\/ActualText\s*(<[0-9A-Fa-f\s]*>|\((?:\\[\s\S]|[^\\)])*\))|(?<![\w\/])(BDC|BMC)(?!\w)|\((?:\\[\s\S]|[^\\()])*\)/g)) {
+    if (m[2]) { out.push(next); next = null; } else if (m[1]) {
+      let b = m[1][0] === "<" ? (m[1].replace(/[^0-9A-Fa-f]/g, "").match(/../g) || []).map((x) => parseInt(x, 16)) : [...m[1].slice(1, -1).replace(/\\([0-7]{1,3}|[\s\S])/g, (_, c) => (/[0-7]/.test(c) ? String.fromCharCode(parseInt(c, 8)) : { n: "\n", r: "\r", t: "\t", b: "\b", f: "\f" }[c] ?? c))].map((c) => c.charCodeAt(0) & 255);
+      if (b[0] === 0xfe && b[1] === 0xff) { let s = ""; for (let i = 2; i + 1 < b.length; i += 2) s += String.fromCharCode(b[i] * 256 + b[i + 1]); next = s; } else next = String.fromCharCode(...b);
+    }
+  }
+  return out;
+}
+const files = new WeakMap(), told = new WeakMap(), IND = /[\u0900-\u0DFF]/;
+/** The drawing orders of a page, as written in the file. */
+async function orders(pg) {
+  const f = pg._transport; if (!files.has(f)) files.set(f, f.getData().then((b) => openLib(b)));
+  const P = await L.lib(), doc = await files.get(f), c = doc.getPage(pg.pageNumber - 1).node.Contents(), l = c instanceof P.PDFArray ? c.asArray().map((x) => doc.context.lookup(x)) : [c];
+  return l.map((q) => { const b = P.decodePDFRawStream(q).decode(); let s = ""; for (let k = 0; k < b.length; k += 8192) s += String.fromCharCode(...b.subarray(k, k + 8192)); return s; }).join("\n");
+}
+/** getTextContent() of a page with no Indian letter missing. A page without Indian letters comes as the engine gives it, unless all is set. Use this, not pg.getTextContent(), for text that people will read or search. */
+export function content(pg, all = false) {
+  let k = told.get(pg); if (!k) told.set(pg, (k = {}));
+  return (k[all] ||= (async () => {
+    let t = await pg.getTextContent(); const ind = t.items.some((i) => IND.test(i.str)); if (!pg._transport || !(ind || all)) return t;
+    try { t = await spelled(pg, t); } catch (e) { console.warn(e); }
+    if (ind) { const l = t.items.map((i) => ({ ...i, s: i.str || "" })); unswap(l); t = { ...t, items: l.map(({ s, ...i }) => ({ ...i, str: s })) }; }
+    return t;
+  })());
+}
+/** The text of a page with those notes written in. Items that changed have n: for each letter, how many drawn ones come before it, and at the end how many there are. */
+async function spelled(pg, was) {
+  const { OPS: O, normalizeUnicode: plain } = await L.js(), ol = await pg.getOperatorList(), marks = [], lone = [], real = new Map(); let n = 0, form = 0, open = [], all = "";
+  for (let i = 0; i < ol.fnArray.length; i++) {
+    const f = ol.fnArray[i], a = ol.argsArray[i];
+    if (f === O.paintFormXObjectBegin || f === O.beginAnnotation) form++; else if (f === O.paintFormXObjectEnd || f === O.endAnnotation) form--;
+    else if (f === O.beginMarkedContent || f === O.beginMarkedContentProps) { const m = { a: all.length, gap: false, pre: real.get(all.length) || 0 }; if (!form) marks[n++] = m; m.own = !form && f === O.beginMarkedContentProps && a[0] === "Span" && a[1] == null; open.push(m); }
+    else if (f === O.endMarkedContent) { const m = open.pop(); if (m) { m.b = all.length; m.end = real.get(m.b) || 0; } }
+    else if (f === O.showText || f === O.showSpacedText || f === O.nextLineShowText || f === O.nextLineSetSpacingShowText) for (const g of a[a.length - 1] || []) if (g?.unicode != null) { if (/^[ \u00A0\u2000-\u200A\u3000]$/.test(g.unicode) || (/^\s$/.test(g.unicode) && !open.some((m) => m.own))) { real.set(all.length, (real.get(all.length) || 0) + 1); const m = open[open.length - 1]; if (m?.own) (m.in ||= []).push(all.length); } const t = g.unicode.replace(/\s/g, ""); if (/^\p{Cf}$/u.test(t)) { if (g.width > 0 || t !== "\u00AD") lone.push({ a: all.length, b: all.length, t: t === "\u00AD" ? "-" : t }); continue; } all += t; if (!t && open.length) open[open.length - 1].gap = true; }
+  }
+  // The engine also drops hyphens that the file calls "soft" though they are drawn, and the signs that join or part Indian letters.
+  const own = marks.some((m) => m.own);
+  if (!own && !lone.length) return was;
+  let said = own ? await orders(pg).then(notesIn, () => []) : []; if (said.length !== marks.length) said = [];
+  const t = await pg.getTextContent({ disableNormalization: true }), bare = t.items.map((x) => (x.str || "").replace(/\s/g, "")); let sum = 0; const kin = (q) => [...q].sort().join("");
+  // The engine turns Arabic and Hebrew pieces round, so there only the letters have to be the same, not their order. Such a piece stays as it is.
+  const back = bare.map((b) => { const q = all.slice(sum, (sum += b.length)); return b === q ? 0 : hasRtl(b) && kin(b) === kin(q) ? 1 : 2; }); if (sum !== all.length || back.includes(2)) return was;
+  const cuts = marks.map((m, i) => ({ ...m, t: said[i] })).filter((m) => m.t != null && m.b != null && all.slice(m.a, m.b) !== m.t.replace(/\s/g, "") && (m.t.trim() || m.a === m.b)); for (const m of lone) if (!cuts.some((q) => q.a < m.a && q.b > m.a)) cuts.push(m); cuts.sort((p, q) => p.a - q.a || p.b - q.b); let k = 0, at = 0;
+  // A joined letter can be coded as a space.
+  marks.forEach((m, i) => { if (m.in && said[i] && !SPACE.test(said[i])) for (const p of m.in) { const c = real.get(p) - 1; c > 0 ? real.set(p, c) : real.delete(p); } });
+  // Where the file writes its spaces out, a gap inside an Indian word is only a gap.
+  // Some files draw all the spaces of a line before its words: there the gaps are all we have.
+  const lines = marks.filter((m) => !m.own && real.get(m.a) > m.pre && m.b > m.a && ![...real.keys()].some((p) => p > m.a && p < m.b));
+  const hole = new Set(marks.flatMap((m) => (m.own && m.gap ? [m.a, m.b] : []))), strict = real.size > all.length * 0.02, tight = (p) => strict && !real.has(p) && (hole.has(p) || !lines.some((m) => p > m.a && p < m.b)) && IND.test((all[p - 1] || "") + (all[p] || "")), from = [];
+  const list = t.items.map((x, i) => {
+    from[i] = at; if (back[i]) { at += bare[i].length; while (cuts[k] && cuts[k].a < at) k++; return { ...x, str: plain(x.str) }; } if (x.str && !bare[i] && tight(at) && (hole.has(at) || x.width < Math.hypot(x.transform[2], x.transform[3]) * 0.45)) return { ...x, str: "" };
+    const from0 = at, to = (at += bare[i].length); const soft = () => cuts[k]?.gap && cuts[k].a === cuts[k].b && cuts[k].a === at; if (!bare[i] || !x.str) { if (x.str && soft()) { const m = cuts[k++]; return { ...x, str: m.put || !m.t.trim() ? "" : (m.pre ? " " : "") + m.t + (real.get(m.b) > m.end && t.items[i + 1]?.str && bare[i + 1] && !SPACE.test(t.items[i + 1].str[0]) ? " " : "") }; } return x; } let s = "", p = from0, done = false; const n = [], put = (q) => { s += q; while (n.length < s.length) n.push(p - from0); };
+    for (let q = 0; q <= x.str.length; q++) {
+      const c = x.str[q];
+      while (k < cuts.length && cuts[k].a === p && !(c == null && soft()) && (p < to || cuts[k].a === cuts[k].b) && !cuts[k].put && (c == null || !SPACE.test(c) || cuts[k].a === cuts[k].b)) { const m = cuts[k]; m.put = true; if (m.a === m.b && /^\s?$/.test(m.t)) { k++; continue; } put(m.t); if (m.a === m.b) { k++; if (m.gap && c != null && SPACE.test(c)) { done = true; break; } } else break; }
+      if (done) { done = false; continue; } if (c == null) break; if (SPACE.test(c)) { if (!tight(p)) put(c); continue; }
+      const m = cuts[k]; if (m?.put && p >= m.a && p < m.b) { if (++p >= m.b) k++; } else { put(c); p++; while (k < cuts.length && cuts[k].b < p) k++; }
+    }
+    if (s === x.str) return { ...x, str: plain(s) };
+    const fit = (q) => plain(q).normalize("NFC"), str = fit(s), m = []; for (let q = 0; q < s.length; q++) m[str.length === s.length ? q : fit(s.slice(0, q)).length] ??= n[q]; m.length = str.length; for (let q = 1; q < m.length; q++) m[q] ??= m[q - 1]; m.push(to - from0);
+    return { ...x, str, n: m };
+  });
+  list.forEach((x, i) => { if (!x.str?.trim() || Math.abs(x.transform[1]) > 0.01) return; let j = i + 1; while (list[j] && !list[j].str && !list[j].hasEOL) j++; const y = list[j]; if (y?.str && !y.str.trim() && real.has(from[j]) && !y.hasEOL && Math.abs(y.transform[5] - x.transform[5]) < 0.1) { const w = y.transform[4] - x.transform[4]; if (w > x.width * 0.7 && w < x.width) x.width = w; } if (!y?.str?.trim() || !tight(from[j]) || Math.abs(y.transform[5] - x.transform[5]) > x.height * 0.1) return; const w = y.transform[4] - x.transform[4]; if (w > 0 && w < t.items.slice(i, j).reduce((n, q, k) => n + (bare[i + k] ? q.width : Math.min(q.width, x.height * 0.4)), x.height * 0.6)) x.width = w; });
+  return { ...t, items: list };
+}
 /** Words on a page, in view coordinates at scale 1 (y down, y is the baseline). With fontsInfo each also has bold, italic, fam, font, color, href. */
-export async function items(pg, { fontsInfo = false, draw } = {}) {
-  const vp = pg.getViewport({ scale: 1 }), t = await pg.getTextContent();
+export async function items(pg, { fontsInfo = false, draw, all } = {}) {
+  const vp = pg.getViewport({ scale: 1 }), t = await content(pg, all), drew = new Map();
   const d = fontsInfo ? draw || (await drawn(pg)) : null, fi = {};
   const font = (n) => {
     if (fi[n]) return fi[n];
@@ -354,7 +622,7 @@ export async function items(pg, { fontsInfo = false, draw } = {}) {
     const [x, y] = at(v, m[4], m[5]);
     let ang = Math.round((Math.atan2(b, a) * 180) / Math.PI); if (Math.abs(ang) < 4) ang = 0;
     if (x < -20 || y < -5 || x > vp.width + 5 || y > vp.height + 20) continue;
-    res.push({ s: i.str, x, y, w: i.width, size: Math.hypot(c, e) || i.height || 10, ang, eol: i.hasEOL, ...font(i.fontName) });
+    res.push({ s: i.str, x, y, w: i.width, size: Math.hypot(c, e) || i.height || 10, ang, eol: i.hasEOL, ...(i.dir === "rtl" && { back: true }), ...font(i.fontName) }); if (i.n) drew.set(res[res.length - 1], i.n);
   }
   unswap(res);
   // The same words drawn twice to look bold.
@@ -366,12 +634,13 @@ export async function items(pg, { fontsInfo = false, draw } = {}) {
     res = res.flatMap((i) => {
       if (i.ang || !i.s.trim()) return [i];
       const on = [-1, 0, 1].flatMap((q) => by.get(Math.round(i.y) + q) || []).filter((k) => Math.abs(k.y - i.y) < 1.2 && k.x > i.x - 1.5 && k.x < i.x + i.w - 0.2).sort((a, b) => a.x - b.x);
-      const first = on[0]; if (!first) return [i];
-      if (on.every((k) => k.c === first.c) || on.reduce((n, k) => n + bare(k.s), 0) !== bare(i.s)) return [{ ...i, color: first.c }];
+      const first = on[0], n = drew.get(i); let sum = 0; if (!first) return [i];
+      if (on.every((k) => k.c === first.c) || on.reduce((n, k) => n + bare(k.s), 0) !== (n ? n[n.length - 1] : bare(i.s))) return [{ ...i, color: first.c }];
       const parts = []; let p = 0;
-      on.forEach((k, n) => {
+      on.forEach((k, o) => {
         let q = p, left = bare(k.s); while (q < i.s.length && left > 0) { if (/\S/.test(i.s[q])) left--; q++; }
-        if (n === on.length - 1) q = i.s.length;
+        if (n) { sum += bare(k.s); q = p; while (q < i.s.length && n[q] < sum) q++; }
+        if (o === on.length - 1) q = i.s.length;
         const l = parts[parts.length - 1], s = i.s.slice(p, q); p = q;
         if (l && l.color === k.c) { l.s += s; l.w = k.x2 - l.x; } else parts.push({ ...i, s, x: k.x, w: k.x2 - k.x, color: k.c });
       });
@@ -394,7 +663,28 @@ export async function items(pg, { fontsInfo = false, draw } = {}) {
       }
     }
   }
+  for (const i of res) i.s = undrawn(i.s);
   return { items: res, w: vp.width, h: vp.height };
+}
+/** The space between two pieces of a line, where the file has none. Chinese and Japanese letters stand apart without meaning a space. */
+const gapOf = (a, i, g) => (g > i.size * 0.16 && !/\s$/.test(a) && !/^\s/.test(i.s) && (g > i.size * 0.9 || glue(a, i.s)) ? " " : "");
+/** Puts the pieces of a segment in the order they are read, when that is not from left to right on the paper. mir: seen as in a mirror, see mirror(). */
+function reread(g) {
+  const m = !!g.runs[0].mir, rtl = isRtl(g.text); if (rtl === m && !(rtl && g.runs.some((i) => !hasRtl(i.s) && /\p{L}/u.test(i.s)))) return;
+  const cut = g.runs.map((i) => (/^ \S/.test(i.s) && i.conf != null ? { ...i, s: i.s.slice(1) } : i)); let l = rtl === m ? cut : [...cut].reverse(); if (rtl) l = l.every((i) => i.seq != null) ? l.sort((a, b) => a.seq - b.seq) : readOrder(l);
+  g.text = ""; g.runs = l.map((i, k) => { const p = l[k - 1], sp = p ? gapOf(g.text, i, Math.max(i.x - p.x - p.w, p.x - i.x - i.w)) : ""; g.text += sp + i.s; return sp ? { ...i, s: sp + i.s } : i; });
+}
+/** A page seen as in a mirror. Arabic and Urdu run from right to left: laid out that way, all the rules for left to right hold. */
+export const mirror = (its, d, w) => [its.map((i) => (i.ang ? i : { ...i, x: w - i.x - i.w, mir: !i.mir })), { ...d, h: d.h.map((l) => ({ ...l, a: w - l.b, b: w - l.a })), v: d.v.map((l) => ({ ...l, p: w - l.p })), shapes: d.shapes.map((s) => ({ ...s, x: w - s.x2, x2: w - s.x })), pics: d.pics.map((s) => ({ ...s, x: w - s.x2, x2: w - s.x })) }];
+/** Turns the places in finished blocks back again, and says which blocks run from right to left. */
+function unmirror(res, w) {
+  const done = new Set(), run = (i) => { if (done.has(i)) return; done.add(i); if (i.mir) { i.x = w - i.x - i.w; delete i.mir; } }, box = (b) => { if (done.has(b)) return; done.add(b); if (b.x2 != null) [b.x, b.x2] = [w - b.x2, w - b.x]; };
+  for (const b of res) {
+    if (b.turned != null) continue; box(b); b.runs?.forEach(run); if (b.tx != null) b.tx = w - b.tx; if (b.left != null) [b.left, b.right] = [w - b.right, w - b.left]; b.rtl = b.type === "table" || (b.type !== "pic" && (isRtl(b.text) || !/\p{L}/u.test(b.text)));
+    if (b.cols) for (const c of b.cols) if (!done.has(c)) { done.add(c); [c.a, c.b] = [w - c.b, w - c.a]; }
+    for (const c of b.cells?.flat() || []) if (c) { box(c); c.runs?.forEach(run); for (const l of c.lines || []) { box(l); l.runs.forEach(run); } }
+    if (b.type !== "table" && b.type !== "pic" && !b.rtl) b.align = { left: "right", right: "left" }[b.align] || b.align;
+  }
 }
 /** Rows from top to bottom, each split in segments wherever there is a wide gap. */
 export function rows(its, gap = 1.3) {
@@ -421,8 +711,9 @@ export function rows(its, gap = 1.3) {
     for (const i of r.its) {
       const g = s ? i.x - s.x2 : 0;
       if (!s || g > gap * Math.max(6, Math.min(i.size, s.size))) r.segs.push((s = { x: i.x, x2: i.x + i.w, y: r.y, size: i.size, text: i.s, runs: [i] }));
-      else { const sp = g > i.size * 0.16 && !/\s$/.test(s.text) && !/^\s/.test(i.s) ? " " : ""; s.text += sp + i.s; s.runs.push(sp ? { ...i, s: sp + i.s } : i); s.x2 = Math.max(s.x2, i.x + i.w); s.size = Math.max(s.size, i.size); }
+      else { const sp = gapOf(s.text, i, g); s.text += sp + i.s; s.runs.push(sp ? { ...i, s: sp + i.s } : i); s.x2 = Math.max(s.x2, i.x + i.w); s.size = Math.max(s.size, i.size); }
     }
+    for (const g of r.segs) if (g.runs[0].mir || hasRtl(g.text)) reread(g);
     r.size = main;
   }
   return rs.sort((a, b) => a.y - b.y);
@@ -445,8 +736,8 @@ function columns(rs) {
 const cellOf = (segs) => {
   // A line that stops short was broken on purpose; the others only ran out of room.
   const runs = [], far = Math.max(...segs.map((s) => s.x2)); let p = null;
-  for (const s of segs) { s.runs.forEach((r, i) => { const n = { ...r }; if (!i && p) n.s = (p.y !== s.y && p.x2 + (s.text.trim().match(/^\S+/)?.[0].length || 1) * s.size * 0.5 < far - 2 ? "\n" : " ") + n.s.trimStart(); runs.push(n); }); p = s; }
-  return { runs, text: runs.map((r) => r.s).join("").replace(/\n/g, " ").replace(/ {2,}/g, " ").trim(), cs: 1, rs: 1, x: Math.min(...segs.map((s) => s.x)), x2: Math.max(...segs.map((s) => s.x2)) };
+  for (const s of segs) { s.runs.forEach((r, i) => { const n = { ...r }; if (!i && p) n.s = (p.y !== s.y && p.x2 + (cjk(s.text) ? 2 : s.text.trim().match(/^\S+/)?.[0].length || 1) * s.size * 0.5 < far - 2 ? "\n" : glue(p.text, n.s)) + n.s.trimStart(); runs.push(n); }); p = s; }
+  return { runs, text: unspace(runs.map((r) => r.s).join("").replace(/\n/g, " ").replace(/ {2,}/g, " ").trim()), cs: 1, rs: 1, x: Math.min(...segs.map((s) => s.x)), x2: Math.max(...segs.map((s) => s.x2)) };
 };
 const blank = () => ({ runs: [], text: "", cs: 1, rs: 1 });
 function gridOf(rs, cols) {
@@ -461,7 +752,7 @@ function gridOf(rs, cols) {
   });
 }
 export const tableOf = (rs) => gridOf(rs, columns(rs)).map((r) => r.map((c) => c.text));
-const joinCell = (a, b) => (!b.text ? a : !a.text ? { ...b } : { ...a, runs: a.runs.concat(b.runs.map((r, i) => (i ? r : { ...r, s: "\n" + r.s.trimStart() }))), text: a.text + " " + b.text, x: Math.min(a.x, b.x), x2: Math.max(a.x2, b.x2) });
+const joinCell = (a, b) => (!b.text ? a : !a.text ? { ...b } : { ...a, runs: a.runs.concat(b.runs.map((r, i) => (i ? r : { ...r, s: "\n" + r.s.trimStart() }))), text: a.text + glue(a.text, b.text) + b.text, x: Math.min(a.x, b.x), x2: Math.max(a.x2, b.x2) });
 const table = (cells, o) => {
   const cols = o.cols || [];
   cols.forEach((c, k) => { const full = cells.map((r) => r[k]).filter((x) => x?.text && x.cs === 1), num = full.filter((x) => NUM.test(x.text)).length; if (num && num >= full.length * 0.6) c.num = true; const lo = Math.min(...full.map((x) => x.x)), hi = Math.max(...full.map((x) => x.x2)); const dl = full.reduce((s, x) => s + x.x - lo, 0), dr = full.reduce((s, x) => s + hi - x.x2, 0), n = full.length || 1; c.align = n > 1 && ((dr / n < 1.5 && dl / n > 3) || (c.num && k && dr <= dl && dr / n < 1.5)) ? "right" : n > 1 && dl / n > 3 && Math.abs(dl - dr) / n < 2 ? "center" : "left"; });
@@ -552,7 +843,7 @@ function regions(its, atoms, a, b, depth = 0) {
     for (const k of bands) if (!k.cross) {
       const l = k.r.flatMap((r) => r.segs.filter((s) => s.x2 <= x + 1 && !r.atom)), r = k.r.flatMap((q) => q.segs.filter((s) => s.x >= x - 1 && !q.atom));
       const lx = Math.min(...l.map((s) => s.x)), lb = Math.max(...l.map((s) => s.x2)), rx = Math.min(...r.map((s) => s.x)), rb = Math.max(...r.map((s) => s.x2));
-      if (l.length > 2 && r.length > 2 && med(l.map((s) => s.text.length)) > 19 && med(r.map((s) => s.text.length)) > 19 && med(l.map((s) => (s.x2 - s.x) / (lb - lx))) > 0.62 && med(r.map((s) => (s.x2 - s.x) / (rb - rx))) > 0.62 && rx - lb > 5) { k.two = true; score += l.length + r.length; }
+      if (l.length > 2 && r.length > 2 && med(l.map((s) => breadth(s.text))) > 19 && med(r.map((s) => breadth(s.text))) > 19 && med(l.map((s) => (s.x2 - s.x) / (lb - lx))) > 0.62 && med(r.map((s) => (s.x2 - s.x) / (rb - rx))) > 0.62 && rx - lb > 5) { k.two = true; score += l.length + r.length; }
     }
     if (score > (best?.score || 7)) best = { score, x, x2: x, bands }; else if (best && score === best.score && best.x2 === x - 2) best.x2 = x;
   }
@@ -635,14 +926,14 @@ function linear(its, atoms, { w, body, hs, dots = [], ext }) {
     const head = !toc && segs.length === 1 && /[\p{L}\p{N}]/u.test(text) && text.length < 160 ? (big && (big < 3 || bold || text.length < 90) ? big : bold && text.length < 90 && !/[.,;:]$/.test(text) && !segs[0].mark && !NUM.test(text) ? 3 : 0) : 0;
     const bullet = !!mk && !(head && !/^[•◦▪●○■\uE000-\uF8FF]/.test(mk));
     const mid0 = L0 > w * 0.4 || R0 < w * 0.6 ? (L0 + R0) / 2 : w / 2, align = x0 > L0 + 14 && R0 - x1 > 8 && (Math.abs(mid - mid0) < 6 || Math.abs(mid - (L0 + R0) / 2) < 4) ? "center" : x0 > L0 + (R0 - L0) * 0.4 && R0 - x1 < 4 && x0 > L0 + 60 ? "right" : "left";
-    const gap = prev ? r.y - prev.y : 0, word = (text.match(/^\S+/)?.[0].length || 1) * sz * 0.5, room = right - (prev?.x1 ?? 0);
-    const same = para && prev && !toc && !para.toc && segs.length === 1 && !bullet && gap > 0 && head === para.head && Math.abs(sz - para.size) < 1.1 && gap < sz * (para.head ? 1.6 : 1.95) && (para.n < 2 || gap < para.lead * 1.25 + 0.5) && !wall(prev.y, r.y);
+    const gap = prev ? r.y - prev.y : 0, word = (cjk(text.slice(0, 2)) ? 3 : text.match(/^\S+/)?.[0].length || 1) * sz * 0.5, room = right - (prev?.x1 ?? 0);
+    const same = para && prev && !toc && !para.toc && segs.length === 1 && !bullet && gap > 0 && head === para.head && Math.abs(sz - para.size) < 1.1 && gap < sz * (para.head ? 1.6 : hasRtl(text) || cjk(text) ? 2.2 : 1.95) && (para.n < 2 || gap < para.lead * 1.25 + 0.5) && !wall(prev.y, r.y);
     const full = align === "center" && para?.align === "center" ? room + (prev?.x0 - left) < word * 1.6 + 30 : para?.bullet || para?.head ? room < word + (right - left) * 0.25 : room < word + (right - left) * 0.12;
     const indent = para && !para.bullet && para.n > 1 && x0 > para.x + sz * 0.9 && prev.x0 < para.x + 4, under = para && (!para.bullet || x0 > para.x + 3 || (x0 > para.x - 2 && full && gap < para.size * 1.5));
     const fits2 = same && full && !indent && under && (align === para.align || (!head && (para.align !== "center" || para.n > 1 || para.x - x0 < sz * 4) && para.align !== "right" && align !== "right" && (para.n > 1 || x0 <= para.x + 2 || para.bullet)));
     if (fits2) {
       const last = para.runs[para.runs.length - 1];
-      if (/[a-z]-$/.test(last.s) && /^[a-z]/.test(text)) { last.s = last.s.slice(0, -1); last.hy = true; } else if (!/\s$/.test(last.s)) last.s += " ";
+      if (/[a-z]-$/.test(last.s) && /^[a-z]/.test(text)) { last.s = last.s.slice(0, -1); last.hy = true; } else if (!/\s$/.test(last.s)) last.s += glue(last.s, text);
       para.runs.push(...runs.map((x) => ({ ...x }))); if (align === "left" || para.align !== "center") para.align = para.align === "center" && x0 > L0 + 14 ? "center" : align === "right" ? para.align : "left";
       para.lead = para.n > 1 ? Math.max(para.lead, gap) : gap; para.n++; para.y2 = r.y; para.x2 = Math.max(para.x2, x1); if (para.n === 2 && !para.bullet && x0 < para.x - 6) { para.first = para.x - x0; para.x = x0; } if (para.bullet && para.n === 2) para.tx = x0; para.edge.push([x0, x1]);
     } else {
@@ -658,7 +949,7 @@ function linear(its, atoms, { w, body, hs, dots = [], ext }) {
   let xs = []; for (const b of res) if (b.bullet) { while (xs.length && b.x < xs[xs.length - 1] - 5) xs.pop(); if (!xs.length || b.x > xs[xs.length - 1] + 5) xs.push(b.x); b.level = xs.length - 1; } else if (b.type !== "p" || b.x < (xs[0] ?? 0) + 3) xs = [];
   return res;
 }
-const turned = (pg, by) => (by ? new Proxy(pg, { get: (o, k) => { if (k === "getViewport") return (q) => o.getViewport({ ...q, rotation: (o.getViewport({ scale: 1 }).rotation + by + 360) % 360 }); const x = o[k]; return typeof x === "function" ? x.bind(o) : x; } }) : pg);
+export const turned = (pg, by) => (by ? new Proxy(pg, { get: (o, k) => { if (k === "getViewport") return (q) => o.getViewport({ ...q, rotation: (o.getViewport({ scale: 1 }).rotation + by + 360) % 360 }); const x = o[k]; return typeof x === "function" ? x.bind(o) : x; } }) : pg);
 /** Text that is only noise: glyphs without a meaning, or Indian letters mixed with stray signs. */
 function garbage(s) {
   s = s.replace(/\s/g, ""); if (s.length < 12) return false;
@@ -666,7 +957,7 @@ function garbage(s) {
   return bad > s.length * 0.3 || (ind > 20 && odd > ind * 0.03);
 }
 /** Straight lines in a scan. They are taken out of the picture, because the OCR trips over them. */
-function scanRules(c) {
+export function scanRules(c) {
   const g = c.getContext("2d"), W = c.width, H = c.height, im = g.getImageData(0, 0, W, H), px = new Uint8Array(W * H), d = im.data, k = c.scale, long = Math.round(26 * k), h = [], v = [];
   const lum = (i) => d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11; let sum = 0, cnt = 0; for (let i = 0; i < px.length; i += 97) { sum += lum(i); cnt++; } const lim = Math.min(185, (sum / cnt) * 0.78);
   for (let i = 0; i < px.length; i++) px[i] = lum(i) < lim ? 1 : 0;
@@ -681,33 +972,39 @@ function scanRules(c) {
     }
   };
   scan(H, W, (a, b) => a * W + b, h, long); scan(W, H, (a, b) => b * W + a, v, Math.round(11 * k));
-  const thin = (l) => l.filter((q) => { const t = q.last - q.p0 + 1; return t < 4.5 * k && q.b - q.a > t * 6; }), hs = thin(h), near = (x, y) => hs.some((q) => x > q.a - 2 * k && x < q.b + 2 * k && y > q.p0 - 2 * k && y < q.last + 2 * k), vs = thin(v).filter((q) => q.b - q.a >= long || (near(q.p0, q.a) && near(q.p0, q.b)));
+  // The line along the top of Hindi and Bengali words is part of the letters, and so is the one at the foot of Arabic words: ink hangs from it or stands on it all along. A real line has little beside it.
+  const hung = (q) => { const m = Math.max(3, Math.round(k)); if (q.b - q.a > W * 0.45) return false; return [q.last + m, q.p0 - m].some((y) => { let n = 0; if (y >= 0 && y < H) for (let x = q.a; x < q.b; x++) n += px[y * W + x]; return n > (q.b - q.a) * 0.12; }); };
+  const thin = (l) => l.filter((q) => { const t = q.last - q.p0 + 1; return t < 4.5 * k && q.b - q.a > t * 6; }), hs = thin(h).filter((q) => !hung(q)), near = (x, y) => hs.some((q) => x > q.a - 2 * k && x < q.b + 2 * k && y > q.p0 - 2 * k && y < q.last + 2 * k), vs = thin(v).filter((q) => q.b - q.a >= long || (near(q.p0, q.a) && near(q.p0, q.b)));
   g.fillStyle = "#fff"; for (const q of hs) g.fillRect(q.a - 1, q.p0 - 1, q.b - q.a + 2, q.last - q.p0 + 3); for (const q of vs) g.fillRect(q.p0 - 1, q.a - 1, q.last - q.p0 + 3, q.b - q.a + 2);
   const to = (q) => ({ p: (q.p0 + q.last + 1) / 2 / k, a: q.a / k, b: q.b / k }); return { h: hs.map(to), v: vs.map(to) };
 }
 let shared = null;
 /** One text reader for the whole tab, kept while it is in use and let go after a quiet minute. */
+const dropOcr = () => { const s = shared; shared = null; s?.w.then((w) => w.terminate(), () => {}); };
 async function sharedOcr(langs, onProgress) {
-  // English first: the Indian language files alone misread digits, above all 1.
-  if (/\beng\b/.test(langs)) langs = ["eng", ...langs.split("+").filter((l) => l !== "eng")].join("+");
+  langs = langOrder(langs);
   if (shared?.langs !== langs) { const old = shared; shared = { langs, w: ocr(langs, (p) => shared?.tell?.(p)) }; old?.w.then((w) => w.terminate(), () => {}); shared.w.catch(() => (shared = null)); }
-  const s = shared; s.tell = onProgress; clearTimeout(s.t); s.t = setTimeout(() => { if (shared === s && !s.busy) { shared = null; s.w.then((w) => w.terminate()); } }, 60000); return s.w;
+  onStop(dropOcr); const s = shared; s.tell = onProgress; restOcr(s); return s.w;
 }
-async function ocrPage(pg, w, scale = 2.8) {
-  const c = await render(pg, { scale, max: 14e6 }), k = c.scale, vp = pg.getViewport({ scale: 1 }), rule = scanRules(c), { data } = await w.recognize(c, {}, { blocks: true }); c.width = c.height = 0;
-  const lines = (data.blocks || []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines)).map((l) => ({ l, ws: l.words.map((x) => ({ ...x, text: x.text.replace(/¥(?=\s?[\d-])/g, "₹").replace(/^[|\[\]]+(?=.)|(?<=.)[|\[\]]+$/g, "").trim() })).filter((x) => x.text && (x.confidence > 40 || /[\p{L}\p{N}₹]/u.test(x.text)) && !/^[|_~]+$/.test(x.text)) })).filter((x) => { const q = x.ws.filter((y) => /[\p{L}\p{N}]/u.test(y.text)); return q.length && q.reduce((n, y) => n + y.confidence, 0) / q.length > 28; });
+const restOcr = (s) => { clearTimeout(s.t); s.t = setTimeout(() => { if (shared === s && !s.busy) { shared = null; s.w.then((w) => w.terminate()); } }, 60000); };
+async function ocrPage(pg, w, scale = /ara/.test(w.langs || "") ? 300 / 72 : 2.8) {
+  const c = await render(pg, { scale, max: 14e6 }), k = c.scale, vp = pg.getViewport({ scale: 1 }), { data, rule } = await (await import("./readable.js")).readWhole(c, w); c.width = c.height = 0;
+  const yen = /chi_sim|jpn/.test(w.langs || ""); (data.blocks || []).forEach((b) => b.paragraphs.forEach((p) => p.lines.forEach((l) => apart(l.words.map((x) => x.bbox), l.words.map((x) => x.text)))));
+  const lines = (data.blocks || []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines)).map((l) => ({ l, ws: wordsOf(l).map((x) => ({ ...x, text: undirected(yen ? x.text : x.text.replace(/¥(?=\s?[\d-])/g, "₹")).replace(/^[|\[\]]+(?=.)|(?<=.)[|\[\]]+$/g, "").trim() })).filter((x) => x.text && (x.confidence > 40 || /[\p{L}\p{N}₹]/u.test(x.text)) && !/^[|_~]+$/.test(x.text)) })).filter((x) => { const q = x.ws.filter((y) => /[\p{L}\p{N}]/u.test(y.text)); return q.length && q.reduce((n, y) => n + y.confidence, 0) / q.length > 28; });
   for (const { ws } of lines) if (ws.length > 1 && /^[«*¢°+»©®]$/.test(ws[0].text)) ws[0].text = "•";
   // A page laid slightly askew: straighten it, or lines and columns fall apart.
   const sl = lines.filter(({ l }) => l.baseline.x1 - l.baseline.x0 > c.width * 0.2 + 150).map(({ l }) => (l.baseline.y1 - l.baseline.y0) / (l.baseline.x1 - l.baseline.x0)).filter((q) => Math.abs(q) < 0.1).sort((a, b) => a - b), tilt = sl.length ? sl[sl.length >> 1] : 0, X = vp.width / 2, Y = vp.height / 2;
   const res = [], sizes = {}; let sure = 0;
   for (const { l, ws } of lines) {
-    const hs = ws.map((x) => x.bbox.y1 - x.bbox.y0).sort((a, b) => a - b), ra = l.rowAttributes, raw = Math.max(4, (ra?.rowHeight > 4 ? ra.rowHeight * 1.06 : hs[hs.length >> 1] * 1.3) / k), run = Math.max(1, l.baseline.x1 - l.baseline.x0), sp = Math.abs((l.baseline.y1 - l.baseline.y0) / run) < 0.12 ? (l.baseline.y1 - l.baseline.y0) / run : tilt, m = (ws[0].bbox.x0 + ws[ws.length - 1].bbox.x1) / 2, y = (l.baseline.y0 + (m - l.baseline.x0) * sp) / k - tilt * (m / k - X);
-    for (const x of ws) { sure += x.confidence * x.text.length; res.push({ s: x.text, x: x.bbox.x0 / k + tilt * (x.bbox.y0 / k - Y), y, w: (x.bbox.x1 - x.bbox.x0) / k, size: raw, ang: 0, eol: x === ws[ws.length - 1], bold: false, italic: false, fam: "sans", color: "#000000", conf: Math.round(x.confidence) }); }
+    const hs = ws.map((x) => x.bbox.y1 - x.bbox.y0).sort((a, b) => a - b), ra = l.rowAttributes, run = Math.max(1, l.baseline.x1 - l.baseline.x0), said = ws.map((x) => x.text).join(""), wide = Math.max(...ws.map((x) => x.bbox.x1)) - Math.min(...ws.map((x) => x.bbox.x0)),
+      // The row height the reader gives is far off for Arabic, Chinese, Japanese and Korean. There the ink tells the size.
+      ink = hasRtl(said) ? (Math.max(...ws.map((x) => x.bbox.y1)) - Math.min(...ws.map((x) => x.bbox.y0)) - Math.abs(tilt) * wide) / 1.22 : breadth(said) > said.length ? Math.min(hs[hs.length >> 1], l.bbox.y1 - l.bbox.y0) * 1.06 : 0, raw = Math.max(4, (ink || (ra?.rowHeight > 4 ? ra.rowHeight * 1.06 : hs[hs.length >> 1] * 1.3)) / k), sp = Math.abs((l.baseline.y1 - l.baseline.y0) / run) < 0.12 ? (l.baseline.y1 - l.baseline.y0) / run : tilt, m = (Math.min(ws[0].bbox.x0, ws[ws.length - 1].bbox.x0) + Math.max(ws[0].bbox.x1, ws[ws.length - 1].bbox.x1)) / 2, y = (l.baseline.y0 + (m - l.baseline.x0) * sp) / k - tilt * (m / k - X);
+    for (const x of ws) { sure += x.confidence * x.text.length; res.push({ s: x.text, x: x.bbox.x0 / k + tilt * (x.bbox.y0 / k - Y), y, w: (x.bbox.x1 - x.bbox.x0) / k, size: raw, ang: 0, eol: x === ws[ws.length - 1], bold: false, italic: false, fam: "sans", color: "#000000", conf: Math.round(x.confidence), at: [x.bbox.x0, x.bbox.y0, x.bbox.x1, x.bbox.y1].map((v) => v / k), seq: res.length }); }
     const r = Math.round(raw); sizes[r] = (sizes[r] || 0) + ws.reduce((n, x) => n + x.text.length, 0);
   }
   // Measured heights wobble from line to line: those near the usual size take it.
   const body = +(Object.entries(sizes).sort((a, b) => b[1] - a[1])[0]?.[0] || 11); for (const i of res) i.size = i.size > body * 0.62 && i.size < body * 1.26 ? body : Math.round(i.size);
-  return { items: res, sure, chars: res.reduce((n, i) => n + i.s.length, 0), h: rule.h.map((q) => ({ p: q.p - tilt * ((q.a + q.b) / 2 - X), a: q.a, b: q.b })), v: rule.v.map((q) => ({ p: q.p + tilt * ((q.a + q.b) / 2 - Y), a: q.a, b: q.b })) };
+  return { items: res, sure, chars: res.reduce((n, i) => n + i.s.length, 0), wide: res.reduce((n, i) => n + breadth(i.s), 0), h: rule.h.map((q) => ({ p: q.p - tilt * ((q.a + q.b) / 2 - X), a: q.a, b: q.b })), v: rule.v.map((q) => ({ p: q.p + tilt * ((q.a + q.b) / 2 - Y), a: q.a, b: q.b })) };
 }
 /** Lines of writing leave stripes: do they run up the page? */
 async function sideways(pg) {
@@ -718,34 +1015,34 @@ async function sideways(pg) {
 }
 /**
  * Words of a page whatever it is made of. ocr: "auto" (only pages without usable text), "always" or "off"; langs: "eng", "hin+eng" ...
- * -> {items, w, h, scanned, needs, page, draw}: items as from items(); scanned = read by OCR; needs = a scan that was left unread (ocr off); page = the page turned upright, to be used for drawing.
+ * -> {items, w, h, scanned, needs, page, draw}: items as from items(), those read by OCR also with conf and at: [x0, y0, x1, y1] on the page as it lies; scanned = read by OCR; needs = a scan that was left unread (ocr off); page = the page turned upright, to be used for drawing.
  * worker: from ocr(); without one a shared worker is used and closed by itself.
  */
-export async function readPage(pg, { ocr: how = "auto", langs = "eng", worker, onProgress } = {}) {
+export async function readPage(pg, { ocr: how = "auto", langs = "eng", worker, onProgress, all } = {}) {
   pg = await upright(pg);
-  const draw = await drawn(pg), got = await items(pg, { fontsInfo: true, draw }), txt = got.items.map((i) => i.s).join(""), n = txt.replace(/\s/g, "").length, A = got.w * got.h, cover = Math.max(0, ...draw.pics.map((p) => ((p.x2 - p.x) * (p.y2 - p.y)) / A), draw.pics.reduce((s, p) => s + (p.x2 - p.x) * (p.y2 - p.y), 0) / A), junk = garbage(txt);
+  const draw = await drawn(pg), got = await items(pg, { fontsInfo: true, draw, all }), txt = got.items.map((i) => i.s).join(""), n = breadth(txt.replace(/\s/g, "")), A = got.w * got.h, cover = Math.max(0, ...draw.pics.map((p) => ((p.x2 - p.x) * (p.y2 - p.y)) / A), draw.pics.reduce((s, p) => s + (p.x2 - p.x) * (p.y2 - p.y), 0) / A), junk = garbage(txt);
   const scan = junk || (n < 4 && (cover > 0.2 || draw.shapes.length > 30)) || (n < 120 && cover > 0.55), base = { ...got, scanned: false, needs: false, page: pg, draw };
   if (how === "off" || (how === "auto" && !scan)) return { ...base, needs: scan && (junk || n < 4) };
   if (langs === "eng" && junk && /[\u0900-\u097F]/.test(txt)) langs = "hin+eng";
   const w = worker || (await sharedOcr(langs, onProgress)); if (!worker) shared.busy = true;
   try {
     let by0 = (await sideways(pg)) ? 90 : 0, page = turned(pg, by0), r = await ocrPage(page, w), avg = (q) => q.sure / Math.max(1, q.chars);
-    if (r.chars < 12 || avg(r) < 62) { // Perhaps the paper lay sideways or upside down.
+    if (r.wide < 12 || avg(r) < 62) { // Perhaps the paper lay sideways or upside down.
       let best = { by: by0, score: r.sure * avg(r) }; for (const by of by0 ? [270, 0] : [180, 90, 270]) { const q = await ocrPage(turned(pg, by), w, 1.8), score = q.sure * avg(q); if (score > best.score * 1.3 && avg(q) > 50) best = { by, score }; if (best.by !== by0 && avg(q) > 75) break; }
       if (best.by !== by0) { page = turned(pg, best.by); r = await ocrPage(page, w); }
     }
-    if (!junk && how === "auto" && r.chars < n * 1.3) return base;
+    if (!junk && how === "auto" && r.wide < n * 1.3) return base;
     if (!r.chars) return { ...base, needs: false };
     const vp = page.getViewport({ scale: 1 }), small = page === pg ? draw.pics.filter((p) => (p.x2 - p.x) * (p.y2 - p.y) < A * 0.3) : [];
     return { items: r.items, w: vp.width, h: vp.height, scanned: true, needs: false, page, draw: { h: r.h, v: r.v, shapes: [], pics: small, ink: [], w: vp.width, h_: vp.height } };
-  } finally { if (!worker && shared) shared.busy = false; }
+  } finally { if (!worker && shared) { shared.busy = false; restOcr(shared); } }
 }
 /** Page -> blocks in reading order: headings, paragraphs, list items, tables and pictures ({pics:true}). its/draw may be given (from readPage, or with repeated lines taken out); with ocr, langs ... scans are read too. */
-export async function blocks(pg, { its, draw, pics = false, ...o } = {}) {
+export async function blocks(pg, { its, draw, pics = false, mirrored = false, ...o } = {}) {
   let scanned = false;
   if (!its && o.ocr) ({ items: its, draw, page: pg, scanned } = await readPage(pg, o)); else if (!its && !draw) pg = await upright(pg);
-  const d = draw || (await drawn(pg)), vp = pg.getViewport({ scale: 1 }), w = vp.width, h = vp.height;
-  its ||= (await items(pg, { fontsInfo: true, draw: d })).items;
+  let d = draw || (await drawn(pg)); const vp = pg.getViewport({ scale: 1 }), w = vp.width, h = vp.height;
+  its ||= (await items(pg, { fontsInfo: true, draw: d })).items; const real = its, rtl = !mirrored && isRtl(its.map((i) => i.s).join(" ")); if (rtl) [its, d] = mirror(its, d, w);
   const { tables, hs } = ruled(its, d), art = artOf(its, d, tables).filter((a) => pics || a.words), used = new Set();
   for (const t of tables) { for (const i of t.its) used.add(i); delete t.its; }
   for (const a of art) { if (pics) for (const i of a.words || []) used.add(i); if (a.words) a.words = true; }
@@ -761,14 +1058,14 @@ export async function blocks(pg, { its, draw, pics = false, ...o } = {}) {
     for (const b of linear(o, [], { w: 1e4, body, hs: [] })) res.push({ ...b, turned: +a, align: "left", x: 40, x2: w - 40, y: h, y2: h });
   }
   for (const b of res) if (b.runs) b.text = strip(b).replace(/ {2,}/g, " ").trim();
-  return { blocks: res, w, h, body, items: its, scanned, page: pg };
+  if (rtl) unmirror(res, w); return { blocks: res, w, h, body, items: real, scanned, page: pg };
 }
 export async function pageText(pg, layout, o = {}) {
   if (layout) {
     if (!o.its && o.ocr) { const r = await readPage(pg, o); o = { its: r.items }; pg = r.page; }
     const { items: its, w } = o.its ? { items: o.its, w: pg.getViewport({ scale: 1 }).width } : await items(pg, { fontsInfo: true }); const rs = rows(its, 0.9); let last = 0;
-    const cw = its.filter((i) => !i.ang && i.s.trim().length > 3).map((i) => i.w / i.s.length).sort((a, b) => a - b), u = Math.max(w / 160, cw[cw.length >> 1] || w / 110), x0 = Math.min(...rs.map((r) => r.segs[0].x));
-    return rs.map((r) => { let s = ""; for (const g of r.segs) s = s.padEnd(Math.max(s ? s.length + 2 : 0, Math.round((g.x - x0) / u))) + g.text.trim(); const gap = last && r.y - last > r.size * 2 ? "\n" : ""; last = r.y; return gap + s; }).join("\n");
+    const cw = its.filter((i) => !i.ang && i.s.trim().length > 3).map((i) => i.w / breadth(i.s)).sort((a, b) => a - b), u = Math.max(w / 160, cw[cw.length >> 1] || w / 110), x0 = Math.min(...rs.map((r) => r.segs[0].x));
+    return rs.map((r) => { let s = ""; for (const g of r.segs) s += " ".repeat(Math.max(s ? 2 : 0, Math.round((g.x - x0) / u) - breadth(s))) + g.text.trim(); const gap = last && r.y - last > r.size * 2 ? "\n" : ""; last = r.y; return gap + s; }).join("\n");
   }
   const { blocks: b } = await blocks(pg, o);
   return b.filter((x) => x.type !== "pic").map((x, i, a) => (x.type === "table" ? x.rows.map((r) => r.join("\t")).join("\n") : x.text) + (x.bullet && a[i + 1]?.bullet ? "\n" : "\n\n")).join("").trim();
@@ -782,11 +1079,40 @@ export async function allText(bytes, progress, o = {}) {
 }
 
 /* ---------- OCR ---------- */
-export const LANGS = { eng: "English", hin: "Hindi", mar: "Marathi", ben: "Bengali", guj: "Gujarati", tam: "Tamil", tel: "Telugu", kan: "Kannada" };
+/** Fetches language files before the engine asks for them: it would wait for ever for one that did not load. The browser keeps them, so the engine gets them from there. */
+const got = new Set(), READER = "the reader";
+/** Relaxed SIMD: the reader has one program for browsers that know it and one for the others. */
+export const RELAXED = (() => { try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 15, 1, 13, 0, 65, 0, 253, 15, 65, 0, 253, 15, 253, 128, 2, 11])); } catch { return false; } })();
+/** The program goes along the first time, so that what is said is the size of it all. */
+export async function langFiles(langs) {
+  const prog = window.Tesseract ? [] : ["tesseract.min.js", "worker.min.js", `core/tesseract-core-${RELAXED ? "relaxed" : ""}simd-lstm.wasm.js`].map((f) => fetchPart(`${V}tesseract/${f}`, READER).catch(() => { throw new UserError("The text reader did not load. Check your connection."); }));
+  await Promise.all([...prog, ...langs.split("+").filter((l) => !got.has(l)).map(async (l) => { try { await fetchPart(`${V}tesseract/lang/${l}.traineddata.gz`, READER); got.add(l); } catch { throw new UserError(`The reading file for ${langName(l)} did not load. Check your connection and try again.`); } })]);
+}
+/** Is the reading file of this language on the device already? */
+export const hasLang = async (l) => got.has(l) || (await globalThis.caches?.match(`${V}tesseract/lang/${l}.traineddata.gz`).catch(() => null)) != null;
+/** A list of languages to choose from. o as for langOptions(). */
+export const langSelect = (attrs = {}, o) => el("select", attrs, choices(langOptions(o), langStart(o)));
+/** Options for a select: [[value, label, group]]. Those of one group stand together under its name. */
+export function choices(list, value) {
+  const r = []; let g = null; for (const [v, l, name] of list) { const o = el("option", { value: String(v), selected: String(v) === String(value) }, l); if (!name) r.push(o); else { if (g?.label !== name) r.push((g = el("optgroup", { label: name }))); g.append(o); } } return r;
+}
 export async function ocr(langs, onProgress) {
+  langs = langOrder(langs); await until(langFiles(langs));
   if (!window.Tesseract) await new Promise((r, j) => document.head.append(el("script", { src: V + "tesseract/tesseract.min.js", onload: r, onerror: () => j(new UserError("The text reader did not load. Check your connection.")) })));
-  const w = await window.Tesseract.createWorker(langs, 1, { workerPath: V + "tesseract/worker.min.js", corePath: V + "tesseract/core/", langPath: V + "tesseract/lang", workerBlobURL: false, cacheMethod: "none", logger: (m) => m.status === "recognizing text" && onProgress?.(m.progress) });
+  const end = (w) => w.terminate(), w = await until(window.Tesseract.createWorker(langs, 1, { workerPath: V + "tesseract/worker.min.js", corePath: V + "tesseract/core/", langPath: V + "tesseract/lang", workerBlobURL: false, cacheMethod: "none", logger: (m) => m.status === "recognizing text" && !stopping() && onProgress?.(m.progress) }), null, end), read = w.recognize;
+  w.terminate = async () => w.worker.terminate(); // its own way forgets the worker, and a page that is just being handed over then fails with an error nobody can catch
+  w.recognize = (...a) => until(read(...a), () => end(w)); w.langs = langs; // a stopped job does not wait for the page being read
   return w;
 }
+/** The words of a line. The reader cuts Korean words into syllables, and only the text of the line says where the spaces are, so those pieces are put together again. */
+export function wordsOf(l) {
+  if (!/\p{Script=Hangul}/u.test(l.text || "")) return l.words; const o = []; let at = 0;
+  for (const w of l.words) {
+    const i = l.text.indexOf(w.text, at), p = o.at(-1), near = i >= 0 && !/\s/.test(l.text.slice(at, i)); if (i >= 0) at = i + w.text.length;
+    if (p && near) { const a = p.bbox, b = w.bbox, n = p.text.length, m = w.text.length; Object.assign(p, { text: p.text + w.text, confidence: (p.confidence * n + w.confidence * m) / (n + m), bbox: { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) } }); } else o.push({ ...w, bbox: { ...w.bbox } });
+  } return o;
+}
+/** The reader draws the boxes of Chinese and Japanese words far too wide: each ends where the next begins. */
+export function apart(boxes, texts) { if (texts.some(cjk)) for (let i = 1; i < boxes.length; i++) { const a = boxes[i - 1], b = boxes[i]; if (b.x0 > a.x0 + 1 && a.x1 > b.x0) a.x1 = b.x0; } }
 /** Tesseract page -> words with boxes in canvas pixels. */
-export const ocrWords = (data) => (data.blocks || []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines.flatMap((l) => l.words.map((w, i, a) => ({ s: w.text, ...w.bbox, base: l.baseline, last: i === a.length - 1, line: l.bbox, conf: w.confidence })))));
+export const ocrWords = (data) => (data.blocks || []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines.flatMap((l) => { const r = wordsOf(l).map((w, i, a) => ({ s: undirected(w.text), ...w.bbox, base: l.baseline, last: i === a.length - 1, line: l.bbox, conf: w.confidence })); apart(r, r.map((w) => w.s)); return r; })));

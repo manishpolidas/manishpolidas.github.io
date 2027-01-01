@@ -1,5 +1,5 @@
 // Small pieces shared by the reading, comparing and drawing tools.
-import { L, LANGS, el, openJs, blocks, pageText, readPage, items, size, plural, UserError, render, uid } from "./core.js";
+import { L, LANGS, langOptions, langStart, keepLang, PAPERS, el, openJs, blocks, pageText, readPage, items, size, plural, UserError, render, uid } from "./core.js";
 import { dropzone, dialog, meter, fields } from "./ui.js";
 
 export const BASE = () => document.documentElement.dataset.base || "/";
@@ -21,6 +21,7 @@ export function choice(label, list, value, on) {
   const api = { box: el("div.tools", { role: "group", "aria-label": label }, bs), value, set(v, quiet) { api.value = v; bs.forEach((b, i) => b.setAttribute("aria-pressed", String(list[i][0] === v))); if (!quiet) on?.(v); } };
   return api;
 }
+export const paperPick = (value, on) => choice("Paper", Object.entries(PAPERS).map(([k, [t]]) => [k, t]), value, on);
 export const button = (label, onclick, cls = ".ghost.small", at = {}) => el("button.btn" + cls, { type: "button", onclick, ...at }, label);
 
 /* ---------- Text ---------- */
@@ -36,8 +37,8 @@ export function sentences(text) {
   for (const block of text.split(/\n{2,}/)) {
     if (block.includes("\t")) continue;
     let buf = "";
-    for (const p of block.replace(/\s+/g, " ").trim().split(/(?<=[.!?।॥…]["'”’)\]]?)\s+(?=["'“‘(\[]?[\p{Lu}\p{Lo}\p{N}₹])/u)) {
-      buf += (buf ? " " : "") + p;
+    for (const p of block.replace(/\s+/g, " ").trim().split(/(?<=[。！？][」』”’）]?)(?![」』”’）。！？])|(?<=[.!?؟।॥…]["'”’)\]]?)\s+(?=["'“‘(\[]?[\p{Lu}\p{Lo}\p{N}₹])/u)) {
+      buf += (buf ? " " : "") + p.trim();
       if (ABBR.test(buf)) continue;
       res.push(buf); buf = "";
     }
@@ -47,16 +48,15 @@ export function sentences(text) {
 }
 export const NOTEXT = "No text could be read in this file, not even with OCR. If it is a scan, check the language of the scan.";
 /* Scans: which pages to read with OCR, and in what language. The last language is remembered. */
-const LK = "pb-ocr-lang", lastLang = () => { try { return localStorage.getItem(LK) || "eng"; } catch { return "eng"; } };
+export { keepLang };
 export const ocrOpts = () => [
   { id: "ocr", label: "Scanned pages", type: "select", options: [["auto", "Read with OCR"], ["always", "OCR on every page"], ["off", "Leave out"]], hint: "OCR runs on this device. Allow a few seconds a page." },
-  { id: "langs", label: "Language of the scan", type: "select", def: lastLang(), options: [["eng", "English"], ["hin+eng", "Hindi and English"], ...Object.entries(LANGS).filter(([k]) => !/eng|hin/.test(k)).map(([k, n]) => [k + "+eng", n + " and English"])], show: (o) => o.ocr !== "off" },
+  { id: "langs", label: "Language of the scan", type: "select", def: langStart(), options: langOptions(), show: (o) => o.ocr !== "off" },
 ];
-export const keepLang = (v) => { try { localStorage.setItem(LK, v); } catch {} };
 /** Runs read(opts, progress) for the open file, again when the OCR choice changes. A newer run stops an older one. */
 export function reader(read) {
-  let run = 0; const m = meter(); const f = fields(ocrOpts(), (v, id) => { if (id === "langs") keepLang(v.langs); if (api.file && (id === "ocr" || api.scans)) go(); });
-  async function go() { const me = ++run, x = api.file; await job(m, null, async (p) => { const r = await read(x, { ocr: f.val.ocr, langs: f.val.langs }, (a, t) => { if (me !== run) throw new DOMException("", "AbortError"); p(a, t); }); if (me === run) api.done?.(x, r); }); }
+  let run = 0; const m = meter({ stop: true }); const f = fields(ocrOpts(), (v, id) => { if (id === "langs") keepLang(v.langs); if (api.file && (id === "ocr" || api.scans)) go(); });
+  async function go() { const me = ++run, x = api.file; await job(m, null, async (p) => { const r = await read(x, { ocr: f.val.ocr, langs: f.val.langs }, (a, t) => { if (me !== run) throw Object.assign(new DOMException("", "AbortError"), { old: true }); p(a, t); }); if (me === run) api.done?.(x, r); }, { acts: [button("Read the file again", go)] }); }
   const api = { box: f.box, meter: m.box, file: null, scans: false, get langs() { return f.val.langs; }, open(x) { api.file = x; api.scans = false; return go(); } };
   return api;
 }
@@ -129,9 +129,10 @@ export async function showPage(f, n, title) {
 }
 export async function copy(text) { try { await navigator.clipboard.writeText(text); return true; } catch { const t = el("textarea", { style: { position: "fixed", opacity: 0 } }); t.value = text; document.body.append(t); t.select(); const ok = document.execCommand("copy"); t.remove(); return ok; } }
 /** Lets a mount show progress and friendly errors around an async job. */
-export async function job(m, btn, fn) {
-  if (btn) btn.disabled = true; m.set(0.02, "Working…");
-  try { const r = await fn((p, t) => m.set(p, t)); m.done(); return r; } catch (e) { if (e?.name === "AbortError") m.done(); else m.fail(e); } finally { if (btn) btn.disabled = false; }
+/** o: what m.fail() adds to a stop. A run that a newer one took over leaves the line to that one. */
+export async function job(m, btn, fn, o) {
+  const had = btn && document.activeElement === btn; if (btn) btn.disabled = true; m.set(0.02, "Working…");
+  try { const r = await fn((p, t) => m.set(p, t)); m.done(); return r; } catch (e) { if (e?.old) return; if (e?.name === "AbortError" && !m.stopping) m.done(); else m.fail(e, undefined, o); } finally { if (btn) btn.disabled = false; if (had) setTimeout(() => (document.activeElement || document.body) === document.body && btn.focus({ preventScroll: true }), 300); } // switched off it lost the focus: back to it, unless the result took it
 }
 /** Markdown from outside, made safe: known tags only, no attributes, no pictures, http links only. */
 const OK = new Set("P H1 H2 H3 H4 H5 H6 UL OL LI STRONG EM B I CODE PRE BLOCKQUOTE TABLE THEAD TBODY TR TH TD BR HR DEL A".split(" "));
@@ -159,3 +160,8 @@ export { meter, uid };
 export const put = (n, ...kids) => n.replaceChildren(...kids.flat().filter((x) => x || x === ""));
 /** A PDF rectangle in viewport pixels: [left, top, width, height]. */
 export function viewRect(vp, [a, b, c, d]) { const m = vp.transform, p = (x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]], [x1, y1] = p(a, b), [x2, y2] = p(c, d); return [Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)]; }
+/** For pages that keep a draft. -> bare(empty): call it before each save, with true when the page holds nothing of the person's own. It then says true, and nothing is to be saved: a page that was only opened leaves no draft, and one that was emptied again takes its own away. What another tab wrote meanwhile stays. */
+export function onlyOwn(key) {
+  const get = () => { try { return localStorage.getItem(key); } catch { return null; } }; let last = get(), mine = false;
+  return (empty) => { if (!empty) { mine = true; return false; } if (mine || get() === last) try { localStorage.removeItem(key); } catch { /* blocked */ } mine = false; last = null; return true; };
+}

@@ -1,0 +1,9 @@
+/* Address labels (addresses.js). The columns, the paper card and the label paper are shared with certificates (.ct-) and price labels (.lb-). */
+.ad-work textarea{width:100%;unicode-bidi:plaintext;text-align:start;line-height:1.5;min-height:200px;overflow:auto}.ad-work textarea+.small{margin:8px 0 14px}
+.ad-as{margin:8px 0 0;overflow-wrap:anywhere}.ad-keep{margin-top:14px}.ad-nav{flex-wrap:wrap}
+.ad-cols{list-style:none;margin:10px 0;padding:0}.ad-cols li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--hair)}.ad-cols .ad-join{border-top:0;padding-inline-start:22px}
+.ad-cols label{display:flex;gap:10px;align-items:center;min-height:44px;flex:1 1 130px;min-width:0;cursor:pointer}.ad-cols label input{flex:none}.ad-cols label span{min-width:0}.ad-cols b,.ad-cols i{display:block;overflow-wrap:anywhere}.ad-cols i{font-style:normal;font-size:14px;color:var(--muted)}.ad-cols .acts{margin:0;gap:6px;flex-wrap:nowrap}
+.ad-work .ad-fold{border:0;margin:0;padding:0}.ad-work .lb-grid{align-items:end}
+@media(min-width:900px){.ad-work .ad-fold>summary{display:none}}
+@media(max-width:899px){.ad-work .ct-side>h2{display:none}}
+html[data-size] .ad-cols li{display:block}html[data-size] .ad-cols .acts{flex-wrap:wrap}html[data-size="2"] .ad-nav .btn{width:100%}

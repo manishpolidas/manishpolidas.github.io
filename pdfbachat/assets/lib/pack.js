@@ -1,10 +1,12 @@
 // Upload pack: one line for each paper a form asks for. Every file is turned into the type wanted, made to fit its limit and measured here.
 // 1 KB is 1,000 bytes and 1 MB is 1,000,000 everywhere in this file, so a result passes whichever way a form counts.
-import { L, el, intake, openJs, openLib, savePdf, loadImage, download, zipAll, plural, stem, uid, UserError } from "./core.js";
-import { fields, meter, dialog, toast, askPassword, errorText, busy } from "./ui.js";
+import { L, TYPES, el, intake, openJs, openLib, savePdf, loadImage, cutOff, cutWords, download, zipAll, plural, stem, uid, UserError } from "./core.js";
+import { fields, meter, dialog, toast, askPassword, errorText, busy, wayBack, hear, took, wasSaved, watched, unwatched } from "./ui.js";
 import { load } from "../tool.js";
+import { numberOf } from "./amount.js";
+import { keepButton, onMine, pick as fromMine, pickAll } from "./mine-pick.js";
 
-const KEY = "pb-packs", KINDS = ["pdf", "jpg", "png"], MAX_LINES = 100;
+const KEY = "pb-packs", DRAFT = "pb-pack-draft", KINDS = ["pdf", "jpg", "png"], MAX_LINES = 100;
 const OFFICE = { doc: "word-to-pdf", docx: "word-to-pdf", docm: "word-to-pdf", dotx: "word-to-pdf", xls: "excel-to-pdf", xlsx: "excel-to-pdf", xlsm: "excel-to-pdf", ppt: "powerpoint-to-pdf", pptx: "powerpoint-to-pdf", txt: "text-to-pdf" };
 const PIC = /\.(jpe?g|jfif|png|webp|gif|bmp|avif|svg|tiff?|hei[cf])$/i;
 const ACCEPT = ".pdf,image/*,.heic,.heif,.tif,.tiff," + Object.keys(OFFICE).map((x) => "." + x).join(",");
@@ -17,7 +19,7 @@ const show = (n) => (n < 1000 ? `${n} bytes` : n < 1e6 ? `${trim(Math.ceil(n / 1
 const cap = (r) => { const v = figure(r.size); return v ? Math.floor(v * (r.unit === "MB" ? 1e6 : 1e3) + 1e-6) : null; };
 const capText = (r) => `${trim(figure(r.size), 3)} ${r.unit}`;
 /** "300", "1.5" or "1,000" -> a number; empty -> null; anything else -> NaN */
-function figure(s) { s = String(s ?? "").trim(); if (!s) return null; if (/^\d{1,3}(,\d{2,3})*,\d{3}(\.\d+)?$/.test(s)) s = s.replace(/,/g, ""); return /^(\d+\.?\d*|\.\d+)$/.test(s) && +s > 0 ? +s : NaN; }
+const figure = (s) => { const n = numberOf(s, { cur: "" }); return n === 0 ? NaN : n; };
 
 /* ---------- Reading a pasted list ---------- */
 const UNIT = "(?:k\\.?b\\.?s?|m\\.?b\\.?s?|kilobytes?|megabytes?|bytes?|k|m)(?![\\p{L}\\d])", NUM = "\\d{1,3}(?:,\\d{2,3})*,\\d{3}(?:\\.\\d+)?|\\d+(?:\\.\\d+)?|\\.\\d+";
@@ -34,8 +36,8 @@ export function readLine(text) {
   if (!sizes.length && !/\d/.test(s) && /\b(name|document|paper)/i.test(s) && /\b(type|format)\b|\bsize\b|\blimit\b/i.test(s)) return null;
   const marks = [...sizes, ...types].map((m) => [m.index, m.index + m[0].length]);
   if (sizes.length) {
-    const all = sizes.map((m) => { const u = m[4].toLowerCase(), k = u[0] === "b" ? 1 : u[0] === "m" ? 1e6 : 1e3; return { n: +(/^\d,\d$/.test(m[3]) ? m[3].replace(",", ".") : m[3].replace(/,/g, "")) * k, mb: k === 1e6, low: m[1] && `${m[1]} ${UP(m[2] || m[4])}` }; }), top = all.reduce((a, b) => (b.n > a.n ? b : a)), low = top.low || (all.length > 1 && show(Math.min(...all.map((x) => x.n))));
-    if (top.n > 0) { row.unit = top.mb ? "MB" : "KB"; row.size = trim(top.n / (top.mb ? 1e6 : 1e3), 3); if (low) ask.push(`Only the largest size, ${row.size} ${row.unit}, is used. The other figure, ${low}, is not checked.`); }
+    const all = sizes.map((m) => { const u = m[4].toLowerCase(), k = u[0] === "b" ? 1 : u[0] === "m" ? 1e6 : 1e3; return { n: +(/^\d,\d$/.test(m[3]) ? m[3].replace(",", ".") : m[3].replace(/,/g, "")) * k, mb: k === 1e6, low: m[1] && `${m[1]} ${UP(m[2] || m[4])}`, least: m[1] ? +m[1].replace(/,/g, "") * { b: 1, k: 1e3, m: 1e6 }[(m[2] || m[4])[0].toLowerCase()] : 0 }; }), top = all.reduce((a, b) => (b.n > a.n ? b : a)), low = top.low || (all.length > 1 && show(Math.min(...all.map((x) => x.n))));
+    if (top.n > 0) { row.unit = top.mb ? "MB" : "KB"; row.size = trim(top.n / (top.mb ? 1e6 : 1e3), 3); if (low) { row.low = top.least || Math.min(...all.map((x) => x.n)); if (!(row.low > 0 && row.low < top.n)) row.low = 0; } }
   } else {
     const end = /(?:[,;|:]|\bmax(?:imum)?|\bupto|\bunder|(?:pdf|jpe?g|png))\s*(\d+(?:\.\d+)?)\s*$/i.exec(s);
     if (end) { const v = +end[1]; if (v > 0) { row.size = trim(v, 3); row.unit = v < 20 ? "MB" : "KB"; ask.push(`The size had no unit, so ${row.size} was read as ${row.unit}.`); } marks.push([s.length - end[0].length + end[0].search(/\d/), s.length]); }
@@ -57,7 +59,8 @@ const magic = (b) => (b[0] === 0xff && b[1] === 0xd8 ? "jpg" : b[0] === 0x89 && 
 const isTiff = (b) => (b[0] === 0x49 && b[1] === 0x49 && b[2] === 42) || (b[0] === 0x4d && b[1] === 0x4d && b[3] === 42);
 const extOf = (f) => (/\.([^.]+)$/.exec(f.name)?.[1] || "").toLowerCase();
 /** Runs another tool of the site with its own default options plus set. */
-async function use(id, files, set, progress) { const d = await load(id), r = await d.run({ files, file: files[0], opts: { ...fields(d.opts || []).val, ...set }, progress }); return { outs: r.outs || r, note: r.note || "" }; }
+async function use(id, files, set, progress) { const d = await load(id); if (!d.run) { const { fileFor } = await import("./zip-acts.js"), b = await fileFor({ file: () => files[0].file }, { asPdf: true }); return { outs: [{ name: b.name, blob: b }], note: "" }; } // text files: their page is a box to type in
+  const r = await d.run({ files, file: files[0], opts: { ...fields(d.opts || []).val, ...set }, progress }); return { outs: r.outs || r, note: r.note || "" }; }
 const bytesOf = async (b) => new Uint8Array(await b.arrayBuffer());
 const fileOf = async (blob, name) => { const bytes = await bytesOf(blob); return { id: uid(), name, type: blob.type, bytes, size: bytes.length, file: new File([blob], name, { type: blob.type }) }; };
 /** Any file this tool takes -> {bytes, pages, note} as a PDF. */
@@ -125,7 +128,8 @@ async function fit(r, progress) {
   const most = cap(r), x = await (r.type === "pdf" ? makePdf : makePic)(r, most, progress), b = await bytesOf(x.blob);
   if (magic(b) !== r.type && !(r.type === "pdf" && x.same)) throw new UserError(`The file made was not a real ${UP(r.type)}, so it was not kept. This browser may not be able to write that type.`);
   if (most && b.length > most) throw new UserError(`Could not get under ${capText(r)}. The smallest that worked was ${show(b.length)}. ${x.fix}`);
-  return { ok: true, blob: x.blob, size: b.length, note: x.note };
+  // The kind is what was proved above, not what the file called itself: a file can be a PDF and a drawing with a script in it at once, and "Look at it" would run that.
+  return { ok: true, blob: x.blob.slice(0, b.length, TYPES[r.type]), size: b.length, note: x.note, small: r.low * 1.024 > b.length };
 }
 
 /* ---------- Saved lists ---------- */
@@ -135,31 +139,48 @@ const clean = (s) => s.normalize("NFC").replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").re
 
 /* ---------- The page ---------- */
 function mount(root) {
-  let rows = [], opening = 0, running = false, listName = "";
-  const list = el("ol.pk-list"), chips = el("div.pk-saved", { hidden: true }), said = el("p.note", { role: "status", hidden: true }), m = meter(), sum = el("p.pk-sum", { role: "status" });
-  const say = (t) => { said.textContent = t; said.hidden = !t; };
-  const area = el("textarea", { id: "pk-text", rows: "5", placeholder: "Marksheet, PDF, 300 KB\nPhoto, JPG, 50 KB\nResume, PDF, 2 MB" });
+  let rows = [], due = null, opening = 0, running = false, listName = "", kept = 0; // kept: papers in My papers
+  const list = el("ol.pk-list"), chips = el("div.pk-saved", { hidden: true }), said = el("p.note", { role: "status", hidden: true }), m = meter({ stop: true }), sum = el("p.pk-sum", { role: "status" });
+  const say = (t, act) => { said.replaceChildren(t, ...(act ? [" ", el("button.lnk", { type: "button", onclick: act.run }, act.label)] : [])); said.hidden = !t; };
+  const area = el("textarea", { id: "pk-text", rows: "5", placeholder: "Certificate, PDF, 300 KB\nPhoto, JPG, 50 KB\nResume, PDF, 2 MB" });
   const panel = el("div.pk-paste", { hidden: true, id: "pk-paste" }, el("label", { for: "pk-text" }, "One paper on each line", el("small", {}, "Name, type and largest size, in any order. Copy it from the form if you can.")), area, el("p.acts", {}, el("button.btn.small", { type: "button", onclick: () => { if (!area.value.trim()) { say("There is nothing in the box yet."); area.focus(); } else if (addText(area.value)) { area.value = ""; toggle(false); } } }, "Add these lines"), el("button.btn.ghost.small", { type: "button", onclick: () => toggle(false) }, "Close")));
   const toggle = (on) => { panel.hidden = !on; pasteB.setAttribute("aria-expanded", String(on)); (on ? area : pasteB).focus(); };
-  const addB = el("button.btn.ghost.small", { type: "button", onclick: () => { const r = add(); after(); r.nameI.focus(); } }, "Add a line"), pasteB = el("button.btn.ghost.small", { type: "button", "aria-expanded": "false", "aria-controls": "pk-paste", onclick: () => toggle(panel.hidden) }, "Paste a list"), saveB = el("button.btn.ghost.small", { type: "button", onclick: keep }, "Save this list");
-  const go = el("button.btn", { type: "button", onclick: run }, "Make them fit"), zip = el("button.btn", { type: "button", hidden: true, onclick: saveAll });
-  root.append(el("div.plate.work.pk", {}, el("section.step", {}, el("h2", {}, "Your papers"), el("p.small", {}, "Add a line for each paper, with the type and the largest size the form gives. Then put your file on it. Files stay on this device."), chips, el("p.acts", {}, pasteB, saveB), panel, said, list, el("p.acts", {}, addB)), el("section.step.run", {}, sum, el("p.acts", {}, go, zip), m.box)));
+  const addB = el("button.btn.ghost.small", { type: "button", onclick: () => { const r = add(); after(); r.nameI.focus(); } }, "Add a line"), pasteB = el("button.btn.ghost.small", { type: "button", "aria-expanded": "false", "aria-controls": "pk-paste", onclick: () => toggle(panel.hidden) }, "Paste a list"), saveB = el("button.btn.ghost.small", { type: "button", onclick: keep }, "Save this list"), emptyB = el("button.btn.ghost.small", { type: "button", hidden: true, onclick: startEmpty }, "Start empty"), keptP = el("p.small", { role: "status", hidden: true });
+  const go = el("button.btn", { type: "button", onclick: run }, "Make them fit"), home = el("span", { hidden: true }), zip = el("button.btn", { type: "button", hidden: true, onclick: saveAll }), hold = el("span", { hidden: true, style: { display: "contents" } }, keepButton(() => ready().map((r) => ({ name: fileName(r), blob: r.st.blob })))), fillB = el("button.btn.ghost.small", { type: "button", hidden: true, onclick: fill }, "Fill from My papers"), empty = () => rows.filter((r) => r.name.trim() && !r.files.length);
+  const runs = el("section.step.run", {}, sum, el("p.acts", {}, home, go, zip, hold), m.box);
+  root.append(el("div.plate.work.upk", {}, el("section.step", {}, el("h2", {}, "Your papers"), el("p.small", {}, "Add a line for each paper, with the type and the largest size the form gives. Then put your file on it. Files stay on this device."), chips, el("p.acts", {}, pasteB, saveB, fillB), panel, said, list, el("p.acts", {}, addB, emptyB), keptP), runs));
+
+  /* The lines on the page stay in this browser while they are worked on, apart from the saved lists. Files never do. Written only when they differ from what the page began with. */
+  const lines = () => asked().map((r) => ({ name: r.name.trim(), type: r.type, size: r.size.trim(), unit: r.unit, low: r.low })), sig = () => JSON.stringify([listName, lines()]); let base = '["",[]]', timer = 0, stored = false;
+  function store() {
+    clearTimeout(timer); timer = 0; let ok = true; const l = lines();
+    try { if (l.length && sig() !== base) { localStorage.setItem(DRAFT, JSON.stringify({ v: 1, name: listName, lines: l })); stored = true; } else { if (stored) localStorage.removeItem(DRAFT); stored = false; } } catch { ok = false; stored = false; }
+    keptP.textContent = ok ? "These lines are saved in this browser. The files are not." : "This browser did not save these lines, because its storage is full or turned off."; keptP.hidden = ok && !stored;
+  }
+  const earlier = () => { try { const v = JSON.parse(localStorage.getItem(DRAFT) || "null"), l = v?.v === 1 && Array.isArray(v.lines) ? v.lines.filter((x) => x && typeof x === "object").slice(0, MAX_LINES).map((x) => ({ ...x, name: typeof x.name === "string" ? x.name : "", size: ["string", "number"].includes(typeof x.size) ? x.size : "", ask: [] })) : []; return l.length ? { name: typeof v.name === "string" ? v.name : "", lines: l } : null; } catch { return null; } };
+  addEventListener("pagehide", () => timer && store()); document.addEventListener("visibilitychange", () => document.hidden && timer && store());
+  /** An empty list. What was there comes back with its files, in front of what was typed since. */
+  function startEmpty() {
+    if (opening || running) return toast("Wait until the papers are done."); const was = rows.filter((r) => !blank(r)), name = listName;
+    rows = []; list.replaceChildren(); listName = ""; add(); m.done(); after(); rows[0].nameI.focus();
+    say("The list is empty.", { label: "Put it back", run: () => { if (opening || running) return toast("Wait until the papers are done."); const now = rows.filter((r) => !blank(r)); rows = [...was, ...now]; list.replaceChildren(...rows.map((r) => r.li)); listName ||= name; say("The lines are back."); after(); rows[0].nameI.focus(); } });
+  }
 
   /* Lines */
   const blank = (r) => !r.name.trim() && !r.files.length && !r.size.trim();
   const label = (r) => r.name.trim() || `line ${rows.indexOf(r) + 1}`;
   const fileName = (r) => `${String(rows.indexOf(r) + 1).padStart(2, "0")}-${clean(r.name) || clean(stem(r.files[0]?.name || "")) || "paper"}.${r.type}`;
   function add(v = {}) {
-    const r = { id: uid(), name: v.name || "", type: KINDS.includes(v.type) ? v.type : "pdf", size: String(v.size ?? ""), unit: v.unit === "MB" ? "MB" : "KB", ask: v.ask || [], files: [], page: "1", st: null, msg: "", opening: 0 };
+    const r = { id: uid(), k: v.k, name: v.name || "", type: KINDS.includes(v.type) ? v.type : "pdf", size: String(v.size ?? ""), unit: v.unit === "MB" ? "MB" : "KB", low: +v.low || 0, ask: v.ask || [], files: [], page: "1", st: null, msg: "", opening: 0 };
     const lab = (t, i, c = "") => { i.id = `pk-${r.id}-${t[0]}${t.length}`; return el("div.pk-f" + c, {}, el("label", { for: i.id }, t), i); }, changed = () => { r.st = null; paint(r); after(); };
-    r.nameI = el("input", { type: "text", maxlength: "80", value: r.name, autocomplete: "off", placeholder: "Marksheet", oninput: () => { r.name = r.nameI.value; r.ask = r.ask.filter((x) => !/^No name/.test(x)); paint(r); after(); }, onpaste: (e) => { const t = e.clipboardData.getData("text/plain"); if (/\S[\r\n]+\s*\S/.test(t)) { e.preventDefault(); addText(t); } } });
+    r.nameI = el("input", { type: "text", maxlength: "80", value: r.name, autocomplete: "off", placeholder: "Certificate", oninput: () => { r.name = r.nameI.value; r.ask = r.ask.filter((x) => !/^No name/.test(x)); paint(r); after(); }, onpaste: (e) => { const t = e.clipboardData.getData("text/plain"); if (/\S[\r\n]+\s*\S/.test(t)) { e.preventDefault(); addText(t); } } });
     r.typeI = el("select", { onchange: () => { r.type = r.typeI.value; r.ask = []; changed(); } }, KINDS.map((k) => el("option", { value: k, selected: k === r.type }, UP(k))));
-    r.sizeI = el("input", { type: "text", inputmode: "decimal", value: r.size, autocomplete: "off", placeholder: "No limit", oninput: () => { const u = /^\s*([\d.,]+)\s*([km])b?\s*$/i.exec(r.sizeI.value); if (u) { r.unit = UP(u[2]) + "B"; r.unitI.value = r.unit; } r.size = u ? u[1] : r.sizeI.value; r.ask = []; changed(); }, onblur: () => { if (!Number.isNaN(figure(r.size))) r.sizeI.value = r.size; } });
-    r.unitI = el("select", { onchange: () => { r.unit = r.unitI.value; r.ask = []; changed(); } }, ["KB", "MB"].map((u) => el("option", { value: u, selected: u === r.unit }, u)));
+    r.sizeI = el("input", { type: "text", inputmode: "decimal", value: r.size, autocomplete: "off", placeholder: "No limit", oninput: () => { const u = /^\s*([\d.,]+)\s*([km])b?\s*$/i.exec(r.sizeI.value); if (u) { r.unit = UP(u[2]) + "B"; r.unitI.value = r.unit; } r.size = u ? u[1] : r.sizeI.value; r.low = 0; r.ask = []; changed(); }, onblur: () => { if (!Number.isNaN(figure(r.size))) r.sizeI.value = r.size; } });
+    r.unitI = el("select", { onchange: () => { r.unit = r.unitI.value; r.low = 0; r.ask = []; changed(); } }, ["KB", "MB"].map((u) => el("option", { value: u, selected: u === r.unit }, u)));
     r.pick = el("input.vh", { type: "file", accept: ACCEPT, multiple: true, tabindex: "-1", "aria-hidden": "true", onchange: () => { const fs = [...r.pick.files]; r.pick.value = ""; put(r, fs); } });
-    r.addF = el("button.btn.small", { type: "button", onclick: () => r.pick.click() }); r.no = el("b.pk-n", {}); r.fl = el("ul.files"); r.pg = el("div.pk-f.pk-page", { hidden: true }); r.hint = el("p.small.pk-hint", { hidden: true }); r.out = el("div.pk-st", { hidden: true });
+    r.addF = el("button.btn.small", { type: "button", onclick: () => r.pick.click() }); r.mineB = el("button.btn.ghost.small", { type: "button", onclick: async () => { const fs = await fromMine({ line: r.name.trim(), type: r.type, takes: ACCEPT }); if (fs && rows.includes(r)) await put(r, fs); } }, "From My papers"); r.no = el("b.pk-n", {}); r.fl = el("ul.files"); r.pg = el("div.pk-f.pk-page", { hidden: true }); r.hint = el("p.small.pk-hint", { hidden: true }); r.out = el("div.pk-st", { hidden: true });
     r.del = el("button.ib", { type: "button", onclick: () => { const i = rows.indexOf(r); rows.splice(i, 1); r.li.remove(); if (!rows.length) add(); after(); (rows[Math.min(i, rows.length - 1)]?.nameI || addB).focus(); } }, "×");
-    r.li = el("li.pk-row", { role: "group" }, r.no, lab("Name", r.nameI, ".pk-name"), el("div.pk-spec", {}, lab("Type", r.typeI), lab("Largest size", r.sizeI), lab("KB or MB", r.unitI)), r.del, el("div.pk-body", {}, r.hint, r.fl, r.pg, el("p.pk-add", {}, r.addF, el("span.small", {}, "or drop files on this line"), r.pick), r.out));
+    r.li = el("li.pk-row", { role: "group" }, r.no, lab("Name", r.nameI, ".pk-name"), el("div.pk-spec", {}, lab("Type", r.typeI), lab("Largest size", r.sizeI), lab("KB or MB", r.unitI)), r.del, el("div.pk-body", {}, r.hint, r.fl, r.pg, el("p.pk-add", {}, r.addF, r.mineB, el("span.small", {}, "or drop files on this line"), r.pick), r.out));
     for (const e of ["dragenter", "dragover"]) r.li.addEventListener(e, (x) => { if (x.dataTransfer.types.includes("Files")) { x.preventDefault(); r.li.classList.add("over"); } });
     r.li.addEventListener("dragleave", (x) => { if (!r.li.contains(x.relatedTarget)) r.li.classList.remove("over"); });
     r.li.addEventListener("drop", (x) => { r.li.classList.remove("over"); if (x.dataTransfer.files.length) { x.preventDefault(); x.stopPropagation(); put(r, [...x.dataTransfer.files]); } });
@@ -170,7 +191,7 @@ function mount(root) {
     const i = rows.indexOf(r), n = r.files.length, same = r.name.trim() && rows.some((x) => x !== r && x.name.trim().toLowerCase() === r.name.trim().toLowerCase()), bad = Number.isNaN(figure(r.size));
     r.no.textContent = i + 1; r.li.setAttribute("aria-label", `Line ${i + 1}${r.name.trim() ? ", " + r.name.trim() : ""}`); r.del.setAttribute("aria-label", `Remove line ${i + 1}`);
     r.addF.textContent = r.opening ? "Opening…" : n ? "Add another file" : "Add a file"; r.addF.disabled = !!r.opening; r.addF.classList.toggle("ghost", !!n); r.addF.setAttribute("aria-label", `${r.addF.textContent} to ${label(r)}`);
-    const hints = [...r.ask, same && "Another line has this name too. The number in front keeps the two files apart."].filter(Boolean); r.hint.textContent = hints.join(" "); r.hint.hidden = !hints.length; r.sizeI.setAttribute("aria-invalid", String(bad));
+    r.mineB.hidden = !kept; r.mineB.disabled = !!r.opening; r.mineB.setAttribute("aria-label", `From My papers, to ${label(r)}`); const cut = r.files.filter((f) => f.cut).map((f) => f.name), hints = [...r.ask, cut.length && cutWords(cut), r.low && `The form's smallest size, ${show(r.low)}, is checked too.`, same && "Another line has this name too. The number in front keeps the two files apart."].filter(Boolean); r.hint.textContent = hints.join(" "); r.hint.hidden = !hints.length; r.sizeI.setAttribute("aria-invalid", String(bad));
     r.fl.replaceChildren(...r.files.map((f, k) => el("li", {}, el("span", {}, el("b", {}, f.name), el("i", {}, [show(f.file.size), (f.pdf || f.pages > 1) && plural(f.pages, "page"), f.password && "opened with its password"].filter(Boolean).join(" · "))), n > 1 && el("button.ib", { type: "button", disabled: !k, "aria-label": `Move ${f.name} up`, onclick: () => { r.files.splice(k - 1, 0, r.files.splice(k, 1)[0]); r.st = null; paint(r); after(); (r.fl.children[k - 1].querySelector(".ib:not(:disabled)") || r.addF).focus(); } }, "↑"), el("button.ib", { type: "button", "aria-label": `Remove ${f.name}`, onclick: () => { r.files.splice(k, 1); r.st = null; r.msg = ""; r.page = "1"; paint(r); after(); r.addF.focus(); } }, "×"))));
     const pages = r.type !== "pdf" && n === 1 ? r.files[0].pages || 1 : 1; r.pg.hidden = pages < 2;
     if (pages > 1 && r.pg.dataset.for !== r.files[0].id + r.type) {
@@ -181,23 +202,25 @@ function mount(root) {
     if (bad) kids.push(el("p.bad", {}, `“${r.sizeI.value.trim()}” is not a size. Type a number, like 300.`));
     if (msg) kids.push(el("p.bad", {}, msg));
     if (s?.work) kids.push(el("p", {}, "Working…"));
-    if (s?.ok) kids.push(el("p", {}, el("b.pk-ready", {}, `Ready, ${show(s.size)}`), cap(r) ? ` (limit ${capText(r)})` : " (no limit was typed)", el("small", {}, `${fileName(r)}. ${s.note}`)), el("p.acts", {}, el("button.btn.small", { type: "button", "aria-label": `Download ${fileName(r)}`, onclick: () => download(s.blob, fileName(r)) }, "Download"), el("button.btn.ghost.small", { type: "button", "aria-label": `Look at ${fileName(r)}`, onclick: () => { const u = URL.createObjectURL(s.blob); window.open(u, "_blank"); setTimeout(() => URL.revokeObjectURL(u), 6e5); } }, "Look at it")));
+    if (s?.ok) kids.push(el("p", {}, el("b.pk-ready", {}, `Ready, ${show(s.size)}`), cap(r) ? ` (limit ${capText(r)})` : " (no limit was typed)", el("small", {}, `${fileName(r)}. ${s.note}`)), ...[s.small && el("p.note", {}, `This file is smaller than the form's smallest size, ${show(r.low)}. `, r.type === "pdf" ? "Scan the paper again at a higher setting." : el("span", {}, "The ", el("a", { href: "../photo-fitter/" }, "Resize photo and signature"), " can meet both sizes."))].filter(Boolean), el("p.acts", {}, el("button.btn.small", { type: "button", "aria-label": `Download ${fileName(r)}`, onclick: (e) => { download(s.blob, fileName(r)); took.say?.(e.currentTarget); hear(`Downloaded: ${fileName(r)}`); } }, "Download"), el("button.btn.ghost.small", { type: "button", "aria-label": `Look at ${fileName(r)}`, onclick: () => { const u = URL.createObjectURL(s.blob); window.open(u, "_blank"); setTimeout(() => URL.revokeObjectURL(u), 6e5); } }, "Look at it")));
     r.out.replaceChildren(...kids); r.out.hidden = !kids.length;
   }
   const ready = () => rows.filter((r) => r.st?.ok), asked = () => rows.filter((r) => !blank(r));
   function after() {
     for (const r of rows) paint(r);
     const ok = ready(), all = asked(), some = rows.some((r) => r.files.length), wrong = all.find((r) => r.st?.bad || r.msg || Number.isNaN(figure(r.size))), done = all.length && ok.length === all.length;
-    busy(some || all.length > 1); go.hidden = !!done && !running; go.disabled = running || !!opening || !some; saveB.disabled = !all.length;
+    busy(some || all.length > 1); go.hidden = !!done && !running; go.disabled = running || !!opening || !some; saveB.disabled = !all.length; fillB.hidden = !kept || empty().length < 2; emptyB.hidden = !all.length; emptyB.disabled = running || !!opening; clearTimeout(timer); timer = setTimeout(store, 400);
     go.classList.toggle("ghost", ok.length > 0 && !running); go.textContent = ok.length && !running ? "Do the rest" : "Make them fit";
-    zip.hidden = !ok.length || running; zip.textContent = ok.length === 1 ? "Download the one ready" : `Download ${ok.length} files (ZIP)`;
-    sum.hidden = running || !(ok.length || wrong); sum.replaceChildren(done ? `All ${plural(ok.length, "paper")} ready. Look at each file before you upload it.` : `${ok.length} of ${all.length} ready. `, ...(wrong && !done ? [el("button.lnk", { type: "button", onclick: () => { wrong.li.scrollIntoView({ block: "center" }); wrong.addF.focus({ preventScroll: true }); } }, `See line ${rows.indexOf(wrong) + 1}`)] : []));
+    const mine = ok.filter((r) => r.k), to = !running && mine.length > 0 && wayBack(mine.map((r) => ({ name: fileName(r), blob: r.st.blob })), "." + mine.map((r) => r.k).join(".")); home.replaceChildren(...(to ? [to.btn] : [])); home.hidden = !to; hold.hidden = !ok.length || running || !!to; zip.classList.toggle("ghost", !!to);
+    zip.hidden = !ok.length || running; if (zip.textContent !== "Downloaded" || zip.n !== ok.length) zip.textContent = ok.length && ok.every((r) => took.has(r.st.blob)) ? "Download again" : ok.length === 1 ? "Download" : `Download ${ok.length} files (ZIP)`; zip.n = ok.length;
+    if (ok.length && !running) watched({ box: runs, outs: ok.map((r) => ({ name: fileName(r), blob: r.st.blob })), o: {}, dl: zip }); else unwatched(runs);
+    sum.hidden = running || !(ok.length || wrong); sum.replaceChildren(...[done ? [ok.length === 1 ? "Your paper is ready. " : `All ${ok.length} papers are ready. `, el("span", {}, ok.length === 1 ? "Look at it before you upload it." : "Look at each file before you upload it.")] : `${ok.length} of ${all.length} ready. `].flat(), ...(wrong && !done ? [el("button.lnk", { type: "button", onclick: () => { wrong.li.scrollIntoView({ block: "center" }); wrong.addF.focus({ preventScroll: true }); } }, `See line ${rows.indexOf(wrong) + 1}`)] : []));
   }
   function addText(text) {
-    const lines = text.split(/\r?\n/).filter((x) => x.trim()), got = lines.slice(0, MAX_LINES).map(readLine).filter(Boolean); if (!got.length) { say("No papers were found in that text. Put one on each line, like: Marksheet, PDF, 300 KB"); return false; }
+    const lines = text.split(/\r?\n/).filter((x) => x.trim()), got = lines.slice(0, MAX_LINES).map(readLine).filter(Boolean); if (!got.length) { say("No papers were found in that text. Put one on each line, like: Certificate, PDF, 300 KB"); return false; }
     for (const r of rows.filter(blank)) { rows.splice(rows.indexOf(r), 1); r.li.remove(); }
     const made = got.map(add), odd = made.filter((r) => r.ask.length).map((r) => rows.indexOf(r) + 1), skipped = Math.min(lines.length, MAX_LINES) - got.length;
-    say([`${plural(got.length, "line")} read.`, odd.length ? `Something was guessed or missing on ${odd.length === 1 ? "line" : "lines"} ${odd.join(", ")}, so check ${odd.length === 1 ? "it" : "them"} below.` : "Check them against the form.", skipped && `${plural(skipped, "line")} left out as a heading or empty.`, lines.length > MAX_LINES && `Only the first ${MAX_LINES} lines were used.`].filter(Boolean).join(" ")); after(); return true;
+    say([`${plural(got.length, "line")} read.`, odd.length ? `Something was guessed or missing on ${odd.length === 1 ? "line" : "lines"} ${odd.join(", ")}, so check ${odd.length === 1 ? "it" : "them"} below.` : got.length === 1 ? "Check it against the form." : "Check them against the form.", skipped && `${plural(skipped, "line")} left out as a heading or empty.`, lines.length > MAX_LINES && `Only the first ${MAX_LINES} lines were used.`].filter(Boolean).join(" ")); after(); return true;
   }
 
   /* Files */
@@ -208,13 +231,17 @@ function mount(root) {
     for (const f of files) try {
       if (!f.size) throw new UserError(`“${f.name}” is empty. Save or download it again, then add it.`);
       if (!/\.pdf$/i.test(f.name) && !PIC.test(f.name) && !OFFICE[extOf(f)] && !/^image\/|pdf$/.test(f.type)) throw new UserError(`“${f.name}” is not a file this tool can use. Add a PDF, a picture, or a Word, Excel, PowerPoint or text file.`);
-      const x = await intake(f, askPassword); x.file = f; r.files.push(x);
+      const x = await intake(f, askPassword); x.file = f; x.cut = await cutOff(f); r.files.push(x);
     } catch (e) { const t = errorText(e); msgs.push(t + (/is locked/.test(t) ? " Add it again and type its password." : "")); }
     r.opening--; opening--; r.msg = msgs.join(" "); r.pg.dataset.for = ""; if (r.files.length === 1) r.page = "1"; after(); r.addF.focus({ preventScroll: true });
   }
+  /** One window for every line that has a name and no file yet. */
+  async function fill() { const got = await pickAll({ lines: empty().map((r) => ({ id: r.id, name: r.name.trim(), type: r.type })), takes: ACCEPT }); for (const [id, f] of got || []) { const r = rows.find((x) => x.id === id); if (r && !r.files.length) await put(r, [f]); } }
+  onMine((n) => { kept = n; after(); });
   /** Files that were not aimed at a line: onto an empty line with the same name, or a new line. Never a guess. */
   async function take(files) {
     if (running) return toast("Wait until the papers are done, then add this file.");
+    if (due) { const d = due, l = [...files]; due = null; if (d.reduce((a, b) => a + b, 0) === l.length) { for (const [i, k] of d.entries()) if (k) await put(rows[i], l.splice(0, k)); return; } } // each on its own line
     const key = (s) => clean(stem(s)).toLowerCase(), jobs = [];
     for (const f of files) {
       const free = rows.filter((r) => !r.files.length && !r.opening && !jobs.some((j) => j[0] === r)), k = key(f.name); let r = free.find((x) => x.name.trim() && clean(x.name).toLowerCase() === k) || free.find(blank);
@@ -233,24 +260,24 @@ function mount(root) {
     const todo = asked().filter((r) => !r.st?.ok); running = true; list.inert = true; for (const b of [addB, pasteB]) b.disabled = true; panel.hidden = true; pasteB.setAttribute("aria-expanded", "false"); chips.inert = true;
     for (const r of todo) { r.st = null; if (r.files.length) { r.warn = r.msg; r.msg = ""; } } after(); saveB.disabled = true;
     for (const [k, r] of todo.entries()) {
-      if (!r.files.length) { r.st = { bad: r.msg || "There is no file on this line. Add one, or remove the line if you do not need it." }; paint(r); continue; }
+      if (m.stopping) break; if (!r.files.length) { r.st = { bad: r.msg || "There is no file on this line. Add one, or remove the line if you do not need it." }; paint(r); continue; }
       if (Number.isNaN(figure(r.size))) { paint(r); continue; }
       r.st = { work: true }; paint(r); const at = (p, t) => m.set((k + Math.min(1, p || 0)) / todo.length, `${k + 1} of ${todo.length}, ${label(r)}${t ? ": " + t : ""}`); at(0.02);
-      try { r.st = await fit(r, at); if (r.warn) r.st.note = `Something was left out of this file. ${r.warn} ${r.st.note}`; } catch (e) { r.st = { bad: errorText(e) }; }
-      paint(r);
+      try { r.st = await fit(r, at); if (r.warn) r.st.note = `Something was left out of this file. ${r.warn} ${r.st.note}`; } catch (e) { if (!m.stopping) r.st = { bad: errorText(e) }; }
+      if (m.stopping) r.st = null; paint(r); // the file being made when it was stopped is not one of the finished ones
     }
-    running = false; list.inert = chips.inert = false; for (const b of [addB, pasteB]) b.disabled = false; m.done(); after();
+    running = false; list.inert = chips.inert = false; for (const b of [addB, pasteB]) b.disabled = false; if (m.stopping) { const n = todo.filter((r) => r.st?.ok).length; after(); return m.fail(null, false, n && { say: `Stopped after ${n} of ${todo.length}. The finished files are still here.` }); } m.done(); after();
     (zip.hidden ? go : zip).focus({ preventScroll: true });
   }
   async function saveAll() {
-    const ok = ready(); if (ok.length === 1) return download(ok[0].st.blob, fileName(ok[0]));
-    zip.disabled = true; try { const z = await zipAll(ok.map((r) => ({ name: fileName(r), blob: r.st.blob })), (clean(listName) || "upload-pack") + ".zip"); download(z.blob, z.name); } catch (e) { m.fail(e); } zip.disabled = false;
+    const ok = ready(), all = ok.map((r) => ({ name: fileName(r), blob: r.st.blob })), said = () => { wasSaved(all); took.say?.(zip); hear(`Downloaded: ${plural(all.length, "file")}`); }; if (ok.length === 1) { download(all[0].blob, all[0].name); return said(); }
+    zip.disabled = true; try { const z = await zipAll(all, (clean(listName) || "upload-pack") + ".zip"); download(z.blob, z.name); said(); } catch (e) { m.fail(e); } zip.disabled = false;
   }
 
   /* Saved lists */
   async function keep() {
     const i = el("input", { type: "text", id: "pk-as", maxlength: "40", value: listName, autocomplete: "off" }), n = await dialog("Save this list", el("div", {}, el("label", { for: "pk-as" }, "Name of the list"), i, el("p.small", {}, "Only names, types and sizes are kept, in this browser. Your files are not saved.")), [{ label: "Save", value: () => i.value.trim() || (i.focus(), false) }, { label: "Cancel", ghost: true, value: () => null }]);
-    if (!n) return saveB.focus(); const all = read(), old = all.findIndex((p) => p.name.toLowerCase() === n.toLowerCase()), v = { name: n, lines: asked().map((r) => ({ name: r.name.trim(), type: r.type, size: r.size.trim(), unit: r.unit })) };
+    if (!n) return saveB.focus(); const all = read(), old = all.findIndex((p) => p.name.toLowerCase() === n.toLowerCase()), v = { name: n, lines: asked().map((r) => ({ name: r.name.trim(), type: r.type, size: r.size.trim(), unit: r.unit, low: r.low })) };
     if (old >= 0) all[old] = v; else all.push(v); if (write(all)) { listName = n; toast(old >= 0 ? `“${n}” was updated.` : `“${n}” is saved in this browser.`); saved(); } saveB.focus();
   }
   function saved() {
@@ -262,7 +289,10 @@ function mount(root) {
     if (asked().length && !(await dialog(`Open “${p.name}”?`, el("p", {}, "It replaces the lines on this page. Files you added here are taken off, not deleted from your device."), [{ label: "Open it", value: () => true }, { label: "Go back", ghost: true, value: () => null }]))) return;
     rows = []; list.replaceChildren(); for (const l of p.lines.slice(0, MAX_LINES)) add(l && typeof l === "object" ? l : {}); if (!rows.length) add(); listName = p.name; m.done(); say(`“${p.name}” is open, ${plural(rows.length, "line")}. Check that the limits are still the same on the form.`); after();
   }
-  add(); saved(); after();
+  const old = earlier(), bring = () => { for (const r of rows.filter(blank)) { rows.splice(rows.indexOf(r), 1); r.li.remove(); } old.lines.forEach(add); listName ||= old.name; stored = true; }, still = () => `Your list with ${plural(old.lines.length, "paper")} is still here. Files are not kept, so add them again.`;
+  add(); saved();
+  // "Papers for an application" sends its lines in the address, after the #. That part never leaves the browser.
+  const sent = /^#form=(.+)$/.exec(location.hash)?.[1]; if (old && !sent) { bring(); say(still()); } after(); if (sent) { history.replaceState(null, "", location.pathname + location.search); try { const p = JSON.parse(decodeURIComponent(sent)); if (Array.isArray(p?.lines) && p.lines.length) { if (p.lines.some((l) => l?.n)) due = p.lines.map((l) => +l?.n || 0); open({ name: String(p.name || "List").slice(0, 40), lines: p.lines }); base = sig(); if (old) say(`${said.textContent} The list you had here before is kept until you change this one.`, { label: "Add its lines too", run: () => { bring(); say("The lines from before are at the end."); after(); } }); } } catch { say("The list could not be read. Go back and send it again."); } }
   return { take };
 }
 export default { "upload-pack": { mount } };

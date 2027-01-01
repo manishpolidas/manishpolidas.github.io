@@ -1,0 +1,5 @@
+/* The Privacy page: ruled rows as in Clear this browser, and the state now */
+.pn-go{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:14px;padding:6px 0;border-block:1px solid var(--hair)}.pn-go a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px;font-weight:600}
+.pn h2{scroll-margin-top:12px}.pn h2+h3{margin-top:14px}.pn .pn-l{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--hair)}.pn .pn-l>li{margin:0;padding:14px 0;border-bottom:1px solid var(--hair)}
+.pn-l h3{display:flex;gap:4px 14px;justify-content:space-between;align-items:baseline}.pn-l h3 span{min-width:0}.pn-l h3 em{flex:none;font-style:normal;font-weight:600;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}.pn-l p{margin:6px 0 0;overflow-wrap:anywhere}
+.prose .pn-l details{border:0;padding:0}.pn summary{margin:-14px 0;padding:14px 0}.pn details[open]>summary{margin-bottom:-8px}.pn-l summary h3{display:inline;font-size:17px;line-height:1.35}.pn-l summary span:not([hidden]){display:block;margin:4px 0 0;font-size:16px;font-weight:400;line-height:1.4}.pn-l summary .pn-now:not([hidden]){font-weight:700}

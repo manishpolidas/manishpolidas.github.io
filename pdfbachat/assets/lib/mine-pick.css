@@ -1,0 +1,10 @@
+/* "From My papers": the window that other tools open (mine-pick.js) */
+.dlg:has(.fm){max-height:calc(100dvh - 24px);overflow:auto}
+.fm p{margin:10px 0 0}.fm input[type=search]{margin-top:12px}.fm h3{margin:14px 0 4px;font-size:16px}
+.fm-l{max-height:min(46vh,420px);overflow:auto;margin-top:10px;border-block:2px solid var(--hair)}.fm-l ul{list-style:none;margin:0;padding:0}.fm-l li{border-bottom:1px solid var(--hair)}.fm-l>:last-child li:last-child{border:0}.fm-l>p{margin:14px 0}
+.fm-l li label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:center;min-height:52px;padding:8px 6px;cursor:pointer}.fm-l li label:hover,.fm-l li label:has(input:checked){background:var(--bg)}.fm-l li input{width:22px;height:22px;margin:0}
+.fm-l li b{display:block;font-size:16px;line-height:1.3;overflow-wrap:anywhere}.fm-l small{display:block;font-size:14px;color:var(--muted);overflow-wrap:anywhere}.fm-l small b.bad{display:inline;font-size:14px}
+.fm-pw{display:grid;gap:6px;margin-top:14px;font-weight:600}.fm-see{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.fm .bad:empty{display:none}
+.fm-s{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 14px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--hair)}.fm-s:last-child{border:0}.fm-s b{overflow-wrap:anywhere;line-height:1.3}.fm-s select{width:100%}
+.fm-l :focus-visible{outline-offset:-3px}
+@media(max-width:480px){.fm-s{grid-template-columns:minmax(0,1fr)}}

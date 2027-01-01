@@ -1,0 +1,20 @@
+/* Highlights to study sheet: tick rows on the left, the page with the mark outlined on the right */
+.mk-say{margin:14px 0 4px;font-size:22px;font-weight:800;line-height:1.2}.mk-say:empty{display:none}.mk .step>h2:focus{outline:0}
+.mk-warn{margin:10px 0;padding:10px 14px;background:var(--bg);border-radius:var(--br);border-inline-start:4px solid var(--warn)}.mk-warn p{margin:4px 0;overflow-wrap:anywhere}
+.mk-tools .btn{min-height:44px}.mk-tabs{padding-bottom:0}.mk-tabs .btn{gap:7px}
+.mk-chip{flex:none;display:inline-block;width:18px;height:18px;border-radius:5px;border:1.5px solid var(--rule)}
+.mk-list{list-style:none;margin:0 0 10px;padding:0;border-top:1px solid var(--hair)}.mk-list>li{display:flex;border-bottom:1px solid var(--hair)}
+.mk-tick{flex:none;width:44px;min-height:48px;display:flex;justify-content:center;padding-top:11px;cursor:pointer}
+.mk-row{flex:1;display:block;padding:11px 8px 13px 4px;border:0;background:none;text-align:start;font-size:16px;line-height:1.45;cursor:pointer;min-height:48px}.mk-row:hover{background:var(--bg)}.mk-row[aria-current=true]{background:var(--bg);box-shadow:inset 4px 0 0 var(--acc);padding-inline-start:12px}
+.mk-row>*{display:block}.mk-row>small{font-size:14px;color:var(--muted);overflow-wrap:anywhere}.mk-row>.mk-top{display:flex;gap:8px;align-items:center;font-size:14px;line-height:1.25;color:var(--muted);margin-bottom:4px}.mk-top>span{flex:1}.mk-top b{color:var(--ink);font-size:15px;white-space:nowrap}
+.mk-t{overflow-wrap:anywhere;white-space:pre-line}.mk-st{text-decoration:line-through}.mk-n{margin-top:6px;padding-inline-start:10px;border-inline-start:3px solid var(--rule);font-size:15px;overflow-wrap:anywhere;white-space:pre-line}.mk-row img{max-width:100%;max-height:170px;background:#fff;border:1px solid var(--hair)}
+.mk-view{display:flex;flex-direction:column;background:var(--face);color:var(--ink)}.mk-vh{display:flex;gap:8px;align-items:center;padding:8px 0}.mk-vh p{flex:1;margin:0;line-height:1.3}.mk-vh b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mk-vh span{font-size:15px;color:var(--muted)}.mk .ib,.mk-full .ib{width:44px;height:44px}
+.mk-scr{flex:1;overflow:auto;background:var(--bg);border:1px solid var(--hair)}.mk-pg{position:relative;background:#fff;margin:0 auto}.mk-pg canvas{display:block;width:100%;height:100%}.mk-wait{padding:16px;margin:0;color:var(--muted)}.mk-scr .bad{padding:16px;margin:0}
+.mk-out{position:absolute;inset:0;overflow:hidden}.mk-out i{position:absolute;border:2.5px solid #C01F33;border-radius:3px}
+.mk-vf{display:flex;gap:8px;padding:10px 0 0}.mk-vf .btn{flex:1;padding:0 10px}
+.mk-full{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--face)}.mk-full .mk-view{height:100%}.mk-full .mk-vh{padding:8px 12px}.mk-full .mk-scr{border-width:1px 0}.mk-full .mk-vf{flex-wrap:wrap;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.mk-full .mk-vf .btn:last-child{flex:1 0 100%}
+.mk-means .small{margin:6px 0 10px}
+@media(min-width:900px){.mk-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}.mk-dock .mk-view{position:sticky;top:12px;height:calc(100vh - 150px);min-height:380px}.mk-dock .mk-vf .btn:last-child{display:none}}
+@media(max-width:899px){.mk-dock{display:none}}
+@media(max-width:640px){.mk .run .acts{flex-wrap:nowrap}.mk .run .btn:not(.ghost){font-size:17px;padding:0 10px}.mk .run .acts{gap:8px}.mk .fld.wide{grid-template-columns:minmax(0,1fr)}}
+.mk-only{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;font-size:15px}.mk-only[hidden]{display:none}

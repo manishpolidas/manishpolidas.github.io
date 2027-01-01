@@ -1,0 +1,21 @@
+/* Question paper: the questions left, the paper right. On a phone one below the other. */
+.qp-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:start}.qp-side{position:sticky;top:12px}.qp-form>.step>h2+.fld{border-top:0}
+.qp-lab{display:block;font-weight:600;margin:4px 0 6px}.qp #qp-text{min-height:300px;font-size:16px;line-height:1.5}.qp-how{margin:4px 0 8px;padding-inline-start:20px}.qp-how li{margin:6px 0}
+.qp-says{margin:14px 0 0;padding:12px 14px;padding-inline-start:32px;background:var(--mark);border-radius:var(--br);font-size:15px;line-height:1.4}.qp-says li+li{margin-top:6px}
+.qp-stage{margin-top:10px;padding:10px;max-height:calc(100vh - 260px);min-height:220px;background:var(--bg);border-radius:var(--br);overflow:auto}.qp-stage canvas{display:block;margin:0 auto;background:#fff;box-shadow:0 0 0 1px var(--rule)}.qp-stage.near canvas{margin:0}
+.qp-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}.qp-bar select{flex:1}.qp-bar .btn{flex:none}
+.qp .btn.small,.qp .ib{min-height:44px}.qp .ib{min-width:44px;flex:none}
+.qp-card{border-bottom:1px solid var(--hair)}.qp-card.hd{background:var(--bg)}.qp-card.on{border:2px solid var(--ink);border-radius:var(--br);margin:8px 0;background:var(--face)}
+.qp-row{display:flex;align-items:center;gap:2px}.qp-top{flex:1;display:flex;gap:8px;align-items:baseline;min-height:48px;padding:12px 6px;background:none;border:0;text-align:start;cursor:pointer;font-size:16px;line-height:1.35}.qp-top b,.qp-top i{flex:none}.qp-top i{font-style:normal;font-weight:600;min-width:1.4em;text-align:end}.qp-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qp-top[aria-expanded=true] b:before{content:"− "}.qp-top[aria-expanded=false] b:before{content:"+ "}.qp .ib:disabled{opacity:.35}
+.qp-in{padding:0 12px 14px}.qp-cap{display:flex;justify-content:space-between;margin:12px 0 0;padding-inline-end:58px}.qp-ch{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto 44px;gap:8px;align-items:center;margin-top:8px}.qp-ch input[type=number]{width:72px}.qp-ch input[type=checkbox]{margin:9px}
+.qp-pic{display:flex;gap:10px;align-items:center;margin-top:12px}.qp-pic img{width:64px;height:64px;object-fit:contain;background:#fff;border:1px solid var(--hair)}.qp-pic select{flex:1}
+.qp-keep{margin-top:18px}.qp-sum{margin:0;flex:1;font-size:20px;font-weight:800;line-height:1.2}.run .qp-row{gap:10px;margin-bottom:8px}.run .qp-see{display:none}
+.qp-ex{max-height:50vh;overflow:auto;padding:12px;background:var(--bg);border-radius:var(--br);font:15px/1.45 var(--f);white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:860px){.qp-two{grid-template-columns:minmax(0,1fr)}.qp-side{position:static}.qp-stage{max-height:none}.run .qp-see{display:inline-flex;flex:none;min-height:44px}}
+@media(max-width:480px){.qp-top{padding-inline:2px}.qp-in{padding-inline:8px}.qp-sum{font-size:18px}}
+html[data-size] .qp-bar,html[data-size] .qp-pic{flex-wrap:wrap}html[data-size] .qp-name{white-space:normal;overflow-wrap:anywhere}
+html[data-size] .run .qp-row{flex-wrap:wrap}html[data-size] .qp-sum{flex:1 1 170px}
+
+.qp-read{margin:12px 0;padding:12px 14px;border:2px solid var(--ink);border-radius:var(--br);font-size:15px;line-height:1.45}.qp-read p{margin:0}.qp-read ul{margin:8px 0 0;padding-inline-start:20px}.qp-read li+li{margin-top:6px}.qp-read .acts{margin-top:10px}.qp-read .qp-key{margin-top:12px;padding:12px;background:var(--bg);border-radius:var(--br)}
+.qp-look{flex:none;align-self:center;font-style:normal;font-size:14px;font-weight:700;padding:1px 8px;border-radius:var(--r);background:var(--mark);border:1px solid var(--ink)}
+.qp-mix{padding:10px 0;border-bottom:1px solid var(--hair)}.qp-same{margin:8px 0 0;padding-inline-start:20px}.qp-same li+li{margin-top:3px}

@@ -1,15 +1,18 @@
 // PDF to other formats.
-import { L, UserError, LANGS, blocks, esc, el, openJs, openLib, out, pages, pageText, plural, readPage, render, rows, stem, tick, toBlob, toBytes } from "./core.js";
+import { L, UserError, langOptions, langStart, keepLang, glue, isRtl, blocks, esc, el, openJs, openLib, out, pages, pageText, plural, readPage, render, rows, stem, tick, toBlob, toBytes } from "./core.js";
 import { PROSE, cut, docxOf, docxPics, epubOf, htmlOf, merged, numberLists, numberOf, pptxOf, textBoxes, unmarked, xlsxOf } from "./office-out.js";
 import { Tiff } from "./tiff-out.js";
+import { until } from "./stop.js";
 
 /* ---------- Shared options ---------- */
-const PAGES = { id: "pages", label: "Pages", type: "text", placeholder: "All, or 1-3, 5, 8-last" };
+/** One line above the options when the letters of a file come out wrong. */
+const oddText = (files, f) => import("./copyable.js").then((m) => m.hint(files, f.box)).catch(() => {});
+const PAGES = { id: "pages", label: "Pages", type: "text", placeholder: "All, or 1-3, 5, 8-last", pick: "order" };
 const ALLDPI = [72, 100, 150, 200, 300, 400, 600];
 const DPI = (def, list, show) => ({ id: "dpi", label: "Sharpness", hint: "150 for screens, 300 for print", type: "select", def: String(def), options: list.map((d) => [String(d), d + " dpi"]), show });
 const OCR = [
   { id: "ocr", label: "Read scanned pages (OCR)", hint: "Works page by page, on this device. “Always” helps when copied text comes out as nonsense", type: "select", def: "auto", options: [["auto", "Automatic"], ["always", "Always, every page"], ["off", "Off"]] },
-  { id: "langs", label: "Language of the scan", type: "select", def: "eng", options: [["eng", "English"], ...Object.entries(LANGS).filter(([k]) => k !== "eng").map(([k, n]) => ["eng+" + k, n + " and English"])], show: (o) => o.ocr !== "off" },
+  { id: "langs", label: "Language of the scan", type: "select", def: langStart({ before: true }), options: langOptions({ before: true }), show: (o) => o.ocr !== "off" },
 ];
 const HEADS = { id: "heads", label: "Leave out page numbers and repeated headings", hint: "Only lines that come back on most pages", type: "check", def: true };
 const within = (l, f) => l.map((x) => ({ ...x, show: (o) => f(o) && (!x.show || x.show(o)) }));
@@ -29,15 +32,17 @@ const webpOk = (b, t) => { if (t === "webp" && b.type !== MIME.webp) throw new U
 const open = async (f, fn) => { const d = await openJs(f.bytes); try { return await fn(d); } finally { await d.loadingTask.destroy(); } };
 
 /* ---------- Pictures of pages ---------- */
+/** Notes the sharpness in a JPG or PNG, so that it prints at the size of the page. */
+const marked = async (b, dpi) => (await import("./photo.js")).withDpi(b, dpi);
 const picTool = (ext, opts) => ({
-  each: true, opts: [PAGES, DPI(150, ALLDPI), ...opts], action: "Make pictures",
+  each: true, opts: [{ ...PAGES, pick: true }, DPI(150, ALLDPI), ...opts], action: "Make pictures",
   run: ({ file: f, opts: o, progress }) => open(f, async (d) => {
     const ix = pages(o.pages, d.numPages), res = [];
     for (const [k, i] of ix.entries()) {
       progress(k / ix.length, `Drawing page ${i + 1}`);
       const p = await d.getPage(i + 1); let c = await render(p, { scale: scaleFor(p, +o.dpi, i + 1, ext === "webp" ? { side: 16383 } : {}), max: Infinity, bg: o.clear ? "rgba(0,0,0,0)" : "#fff" });
       if (o.grey) { const g = c.getContext("2d"), step = Math.max(1, Math.floor(4e6 / c.width)); for (let y = 0; y < c.height; y += step) { const im = g.getImageData(0, y, c.width, Math.min(step, c.height - y)), a = im.data; for (let q = 0; q < a.length; q += 4) a[q] = a[q + 1] = a[q + 2] = (a[q] * 77 + a[q + 1] * 150 + a[q + 2] * 29) >> 8; g.putImageData(im, 0, y); } }
-      res.push(out(`${stem(f.name)}-${pad(i, d.numPages)}.${ext}`, webpOk(await toBlob(c, MIME[ext], o.q ? o.q / 100 : undefined), ext), { note: `${c.width} × ${c.height}` })); free(c); p.cleanup();
+      res.push(out(`${stem(f.name)}-${pad(i, d.numPages)}.${ext}`, await marked(webpOk(await toBlob(c, MIME[ext], o.q ? o.q / 100 : undefined), ext), +o.dpi), { note: `${c.width} × ${c.height}` })); free(c); p.cleanup();
     }
     return res;
   }),
@@ -56,13 +61,12 @@ const tiff = {
   run: ({ file: f, opts: o, progress }) => open(f, async (d) => {
     const mk = () => new Tiff({ mode: o.mode, pack: bw(o) ? o.packBw : o.pack, level: (o.level / 100) * 255, dither: bw(o) && o.dither }), ix = pages(o.pages, d.numPages), res = [], c = el("canvas"); let t = mk();
     for (const [k, i] of ix.entries()) {
-      const p = await d.getPage(i + 1), vp = p.getViewport({ scale: scaleFor(p, +o.dpi, i + 1, { area: Infinity }) }), w = Math.max(1, Math.round(vp.width)), h = Math.max(1, Math.round(vp.height)), step = Math.min(h, Math.max(64, Math.floor((iOS ? 6e6 : 12e6) / w)));
+      const p = await d.getPage(i + 1), vp = p.getViewport({ scale: scaleFor(p, +o.dpi, i + 1, { area: Infinity }) }), w = Math.max(1, Math.round(vp.width)), h = Math.max(1, Math.round(vp.height)), rows = Math.max(16, Math.ceil(3e5 / w)), step = Math.min(h, rows * Math.max(1, Math.floor((iOS ? 6e6 : 12e6) / w / rows))); // packed in small strips, so that the page stays alive
       t.page(w, h, +o.dpi);
       for (let y = 0; y < h; y += step) {
-        progress((k + y / h) / ix.length, `Drawing page ${i + 1}`);
         c.width = w; c.height = Math.min(step, h - y); const g = c.getContext("2d", { willReadFrequently: true });
-        await p.render({ canvas: c, canvasContext: g, viewport: vp, transform: [1, 0, 0, 1, 0, -y], background: "#fff" }).promise;
-        await t.strip(g.getImageData(0, 0, w, c.height).data); await tick();
+        const r = p.render({ canvas: c, canvasContext: g, viewport: vp, transform: [1, 0, 0, 1, 0, -y], background: "#fff" }); await until(r.promise, () => r.cancel());
+        for (let q = 0; q < c.height; q += rows) { progress((k + (y + q) / h) / ix.length, `Drawing page ${i + 1}`); await t.strip(g.getImageData(0, q, w, Math.min(rows, c.height - q)).data); await tick(); }
       }
       p.cleanup(); if (t.at > 4e9) throw new UserError("A TIFF can hold at most 4 GB. Choose fewer pages or a lower sharpness.");
       if (o.split === "each") { res.push(out(`${stem(f.name)}-${pad(i, d.numPages)}.tif`, t.end(), { note: `${w} × ${h}` })); t = mk(); }
@@ -106,7 +110,7 @@ function canvasFrom(g) {
 }
 const extract = {
   each: true, action: "Find pictures",
-  opts: [PAGES, { id: "min", label: "Skip small pictures", hint: "Icons, lines and bullets", type: "select", def: "40", options: [["0", "Keep all"], ["40", "Under 40 px"], ["100", "Under 100 px"], ["300", "Under 300 px"]] }, { id: "fmt", label: "Pictures that are not JPG", hint: "JPG photos come out exactly as stored", type: "select", def: "png", options: [["png", "Save as PNG"], ["jpg", "Save as JPG"]] }],
+  opts: [{ ...PAGES, pick: true }, { id: "min", label: "Skip small pictures", hint: "Icons, lines and bullets", type: "select", def: "40", options: [["0", "Keep all"], ["40", "Under 40 px"], ["100", "Under 100 px"], ["300", "Under 300 px"]] }, { id: "fmt", label: "Pictures that are not JPG", hint: "JPG photos come out exactly as stored", type: "select", def: "png", options: [["png", "Save as PNG"], ["jpg", "Save as JPG"]] }],
   async run({ file: f, opts: o, progress }) {
     const P = await L.lib(), doc = await openLib(f.bytes), np = doc.getPageCount(), ix = pages(o.pages, np), N = (s) => P.PDFName.of(s), ctx = doc.context, found = [], seen = new Set(), dims = new Set(), min = +o.min; let small = 0, big = 0;
     const text = (v) => (v instanceof P.PDFName ? v.decodeText() : ""), num = (v) => v?.asNumber?.() || 0;
@@ -152,19 +156,26 @@ const extract = {
 };
 
 /* ---------- Reading pages ---------- */
-/** Drops lines at the top and bottom that come back on most pages. The first page keeps its heading, not its number. */
+const CHAPTER = /^\W*(?:chapter|part|section|unit|lesson|module|appendix|exercise|kapitel|teil|abschnitt|chapitre|partie|leçon|cap[ií]tulo|parte|lecci[oó]n|unidad|capitolo|hoofdstuk|rozdział|глава|часть|урок|अध्याय|पाठ|भाग|الفصل|الباب|第)(?![\p{L}])[^\p{L}]*#/iu;
+/** Drops lines at the top and bottom that come back on most pages. The first page keeps its heading, not its number, and "Chapter 3" stays where it stands for the first time. */
 function dropRepeats(ps) {
   if (ps.length < 3) return;
   const key = (r) => r.segs.map((s) => s.text.trim()).join(" ").replace(/\d+/g, "#"), edge = (p) => rows(p.items).filter((r) => r.y < p.h * 0.09 || r.y > p.h * 0.915), id = (i) => i.s.trim() + Math.round(i.x) + "," + Math.round(i.y), seen = {};
   for (const p of ps) for (const k of new Set(edge(p).map(key))) seen[k] = (seen[k] || 0) + 1;
-  ps.forEach((p, n) => { const drop = new Set(); for (const r of edge(p)) { const k = key(r); if (seen[k] >= Math.max(3, ps.length * 0.6) && (n || /#/.test(k))) for (const i of r.its) drop.add(id(i)); } if (drop.size) p.items = p.items.filter((i) => !drop.has(id(i))); });
+  // Rows of a table can look alike too, such as "12 05/12/2025 10,084.00". Where more than one number changes it is not a page number.
+  const nums = {}; for (const p of ps) for (const r of edge(p)) (nums[key(r)] ||= []).push(r.segs.map((s) => s.text).join(" ").match(/\d+/g) || []);
+  const row = (k) => nums[k][0].filter((x, i) => nums[k].some((l) => l[i] !== x)).length > 1;
+  // A heading that counts up, such as "Chapter 3": it says so, or its letters are larger than those of the text.
+  const sizes = ps.flatMap((p) => p.items.filter((i) => i.s.trim()).map((i) => i.size)).sort((a, b) => a - b), usual = sizes[sizes.length >> 1] || 0, had = new Set();
+  const heads = (r, k, p) => { if (!/#/.test(k) || r.y > p.h * 0.5 || !/\p{L}/u.test(k) || /^\W*(?:page|pg|seite|pagina|página|strana|sivu|side|sida|стр\p{L}*|पृष्ठ)(?!\p{L})/iu.test(k)) return false; if (!CHAPTER.test(k) && !(r.size > usual * 1.25)) return false; const t = r.segs.map((s) => s.text.trim()).join(" "); return !had.has(t) && had.add(t); };
+  ps.forEach((p, n) => { const drop = new Set(); for (const r of edge(p)) { const k = key(r); if (heads(r, k, p)) continue; if (seen[k] >= Math.max(3, ps.length * 0.6) && (n || /#/.test(k)) && !row(k)) for (const i of r.its) drop.add(id(i)); } if (drop.size) p.items = p.items.filter((i) => !drop.has(id(i))); });
 }
 /** Reads the chosen pages, scans included, hands them to fn and tells what was read by OCR. how: {pics, plain (no blocks), heads}, or a function of the options. */
 const using = (fn, how = {}) => (x) => open(x.file, async (d) => {
   const { file: f, opts: o, progress } = x, h = typeof how === "function" ? how(o) : how, ix = pages(o.pages, d.numPages), ps = [], left = [];
   for (const [k, i] of ix.entries()) {
     const say = (p, t) => progress(((k + p) / ix.length) * 0.8, t); say(0, `Reading page ${i + 1}`);
-    const r = await readPage(await d.getPage(i + 1), { ocr: o.ocr, langs: o.langs, onProgress: (p) => say(p, `Reading the picture of page ${i + 1}`) });
+    const r = await readPage(await d.getPage(i + 1), { ocr: o.ocr, langs: o.langs, onProgress: (p) => say(p, `Reading the picture of page ${i + 1}`) }); if (r.scanned) keepLang(o.langs);
     if (r.needs) left.push(i + 1); r.draw.ink = []; ps.push({ no: i + 1, pg: r.page, draw: r.draw, items: r.items, w: r.w, h: r.h, scan: r.scanned }); await tick();
   }
   if (h.heads ?? o.heads) dropRepeats(ps);
@@ -175,7 +186,7 @@ const using = (fn, how = {}) => (x) => open(x.file, async (d) => {
   }
   if (!h.empty && !ps.some((p) => p.items.some((i) => i.s.trim()))) throw new UserError(left.length ? `“${f.name}” is a scan: its pages are pictures without text. Set “Read scanned pages (OCR)” to Automatic.` : `No text was found in “${f.name}”.`);
   const y = await fn({ ...x, pages: ps, doc: d }), read = ps.filter((p) => p.scan).map((p) => p.no);
-  return { outs: y.outs || y, note: [y.note, read.length && `Read with OCR: page ${list(read)}. Check names and figures.`, left.length && `Left out, because OCR is off: page ${list(left)}.`].filter(Boolean).join(" ") };
+  return { outs: y.outs || y, html: y.html, note: [y.note, read.length && `Read with OCR: page ${list(read)}. Check names and figures.`, left.length && `Left out, because OCR is off: page ${list(left)}.`].filter(Boolean).join(" ") };
 });
 const same = (a, b) => a.length === b.length && a.every((c, i) => (c?.text || "") === (b[i]?.text || ""));
 /** Does table t go on where p stopped? 1: yes, 2: yes, and its first row repeats the header. */
@@ -186,7 +197,7 @@ function flow(ps) {
   for (const p of ps) p.blocks.forEach((b, k) => {
     const l = o[o.length - 1], c = !k && l?.type === "table" && b.type === "table" && carriesOn(l, b, true); if (c) { o[o.length - 1] = { ...l, cells: l.cells.concat(b.cells.slice(c - 1)) }; return; }
     if (k || l?.type !== "p" || b.type !== "p" || b.bullet || l.toc || !/^\p{Ll}/u.test(b.text) || /[.!?:।]$/.test(l.text)) return o.push(b);
-    const e = l.runs[l.runs.length - 1]; e.s = /[a-z]-$/.test(e.s) ? e.s.slice(0, -1) : e.s + " "; l.runs.push(...b.runs); l.text += " " + b.text;
+    const e = l.runs[l.runs.length - 1]; e.s = /[a-z]-$/.test(e.s) ? e.s.slice(0, -1) : e.s + glue(e.s, b.text); l.runs.push(...b.runs); l.text += glue(l.text, b.text) + b.text;
   });
   return o;
 }
@@ -196,7 +207,7 @@ const infoOf = (d) => d.getMetadata().then((m) => m.info || {}, () => ({})), tit
 const edit = (o) => o.mode === "edit";
 const wordEdit = using(async ({ pages: ps, doc, file: f, opts: o }) => [out(stem(f.name) + ".docx", await docxOf(ps, { breaks: o.breaks, title: await titleOf(doc, f) }))], (o) => ({ pics: o.pics, empty: o.pics }));
 const word = {
-  each: true, action: "Convert to Word",
+  each: true, action: "Convert to Word", onfiles: oddText,
   opts: [{ id: "mode", label: "Result", type: "select", def: "edit", options: [["edit", "Text you can edit"], ["look", "Exact look, as pictures"]] }, PAGES,
     ...within([{ id: "pics", label: "Keep pictures and drawings", type: "check", def: true }, { id: "breaks", label: "Start each page on a new page", type: "check", def: true }, { ...HEADS, def: false }, ...OCR], edit)],
   run: (x) => (edit(x.opts) ? wordEdit(x) : open(x.file, async (d) => {
@@ -209,35 +220,42 @@ const word = {
 /* ---------- Tables ---------- */
 /** Tables in order; one that carries on over the page edge stays one, its repeated header dropped. */
 function tablesOf(ps) {
+  // A table under a heading of its own, such as "February" after "January", is a new one even when its columns are the same.
+  const heads = new Set(), name = (b) => b.text.replace(/\bpage\s*\d+(\s*(of|\/)\s*\d+)?|\(?\b(continued|contd|cont)\b\.?\)?/gi, "").replace(/[\s:.,-]+/g, " ").trim().toLowerCase(), own = (p, t) => p.blocks.slice(0, p.blocks.indexOf(t)).some((b) => b.head && b.text && name(b) && !heads.has(name(b)));
   const all = []; let last = null;
   for (const p of ps) {
     let prev = last; last = null; const ts = p.blocks.filter((b) => b.type === "table");
     ts.forEach((t, k) => {
-      const c = prev && carriesOn(prev, t, p.blocks[0] === t);
+      const c = prev && !own(p, t) && carriesOn(prev, t, p.blocks[0] === t);
       if (c) { prev.cells.push(...t.cells.slice(c - 1)); prev.to = p.no; last = prev; prev = null; }
       else { const n = { ...t, cells: [...t.cells], from: p.no, to: p.no }; all.push(n); if (k === ts.length - 1) last = n; }
     });
+    for (const b of p.blocks) if (b.head && b.text) heads.add(name(b));
   }
   return all;
 }
-const cellX = (c) => c && { t: c.text, bold: c.runs.length > 0 && c.runs.every((r) => r.bold || !r.s.trim()), align: c.align, cs: c.cs, rs: c.rs, table: true };
+const cellX = (c, put, way = {}) => c && { t: c.text, bold: c.runs.length > 0 && c.runs.every((r) => r.bold || !r.s.trim()), align: way[c.align] || c.align, cs: c.cs, rs: c.rs, table: true, ...put?.(c) };
 const lineX = (b) => b.runs.map((r) => r.s).join("").split("\t").map((t) => ({ t: t.replace(/ {2,}/g, " ").trim(), bold: !!b.head }));
 const noTables = (f) => new UserError(`No tables were found in “${f.name}”. Choose “Everything” to get all of its text.`);
 const excel = {
   each: true, action: "Convert to Excel",
   opts: [{ id: "what", label: "Take", type: "select", def: "tables", options: [["tables", "Tables only"], ["all", "Everything, text as well"]] }, { id: "sheets", label: "Sheets", type: "select", def: "page", options: [["page", "One for each page"], ["table", "One for each table"], ["one", "All in one"]] }, { id: "nums", label: "Turn figures into numbers", hint: "1,23,456.78, (500) and 12% can then be added up. Dates and codes stay as text", type: "check", def: true }, PAGES, ...within([HEADS], (o) => o.what === "all"), ...OCR],
-  run: using(async ({ pages: ps, file: f, opts: o }) => {
+  run: using(async ({ pages: ps, file: f, opts: o, of }) => {
     const every = o.what === "all" && o.sheets !== "table", ts = tablesOf(ps); if (!every && !ts.length) throw noTables(f);
-    const grid = (t) => t.cells.map((r) => r.map(cellX)), all = (bs) => bs.flatMap((b, i) => (b.type === "table" ? [...(i ? [[]] : []), ...grid(b), ...(i < bs.length - 1 && bs[i + 1].type !== "table" ? [[]] : [])] : b.type === "pic" ? [] : [lineX(b)]));
-    const sheets = o.sheets === "table" ? ts.map((t) => ({ name: t.from === t.to ? `Page ${t.from}` : `Page ${t.from}-${t.to}`, rows: grid(t) })) : o.sheets === "one" ? [{ name: "All pages", rows: all(every ? ps.flatMap((p) => p.blocks) : ts) }] : ps.map((p) => ({ name: `Page ${p.no}`, rows: all(p.blocks.filter((b) => every || b.type === "table")) })).filter((s) => s.rows.length);
-    return { outs: [out(stem(f.name) + ".xlsx", await xlsxOf(sheets, { numbers: o.nums }))], note: `${plural(ts.length, "table")} found.` };
+    const sheets = (put) => {
+      const grid = (t) => t.cells.map((r) => r.map((c) => cellX(c, put, t.rtl ? { left: "right", right: "left" } : {}))), all = (bs) => bs.flatMap((b, i) => (b.type === "table" ? [...(i ? [[]] : []), ...grid(b), ...(i < bs.length - 1 && bs[i + 1].type !== "table" ? [[]] : [])] : b.type === "pic" ? [] : [lineX(b)]));
+      return o.sheets === "table" ? ts.map((t) => ({ name: t.from === t.to ? `Page ${t.from}` : `Page ${t.from}-${t.to}`, rows: grid(t), rtl: t.rtl })) : o.sheets === "one" ? [{ name: "All pages", rows: all(every ? ps.flatMap((p) => p.blocks) : ts), rtl: ts.some((t) => t.rtl) }] : ps.map((p) => ({ name: `Page ${p.no}`, rows: all(p.blocks.filter((b) => every || b.type === "table")), rtl: p.blocks.some((b) => b.rtl) })).filter((s) => s.rows.length);
+    };
+    // Numbers that look misread are marked, only where a person sees the result. Without that part of the page the file is still made.
+    const N = ts.length && (await import("./numcheck.js").catch((e) => { console.warn(e); })), job = N && N.read({ file: f, pages: ps, tables: ts, nums: o.nums, sheets }), x = out(stem(f.name) + ".xlsx", job ? await job.build(!!of) : await xlsxOf(sheets(), { numbers: o.nums }));
+    if (job) job.out = x; return { outs: [x], html: job && of && N.check(job), note: `${plural(ts.length, "table")} found.` };
   }, (o) => ({ heads: o.what !== "all" || o.heads })),
 };
 const csv = {
   each: true, action: "Convert to CSV",
   opts: [{ id: "what", label: "Take", type: "select", def: "each", options: [["each", "One CSV for each table"], ["one", "All tables in one CSV"], ["all", "Everything, text as well"]] }, { id: "sep", label: "Between columns", type: "select", def: ",", options: [[",", "Comma"], [";", "Semicolon"], ["\t", "Tab"]] }, { id: "nums", label: "Plain numbers", hint: "1,23,456.78 becomes 123456.78, and (500) becomes -500", type: "check" }, PAGES, ...OCR],
   run: using(async ({ pages: ps, file: f, opts: o }) => {
-    const q = (s) => { const n = o.nums && !/%/.test(s) && numberOf(s); if (n) s = String(n.v); return s.includes(o.sep) || /["\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const q = (s) => { const n = o.nums && !/%/.test(s) && numberOf(s); if (n) s = String(n.v); else if (/^\s*[=@+-]/.test(s) && !/^[\s\d.,%()+-]*$/.test(s)) s = "'" + s; /* a cell from a stranger's PDF must not run as a formula */ return s.includes(o.sep) || /["\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
     const text = (rs) => "\ufeff" + rs.map((r) => r.map(q).join(o.sep)).join("\r\n") + "\r\n", grid = (t) => t.cells.map((r) => r.map((c) => c?.text || "")), n = stem(f.name);
     if (o.what === "all") return [out(n + ".csv", text(ps.flatMap((p) => p.blocks).flatMap((b) => (b.type === "table" ? [...grid(b), []] : [lineX(b).map((c) => c.t)]))))];
     const ts = tablesOf(ps); if (!ts.length) throw noTables(f);
@@ -300,7 +318,7 @@ function mdOf(bs, pic) {
   numberLists(bs); let o = "";
   bs.forEach((b, i) => {
     if (b.type === "table") { const row = (r) => "| " + r.map((c) => (c ? mdRuns(c.runs, r !== b.cells[0]).replace(/\|/g, "\\|") : "")).join(" | ") + " |\n"; o += row(b.cells[0]) + "|" + b.cols.map((c) => ({ right: " ---: |", center: " :---: |" })[c.align] || " --- |").join("") + "\n" + b.cells.slice(1).map(row).join("") + "\n"; }
-    else if (b.type === "pic") { const n = pic(b); if (n) o += `![](${encodeURI(n)})\n\n`; }
+    else if (b.type === "pic") { const n = pic(b); if (n) o += `![](${encodeURIComponent(n).replace(/[()]/g, (c) => (c === "(" ? "%28" : "%29"))})\n\n`; }
     else if (b.head) o += "#".repeat(b.head) + " " + mdRuns(b.runs, false) + "\n\n";
     else if (b.bullet) o += "    ".repeat(b.level) + (b.num ? b.num.no + ". " : "- ") + mdRuns(unmarked(b)) + (bs[i + 1]?.bullet && !!bs[i + 1].num === !!b.num ? "\n" : "\n\n");
     else o += mdRuns(b.runs).replace(/^(#{1,6}\s|[-+]\s|\d+\.\s)/, (m) => m.replace(/[#+.-]/, "\\$&")) + "\n\n";
@@ -311,16 +329,18 @@ const MARKS = { id: "mark", label: "Mark where each page starts", type: "check" 
 const md = {
   each: true, action: "Convert to Markdown",
   opts: [PAGES, { id: "pics", label: "Save pictures too", hint: "As PNG files next to the text", type: "check" }, HEADS, MARKS, ...OCR],
-  run: using(async ({ pages: ps, file: f, opts: o }) => {
-    const n = stem(f.name), files = [], pic = (b) => { if (!b.png) return ""; const m = `${n.replace(/\s+/g, "-")}-picture${files.length + 1}.png`; files.push(out(m, b.png)); return m; };
+  run: using(async ({ pages: ps, file: f, opts: o, taken = [] }) => {
+    // The text names its pictures, so a second file with the same name needs names of its own. Capital letters make no difference.
+    const low = (s) => s.toLowerCase(), had = taken.map((x) => low(x.name)), names = (k) => { const n = stem(f.name) + (k > 1 ? ` (${k})` : ""), p = n.replace(/\s+/g, "-") + "-picture"; return had.some((x) => x === low(n + ".md") || (x.startsWith(low(p)) && /^\d+\.png$/.test(x.slice(p.length)))) ? names(k + 1) : [n, p]; };
+    const [n, p] = names(1), files = [], pic = (b) => { if (!b.png) return ""; const m = `${p}${files.length + 1}.png`; files.push(out(m, b.png)); return m; };
     return [out(n + ".md", o.mark ? ps.map((p) => `<!-- page ${p.no} -->\n\n${mdOf(p.blocks, pic)}`).join("\n") : mdOf(flow(ps), pic)), ...files];
   }, (o) => ({ pics: o.pics })),
 };
 const text = {
-  each: true, action: "Convert to text",
+  each: true, action: "Convert to text", onfiles: oddText,
   opts: [{ id: "mode", label: "Layout", type: "select", def: "read", options: [["read", "Reading order"], ["keep", "Keep the layout with spaces"]] }, PAGES, MARKS, { ...HEADS, def: false }, ...OCR],
   run: using(async ({ pages: ps, file: f, opts: o }) => {
-    const ts = []; for (const p of ps) ts.push((o.mark ? `----- Page ${p.no} -----\n\n` : "") + (await pageText(p.pg, o.mode === "keep", { its: p.items, draw: p.draw })));
+    const ts = []; let late = performance.now(); for (const p of ps) { if (performance.now() - late > 40) { await tick(); late = performance.now(); } ts.push((o.mark ? `----- Page ${p.no} -----\n\n` : "") + (await pageText(p.pg, o.mode === "keep", { its: p.items, draw: p.draw }))); }
     return [out(stem(f.name) + ".txt", ts.join(o.mode === "keep" ? "\n\n\n" : "\n\n") + "\n")];
   }, { plain: true }),
 };

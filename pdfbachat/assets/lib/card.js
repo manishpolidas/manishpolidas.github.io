@@ -1,8 +1,10 @@
 // Both sides on one page: photos of the front and back of a card, straightened and set on one A4 page at the card's real size.
-import { L, el, out, savePdf, toBytes, loadImage, canvasOf, openJs, render, embedPic, UserError, tick, FAM } from "./core.js";
+import { L, el, out, savePdf, toBytes, loadImage, canvasOf, openJs, render, embedPic, UserError, tick } from "./core.js";
 import { dropzone, fields, results, meter, toast, busy } from "./ui.js";
 import { button, put, job } from "./kit.js";
 import { develop } from "./scan.js";
+import { checkPhoto, LOOKS, photoNote } from "./sharp.js";
+import { partsOf, lineOf, write, today as now } from "./purpose.js";
 
 const A4 = [210, 297], GAP = 12, EDGE = 10, ID1 = [85.6, 53.98]; // mm. ID1 is the bank card size in ISO/IEC 7810
 const SIDES = ["Front", "Back"], FULL = [[0, 0], [1, 0], [1, 1], [0, 1]], long = (w, h) => Math.max(w, h) / Math.min(w, h);
@@ -98,24 +100,13 @@ function layout(shapes, size) {
   if (all > A4[1] - 2 * EDGE) throw new UserError("Both sides at this size do not fit above each other on one A4 page. Turn the sides so that they lie flat, or check the size.");
   let y = (A4[1] - all) / 2; for (const r of at) { r.x = (A4[0] - r.w) / 2; r.y = y; y += r.h + GAP; } return at;
 }
-/** The line over the pictures, from what was typed, in up to two parts. */
-const partsOf = (o) => { const t = (s) => (s || "").replace(/\s+/g, " ").trim(), who = t(o.who), why = t(o.why), day = o.day && new Date(o.day + "T12:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); return [who ? `Copy for ${who} only` : "Copy", [why && "For: " + why, day].filter(Boolean).join(". ")].filter(Boolean); };
-const lineOf = (o) => partsOf(o).join(". ");
+const lined = (o) => o.line && !!o.who?.trim(); // no name, no line: a bare date only covers the card
 /** One side ready for the page: k pixels a mm, grey and the line put into the picture itself. */
 function face(s, r, k, o) {
   const d = develop({ src: s.src, quad: s.quad, rot: s.rot, filter: "photo" }, Math.round(Math.max(r.w, r.h) * k * 1.15)), c = el("canvas"); c.width = Math.round(r.w * k); c.height = Math.round(r.h * k);
   const g = c.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; g.drawImage(d, 0, 0, c.width, c.height);
   if (o.look === "grey") { const im = g.getImageData(0, 0, c.width, c.height), p = im.data; for (let i = 0; i < p.length; i += 4) p[i] = p[i + 1] = p[i + 2] = p[i] * 0.3 + p[i + 1] * 0.59 + p[i + 2] * 0.11; g.putImageData(im, 0, 0); }
-  if (o.line) write(g, r, k, partsOf(o)); return c;
-}
-/** The line on a slant from edge to edge, repeated. The browser draws it, so Hindi and other scripts come out right. */
-function write(g, { w, h }, k, parts) {
-  const a = Math.atan2(h, w) * 0.62, room = Math.min(w / Math.cos(a), h / Math.sin(a)) * 0.88, wide = (t, z) => { g.font = `bold ${z * k}px ${FAM.sans[4]}`; return g.measureText(t).width / k; };
-  const fit = (l) => Math.min(4.6, ...l.map((t) => (4 * room) / wide(t, 4))), wrap = (t, n) => { const l = [""], most = t.length / n + 6; for (const v of t.split(" ")) { const j = l.length - 1; if (l[j] && l[j].length + v.length > most) l.push(v); else l[j] = (l[j] + " " + v).trim(); } return l; };
-  let rows = [parts.join(". ")]; if (fit(rows) < 3) rows = parts; for (let n = 2; fit(rows) < 2.4 && n < 4; n++) rows = parts.flatMap((t) => (fit([t]) < 2.4 ? wrap(t, n) : [t])); const z = fit(rows);
-  wide("", z); g.save(); g.translate((w * k) / 2, (h * k) / 2); g.rotate(-a); g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = z * k * 0.2; g.strokeStyle = "rgba(255,255,255,.42)"; g.fillStyle = "rgba(20,20,60,.6)";
-  const lead = z * 1.25, step = rows.length * lead + Math.max(8, h / 5), far = Math.ceil(Math.hypot(w, h) / 2 / step);
-  for (let n = -far; n <= far; n++) rows.forEach((t, i) => { const y = (n * step + (i - (rows.length - 1) / 2) * lead) * k; g.strokeText(t, 0, y); g.fillText(t, 0, y); }); g.restore();
+  if (lined(o)) write(g, r, k, partsOf(o)); return c;
 }
 const upright = (s) => { const { w, h } = shape(s.quad, s.src.width, s.src.height); return s.rot % 2 ? w > h : h > w; };
 async function makePdf(list, o, progress) {
@@ -129,8 +120,8 @@ async function makePdf(list, o, progress) {
 
 /* ---------- The tool ---------- */
 const card = { mount(root) {
-  const side = [null, null], slots = SIDES.map((n) => el("section.cd-side", { "aria-label": n })), m = meter(), work = meter(), res = el("div.plate.out", { hidden: true }), d = new Date(), today = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
-  let want = null, stream = null, camFor = 0, wait, wait2;
+  const side = [null, null], slots = SIDES.map((n) => el("section.cd-side", { "aria-label": n })), m = meter(), work = meter(), res = el("div.plate.out", { hidden: true }), today = now();
+  const open = [false, false]; let want = null, stream = null, camFor = 0, wait, wait2;
   const f = fields([
     { id: "size", label: "Card size", type: "select", options: [["id1", "Standard card"], ["own", "Type the size"]], hint: "Bank cards and most plastic cards are standard: 85.60 × 53.98 mm." },
     { id: "w", label: "Width in mm", type: "number", step: "any", placeholder: "85.6", show: (o) => o.size === "own" }, { id: "h", label: "Height in mm", type: "number", step: "any", placeholder: "54", show: (o) => o.size === "own" },
@@ -141,21 +132,22 @@ const card = { mount(root) {
   for (const i of f.box.querySelectorAll("input[type=text]")) i.maxLength = 80;
   const dz = dropzone({ accept: "image/*,.pdf", multi: true, label: "Choose photos", onfiles: take }), page = el("canvas.cd-page", { role: "img" }), say = el("p.small", { role: "status" }), go = button("Make PDF", make, "", { disabled: true });
   const video = el("video", { playsinline: true, muted: true, autoplay: true, "aria-label": "Camera picture" }), camSay = el("b", { role: "status" }), cam = el("div.cd-cam", { hidden: true }, camSay, el("div.cd-view", {}, video, el("i")), el("p.acts", {}, button("Take photo", shoot, ""), button("Close camera", closeCam, ".ghost")));
-  const proof = el("section.step", { hidden: true }, el("h2", {}, "3. Check the page"), page, say);
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Photos of the card"), el("p.small", {}, "Add the front, then the back. You can pick both at once. A plain table in a different colour helps us find the edges."), dz.box, m.box, cam, el("div.cd-pair", {}, slots)), el("section.step", {}, el("h2", {}, "2. Options"), f.box), proof, el("section.step.run", {}, el("p.acts", {}, go), work.box)), res);
+  const proof = el("section.step.pv-at", { hidden: true }, el("h2", {}, "3. Check the page"), page, say);
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Photos of the card"), el("p.small", {}, "Add the front, then the back. You can pick both at once. A plain table in a different colour helps us find the edges."), dz.box, m.box, cam, el("div.cd-pair", {}, slots)), el("div.pv-two", {}, el("section.step", {}, el("h2", {}, "2. Options"), f.box), proof), el("section.step.run", {}, el("p.acts", {}, go), work.box)), res);
 
   /* Adding a side */
   const size = () => { try { return sizeOf(f.val); } catch { return ID1; } };
   function seek(s) { const q = findCard(s.src, size()); s.found = !!q; s.quad = q || guess(s.src, size()); s.moved = false; }
-  function add(i, im, w, h) { const k = Math.min(1, 3200 / Math.max(w, h)), c = el("canvas"); c.width = Math.max(8, Math.round(w * k)); c.height = Math.max(8, Math.round(h * k)); const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, c.width, c.height); const s = { src: c, rot: 0 }; seek(s); side[i] = s; }
+  function add(i, im, w, h) { const k = Math.min(1, 3200 / Math.max(w, h)), c = el("canvas"); c.width = Math.max(8, Math.round(w * k)); c.height = Math.max(8, Math.round(h * k)); const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, c.width, c.height); const s = { src: c, rot: 0 }; seek(s); try { s.why = checkPhoto(c, s.quad).why; } catch { /* no opinion */ } side[i] = s; }
   async function take(files) {
     const to = want == null ? [0, 1].filter((i) => !side[i]) : [want, ...[0, 1].filter((i) => i !== want && !side[i])]; want = null; if (!to.length) return toast("Both sides have a photo already. Use Replace photo on the side you want to change.");
-    let left = 0; await job(m, null, async (p) => {
+    let left = 0; const shut = []; await job(m, null, async (p) => {
       for (const x of files) {
         if (!to.length) { left++; continue; } p(0.4, `Looking for the card in “${x.name}”`); await tick();
-        if (!x.pdf) { const im = await loadImage(x.file || new Blob([x.bytes], { type: x.type })); if (!im.naturalWidth) throw new UserError(`“${x.name}” has no size, so it cannot be used here.`); add(to[0], im, im.naturalWidth, im.naturalHeight); to.shift(); draw(); continue; }
+        if (!x.pdf) { const im = await loadImage(x.file || new Blob([x.bytes], { type: x.type })).catch(() => null); if (!im) { shut.push(`“${x.name}”`); continue; } if (!im.naturalWidth) throw new UserError(`“${x.name}” has no size, so it cannot be used here.`); add(to[0], im, im.naturalWidth, im.naturalHeight); to.shift(); draw(); continue; }
         const js = await openJs(x.bytes); try { for (let n = 1; n <= js.numPages; n++) { if (!to.length) { left++; break; } const pg = await js.getPage(n), b = pg.getViewport({ scale: 1 }), c = await render(pg, { scale: 3200 / Math.max(b.width, b.height) }); add(to.shift(), c, c.width, c.height); draw(); } } finally { await js.loadingTask.destroy(); }
       }
+      if (shut.length) throw new UserError(`This browser cannot read ${shut.join(" and ")}.`); // after the loop, so that a good photo beside it is kept
     });
     draw(); if (left) toast("A card has two sides, so the rest was left out.");
   }
@@ -166,7 +158,7 @@ const card = { mount(root) {
   async function openCam(i) {
     camFor = i; camSay.textContent = `Now the ${SIDES[i].toLowerCase()}. Fill the frame with the card.`; if (stream) return cam.scrollIntoView({ block: "center" });
     if (!navigator.mediaDevices?.getUserMedia) return toast("This browser gives no access to a camera here. Take a photo with the camera app and choose it instead.");
-    try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 3840 }, height: { ideal: 2160 } } }); } catch (e) { return toast(e.name === "NotAllowedError" ? "This site may not use the camera yet. Give permission from the address bar and try again." : e.name === "NotFoundError" ? "This device has no camera we can use." : "The camera could not be started. Another app may be using it."); }
+    try { const got = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 3840 }, height: { ideal: 2160 } } }); stream?.getTracks().forEach((t) => t.stop()); stream = got; } catch (e) { return toast(e.name === "NotAllowedError" ? "This site may not use the camera yet. Give permission from the address bar and try again." : e.name === "NotFoundError" ? "This device has no camera we can use." : "The camera could not be started. Another app may be using it."); }
     video.srcObject = stream; cam.hidden = false; busy(true); await video.play().catch(() => {}); cam.scrollIntoView({ block: "center" });
   }
   function shoot() { if (!video.videoWidth) return; add(camFor, video, video.videoWidth, video.videoHeight); draw(); const n = side.indexOf(null); if (n < 0) { closeCam(); slots[camFor].scrollIntoView({ block: "nearest" }); } else openCam(n); }
@@ -189,7 +181,7 @@ const card = { mount(root) {
       onpointerdown: (e) => { e.preventDefault(); const h = e.currentTarget, r = box.getBoundingClientRect(), dx = e.clientX - r.left - s.quad[j][0] * r.width, dy = e.clientY - r.top - s.quad[j][1] * r.height; h.focus(); h.setPointerCapture(e.pointerId); zoom(j); h.onpointermove = (v) => { const r = box.getBoundingClientRect(); set(j, (v.clientX - r.left - dx) / r.width, (v.clientY - r.top - dy) / r.height); zoom(j); }; h.onpointerup = h.onpointercancel = () => { h.onpointermove = null; lens.hidden = true; }; },
       onkeydown: (e) => { const v = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!v) return; e.preventDefault(); const u = e.shiftKey ? 0.03 : 0.003; set(j, s.quad[j][0] + v[0] * u, s.quad[j][1] + v[1] * u); zoom(j); } })), box = el("div.cd-edit", {}, view, svg, hs, lens);
     const b = (label, fn) => button(label, fn, ".ghost.small", { "aria-label": `${label}: ${n.toLowerCase()}` }), turn = (r) => { s.rot = (s.rot + r) % 4; fresh(); };
-    slots[i].classList.remove("none"); put(slots[i], el("h3", {}, n), box, note, shot, el("div.tools", {}, b("Turn left", () => turn(3)), b("Turn right", () => turn(1)), b("Find edges", () => { seek(s); fresh(); }), b("Whole photo", () => { s.quad = FULL; s.moved = true; fresh(); }), b("Swap sides", () => { side.reverse(); draw(); slots[1 - i].querySelector(".cd-swap")?.focus(); }), b("Replace photo", () => pick(i)), b("Remove", () => { side[i] = null; draw(); slots[i].querySelector("button").focus(); })));
+    slots[i].classList.remove("none"); put(slots[i], el("h3", {}, n), box, note, s.why && photoNote(`This photo ${LOOKS[s.why][1]}.`, "", b("Replace photo", () => pick(i)), b("Keep it", (e) => { s.why = ""; e.currentTarget.closest(".shp-n").remove(); view.focus?.({ preventScroll: true }); })), shot, el("div.tools", {}, b("Turn", () => turn(1)), b("Replace photo", () => pick(i))), el("details.plus", { open: open[i], ontoggle: (e) => (open[i] = e.currentTarget.open) }, el("summary", {}, "More ways to adjust"), el("div.tools", {}, b("Turn left", () => turn(3)), b("Find edges", () => { seek(s); fresh(); }), b("Whole photo", () => { s.quad = FULL; s.moved = true; fresh(); }), b("Swap sides", () => { side.reverse(); open.reverse(); draw(); slots[1 - i].querySelector(".cd-swap")?.focus(); }), b("Remove", () => { side[i] = null; draw(); slots[i].querySelector("button").focus(); }))));
     [...slots[i].querySelectorAll("button")].find((x) => x.textContent === "Swap sides").classList.add("cd-swap"); fresh();
   }
 
@@ -198,7 +190,7 @@ const card = { mount(root) {
     res.hidden = true; const list = side.filter(Boolean); go.disabled = !list.length; proof.hidden = !list.length; clearTimeout(wait); if (!list.length) return;
     wait = setTimeout(() => {
       const k = 4, g = page.getContext("2d"); page.width = A4[0] * k; page.height = A4[1] * k; g.fillStyle = "#fff"; g.fillRect(0, 0, page.width, page.height); say.className = "small";
-      try { const at = layout(list.map(upright), sizeOf(f.val)); at.forEach((r, i) => g.drawImage(face(list[i], r, 8, f.val), r.x * k, r.y * k, r.w * k, r.h * k)); page.hidden = false; const what = list.length > 1 ? "Front above back" : `Only the ${SIDES[side.findIndex(Boolean)].toLowerCase()} so far`; page.setAttribute("aria-label", `The A4 page. ${what}.` + (f.val.line ? ` Written across it: ${lineOf(f.val)}` : "")); say.textContent = `${what}, ${at.map((r) => `${+r.w.toFixed(2)} × ${+r.h.toFixed(2)} mm`).filter((t, i, a) => a.indexOf(t) === i).join(" and ")} on A4.` + (f.val.line && !f.val.who.trim() ? " Fill in who the copy is for: a line without a name does much less." : ""); } catch (e) { page.hidden = true; say.className = "small bad"; say.textContent = e.message; }
+      try { const at = layout(list.map(upright), sizeOf(f.val)); at.forEach((r, i) => g.drawImage(face(list[i], r, 8, f.val), r.x * k, r.y * k, r.w * k, r.h * k)); page.hidden = false; const what = list.length > 1 ? "Front above back" : `Only the ${SIDES[side.findIndex(Boolean)].toLowerCase()} so far`; page.setAttribute("aria-label", `The A4 page. ${what}.` + (lined(f.val) ? ` Written across it: ${lineOf(f.val)}` : "")); say.textContent = `${what}, ${at.map((r) => `${+r.w.toFixed(2)} × ${+r.h.toFixed(2)} mm`).filter((t, i, a) => a.indexOf(t) === i).join(" and ")} on A4.` + (f.val.line && !lined(f.val) ? " Nothing is written across it yet. Type who the copy is for in step 2." : ""); } catch (e) { page.hidden = true; say.className = "small bad"; say.textContent = e.message; }
     }, 120);
   }
   async function make() { await job(work, go, async (p) => { closeCam(); const list = side.filter(Boolean), bytes = await makePdf(list, f.val, p); results(res, [out("card-copy.pdf", bytes)], { note: (list.length < 2 ? `Only the ${SIDES[side.findIndex(Boolean)].toLowerCase()} is on this page. ` : "") + "When you print, choose Actual size or 100%, not Fit to page, or the card will not come out at its real size." }); }); }

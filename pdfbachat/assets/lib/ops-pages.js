@@ -1,6 +1,8 @@
 // Tools that move, stamp and describe pages.
-import { L, $, el, UserError, pages, rangeName, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, visual, visualSize, drawLine, measure, stdFont, encodable, embedPic, blocks, rgbOf, intake, out, tick } from "./core.js";
-import { runner, dropzone, fields, meter, results, toast, dialog, askPassword, field } from "./ui.js";
+import { L, $, el, UserError, idle, pages, rangeName, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, visual, visualSize, drawLine, measure, stdFont, encodable, embedPic, uprightPic, blocks, rgbOf, intake, out, tick, loadImage, canvasOf, content, seen } from "./core.js";
+import { runner, dropzone, fields, meter, results, beside, toast, dialog, askPassword, field, errorText, trackLate, asWords } from "./ui.js";
+import { bring, hold, drop, isTagged } from "./tags.js";
+import { partsOf, lineOf, inkOf, today, pageLine, writePicture } from "./purpose.js";
 
 export const MM = 72 / 25.4;
 export const SIZES = { A4: [595.28, 841.89], Letter: [612, 792], A3: [841.89, 1190.55], A5: [419.53, 595.28], Legal: [612, 1008] };
@@ -8,10 +10,12 @@ const sizeOpts = Object.keys(SIZES).map((k) => [k, k]);
 const POS = [["tl", "Top left"], ["tc", "Top centre"], ["tr", "Top right"], ["ml", "Middle left"], ["mc", "Centre"], ["mr", "Middle right"], ["bl", "Bottom left"], ["bc", "Bottom centre"], ["br", "Bottom right"]];
 const EDGE = POS.filter(([k]) => k[0] !== "m");
 const FONTS = [["sans", "Sans (Helvetica)"], ["serif", "Serif (Times)"], ["mono", "Typewriter (Courier)"]];
-const rangeOpt = { id: "pages", label: "Pages", type: "text", placeholder: "All", hint: "For example 1-3, 5, 8-last, odd or even. Empty means every page." };
+const rangeOpt = { id: "pages", label: "Pages", type: "text", placeholder: "All", hint: "For example 1-3, 5, 8-last, odd or even. Empty means every page.", pick: true };
 const range = (s, n) => pages(String(s || "").replace(/\s*([-–])\s*/g, "$1"), n);
-const pdfOut = async (name, doc, extra) => out(name, await savePdf(doc), extra);
-const clean = (s) => String(s).replace(/[\\/:*?"<>|\x00-\x1f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 80) || "untitled";
+// What was put where, for the pictures beside the result: doc -> [{page, x, y, w, h, W, H}], y from the top.
+const spots = new WeakMap(), spot = (page, o) => { let l = spots.get(page.doc); if (!l) spots.set(page.doc, (l = [])); l.push({ page, ...o }); };
+const pdfOut = async (name, doc, extra) => { const l = spots.get(doc), at = l && new Map(doc.getPages().map((p, i) => [p, i])); return out(name, await savePdf(doc), { ...(l && { seen: seen(l.map((o) => ({ ...o, p: at.get(o.page) }))) }), ...extra }); };
+const clean = (s) => String(s).replace(/[\\/:*?"<>|\x00-\x1f]+/g, " ").replace(/\s+/g, " ").trim().replace(/^([^]{0,79}[^\ud800-\udbff])[^]*$/, "$1") || "untitled";
 const pad = (n, max) => String(n).padStart(String(max).length, "0");
 const seq = (a, b) => Array.from({ length: b - a }, (_, i) => a + i);
 const textOf = (o) => { try { return o?.decodeText?.() ?? ""; } catch { return ""; } };
@@ -64,19 +68,19 @@ export function pruneFields(doc) {
  *  and pages that were not asked for never travel inside the new file. */
 export async function carry(dst, src, ix) {
   const P = (gc.P = await L.lib()), N = P.PDFName.of, C = dst.context, S = src.context, sp = src.getPages();
-  const cp = P.PDFObjectCopier.for(S, C), to = new Map(), res = [];
+  const cp = P.PDFObjectCopier.for(S, C), to = new Map(), res = [], tags = [];
   for (const r of leaves(src)) cp.traversedObjects.set(r, P.PDFNull);
   for (const i of ix) if (!to.has(i)) { const r = C.nextRef(); to.set(i, r); cp.traversedObjects.set(sp[i].ref, r); }
   const at = new Map(sp.map((p, i) => [p.ref.tag, i])), used = new Set();
   for (const i of ix) {
     const node = cp.copy(sp[i].node), again = used.has(i), ref = again ? C.nextRef() : to.get(i); used.add(i);
-    const c = C.lookup(node.get(N("Contents"))), an = C.lookup(node.get(N("Annots")));
+    const c = C.lookup(node.get(N("Contents"))), an = C.lookup(node.get(N("Annots"))), ann = [];
     if (c instanceof P.PDFArray) node.set(N("Contents"), C.obj([...c.asArray()]));
     for (const k of ["B", "StructParents", "PieceInfo"]) node.delete(N(k));
     if (an instanceof P.PDFArray) {
       const list = an.asArray().map((r) => (r instanceof P.PDFDict ? C.register(r) : r)); node.set(N("Annots"), C.obj(list));
       const from = S.lookup(sp[i].node.get(N("Annots")))?.asArray() || [];
-      const dead = new Set();
+      const dead = new Set(); list.forEach((r, k) => { if (from[k] instanceof P.PDFRef) ann.push([from[k].tag, r]); });
       list.forEach((r, k) => {
         const d = C.lookup(r), o = S.lookup(from[k]); if (!(d instanceof P.PDFDict) || !(o instanceof P.PDFDict)) return;
         if (!again) d.set(N("P"), ref);
@@ -89,7 +93,7 @@ export async function carry(dst, src, ix) {
       if (dead.size) node.set(N("Annots"), C.obj(list.filter((r) => !dead.has(r))));
     }
     C.assign(ref, node);
-    res.push(P.PDFPage.of(node, ref, dst));
+    res.push(P.PDFPage.of(node, ref, dst)); tags.push({ page: res[res.length - 1], i, ann });
   }
   const cat = src.catalog, dc = dst.catalog, af = S.lookup(cat.get(N("AcroForm")));
   if (af instanceof P.PDFDict) {
@@ -121,7 +125,7 @@ export async function carry(dst, src, ix) {
       add(mine, theirs, "OCGs"); for (const k of ["ON", "OFF", "Order", "AS"]) add(mine.get(N("D")), theirs.get(N("D")), k);
     }
   }
-  if (cat.has(N("Lang")) && !dc.has(N("Lang"))) dc.set(N("Lang"), cp.copy(S.lookup(cat.get(N("Lang")))));
+  bring(dst, src, cp, tags);
   return res;
 }
 /** Bookmarks moved onto new page numbers; those leading nowhere go, their children move up. */
@@ -132,12 +136,13 @@ export async function part(src, ix, { marks = true } = {}) {
   for (const p of await carry(d, src, ix)) d.addPage(p);
   pruneFields(d);
   for (const k of ["Title", "Author", "Subject"]) try { const t = src["get" + k](); if (t) d["set" + k](t); } catch {}
+  if (src.catalog.getViewerPreferences()?.getDisplayDocTitle()) d.catalog.getOrCreateViewerPreferences().setDisplayDocTitle(true);
   if (marks) { const to = new Map(); ix.forEach((p, i) => to.has(p) || to.set(p, i)); const t = sift(readOutline(src), to); if (t.length) writeOutline(d, t); }
   return d;
 }
 /** Change page order, or drop pages, inside the same document so everything else stays. */
 export function keepPages(doc, ix) {
-  const P = gc.P, N = P.PDFName.of, C = doc.context, all = doc.getPages(), root = doc.catalog.get(N("Pages")), tree = C.lookup(root), marks = readOutline(doc);
+  hold(doc); const P = gc.P, N = P.PDFName.of, C = doc.context, all = doc.getPages(), root = doc.catalog.get(N("Pages")), tree = C.lookup(root), marks = readOutline(doc);
   for (const p of all) for (const k of P.PDFPageLeaf.InheritableEntries) { const v = p.node.getInheritableAttribute(N(k)); if (v && !p.node.has(N(k))) p.node.set(N(k), v); }
   const stay = new Set(ix);
   all.forEach((p, i) => { if (stay.has(i)) p.node.set(N("Parent"), root); else C.delete(p.ref); });
@@ -190,8 +195,33 @@ export function writeOutline(doc, tree) {
 
 /* ---------- Turning pages into content ---------- */
 const boxOf = (a) => { const v = a.asArray().map((x) => a.context.lookup(x)?.asNumber?.() || 0); return [Math.min(v[0], v[2]), Math.min(v[1], v[3]), Math.max(v[0], v[2]), Math.max(v[1], v[3])]; };
+const looks = new WeakMap();
+/** Many programs store what was typed in a form box without how it looks. Such boxes get their look here, before they become part of the page. -> {done: written straight on a page, sig: there is a signature} */
+export async function fillLooks(doc) {
+  if (looks.has(doc)) return looks.get(doc); const P = (gc.P = await L.lib()), N = P.PDFName.of, C = doc.context, af = C.lookup(doc.catalog.get(N("AcroForm"))); let done = 0, sig = false;
+  if (af instanceof P.PDFDict) {
+    const again = C.lookup(af.get(N("NeedAppearances"))) === P.PDFBool.True, st = await stamper(doc), font = await doc.embedFont(P.StandardFonts.Helvetica), has = new Set(font.getCharacterSet());
+    for (const f of doc.getForm().getFields()) {
+      if (f instanceof P.PDFSignature) { sig ||= !!C.lookup(f.acroField.dict.get(N("V"))); continue; }
+      const miss = f.acroField.getWidgets().filter((w) => again || !w.dict.has(N("AP"))); if (!miss.length) continue;
+      const tick = f instanceof P.PDFCheckBox || f instanceof P.PDFRadioGroup; let t = ""; if (!tick) try { t = f.getText?.() || [f.getSelected?.() || []].flat().join(", "); } catch {}
+      // pdf-lib prints "?" for letters the font lacks instead of failing, so ask first
+      try { if ([...t].some((c) => !/\s/.test(c) && !has.has(c.codePointAt(0)))) throw 0; f.updateAppearances(tick ? undefined : font); } catch {
+        if (!t) continue;
+        for (const w of miss) { // scripts Helvetica lacks are written straight on the page
+          const pg = doc.getPages().find((p) => p.node.Annots()?.asArray().some((r) => C.lookup(r) === w.dict)), r = w.getRectangle(), lines = t.split("\n"), sz = Math.min(12, (r.height / lines.length) * 0.72), y = lines.length > 1 ? r.y + r.height - sz * 1.1 : r.y + (r.height - sz * 0.7) / 2; w.dict.delete(N("AP")); if (!pg) continue;
+          pg.contentStream = undefined; for (const [i, l] of lines.entries()) await st.line(pg, l, { size: sz }, r.x + 2, y - i * sz * 1.25); pg.contentStream = undefined; done++;
+        }
+      }
+    }
+    await doc.flush();
+  }
+  const r = { done, sig }; looks.set(doc, r); return r;
+}
+/** The same, for pages that only want the pages right: a form that is broken never stops them. -> doc */
+export async function dressed(doc) { try { await fillLooks(doc); } catch (e) { console.warn(e); looks.set(doc, { done: 0, sig: false }); } return doc; }
 /** Paint what comments and form boxes look like into the page, then drop them. Returns {done, left}. */
-export function flattenAnnots(doc, page, { links = false, only } = {}) {
+export function flattenAnnots(doc, page, { links = false, only, keep = false } = {}) {
   const P = gc.P, N = P.PDFName.of, C = doc.context, list = page.node.Annots()?.asArray() || [], stay = [], ops = []; let done = 0, left = 0;
   const nums = (d, k) => C.lookup(d.get(N(k)))?.asArray?.().map((x) => C.lookup(x)?.asNumber?.() ?? 0);
   const col = (d) => { const c = nums(d, "C"); return c?.length === 3 ? c : c?.length === 1 ? [c[0], c[0], c[0]] : null; };
@@ -215,7 +245,7 @@ export function flattenAnnots(doc, page, { links = false, only } = {}) {
       }
       continue;
     }
-    if (sub === "Widget") continue;
+    if (sub === "Widget") { if (keep && textOf(C.lookup(d.get(N("V")) ?? C.lookup(d.get(N("Parent")))?.get?.(N("V"))))) { stay.push(r); left++; } continue; }
     const q = nums(d, "QuadPoints"), c = col(d) || [1, 0.9, 0.2];
     if (q?.length >= 8 && /Highlight|Underline|StrikeOut|Squiggly/.test(sub)) {
       const hi = sub === "Highlight", gs = page.node.newExtGState("GSm", C.obj({ Type: "ExtGState", BM: hi ? "Multiply" : "Normal", ca: C.lookup(d.get(N("CA")))?.asNumber?.() ?? 1 }));
@@ -231,17 +261,19 @@ export function flattenAnnots(doc, page, { links = false, only } = {}) {
 }
 /** Pages as drawable forms, upright and cut to the crop box: [{ref, w, h}]. */
 export async function asForms(dst, src, ix) {
-  const P = (gc.P = await L.lib()), all = src.getPages(), ps = ix.map((i) => all[i]);
+  const P = (gc.P = await L.lib()), all = src.getPages(), ps = ix.map((i) => all[i]); await dressed(src);
   for (const p of new Set(ps)) { if (!p.node.Contents()) p.pushOperators(P.pushGraphicsState(), P.popGraphicsState()); flattenAnnots(src, p); p.node.set(P.PDFName.of("Annots"), src.context.obj([])); }
   const bx = ps.map((p) => p.getCropBox()), rot = ps.map(turnOf);
   const forms = await dst.embedPages(ps, bx.map((b) => ({ left: b.x, bottom: b.y, right: b.x + b.width, top: b.y + b.height })), bx.map((b, i) => (rot[i] === 90 ? [0, -1, 1, 0, -b.y, b.x + b.width] : rot[i] === 180 ? [-1, 0, 0, -1, b.x + b.width, b.y + b.height] : rot[i] === 270 ? [0, 1, -1, 0, b.y + b.height, -b.x] : [1, 0, 0, 1, -b.x, -b.y])));
+  let late = performance.now(); for (const f of forms) { if (performance.now() - late > 40) { await tick(); late = performance.now(); } await f.embed(); }
   await dst.flush();
   return forms.map((f, i) => ({ ref: f.ref, w: rot[i] % 180 ? bx[i].height : bx[i].width, h: rot[i] % 180 ? bx[i].width : bx[i].height }));
 }
 /** Paint a form with matrix m on a page. */
-function put(page, f, m, { opacity, name = "Fm" } = {}) {
+export function put(page, f, m, { opacity, clear, name = "Fm" } = {}) {
   const P = gc.P, ops = [P.pushGraphicsState()];
   if (opacity != null && opacity < 1) ops.push(P.setGraphicsState(page.node.newExtGState("GSo", page.doc.context.obj({ Type: "ExtGState", ca: opacity, CA: opacity }))));
+  if (clear) ops.push(P.setGraphicsState(page.node.newExtGState("GSc", page.doc.context.obj({ Type: "ExtGState", BM: "Multiply" })))); // its white lets the page show
   ops.push(P.concatTransformationMatrix(...m), P.drawObject(page.node.newXObject(name, f.ref)), P.popGraphicsState());
   page.pushOperators(...ops);
 }
@@ -253,7 +285,7 @@ function fit(page, f, x, y, w, h) {
 }
 /** Replace all a page shows with one picture; it becomes upright, w by h points. */
 export async function pictureOf(doc, page, bytes, w, h) {
-  const P = (gc.P = await L.lib()), N = P.PDFName.of, C = doc.context, im = await embedPic(doc, bytes);
+  const P = (gc.P = await L.lib()), N = P.PDFName.of, C = doc.context, im = await embedPic(doc, bytes); drop(doc);
   page.node.normalize();
   page.node.set(N("Contents"), C.obj([])); page.node.set(N("Resources"), C.obj({ Font: {}, XObject: {}, ExtGState: {} })); page.node.set(N("Annots"), C.obj([]));
   for (const k of ["CropBox", "TrimBox", "BleedBox", "ArtBox", "Group", "Thumb", "PieceInfo", "B", "StructParents", "UserUnit"]) page.node.delete(N(k));
@@ -261,8 +293,8 @@ export async function pictureOf(doc, page, bytes, w, h) {
   page.setMediaBox(0, 0, w, h); page.contentStream = undefined;
   page.drawImage(im, { x: 0, y: 0, width: w, height: h });
 }
-/** core visual() with a stream of its own, so over and under can both be used on a page. */
-export async function onPage(page, fn, under) { page.contentStream = undefined; if (under && !page.node.Contents()) page.node.set(gc.P.PDFName.of("Contents"), page.doc.context.obj([page.doc.context.register(page.doc.context.stream(""))])); await visual(page, fn, { under }); page.contentStream = undefined; }
+/** core visual() with a stream of its own, so over and under can both be used on a page. plain: decoration, which a screen reader need not read. */
+export async function onPage(page, fn, under, plain) { if (plain && isTagged(page.doc)) { const P = gc.P, draw = fn; fn = async (o) => { page.pushOperators(P.PDFOperator.of("BMC", [P.PDFName.of("Artifact")])); await draw(o); page.pushOperators(P.PDFOperator.of("EMC")); }; } page.contentStream = undefined; if (under && !page.node.Contents()) page.node.set(gc.P.PDFName.of("Contents"), page.doc.context.obj([page.doc.context.register(page.doc.context.stream(""))])); await visual(page, fn, { under }); page.contentStream = undefined; }
 
 /** Text and pictures kept once in the file however often they are stamped. */
 export async function stamper(doc) {
@@ -284,7 +316,7 @@ const corner = (pos, W, H, w, h, m) => ({ x: pos[1] === "l" ? m : pos[1] === "r"
 
 /* ---------- Looking at pages ---------- */
 /** Pixels that differ from the paper colour, lone specks removed. */
-function ink(c, thr = 36, specks = true) {
+export function ink(c, thr = 36, specks = true) {
   const w = c.width, h = c.height, d = c.getContext("2d").getImageData(0, 0, w, h).data, hist = [0, 1, 2].map(() => new Uint32Array(256)), m = new Uint8Array(w * h);
   for (let i = 0; i < d.length; i += 4 * 7) for (let k = 0; k < 3; k++) hist[k][d[i + k]]++;
   const bg = hist.map((a) => { const n = a.reduce((x, y) => x + y, 0) / 2; let s = 0, i = 0; while (i < 255 && (s += a[i]) < n) i++; return i; });
@@ -294,7 +326,7 @@ function ink(c, thr = 36, specks = true) {
   for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const j = y * w + x; if (m[j] && m[j - 1] + m[j + 1] + m[j - w] + m[j + w] + m[j - w - 1] + m[j - w + 1] + m[j + w - 1] + m[j + w + 1] > 1) r[j] = 1; }
   return { m: r, w, h };
 }
-function isBlank(c, level) {
+export function isBlank(c, level) {
   const edge = level === "loose" ? 0.05 : level === "normal" ? 0.01 : 0, { m, w, h } = ink(c, level === "strict" ? 10 : level === "normal" ? 36 : 60, level !== "strict");
   const ex = Math.round(w * edge), ey = Math.round(h * edge); let n = 0;
   for (let y = ey; y < h - ey; y++) for (let x = ex; x < w - ex; x++) n += m[y * w + x];
@@ -302,18 +334,19 @@ function isBlank(c, level) {
 }
 async function blanks(bytes, level, progress) {
   const d = await openJs(bytes), res = []; let cv;
-  for (let i = 1; i <= d.numPages; i++) { cv = await render(await d.getPage(i), { width: 500, canvas: cv }); if (isBlank(cv, level)) res.push(i - 1); progress?.((i / d.numPages) * 0.8, `Looking at page ${i} of ${d.numPages}`); }
-  await d.loadingTask.destroy(); return res;
+  try { for (let i = 1; i <= d.numPages; i++) { cv = await render(await d.getPage(i), { width: 500, canvas: cv }); if (isBlank(cv, level)) res.push(i - 1); progress?.((i / d.numPages) * 0.8, `Looking at page ${i} of ${d.numPages}`); } }
+  finally { await d.loadingTask.destroy(); } return res;
 }
 /** Margins around the content, as fractions: {l, t, r, b}; null for an empty page. */
-function marginsOf(c) {
+export function marginsOf(c) {
   const { m, w, h } = ink(c, 24); let x0 = w, y0 = h, x1 = -1, y1 = -1;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (m[y * w + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   return x1 < 0 ? null : { l: x0 / w, t: y0 / h, r: 1 - (x1 + 1) / w, b: 1 - (y1 + 1) / h };
 }
 
 /* ---------- Live preview on top of the standard page ---------- */
-/** def.paint(doc, ctx) stamps a document; ctx: {opts, file, total, index(i), files}. */
+/** def.paint(doc, ctx) stamps a document; ctx: {opts, file, total, index(i), files}.
+    Optional: picture(file, opts) -> canvas for a tool that takes pictures too, all(ctx) to run over all files at once, say(opts, files) a line under the preview, dress(root, preview) and onopen(files) to arrange the page. */
 function live(def) {
   const run = def.run || (async ({ file, opts, progress }) => {
     const doc = await openLib(file.bytes); progress(0.3, "Writing on the pages");
@@ -327,19 +360,23 @@ function live(def) {
       const cv = el("canvas", { "aria-label": "Preview of the page", role: "img" }), at = el("span.small"), msg = el("p.small");
       const step = (d) => { k = Math.min(files[0].pages - 1, Math.max(0, k + d)); draw(); };
       const prev = el("button.ib", { type: "button", "aria-label": "Previous page", onclick: () => step(-1) }, "‹"), next = el("button.ib", { type: "button", "aria-label": "Next page", onclick: () => step(1) }, "›");
-      const sec = el("section.step.pv", { hidden: true }, el("h2", {}, "Preview"), el("div.tools", {}, prev, at, next), el("div.pv-pg", {}, cv), msg);
-      const api = runner(root, { ...def, each: def.each ?? true, run, onfiles(fs, f) { const ch = fs[0] !== files[0]; files = [...fs]; F = f; if (ch) k = 0; sec.hidden = !fs[0]?.pdf; if (fs[0]?.pdf) draw(); } }, tool);
-      $(".step.run", root).before(sec);
+      const size = el("button.lnk.pv-size", { type: "button", onclick: () => (size.textContent = sec.classList.toggle("big") ? "Smaller picture" : "Larger picture") }, "Larger picture"); // only on a phone
+      const sec = el("section.step.pv-at", { hidden: true }, el("h2", {}, "Preview"), el("div.tools", {}, prev, at, next), el("div.pv-pg", {}, cv), size, msg);
+      const shows = (x) => !!(x?.pdf || (x && def.picture));
+      const api = runner(root, { ...def, each: !def.all && (def.each ?? true), run: def.all || run, onfiles(fs, f) { const ch = fs[0] !== files[0]; files = [...fs]; F = f; if (ch) k = 0; sec.hidden = !shows(fs[0]); if (shows(fs[0])) draw(); def.onopen?.(files); } }, tool);
+      beside($(".work", root), sec, $(".flds", root).closest(".step")); def.dress?.(root, sec);
       async function draw() {
         const me = ++turn, file = files[0]; if (!file) return;
-        at.textContent = `Page ${k + 1} of ${file.pages}`; prev.disabled = !k; next.disabled = k >= file.pages - 1;
+        at.textContent = file.pdf ? `Page ${k + 1} of ${file.pages}` : file.name; prev.disabled = !k; next.disabled = k >= file.pages - 1; prev.hidden = next.hidden = !file.pdf;
+        const show = (c) => { cv.width = c.width; cv.height = c.height; cv.getContext("2d").drawImage(c, 0, 0); msg.textContent = def.say?.(F.val, files) || ""; };
         try {
+          if (!file.pdf) { const c = await def.picture(file, { ...F.val }, true); if (me === turn) show(canvasOf(c, c.width * Math.min(1, 1000 / c.width), c.height * Math.min(1, 1000 / c.width))); return; }
           if (!opened.has(file)) opened.set(file, openLib(file.bytes));
           const one = await part(await opened.get(file), [k], { marks: false });
-          await def.paint(one, { opts: { ...F.val }, file, files, total: file.pages, index: () => k, preview: true });
+          let miss = ""; try { await def.paint(one, { opts: { ...F.val }, file, files, total: file.pages, index: () => k, preview: true }); } catch (e) { if (!(e instanceof UserError)) throw e; miss = e.message; } // the page is shown as it is, with what is still missing
           const d = await openJs(await savePdf(one)); if (me !== turn) return d.loadingTask.destroy();
           const c = await render(await d.getPage(1), { width: 560 }); await d.loadingTask.destroy();
-          if (me === turn) { cv.width = c.width; cv.height = c.height; cv.getContext("2d").drawImage(c, 0, 0); msg.textContent = ""; }
+          if (me === turn) { show(c); if (miss) msg.textContent = miss; }
         } catch (e) { if (me === turn) msg.textContent = e instanceof UserError ? e.message : "No preview for this page."; if (!(e instanceof UserError)) console.warn(e); }
       }
       const later = (e) => { if (!files.length || e.target.closest(".drop")) return; clearTimeout(timer); timer = setTimeout(draw, 350); };
@@ -367,47 +404,53 @@ export function weigh(doc) {
   return { uses, kg };
 }
 const blankOpt = { id: "level", label: "How blank is blank", type: "select", def: "normal", options: [["strict", "Completely empty"], ["normal", "Allow small specks"], ["loose", "Allow stains or a page number"]] };
+/** Which pages go into which file. n: pages in the PDF, got: what was looked up in it, {top: its bookmarks, blank: its blank pages, texts: the words of each page, small and without spaces}. Not for "size". */
+function plan(n, o, got) {
+  let sets = [], note = ""; const cut = (starts, names) => { const s = [...new Set([0, ...starts])].sort((a, b) => a - b); return s.map((a, i) => ({ ix: seq(a, s[i + 1] ?? n), name: names?.get(a) })); };
+  if (o.mode === "every") sets = seq(0, n).map((i) => ({ ix: [i] }));
+  else if (o.mode === "n") { const k = Math.max(1, Math.round(o.n || 1)); sets = cut(seq(0, Math.ceil(n / k)).map((i) => i * k)); }
+  else if (o.mode === "ranges") {
+    const g = String(o.ranges).split(";").map((x) => x.trim()).filter(Boolean);
+    if (!g.length) throw new UserError("Type the ranges first, for example 1-3; 4-6.");
+    sets = g.map((x) => ({ ix: range(x, n) }));
+    const miss = n - new Set(sets.flatMap((s) => s.ix)).size; if (miss) note = `${plural(miss, "page")} of the original ${miss === 1 ? "is" : "are"} in none of the files.`;
+    else if (n > 1 && g.length === 1 && sets[0].ix.length === n && sets[0].ix.every((p, i) => p === i)) note = "This is one file with every page. A comma keeps pages in one file, a semicolon starts a new one: 1-3; 4-6.";
+  } else if (o.mode === "marks") {
+    const { top } = got; if (!top.length) throw new UserError("This PDF has no bookmarks. The Bookmarks tool can add them, or split by ranges.");
+    const names = new Map(); for (const b of top) if (!names.has(b.page)) names.set(b.page, b.title);
+    sets = cut([...names.keys()], names); if (!names.has(0)) sets[0].name = "Start";
+  } else if (o.mode === "blank") {
+    const b = new Set(got.blank); if (!b.size) throw idle("No blank pages were found, so there is nowhere to split.");
+    let cur = []; for (let i = 0; i <= n; i++) { if (i === n || b.has(i)) { if (cur.some((x) => !b.has(x))) { sets.push({ ix: cur }); cur = []; } if (o.drop) cur = []; else if (i < n) cur.push(i); } else cur.push(i); }
+    if (cur.length && sets.length) sets.at(-1).ix.push(...cur); // blank pages at the very end
+    if (!sets.length) throw new UserError("Every page looks blank at this setting. Try a stricter one.");
+    note = `Blank: page ${[...b].map((i) => i + 1).join(", ")}.`;
+  } else if (o.mode === "text") {
+    const q = o.text.toLowerCase().replace(/\s+/g, ""); if (!q) throw new UserError("Type the text to look for."); const hit = got.texts.flatMap((t, i) => (t.includes(q) ? [i] : []));
+    if (!hit.length) throw new UserError(got.texts.some(Boolean) ? `“${o.text}” was not found on any page.` : "This PDF has no text to search: it looks like a scan. Run OCR on it first.");
+    sets = cut(hit); note = `Found on ${plural(hit.length, "page")}.`;
+  }
+  if (sets.length > 2000) throw new UserError("That would make more than 2,000 files. Choose larger parts."); return { sets, note };
+}
+const tops = (src) => readOutline(src).filter((b) => b.page >= 0);
+async function textsOf(bytes, progress) {
+  const d = await openJs(bytes), res = []; try { for (let i = 1; i <= d.numPages; i++) { res.push((await content(await d.getPage(i))).items.map((x) => x.str).join("").replace(/\s+/g, "").toLowerCase()); progress((0.5 * i) / d.numPages, `Reading page ${i} of ${d.numPages}`); } } finally { await d.loadingTask.destroy(); } return res;
+}
 const split = {
   multi: false, action: "Split PDF",
   opts: [
     { id: "mode", label: "Split", type: "select", options: [["every", "Every page on its own"], ["n", "Every few pages"], ["ranges", "Page ranges I type"], ["size", "By file size"], ["marks", "At bookmarks"], ["blank", "At blank pages"], ["text", "Where a text appears"]] },
     { id: "n", label: "Pages in each file", type: "number", def: 2, min: 1, step: 1, show: (o) => o.mode === "n" },
-    { id: "ranges", label: "Ranges", type: "text", placeholder: "1-3; 4-6; 7, 9", hint: "A semicolon starts a new file. 7, 9 puts both pages in one file.", show: (o) => o.mode === "ranges" },
+    { id: "ranges", label: "Ranges", type: "text", placeholder: "1-3; 4-6; 7, 9", hint: "A semicolon starts a new file. 7, 9 puts both pages in one file.", pick: "groups", show: (o) => o.mode === "ranges" },
     { id: "mb", label: "Largest size (MB)", type: "number", def: 5, min: 0.05, step: 0.05, show: (o) => o.mode === "size" },
     { ...blankOpt, show: (o) => o.mode === "blank" },
     { id: "drop", label: "Leave the blank pages out", type: "check", def: true, show: (o) => o.mode === "blank" },
     { id: "text", label: "Text to look for", type: "text", placeholder: "Invoice no", hint: "A new file starts on every page that has it. Capitals do not matter.", show: (o) => o.mode === "text" },
   ],
+  async mount(root, tool) { return (await import("./split-say.js")).mount(root, tool, split, { plan, tops, blanks, textsOf, weigh, open: async (b) => { gc.P = await L.lib(); return openLib(b); } }); },
   async run({ file, opts: o, progress }) {
-    gc.P = await L.lib(); const src = await openLib(file.bytes), n = src.getPageCount(), base = stem(file.name);
-    let sets = [], note = "";
-    const cut = (starts, names) => { const s = [...new Set([0, ...starts])].sort((a, b) => a - b); return s.map((a, i) => ({ ix: seq(a, s[i + 1] ?? n), name: names?.get(a) })); };
-    const pn = (ix) => (ix.length === 1 ? `page-${pad(ix[0] + 1, n)}` : `pages-${rangeName(ix)}`);
-    if (o.mode === "every") sets = seq(0, n).map((i) => ({ ix: [i] }));
-    else if (o.mode === "n") { const k = Math.max(1, Math.round(o.n || 1)); sets = cut(seq(0, Math.ceil(n / k)).map((i) => i * k)); }
-    else if (o.mode === "ranges") {
-      const g = String(o.ranges).split(";").map((x) => x.trim()).filter(Boolean);
-      if (!g.length) throw new UserError("Type the ranges first, for example 1-3; 4-6.");
-      sets = g.map((x) => ({ ix: range(x, n) }));
-      const miss = n - new Set(sets.flatMap((s) => s.ix)).size; if (miss) note = `${plural(miss, "page")} of the original ${miss === 1 ? "is" : "are"} in none of the files.`;
-    } else if (o.mode === "marks") {
-      const top = readOutline(src).filter((b) => b.page >= 0); if (!top.length) throw new UserError("This PDF has no bookmarks. The Bookmarks tool can add them, or split by ranges.");
-      const names = new Map(); for (const b of top) if (!names.has(b.page)) names.set(b.page, b.title);
-      sets = cut([...names.keys()], names); if (!names.has(0)) sets[0].name = "Start";
-    } else if (o.mode === "blank") {
-      const b = new Set(await blanks(file.bytes, o.level, progress)); if (!b.size) throw new UserError("No blank pages were found, so there is nowhere to split.");
-      let cur = []; for (let i = 0; i <= n; i++) { if (i === n || b.has(i)) { if (cur.some((x) => !b.has(x))) { sets.push({ ix: cur }); cur = []; } if (o.drop) cur = []; else if (i < n) cur.push(i); } else cur.push(i); }
-      if (cur.length && sets.length) sets.at(-1).ix.push(...cur); // blank pages at the very end
-      if (!sets.length) throw new UserError("Every page looks blank at this setting. Try a stricter one.");
-      note = `Blank: page ${[...b].map((i) => i + 1).join(", ")}.`;
-    } else if (o.mode === "text") {
-      const q = o.text.toLowerCase().replace(/\s+/g, ""); if (!q) throw new UserError("Type the text to look for.");
-      const d = await openJs(file.bytes), hit = []; let any = false;
-      for (let i = 1; i <= n; i++) { const t = (await (await d.getPage(i)).getTextContent()).items.map((x) => x.str).join("").replace(/\s+/g, "").toLowerCase(); any ||= !!t; if (t.includes(q)) hit.push(i - 1); progress((0.5 * i) / n, `Reading page ${i} of ${n}`); }
-      await d.loadingTask.destroy();
-      if (!hit.length) throw new UserError(any ? `“${o.text}” was not found on any page.` : "This PDF has no text to search: it looks like a scan. Run OCR on it first.");
-      sets = cut(hit); note = `Found on ${plural(hit.length, "page")}.`;
-    } else {
+    gc.P = await L.lib(); const src = await openLib(file.bytes), n = src.getPageCount(), base = stem(file.name), pn = (ix) => (ix.length === 1 ? `page-${pad(ix[0] + 1, n)}` : `pages-${rangeName(ix)}`);
+    if (o.mode === "size") {
       const lim = (o.mb || 1) * 1048576, { uses, kg } = weigh(src); let a = 0, over = 0; const outs = [];
       while (a < n) {
         const seen = new Set(); let w = 1200, b = a;
@@ -415,9 +458,10 @@ const split = {
         for (;;) { const ix = seq(a, b), by = await savePdf(await part(src, ix)); if (by.length > lim && b - a > 1) { b = Math.max(a + 1, Math.min(b - 1, a + Math.floor(((b - a) * lim) / by.length))); continue; } if (by.length > lim) over++; outs.push(out(`${base}-${pn(ix)}.pdf`, by, { note: plural(ix.length, "page") })); break; }
         a = b; progress(a / n, `${plural(outs.length, "file")} so far`); await tick();
       }
-      return { outs, note: over ? `${plural(over, "page")} ${over === 1 ? "is" : "are"} bigger than ${o.mb} MB alone and could not be made smaller by splitting. Compress the PDF first.` : "" };
+      return { outs, note: over ? `${plural(over, "page")} ${over === 1 ? "is" : "are"} bigger than ${o.mb} MB alone and could not be made smaller by splitting. Compress the PDF first.` : outs.length === 1 ? `This PDF is not larger than ${o.mb} MB, so it stays one file.` : "" };
     }
-    if (sets.length > 2000) throw new UserError("That would make more than 2,000 files. Choose larger parts.");
+    if (o.mode === "text" && !o.text.trim()) throw new UserError("Type the text to look for."); // before the whole file is read
+    const { sets, note } = plan(n, o, { top: o.mode === "marks" && tops(src), blank: o.mode === "blank" && (await blanks(file.bytes, o.level, progress)), texts: o.mode === "text" && (await textsOf(file.bytes, progress)) });
     const outs = [];
     for (const [i, s] of sets.entries()) {
       outs.push(await pdfOut(s.name ? `${pad(i + 1, sets.length)} ${clean(s.name)}.pdf` : `${base}-${pn(s.ix)}.pdf`, await part(src, s.ix), { note: s.name ? `${plural(s.ix.length, "page")}, from page ${s.ix[0] + 1}` : plural(s.ix.length, "page") }));
@@ -447,7 +491,7 @@ const half = {
 };
 const extract = {
   each: true, action: "Extract pages",
-  opts: [{ ...rangeOpt, placeholder: "1-3, 5, 8-last", hint: "Pages come out in the order you type them. odd and even also work." }, { id: "each", label: "Save as", type: "select", options: [["one", "One PDF"], ["many", "One PDF for each page"]] }],
+  opts: [{ ...rangeOpt, placeholder: "1-3, 5, 8-last", hint: "Pages come out in the order you type them. odd and even also work.", pick: "order" }, { id: "each", label: "Save as", type: "select", options: [["one", "One PDF"], ["many", "One PDF for each page"]] }],
   async run({ file, opts: o, progress }) {
     if (!o.pages.trim()) throw new UserError("Type which pages to take, for example 2-4, 7.");
     const src = await openLib(file.bytes), n = src.getPageCount(), ix = range(o.pages, n);
@@ -458,7 +502,7 @@ const extract = {
 };
 const reverse = {
   each: true, action: "Reverse pages",
-  async run({ file }) { gc.P = await L.lib(); const d = await openLib(file.bytes), n = d.getPageCount(); if (n < 2) throw new UserError("This PDF has one page, so there is nothing to reverse."); keepPages(d, seq(0, n).reverse()); return [await pdfOut(`${stem(file.name)}-reversed.pdf`, d)]; },
+  async run({ file }) { gc.P = await L.lib(); const d = await openLib(file.bytes), n = d.getPageCount(); if (n < 2) throw idle("This PDF has one page, so there is nothing to reverse."); keepPages(d, seq(0, n).reverse()); return [await pdfOut(`${stem(file.name)}-reversed.pdf`, d)]; },
 };
 const mix = {
   min: 2, order: true, action: "Mix PDFs",
@@ -468,10 +512,11 @@ const mix = {
     { id: "rest", label: "When one file runs out", type: "select", options: [["keep", "Go on with the others"], ["stop", "Stop there"]] },
   ],
   async run({ files, opts: o, progress }) {
-    const P = (gc.P = await L.lib()), d = await P.PDFDocument.create({ updateMetadata: false }), k = Math.max(1, Math.round(o.k || 1)), decks = [];
-    for (const [i, f] of files.entries()) { const s = await openLib(f.bytes), ix = s.getPageIndices(); if (o.rev && i % 2) ix.reverse(); decks.push(await carry(d, s, ix)); progress((i + 1) / files.length, f.name); }
+    const P = (gc.P = await L.lib()), d = await P.PDFDocument.create({ updateMetadata: false }), k = Math.max(1, Math.round(o.k || 1)), decks = [], marks = [];
+    for (const [i, f] of files.entries()) { const s = await openLib(f.bytes), ix = s.getPageIndices(); if (o.rev && i % 2) ix.reverse(); decks.push(await carry(d, s, ix)); marks.push([readOutline(s), ix]); progress((i + 1) / files.length, f.name); }
     const ns = decks.map((x) => x.length), rounds = o.rest === "stop" ? Math.floor(Math.min(...ns) / k) || 1 : Math.ceil(Math.max(...ns) / k);
     for (let r = 0; r < rounds; r++) for (const x of decks) for (const p of x.slice(r * k, r * k + k)) d.addPage(p);
+    const at = new Map(d.getPages().map((p, i) => [p.ref.tag, i])), tree = marks.flatMap(([l, ix], i) => sift(l, new Map(ix.flatMap((p, j) => { const n = at.get(decks[i][j].ref.tag); return n == null ? [] : [[p, n]]; })))); if (tree.length) writeOutline(d, tree);
     pruneFields(d); const total = d.getPageCount(), sum = ns.reduce((a, b) => a + b, 0);
     return { outs: [await pdfOut(`${stem(files[0].name)}-mixed.pdf`, d)], note: `${plural(total, "page")} from ${plural(files.length, "file")} (${ns.join(", ")}).${total < sum ? ` ${plural(sum - total, "page")} left out.` : new Set(ns).size > 1 ? " The files differ in length, so the longer ones run on at the end." : ""}` };
   },
@@ -583,7 +628,7 @@ const flip = live({
     gc.P = await L.lib(); const on = new Set(range(o.pages, total)); let left = 0;
     for (const [i, p] of doc.getPages().entries()) {
       if (!on.has(index(i))) continue;
-      left += flattenAnnots(doc, p, { links: true }).left;
+      left += flattenAnnots(await dressed(doc), p, { links: true }).left;
       const b = p.getCropBox(), side = p.getRotation().angle % 180 !== 0, H = o.way === "b" || (o.way === "h") !== side, V = o.way === "b" || (o.way === "v") !== side;
       transformPage(doc, p, [H ? -1 : 1, V ? -1 : 1, H ? 2 * b.x + b.width : 0, V ? 2 * b.y + b.height : 0]);
     }
@@ -603,7 +648,7 @@ function cropTo(p, c) {
 /** cuts: Map(page index -> margins). real: redraw as pictures so the cut parts are gone. */
 export async function cropPdf(file, cuts, real, progress) {
   gc.P = await L.lib(); const d = await openLib(file.bytes), ps = d.getPages();
-  for (const [i, c] of cuts) { const { w, h } = visualSize(ps[i]); if (w - c.l - c.r < 8 || h - c.t - c.b < 8) throw new UserError(`The cut leaves nothing of page ${i + 1}. Make the margins smaller.`); cropTo(ps[i], c); }
+  for (const [i, seen] of cuts) { const u = gc.P.PDFName.of("UserUnit"), k = d.context.lookup(ps[i].node.get(u))?.asNumber?.() || 1, c = Object.fromEntries(["l", "t", "r", "b"].map((s) => [s, seen[s] / k])), { w, h } = visualSize(ps[i]); if (w - c.l - c.r < 8 || h - c.t - c.b < 8) throw new UserError(`The cut leaves nothing of page ${i + 1}. Make the margins smaller.`); cropTo(ps[i], c); }
   if (real) {
     const j = await openJs(await savePdf(d)); let k = 0;
     for (const i of cuts.keys()) { const pg = await j.getPage(i + 1), v = pg.getViewport({ scale: 1 }); await pictureOf(d, ps[i], await toBytes(await render(pg, { scale: 200 / 72 }), "image/jpeg", 0.88), v.width, v.height); progress?.(++k / cuts.size, `Redrawing page ${i + 1}`); }
@@ -612,19 +657,20 @@ export async function cropPdf(file, cuts, real, progress) {
   return savePdf(d);
 }
 function cropMount(root) {
-  let file, js, k = 0, W = 1, H = 1, cut = { l: 0, t: 0, r: 0, b: 0 }, turn = 0;
-  const m = meter(), res = el("div.plate.out", { hidden: true }), name = el("p.small"), cv = el("canvas"), box = el("div.cr-box", { tabindex: "0", role: "group", "aria-label": "Part to keep. Arrow keys move it, Shift with arrow keys changes its size." });
+  let file, js, k = 0, W = 1, H = 1, cut = { l: 0, t: 0, r: 0, b: 0 }, kept = cut, turn = 0; // kept: the frame as it was set. A smaller page shows it cut to its own size, but does not change it.
+  const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), name = el("p.small"), cv = el("canvas"), box = el("div.cr-box", { tabindex: "0", role: "group", "aria-label": "Part to keep. Arrow keys move it, Shift with arrow keys changes its size." });
   for (const h of ["nw", "n", "ne", "e", "se", "s", "sw", "w"]) box.append(el("i", { "data-h": h }));
   const stage = el("div.cr-stage", {}, cv, box), at = el("span.small"), inp = {};
   const mmIn = (id, label) => { inp[id] = el("input", { type: "number", min: "0", step: "0.5", value: "0", oninput: () => { cut[id] = Math.max(0, +inp[id].value || 0) * MM; paint(id); } }); return field(label, inp[id]); };
   const prev = el("button.ib", { type: "button", "aria-label": "Previous page", onclick: () => show(k - 1) }, "‹"), next = el("button.ib", { type: "button", "aria-label": "Next page", onclick: () => show(k + 1) }, "›");
   const o = fields([
     { id: "to", label: "Cut", type: "select", options: [["all", "Every page"], ["odd", "Odd pages"], ["even", "Even pages"], ["this", "Only the page shown"]] },
-    { id: "how", label: "Amount", type: "select", options: [["same", "The frame above"], ["own", "Each page to its content"]] },
+    { id: "how", label: "Amount", type: "select", options: [["same", "The frame"], ["own", "Each page to its content"]] },
     { id: "pad", label: "White space to leave (mm)", type: "number", def: 3, min: 0, max: 50, show: (v) => v.how === "own" },
     { id: "real", label: "Really remove what is cut off", hint: "Redraws the pages as pictures at 200 dpi. Text on them can no longer be selected.", type: "check" },
   ]);
-  const paint = (skip) => {
+  const paint = (skip, seen) => {
+    if (!seen) kept = { ...cut };
     const f = (v) => `${v * 100}%`; box.style.left = f(cut.l / W); box.style.top = f(cut.t / H); box.style.right = f(cut.r / W); box.style.bottom = f(cut.b / H);
     for (const i in inp) if (i !== skip) inp[i].value = (cut[i] / MM).toFixed(1).replace(/\.0$/, "");
   };
@@ -640,37 +686,38 @@ function cropMount(root) {
   };
   stage.addEventListener("pointerdown", (e) => {
     if (!file || e.button) return; e.preventDefault(); box.focus({ preventScroll: true });
-    const r = stage.getBoundingClientRect(), z = W / r.width, x0 = e.clientX, y0 = e.clientY; let from = { ...cut }, h = e.target.dataset.h || (e.target === box ? "move" : null);
+    const r = stage.getBoundingClientRect(), z = W / r.width, x0 = e.clientX, y0 = e.clientY; const was = kept; let from = { ...cut }, h = e.target.dataset.h || (e.target === box ? "move" : null);
     if (h === "move" && !(cut.l + cut.t + cut.r + cut.b > 1)) h = null;
     if (!h) { const x = (x0 - r.left) * z, y = (y0 - r.top) * z; cut = { l: x, t: y, r: W - x, b: H - y }; lim(); from = { ...cut }; h = "se"; }
     let moved = false; const old = { ...from }; stage.setPointerCapture(e.pointerId);
     const mv = (v) => { if (!moved && Math.hypot(v.clientX - x0, v.clientY - y0) < 3) return; moved = true; shift(old, (v.clientX - x0) * z, (v.clientY - y0) * z, h); };
-    const up = () => { if (!moved) paint(); stage.removeEventListener("pointermove", mv); stage.removeEventListener("pointerup", up); stage.removeEventListener("pointercancel", up); };
+    const up = () => { if (!moved) { cut = { ...was }; lim(); paint(null, true); } stage.removeEventListener("pointermove", mv); stage.removeEventListener("pointerup", up); stage.removeEventListener("pointercancel", up); };
     stage.addEventListener("pointermove", mv); stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
   });
   box.addEventListener("keydown", (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); const q = e.altKey ? 0.5 : 4; shift({ ...cut }, d[0] * q, d[1] * q, e.shiftKey ? "se" : "move"); });
   async function show(i) {
     const me = ++turn; k = Math.max(0, Math.min(file.pages - 1, i)); const pg = await js.getPage(k + 1), v = pg.getViewport({ scale: 1 }), c = await render(pg, { width: 900 }); if (me !== turn) return;
-    W = v.width; H = v.height; cv.width = c.width; cv.height = c.height; cv.getContext("2d").drawImage(c, 0, 0); stage.style.aspectRatio = `${W} / ${H}`; stage.style.maxWidth = `min(100%, ${Math.round((70 * W) / H)}vh)`;
-    at.textContent = `Page ${k + 1} of ${file.pages}, ${Math.round(W / MM)} × ${Math.round(H / MM)} mm`; prev.disabled = !k; next.disabled = k === file.pages - 1; lim(); paint();
+    W = v.width; H = v.height; cv.width = c.width; cv.height = c.height; cv.getContext("2d").drawImage(c, 0, 0); stage.style.aspectRatio = `${W} / ${H}`; stage.style.maxWidth = `min(100%, calc(var(--ch, 70vh) * ${(W / H).toFixed(4)}))`;
+    at.textContent = `Page ${k + 1} of ${file.pages}, ${Math.round(W / MM)} × ${Math.round(H / MM)} mm`; prev.disabled = !k; next.disabled = k === file.pages - 1; cut = { ...kept }; lim(); paint(null, true);
   }
   const trim = () => { const q = marginsOf(cv), p = 3 * MM; if (!q) return toast("This page is empty."); cut = { l: q.l * W - p, r: q.r * W - p, t: q.t * H - p, b: q.b * H - p }; lim(); paint(); };
+  const sig = () => asWords([o.val, o.val.how === "same" && kept, o.val.to === "this" && k]); trackLate(res, root, sig);
   const go = el("button.btn", { type: "button", onclick: async () => {
-    go.disabled = true; res.hidden = true; m.set(0.02, "Working…");
+    go.disabled = true; res.hidden = true; m.set(0.02, "Working…"); res.used = sig(); const now = { ...cut };
     try {
-      const v = o.val, n = file.pages, ix = v.to === "this" ? [k] : seq(0, n).filter((i) => v.to === "all" || i % 2 === (v.to === "odd" ? 0 : 1)), cuts = new Map(); let empty = 0;
+      const v = { ...o.val }, n = file.pages, ix = v.to === "this" ? [k] : seq(0, n).filter((i) => v.to === "all" || i % 2 === (v.to === "odd" ? 0 : 1)), cuts = new Map(); let empty = 0;
       if (!ix.length) throw new UserError("This PDF has no even pages.");
-      if (v.how === "same") { if (!Object.values(cut).some((x) => x > 0.2)) throw new UserError("The frame covers the whole page. Drag it, type margins or use the trim button."); ix.forEach((i) => cuts.set(i, cut)); }
+      if (v.how === "same") { const cut = v.to === "this" ? now : kept; if (!Object.values(cut).some((x) => x > 0.2)) throw new UserError("The frame covers the whole page. Drag it, type margins or use the trim button."); ix.forEach((i) => cuts.set(i, cut)); }
       else { let c; for (const i of ix) { const pg = await js.getPage(i + 1), s = pg.getViewport({ scale: 1 }), q = marginsOf((c = await render(pg, { width: 800, canvas: c }))), p = (v.pad || 0) * MM; if (!q) empty++; else cuts.set(i, { l: Math.max(0, q.l * s.width - p), r: Math.max(0, q.r * s.width - p), t: Math.max(0, q.t * s.height - p), b: Math.max(0, q.b * s.height - p) }); m.set((0.6 * i) / n, `Looking at page ${i + 1}`); } if (!cuts.size) throw new UserError("These pages are empty, so there is nothing to trim to."); }
       const by = await cropPdf(file, cuts, v.real, (p, t) => m.set(p, t)); m.done();
       results(res, [out(`${stem(file.name)}-cropped.pdf`, by)], { note: (v.real ? "The parts outside the frame are gone from this file." : "The parts outside the frame are hidden, not deleted: a PDF editor can bring them back. Tick “Really remove” if they are private.") + (empty ? ` ${plural(empty, "empty page")} left as before.` : "") });
     } catch (e) { m.fail(e); }
     go.disabled = false;
   } }, "Crop PDF");
-  const work = [el("section.step", { hidden: true }, el("h2", {}, "2. Choose what to keep"), el("div.tools", {}, prev, at, next, el("span.sep"), el("button.btn.ghost.small", { type: "button", onclick: trim }, "Trim white margins"), el("button.btn.ghost.small", { type: "button", onclick: () => { cut = { l: 0, t: 0, r: 0, b: 0 }; paint(); } }, "Whole page")), stage, el("h3", {}, "Cut from each side (mm)"), el("div.flds.cr-mm", {}, mmIn("t", "Top"), mmIn("b", "Bottom"), mmIn("l", "Left"), mmIn("r", "Right"))),
-    el("section.step", { hidden: true }, el("h2", {}, "3. Options"), o.box, el("p.note", {}, "Cropping hides the outer part of a page. It stays inside the file unless you tick “Really remove”."), el("p.acts", {}, go), m.box)];
-  const dz = dropzone({ onfiles: async ([f]) => { file = f; res.hidden = true; m.done(); name.textContent = `${f.name}, ${size(f.size)}, ${plural(f.pages, "page")}`; await js?.loadingTask.destroy(); js = await openJs(f.bytes); cut = { l: 0, t: 0, r: 0, b: 0 }; work.forEach((s) => (s.hidden = false)); await show(0); } });
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your file"), dz.box, name), ...work), res);
+  const work = [el("section.step.pv-at", { hidden: true }, el("h2", {}, "2. Choose what to keep"), el("div.tools", {}, prev, at, next, el("span.sep"), el("button.btn.ghost.small", { type: "button", onclick: trim }, "Trim white margins"), el("button.btn.ghost.small", { type: "button", onclick: () => { cut = { l: 0, t: 0, r: 0, b: 0 }; paint(); } }, "Whole page")), stage), el("section.step", { hidden: true }, el("h3", {}, "Cut from each side (mm)"), el("div.flds.cr-mm", {}, mmIn("t", "Top"), mmIn("b", "Bottom"), mmIn("l", "Left"), mmIn("r", "Right"))),
+    el("section.step", { hidden: true }, el("h2", {}, "3. Options"), o.box, el("p.note", {}, "Cropping hides the outer part of a page. It stays inside the file unless you tick “Really remove”.")), el("section.step.run", { hidden: true }, el("p.acts", {}, go), m.box)];
+  const dz = dropzone({ onfiles: async ([f]) => { file = f; res.hidden = true; m.done(); name.textContent = `${f.name}, ${size(f.size)}, ${plural(f.pages, "page")}`; await js?.loadingTask.destroy(); const j = await openJs(f.bytes); if (file !== f) return j.loadingTask.destroy(); js = j; cut = kept = { l: 0, t: 0, r: 0, b: 0 }; work.forEach((s) => (s.hidden = false)); await show(0); } });
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your file"), dz.box, name), ...work), res); beside($(".work", root), work[0], work[1]);
   return { take: dz.take };
 }
 
@@ -679,7 +726,7 @@ const removeBlank = {
   opts: [{ ...blankOpt, hint: "Use the last one for scans. Check the list of removed pages afterwards." }],
   async run({ file, opts: o, progress }) {
     gc.P = await L.lib(); const b = await blanks(file.bytes, o.level, progress), d = await openLib(file.bytes), n = d.getPageCount(), s = new Set(b);
-    if (!b.length) throw new UserError(`No blank pages were found in “${file.name}”.${o.level === "loose" ? "" : " If it is a scan, try a looser setting."}`);
+    if (!b.length) throw idle(`No blank pages were found in “${file.name}”.${o.level === "loose" ? "" : " If it is a scan, try a looser setting."}`);
     if (b.length === n) throw new UserError("Every page looks blank at this setting. Try a stricter one.");
     keepPages(d, seq(0, n).filter((i) => !s.has(i)));
     return { outs: [await pdfOut(`${stem(file.name)}-no-blanks.pdf`, d)], note: `Removed ${plural(b.length, "blank page")}: ${b.map((i) => i + 1).join(", ")}. ${plural(n - b.length, "page")} left.` };
@@ -687,40 +734,98 @@ const removeBlank = {
 };
 
 /* ---------- Stamps ---------- */
-const watermark = live({
-  action: "Add watermark", tag: "watermark",
+const who = (o) => o.kind === "who", WHO = "Type who the copy is for.", HONEST = "This makes the copy awkward to use elsewhere. It cannot prevent misuse. Your original is unchanged.";
+/** The purpose line painted into the pages. Comments and filled boxes become part of the page first, so that nothing lies over the line. */
+async function purposeLine(doc, { opts: o, total, index, preview }) {
+  if (!o.who?.trim()) { if (preview) return ""; throw new UserError(WHO); }
+  const st = await stamper(doc), ps = doc.getPages(), on = new Set(range(o.wpages, total)), parts = partsOf({ ...o, day: o.day || today() }), ink = inkOf(o.wcol || "#14143C", o.wop ?? 60), made = new Map(); let flat = 0, over = 0;
+  for (const [i, p] of ps.entries()) {
+    if (!on.has(index(i))) continue;
+    const a = flattenAnnots(doc, p, { links: true, keep: true }); flat += a.done; over += a.left; const { w, h } = visualSize(p), key = `who ${w.toFixed(1)} ${h.toFixed(1)}`;
+    if (!made.has(key)) { const l = pageLine(w, h, parts, ink), im = await doc.embedPng(await toBytes(l.canvas)); made.set(key, { at: l.at, f: await st.make(key, im.width, im.height, (pg) => pg.drawImage(im, { x: 0, y: 0, width: im.width, height: im.height })) }); }
+    const l = made.get(key); spot(p); await onPage(p, () => { for (const m of l.at) put(p, l.f, m, { name: "Wm" }); }, false, true);
+  }
+  if (flat) pruneFields(doc);
+  return [on.size < total && `Written on ${on.size} of ${plural(total, "page")}. The other pages have no line.`, flat && "Filled boxes and comments are now part of the page.", over && `${plural(over, "comment")} could not be made part of the page and may lie over the line. Check the copy.`].filter(Boolean).join(" ");
+}
+/** A picture with the watermark in its pixels. Very large ones come down to what every browser can draw. */
+async function markPicture(x, o, preview) {
+  const im = await loadImage(x.file || new Blob([x.bytes], { type: x.type })), W = im.naturalWidth, H = im.naturalHeight; if (!W || !H) throw new UserError(`“${x.name}” has no size, so it cannot be used here.`);
+  const k = Math.min(1, Math.sqrt(16e6 / (W * H))), c = canvasOf(im, W * k, H * k, x.bytes[0] === 0x89 ? null : "#fff"); URL.revokeObjectURL(im.src); c.cut = k < 1 && `Made smaller, from ${W} × ${H} to ${c.width} × ${c.height} pixels.`;
+  if (who(o)) { if (o.who?.trim()) writePicture(c, partsOf({ ...o, day: o.day || today() }), inkOf(o.wcol || "#14143C", o.wop ?? 60), Math.min(W, H)); else if (!preview) throw new UserError(WHO); return c; }
+  // The other two kinds are drawn on an empty page of the same shape, which then goes over the picture.
+  const P = await L.lib(), doc = await P.PDFDocument.create(), z = 595 / Math.min(W, H); doc.addPage([W * z, H * z]); await stampAll(doc, { opts: { ...o, layer: "over", pages: "" }, total: 1, index: (i) => i });
+  const js = await openJs(await savePdf(doc)), r = await render(await js.getPage(1), { width: c.width, bg: "rgba(0,0,0,0)" }); await js.loadingTask.destroy(); c.getContext("2d").drawImage(r, 0, 0, c.width, c.height); return c;
+}
+/** One file in, one out: a PDF stays a PDF, a picture stays a picture. */
+async function markFile({ file: x, opts: o, progress }) {
+  progress?.(0.3, x.pdf ? "Writing on the pages" : "Writing on the picture"); const tag = who(o) ? "copy" : "watermark";
+  if (x.pdf) { const doc = await openLib(x.bytes), n = doc.getPageCount(), note = await (who(o) ? purposeLine : stampAll)(doc, { opts: o, total: n, index: (i) => i }); return { outs: [await pdfOut(`${stem(x.name)}-${tag}.pdf`, doc)], note: note || "" }; }
+  const c = await markPicture(x, o), png = x.bytes[0] === 0x89; return { outs: [out(`${stem(x.name)}-${tag}.${png ? "png" : "jpg"}`, await toBytes(c, png ? "image/png" : "image/jpeg", 0.92))], note: c.cut || "" };
+}
+/** kind: what is chosen at the start. day: the date shown at the start; empty (in a saved workflow) means the day it runs. */
+const watermarkTool = (kind = "text", day = "") => { let running = false, sync; return live({
+  action: "Add watermark", tag: "watermark", accept: ".pdf,image/*,.heic,.heif",
   opts: [
-    { id: "kind", label: "Watermark", type: "select", options: [["text", "Text"], ["image", "Picture"]] },
+    { id: "kind", label: "Watermark", type: "select", def: kind, options: [["text", "Text"], ["image", "Picture"], ["who", "Who the copy is for"]] },
+    { id: "who", label: "Who is the copy for?", type: "text", placeholder: "Name of the bank, office or person", show: who }, { id: "why", label: "What is it for?", type: "text", placeholder: "Opening an account", show: who }, { id: "day", label: "Date", type: "date", def: day, hint: "Empty means today.", show: who },
     { id: "text", label: "Text", type: "text", def: "CONFIDENTIAL", hint: "Any language works.", show: (o) => o.kind === "text" },
     { id: "img", label: "Picture", type: "file", accept: "image/*", hint: "A PNG with a clear background looks best.", show: (o) => o.kind === "image" },
-    { id: "layout", label: "Layout", type: "select", options: [["one", "Once on each page"], ["tile", "Repeated all over"]] },
-    { id: "pos", label: "Place", type: "select", def: "mc", options: POS, show: (o) => o.layout === "one" },
-    { id: "ang", label: "Angle", type: "range", def: 45, min: -90, max: 90, step: 5, unit: "°" },
-    { id: "size", label: "Size", hint: "Share of the page width.", type: "range", def: 60, min: 5, max: 100, step: 1, unit: "%" },
-    { id: "op", label: "Strength", type: "range", def: 20, min: 3, max: 100, step: 1, unit: "%" },
+    { id: "layout", label: "Layout", type: "select", options: [["one", "Once on each page"], ["tile", "Repeated all over"]], show: (o) => !who(o) },
+    { id: "pos", label: "Place", type: "select", def: "mc", options: POS, show: (o) => !who(o) && o.layout === "one" },
+    { id: "ang", label: "Angle", type: "range", def: 45, min: -90, max: 90, step: 5, unit: "°", show: (o) => !who(o) },
+    { id: "size", label: "Size", hint: "Share of the page width.", type: "range", def: 60, min: 5, max: 100, step: 1, unit: "%", show: (o) => !who(o) },
+    { id: "op", label: "Strength", type: "range", def: 20, min: 3, max: 100, step: 1, unit: "%", show: (o) => !who(o) },
     { id: "color", label: "Colour", type: "color", def: "#C62828", show: (o) => o.kind === "text" },
     { id: "fam", label: "Font", type: "select", options: FONTS, show: (o) => o.kind === "text" }, { id: "bold", label: "Bold", type: "check", def: true, show: (o) => o.kind === "text" },
-    { id: "layer", label: "Layer", type: "select", options: [["over", "Over the page"], ["under", "Under the page"]], hint: "Under does not show on scans or pages with a filled background." }, rangeOpt,
+    { id: "layer", label: "Layer", type: "select", options: [["over", "Over the page"], ["under", "Under the page"]], hint: "Under does not show on scans or pages with a filled background.", show: (o) => !who(o) }, { ...rangeOpt, show: (o) => !who(o) },
+    { id: "wcol", label: "Colour", type: "color", def: "#14143C", show: who }, { id: "wop", label: "Strength", type: "range", def: 60, min: 30, max: 100, step: 5, unit: "%", show: who }, { ...rangeOpt, id: "wpages", show: who },
   ],
-  async paint(doc, { opts: o, total, index }) {
-    const st = await stamper(doc), ps = doc.getPages(), on = new Set(range(o.pages, total)); let f;
-    if (o.kind === "image") { if (!o.img) throw new UserError("Choose a picture for the watermark."); const im = await embedPic(doc, new Uint8Array(await o.img.arrayBuffer())); f = await st.make("img", im.width, im.height, (pg) => pg.drawImage(im, { x: 0, y: 0, width: im.width, height: im.height })); }
-    else { if (!o.text.trim()) throw new UserError("Type the watermark text."); f = await st.text(o.text.trim(), { size: 48, fam: o.fam, bold: o.bold, color: o.color }); }
-    const a = (o.ang * Math.PI) / 180, co = Math.cos(a), si = Math.sin(a), ow = f.w * Math.abs(co) + f.h * Math.abs(si), oh = f.w * Math.abs(si) + f.h * Math.abs(co);
-    for (const [i, p] of ps.entries()) if (on.has(index(i))) await onPage(p, ({ w, h }) => {
-      const one = o.layout === "one", s = Math.min(((o.size / 100) * w) / (one ? ow : f.w * 1.6), one ? (h * 0.96) / oh : Infinity), bw = ow * s, bh = oh * s, M = Math.min(w, h) * 0.03;
-      const at = (cx, cy) => put(p, f, [s * co, s * si, -s * si, s * co, cx - (s * (co * f.w - si * f.h)) / 2, cy - (s * (si * f.w + co * f.h)) / 2], { opacity: o.op / 100, name: "Wm" });
-      if (one) { const q = corner(o.pos, w, h, bw, bh, o.pos === "mc" ? 0 : M); return at(q.x + bw / 2, q.y + bh / 2); }
-      const sx = f.w * s * 1.35 + 12, sy = f.h * s * 2.6 + 26, D = Math.hypot(w, h) / 2, nx = Math.min(40, Math.ceil(D / sx) + 1), ny = Math.min(60, Math.ceil(D / sy) + 1);
-      for (let y = -ny; y <= ny; y++) for (let x = -nx; x <= nx; x++) { const u = (x + (y % 2 ? 0.5 : 0)) * sx, v = y * sy, cx = w / 2 + u * co - v * si, cy = h / 2 + u * si + v * co; if (cx > -bw / 2 && cx < w + bw / 2 && cy > -bh / 2 && cy < h + bh / 2) at(cx, cy); }
-    }, o.layer === "under");
+  paint: (doc, x) => (who(x.opts) ? purposeLine : stampAll)(doc, x), picture: markPicture,
+  async run(x) { const r = await markFile(x); return { ...r, note: [r.note, who(x.opts) && HONEST].filter(Boolean).join(" ") }; },
+  /** Every file by itself: one that fails is named and the rest go on. */
+  async all({ files, opts, progress }) {
+    const o = { ...opts }, outs = [], notes = [], bad = [], many = files.length > 1; running = true;
+    try {
+      for (const [i, x] of files.entries()) try { const r = await markFile({ file: x, opts: o, progress: (p, t) => progress((i + p) / files.length, many ? `${x.name}: ${t}` : t) }); outs.push(...r.outs); if (r.note) notes.push(many ? `${x.name}: ${r.note}` : r.note); } catch (e) { bad.push([x, e, errorText(e)]); }
+      if (!outs.length) throw many && new Set(bad.map((b) => b[2])).size > 1 ? new UserError(bad.map(([x, , t]) => (t.includes(x.name) ? t : `“${x.name}”: ${t}`)).join(" ")) : bad[0][1];
+      return { outs, note: [...bad.map(([x, , t]) => `“${x.name}” was left out. ${t}`), ...notes, who(o) && HONEST].filter(Boolean).join(" ") };
+    } finally { running = false; setTimeout(() => sync?.()); }
   },
-});
+  say: (o, files) => (!who(o) ? "" : !o.who.trim() ? "Nothing is written yet. Type who the copy is for." : `It reads: ${lineOf({ ...o, day: o.day || today() })}.${files.length > 1 ? ` The same line goes on all ${files.length} files.` : ""}`),
+  onopen: (files) => sync?.(files),
+  /** With "Who the copy is for" the preview stands right after the fields on a phone. */
+  dress(root, sec) {
+    const q = (id) => $(`[id^=o-${id}-]`, root), row = (id) => q(id).closest(".fld"), go = $(".run .btn", root), res = $(".out", root), more = el("details.plus", {}, el("summary", {}, "More ways to adjust"), row("wcol"), row("wop"), row("wpages")), top = el("div", {}, row("who"), row("why"), row("day")), box = el("div.pl-in", {}, top, more), narrow = matchMedia("(max-width:899px)"), s2 = sec.nextSibling; let n = 0;
+    row("kind").after(box); q("who").maxLength = q("why").maxLength = 80;
+    sync = (files) => {
+      if (files) n = files.length; const on = q("kind").value === "who", none = on && !q("who").value.trim(); box.hidden = !on; row("kind").classList.toggle("wide", on); if (q("wpages").value) more.open = true;
+      const under = on && narrow.matches; if (under !== box.contains(sec)) under ? top.after(sec) : s2.before(sec);
+      if (!running) { go.disabled = !n || none; go.textContent = !on ? "Add watermark" : n && none ? "Type who it is for" : "Write it on the copy"; }
+    };
+    const turn = (e) => { if (e.target.closest(".flds")) { sync(); if (q("kind").value === "who" || e.target === q("kind")) res.hidden = true; } }; root.addEventListener("input", turn); root.addEventListener("change", turn); narrow.addEventListener("change", () => sync()); sync();
+  },
+}); };
+/** Text or a picture, once or all over. */
+async function stampAll(doc, { opts: o, total, index }) {
+  const st = await stamper(doc), ps = doc.getPages(), on = new Set(range(o.pages, total)); let f;
+  if (o.kind === "image") { if (!o.img) throw new UserError("Choose a picture for the watermark."); const im = await uprightPic(doc, new Uint8Array(await o.img.arrayBuffer())); f = await st.make("img", im.width, im.height, (pg) => pg.drawImage(im, { x: 0, y: 0, width: im.width, height: im.height })); }
+  else { if (!o.text.trim()) throw new UserError("Type the watermark text."); f = await st.text(o.text.trim(), { size: Math.min(48, 1500 / o.text.trim().length), fam: o.fam, bold: o.bold, color: o.color }); }
+  const a = (o.ang * Math.PI) / 180, co = Math.cos(a), si = Math.sin(a), ow = f.w * Math.abs(co) + f.h * Math.abs(si), oh = f.w * Math.abs(si) + f.h * Math.abs(co);
+  for (const [i, p] of ps.entries()) if (on.has(index(i))) await onPage(p, ({ w, h }) => {
+    const one = o.layout === "one", s = Math.min(((o.size / 100) * w) / (one ? ow : f.w * 1.6), one ? (h * 0.96) / oh : Infinity), bw = ow * s, bh = oh * s, M = Math.min(w, h) * 0.03;
+    const at = (cx, cy) => put(p, f, [s * co, s * si, -s * si, s * co, cx - (s * (co * f.w - si * f.h)) / 2, cy - (s * (si * f.w + co * f.h)) / 2], { opacity: o.op / 100, name: "Wm" });
+    if (one) { const q = corner(o.pos, w, h, bw, bh, o.pos === "mc" ? 0 : M); spot(p, { x: q.x, y: h - q.y - bh, w: bw, h: bh, W: w, H: h }); return at(q.x + bw / 2, q.y + bh / 2); }
+    spot(p); const sx = f.w * s * 1.35 + 12, sy = f.h * s * 2.6 + 26, D = Math.hypot(w, h) / 2, nx = Math.min(40, Math.ceil(D / sx) + 1), ny = Math.min(60, Math.ceil(D / sy) + 1);
+    for (let y = -ny; y <= ny; y++) for (let x = -nx; x <= nx; x++) { const u = (x + (y % 2 ? 0.5 : 0)) * sx, v = y * sy, cx = w / 2 + u * co - v * si, cy = h / 2 + u * si + v * co; if (cx > -bw / 2 && cx < w + bw / 2 && cy > -bh / 2 && cy < h + bh / 2) at(cx, cy); }
+  }, o.layer === "under", true);
+}
+const watermark = { ...watermarkTool(), mount: (root, tool) => watermarkTool($("#tool")?.dataset.preset === "who" ? "who" : "text", today()).mount(root, tool) };
 const roman = (n) => { if (n < 1 || n > 3999) return String(n); let s = ""; for (const [v, r] of [[1000, "m"], [900, "cm"], [500, "d"], [400, "cd"], [100, "c"], [90, "xc"], [50, "l"], [40, "xl"], [10, "x"], [9, "ix"], [5, "v"], [4, "iv"], [1, "i"]]) while (n >= v) { s += r; n -= v; } return s; };
 const textLook = [{ id: "size", label: "Font size", type: "number", def: 11, min: 4, max: 72 }, { id: "fam", label: "Font", type: "select", options: FONTS }, { id: "bold", label: "Bold", type: "check" }, { id: "color", label: "Colour", type: "color", def: "#222222" }, { id: "margin", label: "Distance from the edge (mm)", type: "number", def: 10, min: 0, max: 100 }];
 const look = (o) => ({ size: o.size || 11, fam: o.fam, bold: o.bold, color: o.color });
 /** One line of text at a corner or edge. */
-async function edgeText(doc, st, p, pos, s, o) { const t = look(o), tw = await measure(doc, s, t); await onPage(p, async ({ w, h }) => { const q = corner(pos, w, h, tw, t.size * 0.75, (o.margin ?? 10) * MM); await st.line(p, s, t, q.x, q.y); }); }
+async function edgeText(doc, st, p, pos, s, o) { const t = look(o), tw = await measure(doc, s, t); await onPage(p, async ({ w, h }) => { const q = corner(pos, w, h, tw, t.size * 0.75, (o.margin ?? 10) * MM); spot(p, { x: q.x, y: h - q.y - t.size, w: tw, h: t.size * 1.2, W: w, H: h }); await st.line(p, s, t, q.x, q.y); }, false, true); }
 const numbers = live({
   action: "Add page numbers", tag: "numbered",
   opts: [
@@ -746,23 +851,30 @@ const headFoot = live({
   action: "Add header and footer", tag: "header-footer",
   opts: [
     { type: "head", id: "h1", label: "Header" }, { id: "tl", label: "Left", type: "text" }, { id: "tc", label: "Centre", type: "text", def: "{title}" }, { id: "tr", label: "Right", type: "text", def: "{date}" },
-    { type: "head", id: "h2", label: "Footer" }, { id: "bl", label: "Left", type: "text", def: "{file}" }, { id: "bc", label: "Centre", type: "text" }, { id: "br", label: "Right", type: "text", def: "{page} of {pages}", hint: "{page}, {pages}, {date}, {file} and {title} are filled in for you." },
+    { type: "head", id: "h2", label: "Footer" }, { id: "bl", label: "Left", type: "text", def: "{file}" }, { id: "bc", label: "Centre", type: "text" }, { id: "br", label: "Right", type: "text", def: "{page} of {pages}", hint: "{page}, {pages}, {date}, {file} and {title} are filled in for you. The date is written with the month in letters." },
     { type: "head", id: "h3", label: "Look" }, ...textLook.map((x) => (x.id === "size" ? { ...x, def: 9 } : x)), { id: "line", label: "Thin line between it and the page", type: "check" }, { id: "skip", label: "Leave out the first page", type: "check" }, rangeOpt,
   ],
   async paint(doc, { opts: o, total, index, file }) {
     if (!SPOTS.some((k) => o[k].trim())) throw new UserError("Type something in at least one box.");
     const P = (gc.P = await L.lib()), st = await stamper(doc), on = new Set(range(o.pages, total)), M = (o.margin ?? 10) * MM; let title = ""; try { title = doc.getTitle() || ""; } catch {}
-    const now = new Date(), date = [now.getDate(), now.getMonth() + 1].map((x) => String(x).padStart(2, "0")).join("/") + "/" + now.getFullYear();
+    const now = new Date(), date = `${now.getDate()} ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[now.getMonth()]} ${now.getFullYear()}`;
+    // How many letters of a long file name or title fit, so that it does not run into the text beside it or off the page.
+    const fits = new Map(), room = async (row, say, W, digits) => {
+      const key = `${row[0]} ${W.toFixed(1)} ${digits}`; if (fits.has(key)) return fits.get(key); let n = Math.max(8, [...stem(file.name)].length, [...title].length);
+      if (row.some((q) => /\{(file|title)\}/.test(o[q]))) for (; n > 8; n = Math.max(8, Math.floor(n * 0.93))) { const [l, c, r] = await Promise.all(row.map(async (q) => { const s = say(q, n); return s ? (await measure(doc, s, look(o))) + 8 : 0; })), side = Math.max(l, r); if (c ? c + 2 * side + 2 * M <= W + 8 : l + r + 2 * M <= W + 8) break; }
+      fits.set(key, n); return n;
+    };
     for (const [i, p] of doc.getPages().entries()) {
       const k = index(i); if (!on.has(k) || (o.skip && !k)) continue;
-      for (const pos of SPOTS) { const s = o[pos].replace(/\{(page|pages|date|file|title)\}/g, (_, t) => ({ page: k + 1, pages: total, date, file: stem(file.name), title: title || stem(file.name) })[t]).trim(); if (s) await edgeText(doc, st, p, pos, s, o); }
-      if (o.line) await onPage(p, ({ w, h }) => { for (const [keys, y] of [[SPOTS.slice(0, 3), h - M - (o.size || 9) * 1.2], [SPOTS.slice(3), M + (o.size || 9) * 1.2]]) if (keys.some((q) => o[q].trim())) p.pushOperators(P.setLineWidth(0.5), P.setStrokingRgbColor(...rgbOf(o.color)), P.moveTo(M, y), P.lineTo(w - M, y), P.stroke()); });
+      const say = (pos, n) => { const cut = (t) => { const l = [...t]; return l.length > n ? l.slice(0, n - 1).join("").trim() + "…" : t; }; return o[pos].replace(/\{(page|pages|date|file|title)\}/g, (_, t) => ({ page: k + 1, pages: total, date, file: cut(stem(file.name)), title: cut(title || stem(file.name)) })[t]).trim(); };
+      for (const row of [SPOTS.slice(0, 3), SPOTS.slice(3)]) { const n = await room(row, say, visualSize(p).w, String(k + 1).length); for (const pos of row) { const s = say(pos, n); if (s) await edgeText(doc, st, p, pos, s, o); } }
+      if (o.line) await onPage(p, ({ w, h }) => { for (const [keys, y] of [[SPOTS.slice(0, 3), h - M - (o.size || 9) * 1.2], [SPOTS.slice(3), M + (o.size || 9) * 1.2]]) if (keys.some((q) => o[q].trim())) p.pushOperators(P.setLineWidth(0.5), P.setStrokingRgbColor(...rgbOf(o.color)), P.moveTo(M, y), P.lineTo(w - M, y), P.stroke()); }, false, true);
     }
   },
 });
 const batesText = (o, n) => `${o.prefix || ""}${String(n).padStart(Math.round(o.digits || 6), "0")}${o.suffix || ""}`;
 const bates = live({
-  action: "Stamp numbers", tag: "bates", each: false, order: true,
+  action: "Stamp numbers", tag: "bates", each: false, order: true, dress: (root) => root.querySelector(".step").append(el("p.small", {}, el("a", { href: document.documentElement.dataset.base + "exhibit-covers/" }, "Make a cover sheet for each exhibit"))),
   opts: [
     { id: "prefix", label: "Before the number", type: "text", placeholder: "ABC-" }, { id: "suffix", label: "After the number", type: "text" },
     { id: "digits", label: "Digits", type: "number", def: 6, min: 1, max: 12, step: 1 }, { id: "start", label: "First number", type: "number", def: 1, min: 0, step: 1 },
@@ -772,7 +884,7 @@ const bates = live({
     const P = (gc.P = await L.lib()), st = await stamper(doc), t = look(o);
     for (const [i, p] of doc.getPages().entries()) {
       const s = batesText(o, from + index(i));
-      if (o.white) { const tw = await measure(doc, s, t); await onPage(p, ({ w, h }) => { const q = corner(o.pos, w, h, tw, t.size * 0.75, (o.margin ?? 10) * MM); p.pushOperators(P.setFillingGrayscaleColor(1), P.rectangle(q.x - 4, q.y - 4, tw + 8, t.size * 0.75 + 8), P.fill()); }); }
+      if (o.white) { const tw = await measure(doc, s, t); await onPage(p, ({ w, h }) => { const q = corner(o.pos, w, h, tw, t.size * 0.75, (o.margin ?? 10) * MM); p.pushOperators(P.setFillingGrayscaleColor(1), P.rectangle(q.x - 4, q.y - 4, tw + 8, t.size * 0.75 + 8), P.fill()); }, false, true); }
       await edgeText(doc, st, p, o.pos, s, o);
     }
   },
@@ -782,25 +894,57 @@ const bates = live({
     return { outs, note: `Numbers ${batesText(o, first)} to ${batesText(o, n - 1)}. The next free number is ${batesText(o, n)}.` };
   },
 });
+/** The letterhead, opened once: {pages, bytes, pic: true when it came as a picture}. A picture becomes a page of its own shape. */
+export function openLay(file) {
+  if (overlay.kept?.file !== file) { const k = (overlay.kept = { file, lay: intake(file, askPassword).then(async (l) => {
+    if (l.pdf) return l; const { outs, 0: one } = await (await import("./ops-to.js")).default["image-to-pdf"].run({ files: [l], file: l, opts: { size: "fit", per: "1", margin: 0, quality: "keep" }, progress() {} }), b = (outs?.[0] || one).blob;
+    return { ...l, bytes: new Uint8Array(await b.arrayBuffer()), pages: 1, pic: true };
+  }) }); k.lay.catch(() => { if (overlay.kept === k) overlay.kept = null; }); }
+  return overlay.kept.lay;
+}
+/** Which page of an n page letterhead goes on the k-th chosen page, or -1. */
+export const layPage = (o, n, k) => (o.rest === "first" ? 0 : k < n ? k : o.rest === "last" ? n - 1 : o.rest === "loop" ? k % n : -1);
+/** Where it lies on a page of w by h: {s, x, y}. A wide picture goes along the top edge, a small mark to the top, all else in the middle. */
+export function layAt(o, x, w, h, pic) {
+  const r = x.w / x.h; if (pic && r >= 2) return { s: w / x.w, x: 0, y: h - (x.h * w) / x.w };
+  if (pic && r >= 0.9) { const s = (w * 0.3) / x.w; return { s, x: (w - x.w * s) / 2, y: h - 10 * MM - x.h * s }; }
+  const s = o.fit === "fit" ? Math.min(w / x.w, h / x.h) : 1; return { s, x: (w - x.w * s) / 2, y: (h - x.h * s) / 2 };
+}
+/** Scale and move what a page shows, in the space the reader sees: s about the middle, then up by dy points. */
+function shift(doc, p, { s, dy }) {
+  const b = p.getCropBox(), R = turnOf(p), { w } = visualSize(p), t = [(w * (1 - s)) / 2, dy];
+  const [m, c] = R === 90 ? [[0, 1, -1, 0], [b.x + b.width, b.y]] : R === 180 ? [[-1, 0, 0, -1], [b.x + b.width, b.y + b.height]] : R === 270 ? [[0, -1, 1, 0], [b.x, b.y + b.height]] : [[1, 0, 0, 1], [b.x, b.y]];
+  transformPage(doc, p, [s, s, c[0] * (1 - s) + m[0] * t[0] + m[2] * t[1], c[1] * (1 - s) + m[1] * t[0] + m[3] * t[1]], b);
+}
 const overlay = live({
   action: "Add the letterhead", tag: "overlay",
   opts: [
-    { id: "pdf", label: "Letterhead or background PDF", type: "file", accept: ".pdf,application/pdf" },
-    { id: "layer", label: "Put it", type: "select", options: [["under", "Under the pages"], ["over", "Over the pages"]], hint: "Use over for scans, which cover what is under them." },
-    { id: "rest", label: "When it has fewer pages", type: "select", options: [["last", "Repeat its last page"], ["loop", "Start again from its first page"], ["stop", "Leave the other pages as they are"]] },
+    { id: "pdf", label: "Letterhead or background: a PDF or a picture", type: "file", accept: ".pdf,application/pdf,image/*" },
+    { id: "layer", label: "Put it", type: "select", options: [["under", "Under the pages"], ["over", "Over the pages"], ["clear", "Over, white see-through"]], hint: "Scans cover what is under them, so put it over them." },
+    { id: "rest", label: "When it has fewer pages", type: "select", options: [["last", "Repeat its last page"], ["loop", "Start again from its first page"], ["stop", "Leave the other pages as they are"], ["first", "Its first page on every page"]] },
     { id: "fit", label: "If the page sizes differ", type: "select", options: [["fit", "Scale it to fit"], ["none", "Keep its size, centred"]] },
-    { id: "op", label: "Strength", type: "range", def: 100, min: 5, max: 100, unit: "%" }, rangeOpt,
+    { id: "op", label: "Strength", type: "range", def: 100, min: 5, max: 100, unit: "%" }, { id: "room", label: "Move text that runs into it", type: "check" }, rangeOpt,
   ],
-  async paint(doc, { opts: o, total, index }) {
-    if (!o.pdf) throw new UserError("Choose the letterhead or background PDF.");
-    if (overlay.kept?.file !== o.pdf) overlay.kept = { file: o.pdf, lay: intake(o.pdf, askPassword) };
-    let lay; try { lay = await overlay.kept.lay; } catch (e) { overlay.kept = null; throw e; }
-    if (!lay.pdf) throw new UserError("The letterhead must be a PDF.");
-    const src = await openLib(lay.bytes), n = src.getPageCount(), list = [...new Set(range(o.pages, total))], pick = new Map(list.map((p, k) => [p, k < n ? k : o.rest === "last" ? n - 1 : o.rest === "loop" ? k % n : -1])), ps = doc.getPages();
+  dress(root) { overlay.head = null; import("./letterhead.js").then((m) => { overlay.head = m.letterhead(root); overlay.head.open(overlay.now || []); }).catch((e) => console.warn(e)); },
+  onopen(files) { overlay.now = files; overlay.head?.open(files); },
+  ask: () => overlay.head?.ask(),
+  /** Text that still runs into the letterhead is named in the result of each file, with a way to move it. */
+  after(done, again) {
+    const l = done.map((d) => ({ d, ...overlay.hits.get(d.file) })).filter((x) => x.pages); if (!l.length || !overlay.into) return {};
+    return { html: overlay.into(l, done.length === 1, async (d) => { d.opts = { ...d.opts, room: true }; d.r = await overlay.run({ file: d.file, opts: d.opts, progress() {} }); again(); }) };
+  },
+  async paint(doc, { opts: o, total, index, file, preview }) {
+    if (!o.pdf) throw new UserError("Choose the letterhead or background first.");
+    const lay = await openLay(o.pdf), src = await openLib(lay.bytes), n = src.getPageCount(), list = [...new Set(range(o.pages, total))], pick = new Map(list.map((p, k) => [p, layPage(o, n, k)])), ps = doc.getPages();
+    const lh = o.room || (!preview && file) ? await import("./letterhead.js") : null, moved = o.room ? await lh.room(file, lay, o, ps.map((_, i) => index(i))) : new Map();
+    if (!preview && file) { overlay.hits.delete(file); overlay.into = lh.ranInto; if (!o.room) { const x = await lh.room(file, lay, o, seq(0, Math.min(ps.length, 40))); if (x.size) overlay.hits.set(file, { pages: [...x.keys()], down: [...x.values()].some((y) => y.head) }); } }
+    for (const [i, p] of ps.entries()) { const m = moved.get(index(i)); if (m) shift(doc, p, m); }
     const need = [...new Set(ps.map((_, i) => pick.get(index(i)) ?? -1))].filter((x) => x >= 0), fs = need.length ? await asForms(doc, src, need) : [], f = new Map(fs.map((x, i) => [need[i], x]));
-    for (const [i, p] of ps.entries()) { const x = f.get(pick.get(index(i))); if (x) await onPage(p, ({ w, h }) => { const s = o.fit === "fit" ? Math.min(w / x.w, h / x.h) : 1; put(p, x, [s, 0, 0, s, (w - x.w * s) / 2, (h - x.h * s) / 2], { opacity: o.op / 100, name: "Ov" }); }, o.layer === "under"); }
+    for (const [i, p] of ps.entries()) { const x = f.get(pick.get(index(i))); if (x) await onPage(p, ({ w, h }) => { const q = layAt(o, x, w, h, lay.pic); put(p, x, [q.s, 0, 0, q.s, q.x, q.y], { opacity: o.op / 100, clear: o.layer === "clear", name: "Ov" }); }, o.layer === "under"); }
+    if (moved.size) return `The text on ${moved.size === 1 ? `page ${[...moved.keys()][0] + 1}` : plural(moved.size, "page")} was moved, or made smaller where there was no room, to keep clear of the letterhead.`;
   },
 });
+overlay.hits = new WeakMap(); // file -> where its text still runs into the letterhead
 const qr = live({
   action: "Add QR code", tag: "qr",
   opts: [
@@ -820,7 +964,7 @@ const qr = live({
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (c.isDark(y, x)) { let e = x; while (e < n && c.isDark(y, e)) e++; op.push(P.rectangle((x + 4) * u, W - (y + 5) * u, (e - x) * u, u * 1.01)); x = e; }
       pg.pushOperators(...op, P.fill());
     });
-    for (const [i, p] of doc.getPages().entries()) if (on.has(index(i))) await onPage(p, async ({ w, h }) => { const th = lab ? ls * 1.5 : 0, q = corner(o.pos, w, h, W, W + th, (o.margin ?? 10) * MM); put(p, f, [1, 0, 0, 1, q.x, q.y + th], { name: "Qr" }); if (lab) { const t = { size: ls, color: o.color }; await st.line(p, lab, t, q.x + (W - (await measure(doc, lab, t))) / 2, q.y + ls * 0.4); } });
+    for (const [i, p] of doc.getPages().entries()) if (on.has(index(i))) await onPage(p, async ({ w, h }) => { const th = lab ? ls * 1.5 : 0; if (W > w || W + th > h) throw new UserError(`The code is larger than page ${index(i) + 1}. Choose a smaller size, so that it can be scanned.`); const q = corner(o.pos, w, h, W, W + th, (o.margin ?? 10) * MM); put(p, f, [1, 0, 0, 1, q.x, q.y + th], { name: "Qr" }); if (lab) { const t = { size: ls, color: o.color }; await st.line(p, lab, t, q.x + (W - (await measure(doc, lab, t))) / 2, q.y + ls * 0.4); } });
   },
 });
 
@@ -844,7 +988,7 @@ export async function findHeadings(bytes, progress) {
 const flat = (t, level = 0) => t.flatMap((b) => [{ ...b, level }, ...flat(b.kids, level + 1)]);
 export const nest = (list) => { const root = [], st = [{ level: -1, kids: root }]; for (const b of list) { const n = { ...b, kids: [] }; while (st[st.length - 1].level >= b.level) st.pop(); st[st.length - 1].kids.push(n); st.push(n); } return root; };
 function marksMount(root) {
-  let file, list = []; const m = meter(), res = el("div.plate.out", { hidden: true }), name = el("p.small"), ol = el("ol.bm"), none = el("p.small", {}, "No bookmarks yet. Add one, or make them from the headings.");
+  let file, list = []; const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), name = el("p.small"), ol = el("ol.bm"), none = el("p.small", {}, "No bookmarks yet. Add one, or make them from the headings.");
   const b = (label, t, on, dis) => el("button.ib", { type: "button", "aria-label": label, disabled: !!dis, onclick: on }, t);
   const end = (i) => { let j = i + 1; while (j < list.length && list[j].level > list[i].level) j++; return j; };
   const shift = (i, d) => { for (let j = i, e = end(i); j < e; j++) list[j].level += d; draw(i); };
@@ -875,12 +1019,12 @@ function marksMount(root) {
       if ($("[aria-invalid]", ol)) throw new UserError(`Some page numbers are not between 1 and ${file.pages}.`);
       m.set(0.3, "Saving"); gc.P = await L.lib(); const d = await openLib(file.bytes);
       writeOutline(d, nest(list.map((x) => ({ ...x, title: x.title.trim() || "Untitled" })))); const by = await savePdf(d); m.done();
-      results(res, [out(`${stem(file.name)}-bookmarks.pdf`, by)], { note: list.length ? `${plural(list.length, "bookmark")} saved. They show in the side panel of a PDF reader.` : "All bookmarks were removed." });
+      results(res, [out(`${stem(file.name)}-bookmarks.pdf`, by)], { note: list.length ? `${plural(list.length, "bookmark")} in the new file. They show in the side panel of a PDF reader.` : "All bookmarks were removed." });
     } catch (e) { m.fail(e); }
-  } }, "Save bookmarks");
-  const s2 = el("section.step", { hidden: true }, el("h2", {}, "2. Bookmarks"), el("div.tools", {}, add, auto, wipe), none, ol, el("p.acts", {}, go));
-  const dz = dropzone({ onfiles: async ([f]) => { file = f; res.hidden = true; m.done(); name.textContent = `${f.name}, ${size(f.size)}, ${plural(f.pages, "page")}`; try { gc.P = await L.lib(); list = flat(readOutline(await openLib(f.bytes))); s2.hidden = false; draw(); } catch (e) { m.fail(e); } } });
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your file"), dz.box, name), s2, m.box), res);
+  } }, "Make PDF with bookmarks");
+  const s2 = el("section.step", { hidden: true }, el("h2", {}, "2. Bookmarks"), el("div.tools", {}, add, auto, wipe), none, ol), bar = el("section.step.run", { hidden: true }, el("p.acts", {}, go), m.box);
+  const dz = dropzone({ onfiles: async ([f]) => { file = f; res.hidden = true; m.done(); name.textContent = `${f.name}, ${size(f.size)}, ${plural(f.pages, "page")}`; try { gc.P = await L.lib(); const l = flat(readOutline(await openLib(f.bytes))); if (file !== f) return; list = l; go.hidden = s2.hidden = bar.hidden = false; draw(); } catch (e) { go.hidden = s2.hidden; bar.hidden = false; m.fail(e); } } });
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your file"), dz.box, name), s2, bar), res);
   return { take: dz.take };
 }
 
@@ -890,17 +1034,17 @@ const xmp = (v) => { const alt = (t, x) => (x ? `<dc:${t}><rdf:Alt><rdf:li xml:l
 const local = (d) => (d && !isNaN(d) ? new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16) : "");
 export function readInfo(doc) { const g = (k, v = "") => { try { return doc[k]() || v; } catch { return v; } }; return { Title: g("getTitle"), Author: g("getAuthor"), Subject: g("getSubject"), Keywords: g("getKeywords"), Creator: g("getCreator"), Producer: g("getProducer"), CreationDate: g("getCreationDate", null), ModDate: g("getModificationDate", null) }; }
 /** Save without adding our own name. */
-export async function saveBare(doc) { gc.P = await L.lib(); await doc.flush(); gc(doc); return doc.save({ useObjectStreams: true, updateFieldAppearances: false, addDefaultPage: false }); }
+export async function saveBare(doc) { gc.P = await L.lib(); await doc.flush(); doc.beforeSave?.(); gc(doc); return doc.save({ useObjectStreams: true, updateFieldAppearances: false, addDefaultPage: false }); }
 let seenFile;
 const metadata = {
-  multi: false, action: "Save details",
+  multi: false, action: "Make PDF with these details",
   opts: [
     { id: "clear", label: "Clear everything", hint: "Removes all of these details, including hidden XMP data.", type: "check" },
     ...[["Title", "Title"], ["Author", "Author"], ["Subject", "Subject"], ["Keywords", "Keywords", "Separate them with commas."], ["Creator", "Made with"]].map(([id, label, hint]) => ({ id, label, hint, type: "text", show: (o) => !o.clear })),
     { id: "CreationDate", label: "Created", type: "datetime-local", wide: true, show: (o) => !o.clear }, { id: "ModDate", label: "Changed", type: "datetime-local", wide: true, show: (o) => !o.clear },
     { id: "xmp", label: "Hidden XMP copy of these details", type: "select", options: [["sync", "Write it again to match"], ["drop", "Remove it"]], show: (o) => !o.clear },
   ],
-  async onfiles(files, f) { const x = files[0]; if (!x || seenFile === x) return; seenFile = x; try { const v = readInfo(await openLib(x.bytes)); for (const k in v) if (k !== "Producer") f.set(k, v[k] instanceof Date || v[k] === null ? local(v[k]) : v[k]); f.set("clear", false); } catch (e) { console.warn(e); } },
+  async onfiles(files, f) { const x = files[0]; if (!x || seenFile === x) return; seenFile = x; try { const v = readInfo(await openLib(x.bytes)); if (seenFile !== x) return; for (const k in v) if (k !== "Producer") f.set(k, v[k] instanceof Date || v[k] === null ? local(v[k]) : v[k]); f.set("clear", false); } catch (e) { console.warn(e); } },
   async run({ file, opts: o }) {
     const P = (gc.P = await L.lib()), N = P.PDFName.of, d = await openLib(file.bytes), C = d.context, was = readInfo(d), info = C.obj({}), v = {}; C.trailerInfo.Info = C.register(info);
     const hadX = d.catalog.has(N("Metadata")); d.catalog.delete(N("Metadata"));
@@ -911,7 +1055,7 @@ const metadata = {
       if (o.xmp === "sync" && Object.keys(v).length) d.catalog.set(N("Metadata"), C.register(C.stream(new TextEncoder().encode(xmp(v)), { Type: "Metadata", Subtype: "XML" })));
     }
     const show = (x) => (x instanceof Date ? x.toLocaleString("en-IN") : x || "empty"), names = { Title: "Title", Author: "Author", Subject: "Subject", Keywords: "Keywords", Creator: "Made with", Producer: "PDF software", CreationDate: "Created", ModDate: "Changed" };
-    return { outs: [out(`${stem(file.name)}${o.clear ? "-clean" : "-details"}.pdf`, await saveBare(d))], note: o.clear ? `Details removed${hadX ? ", with the hidden XMP copy" : ""}. Text on the pages is not changed.` : "", html: el("table.t", {}, el("thead", {}, el("tr", {}, ["Detail", "Before", "Now"].map((t) => el("th", { scope: "col" }, t)))), el("tbody", {}, Object.keys(names).map((k) => el("tr", {}, el("td", {}, names[k]), el("td", {}, show(was[k])), el("td", {}, show(v[k])))))) };
+    return { outs: [out(`${stem(file.name)}${o.clear ? "-clean" : "-details"}.pdf`, await saveBare(d))], note: o.clear ? `Details removed${hadX ? ", with the hidden XMP copy" : ""}. Text on the pages is not changed.` : "", html: el("table.t.was-t", {}, el("thead", {}, el("tr", {}, ["Detail", "Before", "Now"].map((t) => el("th", { scope: "col" }, t)))), el("tbody", {}, Object.keys(names).map((k) => el("tr", {}, el("td", {}, names[k]), el("td", {}, show(was[k])), el("td", {}, show(v[k])))))) };
   },
 };
 

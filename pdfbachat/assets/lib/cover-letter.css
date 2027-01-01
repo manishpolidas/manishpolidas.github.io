@@ -1,0 +1,8 @@
+/* Cover letter, the second view of the resume builder. The two columns and preview card come from certificates (.ct-), the letter box from form letters (.fl-). */
+.cl-tabs{display:flex;gap:8px;margin:16px 0 14px;scroll-margin-top:12px}.cl-tabs a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:1.5px solid var(--rule);border-radius:var(--br);background:var(--face);color:var(--ink);font-weight:700;text-decoration:none}.cl-tabs a[aria-current]{background:var(--sun);border-color:var(--sun);color:var(--onSun)}
+.cl-lang{margin:14px 0 0;font-weight:600}.cl-work .ct-a .step+.step,.cl-work .ct-words{margin-top:14px}
+.cl-pts>div{margin:14px 0 0}.cl-pts b{display:block;font-size:15px;color:var(--muted);overflow-wrap:anywhere}.cl-pts>.btn{margin-top:12px}
+.cl-pt{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:9px 0;border-bottom:1px solid var(--hair);cursor:pointer;line-height:1.4}.cl-pt span{min-width:0;overflow-wrap:anywhere}.cl-pt input{flex:none;width:24px;height:24px;margin:0}.cl-pt:has(:disabled){color:var(--muted);cursor:default}
+.cl-own{margin-top:16px}.cl-own label{display:block;font-weight:600;margin-bottom:6px}.cl-own>div{display:flex;gap:8px}.cl-own input{flex:1;min-width:0}.cl-own .btn{flex:none}
+.cl-stale p{margin:0;overflow-wrap:anywhere}.cl-stale .acts{margin:8px 0 2px}.cl-work .fl-said{padding:6px 12px;background:var(--bg);border-radius:var(--br);overflow-wrap:anywhere}.cl-work .fl-said .lnk{min-height:44px;margin-inline-start:6px;color:var(--acc)}.cl-work .ct-side>.small{margin-top:12px}
+@media(max-width:640px){.cl-tabs a{flex:1;padding:0 10px}.cl-paper{padding:8px}}

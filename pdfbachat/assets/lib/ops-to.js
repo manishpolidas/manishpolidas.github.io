@@ -1,7 +1,7 @@
 // Tools that turn other files into PDF.
-import { L, el, esc, out, stem, plural, tick, loadImage, canvasOf, toBytes, savePdf, UserError, FAM } from "./core.js";
-import { fields, dropzone, meter, results } from "./ui.js";
-import { htmlToPdf, addHtml, addFooter, finish, newDoc, sealed, DOC_CSS, SIZES, pageOpts, pageOf, jpegTurn, turnMatrix, embedCanvas } from "./html2pdf.js";
+import { L, $, el, esc, out, stem, plural, tick, loadImage, canvasOf, toBytes, savePdf, UserError, FAM } from "./core.js";
+import { fields, dropzone, meter, results, runner, beside } from "./ui.js";
+import { htmlToPdf, addHtml, addFooter, finish, newDoc, sealed, byScripts, DOC_CSS, SIZES, pageOpts, pageOf, jpegTurn, turnMatrix, embedCanvas } from "./html2pdf.js";
 import create from "./create.js";
 
 const office = () => import("./office-in.js");
@@ -14,8 +14,8 @@ async function save(doc, footer, margin) { await finish(doc); if (footer) await 
 async function pictures(f, small) {
   const b = f.bytes, P = await L.lib(), shrink = async (im, w, h, clear) => { const k = small ? Math.min(1, 2000 / Math.max(w, h)) : 1, c = canvasOf(im, w * k, h * k, clear ? undefined : "#fff"); return { w, h, embed: async (d) => (clear ? { ref: embedCanvas(d, P, c) } : d.embedJpg(await toBytes(c, "image/jpeg", small ? 0.8 : 0.93))) }; };
   if ((b[0] === 0x49 && b[1] === 0x49 && b[2] === 42) || (b[0] === 0x4d && b[1] === 0x4d && b[3] === 42)) {
-    const res = [];
-    for (const t of await (await import("./tiff.js")).decodeTiff(b, f.name)) { const p = await shrink(t.canvas, t.width, t.height, t.plain); res.push({ ...p, ...(t.turn > 4 && { w: t.height, h: t.width }), turn: t.turn, dpi: t.dpi }); await tick(); }
+    const res = [], l = await (await import("./tiff.js")).decodeTiff(b, f.name), x = l.lost, n = x.length; res.note = [n && `${n === 1 ? `Page ${x[0]}` : n > 8 ? `${n} pages` : `Pages ${x.join(", ")}`} of “${f.name}” could not be read and ${n === 1 ? "is" : "are"} missing here.`, l.cut && `“${f.name}” is damaged, so pages after the last one here may be missing.`].filter(Boolean).join(" ");
+    for (const t of l) { const p = await shrink(t.canvas, t.width, t.height, t.plain); res.push({ ...p, ...(t.turn > 4 && { w: t.height, h: t.width }), turn: t.turn, dpi: t.dpi }); await tick(); }
     return res;
   }
   if (!small && b[0] === 0xff && b[1] === 0xd8) {
@@ -27,13 +27,14 @@ async function pictures(f, small) {
   try { im = await loadImage(new Blob([b], { type: svg ? "image/svg+xml" : f.type || "" })); } catch { throw new UserError(/\.hei[cf]$/i.test(f.name) ? `This browser cannot read the HEIC photo “${f.name}”. Open this page in Safari, or save the photo as JPG first.` : `This browser cannot read “${f.name}”.`); }
   let w = im.naturalWidth || 800, h = im.naturalHeight || 600; const jpg = b[0] === 0xff && b[1] === 0xd8;
   if (svg) { const k = 2400 / Math.max(w, h), p = await shrink(canvasOf(im, w * k, h * k), Math.round(w * k), Math.round(h * k), true); return [{ ...p, w, h }]; }
-  if (!small && b[0] === 0x89 && b[1] === 0x50) return [{ w, h, embed: async (d) => { try { const p = await d.embedPng(b); await p.embed(); return p; } catch { return { ref: embedCanvas(d, P, canvasOf(im)) }; } } }];
+  if (!small && b[0] === 0x89 && b[1] === 0x50) return [{ w, h, embed: async (d) => { try { const q = await (await import("./png-pdf.js")).embedPng(d, P, b); if (q) return q; } catch (e) { console.warn(e); } try { const p = await d.embedPng(b); await p.embed(); return p; } catch { return { ref: embedCanvas(d, P, canvasOf(im)) }; } } }];
   let clear = false; if (!jpg) { const c = canvasOf(im, Math.min(w, 200), Math.min(h, 200)), d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) { clear = true; break; } }
   return [await shrink(im, w, h, clear || (!small && /gif|bmp/.test(f.type)))];
 }
+const bytesOf = async (f) => { try { return new Uint8Array(await f.file.arrayBuffer()); } catch (e) { if (/NotReadable|NotFound/.test(e?.name)) throw new UserError(`“${f.name}” could not be read. If it was moved or changed, add it again.`); throw e; } };
 const GRID = { 1: [1, 1], 2: [1, 2], 4: [2, 2], 6: [2, 3], 9: [3, 3] };
 const imageToPdf = {
-  accept: "image/*,.jpg,.jpeg,.jfif,.png,.webp,.gif,.bmp,.avif,.svg,.tif,.tiff,.heic,.heif", order: true, action: "Make PDF",
+  accept: "image/*,.jpg,.jpeg,.jfif,.png,.webp,.gif,.bmp,.avif,.svg,.tif,.tiff,.heic,.heif", action: "Make PDF", raw: true, // the photos stay on the device until it is their turn: a hundred of them do not fit in the memory of a phone
   opts: [
     { id: "size", label: "Page size", type: "select", options: [["fit", "Same shape as the picture"], ["a4", "A4"], ["letter", "Letter"], ["a3", "A3"], ["a5", "A5"], ["legal", "Legal"]] },
     { id: "orient", label: "Page direction", type: "select", options: [["auto", "Automatic"], ["portrait", "Portrait"], ["landscape", "Landscape"]], show: (o) => o.size !== "fit" },
@@ -42,8 +43,9 @@ const imageToPdf = {
     { id: "quality", label: "Picture quality", hint: "JPG files keep their exact data unless you pick smaller", type: "select", options: [["keep", "Original"], ["small", "Smaller file"]] },
     { id: "each", label: "A separate PDF for each picture", type: "check" },
   ],
+  async mount(root, tool) { return runner(root, { ...imageToPdf, shelf: (await import("./photo-grid.js")).photos }, tool); },
   async run({ files, opts: o, progress }) {
-    const outs = [], per = o.size === "fit" ? 1 : +o.per || 1, [gx, gy] = GRID[per], m = ((o.margin || 0) * 72) / 25.4, P = await L.lib(); let doc = null, cell = 0, page, n = 0;
+    const outs = [], notes = [], per = o.size === "fit" ? 1 : +o.per || 1, [gx, gy] = GRID[per], m = ((o.margin || 0) * 72) / 25.4, P = await L.lib(); let doc = null, cell = 0, page, n = 0;
     const start = (t) => newDoc(t), put = async (p) => {
       const pic = await p.embed(doc), landscapeCells = o.orient === "landscape" || (o.orient === "auto" && per === 1 && p.w > p.h);
       if (cell % per === 0) {
@@ -56,12 +58,12 @@ const imageToPdf = {
     };
     for (const [i, f] of files.entries()) {
       progress(i / files.length, `Adding ${f.name}`); await tick();
-      const ps = await pictures(f, o.quality === "small"); if (!doc || o.each) { doc = await start(stem(f.name)); cell = 0; }
+      const ps = await pictures(f.bytes ? f : { ...f, bytes: await bytesOf(f) }, o.quality === "small"); if (ps.note) notes.push(ps.note); if (!doc || o.each) { doc = await start(stem(f.name)); cell = 0; }
       for (const p of ps) await put(p);
       if (o.each) outs.push(out(pdfName(f.name), await savePdf(doc)));
     }
     if (!o.each) { progress(0.95, "Saving"); outs.push(out(files.length > 1 ? stem(files[0].name) + ` and ${files.length - 1} more.pdf` : pdfName(files[0].name), await savePdf(doc), { note: plural(n, "picture") })); }
-    return outs;
+    return notes.length ? { outs, note: notes.join(" ") } : outs;
   },
 };
 
@@ -105,7 +107,7 @@ const excelToPdf = {
         const room = usable(pg), scale = o.fit === "full" ? 1 : Math.min(1, Math.max(0.3, room / (s.width + 2))); if (o.fit !== "full" && s.width * 0.45 > room) tiny = true;
         for (const [k, b] of s.html({ grid: o.grid, repeat: o.repeat, wrap: o.wrap, max: room / scale + 1 }).entries()) await addHtml(doc, (o.names && !k ? `<p style="font:bold 12pt Arial;margin:0 0 6pt">${esc(s.name)}</p>` : "") + b.html, { ...pg, footer: null, scale, progress: (p, t) => progress((i + p) / list.length, `${s.name}: ${t}`) });
       }
-      return { outs: [out(pdfName(file.name), await save(doc, pg.footer, pg.margin))], note: [left(d.missing), tiny && "Some sheets are very wide, so their text is small. Pick a larger page or “Keep size, use more pages”."].filter(Boolean).join(" ") };
+      return { outs: [out(pdfName(file.name), await save(doc, pg.footer, pg.margin))], note: [left(d.missing), d.dry && `${plural(d.dry, "formula")} in this file ${d.dry === 1 ? "has" : "have"} no saved result, so ${d.dry === 1 ? "that cell is" : "those cells are"} empty here. Open the file in Excel or another spreadsheet program, save it, and try again.`, tiny && "Some sheets are very wide, so their text is small. Pick a larger page or “Keep size, use more pages”."].filter(Boolean).join(" ") };
     } finally { d.free(); }
   },
 };
@@ -120,9 +122,9 @@ const csvToPdf = {
     const n = rows.reduce((a, r) => Math.max(a, r.length), 0), body = o.head && rows.length > 1 ? rows.slice(1) : rows, num = Array.from({ length: n }, (_, c) => { const v = body.map((r) => r[c]).filter((x) => x?.trim()); return v.length > 0 && v.filter(isNumber).length > v.length * 0.8; });
     const need = Array.from({ length: n }, (_, c) => Math.min(40, rows.slice(0, 500).reduce((a, r) => Math.max(a, (r[c] || "").length), 2))).reduce((a, b) => a + b + 2.5, 0) * o.font * 0.5;
     let pg = pageOf({ ...o, orient: "portrait" }); pg = pageOf(o, { landscape: need > usable(pg) * 0.75 * 1.05 });
-    const cell = (r, c, t) => { const v = r[c] ?? ""; return `<${t}${num[c] ? ' class="n"' : /\S{28}/.test(v) ? ' class="b"' : ""}>${esc(v).replace(/\n/g, "<br>")}</${t}>`; }, line = (r, t) => "<tr>" + Array.from({ length: n }, (_, c) => cell(r, c, t)).join("") + "</tr>";
+    const cell = (r, c, t) => { const v = r[c] ?? ""; return `<${t}${num[c] ? ' class="n"' : /\S{28}/.test(v) ? ' class="b"' : ""} dir="auto">${esc(v).replace(/\n/g, "<br>")}</${t}>`; }, line = (r, t) => "<tr>" + Array.from({ length: n }, (_, c) => cell(r, c, t)).join("") + "</tr>";
     const html = `<table>${o.head && rows.length > 1 ? `<thead>${line(rows[0], "th")}</thead>` : ""}<tbody>${body.map((r) => line(r, "td")).join("")}</tbody></table>`;
-    const css = `body{font:${o.font}pt/1.3 ${FAM.sans[4]}}table{border-collapse:collapse;min-width:50%}td,th{border:.75px solid #aaa;padding:3px 6px;text-align:left;vertical-align:top}th{background:#ece8de}.n{text-align:right;white-space:nowrap}.b{overflow-wrap:anywhere;min-width:12em}tbody tr:nth-child(even) td{background:#f8f7f3}`;
+    const css = `body{font:${o.font}pt/1.3 ${FAM.sans[4]}}table{border-collapse:collapse;min-width:50%}td,th{border:.75px solid #aaa;padding:3px 6px;text-align:start;vertical-align:top}th{background:#ece8de}.n{text-align:right;white-space:nowrap}.b{overflow-wrap:anywhere;min-width:12em}tbody tr:nth-child(even) td{background:#f8f7f3}`;
     return { outs: [out(pdfName(file.name), await htmlToPdf(html, { ...pg, css, title: stem(file.name), progress }), { note: `${plural(body.length, "row")}, ${plural(n, "column")}` })] };
   },
 };
@@ -184,10 +186,10 @@ const paste = (o) => ({ mount(root, tool) {
   let many = [], name = "", timer;
   const area = el("textarea", { rows: "12", placeholder: o.placeholder, "aria-label": o.label, spellcheck: !o.mono, style: o.mono ? "font-family:ui-monospace,Consolas,monospace;font-size:14px" : "" }), info = el("p.small", { role: "status" }), clear = el("button.lnk", { type: "button", onclick: () => { many = []; name = ""; area.value = ""; draw(); } }, "Clear");
   const view = o.preview && el("iframe", { sandbox: "", title: "Preview", style: "width:100%;height:420px;border:1px solid var(--rule);background:#fff;margin-top:14px" });
-  const f = fields(o.opts, () => draw()), m = meter(), res = el("div.plate.out", { hidden: true }), go = el("button.btn", { type: "button", onclick: run }, "Make PDF");
-  const dz = dropzone({ accept: o.accept, multi: true, small: true, label: "Open files", onfiles: async (fs) => { const { decode } = await office(); const t = fs.map((x) => ({ name: x.name, text: decode(x.bytes) })); if (t.length === 1) { many = []; name = t[0].name; area.value = t[0].text; } else many = t; draw(); } });
+  const f = fields(o.opts, () => draw()), m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), go = el("button.btn", { type: "button", onclick: run }, "Make PDF");
+  const dz = dropzone({ accept: o.accept, multi: true, small: true, label: "Open files", onfiles: async (fs) => { const { decode } = await office(); const all = fs.map((x) => ({ name: x.name, text: decode(x.bytes) })), t = all.filter((x) => x.text.trim()), no = all.filter((x) => !x.text.trim()); if (no.length) { dz.err.textContent = no.map((x) => `“${x.name}” is empty.`).join(" "); dz.err.hidden = false; } if (!t.length) return; if (t.length === 1) { many = []; name = t[0].name; area.value = t[0].text; } else many = t; draw(); } });
   area.addEventListener("input", () => draw()); area.addEventListener("paste", (e) => e.stopPropagation());
-  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. " + o.label), o.note && el("p.small", {}, o.note), dz.box, el("div", { style: "margin-top:12px" }, area), el("p.acts", { style: "align-items:center;margin-top:4px" }, info, clear)), el("section.step", {}, el("h2", {}, "2. Options"), f.box), view && el("section.step", {}, el("h2", {}, "Preview"), view), el("section.step.run", {}, el("p.acts", {}, go), m.box)), res);
+  root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. " + o.label), o.note && el("p.small", {}, o.note), dz.box, el("div", { style: "margin-top:12px" }, area), el("p.acts", { style: "align-items:center;margin-top:4px" }, info, clear)), el("section.step", {}, el("h2", {}, "2. Options"), f.box), el("section.step.run", {}, el("p.acts", {}, go), m.box)), res); if (view) beside($(".work", root), el("section.step.pv-at", {}, el("h2", {}, "Preview"), view));
   function draw() {
     area.hidden = many.length > 0; go.disabled = !many.length && !area.value.trim(); clear.hidden = go.disabled; res.hidden = true;
     info.textContent = many.length ? `${plural(many.length, "file")}: ${many.map((x) => x.name).join(", ")}` : name || (area.value.trim() ? plural(area.value.trim().split(/\s+/).length, "word") : "");
@@ -196,9 +198,10 @@ const paste = (o) => ({ mount(root, tool) {
   async function run() {
     go.disabled = true; res.hidden = true; m.set(0.02, "Working…");
     try {
-      const list = many.length ? many : [{ name: name || o.name, text: area.value }], outs = []; let miss = 0;
-      for (const [i, x] of list.entries()) { const r = await o.make(x.text, f.val), stats = {}, pg = pageOf(f.val); outs.push(out(pdfName(x.name), await htmlToPdf(r.html, { ...pg, css: r.css, width: r.width, title: r.title || stem(x.name), stats, progress: (p, t) => m.set((i + p) / list.length, t) }))); miss += stats.missing || 0; }
-      m.done(); results(res, outs, { note: miss ? `${plural(miss, "picture")} left out: only pictures stored inside the file can be used, because this page never fetches from other sites.` : "", zip: tool.id });
+      const list = many.length ? many : [{ name: name || o.name, text: area.value }], outs = [], bare = []; let miss = 0;
+      for (const [i, x] of list.entries()) { if (o.bare?.(x.text)) { bare.push(`“${x.name}”`); continue; } const r = await o.make(x.text, f.val), stats = {}, pg = pageOf(f.val); outs.push(out(pdfName(x.name), await htmlToPdf(r.html, { ...pg, css: r.css, width: r.width, title: r.title || stem(x.name), stats, progress: (p, t) => m.set((i + p) / list.length, t) }))); miss += stats.missing || 0; }
+      const none = bare.length && `${bare.join(", ")} ${bare.length === 1 ? "has" : "have"} no words or pictures until scripts run, and scripts are not run here, so no PDF was made of ${bare.length === 1 ? "it" : "them"}. Open the page in your browser and print it to PDF there.`; if (!outs.length) throw new UserError(none);
+      m.done(); results(res, outs, { note: [none, miss && `${plural(miss, "picture")} left out: only pictures stored inside the file can be used, because this page never fetches from other sites.`].filter(Boolean).join(" "), zip: tool.id });
     } catch (e) { m.fail(e); }
     go.disabled = false;
   }
@@ -209,7 +212,7 @@ const htmlTool = paste({
   accept: ".html,.htm,.xhtml", name: "page.html", label: "Your HTML", mono: true, placeholder: "<h1>Hello</h1>\n<p>Paste HTML and CSS here, or open a file.</p>", preview: true,
   note: "Web addresses do not work here: browsers do not let one site read another. Save the page as an HTML file first, or paste its code. Scripts are not run, and only pictures stored inside the file show up.",
   opts: [{ id: "layout", label: "Layout width", hint: "Wider fits more on a page, with smaller text", type: "select", options: [["", "Page width"], ["800", "Tablet, 800 px"], ["1200", "Desktop, 1200 px"]] }, ...pageOpts({ margin: "narrow" })],
-  make: (t, v) => ({ html: t, css: "body{line-height:1.4}", width: +v.layout || undefined, title: new DOMParser().parseFromString(t, "text/html").title.trim() }),
+  bare: byScripts, make: (t, v) => ({ html: t, css: "body{line-height:1.4}", width: +v.layout || undefined, title: new DOMParser().parseFromString(t, "text/html").title.trim() }),
 });
 const markdownTool = paste({
   accept: ".md,.markdown,.mdown,.txt", name: "document.md", label: "Your Markdown", mono: true, placeholder: "# Title\n\nWrite **Markdown** here. Lists, tables, code and task lists work.", preview: true,
@@ -221,7 +224,7 @@ const textTool = paste({
   opts: [{ id: "font", label: "Font", type: "select", options: [["sans", "Sans"], ["serif", "Serif"], ["mono", "Fixed width, for code"]] }, ptSize(11), { id: "lines", label: "Line numbers", type: "check" }, ...pageOpts()],
   make(t, v) {
     const ls = t.replace(/\r\n?/g, "\n").replace(/\f/g, "\n").replace(/\n+$/, "").split("\n"), w = String(ls.length).length, code = v.font === "mono";
-    return { html: ls.map((l, i) => `<div>${v.lines ? `<b>${i + 1}</b>` : ""}${esc(l) || (v.lines ? "" : "<br>")}</div>`).join(""), css: `body{font:${v.pt}pt/${code ? 1.35 : 1.45} ${FAM[v.font][4]};color:#111}div{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;min-height:1.35em;${v.lines ? `position:relative;padding-left:${w * 0.62 + 1.2}em` : ""}}b{position:absolute;left:0;width:${w * 0.62}em;text-align:right;color:#888;font-weight:normal}` };
+    return { html: ls.map((l, i) => `<div dir="auto">${v.lines ? `<b>${i + 1}</b>` : ""}${esc(l) || (v.lines ? "" : "<br>")}</div>`).join(""), css: `body{font:${v.pt}pt/${code ? 1.35 : 1.45} ${FAM[v.font][4]};color:#111}div{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;min-height:1.35em;${v.lines ? `position:relative;padding-left:${w * 0.62 + 1.2}em` : ""}}b{position:absolute;left:0;width:${w * 0.62}em;text-align:right;color:#888;font-weight:normal}` };
   },
 });
 

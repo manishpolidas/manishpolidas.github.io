@@ -1,5 +1,5 @@
 // TIFF reader written for this site from the TIFF 6.0 and ITU-T T.4 / T.6 specifications.
-import { UserError, loadImage, tick } from "./core.js";
+import { UserError, emptyCanvas, loadImage, tick } from "./core.js";
 
 const WHITE = "00110101 000111 0111 1000 1011 1100 1110 1111 10011 10100 00111 01000 001000 000011 110100 110101 101010 101011 0100111 0001100 0001000 0010111 0000011 0000100 0101000 0101011 0010011 0100100 0011000 00000010 00000011 00011010 00011011 00010010 00010011 00010100 00010101 00010110 00010111 00101000 00101001 00101010 00101011 00101100 00101101 00000100 00000101 00001010 00001011 01010010 01010011 01010100 01010101 00100100 00100101 01011000 01011001 01011010 01011011 01001010 01001011 00110010 00110011 00110100 11011 10010 010111 0110111 00110110 00110111 01100100 01100101 01101000 01100111 011001100 011001101 011010010 011010011 011010100 011010101 011010110 011010111 011011000 011011001 011011010 011011011 010011000 010011001 010011010 011000 010011011";
 const BLACK = "0000110111 010 11 10 011 0011 0010 00011 000101 000100 0000100 0000101 0000111 00000100 00000111 000011000 0000010111 0000011000 0000001000 00001100111 00001101000 00001101100 00000110111 00000101000 00000010111 00000011000 000011001010 000011001011 000011001100 000011001101 000001101000 000001101001 000001101010 000001101011 000011010010 000011010011 000011010100 000011010101 000011010110 000011010111 000001101100 000001101101 000011011010 000011011011 000001010100 000001010101 000001010110 000001010111 000001100100 000001100101 000001010010 000001010011 000000100100 000000110111 000000111000 000000100111 000000101000 000001011000 000001011001 000000101011 000000101100 000001011010 000001100110 000001100111 0000001111 000011001000 000011001001 000001011011 000000110011 000000110100 000000110101 0000001101100 0000001101101 0000001001010 0000001001011 0000001001100 0000001001101 0000001110010 0000001110011 0000001110100 0000001110101 0000001110110 0000001110111 0000001010010 0000001010011 0000001010100 0000001010101 0000001011010 0000001011011 0000001100100 0000001100101";
@@ -64,32 +64,33 @@ async function jpeg(src, shared, rgb) {
   if (shared) parts.push(shared.subarray(2, shared.length - 2)); parts.push(src.subarray(2)); return loadImage(new Blob(parts, { type: "image/jpeg" }));
 }
 const SIZE = [0, 1, 1, 2, 4, 8, 1, 1, 2, 4, 8, 4, 8];
-/** bytes -> [{canvas, width, height, turn, dpi, plain}], one for each page. */
+/** bytes -> [{canvas, width, height, turn, dpi, plain}], one for each page. .lost: numbers of the pages that could not be read, .cut: the list of pages ends in damage, so more may be missing. */
 export async function decodeTiff(bytes, name = "This picture") {
-  const le = bytes[0] === 0x49, v = new DataView(bytes.buffer, bytes.byteOffset, bytes.length), res = [], seen = new Set(); let at = v.getUint32(4, le), why = "";
+  const le = bytes[0] === 0x49, v = new DataView(bytes.buffer, bytes.byteOffset, bytes.length), res = [], seen = new Set(); let at = v.getUint32(4, le), why = "", no = 0; res.lost = [];
   while (at && at + 2 < bytes.length && !seen.has(at)) {
     seen.add(at); const n = v.getUint16(at, le), t = {};
     try {
       for (let i = 0; i < n; i++) { const e = at + 2 + i * 12, tag = v.getUint16(e, le), ty = v.getUint16(e + 2, le), c = v.getUint32(e + 4, le), z = SIZE[ty] || 1, o = c * z > 4 ? v.getUint32(e + 8, le) : e + 8; if (ty === 1 || ty === 7 || ty === 6) { t[tag] = bytes.subarray(o, o + c); continue; } if (ty === 2) continue; const a = (t[tag] = []); for (let k = 0; k < c; k++) { const q = o + k * z; a.push(ty === 3 ? v.getUint16(q, le) : ty === 4 ? v.getUint32(q, le) : ty === 5 ? v.getUint32(q, le) / (v.getUint32(q + 4, le) || 1) : ty === 8 ? v.getInt16(q, le) : ty === 9 ? v.getInt32(q, le) : 0); } }
       at = v.getUint32(at + 2 + n * 12, le);
-    } catch { break; }
-    if ((t[254]?.[0] || 0) & 1 && (res.length || at)) continue;
-    try { const p = await page(t); if (p) res.push(p); } catch (e) { console.warn(e); why = e.message; }
+    } catch { res.cut = true; break; }
+    if ((t[254]?.[0] || 0) & 1 && (res.length || at)) continue; no++;
+    try { const p = await page(t); if (p) res.push(p); else res.lost.push(no); } catch (e) { console.warn(e); why = e.message; res.lost.push(no); }
     await tick();
   }
+  if (at && at + 2 >= bytes.length) res.cut = true;
   if (!res.length) throw new UserError(`“${name}” ${why === "kind" ? "is stored in a way this tool cannot read" : "is a damaged TIFF"}. Save it as PNG or JPG and try again.`);
   return res;
 
   async function page(t) {
     const g = (k, d) => t[k]?.[0] ?? d, w = g(256), h = g(257), comp = g(259, 1), ph = g(262, 1), spp = g(277, 1), bps = g(258, 1), planar = g(284, 1) === 2 && spp > 1, pred = g(317, 1), tile = t[322]; if (!w || !h) return null;
     if (![1, 2, 3, 4, 5, 7, 8, 32946, 32773].includes(comp) || ![1, 2, 4, 8, 16].includes(bps) || ![0, 1, 2, 3, 5, 6].includes(ph) || g(339, 1) > 2 || (ph === 6 && comp !== 7)) throw new Error("kind");
-    const c = document.createElement("canvas"); c.width = w; c.height = h; const x2 = c.getContext("2d"); if (w * h > 268e6 || !x2) throw new Error("kind");
+    if (w * h > 268e6) throw new Error("kind"); const c = emptyCanvas(w, h), x2 = c.getContext("2d"), k = c.width / w, R = Math.round, lay = (im, x, y, W, H) => x2.drawImage(im, R(x * k), R(y * k), R((x + W) * k) - R(x * k), R((y + H) * k) - R(y * k)); // whole dots, so that no seam shows
     const bw = tile ? tile[0] : w, bh = tile ? g(323) : Math.min(h, g(278, h)), offs = t[324] || t[273], lens = t[325] || t[279] || [bytes.length - offs[0]], across = Math.ceil(w / bw), per = across * Math.ceil(h / bh), ch = planar ? 1 : spp, stride = Math.ceil((bw * bps * ch) / 8);
     for (let b = 0; b < per; b++) {
       const X = (b % across) * bw, Y = Math.floor(b / across) * bh, rows = tile ? bh : Math.min(bh, h - Y), planes = [];
       for (let s = 0; s < (planar ? spp : 1); s++) {
         const i = b + s * per; if (offs[i] == null) break; let d = bytes.subarray(offs[i], offs[i] + lens[i]);
-        if (comp === 7) { x2.drawImage(await jpeg(d, t[347], ph === 2 && spp === 3), X, Y); continue; }
+        if (comp === 7) { const im = await jpeg(d, t[347], ph === 2 && spp === 3); lay(im, X, Y, im.naturalWidth, im.naturalHeight); URL.revokeObjectURL(im.src); continue; }
         if (g(266, 1) === 2) d = d.map((q) => { q = ((q & 0xf0) >> 4) | ((q & 15) << 4); q = ((q & 0xcc) >> 2) | ((q & 0x33) << 2); return ((q & 0xaa) >> 1) | ((q & 0x55) << 1); });
         d = comp === 5 ? lzw(d) : comp === 8 || comp === 32946 ? await inflate(d) : comp === 32773 ? packBits(d, stride * rows) : comp >= 2 && comp <= 4 ? fax(d, bw, rows, comp, g(292, 0)) : d;
         if (pred === 2 && bps === 8) for (let y = 0; y < rows; y++) for (let k = y * stride + ch, z = Math.min(d.length, (y + 1) * stride); k < z; k++) d[k] += d[k - ch];
@@ -98,7 +99,7 @@ export async function decodeTiff(bytes, name = "This picture") {
         planes.push(d);
       }
       if (comp === 7) continue;
-      const im = new ImageData(bw, rows), o = im.data, max = (1 << Math.min(8, bps)) - 1, map = t[320], q = map && map.length / 3, wide = map && map.some((m) => m > 255) ? 257 : 1, alpha = t[338] && spp > (ph === 2 ? 3 : ph === 5 ? 4 : 1) ? (ph === 2 ? 3 : ph === 5 ? 4 : 1) : 0;
+      const im = new ImageData(bw, rows), o = im.data, max = (1 << Math.min(8, bps)) - 1, map = t[320], q = map && map.length / 3, wide = map && map.some((m) => m > 255) ? 257 : 1, alpha = (t[338]?.[0] === 1 || t[338]?.[0] === 2) && spp > (ph === 2 ? 3 : ph === 5 ? 4 : 1) ? (ph === 2 ? 3 : ph === 5 ? 4 : 1) : 0;
       const get = (x, y, s) => { const d = planes[planar ? s : 0], k = planar ? x : x * spp + s; if (!d) return 0; if (bps === 8) return d[y * stride + k]; if (bps === 16) return d[y * stride + k * 2 + (le ? 1 : 0)]; const bit = k * bps; return (d[y * stride + (bit >> 3)] >> (8 - bps - (bit & 7))) & max; };
       for (let y = 0, j = 0; y < rows; y++) for (let x = 0; x < bw; x++, j += 4) {
         let r, G, B, a = 255; const s0 = get(x, y, 0);
@@ -106,7 +107,7 @@ export async function decodeTiff(bytes, name = "This picture") {
         if (alpha) { a = (get(x, y, alpha) * 255) / max; if (t[338][0] === 1 && a) { r = (r * 255) / a; G = (G * 255) / a; B = (B * 255) / a; } }
         o[j] = r; o[j + 1] = G; o[j + 2] = B; o[j + 3] = a;
       }
-      x2.putImageData(im, X, Y); if (b % 16 === 15) await tick();
+      if (k < 1) { const p = await createImageBitmap(im); lay(p, X, Y, bw, rows); p.close(); } else x2.putImageData(im, X, Y); if (b % 16 === 15) await tick();
     }
     const r = g(282), dpi = r && (g(296, 2) === 3 ? r * 2.54 : r), turn = g(274, 1); return { canvas: c, width: w, height: h, turn: turn >= 1 && turn <= 8 ? turn : 1, dpi: dpi >= 60 ? dpi : null, plain: bps === 1 };
   }

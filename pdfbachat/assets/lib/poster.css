@@ -1,0 +1,12 @@
+/* Poster on many sheets: the wall first, the choices below it or, on a wide screen, at its left (poster.js) */
+.ps-see,.ps-set{margin-top:16px}.ps-head{margin:0 0 12px}.ps-head b{display:block;font-size:26px;font-weight:800;line-height:1.15}.ps-head span{display:block;margin-top:4px;font-size:17px}
+.ps-wall{position:relative;padding:10px;border:1px solid var(--rule);border-radius:var(--br);background:var(--bg);color:var(--ink)}.ps-wall canvas{display:block}.ps-taps{position:absolute;top:10px;left:10px;direction:ltr}
+.ps-tap{position:absolute;padding:0;border:0;background:none;cursor:pointer}.ps-tap:hover{box-shadow:inset 0 0 0 3px #2546E8}.plate .ps-tap:focus-visible{outline:3px solid #2546E8;outline-offset:-3px;box-shadow:inset 0 0 0 5px #fff}
+.ps-step{padding-bottom:4px}.ps-step .btn{flex:1 1 130px}.ps p{margin:10px 0 0}.ps p.ps-head{margin:0 0 12px}.ps h3{margin:20px 0 10px}.ps-q:first-child h3{margin-top:0}.ps .tools{padding:0}.ps .ps-step{padding:10px 0 4px}.ps .btn.small{min-height:var(--h2)}
+.ps-sizes .btn{flex:1 1 calc(50% - 8px);flex-direction:column;gap:2px;min-height:60px!important}.ps-sizes .btn b{font-size:17px}.ps-sizes .btn small{font-size:14px;font-weight:400}.ps-sizes .btn:last-child{font-size:17px;font-weight:700}
+.ps-own{margin-top:14px}.ps-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.ps-pair .fld{grid-template-columns:minmax(0,1fr);border:0;padding:0}.ps .plus{margin-top:16px}.ps .plus .plus{padding-inline-start:12px}
+.run p.ps-hint{margin:8px 0 0;color:#fff;font-size:15px}.ps-one{display:block;margin:14px auto 0;max-width:100%;max-height:64vh;background:#fff;border:1px solid var(--rule)}
+@media(min-width:900px){.ps{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 32px;align-items:start}.ps-see{order:2;position:sticky;top:12px}.ps-set{order:1}}
+@media(max-width:640px){.ps .plus .fld:not(.ck){grid-template-columns:minmax(0,1fr)}}
+html[data-size="2"] .ps .tools .btn{flex:1 1 100%}html[data-size="2"] .ps .fld:not(.ck),html[data-size="2"] .ps-pair{grid-template-columns:minmax(0,1fr)}
+html[data-look=strong] .ps .btn[aria-pressed=true]:before{content:"✓"}html[data-look=strong] .ps-sizes .btn[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}html[data-look=strong] .ps-wall{border-width:2px;border-color:var(--ink)}

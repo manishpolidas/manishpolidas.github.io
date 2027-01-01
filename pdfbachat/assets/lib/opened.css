@@ -1,0 +1,10 @@
+/* PDFs opened from the computer: the line on the paper with three tools, the tip about installing, and the message on other pages */
+.op-box{margin-bottom:14px}.op-box[hidden],.op-tip[hidden]{display:none}
+.paper .op-say{margin:0;font-size:22px;line-height:1.25;overflow-wrap:anywhere}.op-say b{font-weight:800}.op-say .bad{display:block}
+.op-row{display:flex;flex-direction:column;gap:8px;margin-top:12px}.op-row:empty{display:none}.op-row .btn{min-height:56px;font-size:var(--t3)}.op-row p.small{margin:2px 0 0;font-size:14px}
+.op-on #pt,.op-on #ps{display:none}.held .op-on #pt,.held .op-on #ps{display:block}.paper .op-also{margin:14px 0 0;font-size:15px}.op-also:empty{display:none}
+.op-on .pb button{background:var(--face);color:var(--ink);border:1.5px solid var(--ink);font-weight:600}.op-on .pb a{background:var(--bg);color:var(--ink)}
+.op-tip{margin-top:12px;padding-top:6px;border-top:1px solid var(--hair);display:flex;flex-flow:row wrap;gap:0 18px;align-items:center}.op-tip>p{flex-basis:100%}.paper .op-tip p{margin:6px 0 0;font-size:15px}.op-tip .lnk{min-height:44px}.op-tip>div{flex-basis:100%;font-size:15px}.op-tip ol{margin:4px 0 0;padding-inline-start:20px}.op-tip li{margin:4px 0}.op-tip .btn{margin-top:10px}
+.op-came{position:fixed;inset-inline-start:12px;bottom:12px;z-index:40;box-sizing:border-box;width:min(440px,calc(100vw - 24px));padding:16px;background:var(--face);color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:6px 8px var(--bl,0) var(--sh);display:flex;flex-wrap:wrap;gap:10px}.op-came p{flex-basis:100%;margin:0;font-size:17px;overflow-wrap:anywhere}
+/* "Use it like an app" on the page How it works (as-app.js) */
+.app-do{margin:12px 0;padding:14px 16px;border:1.5px solid var(--ink);border-radius:var(--br)}.app-do>:first-child{margin-top:0}.app-do>:last-child{margin-bottom:0}.prose .app-l{list-style:none;padding:0}.app-l li{display:flex;gap:10px;align-items:baseline}.app-l b{flex:none;min-width:2.4em}

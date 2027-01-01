@@ -1,0 +1,12 @@
+/* Shelf price labels. The two columns and the paper card are shared with certificates (.ct-). */
+.lb-work .tools{padding:14px 0 0}.lb-work .note p{overflow-wrap:anywhere}.lb-work .ct-tip .acts{flex-wrap:wrap}.lb-work .acts .btn{max-width:100%;overflow-wrap:anywhere}
+.lb-find{margin-top:14px}.lb-find label,.lb-each label,.lb-save label,.lb-lab{display:block;font-size:16px;font-weight:600;line-height:1.3;margin:0 0 6px}.lb-lab{margin:14px 0 0}.lb-lab+.tools{padding-top:6px}.lb-find input{width:100%}
+.lb-bar{flex-wrap:wrap;margin:12px 0 0}.lb-each{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px}.lb-each label{margin:0;flex:1 1 130px}.lb-each input{width:76px;text-align:center}
+.lb-said{margin:12px 0 0;padding:8px 12px;background:var(--bg);border-radius:var(--br)}.lb-said .lnk{min-height:44px;min-width:44px}
+.lb-rows{list-style:none;margin:12px 0 10px;padding:0 4px 0 0;max-height:560px;overflow:auto;overscroll-behavior:auto}.lb-rows li{border-bottom:1px solid var(--hair);padding:4px 0}
+.lb-row{display:flex;gap:8px;align-items:center}.lb-row>input{width:58px;flex:none;text-align:center;padding-inline:6px}.lb-row>.btn{flex:none;padding-inline:10px}.lb-t{flex:1;min-width:0;display:flex;gap:10px;align-items:center;min-height:52px;cursor:pointer}.lb-t input{flex:none}.lb-t span{min-width:0}.lb-t b{display:block;font-weight:600;font-size:16px;line-height:1.25;overflow-wrap:anywhere}.lb-t i{font-style:normal;font-size:14px;color:var(--muted);overflow-wrap:anywhere}.lb-t i.bad{color:var(--red);font-weight:600}
+.lb-ed,.lb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;align-items:end;padding:6px 0 12px}.lb-ed label,.lb-grid label{display:block;font-size:15px;font-weight:600;line-height:1.25;margin-bottom:5px;overflow-wrap:anywhere}.lb-ed small,.lb-grid small{display:block;font-weight:400;font-size:14px;color:var(--muted)}.lb-ed input,.lb-grid input,.lb-save input{width:100%;min-width:0}.lb-ed p{grid-column:1/-1;margin:0}
+.lb-work [aria-invalid=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.lb-who{margin:10px 0 0;font-size:17px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.lb-save{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;margin-top:8px}.lb-save label{grid-column:1/-1}
+.lb-test{margin-top:14px}.lb-test p{margin:0 0 8px}.lb-side .small{margin:10px 0 0}.lb-sheet canvas{touch-action:manipulation}
+.lb-odd{margin:0;font-weight:600;grid-column:1/-1}

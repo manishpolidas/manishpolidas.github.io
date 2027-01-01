@@ -258,3 +258,5 @@
 [data-skin=ink] .blk{margin-top:48px}[data-skin=ink] .blk .grid{grid-template-columns:1fr;gap:0}[data-skin=ink] .blk .grid svg{width:60px;height:60px;padding:17px}[data-skin=ink] .blk .grid a{padding-block:6px}
 [data-skin=ink] dialog{border-radius:32px}}
 }
+/* Joining: the question about sideways pages has pale ground here, so dark words. */
+[data-skin=ink] .up-ask{color:var(--ink)}

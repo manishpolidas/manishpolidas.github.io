@@ -1,0 +1,2 @@
+/* Joining: the site quiets the file button once another button can be pressed; on the red paper it stays white paper with dark words. */
+[data-skin=kite] body:not(.busy) #tool:not(#x) .drop:not(.ofl-shut)>.btn{background:var(--fold-ear),#fff;color:#201A24}

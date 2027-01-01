@@ -286,13 +286,13 @@ background:var(--fold-paper),conic-gradient(from 180deg at 64% 560px,var(--fi-si
 [data-skin=kite] :is(.btn,.go,.drop,.drop:before){--fold-ear:linear-gradient(var(--fold-turn),var(--fold-earc,var(--fold-deep)) 50%,transparent 50.5%) var(--fold-at)/var(--fold-c) var(--fold-c) no-repeat;--fold-ear2:linear-gradient(calc(var(--fold-turn) + 180deg),var(--fold-earc,var(--fold-deep)) 50%,transparent 50.5%) var(--fold-at2)/var(--fold-c) var(--fold-c) no-repeat}
 
 /* Buttons. The one main button is red with its corner down; once a result is there, saving it is the one in ink */
-[data-skin=kite] #tool :is(.run .btn:not(.ghost,.ar-t):enabled,.dock .go:enabled),[data-skin=kite] #main .btn.main:not(.ghost):enabled,[data-skin=kite] .dlg .btn.main:not(.ghost):enabled{--fold-earc:#FFC9BC;background:var(--fold-ear),var(--sun);color:#fff;border:0;border-radius:0;clip-path:var(--fold-cut);font-weight:850;letter-spacing:-.01em;box-shadow:none;transition:transform .18s var(--fold-ez)}
+[data-skin=kite] #tool :is(.run .btn:not(.ghost,.ar-t):enabled,.dock .go:enabled),[data-skin=kite] #main .btn.main:not(.ghost):enabled,[data-skin=kite] .dlg .btn:not(.ghost,.small,[aria-pressed]):enabled{--fold-earc:#FFC9BC;background:var(--fold-ear),var(--sun);color:#fff;border:0;border-radius:0;clip-path:var(--fold-cut);font-weight:850;letter-spacing:-.01em;box-shadow:none;transition:transform .18s var(--fold-ez)}
 [data-skin=kite] #tool .run .btn:not(.ghost,.ar-t):enabled{font-size:clamp(20px,1.9vw,25px);min-height:66px}
 [data-skin=kite] #tool .out .btn.main:not(.ghost):enabled{--fold-earc:#FFB300;background:var(--fold-ear),var(--btn);color:var(--onBtn);min-height:66px;padding-inline:30px 40px;font-size:23px}
 [data-skin=kite] #tool :is(.run .btn:not(.ghost),.dock .go,.btn.main:not(.ghost)):enabled:focus-visible{outline:3px solid currentColor!important;outline-offset:-8px}
 [data-skin=kite] #tool :is(.run .btn:not(.ghost),.go):disabled{background:transparent;color:var(--muted);border:2px dashed var(--rule);border-radius:0;opacity:1;clip-path:none}
 [data-skin=kite] #tool:has(.out:not([hidden],.late,.ch-on .rp+*) .btn.main:not(.ghost)) :is(.run .btn:not(.ghost),.dock .go,.btn.main:not(.ghost,.out *)):not(:disabled,[aria-pressed=true]){background:var(--face);color:var(--ink);clip-path:none;box-shadow:inset 0 0 0 2px var(--edge2)}
-[data-skin=kite] :is(.btn.ghost,.ib){border:2px solid var(--edge2);border-radius:0;background:var(--face);color:var(--ink)}[data-skin=kite] .ib{border-width:1.5px}[data-skin=kite] :is(.btn.ghost,.ib):hover:not(:disabled){background:var(--mark)}[data-skin=kite] .ib:disabled{opacity:.4}
+[data-skin=kite] :is(.btn.ghost,.ib){border:2px solid var(--edge2);border-radius:0;background:var(--face);color:var(--ink)}[data-skin=kite] .ib{border-width:1.5px}[data-skin=kite] :is(.btn.ghost,.ib):hover:not(:disabled){background:var(--mark)}[data-skin=kite] .ib:disabled{opacity:.4}[data-skin=kite] :is(.btn,.ib):is([aria-pressed=true],[aria-checked=true],[aria-selected=true],[aria-current]:not([aria-current=false])),[data-skin=kite] :is(.btn,.ib):is([aria-pressed=true],[aria-checked=true],[aria-selected=true]):hover:not(:disabled){background:var(--ink);color:var(--onInk);border-color:var(--ink)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){[data-skin=kite] #tool :is(.run .btn:not(.ghost),.dock .go,.btn.main:not(.ghost)):enabled:hover{transform:translateY(-2px)}}
 [data-skin=kite] #tool :is(.run .btn:not(.ghost),.dock .go,.btn.main:not(.ghost)):enabled:active{transform:scale(.985)}
 
@@ -305,7 +305,7 @@ background:var(--fold-paper),conic-gradient(from 180deg at 64% 560px,var(--fi-si
 
 /* Fields: plain */
 [data-skin=kite] #main :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),select,textarea){border:1.5px solid var(--rule);border-radius:0;background-color:var(--bg);color:var(--ink)}
-:root[data-skin=kite]:not([data-theme=dark]) #main select:not([multiple],[size]){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath fill='%23201A24' d='M0 0h14L7 9z'/%3E%3C/svg%3E")}
+:root[data-skin=kite]:not([data-theme=dark]) select:not([multiple],[size]){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath fill='%23201A24' d='M0 0h14L7 9z'/%3E%3C/svg%3E")}
 [data-skin=kite] #main :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea):focus{border-color:var(--edge2);box-shadow:0 0 0 2px var(--edge2);background-color:var(--face);outline:0}
 [data-skin=kite] [aria-invalid=true]{border-color:var(--red)!important;box-shadow:0 0 0 1px var(--red)}[data-skin=kite] :is(input[type=checkbox],.fld,.seg,.sel){border-radius:0}
 [data-skin=kite] #main .fld{border-color:var(--hair)}[data-skin=kite] .fld label{font-weight:700}[data-skin=kite] .fld small{font-weight:500}
@@ -332,6 +332,8 @@ background:var(--fold-paper),conic-gradient(from 180deg at 64% 560px,var(--fi-si
 [data-skin=kite] .verdict.pvbad{background:#A31D08;color:#fff}[data-skin=kite] .verdict:is(.ph-no,.cl-no,.mov-no,.sb-no:not(.old)){background:#FFB300!important;color:#201A24}
 /* Words that lie straight on the coloured sheet */
 [data-skin=kite] .desk2>:is(.fs-top,p,.small,.line){color:var(--fi-bcon);--ck:var(--fi-bcon);--ckt:var(--fi-back);--on:var(--fi-bcon);--on2:var(--fi-bcon);--muted:var(--fi-bcon)}[data-skin=kite] .desk2>.fs-top :is(b,span,.lnk){color:inherit}
+
+[data-skin=kite] #main .top,[data-skin=kite] #tool:not([data-tool=open-zip]){--on:var(--fi-bcon);--on2:var(--fi-bcon);color:var(--fi-bcon)}[data-skin=kite] #tool :is(.plate,dialog,.dock,.fs-tray,.run){--on:var(--ink);--on2:var(--muted)}[data-skin=kite] #tool :is(dialog,.fs-tray,.dock){color:var(--ink)}[data-skin=kite] #tool>:is(.rv-below,p:not(.plate),.small),[data-skin=kite] #tool .rv-below .lnk{color:var(--fi-bcon)}
 
 /* Under the tool: words on plain white paper, no box */
 [data-skin=kite] .prose{background:none;border:0;border-radius:0;box-shadow:none;padding-inline:0;color:var(--ink)}
@@ -404,7 +406,7 @@ background:var(--fold-paper),conic-gradient(from 180deg at 64% 560px,var(--fi-si
 
 @media(max-width:760px){
 [data-skin=kite] #main:has(#tool) .crumb{padding-top:10px}
-[data-skin=kite] #main .top{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:12px 14px;align-items:start;margin-top:0}[data-skin=kite] #main .top>div{display:contents}[data-skin=kite] #main .top h1{grid-column:1/-1;font-size:min(13.4vw,56px)}[data-skin=kite] #main .top .lede{margin:0;font-size:18px}[data-skin=kite] #main .top>i,[data-skin=kite] .busy #main .top>i{width:104px;height:104px;margin:-14px 0 -12px}
+[data-skin=kite] #main .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 14px;align-items:start;margin-top:0}[data-skin=kite] #main .top>div{display:contents}[data-skin=kite] #main .top h1{grid-column:1/-1;font-size:min(13.4vw,56px)}[data-skin=kite] #main .top .lede{margin:0;font-size:18px}[data-skin=kite] #main .top>i,[data-skin=kite] .busy #main .top>i{width:104px;height:104px;margin:-14px 0 -12px}
 [data-skin=kite] .busy #main .top{padding-top:14px;padding-bottom:4px}[data-skin=kite] .busy #main .top h1{font-size:min(10vw,40px)}
 [data-skin=kite] .plate:not(dialog){box-shadow:6px 8px 0 var(--sh)}[data-skin=kite] #tool:before{inset-block-end:-70px;clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),0 100%)}
 [data-skin=kite] .plate.work{padding-top:12px}[data-skin=kite] #main:has(#tool) .prose{margin-top:106px}[data-skin=kite] .prose{margin-inline:0}
@@ -414,4 +416,12 @@ background:var(--fold-paper),conic-gradient(from 180deg at 64% 560px,var(--fi-si
 [data-skin=kite] .zd-bag{height:calc(100svh - 58px - var(--bb,0px))}
 [data-skin=kite] #main>.w:has(>.crumb+h1)>.prose{margin-top:112px}[data-skin=kite] #main>.w:has(>.crumb+h1)>.prose:before{bottom:calc(100% + 6px)!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 126px),0 100%)!important}
 }
+[data-skin=kite] .plate .plate:not(dialog){background:none;box-shadow:none}
+[data-skin=kite][data-theme=dark] #tool{--calm:#5A4D64}
+[data-skin=kite] body:not(.busy) #tool .drop:not(.ofl-shut)>.btn:enabled{background:var(--fold-ear),#fff!important;color:#201A24!important}
+[data-skin=kite] .plate.work.bdplate{padding-top:28px}
+[data-skin=kite] #tool~.rv-below{margin:134px 0 0;color:var(--ink)}[data-skin=kite] #tool~.rv-below~.prose{margin-top:44px!important}
+@media (max-width:767px){[data-skin=kite] #tool~.rv-below{margin-top:92px}}
 }
+/* Joining: the site quiets the file button once another button can be pressed; on the red paper it stays white paper with dark words. */
+[data-skin=kite] body:not(.busy) #tool:not(#x) .drop:not(.ofl-shut)>.btn{background:var(--fold-ear),#fff;color:#201A24}

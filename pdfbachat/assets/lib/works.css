@@ -329,3 +329,5 @@
 [data-skin=works] .prose{padding-inline:20px}[data-skin=works] .blk .grid{gap:12px}
 [data-skin=works] .w:has(>h1):not(:has(>.top)):before{top:26px;inset-inline:calc(50% - 50vw);width:auto;height:216px;background-size:auto 300px;background-position:-4px 0;-webkit-mask:linear-gradient(#000 202px,transparent);mask:linear-gradient(#000 202px,transparent)}[data-skin=works] .w>.crumb+h1{margin-top:194px}[data-skin=works] .w:has(>h1):not(:has(>.top))>:is(h1,.lede,.crumb){max-width:none}[data-skin=works] .w>h1+.lede{min-height:0;font-size:18px}}
 }
+/* Joining: the question about sideways pages has pale ground here, so dark words. */
+[data-skin=works] .up-ask{color:var(--ink)}

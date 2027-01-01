@@ -25,7 +25,7 @@
   }
   window.matchMedia = (q) => real(still ? q : wide(q)); // a tool that asks "is this a wide screen?" gets the same answer as the styles
   window.pbSize = (i) => {
-    low = h.dataset.skin === "simple" ? 18 : 0; if (!ops.length && !i && !low) return; for (const s of document.styleSheets) if (/\/(all|stamps|simple)\.css/.test(s.href) && !done.has(s)) { done.add(s); walk(s.cssRules); } // the file of a theme may come later, see app.js
+    low = h.dataset.skin === "simple" ? 18 : 0; if (!ops.length && !i && !low) return; for (const s of document.styleSheets) if (/\/(all|stamps|simple|fold|ink|works|words|table)\.css/.test(s.href) && !done.has(s)) { done.add(s); walk(s.cssRules); } // the file of a theme may come later, see app.js
     const own = Math.max(1, parseFloat(getComputedStyle(h).fontSize) / 16 || 1); z = i ? Math.min(2, LV[i] * own) : 1; // larger text set in the browser itself is added to
     for (const f of ops) f(); h.style.setProperty("--z", z); if (i) h.dataset.size = i; else { delete h.dataset.size; h.style.removeProperty("--z"); }
   };

@@ -125,7 +125,7 @@ const T5 = "assets/vendor/tesseract/", pdf = ["assets/vendor/pdf-lib.js", ...[""
 const offline = { v, base: base.map(no), pdf: pdf.map(no), core: core.map(no), tools: Object.fromEntries(tools.map((t) => [t.id, { parts: partsOf(t).map(no), ...(READS[t.id] && { ocr: READS[t.id] }), ...(MODEL[t.id] && { model: MODEL[t.id] }) }])),
   ocr: { all: ["tesseract.min.js", "worker.min.js"].map((f) => no(T5 + f)), simd: [no(T5 + "core/tesseract-core-simd-lstm.wasm.js")], relaxed: [no(T5 + "core/tesseract-core-relaxedsimd-lstm.wasm.js")], lang: Object.fromEntries(under(T5 + "lang").map((f) => [path.basename(f).split(".")[0], no(f)])) } };
 for (const f of walk(A)) { const p = path.relative(R, f).split(path.sep).join("/"); if (/\.js$/.test(p) && !/\/vendor\//.test(p)) no(p); } // every script has its fingerprint, also those that no tool page uses
-for (const f of DRESS) no(`assets/lib/${f}.css`); for (const f of fs.readdirSync(path.join(A, "fonts")).filter((f) => MOVES.some((k) => f.startsWith(k + "-")))) no("assets/fonts/" + f); // a theme: stored when it is used, never fetched for the others
+for (const f of DRESS) no(`assets/lib/${f}.css`); for (const f of fs.readdirSync(path.join(A, "fonts")).filter((f) => MOVES.some((k) => f.startsWith(k + "-")))) no("assets/fonts/" + f); const DRAWN = MOVES.flatMap((k) => (fs.existsSync(path.join(A, "lib", k)) ? under("assets/lib/" + k) : [])); DRAWN.forEach((f) => no(f)); // pictures of a theme, in a folder of its own // a theme: stored when it is used, never fetched for the others
 w("offline.json", JSON.stringify({ ...offline, files }));
 
 w("sw.js", `// Built by _src/build.mjs. Each version of the site has a store of its own, and only files with the right fingerprint go in, so old and new parts never mix. Engines and fonts have one store for all versions.
@@ -147,7 +147,7 @@ self.addEventListener("install",e=>e.waitUntil((async()=>{
 const m=await list(),want=new Map,add=(p,h)=>want.set(p,h);for(const i of m.core)add(m.files[i][0],m.files[i][1]);
 if(await caches.has(NOTE))for(const r of await(await caches.open(NOTE)).keys()){if(!r.url.includes("/offline-ready/"))continue;const n=await json(NOTE,new URL(r.url).pathname.slice(B.length)),t=n&&m.tools[n.id];if(!t)continue;
 for(const i of[...m.base,...m.pdf,...t.parts])add(m.files[i][0],m.files[i][1]);for(const p of n.more)if(m.by.has(p))add(p,m.by.get(p));add(n.page,"")}
-const olds=(await caches.keys()).filter(k=>HEX.test(k)&&k!==C),OWN=${JSON.stringify([...DRESS.map((f) => `assets/lib/${f}.css`), "assets/lib/simple.js", ...MOVES.map((f) => `assets/lib/${f}.js`)])};for(const own of OWN)for(const o of olds)if(m.by.has(own)&&await at(o,own))add(own,m.by.get(own)); // a theme in a file of its own goes along if it was used
+const olds=(await caches.keys()).filter(k=>HEX.test(k)&&k!==C),OWN=${JSON.stringify([...DRESS.map((f) => `assets/lib/${f}.css`), "assets/lib/simple.js", ...MOVES.map((f) => `assets/lib/${f}.js`), ...DRAWN])};for(const own of OWN)for(const o of olds)if(m.by.has(own)&&await at(o,own))add(own,m.by.get(own)); // a theme in a file of its own goes along if it was used
 const q=[...want];
 await Promise.all(Array.from({length:6},async()=>{while(q.length){const[p,h]=q.shift(),n=isVen(p)?VEN:C,had=await at(n,p);if(had&&(n===C||await hash(await had.arrayBuffer())===h))continue;let ok=false;
 if(h&&n===C)for(const o of olds){const r=await at(o,p);if(!r)continue;const b=await r.arrayBuffer();if(await hash(b)===h){await put(C,p,b,r.headers.get("content-type"));ok=true;break}}

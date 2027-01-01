@@ -5,6 +5,7 @@ import { el, openJs, out, plural, render, size, stem, tick, toBytes, uid } from 
 import { busy, dropzone, errorText, meter, results, toast, trackLate } from "./ui.js";
 import { button } from "./kit.js";
 import { joined, letters, linesOf, listed, marksOf, pick } from "./marks.js";
+import { dayWay } from "./langs.js";
 
 /* ---------- Small helpers ---------- */
 const num = (n) => n.toLocaleString("en-IN"), people = (n) => (n === 1 ? "1 person" : num(n) + " people"), list = (l) => (l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l.at(-1) : l[0] || ""), flat = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
@@ -12,7 +13,7 @@ const boxOf = (ps) => { const xs = ps.map((p) => p[0]), ys = ps.map((p) => p[1])
 const area = (b) => Math.max(0, b.x2 - b.x) * Math.max(0, b.y2 - b.y), both = (a, b) => area({ x: Math.max(a.x, b.x), y: Math.max(a.y, b.y), x2: Math.min(a.x2, b.x2), y2: Math.min(a.y2, b.y2) }), graphs = (s) => (globalThis.Intl?.Segmenter ? [...new Intl.Segmenter().segment(s)].map((x) => x.segment) : [...s]);
 const short = (s, n) => { const g = graphs(s); if (g.length <= n) return s; const t = g.slice(0, n).join(""), i = t.lastIndexOf(" "); return (i > n * 0.4 ? t.slice(0, i) : t) + "…"; };
 /** "D:20260304101500Z" -> "4 March 2026", the day as the file has it. */
-export function dayOf(s) { const m = /^(?:D:)?(\d{4})(\d\d)(\d\d)/.exec(s || ""); if (!m || +m[2] < 1 || +m[2] > 12 || +m[3] < 1 || +m[3] > 31) return ""; return new Date(Date.UTC(+m[1], m[2] - 1, +m[3])).toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }); }
+export function dayOf(s) { const m = /^(?:D:)?(\d{4})(\d\d)(\d\d)/.exec(s || ""); if (!m || +m[2] < 1 || +m[2] > 12 || +m[3] < 1 || +m[3] > 31) return ""; return new Date(Date.UTC(+m[1], m[2] - 1, +m[3])).toLocaleDateString(dayWay, { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }); }
 /** Names that say nothing about the person. */
 const WEAK = /^(?:(?:windows |default |local |pdf |the |new |my )?(?:users?|admin(?:istrator)?|guest|unknown|author|owner|anonymous|anonym|nobody|none|null|undefined|test|me|name|reviewer|root|pc|laptop|computer|desktop|tablet|phone|ipad|iphone|mac|benutzer|utilisateur|usuario|gast)|unknown author|user name)[\s_-]*\d*$|^[\s\d._?*-]*$/i, nameKey = (s) => s.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
 const firsts = (s) => { const w = s.replace(/@.*$/, "").split(/[\s._,()-]+/).filter((x) => /[\p{L}\p{N}]/u.test(x)), f = (x) => (graphs(x)[0] || "").toUpperCase(); return !w.length ? "?" : w.length < 2 ? f(w[0]) : f(w[0]) + (/[\u0600-\u08FF]/.test(w[0]) ? "\u200C" : "") + f(w.at(-1)); };

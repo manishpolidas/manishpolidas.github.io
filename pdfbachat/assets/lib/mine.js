@@ -6,6 +6,7 @@ import { $, el, size, plural, uid, stem, zipAll, download, langSelect, keepLang,
 import { dropzone, field, meter, dialog, toast, handTo, busy } from "./ui.js";
 import { button, put } from "./kit.js";
 import * as G from "./mine-more.js";
+import { dayWay } from "./langs.js";
 
 const DB = "pdfbachat-mine", ROUNDS = 6e5, MOST = 1e8, IDLE = 6e5, OLDS = 3, OLDMOST = 1.5e8, enc = new TextEncoder(), dec = new TextDecoder();
 export const KINDS = { id: "Identity", study: "Education", work: "Work", money: "Money", cover: "Insurance", health: "Health", travel: "Travel", home: "Home and family", other: "Other" };
@@ -44,7 +45,7 @@ const full = (e) => (/quota/i.test(e?.name || "") || e?.inner?.name === "QuotaEx
 export const kept = { all, get, inDb, keyFor, unshut, readD, fileOf, lockD, lockF, full, MOST };
 
 /* ---------- The page ---------- */
-const dayOf = (n) => [n.getFullYear(), n.getMonth() + 1, n.getDate()].map((x) => String(x).padStart(2, "0")).join("-"), now = () => dayOf(new Date()), nice = (s) => new Date(s + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }), { days } = G, iso = (s) => `\u2068${s}\u2069`;
+const dayOf = (n) => [n.getFullYear(), n.getMonth() + 1, n.getDate()].map((x) => String(x).padStart(2, "0")).join("-"), now = () => dayOf(new Date()), nice = (s) => new Date(s + "T00:00").toLocaleDateString(dayWay, { day: "numeric", month: "short", year: "numeric" }), { days } = G, iso = (s) => `\u2068${s}\u2069`;
 
 async function mount(root) {
   const work = el("div.plate.work.mq-work"), m = meter({ stop: true }); let other = false; const tabs = typeof BroadcastChannel === "function" ? new BroadcastChannel("pdfbachat-mine") : null; let list = [], kind = "", find = "", busyNow = false, asleep, zone = null, edit = null, had = "", word = null, order = "end", only = "", X = G.tidy(), xm = "", grp = ""; const on = new Set(), olds = new Map(), words = new Map(), flats = new WeakMap(); root.append(work); // edit: the paper being changed. had: what the screen reader heard last. word: the message for when the job is over. olds: id -> earlier versions, the newest first. words: id -> what the search looks in. order, only: how the list is shown. X: groups and periods, xm: how their records looked. grp: the group that is shown

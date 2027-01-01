@@ -7,6 +7,7 @@ import { isPicture } from "./find.js";
 import { closeUp } from "./doubt.js";
 import { see } from "./look.js";
 import { readAddress, written, mismatch, numbers, tame, visible } from "./web-address.js";
+import { dayWay } from "./langs.js";
 
 const num = (n) => n.toLocaleString(), many = (n, w, s = w + "s") => `${num(n)} ${n === 1 ? w : s}`, and = (l) => (l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l.at(-1) : l[0] || "");
 /** [1, 2, 5] -> "pages 1, 2 and 5", a long list -> "pages 1, 2, 3 and 60 more" */
@@ -236,7 +237,7 @@ const mount = (root) => {
 
   /* ---------- Saving ---------- */
   function saveList() {
-    const T = [`Links in ${f.name}`, `Read on ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`, "Signs such as [.] were put into the addresses so that they cannot be tapped.", ""], t = (s) => tame(visible(s)), at = (x) => x.places.slice(0, 200).map((p) => "    " + (p.page == null ? placeOf(p) : `Page ${num(p.page + 1)}`) + (p.at ? ` (${p.at.replace(/\.$/, "")})` : "") + (p.words ? `: "${t(p.words)}"` : "")), fl = (x) => x.flags.map((q) => `    ! ${q.k === "words" ? `The words say one ${kindOf(x.a)}, the link goes to another: ${t(q.said.text)}` : FLAG[q.k]}`), H = (s) => T.push(s, "");
+    const T = [`Links in ${f.name}`, `Read on ${new Date().toLocaleDateString(dayWay, { day: "numeric", month: "short", year: "numeric" })}`, "Signs such as [.] were put into the addresses so that they cannot be tapped.", ""], t = (s) => tame(visible(s)), at = (x) => x.places.slice(0, 200).map((p) => "    " + (p.page == null ? placeOf(p) : `Page ${num(p.page + 1)}`) + (p.at ? ` (${p.at.replace(/\.$/, "")})` : "") + (p.words ? `: "${t(p.words)}"` : "")), fl = (x) => x.flags.map((q) => `    ! ${q.k === "words" ? `The words say one ${kindOf(x.a)}, the link goes to another: ${t(q.said.text)}` : FLAG[q.k]}`), H = (s) => T.push(s, "");
     if (r.special.length || r.boxes) { H("NOT A NORMAL LINK"); for (const x of r.special) T.push(`${HOW[x.how]}${x.how === "script" ? "" : ": " + t(x.what)}`, ...(x.names || []).map((n) => "    " + t(n.text)), ...fl(x), ...at(x), ""); if (r.boxes) T.push(`Scripts in the boxes of the form: ${num(r.boxes)}`, ""); }
     for (const [title, ls] of [["LINKS TO WEBSITES", r.web], ["WRITTEN AS TEXT, NOT LINKS", r.text]]) if (ls.length) { H(title); for (const l of ls) { T.push(t(l[0].a.labels.slice(l[0].a.at).join(".")) + (l[0].a.foreign ? ` (${t(l[0].a.site)})` : "")); for (const x of l) T.push("  " + t(x.text || x.a.raw), ...fl(x), ...at(x)); T.push(""); } }
     if (r.people.length) { H("EMAIL AND TELEPHONE"); for (const x of r.people) T.push("  " + t(x.a.to), ...fl(x), ...at(x)); T.push(""); } if (r.part.length) { H("NOT A FULL ADDRESS"); for (const x of r.part) T.push("  " + (t(x.a.raw) || "(empty)"), ...at(x)); T.push(""); }

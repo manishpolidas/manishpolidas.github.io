@@ -100,13 +100,13 @@ function count(n, f) {
 /* ---------- Word ---------- */
 const off = (n) => /^(0|false|none|off)$/.test(at(n, "val") || "");
 const HL = { yellow: "#ff0", green: "#0f0", cyan: "#0ff", magenta: "#f0f", blue: "#00f", red: "#f00", darkBlue: "#000080", darkCyan: "#008080", darkGreen: "#008000", darkMagenta: "#800080", darkRed: "#800000", darkYellow: "#808000", darkGray: "#808080", lightGray: "#c0c0c0", black: "#000", white: "#fff" };
-/** -> {sections:[{html, size, margin, header, footer, first}], missing, free()} */
-export async function docx(bytes) {
+/** -> {sections:[{html, size, margin, header, footer, first}], missing, free()}. cols: a section with columns comes in a div that says so in data-cols, for html2pdf.js */
+export async function docx(bytes, { cols } = {}) {
   const z = await Pack.open(bytes, "Word", ".docx");
   let main = "word/document.xml"; const top = await z.rels(""); for (const r of Object.values(top)) if (r.type === "officeDocument") main = r.to;
   const doc = await z.xml(main), body = kid(doc, "body");
   if (!body) throw new UserError("This does not look like a Word document. Save it as .docx and try again.");
-  try { return await new Word(z, main).read(body); } catch (e) {
+  try { const w = new Word(z, main); w.asCols = cols; return await w.read(body); } catch (e) {
     console.warn("Falling back to the plain reader", e);
     const text = all(body, "p").map((p) => `<p>${esc(all(p, "t").map((t) => t.textContent).join(""))}</p>`).join("");
     return { sections: [{ html: text }], missing: z.missing, plain: true, free: () => z.free() };
@@ -129,18 +129,28 @@ class Word {
       this.nums[at(n, "numId")] = { l, key };
     }
     this.foot = { footnote: await this.z.xml(by("footnotes")), endnote: await this.z.xml(by("endnotes")) };
-    const sects = all(body, "sectPr").filter((s) => s.parentElement === body || s.parentElement.localName === "pPr"), out = []; let html = "", i = 0; this.wide = this.room(sects[0]); this.cols = sects.some((s) => +at(kid(s, "cols"), "num") > 1);
+    const sects = all(body, "sectPr").filter((s) => s.parentElement === body || s.parentElement.localName === "pPr"), out = []; let html = "", done = "", lead = null, i = 0; this.enter(sects[0]);
+    const head = async (s) => { const was = [this.cs, this.colw, this.wide]; this.cs = null; this.colw = 0; this.wide = this.room(s); const pg = await this.page(s); [this.cs, this.colw, this.wide] = was; return pg; };
     const close = async (s) => {
-      const nx = sects[++i];
-      if (nx && at(kid(nx, "type"), "val") === "continuous" && this.room(nx) === this.room(s)) return;
-      out.push({ html, ...(await this.page(s, nx ? null : out[out.length - 1])) }); html = ""; this.wide = this.room(nx || s);
+      const nx = sects[++i], type = at(kid(nx, "type"), "val"), here = JSON.stringify(this.cs), same = nx && this.room(nx) === this.room(s), next = same && this.cs && type === "nextColumn" && here === JSON.stringify(this.columns(nx));
+      if (next) { html += COLUMN; await head(s); return; }
+      done += this.cs ? `<div data-cols="${esc(JSON.stringify({ ...this.cs, bal: type === "continuous" }))}">${html}</div>` : html; html = ""; const pg = await head(s); this.enter(nx || s);
+      if (type === "continuous" && same) { lead ||= pg; return; }
+      if (lead) { pg.header.first = lead.header.first; pg.footer.first = lead.footer.first; } out.push({ html: done, ...pg }); done = ""; lead = null; // the first page has the heading of the section it starts with
     };
-    for (const n of this.flat(body)) { if (n.localName === "sectPr") continue; html += await this.block(n, {}); const s = dig(n, "pPr", "sectPr"); if (n.localName === "p" && s) await close(s); }
+    for (const n of this.flat(body)) { if (n.localName === "sectPr") continue; const s = dig(n, "pPr", "sectPr"), bare = s && this.asCols && (this.cs || this.columns(sects[i + 1])) && at(kid(sects[i + 1], "type"), "val") === "continuous" && ![...n.children].some((c) => !/^(pPr|bookmark|proofErr)/.test(c.localName)); if (!bare) html += await this.block(n, {}); // the mark of a section alone on its line takes no room there
+      if (n.localName === "p" && s) await close(s); }
     if (this.notes.length) html += `<div style="border-top:1px solid #888;width:140pt;margin:14pt 0 4pt"></div>` + this.notes.join("");
-    if (html || !out.length) await close(sects[i] || null);
-    return { sections: out, missing: this.z.missing, cols: this.cols, free: () => this.z.free() };
+    if (html || done || !out.length) await close(sects[i] || null);
+    return { sections: out, missing: this.z.missing, free: () => this.z.free() };
   }
   tw(v) { return r1(parseFloat(v) / 20); }
+  /** The columns of a section in points, or null for one. */
+  columns(s) {
+    const c = kid(s, "cols"), l = kids(c, "col"), own = l.length > 1 && /^(0|false|off)$/.test(at(c, "equalWidth") || ""), n = own ? l.length : +at(c, "num") || 1, b = kid(s, "bidi"); if (!this.asCols || n < 2) return null; const sp = this.tw(at(c, "space") ?? 720);
+    return { n, space: sp, ...(own && { w: l.map((x) => this.tw(at(x, "w") || 0)), s: l.slice(0, -1).map((x) => this.tw(at(x, "space") || 0)) }), sep: /^(1|true|on)$/.test(at(c, "sep") || ""), rtl: !!b && !off(b) };
+  }
+  enter(s) { const c = (this.cs = this.columns(s)), W = this.room(s); this.wide = c ? r1(c.w ? Math.max(...c.w) : (W - c.space * (c.n - 1)) / c.n) : W; this.colw = c ? this.wide : 0; }
   room(s) { const g = kid(s, "pgSz"), m = kid(s, "pgMar"), w = g ? +at(g, "w") : 11906; return this.tw(w - (+at(m, "left") || 1440) - (+at(m, "right") || 1440)) || 451; }
   async page(s) {
     const g = kid(s, "pgSz"), m = kid(s, "pgMar"), v = (k, d) => Math.max(0, this.tw(at(m, k) ?? d)), o = { size: g ? [this.tw(at(g, "w")), this.tw(at(g, "h"))] : null, margin: [v("top", 1440), v("right", 1440), v("bottom", 1440), v("left", 1440)].map(Math.abs) };
@@ -269,7 +279,7 @@ class Word {
       case "instrText": if (C.fld.length) C.fld[C.fld.length - 1].s += c.textContent; break;
       case "t": if (!hidden()) h += esc(symbols(c.textContent)); break;
       case "tab": if (!hidden()) h += TAB; break;
-      case "br": case "cr": { const t = at(c, "type"); h += t === "page" ? `<span style="display:block;break-after:page;height:0"></span>` : t === "column" ? "" : "<br>"; break; }
+      case "br": case "cr": { const t = at(c, "type"); h += t === "page" ? `<span style="display:block;break-after:page;height:0"></span>` : t === "column" ? (!this.asCols ? "" : this.cs ? COLUMN : `<span style="display:block;break-after:page;height:0"></span>`) : "<br>"; break; }
       case "noBreakHyphen": h += "\u2011"; break;
       case "softHyphen": h += "\u00ad"; break;
       case "sym": h += symbols(String.fromCharCode(parseInt(at(c, "char"), 16) | (parseInt(at(c, "char"), 16) < 256 ? 0xf000 : 0))); break;
@@ -293,13 +303,13 @@ class Word {
     const wrapN = [...a.children].find((c) => /^wrap/.test(c.localName))?.localName || "wrapNone", H = kid(a, "positionH"), V = kid(a, "positionV"), al = kid(H, "align")?.textContent, x = (+kid(H, "posOffset")?.textContent || 0) / EMU, y = (+kid(V, "posOffset")?.textContent || 0) / EMU, fromPage = at(H, "relativeFrom") === "page", X = fromPage ? x - 72 : x, W = this.wide;
     const S = `width:${r1(w)}pt;height:${r1(h)}pt;max-width:none;`;
     if (/Square|Tight|Through/.test(wrapN) && w < W * 0.85) { const right = al ? al === "right" || al === "outside" : X + w / 2 > W / 2; return inner(S + `float:${right ? "right" : "left"};margin:0 ${right ? "0" : "9pt"} 6pt ${right ? "9pt" : r1(Math.max(0, X)) + "pt"};`); }
-    const left = al === "center" ? (W - w) / 2 : al === "right" ? W - w : al === "left" ? 0 : X;
+    let left = al === "center" ? (W - w) / 2 : al === "right" ? W - w : al === "left" ? 0 : X; if (this.colw) left = Math.max(0, Math.min(left, W - w));
     if (/TopAndBottom|Square|Tight|Through/.test(wrapN)) return inner(S + `display:block;margin:4pt 0 4pt ${r1(Math.max(0, left))}pt;`);
     const near = /^(paragraph|line)$/.test(at(V, "relativeFrom"));
     return inner(S + `position:absolute;left:${r1(left)}pt;top:${r1(near ? y : 0)}pt;${/^(1|true)$/.test(at(a, "behindDoc")) ? "z-index:-1;" : ""}`);
   }
   async drawing(d, C) {
-    const box = d.firstElementChild, ex = kid(box, "extent"), w = at(ex, "cx") / EMU, h = at(ex, "cy") / EMU; if (!w && !h) return "";
+    const box = d.firstElementChild, ex = kid(box, "extent"); let w = at(ex, "cx") / EMU, h = at(ex, "cy") / EMU; if (!w && !h) return ""; if (this.colw && w > this.colw) { h *= this.colw / w; w = this.colw; } // held to the column
     const blip = all(d, "blip")[0], tx = all(d, "txbxContent");
     if (blip && !tx.length) {
       const u = await this.z.pic(this.rels[rel(blip, "embed")]?.to), sr = all(d, "srcRect")[0]; if (!u) return "";
@@ -356,7 +366,7 @@ class Word {
     return `<table style="border-collapse:collapse;table-layout:fixed;width:${W};max-width:100%;margin:0 ${jc === "center" ? "auto" : "0"} 0 ${jc === "center" || jc === "right" ? "auto" : r1(ind - (ind ? 0 : Math.min(5.4, M.left))) + "pt"}"><colgroup>${grid.slice(0, cols).map((g) => `<col style="width:${r1((g / total) * 100)}%">`).join("")}</colgroup>${head && `<thead>${head}</thead>`}<tbody>${body}</tbody></table>`;
   }
 }
-const TAB = "\u0001", t0 = (sp) => all(sp, "txbxContent").length > 0;
+const COLUMN = `<span data-cb style="display:block;height:0"></span>`, TAB = "\u0001", t0 = (sp) => all(sp, "txbxContent").length > 0;
 
 /* ---------- Excel ---------- */
 const BUILTIN = { 1: "0", 2: "0.00", 3: "#,##0", 4: "#,##0.00", 9: "0%", 10: "0.00%", 11: "0.00E+00", 12: "# ?/?", 13: "# ??/??", 14: "\u0002", 15: "d-mmm-yy", 16: "d-mmm", 17: "mmm-yy", 18: "h:mm AM/PM", 19: "h:mm:ss AM/PM", 20: "h:mm", 21: "h:mm:ss", 22: "\u0002 h:mm", 37: "#,##0;(#,##0)", 38: "#,##0;[Red](#,##0)", 39: "#,##0.00;(#,##0.00)", 40: "#,##0.00;[Red](#,##0.00)", 41: '#,##0;-#,##0;"-"', 42: '#,##0;-#,##0;"-"', 43: '#,##0.00;-#,##0.00;"-"', 44: '#,##0.00;-#,##0.00;"-"', 45: "mm:ss", 46: "[h]:mm:ss", 47: "mm:ss.0", 48: "##0.0E+0", 49: "@" };

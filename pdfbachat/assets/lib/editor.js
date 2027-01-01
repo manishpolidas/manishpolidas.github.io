@@ -4,6 +4,7 @@ import { $$, el, uid, L, FAM, UserError, openJs, openLib, savePdf, render, items
 import { pieces, relay } from "./line-edit.js";
 import { stepsBy, touched, again, calm, fromRight, lineNear, atTop } from "./steps-by.js";
 import { dropzone, dialog, meter, results, toast, field, pickPages, trackLate } from "./ui.js";
+import { dayWay } from "./langs.js";
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const r2 = (n) => Math.round(n * 100) / 100;
@@ -236,7 +237,7 @@ const TYPES = ["rect", "ellipse", "line", "ink", "sym", "mark"];
 /* ---------- Editor ---------- */
 /** The words for the hand in use: a finger taps. */
 const finger = () => matchMedia("(pointer:coarse)").matches, said = (t) => (finger() && t ? t.replace(/\bClick\b/g, "Tap").replace(/\bclicking\b/g, "tapping").replace(/\bclick\b/g, "tap") : t);
-const today = (f) => { const d = new Date(), p = (n) => String(n).padStart(2, "0"), M = d.toLocaleString("en-GB", { month: "long" }); return { dmy: `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`, dash: `${p(d.getDate())}-${p(d.getMonth() + 1)}-${d.getFullYear()}`, mon: `${d.getDate()} ${d.toLocaleString("en-US", { month: "short" })} ${d.getFullYear()}`, long: `${d.getDate()} ${M} ${d.getFullYear()}`, iso: `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`, mdy: `${p(d.getMonth() + 1)}/${p(d.getDate())}/${d.getFullYear()}` }[f]; };
+const today = (f) => { const d = new Date(), p = (n) => String(n).padStart(2, "0"), M = d.toLocaleString("en-GB", { month: "long" }); return { dmy: `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`, dash: `${p(d.getDate())}-${p(d.getMonth() + 1)}-${d.getFullYear()}`, mon: dayWay === "en-US" ? `${d.toLocaleString("en-US", { month: "short" })} ${d.getDate()}, ${d.getFullYear()}` : `${d.getDate()} ${d.toLocaleString("en-US", { month: "short" })} ${d.getFullYear()}`, long: dayWay === "en-US" ? `${M} ${d.getDate()}, ${d.getFullYear()}` : `${d.getDate()} ${M} ${d.getFullYear()}`, iso: `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`, mdy: `${p(d.getMonth() + 1)}/${p(d.getDate())}/${d.getFullYear()}` }[f]; };
 const TOOLS = {
   select: { name: "Select", hint: "Click something you added to move, resize or change it. Drag an empty part to scroll." },
   edittext: { name: "Edit text", stay: true, hint: "Click a line of the page to replace it. The old words are covered, but stay underneath in the file. To remove them for good, use Redact PDF." },
@@ -253,7 +254,7 @@ const TOOLS = {
   link: { name: "Link", how: "drag", hint: "Drag over the area that should open a web page or another page." }, note: { name: "Note", how: "click", hint: "Click where the note goes. Readers open it by clicking the icon." },
 };
 const DEF = {
-  text: { fam: "sans", size: 12, color: "#000000", align: "left", bold: false, italic: false, op: 1 }, date: { fam: "sans", size: 12, color: "#000000", fmt: "dmy" },
+  text: { fam: "sans", size: 12, color: "#000000", align: "left", bold: false, italic: false, op: 1 }, date: { fam: "sans", size: 12, color: "#000000", fmt: dayWay === "en-US" ? "mdy" : "dmy" },
   tick: { stroke: "#0b6638", big: 14 }, cross: { stroke: "#b42318", big: 13 }, dot: { stroke: "#000000", big: 9 }, stamp: { stroke: "#b42318", text: "APPROVED", op: 0.9 }, whiteout: { fill: "#ffffff" },
   rect: { stroke: "#b42318", sw: 2, fill: "", op: 1 }, ellipse: { stroke: "#b42318", sw: 2, fill: "", op: 1 }, line: { stroke: "#b42318", sw: 2, op: 1 }, arrow: { stroke: "#b42318", sw: 2, op: 1 }, pen: { stroke: "#1a3fb0", sw: 2, op: 1 },
   hl: { stroke: "#ffe14d", op: 1 }, ul: { stroke: "#0b6638", op: 1 }, st: { stroke: "#b42318", op: 1 }, note: { stroke: "#ffd84d", text: "" }, link: { url: "", page: null },

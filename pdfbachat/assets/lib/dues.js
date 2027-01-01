@@ -9,6 +9,7 @@ import { button, paperPick, BASE } from "./kit.js";
 import { wordsOver, allow } from "./unseen.js";
 import { purse, recount, currencies, usual, known } from "./currency.js";
 import { amount } from "./amount.js";
+import { dayWay } from "./langs.js";
 
 export const REMIND = 20;
 const KEY = "pb-dues", APP = "pb-dues", MAX = 1e11, SHOW = 100, ROWS = 30, wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -33,7 +34,7 @@ const RS = { code: "INR", name: "rupees", sign: "₹", tag: "Rs", dec: 2, money,
 export const purseOf = (c) => (!c || c === "INR" ? RS : purse(c));
 export const iso = (d) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), today = () => iso(new Date());
 const real = (s) => typeof s === "string" && /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(new Date(s)) && new Date(s).toISOString().slice(0, 10) === s;
-export const MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), nice = (s) => { const [y, m, d] = s.split("-"); return `${+d} ${MON[m - 1]} ${y}`; };
+export const MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), nice = (s) => { const [y, m, d] = s.split("-"); return dayWay === "en-US" ? `${MON[m - 1]} ${+d}, ${y}` : `${+d} ${MON[m - 1]} ${y}`; };
 export const dateBad = (s) => (!s ? "Choose the date." : !real(s) || s < "1950" ? "Check the date." : s > today() ? "That date is after today." : "");
 export const flat = (s) => String(s).normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim(), tidy = (s, n) => String(s).replace(/\s+/g, " ").trim().slice(0, n);
 /** Ids carry the time they were made, so they also sort by it. */

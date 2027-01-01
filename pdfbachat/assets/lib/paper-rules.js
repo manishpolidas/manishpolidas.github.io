@@ -3,10 +3,11 @@
 import { el, uid, $$, FAM, drawLine, measure, savePdf } from "./core.js";
 import { field, dialog, toast } from "./ui.js";
 import { newDoc, addHtml, finish, gridOf, family } from "./html2pdf.js";
+import { dayWay } from "./langs.js";
 
 const KEY = "pb-rules", MOST = 60, IN = 72, CM = 72 / 2.54, SIDES = ["top", "right", "bottom", "left"], SPACE = { single: 1.15, half: 1.725, double: 2.3 }, SAID = { single: "single space", half: "one and a half space", double: "double space" };
 const PAPER = { a4: "A4", letter: "Letter", legal: "Legal", a3: "A3", a5: "A5" }, LETTERS = { serif: "Serif", sans: "Sans", mono: "Fixed width" }, HEAD = 9, HEADH = 14;
-const fmt = (n, d = 2) => n.toLocaleString(undefined, { maximumFractionDigits: d }), day = (at) => new Date(at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const fmt = (n, d = 2) => n.toLocaleString(undefined, { maximumFractionDigits: d }), day = (at) => new Date(at).toLocaleDateString(dayWay, { day: "numeric", month: "short", year: "numeric" });
 /** "2.5", "2,5" and the digits of other scripts -> a number, null when empty, NaN when it is no number. */
 export function typed(s) {
   s = String(s ?? "").trim().replace(/\p{Nd}/gu, (c) => { const n = c.codePointAt(0); return (n >= 0x900 && n < 0xd80 ? n - 6 : n) & 15; }).replace(/[,\u066b]/, "."); return s === "" ? null : /^(\d+\.?\d*|\.\d+)$/.test(s) ? +s : NaN;

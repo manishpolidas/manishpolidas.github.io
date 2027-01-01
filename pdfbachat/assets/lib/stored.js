@@ -3,6 +3,7 @@
 import { el, size, plural, stem } from "./core.js";
 import { toast } from "./ui.js";
 import { BESIDE, join, tidy } from "./mine-more.js";
+import { dayWay } from "./langs.js";
 
 const STAY = "Until you remove it", TAB = "Until this tab is closed", HOUR = "Up to an hour", OURS = /^(pb-|pdfbachat)/, STORES = { pdfbachat: "hand", "pdfbachat-zip": "keep" }, FEW = 10;
 const row = (x) => !!x && typeof x === "object" && !Array.isArray(x), list = (v) => (Array.isArray(v) ? v : []), enc = new TextEncoder(), cap = (t) => t.replace(/^\p{L}/u, (c) => c.toUpperCase()), q = (t) => `“\u2068${t}\u2069”`;
@@ -14,7 +15,7 @@ export const ofPaper = (k, id) => /^[dft]:/.test(k) ? k.slice(2) === id : k.star
 /** My papers: the names under which its records stand. With a password this is all that can be known. */
 export const paperIds = (v) => [...new Set(v.map(([k]) => /^[df]:(.+)$/.exec(k)?.[1]).filter(Boolean))];
 export const inKb = (n) => (n < 1024 ? "under 1 KB" : size(n));
-const MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), day = (at) => { const d = new Date(typeof at === "string" && at.includes("-") ? at + "T00:00" : +at); return at && !isNaN(d) ? `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}` : ""; }, ago = (at) => { const m = Math.floor((Date.now() - at) / 6e4); return m < 1 ? "put here just now" : `put here ${plural(m, "minute")} ago`; };
+const MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), day = (at) => { const d = new Date(typeof at === "string" && at.includes("-") ? at + "T00:00" : +at); return !at || isNaN(d) ? "" : dayWay === "en-US" ? `${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}` : `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`; }, ago = (at) => { const m = Math.floor((Date.now() - at) / 6e4); return m < 1 ? "put here just now" : `put here ${plural(m, "minute")} ago`; };
 /** Files of the browser's database may go with their record, so their bytes are taken along. */
 async function solid(v) {
   if (v instanceof Blob) { if (v.size > 2e8) return v; try { const b = await v.arrayBuffer(); return v instanceof File ? new File([b], v.name, { type: v.type, lastModified: v.lastModified }) : new Blob([b], { type: v.type }); } catch { return v; } }

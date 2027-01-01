@@ -184,7 +184,7 @@ async function kit(doc) {
 
 /**
  * Lay html out and append it to doc as pages. o: {size:[w,h] pt, margin: pt | [top,right,bottom,left], css, width: layout width in CSS px,
- * scale, fit: shrink when wider than the page (default true), progress, stats:{missing}, grid: text on lines at a fixed distance, see gridOf, lang: the language when it is known, labels: that of our own words in it, taken when the text does not tell}
+ * cols: sections marked data-cols stand in columns, stats.oneCol tells when one did not fit, scale, fit: shrink when wider than the page (default true), progress, stats:{missing}, grid: text on lines at a fixed distance, see gridOf, lang: the language when it is known, labels: that of our own words in it, taken when the text does not tell}
  */
 export async function addHtml(doc, html, o = {}) {
   const [PW, PH] = o.size || [595.28, 841.89], mg = Array.isArray(o.margin) ? [...o.margin] : Array(4).fill(o.margin ?? 42), prog = o.progress || (() => {});
@@ -212,13 +212,19 @@ export async function addHtml(doc, html, o = {}) {
       const want = Math.min(root.scrollWidth, W * 5); k *= W / want; W = want; H = chh / k;
       frame.style.width = W + "px"; frame.style.height = H + "px";
     }
-    if (!G) fixImg();
-    const r = await collect(idoc, win, body, root, K, H, prog, G); if (K.text.length < 30000) K.text += body.innerText + "\n"; K.ours ||= o.labels; K.lang ||= o.lang || root.lang || idoc.querySelector("body>[lang]")?.lang || "";
-    const pages = G ? gridPages(r, G) : paginate(r, H);
+    if (!G) fixImg(); let sheets = null, list = !G && o.cols ? strips(body, W) : [];
+    let r = await collect(idoc, win, body, root, K, H, prog, G);
+    for (let i = 0; list.length && i < 9; i++) {
+      let t = null; try { t = await flow(r, H, list, (a, b) => collect(idoc, win, body, root, K, H, () => {}, null, a == null ? null : [a, b]), prog); } catch (e) { console.warn("Columns left out", e); for (const S of list) single(S.e); }
+      if (t && !t.bad.size) { r = t.r; sheets = t; break; } for (const S of t?.bad || []) single(S.e); stats.oneCol = true; list = strips(body, W); r = await collect(idoc, win, body, root, K, H, prog, G);
+    }
+    if (o.cols && body.querySelector(":scope>[data-one]")) stats.oneCol = true;
+    if (K.text.length < 30000) K.text += body.innerText + "\n"; K.ours ||= o.labels; K.lang ||= o.lang || root.lang || idoc.querySelector("body>[lang]")?.lang || "";
+    const pages = sheets ? sheets.pages : G ? gridPages(r, G) : paginate(r, H);
     if (G) { mg[0] -= G.t0 * k; stats.lines = G.lines; stats.pages = pages.length; } // the letters of the first line start at the margin, not the space above them
     await resolvePics(doc, K, idoc, r.pics, prog); if (K.unseen.f) { inLines(K, r.ops); stats.unseen = true; }
     r.tags = K.untagged ? null : sorted(r.ops, gather(win, doc)); if (!r.tags) K.untagged = true;
-    await emit(doc, K, r, pages, { k, PW, PH, mg, W, H, prog, bands, G });
+    await emit(doc, K, r, pages, { k, PW, PH, mg, W, H, prog, bands, G, bars: sheets?.bars });
   } finally { frame.remove(); }
   return doc;
 }
@@ -263,8 +269,8 @@ function pseudo(d, win) {
   for (const [e, w, s] of add) w === "before" ? e.prepend(s) : e.append(s);
 }
 
-async function collect(idoc, win, body, root, K, H, prog, G) {
-  const res = { ops: [], atoms: [], forced: [], tables: [], links: [], ids: new Map(), pics: new Map(), bg: null };
+async function collect(idoc, win, body, root, K, H, prog, G, only) {
+  const res = { ops: [], atoms: [], forced: [], turns: [], tables: [], links: [], ids: new Map(), pics: new Map(), bg: null };
   const range = idoc.createRange(), g = idoc.createElement("canvas").getContext("2d"), asc = new Map();
   let t0 = performance.now(), done = 0, keep = null, run = null, here = null, who = null, count = 0, zUsed = false;
   const total = idoc.querySelectorAll("body *").length || 1;
@@ -455,9 +461,10 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
     if (e.id && !c.grp) res.ids.set(e.id, e.getBoundingClientRect().top); if (tag === "a" && e.name) res.ids.set(e.name, e.getBoundingClientRect().top);
     let r = null;
     if (!inl && !cont) {
-      r = e.getBoundingClientRect();
+      r = e.getBoundingClientRect(); if (only && (r.bottom < only[0] || r.top > only[1])) return;
       if (!inl && e !== body && e !== root) {
         if (!c.grp) {
+          if (e.hasAttribute("data-cb") && e.closest("body>[data-cols]")) res.turns.push(r.bottom);
           if (/^(page|always|left|right|recto|verso|all)$/.test(cs.breakBefore)) res.forced.push(r.top);
           if (/^(page|always|left|right|recto|verso|all)$/.test(cs.breakAfter)) res.forced.push(r.bottom);
           if ((tag === "tr" && r.height < H * 0.5) || (/^avoid/.test(cs.breakInside) && r.height <= H)) atom(r.top, r.bottom);
@@ -606,6 +613,97 @@ function paginate(r, H) {
   return pages;
 }
 
+/* ---------- Columns of a Word section (o.cols) ---------- */
+/** Each section with columns is laid out as one long strip, as wide as a column. The strip is cut later and its pieces stand side by side. */
+function strips(body, W) {
+  const out = []; for (const e of body.querySelectorAll(":scope>[data-cols]")) {
+    const c = JSON.parse(e.getAttribute("data-cols")), n = c.n; let g = (c.s || Array(n - 1).fill(c.space)).map((v) => v / PX), w = c.w?.map((v) => v / PX) || Array(n).fill((W - g.reduce((a, b) => a + b, 0)) / n);
+    if (c.w) { const z = W / (w.reduce((a, b) => a + b, 0) + g.reduce((a, b) => a + b, 0)); w = w.map((v) => v * z); g = g.map((v) => v * z); } if (!(Math.min(...w) >= 40)) { single(e); continue; }
+    let at = 0; const x = w.map((v, i) => { const p = c.rtl ? W - at - v : at; at += v + (g[i] || 0); return p; }), lo = Math.min(...w), hi = Math.max(...w), S = { e, w, x, g, lo, rtl: c.rtl, sep: c.sep, bal: c.bal, even: hi - lo < 1 };
+    for (const [k, v] of [["display", "flow-root"], ["width", hi + "px"], ["overflow-wrap", "anywhere"]]) e.style.setProperty(k, v);
+    if (!S.even) {
+      const d = e.ownerDocument, f = (S.f = d.createElement("div")); f.style.cssText = `float:right;width:${hi - lo}px;height:0`; e.prepend(f);
+      for (const t of e.querySelectorAll("table")) if (!t.parentElement.closest("table")) { const b = d.createElement("div"); b.style.cssText = "position:relative;break-inside:avoid"; t.replaceWith(b); b.append(t); t.style.position = "absolute"; (S.tabs ||= []).push(b); }
+    }
+    hold(S, w[0], -Infinity); out.push(S);
+  } return out;
+}
+/** Back to one column: for a section that cannot be set in columns without words over words. */
+function single(e) { e.removeAttribute("data-cols"); e.setAttribute("data-one", ""); e.style.cssText = ""; e.querySelector(":scope>div[style*=shape-outside]")?.remove(); }
+/** Nothing that starts below y may be wider than a column of this width. */
+function hold(S, w, y) {
+  const top = (e) => e.getBoundingClientRect().top >= y - EPS, pt = (v) => (/pt$/.test(v) ? parseFloat(v) / PX : 0), part = (q, z) => { for (const k of ["width", "height", "left", "top"]) if (pt(q.style[k])) q.style[k] = pt(q.style[k]) * z + "px"; };
+  for (const b of S.tabs || []) if (top(b)) { b.style.width = w + "px"; b.style.height = b.firstElementChild.offsetHeight + "px"; }
+  for (const i of S.e.querySelectorAll("img")) {
+    const p = i.parentElement, b = p.style.overflow === "hidden" ? p : i; if (!top(b)) continue; const all = b === i ? [i] : [p, i]; for (const q of all) q.style.cssText = q.was ??= q.style.cssText;
+    const v = pt(b.style.width); if (v > w) for (const q of all) part(q, w / v); else if (!v) b.style.maxWidth = w + "px";
+    if (/left|right/.test(b.style.float) && w - Math.min(v, w) < 60) { b.style.float = "none"; b.style.display = "block"; b.style.margin = "4pt 0"; } // no room for words beside it
+    else if (b.style.float === "right" && S.f) { if (w - S.lo < Math.min(v, w) * 0.9) b.style.marginRight = S.lo - w + "px"; else { b.style.float = "left"; b.style.margin = "0 9pt 6pt 0"; } } else if (b.style.float === "left" && S.f && Math.min(v, w) > S.lo * 0.85) { b.style.float = "none"; b.style.display = "block"; }
+  }
+  for (const b of S.e.querySelectorAll("div")) if (/inline-block|absolute/.test(b.style.display + b.style.position) && pt(b.style.width) && top(b)) b.style.maxWidth = w + "px";
+}
+/** Cuts pieces off the strip r.ops, from the top down. */
+function cutter(r, H) {
+  const ops = [...r.ops].sort((a, b) => a.a - b.a), tops = ops.map((o) => o.a), reach = [], atoms = r.atoms.filter((a) => a[1] - a[0] <= H + EPS && a[1] > a[0]).sort((a, b) => a[0] - b[0]); let m = -1e9; for (const o of ops) reach.push((m = Math.max(m, o.b)));
+  const stops = [...[...new Set(r.forced)].map((y) => ({ y, page: true })), ...(r.turns || []).map((y) => ({ y }))].sort((a, b) => a.y - b.y), below = (arr, v, f = (x) => x) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (f(arr[m]) < v) lo = m + 1; else hi = m; } return lo; };
+  const over = (y) => { const i = below(tops, y - EPS); return i > 0 && reach[i - 1] > y + EPS; }, foot = (y) => reach[below(tops, y - EPS) - 1] ?? -1e9;
+  return {
+    foot, first: (y) => tops[below(tops, y - EPS)], more: (y, end) => over(y) || (tops[below(tops, y - EPS)] ?? Infinity) < end - EPS,
+    /** -> the next piece that fits in a height, or null when what comes next needs more. clean: after a break that was asked for. fresh: at the top of a page. */
+    next(y, clean, room, end, fresh) {
+      const from = y; let st; for (;;) {
+        st = stops.find((s) => s.y > y + EPS && s.y <= end + EPS); const nf = st ? st.y : Infinity, nx = Math.min(tops[below(tops, y - EPS)] ?? end, end), cross = over(y);
+        if (!cross && !clean && nx > y) { y = Math.min(nx, nf); if (y === nf) { if (!st.page || fresh) { clean = true; continue; } return { y, y1: y, sh: 0, head: null, stop: st, n: 1 }; } }
+        if (clean && st?.page && fresh && !cross && nx >= nf - EPS) { y = nf; continue; } break;
+      }
+      const head = r.tables.find((t) => t.hb <= y + EPS && t.b > y + 4 && t.a < y - EPS) || null, sh = head ? head.h : 0, lim = y + room - sh; let y1 = Math.min(lim, end);
+      if (st && st.y <= lim + EPS) return { y, y1: st.y, sh, head, stop: st, n: st.page ? 1 : stops.filter((s) => !s.page && Math.abs(s.y - st.y) < EPS).length };
+      if (room < H - EPS) { if (lim < y + 1) return null; for (let j = below(atoms, Math.min(from, y) - EPS, (a) => a[0]); j < atoms.length && atoms[j][0] <= y + EPS; j++) if (atoms[j][1] > lim + EPS) return null; }
+      if (lim < end - EPS) for (let again = true; again; ) { again = false; for (let j = below(atoms, y1 - EPS, (a) => a[0]) - 1; j >= 0 && atoms[j][0] > y + EPS; j--) if (atoms[j][1] > y1 + EPS) { y1 = atoms[j][0]; again = true; } }
+      return { y, y1, sh, head, stop: null, n: 1 };
+    },
+  };
+}
+/** Puts the whole text on pages: parts in one column and parts in several follow each other down the page. read(y0, y1) reads the layout anew, all of it or what stands between two heights. -> {r, pages, bars}, or {bad} with the sections that do not work out */
+async function flow(r, H, list, read, prog) {
+  let t0 = performance.now();
+  const pages = [], bars = [], air = (v) => (v < 5 ? Math.max(0, v / 2) : Math.min(16, v - 2)); let p = 0, used = 0, full = false, q = cutter(r, H); const turn = () => { if (full) { p++; used = 0; full = false; } }, edge = (e, k) => e.getBoundingClientRect()[k];
+  const one = (from, end) => {
+    let y = from, clean = true, last = null; while (q.more(y, end)) { turn(); const t = q.next(y, clean, H - used, end, !used); if (!t) { full = true; continue; } last = { ...t, p, dx: 0, top: used }; pages.push(last); y = t.y1; clean = !!t.stop; full = true; }
+    if (!last) used += Math.max(0, end - from); else if (last.stop) return; else used = last.top + last.sh + end - last.y; full = used > H - 1;
+  };
+  for (let s = 0, y = Math.min(0, q.first(-1e9) ?? 0); s <= list.length; s++) {
+    const S = list[s], end = S ? edge(S.e, "top") : Math.max(y, q.foot(1e9)); one(y, end); if (!S) break; y = end;
+    const n = S.w.length, cuts = [], long = () => (S.even ? edge(S.e, "bottom") : Math.max(...[...S.e.children].filter((e) => e !== S.f).map((e) => edge(e, "bottom") + (parseFloat(S.e.ownerDocument.defaultView.getComputedStyle(e).marginBottom) || 0))));
+    // Columns of different widths: what floats on the right of the strip is as wide as each column is narrower than the widest, so the lines after a cut break anew.
+    const shape = async (c, at, h) => {
+      while (cuts.length && cuts.at(-1).y >= at - EPS) cuts.pop(); cuts.push({ y: at, w: S.w[c] }); const t0 = edge(S.f, "top"), far = Math.round(((long() - t0) * 1.5 * Math.max(...S.w)) / S.lo + 3000), edgeAt = (i) => (!i ? 0 : !cuts[i] ? far : cuts[i].y - t0 + (cuts[i].w < cuts[i - 1].w ? 1.5 : -1.5)), pts = cuts.flatMap((k, i) => [[k.w - S.lo, edgeAt(i)], [k.w - S.lo, edgeAt(i + 1)]]), F = Math.max(...S.w) - S.lo; hold(S, S.w[c], at); // first, or the browser looks far down the page for room
+      S.f.style.height = far + "px"; S.f.style.shapeOutside = `polygon(${[...pts, [F, far], [F, 0]].map((v) => v.map((n) => f2(n) + "px").join(" ")).join(",")})`;
+      q = cutter(await read(at - 5, at + Math.min(h, H) + 400), H); if (!q.more(at, 9e5)) q = cutter(await read(), H);
+    };
+    const fill = async (y, clean, h) => {
+      const out = []; let stop = null; for (let c = 0; c < n; c++) {
+        if (!S.even) await shape(c, y, h); const end = long(); if (!q.more(y, end)) break; const t = q.next(y, clean, h, end, !c && !used); if (!t) { if (!c) return { out, more: true }; break; }
+        out.push({ ...t, c, foot: Math.min(t.y1, Math.max(t.y, q.foot(t.y1))) }); y = t.y1; clean = !!(stop = t.stop); if (stop?.page) break; if (stop) c += t.n - 1; else if (!S.even && q.more(y, end)) y = Math.max(t.y + 1, (q.foot(y) + q.first(y)) / 2);
+      } return { out, y, clean, stop, more: q.more(y, long()) };
+    };
+    for (let clean = true, more = true, k = 0; more && k < 4000; k++) {
+      if (performance.now() - t0 > 60) { prog(0.5, "Filling the columns"); await tick(); t0 = performance.now(); } turn(); const room = H - used; let f = await fill(y, clean, room); if (!f.out.length) { if (!f.more) break; full = true; continue; }
+      if (S.bal && !f.more && !f.stop?.page) {
+        let lo = 0, hi = room, best = room; for (let i = 0; i < 12 && hi - lo > 1; i++) { const m = (lo + hi) / 2, g = await fill(y, clean, m); if (g.out.length && !g.more) { best = hi = m; f = g; } else lo = m; } if (!S.even) f = await fill(y, clean, best);
+      }
+      let tall = Math.max(...f.out.map((t) => Math.min(room, t.sh + t.foot + air((q.first(t.y1) ?? 0) - t.foot) - t.y))); const l = f.out.at(-1); if (!f.more && !f.stop) tall = Math.max(tall, l.sh + Math.min(long(), l.y + H) - l.y);
+      for (const t of f.out) { pages.push({ ...t, p, dx: S.x[t.c], top: used, S }); if (S.sep && t.c && t.y1 > t.y) bars.push({ p, x: S.rtl ? S.x[t.c] + S.w[t.c] + S.g[t.c - 1] / 2 : S.x[t.c] - S.g[t.c - 1] / 2, y: used, h: Math.min(tall, room) }); }
+      y = f.y; clean = f.clean; more = f.more; full = more || !!f.stop?.page; if (!full) { used += tall; full = used > H - 1; }
+    }
+    if (!S.even) { S.f.style.height = long() - edge(S.f, "top") + "px"; r = await read(); q = cutter(r, H); } y = edge(S.e, "bottom");
+  }
+  // No words may stand on others or off the page.
+  const bad = new Set(), at = finder(pages); for (const o of r.ops) { if (!o.text && !o.kids) continue; const t = pages[at((o.a + o.b) / 2)], S = t?.S; if (!S) continue; const c = t.c, left = S.rtl ? S.g[c] : S.g[c - 1], right = S.rtl ? S.g[c - 1] : S.g[c]; if (o.b - t.y + t.sh + t.top > H + 4 || o.a < t.y - 4 || (right != null && o.x1 > S.w[c] + right * 0.7) || (left != null && o.x0 < -left * 0.7)) bad.add(S); }
+  return { r, pages, bars, bad };
+}
+const finder = (pages) => (y) => { let lo = 0, hi = pages.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (pages[m].y <= y + EPS) lo = m; else hi = m - 1; } return lo; };
+
 /* ---------- Text on lines at a fixed distance (o.grid). Off unless a tool asks for it, then every line of the page has its place. ---------- */
 /**
  * grid: {size: pt, font: "serif" | "sans" | "mono", pitch: pt from base line to base line, or count: lines that fill the page, gap: an empty line between paragraphs, rtl,
@@ -741,8 +839,9 @@ export async function finish(doc) {
   return doc;
 }
 
-async function emit(doc, K, r, pages, { k, PW, PH, mg, prog, bands, G }) {
-  const { P } = K, base = doc.getPageCount(), ctx = doc.context, buckets = pages.map(() => []), at = (y) => { let lo = 0, hi = pages.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (pages[m].y <= y + EPS) lo = m; else hi = m - 1; } return lo; };
+// A piece of the text is {y, y1, sh, head} and, with columns, {p: its page, dx: how far to the right, top: how far down that page}.
+async function emit(doc, K, r, pages, { k, PW, PH, mg, prog, bands, G, bars = [] }) {
+  const { P } = K, base = doc.getPageCount(), ctx = doc.context, buckets = pages.map(() => []), at = finder(pages), sheets = []; pages.forEach((t, i) => { t.p ??= i; t.dx ||= 0; t.top ||= 0; (sheets[t.p] ||= []).push(i); });
   const heads = new Map();
   for (const o of r.ops) {
     if (o.th) { if (!heads.has(o.th)) heads.set(o.th, []); heads.get(o.th).push(o); }
@@ -750,33 +849,38 @@ async function emit(doc, K, r, pages, { k, PW, PH, mg, prog, bands, G }) {
   }
   for (const f of Object.values(K.fonts)) f.f ||= await f.get();
   const refs = []; let t0 = performance.now(), told = 0;
-  K.pageOf = (id) => { const y = r.ids.get(id); return y == null ? "" : base + at(y) + 1; };
-  for (let i = 0; i < pages.length; i++) {
-    const pg = pages[i], used = fresh(), oy = pg.y - pg.sh, late = [];
+  K.pageOf = (id) => { const y = r.ids.get(id); return y == null ? "" : base + pages[at(y)].p + 1; };
+  for (let i = 0; i < sheets.length; i++) {
+    let pg, oy; const used = fresh(), late = [];
     const note = noter(K, used); K.page = base + i + 1;
     let marks = 0; const own = new Set(), T = r.tags, art = (t) => (T && t ? DECOR + t + "EMC\n" : t), mark = (o, say) => {
-      const m = marks++; o.leaf.i = i; o.leaf.m = m; if (o.pic) T.box(o.tag, [mg[3] + o.x0 * k, PH - mg[0] - (o.b - oy) * k, mg[3] + o.x1 * k, PH - mg[0] - (o.a - oy) * k]);
+      const m = marks++; o.leaf.i = i; o.leaf.m = m; if (o.pic) T.box(o.tag, [mg[3] + (o.x0 + pg.dx) * k, PH - mg[0] - (o.b - oy) * k, mg[3] + (o.x1 + pg.dx) * k, PH - mg[0] - (o.a - oy) * k]);
       return `/${o.tag.s} <</MCID ${m}${say ? ` /ActualText ${hex16(say)}` : ""}>> BDC\n`;
     }; K.mark = null;
-    const L0 = -mg[3] / k, band = `${f2(L0)} ${f2(pg.sh - 0.5)} ${f2(PW / k)} ${f2(pg.y1 - pg.y + 1)} re W n `, parts = [];
+    const L0 = -mg[3] / k, parts = [];
     if (r.bg && r.bg.slice(0, 3).some((v) => v < 1)) parts.push(art(`${rgb(r.bg, "rg")}0 0 ${f2(PW)} ${f2(PH)} re f\n`));
     parts.push(`q ${f4(k)} 0 0 ${f4(-k)} ${f2(mg[3])} ${f2(PH - mg[0])} cm\n`);
-    if (pg.head) parts.push(art((heads.get(pg.head) || []).map((o) => (note(o), G ? onGrid(o, pg.head.ht, 0, pg.sh, G, L0, PW / k) : wrap(o, pg.head.ht))).join(""))); // the heading of the table once more, said already
-    if (T) K.mark = mark; const here = buckets[i].filter((o) => { if (o.tot) { if (o.tag && T) o.mark = mark(o); late.push(o); return false; } note(o); return true; });
+    for (const z of sheets[i]) {
+    pg = pages[z]; oy = pg.y - pg.sh - pg.top; const band = `${f2(L0)} ${f2(pg.top + pg.sh - 0.5)} ${f2(PW / k)} ${f2(pg.y1 - pg.y + 1)} re W n `; if (pg.dx) parts.push(`q 1 0 0 1 ${f2(pg.dx)} 0 cm\n`);
+    if (pg.head) parts.push(art((heads.get(pg.head) || []).map((o) => (note(o), G ? onGrid(o, pg.head.ht, 0, pg.sh, G, L0, PW / k) : wrap(o, pg.head.ht - pg.top))).join(""))); // the heading of the table once more, said already
+    if (T) K.mark = mark; const here = buckets[z].filter((o) => { if (o.tot) { if (o.tag && T) o.mark = mark(o); late.push([pg.dx, oy, o]); return false; } note(o); return true; });
     parts.push(marked(K, here, (o) => (G ? onGrid(o, oy, pg.sh, pg.y1 - oy, G, L0, PW / k) : wrap(o, oy, !o.text && (o.a < pg.y - EPS || o.b > pg.y1 + EPS) ? band : "")))); K.mark = null;
+    if (pg.dx) parts.push("Q\n");
+    }
+    { const b = bars.filter((b) => b.p === i); if (b.length) parts.push(art(b.map((b) => `q 0 G 0.67 w ${f2(b.x)} ${f2(b.y)} m ${f2(b.x)} ${f2(b.y + b.h)} l S Q\n`).join(""))); }
     parts.push("Q\n");
     if (G?.numbers) { const F = K.fonts[G.font + 0], set = new Set(buckets[i].filter((o) => o.text).map((o) => lineOf(o, G) - Math.round(oy / G.N))); used.F.set(F.name, F.f.ref); parts.push(lineNumbers(F, G, { PW, PH, mg, low: mg[2] }, set, G.numbers.restart ? 0 : told)); told += set.size; }
     const page = doc.addPage([PW, PH]), first = !i;
     page.node.set(P.PDFName.of("Resources"), resources(P, ctx, used));
     const main = ctx.register(ctx.flateStream(parts.join(""))); page.node.set(P.PDFName.of("Contents"), main); own.add(main.tag); tagsOf(page, { t: T && T.tree, i, own, ann: new Map() });
     for (const w of ["header", "footer"]) { const b = first && bands[w + "first"] !== undefined ? bands[w + "first"] : bands[w + "all"]; if (b) K.later.push({ page, b, n: base + i + 1, PH }); }
-    if (late.length) K.later.push({ page, b: { r: { ops: late }, x: mg[3], y: mg[0], k, oy }, n: base + i + 1, PH });
+    for (const [dx, y, o] of late) { const l = K.later.at(-1); if (l?.page === page && l.b.k && l.b.dx === dx && l.b.oy === y) l.b.r.ops.push(o); else K.later.push({ page, b: { r: { ops: [o] }, x: mg[3] + dx * k, dx, y: mg[0], k, oy: y }, n: base + i + 1, PH }); }
     refs.push(page);
-    if (performance.now() - t0 > 60) { prog(0.8 + (0.2 * i) / pages.length, `Writing page ${i + 1} of ${pages.length}`); await tick(); t0 = performance.now(); }
+    if (performance.now() - t0 > 60) { prog(0.8 + (0.2 * i) / sheets.length, `Writing page ${i + 1} of ${sheets.length}`); await tick(); t0 = performance.now(); }
   }
   for (const l of r.links) {
-    const i = at((l.y + l.b) / 2), pg = pages[i], Y = (y) => PH - mg[0] - (y - pg.y + pg.sh) * k, a = { Type: "Annot", Subtype: "Link", Rect: [mg[3] + l.x * k, Y(l.b), mg[3] + (l.x + l.w) * k, Y(l.y)].map((v) => Math.round(v * 100) / 100), Border: [0, 0, 0] };
-    if (l.h[0] === "#") { let id = l.h.slice(1); try { id = decodeURIComponent(id); } catch {} const y = r.ids.get(id); if (y == null) continue; const j = at(y); a.Dest = [refs[j].ref, "XYZ", null, PH - mg[0] - (y - pages[j].y + pages[j].sh) * k + 4, null]; }
+    const pg = pages[at((l.y + l.b) / 2)], i = pg.p, X = mg[3] + pg.dx * k, Y = (y) => PH - mg[0] - (y - pg.y + pg.sh + pg.top) * k, a = { Type: "Annot", Subtype: "Link", Rect: [X + l.x * k, Y(l.b), X + (l.x + l.w) * k, Y(l.y)].map((v) => Math.round(v * 100) / 100), Border: [0, 0, 0] };
+    if (l.h[0] === "#") { let id = l.h.slice(1); try { id = decodeURIComponent(id); } catch {} const y = r.ids.get(id); if (y == null) continue; const t = pages[at(y)]; a.Dest = [refs[t.p].ref, "XYZ", null, PH - mg[0] - (y - t.y + t.sh + t.top) * k + 4, null]; }
     else a.A = { Type: "Action", S: "URI", URI: P.PDFString.of(encodeURI(l.h).replace(/%25/g, "%").replace(/([()\\])/g, "\\$1")) };
     const an = ctx.register(ctx.obj(a)); refs[i].node.addAnnot(an);
     const T = r.tags, b = T && T.link(l.e), said = (l.e.textContent || l.e.querySelector("img")?.alt || "").replace(/\s+/g, " ").trim(); if (said) ctx.lookup(an).set(P.PDFName.of("Contents"), P.PDFHexString.fromText(said)); if (b) { b.k.push({ i, o: an.tag }); noteOf(refs[i]).ann.set(an.tag, an); }

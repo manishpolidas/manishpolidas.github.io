@@ -5,6 +5,7 @@ import { el, uid } from "./core.js";
 import { dialog } from "./ui.js";
 import { wordsOf, reader, MOST } from "./advert.js";
 import { KEY, SAMPLES, sample } from "./resume.js";
+import { dayWay } from "./langs.js";
 
 export const SET = "pb-cvs", FIRST = "1", MINE = "My resume";
 const TEXT = ["name", "role", "contact", "summary", "skills", "extra"], LISTS = ["jobs", "edu", "proj"], row = (x) => x && typeof x === "object" && !Array.isArray(x), str = (s) => (typeof s === "string" ? s : "");
@@ -74,7 +75,7 @@ export const add = (s, name, d, after) => { const it = { id: uid(), name, at: Da
 
 /* ---------- On the page ---------- */
 const MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
-export const day = (at) => { const d = new Date(at); return at && !isNaN(d) ? `Changed ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}` : ""; };
+export const day = (at) => { const d = new Date(at); return !at || isNaN(d) ? "" : `Changed ${dayWay === "en-US" ? `${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}` : `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`}`; };
 /** A name inside a sentence, whichever way it is written. */
 export const q = (n) => `“\u2068${n}\u2069”`;
 /** Asks for a name. -> the name, or null */

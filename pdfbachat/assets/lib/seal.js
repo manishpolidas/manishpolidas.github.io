@@ -3,6 +3,7 @@
 import { L, el, openJs, openLib, render, out, download, drawLine, measure, plural, size, stem, uid } from "./core.js";
 import { dropzone, dialog, meter, toast, busy } from "./ui.js";
 import { button, job, viewRect, put } from "./kit.js";
+import { dayWay } from "./langs.js";
 
 /* ---------- ASN.1: the boxes in boxes a certificate is made of ---------- */
 /** One box: {c: class 0 to 3, t: number, k: it holds boxes, s: start, b: start of what is inside, e: its end, z: end of the whole}. A length that is not given (80) ends at 00 00. */
@@ -36,7 +37,7 @@ function moment(y, mo, d, h, mi, s, off) { const ms = Date.UTC(y, mo - 1, d, h, 
 const zone = (s) => { const m = /^([+-])(\d\d)'?(\d\d)?/.exec(s || ""); return m ? (m[1] === "-" ? -1 : 1) * (+m[2] * 60 + +(m[3] || 0)) : /^Z/i.test(s || "") ? 0 : null; };
 const certTime = (x) => { const s = String.fromCharCode(...inner(x)), m = x.t === 23 ? /^(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)?(.*)$/.exec(s) : /^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)?(\d\d)?(?:[.,]\d+)?(.*)$/.exec(s); if (!m) return null; const y = +m[1]; return moment(x.t === 23 ? (y < 50 ? 2000 + y : 1900 + y) : y, +m[2], +m[3], +m[4], +(m[5] || 0), +(m[6] || 0), zone(m[7]) ?? 0); };
 const pdfTime = (s) => { const m = /^\s*(?:D:)?(\d{4})(\d\d)?(\d\d)?(\d\d)?(\d\d)?(\d\d)?\s*(.*)$/.exec(s || ""); return m && moment(+m[1], +(m[2] || 1), +(m[3] || 1), +(m[4] || 0), +(m[5] || 0), +(m[6] || 0), zone(m[7])); };
-const day = (t) => (t ? `${t.d} ${MONTH[t.mo - 1]} ${t.y}` : "a date that cannot be read"), utc = (o) => (o == null ? "no time zone given" : o ? `UTC${o < 0 ? "-" : "+"}${Math.floor(Math.abs(o) / 60)}${Math.abs(o) % 60 ? ":" + two(Math.abs(o) % 60) : ""}` : "UTC"), clock = (t) => `${day(t)}, ${two(t.h)}:${two(t.mi)} (${utc(t.off)})`;
+const day = (t) => (t ? dayWay === "en-US" ? `${MONTH[t.mo - 1]} ${t.d}, ${t.y}` : `${t.d} ${MONTH[t.mo - 1]} ${t.y}` : "a date that cannot be read"), utc = (o) => (o == null ? "no time zone given" : o ? `UTC${o < 0 ? "-" : "+"}${Math.floor(Math.abs(o) / 60)}${Math.abs(o) % 60 ? ":" + two(Math.abs(o) % 60) : ""}` : "UTC"), clock = (t) => `${day(t)}, ${two(t.h)}:${two(t.mi)} (${utc(t.off)})`;
 
 /* ---------- A certificate ---------- */
 const PART = { "2.5.4.3": "CN", "2.5.4.4": "SN", "2.5.4.5": "serialNumber", "2.5.4.6": "C", "2.5.4.7": "L", "2.5.4.8": "ST", "2.5.4.9": "street", "2.5.4.10": "O", "2.5.4.11": "OU", "2.5.4.12": "title", "2.5.4.17": "postalCode", "2.5.4.20": "phone", "2.5.4.42": "GN", "2.5.4.65": "pseudonym", "2.5.4.97": "organisation number", "1.2.840.113549.1.9.1": "email", "0.9.2342.19200300.100.1.1": "UID", "0.9.2342.19200300.100.1.25": "DC" };

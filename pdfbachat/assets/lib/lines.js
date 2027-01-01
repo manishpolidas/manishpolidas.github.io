@@ -6,6 +6,7 @@ import { dropzone, meter, results, busy, toast } from "./ui.js";
 import { button, choice, keepLang } from "./kit.js";
 import { pattern, searchable } from "./find.js";
 import { balance, kindOf as carried, other, plain, show, styleOf, U, DP } from "./balance.js";
+import { dayWay } from "./langs.js";
 
 /* ---------- Money and dates ---------- */
 const GROUPS = /^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3})$/;
@@ -33,7 +34,7 @@ export function dateOf(s) {
   return null;
 }
 const isoOf = (y, m, d) => { const t = new Date(Date.UTC(y, m - 1, d)); return t.getUTCMonth() === m - 1 && m > 0 && m < 13 ? t.toISOString().slice(0, 10) : null; };
-const nice = (iso) => { const [y, m, d] = iso.split("-"); return `${d} ${MON[m - 1][0].toUpperCase() + MON[m - 1].slice(1)} ${y}`; };
+const nice = (iso) => { const [y, m, d] = iso.split("-"); const M = MON[m - 1][0].toUpperCase() + MON[m - 1].slice(1); return dayWay === "en-US" ? `${M} ${+d}, ${y}` : `${d} ${M} ${y}`; };
 
 /* ---------- Words of a line, with their places ---------- */
 let ruler; const FF = { sans: "Arial, sans-serif", serif: "'Times New Roman', serif", mono: "'Courier New', monospace" };

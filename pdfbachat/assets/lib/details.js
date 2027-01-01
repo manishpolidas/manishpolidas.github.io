@@ -1,6 +1,6 @@
 // My details: name, address, birth date and more, typed once and used in any form. Kept in this browser only (pb-details), never sent. This file holds the data; the page is details-page.js.
 import { uid } from "./core.js";
-import { inIndia } from "./langs.js";
+import { inIndia, dayWay } from "./langs.js";
 
 const KEY = "pb-details", IN = inIndia(); // names of Indian papers and codes only in India
 export const GROUPS = [["name", "Name"], ["about", "About you"], ["reach", "Phone and email"], ["home", "Address"], ["perm", "Permanent address"], ["family", "Family"], ["work", "Work and study"], ["bank", "Bank"], ["ids", "ID numbers"]];
@@ -37,7 +37,7 @@ export function onDetails(fn) { const s = (e) => { if (e.key === KEY || e.key ==
 /* ---------- Values ---------- */
 const iso = (s) => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ""), d = m && new Date(Date.UTC(m[1], m[2] - 1, m[3])); return d && d.getUTCMonth() === m[2] - 1 && d.getUTCDate() === +m[3] ? m : null; }; // no 45 January
 /** "1999-04-07" in the order a form wants: "dmy" 07/04/1999, "mdy", "ymd", "text" 7 April 1999. sep: between the numbers. */
-export function dateText(s, how = "dmy", sep = "/") { const m = iso(s); if (!m) return ""; const [, y, mo, d] = m; if (how === "text") return `${+d} ${new Date(+y, mo - 1, 1).toLocaleDateString("en-GB", { month: "long" })} ${y}`; return { dmy: [d, mo, y], mdy: [mo, d, y], ymd: [y, mo, d] }[how].join(sep); }
+export function dateText(s, how = "dmy", sep = "/") { const m = iso(s); if (!m) return ""; const [, y, mo, d] = m; if (how === "text") { const M = new Date(+y, mo - 1, 1).toLocaleDateString("en-GB", { month: "long" }); return dayWay === "en-US" ? `${M} ${+d}, ${y}` : `${+d} ${M} ${y}`; } return { dmy: [d, mo, y], mdy: [mo, d, y], ymd: [y, mo, d] }[how].join(sep); }
 /** One value of a person as text, or "". Also: day, month, year, age, address, paddress (one line each), and names worked out from the parts that were typed. */
 export function valueOf(p, k) {
   // An address kept as one line gives way to its parts once the street is typed.

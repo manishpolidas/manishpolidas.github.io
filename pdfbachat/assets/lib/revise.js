@@ -4,6 +4,7 @@
 import { $, el, uid, plural, stem, download } from "./core.js";
 import { dialog, toast } from "./ui.js";
 import { button, showPage } from "./kit.js";
+import { dayWay } from "./langs.js";
 
 export const KEY = "pb-revise", STEPS = [1, 3, 7, 16, 35], EASE = 5;
 const row = (x) => x && typeof x === "object" && !Array.isArray(x), int = (x) => (Number.isInteger(x) ? x : null), nat = (x) => Math.max(0, int(x) || 0);
@@ -11,7 +12,7 @@ const row = (x) => x && typeof x === "object" && !Array.isArray(x), int = (x) =>
 /* ---------- Days. A day is a whole number, counted by the local calendar, and begins at 4 in the morning. ---------- */
 const MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 export const dayNo = (ms = Date.now()) => { const d = new Date(ms); d.setHours(d.getHours() - 4); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
-export const iso = (n) => new Date(n * 864e5).toISOString().slice(0, 10), nice = (n) => { const d = new Date(n * 864e5); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+export const iso = (n) => new Date(n * 864e5).toISOString().slice(0, 10), nice = (n) => { const d = new Date(n * 864e5); return dayWay === "en-US" ? `${MON[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}` : `${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 const fromIso = (s) => (/^\d{4}-\d\d-\d\d$/.test(s) ? Math.round(Date.parse(s + "T00:00:00Z") / 864e5) : NaN);
 
 /* ---------- The rules ----------
@@ -168,7 +169,7 @@ const view = (() => {
       const d = today(s, t), seen = s.cards.filter((c) => c.l === t && !d.ids.includes(c.id)), ok = seen.filter((c) => c.m !== t).length; kids.push(...plan(s, t));
       if (d.ids.length) kids.push(...(d.waiting ? [el("p", {}, `${plural(d.total, "card")} are waiting. Do ${say(d.ids.length)} today? The rest is spread over the next days.`)] : d.end && d.total > d.ids.length ? [el("p", {}, "The last two days: every card comes once, the hard ones first.")] : []), el("p.acts", {}, b(d.waiting ? `Do ${say(d.ids.length)} today` : `${seen.length ? "Go on" : "Start"}: ${plural(d.ids.length, "card")}`, () => begin(), ""), d.waiting > 0 && b(`Do all ${say(d.total)}`, () => begin(true), ".ghost")));
       else kids.push(el("p.rv-done", { role: "status" }, el("b", {}, "Done for today."), ` ${seen.length ? `${plural(seen.length, "card")}, ${say(ok)} known. ` : ""}${d.end && !d.total ? "Every card is done for the exam." : later(s, t)}`), ...(prev ? [el("p.acts", {}, lastCard())] : []), ...(d.waiting ? [el("p.acts", {}, b(`Do ${say(d.waiting)} more that are waiting`, () => begin(true)))] : []));
-      const v = ahead(s, t, 8).slice(1); if (v.some(Boolean)) kids.push(el("ol.rv-week", { "aria-label": "Cards on the next seven days" }, v.map((n, i) => { const x = new Date((t + 1 + i) * 864e5); return el("li", {}, el("b", {}, say(n)), el("span", {}, `${x.getUTCDate()} ${MON[x.getUTCMonth()]}`)); })));
+      const v = ahead(s, t, 8).slice(1); if (v.some(Boolean)) kids.push(el("ol.rv-week", { "aria-label": "Cards on the next seven days" }, v.map((n, i) => { const x = new Date((t + 1 + i) * 864e5); return el("li", {}, el("b", {}, say(n)), el("span", {}, dayWay === "en-US" ? `${MON[x.getUTCMonth()]} ${x.getUTCDate()}` : `${x.getUTCDate()} ${MON[x.getUTCMonth()]}`)); })));
       if (aside) kids.push(el("p", {}, `${plural(aside, "card")} put aside. `, el("button.lnk", { type: "button", onclick: () => { wrong(inSet(id, (x) => { for (const c of x.cards) delete c.p; })); draw(true); } }, "Bring them in")));
     }
     const rev = el("input", { type: "checkbox", id: "rv-rev", checked: s.rev, onchange: () => { if (wrong(inSet(id, (x) => { x.rev = rev.checked; }))) draw(); } });

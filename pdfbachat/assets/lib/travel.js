@@ -3,7 +3,7 @@
 // The pages of the tickets are copied as they are. Only what was typed is kept in this browser (pb-travel), never the papers. Look: travel.css.
 import { L, el, out, rows, readPage, render, openBlob, openJs, openLib, savePdf, visual, visualSize, drawLine, measure, loadImage, canvasOf, toBytes, plural, tick, uid, inIndia, UserError } from "./core.js";
 import { dropzone, field, meter, results, busy, toast, trackLate, handTo } from "./ui.js";
-import { hasRtl } from "./langs.js";
+import { hasRtl, dayWay } from "./langs.js";
 import { wordsOf } from "./lines.js";
 import { datesOf } from "./visits.js";
 
@@ -14,9 +14,10 @@ const utc = (d) => { const [y, m, a] = d.split("-").map(Number); return new Date
 const today = () => { const t = new Date(); return isoOf(t.getFullYear(), t.getMonth() + 1, t.getDate()); };
 const said = (d, o, lang = "en-GB") => new Intl.DateTimeFormat(lang + "-u-ca-gregory-nu-latn", { timeZone: "UTC", ...o }).format(utc(d));
 const LONG = { weekday: "long", day: "numeric", month: "long", year: "numeric" }, DAY = { weekday: "short", day: "numeric", month: "short" }, FULL = { day: "numeric", month: "short", year: "numeric" };
-const long = (d, l) => said(d, LONG, l), short = (d, l) => said(d, DAY, l), plain = (d) => said(d, FULL, "en-GB");
+// English follows the way of writing days here; the calendar file keeps one way for everyone.
+const inEn = (l) => (!l || l === "en-GB" ? dayWay : l), long = (d, l) => said(d, LONG, inEn(l)), short = (d, l) => said(d, DAY, inEn(l)), plain = (d) => said(d, FULL, dayWay), full = (d) => said(d, { day: "numeric", month: "long", year: "numeric" }, dayWay);
 const clock = (t, h12) => { if (!t || !h12) return t || ""; const [h, m] = t.split(":"); return `${h % 12 || 12}:${m} ${h < 12 ? "am" : "pm"}`; };
-const span = (ds) => { const a = [...ds].sort(), x = a[0], y = a.at(-1); return !x ? "" : x === y ? said(x, { day: "numeric", month: "long", year: "numeric" }) : x.slice(0, 7) === y.slice(0, 7) ? `${+x.slice(8)} to ${said(y, { day: "numeric", month: "long", year: "numeric" })}` : `${plain(x)} to ${plain(y)}`; };
+const span = (ds) => { const a = [...ds].sort(), x = a[0], y = a.at(-1); return !x ? "" : x === y ? full(x) : x.slice(0, 7) === y.slice(0, 7) ? dayWay === "en-US" ? full(y).replace(/ \d+,/, ` ${+x.slice(8)} to ${+y.slice(8)},`) : `${+x.slice(8)} to ${full(y)}` : `${plain(x)} to ${plain(y)}`; };
 
 /* ---------- Finding days, times and booking numbers, each with its place on the page ---------- */
 const latin = (s) => s.replace(/[०-९]/g, (c) => c.charCodeAt(0) - 0x966).replace(/[০-৯]/g, (c) => c.charCodeAt(0) - 0x9e6).replace(/[๐-๙]/g, (c) => c.charCodeAt(0) - 0xe50).replace(/[٠-٩۰-۹]/g, (c) => c.charCodeAt(0) & 15);
@@ -422,7 +423,7 @@ function mount(root) {
   }
   async function ics(l) {
     const { fold, value } = await import("./calendar.js"), n = (d) => d.replace(/-/g, ""), stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, ""), v = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Travel folder//EN", "CALSCALE:GREGORIAN"];
-    for (const p of l) v.push("BEGIN:VEVENT", `UID:trip-${p.id}@travel-folder`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${n(p.d)}`, `DTEND;VALUE=DATE:${n(plus(p.k === "Hotel" && p.d2 > p.d ? p.d2 : p.d, 1))}`, `SUMMARY:${value([tm(p.t), name(p)].filter(Boolean).join(" "))}`, `DESCRIPTION:${value(more({ ...p, b: "" }, opt.h12, (d) => long(d)).join("\n"))}`, "TRANSP:TRANSPARENT", "END:VEVENT"); v.push("END:VCALENDAR", ""); return new Blob([v.map(fold).join("\r\n")], { type: "text/calendar" });
+    for (const p of l) v.push("BEGIN:VEVENT", `UID:trip-${p.id}@travel-folder`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${n(p.d)}`, `DTEND;VALUE=DATE:${n(plus(p.k === "Hotel" && p.d2 > p.d ? p.d2 : p.d, 1))}`, `SUMMARY:${value([tm(p.t), name(p)].filter(Boolean).join(" "))}`, `DESCRIPTION:${value(more({ ...p, b: "" }, opt.h12, (d) => said(d, LONG)).join("\n"))}`, "TRANSP:TRANSPARENT", "END:VEVENT"); v.push("END:VCALENDAR", ""); return new Blob([v.map(fold).join("\r\n")], { type: "text/calendar" });
   }
   return dz;
 }

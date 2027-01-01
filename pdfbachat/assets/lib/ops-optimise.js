@@ -3,6 +3,7 @@ import { L, $, el, UserError, idle, trouble, stem, plural, size, openJs, openLib
 import { runner, handTo, toast } from "./ui.js";
 import { fillLooks, dressed, flattenAnnots, pruneFields, pictureOf, onPage, saveBare, readInfo, weigh } from "./ops-pages.js";
 import { suggest, keepsake, made, CHANCE } from "./say-pass.js";
+import { dayWay } from "./langs.js";
 
 const lib = async () => (gc.P = await L.lib());
 const table = (heads, rows) => el("table.t", {}, el("thead", {}, el("tr", {}, heads.map((h) => el("th", { scope: "col" }, h)))), el("tbody", {}, rows.map((r) => el("tr", {}, r.map((c) => el("td", { style: { overflowWrap: "anywhere" } }, c))))));
@@ -686,7 +687,7 @@ const sanitize = {
     const all = []; { const st = C.enumerateIndirectObjects().map(([, v]) => v), seen = new Set(); while (st.length) { const v = st.pop(); if (!v || v instanceof P.PDFRef || seen.has(v)) continue; if (v instanceof P.PDFDict) { seen.add(v); all.push(v); st.push(...v.values()); } else if (v instanceof P.PDFArray) { seen.add(v); st.push(...v.asArray()); } else if (v instanceof P.PDFStream) st.push(v.dict); } }
     const drop = (k) => { let n = 0; for (const x of all) if (x.has(N(k))) { x.delete(N(k)); n++; } return n; }, names = D(cat.get(N("Names"))); let att = 0, hid = 0, com = 0, web = 0;
     if (o.meta) {
-      const had = Object.entries(readInfo(d)).filter(([, v]) => v); add("Details", had.length, had.map(([k, v]) => `${k}: ${v instanceof Date ? v.toLocaleDateString("en-IN") : v}`).join("; ").slice(0, 300) + ". Removed."); delete C.trailerInfo.Info; delete C.trailerInfo.ID;
+      const had = Object.entries(readInfo(d)).filter(([, v]) => v); add("Details", had.length, had.map(([k, v]) => `${k}: ${v instanceof Date ? v.toLocaleDateString(dayWay, { day: "numeric", month: "short", year: "numeric" }) : v}`).join("; ").slice(0, 300) + ". Removed."); delete C.trailerInfo.Info; delete C.trailerInfo.ID;
       add("Hidden XMP records", drop("Metadata")); drop("LastModified");
     }
     if (o.exif ?? o.meta) add("Place, time and camera in photos", (await import("./privacy.js")).barePhotos(d, P));

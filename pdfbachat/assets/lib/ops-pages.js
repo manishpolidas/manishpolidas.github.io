@@ -3,6 +3,7 @@ import { L, $, el, UserError, idle, pages, rangeName, stem, plural, size, openJs
 import { runner, dropzone, fields, meter, results, beside, toast, dialog, askPassword, field, errorText, trackLate, asWords } from "./ui.js";
 import { bring, hold, drop, isTagged } from "./tags.js";
 import { partsOf, lineOf, inkOf, today, pageLine, writePicture } from "./purpose.js";
+import { dayWay } from "./langs.js";
 
 export const MM = 72 / 25.4;
 export const SIZES = { A4: [595.28, 841.89], Letter: [612, 792], A3: [841.89, 1190.55], A5: [419.53, 595.28], Legal: [612, 1008] };
@@ -885,7 +886,7 @@ const headFoot = live({
   async paint(doc, { opts: o, total, index, file }) {
     if (!SPOTS.some((k) => o[k].trim())) throw new UserError("Type something in at least one box.");
     const P = (gc.P = await L.lib()), st = await stamper(doc), on = new Set(range(o.pages, total)), M = (o.margin ?? 10) * MM; let title = ""; try { title = doc.getTitle() || ""; } catch {}
-    const now = new Date(), date = `${now.getDate()} ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[now.getMonth()]} ${now.getFullYear()}`;
+    const now = new Date(), mon = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[now.getMonth()], date = dayWay === "en-US" ? `${mon} ${now.getDate()}, ${now.getFullYear()}` : `${now.getDate()} ${mon} ${now.getFullYear()}`;
     // How many letters of a long file name or title fit, so that it does not run into the text beside it or off the page.
     const fits = new Map(), room = async (row, say, W, digits) => {
       const key = `${row[0]} ${W.toFixed(1)} ${digits}`; if (fits.has(key)) return fits.get(key); let n = Math.max(8, [...stem(file.name)].length, [...title].length);

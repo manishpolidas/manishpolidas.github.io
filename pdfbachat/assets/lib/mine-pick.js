@@ -2,8 +2,9 @@
 // All of it is shown only when this browser keeps papers. A locked store asks for the password each time: neither the password nor the key stays after the window has done its work.
 import { el, size, plural, uid } from "./core.js";
 import { dialog, toast, takesKind, errorText } from "./ui.js";
+import { dayWay } from "./langs.js";
 
-const DB = "pdfbachat-mine", today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x) => String(x).padStart(2, "0")).join("-"); }, nice = (s) => new Date(s + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const DB = "pdfbachat-mine", today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x) => String(x).padStart(2, "0")).join("-"); }, nice = (s) => new Date(s + "T00:00").toLocaleDateString(dayWay, { day: "numeric", month: "short", year: "numeric" });
 const flat = (s) => String(s).normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
 
 /** {n: papers, lock} when My papers is in use, else null. Looking never makes the store. */

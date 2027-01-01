@@ -7,10 +7,11 @@ import { busy, dropzone, meter, toast } from "./ui.js";
 import { BLOCKED, NAMES, PLACE, hush, rows, shelf } from "./clean.js";
 import { inKb, ofPaper } from "./stored.js";
 import { BESIDE, isNone, join, tidy } from "./mine-more.js";
+import { dayWay } from "./langs.js";
 
 const parse = (raw) => { try { return JSON.parse(raw); } catch { return undefined; } }, row = (x) => !!x && typeof x === "object" && !Array.isArray(x), arr = Array.isArray, J = JSON.stringify;
 const cap = (t) => t.replace(/^\p{L}/u, (c) => c.toUpperCase()), low = (t) => t.replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase()), and = (l) => (l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l.at(-1) : l[0] || "");
-const MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), day = (at) => { const d = new Date(at); return at && !isNaN(d) ? `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}` : ""; };
+const MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), day = (at) => { const d = new Date(at); return !at || isNaN(d) ? "" : dayWay === "en-US" ? `${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}` : `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`; };
 const PLACES = { read: "pb-read-", view: "pb-view-" }, short = (k) => k.replace(/^(pb-|pdfbachat[.-])/, ""); // a new name of the site changes only the first part of a key
 
 const few = (l) => (l.length > 5 ? `${l.slice(0, 4).join(", ")} and ${l.length - 4} more` : and(l));

@@ -4,8 +4,9 @@ import { fields, dropzone, meter, results, dialog, toast, busy } from "./ui.js";
 import { htmlToPdf, DOC_CSS, pageOpts, pageOf } from "./html2pdf.js";
 import { LETTERS, letterFor, openLetter, paperHere } from "./office-letters.js";
 import { paperRules } from "./paper-rules.js";
+import { dayWay } from "./langs.js";
 
-const KEY = "pdfbachat-doc", DAY = () => new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+const KEY = "pdfbachat-doc", DAY = () => new Date().toLocaleDateString(dayWay, { day: "numeric", month: "long", year: "numeric" });
 const CSS = DOC_CSS + "h1:first-child,h2:first-child,h3:first-child{margin-top:0}td,th{min-width:24px}";
 const PB = '<hr class="pb">';
 const TEMPLATES = {

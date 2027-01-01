@@ -79,14 +79,14 @@ const wordToPdf = {
   accept: ".docx,.docm,.dotx,.doc", each: true, action: "Make PDF",
   opts: [...pageOpts({ doc: true }), { id: "hf", label: "Headers and footers from the file", type: "check", def: true }],
   async run({ file, opts: o, progress }) {
-    const d = await (await office()).docx(file.bytes);
+    const d = await (await office()).docx(file.bytes, { cols: true }), stats = {};
     try {
       const doc = await newDoc(stem(file.name)); let pg;
       for (const [i, s] of d.sections.entries()) {
         pg = pageOf(o, { size: s.size, margin: s.margin }); const n = d.sections.length;
-        await addHtml(doc, s.html, { ...pg, footer: o.hf ? s.footer : null, header: o.hf ? s.header : null, css: d.plain ? DOC_CSS : `body{font:11pt ${FAM.sans[4]};color:#000}img{object-fit:fill}h1,h2,h3,h4,h5,h6{font-size:inherit}`, progress: (p, t) => progress((i + p) / n, t) });
+        await addHtml(doc, s.html, { ...pg, cols: true, stats, footer: o.hf ? s.footer : null, header: o.hf ? s.header : null, css: d.plain ? DOC_CSS : `body{font:11pt ${FAM.sans[4]};color:#000}img{object-fit:fill}h1,h2,h3,h4,h5,h6{font-size:inherit}`, progress: (p, t) => progress((i + p) / n, t) });
       }
-      return { outs: [out(pdfName(file.name), await save(doc, pg.footer, pg.margin))], note: [left(d.missing), d.cols && "Text in two or more columns is set as one column here, so it may need more pages.", d.plain && "The layout could not be read in full, so this is a plain version."].filter(Boolean).join(" ") };
+      return { outs: [out(pdfName(file.name), await save(doc, pg.footer, pg.margin))], note: [left(d.missing), stats.oneCol && "Text in two or more columns is set as one column here, so it may need more pages.", d.plain && "The layout could not be read in full, so this is a plain version."].filter(Boolean).join(" ") };
     } finally { d.free(); }
   },
 };

@@ -6,6 +6,7 @@ import { dropzone, fields, field, meter, results, busy, toast, dialog, askPasswo
 import { button, choice, paperPick, put } from "./kit.js";
 import { purse, recount, currencies, usual, known } from "./currency.js";
 import { amount } from "./amount.js";
+import { dayWay } from "./langs.js";
 
 /* ---------- Money and dates ---------- */
 const MOST = 1e11, DAY = 864e5, MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -27,7 +28,7 @@ function plainer(t, C) {
 }
 const ownOf = (C) => [C.sign, C.code].map((x) => x.replace(/[$.\/]/g, "\\$&")).join("|");
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
-const longDate = (d) => { const [y, m, q] = d.split("-").map(Number); return `${q} ${MON[m - 1]} ${y}`; }, dmy = (d) => (d ? longDate(d) : "");
+const longDate = (d) => { const [y, m, q] = d.split("-").map(Number); return dayWay === "en-US" ? `${MON[m - 1]} ${q}, ${y}` : `${q} ${MON[m - 1]} ${y}`; }, dmy = (d) => (d ? longDate(d) : "");
 const isDate = (d) => /^\d{4}-\d\d-\d\d$/.test(d) && +d.slice(0, 4) > 1999 && +d.slice(0, 4) < 2100;
 
 /* ---------- What a bill seems to say ---------- */

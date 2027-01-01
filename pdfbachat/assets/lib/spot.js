@@ -4,6 +4,7 @@
 import { el, glue, hasRtl, isRtl, langSelect, openBlob, readOrder, readPage, render, rows, unspace } from "./core.js";
 import { askPassword } from "./ui.js";
 import { button, keepLang } from "./kit.js";
+import { dayWay } from "./langs.js";
 
 /* ---------- Words of a page, with their places ---------- */
 const DIGIT = /\p{N}/u, LETTER = /\p{L}/u, COLON = /[:：]$/, mid = (l) => l.reduce((n, w) => n + w.z, 0) / l.length;
@@ -240,7 +241,7 @@ const seenAt = { list: 0, card: 0 }, CALM = 500;
 /** Something new came up in the list, on the card of the page, or in both. For a moment no tap there counts as an answer, so the second tap of a double tap says nothing. */
 const moved = (...l) => { for (const k of l.length ? l : ["list", "card"]) seenAt[k] = performance.now(); }, early = (k = "list") => performance.now() - seenAt[k] < CALM, sure = (fn, k) => (...a) => { if (!early(k) && !(a[0]?.detail > 1)) return fn(...a); };
 
-const MONTH = "January February March April May June July August September October November December".split(" "), longDate = ({ y, m, d }) => `${d} ${MONTH[m - 1]} ${y}`;
+const MONTH = "January February March April May June July August September October November December".split(" "), longDate = ({ y, m, d }) => dayWay === "en-US" ? `${MONTH[m - 1]} ${d}, ${y}` : `${d} ${MONTH[m - 1]} ${y}`;
 const quoted = (r) => (r.how === "place" ? "At this place on the page" : `${r.how === "under" ? "Under" : "After"} ${/\s/.test(r.raw) ? "the words" : "the word"} “${r.raw}”`);
 
 /* ---------- On the page of Rename ---------- */

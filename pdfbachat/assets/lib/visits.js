@@ -3,11 +3,12 @@
 import { L, el, out, rows, readPage, render, openBlob, openJs, openLib, savePdf, visual, drawLine, measure, isRtl, loadImage, canvasOf, toBytes, plural, tick, uid, UserError } from "./core.js";
 import { dropzone, field, meter, results, busy, toast, trackLate } from "./ui.js";
 import { dateOf } from "./lines.js";
+import { dayWay } from "./langs.js";
 
 /* ---------- Days, as "2026-03-12" ---------- */
 const SHORT = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), two = (n) => String(n).padStart(2, "0");
 const isoOf = (y, m, d) => { const t = new Date(Date.UTC(y, m - 1, d)); return m > 0 && m < 13 && d > 0 && y > 1899 && y < 2100 && t.getUTCMonth() === m - 1 && t.getUTCFullYear() === y ? `${y}-${two(m)}-${two(d)}` : null; };
-const nice = (s) => { const [y, m, d] = s.split("-"); return `${+d} ${SHORT[m - 1]} ${y}`; }, today = () => { const t = new Date(); return isoOf(t.getFullYear(), t.getMonth() + 1, t.getDate()); };
+const nice = (s) => { const [y, m, d] = s.split("-"); return dayWay === "en-US" ? `${SHORT[m - 1]} ${+d}, ${y}` : `${+d} ${SHORT[m - 1]} ${y}`; }, today = () => { const t = new Date(); return isoOf(t.getFullYear(), t.getMonth() + 1, t.getDate()); };
 const latin = (s) => s.replace(/[०-९]/g, (c) => c.charCodeAt(0) - 0x966).replace(/[٠-٩۰-۹]/g, (c) => c.charCodeAt(0) & 15); // Hindi and Arabic digits
 /** The dates with a year in a text -> [{d, alt: the other way to read it, raw}]. Where a day over 12 shows which number is the day, that is used for the whole paper. */
 export function datesOf(text) {

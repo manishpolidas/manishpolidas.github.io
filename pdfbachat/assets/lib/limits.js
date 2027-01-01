@@ -1,6 +1,7 @@
 // Saved form limits: the size and KB limits of a form, typed once and kept under a name. The same list serves Compress images, Photo and signature fitter and Signature cleaner. Kept in this browser only.
 import { el, uid } from "./core.js";
 import { runner, dialog, toast, field, handTo } from "./ui.js";
+import { dayWay } from "./langs.js";
 
 const KEY = "pb-limits", PACKS = "pb-packs", MOST = 60, OLD = 183 * 864e5, KEYS = ["w", "h", "unit", "dpi", "min", "max", "type"], UNITS = { px: "pixels", cm: "cm", mm: "mm", in: "inches" };
 const n = (v) => (v !== "" && v != null && +v > 0 && Number.isFinite(+v) ? +v : null), num = (v) => v.toLocaleString("en-IN", { maximumFractionDigits: 3 });
@@ -34,7 +35,7 @@ export function limitsBar({ get, set, keys = KEYS, said, more }) {
   function draw() {
     const l = read(), p = packLines(), had = document.activeElement?.dataset?.lm; me.box.hidden = !l.length && !p.length; kept.hidden = foot.hidden = !l.length; if (!l.length) managing = false;
     const b = (x, id, press, f, third) => el("button.lm-b", { type: "button", "data-lm": id, "aria-pressed": press, onclick: f }, el("b", {}, x.name), shape(x) && el("span", {}, shape(x)), el("span", {}, limitText({ ...x, w: null })), third && el("i", {}, third));
-    row.replaceChildren(...l.map((x) => b(x, x.id, String(x.id === on), () => use(x, x.id), x.at && Date.now() - x.at > OLD ? "Saved " + new Date(x.at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "")));
+    row.replaceChildren(...l.map((x) => b(x, x.id, String(x.id === on), () => use(x, x.id), x.at && Date.now() - x.at > OLD ? "Saved " + new Date(x.at).toLocaleDateString(dayWay, { day: "numeric", month: "short", year: "numeric" }) : "")));
     packBox.hidden = !p.length; packs.replaceChildren(...p.map((x, i) => b({ ...tidy(x), name: x.name }, "p" + i, null, () => { const v = now(); use({ ...v, ...Object.fromEntries(Object.entries({ min: x.min, max: x.max, type: x.type })), name: x.name }); }, x.list)));
     manage.setAttribute("aria-expanded", String(managing)); manage.textContent = managing ? "Done" : "Manage"; list.hidden = !managing;
     list.replaceChildren(...(managing ? l : []).map((x) => el("li", {}, el("span", {}, el("b", {}, x.name), el("i", {}, limitText(x))), el("button.btn.ghost.small", { type: "button", "data-lm": "r" + x.id, "aria-label": "Rename " + x.name, onclick: async () => { const name = await askName("Rename these limits", x, x.name, x.id); if (name) write(read().map((y) => (y.id === x.id ? { ...y, name } : y))); } }, "Rename"),

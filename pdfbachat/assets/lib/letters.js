@@ -5,12 +5,13 @@ import { el, out, loadImage, download, zipAll, tick, plural, PAPERS, paperHere, 
 import { dropzone, fields, meter, results, busy, toast, dialog } from "./ui.js";
 import { button, onlyOwn } from "./kit.js";
 import { FONT, TALL, RTL, HINDI, NAMED, FIRST, clean, cut, bare, start, needHindi, plain, wide, lacks, readList, repeats, gridOf, picOf, shot, lift, paint, makePdf, safe } from "./cert.js";
+import { dayWay } from "./langs.js";
 
 const KEY = "pb-letters", MOST = 2000, SIDE = 68, TOP = 60, BOTTOM = 62, INK = "#111111", { min, max, round, abs } = Math;
 const TOKEN = /\[([^[\]\n]{1,200})\]/g, key = (s) => clean(s).toLowerCase(), tokensIn = (t) => [...String(t || "").matchAll(TOKEN)].map((m) => key(m[1]));
 /** Nothing there, a lone dash, or an error from Excel. */
 const EMPTY = /^(|[-–—]+|#(n\/a|ref!|value!|div\/0!|name\?|num!|null!|spill!))$/i;
-const today = () => new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }), low = (n) => (/^\p{Lu}[\p{Ll} ]*$/u.test(n) ? n.toLowerCase() : `“${n}”`);
+const today = () => new Date().toLocaleDateString(dayWay, { day: "numeric", month: "long", year: "numeric" }), low = (n) => (/^\p{Lu}[\p{Ll} ]*$/u.test(n) ? n.toLowerCase() : `“${n}”`);
 const list = (v) => (v.length < 3 ? v.join(" and ") : v.length === 3 ? `${v[0]}, ${v[1]} and ${v[2]}` : `${v[0]}, ${v[1]} and ${v.length - 2} others`), lines = (v) => (v.length === 1 ? "Line " : "Lines ") + list(v);
 
 /* ---------- The list, made ready for the shared reader ---------- */

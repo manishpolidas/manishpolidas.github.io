@@ -4,6 +4,7 @@
 // A tab that is alive holds the lock "pb-tab:<tab>". Files of a tab without it are deleted by the next page of this site that opens. pb-tabs in localStorage says when each tab was last left, because a tab going from page to page has no lock for a moment.
 import { el, $, openBlob, render, size, plural, uid, download, zipAll } from "./core.js";
 import { tag, tx, handTo, toast } from "./ui.js";
+import { dayWay } from "./langs.js";
 
 const KEY = "pb-versions", TABS = "pb-tabs", CAP = 2e8, MAX = 5, SET = 30, GRACE = 6e4, BIG = 4e7, base = document.documentElement.dataset.base, span = (id = "") => (id ? IDBKeyRange.bound(`ver:${id}:`, `ver:${id};`) : IDBKeyRange.bound("ver:", "ver;"));
 const parse = (raw) => { try { return JSON.parse(raw) || null; } catch { return null; } }, here = () => $("#tool") ? location.pathname : "";
@@ -53,7 +54,7 @@ function words(g) {
   if (g.id === "remove-blank-pages") { const m = g.note?.match(/^Removed [\d,]+ blank pages?/); if (m) return m[0]; }
   return g.tool || "Changed";
 }
-const clock = (at) => { const d = new Date(at), t = d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }); return d.toDateString() === new Date().toDateString() ? t : d.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) + ", " + t; };
+const clock = (at) => { const d = new Date(at), t = d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }); return d.toDateString() === new Date().toDateString() ? t : d.toLocaleDateString(dayWay, { day: "numeric", month: "short" }) + ", " + t; };
 function meta(s, blob, name = blob.name) { let k = keyed.get(blob); if (k?.split(":")[1] !== s.id) keyed.set(blob, (k = `ver:${s.id}:${uid()}:${blob.size}`)); mem.set(k, blob); return { k, name, type: blob.type, size: blob.size }; }
 function first(s, f) { let v = roots.get(f); if (!v) roots.set(f, (v = { id: uid(), at: Date.now(), what: "The file you opened", n: 0, root: 1 })); return { ...v, f: [meta(s, f)] }; }
 /** Notes what a tool made as the newest version. alone: nothing else came out with it, so it goes on top of the list its file already has. Gives the list it is in. */

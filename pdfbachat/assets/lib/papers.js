@@ -5,6 +5,7 @@ import { el, out, download, inIndia, plural, PAPERS, paperHere, paperOf, paperSi
 import { field, meter, results, busy, dialog } from "./ui.js";
 import { button, choice, paperPick } from "./kit.js";
 import { FONT, TALL, RTL, HINDI, clean, cut, start, needHindi, plain, wide, lacks, paint, makePdf, safe } from "./cert.js";
+import { dayWay } from "./langs.js";
 
 const KEY = "pb-papers", MOST = 500, SOON = 90, LONG = { n: 80, w: 60, p: 120, o: 80 }, { min, max, round, floor } = Math, IN = inIndia(), SUG = [...(IN ? ["Aadhaar", "PAN"] : ["National ID", "Birth certificate"]), "Passport", "Car insurance", "House papers"];
 /** A paper: id, n name, w whose, p place, l last 4, e end date as 2027-03-14 or "", q an end date that could not be read, o who has taken it, s since when, c what the last calendar file said about it (see calendar.js), which is not typed by anyone. */
@@ -27,7 +28,8 @@ const today = () => { const n = new Date(); return `${n.getFullYear()}-${p2(n.ge
 const real = (s) => { if (!/^\d{4}-\d\d-\d\d$/.test(s)) return false; const [y, m, d] = split(s); return m > 0 && m < 13 && d > 0 && d <= dim(y, m); };
 /** Calendar days from one date to another. */
 const days = (a, b) => { const n = (s) => { const [y, m, d] = split(s); return Date.UTC(y, m - 1, d); }; return round((n(b) - n(a)) / 864e5); };
-const nice = (s, hi) => { const [y, m, d] = split(s); return `${d} ${(hi ? MONH : MON)[m - 1]} ${y}`; }, dmy = (s) => s.split("-").reverse().join("-");
+// nice: one way for everyone, for the calendar file. shownDay: for reading, "March 14, 2027" where that is usual.
+const nice = (s, hi) => { const [y, m, d] = split(s); return `${d} ${(hi ? MONH : MON)[m - 1]} ${y}`; }, shownDay = (s, hi) => { const [y, m, d] = split(s); return !hi && dayWay === "en-US" ? `${MON[m - 1]} ${d}, ${y}` : nice(s, hi); }, dmy = (s) => s.split("-").reverse().join("-");
 const monthOf = (w) => { w = w.toLowerCase(); if (w === "sept") return 9; const i = w.length > 2 ? MON.findIndex((x) => x.toLowerCase().startsWith(w)) : -1, f = (x) => x.normalize("NFD").replace(/़/g, "").replace(/ँ/g, "ं"); return (i < 0 ? MONH.findIndex((x) => f(x) === f(w)) : i) + 1; };
 /** What was typed -> {v: "2027-03-14"}, {} when empty, or {bad: why}. Nothing is swapped or guessed. */
 function readDate(t) {
@@ -63,12 +65,12 @@ const INK = "#1B1B1B", SUB = "#4A4F63", BAND = "#E3E8FA", LINE = "#B4BBD3", LEAS
 /** -> {pages: [items], z}. The largest letters that need no more sheets than the smallest readable ones do. */
 function layout(d, t = today()) {
   const S = SAY[d.lang] || SAY.en, hi = d.lang === "hi", [W, H] = paperSize(d.paper), w = W - 2 * M, R = FONT.helv, B = FONT.helvB, by = d.by === "w" ? "w" : "p", other = by === "w" ? "p" : "w", list = shown(d), gs = groups(list, by), title = clean(d.title) || S.head;
-  const val = (r, k) => (k === "e" ? (r.e ? (r.e < t ? S.ended(nice(r.e, hi)) : nice(r.e, hi)) : "") : k === "l" ? r.l : clean(r[k])), cols = ["n", ...[other, "l", "e"].filter((k) => list.some((r) => val(r, k)))], fontOf = (k) => (k === "n" || k === "l" ? B : R), nat = Object.fromEntries(cols.map((k) => [k, max(...list.map((r) => long(fontOf(k), val(r, k))), k === "l" || k === "e" ? 4 : 0)]));
-  let head; for (let z = 30; ; z -= 1.5) { head = block(B, title, z, w, INK); if ((head.n < 3 && !head.cut) || z < 15) break; } const on = block(R, S.on(nice(t, hi)), 11, w, SUB), foot = block(R, S.keep, 10.5, w - 50, SUB);
+  const val = (r, k) => (k === "e" ? (r.e ? (r.e < t ? S.ended(shownDay(r.e, hi)) : shownDay(r.e, hi)) : "") : k === "l" ? r.l : clean(r[k])), cols = ["n", ...[other, "l", "e"].filter((k) => list.some((r) => val(r, k)))], fontOf = (k) => (k === "n" || k === "l" ? B : R), nat = Object.fromEntries(cols.map((k) => [k, max(...list.map((r) => long(fontOf(k), val(r, k))), k === "l" || k === "e" ? 4 : 0)]));
+  let head; for (let z = 30; ; z -= 1.5) { head = block(B, title, z, w, INK); if ((head.n < 3 && !head.cut) || z < 15) break; } const on = block(R, S.on(shownDay(t, hi)), 11, w, SUB), foot = block(R, S.keep, 10.5, w - 50, SUB);
   const at = (z) => {
     const gap = z * 1.1, inner = w - z * 0.8 - gap * (cols.length - 1), wd = {}; let rest = inner, broke = false; for (const k of ["l", "e"]) if (cols.includes(k)) rest -= wd[k] = min(nat[k] * z + 0.5, inner * (k === "l" ? 0.17 : 0.42)); if (cols.includes(other)) { const a = nat.n + nat[other], q = min(0.66, max(0.4, nat.n / (a || 1))); wd.n = rest * q; wd[other] = rest - wd.n; } else wd.n = rest;
     let x = M + z * 0.4; const xs = {}; for (const k of cols) { xs[k] = x; x += wd[k] + gap; } const line = (y) => ({ d: [["M", M, y], ["L", W - M, y]], s: LINE, w: 0.6 }), labels = cols.map((k) => [k, block(R, S[k], max(9, z * 0.72), wd[k], SUB)]), labH = max(...labels.map(([, b]) => b.h)) + 5;
-    const row = (r) => { const all = cols.map((k) => val(r, k)).join(""), o = tone(all), v = cols.map((k) => [k, block(fontOf(k), val(r, k), z, wd[k], INK, o)]), gone = r.o || r.s ? block(R, S.out(clean(r.o), r.s && nice(r.s, hi)), z * 0.92, w - z * 0.8, INK) : null, h = max(...v.map(([, b]) => b.h)); broke ||= v.some(([k, b]) => b.cut || (k === "e" && b.n > 1)) || !!gone?.cut; return { h: h + z * 0.7 + (gone ? gone.h + z * 0.2 : 0), put: (y) => [...v.flatMap(([k, b]) => b.put(xs[k], y + z * 0.35)), ...(gone ? gone.put(xs.n, y + z * 0.55 + h) : [])] }; };
+    const row = (r) => { const all = cols.map((k) => val(r, k)).join(""), o = tone(all), v = cols.map((k) => [k, block(fontOf(k), val(r, k), z, wd[k], INK, o)]), gone = r.o || r.s ? block(R, S.out(clean(r.o), r.s && shownDay(r.s, hi)), z * 0.92, w - z * 0.8, INK) : null, h = max(...v.map(([, b]) => b.h)); broke ||= v.some(([k, b]) => b.cut || (k === "e" && b.n > 1)) || !!gone?.cut; return { h: h + z * 0.7 + (gone ? gone.h + z * 0.2 : 0), put: (y) => [...v.flatMap(([k, b]) => b.put(xs[k], y + z * 0.35)), ...(gone ? gone.put(xs.n, y + z * 0.55 + h) : [])] }; };
     const band = (g, more) => { const b = block(B, (g.name || S.none[by]) + (more ? ` (${S.more})` : ""), z * 1.12, w - z * 0.8, INK); broke ||= b.cut; return { h: b.h + z * 0.7, put: (y) => [{ d: rect(M, y, w, b.h + z * 0.7), f: BAND }, ...b.put(M + z * 0.4, y + z * 0.35)] }; };
     const pages = [], end = H - 30 - foot.h - 10; let o, y; const open = () => { o = []; pages.push(o); y = M; if (pages.length === 1) { o.push(...head.put(M, y)); y += head.h + 5; o.push(...on.put(M, y)); y += on.h + 14; } for (const [k, b] of labels) o.push(...b.put(xs[k], y)); y += labH; }; open();
     for (const g of gs) { let b = band(g); g.list.forEach((r, i) => { const q = row(r), need = q.h + (i ? 0 : b.h + z * 0.7); if (y + need > end) { open(); b = band(g, i > 0); o.push(...b.put(y)); y += b.h; } else if (!i) { o.push(...b.put(y)); y += b.h; } else o.push(line(y)); o.push(...q.put(y)); y += q.h; }); y += z * 0.7; }
@@ -113,7 +115,7 @@ function mount(root) {
   /** One line in the list. A tap opens it. */
   function line(r) {
     const e = r.e && left(r.e, now), o = d.by === "w" ? "p" : "w", sub = [clean(r[o]), r.l && `last 4: ${r.l}`].filter(Boolean).join(", ");
-    return el("button.pp-row", { type: "button", "aria-expanded": "false", onclick: () => show1(r) }, el("span.pp-a", {}, el("b", {}, clean(r.n) || "No name yet"), sub && el("small", {}, sub), (r.o || r.s) && el("small.pp-out", {}, `With ${clean(r.o) || "someone"}${r.s ? ` since ${nice(r.s)}` : ""}`)), el("span.pp-b", {}, r.e ? [el("span", {}, nice(r.e)), el("small", { class: e.k && "pp-is" + e.k }, e.t)] : r.q && el("small.pp-isgone", {}, "Check the date")));
+    return el("button.pp-row", { type: "button", "aria-expanded": "false", onclick: () => show1(r) }, el("span.pp-a", {}, el("b", {}, clean(r.n) || "No name yet"), sub && el("small", {}, sub), (r.o || r.s) && el("small.pp-out", {}, `With ${clean(r.o) || "someone"}${r.s ? ` since ${shownDay(r.s)}` : ""}`)), el("span.pp-b", {}, r.e ? [el("span", {}, shownDay(r.e)), el("small", { class: e.k && "pp-is" + e.k }, e.t)] : r.q && el("small.pp-isgone", {}, "Check the date")));
   }
   function draw() {
     const act = document.activeElement, had = open?.box.contains(act) && act, at = had && had.type === "text" && [had.selectionStart, had.selectionEnd]; lis.clear(); hush(); const k = d.by === "w" ? "w" : "p", v = [], item = (r) => { const li = el("li", {}, open?.r === r ? open.box : line(r)); lis.set(r, li); return li; }, seen = d.papers.filter((r) => !blank(r) || open?.r === r), old = seen.filter((r) => !(open?.isNew && open.r === r));
@@ -140,7 +142,7 @@ function mount(root) {
     const lm = note(), lf = el("input.pp-four", { type: "text", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", enterkeyhint: "next", "data-k": "l", onkeydown: next, oninput: () => { const all = clean(lf.value).replace(/[^\p{L}\p{Nd}]/gu, ""), v = last4(all); if (lf.value !== v) lf.value = v; r.l = v; if ([...all].length > 4) say(lm, "Only the last 4 are kept."); touch(); } }); lf.value = r.l;
     /** Day, month, year in one box, and the calendar of the device beside it. */
     const date = (k, label, hint) => {
-      const msg = note(), look = (end) => { const v = readDate(i.value), late = k === "s" && v.v > today(); r[k] = v.v && !late ? v.v : ""; if (k === "e") r.q = v.bad ? hide(i.value).slice(0, 30) : ""; const why = v.bad || (late && "That date is after today."); msg.classList.toggle("bad", !!(end && why)); if (why) say(msg, end ? why : ""); else say(msg, v.v ? (k === "e" ? `${nice(v.v)}, ${left(v.v).t}` : nice(v.v)) : ""); if (end) { i.setAttribute("aria-invalid", String(!!why)); if (v.v) i.value = dmy(v.v); } };
+      const msg = note(), look = (end) => { const v = readDate(i.value), late = k === "s" && v.v > today(); r[k] = v.v && !late ? v.v : ""; if (k === "e") r.q = v.bad ? hide(i.value).slice(0, 30) : ""; const why = v.bad || (late && "That date is after today."); msg.classList.toggle("bad", !!(end && why)); if (why) say(msg, end ? why : ""); else say(msg, v.v ? (k === "e" ? `${shownDay(v.v)}, ${left(v.v).t}` : shownDay(v.v)) : ""); if (end) { i.setAttribute("aria-invalid", String(!!why)); if (v.v) i.value = dmy(v.v); } };
       const i = el("input", { type: "text", inputmode: "decimal", autocomplete: "off", enterkeyhint: "next", maxlength: "30", placeholder: "Day-month-year", "data-k": k, onkeydown: next, onchange: () => { look(true); touch(); }, oninput: () => { look(); touch(); } }), pick = el("input.pp-pick", { type: "date", tabindex: "-1", "aria-hidden": "true", onchange: () => { if (!pick.value) return; i.value = dmy(pick.value); look(true); touch(); i.focus(); } });
       i.value = r[k] ? dmy(r[k]) : k === "e" ? r.q : ""; if (i.value) look(true); const cal = pick.showPicker && kb("Calendar", () => { pick.value = r[k] || ""; try { pick.showPicker(); } catch { i.focus(); } }, { "aria-label": `${label}: choose in a calendar` }), f = wrapF(label, i, hint, msg); const g = el("div.pp-date"); i.replaceWith(g); g.append(...[i, cal, cal && pick].filter(Boolean)); return f;
     };
@@ -189,7 +191,7 @@ function mount(root) {
   /** Puts the list there in place of whatever is stored. */
   const force = () => { try { raw = localStorage.getItem(KEY); } catch { /* keep says it */ } unread = gone = false; keep(); };
   function keepSay() {
-    const n = filled(); backB.hidden = wipeB.hidden = !n; say(keepNote, unread || gone ? "" : shut ? "This browser does not keep your list. Back it up before you close the page." : "Kept only in this browser. " + (!n ? "" : d.back ? `Last backup: ${new Date(d.back).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}.` : "No backup yet.")); alert.hidden = !(unread || gone); if (!alert.hidden) cal?.close();
+    const n = filled(); backB.hidden = wipeB.hidden = !n; say(keepNote, unread || gone ? "" : shut ? "This browser does not keep your list. Back it up before you close the page." : "Kept only in this browser. " + (!n ? "" : d.back ? `Last backup: ${new Date(d.back).toLocaleDateString(dayWay, { day: "numeric", month: "long", year: "numeric" })}.` : "No backup yet.")); alert.hidden = !(unread || gone); if (!alert.hidden) cal?.close();
     if (unread) alert.replaceChildren(el("p", {}, "The papers list kept in this browser could not be read. It has not been changed, and nothing new is kept until you choose."), el("p.acts", {}, kb("Save what is there as a file", () => download(new Blob([raw], { type: "application/json" }), "papers-list-unread.json")), kb("Start a new list", force), kb("Restore a backup", () => file.click())));
     else if (gone) alert.replaceChildren(el("p", {}, "The papers list was removed from this browser in another tab. What you see is now only on this page."), el("p.acts", {}, kb("Save a backup", backup), kb("Keep this list", () => { force(); if (shut) say(odd, "This page has stopped saving. Save a backup, then reload the page."); })));
   }
@@ -225,5 +227,5 @@ function mount(root) {
   return { take(fs) { const j = [...fs].find((q) => /\.json$/i.test(q.name)); if (j) restore(j); else say(odd, "This page opens only its own backup file."); } };
 }
 /** For checks, and for the calendar of end dates, which uses the same list. */
-export { layout, readDate, hide, last4, days, left, nice, merge, sound, fits, pack, fresh, flat, ascii, dmy, split, p2, MON, MONH, CAL, LONG, MOST };
+export { layout, readDate, hide, last4, days, left, nice, shownDay, merge, sound, fits, pack, fresh, flat, ascii, dmy, split, p2, MON, MONH, CAL, LONG, MOST };
 export default { "household-papers": { mount } };

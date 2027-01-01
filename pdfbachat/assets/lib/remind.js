@@ -7,12 +7,13 @@ import { button, choice, copy, tool } from "./kit.js";
 import { FONT, TALL, HINDI, clean, start, needHindi, wide, lacks, paint, makePdf, safe } from "./cert.js";
 import { layout, wrap } from "./letters.js";
 import { purseOf, nice, today } from "./dues.js";
+import { dayWay } from "./langs.js";
 
 let size0 = "a4", W, H; // the paper, set by open()
 const { min, max, round } = Math, SHOW = 30, MONTHS = { en: "January February March April May June July August September October November December".split(" "), hi: "जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर".split(" ") };
 /** Whole calendar days between two dates written 2026-12-29. Both are taken as days, not as moments, so no clock or time zone can move them. */
 export const days = (a, b) => { const n = (s) => { const [y, m, d] = s.split("-"); return Date.UTC(+y, m - 1, +d); }; return round((n(b) - n(a)) / 864e5); };
-const long = (l) => (s) => { const [y, m, d] = s.split("-"); return `${+d} ${MONTHS[l][m - 1]} ${y}`; };
+const long = (l) => (s) => { const [y, m, d] = s.split("-"); return l === "en" && dayWay === "en-US" ? `${MONTHS.en[m - 1]} ${+d}, ${y}` : `${+d} ${MONTHS[l][m - 1]} ${y}`; };
 const LEVELS = [[1, "First reminder"], [2, "Second reminder"], [3, "Last reminder"]];
 /** All the words of the letter. There is no interest, no law and no warning in them, and the last line always leaves a way to say "already paid". */
 const WORDS = {

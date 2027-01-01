@@ -3,6 +3,7 @@
 import { L, el, render, tick, plural } from "./core.js";
 import { until } from "./stop.js";
 import { paper, pageWords } from "./facts.js";
+import { dayWay } from "./langs.js";
 
 export const GROUPS = [["key", "Amounts, dates and “not”"], ["words", "Other words"], ["cells", "Tables"], ["misread", "Maybe misread by OCR"], ["pages", "Pages and page numbers"], ["look", "Pictures, stamps and signatures"], ["form", "Font, colour, size and place"], ["facts", "Facts about the files"]];
 const cut = (s, n = 90) => (s.length > n ? s.slice(0, n).trimEnd() + "…" : s), same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
@@ -204,7 +205,7 @@ export function looker(W, R, tol) {
 }
 
 /* ---------- Facts about a file ---------- */
-const DAY = (v) => { const m = /^D:(\d{4})(\d\d)?(\d\d)?(\d\d)?(\d\d)?/.exec(v || ""); return m ? new Date(Date.UTC(m[1], (m[2] || 1) - 1, m[3] || 1)).toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }) + (m[4] ? `, ${m[4]}:${m[5] || "00"}` : "") : ""; };
+const DAY = (v) => { const m = /^D:(\d{4})(\d\d)?(\d\d)?(\d\d)?(\d\d)?/.exec(v || ""); return m ? new Date(Date.UTC(m[1], (m[2] || 1) - 1, m[3] || 1)).toLocaleDateString(dayWay, { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }) + (m[4] ? `, ${m[4]}:${m[5] || "00"}` : "") : ""; };
 /** One file -> {facts: [[name, text, minor]], notes, links, boxes}. x: the file as the drop place gave it. */
 export async function factsOf(d, x, W) {
   const info = (await d.getMetadata().catch(() => null))?.info || {}, sizes = new Map(); W.dims.forEach((q, i) => { const n = paper(q.w, q.h); (sizes.get(n) || sizes.set(n, []).get(n)).push(i + 1); });

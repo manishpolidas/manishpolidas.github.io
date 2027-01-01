@@ -7,6 +7,7 @@ import { dropzone, fields, field, meter, results, busy, dialog } from "./ui.js";
 import { button, choice, paperPick } from "./kit.js";
 import { purse, usual } from "./currency.js";
 import { A4, FONT, TALL, RTL, HINDI, clean, cut, start, needHindi, plain, wide, lacks, gridOf, paint, makePdf, safe } from "./cert.js";
+import { dayWay } from "./langs.js";
 
 const KEY = "pb-menu", MOST = 400, LONG = [200, 120], { min, max, round, floor, ceil, abs } = Math, PAPER = { a4: "A4", a3: "A3", letter: "US Letter", tabloid: "Tabloid" }, big = (d) => /^(a3|tabloid)$/.test(d.paper), sheetOf = (d) => (/^(letter|tabloid)$/.test(d.paper) ? "letter" : "a4"), MM = 72 / 25.4, EMPTY = () => ({ rows: [], shop: "", line: "", note: "", design: "awning", dark: false, form: "wall", paper: paperHere(), per: 8, small: 0, back: 0 });
 const day = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; };
@@ -275,7 +276,7 @@ function mount(root) {
     if (unread || gone) return keepSay(); try { if (!filled() && !["shop", "line", "note"].some((k) => said(d, k))) localStorage.removeItem(KEY); else localStorage.setItem(KEY, packed()); shut = false; } catch { shut = true; } keepSay();
   }
   function keepSay() {
-    const n = filled(); backB.hidden = wipeB.hidden = !n; say(keepNote, unread || gone ? "" : shut ? "This browser does not keep your list. Back it up before you close the page." : "Kept only in this browser, for next time. " + (!n ? "" : d.back ? `Last backup: ${new Date(d.back).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}.` : "No backup yet."));
+    const n = filled(); backB.hidden = wipeB.hidden = !n; say(keepNote, unread || gone ? "" : shut ? "This browser does not keep your list. Back it up before you close the page." : "Kept only in this browser, for next time. " + (!n ? "" : d.back ? `Last backup: ${new Date(d.back).toLocaleDateString(dayWay, { day: "numeric", month: "long", year: "numeric" })}.` : "No backup yet."));
     alert.hidden = !(unread || gone); if (unread) alert.replaceChildren(el("p", {}, "The price list kept in this browser could not be read. It has not been changed, and nothing new is kept until you choose."), el("p.acts", {}, kb("Save what is there as a file", () => download(new Blob([raw], { type: "application/json" }), "price-list-unread.json")), kb("Start a new list", () => { unread = false; keep(); }), kb("Restore a backup", () => file.click())));
     if (gone) alert.replaceChildren(el("p", {}, "The price list was removed from this browser in another tab. What you see is now only on this page."), el("p.acts", {}, kb("Save a backup", backup), kb("Keep this list", () => { gone = false; keep(); if (shut) say(odd, "This page has stopped saving. Save a backup, then reload the page."); })));
   }

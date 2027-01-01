@@ -3,6 +3,7 @@
 import { L, el, out, rows, readPage, openJs, openLib, savePdf, zipAll, plural, tick, UserError } from "./core.js";
 import { dropzone, dialog, field, meter, results, busy } from "./ui.js";
 import { dateOf, statement } from "./lines.js";
+import { dayWay } from "./langs.js";
 
 /* ---------- Days, as whole numbers ---------- */
 const NAMES = "January February March April May June July August September October November December".split(" "), SHORT = NAMES.map((n) => n.slice(0, 3));
@@ -11,7 +12,7 @@ const ymd = (n) => { const t = new Date(n * 864e5); return [t.getUTCFullYear(), 
 const iso = (n) => new Date(n * 864e5).toISOString().slice(0, 10), unIso = (s) => (s ? day(...s.split("-").map(Number)) : null);
 /** Months are counted through: year * 12 + month from 0. */
 const monOf = (n) => { const [y, m] = ymd(n); return y * 12 + m - 1; }, first = (k) => Date.UTC(Math.floor(k / 12), k % 12, 1) / 864e5, last = (k) => first(k + 1) - 1, yearOf = (k) => Math.floor(k / 12);
-const span = (a, b) => { const [y, m, d] = ymd(a), [Y, M, D] = ymd(b); return a === b ? `${d} ${SHORT[m - 1]} ${y}` : `${d} ${SHORT[m - 1]}${y === Y ? "" : " " + y} to ${D} ${SHORT[M - 1]} ${Y}`; };
+const span = (a, b) => { const [y, m, d] = ymd(a), [Y, M, D] = ymd(b); const Z = dayWay === "en-US"; return a === b ? (Z ? `${SHORT[m - 1]} ${d}, ${y}` : `${d} ${SHORT[m - 1]} ${y}`) : Z ? `${SHORT[m - 1]} ${d}${y === Y ? "" : ", " + y} to ${SHORT[M - 1]} ${D}, ${Y}` : `${d} ${SHORT[m - 1]}${y === Y ? "" : " " + y} to ${D} ${SHORT[M - 1]} ${Y}`; };
 /** "March 2026", "March and April 2026", "November 2025 to October 2026", or the days when it is not whole months. */
 function period(a, b) {
   const m = monOf(a), n = monOf(b); if (a !== first(m) || b !== last(n)) return span(a, b);
@@ -160,7 +161,7 @@ function mount(root) {
   function draw(key) {
     const s = settle(), n = all.filter((x) => !x.off).length, k = key || document.activeElement?.dataset?.k; seen.hidden = !all.length; how.hidden = !all.length || reading || !!s.ask; run.hidden = !all.length || reading; if (!all.length) return; busy(true);
     const kids = [];
-    if (s.asked) { const d = s.ask || asking, a = s.ask ? null : told, say = (o) => { const [i, j] = o === "m" ? [d.b, d.a] : [d.a, d.b]; return `${i} ${NAMES[j - 1]}`; }; asking = d; kids.push(el("div.jm-ask", { role: "group", "aria-label": "How dates are written" }, el("p", {}, el("b", {}, `Is ${d.raw} the ${say("d")} or the ${say("m")}?`)), el("p.small", {}, "No date in these files makes it clear. Your answer is used for all of them."), el("div.jm-two", {}, ["d", "m"].map((o) => pick(`The ${say(o)}`, a === o, () => { told = o; change("o" + o); }, "o" + o))))); }
+    if (s.asked) { const d = s.ask || asking, a = s.ask ? null : told, say = (o) => { const [i, j] = o === "m" ? [d.b, d.a] : [d.a, d.b]; return dayWay === "en-US" ? `${NAMES[j - 1]} ${i}` : `${i} ${NAMES[j - 1]}`; }; asking = d; kids.push(el("div.jm-ask", { role: "group", "aria-label": "How dates are written" }, el("p", {}, el("b", {}, `Is ${d.raw} the ${say("d")} or the ${say("m")}?`)), el("p.small", {}, "No date in these files makes it clear. Your answer is used for all of them."), el("div.jm-two", {}, ["d", "m"].map((o) => pick(`The ${say(o)}`, a === o, () => { told = o; change("o" + o); }, "o" + o))))); }
     if (s.two) kids.push(el("div.jm-ask", { role: "group", "aria-label": "More than one account" }, el("p", {}, el("b", {}, `${{ 2: "Two", 3: "Three", 4: "Four" }[s.gs.filter((g) => g.acc).length] || s.gs.filter((g) => g.acc).length} accounts: ending ${and(s.gs.filter((g) => g.acc).map((g) => g.acc))}.`), " Join them apart?"), el("div.jm-two", {}, pick("Yes, one file for each", apart, () => { apart = true; change("a1"); }, "a1"), pick("No, all in one file", !apart, () => { apart = false; change("a0"); }, "a0"))));
     for (const g of s.gs) kids.push(...group(g, s.gs.length > 1));
     const off = all.filter((x) => x.off); if (off.length) kids.push(el("h3", {}, "Left out"), el("ul.jm-files", {}, off.map((x) => el("li", {}, el("div", {}, el("b", {}, x.f.name), el("span", {}, plural(x.f.pages, "page"))), el("div.jm-do", {}, btn("Put back", () => { x.off = false; change("c" + x.id); }, "b" + x.id))))));

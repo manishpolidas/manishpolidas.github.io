@@ -5,6 +5,7 @@ import { el, out, download, plural, openJs, render, loadImage, PAPERS, paperHere
 import { dropzone, field, meter, results, busy, dialog } from "./ui.js";
 import { button, choice, paperPick } from "./kit.js";
 import { FONT, TALL, RTL, HINDI, clean, cut, start, needHindi, plain, wide, lacks, shot, paint, makePdf } from "./cert.js";
+import { dayWay } from "./langs.js";
 
 const KEY = "pb-meds", MOST = 60, { min, max, round, ceil, abs, PI, sin, cos } = Math, ISO = /^\d{4}-\d\d-\d\d$/;
 /** Longest texts that still print large. Longer ones are refused in words, never cut. */
@@ -13,7 +14,7 @@ const TIMES = [["m", "Morning", "सुबह"], ["n", "Noon", "दोपहर"
 const OFTEN = { day: ["Every day", "हर दिन"], some: ["Not every day", "हर दिन नहीं"], need: ["Only when needed", "सिर्फ़ ज़रूरत पड़ने पर"] };
 const ROW = () => ({ t: "", q: "", d: false, qs: { m: "", n: "", e: "", g: "" }, w: { m: false, n: false, e: false, g: false }, o: "", x: "", f: "", u: "", note: "" }), EMPTY = () => ({ rows: [], who: "", by: "", lang: inIndia() ? "both" : "en", days: 0, paper: paperHere(), back: 0 });
 const iso = (n) => `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`, day = () => iso(new Date()), at = (s, by = 0) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d + by); };
-const said = (s, hi) => at(s).toLocaleDateString(hi ? "hi-IN-u-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+const said = (s, hi) => at(s).toLocaleDateString(hi ? "hi-IN-u-nu-latn" : dayWay, { day: "numeric", month: "long", year: "numeric" });
 
 /* ---------- One line of the chart ---------- */
 const used = (r) => !!(clean(r.t) || clean(r.q) || clean(r.x) || clean(r.note) || r.u || r.o || r.f || Object.values(r.w).some(Boolean) || Object.values(r.qs).some(clean));

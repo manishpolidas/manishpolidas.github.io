@@ -6,9 +6,10 @@ import { shell, button, choice, job, meter, put, tool } from "./kit.js";
 import { carry, pruneFields, saveBare, SIZES } from "./ops-pages.js";
 import { paperHere } from "./office-letters.js";
 import { colourPages, KINDS } from "./colour-pages.js";
+import { dayWay } from "./langs.js";
 
 const num = (n) => n.toLocaleString(), many = (n, w) => `${num(n)} ${w}${n === 1 ? "" : "s"}`;
-const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), dateWords = (d = new Date()) => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), dateWords = (d = new Date()) => dayWay === "en-US" ? `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}` : `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
 const span = (a, b) => (a === b ? `page ${num(a + 1)}` : `pages ${num(a + 1)} ${b === a + 1 ? "and" : "to"} ${num(b + 1)}`);
 const LONG = 15; // so many changes of stack make hand work of it
 

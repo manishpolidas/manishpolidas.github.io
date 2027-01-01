@@ -2,6 +2,7 @@
 // The screen, the picture and the PDF all draw the same list of items, in points, y down. A thing that is left out never gets into that list, so it can not be in the file either.
 import { L, rgbOf, savePdf, toBytes, breadth, isRtl, asDrawn } from "./core.js";
 import { FONT, TALL, RTL, clean, css, cut, glyph, plain, wide, paint } from "./cert.js";
+import { dayWay } from "./langs.js";
 
 const { min, max, round } = Math, n2 = (v) => +v.toFixed(2), MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 export const SIZE = { a4: [595.28, 841.89], letter: [612, 792] };
@@ -27,7 +28,7 @@ export function dayOf(s) { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ""); if
 /** Whole years on that day. Someone born on 29 February is a year older from 1 March when there is no 29th. */
 export const ageOn = ([y, m, d], now) => now.getFullYear() - y - (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d) ? 1 : 0);
 /** Month in letters, always. Other languages come from the browser. */
-export function dayText([y, m, d], loc = "en") { if (loc !== "en") try { const t = new Date(Date.UTC(2000, m - 1, d)); t.setUTCFullYear(y, m - 1, d); return new Intl.DateTimeFormat(loc + "-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(t); } catch { /* not known here */ } return `${d} ${MON[m - 1]} ${y}`; }
+export function dayText([y, m, d], loc = "en") { if (loc !== "en") try { const t = new Date(Date.UTC(2000, m - 1, d)); t.setUTCFullYear(y, m - 1, d); return new Intl.DateTimeFormat(loc + "-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(t); } catch { /* not known here */ } return dayWay === "en-US" ? `${MON[m - 1]} ${d}, ${y}` : `${d} ${MON[m - 1]} ${y}`; }
 export const digits = (s) => String(s).replace(/\p{Nd}/gu, (c) => { let z = c.codePointAt(0), n = 0; while (n < 9 && /\p{Nd}/u.test(String.fromCodePoint(z - 1))) { z--; n++; } return n; });
 /** Age in years, or null when it was not told. Also from an age that was only typed. */
 export function years(d, now) { if (d.born === "date") { const v = dayOf(d.dob); return v && ageOn(v, now); } const m = /\d+/.exec(digits(d.age)); return m ? +m[0] : null; }

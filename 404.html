@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Page not found</title>
+<style>
+:root { --bg: #f3f5fb; --card: #fff; --ink: #0e1a4f; --soft: #465083; --line: #c9d0ea; --main: #2546e8; --on: #fff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0d1330; --card: #161e45; --ink: #eef1ff; --soft: #b9c2ec; --line: #39447c; --main: #ffd23f; --on: #0e1a4f; } }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; background: var(--bg); color: var(--ink); font: 1.125rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { width: 100%; max-width: 34rem; padding: clamp(1.5rem, 6vw, 2.75rem); background: var(--card); border: 1px solid var(--line); border-radius: 1rem; }
+h1 { margin: 0 0 .5rem; font-size: clamp(1.75rem, 7vw, 2.375rem); line-height: 1.15; }
+p { margin: 0 0 1.5rem; color: var(--soft); }
+ul { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+a { display: block; padding: .875rem 1.125rem; border: 1.5px solid var(--line); border-radius: .75rem; color: var(--ink); text-decoration: none; }
+a b { display: block; }
+a span { font-size: 1rem; color: var(--soft); }
+a:hover { border-color: var(--main); }
+a:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Page not found</h1>
+<p>There is no page at this address. It may have moved, or the address may have a typing mistake.</p>
+<ul id="to">
+<li><a href="/pdfbachat/"><b>PDFBachat</b><span>PDF tools that work in your browser</span></a></li>
+<li><a href="/taxbachat/"><b>TaxBachat</b><span>Ways to pay less income tax in India</span></a></li>
+</ul>
+</main>
+<script>
+// The part of the site the person was in comes first.
+if (location.pathname.indexOf("/taxbachat") === 0) { var l = document.getElementById("to"); l.insertBefore(l.lastElementChild, l.firstElementChild); }
+</script>
+</body>
+</html>

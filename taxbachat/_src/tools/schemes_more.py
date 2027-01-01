@@ -18,8 +18,9 @@ ELSS = dict(ret=10, ppf=7.1, fd=7.0, c80=F.L["c80"], exempt=F.L["ltcgExempt"], l
             ppfMax=_PPF["max"], fdMax=_SAVE["fd"]["max"])
 
 # RBI Floating Rate Savings Bonds, 2020 (Taxable). Coupon = NSC rate + 0.35%; NSC is 7.7% for the quarter in config.RATE_QTR
-# and the RBI kept the coupon at 8.05% for 1 July to 31 December 2026. Reset each 1 January and 1 July.
-RFRB = dict(rate=8.05, nsc=7.7, spread=0.35, min=1000, tenure=7, tds=0.10, fd=7.0, rate_for="1 July to 31 December 2026",
+# (DEA memorandum of 31 December 2026), so the rule gives 8.05% for 1 January to 30 June 2027. RBI's own notice for this
+# half-year was not read (1 January 2027: its press release page was blocked); the page says so. Reset each 1 January and 1 July.
+RFRB = dict(rate=8.05, nsc=7.7, spread=0.35, min=1000, tenure=7, tds=0.10, fd=7.0, rate_for="1 January to 30 June 2027",
             lock=dict(a60=6, a70=5, a80=4))
 # Round 61: the last day of RFRB["rate_for"], the half-year holding config.RATE_QTR (as tests/rate_quarter.py checks).
 # From the day after, the page says the next coupon is not on the site yet.
@@ -184,7 +185,7 @@ def tools(ui):
         who=["senior", "inv"],
         sections=[
             ("How it works", ui.steps([
-                ("The rate is linked to the NSC", f"The coupon is the National Savings Certificate rate plus 0.35 percentage points. NSC was set at {RFRB['nsc']}% for {C.RATE_QTR['label']}, so the bond pays {RFRB['rate']}%."
+                ("The rate is linked to the NSC", f"The coupon is the National Savings Certificate rate plus 0.35 percentage points. NSC was set at {RFRB['nsc']}% for {C.RATE_QTR['label']}, so the bond pays {RFRB['rate']}% for {RFRB['rate_for']}. We worked that out from the rule and have not read the RBI’s own notice for this half-year: check it before you invest."
                  + ui.until(RFRB_UNTIL, "", f" The coupon from {ui.date_words(RFRB_NEXT)} is set from the NSC rate on that day "
                             f"and is not on this site yet, so the figures here use {RFRB['rate']}%. Type the new rate in the coupon box once the RBI announces it.")),
                 ("It resets twice a year", "The coupon is reset on 1 January and 1 July, from the NSC rate then. Interest is paid on the same two dates, with no compounding, so each payment is half of a year’s interest."),

@@ -65,7 +65,7 @@ E = {
     "EPF and VPF, %": "EPF और VPF, %", "NPS, %": "NPS, %", "PPF, %": "PPF, %",
     "Assumed 8.25% unless you change it; the rate is set each year by the government": "बदलें नहीं तो 8.25% माना गया; दर हर साल सरकार तय करती है",
     "Assumed 10%; not guaranteed and depends on the mix you choose": "10% माना गया; पक्का नहीं, आपके चुने मिश्रण पर निर्भर",
-    "Assumed 7.1%, the rate for October to December 2026; reset every quarter": "7.1% माना गया, अक्टूबर से दिसंबर 2026 की दर; हर तिमाही बदलती है",
+    "Assumed 7.1%, the rate for January to March 2027; reset every quarter": "7.1% माना गया, जनवरी से मार्च 2027 की दर; हर तिमाही बदलती है",
     "Annuity (pension) rate on the NPS annuity part, %": "NPS वार्षिकी वाले हिस्से पर पेंशन दर, %", "Assumed 6%": "6% माना गया",
     "Inflation, %": "महँगाई, %", "Only for the figure in today’s money; assumed 6%": "सिर्फ़ आज के पैसे वाले आँकड़े के लिए; 6% माना गया",
     "At exit": "निकलते समय", "Share of NPS used to buy an annuity, %": "NPS का वार्षिकी ख़रीदने वाला हिस्सा, %",

@@ -22,7 +22,7 @@
       if (amt < MINI) return { empty: true, emptySub: "The least you can put in is ₹1,000." };
       if (amt % MINI) return { empty: true, emptySub: "The bonds come in multiples of ₹1,000. Try " + T.money(Math.floor(amt / MINI) * MINI) + " or " + T.money(Math.ceil(amt / MINI) * MINI) + "." };
       if (H < 1 || H > YEARS) return { empty: true, emptySub: "Enter how many years you will hold the bonds, from 1 to " + YEARS + "." };
-      if (c <= 0 || c > 15) return { empty: true, emptySub: "Check the coupon: it is " + RATE + "% a year for 1 July to 31 December 2026." };
+      if (c <= 0 || c > 15) return { empty: true, emptySub: "Check the coupon: it is " + RATE + "% a year for " + (D.rate_for || "this half-year") + "." };
       var age = v.age || 0, lk = lock(age), early = H < YEARS;
       if (early && !lk) return { empty: true, emptySub: "Only senior citizens can redeem early, and only from age 60. Others hold the bonds for all " + YEARS + " years: enter " + YEARS + ", or enter your age if you are 60 or over." };
       if (early && H < lk) return { empty: true, emptySub: "At " + age + " the lock-in is " + lk + " years. Enter " + lk + " or more years to redeem early." };

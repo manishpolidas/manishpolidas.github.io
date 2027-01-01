@@ -81,7 +81,7 @@ TOP_RATE = 0.312  # 30% slab plus 4% cess, before surcharge
 # Small-savings rates (PPF, Sukanya, SCSS, NSC, KVP and the NSC-linked RBI bond) are set every quarter. Every page
 # and script reads the quarter from here: "label" in sentences, "span" with days, "end" its last day. After "end" the
 # pages show a note that these were last quarter's rates (site.js, from data-rateq on the root tag).
-RATE_QTR = {"label": "October to December 2026", "span": "1 October to 31 December 2026", "end": "2026-12-31"}
+RATE_QTR = {"label": "January to March 2027", "span": "1 January to 31 March 2027", "end": "2027-03-31"}
 RATE_CHECK = [("India Post", "https://www.indiapost.gov.in/banking-services/savings"),
               ("the National Savings Institute", "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=178")]
 

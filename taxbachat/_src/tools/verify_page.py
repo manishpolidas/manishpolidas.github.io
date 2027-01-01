@@ -37,11 +37,11 @@ ITEMS = [
                "The Income-tax Rules, 2026 print ₹25 lakh and ₹22.5 lakh in the matching rule (277(3)(d)), which looks like a misprint; we use the Act's figures until this is settled.",
          links=["general-provident-fund-gpf", "epf-calculator"]),
     dict(id="small-savings", topic="Retirement savings", status="resolved",
-         plain="Small-savings rates (PPF 7.1%, Sukanya 8.2%, SCSS 8.2% and the rest) are for " + C.RATE_QTR["label"] + ", read from a copy of the government memorandum. "
-               "The January to March 2027 rates have not been announced yet and are due by 31 December 2026.",
+         plain="Small-savings rates (PPF 7.1%, Sukanya 8.2%, SCSS 8.2% and the rest) are for " + C.RATE_QTR["label"] + ", unchanged from the quarter before, as the finance ministry’s memorandum of 31 December 2026 says. "
+               "The April to June 2027 rates are due by 31 March 2027.",
          links=["ppf-calculator", "sukanya-samriddhi-calculator", "scss-calculator", "nsc-calculator", "kvp-calculator"]),
     dict(id="rfrb", topic="Retirement savings", status="resolved",
-         plain="The 8.05% coupon on the RBI Floating Rate Savings Bonds for 1 July to 31 December 2026. The rule (the NSC rate plus 0.35%, reset each 1 January and 1 July) is confirmed by RBI; the figure itself is still being checked.",
+         plain="The 8.05% coupon on the RBI Floating Rate Savings Bonds for 1 January to 30 June 2027. It is worked out from RBI’s rule (the NSC rate plus 0.35%, reset each 1 January and 1 July); we have not read RBI’s own notice for this half-year.",
          links=["rbi-floating-rate-bonds-calculator"]),
     dict(id="professional-tax", topic="State taxes", status="open",
          plain="State professional tax: the top-band amounts for Karnataka, Gujarat, Telangana and Andhra Pradesh match the state Acts on India Code (read 27 December 2026). Maharashtra’s come from published guides, and whether Goa charges it at all is unclear. Claim only what your payslips show.",

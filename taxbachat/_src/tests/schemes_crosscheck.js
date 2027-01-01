@@ -52,7 +52,7 @@ const serve = require("./serve");
 
 const SRC = path.join(__dirname, "..");
 const TODAY = "2026-12-22";                 // tax year 2026-27, whatever the real clock or TB_TODAY says
-const QDAYS = ["2026-12-31", "2027-01-01"];  // the last day of config.RATE_QTR and the day after
+const QDAYS = ["2027-03-31", "2027-04-01"];  // the last day of config.RATE_QTR and the day after
 const at = (d) => new Date(d + "T12:00:00+05:30");
 
 // The configured rates and limits, from the Python the pages are built from.

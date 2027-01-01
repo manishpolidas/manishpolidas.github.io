@@ -11,16 +11,18 @@ const RATES = ["ppf-calculator/", "sukanya-samriddhi-calculator/", "scss-calcula
   "retirement-corpus-calculator/"];
 const ENDS = { "belated-return-2025-26/": "This window has closed", "foreign-tax-credit-on-rsus/": "was due to end on 31 December 2026",
   "states/odisha/": "was due to end on 31 December 2026", "states/telangana/": "was due to end on 31 December 2026" };
-const WERE = "These were the rates for October to December 2026";
+const WERE = "These were the rates for January to March 2027";
 
 (async () => {
   const { srv, base } = await serve();
   const browser = await chromium.launch();
   let fail = 0;
   const bad = (m) => { fail++; console.log("FAIL " + m); };
-  for (const [when, after] of [["2026-12-20T12:00:00+05:30", false], ["2027-01-05T12:00:00+05:30", true]]) {
+  const LATE = Object.keys(ENDS);
+  for (const [when, after, pages] of [["2026-12-20T12:00:00+05:30", false, LATE], ["2027-01-05T12:00:00+05:30", true, LATE],
+    ["2027-03-20T12:00:00+05:30", false, RATES], ["2027-04-05T12:00:00+05:30", true, RATES]]) {
     const ctx = await browser.newContext({ serviceWorkers: "block" });
-    for (const rel of RATES.concat(Object.keys(ENDS))) {
+    for (const rel of pages) {
       const page = await ctx.newPage(), errs = [], tag = `${when.slice(0, 10)}/${rel}`;
       await page.clock.setFixedTime(new Date(when));
       page.on("pageerror", (e) => errs.push(e.message));
@@ -57,19 +59,23 @@ const WERE = "These were the rates for October to December 2026";
   // ---- Round 61: the 1 January 2027 rollover with no new rates added. [page, before (31 Dec), after (1 Jan)]:
   // text that must show, "!text" that must not.
   const JAN1 = [
-    ["ppf-calculator/", ["The rate for January to March 2027 is due by 31 December 2026", "!not on this site yet"],
-      ["The next quarter’s rates are not on this site yet", "The rate for the next quarter is not on this site yet", "!is due by 31 December 2026"]],
-    ["nsc-calculator/", ["!not on this site yet"], ["The next quarter’s rates are not on this site yet"]],
-    ["rbi-floating-rate-bonds-calculator/", ["!The coupon from 1 January 2027"],
-      ["The coupon from 1 January 2027 is set from the NSC rate on that day and is not on this site yet"]],
     ["schedule-fa-helper/", ["the last date for Form 1 is 31 December 2026", "!That date has passed"], ["That date has passed"]],
     ["foreign-tax-credit-on-rsus/", ["!FAST-DS 2026 was due to end"], ["FAST-DS 2026 was due to end on 31 December 2026", "foreign tax credit itself is not affected"]],
     ["states/odisha/", ["!transport department"], ["check with the Odisha transport department", "!register a new EV by then"]],
     ["states/telangana/", ["!transport department"], ["check with the Telangana transport department", "!register a new EV by then"]],
   ];
-  for (const [when, i] of [["2026-12-31T23:30:00+05:30", 1], ["2027-01-01T00:30:00+05:30", 2]]) {
+  // The end of config.RATE_QTR with no new rates added, and the RBI bond's half-year (moved on each quarter).
+  const QTR = [
+    ["ppf-calculator/", ["The rate for April to June 2027 is due by 31 March 2027", "!not on this site yet"],
+      ["The next quarter’s rates are not on this site yet", "The rate for the next quarter is not on this site yet", "!is due by 31 March 2027"]],
+    ["nsc-calculator/", ["!not on this site yet"], ["The next quarter’s rates are not on this site yet"]]];
+  const HALF = [["rbi-floating-rate-bonds-calculator/", ["!The coupon from 1 July 2027"],
+    ["The coupon from 1 July 2027 is set from the NSC rate on that day and is not on this site yet"]]];
+  for (const [when, i, rows] of [["2026-12-31T23:30:00+05:30", 1, JAN1], ["2027-01-01T00:30:00+05:30", 2, JAN1],
+    ["2027-03-31T23:30:00+05:30", 1, QTR], ["2027-04-01T00:30:00+05:30", 2, QTR],
+    ["2027-06-30T23:30:00+05:30", 1, HALF], ["2027-07-01T00:30:00+05:30", 2, HALF]]) {
     const ctx = await browser.newContext({ serviceWorkers: "block" });
-    for (const row of JAN1) {
+    for (const row of rows) {
       const page = await ctx.newPage();
       await page.clock.setFixedTime(new Date(when));
       await page.goto(base + row[0], { waitUntil: "load" });

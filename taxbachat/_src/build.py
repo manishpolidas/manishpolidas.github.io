@@ -3517,8 +3517,8 @@ STALE_TEXT = [
     ("itr-filing-guide", "tools/itr_guide.py FORMS_CHECKED: 'return forms for tax year 2026-27 are not out yet': look at the portal again", "2027-03-31"),  # round-92 E22
     ("small-savings-rates", f"config.RATE_QTR, {C.RATE_QTR['label']}", C.RATE_QTR["end"]),
     ("rooftop-solar-payback-calculator", "tools/rooftop_solar.py STATUS: scheme due to end; check the portal for new slots", "2027-03-31"),  # round-86
-    ("rbi-floating-rate-bonds-calculator", "tools/schemes_more.py RFRB coupon for 1 July to 31 December 2026", "2026-12-31"),
-    ("ppf-calculator", "tools/schemes_retire.py PPF next: rate for January to March 2027 due by 31 December 2026", "2026-12-31"),
+    ("rbi-floating-rate-bonds-calculator", "tools/schemes_more.py RFRB coupon for 1 January to 30 June 2027; April to June NSC rate", "2027-03-31"),
+    ("ppf-calculator", "tools/schemes_retire.py PPF next: rate for April to June 2027 due by 31 March 2027", "2027-03-31"),
     ("ask", "tools/assistant.py revised-return: a revised return for 2025-26 can be filed until this day", "2027-03-31"),  # round-92
     ("home", "build.py: home lede and button, menu item, salary simulator list (MAR31_UNTIL / MAR31_FROM)", "2027-03-31"),
     ("season", "build.py season_strip(): 2026-27 filing-season strip; add 2027-28 slabs, then set NEXT_YEAR_RATES", SEASON_UNTIL),

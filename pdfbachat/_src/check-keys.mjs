@@ -35,7 +35,7 @@ for (const f of files) {
   for (const m of writes) for (const x of (m[1] || m[2] || m[3] || m[4]).trim().replace(/^[^?]*\? /, "").split(" : ")) { // "a ? B : C" is two names
     const lit = /^(["'`])([^"'`$]*)/.exec(x), v = lit ? lit[2] : /^[a-z]$/.test(x) ? null : holds(x); if (/^(C|VEN)$/.test(x) && name === "_src/build.mjs") continue;
     if (v == null) { if (/^[a-z]$|^(key|name)$/.test(x)) continue; // a helper: its key is a text elsewhere, and rule 1 finds it
-      const from = new RegExp(`import\\s*\\{[^}]*\\b${x}\\b`).test(t); if (!from) say(m.index, `writes under ${x}, and this check cannot tell which name that is`); continue; }
+      const from = new RegExp(`import\\s*\\{[^}]*\\b${x}\\b`).test(t); if (x === "KEY" && /window\.pbMotion\("\w+", "pb-[\w-]+"/.test(t)) continue; /* move.js: the name is in the call, and the first check above reads it there */ if (!from) say(m.index, `writes under ${x}, and this check cannot tell which name that is`); continue; }
     if (!/^(pb-|pdfbachat)/.test(v)) say(m.index, `writes under "${v}". Names of this site start with pb- or pdfbachat, so that other sites on this address are left alone`);
   }
 }

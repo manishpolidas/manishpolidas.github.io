@@ -1,0 +1,41 @@
+/* Words that act: only giant type on flat loud colours. Each colour is a pair, and there are twelve pairs: one for each group of tools.
+   Reuse: --w1 the bright one of a pair, --w2 the dark one, --wn the dark one by night, --wb and --wf ground and words of a band of that pair (right in both lights), --word the font.
+   On a tool page :root has the pair of its group, and --mat --on --sun --acc follow. By day bright ground and dark words, by night the other way round. Widths: font-stretch 50% to 150%.
+   Fields, lists and papers stay plain: white (by night near black) and square. */
+@font-face{font-family:"Words that act";src:url("../fonts/acting-anybody.woff2") format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+20AC,U+2192,U+2212}
+@font-face{font-family:"Words serif";src:url("../fonts/acting-serif.woff2") format("woff2");font-display:swap;unicode-range:U+20,U+57,U+64,U+6F,U+72}
+@media screen and (forced-colors:none){
+:root[data-skin=acting]{--w1:#fff;--w2:#161214;--wn:#141112;--wb:var(--w1);--wf:var(--w2);--word:"Words that act",Gabarito,system-ui,"Nirmala UI","Noto Sans Devanagari",sans-serif;
+--mat:var(--w1);--on:var(--w2);--on2:var(--w2);--tray:var(--w2);--tray2:var(--w2);--sh:transparent;--sun:var(--w2);--onSun:var(--w1);--sunT:var(--w2);--navy:#161214;
+--bg:#F4F1F2;--face:#fff;--ink:#161214;--muted:#5B5357;--rule:#857B80;--hair:#DCD5D8;--acc:var(--w2);--green:#00563B;--red:#C20024;--warn:#7A3E00;--btn:#161214;--onBtn:#fff;--onInk:#fff;--onAcc:var(--w1);--mark:#FFF0A3;--calm:#5B5357;--hov:rgba(255,255,255,.18);--dn:rgba(0,0,0,.22);--dng:rgba(194,0,36,.16);--focus:#1A2BD8;
+--band:#161214;--band-muted:#E5DFE2;--band-rule:#9C9297;--band-acc:#FFD60A;--save-band:var(--w1);--line:var(--rule);--edge:#857B80;--edge2:#161214;--card:0 0 0 transparent;--r:0px;--br:0px;--lr:0px;--g1:transparent;--g2:transparent;--bl:0}
+:root[data-skin=acting][data-theme=dark]{--mat:var(--wn);--on:var(--w1);--on2:var(--w1);--tray:var(--wn);--tray2:#3A3236;--sh:transparent;--sun:var(--w1);--onSun:var(--wn);--sunT:var(--w1);--navy:#141112;
+--bg:#2E272B;--face:#1F1A1D;--ink:#fff;--muted:#C4BABF;--rule:#9C9297;--hair:#443B40;--acc:var(--w1);--green:#7FE3B4;--red:#FF9AA8;--warn:#FFC24D;--btn:#fff;--onBtn:#161214;--onInk:#161214;--onAcc:var(--wn);--mark:#5A4A00;--calm:#3A3236;--hov:rgba(0,0,0,.14);--dn:rgba(0,0,0,.26);--dng:rgba(255,154,168,.24);--focus:#FFD60A;
+--band:#0B090A;--save-band:var(--wn);--edge:#9C9297;--edge2:#fff}
+/* The pairs */
+[data-skin=acting] #pages,:root[data-skin=acting]:has(.crumb a[href$="#pages"]),[data-skin=acting] .tools9 [data-t=merge-pdf]{--w1:#FFD6EB;--w2:#C20024;--wn:#5E0012;--wb:var(--w1);--wf:var(--w2)}
+[data-skin=acting] #to-pdf,:root[data-skin=acting]:has(.crumb a[href$="#to-pdf"]),[data-skin=acting] .tools9 [data-t=split-pdf]{--w1:#FFD60A;--w2:#1A2BD8;--wn:#121C8C;--wb:var(--w1);--wf:var(--w2)}
+[data-skin=acting] #smaller,:root[data-skin=acting]:has(.crumb a[href$="#smaller"]),[data-skin=acting] .tools9 [data-t=compress-pdf]{--w1:#FF9ED2;--w2:#00563B;--wn:#003D2A;--wb:var(--w2);--wf:var(--w1)}
+[data-skin=acting] #write,:root[data-skin=acting]:has(.crumb a[href$="#write"]),[data-skin=acting] .tools9 [data-t=sign-pdf]{--w1:#A9DCFF;--w2:#7A0B36;--wn:#560726;--wb:var(--w1);--wf:var(--w2)}
+[data-skin=acting] #photos,:root[data-skin=acting]:has(.crumb a[href$="#photos"]),[data-skin=acting] .tools9 [data-t=redact-pdf]{--w1:#FF5A1F;--w2:#1A0F0A;--wn:#2A150B;--wb:var(--w1);--wf:var(--w2)}
+[data-skin=acting] #from-pdf,:root[data-skin=acting]:has(.crumb a[href$="#from-pdf"]),[data-skin=acting] .tools9 [data-t=pdf-to-word]{--w1:#A5F0C5;--w2:#0A2BB0;--wn:#08217F;--wb:var(--w1);--wf:var(--w2)}
+[data-skin=acting] #office,:root[data-skin=acting]:has(.crumb a[href$="#office"]),[data-skin=acting] .tools9 [data-t=watermark-pdf]{--w1:#7DE3F4;--w2:#0B1F5C;--wn:#0B1F5C;--wb:var(--w2);--wf:var(--w1)}
+[data-skin=acting] #private,:root[data-skin=acting]:has(.crumb a[href$="#private"]),[data-skin=acting] .tools9 [data-t=protect-pdf]{--w1:#FFB800;--w2:#4B1D0E;--wn:#3D170B;--wb:var(--w2);--wf:var(--w1)}
+[data-skin=acting] #print,:root[data-skin=acting]:has(.crumb a[href$="#print"]),[data-skin=acting] .tools9 [data-t=ocr-pdf]{--w1:#C6F135;--w2:#3A0B52;--wn:#2C073F;--wb:var(--w1);--wf:var(--w2)}
+[data-skin=acting] #shop,:root[data-skin=acting]:has(.crumb a[href$="#shop"]){--w1:#FF8BA3;--w2:#2A0A2E;--wn:#2A0A2E;--wb:var(--w1);--wf:var(--w2)}
+[data-skin=acting] #study,:root[data-skin=acting]:has(.crumb a[href$="#study"]){--w1:#00A86B;--w2:#07130C;--wn:#0A2A1C;--wb:var(--w1);--wf:var(--w2)}
+[data-skin=acting] #family,:root[data-skin=acting]:has(.crumb a[href$="#family"]){--w1:#FFE0EF;--w2:#C20024;--wn:#6B0014;--wb:var(--w2);--wf:var(--w1)}
+:root[data-skin=acting]:has(.crumb):has(#tool[data-tool=split-pdf]){--w1:#FFD60A;--w2:#1A2BD8;--wn:#121C8C}
+:root[data-skin=acting]:has(.crumb):has(#tool[data-tool=redact-pdf]){--w1:#FF5A1F;--w2:#1A0F0A;--wn:#2A150B}
+:root[data-skin=acting]:has(.crumb):has(#tool[data-tool=watermark-pdf]){--w1:#7DE3F4;--w2:#0B1F5C;--wn:#0B1F5C}
+:root[data-skin=acting]:has(.crumb):has(#tool[data-tool=ocr-pdf]){--w1:#C6F135;--w2:#3A0B52;--wn:#2C073F}
+[data-skin=acting][data-theme=dark] :is(#pages,#write,#smaller,#to-pdf,#from-pdf,#photos,#private,#print,#office,#shop,#study,#family,.tools9 a){--wb:var(--wn);--wf:var(--w1)}
+/* Ground and type */
+[data-skin=acting]{background:var(--mat)}[data-skin=acting]>body{background:var(--mat);color:var(--on);font-family:var(--word);font-stretch:88%;font-weight:500}
+[data-skin=acting] :is(button,input,select,textarea){font-family:inherit;font-stretch:inherit}[data-skin=acting] :is(code,kbd,pre){font-stretch:100%}
+[data-skin=acting] :is(b,strong){font-weight:800}
+[data-skin=acting] :is(h1,h2,h3){font-weight:900;font-stretch:100%;letter-spacing:0}[data-skin=acting] h1{line-height:1}
+/* Plain buttons: a flat slab that gets flatter when it is pressed */
+[data-skin=acting] .btn{font-weight:800;border-radius:0}[data-skin=acting] .btn.ghost{border-color:var(--edge2)}
+[data-skin=acting] :focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px}
+}

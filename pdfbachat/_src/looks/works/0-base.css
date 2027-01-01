@@ -1,1 +1,25 @@
-/* Colours, sizes and fonts: everything else uses these. */
+/* The paper works: a small town of paper machines. Colours, type, ground, plain buttons, focus.
+   Reuse: --works-line the dark outline and the hard drop under plates, --works-drop that drop as a shadow, --works-tint a pale panel, --works-hot hover, --works-t/l/d the three sides of a block (top, left, right) in the colour of the group, --works-edge a clear line round a control. */
+@font-face{font-family:Signika;src:url("../fonts/works-signika.woff2") format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0020-007E,U+2019}
+@media screen and (forced-colors:none){
+:root[data-skin=works]{--works-line:#0E332D;--works-drop:0 4px 0 var(--works-line);--works-tint:#DDF5EC;--works-pale:#F1FBF7;--works-hot:#FFE9A8;--works-edge:#0E332D;--works-yard:#A6DFCD;--works-sky:#9ADCF5;--works-coral:#FF8C78;--works-sunny:#FFDB73;--works-t:#45B29E;--works-l:#26897A;--works-d:#17665B;
+--mat:#B9EADB;--on:#0E332D;--on2:#1B463F;--tray:#B9EADB;--tray2:#88C8B6;--sh:rgba(14,51,45,.2);--sun:#FBBD2E;--onSun:#0E332D;--sunT:#9C3322;--navy:#0E332D;
+--bg:#F1FBF7;--face:#fff;--ink:#0E332D;--muted:#3F655D;--rule:#5E8B80;--hair:#CBE9DF;--acc:#14594F;--green:#12604F;--red:#B02E1D;--warn:#7A4A00;--btn:#0E332D;--onBtn:#fff;--onInk:#fff;--onAcc:#fff;--mark:#FFDB73;--calm:#3F655D;--hov:rgba(255,255,255,.18);--dn:rgba(0,0,0,.18);--dng:rgba(176,46,29,.14);--focus:#0E332D;
+--band:#174C43;--band-muted:#D3F2E7;--band-rule:#88C8B6;--band-acc:#FFDB73;--save-band:#CDF0E4;--line:var(--rule);--edge:#5E8B80;--card:0 6px 0 #0E332D;--r:16px;--br:14px;--lr:14px;
+--f:Signika,Gabarito,system-ui,sans-serif;--type:Signika,Gabarito,system-ui,sans-serif;color-scheme:light}
+/* By night: the same town under its lamps. */
+:root[data-skin=works][data-theme=dark]{--works-line:#03100E;--works-tint:#1B4A42;--works-pale:#123A34;--works-hot:#2C665B;--works-edge:#9FD8C7;--works-yard:#124039;
+--mat:#0D322D;--on:#E9F8F2;--on2:#CDE8DF;--tray:#0D322D;--tray2:#3C7468;--sh:rgba(0,0,0,.5);--sun:#FBBD2E;--onSun:#0E332D;--sunT:#FFB3A5;--navy:#03100E;
+--bg:#0F352F;--face:#15423B;--ink:#EDFAF5;--muted:#B4D6CB;--rule:#7FB3A5;--hair:#2F6157;--acc:#FFD873;--green:#8FE3C4;--red:#FFB0A2;--warn:#FFD071;--btn:#EDFAF5;--onBtn:#0E332D;--onInk:#0E332D;--onAcc:#0E332D;--mark:#6E5312;--calm:#3C7468;--hov:rgba(0,0,0,.12);--dn:rgba(0,0,0,.24);--dng:rgba(255,176,162,.2);--focus:#FFDB73;
+--band:#071F1B;--band-muted:#C2E3D8;--band-rule:#5F9587;--save-band:#1D574B;--edge:#7FB3A5;--card:0 6px 0 #03100E;color-scheme:dark}
+[data-skin=works] body{font-family:var(--f);font-weight:450;background:var(--mat)}
+[data-skin=works] :is(button,input,select,textarea){font-family:inherit}
+[data-skin=works] :is(h1,h2,h3){font-weight:700;letter-spacing:-.018em;text-wrap:balance}
+[data-skin=works] :is(b,strong,summary){font-weight:700}
+[data-skin=works] :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+/* One main button to a screen: yellow, standing on its dark foot */
+[data-skin=works] :is(.btn.main:not(.ghost),#open){background:var(--sun);color:var(--onSun);border:0;border-radius:14px;font-weight:700;box-shadow:0 6px 0 var(--works-line)}
+[data-skin=works] .btn.main:not(.ghost):enabled:hover,[data-skin=works] #open:hover{background:#FFD25C}
+[data-skin=works] :is(.btn.main:not(.ghost),#open):enabled:active{transform:translateY(5px);box-shadow:0 1px 0 var(--works-line)}
+[data-skin=works] .btn.ghost{background:var(--face);color:var(--ink);border:2px solid var(--works-edge);border-radius:12px}
+}

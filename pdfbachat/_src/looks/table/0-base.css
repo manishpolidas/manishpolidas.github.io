@@ -1,1 +1,35 @@
-/* Colours, sizes and fonts: everything else uses these. */
+/* Light table: a look in a file of its own, loaded only when it is chosen. It stands on top of lib/themes.css, whose [data-skin] rules count here too.
+   A lit white table with see-through colour films that overlap and mix. By night the table is dark and the same films glow.
+   Films: --table-c --table-y --table-p --table-o flat colours, --table-fc --table-fy --table-fp --table-fo the same as a lit film (use as background), --table-filmed the edge and shadow of a film (box-shadow).
+   Two films mix with mix-blend-mode:multiply. Give their parent isolation:isolate and no background: then it mixes by day and by night, and films stay bright on the dark table.
+   Words ON a film are always --table-k (near black), by night too. Words on the table are --on. --table-line is the thick underline of a field, --table-pop the springy easing.
+   --k, --kf: the film of the group a page belongs to (flat, lit). --sun is the one main button: black by day, white by night. So a bar that holds it (.run, .dock) must be --face, not dark. */
+@font-face{font-family:"Familjen Grotesk";src:url("../fonts/table-familjen-grotesk.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@media screen and (forced-colors:none){
+:root[data-skin=table]{--table-c:#1ABAED;--table-y:#FFDF1A;--table-p:#FF6BA9;--table-o:#FF9426;--table-k:#14161A;
+--table-fc:linear-gradient(155deg,#35C6F3,#1ABAED 45%,#10AEE2);--table-fy:linear-gradient(155deg,#FFE84A,#FFDF1A 45%,#FBD400);--table-fp:linear-gradient(155deg,#FF84B8,#FF6BA9 45%,#F95C9D);--table-fo:linear-gradient(155deg,#FFA846,#FF9426 45%,#FA8812);
+--table-filmed:inset 1px 1.5px 1px rgba(255,255,255,.5),inset -1px -1.5px 1.5px rgba(20,30,50,.24),2px 5px 14px rgba(40,60,90,.2);--table-pop:cubic-bezier(.3,1.5,.5,1);--table-line:inset 0 -3px 0 var(--ink);
+--table-ground:radial-gradient(90vmax 70vmax at 50% 380px,#fff 40%,#F1F6F7 100%);
+--f:var(--type);--c:var(--type);--type:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif,"Nirmala UI","Noto Sans Devanagari";
+--mat:#FDFEFD;--on:#14161A;--on2:#2B3036;--tray:#14161A;--tray2:#31363D;--sh:rgba(11,26,36,.12);--sun:#14161A;--onSun:#fff;--sunT:#1A4596;--navy:#14161A;
+--bg:#F1F5F6;--face:#fff;--ink:#14161A;--muted:#4C535A;--rule:#737C85;--hair:#DBE1E5;--acc:#1A4596;--green:#0C6A1C;--red:#B3200A;--warn:#7A4300;--btn:#14161A;--onBtn:#fff;--onInk:#fff;--onAcc:#fff;--mark:#FFEC7A;--calm:#4C535A;--hov:rgba(255,255,255,.18);--dn:rgba(255,255,255,.3);--dng:rgba(20,22,26,.14);--focus:#14161A;
+--band:#14161A;--band-muted:#DCE2E6;--band-rule:#8A939C;--band-acc:#FFDF1A;--save-band:#FFDF1A;--line:var(--hair);--edge:#A9B2BA;--card:0 1px 3px rgba(11,26,36,.14),0 12px 34px rgba(11,26,36,.1);--r:20px;--br:14px;--lr:30px;--bl:0px;--k:var(--table-c);--kf:var(--table-fc);--dc:var(--bg);color-scheme:light}
+/* By night: the lamp under the table is off, the films glow */
+:root[data-skin=table][data-theme=dark]{--table-filmed:inset 1px 1.5px 1px rgba(255,255,255,.55),inset -1px -1.5px 1.5px rgba(20,30,50,.2),0 0 26px color-mix(in srgb,var(--k) 34%,transparent);
+--table-ground:radial-gradient(90vmax 70vmax at 50% 380px,#1A1F27 0,#0F1216 75%);
+--mat:#10141C;--on:#F5F7F8;--on2:#D3D9DE;--tray:#0B0D11;--tray2:#343B45;--sh:rgba(0,0,0,.4);--sun:#F7F9FA;--onSun:#14161A;--sunT:#7ED8F8;
+--bg:#262C35;--face:#1A1F27;--ink:#F5F7F8;--muted:#B7C0C8;--rule:#838D98;--hair:#39414C;--acc:#7ED8F8;--green:#7FE08C;--red:#FF9C86;--warn:#FFC266;--btn:#F7F9FA;--onBtn:#14161A;--onInk:#14161A;--onAcc:#0B2530;--mark:#5A4B00;--calm:#3D4550;--hov:rgba(0,0,0,.12);--dn:rgba(0,0,0,.22);--dng:rgba(255,255,255,.2);--focus:#FFDF1A;
+--band:#0B0D11;--edge:#838D98;--card:0 0 0 1px #39414C,0 14px 34px rgba(0,0,0,.35);color-scheme:dark}
+/* The film of each group: its list on the home page, and its tool pages */
+:root[data-skin=table] :is(#pages,#photos,#office,#jobs),:root[data-skin=table] .crumb:is(:has(a[href$="#pages"]),:has(a[href$="#photos"]),:has(a[href$="#office"]),:has(a[href$="#jobs"]))~*{--k:var(--table-c);--kf:var(--table-fc)}
+:root[data-skin=table] :is(#write,#from-pdf,#shop),:root[data-skin=table] .crumb:is(:has(a[href$="#write"]),:has(a[href$="#from-pdf"]),:has(a[href$="#shop"]))~*{--k:var(--table-y);--kf:var(--table-fy)}
+:root[data-skin=table] :is(#smaller,#private,#study),:root[data-skin=table] .crumb:is(:has(a[href$="#smaller"]),:has(a[href$="#private"]),:has(a[href$="#study"]))~*{--k:var(--table-p);--kf:var(--table-fp)}
+:root[data-skin=table] :is(#to-pdf,#print,#family),:root[data-skin=table] .crumb:is(:has(a[href$="#to-pdf"]),:has(a[href$="#print"]),:has(a[href$="#family"]))~*{--k:var(--table-o);--kf:var(--table-fo)}
+/* Ground, words, focus */
+html[data-skin=table]{background:var(--mat)}[data-skin=table] body{font-family:var(--type);background:var(--table-ground) no-repeat var(--mat);color:var(--on);letter-spacing:-.01em}
+:root[data-skin=table] :is(button,input,select,textarea){font-family:inherit;letter-spacing:inherit}
+:root[data-skin=table] :is(h1,h2,h3){letter-spacing:-.04em;text-wrap:balance}:root[data-skin=table] h1{font-weight:700;letter-spacing:-.05em;line-height:.94}
+:root[data-skin=table] :focus-visible{outline:3px solid var(--focus);outline-offset:3px}:root[data-skin=table]:lang(hi) :is(h1,h2,h3),:root[data-skin=table] :is(h1,h2,h3):not(:lang(en)){letter-spacing:0;line-height:1.2}
+/* Plain buttons: pills */
+:root[data-skin=table] .btn:not(.main,.run .btn){border-radius:30px}:root[data-skin=table] .btn.ghost{border:2px solid var(--ink);color:var(--ink);background-color:transparent}
+}

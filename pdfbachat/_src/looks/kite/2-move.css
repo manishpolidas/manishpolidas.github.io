@@ -1,0 +1,36 @@
+/* Movement between pages (fold.js names the kind). fold-list: the page closes like an accordion and the list opens from the other side. fold-tool: the pressed tile unfolds, first across, then up and down, into the tool. fold-back: the sheet folds up again into its tile. Everything else changes at once. Nothing here is longer than 620 ms, and without view transitions the page only opens. */
+@view-transition{navigation:auto}
+@media screen and (forced-colors:none){
+:root[data-skin=kite]{--fold-flat:polygon(0 0,12.5% 0,25% 0,37.5% 0,50% 0,62.5% 0,75% 0,87.5% 0,100% 0,100% 100%,87.5% 100%,75% 100%,62.5% 100%,50% 100%,37.5% 100%,25% 100%,12.5% 100%,0 100%);--fold-pleat:polygon(0 3.5%,12.5% 0,25% 3.5%,37.5% 0,50% 3.5%,62.5% 0,75% 3.5%,87.5% 0,100% 3.5%,100% 96.5%,87.5% 100%,75% 96.5%,62.5% 100%,50% 96.5%,37.5% 100%,25% 96.5%,12.5% 100%,0 96.5%);--fold-io:cubic-bezier(.62,.02,.2,1)}
+[data-skin=kite] .fold-sheet{position:fixed;inset:0;z-index:-1;pointer-events:none;visibility:visible}
+[data-skin=kite] .fold-pa,[data-skin=kite] .fold-pb{z-index:90;background:repeating-linear-gradient(90deg,rgba(32,26,36,.05) 0,rgba(32,26,36,.3) 12.5%,rgba(255,255,255,.16) 12.5%,rgba(255,255,255,0) 25%)}[data-skin=kite] .fold-pa{view-transition-name:fold-pa}[data-skin=kite] .fold-pb{view-transition-name:fold-pb}[data-skin=kite] .fold-fl{z-index:90;background:var(--fold-tk,#D9320F);view-transition-name:fold-fl}
+}
+html[data-skin=kite]::view-transition-group(*){animation-duration:.56s;animation-timing-function:cubic-bezier(.62,.02,.2,1)}
+html[data-skin=kite]::view-transition-image-pair(*){isolation:auto}
+html[data-skin=kite]::view-transition-old(root),html[data-skin=kite]::view-transition-new(root){mix-blend-mode:normal;height:100%;width:100%;object-fit:cover;object-position:0 0;animation:none}
+html[data-skin=kite]::view-transition-old(root){display:none}
+html[data-skin=kite]:is(.fold-list,.fold-tool,.fold-back)::view-transition-old(root){display:block}
+/* To the list */
+html.fold-list::view-transition{background:#FFB300}
+html.fold-list::view-transition-old(root),html.fold-list::view-transition-old(fold-pa){transform-origin:0 50%;animation:fold-shut .6s var(--fold-io) both}
+html.fold-list::view-transition-new(root),html.fold-list::view-transition-new(fold-pb){transform-origin:100% 50%;animation:fold-wide .6s var(--fold-io) both}
+html.fold-list::view-transition-old(fold-pa),html.fold-list::view-transition-new(fold-pb){width:100%;height:100%;mix-blend-mode:normal}
+html.fold-list::view-transition-old(fold-pa){animation-name:fold-shut,fold-dusk}html.fold-list::view-transition-new(fold-pb){animation-name:fold-wide,fold-dawn}
+html[dir=rtl].fold-list::view-transition-old(root),html[dir=rtl].fold-list::view-transition-old(fold-pa){transform-origin:100% 50%}html[dir=rtl].fold-list::view-transition-new(root),html[dir=rtl].fold-list::view-transition-new(fold-pb){transform-origin:0 50%}
+@keyframes fold-shut{from{transform:none;clip-path:var(--fold-flat)}25%{clip-path:var(--fold-pleat)}to{transform:scaleX(0);clip-path:var(--fold-pleat)}}
+@keyframes fold-wide{from{transform:scaleX(0);clip-path:var(--fold-pleat)}70%{clip-path:var(--fold-pleat)}to{transform:none;clip-path:var(--fold-flat)}}
+@keyframes fold-dusk{from{opacity:0}30%{opacity:1}}@keyframes fold-dawn{from,65%{opacity:1}to{opacity:0}}
+/* Into a tool and back: --fold-t --fold-r --fold-b --fold-l are the edges of the tile on the screen */
+html.fold-tool::view-transition-new(root),html.fold-tool::view-transition-new(fold-fl){animation:fold-out .54s var(--fold-io) both}
+html.fold-tool::view-transition-new(fold-fl){opacity:1;width:100%;height:100%;mix-blend-mode:normal;animation-name:fold-out,fold-fade}
+html.fold-back::view-transition-old(root),html.fold-back::view-transition-new(fold-fl){z-index:1;animation:fold-out .5s var(--fold-io) reverse both}
+html.fold-back::view-transition-new(fold-fl){width:100%;height:100%;mix-blend-mode:normal;animation-name:fold-out,fold-fade}
+@keyframes fold-out{from{clip-path:polygon(var(--fold-l) var(--fold-t),var(--fold-r) var(--fold-t),var(--fold-r) var(--fold-b),var(--fold-l) var(--fold-b))}45%{clip-path:polygon(0 calc(var(--fold-t) + 26px),100% calc(var(--fold-t) - 26px),100% calc(var(--fold-b) - 26px),0 calc(var(--fold-b) + 26px))}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@keyframes fold-fade{from,40%{opacity:1}85%,to{opacity:0}}
+/* The figure of the tile goes to its place beside the name of the tool */
+html.fold-tool::view-transition-group(fold-fig),html.fold-back::view-transition-group(fold-fig){z-index:3}html[data-skin=kite]::view-transition-old(fold-fig),html[data-skin=kite]::view-transition-new(fold-fig){height:100%;width:100%;object-fit:contain;mix-blend-mode:normal}html.fold-tool::view-transition-old(fold-fig){animation:none;display:none}html.fold-tool::view-transition-new(fold-fig){animation:none}
+@media(prefers-reduced-motion:reduce){html[data-skin=kite]::view-transition-group(*),html[data-skin=kite]::view-transition-old(*),html[data-skin=kite]::view-transition-new(*){animation:none!important}html[data-skin=kite]::view-transition-old(*){display:none!important}}
+/* A file is ready: a square of paper folds into a crane in the free corner of the green band (fold.js draws it, and only if no word needs the place) */
+@media screen and (forced-colors:none){
+[data-skin=kite] .verdict:has(>.fold-won){position:relative}[data-skin=kite] .fold-won{position:absolute;inset-inline-end:34px;top:50%;width:116px;height:116px;margin-top:-58px;pointer-events:none}@media(max-width:760px){[data-skin=kite] .fold-won{inset-inline-end:24px;top:12px;width:76px;height:76px;margin:0}}
+}

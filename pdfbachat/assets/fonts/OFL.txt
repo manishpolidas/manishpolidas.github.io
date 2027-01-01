@@ -1,4 +1,12 @@
 Copyright 2023 The Gabarito Project Authors (https://github.com/naipefoundry/gabarito)
+Copyright 2023 The Caprasimo Project Authors (https://github.com/docrepair-fonts/caprasimo-fonts)
+Copyright 2021 The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk)
+Copyright 2018 The Signika Project Authors (https://github.com/googlefonts/Signika), file works-signika.woff2
+Copyright 2021 The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk) (table-familjen-grotesk.woff2, a Latin part)
+Copyright 2023 The Afacad Project Authors (https://github.com/Dicotype/Afacad), Afacad Flux
+The look "Words that act" uses two more fonts under the same licence (SIL Open Font License, Version 1.1, text above):
+Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody). File: acting-anybody.woff2, Latin letters only.
+Copyright (c) 2011, TypeTogether (www.type-together.com), with Reserved Font Names "Abril" and "Abril Fatface". File: acting-serif.woff2, four letters only, under another name as the licence asks.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

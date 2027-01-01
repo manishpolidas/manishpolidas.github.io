@@ -1,22 +1,5 @@
-/* Movement between pages (the other half is in words.js). html[data-wd-move] says which way: in = the plate of a word grows into its tool page, back = the tool page shrinks into its word, plain = a short fade.
-   Layers: wd-plate the flat colour of the word, wd-word the word itself, which becomes the name of the tool. */
-@view-transition{navigation:auto}
-/* Under everything: it is only there to be taken over by the movement, so nobody sees it cover the word */
-.wd-plate{position:fixed;z-index:-1;pointer-events:none}
+/* Movement between pages and with every click: _src/looks/move.js and lib/acting.js */
 @media screen and (prefers-reduced-motion:no-preference){
-[data-skin=acting]::view-transition-group(*){animation-duration:.46s;animation-timing-function:cubic-bezier(.7,0,.15,1)}
-[data-skin=acting]::view-transition-old(root),[data-skin=acting]::view-transition-new(root){animation-duration:.16s;mix-blend-mode:normal}
-[data-skin=acting]::view-transition-group(wd-plate){z-index:2;animation-duration:.5s;animation-fill-mode:both}[data-skin=acting]::view-transition-group(wd-word){z-index:3}
-[data-skin=acting]::view-transition-old(wd-plate),[data-skin=acting]::view-transition-new(wd-plate){width:100%;height:100%;object-fit:fill;animation:none}
-[data-skin=acting]::view-transition-old(wd-word),[data-skin=acting]::view-transition-new(wd-word){width:100%;height:100%;object-fit:fill;mix-blend-mode:normal;animation-duration:.46s;animation-timing-function:linear}
-[data-wd-move=in]::view-transition-group(wd-plate){animation-name:wd-grow}[data-wd-move=in]::view-transition-old(root){animation:wd-stay .3s both}[data-wd-move=in]::view-transition-new(root){animation:wd-late .3s both}
-[data-wd-move=in]::view-transition-old(wd-word){animation-name:wd-off}[data-wd-move=in]::view-transition-new(wd-word){animation-name:wd-on}
-[data-wd-move=back]::view-transition-group(wd-plate){animation-name:wd-shrink}[data-wd-move=back]::view-transition-old(root){animation:wd-early .5s both}[data-wd-move=back]::view-transition-new(root){animation:wd-then .5s both}
-[data-wd-move=back]::view-transition-old(wd-word){animation-name:wd-off2}[data-wd-move=back]::view-transition-new(wd-word){animation-name:wd-on2}
 /* A result: its first line is stamped flat and springs up, like a word under the press. The button to save is there from the start. */
 [data-skin=acting] #tool .out:not([hidden],.late)>.verdict:first-child{animation:wd-stamp .42s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 100%}}
-@keyframes wd-grow{58%,to{transform:none;width:100%;height:100%}58%{opacity:1}to{opacity:0}}
-@keyframes wd-shrink{0%{transform:none;width:100%;height:100%;opacity:0}22%{transform:none;width:100%;height:100%;opacity:1}}
-@keyframes wd-stay{0%,99%{opacity:1}to{opacity:0}}@keyframes wd-late{0%,98%{opacity:0}to{opacity:1}}@keyframes wd-then{0%,23%{opacity:0}24%,to{opacity:1}}@keyframes wd-early{0%,23%{opacity:1}24%,to{opacity:0}}
-@keyframes wd-off{0%,60%{opacity:1}to{opacity:0}}@keyframes wd-on{0%,55%{opacity:0}90%,to{opacity:1}}@keyframes wd-off2{0%{opacity:1}35%,to{opacity:0}}@keyframes wd-on2{0%,15%{opacity:0}45%,to{opacity:1}}
 @keyframes wd-stamp{0%{transform:scaleY(.1)}55%{transform:scaleY(1.06)}to{transform:none}}

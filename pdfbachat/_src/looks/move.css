@@ -1,0 +1,16 @@
+/* Movement, the same base for the five looks (move.js). @@ is the name of the look. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+html[data-skin=@@]::view-transition{background:var(--mv-bg,var(--mat));pointer-events:none}
+html[data-skin=@@]::view-transition-group(*),html[data-skin=@@]::view-transition-image-pair(*),html[data-skin=@@]::view-transition-old(*),html[data-skin=@@]::view-transition-new(*){animation:none;mix-blend-mode:normal}
+html[data-skin=@@]::view-transition-image-pair(*){isolation:auto}
+html[data-skin=@@]::view-transition-old(root),html[data-skin=@@]::view-transition-new(root){backface-visibility:hidden;will-change:transform,opacity}
+html[data-skin=@@]::view-transition-group(mv-hero){z-index:9}html[data-skin=@@]::view-transition-old(mv-hero){display:none}html[data-skin=@@]::view-transition-new(mv-hero){width:100%;height:100%;object-fit:contain}
+html[data-skin=@@]::view-transition-old(mv-hero):only-child{display:none}
+.mv-film{position:fixed;left:0;top:0;z-index:2147482000;pointer-events:none;display:block;font-style:normal}
+.mv-tap{position:fixed;z-index:2147483000;width:0;height:0;pointer-events:none;display:block;contain:layout style}.mv-tap>i{position:absolute;display:block;pointer-events:none;will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce),(forced-colors:active){.mv-tap{display:none}}
+/* The message at the bottom rises with transform in place of "bottom", which the page would have to lay out again and again */
+@media screen and (prefers-reduced-motion:no-preference){html[data-skin=@@] #toast{transition:none}html[data-skin=@@] #toast.on{animation:mv-toast .42s cubic-bezier(.22,1.3,.36,1)}}
+@keyframes mv-toast{from{transform:translateY(90px)}to{transform:none}}
+/* The figure in the heading is a picture: a press goes to what lies under it */
+html[data-skin=@@] #main .top>i{pointer-events:none}

@@ -137,7 +137,7 @@
 [data-skin=kite] .hres{border-radius:0;box-shadow:0 0 0 2px var(--edge2),12px 14px 0 var(--sh)}[data-skin=kite] .hres a.on{box-shadow:inset 6px 0 var(--sun)}
 [data-skin=kite] .drawers,[data-skin=kite] .drawers.lie{grid-template-columns:minmax(0,1fr);gap:0;margin:34px calc(var(--fold-pad)*-1) 0}[data-skin=kite] .drawers details,[data-skin=kite] .drawers details[open]{background:none;box-shadow:none;border-radius:0;margin:0 0 -1px;grid-column:auto}
 [data-skin=kite] .drawers summary,[data-skin=kite] .drawers summary:hover{position:relative;isolation:isolate;min-height:90px;gap:12px;padding:6px var(--fold-pad) 6px calc(var(--fold-pad) - 8px);border-radius:0;background:var(--face);color:var(--ink)}[data-skin=kite] .drawers details:nth-child(even) summary{background:var(--fold-shade)}[data-skin=kite][dir=rtl] .drawers summary{padding-inline:calc(var(--fold-pad) - 8px) var(--fold-pad)}
-[data-skin=kite] .drawers summary:before{content:"";position:absolute;z-index:-1;inset-block:0;inset-inline-start:0;width:calc(var(--fold-pad) + 360px);background:var(--fold-paper) 0 0/160px,var(--k);clip-path:polygon(0 0,100% 0,calc(100% - 28px) 100%,0 100%);transition:width .3s var(--fold-ez)}[data-skin=kite] .drawers details:nth-child(even) summary:before{background:linear-gradient(rgba(58,10,42,.13),rgba(58,10,42,.13)),var(--fold-paper) 0 0/160px,var(--k);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 100%,0 100%)}[data-skin=kite][dir=rtl] .drawers summary:before{transform:scaleX(-1)}
+[data-skin=kite] .drawers summary:before{content:"";position:absolute;z-index:-1;inset-block:0;inset-inline-start:0;width:calc(var(--fold-pad) + 360px);background:var(--fold-paper) 0 0/160px,var(--k);clip-path:polygon(0 0,100% 0,calc(100% - 28px) 100%,0 100%);}[data-skin=kite] .drawers details:nth-child(even) summary:before{background:linear-gradient(rgba(58,10,42,.13),rgba(58,10,42,.13)),var(--fold-paper) 0 0/160px,var(--k);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 100%,0 100%)}[data-skin=kite][dir=rtl] .drawers summary:before{transform:scaleX(-1)}
 [data-skin=kite] .drawers summary>svg{width:78px;height:78px;padding:0;border-radius:0;box-shadow:none;background:var(--fold-fig) center/contain no-repeat;transition:transform .3s var(--fold-ez)}[data-skin=kite] .drawers summary>span{display:flex;align-items:center;flex:1;min-width:0}[data-skin=kite] .drawers summary b{flex:0 0 196px;font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.02;color:var(--kon)}[data-skin=kite] .drawers summary small{margin-inline-start:58px;font-size:19px;font-weight:600;color:var(--ink);line-height:1.25}
 /* fold.js adds the number on the ribbon and the first tools of a group (.fold-n, .fold-names) */
 [data-skin=kite] .fold-n{flex:none;width:44px;margin-inline-start:-6px;text-align:end;font-style:normal;font-weight:900;font-size:34px;letter-spacing:-.03em;color:var(--kon)}[data-skin=kite] .fold-n+small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[data-skin=kite] .fold-names{flex:1;min-width:0;display:flex;flex-wrap:wrap;height:44px;overflow:hidden;margin-inline:58px 20px;font-style:normal}[data-skin=kite] .fold-names span{display:flex;align-items:center;height:44px;padding-inline:0 30px;font-size:20px;font-weight:600;white-space:nowrap;color:var(--ink)}
@@ -146,7 +146,7 @@
 [data-skin=kite] .drawers summary:focus-visible{outline:3px solid var(--ink);outline-offset:-5px;border-radius:0}
 [data-skin=kite] .drawers details[open] .grid,[data-skin=kite] .drawers.lie details[open] .grid{position:static;margin:0;gap:0 26px;border-radius:0;background:linear-gradient(rgba(58,10,42,.13),transparent 12px),var(--face);padding:18px var(--fold-pad) 30px;box-shadow:inset 0 0 0 100vmax transparent;border-block-end:10px solid var(--k)}[data-skin=kite] .drawers details:nth-child(even)[open] .grid{background:linear-gradient(rgba(58,10,42,.13),transparent 12px),var(--fold-shade)}
 [data-skin=kite] .drawers .grid li,[data-skin=kite] .drawers .grid li:hover{background:none;border-radius:0;box-shadow:0 1px 0 var(--hair);transform:none}[data-skin=kite] .drawers details:nth-child(even) .grid li{box-shadow:0 1px 0 var(--fold-deep)}[data-skin=kite] .drawers .grid a{padding:14px 4px}[data-skin=kite] .drawers .grid b{font-weight:800;font-size:19px}[data-skin=kite] .drawers .grid span span{font-size:16px}[data-skin=kite] .drawers .grid svg{color:var(--ink)}[data-skin=kite] .drawers .grid a:hover b{text-decoration-thickness:4px;text-decoration-color:var(--k)}
-@media(prefers-reduced-motion:no-preference){[data-skin=kite] .drawers details[open] .grid{animation:fold-open .42s var(--fold-ez);transform-origin:50% 0}@keyframes fold-open{from{transform:perspective(1400px) rotateX(-64deg);filter:brightness(.72)}}}
+@media(prefers-reduced-motion:no-preference){[data-skin=kite] .drawers details[open] .grid{animation:fold-open .42s var(--fold-ez);transform-origin:50% 0}@keyframes fold-open{from{transform:perspective(1400px) rotateX(-64deg)}}}
 /* Foot: the end of the long paper */
 [data-skin=kite]>body>footer{position:relative;background:var(--fold-shade);color:var(--ink);border:0;margin-top:84px;padding-top:30px;font-size:16px;font-weight:500}[data-skin=kite]>body.home>footer{margin-top:40px}[data-skin=kite]>body>footer>.w{max-width:none;padding-inline:var(--fold-pad)}[data-skin=kite]>body>footer:before{content:"";position:absolute;inset-inline:0;bottom:calc(100% - 1px);height:16px;background:linear-gradient(90deg,#D9320F 0 5%,#B72710 5% 10%,#FFB300 10% 15%,#D89200 15% 20%,#DB2A68 20% 25%,#B72059 25% 30%,#7B2D6E 30% 35%,#63205A 35% 40%,#0C7C84 40% 45%,#086970 45% 50%,#12B67F 50% 55%,#0C9C6C 55% 60%,#FF8126 60% 65%,#E36D15 65% 70%,#7FD0E8 70% 75%,#68BAD3 75% 80%,#A5CC2B 80% 85%,#8EB31E 85% 90%,#FF9DB8 90% 95%,#E98AA6 95%);clip-path:polygon(0 50%,5% 0,10% 50%,15% 0,20% 50%,25% 0,30% 50%,35% 0,40% 50%,45% 0,50% 50%,55% 0,60% 50%,65% 0,70% 50%,75% 0,80% 50%,85% 0,90% 50%,95% 0,100% 50%,100% 100%,0 100%)}[data-skin=kite] .fl :is(a,button){color:inherit}
 [data-skin=kite] .botbar{background:var(--face);color:var(--ink);border-top:0;box-shadow:0 -1px 0 var(--fold-deep)}[data-skin=kite] .botbar a{font-weight:700;position:relative}[data-skin=kite] .botbar a[aria-current]{color:var(--acc)}[data-skin=kite] .botbar a[aria-current]:before{content:"";position:absolute;top:0;width:34px;height:8px;background:var(--sun);clip-path:polygon(0 0,100% 0,50% 100%)}
@@ -193,38 +193,7 @@
 @media(max-width:379px){[data-skin=kite]:not([data-size="1"],[data-size="2"]) .tools9 a{font-size:18px;gap:4px;padding-inline:10px 6px}[data-skin=kite]:not([data-size="1"],[data-size="2"]) .tools9 .art{width:58px}}
 @media(max-width:760px) and (max-height:700px){[data-skin=kite] .home:not(.has,.held) .paper p{display:none}[data-skin=kite] body.home:not(.has) .paper{padding-top:28px}[data-skin=kite] .desk h1{font-size:min(12.5vw,76px)}[data-skin=kite] .tools9 a,[data-skin=kite] .tools9 a:hover{height:60px;min-height:60px}}
 }
-/* Movement between pages (fold.js names the kind). fold-list: the page closes like an accordion and the list opens from the other side. fold-tool: the pressed tile unfolds, first across, then up and down, into the tool. fold-back: the sheet folds up again into its tile. Everything else changes at once. Nothing here is longer than 620 ms, and without view transitions the page only opens. */
-@view-transition{navigation:auto}
-@media screen and (forced-colors:none){
-:root[data-skin=kite]{--fold-flat:polygon(0 0,12.5% 0,25% 0,37.5% 0,50% 0,62.5% 0,75% 0,87.5% 0,100% 0,100% 100%,87.5% 100%,75% 100%,62.5% 100%,50% 100%,37.5% 100%,25% 100%,12.5% 100%,0 100%);--fold-pleat:polygon(0 3.5%,12.5% 0,25% 3.5%,37.5% 0,50% 3.5%,62.5% 0,75% 3.5%,87.5% 0,100% 3.5%,100% 96.5%,87.5% 100%,75% 96.5%,62.5% 100%,50% 96.5%,37.5% 100%,25% 96.5%,12.5% 100%,0 96.5%);--fold-io:cubic-bezier(.62,.02,.2,1)}
-[data-skin=kite] .fold-sheet{position:fixed;inset:0;z-index:-1;pointer-events:none;visibility:visible}
-[data-skin=kite] .fold-pa,[data-skin=kite] .fold-pb{z-index:90;background:repeating-linear-gradient(90deg,rgba(32,26,36,.05) 0,rgba(32,26,36,.3) 12.5%,rgba(255,255,255,.16) 12.5%,rgba(255,255,255,0) 25%)}[data-skin=kite] .fold-pa{view-transition-name:fold-pa}[data-skin=kite] .fold-pb{view-transition-name:fold-pb}[data-skin=kite] .fold-fl{z-index:90;background:var(--fold-tk,#D9320F);view-transition-name:fold-fl}
-}
-html[data-skin=kite]::view-transition-group(*){animation-duration:.56s;animation-timing-function:cubic-bezier(.62,.02,.2,1)}
-html[data-skin=kite]::view-transition-image-pair(*){isolation:auto}
-html[data-skin=kite]::view-transition-old(root),html[data-skin=kite]::view-transition-new(root){mix-blend-mode:normal;height:100%;width:100%;object-fit:cover;object-position:0 0;animation:none}
-html[data-skin=kite]::view-transition-old(root){display:none}
-html[data-skin=kite]:is(.fold-list,.fold-tool,.fold-back)::view-transition-old(root){display:block}
-/* To the list */
-html.fold-list::view-transition{background:#FFB300}
-html.fold-list::view-transition-old(root),html.fold-list::view-transition-old(fold-pa){transform-origin:0 50%;animation:fold-shut .6s var(--fold-io) both}
-html.fold-list::view-transition-new(root),html.fold-list::view-transition-new(fold-pb){transform-origin:100% 50%;animation:fold-wide .6s var(--fold-io) both}
-html.fold-list::view-transition-old(fold-pa),html.fold-list::view-transition-new(fold-pb){width:100%;height:100%;mix-blend-mode:normal}
-html.fold-list::view-transition-old(fold-pa){animation-name:fold-shut,fold-dusk}html.fold-list::view-transition-new(fold-pb){animation-name:fold-wide,fold-dawn}
-html[dir=rtl].fold-list::view-transition-old(root),html[dir=rtl].fold-list::view-transition-old(fold-pa){transform-origin:100% 50%}html[dir=rtl].fold-list::view-transition-new(root),html[dir=rtl].fold-list::view-transition-new(fold-pb){transform-origin:0 50%}
-@keyframes fold-shut{from{transform:none;clip-path:var(--fold-flat)}25%{clip-path:var(--fold-pleat)}to{transform:scaleX(0);clip-path:var(--fold-pleat)}}
-@keyframes fold-wide{from{transform:scaleX(0);clip-path:var(--fold-pleat)}70%{clip-path:var(--fold-pleat)}to{transform:none;clip-path:var(--fold-flat)}}
-@keyframes fold-dusk{from{opacity:0}30%{opacity:1}}@keyframes fold-dawn{from,65%{opacity:1}to{opacity:0}}
-/* Into a tool and back: --fold-t --fold-r --fold-b --fold-l are the edges of the tile on the screen */
-html.fold-tool::view-transition-new(root),html.fold-tool::view-transition-new(fold-fl){animation:fold-out .54s var(--fold-io) both}
-html.fold-tool::view-transition-new(fold-fl){opacity:1;width:100%;height:100%;mix-blend-mode:normal;animation-name:fold-out,fold-fade}
-html.fold-back::view-transition-old(root),html.fold-back::view-transition-new(fold-fl){z-index:1;animation:fold-out .5s var(--fold-io) reverse both}
-html.fold-back::view-transition-new(fold-fl){width:100%;height:100%;mix-blend-mode:normal;animation-name:fold-out,fold-fade}
-@keyframes fold-out{from{clip-path:polygon(var(--fold-l) var(--fold-t),var(--fold-r) var(--fold-t),var(--fold-r) var(--fold-b),var(--fold-l) var(--fold-b))}45%{clip-path:polygon(0 calc(var(--fold-t) + 26px),100% calc(var(--fold-t) - 26px),100% calc(var(--fold-b) - 26px),0 calc(var(--fold-b) + 26px))}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
-@keyframes fold-fade{from,40%{opacity:1}85%,to{opacity:0}}
-/* The figure of the tile goes to its place beside the name of the tool */
-html.fold-tool::view-transition-group(fold-fig),html.fold-back::view-transition-group(fold-fig){z-index:3}html[data-skin=kite]::view-transition-old(fold-fig),html[data-skin=kite]::view-transition-new(fold-fig){height:100%;width:100%;object-fit:contain;mix-blend-mode:normal}html.fold-tool::view-transition-old(fold-fig){animation:none;display:none}html.fold-tool::view-transition-new(fold-fig){animation:none}
-@media(prefers-reduced-motion:reduce){html[data-skin=kite]::view-transition-group(*),html[data-skin=kite]::view-transition-old(*),html[data-skin=kite]::view-transition-new(*){animation:none!important}html[data-skin=kite]::view-transition-old(*){display:none!important}}
+/* Movement between pages and with every click: _src/looks/move.js and lib/kite.js */
 /* A file is ready: a square of paper folds into a crane in the free corner of the green band (fold.js draws it, and only if no word needs the place) */
 @media screen and (forced-colors:none){
 [data-skin=kite] .verdict:has(>.fold-won){position:relative}[data-skin=kite] .fold-won{position:absolute;inset-inline-end:34px;top:50%;width:116px;height:116px;margin-top:-58px;pointer-events:none}@media(max-width:760px){[data-skin=kite] .fold-won{inset-inline-end:24px;top:12px;width:76px;height:76px;margin:0}}
@@ -425,3 +394,19 @@ background:var(--fold-paper),conic-gradient(from 180deg at 64% 560px,var(--fi-si
 }
 /* Joining: the site quiets the file button once another button can be pressed; on the red paper it stays white paper with dark words. */
 [data-skin=kite] body:not(.busy) #tool:not(#x) .drop:not(.ofl-shut)>.btn{background:var(--fold-ear),#fff;color:#201A24}
+/* Movement, the same base for the five looks (move.js). kite is the name of the look. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+html[data-skin=kite]::view-transition{background:var(--mv-bg,var(--mat));pointer-events:none}
+html[data-skin=kite]::view-transition-group(*),html[data-skin=kite]::view-transition-image-pair(*),html[data-skin=kite]::view-transition-old(*),html[data-skin=kite]::view-transition-new(*){animation:none;mix-blend-mode:normal}
+html[data-skin=kite]::view-transition-image-pair(*){isolation:auto}
+html[data-skin=kite]::view-transition-old(root),html[data-skin=kite]::view-transition-new(root){backface-visibility:hidden;will-change:transform,opacity}
+html[data-skin=kite]::view-transition-group(mv-hero){z-index:9}html[data-skin=kite]::view-transition-old(mv-hero){display:none}html[data-skin=kite]::view-transition-new(mv-hero){width:100%;height:100%;object-fit:contain}
+html[data-skin=kite]::view-transition-old(mv-hero):only-child{display:none}
+.mv-film{position:fixed;left:0;top:0;z-index:2147482000;pointer-events:none;display:block;font-style:normal}
+.mv-tap{position:fixed;z-index:2147483000;width:0;height:0;pointer-events:none;display:block;contain:layout style}.mv-tap>i{position:absolute;display:block;pointer-events:none;will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce),(forced-colors:active){.mv-tap{display:none}}
+/* The message at the bottom rises with transform in place of "bottom", which the page would have to lay out again and again */
+@media screen and (prefers-reduced-motion:no-preference){html[data-skin=kite] #toast{transition:none}html[data-skin=kite] #toast.on{animation:mv-toast .42s cubic-bezier(.22,1.3,.36,1)}}
+@keyframes mv-toast{from{transform:translateY(90px)}to{transform:none}}
+/* The figure in the heading is a picture: a press goes to what lies under it */
+html[data-skin=kite] #main .top>i{pointer-events:none}

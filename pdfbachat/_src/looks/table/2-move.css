@@ -1,20 +1,8 @@
-/* Movement between pages. lib/table.js lays four big films over the crossing (.table-go): they come from the film that was pressed, cover the table and slide away, the first one to the sign of the new page. Nothing waits for it */
-@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
-@media screen and (forced-colors:none){
-[data-skin=table]::view-transition{pointer-events:none}
-[data-skin=table]:active-view-transition-type(table)::view-transition-group(root){animation-duration:.56s}
-[data-skin=table]:active-view-transition-type(table)::view-transition-old(root){animation:table-out .2s linear .04s both;mix-blend-mode:normal}
-[data-skin=table]:active-view-transition-type(table)::view-transition-new(root){animation:table-in .22s linear .24s both;mix-blend-mode:normal}
-[data-skin=table]::view-transition-group(table-go){mix-blend-mode:multiply;animation:none}[data-skin=table][data-theme=dark]::view-transition-group(table-go){mix-blend-mode:normal}
-[data-skin=table]::view-transition-new(table-go){animation:none;mix-blend-mode:normal}
-@keyframes table-out{to{opacity:0}}@keyframes table-in{from{opacity:0}}
-.table-go{position:fixed;inset:0;z-index:2147483000;isolation:isolate;overflow:hidden;pointer-events:none;view-transition-name:table-go;contain:strict}
-.table-go i{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;mix-blend-mode:multiply;will-change:transform}
-}
+/* Movement between pages and with every click: _src/looks/move.js and lib/table.js */
 /* A group opens: its film grows with the list */
 @supports selector(::details-content){@media screen and (forced-colors:none) and (prefers-reduced-motion:no-preference){
 [data-skin=table] .drawers{interpolate-size:allow-keywords}
-[data-skin=table] .drawers details::details-content{height:0;overflow:clip;overflow-clip-margin:12px;transition:height .36s cubic-bezier(.3,1.2,.5,1),content-visibility .36s allow-discrete}
+[data-skin=table] .drawers details::details-content{overflow:clip;overflow-clip-margin:12px}
 [data-skin=table] .drawers details[open]::details-content{height:auto;margin-top:-122px}[data-skin=table] .drawers details[open]>.grid:is(.grid){margin-top:0}
 }}
 /* A file is ready: the film flower of the result opens once. The download button never waits for it */

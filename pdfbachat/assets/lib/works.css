@@ -81,7 +81,7 @@
 [data-skin=works] .logo svg{width:34px;height:36px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-17 -19 34 36'%3E%3Cpath d='M0-9 15-.5 0 8-15-.5z' fill='%23174C43'/%3E%3Cpath d='M-15-.5 0 8v8L-15 7.500zM15-.5 0 8v8L15 7.500z' fill='%230E332D'/%3E%3Cpath d='M0-18 15-9.500 0-1-15-9.500z' fill='%23FFDB73'/%3E%3Cpath d='M-15-9.500 0-1v3l-15-8.500z' fill='%23F7674F'/%3E%3Cpath d='M15-9.500 0-1v3l15-8.500z' fill='%23CE4836'/%3E%3C/svg%3E") center/contain no-repeat}
 [data-skin=works][data-theme=dark] .logo svg{filter:drop-shadow(0 0 1px #9FD8C7)}
 [data-skin=works] .links{gap:10px;font-size:17px}
-[data-skin=works] .links>a,[data-skin=works]>body>header :is(.sq,.menu>summary){background:var(--face);color:var(--ink);border-radius:12px;box-shadow:var(--works-drop);transition:transform .12s,box-shadow .12s,background .15s}
+[data-skin=works] .links>a,[data-skin=works]>body>header :is(.sq,.menu>summary){background:var(--face);color:var(--ink);border-radius:12px;box-shadow:var(--works-drop);transition:transform .12s,background .15s}
 [data-skin=works] .links>a{padding:0 15px;font-weight:600}[data-skin=works] .links>a[aria-current]{font-weight:700;background:var(--works-sunny);color:#0E332D}
 [data-skin=works] .links>a:is(:hover,[aria-current]){text-decoration:none}[data-skin=works] .links>.sq{margin:0}[data-skin=works] .links kbd{display:none}
 [data-skin=works]>body>header :is(.sq,.menu>summary,.links>a):hover{background:var(--works-hot);color:var(--ink)}[data-skin=works] .links>a[aria-current]:hover{color:#0E332D;background:var(--works-sunny)}
@@ -103,8 +103,8 @@
 [data-skin=works] .pile{position:absolute;margin:0;width:calc(310*var(--k));min-width:260px;inset-inline-start:calc(50% - 443*var(--k));translate:-50% 0;top:calc(664*var(--k) - 76px)}[dir=rtl][data-skin=works] .pile{translate:50% 0}
 [data-skin=works] .home:not(.has) .paper:not(.full){background:none;border:0;box-shadow:none;padding:0;min-height:0;border-radius:18px;display:flex;flex-direction:column;gap:0;text-align:center}
 [data-skin=works] .pb{order:-1;margin:0;padding:0;gap:12px}
-[data-skin=works] .pb button{min-height:66px;font-size:25px;letter-spacing:-.01em;border-radius:16px;box-shadow:0 7px 0 var(--works-line);transition:transform .12s,box-shadow .12s}[data-skin=works] .pb button:hover{background:#FFD25C}
-[data-skin=works] .pb a{min-height:66px;flex-basis:66px;border-radius:16px;background:var(--face);color:var(--ink);box-shadow:0 7px 0 var(--works-line);transition:transform .12s,box-shadow .12s}[data-skin=works] .pb a:hover{background:var(--works-hot);box-shadow:0 7px 0 var(--works-line)}
+[data-skin=works] .pb button{min-height:66px;font-size:25px;letter-spacing:-.01em;border-radius:16px;box-shadow:0 7px 0 var(--works-line);transition:transform .12s}[data-skin=works] .pb button:hover{background:#FFD25C}
+[data-skin=works] .pb a{min-height:66px;flex-basis:66px;border-radius:16px;background:var(--face);color:var(--ink);box-shadow:0 7px 0 var(--works-line);transition:transform .12s}[data-skin=works] .pb a:hover{background:var(--works-hot);box-shadow:0 7px 0 var(--works-line)}
 [data-skin=works] .pb :is(button,a):active{transform:translateY(6px)!important;box-shadow:0 1px 0 var(--works-line)!important;background-image:none!important}
 [data-skin=works] .pb button:hover{box-shadow:0 7px 0 var(--works-line)}
 [data-skin=works] .home:not(.has) .paper:not(.full)>:is(h2,p){background:var(--works-pale);color:var(--ink);margin:0;padding:10px 14px 0;font-size:20px;line-height:1.2;border-radius:12px 12px 0 0}[data-skin=works] .home:not(.has) .paper:not(.full)>h2{margin-top:20px}
@@ -124,7 +124,7 @@
 [data-skin=works] .tools9{position:absolute;margin:0;top:0;inset-inline:0;height:0;display:block}
 [data-skin=works] .tools9 a{position:absolute;inset-inline-start:calc(var(--ax) + var(--mx)*var(--k));top:calc(var(--ay) + var(--my)*var(--k) - 96*var(--k));width:calc(196*var(--k));height:calc(96*var(--k) + 30*var(--k) + 44px);translate:-50% 0;padding:0;background:none;box-shadow:none;border-radius:14px;display:flex;justify-content:flex-end;align-items:center}[dir=rtl][data-skin=works] .tools9 a{translate:50% 0}
 [data-skin=works] .tools9 a:hover{box-shadow:none}[data-skin=works] .tools9 .art{display:none}
-[data-skin=works] .tools9 a span{display:block;white-space:nowrap;background:var(--face);color:var(--ink);padding:5px 14px 6px;margin:0 0 6px;border-radius:9px;font-weight:700;font-size:clamp(16px,calc(21*var(--k)),27px);line-height:1.25;letter-spacing:-.01em;box-shadow:var(--works-drop);position:relative;z-index:1;transition:transform .14s,background .14s,box-shadow .14s}
+[data-skin=works] .tools9 a span{display:block;white-space:nowrap;background:var(--face);color:var(--ink);padding:5px 14px 6px;margin:0 0 6px;border-radius:9px;font-weight:700;font-size:clamp(16px,calc(21*var(--k)),27px);line-height:1.25;letter-spacing:-.01em;box-shadow:var(--works-drop);position:relative;z-index:1;transition:transform .14s,background .14s}
 [data-skin=works] .tools9 a:is(:hover,:focus-visible) span{background:var(--works-sunny);color:#0E332D;transform:translateY(-3px);box-shadow:0 7px 0 var(--works-line)}[data-skin=works] .tools9 a:active span{transform:translateY(4px);box-shadow:0 0 0 var(--works-line)}
 [data-skin=works] .tools9 a[aria-pressed=true] span{background:var(--sun);color:#0E332D;padding:5px 14px 6px;margin:0 0 6px;border-radius:9px}
 /* Under the finger the machine gives a short thump */
@@ -179,29 +179,9 @@
 [data-skin=works] .drawers summary{min-height:84px}[data-skin=works] .drawers summary>svg{width:62px;height:84px;background-size:auto 84px;margin-top:-10px}[data-skin=works] #find{margin-top:26px}}
 @media(max-width:760px){[data-skin=works]{--bb:60px}[data-skin=works] footer{padding-bottom:110px}[data-skin=works] .drawers{gap:13px}[data-skin=works] .drawers details[open]>summary{background:var(--face);border-radius:18px 18px 12px 12px}[data-skin=works] .tools9 a:before{transition:none}}
 }
-/* Movement between pages. works.js steers the camera; here are the parts that go with it.
-   works-in: from the town to a machine. works-out: back. works-pan: from one page to the next. */
-@view-transition{navigation:auto}
+/* Movement between pages and with every click: _src/looks/move.js and lib/works.js */
 @media screen and (forced-colors:none){
-@media(prefers-reduced-motion:no-preference){
-[data-skin=works].works-go>body>header{view-transition-name:works-head}
-[data-skin=works].works-go .top>div{view-transition-name:works-title}[data-skin=works].works-go #tool{view-transition-name:works-board}
-[data-skin=works].works-go .botbar{view-transition-name:works-bar}[data-skin=works].works-go .home .pb,[data-skin=works].works-go .home .paper.full{view-transition-name:works-open}
-[data-skin=works]::view-transition{background:var(--mat)}
-[data-skin=works]::view-transition-group(*){animation-duration:.56s}
-[data-skin=works]::view-transition-image-pair(root){isolation:auto}
-[data-skin=works]::view-transition-old(root),[data-skin=works]::view-transition-new(root){animation:none;mix-blend-mode:normal;transform-origin:0 0}
-[data-skin=works]::view-transition-old(works-head),[data-skin=works]::view-transition-new(works-head),[data-skin=works]::view-transition-old(works-bar),[data-skin=works]::view-transition-new(works-bar){animation-duration:.18s}
-[data-skin=works]::view-transition-old(works-title),[data-skin=works]::view-transition-old(works-open){animation:works-off .14s ease-in both}
-[data-skin=works]::view-transition-old(works-board){animation:works-down .22s ease-in both}
-[data-skin=works]::view-transition-new(works-title){animation:works-up .34s .2s cubic-bezier(.2,1,.3,1) both}
-[data-skin=works]::view-transition-new(works-board){animation:works-up .42s .14s cubic-bezier(.2,1,.3,1) both;--works-by:90px}
-[data-skin=works]::view-transition-new(works-open){animation:works-up .3s .24s cubic-bezier(.2,1,.3,1) both}
-[data-skin=works].works-pan::view-transition-old(root){animation:works-west .44s cubic-bezier(.5,0,.15,1) both}[data-skin=works].works-pan::view-transition-new(root){animation:works-east .44s cubic-bezier(.5,0,.15,1) both}
-[data-skin=works].works-go .tools9 a:before{animation:none}[data-skin=works] .has .works-life{display:none}
-}
-@keyframes works-off{to{opacity:0}}@keyframes works-down{to{opacity:0;transform:translateY(60px)}}@keyframes works-up{from{opacity:0;transform:translateY(var(--works-by,28px))}}
-@keyframes works-west{to{transform:translateX(-100vw)}}@keyframes works-east{from{transform:translateX(100vw)}}
+[data-skin=works] .has .works-life{display:none}
 /* Sheets that roll on the belts of the town. Only while it is on the screen. */
 .works-life{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip;--ax:inherit}
 .works-life b{position:absolute;left:calc(var(--ax) + var(--x)*var(--k));top:calc(var(--ay) + var(--y)*var(--k));width:calc(54*var(--k));height:calc(34*var(--k));margin:calc(-23*var(--k)) 0 0 calc(-27*var(--k));opacity:0;animation:works-roll 5.2s var(--w) linear infinite;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-27 -15 54 34'%3E%3Cpath d='M-27-1v4L-1 18v-4zM-1 14v4L27 2v-4z' fill='%239FC7BA'/%3E%3Cpath d='M1-15 27-2-1 14-27-1z' fill='%23fff'/%3E%3Cpath d='M1-10 20-1l-3 2-19-9.500z' fill='%23F7674F'/%3E%3Cpath d='M-6-6 13 4l-3 2L-9-4zM-13-2 3 6.500l-3 2L-16 0z' fill='%23BFDAD1'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -241,7 +221,7 @@
 [data-skin=works] .drop{border:3px dashed var(--works-belt);border-radius:18px;background:var(--works-tint);color:var(--ink)}[data-skin=works] .drop p{color:var(--ink)}[data-skin=works] .drop:hover{border-color:var(--works-edge)}[data-skin=works] .drop.over{border-style:solid;border-color:var(--works-edge);background:var(--works-hot)}
 [data-skin=works] body:not(.busy) .drop:not(.small,.busy){padding:34px 20px 66px;background:var(--works-arrow) center bottom 11px/68px 22px repeat-x,linear-gradient(var(--works-belt) 0 0) bottom 4px left/100% 36px no-repeat,linear-gradient(var(--works-rail) 0 0) bottom left/100% 44px no-repeat,var(--works-tint);background-clip:padding-box}[data-skin=works] body:not(.busy) .drop.over:not(.small,.busy){background-color:var(--works-hot)}
 @media(prefers-reduced-motion:no-preference){[data-skin=works] .drop.over{animation:works-go .5s linear infinite}}@keyframes works-go{to{background-position:calc(50% + 68px) calc(100% - 11px),left bottom 4px,left bottom}}
-[data-skin=works] body:not(.busy) .drop:not(.small,.busy)>.btn:first-of-type{min-height:66px;min-width:min(290px,100%);padding-inline:28px;border:0;border-radius:16px;background:var(--sun);color:var(--onSun);font-weight:700;font-size:23px;box-shadow:0 7px 0 var(--works-line);margin-bottom:10px;transition:transform .1s,box-shadow .1s}[data-skin=works] body:not(.busy) .drop:not(.small,.busy)>.btn:first-of-type:hover{background:#FFD25C}[data-skin=works] body:not(.busy) .drop:not(.small,.busy)>.btn:first-of-type:active{transform:translateY(6px);box-shadow:0 1px 0 var(--works-line)}
+[data-skin=works] body:not(.busy) .drop:not(.small,.busy)>.btn:first-of-type{min-height:66px;min-width:min(290px,100%);padding-inline:28px;border:0;border-radius:16px;background:var(--sun);color:var(--onSun);font-weight:700;font-size:23px;box-shadow:0 7px 0 var(--works-line);margin-bottom:10px;transition:transform .1s}[data-skin=works] body:not(.busy) .drop:not(.small,.busy)>.btn:first-of-type:hover{background:#FFD25C}[data-skin=works] body:not(.busy) .drop:not(.small,.busy)>.btn:first-of-type:active{transform:translateY(6px);box-shadow:0 1px 0 var(--works-line)}
 /* == fields == */
 [data-skin=works] :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),select,textarea){border:2px solid var(--rule);border-radius:12px;background-color:var(--works-pale)}[data-skin=works] :is(input,select,textarea):focus{border-color:var(--works-edge);box-shadow:0 0 0 2px var(--works-edge)}[data-skin=works] [aria-invalid=true]{border-color:var(--red)!important}[data-skin=works][data-theme=dark] :is(input,select,textarea){color-scheme:dark}
 [data-skin=works] input[type=checkbox]{border:2.5px solid var(--works-edge);border-radius:8px;--ck:var(--sun);--ckt:#0E332D}[data-skin=works] input[type=checkbox]:checked{border-color:var(--works-edge)}[data-skin=works] input[type=radio]{appearance:none;-webkit-appearance:none;border:3px solid var(--works-edge);border-radius:50%;background:var(--face);flex:none}[data-skin=works] input[type=radio]:checked{background:var(--works-edge);box-shadow:inset 0 0 0 4px var(--face)}
@@ -252,7 +232,7 @@
 [data-skin=works] .btn[aria-pressed]:not(.main,.tb,.fav,.ar-t,.run *){border:2px solid var(--works-edge)}[data-skin=works] .btn[aria-pressed=true]:not(.main,.tb,.fav){background:var(--works-sunny);color:#0E332D;border-color:var(--works-edge)}
 /* == buttons == */
 [data-skin=works] .btn{border-radius:12px;font-weight:650}[data-skin=works] .btn.ghost:hover:not(:disabled,[aria-pressed=true]){background:var(--works-hot)}[data-skin=works] .ib{border:2px solid var(--rule);border-radius:12px;color:var(--ink)}[data-skin=works] .ib:hover:not(:disabled){background:var(--works-hot);border-color:var(--works-edge)}
-[data-skin=works] #tool :is(.run .btn:not(.ghost,.ar-t,.st-b),.dock .go,.out .btn.main:not(.ghost)){min-height:64px;border:0;border-radius:16px;background:var(--sun);color:var(--onSun);font-weight:700;font-size:22px;letter-spacing:-.01em;box-shadow:0 7px 0 var(--works-line);transition:transform .1s,box-shadow .1s,background .15s}[data-skin=works] #tool :is(.run .btn:not(.ghost,.ar-t,.st-b),.dock .go,.out .btn.main:not(.ghost)):enabled:hover{background:#FFD25C}
+[data-skin=works] #tool :is(.run .btn:not(.ghost,.ar-t,.st-b),.dock .go,.out .btn.main:not(.ghost)){min-height:64px;border:0;border-radius:16px;background:var(--sun);color:var(--onSun);font-weight:700;font-size:22px;letter-spacing:-.01em;box-shadow:0 7px 0 var(--works-line);transition:transform .1s,background .15s}[data-skin=works] #tool :is(.run .btn:not(.ghost,.ar-t,.st-b),.dock .go,.out .btn.main:not(.ghost)):enabled:hover{background:#FFD25C}
 [data-skin=works] #tool :is(.run .btn:not(.ghost,.ar-t,.st-b),.dock .go,.out .btn.main:not(.ghost)):enabled:active{transform:translateY(6px)!important;box-shadow:0 1px 0 var(--works-line)!important;background-image:none!important}
 /* Pressed down and quiet while it cannot be used, or while the result leads */
 [data-skin=works] #tool :is(.run .btn:not(.ghost,.ar-t,.st-b),.dock .go):disabled{opacity:1;background:var(--hair);color:var(--muted);box-shadow:none;transform:translateY(4px)}
@@ -260,7 +240,7 @@
 /* == the bar with the main button == */
 [data-skin=works] :is(.work>.run,.sv>.run,.dock){background:var(--works-tint);color:var(--ink);--ck:var(--sun);--ckt:#0E332D;--tray2:var(--hair);--on:var(--ink);--on2:var(--ink);padding-bottom:22px}[data-skin=works] :is(.work,.sv)>.run{border-radius:0 0 22px 22px}[data-skin=works] .busy :is(.work,.sv)>.run{border-radius:16px 16px 22px 22px}[data-skin=works] .dock{border-radius:20px 20px 0 0;box-shadow:0 -3px 0 var(--works-line)}[data-skin=works] :is(.run,.dock) :focus-visible{outline-color:var(--focus)}
 [data-skin=works] .run p:not(.bad,.acts),[data-skin=works] .run :is(.small,.lnk),[data-skin=works] .dock :is(.line,.lnk){color:var(--ink)}[data-skin=works] :is(.run,.dock) :is(.bad,.meter.bad){color:var(--red)}[data-skin=works] :is(.run,.dock) .meter s{background:var(--face)}
-[data-skin=works] .hb button{border-radius:12px;background:var(--face);color:var(--ink);font-weight:600;box-shadow:0 4px 0 var(--works-foot);margin-bottom:4px;transition:transform .1s,box-shadow .1s}[data-skin=works] .hb button:hover:not(:disabled){background:var(--works-hot);color:var(--ink)}[data-skin=works] .hb button:active:not(:disabled){transform:translateY(3px)!important;box-shadow:0 1px 0 var(--works-foot)}[data-skin=works] .hb button:disabled{opacity:1;color:var(--muted);background:none;box-shadow:inset 0 0 0 2px var(--hair)}
+[data-skin=works] .hb button{border-radius:12px;background:var(--face);color:var(--ink);font-weight:600;box-shadow:0 4px 0 var(--works-foot);margin-bottom:4px;transition:transform .1s}[data-skin=works] .hb button:hover:not(:disabled){background:var(--works-hot);color:var(--ink)}[data-skin=works] .hb button:active:not(:disabled){transform:translateY(3px)!important;box-shadow:0 1px 0 var(--works-foot)}[data-skin=works] .hb button:disabled{opacity:1;color:var(--muted);background:none;box-shadow:inset 0 0 0 2px var(--hair)}
 [data-skin=works] .dock .go .art{display:none}[data-skin=works] .dock .go{padding-inline:20px;text-align:center}
 /* Progress: the belt fills */
 [data-skin=works] .meter s{height:16px;border-radius:9px;background:var(--works-tint);box-shadow:inset 0 0 0 2px var(--works-edge)}[data-skin=works] .meter i{border-radius:9px;background:var(--works-arrow) 0 50%/48px 15px repeat-x,var(--works-belt)}[data-skin=works] :is(.run,.dock) .meter i{background:var(--works-arrow) 0 50%/48px 15px repeat-x,var(--works-belt)}@media(prefers-reduced-motion:no-preference){[data-skin=works] .meter:not([hidden]) i{animation:works-run .7s linear infinite}}@keyframes works-run{to{background-position:48px 50%,0 0}}
@@ -316,7 +296,7 @@
 [data-skin=works] .prose ol{list-style:none;counter-reset:w;padding:0}[data-skin=works] .prose ol>li{counter-increment:w;position:relative;padding-inline-start:48px;min-height:34px;padding-top:4px;margin:12px 0}[data-skin=works] .prose ol>li:before{content:counter(w);position:absolute;inset-inline-start:0;top:0;width:32px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--works-sunny);color:#0E332D;font-weight:700;box-shadow:0 4px 0 #D8941A}
 [data-skin=works] .w:has(>h1):not(:has(>.top)){position:relative;--works-scene:url("./works/office.svg")}[data-skin=works] .w:has(>.prose.pn){--works-scene:url("./works/vault.svg")}[data-skin=works] .w:has(>h1):not(:has(>.top)):before{content:"";position:absolute;pointer-events:none;top:0;inset-inline-end:calc(50% - 50vw);width:calc(50vw - 20px);height:420px;background:var(--works-scene) left top/auto 448px no-repeat}[data-skin=works] .w:has(>h1):not(:has(>.top))>:is(h1,.lede,.crumb){position:relative;max-width:min(50%,620px)}[data-skin=works] .w>.crumb+h1{margin-top:20px}[data-skin=works] .w>h1+.lede{font-size:20px;min-height:110px}
 /* == more tools of the same group: plates, each icon a block in the colour of its group == */
-[data-skin=works] .blk h2{font-size:28px}[data-skin=works] .blk .grid{gap:16px}[data-skin=works] .blk .grid li{border-radius:16px;box-shadow:0 5px 0 var(--works-line);transition:transform .12s,box-shadow .12s}[data-skin=works] .blk .grid li:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--works-line);background:var(--works-hot)}[data-skin=works] .blk .grid li:active{transform:translateY(4px);box-shadow:0 1px 0 var(--works-line)}[data-skin=works] .blk .grid svg{width:44px;height:42px;padding:9px;margin:0;border-radius:11px;background:var(--works-t);color:#0E332D;box-shadow:0 5px 0 var(--works-d)}[data-skin=works] .blk .grid b{font-size:19px}[data-skin=works] .blk .grid span span{font-size:15px}
+[data-skin=works] .blk h2{font-size:28px}[data-skin=works] .blk .grid{gap:16px}[data-skin=works] .blk .grid li{border-radius:16px;box-shadow:0 5px 0 var(--works-line);transition:transform .12s}[data-skin=works] .blk .grid li:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--works-line);background:var(--works-hot)}[data-skin=works] .blk .grid li:active{transform:translateY(4px);box-shadow:0 1px 0 var(--works-line)}[data-skin=works] .blk .grid svg{width:44px;height:42px;padding:9px;margin:0;border-radius:11px;background:var(--works-t);color:#0E332D;box-shadow:0 5px 0 var(--works-d)}[data-skin=works] .blk .grid b{font-size:19px}[data-skin=works] .blk .grid span span{font-size:15px}
 [data-skin=works] dialog .btn:not(.ghost,[aria-pressed],.ib,.fav,.tb):enabled{background:var(--sun);color:#0E332D;border:0;box-shadow:0 4px 0 #0E332D}[data-skin=works] dialog .btn:not(.ghost,[aria-pressed],.ib,.fav,.tb):enabled:active{transform:translateY(3px);box-shadow:0 1px 0 #0E332D}
 /* == phone == */
 @media(max-width:899px){[data-skin=works] .w>.top:after{background-size:auto 398px;top:-58px}[data-skin=works] .w>.top{min-height:170px}}
@@ -333,3 +313,20 @@
 [data-skin=works] .up-ask{color:var(--ink)}
 /* With larger text on a phone the bar of Merge stays one line high, so that the pages can be seen. */
 @media(max-width:760px){html[data-size][data-skin=works] #tool .dock.dock .go.go{font-size:22px;min-height:54px;padding:4px 8px;letter-spacing:-.02em;line-height:1.1}html[data-size][data-skin=works] #tool .dock[data-bar=slim] .dockin{gap:0 10px}html[data-size][data-skin=works] #tool .dock{padding:8px 12px calc(14px + env(safe-area-inset-bottom))}}
+[data-skin=works][data-theme=dark] .dfr-first{--red:#FFD6CE;--muted:#DCF0E9}[data-skin=works][data-theme=dark] .dfr-first :is(small,del){color:var(--muted)}[data-skin=works][data-theme=dark] .dfr-first del{color:var(--red)}
+/* Movement, the same base for the five looks (move.js). works is the name of the look. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+html[data-skin=works]::view-transition{background:var(--mv-bg,var(--mat));pointer-events:none}
+html[data-skin=works]::view-transition-group(*),html[data-skin=works]::view-transition-image-pair(*),html[data-skin=works]::view-transition-old(*),html[data-skin=works]::view-transition-new(*){animation:none;mix-blend-mode:normal}
+html[data-skin=works]::view-transition-image-pair(*){isolation:auto}
+html[data-skin=works]::view-transition-old(root),html[data-skin=works]::view-transition-new(root){backface-visibility:hidden;will-change:transform,opacity}
+html[data-skin=works]::view-transition-group(mv-hero){z-index:9}html[data-skin=works]::view-transition-old(mv-hero){display:none}html[data-skin=works]::view-transition-new(mv-hero){width:100%;height:100%;object-fit:contain}
+html[data-skin=works]::view-transition-old(mv-hero):only-child{display:none}
+.mv-film{position:fixed;left:0;top:0;z-index:2147482000;pointer-events:none;display:block;font-style:normal}
+.mv-tap{position:fixed;z-index:2147483000;width:0;height:0;pointer-events:none;display:block;contain:layout style}.mv-tap>i{position:absolute;display:block;pointer-events:none;will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce),(forced-colors:active){.mv-tap{display:none}}
+/* The message at the bottom rises with transform in place of "bottom", which the page would have to lay out again and again */
+@media screen and (prefers-reduced-motion:no-preference){html[data-skin=works] #toast{transition:none}html[data-skin=works] #toast.on{animation:mv-toast .42s cubic-bezier(.22,1.3,.36,1)}}
+@keyframes mv-toast{from{transform:translateY(90px)}to{transform:none}}
+/* The figure in the heading is a picture: a press goes to what lies under it */
+html[data-skin=works] #main .top>i{pointer-events:none}

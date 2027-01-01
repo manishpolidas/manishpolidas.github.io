@@ -80,6 +80,7 @@ Rules: our own code only, no outside service, no other PDF site named, no pull r
 - 1 January 2027: repairs from the deep test of all tools (serious, medium and small faults).
 - Open a ZIP: every tool in the All tools list now has its own drawing (62 tools, all drawn by us).
 - Five new looks next to the eight old ones: Fold, Living ink, The paper works, Words that act, Light table (sources in _src/looks, each loads only when picked).
+- New movement for the five new looks (one engine, _src/looks/move.js): every press answers, lists and results come in one after the other, and each look has its own way from page to page. Only transform and opacity are animated. Repaired on the way: in Light table the first tools of an open group could not be pressed, the coloured part of a group did nothing; in Fold the picture lay over "Add to favourites".
 - PAUSED by the owner on 30 December: start no new ideas until they say so. Still open: 163, 197, 52, 169, 186 and the later rounds.
 - 29 Dec 2026: the owner wants a new name (Foldzi, Papoodle, Fixapage, Foldadoc, Docmuffin were offered, .com free that day) and an international market. No choice yet. New designs must work in every country.
 - Rounds 7 to 12: designer notes in notes/.

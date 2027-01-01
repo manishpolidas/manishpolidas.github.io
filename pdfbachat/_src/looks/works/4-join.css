@@ -2,3 +2,4 @@
 [data-skin=works] .up-ask{color:var(--ink)}
 /* With larger text on a phone the bar of Merge stays one line high, so that the pages can be seen. */
 @media(max-width:760px){html[data-size][data-skin=works] #tool .dock.dock .go.go{font-size:22px;min-height:54px;padding:4px 8px;letter-spacing:-.02em;line-height:1.1}html[data-size][data-skin=works] #tool .dock[data-bar=slim] .dockin{gap:0 10px}html[data-size][data-skin=works] #tool .dock{padding:8px 12px calc(14px + env(safe-area-inset-bottom))}}
+[data-skin=works][data-theme=dark] .dfr-first{--red:#FFD6CE;--muted:#DCF0E9}[data-skin=works][data-theme=dark] .dfr-first :is(small,del){color:var(--muted)}[data-skin=works][data-theme=dark] .dfr-first del{color:var(--red)}

@@ -1,12 +1,12 @@
 // Tools that move, stamp and describe pages.
-import { L, $, el, UserError, idle, pages, rangeName, stem, plural, size, openJs, openLib, savePdf, gc, render, toBytes, visual, visualSize, drawLine, measure, stdFont, encodable, embedPic, uprightPic, blocks, rgbOf, intake, out, tick, loadImage, canvasOf, content, seen } from "./core.js";
+import { L, $, el, UserError, idle, pages, rangeName, stem, plural, size, openJs, openLib, paperHere, savePdf, gc, render, toBytes, visual, rawSize, visualSize, drawLine, measure, stdFont, encodable, embedPic, uprightPic, blocks, rgbOf, intake, out, tick, loadImage, canvasOf, content, seen } from "./core.js";
 import { runner, dropzone, fields, meter, results, beside, toast, dialog, askPassword, field, errorText, trackLate, asWords } from "./ui.js";
 import { bring, hold, drop, isTagged } from "./tags.js";
 import { partsOf, lineOf, inkOf, today, pageLine, writePicture } from "./purpose.js";
 
 export const MM = 72 / 25.4;
 export const SIZES = { A4: [595.28, 841.89], Letter: [612, 792], A3: [841.89, 1190.55], A5: [419.53, 595.28], Legal: [612, 1008] };
-const sizeOpts = Object.keys(SIZES).map((k) => [k, k]);
+const sizeOpts = Object.keys(SIZES).map((k) => [k, k]), sheetHere = paperHere() === "letter" ? "Letter" : "A4";
 const POS = [["tl", "Top left"], ["tc", "Top centre"], ["tr", "Top right"], ["ml", "Middle left"], ["mc", "Centre"], ["mr", "Middle right"], ["bl", "Bottom left"], ["bc", "Bottom centre"], ["br", "Bottom right"]];
 const EDGE = POS.filter(([k]) => k[0] !== "m");
 const FONTS = [["sans", "Sans (Helvetica)"], ["serif", "Serif (Times)"], ["mono", "Typewriter (Courier)"]];
@@ -128,6 +128,32 @@ export async function carry(dst, src, ix) {
   bring(dst, src, cp, tags);
   return res;
 }
+/** Attached files of a document: [[name, place of the file]]. */
+export function attached(doc) {
+  const P = gc.P, N = P.PDFName.of, C = doc.context, res = [], seen = new Set();
+  const walk = (n, deep) => { n = C.lookup(n); if (!(n instanceof P.PDFDict) || seen.has(n) || deep > 30) return; seen.add(n); const l = C.lookup(n.get(N("Names"))), k = C.lookup(n.get(N("Kids"))); if (l instanceof P.PDFArray) for (let i = 0; i + 1 < l.size(); i += 2) { const t = C.lookup(l.get(i)); res.push([t?.decodeText?.() ?? "file", l.get(i + 1)]); } if (k instanceof P.PDFArray) for (const x of k.asArray()) walk(x, deep + 1); };
+  const names = C.lookup(doc.catalog.get(N("Names"))); if (names instanceof P.PDFDict) walk(names.get(N("EmbeddedFiles")), 0); return res;
+}
+/** The attached files of srcs go along into dst. -> how many */
+export function attach(dst, srcs) {
+  const P = gc.P, N = P.PDFName.of, C = dst.context, all = [], had = new Set();
+  for (const s of srcs) { let l = []; try { l = attached(s); } catch (e) { console.warn(e); } if (!l.length) continue; const cp = P.PDFObjectCopier.for(s.context, C); for (const [name, v] of l) try { let n = name, i = 2; while (had.has(n)) n = name.replace(/(\.[^.]*)?$/, ` (${i++})$1`); had.add(n); all.push([n, cp.copy(v)]); } catch (e) { console.warn(e); } }
+  if (!all.length) return 0; all.sort((a, b) => (a[0] < b[0] ? -1 : 1)); const names = C.lookup(dst.catalog.get(N("Names"))) instanceof P.PDFDict ? C.lookup(dst.catalog.get(N("Names"))) : C.obj({});
+  names.set(N("EmbeddedFiles"), C.register(C.obj({ Names: all.flatMap(([n, v]) => [P.PDFHexString.fromText(n), v]) }))); dst.catalog.set(N("Names"), names); return all.length;
+}
+/** What is said when they are left out. */
+export const leftFiles = (src) => { const n = attached(src).length; return n ? ` ${n === 1 ? "The attached file is" : `The ${n} attached files are`} not in the new ${n === 1 ? "file" : "files"}.` : ""; };
+/** The names of the pages (i, ii, 1, 2, A-1) of a document: one {p: start, s: way of counting, n: number} for each page, or null when it has none. */
+export function labelsOf(doc) {
+  const P = gc.P, N = P.PDFName.of, C = doc.context, got = new Map(), walk = (n, deep) => { n = C.lookup(n); if (!(n instanceof P.PDFDict) || deep > 30) return; const l = C.lookup(n.get(N("Nums"))), k = C.lookup(n.get(N("Kids"))); if (l instanceof P.PDFArray) for (let i = 0; i + 1 < l.size(); i += 2) { const d = C.lookup(l.get(i + 1)); if (d instanceof P.PDFDict) got.set(C.lookup(l.get(i)).asNumber(), d); } if (k instanceof P.PDFArray) for (const x of k.asArray()) walk(x, deep + 1); };
+  try { walk(doc.catalog.get(N("PageLabels")), 0); } catch { return null; } if (!got.size) return null; let d = null, at = 0;
+  return doc.getPages().map((_, i) => { if (got.has(i)) { d = got.get(i); at = i; } const S = d && C.lookup(d.get(N("S"))), T = d && C.lookup(d.get(N("P"))), St = d && C.lookup(d.get(N("St"))); return { s: S ? S.asString().slice(1) : d ? "" : "D", p: T?.decodeText?.() || "", n: (St?.asNumber?.() ?? 1) + i - at }; });
+}
+/** list: for each page of doc the name it keeps, or undefined for a page that had none. */
+export function setLabels(doc, list) {
+  const P = gc.P, N = P.PDFName.of, C = doc.context, nums = []; let last = null; list.forEach((x, i) => { x ||= { s: "D", p: "", n: i + 1 }; if (!last || x.s !== last.s || x.p !== last.p || (x.s && x.n !== last.n + 1)) nums.push(i, C.obj({ ...(x.s && { S: x.s, St: x.n }), ...(x.p && { P: P.PDFHexString.fromText(x.p) }) })); last = x; });
+  doc.catalog.set(N("PageLabels"), C.register(C.obj({ Nums: nums })));
+}
 /** Bookmarks moved onto new page numbers; those leading nowhere go, their children move up. */
 const sift = (list, to) => list.flatMap((b) => { const kids = sift(b.kids, to); return to.has(b.page) ? [{ ...b, page: to.get(b.page), kids }] : kids; });
 /** A new document with some pages of src, its title and the bookmarks that still lead somewhere. */
@@ -137,12 +163,12 @@ export async function part(src, ix, { marks = true } = {}) {
   pruneFields(d);
   for (const k of ["Title", "Author", "Subject"]) try { const t = src["get" + k](); if (t) d["set" + k](t); } catch {}
   if (src.catalog.getViewerPreferences()?.getDisplayDocTitle()) d.catalog.getOrCreateViewerPreferences().setDisplayDocTitle(true);
-  if (marks) { const to = new Map(); ix.forEach((p, i) => to.has(p) || to.set(p, i)); const t = sift(readOutline(src), to); if (t.length) writeOutline(d, t); }
+  if (marks) { const to = new Map(); ix.forEach((p, i) => to.has(p) || to.set(p, i)); const t = sift(readOutline(src), to); if (t.length) writeOutline(d, t); const n = labelsOf(src); if (n) setLabels(d, ix.map((i) => n[i])); }
   return d;
 }
 /** Change page order, or drop pages, inside the same document so everything else stays. */
 export function keepPages(doc, ix) {
-  hold(doc); const P = gc.P, N = P.PDFName.of, C = doc.context, all = doc.getPages(), root = doc.catalog.get(N("Pages")), tree = C.lookup(root), marks = readOutline(doc);
+  const names = labelsOf(doc); hold(doc); const P = gc.P, N = P.PDFName.of, C = doc.context, all = doc.getPages(), root = doc.catalog.get(N("Pages")), tree = C.lookup(root), marks = readOutline(doc);
   for (const p of all) for (const k of P.PDFPageLeaf.InheritableEntries) { const v = p.node.getInheritableAttribute(N(k)); if (v && !p.node.has(N(k))) p.node.set(N(k), v); }
   const stay = new Set(ix);
   all.forEach((p, i) => { if (stay.has(i)) p.node.set(N("Parent"), root); else C.delete(p.ref); });
@@ -150,7 +176,7 @@ export function keepPages(doc, ix) {
   for (const k of ["Resources", "MediaBox", "CropBox", "Rotate"]) tree.delete(N(k));
   doc.pageCache.invalidate(); doc.pageCount = undefined;
   if (stay.size < all.length) { pruneFields(doc); const to = new Map(ix.map((p, i) => [p, i])); if (marks.length) writeOutline(doc, sift(marks, to)); }
-  doc.catalog.delete(N("PageLabels")); doc.catalog.delete(N("OpenAction"));
+  doc.catalog.delete(N("PageLabels")); if (names) setLabels(doc, ix.map((i) => names[i])); doc.catalog.delete(N("OpenAction"));
 }
 
 /* ---------- Bookmarks ---------- */
@@ -274,6 +300,7 @@ export function put(page, f, m, { opacity, clear, name = "Fm" } = {}) {
   const P = gc.P, ops = [P.pushGraphicsState()];
   if (opacity != null && opacity < 1) ops.push(P.setGraphicsState(page.node.newExtGState("GSo", page.doc.context.obj({ Type: "ExtGState", ca: opacity, CA: opacity }))));
   if (clear) ops.push(P.setGraphicsState(page.node.newExtGState("GSc", page.doc.context.obj({ Type: "ExtGState", BM: "Multiply" })))); // its white lets the page show
+  if (clear || (opacity != null && opacity < 1)) { const o = page.doc.context.lookup(f.ref); if (o?.dict && !o.dict.has(P.PDFName.of("Group"))) o.dict.set(P.PDFName.of("Group"), page.doc.context.obj({ S: "Transparency", I: true, K: false })); } // as one picture: white words on a bar stay white
   ops.push(P.concatTransformationMatrix(...m), P.drawObject(page.node.newXObject(name, f.ref)), P.popGraphicsState());
   page.pushOperators(...ops);
 }
@@ -458,7 +485,7 @@ const split = {
         for (;;) { const ix = seq(a, b), by = await savePdf(await part(src, ix)); if (by.length > lim && b - a > 1) { b = Math.max(a + 1, Math.min(b - 1, a + Math.floor(((b - a) * lim) / by.length))); continue; } if (by.length > lim) over++; outs.push(out(`${base}-${pn(ix)}.pdf`, by, { note: plural(ix.length, "page") })); break; }
         a = b; progress(a / n, `${plural(outs.length, "file")} so far`); await tick();
       }
-      return { outs, note: over ? `${plural(over, "page")} ${over === 1 ? "is" : "are"} bigger than ${o.mb} MB alone and could not be made smaller by splitting. Compress the PDF first.` : outs.length === 1 ? `This PDF is not larger than ${o.mb} MB, so it stays one file.` : "" };
+      return { outs, note: over ? `${plural(over, "page")} ${over === 1 ? "is" : "are"} bigger than ${o.mb} MB alone and could not be made smaller by splitting. Compress the PDF first.` : outs.length === 1 ? `This PDF is not larger than ${o.mb} MB, so it stays one file.` : leftFiles(src).trim() };
     }
     if (o.mode === "text" && !o.text.trim()) throw new UserError("Type the text to look for."); // before the whole file is read
     const { sets, note } = plan(n, o, { top: o.mode === "marks" && tops(src), blank: o.mode === "blank" && (await blanks(file.bytes, o.level, progress)), texts: o.mode === "text" && (await textsOf(file.bytes, progress)) });
@@ -467,7 +494,7 @@ const split = {
       outs.push(await pdfOut(s.name ? `${pad(i + 1, sets.length)} ${clean(s.name)}.pdf` : `${base}-${pn(s.ix)}.pdf`, await part(src, s.ix), { note: s.name ? `${plural(s.ix.length, "page")}, from page ${s.ix[0] + 1}` : plural(s.ix.length, "page") }));
       progress(0.5 + (0.5 * i) / sets.length, `File ${i + 1} of ${sets.length}`); await tick();
     }
-    return { outs, note };
+    return { outs, note: ((note || "") + leftFiles(src)).trim() };
   },
 };
 const half = {
@@ -481,11 +508,11 @@ const half = {
   ],
   async run({ file, opts: o }) {
     gc.P = await L.lib(); const src = await openLib(file.bytes), n = src.getPageCount(), base = stem(file.name);
-    if (o.mode === "count") { if (n < 2) throw new UserError("This PDF has one page. Choose to split each page instead."); const k = Math.ceil(n / 2), mk = (a, b) => part(src, seq(a, b)); return { outs: [await pdfOut(`${base}-first-half.pdf`, await mk(0, k), { note: `pages 1 to ${k}` }), await pdfOut(`${base}-second-half.pdf`, await mk(k, n), { note: `pages ${k + 1} to ${n}` })] }; }
+    if (o.mode === "count") { if (n < 2) throw new UserError("This PDF has one page. Choose to split each page instead."); const k = Math.ceil(n / 2), mk = (a, b) => part(src, seq(a, b)), to = (a, b) => (a === b ? `page ${a}` : `pages ${a} to ${b}`); return { outs: [await pdfOut(`${base}-first-half.pdf`, await mk(0, k), { note: to(1, k) }), await pdfOut(`${base}-second-half.pdf`, await mk(k, n), { note: to(k + 1, n) })], note: leftFiles(src).trim() }; }
     const on = new Set(range(o.pages, n)), sp = src.getPages(), ix = [], cuts = []; let s = 0;
-    for (let i = 0; i < n; i++) { const { w, h } = visualSize(sp[i]); if (!on.has(i) || (o.mode === "v" && o.wide && h > w)) { ix.push(i); cuts.push(null); continue; } s++; const f = o.at / 100, z = { l: 0, t: 0, r: 0, b: 0 }, two = o.mode === "v" ? [{ ...z, r: w * (1 - f) }, { ...z, l: w * f }] : [{ ...z, b: h * (1 - f) }, { ...z, t: h * f }]; if (o.mode === "v" && o.rtl) two.reverse(); ix.push(i, i); cuts.push(...two); }
+    for (let i = 0; i < n; i++) { const { w, h } = rawSize(sp[i]); if (!on.has(i) || (o.mode === "v" && o.wide && h > w)) { ix.push(i); cuts.push(null); continue; } s++; const f = o.at / 100, z = { l: 0, t: 0, r: 0, b: 0 }, two = o.mode === "v" ? [{ ...z, r: w * (1 - f) }, { ...z, l: w * f }] : [{ ...z, b: h * (1 - f) }, { ...z, t: h * f }]; if (o.mode === "v" && o.rtl) two.reverse(); ix.push(i, i); cuts.push(...two); }
     if (!s) throw new UserError("No page was sliced. Untick “Leave upright pages whole” or change the pages.");
-    const d = await part(src, ix); d.getPages().forEach((p, i) => cuts[i] && cropTo(p, cuts[i]));
+    const d = await part(src, ix); attach(d, [src]); d.getPages().forEach((p, i) => cuts[i] && cropTo(p, cuts[i]));
     return { outs: [await pdfOut(`${base}-halves.pdf`, d)], note: `${plural(s, "page")} sliced, ${plural(ix.length, "page")} in the new file. Each half hides the other half rather than deleting it: a PDF editor can bring it back. Use Crop with “Really remove” if that matters.` };
   },
 };
@@ -495,9 +522,9 @@ const extract = {
   async run({ file, opts: o, progress }) {
     if (!o.pages.trim()) throw new UserError("Type which pages to take, for example 2-4, 7.");
     const src = await openLib(file.bytes), n = src.getPageCount(), ix = range(o.pages, n);
-    if (o.each === "one") return { outs: [await pdfOut(`${stem(file.name)}-pages-${rangeName(ix)}.pdf`, await part(src, ix))], note: `${plural(ix.length, "page")} of ${n}.` };
+    if (o.each === "one") return { outs: [await pdfOut(`${stem(file.name)}-pages-${rangeName(ix)}.pdf`, await part(src, ix))], note: `${plural(ix.length, "page")} of ${n}.${leftFiles(src)}` };
     const outs = []; for (const [k, i] of ix.entries()) { outs.push(await pdfOut(`${stem(file.name)}-page-${pad(i + 1, n)}.pdf`, await part(src, [i]))); progress(k / ix.length, `Page ${i + 1}`); }
-    return { outs };
+    return { outs, note: leftFiles(src).trim() };
   },
 };
 const reverse = {
@@ -512,12 +539,13 @@ const mix = {
     { id: "rest", label: "When one file runs out", type: "select", options: [["keep", "Go on with the others"], ["stop", "Stop there"]] },
   ],
   async run({ files, opts: o, progress }) {
-    const P = (gc.P = await L.lib()), d = await P.PDFDocument.create({ updateMetadata: false }), k = Math.max(1, Math.round(o.k || 1)), decks = [], marks = [];
-    for (const [i, f] of files.entries()) { const s = await openLib(f.bytes), ix = s.getPageIndices(); if (o.rev && i % 2) ix.reverse(); decks.push(await carry(d, s, ix)); marks.push([readOutline(s), ix]); progress((i + 1) / files.length, f.name); }
+    const P = (gc.P = await L.lib()), d = await P.PDFDocument.create({ updateMetadata: false }), k = Math.max(1, Math.round(o.k || 1)), decks = [], from = [], marks = [];
+    for (const [i, f] of files.entries()) { const s = await openLib(f.bytes), ix = s.getPageIndices(); if (o.rev && i % 2) ix.reverse(); decks.push(await carry(d, s, ix)); from.push(s); marks.push([readOutline(s), ix]); progress((i + 1) / files.length, f.name); }
     const ns = decks.map((x) => x.length), rounds = o.rest === "stop" ? Math.floor(Math.min(...ns) / k) || 1 : Math.ceil(Math.max(...ns) / k);
     for (let r = 0; r < rounds; r++) for (const x of decks) for (const p of x.slice(r * k, r * k + k)) d.addPage(p);
     const at = new Map(d.getPages().map((p, i) => [p.ref.tag, i])), tree = marks.flatMap(([l, ix], i) => sift(l, new Map(ix.flatMap((p, j) => { const n = at.get(decks[i][j].ref.tag); return n == null ? [] : [[p, n]]; })))); if (tree.length) writeOutline(d, tree);
     pruneFields(d); const total = d.getPageCount(), sum = ns.reduce((a, b) => a + b, 0);
+    attach(d, from);
     return { outs: [await pdfOut(`${stem(files[0].name)}-mixed.pdf`, d)], note: `${plural(total, "page")} from ${plural(files.length, "file")} (${ns.join(", ")}).${total < sum ? ` ${plural(sum - total, "page")} left out.` : new Set(ns).size > 1 ? " The files differ in length, so the longer ones run on at the end." : ""}` };
   },
 };
@@ -541,7 +569,7 @@ const nup = {
   each: true, action: "Put pages on sheets",
   opts: [
     { id: "n", label: "Pages on each sheet", type: "select", options: Object.keys(GRID).map((k) => [k, k]) },
-    { id: "size", label: "Sheet size", type: "select", options: sizeOpts },
+    { id: "size", label: "Sheet size", type: "select", def: sheetHere, options: sizeOpts },
     { id: "turn", label: "Sheet direction", type: "select", options: [["auto", "Whichever fits larger"], ["p", "Upright"], ["l", "Sideways"]] },
     { id: "order", label: "Order", type: "select", options: [["z", "Across, then down"], ["n", "Down, then across"], ["rz", "Across from the right, then down"]] },
     { id: "margin", label: "Sheet margin (mm)", type: "number", def: 8, min: 0, max: 60 }, { id: "gap", label: "Gap between pages (mm)", type: "number", def: 4, min: 0, max: 60 },
@@ -565,7 +593,7 @@ const nup = {
 const booklet = {
   each: true, action: "Make booklet",
   opts: [
-    { id: "size", label: "Paper in the printer", type: "select", options: sizeOpts, hint: "Each side holds two pages, so A4 paper gives an A5 booklet." },
+    { id: "size", label: "Paper in the printer", type: "select", def: sheetHere, options: sizeOpts, hint: sheetHere === "A4" ? "Each side holds two pages, so A4 paper gives an A5 booklet." : "Each side holds two pages, so Letter paper gives a booklet half as large." },
     { id: "sig", label: "Sheets folded together", type: "select", options: [["0", "All in one (staple once)"], ["2", "2 sheets, 8 pages"], ["4", "4 sheets, 16 pages"], ["8", "8 sheets, 32 pages"]], hint: "Thick books are easier to fold in small bundles that are sewn or glued." },
     { id: "bind", label: "Opens from", type: "select", options: [["l", "Left, like English and Hindi"], ["r", "Right, like Urdu and Arabic"]] },
     { id: "margin", label: "Margin round each page (mm)", type: "number", def: 5, min: 0, max: 40 },
@@ -602,7 +630,7 @@ function transformPage(doc, page, [a, d4, tx, ty], clip) {
 const resize = {
   each: true, action: "Resize pages",
   opts: [
-    { id: "size", label: "Page size", type: "select", options: [...sizeOpts, ["custom", "My own size"]] },
+    { id: "size", label: "Page size", type: "select", def: sheetHere, options: [...sizeOpts, ["custom", "My own size"]] },
     { id: "w", label: "Width (mm)", type: "number", def: 210, min: 10, max: 5000, show: (o) => o.size === "custom" }, { id: "h", label: "Height (mm)", type: "number", def: 297, min: 10, max: 5000, show: (o) => o.size === "custom" },
     { id: "turn", label: "Direction", type: "select", options: [["keep", "Keep each page as it is"], ["p", "All upright"], ["l", "All sideways"]], show: (o) => o.size !== "custom" },
     { id: "fit", label: "Content", type: "select", options: [["fit", "Scale to fit"], ["fill", "Scale to fill, edges may be cut"], ["none", "Do not scale, centre it"]] },
@@ -611,7 +639,7 @@ const resize = {
   async run({ file, opts: o }) {
     gc.P = await L.lib(); const N = gc.P.PDFName.of, d = await openLib(file.bytes), ps = d.getPages(), own = o.size === "custom", S = own ? [(o.w || 210) * MM, (o.h || 297) * MM] : SIZES[o.size], M = (o.margin || 0) * MM;
     for (const i of new Set(range(o.pages, ps.length))) {
-      const p = ps[i], v = visualSize(p), b = p.getCropBox(), land = o.turn === "l" || (o.turn === "keep" && v.w > v.h);
+      const p = ps[i], v = rawSize(p), b = p.getCropBox(), land = o.turn === "l" || (o.turn === "keep" && v.w > v.h);
       let [w, h] = own ? S : land ? [S[1], S[0]] : S; if (p.getRotation().angle % 180) [w, h] = [h, w];
       const kx = (w - 2 * M) / b.width, ky = (h - 2 * M) / b.height, s = o.fit === "none" ? 1 : o.fit === "fill" ? Math.max(kx, ky) : Math.min(kx, ky); if (!(s > 0)) throw new UserError("The margin is larger than the page.");
       transformPage(d, p, [s, s, (w - b.width * s) / 2 - b.x * s, (h - b.height * s) / 2 - b.y * s], b);
@@ -640,7 +668,7 @@ const flip = live({
 /* ---------- Crop ---------- */
 /** Set the crop box from margins {l,t,r,b} in points, as the reader sees the page. */
 function cropTo(p, c) {
-  const { w, h } = visualSize(p), b = p.getCropBox(), R = turnOf(p), m = R === 90 ? [0, 1, -1, 0, b.x + b.width, b.y] : R === 180 ? [-1, 0, 0, -1, b.x + b.width, b.y + b.height] : R === 270 ? [0, -1, 1, 0, b.x, b.y + b.height] : [1, 0, 0, 1, b.x, b.y];
+  const { w, h } = rawSize(p), b = p.getCropBox(), R = turnOf(p), m = R === 90 ? [0, 1, -1, 0, b.x + b.width, b.y] : R === 180 ? [-1, 0, 0, -1, b.x + b.width, b.y + b.height] : R === 270 ? [0, -1, 1, 0, b.x, b.y + b.height] : [1, 0, 0, 1, b.x, b.y];
   const q = [[c.l, c.b], [w - c.r, h - c.t]].map(([x, y]) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]]);
   p.setCropBox(Math.min(q[0][0], q[1][0]), Math.min(q[0][1], q[1][1]), Math.abs(q[1][0] - q[0][0]), Math.abs(q[1][1] - q[0][1]));
   for (const k of ["TrimBox", "BleedBox", "ArtBox"]) p.node.delete(gc.P.PDFName.of(k));
@@ -648,7 +676,7 @@ function cropTo(p, c) {
 /** cuts: Map(page index -> margins). real: redraw as pictures so the cut parts are gone. */
 export async function cropPdf(file, cuts, real, progress) {
   gc.P = await L.lib(); const d = await openLib(file.bytes), ps = d.getPages();
-  for (const [i, seen] of cuts) { const u = gc.P.PDFName.of("UserUnit"), k = d.context.lookup(ps[i].node.get(u))?.asNumber?.() || 1, c = Object.fromEntries(["l", "t", "r", "b"].map((s) => [s, seen[s] / k])), { w, h } = visualSize(ps[i]); if (w - c.l - c.r < 8 || h - c.t - c.b < 8) throw new UserError(`The cut leaves nothing of page ${i + 1}. Make the margins smaller.`); cropTo(ps[i], c); }
+  for (const [i, seen] of cuts) { const u = gc.P.PDFName.of("UserUnit"), k = d.context.lookup(ps[i].node.get(u))?.asNumber?.() || 1, c = Object.fromEntries(["l", "t", "r", "b"].map((s) => [s, seen[s] / k])), { w, h } = rawSize(ps[i]); if (w - c.l - c.r < 8 || h - c.t - c.b < 8) throw new UserError(`The cut leaves nothing of page ${i + 1}. Make the margins smaller.`); cropTo(ps[i], c); }
   if (real) {
     const j = await openJs(await savePdf(d)); let k = 0;
     for (const i of cuts.keys()) { const pg = await j.getPage(i + 1), v = pg.getViewport({ scale: 1 }); await pictureOf(d, ps[i], await toBytes(await render(pg, { scale: 200 / 72 }), "image/jpeg", 0.88), v.width, v.height); progress?.(++k / cuts.size, `Redrawing page ${i + 1}`); }
@@ -912,7 +940,7 @@ export function layAt(o, x, w, h, pic) {
 }
 /** Scale and move what a page shows, in the space the reader sees: s about the middle, then up by dy points. */
 function shift(doc, p, { s, dy }) {
-  const b = p.getCropBox(), R = turnOf(p), { w } = visualSize(p), t = [(w * (1 - s)) / 2, dy];
+  const b = p.getCropBox(), R = turnOf(p), { w } = rawSize(p), t = [(w * (1 - s)) / 2, dy];
   const [m, c] = R === 90 ? [[0, 1, -1, 0], [b.x + b.width, b.y]] : R === 180 ? [[-1, 0, 0, -1], [b.x + b.width, b.y + b.height]] : R === 270 ? [[0, -1, 1, 0], [b.x, b.y + b.height]] : [[1, 0, 0, 1], [b.x, b.y]];
   transformPage(doc, p, [s, s, c[0] * (1 - s) + m[0] * t[0] + m[2] * t[1], c[1] * (1 - s) + m[1] * t[0] + m[3] * t[1]], b);
 }
@@ -980,7 +1008,7 @@ export async function findHeadings(bytes, progress) {
   await d.loadingTask.destroy();
   const body = +Object.entries(chars).sort((a, b) => b[1] - a[1])[0]?.[0] || 0, times = {}, key = (h) => h.title.replace(/\d+/g, "#");
   for (const h of hs) (times[key(h)] ||= new Set()).add(h.page);
-  let list = hs.filter((h) => /\p{L}/u.test(h.title) && (times[key(h)].size < 3 || times[key(h)].size < d.numPages * 0.6 || /\d/.test(h.title) && new Set(hs.filter((x) => key(x) === key(h)).map((x) => x.rest[2])).size > 1));
+  let list = hs.filter((h) => /\p{L}/u.test(h.title) && (times[key(h)].size < 3 || times[key(h)].size < d.numPages * 0.6 || (h.size > body * 1.12 && !/^\W*(?:page|pg|seite|página|pagina|strana|strona|sivu|sida|side|стр)(?!\p{L})/iu.test(h.title) && new Set(hs.filter((x) => key(x) === key(h)).map((x) => x.title)).size === times[key(h)].size) || /\d/.test(h.title) && new Set(hs.filter((x) => key(x) === key(h)).map((x) => x.rest[2])).size > 1));
   const big = list.filter((h) => h.size > body * 1.12); if (big.length) list = big;
   const sizes = [...new Set(list.map((h) => h.size))].sort((a, b) => b - a).slice(0, 4); let lv = -1;
   return list.filter((h) => sizes.includes(h.size)).map((h) => { lv = Math.min(sizes.indexOf(h.size), lv + 1); return { title: h.title, page: h.page, rest: h.rest, level: lv, open: true }; });
@@ -1017,9 +1045,9 @@ function marksMount(root) {
     res.hidden = true;
     try {
       if ($("[aria-invalid]", ol)) throw new UserError(`Some page numbers are not between 1 and ${file.pages}.`);
-      m.set(0.3, "Saving"); gc.P = await L.lib(); const d = await openLib(file.bytes);
+      m.set(0.3, "Saving"); gc.P = await L.lib(); const d = await openLib(file.bytes), had = readOutline(d).length > 0;
       writeOutline(d, nest(list.map((x) => ({ ...x, title: x.title.trim() || "Untitled" })))); const by = await savePdf(d); m.done();
-      results(res, [out(`${stem(file.name)}-bookmarks.pdf`, by)], { note: list.length ? `${plural(list.length, "bookmark")} in the new file. They show in the side panel of a PDF reader.` : "All bookmarks were removed." });
+      results(res, [out(`${stem(file.name)}-bookmarks.pdf`, by)], { note: list.length ? `${plural(list.length, "bookmark")} in the new file. They show in the side panel of a PDF reader.` : had ? "All bookmarks were removed." : "There are no bookmarks in this file, and none were added." });
     } catch (e) { m.fail(e); }
   } }, "Make PDF with bookmarks");
   const s2 = el("section.step", { hidden: true }, el("h2", {}, "2. Bookmarks"), el("div.tools", {}, add, auto, wipe), none, ol), bar = el("section.step.run", { hidden: true }, el("p.acts", {}, go), m.box);

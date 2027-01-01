@@ -26,7 +26,7 @@ const names = () => tools.p ||= fetch(base + "tools.json").then((r) => r.json())
 // p: {key, f, k: kind, off: not ticked, st: "" | kept | over | full | gone, pic, tips}
 const on = () => papers.filter((p) => !p.off), paperOf = (key, f) => (V?.know(key, f), { key, f, k: kind(f), off: offs().includes(key), st: "", t: f.lastModified });
 function put(list, quiet) {
-  const fs = [...list].filter((f) => f.size); if (!fs.length) return;
+  const fs = [...list].filter((f) => f.size), none = [...list].filter((f) => !f.size); if (none.length) toast(none.length === 1 ? `“${none[0].name}” is empty. Save or download it again, then add it.` : `${none.length} files are empty and were left out. Save or download them again.`); if (!fs.length) return;
   fs.forEach((f, i) => papers.push(paperOf(store?.key(i) || uid(), f))); keep(); if (fs.some((f) => kind(f) === "pdf")) opener.then(() => O?.visit());
   if (held && !quiet) return use(held);
   draw(); if (innerWidth < 760) paper.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });

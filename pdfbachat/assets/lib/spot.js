@@ -396,7 +396,7 @@ export function spots(api) {
     /** Before the names are made. */
     settle() { for (const b of mine()) settle(docs(), b); },
     after() { drawAsks(); if (v && !docs().includes(v.d)) close(); else if (v && !v.fresh && !on()) close(); },
-    first: () => docs().find(isPdf),
+    first: () => { const l = docs().filter(isPdf), out = (d) => Object.values(d.pg || {}).some((p) => p.no && !p.needs && !p.later && !p.locked && !/has no page/.test(p.no)); return l.find((d) => !out(d)) || l[0]; },
     /** The date that has to be explained before anything is saved. */
     unclear: () => mine().flatMap((b) => docs().map((d) => d.got?.[b.id]).filter((g) => g?.ask))[0]?.s,
     /** What the block says about itself. */

@@ -6,11 +6,11 @@ import { runner } from "./ui.js";
 const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }, MIME = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
 const kind = (b, t) => (b[0] === 0xff && b[1] === 0xd8 ? "image/jpeg" : b[0] === 0x89 && b[1] === 0x50 ? "image/png" : b[0] === 0x52 && b[8] === 0x57 ? "image/webp" : t || "");
 /** A GIF, or a WebP or PNG that moves. */
-const FIRST = "Only the first frame of an animation is kept.", text = (b, i, n) => String.fromCharCode(...b.subarray(i, i + n));
-function moves(b, t) { if (t === "image/webp") return text(b, 12, 4) === "VP8X" && (b[20] & 2) > 0; if (t === "image/png") { for (let i = 8, k; i + 8 < b.length && (k = text(b, i + 4, 4)) !== "IDAT"; i += new DataView(b.buffer, b.byteOffset + i, 4).getUint32(0) + 12) if (k === "acTL") return true; return false; } return /gif/i.test(t); }
+export const FIRST = "Only the first frame of an animation is kept.", text = (b, i, n) => String.fromCharCode(...b.subarray(i, i + n));
+export function moves(b, t) { if (t === "image/webp") return text(b, 12, 4) === "VP8X" && (b[20] & 2) > 0; if (t === "image/png") { for (let i = 8, k; i + 8 < b.length && (k = text(b, i + 4, 4)) !== "IDAT"; i += new DataView(b.buffer, b.byteOffset + i, 4).getUint32(0) + 12) if (k === "acTL") return true; return false; } return /gif/i.test(t); }
 async function open(f) {
   const t = kind(f.bytes, f.type); let im;
-  try { im = await loadImage(new Blob([f.bytes], { type: t })); URL.revokeObjectURL(im.src); } catch { throw new UserError(/hei[cf]/i.test(t + f.name) ? `This browser cannot read “${f.name}”. HEIC photos open in Safari. iPhones can save photos as JPG instead: look under Settings, Camera, Formats.` : `This browser cannot read “${f.name}”.`); }
+  try { im = await loadImage(new Blob([f.bytes], { type: t })); URL.revokeObjectURL(im.src); } catch { throw new UserError(/hei[cf]/i.test(t + f.name) ? `This browser cannot read “${f.name}”. HEIC photos open in Safari. iPhones can save photos as JPG instead: look under Settings, Camera, Formats.` : /tiff?$/i.test(t + f.name) ? `This browser cannot read “${f.name}”, a TIFF picture. Image to PDF on this site can read it, and PDF to JPG makes a picture from that PDF.` : `This browser cannot read “${f.name}”.`); }
   const w = im.naturalWidth || 1000, h = im.naturalHeight || Math.round(1000 * (im.height / im.width || 1)); return { im, w, h, t };
 }
 /** Shrinks in halves, so fine lines stay clean. */
@@ -36,11 +36,11 @@ const compress = { accept: "image/*", each: true, saves: true, action: "Compress
     let [W, H] = limit(w, h, most(type, opts.max)), blob, note = shrunk(type, w, h, opts.max) ? TALL : png ? "This browser cannot write WebP, so it is a PNG." : ""; const bg = type === "image/jpeg" ? opts.bg || "#ffffff" : null; let c = fit(im, w, h, W, H, bg); if (c.width < W) { [W, H] = [c.width, c.height]; note = HOLD; }
     if (opts.mode === "quality") { progress(0.5, "Compressing…"); blob = await encode(c, type, (opts.q || 75) / 100); }
     else {
-      const most = (opts.kb || 200) * (opts.unit || 1024), goal = Math.min(most, Math.max(2048, file.size));
+      const most = (opts.kb || 200) * (opts.unit || 1024), full = Math.min(most, Math.max(2048, file.size)); let goal = full;
       for (let r = 0; r < 14; r++) {
         progress((r + 1) / 15, `Trying ${W} × ${H}`); let lo = 0.35, hi = 0.95, ok = null, b = await encode(c, type, lo);
         if (b.size <= goal) { ok = b; const top = await encode(c, type, hi); if (top.size <= goal) ok = top; else for (let k = 0; k < 6; k++) { const q = (lo + hi) / 2; b = await encode(c, type, q); if (b.size <= goal) { lo = q; ok = b; } else hi = q; } }
-        blob = ok || b; if (ok || Math.max(W, H) < 40) break; const s = Math.min(0.9, Math.max(0.4, Math.sqrt(goal / b.size) * 0.98)); W = Math.max(1, Math.round(W * s)); H = Math.max(1, Math.round(H * s)); c.width = 0; c = fit(im, w, h, W, H, bg);
+        blob = ok || b; if (ok || Math.max(W, H) < 40) break; if (!r && goal < most) { goal = most; continue; } const s = Math.min(0.9, Math.max(0.4, Math.sqrt(goal / b.size) * 0.98)); W = Math.max(1, Math.round(W * s)); H = Math.max(1, Math.round(H * s)); c.width = 0; c = fit(im, w, h, W, H, bg);
       }
       if (blob.size > most) note = `${opts.kb} KB could not be reached. This is the smallest usable version.`;
     }

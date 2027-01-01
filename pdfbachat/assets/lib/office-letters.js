@@ -1,5 +1,6 @@
 // Letters to offices: plain letters with yellow gaps, in English and Hindi. A second view of "Write a PDF" (create.js), at /create-pdf/#letter=street. The wording is our own. It names no law and no number of days.
 // {gap} is a gap. [[...]] is left out while every gap in it is empty, and is offered on the paper as "+ Pole number". Your name, address and phone are shared by all letters, the rest is kept for each letter.
+import { dayWay } from "./langs.js";
 import { $, $$, el, esc, out, paperHere, shape } from "./core.js";
 import { meter, results, busy, dialog, toast } from "./ui.js";
 import { button, choice } from "./kit.js";
@@ -52,7 +53,7 @@ const T = { to: ["To,", "सेवा में,"], date: ["Date: ", "दिन�
   blank: { name: ["Name: ", "नाम: "], address: ["Address: ", "पता: "] }, copy: ["Copy for the office stamp", "कार्यालय की मुहर के लिए प्रति"], got: ["Received by (name, date and stamp):", "प्राप्तकर्ता (नाम, तारीख और मुहर):"] };
 /** -> [[class, text with gaps], ...] from the top of the page to the bottom */
 const script = (l, n, two) => [["to", `${T.to[n]}\n${l.to[n]}\n{${l.bank ? "branch" : "office"}}[[\n{officeAt}]]`], ["date", `${T.date[n]}{${two ? "date2" : "date"}}`], ["sub", T.sub[n] + (two ? T.again[n] : "") + l.sub[n]], ["", T.dear[n]], ...(two ? [["", l.asks ? T.wrote[n].replace(/\[\[.*?\]\] /, "") : T.wrote[n]]] : []), ...l.facts[n].split("\n\n").map((t) => ["", t]), ...(two || l.asks ? [] : [["", REF[n]]]), ["", "[[{more}]]"], ["", l.ask[n]], ["", T.thanks[n]], ["", T.close[n]], ["sign", ""], ["", `{name}\n{address}[[\n${T.phone[n].slice(2, -2)}]]`], ["encl", T.encl[n]]];
-const idsIn = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]), day = (v, n) => { const d = new Date(v + "T00:00"); return isNaN(d) ? v : d.toLocaleDateString(n ? "hi-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric" }); };
+const idsIn = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]), day = (v, n) => { const d = new Date(v + "T00:00"); return isNaN(d) ? v : d.toLocaleDateString(n ? "hi-IN" : dayWay, { day: "numeric", month: "long", year: "numeric" }); };
 /** Words that say where by themselves, so that the letter does not say "at near the bus stand" or "के पास पर". */
 const WHERE = /^(near|opposite|behind|beside|in front of|next to|outside|inside|between|along|at|in|on)(?=\s)/i, WHERE_HI = /(^|\s)(पास|सामने|पीछे|आगे|बगल में|में|पर|बाहर|अंदर|नीचे|ऊपर|किनारे)$/, low = (w) => w.toLowerCase();
 /** Makes what was typed fit the words around it: a word that would stand twice is written once, also a full stop. ps is changed and given back. */

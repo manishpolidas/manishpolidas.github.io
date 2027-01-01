@@ -57,6 +57,8 @@ export const hasRtl = (s) => R.test(s);
 /** Does the line start from the right? Its first letter says so, as in every browser with dir="auto". */
 export const startsRtl = (s) => R.test(/\p{L}/u.exec(s)?.[0] || "");
 /** The paper people have: Letter in the United States, Canada, Mexico, the Philippines and the other countries that use it, A4 everywhere else. The language alone is not enough, as many browsers elsewhere say en-US. */
+/** The way of writing a day with its month in letters: "January 1, 2027" in the United States, Canada and the Philippines, "1 January 2027" elsewhere. */
+export const dayWay = (() => { try { return /^(US|CA|PH)$/.test(new Intl.Locale(navigator.language).region || "") ? "en-US" : "en-GB"; } catch { return "en-GB"; } })();
 export const paperHere = () => { try { return /^(US|CA|MX|PH|CO|CL|VE|CR|GT|PA|SV|DO|NI|PR)$/.test(new Intl.Locale(navigator.language).region || "") && /^(America|US|Canada)\/|^Pacific\/Honolulu|^Asia\/Manila/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "letter" : "a4"; } catch { return "a4"; } };
 /** The two papers people print on, in points. paperOf: a kept choice, or else the usual paper here. */
 export const PAPERS = { a4: ["A4", 595.28, 841.89], letter: ["US Letter", 612, 792] }, paperOf = (v) => (Object.hasOwn(PAPERS, v) ? v : paperHere()), paperSize = (v) => (PAPERS[v] || PAPERS.a4).slice(1);

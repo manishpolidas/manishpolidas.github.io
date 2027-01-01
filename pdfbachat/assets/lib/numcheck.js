@@ -48,7 +48,7 @@ const MONTH = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
 function dateOf(t, order) {
   let m; const last = (y, mo) => (mo === 2 && y > 2400 ? 29 : new Date(Date.UTC(y < 100 ? 2000 + y : y, mo, 0)).getUTCDate()), good = (y, mo, d) => mo > 0 && mo < 13 && d > 0 && d <= last(y, mo); t = t.trim();
   if ((m = /^(\d{4})([-/.])(\d{1,2})\2(\d{1,2})$/.exec(t))) return { ok: good(+m[1], +m[3], +m[4]) };
-  if ((m = /^(\d{1,2})([-/.])(\d{1,2})\2(\d{4}|\d{2})$/.exec(t))) { const [a, b, y] = [+m[1], +m[3], +m[4]]; return { ok: (order !== "md" && good(y, b, a)) || (order !== "dm" && good(y, a, b)), a, b }; }
+  if ((m = /^(\d{1,2})([-/.])(\d{1,2})\2(\d{4}|\d{2})$/.exec(t))) { const [a, b, y] = [+m[1], +m[3], +m[4]]; const ok = (order !== "md" && good(y, b, a)) || (order !== "dm" && good(y, a, b)); return !ok && m[2] === "." && m[4].length === 2 ? null : { ok, a, b }; } // 4.50.00 is no day, but a number with two dots
   if ((m = /^(\d{1,2})[-/. ]+([a-z]{3})[a-z]*\.?[-/., ]+(\d{4}|\d{2})$/i.exec(t)) && MONTH.includes(m[2].toLowerCase())) return { ok: good(+m[3], MONTH.indexOf(m[2].toLowerCase()) + 1, +m[1]) };
   if ((m = /^([a-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})$/i.exec(t)) && MONTH.includes(m[1].toLowerCase())) return { ok: good(+m[3], MONTH.indexOf(m[1].toLowerCase()) + 1, +m[2]) };
   return null;

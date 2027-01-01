@@ -1,5 +1,6 @@
 // The files of an application (apply-path.js): what each one is, whether it fits the list, and the ZIP at the end with a first page that lists them.
 // 1 KB is 1,000 bytes here, as in Upload pack, so a file that fits passes whichever way a form counts.
+import { dayWay } from "./langs.js";
 import { bitmapOf, cutOff, el, esc, openJs, plural, zipAll } from "./core.js";
 
 const trim = (n, d) => String(+n.toFixed(d)), KIND = { jpg: "JPG", jpeg: "JPG", jfif: "JPG", png: "PNG", pdf: "PDF" };
@@ -26,16 +27,16 @@ export function misfits(f, x, l) {
 }
 /** The line under a file. limits(): null when several files share one place, because they are joined first. on(n): how many things do not fit. */
 export function measured(f, limits, on) {
-  const n = el("i.ap-m", {}, show(f.size)); facts(f).then((x) => { const l = limits(), no = misfits(f, x, l), known = l && (l.max || l.min || l.w || l.h); n.replaceChildren(told(f, x), " ", ...(no.length ? [el("b.bad", {}, no.join(" "))] : known ? [el("b.good", {}, "Fits your list.")] : [])); on?.(no.length); }); return n;
+  const n = el("i.ap-m", {}, show(f.size)); n.again = () => facts(f).then((x) => { const l = limits(), no = misfits(f, x, l), known = l && (l.max || l.min || l.w || l.h); n.replaceChildren(told(f, x), " ", ...(no.length ? [el("b.bad", {}, no.join(" "))] : known ? [el("b.good", {}, "Fits your list.")] : [])); on?.(no.length); }); n.again(); return n;
 }
 export const clean = (s) => String(s).normalize("NFC").replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "");
 /** The first page. files: [{name, title, blob, has}], rest: names of papers without a file. */
 async function page({ title, form, end, files, rest }) {
-  const { htmlToPdf, SIZES, DOC_CSS } = await import("./html2pdf.js"), td = (t, c) => `<td${c ? ` class="${c}"` : ""}>${t}</td>`, b = (s) => `<bdi>${esc(s)}</bdi>`, day = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), rows = []; let pages = 0, sum = 0;
+  const { htmlToPdf, SIZES, DOC_CSS } = await import("./html2pdf.js"), td = (t, c) => `<td${c ? ` class="${c}"` : ""}>${t}</td>`, b = (s) => `<bdi>${esc(s)}</bdi>`, day = new Date().toLocaleDateString(dayWay, { day: "numeric", month: "long", year: "numeric" }), rows = []; let pages = 0, sum = 0;
   for (const [i, x] of files.entries()) { const f = await facts(x.blob); pages += f.pages || (f.w ? 1 : 0); sum += x.blob.size; rows.push(`<tr>${td(i + 1)}${td(`<b>${b(x.title)}</b>${x.has ? `<br><small>In it: ${b(x.has)}</small>` : ""}<br><small>${b(x.name)}</small>`)}${td(f.kind)}${td(f.pages || (f.w ? `${f.w} × ${f.h} pixels` : f.shut ? "locked" : ""))}${td(show(x.blob.size), "r")}</tr>`); }
   const us = /^en-(US|CA|PH)|^es-(MX|US|CO|CL)/.test(navigator.language);
   return new Blob([await htmlToPdf(`<h1>${b(title)}</h1><p>List of papers${form && form !== title ? `, ${b(form)}` : ""}<br>Made on ${day}${end ? `<br>Last date: ${end}` : ""}</p><table><thead><tr><th>No.</th><th>Paper</th><th>Type</th><th>Pages</th><th class="r">Size</th></tr></thead><tbody>${rows.join("")}</tbody></table><p><b>${plural(files.length, "file")}, ${plural(pages, "page")}, ${show(sum)}</b></p>${rest.length ? `<h2>On the list, without a file here</h2><ul>${rest.map((s) => `<li>${b(s)}</li>`).join("")}</ul>` : ""}<p class="s">This page was made from a list of your own. The office decides which papers it takes. 1 KB is 1,000 bytes.</p>`,
-    { size: us ? SIZES.letter : SIZES.a4, margin: 50, title: `${title}, list of papers`, footer: "{page} / {pages}", css: DOC_CSS + "h1{font-size:20pt;margin:0 0 4pt;overflow-wrap:anywhere}h2{font-size:13pt}table{width:100%;border-collapse:collapse;margin:14pt 0}td,th{border:1px solid #555;padding:6pt;text-align:left;vertical-align:top;overflow-wrap:anywhere}.r{text-align:right;white-space:nowrap}small{font-size:9pt;color:#444}.s{font-size:9pt;color:#444;margin-top:16pt}" })], { type: "application/pdf" });
+    { size: us ? SIZES.letter : SIZES.a4, margin: 50, title: `${title}, list of papers`, footer: "{page} / {pages}", css: DOC_CSS + "h1{font-size:20pt;margin:0 0 4pt;overflow-wrap:anywhere}h2{font-size:13pt}table{width:100%;border-collapse:collapse;margin:14pt 0}td,th{border:1px solid #555;padding:6pt;text-align:left;vertical-align:top;overflow-wrap:anywhere}.r{text-align:right;white-space:nowrap}th,td:first-child,td:nth-child(3){white-space:nowrap;overflow-wrap:normal}small{font-size:9pt;color:#444}.s{font-size:9pt;color:#444;margin-top:16pt}" })], { type: "application/pdf" });
 }
 /** One ZIP: the first page, then the files, as they are numbered. */
 export async function bundle(o) { return zipAll([{ name: "00-List-of-papers.pdf", blob: await page(o) }, ...o.files.map((x) => ({ name: x.name, blob: x.blob }))], `${clean(o.title) || "application"}.zip`); }

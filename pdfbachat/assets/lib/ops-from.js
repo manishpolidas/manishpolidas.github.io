@@ -172,10 +172,10 @@ function dropRepeats(ps) {
 }
 /** Reads the chosen pages, scans included, hands them to fn and tells what was read by OCR. how: {pics, plain (no blocks), heads}, or a function of the options. */
 const using = (fn, how = {}) => (x) => open(x.file, async (d) => {
-  const { file: f, opts: o, progress } = x, h = typeof how === "function" ? how(o) : how, ix = pages(o.pages, d.numPages), ps = [], left = [];
+  const { file: f, opts: o, progress } = x, h = typeof how === "function" ? how(o) : how, ix = pages(o.pages, d.numPages), ps = [], left = [], odd = [];
   for (const [k, i] of ix.entries()) {
     const say = (p, t) => progress(((k + p) / ix.length) * 0.8, t); say(0, `Reading page ${i + 1}`);
-    const r = await readPage(await d.getPage(i + 1), { ocr: o.ocr, langs: o.langs, onProgress: (p) => say(p, `Reading the picture of page ${i + 1}`) }); if (r.scanned) keepLang(o.langs);
+    const r = await readPage(await d.getPage(i + 1), { ocr: o.ocr, langs: o.langs, onProgress: (p) => say(p, `Reading the picture of page ${i + 1}`) }); if (r.scanned) { const ws = r.items.filter((x) => x.s.trim() && x.conf != null); if (ws.length && (await import("./script.js")).poor(ws)) odd.push(i + 1); else keepLang(o.langs); }
     if (r.needs) left.push(i + 1); r.draw.ink = []; ps.push({ no: i + 1, pg: r.page, draw: r.draw, items: r.items, w: r.w, h: r.h, scan: r.scanned }); await tick();
   }
   if (h.heads ?? o.heads) dropRepeats(ps);
@@ -185,8 +185,9 @@ const using = (fn, how = {}) => (x) => open(x.file, async (d) => {
     for (const b of pics) b.png = await cut((drawnAs[!!b.words] ||= await render(p.pg, { scale: Math.min(3, Math.sqrt(12e6 / (p.w * p.h))), noText: !b.words })), b); Object.values(drawnAs).forEach(free); await tick();
   }
   if (!h.empty && !ps.some((p) => p.items.some((i) => i.s.trim()))) throw new UserError(left.length ? `“${f.name}” is a scan: its pages are pictures without text. Set “Read scanned pages (OCR)” to Automatic.` : `No text was found in “${f.name}”.`);
+  { const used = [...new Set(ps.flatMap((p) => (p.blocks || []).map((b) => b.head).filter((n) => n > 0)))].filter(Number.isInteger).sort(); for (const p of ps) for (const b of p.blocks || []) if (b.type !== "table" && b.head > 0) b.head = used[0] + used.indexOf(b.head); } // no step is left out between two headings
   const y = await fn({ ...x, pages: ps, doc: d }), read = ps.filter((p) => p.scan).map((p) => p.no);
-  return { outs: y.outs || y, html: y.html, note: [y.note, read.length && `Read with OCR: page ${list(read)}. Check names and figures.`, left.length && `Left out, because OCR is off: page ${list(left)}.`].filter(Boolean).join(" ") };
+  return { ...(odd.length && { warn: "Look at this first" }), outs: y.outs || y, html: y.html, note: [odd.length && `Page ${list(odd)} ${odd.length > 1 ? "were" : "was"} not read well. If the writing is in another language, choose it under Language of the scan and make the file again.`, y.note, read.length && `Read with OCR: page ${list(read)}. Check names and figures.`, left.length && `Left out, because OCR is off: page ${list(left)}.`].filter(Boolean).join(" ") };
 });
 const same = (a, b) => a.length === b.length && a.every((c, i) => (c?.text || "") === (b[i]?.text || ""));
 /** Does table t go on where p stopped? 1: yes, 2: yes, and its first row repeats the header. */
@@ -301,10 +302,10 @@ const html = {
     for (const [k, p] of ps.entries()) {
       progress(0.8 + (k / ps.length) * 0.2, `Drawing page ${p.no}`); const c = await render(p.pg, { scale: +o.dpi / 72 }), j = await toBytes(c, MIME.jpg, 0.88); free(c);
       const segs = rows(p.items, 0.9).flatMap((r) => r.segs).concat(p.items.filter((i) => i.ang && i.s.trim()).map((i) => ({ ...i, x2: i.x + i.w, text: i.s, runs: [i] })));
-      const lines = segs.map((s) => { const t = `<text x="${f1(s.x)}" y="${f1(s.y)}" font-size="${f1(s.size)}" textLength="${f1(s.x2 - s.x)}" lengthAdjust="spacingAndGlyphs"${s.ang ? ` transform="rotate(${s.ang} ${f1(s.x)} ${f1(s.y)})"` : ""}>${esc(s.text)}</text>`, h = s.runs.find((r) => r.href)?.href; return h && s.runs.every((r) => r.href || !r.s.trim()) ? `<a href="${esc(h)}">${t}</a>` : t; }).join("\n");
+      const lines = segs.map((s) => { const t = `<text x="${f1(s.x)}" y="${f1(s.y)}" font-size="${f1(s.size)}" textLength="${f1(s.x2 - s.x)}" lengthAdjust="spacingAndGlyphs"${s.ang ? ` transform="rotate(${s.ang} ${f1(s.x)} ${f1(s.y)})"` : ""}>${esc(s.text)}</text>`, h = s.runs.find((r) => r.href)?.href; if (h && s.runs.every((r) => r.href || !r.s.trim())) return `<a href="${esc(h)}">${t}</a>`; return !h ? t : t + s.runs.filter((r) => r.href && r.s.trim() && r.w > 0).map((r) => `<a href="${esc(r.href)}"${s.ang ? ` transform="rotate(${s.ang} ${f1(s.x)} ${f1(s.y)})"` : ""}><title>${esc(r.s.trim())}</title><rect x="${f1(r.x)}" y="${f1(r.y - r.size * 0.85)}" width="${f1(r.w)}" height="${f1(r.size * 1.15)}"/></a>`).join(""); }).join("\n");
       b += `<svg viewBox="0 0 ${f1(p.w)} ${f1(p.h)}" aria-label="Page ${p.no}">\n<image width="${f1(p.w)}" height="${f1(p.h)}" href="data:image/jpeg;base64,${b64(j)}"/>\n${lines}\n</svg>\n`;
     }
-    return wrap('body{margin:0;background:#ddd}svg{display:block;width:min(100%,900px);height:auto;margin:16px auto;background:#fff;box-shadow:0 1px 4px #0004}text{fill:transparent;font-family:Arial,"Nirmala UI",sans-serif;white-space:pre;cursor:text}text::selection{fill:transparent;background:#3b82f666}@media print{body{background:none}svg{margin:0;width:100%;box-shadow:none;break-after:page}}', b);
+    return wrap('body{margin:0;background:#ddd}svg{display:block;width:min(100%,900px);height:auto;margin:16px auto;background:#fff;box-shadow:0 1px 4px #0004}a rect{fill:transparent}text{fill:transparent;font-family:Arial,"Nirmala UI",sans-serif;white-space:pre;cursor:text}text::selection{fill:transparent;background:#3b82f666}@media print{body{background:none}svg{margin:0;width:100%;box-shadow:none;break-after:page}}', b);
   }, (o) => ({ pics: readable(o) && o.pics, plain: look(o), heads: readable(o) && o.heads, empty: look(o) })),
 };
 
@@ -352,7 +353,7 @@ const epub = {
     const src = (b) => { if (!b.png) return ""; const name = `p${pics.length + 1}.png`; pics.push({ name, bytes: b.png }); return name; }, add = (t, bs) => { const h = htmlOf(bs, src); if (h.trim()) ch.push({ title: t.slice(0, 120), html: h }); };
     const bs = o.ch === "page" ? [] : flow(ps), lv = o.ch === "head" && [1, 2, 3].find((n) => bs.filter((b) => b.head === n).length > 1);
     if (o.ch === "page") ps.forEach((p) => add(`Page ${p.no}`, p.blocks)); else if (!lv) add(title, bs);
-    else { let cur = [], t = title; for (const b of bs) { const top = b.type === "h" && b.head <= lv; if (top && cur.some((x) => x.type !== "h")) { add(t, cur); cur = []; } if (top && !cur.length) t = b.text; cur.push(b); } add(t, cur); }
+    else { let cur = [], t = title; for (const b of bs) { const top = b.type === "h" && b.head <= lv; if (top && cur.some((x) => x.type !== "h" || (x.head <= lv && b.head <= x.head))) { add(t, cur); cur = []; } if (top && !cur.length) t = b.text; cur.push(b); } add(t, cur); }
     let cover = null; if (o.cover) { const c = await render(ps[0].pg, { width: 1200 }); cover = await toBytes(c, MIME.jpg, 0.85); free(c); }
     return { outs: [out(stem(f.name) + ".epub", await epubOf({ title, author, lang: langOf(ps), chapters: ch, pics, cover }))], note: `${plural(ch.length, "chapter")}.` };
   }, (o) => ({ pics: o.pics })),

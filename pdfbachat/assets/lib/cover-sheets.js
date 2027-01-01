@@ -1,7 +1,7 @@
 // Cover sheets for exhibits: a list of files or titles, a counted label for each (Exhibit A, B, C), and a white sheet put in front of the right file.
 // Sheets and the list are drawn by the same code as certificates (cert.js), so the picture on the screen and the paper agree. The files go in as they are: text, links, forms and bookmarks stay.
 // Files are read one by one and let go again. Only the word, the count and the size of the sheets are kept.
-import { L, el, out, intake, tryKey, openLib, loadImage, embedPic, visualSize, measure, seen, stem, uid, tick, UserError } from "./core.js";
+import { L, el, out, intake, tryKey, openLib, loadImage, embedPic, rawSize, measure, seen, stem, uid, tick, UserError } from "./core.js";
 import { dropzone, fields, meter, results, busy, dialog, toast, askPassword, errorText } from "./ui.js";
 import { button, choice } from "./kit.js";
 import { FONT, TALL, RTL, HINDI, clean, cut, start, needHindi, plain, wide, lacks, paint, makePdf, safe } from "./cert.js";
@@ -73,7 +73,7 @@ export function listPages(rows, { heading, matter, by, word, last }, W, H) {
 /** Looks at a file once: pages, the size of page 1, a digital signature. What is kept is only its place on the disk. */
 async function look(r, f) {
   if (f.pdf) {
-    let doc; try { doc = await openLib(f.bytes); r.pages = doc.getPageCount(); const p = doc.getPage(0), P = L.pdf, s = visualSize(p); r.W = s.w; r.H = s.h; r.unit = p.node.get(P.PDFName.of("UserUnit"))?.asNumber?.() || 1; r.signed = doc.context.enumerateIndirectObjects().some(([, x]) => x instanceof P.PDFDict && x.has(P.PDFName.of("ByteRange"))); } catch (e) { console.warn(e); throw new UserError(`“${f.name}” is damaged and could not be opened. The Repair tool may be able to recover it.`); }
+    let doc; try { doc = await openLib(f.bytes); r.pages = doc.getPageCount(); const p = doc.getPage(0), P = L.pdf, s = rawSize(p); r.W = s.w; r.H = s.h; r.unit = p.node.get(P.PDFName.of("UserUnit"))?.asNumber?.() || 1; r.signed = doc.context.enumerateIndirectObjects().some(([, x]) => x instanceof P.PDFDict && x.has(P.PDFName.of("ByteRange"))); } catch (e) { console.warn(e); throw new UserError(`“${f.name}” is damaged and could not be opened. The Repair tool may be able to recover it.`); }
     if (!(r.pages > 0) || !(r.W > 0 && r.H > 0)) throw new UserError(`“${f.name}” has no pages.`); r.pdf = true; r.blob = f.wasLocked ? new Blob([f.bytes]) : r.file; r.wasLocked = f.wasLocked;
   } else { if (!f.bytes.length) throw new UserError(`“${f.name}” is empty. Save or download it again, then add it.`); try { await loadImage(new Blob([f.bytes], { type: f.type })); } catch { throw new UserError(`This browser cannot read “${f.name}”. Save it as JPG or PDF and add it again.`); } r.pages = 1; r.blob = r.file; }
   r.state = "ok";

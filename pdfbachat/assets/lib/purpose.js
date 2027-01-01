@@ -1,11 +1,12 @@
 // The purpose line: who a copy is for, why and on what date, on a slant from edge to edge and repeated. Used by Both sides (into the card picture) and Watermark (into PDF pages and pictures).
 // The browser draws the letters, so Hindi and other scripts come out right. In a PDF the letters are a picture painted by the page itself, not a comment laid over it.
+import { dayWay } from "./langs.js";
 import { el, FAM } from "./core.js";
 
 const INK = { fill: "rgba(20,20,60,.6)", edge: "rgba(255,255,255,.42)" };
 export const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-"); };
 /** The line, from what was typed, in up to two parts. o: {who, why, day "2026-12-28"} */
-export const partsOf = (o) => { const t = (s) => (s || "").replace(/\s+/g, " ").trim(), who = t(o.who), why = t(o.why), day = o.day && new Date(o.day + "T12:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); return [who ? `Copy for ${who} only` : "Copy", [why && "For: " + why, day].filter(Boolean).join(". ")].filter(Boolean); };
+export const partsOf = (o) => { const t = (s) => (s || "").replace(/\s+/g, " ").trim(), who = t(o.who), why = t(o.why), day = o.day && new Date(o.day + "T12:00").toLocaleDateString(dayWay, { day: "numeric", month: "short", year: "numeric" }); return [who ? `Copy for ${who} only` : "Copy", [why && "For: " + why, day].filter(Boolean).join(". ")].filter(Boolean); };
 export const lineOf = (o) => partsOf(o).join(". ");
 /** Colours of the letters and of the edge that keeps them readable on busy pages: light round dark letters, dark round light ones. */
 export function inkOf(hex, strength) { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)), a = strength / 100, e = c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11 > 165 ? "20,20,40" : "255,255,255"; return { fill: `rgba(${c},${a})`, edge: `rgba(${e},${+(a * 0.7).toFixed(3)})` }; }

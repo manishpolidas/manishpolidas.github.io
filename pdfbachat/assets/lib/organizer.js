@@ -3,7 +3,7 @@
 import { bitmapOf, $, $$, el, L, openJs, openLib, render, savePdf, out, stem, plural, uprightPic, UserError, uid, rangeName, canvasOf } from "./core.js";
 import { dropzone, results, meter, toast, busy } from "./ui.js";
 import { act as B, KEYS, shelf, svg } from "./grid.js";
-import { carry, readOutline, writeOutline } from "./ops-pages.js";
+import { attach, carry, labelsOf, readOutline, setLabels, writeOutline } from "./ops-pages.js";
 
 const HUE = ["#FFD23F", "#7BE0B8", "#FF9EC4", "#FFB08A", "#BFD0FF", "#D9F06B"], letter = (k) => (k > 25 ? letter(Math.floor(k / 26) - 1) : "") + String.fromCharCode(65 + (k % 26));
 // Shadow offset inside a turned picture, so that it always falls to the lower right.
@@ -187,6 +187,7 @@ function mount(root, tool) {
       const sift = (l, to) => l.flatMap((b) => { const kids = sift(b.kids, to); return to.has(b.page) ? [{ ...b, page: to.get(b.page), kids }] : kids; });
       const tree = order.filter((id) => libs.has(id)).flatMap((id) => { const to = new Map(); list.forEach((p, n) => p.src === id && !to.has(p.i) && to.set(p.i, n)); return sift(readOutline(libs.get(id)), to); });
       if (tree.length) writeOutline(d, tree);
+      attach(d, order.filter((id) => libs.has(id)).map((id) => libs.get(id))); const names = new Map([...libs].map(([id, l]) => [id, labelsOf(l)])); if ([...names.values()].some(Boolean)) setLabels(d, list.map((p) => names.get(p.src)?.[p.i]));
     }
     if (one) { const l = libs.get(used[0]); for (const k of ["Title", "Author", "Subject"]) try { const t = l["get" + k](); if (t) d["set" + k](t); } catch {} if (l.catalog.getViewerPreferences()?.getDisplayDocTitle()) d.catalog.getOrCreateViewerPreferences().setDisplayDocTitle(true); }
     return out(name, await savePdf(d));

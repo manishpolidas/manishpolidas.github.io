@@ -3,6 +3,7 @@ import { L, $, el, esc, out, stem, plural, tick, loadImage, canvasOf, toBytes, s
 import { fields, dropzone, meter, results, runner, beside } from "./ui.js";
 import { htmlToPdf, addHtml, addFooter, finish, newDoc, sealed, byScripts, DOC_CSS, SIZES, pageOpts, pageOf, jpegTurn, turnMatrix, embedCanvas } from "./html2pdf.js";
 import create from "./create.js";
+import { FIRST, moves } from "./images.js";
 
 const office = () => import("./office-in.js");
 const pdfName = (n) => stem(n) + ".pdf";
@@ -11,6 +12,16 @@ async function save(doc, footer, margin) { await finish(doc); if (footer) await 
 
 /* ---------- Pictures ---------- */
 /** A picture file -> [{w, h, dpi, embed(doc)}]; w and h are as seen, after any EXIF turn. */
+/** Does this GIF hold more than one picture? */
+function frames(b) {
+  let i = 13 + (b[10] & 128 ? 3 << ((b[10] & 7) + 1) : 0), n = 0; const skip = () => { while (i < b.length && b[i]) i += b[i] + 1; i++; };
+  while (i < b.length) { if (b[i] === 0x21) { i += 2; skip(); } else if (b[i] === 0x2c) { if (++n > 1) return true; i += 10 + (b[i + 9] & 128 ? 3 << ((b[i + 9] & 7) + 1) : 0) + 1; skip(); } else break; } return false;
+}
+/** The turn that is noted in a PNG, 1 when there is none. */
+function pngTurn(b) {
+  const v = new DataView(b.buffer, b.byteOffset, b.length); for (let i = 8; i + 12 <= b.length; ) { const n = v.getUint32(i), t = String.fromCharCode(...b.subarray(i + 4, i + 8)); if (t === "IDAT" && i > 5e6) return 1; if (t === "eXIf" && n > 13 && i + 8 + n <= b.length) { const s = i + 8, le = b[s] === 0x49, d = v.getUint32(s + 4, le), k = v.getUint16(s + d, le); for (let j = 0; j < k && s + d + 2 + j * 12 + 12 <= b.length; j++) { const e = s + d + 2 + j * 12; if (v.getUint16(e, le) === 0x112) return v.getUint16(e + 8, le); } return 1; } i += n + 12; }
+  return 1;
+}
 async function pictures(f, small) {
   const b = f.bytes, P = await L.lib(), shrink = async (im, w, h, clear) => { const k = small ? Math.min(1, 2000 / Math.max(w, h)) : 1, c = canvasOf(im, w * k, h * k, clear ? undefined : "#fff"); return { w, h, embed: async (d) => (clear ? { ref: embedCanvas(d, P, c) } : d.embedJpg(await toBytes(c, "image/jpeg", small ? 0.8 : 0.93))) }; };
   if ((b[0] === 0x49 && b[1] === 0x49 && b[2] === 42) || (b[0] === 0x4d && b[1] === 0x4d && b[3] === 42)) {
@@ -27,6 +38,7 @@ async function pictures(f, small) {
   try { im = await loadImage(new Blob([b], { type: svg ? "image/svg+xml" : f.type || "" })); } catch { throw new UserError(/\.hei[cf]$/i.test(f.name) ? `This browser cannot read the HEIC photo “${f.name}”. Open this page in Safari, or save the photo as JPG first.` : `This browser cannot read “${f.name}”.`); }
   let w = im.naturalWidth || 800, h = im.naturalHeight || 600; const jpg = b[0] === 0xff && b[1] === 0xd8;
   if (svg) { const k = 2400 / Math.max(w, h), p = await shrink(canvasOf(im, w * k, h * k), Math.round(w * k), Math.round(h * k), true); return [{ ...p, w, h }]; }
+  if (!small && b[0] === 0x89 && b[1] === 0x50 && pngTurn(b) > 1) return [await shrink(im, w, h, true)]; // the browser turns it, so its pixels are taken from there
   if (!small && b[0] === 0x89 && b[1] === 0x50) return [{ w, h, embed: async (d) => { try { const q = await (await import("./png-pdf.js")).embedPng(d, P, b); if (q) return q; } catch (e) { console.warn(e); } try { const p = await d.embedPng(b); await p.embed(); return p; } catch { return { ref: embedCanvas(d, P, canvasOf(im)) }; } } }];
   let clear = false; if (!jpg) { const c = canvasOf(im, Math.min(w, 200), Math.min(h, 200)), d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) { clear = true; break; } }
   return [await shrink(im, w, h, clear || (!small && /gif|bmp/.test(f.type)))];
@@ -58,7 +70,7 @@ const imageToPdf = {
     };
     for (const [i, f] of files.entries()) {
       progress(i / files.length, `Adding ${f.name}`); await tick();
-      const ps = await pictures(f.bytes ? f : { ...f, bytes: await bytesOf(f) }, o.quality === "small"); if (ps.note) notes.push(ps.note); if (!doc || o.each) { doc = await start(stem(f.name)); cell = 0; }
+      const ps = await pictures(f.bytes ? f : { ...f, bytes: await bytesOf(f) }, o.quality === "small"); if (ps.note) notes.push(ps.note); { const b = f.bytes || (await bytesOf(f)), t = b[0] === 0x47 ? "image/gif" : b[0] === 0x89 ? "image/png" : b[0] === 0x52 && b[8] === 0x57 ? "image/webp" : ""; if (t && t !== "image/gif" ? moves(b, t) : t && frames(b)) notes.push(files.length > 1 ? `“${f.name}”: only the first frame of the animation is kept.` : FIRST); } if (!doc || o.each) { doc = await start(stem(f.name)); cell = 0; }
       for (const p of ps) await put(p);
       if (o.each) outs.push(out(pdfName(f.name), await savePdf(doc)));
     }
@@ -79,7 +91,7 @@ const wordToPdf = {
         pg = pageOf(o, { size: s.size, margin: s.margin }); const n = d.sections.length;
         await addHtml(doc, s.html, { ...pg, footer: o.hf ? s.footer : null, header: o.hf ? s.header : null, css: d.plain ? DOC_CSS : `body{font:11pt ${FAM.sans[4]};color:#000}img{object-fit:fill}h1,h2,h3,h4,h5,h6{font-size:inherit}`, progress: (p, t) => progress((i + p) / n, t) });
       }
-      return { outs: [out(pdfName(file.name), await save(doc, pg.footer, pg.margin))], note: [left(d.missing), d.plain && "The layout could not be read in full, so this is a plain version."].filter(Boolean).join(" ") };
+      return { outs: [out(pdfName(file.name), await save(doc, pg.footer, pg.margin))], note: [left(d.missing), d.cols && "Text in two or more columns is set as one column here, so it may need more pages.", d.plain && "The layout could not be read in full, so this is a plain version."].filter(Boolean).join(" ") };
     } finally { d.free(); }
   },
 };

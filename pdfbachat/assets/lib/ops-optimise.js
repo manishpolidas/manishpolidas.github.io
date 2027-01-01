@@ -247,7 +247,7 @@ const compress = {
       progress(0.03, "Looking at the file"); const plain = await smaller(src, null, (p, t) => progress(0.03 + p * 0.1, t)); if (plain.bytes.length <= want) return aim(done(plain.bytes, `Under ${label} without touching a single picture.`));
       const { best, least } = await search(STEPS, want, (s, p) => smaller(src, s, p), (p, t) => progress(p * 0.6, t)); if (best) return aim(done(best.bytes, `Under ${label} with text kept. Pictures are at most ${best.step.dpi} dpi.${best.step.dpi < 80 && best.step.dpi >= SOFT ? " They will look soft: check small print in them." : ""}${leftNote(best)}`, best.step));
       let low = least, how = least.step; if (plain.bytes.length < low.bytes.length) low = plain, how = null;
-      if (o.raster) { const r = await search(FLAT, want, async (s, p) => ({ bytes: await savePdf(await raster(src, s, p)) }), (p, t) => progress(0.6 + p * 0.4, t)); if (r.best) return aim(done(r.best.bytes, `Under ${label}, but only by turning the pages into pictures at ${r.best.step.dpi} dpi. Text can no longer be selected.${r.best.step.dpi < 80 && r.best.step.dpi >= SOFT ? " Check that it can still be read." : ""}`, { ...r.best.step, flat: true })); if (r.least.bytes.length < low.bytes.length) low = r.least, how = { ...low.step, flat: true }; }
+      if (o.raster) { const r = await search(FLAT, want, async (s, p) => ({ bytes: await savePdf(await raster(src, s, p)) }), (p, t) => progress(0.6 + p * 0.4, t)); if (r.best) return aim(done(r.best.bytes, `Under ${label}, but only by turning the pages into pictures at ${r.best.step.dpi} dpi. Text can no longer be selected, and links and form boxes are gone.${r.best.step.dpi < 80 && r.best.step.dpi >= SOFT ? " Check that it can still be read." : ""}`, { ...r.best.step, flat: true })); if (r.least.bytes.length < low.bytes.length) low = r.least, how = { ...low.step, flat: true }; }
       const b = low.bytes.length < was ? low.bytes : src;
       return aim(done(b, of > 1 ? `Still too big, ${dec(b.length, true)}.` : `${label} could not be reached. The smallest possible here is ${dec(b.length, true)}.${o.raster ? " Split the PDF or remove pages to go lower." : " Allow pages to become pictures, split the PDF or remove pages to go lower."}`, b === src ? null : how));
     }
@@ -318,9 +318,14 @@ const analyse = {
 };
 
 /* ---------- Repair ---------- */
+/** A file that was cut off ends in half an object. Without that half the reader does not search the rest again for every figure in it. */
+function ended(b) {
+  const at = (s, from) => { const c = [...s].map((x) => x.charCodeAt(0)); for (let i = from; i >= 0; i--) { let k = 0; while (k < c.length && b[i + k] === c[k]) k++; if (k === c.length) return i; } return -1; }, e = at("endobj", b.length - 6);
+  return e < 0 || b.length - e < 2000 || at("startxref", b.length - 9) > e ? b : b.slice(0, e + 7);
+}
 /** Whatever pages can still be read from the bytes. */
 async function salvage(bytes) {
-  const P = await lib(), N = P.PDFName.of, head = new TextDecoder("latin1").decode(bytes.subarray(0, 4096)).indexOf("%PDF-"), b = head > 0 ? bytes.slice(head) : head < 0 ? join([new TextEncoder().encode("%PDF-1.7\n"), bytes]) : bytes;
+  const P = await lib(), N = P.PDFName.of; let head = new TextDecoder("latin1").decode(bytes.subarray(0, 4096)).indexOf("%PDF-"), b = head > 0 ? bytes.slice(head) : head < 0 ? join([new TextEncoder().encode("%PDF-1.7\n"), bytes]) : bytes; b = ended(b);
   try { const d = await openLib(b, { ignoreEncryption: true }); if (d.isEncrypted) return null; if (d.getPageCount() && d.getPages().every((p) => p.getSize().width > 0)) return { d, how: "tree", head }; } catch {}
   // No usable page list: collect every page object that survived.
   let C; try { C = await P.PDFParser.forBytesWithOptions(b, Infinity, false).parseDocument(); } catch { return null; }
@@ -540,6 +545,8 @@ async function photos(doc, page) {
   try { await pictures(doc, page, (ref, s, m) => { const area = Math.abs(m[0] * m[3] - m[1] * m[2]), k = m.map((x) => x.toFixed(1)).join(); if (area > b.width * b.height * 0.6 || area < 200 || seen.has(k) || s.dict.lookup(IM) === gc.P.PDFBool.True || num(s.dict, "BitsPerComponent", 8) === 1) return; seen.add(k); res.push(m); }); } catch {}
   return res;
 }
+/** The corners of a picture, always round the same way, so that two that lie on each other are filled as one. */
+const corners = (m) => { const l = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([x, y]) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]]); return m[0] * m[3] - m[1] * m[2] < 0 ? l.reverse() : l; };
 /** Page space -> pixels of its upright picture. */
 const toView = (p, w, h) => { const b = p.getCropBox(), R = ((p.getRotation().angle % 360) + 360) % 360; return (x, y) => { const u = (x - b.x) / b.width, v = (y - b.y) / b.height, [a, c] = R === 90 ? [v, u] : R === 180 ? [1 - u, v] : R === 270 ? [1 - v, 1 - u] : [u, 1 - v]; return [a * w, c * h]; }; };
 const dark = {
@@ -554,22 +561,22 @@ const dark = {
       const d = await raster(file.bytes, { dpi: +o.dpi || 150, q: 0.82 }, progress, async (c, doc, page) => {
         const w = c.width, h = c.height, r = el("canvas"); r.width = w; r.height = h; const g = r.getContext("2d"); g.drawImage(c, 0, 0);
         if (k.tone) { g.globalCompositeOperation = "multiply"; g.fillStyle = `rgb(${k.tone.map((x) => Math.round(x * 255)).join()})`; g.fillRect(0, 0, w, h); }
-        if (k.inv) { g.globalCompositeOperation = "difference"; g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); const v = toView(page, w, h); for (const m of o.keep ? await photos(doc, page) : []) { g.beginPath(); for (const [x, y] of [[0, 0], [1, 0], [1, 1], [0, 1]]) g.lineTo(...v(m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5])); g.fill(); } }
+        if (k.inv) { g.globalCompositeOperation = "difference"; g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); const v = toView(page, w, h); g.beginPath(); for (const m of o.keep ? await photos(doc, page) : []) { corners(m).forEach((q, i) => g[i ? "lineTo" : "moveTo"](...v(...q))); g.closePath(); } g.fill(); }
         return r;
       });
       return { outs: [out(name, await savePdf(d))], note: "Every page is now a picture, so text cannot be selected." };
     }
-    const doc = await openLib(file.bytes), ps = doc.getPages(); let left = 0, late = performance.now();
+    const doc = await openLib(file.bytes), ps = doc.getPages(); let left = 0, late = performance.now(), boxes = 0; try { boxes = doc.getForm().getFields().length; } catch {}
     for (const [i, p] of ps.entries()) {
       if (performance.now() - late > 40) { await tick(); late = performance.now(); }
       left += flattenAnnots(await dressed(doc), p, { links: true }).left; const ph = k.inv && o.keep ? await photos(doc, p) : [];
       await wash(doc, p, null, [1, 1, 1], true); if (k.tone) await wash(doc, p, "Multiply", k.tone);
       if (k.inv) await wash(doc, p, "Difference", [1, 1, 1]);
-      if (ph.length) { p.contentStream = undefined; const gs = blend(doc, p, "Difference"); for (const m of ph) p.pushOperators(P.pushGraphicsState(), P.setGraphicsState(gs), P.setFillingRgbColor(1, 1, 1), P.concatTransformationMatrix(...m), P.rectangle(0, 0, 1, 1), P.fill(), P.popGraphicsState()); p.contentStream = undefined; }
+      if (ph.length) { p.contentStream = undefined; const gs = blend(doc, p, "Difference"); p.pushOperators(P.pushGraphicsState(), P.setGraphicsState(gs), P.setFillingRgbColor(1, 1, 1), ...ph.flatMap((m) => corners(m).map((q, i) => (i ? P.lineTo(...q) : P.moveTo(...q))).concat(P.closePath())), P.fill(), P.popGraphicsState()); p.contentStream = undefined; }
       progress((i + 1) / ps.length, `Page ${i + 1} of ${ps.length}`);
     }
     pruneFields(doc);
-    return { outs: [out(name, await savePdf(doc))], note: `Text stays selectable. The new colours are a layer over the page. Very simple readers may ignore it: use the picture method for those.${left ? ` ${plural(left, "comment")} kept the old colours.` : ""}` };
+    return { outs: [out(name, await savePdf(doc))], note: `Text stays selectable. The new colours are a layer over the page. Very simple readers may ignore it: use the picture method for those.${left ? ` ${plural(left, "comment")} kept the old colours.` : ""}${boxes ? ` ${boxes === 1 ? "1 form box" : `${boxes} form boxes`} became part of the drawing and can no longer be filled.` : ""}` };
   },
 };
 
@@ -705,7 +712,7 @@ const sanitize = {
     if (o.hidden) { add("Page thumbnails", drop("Thumb")); let e = drop("PieceInfo"); for (const k of ["SpiderInfo", "Threads"]) if (cat.has(N(k))) { cat.delete(N(k)); e++; } add("Editor data", e); }
     pruneFields(d); await d.flush(); const count = () => C.enumerateIndirectObjects().filter(([, v]) => !/ObjStm|XRef/.test(S(v?.dict?.get?.(N("Type"))))).length, before = count(), bytes = await (o.meta ? saveBare(d) : savePdf(d)); add("Data nothing uses any more", Math.max(0, before - count()));
     const oc = D(cat.get(N("OCProperties")))?.has(N("OCGs"));
-    return { outs: [out(`${stem(file.name)}-clean.pdf`, bytes)], note: `${found.length ? "" : "Nothing hidden was found. "}What is printed on the pages is not changed: use Redact for that.${oc ? " This PDF has layers, which may hold content that is switched off. Flatten to pictures to be sure." : ""}`, html: found.length ? table(["Found", "Result"], found) : null };
+    return { outs: [out(`${stem(file.name)}-clean.pdf`, bytes)], note: `${found.length ? "" : "Nothing hidden was found. "}What is printed on the pages is not changed: use Redact PDF for that.${oc ? " This PDF has layers, which may hold content that is switched off. Flatten to pictures to be sure." : ""}`, html: found.length ? table(["Found", "Result"], found) : null };
   },
 };
 
@@ -728,7 +735,7 @@ const print = {
   accept: "*", raw: true, damaged: true, action: "Work out fingerprints",
   opts: [{ id: "want", label: "Fingerprint to compare with", type: "text", hint: "Optional. Paste the code you were given; any of the four kinds works." }],
   async run({ files, opts: o, progress }) {
-    const want = o.want.toLowerCase().replace(/^\s*(sha-?\d+|md5)\s*[:=]?\s*(?=[0-9a-f]{8})/, "").replace(/[^0-9a-f]/g, ""), sets = [], text = []; let hit = null;
+    const line = o.want.match(/(?<![0-9a-f])(?:[0-9a-f]{128}|[0-9a-f]{64}|[0-9a-f]{40}|[0-9a-f]{32})(?![0-9a-f])/i), want = line ? line[0].toLowerCase() : o.want.toLowerCase().replace(/^\s*(sha-?\d+|md5)\s*[:=]?\s*(?=[0-9a-f]{8})/, "").replace(/[^0-9a-f]/g, ""), sets = [], text = []; let hit = null;
     // Files of the same name are told apart by their place in the list.
     const called = (f, i) => (files.some((x) => x !== f && x.name === f.name) ? `${f.name} (file ${i + 1})` : f.name);
     if (o.want.trim() && ![32, 40, 64, 128].includes(want.length)) throw new UserError("The code to compare is not complete. It should have 32, 40, 64 or 128 characters.");

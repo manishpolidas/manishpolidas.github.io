@@ -54,6 +54,11 @@ const turned = (q, n) => [0, 1, 2, 3].map((i) => q[(i + 4 - (n % 4)) % 4]), long
 export function findBook(src, quad, rot, found, { flat, find }) {
   const w = src.width, h = src.height, shape = (q) => (long(q[0], q[1], w, h) + long(q[3], q[2], w, h)) / (long(q[0], q[3], w, h) + long(q[1], q[2], w, h)), q = turned(quad, rot), r = shape(q), tries = [];
   const look = (q, k, loose) => { const f = findFold(src, q, flat, loose); tries.push({ pts: [q[0], f.fold[0], q[1], q[2], f.fold[1], q[3]], q, side: k, sure: f.sure, why: f.why }); return f.sure >= 0.5; };
+  /** The fold runs on to the edges of the pages that were found, if it lies well between them. */
+  const onto = (t, q) => {
+    const [a, b] = [t.pts[1], t.pts[4]], cross = (c, d) => { const dx = b[0] - a[0], dy = b[1] - a[1], ex = d[0] - c[0], ey = d[1] - c[1], n = dx * ey - dy * ex; if (abs(n) < 1e-9) return null; const u = ((a[1] - c[1]) * dx - (a[0] - c[0]) * dy) / (ey * dx - ex * dy); return u > 0.3 && u < 0.7 ? [c[0] + u * ex, c[1] + u * ey] : null; }, up = cross(q[0], q[1]), low = cross(q[3], q[2]);
+    if (up && low && shape(q) > 1.02) { t.pts = [q[0], up, q[1], q[2], low, q[3]]; t.q = q; }
+  };
   const done = () => { const t = tries.reduce((a, b) => (b.sure > a.sure ? b : a)); return { pts: t.pts, sure: t.sure, why: t.why, wide: r > 1.02, aside: !!t.side && t.sure >= 0.5 }; };
   if (r > 1.02 && look(q, 0, !found)) return done();
   if (r < 0.98 && !rot && look(turned(q, 1), 1, !found)) return done();
@@ -63,7 +68,7 @@ export function findBook(src, quad, rot, found, { flat, find }) {
     g.fillStyle = g.strokeStyle = `rgb(${rim.map(mid)})`; g.lineWidth = max(W, H) * 0.016; g.beginPath(); quad.forEach((p, i) => g[i ? "lineTo" : "moveTo"](p[0] * W, p[1] * H)); g.closePath(); g.fill(); g.stroke(); const o = find(c); c.width = c.height = 0;
     if (o) for (const n of rot ? [0] : [0, 1]) { const a = turned(quad, rot + n), b = turned(o, rot + n), m = (q) => q.reduce((s, p) => s + p[0] * (a[1][0] - a[0][0]) * w * w + p[1] * (a[1][1] - a[0][1]) * h * h, 0), [l, z] = m(a) < m(b) ? [a, b] : [b, a], tall = long(l[1], l[2], w, h); if (abs(long(z[0], z[3], w, h) / tall - 1) > 0.15 || long(l[1], z[0], w, h) > tall * 0.12 || long(l[2], z[3], w, h) > tall * 0.12) continue; const j = [l[0], z[1], z[2], l[3]]; if (shape(j) > 1.02 && look(j, n)) return done(); }
   }
-  if (found) for (const n of rot ? [0] : [0, 1]) { const a = turned([[0, 0], [1, 0], [1, 1], [0, 1]], rot + n); if (shape(a) > 1.02 && look(a, n, true)) return done(); } // a book that fills the picture
+  if (found) for (const n of rot ? [0] : [0, 1]) { const a = turned([[0, 0], [1, 0], [1, 1], [0, 1]], rot + n); if (shape(a) > 1.02 && look(a, n, true)) { onto(tries.at(-1), turned(quad, rot + n)); return done(); } } // a book that fills the picture
   if (!tries.length) return { pts: null, sure: 0, wide: r > 1.02 }; return done();
 }
 /** The same book the other way up. */

@@ -2,6 +2,7 @@
 // The rules are in apply-rules.js. A size stands there only when the official page or notice gives it. Every line can be changed. Only ticks and changes are kept (pb-apply), never a file.
 // Every list of files also takes the files and leads through every step: apply-path.js.
 // Several applications of one kind stand side by side. pb-apply: {"job": rows, "job~k3f2a1": rows of a second one}. In the rows, k "#" is {name, end: the last date}, k "~" the steps.
+import { dayWay } from "./langs.js";
 import { el, plural, uid } from "./core.js";
 import { toast, dialog, field } from "./ui.js";
 import { button, copy, put } from "./kit.js";
@@ -11,7 +12,7 @@ import { path, pack as packed, unpack } from "./apply-path.js";
 
 const KEY = "pb-apply", KINDS = ["pdf", "jpg", "png"], UP = (t) => t.toUpperCase(), n = (v) => numberOf(v, { cur: "" }) || null;
 const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } };
-const day = (s) => new Date(s + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), OLD = 183 * 864e5;
+const day = (s) => new Date(s + "T12:00").toLocaleDateString(dayWay, { day: "numeric", month: "long", year: "numeric" }), OLD = 183 * 864e5;
 const WAY = ["fit", "limit", "check", "send"], left = (s) => Math.round((Date.parse(s) - Date.parse(new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10))) / 864e5), isDay = (s) => /^\d{4}-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s));
 /** The last date in words, and whether it is soon or over. */
 const when = (s) => { const n = left(s), d = day(s); return [n < 0 ? `The last date was ${d}` : n === 0 ? `Last date is today, ${d}` : n === 1 ? `Last date is tomorrow, ${d}` : `Last date ${d}, in ${n} days`, n < 8]; };
@@ -76,8 +77,8 @@ async function mount(root) {
   let sum, acts, top, miss;
   function card(r) {
     const box = el("li", { "data-k": r.k }), t = el("input", { type: "checkbox", checked: !!r.have, onchange: () => { r.have = t.checked; box.classList.toggle("on", r.have); keep(); foot(); } }), nm = el("b"), sp = el("span.ap-s"), body = el("div.ap-e", { id: "ap-" + r.k });
-    const say = () => { nm.textContent = r.name.trim() || "New paper"; sp.textContent = r.take || (r.own && !r.name.trim()) ? "" : kb(r) || px(r) ? spec(r) : `${UP(r.type)}, size not set. Read it on the form.`; sp.classList.toggle("no", !r.take && !n(r.max) && !F.steps); }; say();
-    const set = (k) => (e) => { r[k] = e.target.value; r.ed = true; const i = e.target; if (/^(min|max|w|h)$/.test(k)) i.setAttribute("aria-invalid", String(!!i.value.trim() && !n(i.value))); say(); keep(); if (r.did?.limit && k !== "name") { delete r.did.limit; keep(); } foot(); };
+    const say = () => { nm.textContent = r.name.trim() || "New paper"; sp.textContent = r.take || (r.own && !r.name.trim()) ? "" : kb(r) || px(r) ? spec(r) : `${UP(r.type)}, size not set. Read it on the form.`; sp.classList.toggle("no", !r.take && !n(r.max) && !F.steps); if (!r.take && n(r.min) && n(r.max) && n(r.min) > n(r.max)) { sp.textContent += ". The smallest size is above the largest. Look at the form once more."; sp.classList.add("no"); } }; say();
+    const set = (k) => (e) => { r[k] = e.target.value; r.ed = true; const i = e.target; if (/^(min|max|w|h)$/.test(k)) i.setAttribute("aria-invalid", String(!!i.value.trim() && !n(i.value))); say(); keep(); if (r.did?.limit && k !== "name") { delete r.did.limit; keep(); } box.querySelectorAll(".ap-m").forEach((m) => m.again?.()); foot(); };
     const num = (k, name, ph) => { const id = `ap-${r.k}-${k}`; return el("div.ap-f", {}, el("label", { for: id }, name), el("input", { id, type: "text", inputmode: "decimal", autocomplete: "off", value: String(r[k]), placeholder: ph || "", oninput: set(k) })); }, sel = (k, name, l) => { const id = `ap-${r.k}-${k}`; return el("div.ap-f", {}, el("label", { for: id }, name), el("select", { id, onchange: (e) => { set(k)(e); if (k === "type") pxs.hidden = r.type === "pdf"; } }, l.map(([v, s]) => el("option", { value: v, selected: v === r[k] }, s)))); };
     const pxs = el("div.ap-r", { hidden: r.type === "pdf" }, num("w", "Width in pixels", "If given"), num("h", "Height in pixels", "If given"));
     const edit = !r.take && el("button.lnk", { type: "button", "aria-expanded": String(wide === r), "aria-controls": body.id, "aria-label": `Change size, ${label(r)}`, onclick: () => { wide = wide === r ? null : r; body.hidden = wide !== r; edit.setAttribute("aria-expanded", String(!body.hidden)); edit.textContent = body.hidden ? "Change size" : "Done"; if (!body.hidden) body.querySelector("input").focus(); } }, wide === r ? "Done" : "Change size");

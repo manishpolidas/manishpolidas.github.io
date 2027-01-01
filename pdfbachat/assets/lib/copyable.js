@@ -121,7 +121,7 @@ function linesOf(its) {
   for (const l of ls) if (count(l.s, RTL) > letters(l.s) / 2) { const q = [...l.its].sort((a, b) => b.x - a.x), o = []; let k = 0; while (k < q.length) { let e = k; if (!q[k].s.match(RTL) && q[k].s.trim()) while (q[e + 1] && !q[e + 1].s.match(RTL)) e++; while (e > k && !q[e].s.trim()) e--; o.push(...q.slice(k, e + 1).reverse()); k = e + 1; } l.its = o; l.s = o.map((x) => x.s).join(""); }
   return ls;
 }
-const RTL = /[\u0590-\u08FF\uFB1D-\uFEFC]/g;
+const RTL = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/g;
 /** Loose dots and strokes that belong to a joined letter, whose real text is noted beside it. */
 async function noted(pg) {
   const t = await pg.getTextContent({ includeMarkedContent: true }), st = [], on = new Set(), off = new Set();

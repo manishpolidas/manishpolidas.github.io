@@ -239,13 +239,13 @@ const finger = () => matchMedia("(pointer:coarse)").matches, said = (t) => (fing
 const today = (f) => { const d = new Date(), p = (n) => String(n).padStart(2, "0"), M = d.toLocaleString("en-GB", { month: "long" }); return { dmy: `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`, dash: `${p(d.getDate())}-${p(d.getMonth() + 1)}-${d.getFullYear()}`, mon: `${d.getDate()} ${d.toLocaleString("en-US", { month: "short" })} ${d.getFullYear()}`, long: `${d.getDate()} ${M} ${d.getFullYear()}`, iso: `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`, mdy: `${p(d.getMonth() + 1)}/${p(d.getDate())}/${d.getFullYear()}` }[f]; };
 const TOOLS = {
   select: { name: "Select", hint: "Click something you added to move, resize or change it. Drag an empty part to scroll." },
-  edittext: { name: "Edit text", stay: true, hint: "Click a line of the page to replace it. The old words are covered, but stay underneath in the file. To remove them for good, use Redact." },
+  edittext: { name: "Edit text", stay: true, hint: "Click a line of the page to replace it. The old words are covered, but stay underneath in the file. To remove them for good, use Redact PDF." },
   text: { name: "Add text", how: "click", hint: "Click where the text should start." },
   image: { name: "Picture", how: "now" }, sign: { name: "Signature", how: "now" }, initials: { name: "Initials", how: "now" },
   date: { name: "Date", how: "click", hint: "Click where the date goes." },
   tick: { name: "Tick", how: "click", stay: true, hint: "Click each box to tick." }, cross: { name: "Cross", how: "click", stay: true, hint: "Click each box to cross." }, dot: { name: "Dot", how: "click", stay: true, hint: "Click each circle to fill." },
   stamp: { name: "Stamp", how: "click", hint: "Choose the words, then click the page." },
-  whiteout: { name: "Whiteout", how: "drag", stay: true, hint: "Drag over what should be covered. It is hidden, not removed: anyone can still copy it from the file. To remove it, use Redact." },
+  whiteout: { name: "Whiteout", how: "drag", stay: true, hint: "Drag over what should be covered. It is hidden, not removed: anyone can still copy it from the file. To remove it, use Redact PDF." },
   rect: { name: "Rectangle", how: "drag", hint: "Drag on the page, or tap for a small one. Hold Shift for a square." }, ellipse: { name: "Ellipse", how: "drag", hint: "Drag on the page, or tap for a small one. Hold Shift for a circle." },
   line: { name: "Line", how: "line", hint: "Drag from one end to the other, or tap for a short one. Hold Shift to keep it straight." }, arrow: { name: "Arrow", how: "line", hint: "Drag towards what the arrow points at, or tap for a short one." },
   pen: { name: "Pen", how: "pen", stay: true, hint: "Draw on the page." },
@@ -292,6 +292,8 @@ export function editor(v, cfg) {
   ed.del = (id = held()?.id) => { if (!id) return; ed.objs = ed.objs.filter((o) => o.id !== id); if (ed.sel === id) ed.sel = null; draw(); ed.commit(); panel(); };
   ed.pick = (id) => { if (ed.sel === id && !loose) return; loose = null; ed.sel = id; frame(); panel(); };
   const travel = (d) => { stopEdit(); if (!hist[hi + d]) return; hi += d; ed.objs = hist[hi]; if (!get()) ed.sel = null; draw(); bar(); panel(); fires.forEach((f) => f()); };
+  /** Takes back what was only just put down, as if it had never been there. */
+  ed.never = (id) => { if (hi > 0 && !hist[hi - 1].some((o) => o.id === id) && hist[hi].some((o) => o.id === id)) { hist.length = hi; hi--; } ed.del(id); };
   ed.undo = () => travel(-1); ed.redo = () => travel(1);
   const nameOf = (o) => o.nm || types[o.t]?.name || NAMES[o.t] || "Object";
   const spot = (o, dx = 0, dy = 0, p = v.pages[o.p]) => ({ x: clamp(o.x + dx, -o.w * 0.6, p.w - o.w * 0.4), y: clamp(o.y + dy, -o.h * 0.6, p.h - o.h * 0.4) });
@@ -637,14 +639,14 @@ export function editor(v, cfg) {
   async function askNote(id) {
     const o = get(id), t = el("textarea", { rows: "5", "aria-label": "Note" }), by = el("input", { type: "text", maxlength: "80", autocomplete: "off", dir: "auto" }); t.value = o.text; by.value = o.text ? o.by || "" : byName(); setTimeout(() => t.focus());
     const s = await dialog("Note", el("div.nt-w", {}, t, field("Your name (goes into the file)", by, "Leave it empty if you like. It is remembered until you close this tab.")), calm([{ label: "Save", value: () => t.value.trim() }, { label: "Cancel", ghost: true, value: () => null }]));
-    if (s == null ? !o.text : !s) return ed.del(id); if (s != null) { const n = by.value.trim(); byName(n); ed.put(id, { text: s, by: n || null }); ed.commit(); panel(); }
+    if (s == null ? !o.text : !s) return o.text ? ed.del(id) : ed.never(id); if (s != null) { const n = by.value.trim(); byName(n); ed.put(id, { text: s, by: n || null }); ed.commit(); panel(); }
   }
   async function askLink(id) {
     const o = get(id), u = el("input", { type: "text", inputmode: "url", placeholder: "https://", value: o.url || "", autocomplete: "off" }), g = el("input", { type: "number", min: "1", max: String(v.n), value: o.page ? String(o.page) : "" }), bad = el("p.bad", { hidden: true, role: "alert" });
     const r = await dialog("Where should this link go?", el("div", {}, field("Web address, email or phone", u), v.n > 1 && field("Or a page in this file", g), bad), calm([{ label: "Save", value: () => {
       const s = u.value.trim(), n = +g.value; if (g.value && !s) { if (n >= 1 && n <= v.n) return { url: "", page: n }; bad.textContent = `This file has ${plural(v.n, "page")}.`; bad.hidden = false; return false; }
       const x = /^(https?:\/\/|mailto:|tel:)\S+$/i.test(s) ? s : /^\S+@\S+\.\S+$/.test(s) ? "mailto:" + s : /^\+?[\d ()-]{7,}$/.test(s) ? "tel:" + s.replace(/[^\d+]/g, "") : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(s) ? "https://" + s : ""; if (x) return { url: x, page: null }; bad.textContent = "Type a web address such as example.com."; bad.hidden = false; return false; } }, { label: "Cancel", ghost: true, value: () => null }]));
-    if (!r) { if (!o.url && !o.page) ed.del(id); return; } ed.put(id, r); ed.commit(); panel();
+    if (!r) { if (!o.url && !o.page) ed.never(id); return; } ed.put(id, r); ed.commit(); panel();
   }
 
   /* pictures and signatures */
@@ -792,7 +794,7 @@ async function signDialog(kind, last, onforget) {
   const cv = el("canvas.sg", { "aria-label": `Draw your ${what} here`, role: "img" }), bad = el("p.bad", { hidden: true, role: "alert" }), W = () => cv.clientWidth || 480;
   const redraw = () => { const k = Math.min(3, devicePixelRatio || 1), w = W(), h = cv.clientHeight || 180; if (cv.width !== Math.round(w * k)) { cv.width = Math.round(w * k); cv.height = Math.round(h * k); } const g = cv.getContext("2d"); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); g.fillStyle = "#b9b1a4"; g.fillRect(20, h * 0.76, w - 40, 1); g.fillStyle = col.value; for (const s of strokes) g.fill(new Path2D(penOutline(s, 3.6))); };
   const pt = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, p: e.pointerType === "pen" ? e.pressure : 0, t: e.timeStamp }; };
-  cv.onpointerdown = (e) => { e.preventDefault(); cv.setPointerCapture(e.pointerId); cur = [pt(e)]; strokes.push(cur); redraw(); }; cv.onpointermove = (e) => { if (!cur) return; for (const c of e.getCoalescedEvents?.() || [e]) cur.push(pt(c)); redraw(); }; cv.onpointerup = cv.onpointercancel = () => (cur = null);
+  cv.onpointerdown = (e) => { e.preventDefault(); cv.setPointerCapture(e.pointerId); bad.hidden = true; cur = [pt(e)]; strokes.push(cur); redraw(); }; cv.onpointermove = (e) => { if (!cur) return; for (const c of e.getCoalescedEvents?.() || [e]) cur.push(pt(c)); redraw(); }; cv.onpointerup = cv.onpointercancel = () => (cur = null);
   const name = el("input", { type: "text", placeholder: kind === "sign" ? "Your name" : "Your initials", "aria-label": kind === "sign" ? "Your name" : "Your initials", maxlength: "60", autocomplete: "off" }), looks = el("div.lks", { role: "radiogroup", "aria-label": "Style", onkeydown: (e) => { const i = arrowTo(e, picked, fonts.length); if (i >= 0) looks.children[i].click(); } }), fonts = scripts();
   const paint = () => looks.replaceChildren(...fonts.map(([i, f], n) => el("button", { type: "button", role: "radio", "aria-checked": String(n === picked), tabindex: n === picked ? "0" : "-1", style: { font: `${i}30px ${f}`, color: col.value }, onclick: () => { picked = n; paint(); looks.children[n].focus(); } }, name.value || (kind === "sign" ? "Your name" : "AB")))); name.oninput = paint;
   const up = el("input", { type: "file", accept: "image/*", "aria-label": "Picture of your signature" }), clean = el("input", { type: "range", min: "0", max: "100", value: "35", "aria-label": "Background removal" }), prev = el("div.pv", {}, el("span.small", {}, "Sign on white paper and take a picture of it.")); let src = null;
@@ -836,8 +838,8 @@ export async function burn(bytes, objs, assets, progress) {
       const gs = (op, blend) => { if ((op ?? 1) >= 1 && !blend) return []; return [P.setGraphicsState(page.node.newExtGState("GS", ctx.obj({ Type: "ExtGState", ca: op ?? 1, CA: op ?? 1, ...(blend && { BM: "Multiply" }) })))]; };
       const onPage = (x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]], rect = (o) => { const [a, b] = onPage(o.x, H - o.y - o.h), [c, d] = onPage(o.x + o.w, H - o.y); return [Math.min(a, c), Math.min(b, d), Math.max(a, c), Math.max(b, d)]; };
       for (const o of [...list].sort((a, b) => (a.k === "hl") - (b.k === "hl"))) {
-        if (o.t === "link") { annots.push(o.url ? { Type: "Annot", Subtype: "Link", Rect: rect(o), Border: [0, 0, 0], F: 4, A: { Type: "Action", S: "URI", URI: P.PDFString.of(encodeURI(decodeURISafe(o.url)).replace(/[()\\]/g, (c) => "%" + c.charCodeAt(0).toString(16))) } } : { Type: "Annot", Subtype: "Link", Rect: rect(o), Border: [0, 0, 0], F: 4, Dest: [pgs[o.page - 1].ref, "Fit"] }); continue; }
-        if (o.t === "note") { annots.push({ Type: "Annot", Subtype: "Text", Rect: rect(o), Contents: P.PDFHexString.fromText(o.text), ...(o.by && { T: P.PDFHexString.fromText(o.by) }), Name: "Comment", C: rgbOf(o.stroke), F: 28, Open: false, M: P.PDFString.fromDate(new Date()), NM: P.PDFString.of("pb-" + o.id) }); continue; }
+        if (o.t === "link") { if (o.url || pgs[o.page - 1]) annots.push(o.url ? { Type: "Annot", Subtype: "Link", Rect: rect(o), Border: [0, 0, 0], F: 4, A: { Type: "Action", S: "URI", URI: P.PDFString.of(encodeURI(decodeURISafe(o.url)).replace(/[()\\]/g, (c) => "%" + c.charCodeAt(0).toString(16))) } } : { Type: "Annot", Subtype: "Link", Rect: rect(o), Border: [0, 0, 0], F: 4, Dest: [pgs[o.page - 1].ref, "Fit"] }); continue; }
+        if (o.t === "note") { if (o.text) annots.push({ Type: "Annot", Subtype: "Text", Rect: rect(o), Contents: P.PDFHexString.fromText(o.text), ...(o.by && { T: P.PDFHexString.fromText(o.by) }), Name: "Comment", C: rgbOf(o.stroke), F: 28, Open: false, M: P.PDFString.fromDate(new Date()), NM: P.PDFString.of("pb-" + o.id) }); continue; }
         if (o.t === "flag") { annots.push(await flags.flagAnnot(doc, o, rect(o), m)); continue; }
         if (o.cov) page.pushOperators(P.pushGraphicsState(), P.setFillingRgbColor(...rgbOf(o.cov.c)), P.rectangle(o.cov.x, H - o.cov.y - o.cov.h, o.cov.w, o.cov.h), P.fill(), ...(o.cov.l || []).flatMap((l) => [P.setFillingRgbColor(...rgbOf(l.c)), P.rectangle(l.x, H - l.y - l.h, l.w, l.h), P.fill()]), P.popGraphicsState());
         const a = (-(o.r || 0) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), X = o.x + o.w / 2, Y = H - o.y - o.h / 2;
@@ -919,7 +921,7 @@ const tool = (first, title, action, tail, note, extra = {}) => ({ mount(root, t)
   return { take };
 } });
 export default {
-  "edit-pdf": tool(["edittext", "text", "details", "image", "sign", "whiteout", "hl", "pen"], "Edit the pages", "Make edited PDF", "edited", "Edited lines and whiteout cover the old words. They do not remove them from the file. If something must be gone for good, use Redact.", { blank: true, details: true, first: "Choose Edit text to change words that are printed, or Add text to write new ones." }),
+  "edit-pdf": tool(["edittext", "text", "details", "image", "sign", "whiteout", "hl", "pen"], "Edit the pages", "Make edited PDF", "edited", "Edited lines and whiteout cover the old words. They do not remove them from the file. If something must be gone for good, use Redact PDF.", { blank: true, details: true, first: "Choose Edit text to change words that are printed, or Add text to write new ones." }),
   "sign-pdf": tool(["sign", "initials", "date", "text", "tick", "stamp"], "Place your signature", "Make signed PDF", "signed", "This is a drawn e-signature, the kind used on everyday forms and letters. It is not a certificate-based digital signature (such as a DSC in India or a qualified signature in the EU), and it does not lock the file.", { places: true, lead: "sign", first: "Click Signature to draw, type or add yours. Then show where it goes." }),
   "annotate-pdf": tool(["hl", "flag", "ul", "st", "note", "pen", "text", "arrow", "rect", "ellipse"], "Mark up the pages", "Make annotated PDF", "annotated", "Notes and “Sign here” marks are saved as real PDF comments. Everything else becomes part of the page.", { start: "hl" }),
 };

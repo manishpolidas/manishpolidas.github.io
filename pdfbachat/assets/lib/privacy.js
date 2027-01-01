@@ -3,6 +3,8 @@ import { L, el, openJs, openLib, out, stem, plural, size, uid } from "./core.js"
 import { BASE, shell, button, tool, wordBoxes, job, meter, plainText, showPage, put, viewRect, reader, ocrNote } from "./kit.js";
 import { handTo, saveAs, toast } from "./ui.js";
 
+/** What stands before a value, such as "Page 3: ", may be read. */
+const LABEL = /^((?:Version \d+, )?[Pp]age [\d, ]+: |By |Created |Changed |[\w ]{2,30}: )([\s\S]+)$/;
 export const mask = (s) => String(s).replace(/\S+/g, (s) => ((w) => w.length < 4 ? "•".repeat(w.length) : w[0] + "•".repeat(Math.min(12, w.length - (w.length > 7 ? 2 : 1))) + (w.length > 7 ? w[w.length - 1] : ""))([...s]));
 /** Text shown masked, with a button that shows it. */
 export function secret(s) {
@@ -214,7 +216,7 @@ const linkList = (f) => el("p", {}, button("See every link and where it leads", 
 const scanner = { mount(root) {
   const res = el("div.plate.out", { hidden: true });
   const FIX = { "redact-pdf": "Open Redact", "sanitize-pdf": "Remove it", "flatten-pdf": "Flatten the file" };
-  const val = (v, x) => { if (/^(Dates|Software used|Links to websites)$/.test(x.title)) return el("li", {}, v); const m = v.match(/^((?:Version \d+, )?[Pp]age [\d, ]+: |By |Created |Changed |[\w ]{2,30}: )([\s\S]+)$/); return el("li", {}, m ? m[1] : "", secret(m ? m[2] : v)); };
+  const val = (v, x) => { if (/^(Dates|Software used|Links to websites)$/.test(x.title)) return el("li", {}, v); const m = v.match(LABEL); return el("li", {}, m ? m[1] : "", secret(m ? m[2] : v)); };
   const rd = reader((x, o, p) => { res.hidden = true; return scanPrivacy(x, p, o); });
   const sh = shell(root, { onfile: (x) => rd.open(x) });
   rd.done = (f, r) => {
@@ -224,7 +226,7 @@ const scanner = { mount(root) {
       el("p", {}, r.found.length ? `${plural(r.found.length, "thing")} to know before you share this file: ${n("high")} serious, ${n("medium")} moderate, ${n("low")} minor.` : "Nothing was found."),
       r.note && el("p.note", {}, r.note),
       el("ul.pvlist", {}, r.found.map((x) => el("li." + x.level, {}, el("div", {}, el("em", {}, { high: "Serious", medium: "Moderate", low: "Minor" }[x.level]), el("h3", {}, x.title), x.fix ? tool(x.fix, FIX[x.fix]) : ""), el("p", {}, x.why), x.vals.length ? el("details", { open: x.vals.length < 4 }, el("summary", {}, plural(x.vals.length, "detail")), el("ul", {}, x.vals.slice(0, 100).map((v) => val(v, x)))) : "", x.title === "Links to websites" && linkList(f)))),
-      r.found.length ? fixes() : "", el("p.acts", {}, button("Save this list", () => saveAs(out(stem(f.name) + "-privacy.txt", [`Privacy scan of ${f.name}`, `${r.level} risk, score ${r.score} of 100`, "", ...r.found.flatMap((x) => [`[${{ high: "Serious", medium: "Moderate", low: "Minor" }[x.level]}] ${x.title}`, x.why, ...x.vals.slice(0, 100).map((v) => "  - " + mask(v)), ""])].join("\n"))))),
+      r.found.length ? fixes() : "", el("p.acts", {}, button("Save this list", () => saveAs(out(stem(f.name) + "-privacy.txt", [`Privacy scan of ${f.name}`, `${r.level} risk, score ${r.score} of 100`, "", ...r.found.flatMap((x) => [`[${{ high: "Serious", medium: "Moderate", low: "Minor" }[x.level]}] ${x.title}`, x.why, ...x.vals.slice(0, 100).map((v) => { const m = /^(Dates|Software used|Links to websites)$/.test(x.title) ? [0, v, ""] : v.match(LABEL); return "  - " + (m ? m[1] + mask(m[2]) : mask(v)); }), ""])].join("\n"))))),
       el("p.small", {}, "Values are masked here and in the saved list. The score adds up what was found. It is a guide, not a guarantee that nothing else is in the file."));
     res.hidden = false;
   };

@@ -7,7 +7,7 @@ const PX = 0.75, EPS = 0.6, FLIP = { "(": ")", ")": "(", "[": "]", "]": "[", "{"
 const f2 = (v) => String(Math.round(v * 100) / 100), f4 = (v) => String(Math.round(v * 1e4) / 1e4);
 export const DOC_CSS = `body{font:11pt/1.45 ${FAM.sans[4]};color:#111}h1,h2,h3,h4,h5,h6{line-height:1.2;margin:1.1em 0 .4em}h1{font-size:22pt}h2{font-size:16pt}h3{font-size:13pt}h4,h5,h6{font-size:11pt}
 p,ul,ol,dl,blockquote,pre,table,figure{margin:0 0 .75em}ul,ol{padding-left:1.8em}li{margin:.15em 0}li>ul,li>ol{margin:0}a{color:#0b4fa8}img{height:auto}
-table{border-collapse:collapse;max-width:100%}td,th{border:1px solid #999;padding:4px 7px;vertical-align:top;overflow-wrap:anywhere;text-align:start}th{background:#f0eee8;font-weight:bold}
+table{border-collapse:collapse;max-width:100%}td,th{border:1px solid #999;padding:4px 7px;vertical-align:top;overflow-wrap:anywhere;text-align:start}:is(td,th)[align=right]{text-align:right}:is(td,th)[align=center]{text-align:center}:is(td,th)[align=left]{text-align:left}th{background:#f0eee8;font-weight:bold}
 td>p:last-child,th>p:last-child,li>p:last-child,blockquote>:last-child{margin-bottom:0}blockquote{border-left:3px solid #bbb;padding-left:12px;margin-left:0;margin-right:0;color:#444}
 code,pre,kbd,samp{font-family:${FAM.mono[4]};font-size:.9em}pre{background:#f5f4f0;border:1px solid #ddd;padding:9px 11px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:1em}code{overflow-wrap:anywhere}:not(pre)>code{background:#f3f1ec;padding:1px 3px}hr{border:0;border-top:1px solid #999;margin:1.2em 0}`;
 
@@ -67,7 +67,7 @@ export function embedCanvas(doc, P, c, g = c.getContext("2d")) {
   for (let i = 0, j = 0, k = 0; i < d.length; i += 4, j += 3, k++) {
     const a = (al[k] = d[i + 3]); if (a < 255) clear = true; if (!a) continue;
     rgb[j] = d[i]; rgb[j + 1] = d[i + 1]; rgb[j + 2] = d[i + 2];
-    if (a > 200) { if (r0 < 0) { r0 = d[i]; g0 = d[i + 1]; b0 = d[i + 2]; } else if (Math.abs(d[i] - r0) + Math.abs(d[i + 1] - g0) + Math.abs(d[i + 2] - b0) > 12) mono = false; }
+    if (a > 23) { if (r0 < 0) { r0 = d[i]; g0 = d[i + 1]; b0 = d[i + 2]; } else if (Math.abs(d[i] - r0) + Math.abs(d[i + 1] - g0) + Math.abs(d[i + 2] - b0) > 12 + 900 / a) mono = false; }
   }
   if (mono && r0 >= 0 && clear) for (let j = 0; j < rgb.length; j += 3) { rgb[j] = r0; rgb[j + 1] = g0; rgb[j + 2] = b0; }
   let gray = true, bw = !clear; for (let i = 0; i < rgb.length; i += 3) { const v = rgb[i]; if (v !== rgb[i + 1] || v !== rgb[i + 2]) { gray = false; break; } if (v && v !== 255) bw = false; }
@@ -296,7 +296,7 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
   function styleOf(cs) {
     const b = +cs.fontWeight >= 600, i = cs.fontStyle !== "normal", size = parseFloat(cs.fontSize), css = `${i ? "italic " : ""}${cs.fontWeight} ${size}px ${cs.fontFamily}`;
     let a = asc.get(css); if (a == null) asc.set(css, (a = ascent(g, css)));
-    return { font: K.fonts[family(cs.fontFamily) + ((b ? 1 : 0) + (i ? 2 : 0))], size, css, asc: a, col: color(cs.color), cs: cs.color, tt: cs.textTransform, ls: parseFloat(cs.letterSpacing) || 0, rtl: (res.rtl ??= hasRtl(body.textContent)) };
+    return { font: K.fonts[family(cs.fontFamily) + ((b ? 1 : 0) + (i ? 2 : 0))], size, css, asc: a, col: color(cs.color), cs: cs.color, ta: cs.textAlign, tt: cs.textTransform, ls: parseFloat(cs.letterSpacing) || 0, rtl: (res.rtl ??= hasRtl(body.textContent)) };
   }
   const deco = (c, o) => { const was = who; who = { art: true }; for (const d of c.deco) for (const [k, at] of [["underline", 0.11], ["line-through", -0.28], ["overline", -0.85]]) if (d.l.includes(k)) { const w = Math.max(0.6, o.st.size * 0.055), y = o.y + o.st.size * at; line(c, o.x, y, o.x2, y, w, d.c, "solid"); } who = was; };
   function flush() { if (run) { if (run.c.deco.length) deco(run.c, run); run = null; } }
@@ -305,11 +305,11 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
     flush();
     const words = [{ s, x, w, pg: c.pg }]; run = { st, c, x, x2: x + w, y, words };
     atom(top, bot);
-    run.op = push(c, { a: top, b: bot, x0: x, x1: x + w, al: st.col[3], c: true, text: true, tot: c.pg === "2" && !c.grp, y, from: here, font: st.font, d: (oy) => textOp(st, words, x, y - oy) });
+    run.op = push(c, { a: top, b: bot, x0: x, x1: x + w, al: st.col[3], c: true, text: true, tot: c.pg === "2" && !c.grp, y, from: here, font: st.font, ta: st.ta, size: st.size, ...((c.pg === "1" || c.pg === "2") && { grow: () => words.reduce((a, w) => a + advOf(st, numOf(w).trimEnd()) - advOf(st, w.s.trimEnd()), 0) }), d: (oy) => textOp(st, words, x, y - oy) });
   }
+  const advOf = (st, s) => { const F = st.font; let t = 0; for (const ch of s) { let w = F.w.get(ch); if (w == null) F.w.set(ch, (w = F.f.widthOfTextAtSize(ch, 1000) / 1000)); t += w * st.size + st.ls; } return t; }, numOf = (w) => (w.pg === "1" ? K.page : w.pg === "2" ? (K.total ?? "") : K.pageOf?.(w.pg.slice(1)) ?? "") + (w.s.endsWith(" ") ? " " : "");
   function textOp(st, words, x0, y) {
-    const F = st.font, adv = (s) => { let t = 0; for (const ch of s) { let w = F.w.get(ch); if (w == null) F.w.set(ch, (w = F.f.widthOfTextAtSize(ch, 1000) / 1000)); t += w * st.size + st.ls; } return t; };
-    const num = (w) => (w.pg === "1" ? K.page : w.pg === "2" ? (K.total ?? "") : K.pageOf?.(w.pg.slice(1)) ?? "") + (w.s.endsWith(" ") ? " " : "");
+    const F = st.font, adv = (s) => advOf(st, s), num = numOf;
     let nat = 0, real = 0; for (const w of words) { w.n = adv(w.s.trimEnd()); nat += w.n; real += w.w; }
     const r = nat ? real / nat : 1, th = Math.abs(r - 1) < 0.02 ? 1 : Math.min(2, Math.max(0.5, r));
     let pos = 0, s = "", buf = "";
@@ -319,13 +319,13 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
       buf += str; pos += adv(str) * th;
     }
     if (buf) s += F.f.encodeText(buf).toString();
-    return `BT /${F.name} ${f2(st.size)} Tf ${rgb(st.col, "rg")}${th !== 1 ? f2(th * 100) + " Tz " : ""}${st.ls ? f2(st.ls) + " Tc " : ""}1 0 0 -1 ${f2(x0)} ${f2(y)} Tm [${s}] TJ ${th !== 1 ? "100 Tz " : ""}${st.ls ? "0 Tc " : ""}ET\n`;
+    return `BT /${F.name} ${f2(st.size)} Tf ${rgb(st.col, "rg")}${th !== 1 ? f2(th * 100) + " Tz " : ""}${st.ls ? f2(st.ls) + " Tc " : ""}1 0 0 -1 ${f2(x0 + (K.dx || 0))} ${f2(y)} Tm [${s}] TJ ${th !== 1 ? "100 Tz " : ""}${st.ls ? "0 Tc " : ""}ET\n`;
   }
   /** Letters the built-in fonts lack: a picture, and the same words over it unseen. */
   function textPic(c, st, s, x, y, w, top, bot) {
     const key = `t|${s}|${st.css}|${st.cs}|${st.ls}`, z = st.size; atom(top, bot); flush();
     if (!res.pics.has(key)) res.pics.set(key, { text: s, st });
-    push(c, { a: top, b: bot, x0: x, x1: x + w, pic: key, c: true, text: true, y, from: here, words: s, em: z, d(oy) { const p = K.pics.get(key); if (!p) return ""; return `q ${f2(p.w)} 0 0 ${f2(-p.h)} ${f2(x - p.dx)} ${f2(y - p.dy + p.h - oy)} cm /${p.name} Do Q\n`; } });
+    push(c, { a: top, b: bot, x0: x, x1: x + w, pic: key, c: true, text: true, y, from: here, words: s, em: z, ta: st.ta, size: z, d(oy) { const p = K.pics.get(key); if (!p) return ""; return `q ${f2(p.w)} 0 0 ${f2(-p.h)} ${f2(x - p.dx + (K.dx || 0))} ${f2(y - p.dy + p.h - oy)} cm /${p.name} Do Q\n`; } });
     for (const d of c.deco) deco(c, { st, y, x, x2: x + w });
   }
   /** Signs in a line of Arabic or Hebrew. Each is put where the browser put it, and a bracket is turned round when the line runs to the left there. */
@@ -718,13 +718,21 @@ function resources(P, ctx, used, into = ctx.obj({})) {
   put("Font", used.F); put("XObject", used.X); put("ExtGState", [...used.A].map((a) => ["A" + a, ctx.obj({ ca: a / 100, CA: a / 100 })]));
   return into;
 }
+/** A header is laid out with one figure for the page number. Where there are two or three, the words behind it move on, and a line in the middle or on the right starts earlier. -> how far each drawing moves */
+function moved(ops) {
+  const res = new Map(), rows = new Map(); if (!ops.some((o) => o.grow)) return res; for (const o of ops) if (o.text) { const k = Math.round(o.y); (rows.get(k) || rows.set(k, []).get(k)).push(o); }
+  for (const row of rows.values()) {
+    const parts = []; for (const o of row.sort((a, b) => a.x0 - b.x0)) { const p = parts.at(-1), q = p?.at(-1); if (q && q.ta === o.ta && o.x0 - q.x1 < o.size * 2) p.push(o); else parts.push([o]); }
+    for (const p of parts) { const all = p.reduce((a, o) => a + (o.grow?.() || 0), 0); if (!all) continue; let at = p[0].ta === "center" ? -all / 2 : /right|end/.test(p[0].ta) ? -all : 0; for (const o of p) { res.set(o, at); at += o.grow?.() || 0; } }
+  } return res;
+}
 /** Draw the headers and footers, now that the number of pages is known. */
 export async function finish(doc) {
   const K = await kit(doc), { P } = K, ctx = doc.context; K.total = doc.getPageCount();
   for (const f of Object.values(K.fonts)) f.f ||= await f.get();
   for (const { page, b, n, PH } of K.later.splice(0)) {
     const used = fresh(), note = noter(K, used); K.page = n;
-    const mine = noteOf(page), art = mine?.t, draw = (o) => { note(o); const s = wrap(o, b.oy || 0); return art && b.k ? (o.mark || DECOR) + s + "EMC\n" : s; };
+    const mine = noteOf(page), art = mine?.t, dx = b.k ? null : moved(b.r.ops), draw = (o) => { note(o); K.dx = dx?.get(o) || 0; const s = wrap(o, b.oy || 0); K.dx = 0; return art && b.k ? (o.mark || DECOR) + s + "EMC\n" : s; };
     const s = (art && !b.k ? "/Artifact <</Type /Pagination>> BDC\n" : "") + `q ${f4(b.k || PX)} 0 0 ${f4(-(b.k || PX))} ${f2(b.x)} ${f2(PH - b.y)} cm\n` + b.r.ops.map(draw).join("") + "Q\n" + (art && !b.k ? "EMC\n" : ""), C = P.PDFName.of("Contents");
     resources(P, ctx, used, page.node.lookup(P.PDFName.of("Resources")));
     const was = page.node.get(C), arr = was instanceof P.PDFArray ? was.asArray() : [was], more = ctx.register(ctx.flateStream(s)); page.node.set(C, ctx.obj([...arr, more])); mine?.own?.add(more.tag);

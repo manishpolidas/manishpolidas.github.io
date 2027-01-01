@@ -117,7 +117,8 @@ export function el(tag, at = {}, ...kids) {
   return n;
 }
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-export const size = (n) => (n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(n < 10240 ? 1 : 0) + " KB" : (n / 1048576).toFixed(n < 104857600 ? 2 : 0) + " MB");
+/** 1 KB is 1,000 bytes, as in the limits of forms and as phones and Macs count. */
+export const size = (n) => (n < 1000 ? n + " B" : n < 999500 ? (n / 1e3).toFixed(n < 9950 ? 1 : 0) + " KB" : (n / 1e6).toFixed(n < 99.5e6 ? 2 : 0) + " MB");
 const stems = new Set();
 export const stem = (n) => { const s = n.replace(/\.[^.]+$/, "") || "file"; stems.add(s); return s; };
 /** The name of a file that is made again from a result counts on, "a-signed-2.pdf", in place of "a-signed-signed.pdf". Only words that a tool puts after the person's own name count, so "john-john" stays. */
@@ -369,13 +370,15 @@ export function canvasOf(im, w = im.naturalWidth || im.width, h = im.naturalHeig
 }
 
 /* ---------- Drawing on pages ---------- */
+/** A few large drawings count in more than 1/72 inch. What is seen is that much bigger than what the page says. */
+export const unitOf = (page) => { try { const k = [...page.node.keys()].find((x) => x.asString() === "/UserUnit"), v = k && page.node.lookup(k)?.asNumber?.(); return v > 0 ? v : 1; } catch { return 1; } };
 /** Draw in the space the reader sees (origin bottom left), whatever /Rotate and the crop box say. */
 export async function visual(page, fn, { under = false } = {}) {
   const P = await L.lib();
   const box = page.getCropBox(), R = ((page.getRotation().angle % 360) + 360) % 360;
   const { width: W, height: H, x, y } = box;
-  const m = R === 90 ? [0, 1, -1, 0, x + W, y] : R === 180 ? [-1, 0, 0, -1, x + W, y + H] : R === 270 ? [0, -1, 1, 0, x, y + H] : [1, 0, 0, 1, x, y];
-  const w = R % 180 ? H : W, h = R % 180 ? W : H;
+  const u = unitOf(page), m = (R === 90 ? [0, 1, -1, 0, x + W, y] : R === 180 ? [-1, 0, 0, -1, x + W, y + H] : R === 270 ? [0, -1, 1, 0, x, y + H] : [1, 0, 0, 1, x, y]).map((v, i) => (i < 4 ? v / u : v));
+  const w = (R % 180 ? H : W) * u, h = (R % 180 ? W : H) * u;
   page.contentStream = undefined;
   page.pushOperators(P.pushGraphicsState(), P.concatTransformationMatrix(...m));
   await fn({ w, h, m });
@@ -386,7 +389,10 @@ export async function visual(page, fn, { under = false } = {}) {
   }
   page.contentStream = undefined;
 }
-export const visualSize = (page) => { const b = page.getCropBox(), r = page.getRotation().angle % 180; return r ? { w: b.height, h: b.width } : { w: b.width, h: b.height }; };
+/** The size in the units of the page itself. */
+export const rawSize = (page) => { const b = page.getCropBox(), r = page.getRotation().angle % 180; return r ? { w: b.height, h: b.width } : { w: b.width, h: b.height }; };
+/** The size as it is seen. */
+export const visualSize = (page) => { const s = rawSize(page), u = unitOf(page); return { w: s.w * u, h: s.h * u }; };
 export const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 export const FAM = { sans: ["Helvetica", "HelveticaBold", "HelveticaOblique", "HelveticaBoldOblique", "Arial, 'Liberation Sans', Helvetica, sans-serif"], serif: ["TimesRoman", "TimesRomanBold", "TimesRomanItalic", "TimesRomanBoldItalic", "'Times New Roman', 'Liberation Serif', Times, serif"], mono: ["Courier", "CourierBold", "CourierOblique", "CourierBoldOblique", "'Courier New', 'Liberation Mono', Courier, monospace"] };
 const fonts = new WeakMap();

@@ -1,6 +1,7 @@
 // Cover letter from the saved resume: name, contact and up to three of the person's own points, in plain sentences, on one page. A second view of the resume builder, at /resume-builder/#letter.
 // Job, company and why are gaps in the letter, written [Job], [Company] and [Why this job]. Nothing is made while one is empty. The page is laid out by form letters (letters.js) and drawn by cert.js. The resume is only read, never written.
-import { el, out, UserError } from "./core.js";
+import { el, out, paperHere, UserError } from "./core.js";
+import { dayWay } from "./langs.js";
 import { fields, meter, results, busy, dialog } from "./ui.js";
 import { button, choice } from "./kit.js";
 import { A4, FONT, HINDI, clean, start, needHindi, wide, lacks, paint, makePdf, safe } from "./cert.js";
@@ -9,13 +10,13 @@ import { KEY as CV, SAMPLES } from "./resume.js";
 import { valueOf } from "./details.js";
 import { offer, fromContact } from "./details-offer.js";
 
-const KEY = "pb-cover", [W, H] = A4, MOST = 3, WHY = "why this job", ME = "your name", { min, max, round, abs, ceil } = Math;
+const KEY = "pb-cover", [W, H] = paperHere() === "letter" ? [612, 792] : A4, MOST = 3, WHY = "why this job", ME = "your name", { min, max, round, abs, ceil } = Math;
 const GAPS = { job: "Job", company: "Company", [WHY]: "Why this job", [ME]: "Your name" }, key = (s) => clean(s).toLowerCase(), has = (s) => /[\p{L}\p{N}]/u.test(s || "") && !EMPTY.test(clean(s));
 const WORDS = {
   en: { to: "The Hiring Manager\n[Company]", subject: "Application for [Job]", close: "Yours faithfully,", hello: "Dear Sir or Madam,", points: "Some points from my resume:", own: "Some points about me:", why: "I would like this job because [Why this job].", body: ["I am applying for the job of [Job] at [Company].", "", "My resume is with this letter. I would be glad to meet you or speak on the phone.\n\nThank you for your time."] },
   hi: { to: "सेवा में,\nभर्ती प्रबंधक\n[Company]", subject: "[Job] पद के लिए आवेदन", close: "सादर,", hello: "महोदय/महोदया,", points: "मेरे रिज़्यूमे से कुछ बातें:", own: "मेरे बारे में कुछ बातें:", why: "इस नौकरी में मेरी रुचि का कारण: [Why this job]।", body: ["कृपया [Company] में [Job] पद के लिए मेरा आवेदन स्वीकार करें।", "", "मेरा रिज़्यूमे इस पत्र के साथ है। आपसे मिलकर या फ़ोन पर बात करके मुझे खुशी होगी।\n\nधन्यवाद।"] },
 };
-const bodyOf = (l) => { const w = WORDS[l]; return [w.hello, w.body[0], w.why, w.body[2]].join("\n\n"); }, today = (l) => new Date().toLocaleDateString(l === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric" });
+const bodyOf = (l) => { const w = WORDS[l]; return [w.hello, w.body[0], w.why, w.body[2]].join("\n\n"); }, today = (l) => new Date().toLocaleDateString(l === "hi" ? "hi-IN" : dayWay, { day: "numeric", month: "long", year: "numeric" });
 
 /* ---------- The resume, read only ---------- */
 const str = (s) => (typeof s === "string" ? s : ""), rows = (s) => str(s).split("\n").map((x) => clean(x).replace(/^[•●▪*–-]\s+/, "")).filter(has), arr = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object") : []);

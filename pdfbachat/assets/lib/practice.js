@@ -1,6 +1,6 @@
 // Graph and practice paper: graph, dots, four lines, Hindi lines, music and squares, drawn as lines at exact millimetres.
 // plan() lists what is on the sheet in mm from the top left corner. The preview and the PDF both draw that list, so they agree.
-import { L, el, out, savePdf, download, plural, rgbOf, UserError } from "./core.js";
+import { L, el, out, paperHere, savePdf, download, plural, rgbOf, UserError } from "./core.js";
 import { fields, field, meter, results, busy } from "./ui.js";
 import { button, choice, put } from "./kit.js";
 
@@ -24,7 +24,7 @@ const NEED = [["Class 1 to 2 writing", "four", { gap: 6, space: 12 }], ["Maths g
 const EVERY = [[5, "5 squares"], [10, "10 squares"], [0, "None"]], MARGIN = [5, 40];
 
 /* ---------- The last paper ---------- */
-const fresh = () => ({ kind: "graph", paper: "a4", side: "up", ink: "blue", weight: "normal", margin: 10, name: false, check: true, ...Object.fromEntries(Object.entries(KIND).map(([k, v]) => [k, Object.fromEntries(v[2].map((o) => [o[0], o[4]]))])), graph: { gap: 1, every: 10 } });
+const fresh = () => ({ kind: "graph", paper: paperHere(), side: "up", ink: "blue", weight: "normal", margin: 10, name: false, check: true, ...Object.fromEntries(Object.entries(KIND).map(([k, v]) => [k, Object.fromEntries(v[2].map((o) => [o[0], o[4]]))])), graph: { gap: 1, every: 10 } });
 const inside = (v, a, b) => typeof v === "number" && v >= a && v <= b;
 /** Reads the last paper. Anything that does not fit is left at its normal value. */
 function last() {

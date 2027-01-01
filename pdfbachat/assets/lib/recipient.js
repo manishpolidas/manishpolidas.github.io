@@ -72,7 +72,7 @@ function between(P, x, y, back) {
   const { t, k, s } = P, gap = t.slice(x.b, y.a), row = /[\t\n]/; if (/[;:|•!?]|\. |\.$| - /.test(gap) && !/^\s?\p{L}\./u.test(gap) && !(x.f.length === 1 && gap === ". ")) return 2;
   const end = /\n/.test(gap) ? "\n" : row, head = t.slice(0, x.a).split(end).pop(), tail = t.slice(y.b).split(end)[0], some = (z) => /[\p{L}]{2}/u.test(z);
   if (row.test(gap)) return !some(head) || !some(tail) || (/\n/.test(gap) && !back && head.length + x.b - x.a > 40) ? 0 : 2; // broken over a line, or two entries of a list
-  if (gap.includes(",")) { const was = /([\p{L}\p{M}'-]+) $/u.exec(head); return !back || (was && /\p{Lu}/u.test(s[k.from[x.a - was[0].length]] || "")) ? 2 : 0; } // "Souza, Maria", but not "Pedro Souza, Maria Costa"
+  if (gap.includes(",")) { const was = /([\p{L}\p{M}'-]+) $/u.exec(head); const before = was && /\p{Lu}/u.test(s[k.from[x.a - was[0].length]] || ""); return before || (!back && (/,\s*$/.test(head) || /^\s*(?:,|&|(?:and|or|und|oder|et|ou|y|e|o|en|of)\s)/.test(tail))) ? 2 : 0; } // "Souza, Maria", but not "Pedro Souza, Maria Costa"
   return 0;
 }
 function names(P, q, list, res) {

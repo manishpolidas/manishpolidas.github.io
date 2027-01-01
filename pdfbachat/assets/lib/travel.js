@@ -235,7 +235,7 @@ function mount(root) {
     if (!all.length) { s2.hidden = s3.hidden = run.hidden = true; ex.hidden = false; return; } if (!mine) kept = sig(); busy(true); shelfNote(); note(); if (all.includes(cur)) show(); else { const n = bare().find((p) => fresh.includes(p)) || bare()[0]; if (n) go2(n, false); else show(); } preview();
     if (folder) toast("Your folder is open. New papers go to their place."); else if (back) toast(`What you entered for ${plural(back, "paper")} came back.`);
   }
-  function ready(p) { p.id ||= uid(); p.no = added++; for (const k of ["k", "from", "to", "place", "b", "t", "t2"]) p[k] ||= ""; p.d ||= null; p.d2 ||= null; p.whole = !!p.whole; p.o ??= null; p.finds ||= { days: [], times: [], codes: [], ways: [] }; p.not ||= new Set(); p.sameDay = !!p.d2 || !!p.own; return p; }
+  function ready(p) { p.id ||= uid(); p.no = added++; for (const k of ["k", "from", "to", "place", "b", "t", "t2"]) p[k] ||= ""; p.d ||= null; p.d2 ||= null; p.whole = !!p.whole; p.o ??= null; p.finds ||= { days: [], times: [], codes: [], ways: [] }; p.not ||= new Set(); p.sameDay = !!p.d2 || !!p.sameDay; return p; }
   /** Looks for days, times and booking numbers on the first pages. ocr: pictures are read too. */
   async function search(p, ocr) {
     const src = new Map(), got = { days: [], times: [], codes: [], ways: [] }; let text = "";

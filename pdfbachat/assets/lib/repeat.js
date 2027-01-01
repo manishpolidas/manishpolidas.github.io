@@ -96,7 +96,7 @@ export function repeater(k) {
     const seen = new Map(); for (const r of s.reg) if (r.full?.from) seen.set(r.full.from.kind + "|" + r.full.from.no + "|" + r.full.from.date + "|" + r.date.slice(0, 7), r.no);
     rows = s.reg.filter((r) => r.date?.slice(0, 7) === src && real(r.date)).map((r) => {
       const f = r.full, ok = good(r); if (!ok) return { r, ok };
-      return { r, ok, own: "", o: { kind: r.kind, ref: str(f.ref), bname: str(r.bname), baddr: str(f.baddr), bgstin: str(r.bgstin), pos: str(r.pos), lut: !!f.lut, inc: !!f.inc, round: !!f.round, rcm: !!f.rcm, notes: str(f.notes) }, items: f.items.map((i) => ({ name: str(i.name), hsn: str(i.hsn), unit: str(i.unit), qty: num(i.qty), price: num(i.price), disc: num(i.disc), rate: num(i.rate) })), base: f.items.map((i) => str(i.name)), marks: [], due: f.due, seen };
+      return { r, ok, own: "", o: { kind: r.kind, ref: str(f.ref), country: str(f.country), bname: str(r.bname), baddr: str(f.baddr), bgstin: str(r.bgstin), pos: str(r.pos), lut: !!f.lut, inc: !!f.inc, round: !!f.round, rcm: !!f.rcm, notes: str(f.notes) }, items: f.items.map((i) => ({ name: str(i.name), hsn: str(i.hsn), unit: str(i.unit), qty: num(i.qty), price: num(i.price), disc: num(i.disc), rate: num(i.rate) })), base: f.items.map((i) => str(i.name)), marks: [], due: f.due, seen };
     });
     for (const w of rows) if (w.ok) { w.on = !/note/i.test(w.r.kind) && !again(w); w.node = line(w); } else w.node = line(w);
     ul.replaceChildren(...rows.map((w) => w.node)); derive(); head(); if (wide.matches && first()) show(first(), false); else side.replaceChildren();

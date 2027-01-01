@@ -1,6 +1,6 @@
 // Ready for the print shop: how many sheets, which pages have another size, and one copy in which every page fits the paper. Look: print-shop.css.
 // plan() is the only place that counts. The number on the screen, the note for the shop and the saved file all come from it.
-import { L, el, openLib, openJs, savePdf, render, visualSize, drawLine, measure, drawn, canvasOf, stem, size, out, uid, tick, UserError } from "./core.js";
+import { L, el, openLib, openJs, savePdf, render, rawSize, drawLine, measure, drawn, canvasOf, stem, size, out, uid, tick, UserError } from "./core.js";
 import { dropzone, fields, meter, results, busy, toast, dialog, trackLate, asWords } from "./ui.js";
 import { button, choice, copy, job, tool as link } from "./kit.js";
 import { SIZES, MM, asForms, put, isBlank, marginsOf } from "./ops-pages.js";
@@ -60,7 +60,7 @@ function noteOf(P, o) {
 async function sizes(f) {
   const doc = await openLib(f.bytes), P = await L.lib(), N = P.PDFName.of; let fixed = 0;
   const pages = doc.getPages().map((p, i) => {
-    const v = visualSize(p), u = doc.context.lookup(p.node.get(N("UserUnit")))?.asNumber?.() || 1, an = p.node.Annots()?.asArray() || [];
+    const v = rawSize(p), u = doc.context.lookup(p.node.get(N("UserUnit")))?.asNumber?.() || 1, an = p.node.Annots()?.asArray() || [];
     for (const r of an) { const a = doc.context.lookup(r); if (a instanceof P.PDFDict && !/Link|Popup/.test(a.get(N("Subtype"))?.decodeText?.() || "Link")) fixed++; }
     return { i, u, w: v.w * u, h: v.h * u, m: null };
   });

@@ -139,7 +139,7 @@ async function follow(r, x, b) {
 export function wayBack(outs = [], mark = "") {
   if (!from) return null; const good = outs.filter((o) => takesKind(from.takes, { name: o.name, type: o.blob.type })); if (outs.length ? !good.length || (!from.multi && good.length > 1) : !from.files.length) return null;
   const n = from.files.length, l = [...from.files]; l.splice(from.at, 0, ...good);
-  return { note: n && good.length ? `Takes ${good.length === 1 ? "this file" : "these files"} and your ${plural(n, "other file")} back.` : "", btn: el("button.btn" + (good.length ? ".main" : ".ghost.small.fx-b"), { type: "button", onclick: async (e) => { const b = e.currentTarget; b.disabled = true; try { await handTo(from.to + mark, l, { mended: { by: from.via, names: good.map((o) => o.name) } }); } catch { toast("This browser could not pass the files on. Download this one, then open it there."); } b.disabled = false; } }, "Back to " + from.name) };
+  return { note: n && good.length ? `Takes ${good.length === 1 ? "this file" : "these files"} and your ${plural(n, "other file")} back.` : "", btn: el("button.btn" + (good.length ? ".main" : ".ghost.small.fx-b"), { type: "button", "data-home": good.length ? "1" : null, onclick: async (e) => { const b = e.currentTarget; b.disabled = true; try { await handTo(from.to + mark, l, { mended: { by: from.via, names: good.map((o) => o.name) } }); } catch { toast("This browser could not pass the files on. Download this one, then open it there."); } b.disabled = false; } }, "Back to " + from.name) };
 }
 /** Files that were not done, each with its reason and, where there is one, its way out. */
 const leftOut = (rows) => el("div.fx-left", { role: "alert" }, el("h3", {}, `${plural(rows.length, "file")} not changed`), el("ul", {}, rows.map((r) => el("li", {}, el("span" + (r.calm ? "" : ".bad"), {}, r.text.includes(r.name) ? r.text : `“${r.name}”: ${r.text}`), r.fix && wayOut(r.fix, r.x)))));
@@ -305,7 +305,7 @@ export async function handTo(href, outs, more = {}) {
   const V = outs.some((o) => tag.has(o.blob)) && (await vers(true)); await (V ? V.send(outs, put) : put([])); took.gone?.(outs); location.href = href;
 }
 /** Above the tool, while it is one step of a whole task (apply-path.js). It also stands there after a reload. */
-const guide = () => $("#tool")?.before(el("p.note.ap-guide", {}, from.say, " ", el("a", { href: from.see }, from.done)));
+const guide = () => $("#tool")?.before(el("p.note.ap-guide", {}, from.say, " ", el("a", { href: from.see, onclick: (e) => { const b = [...document.querySelectorAll("#tool [data-home]")].find((x) => x.offsetParent && !x.disabled); if (b && !(e.ctrlKey || e.metaKey || e.shiftKey)) { e.preventDefault(); b.click(); } } }, from.done))); // a finished file goes along
 /** The same way back as a button, for a page whose answer is no file and stands far below that line. */
 export const stepBack = () => (from?.say ? el("p.acts", {}, el("a.btn", { href: from.see }, from.done)) : null);
 /** Files another page passed to this one, once. Anything older than ten minutes is dropped. */
@@ -448,7 +448,7 @@ export function results(box, outs, o = {}) {
   const view = own ? isPdf && inTab(outs[0], "Preview") : pdfs.length > 0 && !o.again && choices(box) && el("button.btn.ghost", { type: "button", onclick: () => goBack(box) }, "Change something");
   const next = !from?.say && nextLine(outs); // in a whole task the list says what is next: these would lead away from it
   const dl = el("button.btn" + (back || o.miss ? ".ghost" : ".main"), { type: "button", onclick: async () => {
-    if (one) download(outs[0].blob, outs[0].name); else { const all = outs.map((x) => ({ ...x })); dl.disabled = true; try { const z = await zipAll(all, (o.zip || stem(outs[0].name) + "-files") + ".zip"); download(z.blob, z.name); wasSaved(all); } catch (e) { return toast(errorText(e)); } finally { dl.disabled = false; } }
+    if (one) download(outs[0].blob, outs[0].name); else { const all = outs.map((x) => ({ ...x })), here = document.activeElement === dl; dl.disabled = true; try { const z = await zipAll(all, (o.zip || stem(outs[0].name) + "-files") + ".zip"); download(z.blob, z.name); wasSaved(all); } catch (e) { return toast(errorText(e)); } finally { dl.disabled = false; if (here) dl.focus({ preventScroll: true }); } }
     if (one) wasSaved(outs); took.say?.(dl);
   } }, o.miss && !room ? o.miss.save : one ? "Download" : "Download all (ZIP)");
   box.replaceChildren(...[o.miss ? el("div.verdict.ph-no.sb-no", { role: "alert" }, el("b", {}, o.miss.name), el("span", {}, o.miss.say)) : el("div.verdict" + (o.warn ? ".ph-no.sb-no" : ""), o.warn ? { role: "alert" } : {}, el("b", {}, box.says()), el("span", {}, isPdf && el("bdi", {}, outs[0].name), isPdf && " · ", saved > 0 ? `${size(o.before)} → ${size(total)}, ${saved > 99 ? "over 99" : saved}% smaller` : size(total))),

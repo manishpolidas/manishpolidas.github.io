@@ -129,7 +129,7 @@ class Word {
       this.nums[at(n, "numId")] = { l, key };
     }
     this.foot = { footnote: await this.z.xml(by("footnotes")), endnote: await this.z.xml(by("endnotes")) };
-    const sects = all(body, "sectPr").filter((s) => s.parentElement === body || s.parentElement.localName === "pPr"), out = []; let html = "", i = 0; this.wide = this.room(sects[0]);
+    const sects = all(body, "sectPr").filter((s) => s.parentElement === body || s.parentElement.localName === "pPr"), out = []; let html = "", i = 0; this.wide = this.room(sects[0]); this.cols = sects.some((s) => +at(kid(s, "cols"), "num") > 1);
     const close = async (s) => {
       const nx = sects[++i];
       if (nx && at(kid(nx, "type"), "val") === "continuous" && this.room(nx) === this.room(s)) return;
@@ -138,7 +138,7 @@ class Word {
     for (const n of this.flat(body)) { if (n.localName === "sectPr") continue; html += await this.block(n, {}); const s = dig(n, "pPr", "sectPr"); if (n.localName === "p" && s) await close(s); }
     if (this.notes.length) html += `<div style="border-top:1px solid #888;width:140pt;margin:14pt 0 4pt"></div>` + this.notes.join("");
     if (html || !out.length) await close(sects[i] || null);
-    return { sections: out, missing: this.z.missing, free: () => this.z.free() };
+    return { sections: out, missing: this.z.missing, cols: this.cols, free: () => this.z.free() };
   }
   tw(v) { return r1(parseFloat(v) / 20); }
   room(s) { const g = kid(s, "pgSz"), m = kid(s, "pgMar"), w = g ? +at(g, "w") : 11906; return this.tw(w - (+at(m, "left") || 1440) - (+at(m, "right") || 1440)) || 451; }
@@ -439,7 +439,7 @@ export async function xlsx(bytes) {
   return { sheets, dry, missing: z.missing, free: () => z.free() };
 
   async function sheet(S) {
-    const d = await z.xml(S.path), fp = kid(d, "sheetFormatPr"), defW = +at(fp, "defaultColWidth") || (+at(fp, "baseColWidth") || 8) + 0.71 + 0.43, defH = +at(fp, "defaultRowHeight") || 15, W = [], hid = new Set(), rows = [], sr = await z.rels(S.path), links = {}; let mr = -1, mc = -1, lr = -1, lc = -1;
+    const d = await z.xml(S.path), turned = /^(1|true)$/.test(at(kid(kid(d, "sheetViews"), "sheetView"), "rightToLeft") || ""), fp = kid(d, "sheetFormatPr"), defW = +at(fp, "defaultColWidth") || (+at(fp, "baseColWidth") || 8) + 0.71 + 0.43, defH = +at(fp, "defaultRowHeight") || 15, W = [], hid = new Set(), rows = [], sr = await z.rels(S.path), links = {}; let mr = -1, mc = -1, lr = -1, lc = -1;
     for (const c of kids(kid(d, "cols"), "col")) for (let i = at(c, "min") - 1; i < Math.min(+at(c, "max"), 2000); i++) { if (at(c, "width")) W[i] = +at(c, "width"); if (/^(1|true)$/.test(at(c, "hidden") || "") || at(c, "width") === "0") hid.add(i); }
     for (const h of kids(kid(d, "hyperlinks"), "hyperlink")) { const u = sr[rel(h)]?.to; if (u) links[at(h, "ref")] = u; }
     const merges = kids(kid(d, "mergeCells"), "mergeCell").map((m) => { const [a, b = a] = at(m, "ref").split(":"); return [...cellAt(a), ...cellAt(b)]; });
@@ -486,9 +486,9 @@ export async function xlsx(bytes) {
         let head = "", body = ""; const vis = []; for (let i = 0; i <= mr; i++) if (!hr(i)) vis.push(i); let first = vis.find((i) => rows[i]?.c.some((q) => q?.h)); for (let k = 0; k < merges.length; k++) { const m = merges[k]; if (m[0] <= first && m[2] > first) { first = m[2] - first > 8 || m[2] >= mr ? -1 : m[2]; k = -1; } } /* a joined cell cannot run from the repeated rows into the rest */
         for (const i of vis) { const t = line(i); if (o.repeat && i <= first) head += t; else body += t; }
         const X = (c, f) => cs.filter((q) => q < c).reduce((a, q) => a + px(q), 0) + f / 9525, Y = (r, f) => vis.filter((q) => q < r).reduce((a, q) => a + (rows[q]?.h || defH) / 0.75, 0) + f / 9525;
-        const im = pics.filter((p) => at0.has(p.f[0])).map((p) => { const x = X(p.f[0], p.f[1]), y = Y(p.f[2], p.f[3]), w = p.t ? X(p.t[0], p.t[1]) - x : p.w, h = p.t ? Y(p.t[2], p.t[3]) - y : p.h; return `<img src="${p.u}" style="position:absolute;max-width:none;left:${r1(x)}px;top:${r1(y)}px;width:${r1(w)}px;height:${r1(h)}px">`; }).join("");
-        const width = cs.reduce((a, c) => a + px(c), 0), sheetCss = `table{border-collapse:collapse;table-layout:fixed;width:${width}px}td{${css({ ...base.font, "white-space": "pre", padding: "0 3px", "line-height": 1.15 })};${o.grid ? "border:1px solid #c4c4c4" : ""}}` + [...used].map((s) => `td.x${s}{${css(xfs[s]?.css || {})}}`).join("");
-        return { width, html: `<style>${sheetCss}</style><div style="position:relative;width:${width}px"><table><colgroup>${cs.map((c) => `<col style="width:${px(c)}px">`).join("")}</colgroup>${head && `<thead>${head}</thead>`}<tbody>${body}</tbody></table>${im}</div>` };
+        const im = pics.filter((p) => at0.has(p.f[0])).map((p) => { const x = X(p.f[0], p.f[1]), y = Y(p.f[2], p.f[3]), w = p.t ? X(p.t[0], p.t[1]) - x : p.w, h = p.t ? Y(p.t[2], p.t[3]) - y : p.h; return `<img src="${p.u}" style="position:absolute;max-width:none;${turned ? "right" : "left"}:${r1(x)}px;top:${r1(y)}px;width:${r1(w)}px;height:${r1(h)}px">`; }).join("");
+        const width = cs.reduce((a, c) => a + px(c), 0), sheetCss = `table{border-collapse:collapse;table-layout:fixed;width:${width}px}td{${css({ ...base.font, "white-space": "pre", padding: "0 3px", "line-height": 1.15 })};${turned ? "unicode-bidi:plaintext;" : ""}${o.grid ? "border:1px solid #c4c4c4" : ""}}` + [...used].map((s) => `td.x${s}{${css(xfs[s]?.css || {})}}`).join("");
+        return { width, html: `<style>${sheetCss}</style><div${turned ? ' dir="rtl"' : ""} style="position:relative;width:${width}px"><table><colgroup>${cs.map((c) => `<col style="width:${px(c)}px">`).join("")}</colgroup>${head && `<thead>${head}</thead>`}<tbody>${body}</tbody></table>${im}</div>` };
       });
     };
   }

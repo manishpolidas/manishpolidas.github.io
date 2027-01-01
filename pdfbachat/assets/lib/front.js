@@ -1,7 +1,8 @@
 // Assignment front page: details typed once, a page drawn for each assignment, and put in front of a PDF or Word file.
 // The page is drawn by the same code as Certificates (cert.js). An empty detail shows as a dashed gap on the screen and is left out of the print, label and all.
 // The assignment is opened and gets one page more, so its own text, links and bookmarks stay as they are.
-import { L, el, out, loadImage, openJs, openLib, render, savePdf, gc, visualSize, stem, size, plural, UserError } from "./core.js";
+import { dayWay } from "./langs.js";
+import { L, el, out, loadImage, openJs, openLib, render, savePdf, gc, rawSize, stem, size, plural, UserError } from "./core.js";
 import { dropzone, fields, meter, results, busy, dialog } from "./ui.js";
 import { button, choice, showPage } from "./kit.js";
 import { pruneFields } from "./ops-pages.js";
@@ -12,7 +13,7 @@ import { A4, FONT, TALL, RTL, HINDI, clean, cut, start, needHindi, plain, wide, 
 const KEY = "pb-front", BLACK = "#000000", { min, max, round, abs } = Math;
 /** Nothing there, or only dashes and dots. */
 const has = (s) => /[^\s\-–—_.:]/.test(s || ""), key = (s) => clean(s).toLowerCase(), list = (v) => (v.length < 2 ? v.join("") : v.slice(0, -1).join(", ") + " and " + v.at(-1));
-const today = () => new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+const today = () => new Date().toLocaleDateString(dayWay, { day: "numeric", month: "long", year: "numeric" });
 const NAMES = { college: "College", course: "Course", subject: "Subject", title: "Title", name: "Name", roll: "Roll number", teacher: "Teacher", date: "Date" };
 const ROLLS = { roll: ["Roll number", "अनुक्रमांक"], enrol: ["Enrolment number", "नामांकन संख्या"], reg: ["Registration number", "पंजीकरण संख्या"], adm: ["Admission number", "प्रवेश संख्या"] };
 const KINDS = { assignment: "सत्रीय कार्य", "practical file": "प्रायोगिक फ़ाइल", "project report": "परियोजना रिपोर्ट", project: "परियोजना", homework: "गृहकार्य" };
@@ -87,7 +88,7 @@ export function layout(d, W, H, sample) {
 /* ---------- Putting it on a PDF ---------- */
 /** front goes before page 1, or takes the place of page 1 under the same number, so links that lead there still work. */
 export async function join(bytes, front, swap) {
-  const P = (gc.P = await L.lib()), N = P.PDFName.of, doc = await openLib(bytes), C = doc.context, old = doc.getPages(), first = old[0], { w, h } = visualSize(first), unit = first.node.get(N("UserUnit")), [c] = await doc.copyPages(await openLib(front), [0]), isDict = (x) => x instanceof P.PDFDict; let page = c;
+  const P = (gc.P = await L.lib()), N = P.PDFName.of, doc = await openLib(bytes), C = doc.context, old = doc.getPages(), first = old[0], { w, h } = rawSize(first), unit = first.node.get(N("UserUnit")), [c] = await doc.copyPages(await openLib(front), [0]), isDict = (x) => x instanceof P.PDFDict; let page = c;
   if (swap) { page = first; for (const k of [...first.node.keys()]) if (k !== N("Type") && k !== N("Parent")) first.node.delete(k); for (const k of ["Contents", "Resources"]) first.node.set(N(k), c.node.get(N(k))); }
   else {
     // Links that name a page by its count, not by the page itself, would now lead one page too early.
@@ -112,7 +113,7 @@ async function inspect(bytes) {
   const js = await openJs(bytes); try {
     const pg = await js.getPage(1), v = pg.getViewport({ scale: 1 }), c = await render(pg, { width: 520, max: 3e6 }), tc = await pg.getTextContent(), lines = [""]; let a = 1e9, b = -1e9;
     for (const i of tc.items) { if (i.str?.trim()) { const y = v.convertToViewportPoint(i.transform[4], i.transform[5])[1]; a = min(a, y); b = max(b, y); } lines[lines.length - 1] += i.str || ""; if (i.hasEOL) lines.push(""); }
-    const P = await L.lib(), doc = await openLib(bytes), p = doc.getPage(0), { w, h } = visualSize(p), mine = !!p.node.get(P.PDFName.of("PBFront")), unit = p.node.get(P.PDFName.of("UserUnit"))?.asNumber?.() || 1; let signed = false; for (const [, x] of doc.context.enumerateIndirectObjects()) if (x instanceof P.PDFDict && x.has(P.PDFName.of("ByteRange"))) { signed = true; break; }
+    const P = await L.lib(), doc = await openLib(bytes), p = doc.getPage(0), { w, h } = rawSize(p), mine = !!p.node.get(P.PDFName.of("PBFront")), unit = p.node.get(P.PDFName.of("UserUnit"))?.asNumber?.() || 1; let signed = false; for (const [, x] of doc.context.enumerateIndirectObjects()) if (x instanceof P.PDFDict && x.has(P.PDFName.of("ByteRange"))) { signed = true; break; }
     return { c, W: w, H: h, unit, pages: js.numPages, signed, sure: js.numPages > 1 && (mine || looksFront(lines.filter((l) => l.trim()), (b - a) / v.height)) };
   } finally { js.loadingTask.destroy(); }
 }

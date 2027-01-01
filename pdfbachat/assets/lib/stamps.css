@@ -120,7 +120,7 @@
 /* My papers, my details, workflow, upload pack */
 [data-skin=stamps] .mq-know li{background:none;border-inline-start-width:4px}[data-skin=stamps] .mq-pile{background:var(--tint)}[data-skin=stamps] :is(.mq-pile i,.mq-sug,.mq-open){border-radius:0}[data-skin=stamps] .mq-g h3{border-color:var(--edge2)}[data-skin=stamps] .mq-gone h3{border-color:var(--red)}[data-skin=stamps] .mq-soon h3{border-color:var(--acc)}
 [data-skin=stamps] .mq-row:has(.mq-tick input:checked){background:var(--mark)}[data-skin=stamps] .mq-row:has(.mq-tick input:checked) :is(small,.mq-end){color:var(--ink)}[data-skin=stamps] .mq-way:has(input:checked){background:var(--tint)}[data-skin=stamps] .myd-head{border-color:var(--edge2)}
-[data-skin=stamps] .pk-n{background:var(--ink);color:var(--onInk)}[data-skin=stamps] .pk-row.ok .pk-n{background:var(--green)}
+[data-skin=stamps] .pk-n{background:var(--ink);color:var(--onInk)}[data-skin=stamps] .pk-row.ok .pk-n{background:#CBE8DA;color:#132A33}
 /* Open a ZIP: not a bag with a zip but a sheet that is torn open along its holes */
 [data-skin=stamps]>body:has(#tool[data-tool=open-zip]){--zd-t:none}
 [data-skin=stamps] .zd-half{background:var(--ground);background-size:var(--gsz);color:var(--on)}[data-skin=stamps] .zd-half.b{background-position:0 -48px,0 0}[data-skin=stamps] .zd-half:before{content:none}[data-skin=stamps] .zd-half h1:not(.vh){font-weight:900;color:var(--l1)}[data-skin=stamps] :is(.zd .zd-sub,.zd-after,.zd-sm,.zd-fold span,.zd-hid){color:var(--on)}[data-skin=stamps] .zd-bag.busy .zd-after{color:var(--on)}

@@ -1,6 +1,7 @@
 // Certificates for a whole class: paste the names, pick a design, get one page for each person. Every design here is drawn by our own code.
 // A page is a list of plain drawing items in points, y down. The preview (canvas) and the PDF both draw the same list, so they agree.
 // Letters the built-in PDF fonts lack (Hindi and others) are shaped by the browser, traced word by word into outlines, and each word is stored once.
+import { dayWay } from "./langs.js";
 import { L, FAM, el, out, savePdf, openJs, openLib, render, toBytes, loadImage, download, zipAll, tick, plural, rgbOf, startsRtl, stem, PAPERS, paperHere, paperOf, paperSize, inIndia, UserError } from "./core.js";
 import { dropzone, fields, meter, results, busy, toast, dialog } from "./ui.js";
 import { button, choice, onlyOwn, paperPick } from "./kit.js";
@@ -30,7 +31,7 @@ const font = (id, o) => ({ id, w: 400, ...o }), FONT = {
   hand: font("hand", { ttf: true, fam: "CertHand", deva: true }), gab: font("gab", { fam: "Gabarito", w: 800 }), gabM: font("gabM", { fam: "Gabarito", w: 600 }),
 };
 /** Scripts whose signs sit above and below the letters, and must never be spaced out or slanted. */
-const TALL = /[\u0590-\u109F\u1780-\u17FF\uFB1D-\uFEFC]/, RTL = /[\u0590-\u08FF\uFB1D-\uFEFC]/, HINDI = /[\u0900-\u097F]/, EMOJI = /\p{Extended_Pictographic}/u;
+const TALL = /[\u0590-\u109F\u1780-\u17FF\uFB1D-\uFDFF\uFE70-\uFEFC]/, RTL = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/, HINDI = /[\u0900-\u097F]/, EMOJI = /\p{Extended_Pictographic}/u;
 const ruler = el("canvas", { width: 1, height: 1 }).getContext("2d"), here = new URL("../fonts/hand/", import.meta.url).href;
 let std = {}, handFile, ownDeva = false, sysDeva; const widths = new Map(), glyphs = new Map();
 /** The browser's font line for a text. Our own Hindi letters are used for handwriting, or when the device has none. */
@@ -331,7 +332,7 @@ const TEXTS = {
   part: ["Taking part", { head: "Certificate of Participation", lead: "This certificate is given to", words: "for taking part with skill and good spirit." }], prize: ["Prize", { head: "Certificate of Merit", lead: "This certificate is given to", words: "for winning a prize." }], attend: ["Full attendance", { head: "Certificate of Attendance", lead: "This certificate is given to", words: "for coming to school every day this year." }], course: ["Course finished", { head: "Certificate of Completion", lead: "This is to certify that", words: "has completed the course." }], thanks: ["Thank you", { head: "Certificate of Thanks", lead: "With thanks to", words: "for time and help freely given to our school." }],
   hpart: ["हिन्दी: भाग लेने पर", { head: "प्रमाण पत्र", lead: "प्रमाणित किया जाता है कि", words: "ने कुशलता और उत्साह के साथ भाग लिया है।" }], hprize: ["हिन्दी: पुरस्कार", { head: "योग्यता प्रमाण पत्र", lead: "प्रमाणित किया जाता है कि", words: "ने पुरस्कार जीता है।" }],
 };
-const today = () => new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }), SPOTS = { name: ["Name", { x: 0.5, y: 0.5, s: 44, c: "#15254A" }], words: ["Words", { x: 0.5, y: 0.62, s: 17, c: "#222222", w: 0.8 }], date: ["Date", { x: 0.25, y: 0.84, s: 14, c: "#222222" }], sign: ["Signature", { x: 0.75, y: 0.8, s: 24, c: "#222222" }] };
+const today = () => new Date().toLocaleDateString(dayWay, { day: "numeric", month: "long", year: "numeric" }), SPOTS = { name: ["Name", { x: 0.5, y: 0.5, s: 44, c: "#15254A" }], words: ["Words", { x: 0.5, y: 0.62, s: 17, c: "#222222", w: 0.8 }], date: ["Date", { x: 0.25, y: 0.84, s: 14, c: "#222222" }], sign: ["Signature", { x: 0.75, y: 0.8, s: 24, c: "#222222" }] };
 const fresh = () => ({ list: "", read: {}, gap: "out", design: "lace", pal: {}, way: "l", paper: paperHere(), nameFont: "", nameSize: 100, pics: {}, t: { ...TEXTS.part[1], school: "", date: today(), s1n: "", s1r: "Principal", s2n: "", s2r: "", ownWords: "", ownDate: "" }, pos: Object.fromEntries(Object.entries(SPOTS).map(([k, v]) => [k, { ...v[1] }])) });
 /** What was kept, taken only where it still makes sense. */
 function kept() {

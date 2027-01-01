@@ -1,6 +1,7 @@
 // node pdfbachat/_src/build.mjs : writes the pages, tools.json, sitemap, manifest, offline.json and sw.js. Tools and helpers in assets/ are hand-written.
 import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url";
 import { cats, tools, aliases, titles } from "./tools.mjs"; import { about } from "./words.mjs"; import { icon } from "./icons.mjs"; import { art, tray, bill, photo, plain8 } from "./art.mjs"; import * as privacy from "./privacy.mjs"; import { OPENS } from "../assets/lib/arrive.js";
+import { join as joinLooks } from "./looks/join.mjs";
 const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), B = "/pdfbachat/", U = "https://manishpolidas.github.io/pdfbachat/", N = tools.length;
 const e = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // The day each page last changed, for the site map. Only the title, the description and the main part count, so a new version of the program does not make a page look new. A page without a known day gets none.
@@ -9,6 +10,7 @@ const heart = (s) => (/<title>.*?<link rel="canonical"/s.exec(s)?.[0] || "") + (
 const dated = (f, s) => { const p = path.join(R, f); if (f.endsWith("index.html") && (!fs.existsSync(p) || heart(fs.readFileSync(p, "utf8")) !== heart(s))) days.set(f.slice(0, -10), new Date().toISOString().slice(0, 10)); };
 const A = path.join(R, "assets"), w = (f, s) => { dated(f, s); fs.mkdirSync(path.dirname(path.join(R, f)), { recursive: true }); fs.writeFileSync(path.join(R, f), s); };
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? walk(path.join(d, x.name)) : [path.join(d, x.name)]));
+joinLooks(); // the five looks with movement are written in parts, _src/looks
 // Module styles are joined into one file. The themes in DRESS are not in it: only those who chose one load its file. Those in MOVES also have a script, for what moves and is drawn in that theme.
 const MOVES = ["fold", "ink", "works", "words", "table"], DRESS = ["stamps", "simple", ...MOVES], dressed = (f) => DRESS.includes(f.slice(0, -4));
 const css = [path.join(A, "site.css"), ...fs.readdirSync(path.join(A, "lib")).filter((f) => f.endsWith(".css") && !dressed(f)).sort().map((f) => path.join(A, "lib", f))].map((f) => fs.readFileSync(f, "utf8")).join("\n");

@@ -77,7 +77,7 @@ Rules: our own code only, no outside service, no other PDF site named, no pull r
 - 31 December: an eighth look, Simple, light and dark, for people who are new to all this (assets/lib/simple.css and simple.js, loaded only when it is chosen). A start page with one question and eight answers, larger words and buttons, one column on tool pages, and options that may be left alone folded under "More choices". The older looks are unchanged.
 - 31 December: 30 ready recipes in Workflow and recipes shared by a link (recipe.js, recipes.js, gallery.js, checked by _src/test-recipes.mjs). The recipe stands in the link after #, nothing is stored online. No new tool.
 - 31 December: Use it like an app (as-app.js, on the about page), Open with for more kinds of files, shortcuts on the icon. The share menu (188) is NOT in it: built on branch v13-desktop and held for the owner, because a shared file goes to the web host when the service worker is gone.
-- 1 January 2027: repairs from the deep test of all tools (serious, medium and small faults). Not live until the owner has seen it.
+- 1 January 2027: repairs from the deep test of all tools (serious, medium and small faults).
 - PAUSED by the owner on 30 December: start no new ideas until they say so. Still open: 163, 197, 52, 169, 186 and the later rounds.
 - 29 Dec 2026: the owner wants a new name (Foldzi, Papoodle, Fixapage, Foldadoc, Docmuffin were offered, .com free that day) and an international market. No choice yet. New designs must work in every country.
 - Rounds 7 to 12: designer notes in notes/.

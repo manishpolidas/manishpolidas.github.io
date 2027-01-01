@@ -3,7 +3,7 @@
  "fn": "post-office-mis-calculator",
  "tol": 1,
  "cases": [
-  {"name": "Rate left blank reads the page data: ₹9,00,000 single at 7.4% (October to December 2026): 9,00,000 × 0.074 ÷ 12 = ₹5,550 a month",
+  {"name": "Rate left blank reads the page data: ₹9,00,000 single at 7.4% (January to March 2027): 9,00,000 × 0.074 ÷ 12 = ₹5,550 a month",
    "in": {"amt": 900000, "acct": "1", "rate": "", "sen": "n", "regime": "new", "salary": 0, "oinc": 0, "pan": "y", "same": 0},
    "expect": {"n.monthly": 5550, "n.yearly": 66600, "n.total": 333000, "n.dep": 900000, "n.rate": 0.074, "verdict": "~₹5,550"}},
   {"name": "Joint, two adults, ₹15,00,000 at 7.4%: 15,00,000 × 0.074 ÷ 12 = ₹9,250 a month, × 60 = ₹5,55,000; your half a year 1,11,000 ÷ 2 = ₹55,500",

@@ -10,7 +10,7 @@ from taxjs import F  # noqa: E402  Budget figures, read from static/tax.js
 QUARTER = C.RATE_QTR["span"]
 RATES = dict(ssy=8.2, scss=8.2, nsc=7.7, kvp=7.5, ppf=7.1, td5=7.5, mis=7.4)  # mis: Post Office Monthly Income Scheme
 KVP_MONTHS = 115  # the months a KVP takes to double at RATES["kvp"]
-CHECKED = "2027-01-01"
+CHECKED = "2026-12-09"  # the whole pages; the quarter's rates were read on 1 January 2027
 
 DATA = dict(
     quarter=QUARTER, rates=RATES, kvpMonths=KVP_MONTHS, startYear=2026,

@@ -53,9 +53,6 @@ const CASES = [
     ["was due to end", a ? i.ends.some((e) => has(e.text, "FAST-DS 2026 was due to end on 31 December 2026")) : !i.ends.length, JSON.stringify(i.ends)]]],
   ["31 December 2026", "states/odisha/", (i, a) => [
     ["was due to end", a ? i.ends.some((e) => has(e.text, "was due to end on 31 December 2026")) : !i.ends.length, JSON.stringify(i.ends)]]],
-  ["31 December 2026", "ppf-calculator/", (i, a) => [
-    ["rate-quarter line", i.rateSpan === (a ? "shown" : "hidden"), i.rateSpan],
-    ["TB.rateNote()", has(i.rateNote, "These were the rates for October to December 2026") === a, i.rateNote]]],
   ["31 December 2026", "hi/old-vs-new/", (i) => [
     ["no 31 December dated text on the Hindi page", i.decDated === 0, "" + i.decDated],
     ["menu and season unchanged", i.menu.join() === "31 मार्च से पहले" && i.season === "hidden", i.menu.join() + " / season " + i.season]]],
@@ -88,6 +85,9 @@ const CASES = [
       : i.links.includes("/taxbachat/march-tax-saver/|How much room is left before 31 March") && !i.links.includes("/taxbachat/tax-saving-plan/|Plan next year’s tax saving"), ""],
     ["menu", i.menu.join() === (a ? "Tax saving" : "Before 31 March"), i.menu.join()],
     ["season strip", i.season === (a ? "shown" : "hidden") && (!a || has(i.seasonText, "Tax year 2026-27 has ended")), i.season]]],
+  ["31 March 2027", "ppf-calculator/", (i, a) => [
+    ["rate-quarter line", i.rateSpan === (a ? "shown" : "hidden"), i.rateSpan],
+    ["TB.rateNote()", has(i.rateNote, "These were the rates for January to March 2027") === a, i.rateNote]]],
   ["31 March 2027", "salary-simulator/", (i, a) => [
     ["31 March step", a ? has(i.main, "Tax year 2026-27 has ended") && !has(i.main, "By 31 March 2027") : has(i.main, "By 31 March 2027") && i.days.join() === ", today", i.days.join()],
     ["countdown on the same line", a || has(i.main, "By 31 March 2027, today"), i.mainLine(/By 31 March 2027/)],
@@ -140,7 +140,7 @@ async function snap(page) {
     const vis = (e) => !!e && e.isConnected && !e.closest("[hidden]");
     const main = document.querySelector("main"), o = document.querySelector(".calc .out, #tout, .out");
     const dl = document.querySelector(".dlcard"), at = document.querySelector(".atnext"), se = document.getElementById("season");
-    const rate = document.querySelector('[data-from="2027-01-01"]:not(.endnote)');
+    const rate = [...document.querySelectorAll("main [data-from]:not(.endnote)")].find((e) => /rate for the next quarter is not on this site/.test(e.textContent));
     // the menu's 31 March item: the link either side of the switch, wherever the menu puts it
     const menu = [...document.querySelectorAll('.mp a[href="/taxbachat/deadlines/31-march/"][data-until], .mp a[href="/taxbachat/tax-saving-plan/"][data-from]')]
       .filter(vis).map((a) => a.textContent.trim());

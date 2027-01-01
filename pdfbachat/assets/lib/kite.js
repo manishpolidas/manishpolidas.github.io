@@ -25,7 +25,7 @@
   addEventListener("pb-skin", () => { last(); ribbons(); if (!on()) { clean(); for (const x of d.querySelectorAll(".fold-won")) x.remove(); } });
 
   /* ---------- From page to page ---------- */
-  const calm = matchMedia("(prefers-reduced-motion:reduce)"), KEY = "fold-move", KINDS = ["fold-list", "fold-tool", "fold-back"], idOf = (u) => { const p = new URL(u, location.href).pathname; return p.startsWith(base) ? p.slice(base.length).replace(/\/$/, "") : "/"; }, tool = () => d.getElementById("tool")?.dataset.tool;
+  const calm = matchMedia("(prefers-reduced-motion:reduce)"), KEY = "pb-kite", KINDS = ["fold-list", "fold-tool", "fold-back"], idOf = (u) => { const p = new URL(u, location.href).pathname; return p.startsWith(base) ? p.slice(base.length).replace(/\/$/, "") : "/"; }, tool = () => d.getElementById("tool")?.dataset.tool;
   let hit = null; // the link that was pressed last
   d.addEventListener("click", (e) => { const a = e.target.closest?.("a[href]"); if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) hit = { a, x: from || a, at: performance.now(), href: a.href }; from = null; }, true);
   const sheet = (k) => { const i = d.createElement("i"); i.className = "fold-sheet " + k; i.setAttribute("aria-hidden", "true"); d.body?.append(i); return i; };

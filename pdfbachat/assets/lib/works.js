@@ -1,7 +1,7 @@
 // The paper works: what moves in this theme. The camera between the town and a machine, sheets on the belts, the lorry when a file is ready.
 // Loaded only when the theme is chosen. It adds decoration only (aria-hidden, no clicks) and takes it away when another theme is chosen.
 (() => {
-  const d = document, h = d.documentElement, on = () => h.dataset.skin === "works", calm = matchMedia("(prefers-reduced-motion:reduce)"), KEY = "works-cam";
+  const d = document, h = d.documentElement, on = () => h.dataset.skin === "works", calm = matchMedia("(prefers-reduced-motion:reduce)"), KEY = "pb-works";
   const base = h.dataset.base || "/pdfbachat/", page = (u) => { try { const p = new URL(u, location.href); return p.origin === location.origin && p.pathname.startsWith(base) ? p.pathname.slice(base.length).replace(/\/$/, "") : null; } catch { return null; } };
   const px = (s) => parseFloat(s) || 0, mem = (v) => { try { if (v === undefined) return JSON.parse(sessionStorage[KEY] || "null"); if (v) sessionStorage[KEY] = JSON.stringify(v); else delete sessionStorage[KEY]; } catch { return null; } };
   const seen = (p) => p && p.x > -60 && p.x < innerWidth + 60 && p.y > -40 && p.y < innerHeight + 60;

@@ -83,7 +83,7 @@
   d.addEventListener("pointerover", (e) => { if (e.pointerType === "touch") return; const a = tile(e); if (a && !a.contains(e.relatedTarget) && !a.querySelector(".wd-go")) { hush(); play(a); } });
   d.addEventListener("focusin", (e) => { const a = tile(e); if (a && a.matches(":focus-visible")) play(a); });
   d.addEventListener("visibilitychange", () => d.hidden && hush());
-  function opening() { if (!on() || calm.matches || d.hidden || mem.get("wd-seen") || scrollY > 40) return; const u = $(".tools9"); if (!u) return; mem.set("wd-seen", 1); u.classList.add("wd-open"); $$("a", u).forEach((a, i) => { a.style.setProperty("--n", i + 1); turns.push(setTimeout(() => play(a), 1150 + i * 240)); }); turns.push(setTimeout(() => u.classList.remove("wd-open"), 1500)); }
+  function opening() { if (!on() || calm.matches || d.hidden || mem.get("pb-acting-seen") || scrollY > 40) return; const u = $(".tools9"); if (!u) return; mem.set("pb-acting-seen", 1); u.classList.add("wd-open"); $$("a", u).forEach((a, i) => { a.style.setProperty("--n", i + 1); turns.push(setTimeout(() => play(a), 1150 + i * 240)); }); turns.push(setTimeout(() => u.classList.remove("wd-open"), 1500)); }
 
   /* ---------- A click on a word opens its tool at once, while no paper is on the desk. With papers, or when a tool is dragged, home.js does what it always does. ---------- */
   let down = null, dragged = false; addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; dragged = false; }, true); addEventListener("pointermove", (e) => { if (down && e.buttons && Math.hypot(e.clientX - down[0], e.clientY - down[1]) >= 8) dragged = true; }, true);
@@ -107,10 +107,10 @@
     if (!on() || !e.viewTransition) return; const go = e.activation?.entry?.url; if (calm.matches || d.body.classList.contains("has") || !go) return e.viewTransition.skipTransition(); hush();
     const id = idOf(go), tool = idOf(location.href); let how = "plain"; clean();
     if (from && Date.now() - from.at < 1500 && id && id !== "privacy" && id !== "about" && shown(from.a) && lay2(from.a)) how = "in"; else if (id === "" && tool && $("#tool")) { how = "back"; const t = $(".top h1"); if (shown(t)) name(t, "wd-word"); }
-    h.dataset.wdMove = how; mem.set("wd-move", { how, id, tool, at: Date.now() }); e.viewTransition.finished.finally(clean);
+    h.dataset.wdMove = how; mem.set("pb-acting-move", { how, id, tool, at: Date.now() }); e.viewTransition.finished.finally(clean);
   });
   addEventListener("pagereveal", (e) => {
-    const m = mem.get("wd-move"); mem.set("wd-move"); if (!e.viewTransition) return; if (!on() || calm.matches) return e.viewTransition.skipTransition(); clean(); find(); let how = m && Date.now() - m.at < 6000 ? m.how : "plain";
+    const m = mem.get("pb-acting-move"); mem.set("pb-acting-move"); if (!e.viewTransition) return; if (!on() || calm.matches) return e.viewTransition.skipTransition(); clean(); find(); let how = m && Date.now() - m.at < 6000 ? m.how : "plain";
     if (how === "in") { const t = $(".top h1"); shown(t) ? name(t, "wd-word") : 0; } if (how === "back") { const a = $$(`.tools9 a[data-t="${m.tool}"],.drawers details[open] a[data-t="${m.tool}"]`).find(shown) || $$(".drawers details").find((x) => x.querySelector(`a[data-t="${m.tool}"],a[href$="/${m.tool}/"],a[href="${m.tool}/"]`))?.querySelector("summary"); if (!a || !lay2(a)) how = "plain"; }
     h.dataset.wdMove = how; window.wdMoved = how; e.viewTransition.finished.finally(clean);
   });

@@ -6,7 +6,7 @@
 (() => {
   "use strict";
   const d = document, H = d.documentElement, W = window, on = () => H.dataset.skin === "ink", q = (s, r = d) => r.querySelector(s), calm = matchMedia("(prefers-reduced-motion:reduce)");
-  const src = d.currentScript ? d.currentScript.src : "", at = (f) => new URL("../ink/" + f, src || location.href).href, KEY = "ink-mv", SEEN = "ink-seen";
+  const src = d.currentScript ? d.currentScript.src : "", at = (f) => new URL("../ink/" + f, src || location.href).href, KEY = "pb-ink", SEEN = "pb-ink-seen";
   const mem = (k, v) => { try { if (v === undefined) return sessionStorage[k]; if (v === null) sessionStorage.removeItem(k); else sessionStorage[k] = v; } catch {} };
   const cs = (e, k) => getComputedStyle(e).getPropertyValue(k).trim(), deco = (c) => { const e = d.createElement("i"); e.className = c; e.setAttribute("aria-hidden", "true"); return e; };
   const isHome = () => !!d.body && d.body.classList.contains("home");

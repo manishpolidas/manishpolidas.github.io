@@ -63,7 +63,7 @@ const createPdf = { mount(root, tool) {
   }
   let kept = null, held = {}, want = null; document.addEventListener("selectionchange", () => { const s = getSelection(); if (s.rangeCount && page.contains(s.anchorNode)) { kept = s.getRangeAt(0).cloneRange(); marks(); } });
   const back = () => { page.focus(); if (kept && page.contains(kept.startContainer)) { const s = getSelection(); const st = { ...held }; s.removeAllRanges(); s.addRange(kept); if (kept.collapsed) for (const c in st) if (document.queryCommandState(c) !== st[c]) document.execCommand(c); } };
-  const inside = (q) => { const n = kept?.startContainer, e = n && (n.nodeType === 1 ? n : n.parentElement), c = e?.closest(q); return c && page.contains(c) && c !== page ? c : null; };
+  const inside = (q) => { const s = getSelection(), n = s.rangeCount && page.contains(s.anchorNode) ? s.getRangeAt(0).startContainer : kept?.startContainer, e = n && (n.nodeType === 1 ? n : n.parentElement), c = e?.closest(q); return c && page.contains(c) && c !== page ? c : null; };
 
   const B = (t, label, fn, o = {}) => el("button.ib" + (o.wide ? ".t" : ""), { type: "button", title: label, "aria-label": label, "data-c": o.c, style: o.style, onmousedown: (e) => e.preventDefault(), onclick: fn }, t), S = () => el("span.sep");
   const block = el("select", { "aria-label": "Paragraph style", onchange: () => { back(); exec("formatBlock", block.value); } }, [["p", "Normal"], ["h1", "Heading 1"], ["h2", "Heading 2"], ["h3", "Heading 3"], ["blockquote", "Quote"], ["pre", "Code"]].map(([v, l]) => el("option", { value: v }, l)));

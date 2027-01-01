@@ -478,7 +478,7 @@ const split = {
   async run({ file, opts: o, progress }) {
     gc.P = await L.lib(); const src = await openLib(file.bytes), n = src.getPageCount(), base = stem(file.name), pn = (ix) => (ix.length === 1 ? `page-${pad(ix[0] + 1, n)}` : `pages-${rangeName(ix)}`);
     if (o.mode === "size") {
-      const lim = (o.mb || 1) * 1048576, { uses, kg } = weigh(src); let a = 0, over = 0; const outs = [];
+      const lim = (o.mb || 1) * 1e6, { uses, kg } = weigh(src); let a = 0, over = 0; const outs = [];
       while (a < n) {
         const seen = new Set(); let w = 1200, b = a;
         while (b < n) { let add = 400; for (const t of uses[b]) if (!seen.has(t)) add += kg.get(t) || 0; if (b > a && w + add > lim) break; w += add; uses[b].forEach((t) => seen.add(t)); b++; }

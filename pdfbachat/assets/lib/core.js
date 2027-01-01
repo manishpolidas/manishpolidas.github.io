@@ -3,7 +3,7 @@ import { check, inJob, onStop, stopping, until } from "./stop.js";
 import { LANGS, asDrawn, breadth, cjk, glue, hasRtl, isRtl, langName, langOptions, langOrder, langStart, readOrder, startsRtl, undirected, undrawn, unspace } from "./langs.js";
 export * from "./langs.js";
 const V = new URL("../vendor/", import.meta.url).href;
-const once = (f) => { let p; return () => (p ||= f()); };
+const once = (f) => { let p; return () => (p ||= f().catch((e) => { p = null; throw e; })); }; // one that did not load is asked for again
 /** Pages often share one list of fonts and pictures. Drawing on a page would add to that one list and then write all of it into every page, so a long file grew a hundred times. Each page gets a list of its own first. */
 /** Page content -> [how many q it needs before it, how many it leaves open]. */
 function unclosed(P, node) {

@@ -1,7 +1,7 @@
 // "Only if": the condition on a step of a workflow. A step has none, or one of these: {if: "larger" | "smaller", n, unit: "MB" | "KB"}, {if: "more" | "fewer", n}, {if: "scan"}, {if: "text"}, {if: "name", words}.
 // It is held against the file as it is when it reaches the step. Here is what is asked and what is said; pile.js measures the file. Checked by _src/test-only.mjs.
 import { plural, size } from "./core.js";
-const UNIT = { KB: 1024, MB: 1048576 }, KINDS = ["larger", "smaller", "more", "fewer", "scan", "text", "name"]; // the same KB and MB as size() shows
+const UNIT = { KB: 1e3, MB: 1e6 }, KINDS = ["larger", "smaller", "more", "fewer", "scan", "text", "name"]; // the same KB and MB as size() shows
 const SIZE = /^(larger|smaller)$/, PAGES = /^(more|fewer)$/;
 
 /** The fields under the options of a step. Their names start with "only", so that they never meet those of a tool. */
@@ -13,7 +13,7 @@ export const ASKS = [
   { id: "only_words", label: "Words in the name", type: "text", hint: "Put a comma between them: one of them is enough", placeholder: "invoice, bill", show: (o) => o.only === "name" },
 ];
 export const HINT = {
-  size: "Measured when the file reaches this step. Pictures and Word files are measured as the PDF they became. 1 MB is 1024 KB here, as in all sizes on this page. Many forms count a little less: for a limit of 1 MB, type 0.95.", scan: "One page is enough: a page that is a picture, with no text or only a little, such as a page number.", text: "On every page that is not empty. A picture that fills the page, with only a little text on it, does not count as text.", name: "The name as it is at this step. Large and small letters are the same.",
+  size: "Measured when the file reaches this step. Pictures and Word files are measured as the PDF they became. 1 MB is 1,000 KB here, as in all sizes on this page.", scan: "One page is enough: a page that is a picture, with no text or only a little, such as a page number.", text: "On every page that is not empty. A picture that fills the page, with only a little text on it, does not count as text.", name: "The name as it is at this step. Large and small letters are the same.",
 };
 export const hint = (o) => (!o ? "" : SIZE.test(o.if) ? HINT.size : HINT[o.if] || "") + (o ? " A file that does not fit skips this step and goes on as it is." : "");
 /** What was typed as a size -> a number, or null. As text, since a number field of this page drops a comma: 1,5 would become 15. A comma before three digits may be of either kind, so it is not guessed. */

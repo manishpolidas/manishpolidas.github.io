@@ -185,7 +185,7 @@ const using = (fn, how = {}) => (x) => open(x.file, async (d) => {
     for (const b of pics) b.png = await cut((drawnAs[!!b.words] ||= await render(p.pg, { scale: Math.min(3, Math.sqrt(12e6 / (p.w * p.h))), noText: !b.words })), b); Object.values(drawnAs).forEach(free); await tick();
   }
   if (!h.empty && !ps.some((p) => p.items.some((i) => i.s.trim()))) throw new UserError(left.length ? `“${f.name}” is a scan: its pages are pictures without text. Set “Read scanned pages (OCR)” to Automatic.` : `No text was found in “${f.name}”.`);
-  { const used = [...new Set(ps.flatMap((p) => (p.blocks || []).map((b) => b.head).filter((n) => n > 0)))].filter(Number.isInteger).sort(); for (const p of ps) for (const b of p.blocks || []) if (b.type !== "table" && b.head > 0) b.head = used[0] + used.indexOf(b.head); } // no step is left out between two headings
+  { const used = [...new Set(ps.flatMap((p) => (p.blocks || []).map((b) => b.head).filter((n) => n > 0)))].filter(Number.isInteger).sort(), over = []; for (const p of ps) for (const b of p.blocks || []) if (b.type !== "table" && b.head > 0) { b.rank = used[0] + used.indexOf(b.head); while (over.length && over.at(-1).rank >= b.rank) over.pop(); b.head = over.length ? over.at(-1).head + 1 : b.rank; over.push(b); } } // no step is left out between two headings. rank: by the size of the letters alone
   const y = await fn({ ...x, pages: ps, doc: d }), read = ps.filter((p) => p.scan).map((p) => p.no);
   return { ...(odd.length && { warn: "Look at this first" }), outs: y.outs || y, html: y.html, note: [odd.length && `Page ${list(odd)} ${odd.length > 1 ? "were" : "was"} not read well. If the writing is in another language, choose it under Language of the scan and make the file again.`, y.note, read.length && `Read with OCR: page ${list(read)}. Check names and figures.`, left.length && `Left out, because OCR is off: page ${list(left)}.`].filter(Boolean).join(" ") };
 });
@@ -351,9 +351,10 @@ const epub = {
   run: using(async ({ pages: ps, doc, file: f, opts: o }) => {
     const title = o.title?.trim() || (await titleOf(doc, f)), author = o.author?.trim() || (await infoOf(doc)).Author || "", pics = [], ch = [];
     const src = (b) => { if (!b.png) return ""; const name = `p${pics.length + 1}.png`; pics.push({ name, bytes: b.png }); return name; }, add = (t, bs) => { const h = htmlOf(bs, src); if (h.trim()) ch.push({ title: t.slice(0, 120), html: h }); };
-    const bs = o.ch === "page" ? [] : flow(ps), lv = o.ch === "head" && [1, 2, 3].find((n) => bs.filter((b) => b.head === n).length > 1);
+    const bs = o.ch === "page" ? [] : flow(ps), lv = o.ch === "head" && [1, 2, 3].find((n) => bs.filter((b) => b.rank === n).length > 1);
+    const bare = (l) => !ch.length && l.every((x) => x.type === "p") && l.reduce((n, x) => n + x.text.length, 0) < 90; // only the line at the top of the page: no chapter of its own
     if (o.ch === "page") ps.forEach((p) => add(`Page ${p.no}`, p.blocks)); else if (!lv) add(title, bs);
-    else { let cur = [], t = title; for (const b of bs) { const top = b.type === "h" && b.head <= lv; if (top && cur.some((x) => x.type !== "h" || (x.head <= lv && b.head <= x.head))) { add(t, cur); cur = []; } if (top && !cur.length) t = b.text; cur.push(b); } add(t, cur); }
+    else { let cur = [], t = title; for (const b of bs) { const top = b.type === "h" && b.rank <= lv; if (top && !bare(cur) && cur.some((x) => x.type !== "h" || (x.rank <= lv && b.rank <= x.rank))) { add(t, cur); cur = []; } if (top && (!cur.length || bare(cur))) t = b.text; cur.push(b); } add(t, cur); }
     let cover = null; if (o.cover) { const c = await render(ps[0].pg, { width: 1200 }); cover = await toBytes(c, MIME.jpg, 0.85); free(c); }
     return { outs: [out(stem(f.name) + ".epub", await epubOf({ title, author, lang: langOf(ps), chapters: ch, pics, cover }))], note: `${plural(ch.length, "chapter")}.` };
   }, (o) => ({ pics: o.pics })),

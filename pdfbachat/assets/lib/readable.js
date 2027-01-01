@@ -53,6 +53,26 @@ export function ready(c) {
   c.scale ||= Math.max(w, h) / 842; return c;
 }
 
+/** The light made even and no more, for writing with strokes too fine for the cleaning above: each dot is divided by the paper around it, and what is nearly as light as the paper becomes white. */
+function even(c) {
+  const w = c.width, h = c.height, g = c.getContext("2d"), im = g.getImageData(0, 0, w, h), d = im.data, v = greys(d, w * h), q = 4, W = Math.ceil(w / q), H = Math.ceil(h / q), n = new Uint32Array(256); if (white(v)) return false; let k = new Float32Array(W * H), m = new Uint8Array(W * H);
+  for (let y = 0; y < h; y++) for (let x = 0, o = ((y / q) | 0) * W, r = y * w; x < w; x++) { k[o + ((x / q) | 0)] += v[r + x]; m[o + ((x / q) | 0)]++; } k = k.map((x, i) => x / m[i]); for (const x of k) n[x | 0]++;
+  const at = (p) => { let i = 0; for (let s = 0; i < 255 && (s += n[i]) < k.length * p; ) i++; return i; }, top = at(0.9); if (at(0.5) < top * 0.4) return false; // light writing on a dark page
+  // The brightest nearby, then the darkest of those, then the usual of those. Writing wider than this is a dark picture or a coloured bar, and is no shadow.
+  const z = Math.max(4, Math.round(Math.max(W, H) / 50)), line = (f, dx, dy) => { const o = new Float32Array(k.length); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const a = []; for (let i = -z; i <= z; i++) a.push(k[clamp(y + i * dy, 0, H - 1) * W + clamp(x + i * dx, 0, W - 1)]); o[y * W + x] = f(a); } k = o; };
+  for (const f of [(a) => Math.max(...a), (a) => Math.min(...a), (a) => a.reduce((x, y) => x + y) / a.length]) { line(f, 1, 0); line(f, 0, 1); }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4, p = k[((y / q) | 0) * W + ((x / q) | 0)], t = clamp((p / top - 0.38) / 0.1, 0, 1), b = p * t + top * (1 - t); d[i] = d[i + 1] = d[i + 2] = (v[i >> 2] / b) * 255; }
+  const e = clamp(1 - 1.5 * flicker(d, w, h), 0.7, 0.95); for (let i = 0; i < d.length; i += 4) d[i] = d[i + 1] = d[i + 2] = d[i] / e; g.putImageData(im, 0, 0); return true;
+}
+/** What is white on by, the same page with only its light made even, becomes white on c too: on an empty part of a photo the cleaning above leaves specks, and they would be read as letters. */
+function only(c, by) {
+  const w = c.width, h = c.height, g = c.getContext("2d"), im = g.getImageData(0, 0, w, h), d = im.data, e = by.getContext("2d").getImageData(0, 0, w, h).data, z = Math.max(6, Math.round(c.scale * 3)), W = Math.ceil(w / z), H = Math.ceil(h / z), n = new Uint16Array(W * H);
+  for (let y = 0; y < h; y++) for (let x = 0, o = ((y / z) | 0) * W; x < w; x++) if (e[(y * w + x) * 4] < 246) n[o + ((x / z) | 0)]++;
+  const near = (X, Y) => { for (let y = Math.max(0, Y - 1); y <= Math.min(H - 1, Y + 1); y++) for (let x = Math.max(0, X - 1); x <= Math.min(W - 1, X + 1); x++) if (n[y * W + x] >= z * z * 0.05) return true; return false; };
+  for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) if (!near(X, Y)) for (let y = Y * z; y < Math.min(h, Y * z + z); y++) for (let x = X * z; x < Math.min(w, X * z + z); x++) { const i = (y * w + x) * 4; d[i] = d[i + 1] = d[i + 2] = 255; }
+  g.putImageData(im, 0, 0);
+}
+
 /* ---------- Reading all of it ---------- */
 const abc = (s) => (s.match(/[\p{L}\p{M}]/gu) || []).length, sum = (l, f) => l.reduce((n, x) => n + f(x), 0), mid = (a) => (a.length ? [...a].sort((x, y) => x - y)[a.length >> 1] : 0);
 const over = (a, b) => { const w = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), h = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0); return w > 0 && h > 0 ? (w * h) / Math.max(1, Math.min((a.x1 - a.x0) * (a.y1 - a.y0), (b.x1 - b.x0) * (b.y1 - b.y0))) : 0; };
@@ -86,8 +106,6 @@ async function missed(c, w, lines) {
   const got = loose.flatMap((l) => l.words); return [...res.map((l) => ({ ...l, words: l.words.filter((x) => keep.includes(x) || !got.some((q) => over(q.bbox, x.bbox) > 0.3)) })).filter((l) => l.words.length), ...loose];
 }
 
-/** Is a page free of noise? */
-function clear(c) { const w = c.width, h = c.height, d = c.getContext("2d").getImageData(0, 0, w, h).data; return white(greys(d, w * h)) || flicker(d, w, h) < 0.05; }
 /** Is this a paper with a grey ground, but clear? */
 function calm(c) { const w = c.width, h = c.height, d = c.getContext("2d").getImageData(0, 0, w, h).data; return !white(greys(d, w * h)) && flicker(d, w, h) < 0.05; }
 /** Only these lines of a picture, on white, or on the grey of the paper so that no edge shows. */
@@ -111,6 +129,7 @@ async function again(c, w, lines) {
 }
 
 const SCRIPT = { hin: "Devanagari", mar: "Devanagari", ben: "Bengali", guj: "Gujarati", tam: "Tamil", tel: "Telugu", kan: "Kannada", ara: "Arabic", rus: "Cyrillic", ukr: "Cyrillic", kor: "Hangul", chi_sim: "Han", jpn: "Han" };
+const INDIA = /hin|mar|ben|guj|tam|tel|kan/;
 /** With two languages at once, a word of one is sometimes taken for letters of the other. Such lines are read again in their own language alone, and only the strange words are changed. */
 async function strange(c, w, lines) {
   const langs = w.langs || "", l = langs.split("+"), own = l.find((k) => SCRIPT[k]); if (l.length !== 2 || !own || !l.includes("eng")) return lines;
@@ -127,6 +146,20 @@ async function strange(c, w, lines) {
       const near = x.words.filter((t) => r.some((n) => over(n.bbox, t.bbox) > 0.5)), sure = sum(r, (t) => t.confidence) / r.length, was = sum(near, (t) => t.confidence) / near.length; if (sure < (bad ? Math.max(60, was + 5) : Math.max(45, was - 25)) || near.some((t) => !odd.includes(t) && t.confidence > sure)) continue;
       x.words = inLine([...x.words.filter((t) => !near.includes(t)), ...r]);
     }
+  }, async () => { await w.reinitialize(langs); await w.setParameters({ tessedit_pageseg_mode: "6" }); });
+  return lines;
+}
+
+/** English leads in Indian writing, as it knows the figure 1. But it takes figures of that writing for its own: ११ becomes 22. So on a page with such figures, and where a number is not sure, the numbers are read again in the own language alone. Only a sure reading in figures of that writing counts. */
+async function figures(c, w, lines) {
+  const langs = w.langs || "", [a, own, more] = langs.split("+"); if (a !== "eng" || !SCRIPT[own] || more) return lines;
+  const theirs = /^[\p{P}\p{S}]*(?:(?![0-9])\p{Nd}[\p{P}\p{S}]*)+$/u, page = lines.some((l) => l.words.some((x) => theirs.test(x.text))), mine = new RegExp(`\\p{Script=${SCRIPT[own]}}`, "u"), jobs = []; if (!lines.some((l) => mine.test(l.words.map((x) => x.text).join("")))) return lines;
+  // 3१/०१/२०२६: one number in two kinds of figures. The few follow the many, and the word stays one to be checked.
+  for (const l of lines) for (const x of l.words) { const own = x.text.match(/(?![0-9])\p{Nd}/gu), few = x.text.match(/[0-9]/g); if (own && few && own.length >= few.length) { const z = own[0].codePointAt(0); let zero = z; while (/\p{Nd}/u.test(String.fromCodePoint(zero - 1))) zero--; x.text = x.text.replace(/[0-9]/g, (d) => String.fromCodePoint(zero + +d)); x.confidence = Math.min(x.confidence, 50); } }
+  for (const l of lines) { const odd = l.words.filter((x) => !/\p{L}/u.test(x.text) && (theirs.test(x.text) ? x.confidence < 85 : /\d/.test(x.text) ? page || x.confidence < 75 : page && /\p{S}/u.test(x.text) && x.confidence < 88)); if (odd.length) jobs.push({ l, odd }); } if (!jobs.length) return lines;
+  await after(async () => {
+    const o = alone(c, jobs.map((j) => j.l)); await w.reinitialize(own); await w.setParameters({ tessedit_pageseg_mode: "6" }); const more = linesIn((await w.recognize(o, {}, { blocks: true })).data).flatMap((l) => l.words); o.width = 0;
+    for (const { l, odd } of jobs) for (const x of odd) { const n = more.filter((t) => over(t.bbox, x.bbox) > 0.5); if (n.length === 1 && (theirs.test(x.text) ? n[0].confidence >= Math.max(65, x.confidence + 10) : n[0].confidence >= 80 || (page && x.confidence < 75 && n[0].confidence > Math.max(50, x.confidence))) && theirs.test(n[0].text) && Math.abs(n[0].bbox.x1 - n[0].bbox.x0 - x.bbox.x1 + x.bbox.x0) < (x.bbox.y1 - x.bbox.y0) * 0.8) l.words = inLine([...l.words.filter((t) => t !== x), n[0]]); }
   }, async () => { await w.reinitialize(langs); await w.setParameters({ tessedit_pageseg_mode: "6" }); });
   return lines;
 }
@@ -190,14 +223,16 @@ function backTo(m, l) {
  * c is changed: it comes back white and clean, as far as that was needed.
  */
 export async function readWhole(c, w) {
-  // Chinese, Japanese and Korean signs have more fine strokes than the cleaning can keep. A clear page is read as it is.
-  if (/chi|jpn|kor/.test(w.langs || "") && clear(c)) {
-    await w.setParameters({ tessedit_pageseg_mode: "6", user_defined_dpi: String(Math.round(c.scale * 72)) }); const { data } = await w.recognize(c, {}, { blocks: true, text: true }); for (const b of data.blocks || []) for (const p of b.paragraphs) for (const l of p.lines) l.words = l.words.filter((x) => x.confidence > 10); return { rule: scanRules(c), first: data, data };
+  // Chinese, Japanese and Korean signs have more fine strokes than the cleaning can keep. Only the light is made even and the page put straight. Then it is read as it is.
+  if (/chi|jpn|kor/.test(w.langs || "")) {
+    even(c); const tilt = lean(c), r = tilt && placed(c, -tilt, 1), k = tilt ? r.c : c, m = tilt && r.m.inverse(); k.scale = c.scale;
+    await w.setParameters({ tessedit_pageseg_mode: "6", user_defined_dpi: String(Math.round(c.scale * 72)) }); const { data } = await w.recognize(k, {}, { blocks: true, text: true }); if (tilt) k.width = 0;
+    for (const b of data.blocks || []) for (const p of b.paragraphs) { for (const l of p.lines) l.words = l.words.filter((x) => x.confidence > 10); if (tilt) p.lines = p.lines.filter((l) => l.words.length).map((l) => backTo(m, l)); } return { rule: scanRules(c), first: data, data };
   }
   // The share of rows with ink in them down a lane: a gap between words that comes from a stamp is not a lane.
   const dark = (x, y0, y1) => { const y = Math.round(y0), n = Math.max(1, Math.round(y1) - y), d = k.getContext("2d").getImageData(Math.max(0, Math.round(x) - 1), y, 3, n).data; let s = 0; for (let i = 0; i < n; i++) if (Math.min(d[i * 12], d[i * 12 + 4], d[i * 12 + 8]) < 120) s++; return s / n; };
   const sign = (x, l) => (/[\p{L}\p{N}]/u.test(x.text) ? x.confidence < (/\d/.test(x.text) ? 25 : x.text.replace(/[^\p{L}]/gu, "").length < 3 ? 35 : l.confidence > 70 ? 0 : 8) : x.confidence < 60 || (/^[|_~"'“”‘’.,:=«»\\/+-]+$/.test(x.text) && (x.confidence < 90 || /^[|_~]+$/.test(x.text)))); // specks and ends of lines
-  const plain = calm(c) ? copyOf(c) : null; ready(c); let k = c, back = null; const tilt = lean(c); if (tilt) { const r = placed(c, -tilt, 1); k = r.c; k.scale = c.scale; back = r.m.inverse(); }
+  const plain = calm(c) ? copyOf(c) : null, soft = INDIA.test(w.langs || "") && copyOf(c), on = soft && even(soft); ready(c); if (on) only(c, soft); if (soft) soft.width = 0; let k = c, back = null; const tilt = lean(c); if (tilt) { const r = placed(c, -tilt, 1); k = r.c; k.scale = c.scale; back = r.m.inverse(); }
   // One block is best everywhere but in Arabic, where the reader's own search for lines keeps more of the dots.
   const rule = scanRules(k); await w.setParameters({ tessedit_pageseg_mode: /ara/.test(w.langs || "") ? "3" : "6", user_defined_dpi: String(Math.round(c.scale * 72)) }); const all = linesIn((await w.recognize(k, {}, { blocks: true })).data).map((l) => ({ ...l, words: l.words.filter((x) => x.text.trim()) })).filter((l) => l.words.length); let lines = all.map((l) => ({ ...l, words: l.words.filter((x) => hangul(l.text) || !(x.bad = sign(x, l))) })).filter((l) => l.words.length);
   // Read badly all over: another language or another way up is what helps, and closer looks would only take time.
@@ -208,7 +243,7 @@ export async function readWhole(c, w) {
     const lost = all.flatMap((l) => l.words.filter((x) => { const h = x.bbox.y1 - x.bbox.y0, b = l.bbox.y1 - l.bbox.y0; return x.bad && h > b * 0.45 && h < b * 1.3 && x.bbox.x1 - x.bbox.x0 > h * 0.6; }));
     for (const x of lost) { const y = (x.bbox.y0 + x.bbox.y1) / 2, l = lines.find((q) => !hangul(q.text) && y > q.bbox.y0 && y < q.bbox.y1 && x.bbox.x0 > q.bbox.x0 - (q.bbox.y1 - q.bbox.y0) * 3 && x.bbox.x1 < q.bbox.x1 + (q.bbox.y1 - q.bbox.y0) * 3); if (l && !l.words.some((q) => over(q.bbox, x.bbox) > 0.3)) { l.words = inLine([...l.words, x]); } }
     if (plain) { const q = tilt ? placed(plain, -tilt, 1).c : plain; if (tilt) plain.width = 0; q.scale = c.scale; scanRules(q); lines = await again(q, w, lines); q.width = 0; }
-    lines = (await strange(k, w, lines)).map((l) => ({ ...l, words: l.words.filter((x) => !x.bad) })).filter((l) => l.words.length);
+    lines = (await figures(k, w, await strange(k, w, lines))).map((l) => ({ ...l, words: l.words.filter((x) => !x.bad) })).filter((l) => l.words.length);
   } lines = lanes(byRows(inOrder(lines), rule, k.scale), dark); if (tilt) { lines = lines.map((l) => backTo(back, l)); k.width = 0; const q = (p, x, y, s) => ({ ...p, ...s(back.transformPoint({ x: x * c.scale, y: y * c.scale })) }); rule.h = rule.h.map((p) => q(p, (p.a + p.b) / 2, p.p, (z) => ({ p: z.y / c.scale, a: z.x / c.scale - (p.b - p.a) / 2, b: z.x / c.scale + (p.b - p.a) / 2 }))); rule.v = rule.v.map((p) => q(p, p.p, (p.a + p.b) / 2, (z) => ({ p: z.x / c.scale, a: z.y / c.scale - (p.b - p.a) / 2, b: z.y / c.scale + (p.b - p.a) / 2 }))); }
   if (plain) plain.width = 0;
   // One form for each word, and no joiner at its end: nothing shows it, and a search in another program would miss the word.

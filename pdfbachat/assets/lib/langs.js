@@ -41,6 +41,9 @@ export function langStart(o) { const s = startLangs(), k = s.find((x) => x !== "
 /** The order the reader wants. The Indian files alone misread digits, above all 1, so English leads them. The others know digits, and read their own letters best when they lead. */
 export function langOrder(v) { const l = [...new Set(String(v).split("+"))], lead = l.filter((k) => k !== "eng" && !INDIA.test(k)); return [...lead, ...(l.includes("eng") ? ["eng"] : []), ...l.filter((k) => INDIA.test(k))].join("+"); }
 
+/** Hindi alone loses most numbers with a 1 in them: "14" comes out as "4" or as nothing. So the Indian languages are always read together with English. */
+export const withDigits = (v) => { const l = String(v).split("+"); return langOrder(l.some((k) => INDIA.test(k)) ? v + "+eng" : v); };
+
 /* ---------- Writing without spaces ---------- */
 const FULL = "\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\u3001-\\u303F\\u30FB\\u30FC\\uFF01-\\uFF65", CJK = new RegExp(`[${FULL}]`, "u"), NEAR = /[\p{Nd}\p{P}\p{S}]/u;
 export const cjk = (s) => CJK.test(s);

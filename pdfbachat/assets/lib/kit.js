@@ -26,7 +26,7 @@ export const button = (label, onclick, cls = ".ghost.small", at = {}) => el("but
 
 /* ---------- Text ---------- */
 /** For counting: an address of the web or of mail, and a date such as 1/2/2027, are one word each. */
-export const COUNTED = /(?:https?:\/\/|www\.)\S+|[^\s@<>()]+@[^\s@<>()]+|\d+(?:[/:]\d+)+|[\p{L}\p{M}\p{N}]+(?:['’.,\-][\p{L}\p{M}\p{N}]+)*/gu;
+export const COUNTED = /(?:(?:https?|ftp):\/\/|www\.)\S+|[^\s@<>()]+@[^\s@<>()]+|[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.[a-zA-Z]{2,}\/\S*|\d+(?:[/:]\d+)+|\d{1,4}\/[a-zA-Z]{3,9}\/\d{2,4}|[\p{L}\p{M}\p{N}]+(?:['’.,\-][\p{L}\p{M}\p{N}]+)*/gu;
 export const WORD = /[\p{L}\p{M}\p{N}]+(?:['’.,\-][\p{L}\p{M}\p{N}]+)*/gu;
 const STOP = new Set(("a about above after again against all also am an and any are as at be because been before being below between both but by can cannot could did do does doing down during each either etc few for from further had has have having he her here hers him his how however i if in into is it its itself just may me might more most much must my no nor not now of off on once one only or other our out over own per same shall she should so some such than that the their them then there therefore these they this those through thus to too two under until up upon us very was we were what when where which while who whom whose why will with within without would yes you your " +
   "का के की को से में है हैं और या यह वह इस उस ये वे पर ने कि जो तो भी ही था थी थे एक हो होता होती होते कर करने किया करता गया गई लिए साथ तक नहीं अपने अपनी अपना हम आप मैं कुछ जैसे द्वारा तथा एवं").split(" "));
@@ -87,15 +87,16 @@ export const plainText = (f, progress, o = {}) => each(f, o, progress, (r) => pa
 const PAGENO = /^(?:page|pg|p|seite|página|pagina|strona|sida|side|sivu|sayfa|стр|पृष्ठ)?\.?\s*[-–—|]?\s*(\d{1,4})\s*[-–—|]?(?:\s*(?:of|\/|von|de|sur|di|из)\s*\d{1,4})?$/iu, TAGGED = /^(.{3,}?)\s*(?:[|·•–—]|\bpage|\bseite)\s*(\d{1,4})$|^(\d{1,4})\s*[|·•–—]\s*(.{3,})$/iu;
 /**
  * Which blocks are only running heads and page numbers. pg: [{list, h}]. -> a Set of blocks.
- * A number counts as one only if it goes up with the pages, and a repeated line only if it is the very same and at the edge of the paper. Totals, names and "Chapter 2" are never taken for one. What repeats is kept once.
+ * A number counts as one only if it goes up with the pages. Of two such rows only the one nearest to 1, 2, 3 counts: the other, and a bare number from 1000 up, may be a bill number or a year. A repeated line counts only if it is the very same, at the edge of the paper and without money. Totals, names and "Chapter 2" are never taken for one. What repeats is kept once.
  */
 export function running(pg) {
   const out = new Set(), N = pg.length, steps = new Map(), same = new Map(), near = (p, b) => b.text && (!(p.h > 0) || b.y == null || b.y < p.h * 0.13 || (b.y2 ?? b.y) > p.h * 0.87), put = (m, k, i, b) => { const l = m.get(k) || m.set(k, new Map()).get(k); if (!l.has(i)) l.set(i, b); };
   pg.forEach((p, i) => { for (const b of new Set([...p.list.slice(0, 2), ...p.list.slice(-2)])) {
     const t = (b.text || "").trim(); if (!t || t.length > 119) continue; const n = PAGENO.exec(t), g = !n && TAGGED.exec(t);
-    if (n) { if (N > 1) put(steps, "#" + (n[1] - i), i, b); else if (/[^\d\s]/.test(t)) out.add(b); } else if (!near(p, b)) continue; else if (g) put(steps, (g[1] || g[4]) + "#" + ((g[2] || g[3]) - i), i, b); else if (!/\d[.,]\d{2}(?!\d)/.test(t)) put(same, t, i, b);
+    if (n) { if (N > 1) { if (n[1] < 1000 || N > 300 || /[^\d\s]/.test(t)) put(steps, "#" + (n[1] - i), i, b); } else if (/[^\d\s]/.test(t)) out.add(b); } else if (!near(p, b)) continue; else if (g) put(steps, (g[1] || g[4]) + "#" + ((g[2] || g[3]) - i), i, b); else if (!/\d[.,]\d{2}(?!\d)|(?:[₹$€£]|\b(?:rs|inr|total|amount|due|balance|paid)\b).*\d/i.test(t)) put(same, t, i, b);
   } });
-  for (const l of steps.values()) if (l.size > 1 && l.size > N * 0.6) for (const b of l.values()) out.add(b);
+  const own = [...steps].filter(([k, l]) => k[0] === "#" && l.size > 1 && l.size > N * 0.6).map(([k]) => k).sort((a, b) => Math.abs(a.slice(1) - 1) - Math.abs(b.slice(1) - 1));
+  for (const [k, l] of steps) if ((k[0] !== "#" || k === own[0]) && l.size > 1 && l.size > N * 0.6) for (const b of l.values()) out.add(b);
   if (N > 3) for (const l of same.values()) if (l.size > N * 0.6) [...l.values()].slice(1).forEach((b) => out.add(b));
   return out;
 }

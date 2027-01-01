@@ -13,7 +13,7 @@ async function model(id, onp) {
   env.backends.onnx.wasm.wasmPaths = { mjs: D + "ort-wasm-simd-threaded.mjs", wasm: D + "ort-wasm-simd-threaded.wasm" };
   const got = {};
   try {
-    pipe = await pipeline("automatic-speech-recognition", id, { dtype: "q8", device: "wasm", progress_callback: (p) => { if (p.status === "progress" && p.total) { got[p.file] = [p.loaded, p.total]; const v = Object.values(got), a = v.reduce((s, x) => s + x[0], 0), b = v.reduce((s, x) => s + x[1], 0); onp(a / b, `Getting the speech model, ${(a / 1048576).toFixed(1)} of ${(b / 1048576).toFixed(1)} MB. Only this first time.`); } } });
+    pipe = await pipeline("automatic-speech-recognition", id, { dtype: "q8", device: "wasm", progress_callback: (p) => { if (p.status === "progress" && p.total) { got[p.file] = [p.loaded, p.total]; const v = Object.values(got), a = v.reduce((s, x) => s + x[0], 0), b = v.reduce((s, x) => s + x[1], 0); onp(a / b, `Getting the speech model, ${(a / 1e6).toFixed(1)} of ${(b / 1e6).toFixed(1)} MB. Only this first time.`); } } });
   } catch (e) { console.error(e); throw new UserError("The speech model could not be downloaded from huggingface.co. Check your connection or whether your network blocks that site."); }
   cur = id; return pipe;
 }

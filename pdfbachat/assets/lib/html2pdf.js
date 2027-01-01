@@ -321,11 +321,11 @@ async function collect(idoc, win, body, root, K, H, prog, G) {
     if (buf) s += F.f.encodeText(buf).toString();
     return `BT /${F.name} ${f2(st.size)} Tf ${rgb(st.col, "rg")}${th !== 1 ? f2(th * 100) + " Tz " : ""}${st.ls ? f2(st.ls) + " Tc " : ""}1 0 0 -1 ${f2(x0 + (K.dx || 0))} ${f2(y)} Tm [${s}] TJ ${th !== 1 ? "100 Tz " : ""}${st.ls ? "0 Tc " : ""}ET\n`;
   }
-  /** Letters the built-in fonts lack: a picture, and the same words over it unseen. */
+  /** Letters the built-in fonts lack: a picture, and the same words over it unseen. A word alone can get another font than in its line, mostly in Urdu, so the picture is made as wide as the browser laid the word out. */
   function textPic(c, st, s, x, y, w, top, bot) {
     const key = `t|${s}|${st.css}|${st.cs}|${st.ls}`, z = st.size; atom(top, bot); flush();
     if (!res.pics.has(key)) res.pics.set(key, { text: s, st });
-    push(c, { a: top, b: bot, x0: x, x1: x + w, pic: key, c: true, text: true, y, from: here, words: s, em: z, ta: st.ta, size: z, d(oy) { const p = K.pics.get(key); if (!p) return ""; return `q ${f2(p.w)} 0 0 ${f2(-p.h)} ${f2(x - p.dx + (K.dx || 0))} ${f2(y - p.dy + p.h - oy)} cm /${p.name} Do Q\n`; } });
+    push(c, { a: top, b: bot, x0: x, x1: x + w, pic: key, c: true, text: true, y, from: here, words: s, em: z, ta: st.ta, size: z, d(oy) { const p = K.pics.get(key); if (!p) return ""; const r = p.tw > 0 && w > 0 ? w / p.tw : 1, t = Math.abs(r - 1) < 0.02 || r < 0.5 || r > 2 ? 1 : r; return `q ${f2(p.w * t)} 0 0 ${f2(-p.h)} ${f2(x - p.dx * t + (K.dx || 0))} ${f2(y - p.dy + p.h - oy)} cm /${p.name} Do Q\n`; } });
     for (const d of c.deco) deco(c, { st, y, x, x2: x + w });
   }
   /** Signs in a line of Arabic or Hebrew. Each is put where the browser put it, and a bracket is turned round when the line runs to the left there. */
@@ -696,7 +696,7 @@ async function resolvePics(doc, K, idoc, pics, prog) {
         const set = () => { g.font = st.css.replace(/([\d.]+)px/, (m, v) => v * k + "px"); if (st.ls && "letterSpacing" in g) g.letterSpacing = st.ls * k + "px"; if (startsRtl(s.text)) { g.direction = "rtl"; g.textAlign = "left"; } };
         set(); const w = g.measureText(s.text).width; cv.width = Math.min(8000, Math.ceil(w + z * k * 0.4)); cv.height = Math.ceil(z * k * 2); set();
         g.fillStyle = `rgb(${st.col.slice(0, 3).map((v) => Math.round(v * 255))})`; g.fillText(s.text, z * k * 0.2, z * k * 1.35);
-        Object.assign(p, { ref: embedCanvas(doc, P, cv, g), w: cv.width / k, h: cv.height / k, dx: z * 0.2, dy: z * 1.35 });
+        Object.assign(p, { ref: embedCanvas(doc, P, cv, g), w: cv.width / k, h: cv.height / k, dx: z * 0.2, dy: z * 1.35, tw: w / k });
       } else if (s.canvas) p.ref = embedCanvas(doc, P, s.canvas);
       else if (s.svg) p.ref = await fromUrl(doc, P, URL.createObjectURL(new Blob([s.svg], { type: "image/svg+xml" })), s, true);
       else {

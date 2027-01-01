@@ -1,4 +1,4 @@
-// Pictures: make smaller, change format. Drawing them again also drops EXIF (place, camera, date).
+// Pictures: make smaller, change format. Drawing them again also drops EXIF (place, camera, date). A picture that is not drawn again goes through bare(), which drops it too.
 import { out, stem, size, loadImage, canvasOf, toBlob, UserError } from "./core.js";
 import { compressPage } from "./limits.js";
 import { runner } from "./ui.js";
@@ -7,7 +7,28 @@ const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }, M
 const kind = (b, t) => (b[0] === 0xff && b[1] === 0xd8 ? "image/jpeg" : b[0] === 0x89 && b[1] === 0x50 ? "image/png" : b[0] === 0x52 && b[8] === 0x57 ? "image/webp" : t || "");
 /** A GIF, or a WebP or PNG that moves. */
 export const FIRST = "Only the first frame of an animation is kept.", text = (b, i, n) => String.fromCharCode(...b.subarray(i, i + n));
-export function moves(b, t) { if (t === "image/webp") return text(b, 12, 4) === "VP8X" && (b[20] & 2) > 0; if (t === "image/png") { for (let i = 8, k; i + 8 < b.length && (k = text(b, i + 4, 4)) !== "IDAT"; i += new DataView(b.buffer, b.byteOffset + i, 4).getUint32(0) + 12) if (k === "acTL") return true; return false; } return /gif/i.test(t); }
+export function moves(b, t) { if (t === "image/webp") return text(b, 12, 4) === "VP8X" && (b[20] & 2) > 0; if (t === "image/png") { for (let i = 8, k; i + 8 < b.length && (k = text(b, i + 4, 4)) !== "IDAT"; i += new DataView(b.buffer, b.byteOffset + i, 4).getUint32(0) + 12) if (k === "acTL") return true; return false; } return /gif/i.test(t) && frames(b); }
+/** Does this GIF hold more than one picture? */
+function frames(b) {
+  let i = 13 + (b[10] & 128 ? 3 << ((b[10] & 7) + 1) : 0), n = 0; const skip = () => { while (i < b.length && b[i]) i += b[i] + 1; i++; };
+  while (i < b.length) { if (b[i] === 0x21) { i += 2; skip(); } else if (b[i] === 0x2c) { if (++n > 1) return true; i += 10 + (b[i + 9] & 128 ? 3 << ((b[i + 9] & 7) + 1) : 0) + 1; skip(); } else break; } return false;
+}
+/** The same picture without its notes: place, camera, date, words, small previews, and whatever follows its end. Its dots are not touched. null where that can not be done for sure: a picture that is stored turned, or one of a kind not known here. */
+function bare(b, t) {
+  const keep = [], at = (i, n) => text(b, i, n), part = (i, z) => keep.push(b.subarray(i, z));
+  if (t === "image/webp") { // only one that has no notes at all
+    if (at(8, 4) !== "WEBP" || moves(b, t)) return null; const v = new DataView(b.buffer, b.byteOffset, b.length), end = 8 + v.getUint32(4, true); if (end > b.length) return null; for (let i = 12; i + 8 <= end; ) { const k = at(i, 4); if (!/^(VP8 |VP8L|VP8X|ALPH|ICCP)$/.test(k)) return null; i += 8 + v.getUint32(i + 4, true) + (v.getUint32(i + 4, true) & 1); } return b.subarray(0, end);
+  }
+  if (t !== "image/jpeg" || b[0] !== 0xff || b[1] !== 0xd8) return null; part(0, 2);
+  for (let i = 2; i + 1 < b.length; ) {
+    if (b[i] !== 0xff) return null; const k = b[i + 1]; if (k === 0xff) { i++; continue; } if (k === 0xd9) { part(i, i + 2); return new Blob(keep); }
+    let z = i + 2 + (b[i + 2] << 8) + b[i + 3]; if (!(z >= i + 4 && z <= b.length)) return null;
+    if (k === 0xe1 && at(i + 4, 4) === "Exif") { const s = i + 10, le = b[s] === 0x49, v = new DataView(b.buffer, b.byteOffset, z); try { const o = s + v.getUint32(s + 4, le), n = v.getUint16(o, le); for (let j = 0; j < n; j++) if (v.getUint16(o + 2 + j * 12, le) === 0x112 && v.getUint16(o + 10 + j * 12, le) !== 1) return null; } catch { return null; } }
+    if (k === 0xda) { while (z < b.length && !(b[z] === 0xff && b[z + 1] !== 0 && !(b[z + 1] >= 0xd0 && b[z + 1] <= 0xd7))) z++; part(i, z); }
+    else if (k === 0xe0 ? at(i + 4, 4) === "JFIF" && !b[i + 16] && !b[i + 17] : k === 0xe2 ? at(i + 4, 11) === "ICC_PROFILE" : k === 0xee ? at(i + 4, 5) === "Adobe" : k !== 0xfe && !(k >= 0xe1 && k <= 0xef)) part(i, z);
+    i = z;
+  } return null; // cut off before its end
+}
 async function open(f) {
   const t = kind(f.bytes, f.type); let im;
   try { im = await loadImage(new Blob([f.bytes], { type: t })); URL.revokeObjectURL(im.src); } catch { throw new UserError(/hei[cf]/i.test(t + f.name) ? `This browser cannot read “${f.name}”. HEIC photos open in Safari. iPhones can save photos as JPG instead: look under Settings, Camera, Formats.` : /tiff?$/i.test(t + f.name) ? `This browser cannot read “${f.name}”, a TIFF picture. Image to PDF on this site can read it, and PDF to JPG makes a picture from that PDF.` : `This browser cannot read “${f.name}”.`); }
@@ -45,7 +66,11 @@ const compress = { accept: "image/*", each: true, saves: true, action: "Compress
       if (blob.size > most) note = `${opts.kb} KB could not be reached. This is the smallest usable version.`;
     }
     c.width = 0; im.src = ""; if (moves(file.bytes, t)) note = [note, FIRST].filter(Boolean).join(" ");
-    if (blob.size >= file.size && W === w && H === h && !note) note = "This picture was already well compressed, so the new file is not smaller. Lower the quality or the longest side.";
+    if (W === w && H === h && t === type && !note) { // the one that was given may be the smaller one
+      const own = bare(file.bytes, t), was = own && new Blob([own], { type }), fits = opts.mode !== "target" || file.size <= (opts.kb || 200) * (opts.unit || 1024);
+      if (was && fits && was.size <= blob.size) { blob = was; note = `${opts.mode === "target" ? `This picture was already under ${opts.kb || 200} KB` : "This picture was already well compressed"}, so it was not compressed again. ${was.size < file.size ? "Only hidden details, such as place, time and camera, were taken out." : "You get it back as it was."}`; }
+    }
+    if (blob.size >= file.size && W === w && H === h && !note) note = opts.mode === "target" ? `This picture was already under ${opts.kb || 200} KB, and the new file is not smaller.` : "This picture was already well compressed, so the new file is not smaller. Lower the quality or the longest side.";
     return { outs: [out(`${stem(file.name)}-small.${EXT[type]}`, blob, { note: `${W} × ${H}, was ${size(file.size)}${W !== w ? ` and ${w} × ${h}` : ""}` })], note };
   } };
 const convert = { accept: "image/*", each: true, action: "Convert",

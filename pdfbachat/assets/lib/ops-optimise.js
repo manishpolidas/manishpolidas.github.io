@@ -1,11 +1,16 @@
 // Size, repair, OCR, colour, locks and cleaning.
-import { L, $, el, UserError, idle, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, rows, toBytes, canvasOf, emptyCanvas, items, out, tick, LANGS, langName, sorted, startLangs, keepLang, laidOut, breadth, unspace, langOrder, ocr, ocrWords, shape, turned } from "./core.js";
+import { L, $, el, UserError, idle, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, rows, toBytes, canvasOf, emptyCanvas, items, out, tick, LANGS, langName, sorted, startLangs, keepLang, laidOut, breadth, unspace, langOrder, withDigits, ocr, ocrWords, shape, turned } from "./core.js";
 import { runner, handTo, toast } from "./ui.js";
 import { fillLooks, dressed, flattenAnnots, pruneFields, pictureOf, onPage, saveBare, readInfo, weigh } from "./ops-pages.js";
 import { suggest, keepsake, made, CHANCE } from "./say-pass.js";
 
 const lib = async () => (gc.P = await L.lib());
 const table = (heads, rows) => el("table.t", {}, el("thead", {}, el("tr", {}, heads.map((h) => el("th", { scope: "col" }, h)))), el("tbody", {}, rows.map((r) => el("tr", {}, r.map((c) => el("td", { style: { overflowWrap: "anywhere" } }, c))))));
+/** What goes when pages become pictures, said only where there is such a thing. */
+async function gone(bytes) {
+  const N = gc.P.PDFName.of; let links = 0, boxes = 0; try { for (const p of (await openLib(bytes)).getPages()) for (const r of p.node.Annots()?.asArray() || []) { const t = p.doc.context.lookup(r)?.get?.(N("Subtype")); if (t === N("Link")) links++; else if (t === N("Widget")) boxes++; } } catch {}
+  const l = [links && "links", boxes && "form boxes"].filter(Boolean).join(" and "); return l && ` ${l[0].toUpperCase()}${l.slice(1)} no longer work.`;
+}
 const hex = (b) => [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
 const join = (parts) => { const r = new Uint8Array(parts.reduce((a, x) => a + x.length, 0)); let o = 0; for (const p of parts) { r.set(p, o); o += p.length; } return r; };
 
@@ -94,9 +99,9 @@ async function pictures(doc, page, fn) {
   await walk(await pageBytes(page), page.node.Resources(), [1, 0, 0, 1, 0, 0], 0);
 }
 /** Largest printed size of each picture, in points, and its pages. */
-async function places(doc) {
-  const at = new Map(); let late = performance.now();
-  for (const [i, p] of doc.getPages().entries()) { if (performance.now() - late > 40) { await tick(); late = performance.now(); } try { await pictures(doc, p, (ref, s, m) => { const k = ref.tag, o = at.get(k) || { w: 0, h: 0, pages: new Set() }; o.w = Math.max(o.w, Math.hypot(m[0], m[1])); o.h = Math.max(o.h, Math.hypot(m[2], m[3])); o.pages.add(i); at.set(k, o); }); } catch (e) { console.warn(e); } }
+async function places(doc, say) {
+  const at = new Map(), ps = doc.getPages(); let late = performance.now();
+  for (const [i, p] of ps.entries()) { if (performance.now() - late > 40) { say?.(0.02, `Looking for pictures on page ${i + 1} of ${ps.length}`); await tick(); late = performance.now(); } try { await pictures(doc, p, (ref, s, m) => { const k = ref.tag, o = at.get(k) || { w: 0, h: 0, pages: new Set() }; o.w = Math.max(o.w, Math.hypot(m[0], m[1])); o.h = Math.max(o.h, Math.hypot(m[2], m[3])); o.pages.add(i); at.set(k, o); }); } catch (e) { console.warn(e); } }
   return at;
 }
 
@@ -213,7 +218,7 @@ export const LEVEL = { light: { dpi: 220, q: 0.85 }, balanced: { dpi: 150, q: 0.
 const ladder = (a) => a.map(([dpi, q]) => ({ dpi, q }));
 const STEPS = ladder([[220, 0.85], [180, 0.78], [150, 0.7], [130, 0.62], [115, 0.55], [100, 0.5], [90, 0.43], [80, 0.37], [72, 0.31], [60, 0.27], [50, 0.22], [40, 0.18], [30, 0.12]]);
 export const FLAT = ladder([[170, 0.6], [150, 0.5], [130, 0.45], [110, 0.4], [96, 0.35], [84, 0.3], [72, 0.25], [60, 0.2], [50, 0.15], [40, 0.1]]);
-export async function smaller(bytes, set, progress) { await lib(); const d = await openLib(bytes); let r = { done: 0, why: {} }; if (set) r = await squeezePics(d, await places(d), set, progress); await tidy(d, progress && ((p) => progress(p, `Making it smaller, ${Math.round(p * 100)}%`))); return { ...r, bytes: await savePdf(d) }; }
+export async function smaller(bytes, set, progress) { await lib(); const d = await openLib(bytes); let r = { done: 0, why: {} }; if (set && d.context.enumerateIndirectObjects().some(([, o]) => o instanceof gc.P.PDFRawStream && o.dict.get(gc.P.PDFName.of("Subtype")) === gc.P.PDFName.of("Image"))) r = await squeezePics(d, await places(d, progress), set, progress); await tidy(d, progress && ((p) => progress(p, `Making it smaller, ${Math.round(p * 100)}%`))); progress?.(0.99, "Writing the file"); await tick(); return { ...r, bytes: await savePdf(d) }; }
 /** Gentlest step that fits the limit, found by halving. */
 async function search(steps, limit, make, progress) {
   let lo = 0, hi = steps.length - 1, best = null, least = null, k = 0; const tries = Math.ceil(Math.log2(steps.length + 1));
@@ -229,7 +234,7 @@ const compress = {
   each: true, saves: true, action: "Compress PDF",
   opts: [
     { id: "mode", label: "How much", type: "select", options: [["balanced", "Balanced"], ["light", "Light, best quality"], ["strong", "Strong"], ["target", "To a size I choose"], ["pictures", "Turn pages into pictures"]], hint: "Text stays sharp and selectable in all but the last. Only the pictures inside get smaller." },
-    { id: "size", label: "Largest size", type: "number", def: 200, min: 1, step: "any", show: (o) => o.mode === "target" }, { id: "unit", label: "Unit", type: "select", options: [["KB", "KB"], ["MB", "MB"]], show: (o) => o.mode === "target" },
+    { id: "size", label: "Largest size", type: "number", def: 200, min: 0.01, step: "any", show: (o) => o.mode === "target" }, { id: "unit", label: "Unit", type: "select", options: [["KB", "KB"], ["MB", "MB"]], show: (o) => o.mode === "target" },
     { id: "raster", label: "If needed, turn pages into pictures", hint: "Used only when nothing gentler reaches the size. Text can then no longer be selected.", type: "check", def: true, show: (o) => o.mode === "target" },
     { id: "dpi", label: "Sharpness", type: "select", def: "120", options: [["170", "170 dpi, sharp"], ["120", "120 dpi, normal"], ["84", "84 dpi, small"]], show: (o) => o.mode === "pictures" }, { id: "q", label: "Picture quality", type: "range", def: 50, min: 10, max: 95, step: 5, unit: "%", show: (o) => o.mode === "pictures" },
   ],
@@ -247,11 +252,11 @@ const compress = {
       progress(0.03, "Looking at the file"); const plain = await smaller(src, null, (p, t) => progress(0.03 + p * 0.1, t)); if (plain.bytes.length <= want) return aim(done(plain.bytes, `Under ${label} without touching a single picture.`));
       const { best, least } = await search(STEPS, want, (s, p) => smaller(src, s, p), (p, t) => progress(p * 0.6, t)); if (best) return aim(done(best.bytes, `Under ${label} with text kept. Pictures are at most ${best.step.dpi} dpi.${best.step.dpi < 80 && best.step.dpi >= SOFT ? " They will look soft: check small print in them." : ""}${leftNote(best)}`, best.step));
       let low = least, how = least.step; if (plain.bytes.length < low.bytes.length) low = plain, how = null;
-      if (o.raster) { const r = await search(FLAT, want, async (s, p) => ({ bytes: await savePdf(await raster(src, s, p)) }), (p, t) => progress(0.6 + p * 0.4, t)); if (r.best) return aim(done(r.best.bytes, `Under ${label}, but only by turning the pages into pictures at ${r.best.step.dpi} dpi. Text can no longer be selected, and links and form boxes are gone.${r.best.step.dpi < 80 && r.best.step.dpi >= SOFT ? " Check that it can still be read." : ""}`, { ...r.best.step, flat: true })); if (r.least.bytes.length < low.bytes.length) low = r.least, how = { ...low.step, flat: true }; }
+      if (o.raster) { const r = await search(FLAT, want, async (s, p) => ({ bytes: await savePdf(await raster(src, s, p)) }), (p, t) => progress(0.6 + p * 0.4, t)); if (r.best) return aim(done(r.best.bytes, `Under ${label}, but only by turning the pages into pictures at ${r.best.step.dpi} dpi. Text can no longer be selected.${await gone(src)}${r.best.step.dpi < 80 && r.best.step.dpi >= SOFT ? " Check that it can still be read." : ""}`, { ...r.best.step, flat: true })); if (r.least.bytes.length < low.bytes.length) low = r.least, how = { ...low.step, flat: true }; }
       const b = low.bytes.length < was ? low.bytes : src;
       return aim(done(b, of > 1 ? `Still too big, ${dec(b.length, true)}.` : `${label} could not be reached. The smallest possible here is ${dec(b.length, true)}.${o.raster ? " Split the PDF or remove pages to go lower." : " Allow pages to become pictures, split the PDF or remove pages to go lower."}`, b === src ? null : how));
     }
-    if (o.mode === "pictures") { const b = await savePdf(await raster(src, { dpi: +o.dpi || 120, q: (o.q || 50) / 100 }, progress)); return b.length < was ? done(b, "Every page is now a picture, so text cannot be selected or searched. OCR can bring that back.", { dpi: +o.dpi || 120, q: (o.q || 50) / 100, flat: true }) : done(src, "Pictures of the pages would be larger than the file itself, so you get it back unchanged. Try Balanced instead."); }
+    if (o.mode === "pictures") { const b = await savePdf(await raster(src, { dpi: +o.dpi || 120, q: (o.q || 50) / 100 }, progress)); return b.length < was ? done(b, `Every page is now a picture, so text cannot be selected or searched. OCR can bring that back.${await gone(src)}`, { dpi: +o.dpi || 120, q: (o.q || 50) / 100, flat: true }) : done(src, "Pictures of the pages would be larger than the file itself, so you get it back unchanged. Try Balanced instead."); }
     const r = await smaller(src, LEVEL[o.mode] || LEVEL.balanced, progress);
     if (r.bytes.length >= was) return done(src, `This PDF is already as small as this setting can make it, so you get it back unchanged.${leftNote(r)}`);
     return done(r.bytes, `${r.done ? `${plural(r.done, "picture")} made smaller, text kept.` : "No picture could be made smaller. The gain comes from tidier storage."}${leftNote(r)}`, LEVEL[o.mode] || LEVEL.balanced);
@@ -447,7 +452,7 @@ const ocrPdf = {
     { type: "head", id: "oh", label: "Reading" }, { id: "skip", label: "Pages that already have text", type: "select", options: [["skip", "Leave as they are"], ["all", "Read them too"]] }, { id: "dpi", label: "Care", type: "select", options: [["300", "Careful"], ["200", "Faster, for large print"]] }, { id: "txt", label: "Also save the text as a file", type: "check" },
   ],
   async run({ file, of, opts: o, progress }) {
-    const langs = Object.keys(LANGS).filter((k) => o["l_" + k]); if (!langs.length) throw new UserError("Tick at least one language.");
+    const langs = Object.keys(LANGS).filter((k) => o["l_" + k]); if (!langs.length) throw new UserError("Tick at least one language."); const own = langOrder(langs.join("+")), both = withDigits(own); let bare = false;
     await lib(); const doc = await openLib(file.bytes), js = await openJs(file.bytes), ps = doc.getPages(), n = ps.length, all = []; let font, w, now = 0, done = 0, had = 0, words = 0, conf = 0, fresh = true, S; const ways = {}, seen = [], odd = [], left = [], bits = [], fits = {}, why = {}, name = (l) => l.map((i) => i + 1).reduce((r, i) => (i === r.at(-1)?.[1] + 1 ? (r.at(-1)[1] = i) : r.push([i, i]), r), []).flatMap(([a, b]) => (b - a > 1 ? [`${a} to ${b}`] : b > a ? [a, b] : [a])).join(", ").replace(/, ([^,]+)$/, " and $1"), pageNo = (l) => `${l.length > 1 ? "Pages" : "Page"} ${name(l)}`;
     progress(0.01, "Getting the reader ready");
     /* Pages whose writing is not that of the chosen language are never filled with wrong words. The first one is asked about at once, the others together at the end. Without a person to ask they stay pictures. */
@@ -462,7 +467,7 @@ const ocrPdf = {
     const leave = (i, j) => (j.part ? page(i, null, (c) => read(i, c, { bit: true })) : (left.push(i), (why[i] = w.lgsWhy === "strange")));
     // cut: stopped after this many pages. What was read is worth keeping, so ui.js offers it.
     const close = async (cut) => {
-      const outs = [out(`${stem(file.name)}-searchable.pdf`, await savePdf(doc))]; if (o.txt && (words || !left.length || had)) outs.push(out(`${stem(file.name)}.txt`, "\uFEFF" + unspace(all.filter((x) => x !== undefined).join("\n\n")))); const most = Object.entries(fits).sort((a, b) => b[1] - a[1])[0]?.[0]; keepLang(most && most !== langOrder(langs.join("+")) ? most : langs.join("+")); // a language that was only right for a page or two is not the start for the next file
+      const outs = [out(`${stem(file.name)}-searchable.pdf`, await savePdf(doc))]; if (o.txt && (words || !left.length || had)) outs.push(out(`${stem(file.name)}.txt`, "\uFEFF" + unspace(all.filter((x) => x !== undefined).join("\n\n")))); const most = Object.entries(fits).sort((a, b) => b[1] - a[1])[0]?.[0]; keepLang(most && most !== own && most !== both ? most : langs.join("+")); // a language that was only right for a page or two is not the start for the next file
       // The check of doubtful words, only where a person sees the result. The workflow has no place for it.
       const html = of && words && (await import("./doubt.js").then((d) => d.check({ file, doc, pages: seen, texts: all, outs }), (e) => { console.warn(e); }));
       // A table among the words: its numbers can be checked in PDF to Excel. That page reads the scan again by itself, because it takes the lines of a table out first and so reads numbers better.
@@ -470,13 +475,13 @@ const ocrPdf = {
       const odds = (l, text) => (l.length ? ` ${pageNo(l)} ${l.length > 1 ? "stay pictures" : "stays a picture"}, because ${text}` : ""), weird = left.filter((i) => why[i]), vague = left.filter((i) => !why[i]);
       // Nothing new in the file: said in the head of the result, not under a green "Ready".
       const miss = !words && left.length && { name: "Not made searchable", say: `${weird.length ? "We cannot read this writing yet." : "The writing was not read well."} Your file is as it was.`, save: "Download it anyway" };
-      return { miss, outs, html: more ? el("div", {}, html, more) : html, note: (cut ? `${pageNo(seen.map((x) => x.i))} ${seen.length > 1 ? "are" : "is"} searchable now. ${pageNo(Array.from({ length: n - cut }, (_, i) => cut + i))} ${n - cut > 1 ? "are" : "is"} not read yet. To finish, open the new file here again.${o.skip !== "all" ? " Pages that are done will be skipped." : ""} ` : "") + (miss ? `${miss.name}. ${miss.say}` : (words ? `Read ${plural(words, "word")} on ${plural(seen.length, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. ${Object.keys(ways).length ? `${pageNo(Object.keys(ways).map(Number))} ${Object.keys(ways).length > 1 ? "were" : "was"} turned upright.` : "The pages look the same as before."} ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some." : "Read through names and figures, since OCR can slip."}` : "No words were found. Check that the pages are upright and the right language is ticked.") + odds(weird, "we cannot read this writing yet.") + odds(vague, `the writing was not read well.${of ? "" : " Tick the right language in OCR PDF to read it."}`) + (bits.length ? ` ${pageNo(bits)} ${bits.length > 1 ? "were" : "was"} read only in part.` : "")) };
+      return { miss, outs, html: more ? el("div", {}, html, more) : html, note: (cut ? `${pageNo(seen.map((x) => x.i))} ${seen.length > 1 ? "are" : "is"} searchable now. ${pageNo(Array.from({ length: n - cut }, (_, i) => cut + i))} ${n - cut > 1 ? "are" : "is"} not read yet. To finish, open the new file here again.${o.skip !== "all" ? " Pages that are done will be skipped." : ""} ` : "") + (miss ? `${miss.name}. ${miss.say}` : (words ? `Read ${plural(words, "word")} on ${plural(seen.length, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. ${Object.keys(ways).length ? `${pageNo(Object.keys(ways).map(Number))} ${Object.keys(ways).length > 1 ? "were" : "was"} turned upright.` : "The pages look the same as before."} ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some." : "Read through names and figures, since OCR can slip."}${bare ? " Numbers can be missing, because English did not load and it is needed for them. Compare every number with the page." : all.some((x) => /(?![0-9])\p{Nd}/u.test(x || "")) ? " Numbers in figures such as १२३ are misread more often. Compare every number with the page." : ""}` : "No words were found. Check that the pages are upright and the right language is ticked.") + odds(weird, "we cannot read this writing yet.") + odds(vague, `the writing was not read well.${of ? "" : " Tick the right language in OCR PDF to read it."}`) + (bits.length ? ` ${pageNo(bits)} ${bits.length > 1 ? "were" : "was"} read only in part.` : "")) };
     };
     try {
       for (let i = 0; i < n; i++) {
         now = i; const pg = await js.getPage(i + 1), txt = (await items(pg)).items.map((x) => x.s).join(" ").trim();
         if (o.skip !== "all" && breadth(txt.replace(/\s/g, "")) > 25) { had++; all[i] = txt; continue; }
-        all[i] = ""; const start = fresh && of, say = `Reading page ${i + 1} of ${n}`; w ||= await ocr(langs.join("+"), (p) => progress((now + p) / n, `Reading page ${now + 1} of ${n}`)); progress(i / n, say);
+        all[i] = ""; const start = fresh && of, say = `Reading page ${i + 1} of ${n}`; const told = (p) => progress((now + p) / n, `Reading page ${now + 1} of ${n}`); w ||= await ocr(both, told).catch((e) => { if (both === own || e?.name === "Stopped") throw e; bare = true; return ocr(own, told); }); // offline, with only the one language on this device progress(i / n, say);
         let r = "same", j; await page(i, say, async (c) => { if (start) r = await (await load()).settle(c, w, { early: true, batch: of > 1, wait: waits }); if (r === "same") j = await read(i, c); });
         if (r === "new") j = await page(i, say, (c) => read(i, c, { tried: true })); else if (j && start) { r = await S.settle(null, w, { j, batch: of > 1, wait: waits }); if (r !== "none") j = await page(i, say, (c) => read(i, c, { tried: true })); }
         if (j) !start && of ? odd.push({ i, j }) : await leave(i, j); else if (r === "none") { left.push(i); why[i] = w.lgsWhy === "strange"; }
@@ -564,7 +569,7 @@ const dark = {
         if (k.inv) { g.globalCompositeOperation = "difference"; g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); const v = toView(page, w, h); g.beginPath(); for (const m of o.keep ? await photos(doc, page) : []) { corners(m).forEach((q, i) => g[i ? "lineTo" : "moveTo"](...v(...q))); g.closePath(); } g.fill(); }
         return r;
       });
-      return { outs: [out(name, await savePdf(d))], note: "Every page is now a picture, so text cannot be selected." };
+      return { outs: [out(name, await savePdf(d))], note: `Every page is now a picture, so text cannot be selected.${await gone(file.bytes)}` };
     }
     const doc = await openLib(file.bytes), ps = doc.getPages(); let left = 0, late = performance.now(), boxes = 0; try { boxes = doc.getForm().getFields().length; } catch {}
     for (const [i, p] of ps.entries()) {

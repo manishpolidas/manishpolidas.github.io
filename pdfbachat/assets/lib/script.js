@@ -164,14 +164,17 @@ const good = (words) => { const { n, sure } = certainty(words); return n > 11 &&
 export async function judge(c, w, { early, words } = {}) {
   w.way = 0; // how far the page must be turned to be read, when that is what is wrong with it
   const own = new Set((w.langs || "").split("+").map(kindOf)); let L = linesOf(c), part = false; await tick();
+  // Korean on its head is read as other Korean letters, and the reader is half sure of them. So a page that is only half sure is looked at the other way up too.
+  if (words && good(words) && certainty(words).sure < 70 && L.rows.length > 2) { const s = strip(L, c), a = certainty(await wordsIn(w, s)), b = certainty(await wordsIn(w, turned(s, 180))); if (b.n > 23 && b.sure >= 70 && b.sure > a.sure + 15) { w.way = 180; return null; } }
   if (words && good(words)) { const rows = badRows(L, words); if (rows.length < 4) return null; part = true; L = { ...L, rows, some: rows.filter((r) => r.x1 - r.x0 > L.tall * 7).length > 2 }; }
   // The letters look right, or there are no lines of writing: nothing to ask.
   const on = L.rows.length > 2; let k = on && kinds(L); const fits = k && own.has(k[0][0]) && k[0][1] >= 0.6; if (early ? !on || !k || k[0][1] < CLEAR || own.has(k[0][0]) : fits && !words) return null;
   let s = on && strip(L, c), side = 0, seen = 0; // way: turned from how it was given. Then a handful of lucky letters is not enough.
-  const reads = async (x, way) => { const ws = await wordsIn(w, x), { n, sure } = certainty(ws); seen = Math.max(seen, n); return way ? n > 23 && sure >= 70 : good(ws); }; if (s && (await reads(s))) return null; if (fits) return null; // the right writing, only hard to read
+  const reads = async (x, way) => { const ws = await wordsIn(w, x), { n, sure } = certainty(ws); seen = Math.max(seen, n); return way ? n > 23 && sure >= 70 : good(ws); }; if (s && (await reads(s))) return null;
   // Before a question: perhaps the page only lies on its side or on its head.
   const head = (x) => reads(turned(x, 180), true); if (s && (await head(s))) { w.way = 180; return null; }
   const lie = part ? null : turned(c, 90), long = (l) => l.rows.reduce((n, r) => n + r.x1 - r.x0, 0), T = lie && linesOf(lie); if (T && T.rows.length > 3) { const x = strip(T, lie); if (await reads(x, true)) { w.way = 90; return null; } if (await head(x)) { w.way = 270; return null; } if (long(T) > long(L) * 1.5) { L = T; side = 1; s = x; k = kinds(L); } }
+  if (fits) return null; // the right writing, only hard to read. Korean looks right on its head too, so that was asked first
   if (!s || (!side && !k && L.rows.length < 4) || crisp(s) < 0.24) return null; // blurred: a sharper photo is what helps
   // The letters are looked at both ways up. Where the two disagree, nothing is claimed.
   const over = part ? null : kinds(linesOf(turned(L.c, 180))), p = (x, l) => l?.find((q) => q[0] === x)?.[1] || 0, claims = (l) => l && l[0][1] >= CLEAR; const lead = claims(k) && !own.has(k[0][0]) && !side && !(claims(over) && over[0][0] !== k[0][0]) ? k[0][0] : null;

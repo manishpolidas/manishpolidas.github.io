@@ -293,7 +293,10 @@ export function editor(v, cfg) {
   ed.pick = (id) => { if (ed.sel === id && !loose) return; loose = null; ed.sel = id; frame(); panel(); };
   const travel = (d) => { stopEdit(); if (!hist[hi + d]) return; hi += d; ed.objs = hist[hi]; if (!get()) ed.sel = null; draw(); bar(); panel(); fires.forEach((f) => f()); };
   /** Takes back what was only just put down, as if it had never been there. */
-  ed.never = (id) => { if (hi > 0 && !hist[hi - 1].some((o) => o.id === id) && hist[hi].some((o) => o.id === id)) { hist.length = hi; hi--; } ed.del(id); };
+  ed.never = (id) => { if (hi > 0 && !hist[hi - 1].some((o) => o.id === id) && hist[hi].some((o) => o.id === id)) {
+    hist.length = hi; hi--; const l = ed.objs.filter((o) => o.id !== id), h = hist[hi];
+    if (l.length === h.length && l.every((o, i) => o === h[i])) { ed.objs = h; if (ed.sel === id) ed.sel = null; draw(); bar(); panel(); fires.forEach((f) => f()); return; } // nothing else changed, so Undo has no empty step
+  } ed.del(id); };
   ed.undo = () => travel(-1); ed.redo = () => travel(1);
   const nameOf = (o) => o.nm || types[o.t]?.name || NAMES[o.t] || "Object";
   const spot = (o, dx = 0, dy = 0, p = v.pages[o.p]) => ({ x: clamp(o.x + dx, -o.w * 0.6, p.w - o.w * 0.4), y: clamp(o.y + dy, -o.h * 0.6, p.h - o.h * 0.4) });
@@ -686,7 +689,7 @@ export function editor(v, cfg) {
   const moreB = cfg.more?.length && el("button.tb.mo", { type: "button", "aria-expanded": "false", onclick: () => { extra.hidden = !extra.hidden; moreB.setAttribute("aria-expanded", String(!extra.hidden)); moreB.lastChild.textContent = extra.hidden ? "More" : "Less"; } }, icon("more"), el("span", {}, "More"));
   const ub = el("button.tb", { type: "button", title: "Undo (Ctrl+Z)", onclick: () => ed.undo() }, icon("undo"), el("span", {}, "Undo")), rb = el("button.tb", { type: "button", title: "Redo (Ctrl+Y)", onclick: () => ed.redo() }, icon("redo"), el("span", {}, "Redo"));
   ub.setAttribute("aria-label", "Undo"); rb.setAttribute("aria-label", "Redo");
-  top.append(el("div.ed-ts", {}, cfg.tools.map(mk), moreB || ""), typed.row, el("i.sp"), el("div.ed-ur", {}, ub, rb));
+  top.append(el("div.ed-ts", { onfocusin: (e) => e.target.matches(":focus-visible") && e.target.scrollIntoView({ block: "nearest", inline: "nearest" }) }, cfg.tools.map(mk), moreB || ""), typed.row, el("i.sp"), el("div.ed-ur", {}, ub, rb));
   const bar = () => { ub.disabled = hi === 0; rb.disabled = hi === hist.length - 1; for (const id of all) tb[id]?.setAttribute("aria-pressed", String(ed.tool === id)); S.dataset.tool = tools[ed.tool].how || ed.tool; };
   ed.setTool = (id, keep) => { stopEdit(); const was = ed.tool; ed.tool = id; loose = null; if (!keep) ed.sel = null; if (cfg.more?.includes(id) && extra.hidden && !extra.classList.contains("sm-pop")) moreB.click(); bar(); frame(); panel(); if (was !== id) refreshLines(); };
 
@@ -796,7 +799,7 @@ async function signDialog(kind, last, onforget) {
   const pt = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, p: e.pointerType === "pen" ? e.pressure : 0, t: e.timeStamp }; };
   cv.onpointerdown = (e) => { e.preventDefault(); cv.setPointerCapture(e.pointerId); bad.hidden = true; cur = [pt(e)]; strokes.push(cur); redraw(); }; cv.onpointermove = (e) => { if (!cur) return; for (const c of e.getCoalescedEvents?.() || [e]) cur.push(pt(c)); redraw(); }; cv.onpointerup = cv.onpointercancel = () => (cur = null);
   const name = el("input", { type: "text", placeholder: kind === "sign" ? "Your name" : "Your initials", "aria-label": kind === "sign" ? "Your name" : "Your initials", maxlength: "60", autocomplete: "off" }), looks = el("div.lks", { role: "radiogroup", "aria-label": "Style", onkeydown: (e) => { const i = arrowTo(e, picked, fonts.length); if (i >= 0) looks.children[i].click(); } }), fonts = scripts();
-  const paint = () => looks.replaceChildren(...fonts.map(([i, f], n) => el("button", { type: "button", role: "radio", "aria-checked": String(n === picked), tabindex: n === picked ? "0" : "-1", style: { font: `${i}30px ${f}`, color: col.value }, onclick: () => { picked = n; paint(); looks.children[n].focus(); } }, name.value || (kind === "sign" ? "Your name" : "AB")))); name.oninput = paint;
+  const paint = () => looks.replaceChildren(...fonts.map(([i, f], n) => el("button", { type: "button", role: "radio", "aria-checked": String(n === picked), tabindex: n === picked ? "0" : "-1", style: { font: `${i}30px ${f}`, color: col.value }, onclick: () => { picked = n; paint(); looks.children[n].focus(); } }, name.value || (kind === "sign" ? "Your name" : "AB")))); name.oninput = () => { bad.hidden = true; paint(); };
   const up = el("input", { type: "file", accept: "image/*", "aria-label": "Picture of your signature" }), clean = el("input", { type: "range", min: "0", max: "100", value: "35", "aria-label": "Background removal" }), prev = el("div.pv", {}, el("span.small", {}, "Sign on white paper and take a picture of it.")); let src = null;
   const work = async () => { if (!src) return; const k = Math.min(1, 1400 / Math.max(src.naturalWidth, src.naturalHeight)), c = canvasOf(src, src.naturalWidth * k, src.naturalHeight * k); pic = +clean.value ? cutInk(c, clean.value / 100) : c; prev.replaceChildren(pic || el("span.bad", {}, "No ink was found in that picture.")); };
   up.onchange = async () => { bad.hidden = true; try { if (up.files[0]) { src = await loadImage(up.files[0]); await work(); } } catch (e) { bad.textContent = e.message; bad.hidden = false; } }; clean.oninput = work;
@@ -891,6 +894,8 @@ export function desk(root, tool, o) {
     name.replaceChildren(el("b", {}, f.name), ` ${bytesText(f.size)} · ${plural(f.pages, "page")}${f.password ? " · opened with its password, the new copy has none" : ""}`); s1.hidden = false; dz.box.hidden = true; if (blank) blank.hidden = true; if (o.blank) import("./copyable.js").then((m) => m.hint([f], host)).catch(() => {});
     try { host.replaceChildren(); state = await o.build(f, host, { go, res, s3, m }); s3.hidden = !!state.nosave; } catch (e) { s2.hidden = true; s3.hidden = false; go.hidden = true; m.fail(e); return; }
     go.hidden = false; const top = host.firstElementChild; if (top?.matches(".ed-full")) atTop(top); else { s2.scrollIntoView({ block: "start" }); room(); }
+    // the keyboard goes on from the tools of the opened file, not from "1. Your file", which is above the screen now
+    const a = document.activeElement; if (!a || a === document.body || s2.previousElementSibling.contains(a)) { const t = top?.matches(".ed-full") ? top : s2.querySelector("h2"); if (t === top) { t.setAttribute("role", "group"); t.setAttribute("aria-label", o.title); } t.tabIndex = -1; t.focus({ preventScroll: true }); }
   }
   /** With something above the editor, it gets lower by what would be behind the yellow bar, so that the page and zoom buttons are in view. */
   function room() { host.style.removeProperty("--lead"); if (innerWidth < 641 || innerHeight < 481) return; const nav = host.querySelector(".ed-nav"), bar = s3.querySelector(".run"); if (!nav || s3.hidden) return; const over = nav.getBoundingClientRect().bottom - bar.getBoundingClientRect().top + 6; if (over > 0 && over < 160) host.style.setProperty("--lead", Math.ceil(over) + "px"); }

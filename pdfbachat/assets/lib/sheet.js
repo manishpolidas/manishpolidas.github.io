@@ -1,11 +1,12 @@
-// Passport photo print sheet: crop a face photo to a size typed in mm, fill 4 x 6 inch, 5 x 7 inch or A4 paper with it at true size, with cut lines.
+// Passport photo print sheet: crop a face photo to a size typed in mm, fill 4 x 6 inch, 5 x 7 inch A4 or US Letter paper with it at true size, with cut lines.
 // The size always comes from the person. No official size is built in, and none is suggested.
-import { L, el, out, savePdf, toBytes, embedPic, loadImage, drawLine, download, tick, size as inKb, UserError, FAM } from "./core.js";
+import { L, el, out, savePdf, toBytes, embedPic, loadImage, drawLine, download, tick, size as inKb, paperHere, UserError, FAM } from "./core.js";
 import { dropzone, fields, meter, results, busy, toast } from "./ui.js";
 import { button } from "./kit.js";
 
 // All measures are mm. INK is the grey of the cut lines, SOFT the dpi under which we warn. edge: most printers cannot print closer to the edge than this.
-const PAPER = { p46: { name: "4 × 6 inch", w: 101.6, h: 152.4, edge: 3 }, p57: { name: "5 × 7 inch", w: 127, h: 177.8, edge: 3 }, a4: { name: "A4", w: 210, h: 297, edge: 5 } };
+const A4 = { name: "A4", w: 210, h: 297, edge: 5 }, US = { name: "US Letter", w: 215.9, h: 279.4, edge: 5 };
+const PAPER = { p46: { name: "4 × 6 inch", w: 101.6, h: 152.4, edge: 3 }, p57: { name: "5 × 7 inch", w: 127, h: 177.8, edge: 3 }, ...(paperHere() === "letter" ? { letter: US, a4: A4 } : { a4: A4, letter: US }) };
 const GAP = 2, CUT = 0.2, CHECK = 50, STRIP = 3.5, TICK = 1.25, PT = 72 / 25.4, IN = 25.4, DPI = 300, SOFT = 200, FULL = 16e6, VIEW = 1200, ZOOM = 8, INK = 0.5, SAYS = `This line is ${CHECK} mm`;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), num = (n) => n.toLocaleString("en-IN"), many = (n) => `${num(n)} photo${n === 1 ? "" : "s"}`, still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 
@@ -87,7 +88,7 @@ function mount(root) {
   new MutationObserver(names).observe(dz.box, { childList: true, subtree: true });
   const video = el("video", { playsinline: true, muted: true, autoplay: true, "aria-label": "Camera picture" }), cam = el("div", { hidden: true }, el("div.ps-cam", {}, video), el("p.acts", {}, button("Take photo", shoot, ""), button("Close camera", closeCam, ".ghost")));
   /* 2 to 4. Size, frame, sheet */
-  const f = fields([{ id: "w", label: "Width in mm", type: "number", step: "any", hint: "From your form" }, { id: "h", label: "Height in mm", type: "number", step: "any", hint: "From your form" }, { id: "paper", label: "Paper", type: "select", options: [["p46", "4 × 6 inch photo paper"], ["p57", "5 × 7 inch photo paper"], ["a4", "A4"]] }], touch);
+  const f = fields([{ id: "w", label: "Width in mm", type: "number", step: "any", hint: "From your form" }, { id: "h", label: "Height in mm", type: "number", step: "any", hint: "From your form" }, { id: "paper", label: "Paper", type: "select", options: [["p46", "4 × 6 inch photo paper"], ["p57", "5 × 7 inch photo paper"], ...Object.keys(PAPER).slice(2).map((k) => [k, PAPER[k].name])] }], touch);
   const o = fields([{ id: "many", label: "How many photos", type: "select", options: [["all", "As many as fit"], ["own", "Fewer"]] }, { id: "n", label: "Number of photos", type: "number", step: "1", show: (v) => v.many === "own" }, { id: "cut", label: "Cut lines", type: "check", def: true, hint: "A thin grey line around each photo." }], touch);
   f.box.classList.add("ps-size"); f.box.querySelectorAll("input").forEach((i) => (i.inputMode = "decimal")); o.box.querySelector("input[type=number]").inputMode = "numeric";
   const bad = el("p.bad", { role: "alert", hidden: true }), badN = el("p.bad", { role: "alert", hidden: true }), hint = el("p.small", {}), soft = el("p.note", { role: "status", hidden: true });
@@ -105,8 +106,8 @@ function mount(root) {
   function plan() {
     const { paper } = f.val, [w, h] = [f.val.w, f.val.h].map((v) => (v === "" ? null : v)); if (w == null && h == null) return { ask: "Type the width and height" }; if (w == null || h == null) return { ask: w == null ? "Type the width" : "Type the height" };
     if (!(w >= 10 && h >= 10)) { const v = w < 10 ? w : h; return { ask: "Check the size", bad: `The ${w < 10 ? "width" : "height"} is only ${v} mm.` + (v >= 1 ? ` If your form says ${v} cm, type ${+(v * 10).toFixed(2)}.` : "") + ` If it uses inches, 1 inch is ${IN} mm.` }; }
-    const s = best(paper, w, h); if (!s.max) { const fits = Object.keys(PAPER).find((k) => best(k, w, h).max); return { ask: "Check the size", bad: `This size does not fit on ${PAPER[paper].name} paper. ` + (fits ? `Choose ${fits === "a4" ? "A4" : PAPER[fits].name + " paper"}.` : "It is too large for A4 as well. Check that the width and height are in mm, not pixels.") }; }
-    let n = s.max; if (o.val.many === "own") { n = o.val.n; if (n == null || n === "") return { s, ask: "Type how many photos" }; if (!(n >= 1) || n % 1) return { s, ask: "Check the number", badN: "Number of photos should be a whole number, 1 or more." }; if (n > s.max) return { s, ask: "Check the number", badN: `Only ${many(s.max)} fit${s.max === 1 ? "s" : ""} on this paper. Type ${s.max}${s.max > 1 ? " or less" : ""}${paper === "a4" ? "" : ", or choose larger paper"}.` }; }
+    const s = best(paper, w, h); if (!s.max) { const fits = Object.keys(PAPER).find((k) => best(k, w, h).max); return { ask: "Check the size", bad: `This size does not fit on ${PAPER[paper].name} paper. ` + (fits ? `Choose ${PAPER[fits].edge > 3 ? PAPER[fits].name : PAPER[fits].name + " paper"}.` : "It is too large for A4 and US Letter as well. Check that the width and height are in mm, not pixels.") }; }
+    let n = s.max; if (o.val.many === "own") { n = o.val.n; if (n == null || n === "") return { s, ask: "Type how many photos" }; if (!(n >= 1) || n % 1) return { s, ask: "Check the number", badN: "Number of photos should be a whole number, 1 or more." }; if (n > s.max) return { s, ask: "Check the number", badN: `Only ${many(s.max)} fit${s.max === 1 ? "s" : ""} on this paper. Type ${s.max}${s.max > 1 ? " or less" : ""}${PAPER[paper].edge > 3 ? "" : ", or choose larger paper"}.` }; }
     return { s: place(s, w, h, n), ok: true };
   }
   const ar = () => { const { w, h } = f.val, [a, b] = at.turn % 2 ? [pic.h, pic.w] : [pic.w, pic.h]; return clamp(w > 0 && h > 0 ? w / h : a / b, 0.1, 10); };
@@ -165,7 +166,7 @@ function mount(root) {
   }
   /** Same crop for both files. The PDF keeps the photo's own detail, from 300 up to 600 dpi. */
   async function run() {
-    const q = plan(); if (working || !q.ok) return; const s = q.s, lines = o.val.cut, spot = { ...at }, p = pic, name = `photo-sheet-${s.w}x${s.h}mm-${f.val.paper === "a4" ? "a4" : f.val.paper === "p46" ? "4x6" : "5x7"}`; let e, bytes; working = true; plate.inert = true; go.disabled = true; m.set(0.2, "Making the sheet…"); await new Promise((r) => setTimeout(r, 30));
+    const q = plan(); if (working || !q.ok) return; const s = q.s, lines = o.val.cut, spot = { ...at }, p = pic, name = `photo-sheet-${s.w}x${s.h}mm-${{ p46: "4x6", p57: "5x7" }[f.val.paper] || f.val.paper}`; let e, bytes; working = true; plate.inert = true; go.disabled = true; m.set(0.2, "Making the sheet…"); await new Promise((r) => setTimeout(r, 30));
     try { const own = crop(p, spot, s.w / s.h).cw / s.w, k = clamp(own, DPI / IN, 600 / IN); bytes = await makePdf(s, cut(p, spot, Math.round(s.w * k), Math.round(s.h * k)), lines); } catch (err) { e = err; }
     working = false; plate.inert = false; show(); if (e) { m.fail(e); go.focus(); return; } m.done();
     const wide = Math.round((s.W * DPI) / IN), tall = Math.round((s.H * DPI) / IN), note = PAPER[f.val.paper].name;

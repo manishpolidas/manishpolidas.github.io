@@ -260,14 +260,17 @@ export function spots(api) {
   const page = () => v && v.d.pg?.[v.page];
   /** Shows a file. fresh: words for a new block, or for b anew. */
   async function open(d, { b = null, fresh = false, page: n, quiet, step } = {}) {
-    if (api.working()) return; const was = v; b = mine().find((x) => x.id === b?.id) || (fresh ? null : mine().find((x) => !d.got?.[x.id]?.s) || mine().find((x) => d.got[x.id].why?.length) || mine()[0] || null); v = { d, b, fresh, page: n ?? (fresh ? 0 : d.fix?.[b?.id]?.page ?? b?.page ?? 0), sel: null, ways: [], way: 0, step: step || (quiet && was?.step), from: quiet ? null : document.activeElement }; if (quiet && was) v.from = was.from; if (fresh) want = v.page; zoom = 1; fit(); seat(); moved(); await look(); if (v?.d === d && step && !view.contains(document.activeElement)) sheet.focus({ preventScroll: true }); if (!quiet && v?.d === d) { sheet.focus({ preventScroll: true }); if (big.matches) aside.parentNode.scrollIntoView({ block: "start" }); }
+    if (api.working()) return; const was = v; b = mine().find((x) => x.id === b?.id) || (fresh ? null : mine().find((x) => !d.got?.[x.id]?.s) || mine().find((x) => d.got[x.id].why?.length) || mine()[0] || null); v = { d, b, fresh, page: n ?? (fresh ? 0 : d.fix?.[b?.id]?.page ?? b?.page ?? 0), sel: null, ways: [], way: 0, step: step || (quiet && was?.step), from: quiet ? null : document.activeElement }; if (quiet && was) v.from = was.from; if (fresh) want = v.page; zoom = 1; fit(); seat(); moved(); await look(); if (v?.d === d && step && !view.contains(document.activeElement)) sheet.focus({ preventScroll: true }); if (!quiet && (v?.d === d || v?.fresh)) { sheet.focus({ preventScroll: true }); if (big.matches) aside.parentNode.scrollIntoView({ block: "start" }); }
   }
   function close() { const f = !v?.step && v?.from, at = v?.step && v.d; v = null; turn++; over(); want = null; if (box.open) box.close(); aside.hidden = true; for (const c of [pic]) c.width = c.height = 1; moved(); api.draw(); if (f?.isConnected && !f.disabled) f.focus({ preventScroll: true }); else api.focus?.(at); }
   /** On a wide screen the choices stand beside the page, over the list, so the page keeps its size. */
   const over = () => { const o = !!v?.sel && big.matches; aside.classList.toggle("spt-over", o); if (aside.nextElementSibling) aside.nextElementSibling.inert = o; };
   async function leaf(by) { if (!v) return; v.page = Math.min((v.d.sheets || 1) - 1, Math.max(0, v.page + by)); v.sel = null; if (v.fresh) want = v.page; await look(); const l = by < 0 ? back : forth; if (l.disabled && document.activeElement === document.body) sheet.focus(); }
+  /** The first file whose words can be tapped. One that could not be read is passed over. */
+  const shutOut = (d) => Object.values(d.pg || {}).some((p) => p.no && !p.needs && !p.later && !p.locked && !/has no page/.test(p.no)), first = () => { const l = docs().filter(isPdf); return l.find((d) => !shutOut(d)) || l[0]; };
   async function look() {
     const me = ++turn, { d, page: n } = v; v.shown = false; marks.replaceChildren(); pic.style.opacity = "0"; draw(); let pg = d.pg?.[n]; if (!pg) { hint.textContent = "Opening the page…"; try { pg = await lane(3, () => readOne(d, n)); } catch { pg = d.pg?.[n]; } } if (me !== turn) return;
+    if (v.fresh && !v.b && !n && pg?.no && shutOut(d)) { const x = first(); if (x && !shutOut(x)) { api.tell(`${d.name}: ${pg.no}. The next file is open.`); v.d = x; return look(); } }
     sheet.style.aspectRatio = pg?.w ? `${pg.w}/${pg.h}` : "3/2"; if (!pg?.w) v.shown = true; draw(); paint(); if (v.fresh && !on()) pump(); else api.draw();
   }
   async function paint() {
@@ -396,7 +399,7 @@ export function spots(api) {
     /** Before the names are made. */
     settle() { for (const b of mine()) settle(docs(), b); },
     after() { drawAsks(); if (v && !docs().includes(v.d)) close(); else if (v && !v.fresh && !on()) close(); },
-    first: () => { const l = docs().filter(isPdf), out = (d) => Object.values(d.pg || {}).some((p) => p.no && !p.needs && !p.later && !p.locked && !/has no page/.test(p.no)); return l.find((d) => !out(d)) || l[0]; },
+    first,
     /** The date that has to be explained before anything is saved. */
     unclear: () => mine().flatMap((b) => docs().map((d) => d.got?.[b.id]).filter((g) => g?.ask))[0]?.s,
     /** What the block says about itself. */

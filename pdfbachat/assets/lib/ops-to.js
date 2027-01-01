@@ -12,11 +12,6 @@ async function save(doc, footer, margin) { await finish(doc); if (footer) await 
 
 /* ---------- Pictures ---------- */
 /** A picture file -> [{w, h, dpi, embed(doc)}]; w and h are as seen, after any EXIF turn. */
-/** Does this GIF hold more than one picture? */
-function frames(b) {
-  let i = 13 + (b[10] & 128 ? 3 << ((b[10] & 7) + 1) : 0), n = 0; const skip = () => { while (i < b.length && b[i]) i += b[i] + 1; i++; };
-  while (i < b.length) { if (b[i] === 0x21) { i += 2; skip(); } else if (b[i] === 0x2c) { if (++n > 1) return true; i += 10 + (b[i + 9] & 128 ? 3 << ((b[i + 9] & 7) + 1) : 0) + 1; skip(); } else break; } return false;
-}
 /** The turn that is noted in a PNG, 1 when there is none. */
 function pngTurn(b) {
   const v = new DataView(b.buffer, b.byteOffset, b.length); for (let i = 8; i + 12 <= b.length; ) { const n = v.getUint32(i), t = String.fromCharCode(...b.subarray(i + 4, i + 8)); if (t === "IDAT" && i > 5e6) return 1; if (t === "eXIf" && n > 13 && i + 8 + n <= b.length) { const s = i + 8, le = b[s] === 0x49, d = v.getUint32(s + 4, le), k = v.getUint16(s + d, le); for (let j = 0; j < k && s + d + 2 + j * 12 + 12 <= b.length; j++) { const e = s + d + 2 + j * 12; if (v.getUint16(e, le) === 0x112) return v.getUint16(e + 8, le); } return 1; } i += n + 12; }
@@ -70,7 +65,7 @@ const imageToPdf = {
     };
     for (const [i, f] of files.entries()) {
       progress(i / files.length, `Adding ${f.name}`); await tick();
-      const ps = await pictures(f.bytes ? f : { ...f, bytes: await bytesOf(f) }, o.quality === "small"); if (ps.note) notes.push(ps.note); { const b = f.bytes || (await bytesOf(f)), t = b[0] === 0x47 ? "image/gif" : b[0] === 0x89 ? "image/png" : b[0] === 0x52 && b[8] === 0x57 ? "image/webp" : ""; if (t && t !== "image/gif" ? moves(b, t) : t && frames(b)) notes.push(files.length > 1 ? `“${f.name}”: only the first frame of the animation is kept.` : FIRST); } if (!doc || o.each) { doc = await start(stem(f.name)); cell = 0; }
+      const ps = await pictures(f.bytes ? f : { ...f, bytes: await bytesOf(f) }, o.quality === "small"); if (ps.note) notes.push(ps.note); { const b = f.bytes || (await bytesOf(f)), t = b[0] === 0x47 ? "image/gif" : b[0] === 0x89 ? "image/png" : b[0] === 0x52 && b[8] === 0x57 ? "image/webp" : ""; if (moves(b, t)) notes.push(files.length > 1 ? `“${f.name}”: only the first frame of the animation is kept.` : FIRST); } if (!doc || o.each) { doc = await start(stem(f.name)); cell = 0; }
       for (const p of ps) await put(p);
       if (o.each) outs.push(out(pdfName(f.name), await savePdf(doc)));
     }

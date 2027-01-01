@@ -177,7 +177,7 @@ const along = (others, at, d) => ({ others, at, multi: d.multi, accept: d.accept
 export function guardTyped(root) {
   let typed = false; const kept = () => $$("label", root).some((l) => /^(Keep|Remember)\b.*\b(browser|device)\b/.test(l.textContent.trim()) && (l.control || $("input[type=checkbox]", l.parentElement))?.checked);
   root.addEventListener("input", (e) => { if (e.isTrusted && e.target.matches("textarea,input:not([type=file],[type=checkbox],[type=radio],[type=range],[type=color],[type=search],[type=password])")) typed = true; }, true);
-  root.addEventListener("click", (e) => { const b = e.target.closest("button,a"); if (b && /^(Download|Save|Print|Make|Share)\b/.test(b.textContent.trim())) typed = false; }, true);
+  root.addEventListener("click", (e) => { const b = e.target.closest("button,a"); if (!b) return; const t = b.textContent.trim(); if (/^(Download|Save(?! these for)|Print|Share)\b/.test(t)) typed = false; else if (/^Make\b/.test(t)) setTimeout(() => { if ($$(".out", root).some((o) => !o.hidden && o.childElementCount)) typed = false; }, 2500); }, true);
   addEventListener("beforeunload", (e) => { if (typed && root.isConnected && !kept() && $$("textarea,input", root).some((i) => i.value && i.value !== i.defaultValue && !/^(checkbox|radio|file)$/.test(i.type))) e.preventDefault(); });
 }
 export const busy = (on) => { document.body.classList.toggle("busy", !!on); document.dispatchEvent(new Event("pb-busy")); };
@@ -448,7 +448,7 @@ export function results(box, outs, o = {}) {
   const view = own ? isPdf && inTab(outs[0], "Preview") : pdfs.length > 0 && !o.again && choices(box) && el("button.btn.ghost", { type: "button", onclick: () => goBack(box) }, "Change something");
   const next = !from?.say && nextLine(outs); // in a whole task the list says what is next: these would lead away from it
   const dl = el("button.btn" + (back || o.miss ? ".ghost" : ".main"), { type: "button", onclick: async () => {
-    if (one) download(outs[0].blob, outs[0].name); else { const all = outs.map((x) => ({ ...x })), here = document.activeElement === dl; dl.disabled = true; try { const z = await zipAll(all, (o.zip || stem(outs[0].name) + "-files") + ".zip"); download(z.blob, z.name); wasSaved(all); } catch (e) { return toast(errorText(e)); } finally { dl.disabled = false; if (here) dl.focus({ preventScroll: true }); } }
+    if (one) download(outs[0].blob, outs[0].name); else { const all = outs.map((x) => ({ ...x })), here = document.activeElement === dl; dl.disabled = true; try { const z = await zipAll(all, (o.zip || stem(outs[0].name) + "-files") + ".zip"); download(z.blob, z.name); wasSaved(all); } catch (e) { return toast(errorText(e)); } finally { dl.disabled = false; if (here && adrift()) dl.focus({ preventScroll: true }); } }
     if (one) wasSaved(outs); took.say?.(dl);
   } }, o.miss && !room ? o.miss.save : one ? "Download" : "Download all (ZIP)");
   box.replaceChildren(...[o.miss ? el("div.verdict.ph-no.sb-no", { role: "alert" }, el("b", {}, o.miss.name), el("span", {}, o.miss.say)) : el("div.verdict" + (o.warn ? ".ph-no.sb-no" : ""), o.warn ? { role: "alert" } : {}, el("b", {}, box.says()), el("span", {}, isPdf && el("bdi", {}, outs[0].name), isPdf && " · ", saved > 0 ? `${size(o.before)} → ${size(total)}, ${saved > 99 ? "over 99" : saved}% smaller` : size(total))),

@@ -1,5 +1,5 @@
 // Forms: fill the boxes of a PDF form, or draw new ones on a page.
-import { el, uid, L, UserError, openLib, savePdf, stdFont, encodable, visual, plural, stem, out, toBytes, FAM } from "./core.js";
+import { el, uid, L, UserError, openLib, savePdf, stdFont, encodable, visual, unitOf, plural, stem, out, toBytes, FAM } from "./core.js";
 import { field, handTo, saveAs, toast } from "./ui.js";
 import { viewer, editor, desk, wrap } from "./editor.js";
 import { wordsOver, unseenFont } from "./unseen.js";
@@ -135,9 +135,9 @@ const fill = { mount(root, tool) {
       const here = []; spots.set(q, here); row.title = q.name; rows.append(row); my.tool(q, row);
       row.addEventListener("focusin", () => show(q));
       for (const x of q.ws) {
-        if (!x.seen) continue; const p = v.pages[x.p], T = p.js.getViewport({ scale: 1 }).transform, at = (a, b) => [T[0] * a + T[2] * b + T[4], T[1] * a + T[3] * b + T[5]], [a, b] = at(x.r.x, x.r.y), [c, d] = at(x.r.x + x.r.width, x.r.y + x.r.height), w = Math.abs(c - a), h = Math.abs(d - b), y = Math.min(b, d), { n, extra } = control(q, x.opt);
+        if (!x.seen) continue; const p = v.pages[x.p], u = p.js.userUnit || 1, T = p.js.getViewport({ scale: 1 }).transform, at = (a, b) => [T[0] * a + T[2] * b + T[4], T[1] * a + T[3] * b + T[5]], [a, b] = at(x.r.x, x.r.y), [c, d] = at(x.r.x + x.r.width, x.r.y + x.r.height), w = Math.abs(c - a), h = Math.abs(d - b), y = Math.min(b, d), { n, extra } = control(q, x.opt);
         n.classList.add("ff"); n.setAttribute("aria-label", q.k === "radio" ? `${q.label}: ${x.opt}` : q.label); n.title = q.label; n.addEventListener("focus", () => hot(q));
-        Object.assign(n.style, { left: Math.min(a, c) + "px", top: y + "px", width: w + "px", height: h + "px", fontSize: Math.min(autoSize(q.f, h, q.multi), h * 0.9) + "px", textAlign: ["left", "center", "right"][q.align || 0] });
+        Object.assign(n.style, { left: Math.min(a, c) + "px", top: y + "px", width: w + "px", height: h + "px", fontSize: Math.min(autoSize(q.f, h / u, q.multi) * u, h * 0.9) + "px", textAlign: ["left", "center", "right"][q.align || 0] });
         if (q.comb && q.max) Object.assign(n.style, { fontFamily: FAM.mono[4], letterSpacing: `calc(${w / q.max}px - 1ch)`, paddingLeft: `calc(${w / q.max / 2}px - .5ch)`, paddingRight: "0" });
         p.ov.append(n, extra || ""); here.push({ n, x: Math.min(a, c), y, w, h, p: x.p, opt: x.opt });
       }
@@ -218,13 +218,13 @@ const create = { mount(root, tool) {
     for (const o of os.filter((x) => x.k === "fradio")) { if (seen.has(o.name)) throw new UserError(`“${o.name}” is used by a radio group and by another box. Give one of them another name.`); const g = groups.get(o.name) || new Set(); if (!o.opt || g.has(o.opt)) throw new UserError(`Each choice in the group “${o.name}” needs its own words.`); g.add(o.opt); groups.set(o.name, g); }
     const P = await L.lib(), doc = await openLib(f.bytes), form = doc.getForm(), font = await stdFont(doc, "sans"), pgs = doc.getPages(), radio = {};
     for (const o of os) {
-      const page = pgs[o.p]; let at; await visual(page, ({ h, m }) => { const y = h - o.y - o.h; at = { x: m[0] * o.x + m[2] * y + m[4], y: m[1] * o.x + m[3] * y + m[5] }; });
-      const box = { ...at, width: o.w, height: o.h, rotate: P.degrees(((page.getRotation().angle % 360) + 360) % 360), textColor: P.rgb(0, 0, 0), borderColor: P.rgb(0.35, 0.35, 0.35), backgroundColor: P.rgb(1, 1, 1), borderWidth: 0.7, font }; let t;
+      const page = pgs[o.p], u = unitOf(page); let at; await visual(page, ({ h, m }) => { const y = h - o.y - o.h; at = { x: m[0] * o.x + m[2] * y + m[4], y: m[1] * o.x + m[3] * y + m[5] }; });
+      const box = { ...at, width: o.w / u, height: o.h / u, rotate: P.degrees(((page.getRotation().angle % 360) + 360) % 360), textColor: P.rgb(0, 0, 0), borderColor: P.rgb(0.35, 0.35, 0.35), backgroundColor: P.rgb(1, 1, 1), borderWidth: 0.7 / u, font }; let t;
       if (o.k === "ftext") {
-        t = form.createTextField(o.name); if (o.multi) t.enableMultiline(); t.addToPage(page, box); t.setFontSize(o.size); const n = parseInt(o.max), d = n > 0 ? o.def.slice(0, n) : o.def; if (n > 0) t.setMaxLength(n);
+        t = form.createTextField(o.name); if (o.multi) t.enableMultiline(); t.addToPage(page, box); t.setFontSize(o.size / u); const n = parseInt(o.max), d = n > 0 ? o.def.slice(0, n) : o.def; if (n > 0) t.setMaxLength(n);
         if (d) { t.setText(d); t.acroField.dict.set(P.PDFName.of("DV"), P.PDFHexString.fromText(d)); } await look(doc, t, d, o.multi);
       } else if (o.k === "fcheck") { t = form.createCheckBox(o.name); t.addToPage(page, box); if (o.def) t.check(); }
-      else if (o.k === "fdrop") { t = form.createDropdown(o.name); const ls = choices(o), d = ls.includes(o.def) ? o.def : ""; t.addOptions(ls); t.addToPage(page, box); t.setFontSize(o.size); if (d) t.select(d); await look(doc, t, d); }
+      else if (o.k === "fdrop") { t = form.createDropdown(o.name); const ls = choices(o), d = ls.includes(o.def) ? o.def : ""; t.addOptions(ls); t.addToPage(page, box); t.setFontSize(o.size / u); if (d) t.select(d); await look(doc, t, d); }
       else { t = radio[o.name] ||= form.createRadioGroup(o.name); t.addOptionToPage(o.opt, page, box); if (o.def) t.select(o.opt); }
       if (o.req) t.enableRequired();
     }

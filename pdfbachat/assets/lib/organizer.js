@@ -73,7 +73,7 @@ function mount(root, tool) {
   }
 
   async function add(fs) {
-    keep(); const many = fs.length > 20, said = many && el("p.note", { role: "status" }); if (many) grid.before(said); let nth = 0, at = performance.now();
+    keep(); const many = fs.length > 20, said = many && el("p.note", { role: "status" }); if (many) (s2.hidden ? s2 : grid).before(said); let nth = 0, at = performance.now();
     try { for (const f of fs) {
       nth++; if (many && performance.now() - at > 150) { said.textContent = `Laying out file ${nth} of ${fs.length}`; await new Promise((r) => setTimeout(r)); at = performance.now(); }
       const s = { id: f.id, name: f.name, bytes: f.bytes, pdf: f.pdf, pics: new Map() };

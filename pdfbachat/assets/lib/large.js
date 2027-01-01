@@ -7,6 +7,7 @@ import { book } from "./reflow.js";
 import { newDoc, addHtml, finish, SIZES, jpegTurn, turnMatrix } from "./html2pdf.js";
 import { asForms, put as paint } from "./ops-pages.js";
 import { paperHere } from "./office-letters.js";
+import { dayWay } from "./langs.js";
 
 const { min, max, round, abs } = Math, MG = 50, FLOOR = 14, MANY = 20, num = (n) => n.toLocaleString("en-IN");
 /** Points by the kind of letters: Chinese and Japanese ones are large in their square, those of Arabic, Urdu, Hindi and Thai small. */
@@ -133,17 +134,23 @@ const asPic = (p, z, W) => (p.k === "pic" ? p : p.k === "table" && !fits(p, z, W
 const room = (paper, z) => { const PG = SIZES[paper], foot = MG + max(14, z * 0.6); return { PG, foot, W: PG[0] - 2 * MG, H: PG[1] - MG - foot }; };
 /** The pictures and tables whose letters stay small in this size: [{page, what, z}] */
 export const stays = (R, z, paper) => { const { W, H } = room(paper, z); return R.parts.flatMap((p) => { const q = asPic(p, z, W), at = q?.text && place(q, z, W, H); return at && at.z < FLOOR - 0.05 ? [{ page: q.page, what: q.what, z: at.z }] : []; }); };
-const today = () => new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const today = () => new Date().toLocaleDateString(dayWay, { day: "numeric", month: "long", year: "numeric" });
 /** How a picture goes on the paper so that its letters come out large. -> {w: its width, land, z: the size of its small letters then} */
 function place(p, z, W, H) {
   const want = p.z ? z / p.z : 1.6, tall = p.cut.length ? 0 : p.h, k = (w, h) => min(max(want, 1), w / p.w, tall ? h / tall : 9), a = k(W, H * 0.96), b = k(H, W * 0.94); // H and W change places on a page that lies on its side
   const land = p.z > 0 && p.z * a < FLOOR && b > a * 1.12; return { land, w: p.w * (land ? b : a), z: p.z * (land ? b : a) };
 }
-async function picHtml(p, at, H) {
+/** used: what stands above it on its first sheet, in points. */
+async function picHtml(p, at, H, used = 0) {
   const k = at.w / p.w, ys = [p.b.y, ...p.cut, p.b.y2], pc = []; let head = null, a = 0;
-  if ((p.b.y2 - p.b.y) * k <= H) pc.push([p.b.y, p.b.y2]); else { if (p.head && ys.length > 4 && (ys[1] - ys[0]) * k < H / 4) head = [ys[0], ys[1]]; const room = H / k - 8; while (a < ys.length - 1) { let b = a + 1; const h0 = head && a ? head[1] - head[0] : 0; while (b + 1 < ys.length && ys[b + 1] - ys[a] + h0 < room) b++; pc.push([ys[a], ys[b], a && head]); a = b; } }
+  if ((p.b.y2 - p.b.y) * k <= H - used) pc.push([p.b.y, p.b.y2]); else { if (p.head && ys.length > 4 && (ys[1] - ys[0]) * k < H / 4) head = [ys[0], ys[1]]; const all = H / k - 8; while (a < ys.length - 1) { const room = a ? all : all - used / k; let b = a + 1; const h0 = head && a ? head[1] - head[0] : 0; while (b + 1 < ys.length && ys[b + 1] - ys[a] + h0 < room) b++; pc.push([ys[a], ys[b], a && head]); a = b; } }
   const one = async ([y, y2], flat) => { const c = await cutout(p.pg, { ...p.b, y, y2, flat }, at.w); return `<img alt="" style="width:${(at.w / 0.75).toFixed(1)}px" src="${c.src}">`; }, l = [];
   for (const q of pc) l.push(`<div class="fig">${q[2] ? await one(q[2], true) : ""}${await one(q, pc.length > 1)}</div>`); return l.join("");
+}
+/** What goes along with a table that gets a sheet lying on its side: a few words that would else stand alone on a sheet, or the headings right above it. It is taken out of l. -> [the pieces, their height] */
+function above(l, z, lh, W, most) {
+  const bare = (s) => s.replace(/<[^>]*>/g, "").length, head = /^<h(\d)|^<p class="mark"/; let k = 0; if (!l.every((s) => /^<(p|h\d)/.test(s)) || l.reduce((a, s) => a + bare(s), 0) > 220) { k = l.length; while (k && head.test(l[k - 1])) k--; }
+  const h = l.slice(k).reduce((a, s) => { const m = head.exec(s), f = z * (m?.[1] ? { 2: 1.4, 3: 1.2 }[m[1]] || 1.08 : 1); return a + Math.ceil((bare(s) * f * 0.56) / (m ? W : min(W, max(26 * z, 400)))) * f * lh + f * (m ? 1.9 : 0.8); }, 0); return h && h <= most ? [l.splice(k), h] : [[], 0];
 }
 /** o: {z: points, paper, name, src: the file for whole pages} -> {bytes, n, small: [what stayed small], text: all that was put on the paper} */
 export async function copy(R, o, say) {
@@ -161,7 +168,7 @@ export async function copy(R, o, say) {
     else if (p.k === "pairs") for (const r of p.cells) { const [a, b] = r; if (!a?.text && !b?.text) continue; add(`<div class="pair" ${p.rtl ? 'dir="rtl"' : ""}>${a?.text ? `<p dir="${D(a.text)}"${a.cs > 1 ? "" : ' class="w"'}>${cell(a)}</p>` : ""}${b?.text ? `<p dir="${D(b.text)}" class="v">${cell(b)}</p>` : ""}</div>`, [a, b].filter((c) => c?.text).map((c) => plain(c.runs)).join("\n")); }
     else if (p.k === "table" && fits(p, z, W)) { const row = (r, t) => `<tr>${r.map((c) => `<${t} dir="${D(c.text)}"${c.align === "right" ? ' class="r"' : ""}>${cell(c)}</${t}>`).join("")}</tr>`; add(`<table${p.rtl ? ' dir="rtl"' : ""}>${p.top ? `<thead style="font-weight:bold">${row(p.cells[0], "th")}</thead>` : ""}<tbody>${p.cells.slice(p.top ? 1 : 0).map((r) => row(r, "td")).join("")}</tbody></table>`, p.text); }
     else if (p.k === "page") { segs.push({ page: p.i, why: p.why }); cur = null; if (R.pages.find((q) => q.i === p.i).needs) small.push({ page: p.i, what: "page" }); }
-    else { const q = asPic(p, z, W), at = place(q, z, W, H), Hh = at.land ? W : H; add(await picHtml(q, at, Hh * 0.97), "", at.land); pics.push(q.text); }
+    else { const q = asPic(p, z, W), at = place(q, z, W, H), Hh = at.land ? W : H, [lead, used] = at.land && cur && !cur.land ? above(cur.l, z, lh, H, q.cut.length ? Hh * 0.55 : Hh * 0.97 - (q.h * at.w) / q.w) : [[], 0]; add(await picHtml(q, at, Hh * 0.97, used), "", at.land); cur.l.unshift(...lead); pics.push(q.text); }
   }
   const end = `This is a copy in large letters. The original counts.`, from = (t) => `Made from ${t} on ${today()}.`, tail = segs.at(-1)?.page != null; if (!tail) add(`<div class="end" dir="ltr"><p><b>${end}</b></p><p>${from(`<bdi>${esc(o.name)}</bdi>`)}</p></div>`); // after a whole page they stand below it, not alone on a sheet
   if (tight && !tail && segs.length > 1 && segs.at(-2).land && !segs.at(-1).land) segs.at(-2).l.push(...segs.pop().l); // a line or two after a table that lies on its side

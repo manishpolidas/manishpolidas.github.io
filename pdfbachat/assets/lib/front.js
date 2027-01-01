@@ -2,7 +2,7 @@
 // The page is drawn by the same code as Certificates (cert.js). An empty detail shows as a dashed gap on the screen and is left out of the print, label and all.
 // The assignment is opened and gets one page more, so its own text, links and bookmarks stay as they are.
 import { dayWay } from "./langs.js";
-import { L, el, out, loadImage, openJs, openLib, render, savePdf, gc, rawSize, stem, size, plural, UserError } from "./core.js";
+import { L, el, out, paperHere, paperSize, loadImage, openJs, openLib, render, savePdf, gc, rawSize, stem, size, plural, UserError } from "./core.js";
 import { dropzone, fields, meter, results, busy, dialog } from "./ui.js";
 import { button, choice, showPage } from "./kit.js";
 import { pruneFields } from "./ops-pages.js";
@@ -10,7 +10,7 @@ import { valueOf } from "./details.js";
 import { offer, ownLine, school } from "./details-offer.js";
 import { A4, FONT, TALL, RTL, HINDI, clean, cut, start, needHindi, plain, wide, lacks, picOf, shot, paint, makePdf, safe } from "./cert.js";
 
-const KEY = "pb-front", BLACK = "#000000", { min, max, round, abs } = Math;
+const KEY = "pb-front", BLANK = paperSize(paperHere()), BLACK = "#000000", { min, max, round, abs } = Math;
 /** Nothing there, or only dashes and dots. */
 const has = (s) => /[^\s\-–—_.:]/.test(s || ""), key = (s) => clean(s).toLowerCase(), list = (v) => (v.length < 2 ? v.join("") : v.slice(0, -1).join(", ") + " and " + v.at(-1));
 const today = () => new Date().toLocaleDateString(dayWay, { day: "numeric", month: "long", year: "numeric" });
@@ -221,7 +221,7 @@ function mount(root) {
   function changed() { if (!res.hidden) res.hidden = true; if (!m.box.hidden && !working && !opening) m.done(); if (ready) soon(); else early = true; mo.draw(); cancelAnimationFrame(raf); raf = requestAnimationFrame(async () => { if (ready && HINDI.test(JSON.stringify([d.t, d.kind, d.design === "both" ? "क" : ""]))) await needHindi(false).catch(() => {}); show(); }); }
   const short = (n) => { const c = cut(n); return c.length > 30 ? c.slice(0, 16).join("") + "…" + c.slice(-11).join("") : n; };
   function show() {
-    const [W, H] = work ? [work.W, work.H] : A4, t = d.t; go.disabled = !ready || working || opening; go.textContent = opening ? "Opening the file…" : work ? (work.swap ? "Replace page 1 of " : "Put it on ") + short(work.name) : "Make the front page"; busy(d.was || work || opening || Object.keys(NAMES).some((k) => k !== "date" && has(t[k])));
+    const [W, H] = work ? [work.W, work.H] : BLANK, t = d.t; go.disabled = !ready || working || opening; go.textContent = opening ? "Opening the file…" : work ? (work.swap ? "Replace page 1 of " : "Put it on ") + short(work.name) : "Make the front page"; busy(d.was || work || opening || Object.keys(NAMES).some((k) => k !== "date" && has(t[k])));
     const mine = [t.name, t.roll, t.college].filter(has).map(clean); who.textContent = mine.length ? mine.join(", ") : "College, course, name and number"; what1.textContent = (WORK.some((k) => has(t[k])) ? [...WORK, "date"].map((k) => t[k]).filter(has).map(clean).join(", ") : "") || "Subject, code, teacher and date"; if (!ready) return; const r = layout(d, W, H, true), tall = innerWidth >= 900 ? max(360, innerHeight - 330) : 900, w = min(stage.clientWidth - 24, (tall * W) / H, 560); if (!(w > 0)) return;
     view = w / W; zones = r.zones; const q = min(3, max(1.5, devicePixelRatio || 1)) * view; c.width = round(W * q); c.height = round(H * q); c.style.width = w + "px"; const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); paint(g, r.items, d, q);
     g.setTransform(q, 0, 0, q, 0, 0); g.textAlign = "center"; g.textBaseline = "middle"; for (const z of zones) if (z.gap) { g.strokeStyle = "#7883B5"; g.lineWidth = 1.2 / view; g.setLineDash([5 / view, 4 / view]); g.strokeRect(z.x, z.y, z.w, z.h); g.setLineDash([]); g.fillStyle = "#4A568C"; g.font = `600 ${min(z.h * 0.62, 15 / view)}px Gabarito,sans-serif`; g.fillText(z.k === "roll" ? ROLLS[d.rollIs][0] : NAMES[z.k], z.x + z.w / 2, z.y + z.h / 2, z.w - 8); }
@@ -237,7 +237,7 @@ function mount(root) {
     if (none.length > 3) { tell(said0, "Type the title or your name first. The page is still empty."); inputs.title.addEventListener("input", hush, { once: true }); return go2("title"); }
     if (none.length && okEmpty !== none.join()) { const one = none.length === 1, a = await dialog(`${list(none.map(nameOf))} ${one ? "is" : "are"} empty`, el("p", {}, `An empty label is never printed. Fill ${one ? "it" : "them"} in, or make the page without ${one ? "it" : "them"}.`), [{ label: one ? "Fill it in" : "Fill them in", value: () => "fill" }, { label: one ? "Leave it out" : "Leave them out", ghost: true, value: () => "out" }]); if (a !== "out") { if (a) go2(none[0]); return; } okEmpty = none.join(); }
     const w = work; if (w && w.swap === null) { const p = el("canvas", { width: w.c.width, height: w.c.height, role: "img", "aria-label": `Page 1 of ${w.name}` }); p.getContext("2d").drawImage(w.c, 0, 0); const a = await dialog("Page 1 looks like a front page. Replace it?", el("div.fp-q", {}, p), [{ label: "Replace it", value: () => "yes" }, { label: "Keep both, new one first", ghost: true, value: () => "no" }]); if (!a) return; w.swap = a === "yes"; draw(); }
-    working = true; plate.inert = true; go.disabled = true; m.set(0.2, "Drawing the front page"); let r, bad; const [W, H] = w ? [w.W, w.H] : A4, what = has(d.t.title) ? clean(d.t.title) : has(d.t.subject) ? clean(d.t.subject) : clean(d.t.name);
+    working = true; plate.inert = true; go.disabled = true; m.set(0.2, "Drawing the front page"); let r, bad; const [W, H] = w ? [w.W, w.H] : BLANK, what = has(d.t.title) ? clean(d.t.title) : has(d.t.subject) ? clean(d.t.subject) : clean(d.t.name);
     try { if (d.design === "both" || HINDI.test(JSON.stringify([d.t, d.kind]))) await needHindi(false).catch(() => {}); r = await makePdf(d, { W, H, fixed: [], each: () => layout(d, W, H).items, title: what }, [{ name: what }], new Map()); if (w) { m.set(0.6, "Putting it on the assignment"); r = await join(w.bytes, r, w.swap); } } catch (e) { bad = e; }
     working = false; plate.inert = false; show(); if (bad) { m.fail(bad); return go.focus(); } m.done(); if (timer) keep();
     const { t, std } = paperOf(W * (w?.unit || 1), H * (w?.unit || 1)), rest = w && w.pages - (w.swap ? 1 : 0), file = w ? `${stem(w.name)}-with-front-page.pdf` : `${safe(what, "front page")} front page.pdf`;

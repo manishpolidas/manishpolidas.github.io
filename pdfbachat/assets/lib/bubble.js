@@ -1,7 +1,7 @@
-// Bubble answer sheets for practice tests: questions, choices, roll number and set code on A4, one, two or four sheets on a page, and a key sheet with the right bubbles filled.
+// Bubble answer sheets for practice tests: questions, choices, roll number and set code on A4 or US Letter, one, two or four sheets on a page, and a key sheet with the right bubbles filled.
 // A sheet is a list of plain drawing items in mm, y down. The preview (canvas) and the PDF draw the same list, so they agree. Every place is a whole tenth of a mm.
 // CODE below puts each sheet's own layout on it as a small QR code. It is off, because nothing reads it yet. readCode() turns that text back into the place of every bubble, for a later tool that reads a photo.
-import { L, FAM, el, out, savePdf, UserError } from "./core.js";
+import { L, FAM, el, out, savePdf, PAPERS, paperHere, paperOf, UserError } from "./core.js";
 import { fields, meter, results, busy, toast, dialog } from "./ui.js";
 import { button } from "./kit.js";
 
@@ -13,7 +13,9 @@ const CODE = false;
 
 /* ---------- Sizes in mm ---------- */
 // m: corner mark to paper edge, mk: side of a corner mark, q: QR code, fh: height of a line to write on, t: sizes in points for the directions, best first.
-const CARD = { 1: { W: 210, H: 297, m: 8, mk: 6, q: 28, fh: 9, z: [15, 12], t: [11] }, 2: { W: 148.5, H: 210, m: 7, mk: 5, q: 23, fh: 8.5, z: [13, 11], t: [11, 10, 9] }, 4: { W: 105, H: 148.5, m: 6, mk: 5, q: 22, fh: 8, z: [11, 9.5], t: [10, 9] } };
+const CARD = { a4: { 1: { W: 210, H: 297, m: 8, mk: 6, q: 28, fh: 9, z: [15, 12], t: [11] }, 2: { W: 148.5, H: 210, m: 7, mk: 5, q: 23, fh: 8.5, z: [13, 11], t: [11, 10, 9] }, 4: { W: 105, H: 148.5, m: 6, mk: 5, q: 22, fh: 8, z: [11, 9.5], t: [10, 9] } } };
+// The same on US Letter. A quarter sheet is 0.05 mm less wide than half the paper, so that its places stay whole tenths.
+CARD.letter = Object.fromEntries([[1, 215.9, 279.4], [2, 139.7, 215.9], [4, 107.9, 139.7]].map(([k, W, H]) => [k, { ...CARD.a4[k], W, H }]));
 // d: bubble, px and py: steps across and down, g: extra gap after every fifth row, z: size of the question number in points. SMALL is used only when the person asks for it.
 const SIZES = [{ d: 6, px: 7.4, py: 7.4, g: 1.6, z: 10.5 }, { d: 5.5, px: 6.8, py: 6.7, g: 1.4, z: 10 }, { d: 5, px: 6.2, py: 6, g: 1.2, z: 9 }], SMALL = { d: 4.5, px: 5.6, py: 5.4, g: 1, z: 9 }, HEAD = { d: 5, px: 6, py: 5.8 };
 const NUM = 8.5, BETWEEN = 4, SUBH = 7, SUBGAP = 3, INK = 0.25;
@@ -131,12 +133,12 @@ function header(o, c, way, lv, dz) {
 }
 /** Every useful top part, best first: all directions, then smaller ones, then fewer. */
 let tops = new Map(); function headers(o, c) {
-  const id = JSON.stringify([o.up, o.lang, o.school, o.test, o.roll, o.sets, o.name, o.cls, o.date, o.sign]); if (tops.has(id)) return tops.get(id); if (tops.size > 20) tops.clear();
+  const id = JSON.stringify([o.paper, o.up, o.lang, o.school, o.test, o.roll, o.sets, o.name, o.cls, o.date, o.sign]); if (tops.has(id)) return tops.get(id); if (tops.size > 20) tops.clear();
   const all = []; for (const lv of [0, 1, 2, 3, 4]) { if ((lv === 1 && !(o.sets && o.roll)) || (lv === 2 && !o.sets && !o.roll)) continue; for (const z of lv > 3 ? c.t.slice(0, 1) : c.t) for (const way of o.roll ? ["V", "H"] : ["H"]) { const h = header(o, c, way, lv, z); if (h) all.push(h); } } tops.set(id, all); return all;
 }
 /** The best way to fit a test on sheets of this size, or null when it takes more than most pages. */
 function plan(o, most = 12) {
-  const c = CARD[o.up], ps = parts(o), CW = c.W - 2 * c.m, ways = headers(o, c);
+  const c = CARD[o.paper][o.up], ps = parts(o), CW = c.W - 2 * c.m, ways = headers(o, c);
   for (let P = 1; P <= most; P++) for (const s of o.small ? [...SIZES, SMALL] : SIZES) { let dead = 0; for (const h of ways) { // directions are left out before the bubbles get smaller
     const top = tenth(h.bottom + 4), room = c.H - c.m - c.mk - 2 - top, w = colW(s, o.c); let best = null; if (room < s.py + SUBH || room <= dead) continue;
     for (let k = floor((CW + BETWEEN) / (w + BETWEEN) + 1e-6); k > 0; k--) {
@@ -190,15 +192,15 @@ async function sheetOf(pl, p, key) {
   it.push({ t: T.foot + (pl.P > 1 ? " · " + T.page(p + 1, pl.P) : ""), x: c.W / 2, y: c.H - c.m - 1.2, z: 9, a: "c" }); return { it, code };
 }
 /** Where the sheets go on an A4 page. */
-const PAGE = { 1: { W: 210, H: 297, at: [[0, 0]], cut: [] }, 2: { W: 297, H: 210, at: [[0, 0], [148.5, 0]], cut: [[148.5, 0, 148.5, 210]] }, 4: { W: 210, H: 297, at: [[0, 0], [105, 0], [0, 148.5], [105, 148.5]], cut: [[105, 0, 105, 297], [0, 148.5, 210, 148.5]] } };
+const PAGE = { a4: { 1: { W: 210, H: 297, at: [[0, 0]], cut: [] }, 2: { W: 297, H: 210, at: [[0, 0], [148.5, 0]], cut: [[148.5, 0, 148.5, 210]] }, 4: { W: 210, H: 297, at: [[0, 0], [105, 0], [0, 148.5], [105, 148.5]], cut: [[105, 0, 105, 297], [0, 148.5, 210, 148.5]] } }, letter: { 1: { W: 215.9, H: 279.4, at: [[0, 0]], cut: [] }, 2: { W: 279.4, H: 215.9, at: [[0, 0], [139.7, 0]], cut: [[139.7, 0, 139.7, 215.9]] }, 4: { W: 215.9, H: 279.4, at: [[0, 0], [107.95, 0], [0, 139.7], [107.95, 139.7]], cut: [[107.95, 0, 107.95, 279.4], [0, 139.7, 215.9, 139.7]] } } };
 /** Pages as lists of sheets: every place on a page has the same sheet, but keys for different sets go side by side. */
 async function pagesOf(pl, keys) {
   const up = pl.o.up, res = []; if (!keys) { for (let p = 0; p < pl.P; p++) res.push({ p, cards: Array(up).fill(await sheetOf(pl, p)) }); return res; }
   for (let i = 0; i < keys.length; i += up) for (let p = 0; p < pl.P; p++) { const ks = keys.slice(i, i + up), cards = []; for (const [j, k] of ks.entries()) cards[up > 1 && p % 2 ? j ^ 1 : j] = await sheetOf(pl, p, k); res.push({ p, sets: ks.map((k) => k.set), cards }); } return res; // the back of a paper is the other way round, left and right
 }
 /** k: pixels for a mm. */
-function paint(g, k, up, page) {
-  const S = PAGE[up]; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#fff"; g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.strokeStyle = "#000"; g.setLineDash([2 * k, 2 * k]); g.lineWidth = max(1, 0.2 * k); for (const [a, b, c, d] of S.cut) { g.beginPath(); g.moveTo(a * k, b * k); g.lineTo(c * k, d * k); g.stroke(); } g.setLineDash([]);
+function paint(g, k, paper, up, page) {
+  const S = PAGE[paper][up]; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#fff"; g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.strokeStyle = "#000"; g.setLineDash([2 * k, 2 * k]); g.lineWidth = max(1, 0.2 * k); for (const [a, b, c, d] of S.cut) { g.beginPath(); g.moveTo(a * k, b * k); g.lineTo(c * k, d * k); g.stroke(); } g.setLineDash([]);
   page.cards.forEach((card, n) => {
     const [dx, dy] = S.at[n]; g.setTransform(1, 0, 0, 1, dx * k, dy * k); for (const i of card.it) {
       g.fillStyle = i.f || i.c ? "#fff" : "#000"; if (i.w) g.lineWidth = max(0.6, i.w * k); if (i.r) { const [x, y, w, h] = i.r.map((v) => v * k); i.w ? g.strokeRect(x, y, w, h) : g.fillRect(x, y, w, h); } else if (i.l) { g.beginPath(); g.moveTo(i.l[0] * k, i.l[1] * k); g.lineTo(i.l[2] * k, i.l[3] * k); g.stroke(); } else if (i.o) { g.beginPath(); g.arc(i.o[0] * k, i.o[1] * k, i.o[2] * k, 0, 7); i.w ? g.stroke() : g.fill(); }
@@ -209,7 +211,7 @@ function paint(g, k, up, page) {
 
 /* ---------- The PDF: lines, circles and letters, no pictures ---------- */
 async function makePdf(pl, pages, isKey, name) {
-  const P = await L.lib(), doc = await P.PDFDocument.create(), x = doc.context, up = pl.o.up, S = PAGE[up], N = (v) => +(v * PT).toFixed(3), fonts = [], forms = new Map(), made = new Map(), dict = (o) => x.obj(o);
+  const P = await L.lib(), doc = await P.PDFDocument.create(), x = doc.context, up = pl.o.up, S = PAGE[pl.o.paper][up], N = (v) => +(v * PT).toFixed(3), fonts = [], forms = new Map(), made = new Map(), dict = (o) => x.obj(o);
   for (const n of FAM.sans.slice(0, 2)) fonts.push(await doc.embedFont(P.StandardFonts[n]));
   const card = (c) => {
     if (made.has(c)) return made.get(c); const H = pl.c.H, X = N, Y = (v) => N(H - v), ops = [], xo = {}, put = (s) => ops.push(s); let ink = 0;
@@ -245,11 +247,11 @@ export function readKey(text, ps, C, signs) {
 }
 
 /* ---------- What was typed, kept in this browser ---------- */
-const fresh = () => ({ school: "", test: "", n: 50, c: 4, let: "A", roll: 4, name: true, cls: true, date: true, sign: false, sets: 0, first: 1, lang: "en", up: 1, small: false, subs: [], keys: {} });
+const fresh = () => ({ school: "", test: "", n: 50, c: 4, let: "A", roll: 4, name: true, cls: true, date: true, sign: false, sets: 0, first: 1, lang: "en", up: 1, paper: paperHere(), small: false, subs: [], keys: {} });
 function kept() {
   const d = fresh(); try {
     const v = JSON.parse(localStorage.getItem(KEY)); if (!v || typeof v !== "object") return d; const int = (x, a, b) => Number.isInteger(x) && x >= a && x <= b; for (const k of ["school", "test"]) if (typeof v[k] === "string") d[k] = v[k].slice(0, 90); for (const k of ["name", "cls", "date", "sign", "small"]) if (typeof v[k] === "boolean") d[k] = v[k];
-    if (int(v.n, 1, MOST)) d.n = v.n; if (int(v.c, 2, 6)) d.c = v.c; if (SIGNS[v.let]) d.let = v.let; if (int(v.roll, 0, 10) && v.roll !== 1) d.roll = v.roll; if (int(v.sets, 2, 6)) d.sets = v.sets; if (int(v.first, 1, 999)) d.first = v.first; if (SAYS[v.lang]) d.lang = v.lang; if (CARD[v.up]) d.up = v.up;
+    if (int(v.n, 1, MOST)) d.n = v.n; if (int(v.c, 2, 6)) d.c = v.c; if (SIGNS[v.let]) d.let = v.let; if (int(v.roll, 0, 10) && v.roll !== 1) d.roll = v.roll; if (int(v.sets, 2, 6)) d.sets = v.sets; if (int(v.first, 1, 999)) d.first = v.first; if (SAYS[v.lang]) d.lang = v.lang; if (CARD.a4[v.up]) d.up = v.up; d.paper = paperOf(v.paper);
     if (Array.isArray(v.subs)) d.subs = v.subs.slice(0, SUBS).filter((s) => s && typeof s === "object").map((s) => ({ name: String(s.name || "").slice(0, 40), n: int(s.n, 1, MOST) ? s.n : null, first: int(s.first, 1, 999) ? s.first : null })); if (v.keys && typeof v.keys === "object") for (const k of ["", ...SETS]) if (typeof v.keys[k] === "string") d.keys[k] = v.keys[k].slice(0, 5000); d.was = true;
   } catch { /* nothing kept, or storage is blocked */ } return d;
 }
@@ -268,15 +270,15 @@ async function mount(root) {
   const T = (id, label, hint, ph) => ({ id, label, hint, type: "text", def: d[id], placeholder: ph }), set = (v, id) => { let x = v[id]; if (["c", "roll", "sets", "up"].includes(id)) x = +x; d[id] = x; if (id === "let" && !langSet) { d.lang = x === "H" ? "hi" : "en"; if (g.val.lang !== d.lang) { g.set("lang", d.lang); langSet = false; } } if (id === "lang") langSet = true; change(); };
   const f = fields([T("school", "School or class name", "", "Bright Star Classes"), T("test", "Test name", "", "Weekly test 5"), { id: "n", label: "Questions", hint: `1 to ${MOST}`, type: "number", step: "1", def: d.n }, { id: "c", label: "Choices for each question", type: "select", def: d.c, options: [2, 3, 4, 5, 6].map((v) => [v, String(v)]) }, { id: "let", label: "Letters or numbers", type: "select", def: d.let, options: [["A", "A B C D"], ["1", "1 2 3 4"], ["H", "क ख ग घ"]] }, { id: "roll", label: "Roll number digits", hint: "Bubbles for each digit", type: "select", def: d.roll, options: [[0, "Only a line to write on"], ...[2, 3, 4, 5, 6, 7, 8, 9, 10].map((v) => [v, String(v)])] }], set);
   const ticks = fields([["name", "Name"], ["cls", "Class"], ["date", "Date"], ["sign", "Signature"]].map(([id, label]) => ({ id, label, type: "check", def: d[id] })), set); ticks.box.classList.add("bs-ticks");
-  const g = fields([{ id: "up", label: "Sheets on each A4 page", type: "select", def: d.up, options: [[1, "1, full page"], [2, "2, cut in half"], [4, "4, cut in four"]] }, { id: "sets", label: "Set or booklet code", hint: "When neighbours get different papers", type: "select", def: d.sets, options: [[0, "None"], ...[2, 3, 4, 5, 6].map((v) => [v, SETS.slice(0, v).join(" ")])] }, { id: "lang", label: "Words on the sheet", type: "select", def: d.lang, options: [["en", "English"], ["hi", "हिन्दी"]] }, { id: "first", label: "First question number", type: "number", step: "1", def: d.first }], set);
+  const g = fields([{ id: "up", label: "Sheets on each page", type: "select", def: d.up, options: [[1, "1, full page"], [2, "2, cut in half"], [4, "4, cut in four"]] }, { id: "paper", label: "Paper", type: "select", def: d.paper, options: Object.entries(PAPERS).map(([k, [t]]) => [k, t]) }, { id: "sets", label: "Set or booklet code", hint: "When neighbours get different papers", type: "select", def: d.sets, options: [[0, "None"], ...[2, 3, 4, 5, 6].map((v) => [v, SETS.slice(0, v).join(" ")])] }, { id: "lang", label: "Words on the sheet", type: "select", def: d.lang, options: [["en", "English"], ["hi", "हिन्दी"]] }, { id: "first", label: "First question number", type: "number", step: "1", def: d.first }], set);
   for (const b of [f, g]) b.box.querySelectorAll("input[type=number]").forEach((i) => (i.inputMode = "numeric")); f.box.querySelectorAll("input[type=text]").forEach((i) => (i.maxLength = 90));
-  const rowOf = (b, i) => b.box.children[i], nRow = rowOf(f, 2), firstRow = rowOf(g, 3), subBox = el("div"), addB = small("Add a subject", () => { const n = d.subs.at(-1)?.n || (d.subs.length ? 10 : d.n || 25); d.subs.push({ name: "", n: d.subs.length ? min(n, max(1, MOST - total())) : n, first: null }); subs(); change(); subBox.lastChild.querySelector("input").focus(); }), subSay = el("p.small", {}, "Each subject gets its own heading. Numbers carry on from the last subject unless you type a first number.");
+  const rowOf = (b, i) => b.box.children[i], nRow = rowOf(f, 2), firstRow = rowOf(g, 4), subBox = el("div"), addB = small("Add a subject", () => { const n = d.subs.at(-1)?.n || (d.subs.length ? 10 : d.n || 25); d.subs.push({ name: "", n: d.subs.length ? min(n, max(1, MOST - total())) : n, first: null }); subs(); change(); subBox.lastChild.querySelector("input").focus(); }), subSay = el("p.small", {}, "Each subject gets its own heading. Numbers carry on from the last subject unless you type a first number.");
   const total = () => (d.subs.length ? d.subs.reduce((a, s) => a + (s.n || 0), 0) : d.n);
   function subs() {
     subBox.replaceChildren(...d.subs.map((s, i) => { const inp = (id, label, type, at = {}) => { const x = el("input", { id: `bs-${id}${i}`, type, autocomplete: "off", ...(type === "number" ? { step: "1", inputmode: "numeric" } : { maxlength: "40" }), ...at, oninput: () => { s[id] = type === "number" ? (x.value === "" ? null : +x.value) : x.value; change(); } }); x.value = s[id] ?? ""; return el("div.bs-in.bs-" + id, {}, el("label", { for: x.id }, label), x); }; return el("div.bs-sub", { role: "group", "aria-label": `Subject ${i + 1}` }, inp("name", `Subject ${i + 1}`, "text", { placeholder: i ? "" : "Physics" }), inp("n", "Questions", "number"), inp("first", "First number", "number"), el("button.ib", { type: "button", "aria-label": `Remove subject ${i + 1}`, title: "Remove", onclick: () => { const was = d.subs.splice(i, 1)[0]; subs(); change(); addB.focus(); toast("Subject removed.", { label: "Undo", run: () => { d.subs.splice(i, 0, was); subs(); change(); } }); } }, "×")); }));
     addB.textContent = d.subs.length ? "Add another subject" : "Add a subject"; addB.disabled = d.subs.length >= SUBS; nRow.hidden = firstRow.hidden = !!d.subs.length;
   }
-  const more = el("details.plus", { open: !!(d.subs.length || d.sets || d.up > 1) }, el("summary", {}, "More: sheets on a page, set code, subjects"), g.box, el("h3.bs-h", {}, "Subjects"), subSay, subBox, el("p.acts", {}, addB));
+  const more = el("details.plus", { open: !!(d.subs.length || d.sets || d.up > 1) }, el("summary", {}, "More: sheets on a page, paper, set code, subjects"), g.box, el("h3.bs-h", {}, "Subjects"), subSay, subBox, el("p.acts", {}, addB));
   const bad = el("p.bad", { role: "alert", hidden: true }), fix = el("p.acts", { hidden: true });
   const kSet = el("select", { id: "bs-kset", onchange: () => { setNow = kSet.value; kText.value = d.keys[setNow] || ""; change(); if (keys.some((k) => SETS[k.set] === setNow)) { view = "k" + SETS.indexOf(setNow) + "-0"; draw(); } } }), kSetRow = el("div.fld", {}, el("label", { for: "bs-kset" }, "Key for set"), kSet), kText = el("textarea", { id: "bs-key", rows: "4", spellcheck: false, autocomplete: "off", autocapitalize: "characters", oninput: () => { d.keys[setNow] = kText.value; change(); } }), kSay = el("p.small", { role: "status" }), kBad = el("p.bad", { role: "alert", hidden: true }), kHint = el("small");
   // A set without a key: said under the box with a way to it, and once more above the button
@@ -320,7 +322,7 @@ async function mount(root) {
   }
   let turn = 0; async function draw() {
     if (!pl) return; const me = ++turn, k = view.match(/^k(\d)-(\d)/), key = k && keys.find((x) => (x.set ?? 0) === +k[1]), p = k ? +k[2] : +view.slice(1); const card = await sheetOf(pl, min(p, pl.P - 1), key || undefined); if (me !== turn) return;
-    const S = PAGE[pl.o.up], near = stage.classList.contains("near"), cs = getComputedStyle(stage), W = stage.clientWidth - 24, H = max(120, parseFloat(cs.maxHeight) - 24 || 600), s = near ? max(W, 620) / S.W * (S.W > 250 ? 1.3 : 1) : min(W / S.W, H / S.H), r = min(3, max(2, devicePixelRatio || 1)); cv.style.width = S.W * s + "px"; cv.width = round(S.W * s * r); cv.height = round(S.H * s * r); paint(cv.getContext("2d"), s * r, pl.o.up, { cards: Array(key ? 1 : pl.o.up).fill(card) });
+    const S = PAGE[pl.o.paper][pl.o.up], near = stage.classList.contains("near"), cs = getComputedStyle(stage), W = stage.clientWidth - 24, H = max(120, parseFloat(cs.maxHeight) - 24 || 600), s = near ? max(W, 620) / S.W * (S.W > 250 ? 1.3 : 1) : min(W / S.W, H / S.H), r = min(3, max(2, devicePixelRatio || 1)); cv.style.width = S.W * s + "px"; cv.width = round(S.W * s * r); cv.height = round(S.H * s * r); paint(cv.getContext("2d"), s * r, pl.o.paper, pl.o.up, { cards: Array(key ? 1 : pl.o.up).fill(card) });
     cv.setAttribute("aria-label", `${key ? "Answer key" : "Answer sheet"}: ${pl.all} questions with ${pl.o.c} choices, bubbles of ${pl.s.d} mm`); root.dataset.drawn = me;
   }
   let was = 0; new ResizeObserver(() => { if (abs(stage.clientWidth - was) > 2) { was = stage.clientWidth; draw(); } }).observe(stage);
@@ -328,8 +330,8 @@ async function mount(root) {
   async function run() {
     show(); if (working || go.disabled) return; const q = pl, ks = keys.slice(), base = safe(words(d.test) || words(d.school)) || "Test"; let e, outs; working = true; plate.inert = true; go.disabled = true; m.set(0.3, "Drawing the sheet…"); await new Promise((r) => setTimeout(r, 30));
     try { outs = [out(`${base} - answer sheet.pdf`, await makePdf(q, await pagesOf(q), false, `${base} - answer sheet`))]; if (ks.length) { m.set(0.7, "Drawing the key…"); outs.push(out(`${base} - answer key.pdf`, await makePdf(q, await pagesOf(q, ks), true, `${base} - answer key`))); } } catch (err) { console.error(err); e = err instanceof UserError ? err : new UserError("The sheet could not be made on this device. Your choices are still here. Reload the page and try again."); }
-    working = false; plate.inert = false; show(); if (e) { m.fail(e, false); go.focus(); return; } m.done(); const up = q.o.up;
-    results(res, outs, { zip: base + " - answer sheet and key", note: `${q.all} question${q.all === 1 ? "" : "s"}, ${q.o.c} choices each, bubbles of ${q.s.d} mm. ${up > 1 ? `${up} sheets on each A4 page. Cut along the dashed line${up > 2 ? "s" : ""}.` : q.P > 1 ? `${q.P} A4 pages.` : "One A4 page."}`, html: el("div", {}, el("p.note", {}, el("b", {}, "Print on A4 at 100%, or Actual size."), ` Turn off Fit to page. ${q.P > 1 ? "Choose both sides, so that all pages of a sheet stay together. " : ""}Print one and look at it before you make copies.`), ks.length > 0 && el("p.small", {}, "The key has the same layout as the sheet. Lay it beside a filled sheet to check it, and keep it away from the students."), ks.length > 0 && ks.length < q.o.sets && el("p", {}, el("b", {}, `The key${ks.length > 1 ? "s are" : " is"} for ${list(ks.map((k) => SETS[k.set]))} only.`)), ks.some((k) => k.have < q.all) && el("p.bad", {}, "Some questions have no answer in the key. Their bubbles are left empty.")) });
+    working = false; plate.inert = false; show(); if (e) { m.fail(e, false); go.focus(); return; } m.done(); const up = q.o.up, on = PAPERS[q.o.paper][0];
+    results(res, outs, { zip: base + " - answer sheet and key", note: `${q.all} question${q.all === 1 ? "" : "s"}, ${q.o.c} choices each, bubbles of ${q.s.d} mm. ${up > 1 ? `${up} sheets on each ${on} page. Cut along the dashed line${up > 2 ? "s" : ""}.` : q.P > 1 ? `${q.P} ${on} pages.` : `One ${on} page.`}`, html: el("div", {}, el("p.note", {}, el("b", {}, `Print on ${on} at 100%, or Actual size.`), ` Turn off Fit to page. ${q.P > 1 ? "Choose both sides, so that all pages of a sheet stay together. " : ""}Print one and look at it before you make copies.`), ks.length > 0 && el("p.small", {}, "The key has the same layout as the sheet. Lay it beside a filled sheet to check it, and keep it away from the students."), ks.length > 0 && ks.length < q.o.sets && el("p", {}, el("b", {}, `The key${ks.length > 1 ? "s are" : " is"} for ${list(ks.map((k) => SETS[k.set]))} only.`)), ks.some((k) => k.have < q.all) && el("p.bad", {}, "Some questions have no answer in the key. Their bubbles are left empty.")) });
     const head = res.querySelector(".verdict"); head.tabIndex = -1; head.focus({ preventScroll: true }); res.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
   }
   subs(); show(); return {};

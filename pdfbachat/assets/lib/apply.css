@@ -28,7 +28,7 @@
 @media(min-width:761px){.ap>.ap-bar:not([hidden]){display:flex;gap:24px;align-items:center}.ap-bs{flex:1;margin:0;justify-content:start}.ap-bs .ap-sum{font-size:18px}.ap-bar .acts{flex:none}.ap-bar .acts .btn{min-width:260px}.ap:has(>.ap-bar)>.step:not(.run) :is(button,input,select,summary,a){scroll-margin-bottom:calc(var(--bb,0px) + 96px*var(--z,1))}}
 .ap>.ap-path{margin-top:34px}
 .ap details.ap-o{padding:8px 14px}details.ap-o>summary{display:grid;grid-template-columns:16px minmax(0,1fr);gap:0 8px;align-content:center;align-items:center;list-style:none;min-height:44px;font-size:var(--t3);font-weight:700;cursor:pointer}details.ap-o>summary::-webkit-details-marker{display:none}details.ap-o>summary small{grid-column:2;font-size:15px;font-weight:400;color:var(--muted)}details.ap-o>summary:before{content:"+";font-size:22px}details.ap-o[open]>summary:before{content:"\2212"}
-@media(max-width:400px){[data-size] .ap-l>li{grid-template-columns:minmax(0,1fr)}[data-size] .ap-l>li>.lnk{justify-self:start;padding-inline:0}[data-size] .ap-bs .ap-sum span{display:none}}
+@media(max-width:400px){html[data-size] .ap-p{grid-template-columns:minmax(0,1fr)}[data-size] .ap-l>li{grid-template-columns:minmax(0,1fr)}[data-size] .ap-l>li>.lnk{justify-self:start;padding-inline:0}[data-size] .ap-bs .ap-sum span{display:none}}
 /* The way back above a tool */
 .ap-guide{margin:12px 0 14px;border-color:currentColor}.ap-guide a{display:flex;width:max-content;max-width:100%;align-items:center;min-height:44px;font-weight:700}
 /* Applications side by side */

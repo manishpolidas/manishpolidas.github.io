@@ -488,7 +488,7 @@ export async function xlsx(bytes) {
         const X = (c, f) => cs.filter((q) => q < c).reduce((a, q) => a + px(q), 0) + f / 9525, Y = (r, f) => vis.filter((q) => q < r).reduce((a, q) => a + (rows[q]?.h || defH) / 0.75, 0) + f / 9525;
         const im = pics.filter((p) => at0.has(p.f[0])).map((p) => { const x = X(p.f[0], p.f[1]), y = Y(p.f[2], p.f[3]), w = p.t ? X(p.t[0], p.t[1]) - x : p.w, h = p.t ? Y(p.t[2], p.t[3]) - y : p.h; return `<img src="${p.u}" style="position:absolute;max-width:none;${turned ? "right" : "left"}:${r1(x)}px;top:${r1(y)}px;width:${r1(w)}px;height:${r1(h)}px">`; }).join("");
         const width = cs.reduce((a, c) => a + px(c), 0), sheetCss = `table{border-collapse:collapse;table-layout:fixed;width:${width}px}td{${css({ ...base.font, "white-space": "pre", padding: "0 3px", "line-height": 1.15 })};${turned ? "unicode-bidi:plaintext;" : ""}${o.grid ? "border:1px solid #c4c4c4" : ""}}` + [...used].map((s) => `td.x${s}{${css(xfs[s]?.css || {})}}`).join("");
-        return { width, html: `<style>${sheetCss}</style><div${turned ? ' dir="rtl"' : ""} style="position:relative;width:${width}px"><table><colgroup>${cs.map((c) => `<col style="width:${px(c)}px">`).join("")}</colgroup>${head && `<thead>${head}</thead>`}<tbody>${body}</tbody></table>${im}</div>` };
+        return { width, html: `<style>${sheetCss}</style><div${turned ? ' dir="rtl"' : ""} style="position:relative;width:${width}px${turned ? ";margin-left:auto" : ""}"><table><colgroup>${cs.map((c) => `<col style="width:${px(c)}px">`).join("")}</colgroup>${head && `<thead>${head}</thead>`}<tbody>${body}</tbody></table>${im}</div>` };
       });
     };
   }

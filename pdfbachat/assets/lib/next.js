@@ -53,7 +53,7 @@ const READS = /^((merge|mix|organize|crop|reverse|compress|straighten|unlock|rep
 function overLimit(outs, pdf) {
   const get = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(v) ? v.filter(Boolean) : []; } catch { return []; } };
   const kb = [...get("pb-limits").filter((x) => !pdf || (!x.w && !x.h && x.max >= 1000)).map((x) => +x.max), ...get("pb-packs").flatMap((p) => (Array.isArray(p.lines) ? p.lines : [])).filter((r) => r && (r.type === "pdf") === pdf).map((r) => String(r.size ?? "").replace(/,(?=\d{3}(\D|$)|\d\d,)/g, "") * (r.unit === "MB" ? 1000 : 1))].filter((v) => v > 0), top = Math.max(...kb);
-  const n = kb.length && outs.filter((x) => x.blob.size > (top < 1000 ? top * 1024 : top * 1048.576)).length, say = (v) => v.toLocaleString("en-IN", { maximumFractionDigits: 2 }); // over it whichever way a form counts
+  const n = kb.length && outs.filter((x) => x.blob.size > top * 1000).length, say = (v) => v.toLocaleString("en-IN", { maximumFractionDigits: 2 }); // over it whichever way a form counts
   return n ? `${n < outs.length ? n + " " : ""}over your ${top < 1000 ? say(top) + " KB" : say(top / 1000) + " MB"} limit` : "";
 }
 const isPdf = (x) => x.blob.type === "application/pdf", isPic = (x) => /^image\/(jpeg|png|webp)$/.test(x.blob.type);

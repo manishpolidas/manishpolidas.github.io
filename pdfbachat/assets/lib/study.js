@@ -98,7 +98,7 @@ const read = { mount(root) {
 /* ---------- Word count ---------- */
 const CJK = /[\u3040-\u30ff\u4e00-\u9fff\u0e00-\u0e7f]/;
 export function wordsOf(t) {
-  if (CJK.test(t) && Intl.Segmenter) return [...new Intl.Segmenter(undefined, { granularity: "word" }).segment(t)].filter((x) => x.isWordLike).map((x) => x.segment);
+  if (CJK.test(t) && Intl.Segmenter) { const whole = /(?:https?:\/\/|www\.)[!-~]+|[\w.+-]+@[\w.-]+|\d+(?:[/:-]\d+)+/g; return [...(t.match(whole) || []), ...new Intl.Segmenter(undefined, { granularity: "word" }).segment(t.replace(whole, " "))].flatMap((x) => (typeof x === "string" ? x : x.isWordLike ? x.segment : [])); }
   return t.match(COUNTED) || [];
 }
 const mins = (m) => { if (m < 1) return "under a minute"; m = Math.round(m); return m < 60 ? plural(m, "minute") : `${plural(Math.floor(m / 60), "hour")}${m % 60 ? " " + plural(m % 60, "minute") : ""}`; };

@@ -1,16 +1,16 @@
 // Cover letter from the saved resume: name, contact and up to three of the person's own points, in plain sentences, on one page. A second view of the resume builder, at /resume-builder/#letter.
 // Job, company and why are gaps in the letter, written [Job], [Company] and [Why this job]. Nothing is made while one is empty. The page is laid out by form letters (letters.js) and drawn by cert.js. The resume is only read, never written.
-import { el, out, paperHere, UserError } from "./core.js";
+import { el, out, paperHere, PAPERS, UserError } from "./core.js";
 import { dayWay } from "./langs.js";
 import { fields, meter, results, busy, dialog } from "./ui.js";
 import { button, choice } from "./kit.js";
-import { A4, FONT, HINDI, clean, start, needHindi, wide, lacks, paint, makePdf, safe } from "./cert.js";
+import { FONT, HINDI, clean, start, needHindi, wide, lacks, paint, makePdf, safe } from "./cert.js";
 import { layout, EMPTY, TOKEN, tokensIn } from "./letters.js";
 import { KEY as CV, SAMPLES } from "./resume.js";
 import { valueOf } from "./details.js";
 import { offer, fromContact } from "./details-offer.js";
 
-const KEY = "pb-cover", [W, H] = paperHere() === "letter" ? [612, 792] : A4, MOST = 3, WHY = "why this job", ME = "your name", { min, max, round, abs, ceil } = Math;
+const KEY = "pb-cover", [PAPER, W, H] = PAPERS[paperHere()], MOST = 3, WHY = "why this job", ME = "your name", { min, max, round, abs, ceil } = Math;
 const GAPS = { job: "Job", company: "Company", [WHY]: "Why this job", [ME]: "Your name" }, key = (s) => clean(s).toLowerCase(), has = (s) => /[\p{L}\p{N}]/u.test(s || "") && !EMPTY.test(clean(s));
 const WORDS = {
   en: { to: "The Hiring Manager\n[Company]", subject: "Application for [Job]", close: "Yours faithfully,", hello: "Dear Sir or Madam,", points: "Some points from my resume:", own: "Some points about me:", why: "I would like this job because [Why this job].", body: ["I am applying for the job of [Job] at [Company].", "", "My resume is with this letter. I would be glad to meet you or speak on the phone.\n\nThank you for your time."] },
@@ -183,7 +183,7 @@ function letter(root, cv, d, real) {
   async function run() {
     const g = gaps(); if (g.length) return goTo(g[0]); if (working || !(await settle())) return; hush(); keep(); working = true; plate.inert = true; go.disabled = true; m.set(0.4, "Making the letter…"); let b, r, e; await new Promise((q) => setTimeout(q, 20));
     try { r = plan(false); b = await makePdf(r.d, { W, H, fixed: [], each: (q) => q.items, title: `Cover letter, ${nameOf()}` }, r.pages.map((items) => ({ name: nameOf(), items })), new Map()); } catch (x) { e = x; } working = false; plate.inert = false; go.disabled = false; if (e) { m.fail(e); return go.focus(); } m.done();
-    const n = r.pages.length, to = used().has("company") ? " " + clean(d.company) : "", file = safe(`${nameOf()} cover letter${to}`, "letter") + ".pdf"; results(res, [out(file, b, { note: n === 1 ? "1 page" : n + " pages" })], { note: `${n === 1 ? "One page" : n + " pages"}, A4. ${file}`, html: el("p.note", {}, "Read it once before you send it. ", el("b", {}, "To print, choose A4 and Print at 100%.")) }); res.querySelector(".acts").append(button("Same letter, new company", next, ".ghost")); const h = res.querySelector(".verdict"); h.tabIndex = -1; h.focus({ preventScroll: true });
+    const n = r.pages.length, to = used().has("company") ? " " + clean(d.company) : "", file = safe(`${nameOf()} cover letter${to}`, "letter") + ".pdf"; results(res, [out(file, b, { note: n === 1 ? "1 page" : n + " pages" })], { note: `${n === 1 ? "One page" : n + " pages"}, ${PAPER}. ${file}`, html: el("p.note", {}, "Read it once before you send it. ", el("b", {}, `To print, choose ${PAPER} and Print at 100%.`)) }); res.querySelector(".acts").append(button("Same letter, new company", next, ".ghost")); const h = res.querySelector(".verdict"); h.tabIndex = -1; h.focus({ preventScroll: true });
   }
 
   fill(); touch(); (async () => { await start(); ready = true; touch(); root.dataset.letter = "1"; })().catch((e) => { console.error(e); m.fail(new UserError("The letter shapes did not load. Check your connection and reload the page.")); });

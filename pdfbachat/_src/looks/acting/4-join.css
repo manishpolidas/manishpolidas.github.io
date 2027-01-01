@@ -1,3 +1,3 @@
 /* Joining: once files are in, the drop slab is gone and "Add more" stands on the page, so its words are ink; so is "Turn it" on its white plate. */
-[data-skin=acting] #tool .drop>.btn.ghost{color:var(--ink)!important}
+[data-skin=acting] .busy #tool .drop>.btn,[data-skin=acting] #tool.busy .drop>.btn,[data-skin=acting] #tool .busy .drop>.btn{color:var(--ink)!important}
 [data-skin=acting] #tool .up-ask .btn.small{color:#161214}

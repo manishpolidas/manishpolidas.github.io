@@ -335,5 +335,5 @@
 [data-skin=acting] .run .btn:not(.ghost):enabled{font-size:clamp(32px,10.4vw,60px);font-stretch:70%;min-height:60px}[data-skin=acting] .out .btn.main:not(.ghost):enabled{font-size:clamp(48px,16vw,90px);font-stretch:76%;min-height:88px;padding-inline:16px}}
 }
 /* Joining: once files are in, the drop slab is gone and "Add more" stands on the page, so its words are ink; so is "Turn it" on its white plate. */
-[data-skin=acting] #tool .drop>.btn.ghost{color:var(--ink)!important}
+[data-skin=acting] .busy #tool .drop>.btn,[data-skin=acting] #tool.busy .drop>.btn,[data-skin=acting] #tool .busy .drop>.btn{color:var(--ink)!important}
 [data-skin=acting] #tool .up-ask .btn.small{color:#161214}

@@ -28,8 +28,8 @@ SRC_LIFE = ("TaxGuru: taxation of life insurance policies (10% and 20% tests, â‚
             "https://taxguru.in/finance/taxation-life-insurance-policies-income-tax-act.html")
 SRC_TDS = ("Income Tax Department: TDS on interest, section 393 of the Income-tax Act, 2025",
            "https://www.incometaxindia.gov.in/w/section-393-6")
-SRC_RATES = ("Ministry of Finance office memorandum of 30 September 2026: small savings rates for October to December "
-             "2026 (copy on TaxGuru)", "https://taxguru.in/?p=1084242")
+SRC_RATES = ("Ministry of Finance office memorandum of 31 December 2026: small savings rates unchanged for January to March "
+             "2027", "https://dea.gov.in/files/budget_division_documents/Revision_of_interest_rates_for_Small_Savings_Schemes_for_Q4_2026-27.pdf")
 SRC_NPS = ("PIB, 19 December 2025: key amendments to the PFRDA exit and withdrawal regulations for NPS (copy on TaxGuru)",
            "https://taxguru.in/?p=1012127")
 SRC_PFRDA = ("Pension Fund Regulatory and Development Authority", "https://www.pfrda.org.in/")

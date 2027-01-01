@@ -37,7 +37,7 @@
 //   Lock-in     lock-in-tracker's maturity dates for PPF, SSY, NSC, SCSS and the tax-saver FD match the terms on the
 //               scheme pages (PPF: 1 April after the 15th full tax year; SSY: 21 years).
 //   Seniors     scss-calculator's tax with the SCSS interest equals senior-citizen-tax-calculator given that interest.
-//   Quarter     The clock is pinned to 31 December 2026 and to 1 January 2027 (the day after config.RATE_QTR ends).
+//   Quarter     The clock is pinned to 31 March 2027 and to 1 April 2027 (the day after config.RATE_QTR ends).
 //               Expected on both days: every page still uses the configured rates (no page switches rates by itself:
 //               a maintainer updates RATE_QTR and the rates). On 31 December the "These were the rates for ..." note
 //               is hidden; on 1 January it shows on every page that shows a small-savings rate, the build-time
@@ -52,7 +52,7 @@ const serve = require("./serve");
 
 const SRC = path.join(__dirname, "..");
 const TODAY = "2026-12-22";                 // tax year 2026-27, whatever the real clock or TB_TODAY says
-const QDAYS = ["2026-12-31", "2027-01-01"];  // the last day of config.RATE_QTR and the day after
+const QDAYS = ["2027-03-31", "2027-04-01"];  // the last day of config.RATE_QTR and the day after
 const at = (d) => new Date(d + "T12:00:00+05:30");
 
 // The configured rates and limits, from the Python the pages are built from.

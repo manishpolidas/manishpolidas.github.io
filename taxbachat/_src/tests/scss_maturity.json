@@ -70,14 +70,14 @@
    "tol": 0
   },
   {
-   "name": "Matures the next day: no rate is guessed",
+   "name": "Matures 1 April 2027, the day after the last known quarter: no rate is guessed",
    "in": {
-    "sm_od": "2022-01-01",
+    "sm_od": "2022-04-01",
     "sm_amt": 1500000
    },
    "expect": {
     "n.state": "running",
-    "n.mat": "2027-01-01",
+    "n.mat": "2027-04-01",
     "n.rate": null,
     "n.q": null,
     "n.shown": 30750,

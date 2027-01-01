@@ -165,10 +165,10 @@ What expires when (from `STALE_TEXT` as of this writing; the list in `build.py` 
 
 | Last day right | Slug | What to update |
 |---|---|---|
-| 2026-12-31 | small-savings-rates | config.RATE_QTR, October to December 2026 |
-| 2026-12-31 | rbi-floating-rate-bonds-calculator | tools/schemes_more.py RFRB coupon for 1 July to 31 December 2026 |
+| 2027-03-31 | small-savings-rates | config.RATE_QTR, January to March 2027 |
+| 2027-03-31 | rbi-floating-rate-bonds-calculator | tools/schemes_more.py RFRB coupon for 1 January to 30 June 2027; April to June NSC rate |
 | 2027-01-31 | budget-day | static/tax.js BUDGET block: fill it from the Finance Bill ("Budget day" above) |
-| 2026-12-31 | ppf-calculator | tools/schemes_retire.py PPF next: rate for January to March 2027 due by 31 December 2026 |
+| 2027-03-31 | ppf-calculator | tools/schemes_retire.py PPF next: rate for April to June 2027 due by 31 March 2027 |
 | 2027-03-15 | guides | build.py year_end_note(): 15 March 2027 guides switch to the 2027-28 note |
 | 2027-03-15 | biz-freelancer.js | static/t/biz-freelancer.js: 'Advance tax, all by 15 March 2027' switches to 'was due by 15 March 2027' |
 | 2027-03-15 | biz-presumptive.js | static/t/biz-presumptive.js: 'All by 15 March 2027 on presumptive tax' switches to 'Was due by 15 March 2027' |

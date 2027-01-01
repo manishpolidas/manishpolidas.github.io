@@ -12,7 +12,7 @@ CHECKED = "2026-12-09"
 # Public Provident Fund. The rate is set every quarter by the Ministry of Finance.
 PPF = dict(
     rate=7.1, rate_for=C.RATE_QTR["span"],
-    next="The rate for January to March 2027 is due by 31 December 2026.",
+    next="The rate for April to June 2027 is due by 31 March 2027.",
     next_until=C.RATE_QTR["end"],  # the "next" sentence is shown up to this day, India time (data-until; sret-ppf.js)
     min=500, max=150000, now=2026,  # now: the tax year (by its first calendar year) the projection starts in
 )

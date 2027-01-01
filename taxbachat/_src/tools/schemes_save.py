@@ -1,8 +1,8 @@
 """Small savings and deposits: Sukanya Samriddhi, SCSS, NSC, Kisan Vikas Patra and the five-year tax-saver FD.
 
 All five pages share one script, static/t/ssav-calc.js. Update the rates below each quarter: the government
-announces them by the last working day of the quarter before (next due by 31 December 2026, for January to
-March 2027). Rates are % a year.
+announces them by the last working day of the quarter before (next due by 31 March 2027, for April to
+June 2027). Rates are % a year.
 """
 import config as C  # noqa: E402
 from taxjs import F  # noqa: E402  Budget figures, read from static/tax.js
@@ -10,11 +10,11 @@ from taxjs import F  # noqa: E402  Budget figures, read from static/tax.js
 QUARTER = C.RATE_QTR["span"]
 RATES = dict(ssy=8.2, scss=8.2, nsc=7.7, kvp=7.5, ppf=7.1, td5=7.5, mis=7.4)  # mis: Post Office Monthly Income Scheme
 KVP_MONTHS = 115  # the months a KVP takes to double at RATES["kvp"]
-CHECKED = "2026-12-09"
+CHECKED = "2026-12-09"  # the whole pages; the quarter's rates were read on 1 January 2027
 
 DATA = dict(
     quarter=QUARTER, rates=RATES, kvpMonths=KVP_MONTHS, startYear=2026,
-    memo="Department of Economic Affairs office memorandum F.No.1/4/2019-NS, 30 September 2026",
+    memo="Department of Economic Affairs office memorandum F.No.1/4/2019-NS, 31 December 2026",
     ssy=dict(min=250, max=150000, payYears=15, term=21, ageUnder=10),
     scss=dict(min=1000, step=1000, max=3000000),
     nsc=dict(min=1000), kvp=dict(min=1000), fd=dict(max=150000),
@@ -32,8 +32,8 @@ CSS = (".ssav-h{font-size:15px;font-weight:600;margin:24px 0 0}"
 # Sources read for these pages (December 2026). nsiindia.gov.in, indiapost.gov.in and dea.gov.in pages were read
 # through search results; their PDFs could not be opened from where this was built.
 S_RATES = [
-    ("Small savings rates for " + QUARTER + ": DEA office memorandum of 30 September 2026, as reproduced",
-     "https://taxguru.in/finance/small-savings-interest-rates-unchanged-october-december-2026.html"),
+    ("Small savings rates for " + QUARTER + ": unchanged, DEA office memorandum of 31 December 2026",
+     "https://dea.gov.in/files/budget_division_documents/Revision_of_interest_rates_for_Small_Savings_Schemes_for_Q4_2026-27.pdf"),
     ("Department of Economic Affairs: small savings notices", "https://dea.gov.in/budget-division/475"),
     ("National Savings Institute: interest rates on small savings", "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=132"),
 ]

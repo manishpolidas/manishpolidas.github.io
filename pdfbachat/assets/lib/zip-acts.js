@@ -53,11 +53,10 @@ const ALL = [
   ["photo-date-place", "Remove location from photos", 5, "pic", "Cleaned", 1], ["crop-picture", "Crop and straighten a picture", 2, "pic", "Cropped", 1], ["arrows-on-pictures", "Arrows and labels on pictures", 1, "pic", "Marked", 1],
   ["protect-pdf", "Protect PDF", 5, "pdf", "Locked", 1], ["unlock-pdf", "Unlock PDF", 5, "locked", "Unlocked", 1], ["redact-pdf", "Redact PDF", 5, "pdf", "Parts hidden", 1], ["number-cover", "Mask Aadhaar number (India)", 5, "pdf pic", "Parts hidden", 1], ["sanitize-pdf", "Remove hidden data", 5, "pdf", "Cleaned", 1],
 ];
-const ICON = Object.fromEntries(Object.values(A).filter((x) => x[2] && x[1] !== "topdf").map((x) => [x[2], x[1]]).concat(Object.values(TOPDF).map((t) => [t, "topdf"]), [["compress-image", "compress-pdf"], ["number-cover", "redact-pdf"], ["words-from-picture", "ocr-pdf"], ["pdf-to-word", "pdf-to-word"]]));
 /** The tools that take this file, by group. any: also those not yet tried inside the ZIP. */
 export function toolsFor(F, any = false) {
   const k = F.state === "locked" ? "locked" : F.state === "bad" ? "bad" : kindOf(F); if (F.state === "bad" && !F.size) return []; if (kindOf(F) !== "pdf" && !open(F)) return [];
-  return ALL.filter(([id, , , ks, , t]) => ks.split(" ").includes(k) && (id !== "fill-pdf-form" || F.form !== 0)).sort((a, b) => ORDER.indexOf(a[2]) - ORDER.indexOf(b[2])).map(([id, name, g, , did, t]) => ({ id: "tool:" + id, name, tool: id, room: true, icon: ICON[id] || "", line: G[g][2], group: G[g][0], groupName: G[g][1], did: did === "+" ? "" : did, adds: did === "+", tested: true, ...(id === "sign-pdf" && { start: "sign", title: "Sign" }) }));
+  return ALL.filter(([id, , , ks, , t]) => ks.split(" ").includes(k) && (id !== "fill-pdf-form" || F.form !== 0)).sort((a, b) => ORDER.indexOf(a[2]) - ORDER.indexOf(b[2])).map(([id, name, g, , did, t]) => ({ id: "tool:" + id, name, tool: id, room: true, icon: id, line: G[g][2], group: G[g][0], groupName: G[g][1], did: did === "+" ? "" : did, adds: did === "+", tested: true, ...(id === "sign-pdf" && { start: "sign", title: "Sign" }) }));
 }
 const LIST = { form: "fill sign pic small turn pages stamp lock", pdf: "sign small pic pages turn stamp nums lock", scan: "read sign small pic pages turn stamp lock", pic: "topdf sign small turnpic hide read", locked: "unlock", bad: "repair", zip: "unpack", paper: "topdf sign" };
 /** What this very file can do: the best one, up to seven more, and all tools. main is null when only its name can change. */

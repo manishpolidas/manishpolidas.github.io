@@ -1,6 +1,6 @@
 // Built by _src/build.mjs. Each version of the site has a store of its own, and only files with the right fingerprint go in, so old and new parts never mix. Engines and fonts have one store for all versions.
 // Pages: network first, saved copy when nothing answers. Scripts and styles: from the store of the version the page belongs to. The third store holds notes: which tools were made ready, and which open page has another version than this one.
-const V="360b02df",NO=285,DAY="2026-12-31",C="pdfbachat-"+V,VEN="pdfbachat-engines-1",NOTE="pdfbachat-engines-0",B="/pdfbachat/",LIST="52d263073951",HEX=/^pdfbachat-([0-9a-f]{8})$/;
+const V="55cadb0e",NO=286,DAY="2027-01-01",C="pdfbachat-"+V,VEN="pdfbachat-engines-1",NOTE="pdfbachat-engines-0",B="/pdfbachat/",LIST="470789d11893",HEX=/^pdfbachat-([0-9a-f]{8})$/;
 const isVen=p=>/^assets\/(vendor|fonts)\//.test(p),at=(n,p)=>caches.match(B+p,{cacheName:n,ignoreVary:true}),json=async(n,p,d)=>{try{const r=await at(n,p);return r?await r.json():d}catch{return d}};
 const put=async(n,p,b,t)=>(await caches.open(n)).put(B+p,new Response(b,{headers:{"content-type":t||"","content-length":String(b.byteLength)}}));
 const hash=async b=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",b))].slice(0,6).map(x=>x.toString(16).padStart(2,"0")).join("");
@@ -43,8 +43,12 @@ if(own!==V)return(own!=="net"&&await at("pdfbachat-"+own,p))||net(e.request,{cac
 const h=await at(C,p);if(h)return h;let m;try{m=await list()}catch{return net(e.request)}
 const f=m.by.get(p),r=await net(e.request);if(!f||!r.ok)return r;const b=await r.clone().arrayBuffer();if(await right(b,f)){e.waitUntil(put(C,p,b,r.headers.get("content-type")));return r}
 return got(p,f).then(([b,t])=>{e.waitUntil(put(C,p,b,t));return new Response(b,{headers:{"content-type":t||""}})},()=>r)}
+/* An engine or a font is kept only when it has the right fingerprint. A sign-in page of a network can answer with 200 in its place, and a kept one would stop the tools for good. */
+const wary=new Set;async function engine(e,p){const h=await at(VEN,p);if(h)return h;const again=wary.has(p),x=await net(e.request,again?{cache:"reload"}:{});if(x.status!==200)return x;
+if(/text\/html/.test(x.headers.get("content-type")||"")){wary.add(p);if(again)return Response.error();const y=await net(e.request,{cache:"reload"});if(y.status!==200||/text\/html/.test(y.headers.get("content-type")||""))return Response.error();return store(e,p,y)}return store(e,p,x)}
+function store(e,p,x){const k=x.clone();e.waitUntil((async()=>{const m=await list(),want=m.by.get(p),b=await k.arrayBuffer();if(want&&await hash(b)!==want){wary.add(p);return}wary.delete(p);await put(VEN,p,b,x.headers.get("content-type"))})().catch(()=>{}));return x}
 self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);if(r.method!=="GET"||u.origin!==location.origin||!u.pathname.startsWith(B)||r.headers.has("x-part"))return;
 const p=u.pathname.slice(B.length).replace(/(^|\/)index\.html$/,"$1");
 if(r.mode==="navigate"){e.respondWith(page(e,p));e.waitUntil(sweep())}
-else if(isVen(p))e.respondWith(at(VEN,p).then(h=>h||net(r).then(x=>{if(x.status===200){const k=x.clone();e.waitUntil(caches.open(VEN).then(c=>c.put(B+p,k)))}return x})));
+else if(isVen(p))e.respondWith(engine(e,p));
 else e.respondWith(part(e,p,/^[0-9a-f]{8}$/.test(u.searchParams.get("v")||"")?u.searchParams.get("v"):""))});

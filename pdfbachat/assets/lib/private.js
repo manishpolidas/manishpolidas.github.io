@@ -55,7 +55,7 @@ const RULES = [
   { type: "cpf", label: "Brazilian CPF", re: new RegExp(N + "\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}" + M, "g"), ok: cpf },
   { type: "cpf", label: "Brazilian CPF", g: 1, re: named("cpf", "\\d{3}[. ]?\\d{3}[. ]?\\d{3}[- ]?\\d{2}"), ok: cpf },
   { type: "phones" },
-  { type: "account", label: "Bank account", g: 1, re: /(?:a\/c|a\.c\.|acct?|account|acc|खाता|खाते)(?![A-Za-z])[^\d\n]{0,40}\n?[^\d\n]{0,25}(?<![A-Za-z0-9])(\d(?:[ -]?\d){8,17})(?![A-Za-z0-9])/gi },
+  { type: "account", label: "Bank account", g: 1, re: /(?:a\/c|a\.c\.|acct?|account|acc|खाता|खाते)(?![A-Za-z])[^\d\n]{0,40}\n?[^\d\n]{0,25}(?<![A-Za-z0-9])(\d(?:[ -]?\d){8,17}|(?!(?:0[1-9]|[12]\d|3[01])(?:0[1-9]|1[0-2])(?:19|20)\d\d|(?:19|20)\d\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01]))\d{8}(?![.,]\d))(?![A-Za-z0-9])/gi },
   { type: "nir", label: "French social security number", re: new RegExp(N + "[12] ?\\d{2} ?(?:0[1-9]|1[0-2]|[2-9]\\d) ?(?:\\d{2}|2[AB]) ?\\d{3} ?\\d{3} ?(?:0[1-9]|[1-8]\\d|9[0-7])" + M, "g"), ok: nir },
   { type: "resident", label: "Chinese ID number", re: new RegExp(N + "[1-8]\\d{5}(?:19|20)\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{3}[\\dX]" + M + Z, "gi"), ok: resident },
   { type: "cnic", label: "Pakistani CNIC", re: new RegExp(N + "[1-8]\\d{4}-\\d{7}-\\d" + M, "g") },

@@ -37,7 +37,7 @@ export function clean(html, { size = false } = {}) {
 }
 
 const createPdf = { mount(root, tool) {
-  let timer, warned = false, R = null, ready = false, busyNow = false; const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, was = read();
+  let timer, warned = false, res = null, R = null, ready = false, busyNow = false; const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, was = read();
   const page = el("div.doc-page", { contenteditable: "true", role: "textbox", "aria-multiline": "true", "aria-label": "Your document", spellcheck: true }), state = el("span.small", { role: "status" }), words = el("span.small");
   const style = el("style", {}, CSS.replace(/([^{}]+)\{/g, (m, s) => s.split(/,(?![^(]*\))/).map((x) => (x.trim() === "body" ? ".doc-page" : ".doc-page " + x.trim())).join(",") + "{") + ".doc-page h1,.doc-page h2,.doc-page h3{font-family:inherit;font-weight:bold}");
   const f = fields([{ id: "name", label: "File name", type: "text", def: was?.opts?.name || "document" }, ...pageOpts({ numbers: false, size: paperHere() }).map((o) => (/^(margin|numbers)$/.test(o.id) ? { ...o, show: () => !R?.on } : o)), { id: "head", label: "Heading line repeated on each page", type: "text", placeholder: "Nothing" }], (v, id) => { R?.sync(); frame(); later(); });
@@ -48,6 +48,19 @@ const createPdf = { mount(root, tool) {
   const heed = el("p.pr-run", { role: "status" }), refresh = () => { f.set("orient", f.val.orient); able(); }; // setting a field again shows or hides the ones the rules take over
   const exec = (c, v = null) => { page.focus(); document.execCommand("styleWithCSS", false, true); document.execCommand(c, false, v); marks(); later(); };
   const insert = (h) => exec("insertHTML", h);
+  /** A table or a line goes between paragraphs: a browser breaks it inside one. Chrome leaves a list inside a paragraph, so that one is opened up first. */
+  function between(h) {
+    page.focus(); const s = getSelection(); if (!s.rangeCount || !page.contains(s.anchorNode)) return insert(h);
+    const { startContainer, startOffset } = s.getRangeAt(0), keep = { startContainer, startOffset }, before = (n) => n.childNodes[Math.max(0, startOffset - 1)]; let on = startContainer; const put = (n) => { const r = document.createRange(); r.selectNode(n); s.removeAllRanges(); s.addRange(r); };
+    if (on === page) on = before(page);
+    for (const p of $$("p", page)) if ($("ul,ol,table,hr,p", p)) { if (on === p) on = before(p); p.replaceWith(...p.childNodes); }
+    let at = on; while (at?.parentNode && at.parentNode !== page && !/^(TD|TH|BLOCKQUOTE)$/.test(at.parentNode.nodeName)) at = at.parentNode;
+    if (!at?.parentNode) return insert(h);
+    if (at.localName === "p" && !at.textContent.trim() && !$("img", at)) { put(at); return insert(h); }
+    const p = el("p", {}, el("br")); let rest = null;
+    if (/^(p|h[1-6]|div)$/.test(at.localName || "") && at.contains(keep.startContainer)) { const cut = document.createRange(); cut.setStart(keep.startContainer, keep.startOffset); cut.setEnd(at, at.childNodes.length); if (cut.toString().trim()) { rest = at.cloneNode(false); rest.append(cut.extractContents()); } }
+    at.after(p); if (rest) p.after(rest); put(p); insert(h);
+  }
   let kept = null, held = {}, want = null; document.addEventListener("selectionchange", () => { const s = getSelection(); if (s.rangeCount && page.contains(s.anchorNode)) { kept = s.getRangeAt(0).cloneRange(); marks(); } });
   const back = () => { page.focus(); if (kept && page.contains(kept.startContainer)) { const s = getSelection(); const st = { ...held }; s.removeAllRanges(); s.addRange(kept); if (kept.collapsed) for (const c in st) if (document.queryCommandState(c) !== st[c]) document.execCommand(c); } };
   const inside = (q) => { const n = kept?.startContainer, e = n && (n.nodeType === 1 ? n : n.parentElement), c = e?.closest(q); return c && page.contains(c) && c !== page ? c : null; };
@@ -63,7 +76,7 @@ const createPdf = { mount(root, tool) {
     B(el("b", {}, "B"), "Bold", () => exec("bold"), { c: "bold" }), B(el("em", {}, "I"), "Italic", () => exec("italic"), { c: "italic" }), B(el("u", {}, "U"), "Underline", () => exec("underline"), { c: "underline" }), B(el("s", {}, "S"), "Strike out", () => exec("strikeThrough"), { c: "strikeThrough" }), colour("A", "Text colour", "foreColor", "#b42318"), colour("▇", "Highlight", "hiliteColor", "#ffe08a"), S(),
     B("•", "Bulleted list", () => exec("insertUnorderedList"), { c: "insertUnorderedList" }), B("1.", "Numbered list", () => exec("insertOrderedList"), { c: "insertOrderedList" }), B("⇤", "Less indent", () => exec("outdent")), B("⇥", "More indent", () => exec("indent")), S(),
     ...[["Left", "justifyLeft"], ["Centre", "justifyCenter"], ["Right", "justifyRight"], ["Justify", "justifyFull"]].map(([t, c]) => B(t, "Align: " + t.toLowerCase(), () => exec(c), { c, wide: true })), S(),
-    B("Link", "Add a link", link, { wide: true }), B("Picture", "Add a picture", () => picIn.click(), { wide: true }), B("Table", "Add or change a table", table, { wide: true }), B("Line", "Add a line", () => insert("<hr><p><br></p>"), { wide: true }), B("Page break", "Start a new page here", () => insert(PB + "<p><br></p>"), { wide: true }), B("Clear style", "Clear formatting", () => { exec("removeFormat"); exec("formatBlock", "p"); }, { wide: true }), picIn);
+    B("Link", "Add a link", link, { wide: true }), B("Picture", "Add a picture", () => picIn.click(), { wide: true }), B("Table", "Add or change a table", table, { wide: true }), B("Line", "Add a line", () => between("<hr><p><br></p>"), { wide: true }), B("Page break", "Start a new page here", () => between(PB + "<p><br></p>"), { wide: true }), B("Clear style", "Clear formatting", () => { exec("removeFormat"); exec("formatBlock", "p"); }, { wide: true }), picIn);
 
   async function link() {
     const cur = inside("a"), i = el("input", { type: "text", inputmode: "url", autocapitalize: "off", placeholder: "https://", value: cur?.getAttribute("href") || "", "aria-label": "Address" }), t = el("input", { type: "text", value: cur?.textContent || String(kept || ""), "aria-label": "Text to show" }), keep = kept;
@@ -78,7 +91,7 @@ const createPdf = { mount(root, tool) {
     if (!T) {
       const n = (v, l) => el("input", { type: "number", min: "1", max: "50", value: v, "aria-label": l }), r = n("3", "Rows"), c = n("3", "Columns"), h = el("input", { type: "checkbox", checked: true, id: "th-row" });
       const v = await dialog("Table", el("div.flds", {}, el("div.fld", {}, el("label", {}, "Rows"), r), el("div.fld", {}, el("label", {}, "Columns"), c), el("div.fld.ck", {}, el("label", { for: "th-row" }, "First row is a heading"), h)), [{ label: "Add", value: () => ({ r: Math.min(50, Math.max(1, +r.value || 1)), c: Math.min(20, Math.max(1, +c.value || 1)), h: h.checked }) }, { label: "Cancel", ghost: true }]);
-      if (!v) return; kept = keep; back(); const row = (t) => "<tr>" + `<${t}><br></${t}>`.repeat(v.c) + "</tr>"; return insert(`<table style="width:100%"><tbody>${v.h ? row("th") : ""}${row("td").repeat(v.r - (v.h ? 1 : 0))}</tbody></table><p><br></p>`);
+      if (!v) return; kept = keep; back(); const row = (t) => "<tr>" + `<${t}><br></${t}>`.repeat(v.c) + "</tr>"; return between(`<table style="width:100%"><tbody>${v.h ? row("th") : ""}${row("td").repeat(v.r - (v.h ? 1 : 0))}</tbody></table><p><br></p>`);
     }
     const act = await dialog("Change this table", el("p.small", {}, "The change is made next to the cell you are in."), [["Add row below", "r+"], ["Add column to the right", "c+"], ["Delete row", "r-"], ["Delete column", "c-"], ["Delete table", "x"]].map(([label, v]) => ({ label, ghost: true, value: () => v })).concat({ label: "Cancel" })); if (!act) return;
     const ri = cell.parentElement, ci = cell.cellIndex;
@@ -97,7 +110,7 @@ const createPdf = { mount(root, tool) {
 
   function marks() { for (const b of $$("[data-c]", bar)) { let on = false; try { on = document.queryCommandState(b.dataset.c); } catch {} b.setAttribute("aria-pressed", String(on)); if (/^(bold|italic|underline|strikeThrough)$/.test(b.dataset.c)) held[b.dataset.c] = on; } const h = inside("h1,h2,h3,blockquote,pre"); block.value = h?.localName || "p"; }
   function frame() { const p = pageOf(f.val); page.style.width = p.size[0] / 0.75 + "px"; page.style.maxWidth = "100%"; page.style.padding = ((R?.on && R.margin) || p.margin).map((m) => Math.max(8, m / 0.75) + "px").join(" "); }
-  function later() { if (!res.hidden) res.late?.(true); clearTimeout(timer); state.textContent = ""; timer = setTimeout(store, 600); }
+  function later() { if (res && !res.hidden) res.late?.(true); clearTimeout(timer); state.textContent = ""; timer = setTimeout(store, 600); }
   addEventListener("pagehide", () => { if (timer) store(); });
   function store() {
     clearTimeout(timer); timer = 0;
@@ -114,7 +127,7 @@ const createPdf = { mount(root, tool) {
       load(h, nm);
     } catch (e) { toast(e instanceof UserError ? e.message : "That file could not be opened."); console.warn(e); }
   } });
-  const m = meter({ stop: true }), res = el("div.plate.out", { hidden: true }), go = el("button.btn", { type: "button", onclick: run }, "Make PDF"); res.sig = () => JSON.stringify([page.innerHTML, f.val, R.state()]);
+  res = el("div.plate.out", { hidden: true }); const m = meter({ stop: true }), go = el("button.btn", { type: "button", onclick: run }, "Make PDF"); res.sig = () => JSON.stringify([page.innerHTML, f.val, R.state()]);
   const wipe = el("button.btn.ghost", { type: "button", onclick: async () => { if (!(await dialog("Clear this document?", el("p", {}, "The page and the draft kept in this browser are both removed."), [{ label: "Clear", value: () => true }, { label: "Keep it", ghost: true }]))) return; page.innerHTML = "<p><br></p>"; store(); clearTimeout(timer); timer = 0; localStorage.removeItem(KEY); state.textContent = "Draft removed"; } }, "Clear draft");
   // Letters to offices: a second view of this page, at #letter=street. Search sends its words along as #find=, and the letter that fits them opens.
   let letter = null, sticky = false; const main = el("div"), office = el("div", { hidden: true }), letters = el("div.ol-start", {}, el("h3", {}, "Letters to offices"), el("p.small", {}, "Pick the problem and fill the yellow gaps. In English or Hindi."), el("p.acts", {}, Object.entries(LETTERS).map(([id, l]) => el("a.btn.ghost.small", { href: "#letter=" + id }, l.name))));

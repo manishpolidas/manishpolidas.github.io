@@ -1,7 +1,7 @@
 // The parts every tool page is made of. Look: assets/site.css.
 import { work, stop } from "./awake.js";
 import { stopper, Stopped } from "./stop.js";
-import { $, el, intake, tryKey, size, download, zipAll, plural, UserError, stem, uid, shape, coming, trouble, wrongInside, cutOff, cutWords, choices as optionsOf } from "./core.js";
+import { $, $$, el, intake, tryKey, size, download, zipAll, plural, UserError, stem, uid, shape, coming, trouble, wrongInside, cutOff, cutWords, choices as optionsOf } from "./core.js";
 
 /** Set when this page is a tool inside a ZIP: the host object of zip-room.js. Files then come and go as objects, not through storage. */
 export const room = (() => { try { return (typeof window !== "undefined" && window.frameElement?.dataset.room && window.frameElement.room) || null; } catch { return null; } })();
@@ -54,7 +54,8 @@ export async function askPassword(name, bad) {
 }
 /** A part of the site did not load: the file is not to blame. parts.online: set by offline.js, says whether the site answers. */
 export const parts = { text: "A part of this tool could not be loaded. Your file is fine. Connect to the internet and try again.", online: null, last: null };
-const OWNNET = /did(?: not|n’t|n't) (?:load|start)\b.*connection/i, lost = (e) => (e instanceof UserError ? OWNNET.test(e.message) : /dynamically imported module|importing a module script|module script failed|fake worker failed|^Failed to fetch|^NetworkError when|^Load failed$/i.test(e?.message || ""));
+const OWNNET = /did(?: not|n’t|n't) (?:load|start)\b.*connection/i, lost = (e) => (e instanceof UserError ? OWNNET.test(e.message) : /dynamically imported module|importing a module script|module script failed|fake worker failed|^Failed to fetch|^NetworkError when|^Load failed$|^network error$|^network connection was lost|error in input stream|^Error in body stream/i.test(e?.message || ""));
+const OLDER = /does not provide an export|importing binding name|ambiguous indirect export|doesn.t provide an export/i;
 addEventListener("click", (e) => { const b = e.isTrusted && e.target.closest?.("#tool button"); if (b && !b.closest(".fx,.ofl")) parts.last = b; }, true);
 /** "Try again" for a part that did not load. again: what to do, else the last button of the tool is pressed once more. */
 function retry(again, before) {
@@ -71,6 +72,7 @@ export function errorText(e) {
   if (lost(e) && !(e instanceof UserError)) { console.warn(e); return parts.text; }
   if (e instanceof UserError || e?.name === "UserError") return e.message;
   console.error(e);
+  if (OLDER.test(e?.message)) return "This page is older than the site, which was changed meanwhile. Your file is fine. Reload the page, then choose the file again.";
   if (/memory|allocation|too large/i.test(e?.message)) return "This device ran out of memory. Try fewer pages or a lower quality.";
   return "That did not work on this file. " + (e?.message ? `(${String(e.message).slice(0, 160)})` : "");
 }
@@ -171,6 +173,13 @@ const along = (others, at, d) => ({ others, at, multi: d.multi, accept: d.accept
 
 /* ---------- Files ---------- */
 /** While a file is open the action bar sticks to the bottom and the phone menu steps aside. */
+/** For tools that keep nothing by themselves: the browser asks before words that were typed are lost. Not when the person ticked "Keep this in this browser", and not once the result was saved. */
+export function guardTyped(root) {
+  let typed = false; const kept = () => $$("label", root).some((l) => /^(Keep|Remember)\b.*\b(browser|device)\b/.test(l.textContent.trim()) && (l.control || $("input[type=checkbox]", l.parentElement))?.checked);
+  root.addEventListener("input", (e) => { if (e.isTrusted && e.target.matches("textarea,input:not([type=file],[type=checkbox],[type=radio],[type=range],[type=color],[type=search],[type=password])")) typed = true; }, true);
+  root.addEventListener("click", (e) => { const b = e.target.closest("button,a"); if (b && /^(Download|Save|Print|Make|Share)\b/.test(b.textContent.trim())) typed = false; }, true);
+  addEventListener("beforeunload", (e) => { if (typed && root.isConnected && !kept() && $$("textarea,input", root).some((i) => i.value && i.value !== i.defaultValue && !/^(checkbox|radio|file)$/.test(i.type))) e.preventDefault(); });
+}
 export const busy = (on) => { document.body.classList.toggle("busy", !!on); document.dispatchEvent(new Event("pb-busy")); };
 // How high the bar at the bottom is now, for scroll-padding in site.css: what gets the focus by a key is never behind it.
 if (typeof document !== "undefined") addEventListener("keydown", (e) => {
@@ -410,7 +419,7 @@ export function headOf(box, outs, { name, again, warn, miss }) {
 /** Another button than Download is the one to press first, such as Print: it gets the look of the main button. */
 export function lead(box, b) { for (const x of box.querySelectorAll(".btn.main")) x.classList.replace("main", "ghost"); b.classList.remove("ghost"); b.classList.add("main"); }
 /** Scrolls to the result. A smooth scroll ends where the result was at the start: when the page above it grew or shrank on the way, as with pictures drawn late, it goes there again. Not once the person took over. */
-function bringUp(box, block = "nearest", again = 2) {
+export function bringUp(box, block = "nearest", again = 2) {
   const calm = matchMedia("(prefers-reduced-motion:reduce)").matches; box.scrollIntoView({ block, behavior: calm ? "auto" : "smooth" }); if (calm || !again) return;
   const top = () => box.getBoundingClientRect().top, at = top() + scrollY, hands = ["wheel", "touchstart", "pointerdown", "keydown"], off = () => { clearInterval(t); for (const h of hands) removeEventListener(h, off, true); }; for (const h of hands) addEventListener(h, off, true);
   let was = -1, still = 0, n = 0; const t = setInterval(() => { // not every browser tells when a scroll has ended
@@ -473,7 +482,7 @@ export function runner(root, def, tool) {
   const move = (i, d) => { const [x] = files.splice(i, 1); files.splice(i + d, 0, x); draw(); };
   function draw() {
     if (own) own.draw(); else list.replaceChildren(...files.map((x, i) => {
-      const li = el("li", { draggable: files.length > 1 }, el("span", {}, el("b", {}, x.name), el("i", {}, [size(x.size), x.pages && plural(x.pages, "page"), x.wasLocked && "opened with its password"].filter(Boolean).join(" · "))),
+      const li = el("li", { draggable: files.length > 1 }, el("span", {}, el("b", {}, x.name), el("i", {}, [size(x.size), x.pages && plural(x.pages, "page"), x.password && "opened with its password"].filter(Boolean).join(" · "))),
         def.order && files.length > 1 && el("button.ib", { type: "button", "aria-label": "Move up", disabled: !i, onclick: () => move(i, -1) }, "↑"), def.order && files.length > 1 && el("button.ib", { type: "button", "aria-label": "Move down", disabled: i === files.length - 1, onclick: () => move(i, 1) }, "↓"),
         el("button.ib", { type: "button", "aria-label": "Remove " + x.name, onclick: () => { files.splice(i, 1); draw(); } }, "×"));
       li.ondragstart = (e) => { e.dataTransfer.setData("text/x-i", i); e.dataTransfer.effectAllowed = "move"; };

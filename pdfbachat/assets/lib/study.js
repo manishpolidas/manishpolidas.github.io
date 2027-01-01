@@ -1,7 +1,7 @@
 // Read aloud, count words, and a plain reader.
 import { langSelect, glue, el, $, $$, out, download, openJs, render, items, readPage, pages, plural, stem, esc, uid, UserError } from "./core.js";
 import { fields, toast } from "./ui.js";
-import { shell, button, readDoc, plainText, sentences, job, meter, WORD, isStop, viewRect, reader, ocrOpts, ocrNote, keepLang } from "./kit.js";
+import { shell, button, readDoc, plainText, sentences, job, meter, WORD, isStop, viewRect, reader, ocrOpts, ocrNote, keepLang, COUNTED } from "./kit.js";
 import { reading } from "./reflow.js";
 import { join, forms, wantedIn, seek, parts, meet, counted } from "./find.js";
 import { share, hidden, whole, lettersOf, latin } from "./indic.js";
@@ -99,7 +99,7 @@ const read = { mount(root) {
 const CJK = /[\u3040-\u30ff\u4e00-\u9fff\u0e00-\u0e7f]/;
 export function wordsOf(t) {
   if (CJK.test(t) && Intl.Segmenter) return [...new Intl.Segmenter(undefined, { granularity: "word" }).segment(t)].filter((x) => x.isWordLike).map((x) => x.segment);
-  return t.match(WORD) || [];
+  return t.match(COUNTED) || [];
 }
 const mins = (m) => { if (m < 1) return "under a minute"; m = Math.round(m); return m < 60 ? plural(m, "minute") : `${plural(Math.floor(m / 60), "hour")}${m % 60 ? " " + plural(m % 60, "minute") : ""}`; };
 const count = { accept: ".pdf", action: "Count words",

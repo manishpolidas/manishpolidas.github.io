@@ -5,10 +5,14 @@ import { results, toast } from "./ui.js";
 import { button, choice } from "./kit.js";
 
 /* ---------- How the file writes its numbers ---------- */
+/** Dinars and the rial of Oman have a thousand parts. U: parts in one, DP: digits after the point. Set for the file that is open. */
+export let U = 100, DP = 2; const unit = (three) => { DP = three ? 3 : 2; U = three ? 1000 : 100; };
+const THREE = /\b(?:KWD|KD|BHD|BD|OMR|JOD|JD|TND|DT|LYD|IQD)\b|dinars?\b|دينار|د\.ك|د\.ب|ر\.ع/i;
 const NB = "'’\u00a0\u202f", SYM = /(?!₹)\p{Sc}/u, digits = (s) => s.replace(/\D/g, "");
 /** Looks at all texts of a file: {dec, grp, space, lakh, whole, sym}. One number alone never decides. */
 export function styleOf(texts) {
   const all = texts.join("\n"), n = { ".": 0, ",": 0 }, g = {}; let nums = 0, lakh = false, near = 0;
+  const count = (re) => (all.match(re) || []).length, two = count(/(?<![\d.,])(?:\d{1,3}(?:,\d{2,3})+|\d+)\.\d{2}(?![\d.,])/g), sure = count(/(?<![\d.,])(?:0|\d{1,3}(?:,\d{3})+)\.\d{3}(?![\d.,])/g), any = count(/(?<![\d.,])(?:\d{1,3}(?:,\d{3})+|\d+)\.\d{3}(?![\d.,])/g); unit(any > two * 4 && (sure > 0 || (any > 1 && THREE.test(all)))); if (DP === 3) return { dec: ".", space: false, lakh: false, whole: false, grp: ",", three: true, sym: SYM.test(all) };
   for (const [dec, sep] of [[".", ","], [",", "."]]) for (const m of all.matchAll(new RegExp(`(?<![\\d.,/'’-])(?:\\d{1,3}(?:[${sep} ${NB}]\\d{2,3})+|\\d+)\\${dec}\\d{2}(?![\\d.,])`, "g"))) {
     n[dec]++; nums++; const r = m[0].slice(0, -3), s = /[^\d]/.exec(r)?.[0]; if (s || r.length > 3) { const k = dec + (s || ""); g[k] = (g[k] || 0) + 1; } if (dec === "." && /^\d{1,2}(,\d\d)+,\d{3}$/.test(r)) lakh = true;
   }
@@ -24,19 +28,19 @@ export function plain(s, st) {
   if (st.sym) s = s.replace(/([-−–+(])((?!₹)\p{Sc})(?=\s?\d)/gu, " $1").replace(/(?!₹)\p{Sc}/gu, " ");
   const sep = `[${st.dec === "," ? "." : ","}${NB}${st.space ? " " : ""}]`;
   if (st.dec === ",") s = s.replace(/^(\s*)(\d\d)\.(\d\d)\.(?=\s|$)/, "$1$2/$3 ");
-  return s.replace(new RegExp(`(?<![\\d.,])(?:\\d{1,3}(?:${sep}\\d{2,3})*${sep}\\d{3}(?:\\${st.dec}\\d{1,2})?|\\d+\\${st.dec}\\d{1,2})(?!\\d|[.,]\\d)`, "g"), (m) => { const k = new RegExp(`\\${st.dec}\\d{1,2}$`).exec(m), r = k ? m.slice(0, k.index) : m; return r.replace(/\D/g, ",") + (k ? "." + k[0].slice(1) : ""); });
+  return s.replace(new RegExp(`(?<![\\d.,])(?:\\d{1,3}(?:${sep}\\d{2,3})*${sep}\\d{3}(?:\\${st.dec}\\d{1,${DP}})?|\\d+\\${st.dec}\\d{1,${DP}})(?!\\d|[.,]\\d)`, "g"), (m) => { const k = new RegExp(`\\${st.dec}\\d{1,${DP}}$`).exec(m), r = k ? m.slice(0, k.index) : m; return r.replace(/\D/g, ",") + (k ? "." + k[0].slice(1) : ""); });
 }
 /** A number as the file would write it. */
 export function show(p, st) {
-  const a = Math.abs(p), r = String(Math.floor(a / 100)), d = a % 100, i = st.lakh ? r.replace(/(\d)(?=(\d\d)+\d$)/g, "$1,") : r.replace(/\B(?=(\d{3})+$)/g, st.grp);
-  return (p < 0 ? "-" : "") + i + (st.whole && !d ? "" : st.dec + String(d).padStart(2, "0"));
+  const a = Math.abs(p), r = String(Math.floor(a / U)), d = a % U, i = st.lakh ? r.replace(/(\d)(?=(\d\d)+\d$)/g, "$1,") : r.replace(/\B(?=(\d{3})+$)/g, st.grp);
+  return (p < 0 ? "-" : "") + i + (st.whole && !d ? "" : st.dec + String(d).padStart(DP, "0"));
 }
 /** "1.234,50-" -> {p, neg, mark}. {bad} when it has digits but is not a sound number. null for anything else. */
 export function num(s, st) {
   const raw = String(s ?? "").trim(); if (!/\d/.test(raw)) return null;
-  const t = plain(raw.replace(/₹|\brs\.?|\binr\b/gi, ""), st).replace(/^[A-Z]{3}(?=[\s\d-])|(?<=[\d\s])(?!CR|DR)[A-Z]{3}$/, "").replace(/\s+/g, ""), m = /^([-−–+(]*)(\d+|\d{1,3}(?:,\d{2,3})*,\d{3})(?:\.(\d{1,2}))?([-−–+)]*)\(?(cr|dr|c|d)?\)?\.?$/i.exec(t);
-  if (!m || digits(m[2]).length > 12) return digits(t).length > t.length * 0.5 && !/\d[-/:]\d|\d\.\d+\.\d/.test(t) ? { bad: true, raw } : null;
-  return { p: +digits(m[2]) * 100 + +(m[3] || "").padEnd(2, "0"), neg: /[-−–(]/.test(m[1] + m[4]), mark: m[5] ? (/^c/i.test(m[5]) ? "in" : "out") : null, raw };
+  const t = plain(raw.replace(/₹|\brs\.?|\binr\b/gi, ""), st).replace(/^[A-Z]{3}(?=[\s\d-])|(?<=[\d\s])(?!CR|DR)[A-Z]{3}$/, "").replace(/\s+/g, ""), m = /^([-−–+(]*)(\d+|\d{1,3}(?:,\d{2,3})*,\d{3})(?:\.(\d{1,3}))?([-−–+)]*)\(?(cr|dr|c|d)?\)?\.?$/i.exec(t);
+  if (!m || digits(m[2]).length > 12 || m[3]?.length > DP) return digits(t).length > t.length * 0.5 && !/\d[-/:]\d|\d\.\d+\.\d/.test(t) ? { bad: true, raw } : null;
+  return { p: +digits(m[2]) * U + +(m[3] || "").padEnd(DP, "0"), neg: /[-−–(]/.test(m[1] + m[4]), mark: m[5] ? (/^c/i.test(m[5]) ? "in" : "out") : null, raw };
 }
 
 /* ---------- The check ---------- */
@@ -119,7 +123,7 @@ const SUM = /^(?:(?:grand|sub|page|net)[ -]*)?(?:totals?|sum|summe|gesamt|totale
 /** The cells as numbers, and which columns can hold money. */
 function table(sh) {
   const st = styleOf(sh.rows.flatMap((r) => r.cells.filter((c) => c && c.v == null).map((c) => c.t))), cols = new Map();
-  for (const r of sh.rows) r.cells.forEach((c, i) => { if (!c) return; const n = num(c.t, c.v == null ? st : { dec: ".", grp: "," , sym: SYM.test(c.t) }); c.n = c.v != null && n ? { p: Math.round(Math.abs(c.v) * 100), neg: c.v < 0, mark: n.mark, raw: c.t } : n; const q = cols.get(i) || cols.set(i, { i, n: 0, all: 0, len: 0, mark: 0 }).get(i); q.all++; if (c.n && !c.n.bad) q.n++; else { q.len += c.t.length; if (/^(?:cr|dr|c|d|credit|debit|in|out|\+|-)\.?$/i.test(c.t)) q.mark++; } });
+  for (const r of sh.rows) r.cells.forEach((c, i) => { if (!c) return; const n = num(c.t, c.v == null ? st : { dec: ".", grp: "," , sym: SYM.test(c.t) }); c.n = c.v != null && n ? { p: Math.round(Math.abs(c.v) * U), neg: c.v < 0, mark: n.mark, raw: c.t } : n; const q = cols.get(i) || cols.set(i, { i, n: 0, all: 0, len: 0, mark: 0 }).get(i); q.all++; if (c.n && !c.n.bad) q.n++; else { q.len += c.t.length; if (/^(?:cr|dr|c|d|credit|debit|in|out|\+|-)\.?$/i.test(c.t)) q.mark++; } });
   if (!sh.rows.some((r) => r.cells.some((c) => c && c.v == null && c.n && !c.n.bad))) { const v = sh.rows.flatMap((r) => r.cells.filter((c) => c?.v != null && c.n)); st.whole = v.every((c) => Number.isInteger(c.v)); st.lakh = v.some((c) => /\d,\d\d,\d{3}/.test(c.t)); }
   const l = [...cols.values()], head = sh.rows.find((r) => r.cells.filter((c) => c && !c.n).length > 1 && r.cells.some((c) => c && H.bal.test(c.t))) || null, title = (i) => head?.cells[i]?.t || "";
   return { st, cols: l, money: l.filter((c) => c.n > 0 && c.n >= (c.all - 1) * 0.5), type: l.find((c) => c.mark > 1 && c.mark >= (c.all - 1) * 0.8)?.i, head, title, text: [...l].filter((c) => c.n < c.all * 0.5).sort((a, b) => b.len - a.len)[0]?.i, sh };

@@ -197,8 +197,10 @@ async function readPicture(src, k, px, W, say, single) {
       const f = row[0], e = row[row.length - 1], a = Math.atan2(e.y - f.y, e.x - f.x) / RAD, l = await strip(q, (f.x0 + e.x1) / 2, (f.y + e.y) / 2, e.x1 - f.x0, row.H, a, "7"); let hit = l.hits; if (l.part < 0.5) continue;
       if (hit.some((x) => x.sure || x.kind === 16)) { keep(hit, l.chars, l.back); continue; } if (row.length < 10 || slash.test(l.text)) continue;
       const d = await strip(q, (f.x0 + e.x1) / 2, (f.y + e.y) / 2, e.x1 - f.x0, row.H, a, "line"); if (d.hits.some((x) => x.sure)) { keep(d.hits, d.chars, d.back); continue; } if (hit.length) { keep(hit, l.chars, l.back); continue; } if (d.hits.length) { keep(d.hits, d.chars, d.back); continue; }
+      // Perhaps the card stands on its head: the same row, read the other way up.
+      const u = await strip(q, (f.x0 + e.x1) / 2, (f.y + e.y) / 2, e.x1 - f.x0, row.H, a + 180, "line"); if (u.hits.some((x) => x.sure)) { keep(u.hits, u.chars, u.back); continue; }
       // Not readable for certain, but twelve marks in three groups of four: show it, marked as not sure.
-      const gaps = row.slice(1).map((m, i) => m.x0 - row[i].x1), wide = gaps.map((g, i) => [g, i + 1]).sort((p, q) => q[0] - p[0]); if (row.length === 12 && wide[0][1] + wide[1][1] === 12 && Math.abs(wide[0][1] - wide[1][1]) === 4 && wide[1][0] > wide[2][0] * 1.5) keep([{ at: row.map((_, i) => i), kind: 12, sure: false, cut: 8, val: "" }], row.map((_, i) => [{ sym: row }, i]), { M: new DOMMatrix().scaleSelf(1 / k).multiplySelf(t.M.inverse()), k: z * k, a: -r.a });
+      const gaps = row.slice(1).map((m, i) => m.x0 - row[i].x1), wide = gaps.map((g, i) => [g, i + 1]).sort((p, q) => q[0] - p[0]); if (row.length === 12 && wide[0][1] + wide[1][1] === 12 && Math.abs(wide[0][1] - wide[1][1]) === 4 && wide[1][0] > wide[2][0] * 1.5) keep([{ at: row.map((_, i) => i), kind: 12, sure: false, cut: l.part > u.part + 0.15 || d.part > u.part + 0.15 ? 8 : 12, val: "" }], row.map((_, i) => [{ sym: row }, i]), { M: new DOMMatrix().scaleSelf(1 / k).multiplySelf(t.M.inverse()), k: z * k, a: -r.a });
     }
   }
   const good12 = () => found.some((f) => f.sure), any = () => found.some((f) => f.kind === 12); say(0);

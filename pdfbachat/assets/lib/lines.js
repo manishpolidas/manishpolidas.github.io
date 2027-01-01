@@ -5,7 +5,7 @@ import { L, langSelect, el, esc, out, rows, readPage, render, openJs, intake, tr
 import { dropzone, meter, results, busy, toast } from "./ui.js";
 import { button, choice, keepLang } from "./kit.js";
 import { pattern, searchable } from "./find.js";
-import { balance, kindOf as carried, other, plain, show, styleOf } from "./balance.js";
+import { balance, kindOf as carried, other, plain, show, styleOf, U, DP } from "./balance.js";
 
 /* ---------- Money and dates ---------- */
 const GROUPS = /^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3})$/;
@@ -14,11 +14,11 @@ export function amount(s) {
   const m = /^([(+\-−–]?)(?:₹|rs\.?|inr)?([+\-−–]?)(\d[\d.,]*)(\)?)([-−+]?)\(?(cr|dr|c|d)?\)?\.?$/i.exec(s.replace(/\s+/g, "")); if (!m) return null;
   let n = m[3]; const tail = /[.,]+$/.exec(n); if (tail) n = n.slice(0, -tail[0].length);
   const [r, d, ...more] = n.split("."), sign = m[1] + m[2] + m[5];
-  if (more.length || !GROUPS.test(r) || (d != null && !/^\d{1,2}$/.test(d)) || r.replace(/,/g, "").length > 12) return /[.,]/.test(n) ? { bad: true, raw: s } : null;
+  if (more.length || !GROUPS.test(r) || (d != null && !(DP === 3 ? /^\d{1,3}$/ : /^\d{1,2}$/).test(d)) || r.replace(/,/g, "").length > 12) return /[.,]/.test(n) ? { bad: true, raw: s } : null;
   if ((m[1] === "(") !== !!m[4] && !m[6]) return { bad: true, raw: s };
-  return { p: +r.replace(/,/g, "") * 100 + +(d || "").padEnd(2, "0"), neg: /[(\-−–]/.test(sign), plus: sign.includes("+"), mark: m[6] ? (/^c/i.test(m[6]) ? "in" : "out") : null, dec: d?.length === 2, comma: r.includes(","), raw: s };
+  return { p: +r.replace(/,/g, "") * U + +(d || "").padEnd(DP, "0"), neg: /[(\-−–]/.test(sign), plus: sign.includes("+"), mark: m[6] ? (/^c/i.test(m[6]) ? "in" : "out") : null, dec: d?.length === DP, comma: r.includes(","), raw: s };
 }
-const partsIn = (p) => { p = Math.abs(p); return Math.floor(p / 100).toLocaleString("en-IN") + "." + String(p % 100).padStart(2, "0"); };
+const partsIn = (p) => { p = Math.abs(p); return Math.floor(p / U).toLocaleString(DP === 3 ? "en-US" : "en-IN") + "." + String(p % U).padStart(DP, "0"); };
 export const inr = (p) => (p < 0 ? "-" : "") + "₹" + partsIn(p);
 const inrIn = inr, RUPEE = /₹|\brs\b|\binr\b|\brupees?\b|\bifsc\b|\bupi\b/i, LAKH = /(?<![\d.,])\d{1,2}(,\d\d)+,\d{3}(?!\d)/;
 const MON = "jan feb mar apr may jun jul aug sep oct nov dec".split(" "), M = "(jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)[a-z]*";
@@ -297,7 +297,7 @@ const mount = (root) => {
     if (me === seq) read(x, me);
   }
   async function read(x, me) {
-    f = x; name.textContent = [x.name, size(x.size), plural(x.pages, "page"), x.wasLocked && "opened with its password"].filter(Boolean).join(" · ");
+    f = x; name.textContent = [x.name, size(x.size), plural(x.pages, "page"), x.password && "opened with its password"].filter(Boolean).join(" · ");
     try {
       const d = await openJs(x.bytes); if (me !== seq) return void d.loadingTask.destroy(); doc = d; const got = [];
       for (let i = 1; i <= d.numPages; i++) { m.set((i - 1) / d.numPages, `Reading page ${i} of ${d.numPages}`); const pg = await d.getPage(i), r = await readPage(pg, { ocr: "off" }); if (me !== seq) return; got.push(keep(i, r)); pg.cleanup(); if (!(i % 5)) await tick(); }
@@ -452,7 +452,7 @@ const mount = (root) => {
     try {
       const base = stem(f.name) + "-total", why = "Check each line. This is not tax advice.", about = [query && !only && `Last search: ${query}`, (from.value || to.value) && `Dates: ${from.value ? nice(from.value) : "start"} to ${to.value ? nice(to.value) : "end"}`].filter(Boolean).join(". "), foot = s.left.length ? `${lineN(s.left.length)} with a tick ${s.left.length === 1 ? "is" : "are"} not in the total, because ${s.left.length === 1 ? "it was" : "they were"} not clear.` : ""; let o;
       if (kind === "xlsx") {
-        const { xlsxOf } = await import("./office-out.js"), T = (t, x = {}) => ({ t: String(t), table: true, text: true, ...x }), N = (p, x = {}) => ({ t: parts(p), table: true, align: "right", ...(bare && { val: { v: p / 100, fmt: "#,##0.00" } }), ...x }), H = (...a) => a.map((t) => T(t, { bold: true })), row = (t) => [T(dateText(t)), T(t.desc), dirOf(t) === "in" ? N(t.amt) : null, dirOf(t) === "out" ? N(t.amt) : null, { t: String(t.page), table: true }, T(proof(t))];
+        const { xlsxOf } = await import("./office-out.js"), T = (t, x = {}) => ({ t: String(t), table: true, text: true, ...x }), N = (p, x = {}) => ({ t: parts(p), table: true, align: "right", ...(bare && { val: { v: p / U, fmt: DP === 3 ? "#,##0.000" : "#,##0.00" } }), ...x }), H = (...a) => a.map((t) => T(t, { bold: true })), row = (t) => [T(dateText(t)), T(t.desc), dirOf(t) === "in" ? N(t.amt) : null, dirOf(t) === "out" ? N(t.amt) : null, { t: String(t.page), table: true }, T(proof(t))];
         const rs = [H("Date", "Description", "Money in", "Money out", "Page", "Check"), ...s.l.map(row), [null, T(`Total of ${lineN(s.l.length)}`, { bold: true }), s.nIn ? N(s.in, { bold: true }) : null, s.nOut ? N(s.out, { bold: true }) : null], [], [null, T(`From ${f.name}`)], [null, T(why)]]; if (about) rs.push([null, T(about)]);
         if (s.left.length) rs.push([], [null, T("Ticked, but not in the total because they were not clear", { bold: true })], ...s.left.map((t) => [T(dateText(t)), T(t.desc), null, null, { t: String(t.page), table: true }, T(t.amt == null ? "Amount not clear" : `${parts(t.amt)}, ${dirOf(t) ? "money " + dirOf(t) + ", amount not confirmed" : "in or out not clear"}`)]));
         o = out(base + ".xlsx", await xlsxOf([{ name: "Lines", rows: rs }]));

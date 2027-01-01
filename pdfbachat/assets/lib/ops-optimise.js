@@ -1,5 +1,5 @@
 // Size, repair, OCR, colour, locks and cleaning.
-import { L, $, el, UserError, idle, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, rows, toBytes, canvasOf, emptyCanvas, items, out, tick, LANGS, langName, sorted, startLangs, keepLang, laidOut, breadth, unspace, langOrder, ocr, ocrWords, shape } from "./core.js";
+import { L, $, el, UserError, idle, trouble, stem, plural, size, openJs, openLib, savePdf, gc, render, rows, toBytes, canvasOf, emptyCanvas, items, out, tick, LANGS, langName, sorted, startLangs, keepLang, laidOut, breadth, unspace, langOrder, ocr, ocrWords, shape, turned } from "./core.js";
 import { runner, handTo, toast } from "./ui.js";
 import { fillLooks, dressed, flattenAnnots, pruneFields, pictureOf, onPage, saveBare, readInfo, weigh } from "./ops-pages.js";
 import { suggest, keepsake, made, CHANCE } from "./say-pass.js";
@@ -181,10 +181,12 @@ async function squeezePics(doc, at, { dpi, q }, progress) {
   return { done, why };
 }
 /** Savings that change nothing you see: tighter streams, doubles merged, editor leftovers dropped. */
-async function tidy(doc) {
+async function tidy(doc, say) {
   const P = gc.P, N = P.PDFName.of, C = doc.context, seen = new Map(), swap = new Map(), PLAIN = ["FlateDecode", "LZWDecode", "ASCII85Decode", "ASCIIHexDecode", "RunLengthDecode"];
   for (const p of doc.getPages()) for (const k of ["Thumb", "PieceInfo"]) p.node.delete(N(k)); doc.catalog.delete(N("PieceInfo"));
-  for (const [ref, s] of C.enumerateIndirectObjects()) {
+  const objs = C.enumerateIndirectObjects(); let nth = 0, at = performance.now();
+  for (const [ref, s] of objs) {
+    nth++; if (say && performance.now() - at > 200) { say(nth / objs.length); await tick(); at = performance.now(); }
     const type = s?.dict?.get?.(N("Type")); if (!(s instanceof P.PDFRawStream) || type === N("ObjStm") || type === N("XRef")) continue;
     let v = s; const f = filters(s.dict), n = s.contents.length;
     if (n > 60 && n < 3e7 && type !== N("Metadata") && f.every((x) => PLAIN.includes(x.n)) && !f[0]?.p) try {
@@ -211,7 +213,7 @@ export const LEVEL = { light: { dpi: 220, q: 0.85 }, balanced: { dpi: 150, q: 0.
 const ladder = (a) => a.map(([dpi, q]) => ({ dpi, q }));
 const STEPS = ladder([[220, 0.85], [180, 0.78], [150, 0.7], [130, 0.62], [115, 0.55], [100, 0.5], [90, 0.43], [80, 0.37], [72, 0.31], [60, 0.27], [50, 0.22], [40, 0.18], [30, 0.12]]);
 export const FLAT = ladder([[170, 0.6], [150, 0.5], [130, 0.45], [110, 0.4], [96, 0.35], [84, 0.3], [72, 0.25], [60, 0.2], [50, 0.15], [40, 0.1]]);
-export async function smaller(bytes, set, progress) { await lib(); const d = await openLib(bytes); let r = { done: 0, why: {} }; if (set) r = await squeezePics(d, await places(d), set, progress); await tidy(d); return { ...r, bytes: await savePdf(d) }; }
+export async function smaller(bytes, set, progress) { await lib(); const d = await openLib(bytes); let r = { done: 0, why: {} }; if (set) r = await squeezePics(d, await places(d), set, progress); await tidy(d, progress && ((p) => progress(p, `Making it smaller, ${Math.round(p * 100)}%`))); return { ...r, bytes: await savePdf(d) }; }
 /** Gentlest step that fits the limit, found by halving. */
 async function search(steps, limit, make, progress) {
   let lo = 0, hi = steps.length - 1, best = null, least = null, k = 0; const tries = Math.ceil(Math.log2(steps.length + 1));
@@ -242,7 +244,7 @@ const compress = {
     if (o.mode === "target") {
       // 1 KB is counted as 1,000 bytes, so the result passes upload limits whichever way they count.
       const v = o.size || 200, want = Math.floor(v * (o.unit === "MB" ? 1e6 : 1e3)), label = `${+v.toFixed(2)} ${o.unit}`; const aim = (x) => { Object.assign(x.fact, { want, label }); if (x.fact.got > want) Object.assign(x.outs[0], { said: dec(x.fact.got, true), note: "still too big" }); return x; }; if (was <= want) return aim(done(src, `The file is already under ${label}, so it is unchanged.`));
-      progress(0.03, "Looking at the file"); const plain = await smaller(src); if (plain.bytes.length <= want) return aim(done(plain.bytes, `Under ${label} without touching a single picture.`));
+      progress(0.03, "Looking at the file"); const plain = await smaller(src, null, (p, t) => progress(0.03 + p * 0.1, t)); if (plain.bytes.length <= want) return aim(done(plain.bytes, `Under ${label} without touching a single picture.`));
       const { best, least } = await search(STEPS, want, (s, p) => smaller(src, s, p), (p, t) => progress(p * 0.6, t)); if (best) return aim(done(best.bytes, `Under ${label} with text kept. Pictures are at most ${best.step.dpi} dpi.${best.step.dpi < 80 && best.step.dpi >= SOFT ? " They will look soft: check small print in them." : ""}${leftNote(best)}`, best.step));
       let low = least, how = least.step; if (plain.bytes.length < low.bytes.length) low = plain, how = null;
       if (o.raster) { const r = await search(FLAT, want, async (s, p) => ({ bytes: await savePdf(await raster(src, s, p)) }), (p, t) => progress(0.6 + p * 0.4, t)); if (r.best) return aim(done(r.best.bytes, `Under ${label}, but only by turning the pages into pictures at ${r.best.step.dpi} dpi. Text can no longer be selected.${r.best.step.dpi < 80 && r.best.step.dpi >= SOFT ? " Check that it can still be read." : ""}`, { ...r.best.step, flat: true })); if (r.least.bytes.length < low.bytes.length) low = r.least, how = { ...low.step, flat: true }; }
@@ -441,16 +443,17 @@ const ocrPdf = {
   ],
   async run({ file, of, opts: o, progress }) {
     const langs = Object.keys(LANGS).filter((k) => o["l_" + k]); if (!langs.length) throw new UserError("Tick at least one language.");
-    await lib(); const doc = await openLib(file.bytes), js = await openJs(file.bytes), ps = doc.getPages(), n = ps.length, all = []; let font, w, now = 0, done = 0, had = 0, words = 0, conf = 0, fresh = true, S; const seen = [], odd = [], left = [], bits = [], fits = {}, why = {}, name = (l) => l.map((i) => i + 1).reduce((r, i) => (i === r.at(-1)?.[1] + 1 ? (r.at(-1)[1] = i) : r.push([i, i]), r), []).flatMap(([a, b]) => (b - a > 1 ? [`${a} to ${b}`] : b > a ? [a, b] : [a])).join(", ").replace(/, ([^,]+)$/, " and $1"), pageNo = (l) => `${l.length > 1 ? "Pages" : "Page"} ${name(l)}`;
+    await lib(); const doc = await openLib(file.bytes), js = await openJs(file.bytes), ps = doc.getPages(), n = ps.length, all = []; let font, w, now = 0, done = 0, had = 0, words = 0, conf = 0, fresh = true, S; const ways = {}, seen = [], odd = [], left = [], bits = [], fits = {}, why = {}, name = (l) => l.map((i) => i + 1).reduce((r, i) => (i === r.at(-1)?.[1] + 1 ? (r.at(-1)[1] = i) : r.push([i, i]), r), []).flatMap(([a, b]) => (b - a > 1 ? [`${a} to ${b}`] : b > a ? [a, b] : [a])).join(", ").replace(/, ([^,]+)$/, " and $1"), pageNo = (l) => `${l.length > 1 ? "Pages" : "Page"} ${name(l)}`;
     progress(0.01, "Getting the reader ready");
     /* Pages whose writing is not that of the chosen language are never filled with wrong words. The first one is asked about at once, the others together at the end. Without a person to ask they stay pictures. */
     const load = async () => (S ||= await import("./script.js")), waits = () => progress(Math.max(0.02, now / n), "Waiting for your answer");
     // tried: this is the second language. bit: only what was read well, from a page where the rest was not. Gives what judge() has against the page, or nothing once its words are written.
     const read = async (i, c, { tried, bit } = {}) => {
-      const k = Object.assign(canvasOf(c), { scale: c.scale }), { data, first } = await (await import("./readable.js")).readWhole(k, w).finally(() => (k.width = 0)), seenAs = ocrWords(first).filter((x) => x.s.trim() && x.conf > 10), ws = ocrWords(data).map((x, k) => ({ ...x, k })).filter((x) => x.s.trim() && x.x1 > x.x0 && x.y1 > x.y0 && x.conf >= (bit ? 45 : 0)), j = !bit && w.lgs !== "kept" && (await load()).poor(seenAs) && (await S.judge(c, w, { words: seenAs }));
-      if (j && !(tried && j.part)) return j; all[i] = (bit ? ws.map((x) => x.s + (x.last ? "\n" : " ")).join("") : data.text || "").trim(); if (bit) bits.push(i); fits[w.langs] = (fits[w.langs] || 0) + 1; if (ws.length) { font ||= ghostFont(doc); const put = await ghostText(doc, ps[i], font, ws, c.scale); seen.push({ i, words: ws, scale: c.scale, put, at: i }); words += ws.length; conf += ws.reduce((a, x) => a + x.conf, 0); }
+      w.way = 0; const k = Object.assign(canvasOf(c), { scale: c.scale }), { data, first } = await (await import("./readable.js")).readWhole(k, w).finally(() => (k.width = 0)), seenAs = ocrWords(first).filter((x) => x.s.trim() && x.conf > 10), ws = ocrWords(data).map((x, k) => ({ ...x, k })).filter((x) => x.s.trim() && x.x1 > x.x0 && x.y1 > x.y0 && x.conf >= (bit ? 45 : 0)), j = !bit && w.lgs !== "kept" && (await load()).poor(seenAs) && (await S.judge(c, w, { words: seenAs }));
+      if (!j && !bit && w.way && !ways[i]) { const by = (ways[i] = w.way); w.way = 0; ps[i].setRotation(gc.P.degrees((ps[i].getRotation().angle + by) % 360)); return page(i, null, (c) => read(i, c, { tried })); } // it lay on its side or its head: turned upright, and read again
+      if (j && !(tried && j.part)) return j; all[i] = (bit ? ws.map((x) => x.s + (x.last ? "\n" : " ")).join("") : data.text || "").trim(); if (bit) bits.push(i); fits[w.langs] = (fits[w.langs] || 0) + 1; if (ws.length) { font ||= ghostFont(doc); const put = await ghostText(doc, ps[i], font, ws, c.scale); seen.push({ i, words: ws, scale: c.scale, put, at: i, by: ways[i] || 0 }); words += ws.length; conf += ws.reduce((a, x) => a + x.conf, 0); }
     };
-    const page = async (i, say, fn) => { if (say) progress(i / n, say); const pg = await js.getPage(i + 1), c = await render(pg, { scale: +o.dpi / 72 }); try { return await fn(c); } finally { c.width = 0; } };
+    const page = async (i, say, fn) => { if (say) progress(i / n, say); const pg = turned(await js.getPage(i + 1), ways[i] || 0), c = await render(pg, { scale: +o.dpi / 72 }); try { return await fn(c); } finally { c.width = 0; } };
     const leave = (i, j) => (j.part ? page(i, null, (c) => read(i, c, { bit: true })) : (left.push(i), (why[i] = w.lgsWhy === "strange")));
     // cut: stopped after this many pages. What was read is worth keeping, so ui.js offers it.
     const close = async (cut) => {
@@ -462,7 +465,7 @@ const ocrPdf = {
       const odds = (l, text) => (l.length ? ` ${pageNo(l)} ${l.length > 1 ? "stay pictures" : "stays a picture"}, because ${text}` : ""), weird = left.filter((i) => why[i]), vague = left.filter((i) => !why[i]);
       // Nothing new in the file: said in the head of the result, not under a green "Ready".
       const miss = !words && left.length && { name: "Not made searchable", say: `${weird.length ? "We cannot read this writing yet." : "The writing was not read well."} Your file is as it was.`, save: "Download it anyway" };
-      return { miss, outs, html: more ? el("div", {}, html, more) : html, note: (cut ? `${pageNo(seen.map((x) => x.i))} ${seen.length > 1 ? "are" : "is"} searchable now. ${pageNo(Array.from({ length: n - cut }, (_, i) => cut + i))} ${n - cut > 1 ? "are" : "is"} not read yet. To finish, open the new file here again.${o.skip !== "all" ? " Pages that are done will be skipped." : ""} ` : "") + (miss ? `${miss.name}. ${miss.say}` : (words ? `Read ${plural(words, "word")} on ${plural(seen.length, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. The pages look the same as before. ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some." : "Read through names and figures, since OCR can slip."}` : "No words were found. Check that the pages are upright and the right language is ticked.") + odds(weird, "we cannot read this writing yet.") + odds(vague, `the writing was not read well.${of ? "" : " Tick the right language in OCR PDF to read it."}`) + (bits.length ? ` ${pageNo(bits)} ${bits.length > 1 ? "were" : "was"} read only in part.` : "")) };
+      return { miss, outs, html: more ? el("div", {}, html, more) : html, note: (cut ? `${pageNo(seen.map((x) => x.i))} ${seen.length > 1 ? "are" : "is"} searchable now. ${pageNo(Array.from({ length: n - cut }, (_, i) => cut + i))} ${n - cut > 1 ? "are" : "is"} not read yet. To finish, open the new file here again.${o.skip !== "all" ? " Pages that are done will be skipped." : ""} ` : "") + (miss ? `${miss.name}. ${miss.say}` : (words ? `Read ${plural(words, "word")} on ${plural(seen.length, "page")}${had ? `, ${plural(had, "page")} already had text` : ""}. ${Object.keys(ways).length ? `${pageNo(Object.keys(ways).map(Number))} ${Object.keys(ways).length > 1 ? "were" : "was"} turned upright.` : "The pages look the same as before."} ${conf / words < 70 ? "The reader was unsure of many words, so search may miss some." : "Read through names and figures, since OCR can slip."}` : "No words were found. Check that the pages are upright and the right language is ticked.") + odds(weird, "we cannot read this writing yet.") + odds(vague, `the writing was not read well.${of ? "" : " Tick the right language in OCR PDF to read it."}`) + (bits.length ? ` ${pageNo(bits)} ${bits.length > 1 ? "were" : "was"} read only in part.` : "")) };
     };
     try {
       for (let i = 0; i < n; i++) {

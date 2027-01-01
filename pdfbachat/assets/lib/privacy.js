@@ -85,6 +85,7 @@ export async function checkRedaction(f, progress) {
     pages.push({ n: i, fails, text: u.count }); pg.cleanup();
   }
   await d.loadingTask.destroy();
+  for (const o of await offPage(f).catch((e) => { console.warn(e); return []; })) { const p = pages.find((x) => x.n === o.page); if (p && o.lines.length) p.fails.push({ why: "Text outside the edge of the page. It was only cropped away: it is still in the file, and can be brought back.", lines: o.lines }); }
   progress?.(0.9, "Looking for earlier versions…");
   const now = await plainText(f), old = await olderText(f, now);
   return { pages, old };
@@ -96,8 +97,8 @@ const checker = { mount(root) {
   const look = async (f) => {
     res.hidden = true; const r = await job(m, null, (p) => checkRedaction(f, p), { acts: [button("Check it again", () => look(f))] }); if (!r) return;
     const bad = r.pages.filter((p) => p.fails.length), oldBad = r.old.res.length, ok = !bad.length && !oldBad, words = r.pages.some((p) => p.text);
-    put(res, verdict(ok, ok ? "Pass" : "Fail", ok ? "No text was found under boxes or hidden on the page" : [bad.length && `${plural(bad.length, "page")} with hidden or covered text`, oldBad && "an earlier version holds removed text"].filter(Boolean).join(", ")),
-      !words && el("p.note", {}, "This file has no text at all, so there is nothing to copy from under a box. That is what a properly redacted, flattened file looks like."),
+    put(res, verdict(ok, ok ? "Pass" : "Fail", ok ? "No text was found under boxes, hidden on the page or outside its edges" : [bad.length && `${plural(bad.length, "page")} with hidden, covered or cropped text`, oldBad && "an earlier version holds removed text"].filter(Boolean).join(", ")),
+      !words && ok && el("p.note", {}, "This file has no text at all, so there is nothing to copy from under a box. That is what a properly redacted, flattened file looks like."),
       r.old.count > 1 && !oldBad && el("p.small", {}, f.wasLocked ? `This file holds ${r.old.count} saved versions, but they are encrypted and could not be compared.` : `This file holds ${r.old.count} saved versions. ${r.old.unread ? `${r.old.unread} of them could not be compared. The other earlier` : "The earlier"} ones have no text that the last one lacks.`),
       oldBad && el("div.pvfail", {}, el("h3", {}, "Earlier versions inside the file"), el("p", {}, "The file was changed by adding to its end, so the text that was removed can be brought back."), el("ul", {}, r.old.res.slice(0, 40).map((x) => el("li", {}, `Version ${x.version}, page ${x.page}: `, secret(x.text.slice(0, 1500)))))),
       el("ol.pvpages", {}, r.pages.map((p) => el("li", {}, el("div", {}, el("b", {}, `Page ${p.n}`), el("span." + (p.fails.length ? "bad" : "good"), {}, p.fails.length ? "Fail" : "Pass"), p.fails.length ? button("Show page", () => showPage(f, p.n)) : ""), p.fails.map((x) => el("div", {}, el("p", {}, x.why), x.lines.length ? el("ul", {}, x.lines.slice(0, 60).map((s) => el("li", {}, secret(s)))) : ""))))),

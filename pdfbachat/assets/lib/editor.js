@@ -525,7 +525,7 @@ export function editor(v, cfg) {
     if (editing && e.pointerType === "touch" && !h && !oid && (!T.how || T.how === "now" || T.how === "click")) return void (drag = { id: e.pointerId, p, a, kind: "off", seg: ed.tool === "edittext" && e.target.seg, cx: e.clientX, cy: e.clientY }); // the first of two fingers does not end the typing, a tap does
     stopEdit(); const base = { id: e.pointerId, p, a };
     if (h) { const o = get(); drag = { ...base, kind: "size", h, o, cx: e.clientX, cy: e.clientY }; }
-    else if (ed.tool === "edittext" && e.target.seg) { if (e.pointerType === "touch") return void (drag = { ...base, kind: "line", seg: e.target.seg, cx: e.clientX, cy: e.clientY }); e.preventDefault(); return swap(p, e.target.seg); }
+    else if (ed.tool === "edittext" && e.target.seg) { if (e.pointerType === "touch") return void (drag = { ...base, kind: "seg", seg: e.target.seg, cx: e.clientX, cy: e.clientY }); e.preventDefault(); return swap(p, e.target.seg); }
     else if (oid && (ed.tool === "select" || ed.tool === "edittext" || (T.how === "click" && !T.stay))) {
       const o = get(oid); if (ed.tool !== "select" && ed.tool !== "edittext") ed.setTool("select"); ed.pick(oid);
       if (lastId === oid && e.timeStamp - lastTap < 380 && o.t === "text") { e.preventDefault(); lastId = null; return edit(oid); }
@@ -549,7 +549,7 @@ export function editor(v, cfg) {
   const moving = (e) => {
     if (!drag || e.pointerId !== drag.id) return; const g = drag, p = g.p;
     if (g.kind === "pan") { S.scrollLeft = g.sx - (e.clientX - g.cx); S.scrollTop = g.sy - (e.clientY - g.cy); return; }
-    if (g.kind === "click" || g.kind === "tap" || g.kind === "line" || g.kind === "off") return;
+    if (g.kind === "click" || g.kind === "tap" || g.kind === "seg" || g.kind === "off") return;
     if (g.kind === "move") {
       const q = v.over(e) || v.pages[get().p], b = v.at(e, q); if (!g.moved && Math.hypot(b.x - g.a.x, b.y - g.a.y) * v.z < SLIP && q === p) return; g.moved = true; roll(g, e);
       let n = { ...get(), p: q.i, x: b.x - g.off.x, y: b.y - g.off.y }; if (q.i !== g.o.p && g.o.cov) n.p = g.o.p, Object.assign(n, { x: v.at(e, p).x - g.off.x, y: v.at(e, p).y - g.off.y });
@@ -584,7 +584,7 @@ export function editor(v, cfg) {
     if (e.type === "pointercancel") { if (g.kind === "move" || g.kind === "size") ed.commit(); return; }
     const far = Math.hypot(e.clientX - g.cx, e.clientY - g.cy);
     if (g.kind === "off") { if (far >= 12) return; stopEdit(); if (g.seg) { swap(p, g.seg, g.a); return quiet(); } if (T.how === "click") { place(p, g.a); return editing ? quiet() : by.see(); } if (!T.how) bare(p); return ed.pick(null); }
-    if (g.kind === "line") { if (far >= 12) return; swap(p, g.seg, g.a); return quiet(); }
+    if (g.kind === "seg") { if (far >= 12) return; swap(p, g.seg, g.a); return quiet(); }
     if (g.kind === "pan" || g.kind === "tap") { if (far < 12) ed.pick(g.on ? beside(p, g.a) : null); return by.see(); }
     if (g.kind === "move" || g.kind === "size") { const slip = ed.objs !== hist[hi], on = slip && g.kind === "move" && !e.altKey && settle(); ed.commit(); panel(); if (slip) return by.hint(on ? "On the line." : g.kind === "move" ? "Moved." : g.h === "rot" ? "Turned." : "Size changed.", 6000, true); return by.see(); }
     if (g.kind === "click") {
@@ -886,7 +886,7 @@ export function desk(root, tool, o) {
   root.append(el("div.plate.work", {}, el("section.step", {}, el("h2", {}, "1. Your file"), s1, dz.box, blank), s2, s3), res);
   async function open(f) {
     state?.destroy(); state = null; file = f; res.hidden = true; m.done(); host.replaceChildren(el("p.muted", {}, "Opening…")); s2.hidden = false; s3.hidden = true;
-    name.replaceChildren(el("b", {}, f.name), ` ${bytesText(f.size)} · ${plural(f.pages, "page")}${f.wasLocked ? " · opened with its password, the new copy has none" : ""}`); s1.hidden = false; dz.box.hidden = true; if (blank) blank.hidden = true; if (o.blank) import("./copyable.js").then((m) => m.hint([f], host)).catch(() => {});
+    name.replaceChildren(el("b", {}, f.name), ` ${bytesText(f.size)} · ${plural(f.pages, "page")}${f.password ? " · opened with its password, the new copy has none" : ""}`); s1.hidden = false; dz.box.hidden = true; if (blank) blank.hidden = true; if (o.blank) import("./copyable.js").then((m) => m.hint([f], host)).catch(() => {});
     try { host.replaceChildren(); state = await o.build(f, host, { go, res, s3, m }); s3.hidden = !!state.nosave; } catch (e) { s2.hidden = true; s3.hidden = false; go.hidden = true; m.fail(e); return; }
     go.hidden = false; const top = host.firstElementChild; if (top?.matches(".ed-full")) atTop(top); else { s2.scrollIntoView({ block: "start" }); room(); }
   }

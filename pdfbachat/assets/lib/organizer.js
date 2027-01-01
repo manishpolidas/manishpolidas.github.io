@@ -73,8 +73,9 @@ function mount(root, tool) {
   }
 
   async function add(fs) {
-    keep();
-    for (const f of fs) {
+    keep(); const many = fs.length > 20, said = many && el("p.note", { role: "status" }); if (many) grid.before(said); let nth = 0, at = performance.now();
+    try { for (const f of fs) {
+      nth++; if (many && performance.now() - at > 150) { said.textContent = `Laying out file ${nth} of ${fs.length}`; await new Promise((r) => setTimeout(r)); at = performance.now(); }
       const s = { id: f.id, name: f.name, bytes: f.bytes, pdf: f.pdf, pics: new Map() };
       before += f.size;
       if (f.pdf) {
@@ -83,7 +84,7 @@ function mount(root, tool) {
         for (let i = 0; i < f.pages; i++) list.push({ id: uid(), src: s.id, i, rot: 0, name: f.name });
       } else if (f.type.startsWith("image/")) { try { const im = await bitmapOf(f.file), k = Math.min(1, 300 / Math.max(im.width, im.height)); s.size = [im.width, im.height]; const c = canvasOf(im, im.width * k, im.height * k, "#fff"); im.close(); s.pics.set(0, c.toDataURL("image/jpeg", 0.8)); c.width = 0; /* the full photo is let go at once: 48 MB each for 12 megapixels */ list.push({ id: uid(), src: s.id, img: true, rot: 0, name: f.name }); } catch { toast(`This browser cannot read “${f.name}”.${/hei[cf]/i.test(f.type + f.name) ? " Save it as a JPG first, or open this page in Safari." : ""}`); continue; } }
       srcs.set(s.id, s);
-    }
+    } } finally { if (many) said.remove(); }
     draw();
   }
   async function paint(li) {

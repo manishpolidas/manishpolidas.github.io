@@ -143,6 +143,7 @@ export class UserError extends Error {}
 export const idle = (say) => Object.assign(new UserError(say), { idle: true });
 export function download(blob, name) {
   if (download.room?.(blob, name)) return; // inside a ZIP it goes back there, see zip-room.js
+  const now = Date.now(), twin = download.last; download.last = { name, size: blob.size, at: now }; if (twin && twin.name === name && Math.abs(twin.size - blob.size) < 64 && now - twin.at < 700) return; // the second of two quick clicks
   const a = el("a", { href: URL.createObjectURL(blob), download: name });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);

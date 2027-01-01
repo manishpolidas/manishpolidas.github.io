@@ -168,7 +168,7 @@ function mount(root) {
     foot = () => { const k = many(); for (const x of R.finds) x.tell?.(); b.disabled = !k; b.textContent = k ? `Make a fixed copy (${plural(k, "change")})` : "Tick what you want to change"; };
     put(found, el("div.verdict" + (A.length ? ".ph-no.sck-no" : ""), {}, el("b", {}, A.length ? `${plural(A.length, "thing")} to look at first` : R.finds.length ? "Nothing urgent was found" : "Nothing was found"), el("span", {}, `${f.name}, ${plural(R.n, "page")}, ${size(f.size)}`)),
       R.signed > 0 && el("p.note", {}, "This file has a digital signature. Any change breaks it, so nothing is ticked. Send the file as it is, or ask for a new signature on the fixed copy."),
-      f.wasLocked && can && el("p.note", {}, "You opened this file with its password. The fixed copy has none. ", tool("protect-pdf", "Protect it again"), " before you send it."),
+      f.wasLocked && can && el("p.note", {}, (f.password ? "You opened this file with its password. " : "This file has limits on printing or changing. ") + "The fixed copy has none. ", tool("protect-pdf", "Protect it again"), " before you send it."),
       A.length > 0 && el("ul.sck-l", {}, A.map((x) => card(x, A.length < 4))), B.length > 0 && el("h2.sck-h", {}, A.length ? "Also good to know" : "Good to know"), B.length > 0 && el("ul.sck-l", {}, B.map((x) => card(x, false))),
       stepBack(),
       R.fine.length > 0 && el("details.plus.sck-ok", { open: !R.finds.length }, el("summary", {}, `${plural(R.fine.length, "check")} found nothing`), el("ul", {}, R.fine.map((x) => el("li", {}, x)))),

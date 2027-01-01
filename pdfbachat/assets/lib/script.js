@@ -159,9 +159,10 @@ const wordsIn = async (w, c) => { const { data } = await w.recognize(c, {}, { bl
 const good = (words) => { const { n, sure } = certainty(words); return n > 11 && sure >= POOR; }, turned = (c, by) => placed(c, by, 1).c;
 /**
  * Looks closely at a page. c: the page as it was read. w: a worker from ocr(). early: before the page is read, so only when its letters look like another writing.
- * -> null where the language fits, or nothing can be said, or the page lies on its side or head; words: what was read, then a page that was read well in part can be told too -> else {strip: picture of a few lines, order: languages, likely ones first, lead: kind of writing, when one is clear, side: it lies on its side, part: only a part of the page is meant}
+ * -> null where the language fits, or nothing can be said, or the page lies on its side or head (then w.way says how far to turn it); words: what was read, then a page that was read well in part can be told too -> else {strip: picture of a few lines, order: languages, likely ones first, lead: kind of writing, when one is clear, side: it lies on its side, part: only a part of the page is meant}
  */
 export async function judge(c, w, { early, words } = {}) {
+  w.way = 0; // how far the page must be turned to be read, when that is what is wrong with it
   const own = new Set((w.langs || "").split("+").map(kindOf)); let L = linesOf(c), part = false; await tick();
   if (words && good(words)) { const rows = badRows(L, words); if (rows.length < 4) return null; part = true; L = { ...L, rows, some: rows.filter((r) => r.x1 - r.x0 > L.tall * 7).length > 2 }; }
   // The letters look right, or there are no lines of writing: nothing to ask.
@@ -169,8 +170,8 @@ export async function judge(c, w, { early, words } = {}) {
   let s = on && strip(L, c), side = 0, seen = 0; // way: turned from how it was given. Then a handful of lucky letters is not enough.
   const reads = async (x, way) => { const ws = await wordsIn(w, x), { n, sure } = certainty(ws); seen = Math.max(seen, n); return way ? n > 23 && sure >= 70 : good(ws); }; if (s && (await reads(s))) return null; if (fits) return null; // the right writing, only hard to read
   // Before a question: perhaps the page only lies on its side or on its head.
-  const head = (x) => reads(turned(x, 180), true); if (s && (await head(s))) return null;
-  const lie = part ? null : turned(c, 90), long = (l) => l.rows.reduce((n, r) => n + r.x1 - r.x0, 0), T = lie && linesOf(lie); if (T && T.rows.length > 3) { const x = strip(T, lie); if ((await reads(x, true)) || (await head(x))) return null; if (long(T) > long(L) * 1.5) { L = T; side = 1; s = x; k = kinds(L); } }
+  const head = (x) => reads(turned(x, 180), true); if (s && (await head(s))) { w.way = 180; return null; }
+  const lie = part ? null : turned(c, 90), long = (l) => l.rows.reduce((n, r) => n + r.x1 - r.x0, 0), T = lie && linesOf(lie); if (T && T.rows.length > 3) { const x = strip(T, lie); if (await reads(x, true)) { w.way = 90; return null; } if (await head(x)) { w.way = 270; return null; } if (long(T) > long(L) * 1.5) { L = T; side = 1; s = x; k = kinds(L); } }
   if (!s || (!side && !k && L.rows.length < 4) || crisp(s) < 0.24) return null; // blurred: a sharper photo is what helps
   // The letters are looked at both ways up. Where the two disagree, nothing is claimed.
   const over = part ? null : kinds(linesOf(turned(L.c, 180))), p = (x, l) => l?.find((q) => q[0] === x)?.[1] || 0, claims = (l) => l && l[0][1] >= CLEAR; const lead = claims(k) && !own.has(k[0][0]) && !side && !(claims(over) && over[0][0] !== k[0][0]) ? k[0][0] : null;

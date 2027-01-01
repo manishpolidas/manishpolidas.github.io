@@ -1,6 +1,6 @@
 // Doubtful words marked: after a scan is read, shows each word the reader was not sure of beside its picture and lets the person correct it.
 // A corrected word goes into the invisible text of the PDF, in the box of the old word, and into the text file. Nothing else in either is touched.
-import { el, openJs, render, savePdf, plural, uid, unspace } from "./core.js";
+import { el, openJs, turned, render, savePdf, plural, uid, unspace } from "./core.js";
 import { toast } from "./ui.js";
 import { unsure, letters } from "./words.js";
 
@@ -141,7 +141,7 @@ function make() {
     if (show.p !== p) { const pic = await picture(j, p).catch((e) => { console.warn(e); return null; }); if (view !== p) return; show.p = p; show.c = pic; } draw();
   }
   const turn = (d) => { const ps = jobs.flatMap((x) => x.pages), p = ps[ps.indexOf(view) + d]; if (p) show(p); };
-  async function picture(j, p) { j.js ||= openJs(j.file.bytes); const pg = await (await j.js).getPage(p.i + 1), c = await render(pg, { scale: Math.min(p.scale, 2.8), max: 6e6 }); pg.cleanup(); c.k = c.scale / p.scale; return c; }
+  async function picture(j, p) { j.js ||= openJs(j.file.bytes); const pg = turned(await (await j.js).getPage(p.i + 1), p.by || 0), c = await render(pg, { scale: Math.min(p.scale, 2.8), max: 6e6 }); pg.cleanup(); c.k = c.scale / p.scale; return c; }
   const edge = (w) => [w.x0, w.y0, w.x1, w.y1];
   function draw() {
     const c = show.p === view ? show.c : null, r = Math.min(3, devicePixelRatio || 1); if (!c || off) return;
